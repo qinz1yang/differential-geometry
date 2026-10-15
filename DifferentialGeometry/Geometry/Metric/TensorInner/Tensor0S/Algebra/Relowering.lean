@@ -373,37 +373,33 @@ theorem reLowerPair_eval (g₂ : SmoothRiemannianMetric I M) {s : ℕ}
           Tensor0SSpace.eval (K x)
             (vec3 (I := I) (u 0) (basis j) (u (Fin.last (s + 1))))) := by
   classical
+  have hfirst (a b : TangentSpace I x) :
+      (fun k : Fin (s + 1) => metricTraceInput (I := I) a b u
+        (reLowerPermutationWithThreeInputs s (Fin.castAdd 3 k))) =
+      Function.update (Fin.tail u) (Fin.last s) a :=
+    funext fun k => reLowerPermutationWithThreeInputs_first_block (I := I) a b u k
+  have htail (a b : TangentSpace I x) :
+      (fun p : Fin 3 => metricTraceInput (I := I) a b u
+        (reLowerPermutationWithThreeInputs s (Fin.natAdd (s + 1) p))) =
+      vec3 (I := I) (u 0) b (u (Fin.last (s + 1))) := by
+    funext p
+    refine Fin.cases ?_ (fun p => Fin.cases ?_
+      (fun p => Fin.cases ?_ (fun p => Fin.elim0 p) p) p) p
+    · simpa [vec3] using reLowerPermutationWithThreeInputs_tail_zero (I := I) a b u
+    · simpa [vec3] using reLowerPermutationWithThreeInputs_tail_one (I := I) a b u
+    · simpa [vec3] using reLowerPermutationWithThreeInputs_tail_two (I := I) a b u
   with_unfolding_all
     rw [reLowerPair, traceField_eq_sum (I := I) g₂ _ basis gInv hinv u]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-  congr 1
+  apply congrArg (fun r : Real => gInv i j * r)
   change Tensor0SSpace.eval
       (Tensor0SSpace.domDomCongr
         (tensor0SFieldProduct (∞ : WithTop ℕ∞) T K x)
         (reLowerPermutationWithThreeInputs s)) _ = _
   rw [Tensor0SSpace.eval_domDomCongr, tensor0SField_product_eval]
-  congr 1
-  · exact congrArg (Tensor0SSpace.eval (T x))
-      (funext fun k => reLowerPermutationWithThreeInputs_first_block (I := I) (basis i) (basis j) u k)
-  · refine congrArg (Tensor0SSpace.eval (K x)) (funext fun p => ?_)
-    change metricTraceInput (I := I) (basis i) (basis j) u
-        (reLowerPermutationWithThreeInputs s (Fin.natAdd (s + 1) p)) = _
-    fin_cases p
-    · change metricTraceInput (I := I) (basis i) (basis j) u
-          (reLowerPermutationWithThreeInputs s (Fin.natAdd (s + 1) (0 : Fin 3))) =
-        vec3 (I := I) (u 0) (basis j) (u (Fin.last (s + 1))) (0 : Fin 3)
-      rw [reLowerPermutationWithThreeInputs_tail_zero (I := I) (basis i) (basis j) u]
-      simp [vec3]
-    · change metricTraceInput (I := I) (basis i) (basis j) u
-          (reLowerPermutationWithThreeInputs s (Fin.natAdd (s + 1) (1 : Fin 3))) =
-        vec3 (I := I) (u 0) (basis j) (u (Fin.last (s + 1))) (1 : Fin 3)
-      rw [reLowerPermutationWithThreeInputs_tail_one (I := I) (basis i) (basis j) u]
-      simp [vec3]
-    · change metricTraceInput (I := I) (basis i) (basis j) u
-          (reLowerPermutationWithThreeInputs s (Fin.natAdd (s + 1) (2 : Fin 3))) =
-        vec3 (I := I) (u 0) (basis j) (u (Fin.last (s + 1))) (2 : Fin 3)
-      rw [reLowerPermutationWithThreeInputs_tail_two (I := I) (basis i) (basis j) u]
-      simp [vec3]
+  exact congrArg₂ (fun a b : Real => a * b)
+    (congrArg (Tensor0SSpace.eval (T x)) (hfirst (basis i) (basis j)))
+    (congrArg (Tensor0SSpace.eval (K x)) (htail (basis i) (basis j)))
 
 end Pair
 

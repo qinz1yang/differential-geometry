@@ -152,32 +152,22 @@ theorem Gaf02ChainE.zsp02_defining_global_ZSP35
   obtain ⟨hf, hF, hδ₀, hZE, ⟨Hd, hHd, hder⟩, he⟩ := Ĉ.zsp02_inputs_ZSP35
   have hH := (contMDiff_zspH0_ZSP35 P.zero k).add
     (contMDiff_zspK_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E hf)
-  have heq : (fun z =>
-      zspPsi_ZSP35 ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
-        1 * (zspChi_ZSP35 ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-          (zspQCLM_ZSP35 P.toLocalChartFamily P.zero k (Ĉ.E z) + 2 / 5 -
-            (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z))) =
-      fun z => (zspPsi_ZSP35 ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
-          zspChi_ZSP35 ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-            (zspQCLM_ZSP35 P.toLocalChartFamily P.zero k (Ĉ.E z) + 2 / 5 -
-              (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z)) := by
-    funext z
-    rw [one_mul]
-  have hreg : ∀ x, (zspPsi_ZSP35 ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x) +
+  have heq := funext (fun z : X =>
+    congrArg
+      (fun r : ℝ =>
+        zspPsi_ZSP35 ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) + r)
+      (one_mul (zspChi_ZSP35 ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
+        (zspQCLM_ZSP35 P.toLocalChartFamily P.zero k (Ĉ.E z) + 2 / 5 -
+          (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z))))
+  have hreg := fun (x : X)
+      (hx : (zspPsi_ZSP35 ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x) +
           zspChi_ZSP35 ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x) *
             (zspQCLM_ZSP35 P.toLocalChartFamily P.zero k (Ĉ.E x) + 2 / 5 -
-              (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x)) = 2 / 5 →
-      Surjective (mfderiv I3 𝓘(ℝ,
-          ℝ) (fun z => (zspPsi_ZSP35 ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp
-              k.2)).radial z) +
-          zspChi_ZSP35 ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-            (zspQCLM_ZSP35 P.toLocalChartFamily P.zero k (Ĉ.E z) + 2 / 5 -
-              (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z))) x) := fun x hx =>
-                  by
+              (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x)) = 2 / 5) => by
     have h1 := zsp_level_transversal_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E hf hF hδ₀ (hZE k)
       hHd hder hεr (τ := 1) ⟨zero_le_one, le_rfl⟩ (p := x) (by rw [one_mul]; exact hx)
-    rw [heq] at h1
-    exact h1
+    exact Eq.mp
+      (congrArg (fun F : X → ℝ => Surjective (mfderiv I3 𝓘(ℝ, ℝ) F x)) heq) h1
   obtain ⟨hsub, hlev⟩ := zsp_sublevel_eq_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E hδ₀ (hZE k) he
   have hd2 : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) =
       Module.finrank ℝ (Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ) := by

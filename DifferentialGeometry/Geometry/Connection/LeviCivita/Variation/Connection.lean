@@ -1786,7 +1786,7 @@ theorem lcGammaVar [DecidableEq Idx]
             metricCovDerivDt x j i l - metricCovDerivDt x l i j :=
       hL_as_R.unique hR
     unfold metricVarLowerRHS
-    linarith
+    linarith only [hderiv]
   let V : TangentSpace I x :=
     ∑ a : Idx, gammaDot x a i j • frame a x
   have hcoeff :

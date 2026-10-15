@@ -251,14 +251,9 @@ theorem exists_affine_exponential_supersolutions_on_subballs
           (DeGiorgi.smoothGradField (exponentialBallBarrier R k) y) i) x
           (EuclideanSpace.single i 1) := by
     rw [hflux i]
-    have hh := (((B.smooth_a i j).differentiable (by simp) x).hasFDerivAt.const_mul σ).add
-      ((hFG i).hasFDerivAt.const_mul C)
-    have he := hh.fderiv
-    change fderiv ℝ (fun y : V => σ * B.a y i j + C *
-      DeGiorgi.matMulE (B.a y)
-        (DeGiorgi.smoothGradField (exponentialBallBarrier R k) y) i) x = _ at he
-    rw [he]
-    simp only [add_apply, smul_apply, smul_eq_mul]
+    exact congrArg (fun L : V →L[ℝ] ℝ => L (EuclideanSpace.single i 1))
+      ((((B.smooth_a i j).differentiable (by simp) x).hasFDerivAt.const_mul σ).add
+        ((hFG i).hasFDerivAt.const_mul C)).fderiv
   simp_rw [hder, Finset.sum_add_distrib, ← Finset.mul_sum]
   have hxR₀ : x ∈ Metric.closedBall (0 : V) R₀ :=
     Metric.closedBall_subset_closedBall hRR (Metric.ball_subset_closedBall hx)
@@ -280,9 +275,11 @@ theorem exists_affine_exponential_supersolutions_on_subballs
         (fun i l => (B.smooth_a i l).differentiable (by simp) x)]
   rw [← hderRadius] at hb
   have hCb := mul_le_mul_of_nonneg_left hb hC.le
-  change σ * D x + _ ≤ 0
-  dsimp only [C] at hCb
-  linarith
+  change σ * D x + C * _ ≤ 0
+  calc
+    _ ≤ max M 0 + C * (-1) := add_le_add hsD hCb
+    _ = -1 := by dsimp only [C]; ring
+    _ ≤ 0 := neg_nonpos.mpr zero_le_one
 
 omit [NeZero d] in
 theorem exponentialBallBarrier_le_mul_radius_sq

@@ -788,11 +788,8 @@ lemma covDerivLowerOrderTerm03_center_eq
             tensorChartComponentRaw (I := I) (M := M) g₀ 0 3 W x ![] ![b, c, r] x) := by
   classical
   have hmemsrc : x ∈ (chartAt H x).source := mem_chart_source H x
-  have hround : (extChartAt I x).symm
-      ((toEuclidean (E := E)).symm ((toEuclidean (E := E)) (extChartAt I x x))) = x :=
-    symm_toEuclidean_symm_toEuclidean_extChartAt (I := I) (M := M) x hmemsrc
-  rw [covDerivLowerOrderTerm_def]
-  rw [hround]
+  rw [covDerivLowerOrderTerm_def,
+    symm_toEuclidean_symm_toEuclidean_extChartAt (I := I) (M := M) x hmemsrc]
   rw [Fintype.sum_prod_type]
   rw [Finset.sum_eq_single (![] : Fin 0 → Fin (Module.finrank ℝ E))]
   · simp only [covDerivLowerOrderCoeff_def]

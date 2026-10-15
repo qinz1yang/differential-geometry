@@ -247,23 +247,19 @@ theorem uniformHatCageComp
                   (hstrict a b y hy)) x) < eps := by
   let sourceK : Fin (pb.A r) -> Set (X.obj (L.φ n)).M :=
     fun gamma => NetLimitData.hatSourceCage (I := I) (X := X) hd P L pb r n gamma
-  exact
+  have hsource := fun (gamma : Fin (pb.A r)) =>
+    NetLimitData.hat_source_cage_subset_normalChartAt_source_of_radius (I := I) (X := X)
+      hd P L pb r n center gamma (hcenter gamma) (hR gamma)
+  refine
     NetLimitData.uniform_hat_source_of_composition (I := I) (X := X) hd P L pb r n rho hrho join
       pSeq radSeq center sourceK U V B Binf A Ainf hconn hX hrad hqstar
-      (by simpa [sourceK] using hactive_mem)
-      (by simpa [sourceK] using hstrict)
-      (by simpa [sourceK] using
-        NetLimitData.hatCageCompact (I := I) (X := X) hd P L pb r n)
-      (by simpa [sourceK] using
-        NetLimitData.hatCageSub (I := I) (X := X) hd P L pb r n)
-      (by
-        intro gamma
-        simpa [sourceK] using
-          NetLimitData.hat_source_cage_subset_normalChartAt_source_of_radius (I := I) (X := X) hd P L pb r n center
-            gamma (hcenter gamma) (hR gamma))
-      hVopen hB hA hBcont hAcont hid
-      (by simpa [sourceK] using hKU)
-      (by simpa [sourceK] using hKV)
+      ?_ ?_ ?_ ?_ hsource hVopen hB hA hBcont hAcont hid ?_ ?_
+  · exact hactive_mem
+  · exact hstrict
+  · exact NetLimitData.hatCageCompact (I := I) (X := X) hd P L pb r n
+  · exact NetLimitData.hatCageSub (I := I) (X := X) hd P L pb r n
+  · exact hKU
+  · exact hKV
 
 omit [Module.Finite ℝ E] in
 theorem uniform_hat_source_cage_subset_normalChartAt_source

@@ -541,7 +541,7 @@ theorem drvDJ_HNO_of_HNR {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
   refine RetainedCoreHistory.hnot_prefix_of_hnotK_HNF (t := fun n => (σ n : ℝ))
     (θ := fun n => 1 - 1 / ((n : ℝ) + 2)) (D := fun n => (n : ℝ) + 1) j recK yG (fun _ => le_rfl)
     (fun _ => le_rfl) ?_
-  exact hprod hC1 hC2 hCt σ hjt htj (Q := fun n => max ((n : ℝ) + 1) (Q n)) (T₀ := T₀K)
+  exact hprod (K := K) hC1 hC2 hCt σ hjt htj (Q := fun n => max ((n : ℝ) + 1) (Q n)) (T₀ := T₀K)
     (p := qK) (pF := fun n => q.rescale_P6N (c n) (hc n)) (recordsK := recK)
     (fun n i => (records (ind n) i).rescale_P6M (c n) (hc n)) (a₀ := a₀K) hHI hcanK
     (fun n i hi => (hδ n i hi).trans (min_le_left _ _))

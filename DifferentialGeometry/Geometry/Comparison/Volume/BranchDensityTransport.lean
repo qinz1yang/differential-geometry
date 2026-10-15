@@ -82,6 +82,14 @@ theorem curveDensity_intrinsicJacobi_eq_paramDensity
   rw [paramDensity_eq_curveDensity_intrinsicJacobi B htx]
   rfl
 
+private lemma hasDerivAt_mul_value_div_pow_one {f : ℝ → ℝ} {a : ℝ} {n : ℕ}
+    (hf : HasDerivAt f (a * f 1) 1) :
+    HasDerivAt (fun t : ℝ => f t / t ^ n) ((a - n) * f 1) 1 := by
+  have hd := hf.div (hasDerivAt_pow n (1 : ℝ)) (by simp)
+  apply hd.congr_deriv
+  simp only [one_pow, mul_one, div_one]
+  rw [sub_mul, mul_comm (f 1) (n : ℝ)]
+
 theorem hasDerivAt_paramDensity_radial_one
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) {x : E} (hx : x ∈ B.hom.source) :
@@ -96,22 +104,19 @@ theorem hasDerivAt_paramDensity_radial_one
   have hc := hasDerivAt_curveDensity_intrinsicJacobi B
     (u := (show TangentSpace I p from x)) hx
     (show Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I p) from chartModelBasis E)
-  have hden : (1 : ℝ) ^ Module.finrank ℝ E ≠ 0 := by simp
-  have hd := hc.div (hasDerivAt_pow (Module.finrank ℝ E) (1 : ℝ)) hden
   have hval : curveDensity g γ V 1 = paramDensity g B.hom x :=
     (paramDensity_eq_curveDensity_intrinsicJacobi B hx).symm
   have hd' : HasDerivAt (fun t : ℝ => curveDensity g γ V t / t ^ Module.finrank ℝ E)
       ((laplacian (LeviCivita g) g (branchEnergy g B)
           (expMapIntrinsic g hEnorm p (show TangentSpace I p from x)) -
         Module.finrank ℝ E) * paramDensity g B.hom x) 1 := by
-    apply hd.congr_deriv
-    simp only [one_pow, mul_one, div_one]
-    change _ * curveDensity g γ V 1 - curveDensity g γ V 1 * _ = _
+    apply (hasDerivAt_mul_value_div_pow_one (n := Module.finrank ℝ E) hc).congr_deriv
+    change (_ - (Module.finrank ℝ E : ℝ)) * curveDensity g γ V 1 = _
     rw [hval]
-    ring
   apply hd'.congr_of_eventuallyEq
+  have hcont : Continuous (fun t : ℝ => t • x) := continuous_id.smul continuous_const
   have hev : ∀ᶠ t : ℝ in 𝓝 1, t • x ∈ B.hom.source :=
-    (B.hom.open_source.preimage (by fun_prop)).mem_nhds (by
+    (B.hom.open_source.preimage hcont).mem_nhds (by
       simpa only [mem_preimage, one_smul] using hx)
   filter_upwards [hev, isOpen_Ioi.mem_nhds (zero_lt_one : (0 : ℝ) < 1)] with t ht hpos
   rw [curveDensity_intrinsicJacobi_eq_paramDensity B x ht, abs_of_pos hpos]

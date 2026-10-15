@@ -131,13 +131,7 @@ theorem ancientExtension_nonempty_of_halfLineAncientLimitFrontier {eps kappa sig
     {Phi : ℝ → ℝ} {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     {J : RealTimeInterval} (B : BackwardExtension L J)
     (h : HalfLineAncientLimitFrontier B) : Nonempty (AncientExtension B) := by
-  obtain ⟨g, hlim, hsol, hanc⟩ := h
-  obtain ⟨hg0, hagree, diagonal, hdiag, hconv⟩ := hlim
-  have hnormalized : PointedFlowScalarAtBase
-      (flowOfMetric ancientTimeInterval L.space g hsol) 1 :=
-    pointedFlowScalarAtBase_flowOfMetric hg0 hsol
-  have hcomplete := metricComplete_slice_of_ancientKappaSolution hsol hanc
-  have hsec := secLower_slice_of_ancientKappaSolution hsol hanc
+  obtain ⟨g, ⟨hg0, hagree, diagonal, hdiag, hconv⟩, hsol, hanc⟩ := h
   obtain ⟨C, hC⟩ := rmNormSq_le_of_ancientKappaSolution hsol hanc
   refine ⟨{ extension :=
               { solution := ({ base := { metric := g } } :
@@ -147,8 +141,8 @@ theorem ancientExtension_nonempty_of_halfLineAncientLimitFrontier {eps kappa sig
                 subseq := B.subseq ∘ diagonal
                 strictMono := B.strictMono.comp hdiag
                 convergence := hconv
-                complete := hcomplete
-                nonnegative := hsec
+                complete := metricComplete_slice_of_ancientKappaSolution hsol hanc
+                nonnegative := secLower_slice_of_ancientKappaSolution hsol hanc
                 compact_time_bound := fun a b hab hsub =>
                   ⟨C, fun t ht x => hC t (hsub ht) x⟩ }
             agrees := hagree
@@ -156,8 +150,8 @@ theorem ancientExtension_nonempty_of_halfLineAncientLimitFrontier {eps kappa sig
             strictMono := hdiag
             maps_agree := rfl
             ancient := hanc
-            normalized := hnormalized
-            global_rm := ⟨C, fun t ht x => hC t ht x⟩ }⟩
+            normalized := pointedFlowScalarAtBase_flowOfMetric hg0 hsol
+            global_rm := ⟨C, hC⟩ }⟩
 
 def HalfLineAncientExtensionFrontier (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
   ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →

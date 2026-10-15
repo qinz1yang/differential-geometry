@@ -1500,17 +1500,15 @@ private theorem intrinsicVelocityLift_window_of_junction_data
         ((Metric.ball v₀ rfin) ×ˢ Set.Ioo (-Tfin) Tfin) := by
       refine ContinuousOn.prodMk ?_ continuousOn_snd
       exact hz_cont_r.comp continuousOn_fst (fun x hx => hx.1)
-    have hΦ_cont'' : ContinuousOn Φ
-        ((Metric.ball ((x₀, w₀) : E × E) ρΦ) ×ˢ Set.Ioo (-Tfin) Tfin) :=
-      hΦ_cont.mono (Set.prod_mono (le_refl _)
-        (Set.Ioo_subset_Ioo (by linarith) (le_of_lt hTfin_lt_TΦ)))
     have hpair_maps : Set.MapsTo
         (fun vτ : TangentSpace I p × ℝ => ((z vτ.1, vτ.2) : (E × E) × ℝ))
         ((Metric.ball v₀ rfin) ×ˢ Set.Ioo (-Tfin) Tfin)
-        ((Metric.ball ((x₀, w₀) : E × E) ρΦ) ×ˢ Set.Ioo (-Tfin) Tfin) := by
+        ((Metric.ball ((x₀, w₀) : E × E) ρΦ) ×ˢ Set.Ioo (-TΦ) TΦ) := by
       intro vτ hvτ
-      exact ⟨hz_ball_r vτ.1 (hball_sub hvτ.1), hvτ.2⟩
-    exact hΦ_cont''.comp hpair_cont hpair_maps
+      exact ⟨hz_ball_r vτ.1 (hball_sub hvτ.1),
+        Set.Ioo_subset_Ioo (neg_le_neg (le_of_lt hTfin_lt_TΦ))
+          (le_of_lt hTfin_lt_TΦ) hvτ.2⟩
+    exact hΦ_cont.comp hpair_cont hpair_maps
   have hsymm_cont : ContinuousOn
       (extChartAt I.tangent (⟨α, (0 : E)⟩ : TangentBundle I M)).symm
       (extChartAt I.tangent (⟨α, (0 : E)⟩ : TangentBundle I M)).target :=

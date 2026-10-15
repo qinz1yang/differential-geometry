@@ -373,6 +373,15 @@ private lemma connectionDifferencePairing_covariantDerivative02_eval
             connectionDifference (I := I) g₁ g₀ x (Y x) ((LeviCivita (I := I) g₀).toFun (fun b => Z b) x (X x)))
       := by
   classical
+  have hcurry (s : ℕ) (T : Π b : M, Tensor0SSpace (s + 1) I b)
+      (b : M) (a : TangentSpace I b) (vs : Fin s → E) :
+      Tensor0SSpace.toModel (Tensor0SNabla.curriedSection I M T b a) vs =
+        Tensor0SSpace.toModel (T b)
+          (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b a) vs) := by
+    rw [Tensor0SNabla.curriedSection_apply (s := s) (T := T)]
+    simpa only [ContinuousLinearEquiv.symm_apply_apply] using
+      TensorMultilinear.tensor0S_curry_toModel_apply (I := I) (M := M)
+        (T := T b) (v0 := tangentSpaceModelContinuousLinearEquiv (I := I) b a) (vs := vs)
   set V : Π b : M, Tensor0SSpace 2 I b :=
     fun b => connectionDifferencePairing (I := I) g₁ g₀ b (om b) with hVdef
   have hV : TensorSectionMDiffAt (I := I) 2 V x :=
@@ -392,6 +401,22 @@ private lemma connectionDifferencePairing_covariantDerivative02_eval
       (IM := I) (IB := I)
       (b := id) (ϕ := fun y : M => Tensor0SNabla.curriedSection I M V y)
       (v := fun y : M => Y y) hCurried hY'
+  have hV_eval (b : M) (a c : TangentSpace I b) :
+      Tensor0SSpace.toModel (V b)
+        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b a)
+          (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b c)
+            (fun i => Fin.elim0 i))) =
+        om b (fun _ : Fin 1 => connectionDifference (I := I) g₁ g₀ b a c) := by
+    simp only [hVdef]
+    rw [Tensor0SSpace.toModel, tensor0SSpace_continuousLinearEquiv_apply]
+    rfl
+  have hW_eval (b : M) (c : TangentSpace I b) :
+      Tensor0SSpace.toModel (W₁ b)
+        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b c)
+          (fun i => Fin.elim0 i)) =
+        om b (fun _ : Fin 1 => connectionDifference (I := I) g₁ g₀ b (Y b) c) := by
+    change Tensor0SSpace.toModel (Tensor0SNabla.curriedSection I M V b (Y b)) _ = _
+    rw [hcurry 1 V, hV_eval]
   have hpeel1 := tensor0SCovariantDerivative_succ_consEval_peel
     (I := I) (M := M) g₀ 1 V hV Y (X x)
       ![tangentSpaceModelContinuousLinearEquiv (I := I) x (Z x)]
@@ -405,93 +430,17 @@ private lemma connectionDifferencePairing_covariantDerivative02_eval
         (fun b : M => om b (fun _ : Fin 1 => connectionDifference (I := I) g₁ g₀ b (Y b) (Z b))) x (X x) := by
     rw [tensor0SCovariantDerivative_zero_toModel_apply (I := I) (M := M) g₀
       (fun b : M => Tensor0SNabla.curriedSection I M W₁ b (Z b)) x (X x)]
-    rw [directionalDeriv_eq]
-    refine congrArg (fun f => (mfderiv I 𝓘(ℝ, ℝ) f x) (X x)) ?_
+    apply congrArg (fun f : M → ℝ => directionalDeriv (I := I) f x (X x))
     funext b
-    rw [scalarFn_eq_toModel_elim0 (I := I) (M := M)]
-    show Tensor0SSpace.toModel (Tensor0SNabla.curriedSection I M W₁ b (Z b))
-        (fun i => Fin.elim0 i) = _
-    rw [Tensor0SNabla.curriedSection_apply (s := 0) (T := W₁)]
-    rw [show Tensor0SSpace.toModel
-          (tensor0SCurry (I := I) (M := M) 0 b (W₁ b) (Z b))
-          (fun i => Fin.elim0 i) =
-        Tensor0SSpace.toModel (W₁ b)
-          (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b (Z b))
-            (fun i => Fin.elim0 i)) from by
-      simpa only [ContinuousLinearEquiv.symm_apply_apply] using
-        TensorMultilinear.tensor0S_curry_toModel_apply (I := I) (M := M)
-          (T := W₁ b)
-          (v0 := tangentSpaceModelContinuousLinearEquiv (I := I) b (Z b))
-          (vs := (fun i => Fin.elim0 i))]
-    change Tensor0SSpace.toModel (Tensor0SNabla.curriedSection I M V b (Y b))
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b (Z b))
-          (fun i => Fin.elim0 i)) = _
-    rw [Tensor0SNabla.curriedSection_apply (s := 1) (T := V)]
-    rw [show Tensor0SSpace.toModel
-          (tensor0SCurry (I := I) (M := M) 1 b (V b) (Y b))
-          (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b (Z b))
-            (fun i => Fin.elim0 i)) =
-        Tensor0SSpace.toModel (V b)
-          (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b (Y b))
-            (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b (Z b))
-              (fun i => Fin.elim0 i))) from by
-      simpa only [ContinuousLinearEquiv.symm_apply_apply] using
-        TensorMultilinear.tensor0S_curry_toModel_apply (I := I) (M := M)
-          (T := V b)
-          (v0 := tangentSpaceModelContinuousLinearEquiv (I := I) b (Y b))
-          (vs := Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b (Z b))
-            (fun i => Fin.elim0 i))]
-    simp only [hVdef]
-    rw [Tensor0SSpace.toModel, tensor0SSpace_continuousLinearEquiv_apply]
-    rfl
-  have hcorr2 : Tensor0SSpace.toModel (W₁ x)
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-          ((LeviCivita (I := I) g₀).toFun (fun b => Z b) x (X x)))
-          (fun i => Fin.elim0 i)) =
-      om x (fun _ : Fin 1 =>
-        connectionDifference (I := I) g₁ g₀ x (Y x) ((LeviCivita (I := I) g₀).toFun (fun b => Z b) x (X x)))
-      := by
-    have hW₁x : W₁ x = Tensor0SNabla.curriedSection I M V x (Y x) := rfl
-    rw [hW₁x, Tensor0SNabla.curriedSection_apply]
-    rw [show Tensor0SSpace.toModel
-          (tensor0SCurry (I := I) (M := M) 1 x (V x) (Y x))
-          (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-            ((LeviCivita (I := I) g₀).toFun (fun b => Z b) x (X x)))
-            (fun i => Fin.elim0 i)) =
-        Tensor0SSpace.toModel (V x)
-          (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (Y x))
-            (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-              ((LeviCivita (I := I) g₀).toFun (fun b => Z b) x (X x)))
-              (fun i => Fin.elim0 i))) from by
-      simpa only [ContinuousLinearEquiv.symm_apply_apply] using
-        TensorMultilinear.tensor0S_curry_toModel_apply (I := I) (M := M)
-          (T := V x)
-          (v0 := tangentSpaceModelContinuousLinearEquiv (I := I) x (Y x))
-          (vs := Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-            ((LeviCivita (I := I) g₀).toFun (fun b => Z b) x (X x)))
-            (fun i => Fin.elim0 i))]
-    simp only [hVdef]
-    rw [Tensor0SSpace.toModel, tensor0SSpace_continuousLinearEquiv_apply]
-    rfl
-  have hcorr1 : Tensor0SSpace.toModel (V x)
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-          ((LeviCivita (I := I) g₀).toFun (fun b => Y b) x (X x)))
-          (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (Z x))
-            (fun i => Fin.elim0 i))) =
-      om x (fun _ : Fin 1 =>
-        connectionDifference (I := I) g₁ g₀ x ((LeviCivita (I := I) g₀).toFun (fun b => Y b) x (X x)) (Z x))
-      := by
-    simp only [hVdef]
-    rw [Tensor0SSpace.toModel, tensor0SSpace_continuousLinearEquiv_apply]
-    rfl
+    rw [scalarFn_eq_toModel_elim0 (I := I) (M := M), hcurry 0 W₁, hW_eval]
   rw [hpeel1]
   rw [show (fun y : M => Tensor0SNabla.curriedSection I M V y (Y y)) = W₁ from rfl]
   rw [show (![tangentSpaceModelContinuousLinearEquiv (I := I) x (Z x)] : Fin 1 → E) =
       Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (Z x))
         (fun i => Fin.elim0 i) from by
     funext k; refine Fin.cases rfl (fun j => j.elim0) k]
-  rw [hpeel2, hbase, hcorr2, hcorr1]
-  ring
+  rw [hpeel2, hbase, hW_eval, hV_eval]
+  exact sub_right_comm _ _ _
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in

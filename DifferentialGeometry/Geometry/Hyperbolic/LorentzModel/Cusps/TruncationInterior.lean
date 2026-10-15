@@ -264,10 +264,10 @@ private theorem exists_diffeomorph_interior_retained_core
   refine ⟨A.trans ψ, ?_, ?_⟩
   · intro x hx
     change ψ (A x) = Tr.inclusion x.val
-    rw [hψ (A x) (by rw [hA]; exact hx), hA]
+    exact (hψ (A x) ((hA x).symm ▸ hx)).trans (hA x)
   · intro y hy
     change Tr.inclusion ((A.symm (ψ.symm y)).val) = y
-    rw [hAi, hψi y hy]
+    exact (hAi (ψ.symm y)).trans (hψi y hy)
 
 private theorem exists_complete_metric_interior_retained_core
     (H : FiniteVolumeHyperbolicModel) (e : QΓ ≃ₜ H.Carrier)
@@ -321,6 +321,17 @@ private theorem exists_complete_metric_interior_retained_core
       Geometry.Metric.edistOf_pullbackMetricCross H.metric ψ x y
   · exact hf
   · exact hfi
+
+private theorem exists_six_witnesses_append_of_third
+    {α : Sort*} {β : Sort*} {γ : Sort*} {δ : Sort*} {ε : Sort*} {ζ : ε → Sort*}
+    {p₁ p₂ p₃ p₄ p₅ p₆ p₇ : α → β → γ → δ → (x : ε) → ζ x → Prop}
+    (h : ∃ a b c d x y, p₁ a b c d x y ∧ p₂ a b c d x y ∧ p₃ a b c d x y ∧
+      p₄ a b c d x y ∧ p₅ a b c d x y ∧ p₆ a b c d x y)
+    (hV : ∀ a b c d x y, p₃ a b c d x y → p₇ a b c d x y) :
+    ∃ a b c d x y, p₁ a b c d x y ∧ p₂ a b c d x y ∧ p₃ a b c d x y ∧
+      p₄ a b c d x y ∧ p₅ a b c d x y ∧ p₆ a b c d x y ∧ p₇ a b c d x y := by
+  obtain ⟨a, b, c, d, x, y, hP, hQ, hR, hS, hT, hU⟩ := h
+  exact ⟨a, b, c, d, x, y, hP, hQ, hR, hS, hT, hU, hV a b c d x y hR⟩
 
 theorem exists_hyperbolicTruncation_with_complete_interior_of_translation_lattices
     (H : FiniteVolumeHyperbolicModel) (e : QΓ ≃ₜ H.Carrier)
@@ -391,9 +402,9 @@ theorem exists_hyperbolicTruncation_with_complete_interior_of_translation_lattic
             ∀ y ∈ e '' Topology.cylindricalCore
               (fun ξ => D.horoballCylinderMap hΓ ξ) (fun ξ => R ξ / 2),
                 Tr.inclusion ((ψ.symm y).val) = y) := by
-  obtain ⟨b, F, hK, A, Tr, σ, hcarrier, hinclusion, hcore, hcusp, hF, hFi⟩ :=
-    D.exists_hyperbolicTruncation_of_translation_lattices H e he hmetric a ha Λ hP R hR
-  exact ⟨b, F, hK, A, Tr, σ, hcarrier, hinclusion, hcore, hcusp, hF, hFi,
-    exists_complete_metric_interior_retained_core D H e he R hR Tr hcore⟩
+  exact exists_six_witnesses_append_of_third
+    (D.exists_hyperbolicTruncation_of_translation_lattices H e he hmetric a ha Λ hP R hR)
+    (fun _ _ _ _ Tr _ hcore =>
+      exists_complete_metric_interior_retained_core D H e he R hR Tr hcore)
 
 end DifferentialGeometry.CuspTruncation.FiniteCuspTruncation

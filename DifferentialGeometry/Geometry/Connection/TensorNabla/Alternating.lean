@@ -255,32 +255,22 @@ theorem alternating_secondCovDeriv_pullbackFiberwiseLinearEquiv
   have hW := (hTc.mdifferentiableAt (by norm_num)).clm_bundle_apply hY
   have hφx := (hφ x).mdifferentiableAt (by norm_num)
   have hPW := hW.alternating_bundle_comp hφx
-  have hTnear : ∀ᶠ y in 𝓝 x, MDifferentiableAt I
-      (I.prod 𝓘(ℝ, F₂ [⋀^Fin k]→L[ℝ] ℝ))
-      (fun z => (⟨z, T z⟩ : TotalSpace
-        (F₂ [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) F₂ V₂ ℝ (Bundle.Trivial M ℝ)))) y :=
+  have hTnear :=
     ((contMDiffAt_iff_contMDiffAt_nhds (n := 1) (by simp)).mp
       (hT.of_le (by norm_num))).mono (fun _ hy => hy.mdifferentiableAt (by simp))
   have heq : ∀ᶠ y in 𝓝 x, D U y (Y y) =
       (W y).compContinuousLinearMap (φ y).toContinuousLinearMap := by
     filter_upwards [hTnear] with y hy
     exact alternating_pullbackFiberwiseLinearEquiv φ hφ cov k hy (Y y)
-  have hleft : MDifferentiableAt I
-      (I.prod 𝓘(ℝ, F₁ [⋀^Fin k]→L[ℝ] ℝ))
-      (fun y => (⟨y, D U y (Y y)⟩ : TotalSpace
-        (F₁ [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) F₁ V₁ ℝ (Bundle.Trivial M ℝ)))) x := by
-    apply hPW.congr_of_eventuallyEq
-    filter_upwards [heq] with y hy
-    exact congrArg (fun v => (⟨y, v⟩ : TotalSpace
+  have hleft := hPW.congr_of_eventuallyEq (heq.mono (fun y hy =>
+    congrArg (fun v => (⟨y, v⟩ : TotalSpace
       (F₁ [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) F₁ V₁ ℝ (Bundle.Trivial M ℝ)))) hy
+      (Bundle.continuousAlternatingMap ℝ (Fin k) F₁ V₁ ℝ (Bundle.Trivial M ℝ)))) hy))
   have houter := D.isCovariantDerivativeOnUniv.congr_of_eventuallyEq
     hleft hPW Filter.univ_mem heq
   change D (fun y => D U y (Y y)) x X - D U x (base Y x X) = _
-  exact congrArg₂ (fun A B : V₁ x [⋀^Fin k]→L[ℝ] ℝ => A - B)
-    ((congrArg (fun A : TangentSpace I x →L[ℝ] (V₁ x [⋀^Fin k]→L[ℝ] ℝ) => A X)
+  exact congrArg₂ (fun A B => A - B)
+    ((congrArg (fun A => A X)
       houter).trans (alternating_pullbackFiberwiseLinearEquiv φ hφ cov k hW X))
     (alternating_pullbackFiberwiseLinearEquiv φ hφ cov k
       (hT.mdifferentiableAt (by norm_num)) (base Y x X))

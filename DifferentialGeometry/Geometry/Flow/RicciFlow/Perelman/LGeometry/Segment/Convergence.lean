@@ -218,6 +218,19 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
+private theorem tendsto_of_eventually_lt_add_of_le_liminf
+    (A : Nat → Real) (A0 : Real)
+    (hUpper : ∀ ε : Real, 0 < ε → ∀ᶠ k in atTop, A k < A0 + ε)
+    (hLow : A0 ≤ liminf A atTop)
+    (hAlo : IsBoundedUnder (· ≥ ·) atTop A) :
+    Tendsto A atTop (nhds A0) := by
+  refine tendsto_order.2 ⟨?_, ?_⟩
+  · intro c hc
+    exact eventually_lt_of_lt_liminf (hc.trans_le hLow) hAlo
+  · intro c hc
+    filter_upwards [hUpper (c - A0) (sub_pos.mpr hc)] with k hk
+    linarith only [hk]
+
 theorem FlowMetricConvergenceData.tendsto_lSegmentValue_of_timeH1
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
     {L : PointedFlowData.{u, uE, uH} (I := I) X.D}
@@ -416,10 +429,12 @@ theorem FlowMetricConvergenceData.tendsto_lSegmentValue_of_timeH1
   let : ChartedSpace H L.M := L.charted
   let : T2Space L.M := L.t2
   let : IsManifold I ∞ L.M := L.smooth
-  let : IsManifold I 1 L.M := inferInstance
+  let : IsManifold I 1 L.M := by
+    exact IsManifold.of_le (n := ∞)
+      (WithTop.coe_le_coe.mpr (show (1 : ℕ∞) ≤ ⊤ from le_top))
   let : SigmaCompactSpace L.M := L.sigmaCompact
   let : LocallyCompactSpace L.M := Manifold.locallyCompact_of_finiteDimensional I
-  let : RegularSpace L.M := inferInstance
+  let : RegularSpace L.M := instRegularSpaceOfWeaklyLocallyCompactSpaceOfR1Space
   let : PreconnectedSpace L.M := hLimPreconnected
   have hb : 0 ≤ b := ha.trans hab
   have habSq : a ^ 2 ≤ b ^ 2 := (sq_le_sq₀ ha hb).2 hab
@@ -473,12 +488,15 @@ theorem FlowMetricConvergenceData.tendsto_lSegmentValue_of_timeH1
       (X.term (subseq (co.φ k))).t2
     let : IsManifold I ∞ (X.term (subseq (co.φ k))).M :=
       (X.term (subseq (co.φ k))).smooth
-    let : IsManifold I 1 (X.term (subseq (co.φ k))).M := inferInstance
+    let : IsManifold I 1 (X.term (subseq (co.φ k))).M := by
+      exact IsManifold.of_le (n := ∞)
+        (WithTop.coe_le_coe.mpr (show (1 : ℕ∞) ≤ ⊤ from le_top))
     let : SigmaCompactSpace (X.term (subseq (co.φ k))).M :=
       (X.term (subseq (co.φ k))).sigmaCompact
     let : LocallyCompactSpace (X.term (subseq (co.φ k))).M :=
       Manifold.locallyCompact_of_finiteDimensional I
-    let : RegularSpace (X.term (subseq (co.φ k))).M := inferInstance
+    let : RegularSpace (X.term (subseq (co.φ k))).M :=
+      instRegularSpaceOfWeaklyLocallyCompactSpaceOfR1Space
     let : PreconnectedSpace (X.term (subseq (co.φ k))).M := hTermPreconnected k
     calc
       V k = (lLength (X.term (subseq (co.φ k))).S T
@@ -492,7 +510,7 @@ theorem FlowMetricConvergenceData.tendsto_lSegmentValue_of_timeH1
   have hUpper (ε : Real) (hε : 0 < ε) :
       ∀ᶠ k in atTop, A k < A0 + ε := by
     have h := FlowMetricConvergenceData.eventually_lSegmentValue_lt_lLength_add
-      (I := I) Phi R bf hSrc hTgt beta psi cLow hcLow
+      (I := I) (X := X) (L := L) (subseq := subseq) Phi R bf hSrc hTgt beta psi cLow hcLow
       hBound hCovTail co hTime hLMetric T (a ^ 2) (b ^ 2) (sq_nonneg a)
       habSq delta hDeltaC1 hBackRaw Ω hTermPreconnected
       (by
@@ -502,14 +520,13 @@ theorem FlowMetricConvergenceData.tendsto_lSegmentValue_of_timeH1
         exact hk q hq)
       hDeltaMap hε
     filter_upwards [h, hVal] with k hk hValK
-    have hk' : V k < ((A0 + ε : Real) : WithTop Real) := by
-      simpa only [V, A0, hDeltaAtt.2.1, hDeltaAtt.2.2.1] using hk
-    rw [hValK] at hk'
-    exact WithTop.coe_lt_coe.mp hk'
+    rw [hDeltaAtt.2.1, hDeltaAtt.2.2.1] at hk
+    change V k < ((A0 + ε : Real) : WithTop Real) at hk
+    rw [hValK] at hk
+    exact WithTop.coe_lt_coe.mp hk
   have hLsc : lRegularizedAction L.S T alphaLim a b ≤ liminf A atTop := by
-    simpa only [A] using
-      FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
-        (I := I) Phi R bf hSrc hTgt beta psi cLow hcLow
+    exact FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
+        (I := I) (X := X) (L := L) (subseq := subseq) Phi R bf hSrc hTgt beta psi cLow hcLow
         hBound hCovTail co hReg hLMetric T a b hab z0 alpha alphaLim
         u uLim hChart hRep hLimChart hLimRep Kc hKc
         hKChart huK hu hdu hBackSq
@@ -528,7 +545,7 @@ theorem FlowMetricConvergenceData.tendsto_lSegmentValue_of_timeH1
   let C : Real := -(2 * K0 / 3) *
     (b ^ 2 * Real.sqrt (b ^ 2) - a ^ 2 * Real.sqrt (a ^ 2))
   have hAloEv : ∀ᶠ k in atTop, C ≤ A k := by
-    filter_upwards [hScalar, hTermAtt] with k hScalarK hTermAttK
+    filter_upwards [hScalar, hVal] with k hScalarK hValK
     let : TopologicalSpace (X.term (subseq (co.φ k))).M :=
       (X.term (subseq (co.φ k))).topology
     let : ChartedSpace H (X.term (subseq (co.φ k))).M :=
@@ -537,56 +554,31 @@ theorem FlowMetricConvergenceData.tendsto_lSegmentValue_of_timeH1
       (X.term (subseq (co.φ k))).t2
     let : IsManifold I ∞ (X.term (subseq (co.φ k))).M :=
       (X.term (subseq (co.φ k))).smooth
-    let : IsManifold I 1 (X.term (subseq (co.φ k))).M := inferInstance
+    let : IsManifold I 1 (X.term (subseq (co.φ k))).M := by
+      exact IsManifold.of_le (n := ∞)
+        (WithTop.coe_le_coe.mpr (show (1 : ℕ∞) ≤ ⊤ from le_top))
     let : SigmaCompactSpace (X.term (subseq (co.φ k))).M :=
       (X.term (subseq (co.φ k))).sigmaCompact
     let : LocallyCompactSpace (X.term (subseq (co.φ k))).M :=
       Manifold.locallyCompact_of_finiteDimensional I
-    let : RegularSpace (X.term (subseq (co.φ k))).M := inferInstance
+    let : RegularSpace (X.term (subseq (co.φ k))).M :=
+      instRegularSpaceOfWeaklyLocallyCompactSpaceOfR1Space
     let : PreconnectedSpace (X.term (subseq (co.φ k))).M := hTermPreconnected k
-    have hAtt := hTermAttK
-    have hAttCurve : isFiniteActionLCurve (X.term (subseq (co.φ k))).S T (Ω k)
-        (a ^ 2) (b ^ 2)
-        (squareRootReparametrization (fun s ↦ Phi.map (co.φ k) (alpha k s))) := hAtt.1
-    have hAttInt : IntervalIntegrable
-        (lDensity (X.term (subseq (co.φ k))).S T
-          (squareRootReparametrization (fun s ↦ Phi.map (co.φ k) (alpha k s))))
-        volume (a ^ 2) (b ^ 2) := hAttCurve.2.2.1
-    have hAttGraph : ∀ s ∈ Icc (a ^ 2) (b ^ 2),
-        (squareRootReparametrization (fun r ↦ Phi.map (co.φ k) (alpha k r)) s, T - s) ∈ Ω k :=
-      hAttCurve.2.2.2
-    have hScalarCurve : ∀ s ∈ Icc (a ^ 2) (b ^ 2),
-        -K0 ≤ (X.term (subseq (co.φ k))).S.scalar (T - s)
-          (squareRootReparametrization (fun r ↦ Phi.map (co.φ k) (alpha k r)) s) :=
-      fun s hs ↦ hScalarK
-        (squareRootReparametrization (fun r ↦ Phi.map (co.φ k) (alpha k r)) s, T - s)
-        (hAttGraph s hs)
-    have hLower := lLength_ge_of_scalar_lower_bound (I := I) (X.term (subseq (co.φ k))).S
-      T (a ^ 2) (b ^ 2) K0 (sq_nonneg a) habSq
-      (squareRootReparametrization (fun s ↦ Phi.map (co.φ k) (alpha k s))) hScalarCurve hAttInt
-    rw [lLength_squareRootReparametrization_sq (I := I) (X.term (subseq (co.φ k))).S T
-      (fun s ↦ Phi.map (co.φ k) (alpha k s)) a b ha hb] at hLower
-    simpa only [C, A] using hLower
+    have hLower : (C : WithTop Real) ≤ V k :=
+      le_lSegmentValue_of_scalar_lower_bound (I := I) (X.term (subseq (co.φ k))).S
+        T K0 (Ω k) (sq_nonneg a) habSq hScalarK (Phi.map (co.φ k) x) (Phi.map (co.φ k) y)
+    exact WithTop.coe_le_coe.mp (hLower.trans_eq hValK)
   have hAlo : IsBoundedUnder (· ≥ ·) atTop A :=
     isBoundedUnder_of_eventually_ge hAloEv
-  have hA : Tendsto A atTop (nhds A0) := by
-    refine Metric.tendsto_atTop.2 fun ε hε ↦ ?_
-    have hlo : ∀ᶠ k in atTop, A0 - ε < A k :=
-      eventually_lt_of_lt_liminf
-        ((sub_lt_self A0 hε).trans_le hLow) hAlo
-    have hhi := hUpper ε hε
-    have hd : ∀ᶠ k in atTop, dist (A k) A0 < ε := by
-      filter_upwards [hlo, hhi] with k hklo hkhi
-      rw [Real.dist_eq]
-      exact abs_lt.2 ⟨by linarith only [hklo], by linarith only [hkhi]⟩
-    exact hd.exists_forall_of_atTop
+  have hA : Tendsto A atTop (nhds A0) :=
+    tendsto_of_eventually_lt_add_of_le_liminf A A0 hUpper hLow hAlo
   have hCoe : Tendsto (fun k ↦ (A k : WithTop Real)) atTop
       (nhds (A0 : WithTop Real)) :=
     WithTop.continuous_coe.continuousAt.tendsto.comp hA
   have hV : Tendsto V atTop (nhds V0) := by
     rw [hVal0]
     exact hCoe.congr' hVal.symm
-  simpa only [V, V0] using hV
+  exact hV
 
 end Sobolev
 

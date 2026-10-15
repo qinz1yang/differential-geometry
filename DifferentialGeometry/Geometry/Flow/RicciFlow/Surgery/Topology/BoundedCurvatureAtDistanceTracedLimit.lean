@@ -217,28 +217,13 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_trace
           θ₀ / (A i).flow.scalar (time i) (x i).val :=
         div_le_div_of_nonneg_right hθθ₀ (hQpos i).le
       exact hfirst.trans (sub_le_sub_left hdiv (time i))
-  have hbufR : ∀ R : ℝ, 0 < R → R < rho → ∃ r Amax θ : ℝ,
-      0 < r ∧ R + r < rho ∧ 1 ≤ Amax ∧ 0 < θ ∧ 6 * Ctime * (Amax * θ) ≤ 1 ∧
-      ∀ᶠ i in atTop,
-        IsCompact (riemannianClosedBallOf
-          (scaleMetric ((A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val)
-            (hQpos (ind i)) (L (ind i)).metric) (x (ind i)) (R + r)) ∧
-        (∀ y ∈ riemannianClosedBallOf
-          (scaleMetric ((A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val)
-            (hQpos (ind i)) (L (ind i)).metric) (x (ind i)) (R + r),
-          metricScalarAt (L (ind i)).metric y ≤
-            2 * (Amax * (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val)) ∧
-        ∃ first : Fin ((H (ind i)).eventCount + 1),
-          (∀ y ∈ riemannianClosedBallOf
-            (scaleMetric ((A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val)
-              (hQpos (ind i)) (L (ind i)).metric) (x (ind i)) (R + r),
-            Nonempty (BackwardPointTrace (H (ind i)).toHistory first
-              (Fin.last (H (ind i)).eventCount) (Fin.le_last first) y.val)) ∧
-          (H (ind i)).time first ≤
-            time (ind i) - θ / (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val := by
-    intro R hR hRrho
-    obtain ⟨r, Amax, θ, hrr, hrrho, hAmax, hθ, hbudget, hb⟩ := hbuf R hR hRrho
-    exact ⟨r, Amax, θ, hrr, hrrho, hAmax, hθ, hbudget, hind.tendsto_atTop.eventually hb⟩
+  have hbufR := fun (R : ℝ) (hR : 0 < R) (hRrho : R < rho) =>
+    (hbuf R hR hRrho).imp fun r hr =>
+      hr.imp fun Amax hA =>
+        hA.imp fun θ hθ =>
+          And.intro hθ.1 <| And.intro hθ.2.1 <| And.intro hθ.2.2.1 <|
+            And.intro hθ.2.2.2.1 <| And.intro hθ.2.2.2.2.1 <|
+              hind.tendsto_atTop.eventually hθ.2.2.2.2.2
   have hvol := RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scaled_tests
     Phi hPhi (fun i => H (ind i)) (fun i => time (ind i))
     (fun i => G (ind i)) (fun i => L (ind i)) (fun i => hinit (ind i))

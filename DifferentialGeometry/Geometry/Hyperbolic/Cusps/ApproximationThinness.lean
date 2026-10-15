@@ -337,35 +337,15 @@ theorem exists_depth_deck_displacement_lt_of_metric_approximation :
             ∃ γ : FundamentalGroup N (default : N), γ ≠ 1 ∧
               riemannianEDistOf (UniversalCover.liftedMetric (I := I)
                 (scaleMetric (1 / 4) (by norm_num) h)) x (γ • x) < ENNReal.ofReal δ := by
-  let _ : Inhabited M := ⟨x₀⟩
-  let _ : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  let _ : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace H M
-  let _ : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
-  let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
-  let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-  let gN := scaleMetric (-κ) (neg_pos.mpr hκ) g
-  let ĝ := UniversalCover.liftedMetric (I := I) gN
-  let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
-  let _ : IsManifold I 1 (UniversalCover M) :=
-    IsManifold.of_le (I := I) (M := UniversalCover M) (n := ∞) (by decide)
-  let _ : TopologicalSpace.MetrizableSpace (UniversalCover M) := Manifold.metrizableSpace I (UniversalCover M)
-  let _ : T3Space (UniversalCover M) := inferInstance
-  let _ : Bundle.RiemannianBundle (TangentSpace I : UniversalCover M → Type _) := ⟨ĝ.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle E₃ (TangentSpace I : UniversalCover M → Type _) :=
-    ⟨⟨ĝ.inner, ĝ.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  let _ : EMetricSpace (UniversalCover M) := EMetricSpace.ofRiemannianMetric I (UniversalCover M)
-  let _ : PseudoEMetricSpace (UniversalCover M) :=
-    (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
-  let _ : CompleteSpace (UniversalCover M) := hĝ.complete
-  dsimp only
-  intro i r D hfinite δ hδ
+  intro gN ĝ hĝ i ρ σ r D e hfinite δ hδ
   let V := riemannianVolumeMeasure 𝓘(ℝ, E₃) (Hyperboloid E₃) Hyperboloid.riemannianMetric
     (Metric.ball Hyperboloid.origin (δ / 2))
   have hV : 0 < V := Hyperboloid.riemannianVolumeMeasure_ball_pos Hyperboloid.origin (half_pos hδ)
   have hdepth := exists_depth_volume_closedBall_lt g hg κ hκ x₀ hsec i D hfinite δ hδ V hV
   obtain ⟨T, hT, hsmall⟩ := hdepth
   refine ⟨T, hT, ?_⟩
-  intro N topN chartN smoothN t2N sigmaN connN h hh y₀ hcurv Φ k ε hε ξ c t ht happrox
+  intro N topN chartN smoothN t2N sigmaN connN h hh y₀ hcurv Φ k ε hε
+    ξ P C c t ht happrox
   let p := normalizedUniversalCoverCuspCylinderMap g hg κ hκ x₀ hsec i D ξ (c, t)
   exact exists_deck_displacement_lt_of_small_volume_metric_approximation
     g h hh y₀ hcurv p hδ Φ (hg.closedEBall_isCompact p (4 * δ)) k hε happrox

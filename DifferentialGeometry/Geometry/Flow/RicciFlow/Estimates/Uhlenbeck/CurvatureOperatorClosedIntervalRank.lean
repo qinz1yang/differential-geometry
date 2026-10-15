@@ -101,7 +101,7 @@ theorem curvatureOperator_rank_spatially_constant_and_locally_constant_from_left
       (hR t ht x) (ι t x).toContinuousLinearMap
   have hevolution (t : ℝ) (ht : t ∈ Ioo 0 T) (x : M) :=
     (hcoveq t ht).symm ▸
-      ((hp t ht).2.2 A (fun s hs y => hA s (hsub hs) y) x).hasDerivAt
+      ((hp t ht).2.2 A (fun s hs y => hA s (hsub hs) y) x).hasDerivAt (f := fun s => A s x)
         (isOpen_Ioo.mem_nhds ht)
   have hrank := DifferentialGeometry.Analysis.Parabolic.curvatureOperator_rank_spatially_constant_and_locally_constant_from_left_on_Icc
       S.family.metric cov hT hg hcovsmooth hcovmetric A hApos hAcont hevolution
@@ -121,20 +121,18 @@ theorem curvatureOperator_rank_spatially_constant_and_locally_constant_from_left
     exact (hArank t ⟨ht.1.le, ht.2⟩ x).symm.trans
       ((hrank.1 t ht x y).trans (hArank t ⟨ht.1.le, ht.2⟩ y))
   · intro x s hs t ht hst
-    dsimp only
-    rw [← hArank s ⟨hs.1.le, hs.2⟩ x, ← hArank t ⟨ht.1.le, ht.2⟩ x]
-    exact hrank.2.1 x hs ht hst
+    exact (hArank s ⟨hs.1.le, hs.2⟩ x).symm.le.trans
+      ((hrank.2.1 x hs ht hst).trans (hArank t ⟨ht.1.le, ht.2⟩ x).le)
   · intro t ht x
     obtain ⟨ε, hε, hstable⟩ := hrank.2.2.1 t ht x
     refine ⟨ε, hε, ?_⟩
     intro s hs
-    have hsT : s ∈ Icc 0 T := ⟨by linarith [hε.2, hs.1], hs.2.trans ht.2⟩
-    rw [← hArank s hsT x, ← hArank t ⟨ht.1.le, ht.2⟩ x]
-    exact hstable s hs
+    have hsT : s ∈ Icc 0 T := ⟨(sub_nonneg.mpr hε.2).trans hs.1.le, hs.2.trans ht.2⟩
+    exact (hArank s hsT x).symm.trans
+      ((hstable s hs).trans (hArank t ⟨ht.1.le, ht.2⟩ x))
   · obtain ⟨δ, hδ, q, hq⟩ := hrank.2.2.2
     refine ⟨δ, hδ, q, ?_⟩
     intro t ht x
-    rw [← hArank t ⟨ht.1.le, ht.2.trans hδ.2⟩ x]
-    exact hq t ht x
+    exact (hArank t ⟨ht.1.le, ht.2.trans hδ.2⟩ x).symm.trans (hq t ht x)
 
 end DifferentialGeometry.PDE.RicciFlow

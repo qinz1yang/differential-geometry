@@ -255,30 +255,7 @@ theorem uniformHatIdOfComp
                     (D := D) (P := P) (L := L) (pb := pb) (r := r) (n := n)
                     (rho := rho) (hrho := hrho) hy).1.2.1)
                   (hstrict a b y hy)) x) < eps := by
-  let : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
-  let : ChartedSpace H (X.obj (L.φ n)).M := (X.obj (L.φ n)).charted
-  let : IsManifold I ∞ (X.obj (L.φ n)).M := (X.obj (L.φ n)).smooth
-  let : SigmaCompactSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).sigmaCompact
-  let : T2Space (X.obj (L.φ n)).M := (X.obj (L.φ n)).t2
-  let : T2Space (TangentBundle I (X.obj (L.φ n)).M) :=
-    (X.obj (L.φ n)).t2TangentBundle
-  let : ConnectedSpace (X.obj (L.φ n)).M := hconn
-  let : TopologicalSpace.MetrizableSpace (X.obj (L.φ n)).M :=
-    Manifold.metrizableSpace I (X.obj (L.φ n)).M
-  let : T3Space (X.obj (L.φ n)).M := inferInstance
-  let : RiemannianBundle
-      (fun x : (X.obj (L.φ n)).M => TangentSpace I x) :=
-    ⟨(X.obj (L.φ n)).metric.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle E
-      (fun x : (X.obj (L.φ n)).M => TangentSpace I x) :=
-    ⟨(X.obj (L.φ n)).metric.inner,
-      (X.obj (L.φ n)).metric.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let : MetricSpace (X.obj (L.φ n)).M :=
-    HopfRinow.riemMetricSpace (I := I) (M := (X.obj (L.φ n)).M)
-  let hcomplete :=
-    NetLimitData.sourceComplete (I := I) (X := X) hd P L n hX hconn
-  let pointsSeq :=
-    decodedCompPoints (I := I) (X.obj (L.φ n)).metric center B A
+  intro hcomplete pointsSeq
   exact
     NetLimitData.uniformHatIdOn (I := I) (X := X) hd P L pb r n rho hrho join
       pointsSeq pSeq radSeq hconn hcomplete hrad hqstar

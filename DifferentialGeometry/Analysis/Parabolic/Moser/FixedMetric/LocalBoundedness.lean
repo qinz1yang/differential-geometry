@@ -1009,13 +1009,11 @@ theorem localizedSpacetimeRpowNorm_inv_reverse_holder_of_supersolution
     rho v 2 a τ t₁ 0
   let N := localizedSpacetimeRpowNorm (I := I) (M := M)
     (spatialMoserCutoff rho 0) f p a t₁
-  let S := B ^ (2 / p) * D ^ (1 / p)
+  let S := B ^ (2 / p) * N
   change localizedSpacetimeRpowNorm (I := I) (M := M) inner f q c d ≤
     (B ^ (2 : ℝ)) ^ (1 / p - 1 / q) * N
-  have hf : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun z : ℝ × M => f z.1 z.2) := by
-    simpa only [f, Real.rpow_neg_one] using
-      contMDiff_rpow_of_pos hu hpos (-1 : ℝ)
+  have hf : Continuous (fun z : ℝ × M => f z.1 z.2) :=
+    hu.continuous.inv₀ (fun z => (hpos z.1 z.2).ne')
   have hfpos : ∀ t x, 0 < f t x := fun t x => inv_pos.mpr (hpos t x)
   have hD_eq : D = localizedSpacetimeRpowMoment (I := I) (M := M)
       (spatialMoserCutoff rho 0) f p a t₁ :=
@@ -1024,51 +1022,46 @@ theorem localizedSpacetimeRpowNorm_inv_reverse_holder_of_supersolution
         (p := -p) (τ := τ) (haτ.le.trans hτt₁)).trans
       (localizedSpacetimeRpowMoment_inv (I := I) (M := M)
         (spatialMoserCutoff rho 0) u p a t₁).symm
-  have hD : 0 < D := by
-    rw [hD_eq]
-    exact localizedSpacetimeRpowMoment_pos (I := I) (M := M)
-      (spatialMoserCutoff rho 0) f hf.continuous hfpos p a t₁ hmeasure
+  have hDroot : D ^ (1 / p) = N :=
+    congrArg (fun r : ℝ => r ^ (1 / p)) hD_eq
+  have hN : 0 < N :=
+    Real.rpow_pos_of_pos
+      (localizedSpacetimeRpowMoment_pos (I := I) (M := M)
+        (spatialMoserCutoff rho 0) f hf hfpos p a t₁ hmeasure) _
   have hB : 0 < B := Real.exp_pos _
   have hS : 0 < S := mul_pos
-    (Real.rpow_pos_of_pos hB _) (Real.rpow_pos_of_pos hD _)
+    (Real.rpow_pos_of_pos hB _) hN
   have hpoint : ∀ t ∈ Icc c d, ∀ x, inner.toFun x ≠ 0 → f t x ≤ S := by
     intro t ht x hx
     have htInterior : t ∈ Ioo τ t₁ :=
       ⟨hτc.trans_le ht.1, ht.2.trans_lt hdt₁⟩
-    change (u t x)⁻¹ ≤ B ^ (2 / p) * D ^ (1 / p)
-    exact reciprocal_local_boundedness_of_supersolution_rpow
-      (I := I) (M := M) g hdim rho u hu hpos hp haτ hτt₁ hpde
-        t htInterior x (hinner x hx)
+    calc
+      f t x ≤ B ^ (2 / p) * D ^ (1 / p) :=
+        reciprocal_local_boundedness_of_supersolution_rpow
+          (I := I) (M := M) g hdim rho u hu hpos hp haτ hτt₁ hpde
+            t htInterior x (hinner x hx)
+      _ = S := congrArg (fun r : ℝ => B ^ (2 / p) * r) hDroot
   have hinterpolation := localizedSpacetimeRpowNorm_le_of_bound_on_cutoff
-    (I := I) (M := M) inner f hf.continuous hfpos hp hpq hcd hS hpoint
+    (I := I) (M := M) inner f hf hfpos hp hpq hcd hS hpoint
   have hmono : localizedSpacetimeRpowNorm (I := I) (M := M) inner f p c d ≤ N :=
     localizedSpacetimeRpowNorm_mono_measure
-      (I := I) (M := M) f hf.continuous hfpos hp hac hdt₁.le hcutoff
+      (I := I) (M := M) f hf hfpos hp hac hdt₁.le hcutoff
   have hratio : 0 ≤ p / q := div_nonneg hp.le (hp.trans_le hpq).le
   have hinnerNorm : 0 ≤
       localizedSpacetimeRpowNorm (I := I) (M := M) inner f p c d :=
     localizedSpacetimeRpowNorm_nonneg (I := I) (M := M)
       inner f (fun t x => (hfpos t x).le) p c d
-  have hN : 0 < N := by
-    dsimp only [N, localizedSpacetimeRpowNorm]
-    rw [← hD_eq]
-    exact Real.rpow_pos_of_pos hD _
   have hfirst :
       localizedSpacetimeRpowNorm (I := I) (M := M) inner f p c d ^ (p / q) ≤
         N ^ (p / q) := Real.rpow_le_rpow hinnerNorm hmono hratio
-  have hDroot : D ^ (1 / p) = N := by
-    dsimp only [N, localizedSpacetimeRpowNorm]
-    rw [← hD_eq]
   calc
     localizedSpacetimeRpowNorm (I := I) (M := M) inner f q c d ≤
         localizedSpacetimeRpowNorm (I := I) (M := M) inner f p c d ^ (p / q) *
           S ^ (1 - p / q) := hinterpolation
     _ ≤ N ^ (p / q) * S ^ (1 - p / q) :=
       mul_le_mul_of_nonneg_right hfirst (Real.rpow_nonneg hS.le _)
-    _ = (B ^ (2 : ℝ)) ^ (1 / p - 1 / q) * N := by
-      dsimp only [S]
-      rw [hDroot]
-      exact rpow_reverse_holder_constant_mul hB hN hp hpq
+    _ = (B ^ (2 : ℝ)) ^ (1 / p - 1 / q) * N :=
+      rpow_reverse_holder_constant_mul hB hN hp hpq
 
 end DifferentialGeometry.Analysis.Parabolic.Moser
 

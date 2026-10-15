@@ -234,6 +234,36 @@ theorem eventually_nonempty_boundaryPacketsBFR_of_no_threshold_IDX2
   exact ⟨W, hW, g, B, fun n => (hB n).1, fun n => (hB n).2.1, fun n => (hB n).2.2,
     t15.2.2.2.2.2 T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S W g B (fun n => (hB n).1) (fun n => (hB n).2.1)⟩
 
+private theorem boundaryCounterexampleSequence_consumer_IDX2
+    (K : ℕ) (A : ℝ → ℝ) (δ₀ : ℝ) (hδ₀ : 0 < δ₀)
+    (Good : ∀ (W : CompactCarrier.{0}) (g : SmoothRiemannianMetric W.model W.Carrier) (w : ℝ),
+      NearlyCuspidalBoundary W g K w → Prop)
+    (h : ¬ ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
+      ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
+        (g : SmoothRiemannianMetric W.model W.Carrier) (B : NearlyCuspidalBoundary W g K w₀),
+        boundaryVolumeCollapsed W g w₀ → curvatureDerivativesControlled g K A w₀ →
+        Good W g w₀ B)
+    {Q : ∀ (W : ℕ → CompactCarrier.{0}) (hW : ∀ n, ConnectedSpace (W n).Carrier)
+      (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
+      (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δ₀ (n + 1))),
+      Prop}
+    (hQ : ∀ (W : ℕ → CompactCarrier.{0}) (hW : ∀ n, ConnectedSpace (W n).Carrier)
+      (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
+      (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δ₀ (n + 1))),
+      (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δ₀ (n + 1))) →
+      (∀ n, curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))) →
+      Q W hW g B) :
+    ∃ (W : ℕ → CompactCarrier.{0}) (hW : ∀ n, ConnectedSpace (W n).Carrier)
+      (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
+      (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δ₀ (n + 1))),
+      (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δ₀ (n + 1))) ∧
+      (∀ n, curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))) ∧
+      (∀ n, ¬ Good (W n) (g n) (boundaryCounterexampleRatio δ₀ (n + 1)) (B n)) ∧ Q W hW g B := by
+  rcases exists_boundary_counterexample_sequence_of_no_threshold.{0} K A hδ₀ Good h with
+    ⟨W, hW, g, B, hB⟩
+  exact ⟨W, hW, g, B, fun n => (hB n).1, fun n => (hB n).2.1, fun n => (hB n).2.2,
+    hQ W hW g B (fun n => (hB n).1) (fun n => (hB n).2.1)⟩
+
 /-- **T3B at BBR03's counterexample sequence** (lane BDRY-IDX2): the statement of
 `lc88_boundary_packets_BFR_BCG5_IDX2` with the sequence replaced by the one BBR03 produces: for
 every certificate `Good` without a nonempty-boundary threshold, a connected counterexample sequence
@@ -509,13 +539,9 @@ theorem lc88_boundary_packets_BFR_of_no_threshold_IDX2
   refine ⟨εr, δ', Λ', t15.1, t15.2.1, t15.2.2.1, t15.2.2.2.1, t15.2.2.2.2.1,
     fun T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S Good h => ?_⟩
   -- BBR03's counterexample sequence (universe `0`) at the ratios `δ_{n+1}` for THIS `δ₀`
-  refine (exists_boundary_counterexample_sequence_of_no_threshold.{0} K A hδ₀ Good h).elim
-    fun W x1 => ?_
-  refine x1.elim fun hW x2 => ?_
-  refine x2.elim fun g x3 => ?_
-  refine x3.elim fun B hB => ?_
+  refine boundaryCounterexampleSequence_consumer_IDX2 K A δ₀ hδ₀ Good h ?_
+  intro W hW g B hcollapsed hderivatives
   let _ : ∀ n, ConnectedSpace (W n).Carrier := hW
-  exact ⟨W, hW, g, B, fun n => (hB n).1, fun n => (hB n).2.1, fun n => (hB n).2.2,
-    t15.2.2.2.2.2 T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S W g B (fun n => (hB n).1) (fun n => (hB n).2.1)⟩
+  exact t15.2.2.2.2.2 T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S W g B hcollapsed hderivatives
 
 end DifferentialGeometry.Geometry.Collapse

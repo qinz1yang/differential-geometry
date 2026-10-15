@@ -120,14 +120,20 @@ theorem SpatialNeck.exists_minimizingArms_of_locally_separating_centralSphere
   set sQ := Real.sqrt (metricScalarAt g x) with hsQdef
   have hsQ : 0 < sQ := Real.sqrt_pos.mpr nk.Q_pos
   set ell := D / sQ with hell
-  have hellpos : 0 < ell := div_pos (by linarith) hsQ
+  have hDpos : 0 < D := lt_of_lt_of_le (by norm_num : (0 : ℝ) < 28) hD
+  have hellpos : 0 < ell := div_pos hDpos hsQ
+  have hr3 : 3 * ell < r := hr
+  have hrpos : 0 < r := (mul_pos (by norm_num : (0 : ℝ) < 3) hellpos).trans hr3
+  have hD7 : 7 < D := lt_of_lt_of_le (by norm_num : (7 : ℝ) < 28) hD
   obtain ⟨a, ha, hpU, hpx⟩ :=
-    exists_arm_point_mem_side nk (by linarith) hK hU hV hUV hcover hyU hy hy'
+    exists_arm_point_mem_side nk hD7 hK hU hV hUV hcover hyU hy hy'
   obtain ⟨b, hb, hqV, hqx⟩ :=
-    exists_arm_point_mem_side nk (by linarith) hK hV hU hUV.symm
+    exists_arm_point_mem_side nk hD7 hK hV hU hUV.symm
       (by rw [union_comm]; exact hcover) hzV hz hz'
   set p := a.point ell with hp
   set q := b.point ell with hq
+  have hpx : riemannianEDistOf g x p = ENNReal.ofReal ell := hpx
+  have hqx : riemannianEDistOf g x q = ENNReal.ofReal ell := hqx
   have hpq : riemannianEDistOf g p q ≤ ENNReal.ofReal (2 * ell) := by
     calc riemannianEDistOf g p q ≤ riemannianEDistOf g p x + riemannianEDistOf g x q :=
           riemannianEDistOf_triangle g p x q
@@ -135,8 +141,8 @@ theorem SpatialNeck.exists_minimizingArms_of_locally_separating_centralSphere
           rw [riemannianEDistOf_comm g p x, hpx, hqx]
       _ = ENNReal.ofReal (2 * ell) := by
           rw [← ENNReal.ofReal_add hellpos.le hellpos.le]
-          ring_nf
-  have hrl : 0 < r - ell := by linarith
+          exact congrArg ENNReal.ofReal (two_mul ell).symm
+  have hrl : 0 < r - ell := by linarith only [hr3, hellpos]
   have hKp : IsCompact (riemannianClosedBallOf g p (r - ell)) := by
     refine hK.of_isClosed_subset (isClosed_riemannianClosedBallOf g p _) ?_
     intro w hw
@@ -144,18 +150,20 @@ theorem SpatialNeck.exists_minimizingArms_of_locally_separating_centralSphere
     change riemannianEDistOf g x w ≤ ENNReal.ofReal r
     calc riemannianEDistOf g x w ≤ riemannianEDistOf g x p + riemannianEDistOf g p w :=
           riemannianEDistOf_triangle g x p w
-      _ ≤ ENNReal.ofReal ell + ENNReal.ofReal (r - ell) := by rw [hpx]; gcongr
+      _ ≤ ENNReal.ofReal ell + ENNReal.ofReal (r - ell) :=
+          add_le_add hpx.le hw
       _ = ENNReal.ofReal r := by
           rw [← ENNReal.ofReal_add hellpos.le hrl.le]
-          ring_nf
+          congr 1
+          ring
   have hpq' : riemannianEDistOf g p q < ENNReal.ofReal (r - ell) :=
-    hpq.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hrl).mpr (by linarith))
+    hpq.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hrl).mpr (by linarith only [hr3]))
   obtain ⟨γ, hγ0, hγ1, hγs, hγmin⟩ :=
     exists_distance_parametrized_minimizer_of_isCompact_riemannianClosedBall g p q hpq' hKp
   have hfin : riemannianEDistOf g p q ≠ ⊤ := ne_top_of_lt hpq'
   set L := (riemannianEDistOf g p q).toReal with hLdef
   have hL0 : 0 ≤ L := ENNReal.toReal_nonneg
-  have hL2 : L ≤ 2 * ell := ENNReal.toReal_le_of_le_ofReal (by positivity) hpq
+  have hL2 : L ≤ 2 * ell := ENNReal.toReal_le_of_le_ofReal (mul_nonneg (by norm_num) hellpos.le) hpq
   have h0L : (0 : ℝ) ∈ Icc 0 L := ⟨le_rfl, hL0⟩
   have hLL : L ∈ Icc 0 L := ⟨hL0, le_rfl⟩
   have hcross : ∃ s ∈ Icc 0 L, γ s ∈ S := by
@@ -172,7 +180,7 @@ theorem SpatialNeck.exists_minimizingArms_of_locally_separating_centralSphere
         _ = ENNReal.ofReal (ell + s) := by
             rw [hpx, hps, ENNReal.ofReal_add hellpos.le hs.1]
         _ < ENNReal.ofReal r :=
-            (ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr (by linarith [hs.2])
+            (ENNReal.ofReal_lt_ofReal_iff hrpos).mpr (by linarith only [hs.2, hL2, hr3])
     have hpre : IsPreconnected (γ '' Icc 0 L) := isPreconnected_Icc.image _ hγs.continuousOn
     rcases hpre.subset_or_subset hU hV hUV hsub with hT | hT
     · exact disjoint_left.mp hUV (hT ⟨L, hLL, hγ1⟩) hqV
@@ -186,26 +194,33 @@ theorem SpatialNeck.exists_minimizingArms_of_locally_separating_centralSphere
     exact h
   have hwq : riemannianEDistOf g (γ s) q = ENNReal.ofReal (L - s) := by
     have h := hγmin s hs L hLL
-    rw [hγ1, abs_sub_comm, abs_of_nonneg (by linarith [hs.2])] at h
+    rw [hγ1, abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr hs.2)] at h
     exact h
-  have h7 : (0 : ℝ) ≤ 7 / sQ := by positivity
+  have h7 : (0 : ℝ) ≤ 7 / sQ := div_nonneg (by norm_num) hsQ.le
   have hle1 : ell ≤ 7 / sQ + s := by
     apply ofReal_le_of_le_add h7 hs.1
     calc ENNReal.ofReal ell = riemannianEDistOf g x p := hpx.symm
       _ ≤ riemannianEDistOf g x (γ s) + riemannianEDistOf g (γ s) p :=
           riemannianEDistOf_triangle g x (γ s) p
-      _ ≤ ENNReal.ofReal (7 / sQ) + ENNReal.ofReal s := by rw [hws]; gcongr
+      _ ≤ ENNReal.ofReal (7 / sQ) + ENNReal.ofReal s :=
+          add_le_add hwx hws.le
   have hle2 : ell ≤ 7 / sQ + (L - s) := by
-    apply ofReal_le_of_le_add h7 (by linarith [hs.2])
+    apply ofReal_le_of_le_add h7 (sub_nonneg.mpr hs.2)
     calc ENNReal.ofReal ell = riemannianEDistOf g x q := hqx.symm
       _ ≤ riemannianEDistOf g x (γ s) + riemannianEDistOf g (γ s) q :=
           riemannianEDistOf_triangle g x (γ s) q
-      _ ≤ ENNReal.ofReal (7 / sQ) + ENNReal.ofReal (L - s) := by rw [hwq]; gcongr
+      _ ≤ ENNReal.ofReal (7 / sQ) + ENNReal.ofReal (L - s) :=
+          add_le_add hwx hwq.le
   have h14 : 2 * (7 / sQ) ≤ ell / 2 := by
-    rw [hell, div_div, mul_div_assoc', div_le_div_iff₀ hsQ (by positivity)]
-    nlinarith
+    have h : (14 : ℝ) ≤ D / 2 := by linarith only [hD]
+    calc
+      2 * (7 / sQ) = 14 / sQ := by ring
+      _ ≤ (D / 2) / sQ := div_le_div_of_nonneg_right h hsQ.le
+      _ = ell / 2 := by rw [hell]; ring
   have hdpq : metricDistance g p q = L := rfl
-  have hw : 3 / 2 * ell ≤ metricDistance g p q := by rw [hdpq]; linarith
+  have hw : 3 / 2 * ell ≤ metricDistance g p q := by
+    rw [hdpq]
+    linarith only [hle1, hle2, h14]
   refine ⟨![a, b], fun _ => ell, ?_, ?_, ?_⟩
   · intro j
     fin_cases j
@@ -213,21 +228,20 @@ theorem SpatialNeck.exists_minimizingArms_of_locally_separating_centralSphere
     · exact ⟨hellpos, hb⟩
   · intro j
     have hmul : sQ * ell = D := by
-      rw [hell]
-      field_simp
+      rw [hell, mul_comm, div_mul_cancel₀ _ hsQ.ne']
     change sQ * ell ∈ Icc D (2 * D)
     rw [hmul]
-    exact ⟨le_rfl, by linarith⟩
+    exact ⟨le_rfl, by linarith only [hD]⟩
   · change Real.pi / 2 ≤ comparisonAngle ell ell (metricDistance g p q)
     refine le_of_not_gt fun hlt => ?_
     have hpos := Real.arccos_lt_pi_div_two.mp hlt
     have hnum : ell ^ 2 + ell ^ 2 - metricDistance g p q ^ 2 ≤ 0 := by
-      have h1 : 0 ≤ 3 / 2 * ell := by positivity
+      have h1 : 0 ≤ 3 / 2 * ell := mul_nonneg (by norm_num) hellpos.le
       have h2 := mul_self_le_mul_self h1 hw
-      nlinarith
-    have hden : 0 ≤ 2 * ell * ell := by positivity
+      linear_combination h2 + (1 / 4) * sq_nonneg ell
+    have hden : 0 ≤ 2 * ell * ell := mul_nonneg (mul_nonneg (by norm_num) hellpos.le) hellpos.le
     have hnp := div_nonpos_of_nonpos_of_nonneg hnum hden
-    linarith
+    exact (not_lt_of_ge hnp) hpos
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 

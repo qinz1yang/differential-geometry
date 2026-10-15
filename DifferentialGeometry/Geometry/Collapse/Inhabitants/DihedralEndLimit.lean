@@ -421,9 +421,16 @@ theorem exists_dihedralEnd_nativeCharts (ε : ℝ) (hε : 0 < ε) (L c : ℕ →
         change dihedralEndMap (L i) (hL i) b (A i)
           (dihedralOddShearDiffeomorph σ (c i - cInf)
             (dihedralEndProjection (sphereCylinderRechartDiffeomorph (σ, cInf)))) = _
-        rw [dihedralOddShearDiffeomorph_anchor]
+        have hshear :
+            dihedralOddShearDiffeomorph σ (c i - cInf)
+              (dihedralEndProjection (sphereCylinderRechartDiffeomorph (σ, cInf))) =
+            dihedralEndProjection
+              (sphereCylinderRechartDiffeomorph (σ, cInf + (c i - cInf))) := by
+          apply dihedralOddShearDiffeomorph_anchor
         have ht : cInf + (c i - cInf) = c i := by ring
-        rw [ht]
+        exact congrArg (dihedralEndMap (L i) (hL i) b (A i))
+          (hshear.trans (congrArg (fun t : ℝ =>
+            dihedralEndProjection (sphereCylinderRechartDiffeomorph (σ, t))) ht))
   refine ⟨jm, hanchor, ?_⟩
   intro r hr
   let U : TopologicalSpace.Opens dihedralEndCarrier := ⟨Metric.ball p r, Metric.isOpen_ball⟩

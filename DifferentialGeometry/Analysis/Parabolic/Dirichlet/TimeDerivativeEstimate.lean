@@ -184,14 +184,16 @@ private theorem exists_uniform_lp_weak_time_deriv_norm_le_initial_of_cutoff
         (∑ i, ∑ j, lpNorm (fun p => (ρ p)⁻¹ * DA i j p) ∞ ν * (Q i * ‖f₀‖)) +
         (∑ i, lpNorm (fun p => (ρ p)⁻¹ * C i p) ∞ ν * (Q i * ‖f₀‖)) +
         lpNorm (fun p => (ρ p)⁻¹ * (C₀ p - fderiv ℝ ρ p (1, 0))) ∞ ν * (P * ‖f₀‖) := by
-      gcongr
-      · exact lpNorm_nonneg
-      · exact hHnorm _ _
-      · exact lpNorm_nonneg
-      · exact hVnorm _
-      · exact lpNorm_nonneg
-      · exact hVnorm _
-      · exact lpNorm_nonneg
+      exact add_le_add
+        (add_le_add
+          (add_le_add
+            (Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ =>
+              mul_le_mul_of_nonneg_left (hHnorm i j) lpNorm_nonneg)
+            (Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ =>
+              mul_le_mul_of_nonneg_left (hVnorm i) lpNorm_nonneg))
+          (Finset.sum_le_sum fun i _ =>
+            mul_le_mul_of_nonneg_left (hVnorm i) lpNorm_nonneg))
+        (mul_le_mul_of_nonneg_left hUnorm lpNorm_nonneg)
     _ = K * ‖f₀‖ := by
       have hfactor {ι : Type} [Fintype ι]
           (a b : ι → ι → ℝ) (c : ι → ℝ) (d s p r : ℝ) (q : ι → ℝ) :

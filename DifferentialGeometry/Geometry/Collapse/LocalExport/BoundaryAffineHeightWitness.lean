@@ -101,8 +101,8 @@ theorem exists_axis_witness_BCG7 {X Y : Type*} [MetricSpace X] [MetricSpace Y] {
     WithLp.toLp 2 ((ψ.toFun x).fst + L • v₀, (ψ.toFun x).snd) with hT
   have hεi : 10000 ≤ ε⁻¹ := by
     rw [le_inv_comm₀ (by norm_num) hεpos]
-    linarith
-  have hxb : x ∈ ball p ε⁻¹ := mem_ball.mpr (by linarith)
+    linarith only [hε]
+  have hxb : x ∈ ball p ε⁻¹ := mem_ball.mpr (by linarith only [hx, hLr, hL, hεi])
   have hTx : dist T (ψ.toFun x) = L := by
     rw [dist_toLp_of_snd_eq_BCG7 T (ψ.toFun x) rfl]
     change dist ((ψ.toFun x).fst + L • v₀) (ψ.toFun x).fst = L
@@ -111,7 +111,7 @@ theorem exists_axis_witness_BCG7 {X Y : Type*} [MetricSpace X] [MetricSpace Y] {
   have hxq := (abs_le.mp (ψ.radial_error x hxb)).2
   have hTq : dist T (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin m)), a)) < ε⁻¹ - ε := by
     have := dist_triangle T (ψ.toFun x) (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin m)), a))
-    linarith
+    linarith only [this, hTx, hxq, hx, hLr, hε, hεi]
   obtain ⟨y, hyb, hTy⟩ := ψ.coverage_witness T hTq
   have hdist := ψ.distortion x hxb y hyb
   have hψ1 := dist_triangle (ψ.toFun x) T (ψ.toFun y)
@@ -120,12 +120,12 @@ theorem exists_axis_witness_BCG7 {X Y : Type*} [MetricSpace X] [MetricSpace Y] {
   rw [dist_comm (ψ.toFun y) T] at hψ2
   have hψ3 : |dist x y - L| ≤ 3 * ε := by
     rw [abs_le] at hdist ⊢
-    constructor <;> linarith
+    constructor <;> linarith only [hdist.1, hdist.2, hψ1, hψ2, hTx, hTy]
   refine ⟨y, ?_, hψ3, ?_⟩
   · have h1 := dist_triangle y x p
     rw [dist_comm y x] at h1
     have h2 := (abs_le.mp hψ3).2
-    linarith
+    linarith only [h1, h2, hx]
   · have hsplit : (ψ.toFun y).fst - (ψ.toFun x).fst = L • v₀ + ((ψ.toFun y).fst - T.fst) := by
       change (ψ.toFun y).fst - (ψ.toFun x).fst =
         L • v₀ + ((ψ.toFun y).fst - ((ψ.toFun x).fst + L • v₀))
@@ -140,7 +140,7 @@ theorem exists_axis_witness_BCG7 {X Y : Type*} [MetricSpace X] [MetricSpace Y] {
         rw [← dist_eq_norm]
         exact WithLp.dist_fst_le _ _
       rw [dist_comm] at hTy
-      linarith
+      linarith only [h1, h2, hTy, hεpos]
     rw [hsplit, map_add, PiLp.add_apply, hAe, add_sub_cancel_left]
     exact herr
 

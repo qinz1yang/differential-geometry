@@ -44,6 +44,41 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
+private theorem exists_pos_two_imp_lc88
+    {P Q : ℝ → ℝ → Prop}
+    (h : ∃ a : ℝ, 0 < a ∧ ∃ b : ℝ, 0 < b ∧ P a b)
+    (f : ∀ a b, P a b → Q a b) :
+    ∃ a : ℝ, 0 < a ∧ ∃ b : ℝ, 0 < b ∧ Q a b := by
+  rcases h with ⟨a, ha, b, hb, hP⟩
+  exact ⟨a, ha, b, hb, f a b hP⟩
+
+private theorem exists_pos_four_imp_lc88
+    {P Q : ℝ → ℝ → ℝ → ℝ → Prop}
+    (h : ∃ a : ℝ, 0 < a ∧ ∃ b : ℝ, 0 < b ∧
+      ∃ c : ℝ, 0 < c ∧ ∃ d : ℝ, 0 < d ∧ P a b c d)
+    (f : ∀ a b c d, P a b c d → Q a b c d) :
+    ∃ a : ℝ, 0 < a ∧ ∃ b : ℝ, 0 < b ∧
+      ∃ c : ℝ, 0 < c ∧ ∃ d : ℝ, 0 < d ∧ Q a b c d := by
+  rcases h with ⟨a, ha, b, hb, c, hc, d, hd, hP⟩
+  exact ⟨a, ha, b, hb, c, hc, d, hd, f a b c d hP⟩
+
+private theorem exists_pos_six_imp_lc88
+    {P Q : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop}
+    (h : ∃ a : ℝ, 0 < a ∧ ∃ b : ℝ, 0 < b ∧ ∃ c : ℝ, 0 < c ∧
+      ∃ d : ℝ, 0 < d ∧ ∃ e : ℝ, 0 < e ∧ ∃ f : ℝ, 0 < f ∧ P a b c d e f)
+    (g : ∀ a b c d e f, P a b c d e f → Q a b c d e f) :
+    ∃ a : ℝ, 0 < a ∧ ∃ b : ℝ, 0 < b ∧ ∃ c : ℝ, 0 < c ∧
+      ∃ d : ℝ, 0 < d ∧ ∃ e : ℝ, 0 < e ∧ ∃ f : ℝ, 0 < f ∧ Q a b c d e f := by
+  rcases h with ⟨a, ha, b, hb, c, hc, d, hd, e, he, f, hf, hP⟩
+  exact ⟨a, ha, b, hb, c, hc, d, hd, e, he, f, hf, g a b c d e f hP⟩
+
+private theorem exists_three_imp_lc88
+    {P Q : ℝ → ℝ → ℝ → Prop}
+    (h : ∃ a b c : ℝ, P a b c) (f : ∀ a b c, P a b c → Q a b c) :
+    ∃ a b c : ℝ, Q a b c := by
+  rcases h with ⟨a, b, c, hP⟩
+  exact ⟨a, b, c, f a b c hP⟩
+
 /-- **Consumer: T3B on BFRZ with the joint (BA) clauses on an actual standing sequence** (no
 counterfactual): one derivative-control function `A`, then the prefix of
 `lc88_boundary_packets_BFRZ_BA_BIND`; for every `0 < δ₀ ≤ δStar` the double-cusp sequence carries
@@ -364,26 +399,17 @@ theorem lc88_boundary_packets_BFRZ_BA_doubleCusp_BIND
                         (pow_pos (inv_pos.mpr (hρpos j)) 2) ĝ).inner x u u) := by
   obtain ⟨A, hApos, hseq⟩ := exists_doubleCusp_standing_sequence_ratio_INST K
   refine ⟨A, hApos, ?_⟩
-  refine (lc88_boundary_packets_BFRZ_BA_BIND K hK A (fun w _ _ => hApos w) hθ hθ1 hν
-    hν1).elim fun σC c1 => ?_
-  refine c1.2.elim fun ηC c2 => ?_
-  refine c2.2.elim fun δStar t0 => ?_
-  refine t0.2.elim fun a₂ t2 => ?_
-  refine ⟨σC, c1.1, ηC, c2.1, δStar, t0.1, a₂, t2.1, fun γ hγ hγ1 hγθ => ?_⟩
-  refine (t2.2 γ hγ hγ1 hγθ).elim fun β₀ t3 => ?_
+  refine exists_pos_four_imp_lc88
+    (lc88_boundary_packets_BFRZ_BA_BIND K hK A (fun w _ _ => hApos w) hθ hθ1 hν hν1) ?_
+  intro σC ηC δStar a₂ t2 γ hγ hγ1 hγθ
+  refine (t2 γ hγ hγ1 hγθ).elim fun β₀ t3 => ?_
   refine ⟨β₀, t3.1, t3.2.1, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
-  refine (t3.2.2 βc γc hβc hβγ hγc hγc1).elim fun σ₀ t4 => ?_
-  refine t4.2.elim fun Δ₀ t5 => ?_
-  refine ⟨σ₀, t4.1, Δ₀, t5.1, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ hβ₂σ hβ₂θ => ?_⟩
-  refine (t5.2 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ hβ₂σ hβ₂θ).elim fun σE e1 => ?_
-  refine e1.2.elim fun ηE e2 => ?_
-  refine e2.2.elim fun σS s1 => ?_
-  refine s1.2.elim fun ηS s2 => ?_
-  refine s2.2.elim fun τ₀ t6 => ?_
-  refine t6.2.elim fun bc₀ t7 => ?_
-  refine ⟨σE, e1.1, ηE, e2.1, σS, s1.1, ηS, s2.1, τ₀, t6.1, bc₀, t7.1, fun σc ε μ τ h1 h2 h3 h4
-    h5 h6 h7 h8 h9 h10 h11 h12 hμθ hσcθ s b' s' i1 i2 i3 i4 i5 i6 i7 i8 => ?_⟩
-  refine (t7.2 σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 hμθ hσcθ s b' s' i1 i2 i3 i4 i5
+  refine exists_pos_two_imp_lc88 (t3.2.2 βc γc hβc hβγ hγc hγc1) ?_
+  intro σ₀ Δ₀ t5 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ hβ₂σ hβ₂θ
+  refine exists_pos_six_imp_lc88 (t5 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ hβ₂σ hβ₂θ) ?_
+  intro σE ηE σS ηS τ₀ bc₀ t7 σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 hμθ hσcθ
+    s b' s' i1 i2 i3 i4 i5 i6 i7 i8
+  refine (t7 σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 hμθ hσcθ s b' s' i1 i2 i3 i4 i5
     i6 i7 i8).elim fun a₀ t8 => ?_
   refine t8.elim fun b₁ t9 => ?_
   refine ⟨a₀, b₁, t9.1, t9.2.1, fun σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6 => ?_⟩
@@ -394,11 +420,10 @@ theorem lc88_boundary_packets_BFRZ_BA_doubleCusp_BIND
   refine (t11.2 b hb l1 l2 l3 l4 l5 l6 hbH hbθ σs vs m1 m2 m3 hvs hσsθ).elim fun b₀ t12 => ?_
   refine ⟨b₀, t12.1, fun β hβ2 hβ1 hβ1b hβ11 hβ3 hνβ hβηC hβηE hβηS hβL h3βS hβH hβθ ζ cap
     hζ1 hζ2 hcap => ?_⟩
-  refine (t12.2 β hβ2 hβ1 hβ1b hβ11 hβ3 hνβ hβηC hβηE hβηS hβL h3βS hβH hβθ ζ cap hζ1 hζ2
-    hcap).elim fun εr t13 => ?_
-  refine t13.elim fun δ' t14 => ?_
-  refine t14.elim fun Λ' t15 => ?_
-  refine ⟨εr, δ', Λ', t15.1, t15.2.1, t15.2.2.1, t15.2.2.2.1, t15.2.2.2.2.1,
+  refine exists_three_imp_lc88
+    (t12.2 β hβ2 hβ1 hβ1b hβ11 hβ3 hνβ hβηC hβηE hβηS hβL h3βS hβH hβθ ζ cap hζ1 hζ2 hcap) ?_
+  intro εr δ' Λ' t15
+  refine ⟨t15.1, t15.2.1, t15.2.2.1, t15.2.2.2.1, t15.2.2.2.2.1,
     fun T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S => ?_⟩
   obtain ⟨W, hW, g, B, hc, hvol, hder⟩ := hseq δ₀ hδ₀
   exact ⟨W, hW, g, B, hc, hvol, hder,

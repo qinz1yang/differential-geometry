@@ -100,11 +100,10 @@ theorem tensorHeatMildSolutionHs_hasDerivAt_tensorHeatMildSolutionHsDeriv
       tensorHeatMildSolutionHs (I := I) (M := M) g r s σ T₀ F =ᶠ[𝓝 t]
         abstractSpectralDuhamel b
           (fun i => tensor_lambda_nonneg (I := I) (M := M) i) T₀ F := by
-    filter_upwards [Ioi_mem_nhds ht] with q hq
-    exact tensorHeatMildSolutionHs_eq_abstractSpectralDuhamel
-      (I := I) (M := M) g r s σ T₀ F hq.le
-  simpa only [b, tensorHeatMildSolutionHsDeriv] using
-    habstract.congr_of_eventuallyEq heq
+    exact Filter.Eventually.mono (Ioi_mem_nhds ht) fun q hq =>
+      tensorHeatMildSolutionHs_eq_abstractSpectralDuhamel
+        (I := I) (M := M) g r s σ T₀ F hq.le
+  exact habstract.congr_of_eventuallyEq heq
 
 def tensorHeatMildSolutionHsLiftOfHasDerivAt
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (σ : ℝ)

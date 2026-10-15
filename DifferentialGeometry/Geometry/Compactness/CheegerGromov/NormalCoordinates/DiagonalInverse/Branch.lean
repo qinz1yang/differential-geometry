@@ -564,13 +564,15 @@ theorem eqOnSource
     Metric.ball_subset_closedBall hzBall
   have hzFence := hf z hzClosed
   have hzFence' := hf' z hzClosed
-  apply c.pairHome.injOn
-  · rw [c.pairHome_source]
-    exact ⟨hzFence.2.1, hzFence.2.2⟩
-  · rw [c.pairHome_source]
-    exact ⟨hzFence'.2.1, hzFence'.2.2⟩
-  · rw [c.pairHome_apply, c.pairHome_apply]
-    exact (h.2.2.2.2.2 z hzClosed).trans (h'.2.2.2.2.2 z hzClosed).symm
+  have hpair :=
+    (h.2.2.2.2.2 z hzClosed).trans (h'.2.2.2.2.2 z hzClosed).symm
+  change (c.hom (e z).1, c.hom (e z).2) =
+    (c.hom (e' z).1, c.hom (e' z).2) at hpair
+  exact Prod.ext
+    (c.hom.injOn (c.ball_subset hzFence.2.1) (c.ball_subset hzFence'.2.1)
+      (congrArg Prod.fst hpair))
+    (c.hom.injOn (c.ball_subset hzFence.2.2) (c.ball_subset hzFence'.2.2)
+      (congrArg Prod.snd hpair))
 
 noncomputable def toBranch
     (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))

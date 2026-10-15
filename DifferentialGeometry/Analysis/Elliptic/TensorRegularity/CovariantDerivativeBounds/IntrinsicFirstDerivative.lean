@@ -206,52 +206,30 @@ theorem intrinsic_piece_fderiv_bound
                 (fun y : M => T.toSection y) ∘ (extChartAt I α).symm)
                 (extChartAt I α b)‖) := by
   classical
-  let _h_top : TopologicalSpace
-      (TotalSpace (TensorRSModel r s ℝ E)
-        (fun x : M => TensorRSSpace r s I x)) :=
-    tensorRSBundleTopology r s
-  let _h_fib : FiberBundle (TensorRSModel r s ℝ E)
-      (fun x : M => TensorRSSpace r s I x) :=
-    tensorRSBundleFiber r s
   obtain ⟨C, hC_nn, hC_bound⟩ := u_and_fderiv_u_bound (I := I) (M := M) α B
   refine ⟨C, hC_nn, ?_⟩
   intro T b hb hF2_diff
-  set F : E → TensorRSModel r s ℝ E :=
+  let F : E → TensorRSModel r s ℝ E :=
     tensorRSChartESectionRepr (I := I) r s α
-      (fun y : M => T.toSection y) ∘ (extChartAt I α).symm with hF_def
-  set u : E → E :=
-    chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm with hu_def
-  set x : E := extChartAt I α b with hx_def
-  have hb_good : b ∈ chartLeviCivitaGoodSet (I := I) α := hb.2
+      (fun y : M => T.toSection y) ∘ (extChartAt I α).symm
+  let u : E → E :=
+    chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm
+  let x : E := extChartAt I α b
   have hx_mem :
       x ∈ (extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α :=
-    ⟨b, hb_good, rfl⟩
+    ⟨b, hb.2, rfl⟩
   have hU_open : IsOpen
       ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) :=
     chartLeviCivitaGoodSet_image_isOpen (I := I) α
   have hu_cd : ContDiffOn ℝ ∞ u
       ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) :=
     u_contDiffOn_goodSet (I := I) α B
-  have hu_diff : DifferentiableAt ℝ u x := by
-    have hne : (∞ : WithTop ℕ∞) ≠ 0 := by
-      intro h
-      exact absurd h (by simp)
-    exact ((hu_cd.differentiableOn hne) x hx_mem).differentiableAt
+  have hu_diff : DifferentiableAt ℝ u x :=
+    ((hu_cd.differentiableOn (by simp)) x hx_mem).differentiableAt
       (hU_open.mem_nhds hx_mem)
-  change ‖fderiv ℝ (fun y : E => (fderiv ℝ F y) (u y)) x‖ ≤
-    C * (‖iteratedFDeriv ℝ 2 F x‖ + ‖fderiv ℝ F x‖)
-  have h_norm_le :
-      ‖fderiv ℝ (fun y : E => (fderiv ℝ F y) (u y)) x‖ ≤
-        ‖fderiv ℝ F x‖ * ‖fderiv ℝ u x‖ +
-          ‖iteratedFDeriv ℝ 2 F x‖ * ‖u x‖ :=
-    fderiv_fderiv_apply_norm_le F u x hF2_diff hu_diff
   obtain ⟨hfd_le, hu_le⟩ := hC_bound b hb.1
-  have h_final :
-      ‖fderiv ℝ F x‖ * ‖fderiv ℝ u x‖ +
-        ‖iteratedFDeriv ℝ 2 F x‖ * ‖u x‖ ≤
-        C * (‖iteratedFDeriv ℝ 2 F x‖ + ‖fderiv ℝ F x‖) :=
-    two_product_sum_le (norm_nonneg _) (norm_nonneg _) hfd_le hu_le
-  exact le_trans h_norm_le h_final
+  exact (fderiv_fderiv_apply_norm_le F u x hF2_diff hu_diff).trans
+    (two_product_sum_le (norm_nonneg _) (norm_nonneg _) hfd_le hu_le)
 
 end Elliptic
 end Analysis

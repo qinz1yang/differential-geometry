@@ -134,9 +134,8 @@ theorem IncomingBackwardNeck.metric_smooth_up_to {δ : ℝ} {k : ℕ}
             ((trivializationAt (EuclideanSpace ℝ (Fin 2) × ℝ)
               (TangentSpace NeckCylinderModel) p).symmL ℝ x v)
             ((trivializationAt (EuclideanSpace ℝ (Fin 2) × ℝ)
-              (TangentSpace NeckCylinderModel) p).symmL ℝ x w) := by
-  let _ := hscale
-  exact N.metric_smooth
+              (TangentSpace NeckCylinderModel) p).symmL ℝ x w) :=
+  @IncomingBackwardNeck.metric_smooth H i δ k neck r N
 
 namespace MetricCutCapEvent
 

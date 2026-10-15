@@ -130,16 +130,29 @@ private theorem exists_spatial_neck_curvature_constants_CXSP :
   have h2 : curvDerivNorm 2 gN z ≤ B2 := by
     exact (hnorm 2).trans_le (hb2 gN z hzK hequiv hcov)
   have hzmap : (Phi z : M) = x := (hPhi z).trans nk.center_eq
+  have hpull (j : ℕ) : curvDerivNorm j P z = curvDerivNorm j g x := by
+    calc
+      curvDerivNorm j P z = curvDerivNorm j (g.restrictOpen V) (Phi z) := by
+        apply KappaSolutions.curvDerivNorm_pullbackMetricCross
+      _ = curvDerivNorm j g (Phi z) := by
+        apply curvDerivNorm_restrictOpen
+      _ = curvDerivNorm j g x := congrArg (curvDerivNorm j g) hzmap
   have htransport (j : ℕ) : curvDerivNorm j gN z =
       curvDerivNorm j g x / (Q * Real.sqrt Q ^ j) := by
-    dsimp only [gN, P]
-    rw [curvDerivNorm_scaleMetric,
-      KappaSolutions.curvDerivNorm_pullbackMetricCross, curvDerivNorm_restrictOpen, hzmap]
+    have hscale : curvDerivNorm j gN z =
+        curvDerivNorm j P z / (Q * Real.sqrt Q ^ j) := by
+      apply curvDerivNorm_scaleMetric
+    exact hscale.trans (congrArg (fun r : ℝ => r / (Q * Real.sqrt Q ^ j)) (hpull j))
   rw [htransport 0, pow_zero, mul_one] at h0
   rw [htransport 2, Real.sq_sqrt hQ.le] at h2
   refine ⟨(div_le_iff₀ hQ).mp h0, ?_⟩
   have hh := (div_le_iff₀ (mul_pos hQ hQ)).mp h2
   simpa only [pow_two, mul_assoc] using hh
+
+private theorem spatial_neck_scalar_coefficient_CXSP (B0 B2 Q : ℝ) :
+    3 ^ 6 * (B2 * Q ^ 2) + 2 * (3 ^ 4 * (B0 * Q) ^ 2) =
+      (3 ^ 6 * B2 + 2 * 3 ^ 4 * B0 ^ 2) * Q ^ 2 := by
+  ring
 
 /-- A universal auxiliary coefficient controls actual scalar evolution at spatial neck points.
 No StrongNeck, mixed time jets, derivative supply or backward-window premise is used. -/
@@ -185,10 +198,9 @@ theorem exists_spatial_neck_scalar_time_constant_CXSP :
         |2 * normSq0S (S.family.metric t) x 2 (S.ricci t x)| := abs_add_le _ _
     _ ≤ 3 ^ 6 * (B2 * Q ^ 2) + 2 * (3 ^ 4 * (B0 * Q) ^ 2) := by
       rw [abs_of_nonneg (mul_nonneg (by norm_num) hric0)]
-      linarith
-    _ = (3 ^ 6 * B2 + 2 * 3 ^ 4 * B0 ^ 2) * S.scalar t x ^ 2 := by
-      dsimp only [Q]
-      ring
+      exact add_le_add hlap' (mul_le_mul_of_nonneg_left hric' (by norm_num))
+    _ = (3 ^ 6 * B2 + 2 * 3 ^ 4 * B0 ^ 2) * S.scalar t x ^ 2 :=
+      spatial_neck_scalar_coefficient_CXSP B0 B2 Q
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 

@@ -471,7 +471,7 @@ theorem exists_disjoint_family_of_steps_O80 {P : OrientedThreeStage.{u}} {g : P.
     obtain ⟨Rth, hRth⟩ := old_thin_O41 F K hHG03 wstar hwstar n (fun i => (fam i).1) (fun i => (fam i).2.1)
       (fun i => (fam i).2.2.1) (fun i => (fam i).2.2.2.1) (fun i => (fam i).2.2.2.2) ⟨fun i => (hg.1 i).1, fun i => (hg.1 i).2.1, fun i => (hg.1 i).2.2.1, fun i => (hg.1 i).2.2.2.1, fun i => (hg.1 i).2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.2.1⟩
     have hthin := hRth (fun i => max (R0 i) (Rth i)) (fun i => le_max_right _ _)
-    obtain ⟨H, sH, hsH, αH, ΩH, mapH, c1, c2, c3, c4, c5, c6, c7, c8, c9, cesc⟩ :=
+    obtain ⟨H, sH, hsH, αH, ΩH, mapH, hH⟩ :=
       exists_new_model_inst_O80 F K Hp hdec hneg hHG03 hextract Kth wstar
         (mul_pos (lt_of_lt_of_le one_pos hKth) hwstar) n (fun i => (fam i).1)
         (fun i => (fam i).2.1) (fun i => (fam i).2.2.2.2) (fun i => max (R0 i) (Rth i))
@@ -481,14 +481,15 @@ theorem exists_disjoint_family_of_steps_O80 {P : OrientedThreeStage.{u}} {g : P.
             (fun i => (fam i).2.2.2.1) (fun i => (fam i).2.2.2.2) ⟨fun i => (hg.1 i).1, fun i => (hg.1 i).2.1, fun i => (hg.1 i).2.2.1, fun i => (hg.1 i).2.2.2.1, fun i => (hg.1 i).2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.2.1⟩
             (fun i => max (R0 i) (Rth i)) H S (isWThick_mono_O80 (le_mul_of_one_le_left hwstar.le hKth) hW)))
         ⟨S, isWThick_mono_O80 hKw hS, hesc⟩ hstab
-    obtain ⟨αn, Ωn, n1, n2, n3, n4, n5, n6, n7, n8, n9, Td, hTd⟩ :=
-      hR0 H sH hsH αH ΩH mapH ⟨c1, c2, c3, c4, c5, c6, c7, c8, c9⟩ (fun i => by
-        obtain ⟨T', hT'⟩ := cesc i
+    obtain ⟨αn, Ωn, hn⟩ :=
+      hR0 H sH hsH αH ΩH mapH ⟨hH.1, hH.2.1, hH.2.2.1, hH.2.2.2.1, hH.2.2.2.2.1, hH.2.2.2.2.2.1, hH.2.2.2.2.2.2.1, hH.2.2.2.2.2.2.2.1, hH.2.2.2.2.2.2.2.2.1⟩ (fun i => by
+        obtain ⟨T', hT'⟩ := hH.2.2.2.2.2.2.2.2.2 i
         exact ⟨T', fun t hn hi hT hmem => hT' t hn hi hT
           (Set.image_mono (riemannianBallOf_mono _ _ (le_max_left _ _)) hmem)⟩)
+    obtain ⟨Td, hTd⟩ := hn.2.2.2.2.2.2.2.2.2
     refine ⟨⟨H, sH, αn, Ωn, mapH⟩, ?_⟩
     exact snoc_good_O80 Single PD fam ⟨H, sH, αn, Ωn, mapH⟩ hg
-      ⟨hsH, n1, n2, n3, n4, n5, n6, n7, n8, n9⟩
+      ⟨hsH, hn.1, hn.2.1, hn.2.2.1, hn.2.2.2.1, hn.2.2.2.2.1, hn.2.2.2.2.2.1, hn.2.2.2.2.2.2.1, hn.2.2.2.2.2.2.2.1, hn.2.2.2.2.2.2.2.2.1⟩
       (fun i => ⟨Td, fun t h h' hT => hTd t i h h' hT⟩)
       (fun i => ⟨Td, fun t h h' hT => (hTd t i h' h hT).symm⟩)
   obtain ⟨n, fam, hg, hDn, -⟩ := hpi05_select_O21 good Done hv0 hV0

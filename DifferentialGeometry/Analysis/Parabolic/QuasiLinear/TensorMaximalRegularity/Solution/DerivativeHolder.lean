@@ -196,26 +196,27 @@ theorem maximalRegularityDuhamelVectorMap_exists_holderOnWith_parameterDerivativ
               (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
                 tensorHsInclusion (show ((1 : ℕ) : ℝ) + 1 ≤ 2 by norm_num)) (w t)))))
         (Set.Icc 0 T) := by
+  let u : timeH1 (PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) T :=
+    maximalRegularityDuhamelVectorMap hT u₀ F
+  let v : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℝ) + 2))) T :=
+    maximalRegularityDuhamelVectorField hT u₀ F
   let P : ℝ → Prop := fun s =>
     ∃ hlow : (1 : ℝ) ≤ s, ∃ hhigh : s ≤ (1 : ℝ) + 2,
       ∃ w : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 s),
         ContinuousOn w (Set.Icc 0 T) ∧
         (∀ t ∈ Set.Icc 0 T, ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-          tensorHsInclusion (g := g) (r := 0) (s := 0) hlow) (w t) =
-          (maximalRegularityDuhamelVectorMap hT u₀ F).toFun t) ∧
+          tensorHsInclusion (g := g) (r := 0) (s := 0) hlow) (w t) = u.toFun t) ∧
         (w =ᵐ[timeMeasure T] fun t => ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-          tensorHsInclusion (g := g) (r := 0) (s := 0) hhigh)
-            (maximalRegularityDuhamelVectorField hT u₀ F t))
+          tensorHsInclusion (g := g) (r := 0) (s := 0) hhigh) (v t))
   have hP : P ((1 : ℝ) + 1) := by
-    obtain ⟨w, hw, hlo, hhi⟩ :=
-      maximalRegularityDuhamelVectorMap_exists_continuousOn_representative hT
-        (tensorResolventL2_isCompactOperator
-          (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) g 0 0) u₀ F
-    exact ⟨by norm_num, by norm_num, w, hw, hlo, hhi⟩
+    refine ⟨by norm_num, by norm_num, ?_⟩
+    exact maximalRegularityDuhamelVectorMap_exists_continuousOn_representative hT
+      (tensorResolventL2_isCompactOperator
+        (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) g 0 0) u₀ F
   have hP2 : P 2 :=
     Eq.mp (congrArg P (show (1 : ℝ) + 1 = 2 by norm_num)) hP
   obtain ⟨hlow, hhigh, w, hw, hlo, hhi⟩ := hP2
-  exact ⟨w, hw, hlo, hhi, AddCircle.exists_holderOnWith_parameterDerivativeHsPi g
-    (maximalRegularityDuhamelVectorMap hT u₀ F) w hw hlo⟩
+  refine ⟨w, hw, hlo, hhi, ?_⟩
+  exact AddCircle.exists_holderOnWith_parameterDerivativeHsPi g u w hw hlo
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear

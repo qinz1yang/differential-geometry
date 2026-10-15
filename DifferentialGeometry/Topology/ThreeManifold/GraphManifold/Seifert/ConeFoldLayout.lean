@@ -270,25 +270,15 @@ theorem windowTwo_mem_core {t : ℝ} (ht : t ≤ 2 / 3) {ζ : ℂ} (hY : 0 < ζ.
   have hR' : 0 ≤ (1 + m ^ 2) * ζ.im ^ 2 + t - (20 / 21 + 21 / 20 * t) * ζ.im := hR.ge
   have hhigh : ζ.im ≤ 20 / 21 := regionTwo_boundary_le (m := m) ht hY hR
   rw [normSq_sub_coreCentre, hx, coreInner]
-  rcases le_total m (11 / 100) with h11 | h11
-  · have hlo : 903 / 1000 ≤ ζ.im :=
-      regionTwo_ray_ge ht (by norm_num) (by norm_num) (by norm_num) hmnonneg h11 hY hR' h2
-    exact box_lt (m₀ := 1 / 10) (m₁ := 11 / 100) (Y₀ := 903 / 1000) (Y₁ := 20 / 21)
-      (by norm_num) (by norm_num) (by norm_num) (by norm_num) hmlo h11 hlo hhigh
   rcases le_total m (12 / 100) with h12 | h12
   · have hlo : 892 / 1000 ≤ ζ.im :=
       regionTwo_ray_ge ht (by norm_num) (by norm_num) (by norm_num) hmnonneg h12 hY hR' h2
-    exact box_lt (m₀ := 11 / 100) (m₁ := 12 / 100) (Y₀ := 892 / 1000) (Y₁ := 20 / 21)
-      (by norm_num) (by norm_num) (by norm_num) (by norm_num) h11 h12 hlo hhigh
-  rcases le_total m (13 / 100) with h13 | h13
-  · have hlo : 879 / 1000 ≤ ζ.im :=
-      regionTwo_ray_ge ht (by norm_num) (by norm_num) (by norm_num) hmnonneg h13 hY hR' h2
-    exact box_lt (m₀ := 12 / 100) (m₁ := 13 / 100) (Y₀ := 879 / 1000) (Y₁ := 20 / 21)
-      (by norm_num) (by norm_num) (by norm_num) (by norm_num) h12 h13 hlo hhigh
+    exact box_lt (m₀ := 1 / 10) (m₁ := 12 / 100) (Y₀ := 892 / 1000) (Y₁ := 20 / 21)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num) hmlo h12 hlo hhigh
   · have hlo : 862 / 1000 ≤ ζ.im :=
       regionTwo_ray_ge ht (by norm_num) (by norm_num) (by norm_num) hmnonneg hmhi hY hR' h2
-    exact box_lt (m₀ := 13 / 100) (m₁ := 7 / 50) (Y₀ := 862 / 1000) (Y₁ := 20 / 21)
-      (by norm_num) (by norm_num) (by norm_num) (by norm_num) h13 hmhi hlo hhigh
+    exact box_lt (m₀ := 12 / 100) (m₁ := 7 / 50) (Y₀ := 862 / 1000) (Y₁ := 20 / 21)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num) h12 hmhi hlo hhigh
 
 theorem core_band {ζ : ℂ} (h : normSq (ζ - coreCentre) ≤ coreOuter ^ 2) :
     lensWidth / 8 * ζ.im < -ζ.re := by

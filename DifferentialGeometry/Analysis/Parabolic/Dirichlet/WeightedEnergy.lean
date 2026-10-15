@@ -230,6 +230,86 @@ private theorem two_mul_add_le_of_weighted_bounds
     2 * (v + w) ≤ (2 * kv + kw) * c * s := by
   linarith only [hv, hw]
 
+private theorem exists_uniform_volumeDensity_bounds
+    {q : SmoothRiemannianMetric (I_half n) M}
+    {D : RealTimeInterval}
+    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {T : ℝ} (hreg : Icc (0 : ℝ) T ⊆ D.regular) :
+    ∃ L : ℝ, 1 ≤ L ∧ ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
+      L⁻¹ ≤ riemannianVolumeDensity q (G.metric t) x ∧
+      riemannianVolumeDensity q (G.metric t) x ≤ L ∧
+      (G.metric t).inner x
+        (gradientFun (I := I_half n) (G.metric t)
+          (riemannianVolumeDensity q (G.metric t)) x)
+        (gradientFun (I := I_half n) (G.metric t)
+          (riemannianVolumeDensity q (G.metric t)) x) ≤ L := by
+  let K : Set (ℝ × M) := Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)
+  have hK : IsCompact K := isCompact_Icc.prod isCompact_univ
+  have hρ := riemannianVolumeDensity_contMDiffOn_of_metricFamilySmoothOn hG q
+  have hσ := riemannianVolumeDensity_swap_contMDiffOn_of_metricFamilySmoothOn hG q
+  have hρcont := hρ.continuousOn.mono (Set.prod_mono hreg Set.Subset.rfl)
+  have hσcont := hσ.continuousOn.mono (Set.prod_mono hreg Set.Subset.rfl)
+  have hgrad := gradSq_joint (I := I_half n) G.metric D.regular_isOpen
+    (fun α i j => hG.chartGramMatrix_contDiffOn (Set.Subset.rfl) α i j)
+    (fun t x => riemannianVolumeDensity q (G.metric t) x) hρ
+  have hgradcont := hgrad.continuousOn.mono (Set.prod_mono hreg Set.Subset.rfl)
+  obtain ⟨Cρ, hCρ⟩ := hK.exists_bound_of_continuousOn hρcont
+  obtain ⟨Cσ, hCσ⟩ := hK.exists_bound_of_continuousOn hσcont
+  obtain ⟨Cgrad, hCgrad⟩ := hK.exists_bound_of_continuousOn hgradcont
+  let L := max 1 (max Cρ (max Cσ Cgrad))
+  have hL : 1 ≤ L := le_max_left _ _
+  have hLpos : 0 < L := zero_lt_one.trans_le hL
+  have hbounds : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
+      L⁻¹ ≤ riemannianVolumeDensity q (G.metric t) x ∧
+      riemannianVolumeDensity q (G.metric t) x ≤ L ∧
+      (G.metric t).inner x
+        (gradientFun (I := I_half n) (G.metric t)
+          (riemannianVolumeDensity q (G.metric t)) x)
+        (gradientFun (I := I_half n) (G.metric t)
+          (riemannianVolumeDensity q (G.metric t)) x) ≤ L := by
+    intro t ht x
+    have hρbound := hCρ (t, x) ⟨ht, Set.mem_univ x⟩
+    have hσbound := hCσ (t, x) ⟨ht, Set.mem_univ x⟩
+    have hgbound := hCgrad (t, x) ⟨ht, Set.mem_univ x⟩
+    rw [Real.norm_eq_abs] at hρbound hσbound hgbound
+    have hρpos := riemannianVolumeDensity_pos q (G.metric t) x
+    have hσle : riemannianVolumeDensity (G.metric t) q x ≤ L :=
+      (le_abs_self _).trans (hσbound.trans
+        ((le_max_left Cσ Cgrad).trans ((le_max_right Cρ _).trans (le_max_right 1 _))))
+    have hρσ := riemannianVolumeDensity_mul_swap (G.metric t) q x
+    have hmul := mul_le_mul_of_nonneg_right hσle hρpos.le
+    have hlo : L⁻¹ ≤ riemannianVolumeDensity q (G.metric t) x := by
+      rw [← one_div]
+      apply (div_le_iff₀ hLpos).2
+      calc
+        1 = riemannianVolumeDensity (G.metric t) q x *
+            riemannianVolumeDensity q (G.metric t) x := hρσ.symm
+        _ ≤ L * riemannianVolumeDensity q (G.metric t) x := hmul
+        _ = _ := mul_comm _ _
+    refine ⟨hlo, (le_abs_self _).trans (hρbound.trans
+      ((le_max_left Cρ _).trans (le_max_right 1 _))), ?_⟩
+    exact (le_abs_self _).trans (hgbound.trans
+      ((le_max_right Cσ Cgrad).trans ((le_max_right Cρ _).trans (le_max_right 1 _))))
+  exact ⟨L, hL, hbounds⟩
+
+private theorem norm_le_mul_norm_smoothMulLp
+    (q : SmoothRiemannianMetric (I_half n) M)
+    (φ : C^∞⟮I_half n, M; ℝ⟯)
+    {L : ℝ} (hLpos : 0 < L) (hφ : ∀ x : M, L⁻¹ ≤ φ x)
+    (u : Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) q)) :
+    ‖u‖ ≤ L * ‖smoothMulLp q φ u‖ := by
+  apply Lp.norm_le_mul_norm_of_ae_le_mul
+  filter_upwards [smoothMulLp_apply_coeFn q φ u] with x hx
+  have hφnonneg : 0 ≤ φ x := (inv_pos.mpr hLpos).le.trans (hφ x)
+  rw [hx, norm_mul, Real.norm_of_nonneg hφnonneg]
+  have hmul : 1 ≤ L * φ x := by
+    have h := mul_le_mul_of_nonneg_left (hφ x) hLpos.le
+    rw [mul_inv_cancel₀ hLpos.ne'] at h
+    exact h
+  simpa only [one_mul, mul_assoc] using
+    mul_le_mul_of_nonneg_right hmul (norm_nonneg (u x))
+
 theorem exists_uniform_volumeDensity_energy_bound
     {q : SmoothRiemannianMetric (I_half n) M}
     {D : RealTimeInterval}
@@ -264,55 +344,10 @@ theorem exists_uniform_volumeDensity_energy_bound
             (riemannianVolumeDensitySmoothMap q (G.metric t)) u)) ≤
         C * ‖smoothMulLp q (riemannianVolumeDensitySmoothMap q (G.metric t))
           (H1ComplDirichletToLp q u)‖ ^ 2 := by
-  let K : Set (ℝ × M) := Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)
-  have hK : IsCompact K := isCompact_Icc.prod isCompact_univ
-  have hρ := riemannianVolumeDensity_contMDiffOn_of_metricFamilySmoothOn hG q
-  have hσ := riemannianVolumeDensity_swap_contMDiffOn_of_metricFamilySmoothOn hG q
-  have hρcont := hρ.continuousOn.mono (Set.prod_mono hreg Set.Subset.rfl)
-  have hσcont := hσ.continuousOn.mono (Set.prod_mono hreg Set.Subset.rfl)
-  have hgrad := gradSq_joint (I := I_half n) G.metric D.regular_isOpen
-    (fun α i j => hG.chartGramMatrix_contDiffOn (Set.Subset.rfl) α i j)
-    (fun t x => riemannianVolumeDensity q (G.metric t) x) hρ
-  have hgradcont := hgrad.continuousOn.mono (Set.prod_mono hreg Set.Subset.rfl)
-  obtain ⟨Cρ, hCρ⟩ := hK.exists_bound_of_continuousOn hρcont
-  obtain ⟨Cσ, hCσ⟩ := hK.exists_bound_of_continuousOn hσcont
-  obtain ⟨Cgrad, hCgrad⟩ := hK.exists_bound_of_continuousOn hgradcont
-  obtain ⟨Ca, hCa⟩ := isCompact_Icc.exists_bound_of_continuousOn hacont
-  let L := max 1 (max Cρ (max Cσ Cgrad))
-  have hL : 1 ≤ L := le_max_left _ _
+  obtain ⟨L, hL, hbounds⟩ := exists_uniform_volumeDensity_bounds (q := q) hG hreg
   have hLpos : 0 < L := zero_lt_one.trans_le hL
   have hδ : 0 < L⁻¹ := inv_pos.mpr hLpos
-  have hbounds : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
-      L⁻¹ ≤ riemannianVolumeDensity q (G.metric t) x ∧
-      riemannianVolumeDensity q (G.metric t) x ≤ L ∧
-      (G.metric t).inner x
-        (gradientFun (I := I_half n) (G.metric t)
-          (riemannianVolumeDensity q (G.metric t)) x)
-        (gradientFun (I := I_half n) (G.metric t)
-          (riemannianVolumeDensity q (G.metric t)) x) ≤ L := by
-    intro t ht x
-    have hρbound := hCρ (t, x) ⟨ht, Set.mem_univ x⟩
-    have hσbound := hCσ (t, x) ⟨ht, Set.mem_univ x⟩
-    have hgbound := hCgrad (t, x) ⟨ht, Set.mem_univ x⟩
-    rw [Real.norm_eq_abs] at hρbound hσbound hgbound
-    have hρpos := riemannianVolumeDensity_pos q (G.metric t) x
-    have hσle : riemannianVolumeDensity (G.metric t) q x ≤ L :=
-      (le_abs_self _).trans (hσbound.trans
-        ((le_max_left Cσ Cgrad).trans ((le_max_right Cρ _).trans (le_max_right 1 _))))
-    have hρσ := riemannianVolumeDensity_mul_swap (G.metric t) q x
-    have hmul := mul_le_mul_of_nonneg_right hσle hρpos.le
-    have hlo : L⁻¹ ≤ riemannianVolumeDensity q (G.metric t) x := by
-      rw [← one_div]
-      apply (div_le_iff₀ hLpos).2
-      calc
-        1 = riemannianVolumeDensity (G.metric t) q x *
-            riemannianVolumeDensity q (G.metric t) x := hρσ.symm
-        _ ≤ L * riemannianVolumeDensity q (G.metric t) x := hmul
-        _ = _ := mul_comm _ _
-    refine ⟨hlo, (le_abs_self _).trans (hρbound.trans
-      ((le_max_left Cρ _).trans (le_max_right 1 _))), ?_⟩
-    exact (le_abs_self _).trans (hgbound.trans
-      ((le_max_right Cσ Cgrad).trans ((le_max_right Cρ _).trans (le_max_right 1 _))))
+  obtain ⟨Ca, hCa⟩ := isCompact_Icc.exists_bound_of_continuousOn hacont
   let Kw := max ((2 * L ^ 2 * Bx + 2 * L) / L⁻¹ + 2 * max Ca 0 * L) 0
   let Kv := max ((1 / 2) * Bv * L) 0
   let B := (2 * Kv + Kw) * Cv.toReal
@@ -352,18 +387,8 @@ theorem exists_uniform_volumeDensity_energy_bound
       (smoothMulH1ComplDirichlet q φ u) ≤ Kw * Cv.toReal * ‖H1ComplDirichletToLp q u‖ ^ 2 :=
     hw.trans (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right hcoeff ENNReal.toReal_nonneg) (sq_nonneg _))
-  have hnorm : ‖H1ComplDirichletToLp q u‖ ≤
-      L * ‖smoothMulLp q φ (H1ComplDirichletToLp q u)‖ := by
-    apply Lp.norm_le_mul_norm_of_ae_le_mul
-    filter_upwards [smoothMulLp_apply_coeFn q φ (H1ComplDirichletToLp q u)] with x hx
-    rw [hx, norm_mul, Real.norm_of_nonneg (hδ.le.trans (hφ x).1)]
-    have hlo := (hφ x).1
-    have hmul : 1 ≤ L * φ x := by
-      have h := mul_le_mul_of_nonneg_left hlo hLpos.le
-      rw [mul_inv_cancel₀ hLpos.ne'] at h
-      exact h
-    simpa only [one_mul, mul_assoc] using
-      mul_le_mul_of_nonneg_right hmul (norm_nonneg (H1ComplDirichletToLp q u x))
+  have hnorm := norm_le_mul_norm_smoothMulLp q φ hLpos
+    (fun x => (hφ x).1) (H1ComplDirichletToLp q u)
   rw [dirichletMassVariationComplOnIco, dite_eq_left ht,
     dirichletWeakFormComplOnIco, dite_eq_left ht]
   have hv' := (le_abs_self _).trans hv

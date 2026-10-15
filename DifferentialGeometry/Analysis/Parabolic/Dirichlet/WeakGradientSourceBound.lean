@@ -271,6 +271,16 @@ private theorem norm_gradient_source_lpNorm_le
     (fun i j p => H i j p) (fun i j => Lp.memLp (H i j)) V hV U R hU (Lp.memLp R) k F hF
   simpa only [Lp.toLp_coeFn, Lp.norm_toLp, toReal_eLpNorm] using hb
 
+private theorem memLp_prod_restrict_mono
+    {Q : Type*} [MeasurableSpace Q]
+    {m : Measure P} {ν : Measure Q} [SFinite m] [SFinite ν]
+    {s : Set P} {t : Set Q} {m' : Measure P}
+    {p : ℝ≥0∞} {f : P × Q → ℝ}
+    (hf : MemLp f p ((m.prod ν).restrict (s ×ˢ t)))
+    (hm : m' ≤ m.restrict s) : MemLp f p (m'.prod (ν.restrict t)) := by
+  rw [← Measure.prod_restrict] at hf
+  exact hf.mono_measure (Measure.prod_mono hm le_rfl)
+
 private theorem gradient_source_formula_rearrange
     (dA dDA : ι → ι → ℝ) (C dC : ι → ℝ)
     (H : ι → ι → ℝ) (V : ι → ℝ)
@@ -411,53 +421,45 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation_source_norm_le
   have hρ : MemLp ρ ∞ (μ.prod (volume.restrict Ω₀)) := by
     have hb := MetricExtension.densityOnEuclid_family_memLp_top hG isCompact_Icc hreg α
       hΩ₀.measurableSet hΩ₀c (hΩ₀s.trans (image_mono interior_subset)) (volume.prod volume)
-    rw [← Measure.prod_restrict] at hb
-    exact hb.mono_measure (Measure.prod_mono Measure.restrict_le_self le_rfl)
+    exact memLp_prod_restrict_mono hb Measure.restrict_le_self
   have hB (i) : MemLp (B i) ∞ (μ.prod (volume.restrict Ω₀)) := by
     have hb := MetricExtension.chartCoeffOnE_comp_toEuclidean_symm_family_memLp_top X isCompact_Icc
       measurableSet_Icc α (hXcont.mono (prod_mono Subset.rfl (subset_univ _)))
       hΩ₀.measurableSet hΩ₀c (hΩ₀s.trans (image_mono interior_subset)) i (volume.prod volume)
-    rw [← Measure.prod_restrict] at hb
-    exact hb.mono_measure (Measure.prod_mono Measure.restrict_le_self le_rfl)
+    exact memLp_prod_restrict_mono hb Measure.restrict_le_self
   have hτ : MemLp τ ∞ (μ.prod (volume.restrict Ω₀)) := by
     have hb := MetricExtension.traceTimeDerivMetric_comp_chartInverse_memLp_top hG isCompact_Icc
       hreg α hΩ₀.measurableSet hΩ₀c (hΩ₀s.trans (image_mono interior_subset)) (volume.prod volume)
-    rw [← Measure.prod_restrict] at hb
-    exact hb.mono_measure (Measure.prod_mono Measure.restrict_le_self le_rfl)
+    exact memLp_prod_restrict_mono hb Measure.restrict_le_self
   have ha : MemLp (fun p : ℝ × EuStd => a p.1) ∞ (μ.prod (volume.restrict Ω₀)) := by
     have hc := hacont.comp continuousOn_fst (fun _ hp => hp.1 : MapsTo Prod.fst
       (Icc (0 : ℝ) T ×ˢ closure Ω₀) (Icc (0 : ℝ) T))
     have hb := hc.memLp_top_of_subset_isCompact (isCompact_Icc.prod hΩ₀c)
       (measurableSet_Icc.prod hΩ₀.measurableSet) (prod_mono Subset.rfl subset_closure)
       (μ := (volume : Measure ℝ).prod volume)
-    rw [← Measure.prod_restrict] at hb
-    exact hb.mono_measure (Measure.prod_mono Measure.restrict_le_self le_rfl)
+    exact memLp_prod_restrict_mono hb Measure.restrict_le_self
   have hC (i) : MemLp (C i) ∞ (μ.prod (volume.restrict Ω₀)) := hρ.fun_mul (r := ∞) (hB i)
   have hC₀ : MemLp C₀ ∞ (μ.prod (volume.restrict Ω₀)) := hρ.fun_mul (r := ∞) ((hτ.const_mul (1 / 2 : ℝ)).sub ha)
   have hDCmem (i) : MemLp (fun p => fderiv ℝ (fun x => C i (p.1, x)) p.2 (EuclideanSpace.single k 1))
       ∞ (μ.prod (volume.restrict Ω₀)) := by
     have hb := MetricExtension.densityOnEuclid_mul_chartCoeffOnE_family_fderiv_memLp_top hG isCompact_Icc
       hreg α X hXsmooth hΩ₀.measurableSet hΩ₀c hΩ₀s i (EuclideanSpace.single k 1) (volume.prod volume)
-    rw [← Measure.prod_restrict] at hb
-    exact hb.mono_measure (Measure.prod_mono Measure.restrict_le_self le_rfl)
+    exact memLp_prod_restrict_mono hb Measure.restrict_le_self
   have hDC₀mem : MemLp (fun p => fderiv ℝ (fun x => C₀ (p.1, x)) p.2 (EuclideanSpace.single k 1))
       ∞ (μ.prod (volume.restrict Ω₀)) := by
     have hb := MetricExtension.potentialCoefficient_family_fderiv_memLp_top hG isCompact_Icc
       hreg α hΩ₀.measurableSet hΩ₀c hΩ₀s hacont (EuclideanSpace.single k 1) (volume.prod volume)
-    rw [← Measure.prod_restrict] at hb
-    exact hb.mono_measure (Measure.prod_mono Measure.restrict_le_self le_rfl)
+    exact memLp_prod_restrict_mono hb Measure.restrict_le_self
   have hDA (i j) : MemLp (DA k i j) ∞ ν := by
     have hb := MetricExtension.weightedInvGramOnEuclid_family_fderiv_memLp_top hG isCompact_Icc hreg α
       hΩ₀.measurableSet hΩ₀c (hΩ₀Ω.trans (subset_closure.trans hΩs)) i j k (volume.prod volume)
-    rw [← Measure.prod_restrict] at hb
-    exact hb.mono_measure (Measure.prod_mono Measure.restrict_le_self le_rfl)
+    exact memLp_prod_restrict_mono hb Measure.restrict_le_self
   have hDDA (i j) : MemLp
       (fun p => fderiv ℝ (fun x => DA k i j (p.1, x)) p.2 (EuclideanSpace.single j 1)) ∞ ν := by
     have hb := MetricExtension.weightedInvGramOnEuclid_family_fderiv_fderiv_memLp_top hG isCompact_Icc
       hreg α hΩ₀.measurableSet hΩ₀c (hΩ₀Ω.trans (subset_closure.trans hΩs)) i j
       (EuclideanSpace.single k 1) (EuclideanSpace.single j 1) (volume.prod volume)
-    rw [← Measure.prod_restrict] at hb
-    exact hb.mono_measure (Measure.prod_mono Measure.restrict_le_self le_rfl)
+    exact memLp_prod_restrict_mono hb Measure.restrict_le_self
   have hρall : ContDiffOn ℝ (⊤ : ℕ∞) ρ (D.regular ×ˢ Ω) :=
     (MetricExtension.densityOnEuclid_family_contDiffOn hG Subset.rfl α).mono
       (Set.prod_mono Subset.rfl (subset_closure.trans (hΩs.trans (image_mono interior_subset))))
@@ -465,8 +467,7 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation_source_norm_le
     have hb := (hc.mono (prod_mono hreg hΩ₀Ω)).memLp_top_of_subset_isCompact
       (isCompact_Icc.prod hΩ₀c) (measurableSet_Icc.prod hΩ₀.measurableSet)
       (prod_mono Subset.rfl subset_closure) (μ := (volume : Measure ℝ).prod volume)
-    rw [← Measure.prod_restrict] at hb
-    exact hb.mono_measure (Measure.prod_mono Measure.restrict_le_self le_rfl)
+    exact memLp_prod_restrict_mono hb Measure.restrict_le_self
   have hDρc : ContDiffOn ℝ (⊤ : ℕ∞) (Dρ k) (D.regular ×ˢ Ω) :=
     (hρall.fderiv_of_isOpen (D.regular_isOpen.prod hΩ) (by simp)).clm_apply contDiffOn_const
   have hDDρc : ContDiffOn ℝ (⊤ : ℕ∞) (DDρ k) (D.regular ×ˢ Ω) :=

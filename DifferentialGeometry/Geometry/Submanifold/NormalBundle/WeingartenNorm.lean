@@ -52,6 +52,55 @@ private theorem inner_sourceDerivative_normal
   change B z DW (D z w) = -B z (W₀ z) C
   linarith
 
+private theorem inner_sourceDerivative_scalar_unitNormal
+    {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
+    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+    {U : A → M} {s : Set A} (hs : IsOpen s)
+    (hU : ContMDiffOn 𝓘(ℝ, A) 𝓘(ℝ, E) ∞ U s)
+    {ν : ∀ q, TangentSpace 𝓘(ℝ, E) (U q)}
+    (hν : ContMDiffOn 𝓘(ℝ, A) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
+      (fun q => TotalSpace.mk' E (U q) (ν q)) s)
+    (hunit : ∀ q ∈ s, g.inner (U q) (ν q) (ν q) = 1)
+    (φ : A → ℝ) (hφ : ContDiffOn ℝ ∞ φ s)
+    {z : A} (hz : z ∈ s) (a : A) :
+    g.inner (U z)
+      (sourceSectionCovariantDerivative g U (fun q => φ q • ν q) z a) (ν z) =
+        fderiv ℝ φ z a := by
+  let B (q : A) : E →L[ℝ] E →L[ℝ] ℝ := g.inner (U q)
+  let n : A → E := ν
+  let W (q : A) : TangentSpace 𝓘(ℝ, E) (U q) := φ q • ν q
+  let W₀ : A → E := W
+  let DW : E := sourceSectionCovariantDerivative g U W z a
+  let Dν : E := sourceSectionCovariantDerivative g U ν z a
+  have hsymm (v w : E) : B z v w = B z w v := g.symm (U z) v w
+  have hn (q : A) (hq : q ∈ s) : B q (n q) (n q) = 1 := hunit q hq
+  have hW : ContMDiffOn 𝓘(ℝ, A) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
+      (fun q => TotalSpace.mk' E (U q) (W q)) s := hφ.contMDiffOn.smul_bundle hν
+  have hνself : B z Dν (n z) = 0 := by
+    let p : A → ℝ := fun q => B q (n q) (n q)
+    have heq : p =ᶠ[𝓝 z] fun _ => (1 : ℝ) := by
+      filter_upwards [hs.mem_nhds hz] with q hq
+      exact hunit q hq
+    have hd : fderiv ℝ p z = 0 := heq.fderiv_eq.trans (fderiv_const_apply (1 : ℝ))
+    have hpair : fderiv ℝ p z a = B z Dν (n z) + B z (n z) Dν :=
+      fderiv_sourceSectionPairing g hs hU hν hν hz a
+    rw [hd, zero_apply, hsymm (n z) Dν] at hpair
+    linarith only [hpair]
+  let p : A → ℝ := fun q => B q (W₀ q) (n q)
+  have heq : p =ᶠ[𝓝 z] φ := by
+    filter_upwards [hs.mem_nhds hz] with q hq
+    change B q (φ q • n q) (n q) = φ q
+    rw [map_smul, smul_apply, smul_eq_mul, hn q hq, mul_one]
+  have hd : fderiv ℝ p z a = fderiv ℝ φ z a :=
+    congrArg (fun L : A →L[ℝ] ℝ => L a) heq.fderiv_eq
+  have hpair : fderiv ℝ p z a = B z DW (n z) + B z (W₀ z) Dν :=
+    fderiv_sourceSectionPairing g hs hU hW hν hz a
+  have hzν : B z (W₀ z) Dν = 0 := by
+    change B z (φ z • n z) Dν = 0
+    rw [map_smul, smul_apply, smul_eq_mul, hsymm (n z) Dν, hνself, mul_zero]
+  rw [hzν, add_zero] at hpair
+  exact hpair.symm.trans hd
+
 /-- The covariant energy of an actual scalar normal variation of a hypersurface.
 The source metric is the induced metric, and the second fundamental form is
 that of the same immersion. Codimension one removes any normal-connection term. -/
@@ -98,7 +147,6 @@ theorem normalVariation_covariantDerivative_norm_sq
   let W (q : A) : TangentSpace 𝓘(ℝ, E) (U q) := φ q • ν q
   let W₀ : A → E := W
   let DW (a : A) : E := sourceSectionCovariantDerivative g U W z a
-  let Dν (a : A) : E := sourceSectionCovariantDerivative g U ν z a
   let C (a c : A) : E := sourceCovariantPartial g U z a c
   have hP : P₀ = P := DifferentialGeometry.mfderiv_restrict_open U N z
   have hsymm (v w : E) : B z v w = B z w v := g.symm (U z) v w
@@ -115,9 +163,6 @@ theorem normalVariation_covariantDerivative_norm_sq
     change B q (φ q • n q) (D a) = 0
     rw [map_smul, smul_apply, smul_eq_mul, hh, mul_zero]
   have hWP (a : A) : B z (W₀ z) (P a) = 0 := hWnormal z z.property a
-  have hmetric (q : N) (a c : TangentSpace 𝓘(ℝ, A) q) :
-      g.inner (U q) (mfderiv 𝓘(ℝ, A) 𝓘(ℝ, E) (fun p : N => U p) q a)
-        (mfderiv 𝓘(ℝ, A) 𝓘(ℝ, E) (fun p : N => U p) q c) = gN.inner q a c := rfl
   have hIIpair (a c : A) : B z (W₀ z) (Q a c) = B z (W₀ z) (C a c) := by
     let correction : A := (metricCov gN)
       (fun q : N => (c : TangentSpace 𝓘(ℝ, A) q)) z a
@@ -131,31 +176,8 @@ theorem normalVariation_covariantDerivative_norm_sq
     rw [← hIIpair] at hd
     change B z (DW a) (P c) = -B z (φ z • n z) (Q a c) at hd
     simpa only [map_smul, smul_apply, smul_eq_mul] using hd
-  have hνself (a : A) : B z (Dν a) (n z) = 0 := by
-    let p : A → ℝ := fun q => B q (n q) (n q)
-    have heq : p =ᶠ[𝓝 (z : A)] fun _ => (1 : ℝ) := by
-      filter_upwards [N.isOpen.mem_nhds z.property] with q hq
-      exact hn q hq
-    have hd : fderiv ℝ p z = 0 := heq.fderiv_eq.trans (fderiv_const_apply (1 : ℝ))
-    have hpair : fderiv ℝ p z a = B z (Dν a) (n z) + B z (n z) (Dν a) :=
-      fderiv_sourceSectionPairing g N.isOpen hUon hν hν z.property a
-    rw [hd, zero_apply, hsymm (n z)] at hpair
-    linarith only [hpair]
-  have hWν (a : A) : B z (DW a) (n z) = fderiv ℝ φ z a := by
-    let p : A → ℝ := fun q => B q (W₀ q) (n q)
-    have heq : p =ᶠ[𝓝 (z : A)] φ := by
-      filter_upwards [N.isOpen.mem_nhds z.property] with q hq
-      change B q (φ q • n q) (n q) = φ q
-      rw [map_smul, smul_apply, smul_eq_mul, hn q hq, mul_one]
-    have hd : fderiv ℝ p z a = fderiv ℝ φ z a :=
-      congrArg (fun L : A →L[ℝ] ℝ => L a) heq.fderiv_eq
-    have hpair : fderiv ℝ p z a = B z (DW a) (n z) + B z (W₀ z) (Dν a) :=
-      fderiv_sourceSectionPairing g N.isOpen hUon hW hν z.property a
-    have hzν : B z (W₀ z) (Dν a) = 0 := by
-      change B z (φ z • n z) (Dν a) = 0
-      rw [map_smul, smul_apply, smul_eq_mul, hsymm (n z), hνself, mul_zero]
-    rw [hzν, add_zero] at hpair
-    exact hpair.symm.trans hd
+  have hWν (a : A) : B z (DW a) (n z) = fderiv ℝ φ z a :=
+    inner_sourceDerivative_scalar_unitNormal g N.isOpen hUon hν hunit φ hφ z.property a
   let frame : Option (Fin m) → E := fun i => i.elim (n z) (fun j => P (b₀ j))
   have hframe : ∀ i j, B z (frame i) (frame j) = if i = j then 1 else 0 := by
     intro i j
@@ -189,7 +211,8 @@ theorem normalVariation_covariantDerivative_norm_sq
     simpa only [Fintype.sum_option, frame, Option.elim_none, Option.elim_some] using hh
   have hIInormal (a c d : A) : B z (Q a c) (P d) = 0 := by
     have hh : B z (Q a c) (P₀ d) = 0 :=
-      secondFundamentalFormAmbientAt_inner_mfderiv_eq_zero_of_inner_map hU hmetric z a c d
+      secondFundamentalFormAmbientAt_inner_mfderiv_eq_zero_of_inner_map hU
+        (fun _ _ _ => rfl) z a c d
     rwa [hP] at hh
   have hIInorm (a c : A) : B z (Q a c) (Q a c) = (B z (n z) (Q a c)) ^ 2 := by
     rw [hnorm]

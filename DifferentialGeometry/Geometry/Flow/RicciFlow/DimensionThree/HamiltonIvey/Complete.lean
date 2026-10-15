@@ -35,9 +35,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 private theorem exists_pos_cutoff_scale (T R B L C : ℝ) :
     ∃ a : ℝ, 0 < a ∧ a * R < 1 ∧ T * (B * (a * L + a ^ 2) + 2 * (C * a ^ 2)) < 1 := by
-  have hmul : ContinuousAt (fun a : ℝ => a * R) 0 := by fun_prop
-  have herror : ContinuousAt (fun a : ℝ => T * (B * (a * L + a ^ 2) + 2 * (C * a ^ 2))) 0 := by
-    fun_prop
+  have hmul : ContinuousAt (fun a : ℝ => a * R) 0 :=
+    continuousAt_id.mul continuousAt_const
+  have herror : ContinuousAt (fun a : ℝ => T * (B * (a * L + a ^ 2) + 2 * (C * a ^ 2))) 0 :=
+    continuousAt_const.mul ((continuousAt_const.mul
+      ((continuousAt_id.mul continuousAt_const).add (continuousAt_id.pow 2))).add
+      (continuousAt_const.mul (continuousAt_const.mul (continuousAt_id.pow 2))))
   have hsmall : ∀ᶠ a : ℝ in 𝓝[>] 0,
       0 < a ∧ a * R < 1 ∧ T * (B * (a * L + a ^ 2) + 2 * (C * a ^ 2)) < 1 := by
     have hmul' := hmul.eventually (Iio_mem_nhds (by simp : (0 : ℝ) * R < 1))
@@ -151,6 +154,46 @@ variable [SigmaCompactSpace M]
 
 omit [I.Boundaryless] [ContMDiffVectorBundle ∞ F V I]
   [IsContMDiffRiemannianBundle I ∞ F V] [SigmaCompactSpace M] in
+private theorem actual_curvature_operator_trace_of_metric
+    (g : ContMDiffRiemannianMetric I ∞ E (TangentSpace I))
+    (ι : ∀ x, V x ≃L[ℝ] TangentSpace I x)
+    (hmetric : ∀ x v w, g.inner x (ι x v) (ι x w) = ⟪v, w⟫_ℝ)
+    (x : M) (hdim : Module.finrank ℝ (V x) = 3) :
+    letI : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
+    LinearMap.trace ℝ (⋀[ℝ]^2 (V x))
+      (exteriorPower.traceNormalizedCurvatureEndomorphism
+        ((metricRm04At g x).compContinuousLinearMap (fun _ => (ι x).toContinuousLinearMap))
+        ((mem_algebraicCurvatureTensorSubmodule.mp
+          (metricRm04At_mem_algebraicCurvatureTensorSubmodule g x)).compContinuousLinearMap
+            (ι x).toContinuousLinearMap)).toLinearMap = metricScalarAt g x := by
+  let : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
+  exact trace_traceNormalizedCurvatureEndomorphism_metric_pullback g
+    (RiemannianMetric.ofInnerProductSpace V) ι hmetric x hdim
+
+omit [I.Boundaryless] [ContMDiffVectorBundle ∞ F V I]
+  [IsContMDiffRiemannianBundle I ∞ F V] [SigmaCompactSpace M] in
+private theorem actual_curvature_operator_minimum_of_metric
+    (g : ContMDiffRiemannianMetric I ∞ E (TangentSpace I))
+    (ι : ∀ x, V x ≃L[ℝ] TangentSpace I x)
+    (hmetric : ∀ x v w, g.inner x (ι x v) (ι x w) = ⟪v, w⟫_ℝ)
+    (x : M) (hdim : Module.finrank ℝ (V x) = 3) :
+    letI : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
+    (⨅ v : {v : ⋀[ℝ]^2 (V x) // v ≠ 0},
+      (exteriorPower.traceNormalizedCurvatureEndomorphism
+        ((metricRm04At g x).compContinuousLinearMap (fun _ => (ι x).toContinuousLinearMap))
+        ((mem_algebraicCurvatureTensorSubmodule.mp
+          (metricRm04At_mem_algebraicCurvatureTensorSubmodule g x)).compContinuousLinearMap
+            (ι x).toContinuousLinearMap)).rayleighQuotient v) =
+      2 * leastCurvatureOperatorEigenvalueAt (I := I) g x
+        ⟨metricRm04At g x, metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩ := by
+  let : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
+  exact traceNormalizedCurvatureEndomorphism_metric_pullback_iInf_rayleighQuotient
+    (I := I) (M := M) (E := E) (V := V) g
+    (RiemannianMetric.ofInnerProductSpace V) ι hmetric x hdim
+    ⟨metricRm04At g x, metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩
+
+omit [I.Boundaryless] [ContMDiffVectorBundle ∞ F V I]
+  [IsContMDiffRiemannianBundle I ∞ F V] [SigmaCompactSpace M] in
 private theorem actual_curvature_operator_minimum {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (t : ℝ)
     (ι : ∀ x, V x ≃L[ℝ] TangentSpace I x)
@@ -167,12 +210,8 @@ private theorem actual_curvature_operator_minimum {D : RealTimeInterval}
         ⟨metricRm04At (S.family.metric t) x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ := by
   let : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
-  as_aux_lemma =>
-    exact traceNormalizedCurvatureEndomorphism_metric_pullback_iInf_rayleighQuotient
-      (I := I) (M := M) (E := E) (V := V) (S.family.metric t)
-      (RiemannianMetric.ofInnerProductSpace V) ι hmetric x hdim
-      ⟨metricRm04At (S.family.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩
+  exact actual_curvature_operator_minimum_of_metric (F := F) (S.family.metric t)
+    ι hmetric x hdim
 
 private theorem hamilton_ivey_of_complete_fixed_inner_product
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
@@ -219,16 +258,19 @@ private theorem hamilton_ivey_of_complete_fixed_inner_product
   have htrace (t : ℝ) (ht : t ∈ Icc 0 T) (x : M) :
       LinearMap.trace ℝ (⋀[ℝ]^2 (V x)) (A t x).toLinearMap = S.scalar t x := by
     as_aux_lemma =>
-      rw [hAeq t ht x]
-      exact trace_traceNormalizedCurvatureEndomorphism_metric_pullback (S.family.metric t)
-        (RiemannianMetric.ofInnerProductSpace V) (ι t) (hmetric t ht) x
+      refine (congrArg (fun B : ⋀[ℝ]^2 (V x) →L[ℝ] ⋀[ℝ]^2 (V x) =>
+        LinearMap.trace ℝ (⋀[ℝ]^2 (V x)) B.toLinearMap) (hAeq t ht x)).trans ?_
+      exact actual_curvature_operator_trace_of_metric (F := F) (S.family.metric t)
+        (ι t) (hmetric t ht) x
         ((VectorBundle.finrank_eq ℝ F V x).trans hdim)
   have hmin : (⨅ v : {v : ⋀[ℝ]^2 (V O) // v ≠ 0}, (A T O).rayleighQuotient v) =
       2 * leastCurvatureOperatorEigenvalueAt (I := I) (S.family.metric T) O
         ⟨metricRm04At (S.family.metric T) O,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric T) O⟩ := by
     as_aux_lemma =>
-      rw [hAeq T ⟨hT.le, le_rfl⟩ O]
+      refine (congrArg (fun B : ⋀[ℝ]^2 (V O) →L[ℝ] ⋀[ℝ]^2 (V O) =>
+        ⨅ v : {v : ⋀[ℝ]^2 (V O) // v ≠ 0}, B.rayleighQuotient v)
+        (hAeq T ⟨hT.le, le_rfl⟩ O)).trans ?_
       exact actual_curvature_operator_minimum (F := F) S T (ι T)
         (hmetric T ⟨hT.le, le_rfl⟩) O ((VectorBundle.finrank_eq ℝ F V O).trans hdim)
   let _ : ∀ t, ContMDiffCovariantDerivative (cov t) ∞ := hsmooth
@@ -251,7 +293,9 @@ private theorem hamilton_ivey_of_complete_fixed_inner_product
   have hbound := hamilton_ivey_of_complete_endomorphism_evolution
     (I := I) (M := M) (F := ⋀[ℝ]^2 F) (V := fun x => ⋀[ℝ]^2 (V x))
     S hS hT hslab (fun _ ht => hregular ⟨ht.1.le, ht.2⟩) hcomplete hdimE hdimext
-    cov hmetriccov A hp hAsym hAcont htrace O (by rw [hmin]; linarith)
+    cov hmetriccov A hp hAsym hAcont htrace O (by
+      rw [hmin]
+      exact mul_neg_of_pos_of_neg (show (0 : ℝ) < 2 from zero_lt_two) hneg)
   simpa only [hmin] using hbound
 
 end FixedInnerProduct
@@ -353,7 +397,8 @@ private theorem hamilton_ivey_of_complete_regular_slab
 private theorem logarithmic_bound_of_time_shifts {T q r : ℝ} (hT : 0 < T) (hq : 0 < q)
     (hbound : ∀ σ ∈ Ioo 0 T, q * (Real.log ((T - σ) * q) - 3) ≤ r) :
     q * (Real.log (T * q) - 3) ≤ r := by
-  have harg : ContinuousAt (fun σ : ℝ => (T - σ) * q) 0 := by fun_prop
+  have harg : ContinuousAt (fun σ : ℝ => (T - σ) * q) 0 :=
+    (continuousAt_const.sub continuousAt_id).mul continuousAt_const
   have hlog : ContinuousAt (fun σ : ℝ => Real.log ((T - σ) * q)) 0 :=
     harg.log (by simpa only [sub_zero] using (mul_pos hT hq).ne')
   have hcont : ContinuousAt (fun σ : ℝ => q * (Real.log ((T - σ) * q) - 3)) 0 :=
@@ -384,7 +429,8 @@ private theorem hamilton_ivey_of_complete_regular_endpoint
   let ν := 2 * leastCurvatureOperatorEigenvalueAt (I := I) (S.family.metric T) O
     ⟨metricRm04At (S.family.metric T) O,
       metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric T) O⟩
-  have hν : 0 < -ν := by dsimp only [ν]; linarith
+  have hν : 0 < -ν :=
+    neg_pos.mpr (mul_neg_of_pos_of_neg (show (0 : ℝ) < 2 from zero_lt_two) hneg)
   change (-ν) * (Real.log (T * (-ν)) - 3) ≤ S.scalar T O
   apply logarithmic_bound_of_time_shifts hT hν
   intro σ hσ
@@ -392,18 +438,18 @@ private theorem hamilton_ivey_of_complete_regular_endpoint
     intro t ht
     change t + σ ∈ D.carrier
     apply hslab
-    constructor <;> linarith [ht.1, ht.2, hσ.1, hσ.2]
+    exact ⟨add_nonneg ht.1 hσ.1.le, (le_sub_iff_add_le).mp ht.2⟩
   have hregular' : Icc 0 (T - σ) ⊆ (D.timeShift σ).regular := by
     intro t ht
     change t + σ ∈ D.regular
     apply hregular
-    constructor <;> linarith [ht.1, ht.2, hσ.1, hσ.2]
+    exact ⟨add_pos_of_nonneg_of_pos ht.1 hσ.1, (le_sub_iff_add_le).mp ht.2⟩
   have hcomplete' : ∀ t ∈ Icc 0 (T - σ),
       RiemannianMetricComplete (I := I) ((S.timeShift σ).base.metric t) := by
     intro t ht
     change RiemannianMetricComplete (I := I) (S.base.metric (t + σ))
     apply hcomplete
-    constructor <;> linarith [ht.1, ht.2, hσ.1, hσ.2]
+    exact ⟨add_nonneg ht.1 hσ.1.le, (le_sub_iff_add_le).mp ht.2⟩
   have hneg' : leastCurvatureOperatorEigenvalueAt (I := I) ((S.timeShift σ).family.metric (T - σ)) O
       ⟨metricRm04At ((S.timeShift σ).family.metric (T - σ)) O,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule ((S.timeShift σ).family.metric (T - σ)) O⟩ < 0 := by
@@ -485,13 +531,16 @@ theorem hamilton_ivey_inequality_of_complete
   have hrcont := continuousOn_time_slice S.scalar hS.scalarCont hslab O
   change (-ν T) * (Real.log (T * (-ν T)) - 3) ≤ S.scalar T O
   apply endpoint_logarithmic_estimate (q := fun t => -ν t) (r := fun t => S.scalar t O)
-    hT hνcont.neg hrcont (by dsimp only [ν]; linarith)
+    hT hνcont.neg hrcont
+    (neg_pos.mpr (mul_neg_of_pos_of_neg (show (0 : ℝ) < 2 from zero_lt_two) hneg))
   intro t ht hq
   have hnt : leastCurvatureOperatorEigenvalueAt (I := I) (S.family.metric t) O
       ⟨metricRm04At (S.family.metric t) O,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) O⟩ < 0 := by
-    dsimp only [ν] at hq
-    linarith
+    apply lt_of_not_ge
+    intro hnonneg
+    exact (not_lt_of_ge (mul_nonneg (show (0 : ℝ) ≤ 2 from zero_le_two) hnonneg))
+      (neg_pos.mp hq)
   have hbound := hamilton_ivey_of_complete_regular_endpoint (I := I) (M := M) S hS ht.1
     (fun s hs => hslab ⟨hs.1, hs.2.trans ht.2.le⟩)
     (fun s hs => hregular ⟨hs.1, hs.2.trans_lt ht.2⟩)

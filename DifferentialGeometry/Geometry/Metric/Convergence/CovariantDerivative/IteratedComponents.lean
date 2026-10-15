@@ -1282,105 +1282,84 @@ theorem iterated_covariant_tensor_bound_of_contraction_control {u : Set M} (hu :
         compL2 (iterCovCompU (I := I) frame chr A m x) ≤
           inverseContractionAffineRecurrenceConstant C0 KR K m *
             (1 + compL2 (iterCovComp (I := I) frame chr g (m + 1) x)) := by
-  induction m using Nat.strong_induction_on with
-  | _ m ih =>
-    classical
-    have hK'0 : (0 : Real) ≤ max K 0 := le_max_right K 0
-    have hKR0 : (0 : Real) ≤ max KR 0 := le_max_right KR 0
-    intro g hg Ginv A hA hinv hGinv hK hrelB x hx
-    set S := ∑ c ∈ Finset.range m,
-      (m.choose c : Real) * (inverseContractionAffineRecurrenceConstant C0 KR K c * (1 + max K 0)) *
-        max K 0 with hSdef
-    have hS0 : 0 ≤ S := Finset.sum_nonneg fun c hc =>
-      mul_nonneg (mul_nonneg (Nat.cast_nonneg _)
-        (mul_nonneg (inverse_contraction_affine_recurrence_constant_nonneg C0 KR K c) (by linarith))) hK'0
-    have hgm1 : (0 : Real) ≤ compL2 (iterCovComp (I := I) frame chr g (m + 1) x) :=
-      compL2_nonneg _
-    have hrel3 : compL2 (iterCovComp (I := I) frame chr
-          (fun z => contrTail (A z) (g z)) m x) ≤
-        max KR 0 * compL2 (iterCovComp (I := I) frame chr g (m + 1) x) :=
-      le_trans (hrelB x hx m le_rfl)
-        (mul_le_mul_of_nonneg_right (le_max_left KR 0) hgm1)
-    have hcore : compL2 (iterCovCompU (I := I) frame chr A m x) ≤
-        compL2 (Ginv x) *
-          (max KR 0 * compL2 (iterCovComp (I := I) frame chr g (m + 1) x) +
-          ∑ c ∈ Finset.range m, (m.choose c : Real) *
-            compL2 (iterCovCompU (I := I) frame chr A c x) *
-            compL2 (iterCovComp (I := I) frame chr g (m - c) x)) := by
-      calc compL2 (iterCovCompU (I := I) frame chr A m x)
-          ≤ compL2 (contrTail (iterCovCompU (I := I) frame chr A m x) (g x)) *
-              compL2 (Ginv x) :=
-            compL2_le_contrTail_inv _ (g x) (Ginv x) (hinv x hx)
-        _ ≤ (compL2 (iterCovComp (I := I) frame chr (fun z => contrTail (A z) (g z)) m x) +
-              ∑ c ∈ Finset.range m, (m.choose c : Real) *
-                compL2 (iterCovCompU (I := I) frame chr A c x) *
-                compL2 (iterCovComp (I := I) frame chr g (m - c) x)) * compL2 (Ginv x) :=
-            mul_le_mul_of_nonneg_right
-              (compL2_contrTail_topU_le hu frame chr hframe hchr g hg m A hA hx)
-              (compL2_nonneg _)
-        _ ≤ (max KR 0 * compL2 (iterCovComp (I := I) frame chr g (m + 1) x) +
-              ∑ c ∈ Finset.range m, (m.choose c : Real) *
-                compL2 (iterCovCompU (I := I) frame chr A c x) *
-                compL2 (iterCovComp (I := I) frame chr g (m - c) x)) * compL2 (Ginv x) :=
-            mul_le_mul_of_nonneg_right (add_le_add hrel3 le_rfl) (compL2_nonneg _)
-        _ = compL2 (Ginv x) *
-              (max KR 0 * compL2 (iterCovComp (I := I) frame chr g (m + 1) x) +
-              ∑ c ∈ Finset.range m, (m.choose c : Real) *
-                compL2 (iterCovCompU (I := I) frame chr A c x) *
-                compL2 (iterCovComp (I := I) frame chr g (m - c) x)) := mul_comm _ _
-    have hsum : (∑ c ∈ Finset.range m, (m.choose c : Real) *
-          compL2 (iterCovCompU (I := I) frame chr A c x) *
-          compL2 (iterCovComp (I := I) frame chr g (m - c) x)) ≤ S := by
-      refine Finset.sum_le_sum fun c hc => ?_
-      have hc' := Finset.mem_range.mp hc
-      have hgc1 : compL2 (iterCovComp (I := I) frame chr g (c + 1) x) ≤ max K 0 :=
-        le_trans (hK x hx (c + 1) (by omega) (by omega)) (le_max_left K 0)
-      have hAc : compL2 (iterCovCompU (I := I) frame chr A c x) ≤
-          inverseContractionAffineRecurrenceConstant C0 KR K c * (1 + max K 0) := by
-        refine le_trans (ih c hc' g hg Ginv A hA hinv hGinv
-          (fun x' hx' j h1 h2 => hK x' hx' j h1 (by omega))
-          (fun x' hx' m' h' => hrelB x' hx' m' (by omega)) x hx) ?_
-        exact mul_le_mul_of_nonneg_left (by linarith) (inverse_contraction_affine_recurrence_constant_nonneg C0 KR K c)
-      have hgmc : compL2 (iterCovComp (I := I) frame chr g (m - c) x) ≤ max K 0 :=
-        le_trans (hK x hx (m - c) (by omega) (by omega)) (le_max_left K 0)
-      calc (m.choose c : Real) * compL2 (iterCovCompU (I := I) frame chr A c x) *
-            compL2 (iterCovComp (I := I) frame chr g (m - c) x)
-          ≤ (m.choose c : Real) * (inverseContractionAffineRecurrenceConstant C0 KR K c * (1 + max K 0)) *
-              compL2 (iterCovComp (I := I) frame chr g (m - c) x) :=
-            mul_le_mul_of_nonneg_right
-              (mul_le_mul_of_nonneg_left hAc (Nat.cast_nonneg _)) (compL2_nonneg _)
-        _ ≤ (m.choose c : Real) * (inverseContractionAffineRecurrenceConstant C0 KR K c * (1 + max K 0)) *
-              max K 0 :=
-            mul_le_mul_of_nonneg_left hgmc
-              (mul_nonneg (Nat.cast_nonneg _)
-                (mul_nonneg (inverse_contraction_affine_recurrence_constant_nonneg C0 KR K c) (by linarith)))
-    have hbr : max KR 0 * compL2 (iterCovComp (I := I) frame chr g (m + 1) x) +
-          (∑ c ∈ Finset.range m, (m.choose c : Real) *
-            compL2 (iterCovCompU (I := I) frame chr A c x) *
-            compL2 (iterCovComp (I := I) frame chr g (m - c) x)) ≤
-        (max KR 0 + S) * (1 + compL2 (iterCovComp (I := I) frame chr g (m + 1) x)) := by
-      nlinarith [hsum, mul_nonneg hS0 hgm1]
-    have hbr0 : (0 : Real) ≤
-        max KR 0 * compL2 (iterCovComp (I := I) frame chr g (m + 1) x) +
-        ∑ c ∈ Finset.range m, (m.choose c : Real) *
-          compL2 (iterCovCompU (I := I) frame chr A c x) *
-          compL2 (iterCovComp (I := I) frame chr g (m - c) x) := by
-      refine add_nonneg (mul_nonneg hKR0 hgm1) (Finset.sum_nonneg fun c _ =>
-        mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (compL2_nonneg _)) (compL2_nonneg _))
-    have hGx : compL2 (Ginv x) ≤ max C0 0 := le_trans (hGinv x hx) (le_max_left C0 0)
-    calc compL2 (iterCovCompU (I := I) frame chr A m x)
-        ≤ compL2 (Ginv x) *
-            (max KR 0 * compL2 (iterCovComp (I := I) frame chr g (m + 1) x) +
-            ∑ c ∈ Finset.range m, (m.choose c : Real) *
-              compL2 (iterCovCompU (I := I) frame chr A c x) *
-              compL2 (iterCovComp (I := I) frame chr g (m - c) x)) := hcore
-      _ ≤ max C0 0 * ((max KR 0 + S) *
-            (1 + compL2 (iterCovComp (I := I) frame chr g (m + 1) x))) :=
-          mul_le_mul hGx hbr hbr0 (le_max_right C0 0)
-      _ = inverseContractionAffineRecurrenceConstant C0 KR K m *
-            (1 + compL2 (iterCovComp (I := I) frame chr g (m + 1) x)) := by
-          rw [inverse_contraction_affine_recurrence_constant_eq, hSdef]
-          ring
+  classical
+  intro g hg Ginv A hA hinv hGinv hK hrelB x hx
+  let a : ℕ → Real := fun n => compL2 (iterCovCompU (I := I) frame chr A n x)
+  let b : ℕ → Real := fun n => compL2 (iterCovComp (I := I) frame chr g n x)
+  let C : ℕ → Real := inverseContractionAffineRecurrenceConstant C0 KR K
+  have hb0 (n : ℕ) : 0 ≤ b n := compL2_nonneg _
+  have hC0 (n : ℕ) : 0 ≤ C n :=
+    inverse_contraction_affine_recurrence_constant_nonneg C0 KR K n
+  have hK0 : (0 : Real) ≤ max K 0 := le_max_right K 0
+  have hKR0 : (0 : Real) ≤ max KR 0 := le_max_right KR 0
+  have hC00 : (0 : Real) ≤ max C0 0 := le_max_right C0 0
+  have hOneK : (0 : Real) ≤ 1 + max K 0 := add_nonneg zero_le_one hK0
+  have hbK (n : ℕ) (h1 : 1 ≤ n) (hn : n ≤ m) : b n ≤ max K 0 :=
+    (hK x hx n h1 hn).trans (le_max_left K 0)
+  have hGx : compL2 (Ginv x) ≤ max C0 0 :=
+    (hGinv x hx).trans (le_max_left C0 0)
+  have hrec (n : ℕ) (hn : n ≤ m) :
+      a n ≤ max C0 0 * (max KR 0 * b (n + 1) +
+        ∑ c ∈ Finset.range n, (n.choose c : Real) * a c * b (n - c)) := by
+    have hrel : compL2 (iterCovComp (I := I) frame chr
+        (fun z => contrTail (A z) (g z)) n x) ≤ max KR 0 * b (n + 1) :=
+      (hrelB x hx n hn).trans
+        (mul_le_mul_of_nonneg_right (le_max_left KR 0) (hb0 (n + 1)))
+    calc a n
+        ≤ compL2 (contrTail (iterCovCompU (I := I) frame chr A n x) (g x)) *
+            compL2 (Ginv x) :=
+          compL2_le_contrTail_inv _ (g x) (Ginv x) (hinv x hx)
+      _ ≤ compL2 (contrTail (iterCovCompU (I := I) frame chr A n x) (g x)) *
+            max C0 0 := mul_le_mul_of_nonneg_left hGx (compL2_nonneg _)
+      _ = max C0 0 *
+            compL2 (contrTail (iterCovCompU (I := I) frame chr A n x) (g x)) :=
+          mul_comm _ _
+      _ ≤ max C0 0 * (max KR 0 * b (n + 1) +
+            ∑ c ∈ Finset.range n, (n.choose c : Real) * a c * b (n - c)) :=
+          mul_le_mul_of_nonneg_left
+            ((compL2_contrTail_topU_le hu frame chr hframe hchr g hg n A hA hx).trans
+              (add_le_add hrel le_rfl)) hC00
+  have hbound : ∀ n, n ≤ m → a n ≤ C n * (1 + b (n + 1)) := by
+    intro n
+    induction n using Nat.strong_induction_on with
+    | _ n ih =>
+      intro hn
+      let S : Real := ∑ c ∈ Finset.range n,
+        (n.choose c : Real) * (C c * (1 + max K 0)) * max K 0
+      have hS0 : 0 ≤ S := Finset.sum_nonneg fun c _ =>
+        mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (mul_nonneg (hC0 c) hOneK)) hK0
+      have hsum : (∑ c ∈ Finset.range n,
+          (n.choose c : Real) * a c * b (n - c)) ≤ S := by
+        refine Finset.sum_le_sum fun c hc => ?_
+        have hcn : c < n := Finset.mem_range.mp hc
+        have hcm : c ≤ m := (Nat.le_of_lt hcn).trans hn
+        have hAc : a c ≤ C c * (1 + max K 0) :=
+          (ih c hcn hcm).trans
+            (mul_le_mul_of_nonneg_left
+              (add_le_add le_rfl
+                (hbK (c + 1) (Nat.succ_le_succ (Nat.zero_le c))
+                  ((Nat.succ_le_of_lt hcn).trans hn))) (hC0 c))
+        have hbc : b (n - c) ≤ max K 0 :=
+          hbK (n - c) (Nat.succ_le_of_lt (Nat.sub_pos_of_lt hcn))
+            ((Nat.sub_le n c).trans hn)
+        exact mul_le_mul
+          (mul_le_mul_of_nonneg_left hAc (Nat.cast_nonneg _)) hbc
+          (hb0 (n - c))
+          (mul_nonneg (Nat.cast_nonneg _) (mul_nonneg (hC0 c) hOneK))
+      have hbr : max KR 0 * b (n + 1) +
+          (∑ c ∈ Finset.range n, (n.choose c : Real) * a c * b (n - c)) ≤
+          (max KR 0 + S) * (1 + b (n + 1)) := by
+        nlinarith only [hKR0, hsum, mul_nonneg hS0 (hb0 (n + 1))]
+      calc a n
+          ≤ max C0 0 * (max KR 0 * b (n + 1) +
+              ∑ c ∈ Finset.range n, (n.choose c : Real) * a c * b (n - c)) := hrec n hn
+        _ ≤ max C0 0 * ((max KR 0 + S) * (1 + b (n + 1))) :=
+            mul_le_mul_of_nonneg_left hbr hC00
+        _ = C n * (1 + b (n + 1)) := by
+            rw [show C n = max C0 0 * (max KR 0 + S) from
+              inverse_contraction_affine_recurrence_constant_eq C0 KR K n]
+            exact (mul_assoc _ _ _).symm
+  exact hbound m le_rfl
 
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] in
 theorem exists_iterated_covariant_tensor_bound_of_contraction_control {u : Set M} (hu : IsOpen u)

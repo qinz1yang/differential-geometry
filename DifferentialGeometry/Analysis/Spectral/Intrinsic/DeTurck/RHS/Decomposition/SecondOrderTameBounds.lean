@@ -1335,6 +1335,22 @@ theorem exists_lieCorrectionZeroCoefficient_secondOrder_tame_bound
       rw [show (B A) ^ 2 = Kt * A ^ 2 + Kl * (1 + A ^ 2) by
         exact Real.sq_sqrt hinner]
 
+private theorem rhsDecompositionZero_tame_collect
+    (S : Finset Nat) (c k p x : Nat -> Real)
+    (d e l z bc bk bd be bl bp : Real) :
+    8 * (4 * ((∑ i ∈ S, c i * x i) + bc ^ 2) +
+      4 * ((∑ i ∈ S, k i * x i) + bk ^ 2) +
+      (d * z + bd ^ 2) + (e * z + be ^ 2) +
+      (l * z + bl ^ 2) + ((∑ i ∈ S, p i * x i) + bp ^ 2)) =
+      (∑ i ∈ S, (32 * c i + 32 * k i + 8 * p i) * x i) +
+        (8 * d + 8 * e + 8 * l) * z +
+        (32 * bc ^ 2 + 32 * bk ^ 2 + 8 * bd ^ 2 +
+          8 * be ^ 2 + 8 * bl ^ 2 + 8 * bp ^ 2) := by
+  simp_rw [add_mul, mul_assoc]
+  rw [Finset.sum_add_distrib, Finset.sum_add_distrib,
+    ← Finset.mul_sum, ← Finset.mul_sum, ← Finset.mul_sum]
+  ring
+
 theorem exists_rhsDecompositionZero_secondOrder_tame_bound
     (hDim : Module.finrank Real E = 3)
     (g g_bg : SmoothRiemannianMetric I M) {delta0 : Real}
@@ -1556,7 +1572,7 @@ theorem exists_rhsDecompositionZero_secondOrder_tame_bound
     rw [rhsDecomposition_eq (I := I) (M := M)
       g g_bg T hdelta hdeltaZ hTsymm hdelta_lt s hs]
     dsimp only [conn, ker, deTurckLieConnectionDifferenceDerivative, deTurckLieCovariantDerivativeInsertion, lc, pair, P, g1]
-    module
+    simp only [sub_eq_add_neg, neg_smul, add_assoc]
   have hsix :
       H2 ((((-2 : Real) • conn + (-2 : Real) • ker) + (deTurckLieConnectionDifferenceDerivative + deTurckLieCovariantDerivativeInsertion)) +
           (lc + (-pair))) <=
@@ -1604,11 +1620,10 @@ theorem exists_rhsDecompositionZero_secondOrder_tame_bound
       rw [show (B A) ^ 2 = L A by
         dsimp only [B]
         exact Real.sq_sqrt (hL A)]
-      dsimp only [Ctop, C4, L]
-      simp_rw [add_mul, mul_assoc]
-      rw [Finset.sum_add_distrib, Finset.sum_add_distrib,
-        ← Finset.mul_sum, ← Finset.mul_sum, ← Finset.mul_sum]
-      ring
+      exact rhsDecompositionZero_tame_collect (Finset.range 3) Cc Ck Cp
+        (fun i => norm (iteratedCovGrad (I := I) g 0 2 (i + 2) P) ^ 2)
+        Cd Ce Cl (norm (iteratedCovGrad (I := I) g 0 2 4 P) ^ 2)
+        (Bc A) (Bk A) (Bd A) (Be A) (Bl A) (Bp A)
     _ = (∑ i ∈ Finset.range 3,
           Ctop i * norm (iteratedCovGrad (I := I) g 0 2
             (i + 2) (s • T)) ^ 2) +

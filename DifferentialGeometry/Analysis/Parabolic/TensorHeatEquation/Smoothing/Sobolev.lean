@@ -490,61 +490,23 @@ omit [NeZero (Module.finrank ℝ E)] in
 lemma norm_heatHsFun_le_self {a : ℝ} {t : ℝ} (ht : 0 < t)
     (T : TensorHs (I := I) (M := M) g r s a) :
     ‖heatHsFun (I := I) (M := M) a ht T‖ ≤ ‖T‖ := by
-  have h_a_sq_heat : ‖heatHsFun (I := I) (M := M) a ht T‖ ^ 2 =
-      ∑' i, tensorSobolevWeight (I := I) (M := M) i a *
-        (Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
-          T.coeff i) ^ 2 := by
-    have h := norm_sq_eq_tsum (I := I) (M := M)
-      (heatHsFun (I := I) (M := M) a ht T)
-    simpa only [heatHsFun_coeff] using h
-  have h_a_sq : ‖T‖ ^ 2 =
-      ∑' i, tensorSobolevWeight (I := I) (M := M) i a * (T.coeff i) ^ 2 :=
-    norm_sq_eq_tsum (I := I) (M := M) T
-  have h_term_le : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
-      tensorSobolevWeight (I := I) (M := M) i a *
-          (Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
-            T.coeff i) ^ 2 ≤
-        tensorSobolevWeight (I := I) (M := M) i a * (T.coeff i) ^ 2 := by
-    intro i
-    set lam := TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
-    have hlam_nn : 0 ≤ lam := tensor_lambda_nonneg (I := I) (M := M) i
-    have hwa_nn : 0 ≤ tensorSobolevWeight (I := I) (M := M) i a :=
-      tensorSobolevWeight_nonneg (I := I) (M := M) i a
-    have h_exp_le_one :
-        Real.exp (-lam * t) ≤ 1 := by
-      rw [Real.exp_le_one_iff]
-      have : 0 ≤ lam * t := mul_nonneg hlam_nn ht.le
-      nlinarith
-    have h_exp_nn : 0 ≤ Real.exp (-lam * t) := (Real.exp_pos _).le
-    have h_sq_le : (Real.exp (-lam * t) * T.coeff i) ^ 2 ≤ (T.coeff i) ^ 2 := by
-      have h_exp_sq_le : (Real.exp (-lam * t)) ^ 2 ≤ 1 := by
-        nlinarith [h_exp_le_one, h_exp_nn]
-      have hc2 : 0 ≤ (T.coeff i) ^ 2 := sq_nonneg _
-      calc
-        (Real.exp (-lam * t) * T.coeff i) ^ 2
-            = (Real.exp (-lam * t)) ^ 2 * (T.coeff i) ^ 2 := by ring
-        _ ≤ 1 * (T.coeff i) ^ 2 :=
-              mul_le_mul_of_nonneg_right h_exp_sq_le hc2
-        _ = (T.coeff i) ^ 2 := one_mul _
-    exact mul_le_mul_of_nonneg_left h_sq_le hwa_nn
-  have h_summ_heat :
-      Summable (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
-        tensorSobolevWeight (I := I) (M := M) i a *
-          (Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
-            T.coeff i) ^ 2) :=
-    heatHs_weighted_summable (I := I) (M := M) a ht T
-  have h_tsum_le :
-      ∑' i, tensorSobolevWeight (I := I) (M := M) i a *
-          (Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
-            T.coeff i) ^ 2 ≤
-        ∑' i, tensorSobolevWeight (I := I) (M := M) i a * (T.coeff i) ^ 2 :=
-    Summable.tsum_le_tsum h_term_le h_summ_heat T.weighted_summable
-  have h_sq_le : ‖heatHsFun (I := I) (M := M) a ht T‖ ^ 2 ≤ ‖T‖ ^ 2 := by
-    rw [h_a_sq_heat, h_a_sq]
-    exact h_tsum_le
-  have h1 : 0 ≤ ‖heatHsFun (I := I) (M := M) a ht T‖ := norm_nonneg _
-  have h2 : 0 ≤ ‖T‖ := norm_nonneg T
-  nlinarith [h_sq_le, h1, h2]
+  have h_scalar (lam c : ℝ) (hlam : 0 ≤ lam) :
+      (Real.exp (-lam * t) * c) ^ 2 ≤ c ^ 2 := by
+    have h_exp : Real.exp (-lam * t) ^ 2 ≤ 1 := by
+      rw [← Real.exp_nat_mul, Real.exp_le_one_iff]
+      exact mul_nonpos_of_nonneg_of_nonpos (by norm_num)
+        (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hlam) ht.le)
+    rw [mul_pow]
+    exact (mul_le_mul_of_nonneg_right h_exp (sq_nonneg c)).trans_eq (one_mul _)
+  refine (sq_le_sq₀ (norm_nonneg _) (norm_nonneg T)).mp ?_
+  rw [norm_sq_eq_tsum (I := I) (M := M)
+      (heatHsFun (I := I) (M := M) a ht T),
+    norm_sq_eq_tsum (I := I) (M := M) T]
+  exact Summable.tsum_le_tsum
+    (fun i => mul_le_mul_of_nonneg_left
+      (h_scalar _ (T.coeff i) (tensor_lambda_nonneg (I := I) (M := M) i))
+      (tensorSobolevWeight_nonneg (I := I) (M := M) i a))
+    (heatHsFun (I := I) (M := M) a ht T).weighted_summable T.weighted_summable
 
 end TensorHs
 

@@ -276,8 +276,9 @@ theorem mfderiv_geodesicSpray_chart {n : ℕ∞ω}
     change fderiv ℝ (extChartAt I.tangent q ∘ (extChartAt I.tangent p).symm) z v =
       mfderiv I.tangent 𝓘(ℝ, E × E) (extChartAt I.tangent q) p
         (mfderiv 𝓘(ℝ, E × E) I.tangent c.symm z v) at hd
-    erw [hselfinv] at hd
-    exact hd
+    exact hd.trans (congrArg
+      (fun w : E × E => mfderiv I.tangent 𝓘(ℝ, E × E) (extChartAt I.tangent q) p w)
+      (congrArg (fun L : (E × E) →L[ℝ] E × E => L v) hselfinv))
   have hspray : fderiv ℝ (fun w : E × E => (T w.1, fderiv ℝ T w.1 w.2)) z
       (metricSpray (pullbackCoefficients g e.symm) z) =
       metricSpray (pullbackCoefficients g f.symm) (T z.1, fderiv ℝ T z.1 z.2) :=

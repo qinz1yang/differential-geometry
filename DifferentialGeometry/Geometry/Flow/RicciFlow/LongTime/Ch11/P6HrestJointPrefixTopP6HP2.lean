@@ -924,7 +924,7 @@ theorem hrestP_of_jointPrefix_P6HP2 :
   refine ⟨C, hC, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩
   intro P g F q C1f C2f m kk Ctime₀ T₀ Qt ηf Cf hanti hT₀m hQm hgapJ8 hgapJF hgapJF8 hcapWL htrans
     hcenE hfootE hlocH hcan₁ hdomF
-  have hC2' : 0 ≤ C2 := by linarith
+  have hC2' : 0 ≤ C2 := (zero_le_one : (0 : ℝ) ≤ 1).trans (hC.trans hC2)
   have hηε : ηf ≤ ε := (p6FineEta_le_C11GT6 ε).trans (half_le_self hε.le)
   exact hrestP_of_slots_P6HP2 hcapWL htrans hcenE hfootE hlocH
     (hE ε hε hsmall hεA hεX hεN hεcone hC2' Ctime₀ T₀ Qt hgapJ8)

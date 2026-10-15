@@ -300,10 +300,12 @@ theorem exists_coreLevel_flow_interior_BCG6K (hε : ε ≤ 1 / 1000) {u : W.Carr
       (∀ x, Φ 0 x = x) ∧ (∀ t x, x ∉ K' → Φ t x = x) ∧
       ∀ t x, P.coreLevelT_BCG6K b u (Real.smoothTransition t) (Φ t x : W.Carrier) =
         P.level b x := by
-  set Ψ : ℝ × W.pieceInterior ⊤ → ℝ :=
-    fun q => P.coreLevelT_BCG6K b u (Real.smoothTransition q.1) q.2 with hΨdef
-  have hval := contMDiff_val_interior_BCG6K W
-  have hQ := P.contMDiff_coreCorrection_BCG6K b hu
+  let Ψ : ℝ × W.pieceInterior ⊤ → ℝ :=
+    fun q => P.coreLevelT_BCG6K b u (Real.smoothTransition q.1) q.2
+  have hval : ContMDiff (𝓡 3) W.model ∞
+      (Subtype.val : W.pieceInterior ⊤ → W.Carrier) := contMDiff_val_interior_BCG6K W
+  have hQ : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (P.coreCorrection_BCG6K b u) :=
+    P.contMDiff_coreCorrection_BCG6K b hu
   have hΨ : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞ Ψ := by
     have h1 : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
         (fun q : ℝ × W.pieceInterior ⊤ => P.level b q.2) :=
@@ -315,9 +317,9 @@ theorem exists_coreLevel_flow_interior_BCG6K (hε : ε ≤ 1 / 1000) {u : W.Carr
         (fun q : ℝ × W.pieceInterior ⊤ => P.coreCorrection_BCG6K b u q.2) :=
       (hQ.comp hval).comp contMDiff_snd
     exact h1.add (h2.mul h3)
-  set S0 : Set W.Carrier :=
+  let S0 : Set W.Carrier :=
     (P.cusp.collar b).toFun '' {p : CuspHalfSpace | 75 / 2 ≤ p.2.val 0 ∧ p.2.val 0 ≤ 85 / 2} ∩
-      {y | 77 / 2 ≤ P.height b y ∧ P.height b y ≤ 83 / 2} with hS0
+      {y | 77 / 2 ≤ P.height b y ∧ P.height b y ≤ 83 / 2}
   have hS0c : IsCompact S0 :=
     ((P.cusp.collar b).isCompact_image_band (by norm_num [cuspDepth])).inter_right
       ((isClosed_le continuous_const (P.contMDiff_height b).continuous).inter
@@ -327,11 +329,12 @@ theorem exists_coreLevel_flow_interior_BCG6K (hε : ε ≤ 1 / 1000) {u : W.Carr
     have hpd : p ∈ cuspDomain :=
       cusp_mem_cuspDomain_of_le (b := 85 / 2) (by norm_num [cuspDepth]) hp.2
     exact ⟨⟨_, mem_pieceInterior_of_isInteriorPoint_BCG6K
-      (isInteriorPoint_of_height_pos_BCG6K (P.cusp.collar b) hpd (by linarith [hp.1]))⟩, rfl⟩
+      (isInteriorPoint_of_height_pos_BCG6K (P.cusp.collar b) hpd
+        (lt_of_lt_of_le (by norm_num) hp.1))⟩, rfl⟩
   have hS : IsCompact ((Subtype.val : W.pieceInterior ⊤ → W.Carrier) ⁻¹' S0) :=
     Topology.IsInducing.subtypeVal.isCompact_preimage' hS0c hS0r
-  set N0 : Set W.Carrier :=
-    P.collarBand_BAUGA b ∩ {y | 38 < P.height b y ∧ P.height b y < 42} with hN0
+  let N0 : Set W.Carrier :=
+    P.collarBand_BAUGA b ∩ {y | 38 < P.height b y ∧ P.height b y < 42}
   have hN : IsOpen ((Subtype.val : W.pieceInterior ⊤ → W.Carrier) ⁻¹' N0) :=
     continuous_subtype_val.isOpen_preimage _ ((P.isOpen_collarBand_BAUGA b).inter
       ((isOpen_lt continuous_const (P.contMDiff_height b).continuous).inter
@@ -340,7 +343,7 @@ theorem exists_coreLevel_flow_interior_BCG6K (hε : ε ≤ 1 / 1000) {u : W.Carr
       (Subtype.val : W.pieceInterior ⊤ → W.Carrier) ⁻¹' N0 := by
     rintro x ⟨hxK, h1, h2⟩
     exact ⟨P.coreStrip_subset_band_BCG6K b (P.closedStrip_subset_coreStrip_BCG6K b hxK),
-      by linarith, by linarith⟩
+      lt_of_lt_of_le (by norm_num) h1, lt_of_le_of_lt h2 (by norm_num)⟩
   have htrans : ∀ q : ℝ × W.pieceInterior ⊤,
       q.2 ∈ (Subtype.val : W.pieceInterior ⊤ → W.Carrier) ⁻¹' S0 →
       Surjective (mfderiv (𝓡 3) 𝓘(ℝ, ℝ) (fun y => Ψ (q.1, y)) q.2) := by
@@ -364,7 +367,7 @@ theorem exists_coreLevel_flow_interior_BCG6K (hε : ε ≤ 1 / 1000) {u : W.Carr
         (𝓝 (q.2 : W.Carrier)) := (continuous_subtype_val.comp continuous_snd).continuousAt
     have heq : Ψ =ᶠ[𝓝 q] fun q' : ℝ × W.pieceInterior ⊤ => P.level b q'.2 := by
       filter_upwards [hT.eventually hQ0] with q' hq'
-      simp only [hΨdef, coreLevelT_BCG6K, hq', Pi.zero_apply, mul_zero, add_zero]
+      simp only [Ψ, coreLevelT_BCG6K, hq', Pi.zero_apply, mul_zero, add_zero]
     have hf : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ (fun y : W.pieceInterior ⊤ => P.level b y) :=
       (P.contMDiff_level b).comp hval
     rw [heq.mfderiv_eq]
@@ -377,12 +380,16 @@ theorem exists_coreLevel_flow_interior_BCG6K (hε : ε ≤ 1 / 1000) {u : W.Carr
     exact map_zero _
   obtain ⟨V, K', hV, hK', hK'N, hsupp, htr⟩ :=
     exists_allLevels_timeLift_BCG6K hΨ hS hN hSN htrans hfree
-  refine ⟨K', fun t => DifferentialGeometry.Analysis.ODE.finiteOrderFlowDiffeomorphENat le_top V hV
-    hK' hsupp 0 t, hK', fun x hx => ?_, ?_, fun x => ?_, fun t x hx => ?_, fun t x => ?_⟩
+  let Φ : ℝ → Diffeomorph (𝓡 3) (𝓡 3) (W.pieceInterior ⊤) (W.pieceInterior ⊤) ∞ :=
+    fun t => DifferentialGeometry.Analysis.ODE.finiteOrderFlowDiffeomorphENat le_top V hV hK'
+      hsupp 0 t
+  have hΦ : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞
+      (fun q : ℝ × W.pieceInterior ⊤ => Φ q.1 q.2) :=
+    (DifferentialGeometry.Analysis.ODE.contMDiff_finiteOrderFlowDiffeomorphENat le_top V hV
+      hK' hsupp).comp ((contMDiff_const.prodMk contMDiff_fst).prodMk contMDiff_snd)
+  refine ⟨K', Φ, hK', fun x hx => ?_, hΦ, fun x => ?_, fun t x hx => ?_, fun t x => ?_⟩
   · obtain ⟨h1, h2, h3⟩ := hK'N hx
     exact ⟨h1, h2, h3⟩
-  · exact (DifferentialGeometry.Analysis.ODE.contMDiff_finiteOrderFlowDiffeomorphENat le_top V hV
-      hK' hsupp).comp ((contMDiff_const.prodMk contMDiff_fst).prodMk contMDiff_snd)
   · change DifferentialGeometry.Analysis.ODE.finiteOrderFlowDiffeomorphENat le_top V hV hK' hsupp
       0 0 x = x
     rw [DifferentialGeometry.Analysis.ODE.finiteOrderFlowDiffeomorphENat_self]
@@ -390,7 +397,7 @@ theorem exists_coreLevel_flow_interior_BCG6K (hε : ε ≤ 1 / 1000) {u : W.Carr
   · exact DifferentialGeometry.Analysis.ODE.finiteOrderFlowDiffeomorphENat_eq_self_of_not_mem
       le_top V hV hK' hsupp 0 t hx
   · have h := flow_preserves_of_timeLift_BCG6K V hV hK' hsupp hΨ htr 0 t x
-    simp only [hΨdef, Real.smoothTransition.zero, coreLevelT_zero_BCG6K] at h
+    simp only [Ψ, Real.smoothTransition.zero, coreLevelT_zero_BCG6K] at h
     exact h
 
 end BoundaryCollarPacket

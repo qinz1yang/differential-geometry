@@ -197,11 +197,48 @@ theorem gaf02_chainE_row_GAF8 (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : 
         Lc₂ ≤ Lmax → σs < θs ^ 2 / 10 ^ 6 → vs < θs / 100 → ζ < θs ^ 2 / 10 ^ 6 →
         ζ < 1 / (100 * (1000000 * Δ)) → εr < θs / (100 * (1000000 * Δ)) → 0 ≤ εr →
         ∀ x₀ : X, ∃ C : Gaf02ChainE P Kj (fun j => Ξ j (Γ j)) Γ S eg c cw, C.x₀ = x₀ := by
-  obtain ⟨θ, Ξ, c, Γ, S, eg, hj, hSC₀, hSC₁, hSC₂, hc01, hc12, hc2, hfull, hnum⟩ :=
+  obtain ⟨θ, Ξ, c, Γ, S, eg, hchoice⟩ :=
     gaf02_chain_choice_full_GAF8 Kj hcadj
-  obtain ⟨-, hΓ₀, -, hΓ1₀, -, hat₀, hint₀, hS₀, -, hSΓ₀, he₀, he1₀, heΓ₀, -, -⟩ := hj 0
-  obtain ⟨-, hΓ₁, -, hΓ1₁, -, hat₁, hint₁, hS₁, -, hSΓ₁, he₁, he1₁, heΓ₁, heS₁, -⟩ := hj 1
-  obtain ⟨-, hΓ₂, -, hΓ1₂, -, hat₂, hint₂, hS₂, -, hSΓ₂, he₂, he1₂, heΓ₂, -, -⟩ := hj 2
+  have hj := hchoice.1
+  have hSC₀ := hchoice.2.1
+  have hSC₁ := hchoice.2.2.1
+  have hSC₂ := hchoice.2.2.2.1
+  have hc01 := hchoice.2.2.2.2.1
+  have hc12 := hchoice.2.2.2.2.2.1
+  have hc2 := hchoice.2.2.2.2.2.2.1
+  have hfull := hchoice.2.2.2.2.2.2.2.1
+  have hnum := hchoice.2.2.2.2.2.2.2.2
+  have hj₀ := hj 0
+  have hΓ₀ := hj₀.2.1
+  have hΓ1₀ := hj₀.2.2.2.1
+  have hat₀ := hj₀.2.2.2.2.2.1
+  have hint₀ := hj₀.2.2.2.2.2.2.1
+  have hS₀ := hj₀.2.2.2.2.2.2.2.1
+  have hSΓ₀ := hj₀.2.2.2.2.2.2.2.2.2.1
+  have he₀ := hj₀.2.2.2.2.2.2.2.2.2.2.1
+  have he1₀ := hj₀.2.2.2.2.2.2.2.2.2.2.2.1
+  have heΓ₀ := hj₀.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hj₁ := hj 1
+  have hΓ₁ := hj₁.2.1
+  have hΓ1₁ := hj₁.2.2.2.1
+  have hat₁ := hj₁.2.2.2.2.2.1
+  have hint₁ := hj₁.2.2.2.2.2.2.1
+  have hS₁ := hj₁.2.2.2.2.2.2.2.1
+  have hSΓ₁ := hj₁.2.2.2.2.2.2.2.2.2.1
+  have he₁ := hj₁.2.2.2.2.2.2.2.2.2.2.1
+  have he1₁ := hj₁.2.2.2.2.2.2.2.2.2.2.2.1
+  have heΓ₁ := hj₁.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have heS₁ := hj₁.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hj₂ := hj 2
+  have hΓ₂ := hj₂.2.1
+  have hΓ1₂ := hj₂.2.2.2.1
+  have hat₂ := hj₂.2.2.2.2.2.1
+  have hint₂ := hj₂.2.2.2.2.2.2.1
+  have hS₂ := hj₂.2.2.2.2.2.2.2.1
+  have hSΓ₂ := hj₂.2.2.2.2.2.2.2.2.2.1
+  have he₂ := hj₂.2.2.2.2.2.2.2.2.2.2.1
+  have he1₂ := hj₂.2.2.2.2.2.2.2.2.2.2.2.1
+  have heΓ₂ := hj₂.2.2.2.2.2.2.2.2.2.2.2.2.1
   obtain ⟨cw₀, hcw₀, hout₀⟩ := gafStage_output_GAF8 0 hΓ₀ hat₀ hint₀
   obtain ⟨cw₁, hcw₁, hout₁⟩ := gafStage_output_GAF8 1 hΓ₁ hat₁ hint₁
   obtain ⟨cw₂, hcw₂, hout₂⟩ := gafStage_output_GAF8 2 hΓ₂ hat₂ hint₂

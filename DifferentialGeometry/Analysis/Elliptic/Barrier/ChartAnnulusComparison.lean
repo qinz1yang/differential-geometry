@@ -231,6 +231,35 @@ private theorem chart_annulus_exp_bounds (α d R : ℝ)
   · intro hdEq
     rw [hdEq, sub_self]
 
+omit [I.Boundaryless] [T2Space M] in
+private theorem chart_annulus_energy_continuous (g : SmoothRiemannianMetric I M)
+    (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) :
+    Continuous (fun x => g.inner x (gradientFun g f x) (gradientFun g f x)) := by
+  have hgrad := gradientFun_smooth g hf
+  apply continuous_iff_continuousAt.mpr
+  intro x
+  exact (CovariantDerivative.metric_inner_contMDiffAt g
+    hgrad.contMDiffAt hgrad.contMDiffAt le_rfl).continuousAt
+
+private theorem chart_annulus_laplacian_continuous (g : SmoothRiemannianMetric I M)
+    (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) :
+    Continuous (laplacian (LeviCivita g) g f) := by
+  have heq : laplacian (LeviCivita g) g f = ΔG g ⟨f, hf⟩ :=
+    funext fun x => laplacian_levi_eq g hf x
+  exact heq.symm ▸ (Δ_g_contMDiff g ⟨f, hf⟩).continuous
+
+omit [I.Boundaryless] [T2Space M] in
+private theorem chart_annulus_barrier_laplacian_pos (g : SmoothRiemannianMetric I M)
+    (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (α C : ℝ) (x : M)
+    (hpos : 0 < α ^ 2 * g.inner x (gradientFun g f x) (gradientFun g f x) -
+      α * laplacian (LeviCivita g) g f x) :
+    0 < laplacian (LeviCivita g) g (fun y => Real.exp (-α * f y) - C) x := by
+  have hExp : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y => Real.exp (-α * f y)) :=
+    Real.contDiff_exp.contMDiff.comp (contMDiff_const.mul hf)
+  have heq := (laplacian_sub_const (LeviCivita g) g C
+    (hExp.mdifferentiable (by simp)) x).trans (laplacian_exp_neg_mul g f hf α x)
+  exact heq.symm ▸ mul_pos (Real.exp_pos _) hpos
+
 theorem exists_subharmonic_chart_annulus
     (g : SmoothRiemannianMetric I M) (a : M) (b : SmoothBumpFunction I a)
     (z : E) (r R : ℝ) (hr : 0 < r)
@@ -250,24 +279,15 @@ theorem exists_subharmonic_chart_annulus
   let f := cutoffRadialSquare (I := I) b z
   have hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f := cutoffRadialSquare_smooth b z
   let q : M → ℝ := fun x => g.inner x (gradientFun g f x) (gradientFun g f x)
-  have hgrad := gradientFun_smooth g hf
-  have hq : Continuous q := by
-    apply continuous_iff_continuousAt.mpr
-    intro x
-    exact (CovariantDerivative.metric_inner_contMDiffAt g
-      hgrad.contMDiffAt hgrad.contMDiffAt
-      le_rfl).continuousAt
+  have hq : Continuous q := chart_annulus_energy_continuous g f hf
   have hqpos : ∀ x ∈ K, 0 < q x := by
     intro x hx
     have hd := chart_annulus_data a b z r R hfit hx
     exact g.pos x _ (cutoffRadialSquare_gradient_ne_zero g b z hd.1 hd.2.1
       (hr.trans_le hd.2.2.1))
   obtain ⟨m, hm, hm_bound⟩ := hK.exists_forall_le' hq.continuousOn hqpos
-  have hLapCont : Continuous (laplacian (LeviCivita g) g f) := by
-    have heq : laplacian (LeviCivita g) g f = ΔG g ⟨f, hf⟩ :=
-      funext fun x => laplacian_levi_eq g hf x
-    rw [heq]
-    exact (Δ_g_contMDiff g ⟨f, hf⟩).continuous
+  have hLapCont : Continuous (laplacian (LeviCivita g) g f) :=
+    chart_annulus_laplacian_continuous g f hf
   obtain ⟨B₀, hB₀⟩ := hK.exists_bound_of_continuousOn hLapCont.continuousOn
   let B : ℝ := max B₀ 0
   have hB : 0 ≤ B := le_max_right _ _
@@ -292,20 +312,13 @@ theorem exists_subharmonic_chart_annulus
     rw [show f x = b x * radialSquare (I := I) a z x from rfl,
       b.one_of_dist_le hd.1 hd.2.1.le, one_mul]
     simp only [radialSquare, d, euclidean_dist_norm]
-  have hvalue : ψ x = Real.exp (-α * d ^ 2) - Real.exp (-α * R ^ 2) := by
-    dsimp only [ψ]
-    rw [hf_value]
+  have hvalue : ψ x = Real.exp (-α * d ^ 2) - Real.exp (-α * R ^ 2) :=
+    congrArg (fun s : ℝ => Real.exp (-α * s) - Real.exp (-α * R ^ 2)) hf_value
   refine ⟨?_, ?_⟩
-  · change 0 < laplacian (LeviCivita g) g
-      (fun y => Real.exp (-α * f y) - Real.exp (-α * R ^ 2)) x
-    rw [laplacian_sub_const (LeviCivita g) g (Real.exp (-α * R ^ 2))
-      (hExp.mdifferentiable (by simp)) x, laplacian_exp_neg_mul g f hf α x]
-    change 0 < Real.exp (-α * f x) *
-      (α ^ 2 * q x - α * laplacian (LeviCivita g) g f x)
-    exact mul_pos (Real.exp_pos _) (chart_annulus_laplacian_factor_pos α m B (q x)
-      (laplacian (LeviCivita g) g f x) hα hαm (hm_bound x hx) (hB_bound x hx))
-  · rw [hvalue]
-    exact chart_annulus_exp_bounds α d R hα hdpos hdR
+  · exact chart_annulus_barrier_laplacian_pos g f hf α (Real.exp (-α * R ^ 2)) x
+      (chart_annulus_laplacian_factor_pos α m B (q x)
+        (laplacian (LeviCivita g) g f x) hα hαm (hm_bound x hx) (hB_bound x hx))
+  · exact hvalue.symm ▸ chart_annulus_exp_bounds α d R hα hdpos hdR
 
 omit [IsManifold I ∞ M] [I.Boundaryless] [T2Space M] in
 private theorem chart_annulus_interior (a : M) (z : E) (r R : ℝ) {x : M}

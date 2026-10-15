@@ -107,21 +107,10 @@ theorem exists_standard_cylinder_closed_limit (τ : ℝ) (hτ : 0 < τ)
   let hsrc := standardClosedPointedMaps_sourceSigma Φ
   let htgt := standardClosedPointedMaps_targetSigma Φ
   have hbounds := hb S x cylinderPointedReference φ Φ hsrc htgt hinit
-  have hequiv :
-      ∀ j,
-        letI : TopologicalSpace (SourceDomain Φ j) := sourceDomTop Φ j
-        letI : ChartedSpace E3 (SourceDomain Φ j) := sourceDomCharted Φ j
-        letI : T2Space (SourceDomain Φ j) := sourceDomT2 Φ j
-        letI : IsManifold (𝓡 3) ∞ (SourceDomain Φ j) := sourceDomSmooth Φ j
-        letI : SigmaCompactSpace (SourceDomain Φ j) := sourceDomSigmaOf Φ j (hsrc j)
-        ∀ t ∈ Icc 0 τ,
-          MetricUniformEquivalentOn univ (sourceMetricRestriction Φ cylinderReferenceMetric j)
-            (sourceMetric Φ hsrc htgt j t) Λ := by
-    intro j
-    exact (hbounds.1 j).1
   obtain ⟨bf, co, _hlower, _hcov, hzero, hcomplete, hjets, hgram, hpde, hlip⟩ :=
     exists_complete_closed_reference_limit Φ τ hτ (fun _ ht => ht) (fun _ ht => ht)
-      cylinderPointedReference_complete hsrc htgt Λ hΛ hinit hequiv hbounds.2
+      cylinderPointedReference_complete hsrc htgt Λ hΛ hinit
+      (fun j => (hbounds.1 j).1) hbounds.2
   refine ⟨φ, hφ, Φ, hcharts, bf, co, hinit, hφ.comp co.strictMono, ?_, hzero, ?_,
     hcomplete, hjets, hgram, hpde, ?_, ?_, hlip⟩
   · intro k

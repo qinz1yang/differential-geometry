@@ -256,6 +256,18 @@ theorem det_stereoChart_comp_mul_pos (p : sphere (0 : EuclideanSpace ℝ (Fin 3)
   have hsign := DifferentialGeometry.Analysis.det_fderiv_pos_iff_of_preconnected X hconn hq₀ hq₂
   have hA₁ne := DifferentialGeometry.Analysis.det_fderiv_ne_zero_of_partialDiffeomorph X hq₀
   have hA₂ne := DifferentialGeometry.Analysis.det_fderiv_ne_zero_of_partialDiffeomorph X hq₂
+  have hsign_mul (a₁ a₂ b d : ℝ) (h₁ : a₁ ≠ 0) (h₂ : a₂ ≠ 0)
+      (hs : 0 < a₁ ↔ 0 < a₂) (hb : b * a₂ = 1) (hd : 0 < d) :
+      0 < b * (d * a₁) := by
+    as_aux_lemma =>
+      rw [eq_inv_of_mul_eq_one_left hb]
+      rcases lt_or_gt_of_ne h₁ with h1 | h1
+      · have h2 : a₂ < 0 := by
+          by_contra h2
+          have h2' : 0 < a₂ := lt_of_le_of_ne (not_lt.mp h2) (Ne.symm h₂)
+          exact absurd (hs.mpr h2') (not_lt.mpr h1.le)
+        exact mul_pos_of_neg_of_neg (inv_lt_zero.mpr h2) (mul_neg_of_pos_of_neg hd h1)
+      · exact mul_pos (inv_pos.mpr (hs.mp h1)) (mul_pos hd h1)
   have hdetL : 0 < (L : P →ₗ[ℝ] P).det := by
     as_aux_lemma =>
       have hLdet : (L : P →ₗ[ℝ] P).det =
@@ -264,22 +276,14 @@ theorem det_stereoChart_comp_mul_pos (p : sphere (0 : EuclideanSpace ℝ (Fin 3)
         change ((B : P →ₗ[ℝ] P) ∘ₗ ((D : P →ₗ[ℝ] P) ∘ₗ (A₁ : P →ₗ[ℝ] P))).det = _
         rw [LinearMap.det_comp, LinearMap.det_comp]
       rw [hLdet, hdetD]
-      have hB : (B : P →ₗ[ℝ] P).det = ((A₂ : P →ₗ[ℝ] P).det)⁻¹ :=
-        eq_inv_of_mul_eq_one_left hdetBA
-      rw [hB]
-      rcases lt_or_gt_of_ne hA₁ne with h1 | h1
-      · have h2 : (A₂ : P →ₗ[ℝ] P).det < 0 := by
-          by_contra h2
-          have h2' : 0 < (A₂ : P →ₗ[ℝ] P).det := lt_of_le_of_ne (not_lt.mp h2) (Ne.symm hA₂ne)
-          exact absurd (hsign.mpr h2') (not_lt.mpr h1.le)
-        exact mul_pos_of_neg_of_neg (inv_lt_zero.mpr h2) (mul_neg_of_pos_of_neg hdet h1)
-      · have h2 : 0 < (A₂ : P →ₗ[ℝ] P).det := hsign.mp h1
-        exact mul_pos (inv_pos.mpr h2) (mul_pos hdet h1)
+      exact hsign_mul _ _ _ _ hA₁ne hA₂ne hsign hdetBA hdet
+  clear_value L
   -- the formula of `T`
   have hTq (q : P) : T q = (‖F (q.1 • (c.symm q.2 : E3))‖,
       c (DifferentialGeometry.Topology.Manifold.sphereDirection (c.symm 0)
         (F (q.1 • (c.symm q.2 : E3))))) := by
     simp only [T, hXsymm, hG', hX, ContinuousLinearEquiv.symm_apply_apply]
+  clear_value T
   have hcs : Continuous (fun y : E2 => (c.symm y : E3)) := by
     have h : ContinuousOn c.symm c.target := c.contMDiffOn_invFun.continuousOn
     rw [show c.target = univ by rw [hc, stereoChart_target]] at h
@@ -321,6 +325,7 @@ theorem det_stereoChart_comp_mul_pos (p : sphere (0 : EuclideanSpace ℝ (Fin 3)
       rw [← h0]
       exact h
   have hG : HasFDerivAt (fun y : E2 => (T (1, y)).2) A y₀ := hasFDerivAt_snd.comp y₀ hTr
+  clear_value A
   -- the normal entry is nonnegative
   have hn : 0 ≤ (L (1, 0)).1 := by
     as_aux_lemma =>
@@ -354,12 +359,8 @@ theorem det_stereoChart_comp_mul_pos (p : sphere (0 : EuclideanSpace ℝ (Fin 3)
         exact hr1
       exact mem_closedBall_zero_iff.mp (hside ⟨hball, hr⟩)
   -- surjectivity of `L`
-  have hLs : Function.Surjective L := by
-    have hA₁b := DifferentialGeometry.Analysis.bijective_fderiv_of_partialDiffeomorph X hq₀
-    have hDb := DifferentialGeometry.Analysis.bijective_fderiv_of_partialDiffeomorph G' hXq₀G
-    have hBb := DifferentialGeometry.Analysis.bijective_fderiv_of_partialDiffeomorph X.symm
-      hG'tgt
-    exact hBb.2.comp (hDb.2.comp hA₁b.2)
+  have hLs : Function.Surjective L :=
+    (LinearMap.equivOfDetNeZero (L : P →ₗ[ℝ] P) (ne_of_gt hdetL)).surjective
   have hAdet : 0 < (A : E2 →ₗ[ℝ] E2).det :=
     (DifferentialGeometry.Analysis.det_pos_iff_horizontal_of_surjective (L : P →ₗ[ℝ] P)
       (A : E2 →ₗ[ℝ] E2) hLA hLs hn).mp hdetL
@@ -397,12 +398,11 @@ theorem det_stereoChart_comp_mul_pos (p : sphere (0 : EuclideanSpace ℝ (Fin 3)
     ((A : E2 →ₗ[ℝ] E2) ∘ₗ ((fderiv ℝ (c ∘ φ) 0 : E2 →L[ℝ] E2) : E2 →ₗ[ℝ] E2)).det
   rw [LinearMap.det_comp]
   have hφne' : ((fderiv ℝ (c ∘ φ) 0 : E2 →L[ℝ] E2) : E2 →ₗ[ℝ] E2).det ≠ 0 := hφne
-  have hsq := pow_pos (abs_pos.mpr hφne') 2
-  rw [sq_abs] at hsq
-  calc
-    0 < (A : E2 →ₗ[ℝ] E2).det *
-        (((fderiv ℝ (c ∘ φ) 0 : E2 →L[ℝ] E2) : E2 →ₗ[ℝ] E2).det ^ 2) :=
-      mul_pos hAdet hsq
-    _ = _ := by ring
+  have hmul (a d : ℝ) (ha : a ≠ 0) (hd : 0 < d) : 0 < a * (d * a) := by
+    as_aux_lemma =>
+      calc
+        0 < d * (a * a) := mul_pos hd (mul_self_pos.mpr ha)
+        _ = a * (d * a) := mul_left_comm d a a
+  exact hmul _ _ hφne' hAdet
 
 end DifferentialGeometry.Topology.Handle

@@ -47,6 +47,29 @@ private theorem cutoff_flux_identity (e r a k d u : ℝ) :
   simp only [div_eq_mul_inv]
   ring
 
+private theorem density_ratio_weak_integrals {X ι : Type*}
+    [MeasurableSpace X] [Fintype ι] (ν : Measure X)
+    (ρ σ U F φ dt : X → ℝ) (S P dx : ι → X → ℝ)
+    (hσ : ∀ᵐ p ∂ν, σ p ≠ 0) (hP : ∀ j, P j =ᵐ[ν] S j)
+    (hw : (∫ p, ρ p * U p * dt p ∂ν) =
+      (∑ j, ∫ p, S j p * dx j p ∂ν) - ∫ p, F p * φ p ∂ν) :
+    (∫ p, (ρ p / σ p) * (σ p * U p) * dt p ∂ν) =
+      (∑ j, ∫ p, P j p * dx j p ∂ν) - ∫ p, F p * φ p ∂ν := by
+  calc
+    (∫ p, (ρ p / σ p) * (σ p * U p) * dt p ∂ν) =
+        ∫ p, ρ p * U p * dt p ∂ν := by
+      apply integral_congr_ae
+      filter_upwards [hσ] with p hp
+      rw [← mul_assoc (ρ p / σ p) (σ p) (U p), div_mul_cancel₀ _ hp]
+    _ = (∑ j, ∫ p, S j p * dx j p ∂ν) - ∫ p, F p * φ p ∂ν := hw
+    _ = (∑ j, ∫ p, P j p * dx j p ∂ν) - ∫ p, F p * φ p ∂ν := by
+      apply congrArg₂ (fun x y : ℝ => x - y) ?_ rfl
+      apply Finset.sum_congr rfl
+      intro j _
+      apply integral_congr_ae
+      filter_upwards [hP j] with p hp
+      rw [hp]
+
 theorem exists_local_dirichlet_second_weak_derivative_of_weighted_weak_equation
     {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
@@ -127,20 +150,12 @@ theorem exists_local_dirichlet_second_weak_derivative_of_weighted_weak_equation
         (∑ j, ∫ p, P j p * fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) -
           ∫ p, F p * φ p ∂ν := by
     intro φ hφ hφc hφs
-    have hl : (∫ p, r p * (σ p * U p) * fderiv ℝ φ p (1, 0) ∂ν) =
-        ∫ p, ρ p * U p * fderiv ℝ φ p (1, 0) ∂ν := by
-      apply integral_congr_ae
-      filter_upwards [hmem] with p hp
-      dsimp only [r]
-      rw [← mul_assoc (ρ p / σ p) (σ p) (U p),
-        div_mul_cancel₀ _ (hσne p (hΩs (subset_closure hp)))]
-    rw [hl, hweak φ hφ hφc hφs]
-    apply congrArg₂ (fun x y : ℝ => x - y) ?_ rfl
-    apply Finset.sum_congr rfl
-    intro j _
-    apply integral_congr_ae
-    filter_upwards [hP j] with p hp
-    rw [hp]
+    exact density_ratio_weak_integrals ν ρ σ U F φ
+      (fun p => fderiv ℝ φ p (1, 0))
+      (fun j p => ∑ i, A i j p * K i p) (fun j p => P j p)
+      (fun j p => fderiv ℝ φ p (0, EuclideanSpace.single j 1))
+      (hmem.mono (fun p hp => hσne p (hΩs (subset_closure hp)))) hP
+      (hweak φ hφ hφc hφs)
   have hΩ₀c : IsCompact (closure Ω₀) :=
     hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
   obtain ⟨δ, η, _, _, hη, hηc, _, hηone, hηs⟩ :=

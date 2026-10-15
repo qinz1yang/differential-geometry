@@ -67,9 +67,9 @@ theorem qsub_rel
     {S₁ S₂ T₁ T₂ : WkpTensor (I := I) (M := M) r s k p hp}
     (hS : TensorAEEq (I := I) (M := M) S₁.1 S₂.1)
     (hT : TensorAEEq (I := I) (M := M) T₁.1 T₂.1) :
-    TensorAEEq (I := I) (M := M) (S₁ - T₁).1 (S₂ - T₂).1 := by
-  change TensorAEEq (I := I) (M := M) (S₁.1 - T₁.1) (S₂.1 - T₂.1)
-  exact hS.sub hT
+    TensorAEEq (I := I) (M := M) (S₁ - T₁).1 (S₂ - T₂).1 :=
+  show TensorAEEq (I := I) (M := M) (S₁.1 - T₁.1) (S₂.1 - T₂.1) from
+    hS.sub hT
 
 def qzero
     (r s k : ℕ)

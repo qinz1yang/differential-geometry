@@ -14,6 +14,38 @@ open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 local notation "H₃" => DifferentialGeometry.Hyperbolic.HUpper 3
 
+private theorem isCancelSMul_projective_range_of_free_equivariant_map
+    {G Y : Type*} [Group G]
+    (ρ : G →* (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃))
+    (e : Hyperboloid E₃ → Y) (d : G → Y → Y)
+    (he : ∀ γ z, e (ρ γ z) = d γ (e z))
+    (hfree : ∀ γ z, d γ z = z → γ = 1) :
+    let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
+      (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
+    let := EquivariantMap.subAction (by decide : 1 ≤ 3) σ.range
+    IsCancelSMul σ.range H₃ := by
+  intro σ instSubAction
+  let := instSubAction
+  let J := Hyperboloid.hUpperIsometryEquiv 3
+  apply isCancelSMul_iff_eq_one_of_smul_eq.mpr
+  intro a y hay
+  obtain ⟨γ, hγ⟩ := a.property
+  have hfix : ρ γ (J y) = J y := by
+    have hact :
+        (DifferentialGeometry.HyperbolicAction.poMulAction (by decide : 1 ≤ 3)).smul
+          (σ γ) y = y :=
+      (congrArg (fun q : ProjectiveOrthogonalGroup.PO 3 1 =>
+        (DifferentialGeometry.HyperbolicAction.poMulAction (by decide : 1 ≤ 3)).smul q y)
+        hγ).trans hay
+    exact (Hyperboloid.projectiveOrthogonalGroupEquiv_smul 2 (ρ γ) y).symm.trans
+      (congrArg J hact)
+  have hdeck : d γ (e (J y)) = e (J y) :=
+    (he γ (J y)).symm.trans (congrArg e hfix)
+  have hγone : γ = 1 := hfree γ (e (J y)) hdeck
+  apply Subtype.ext
+  change (a : ProjectiveOrthogonalGroup.PO 3 1) = 1
+  exact hγ.symm.trans ((congrArg σ hγone).trans σ.map_one)
+
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
@@ -55,25 +87,12 @@ theorem isCancelSMul_projective_range_normalizedUniversalCoverDeckRepresentation
   intro gN ĝ hĝ i ρ σ instSubAction
   let _ : Inhabited M := ⟨x₀⟩
   let := instSubAction
-  let e := normalizedUniversalCoverIsometryEquiv g hg κ hκ x₀ hsec i
-  let J := Hyperboloid.hUpperIsometryEquiv 3
-  apply isCancelSMul_iff_eq_one_of_smul_eq.mpr
-  intro a y hay
-  obtain ⟨γ, hγ⟩ := a.property
-  have hfix : ρ γ (J y) = J y := by
-    have he := Hyperboloid.projectiveOrthogonalGroupEquiv_smul 2 (ρ γ) y
-    change J ((DifferentialGeometry.HyperbolicAction.poMulAction (by decide : 1 ≤ 3)).smul
-      (σ γ) y) = ρ γ (J y) at he
-    rw [hγ] at he
-    exact he.symm.trans (congrArg J hay)
-  have hdeck : UniversalCover.deckAct γ (e (J y)) = e (J y) := by
-    have he := normalizedUniversalCoverIsometryEquiv_deckRepresentation g hg κ hκ x₀ hsec i γ (J y)
-    change e (ρ γ (J y)) = UniversalCover.deckAct γ (e (J y)) at he
-    exact he.symm.trans (congrArg e hfix)
-  have hγone : γ = 1 := (UniversalCover.deckAct_eq_self_iff (e (J y))).mp hdeck
-  apply Subtype.ext
-  change (a : ProjectiveOrthogonalGroup.PO 3 1) = 1
-  rw [← hγ, hγone, map_one]
+  exact isCancelSMul_projective_range_of_free_equivariant_map ρ
+    (normalizedUniversalCoverIsometryEquiv g hg κ hκ x₀ hsec i)
+    UniversalCover.deckAct
+    (fun γ z => normalizedUniversalCoverIsometryEquiv_deckRepresentation
+      g hg κ hκ x₀ hsec i γ z)
+    (fun γ z h => (UniversalCover.deckAct_eq_self_iff z).mp h)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

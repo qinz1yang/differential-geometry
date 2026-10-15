@@ -282,6 +282,18 @@ private theorem fderiv_norm_eq_of_isometric_lift_LFR54Q0
   rw [real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq] at hin
   exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hin
 
+private theorem klein_glide_difference_LFR54Q0
+    (A : E2 ≃ₗᵢ[ℝ] E2) (b u v q : E2) (j : ℤ)
+    (hAu : A u = u) (hAv : A v = -v)
+    (hq : A q + b - q = ((j : ℝ) + 1 / 2) • u) (s t : ℝ) :
+    (A (q + s • u + t • v) + b) - (q + (s + 1 / 2) • u + (-t) • v) =
+      j • u + (0 : ℤ) • v := by
+  have hAq : A q = ((j : ℝ) + 1 / 2) • u + q - b := by rw [← hq]; abel
+  rw [map_add, map_add, LinearIsometryEquiv.map_smul, LinearIsometryEquiv.map_smul, hAu, hAv, hAq,
+    ← Int.cast_smul_eq_zsmul ℝ, ← Int.cast_smul_eq_zsmul ℝ]
+  push_cast
+  module
+
 /-- **G3 (T6).** A free orientation-reversing isometric involution of a compact connected oriented
 surface with a smooth flat metric is conjugate to the Klein deck map `(x, y) ↦ (x + ½, -y)` of
 `ℝ²/ℤ²`. -/
@@ -407,11 +419,7 @@ theorem exists_klein_diffeomorph_of_flat_involution (o : SmoothOrientation (𝓡
   rw [← AddCircle.coe_add, ← AddCircle.coe_neg, hΦ, hΦ, ← hσ, hσaff]
   apply (hfib' _ _).mpr
   refine ⟨j, 0, ?_⟩
-  have hAq : A q = ((j : ℝ) + 1 / 2) • u + q - σ 0 := by rw [← hq]; abel
-  rw [map_add, map_add, LinearIsometryEquiv.map_smul, LinearIsometryEquiv.map_smul, hAu, hAv, hAq,
-    ← Int.cast_smul_eq_zsmul ℝ, ← Int.cast_smul_eq_zsmul ℝ]
-  push_cast
-  module
+  exact klein_glide_difference_LFR54Q0 A (σ 0) u v q j hAu hAv hq s t
 
 end Flat
 

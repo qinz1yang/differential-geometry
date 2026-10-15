@@ -198,6 +198,54 @@ theorem rescaled_cone_limit_exclusion
   exact (norm_gt_transitionEnd_of_coneChart_restrictOpen V c hc chart hpU).not_ge hp
 
 
+private theorem metricCPConvergenceOn_restrict_compact
+    {M : Type*} [TopologicalSpace M] [T2Space M]
+    [ChartedSpace E3 M] [IsManifold (𝓡 3) ∞ M]
+    {K S : Set M} (hK : IsCompact K)
+    (gSeq : ℕ → SmoothRiemannianMetric (𝓡 3) M)
+    (gInf : SmoothRiemannianMetric (𝓡 3) M)
+    (hconv : CheegerGromovCompactness.MetricCPConvergenceOn K 0 gSeq gInf gInf)
+    (hSK : S ⊆ K) :
+    CheegerGromovCompactness.MetricCPConvergenceOn S 0 gSeq gInf gInf := by
+  intro eps heps
+  obtain ⟨N, hN⟩ := hconv (eps / 2) (half_pos heps)
+  refine ⟨N, fun n hn => lt_of_le_of_lt
+    (CheegerGromovCompactness.metricDerivNormSupOn_le_of_forall _ 0 _ _ _ (eps / 2)
+      (half_pos heps).le ?_) (half_lt_self heps)⟩
+  intro j hj x hx
+  exact (CheegerGromovCompactness.derivNorm_le_sup hK hj _ _ _ (hSK hx)).trans
+    (hN n hn).le
+
+private theorem scaled_riemannianEDistOf_toReal
+    {W : Type*} [MetricSpace W] [ChartedSpace E3 W] [IsManifold (𝓡 3) ∞ W]
+    (h : SmoothRiemannianMetric (𝓡 3) W)
+    (hmetric : ∀ x y : W, edist x y = riemannianEDistOf h x y)
+    (a : ℝ) (ha : 0 < a) (x y : W) :
+    (riemannianEDistOf (scaleMetric a ha h) x y).toReal =
+      dist x y / (1 / Real.sqrt a) := by
+  rw [edistOf_scale, ENNReal.toReal_mul,
+    ENNReal.toReal_ofReal (Real.sqrt_nonneg _), ← hmetric,
+    edist_dist, ENNReal.toReal_ofReal dist_nonneg]
+  rw [one_div, div_inv_eq_mul, mul_comm]
+
+private theorem scaled_riemannianClosedBallOf_eq
+    {W : Type*} [MetricSpace W] [ChartedSpace E3 W] [IsManifold (𝓡 3) ∞ W]
+    (h : SmoothRiemannianMetric (𝓡 3) W)
+    (hmetric : ∀ x y : W, edist x y = riemannianEDistOf h x y)
+    (a : ℝ) (ha : 0 < a) (x : W) (r : ℝ) (hr : 0 ≤ r) :
+    riemannianClosedBallOf (scaleMetric a ha h) x r =
+      Metric.closedBall x (r * (1 / Real.sqrt a)) := by
+  have hsqrt : Real.sqrt a ≠ 0 := (Real.sqrt_pos.mpr ha).ne'
+  have hrad : r = Real.sqrt a * (r * (1 / Real.sqrt a)) := by
+    rw [one_div, ← mul_assoc, mul_comm (Real.sqrt a) r, mul_assoc,
+      mul_inv_cancel₀ hsqrt, mul_one]
+  conv_lhs => rw [hrad]
+  rw [riemannianClosedBallOf_scaleMetric]
+  ext y
+  change riemannianEDistOf h x y ≤ ENNReal.ofReal _ ↔ dist y x ≤ _
+  rw [← hmetric, edist_dist, ENNReal.ofReal_le_ofReal_iff
+    (mul_nonneg hr (one_div_pos.mpr (Real.sqrt_pos.mpr ha)).le), dist_comm]
+
 open Set Filter in
 open scoped _root_.Topology in
 theorem rescaled_cone_exclusion_of_metric_cp_convergence
@@ -245,15 +293,9 @@ theorem rescaled_cone_exclusion_of_metric_cp_convergence
       gInf p hpK
   have hrestrict (s : ℝ) (hs : s ≤ R) :
       CheegerGromovCompactness.MetricCPConvergenceOn (riemannianClosedBallOf gInf p s) 0
-        gSeq gInf gInf := by
-    intro eps heps
-    obtain ⟨N, hN⟩ := hconv (eps / 2) (half_pos heps)
-    refine ⟨N, fun n hn => lt_of_le_of_lt
-      (CheegerGromovCompactness.metricDerivNormSupOn_le_of_forall _ 0 _ _ _ (eps / 2)
-        (half_pos heps).le ?_) (half_lt_self heps)⟩
-    intro j hj x hx
-    exact (CheegerGromovCompactness.derivNorm_le_sup hK hj _ _ _
-      (hRK (riemannianClosedBallOf_mono _ _ hs hx))).trans (hN n hn).le
+        gSeq gInf gInf :=
+    metricCPConvergenceOn_restrict_compact hK gSeq gInf hconv
+      (fun x hx => hRK (riemannianClosedBallOf_mono _ _ hs hx))
   have hsource (s : ℝ) : ∀ᶠ n in atTop,
       riemannianClosedBallOf gInf p s ⊆ (F n).source :=
     Eventually.of_forall fun n => by rw [hFs]; exact subset_univ _
@@ -266,15 +308,15 @@ theorem rescaled_cone_exclusion_of_metric_cp_convergence
     exact localPullMetric_inner _ _ _ x v v
   let r := R / 4
   have hr : 0 < r := by dsimp only [r]; positivity
-  have hrR : r ≤ R := by dsimp only [r]; linarith
+  have hrR : r ≤ R := by dsimp only [r]; linarith only [hR]
   have hKr : IsCompact (riemannianClosedBallOf gInf p r) :=
     hKR.of_isClosed_subset (Geometry.Metric.isClosed_riemannianClosedBallOf gInf p r)
       (riemannianClosedBallOf_mono _ _ hrR)
   have hcapture := CheegerGromovCompactness.MetricCPConvergenceOn.eventually_closedBall_subset_image_of_pullback
-    hSeq F p hr (r := r / 4) (by linarith) hKr (hrestrict r hrR) (hsource r) (hpull r)
+    hSeq F p hr (r := r / 4) (by linarith only [hr]) hKr (hrestrict r hrR) (hsource r) (hpull r)
   have hdist := fun (eps : ℝ) (heps : 0 < eps) =>
     CheegerGromovCompactness.MetricCPConvergenceOn.eventually_uniform_edist_toReal_of_pullback
-      hSeq F p hr.le (R := R) (by dsimp only [r]; linarith) hKR
+      hSeq F p hr.le (R := R) (by dsimp only [r]; linarith only [hR]) hKR
       (hrestrict R le_rfl) (hsource R) (hpull R) heps
   have hoff := CheegerGromovCompactness.tendsto_riemannianEDistOf_map_zero_of_metricCPConvergenceOn
     gInf gInf gSeq hSeq F p hR hKR (hrestrict R le_rfl) (hsource R) (hpull R) hu
@@ -283,12 +325,8 @@ theorem rescaled_cone_exclusion_of_metric_cp_convergence
   have hrho0 : Tendsto rho atTop (𝓝 0) :=
     tendsto_const_nhds.div_atTop (Real.tendsto_sqrt_atTop.comp hAtop)
   have hdscale (n : ℕ) (x y : W) : (riemannianEDistOf (hSeq n) x y).toReal =
-      dist x y / rho n := by
-    rw [show hSeq n = scaleMetric (A n) (hA n) h by rfl, edistOf_scale,
-      ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.sqrt_nonneg _), ← hmetric,
-      edist_dist, ENNReal.toReal_ofReal dist_nonneg]
-    dsimp only [rho]
-    rw [one_div, div_inv_eq_mul, mul_comm]
+      dist x y / rho n :=
+    scaled_riemannianEDistOf_toReal h hmetric (A n) (hA n) x y
   have hsrcball : riemannianClosedBallOf gInf p r = Metric.closedBall p r := by
     ext y
     change riemannianEDistOf gInf p y ≤ ENNReal.ofReal r ↔ dist y p ≤ r
@@ -302,15 +340,9 @@ theorem rescaled_cone_exclusion_of_metric_cp_convergence
   · simpa only [rho, one_div, div_inv_eq_mul] using hcenter
   · filter_upwards [hcapture] with n hn
     have heq : riemannianClosedBallOf (hSeq n) (F n p) (r / 4) =
-        Metric.closedBall (Phi n p) (r / 4 * rho n) := by
-      have hrad : r / 4 = Real.sqrt (A n) * (r / 4 * rho n) := by
-        dsimp only [rho]; field_simp [(Real.sqrt_pos.mpr (hA n)).ne']
-      change riemannianClosedBallOf (scaleMetric (A n) (hA n) h) (Phi n p) (r / 4) = _
-      conv_lhs => rw [hrad]
-      rw [riemannianClosedBallOf_scaleMetric]
-      ext y
-      change riemannianEDistOf h (Phi n p) y ≤ ENNReal.ofReal _ ↔ dist y (Phi n p) ≤ _
-      rw [← hmetric, edist_dist, ENNReal.ofReal_le_ofReal_iff (by positivity), dist_comm]
+        Metric.closedBall (Phi n p) (r / 4 * rho n) :=
+      scaled_riemannianClosedBallOf_eq h hmetric (A n) (hA n) (Phi n p) (r / 4)
+        (div_nonneg hr.le (by norm_num))
     rw [heq, hsrcball] at hn
     simpa only [hF] using hn
   · intro eps heps

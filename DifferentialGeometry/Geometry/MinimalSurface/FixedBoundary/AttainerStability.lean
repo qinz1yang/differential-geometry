@@ -685,6 +685,31 @@ variable {M : Type*} [TopologicalSpace M] [T2Space M]
 
 namespace DifferentialGeometry.Geometry.MinimalSurface
 
+private theorem disk_flow_velocity_of_parent
+    (u : C(closedDisk, M)) (U : ℂ → M)
+    (hExt : SmoothDiskExtension (E := EuclideanSpace ℝ (Fin 3)) u U)
+    (ν : ∀ q : D, TangentSpace (𝓡 3) (U q))
+    (φ : D → ℝ) (X : ∀ x : M, TangentSpace (𝓡 3) x)
+    (hX : ContMDiff (𝓡 3) ((𝓡 3).tangent) ∞
+      (fun x : M => (⟨x, X x⟩ : TangentBundle (𝓡 3) M)))
+    (hXc : HasCompactSupport X)
+    (hderiv : ∀ q : D, HasMFDerivAt 𝓘(ℝ, ℝ) (𝓡 3)
+      (fun t => Diffeomorph.compactSupportFlow X hX hXc t
+        (u ⟨q, Metric.ball_subset_closedBall q.property⟩)) 0
+      ((1 : ℝ →L[ℝ] ℝ).smulRight (φ q • ν q))) :
+    ∀ q : D,
+      (mfderiv 𝓘(ℝ, ℝ) (𝓡 3)
+        (fun t => Diffeomorph.compactSupportFlow X hX hXc t (U q)) 0 (1 : ℝ) :
+          EuclideanSpace ℝ (Fin 3)) = φ q • ν q := by
+  intro q
+  let zK : closedDisk := ⟨q, Metric.ball_subset_closedBall q.property⟩
+  exact (congrArg (fun x : M =>
+    mfderiv 𝓘(ℝ, ℝ) (𝓡 3)
+      (fun t => Diffeomorph.compactSupportFlow X hX hXc t x) 0 (1 : ℝ))
+    (hExt.1 zK)).trans
+      ((congrArg (fun K : ℝ →L[ℝ] EuclideanSpace ℝ (Fin 3) => K (1 : ℝ))
+        (hderiv q).mfderiv).trans (one_smul ℝ (φ q • ν q)))
+
 /-- Every disk attaining the literal exterior disk infimum is two-sided and minimal,
 and satisfies the original induced-metric Jacobi inequality for every compactly
 supported smooth normal test, realized by an admissible ambient flow of that disk. -/
@@ -752,33 +777,6 @@ theorem every_area_attaining_exterior_disk_jacobi_form
   intro u hu harea
   obtain ⟨U, hExt, hImm, ν, hν, hunit, hnormal, hparentFlows⟩ :=
     exists_normal_test_flows_of_attains_leastExteriorDiskArea g hu harea
-  have hvelocity_of_parent
-      (φ : D → ℝ) (X : ∀ x : M, TangentSpace (𝓡 3) x)
-      (hX : ContMDiff (𝓡 3) ((𝓡 3).tangent) ∞
-        (fun x : M => (⟨x, X x⟩ : TangentBundle (𝓡 3) M)))
-      (hXc : HasCompactSupport X)
-      (hderiv : ∀ q : D, HasMFDerivAt 𝓘(ℝ, ℝ) (𝓡 3)
-        (fun t => Diffeomorph.compactSupportFlow X hX hXc t
-          (u ⟨q, Metric.ball_subset_closedBall q.property⟩)) 0
-        ((1 : ℝ →L[ℝ] ℝ).smulRight (φ q • ν q))) :
-      ∀ q : D,
-        (mfderiv 𝓘(ℝ, ℝ) (𝓡 3)
-          (fun t => Diffeomorph.compactSupportFlow X hX hXc t (U q)) 0 (1 : ℝ) :
-            EuclideanSpace ℝ (Fin 3)) = φ q • ν q := by
-    intro q
-    let zK : closedDisk := ⟨q, Metric.ball_subset_closedBall q.property⟩
-    have hcurve :
-        (fun t => Diffeomorph.compactSupportFlow X hX hXc t (U q)) =
-        (fun t => Diffeomorph.compactSupportFlow X hX hXc t (u zK)) := by
-      funext t
-      exact congrArg (Diffeomorph.compactSupportFlow X hX hXc t) (hExt.1 zK)
-    change @Eq (EuclideanSpace ℝ (Fin 3))
-      (mfderiv 𝓘(ℝ, ℝ) (𝓡 3)
-        (fun t => Diffeomorph.compactSupportFlow X hX hXc t (U q)) 0 (1 : ℝ))
-      (φ q • ν q)
-    rw [hcurve]
-    exact (congrArg (fun K : ℝ →L[ℝ] EuclideanSpace ℝ (Fin 3) => K (1 : ℝ))
-      (hderiv q).mfderiv).trans (one_smul ℝ (φ q • ν q))
   have hflows : ∀ (φ : D → ℝ),
       ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) ∞ φ → HasCompactSupport φ →
       ∃ (X : ∀ x : M, TangentSpace (𝓡 3) x)
@@ -795,7 +793,7 @@ theorem every_area_attaining_exterior_disk_jacobi_form
               C(M, M)).comp u)) 0 := by
     intro φ hφ hφc
     obtain ⟨X, hX, hXc, _, _, _, hderiv, _, hmin⟩ := hparentFlows φ hφ hφc
-    exact ⟨X, hX, hXc, hvelocity_of_parent φ X hX hXc hderiv, hmin⟩
+    exact ⟨X, hX, hXc, disk_flow_velocity_of_parent u U hExt ν φ X hX hXc hderiv, hmin⟩
   obtain ⟨hUD, hiD, hmean, hV, hscalar⟩ :=
     original_disk_jacobi_stability_of_all_normal_flow_localMin
       g u U hExt hImm ν hν hunit hnormal hflows
@@ -824,7 +822,7 @@ theorem every_area_attaining_exterior_disk_jacobi_form
   refine ⟨hQ.1, hQ.2.1, ?_⟩
   obtain ⟨X, hX, hXc, hsupport, hjoint, hzero, hderiv, hadmissible, hmin⟩ :=
     hparentFlows φ hφ hφc
-  have hvelocity := hvelocity_of_parent φ X hX hXc hderiv
+  have hvelocity := disk_flow_velocity_of_parent u U hExt ν φ X hX hXc hderiv
   let Φ := Diffeomorph.compactSupportFlow X hX hXc
   let L : ℝ → ℝ := fun t => riemannianDiskArea g
     ((⟨Φ t, (Φ t).continuous⟩ : C(M, M)).comp u)

@@ -51,6 +51,87 @@ def HasSpatialCanonicalTimeControl
       (Iic (v : ℝ)) v| ≤
       Ctime * metricScalarAt (H.stageMetric (H.activeStage v) v) z ^ 2)
 
+private theorem select_localized_time_control
+    {S : Type*} [Preorder S] (time : S → ℝ) (P : S → Type*)
+    (aSeed T : S) (R : (s : S) → P s → ℝ)
+    (Good : (s : S) → P s → Prop)
+    (d : (s : S) → aSeed ≤ s → s ≤ T → P s → ℝ≥0∞)
+    (L K : ℝ) (hL : 0 < L)
+    (hceiling : ∀ (s : S), s ≤ T → ∀ (y : P s), ¬ Good s y → R s y ≤ K) :
+    ∀ n : ℕ,
+      ∀ (s : S) (has : aSeed ≤ s) (hsT : s ≤ T)
+      (y : P s),
+    ⌊K / R s y⌋₊ = n → ¬ Good s y → 0 < R s y →
+    ∃ (s' : S) (has' : aSeed ≤ s') (hs'T : s' ≤ T)
+      (y' : P s'),
+      (¬ Good s' y') ∧ 0 < R s' y' ∧ R s y ≤ R s' y' ∧ s' ≤ s ∧
+      time s - 2 * L ^ 2 / R s y ≤ time s' - 2 * L ^ 2 / R s' y' ∧
+      d s' has' hs'T y' + ENNReal.ofReal (2 * L / Real.sqrt (R s' y')) ≤
+        d s has hsT y + ENNReal.ofReal (2 * L / Real.sqrt (R s y)) ∧
+      ∀ (v : S) (hav : aSeed ≤ v) (hvs' : v ≤ s'),
+        time s' - L ^ 2 / R s' y' ≤ time v →
+      ∀ z : P v,
+        d v hav (hvs'.trans hs'T) z ≤
+          d s' has' hs'T y' + ENNReal.ofReal (L / Real.sqrt (R s' y')) →
+        4 * R s' y' ≤ R v z → Good v z := by
+  classical
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    intro s has hsT y hn hb hQ
+    by_cases hex : ∃ (v : S) (hav : aSeed ≤ v)
+        (hvs : v ≤ s) (z : P v),
+        time s - L ^ 2 / R s y ≤ time v ∧
+        d v hav (hvs.trans hsT) z ≤
+          d s has hsT y + ENNReal.ofReal (L / Real.sqrt (R s y)) ∧
+        4 * R s y ≤ R v z ∧ ¬ Good v z
+    · obtain ⟨v, hav, hvs, z, htimeStep, hdistStep, hfour, hbadStep⟩ := hex
+      have hQ' : 0 < R v z := by linarith only [hQ, hfour]
+      have htwo : 2 * R s y ≤ R v z := by linarith only [hQ, hfour]
+      have htimeHalf : 2 * L ^ 2 / R v z ≤ L ^ 2 / R s y := by
+        calc
+          2 * L ^ 2 / R v z ≤ 2 * L ^ 2 / (2 * R s y) :=
+            div_le_div_of_nonneg_left (by positivity) (by positivity) htwo
+          _ = L ^ 2 / R s y :=
+            mul_div_mul_left _ _ (by norm_num : (2 : ℝ) ≠ 0)
+      have htimeDebt : time s - 2 * L ^ 2 / R s y ≤
+          time v - 2 * L ^ 2 / R v z := by
+        have hdouble : 2 * L ^ 2 / R s y = 2 * (L ^ 2 / R s y) := by ring
+        linarith only [htimeStep, htimeHalf, hdouble]
+      have hroot : 2 * Real.sqrt (R s y) ≤ Real.sqrt (R v z) := by
+        apply Real.le_sqrt_of_sq_le
+        nlinarith only [hfour, Real.sq_sqrt hQ.le]
+      have hspaceHalf : 2 * L / Real.sqrt (R v z) ≤ L / Real.sqrt (R s y) := by
+        calc
+          2 * L / Real.sqrt (R v z) ≤ 2 * L / (2 * Real.sqrt (R s y)) :=
+            div_le_div_of_nonneg_left (by positivity) (by positivity) hroot
+          _ = L / Real.sqrt (R s y) :=
+            mul_div_mul_left _ _ (by norm_num : (2 : ℝ) ≠ 0)
+      have hdistDebt : d v hav (hvs.trans hsT) z +
+          ENNReal.ofReal (2 * L / Real.sqrt (R v z)) ≤
+          d s has hsT y + ENNReal.ofReal (2 * L / Real.sqrt (R s y)) := by
+        calc
+          _ ≤ (d s has hsT y + ENNReal.ofReal (L / Real.sqrt (R s y))) +
+              ENNReal.ofReal (L / Real.sqrt (R s y)) :=
+            add_le_add hdistStep (ENNReal.ofReal_le_ofReal hspaceHalf)
+          _ = _ := by
+            rw [add_assoc, ← ENNReal.ofReal_add (by positivity : 0 ≤ L / Real.sqrt (R s y))
+              (by positivity : 0 ≤ L / Real.sqrt (R s y)),
+              show L / Real.sqrt (R s y) + L / Real.sqrt (R s y) =
+                2 * L / Real.sqrt (R s y) by ring]
+      have hlt : ⌊K / R v z⌋₊ < ⌊K / R s y⌋₊ :=
+        floor_div_lt_floor_div_of_two_mul_le hQ htwo
+          (hceiling v (hvs.trans hsT) z hbadStep)
+      rw [hn] at hlt
+      obtain ⟨s', has', hs'T, y', hb', hQ'', hRle, hs'v, htime', hdist', hgood⟩ :=
+        ih _ hlt v hav (hvs.trans hsT) z rfl hbadStep hQ'
+      exact ⟨s', has', hs'T, y', hb', hQ'', by linarith only [hQ, hfour, hRle],
+        hs'v.trans hvs, htimeDebt.trans htime', hdist'.trans hdistDebt, hgood⟩
+    · refine ⟨s, has, hsT, y, hb, hQ, le_rfl, le_rfl, le_rfl, le_rfl, ?_⟩
+      intro v hav hvs htime' z hdist' hfour
+      by_contra hnot
+      exact hex ⟨v, hav, hvs, z, htime', hdist', hfour, hnot⟩
+
 /-- Finite moving-seed selection for the full produced spatial and time predicate. -/
 theorem exists_localized_canonical_time_control_point_selection
     (H : ObservedHistory.{u}) (q : CutoffParameters)
@@ -138,78 +219,10 @@ theorem exists_localized_canonical_time_control_point_selection
     exact hlocal.trans ((inv_le_inv₀ (sq_pos_of_pos hrv) (sq_pos_of_pos hrT)).mpr hsq)
   -- Strong induction is the existing floor-descent proof, with the same trace
   -- and both quantitative debts retained at every recursive choice.
-  have hselect : ∀ n : ℕ,
-      ∀ (s : Icc (0 : ℝ) H.horizon) (has : aSeed ≤ s) (hsT : s ≤ T)
-        (y : (H.stageAt s).Carrier),
-      ⌊K / R s y⌋₊ = n → ¬ Good s y → 0 < R s y →
-      ∃ (s' : Icc (0 : ℝ) H.horizon) (has' : aSeed ≤ s') (hs'T : s' ≤ T)
-        (y' : (H.stageAt s').Carrier),
-        (¬ Good s' y') ∧ 0 < R s' y' ∧ R s y ≤ R s' y' ∧ s' ≤ s ∧
-        (s : ℝ) - 2 * L ^ 2 / R s y ≤ (s' : ℝ) - 2 * L ^ 2 / R s' y' ∧
-        d s' has' hs'T y' + ENNReal.ofReal (2 * L / Real.sqrt (R s' y')) ≤
-          d s has hsT y + ENNReal.ofReal (2 * L / Real.sqrt (R s y)) ∧
-        ∀ (v : Icc (0 : ℝ) H.horizon) (hav : aSeed ≤ v) (hvs' : v ≤ s'),
-          (s' : ℝ) - L ^ 2 / R s' y' ≤ (v : ℝ) →
-        ∀ z : (H.stageAt v).Carrier,
-          d v hav (hvs'.trans hs'T) z ≤
-            d s' has' hs'T y' + ENNReal.ofReal (L / Real.sqrt (R s' y')) →
-          4 * R s' y' ≤ R v z → Good v z := by
-    intro n
-    induction n using Nat.strong_induction_on with
-    | _ n ih =>
-      intro s has hsT y hn hb hQ
-      by_cases hex : ∃ (v : Icc (0 : ℝ) H.horizon) (hav : aSeed ≤ v)
-          (hvs : v ≤ s) (z : (H.stageAt v).Carrier),
-          (s : ℝ) - L ^ 2 / R s y ≤ (v : ℝ) ∧
-          d v hav (hvs.trans hsT) z ≤
-            d s has hsT y + ENNReal.ofReal (L / Real.sqrt (R s y)) ∧
-          4 * R s y ≤ R v z ∧ ¬ Good v z
-      · obtain ⟨v, hav, hvs, z, htimeStep, hdistStep, hfour, hbadStep⟩ := hex
-        have hQ' : 0 < R v z := by linarith only [hQ, hfour]
-        have htwo : 2 * R s y ≤ R v z := by linarith only [hQ, hfour]
-        have htimeHalf : 2 * L ^ 2 / R v z ≤ L ^ 2 / R s y := by
-          calc
-            2 * L ^ 2 / R v z ≤ 2 * L ^ 2 / (2 * R s y) :=
-              div_le_div_of_nonneg_left (by positivity) (by positivity) htwo
-            _ = L ^ 2 / R s y :=
-              mul_div_mul_left _ _ (by norm_num : (2 : ℝ) ≠ 0)
-        have htimeDebt : (s : ℝ) - 2 * L ^ 2 / R s y ≤
-            (v : ℝ) - 2 * L ^ 2 / R v z := by
-          have hdouble : 2 * L ^ 2 / R s y = 2 * (L ^ 2 / R s y) := by ring
-          linarith only [htimeStep, htimeHalf, hdouble]
-        have hroot : 2 * Real.sqrt (R s y) ≤ Real.sqrt (R v z) := by
-          apply Real.le_sqrt_of_sq_le
-          nlinarith only [hfour, Real.sq_sqrt hQ.le]
-        have hspaceHalf : 2 * L / Real.sqrt (R v z) ≤ L / Real.sqrt (R s y) := by
-          calc
-            2 * L / Real.sqrt (R v z) ≤ 2 * L / (2 * Real.sqrt (R s y)) :=
-              div_le_div_of_nonneg_left (by positivity) (by positivity) hroot
-            _ = L / Real.sqrt (R s y) :=
-              mul_div_mul_left _ _ (by norm_num : (2 : ℝ) ≠ 0)
-        have hdistDebt : d v hav (hvs.trans hsT) z +
-            ENNReal.ofReal (2 * L / Real.sqrt (R v z)) ≤
-            d s has hsT y + ENNReal.ofReal (2 * L / Real.sqrt (R s y)) := by
-          calc
-            _ ≤ (d s has hsT y + ENNReal.ofReal (L / Real.sqrt (R s y))) +
-                ENNReal.ofReal (L / Real.sqrt (R s y)) :=
-              add_le_add hdistStep (ENNReal.ofReal_le_ofReal hspaceHalf)
-            _ = _ := by
-              rw [add_assoc, ← ENNReal.ofReal_add (by positivity : 0 ≤ L / Real.sqrt (R s y))
-                (by positivity : 0 ≤ L / Real.sqrt (R s y)),
-                show L / Real.sqrt (R s y) + L / Real.sqrt (R s y) =
-                  2 * L / Real.sqrt (R s y) by ring]
-        have hlt : ⌊K / R v z⌋₊ < ⌊K / R s y⌋₊ :=
-          floor_div_lt_floor_div_of_two_mul_le hQ htwo
-            (hceiling v (hvs.trans hsT) z hbadStep)
-        rw [hn] at hlt
-        obtain ⟨s', has', hs'T, y', hb', hQ'', hRle, hs'v, htime', hdist', hgood⟩ :=
-          ih _ hlt v hav (hvs.trans hsT) z rfl hbadStep hQ'
-        exact ⟨s', has', hs'T, y', hb', hQ'', by linarith only [hQ, hfour, hRle],
-          hs'v.trans hvs, htimeDebt.trans htime', hdist'.trans hdistDebt, hgood⟩
-      · refine ⟨s, has, hsT, y, hb, hQ, le_rfl, le_rfl, le_rfl, le_rfl, ?_⟩
-        intro v hav hvs htime' z hdist' hfour
-        by_contra hnot
-        exact hex ⟨v, hav, hvs, z, htime', hdist', hfour, hnot⟩
+  have hselect := select_localized_time_control
+    (fun v : Icc (0 : ℝ) H.horizon => (v : ℝ))
+    (fun v : Icc (0 : ℝ) H.horizon => (H.stageAt v).Carrier)
+    aSeed T R Good d L K hL hceiling
   have hseedStart : (aSeed : ℝ) ≤ (T : ℝ) - 2 * L ^ 2 / R T x := by
     rw [haSeed]
     change 2 * L ^ 2 / R T x ≤ r ^ 2 / 2 at htime

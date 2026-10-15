@@ -52,6 +52,18 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.B
     Curvature.metricRm04StandardAt g x X Y Y X =
       κ * (g.inner x X X * g.inner x Y Y - g.inner x X Y * g.inner x X Y))
 
+private theorem thin_chart_transHomeomorph
+    {Q : Type*} [TopologicalSpace Q] [ChartedSpace E₃ Q]
+    {S : Type*} [TopologicalSpace S] [ChartedSpace (Fin 2 → ℝ) S]
+    (A : OpenPartialHomeomorph (S × ℝ) Q) (e : Q ≃ₜ M)
+    (hA : IsLocalDiffeomorph J₂ I₃ ∞ A) (he : IsLocalDiffeomorph I₃ I ∞ e) :
+    ∃ Φ : PartialDiffeomorph J₂ I (S × ℝ) M ∞,
+      Φ.toOpenPartialHomeomorph = A.transHomeomorph e := by
+  let B := A.transHomeomorph e
+  have hB : IsLocalDiffeomorph J₂ I ∞ B :=
+    DifferentialGeometry.isLocalDiffeomorph_comp (f := A) (g := e) he hA
+  exact ⟨B.toPartialDiffeomorph (hB.isLocalDiffeomorphOn B.source), rfl⟩
+
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -164,12 +176,8 @@ theorem exists_normalizedUniversalCoverThinRegionCharts :
       (Nat.le_add_left 1 2) (show P ≤ σ.range from inf_le_left)
     intro S
     let : ChartedSpace (Fin 2 → ℝ) S := D.horosphereQuotientChartedSpace hΓ ξ
-    let A := (D.horosphereGraphChart hΓ ξ).transHomeomorph e
-    have hA : IsLocalDiffeomorph J₂ I ∞ A := by
-      have h := DifferentialGeometry.isLocalDiffeomorph_comp
-        (f := D.horosphereGraphChart hΓ ξ) he (D.isLocalDiffeomorph_horosphereGraphChart ξ)
-      exact h
-    exact ⟨A.toPartialDiffeomorph (hA.isLocalDiffeomorphOn A.source), rfl⟩
+    exact thin_chart_transHomeomorph (D.horosphereGraphChart hΓ ξ) e
+      (D.isLocalDiffeomorph_horosphereGraphChart ξ) he
   · intro ξ η hne r P
     let : MulAction P H₃ := EquivariantMap.subAction (Nat.le_add_left 1 2) P
     let : DiscreteTopology P := isDiscrete_iff_discreteTopology.mp
@@ -178,12 +186,8 @@ theorem exists_normalizedUniversalCoverThinRegionCharts :
       (Nat.le_add_left 1 2) (show P ≤ σ.range from inf_le_left)
     intro hpair S
     let : ChartedSpace (Fin 2 → ℝ) S := AxisGeometry.axisSectionChartedSpace 2 P ξ η hne hpair
-    let A := (OrbifoldThinRegions.axialGraphChart 2 σ.range ξ η hne (by decide) r).transHomeomorph e
-    have hA : IsLocalDiffeomorph J₂ I ∞ A := by
-      have h := DifferentialGeometry.isLocalDiffeomorph_comp
-        (f := OrbifoldThinRegions.axialGraphChart 2 σ.range ξ η hne (by decide) r) he
-        (OrbifoldThinRegions.isLocalDiffeomorph_axialGraphAmbientPoint 2 σ.range ξ η hne)
-      exact h
-    exact ⟨A.toPartialDiffeomorph (hA.isLocalDiffeomorphOn A.source), rfl⟩
+    exact thin_chart_transHomeomorph
+      (OrbifoldThinRegions.axialGraphChart 2 σ.range ξ η hne (by decide) r) e
+      (OrbifoldThinRegions.isLocalDiffeomorph_axialGraphAmbientPoint 2 σ.range ξ η hne) he
 
 end DifferentialGeometry.Geometry.Hyperbolic

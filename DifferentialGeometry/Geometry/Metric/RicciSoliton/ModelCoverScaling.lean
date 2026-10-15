@@ -118,6 +118,34 @@ theorem solitonModelCovering_roundThreeSphere_unscaled_metric
     div_eq_mul_inv, mul_comm ((2 : ℝ) ^ 2) sigma⁻¹, mul_assoc, hm,
     ← mul_assoc, inv_mul_cancel₀ hsigma.ne', one_mul]
 
+omit [FiniteDimensional ℝ E] [I.Boundaryless] [SigmaCompactSpace M] [T2Space M] in
+private theorem scaleMetric_inv_scaleMetric (sigma : ℝ) (hsigma : 0 < sigma)
+    (g : SmoothRiemannianMetric I M) :
+    scaleMetric sigma⁻¹ (inv_pos.mpr hsigma) (scaleMetric sigma hsigma g) = g := by
+  apply SmoothRiemannianMetric.ext_inner
+  intro x v w
+  rw [scaleMetric_inv_mul]
+
+omit [FiniteDimensional ℝ E] [I.Boundaryless] [SigmaCompactSpace M] [T2Space M] in
+private theorem localPullMetric_comp_diffeomorph
+    {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
+    {H' : Type*} [TopologicalSpace H']
+    {J : ModelWithCorners ℝ E' H'} [J.Boundaryless]
+    {N : Type*} [TopologicalSpace N] [T2Space N] [ChartedSpace H' N] [IsManifold J ∞ N]
+    (g : SmoothRiemannianMetric I M) (cover : N → M)
+    (hc : IsLocalDiffeomorph J I ∞ cover) (d : N ≃ₘ⟮J, J⟯ N) :
+    localPullMetric g (cover ∘ d) (isLocalDiffeomorph_comp hc d.isLocalDiffeomorph) =
+      Diffeomorph.pullbackMetricCross (localPullMetric g cover hc) d := by
+  apply SmoothRiemannianMetric.ext_inner
+  intro x v w
+  have hchain : mfderiv J I (cover ∘ d) x =
+      (mfderiv J I cover (d x)).comp (mfderiv J J d x) :=
+    mfderiv_comp x (hc.contMDiff.mdifferentiableAt (by simp))
+      (d.contMDiff.mdifferentiableAt (by simp))
+  rw [localPullMetric_inner, Diffeomorph.pullbackMetricCross_inner,
+    localPullMetric_inner, hchain]
+  rfl
+
 theorem solitonModelCovering_roundThreeCylinder_unscaled_metric
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; ℝ⟯}
     {sigma C : ℝ} (hsigma : 0 < sigma)
@@ -135,59 +163,24 @@ theorem solitonModelCovering_roundThreeCylinder_unscaled_metric
         (sq_pos_of_pos (by positivity))
         (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))).prod
         (euclideanMetric (E := ℝ)) := by
-  have hscale : localPullMetric g cover (solitonModelCovering_isLocalDiffeomorph hcover) =
-      scaleMetric sigma⁻¹ (inv_pos.mpr hsigma) roundThreeCylinderShrinkerMetric := by
-    apply SmoothRiemannianMetric.ext_inner
-    intro x v w
-    have hm := solitonModelCovering_metric hcover x v w
-    rw [scaleMetric_inner] at hm
-    rw [localPullMetric_inner, scaleMetric_inner, hm, ← mul_assoc,
-      inv_mul_cancel₀ hsigma.ne', one_mul]
-  have hcomp : localPullMetric g (cover ∘ cylinderDilation hsigma)
-      (isLocalDiffeomorph_comp (solitonModelCovering_isLocalDiffeomorph hcover)
-        (cylinderDilation hsigma).isLocalDiffeomorph) =
-      Diffeomorph.pullbackMetricCross
-        (localPullMetric g cover (solitonModelCovering_isLocalDiffeomorph hcover))
-        (cylinderDilation hsigma) := by
-    apply SmoothRiemannianMetric.ext_inner
-    intro x v w
-    have hchain : mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I
-        (cover ∘ cylinderDilation hsigma) x =
-        (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I cover (cylinderDilation hsigma x)).comp
-          (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) ((𝓡 2).prod 𝓘(ℝ, ℝ))
-            (cylinderDilation hsigma) x) :=
-      mfderiv_comp x
-        ((solitonModelCovering_contMDiff hcover).mdifferentiableAt (by simp))
-        ((cylinderDilation hsigma).contMDiff.mdifferentiableAt (by simp))
-    rw [localPullMetric_inner, Diffeomorph.pullbackMetricCross_inner,
-      localPullMetric_inner, hchain]
-    rfl
-  change localPullMetric g (cover ∘ cylinderDilation hsigma)
-      (isLocalDiffeomorph_comp (solitonModelCovering_isLocalDiffeomorph hcover)
-        (cylinderDilation hsigma).isLocalDiffeomorph) = _
-  have hsphere : scaleMetric sigma⁻¹ (inv_pos.mpr hsigma) roundTwoSphereShrinkerMetric =
-      scaleMetric ((Real.sqrt (2 / sigma)) ^ 2)
-        (sq_pos_of_pos (by positivity))
-        (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) := by
-    simpa only [roundTwoSphereShrinkerMetric, roundSphereShrinkerRadius_two_div_sqrt] using
-      (scaleMetric_inv_roundSphereShrinkerMetric
-        (A := EuclideanSpace ℝ (Fin 3)) (n := 2) (by decide) hsigma)
-  calc
-    _ = Diffeomorph.pullbackMetricCross
-        (localPullMetric g cover (solitonModelCovering_isLocalDiffeomorph hcover))
-        (cylinderDilation hsigma) := hcomp
-    _ = Diffeomorph.pullbackMetricCross
-        (scaleMetric sigma⁻¹ (inv_pos.mpr hsigma) roundThreeCylinderShrinkerMetric)
-        (cylinderDilation hsigma) :=
-      congrArg (fun gCylinder : SmoothRiemannianMetric ((𝓡 2).prod 𝓘(ℝ, ℝ))
-          (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) =>
-        Diffeomorph.pullbackMetricCross gCylinder (cylinderDilation hsigma)) hscale
-    _ = (scaleMetric sigma⁻¹ (inv_pos.mpr hsigma) roundTwoSphereShrinkerMetric).prod
-        (euclideanMetric (E := ℝ)) := cylinderDilation_pullbackMetric hsigma
-    _ = _ := congrArg
+  have hm := solitonModelCovering_metric_eq_localPull hcover
+  rw [localPullMetric_scaleMetric] at hm
+  have hscale := (scaleMetric_inv_scaleMetric sigma hsigma
+    (localPullMetric g cover (solitonModelCovering_isLocalDiffeomorph hcover))).symm.trans
+      (congrArg (scaleMetric sigma⁻¹ (inv_pos.mpr hsigma)) hm).symm
+  have hcomp := localPullMetric_comp_diffeomorph g cover
+    (solitonModelCovering_isLocalDiffeomorph hcover) (cylinderDilation hsigma)
+  exact hcomp.trans ((congrArg
+    (fun gCylinder : SmoothRiemannianMetric ((𝓡 2).prod 𝓘(ℝ, ℝ))
+        (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) =>
+      Diffeomorph.pullbackMetricCross gCylinder (cylinderDilation hsigma)) hscale).trans
+    ((cylinderDilation_pullbackMetric hsigma).trans (congrArg
       (fun gSphere : SmoothRiemannianMetric (𝓡 2)
           (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) =>
-        gSphere.prod (euclideanMetric (E := ℝ))) hsphere
+        gSphere.prod (euclideanMetric (E := ℝ))) (by
+        simpa only [roundTwoSphereShrinkerMetric, roundSphereShrinkerRadius_two_div_sqrt] using
+          (scaleMetric_inv_roundSphereShrinkerMetric
+            (A := EuclideanSpace ℝ (Fin 3)) (n := 2) (by decide) hsigma)))))
 
 theorem solitonModelCovering_roundThreeCylinder_unscaled_potential
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; ℝ⟯}

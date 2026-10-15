@@ -150,10 +150,11 @@ theorem exists_uniform_pointed_limit_normal_charts_of_approximations
   choose Φ hΦ using hgeom
   have hnormal := fun i : ℕ => (hΦ i).2.2
   have hzero := fun i : ℕ => (hnormal i).2.1
-  have hlip := fun i : ℕ => (hnormal i).2.2.2.2.2.1
-  have hanti := fun i : ℕ => (hnormal i).2.2.2.2.2.2.1
-  have hrad := fun i : ℕ => (hnormal i).2.2.2.2.2.2.2.1
-  have hclosed := fun i : ℕ => (hnormal i).2.2.2.2.2.2.2.2.2
+  have hmetric := fun i : ℕ => (hnormal i).2.2.2.2.2
+  have hlip := fun i : ℕ => (hmetric i).1
+  have hanti := fun i : ℕ => (hmetric i).2.1
+  have hrad := fun i : ℕ => (hmetric i).2.2.1
+  have hclosed := fun i : ℕ => (hmetric i).2.2.2.2
   let c (i : ℕ) : closedBall (0 : E) (a / 8) → (P i).M := fun w => Φ i w
   let w₀ : closedBall (0 : E) (a / 8) :=
     ⟨0, mem_closedBall_self (div_nonneg ha.le (by norm_num))⟩

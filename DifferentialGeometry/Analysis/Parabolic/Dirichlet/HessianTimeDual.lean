@@ -154,12 +154,14 @@ theorem IsWeakEvolutionSolution.exists_timeH1_cutoff_hessian_mass_dual
   have hΩ₀s : closure Ω₀ ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target :=
     hΩ₀Ω.trans (subset_closure.trans hΩs)
   obtain ⟨_, _, v, hv, _⟩ := hu.exists_lp_h1_hessian_chartPullback_mul
-    (n := n) (M := M)
+    (n := n) (M := M) (q := q) (u := u)
+    (t₀ := t₀) (t₁ := t₁) (Ω₀ := Ω₀) (η := η)
     hXcont hacont α hΩ hΩc hΩs hXsmooth ht₀ ht₁ ht₀₁.le hΩ₀ hΩ₀Ω hη hηs H hH
   refine ⟨v, hv, ?_⟩
   intro i j
   obtain ⟨z, hz⟩ := hu.exists_timeH1_localWeakPartial
-    (n := n) (M := M)
+    (n := n) (M := M) (q := q) (u := u)
+    (t₀ := t₀) (t₁ := t₁) (Ω₀ := Ω₀)
     hXcont hacont
     α hΩ hΩc hΩs hXsmooth ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω i
   have hI : Icc t₀ t₁ ⊆ Icc (0 : ℝ) T :=

@@ -295,11 +295,13 @@ theorem hNoEscPos_of_ABC_v5_O61 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     (h1.comp hsh) (fun n => h2 (n + N)) (h3.comp hsh) h5 h6 (h8.comp hsh) g9 g10 h11
   have a2 := hA2 A hA (fun n => s (n + N)) (fun n => y (n + N)) ρ
     (h1.comp hsh) (fun n => h2 (n + N)) (h3.comp hsh) (fun n => h4 (n + N)) h5 h6 g9 h11 a1
-  obtain ⟨x, hQ, hqQ, hqlim, rho, hrho, f, hf, r, hr, hrlim, Pl, Fc, Mc, hcan, hradial, hcompact,
-    hcapture, hlower, zz, hfinite, hdist, hhigh, hQlim, κ, σ, hκ, hσlim, hloc, htrace⟩ :=
+  have produced :=
     hE A hA (fun n => s (n + N)) (fun n => y (n + N)) (fun n => z (n + N)) ρ
       (h1.comp hsh) (fun n => h2 (n + N)) (h3.comp hsh) (fun n => h4 (n + N))
       (fun n => hN (n + N) (Nat.le_add_left N n)) h5 h6 (h8.comp hsh) g9 g10 h11 a1 a2
+  clear hA1 hA2 hE a1 a2
+  obtain ⟨x, hQ, hqQ, hqlim, rho, hrho, f, hf, r, hr, hrlim, Pl, Fc, Mc, hcan, hradial, hcompact,
+    hcapture, hlower, zz, hfinite, hdist, hhigh, hQlim, κ, σ, hκ, hσlim, hloc, htrace⟩ := produced
   exact hC2_O53 Hp Ctime hP2 (fun n => s (n + N)) x hQ hqQ hqlim (alpha := 1 / 4000000)
     (by norm_num) (by norm_num) heps hrho f hf r hr hrlim Pl Fc Mc hcan hradial hcompact hcapture
     hlower zz hfinite hdist hhigh hQlim σ hκ hσlim hloc htrace

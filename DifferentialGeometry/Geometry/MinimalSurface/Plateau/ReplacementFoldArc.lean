@@ -265,6 +265,42 @@ private theorem arc_chart_image_ball_eq_interior
     interior_closedBall (0 : ℂ) one_ne_zero] at h
   exact h
 
+private theorem arc_bijective_comp {ψ : ℂ → ℂ}
+    (hψ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ ψ (openHalfDisk 0 (1 / 4)))
+    (hbij : ∀ z ∈ (openHalfDisk 0 (1 / 4) : Set ℂ), Function.Bijective
+      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ψ z))
+    {x : ℝ} (hx : |x| < 1 / 16) {z : ℂ} (hz : z ∈ openHalfDisk 0 (1 / 4)) :
+    Function.Bijective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ)
+      (ψ ∘ arcSourceDiffeomorph x) z) := by
+  have hmaps := arcSource_maps_open x hx
+  have hdψ := (hψ.contMDiffAt ((openHalfDisk 0 (1 / 4)).isOpen.mem_nhds
+    (hmaps hz))).mdifferentiableAt (by simp)
+  have hdT := (arcSourceDiffeomorph x).contMDiff.mdifferentiableAt (by simp) (x := z)
+  rw [mfderiv_comp z hdψ hdT]
+  exact (hbij _ (hmaps hz)).comp
+    ((arcSourceDiffeomorph x).mfderivToContinuousLinearEquiv (by simp) z).bijective
+
+private theorem arc_chart_boundary_eq (d u : C(closedDisk, M))
+    (e : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ 1)
+    (hsrc : Metric.closedBall (0 : ℂ) 1 ⊆ e.source)
+    (hboundary : ∀ z ∈ Metric.sphere (0 : ℂ) 1,
+      diskExtension d z = diskExtension u (e z))
+    {p : ℂ} (hinner : p ∈ e '' Metric.closedBall (0 : ℂ) 1)
+    (houter : p ∉ interior (e '' Metric.closedBall (0 : ℂ) 1)) :
+    diskExtension d (e.symm p) = diskExtension u p := by
+  obtain ⟨w, hw, rfl⟩ := hinner
+  have hwnorm : ‖w‖ = 1 := by
+    have hwNorm : ‖w‖ ≤ (1 : ℝ) := by
+      simpa only [Metric.mem_closedBall, dist_zero_right] using hw
+    apply le_antisymm hwNorm
+    apply le_of_not_gt
+    intro hlt
+    apply houter
+    rw [← arc_chart_image_ball_eq_interior e hsrc]
+    exact ⟨w, by simpa only [Metric.mem_ball, dist_zero_right] using hlt, rfl⟩
+  exact (congrArg (diskExtension d) (e.toPartialEquiv.left_inv (hsrc hw))).trans
+    (hboundary w (by simpa only [Metric.mem_sphere, dist_zero_right] using hwnorm))
+
 /-- Recenter the same regular replacement fold at every real point in a
 smaller fixed interval. No new filling, phase, disk diffeomorphism, or minimizing
 disk is chosen. Positive source dilation leaves the actual unit conormal
@@ -369,34 +405,15 @@ theorem IsMorreyDisk.sourceChart_replacement_conormal_sum_eq_zero_on_arc
   have hmapsx : MapsTo (ψAlt ∘ T) (openHalfDisk 0 (1 / 4)) (Metric.ball (0 : ℂ) 1) :=
     fun _ hz => hmapsAlt (hTopen hz)
   have hbijx : ∀ z ∈ (openHalfDisk 0 (1 / 4) : Set ℂ), Function.Bijective
-      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (ψAlt ∘ T) z) := by
-    intro z hz
-    have hdψ := (hψAlt.contMDiffAt ((openHalfDisk 0 (1 / 4)).isOpen.mem_nhds
-      (hTopen hz))).mdifferentiableAt (by simp)
-    have hdT := T.contMDiff.mdifferentiableAt (by simp) (x := z)
-    rw [mfderiv_comp z hdψ hdT]
-    exact (hbijAlt _ (hTopen hz)).comp (T.mfderivToContinuousLinearEquiv (by simp) z).bijective
+      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (ψAlt ∘ T) z) :=
+    fun _ hz => arc_bijective_comp hψAlt hbijAlt hx hz
   have heqx : EqOn (diskExtension d ∘ e.symm ∘ χx)
       (diskExtension qAlt ∘ (ψAlt ∘ T)) (openHalfDisk 0 (1 / 4)) :=
     fun _ hz => heqAlt (hTopen hz)
   have hpoint : (x : ℂ) ∈ closedHalfDisk 0 (1 / 4) := arc_real_mem_half hx
-  obtain ⟨w, hw, hweq⟩ := hinner hpoint
-  have hwnorm : ‖w‖ = 1 := by
-    have hwNorm : ‖w‖ ≤ (1 : ℝ) := by
-      simpa only [Metric.mem_closedBall, dist_zero_right] using hw
-    apply le_antisymm hwNorm
-    apply le_of_not_gt
-    intro hlt
-    have hc : χ (x : ℂ) ∈ interior (e '' Metric.closedBall (0 : ℂ) 1) := by
-      rw [← arc_chart_image_ball_eq_interior e hsrc]
-      exact ⟨w, by simpa only [Metric.mem_ball, dist_zero_right] using hlt, hweq⟩
-    have hnot := houter (x : ℂ) hpoint
-    rw [Complex.conj_ofReal] at hnot
-    exact hnot hc
   have hcenterEq : diskExtension d (e.symm (χ (x : ℂ))) = diskExtension u (χ (x : ℂ)) := by
-    rw [← hweq]
-    exact (congrArg (diskExtension d) (e.toPartialEquiv.left_inv (hsrc hw))).trans
-      (hboundary w (by simpa only [Metric.mem_sphere, dist_zero_right] using hwnorm))
+    apply arc_chart_boundary_eq d u e hsrc hboundary (hinner hpoint)
+    simpa only [Complex.conj_ofReal] using houter (x : ℂ) hpoint
   have hpWx : diskExtension d (e.symm (χx 0)) ∈ interior W := by
     change diskExtension d (e.symm (χ ((x : ℂ) + (1 / 8 : ℝ) • (0 : ℂ)))) ∈ interior W
     rw [smul_zero, add_zero, hcenterEq]

@@ -149,6 +149,7 @@ theorem IsWeakEvolutionSolution.exists_lp_cutoff_gradient_tensor_identity
     MetricExtension.weightedInvGramOnEuclid_family_contDiffOn hG Subset.rfl α
       (subset_closure.trans hΩs) i j
   have hlift (f : ℝ × EuStd → ℝ) (hc : ContinuousOn f (D.regular ×ˢ Ω)) : MemLp f ∞ ν := by
+    clear * - hreg hΩ₀Ω hΩ₀c hΩ₀ hc
     have hb := (hc.mono (prod_mono hreg hΩ₀Ω)).memLp_top_of_subset_isCompact
       (isCompact_Icc.prod hΩ₀c) (measurableSet_Icc.prod hΩ₀.measurableSet)
       (prod_mono Subset.rfl subset_closure) (μ := (volume : Measure ℝ).prod volume)
@@ -171,6 +172,7 @@ theorem IsWeakEvolutionSolution.exists_lp_cutoff_gradient_tensor_identity
     hΩ₀Ω.trans (subset_closure.trans hΩs)
   let P := fun k j p => ∑ i, A i j p * H k i p
   have hP (k j) : MemLp (P k j) 2 ν := by
+    clear * - hAmem
     apply memLp_finsetSum
     intro i _
     exact (hAmem i j).fun_mul (r := 2) (Lp.memLp (H k i))
@@ -183,6 +185,7 @@ theorem IsWeakEvolutionSolution.exists_lp_cutoff_gradient_tensor_identity
       (∫ p, (σ p * V k p) * fderiv ℝ ψ p (1, 0) ∂ν) =
         (∑ j, ∫ p, P k j p * fderiv ℝ (fun z => ψ z / r z) p
           (0, EuclideanSpace.single j 1) ∂ν) - ∫ p, C k p * ψ p ∂ν := by
+    clear * - hfixed hAmem hr hrne hSsub hΩ₀
     intro ψ hψ hψc hψs
     have hψrs : tsupport (fun z => ψ z / r z) ⊆ Ioo t₀ t₁ ×ˢ Ω₀ := by
       simpa only [div_eq_mul_inv] using (tsupport_mul_subset_left (f := ψ) (g := fun z => (r z)⁻¹)).trans hψs
@@ -214,11 +217,14 @@ theorem IsWeakEvolutionSolution.exists_lp_cutoff_gradient_tensor_identity
     (q := q) α hΩ₀ hΩ₀c hΩ₀s (D.regular_isOpen.prod hΩ) hKO hrall hrne
     (hC k) (hP k) (hw k) hη hηc hηs
   have hQeq (k j) (p : ℝ × EuStd) : (η p.2 / r p) * P k j p = Q k j p := by
+    clear * - P Q
     simp only [P, Q, Finset.mul_sum, mul_assoc]
   have hBeq (k) (p : ℝ × EuStd) : (η p.2 * C k p - ∑ j, P k j p * fderiv ℝ
       (fun z => η z.2 / r z) p (0, EuclideanSpace.single j 1)) = B k p := by
+    clear * - P B
     simp only [P, B, Finset.sum_mul]
     rw [Finset.sum_comm]
+  clear * - hcore hQeq hBeq
   simp only [hQeq, hBeq] at hcore
   exact ⟨fun k j => (hcore k).1 j, fun k => (hcore k).2.1,
     fun k => (hcore k).2.2.1, fun k => (hcore k).2.2.2⟩

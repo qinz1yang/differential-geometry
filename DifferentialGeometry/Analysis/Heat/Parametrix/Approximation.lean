@@ -443,9 +443,9 @@ theorem eventually_integral_norm_cutoffHeatParametrix_le_two
     (hsmall : ∀ q ∈ tsupport χ, ‖B.inv q‖ < expMapC2Radius g p) :
     ∀ᶠ t in 𝓝[>] (0 : ℝ), ∫ y, ‖cutoffHeatParametrix g B χ N t y‖
       ∂riemannianVolumeMeasure (I := I) (M := M) g ≤ 2 := by
-  let μ := riemannianVolumeMeasure (I := I) (M := M) g
-  let a := heatParametrixCoefficient g p
-  let Ψ := framedExpDiffeo g p
+  let μ : Measure M := riemannianVolumeMeasure (I := I) (M := M) g
+  let a : ℕ → M → ℝ := heatParametrixCoefficient g p
+  let Ψ : PartialDiffeomorph 𝓘(ℝ, E) I E M 1 := framedExpDiffeo g p
   let G : ℝ → M → ℝ := fun t y => ‖χ y‖ *
     Parabolic.Euclidean.heatKernel t (-(Ψ.symm y)) *
       (∑ k ∈ Finset.range (N + 1), t ^ k * ‖a k y‖)
@@ -495,18 +495,17 @@ theorem eventually_integral_norm_cutoffHeatParametrix_le_two
     have hyχ : y ∈ tsupport χ := by
       have hh := tsupport_mul_subset_left (tsupport_mul_subset_left hy)
       rwa [hsχ] at hh
-    have hcoord := Ψ.contMDiffOn_invFun.continuousOn.continuousAt
+    have hcoord : ContinuousAt (fun z : M => Ψ.symm z) y :=
+      Ψ.contMDiffOn_invFun.continuousOn.continuousAt
       (Ψ.open_target.mem_nhds (hC y hyχ).1)
     have hker : ContinuousAt
         (fun y => Parabolic.Euclidean.heatKernel t (-(Ψ.symm y))) y := by
-      have heq : (fun y => Parabolic.Euclidean.heatKernel t (-(Ψ.symm y))) =
-          (fun y => (4 * Real.pi * t) ^ (-(Module.finrank ℝ E : ℝ) / 2) *
-            Real.exp (-‖Ψ.symm y‖ ^ 2 / (4 * t))) := by
-        funext z
-        rw [Parabolic.Euclidean.heatKernel_eq_rpow htpos, norm_neg]
-      rw [heq]
-      exact continuousAt_const.mul (Real.continuous_exp.continuousAt.comp
-        ((hcoord.norm.pow 2).neg.div_const (4 * t)))
+      have hgauss : ContinuousAt
+          (fun z : M => (4 * Real.pi * t) ^ (-(Module.finrank ℝ E : ℝ) / 2) *
+            Real.exp (-‖Ψ.symm z‖ ^ 2 / (4 * t))) y :=
+        continuousAt_const.mul (Real.continuous_exp.continuousAt.comp
+          ((hcoord.norm.pow 2).neg.div_const (4 * t)))
+      simpa only [Parabolic.Euclidean.heatKernel_eq_rpow htpos, norm_neg] using hgauss
     exact (hχ.continuousAt.norm.mul hker).mul
       (tendsto_finsetSum _ (fun k hk => continuousAt_const.mul (ha k y hyχ).norm))
   have hcG : HasCompactSupport (G t) := (hχc.norm.mul_right).mul_right

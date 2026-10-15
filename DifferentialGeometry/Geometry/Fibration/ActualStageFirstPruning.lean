@@ -260,8 +260,8 @@ theorem tcp05_pruned_GAF5
   have hd : Differentiable ℝ Φ := hsm.differentiable (by simp)
   let Kp := blockRestrict (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
     (firstKeepTags_GAF5 P.toLocalChartFamily P.zero (ρ i))
-  have hD : ∀ u, fderiv ℝ (Kp ∘ Φ) u = Kp.comp (fderiv ℝ Φ u) := fun u => by
-    rw [fderiv_comp u Kp.differentiableAt (hd u), Kp.fderiv]
+  have hD : ∀ u, fderiv ℝ (Kp ∘ Φ) u = Kp.comp (fderiv ℝ Φ u) :=
+    fun u => (Kp.hasFDerivAt.comp u (hd u).hasFDerivAt).fderiv
   refine ⟨Kp ∘ Φ, Kp.contDiff.comp hsm, fun j hj a => ?_,
     fun a => clm_comp_bounds_GAF5 Kp (norm_blockRestrict_le _) hsm2 (fun y => (hΦ.2.2.1 y).1)
       (fun y => (hΦ.2.2.1 y).2) a, fun x hx hx8 => ⟨?_, fun w => ?_⟩, fun a ha u v => ?_⟩

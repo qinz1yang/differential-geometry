@@ -1327,58 +1327,29 @@ private theorem dLieTheta_eval (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x 
         (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g_bg b) ![u, v, z] =
       g₁.inner b (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg b u v) z :=
     hmetricEval b u v z
-  set Af : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    ⟨smoothExtensionTangent (I := I) x w1, smoothExtensionTangent_contMDiff (I := I) x w1⟩
-    with hAfdef
-  set Bf : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    ⟨smoothExtensionTangent (I := I) x w2, smoothExtensionTangent_contMDiff (I := I) x w2⟩
-    with hBfdef
-  set Uf : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    ⟨smoothExtensionTangent (I := I) x w3, smoothExtensionTangent_contMDiff (I := I) x w3⟩
-    with hUfdef
-  set V0f : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    ⟨smoothExtensionTangent (I := I) x w0, smoothExtensionTangent_contMDiff (I := I) x w0⟩
-    with hV0fdef
+  let extend (w : TangentSpace I x) : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
+    ⟨smoothExtensionTangent (I := I) x w, smoothExtensionTangent_contMDiff (I := I) x w⟩
+  let Af := extend w1
+  let Bf := extend w2
+  let Uf := extend w3
+  let V0f := extend w0
   have hAfx : Af x = w1 := smoothExtensionTangent_eq (I := I) x w1
   have hBfx : Bf x = w2 := smoothExtensionTangent_eq (I := I) x w2
   have hUfx : Uf x = w3 := smoothExtensionTangent_eq (I := I) x w3
   have hV0fx : V0f x = w0 := smoothExtensionTangent_eq (I := I) x w0
-  have hCa : Tensor0SBundle.Tensor0SSpace.eval
-      (cometricDoubleTraceFib (I := I) g₁ 4 x
-        (Tensor0SBundle.Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
-          (ContinuousMultilinearMap.domDomCongr dLieCorrectionPermA
-            (Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) 3 3
-                  (Tensor0SBundle.Tensor0SSpace.toModel
-                    (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g_bg x))
-                  (Tensor0SBundle.Tensor0SSpace.toModel
-                    (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x)))))) ![w0, w1, w2, w3] =
-      Tensor0SBundle.Tensor0SSpace.eval (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g_bg x)
-        ![PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x w1 w0, w2, w3] :=
-    dLieCorrectionA_eval (I := I) g₀ g₁ g_bg x ![w0, w1, w2, w3]
-  have hCb : Tensor0SBundle.Tensor0SSpace.eval
-      (cometricDoubleTraceFib (I := I) g₁ 4 x
-        (Tensor0SBundle.Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
-          (ContinuousMultilinearMap.domDomCongr dLieCorrectionPermB
-            (Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) 3 3
-                  (Tensor0SBundle.Tensor0SSpace.toModel
-                    (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g_bg x))
-                  (Tensor0SBundle.Tensor0SSpace.toModel
-                    (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x)))))) ![w0, w1, w2, w3] =
-      Tensor0SBundle.Tensor0SSpace.eval (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g_bg x)
-        ![w1, PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x w2 w0, w3] :=
-    dLieCorrectionB_eval (I := I) g₀ g₁ g_bg x ![w0, w1, w2, w3]
-  have hCu : Tensor0SBundle.Tensor0SSpace.eval
-      (cometricDoubleTraceFib (I := I) g₁ 4 x
-        (Tensor0SBundle.Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
-          (ContinuousMultilinearMap.domDomCongr dLieCorrectionPermC
-            (Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) 3 3
-                  (Tensor0SBundle.Tensor0SSpace.toModel
-                    (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g_bg x))
-                  (Tensor0SBundle.Tensor0SSpace.toModel
-                    (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x)))))) ![w0, w1, w2, w3] =
-      Tensor0SBundle.Tensor0SSpace.eval (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g_bg x)
-        ![w1, w2, PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x w3 w0] :=
-    dLieCorrectionC_eval (I := I) g₀ g₁ g_bg x ![w0, w1, w2, w3]
+  have hCa := dLieCorrectionA_eval (I := I) g₀ g₁ g_bg x ![w0, w1, w2, w3]
+  have hCb := dLieCorrectionB_eval (I := I) g₀ g₁ g_bg x ![w0, w1, w2, w3]
+  have hCu := dLieCorrectionC_eval (I := I) g₀ g₁ g_bg x ![w0, w1, w2, w3]
+  simp only [Tensor0SBundle.Tensor0SSpace.toModel_ofModel] at hCa hCb hCu
+  change _ = Tensor0SBundle.Tensor0SSpace.eval
+    (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g_bg x)
+    ![PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x w1 w0, w2, w3] at hCa
+  change _ = Tensor0SBundle.Tensor0SSpace.eval
+    (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g_bg x)
+    ![w1, PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x w2 w0, w3] at hCb
+  change _ = Tensor0SBundle.Tensor0SSpace.eval
+    (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g_bg x)
+    ![w1, w2, PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x w3 w0] at hCu
   simp only [Tensor0SBundle.Tensor0SSpace.eval_sub, hCa, hCb, hCu]
   rw [show (![w0, w1, w2, w3] : Fin 4 → TangentSpace I x) =
       Fin.cons w0 ![w1, w2, w3] from rfl]
@@ -1387,8 +1358,7 @@ private theorem dLieTheta_eval (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x 
   rw [dLieLoweredPack, dLiePack0S_unitEvalSection (I := I) g₀ _ _]
   rw [show (![w1, w2, w3] : Fin 3 → TangentSpace I x) =
       Fin.cons (Af x) (Fin.cons (Bf x) ![Uf x]) from by rw [hAfx, hBfx, hUfx]; rfl]
-  have hVsec : TensorSectionMDiffAt (I := I) 3
-      (fun b : M => metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g_bg b) x :=
+  have hVsec :=
     (metricConnectionDifferenceLoweredFib_contMDiff (I := I) g₁ g₁ g_bg x).mdifferentiableAt (by simp)
   rw [dLieNabla3_consEval_leibnizDefect (I := I) g₀
     (fun b : M => metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g_bg b) hVsec Af Bf Uf w0]
@@ -1401,13 +1371,8 @@ private theorem dLieTheta_eval (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x 
   rw [htri, directionalDeriv_eq]
   have hDsec := PDE.DeTurck.connectionDifference_contMDiff (I := I) g₁ g_bg
     (σ := fun b => Af b) (τ := fun b => Bf b) Af.contMDiff Bf.contMDiff
-  have hYm : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-      (fun b => TotalSpace.mk' E (E := TangentSpace I) b
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg b (Af b) (Bf b))) x :=
-    (hDsec x).mdifferentiableAt (by simp)
-  have hUm : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-      (fun b => TotalSpace.mk' E (E := TangentSpace I) b (Uf b)) x :=
-    (Uf.contMDiff x).mdifferentiableAt (by simp)
+  have hYm := (hDsec x).mdifferentiableAt (by simp)
+  have hUm := (Uf.contMDiff x).mdifferentiableAt (by simp)
   have hmc : IsMetricCompatibleOn (I := I) (LeviCivita (I := I) g₁).toFun g₁ Set.univ :=
     LeviCivita_isMetricCompatible (I := I) g₁
   have hcompat := hmc.apply
@@ -1415,20 +1380,12 @@ private theorem dLieTheta_eval (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x 
     (Z := fun b => Uf b) hYm hUm (Set.mem_univ x) w0
   rw [hcompat]
   simp only [hmetricEval, hmetricEvalVec]
-  have hker : connectionDifferenceCovDerivOp (I := I) g₁ g_bg x w0 w1 w2 =
-      deTurckConnectionDifferenceCovDeriv (I := I) g₁ g_bg (fun b => V0f b) (fun b => Af b)
-        (fun b => Bf b) x := by
-    have hAm : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-        (fun b => TotalSpace.mk' E (E := TangentSpace I) b (Af b)) x :=
-      (Af.contMDiff x).mdifferentiableAt (by simp)
-    have hBm : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-        (fun b => TotalSpace.mk' E (E := TangentSpace I) b (Bf b)) x :=
-      (Bf.contMDiff x).mdifferentiableAt (by simp)
-    have h3 := deTurckLieConnectionDifferenceDerivativeCovKernel_apply_field3 (I := I) g₁ g_bg x (fun b => V0f b)
-      (fun b => Af b) (fun b => Bf b) hAm hBm
-    beta_reduce at h3
-    rw [hV0fx, hAfx, hBfx] at h3
-    exact h3
+  have hAm := (Af.contMDiff x).mdifferentiableAt (by simp)
+  have hBm := (Bf.contMDiff x).mdifferentiableAt (by simp)
+  have hker := deTurckLieConnectionDifferenceDerivativeCovKernel_apply_field3 (I := I) g₁ g_bg x
+    (fun b => V0f b) (fun b => Af b) (fun b => Bf b) hAm hBm
+  beta_reduce at hker
+  rw [hV0fx, hAfx, hBfx] at hker
   rw [hker, deTurckConnectionDifferenceCovDeriv]
   rw [hV0fx]
   have hsplit : ∀ (Yf : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯),
@@ -1436,15 +1393,16 @@ private theorem dLieTheta_eval (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x 
         (LeviCivita (I := I) g₁).toFun (fun b => Yf b) x w0
           - PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Yf x) w0 := by
     intro Yf
-    have hmd : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-        (fun b => TotalSpace.mk' E (E := TangentSpace I) b (Yf b)) x :=
-      (Yf.contMDiff x).mdifferentiableAt (by simp)
+    have hmd := (Yf.contMDiff x).mdifferentiableAt (by simp)
     have h := PDE.DeTurck.connectionDifference_apply (I := I) g₁ g₀ (σ := fun b => Yf b) hmd w0
     rw [h]
     abel
   rw [hsplit Af, hsplit Bf, hsplit Uf, hAfx, hBfx, hUfx]
-  simp only [map_sub, sub_apply]
-  abel
+  simp only [ContinuousLinearMap.map_sub, sub_apply]
+  have hcancel (a b c d e f k : ℝ) :
+      (a + b) - (c - d) - (e - f) - (b - k) - d - f - k = a - c - e := by
+    abel
+  exact hcancel _ _ _ _ _ _ _
 
 omit [SigmaCompactSpace M] in
 private theorem dLieTheta_toModel (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x : M)
@@ -1932,7 +1890,7 @@ private theorem deTurckLieConnectionDifferenceDerivativeBiContrFib_metricPerturb
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)
       hLraw
-    exact hpack.congr (fun p _ => rfl)
+    exact hpack
   have hGrad := dLieCovGradVal_jointContMDiffOn (I := I) (d := 3) g₀
     (fun s : ℝ => dLieLoweredPack (I := I) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg) hF
@@ -1968,6 +1926,7 @@ private theorem deTurckLieConnectionDifferenceDerivativeBiContrFib_metricPerturb
   refine hneg.congr (fun p hp => ?_)
   refine congrArg (fun t => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 2 ℝ E)
     (E := fun z : M => Tensor0SBundle.Tensor0SSpace 2 I z) p.1 t) ?_
+  generalize metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2 = g₁
   apply Tensor0SBundle.Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext
   intro v

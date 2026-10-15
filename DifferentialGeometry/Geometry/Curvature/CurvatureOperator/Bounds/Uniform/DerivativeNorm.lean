@@ -38,8 +38,24 @@ private lemma metric_inner_self_nonneg
     (g : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x) :
     0 ≤ g.inner x v v := by
   rcases eq_or_ne v 0 with hv0 | hv0
-  · rw [hv0]; simp
+  · rw [hv0]
+    exact le_of_eq ((g.inner x 0).map_zero).symm
   · exact (g.pos x v hv0).le
+
+omit [CompactSpace M] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] in
+omit [SigmaCompactSpace M] in
+private lemma nablaBaseSlotCurv_swap23
+    (g : SmoothRiemannianMetric I M)
+    (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M)
+    (u : TangentSpace I x) :
+    nablaBaseSlotCurv (I := I) g X Y Z x u =
+      -nablaBaseSlotCurv (I := I) g X Z Y x u := by
+  have hext : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
+      (T% (fun b => smoothExtensionTangent (I := I) x u b)) :=
+    smoothExtensionTangent_contMDiff (I := I) x u
+  rw [nablaBaseSlotCurv_eq_nablaCurvSec, nablaBaseSlotCurv_eq_nablaCurvSec]
+  exact nablaCurvSec_swap23 (g := g) Y.contMDiff Z.contMDiff hext
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -53,16 +69,8 @@ private lemma nablaBaseSlotCurv_eq_of_leftMidRight
     nablaBaseSlotCurv (I := I) g X Y Z x u = nablaBaseSlotCurv (I := I) g X' Y' Z' x u := by
   classical
   rw [nablaBaseSlotCurv_eq_of_leftMid (I := I) g X X' Y Y' Z x hXX' hYY' u]
-  have hext : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (fun b => smoothExtensionTangent (I := I) x u b)) :=
-    smoothExtensionTangent_contMDiff (I := I) x u
-  have hswap : ∀ W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯,
-      nablaBaseSlotCurv (I := I) g X' Y' W x u =
-        - nablaBaseSlotCurv (I := I) g X' W Y' x u := by
-    intro W
-    rw [nablaBaseSlotCurv_eq_nablaCurvSec, nablaBaseSlotCurv_eq_nablaCurvSec]
-    exact nablaCurvSec_swap23 (g := g) Y'.contMDiff W.contMDiff hext
-  rw [hswap Z, hswap Z']
+  rw [nablaBaseSlotCurv_swap23 (I := I) g X' Y' Z x u,
+    nablaBaseSlotCurv_swap23 (I := I) g X' Y' Z' x u]
   exact neg_inj.mpr
     (nablaBaseSlotCurv_eq_of_leftMid (I := I) g X' X' Z Z' Y' x rfl hZZ' u)
 
@@ -155,16 +163,7 @@ private lemma nablaBaseSlotCurv_zero_Z
     (g : SmoothRiemannianMetric I M)
     (X Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) (u : TangentSpace I x) :
     nablaBaseSlotCurv (I := I) g X Y 0 x u = 0 := by
-  classical
-  have hext : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (fun b => smoothExtensionTangent (I := I) x u b)) :=
-    smoothExtensionTangent_contMDiff (I := I) x u
-  have hswap : ∀ W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯,
-      nablaBaseSlotCurv (I := I) g X Y W x u = - nablaBaseSlotCurv (I := I) g X W Y x u := by
-    intro W
-    rw [nablaBaseSlotCurv_eq_nablaCurvSec, nablaBaseSlotCurv_eq_nablaCurvSec]
-    exact nablaCurvSec_swap23 (g := g) Y.contMDiff W.contMDiff hext
-  rw [hswap 0]
+  rw [nablaBaseSlotCurv_swap23 (I := I) g X Y 0 x u]
   have h := nablaBaseSlotCurv_add_right (I := I) g X 0 0 Y x u
   rw [add_zero] at h
   rw [add_eq_left.mp h.symm, neg_zero]
@@ -180,7 +179,7 @@ private lemma nablaBaseSlotCurv_finsetSum_left
       ∑ i ∈ t, nablaBaseSlotCurv (I := I) g (X i) Y Z x u := by
   classical
   induction t using Finset.induction_on with
-  | empty => simp [nablaBaseSlotCurv_zero_left]
+  | empty => rw [Finset.sum_empty, Finset.sum_empty, nablaBaseSlotCurv_zero_left]
   | insert a s ha ih =>
       rw [Finset.sum_insert ha, nablaBaseSlotCurv_add_left, ih, Finset.sum_insert ha]
 
@@ -212,16 +211,8 @@ private lemma nablaBaseSlotCurv_smul_Z
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) (u : TangentSpace I x) :
     nablaBaseSlotCurv (I := I) g X Y (c • Z) x u =
       c • nablaBaseSlotCurv (I := I) g X Y Z x u := by
-  classical
-  have hext : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (fun b => smoothExtensionTangent (I := I) x u b)) :=
-    smoothExtensionTangent_contMDiff (I := I) x u
-  have hswap : ∀ W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯,
-      nablaBaseSlotCurv (I := I) g X Y W x u = - nablaBaseSlotCurv (I := I) g X W Y x u := by
-    intro W
-    rw [nablaBaseSlotCurv_eq_nablaCurvSec, nablaBaseSlotCurv_eq_nablaCurvSec]
-    exact nablaCurvSec_swap23 (g := g) Y.contMDiff W.contMDiff hext
-  rw [hswap (c • Z), nablaBaseSlotCurv_smul_right, hswap Z, smul_neg]
+  rw [nablaBaseSlotCurv_swap23 (I := I) g X Y (c • Z) x u,
+    nablaBaseSlotCurv_smul_right, nablaBaseSlotCurv_swap23 (I := I) g X Y Z x u, smul_neg]
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -233,29 +224,10 @@ private lemma nablaBaseSlotCurv_finsetSum_Z
     nablaBaseSlotCurv (I := I) g X Y (∑ i ∈ t, Z i) x u =
       ∑ i ∈ t, nablaBaseSlotCurv (I := I) g X Y (Z i) x u := by
   classical
-  have hext : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (fun b => smoothExtensionTangent (I := I) x u b)) :=
-    smoothExtensionTangent_contMDiff (I := I) x u
-  have hswap : ∀ W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯,
-      nablaBaseSlotCurv (I := I) g X Y W x u = - nablaBaseSlotCurv (I := I) g X W Y x u := by
-    intro W
-    rw [nablaBaseSlotCurv_eq_nablaCurvSec, nablaBaseSlotCurv_eq_nablaCurvSec]
-    exact nablaCurvSec_swap23 (g := g) Y.contMDiff W.contMDiff hext
-  rw [hswap (∑ i ∈ t, Z i)]
-  have hY : nablaBaseSlotCurv (I := I) g X (∑ i ∈ t, Z i) Y x u =
-      ∑ i ∈ t, nablaBaseSlotCurv (I := I) g X (Z i) Y x u := by
-    classical
-    induction t using Finset.induction_on with
-    | empty =>
-        rw [Finset.sum_empty, Finset.sum_empty]
-        have h := nablaBaseSlotCurv_add_right (I := I) g X 0 0 Y x u
-        rw [add_zero] at h
-        exact add_eq_left.mp h.symm
-    | insert a s ha ih =>
-        rw [Finset.sum_insert ha, nablaBaseSlotCurv_add_right, ih, Finset.sum_insert ha]
-  rw [hY, ← Finset.sum_neg_distrib]
-  refine Finset.sum_congr rfl (fun i _ => ?_)
-  rw [← hswap (Z i)]
+  rw [nablaBaseSlotCurv_swap23 (I := I) g X Y (∑ i ∈ t, Z i) x u,
+    nablaBaseSlotCurv_finsetSum_right, ← Finset.sum_neg_distrib]
+  exact Finset.sum_congr rfl (fun i _ =>
+    (nablaBaseSlotCurv_swap23 (I := I) g X Y (Z i) x u).symm)
 
 omit [CompactSpace M] in
 omit [I.Boundaryless] in
@@ -293,6 +265,56 @@ private lemma chartFrameExtSection_value
   change smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p x) x = _
   rw [smoothExtensionTangent_eq]
 
+private lemma sum4_weighted_smul_sum {ι : Type*} [Fintype ι]
+    {V : Type*} [AddCommMonoid V] [Module ℝ V]
+    (a b c ev : ι → ℝ) (R : ι → ι → ι → ι → ι → ℝ) (v : ι → V) :
+    (∑ s : ι, ev s • ∑ p : ι, ∑ q : ι, ∑ r : ι,
+      (a p * b q * c r) • ∑ l : ι, R p q r s l • v l) =
+      ∑ l : ι, (∑ p : ι, ∑ q : ι, ∑ r : ι, ∑ s : ι,
+        a p * b q * c r * ev s * R p q r s l) • v l := by
+  classical
+  have hterms :
+      (∑ s : ι, ev s • ∑ p : ι, ∑ q : ι, ∑ r : ι,
+        (a p * b q * c r) • ∑ l : ι, R p q r s l • v l) =
+      ∑ s : ι, ∑ p : ι, ∑ q : ι, ∑ r : ι, ∑ l : ι,
+        (a p * b q * c r * ev s * R p q r s l) • v l := by
+    simp only [Finset.smul_sum, smul_smul]
+    refine Finset.sum_congr rfl (fun s _ => ?_)
+    refine Finset.sum_congr rfl (fun p _ => ?_)
+    refine Finset.sum_congr rfl (fun q _ => ?_)
+    refine Finset.sum_congr rfl (fun r _ => ?_)
+    refine Finset.sum_congr rfl (fun l _ => ?_)
+    exact congrArg (fun t : ℝ => t • v l) (by ring)
+  rw [hterms]
+  set F : ι → ι → ι → ι → ι → V := fun s p q r l =>
+    (a p * b q * c r * ev s * R p q r s l) • v l
+  have e1 : (∑ s : ι, ∑ p : ι, ∑ q : ι, ∑ r : ι, ∑ l : ι, F s p q r l) =
+      ∑ s : ι, ∑ p : ι, ∑ q : ι, ∑ l : ι, ∑ r : ι, F s p q r l := by
+    refine Finset.sum_congr rfl (fun s _ => ?_)
+    refine Finset.sum_congr rfl (fun p _ => ?_)
+    refine Finset.sum_congr rfl (fun q _ => ?_)
+    rw [Finset.sum_comm]
+  have e2 : (∑ s : ι, ∑ p : ι, ∑ q : ι, ∑ l : ι, ∑ r : ι, F s p q r l) =
+      ∑ s : ι, ∑ p : ι, ∑ l : ι, ∑ q : ι, ∑ r : ι, F s p q r l := by
+    refine Finset.sum_congr rfl (fun s _ => ?_)
+    refine Finset.sum_congr rfl (fun p _ => ?_)
+    rw [Finset.sum_comm]
+  have e3 : (∑ s : ι, ∑ p : ι, ∑ l : ι, ∑ q : ι, ∑ r : ι, F s p q r l) =
+      ∑ s : ι, ∑ l : ι, ∑ p : ι, ∑ q : ι, ∑ r : ι, F s p q r l := by
+    refine Finset.sum_congr rfl (fun s _ => ?_)
+    rw [Finset.sum_comm]
+  have e4 : (∑ s : ι, ∑ l : ι, ∑ p : ι, ∑ q : ι, ∑ r : ι, F s p q r l) =
+      ∑ l : ι, ∑ s : ι, ∑ p : ι, ∑ q : ι, ∑ r : ι, F s p q r l := by
+    rw [Finset.sum_comm]
+  rw [e1, e2, e3, e4]
+  simp only [Finset.sum_smul]
+  refine Finset.sum_congr rfl (fun l _ => ?_)
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl (fun p _ => ?_)
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl (fun q _ => ?_)
+  rw [Finset.sum_comm]
+
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -312,42 +334,32 @@ private lemma nablaBaseSlotCurv_chartCoord_expand
               nablaChartRiemannCoeff (I := I) g α p q r s l (extChartAt I α x)) •
           DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x := by
   classical
-  set n := Module.finrank ℝ E with hn_def
-  set a : Fin n → ℝ := fun p => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hxbase).repr (Sp x) p with ha_def
-  set b : Fin n → ℝ := fun q => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hxbase).repr (Sq x) q with hb_def
-  set c : Fin n → ℝ := fun r => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hxbase).repr (Sr x) r with hc_def
-  set ev : Fin n → ℝ := fun s => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hxbase).repr w s with hev_def
-  set P : Fin n → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    fun p => chartFrameExtSection (I := I) α p x with hP_def
-  have hSp_decomp : (Sp : Π z : M, TangentSpace I z) x =
-      (∑ p : Fin n, a p • P p : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x := by
+  let n := Module.finrank ℝ E
+  let a : Fin n → ℝ := fun p => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hxbase).repr (Sp x) p
+  let b : Fin n → ℝ := fun q => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hxbase).repr (Sq x) q
+  let c : Fin n → ℝ := fun r => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hxbase).repr (Sr x) r
+  let ev : Fin n → ℝ := fun s => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hxbase).repr w s
+  let P : Fin n → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
+    fun p => chartFrameExtSection (I := I) α p x
+  have hdecomp (S : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
+      (S : Π z : M, TangentSpace I z) x =
+        (∑ p : Fin n,
+          (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hxbase).repr
+            (S x) p • P p : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x := by
     rw [ContMDiffSection.finset_sum_apply]
-    have hrep := (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hxbase).sum_repr (Sp x)
-    rw [← hrep]
+    refine ((DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hxbase).sum_repr
+      (S x)).symm.trans ?_
     refine Finset.sum_congr rfl (fun p _ => ?_)
-    rw [ContMDiffSection.coe_smul, Pi.smul_apply, ha_def, chartFrameExtSection_value,
+    rw [ContMDiffSection.coe_smul, Pi.smul_apply, chartFrameExtSection_value,
       DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply]
-  have hSq_decomp : (Sq : Π z : M, TangentSpace I z) x =
-      (∑ q : Fin n, b q • P q : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x := by
-    rw [ContMDiffSection.finset_sum_apply]
-    have hrep := (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hxbase).sum_repr (Sq x)
-    rw [← hrep]
-    refine Finset.sum_congr rfl (fun q _ => ?_)
-    rw [ContMDiffSection.coe_smul, Pi.smul_apply, hb_def, chartFrameExtSection_value,
-      DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply]
-  have hSr_decomp : (Sr : Π z : M, TangentSpace I z) x =
-      (∑ r : Fin n, c r • P r : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x := by
-    rw [ContMDiffSection.finset_sum_apply]
-    have hrep := (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hxbase).sum_repr (Sr x)
-    rw [← hrep]
-    refine Finset.sum_congr rfl (fun r _ => ?_)
-    rw [ContMDiffSection.coe_smul, Pi.smul_apply, hc_def, chartFrameExtSection_value,
-      DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply]
+  have hSp_decomp := hdecomp Sp
+  have hSq_decomp := hdecomp Sq
+  have hSr_decomp := hdecomp Sr
   have hw_decomp : w = ∑ s : Fin n, ev s • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α s x := by
-    have hrep := (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hxbase).sum_repr w
-    rw [← hrep]
+    refine ((DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hxbase).sum_repr
+      w).symm.trans ?_
     refine Finset.sum_congr rfl (fun s _ => ?_)
-    rw [hev_def, DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply]
+    rw [DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply]
   rw [nablaBaseSlotCurv_eq_of_leftMidRight (I := I) g Sp (∑ p : Fin n, a p • P p)
       Sq (∑ q : Fin n, b q • P q) Sr (∑ r : Fin n, c r • P r) x hSp_decomp hSq_decomp hSr_decomp w]
   conv_lhs => rw [hw_decomp]
@@ -378,74 +390,11 @@ private lemma nablaBaseSlotCurv_chartCoord_expand
     exact nablaBaseSlotCurv_chartBasisVec_alpha_value (I := I) g α p q r s hx (P p) (P q) (P r)
       (chartFrameExtSection_value (I := I) α p x) (chartFrameExtSection_value (I := I) α q x)
       (chartFrameExtSection_value (I := I) α r x)
-  have hLHS : (∑ s : Fin n, ev s •
-        ∑ p : Fin n, ∑ q : Fin n, ∑ r : Fin n,
-          (a p * b q * c r) •
-            nablaBaseSlotCurv (I := I) g (P p) (P q) (P r) x
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α s x)) =
-      ∑ s : Fin n, ∑ p : Fin n, ∑ q : Fin n, ∑ r : Fin n, ∑ l : Fin n,
-        (a p * b q * c r * ev s *
-          nablaChartRiemannCoeff (I := I) g α p q r s l (extChartAt I α x)) •
-          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x := by
-    refine Finset.sum_congr rfl (fun s _ => ?_)
-    rw [Finset.smul_sum]
-    refine Finset.sum_congr rfl (fun p _ => ?_)
-    rw [Finset.smul_sum]
-    refine Finset.sum_congr rfl (fun q _ => ?_)
-    rw [Finset.smul_sum]
-    refine Finset.sum_congr rfl (fun r _ => ?_)
-    rw [hPval p q r s, smul_smul, Finset.smul_sum]
-    refine Finset.sum_congr rfl (fun l _ => ?_)
-    rw [smul_smul]
-    congr 2
-    ring
-  rw [hLHS]
-  rw [show (∑ s : Fin n, ∑ p : Fin n, ∑ q : Fin n, ∑ r : Fin n, ∑ l : Fin n,
-        (a p * b q * c r * ev s *
-          nablaChartRiemannCoeff (I := I) g α p q r s l (extChartAt I α x)) •
-          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x) =
-      ∑ l : Fin n, ∑ p : Fin n, ∑ q : Fin n, ∑ r : Fin n, ∑ s : Fin n,
-        (a p * b q * c r * ev s *
-          nablaChartRiemannCoeff (I := I) g α p q r s l (extChartAt I α x)) •
-          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x from by
-    set F : Fin n → Fin n → Fin n → Fin n → Fin n → TangentSpace I x :=
-      fun s p q r l =>
-        (a p * b q * c r * ev s *
-          nablaChartRiemannCoeff (I := I) g α p q r s l (extChartAt I α x)) •
-          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x with hF_def
-    have e1 : (∑ s : Fin n, ∑ p : Fin n, ∑ q : Fin n, ∑ r : Fin n, ∑ l : Fin n, F s p q r l) =
-        ∑ s : Fin n, ∑ p : Fin n, ∑ q : Fin n, ∑ l : Fin n, ∑ r : Fin n, F s p q r l := by
-      refine Finset.sum_congr rfl (fun s _ => ?_)
-      refine Finset.sum_congr rfl (fun p _ => ?_)
-      refine Finset.sum_congr rfl (fun q _ => ?_)
-      rw [Finset.sum_comm]
-    have e2 : (∑ s : Fin n, ∑ p : Fin n, ∑ q : Fin n, ∑ l : Fin n, ∑ r : Fin n, F s p q r l) =
-        ∑ s : Fin n, ∑ p : Fin n, ∑ l : Fin n, ∑ q : Fin n, ∑ r : Fin n, F s p q r l := by
-      refine Finset.sum_congr rfl (fun s _ => ?_)
-      refine Finset.sum_congr rfl (fun p _ => ?_)
-      rw [Finset.sum_comm]
-    have e3 : (∑ s : Fin n, ∑ p : Fin n, ∑ l : Fin n, ∑ q : Fin n, ∑ r : Fin n, F s p q r l) =
-        ∑ s : Fin n, ∑ l : Fin n, ∑ p : Fin n, ∑ q : Fin n, ∑ r : Fin n, F s p q r l := by
-      refine Finset.sum_congr rfl (fun s _ => ?_)
-      rw [Finset.sum_comm]
-    have e4 : (∑ s : Fin n, ∑ l : Fin n, ∑ p : Fin n, ∑ q : Fin n, ∑ r : Fin n, F s p q r l) =
-        ∑ l : Fin n, ∑ s : Fin n, ∑ p : Fin n, ∑ q : Fin n, ∑ r : Fin n, F s p q r l := by
-      rw [Finset.sum_comm]
-    rw [e1, e2, e3, e4]
-    refine Finset.sum_congr rfl (fun l _ => ?_)
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl (fun p _ => ?_)
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl (fun q _ => ?_)
-    rw [Finset.sum_comm]]
-  refine Finset.sum_congr rfl (fun l _ => ?_)
-  rw [Finset.sum_smul]
-  refine Finset.sum_congr rfl (fun p _ => ?_)
-  rw [Finset.sum_smul]
-  refine Finset.sum_congr rfl (fun q _ => ?_)
-  rw [Finset.sum_smul]
-  refine Finset.sum_congr rfl (fun r _ => ?_)
-  rw [Finset.sum_smul]
+  simp_rw [hPval]
+  exact sum4_weighted_smul_sum a b c ev
+    (fun p q r s l => nablaChartRiemannCoeff (I := I) g α p q r s l (extChartAt I α x))
+    (fun l => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x)
+
 
 private def nablaChartRiemannEuclid (g : SmoothRiemannianMetric I M) (α : M)
     (p q r s l : Fin (Module.finrank ℝ E)) :
@@ -487,11 +436,11 @@ private lemma exists_nablaChartRiemannData_uniform_bound_pouTsupport
         ∀ (p q r s l : Fin (Module.finrank ℝ E)),
           |nablaChartRiemannCoeff (I := I) g α p q r s l ((extChartAt I α) b)| ≤ C := by
   classical
-  set n : ℕ := Module.finrank ℝ E with hn_def
-  set K_set : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
+  let n : ℕ := Module.finrank ℝ E
+  let K_set : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
     (fun b : M => (toEuclidean (E := E)) ((extChartAt I α) b)) ''
       tsupport (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)
-    with hK_set_def
+   
   have hK_compact : IsCompact K_set :=
     pouTsupport_image_isCompact (I := I) (M := M) α
   have hK_sub : K_set ⊆ chartTargetEuclid (I := I) (M := M) α :=
@@ -505,9 +454,9 @@ private lemma exists_nablaChartRiemannData_uniform_bound_pouTsupport
       (nablaChartRiemannEuclid_contDiffOn (I := I) (M := M) g α
         idx.1.1.1 idx.1.1.2 idx.1.2.1 idx.1.2.2 idx.2)
   choose C_fn hC_fn_nn hC_fn_bd using h_each
-  set C : ℝ :=
+  let C : ℝ :=
     (Finset.univ : Finset (((Fin n × Fin n) × (Fin n × Fin n)) × Fin n)).sup'
-      Finset.univ_nonempty C_fn with hC_def
+      Finset.univ_nonempty C_fn
   have hC_nn : 0 ≤ C := by
     rcases Finset.univ_nonempty
       (α := ((Fin n × Fin n) × (Fin n × Fin n)) × Fin n) with ⟨idx₀, _⟩
@@ -515,14 +464,13 @@ private lemma exists_nablaChartRiemannData_uniform_bound_pouTsupport
       (Finset.le_sup'_of_le C_fn (Finset.mem_univ idx₀) (le_refl _))
   refine ⟨C, hC_nn, ?_⟩
   intro b hb_tsupp p q r s l
-  set y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
-    (toEuclidean (E := E)) ((extChartAt I α) b) with hy_def
+  let y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
+    (toEuclidean (E := E)) ((extChartAt I α) b)
   have hy_K : y ∈ K_set := ⟨b, hb_tsupp, rfl⟩
   have hval : nablaChartRiemannEuclid (I := I) g α p q r s l y =
       nablaChartRiemannCoeff (I := I) g α p q r s l ((extChartAt I α) b) := by
-    rw [nablaChartRiemannEuclid, hy_def]
-    congr 1
-    exact toEuclidean.symm_apply_apply ((extChartAt I α) b)
+    exact congrArg (nablaChartRiemannCoeff (I := I) g α p q r s l)
+      ((toEuclidean (E := E)).symm_apply_apply ((extChartAt I α) b))
   have hbd_idx := hC_fn_bd (((p, q), (r, s)), l) y hy_K
   have hidx_le : C_fn (((p, q), (r, s)), l) ≤ C :=
     Finset.le_sup'_of_le C_fn (Finset.mem_univ (((p, q), (r, s)), l)) (le_refl _)
@@ -657,10 +605,14 @@ private lemma diffCurv_arith_core
     (hSa_sq : Sa ^ 2 ≤ N * G) (hSu_sq : Su ^ 2 ≤ N * G * U) (hT_le : T ≤ N ^ 2 * G) :
     (CR * Sa * Su * T) ^ 2 ≤ CR ^ 2 * (N ^ 6 * G ^ 4) * U := by
   have hT_sq : T ^ 2 ≤ (N ^ 2 * G) ^ 2 := pow_le_pow_left₀ hT hT_le 2
-  have hNG_nn : 0 ≤ N ^ 2 * G := by positivity
   calc (CR * Sa * Su * T) ^ 2 = CR ^ 2 * (Sa ^ 2 * (Su ^ 2 * T ^ 2)) := by ring
-    _ ≤ CR ^ 2 * ((N * G) * ((N * G * U) * (N ^ 2 * G) ^ 2)) := by
-        gcongr
+    _ ≤ CR ^ 2 * ((N * G) * ((N * G * U) * (N ^ 2 * G) ^ 2)) :=
+      mul_le_mul_of_nonneg_left
+        (mul_le_mul hSa_sq
+          (mul_le_mul hSu_sq hT_sq (sq_nonneg T)
+            (mul_nonneg (mul_nonneg hN hG) hU))
+          (mul_nonneg (sq_nonneg Su) (sq_nonneg T)) (mul_nonneg hN hG))
+        (sq_nonneg CR)
     _ = CR ^ 2 * (N ^ 6 * G ^ 4) * U := by ring
 
 private lemma diffCurv_coeff_sq_sum_le
@@ -709,19 +661,7 @@ private lemma diffCurv_coeff_sq_sum_le
           |bi i p| * |bi i q| * |ca r| * |du s| * CR) =
         (Sbi i) * (Sbi i) * Sa * Su * CR := by
       rw [hSbi_def, hSa_def, hSu_def]
-      rw [show (∑ p : Fin (n), ∑ q : Fin (n), ∑ r : Fin
-        (n), ∑ s : Fin (n),
-            |bi i p| * |bi i q| * |ca r| * |du s| * CR) =
-          (∑ p : Fin (n), ∑ q : Fin (n), ∑ r : Fin
-            (n), ∑ s : Fin (n),
-            |bi i p| * |bi i q| * |ca r| * |du s|) * CR from by
-        rw [Finset.sum_mul]
-        refine Finset.sum_congr rfl (fun p _ => ?_)
-        rw [Finset.sum_mul]
-        refine Finset.sum_congr rfl (fun q _ => ?_)
-        rw [Finset.sum_mul]
-        refine Finset.sum_congr rfl (fun r _ => ?_)
-        rw [Finset.sum_mul]]
+      simp_rw [← Finset.sum_mul]
       rw [sum4_prod_factor (fun p => |bi i p|) (fun q => |bi i q|) (fun r => |ca r|)
         (fun s => |du s|)]
     rw [hfac]; exact le_of_eq (by ring)
@@ -801,20 +741,20 @@ private lemma nablaBaseSlotCurv_frameSum_normSq_le_chartConstants_mul_normSq_u
         (∑ i : Fin (Module.finrank ℝ E), nablaBaseSlotCurv (I := I) g (B i) (B i) Ba x u) ≤
       CG * CR ^ 2 * (Module.finrank ℝ E : ℝ) ^ 7 * cg⁻¹ ^ 4 * g.inner x u u := by
   classical
-  set bi : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ := fun i p
+  let bi : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ := fun i p
     => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx_base).repr (B i x) p
-    with hbi_def
-  set ca : Fin (Module.finrank ℝ E) → ℝ := fun r => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx_base).repr
-                                                      (Ba x) r with hca_def
-  set du : Fin (Module.finrank ℝ E) → ℝ := fun s => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx_base).repr u s
-                                                      with hdu_def
-  set R : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → Fin
+   
+  let ca : Fin (Module.finrank ℝ E) → ℝ := fun r => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx_base).repr
+                                                      (Ba x) r
+  let du : Fin (Module.finrank ℝ E) → ℝ := fun s => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx_base).repr u s
+                                                     
+  let R : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → Fin
     (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
-    fun p q r s l => nablaChartRiemannCoeff (I := I) g α p q r s l (extChartAt I α x) with hR_def
-  set coeff : Fin (Module.finrank ℝ E) → ℝ := fun l =>
+    fun p q r s l => nablaChartRiemannCoeff (I := I) g α p q r s l (extChartAt I α x)
+  let coeff : Fin (Module.finrank ℝ E) → ℝ := fun l =>
     ∑ i : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ q : Fin (Module.finrank ℝ E),
       ∑ r : Fin (Module.finrank ℝ E), ∑ s : Fin (Module.finrank ℝ E),
-      bi i p * bi i q * ca r * du s * R p q r s l with hcoeff_def
+      bi i p * bi i q * ca r * du s * R p q r s l
   have hWexp :
       (∑ i : Fin (Module.finrank ℝ E), nablaBaseSlotCurv (I := I) g (B i) (B i) Ba x u) =
         ∑ l : Fin (Module.finrank ℝ E), coeff l • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x := by
@@ -894,16 +834,14 @@ theorem exists_continuous_nablaCurvSec_frameSum_gNorm_envelope
   choose CG hCG0 hCGbound using hCG_ex
   choose cg hcg0 hcgbound using fun α =>
     exists_chartGramMatrix_quadForm_lower_bound_on_pouTsupport (I := I) g α
-  set Kα : M → ℝ := fun α =>
-    CG α * CR α ^ 2 * (Module.finrank ℝ E : ℝ) ^ 7 * (cg α)⁻¹ ^ 4 with hKα_def
+  let Kα : M → ℝ := fun α =>
+    CG α * CR α ^ 2 * (Module.finrank ℝ E : ℝ) ^ 7 * (cg α)⁻¹ ^ 4
   have hKα_nonneg : ∀ α, 0 ≤ Kα α := by
     intro α
-    rw [hKα_def]
-    have hcgα : 0 < cg α := hcg0 α
-    have hinv : 0 ≤ (cg α)⁻¹ ^ 4 := by positivity
-    have hCRα : 0 ≤ CR α := hCR0 α
-    have hCGα : 0 ≤ CG α := hCG0 α
-    positivity
+    exact mul_nonneg
+      (mul_nonneg (mul_nonneg (hCG0 α) (sq_nonneg (CR α)))
+        (pow_nonneg (Nat.cast_nonneg (Module.finrank ℝ E)) 7))
+      (pow_nonneg (inv_nonneg.mpr (hcg0 α).le) 4)
   refine ⟨fun _ => ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M), Kα α, continuous_const,
     fun _ => Finset.sum_nonneg (fun α _ => hKα_nonneg α), ?_⟩
   intro x a u
@@ -934,15 +872,12 @@ theorem exists_continuous_nablaCurvSec_frameSum_gNorm_envelope
     intro i
     have := smoothOrthoFrame_orthonormal_at_center (I := I) g x i i
     rw [ite_eq_left rfl] at this
-    simpa using this
+    exact this
   have hBaon :
       g.inner x ((ContMDiffSection.mk (smoothOrthoFrame (I := I) g x a)
           (smoothOrthoFrame_smooth (I := I) g x a)) x)
         ((ContMDiffSection.mk (smoothOrthoFrame (I := I) g x a)
-          (smoothOrthoFrame_smooth (I := I) g x a)) x) = 1 := by
-    have := smoothOrthoFrame_orthonormal_at_center (I := I) g x a a
-    rw [ite_eq_left rfl] at this
-    simpa using this
+          (smoothOrthoFrame_smooth (I := I) g x a)) x) = 1 := hBon a
   have hpt := nablaBaseSlotCurv_frameSum_normSq_le_chartConstants_mul_normSq_u (I := I) g α hx_base
     hx_good
     (CR := CR α) (CG := CG α) (cg := cg α) (hCR0 α) (hCG0 α) (hcg0 α)
@@ -956,24 +891,7 @@ theorem exists_continuous_nablaCurvSec_frameSum_gNorm_envelope
   have hKα_le : Kα α ≤ ∑ β ∈ chartAtlasPOUFinset (I := I) (M := M), Kα β :=
     Finset.single_le_sum (fun β _ => hKα_nonneg β) hα_mem
   have hguu_nonneg : 0 ≤ g.inner x u u := metric_inner_self_nonneg (I := I) g x u
-  calc g.inner x
-        (∑ i : Fin (Module.finrank ℝ E), nablaBaseSlotCurv (I := I) g
-          (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x i)
-            (smoothOrthoFrame_smooth (I := I) g x i))
-          (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x i)
-            (smoothOrthoFrame_smooth (I := I) g x i))
-          (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x a)
-            (smoothOrthoFrame_smooth (I := I) g x a)) x u)
-        (∑ i : Fin (Module.finrank ℝ E), nablaBaseSlotCurv (I := I) g
-          (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x i)
-            (smoothOrthoFrame_smooth (I := I) g x i))
-          (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x i)
-            (smoothOrthoFrame_smooth (I := I) g x i))
-          (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x a)
-            (smoothOrthoFrame_smooth (I := I) g x a)) x u)
-      ≤ Kα α * g.inner x u u := by rw [hKα_def]; exact hpt
-    _ ≤ (∑ β ∈ chartAtlasPOUFinset (I := I) (M := M), Kα β) * g.inner x u u := by
-        gcongr
+  exact hpt.trans (mul_le_mul_of_nonneg_right hKα_le hguu_nonneg)
 
 theorem exists_uniform_nablaCurvSec_LeviCivita_gNorm_bound
     (g : SmoothRiemannianMetric I M) :

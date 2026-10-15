@@ -13,6 +13,14 @@ open scoped ContDiff Manifold _root_.Topology BigOperators
 
 namespace DifferentialGeometry.Geometry
 
+private theorem jacobi_trace_algebra (a r t k s kg : ℝ)
+    (hscalar : a = r + t) (hgauss : t = a / 2 + k + s / 2)
+    (hK : k = kg / 2) : r + s = (a + s) / 2 - kg / 2 := by
+  linarith only [hscalar, hgauss, hK]
+
+private theorem real_eq_zero_of_eq_neg (x : ℝ) (h : x = -x) : x = 0 := by
+  linarith only [h]
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M] [T2Space M]
   [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -96,7 +104,7 @@ theorem normal_jacobi_coefficient_eq_scalar_gauss_of_zero_mean_curvature_complex
     have h := congrArg (fun v : E => B v n) hs
     change B (R n n n) n = B (-(R n n n)) n at h
     simp only [map_neg, _root_.neg_apply] at h
-    linarith only [h]
+    exact real_eq_zero_of_eq_neg _ h
   have hpair (i : Fin 2) : B (R (P i) n n) (P i) = B (R n (P i) (P i)) n :=
     (riemannOp_inner_pair_symm g (U z) ν (P i) (P i) ν).symm
   have hnormalRic : Ric n n = ∑ i : Fin 2, B (R n (P i) (P i)) n := by
@@ -131,13 +139,12 @@ theorem normal_jacobi_coefficient_eq_scalar_gauss_of_zero_mean_curvature_complex
       gN Complex.finrank_real_complex z (b 0) (b 1) (b 1) (b 0)
     simpa only [hbN, Fin.reduceEq, ite_true, ite_false, one_mul, mul_one,
       zero_mul, mul_zero, sub_zero] using h
-  rw [hK] at hgauss
-  rw [hnormalRic] at hscalar
   dsimp only
   rw [← DifferentialGeometry.mfderiv_restrict_open
     (I := 𝓘(ℝ, ℂ)) (J := 𝓘(ℝ, E)) U N z]
   change (∑ i : Fin 2, B (R n (P i) (P i)) n) + S =
     (metricScalarAt g (U z) + S) / 2 - metricScalarAt gN z / 2
-  linarith only [hscalar, hgauss]
+  rw [← hnormalRic]
+  exact jacobi_trace_algebra _ _ _ _ _ _ hscalar hgauss hK
 
 end DifferentialGeometry.Geometry

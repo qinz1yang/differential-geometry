@@ -68,6 +68,7 @@ theorem discCore_surface_soul_types_of_unit_map_dichotomy
     ∃ Φ : Diffeomorph (morseModelWithCornersHalfSpace 2) (𝓡∂ 3)
         {x : N // ‖(e.symm x).2‖ ≤ T} GC.Seifert.mobiusBundleSet.{u} ∞,
       ∀ x, ‖(e.symm x.val).2‖ = T ↔ GC.Seifert.mobiusBundleFunction (Φ x).val = 0 := by
+  letI := discCoreChartedSpace e hd T hT
   rcases hQ with ⟨ν, hν, hνS, hνinj, hνsurj, hνneg, hνloc⟩ | ⟨ν, hν, hνS, hνinj, hνsurj, hνneg, hνloc⟩
   · exact Or.inl (exists_puncturedRP3_embedding_discCore_of_antipodal_unit_map.{u} e hd ν hν hνS
       hνinj hνsurj hνneg hνloc T hT)

@@ -1228,6 +1228,57 @@ private lemma residualCoefficient_scalar_balance (r₁ r₀ c h a s : ℝ) :
       a + (r₁ - r₀ + (1 / 2 : ℝ) * (2 * s) - c) + h := by
   ring
 
+private lemma residualCoefficient_sum_fold {ι : Type*} [Fintype ι]
+    (f b c k a s : ι → ι → ℝ)
+    (h : ∀ i j, f i j = b i j + c i j + k i j + (a i j + s i j)) :
+    (∑ i, ∑ j, f i j) = (∑ i, ∑ j, b i j) + (∑ i, ∑ j, c i j)
+      + (∑ i, ∑ j, k i j) + ((∑ i, ∑ j, a i j) + (∑ i, ∑ j, s i j)) := by
+  classical
+  have hsum := Finset.sum_congr rfl
+    (fun i (_ : i ∈ (Finset.univ : Finset ι)) =>
+      Finset.sum_congr rfl (fun j (_ : j ∈ (Finset.univ : Finset ι)) => h i j))
+  simpa only [Finset.sum_add_distrib] using hsum
+
+private lemma residualCoefficient_sum_rows {ι : Type*} [Fintype ι]
+    (f a b : ι → ℝ) (h : ∀ i, f i = a i + b i) :
+    (∑ i, f i) = (∑ i, a i) + (∑ i, b i) := by
+  classical
+  have hsum := Finset.sum_congr rfl (fun i (_ : i ∈ (Finset.univ : Finset ι)) => h i)
+  simpa only [Finset.sum_add_distrib] using hsum
+
+private lemma residualCoefficient_sum_scale {ι : Type*} [Fintype ι]
+    (c : ℝ) (f g : ι → ι → ℝ) (h : ∀ i j, f i j = c * g i j) :
+    (∑ i, ∑ j, f i j) = c * (∑ i, ∑ j, g i j) := by
+  classical
+  have hsum := Finset.sum_congr rfl
+    (fun i (_ : i ∈ (Finset.univ : Finset ι)) =>
+      Finset.sum_congr rfl (fun j (_ : j ∈ (Finset.univ : Finset ι)) => h i j))
+  simpa only [← Finset.mul_sum] using hsum
+
+omit [SigmaCompactSpace M] in
+private lemma residualCoefficient_combination_apply (g₀ : SmoothRiemannianMetric I M)
+    (A B C D : SmoothCcTensor g₀ 2 2) (W : SmoothCcTensor g₀ 0 2)
+    (x : M) (v : Fin 2 → E) :
+    unitModel (I := I) (M := M) g₀ 2
+        (operatorFieldApply (I := I) (M := M) g₀ 2 2
+          (A + (B + (1 / 2 : ℝ) • C - D)) W) x v =
+      unitModel (I := I) (M := M) g₀ 2
+          (operatorFieldApply (I := I) (M := M) g₀ 2 2 A W) x v +
+        (unitModel (I := I) (M := M) g₀ 2
+            (operatorFieldApply (I := I) (M := M) g₀ 2 2 B W) x v
+          + (1 / 2 : ℝ) * unitModel (I := I) (M := M) g₀ 2
+              (operatorFieldApply (I := I) (M := M) g₀ 2 2 C W) x v
+          - unitModel (I := I) (M := M) g₀ 2
+              (operatorFieldApply (I := I) (M := M) g₀ 2 2 D W) x v) := by
+  rw [operatorFieldApplication_add_left (I := I) (M := M) g₀ 2 2,
+    operatorFieldApplication_sub_left (I := I) (M := M) g₀ 2 2,
+    operatorFieldApplication_add_left (I := I) (M := M) g₀ 2 2,
+    operatorFieldApplication_smul_left (I := I) (M := M) g₀ 2 2]
+  rw [unitModel_add_local (I := I) (M := M) g₀ 2, add_apply,
+    unitModel_sub_local (I := I) (M := M) g₀ 2, sub_apply,
+    unitModel_add_local (I := I) (M := M) g₀ 2, add_apply,
+    unitModel_smul_apply_local (I := I) (M := M) g₀ 2]
+
 omit [SigmaCompactSpace M] in
 theorem ricci_curvature_coefficient_difference_apply_eq_residual_add_hessian
     (g₀ g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -1260,17 +1311,12 @@ theorem ricci_curvature_coefficient_difference_apply_eq_residual_add_hessian
   classical
   have hccTensor02Symm : ccTensor02Symm (I := I) (M := M) g₀ P = P :=
     ccTensor02Symm_eq_self (I := I) (M := M) g₀ P hPsymm
-  rw [operatorFieldApplication_add_left (I := I) (M := M) g₀ 2 2, operatorFieldApplication_sub_left (I := I) (M := M) g₀ 2 2,
-    operatorFieldApplication_add_left (I := I) (M := M) g₀ 2 2, operatorFieldApplication_smul_left (I := I) (M := M) g₀ 2 2]
   refine smoothCcTensor_ext_of_unitModel (I := I) (M := M) g₀ (fun x => ?_)
   refine ContinuousMultilinearMap.ext (fun v => ?_)
   rw [unitModel_smul_apply_local (I := I) (M := M) g₀ 2 (1 / 2 : ℝ) _ x v,
     unitModel_sub_apply_local (I := I) (M := M) g₀ 2 _ _ x v]
   rw [unitModel_add_local (I := I) (M := M) g₀ 2 _ _ x, add_apply,
-    unitModel_add_local (I := I) (M := M) g₀ 2 _ _ x, add_apply,
-    unitModel_sub_local (I := I) (M := M) g₀ 2 _ _ x, sub_apply,
-    unitModel_add_local (I := I) (M := M) g₀ 2 _ _ x, add_apply,
-    unitModel_smul_apply_local (I := I) (M := M) g₀ 2 (1 / 2 : ℝ) _ x v]
+    residualCoefficient_combination_apply (I := I) (M := M) g₀]
   rw [ricciOrderZeroRiemannCoeff_operatorFieldApplication_eq (I := I) (M := M) g₀ g₁ W x v,
     ricciOrderZeroRiemannCoeff_operatorFieldApplication_eq (I := I) (M := M) g₀ g₀ W x v]
   rw [connectionDifferenceAACommCoeffField_apply (I := I) (M := M) g₀ g₁ W x v,
@@ -1497,11 +1543,7 @@ theorem ricci_curvature_coefficient_difference_apply_eq_residual_add_hessian
           (smoothOrthoFrame (I := I) g₁ x b x : E)] * r)
       (hfold a b)
   simp only [hric, mul_add] at hcomb
-  have hS1 := Finset.sum_congr rfl
-    (fun a (_ : a ∈ (Finset.univ : Finset (Fin (Module.finrank ℝ E)))) =>
-    Finset.sum_congr rfl (fun b (_ : b ∈ (Finset.univ : Finset (Fin (Module.finrank ℝ E)))) =>
-      hcomb a b))
-  simp only [Finset.sum_add_distrib] at hS1
+  have hS1 := residualCoefficient_sum_fold _ _ _ _ _ _ hcomb
   have hrow1 (a : Fin (Module.finrank ℝ E)) :=
     movingTraceRow_decomposition (I := I) (M := M) g₀ g₁ P htie hPsymm x
       donor (v 0) (v 1) a
@@ -1546,14 +1588,8 @@ theorem ricci_curvature_coefficient_difference_apply_eq_residual_add_hessian
             ricciContractionKernelBilin (I := I) g₀ P x p q v0T v1T)
       rw [ricciContractionKernelBilin_apply]
       ring
-  have hrowsum1 := Finset.sum_congr rfl
-    (fun a (_ : a ∈ (Finset.univ : Finset (Fin (Module.finrank ℝ E)))) => hrow1 a)
-  simp only [Finset.sum_add_distrib] at hrowsum1
-  have hcorr := Finset.sum_congr rfl
-    (fun a (_ : a ∈ (Finset.univ : Finset (Fin (Module.finrank ℝ E)))) =>
-      Finset.sum_congr rfl
-        (fun b (_ : b ∈ (Finset.univ : Finset (Fin (Module.finrank ℝ E)))) => hpt a b))
-  simp only [← Finset.mul_sum] at hcorr
+  have hrowsum1 := residualCoefficient_sum_rows _ _ _ hrow1
+  have hcorr := residualCoefficient_sum_scale (-2 : ℝ) _ _ hpt
   rw [hcorr] at hrowsum1
   have hrow0 : ∀ a : Fin (Module.finrank ℝ E),
       ∑ b : Fin (Module.finrank ℝ E),

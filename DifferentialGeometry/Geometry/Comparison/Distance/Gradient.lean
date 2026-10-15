@@ -193,12 +193,11 @@ theorem dist_grad_radial
       Bp.hom_eq hvBp]
     exact Bp.hom.map_source hvBp
   have hUdiff : MDifferentiableAt I 𝓘(Real, Real) U q := by
-    simpa only [U, q] using
-      branchRadius_diff (I := I) Bp hvBp hv_pos
+    exact branchRadius_diff (I := I) Bp hvBp hv_pos
   have hUq : U q = ρ q := by
     calc
       U q = Real.sqrt (g.inner p v v) := by
-        simpa only [U, q] using branchRadius_exp (I := I) Bp hvBp
+        exact branchRadius_exp (I := I) Bp hvBp
       _ = ρ q := hρq
   obtain ⟨c, hc, hcv⟩ := hv
   have hc0 : 0 < c := one_pos.trans hc
@@ -235,7 +234,7 @@ theorem dist_grad_radial
       intrinsicGeodesic (I := I) g hEnorm z.proj uTail 1 =
           intrinsicGeodesic (I := I) g hEnorm p a
             ((1 - s₀) * 1 + s₀) := by
-        simpa only [z, uTail] using htail
+        exact htail
       _ = intrinsicGeodesic (I := I) g hEnorm p a 1 := by
         rw [mul_one, sub_add_cancel]
       _ = x := by rfl
@@ -244,11 +243,9 @@ theorem dist_grad_radial
     have hrx : 0 < (riemannianEDist I p x).toReal := by
       rw [← hlenx]
       exact Real.sqrt_pos.2 ha_pos
-    simpa only [z, uTail] using
-      tail_not_conj_of_min (I := I) g hEnorm a (x := x) rfl hlenx hrx hs₀
+    exact tail_not_conj_of_min (I := I) g hEnorm a (x := x) rfl hlenx hrx hs₀
   have hw_no : ¬ IsConjVec (I := I) g hEnorm z₁.proj (w : E) := by
-    simpa only [z₁, w] using
-      (not_congr (conjVec_reverse (I := I) g hEnorm z.proj uTail)).mp htail_no
+    exact (not_congr (conjVec_reverse (I := I) g hEnorm z.proj uTail)).mp htail_no
   have hspeed_z : g.inner z.proj z.snd z.snd = g.inner p a a := by
     exact intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p a s₀
   have hzvel0 : z.snd ≠ 0 := by
@@ -284,11 +281,7 @@ theorem dist_grad_radial
         Bm.hom (w : E) from Bm.hom_eq hwBm]
     exact Bm.hom.map_source hwBm
   have hVdiff : MDifferentiableAt I 𝓘(Real, Real) V q := by
-    have h := branchRadius_diff (I := I) Bm hwBm hw_pos
-    change MDiffAt (branchRadius (I := I) g Bm)
-      (expMapIntrinsic (I := I) g hEnorm z₁.proj w) at h
-    rw [hexpw] at h
-    simpa only [V] using h
+    exact hexpw ▸ branchRadius_diff (I := I) Bm hwBm hw_pos
   let r : Real := Real.sqrt (g.inner p a a)
   have hr0 : 0 ≤ r := Real.sqrt_nonneg _
   have hs₀0 : 0 ≤ s₀ := hs₀.1.le
@@ -362,10 +355,8 @@ theorem dist_grad_radial
   let DV : TangentSpace I q →L[Real] Real := by
     exact mfderiv I 𝓘(Real, Real) V q
   have hUhas : HasMFDerivAt I 𝓘(Real, Real) U q DU := by
-    dsimp only [DU]
     exact hUdiff.hasMFDerivAt
   have hVhas : HasMFDerivAt I 𝓘(Real, Real) V q DV := by
-    dsimp only [DV]
     exact hVdiff.hasMFDerivAt
   have hsum_has : HasMFDerivAt I 𝓘(Real, Real) (U + V) q
       (DU + DV) := hUhas.add hVhas
@@ -401,13 +392,11 @@ theorem dist_grad_radial
       gradientFun (I := I) g U q := by
     apply (metricFlatEquiv (I := I) g q).injective
     ext w
-    rw [metricFlatEquiv_apply, metricFlatEquiv_apply]
-    rw [inner_gradientFun, inner_gradientFun]
-    rw [mvfderiv_real_eq_mfderiv, mvfderiv_real_eq_mfderiv]
-    rw [hρhas.mfderiv, hUhas.mfderiv]
+    simp only [metricFlatEquiv_apply, inner_gradientFun,
+      mvfderiv_real_eq_mfderiv, hρhas.mfderiv, hUhas.mfderiv]
     rfl
   rw [hgrad_eq]
-  simpa only [U, q] using grad_branchRadius (I := I) Bp hvBp hv_pos
+  exact grad_branchRadius (I := I) Bp hvBp hv_pos
 
 end Riemannian
 end Geometry

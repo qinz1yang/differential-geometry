@@ -918,6 +918,20 @@ private theorem exists_iteratedCovGrad_sum_le_smoothCcToTensorHs_even_local
         rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
     _ = ((2 * k + 1 : ℕ) : ℝ) * (Cg * (k + 1)) * Nspec := by push_cast; ring
 
+private theorem norm_le_norm_add_norm_sub_odd_local
+    {V : Type*} [SeminormedAddCommGroup V] (u v : V) :
+    ‖u‖ ≤ ‖v‖ + ‖u - v‖ := by
+  calc
+    ‖u‖ = ‖v + (u - v)‖ := congrArg norm (by abel)
+    _ ≤ ‖v‖ + ‖u - v‖ := norm_add_le _ _
+
+private theorem sum_one_add_mul_mul_odd_local
+    (k : ℕ) (c : ℕ → ℝ) (a b : ℝ) :
+    ∑ i ∈ Finset.range (k + 1), (1 + c i * a) * b =
+      (((k + 1 : ℕ) : ℝ) + (∑ i ∈ Finset.range (k + 1), c i) * a) * b := by
+  rw [← Finset.sum_mul, Finset.sum_add_distrib, Finset.sum_const,
+    Finset.card_range, nsmul_eq_mul, mul_one, ← Finset.sum_mul]
+
 private theorem exists_iteratedCovGrad_sum_le_smoothCcToTensorHs_odd_local
     (g₀ : SmoothRiemannianMetric I M) (k : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -947,143 +961,78 @@ private theorem exists_iteratedCovGrad_sum_le_smoothCcToTensorHs_odd_local
   set Ccommsum : ℝ := ∑ i ∈ Finset.range (k + 1), Ccomm i with hCcommsum_def
   have hCcommsum_nn : 0 ≤ Ccommsum :=
     Finset.sum_nonneg (fun i _ => hCcomm_nn i)
-  refine ⟨Clow + Cgard * (((k + 1 : ℕ) : ℝ) + Ccommsum * Ceven), by positivity,
-    fun S => ?_⟩
+  refine ⟨Clow + Cgard * (((k + 1 : ℕ) : ℝ) + Ccommsum * Ceven),
+    add_nonneg hClow_nn (mul_nonneg hCgard_nn
+      (add_nonneg (Nat.cast_nonneg _) (mul_nonneg hCcommsum_nn hCeven_nn))), fun S => ?_⟩
   set Nspec : ℝ := ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((2 * k + 1 : ℕ) : ℝ) S‖
     with hNspec_def
-  have hNspec_nn : 0 ≤ Nspec := norm_nonneg _
+  let jet : ℕ → ℝ := fun j => ‖iteratedCovGrad (I := I) g₀ 0 2 j S‖
+  let U : SmoothCcTensor g₀ 0 3 := covGrad (I := I) (M := M) g₀ 0 2 S
+  let lap : ℕ → SmoothCcTensor g₀ 0 3 := fun i => rawTensorConnLapIter (I := I) g₀ 0 3 i U
+  let main : ℕ → SmoothCcTensor g₀ 0 3 := fun i =>
+    covGrad (I := I) (M := M) g₀ 0 2 (rawTensorConnLapIter (I := I) g₀ 0 2 i S)
+  change ∑ j ∈ Finset.range (2 * k + 1 + 1), jet j ≤
+    (Clow + Cgard * (((k + 1 : ℕ) : ℝ) + Ccommsum * Ceven)) * Nspec
   have hembed_eq : ccSpectralEmbed (I := I) (M := M) g₀ ((2 * k + 1 : ℕ) : ℝ) S =
       smoothCcToTensorHs (I := I) (M := M) g₀ ((2 * k + 1 : ℕ) : ℝ) S :=
     TensorHs.ext (funext (fun i => rfl))
   have hccmono : ∀ (σ : ℕ), σ ≤ 2 * k + 1 →
       ‖ccSpectralEmbed (I := I) (M := M) g₀ ((σ : ℕ) : ℝ) S‖ ≤ Nspec := by
     intro σ hσ
-    rw [hNspec_def, ← hembed_eq]
-    refine ccSpectralEmbed_norm_mono (I := I) (M := M) g₀ ?_ S
-    have : (σ : ℕ) ≤ (2 * k + 1 : ℕ) := hσ
-    exact_mod_cast this
-  have heven_le : ∑ j ∈ Finset.range (2 * k + 1),
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j S‖ ≤ Ceven * Nspec := by
-    refine le_trans (hCeven S) ?_
-    refine mul_le_mul_of_nonneg_left ?_ hCeven_nn
-    have hembed2k : smoothCcToTensorHs (I := I) (M := M) g₀ ((2 * k : ℕ) : ℝ) S =
-        ccSpectralEmbed (I := I) (M := M) g₀ ((2 * k : ℕ) : ℝ) S :=
-      TensorHs.ext (funext (fun i => rfl))
-    rw [hembed2k]
-    exact hccmono (2 * k) (by omega)
-  have hlowsum : ∑ j ∈ Finset.range (2 * k + 1),
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j S‖ ≤ Clow * Nspec := by
-    refine le_trans (hClow S) ?_
-    refine mul_le_mul_of_nonneg_left ?_ hClow_nn
-    have hembed2k : smoothCcToTensorHs (I := I) (M := M) g₀ ((2 * k : ℕ) : ℝ) S =
-        ccSpectralEmbed (I := I) (M := M) g₀ ((2 * k : ℕ) : ℝ) S :=
-      TensorHs.ext (funext (fun i => rfl))
-    rw [hembed2k]
-    exact hccmono (2 * k) (by omega)
+    exact (ccSpectralEmbed_norm_mono (I := I) (M := M) g₀
+      (Nat.cast_le.mpr hσ) S).trans_eq (congrArg norm hembed_eq)
+  have hembed2k : smoothCcToTensorHs (I := I) (M := M) g₀ ((2 * k : ℕ) : ℝ) S =
+      ccSpectralEmbed (I := I) (M := M) g₀ ((2 * k : ℕ) : ℝ) S :=
+    TensorHs.ext (funext (fun i => rfl))
+  have heven_norm_le : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((2 * k : ℕ) : ℝ) S‖ ≤
+      Nspec :=
+    (congrArg norm hembed2k).trans_le (hccmono (2 * k) (Nat.le_succ _))
+  have heven_le : ∑ j ∈ Finset.range (2 * k + 1), jet j ≤ Ceven * Nspec :=
+    (hCeven S).trans (mul_le_mul_of_nonneg_left heven_norm_le hCeven_nn)
+  have hlowsum : ∑ j ∈ Finset.range (2 * k + 1), jet j ≤ Clow * Nspec :=
+    (hClow S).trans (mul_le_mul_of_nonneg_left heven_norm_le hClow_nn)
   have hccoeff_le : ∀ i ∈ Finset.range (k + 1),
-      ‖rawTensorConnLapIter (I := I) g₀ 0 3 i
-          (covGrad (I := I) (M := M) g₀ 0 2 S)‖ ≤
-        (1 + Ccomm i * Ceven) * Nspec := by
+      ‖lap i‖ ≤ (1 + Ccomm i * Ceven) * Nspec := by
     intro i hi
     have hik : i ≤ k := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
-    have hsplit :
-        rawTensorConnLapIter (I := I) g₀ 0 3 i (covGrad (I := I) (M := M) g₀ 0 2 S) =
-          covGrad (I := I) (M := M) g₀ 0 2 (rawTensorConnLapIter (I := I) g₀ 0 2 i S) +
-            (rawTensorConnLapIter (I := I) g₀ 0 (2 + 1) i (covGrad (I := I) (M := M) g₀ 0 2 S) -
-              covGrad (I := I) (M := M) g₀ 0 2 (rawTensorConnLapIter (I := I) g₀ 0 2 i S)) := by
-      abel
-    rw [hsplit]
-    refine le_trans (norm_add_le _ _) ?_
-    have hmain : ‖covGrad (I := I) (M := M) g₀ 0 2
-          (rawTensorConnLapIter (I := I) g₀ 0 2 i S)‖ ≤ Nspec := by
-      refine le_trans
-        (covGrad_rawConnLapIter_l2_le_ccSpectralEmbed_odd_local (I := I) (M := M) g₀ i S) ?_
-      exact hccmono (2 * i + 1) (by omega)
-    have hcomm := hCcomm i S
-    have hsub_le : 2 * i ≤ 2 * k + 1 := by omega
-    have hsubrange : ∑ a ∈ Finset.range (2 * i),
-          ‖iteratedCovGrad (I := I) g₀ 0 2 a S‖ ≤
-        ∑ a ∈ Finset.range (2 * k + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 a S‖ :=
-      Finset.sum_le_sum_of_subset_of_nonneg
-        (f := fun a => ‖iteratedCovGrad (I := I) g₀ 0 2 a S‖)
-        (Finset.range_mono hsub_le) (fun a _ _ => norm_nonneg _)
-    have hcommterm :
-        ‖rawTensorConnLapIter (I := I) g₀ 0 (2 + 1) i (covGrad (I := I) (M := M) g₀ 0 2 S) -
-            covGrad (I := I) (M := M) g₀ 0 2 (rawTensorConnLapIter (I := I) g₀ 0 2 i S)‖ ≤
-          Ccomm i * Ceven * Nspec := by
-      calc ‖rawTensorConnLapIter (I := I) g₀ 0 (2 + 1) i
-              (covGrad (I := I) (M := M) g₀ 0 2 S) -
-              covGrad (I := I) (M := M) g₀ 0 2 (rawTensorConnLapIter (I := I) g₀ 0 2 i S)‖
-          ≤ Ccomm i * ∑ a ∈ Finset.range (2 * i),
-              ‖iteratedCovGrad (I := I) g₀ 0 2 a S‖ := hcomm
-        _ ≤ Ccomm i * ∑ a ∈ Finset.range (2 * k + 1),
-              ‖iteratedCovGrad (I := I) g₀ 0 2 a S‖ :=
-            mul_le_mul_of_nonneg_left hsubrange (hCcomm_nn i)
-        _ ≤ Ccomm i * (Ceven * Nspec) :=
-            mul_le_mul_of_nonneg_left heven_le (hCcomm_nn i)
-        _ = Ccomm i * Ceven * Nspec := by ring
-    calc ‖covGrad (I := I) (M := M) g₀ 0 2 (rawTensorConnLapIter (I := I) g₀ 0 2 i S)‖ +
-          ‖rawTensorConnLapIter (I := I) g₀ 0 (2 + 1) i (covGrad (I := I) (M := M) g₀ 0 2 S) -
-            covGrad (I := I) (M := M) g₀ 0 2 (rawTensorConnLapIter (I := I) g₀ 0 2 i S)‖
-        ≤ Nspec + Ccomm i * Ceven * Nspec :=
-          add_le_add hmain hcommterm
-      _ = (1 + Ccomm i * Ceven) * Nspec := by ring
-  have htop_le : ‖iteratedCovGrad (I := I) g₀ 0 2 (2 * k + 1) S‖ ≤
-      Cgard * (((k + 1 : ℕ) : ℝ) + Ccommsum * Ceven) * Nspec := by
-    have hbridge : ‖iteratedCovGrad (I := I) g₀ 0 2 (2 * k + 1) S‖ =
-        ‖iteratedCovGrad (I := I) g₀ 0 3 (2 * k) (covGrad (I := I) (M := M) g₀ 0 2 S)‖ := by
-      have h := norm_iteratedCovGrad_comp_local (I := I) (M := M) g₀ 2 1 (2 * k) S
-      have hcov : covGrad (I := I) (M := M) g₀ 0 2 S =
-          iteratedCovGrad (I := I) g₀ 0 2 1 S := rfl
-      have horder : ‖iteratedCovGrad (I := I) g₀ 0 2 (2 * k + 1) S‖ =
-          ‖iteratedCovGrad (I := I) g₀ 0 2 (1 + 2 * k) S‖ :=
-        norm_iteratedCovGrad_order_eq_local (I := I) (M := M) g₀ 2 (by omega) S
-      rw [horder, ← h, hcov]
-    rw [hbridge]
-    have hgard := hCgard (2 * k) (le_refl _) (covGrad (I := I) (M := M) g₀ 0 2 S)
-    have hgard' : ‖iteratedCovGrad (I := I) g₀ 0 3 (2 * k)
-          (covGrad (I := I) (M := M) g₀ 0 2 S)‖ ≤
-        Cgard * ∑ i ∈ Finset.range (k + 1),
-          ‖rawTensorConnLapIter (I := I) g₀ 0 3 i (covGrad (I := I) (M := M) g₀ 0 2 S)‖ := by
-      have heq1 : tensorL2Norm (I := I) (M := M) g₀ 0 (3 + 2 * k)
-            (iteratedCovGrad (I := I) g₀ 0 3 (2 * k)
-              (covGrad (I := I) (M := M) g₀ 0 2 S)).toFun =
-          ‖iteratedCovGrad (I := I) g₀ 0 3 (2 * k) (covGrad (I := I) (M := M) g₀ 0 2 S)‖ :=
-        DifferentialGeometry.Analysis.Sobolev.Tensor.tensorL2Norm_toFun_eq_norm (I := I) (M := M) g₀
-          (iteratedCovGrad (I := I) g₀ 0 3 (2 * k) (covGrad (I := I) (M := M) g₀ 0 2 S))
-      rw [← heq1]
-      refine le_trans hgard ?_
-      refine mul_le_mul_of_nonneg_left (le_of_eq ?_) hCgard_nn
-      refine Finset.sum_congr rfl (fun i _ => ?_)
-      exact DifferentialGeometry.Analysis.Sobolev.Tensor.tensorL2Norm_toFun_eq_norm
-        (I := I) (M := M) g₀
-        (rawTensorConnLapIter (I := I) g₀ 0 3 i (covGrad (I := I) (M := M) g₀ 0 2 S))
-    have hsumcoeff : ∑ i ∈ Finset.range (k + 1),
-          ‖rawTensorConnLapIter (I := I) g₀ 0 3 i (covGrad (I := I) (M := M) g₀ 0 2 S)‖ ≤
-        (((k + 1 : ℕ) : ℝ) + Ccommsum * Ceven) * Nspec := by
-      calc ∑ i ∈ Finset.range (k + 1),
-            ‖rawTensorConnLapIter (I := I) g₀ 0 3 i (covGrad (I := I) (M := M) g₀ 0 2 S)‖
-          ≤ ∑ i ∈ Finset.range (k + 1), (1 + Ccomm i * Ceven) * Nspec :=
-            Finset.sum_le_sum hccoeff_le
-        _ = ∑ i ∈ Finset.range (k + 1), (Nspec + (Ccomm i) * (Ceven * Nspec)) :=
-            Finset.sum_congr rfl (fun i _ => by ring)
-        _ = (((k + 1 : ℕ) : ℝ) + Ccommsum * Ceven) * Nspec := by
-            rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul,
-              ← Finset.sum_mul]
-            rw [hCcommsum_def]
-            ring
-    calc ‖iteratedCovGrad (I := I) g₀ 0 3 (2 * k) (covGrad (I := I) (M := M) g₀ 0 2 S)‖
-        ≤ Cgard * ∑ i ∈ Finset.range (k + 1),
-            ‖rawTensorConnLapIter (I := I) g₀ 0 3 i (covGrad (I := I) (M := M) g₀ 0 2 S)‖ := hgard'
-      _ ≤ Cgard * ((((k + 1 : ℕ) : ℝ) + Ccommsum * Ceven) * Nspec) :=
-          mul_le_mul_of_nonneg_left hsumcoeff hCgard_nn
-      _ = Cgard * (((k + 1 : ℕ) : ℝ) + Ccommsum * Ceven) * Nspec := by ring
-  rw [Finset.sum_range_succ (fun j => ‖iteratedCovGrad (I := I) g₀ 0 2 j S‖) (2 * k + 1)]
-  calc ∑ j ∈ Finset.range (2 * k + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j S‖ +
-        ‖iteratedCovGrad (I := I) g₀ 0 2 (2 * k + 1) S‖
-      ≤ Clow * Nspec + Cgard * (((k + 1 : ℕ) : ℝ) + Ccommsum * Ceven) * Nspec :=
-        add_le_add hlowsum htop_le
-    _ = (Clow + Cgard * (((k + 1 : ℕ) : ℝ) + Ccommsum * Ceven)) * Nspec := by ring
+    have hmain : ‖main i‖ ≤ Nspec :=
+      (covGrad_rawConnLapIter_l2_le_ccSpectralEmbed_odd_local (I := I) (M := M) g₀ i S).trans
+        (hccmono (2 * i + 1) (Nat.add_le_add_right (Nat.mul_le_mul_left 2 hik) 1))
+    have hsub_le : 2 * i ≤ 2 * k + 1 :=
+      (Nat.mul_le_mul_left 2 hik).trans (Nat.le_succ _)
+    have hsubrange : ∑ a ∈ Finset.range (2 * i), jet a ≤
+        ∑ a ∈ Finset.range (2 * k + 1), jet a :=
+      Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono hsub_le)
+        (fun a _ _ => norm_nonneg _)
+    have hcomm : ‖lap i - main i‖ ≤ Ccomm i * ∑ a ∈ Finset.range (2 * i), jet a := hCcomm i S
+    have hcommterm : ‖lap i - main i‖ ≤ Ccomm i * Ceven * Nspec :=
+      (hcomm.trans (mul_le_mul_of_nonneg_left (hsubrange.trans heven_le) (hCcomm_nn i))).trans_eq
+        (mul_assoc (Ccomm i) Ceven Nspec).symm
+    calc ‖lap i‖
+        ≤ ‖main i‖ + ‖lap i - main i‖ := norm_le_norm_add_norm_sub_odd_local _ _
+      _ ≤ Nspec + Ccomm i * Ceven * Nspec := add_le_add hmain hcommterm
+      _ = (1 + Ccomm i * Ceven) * Nspec := by rw [add_mul, one_mul]
+  have hbridge : jet (2 * k + 1) = ‖iteratedCovGrad (I := I) g₀ 0 3 (2 * k) U‖ :=
+    (norm_iteratedCovGrad_order_eq_local (I := I) (M := M) g₀ 2
+      (Nat.add_comm (2 * k) 1) S).trans
+        (norm_iteratedCovGrad_comp_local (I := I) (M := M) g₀ 2 1 (2 * k) S).symm
+  have hgard := hCgard (2 * k) (le_refl _) U
+  have hgard' : ‖iteratedCovGrad (I := I) g₀ 0 3 (2 * k) U‖ ≤
+      Cgard * ∑ i ∈ Finset.range (k + 1), ‖lap i‖ := by
+    simpa only [DifferentialGeometry.Analysis.Sobolev.Tensor.tensorL2Norm_toFun_eq_norm]
+      using hgard
+  have hsumcoeff : ∑ i ∈ Finset.range (k + 1), ‖lap i‖ ≤
+      (((k + 1 : ℕ) : ℝ) + Ccommsum * Ceven) * Nspec :=
+    (Finset.sum_le_sum hccoeff_le).trans_eq
+      (sum_one_add_mul_mul_odd_local k Ccomm Ceven Nspec)
+  have htop_le : jet (2 * k + 1) ≤
+      Cgard * (((k + 1 : ℕ) : ℝ) + Ccommsum * Ceven) * Nspec :=
+    ((hbridge.trans_le hgard').trans
+      (mul_le_mul_of_nonneg_left hsumcoeff hCgard_nn)).trans_eq
+        (mul_assoc Cgard (((k + 1 : ℕ) : ℝ) + Ccommsum * Ceven) Nspec).symm
+  exact (Finset.sum_range_succ jet (2 * k + 1)).trans_le
+    ((add_le_add hlowsum htop_le).trans_eq
+      (add_mul Clow (Cgard * (((k + 1 : ℕ) : ℝ) + Ccommsum * Ceven)) Nspec).symm)
 
 private theorem exists_iteratedCovGrad_sum_le_smoothCcToTensorHs_local
     (g₀ : SmoothRiemannianMetric I M) (n : ℕ) :

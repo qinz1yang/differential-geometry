@@ -25,9 +25,11 @@ theorem standard_uniform_closed_restart_extension :
           (∀ t ∈ Icc 0 (T + τ), RiemannianMetricComplete (Q.metric t)) ∧
           ∀ t ∈ Icc 0 (T + τ), ∀ x : E3,
             Real.sqrt (normSq0S (Q.metric t) x 4 (metricRm04 (Q.metric t) x)) ≤ K := by
-  obtain ⟨α, hα, Λ, hΛ, C, L, D, A, hC, hL, hD, hA, ell, hell,
-    τ, hτ, B, hB, ΛZ, hΛZ, CZ, LZ, hCZ, hLZ, hfamily⟩ :=
+  obtain ⟨α, hα, Λ, hΛ, C, L, D, A, hBounds⟩ :=
       standard_uniform_terminal_core_limits
+  obtain ⟨ell, hell, τ, hτ, B, hBtail⟩ := hBounds.2.2.2.2
+  obtain ⟨ΛZ, hΛZ, CZ, LZ, hZBounds⟩ := hBtail.2
+  have hfamily := hZBounds.2.2
   obtain ⟨β, hβ, KG, hKG, hcurv⟩ := standard_uniform_initial_curvature_control
   refine ⟨min α β, lt_min hα hβ, τ, hτ, max 0 (max KG (567 * B 0)),
     le_max_left _ _, ?_⟩

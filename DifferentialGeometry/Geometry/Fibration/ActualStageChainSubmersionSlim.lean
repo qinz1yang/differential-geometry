@@ -214,7 +214,11 @@ theorem slim_stage_core_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg
     rw [(C.test2.1 _ hx).1, Module.finrank_self]
     rfl
   have hρi := hρ i.1
-  have hs := surjective_of_rank_le_BAS _ _ Tm hT.1
+  have hs := surjective_of_rank_le_BAS
+    (((ρ i.1)⁻¹ • ((gafStageQ P.toLocalChartFamily P.zero 2).starProjection.comp
+      (mvfderiv 𝓘(ℝ, E3) C.g₂ p)) : TangentSpace 𝓘(ℝ, E3) p →L[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :
+        TangentSpace 𝓘(ℝ, E3) p →ₗ[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+    (fderiv ℝ O.ambient z : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) Tm hT.1
     (axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j) : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) hT.2.2
     (hT.2.1.trans hLdim) (hLdim ▸ hrank)
   intro y

@@ -41,7 +41,7 @@ theorem exists_eventually_spatialNeck_scalar_upper_bound :
   have htol : 2 * alpha ≤ eta₀ := by
     have hh := min_le_left (eta₀ / 4) (1 / 64)
     change alpha ≤ eta₀ / 4 at hh
-    linarith
+    linarith only [hh, heta₀]
   refine ⟨alpha, ha, hsmall, ?_⟩
   intro X L subseq Phi C hcanonical hcomplete hconn hsec
   let _ : ConnectedSpace L.M := hconn
@@ -73,16 +73,23 @@ theorem exists_eventually_spatialNeck_scalar_upper_bound :
   have hmap : Phi.map k x = v := (Phi.partialDiffeomorph k).right_inv htarget
   have herr : |metricScalarAt (X.obj (subseq k)).metric v - metricScalarAt L.metric x| < 1 := by
     simpa only [hmap] using (hk1 k hk').2 x hxK
+  have hsource_le : metricScalarAt (X.obj (subseq k)).metric v ≤
+      metricScalarAt L.metric x + 1 := by
+    simpa only [add_comm] using (sub_lt_iff_lt_add.mp (abs_lt.mp herr).2).le
   by_cases hscalar : 2 ≤ metricScalarAt L.metric x
   · have nkx : SpatialNeck (X.obj (subseq k)).metric (neckModelTolerance alpha)
         (Phi.map k x) := hmap.symm ▸ nk
     obtain ⟨nk', _hmap'⟩ := htransfer x hx (by simpa only [hmap] using hv) hscalar nkx
     have hlimit := hB₀ x (2 * alpha) htol nk'
     have hsource : metricScalarAt (X.obj (subseq k)).metric v ≤ B₀ + 1 := by
-      linarith [(abs_lt.mp herr).2]
+      exact hsource_le.trans (add_le_add hlimit (le_refl 1))
     exact hsource.trans (le_max_right _ _)
   · have hsource : metricScalarAt (X.obj (subseq k)).metric v ≤ 3 := by
-      linarith [(abs_lt.mp herr).2]
+      calc
+        metricScalarAt (X.obj (subseq k)).metric v ≤ metricScalarAt L.metric x + 1 :=
+          hsource_le
+        _ ≤ 2 + 1 := add_le_add (lt_of_not_ge hscalar).le (le_refl 1)
+        _ = 3 := by norm_num
     exact hsource.trans (le_max_left _ _)
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

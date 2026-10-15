@@ -368,6 +368,47 @@ theorem cutoffMin_eq_normalized_C11Q (R : RetainedCoreHistory.{u}) {Bf r A C : �
 def boundedLengthConst_C11Q (C₂ : ℝ → ℝ) (A : ℝ) : ℝ :=
   (4 * Real.exp (C₂ A / 2 + 32 / Real.sqrt 2) - 1) / Real.sqrt 2
 
+private theorem normalizedEndpoint_of_upperSupport_C11Q {N : ℝ → ℝ} {v₀ v₁ : ℝ}
+    (hv₀pos : 0 < v₀) (hv₀lt : v₀ < v₁) (hNv₀ : N v₀ ≤ 2)
+    (hcont : ContinuousOn N (Ioc 0 v₁))
+    (hsupport : ∀ t ∈ Ioo 0 v₁, N t < 4 → ∀ ε : ℝ, 0 < ε →
+      ∃ ψ : ℝ → ℝ, ∃ d : ℝ, ψ t = N t ∧ N ≤ᶠ[𝓝[>] t] ψ ∧
+        HasDerivWithinAt ψ d (Ioi t) t ∧ d ≤ ε) :
+    N v₁ < 7 / 2 := by
+  have hv₁pos : 0 < v₁ := hv₀pos.trans hv₀lt
+  set η : ℝ := 1 / (2 * v₁) with hη
+  have hηpos : 0 < η := by positivity
+  have hηv : η * v₁ = 1 / 2 := by rw [hη]; field_simp
+  have hband : ∀ v ∈ Icc v₀ v₁, N v - η * (v - v₀) ≤ N v₀ :=
+    le_of_upper_support_band_C11Q (f := fun v => N v - η * (v - v₀))
+      (a := v₀) (b := v₁) (c := N v₀)
+      ((hcont.mono fun z hz => ⟨hv₀pos.trans_le hz.1, hz.2⟩).sub
+        (continuousOn_const.mul (continuousOn_id.sub continuousOn_const)))
+      (by simp only [sub_self, mul_zero, sub_zero, le_refl])
+      (by
+        intro t' ht' _ hhi
+        have ht'pos : 0 < t' := hv₀pos.trans_le ht'.1
+        have hNt' : N t' < 4 := by
+          have h1 : η * (t' - v₀) ≤ 1 / 2 := by
+            rw [← hηv]
+            exact mul_le_mul_of_nonneg_left
+              ((sub_le_self _ hv₀pos.le).trans ht'.2.le) hηpos.le
+          change N t' - η * (t' - v₀) < N v₀ + 1 at hhi
+          linarith only [hhi, h1, hNv₀]
+        obtain ⟨ψ, d, hψ, hNψ, hψd, hdε⟩ :=
+          hsupport t' ⟨ht'pos, ht'.2⟩ hNt' (η / 2) (by positivity)
+        refine ⟨fun z => ψ z - η * (z - v₀), d - η * 1,
+          by simp only [hψ], ?_, ?_, by linarith only [hdε, hηpos]⟩
+        · filter_upwards [hNψ] with z hz
+          exact sub_le_sub_right hz _
+        · exact hψd.sub (((hasDerivWithinAt_id t' (Ioi t')).sub_const v₀).const_mul η))
+  have h := hband v₁ ⟨hv₀lt.le, le_rfl⟩
+  change N v₁ - η * (v₁ - v₀) ≤ N v₀ at h
+  have h1 : η * (v₁ - v₀) ≤ 1 / 2 := by
+    rw [← hηv]
+    exact mul_le_mul_of_nonneg_left (sub_le_self _ hv₀pos.le) hηpos.le
+  linarith only [h, h1, hNv₀]
+
 /-- **K4 ⇐ K2 + K3（极大值原理）**：屏障 `Λ_A ≥ 4 e^{C₂/2 + 32/√2}`（K3 的参数小性要压过 K2 的增长；
 `C₂ ≥ 0`）。对 `f(v) = N(v) − η(v − v₀)`（`η = 1/(2v₁)`，`v₁ = r/√2`，`N(v₀) ≤ 2` 由 K2 初值）用
 带状右上支撑比较：带内 `N < 4` ⇒ `M(v) < Λ·2rv` ⇒ K3 给可达极小且 regular ⇒ K2 的支撑导数
@@ -490,42 +531,19 @@ theorem boundedReducedLength_of_maxPrinciple_C11Q {P : OrientedThreeStage.{u}} {
   -- 初值
   obtain ⟨v₀, ⟨hv₀pos, hv₀lt⟩, hNv₀⟩ := hinit 1 one_pos
   have hv₀lt' : v₀ < v₁ := hv₀lt
-  set η : ℝ := 1 / (2 * v₁) with hη
-  have hηpos : 0 < η := by positivity
-  have hηv : η * v₁ = 1 / 2 := by rw [hη]; field_simp
-  -- 带状比较
-  have hband := le_of_upper_support_band_C11Q (f := fun v => N v - η * (v - v₀))
-    (a := v₀) (b := v₁) (c := N v₀)
-    ((hcont.mono fun z hz => ⟨hv₀pos.trans_le hz.1, hz.2⟩).sub
-      (continuousOn_const.mul (continuousOn_id.sub continuousOn_const)))
-    (by simp)
-    (by
-      intro t' ht' _ hhi
-      have ht'pos : 0 < t' := hv₀pos.trans_le ht'.1
+  have hNv₀' : N v₀ ≤ 2 := by linarith only [hNv₀]
+  have hNv₁ : N v₁ < 7 / 2 :=
+    normalizedEndpoint_of_upperSupport_C11Q hv₀pos hv₀lt' hNv₀' hcont (by
+      intro t' ht' hNt' ε hε
+      have ht'pos : 0 < t' := ht'.1
       have ht'le : t' ≤ v₁ := ht'.2.le
-      have hNt' : N t' < 4 := by
-        have h1 : η * (t' - v₀) ≤ 1 / 2 := by
-          rw [← hηv]
-          exact mul_le_mul_of_nonneg_left (by linarith only [ht'le, hv₀pos]) hηpos.le
-        change N t' - η * (t' - v₀) < N v₀ + 1 at hhi
-        linarith only [hhi, h1, hNv₀]
       obtain ⟨m, hM, hm⟩ := hbelow t' ht'pos ht'le 4 (by norm_num) hNt'
       have hmΛ : m < Λ A * (2 * r * t') :=
         hm.trans_le (mul_le_mul_of_nonneg_right hΛA (by positivity))
       obtain ⟨_, q, hq, hqreg, -⟩ := hattain t' ht'pos ht'le m hM hmΛ
       obtain ⟨ψ, d, hψ, hNψ, hψd, hdε⟩ :=
-        hdiff t' ⟨ht'pos, ht'.2⟩ ⟨q, hq, hqreg⟩ (η / 2) (by positivity)
-      refine ⟨fun z => ψ z - η * (z - v₀), d - η * 1, by simp only [hψ], ?_, ?_, by linarith only [hdε, hηpos]⟩
-      · filter_upwards [hNψ] with z hz
-        exact sub_le_sub_right hz _
-      · exact hψd.sub (((hasDerivWithinAt_id t' (Ioi t')).sub_const v₀).const_mul η))
-  have hNv₁ : N v₁ < 7 / 2 := by
-    have h := hband v₁ ⟨hv₀lt'.le, le_rfl⟩
-    change N v₁ - η * (v₁ - v₀) ≤ N v₀ at h
-    have h1 : η * (v₁ - v₀) ≤ 1 / 2 := by
-      rw [← hηv]
-      exact mul_le_mul_of_nonneg_left (by linarith only [hv₀pos]) hηpos.le
-    linarith only [h, h1, hNv₀]
+        hdiff t' ht' ⟨q, hq, hqreg⟩ ε hε
+      exact ⟨ψ, d, hψ, hNψ, hψd, by linarith only [hdε]⟩)
   obtain ⟨m₁, hM₁, hm₁⟩ := hbelow v₁ hv₁pos le_rfl (7 / 2) (by norm_num) hNv₁
   have hm₁Λ : m₁ < Λ A * (2 * r * v₁) := by
     refine hm₁.trans_le (mul_le_mul_of_nonneg_right ?_ (by positivity))

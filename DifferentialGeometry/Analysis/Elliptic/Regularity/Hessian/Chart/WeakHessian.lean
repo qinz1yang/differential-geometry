@@ -129,17 +129,18 @@ theorem chosenChartFirstWeakPartial_locally_memLp
     (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
     MemLp (chosenChartFirstWeakPartial (I := I) (M := M) (u_h := u_h) g α j) 2
       ((volume : Measure EuclN).restrict K) := by
-  have h_global := chosenChartFirstWeakPartial_memLp_chartTarget
-    (I := I) (M := M) g α hu_h j
-  have hK_meas : MeasurableSet K := hK_compact.isClosed.measurableSet
-  have h_eq : ((volume : Measure EuclN).restrict
+  have h_global :
+      MemLp (chosenChartFirstWeakPartial (I := I) (M := M) (u_h := u_h) g α j) 2
+        ((volume : Measure EuclN).restrict
+          (chartTargetEuclid (I := I) (M := M) α)) :=
+    chosenChartFirstWeakPartial_memLp_chartTarget (I := I) (M := M) g α hu_h j
+  have h_measure : ((volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α)).restrict K =
-      (volume : Measure EuclN).restrict K := by
-    rw [Measure.restrict_restrict hK_meas]
-    congr 1
-    exact Set.inter_eq_self_of_subset_left hK_in
-  rw [← h_eq]
-  exact h_global.restrict K
+      (volume : Measure EuclN).restrict K :=
+    (Measure.restrict_restrict hK_compact.isClosed.measurableSet).trans
+      (congrArg (fun s : Set EuclN => (volume : Measure EuclN).restrict s)
+        (Set.inter_eq_self_of_subset_left hK_in))
+  exact h_measure ▸ h_global.restrict K
 
 noncomputable def chosenChartSecondWeakPartial
     (g : SmoothRiemannianMetric I M) (α : M)

@@ -249,13 +249,13 @@ theorem heatParametrix_residual
     exact congrFun (hsum s) q
   have hderiv : deriv (fun s => ∑ k ∈ Finset.range (N + 1), F k s q) t =
       ∑ k ∈ Finset.range (N + 1), deriv (fun s => F k s q) t := by
-    have hd := (HasDerivAt.sum (u := Finset.range (N + 1)) (fun k _ => hD k)).deriv
+    have hd := deriv_sum (fun k (_ : k ∈ Finset.range (N + 1)) => (hD k).differentiableAt)
     have hfun : (∑ i ∈ Finset.range (N + 1), fun s => F i s q) =
         (fun s => ∑ i ∈ Finset.range (N + 1), F i s q) := by
       funext s
       simp only [Finset.sum_apply]
     rw [hfun] at hd
-    simpa only [(hD _).deriv] using hd
+    exact hd
   rw [htime, hderiv, hsum t, laplacian_finset_sum_at (LeviCivita g) g _
     (fun k _ => ((contMDiffAt_iff_contMDiffAt_nhds (by norm_num)).mp (hF k)).mono
       fun y hy => hy.mdifferentiableAt (by norm_num))

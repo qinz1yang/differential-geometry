@@ -37,6 +37,26 @@ private theorem sum_sub_of_fin_matching {n : ℕ} (f g : Fin (n + 1) → ℝ)
   rw [hmid]
   ring
 
+private theorem linearCutoff_trace_rescale
+    (m a delta left right scalarRight scalarLeft hamEnergy : ℝ)
+    (hdelta : delta ≠ 0) :
+    4 * delta ^ 2 *
+        ((m / 2) * ((right - left) * (1 / delta) ^ 2) -
+          (right * ((right - a) / delta) ^ 2 * scalarRight -
+            left * ((left - a) / delta) ^ 2 * scalarLeft) - hamEnergy / delta ^ 2) =
+      2 * m * (right - left) -
+        4 * (right * (right - a) ^ 2 * scalarRight -
+          left * (left - a) ^ 2 * scalarLeft) - 4 * hamEnergy := by
+  field_simp [hdelta]
+  ring
+
+private theorem linearCutoff_trace_substitute
+    (x m length q energy f ham : ℝ)
+    (ht : x = 2 * m * length - 4 * q - 4 * ham)
+    (he : 4 * ham = energy - f) :
+    x = 2 * m * length - 4 * q - energy + f := by
+  linarith only [ht, he]
+
 /-- The trace of the linear-cutoff index form along finitely many regularized
 geodesic pieces. Matching scalar curvature and Lagrangian values cancel the
 interior boundary terms; the final velocity is retained. -/
@@ -157,20 +177,18 @@ theorem sum_lRegularizedIndex_trace_linear_cutoff_eq_energy
       rw [htrace, hHamEq, intervalIntegral.integral_const]
       dsimp only [Q, R, chi]
       simp only [smul_eq_mul]
-      generalize (Module.finrank ℝ E : ℝ) = dimension
-      generalize (S i).scalar (T - (s i.succ) ^ 2) (alpha i (s i.succ)) = scalarRight
-      generalize (S i).scalar (T - (s i.castSucc) ^ 2)
-        (alpha i (s i.castSucc)) = scalarLeft
-      generalize (∫ t in (s i.castSucc)..(s i.succ),
-        ((t - a) / t) ^ 2 * lHamSq (S i) T (alpha i) t) = hamEnergy
-      field_simp [hd.ne']
-      ring
+      convert linearCutoff_trace_rescale (Module.finrank ℝ E : ℝ) a delta
+        (s i.castSucc) (s i.succ)
+        ((S i).scalar (T - (s i.succ) ^ 2) (alpha i (s i.succ)))
+        ((S i).scalar (T - (s i.castSucc) ^ 2) (alpha i (s i.castSucc)))
+        (∫ t in (s i.castSucc)..(s i.succ),
+          ((t - a) / t) ^ 2 * lHamSq (S i) T (alpha i) t) hd.ne' using 1 <;> ring
     have he := integral_lHamSq_mul_eq_of_geodesic (S i) (hS i) T (alpha i) (a := a)
       (ha.trans_le (hleft i)) (hordered i) (hgeo i) (hLag i) (hHam i)
     change 4 * (∫ t in (s i.castSucc)..(s i.succ),
       ((t - a) / t) ^ 2 * lHamSq (S i) T (alpha i) t) =
         A i - (F i (s i.succ) - F i (s i.castSucc)) at he
-    linarith only [ht, he]
+    exact linearCutoff_trace_substitute _ _ _ _ _ _ _ ht he
   have telescope (f g : Fin (n + 1) → ℝ)
       (hmatch : ∀ i : Fin n, f i.castSucc = g i.succ) :
       (∑ i : Fin (n + 1), (f i - g i)) = f (Fin.last n) - g 0 := by

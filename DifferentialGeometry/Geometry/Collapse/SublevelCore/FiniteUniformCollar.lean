@@ -92,6 +92,61 @@ theorem exists_subseq_tendsto_unit_finite {m : ℕ∞ω}
   exact tendsto_nhds_unique ((hinner.tendsto _).comp hconv)
     (tendsto_const_nhds.congr fun k => (hu _).symm)
 
+private theorem exists_uniform_negative_cthickening_of_subseq
+    {X Z : Type*} [MetricSpace X] [TopologicalSpace Z]
+    {C O : Set X} (hC : IsClosed C) (hO : IsOpen O) (hCO : C ⊆ O)
+    {base : Z → X} (hbase : Continuous base) {A : Set Z} {f : Z → ℝ}
+    (hf : ContinuousOn f (base ⁻¹' O)) (hneg : ∀ z ∈ A, base z ∈ C → f z < 0)
+    {δ : ℝ} (hδ : 0 < δ)
+    (hsubseq : ∀ z : ℕ → Z, (∀ k, base (z k) ∈ cthickening δ C) → (∀ k, z k ∈ A) →
+      ∃ p ∈ A, ∃ φ : ℕ → ℕ, StrictMono φ ∧ Tendsto (z ∘ φ) atTop (𝓝 p)) :
+    ∃ α : ℝ, 0 < α ∧ ∃ δ' : ℝ, 0 < δ' ∧ δ' < δ ∧
+      ∀ z ∈ A, base z ∈ cthickening δ' C → f z ≤ -(2 * α) := by
+  classical
+  by_contra hcon
+  have hseq : ∀ k : ℕ, ∃ z : Z, base z ∈ cthickening (δ / ((k : ℝ) + 2)) C ∧
+      z ∈ A ∧ -(2 * (1 / ((k : ℝ) + 1))) < f z := by
+    intro k
+    have hk2 : (1 : ℝ) < (k : ℝ) + 2 :=
+      lt_of_lt_of_le (by norm_num : (1 : ℝ) < 2)
+        (le_add_of_nonneg_left (Nat.cast_nonneg (α := ℝ) k))
+    by_contra hk
+    apply hcon
+    refine ⟨1 / ((k : ℝ) + 1),
+      one_div_pos.mpr (add_pos_of_nonneg_of_pos (Nat.cast_nonneg k) zero_lt_one),
+      δ / ((k : ℝ) + 2), div_pos hδ (zero_lt_one.trans hk2),
+      div_lt_self hδ hk2, ?_⟩
+    intro z hz hzC
+    by_contra hbad
+    exact hk ⟨z, hzC, hz, lt_of_not_ge hbad⟩
+  obtain ⟨z, hz⟩ := Classical.axiomOfChoice hseq
+  have hzK : ∀ k, base (z k) ∈ cthickening δ C := fun k =>
+    cthickening_mono (div_le_self hδ.le
+      ((by norm_num : (1 : ℝ) ≤ 2).trans
+        (le_add_of_nonneg_left (Nat.cast_nonneg (α := ℝ) k)))) C (hz k).1
+  obtain ⟨p, hpA, φ, hφ, hlim⟩ := hsubseq z hzK (fun k => (hz k).2.1)
+  have hφt := hφ.tendsto_atTop
+  have hplim : Tendsto (fun k => base (z (φ k))) atTop (𝓝 (base p)) :=
+    (hbase.tendsto p).comp hlim
+  have hδlim : Tendsto (fun k : ℕ => δ / ((k : ℝ) + 2)) atTop (𝓝 0) :=
+    tendsto_const_nhds.div_atTop
+      (tendsto_atTop_add_const_right _ 2 tendsto_natCast_atTop_atTop)
+  have hpC : base p ∈ C := by
+    rw [← hC.closure_eq, closure_eq_iInter_cthickening]
+    refine mem_iInter₂.mpr fun ε hε => ?_
+    apply isClosed_cthickening.mem_of_tendsto hplim
+    filter_upwards [(hδlim.comp hφt).eventually (ge_mem_nhds hε)] with k hk
+    exact cthickening_mono hk C (hz (φ k)).1
+  have hlimf : Tendsto (fun k => f (z (φ k))) atTop (𝓝 (f p)) :=
+    (hf.continuousAt ((hO.preimage hbase).mem_nhds (hCO hpC))).tendsto.comp hlim
+  have hlow : Tendsto (fun k => -(2 * (1 / ((φ k : ℝ) + 1)))) atTop (𝓝 0) := by
+    have h := ((tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul 2).neg.comp hφt
+    rw [mul_zero, neg_zero] at h
+    exact h
+  have h0 : 0 ≤ f p :=
+    le_of_tendsto_of_tendsto' hlow hlimf fun k => (hz (φ k)).2.2.le
+  exact absurd (hneg p hpA hpC) (not_lt.mpr h0)
+
 variable [I.Boundaryless] [ProperSpace N]
   [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
 
@@ -124,73 +179,28 @@ theorem exists_uniform_collar_of_strict_point_directions_finite {r : ℕ∞} (hr
     rw [hBdef]
     exact le_add_of_nonneg_left (le_max_right Cb 0)
   have hproj := FiberBundle.continuous_proj E (TangentSpace I : N → Type _)
+  have hpairCont : ContinuousOn
+      (fun z : TangentBundle I N => G.inner z.proj (V z.proj) z.snd)
+      (TotalSpace.proj ⁻¹' O) :=
+    continuousOn_finiteInner_of_bundle (g := G) (b := fun z : TangentBundle I N => z.proj)
+      (v := fun z => V z.proj) (w := fun z => z.snd)
+      (hV.comp hproj.continuousOn fun _ hz => hz) continuousOn_id
   have hmargin : ∃ α : ℝ, 0 < α ∧ ∃ δ' : ℝ, 0 < δ' ∧ δ' < δ ∧
       ∀ q ∈ cthickening δ' C₀, ∀ v ∈ G.finiteMinimizingDirectionsTo {n} q,
         G.inner q (V q) v ≤ -(2 * α) := by
-    by_contra hcon
-    have hseq : ∀ k : ℕ, ∃ q ∈ cthickening (δ / ((k : ℝ) + 2)) C₀,
-        ∃ v ∈ G.finiteMinimizingDirectionsTo {n} q,
-          -(2 * (1 / ((k : ℝ) + 1))) < G.inner q (V q) v := by
-      intro k
-      have hk2 : (1 : ℝ) < (k : ℝ) + 2 := by
-        exact lt_of_lt_of_le (by norm_num : (1 : ℝ) < 2)
-          (le_add_of_nonneg_left (Nat.cast_nonneg (α := ℝ) k))
-      by_contra hk
-      apply hcon
-      refine ⟨1 / ((k : ℝ) + 1),
-        one_div_pos.mpr (add_pos_of_nonneg_of_pos (Nat.cast_nonneg k) zero_lt_one),
-        δ / ((k : ℝ) + 2), div_pos hδ (zero_lt_one.trans hk2),
-        div_lt_self hδ hk2, ?_⟩
-      intro q hq v hv
-      by_contra hbad
-      exact hk ⟨q, hq, v, hv, lt_of_not_ge hbad⟩
-    obtain ⟨q, hqv⟩ := Classical.axiomOfChoice hseq
-    have hq : ∀ k : ℕ, q k ∈ cthickening (δ / ((k : ℝ) + 2)) C₀ :=
-      fun k => (hqv k).1
-    obtain ⟨v, hvlt⟩ := Classical.axiomOfChoice (fun k : ℕ => (hqv k).2)
-    have hv : ∀ k : ℕ, v k ∈ G.finiteMinimizingDirectionsTo {n} (q k) :=
-      fun k => (hvlt k).1
-    have hlt : ∀ k : ℕ, -(2 * (1 / ((k : ℝ) + 1))) < G.inner (q k) (V (q k)) (v k) :=
-      fun k => (hvlt k).2
-    have hqK : ∀ k, q k ∈ cthickening δ C₀ := fun k =>
-      cthickening_mono (div_le_self hδ.le
-        ((by norm_num : (1 : ℝ) ≤ 2).trans
-          (le_add_of_nonneg_left (Nat.cast_nonneg (α := ℝ) k)))) C₀
-        (hq k)
-    obtain ⟨p, -, -, φ, hφ, hlim⟩ :=
-      exists_subseq_tendsto_unit_finite G hK q hqK v (fun k => (hv k).1)
-    have hφt := hφ.tendsto_atTop
-    have hqlim : Tendsto (fun k => q (φ k)) atTop (𝓝 p.proj) := (hproj.tendsto p).comp hlim
-    have hδlim : Tendsto (fun k : ℕ => δ / ((k : ℝ) + 2)) atTop (𝓝 0) :=
-      tendsto_const_nhds.div_atTop
-        (tendsto_atTop_add_const_right _ 2 tendsto_natCast_atTop_atTop)
-    have hpC₀ : p.proj ∈ C₀ := by
-      rw [← hC₀.isClosed.closure_eq, closure_eq_iInter_cthickening]
-      refine mem_iInter₂.mpr fun ε hε => ?_
-      apply isClosed_cthickening.mem_of_tendsto hqlim
-      filter_upwards [(hδlim.comp hφt).eventually (ge_mem_nhds hε)] with k hk
-      exact cthickening_mono hk C₀ (hq (φ k))
-    have hpdir : p.snd ∈ G.finiteMinimizingDirectionsTo {n} p.proj :=
-      Bundle.ContMDiffRiemannianMetric.mem_finiteMinimizingDirectionsTo_of_tendsto G hr hGnorm
-        isClosed_singleton (p := fun k => (⟨q (φ k), v (φ k)⟩ : TangentBundle I N))
-        (fun k => hv (φ k)) hlim
-    have hpairCont : ContinuousOn
-        (fun z : TangentBundle I N => G.inner z.proj (V z.proj) z.snd)
-        (TotalSpace.proj ⁻¹' O) :=
-      continuousOn_finiteInner_of_bundle (g := G) (b := fun z : TangentBundle I N => z.proj)
-        (v := fun z => V z.proj) (w := fun z => z.snd)
-        (hV.comp hproj.continuousOn fun _ hz => hz) continuousOn_id
-    have hpO : p.proj ∈ O := hC₀O hpC₀
-    have hlimpair : Tendsto (fun k => G.inner (q (φ k)) (V (q (φ k))) (v (φ k))) atTop
-        (𝓝 (G.inner p.proj (V p.proj) p.snd)) :=
-      (hpairCont.continuousAt ((hO.preimage hproj).mem_nhds hpO)).tendsto.comp hlim
-    have hlow : Tendsto (fun k => -(2 * (1 / ((φ k : ℝ) + 1)))) atTop (𝓝 0) := by
-      have h := ((tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul 2).neg.comp hφt
-      rw [mul_zero, neg_zero] at h
-      exact h
-    have h0 : 0 ≤ G.inner p.proj (V p.proj) p.snd :=
-      le_of_tendsto_of_tendsto' hlow hlimpair fun k => (hlt (φ k)).le
-    exact absurd (hneg p.proj hpC₀ p.snd hpdir) (not_lt.mpr h0)
+    have hm := exists_uniform_negative_cthickening_of_subseq
+      (A := {z : TangentBundle I N | z.snd ∈ G.finiteMinimizingDirectionsTo {n} z.proj})
+      hC₀.isClosed hO hC₀O hproj hpairCont
+      (fun z hz hzC => hneg z.proj hzC z.snd hz) hδ
+      (fun z hzK hz => ?_)
+    · obtain ⟨α, hα, δ', hδ', hδ'δ, hm⟩ := hm
+      exact ⟨α, hα, δ', hδ', hδ'δ, fun q hq v hv => hm ⟨q, v⟩ hv hq⟩
+    · obtain ⟨p, -, -, φ, hφ, hlim⟩ := exists_subseq_tendsto_unit_finite G hK
+        (fun k => (z k).proj) hzK (fun k => (z k).snd) (fun k => (hz k).1)
+      refine ⟨p, ?_, φ, hφ, hlim⟩
+      exact Bundle.ContMDiffRiemannianMetric.mem_finiteMinimizingDirectionsTo_of_tendsto
+        G hr hGnorm isClosed_singleton (p := fun k => z (φ k))
+        (fun k => hz (φ k)) hlim
   obtain ⟨α, hα, δ', hδ', hδ'δ, hmarg⟩ := hmargin
   have hclU : closure (thickening δ' C₀) ⊆ cthickening δ' C₀ :=
     closure_thickening_subset_cthickening δ' C₀

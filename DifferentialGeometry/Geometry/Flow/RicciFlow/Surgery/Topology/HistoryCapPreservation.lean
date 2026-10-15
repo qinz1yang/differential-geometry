@@ -257,19 +257,23 @@ theorem exists_extension_after_metricCutCapEvent_preserving_cap_scalar_lower_bou
         K.time j.castSucc = H.time (Fin.last H.eventCount) ∧
         K.stage j.succ = Q ∧ K.time j.succ = s ∧
         HEq (K.coreEvent j) (E.toRetainedCoreEvent hOld) := by
-  let F := E.toRetainedCoreEvent hOld
+  let F : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
+      (H.time (Fin.last H.eventCount)) s := E.toRetainedCoreEvent hOld
   have hinitF : F.toMetricCutCapEvent.incoming.flow.base.metric
       (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount) := hinit
-  let J := H.appendEvent E.incoming.lt F hinitF
+  let J : RetainedCoreHistory.{u} := H.appendEvent E.incoming.lt F hinitF
   have hJs : J.time (Fin.last J.eventCount) = s := H.appendEvent_time_last E.incoming.lt F hinit
   have hJtime : J.time (Fin.last J.eventCount) = J.horizon := hJs
   obtain ⟨T, hsT, S, hS⟩ := exists_closedSlab_of_metric
     (J.stage (Fin.last J.eventCount)) (J.initialMetric (Fin.last J.eventCount))
     (J.time (Fin.last J.eventCount))
-  let K := J.extendHorizon T (hJtime ▸ hsT.le) S hS
+  let K : RetainedCoreHistory.{u} := J.extendHorizon T (hJtime ▸ hsT.le) S hS
   have hprefix : J.toHistory.IsPrefixOf K.toHistory :=
     J.extendHorizon_isPrefixOf_of_time_eq_horizon T (hJtime ▸ hsT.le) S hS hJtime
-  have hcapK := H.appendMetricCutCapEvent_cap_scalar_lower_bound E hOld hinit hcap hE
+  have hcapK : ∀ j : Fin J.eventCount, J.time j.succ ∈ Ioc c b →
+      ∀ x ∈ (J.toHistory.event j).capRegion,
+        B ≤ metricScalarAt (J.toHistory.event j).outputMetric x :=
+    H.appendMetricCutCapEvent_cap_scalar_lower_bound E hOld hinit hcap hE
   refine ⟨K,hprefix,(H.appendMetricCutCapEvent_isPrefixOf E hOld hinit htime).trans hprefix,
     hJs ▸ hsT,rfl,hcapK,?_,Fin.last H.eventCount,rfl,?_,?_,?_,?_,?_⟩
   · intro j

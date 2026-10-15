@@ -140,60 +140,31 @@ theorem proj_normalizedUniversalCoverIsometryEquiv_inner
             (normalizedUniversalCoverIsometryEquiv g hg κ hκ x₀ hsec i z)) y v)
           (mfderiv 𝓘(ℝ, E₃) I (fun z => UniversalCover.proj
             (normalizedUniversalCoverIsometryEquiv g hg κ hκ x₀ hsec i z)) y w) := by
-  let _ : Inhabited M := ⟨x₀⟩
-  let _ : LocallyPathConnectedSpace H :=
-    I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  let _ : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace H M
-  let _ : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
-  let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
-  let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-  let gN := scaleMetric (-κ) (neg_pos.mpr hκ) g
-  let ĝ := UniversalCover.liftedMetric (I := I) gN
-  let hĝ : RiemannianMetricComplete ĝ :=
-    UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
-  let _ : IsManifold I 1 (UniversalCover M) :=
-    IsManifold.of_le (I := I) (M := UniversalCover M) (n := ∞) (by decide)
-  let _ : TopologicalSpace.MetrizableSpace (UniversalCover M) :=
-    Manifold.metrizableSpace I (UniversalCover M)
-  let _ : T3Space (UniversalCover M) := inferInstance
-  let _ : Bundle.RiemannianBundle (TangentSpace I : UniversalCover M → Type _) :=
-    ⟨ĝ.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle E₃ (TangentSpace I : UniversalCover M → Type _) :=
-    ⟨⟨ĝ.inner, ĝ.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  let _ : EMetricSpace (UniversalCover M) := EMetricSpace.ofRiemannianMetric I (UniversalCover M)
-  let _ : PseudoEMetricSpace (UniversalCover M) :=
-    (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
-  let _ : CompleteSpace (UniversalCover M) := hĝ.complete
-  dsimp only
-  intro i y v w
+  intro _ _ _ _ _ _ gN ĝ hĝ _ _ _ _ _ _ _ _ i y v w
   let _ : NeZero (Module.finrank ℝ E₃) := ⟨by simp⟩
-  let e := normalizedUniversalCoverIsometryEquiv g hg κ hκ x₀ hsec i
-  have heq : (e : Hyperboloid E₃ → UniversalCover M) =
-      Riemannian.Exponential.hyperbolicComparison ĝ hĝ UniversalCover.basePoint i :=
+  let F : Hyperboloid E₃ → UniversalCover M :=
+    normalizedUniversalCoverIsometryEquiv g hg κ hκ x₀ hsec i
+  let C : Hyperboloid E₃ → UniversalCover M :=
+    Riemannian.Exponential.hyperbolicComparison ĝ hĝ UniversalCover.basePoint i
+  have hFC : F = C :=
     funext (normalizedUniversalCoverIsometryEquiv_apply g hg κ hκ x₀ hsec i)
-  have hed : MDifferentiableAt 𝓘(ℝ, E₃) I (e : Hyperboloid E₃ → UniversalCover M) y := by
-    rw [heq]
-    exact (Riemannian.Exponential.contMDiff_hyperbolicComparison ĝ hĝ
+  have hC : MDifferentiableAt 𝓘(ℝ, E₃) I C y :=
+    (Riemannian.Exponential.contMDiff_hyperbolicComparison ĝ hĝ
       UniversalCover.basePoint i).mdifferentiableAt (by simp)
-  have hpd := UniversalCover.hasMFDerivAt_proj (I := I) (M := M) (e y)
-  have hd (u : E₃) : mfderiv 𝓘(ℝ, E₃) I (fun z => UniversalCover.proj (e z)) y u =
-      mfderiv 𝓘(ℝ, E₃) I (e : Hyperboloid E₃ → UniversalCover M) y u := by
-    have hc := (hpd.comp y hed.hasMFDerivAt).mfderiv
-    exact congrArg (fun L : E₃ →L[ℝ] E₃ => L u) hc
-  have hin := Riemannian.Exponential.hyperbolicComparison_inner ĝ hĝ
-    UniversalCover.basePoint (normalized_lifted_riemannOp g κ hκ hsec) i y v w
-  have hfin : Hyperboloid.riemannianMetric.inner y v w =
-      gN.inner (UniversalCover.proj (e y))
-        (mfderiv 𝓘(ℝ, E₃) I (fun z => UniversalCover.proj (e z)) y v)
-        (mfderiv 𝓘(ℝ, E₃) I (fun z => UniversalCover.proj (e z)) y w) := by
-    have hinner := congrArg
-      (fun f : Hyperboloid E₃ → UniversalCover M =>
-        gN.inner (UniversalCover.proj (f y))
-          (mfderiv 𝓘(ℝ, E₃) I f y v) (mfderiv 𝓘(ℝ, E₃) I f y w)) heq
-    have hderiv := congrArg₂
-      (fun a b : E₃ => gN.inner (UniversalCover.proj (e y)) a b) (hd v) (hd w)
-    exact (hderiv.trans (hinner.trans hin)).symm
-  exact hfin
+  have hD : mfderiv 𝓘(ℝ, E₃) I (fun z => UniversalCover.proj (C z)) y =
+      mfderiv 𝓘(ℝ, E₃) I C y :=
+    ((UniversalCover.hasMFDerivAt_proj (I := I) (M := M) (C y)).comp y
+      hC.hasMFDerivAt).mfderiv
+  let K : (Hyperboloid E₃ → UniversalCover M) → ℝ := fun f =>
+    gN.inner (UniversalCover.proj (f y))
+      (mfderiv 𝓘(ℝ, E₃) I (fun z => UniversalCover.proj (f z)) y v)
+      (mfderiv 𝓘(ℝ, E₃) I (fun z => UniversalCover.proj (f z)) y w)
+  have hCK : K C = Hyperboloid.riemannianMetric.inner y v w :=
+    (congrArg (fun L : E₃ →L[ℝ] E₃ =>
+      gN.inner (UniversalCover.proj (C y)) (L v) (L w)) hD).trans
+      (Riemannian.Exponential.hyperbolicComparison_inner ĝ hĝ
+        UniversalCover.basePoint (normalized_lifted_riemannOp g κ hκ hsec) i y v w)
+  exact ((congrArg K hFC).trans hCK).symm
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

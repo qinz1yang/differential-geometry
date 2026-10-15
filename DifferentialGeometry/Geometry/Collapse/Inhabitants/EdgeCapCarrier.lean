@@ -135,32 +135,34 @@ theorem capExample_coord_unit (x : E3) :
     (Φ.mfderivToContinuousLinearEquiv_coe (by simp) (x := x)).symm
   have hf : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ) ∞
       (Prod.fst : (ℝ × E2) → ℝ) := contMDiff_fst
-  have hg := gradientFun_pullbackCross
-    (capProductMetric capExampleEpsilon capExampleEpsilon_pos) Φ Prod.fst x
-    (hf.mdifferentiableAt (by decide))
   have hgrad : gradientFun capExampleMetric capThreeCoord x = L.symm U := by
-    rw [capExample_product_grad] at hg
-    change gradientFun capExampleMetric capThreeCoord x = L.symm U at hg
-    exact hg
-  rw [hgrad]
-  change (Diffeomorph.pullbackMetricCross
-    (capProductMetric capExampleEpsilon capExampleEpsilon_pos) Φ).inner x
-      (L.symm U) (L.symm U) = 1
-  rw [Diffeomorph.pullbackMetricCross_inner, hL]
-  change (capProductMetric capExampleEpsilon capExampleEpsilon_pos).inner (Φ x)
-    (L (L.symm U)) (L (L.symm U)) = 1
-  rw [L.apply_symm_apply U]
-  have hi : (capProductMetric capExampleEpsilon capExampleEpsilon_pos).inner (Φ x) U U =
-      U.1 * U.1 + (scaledCapMetric capExampleEpsilon capExampleEpsilon_pos).inner
-        (Φ x).2 U.2 U.2 :=
-    (capThree_physical_inner capExampleEpsilon capExampleEpsilon_pos (Φ x) U U).symm.trans
-      (capThree_physical_product capExampleEpsilon capExampleEpsilon_pos (Φ x) U U)
-  rw [hi]
-  change (1 : ℝ) * 1 +
-    (scaledCapMetric capExampleEpsilon capExampleEpsilon_pos).inner (Φ x).2 0 0 = 1
-  have hz := ((scaledCapMetric capExampleEpsilon capExampleEpsilon_pos).inner (Φ x).2
-    (0 : TangentSpace (𝓡 2) (Φ x).2)).map_zero
-  exact (congrArg (fun a : ℝ => 1 * 1 + a) hz).trans (by norm_num)
+    have hg := gradientFun_pullbackCross
+      (capProductMetric capExampleEpsilon capExampleEpsilon_pos) Φ Prod.fst x
+      (hf.mdifferentiableAt (by decide))
+    exact hg.trans (congrArg L.symm (capExample_product_grad (Φ x)))
+  have hunit : (capProductMetric capExampleEpsilon capExampleEpsilon_pos).inner
+      (Φ x) U U = 1 := by
+    have hi : (capProductMetric capExampleEpsilon capExampleEpsilon_pos).inner (Φ x) U U =
+        U.1 * U.1 + (scaledCapMetric capExampleEpsilon capExampleEpsilon_pos).inner
+          (Φ x).2 U.2 U.2 :=
+      (capThree_physical_inner capExampleEpsilon capExampleEpsilon_pos (Φ x) U U).symm.trans
+        (capThree_physical_product capExampleEpsilon capExampleEpsilon_pos (Φ x) U U)
+    have hz := ((scaledCapMetric capExampleEpsilon capExampleEpsilon_pos).inner (Φ x).2
+      (0 : TangentSpace (𝓡 2) (Φ x).2)).map_zero
+    exact hi.trans ((congrArg (fun a : ℝ => U.1 * U.1 + a) hz).trans (by norm_num [U]))
+  have hinner : capExampleMetric.inner x (L.symm U) (L.symm U) =
+      (capProductMetric capExampleEpsilon capExampleEpsilon_pos).inner (Φ x) U U := by
+    change (Diffeomorph.pullbackMetricCross
+      (capProductMetric capExampleEpsilon capExampleEpsilon_pos) Φ).inner x
+        (L.symm U) (L.symm U) = _
+    rw [Diffeomorph.pullbackMetricCross_inner, hL]
+    exact congrArg
+      (fun v : TangentSpace (𝓘(ℝ, ℝ).prod (𝓡 2)) (Φ x) =>
+        (capProductMetric capExampleEpsilon capExampleEpsilon_pos).inner (Φ x) v v)
+      (L.apply_symm_apply U)
+  exact (congrArg
+    (fun v : TangentSpace (𝓡 3) x => capExampleMetric.inner x v v) hgrad).trans
+      (hinner.trans hunit)
 
 theorem capExample_axis_nearest (x : E3) :
     dist x (capExampleAxis (capThreeCoord x)) =

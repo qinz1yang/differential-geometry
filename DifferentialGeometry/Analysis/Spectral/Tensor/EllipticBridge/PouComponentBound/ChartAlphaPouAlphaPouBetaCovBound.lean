@@ -132,9 +132,7 @@ theorem chart_α_pou_α_pou_β_raw_β_sq_le_chart_β_wkpNorm
   have hjLB_inv_pos : 0 < 1 / Φ.jacobianLowerBound := by positivity
   set Kchg : ℝ := (1 / Φ.jacobianLowerBound) ^ (1 / (2 : ℝ≥0∞).toReal)
     with hKchg_def
-  have hKchg_nn : 0 ≤ Kchg := by
-    rw [hKchg_def]
-    exact Real.rpow_nonneg hjLB_inv_pos.le _
+  have hKchg_nn : 0 ≤ Kchg := Real.rpow_nonneg hjLB_inv_pos.le _
   refine ⟨Kchg ^ 2, sq_nonneg _, ?_⟩
   intro T
   set F : M → ℝ := fun x =>
@@ -217,7 +215,8 @@ theorem chart_α_pou_α_pou_β_raw_β_sq_le_chart_β_wkpNorm
     rw [Measure.restrict_restrict hΩαβ_meas,
       show Ω_αβ ∩ EuclTargetα = Ω_αβ from
         Set.inter_eq_left.mpr hΩαβ_subset_target]
-  rw [h_LHS_eq_restrict_Ωαβ]
+  change (∫⁻ y in EuclTargetα, Fe y ∂(volume : Measure EuclN)) ≤ _
+  refine h_LHS_eq_restrict_Ωαβ.trans_le ?_
   have h_integrand_eq_on_Ωαβ : ∀ y ∈ Ω_αβ,
       Fe y =
         ENNReal.ofReal
@@ -264,8 +263,7 @@ theorem chart_α_pou_α_pou_β_raw_β_sq_le_chart_β_wkpNorm
         rw [extChartAt_source (I := I)]; exact hx_source_β)
     change ENNReal.ofReal (F x) = _
     rw [hF_def, h_comp_eq]
-  rw [setLIntegral_congr_fun hΩαβ_meas (fun y hy =>
-    h_integrand_eq_on_Ωαβ y hy)]
+  refine (setLIntegral_congr_fun hΩαβ_meas h_integrand_eq_on_Ωαβ).trans_le ?_
   have hPOUα_le_one : ∀ x : M, (chartAtlasPOU I M α : M → ℝ) x ≤ 1 :=
     fun x => (chartAtlasPOU I M).le_one α x
   have hPOUα_nn : ∀ x : M, 0 ≤ (chartAtlasPOU I M α : M → ℝ) x :=
@@ -300,7 +298,6 @@ theorem chart_α_pou_α_pou_β_raw_β_sq_le_chart_β_wkpNorm
         (eLpNorm (fun y => g_β (Φ.toFun y)) 2
             ((volume : Measure EuclN).restrict Ω_αβ)) ^ 2 := by
     have h_comp_cont : Continuous (fun y => g_β (Φ.toFun y)) := by
-      rw [hgβ_def]
       exact (tensorChartComp_contDiff (I := I) (M := M) g r s T β Idx Jdx).continuous.comp
         Φ.continuous_toFun
     have h_comp_meas : AEStronglyMeasurable (fun y => g_β (Φ.toFun y))
@@ -318,7 +315,6 @@ theorem chart_α_pou_α_pou_β_raw_β_sq_le_chart_β_wkpNorm
           ((volume : Measure EuclN).restrict Ω_αβ) ≤
         ENNReal.ofReal Kchg *
           eLpNorm g_β 2 ((volume : Measure EuclN).restrict Ω_βα) := by
-    rw [hKchg_def]
     exact Φ.eLpNorm_comp_toFun_le_const h_p_one h_p_ne_top hΩαβ_open g_β
   have h_meas_mono : (volume : Measure EuclN).restrict Ω_βα ≤
       (volume : Measure EuclN).restrict EuclTargetβ :=

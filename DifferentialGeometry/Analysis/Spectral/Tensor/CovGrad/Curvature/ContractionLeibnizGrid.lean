@@ -430,6 +430,49 @@ private lemma grid_four_factor_bound_lg (j : ℕ) (A B T : ℝ)
       rw [pow_succ]
       ring
 
+private lemma grid_step_scalar_bound_lg (kappa : ℕ → ℕ → ℝ)
+    (hkappa_nn : ∀ p r, 0 ≤ kappa p r) (p r j : ℕ)
+    (f : ℕ → ℝ) (hf : ∀ q, 0 ≤ f q) (A B : ℝ)
+    (hA : A ≤ (4 : ℝ) ^ j * gridWindowSum kappa (p + 1) r j *
+      ∑ q ∈ Finset.range ((p + 1) + j + 1), f q)
+    (hB : B ≤ (4 : ℝ) ^ j * gridWindowSum kappa p (r + 1) j *
+      ∑ q ∈ Finset.range (p + j + 1), f (q + 1)) :
+    (2 : ℝ) * A + (2 : ℝ) * B ≤
+      (4 : ℝ) ^ (j + 1) * gridWindowSum kappa p r (j + 1) *
+        ∑ q ∈ Finset.range (p + (j + 1) + 1), f q := by
+  have hK := gridWindowSum_nonneg hkappa_nn p r (j + 1)
+  have hsA : (∑ q ∈ Finset.range ((p + 1) + j + 1), f q) ≤
+      ∑ q ∈ Finset.range (p + (j + 1) + 1), f q := by
+    rw [show (p + 1) + j + 1 = p + (j + 1) + 1 by omega]
+  have hsB : (∑ q ∈ Finset.range (p + j + 1), f (q + 1)) ≤
+      ∑ q ∈ Finset.range (p + (j + 1) + 1), f q := by
+    simpa only [show p + j + 1 + 1 = p + (j + 1) + 1 by omega] using
+      sum_range_shift_le (p + j + 1) f (fun q _ => hf q)
+  have hprodA := mul_le_mul
+    (gridWindowSum_shift_le hkappa_nn p r j 1 0 le_rfl (Nat.zero_le _)) hsA
+    (Finset.sum_nonneg fun q _ => hf q) hK
+  have hprodB := mul_le_mul
+    (gridWindowSum_shift_le hkappa_nn p r j 0 1 (Nat.zero_le _) le_rfl) hsB
+    (Finset.sum_nonneg fun q _ => hf (q + 1)) hK
+  rw [mul_assoc] at hA hB ⊢
+  exact grid_four_factor_bound_lg j A B _
+    (hA.trans (mul_le_mul_of_nonneg_left hprodA (pow_nonneg (by norm_num) j)))
+    (hB.trans (mul_le_mul_of_nonneg_left hprodB (pow_nonneg (by norm_num) j)))
+
+omit [CompactSpace M] [BoundarylessManifold I M] [SigmaCompactSpace M] [CompleteSpace E] in
+omit [NeZero (Module.finrank ℝ E)] in
+private theorem riemannianFiberNormSq_iteratedCovGrad_add_le_lg
+    (g : SmoothRiemannianMetric I M) (r s j : ℕ)
+    (U V : SmoothCcTensor g r s) (x : M) :
+    riemannianFiberNormSq (I := I) (M := M) g r (s + j) x
+        ((iteratedCovGrad g r s j (U + V)).toSection x) ≤
+      (2 : ℝ) * riemannianFiberNormSq (I := I) (M := M) g r (s + j) x
+        ((iteratedCovGrad g r s j U).toSection x) +
+      (2 : ℝ) * riemannianFiberNormSq (I := I) (M := M) g r (s + j) x
+        ((iteratedCovGrad g r s j V).toSection x) := by
+  rw [iteratedCovGrad_add]
+  exact riemannianFiberNormSq_add_le (I := I) (M := M) g r (s + j) x _ _
+
 section GridInduction
 
 variable {kappa : ℕ → ℕ → ℝ} (hkappa_nn : ∀ p r, 0 ≤ kappa p r)
@@ -455,131 +498,46 @@ theorem riemannianFiberNormSq_iteratedCovGrad_diffCurvOp_grid (j : ℕ) :
   induction j with
   | zero =>
       intro p r W x
-      have hrhs : (4 : ℝ) ^ 0 * gridWindowSum kappa p r 0 *
-            ∑ q ∈ Finset.range (p + 0 + 1),
-              riemannianFiberNormSq (I := I) (M := M) g 0 (r + q) x
-                ((iteratedCovGrad g 0 r q W).toSection x) =
-          kappa p r * ∑ q ∈ Finset.range (p + 1),
-              riemannianFiberNormSq (I := I) (M := M) g 0 (r + q) x
-                ((iteratedCovGrad g 0 r q W).toSection x) := by
-        rw [pow_zero, one_mul, gridWindowSum_zero, Nat.add_zero]
-      rw [iteratedCovGrad_zero, hrhs]
-      exact hkappa p r W x
+      simpa only [iteratedCovGrad_zero, pow_zero, one_mul, gridWindowSum_zero,
+        Nat.add_zero] using hkappa p r W x
   | succ j ih =>
       intro p r W x
-      set K : ℝ := gridWindowSum kappa p r (j + 1) with hK_def
-      set S : ℝ := ∑ q ∈ Finset.range (p + (j + 1) + 1),
-        riemannianFiberNormSq (I := I) (M := M) g 0 (r + q) x
-          ((iteratedCovGrad g 0 r q W).toSection x) with hS_def
-      have hK_nn : 0 ≤ K := gridWindowSum_nonneg hkappa_nn p r (j + 1)
-      have hS_nn : 0 ≤ S := Finset.sum_nonneg fun q _ =>
-        riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 (r + q) x _
-      have hpow_nn : (0 : ℝ) ≤ (4 : ℝ) ^ j := by positivity
-      rw [show riemannianFiberNormSq (I := I) (M := M) g 0 ((r + p) + (j + 1)) x
-            ((iteratedCovGrad g 0 (r + p) (j + 1)
-              (diffCurvOp (I := I) (M := M) g hX hY p r W)).toSection x) =
+      have hB := ih p (r + 1) (covGrad (I := I) (M := M) g 0 r W) x
+      have hshift : (∑ q ∈ Finset.range (p + j + 1),
+          riemannianFiberNormSq (I := I) (M := M) g 0 ((r + 1) + q) x
+            ((iteratedCovGrad g 0 (r + 1) q (covGrad g 0 r W)).toSection x)) =
+          ∑ q ∈ Finset.range (p + j + 1),
+            riemannianFiberNormSq (I := I) (M := M) g 0 (r + (q + 1)) x
+              ((iteratedCovGrad g 0 r (q + 1) W).toSection x) :=
+        Finset.sum_congr rfl fun q _ =>
+          riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_lg g 0 r q W x
+      rw [hshift] at hB
+      have hscalar := grid_step_scalar_bound_lg kappa hkappa_nn p r j
+        (fun q => riemannianFiberNormSq (I := I) (M := M) g 0 (r + q) x
+          ((iteratedCovGrad g 0 r q W).toSection x))
+        (fun q => riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 (r + q) x _)
+        _ _ (ih (p + 1) r W x) hB
+      refine le_trans ?_ hscalar
+      have hcomm := riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_lg g 0 (r + p) j
+        (diffCurvOp (I := I) (M := M) g hX hY p r W) x
+      have hrec := congrArg
+        (fun U : SmoothCcTensor g 0 ((r + p) + 1) =>
           riemannianFiberNormSq (I := I) (M := M) g 0 (((r + p) + 1) + j) x
-            ((iteratedCovGrad g 0 ((r + p) + 1) j
-              (covGrad (I := I) (M := M) g 0 (r + p)
-                (diffCurvOp (I := I) (M := M) g hX hY p r W))).toSection x) from
-        (riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_lg g 0 (r + p) j
-          (diffCurvOp (I := I) (M := M) g hX hY p r W) x).symm]
-      rw [covGrad_diffCurvOp_eq g hX hY p r W, iteratedCovGrad_add]
-      refine (riemannianFiberNormSq_add_le (I := I) (M := M) g 0 (((r + p) + 1) + j) x
-          ((iteratedCovGrad g 0 ((r + p) + 1) j
-            (diffCurvOp (I := I) (M := M) g hX hY (p + 1) r W)).toSection x)
-          ((iteratedCovGrad g 0 ((r + p) + 1) j
-            (castRankCc_lg g 0 (by omega : (r + 1) + p = r + (p + 1))
-              (diffCurvOp (I := I) (M := M) g hX hY p (r + 1)
-                (covGrad (I := I) (M := M) g 0 r W)))).toSection x)).trans ?_
-      set kA : ℝ := gridWindowSum kappa (p + 1) r j with hkA_def
-      set kB : ℝ := gridWindowSum kappa p (r + 1) j with hkB_def
-      set sA : ℝ := ∑ q ∈ Finset.range ((p + 1) + j + 1),
-        riemannianFiberNormSq (I := I) (M := M) g 0 (r + q) x
-          ((iteratedCovGrad g 0 r q W).toSection x) with hsA_def
-      set sB : ℝ := ∑ q ∈ Finset.range (p + j + 1),
-        riemannianFiberNormSq (I := I) (M := M) g 0 (r + (q + 1)) x
-          ((iteratedCovGrad g 0 r (q + 1) W).toSection x) with hsB_def
-      have hA : riemannianFiberNormSq (I := I) (M := M) g 0 ((r + (p + 1)) + j) x
-            ((iteratedCovGrad g 0 (r + (p + 1)) j
-              (diffCurvOp (I := I) (M := M) g hX hY (p + 1) r W)).toSection x) ≤
-          (4 : ℝ) ^ j * (kA * sA) := by
-        refine (ih (p + 1) r W x).trans_eq ?_
-        rw [hkA_def, hsA_def, mul_assoc]
-      have hB0 := ih p (r + 1) (covGrad (I := I) (M := M) g 0 r W) x
-      have hBshift : gridWindowSum kappa p (r + 1) j *
-            ∑ q ∈ Finset.range (p + j + 1),
-              riemannianFiberNormSq (I := I) (M := M) g 0 ((r + 1) + q) x
-                ((iteratedCovGrad g 0 (r + 1) q (covGrad (I := I) (M := M) g 0 r W)).toSection x) =
-          kB * sB := by
-        rw [hkB_def, hsB_def]
-        congr 1
-        exact Finset.sum_congr rfl fun q _ => riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_lg g 0 r q W x
-      have hB : riemannianFiberNormSq (I := I) (M := M) g 0 (((r + 1) + p) + j) x
-            ((iteratedCovGrad g 0 ((r + 1) + p) j
-              (diffCurvOp (I := I) (M := M) g hX hY p (r + 1)
-                (covGrad (I := I) (M := M) g 0 r W))).toSection x) ≤
-          (4 : ℝ) ^ j * (kB * sB) := by
-        refine hB0.trans_eq ?_
-        rw [mul_assoc, ← hBshift]
-      have hkA_le : kA ≤ K := by
-        rw [hkA_def, hK_def]
-        exact gridWindowSum_shift_le hkappa_nn p r j 1 0 le_rfl (Nat.zero_le _)
-      have hkB_le : kB ≤ K := by
-        rw [hkB_def, hK_def]
-        exact gridWindowSum_shift_le hkappa_nn p r j 0 1 (Nat.zero_le _) le_rfl
-      have hsA_le : sA ≤ S := by
-        rw [hsA_def, hS_def]
-        exact le_of_eq (Finset.sum_congr
-          (by rw [show (p + 1) + j + 1 = p + (j + 1) + 1 from by omega])
-          (fun _ _ => rfl))
-      have hsB_le : sB ≤ S := by
-        rw [hsB_def, hS_def]
-        refine le_trans (sum_range_shift_le (p + j + 1)
-          (fun q => riemannianFiberNormSq (I := I) (M := M) g 0 (r + q) x
-            ((iteratedCovGrad g 0 r q W).toSection x))
-          (fun q _ => riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 (r + q) x _)) ?_
-        exact le_of_eq (Finset.sum_congr
-          (by rw [show (p + j + 1) + 1 = p + (j + 1) + 1 from by omega])
-          (fun _ _ => rfl))
-      have hkA_nn : 0 ≤ kA := gridWindowSum_nonneg hkappa_nn (p + 1) r j
-      have hkB_nn : 0 ≤ kB := gridWindowSum_nonneg hkappa_nn p (r + 1) j
-      have hsA_nn : 0 ≤ sA :=
-        Finset.sum_nonneg fun q _ => riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 (r + q) x _
-      have hsB_nn : 0 ≤ sB :=
-        Finset.sum_nonneg fun q _ =>
-          riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 (r + (q + 1)) x _
-      have hprodA : kA * sA ≤ K * S := mul_le_mul hkA_le hsA_le hsA_nn hK_nn
-      have hprodB : kB * sB ≤ K * S := mul_le_mul hkB_le hsB_le hsB_nn hK_nn
-      have hgoal : (2 : ℝ) * ((4 : ℝ) ^ j * (kA * sA)) +
-            (2 : ℝ) * ((4 : ℝ) ^ j * (kB * sB)) ≤
-          (4 : ℝ) ^ (j + 1) * (K * S) :=
-        grid_four_factor_bound_lg j _ _ _
-          (mul_le_mul_of_nonneg_left hprodA hpow_nn)
-          (mul_le_mul_of_nonneg_left hprodB hpow_nn)
-      have htarget : (4 : ℝ) ^ (j + 1) * (K * S) =
-          (4 : ℝ) ^ (j + 1) * gridWindowSum kappa p r (j + 1) *
-            ∑ q ∈ Finset.range (p + (j + 1) + 1),
-              riemannianFiberNormSq (I := I) (M := M) g 0 (r + q) x
-                ((iteratedCovGrad g 0 r q W).toSection x) := by
-        rw [hK_def, hS_def, mul_assoc]
-      rw [htarget] at hgoal
-      refine le_trans ?_ hgoal
-      have hb_eq : riemannianFiberNormSq (I := I) (M := M) g 0 (((r + p) + 1) + j) x
-            ((iteratedCovGrad g 0 ((r + p) + 1) j
-              (castRankCc_lg g 0 (by omega : (r + 1) + p = r + (p + 1))
-                (diffCurvOp (I := I) (M := M) g hX hY p (r + 1)
-                  (covGrad (I := I) (M := M) g 0 r W)))).toSection x) =
-          riemannianFiberNormSq (I := I) (M := M) g 0 (((r + 1) + p) + j) x
-            ((iteratedCovGrad g 0 ((r + 1) + p) j
-              (diffCurvOp (I := I) (M := M) g hX hY p (r + 1)
-                (covGrad (I := I) (M := M) g 0 r W))).toSection x) :=
-        riemannianFiberNormSq_iteratedCovGrad_castRankCc_lg g 0 (by omega : (r + 1) + p = r + (p + 1))
-          (diffCurvOp (I := I) (M := M) g hX hY p (r + 1)
-            (covGrad (I := I) (M := M) g 0 r W)) j x
-      rw [hb_eq]
-      exact add_le_add (mul_le_mul_of_nonneg_left hA (by norm_num))
-        (mul_le_mul_of_nonneg_left hB (by norm_num))
+            ((iteratedCovGrad g 0 ((r + p) + 1) j U).toSection x))
+        (covGrad_diffCurvOp_eq g hX hY p r W)
+      refine hcomm.symm.trans_le (hrec.trans_le ?_)
+      refine (riemannianFiberNormSq_iteratedCovGrad_add_le_lg g 0 ((r + p) + 1) j
+        (diffCurvOp (I := I) (M := M) g hX hY (p + 1) r W)
+        (castRankCc_lg g 0 (by omega : (r + 1) + p = r + (p + 1))
+          (diffCurvOp (I := I) (M := M) g hX hY p (r + 1) (covGrad g 0 r W))) x).trans_eq ?_
+      exact congrArg
+        (fun b : ℝ => (2 : ℝ) * riemannianFiberNormSq (I := I) (M := M) g 0
+          ((r + (p + 1)) + j) x
+          ((iteratedCovGrad g 0 (r + (p + 1)) j
+            (diffCurvOp (I := I) (M := M) g hX hY (p + 1) r W)).toSection x) + (2 : ℝ) * b)
+        (riemannianFiberNormSq_iteratedCovGrad_castRankCc_lg g 0
+          (by omega : (r + 1) + p = r + (p + 1))
+          (diffCurvOp (I := I) (M := M) g hX hY p (r + 1) (covGrad g 0 r W)) j x)
 
 end GridInduction
 

@@ -133,6 +133,23 @@ theorem flatBall_metricDerivNormSupOn_tendsto_zero :
   rw [h]
   exact tendsto_const_nhds
 
+private theorem flatBall_localStability_tendsto_of_zero
+    (t : ℕ → ℝ) (f : ℕ → ℝ → ℝ)
+    (ht : ∀ i, 0 ≤ t i) (hf : ∀ i u, f i u = 0) :
+    Tendsto (fun i : ℕ => sSup {r : ℝ | ∃ u ∈ Set.Icc (0 : ℝ) (t i), f i u = r})
+      atTop (𝓝 0) := by
+  convert (tendsto_const_nhds : Tendsto (fun _ : ℕ => (0 : ℝ)) atTop (𝓝 0)) using 1
+  funext i
+  trans sSup {(0 : ℝ)}
+  · congr 1
+    ext r
+    constructor
+    · rintro ⟨u, _hu, hr⟩
+      exact Set.mem_singleton_iff.mpr (hr.symm.trans (hf i u))
+    · intro hr
+      exact ⟨0, ⟨le_rfl, ht i⟩, (hf i 0).trans (Set.mem_singleton_iff.mp hr).symm⟩
+  · exact csSup_singleton (0 : ℝ)
+
 theorem flatBall_localStability_tendsto :
     ∀ A : Set (EuclideanSpace ℝ (Fin 3)), IsCompact A → ∀ m : ℕ, 4 ≤ m →
       Tendsto (fun i : ℕ => sSup {r : ℝ | ∃ u ∈ Set.Icc (0 : ℝ) (flatBallTime i),
@@ -142,20 +159,9 @@ theorem flatBall_localStability_tendsto :
             ((euclideanMetric (E := (EuclideanSpace ℝ (Fin 3)))).restrictOpen (ModelBall (flatBallRadius i))) = r})
         atTop (𝓝 0) := by
   intro A _ m _
-  convert (tendsto_const_nhds : Tendsto (fun _ : ℕ => (0 : ℝ)) atTop (𝓝 0)) using 1
-  funext i
-  trans sSup {(0 : ℝ)}
-  · congr 1
-    ext r
-    constructor
-    · rintro ⟨u, _hu, hr⟩
-      exact Set.mem_singleton_iff.mpr
-        (hr.symm.trans (metricDerivNormSupOn_flatBallSolution_eq_zero i A m u))
-    · intro hr
-      exact ⟨0, ⟨le_rfl, (flatBallTime_pos i).le⟩,
-        (metricDerivNormSupOn_flatBallSolution_eq_zero i A m 0).trans
-          (Set.mem_singleton_iff.mp hr).symm⟩
-  · exact csSup_singleton (0 : ℝ)
+  exact flatBall_localStability_tendsto_of_zero flatBallTime _
+    (fun i => (flatBallTime_pos i).le)
+    (fun i u => metricDerivNormSupOn_flatBallSolution_eq_zero i A m u)
 
 def flatBallRescale (i : ℕ) : ℝ := 1 + 1 / ((i : ℝ) + 1)
 

@@ -304,14 +304,14 @@ theorem exists_saddle_minimum_common_coordinates {f : M → ℝ}
   have hq0 : χ' true 0 = q := hχ'0 true
   have hpΞ : p ∈ Ξ.source := hp0 ▸ (hΞcrit false).1
   have hqΞ : q ∈ Ξ.source := hq0 ▸ (hΞcrit true).1
-  refine ⟨χₚ, χq, hχₚ0, hχₚp, hχq0, hχqq, hpn, hqn,
-    ε, a, b, s₀, δ, side, hε, hab, hδ, w, hw, hwc, hwO, τ, hτ, hτ₀, hτpos,
-    d, hd, hds, hdt, hheight, hrays, hcentral, hover, hfield,
-    κ, hκs, hκt, hκ, hκi, hκd, hκimage, hκinverse,
-    W₀, W₁, hW₀, hW₁, hWdisj, hWO, hga, hgb, hcritical,
-    D, hDi, hCs, hCf, hCimage, η, hη, hηδ, hηs, hκsmall, hCsmall,
-    Ξ, hΞO, hpΞ, hqΞ,
-    hwhole, hΞimage, ⟨Vreg, hVreg, hKreg, hregsub, hregmatch⟩,
+  refine ⟨χₚ, χq, hχₚ0, hχₚp, hχq0, hχqq, hpn, hqn, ?_⟩
+  refine ⟨ε, a, b, s₀, δ, side, hε, hab, hδ, w, hw, hwc, hwO, τ, hτ, hτ₀, hτpos, ?_⟩
+  refine ⟨d, hd, hds, hdt, hheight, hrays, hcentral, hover, hfield, ?_⟩
+  refine ⟨κ, hκs, hκt, hκ, hκi, hκd, hκimage, hκinverse, ?_⟩
+  refine ⟨W₀, W₁, hW₀, hW₁, hWdisj, hWO, hga, hgb, hcritical, ?_⟩
+  refine ⟨D, hDi, hCs, hCf, hCimage, η, hη, hηδ, hηs, hκsmall, hCsmall, ?_⟩
+  refine ⟨Ξ, hΞO, hpΞ, hqΞ, hwhole, hΞimage,
+    ⟨Vreg, hVreg, hKreg, hregsub, hregmatch⟩,
     θ, hθ, (hθle false).trans (hwη false), ?_⟩
   intro i
   have hzinv : (χ' i).symm (x i) = z i :=

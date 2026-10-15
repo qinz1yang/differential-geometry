@@ -228,16 +228,20 @@ theorem dirichletDriftSubPotentialFormOnIcc_aestronglyMeasurable
     AEStronglyMeasurable
       (fun t => dirichletDriftSubPotentialFormOnIcc q Y a T t u v)
       (timeMeasure T) := by
-  apply AEStronglyMeasurable.clm_apply₂_of_denseRange
+  refine AEStronglyMeasurable.clm_apply₂_of_denseRange
     (denseRange_smoothToLpDirichlet q)
-    (denseRange_smoothToH1ComplDirichlet q)
+    (denseRange_smoothToH1ComplDirichlet q) ?_ u v
   intro u₀ v₀
-  unfold timeMeasure
-  have hraw := continuousOn_dirichletDriftSubPotentialForm_smooth
-    q Y a hY ha u₀ v₀
-  refine (hraw.aestronglyMeasurable measurableSet_Icc).congr ?_
-  filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
-  rw [dirichletDriftSubPotentialFormOnIcc_eq q Y a ht]
+  have hcut : ContinuousOn
+      (fun t => dirichletDriftSubPotentialFormOnIcc q Y a T t
+        (smoothToLpDirichlet q u₀) (smoothToH1ComplDirichlet q v₀))
+      (Icc (0 : ℝ) T) := by
+    refine (continuousOn_dirichletDriftSubPotentialForm_smooth
+      q Y a hY ha u₀ v₀).congr ?_
+    intro t ht
+    dsimp only
+    rw [dirichletDriftSubPotentialFormOnIcc_eq q Y a ht]
+  exact hcut.aestronglyMeasurable measurableSet_Icc
 
 theorem dirichletDriftSubPotentialOnIcc_apply_aestronglyMeasurable
     (q : SmoothRiemannianMetric (I_half n) M)

@@ -50,16 +50,17 @@ theorem isLRegularizedJacobi_mfderiv_of_contMDiffOn (S : SolutionOn (I := I) (M 
       (fun r => mfderiv 𝓘(ℝ, P) I (fun Z => β (Z, r)) Z₀ B) K := by
   intro s hs
   let f : ℝ → ℝ → M := fun u r => β (Z₀ + u • B, r)
-  have hparam : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) ∞
+  have hparam : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) 3
       (fun q : ℝ × ℝ => (Z₀ + q.1 • B, q.2)) (0, s) :=
     ((contMDiff_const.add (contMDiff_fst.smul contMDiff_const)).prodMk contMDiff_snd).contMDiffAt
-  have hβat : ContMDiffAt (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) I ∞ β (Z₀ + (0 : ℝ) • B, s) := by
+  have hβat : ContMDiffAt (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) I 3 β (Z₀ + (0 : ℝ) • B, s) := by
     rw [zero_smul, add_zero]
-    exact (hβ (Z₀, s) ⟨hZ₀, hs⟩).contMDiffAt ((hV.prod hK).mem_nhds ⟨hZ₀, hs⟩)
+    exact ((hβ (Z₀, s) ⟨hZ₀, hs⟩).contMDiffAt
+      ((hV.prod hK).mem_nhds ⟨hZ₀, hs⟩)).of_le (by
+        change (↑(3 : ENat) : WithTop ENat) ≤ ↑(⊤ : ENat)
+        exact WithTop.coe_le_coe.mpr le_top)
   have hf : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I 3 (fun q : ℝ × ℝ => f q.1 q.2) (0, s) :=
-    (hβat.comp (0, s) hparam).of_le (by
-      change (↑(3 : ENat) : WithTop ENat) ≤ ↑(⊤ : ENat)
-      exact WithTop.coe_le_coe.mpr le_top)
+    hβat.comp (0, s) hparam
   have hnear : ∀ᶠ u in 𝓝 (0 : ℝ), Z₀ + u • B ∈ V := by
     have hc : Continuous fun u : ℝ => Z₀ + u • B := by fun_prop
     exact hc.continuousAt.preimage_mem_nhds (by simpa using hV.mem_nhds hZ₀)
@@ -68,8 +69,10 @@ theorem isLRegularizedJacobi_mfderiv_of_contMDiffOn (S : SolutionOn (I := I) (M 
           (fun r => lVelocity (I := I) (f u) r) s =
         lRegularizedAccel S T s (f u s) (lVelocity (I := I) (f u) s) := by
     filter_upwards [hnear] with u hu
-    exact (hgeo _ hu s hs).2.2.2
-  have hraw := lRegularizedVar_jacobiAt (I := I) S T f s hf hgeoNear
+    exact (hgeo (Z₀ + u • B) hu s hs).2.2.2
+  have hraw : HasLRegularizedJacobiAt S T (f 0)
+      (fun r => lVelocity (I := I) (fun u => f u r) 0) s :=
+    lRegularizedVar_jacobiAt (I := I) S T f s hf hgeoNear
   refine HasLRegularizedJacobiAt.congr_of_eqOn S T _ _ s K hK hs (fun r _ => ?_)
     (fun r hr => ?_) hraw
   · simp only [f, zero_smul, add_zero]

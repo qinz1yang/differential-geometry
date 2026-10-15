@@ -170,17 +170,17 @@ theorem exists_local_ancient_flow_compactness_of_localStaircaseFrontier_and_exte
               let _ : IsManifold I ∞
                 (MetricSourceDomain (I := I) (Phi.atTime (L := L) t) k) := D.smooth
               D.referenceMetric = D.limitMetric) := by
-  obtain ⟨P, hdom, _href, hconn⟩ :=
+  have hzero : AncientZeroBallJetBound (I := I) X :=
+    ancientZeroBallJetBound_of_local_curvature_bound (I := I) X hD hcomplete hdim
+      hlocal hlower
+  obtain ⟨P, hP⟩ :=
     exists_metricCompactLimit_atZero_of_localStaircaseFrontier (I := I) X hD hcomplete
-      hconnected hinj
-      (ancientZeroBallJetBound_of_local_curvature_bound (I := I) X hD hcomplete hdim
-        hlocal hlower)
-      hseed
-  obtain ⟨phi, hphi, L, Phi, he⟩ := hext P hdom hconn
+      hconnected hinj hzero hseed
+  obtain ⟨phi, hphi, L, Phi, he⟩ := hext P hP.1 hP.2.2
   refine ⟨L, phi, hphi, Phi, ?_, he.slice_complete, fun t ht => ?_⟩
   · exact Eq.subst (motive := fun Q : PointedRiemannianManifold.{u, uE, uH} (I := I) =>
       let _ : TopologicalSpace Q.M := Q.topology
-      ConnectedSpace Q.M) he.atTime_zero.symm hconn
+      ConnectedSpace Q.M) he.atTime_zero.symm hP.2.2
   · exact exists_metricConvergenceData_canonicalSourceData (I := I)
       (Phi.atTime (L := L) t) (he.slice_convergence t ht)
 

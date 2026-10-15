@@ -140,6 +140,15 @@ theorem PartialDiffeomorphMetricApproximation.trans_forward
         (_root_.PartialDiffeomorph.trans (I := I) Φ Φ' : M → P) g h') := by
   let _ := hSigmaCompactN
   classical
+  have hnorm (g₀ : SmoothRiemannianMetric I M)
+      (T : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H)
+        (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2) (a : ℕ) (x : M) :
+      tensor02CovDerivNormWith (I := I) a T g₀ g₀ x =
+        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g₀ x (2 + a)
+          (iterCov (I := I) g₀ 2 T a x)) := by
+    obtain ⟨basis, hON⟩ := Tensor0SBundle.exists_orthonormal_basis (I := I) g₀ x
+    exact tensor02CovDerivNormWith_eq_iterCov (I := I) T g₀ a basis
+      (Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g₀ basis hON)
   set Ψ := _root_.PartialDiffeomorph.trans (I := I) Φ Φ' with hΨdef
   have hsrcU : (U₁ : Set M) ⊆ Ψ.source := by
     intro y hy
@@ -314,11 +323,7 @@ theorem PartialDiffeomorphMetricApproximation.trans_forward
     have hsub := iterCov_sub (I := I) g 2 D₁.forward.pullback
       (Tensor0SBundle.metricTensorField (I := I) g) (r' + 1)
     rw [hδ₀def, hsub, iterCov_metric_zero, sub_zero]
-    obtain ⟨basis, hON⟩ :=
-      DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-    have hinv := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
-      (I := I) g basis hON
-    rw [← tensor02CovDerivNormWith_eq_iterCov (I := I) D₁.forward.pullback g (r' + 1) basis hinv]
+    rw [← hnorm g D₁.forward.pullback (r' + 1) x]
     calc tensor02CovDerivNormWith (I := I) (r' + 1) D₁.forward.pullback g g x
         ≤ ε := D₁.forward.cov_deriv_small (r' + 1) (by omega) hrp x (hKGU (hVKG hxV))
       _ ≤ ε₀ := hεε₀
@@ -326,12 +331,7 @@ theorem PartialDiffeomorphMetricApproximation.trans_forward
       Real.sqrt (Tensor0SBundle.normSq0S (I := I) G₁ x (2 + j)
         (iterCov (I := I) G₁ 2 (Tensor0SBundle.metricTensorField (I := I) g) j x)) ≤ ε₀ := by
     intro hNV x hxV j hj1 hjp
-    obtain ⟨basis, hON⟩ :=
-      DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) G₁ x
-    have hinv := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
-      (I := I) G₁ basis hON
-    rw [← tensor02CovDerivNormWith_eq_iterCov (I := I)
-      (Tensor0SBundle.metricTensorField (I := I) g) G₁ j basis hinv]
+    rw [← hnorm G₁ (Tensor0SBundle.metricTensorField (I := I) g) j x]
     rw [hgKtow hNV j x hxV]
     calc tensor02CovDerivNormWith (I := I) j D₁.reverse.pullback h h ((Φ : M → N) x)
         ≤ ε := D₁.reverse.cov_deriv_small j hj1 hjp ((Φ : M → N) x)
@@ -341,11 +341,7 @@ theorem PartialDiffeomorphMetricApproximation.trans_forward
       Real.sqrt (Tensor0SBundle.normSq0S (I := I) G₁ x (2 + k)
         (iterCov (I := I) G₁ 2 δ₁ k x)) ≤ ε' := by
     intro hNV x hxV k hkp
-    obtain ⟨basis, hON⟩ :=
-      DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) G₁ x
-    have hinv := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
-      (I := I) G₁ basis hON
-    rw [← tensor02CovDerivNormWith_eq_iterCov (I := I) δ₁ G₁ k basis hinv]
+    rw [← hnorm G₁ δ₁ k x]
     rw [hδ₁tow hNV k x hxV]
     have hΦxK₂ : (Φ : M → N) x ∈ (K₂ : Set N) :=
       himg (Set.mem_image_of_mem _ (hKGU (hVKG hxV)))
@@ -443,11 +439,7 @@ theorem PartialDiffeomorphMetricApproximation.trans_forward
       change Tensor0SBundle.Tensor0SSpace.eval
         (iterCov (I := I) g 2 (P₁ - D₁.forward.pullback) (a' + 1) x) slots = 0 at hz
       rw [hz, sub_zero]
-    obtain ⟨basis, hON⟩ :=
-      DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-    have hinv := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
-      (I := I) g basis hON
-    rw [tensor02CovDerivNormWith_eq_iterCov (I := I) P'' g (a' + 1) basis hinv, hdecI]
+    rw [hnorm g P'' (a' + 1) x, hdecI]
     exact hCp x hxV (a' + 1) (by omega) hap
   have hc0P'' : ∀ x ∈ K,
       metricTensorErrorNorm (I := I) P'' g x ≤ ε + ε' * (1 + ε₀) := by
@@ -477,20 +469,20 @@ theorem PartialDiffeomorphMetricApproximation.trans_forward
     have ht1 : Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 2 (δ₁ x))
         ≤ (1 + ε₀) * ε' := by
       have hMUE : MetricUniformEquivalentOn (I := I) (V : Set M) G₁ g (1 + ε₀) :=
-        ⟨by linarith, fun y hy v => hequivF5 y hy v⟩
+        ⟨le_add_of_nonneg_right hε₀0, fun y hy v => hequivF5 y hy v⟩
       have hcompn := MetricUniformEquivalentOn.sqrt_normSq0S_le (I := I) hMUE hxV (δ₁ x)
       have hG₁δ : Real.sqrt (Tensor0SBundle.normSq0S (I := I) G₁ x 2 (δ₁ x)) ≤ ε' := by
         have h := hδ₁F5 ⟨⟨x, hxV⟩⟩ x hxV 0 (Nat.zero_le p)
         change Real.sqrt (Tensor0SBundle.normSq0S (I := I) G₁ x 2 (δ₁ x)) ≤ ε' at h
         exact h
       have hsq : Real.sqrt ((1 + ε₀) ^ 2) = 1 + ε₀ := by
-        rw [Real.sqrt_sq (by linarith)]
+        rw [Real.sqrt_sq (add_nonneg zero_le_one hε₀0)]
       calc Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 2 (δ₁ x))
           ≤ Real.sqrt ((1 + ε₀) ^ 2)
             * Real.sqrt (Tensor0SBundle.normSq0S (I := I) G₁ x 2 (δ₁ x)) := hcompn
         _ = (1 + ε₀) * Real.sqrt (Tensor0SBundle.normSq0S (I := I) G₁ x 2 (δ₁ x)) := by
             rw [hsq]
-        _ ≤ (1 + ε₀) * ε' := mul_le_mul_of_nonneg_left hG₁δ (by linarith)
+        _ ≤ (1 + ε₀) * ε' := mul_le_mul_of_nonneg_left hG₁δ (add_nonneg zero_le_one hε₀0)
     calc Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 2 (δ₀ x + δ₁ x))
         ≤ Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 2 (δ₀ x))
           + Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 2 (δ₁ x)) := htri
@@ -502,7 +494,10 @@ theorem PartialDiffeomorphMetricApproximation.trans_forward
   have hCm0 : (0 : ℝ) ≤ max C 2 := le_trans hC0 (le_max_left _ _)
   have hC_le : C ≤ max C 2 := le_max_left _ _
   have h1ε₀le : 1 + ε₀ ≤ max C 2 := by
-    have htwo : 1 + ε₀ ≤ 2 := by nlinarith [hε₀2ε, hε2]
+    have htwo : 1 + ε₀ ≤ 2 := by
+      calc
+        1 + ε₀ ≤ 1 + 1 := add_le_add (le_refl 1) hε₀1
+        _ = 2 := by norm_num
     exact htwo.trans (le_max_right _ _)
   have hlb' : ε₀ + ε' * max C 2 ≤ ε'' := by
     rw [hε₀def]

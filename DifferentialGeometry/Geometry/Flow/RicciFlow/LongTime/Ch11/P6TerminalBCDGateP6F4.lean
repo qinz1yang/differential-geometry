@@ -38,6 +38,13 @@ universe u
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open ObservedHistory
 
+private theorem radius_le_of_four_mul_le_gate_P6F4 (rad l s : ℝ) (hs : 0 < s)
+    (h : 4 * rad ≤ l) : 2 * rad / s ≤ l / (2 * s) := by
+  apply (div_le_div_iff₀ hs (mul_pos two_pos hs)).mpr
+  calc
+    (2 * rad) * (2 * s) = (4 * rad) * s := by ring
+    _ ≤ l * s := mul_le_mul_of_nonneg_right h hs.le
+
 /-- **FOOT3 gate 孪生（`_P6F4`，PROVISIONAL：binder 同 FOOT3）**：`hlocBCD_of_localSupplies_P6F3` 逐字，
 `hkappaL` binder 与结论前缀多 gate 块（`2 < Tn`、nr 兼容（`q.neckRadius (4·/3)` 形）、top gate `hdσ`）；
 证明逐字，只在 `intro` 与 `hkappaL` 调用处多传 `hTn2 hnrS hdσ`。 -/
@@ -417,12 +424,12 @@ theorem hlocBCD_of_localSupplies_gate_P6F4 {P : OrientedThreeStage.{u}} {g : P.M
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hQ, hΛ, hζ₀, hBw, hmain⟩ :=
     RetainedCoreHistory.terminal_scalar_bound_local_P6F3 hεle κ C1 C2 hκ Cder Cgrad hphi A hA
       (max 4 Cg)
-  refine ⟨2 * Q, by positivity, ?_⟩
+  refine ⟨2 * Q, mul_pos two_pos (zero_lt_one.trans_le hQ), ?_⟩
   intro ind c hc Kh Tn pT hTc aSeed haT hclock hone hsm hvol hTn2 hnrS seedTrace σ y R hsT has L
       hRdef
     hRpos hRr hL hsel hgood haS hTnS hroom hradii hdσ i hi
   have hrad : (0 : ℝ) < max (2 * Rad) 1 := lt_max_of_lt_right one_pos
-  have h3B : (0 : ℝ) < 3 * Bw := by positivity
+  have h3B : (0 : ℝ) < 3 * Bw := mul_pos (by norm_num) hBw
   have hrec := hrecords Rrad ζ₀ (3 * Bw) Dcap hζ₀
     ind c hc Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y R hsT has L
     hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii i hi
@@ -463,8 +470,7 @@ theorem hlocBCD_of_localSupplies_gate_P6F4 {P : OrientedThreeStage.{u}} {g : P.M
   have h2 : (i k).castSucc ≤ (Kh k).activeStage (Tn k) :=
     (Kh k).le_activeStage (Tn k) (i k).castSucc
       (hcs.le.trans (hσs.symm.le.trans hσT))
-  have hRx : metricScalarAt ((Kh k).event (i k)).terminal.metric
-      ⟨p', hcross.mem_terminalRegularRegion ((Kh k).event (i k))⟩ = R k :=
+  have hRx :=
     (MetricCutCapEvent.RegularCrossing.scalar_eq ((Kh k).event (i k))
       (p := ⟨p', hcross.mem_terminalRegularRegion ((Kh k).event (i k))⟩) hcross).trans
       ((hRdef k).trans ((Kh k).scalar_eq_of_heq_P6BT (i k) (hi k) hq)).symm
@@ -473,13 +479,11 @@ theorem hlocBCD_of_localSupplies_gate_P6F4 {P : OrientedThreeStage.{u}} {g : P.M
   have hCgq : Cg * R k ≤ max 4 Cg * R k :=
     mul_le_mul_of_nonneg_right (le_max_right _ _) hRk.le
   have hqpos : 0 < max 4 Cg * R k := mul_pos (lt_max_of_lt_left (by norm_num)) hRk
-  have hr : 2 * Rad / Real.sqrt (R k) ≤ L k / (2 * Real.sqrt (R k)) := by
-    rw [div_le_div_iff₀ hsR (by positivity)]
-    have h4 : 4 * Rad ≤ L k := (le_max_left _ _).trans hLk
-    calc
-      (2 * Rad) * (2 * Real.sqrt (R k)) = (4 * Rad) * Real.sqrt (R k) := by ring
-      _ ≤ L k * Real.sqrt (R k) := mul_le_mul_of_nonneg_right h4 hsR.le
-  have hδ : 0 < L k / (2 * Real.sqrt (R k)) := by positivity
+  have hr : 2 * Rad / Real.sqrt (R k) ≤ L k / (2 * Real.sqrt (R k)) :=
+    radius_le_of_four_mul_le_gate_P6F4 Rad (L k) (Real.sqrt (R k)) hsR
+      ((le_max_left _ _).trans hLk)
+  have hδ : 0 < L k / (2 * Real.sqrt (R k)) :=
+    div_pos hLpos (mul_pos two_pos hsR)
   have hCN := RetainedCoreHistory.eventually_witness_of_hwin_P6BT
     ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)) (i k) (haT k) (seedTrace k) (hsT k)
     (has k) (hi k) (y k) hRk hLpos haσ (hgood k) h1 h2 p' (hmk p' q hq hcross h1 h2 _ hδ) hr hq4
@@ -499,7 +503,8 @@ theorem hlocBCD_of_localSupplies_gate_P6F4 {P : OrientedThreeStage.{u}} {g : P.M
   exact hmain ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)) (i k) T₀ records hcan hRr'
     hord hacc hpk ⟨p', hcross.mem_terminalRegularRegion ((Kh k).event (i k))⟩ (R k)
     (max 4 Cg * R k) (ρ k) hRx hRk hqpos le_rfl
-    (by linarith only [hR4, hΛ]) hΛt hρk
+    ((mul_le_mul_of_nonneg_right (by norm_num : (2 : ℝ) ≤ 4)
+      (zero_le_one.trans hΛ)).trans hR4) hΛt hρk
     (hT₀.trans (sub_le_sub_right hσs.le _))
     (hdk'.mono fun t ht first hfl z' hz' B i' hf hij v' hv' hwin hqv =>
       ht.1 first hfl z' (hball t z' hz') B i' hf hij v' hv' hwin (lt_of_le_of_lt hCgq hqv))

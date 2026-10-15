@@ -68,10 +68,8 @@ theorem exists_flat_cover_metric_CPF3 {n : ℕ} (hn : Module.finrank ℝ E = n)
         ((e.symm.toDiffeomorph.contMDiff x).mdifferentiableAt (by simp))
       rw [e.symm.mfderiv_eq] at hc
       exact congrArg (fun D => D z) hc
-    change g.inner (F (e.symm x)) (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I p x v)
-      (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I p x w) = inner ℝ v w
-    rw [hD v, hD w, hmetricF]
-    exact o.symm.inner_map_map v w
+    exact (congrArg₂ (fun u z : TangentSpace I (p x) => g.inner (p x) u z) (hD v) (hD w)).trans
+      ((hmetricF (e.symm x) (e.symm v) (e.symm w)).trans (o.symm.inner_map_map v w))
   exact ⟨p, hl, hcovF.comp_homeomorph e.symm.toHomeomorph,
     hsurjF.comp e.symm.surjective, hmetric⟩
 

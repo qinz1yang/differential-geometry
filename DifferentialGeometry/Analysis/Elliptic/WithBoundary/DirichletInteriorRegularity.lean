@@ -16,6 +16,16 @@ open DifferentialGeometry.Analysis.Parabolic.Dirichlet
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open DifferentialGeometry.Integral.Measure
 
+private theorem coordinateFlux_component_eq {d : ℕ} [NeZero d]
+    (a : Matrix (Fin d) (Fin d) ℝ) (v : EuclideanSpace ℝ (Fin d))
+    (b : Fin d → Fin d → ℝ) (w : Fin d → ℝ)
+    (ha : ∀ j i, a j i = b i j) (hw : ∀ i, w i = v i) (j : Fin d) :
+    Finset.univ.sum (fun i => w i * b i j) = DeGiorgi.matMulE a v j := by
+  simp only [DeGiorgi.matMulE_apply, Matrix.mulVec, dotProduct]
+  exact Finset.sum_congr rfl fun i _ =>
+    (mul_comm _ _).trans
+      (congrArg₂ (fun a b : ℝ => a * b) (ha j i).symm (hw i))
+
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]
@@ -80,17 +90,15 @@ theorem memWkp_chartInverse_dirichletLaplacianDomain_of_source
     · filter_upwards [ae_all_iff.mpr hgrad, ae_restrict_mem hΩ.measurableSet] with z hz hzm
       apply PiLp.ext
       intro j
-      simp only [DeGiorgi.matMulE_apply, Matrix.mulVec, dotProduct]
-      apply Finset.sum_congr rfl
-      intro i _
-      have hcoeff : A.a z j i =
-          densityOnEuclid q α z * invGramOnEuclid q α i j z :=
-        (congrArg (fun a => a z j i) hA).trans
-          ((hB z (subset_closure hzm) j i).trans
-            (congrArg (fun x : ℝ => densityOnEuclid q α z * x)
-              (invGramOnEuclid_symm_of_mem q α j i (htarget (subset_closure hzm)))))
-      exact (mul_comm _ _).trans
-        (congrArg₂ (fun a b : ℝ => a * b) hcoeff.symm (hz i))
+      exact coordinateFlux_component_eq (A.a z) (hu.weakGrad z)
+        (fun i j => densityOnEuclid q α z * invGramOnEuclid q α i j z)
+        (fun i => D i (u : H1ComplDirichlet q) z)
+        (fun j i =>
+          (congrArg (fun a => a z j i) hA).trans
+            ((hB z (subset_closure hzm) j i).trans
+              (congrArg (fun x : ℝ => densityOnEuclid q α z * x)
+                (invGramOnEuclid_symm_of_mem q α j i (htarget (subset_closure hzm))))))
+        hz j
   have hfm : MemWkp m 2 f Ω := by
     simpa only [f, neg_one_mul, smul_eq_mul] using
       hf.const_smul h12 hΩ (-1 : ℝ)
@@ -98,7 +106,8 @@ theorem memWkp_chartInverse_dirichletLaplacianDomain_of_source
     hΩ hu hfm.memLp).mpr hdiv
   exact DeGiorgi.memWkp_add_two_of_bilinFormOfCoeff_eq_integral m
     hΩ hV hVc hVΩ hu hfm hweak B one_ne_zero
-    (fun z hz i j => by rw [hA]; simp only [one_mul])
+    (fun z _ i j => by
+      simpa only [one_mul] using congrArg (fun a => a z i j) hA)
 
 theorem memWkp_chartInverse_dirichletLaplacianDomain
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω V : Set EuStd}

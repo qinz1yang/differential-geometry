@@ -41,6 +41,17 @@ private theorem fderiv_prod_right_apply {f : Z × E → F} {p : Z × E}
 
 end
 
+private theorem weak_gradient_equation_of_scalar_identities
+    {lhs flux main error div lower lowerSource correction source : ℝ}
+    (hcomm : lhs = flux + lower + correction)
+    (hsplit : flux = main + error)
+    (hdiv : error = -div)
+    (hlower : lower = -lowerSource)
+    (hsource : source = div + lowerSource - correction) :
+    lhs = main - source := by
+  rw [hcomm, hsplit, hdiv, hlower, hsource]
+  ring
+
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]
@@ -235,7 +246,7 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation
       simp only [f, sub_mul, add_mul]
       rw [integral_sub hsumint (hint _ hC), integral_add (hint _ (Lp.memLp Fdiv)) (hint _ (Lp.memLp Flower))]
     change (∫ p, ρ p * V k p * fderiv ℝ φ p (1, 0) ∂ν) = _
-    linarith only [hb, hsum', hdiv', hlower, hFeq]
+    exact weak_gradient_equation_of_scalar_identities hb hsum' hdiv' hlower hFeq
   choose F hF using hex
   exact ⟨R, H, F, hR, hH, hHsym, hF⟩
 

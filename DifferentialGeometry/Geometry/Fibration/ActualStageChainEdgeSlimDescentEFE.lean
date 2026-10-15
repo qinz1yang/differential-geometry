@@ -123,7 +123,7 @@ theorem edge_slim_face_descent_EFE
           ∀ z : X, F z = hh ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection
             (C.toChain.E z)) := by
   obtain ⟨U, h, a, hUo, hfU, hUM, hh, hsurj, hlev, hside, ha, hha⟩ :=
-    C.slim_free_end_tube_descent_EFE hεr D₃ hy hyC
+    C.slim_free_end_tube_descent_EFE (P := P) hεr D₃ hy hyC
   have hS : C.slimPiece_ZSP35 K₃.carrier ∩ U = {x | x ∈ U ∧ h x ≤ 0} := by
     rw [hSD, inter_comm]
     exact hside

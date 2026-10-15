@@ -36,13 +36,11 @@ theorem torRegPeriods_plane_ge_OFC {D : ClosedEarlyData} {T : ClosedThresholdsV4
     (R : ClosedRegisterV4 D T) (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C D))
     (hlc : T.lc18 ≤ threeSplittingExclusionThreshold.{0, 0}) :
     404 * 1 ≤ planePeriod_FXC1 (torRegPeriods_OFC R.later.excl.β₂ R.later.β₂_pos) := by
-  obtain ⟨h0, h7, -⟩ := R.torus_numbers_OFC hT hlc
-  rw [R.β_two_VAL6] at h0 h7
-  have hp := torRegPeriods_plane_OFC R.later.β₂_pos
-  have h8 : 404 * 1 ≤ 8 * 1 / R.later.excl.β₂ := by
-    rw [le_div_iff₀ h0]
-    nlinarith
-  linarith
+  have h7 := (R.torus_numbers_OFC hT hlc).2.1
+  rw [R.β_two_VAL6] at h7
+  refine le_trans ?_ (torRegPeriods_plane_OFC R.later.β₂_pos)
+  apply (le_div_iff₀ R.later.β₂_pos).2
+  linarith only [h7]
 
 /-- **The geodesic test of the register torus has a witness at the origin centre.** -/
 theorem torRegTest_witness_OFC {D : ClosedEarlyData} {T : ClosedThresholdsV4 D}

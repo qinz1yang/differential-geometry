@@ -355,20 +355,16 @@ private theorem nemytskii_solution_const
   have h_compact := tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2
   set M₀ := ‖Nfun (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖ with hM₀def
   have hM₀ : 0 ≤ M₀ := norm_nonneg _
-  have hM₀D : M₀ ≤ D := by simpa only [hM₀def] using hzero
-  have hD1pos : 0 < D + 1 := by linarith only [hD]
+  have hM₀D : M₀ ≤ D := hzero
+  have hD1pos : 0 < D + 1 := add_pos_of_nonneg_of_pos hD zero_lt_one
   set ρ : ℝ := 1 / (16 * ((C₁ : ℝ) + 1)) with hρdef
   have hC₁p : (0 : ℝ) < 16 * ((C₁ : ℝ) + 1) := by positivity
-  have hρpos : 0 < ρ := by rw [hρdef]; positivity
+  have hρpos : 0 < ρ := one_div_pos.mpr hC₁p
   set T₀ : ℝ := min 1 (min (1 / (64 * ((C₂ : ℝ) + 1) ^ 2))
     ((ρ / (2 * (D + 1))) ^ 2)) with hT₀def
-  have hT₀pos : 0 < T₀ := by
-    refine lt_min one_pos (lt_min ?_ ?_)
-    · positivity
-    · have : 0 < ρ / (2 * (D + 1)) := by positivity
-      positivity
+  have hT₀pos : 0 < T₀ := nemytskiiExistenceTime_pos C₁ C₂ hD
   refine ⟨T₀, ?_, hT₀pos, ?_⟩
-  · rw [hT₀def, hρdef]
+  · rfl
   intro T hT hTT₀ hT1
   have hT_le1 : T ≤ 1 := hT1
   have hT_lo : T ≤ 1 / (64 * ((C₂ : ℝ) + 1) ^ 2) :=
@@ -391,14 +387,14 @@ private theorem nemytskii_solution_const
       have hc1 : (0:ℝ) ≤ (C₁:ℝ) := C₁.coe_nonneg
       have h0 : (0:ℝ) ≤ 1 + T := by linarith only [hT]
       have hsqrt2 : Real.sqrt (1 + T) ≤ 2 := le_trans hsqrt1T_le h1T
-      gcongr
+      exact mul_le_mul
+        (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hsqrt2 hc1) hρpos.le)
+        h1T h0 (by positivity)
     refine le_trans hle ?_
     rw [hρdef]
-    rw [show (C₁ : ℝ) * 2 * (1 / (16 * ((C₁ : ℝ) + 1))) * 2 =
-        (C₁ : ℝ) / ((C₁ : ℝ) + 1) * (4 / 16) by field_simp; ring]
-    have hfrac : (C₁ : ℝ) / ((C₁ : ℝ) + 1) ≤ 1 := by
-      rw [div_le_one (by positivity)]; linarith only []
-    nlinarith only [hfrac]
+    calc (C₁ : ℝ) * 2 * (1 / (16 * ((C₁ : ℝ) + 1))) * 2
+        = (4 * (C₁ : ℝ)) / (16 * ((C₁ : ℝ) + 1)) := by ring
+      _ ≤ 1 / 4 := (div_le_iff₀ (by positivity)).mpr (by linarith only [])
   have hsqrtT : Real.sqrt T ≤ 1 / (8 * ((C₂ : ℝ) + 1)) := by
     rw [show (1 : ℝ) / (8 * ((C₂ : ℝ) + 1)) =
         Real.sqrt ((1 / (8 * ((C₂ : ℝ) + 1))) ^ 2) from (Real.sqrt_sq (by positivity)).symm]
@@ -410,16 +406,10 @@ private theorem nemytskii_solution_const
         = 2 * (C₂ : ℝ) * Real.sqrt T := by ring
       _ ≤ 2 * (C₂ : ℝ) * (1 / (8 * ((C₂ : ℝ) + 1))) := by
           apply mul_le_mul_of_nonneg_left hsqrtT (by positivity)
-      _ = (C₂ : ℝ) / ((C₂ : ℝ) + 1) * (1 / 4) := by
-          have hne : ((C₂ : ℝ) + 1) ≠ 0 := by positivity
-          field_simp
-          ring
-      _ ≤ 1 / 4 := by
-          have hfrac : (C₂ : ℝ) / ((C₂ : ℝ) + 1) ≤ 1 := by
-            rw [div_le_one (by positivity)]; linarith only []
-          nlinarith only [hfrac]
+      _ = (2 * (C₂ : ℝ)) / (8 * ((C₂ : ℝ) + 1)) := by ring
+      _ ≤ 1 / 4 := (div_le_iff₀ (by positivity)).mpr (by linarith only [])
   have hΛ_le : Λ ≤ 1 / 2 := by rw [hΛdef]; linarith only [harm1, harm2]
-  have hΛ_lt : Λ < 1 := by linarith only [hΛ_le]
+  have hΛ_lt : Λ < 1 := lt_of_le_of_lt hΛ_le (by norm_num)
   set Ψ := nemytskiiMixedForcingMap (I := I) (M := M) g₀ a hLip hT
     with hΨdef
   set z₀ : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T := 0 with hz₀
@@ -429,10 +419,8 @@ private theorem nemytskii_solution_const
   have hΨ_ball : ∀ (F F' : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T),
       ‖F‖ ≤ ρ → ‖F'‖ ≤ ρ → ‖Ψ F - Ψ F'‖ ≤ Λ * ‖F - F'‖ := by
     intro F F' hF hF'
-    have h := nemytskiiMixedForcingMap_dist_le (I := I) (M := M) g₀ a hLip hsingle
+    exact nemytskiiMixedForcingMap_dist_le (I := I) (M := M) g₀ a hLip hsingle
       hT hT1 hρpos.le F F' hF hF'
-    rw [hΛdef]
-    exact h
   have hρt_mem : ∀ F, ρt F ∈ Metric.closedBall z₀ ρ := fun F =>
     recenteredBallRetraction_mapsTo (X := _) hρpos.le z₀ (Set.mem_univ F)
   have hρt_norm : ∀ F, ‖ρt F‖ ≤ ρ := by
@@ -455,15 +443,14 @@ private theorem nemytskii_solution_const
   have hcontr : ContractingWith Λ.toNNReal Ψ' := by
     refine ⟨?_, ?_⟩
     · rw [← NNReal.coe_lt_coe, Real.coe_toNNReal _ hΛnn]
-      simpa using hΛ_lt
+      exact hΛ_lt
     · refine LipschitzWith.of_dist_le_mul (fun F F' => ?_)
       rw [dist_eq_norm, dist_eq_norm, Real.coe_toNNReal _ hΛnn]
       exact hΨ'_lip F F'
   set Fstar := ContractingWith.fixedPoint Ψ' hcontr with hFstar_def
   have hFstar_fix : Ψ' Fstar = Fstar := ContractingWith.fixedPoint_isFixedPt hcontr
-  have hΨ0 : ‖Ψ z₀‖ ≤ Real.sqrt T * M₀ := by
-    rw [hΨdef, hz₀, hM₀def]
-    exact norm_nemytskiiMixedForcingMap_zero_le (I := I) (M := M) g₀ a hLip hT
+  have hΨ0 : ‖Ψ z₀‖ ≤ Real.sqrt T * M₀ :=
+    norm_nemytskiiMixedForcingMap_zero_le (I := I) (M := M) g₀ a hLip hT
   have hsqrtTM : Real.sqrt T * M₀ ≤ ρ / 2 := by
     have hsqrtT_le : Real.sqrt T ≤ ρ / (2 * (D + 1)) := by
       rw [show ρ / (2 * (D + 1)) = Real.sqrt ((ρ / (2 * (D + 1))) ^ 2) from
@@ -474,8 +461,7 @@ private theorem nemytskii_solution_const
       _ ≤ (ρ / (2 * (D + 1))) * (D + 1) := by
           exact mul_le_mul_of_nonneg_left (by linarith only [hM₀D]) (by positivity)
       _ = ρ / 2 := by
-          have hne : (D + 1) ≠ 0 := ne_of_gt hD1pos
-          field_simp
+          rw [div_mul_eq_mul_div, mul_div_mul_right _ _ (ne_of_gt hD1pos)]
   have hz₀norm : ‖z₀‖ = 0 := by rw [hz₀, norm_zero]
   have hΨ_stay : ∀ G, ‖G‖ ≤ ρ → ‖Ψ G‖ ≤ ρ := by
     intro G hG
@@ -497,13 +483,11 @@ private theorem nemytskii_solution_const
   have hρt_Fstar : ρt Fstar = Fstar :=
     recenteredBallRetraction_eq_self_of_mem (by
       rw [Metric.mem_closedBall, hz₀, dist_zero_right]; exact hFstar_mem)
-  have hΨFstar : Ψ Fstar = Fstar := by
-    have hstep : Ψ' Fstar = Ψ Fstar := by simp only [hΨ'def, hρt_Fstar]
-    rw [← hstep]; exact hFstar_fix
+  have hΨFstar : Ψ Fstar = Fstar :=
+    (congrArg Ψ hρt_Fstar).symm.trans hFstar_fix
   set field := maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
     (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) Fstar with hfielddef
-  have hforce_eq : Fstar = nemytskii (I := I) (M := M) hLip field := by
-    rw [← hΨFstar, hΨdef, nemytskiiMixedForcingMap_apply]
+  have hforce_eq : Fstar = nemytskii (I := I) (M := M) hLip field := hΨFstar.symm
   refine ⟨maximalRegularityDuhamelMap (I := I) (M := M) (a : ℝ) hT
       (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) Fstar, Fstar, rfl, ?_, ?_, ?_, ?_⟩
   · have hcoe := nemytskii_coeFn (I := I) (M := M) hLip field

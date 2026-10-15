@@ -265,25 +265,27 @@ theorem exists_chainEStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSh
   have hεrE := hεr.trans hε₀E
   have hεrS : εr < min (θS R.stage R.later.excl.Δ R.later.excl.β₂) (θR R.stage R.later.excl.Δ
     R.later.excl.β₂) / (100 * (1000000 * R.later.excl.Δ)) := hεr.trans hε₀S
+  have div_mono {a b d : ℝ} (hab : a ≤ b) (hd : 0 ≤ d) : a / d ≤ b / d :=
+    div_le_div_of_nonneg_right hab hd
   -- the enhanced planes and the rough-graph rows on `P`
   obtain ⟨A₀⟩ := hrowP' R.stage (R.later.excl.β₃ / 3) hν hν1 R.later.excl.Δ hΔ1200 P hΛ hμ hτ h4
     h5 he₀ hT₀
-    R.later.ε_pos.le hε1.le R.later.qe_pos.le (by linarith only [hqeθ, hθP2])
-    (by linarith only [hμθ, hθP']) hβ3 hβ3' (by rw [hβ2]; exact hσβ.trans (min_le_left _ _))
+    R.later.ε_pos.le hε1.le R.later.qe_pos.le (hqeθ.trans_le (div_mono hθP2 (by norm_num))).le
+    (hμθ.trans_le (div_mono hθP' (by norm_num))).le hβ3 hβ3' (by rw [hβ2]; exact hσβ.trans (min_le_left _ _))
     (by rw [hβ2]; exact hηβ.trans (min_le_left _ _)) (hγγ.trans (min_le_left _ _))
     R.later.γc_pos (hγcγ.trans (min_le_left _ _)) (hβcη.trans (min_le_left _ _))
     (hb₁.trans_le (min_le_left _ _)).le (hq₁.trans_le (min_le_left _ _)).le R.later.qs_pos
-    (by linarith only [hqsθ, hθP2]) (by linarith only [hveθ, hθP']) R.later.ζ_pos
-    (by linarith only [hζθ, hθP2]) (by linarith only [hεrθ, hθP']) hΛzT (hσPi.trans hσTL) h31
+    (hqsθ.trans_le (div_mono hθP2 (by norm_num))).le (hveθ.trans_le (div_mono hθP' (by norm_num))).le R.later.ζ_pos
+    (hζθ.trans_le (div_mono hθP2 (by norm_num))).le (hεrθ.trans_le (div_mono hθP' (by norm_num))).le hΛzT (hσPi.trans hσTL) h31
   have hT05 := hrowT' R.stage (R.later.excl.β₃ / 3) hν hν1 R.later.excl.Δ hΔ1200 P hΛ hμ hτ h4 h5
     he₀ hT₀
-    R.later.ε_pos.le hε1.le R.later.qe_pos.le (by linarith only [hqeθ, hθT2])
-    (by linarith only [hμθ, hθT']) hβ3 hβ3' (by rw [hβ2]; exact hσβ.trans (min_le_right _ _))
+    R.later.ε_pos.le hε1.le R.later.qe_pos.le (hqeθ.trans_le (div_mono hθT2 (by norm_num))).le
+    (hμθ.trans_le (div_mono hθT' (by norm_num))).le hβ3 hβ3' (by rw [hβ2]; exact hσβ.trans (min_le_right _ _))
     (by rw [hβ2]; exact hηβ.trans (min_le_right _ _)) (hγγ.trans (min_le_right _ _))
     R.later.γc_pos (hγcγ.trans (min_le_right _ _)) (hβcη.trans (min_le_right _ _))
     (hb₁.trans_le (min_le_right _ _)).le (hq₁.trans_le (min_le_right _ _)).le R.later.qs_pos
-    (by linarith only [hqsθ, hθT2]) (by linarith only [hveθ, hθT']) R.later.ζ_pos
-    (by linarith only [hζθ, hθT2]) (by linarith only [hεrθ, hθT']) hΛzT (hσTi.trans hσTL) h31
+    (hqsθ.trans_le (div_mono hθT2 (by norm_num))).le (hveθ.trans_le (div_mono hθT' (by norm_num))).le R.later.ζ_pos
+    (hζθ.trans_le (div_mono hθT2 (by norm_num))).le (hεrθ.trans_le (div_mono hθT' (by norm_num))).le hΛzT (hσTi.trans hσTL) h31
   obtain ⟨A₁⟩ := hrowE R.stage R.later.excl.Δ R.later.excl.β₂ hΔ1 hβ₂ hβ₂a X g hmetric ρ hρ
     R.later.scale.Λ R.β
     R.later.err.co.qs Kf R.later.err.co.qe R.later.err.bd.μ R.later.split.b R.later.err.s
@@ -309,8 +311,8 @@ theorem exists_chainEStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSh
     R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr R.later.err.co.e₀ R.later.split.T₀
     R.later.split.V R.later.err.co.ve R.later.err.co.ζ Λz P
     hβ2 (hq₀₂.trans_le (min_le_left _ _)).le ((le_max_left _ _).trans hLS) hΛ h4 he₀ hT₀ hΛzT
-    R.later.qs_pos (by linarith only [hqsS, hθS2]) (by linarith only [hveS, hθS'])
-    R.later.ζ_pos (by linarith only [hζS, hθS2]) hζΔ'
+    R.later.qs_pos (hqsS.trans_le (div_mono hθS2 (by norm_num))) (hveS.trans_le (div_mono hθS' (by norm_num)))
+    R.later.ζ_pos (hζS.trans_le (div_mono hθS2 (by norm_num))) hζΔ'
     (hεrS.trans_le (div_le_div_of_nonneg_right hθS' hD))
   have hS04 := hrowR R.stage R.later.excl.Δ R.later.excl.β₂ hΔ1 hβ₂ hβ₂1 X g hmetric ρ hρ
     R.later.scale.Λ R.β
@@ -319,8 +321,8 @@ theorem exists_chainEStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSh
     R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr R.later.err.co.e₀ R.later.split.T₀
     R.later.split.V R.later.err.co.ve R.later.err.co.ζ Λz P.toLocalChartPacketsRVZ
     hβ2 (hq₀₂.trans_le (min_le_right _ _)).le ((le_max_right _ _).trans hLS) hΛ h4 he₀ hT₀ hΛzT
-    R.later.qs_pos (by linarith only [hqsS, hθR2]) (by linarith only [hveS, hθR'])
-    R.later.ζ_pos (by linarith only [hζS, hθR2]) hζΔ'
+    R.later.qs_pos (hqsS.trans_le (div_mono hθR2 (by norm_num))) (hveS.trans_le (div_mono hθR' (by norm_num)))
+    R.later.ζ_pos (hζS.trans_le (div_mono hθR2 (by norm_num))) hζΔ'
     (hεrS.trans_le (div_le_div_of_nonneg_right hθR' hD))
   -- the three native outputs at the planes' slots and radii, at the register's `Ξ_j(Γ_j)`, `c_w`
   have he8 : R.later.err.co.e₀ ≤ 1 / 8 := by linarith only [he₀]

@@ -448,10 +448,9 @@ theorem hlocBCD_of_localSupplies_gate_late_guarded_HCT {P : OrientedThreeStage.{
   obtain ⟨pp, T₀, records, hcan, hRr', hord, hacc, hT₀, hnotk⟩ := hrk
   have hRk := hRpos k
   have hsR : 0 < Real.sqrt (R k) := Real.sqrt_pos.mpr hRk
-  have hLpos : 0 < L k := by linarith [le_max_right (4 * Rad) 1]
-  have haσ : (aSeed k : ℝ) < σ k := by
-    have := div_pos one_pos hRk
-    linarith
+  have hLpos : 0 < L k := one_pos.trans_le ((le_max_right (4 * Rad) 1).trans hLk)
+  have haσ : (aSeed k : ℝ) < σ k :=
+    haSk.trans_lt (sub_lt_self _ (div_pos one_pos hRk))
   have hσs : (σ k : ℝ) = (Kh k).time (i k).succ := hi k
   have hcs : (Kh k).time (i k).castSucc < (Kh k).time (i k).succ :=
     (Kh k).time_strictMono Fin.castSucc_lt_succ
@@ -459,7 +458,8 @@ theorem hlocBCD_of_localSupplies_gate_late_guarded_HCT {P : OrientedThreeStage.{
   have h1 : (Kh k).activeStage (aSeed k) ≤ (i k).castSucc :=
     (Kh k).activeStage_le_castSucc_P6HE (i k) (aSeed k) (by rw [← hσs]; exact haσ)
   have h2 : (i k).castSucc ≤ (Kh k).activeStage (Tn k) :=
-    (Kh k).le_activeStage (Tn k) (i k).castSucc (by rw [← hσs] at hcs; linarith)
+    (Kh k).le_activeStage (Tn k) (i k).castSucc
+      (by rw [← hσs] at hcs; exact hcs.le.trans hσT)
   have hRx : metricScalarAt ((Kh k).event (i k)).terminal.metric
       ⟨p', hcross.mem_terminalRegularRegion ((Kh k).event (i k))⟩ = R k := by
     rw [MetricCutCapEvent.RegularCrossing.scalar_eq ((Kh k).event (i k))
@@ -473,7 +473,7 @@ theorem hlocBCD_of_localSupplies_gate_late_guarded_HCT {P : OrientedThreeStage.{
   have hr : 2 * Rad / Real.sqrt (R k) ≤ L k / (2 * Real.sqrt (R k)) := by
     rw [div_le_div_iff₀ hsR (by positivity)]
     have h4 : 4 * Rad ≤ L k := (le_max_left _ _).trans hLk
-    nlinarith [mul_nonneg (sub_nonneg.mpr h4) hsR.le]
+    nlinarith only [mul_nonneg (sub_nonneg.mpr h4) hsR.le]
   have hδ : 0 < L k / (2 * Real.sqrt (R k)) := by positivity
   have hCN := RetainedCoreHistory.eventually_witness_of_hwin_P6BT
     ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)) (i k) (haT k) (seedTrace k) (hsT k)
@@ -481,7 +481,10 @@ theorem hlocBCD_of_localSupplies_gate_late_guarded_HCT {P : OrientedThreeStage.{
   have hσ1 : 1 ≤ (σ k : ℝ) := (hone k).trans (Subtype.coe_le_coe.mpr (has k))
   have hΛt : 4 * Λ ≤ R k * (Kh k).time (i k).succ := by
     rw [← hσs]
-    nlinarith
+    calc
+      4 * Λ ≤ R k := hR4
+      _ = R k * 1 := (mul_one _).symm
+      _ ≤ R k * (σ k : ℝ) := mul_le_mul_of_nonneg_left hσ1 hRk.le
   have hball : ∀ (t : ℝ) (z' : ((Kh k).stage (i k).castSucc).Carrier),
       z' ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
         (2 * Rad / Real.sqrt (R k)) →
@@ -498,8 +501,8 @@ theorem hlocBCD_of_localSupplies_gate_late_guarded_HCT {P : OrientedThreeStage.{
     (fun i' hT b => hcan i' ((le_max_left T₀ (1 / 2)).trans hT) b) hRr' hord hacc
     (hpinch_slot_threshold_P6HP2 (Kh := Kh k) hpk T₀)
     ⟨p', hcross.mem_terminalRegularRegion ((Kh k).event (i k))⟩ (R k)
-    (max 4 Cg * R k) (ρ k) hRx hRk hqpos le_rfl (by linarith) hΛt hρk
-    (by rw [hσs] at hT₀ haSk3; exact max_le hT₀ (by linarith [hone k]))
+    (max 4 Cg * R k) (ρ k) hRx hRk hqpos le_rfl (by linarith only [hΛ, hR4]) hΛt hρk
+    (by rw [hσs] at hT₀ haSk3; exact max_le hT₀ (by linarith only [haSk3, hone k]))
     (hdk'.mono fun t ht first hfl z' hz' B i' hf hij v' hv' hwin hqv hg =>
       ht.1 first hfl z' (hball t z' hz') B i' hf hij v' hv' hwin (lt_of_le_of_lt hCgq hqv) hg)
     (hdk'.mono fun t ht z' hz' v' hv' hwin hqv hg =>

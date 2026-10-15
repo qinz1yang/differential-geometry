@@ -234,6 +234,12 @@ theorem hasFDerivAt_expChartPair (hr : 1 ≤ r) (x₀ : M) :
   rw [← hDL]
   exact hdiff.hasFDerivAt
 
+private theorem half_coercive_of_abs_sub_le (c n b₀ b : ℝ)
+    (h₀ : c * n * n ≤ b₀) (h : |b - b₀| ≤ c / 2 * n * n) :
+    c / 2 * n * n ≤ b := by
+  have hsub := (abs_le.mp h).1
+  linarith only [h₀, hsub]
+
 /-- **Uniform local inverses of `exp`.** Around every `x₀` there are a neighbourhood `W` and a
 radius `δ > 0` such that, for `x ∈ W` and `ρ ≤ δ`, `exp_x` restricted to the `g_x`-ball of radius
 `ρ` is a `C^r` diffeomorphism onto an open subset of `M`. -/
@@ -322,17 +328,22 @@ theorem exists_nhds_expMap_partialHomeomorph (hr : 1 ≤ r) (x₀ : M) :
               ‖A v‖ * ‖A v‖ := by
               rw [← Real.norm_eq_abs]
               exact ContinuousLinearMap.le_opNorm₂ _ _ _
-          _ ≤ c / 2 * ‖A v‖ * ‖A v‖ := by gcongr
-      have h3 := neg_abs_le ((g.chartInner x₀ (extChartAt I x₀ x) -
-        g.chartInner x₀ (extChartAt I x₀ x₀)) (A v) (A v))
-      simp only [sub_apply] at h2 h3
+          _ ≤ c / 2 * ‖A v‖ * ‖A v‖ :=
+            mul_le_mul_of_nonneg_right
+              (mul_le_mul_of_nonneg_right hBy.le (norm_nonneg _)) (norm_nonneg _)
+      simp only [sub_apply] at h2
       change c / 2 * ‖A v‖ * ‖A v‖ ≤ g.chartInner x₀ (extChartAt I x₀ x) (A v) (A v)
-      nlinarith only [h1, h2, h3]
+      exact half_coercive_of_abs_sub_le _ _ _ _ h1 h2
     have hρ2 : ρ ^ 2 ≤ δ ^ 2 := pow_le_pow_left₀ hρ0 hρ 2
     have hδ2 : δ ^ 2 = a ^ 2 * (c / 2) := by
       rw [hδ, mul_pow, Real.sq_sqrt (by positivity)]
     have hlt : c / 2 * ‖A v‖ ^ 2 < c / 2 * a ^ 2 := by
-      nlinarith only [hlow, hv, hρ2, hδ2]
+      calc
+        c / 2 * ‖A v‖ ^ 2 = c / 2 * ‖A v‖ * ‖A v‖ := by rw [pow_two, mul_assoc]
+        _ ≤ g.inner x v v := hlow
+        _ < ρ ^ 2 := hv
+        _ ≤ δ ^ 2 := hρ2
+        _ = c / 2 * a ^ 2 := by rw [hδ2, mul_comm]
     have hsq : ‖A v‖ ^ 2 < a ^ 2 := lt_of_mul_lt_mul_left hlt (by positivity)
     exact (pow_lt_pow_iff_left₀ (norm_nonneg _) ha0.le (by norm_num)).mp hsq
   -- the slice of `S` over `x`

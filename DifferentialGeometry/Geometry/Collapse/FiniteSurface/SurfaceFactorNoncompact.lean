@@ -112,11 +112,9 @@ theorem compactSurfaceFactor_from_noncompact [connectedN : ConnectedSpace N]
       inner ℝ v.1 w.1 + (inducedMetric G hr hnorm e).inner p.2 v.2 w.2) := by
   let factorCharts := splittingFactorChartedSpace G hr hnorm e
   let factorManifold := splittingFactor_isManifold_one G hr hnorm e
-  rcases surfaceFactor_of_exactSplitting_noncompact G hr hnorm hsec e with
-    ⟨hdim, hconn, hboundary, hmanifold, hmetric, hcurvature, hforward, hinverse, hpullback⟩
+  have hs := surfaceFactor_of_exactSplitting_noncompact G hr hnorm hsec e
   let residual := splittingFactorEquiv e
-  refine ⟨hdim, residual.toHomeomorph.compactSpace, hconn, ?_, hboundary, hmanifold,
-    hmetric, hcurvature, hforward, hinverse, hpullback⟩
+  refine ⟨hs.1, residual.toHomeomorph.compactSpace, hs.2.1, ?_, hs.2.2⟩
   intro z z'
   calc
     dist z z' = dist (residual.symm z) (residual.symm z') :=

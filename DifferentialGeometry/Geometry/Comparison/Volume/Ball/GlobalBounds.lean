@@ -1240,36 +1240,16 @@ theorem exists_vol_frame
   refine @And.right _ _ hρvol K Rm Vb b A B R s D ?_
   intro a scale_pos scaledBasis_mem_chartRadius scaledUnitDirection_mem_chartRadius
   have hscalarBounds := hscalar a scale_pos scaledBasis_mem_chartRadius scaledUnitDirection_mem_chartRadius
-  exact {
-    bound_nonneg := bound_nonneg
-    scale_pos := scale_pos
-    growthBound_nonneg := growthBound_nonneg
-    curvatureBound_nonneg := curvatureBound_nonneg
-    speedBound_nonneg := speedBound_nonneg
-    time_nonneg := time_nonneg
-    time_le_one := time_le_one
-    one_le_time := one_le_time
-    domainRadius_pos := domainRadius_pos
-    domainRadius_le_chartRadius := domainRadius_le_chartRadius
-    domainRadius_le_expMapC2Radius := domainRadius_le_expMapC2Radius
-    tangentBall_metricRadius_lt := tangentBall_metricRadius_lt
-    tangentBall_geodesicRadius_lt := tangentBall_geodesicRadius_lt
-    geodesicRadius_lt_domainRadius := geodesicRadius_lt_domainRadius
-    geodesicRadius_lt_chartRadius := geodesicRadius_lt_chartRadius
-    normalizedGeodesicRadius_lt_domainRadius := normalizedGeodesicRadius_lt_domainRadius
-    scaledBasis_mem_chartRadius := scaledBasis_mem_chartRadius
-    scaledUnitDirection_mem_chartRadius := scaledUnitDirection_mem_chartRadius
-    radialSpeed_le := radialSpeed_le
-    jacobiCoefficient_le := jacobiCoefficient_le
-    curvature_norm_le := curvature_norm_le
-    radialCurve_contMDiffAt := radialC1AtBall (I := I) g p domainRadius_le_expMapC2Radius time_le_one
-    frame_cardinality := hD.1
-    frame_parallel := hD.2.1
-    frame_orthonormal := hD.2.2.1
-    frameRepresentation_differentiable := hD.2.2.2
-    initialFrame_norm_le := hscalarBounds.1
-    upperComparison := hscalarBounds.2.1
-    lowerComparison := hscalarBounds.2.2 }
+  exact RadialVolumeComparisonBounds.mk bound_nonneg scale_pos growthBound_nonneg
+    curvatureBound_nonneg speedBound_nonneg time_nonneg time_le_one one_le_time
+    domainRadius_pos domainRadius_le_chartRadius domainRadius_le_expMapC2Radius
+    tangentBall_metricRadius_lt tangentBall_geodesicRadius_lt
+    geodesicRadius_lt_domainRadius geodesicRadius_lt_chartRadius
+    normalizedGeodesicRadius_lt_domainRadius scaledBasis_mem_chartRadius
+    scaledUnitDirection_mem_chartRadius radialSpeed_le jacobiCoefficient_le curvature_norm_le
+    (radialC1AtBall (I := I) g p domainRadius_le_expMapC2Radius time_le_one)
+    hD.1 hD.2.1 hD.2.2.1 hD.2.2.2
+    hscalarBounds.1 hscalarBounds.2.1 hscalarBounds.2.2
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

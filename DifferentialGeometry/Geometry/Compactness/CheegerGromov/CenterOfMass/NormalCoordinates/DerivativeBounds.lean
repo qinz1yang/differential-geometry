@@ -45,99 +45,62 @@ private theorem normalChartCenterOfMassEquation_second_derivative_norm_le_aux
   let G : X × Y → X := fun w => F w.1 w.2
   change HasFDerivAt G Dj (z₀, params₀) at hG
   change ContDiffAt ℝ 2 G (z₀, params₀) at hG2
+  have hB1 : ‖Dj‖ ≤ B 1 := by
+    have h := hGbd 1 (by decide)
+    rwa [norm_iteratedFDeriv_one, hG.fderiv] at h
+  have hDf_le : ‖Df‖ ≤ Λ * B 1 :=
+    norm_fderiv_implicit_le F z₀ params₀ f Df Dj L Λ (B 1)
+      hc0 hcderiv hG hL hΛ hB1 hc_solves
   intro j hj
   obtain _ | _ | _ | n := j
-  · rw [norm_iteratedFDeriv_zero, hc0]; exact hC0
-  · have hB : ‖Dj‖ ≤ B 1 := by
-      have h := hGbd 1 hj
-      rwa [norm_iteratedFDeriv_one, hG.fderiv] at h
-    rw [norm_iteratedFDeriv_one, hcderiv.fderiv]
-    exact (norm_fderiv_implicit_le F z₀ params₀ f Df Dj L Λ (B 1)
-      hc0 hcderiv hG hL hΛ hB hc_solves).trans hC1
-  · have hf_ev : ∀ᶠ q in nhds params₀,
-        HasFDerivAt f
-          (fderiv ℝ f q) q := by
+  · rw [norm_iteratedFDeriv_zero, hc0]
+    exact hC0
+  · rw [norm_iteratedFDeriv_one, hcderiv.fderiv]
+    exact hDf_le.trans hC1
+  · have hf_ev : ∀ᶠ q in nhds params₀, HasFDerivAt f (fderiv ℝ f q) q := by
       filter_upwards [hf2.eventually (by simp)] with q hq
       exact (hq.differentiableAt (by norm_num)).hasFDerivAt
-    have htend : Filter.Tendsto
-        (fun q => (f q, q))
+    have htend : Filter.Tendsto (fun q => (f q, q))
         (nhds params₀) (nhds (z₀, params₀)) := by
-      have hf_cont : Filter.Tendsto
-          f
-          (nhds params₀) (nhds z₀) := by
-        rw [← hc0]; exact hf2.continuousAt
+      have hf_cont : Filter.Tendsto f (nhds params₀) (nhds z₀) := by
+        rw [← hc0]
+        exact hf2.continuousAt
       exact hf_cont.prodMk_nhds Filter.tendsto_id
     have hG_ev : ∀ᶠ q in nhds params₀,
-        HasFDerivAt G
-          (fderiv ℝ G
-            (f q, q))
-          (f q, q) := by
+        HasFDerivAt G (fderiv ℝ G (f q, q)) (f q, q) := by
       filter_upwards [htend.eventually (hG2.eventually (by simp))] with q hq
       exact (hq.differentiableAt (by norm_num)).hasFDerivAt
-    have hB1 : ‖Dj‖ ≤ B 1 := by
-      have h := hGbd 1 (by omega)
-      rwa [norm_iteratedFDeriv_one, hG.fderiv] at h
-    have hDf_le : ‖Df‖ ≤ Λ * B 1 :=
-      norm_fderiv_implicit_le F z₀ params₀
-        f Df Dj
-        L Λ (B 1) hc0 hcderiv hG hL hΛ hB1 hc_solves
     have hmax_le : max ‖Df‖ 1 ≤ Λ * B 1 + 1 :=
       max_le (hDf_le.trans (le_add_of_nonneg_right zero_le_one))
         (le_add_of_nonneg_left (le_trans (norm_nonneg Df) hDf_le))
-    have hG1 : ContDiffAt ℝ 1
-        (fderiv ℝ G)
-        (z₀, params₀) := hG2.fderiv_right (by norm_num)
-    have hH0 : HasFDerivAt
-        (fderiv ℝ G)
-        (fderiv ℝ (fderiv ℝ
-          G)
-          (z₀, params₀))
-        (z₀, params₀) := (hG1.differentiableAt (by norm_num)).hasFDerivAt
-    have hH : HasFDerivAt
-        (fderiv ℝ G)
-        (fderiv ℝ (fderiv ℝ
-          G)
-          (z₀, params₀))
-        (f params₀, params₀) := by
-      rw [hc0]; exact hH0
-    have hH'le : ‖fderiv ℝ (fderiv ℝ
-        G)
-        (z₀, params₀)‖ ≤ B 2 := by
-      have h := hGbd 2 hj
-      have heq2 : ‖fderiv ℝ (fderiv ℝ
-          G)
-          (z₀, params₀)‖
-          = ‖iteratedFDeriv ℝ 2
-              G
-              (z₀, params₀)‖ := by
+    have hG1 : ContDiffAt ℝ 1 (fderiv ℝ G) (z₀, params₀) :=
+      hG2.fderiv_right (by norm_num)
+    have hH : HasFDerivAt (fderiv ℝ G)
+        (fderiv ℝ (fderiv ℝ G) (z₀, params₀)) (f params₀, params₀) := by
+      rw [hc0]
+      exact (hG1.differentiableAt (by norm_num)).hasFDerivAt
+    have hH'le : ‖fderiv ℝ (fderiv ℝ G) (z₀, params₀)‖ ≤ B 2 := by
+      have heq2 : ‖fderiv ℝ (fderiv ℝ G) (z₀, params₀)‖ =
+          ‖iteratedFDeriv ℝ 2 G (z₀, params₀)‖ := by
         rw [← norm_iteratedFDeriv_one]
         exact norm_iteratedFDeriv_fderiv
-      rw [heq2]; exact h
+      rw [heq2]
+      exact hGbd 2 hj
     obtain ⟨A', hAd, hA'le⟩ := exists_hasFDerivAt_graph_block_comp
-      (fderiv ℝ G)
-      f params₀ Df _
-      hcderiv hH (ContinuousLinearMap.inl ℝ X Y)
-      (ContinuousLinearMap.norm_inl_le_one ℝ X Y)
+      (fderiv ℝ G) f params₀ Df _ hcderiv hH
+      (ContinuousLinearMap.inl ℝ X Y) (ContinuousLinearMap.norm_inl_le_one ℝ X Y)
     obtain ⟨B', hBd, hB'le⟩ := exists_hasFDerivAt_graph_block_comp
-      (fderiv ℝ G)
-      f params₀ Df _
-      hcderiv hH (ContinuousLinearMap.inr ℝ X Y)
-      (ContinuousLinearMap.norm_inr_le_one ℝ X Y)
-    have hB2nonneg : (0 : ℝ) ≤ B 2 :=
-      le_trans (ContinuousLinearMap.opNorm_nonneg _) hH'le
-    have ha₂ : ‖A'‖ ≤ B 2 * (Λ * B 1 + 1) :=
-      hA'le.trans (mul_le_mul hH'le hmax_le
-        (le_trans zero_le_one (le_max_right _ _)) hB2nonneg)
-    have hb₂ : ‖B'‖ ≤ B 2 * (Λ * B 1 + 1) :=
-      hB'le.trans (mul_le_mul hH'le hmax_le
-        (le_trans zero_le_one (le_max_right _ _)) hB2nonneg)
-    have hfam0 : fderiv ℝ
-        G
-        (f params₀, params₀) = Dj := by
-      rw [hc0]; exact hG.fderiv
-    have hb₁ : ‖(fderiv ℝ
-        G
-        (f params₀, params₀)).comp
+      (fderiv ℝ G) f params₀ Df _ hcderiv hH
+      (ContinuousLinearMap.inr ℝ X Y) (ContinuousLinearMap.norm_inr_le_one ℝ X Y)
+    have hgraph_bound : ‖fderiv ℝ (fderiv ℝ G) (z₀, params₀)‖ * max ‖Df‖ 1 ≤
+        B 2 * (Λ * B 1 + 1) :=
+      mul_le_mul hH'le hmax_le
+        (le_trans zero_le_one (le_max_right _ _))
+        (le_trans (norm_nonneg _) hH'le)
+    have hfam0 : fderiv ℝ G (f params₀, params₀) = Dj := by
+      rw [hc0]
+      exact hG.fderiv
+    have hb₁ : ‖(fderiv ℝ G (f params₀, params₀)).comp
         (ContinuousLinearMap.inr ℝ X Y)‖ ≤ B 1 := by
       rw [hfam0]
       refine le_trans (ContinuousLinearMap.opNorm_comp_le _ _) ?_
@@ -146,17 +109,11 @@ private theorem normalChartCenterOfMassEquation_second_derivative_norm_le_aux
             (ContinuousLinearMap.norm_inr_le_one ℝ X Y) (norm_nonneg _)
             (le_trans (norm_nonneg _) hB1)
         _ = B 1 := mul_one _
-    have hmain := norm_iteratedFDeriv_implicit_two_le
-      F
-      f params₀
-      (fun q => fderiv ℝ
-        f q)
-      (fun q => fderiv ℝ
-        G
-        (f q, q))
+    exact (norm_iteratedFDeriv_implicit_two_le F f params₀
+      (fun q => fderiv ℝ f q) (fun q => fderiv ℝ G (f q, q))
       A' B' Λ₂ (B 2 * (Λ * B 1 + 1)) (B 1) (B 2 * (Λ * B 1 + 1))
-      hf_ev hG_ev hc_solves hunit hAd hBd hinv hb₁ ha₂ hb₂
-    exact hmain.trans hC2
+      hf_ev hG_ev hc_solves hunit hAd hBd hinv hb₁
+      (hA'le.trans hgraph_bound) (hB'le.trans hgraph_bound)).trans hC2
   · omega
 
 section NormalCoordinateDerivativeBounds

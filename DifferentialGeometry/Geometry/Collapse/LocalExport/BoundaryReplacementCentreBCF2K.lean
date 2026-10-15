@@ -53,6 +53,60 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
+/-- Scalar estimates for the selected slim-centre exclusion. -/
+private theorem bcf02_slim_exclusion_scalar_BCF2K
+    (Δ Λ σs rp rk dpk dqp dqk c : ℝ)
+    (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100)
+    (hσs1 : σs ≤ 1 / 100) (hrk : 0 < rk)
+    (hscale : |rp - rk| ≤ Λ * dpk) (hpk : dpk < 2 * (Δ * rk))
+    (hqp : dqp < 6 * Δ * rp) (htriangle : dqk ≤ dqp + dpk)
+    (hcoord : |c| ≤ (1 + σs) * rk⁻¹ * dqk) (hdqk : 0 ≤ dqk) :
+    dqk < 9 * Δ * rk ∧ |c| < 10 * Δ := by
+  have hcoeff : 1 + 2 * (Δ * Λ) ≤ 7 / 6 := by
+    have hsmall : 2 * (Δ * Λ) ≤ 1 / 5000 := by
+      calc
+        2 * (Δ * Λ) = (1 / 50) * (100 * Δ * Λ) := by ring
+        _ ≤ (1 / 50) * (1 / 100) :=
+          mul_le_mul_of_nonneg_left hΔΛ (by norm_num)
+        _ = 1 / 5000 := by norm_num
+    calc
+      1 + 2 * (Δ * Λ) ≤ 1 + 1 / 5000 := add_le_add le_rfl hsmall
+      _ ≤ 7 / 6 := by norm_num
+  have hρp : rp ≤ 7 / 6 * rk := by
+    calc
+      rp = rk + (rp - rk) := by rw [add_comm, sub_add_cancel]
+      _ ≤ rk + Λ * dpk := add_le_add le_rfl (abs_le.mp hscale).2
+      _ ≤ rk + Λ * (2 * (Δ * rk)) :=
+        add_le_add le_rfl (mul_le_mul_of_nonneg_left hpk.le hΛ)
+      _ = (1 + 2 * (Δ * Λ)) * rk := by ring
+      _ ≤ 7 / 6 * rk := mul_le_mul_of_nonneg_right hcoeff hrk.le
+  have hscaled : 6 * Δ * rp ≤ 7 * Δ * rk := by
+    calc
+      6 * Δ * rp ≤ 6 * Δ * (7 / 6 * rk) :=
+        mul_le_mul_of_nonneg_left hρp (mul_pos (by norm_num) hΔ).le
+      _ = 7 * Δ * rk := by ring
+  have hqk : dqk < 9 * Δ * rk := by
+    calc
+      dqk ≤ dqp + dpk := htriangle
+      _ < 6 * Δ * rp + 2 * (Δ * rk) := add_lt_add hqp hpk
+      _ ≤ 7 * Δ * rk + 2 * (Δ * rk) := add_le_add hscaled le_rfl
+      _ = 9 * Δ * rk := by ring
+  refine ⟨hqk, ?_⟩
+  have hσ : 1 + σs ≤ 10 / 9 := by
+    calc
+      1 + σs ≤ 1 + 1 / 100 := add_le_add le_rfl hσs1
+      _ ≤ 10 / 9 := by norm_num
+  have hinv : 0 < rk⁻¹ := inv_pos.mpr hrk
+  have hcancel : rk⁻¹ * (9 * Δ * rk) = 9 * Δ := by
+    rw [mul_comm (9 * Δ) rk, ← mul_assoc, inv_mul_cancel₀ hrk.ne', one_mul]
+  calc
+    |c| ≤ (1 + σs) * rk⁻¹ * dqk := hcoord
+    _ ≤ 10 / 9 * rk⁻¹ * dqk :=
+      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hσ hinv.le) hdqk
+    _ < 10 / 9 * rk⁻¹ * (9 * Δ * rk) :=
+      mul_lt_mul_of_pos_left hqk (mul_pos (by norm_num) hinv)
+    _ = 10 * Δ := by rw [mul_assoc, hcancel]; ring
+
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -211,37 +265,14 @@ theorem ChartFamilyOn.bcf02_slim_exclusion_BCF2K
     ∃ k, ∃ hk : k ∈ L.slim.centres, dist q k < 9 * Δ * ρ k ∧
       |(L.slim.centre k hk).coord_BCG2 q| < 10 * Δ := by
   obtain ⟨k, hk, hsub⟩ := L.slim.covers p ⟨hpU, hp⟩ hsl
-  refine ⟨k, hk, ?_⟩
-  have hrp := hρ p
-  have hrk := hρ k
-  have hpk : dist p k < 2 * (Δ * ρ k) := hsub (mem_ball_self (by positivity))
-  have hρp : ρ p ≤ 10002 / 10000 * ρ k := by
-    have h1 := L.lipschitz_scale.dist_le_mul p k
-    rw [Real.coe_toNNReal _ hΛ, Real.dist_eq] at h1
-    have h2 : Λ * dist p k ≤ Λ * (2 * (Δ * ρ k)) := mul_le_mul_of_nonneg_left hpk.le hΛ
-    have h3 : Δ * Λ * ρ k ≤ 1 / 10000 * ρ k := by
-      have h4 : Δ * Λ ≤ 1 / 10000 := by linarith
-      exact mul_le_mul_of_nonneg_right h4 hrk.le
-    linarith [(abs_le.mp h1).2]
-  have hqk : dist q k < 9 * Δ * ρ k := by
-    have h1 := dist_triangle q p k
-    have h2 : 6 * Δ * ρ p ≤ 6 * Δ * (10002 / 10000 * ρ k) :=
-      mul_le_mul_of_nonneg_left hρp (by positivity)
-    have := mul_pos hΔ hrk
-    linarith
-  refine ⟨hqk, ?_⟩
-  have hlip := (L.slim.centre k hk).abs_coord_sub_le_BCF2K hσs q k
-  rw [(L.slim.centre k hk).coord_self_BCF2K, sub_zero] at hlip
-  have h1 : (1 + σs) * (ρ k)⁻¹ * dist q k ≤ 101 / 100 * (ρ k)⁻¹ * dist q k := by
-    have := inv_pos.mpr hrk
-    gcongr
-    linarith
-  have h2 : 101 / 100 * (ρ k)⁻¹ * dist q k < 101 / 100 * (ρ k)⁻¹ * (9 * Δ * ρ k) :=
-    mul_lt_mul_of_pos_left hqk (by positivity)
-  have h3 : 101 / 100 * (ρ k)⁻¹ * (9 * Δ * ρ k) = 909 / 100 * Δ := by
-    have hc : (ρ k)⁻¹ * ρ k = 1 := inv_mul_cancel₀ hrk.ne'
-    linear_combination (909 / 100 * Δ) * hc
-  linarith
+  have hscale := L.lipschitz_scale.dist_le_mul p k
+  rw [Real.coe_toNNReal _ hΛ, Real.dist_eq] at hscale
+  have hcoord := (L.slim.centre k hk).abs_coord_sub_le_BCF2K hσs q k
+  rw [(L.slim.centre k hk).coord_self_BCF2K, sub_zero] at hcoord
+  exact ⟨k, hk, bcf02_slim_exclusion_scalar_BCF2K Δ Λ σs
+    (ρ p) (ρ k) (dist p k) (dist q p) (dist q k) ((L.slim.centre k hk).coord_BCG2 q)
+    hΔ hΛ hΔΛ hσs1 (hρ k) hscale
+    (hsub (mem_ball_self (mul_pos hΔ (hρ p)))) hqp (dist_triangle q p k) hcoord dist_nonneg⟩
 
 /-- **A revised edge centre outside the zero stratum is a one-stratum point**: the centre lies in
 `U₁` (`edgeB_domain`), so `rank_le_two` bounds its rank by two; EGP01 at its strong-edge quality

@@ -268,6 +268,54 @@ private theorem hasLinkedCanonicalWindow_of_terminal_window_metric_congr_C12X
   exact MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow_of_terminal_window_C12X
     S G L hG hL d w hScale hmetric hMark hδS hk
 
+open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Riemannian in
+private theorem hasLinkedCanonicalWindow_of_terminal_witness_isometry_C12X
+    {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
+    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
+    (S : E.PresentedStaticCap fixed D m ε b)
+    (G : P.IncomingSlab a s) (L : G.TerminalLimitMetric)
+    (hG : E.incoming = G) (hL : HEq E.terminal L)
+    {x₀ : G.terminalRegularOpen} {δ : ℝ} {j k : ℕ}
+    (d : normalizedDatum L.metric x₀ δ j) (dU : normalizedDatum L.metric x₀ δ k)
+    (w : CanonicalStaticInsertionWitness d fixed.collarLength fixed.collar_pos D m ε)
+    (wU : CanonicalStaticInsertionWitness dU fixed.collarLength fixed.collar_pos D m ε) :
+    letI : ChartedSpace ThreeSpace (InsertionQuotient (inv_pos.mpr d.precision_pos)) :=
+      DifferentialGeometry.Topology.Manifold.Attachment.radialCapAttachmentChartedSpace
+        transitionEnd_pos (inv_pos.mpr d.precision_pos)
+    letI : IsManifold ThreeModel ∞ (InsertionQuotient (inv_pos.mpr d.precision_pos)) :=
+      DifferentialGeometry.Topology.Manifold.Attachment.radialCapAttachment_isManifold
+        transitionEnd_pos (inv_pos.mpr d.precision_pos)
+    ∀ (gRet : SmoothRiemannianMetric ThreeModel Q.Carrier)
+      (F : InsertionQuotient (inv_pos.mpr d.precision_pos) → Q.Carrier),
+      IsLocalDiffeomorph ThreeModel ThreeModel ∞ F →
+      (∀ x v z, gRet.inner (F x)
+        (mfderiv ThreeModel ThreeModel F x v) (mfderiv ThreeModel ThreeModel F x z) =
+          w.data.outMetric.inner x v z) →
+      E.outputMetric = gRet → wU.windowMetric = w.windowMetric →
+      S.neck.scale = metricScalarAt L.metric x₀ →
+      (∀ x, S.window x = F (w.window x)) →
+      (∀ z : ThreeBall, ∃ x : standardCapWindow D, ‖x.val‖ ≤ transitionEnd ∧
+        S.window x = S.inclusion (S.witness.cap z)) →
+      δ ≤ S.delta → 2 * ⌊δ⁻¹⌋₊ ≤ k → S.hasLinkedCanonicalWindow_C12X := by
+  let : ChartedSpace ThreeSpace (InsertionQuotient (inv_pos.mpr d.precision_pos)) :=
+    DifferentialGeometry.Topology.Manifold.Attachment.radialCapAttachmentChartedSpace
+      transitionEnd_pos (inv_pos.mpr d.precision_pos)
+  let : IsManifold ThreeModel ∞ (InsertionQuotient (inv_pos.mpr d.precision_pos)) :=
+    DifferentialGeometry.Topology.Manifold.Attachment.radialCapAttachment_isManifold
+      transitionEnd_pos (inv_pos.mpr d.precision_pos)
+  intro gRet F hF hIso hOutput hWindow hScale hMap hMark hδS hk
+  have hInner : ∀ x v z, w.windowMetric.inner x v z = metricScalarAt L.metric x₀ *
+      gRet.inner ((F ∘ w.window) x) (mfderiv ThreeModel ThreeModel (F ∘ w.window) x v)
+        (mfderiv ThreeModel ThreeModel (F ∘ w.window) x z) := by
+    intro x v z
+    exact (w.window_inner x v z).trans
+      (congrArg (fun r => metricScalarAt L.metric x₀ * r)
+        (metric_inner_comp_of_isometry w.data.outMetric gRet F hF.contMDiff hIso
+          w.window w.window_smooth.contMDiff x v z).symm)
+  exact hasLinkedCanonicalWindow_of_terminal_window_metric_congr_C12X
+    S G L hG hL dU wU gRet w.windowMetric (F ∘ w.window) hOutput hWindow hScale
+    (funext hMap) hInner hMark hδS hk
+
 /-- Sibling of the Horn producer's private `hasCanonicalWindow_of_finite_metric`: same hypotheses,
 plus an upgraded witness family `wU` (order `K b`, same window metric as `w b`), the order link
 `2 ⌊(c δ)⁻¹⌋₊ ≤ K` and `c δ ≤ S.delta`; conclusion: linked canonical windows. -/
@@ -338,31 +386,19 @@ theorem hasLinkedCanonicalWindow_of_finite_metric_C12X
           (∀ b (z : ThreeBall), ∃ u : standardCapWindow D, ‖u.val‖ ≤ transitionEnd ∧
             (S b).window u = (S b).inclusion ((S b).witness.cap z)) →
           ∀ b, (S b).hasLinkedCanonicalWindow_C12X := by
-  let : LocallyPathConnectedSpace M :=
-    originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
-  intro Q Ret Bidx
-  let : ChartedSpace ThreeSpace Q := finiteCapChartedSpace ThreeModel
-    finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
-  let : IsManifold ThreeModel ∞ Q := finiteCapQuotient_isManifold
-    finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj hs
-  let : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
-  let : CompactSpace Q := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
-  let : CompactSpace Ret :=
-    (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).1
-  intro oRet G L E hG hL hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w K dU wU hwU hK
+  intros Q Ret Bidx oRet G L E hG hL hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w K dU wU hwU hK
     hOutput e S hSδ hscale hwindow hcap b
-  have hInner := finiteFullPreparedMetric_window_inner
-    (E := ThreeSpace) (H := ThreeSpace) (M := M)
-    (ι := ι) (precision := precision) (A := fixed.collarLength)
-    (D := D) (m := m) (ε := ε) (hA := fixed.collar_pos) (k' := k')
-    ThreeModel hδ f hf hdisj hs G.terminalRegularOpen L.metric R hRet c hc x₀ order d₀
-    hOriginal hrec d hmap hside w (e b)
-  have hJ : ((S b).window : standardCapWindow D → Ret) =
-      finiteFullWitnessMap ThreeModel finrank_threeSpace_eq_three transitionEnd_pos
-        hδ f hf hdisj hs R c hc (e b) ∘ (w (e b)).window := funext (hwindow b)
-  exact hasLinkedCanonicalWindow_of_terminal_window_metric_congr_C12X
-    (S b) G L hG hL (dU (e b)) (wU (e b)) _ (w (e b)).windowMetric _
-    hOutput (hwU (e b)) (hscale b) hJ hInner (hcap b) (hSδ b) (hK (e b))
+  exact hasLinkedCanonicalWindow_of_terminal_witness_isometry_C12X
+    (S b) G L hG hL (d (e b)) (dU (e b)) (w (e b)) (wU (e b))
+    (finiteFullPreparedMetric ThreeModel hδ f hf hdisj hs
+      G.terminalRegularOpen L.metric R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w)
+    (finiteFullWitnessMap ThreeModel finrank_threeSpace_eq_three transitionEnd_pos
+      hδ f hf hdisj hs R c hc (e b))
+    (isLocalDiffeomorph_finiteFullWitnessMap ThreeModel finrank_threeSpace_eq_three transitionEnd_pos
+      hδ f hf hdisj hs R c hc (e b))
+    (finiteFullPreparedMetric_witness_inner ThreeModel hδ f hf hdisj hs
+      G.terminalRegularOpen L.metric R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w (e b))
+    hOutput (hwU (e b)) (hscale b) (hwindow b) (hcap b) (hSδ b) (hK (e b))
 
 /-- Sibling of the Horn producer's private `hasCanonicalWindow_of_finite_metric_stage`
 (arbitrary oriented stage `P`), with the upgraded witness family and the link. -/

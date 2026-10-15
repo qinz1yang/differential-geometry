@@ -68,7 +68,9 @@ theorem exists_timeH1_localWeakPartial_of_spatial_weak_deriv_time_deriv
     rw [← hμ]
     exact measurePreserving_add_right_timeMeasure_restrict hI
   intro i
-  let V₀ : Lp ℝ 2 ν := (hV i).toLp (V i)
+  have hVi : MemLp (V i) 2 ν := hV i
+  let V₀ : Lp ℝ 2 ν := hVi.toLp (V i)
+  have hV₀ : (V₀ : ℝ × EuStd → ℝ) =ᵐ[ν] V i := hVi.coeFn_toLp
   have hfirst : ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv i
       (fun z => V i (t, z)) (fun z => U (t, z)) Ω₀ := by
     exact ((hasWeakPartialDeriv_dirichletLocalSpacetimeWeakPartialLp q α
@@ -78,20 +80,22 @@ theorem exists_timeH1_localWeakPartial_of_spatial_weak_deriv_time_deriv
       HasCompactSupport φ → tsupport φ ⊆ Ioo a b ×ˢ Ω₀ →
       (∫ p, V₀ p * fderiv ℝ φ p (1, 0) ∂ν) = -∫ p, DR i p * φ p ∂ν := by
     intro φ hφ hφc hφs
-    refine (integral_congr_ae ?_).trans
+    have hcongr : (∫ p, V₀ p * fderiv ℝ φ p (1, 0) ∂ν) =
+        ∫ p, V i p * fderiv ℝ φ p (1, 0) ∂ν :=
+      integral_congr_ae (hV₀.mono
+        (fun p hp => congrArg (fun v => v * fderiv ℝ φ p (1, 0)) hp))
+    exact hcongr.trans
       (Sobolev.Euclidean.integral_fderiv_prod_left_eq_neg_of_weak_partials (1 : ℝ) i
-        hU ((hV i).locallyIntegrable one_le_two)
+        hU (hVi.locallyIntegrable one_le_two)
         ((Lp.memLp R).locallyIntegrable one_le_two)
         ((Lp.memLp (DR i)).locallyIntegrable one_le_two)
         hfirst (hDR i) hR hφ hφc hφs)
-    exact (hV i).coeFn_toLp.mono
-      (fun p hp => congrArg (fun v => v * fderiv ℝ φ p (1, 0)) hp)
   obtain ⟨w, hwae⟩ := exists_timeH1_of_spacetime_weak_deriv hab hΩ₀ V₀ (DR i) hweak
   have hP₀ : ∀ᵐ t ∂μ, (fun x => V₀ (t, x)) =ᵐ[volume.restrict Ω₀]
       dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t) := by
     have hc := (dirichletLocalSpacetimeWeakPartialLp_coeFn q α hΩ hΩc hΩs
       (timeMeasure T) i u).filter_mono (ae_mono hμle)
-    exact ((Measure.ae_ae_of_ae_prod ((hV i).coeFn_toLp)).and hc).mono
+    exact ((Measure.ae_ae_of_ae_prod hV₀).and hc).mono
       (fun t h => Filter.EventuallyEq.trans h.1
         (ae_restrict_of_ae_restrict_of_subset hsub h.2))
   refine ⟨w, ?_⟩

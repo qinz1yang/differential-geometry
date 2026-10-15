@@ -21,6 +21,22 @@ private theorem normalJacobiSecondVariation_shape_identity (a b c : ℝ) :
       2 * (a ^ 2 + b ^ 2 + (b ^ 2 + c ^ 2)) - (a + c) ^ 2 := by
   ring
 
+private theorem normalJacobiSecondVariation_shape_sum_identity
+    (q N : Fin 2 → Fin 2 → ℝ)
+    (hnorm : ∀ i j, N i j = (q i j) ^ 2)
+    (hsym : q 1 0 = q 0 1) :
+    (q 0 0 - q 1 1) ^ 2 + 4 * (q 0 1) ^ 2 =
+      2 * (∑ i : Fin 2, ∑ j : Fin 2, N i j) -
+        (∑ i : Fin 2, q i i) ^ 2 := by
+  simp only [Fin.sum_univ_two, hnorm, hsym]
+  exact normalJacobiSecondVariation_shape_identity _ _ _
+
+private theorem normalJacobiSecondVariation_normal_sum_identity
+    (q : Option (Fin 2) → ℝ) (hz : ∀ i, q (some i) = 0) :
+    (∑ i : Option (Fin 2), (q i) ^ 2) = (q none) ^ 2 := by
+  simp only [Fintype.sum_option, hz, zero_pow (by decide : 2 ≠ 0),
+    Finset.sum_const_zero, add_zero]
+
 private theorem normalJacobiSecondVariation_density_identity (ρ e f s c m a : ℝ) :
     ρ * (e + f ^ 2 * s + a - f ^ 2 * c - f ^ 2 * (2 * s - m ^ 2)) =
       ρ * (e - f ^ 2 * (c + s) + f ^ 2 * m ^ 2 + a) := by
@@ -165,12 +181,9 @@ theorem original_disk_normal_second_density_with_mean_and_acceleration
     have h : B (Q a c) (Q a c) =
         ∑ i : Option (Fin 2), (B (frame i) (Q a c)) ^ 2 :=
       inner_self_eq_sum_sq g (U z) hcard frame hframe (Q a c)
-    change B (Q a c) (Q a c) = (ℓ (Q a c)) ^ 2
-    rw [h]
-    simp only [Fintype.sum_option, frame, Option.elim_none, Option.elim_some]
-    have hz (i : Fin 2) : B (P (b i)) (Q a c) = 0 :=
-      (g.symm (U z) _ _).trans (hIInormal a c (b i))
-    simp only [ℓ, hz, zero_pow (by decide : 2 ≠ 0), Finset.sum_const_zero, add_zero]
+    exact h.trans (normalJacobiSecondVariation_normal_sum_identity
+      (fun i => B (frame i) (Q a c))
+      (fun i => (g.symm (U z) _ _).trans (hIInormal a c (b i))))
   have hsym : Q (b 1) (b 0) = Q (b 0) (b 1) :=
     secondFundamentalFormAmbientAt_symmetric gD g (hf.contMDiffAt.of_le (by simp)) (b 1) (b 0)
   have hshape : (ℓ (Q (b 0) (b 0)) - ℓ (Q (b 1) (b 1))) ^ 2 +
@@ -179,13 +192,10 @@ theorem original_disk_normal_second_density_with_mean_and_acceleration
           (∑ i : Fin 2, ℓ (Q (b i) (b i))) ^ 2 := by
     let β : Fin 2 → ℂ := fun i => b i
     have hsymModel : Q (β 1) (β 0) = Q (β 0) (β 1) := hsym
-    change (ℓ (Q (β 0) (β 0)) - ℓ (Q (β 1) (β 1))) ^ 2 +
-        4 * (ℓ (Q (β 0) (β 1))) ^ 2 =
-          2 * (∑ i : Fin 2, ∑ j : Fin 2, B (Q (β i) (β j)) (Q (β i) (β j))) -
-            (∑ i : Fin 2, ℓ (Q (β i) (β i))) ^ 2
-    simp_rw [hIInorm]
-    simp only [Fin.sum_univ_two, hsymModel]
-    exact normalJacobiSecondVariation_shape_identity _ _ _
+    exact normalJacobiSecondVariation_shape_sum_identity
+      (fun i j => ℓ (Q (β i) (β j)))
+      (fun i j => B (Q (β i) (β j)) (Q (β i) (β j)))
+      (fun i j => hIInorm (β i) (β j)) (congrArg ℓ hsymModel)
   have hsecond := hasDerivAt_deriv_compactSupportFlow_areaDensity_of_normal_velocity
     D g U hf hi ν hnormalU φ X hX hXc hvelocity z b hb
   apply hsecond.congr_deriv

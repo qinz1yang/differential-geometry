@@ -122,19 +122,10 @@ private theorem exists_projective_diagonal_slab_with_collar
   obtain ⟨K,hK,hcore,hpK⟩ := exists_projective_compactDomain_around_diagonalPoint d hL p hp
   obtain ⟨tube,htube,hdom,himage,hin,hout,hunion,hover,hfront,hdisj⟩ :=
     exists_geometry_normalized_slab_collar d hL hLR
-  refine ⟨K,tube,hK,hcore,hpK,?_,htube,hdom,himage,?_,hout,?_,?_,?_,?_⟩
-  · rw [hK]
-    exact diagonalSlab_subset_interior d hLR
-  · rw [hK]
-    exact hin
-  · rw [hK]
-    exact hunion
-  · rw [hK]
-    exact hover
-  · rw [hK]
-    exact hfront
-  · rw [hK]
-    exact hdisj
+  refine ⟨K,tube,hK,hcore,hpK,?_⟩
+  rw [hK]
+  exact ⟨diagonalSlab_subset_interior d hLR, htube, hdom, himage, hin, hout,
+    hunion, hover, hfront, hdisj⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 

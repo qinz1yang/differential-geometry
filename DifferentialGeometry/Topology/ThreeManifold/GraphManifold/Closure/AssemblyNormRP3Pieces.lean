@@ -304,6 +304,31 @@ theorem norm_shell_le {η : ℝ} (hη : 0 ≤ η) (p : ClosureSphere.{u} × Icc 
 
 variable {η}
 
+private theorem shellMap_lift_mfderiv_bijective
+    (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
+    (k : ClosureSphere.{u} × Icc (0 : ℝ) 1 → Y.Carrier)
+    (r : ClosureSphere.{u} × Icc (0 : ℝ) 1 → P.Piece)
+    (hr' : ContMDiff ((𝓡 2).prod (𝓡∂ 1)) (𝓡∂ 3) ∞ r)
+    (hfr : ∀ p, f (r p) = k p)
+    (hkb : ∀ p, Bijective (mfderiv ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) k p)) :
+    ∀ p, Bijective (mfderiv ((𝓡 2).prod (𝓡∂ 1)) (𝓡∂ 3) r p) := by
+  intro p
+  have hchain : mfderiv ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) k p =
+      (mfderiv (𝓡∂ 3) (𝓡 3) f (r p)).comp (mfderiv ((𝓡 2).prod (𝓡∂ 1)) (𝓡∂ 3) r p) := by
+    have hfun : k = f ∘ r := funext fun p => (hfr p).symm
+    rw [hfun]
+    exact mfderiv_comp p (hf.contMDiff.mdifferentiableAt (by simp))
+      (hr'.mdifferentiableAt (by simp))
+  have hkb' : Bijective ((mfderiv (𝓡∂ 3) (𝓡 3) f (r p)).comp
+      (mfderiv ((𝓡 2).prod (𝓡∂ 1)) (𝓡∂ 3) r p)) := hchain ▸ hkb p
+  have hfb := mfderiv_bijective_of_isSmoothEmbedding hf (r p)
+  constructor
+  · intro v w hvw
+    exact hkb'.1 (congrArg (mfderiv (𝓡∂ 3) (𝓡 3) f (r p)) hvw)
+  · intro w
+    obtain ⟨v, hv⟩ := hkb'.2 (mfderiv (𝓡∂ 3) (𝓡 3) f (r p) w)
+    exact ⟨v, hfb.1 hv⟩
+
 /-- The shell map as a smooth lift through `f`. -/
 theorem exists_shellMap_lift (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
     (hc : Metric.closedBall 0 2 ⊆ c.source)
@@ -315,7 +340,7 @@ theorem exists_shellMap_lift (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
       (∀ p, Bijective (mfderiv ((𝓡 2).prod (𝓡∂ 1)) (𝓡∂ 3) r p)) ∧
       P.shellMap f c η = P.map ∘ r := by
   have hn2 : ∀ p : ClosureSphere.{u} × Icc (0 : ℝ) 1, ‖pushShellRadial η (p.1.down, p.2)‖ ≤ 2 :=
-    fun p => (norm_shell_le hη.le p).trans (by linarith)
+    fun p => (norm_shell_le hη.le p).trans (by linarith only [hη4])
   have hsrc : ∀ p : ClosureSphere.{u} × Icc (0 : ℝ) 1,
       pushShellRadial η (p.1.down, p.2) ∈ c.source :=
     fun p => hc (mem_closedBall_zero_iff.mpr (hn2 p))
@@ -325,9 +350,12 @@ theorem exists_shellMap_lift (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
     (contMDiff_pushShellRadial η).comp sphereIccDown.contMDiff
   have hRb : ∀ p, Bijective (mfderiv ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) R p) := by
     intro p
-    rw [mfderiv_comp p ((contMDiff_pushShellRadial η).mdifferentiableAt (by simp))
-      (sphereIccDown.contMDiff.mdifferentiableAt (by simp))]
-    exact (mfderiv_pushShellRadial_bijective hη _).comp
+    have hchain : mfderiv ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) R p =
+        (mfderiv ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) (pushShellRadial η) (sphereIccDown p)).comp
+          (mfderiv ((𝓡 2).prod (𝓡∂ 1)) ((𝓡 2).prod (𝓡∂ 1)) sphereIccDown p) :=
+      mfderiv_comp p ((contMDiff_pushShellRadial η).mdifferentiableAt (by simp))
+        (sphereIccDown.contMDiff.mdifferentiableAt (by simp))
+    exact hchain.symm ▸ (mfderiv_pushShellRadial_bijective hη _).comp
       (sphereIccDown.mfderivToContinuousLinearEquiv (by simp) p).bijective
   let k : ClosureSphere.{u} × Icc (0 : ℝ) 1 → Y.Carrier := fun p => c (R p)
   have hk : ContMDiff ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) ∞ k :=
@@ -335,36 +363,21 @@ theorem exists_shellMap_lift (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
   have hkb : ∀ p, Bijective (mfderiv ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) k p) := by
     intro p
     have hcl := c.isLocalDiffeomorphAt _ _ ∞ (hsrc p)
-    have hcomp : k = c ∘ R := rfl
-    rw [hcomp, mfderiv_comp p (hcl.mdifferentiableAt (by simp)) (hR.mdifferentiableAt (by simp))]
-    exact (hcl.mfderivToContinuousLinearEquiv (by simp)).bijective.comp (hRb p)
+    have hchain : mfderiv ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) k p =
+        (mfderiv (𝓡 3) (𝓡 3) c (R p)).comp
+          (mfderiv ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) R p) :=
+      mfderiv_comp p (hcl.mdifferentiableAt (by simp)) (hR.mdifferentiableAt (by simp))
+    exact hchain.symm ▸ (hcl.mfderivToContinuousLinearEquiv (by simp)).bijective.comp (hRb p)
   have hkf : range k ⊆ range f := by
     rintro _ ⟨p, rfl⟩
     exact mem_range_of_not_mem hr (chart_not_mem_ball hc (one_le_norm_shell hη.le p) (hn2 p))
   let r := hf.lift k hkf
   have hr' : ContMDiff ((𝓡 2).prod (𝓡∂ 1)) (𝓡∂ 3) ∞ r := hf.contMDiff_lift hk hkf
   have hfr : ∀ p, f (r p) = k p := hf.comp_lift hkf
-  refine ⟨r, hr', hfr, fun p => ?_, ?_⟩
-  · have hchain : mfderiv ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) k p =
-        (mfderiv (𝓡∂ 3) (𝓡 3) f (r p)).comp (mfderiv ((𝓡 2).prod (𝓡∂ 1)) (𝓡∂ 3) r p) := by
-      have hfun : k = f ∘ r := funext fun p => (hfr p).symm
-      rw [hfun]
-      exact mfderiv_comp p (hf.contMDiff.mdifferentiableAt (by simp))
-        (hr'.mdifferentiableAt (by simp))
-    have hfb := mfderiv_bijective_of_isSmoothEmbedding hf (r p)
-    constructor
-    · intro v w hvw
-      apply (hkb p).1
-      rw [hchain]
-      exact congrArg (mfderiv (𝓡∂ 3) (𝓡 3) f (r p)) hvw
-    · intro w
-      obtain ⟨v, hv⟩ := (hkb p).2 (mfderiv (𝓡∂ 3) (𝓡 3) f (r p) w)
-      refine ⟨v, hfb.1 ?_⟩
-      rw [← hv, hchain]
-      rfl
-  · funext p
-    change P.transfer f (k p) = P.map (r p)
-    rw [← hfr p, transfer_apply hf]
+  refine ⟨r, hr', hfr, shellMap_lift_mfderiv_bijective (P := P) hf k r hr' hfr hkb, ?_⟩
+  funext p
+  change P.transfer f (k p) = P.map (r p)
+  exact (congrArg (P.transfer f) (hfr p).symm).trans (transfer_apply hf (r p))
 
 theorem contMDiff_shellMap (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
     (hc : Metric.closedBall 0 2 ⊆ c.source)

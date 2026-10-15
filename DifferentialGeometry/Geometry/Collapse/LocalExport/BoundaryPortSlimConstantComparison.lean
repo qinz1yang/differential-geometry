@@ -650,9 +650,42 @@ theorem tcp03_slim_row_BAUGP {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν :
                   A (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP P.toLocalPacketsOnB i hi) x w)‖ ≤
                 θ / 2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
   have hE₀ : (0 : ℝ) < θ ^ 2 / 2000 := by positivity
+  have hθ2 : θ ^ 2 ≤ θ := by
+    calc θ ^ 2 = θ * θ := pow_two θ
+      _ ≤ θ * 1 := mul_le_mul_of_nonneg_left hθ1.le hθ.le
+      _ = θ := mul_one θ
+  have hquality : θ ^ 2 / 1000 ≤ 1 / 12 := by linarith only [hθ2, hθ1]
+  have hten_le_thousand : (10 : ℝ) ≤ 1000 := by norm_num
+  have hmillion_pos : (0 : ℝ) < 10 ^ 6 := by norm_num
+  have valueBudget : ∀ {q v c : ℝ}, q < 101 / 100 → 0 ≤ v → v ≤ θ / 100 →
+      c ≤ θ ^ 2 / 1000 → q * v + θ ^ 2 / 2000 + c ≤ θ / 2 := by
+    intro q v c hq hv0 hv hc
+    have hp : q * v ≤ 101 / 100 * (θ / 100) :=
+      mul_le_mul hq.le hv hv0 (by norm_num)
+    linarith only [hp, hc, hθ2, hθ]
+  have derivativeBudget : ∀ {c d r : ℝ}, 0 ≤ c → c ≤ θ ^ 2 / 1000 →
+      0 ≤ d → d ≤ θ ^ 2 / 1000 → 0 ≤ r → r ≤ θ ^ 2 / 2000 →
+      2 * Real.sqrt (4 * (c + d + θ ^ 2 / 2000 + r) +
+        (c + d + θ ^ 2 / 2000 + r) ^ 2) ≤ θ / 2 := by
+    intro c d r hc0 hc hd0 hd hr0 hr
+    let u : ℝ := c + d + θ ^ 2 / 2000 + r
+    have hu0 : 0 ≤ u := add_nonneg (add_nonneg (add_nonneg hc0 hd0) hE₀.le) hr0
+    have hbudget := riesz_budget_KA4 hθ hθ1 (ε := u) hu0 (by
+      dsimp only [u]
+      linarith only [hc, hd, hr, sq_nonneg θ])
+    have hn : 0 ≤ 4 * u + u ^ 2 :=
+      add_nonneg (mul_nonneg (by norm_num) hu0) (sq_nonneg u)
+    have hm : 2 * Real.sqrt (4 * u + u ^ 2) ≤
+        2 * Real.sqrt (2 * (4 * u + u ^ 2)) :=
+      mul_le_mul_of_nonneg_left
+        (Real.sqrt_le_sqrt (by linarith only [hn])) (by norm_num)
+    exact hm.trans hbudget
   obtain ⟨σ₁, hσ₁, hσ₁1, h1⟩ := tcp02_pair_complete_BCG1 hE₀ hν hν1 (j := 1) le_rfl one_le_two
+  have hσ₁le1 : σ₁ ≤ 1 := by linarith only [hσ₁1]
   refine ⟨σ₁, hσ₁, hσ₁1, θ ^ 2 / 1000, by positivity, fun Δ hΔ => ?_⟩
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
+  have hslim_radius : 91 / 100 * (10 ^ 6 * Δ) + 4 * 10 ≤ 10 ^ 6 * Δ := by
+    linarith only [hΔ]
   obtain ⟨η, hη, hk1⟩ := h1 (10 + 2 * (91 / 100 * (10 ^ 6 * Δ))) (by positivity)
   refine ⟨min η (min (θ ^ 2 / 2000) (1 / (100 * (10 ^ 6 * Δ)))),
     lt_min hη (lt_min hE₀ (by positivity)), ?_⟩
@@ -661,33 +694,47 @@ theorem tcp03_slim_row_BAUGP {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν :
     hτ hLΛ hLmax he hT hν3 hβ3 hβ2σ hγ hb hσs hσsθ hvs hσL i hi j hj hmeet
   let P' := P.toLocalPacketsOnB
   have hγ0 := circle_quality_nonneg_KA4_BAUGP P' hi
-  have hθ2 : θ ^ 2 ≤ θ := by nlinarith
   have hbη : β 1 ≤ η := hb.trans (min_le_left _ _)
   have hbθ : β 1 ≤ θ ^ 2 / 2000 := hb.trans ((min_le_right _ _).trans (min_le_left _ _))
   have hbΔ : β 1 ≤ 1 / (100 * (10 ^ 6 * Δ)) :=
     hb.trans ((min_le_right _ _).trans (min_le_right _ _))
-  have hσs12 : σs ≤ 1 / 12 := hσsθ.trans (by nlinarith)
-  have hsec₁ := tcp02_sectional_KA3_BAUGP P' hσ₁ (by linarith) hσL i (P'.circle.centres_subset hi).1
+  have hσs12 : σs ≤ 1 / 12 := hσsθ.trans hquality
+  have hsec₁ := tcp02_sectional_KA3_BAUGP P' hσ₁ hσ₁le1 hσL i
+    (P'.circle.centres_subset hi).1
   have hno := circle_no_three_KA3_BAUGP P'.circle hi hν3 hβ3
-  obtain ⟨-, -, hslim, -, -, -⟩ := fc07_input_packet_BAUGP P' hΛ (by linarith) hμ hτ hLΛ hLmax he
+  obtain ⟨-, -, hslim, -, -, -⟩ := fc07_input_packet_BAUGP P' hΛ hΔ hμ hτ hLΛ hLmax he
       hT i
   obtain ⟨-, hratio, hdist, hsub1, -, -⟩ := hslim j hj hmeet
-  obtain ⟨-, -, hS1, -, -⟩ := tcp01_row_BAUGP P' hΛ (by linarith) hμ hτ hLΛ hLmax he hT hγ0 hi
+  obtain ⟨-, -, hS1, -, -⟩ := tcp01_row_BAUGP P' hΛ hΔ hμ hτ hLΛ hLmax he hT hγ0 hi
   obtain ⟨hs, -⟩ := hS1 j hj hmeet
   let Ai := P'.circleAdapted i hi
   let Sj := P'.slim.centre j hj
   let _ := Sj.instZ
+  have hs2 : ρ j / ρ i < 101 / 100 := hs.2
+  have hs0 : 0 ≤ ρ j / ρ i := (div_pos (hρ j) (hρ i)).le
+  have hvs0 : 0 ≤ vs := by
+    have := slim_value_KA5_BAUGP P hj
+      (mem_ball_self (mul_pos (mul_pos hmillion_pos hΔ0) (hρ j)))
+    exact (abs_nonneg _).trans this.le
+  have hvalue_budget : ρ j / ρ i * vs + θ ^ 2 / 2000 + γ ≤ θ / 2 :=
+    valueBudget hs2 hvs0 hvs hγ
+  let ε' : ℝ := γ + σs + θ ^ 2 / 2000 + β 1
+  have hε' : ε' = γ + σs + θ ^ 2 / 2000 + β 1 := rfl
+  have hbpos : 0 < β 1 :=
+    @KleinerLottApprox.error_pos X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ _ _ _ Sj.split
+  have hderivative_budget : 2 * Real.sqrt (4 * ε' + ε' ^ 2) ≤ θ / 2 :=
+    derivativeBudget hγ0 hγ hσs.le hσsθ hbpos.le hbθ
   obtain ⟨f, hf⟩ := exists_finOne_split_KA3 Sj.split
   obtain ⟨A, hA, hal⟩ := @hk1 X mX _ _ _ _ g hmetric i j (ρ i) (ρ j) (hρ i) (hρ j) hratio.1
-    hratio.2 (by rw [dist_comm]; linarith) hsec₁ hno Sj.Z Ai.Y Sj.instZ Ai.instY Sj.z Ai.a (β 1)
+    hratio.2 (by rw [dist_comm]; linarith only [hdist]) hsec₁ hno Sj.Z Ai.Y Sj.instZ Ai.instY Sj.z Ai.a (β 1)
     (β 2) hbη hβ2σ f Ai.split
   have hTR : ∀ x, dist x i < 1000 * ρ i →
       ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3_BAUGP P.toLocalPacketsOnB j x) -
-        A (circleRaw_KA3_BAUGP P' i x) -
+        A (circleRaw_KA3_BAUGP P.toLocalPacketsOnB i x) -
         (ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3_BAUGP P.toLocalPacketsOnB j i)‖ <
         θ ^ 2 / 2000 := by
     intro x hx
-    rw [circleRaw_KA3_eq_BAUGP P' hi, slimRaw_KA3_eq_BAUGP P.toLocalPacketsOnB hj,
+    rw [circleRaw_KA3_eq_BAUGP P.toLocalPacketsOnB hi, slimRaw_KA3_eq_BAUGP P.toLocalPacketsOnB hj,
       slimRaw_KA3_eq_BAUGP P.toLocalPacketsOnB hj]
     have h := hal x hx
     rw [hf x, hf i] at h
@@ -695,29 +742,26 @@ theorem tcp03_slim_row_BAUGP {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν :
   refine ⟨A, hA, hTR, fun x hx => ⟨?_, fun w => ?_⟩⟩
   · have hxj : x ∈ ball j ((91 / 100 * (10 ^ 6 * Δ) + 4 * 10) * ρ j) := hsub1 hx
     have hxL : x ∈ ball j (10 ^ 6 * Δ * ρ j) := by
-      rw [mem_ball]; have := mem_ball.mp hxj; have := hρ j; nlinarith
-    have hv := slim_value_comparison_KA5_BAUGP P hγ0 hi hj hx hxL A hA
-      (hTR x (by have := mem_ball.mp hx; have := hρ i; linarith))
-    have hs2 : ρ j / ρ i < 101 / 100 := hs.2
-    have hs0 : 0 ≤ ρ j / ρ i := (div_pos (hρ j) (hρ i)).le
-    have hvs0 : 0 ≤ vs := by
-      have := slim_value_KA5_BAUGP P hj (mem_ball_self (by have := hρ j; positivity))
-      exact (abs_nonneg _).trans this.le
-    have : ρ j / ρ i * vs ≤ 101 / 100 * (θ / 100) := by
-      nlinarith
-    linarith
+      exact mem_ball.mpr
+        ((mem_ball.mp hxj).trans_le (mul_le_mul_of_nonneg_right hslim_radius (hρ j).le))
+    have hv :
+        ‖(ρ j / ρ i) • EuclideanSpace.single 0 ((P.slim.centre j hj).coord_BCG2 x) -
+            A (cgpCircleCoord_BAUGP P.toLocalPacketsOnB i hi x) -
+            (ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3_BAUGP P.toLocalPacketsOnB j i)‖ <
+          ρ j / ρ i * vs + θ ^ 2 / 2000 + γ :=
+      slim_value_comparison_KA5_BAUGP (E₀ := θ ^ 2 / 2000) P hγ0 hi hj hx hxL A hA
+        (hTR x ((mem_ball.mp hx).trans_le
+          (mul_le_mul_of_nonneg_right hten_le_thousand (hρ i).le)))
+    exact hv.le.trans hvalue_budget
   · have hxj : x ∈ ball j ((91 / 100 * (10 ^ 6 * Δ) + 4 * 10) * ρ j) := hsub1 hx
-    have hd := slim_derivative_comparison_KA5_BAUGP P' hi hj hs hx hxj hΔ hσs hσs12 hbΔ A hA hTR w
-    set ε' := γ + σs + θ ^ 2 / 2000 + β 1 with hε'
-    have hbpos : 0 < β 1 :=
-      @KleinerLottApprox.error_pos X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ _ _ _ Sj.split
-    have hε0 : 0 ≤ ε' := by positivity
-    have hbud := riesz_budget_KA4 hθ hθ1 (ε := ε') hε0 (by linarith)
-    have hmono : 2 * Real.sqrt (4 * ε' + ε' ^ 2) ≤ 2 * Real.sqrt (2 * (4 * ε' + ε' ^ 2)) := by
-      have : 4 * ε' + ε' ^ 2 ≤ 2 * (4 * ε' + ε' ^ 2) := by nlinarith
-      have := Real.sqrt_le_sqrt this
-      linarith
-    exact hd.trans (mul_le_mul_of_nonneg_right (hmono.trans hbud) (Real.sqrt_nonneg _))
+    have hd :
+        ‖(ρ j / ρ i) • EuclideanSpace.single 0
+              (mvfderiv 𝓘(ℝ, E3) (P.slim.centre j hj).coord_BCG2 x w) -
+            A (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP P.toLocalPacketsOnB i hi) x w)‖ ≤
+          2 * Real.sqrt (4 * ε' + ε' ^ 2) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) :=
+      slim_derivative_comparison_KA5_BAUGP (E₀ := θ ^ 2 / 2000) P.toLocalPacketsOnB
+        hi hj hs hx hxj hΔ hσs hσs12 hbΔ A hA hTR w
+    exact hd.trans (mul_le_mul_of_nonneg_right hderivative_budget (Real.sqrt_nonneg _))
 
 
 end DifferentialGeometry.Geometry.Collapse

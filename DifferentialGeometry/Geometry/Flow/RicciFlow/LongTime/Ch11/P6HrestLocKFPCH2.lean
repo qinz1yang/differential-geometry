@@ -349,8 +349,9 @@ theorem false_of_jointPrefix_finalRerun8_KFP_CH2
             (∀ k, (Kh k).time (Fin.last (Kh k).eventCount) < (σ k : ℝ) ∧
               (σ k : ℝ) < (Kh k).horizon) →
             (∀ k : ℕ, (k : ℝ) + 1 < R k) →
-          False :=
-  false_of_jointPrefixV_finalRerun8_KFP (η₁ := p6FineEta_C11GT6 ε)
+          False := by
+  apply false_of_jointPrefixV_finalRerun8_KFP (η₁ := p6FineEta_C11GT6 ε)
+    (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime) (P := P) (g := g) (F := F) (q := q)
     (C1₁ := p6CoarseCH2_CH2.{u} (p6FineEta_C11GT6 ε))
     (C2₁ := p6CoarseCH2_CH2.{u} (p6FineEta_C11GT6 ε))
     (Ctime₁ := (p6CoarseCH2_CH2.{u} (p6FineEta_C11GT6 ε)).toNNReal)

@@ -139,8 +139,9 @@ theorem standard_closed_source_ricci_converges
     have htri := covNorm_le_add a (co.gInf t) (gTail k₀ t) P.metric q
     rw [metricDerivNorm_symm] at htri
     have hs := (hbSeqC k₀ t ht a).trans (hAmax a ha)
-    exact (show metricCovDerivNorm a (co.gInf t) P.metric q ≤ Cmax + 1 by linarith).trans
-      (le_max_right _ _)
+    have hh : metricCovDerivNorm a (co.gInf t) P.metric q ≤ Cmax + 1 :=
+      htri.trans (by simpa only [add_comm] using add_le_add hs hd.le)
+    exact hh.trans (le_max_right _ _)
   have hRic := ricciConvergence_of_dnConvergence P.metric q gTail co.gInf 0 τ lam B hlam hB
     hlowSeq hlowInf hbSeq hbInf (hconv 2) v w
   intro ε hε

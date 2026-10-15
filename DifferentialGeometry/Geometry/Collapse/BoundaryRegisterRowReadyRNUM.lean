@@ -220,6 +220,11 @@ theorem exists_register_ready_RNUM {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     linarith
   exact ⟨hc.trans hm'⟩
 
+private theorem exists_ready_package_of_early_RNUM {α : Type _}
+    {P Q R S T U : α → Prop} (h : ∃ x, P x ∧ Q x ∧ R x ∧ S x ∧ T x)
+    (hu : ∀ x, U x) : ∃ x, P x ∧ Q x ∧ R x ∧ S x ∧ T x ∧ U x :=
+  h.elim fun x hx => ⟨x, hx.1, hx.2.1, hx.2.2.1, hx.2.2.2.1, hx.2.2.2.2, hu x⟩
+
 /-- **The composite producer**: the early evidence at `Cρ`, then for EVERY standing sequence the
 register and member evidence at `c₂` (the same constants as the CHOICE's: `Cρ` and `c₂` are
 parameters, bound to the choice at the use site). -/
@@ -237,9 +242,11 @@ theorem exists_ready_package_RNUM (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
           RegisterRowReady_RNUM R.toBoundaryRegisterOver_BSTD1 c2 ∧
           ∃ n₀ : ℕ, ∀ m, n₀ ≤ m → BoundaryMemberOutputXBA_BSTD2 Sq m R ∧
             MemberRowReady_RNUM EW.early.toBoundaryEarlyOver_BSTD1 m := by
-  obtain ⟨EW, hc, hχ, hθ', hν', hea⟩ := exists_boundaryEarlyWithChoice_ready_RNUM K hK A hA egOf c
-    χ heg hθ hθ1 hθχ hν hν1 hν3 Cρ
-  exact ⟨EW, hc, hχ, hθ', hν', hea, fun Sq => exists_register_ready_RNUM EW Sq c2⟩
+  exact exists_ready_package_of_early_RNUM
+    (exists_boundaryEarlyWithChoice_ready_RNUM K hK A hA egOf c χ heg hθ hθ1 hθχ hν
+      hν1 hν3 Cρ)
+    (fun EW Sq => exists_register_ready_RNUM (K := K) (hK := hK) (A := A) (hA := hA)
+      (Ch := Ch) (egOf := egOf) EW Sq c2)
 
 /-! ### Consumers: the rows from the three records -/
 

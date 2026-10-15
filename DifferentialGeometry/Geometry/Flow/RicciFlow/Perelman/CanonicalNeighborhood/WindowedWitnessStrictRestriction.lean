@@ -157,6 +157,36 @@ private theorem trans_subtypeVal_symm_mfderiv {N : Type*} [TopologicalSpace N]
     (fun z hz => trans_subtypeVal_symm_coe U x Φ (y := z)
       ((trans_subtypeVal_symm_source U x Φ).le hz).2) hy
 
+omit [T2Space M] in
+private theorem trans_subtypeVal_symm_preservesTangentOrientationAt
+    {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold I3 ∞ N]
+    (U : TopologicalSpace.Opens M) (x : U) (Φ : PartialDiffeomorph I3 I3 N M ∞)
+    (o : TangentOrientationSection M) (oN : TangentOrientationSection N)
+    (hO : ∀ y ∈ Φ.source, ∃ hf : Function.Bijective (mfderiv I3 I3 Φ y),
+      PreservesTangentOrientationAt oN o Φ y hf) :
+    ∀ y ∈ (Φ.trans (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
+      (I := I3) U ⟨x⟩).symm).source,
+      ∃ hf : Function.Bijective (mfderiv I3 I3
+        (Φ.trans (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
+          (I := I3) U ⟨x⟩).symm) y),
+        PreservesTangentOrientationAt oN (o.restrictOpen U)
+          (Φ.trans (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
+            (I := I3) U ⟨x⟩).symm) y hf := by
+  intro y hy
+  have hy' := (trans_subtypeVal_symm_source U x Φ).le hy
+  obtain ⟨hf, hpres⟩ := hO y hy'.1
+  have hder := trans_subtypeVal_symm_mfderiv U x Φ hy
+  refine ⟨hder.symm ▸ hf, ?_⟩
+  have hc := trans_subtypeVal_symm_coe U x Φ hy'.2
+  unfold PreservesTangentOrientationAt at hpres ⊢
+  rw [TangentOrientationSection.restrictOpen_orientation]
+  convert hpres using 2
+  rw [hc]
+  apply Iff.of_eq
+  congr 3
+  ext v
+  exact DFunLike.congr_fun hder v
+
 variable {U : TopologicalSpace.Opens M} {x : U}
 
 variable [SigmaCompactSpace U] {eps kappa t : ℝ}
@@ -282,24 +312,8 @@ theorem WindowedModelWitness.toRestrictOpen_preservesTangentOrientationAt
       ∃ hf : Function.Bijective (mfderiv I3 I3 (W.toRestrictOpen hU).embedding y),
         PreservesTangentOrientationAt oN (o.restrictOpen U) (W.toRestrictOpen hU).embedding y
           hf := by
-  intro y hy
-  change W.model.M at y
-  have hy' : y ∈ W.embedding.source ∩ W.embedding ⁻¹' (U : Set M) := by
-    rwa [W.toRestrictOpen_source hU] at hy
-  obtain ⟨hf, hpres⟩ := hO y hy'.1
-  have hder : mfderiv I3 I3 (W.toRestrictOpen hU).embedding y =
-      mfderiv I3 I3 W.embedding y :=
-    trans_subtypeVal_symm_mfderiv U x W.embedding hy
-  refine ⟨hder.symm ▸ hf, ?_⟩
-  have hc := W.toRestrictOpen_embedding_coe hU hy'.2
-  unfold PreservesTangentOrientationAt at hpres ⊢
-  rw [TangentOrientationSection.restrictOpen_orientation]
-  convert hpres using 2
-  rw [hc]
-  apply Iff.of_eq
-  congr 3
-  ext v
-  exact DFunLike.congr_fun hder v
+  exact trans_subtypeVal_symm_preservesTangentOrientationAt (N := W.model.M)
+    U x W.embedding o oN hO
 
 theorem WindowedModelWitness.orientedWitness_toRestrictOpen
     (W : WindowedModelWitness eps kappa S x.val t)

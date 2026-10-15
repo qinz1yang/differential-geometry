@@ -126,17 +126,19 @@ theorem loopMetric3_volume_ge_FXC2 (ℓ : LoopLen_FXC2) (p : SphereLoop_FXC2) (�
   have _ : BorelSpace SphereLoop_FXC2 := ⟨rfl⟩
   let _ : MeasurableSpace (LoopC_FXC2 ℓ) := borel _
   have _ : BorelSpace (LoopC_FXC2 ℓ) := ⟨rfl⟩
-  have h := Integral.Measure.riemannianVolumeMeasure_pullback_cross
-    (loopMetric_FXC2 ℓ.1 ℓ.2) (loopDiffeo_FXC2 ℓ).symm
+  have h :
+      Integral.Measure.riemannianVolumeMeasure (𝓡 3) (LoopC_FXC2 ℓ) (loopMetric3_FXC2 ℓ) =
+        MeasureTheory.Measure.map (loopDiffeo_FXC2 ℓ)
+          (Integral.Measure.riemannianVolumeMeasure IC SphereLoop_FXC2
+            (loopMetric_FXC2 ℓ.1 ℓ.2)) :=
+    Integral.Measure.riemannianVolumeMeasure_pullback_cross
+      (loopMetric_FXC2 ℓ.1 ℓ.2) (loopDiffeo_FXC2 ℓ).symm
   have hm : AEMeasurable (loopDiffeo_FXC2 ℓ : SphereLoop_FXC2 → LoopC_FXC2 ℓ)
       (Integral.Measure.riemannianVolumeMeasure IC SphereLoop_FXC2
         (loopMetric_FXC2 ℓ.1 ℓ.2)) :=
     (loopDiffeo_FXC2 ℓ).continuous.aemeasurable
-  have h2 : loopMetric3_FXC2 ℓ = Diffeomorph.pullbackMetricCross (loopMetric_FXC2 ℓ.1 ℓ.2)
-      (loopDiffeo_FXC2 ℓ).symm := rfl
-  rw [h2, h]
-  refine le_trans ?_ (MeasureTheory.Measure.le_map_apply hm _)
-  rw [← h2, ← loopMetric3_preimage_ball_FXC2]
+  rw [h, ← loopMetric3_preimage_ball_FXC2 ℓ p ε]
+  exact MeasureTheory.Measure.le_map_apply hm _
 
 theorem exists_loopMetric3_volume_FXC2 {ε : ℝ} (hε : 0 < ε) (z : S2) :
     ∃ w : ℝ, 0 < w ∧ ∀ (ℓ : LoopLen_FXC2) (a : ℝ), 2 * ε ≤ ℓ.1 →

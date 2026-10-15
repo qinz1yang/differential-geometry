@@ -421,15 +421,22 @@ theorem gradient_continuousOn_of_contMDiffOn [I.Boundaryless]
     have hsource : q.2 ∈ (extChartAt I α).source := by
       rw [extChartAt_source_eq_chartAt_source (I := I)]
       simpa [e] using hbase
+    have hcoeff_eq (i : Fin (Module.finrank Real E)) :
+        coeff i q = gradChartCoeff (I := I) (g q.1) α ρ i q.2 := by
+      simp only [coeff, gradChartCoeff_def, chartInvGramOnE_def]
+      rw [(extChartAt I α).left_inv hsource]
     have hcoord_eq : coord q =
         ∑ i : Fin (Module.finrank Real E),
           gradChartCoeff (I := I) (g q.1) α ρ i q.2 • chartModelBasis E i := by
-      simp only [coord, coeff, gradChartCoeff_def, chartInvGramOnE_def]
-      rw [(extChartAt I α).left_inv hsource]
+      unfold coord
+      apply Finset.sum_congr rfl
+      intro i _
+      exact congrArg (fun c : Real => c • chartModelBasis E i) (hcoeff_eq i)
     change (TotalSpace.mk' E q.2
       (gradFun (I := I) (g q.1) ρ q.2) : TangentBundle I M) =
         TotalSpace.mk' E q.2 (e.symm q.2 (coord q))
-    congr 1
+    apply congrArg (fun v : TangentSpace I q.2 =>
+      (TotalSpace.mk' E q.2 v : TangentBundle I M))
     rw [← e.symmL_apply (R := Real) hbase (coord q)]
     rw [hcoord_eq, map_sum]
     simp only [map_smul]

@@ -25,6 +25,28 @@ local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
+private theorem ae_eq_weakPartialLp_of_restrict
+    {d : ℕ} {μ ν : Measure ℝ} [SFinite μ] [SFinite ν]
+    {U V : Set (EuclideanSpace ℝ (Fin d))}
+    (hU : IsOpen U) (hUV : U ⊆ V) (hνμ : ν ≤ μ) (i : Fin d)
+    (F : Lp ℝ 2 (μ.prod (volume.restrict V)))
+    (G : Lp ℝ 2 (ν.prod (volume.restrict U)))
+    {f g : ℝ → EuclideanSpace ℝ (Fin d) → ℝ}
+    (hF : ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv i
+      (fun z => F (t, z)) (f t) V)
+    (hG : ∀ᵐ t ∂ν, DeGiorgi.HasWeakPartialDeriv i
+      (fun z => G (t, z)) (g t) U)
+    (hfg : ∀ᵐ t ∂ν, f t =ᵐ[volume.restrict U] g t) :
+    ∀ᵐ t ∂ν, (fun z => F (t, z)) =ᵐ[volume.restrict U] fun z => G (t, z) := by
+  filter_upwards [hF.filter_mono (ae_mono hνμ), hG, hfg,
+    ((Lp.memLp F).prodMk_left (by norm_num)).filter_mono (ae_mono hνμ),
+    (Lp.memLp G).prodMk_left (by norm_num)] with t ht ht₀ he hm hm₀
+  exact DeGiorgi.HasWeakPartialDeriv.ae_eq hU
+    (hasWeakPartialDeriv_congr_ae hU i he
+      (DeGiorgi.HasWeakPartialDeriv.restrict hU hUV ht)) ht₀
+    ((hm.mono_measure (Measure.restrict_mono hUV le_rfl)).locallyIntegrable (by norm_num))
+    (hm₀.locallyIntegrable (by norm_num))
+
 theorem IsWeakEvolutionSolution.exists_local_fourth_weak_derivative
     {q : SmoothRiemannianMetric I_hs M}
     {D : RealTimeInterval}
@@ -86,10 +108,10 @@ theorem IsWeakEvolutionSolution.exists_local_fourth_weak_derivative
     hηone z (Metric.self_subset_cthickening (closure Ω₀) (subset_closure hz))
   let s₀ := t₀ / 2
   let s₁ := (t₁ + T) / 2
-  have hs₀ : 0 < s₀ := by dsimp [s₀]; linarith
-  have hs₁ : s₁ < T := by dsimp [s₁]; linarith
-  have hs₀t₀ : s₀ < t₀ := by dsimp [s₀]; linarith
-  have ht₁s₁ : t₁ < s₁ := by dsimp [s₁]; linarith
+  have hs₀ : 0 < s₀ := by dsimp [s₀]; linarith only [ht₀]
+  have hs₁ : s₁ < T := by dsimp [s₁]; linarith only [ht₁]
+  have hs₀t₀ : s₀ < t₀ := by dsimp [s₀]; linarith only [ht₀]
+  have ht₁s₁ : t₁ < s₁ := by dsimp [s₁]; linarith only [ht₁]
   have hs₀₁ : s₀ < s₁ := lt_of_lt_of_le hs₀t₀ (ht₀₁.trans ht₁s₁.le)
   have hI : Icc s₀ s₁ ⊆ Icc (0 : ℝ) T :=
     Icc_subset_Icc hs₀.le hs₁.le
@@ -114,36 +136,27 @@ theorem IsWeakEvolutionSolution.exists_local_fourth_weak_derivative
         (fun z => L k l (t, z))
         (dirichletLocalWeakPartialLp q α hΩ₁ hΩ₁c hΩ₁s k (v i j t)) Ω₀ := by
     obtain ⟨ℓ, w, β, f, hwmass, hwderiv, hpair, hf, hsource⟩ := htime i j
+    rw [← hμrestrict]
     have hexL := exists_local_dirichlet_second_weak_derivative_of_timeH1_of_measure_eq_volume
       hG hs₀₁.le (hI.trans hreg) q α hΩ₁ hΩ₁c hΩ₁s hs₀t₀ ht₁s₁ hμ
       (v i j) f ℓ β w hwmass hwderiv hpair hsource hΩ₀ hΩ₀₁
-    rw [hμrestrict] at hexL
     obtain ⟨L, hL, _⟩ := hexL
     exact ⟨L, hL⟩
-  choose L hL using hLexist
+  let L := fun i j => (hLexist i j).choose
+  have hL := fun i j => (hLexist i j).choose_spec
   have hsub₀₁ : Ω₀ ⊆ Ω₁ := subset_closure.trans hΩ₀₁
   have hμle : μ₀ ≤ μ := by
     rw [← hμrestrict']
     exact Measure.restrict_le_self
   have hHeq (i j) : ∀ᵐ t ∂μ₀,
       (fun z => H i j (t, z)) =ᵐ[volume.restrict Ω₀] fun z => H₀ i j (t, z) := by
-    filter_upwards [(hH i j).filter_mono (ae_mono hμle), hH₀ i j,
-      ((Lp.memLp (H i j)).prodMk_left (by norm_num)).filter_mono (ae_mono hμle),
-      (Lp.memLp (H₀ i j)).prodMk_left (by norm_num)] with t ht ht₀ hm hm₀
-    exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ₀
-      (DeGiorgi.HasWeakPartialDeriv.restrict hΩ₀ hsub₀₁ ht) ht₀
-      ((hm.mono_measure (Measure.restrict_mono hsub₀₁ le_rfl)).locallyIntegrable (by norm_num))
-      (hm₀.locallyIntegrable (by norm_num))
+    exact ae_eq_weakPartialLp_of_restrict hΩ₀ hsub₀₁ hμle j
+      (H i j) (H₀ i j) (hH i j) (hH₀ i j)
+      (Filter.Eventually.of_forall fun _ => Filter.EventuallyEq.rfl)
   have hKeq (i j k) : ∀ᵐ t ∂μ₀,
       (fun z => K i j k (t, z)) =ᵐ[volume.restrict Ω₀] fun z => K₀ i j k (t, z) := by
-    filter_upwards [(hK i j k).filter_mono (ae_mono hμle), hK₀ i j k, hHeq i j,
-      ((Lp.memLp (K i j k)).prodMk_left (by norm_num)).filter_mono (ae_mono hμle),
-      (Lp.memLp (K₀ i j k)).prodMk_left (by norm_num)] with t ht ht₀ he hm hm₀
-    exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ₀
-      (hasWeakPartialDeriv_congr_ae hΩ₀ k he
-        (DeGiorgi.HasWeakPartialDeriv.restrict hΩ₀ hsub₀₁ ht)) ht₀
-      ((hm.mono_measure (Measure.restrict_mono hsub₀₁ le_rfl)).locallyIntegrable (by norm_num))
-      (hm₀.locallyIntegrable (by norm_num))
+    exact ae_eq_weakPartialLp_of_restrict hΩ₀ hsub₀₁ hμle k
+      (K i j k) (K₀ i j k) (hK i j k) (hK₀ i j k) (hHeq i j)
   have hηderiv : ∀ z ∈ Ω₀, fderiv ℝ η z = 0 := by
     intro z hz
     have heq : η =ᶠ[𝓝 z] fun _ => (1 : ℝ) :=

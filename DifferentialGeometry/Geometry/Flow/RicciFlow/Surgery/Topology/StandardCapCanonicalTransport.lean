@@ -41,12 +41,12 @@ theorem CanonicalWitness.exists_backward_window_or_isCompact_connectedComponent
     | sphere F hs ht =>
       have hsource : IsCompact F.source := hs.symm ▸ isCompact_univ
       have hc : IsCompact (F.toPartialEquiv '' F.source) :=
-        hsource.image_of_continuousOn F.contMDiffOn_toFun.continuousOn
+        hsource.image_of_continuousOn F.toOpenPartialHomeomorph.continuousOn
       exact ht ▸ F.toPartialEquiv.image_source_eq_target ▸ hc
     | projective Z _ F hs ht =>
       have hsource : IsCompact F.source := hs.symm ▸ isCompact_univ
       have hc : IsCompact (F.toPartialEquiv '' F.source) :=
-        hsource.image_of_continuousOn F.contMDiffOn_toFun.continuousOn
+        hsource.image_of_continuousOn F.toOpenPartialHomeomorph.continuousOn
       exact ht ▸ F.toPartialEquiv.image_source_eq_target ▸ hc
   | round whole data =>
     right
@@ -56,7 +56,7 @@ theorem CanonicalWitness.exists_backward_window_or_isCompact_connectedComponent
     let _ := data.compact
     have hsource : IsCompact data.map.source := data.source_eq.symm ▸ isCompact_univ
     have hc : IsCompact (data.map.toPartialEquiv '' data.map.source) :=
-      hsource.image_of_continuousOn data.map.contMDiffOn_toFun.continuousOn
+      hsource.image_of_continuousOn data.map.toOpenPartialHomeomorph.continuousOn
     exact data.target_eq ▸ data.map.toPartialEquiv.image_source_eq_target ▸ hc
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

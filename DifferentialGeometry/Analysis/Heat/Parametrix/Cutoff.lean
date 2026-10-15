@@ -304,34 +304,40 @@ theorem cutoffHeatParametrix_residual
         laplacian (LeviCivita g) g (heatParametrixCoefficient g p N) q -
         heatParametrix g B N t q * laplacian (LeviCivita g) g χ q -
         2 * g.inner q (gradientFun g χ q) (gradientFun g (heatParametrix g B N t) q) := by
+  let residualAt (z : M) : Prop :=
+    deriv (fun s => cutoffHeatParametrix g B χ N s z) t -
+        laplacian (LeviCivita g) g (cutoffHeatParametrix g B χ N t) z =
+      -χ z * (4 * Real.pi * t) ^ (-(Module.finrank ℝ E : ℝ) / 2) *
+        Real.exp (-branchEnergy g B z / (2 * t)) * t ^ N *
+        laplacian (LeviCivita g) g (heatParametrixCoefficient g p N) z -
+        heatParametrix g B N t z * laplacian (LeviCivita g) g χ z -
+        2 * g.inner z (gradientFun g χ z) (gradientFun g (heatParametrix g B N t) z)
+  change residualAt q
   by_cases hq : q ∈ tsupport χ
-  · have hqB := (hs hq).1
-    have hx := B.hom.map_target hqB
-    have h := cutoffHeatParametrix_residual_at_exp B hχ N (hsmall q hq) hx ht
-    have he : expMapIntrinsic g hEnorm p (show TangentSpace I p from B.inv q) = q :=
-      B.right_inv hqB
-    have hinner := congrArg (fun z : M =>
-      g.inner z (gradientFun g χ z) (gradientFun g (heatParametrix g B N t) z)) he
-    simpa only [he, hinner] using h
-  · rw [cutoffHeatParametrix_residual_eq_zero_of_notMem_tsupport B hχ hs N t hq]
-    have he : χ =ᶠ[nhds q] 0 := notMem_tsupport_iff_eventuallyEq.mp hq
+  · have hqB : q ∈ B.dom := (hs hq).1
+    have hx : B.inv q ∈ B.hom.source := B.hom.map_target hqB
+    have hres : residualAt
+        (expMapIntrinsic g hEnorm p (show TangentSpace I p from B.inv q)) :=
+      cutoffHeatParametrix_residual_at_exp B hχ N (hsmall q hq) hx ht
+    exact (congrArg residualAt (B.right_inv hqB)).mp hres
+  · have he : χ =ᶠ[nhds q] 0 := notMem_tsupport_iff_eventuallyEq.mp hq
     have hz : χ q = 0 := he.eq_of_nhds
     have hgrad : gradientFun g χ q = 0 := by
       apply gradientFun_eq_zero_of_mfderiv_eq_zero
-      rw [he.mfderiv_eq]
-      exact mfderiv_const (I := I) (I' := 𝓘(ℝ, ℝ)) (x := q) (c := (0 : ℝ))
-    have hl := laplacian_congr_of_eventuallyEq (LeviCivita g) g hχ.contMDiffAt
-      contMDiffAt_const he
-    have hlzero : laplacian (LeviCivita g) g χ q = 0 := by
-      calc
-        _ = laplacian (LeviCivita g) g (fun _ : M => (0 : ℝ)) q := hl
-        _ = 0 := laplacian_const (LeviCivita g) g 0 q
+      exact he.mfderiv_eq.trans
+        (mfderiv_const (I := I) (I' := 𝓘(ℝ, ℝ)) (x := q) (c := (0 : ℝ)))
+    have hlzero : laplacian (LeviCivita g) g χ q = 0 :=
+      (laplacian_congr_of_eventuallyEq (LeviCivita g) g hχ.contMDiffAt
+        (show ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (fun _ : M => (0 : ℝ)) q from
+          contMDiffAt_const) he).trans (laplacian_const (LeviCivita g) g 0 q)
     have hi : g.inner q (gradientFun g χ q)
         (gradientFun g (heatParametrix g B N t) q) = 0 := by
       rw [hgrad]
       exact map_zero (g.inner q) |>.symm ▸ rfl
-    rw [hz, hlzero, hi]
-    ring
+    change _ = _
+    calc
+      _ = 0 := cutoffHeatParametrix_residual_eq_zero_of_notMem_tsupport B hχ hs N t hq
+      _ = _ := by simp only [hz, hlzero, hi, neg_zero, zero_mul, mul_zero, sub_zero]
 
 def cutoffHeatParametrixResidual (g : SmoothRiemannianMetric I M)
     {hEnorm : IsMetricNorm g} {p : M} (B : ExponentialInverseBranch g hEnorm p)

@@ -71,13 +71,11 @@ theorem normalizedGradientRicciSoliton_scalar_lower_bound_by_reciprocal_potentia
     hKcompact.exists_isMinOn ⟨p, hpK⟩ hQcont.continuousOn
   let c : Real := Q z / 2
   have hQzpos : 0 < Q z := div_pos (hRpos z) (hBpos z)
-  have hcpos : 0 < c := by dsimp only [c]; linarith only [hQzpos]
+  have hcpos : 0 < c := half_pos hQzpos
   have hcore (x : M) (hx : x ∈ K) : c * B x < R x := by
     have hzle := hzmin hx
     change Q z ≤ Q x at hzle
-    have hcQ : c < Q x := by
-      dsimp only [c]
-      linarith only [hzle, hQzpos]
+    have hcQ : c < Q x := (half_lt_self hQzpos).trans_le hzle
     change c < R x / B x at hcQ
     exact (lt_div_iff₀ (hBpos x)).mp hcQ
   have hbarrier : ∀ x : M, c * B x ≤ R x := by
@@ -87,7 +85,8 @@ theorem normalizedGradientRicciSoliton_scalar_lower_bound_by_reciprocal_potentia
     let Φ : C^∞⟮I, M; Real⟯ := R + (-c) • B
     have hyΦ : Φ y < 0 := by
       change R y + -c * B y < 0
-      linarith only [hy]
+      rw [neg_mul, ← sub_eq_add_neg]
+      exact sub_neg.mpr hy
     have hlim1 : Tendsto (fun t : Real => t ^ (-1 : Real)) atTop (nhds 0) := by
       simpa using tendsto_rpow_neg_atTop (show (0 : Real) < 1 by norm_num)
     have hlim2 : Tendsto (fun t : Real => t ^ (-2 : Real)) atTop (nhds 0) := by
@@ -105,22 +104,18 @@ theorem normalizedGradientRicciSoliton_scalar_lower_bound_by_reciprocal_potentia
       simpa using Tendsto.const_mul c hsum
     have hsmall : ∀ᶠ t : Real in atTop,
         c * (t ^ (-1 : Real) + n * t ^ (-2 : Real)) < -Φ y / 2 :=
-      (tendsto_order.mp hlim).2 (-Φ y / 2) (by linarith only [hyΦ])
+      (tendsto_order.mp hlim).2 (-Φ y / 2)
+        (half_pos (neg_pos.mpr hyΦ))
     have hlarge : ∀ᶠ t : Real in atTop, max F (f y) < t :=
       eventually_gt_atTop (max F (f y))
     obtain ⟨T, hTsmall, hTlarge⟩ := (hsmall.and hlarge).exists
     have hFT : F < T := (le_max_left _ _).trans_lt hTlarge
     have hfyT : f y < T := (le_max_right _ _).trans_lt hTlarge
     have hn : 0 ≤ n := by positivity
-    have hFlarge : 2 * n < F := by
-      have hlarge : 2 * n + 1 ≤ F := le_max_right _ _
-      linarith only [hlarge]
-    have hTpos : 0 < T := by
-      have hn1 : 1 ≤ n := by
-        dsimp only [n]
-        exact_mod_cast Nat.one_le_iff_ne_zero.mpr
-          (NeZero.ne (Module.finrank Real E))
-      linarith only [hn1, hFlarge, hFT]
+    have hFlarge : 2 * n < F :=
+      (lt_add_one (2 * n)).trans_le (le_max_right _ _)
+    have hTpos : 0 < T :=
+      (mul_nonneg (by norm_num : (0 : Real) ≤ 2) hn).trans_lt (hFlarge.trans hFT)
     let L : Set M := {x | f x ≤ T}
     have hL_eq : L = (f : M → Real) ⁻¹' Set.Icc 0 T := by
       ext x
@@ -145,11 +140,9 @@ theorem normalizedGradientRicciSoliton_scalar_lower_bound_by_reciprocal_potentia
         rw [hBval]
         exact add_le_add hp1 (mul_le_mul_of_nonneg_left hp2 hn)
       change Φ y < R x + -c * B x
-      have hBnonneg : 0 ≤ B x := (hBpos x).le
-      have hTbarrier : 0 ≤ T ^ (-1 : Real) + n * T ^ (-2 : Real) := by
-        positivity
       have hscaledBx := mul_le_mul_of_nonneg_left hBx hcpos.le
-      linarith only [hyΦ, hTsmall, hscaledBx, hRnonneg x, hBnonneg, hTbarrier]
+      have hscaledSmall : c * B x < -Φ y / 2 := hscaledBx.trans_lt hTsmall
+      linarith only [hyΦ, hscaledSmall, hRnonneg x]
     have hx₀global : IsMinOn (Φ : M → Real) Set.univ x₀ := by
       intro x hx
       by_cases hxL : x ∈ L
@@ -166,8 +159,9 @@ theorem normalizedGradientRicciSoliton_scalar_lower_bound_by_reciprocal_potentia
       change c * B x₀ < R x₀ at hpositive
       have hΦpositive : 0 < Φ x₀ := by
         change 0 < R x₀ + -c * B x₀
-        linarith only [hpositive]
-      linarith only [hΦpositive, hx₀neg]
+        rw [neg_mul, ← sub_eq_add_neg]
+        exact sub_pos.mpr hpositive
+      exact (not_lt_of_ge hΦpositive.le) hx₀neg
     have hx₀F : F < f x₀ := by
       change ¬ f x₀ ≤ F at hx₀notK
       exact lt_of_not_ge hx₀notK
@@ -228,7 +222,7 @@ theorem normalizedGradientRicciSoliton_scalar_lower_bound_by_reciprocal_potentia
       have hbarrier_le : -c * weightedLaplacian (I := I) g f B x₀ ≤ -c * B x₀ :=
         mul_le_mul_of_nonpos_left hweightedB (neg_nonpos.mpr hcpos.le)
       exact add_le_add hscalar_le hbarrier_le
-    linarith only [hweightedΦnonneg, hweightedΦle, hx₀neg]
+    exact (not_lt_of_ge hweightedΦnonneg) (hweightedΦle.trans_lt hx₀neg)
   refine ⟨c, hcpos, ?_⟩
   intro x
   have hmain := hbarrier x

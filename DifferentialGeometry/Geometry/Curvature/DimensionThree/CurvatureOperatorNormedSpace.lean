@@ -234,6 +234,36 @@ theorem metricRm04StdAt_pos_of_metricCurvatureOperatorRankAt_eq_three_of_nonnega
   rw [← hsumform]
   exact hquad
 
+private theorem curvatureOperatorDiagonal3_halfSum_rank_trichotomy
+    (lambda mu nu : Real) (hnu : 0 ≤ nu) (horder : nu ≤ mu ∧ mu ≤ lambda)
+    (hreaction : curvatureReactionSumSquares3 nu mu lambda = 0) :
+    (curvatureOperatorDiagonal3 ((lambda + mu) / 2) ((lambda + nu) / 2)
+        ((mu + nu) / 2)).rank = 0 ∨
+      (curvatureOperatorDiagonal3 ((lambda + mu) / 2) ((lambda + nu) / 2)
+        ((mu + nu) / 2)).rank = 1 ∨
+      (curvatureOperatorDiagonal3 ((lambda + mu) / 2) ((lambda + nu) / 2)
+        ((mu + nu) / 2)).rank = 3 := by
+  have hreaction' : curvatureReactionSumSquares3 lambda mu nu = 0 := by
+    unfold curvatureReactionSumSquares3 at hreaction ⊢
+    convert hreaction using 1
+    ring
+  rcases curvatureReactionSumSquares3_ordered_rank_trichotomy
+      lambda mu nu hnu horder hreaction' with hflat | hcyl | hsphere
+  · left
+    rcases hflat with ⟨hlambda0, hmu0, hnu0⟩
+    simp [curvatureOperatorDiagonal3, sec12Ric3, sec13Ric3, sec23Ric3,
+      hlambda0, hmu0, hnu0]
+  · right; left
+    rcases hcyl with ⟨hlambda, hmu0, hnu0⟩
+    have hhalf : lambda / 2 ≠ 0 := by positivity
+    simp [curvatureOperatorDiagonal3, sec12Ric3, sec13Ric3, sec23Ric3,
+      Matrix.rank_diagonal, hmu0, hnu0, hhalf]
+  · right; right
+    rcases hsphere with ⟨hnu, h_lam_mu, h_mu_nu⟩
+    have hhalf : nu / 2 ≠ 0 := by positivity
+    simp [curvatureOperatorDiagonal3, sec12Ric3, sec13Ric3, sec23Ric3,
+      Matrix.rank_diagonal, h_lam_mu, h_mu_nu, hhalf]
+
 omit [SigmaCompactSpace M] in
 theorem metricCurvatureOperatorRankAt_eq_zero_or_one_or_three_of_nonnegative_of_ricciReactionDefectAt_eq_zero
     (g : SmoothRiemannianMetric I M)
@@ -345,33 +375,14 @@ theorem metricCurvatureOperatorRankAt_eq_zero_or_one_or_three_of_nonnegative_of_
     rw [← ricciReactionDefectAt_eq_curvatureReactionPolynomial3
       (I := I) (M := M) g x basis horth nu mu lambda hdiagPerm]
     exact hzero
-  have hreaction : curvatureReactionSumSquares3 lambda mu nu = 0 := by
-    unfold curvatureReactionSumSquares3 at hreaction' ⊢
-    convert hreaction' using 1
-    ring
-  obtain hcases := curvatureReactionSumSquares3_ordered_rank_trichotomy
-    lambda mu nu hnu_nonneg horder hreaction
   have hrank : metricCurvatureOperatorRankAt (I := I) g x hdim =
       (curvatureOperatorDiagonal3 ((lambda + mu) / 2) ((lambda + nu) / 2)
         ((mu + nu) / 2)).rank := by
     rw [metricCurvatureOperatorRankAt_eq_matrix_rank_of_orthonormal
       (I := I) (M := M) g x hdim basis horth, hmatrix]
   rw [hrank]
-  rcases hcases with hflat | hcyl | hsphere
-  · left
-    rcases hflat with ⟨hlambda0, hmu0, hnu0⟩
-    simp [curvatureOperatorDiagonal3, sec12Ric3, sec13Ric3, sec23Ric3,
-      lambda, mu, nu, hlambda0, hmu0, hnu0]
-  · right; left
-    rcases hcyl with ⟨hlambda, hmu0, hnu0⟩
-    have hhalf : lambda / 2 ≠ 0 := by positivity
-    simp [curvatureOperatorDiagonal3, sec12Ric3, sec13Ric3, sec23Ric3,
-      Matrix.rank_diagonal, lambda, mu, nu, hmu0, hnu0, hhalf]
-  · right; right
-    rcases hsphere with ⟨hnu, h_lam_mu, h_mu_nu⟩
-    have hhalf : nu / 2 ≠ 0 := by positivity
-    simp [curvatureOperatorDiagonal3, sec12Ric3, sec13Ric3, sec23Ric3,
-      Matrix.rank_diagonal, lambda, mu, nu, h_lam_mu, h_mu_nu, hhalf]
+  exact curvatureOperatorDiagonal3_halfSum_rank_trichotomy
+    lambda mu nu hnu_nonneg horder hreaction'
 
 omit [SigmaCompactSpace M] in
 theorem metricCurvatureOperatorRankAt_eq_zero_or_one_or_three_of_leastCurvatureOperatorEigenvalueAt_nonneg_of_ricciReactionDefectAt_eq_zero

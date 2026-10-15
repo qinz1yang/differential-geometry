@@ -576,6 +576,40 @@ theorem radialCompress_mem_thickening_cap {ε l a r δ : ℝ} (hε' : ε ≤ 1 /
   rw [h1, norm_smul, norm_eq_of_mem_sphere, mul_one, Real.norm_eq_abs, abs_of_nonpos (by linarith)]
   linarith
 
+private theorem exists_det_fderiv_germSymm_capMap {W : CompactCarrier.{u}} (B : PieceEmbedding W)
+    (e : B.Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3)
+    (N : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model
+      (EuclideanSpace ℝ (Fin 2) × ℝ) W.Carrier ∞)
+    (φ : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
+      𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) (EuclideanSpace ℝ (Fin 3))
+      (EuclideanSpace ℝ (Fin 2) × ℝ) ∞)
+    (b : Bool) (p : EuclideanSpace ℝ (Fin 3)) (hp : p ∈ capSource b)
+    (hp0 : capMap b p = 0) (h0φ : (0 : EuclideanSpace ℝ (Fin 2) × ℝ) ∈ φ.target)
+    (h0N : (0 : EuclideanSpace ℝ (Fin 2) × ℝ) ∈ N.source)
+    (hyex : ∃ y : ClosedCell 3, φ.symm 0 = y.val ∧ ballCell B e y = N 0)
+    (hrel : ∀ y : ClosedCell 3, φ.symm 0 = y.val → ballCell B e y = N 0 →
+      (fderiv ℝ φ y.val).comp (mfderiv (𝓡∂ 3) (𝓡 3)
+          (Subtype.val : ClosedCell 3 → EuclideanSpace ℝ (Fin 3)) y) =
+        (mfderiv W.model 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) N.symm (N 0)).comp
+          (mfderiv (𝓡∂ 3) W.model (ballCell B e) y)) :
+    ∃ y : ClosedCell 3, B.map (e.symm y) = N 0 ∧
+      (fderiv ℝ (φ.symm ∘ capMap b) p).det =
+        ballNeckDetAmb B e y (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model N 0) *
+          LinearMap.det (neckSpaceEquiv.symm.toLinearMap ∘ₗ
+            (fderiv ℝ (capMap b) p).toLinearMap) := by
+  obtain ⟨y, hy, hBy⟩ := hyex
+  refine ⟨y, hBy, ?_⟩
+  have hφ : HasFDerivAt φ.symm (fderiv ℝ φ.symm 0) (capMap b p) := by
+    rw [hp0]
+    exact ((φ.symm.contMDiffOn_toFun.contDiffOn.contDiffAt
+      (φ.open_target.mem_nhds h0φ)).differentiableAt (by simp)).hasFDerivAt
+  have hfd : fderiv ℝ (φ.symm ∘ capMap b) p =
+      (fderiv ℝ φ.symm 0).comp (fderiv ℝ (capMap b) p) :=
+    (hφ.comp p (hasFDerivAt_capMap b hp)).fderiv
+  rw [hfd]
+  exact det_fderiv_germSymm_comp B e N φ h0φ h0N hy (hrel y hy hBy)
+    (fderiv ℝ (capMap b) p)
+
 /-- **T3′ (balls).** A ball with two necks (ball side `{τ ≤ 0}`, disjoint targets, opposite
 chart-free relative signs) is reparametrized, after compressing the ball sides of the necks by the
 profile `compress l a`, to agree with the compressed necks on the two cap regions, with the same
@@ -777,27 +811,17 @@ theorem PieceEmbedding.exists_ballReparam_eq_necks {W : CompactCarrier.{u}} (B :
           (if b then (northPole : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) else
             southPole : EuclideanSpace ℝ (Fin 3))).toLinearMap) := by
     intro b
-    set p : EuclideanSpace ℝ (Fin 3) := (if b then (northPole : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
-      else southPole : EuclideanSpace ℝ (Fin 3)) with hpdef
+    let p : EuclideanSpace ℝ (Fin 3) := (if b then (northPole : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
+      else southPole : EuclideanSpace ℝ (Fin 3))
+    have hpdef : p = (if b then (northPole : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
+      else southPole : EuclideanSpace ℝ (Fin 3)) := rfl
     have hp0 : capMap b p = 0 := by
       cases b
       · exact hcap0
       · exact hcap1
     have h0Ω : (0 : EuclideanSpace ℝ (Fin 2) × ℝ) ∈ Ω b := hCΩ b hC0
-    obtain ⟨y, hy, hBy⟩ := hG2 b 0 h0Ω (le_refl (0 : ℝ))
-    refine ⟨y, hBy, ?_⟩
-    have hd1 : DifferentiableAt ℝ (φ b).symm (capMap b p) := by
-      rw [hp0]
-      exact ((φ b).symm.contMDiffOn_toFun.contDiffOn.contDiffAt
-        ((φ b).open_target.mem_nhds (hΩt b h0Ω))).differentiableAt (by simp)
-    have hd2 : DifferentiableAt ℝ (capMap b) p :=
-      (hasFDerivAt_capMap b (hpoleSrc b)).differentiableAt
-    have hfd : fderiv ℝ (F b) p = (fderiv ℝ (φ b).symm 0).comp (fderiv ℝ (capMap b) p) := by
-      change fderiv ℝ ((φ b).symm ∘ capMap b) p = _
-      rw [fderiv_comp p hd1 hd2, hp0]
-    rw [hfd]
-    exact det_fderiv_germSymm_comp B e (N b) (φ b) (hΩt b h0Ω) (hΩN b h0Ω) hy
-      (hG4 b 0 h0Ω y hy hBy) _
+    exact exists_det_fderiv_germSymm_capMap B e (N b) (φ b) b p (hpoleSrc b) hp0
+      (hΩt b h0Ω) (hΩN b h0Ω) (hG2 b 0 h0Ω (le_refl (0 : ℝ))) (hG4 b 0 h0Ω)
   have hori : 0 < (fderiv ℝ (F false) ((southPole : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
       EuclideanSpace ℝ (Fin 3))).det *
       (fderiv ℝ (F true) (φ₁ 0 : EuclideanSpace ℝ (Fin 3))).det := by

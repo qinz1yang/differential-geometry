@@ -104,44 +104,25 @@ theorem metricDifference02Cov_eq_sub
         - (tensor02Cov (LeviCivita (I := I) g₀)).toFun
           (metricTensor02 (I := I) g₂) b := by
   classical
-  set cov := tensor02Cov (LeviCivita (I := I) g₀) with hcov_def
-  have hcovOn := cov.isCovariantDerivativeOnUniv
+  have hcovOn :=
+    (tensor02Cov (LeviCivita (I := I) g₀)).isCovariantDerivativeOnUniv
   have hT₁ : MDiffAtTensor02 (metricTensor02 (I := I) g₁) b :=
     metricTensor02_mdiff (I := I) g₁ b
   have hT₂ : MDiffAtTensor02 (metricTensor02 (I := I) g₂) b :=
     metricTensor02_mdiff (I := I) g₂ b
-  have hT₂neg : MDiffAtTensor02 (-(metricTensor02 (I := I) g₂)) b :=
-    mdifferentiableAt_neg_section hT₂
-  have hneg : cov.toFun (-(metricTensor02 (I := I) g₂)) b =
-      - cov.toFun (metricTensor02 (I := I) g₂) b := by
-    have hsum : cov.toFun (metricTensor02 (I := I) g₂
-          + (-(metricTensor02 (I := I) g₂))) b =
-        cov.toFun (metricTensor02 (I := I) g₂) b
-          + cov.toFun (-(metricTensor02 (I := I) g₂)) b :=
-      hcovOn.add hT₂ hT₂neg (Set.mem_univ b)
-    rw [add_neg_cancel] at hsum
-    have hzero : cov.toFun (0 : Π x : M,
-        TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) b = 0 :=
-      hcovOn.zero (Set.mem_univ b)
-    rw [hzero] at hsum
-    exact eq_neg_of_add_eq_zero_right hsum.symm
-  have hadd : cov.toFun (metricTensor02 (I := I) g₁
-        + (-(metricTensor02 (I := I) g₂))) b =
-      cov.toFun (metricTensor02 (I := I) g₁) b
-        + cov.toFun (-(metricTensor02 (I := I) g₂)) b :=
-    hcovOn.add hT₁ hT₂neg (Set.mem_univ b)
-  have hdiff_eq : metricDifference02 (I := I) g₁ g₂ =
-      metricTensor02 (I := I) g₁ + (-(metricTensor02 (I := I) g₂)) := by
-    funext c
-    simp only [metricDifference02, metricTensor02, Pi.add_apply, Pi.neg_apply, sub_eq_add_neg]
-  calc metricDifference02Cov (I := I) g₀ g₁ g₂ b
-      = cov.toFun (metricDifference02 (I := I) g₁ g₂) b := rfl
-    _ = cov.toFun (metricTensor02 (I := I) g₁
-          + (-(metricTensor02 (I := I) g₂))) b := by rw [hdiff_eq]
-    _ = cov.toFun (metricTensor02 (I := I) g₁) b
-          + cov.toFun (-(metricTensor02 (I := I) g₂)) b := hadd
-    _ = cov.toFun (metricTensor02 (I := I) g₁) b
-          - cov.toFun (metricTensor02 (I := I) g₂) b := by rw [hneg]; abel
+  change (tensor02Cov (LeviCivita (I := I) g₀)).toFun
+      (metricTensor02 (I := I) g₁ - metricTensor02 (I := I) g₂) b =
+    (tensor02Cov (LeviCivita (I := I) g₀)).toFun (metricTensor02 (I := I) g₁) b -
+      (tensor02Cov (LeviCivita (I := I) g₀)).toFun (metricTensor02 (I := I) g₂) b
+  generalize tensor02Cov (LeviCivita (I := I) g₀) = cov at hcovOn ⊢
+  have hTdiff : MDiffAtTensor02
+      (metricTensor02 (I := I) g₁ - metricTensor02 (I := I) g₂) b := by
+    rw [sub_eq_add_neg]
+    exact mdifferentiableAt_add_section hT₁ (mdifferentiableAt_neg_section hT₂)
+  apply eq_sub_iff_add_eq.mpr
+  have hadd := hcovOn.add hTdiff hT₂ (Set.mem_univ b)
+  rw [sub_add_cancel] at hadd
+  exact hadd.symm
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

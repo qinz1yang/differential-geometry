@@ -710,6 +710,75 @@ theorem noncompactSpace_orbitRelQuotient_of_roundThreeCylinderSolitonAutomorphis
   rw [← hPhi]
   exact hpotential x
 
+private theorem roundTwoSphereDiffeomorph_action_apply_cases
+    (G : Type*) [Group G]
+    (phi : G → (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1
+      ≃ₘ⟮𝓡 2, 𝓡 2⟯ Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1))
+    (hmetric : ∀ g, Diffeomorph.pullbackMetric roundTwoSphereShrinkerMetric (phi g) =
+      roundTwoSphereShrinkerMetric)
+    (hone : ∀ x, phi 1 x = x)
+    (hmul : ∀ g d x, phi (g * d) x = phi g (phi d x))
+    (hfree : ∀ g x, phi g x = x → g = 1)
+    (g : G) :
+    (∀ x, phi g x = x) ∨ (∀ x, phi g x = -x) := by
+  classical
+  let : Fact
+      (Module.finrank Real (EuclideanSpace Real (Fin 3)) = 2 + 1) :=
+    ⟨by simp⟩
+  obtain ⟨rho, hrho⟩ := orth_rep_of_iso
+    (E := EuclideanSpace Real (Fin 3)) (n := 2)
+    phi (by norm_num) hone hmul (by
+      intro g x v w
+      have h := Diffeomorph.pullbackMetric_inner
+        roundTwoSphereShrinkerMetric (phi g) x v w
+      rw [hmetric g] at h
+      simp only [roundTwoSphereShrinkerMetric, roundSphereShrinkerMetric,
+        scaleMetric_inner] at h
+      exact mul_left_cancel₀
+        (ne_of_gt (sq_pos_of_pos (roundSphereShrinkerRadius_pos (n := 2) (by decide))))
+        h)
+  have hfree' : ∀ (g : G)
+      (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1),
+      sphereDiffeo (n := 2) (rho g) x = x → g = 1 := by
+    intro g x hx
+    apply hfree g x
+    rw [← hrho g]
+    exact hx
+  rcases orth_rep_apply_eq_one_or_neg_of_free_sphere_action rho hfree' g with hρ | hρ
+  · left
+    intro x
+    rw [← hrho g, hρ]
+    apply Subtype.ext
+    rfl
+  · right
+    intro x
+    rw [← hrho g, hρ]
+    apply Subtype.ext
+    rfl
+
+private theorem roundThreeCylinderDiffeomorph_apply_cases
+    (Phi : (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real)
+      ≃ₘ⟮(𝓡 2).prod 𝓘(Real, Real), (𝓡 2).prod 𝓘(Real, Real)⟯
+        Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real)
+    (hpotential : ∀ x, roundThreeCylinderShrinkerPotential (Phi x) =
+      roundThreeCylinderShrinkerPotential x)
+    (hmetric : Diffeomorph.pullbackMetric roundThreeCylinderShrinkerMetric Phi =
+      roundThreeCylinderShrinkerMetric) :
+    (∀ x, Phi x = (roundThreeCylinderCentralSliceDiffeomorph Phi hpotential x.1, x.2)) ∨
+      (∀ x, Phi x = (roundThreeCylinderCentralSliceDiffeomorph Phi hpotential x.1, -x.2)) := by
+  rcases roundThreeCylinderDiffeomorph_eq_prodCongr_refl_or_neg
+    Phi hpotential hmetric with hnormal | hnormal
+  · left
+    intro x
+    exact congrArg (fun f : (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real)
+      ≃ₘ⟮(𝓡 2).prod 𝓘(Real, Real), (𝓡 2).prod 𝓘(Real, Real)⟯
+        Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real => f x) hnormal
+  · right
+    intro x
+    exact congrArg (fun f : (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real)
+      ≃ₘ⟮(𝓡 2).prod 𝓘(Real, Real), (𝓡 2).prod 𝓘(Real, Real)⟯
+        Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real => f x) hnormal
+
 private theorem roundThreeCylinderSolitonAutomorphism_mem_cases
     (Gamma : Subgroup (Equiv.Perm
       (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real)))
@@ -723,157 +792,60 @@ private theorem roundThreeCylinderSolitonAutomorphism_mem_cases
       gamma.1 = cylinderAntipodalDiffeomorph.toEquiv ∨
       gamma.1 = cylinderDiagonalDiffeomorph.toEquiv := by
   classical
-  let : Fact
-      (Module.finrank Real (EuclideanSpace Real (Fin 3)) = 2 + 1) :=
-    ⟨by simp⟩
   choose Phi hPhiEquiv hPhiMetric hPhiPotential using hsoliton
-  have hPhiApply (gamma : Gamma) (x : Metric.sphere
+  have hPhiApply (g : Gamma) (x : Metric.sphere
       (0 : EuclideanSpace Real (Fin 3)) 1 × Real) :
-      Phi gamma x = gamma.1 x := by
-    change (Phi gamma).toEquiv x = gamma.1 x
-    exact congrArg (fun e : Equiv.Perm
+      Phi g x = g.1 x :=
+    congrArg (fun e : Equiv.Perm
       (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) => e x)
-      (hPhiEquiv gamma)
-  let phi (gamma : Gamma) :=
-    roundThreeCylinderCentralSliceDiffeomorph (Phi gamma) (hPhiPotential gamma)
-  have hphiMetric (gamma : Gamma) :
-      Diffeomorph.pullbackMetric roundTwoSphereShrinkerMetric (phi gamma) =
-        roundTwoSphereShrinkerMetric :=
-    roundThreeCylinderCentralSliceDiffeomorph_pullbackMetric
-      (Phi gamma) (hPhiPotential gamma) (hPhiMetric gamma)
-  have hphiOne (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1) :
-      phi 1 x = x := by
-    have h := roundThreeCylinderCentralSliceDiffeomorph_apply
-      (Phi 1) (hPhiPotential 1) x
-    rw [hPhiApply] at h
-    have h' := congrArg Prod.fst h
-    simpa using h'.symm
-  have hphiMul (gamma delta : Gamma)
+      (hPhiEquiv g)
+  let phi (g : Gamma) :=
+    roundThreeCylinderCentralSliceDiffeomorph (Phi g) (hPhiPotential g)
+  have hcentral (g : Gamma)
       (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1) :
-      phi (gamma * delta) x = phi gamma (phi delta x) := by
-    have hprod := roundThreeCylinderCentralSliceDiffeomorph_apply
-      (Phi (gamma * delta)) (hPhiPotential (gamma * delta)) x
-    have hdelta := roundThreeCylinderCentralSliceDiffeomorph_apply
-      (Phi delta) (hPhiPotential delta) x
-    have hgamma := roundThreeCylinderCentralSliceDiffeomorph_apply
-      (Phi gamma) (hPhiPotential gamma) (phi delta x)
-    rw [hPhiApply] at hprod hdelta hgamma
-    change gamma.1 (delta.1 (x, 0)) = _ at hprod
-    rw [hdelta, hgamma] at hprod
-    exact (congrArg Prod.fst hprod).symm
-  have hphiIso (gamma : Gamma)
+      g.1 (x, 0) = (phi g x, 0) :=
+    (hPhiApply g (x, 0)).symm.trans
+      (roundThreeCylinderCentralSliceDiffeomorph_apply
+        (Phi g) (hPhiPotential g) x)
+  have hphiOne (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1) :
+      phi 1 x = x :=
+    (congrArg Prod.fst (hcentral 1 x)).symm
+  have hphiMul (g d : Gamma)
+      (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1) :
+      phi (g * d) x = phi g (phi d x) := by
+    have h := hcentral (g * d) x
+    change g.1 (d.1 (x, 0)) = _ at h
+    rw [hcentral d x, hcentral g (phi d x)] at h
+    exact (congrArg Prod.fst h).symm
+  have hphiFree (g : Gamma)
       (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1)
-      (v w : TangentSpace (𝓡 2) x) :
-      roundTwoSphereShrinkerMetric.inner x v w =
-        roundTwoSphereShrinkerMetric.inner (phi gamma x)
-          (mfderiv (𝓡 2) (𝓡 2) (phi gamma) x v)
-          (mfderiv (𝓡 2) (𝓡 2) (phi gamma) x w) := by
-    have h := Diffeomorph.pullbackMetric_inner
-      roundTwoSphereShrinkerMetric (phi gamma) x v w
-    rw [hphiMetric gamma] at h
-    exact h
-  have hphiFree : ∀ (gamma : Gamma)
-      (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1),
-      phi gamma x = x → gamma = 1 := by
-    intro gamma x hx
-    have h := roundThreeCylinderCentralSliceDiffeomorph_apply
-      (Phi gamma) (hPhiPotential gamma) x
-    rw [hPhiApply] at h
-    have hfix : gamma.1 (x, 0) = (x, 0) := by
-      rw [h]
-      exact Prod.ext hx rfl
-    exact hfree gamma (x, 0) hfix
-  obtain ⟨rho, hrho⟩ := orth_rep_of_iso
-    (E := EuclideanSpace Real (Fin 3)) (n := 2)
-    phi (by norm_num) hphiOne hphiMul (by
-      intro gamma x v w
-      have h := hphiIso gamma x v w
-      have hscaled := h
-      simp only [roundTwoSphereShrinkerMetric, roundSphereShrinkerMetric,
-        scaleMetric_inner] at hscaled
-      exact mul_left_cancel₀
-        (ne_of_gt (sq_pos_of_pos (roundSphereShrinkerRadius_pos (n := 2) (by decide))))
-        hscaled)
-  have hphiFree' : ∀ (gamma : Gamma)
-      (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1),
-      sphereDiffeo (n := 2) (rho gamma) x = x → gamma = 1 := by
-    intro gamma x hx
-    apply hphiFree gamma x
-    rw [← hrho gamma]
-    exact hx
-  have hcase (gamma : Gamma) :
-      rho gamma = 1 ∨ rho gamma = LinearIsometryEquiv.neg Real := by
-    exact orth_rep_apply_eq_one_or_neg_of_free_sphere_action rho hphiFree' gamma
-  have hphiRep (gamma : Gamma) :
-      sphereDiffeo (n := 2) (rho gamma) = phi gamma := hrho gamma
-  have hcases (gamma : Gamma) :
-      gamma.1 = 1 ∨ gamma.1 = cylinderAntipodalDiffeomorph.toEquiv ∨
-        gamma.1 = cylinderDiagonalDiffeomorph.toEquiv := by
-    by_cases hgamma : gamma = 1
-    · left
-      subst gamma
-      rfl
-    · have hnormal := roundThreeCylinderDiffeomorph_eq_prodCongr_refl_or_neg
-        (Phi gamma) (hPhiPotential gamma) (hPhiMetric gamma)
-      rcases hnormal with hnormal | hnormal
-      · rcases hcase gamma with hρ | hρ
-        · have hφ : ∀ x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1,
-              phi gamma x = x := by
-            intro x
-            rw [← hphiRep gamma, hρ]
-            apply Subtype.ext
-            rfl
-          have hmap : gamma.1 = 1 := by
-            apply Equiv.ext
-            intro x
-            rw [← hPhiEquiv gamma, hnormal]
-            change (phi gamma x.1, x.2) = x
-            exact Prod.ext (hφ x.1) (by rfl)
-          exact (hgamma (Subtype.ext hmap)).elim
-        · right; left
-          apply Equiv.ext
-          intro x
-          rw [← hPhiEquiv gamma, hnormal]
-          rw [Diffeomorph.coe_toEquiv, Diffeomorph.coe_prodCongr]
-          change (phi gamma x.1, x.2) = _
-          have hφ : phi gamma x.1 = -x.1 := by
-            rw [← hphiRep gamma, hρ]
-            apply Subtype.ext
-            rfl
-          change (phi gamma x.1, x.2) = cylinderAntipodalDiffeomorph x
-          rw [cylinderAntipodalDiffeomorph_apply]
-          exact Prod.ext hφ (by rfl)
-      · rcases hcase gamma with hρ | hρ
-        · have hφ : ∀ x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1,
-              phi gamma x = x := by
-            intro x
-            rw [← hphiRep gamma, hρ]
-            apply Subtype.ext
-            rfl
-          have hfix : gamma.1 (⟨EuclideanSpace.single 0 1, by
-              simp [PiLp.norm_single]⟩, 0) =
-              (⟨EuclideanSpace.single 0 1, by simp [PiLp.norm_single]⟩, 0) := by
-            rw [← hPhiEquiv gamma, hnormal]
-            rw [Diffeomorph.coe_toEquiv, Diffeomorph.coe_prodCongr]
-            change (phi gamma _, (ContinuousLinearEquiv.neg Real) 0) = _
-            exact Prod.ext (hφ _) (by simp only [map_zero])
-          exact (hgamma (hfree gamma _ hfix)).elim
-        · right; right
-          apply Equiv.ext
-          intro x
-          rw [← hPhiEquiv gamma, hnormal]
-          rw [Diffeomorph.coe_toEquiv, Diffeomorph.coe_prodCongr]
-          change (phi gamma x.1, (ContinuousLinearEquiv.neg Real) x.2) = _
-          have hφ : phi gamma x.1 = -x.1 := by
-            rw [← hphiRep gamma, hρ]
-            apply Subtype.ext
-            rfl
-          rw [Diffeomorph.coe_toEquiv]
-          change (phi gamma x.1, (ContinuousLinearEquiv.neg Real) x.2) =
-            cylinderDiagonalDiffeomorph x
-          rw [cylinderDiagonalDiffeomorph_apply]
-          exact Prod.ext hφ (by simp [cylinderDiagonal])
-  exact hcases gamma
+      (hx : phi g x = x) : g = 1 :=
+    hfree g (x, 0) ((hcentral g x).trans (Prod.ext hx rfl))
+  have hcase := roundTwoSphereDiffeomorph_action_apply_cases
+    Gamma phi
+    (fun g => roundThreeCylinderCentralSliceDiffeomorph_pullbackMetric
+      (Phi g) (hPhiPotential g) (hPhiMetric g))
+    hphiOne hphiMul hphiFree gamma
+  rcases hcase with hidentity | hantipodal
+  · let y : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 :=
+      ⟨EuclideanSpace.single 0 1, by simp [PiLp.norm_single]⟩
+    have hg := hphiFree gamma y (hidentity y)
+    subst gamma
+    exact Or.inl rfl
+  · rcases roundThreeCylinderDiffeomorph_apply_cases
+      (Phi gamma) (hPhiPotential gamma) (hPhiMetric gamma) with hnormal | hnormal
+    · right; left
+      apply Equiv.ext
+      intro x
+      change gamma.1 x = cylinderAntipodalDiffeomorph x
+      rw [← hPhiApply gamma x, hnormal x, cylinderAntipodalDiffeomorph_apply]
+      exact Prod.ext (hantipodal x.1) rfl
+    · right; right
+      apply Equiv.ext
+      intro x
+      change gamma.1 x = cylinderDiagonalDiffeomorph x
+      rw [← hPhiApply gamma x, hnormal x, cylinderDiagonalDiffeomorph_apply]
+      exact Prod.ext (hantipodal x.1) rfl
 
 theorem roundThreeCylinderSolitonAutomorphism_subgroup_eq_bot_or_antipodal_or_diagonal
     (Gamma : Subgroup (Equiv.Perm

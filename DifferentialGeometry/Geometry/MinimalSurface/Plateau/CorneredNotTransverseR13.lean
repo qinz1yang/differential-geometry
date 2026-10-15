@@ -115,6 +115,43 @@ private theorem fderivWithin_of_mem_nhds_cornered_R13
     fderivWithin ℝ G S z = fderiv ℝ G z :=
   fderivWithin_of_mem_nhds hS
 
+private theorem injective_of_eq_comp_cornered_R13
+    {D A : ℂ →L[ℝ] E} {P : ℂ →L[ℝ] ℂ} (hD : D = A.comp P)
+    (hA : Function.Injective A) (hP : Function.Injective P) : Function.Injective D :=
+  hD.symm ▸ hA.comp hP
+
+private theorem not_surjective_coprod_neg_of_range_comp_eq_cornered_R13
+    (A C : ℂ →L[ℝ] E) (P Q : ℂ →L[ℝ] ℂ)
+    (hP : Function.Surjective P)
+    (hrange : LinearMap.range (C.comp P).toLinearMap =
+      LinearMap.range (A.comp Q).toLinearMap)
+    (hdim : Module.finrank ℝ E = 3) :
+    ¬ Function.Surjective (A.coprod (-C)) := by
+  intro htrans
+  have hCA : ∀ y, ∃ x, A x = C y := by
+    intro y
+    obtain ⟨y', hy'⟩ := hP y
+    have hmem : C y ∈ LinearMap.range (C.comp P).toLinearMap :=
+      ⟨y', congrArg C hy'⟩
+    obtain ⟨x, hx⟩ := hrange ▸ hmem
+    exact ⟨Q x, hx⟩
+  have htop : LinearMap.range A.toLinearMap = ⊤ := by
+    rw [LinearMap.range_eq_top]
+    intro e
+    obtain ⟨⟨x, y⟩, hxy⟩ := htrans e
+    obtain ⟨x', hx'⟩ := hCA y
+    refine ⟨x - x', ?_⟩
+    change A (x - x') = e
+    change A x + -(C y) = e at hxy
+    calc
+      A (x - x') = A x - A x' := A.map_sub x x'
+      _ = A x - C y := congrArg (fun e' => A x - e') hx'
+      _ = A x + -(C y) := sub_eq_add_neg _ _
+      _ = e := hxy
+  have h1 := LinearMap.finrank_range_le A.toLinearMap
+  rw [htop, finrank_top, hdim, Complex.finrank_real_complex] at h1
+  exact (by decide : ¬ (3 : ℕ) ≤ 2) h1
+
 variable [T3Space M]
 
 /-- **G6c 主定理（R13 本体，以 R13-S 的 Schoenflies 映射 `B` 为输入）。**  `u` Morrey 极小、`D°` 上
@@ -269,37 +306,25 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
       clear! E M
       exact fderivWithin_eq_of_hasFDerivWithinAt_cornered_R13
         hχd.hasFDerivAt.hasFDerivWithinAt (hSuniq z hz)
-    rw [mfderivWithin_congr_R13 hF₁S hz,
-      mfderivWithin_comp_eq_R13 (hSuniq z hz) (hUd _ (hχS hz)) hχd.differentiableWithinAt,
-      hχfd]
+    exact (mfderivWithin_congr_R13 hF₁S hz).trans
+      ((mfderivWithin_comp_eq_R13 (hSuniq z hz) (hUd _ (hχS hz))
+        hχd.differentiableWithinAt).trans
+        (congrArg (fun D : ℂ →L[ℝ] ℂ =>
+          (show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (χ z)).comp D) hχfd))
   have hD₂ : ∀ z ∈ S, (show ℂ →L[ℝ] E from
       mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension v ∘ χ ∘ conj) S z) =
       (show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (G₂ z)).comp (fderivWithin ℝ G₂ S z) := by
     intro z hz
-    rw [mfderivWithin_congr_R13 hF₂S hz,
-      mfderivWithin_comp_eq_R13 (hSuniq z hz) (hUd _ (hG₂ball hz))
-        ((hG₂cd z hz).differentiableWithinAt (by simp))]
+    exact (mfderivWithin_congr_R13 hF₂S hz).trans
+      (mfderivWithin_comp_eq_R13 (hSuniq z hz) (hUd _ (hG₂ball hz))
+        ((hG₂cd z hz).differentiableWithinAt (by simp)))
   have hi₁ : ∀ z ∈ S, Function.Injective
-      (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension v ∘ χ) S z) := by
-    intro z hz x y hxy
-    have hxy' : (show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (χ z))
-        (fderiv ℝ (χ : ℂ → ℂ) z x) =
-        (show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (χ z))
-          (fderiv ℝ (χ : ℂ → ℂ) z y) :=
-      (congrArg (fun D : ℂ →L[ℝ] E => D x) (hD₁ z hz)).symm.trans
-        (hxy.trans (congrArg (fun D : ℂ →L[ℝ] E => D y) (hD₁ z hz)))
-    exact (bijective_fderiv_partialDiffeomorph_R13 χ (hsrc (hSD z hz).1)).injective
-      ((hiU _ (hχS hz)) hxy')
+      (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension v ∘ χ) S z) := fun z hz =>
+    injective_of_eq_comp_cornered_R13 (hD₁ z hz) (hiU _ (hχS hz))
+      (bijective_fderiv_partialDiffeomorph_R13 χ (hsrc (hSD z hz).1)).injective
   have hi₂ : ∀ z ∈ S, Function.Injective
-      (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension v ∘ χ ∘ conj) S z) := by
-    intro z hz x y hxy
-    have hxy' : (show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (G₂ z))
-        (fderivWithin ℝ G₂ S z x) =
-        (show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (G₂ z))
-          (fderivWithin ℝ G₂ S z y) :=
-      (congrArg (fun D : ℂ →L[ℝ] E => D x) (hD₂ z hz)).symm.trans
-        (hxy.trans (congrArg (fun D : ℂ →L[ℝ] E => D y) (hD₂ z hz)))
-    exact (hG₂deriv z hz) ((hiU _ (hG₂ball hz)) hxy')
+      (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension v ∘ χ ∘ conj) S z) := fun z hz =>
+    injective_of_eq_comp_cornered_R13 (hD₂ z hz) (hiU _ (hG₂ball hz)) (hG₂deriv z hz)
   -- open half disk data
   have hψ₁ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (χ : ℂ → ℂ) (openHalfDisk 0 (1 / 2)) :=
     χ.contMDiffOn_toFun.mono fun z hz => hsrc (hSD z (hOS hz)).1
@@ -354,32 +379,9 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
   -- `range dU_w ⊆ range dU_{b w}`
   set A : ℂ →L[ℝ] E := (show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (b w)) with hAdef
   set C : ℂ →L[ℝ] E := (show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U w) with hCdef
-  have hCA : ∀ y, ∃ x, A x = C y := by
-    intro y
-    obtain ⟨y', hy'⟩ :=
-      (bijective_fderiv_partialDiffeomorph_R13 χ (x := 0) (hsrc (by simp))).surjective y
-    have hmem : C y ∈ LinearMap.range (C.comp (fderiv ℝ (χ : ℂ → ℂ) 0)).toLinearMap := by
-      refine ⟨y', ?_⟩
-      change C (fderiv ℝ (χ : ℂ → ℂ) 0 y') = C y
-      rw [hy']
-    rw [hrange] at hmem
-    obtain ⟨x, hx⟩ := hmem
-    exact ⟨fderivWithin ℝ G₂ S 0 x, hx⟩
-  have htop : LinearMap.range A.toLinearMap = ⊤ := by
-    rw [LinearMap.range_eq_top]
-    intro e
-    obtain ⟨⟨x, y⟩, hxy⟩ := htrans e
-    obtain ⟨x', hx'⟩ := hCA y
-    refine ⟨x - x', ?_⟩
-    change A (x - x') = e
-    change A x + -(C y) = e at hxy
-    calc
-      A (x - x') = A x - A x' := A.map_sub x x'
-      _ = A x - C y := congrArg (fun e' => A x - e') hx'
-      _ = A x + -(C y) := sub_eq_add_neg _ _
-      _ = e := hxy
-  have h1 := LinearMap.finrank_range_le A.toLinearMap
-  rw [htop, finrank_top, hdim, Complex.finrank_real_complex] at h1
-  exact (by decide : ¬ (3 : ℕ) ≤ 2) h1
+  exact not_surjective_coprod_neg_of_range_comp_eq_cornered_R13 A C
+    (fderiv ℝ (χ : ℂ → ℂ) 0) (fderivWithin ℝ G₂ S 0)
+    (bijective_fderiv_partialDiffeomorph_R13 χ (x := 0) (hsrc (by simp))).surjective
+    hrange hdim htrans
 
 end DifferentialGeometry.Geometry

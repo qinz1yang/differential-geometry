@@ -266,17 +266,14 @@ theorem chartGramMatrix_joint_contMDiffOn_of_parametric_pullback {n : ℕ∞}
     (E₁ := TangentSpace I (M := M)) (E₂ := TangentSpace I (M := M))
     (E₃ := Bundle.Trivial M ℝ) (b := fun p : P × N => Y p.1 p.2)
     hmetric (hvec i) (hvec j)
-  intro p hp
-  have hs := happ p hp
-  rw [Bundle.contMDiffWithinAt_totalSpace] at hs
-  have heq : (fun q : P × N => chartGramMatrix (I := J) (h q.1) x₀ q.2 i j)
-      =ᶠ[nhdsWithin p (A ×ˢ (trivializationAt F (TangentSpace J) x₀).baseSet)]
-      (fun q : P × N => (g q.1).inner (Y q.1 q.2)
-        (mfderiv J I (Y q.1) q.2 (chartBasisVecFiber (I := J) x₀ i q.2))
-        (mfderiv J I (Y q.1) q.2 (chartBasisVecFiber (I := J) x₀ j q.2))) := by
-    filter_upwards [self_mem_nhdsWithin] with q hq
-    exact hinner q.1 hq.1 q.2 _ _
-  exact hs.2.congr_of_eventuallyEq heq (hinner p.1 hp.1 p.2 _ _)
+  have hscalar : ContMDiffOn (IP.prod J) 𝓘(ℝ) n
+      (fun p : P × N => (g p.1).inner (Y p.1 p.2)
+        (mfderiv J I (Y p.1) p.2 (chartBasisVecFiber (I := J) x₀ i p.2))
+        (mfderiv J I (Y p.1) p.2 (chartBasisVecFiber (I := J) x₀ j p.2)))
+      (A ×ˢ (trivializationAt F (TangentSpace J) x₀).baseSet) := by
+    intro p hp
+    exact (Bundle.contMDiffWithinAt_totalSpace.mp (happ p hp)).2
+  exact hscalar.congr (fun p hp => hinner p.1 hp.1 p.2 _ _)
 
 omit [FiniteDimensional ℝ E] in
 theorem chartGramMatrix_pullback_joint_contMDiffOn [T2Space N] {n : ℕ∞}

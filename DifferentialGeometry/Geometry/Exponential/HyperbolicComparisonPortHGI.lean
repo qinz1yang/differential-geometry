@@ -219,15 +219,15 @@ theorem hyperbolicComparison_inner_of_radial_curvature (g : SmoothRiemannianMetr
     rw [heq, mfderiv_id] at hchain
     exact hchain.symm
   have hmap : mfderiv 𝓘(ℝ, E) I F x V = mfderiv 𝓘(ℝ, E) I expM (j u) (j w) := by
-    have hmid := mfderiv_comp_apply x
-      (j.mdifferentiableAt (x := u))
-      (Φ.symm.contMDiff.mdifferentiableAt (by simp) (x := x)) V
-    rw [ContinuousLinearEquiv.mfderiv_eq] at hmid
+    have hmid : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E)
+        ((fun a : E => j a) ∘ Φ.symm) x V = j w :=
+      (mfderiv_comp_apply x (j.mdifferentiableAt (x := u))
+        (Φ.symm.contMDiff.mdifferentiableAt (by simp) (x := x)) V).trans
+          (congrArg (fun D : E →L[ℝ] E => D w) j.mfderiv_eq)
     have hchain := mfderiv_comp_apply x
       (hExp.mdifferentiableAt (by simp) (x := j u))
       ((hj.comp Φ.symm.contMDiff).mdifferentiableAt (by simp) (x := x)) V
-    rw [hmid] at hchain
-    exact hchain
+    exact hchain.trans (congrArg (mfderiv 𝓘(ℝ, E) I expM (j u)) hmid)
   have hi (a b : E) : g.inner p (j a) (j b) =
       Hyperboloid.riemannianMetric.inner (Hyperboloid.origin : Hyperboloid E) a b := by
     rw [hyperboloid_inner_origin]

@@ -155,17 +155,6 @@ theorem normalizedUniversalCoverIsometryEquiv_apply (g : SmoothRiemannianMetric 
   let _ : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
   let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
   let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-  let _ : IsManifold I 1 (UniversalCover M) :=
-    IsManifold.of_le (I := I) (M := UniversalCover M) (n := ∞) (by decide)
-  let _ : TopologicalSpace.MetrizableSpace (UniversalCover M) := Manifold.metrizableSpace I (UniversalCover M)
-  let _ : T3Space (UniversalCover M) := inferInstance
-  let _ : Bundle.RiemannianBundle (TangentSpace I : UniversalCover M → Type _) := ⟨ĝ.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle E₃ (TangentSpace I : UniversalCover M → Type _) :=
-    ⟨⟨ĝ.inner, ĝ.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  let _ : EMetricSpace (UniversalCover M) := EMetricSpace.ofRiemannianMetric I (UniversalCover M)
-  let _ : PseudoEMetricSpace (UniversalCover M) :=
-    (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
-  let _ : CompleteSpace (UniversalCover M) := hĝ.complete
   exact hyperbolicComparisonIsometryEquiv_apply ĝ hĝ UniversalCover.basePoint
     (normalized_lifted_riemannOp g κ hκ hsec) i x
 

@@ -28,7 +28,7 @@ theorem uniformDebitSurgeryStepStrong_of_strongNecks_of_fineCutNeckSupplyStrong
     exists_horn_cutoff_record_of_fineCutNecks_of_le P₀ g₀ eta heta
   intro B εbar hB hεbar
   obtain ⟨phi, δA, ρA, εA, hphi, hδA, hρA, hεA, hpinch⟩ := hpinch B hB
-  refine ⟨c, by linarith, ?_⟩
+  refine ⟨c, by linarith only [hc], ?_⟩
   intro Ctime
   obtain ⟨ε, hε, hεbarε, hεεF, hεcone', hεs'⟩ :
       ∃ ε : ℝ, 0 < ε ∧ ε ≤ εbar ∧ ε ≤ εF ∧ ε ≤ εcone ∧ ε ≤ εs :=
@@ -59,11 +59,11 @@ theorem uniformDebitSurgeryStepStrong_of_strongNecks_of_fineCutNeckSupplyStrong
     ⟨min (min εold εcap) (min εh εA), lt_min (lt_min hεold hεcap) (lt_min hεh hεA),
       (min_le_left _ _).trans (min_le_left _ _), (min_le_left _ _).trans (min_le_right _ _),
       (min_le_right _ _).trans (min_le_left _ _), (min_le_right _ _).trans (min_le_right _ _)⟩
-  have hc0 : 0 < c := by linarith
+  have hc0 : 0 < c := (by norm_num : (0 : ℝ) < 4).trans_le hc
   obtain ⟨δb, hδb, hδbold, hδbmax, hδbh, hδbA, hδbc⟩ :
       ∃ δb : ℝ, 0 < δb ∧ δb ≤ δold ∧ δb ≤ δmax ∧ δb ≤ δh ∧ δb ≤ δA ∧ δb ≤ (2 * c)⁻¹ :=
     ⟨min (min δold δmax) (min δh (min δA (2 * c)⁻¹)),
-      lt_min (lt_min hδold hδmax) (lt_min hδh (lt_min hδA (by positivity))),
+      lt_min (lt_min hδold hδmax) (lt_min hδh (lt_min hδA (inv_pos.mpr (mul_pos (by norm_num : (0 : ℝ) < 2) hc0)))),
       (min_le_left _ _).trans (min_le_left _ _), (min_le_left _ _).trans (min_le_right _ _),
       (min_le_right _ _).trans (min_le_left _ _),
       (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)),
@@ -81,8 +81,8 @@ theorem uniformDebitSurgeryStepStrong_of_strongNecks_of_fineCutNeckSupplyStrong
       ∃ ρb : ℝ, 0 < ρb ∧ ρb ≤ ρmax ∧ ρb ≤ ρh ∧ ρb ≤ ρA :=
     ⟨min ρmax (min ρh ρA), lt_min hρmax (lt_min hρh hρA), min_le_left _ _,
       (min_le_right _ _).trans (min_le_left _ _), (min_le_right _ _).trans (min_le_right _ _)⟩
-  obtain ⟨Q, v, -, hv, -, hF⟩ := hF qh (1 / 2 * ρb) 1 Kfine hqh0 (by positivity) one_pos
-    (zero_le_one.trans hK)
+  obtain ⟨Q, v, -, hv, -, hF⟩ := hF qh (1 / 2 * ρb) 1 Kfine hqh0
+    (mul_pos (by norm_num : (0 : ℝ) < 1 / 2) hρb) one_pos (zero_le_one.trans hK)
   obtain ⟨p₀, hpf, hpD, hpm, hpa, hpc, hpδ, hpρ, hpp⟩ : ∃ p₀ : CutoffParameters,
       p₀.fixed = fixed ∧ p₀.modelRadius = Dbig ∧ p₀.modelOrder = mord ∧
       p₀.modelAccuracy = acc ∧ p₀.recenterConstant = c ∧
@@ -123,10 +123,7 @@ theorem uniformDebitSurgeryStepStrong_of_strongNecks_of_fineCutNeckSupplyStrong
   have hspatF : G.SpatiallyCanonicalBefore εF C1s C2s qh s := fun y t ht hR =>
     G.spatiallyCanonicalBefore_mono_eps hεεF hεF11 hspatG y t ht (hqh.trans_lt hR)
   have hs0 : 0 ≤ s := (H.toHistory.time_nonneg _).trans G.lt.le
-  obtain ⟨ρ, hρ, hρle, -, -, -, -, P, -, -, -, -, -, Qout, E, hOld, K', initialK, i, parameters,
-      n, δO, kO, NO, hδO, rot, hmark, side, hord, hδ1, Nrec, eO, -, hEG, hEL, hbfr, -, -, -, -,
-      -, -, hi, -, -, -, -, -, happend, hpδ', -, hpρ', hpf', hpc', hpm', hpD', hpa', -, -, -,
-      -, -, -, hrecord, hvol, -⟩ :=
+  have hFactoryRest :=
     hF p₀ hpD (hpm ▸ hmtol) (hpa ▸ haccold) H initial hend ρb hclassF s G L hsing p₀ hG
       (fun j y t ht hy => hderH j y t ht (hqh.trans_lt hy))
       (fun y t ht hy => hderG y t ht (hqh.trans_lt hy))
@@ -138,6 +135,87 @@ theorem uniformDebitSurgeryStepStrong_of_strongNecks_of_fineCutNeckSupplyStrong
           (fun j y t ht hy => hgradH j y t ht (hqh.trans_lt hy)) hstrongEv hncH G L hsing
           (p₀.withNeckRadius ρ' hρ') hG (fun y t ht hy => hderG y t ht (hqh.trans_lt hy))
           (fun y t ht hy => hgradG y t ht (hqh.trans_lt hy)) hstrongG hncG P' hεPη Q hKQ))
+  -- Project conjunctions directly to keep elimination of the dependent factory result small.
+  rcases hFactoryRest with ⟨ρ, hFactoryRest⟩
+  rcases hFactoryRest with ⟨hρ, hFactoryRest⟩
+  have hρle := And.left hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  rcases hFactoryRest with ⟨P, hFactoryRest⟩
+  replace hFactoryRest := And.right hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  rcases hFactoryRest with ⟨Qout, hFactoryRest⟩
+  rcases hFactoryRest with ⟨E, hFactoryRest⟩
+  rcases hFactoryRest with ⟨hOld, hFactoryRest⟩
+  rcases hFactoryRest with ⟨K', hFactoryRest⟩
+  rcases hFactoryRest with ⟨initialK, hFactoryRest⟩
+  rcases hFactoryRest with ⟨i, hFactoryRest⟩
+  rcases hFactoryRest with ⟨parameters, hFactoryRest⟩
+  rcases hFactoryRest with ⟨n, hFactoryRest⟩
+  rcases hFactoryRest with ⟨δO, hFactoryRest⟩
+  rcases hFactoryRest with ⟨kO, hFactoryRest⟩
+  rcases hFactoryRest with ⟨NO, hFactoryRest⟩
+  rcases hFactoryRest with ⟨hδO, hFactoryRest⟩
+  rcases hFactoryRest with ⟨rot, hFactoryRest⟩
+  rcases hFactoryRest with ⟨hmark, hFactoryRest⟩
+  rcases hFactoryRest with ⟨side, hFactoryRest⟩
+  rcases hFactoryRest with ⟨hord, hFactoryRest⟩
+  rcases hFactoryRest with ⟨hδ1, hFactoryRest⟩
+  rcases hFactoryRest with ⟨Nrec, hFactoryRest⟩
+  rcases hFactoryRest with ⟨eO, hFactoryRest⟩
+  replace hFactoryRest := And.right hFactoryRest
+  have hEG := And.left hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  have hEL := And.left hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  have hbfr := And.left hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  have hi := And.left hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  have happend := And.left hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  have hpδ' := And.left hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  have hpρ' := And.left hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  have hpf' := And.left hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  have hpc' := And.left hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  have hpm' := And.left hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  have hpD' := And.left hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  have hpa' := And.left hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  have hrecord := And.left hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
+  have hvol := And.left hFactoryRest
+  replace hFactoryRest := And.right hFactoryRest
   obtain ⟨Record, -, -, -, -, hwin, hstdE, -, -⟩ := hrecord
   obtain ⟨Eappend, hOldAppend, hInitial, hHEq, hK⟩ := happend
   have hEE := eq_of_heq hHEq

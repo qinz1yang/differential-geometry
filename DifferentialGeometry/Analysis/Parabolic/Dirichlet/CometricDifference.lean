@@ -317,44 +317,61 @@ private lemma dirichletCometricDifferenceFormRoot_sq
   apply Real.sq_sqrt
   exact WithBoundary.SmoothRiemannianMetric_inner_self_nonneg q x _
 
+private lemma eLpNorm_two_toReal_sq
+    {α : Type*} [MeasurableSpace α] {μ : Measure α}
+    {f : α → ℝ} (hf : MemLp f 2 μ) :
+    (eLpNorm f 2 μ).toReal ^ 2 = ∫ x, f x ^ 2 ∂μ := by
+  let U := hf.toLp f
+  have hinner := real_inner_self_eq_norm_sq U
+  rw [MeasureTheory.L2.inner_def (𝕜 := ℝ)] at hinner
+  have hae : (fun x : α =>
+      @inner ℝ _ _ ((U : Lp ℝ 2 μ) x) ((U : Lp ℝ 2 μ) x)) =ᵐ[μ]
+      (fun x => f x ^ 2) := by
+    filter_upwards [hf.coeFn_toLp] with x hx
+    rw [hx, Real.inner_apply, pow_two]
+  rw [integral_congr_ae hae,
+    show ‖U‖ = (eLpNorm f 2 μ).toReal from Lp.norm_toLp _ hf] at hinner
+  exact hinner.symm
+
 private lemma dirichletCometricDifferenceFormRoot_eLpNorm_toReal_le_norm
     (q : SmoothRiemannianMetric (I_half n) M)
     (u : SmoothScalarDirichlet q) :
     (eLpNorm (dirichletCometricDifferenceFormRoot q u) 2
       (riemannianVolumeMeasure (I := I_half n) (M := M) q)).toReal ≤ ‖u‖ := by
-  let hu := dirichletCometricDifferenceFormRoot_memLp q u
-  let U := hu.toLp (dirichletCometricDifferenceFormRoot q u)
-  have hUsq : ‖U‖ ^ 2 = dirichletEnergy q u u := by
-    have hinner := real_inner_self_eq_norm_sq U
-    rw [MeasureTheory.L2.inner_def (𝕜 := ℝ)] at hinner
-    have hae : (fun x : M =>
-        @inner ℝ _ _ ((U : Lp ℝ 2 _) x) ((U : Lp ℝ 2 _) x)) =ᵐ[
-          riemannianVolumeMeasure (I := I_half n) (M := M) q]
-        (fun x => dirichletCometricDifferenceFormRoot q u x ^ 2) := by
-      filter_upwards [hu.coeFn_toLp] with x hx
-      rw [hx]
-      rw [real_inner_self_eq_norm_sq, Real.norm_eq_abs]
-      change |Real.sqrt _| ^ 2 = Real.sqrt _ ^ 2
-      rw [abs_of_nonneg (Real.sqrt_nonneg _)]
-    rw [integral_congr_ae hae] at hinner
-    rw [show (fun x => dirichletCometricDifferenceFormRoot q u x ^ 2) = fun x =>
-        q.inner x (gradFun (I := I_half n) q u.toFun x)
-          (gradFun (I := I_half n) q u.toFun x) from
-      funext (dirichletCometricDifferenceFormRoot_sq q u)] at hinner
-    exact hinner.symm
-  have hdecomp : ‖u‖ ^ 2 = dirichletMass q u u + dirichletEnergy q u u := by
-    rw [u.norm_sq_eq_inner_self]
-    rfl
-  have henergy : dirichletEnergy q u u ≤ ‖u‖ ^ 2 := by
-    rw [hdecomp]
-    exact le_add_of_nonneg_left (dirichletMass_self_nonneg q u)
-  have hU : ‖U‖ ≤ ‖u‖ := by
-    exact (abs_le_of_sq_le_sq' (hUsq.trans_le henergy) (norm_nonneg _)).2
-  have hUnorm : ‖U‖ = (eLpNorm (dirichletCometricDifferenceFormRoot q u) 2
-      (riemannianVolumeMeasure (I := I_half n) (M := M) q)).toReal :=
-    Lp.norm_toLp _ hu
-  rw [hUnorm] at hU
-  exact hU
+  have hsq : (eLpNorm (dirichletCometricDifferenceFormRoot q u) 2
+      (riemannianVolumeMeasure (I := I_half n) (M := M) q)).toReal ^ 2 =
+      dirichletEnergy q u u :=
+    (eLpNorm_two_toReal_sq (dirichletCometricDifferenceFormRoot_memLp q u)).trans
+      (integral_congr_ae
+        (Filter.Eventually.of_forall (dirichletCometricDifferenceFormRoot_sq q u)))
+  have henergy : dirichletEnergy q u u ≤ ‖u‖ ^ 2 :=
+    (le_add_of_nonneg_left (dirichletMass_self_nonneg q u)).trans_eq
+      u.norm_sq_eq_inner_self.symm
+  exact (abs_le_of_sq_le_sq' (hsq.trans_le henergy) (norm_nonneg u)).2
+
+private lemma abs_integral_le_of_memLp_two
+    {α : Type*} [MeasurableSpace α] {μ : Measure α}
+    {F f g : α → ℝ} {k U V : ℝ}
+    (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) (hk : 0 ≤ k)
+    (hF : ∀ x, |F x| ≤ k * (f x * g x))
+    (hfU : (eLpNorm f 2 μ).toReal ≤ U)
+    (hgV : (eLpNorm g 2 μ).toReal ≤ V) (hU : 0 ≤ U) :
+    |∫ x, F x ∂μ| ≤ k * U * V := by
+  have hprod : Integrable (fun x => f x * g x) μ := hf.integrable_mul hg
+  calc
+    |∫ x, F x ∂μ| ≤ ∫ x, |F x| ∂μ := abs_integral_le_integral_abs
+    _ ≤ ∫ x, k * (f x * g x) ∂μ :=
+      integral_mono_of_nonneg
+        (Filter.Eventually.of_forall fun _ => abs_nonneg _)
+        (hprod.const_mul k) (Filter.Eventually.of_forall hF)
+    _ = k * ∫ x, f x * g x ∂μ := integral_const_mul k _
+    _ ≤ k * ((eLpNorm f 2 μ).toReal * (eLpNorm g 2 μ).toReal) :=
+      mul_le_mul_of_nonneg_left
+        ((le_abs_self _).trans
+          (DifferentialGeometry.Integral.L2.abs_integral_mul_le_eLpNorm_two hf hg)) hk
+    _ ≤ k * (U * V) :=
+      mul_le_mul_of_nonneg_left (mul_le_mul hfU hgV ENNReal.toReal_nonneg hU) hk
+    _ = k * U * V := (mul_assoc _ _ _).symm
 
 theorem abs_dirichletCometricDifferenceForm_le_norm
     (q h : SmoothRiemannianMetric (I_half n) M)
@@ -364,70 +381,23 @@ theorem abs_dirichletCometricDifferenceForm_le_norm
     (u v : SmoothScalarDirichlet q) :
     |dirichletCometricDifferenceForm q h u v| ≤
       (delta / (1 - delta)) * ‖u‖ * ‖v‖ := by
-  let fu := dirichletCometricDifferenceFormRoot q u
-  let fv := dirichletCometricDifferenceFormRoot q v
-  have hfu := dirichletCometricDifferenceFormRoot_memLp q u
-  have hfv := dirichletCometricDifferenceFormRoot_memLp q v
-  have hprod : Integrable (fun x => fu x * fv x)
-      (riemannianVolumeMeasure (I := I_half n) (M := M) q) := by
-    change Integrable (fu * fv)
-      (riemannianVolumeMeasure (I := I_half n) (M := M) q)
-    exact hfu.integrable_mul hfv
-  have hholder : (∫ x, fu x * fv x
-      ∂(riemannianVolumeMeasure (I := I_half n) (M := M) q)) ≤
-      (eLpNorm fu 2
-        (riemannianVolumeMeasure (I := I_half n) (M := M) q)).toReal *
-      (eLpNorm fv 2
-        (riemannianVolumeMeasure (I := I_half n) (M := M) q)).toReal := by
-    exact (le_abs_self _).trans
-      (DifferentialGeometry.Integral.L2.abs_integral_mul_le_eLpNorm_two hfu hfv)
-  have htie : ∀ (x : M) (a b : TangentSpace (I_half n) x),
-      h.inner x a b = q.inner x a b + (h.inner x - q.inner x) a b := by
-    intro x a b
-    simp only [sub_apply]
-    rw [add_comm, sub_add_cancel]
-  have hkappa : 0 ≤ delta / (1 - delta) :=
-    div_nonneg hdelta_nn (sub_nonneg.mpr hdelta_lt.le)
-  unfold dirichletCometricDifferenceForm
-  calc
-    |∫ x, q.inner x
-        (metricComparisonDifferenceEndomorphism (I := I_half n) q h x
-          (gradFun (I := I_half n) q u.toFun x))
-        (gradFun (I := I_half n) q v.toFun x)
-      ∂(riemannianVolumeMeasure (I := I_half n) (M := M) q)| ≤
-      ∫ x, |q.inner x
-        (metricComparisonDifferenceEndomorphism (I := I_half n) q h x
-          (gradFun (I := I_half n) q u.toFun x))
-        (gradFun (I := I_half n) q v.toFun x)|
-      ∂(riemannianVolumeMeasure (I := I_half n) (M := M) q) :=
-        abs_integral_le_integral_abs
-    _ ≤ ∫ x, (delta / (1 - delta)) * (fu x * fv x)
-        ∂(riemannianVolumeMeasure (I := I_half n) (M := M) q) := by
-      refine integral_mono_of_nonneg
-        (Filter.Eventually.of_forall fun _ => abs_nonneg _)
-        (hprod.const_mul _) (Filter.Eventually.of_forall fun x => ?_)
-      simpa only [fu, fv, dirichletCometricDifferenceFormRoot] using
-        abs_inner_metricComparisonDifferenceEndomorphism_le
-          q h (fun y => h.inner y - q.inner y) htie
-          hdelta_lt hdelta_nn hdelta x
-          (gradFun (I := I_half n) q u.toFun x)
-          (gradFun (I := I_half n) q v.toFun x)
-    _ = (delta / (1 - delta)) * (∫ x, fu x * fv x
-        ∂(riemannianVolumeMeasure (I := I_half n) (M := M) q)) := by
-      rw [integral_const_mul]
-    _ ≤ (delta / (1 - delta)) *
-        ((eLpNorm fu 2
-          (riemannianVolumeMeasure (I := I_half n) (M := M) q)).toReal *
-        (eLpNorm fv 2
-          (riemannianVolumeMeasure (I := I_half n) (M := M) q)).toReal) :=
-      mul_le_mul_of_nonneg_left hholder hkappa
-    _ ≤ (delta / (1 - delta)) * (‖u‖ * ‖v‖) := by
-      exact mul_le_mul_of_nonneg_left
-        (mul_le_mul
-          (dirichletCometricDifferenceFormRoot_eLpNorm_toReal_le_norm q u)
-          (dirichletCometricDifferenceFormRoot_eLpNorm_toReal_le_norm q v)
-          ENNReal.toReal_nonneg (norm_nonneg u)) hkappa
-    _ = (delta / (1 - delta)) * ‖u‖ * ‖v‖ := (mul_assoc _ _ _).symm
+  refine abs_integral_le_of_memLp_two
+    (dirichletCometricDifferenceFormRoot_memLp q u)
+    (dirichletCometricDifferenceFormRoot_memLp q v)
+    (div_nonneg hdelta_nn (sub_nonneg.mpr hdelta_lt.le)) ?_
+    (dirichletCometricDifferenceFormRoot_eLpNorm_toReal_le_norm q u)
+    (dirichletCometricDifferenceFormRoot_eLpNorm_toReal_le_norm q v) (norm_nonneg u)
+  intro x
+  have htie : ∀ (y : M) (a b : TangentSpace (I_half n) y),
+      h.inner y a b = q.inner y a b + (h.inner y - q.inner y) a b := by
+    intro y a b
+    exact ((add_comm (q.inner y a b) (h.inner y a b - q.inner y a b)).trans
+      (sub_add_cancel (h.inner y a b) (q.inner y a b))).symm
+  exact abs_inner_metricComparisonDifferenceEndomorphism_le
+      q h (fun y => h.inner y - q.inner y) htie
+      hdelta_lt hdelta_nn hdelta x
+      (gradFun (I := I_half n) q u.toFun x)
+      (gradFun (I := I_half n) q v.toFun x)
 
 noncomputable def dirichletCometricDifferenceFormSmooth
     (q h : SmoothRiemannianMetric (I_half n) M)

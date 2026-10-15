@@ -296,7 +296,7 @@ theorem intrinsic_piece_iteratedFDeriv_two_bound
         (fun x : M => TensorRSSpace r s I x) :=
       tensorRSBundleFiber r s
     obtain ⟨C, hC_nn, hC_bound⟩ := iteratedFDeriv_u_bound_012 (I := I) (M := M) α B
-    refine ⟨2 * C, by positivity, ?_⟩
+    refine ⟨2 * C, mul_nonneg zero_le_two hC_nn, ?_⟩
     intro T b hb
     let F : E → TensorRSModel r s ℝ E :=
       tensorRSChartESectionRepr (I := I) r s α
@@ -305,32 +305,13 @@ theorem intrinsic_piece_iteratedFDeriv_two_bound
       chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm
     let x : E := extChartAt I α b
     let U : Set E := (extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α
-    change ‖iteratedFDeriv ℝ 2 (fun y : E => (fderiv ℝ F y) (u y)) x‖ ≤
-      2 * C * (‖iteratedFDeriv ℝ 3 F x‖ +
-        ‖iteratedFDeriv ℝ 2 F x‖ + ‖fderiv ℝ F x‖)
-    have hU_open : IsOpen U := chartLeviCivitaGoodSet_image_isOpen (I := I) α
-    have hF_cd : ContDiffOn ℝ ∞ F U :=
-      R_contDiffOn_goodSet (I := I) (M := M) g r s α T
-    have hu_cd : ContDiffOn ℝ ∞ u U := u_contDiffOn_goodSet' (I := I) α B
-    have hb_good : b ∈ chartLeviCivitaGoodSet (I := I) α := hb.2
-    have hx_mem : x ∈ U := ⟨b, hb_good, rfl⟩
-    have h_leibniz_global :
-        ‖iteratedFDeriv ℝ 2
-            (fun y : E => (fderiv ℝ F y) (u y)) x‖ ≤
-          ‖fderiv ℝ F x‖ * ‖iteratedFDeriv ℝ 2 u x‖ +
-            2 * ‖iteratedFDeriv ℝ 2 F x‖ * ‖iteratedFDeriv ℝ 1 u x‖ +
-            ‖iteratedFDeriv ℝ 3 F x‖ * ‖iteratedFDeriv ℝ 0 u x‖ :=
-      iteratedFDeriv_two_fderiv_apply_norm_le F u U x hF_cd hu_cd hU_open hx_mem
     obtain ⟨hu0_le, hu1_le, hu2_le⟩ := hC_bound b hb.1
-    have h_final_le :
-        ‖fderiv ℝ F x‖ * ‖iteratedFDeriv ℝ 2 u x‖ +
-            2 * ‖iteratedFDeriv ℝ 2 F x‖ * ‖iteratedFDeriv ℝ 1 u x‖ +
-            ‖iteratedFDeriv ℝ 3 F x‖ * ‖iteratedFDeriv ℝ 0 u x‖ ≤
-          2 * C * (‖iteratedFDeriv ℝ 3 F x‖ +
-            ‖iteratedFDeriv ℝ 2 F x‖ + ‖fderiv ℝ F x‖) :=
-      three_product_sum_le hC_nn (norm_nonneg _) (norm_nonneg _) (norm_nonneg _)
-        hu0_le hu1_le hu2_le
-    exact le_trans h_leibniz_global h_final_le
+    exact (iteratedFDeriv_two_fderiv_apply_norm_le F u U x
+      (R_contDiffOn_goodSet (I := I) (M := M) g r s α T)
+      (u_contDiffOn_goodSet' (I := I) α B)
+      (chartLeviCivitaGoodSet_image_isOpen (I := I) α) ⟨b, hb.2, rfl⟩).trans
+      (three_product_sum_le hC_nn (norm_nonneg _) (norm_nonneg _) (norm_nonneg _)
+        hu0_le hu1_le hu2_le)
 
 end Elliptic
 end Analysis

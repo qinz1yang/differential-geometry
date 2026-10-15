@@ -477,6 +477,19 @@ theorem deTurckRHSCovariantTermDifference_covariantJet_canonicalTop_coeffC0_jetL
         (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x (vt 0) (vt 1)).const_mul (-2 : ℝ))
       (linearizedDeTurckLieAt_intervalIntegrable (I := I) g₀ g_bg T T'
         hδ_lt hδ hδ'_lt hδ' x (vt 0) (vt 1))]
+    have hcombine (r : ℕ) (A B : SmoothCcTensor g₀ r 2)
+        (W : SmoothCcTensor g₀ 0 r) :
+        unitModel (I := I) (M := M) g₀ 2
+            (operatorFieldApply (I := I) (M := M) g₀ r 2 ((-2 : ℝ) • A + B) W) x v =
+          (-2 : ℝ) * unitModel (I := I) (M := M) g₀ 2
+              (operatorFieldApply (I := I) (M := M) g₀ r 2 A W) x v
+            + unitModel (I := I) (M := M) g₀ 2
+              (operatorFieldApply (I := I) (M := M) g₀ r 2 B W) x v := by
+      rw [operatorFieldApplication_add_left,
+        DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_add, add_apply,
+        operatorFieldApplication_smul_left,
+        DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_smul,
+        smul_apply, smul_eq_mul]
     have hintegrand : ∀ᵐ s ∂MeasureTheory.volume, s ∈ Set.uIoc (0 : ℝ) 1 →
         (-2 : ℝ) * linearizedRicciAt (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x (vt 0) (vt 1) s
           + linearizedDeTurckLieAt (I := I) g₀ g_bg T T' hδ_lt hδ hδ'_lt hδ' x (vt 0) (vt 1) s =
@@ -507,10 +520,9 @@ theorem deTurckRHSCovariantTermDifference_covariantJet_canonicalTop_coeffC0_jetL
               + operatorFieldApply (I := I) (M := M) g₀ 4 2
                 (linearizedRicciSecondOrderFieldLichnerowicz (I := I) g₀ T T' hδ hδ' s)
                 (iteratedCovGrad (I := I) g₀ 0 2 2 (T - T'))) x v := by
-        obtain ⟨_, _, _, hident, _, _⟩ :=
-          (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.exists_orderZero_firstOrder_correctionFields
-            (I := I) g₀ T T' hδ hδ').choose_spec.choose_spec
-        exact hident hTsymm hT'symm s hsIoo x v hδ_lt hδ'_lt
+        exact (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.exists_orderZero_firstOrder_correctionFields
+          (I := I) g₀ T T' hδ hδ').choose_spec.choose_spec.2.2.2.1
+            hTsymm hT'symm s hsIoo x v hδ_lt hδ'_lt
       have hLid := linearizedDeTurckLieAt_eq_covariantJet_of_symm (I := I) (M := M)
         g₀ g_bg T T' hδ_lt hδ hδ'_lt hδ' hSsymm hsIoo x v
       have hRid' : linearizedRicciAt (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x (vt 0) (vt 1) s =
@@ -553,10 +565,7 @@ theorem deTurckRHSCovariantTermDifference_covariantJet_canonicalTop_coeffC0_jetL
                   (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)
               (iteratedCovGrad (I := I) g₀ 0 2 0 (T - T'))) x v := by
         simp only [hΨ₀def]
-        rw [operatorFieldApplication_add_left, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_add, add_apply,
-          operatorFieldApplication_smul_left,
-          DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_smul, smul_apply,
-          smul_eq_mul]
+        exact hcombine 2 _ _ _
       have e1 : unitModel (I := I) (M := M) g₀ 2 (operatorFieldApply (I := I) (M := M) g₀ 3 2 (Ψ₁ s)
             (iteratedCovGrad (I := I) g₀ 0 2 1 (T - T'))) x v =
           (-2 : ℝ) * unitModel (I := I) (M := M) g₀ 2 (operatorFieldApply (I := I) (M := M) g₀ 3 2
@@ -567,10 +576,7 @@ theorem deTurckRHSCovariantTermDifference_covariantJet_canonicalTop_coeffC0_jetL
                 (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)
               (iteratedCovGrad (I := I) g₀ 0 2 1 (T - T'))) x v := by
         simp only [hΨ₁def]
-        rw [operatorFieldApplication_add_left, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_add, add_apply,
-          operatorFieldApplication_smul_left,
-          DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_smul, smul_apply,
-          smul_eq_mul]
+        exact hcombine 3 _ _ _
       have e2 : unitModel (I := I) (M := M) g₀ 2 (operatorFieldApply (I := I) (M := M) g₀ 4 2 (Ψ₂ s)
             (iteratedCovGrad (I := I) g₀ 0 2 2 (T - T'))) x v =
           (-2 : ℝ) * unitModel (I := I) (M := M) g₀ 2 (operatorFieldApply (I := I) (M := M) g₀ 4 2
@@ -583,10 +589,7 @@ theorem deTurckRHSCovariantTermDifference_covariantJet_canonicalTop_coeffC0_jetL
         simp only [hΨ₂def]
         rw [deTurckMetricPrincipalDefectTotal_metricPerturbationPath_eq_neg_two_smul (I := I) (M := M)
           g₀ T T' hδ hδ' s]
-        rw [operatorFieldApplication_add_left, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_add, add_apply,
-          operatorFieldApplication_smul_left,
-          DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_smul, smul_apply,
-          smul_eq_mul]
+        exact hcombine 4 _ _ _
       rw [hRid', hLid', e0, e1, e2]
       ring
     rw [intervalIntegral.integral_congr_ae hintegrand]

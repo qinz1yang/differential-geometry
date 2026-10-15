@@ -475,10 +475,8 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable_kappaC_P6KA
       (ts (σ m) : ℝ) + s / R (σ m) < ts (σ m) ∧
         ∀ i, (ts (σ m) : ℝ) + s / R (σ m) ≠ (Hs (σ m)).time i := by
     intro m s hs hsE
-    simp only [E', mem_inter_iff, mem_Iic, mem_union, mem_ofPred_eq, not_and, not_or,
-      not_exists] at hsE
-    obtain ⟨h1, h2⟩ := hsE hs
-    exact ⟨not_le.mp h1, h2⟩
+    exact ⟨not_le.mp (fun hle => hsE ⟨hs, Or.inl hle⟩),
+      fun i hi => hsE ⟨hs, Or.inr ⟨i, hi⟩⟩⟩
   have hE' : ∀ m, (E' m \ Icc (-(0 : ℝ)) 0).Finite := by
     intro m
     refine (Set.finite_range fun i : Fin ((Hs (σ m)).eventCount + 1) =>

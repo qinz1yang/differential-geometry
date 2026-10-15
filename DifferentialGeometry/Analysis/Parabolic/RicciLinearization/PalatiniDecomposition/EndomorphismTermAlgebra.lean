@@ -967,13 +967,7 @@ theorem palatiniWEndoInsert_sub_eq_cometricRaise
   intro w
   rw [cotangentToDualLinear_apply, cotangentToDualLinear_apply]
   rw [palatiniCotangentToDual_cometricRaise_bdAlpha (I := I) (M := M) g₀ g₁ g_bg x om w]
-  rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
-        ((deTurckVectorFieldCovariantDerivativeEndomorphismInsert (I := I) (M := M) g₀ g₁ g_bg).toSection x -
-          (deTurckVectorFieldCovariantDerivativeEndomorphismInsert (I := I) (M := M) g₀ g₁ g₀).toSection x)) om =
-      (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
-          (deTurckVectorFieldCovariantDerivativeEndomorphismInsert (I := I) (M := M) g₀ g₁ g_bg).toSection x) om -
-        (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
-          (deTurckVectorFieldCovariantDerivativeEndomorphismInsert (I := I) (M := M) g₀ g₁ g₀).toSection x) om from rfl]
+  rw [ContinuousLinearMap.sub_apply]
   rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
         (deTurckVectorFieldCovariantDerivativeEndomorphismInsert (I := I) (M := M) g₀ g₁ g_bg).toSection x) om =
       slotInsertEndoFib (I := I) (M := M) 1 0 x
@@ -982,96 +976,39 @@ theorem palatiniWEndoInsert_sub_eq_cometricRaise
         (deTurckVectorFieldCovariantDerivativeEndomorphismInsert (I := I) (M := M) g₀ g₁ g₀).toSection x) om =
       slotInsertEndoFib (I := I) (M := M) 1 0 x
         (deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g₀ x) om from rfl]
-  rw [show cotangentToDual (I := I)
-        (slotInsertEndoFib (I := I) (M := M) 1 0 x
-            (deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g_bg x) om -
-          slotInsertEndoFib (I := I) (M := M) 1 0 x
-            (deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g₀ x) om) w =
-      cotangentToDual (I := I)
-          (slotInsertEndoFib (I := I) (M := M) 1 0 x
-            (deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g_bg x) om) w -
-        cotangentToDual (I := I)
-          (slotInsertEndoFib (I := I) (M := M) 1 0 x
-            (deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g₀ x) om) w from by
-    rw [show cotangentToDual (I := I)
-          (slotInsertEndoFib (I := I) (M := M) 1 0 x
-              (deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g_bg x) om -
-            slotInsertEndoFib (I := I) (M := M) 1 0 x
-              (deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g₀ x) om) =
-        cotangentToDualLinear (I := I) (x := x)
-          (slotInsertEndoFib (I := I) (M := M) 1 0 x
-              (deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g_bg x) om -
-            slotInsertEndoFib (I := I) (M := M) 1 0 x
-              (deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g₀ x) om) from rfl]
-    rw [map_sub]
-    rfl]
+  have hcot_sub (a b : Tensor0SSpace 1 I x) :
+      cotangentToDual (I := I) (a - b) w =
+        cotangentToDual (I := I) a w - cotangentToDual (I := I) b w :=
+    congrArg (fun f : TangentSpace I x →ₗ[ℝ] ℝ => f w)
+      (map_sub (cotangentToDualLinear (I := I) (x := x)) a b)
+  rw [hcot_sub]
   rw [palatiniCotangentToDual_slotInsertEndoFib (I := I) (M := M) x
     (deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g_bg x) om w]
   rw [palatiniCotangentToDual_slotInsertEndoFib (I := I) (M := M) x
     (deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g₀ x) om w]
-  rw [show cotangentToDual (I := I) om (deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g_bg x w) -
-        cotangentToDual (I := I) om (deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g₀ x w) =
-      cotangentToDual (I := I) om
-        (deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g_bg x w - deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g₀ x w) from by
-    rw [show cotangentToDual (I := I) om
-          (deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g_bg x w - deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g₀ x w) =
-        cotangentToDualLinear (I := I) (x := x) om
-          (deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g_bg x w - deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g₀ x w)
-        from rfl]
-    rw [map_sub]
-    rfl]
+  have hdual_sub (u v : TangentSpace I x) :
+      cotangentToDual (I := I) om (u - v) =
+        cotangentToDual (I := I) om u - cotangentToDual (I := I) om v :=
+    map_sub (cotangentToDualLinear (I := I) (x := x) om) u v
+  rw [← hdual_sub]
   rw [palatiniWEndo_sub_eq (I := I) (M := M) g₀ g₁ g_bg x w]
   rw [palatiniAlpha, palatiniUnitModel_add, add_apply,
     palatiniAlphaA_unitModel_apply (I := I) (M := M) g₀ g₁ g_bg x
       (inverseMetricSharpFib (I := I) g₀ x om) w,
     palatiniAlphaB_unitModel_apply (I := I) (M := M) g₀ g₁ g_bg x
       (inverseMetricSharpFib (I := I) g₀ x om) w]
-  rw [show cotangentToDual (I := I) om
-        ((LeviCivita (I := I) g₀).toFun
-            (fun b => palatiniVFSec (I := I) (M := M) g₁ g_bg g₀ b) x w +
-          PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-            (palatiniVFSec (I := I) (M := M) g₁ g_bg g₀ x) w) =
-      cotangentToDual (I := I) om
-          ((LeviCivita (I := I) g₀).toFun
-            (fun b => palatiniVFSec (I := I) (M := M) g₁ g_bg g₀ b) x w) +
-        cotangentToDual (I := I) om
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-            (palatiniVFSec (I := I) (M := M) g₁ g_bg g₀ x) w) from by
-    rw [show ∀ v : TangentSpace I x, cotangentToDual (I := I) om v =
-        cotangentToDualLinear (I := I) (x := x) om v from fun v => rfl]
-    exact map_add _ _ _]
-  rw [show cotangentToDual (I := I) om
-        ((LeviCivita (I := I) g₀).toFun
-          (fun b => palatiniVFSec (I := I) (M := M) g₁ g_bg g₀ b) x w) =
-      g₀.inner x (inverseMetricSharpFib (I := I) g₀ x om)
-        ((LeviCivita (I := I) g₀).toFun
-          (fun b => palatiniVFSec (I := I) (M := M) g₁ g_bg g₀ b) x w) from by
-    rw [show cotangentToDual (I := I) om
-          ((LeviCivita (I := I) g₀).toFun
-            (fun b => palatiniVFSec (I := I) (M := M) g₁ g_bg g₀ b) x w) =
-        cotangentToDualLinear (I := I) (x := x) om
-          ((LeviCivita (I := I) g₀).toFun
-            (fun b => palatiniVFSec (I := I) (M := M) g₁ g_bg g₀ b) x w) from rfl]
-    exact (inverseMetricSharpFib_inner (I := I) g₀ x om _).symm]
-  rw [show cotangentToDual (I := I) om
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-          (palatiniVFSec (I := I) (M := M) g₁ g_bg g₀ x) w) =
-      g₀.inner x (inverseMetricSharpFib (I := I) g₀ x om)
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-          (palatiniVFSec (I := I) (M := M) g₁ g_bg g₀ x) w) from by
-    rw [show cotangentToDual (I := I) om
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-            (palatiniVFSec (I := I) (M := M) g₁ g_bg g₀ x) w) =
-        cotangentToDualLinear (I := I) (x := x) om
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-            (palatiniVFSec (I := I) (M := M) g₁ g_bg g₀ x) w) from rfl]
-    exact (inverseMetricSharpFib_inner (I := I) g₀ x om _).symm]
-  rw [g₀.symm x (inverseMetricSharpFib (I := I) g₀ x om)
-    ((LeviCivita (I := I) g₀).toFun
-      (fun b => palatiniVFSec (I := I) (M := M) g₁ g_bg g₀ b) x w),
-    g₀.symm x (inverseMetricSharpFib (I := I) g₀ x om)
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-        (palatiniVFSec (I := I) (M := M) g₁ g_bg g₀ x) w)]
+  have hpair_add (u v : TangentSpace I x) :
+      cotangentToDual (I := I) om (u + v) =
+        g₀.inner x u (inverseMetricSharpFib (I := I) g₀ x om) +
+          g₀.inner x v (inverseMetricSharpFib (I := I) g₀ x om) := by
+    have hpair (t : TangentSpace I x) :
+        cotangentToDual (I := I) om t =
+          g₀.inner x t (inverseMetricSharpFib (I := I) g₀ x om) :=
+      (inverseMetricSharpFib_inner (I := I) g₀ x om t).symm.trans
+        (g₀.symm x (inverseMetricSharpFib (I := I) g₀ x om) t)
+    exact (map_add (cotangentToDualLinear (I := I) (x := x) om) u v).trans
+      (congrArg₂ (fun a b : ℝ => a + b) (hpair u) (hpair v))
+  exact hpair_add _ _
 
 end TensorSpectral
 end Parabolic

@@ -83,7 +83,7 @@ theorem not_hasPositiveSectionalCurvature_roundCylinder :
   let T : EuclideanSpace ℝ (Fin 2) × ℝ := (0, 1)
   have hv : v ≠ 0 := (PiLp.basisFun 2 ℝ (Fin 2)).ne_zero (0 : Fin 2)
   have hli : LinearIndependent ℝ ![W, T] := by
-    rw [LinearIndependent.pair_iff]
+    apply LinearIndependent.pair_iff.mpr
     intro a b hab
     have hb : b = 0 := by
       have h2 := congrArg Prod.snd hab
@@ -95,7 +95,9 @@ theorem not_hasPositiveSectionalCurvature_roundCylinder :
       change a • v + b • (0 : EuclideanSpace ℝ (Fin 2)) = 0 at h1
       simpa only [smul_zero, add_zero] using h1
     exact (smul_eq_zero.mp h1).resolve_right hv
-  have hpos := hsec z W T hli
+  have hpos : 0 < metricRm04StandardAt
+      (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) z W T T W :=
+    hsec z W T hli
   have hzero : metricRm04StandardAt
       (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) z W T T W = 0 :=
     metricRm04StandardAt_roundCylinder_axis (x := z) (v := v)

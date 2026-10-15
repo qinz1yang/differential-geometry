@@ -103,9 +103,13 @@ theorem hasDerivAt_dirichletEnergy_self
     D.regular_isOpen ht hgram hgrad
   change HasDerivAt (fun s => dirichletEnergy (G.metric s) u u) _ t at hfirst
   refine hfirst.congr_deriv ?_
-  apply integral_congr_ae
-  filter_upwards [] with x
-  rw [deriv_gradient_inner_self hG ht u x]
+  exact integral_congr_ae (Filter.Eventually.of_forall fun x =>
+    congrArg (fun a : ℝ => a +
+      (1 / 2 : ℝ) * traceTimeDerivMetric (I := I_half n) G.metric t x *
+        (G.metric t).inner x
+          (gradientFun (I := I_half n) (G.metric t) u.toFun x)
+          (gradientFun (I := I_half n) (G.metric t) u.toFun x))
+      (deriv_gradient_inner_self hG ht u x))
 
 theorem abs_dirichletEnergyVariation_self_le
     {q : SmoothRiemannianMetric (I_half n) M}

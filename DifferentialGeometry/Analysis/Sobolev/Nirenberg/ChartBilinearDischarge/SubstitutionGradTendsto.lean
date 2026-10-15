@@ -376,6 +376,16 @@ theorem nirenbergTestFunction_seq_grad_tendsto_eLpNorm
     with hTerm_B_def
   have h_F_minus_B_eq : ∀ n,
       F_n n - B = TERM_A_n n + TERM_B_n n := by
+    have h_scalar_decomposition : ∀ a b u c u0 v d v0 : ℝ,
+        a * (c - u0) = 0 → b * (d - v0) = 0 →
+        a * u + b * v - (b * v0 + a * u0) =
+          a * (u - c) + b * (v - d) := by
+      intro a b u c u0 v d v0 hc hd
+      rw [mul_sub] at hc hd
+      have hc_eq : a * c = a * u0 := sub_eq_zero.mp hc
+      have hd_eq : b * d = b * v0 := sub_eq_zero.mp hd
+      rw [mul_sub, mul_sub, hc_eq, hd_eq]
+      abel
     intro n
     funext z
     have hTerm_C_eq :=
@@ -542,7 +552,8 @@ theorem nirenbergTestFunction_seq_grad_tendsto_eLpNorm
               ((fderiv ℝ χ y) (EuclideanSpace.single j 1) * D.uChart y +
                 χ y * D.weakPartial j y)) z
     rw [hDsub_uchart, hDsub_grad]
-    linarith
+    exact h_scalar_decomposition α_z β_z Du Dχu Du0 DDu Dg Dwp
+      hC_simplified hD_simplified
   have hη_cont : Continuous η := hη.continuous
   have hη_partial_cont : Continuous
       (fun y : EuclN => (fderiv ℝ η y) (EuclideanSpace.single j 1)) :=
@@ -702,21 +713,9 @@ theorem nirenbergTestFunction_seq_grad_tendsto_eLpNorm
           eLpNorm (fun y => uSeq n y - χ y * D.uChart y) 2
             (volume : Measure EuclN) :=
       eLpNorm_diffQuot_le_local k hh
-    calc eLpNorm (fun z =>
-        2 * η z * (fderiv ℝ η z) (EuclideanSpace.single j 1) *
-        DifferentialGeometry.Analysis.Sobolev.diffQuot
-          (d := Module.finrank ℝ E) k h
-          (fun y => uSeq n y - χ y * D.uChart y) z) 2
-            (volume : Measure EuclN)
-        ≤ ENNReal.ofReal (2 * M_η * M_dη) *
-          eLpNorm (DifferentialGeometry.Analysis.Sobolev.diffQuot
-            (d := Module.finrank ℝ E) k h
-            (fun y => uSeq n y - χ y * D.uChart y)) 2
-            (volume : Measure EuclN) := h_step1
-      _ ≤ ENNReal.ofReal (2 * M_η * M_dη) *
-            ((2 / ENNReal.ofReal |h|) *
-              eLpNorm (fun y => uSeq n y - χ y * D.uChart y) 2
-                (volume : Measure EuclN)) := by gcongr
+    exact h_step1.trans
+      (mul_le_mul_of_nonneg_left h_step2
+        (show (0 : ℝ≥0∞) ≤ ENNReal.ofReal (2 * M_η * M_dη) from zero_le))
   have h_B_bound : ∀ n,
       eLpNorm (TERM_B_n n) 2 (volume : Measure EuclN) ≤
         ENNReal.ofReal (M_η^2) *
@@ -758,29 +757,9 @@ theorem nirenbergTestFunction_seq_grad_tendsto_eLpNorm
               ((fderiv ℝ χ y) (EuclideanSpace.single j 1) * D.uChart y +
                 χ y * D.weakPartial j y)) 2 (volume : Measure EuclN) :=
       eLpNorm_diffQuot_le_local k hh
-    calc eLpNorm (fun z =>
-        (η z)^2 *
-          DifferentialGeometry.Analysis.Sobolev.diffQuot
-            (d := Module.finrank ℝ E) k h
-            (fun y =>
-              (fderiv ℝ (uSeq n) y) (EuclideanSpace.single j 1) -
-                ((fderiv ℝ χ y) (EuclideanSpace.single j 1) * D.uChart y +
-                  χ y * D.weakPartial j y)) z) 2 (volume : Measure EuclN)
-        ≤ ENNReal.ofReal (M_η^2) *
-          eLpNorm (DifferentialGeometry.Analysis.Sobolev.diffQuot
-            (d := Module.finrank ℝ E) k h
-            (fun y =>
-              (fderiv ℝ (uSeq n) y) (EuclideanSpace.single j 1) -
-                ((fderiv ℝ χ y) (EuclideanSpace.single j 1) * D.uChart y +
-                  χ y * D.weakPartial j y))) 2 (volume : Measure EuclN) :=
-            h_step1
-      _ ≤ ENNReal.ofReal (M_η^2) *
-            ((2 / ENNReal.ofReal |h|) *
-              eLpNorm (fun y =>
-                (fderiv ℝ (uSeq n) y) (EuclideanSpace.single j 1) -
-                  ((fderiv ℝ χ y) (EuclideanSpace.single j 1) * D.uChart y +
-                    χ y * D.weakPartial j y)) 2
-                (volume : Measure EuclN)) := by gcongr
+    exact h_step1.trans
+      (mul_le_mul_of_nonneg_left h_step2
+        (show (0 : ℝ≥0∞) ≤ ENNReal.ofReal (M_η^2) from zero_le))
   have h_outer_bound : ∀ n,
       eLpNorm (DifferentialGeometry.Analysis.Sobolev.diffQuot
         (d := Module.finrank ℝ E) k (-h) (F_n n - B)) 2
@@ -830,7 +809,7 @@ theorem nirenbergTestFunction_seq_grad_tendsto_eLpNorm
           (ENNReal.ofReal (2 * M_η * M_dη) * (2 / ENNReal.ofReal |h|)) *
             eLpNorm (fun y => uSeq n y - χ y * D.uChart y) 2
               (volume : Measure EuclN) := by
-        intro n; ring
+        intro n; exact (mul_assoc _ _ _).symm
       simp only [h_eq_assoc]
       have h := ENNReal.Tendsto.const_mul (a :=
           ENNReal.ofReal (2 * M_η * M_dη) * (2 / ENNReal.ofReal |h|))
@@ -865,7 +844,7 @@ theorem nirenbergTestFunction_seq_grad_tendsto_eLpNorm
               (fderiv ℝ (uSeq n) y) (EuclideanSpace.single j 1) -
                 ((fderiv ℝ χ y) (EuclideanSpace.single j 1) * D.uChart y +
                   χ y * D.weakPartial j y)) 2 (volume : Measure EuclN) := by
-        intro n; ring
+        intro n; exact (mul_assoc _ _ _).symm
       simp only [h_eq_assoc]
       have h := ENNReal.Tendsto.const_mul (a :=
           ENNReal.ofReal (M_η^2) * (2 / ENNReal.ofReal |h|))

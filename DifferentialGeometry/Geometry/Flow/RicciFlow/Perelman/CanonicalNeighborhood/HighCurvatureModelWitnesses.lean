@@ -199,28 +199,24 @@ theorem inner_ricciSharp_roundCylinderModel_le
         (ricciSharp (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) x z) ≤
       (1 / 4 : ℝ) *
         (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x z z := by
-  have projection_le {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
-      (B : V →L[ℝ] V →L[ℝ] ℝ) (a v : V)
-      (hunit : B a a = 1) (hsymm : B v a = B a v) :
-      B (v - B a v • a) (v - B a v • a) ≤ B v v := by
-    have hexp : B (v - B a v • a) (v - B a v • a) = B v v - (B a v) ^ 2 := by
-      simp only [map_sub, ContinuousLinearMap.sub_apply, map_smul,
-        ContinuousLinearMap.smul_apply, hunit, hsymm, smul_eq_mul]
-      ring
-    rw [hexp]
-    exact sub_le_self _ (sq_nonneg _)
   let gS := scaleMetric 2 (by norm_num)
     (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
-  have hunit : (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x
-      (cylinderAxis x) (cylinderAxis x) = 1 :=
-    cylinderMetric_axis_unit gS x
-  rw [inner_ricciSharp_roundCylinderModel_eq]
-  exact mul_le_mul_of_nonneg_left
-    (projection_le
-      ((roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x)
-      (cylinderAxis x) z hunit
-      ((roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).symm x z
-        (cylinderAxis x))) (by norm_num)
+  rw [ricciSharp_roundCylinder]
+  let v : TangentSpace ((𝓡 2).prod 𝓘(ℝ)) x :=
+    ((((2 : ℝ) - 1) / 2) • z.1, 0)
+  change (cylinderMetric gS).inner x v v ≤
+    (1 / 4 : ℝ) * (cylinderMetric gS).inner x z z
+  rw [cylinderMetric_inner, cylinderMetric_inner]
+  change gS.inner x.1 ((((2 : ℝ) - 1) / 2) • z.1)
+      ((((2 : ℝ) - 1) / 2) • z.1) + 0 * 0 ≤
+    (1 / 4 : ℝ) * (gS.inner x.1 z.1 z.1 + z.2 * z.2)
+  have scaled_le {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+      (B : V →L[ℝ] V →L[ℝ] ℝ) (v : V) (t : ℝ) :
+      B ((((2 : ℝ) - 1) / 2) • v) ((((2 : ℝ) - 1) / 2) • v) + 0 * 0 ≤
+        (1 / 4 : ℝ) * (B v v + t * t) := by
+    simp only [map_smul, ContinuousLinearMap.smul_apply, smul_eq_mul]
+    nlinarith [mul_self_nonneg t]
+  exact scaled_le (gS.inner x.1) z.1 z.2
 
 theorem metricScalarAt_roundCylinderModel_eq_one
     (x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) :

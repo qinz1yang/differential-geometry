@@ -132,12 +132,16 @@ private theorem exists_timeL2_graphDiffusionCoefficient_h2_of_bounded_state
     (ι := ι) g (‖D₁‖ * (‖K f₀‖ + R))
   let A := C * ‖D₂‖
   let B := C * (1 + ‖D₂‖ * ‖f₀‖)
-  refine ⟨A + B, by positivity, ?_⟩
+  have hA : 0 ≤ A := mul_nonneg hC (norm_nonneg D₂)
+  have hB : 0 ≤ B := mul_nonneg hC
+    (add_nonneg zero_le_one (mul_nonneg (norm_nonneg D₂) (norm_nonneg f₀)))
+  refine ⟨A + B, add_nonneg hA hB, ?_⟩
   intro T u w hwu
   have hw : AEStronglyMeasurable w (timeMeasure T) := by
     apply (Topology.IsEmbedding.subtypeVal.aestronglyMeasurable_comp_iff).mp
     exact (K.continuous.comp_aestronglyMeasurable (Lp.aestronglyMeasurable u)).congr hwu.symm
-  let slope := fun t => D₂ (f₀ + u t)
+  let slope : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 2) :=
+    fun t => D₂ (f₀ + u t)
   have hslope : MemLp slope 2 (timeMeasure T) :=
     memLp_linear_shift D₂ f₀ u
   have ha : AEStronglyMeasurable (fun t => alpha (w t)) (timeMeasure T) :=
@@ -157,19 +161,24 @@ private theorem exists_timeL2_graphDiffusionCoefficient_h2_of_bounded_state
     dsimp only [slope]
     rw [hDP, map_add, ← ht]
     exact hEval (w t) x
-  obtain ⟨a₂, ha₂, hnorm⟩ := hc (timeMeasure T) slope hslope
-    (fun t => alpha (w t)) ha hbound heval
+  have hlift : ∃ a₂ : timeL2 (TensorHs g 0 0 2) T,
+      (fun t => J (a₂ t)) =ᵐ[timeMeasure T] (fun t => alpha (w t)) ∧
+        ∀ᵐ t ∂timeMeasure T, ‖a₂ t‖ ≤ C * (1 + ‖slope t‖) :=
+    hc (timeMeasure T) slope hslope (fun t => alpha (w t)) ha hbound heval
+  obtain ⟨a₂, ha₂, hnorm⟩ := hlift
   refine ⟨a₂, ha₂, ?_⟩
   have hn : ‖a₂‖ ≤ A * ‖u‖ + Real.sqrt T * B := by
-    apply timeL2_norm_le_of_ae_affine_bound a₂ u (by positivity) (by positivity)
+    apply timeL2_norm_le_of_ae_affine_bound a₂ u hA hB
     filter_upwards [hnorm] with t ht
     have hs := (D₂.le_opNorm (f₀ + u t)).trans
       (mul_le_mul_of_nonneg_left (norm_add_le f₀ (u t)) (norm_nonneg D₂))
-    exact ht.trans (by dsimp only [slope, A, B] at *; nlinarith)
+    exact ht.trans (by
+      change C * (1 + ‖D₂ (f₀ + u t)‖) ≤
+        C * ‖D₂‖ * ‖u t‖ + C * (1 + ‖D₂‖ * ‖f₀‖)
+      nlinarith only [mul_le_mul_of_nonneg_left hs hC])
   exact hn.trans (by
-    dsimp only [A, B]
-    nlinarith [mul_nonneg (mul_nonneg hC (norm_nonneg D₂)) (Real.sqrt_nonneg T),
-      mul_nonneg (mul_nonneg hC (show 0 ≤ 1 + ‖D₂‖ * ‖f₀‖ by positivity)) (norm_nonneg u)])
+    nlinarith only [mul_nonneg hA (Real.sqrt_nonneg T),
+      mul_nonneg hB (norm_nonneg u)])
 
 
 theorem exists_graphDiffusionCoefficient_h1_on_closedBall_with_timeL2_h2_bound

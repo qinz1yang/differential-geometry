@@ -221,8 +221,7 @@ theorem not_periodic_of_captured_geodesic_in_cusp
   apply not_periodic_of_inverse_cover gTarget Φ χ q hq cover hcover hcover_surj hcover_smooth
     hχq (BoundaryTopology.toSphere ξ.val) B hB (riemannianClosedBallOf g o R) p hp ?_
       γ hT (fun t => (hcapture t).1) ?_ (fun t => (hcapture t).2.1) hγ hgeo hunit hperiod
-  · dsimp only
-    intro hqU
+  · intro S U qU hqU h g0
     exact (metricCkENormOn_normalized_universal_cover_pullback_lt
       g hg x₀ hsec gTarget Φ hΦ i).le.trans (ENNReal.ofReal_le_ofReal hε)
   · intro t

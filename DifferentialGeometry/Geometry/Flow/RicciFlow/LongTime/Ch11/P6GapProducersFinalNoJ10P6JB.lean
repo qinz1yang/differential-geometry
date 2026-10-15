@@ -966,9 +966,11 @@ theorem hgapJF8_noJ10_of_producers_P6JB {P : OrientedThreeStage.{u}} {g : P.Metr
     hgapJF8_noJ10_P6JK F q (p6FineEta_C11GT6 ε) (p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε))
       (p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε))
       (p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε)).toNNReal ε C1 C2 Ctime T₀ Qt := by
-  obtain ⟨Phi, hPhi, hphi⟩ :=
+  obtain ⟨Phi, hpinching⟩ :=
     Perelman.exists_admissiblePinchingFunction_phiAlmostNonnegative_of_fixedHamiltonIveyRegion.{u}
       (a₀ := 1) one_pos
+  have hPhi := hpinching.1
+  have hphi := hpinching.2
   have hT₀' : ∀ n, Classical.choose (diagonalPack_nom_CXKN (H := F.tower.history) records
       (fun n => 1 / ((n : ℝ) + 1) ^ 2) (fun n => (n : ℝ) + 1) (fun n => 1 / ((n : ℝ) + 1))
       (fun n => 1 / ((n : ℝ) + 1)) (fun n => n + 2) (fun n => ⟨by positivity, le_rfl⟩)
@@ -981,27 +983,44 @@ theorem hgapJF8_noJ10_of_producers_P6JB {P : OrientedThreeStage.{u}} {g : P.Metr
   intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
     hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
     hQρ hroom hball hdistσ hfin hlt
-  obtain ⟨hK, hJ16, hdistQ, hclosGF⟩ :=
+  have hOpen :=
     hOpenF8J A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm
     hT₀l    seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ
     hroom hball hdistσ hfin hlt
   -- D-7：records / J4 / J5 / J8 取 KNOM 的一次 `choose_spec`（固定档 ζ = δ₀ = 1/(n+1)、Rn = n+1、m₀ = n+2）
-  obtain ⟨p, recordsK, hcan, hδ, hacc, hrad, hord, -, hJ8, -, -, -⟩ :=
+  obtain ⟨p, recordsK, hrecordFacts⟩ :=
     Classical.choose_spec (diagonalPack_nom_CXKN (H := F.tower.history) records
       (fun n => 1 / ((n : ℝ) + 1) ^ 2) (fun n => (n : ℝ) + 1) (fun n => 1 / ((n : ℝ) + 1))
       (fun n => 1 / ((n : ℝ) + 1)) (fun n => n + 2) (fun n => ⟨by positivity, le_rfl⟩)
       (fun n => by positivity) (fun n => by positivity) ha₀ (fun _ => 0) hP5L hδq hanti) T₀ hT₀' ind
-  obtain ⟨hJ6, hCWS⟩ := hK p recordsK hcan hδ hacc hrad hord hJ8
-  obtain ⟨κd, hκd, hvolO⟩ :=
+  have hcan := hrecordFacts.1
+  have hδ := hrecordFacts.2.1
+  have hacc := hrecordFacts.2.2.1
+  have hrad := hrecordFacts.2.2.2.1
+  have hord := hrecordFacts.2.2.2.2.1
+  have hJ8 := hrecordFacts.2.2.2.2.2.2.1
+  have hcanonical := hOpen.1 p recordsK hcan hδ hacc hrad hord hJ8
+  have hJ6 := hcanonical.1
+  have hCWS := hcanonical.2
+  have hJ16 := hOpen.2.1
+  have hdistQ := hOpen.2.2.1
+  have hclosGF := hOpen.2.2.2
+  obtain ⟨κd, hvolumeOrig⟩ :=
     hJ11F8 A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm
     hT₀l    seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ
     hroom hball hdistσ hfin hlt
     p recordsK hcan hδ hacc hrad hord hJ8 hJ6
-  obtain ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩ :=
+  have hκd := hvolumeOrig.1
+  have hvolO := hvolumeOrig.2
+  obtain ⟨κ, ρV, hvolumeRescaled⟩ :=
     hJ15F8 A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm
     hT₀l    seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ
     hroom hball hdistσ hfin hlt
     p recordsK hcan hδ hacc hrad hord hJ8 hJ6
+  have hκ := hvolumeRescaled.1
+  have hρV := hvolumeRescaled.2.1
+  have hκR := hvolumeRescaled.2.2.1
+  have hκRF := hvolumeRescaled.2.2.2
   -- 重标度窗口 HI（年龄 `0 + τ`）⇐ 原尺度 records + 初始 HI（同 jointD 映射）
   have hpin : ∀ n (τ' : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt τ').Carrier),
       InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage τ') τ') (0 + τ') x :=

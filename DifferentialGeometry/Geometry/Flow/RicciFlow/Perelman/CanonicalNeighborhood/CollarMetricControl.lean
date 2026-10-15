@@ -143,50 +143,13 @@ theorem collar_axial_edist_le (C : CylinderReference)
     riemannianEDistOf (g 0) (F (p, k)) (F (p, 0)) ≤
       ENNReal.ofReal (Real.sqrt (1 + eps) * |k|) := by
   have hR : 0 ≤ R := by linarith [hk.1, hk.2]
-  have key : ∀ {a b : ℝ}, a ≤ b → a ∈ Set.Icc (-R) R →
-      b ∈ Set.Icc (-R) R →
-        riemannianEDistOf (g 0) (F (p, a)) (F (p, b)) ≤
-          ENNReal.ofReal (Real.sqrt (1 + eps) * (b - a)) := by
-    intro a b hab ha hb
-    have hmem : ∀ u ∈ Set.Icc a b, u ∈ Set.Icc (-R) R :=
-      fun u hu => ⟨ha.1.trans hu.1, hu.2.trans hb.2⟩
-    have hconst : ContMDiffOn 𝓘(ℝ, ℝ) I2 1 (fun _ : ℝ => p) (Set.Icc a b) :=
-      contMDiffOn_const
-    have hid : ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) 1 (fun u : ℝ => u) (Set.Icc a b) :=
-      contMDiffOn_id
-    have hgamma : ContMDiffOn 𝓘(ℝ, ℝ) IC 1 (fun u : ℝ => ((p, u) : Cylinder))
-        (Set.Icc a b) :=
-      hconst.prodMk hid
-    have hU : ∀ u ∈ Set.Icc a b, ((p, u) : Cylinder) ∈ U :=
-      fun u hu => hslab ⟨mem_univ _, hmem u hu⟩
-    have hFgamma : ContMDiffOn 𝓘(ℝ, ℝ) I3 1
-        ((F : Cylinder → M) ∘ (fun u : ℝ => ((p, u) : Cylinder))) (Set.Icc a b) :=
-      (F.contMDiffOn_toFun.of_le (by simp)).comp hgamma fun u hu => hsource (hU u hu)
-    have hedge := edistOf_le_metricPathELength (g 0) hab hFgamma
-    have hlen := metricPathELength_map_le (C.metric 0) (g 0) (F : Cylinder → M)
-      (Real.sqrt_nonneg (1 + eps)) hgamma
-      (fun u hu => F.mdifferentiableAt (by simp) (hsource (hU u ⟨hu.1.le, hu.2.le⟩)))
-      (by
-        intro u hu v
-        rw [Real.sq_sqrt (by linarith : 0 ≤ 1 + eps)]
-        have hh := (cmp.equivalence 0 hzero _ (hU u ⟨hu.1.le, hu.2.le⟩) v).2
-        rwa [hmetric, cmp.pullback_eq 0 _ (hU u ⟨hu.1.le, hu.2.le⟩)] at hh)
-    have hmodel := CylinderReference.axial_metricPathELength_le C p a b
-    calc riemannianEDistOf (g 0) (F (p, a)) (F (p, b))
-        ≤ metricPathELength (g 0) ((F : Cylinder → M) ∘
-            (fun u : ℝ => ((p, u) : Cylinder))) a b := hedge
-      _ ≤ ENNReal.ofReal (Real.sqrt (1 + eps)) *
-            metricPathELength (C.metric 0) (fun u : ℝ => ((p, u) : Cylinder)) a b := hlen
-      _ ≤ ENNReal.ofReal (Real.sqrt (1 + eps)) * ENNReal.ofReal (b - a) :=
-            mul_le_mul' le_rfl hmodel
-      _ = ENNReal.ofReal (Real.sqrt (1 + eps) * (b - a)) :=
-            (ENNReal.ofReal_mul (Real.sqrt_nonneg _)).symm
-  rcases le_total 0 k with h0 | hk0
-  · have h1 := key (a := 0) (b := k) h0 ⟨by linarith, by linarith⟩ hk
-    rw [collar_metric_edist_comm (g 0) (F (p, 0)) (F (p, k))] at h1
-    simpa [abs_of_nonneg h0] using h1
-  · have h1 := key (a := k) (b := 0) hk0 hk ⟨by linarith, by linarith⟩
-    simpa [abs_of_nonpos hk0] using h1
+  have hsegment : ∀ u ∈ uIcc k 0, (p, u) ∈ U := by
+    intro u hu
+    exact hslab ⟨mem_univ p,
+      ⟨(le_min hk.1 (neg_nonpos.mpr hR)).trans hu.1,
+        hu.2.trans (max_le hk.2 hR)⟩⟩
+  simpa only [sub_zero] using
+    (collar_axial_segment_edist_le C g F cmp hmetric heps hzero hsource p hsegment)
 
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

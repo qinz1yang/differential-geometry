@@ -11,6 +11,31 @@ namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
+private theorem mul_norm_sq_le_inner_of_ae_mul
+    {α : Type*} [MeasurableSpace α] {μ : Measure α}
+    (w d : Lp ℝ 2 μ) (v : α → ℝ) (c : ℝ)
+    (hd : d =ᵐ[μ] fun x => v x * w x) (hv : ∀ᵐ x ∂μ, c ≤ v x) :
+    c * ‖w‖ ^ 2 ≤ inner ℝ w d := by
+  rw [L2.inner_def]
+  have hsq : c * ‖w‖ ^ 2 = ∫ x, c * (w x) ^ 2 ∂μ := by
+    rw [← real_inner_self_eq_norm_sq, L2.inner_def, ← integral_const_mul]
+    apply integral_congr_ae
+    filter_upwards with x
+    simp only [RCLike.inner_apply, conj_trivial, pow_two]
+  rw [hsq]
+  apply integral_mono_ae ((Lp.memLp w).norm.integrable_sq.const_mul c |>.congr ?_)
+    ((Lp.memLp w).integrable_mul (Lp.memLp d) |>.congr ?_) ?_
+  · filter_upwards with x
+    simp only [Real.norm_eq_abs, sq_abs]
+  · filter_upwards with x
+    simp only [Pi.mul_apply, RCLike.inner_apply, conj_trivial]
+    exact mul_comm _ _
+  · filter_upwards [hd, hv] with x hdx hvx
+    change c * (w x) ^ 2 ≤ inner ℝ (w x) (d x)
+    rw [hdx]
+    have hh := mul_le_mul_of_nonneg_right hvx (sq_nonneg (w x))
+    simpa only [RCLike.inner_apply, conj_trivial, pow_two, mul_assoc, mul_left_comm] using hh
+
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]
@@ -51,30 +76,15 @@ theorem eq_zero_of_variable_mass_dirichlet_equation
       simpa only [pow_two] using
         mul_le_mul hn hn (norm_nonneg (J u)) (norm_nonneg u))
   apply Z.eq_zero_of_coercive_mass_dual hT J (H1ComplDirichletToLp_injective g) A
-      (fun u z => by simp only [hA, real_inner_comm]) hApos r D hD0 ?_ hsmall ?_ ?_
+      (fun u z => congrArg₂ (fun a b : ℝ => a - b)
+        (real_inner_comm z u) (real_inner_comm (J z) (J u)))
+      hApos r D hD0 ?_ hsmall ?_ ?_
   · filter_upwards [hDd] with t ht
     intro z
     rw [ht z, hA, neg_sub]
   · filter_upwards [hD, hp, hv] with t ht hpt hvt
-    rw [ht (Z t), L2.inner_def]
-    have hsq : c * ‖J (Z t)‖ ^ 2 = ∫ x, c * (J (Z t) x) ^ 2 ∂μ := by
-      rw [← real_inner_self_eq_norm_sq, L2.inner_def, ← integral_const_mul]
-      apply integral_congr_ae
-      filter_upwards with x
-      simp only [RCLike.inner_apply, conj_trivial, pow_two]
-    rw [hsq]
-    apply integral_mono_ae ((Lp.memLp (J (Z t))).norm.integrable_sq.const_mul c |>.congr ?_)
-      ((Lp.memLp (J (Z t))).integrable_mul (Lp.memLp (d t)) |>.congr ?_) ?_
-    · filter_upwards with x
-      simp only [Real.norm_eq_abs, sq_abs]
-    · filter_upwards with x
-      simp only [Pi.mul_apply, RCLike.inner_apply, conj_trivial]
-      exact mul_comm _ _
-    · filter_upwards [hpt, hvt] with x hpx hvx
-      change c * (J (Z t) x) ^ 2 ≤ inner ℝ (J (Z t) x) (d t x)
-      rw [hpx]
-      have hh := mul_le_mul_of_nonneg_right hvx (sq_nonneg (J (Z t) x))
-      simpa only [RCLike.inner_apply, conj_trivial, pow_two, mul_assoc, mul_left_comm] using hh
+    rw [ht (Z t)]
+    exact mul_norm_sq_le_inner_of_ae_mul (μ := μ) (J (Z t)) (d t) (v t) c hpt hvt
   · filter_upwards [hr] with t ht
     exact Lp.norm_le_mul_norm_of_ae_le_mul (by simpa only [Real.norm_eq_abs] using ht)
 

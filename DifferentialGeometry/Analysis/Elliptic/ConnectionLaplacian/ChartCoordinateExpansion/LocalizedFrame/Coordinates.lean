@@ -153,7 +153,7 @@ private lemma gram_expand_coordBasis
   refine Finset.sum_congr rfl ?_
   intro l _
   rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
-  ring
+  exact (mul_assoc _ _ _).symm
 
 omit [I.Boundaryless] in
 private lemma orthonormal_matrix_form_at
@@ -197,8 +197,6 @@ private lemma orthonormal_matrix_inverse_at
       (Fin (Module.finrank ℝ E)) ℝ := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b
   have hAGA_right : A * (G * A.transpose) = 1 := by
     rw [← Matrix.mul_assoc]; exact hAGA
-  have hG_At_eq_invA : G * A.transpose = A⁻¹ :=
-    (Matrix.inv_eq_right_inv hAGA_right).symm
   have hA_left_inv : (G * A.transpose) * A = 1 :=
     mul_eq_one_comm.mp hAGA_right
   rw [Matrix.mul_assoc] at hA_left_inv
@@ -222,24 +220,8 @@ theorem chartFrameNormGlobalSmoothCoordMatrix_orthonormality
           chartFrameNormGlobalSmoothCoordMatrix (I := I) (M := M) g α i l b) =
       chartInvGramMatrix (I := I) g α b k l := by
   classical
-  have h := orthonormal_matrix_inverse_at (I := I) (M := M) g α
-      (b := b) hb_pou hb
-  have heval : ((coordMatrix (I := I) (M := M) g α (b := b)).transpose *
-      coordMatrix (I := I) (M := M) g α (b := b)) k l =
-        chartInvGramMatrix (I := I) g α b k l := by
-    rw [h]
-  rw [Matrix.mul_apply] at heval
-  rw [show (∑ i,
-        (coordMatrix (I := I) (M := M) g α (b := b)).transpose k i *
-          coordMatrix (I := I) (M := M) g α (b := b) i l) =
-      ∑ i,
-        coordMatrix (I := I) (M := M) g α (b := b) i k *
-          coordMatrix (I := I) (M := M) g α (b := b) i l from by
-    refine Finset.sum_congr rfl ?_
-    intro i _
-    rw [Matrix.transpose_apply]] at heval
-  simp only [coordMatrix_apply] at heval
-  exact heval
+  exact congrArg (fun A => A k l)
+    (orthonormal_matrix_inverse_at (I := I) (M := M) g α (b := b) hb_pou hb)
 
 end Connection
 end Geometry

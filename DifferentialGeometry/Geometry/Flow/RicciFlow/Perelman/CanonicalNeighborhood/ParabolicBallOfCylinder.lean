@@ -42,7 +42,7 @@ theorem exists_isParabolicallyRmControlled_of_isSpatiallyRmControlled_at_base
   refine ⟨epsStar, hepsStar, fun Phi hPhi => ?_⟩
   set A : ℝ := C * (3 + 13 * Phi 1) with hA
   have hPhi1 : 0 < Phi 1 := hPhi.pos 1
-  have hApos : 0 < A := mul_pos hC (by linarith)
+  have hApos : 0 < A := mul_pos hC (by linarith only [hPhi1])
   set lam : ℝ := min 1 (min (c / 14) (2 / (9 * A)))
   have hlam1 : lam ≤ 1 := min_le_left _ _
   have hlamc : lam ≤ c / 14 := (min_le_right _ _).trans (min_le_left _ _)
@@ -57,11 +57,11 @@ theorem exists_isParabolicallyRmControlled_of_isSpatiallyRmControlled_at_base
   have hr' : 0 < B'.radius := B'.radius_pos
   set Q : ℝ := 9 / (2 * r ^ 2) with hQ
   have hr2 : 0 < r ^ 2 := by positivity
-  have hr2le : r ^ 2 ≤ 1 := by nlinarith
+  have hr2le : r ^ 2 ≤ 1 := by nlinarith only [hr, hr1]
   have hQ1 : 1 ≤ Q := by
     rw [hQ, le_div_iff₀ (by positivity)]
-    linarith
-  have hQpos : 0 < Q := by linarith
+    linarith only [hr2le]
+  have hQpos : 0 < Q := by linarith only [hQ1]
   have hzB : z ∈ B.set := by
     change riemannianEDistOf ((X.term i).S.base.metric time) B.center B.center <
       ENNReal.ofReal B.radius
@@ -73,7 +73,7 @@ theorem exists_isParabolicallyRmControlled_of_isSpatiallyRmControlled_at_base
   have hρ : FlowMetricBall.rmNormSq (X.term i).S time z ≤ (1 / r ^ 2) ^ 2 := by
     have e : (1 / r ^ 2) ^ 2 = 1 / r ^ 4 := by ring
     rw [e, le_div_iff₀ (by positivity)]
-    linarith
+    linarith only [hrmz]
   have hsqrtz : Real.sqrt (FlowMetricBall.rmNormSq (X.term i).S time z) ≤ 1 / r ^ 2 :=
     Real.sqrt_le_iff.mpr ⟨by positivity, hρ⟩
   have hscalarz : |(X.term i).S.scalar 0 z| ≤ 2 * Q := by
@@ -98,17 +98,21 @@ theorem exists_isParabolicallyRmControlled_of_isSpatiallyRmControlled_at_base
     hradius.trans (mul_le_mul_of_nonneg_right hlamc hr.le)
   have hB'sq : B'.radius ^ 2 ≤ c / (3 * Q) := by
     have h1 : B'.radius ^ 2 ≤ (lam * r) ^ 2 := pow_le_pow_left₀ hr'.le hradius 2
-    have h2 : lam ^ 2 ≤ lam := by nlinarith
+    have h2 : lam ^ 2 ≤ lam := by nlinarith only [hlampos, hlam1]
     have h3 : c / (3 * Q) = 2 * c / 27 * r ^ 2 := by
       rw [hQ]
       field_simp
       ring
-    rw [h3]
-    nlinarith
+    calc B'.radius ^ 2 ≤ (lam * r) ^ 2 := h1
+      _ = lam ^ 2 * r ^ 2 := mul_pow lam r 2
+      _ ≤ (c / 14) * r ^ 2 := mul_le_mul_of_nonneg_right (h2.trans hlamc) hr2.le
+      _ ≤ (2 * c / 27) * r ^ 2 :=
+        mul_le_mul_of_nonneg_right (by linarith only [hc]) hr2.le
+      _ = c / (3 * Q) := h3.symm
   have hwindow : Icc ((time : ℝ) - B'.radius ^ 2) time ⊆ Icc (-(c / (3 * Q))) 0 := by
     intro s hs
     rw [htime] at hs
-    exact ⟨by linarith [hs.1], hs.2⟩
+    exact ⟨by linarith only [hs.1, hB'sq], hs.2⟩
   have hball : B'.set ⊆ riemannianClosedBallOf ((X.term i).S.base.metric 0) z
       (c / Real.sqrt (3 * Q)) := by
     intro x hx
@@ -135,7 +139,8 @@ theorem exists_isParabolicallyRmControlled_of_isSpatiallyRmControlled_at_base
     have h1 : lam * A ≤ 2 / 9 := by
       have h := mul_le_mul_of_nonneg_right hlamA hApos.le
       have e : 2 / (9 * A) * A = 2 / 9 := by field_simp
-      linarith
+      rw [e] at h
+      exact h
     have h2 : lam ^ 2 ≤ 1 := pow_le_one₀ hlampos.le hlam1
     have h3 : (lam * A) ^ 2 ≤ (2 / 9) ^ 2 := pow_le_pow_left₀ (by positivity) h1 2
     calc lam ^ 4 * A ^ 2 * 81 / 4 = (lam * A) ^ 2 * lam ^ 2 * (81 / 4) := by ring

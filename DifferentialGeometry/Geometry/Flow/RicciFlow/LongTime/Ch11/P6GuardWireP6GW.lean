@@ -1148,8 +1148,8 @@ theorem hlocalGuarded_of_pickedBall_top_P6GW {β : ℝ} {K : ℕ → RetainedCor
       (Rad / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
     fun w hw => hw, fun x hx hqx => hwit x hx hqx,
     fun i first hf z hz B v hv hvw hRv _ => hEn i first hf z hz B v hv hvw hRv,
-    fun x hx v hv hvw hRv hg => hTn x hx v hv hvw hRv hg,
-    fun x hx v hv hvw hRv hg ξ => hgrad x hx v hv hvw hRv hg ξ,
+    hTn,
+    hgrad,
     fun i v hv => (hpinch n).1 i v hv.1, fun v hv => (hpinch n).2 v hv.1, ?_, hρn⟩
   intro T hT hTs hTt hTa _ _ z hz _
   exact hncB T hT hTs hTt hTa z hz

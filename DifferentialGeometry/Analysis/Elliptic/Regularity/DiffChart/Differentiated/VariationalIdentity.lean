@@ -401,23 +401,23 @@ private lemma weightedInvGram_ibp_double_sum
                 (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
           ∂(volume : Measure EuclN))) := by
   classical
-  set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
+  let Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
   have hΩ_meas : MeasurableSet Ω := hΩ_open.measurableSet
-  set D_base := chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M)
+  let D_base := chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M)
     g α (laplacianDomainPow_succ_subset_laplacianDomain
-      (I := I) (M := M) g 1 hu_h) with hD_def
-  set A : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → EuclN → ℝ :=
-    fun i j => weightedInvGramOnEuclid (I := I) g α i j with hA_def
-  set dA : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → EuclN → ℝ :=
-    fun i j => weightedInvGramDerivOnEuclid (I := I) g α i j l with hdA_def
-  set v : Fin (Module.finrank ℝ E) → EuclN → ℝ := fun i =>
-    D_base.weakPartial i with hv_def
-  set w : Fin (Module.finrank ℝ E) → EuclN → ℝ := fun i =>
-    chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l with hw_def
-  set ψl : EuclN → ℝ := fun y =>
-    (fderiv ℝ ψ y) (EuclideanSpace.single l 1) with hψl_def
-  set K : Set EuclN := tsupport ψ with hK_def
+      (I := I) (M := M) g 1 hu_h)
+  let A : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → EuclN → ℝ :=
+    fun i j => weightedInvGramOnEuclid (I := I) g α i j
+  let dA : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → EuclN → ℝ :=
+    fun i j => weightedInvGramDerivOnEuclid (I := I) g α i j l
+  let v : Fin (Module.finrank ℝ E) → EuclN → ℝ := fun i =>
+    D_base.weakPartial i
+  let w : Fin (Module.finrank ℝ E) → EuclN → ℝ := fun i =>
+    chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l
+  let ψl : EuclN → ℝ := fun y =>
+    (fderiv ℝ ψ y) (EuclideanSpace.single l 1)
+  let K : Set EuclN := tsupport ψ
   have hK_compact : IsCompact K := hψ_cs
   have hK_in : K ⊆ Ω := hψ_support
   have hK_meas : MeasurableSet K := (isClosed_tsupport ψ).measurableSet
@@ -427,13 +427,8 @@ private lemma weightedInvGram_ibp_double_sum
     rw [Measure.restrict_apply MeasurableSet.univ, Set.univ_inter]
     exact hvolK_finite
   have : IsFiniteMeasure ((volume : Measure EuclN).restrict K) := ⟨hvolK_finite'⟩
-  have hψ_cont : Continuous ψ := hψ_smooth.continuous
   have hψl_smooth : ContDiff ℝ (⊤ : ℕ∞) ψl :=
     contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth l
-  have hψl_cs : HasCompactSupport ψl :=
-    hasCompactSupport_fderiv_apply_single (ψ := ψ) hψ_cs l
-  have hψl_support : tsupport ψl ⊆ Ω :=
-    (tsupport_fderiv_apply_single_subset ψ l).trans hψ_support
   have hψ_fderiv_j_cont : ∀ j : Fin (Module.finrank ℝ E),
       Continuous (fun y : EuclN => (fderiv ℝ ψ y) (EuclideanSpace.single j 1)) :=
     fun j => (hψ_smooth.continuous_fderiv (by simp)).clm_apply continuous_const
@@ -563,99 +558,38 @@ private lemma weightedInvGram_ibp_double_sum
         ((volume : Measure EuclN).restrict Ω) := fun i j =>
     integrable_triple (h_A_cont_on i j) (hw_int_K i)
       h_fderiv_zero_outside_K_ψ hψ_fderiv_j_cont j
-  have sum_swap :
-      ∀ {F : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → EuclN → ℝ},
-        (∀ i j, Integrable (F i j) ((volume : Measure EuclN).restrict Ω)) →
-        ∫ y in Ω,
-          (∑ i : Fin (Module.finrank ℝ E),
-            ∑ j : Fin (Module.finrank ℝ E), F i j y)
-          ∂(volume : Measure EuclN)
-        = ∑ i : Fin (Module.finrank ℝ E),
-            ∑ j : Fin (Module.finrank ℝ E),
-              ∫ y in Ω, F i j y ∂(volume : Measure EuclN) := by
-    intro F hF_int
-    rw [integral_finsetSum _ (fun i _ =>
-      (integrable_finsetSum _ (fun j _ => hF_int i j)))]
-    refine Finset.sum_congr rfl ?_
-    intro i _
-    rw [integral_finsetSum _ (fun j _ => hF_int i j)]
-  have hLHS_sum_swap := sum_swap (F := fun i j y => A i j y * v i y *
-    (fderiv ℝ ψl y) (EuclideanSpace.single j 1)) h_int_LHS_pair
-  have hRHS1_sum_swap := sum_swap (F := fun i j y => dA i j y * v i y *
-    (fderiv ℝ ψ y) (EuclideanSpace.single j 1)) h_int_RHS1_pair
-  have hRHS2_sum_swap := sum_swap (F := fun i j y => A i j y * w i y *
-    (fderiv ℝ ψ y) (EuclideanSpace.single j 1)) h_int_RHS2_pair
-  have h_pair : ∀ (i j : Fin (Module.finrank ℝ E)),
-      ∫ y in Ω, A i j y * v i y *
-        (fderiv ℝ ψl y) (EuclideanSpace.single j 1)
-        ∂(volume : Measure EuclN) =
-      -((∫ y in Ω, dA i j y * v i y *
-          (fderiv ℝ ψ y) (EuclideanSpace.single j 1)
-          ∂(volume : Measure EuclN))
-        + (∫ y in Ω, A i j y * w i y *
-            (fderiv ℝ ψ y) (EuclideanSpace.single j 1)
-            ∂(volume : Measure EuclN))) := by
-    intro i j
-    exact weightedInvGram_ibp_per_pair (I := I) (M := M) g α hu_h l i j
+  let F : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → EuclN → ℝ :=
+    fun i j y => A i j y * v i y *
+      (fderiv ℝ ψl y) (EuclideanSpace.single j 1)
+  let G : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → EuclN → ℝ :=
+    fun i j y => dA i j y * v i y *
+      (fderiv ℝ ψ y) (EuclideanSpace.single j 1)
+  let T : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → EuclN → ℝ :=
+    fun i j y => A i j y * w i y *
+      (fderiv ℝ ψ y) (EuclideanSpace.single j 1)
+  change (∫ y in Ω, ∑ i, ∑ j, F i j y ∂(volume : Measure EuclN)) =
+    -((∫ y in Ω, ∑ i, ∑ j, G i j y ∂(volume : Measure EuclN)) +
+      (∫ y in Ω, ∑ i, ∑ j, T i j y ∂(volume : Measure EuclN)))
+  have sum_swap (Q : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → EuclN → ℝ)
+      (hQ : ∀ i j, Integrable (Q i j) ((volume : Measure EuclN).restrict Ω)) :
+      (∫ y in Ω, ∑ i, ∑ j, Q i j y ∂(volume : Measure EuclN)) =
+        ∑ i, ∑ j, ∫ y in Ω, Q i j y ∂(volume : Measure EuclN) := by
+    rw [integral_finsetSum _ (fun i _ => integrable_finsetSum _ (fun j _ => hQ i j))]
+    exact Finset.sum_congr rfl (fun i _ =>
+      integral_finsetSum _ (fun j _ => hQ i j))
+  have h_pair (i j : Fin (Module.finrank ℝ E)) :
+      (∫ y in Ω, F i j y ∂(volume : Measure EuclN)) =
+        -((∫ y in Ω, G i j y ∂(volume : Measure EuclN)) +
+          (∫ y in Ω, T i j y ∂(volume : Measure EuclN))) :=
+    weightedInvGram_ibp_per_pair (I := I) (M := M) g α hu_h l i j
       hψ_smooth hψ_cs hψ_support
-  rw [hLHS_sum_swap, hRHS1_sum_swap, hRHS2_sum_swap]
-  have hLHS_neg :
-      ∑ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E),
-          ∫ y in Ω, A i j y * v i y *
-            (fderiv ℝ ψl y) (EuclideanSpace.single j 1)
-            ∂(volume : Measure EuclN) =
-      ∑ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E),
-          (-((∫ y in Ω, dA i j y * v i y *
-              (fderiv ℝ ψ y) (EuclideanSpace.single j 1)
-              ∂(volume : Measure EuclN))
-            + (∫ y in Ω, A i j y * w i y *
-                (fderiv ℝ ψ y) (EuclideanSpace.single j 1)
-                ∂(volume : Measure EuclN)))) := by
-    refine Finset.sum_congr rfl ?_
-    intro i _
-    refine Finset.sum_congr rfl ?_
-    intro j _
-    exact h_pair i j
-  set X : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
-    fun i j => ∫ y in Ω, dA i j y * v i y *
-      (fderiv ℝ ψ y) (EuclideanSpace.single j 1) ∂(volume : Measure EuclN)
-  set Y : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
-    fun i j => ∫ y in Ω, A i j y * w i y *
-      (fderiv ℝ ψ y) (EuclideanSpace.single j 1) ∂(volume : Measure EuclN)
-  have h_distribute :
-      ∑ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E),
-          (-((X i j) + (Y i j))) =
-      -((∑ i : Fin (Module.finrank ℝ E),
-          ∑ j : Fin (Module.finrank ℝ E), X i j)
-        + (∑ i : Fin (Module.finrank ℝ E),
-          ∑ j : Fin (Module.finrank ℝ E), Y i j)) := by
-    have h_inner : ∀ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E), (-((X i j) + (Y i j))) =
-        -((∑ j : Fin (Module.finrank ℝ E), X i j)
-          + (∑ j : Fin (Module.finrank ℝ E), Y i j)) := by
-      intro i
-      simp_rw [neg_add]
-      rw [Finset.sum_add_distrib]
-      rw [Finset.sum_neg_distrib, Finset.sum_neg_distrib]
-    rw [Finset.sum_congr rfl (fun i _ => h_inner i)]
-    have h_outer : ∀ i : Fin (Module.finrank ℝ E),
-        -((∑ j : Fin (Module.finrank ℝ E), X i j)
-          + (∑ j : Fin (Module.finrank ℝ E), Y i j)) =
-        (-(∑ j : Fin (Module.finrank ℝ E), X i j))
-          + (-(∑ j : Fin (Module.finrank ℝ E), Y i j)) := by
-      intro i; rw [neg_add]
-    rw [Finset.sum_congr rfl (fun i _ => h_outer i)]
-    rw [Finset.sum_add_distrib]
-    rw [Finset.sum_neg_distrib (s := (Finset.univ : Finset (Fin (Module.finrank ℝ E))))
-      (f := fun i => ∑ j, X i j)]
-    rw [Finset.sum_neg_distrib (s := (Finset.univ : Finset (Fin (Module.finrank ℝ E))))
-      (f := fun i => ∑ j, Y i j)]
-    rw [← neg_add]
-  rw [hLHS_neg]
-  exact h_distribute
+  rw [sum_swap F h_int_LHS_pair, sum_swap G h_int_RHS1_pair,
+    sum_swap T h_int_RHS2_pair]
+  calc
+    _ = ∑ i, ∑ j, -((∫ y in Ω, G i j y ∂(volume : Measure EuclN)) +
+        (∫ y in Ω, T i j y ∂(volume : Measure EuclN))) :=
+      Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => h_pair i j))
+    _ = _ := by simp only [Finset.sum_neg_distrib, Finset.sum_add_distrib]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 private lemma density_coef_ibp

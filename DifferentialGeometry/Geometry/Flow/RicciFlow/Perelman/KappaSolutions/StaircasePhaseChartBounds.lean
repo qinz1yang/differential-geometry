@@ -180,6 +180,82 @@ theorem chartPhaseK_metricBounds_eq_metricBoundsTwoPiece
   rw [d.twoPieceC_eq_of_shell (n := n) (j := j) x (show n + 1 <= j by omega),
     d.twoPieceC_eq_of_shell (n := n) (j := j) x hnj]
 
+private theorem phaseScale_real_bounds (ratio μ₀ eps C aq μ : Real)
+    (hratio : 0 < ratio) (hμ₀ : 0 < μ₀) (hC : 0 ≤ C) (haq : 0 < aq)
+    (hμ : 0 < μ) (hμle : μ ≤ μ₀) (haqRatio : aq ≤ ratio / 48)
+    (haqEps : aq ≤ eps / (2 * μ₀))
+    (haqAccel : aq ≤ (1 / (36 * (C + 1))) / μ₀) :
+    aq * μ ≤ eps / 2 ∧ 6 * aq < ratio / 4 ∧
+      3 * C * (2 * (aq * μ)) ^ 2 ≤ (2 / 3 : Real) * (aq * μ) := by
+  have hqReal : 0 < aq * μ := mul_pos haq hμ
+  have hden : 0 < 36 * (C + 1) := mul_pos (by norm_num) (by linarith only [hC])
+  have hqEps : aq * μ ≤ eps / 2 := by
+    calc
+      aq * μ ≤ aq * μ₀ := mul_le_mul_of_nonneg_left hμle haq.le
+      _ ≤ (eps / (2 * μ₀)) * μ₀ :=
+        mul_le_mul_of_nonneg_right haqEps hμ₀.le
+      _ = eps / 2 := by field_simp [ne_of_gt hμ₀]
+  have hqAccel : aq * μ ≤ 1 / (36 * (C + 1)) := by
+    calc
+      aq * μ ≤ aq * μ₀ := mul_le_mul_of_nonneg_left hμle haq.le
+      _ ≤ ((1 / (36 * (C + 1))) / μ₀) * μ₀ :=
+        mul_le_mul_of_nonneg_right haqAccel hμ₀.le
+      _ = 1 / (36 * (C + 1)) := by field_simp [ne_of_gt hμ₀]
+  have hqProd : (aq * μ) * (36 * (C + 1)) ≤ 1 := by
+    calc
+      (aq * μ) * (36 * (C + 1)) ≤
+          (1 / (36 * (C + 1))) * (36 * (C + 1)) :=
+        mul_le_mul_of_nonneg_right hqAccel hden.le
+      _ = 1 := by field_simp [ne_of_gt hden]
+  have hlinear : 18 * C * (aq * μ) ≤ 1 := by
+    nlinarith only [hqProd, hqReal.le, mul_nonneg hC hqReal.le]
+  have hmul : 0 ≤ (aq * μ) * (1 - 18 * C * (aq * μ)) :=
+    mul_nonneg hqReal.le (sub_nonneg.mpr hlinear)
+  refine ⟨hqEps, ?_, ?_⟩
+  · nlinarith only [haqRatio, hratio]
+  · nlinarith only [hmul]
+
+private theorem phaseScale_error_bounds (N T c : NNReal) (hT : 0 < T)
+    (hc : c < T / (48 * (N + 1))) :
+    c < T ∧ N * (T - c)⁻¹ * c < 1 / 24 ∧
+      (T : Real) / 2 ≤ ((T - c : NNReal) : Real) := by
+  have hN1 : (1 : NNReal) ≤ N + 1 := le_add_of_nonneg_left N.2
+  have hden_ge : (2 : NNReal) ≤ 48 * (N + 1) := by
+    calc
+      (2 : NNReal) = 2 * 1 := by norm_num
+      _ ≤ 2 * (N + 1) := mul_le_mul_of_nonneg_left hN1 (by norm_num)
+      _ ≤ 48 * (N + 1) :=
+        mul_le_mul_of_nonneg_right (by norm_num) (N + 1).2
+  have hcHalf : c < T / 2 := hc.trans_le
+    (div_le_div_of_nonneg_left T.2 (by norm_num) hden_ge)
+  have hcT : c < T := hcHalf.trans (by
+    have hTReal : (0 : Real) < T := by exact_mod_cast hT
+    exact_mod_cast (half_lt_self hTReal))
+  refine ⟨hcT, ?_, ?_⟩
+  · have hdenInv : 0 < 48 * (N + 1) :=
+      mul_pos (by norm_num) (by positivity)
+    have hsmall : c * (48 * (N + 1)) < T := (lt_div_iff₀ hdenInv).mp hc
+    have hfac : 24 * N + 1 ≤ 48 * (N + 1) := by
+      nlinarith only [N.2]
+    have hcFac : c * (24 * N + 1) < T :=
+      (mul_le_mul_of_nonneg_left hfac c.2).trans_lt hsmall
+    have hdiff : 0 < T - c := tsub_pos_iff_lt.mpr hcT
+    have hnum : 24 * (N * c) < T - c := by
+      rw [lt_tsub_iff_right]
+      calc
+        24 * (N * c) + c = c * (24 * N + 1) := by ring
+        _ < T := hcFac
+    rw [show N * (T - c)⁻¹ * c = (N * c) / (T - c) by
+      rw [div_eq_mul_inv]
+      ring]
+    rw [div_lt_iff₀ hdiff]
+    rw [show (1 / 24 : NNReal) * (T - c) = (T - c) / 24 by ring]
+    exact (lt_div_iff₀ (by norm_num : (0 : NNReal) < 24)).2 <| by
+      simpa only [mul_comm] using hnum
+  · have hcReal : (c : Real) < (T : Real) / 2 := by exact_mod_cast hcHalf
+    rw [NNReal.coe_sub hcT.le]
+    linarith only [hcReal]
+
 omit [CompleteSpace E] in
 theorem exists_phase_scale_of_chartBounds
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
@@ -273,20 +349,9 @@ theorem exists_phase_scale_of_chartBounds
     (min_le_right _ _).trans (min_le_left _ _)
   have haqAccel : aq ≤ accelBound / hd.mu 0 :=
     (min_le_right _ _).trans (min_le_right _ _)
-  have hqEps : qReal ≤ eps / 2 := by
-    calc
-      qReal = aq * hd.mu R := rfl
-      _ ≤ aq * hd.mu 0 := mul_le_mul_of_nonneg_left hμle haq.le
-      _ ≤ (eps / (2 * hd.mu 0)) * hd.mu 0 :=
-        mul_le_mul_of_nonneg_right haqEps hμ0.le
-      _ = eps / 2 := by field_simp [ne_of_gt hμ0]
-  have hqAccel : qReal ≤ accelBound := by
-    calc
-      qReal = aq * hd.mu R := rfl
-      _ ≤ aq * hd.mu 0 := mul_le_mul_of_nonneg_left hμle haq.le
-      _ ≤ (accelBound / hd.mu 0) * hd.mu 0 :=
-        mul_le_mul_of_nonneg_right haqAccel hμ0.le
-      _ = accelBound := by field_simp [ne_of_gt hμ0]
+  obtain ⟨hqEps, haRatio, hqAcc⟩ :=
+    phaseScale_real_bounds d.ratio (hd.mu 0) eps C aq (hd.mu R)
+      d.ratio_pos hμ0 hC haq hμR hμle haqRatio haqEps haqAccel
   have hqBall : q ∈ Metric.ball (0 : NNReal) eps := by
     rw [Metric.mem_ball, NNReal.dist_eq]
     change |qReal - 0| < eps
@@ -294,21 +359,8 @@ theorem exists_phase_scale_of_chartBounds
     exact hqEps.trans_lt (half_lt_self heps)
   have herrQ : err q < epsInv :=
     herr q hqBall
-  have hN1 : (1 : NNReal) ≤ N + 1 := le_add_of_nonneg_left N.2
-  have hden_ge : (2 : NNReal) ≤ 48 * (N + 1) := by
-    calc
-      (2 : NNReal) = 2 * 1 := by norm_num
-      _ ≤ 2 * (N + 1) := mul_le_mul_of_nonneg_left hN1 (by norm_num)
-      _ ≤ 48 * (N + 1) :=
-        mul_le_mul_of_nonneg_right (by norm_num) (N + 1).2
-  have heps_le : epsInv ≤ T / 2 := by
-    dsimp only [epsInv]
-    exact div_le_div_of_nonneg_left T.2 (by norm_num) hden_ge
-  have herrHalf : err q < T / 2 :=
-    herrQ.trans_le heps_le
+  obtain ⟨herrOut, hinvErr, hmargin⟩ := phaseScale_error_bounds N T (err q) hT herrQ
   have hqRadius : 6 * (q : Real) < d.phaseRadius R := by
-    have haRatio : 6 * aq < d.ratio / 4 := by
-      nlinarith only [haqRatio, d.ratio_pos]
     calc
       6 * (q : Real) = (6 * aq) * hd.mu R := by
         change 6 * qReal = _
@@ -319,66 +371,6 @@ theorem exists_phase_scale_of_chartBounds
       _ = d.phaseRadius R := by
         dsimp only [phaseRadius]
         ring
-  have hqProd : qReal * (36 * (C + 1)) ≤ 1 := by
-    calc
-      qReal * (36 * (C + 1)) ≤ accelBound * (36 * (C + 1)) :=
-        mul_le_mul_of_nonneg_right hqAccel hden.le
-      _ = 1 := by
-        dsimp only [accelBound]
-        field_simp [ne_of_gt hden]
-  have hlinear : 18 * C * qReal ≤ 1 := by
-    nlinarith only [hqProd, hqReal.le, mul_nonneg hC hqReal.le]
-  have hmul : 0 ≤ qReal * (1 - 18 * C * qReal) :=
-    mul_nonneg hqReal.le (sub_nonneg.mpr hlinear)
-  have hqAcc : 3 * C1 * (2 * (q : Real)) ^ 2 ≤
-      (2 / 3 : Real) * (q : Real) := by
-    change 3 * C * (2 * qReal) ^ 2 ≤ (2 / 3 : Real) * qReal
-    nlinarith only [hmul]
-  have herrOut : err q < T := by
-    calc
-      err q < T / 2 := herrHalf
-      _ < T := by exact_mod_cast (half_lt_self hTReal)
-  have hinvErr :
-      N * (T - err q)⁻¹ *
-          err q < 1 / 24 := by
-    let c : NNReal := err q
-    have hdenInv : 0 < 48 * (N + 1) :=
-      mul_pos (by norm_num) (by positivity)
-    have hsmall : c * (48 * (N + 1)) < T := by
-      apply (lt_div_iff₀ hdenInv).mp
-      simpa only [c, epsInv] using herrQ
-    have hfac : 24 * N + 1 ≤ 48 * (N + 1) := by
-      nlinarith only [N.2]
-    have hcFac : c * (24 * N + 1) < T :=
-      (mul_le_mul_of_nonneg_left hfac c.2).trans_lt hsmall
-    have honeFac : (1 : NNReal) ≤ 24 * N + 1 :=
-      le_add_of_nonneg_left (mul_nonneg (by norm_num) N.2)
-    have hct : c < T := by
-      calc
-        c = c * 1 := by rw [mul_one]
-        _ ≤ c * (24 * N + 1) :=
-          mul_le_mul_of_nonneg_left honeFac c.2
-        _ < T := hcFac
-    have hdiff : 0 < T - c := tsub_pos_iff_lt.mpr hct
-    have hnum : 24 * (N * c) < T - c := by
-      rw [lt_tsub_iff_right]
-      calc
-        24 * (N * c) + c = c * (24 * N + 1) := by ring
-        _ < T := hcFac
-    rw [show N * (T - c)⁻¹ * c = (N * c) / (T - c) by
-      rw [div_eq_mul_inv]
-      ring]
-    rw [div_lt_iff₀ hdiff]
-    rw [show (1 / 24 : NNReal) * (T - c) = (T - c) / 24 by ring]
-    exact (lt_div_iff₀ (by norm_num : (0 : NNReal) < 24)).2 <| by
-      simpa only [mul_comm] using hnum
-  have herrReal :
-      (err q : Real) < (T : Real) / 2 := by
-    exact_mod_cast herrHalf
-  have hmargin : (T : Real) / 2 ≤
-      ((T - err q : NNReal) : Real) := by
-    rw [NNReal.coe_sub herrOut.le]
-    linarith only [herrReal]
   have hδlower : aδ * hd.mu R ≤
       ((T - err q : NNReal) : Real) *
         ((q : Real) / 2) := by

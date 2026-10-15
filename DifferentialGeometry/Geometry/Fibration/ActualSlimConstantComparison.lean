@@ -583,6 +583,33 @@ theorem slim_value_comparison_KA5
         gcongr; exact norm_add_le _ _
     _ < ρ j / ρ i * vs + E₀ + γ := by linarith only [h1, hTR, h3]
 
+private theorem tcp03_slim_radius_bound_KA5 {Δ : ℝ} (hΔ : 1 ≤ Δ) :
+    91 / 100 * (10 ^ 6 * Δ) + 4 * 10 ≤ 10 ^ 6 * Δ := by
+  linarith only [hΔ]
+
+private theorem tcp03_slim_value_budget_KA5 {θ u γ : ℝ} (hθ : 0 < θ)
+    (hθ2 : θ ^ 2 ≤ θ) (hu : u ≤ 101 / 100 * (θ / 100)) (hγ : γ ≤ θ ^ 2 / 1000) :
+    u + θ ^ 2 / 2000 + γ ≤ θ / 2 := by
+  linarith only [hu, hγ, hθ2, hθ]
+
+private theorem tcp03_slim_derivative_budget_KA5 {θ γ σs β₁ : ℝ}
+    (hθ : 0 < θ) (hθ1 : θ < 1) (hγ0 : 0 ≤ γ) (hσs0 : 0 ≤ σs) (hβ0 : 0 ≤ β₁)
+    (hγ : γ ≤ θ ^ 2 / 1000) (hσs : σs ≤ θ ^ 2 / 1000) (hβ : β₁ ≤ θ ^ 2 / 2000) :
+    2 * Real.sqrt (4 * (γ + σs + θ ^ 2 / 2000 + β₁) +
+      (γ + σs + θ ^ 2 / 2000 + β₁) ^ 2) ≤ θ / 2 := by
+  let ε' := γ + σs + θ ^ 2 / 2000 + β₁
+  have hε0 : 0 ≤ ε' := by positivity
+  have hbud := riesz_budget_KA4 hθ hθ1 (ε := ε') hε0
+    (by dsimp [ε']; linarith only [hγ, hσs, hβ, sq_nonneg θ])
+  have hmono : 2 * Real.sqrt (4 * ε' + ε' ^ 2) ≤
+      2 * Real.sqrt (2 * (4 * ε' + ε' ^ 2)) := by
+    have hnonneg : 0 ≤ 4 * ε' + ε' ^ 2 :=
+      add_nonneg (mul_nonneg (by norm_num) hε0) (sq_nonneg ε')
+    have hle : 4 * ε' + ε' ^ 2 ≤ 2 * (4 * ε' + ε' ^ 2) := by
+      linarith only [hnonneg]
+    exact mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hle) (by norm_num)
+  exact hmono.trans hbud
+
 /-- **TCP03 (slim blocks)** (`lem:fibration-first-constant-comparison`, B:5370) on the
 value-tolerance family `LocalChartPacketsRV … vs`: for an early `0 < θ < 1` (and `ν`,
 `3ν ≤ β₃ < 1`) there are an early `σ` and an early circle adaptation bound `γ₀`, and for every
@@ -643,16 +670,17 @@ theorem tcp03_slim_row {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < �
   have hσs12 : σs ≤ 1 / 12 := hσsθ.trans (by linarith only [hθ2, hθ1])
   have hsec₁ := tcp02_sectional_KA3 P' hσ₁ (by linarith only [hσ₁1]) hσL i
   have hno := circle_no_three_KA3 P'.circle hi hν3 hβ3
-  obtain ⟨-, -, hslim, -, -, -⟩ := fc07_input_packet P' hΛ (by linarith only [hΔ]) hμ hτ hLΛ hLmax he hT i
-  obtain ⟨-, hratio, hdist, hsub1, -, -⟩ := hslim j hj hmeet
-  obtain ⟨-, -, hS1, -, -⟩ := tcp01_row P' hΛ (by linarith only [hΔ]) hμ hτ hLΛ hLmax he hT hγ0 hi
-  obtain ⟨hs, -⟩ := hS1 j hj hmeet
+  have hslim := (fc07_input_packet P' hΛ hΔ hμ hτ hLΛ hLmax he hT i).2.2.1 j hj hmeet
+  have hratio := hslim.2.1
+  have hdist := hslim.2.2.1
+  have hsub1 := hslim.2.2.2.1
+  have hs := ((tcp01_row P' hΛ hΔ hμ hτ hLΛ hLmax he hT hγ0 hi).2.2.1 j hj hmeet).1
   let Ai := P'.circleAdapted i hi
   let Sj := P'.slim.centre j hj
   let _ := Sj.instZ
   obtain ⟨f, hf⟩ := exists_finOne_split_KA3 Sj.split
   obtain ⟨A, hA, hal⟩ := @hk1 X mX _ _ _ g hmetric i j (ρ i) (ρ j) (hρ i) (hρ j) hratio.1
-    hratio.2 (by rw [dist_comm]; linarith) hsec₁ hno Sj.Z Ai.Y Sj.instZ Ai.instY Sj.z Ai.a (β 1)
+    hratio.2 (by rw [dist_comm]; exact hdist) hsec₁ hno Sj.Z Ai.Y Sj.instZ Ai.instY Sj.z Ai.a (β 1)
     (β 2) hbη hβ2σ f Ai.split
   have hTR : ∀ x, dist x i < 1000 * ρ i →
       ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3 P.toLocalChartFamily j x) -
@@ -669,28 +697,24 @@ theorem tcp03_slim_row {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < �
   · have hxj : x ∈ ball j ((91 / 100 * (10 ^ 6 * Δ) + 4 * 10) * ρ j) := hsub1 hx
     have hxL : x ∈ ball j (10 ^ 6 * Δ * ρ j) := by
       rw [mem_ball]
-      nlinarith only [mem_ball.mp hxj, hρ j, hΔ]
+      exact (mem_ball.mp hxj).trans_le
+        (mul_le_mul_of_nonneg_right (tcp03_slim_radius_bound_KA5 hΔ) (hρ j).le)
     have hv := slim_value_comparison_KA5 P hγ0 hi hj hx hxL A hA
       (hTR x (by linarith only [mem_ball.mp hx, hρ i]))
     have hs2 : ρ j / ρ i < 101 / 100 := hs.2
     have hs0 : 0 ≤ ρ j / ρ i := (div_pos (hρ j) (hρ i)).le
     have hvs0 : 0 ≤ vs := by
-      have := slim_value_KA5 P hj (mem_ball_self (by have := hρ j; positivity))
+      have := slim_value_KA5 P hj (mem_ball_self (mul_pos (mul_pos (by norm_num) hΔ0) (hρ j)))
       exact (abs_nonneg _).trans this.le
     have hscaled : ρ j / ρ i * vs ≤ 101 / 100 * (θ / 100) :=
       mul_le_mul hs2.le hvs hvs0 (by norm_num)
-    linarith only [hv, hscaled, hγ, hθ2, hθ]
+    exact hv.le.trans (tcp03_slim_value_budget_KA5 hθ hθ2 hscaled hγ)
   · have hxj : x ∈ ball j ((91 / 100 * (10 ^ 6 * Δ) + 4 * 10) * ρ j) := hsub1 hx
     have hd := slim_derivative_comparison_KA5 P' hi hj hs hx hxj hΔ hσs hσs12 hbΔ A hA hTR w
-    set ε' := γ + σs + θ ^ 2 / 2000 + β 1 with hε'
     have hbpos : 0 < β 1 :=
       @KleinerLottApprox.error_pos X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ _ _ _ Sj.split
-    have hε0 : 0 ≤ ε' := by positivity
-    have hbud := riesz_budget_KA4 hθ hθ1 (ε := ε') hε0
-      (by linarith only [hγ, hσsθ, hbθ, hε', sq_nonneg θ])
-    have hmono : 2 * Real.sqrt (4 * ε' + ε' ^ 2) ≤ 2 * Real.sqrt (2 * (4 * ε' + ε' ^ 2)) := by
-      have : 4 * ε' + ε' ^ 2 ≤ 2 * (4 * ε' + ε' ^ 2) := by nlinarith only [hε0]
-      exact mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt this) (by norm_num)
-    exact hd.trans (mul_le_mul_of_nonneg_right (hmono.trans hbud) (Real.sqrt_nonneg _))
+    exact hd.trans (mul_le_mul_of_nonneg_right
+      (tcp03_slim_derivative_budget_KA5 hθ hθ1 hγ0 hσs.le hbpos.le hγ hσsθ hbθ)
+      (Real.sqrt_nonneg _))
 
 end DifferentialGeometry.Geometry.Collapse

@@ -118,6 +118,19 @@ private lemma ofReal_mul_pow_succ_bound
       rw [pow_succ]
       ring
 
+private lemma exists_ofReal_mul_pow_succ_bound
+    {ι : Type*} {A B R : ι → ℝ≥0∞} {x : ι → ℝ}
+    (hx : ∀ i, 0 ≤ x i)
+    (hA : ∃ C : ℝ, 0 ≤ C ∧ ∀ i, A i ≤ ENNReal.ofReal (x i * C) * B i)
+    (hB : ∃ (D : ℝ) (e : ℕ), 0 ≤ D ∧
+      ∀ i, B i ≤ ENNReal.ofReal (D * x i ^ e) * R i) :
+    ∃ (C : ℝ) (e : ℕ), 0 ≤ C ∧
+      ∀ i, A i ≤ ENNReal.ofReal (C * x i ^ e) * R i := by
+  obtain ⟨C, hC, hA⟩ := hA
+  obtain ⟨D, e, hD, hB⟩ := hB
+  exact ⟨C * D, e + 1, mul_nonneg hC hD,
+    fun i => ofReal_mul_pow_succ_bound hC (hx i) (hA i) (hB i)⟩
+
 omit [CompleteSpace E] in
 private lemma tensorResolventEigenvalue_inv_nonneg
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -265,12 +278,11 @@ theorem eigenvectorChartRHSDiff_eLpNorm_le_chartcpt
               ‖tensorResolventEigenbasisVec (I := I) (M := M)
                 (tensorResolventL2_isCompactOperator (I := I) (M := M)
                   g r s) i‖ := by
-  classical
-  obtain ⟨Cwk, hCwk_nn, hCwk_bd⟩ :=
-    eigenvectorChartRHSDiff_eLpNorm_le_uniform (I := I) (M := M)
-      g r s α P₀ m l h_pou
-  obtain ⟨Caggr, eAggr, hCaggr_nn, hCaggr_bd⟩ :=
-    diffRHSAggregate_le_energy_perK (I := I) (M := M)
+  exact exists_ofReal_mul_pow_succ_bound
+    (tensorResolventEigenvalue_inv_nonneg (I := I) (M := M) g r s)
+    (eigenvectorChartRHSDiff_eLpNorm_le_uniform (I := I) (M := M)
+      g r s α P₀ m l h_pou)
+    (diffRHSAggregate_le_energy_perK (I := I) (M := M)
       g r s α P₀ m 0 l
       eigenvectorConstant eigenvectorExponent eigenvectorConstant_nonneg eigenvector_bound
       highResolventConstant highResolventExponent highResolventConstant_nonneg highResolvent_bound
@@ -283,11 +295,7 @@ theorem eigenvectorChartRHSDiff_eLpNorm_le_chartcpt
       (fun K' => eigenvectorExponent (K' + m + 3))
       (fun K' => eigenvectorConstant_nonneg (K' + m + 3))
       (iteratedPartial_wkpNorm_le_of_chart_perK (I := I) (M := M)
-        g r s α P₀ m eigenvectorConstant eigenvectorExponent eigenvector_bound)
-  refine ⟨Cwk * Caggr, eAggr + 1, mul_nonneg hCwk_nn hCaggr_nn, fun i => ?_⟩
-  exact ofReal_mul_pow_succ_bound hCwk_nn
-    (tensorResolventEigenvalue_inv_nonneg (I := I) (M := M) g r s i)
-    (hCwk_bd i) (hCaggr_bd i)
+        g r s α P₀ m eigenvectorConstant eigenvectorExponent eigenvector_bound))
 
 omit [CompleteSpace E] in
 theorem eigenvectorChartRHSDiff_wkpNormOne_le_chartcpt

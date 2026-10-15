@@ -235,6 +235,48 @@ def DrvResE_DT_Cg_DC {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interfa
                     ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ (2 : ℕ))⁻¹ ≤
                   (((records (ind n) i).rescale_P6M (c n) (hc n)).static b).neck.scale
 
+/-- Transport the two scalar arguments of a derivative-bound predicate. -/
+private theorem transportDriverBoundParameters {D : ℝ → ℝ → Prop}
+    {Q₀ Q₁ t₀ t₁ : ℝ} (hQ : Q₀ = Q₁) (ht : t₀ = t₁) (h : D Q₀ t₀) : D Q₁ t₁ :=
+  Eq.mp (congrArg₂ D hQ ht) h
+
+/-- Retain a supplied slab while transporting its derivative-bound arguments. -/
+private theorem transportDriverSlabBound {α : Type _} {D : α → ℝ → ℝ → Prop}
+    {s₀ s₁ : α} {Q₀ Q₁ t₀ t₁ : ℝ} (hs : s₀ = s₁)
+    (hQ : Q₀ = Q₁) (ht : t₀ = t₁) (h : D s₀ Q₀ t₀) : D s₁ Q₁ t₁ :=
+  transportDriverBoundParameters hQ ht (Eq.mp (congrArg (fun slab => D slab Q₀ t₀) hs) h)
+
+/-- Apply the remaining driver hypotheses while retaining their dependent final-slab witness. -/
+private theorem applyDriverResidue
+    {H : Prop} {S : H → Type _} {Q : Prop}
+    {surv ext : ℝ≥0 → Prop} {seed : ℝ → ℝ → Prop}
+    {admissible pinch : (ℝ → ℝ) → Prop}
+    {hi birth : (ℕ → ℝ) → Prop} {delta scale : Prop}
+    {pinchK pinchK' : (ℝ → ℝ) → Prop}
+    {finalEq : ∀ hfin, S hfin → Prop}
+    {pinchF : (ℝ → ℝ) → ∀ hfin, S hfin → Prop}
+    {kappa kappaF sep : ℝ → Prop}
+    (h : ∃ Cst : ℝ≥0, surv Cst ∧ ext Cst ∧
+      ∃ r₀ w : ℝ, 0 < r₀ ∧ 0 < w ∧ seed r₀ w ∧
+      ∃ Phi : ℝ → ℝ, admissible Phi ∧ pinch Phi ∧
+      ∃ (κU : ℝ) (phi : ℝ → ℝ), 0 < κU ∧ admissible phi ∧
+      ∃ a₀ : ℕ → ℝ, hi a₀ ∧ delta ∧ scale ∧ birth a₀ ∧ pinchK phi ∧
+      (∃ (hfin : H) (g : S hfin), finalEq hfin g ∧ pinchF phi hfin g) ∧
+      kappa κU ∧ kappaF κU ∧ pinchK' phi ∧ ∃ θ₀ : ℝ, 0 < θ₀ ∧ sep θ₀)
+    (finish : ∀ Cst, surv Cst → ext Cst →
+      ∀ r₀ w, 0 < r₀ → 0 < w → seed r₀ w →
+      ∀ Phi, admissible Phi → pinch Phi →
+      ∀ κU phi, 0 < κU → admissible phi →
+      ∀ a₀, hi a₀ → delta → scale → birth a₀ → pinchK phi →
+      ∀ hfin g, finalEq hfin g → pinchF phi hfin g →
+      kappa κU → kappaF κU → pinchK' phi →
+      ∀ θ₀, 0 < θ₀ → sep θ₀ → Q) : Q := by
+  obtain ⟨Cst, hsurv, hext, r₀, w, hr₀, hw, hseed, Phi, hPhi, hpinch,
+    κU, phi, hκU, hphi, a₀, hHI, hδ, hscale, hbirth, hpinchK,
+    ⟨hfin, g, hG, hpinchF⟩, hκR, hκRF, hpinchK', θ₀, hθ₀, hsep⟩ := h
+  exact finish Cst hsurv hext r₀ w hr₀ hw hseed Phi hPhi hpinch κU phi hκU hphi
+    a₀ hHI hδ hscale hbirth hpinchK hfin g hG hpinchF hκR hκRF hpinchK' θ₀ hθ₀ hsep
+
 /-- **hDrvJ ⇐ guarded2 driver，阈值 `Cg·R` 版（`_DT_Cg_DC`）**：`hDrvJ_of_drvRes_DT` 的 hgood `4` → `Cg`
 （`4 ≤ Cg`）；`hkappaC` ⇐ J11STAY `(Cg := Cg)`，`hanchor0` ⇐ `hanchor0_hPN_frame_RU_Cg_DC`，driver ⇐
 `forall_subseq_depthExtendable_of_guarded2_Cg_DC`；`¬ HasSTC` 常数组独立（`εb C1b C2b Ctimeb`）。
@@ -335,13 +377,18 @@ theorem hDrvJ_of_drvRes_DT_Cg_DC {Cg : ℝ} (hCg : 4 ≤ Cg)
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, r₀, w, hr₀, hw,
-    hseed, Phi, hPhi, hpinch, κU, phi, hκU, hphi, a₀K, hHI, hδF, hscaleK, hbirthA, hpinchK0,
-    ⟨hfin, G, hG, hpinchF⟩, hκR, hκRF, hpinchK0', θ₀, hθ₀, hsepρ⟩ :=
-    hres A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
+  refine Exists.imp (fun qK hqK => ?_)
+    (hres A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
-      hball hdistσ hev hlt
-  refine ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, ?_⟩
+      hball hdistσ hev hlt)
+  refine Exists.imp (fun T₀K htimes => ?_) hqK
+  refine Exists.imp (fun recK hrecords => ?_) htimes
+  obtain ⟨hsep, hT₀K, hcanK, hacc, hrad, hord, htail⟩ := hrecords
+  refine ⟨hsep, hT₀K, hcanK, hacc, hrad, hord, ?_⟩
+  clear hres hQR hsel hRt hlt hqK htimes
+  refine applyDriverResidue htail ?_
+  intro Cst hsurv hext r₀ w hr₀ hw hseed Phi hPhi hpinch κU phi hκU hphi a₀K
+    hHI hδF hscaleK hbirthA hpinchK0 hfin G hG hpinchF hκR hκRF hpinchK0' θ₀ hθ₀ hsepρ
   -- Q 统一（§0.4）：hslabK / hderF 截断于 Tn，由 TDS 先验在原尺度天花板 Tno = c·Tn 处付
   obtain ⟨hslab0, hderF0⟩ := GC.LongTime.Ch11.hkernelDtT_of_supply_P6KT hder le_rfl hanti
     q.neckRadius_pos ind c hc (fun n => (q.neckRadius (c n * (Tn n : ℝ)) ^ 2)⁻¹)
@@ -354,18 +401,18 @@ theorem hDrvJ_of_drvRes_DT_Cg_DC {Cg : ℝ} (hCg : 4 ≤ Cg)
   have hslabK : ∀ n (j₀ : Fin (K n).eventCount),
       ((K n).toHistory.event j₀).incoming.DerivativeBoundBefore Ctime
         ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹
-        (min ((K n).time j₀.succ) (Tn n : ℝ)) := fun n j₀ => by
-    have h := hslab0 n j₀
-    beta_reduce at h
-    rwa [hQe n, hTc n] at h
+        (min ((K n).time j₀.succ) (Tn n : ℝ)) := fun n j₀ =>
+    transportDriverBoundParameters
+      (D := fun Q t => ((K n).toHistory.event j₀).incoming.DerivativeBoundBefore Ctime Q
+        (min ((K n).time j₀.succ) t)) (hQe n) (hTc n) (hslab0 n j₀)
   have hderF : ∀ n, (G n).DerivativeBoundBefore Ctime
       ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹
-      (min (K n).horizon (Tn n : ℝ)) := fun n => by
-    have h := hderF0 n (hfin n)
-    beta_reduce at h
-    rw [hQe n, hTc n] at h
-    rw [hG n]
-    exact h
+      (min (K n).horizon (Tn n : ℝ)) := fun n =>
+    transportDriverSlabBound
+      (D := fun (slab : ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab
+          ((K n).time (Fin.last (K n).eventCount)) (K n).horizon) Q t =>
+        slab.DerivativeBoundBefore Ctime Q (min (K n).horizon t))
+      (hG n).symm (hQe n) (hTc n) (hderF0 n (hfin n))
   choose j hjt htj using hev
   have hσH : ∀ k, (σ k : ℝ) < (Kh k).horizon := fun k =>
     lt_of_lt_of_le (htj k) ((Kh k).time_le_horizon_at _)

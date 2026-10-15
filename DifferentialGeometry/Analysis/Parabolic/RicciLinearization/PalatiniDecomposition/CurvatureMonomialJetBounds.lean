@@ -147,6 +147,13 @@ private lemma curvatureDecompositionSlotPerm_natAdd (σ : Equiv.Perm (Fin 4)) (k
     termPairTraceSlotPerm6 (Fin.natAdd 4 k') = (![0, 2] : Fin 2 → Fin 6) k') k
 
 
+private lemma curvatureDecomposition_pairTrace_slotTuple {X : Type*}
+    (a b : X) (v : Fin 2 → X) (k : Fin 4) :
+    (Fin.cons a (Fin.cons b v) : Fin 4 → X) k =
+      (Fin.cons a (Fin.cons a (Fin.cons b (Fin.cons b v))) : Fin 6 → X)
+        ((![1, 3, 4, 5] : Fin 4 → Fin 6) k) := by
+  fin_cases k <;> rfl
+
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 private theorem curvatureDecompositionMonomialCoeffField_eq_pairTrace (g₀ g₁ : SmoothRiemannianMetric I M)
@@ -177,13 +184,7 @@ private theorem curvatureDecompositionMonomialCoeffField_eq_pairTrace (g₀ g₁
           unitModel (I := I) (M := M) g₀ 2 S x ![w 0, w 2] := by
     intro w
     rw [hY_def]
-    rw [show ((show Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 6 I x from
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 4 6 (curvatureDecompositionSlotPerm σ)
-          (slotExtendIter (I := I) (M := M) g₀ 0 2 4 S)).toSection x) G) =
-        ((show Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 6 I x from
-          tensorRSDomDomCongr (curvatureDecompositionSlotPerm σ)
-            ((slotExtendIter (I := I) (M := M) g₀ 0 2 4 S).toSection x)) G) from by
-      rw [rsDomDomCongrSection_toSection]]
+    rw [rsDomDomCongrSection_toSection]
     rw [toModel_rsDomDomCongr_apply (I := I) (M := M) (curvatureDecompositionSlotPerm σ)
       ((slotExtendIter (I := I) (M := M) g₀ 0 2 4 S).toSection x) G]
     rw [ContinuousMultilinearMap.domDomCongr_apply]
@@ -202,105 +203,50 @@ private theorem curvatureDecompositionMonomialCoeffField_eq_pairTrace (g₀ g₁
       fin_cases k
       · exact congrArg w (curvatureDecompositionSlotPerm_natAdd σ 0)
       · exact congrArg w (curvatureDecompositionSlotPerm_natAdd σ 1)
-  have hLHS : Tensor0SSpace.toModel
-      ((show Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x from
-        (curvatureActionMonomialCoeffField (I := I) (M := M) g₀ g₁
-          (ccTensorUnitValueSection (I := I) (M := M) g₀ S)
-          (ccTensorUnitValueSection_contMDiff (I := I) (M := M) g₀ S) σ).toSection x) G) v =
-      ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        Tensor0SSpace.toModel (𝕜 := ℝ) (ccTensorUnitValueSection (I := I) (M := M) g₀ S x)
-            ![tangentSpaceModelContinuousLinearEquiv (I := I) x
-                (smoothOrthoFrame (I := I) g₁ x a x),
-              tangentSpaceModelContinuousLinearEquiv (I := I) x
-                (smoothOrthoFrame (I := I) g₁ x b x)] *
-          Tensor0SSpace.toModel (𝕜 := ℝ) G
-            (fun i => (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-                (smoothOrthoFrame (I := I) g₁ x a x))
-              (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-                (smoothOrthoFrame (I := I) g₁ x b x)) v) : Fin 4 → E)
-              (σ i)) := by
-    rw [show ((show Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x from
-        (curvatureActionMonomialCoeffField (I := I) (M := M) g₀ g₁
-          (ccTensorUnitValueSection (I := I) (M := M) g₀ S)
-          (ccTensorUnitValueSection_contMDiff (I := I) (M := M) g₀ S) σ).toSection x) G) =
-        curvatureActionMonomialFrameTrace (I := I) (M := M)
-          (ccTensorUnitValueSection (I := I) (M := M) g₀ S) σ
-          (smoothOrthoFrame (I := I) g₁ x) x G from rfl]
-    exact curvatureDecompositionMonomialFibFixedFrame_toModel (I := I) (M := M)
-      (ccTensorUnitValueSection (I := I) (M := M) g₀ S) σ
-      (smoothOrthoFrame (I := I) g₁ x) x G v
-  have hRHS : Tensor0SSpace.toModel
-      ((show Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x from
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 4 6 2 (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ g₁)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 4 6 (curvatureDecompositionSlotPerm σ)
-            (slotExtendIter (I := I) (M := M) g₀ 0 2 4 S))).toSection x) G) v =
-      ∑ b : Fin (Module.finrank ℝ E), ∑ a : Fin (Module.finrank ℝ E),
-        Tensor0SSpace.toModel Y
-          (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-              (smoothOrthoFrame (I := I) g₁ x a x))
-            (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-              (smoothOrthoFrame (I := I) g₁ x a x))
-              (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-                (smoothOrthoFrame (I := I) g₁ x b x))
-                (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-                  (smoothOrthoFrame (I := I) g₁ x b x)) v)))) := by
-    rw [show ((show Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x from
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 4 6 2 (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ g₁)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 4 6 (curvatureDecompositionSlotPerm σ)
-            (slotExtendIter (I := I) (M := M) g₀ 0 2 4 S))).toSection x) G) =
-        cometricDoubleTraceFib (I := I) g₁ 2 x
-          (cometricDoubleTraceFib (I := I) g₁ 4 x Y) from by
-      rw [hY_def]
-      rw [operatorFieldComposition_toSection]
-      rfl]
-    rw [cometricDoubleTraceFib_toModel (I := I) g₁ 2 x]
-    rw [modelDoubleTrace_apply (E := E) 2 (cometricLmodel (I := I) g₁ x)]
-    rw [cometric_dualTrace_eq_orthoFrame_diag (I := I) g₁ x
-      (mem_smoothOrthoFrameNeighborhood_self (I := I) (M := M) x)
-      (Tensor0SSpace.toModel (cometricDoubleTraceFib (I := I) g₁ 4 x Y))
-      (fun j => (v j : E))]
-    refine Finset.sum_congr rfl fun b _ => ?_
-    rw [cometricDoubleTraceFib_toModel (I := I) g₁ 4 x Y]
-    rw [modelDoubleTrace_apply (E := E) 4 (cometricLmodel (I := I) g₁ x)]
-    rw [cometric_dualTrace_eq_orthoFrame_diag (I := I) g₁ x
-      (mem_smoothOrthoFrameNeighborhood_self (I := I) (M := M) x)
-      (Tensor0SSpace.toModel Y)
-      (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-          (smoothOrthoFrame (I := I) g₁ x b x))
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-          (smoothOrthoFrame (I := I) g₁ x b x)) v))]
-  rw [hLHS, hRHS]
+  rw [operatorFieldComposition_toSection]
+  change Tensor0SSpace.toModel
+      (curvatureActionMonomialFrameTrace (I := I) (M := M)
+        (ccTensorUnitValueSection (I := I) (M := M) g₀ S) σ
+        (smoothOrthoFrame (I := I) g₁ x) x G) v =
+    Tensor0SSpace.toModel
+      (cometricDoubleTraceFib (I := I) g₁ 2 x
+        (cometricDoubleTraceFib (I := I) g₁ 4 x Y)) v
+  rw [curvatureDecompositionMonomialFibFixedFrame_toModel (I := I) (M := M)
+    (ccTensorUnitValueSection (I := I) (M := M) g₀ S) σ
+    (smoothOrthoFrame (I := I) g₁ x) x G v]
+  rw [cometricDoubleTraceFib_toModel (I := I) g₁ 2 x]
+  rw [modelDoubleTrace_apply (E := E) 2 (cometricLmodel (I := I) g₁ x)]
+  rw [cometric_dualTrace_eq_orthoFrame_diag (I := I) g₁ x
+    (mem_smoothOrthoFrameNeighborhood_self (I := I) (M := M) x)
+    (Tensor0SSpace.toModel (cometricDoubleTraceFib (I := I) g₁ 4 x Y)) (fun j => (v j : E))]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun b _ => ?_
+  rw [cometricDoubleTraceFib_toModel (I := I) g₁ 4 x Y]
+  rw [modelDoubleTrace_apply (E := E) 4 (cometricLmodel (I := I) g₁ x)]
+  rw [cometric_dualTrace_eq_orthoFrame_diag (I := I) g₁ x
+    (mem_smoothOrthoFrameNeighborhood_self (I := I) (M := M) x)
+    (Tensor0SSpace.toModel Y)
+    (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
+        (smoothOrthoFrame (I := I) g₁ x b x))
+      (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
+        (smoothOrthoFrame (I := I) g₁ x b x)) v))]
   refine Finset.sum_congr rfl fun a _ => ?_
   rw [hYval, mul_comm]
   refine congrArg₂ (· * ·) ?_ ?_
   · refine congrArg _ ?_
     funext i
-    have htuple : ∀ k : Fin 4,
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-            (smoothOrthoFrame (I := I) g₁ x a x))
-          (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-            (smoothOrthoFrame (I := I) g₁ x b x)) v) : Fin 4 → E) k =
-        ((Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-            (smoothOrthoFrame (I := I) g₁ x a x))
-          (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-            (smoothOrthoFrame (I := I) g₁ x a x))
-            (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-              (smoothOrthoFrame (I := I) g₁ x b x))
-              (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-                (smoothOrthoFrame (I := I) g₁ x b x)) v)))) : Fin 6 → E)
-          ((![1, 3, 4, 5] : Fin 4 → Fin 6) k) := by
-      intro k
-      fin_cases k <;> rfl
-    exact htuple (σ i)
-  · have hWm : Tensor0SSpace.toModel
-        (ccTensorUnitValueSection (I := I) (M := M) g₀ S x) =
-        unitModel (I := I) (M := M) g₀ 2 S x := rfl
-    rw [hWm]
-    refine congrArg _ ?_
-    funext j
-    fin_cases j <;> rfl
+    exact curvatureDecomposition_pairTrace_slotTuple
+      (tangentSpaceModelContinuousLinearEquiv (I := I) x
+        (smoothOrthoFrame (I := I) g₁ x a x))
+      (tangentSpaceModelContinuousLinearEquiv (I := I) x
+        (smoothOrthoFrame (I := I) g₁ x b x)) v (σ i)
+  · change Tensor0SSpace.toModel
+        (ccTensorUnitValueSection (I := I) (M := M) g₀ S x)
+        ![tangentSpaceModelContinuousLinearEquiv (I := I) x
+            (smoothOrthoFrame (I := I) g₁ x a x),
+          tangentSpaceModelContinuousLinearEquiv (I := I) x
+            (smoothOrthoFrame (I := I) g₁ x b x)] = _
+    rfl
 
 lemma antidiagonalTupleGridWindow_mono (b b' : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j)
     (hbb : ∀ j, b j ≤ b' j) (w : ℕ) :
@@ -353,6 +299,18 @@ private theorem curvatureDecomposition_gridWindow_convolution_le
         Combinatorics.antidiagonalTupleGridWindow b (i + 2) := by
       simp only [mul_assoc]
 
+private theorem curvatureDecomposition_fourfold_bound
+    {f v₀ v₁ v₂ v₃ v₄ c w : ℝ} (hf : 0 ≤ f)
+    (h4 : v₄ ≤ f * v₃) (h3 : v₃ ≤ f * v₂) (h2 : v₂ ≤ f * v₁)
+    (h1 : v₁ ≤ f * v₀) (h0 : v₀ ≤ c * w) :
+    v₄ ≤ (f * (f * (f * (f * c)))) * w := by
+  have htower := le_trans h4
+    (mul_le_mul_of_nonneg_left (le_trans h3
+      (mul_le_mul_of_nonneg_left (le_trans h2
+        (mul_le_mul_of_nonneg_left (le_trans h1
+          (mul_le_mul_of_nonneg_left h0 hf)) hf)) hf)) hf)
+  simpa only [mul_assoc] using htower
+
 private theorem curvatureDecompositionMonomialCoeffField_pointwise_gridWindow
     (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (σ : Equiv.Perm (Fin 4)) :
@@ -391,8 +349,8 @@ private theorem curvatureDecompositionMonomialCoeffField_pointwise_gridWindow
     rw [hCS_def]
     dsimp only
     split_ifs
-    · positivity
-    · norm_num
+    · exact mul_nonneg (sq_nonneg _) (sq_nonneg _)
+    · exact zero_le_one
   refine ⟨fun i => diagonalGridGrowthFactor (E := E) i * ∑ i' ∈ Finset.range (i + 1),
       CP i' * ∑ l ∈ Finset.range (i + 1 - i'),
         (fr * (fr * (fr * (fr * CS l)))) *
@@ -414,7 +372,6 @@ private theorem curvatureDecompositionMonomialCoeffField_pointwise_gridWindow
     fun l' => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + l') x _
   have hbPb : ∀ l', bP l' ≤ b l' := fun l' => hPS l' x
   set W : ℝ := Combinatorics.antidiagonalTupleGridWindow b (i + 2) with hW_def
-  have hW_nn : (0 : ℝ) ≤ W := Combinatorics.antidiagonalTupleGridWindow_nonneg b hb (i + 2)
   have hWtower : ∀ l : ℕ,
       riemannianFiberNormSq (I := I) (M := M) g₀ 4 (6 + l) x
         ((iteratedCovGrad (I := I) g₀ 4 6 l
@@ -501,7 +458,8 @@ private theorem curvatureDecompositionMonomialCoeffField_pointwise_gridWindow
           exact mul_le_mul_of_nonneg_left hδsq (sq_nonneg _)
         rw [hCS0]
         refine le_trans hstep ?_
-        have hcs_nn : (0 : ℝ) ≤ fr ^ 2 * δ₀ ^ 2 := by positivity
+        have hcs_nn : (0 : ℝ) ≤ fr ^ 2 * δ₀ ^ 2 :=
+          mul_nonneg (sq_nonneg _) (sq_nonneg _)
         simpa only [mul_one] using mul_le_mul_of_nonneg_left hone hcs_nn
       · have hsymm := palatiniRiemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g₀ S l x
         have hsingle : b l ≤ Combinatorics.antidiagonalTupleGrid b l :=
@@ -515,12 +473,7 @@ private theorem curvatureDecompositionMonomialCoeffField_pointwise_gridWindow
           rw [ite_eq_right (by omega)]
         rw [hCSl, one_mul]
         exact le_trans hsymm (le_trans hsingle hgw)
-    have htower := le_trans h4
-      (mul_le_mul_of_nonneg_left (le_trans h3
-        (mul_le_mul_of_nonneg_left (le_trans h2
-          (mul_le_mul_of_nonneg_left (le_trans h1
-            (mul_le_mul_of_nonneg_left hbase hfr_nn)) hfr_nn)) hfr_nn)) hfr_nn)
-    simpa only [mul_assoc] using htower
+    exact curvatureDecomposition_fourfold_bound hfr_nn h4 h3 h2 h1 hbase
   have hlift : riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + i) x
       ((iteratedCovGrad (I := I) g₀ 4 2 i
         (curvatureActionMonomialCoeffField (I := I) (M := M) g₀ g₁
@@ -617,50 +570,27 @@ private theorem iteratedCovGrad_normSq_tameEnvelope_of_gridWindow_rank42
     antidiagonalTupleGrid_integral_ballUniform_tameWindow (I := I) (M := M) g₀ a ha_super hR
   refine ⟨Kg, hKg_nn, ?_⟩
   intro P hPball i C hC V hpt
-  have hwin_nn : (0 : ℝ) ≤ ∑ j ∈ Finset.range (i + 2),
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 :=
-    Finset.sum_nonneg (fun _ _ => sq_nonneg _)
-  have hpt' : ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + i) x
-          ((iteratedCovGrad (I := I) g₀ 4 2 i V).toSection x) ≤
-        C * ∑ k ∈ Finset.range (i + 2),
-          ∑ n ∈ Finset.range (k + 1),
-            ∑ e ∈ Finset.Nat.antidiagonalTuple n k,
-              ∏ m : Fin n,
-                riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-                  ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x) := by
-    intro x
-    refine le_trans (hpt x) (le_of_eq ?_)
-    congr 1
+  let F : ℕ → M → ℝ := fun k x =>
+    Combinatorics.antidiagonalTupleGrid
+      (fun l' => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l') x
+        ((iteratedCovGrad (I := I) g₀ 0 2 l' P).toSection x)) k
+  have hF_each : ∀ k, MeasureTheory.Integrable (F k)
+      (riemannianVolumeMeasure (I := I) (M := M) g₀) :=
+    fun k => (hKg P hPball k).1
   have hF_int : MeasureTheory.Integrable
-      (fun x => C * ∑ k ∈ Finset.range (i + 2),
-        ∑ n ∈ Finset.range (k + 1),
-          ∑ e ∈ Finset.Nat.antidiagonalTuple n k,
-            ∏ m : Fin n,
-              riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-                ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x))
+      (fun x => C * ∑ k ∈ Finset.range (i + 2), F k x)
       (riemannianVolumeMeasure (I := I) (M := M) g₀) :=
     (MeasureTheory.integrable_finsetSum _
-      (fun k hk => (hKg P hPball k).1)).const_mul C
+      (fun k hk => hF_each k)).const_mul C
   have key := normSq_le_integral_of_pointwise_fiberNormSq_le_rs (I := I) (M := M) g₀ 4 (2 + i)
     (iteratedCovGrad (I := I) g₀ 4 2 i V)
-    (fun x => C * ∑ k ∈ Finset.range (i + 2),
-      ∑ n ∈ Finset.range (k + 1),
-        ∑ e ∈ Finset.Nat.antidiagonalTuple n k,
-          ∏ m : Fin n,
-            riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x))
-    hF_int hpt'
+    (fun x => C * ∑ k ∈ Finset.range (i + 2), F k x)
+    hF_int (fun x => hpt x)
   refine le_trans key ?_
   rw [MeasureTheory.integral_const_mul,
-    MeasureTheory.integral_finsetSum _ (fun k hk => (hKg P hPball k).1)]
+    MeasureTheory.integral_finsetSum _ (fun k hk => hF_each k)]
   have hsum_le : ∑ k ∈ Finset.range (i + 2),
-        (∫ x, ∑ n ∈ Finset.range (k + 1),
-            ∑ e ∈ Finset.Nat.antidiagonalTuple n k,
-              ∏ m : Fin n,
-                riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-                  ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ≤
+        (∫ x, F k x ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ≤
       (∑ k ∈ Finset.range (i + 2), Kg k) *
         (1 + ∑ j ∈ Finset.range (i + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) := by
     rw [Finset.sum_mul]
@@ -673,20 +603,10 @@ private theorem iteratedCovGrad_normSq_tameEnvelope_of_gridWindow_rank42
         (Finset.range_mono ?_) (fun j _ _ => sq_nonneg _)
       rw [Finset.mem_range] at hk
       omega
-    linarith
-  calc C * ∑ k ∈ Finset.range (i + 2),
-          (∫ x, ∑ n ∈ Finset.range (k + 1),
-              ∑ e ∈ Finset.Nat.antidiagonalTuple n k,
-                ∏ m : Fin n,
-                  riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-                    ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)
-            ∂(riemannianVolumeMeasure (I := I) (M := M) g₀))
-      ≤ C * ((∑ k ∈ Finset.range (i + 2), Kg k) *
-          (1 + ∑ j ∈ Finset.range (i + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2)) :=
-        mul_le_mul_of_nonneg_left hsum_le hC
-    _ = (C * ∑ k ∈ Finset.range (i + 2), Kg k) *
-          (1 + ∑ j ∈ Finset.range (i + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) := by
-        ring
+    exact add_le_add (le_refl (1 : ℝ)) hsub
+  exact le_trans (mul_le_mul_of_nonneg_left hsum_le hC)
+    (le_of_eq (mul_assoc _ _ _).symm)
+
 
 
 theorem exists_curvatureDecompositionMonomialCoeffField_ccTensor02Symm_metricPerturbationPath_l2JetWindow
@@ -720,8 +640,6 @@ theorem exists_curvatureDecompositionMonomialCoeffField_ccTensor02Symm_metricPer
   refine ⟨fun i => C i * ∑ k ∈ Finset.range (i + 2), Kg k,
     fun i => mul_nonneg (hC_nn i) (Finset.sum_nonneg fun k _ => hKg_nn k), ?_⟩
   intro T δ hδ_le hδ hδZ hball i s hs
-  have hwin_nn : (0 : ℝ) ≤ 1 + ∑ j ∈ Finset.range (i + 2),
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 := by positivity
   by_cases hM : Nonempty M
   · obtain ⟨x₀⟩ := hM
     have hδ0 : 0 ≤ δ := metricCauchySchwarzBound_nonneg (I := I) (M := M) g₀ x₀ T hδ
@@ -735,16 +653,13 @@ theorem exists_curvatureDecompositionMonomialCoeffField_ccTensor02Symm_metricPer
             ccTensorBilinSymm (I := I) g₀ (convexPerturbation (I := I) g₀ T 0 s) y v w :=
       fun y v w => metricPerturbationPath_inner_of_mem (I := I) g₀ T 0 hδ hδZ hs_mem y v w
     obtain ⟨hs0, hs1⟩ := hs
-    have habs : |s| ≤ 1 := by
-      rw [abs_of_nonneg hs0]
-      exact hs1
     have hδP : metricCauchySchwarzBound (I := I) (M := M) g₀
         (ccTensorBilinSymm (I := I) g₀ (convexPerturbation (I := I) g₀ T 0 s)) δ := by
       intro y v w
       have hraw := convexPerturbation_gFibreOpBound_abs (I := I) g₀ T 0 hδ hδZ s y v w
       have heq : |1 - s| * δ + |s| * δ = δ := by
-        rw [abs_of_nonneg (by linarith : (0 : ℝ) ≤ 1 - s), abs_of_nonneg hs0]
-        ring
+        rw [abs_of_nonneg (sub_nonneg.mpr hs1), abs_of_nonneg hs0,
+          ← add_mul, sub_add_cancel, one_mul]
       rwa [heq] at hraw
     have hcP : convexPerturbation (I := I) g₀ T 0 s = s • T := by
       rw [convexPerturbation, smul_zero, zero_add]
@@ -761,9 +676,11 @@ theorem exists_curvatureDecompositionMonomialCoeffField_ccTensor02Symm_metricPer
         rw [SmoothCcTensor.toSection_smul]
         rfl]
       rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g₀ 0 (2 + l) x]
-      have hs2 : s ^ 2 ≤ 1 := by nlinarith
-      nlinarith [riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + l) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 l T).toSection x)]
+      have hs2 : s ^ 2 ≤ 1 := by
+        simpa only [one_pow] using pow_le_pow_left₀ hs0 hs1 2
+      simpa only [one_mul] using mul_le_mul_of_nonneg_right hs2
+        (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + l) x
+          ((iteratedCovGrad (I := I) g₀ 0 2 l T).toSection x))
     exact hKg T hball i (C i) (hC_nn i)
       (curvatureActionMonomialCoeffField (I := I) (M := M) g₀
         (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
@@ -783,7 +700,10 @@ theorem exists_curvatureDecompositionMonomialCoeffField_ccTensor02Symm_metricPer
     rw [hz]
     have hK_nn : 0 ≤ C i * ∑ k ∈ Finset.range (i + 2), Kg k :=
       mul_nonneg (hC_nn i) (Finset.sum_nonneg fun k _ => hKg_nn k)
-    nlinarith [hwin_nn, hK_nn]
+    have hwin_nn : (0 : ℝ) ≤ 1 + ∑ j ∈ Finset.range (i + 2),
+        ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 :=
+      add_nonneg zero_le_one (Finset.sum_nonneg fun j _ => sq_nonneg _)
+    simpa only [zero_pow (by decide : (2 : ℕ) ≠ 0)] using mul_nonneg hK_nn hwin_nn
 
 end TensorSpectral
 end Parabolic

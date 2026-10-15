@@ -141,13 +141,30 @@ private theorem fibrePullbackLocalInverse_val (y : B'.Carrier)
     (F.fibrePullbackLocalInverse B' b hinj y q).val.val =
       ((F.trivialization (b y)).symm (⟨b q.1.val, q.1.property⟩, q.2)).val := rfl
 
+private theorem fibreRestriction_inverse_projection
+    {X Y Z : Type*} (e : X ≃ Y) (f : X → Z) (g : Y → Z)
+    (h : ∀ z, g (e z) = f z) (p : Y) : f (e.symm p) = g p :=
+  (h (e.symm p)).symm.trans (congrArg g (e.apply_symm_apply p))
+
 private theorem fibrePullbackLocalInverse_projection (y : B'.Carrier)
     (q : F.fibrePullbackNeighborhood B' b y × Circle) :
     F.fibrePullbackProjection B' b hinj (F.fibrePullbackLocalInverse B' b hinj y q).val =
       q.1.val := by
-  apply hinj
-  rw [F.fibrePullbackProjection_square, F.fibrePullbackLocalInverse_val]
-  rw [← F.projection_trivialization (b y), Diffeomorph.apply_symm_apply]
+  let p : F.neighborhood (b y) × Circle := (⟨b q.1.val, q.1.property⟩, q.2)
+  let x : FibrePullbackTotal F B' b := (F.fibrePullbackLocalInverse B' b hinj y q).val
+  let e : B'.Carrier ≃ₜ range b := F.fibrePullbackBaseHomeomorph B' b hinj
+  have hv : F.projection x.val = F.projection ((F.trivialization (b y)).symm p).val :=
+    congrArg (fun z : U => F.projection z)
+      (F.fibrePullbackLocalInverse_val B' b hinj y q)
+  have hp : F.projection x.val = b q.1.val :=
+    hv.trans (fibreRestriction_inverse_projection (F.trivialization (b y)).toEquiv
+      (fun z : TopologicalSpace.Opens.comap F.projection (F.neighborhood (b y)) =>
+        F.projection z.val)
+      (fun r : F.neighborhood (b y) × Circle => r.1.val)
+      (F.projection_trivialization (b y)) p)
+  have he : (⟨F.projection x.val, x.property⟩ : range b) = e q.1.val :=
+    Subtype.ext hp
+  exact (congrArg e.symm he).trans (e.symm_apply_apply q.1.val)
 
 private def fibrePullbackLocalForward (y : B'.Carrier)
     (x : F.fibrePullbackTotalOpen B' b hinj y) : F.fibrePullbackNeighborhood B' b y × Circle :=

@@ -227,24 +227,14 @@ private lemma tensorChartComp_euclidPartial_hasCompactSupport
     HasCompactSupport (euclidPartial (E := E) m
       (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)) := by
   classical
-  have hcs : HasCompactSupport
-      (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx) :=
-    tensorChartComp_hasCompactSupport (I := I) (M := M) g r s T α Idx Jdx
-  have hfd : HasCompactSupport (fun y => fderiv ℝ
-      (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx) y) :=
-    hcs.fderiv ℝ
-  have hsubset : (Function.support (euclidPartial (E := E) m
-      (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx))) ⊆
-      tsupport (fun y => fderiv ℝ
-        (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx) y) := by
-    intro y hy
-    apply subset_tsupport _
-    rw [Function.mem_support] at hy ⊢
-    intro hcontra
-    apply hy
-    rw [euclidPartial_def, hcontra]
-    rfl
-  exact HasCompactSupport.of_support_subset_isCompact hfd hsubset
+  have hpartial (u : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ)
+      (hu : HasCompactSupport u) :
+      HasCompactSupport (euclidPartial (E := E) m u) := by
+    exact (hu.fderiv ℝ).comp_left
+      (g := fun L : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) →L[ℝ] ℝ =>
+        L (EuclideanSpace.single m 1)) rfl
+  exact hpartial _
+    (tensorChartComp_hasCompactSupport (I := I) (M := M) g r s T α Idx Jdx)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 private lemma hasCompactSupport_finset_sum

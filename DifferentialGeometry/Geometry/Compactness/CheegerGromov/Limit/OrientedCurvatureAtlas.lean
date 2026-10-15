@@ -207,7 +207,6 @@ theorem exists_pointed_finite_metric_subsequence_with_oriented_atlas_of_almost_n
   let _ : NeZero (Module.finrank ℝ E) := ⟨by simpa [E] using (Nat.ne_of_gt hn0)⟩
   let _ : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
   let _ : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
-  dsimp only
   obtain ⟨a, C, ha, hC, hmain⟩ :=
     exists_pointed_finite_metric_subsequence_of_almost_nonnegative_sectional_curvature.{u}
       n K hn hK hr hv A hA
@@ -234,7 +233,7 @@ theorem exists_pointed_finite_metric_subsequence_with_oriented_atlas_of_almost_n
   let _ : ∀ i, ConnectedSpace (P i).M := hconn
   let _ : ∀ i, MetricSpace (P i).M := fun i =>
     HopfRinow.riemMetricSpace (I := 𝓘(ℝ, E)) (M := (P i).M)
-  intro o hvol hcurv η L hη hL hsec
+  intro hEnorm o hvol hcurv η L hη hL hsec
   obtain ⟨φ, X, m, hφ, hXp, hXc, hpc, hcc, p, hGH, hlen, hseg, ν, R, ε, F, hν, hR, hε, q, z, Φ,
     τ, g, ψ, hcover, b, hsign, hrest⟩ := hmain P hcomplete hconn
       (fun i => orientedEuclideanNormalRotation hn0 (P i).metric (o i)) hvol hcurv

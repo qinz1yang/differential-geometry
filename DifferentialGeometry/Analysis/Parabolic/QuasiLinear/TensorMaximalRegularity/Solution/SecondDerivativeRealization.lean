@@ -40,7 +40,8 @@ theorem ae_contDiff_two_parameterDerivative_representative
                     tensorHsInclusion (g := g) (r := 0) (s := 0)
                       (by norm_num : ((2 : ℕ) : ℝ) + 1 ≤ (1 : ℝ) + 2)) (v t))))))
           (x : AddCircle (1 : ℝ))) x := by
-  filter_upwards [hlink] with t ht
+  refine hlink.mono ?_
+  intro t ht
   let V : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1)) :=
     ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
     tensorHsInclusion (g := g) (r := 0) (s := 0)
@@ -52,9 +53,9 @@ theorem ae_contDiff_two_parameterDerivative_representative
     exact PiLp.ext fun i =>
       (tensorHsInclusion_trans_apply (g := g) (r := 0) (s := 0)
         (by norm_num) (by norm_num) (v t i)).symm
-  exact hlo ▸
-    ⟨AddCircle.contDiff_two_scalarH1PiToContinuous g V,
-      fun x => AddCircle.hasDerivAt_deriv_scalarH1PiToContinuous g V x⟩
+  rw [← hlo]
+  exact ⟨AddCircle.contDiff_two_scalarH1PiToContinuous g V,
+    AddCircle.hasDerivAt_deriv_scalarH1PiToContinuous g V⟩
 
 theorem maximalRegularityDuhamelVectorMap_ae_contDiff_two_parameterDerivative
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ} (hT : 0 < T)

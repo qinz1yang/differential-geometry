@@ -296,9 +296,21 @@ theorem false_of_jointPrefix_eventRerun8_loc_KC_CHN :
             (σ k : ℝ) < (Kh k).time j.succ) →
             (∀ k : ℕ, (k : ℝ) + 1 < R k) →
           False := by
-  obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hB⟩ :=
-    false_of_jointPrefixV_eventRerun8_loc_KC.{u}
-  refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, ?_⟩
+  refine Exists.imp ?_ false_of_jointPrefixV_eventRerun8_loc_KC.{u}
+  intro c₀
+  refine And.imp_right ?_
+  refine Exists.imp ?_
+  intro Cb
+  refine Exists.imp ?_
+  intro Rn
+  refine Exists.imp ?_
+  intro ζ
+  refine Exists.imp ?_
+  intro δ₀
+  refine Exists.imp ?_
+  intro m₀
+  refine And.imp_right (And.imp_right (And.imp_right (And.imp_right (And.imp_right ?_))))
+  intro hB
   intro ε hε hsmall hεW hεX hεN hεcone C1 C2 Ctime hC2' P g F q
   have hη : 0 < p6FineEta_C11GT6 ε ∧ p6FineEta_C11GT6 ε < 1 / 11 :=
     ⟨p6FineEta_pos_C11GT6 hε, (p6FineEta_le_C11GT6 ε).trans_lt ((half_lt_self hε).trans hsmall)⟩

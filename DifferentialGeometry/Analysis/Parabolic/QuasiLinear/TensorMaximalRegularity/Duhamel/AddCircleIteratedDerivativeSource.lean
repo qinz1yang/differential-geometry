@@ -303,7 +303,8 @@ theorem tensorHsInclusion_iteratedParameterDerivativeSourceHs_ae_eq
         m (C (A (a t))) (D (Qh (P f₀))) +
           ((k + 2 : ℕ) : ℝ) • m (C (A₁ (a t))) (Z (W₁ (Qh (P f₀)))) + D (b t) := by
   intro B P K J Qlow Qh Rw Ra A A₁ E₀ D W₁ Z C m hb hW
-  filter_upwards [hb, hW] with t hbt hWt
+  refine (hb.and hW).mono ?_
+  rintro t ⟨hbt, hWt⟩
   have hbase : B f₀ = K (P f₀) := tensorHsInclusion_trans_apply _ _ f₀
   have hv : Qlow (B f₀ + W t) = Rw (Qh (P f₀ + U t)) := by
     rw [hbase, hWt, ← K.map_add]
@@ -314,16 +315,9 @@ theorem tensorHsInclusion_iteratedParameterDerivativeSourceHs_ae_eq
       ← tensorHsInclusion_trans_apply]
     rw [hh]
     exact (tensorHsInclusion_trans_apply _ _ _).symm
-  have h := tensorHsInclusion_iteratedParameterDerivativeSourceHs
+  rw [← hv, ← hbt]
+  exact tensorHsInclusion_iteratedParameterDerivativeSourceHs
     g k f₀ (a t) (bHigh t) (Qlow (B f₀ + W t))
-  change Z (iteratedParameterDerivativeSourceHs g k f₀ (a t) (bHigh t)
-      (Qlow (B f₀ + W t))) =
-    Z (iteratedParameterDerivativeMulRemainderHs g 1 (by omega) k
-      (Ra (a t)) (Qlow (B f₀ + W t))) +
-      m (C (A (a t))) (D (Qh (P f₀))) +
-        ((k + 2 : ℕ) : ℝ) • m (C (A₁ (a t))) (Z (W₁ (Qh (P f₀)))) +
-          D (J (bHigh t)) at h
-  simpa only [hbt, hv] using h
 
 end AddCircle
 

@@ -171,13 +171,13 @@ theorem exists_local_weak_partial_trees_of_second_time_derivative_of_metric_dive
       intro p hp
       rw [image_eq_zero_of_notMem_tsupport (fun hs => hp (hφsupport hs)), mul_zero]
     dsimp only [S, e] at hresφ
-    simp_rw [hres, hresφ] at hbase
-    refine hbase.trans ?_
-    congr 1
+    refine (hres (1, 0) (fun p => ρ p * U p)).symm.trans
+      (hbase.trans (congrArg₂ (fun x y : ℝ => x - y) ?_ hresφ))
     apply Finset.sum_congr rfl
     intro i hi
     apply Finset.sum_congr rfl
     intro j hj
+    refine (hres (0, EuclideanSpace.single j 1) (fun p => A i j p * K i p)).trans ?_
     apply integral_congr_ae
     filter_upwards [hV i] with p hp
     rw [hp]
@@ -256,7 +256,8 @@ theorem exists_local_weak_partial_trees_of_second_time_derivative_of_metric_dive
     ext j; fin_cases j; rfl
   have hsnoc₂ (i j : Fin (Module.finrank ℝ EuN)) :
       (Fin.snoc (Fin.cons j e) i : Fin 2 → Fin (Module.finrank ℝ EuN)) =
-        Fin.cons j (Fin.cons i e) := by ext l; fin_cases l <;> rfl
+        Fin.cons j (Fin.cons i e) := by
+    rw [← Fin.cons_snoc_eq_snoc_cons, hsnoc]
   have hY (i) (φ : ℝ × EuStd → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
       (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ioo c d ×ˢ Ω₀) :
       (∫ p, Y i 0 e p * fderiv ℝ φ p (1, 0) ∂ν₀) = -∫ p, DY i 0 e p * φ p ∂ν₀ := by
@@ -287,20 +288,32 @@ theorem exists_local_weak_partial_trees_of_second_time_derivative_of_metric_dive
   have hYw (j : Idx) (m) (hm : m < N) (β i) : ∀ᵐ t ∂μ₀, DeGiorgi.HasWeakPartialDeriv i
       (fun z => Y j (m + 1) (Fin.cons i β) (t, z)) (fun z => Y j m β (t, z)) Ω₀ := by
     rcases j with ij | (j | b)
-    · simpa only [Y, Sum.elim_inl, Fin.cons_snoc_eq_snoc_cons] using
-        hPweak (m + 2) (hlt' (hadd hm)) (Fin.snoc (Fin.snoc β ij.2) ij.1) i
-    · simpa only [Y, Sum.elim_inr, Sum.elim_inl, Fin.cons_snoc_eq_snoc_cons] using
-        hPweak (m + 1) (hlt' (hsucc hm)) (Fin.snoc β j) i
+    · change ∀ᵐ t ∂μ₀, DeGiorgi.HasWeakPartialDeriv i
+        (fun z => P ((m + 2) + 1) (Fin.snoc (Fin.snoc (Fin.cons i β) ij.2) ij.1) (t, z))
+        (fun z => P (m + 2) (Fin.snoc (Fin.snoc β ij.2) ij.1) (t, z)) Ω₀
+      rw [← Fin.cons_snoc_eq_snoc_cons, ← Fin.cons_snoc_eq_snoc_cons]
+      exact hPweak (m + 2) (hlt' (hadd hm)) (Fin.snoc (Fin.snoc β ij.2) ij.1) i
+    · change ∀ᵐ t ∂μ₀, DeGiorgi.HasWeakPartialDeriv i
+        (fun z => P ((m + 1) + 1) (Fin.snoc (Fin.cons i β) j) (t, z))
+        (fun z => P (m + 1) (Fin.snoc β j) (t, z)) Ω₀
+      rw [← Fin.cons_snoc_eq_snoc_cons]
+      exact hPweak (m + 1) (hlt' (hsucc hm)) (Fin.snoc β j) i
     · cases b
       · exact hPweak m (hlt' (hlt hm)) β i
       · exact hSweak m hm β i
   have hDYw (j : Idx) (m) (hm : m < N) (β i) : ∀ᵐ t ∂μ₀, DeGiorgi.HasWeakPartialDeriv i
       (fun z => DY j (m + 1) (Fin.cons i β) (t, z)) (fun z => DY j m β (t, z)) Ω₀ := by
     rcases j with ij | (j | b)
-    · simpa only [DY, Sum.elim_inl, Fin.cons_snoc_eq_snoc_cons] using
-        hQweak (m + 2) (hadd hm) (Fin.snoc (Fin.snoc β ij.2) ij.1) i
-    · simpa only [DY, Sum.elim_inr, Sum.elim_inl, Fin.cons_snoc_eq_snoc_cons] using
-        hQweak (m + 1) (hsucc hm) (Fin.snoc β j) i
+    · change ∀ᵐ t ∂μ₀, DeGiorgi.HasWeakPartialDeriv i
+        (fun z => Q ((m + 2) + 1) (Fin.snoc (Fin.snoc (Fin.cons i β) ij.2) ij.1) (t, z))
+        (fun z => Q (m + 2) (Fin.snoc (Fin.snoc β ij.2) ij.1) (t, z)) Ω₀
+      rw [← Fin.cons_snoc_eq_snoc_cons, ← Fin.cons_snoc_eq_snoc_cons]
+      exact hQweak (m + 2) (hadd hm) (Fin.snoc (Fin.snoc β ij.2) ij.1) i
+    · change ∀ᵐ t ∂μ₀, DeGiorgi.HasWeakPartialDeriv i
+        (fun z => Q ((m + 1) + 1) (Fin.snoc (Fin.cons i β) j) (t, z))
+        (fun z => Q (m + 1) (Fin.snoc β j) (t, z)) Ω₀
+      rw [← Fin.cons_snoc_eq_snoc_cons]
+      exact hQweak (m + 1) (hsucc hm) (Fin.snoc β j) i
     · cases b
       · exact hQweak m (hlt hm) β i
       · exact hFtweak m hm β i

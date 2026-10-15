@@ -314,10 +314,12 @@ theorem exists_isOpen_normalizedHausdorffMeasure_riemannianVolumeMeasure_compari
   have hρp : 0 < ρ p := chartDensity_pos (I := I) g p hpbase
   have hρcont : ContinuousAt ρ p := (chartDensity_continuousOn (I := I) g p).continuousAt
     ((trivializationAt E (TangentSpace I) p).open_baseSet.mem_nhds hpbase)
+  have hρpc : ρ p < c * ρ p := by
+    simpa only [one_mul] using mul_lt_mul_of_pos_right hc hρp
   have hD₁ : ∀ᶠ x in 𝓝 p, ρ x < c * ρ p :=
-    hρcont.eventually_lt continuousAt_const (by nlinarith)
+    hρcont.eventually_lt continuousAt_const hρpc
   have hD₂ : ∀ᶠ x in 𝓝 p, ρ p < c * ρ x :=
-    continuousAt_const.eventually_lt (hρcont.const_mul c) (by nlinarith)
+    continuousAt_const.eventually_lt (hρcont.const_mul c) hρpc
   have hN : (U₁ : Set M) ∩ (chartAt H p).source ∩ {x | ρ x < c * ρ p} ∩
       {x | ρ p < c * ρ x} ∈ 𝓝 p :=
     Filter.inter_mem (Filter.inter_mem (Filter.inter_mem (U₁.isOpen.mem_nhds hpU₁)
@@ -359,11 +361,12 @@ theorem exists_isOpen_normalizedHausdorffMeasure_riemannianVolumeMeasure_compari
       (fun x hx => (hAN x hx).1.2.le)
   have hcl : ENNReal.ofReal (ρ p) * modelHaar (E := E) (φ '' A) ≤
       ENNReal.ofReal c * chartLocalMeasure (I := I) g p A :=
-    ofReal_mul_modelHaar_le_chartLocalMeasure g p hA hAsrc (by linarith)
+    ofReal_mul_modelHaar_le_chartLocalMeasure g p hA hAsrc (zero_lt_one.trans hc).le
       (fun x hx => (hAN x hx).2.le)
   have hconst : ENNReal.ofReal (K ^ Module.finrank ℝ E * c) =
       ENNReal.ofReal K ^ Module.finrank ℝ E * ENNReal.ofReal c := by
-    rw [ENNReal.ofReal_mul (pow_nonneg (by linarith) _), ENNReal.ofReal_pow (by linarith)]
+    rw [ENNReal.ofReal_mul (pow_nonneg (zero_lt_one.trans hK).le _),
+      ENNReal.ofReal_pow (zero_lt_one.trans hK).le]
   rw [hvol, hconst]
   constructor
   · calc
@@ -371,15 +374,16 @@ theorem exists_isOpen_normalizedHausdorffMeasure_riemannianVolumeMeasure_compari
       _ ≤ ENNReal.ofReal K ^ Module.finrank ℝ E *
           (ENNReal.ofReal c * chartLocalMeasure (I := I) g p A) := by
         rw [hvolE]
-        gcongr
-      _ = _ := by ring
+        exact mul_le_mul_of_nonneg_left hcl zero_le
+      _ = _ := (mul_assoc _ _ _).symm
   · calc
       _ ≤ ENNReal.ofReal (c * ρ p) * modelHaar (E := E) (φ '' A) := hcu
       _ = ENNReal.ofReal c * volume (F '' A) := by
-        rw [hvolE, ENNReal.ofReal_mul (by linarith), mul_assoc]
+        rw [hvolE, ENNReal.ofReal_mul (zero_lt_one.trans hc).le, mul_assoc]
       _ ≤ ENNReal.ofReal c * (ENNReal.ofReal K ^ Module.finrank ℝ E *
-          normalizedHausdorffMeasure (Module.finrank ℝ E) A) := by gcongr
-      _ = _ := by ring
+          normalizedHausdorffMeasure (Module.finrank ℝ E) A) :=
+        mul_le_mul_of_nonneg_left hup zero_le
+      _ = _ := by rw [mul_left_comm, mul_assoc]
 
 private theorem normalizedHausdorffMeasure_riemannianVolumeMeasure_comparison_borel
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)

@@ -552,65 +552,83 @@ theorem canonicalLateTimeCore_of_jointWN_noJ10_P6JB :
             (σ k : ℝ) < (Kh k).time j.succ) →
             (∀ k : ℕ, (k : ℝ) + 1 < R k) →
           False := by
-    intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
-      hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
-      hQρ hroom hball hdistσ hev hlt
-    obtain ⟨p, pF, Qs, T₀g, recordsK, a₀, hT₀', ⟨recordsF⟩, ha₀, hHI, hcanK, hδF, hacc, hrad, hord,
-      hscaleK,
-      hbirthA, hslabK, hcwpL, ⟨κd, hκd, hvolK⟩, hdistC, hdistW, ⟨κ, ρV, hκ, hρV, hκR⟩,
-      hscalU⟩ :=
-      hgap A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm hT₀l seedTrace
-        σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ hroom hball
-        hdistσ hev hlt
-    obtain ⟨hHI', hcanK', hδF', hscaleK', hbirthA', hpinch', hslab'⟩ :=
-      hK Ho c hc Ctime₀ Qs T₀g p pF recordsK a₀ recordsF
-        ha₀ hHI hcanK hδF hscaleK hbirthA hslabK
-    -- κ-only C2：迟窗 pinching（`aP = 1`）⇐ G3 `hpin_rescale_P6X3`（年龄 `0 + v`）+ `1 ≤ aSeed ≤ σ − T/R`
-    have hpinL : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop,
-        ∀ (v : Icc (0 : ℝ) (Kh n).horizon), v ≤ σ n → (σ n : ℝ) - T / R n ≤ v →
-        ∀ x : ((Kh n).stageAt v).Carrier, ∃ a : ℝ, 1 ≤ a ∧
-          InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage v) v) a x := by
-      intro T hT
-      filter_upwards [hwin T hT] with n hn
-      intro v _ hv x
-      exact ⟨0 + (v : ℝ), by linarith [h1 n],
-        (Ho n).toHistory.hpin_rescale_P6X3 (hc n) (recordsF n) (ha₀ n) (hHI n) v x⟩
-    have hR1 : ∀ n, 1 ≤ R n := fun n => by
-      have := hRr n
-      have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-      linarith
-    have hRr1 : Tendsto (fun n => R n * (fun _ : ℕ => (1 : ℝ)) n ^ 2) atTop atTop := by
-      simp only [one_pow, mul_one]
-      exact tendsto_atTop_mono hRr (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
-    have hlateR : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, 1 ≤ R n * ((σ n : ℝ) - T / R n) := by
-      intro T hT
-      filter_upwards [hwin T hT] with n hn
-      have ha1 : (1 : ℝ) ≤ (σ n : ℝ) - T / R n := (h1 n).trans hn
-      calc (1 : ℝ) ≤ R n * 1 := by linarith [hR1 n]
-        _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (by linarith [hR1 n])
-    have hclosG := hclosG_of_firstExit_P6M4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
-      (fun _ => 1) hL hsm hclock hRr1 hwin hlateR le_rfl
-      (fun n => (Ho n).toHistory.hpin_rescale_P6X3 (hc n) (recordsF n) (ha₀ n) (hHI n)) hscalU
-    refine hB' hC1 hC2 hCt hPhi (K := K) (Q := fun n => c n * Qs n)
-      (T₀ := fun n => max 1 (T₀g n / c n)) (p := fun n => (p n).rescale_P6N (c n) (hc n))
-      (pF := fun n => (pF n).rescale_P6N (c n) (hc n)) (a₀ := fun n => a₀ n / c n)
-      (recordsK := fun n => (Ho n).recordsKRescale_P6X3 (hc n) (recordsK n))
-      (fun n i => (recordsF n i).rescale_P6M (c n) (hc n)) hHI' hcanK' hδF' hacc hrad hord hscaleK'
-      hbirthA' hpinch' hslab' Kh rfl σ y hev R hRdef hRpos hlt
-      (fun n j' yG' hy hjt' htj' hcw => ?_) hκd hvolK one_pos hpinL Tn aSeed haT hsT has hT₀' pT
-      seedTrace L hL 4 (by norm_num)
-      hgood hwin hdistC hdistW (Aκ := A + 3) hκ (fun _ => 1) ρV hρV hroom hdistσ hκR hclosG
-      hsel
-    obtain ⟨i, hi, hl, A', b, x, hA', hx, ht⟩ := hcw
-    have hi' : T₀g n ≤ (Ho n).time i.succ :=
-      RetainedCoreHistory.le_time_of_rescale_P6X3 (hc n) (t := (Ho n).time i.succ) hi
-    refine hcwpL n j' yG' hy hjt' htj' ⟨i, hi', hl, (Ho n).traceOfRescale_P6N (c n) (hc n) A', b, x,
-      ?_, hx,
-      ?_⟩
-    · exact hA'.trans (congrArg (fun w => w x)
-        (((recordsK n i hi').static b).rescale_P6M_window (c n) (hc n)))
-    · exact ht.trans_eq (congrArg (fun z => (1 - 1 / ((n : ℝ) + 2)) * z⁻¹)
-        (((recordsK n i hi').static b).rescale_P6M_scale (c n) (hc n)))
+    as_aux_lemma =>
+      intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
+        hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
+        hQρ hroom hball hdistσ hev hlt
+      obtain ⟨p, pF, Qs, T₀g, recordsK, a₀, hT₀', ⟨recordsF⟩, ha₀, hHI, hcanK, hδF, hacc, hrad, hord,
+        hscaleK,
+        hbirthA, hslabK, hcwpL, ⟨κd, hκd, hvolK⟩, hdistC, hdistW, ⟨κ, ρV, hκ, hρV, hκR⟩,
+        hscalU⟩ :=
+        hgap A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm hT₀l seedTrace
+          σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ hroom hball
+          hdistσ hev hlt
+      obtain ⟨hHI', hcanK', hδF', hscaleK', hbirthA', hpinch', hslab'⟩ :=
+        hK Ho c hc Ctime₀ Qs T₀g p pF recordsK a₀ recordsF
+          ha₀ hHI hcanK hδF hscaleK hbirthA hslabK
+      -- κ-only C2：迟窗 pinching（`aP = 1`）⇐ G3 `hpin_rescale_P6X3`（年龄 `0 + v`）+ `1 ≤ aSeed ≤ σ − T/R`
+      have hpinL : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop,
+          ∀ (v : Icc (0 : ℝ) (Kh n).horizon), v ≤ σ n → (σ n : ℝ) - T / R n ≤ v →
+          ∀ x : ((Kh n).stageAt v).Carrier, ∃ a : ℝ, 1 ≤ a ∧
+            InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage v) v) a x := by
+        intro T hT
+        filter_upwards [hwin T hT] with n hn
+        intro v _ hv x
+        exact ⟨0 + (v : ℝ), by simpa only [zero_add] using (h1 n).trans (hn.trans hv),
+          (Ho n).toHistory.hpin_rescale_P6X3 (hc n) (recordsF n) (ha₀ n) (hHI n) v x⟩
+      have hR1 : ∀ n, 1 ≤ R n := fun n =>
+        (le_add_of_nonneg_left (Nat.cast_nonneg n)).trans (hRr n)
+      have hRr1 : Tendsto (fun n => R n * (fun _ : ℕ => (1 : ℝ)) n ^ 2) atTop atTop := by
+        simp only [one_pow, mul_one]
+        exact tendsto_atTop_mono hRr (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
+      have hlateR : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, 1 ≤ R n * ((σ n : ℝ) - T / R n) := by
+        intro T hT
+        filter_upwards [hwin T hT] with n hn
+        have ha1 : (1 : ℝ) ≤ (σ n : ℝ) - T / R n := (h1 n).trans hn
+        calc (1 : ℝ) ≤ R n * 1 := by simpa only [mul_one] using hR1 n
+          _ ≤ R n * ((σ n : ℝ) - T / R n) :=
+            mul_le_mul_of_nonneg_left ha1 (hRpos n).le
+      have hclosG := hclosG_of_firstExit_P6M4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
+        (fun _ => 1) hL hsm hclock hRr1 hwin hlateR le_rfl
+        (fun n => (Ho n).toHistory.hpin_rescale_P6X3 (hc n) (recordsF n) (ha₀ n) (hHI n)) hscalU
+      have hnotKs : ∀ (n : ℕ) (j' : Fin (K n).eventCount)
+          (yG' : ((K n).stage j'.castSucc).Carrier),
+          HEq (y n) yG' → (K n).time j'.castSucc < (σ n : ℝ) →
+          (σ n : ℝ) < (K n).time j'.succ →
+          ¬ ∃ (i : Fin (K n).eventCount)
+            (hi : max 1 (T₀g n / c n) ≤ (K n).time i.succ)
+            (hl : i.succ ≤ j'.castSucc)
+            (A' : BackwardPointTrace (K n).toHistory i.succ j'.castSucc hl yG')
+            (b : ((K n).toHistory.event i).RetainedBoundaryIndex)
+            (x : standardCapWindow ((p n).rescale_P6N (c n) (hc n)).modelRadius),
+            A'.point i.succ le_rfl hl =
+                ((((Ho n).recordsKRescale_P6X3 (hc n) (recordsK n)) i hi).static b).window x ∧
+              ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
+              (σ n : ℝ) - (K n).time i.succ ≤
+                (1 - 1 / ((n : ℝ) + 2)) *
+                  (((((Ho n).recordsKRescale_P6X3 (hc n) (recordsK n)) i hi).static b).neck.scale)⁻¹ := by
+        intro n j' yG' hy hjt' htj' hcw
+        obtain ⟨i, hi, hl, A', b, x, hA', hx, ht⟩ := hcw
+        have hi' : T₀g n ≤ (Ho n).time i.succ :=
+          RetainedCoreHistory.le_time_of_rescale_P6X3 (hc n) (t := (Ho n).time i.succ) hi
+        refine hcwpL n j' yG' hy hjt' htj' ⟨i, hi', hl, (Ho n).traceOfRescale_P6N (c n) (hc n) A', b, x,
+          ?_, hx,
+          ?_⟩
+        · exact hA'.trans (congrArg (fun w => w x)
+            (((recordsK n i hi').static b).rescale_P6M_window (c n) (hc n)))
+        · exact ht.trans_eq (congrArg (fun z => (1 - 1 / ((n : ℝ) + 2)) * z⁻¹)
+            (((recordsK n i hi').static b).rescale_P6M_scale (c n) (hc n)))
+      exact hB' (C1' := C1) (C2' := C2) (Ctime' := Ctime) hC1 hC2 hCt
+        (Ctime := Ctime₀) (phi := Phi) hPhi (K := K) (Q := fun n => c n * Qs n)
+        (T₀ := fun n => max 1 (T₀g n / c n)) (p := fun n => (p n).rescale_P6N (c n) (hc n))
+        (pF := fun n => (pF n).rescale_P6N (c n) (hc n)) (a₀ := fun n => a₀ n / c n)
+        (recordsK := fun n => (Ho n).recordsKRescale_P6X3 (hc n) (recordsK n))
+        (fun n i => (recordsF n i).rescale_P6M (c n) (hc n)) hHI' hcanK' hδF' hacc hrad hord hscaleK'
+        hbirthA' hpinch' hslab' Kh rfl σ y hev R hRdef hRpos hlt
+        hnotKs (κd := κd) hκd hvolK (aP := (1 : ℝ)) one_pos hpinL Tn aSeed haT hsT has hT₀' pT
+        seedTrace L hL 4 (by norm_num)
+        hgood hwin hdistC hdistW (Aκ := A + 3) (κ := κ) hκ (fun _ => 1) ρV hρV hroom hdistσ hκR hclosG
+        hsel
   refine GC.LongTime.Ch11.canonicalLateTimeCore_of_normalized_prefix_P6TC hanti hcan hder T₀ Qt
     ?_
   intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
@@ -659,10 +677,10 @@ theorem canonicalLateTimeCore_of_jointWN_noJ10_P6JB :
   · have hs : StrictMono fun k : ℕ => ψ (k + 1) :=
       hψ.comp fun a b hab => Nat.add_lt_add_right hab 1
     refine key (fun k => ψ (k + 1)) hs (Or.inl ⟨fun k => hev (k + 1), fun k => ?_⟩)
-    have hk1 : ((k + 1 : ℕ) : ℝ) ≤ (ψ (k + 1) : ℝ) := by exact_mod_cast hψ.id_le (k + 1)
-    have hk2 := hRr (ψ (k + 1))
-    push_cast at hk1
-    linarith
+    have hk1 : (k : ℝ) + 1 ≤ (ψ (k + 1) : ℝ) := by
+      simpa only [Nat.cast_add, Nat.cast_one] using
+        (Nat.cast_le.mpr (hψ.id_le (k + 1)) : ((k + 1 : ℕ) : ℝ) ≤ (ψ (k + 1) : ℝ))
+    exact hk1.trans_lt ((lt_add_one _).trans_le (hRr (ψ (k + 1))))
   · exact key ψ hψ (Or.inr (Or.inl hfin))
   · exact key ψ hψ (Or.inr (Or.inr hbd))
 

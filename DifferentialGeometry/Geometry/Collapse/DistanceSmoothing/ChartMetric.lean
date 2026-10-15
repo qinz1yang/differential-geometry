@@ -270,7 +270,7 @@ theorem exists_ball_metricSeminormAt_chart_sub_le (g : SmoothRiemannianMetric I 
     have h' := (ENNReal.ofReal_le_ofReal_iff (mul_nonneg dist_nonneg (sub_nonneg.mpr ht.1))).mp h
     have hxt : dist x (γ t) ≤ D := by
       calc dist x (γ t) ≤ D * (t - 0) := h'
-        _ ≤ D * 1 := mul_le_mul_of_nonneg_left (by linarith [ht.2]) dist_nonneg
+        _ ≤ D * 1 := mul_le_mul_of_nonneg_left (by simpa only [sub_zero] using ht.2) dist_nonneg
         _ = D := mul_one D
     rw [Metric.mem_ball] at hx ⊢
     have := dist_triangle b x (γ t)

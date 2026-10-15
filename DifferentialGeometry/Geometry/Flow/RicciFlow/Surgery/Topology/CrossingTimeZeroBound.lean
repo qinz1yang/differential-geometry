@@ -35,25 +35,26 @@ theorem scalar_ball_bound_extendAt_iff (H : RetainedCoreHistory.{u})
         ((H.extendAt hend G hG hat hts).toHistory.activeStage
           (H.extendAtTime hend G hG hat hts)) (H.extendAtTime hend G hG hat hts)) x ≤ M) ↔
       ∀ x ∈ riemannianBallOf (G.flow.base.metric t) y ρ, G.flow.scalar t x ≤ M := by
-  have hlast : (H.extendAt hend G hG hat hts).toHistory.activeStage
-      (H.extendAtTime hend G hG hat hts) = Fin.last H.eventCount :=
+  let τ := H.extendAtTime hend G hG hat hts
+  let g : ∀ k : Fin (H.eventCount + 1), (H.stage k).Metric :=
+    fun k => (H.extendAt hend G hG hat hts).toHistory.stageMetric k τ
+  let P : Fin (H.eventCount + 1) → Prop := fun k =>
+    ∀ z : (H.stage k).Carrier, HEq z y →
+      ((∀ x ∈ riemannianBallOf (g k) z ρ, metricScalarAt (g k) x ≤ M) ↔
+        ∀ x ∈ riemannianBallOf (G.flow.base.metric t) y ρ, G.flow.scalar t x ≤ M)
+  have hlast : (H.extendAt hend G hG hat hts).toHistory.activeStage τ =
+      Fin.last H.eventCount :=
     H.activeStage_extendHorizon_eq_last (hend ▸ hat.le) (G.closedPrefix t hat hts) hG
-      (H.extendAtTime hend G hG hat hts) hat.le
-  have hmet : (H.extendAt hend G hG hat hts).toHistory.stageMetric (Fin.last H.eventCount)
-      (H.extendAtTime hend G hG hat hts) = G.flow.base.metric t :=
+      τ hat.le
+  have hmet : g (Fin.last H.eventCount) = G.flow.base.metric t :=
     H.stageMetric_extendHorizon_last_of_mem_Icc (hend ▸ hat.le) (G.closedPrefix t hat hts) hG
       ⟨hat.le, le_rfl⟩
-  revert ŷ
-  change ∀ ŷ : ((H.extendAt hend G hG hat hts).toHistory.stage
-      ((H.extendAt hend G hG hat hts).toHistory.activeStage
-        (H.extendAtTime hend G hG hat hts))).Carrier, HEq ŷ y → _
-  generalize (H.extendAt hend G hG hat hts).toHistory.activeStage
-    (H.extendAtTime hend G hG hat hts) = k at hlast ⊢
-  subst hlast
-  intro ŷ hŷ
-  obtain rfl := eq_of_heq hŷ
-  rw [hmet]
-  rfl
+  have hbound : P (Fin.last H.eventCount) := by
+    intro z hz
+    obtain rfl := eq_of_heq hz
+    rw [hmet]
+    rfl
+  exact (Eq.mpr (congrArg P hlast) hbound) ŷ hŷ
 
 variable {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
   {B ε C1 C2 τmin θ κ C1s C2s Cs : ℝ} {Ctime Cgrad : ℝ≥0} {phi : ℝ → ℝ}

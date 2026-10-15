@@ -143,7 +143,7 @@ theorem false_of_top_routeW_WA6 {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F
   obtain ⟨T₂, -, hB⟩ := hbarW
   obtain ⟨T₃, -, hRt⟩ := hrightE
   obtain ⟨T₄, -, hLt⟩ := hleftE
-  set T : ℝ := max (max T₀ T₀') (max (max T₂ T₃) (max T₄ (M.exterior.start + 1))) with hTdef
+  let T : ℝ := max (max T₀ T₀') (max (max T₂ T₃) (max T₄ (M.exterior.start + 1)))
   have hT₀ : T₀ ≤ T := (le_max_left _ _).trans (le_max_left _ _)
   have hT₀' : T₀' ≤ T := (le_max_right _ _).trans (le_max_left _ _)
   have hT₂ : T₂ ≤ T := ((le_max_left _ _).trans (le_max_left _ _)).trans (le_max_right _ _)
@@ -167,16 +167,19 @@ theorem false_of_top_routeW_WA6 {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F
     obtain ⟨v, hvs, hvt, hvW, hvA⟩ := hmin T hT₀ s hs
     exact ⟨v, hvs, hvt, hvW, hvA.le⟩
   have hT1 : 1 ≤ T := h1.trans hT₀
-  have hc : 0 < T + H.scalarShift := by linarith [H.scalarShift_pos]
+  have hc : 0 < T + H.scalarShift :=
+    add_pos (zero_lt_one.trans_le hT1) H.scalarShift_pos
   refine false_of_morreyAreaS_transport_IF F.observation M.exterior.region T γ H.scalarShift hc
     F.observation.eventTimes (countable_eventTimes_WA F.observation) ?_ ?_ ?_
-  · intro t₀ ht₀ ε hε
+  · clear hB hRt hHC hmin
+    intro t₀ ht₀ ε hε
     by_cases hE : t₀ ∈ F.observation.eventTimes
     · obtain ⟨η, hη, hd⟩ := hLt t₀ (hTs.trans ht₀) (hT₄.trans ht₀) hE ε hε
       refine ⟨η, hη, fun s hs hlo hhi => ?_⟩
       obtain ⟨v, K₀, φ, hvs, hvt, hvW, hvA, hvK, hK, hφ, hφW, hγφ, hmet⟩ :=
         hd s (hTs.trans hs) (hT₄.trans hs) hlo hhi
-      exact ⟨v, K₀, φ, hvs, hvt, hvW, (hA s hs).symm ▸ hvA, hvK, hK, hφ, hφW, hγφ, hmet⟩
+      exact ⟨v, K₀, φ, hvs, hvt, hvW, hvA.trans_eq (hA s hs).symm,
+        hvK, hK, hφ, hφW, hγφ, hmet⟩
     · have hlt : M.exterior.start < t₀ := (lt_add_one _).trans_le (hT₅.trans ht₀)
       obtain ⟨I, D, G, Φ, hI, ht₀I, hG, hD, hG₀, -, hΦ, hΦ₀, hι⟩ :=
         window_data_of_no_event_ST cores M.exterior M.model M.port M.loop M.transported
@@ -184,12 +187,14 @@ theorem false_of_top_routeW_WA6 {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F
       exact ht_left_of_window_WA F.observation M.exterior.region T γ ht₀ hmin' hI ht₀I hG₀
         (fun t ht ht' => hι t ht (hTs.trans ht'))
         (hcmp t₀ G D hG hD I hI ht₀I Φ hΦ hΦ₀) ε hε
-  · intro t₀ hE ht₀ ε hε
+  · clear hB hLt hHC hcmp hA hmin
+    intro t₀ hE ht₀ ε hε
     exact ht_right_of_transport_WA F.observation M.exterior.region T γ ht₀ (hmin' t₀ ht₀)
       (fun ε hε => by
         obtain ⟨η, hη, hd⟩ := hRt t₀ (hTs.trans ht₀) (hT₃.trans ht₀) hE ε hε
         exact ⟨η, hη, fun s hs hlo hhi => hd s (hTs.trans hs) hlo hhi⟩) ε hε
-  · rintro t ⟨ht, hE⟩
+  · clear hLt hRt hcmp hA hmin hmin'
+    rintro t ⟨ht, hE⟩
     obtain ⟨I, D, Gw, Φ, hI, htI, hG, hD, hG₀, hder, hΦ, hΦ₀, hι, hbdry⟩ :=
       hB t (hTs.trans ht) (hT₂.trans ht) hE
     obtain ⟨ρ, hρ, hreg, -, -, γU, q, hγ, hsm, hMor, hrange, -, -, -, hweak, hloc⟩ :=

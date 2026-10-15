@@ -351,6 +351,30 @@ private theorem branchHess_symm
     _ = _ := by
       exact congrArg (fun T => T Z Y) hcongr
 
+private theorem bilinear_le_of_radial_decomposition
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace Real F]
+    (Q : F →L[Real] F →L[Real] Real)
+    (T : F →ₗ[Real] F →ₗ[Real] Real)
+    (Y Z V : F) (a L : Real)
+    (hY : Y = Z + a • V) (hL : 0 < L)
+    (hZZ : T Z Z ≤ Q Z Z / L)
+    (hZV : T Z V = 0) (hVZ : T V Z = 0) (hVV : T V V = 0)
+    (hQZV : Q Z V = 0) (hQVZ : Q V Z = 0) (hQVV : 0 ≤ Q V V) :
+    T Y Y ≤ Q Y Y / L := by
+  have hT : T Y Y = T Z Z := by
+    rw [hY]
+    simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply,
+      hZV, hVZ, hVV, smul_zero, add_zero]
+  have hQ : Q Y Y = Q Z Z + a ^ 2 * Q V V := by
+    rw [hY]
+    simp only [map_add, map_smul, add_apply, smul_apply, hQZV, hQVZ,
+      smul_eq_mul, mul_zero, add_zero, zero_add]
+    rw [pow_two, mul_assoc]
+  have hnorm : Q Z Z ≤ Q Y Y := by
+    rw [hQ]
+    exact le_add_of_nonneg_right (mul_nonneg (sq_nonneg a) hQVV)
+  exact hT.trans_le (hZZ.trans ((div_le_div_iff_of_pos_right hL).2 hnorm))
+
 theorem branchHess_le_of_minimizing_of_sectional_curvature_nonnegative
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -432,73 +456,11 @@ theorem branchHess_le_of_minimizing_of_sectional_curvature_nonnegative
     exact branchHess_radial (I := I) B (u := v) hsrcv hv
   have hYdecomp : Y = Z + a • V := by
     exact (sub_add_cancel Y (a • V)).symm
-  have hHZaV : Hess Z (a • V) = 0 := by
-    calc
-      Hess Z (a • V) = a • Hess Z V := (Hess Z).map_smul a V
-      _ = 0 := by rw [hZV, smul_zero]
-  have hHaVZ : Hess (a • V) Z = 0 := by
-    calc
-      Hess (a • V) Z = a • Hess V Z := LinearMap.map_smul₂ Hess a V Z
-      _ = 0 := by rw [hVZ, smul_zero]
-  have hHaVaV : Hess (a • V) (a • V) = 0 := by
-    calc
-      Hess (a • V) (a • V) = a • Hess V (a • V) :=
-        LinearMap.map_smul₂ Hess a V (a • V)
-      _ = a • (a • Hess V V) := by rw [(Hess V).map_smul]
-      _ = 0 := by rw [hVV, smul_zero, smul_zero]
-  have hHdecomp : Hess Y Y = Hess Z Z := by
-    rw [hYdecomp]
-    have hleft := LinearMap.map_add₂ Hess Z (a • V) (Z + a • V)
-    have hrightZ := (Hess Z).map_add Z (a • V)
-    have hrightaV := (Hess (a • V)).map_add Z (a • V)
-    calc
-      Hess (Z + a • V) (Z + a • V) =
-          (Hess Z Z + Hess Z (a • V)) +
-            (Hess (a • V) Z + Hess (a • V) (a • V)) :=
-        hleft.trans
-          (congrArg₂ (fun x y : Real => x + y) hrightZ hrightaV)
-      _ = Hess Z Z := by
-        simp only [hHZaV, hHaVZ, hHaVaV, add_zero, zero_add]
   have hZVinner : g.inner q Z V = 0 := by
     rw [g.symm q]
     exact hZperp
-  have hGZaV : g.inner q Z (a • V) = 0 := by
-    calc
-      g.inner q Z (a • V) = a • g.inner q Z V :=
-        (g.inner q Z).map_smul a V
-      _ = 0 := by rw [hZVinner, smul_zero]
-  have hGaVZ : g.inner q (a • V) Z = 0 := by
-    calc
-      g.inner q (a • V) Z = a • g.inner q V Z :=
-        ContinuousLinearMap.map_smul₂ (g.inner q) a V Z
-      _ = 0 := by rw [hZperp, smul_zero]
-  have hGaVaV :
-      g.inner q (a • V) (a • V) = a ^ 2 * g.inner q V V := by
-    rw [ContinuousLinearMap.map_smul₂, ContinuousLinearMap.map_smul,
-      smul_eq_mul, smul_eq_mul, pow_two]
-    exact (mul_assoc a a (g.inner q V V)).symm
-  have hnorm :
-      g.inner q Y Y = g.inner q Z Z + a ^ 2 * g.inner q V V := by
-    rw [hYdecomp]
-    have hleft :=
-      ContinuousLinearMap.map_add₂ (g.inner q) Z (a • V) (Z + a • V)
-    have hrightZ := (g.inner q Z).map_add Z (a • V)
-    have hrightaV := (g.inner q (a • V)).map_add Z (a • V)
-    calc
-      g.inner q (Z + a • V) (Z + a • V) =
-          (g.inner q Z Z + g.inner q Z (a • V)) +
-            (g.inner q (a • V) Z + g.inner q (a • V) (a • V)) :=
-        hleft.trans
-          (congrArg₂ (fun x y : Real => x + y) hrightZ hrightaV)
-      _ = g.inner q Z Z + a ^ 2 * g.inner q V V := by
-        simp only [hGZaV, hGaVZ, hGaVaV, add_zero, zero_add]
-  have hnorm_le : g.inner q Z Z ≤ g.inner q Y Y := by
-    rw [hnorm]
-    exact le_add_of_nonneg_right (mul_nonneg (sq_nonneg a) hVpos.le)
-  calc
-    Hess Y Y = Hess Z Z := hHdecomp
-    _ ≤ g.inner q Z Z / L := hZbound
-    _ ≤ g.inner q Y Y / L := (div_le_div_iff_of_pos_right hL).2 hnorm_le
+  exact bilinear_le_of_radial_decomposition (g.inner q) Hess Y Z V a L
+    hYdecomp hL hZbound hZV hVZ hVV hZVinner hZperp hVpos.le
 
 end Riemannian
 end Geometry

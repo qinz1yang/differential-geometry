@@ -137,7 +137,7 @@ theorem hCX3ext_core_S109 [ConnectedSpace M] (A : CkAtlas_S15 I M)
   refine ⟨O, hO, hD2O, ρ, hρ, fun ε hε => ?_⟩
   let σ : ℝ := min ε₀ (min δ (min ε₁ (min ε (ε / (2 * B)))))
   have hσ : 0 < σ :=
-    lt_min hε₀ (lt_min hδ (lt_min hε₁ (lt_min hε (div_pos hε (mul_pos (by norm_num) hB)))))
+    lt_min hε₀ (lt_min hδ (lt_min hε₁ (lt_min hε (div_pos hε (mul_pos zero_lt_two hB)))))
   have hσ₀ : σ ≤ ε₀ := min_le_left _ _
   have hσδ : σ ≤ δ := (min_le_right _ _).trans (min_le_left _ _)
   have hσ₁ : σ ≤ ε₁ := (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
@@ -145,21 +145,26 @@ theorem hCX3ext_core_S109 [ConnectedSpace M] (A : CkAtlas_S15 I M)
     (min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))
   have hσB : σ ≤ ε / (2 * B) :=
     (min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _)))
+  have hBσε : B * σ < ε := by
+    have hσB' : σ * (2 * B) ≤ ε :=
+      (le_div_iff₀ (mul_pos zero_lt_two hB)).mp hσB
+    calc
+      B * σ < B * σ + B * σ := lt_add_of_pos_right _ (mul_pos hB hσ)
+      _ = (B + B) * σ := (add_mul B B σ).symm
+      _ = (2 * B) * σ := congrArg (fun a : ℝ => a * σ) (two_mul B).symm
+      _ = σ * (2 * B) := mul_comm _ _
+      _ ≤ ε := hσB'
   obtain ⟨ε', hε', hfield⟩ := hfield σ hσ
   refine ⟨ε', hε', fun Φ hΦ hdist hclose => ?_⟩
   obtain ⟨v, _, _, hXs, hXΦ, hX0, hsmall⟩ := hfield Φ hΦ hdist hclose
   let X : ∀ p : M, TangentSpace I p := fun p => χ p • secOf_S15 v p
   obtain ⟨G, hGs, hG1, hG2⟩ := hinv X hXs hX0 (CkSmall_mono_CX3 g hsmall hk hσ₀)
   refine ⟨X, G, hXs, CkSmall_mono_CX3 g hsmall le_rfl hσε, CkSmall_mono_CX3 g hsmall hk hσ₁, hX0,
-    hXΦ, hGs, hG1, hG2, ?_⟩
-  intro t ht i x hx _
+    hXΦ, hGs, hG1, hG2, fun t ht i x hx _ => ?_⟩
   have hb := hbound X hXs σ hσ.le hσδ hsmall t
-    (abs_le.mpr ⟨le_trans (by norm_num) ht.1, le_trans ht.2 (by norm_num)⟩) i x hx
-  refine ⟨hb.1, fun j hj => lt_of_le_of_lt (hb.2 j hj) ?_⟩
-  have hσB' : σ * (2 * B) ≤ ε :=
-    (le_div_iff₀ (mul_pos (by norm_num) hB)).mp hσB
-  have hBσ : 0 < B * σ := mul_pos hB hσ
-  nlinarith only [hσB', hBσ]
+    (abs_le.mpr ⟨(neg_nonpos.mpr (zero_le_two : (0 : ℝ) ≤ 2)).trans ht.1,
+      ht.2.trans (one_le_two : (1 : ℝ) ≤ 2)⟩) i x hx
+  exact ⟨hb.1, fun j hj => lt_of_le_of_lt (hb.2 j hj) hBσε⟩
 
 /-- **`hCX3ext` without the speed clause** (`[FROZEN v3] CH12-O40 hCX3ext` minus the speed conjunct),
 generic form with `riemannianEDistOf g` edist clauses; `C := D2`, `Ψ := psi_S109 X G`.  The binders

@@ -162,6 +162,62 @@ theorem liveMetric0_symm
   rw [hstage] at hvw'
   exact tendsto_nhds_unique hvw' hwv'
 
+private theorem norm_lt_of_quadratic_bound
+    (n q l : Real) (hn : 0 ≤ n) (hl : 0 < l)
+    (hlower : (1 / 2 : Real) * n ^ 2 ≤ q)
+    (hupper : q < ((5 / 2 : Real) * l) ^ 2) : n < 8 * l := by
+  apply (sq_lt_sq₀ hn (mul_nonneg (by norm_num) hl.le)).mp
+  linarith only [hlower, hupper, sq_nonneg l]
+
+private theorem metric_lt_of_quadratic_error
+    (n q m l : Real)
+    (hlower : (1 / 2 : Real) * n ^ 2 ≤ q)
+    (hupper : q < ((5 / 2 : Real) * l) ^ 2)
+    (herror : m - q ≤ (1 / 10 : Real) * n ^ 2) :
+    m < (3 * l) ^ 2 := by
+  linarith only [hlower, hupper, herror, sq_nonneg l]
+
+private theorem quadratic_sublevel_of_metric_error
+    (n m q d l : Real)
+    (hlower : (1 / 2 : Real) * n ≤ m)
+    (herror : -((1 / 10 : Real) * n) ≤ m - q)
+    (hmetric : m = d ^ 2)
+    (hdist : d ^ 2 < ((9 / 4 : Real) * l) ^ 2) :
+    q ≤ (243 / 40 : Real) * l ^ 2 := by
+  rw [hmetric] at hlower herror
+  have hq : q ≤ (6 / 5 : Real) * d ^ 2 := by
+    linarith only [hlower, herror]
+  have hscale : (6 / 5 : Real) * d ^ 2 < (243 / 40 : Real) * l ^ 2 := by
+    linarith only [hdist]
+  exact (hq.trans_lt hscale).le
+
+omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSpace E] in
+private theorem convex_bilinear_sublevel
+    (B : E →L[Real] E →L[Real] Real)
+    (hsymm : ∀ v w, B v w = B w v)
+    (hnonneg : ∀ v, 0 ≤ B v v) (t : Real) :
+    Convex Real {v : E | B v v ≤ t} := by
+  rw [convex_iff_add_mem]
+  intro x hx y hy a b ha hb hab
+  change B x x ≤ t at hx
+  change B y y ≤ t at hy
+  change B (a • x + b • y) (a • x + b • y) ≤ t
+  calc
+    B (a • x + b • y) (a • x + b • y) =
+        a * B x x + b * B y y - a * b * B (x - y) (x - y) := by
+      simp only [map_add, map_smul, map_sub, add_apply, sub_apply,
+        smul_apply, smul_eq_mul]
+      rw [hsymm y x]
+      have hb_eq : b = 1 - a := by linarith only [hab]
+      rw [hb_eq]
+      ring
+    _ ≤ a * B x x + b * B y y :=
+      sub_le_self _ (mul_nonneg (mul_nonneg ha hb) (hnonneg (x - y)))
+    _ ≤ a * t + b * t :=
+      add_le_add (mul_le_mul_of_nonneg_left hx ha)
+        (mul_le_mul_of_nonneg_left hy hb)
+    _ = t := by rw [← add_mul, hab, one_mul]
+
 theorem MetricCompactnessAssumptions.exists_live_cores
     (inp : MetricCompactnessAssumptions (I := I) X)
     (h8 : (8 : Real) < inp.normalRadius.metricCoerciveRatio * inp.D)
@@ -265,7 +321,7 @@ theorem MetricCompactnessAssumptions.exists_live_cores
         (mul_nonneg inp.decay.C_nonneg
           (mul_nonneg (by norm_num) (inp.decay.lambda_pos inp.divisor_pos 0).le))
     rw [exponentialBallRadiusFactor]
-    nlinarith only [hExp]
+    linarith only [hExp]
   have hopen : ∀ alpha, IsOpen (U alpha) := by
     intro alpha
     have hquad : Continuous (fun v : E => gInf 0 alpha v v) :=
@@ -280,10 +336,8 @@ theorem MetricCompactnessAssumptions.exists_live_cores
     have hvlt : gInf 0 alpha v v <
         ((5 / 2 : Real) * L.lamInf (alpha.1 : Nat)) ^ 2 := hv
     rw [Metric.mem_ball, dist_zero_right]
-    by_contra hnot
-    have hge : 8 * L.lamInf (alpha.1 : Nat) ≤ ‖v‖ := le_of_not_gt hnot
-    nlinarith only [hlower, hvlt, hge, hlambda,
-      sq_nonneg (‖v‖ - 8 * L.lamInf (alpha.1 : Nat))]
+    exact norm_lt_of_quadratic_bound ‖v‖ (gInf 0 alpha v v)
+      (L.lamInf (alpha.1 : Nat)) (norm_nonneg v) hlambda hlower hvlt
   have hC01 : ∀ alpha, C0 alpha ⊆ interior (C1 alpha) := by
     intro alpha
     have hquad : Continuous (fun v : E => gInf 0 alpha v v) :=
@@ -305,7 +359,7 @@ theorem MetricCompactnessAssumptions.exists_live_cores
       (49 / 8 : Real) * L.lamInf (alpha.1 : Nat) ^ 2 at hv
     have hlambda : 0 < L.lamInf (alpha.1 : Nat) :=
       inp.decay.lambda_pos inp.divisor_pos (L.rInf (alpha.1 : Nat))
-    nlinarith only [hv, sq_pos_of_pos hlambda]
+    linarith only [hv, sq_pos_of_pos hlambda]
   have hC1U : ∀ alpha, C1 alpha ⊆ U alpha := by
     intro alpha v hv
     change gInf 0 alpha v v <
@@ -314,7 +368,7 @@ theorem MetricCompactnessAssumptions.exists_live_cores
       (99 / 16 : Real) * L.lamInf (alpha.1 : Nat) ^ 2 at hv
     have hlambda : 0 < L.lamInf (alpha.1 : Nat) :=
       inp.decay.lambda_pos inp.divisor_pos (L.rInf (alpha.1 : Nat))
-    nlinarith only [hv, sq_pos_of_pos hlambda]
+    linarith only [hv, sq_pos_of_pos hlambda]
   have hC0compact : ∀ alpha, IsCompact (C0 alpha) := by
     intro alpha
     have hquad : Continuous (fun v : E => gInf 0 alpha v v) :=
@@ -346,36 +400,9 @@ theorem MetricCompactnessAssumptions.exists_live_cores
     exact Metric.isCompact_of_isClosed_isBounded hclosed hbounded
   have hC0convex : ∀ alpha, Convex Real (C0 alpha) := by
     intro alpha
-    rw [convex_iff_add_mem]
-    intro x hx y hy a b ha hb hab
-    change gInf 0 alpha x x ≤
-      (49 / 8 : Real) * L.lamInf (alpha.1 : Nat) ^ 2 at hx
-    change gInf 0 alpha y y ≤
-      (49 / 8 : Real) * L.lamInf (alpha.1 : Nat) ^ 2 at hy
-    change gInf 0 alpha (a • x + b • y) (a • x + b • y) ≤
-      (49 / 8 : Real) * L.lamInf (alpha.1 : Nat) ^ 2
-    have hdiff : 0 ≤ gInf 0 alpha (x - y) (x - y) :=
-      (mul_nonneg (by norm_num) (sq_nonneg ‖x - y‖)).trans
-        (hequiv alpha (x - y)).1
-    calc
-      gInf 0 alpha (a • x + b • y) (a • x + b • y) =
-          a * gInf 0 alpha x x + b * gInf 0 alpha y y -
-            a * b * gInf 0 alpha (x - y) (x - y) := by
-        simp only [map_add, map_smul, map_sub,
-          add_apply, sub_apply,
-          smul_apply, smul_eq_mul]
-        rw [hsymm alpha y x]
-        have hb_eq : b = 1 - a := by linarith only [hab]
-        rw [hb_eq]
-        ring
-      _ ≤ a * gInf 0 alpha x x + b * gInf 0 alpha y y :=
-        sub_le_self _ (mul_nonneg (mul_nonneg ha hb) hdiff)
-      _ ≤ a * ((49 / 8 : Real) * L.lamInf (alpha.1 : Nat) ^ 2) +
-          b * ((49 / 8 : Real) * L.lamInf (alpha.1 : Nat) ^ 2) :=
-        add_le_add (mul_le_mul_of_nonneg_left hx ha)
-          (mul_le_mul_of_nonneg_left hy hb)
-      _ = (49 / 8 : Real) * L.lamInf (alpha.1 : Nat) ^ 2 := by
-        rw [← add_mul, hab, one_mul]
+    exact convex_bilinear_sublevel (gInf 0 alpha) (hsymm alpha)
+      (fun v => (mul_nonneg (by norm_num) (sq_nonneg ‖v‖)).trans
+        (hequiv alpha v).1) _
   have hC0zero : ∀ alpha, (0 : E) ∈ C0 alpha := by
     intro alpha
     change gInf 0 alpha 0 0 ≤
@@ -450,7 +477,9 @@ theorem MetricCompactnessAssumptions.exists_live_cores
     have hstage : normalCoordMetric (I := I) Y c 0 v v <
         (3 * L.lamInf (alpha.1 : Nat)) ^ 2 := by
       rw [abs_le] at herr
-      nlinarith only [herr.2, hlower, hvlt, hlambda]
+      exact metric_lt_of_quadratic_error ‖v‖ (gInf 0 alpha v v)
+        (normalCoordMetric (I := I) Y c 0 v v) (L.lamInf (alpha.1 : Nat))
+        hlower hvlt herr.2
     rw [normal_coord_metric_zero] at hstage
     have hzero : (0 : E) ∈ Metric.ball 0
         (inp.normalBounds.radius (L.φ (psi k)) c) := by
@@ -469,7 +498,7 @@ theorem MetricCompactnessAssumptions.exists_live_cores
     have hsmall : Real.sqrt (Y.metric.inner c v v) <
         metricCoerciveExpRadius (I := I) Y.metric c :=
       hsqrt.trans <| (by
-        nlinarith only [hgpk alpha.1 c hcenterk, hlambda])
+        linarith only [hgpk alpha.1 c hcenterk, hlambda])
     have hvnorm : ‖v‖ <
         expMapC2Radius (I := I) Y.metric c :=
       norm_lt_expMapC2Radius_of_sqrt_inner_lt (I := I) Y.metric c hsmall
@@ -542,35 +571,9 @@ theorem MetricCompactnessAssumptions.exists_live_cores
         (sq_lt_sq₀ dist_nonneg
           (mul_nonneg (by norm_num) hlambda.le)).2 hdistLt
       have hvdeep : w ∈ Cdeep alpha := by
-        have hnormSqLe : ‖w‖ ^ 2 ≤ 2 * dist c y ^ 2 := by
-          have hnormMetricRaw :
-              (2 : Real) * ((1 / 2 : Real) * ‖w‖ ^ 2) ≤
-                (2 : Real) * Y.metric.inner c w w :=
-            mul_le_mul_of_nonneg_left (a := (2 : Real)) hlowerMetric
-              (show 0 ≤ (2 : Real) by norm_num)
-          have hnormMetric : ‖w‖ ^ 2 ≤ 2 * Y.metric.inner c w w := by
-            convert hnormMetricRaw using 1; ring
-          calc
-            ‖w‖ ^ 2 ≤ 2 * Y.metric.inner c w w := hnormMetric
-            _ = 2 * dist c y ^ 2 :=
-              congrArg (fun t : Real => 2 * t) hmetricSq
-        have hgInfLe : gInf 0 alpha w w ≤
-            dist c y ^ 2 + (1 / 10 : Real) * ‖w‖ ^ 2 := by
-          calc
-            gInf 0 alpha w w ≤
-                Y.metric.inner c w w + (1 / 10 : Real) * ‖w‖ ^ 2 := by
-              exact (neg_le_sub_iff_le_add).mp herr.1
-            _ = dist c y ^ 2 + (1 / 10 : Real) * ‖w‖ ^ 2 :=
-              congrArg (fun t : Real => t + (1 / 10 : Real) * ‖w‖ ^ 2)
-                hmetricSq
-        have hqInfLe : gInf 0 alpha w w ≤
-            (6 / 5 : Real) * dist c y ^ 2 := by
-          nlinarith only [hgInfLe, hnormSqLe]
-        have hscale0 : (6 / 5 : Real) * dist c y ^ 2 <
-            (243 / 40 : Real) * L.lamInf gamma ^ 2 := by
-          have hlamSq : 0 < L.lamInf gamma ^ 2 := sq_pos_of_pos hlambda
-          nlinarith only [hdistSq]
-        exact (hqInfLe.trans_lt hscale0).le
+        exact quadratic_sublevel_of_metric_error (‖w‖ ^ 2)
+          (Y.metric.inner c w w) (gInf 0 alpha w w) (dist c y) (L.lamInf gamma)
+          hlowerMetric herr.1 hmetricSq hdistSq
       refine ⟨alpha, w, hvdeep, ?_⟩
       simp only [alpha]
       rw [hcD]

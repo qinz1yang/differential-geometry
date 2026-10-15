@@ -306,7 +306,7 @@ theorem actual_morrey_forward_phase_graph_cauchy_data
     refine ⟨by simp, ?_⟩
     rw [Metric.mem_closedBall, dist_eq_norm, Complex.ofReal_zero, sub_zero,
       Complex.norm_real, Real.norm_eq_abs]
-    linarith
+    exact (ht.trans (by norm_num)).le
   have hcancelOrder (t : ℝ) (ht : |t| < 1 / 16) :
       inwardConormalWithin G UOuter (closedHalfDisk 0 (1 / 4)) (t : ℂ) +
         tangentSpaceCast 𝓘(ℝ, E) (UAlt (t : ℂ)) (UOuter (t : ℂ))
@@ -316,7 +316,7 @@ theorem actual_morrey_forward_phase_graph_cauchy_data
       (show E from inwardConormalWithin G UOuter (closedHalfDisk 0 (1 / 4)) (t : ℂ)) = 0 at h
     change (show E from inwardConormalWithin G UOuter (closedHalfDisk 0 (1 / 4)) (t : ℂ)) +
       (show E from inwardConormalWithin G UAlt (closedHalfDisk 0 (1 / 4)) (t : ℂ)) = 0
-    rwa [add_comm]
+    exact (add_comm _ _).trans h
   obtain ⟨eOuter, eAlt, O, h0eOuter, h0eAlt, heOuterV, heAltV, heOuter, heAlt,
       hInvOuter, hInvAlt, hO, h0O, hOt, hsegment, hhOuter, hhAlt,
       hS, hSO, hSne, happroach, hfront, hcontrol, hside, hparameters, hjets, hcurve⟩ :=
@@ -369,7 +369,7 @@ theorem actual_morrey_forward_phase_graph_cauchy_data
     have hzhalf : z ∈ openHalfDisk 0 (1 / 4) := by
       refine ⟨hzim, ?_⟩
       rw [Metric.mem_ball, Complex.ofReal_zero, dist_zero_right]
-      linarith
+      exact hznorm.trans (by norm_num)
     have hi : ψAlt z ∈ Metric.ball (0 : ℂ) 1 := hmapsAlt hzhalf
     rw [Metric.mem_ball, dist_zero_right] at hi ⊢
     change ‖D (ψAlt (eAlt.symm y))‖ < 1

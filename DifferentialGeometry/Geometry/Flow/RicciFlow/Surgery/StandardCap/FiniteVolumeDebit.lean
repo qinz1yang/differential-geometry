@@ -122,6 +122,17 @@ theorem finiteFullPreparedMetric_volume_add_negative_bands_le [CompactSpace M]
   exact h₁.trans h₂
 
 
+private theorem volume_debit_of_bounds
+    {out old source caps bands normalizedBands debit : ℝ≥0∞}
+    (hout : out ≤ old + caps) (hsource : old + bands ≤ source)
+    (hscale : bands = normalizedBands) (hmargin : caps + debit ≤ normalizedBands) :
+    out + debit ≤ source := by
+  have hsource' : old + normalizedBands ≤ source :=
+    (add_le_add_right (le_of_eq hscale.symm) old).trans hsource
+  exact (add_le_add_left hout debit).trans
+    ((le_of_eq (add_assoc old caps debit)).trans
+      ((add_le_add_right hmargin old).trans hsource'))
+
 theorem exists_finiteFullPreparedMetric_volume_debit_threshold (A : ℝ) (hA : 0 < A) :
     ∃ δV : ℝ, 0 < δV ∧ δV < 1 / 2 ∧
       ∀ {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -223,7 +234,6 @@ theorem exists_finiteFullPreparedMetric_volume_debit_threshold (A : ℝ) (hA : 0
     tsum_congr fun i => congrArg
       (fun q : ℝ => ENNReal.ofReal (2 * Real.pi / precision i) *
         ENNReal.ofReal (q ^ (-3 / 2 : ℝ))) (hscale i)
-  rw [hscale_sum] at hsource
   have hm : (∑' i : ι, capConst) + (Nat.card ι : ℝ≥0∞) * η ≤
       ∑' i : ι, ENNReal.ofReal (2 * Real.pi / precision i) * ENNReal.ofReal (Q ^ (-3 / 2 : ℝ)) := by
     rw [Nat.card_eq_fintype_card]
@@ -231,9 +241,7 @@ theorem exists_finiteFullPreparedMetric_volume_debit_threshold (A : ℝ) (hA : 0
       simp [tsum_fintype, nsmul_eq_mul]
     rw [he, ← ENNReal.tsum_add]
     exact ENNReal.tsum_le_tsum hmargin
-  apply (add_le_add_left hbase _).trans
-  rw [add_assoc]
-  exact (add_le_add_right hm _).trans hsource
+  exact volume_debit_of_bounds hbase hsource hscale_sum hm
 
 
 theorem exists_finiteFullPreparedMetric_volume_debit (A : ℝ) (hA : 0 < A) :

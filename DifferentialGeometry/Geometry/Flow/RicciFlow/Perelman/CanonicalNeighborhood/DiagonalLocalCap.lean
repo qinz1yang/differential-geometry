@@ -46,13 +46,28 @@ theorem exists_localCap_diagonal_slab
   have hwidth : (L + 1) - L < eps⁻¹ := by
     have heps1 : eps < 1 := hsmall.trans (by norm_num)
     have hi : 1 < eps⁻¹ := (one_lt_inv₀ heps).mpr heps1
-    linarith
+    simpa only [add_sub_cancel_left] using hi
   obtain ⟨K, tube, hK, ⟨core⟩, hpK, hKU, hmap, hdom, himage, hin, hout, hunion,
       hoverlap, hfront, hdisjoint⟩ := exists_projective_diagonal_slab_with_collar d p hp
-        (show L < L + 1 by linarith)
+        (lt_add_one L)
   obtain ⟨nk, _hcenter, _hsource, hneckmap, chain, hcount, hchain⟩ :=
     exists_orderedNeckChain_diagonal_tube S d hmetric heps hsmall p.1 L (L + 1) hL
-      (by linarith) hwidth
+      (lt_add_one L) hwidth
+  have htube_result : ∀ z : Cylinder,
+      tube z = d (cylinderDiagonalQuotientMap (z.1, L + z.2)) := by
+    intro z
+    simpa only [add_sub_cancel_left, one_mul] using hmap z
+  have hchain_result : ∀ i,
+      chain.centers i = d (cylinderDiagonalQuotientMap (p.1, L)) ∧
+      (∀ z : Cylinder, (chain.necks i).map z =
+        d (cylinderDiagonalQuotientMap (z.1, z.2 + L))) ∧
+      chain.lo i = 0 ∧ chain.hi i = 1 := by
+    intro i
+    obtain ⟨hc, hm, hlo, hhi⟩ := hchain i
+    have hmap_eq : ∀ z : Cylinder, (chain.necks i).map z = nk.map z :=
+      fun z => congrArg (fun e => e z) hm
+    refine ⟨hc, fun z => (hmap_eq z).trans (hneckmap z), hlo, ?_⟩
+    simpa only [add_sub_cancel_left] using hhi
   let V := d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L (L + 1)))
   let cap : LocalCap S eps (d (cylinderDiagonalQuotientMap p)) 0 U := {
     core := K
@@ -72,16 +87,7 @@ theorem exists_localCap_diagonal_slab
     chain := chain
     coreBoundaryMap := fun z => tube (z, 0)
     core_boundary_eq := fun _ => rfl }
-  refine ⟨cap, hK, rfl, ?_, hcount, ?_⟩
-  · intro z
-    have hh := hmap z
-    simpa only [add_sub_cancel_left, one_mul] using hh
-  · intro i
-    obtain ⟨hc, hm, hlo, hhi⟩ := hchain i
-    refine ⟨hc, ?_, hlo, ?_⟩
-    · intro z
-      exact (congrArg (fun e => e z) hm).trans (hneckmap z)
-    · simpa only [add_sub_cancel_left] using hhi
+  exact ⟨cap, hK, rfl, htube_result, hcount, hchain_result⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 

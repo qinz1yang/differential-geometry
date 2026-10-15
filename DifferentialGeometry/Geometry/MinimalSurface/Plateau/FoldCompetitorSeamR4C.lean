@@ -138,7 +138,8 @@ theorem exists_better_competitor_of_fold_seam_R4C
     have hn : ‖z‖ ≤ dist z (p : ℂ) + ‖(p : ℂ)‖ := by
       simpa only [dist_eq_norm, sub_add_cancel] using norm_add_le (z - (p : ℂ)) (p : ℂ)
     have hd := Metric.mem_closedBall.mp hz
-    linarith
+    exact hn.trans ((_root_.add_le_add hd (le_refl ‖(p : ℂ)‖)).trans
+      (by simpa only [add_comm] using hpR.le))
   have hconjB : ∀ z ∈ Metric.closedBall (p : ℂ) R, conj z ∈ Metric.closedBall (0 : ℂ) 1 := by
     intro z hz
     apply hHB
@@ -159,18 +160,14 @@ theorem exists_better_competitor_of_fold_seam_R4C
     hUr.congr fun z hz => hdeq₂ hz
   have hi_d : ∀ z ∈ closedHalfDisk p R, Function.Injective
       (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension d) (closedHalfDisk p R) z) := by
-    intro z hz a b hab
-    have hD := fold_mfderivWithin_congr_R4C (E := E) hdeq₁ hz
-    apply hi z hz
-    exact (congrArg (fun D : ℂ →L[ℝ] E => D a) hD).symm.trans
-      (hab.trans (congrArg (fun D : ℂ →L[ℝ] E => D b) hD))
+    intro z hz
+    exact (congrArg (fun D : ℂ →L[ℝ] E => Function.Injective D)
+      (fold_mfderivWithin_congr_R4C (E := E) hdeq₁ hz)).mpr (hi z hz)
   have hir_d : ∀ z ∈ closedHalfDisk p R, Function.Injective
       (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension d ∘ conj) (closedHalfDisk p R) z) := by
-    intro z hz a b hab
-    have hD := fold_mfderivWithin_congr_R4C (E := E) hdeq₂ hz
-    apply hir z hz
-    exact (congrArg (fun D : ℂ →L[ℝ] E => D a) hD).symm.trans
-      (hab.trans (congrArg (fun D : ℂ →L[ℝ] E => D b) hD))
+    intro z hz
+    exact (congrArg (fun D : ℂ →L[ℝ] E => Function.Injective D)
+      (fold_mfderivWithin_congr_R4C (E := E) hdeq₂ hz)).mpr (hir z hz)
   have heq₁_d : EqOn (diskExtension d) (U₀ ∘ ψ₁) (openHalfDisk p R) :=
     fun z hz => (hdeq₁ (hopenClosed hz)).trans (heq₁ hz)
   have heq₂_d : EqOn (diskExtension d ∘ conj) (U₀ ∘ ψ₂) (openHalfDisk p R) :=
@@ -184,8 +181,9 @@ theorem exists_better_competitor_of_fold_seam_R4C
     change (fun a b : E => a + b)
       (inwardConormalWithin g (diskExtension d) (closedHalfDisk p R) (p : ℂ))
       (inwardConormalWithin g (diskExtension d ∘ conj) (closedHalfDisk p R) (p : ℂ)) ≠ 0
-    rw [fold_conormal_congr_R4C g hdeq₁ hpmem, fold_conormal_congr_R4C g hdeq₂ hpmem]
-    exact hfold
+    exact fun hzero => hfold ((congrArg₂ (fun a b : E => a + b)
+      (fold_conormal_congr_R4C g hdeq₁ hpmem)
+      (fold_conormal_congr_R4C g hdeq₂ hpmem)).symm.trans hzero)
   -- chart 坐标下的 reparametrized fold flow
   obtain ⟨r, Y, Φ, hr0, hrR, hY, -, -, hΦ, hΦzero, hvelocity, hfix, hΦW, hneg⟩ :=
     exists_supported_flow_of_reparametrized_nonzero_fold g d U₀ ψ₁ ψ₂ hU₀ hconf₀ htension₀ hR
@@ -209,7 +207,8 @@ theorem exists_better_competitor_of_fold_seam_R4C
     intro z hz
     rw [← mfderivWithin_of_mem_nhds (hnhds z hz)]
     exact hir_d z (mem_of_mem_nhds (hnhds z hz))
-  have hpr : ‖(p : ℂ)‖ + r < 1 := by linarith
+  have hpr : ‖(p : ℂ)‖ + r < 1 :=
+    (_root_.add_le_add (le_refl ‖(p : ℂ)‖) hrR).trans_lt hpR
   -- R4B 的 local 面积引理（暴露 patch 外 `d' = d`），作用在 chart 盘 `d` 上
   obtain ⟨d', K', hd'Lip, hd'trace, hd'W, hd'out, hd'area⟩ :=
     exists_disk_area_lt_of_fold_divergence_neg_local_R4B g d hdLip Φ hΦ hΦzero Y hY hvelocity
@@ -225,7 +224,9 @@ theorem exists_better_competitor_of_fold_seam_R4C
       have h1 : ‖z‖ - ‖(p : ℂ)‖ ≤ ‖z - (p : ℂ)‖ := norm_sub_norm_le z (p : ℂ)
       change r ≤ dist z (p : ℂ)
       rw [dist_eq_norm]
-      linarith
+      apply le_trans ?_ h1
+      rw [hz1]
+      exact (le_sub_iff_add_le).2 (by simpa only [add_comm] using hpr.le)
     exact (diskExtension_coe d' q).trans (hd'out q hdist)
   -- 把 chart 里的改进贴回 `u`
   obtain ⟨v, A, hvLip, hvtrace, hvW, hvinner, hvouter, hvarea⟩ :=
@@ -260,7 +261,7 @@ theorem exists_better_competitor_of_fold_seam_R4C
     rw [dist_zero_right] at hlt
     exact absurd hz hlt.ne
   · rw [hvarea]
-    linarith
+    linarith only [hd'area, hdarea]
 
 /-- **面积极小 ⇒ seam 处 `η₊ + η₋ = 0`（chart 版）。**  `u` 对同 `diskTrace`、`range ⊆ W` 的
 metric-Lipschitz competitor 面积极小（`hmin`）时，`exists_better_competitor_of_fold_seam_R4C`

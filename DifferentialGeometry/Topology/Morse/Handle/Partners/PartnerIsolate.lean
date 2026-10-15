@@ -941,6 +941,184 @@ theorem exists_raise_between [SigmaCompactSpace M] (hf : MorseStrip I f a b)
     · exact Or.inl hc
     · exact Or.inr ⟨τ, hτ, q, hq, fun h => lt_irrefl _ h.2, ⟨by linarith, by linarith⟩, hτq⟩
 
+private theorem isolate_small_ball_bound {g : M → ℝ}
+    (D' : GradientLikeStrip I g a b crit) {δ : ℝ}
+    (hRδ : ∀ x hx, (D'.chart x hx).R ^ 2 < 2 * δ) :
+    ∀ x (hx : x ∈ crit), ∀ y ∈ D'.closedSmallBall x hx, |g y - g x| < δ := by
+  intro x hx y hy
+  obtain ⟨z, hz, rfl⟩ := hy
+  have hz' : morseNorm n z ≤ (D'.chart x hx).r₀ := hz
+  have hr₀R := D'.r₀_lt_R x hx
+  rw [(D'.chart x hx).hnorm z (hz'.trans hr₀R.le),
+    DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split,
+    add_sub_cancel_left]
+  have hsq :=
+    DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
+      (D'.chart x hx).hk z
+  have hmn := ModelField.morseNorm_nonneg (n := n) z
+  have h1 : morseNorm n z ^ 2 < 2 * δ := by
+    exact (pow_lt_pow_left₀ (hz'.trans_lt hr₀R) hmn two_ne_zero).trans (hRδ x hx)
+  rw [abs_lt]
+  constructor <;> linarith only [hsq, h1, sq_nonneg ‖posPart (D'.chart x hx).hk z‖,
+    sq_nonneg ‖negPart (D'.chart x hx).hk z‖]
+
+private theorem isolate_flow_agreement
+    (D : GradientLikeStrip I f a b crit) {g : M → ℝ}
+    (D' : GradientLikeStrip I g a b crit) {p q : M} (hq : q ∈ crit)
+    {ε δ T : ℝ} (hfs : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hε : 0 < ε) (hεδ : ε < δ)
+    (hgap1 : a < f p - 8 * δ) (hgap2 : f p + 8 * δ < f q) (hgap3 : f q + 8 * δ < b)
+    (hT : T = f q - f p - 2 * ε)
+    (hRq : 2 * ε ≤ (D.chart q hq).R ^ 2)
+    (hyrm : ∀ y ∈ (D.chart q hq).leftModelSphere ε, morseNorm n y < D.rm q hq)
+    (hdesc : ∀ y ∈ (D.chart q hq).leftModelSphere ε, ∀ s ∈ Icc 0 T,
+      ∀ x (hx : x ∈ crit), D.flow s ((D.chart q hq).χ y) ∉ D.closedSmallBall x hx)
+    (hsame : ∀ x, x ∉ D.closedSmallBalls → f x ∈ Icc a b →
+      (f x ∉ Ioo (f p + 5 * δ) (f q + 7 * δ / 2) ∨
+        ∃ t, (∀ s ∈ uIcc 0 t, f (D.flow s x) ∈ Ioo (f p + 4 * δ) (f q + 4 * δ)) ∧
+          D.flow t x ∈ D.smallBall q hq) →
+      g x = f x ∧ D'.V x = D.V x) :
+    (∀ y ∈ (D.chart q hq).leftModelSphere ε, ∀ s ∈ Icc 0 T,
+      f (D.flow s ((D.chart q hq).χ y)) = f q - ε - s) ∧
+    (∀ y ∈ (D.chart q hq).leftModelSphere ε, ∀ s ∈ Icc 0 T,
+      g (D.flow s ((D.chart q hq).χ y)) = f (D.flow s ((D.chart q hq).χ y)) ∧
+        D'.V (D.flow s ((D.chart q hq).χ y)) = D.V (D.flow s ((D.chart q hq).χ y))) ∧
+    (∀ y ∈ (D.chart q hq).leftModelSphere ε, ∀ s ∈ Icc 0 T,
+      D'.flow s ((D.chart q hq).χ y) = D.flow s ((D.chart q hq).χ y)) := by
+  have hδ : 0 < δ := hε.trans hεδ
+  have hT0 : 0 ≤ T := by rw [hT]; linarith only [hgap2, hεδ, hε]
+  have hA : ∀ y ∈ (D.chart q hq).leftModelSphere ε, ∀ s ∈ Icc 0 T,
+      f (D.flow s ((D.chart q hq).χ y)) = f q - ε - s := by
+    intro y hy s hs
+    have hfy := (D.chart q hq).f_chart_of_mem_leftModelSphere hRq hy
+    have := GradientLikeStrip.f_flow_eq_sub_of_avoid_uIcc (D := D) hfs (x := (D.chart q hq).χ y)
+      (T := T) (by rw [hfy]; constructor <;> linarith only [hgap1, hgap2, hgap3, hεδ, hε])
+      (by rw [hfy, hT]; constructor <;> linarith only [hgap1, hgap2, hgap3, hεδ, hε]) (by
+        intro s' hs' x hx hmem
+        rw [uIcc_of_le hT0] at hs'
+        exact hdesc y hy s' hs' x hx (D.smallBall_subset_closedSmallBall x hx hmem))
+      s (by rw [uIcc_of_le hT0]; exact hs)
+    rw [this, hfy]
+  have hback : ∀ y ∈ (D.chart q hq).leftModelSphere ε, ∃ s₁ ∈ Icc (-(ε + δ)) 0,
+      D.flow s₁ ((D.chart q hq).χ y) ∈ D.smallBall q hq := by
+    intro y hy
+    by_contra hcon
+    push Not at hcon
+    have hfy := (D.chart q hq).f_chart_of_mem_leftModelSphere hRq hy
+    have hav : ∀ s ∈ uIcc 0 (-(ε + δ)), ∀ x (hx : x ∈ crit),
+        D.flow s ((D.chart q hq).χ y) ∉ D.smallBall x hx := by
+      intro s hs x hx hmem
+      rw [uIcc_of_ge (neg_nonpos.mpr (add_nonneg hε.le hδ.le))] at hs
+      by_cases hxq : x = q
+      · subst hxq
+        exact hcon s hs hmem
+      · obtain ⟨z, hz, hzx⟩ := GradientLikeStrip.flow_mem_of_posPart_eq_zero (D := D) hq
+          (hyrm y hy) hy.1 hs.2
+        have hin : D.flow s ((D.chart q hq).χ y) ∈
+            (D.chart q hq).χ '' Metric.ball 0 (D.chart q hq).R' := by
+          rw [← hzx]
+          exact ⟨z, mem_ball_of_morseNorm_lt ((hz.1.trans_lt (hyrm y hy)).trans
+            (D.rm_lt_R' q hq)), rfl⟩
+        exact Set.disjoint_left.1 (D.disjoint x hx q hq hxq)
+          (D.smallBall_subset_image_ball x hx hmem) hin
+    have h1 := GradientLikeStrip.f_flow_eq_sub_of_avoid_uIcc (D := D) hfs
+      (x := (D.chart q hq).χ y) (T := -(ε + δ)) (by rw [hfy]; constructor <;> linarith only [hgap1, hgap2, hgap3, hεδ, hε])
+      (by rw [hfy]; constructor <;> linarith only [hgap1, hgap2, hgap3, hεδ, hε]) hav (-(ε + δ)) right_mem_uIcc
+    have h2 := GradientLikeStrip.f_flow_le_f_p_of_posPart_eq_zero (D := D) hq (hyrm y hy) hy.1
+      (t := -(ε + δ)) (neg_nonpos.mpr (add_nonneg hε.le hδ.le))
+    rw [h1, hfy] at h2
+    linarith only [h2, hδ]
+  have hB : ∀ y ∈ (D.chart q hq).leftModelSphere ε, ∀ s ∈ Icc 0 T,
+      g (D.flow s ((D.chart q hq).χ y)) = f (D.flow s ((D.chart q hq).χ y)) ∧
+        D'.V (D.flow s ((D.chart q hq).χ y)) = D.V (D.flow s ((D.chart q hq).χ y)) := by
+    intro y hy s hs
+    have hfz := hA y hy s hs
+    have hfy := (D.chart q hq).f_chart_of_mem_leftModelSphere hRq hy
+    refine hsame _ ((D.notMem_closedSmallBalls_iff).2 fun x hx =>
+      hdesc y hy s hs x hx) (by rw [hfz]; rw [hT] at hs; constructor <;> linarith only [hs.1, hs.2, hgap1, hgap3, hε, hδ]) ?_
+    by_cases h5 : f (D.flow s ((D.chart q hq).χ y)) ≤ f p + 5 * δ
+    · left
+      intro hmem
+      exact (not_lt_of_ge h5) hmem.1
+    · right
+      push Not at h5
+      obtain ⟨s₁, hs₁, hs₁b⟩ := hback y hy
+      refine ⟨-s + s₁, ?_, ?_⟩
+      · intro s' hs'
+        rw [D.flow_flow]
+        rw [uIcc_of_ge (by linarith only [hs₁.2, hs.1])] at hs'
+        by_cases hss : 0 ≤ s + s'
+        · rw [hA y hy (s + s') ⟨hss, (add_le_of_nonpos_right hs'.2).trans hs.2⟩]
+          rw [hfz] at h5
+          constructor <;> linarith only [h5, hs'.2, hss, hε, hδ]
+        · push Not at hss
+          have h1 := GradientLikeStrip.f_flow_le_f_p_of_posPart_eq_zero (D := D) hq (hyrm y hy)
+            hy.1 hss.le
+          have h2 := GradientLikeStrip.le_f_flow_of_nonpos (D := D) hfs ((D.chart q hq).χ y)
+            hss.le
+          rw [hfy] at h2
+          constructor <;> linarith only [h1, h2, hgap2, hεδ, hε, hδ]
+      · rw [D.flow_flow, show s + (-s + s₁) = s₁ by ring]
+        exact hs₁b
+  have hC : ∀ y ∈ (D.chart q hq).leftModelSphere ε, ∀ s ∈ Icc 0 T,
+      D'.flow s ((D.chart q hq).χ y) = D.flow s ((D.chart q hq).χ y) := by
+    intro y hy s hs
+    refine flow_eq_of_agree_along D D' fun s' hs' => (hB y hy s' ?_).2
+    rw [uIcc_of_le hs.1] at hs'
+    exact ⟨hs'.1, hs'.2.trans hs.2⟩
+  exact ⟨hA, hB, hC⟩
+
+private theorem isolate_critical_levels [DecidableEq M] {g : M → ℝ} {p q : M}
+    {fp fq δ : ℝ} (Critical : M → Prop) (hδ : 0 < δ)
+    (hgap1 : a < fp - 8 * δ) (hgap2 : fp + 8 * δ < fq) (hgap3 : fq + 8 * δ < b)
+    (hgp : g p = fp) (hgq : g q = fq)
+    (hcritmem : ∀ x, g x ∈ Ioo a b → Critical x → x ∈ crit)
+    (hval : ∀ x ∈ crit, x ≠ p → x ≠ q → g x < fp - 8 * δ ∨ fq + 2 * δ < g x) :
+    a < fp - 2 * δ ∧ fq + δ < b ∧
+      fp ∈ Ioo (fp - 2 * δ) (fq + δ) ∧ fq ∈ Ioo (fp - 2 * δ) (fq + δ) ∧ fp < fq ∧
+      (∀ x, g x = fp - 2 * δ ∨ g x = fq + δ → ¬ Critical x) ∧
+      (∀ x, g x ∈ Ioo (fp - 2 * δ) (fq + δ) → Critical x → x = p ∨ x = q) := by
+  have ha' : a < fp - 2 * δ := by linarith only [hgap1, hδ]
+  have hb' : fq + δ < b := by linarith only [hgap3, hδ]
+  have hpq : fp < fq := by linarith only [hgap2, hδ]
+  have hpL : fp - 2 * δ < fp := sub_lt_self _ (mul_pos (by norm_num) hδ)
+  have hqU : fq < fq + δ := lt_add_of_pos_right _ hδ
+  have hpU : fp < fq + δ := hpq.trans hqU
+  have hLq : fp - 2 * δ < fq := hpL.trans hpq
+  have hLU : fp - 2 * δ < fq + δ := hpL.trans hpU
+  have hlow : fp - 8 * δ < fp - 2 * δ := by linarith only [hδ]
+  have hhigh : fq + δ < fq + 2 * δ := by linarith only [hδ]
+  have hval' : ∀ x ∈ crit, x ≠ p → x ≠ q → g x < fp - 2 * δ ∨ fq + δ < g x :=
+    fun x hx hxp hxq => (hval x hx hxp hxq).imp
+      (fun h => h.trans hlow) (fun h => hhigh.trans h)
+  have hreg : ∀ x, g x = fp - 2 * δ ∨ g x = fq + δ → ¬ Critical x := by
+    intro x hx hc
+    have hxclosed : g x ∈ Icc (fp - 2 * δ) (fq + δ) := by
+      rcases hx with h | h
+      · rw [h]; exact ⟨le_rfl, hLU.le⟩
+      · rw [h]; exact ⟨hLU.le, le_rfl⟩
+    have hxab : g x ∈ Ioo a b :=
+      ⟨ha'.trans_le hxclosed.1, hxclosed.2.trans_lt hb'⟩
+    have hxc := hcritmem x hxab hc
+    by_cases hxp : x = p
+    · subst hxp
+      rw [hgp] at hx
+      exact hx.elim (ne_of_gt hpL) (ne_of_lt hpU)
+    by_cases hxq : x = q
+    · subst hxq
+      rw [hgq] at hx
+      exact hx.elim (ne_of_gt hLq) (ne_of_lt hqU)
+    exact (hval' x hxc hxp hxq).elim
+      (not_lt_of_ge hxclosed.1) (not_lt_of_ge hxclosed.2)
+  have honly : ∀ x, g x ∈ Ioo (fp - 2 * δ) (fq + δ) → Critical x → x = p ∨ x = q := by
+    intro x hx hc
+    have hxab : g x ∈ Ioo a b := ⟨ha'.trans hx.1, hx.2.trans hb'⟩
+    have hxc := hcritmem x hxab hc
+    by_contra hcon
+    push Not at hcon
+    exact (hval' x hxc hcon.1 hcon.2).elim
+      (not_lt_of_ge hx.1.le) (not_lt_of_ge hx.2.le)
+  exact ⟨ha', hb', ⟨hpL, hpU⟩, ⟨hLq, hqU⟩, hpq, hreg, honly⟩
+
 theorem exists_isolate_of_fine [SigmaCompactSpace M] [DecidableEq M] {p q : M}
     (h : isFinePartnerConfig I f a b p q) :
     ∃ g : M → ℝ, ModifiedWithin f a b g ∧ MorseStrip I g a b ∧
@@ -970,127 +1148,32 @@ theorem exists_isolate_of_fine [SigmaCompactSpace M] [DecidableEq M] {p q : M}
       obtain ⟨h1, h2⟩ := hsep x hx hxp hxq
       rcases le_or_gt (f x) (f p) with hle | hlt
       · left
-        rw [abs_sub_comm, abs_of_nonneg (by linarith only [hle])] at h1
-        linarith only [h1]
+        rw [abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr hle)] at h1
+        exact lt_sub_iff_add_lt'.mpr (lt_sub_iff_add_lt.mp h1)
       · right
         have hge : f q ≤ f x := by
           by_contra hcon
           exact hb ⟨hlt, lt_of_not_ge hcon⟩
-        rw [abs_of_nonneg (by linarith only [hge])] at h2
+        rw [abs_of_nonneg (sub_nonneg.mpr hge)] at h2
         linarith only [h2, hδ]
-  have hballg : ∀ x (hx : x ∈ crit), ∀ y ∈ D'.closedSmallBall x hx, |g y - g x| < δ := by
-    intro x hx y hy
-    obtain ⟨z, hz, rfl⟩ := hy
-    have hz' : morseNorm n z ≤ (D'.chart x hx).r₀ := hz
-    have hr₀R := D'.r₀_lt_R x hx
-    have hRle := (hchart x hx).2.2.2.1
-    have hRδ := hR x hx
-    have hr₀pos := (D'.chart x hx).hr₀
-    rw [(D'.chart x hx).hnorm z (hz'.trans hr₀R.le),
-      DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split,
-      add_sub_cancel_left]
-    have hsq :=
-      DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
-        (D'.chart x hx).hk z
-    have hmn := ModelField.morseNorm_nonneg (n := n) z
-    have h1 : morseNorm n z ^ 2 < 2 * δ := by
-      have : morseNorm n z < (D.chart x hx).R := (hz'.trans_lt hr₀R).trans_le hRle
-      exact (pow_lt_pow_left₀ this hmn two_ne_zero).trans hRδ
-    rw [abs_lt]
-    constructor <;> linarith only [hsq, h1, sq_nonneg ‖posPart (D'.chart x hx).hk z‖,
-      sq_nonneg ‖negPart (D'.chart x hx).hk z‖]
+  have hballg : ∀ x (hx : x ∈ crit), ∀ y ∈ D'.closedSmallBall x hx, |g y - g x| < δ :=
+    isolate_small_ball_bound D' fun x hx =>
+      (pow_le_pow_left₀ (D'.chart x hx).R_pos.le (hchart x hx).2.2.2.1 2).trans_lt (hR x hx)
   have hfpq : f p + 8 * δ < f q := hgap2
   obtain ⟨T, hT⟩ : ∃ T : ℝ, T = f q - f p - 2 * ε := ⟨_, rfl⟩
   rw [← hT] at hdesc
-  have hT0 : 0 ≤ T := by rw [hT]; linarith only [hgap2, hεδ, hε]
   have hrmq := hD q hq
   have hrmpos := D.rm_pos q hq
   have hrmR := (D.hrm q hq).2
   have hrmRsq : D.rm q hq ^ 2 ≤ (D.chart q hq).R ^ 2 := pow_le_pow_left₀ hrmpos.le hrmR 2
-  have hRq : 2 * ε ≤ (D.chart q hq).R ^ 2 := by linarith only [hrmRsq, hrmq.2.1, hε]
-  have hA : ∀ y ∈ (D.chart q hq).leftModelSphere ε, ∀ s ∈ Icc 0 T,
-      f (D.flow s ((D.chart q hq).χ y)) = f q - ε - s := by
-    intro y hy s hs
-    have hfy := (D.chart q hq).f_chart_of_mem_leftModelSphere hRq hy
-    have := GradientLikeStrip.f_flow_eq_sub_of_avoid_uIcc (D := D) hfs (x := (D.chart q hq).χ y)
-      (T := T) (by rw [hfy]; constructor <;> linarith only [hgap1, hgap2, hgap3, hεδ, hε])
-      (by rw [hfy, hT]; constructor <;> linarith only [hgap1, hgap2, hgap3, hεδ, hε]) (by
-        intro s' hs' x hx hmem
-        rw [uIcc_of_le hT0] at hs'
-        exact hdesc y hy s' hs' x hx (D.smallBall_subset_closedSmallBall x hx hmem))
-      s (by rw [uIcc_of_le hT0]; exact hs)
-    rw [this, hfy]
+  have hεrm : 2 * ε < D.rm q hq ^ 2 := by linarith only [hrmq.2.1, hε]
+  have hRq : 2 * ε ≤ (D.chart q hq).R ^ 2 := hεrm.le.trans hrmRsq
   have hyrm : ∀ y ∈ (D.chart q hq).leftModelSphere ε, morseNorm n y < D.rm q hq := by
     intro y hy
     have h1 := (D.chart q hq).morseNorm_sq_of_mem_leftModelSphere hy
-    exact lt_of_pow_lt_pow_left₀ 2 hrmpos.le (by rw [h1]; linarith only [hrmq.2.1, hε])
-  have hback : ∀ y ∈ (D.chart q hq).leftModelSphere ε, ∃ s₁ ∈ Icc (-(ε + δ)) 0,
-      D.flow s₁ ((D.chart q hq).χ y) ∈ D.smallBall q hq := by
-    intro y hy
-    by_contra hcon
-    push Not at hcon
-    have hfy := (D.chart q hq).f_chart_of_mem_leftModelSphere hRq hy
-    have hav : ∀ s ∈ uIcc 0 (-(ε + δ)), ∀ x (hx : x ∈ crit),
-        D.flow s ((D.chart q hq).χ y) ∉ D.smallBall x hx := by
-      intro s hs x hx hmem
-      rw [uIcc_of_ge (by linarith only [hε, hδ])] at hs
-      by_cases hxq : x = q
-      · subst hxq
-        exact hcon s hs hmem
-      · obtain ⟨z, hz, hzx⟩ := GradientLikeStrip.flow_mem_of_posPart_eq_zero (D := D) hq
-          (hyrm y hy) hy.1 hs.2
-        have hin : D.flow s ((D.chart q hq).χ y) ∈
-            (D.chart q hq).χ '' Metric.ball 0 (D.chart q hq).R' := by
-          rw [← hzx]
-          exact ⟨z, mem_ball_of_morseNorm_lt ((hz.1.trans_lt (hyrm y hy)).trans
-            (D.rm_lt_R' q hq)), rfl⟩
-        exact Set.disjoint_left.1 (D.disjoint x hx q hq hxq)
-          (D.smallBall_subset_image_ball x hx hmem) hin
-    have h1 := GradientLikeStrip.f_flow_eq_sub_of_avoid_uIcc (D := D) hfs
-      (x := (D.chart q hq).χ y) (T := -(ε + δ)) (by rw [hfy]; constructor <;> linarith only [hgap1, hgap2, hgap3, hεδ, hε])
-      (by rw [hfy]; constructor <;> linarith only [hgap1, hgap2, hgap3, hεδ, hε]) hav (-(ε + δ)) right_mem_uIcc
-    have h2 := GradientLikeStrip.f_flow_le_f_p_of_posPart_eq_zero (D := D) hq (hyrm y hy) hy.1
-      (t := -(ε + δ)) (by linarith only [hε, hδ])
-    rw [h1, hfy] at h2
-    linarith only [h2, hδ]
-  have hB : ∀ y ∈ (D.chart q hq).leftModelSphere ε, ∀ s ∈ Icc 0 T,
-      g (D.flow s ((D.chart q hq).χ y)) = f (D.flow s ((D.chart q hq).χ y)) ∧
-        D'.V (D.flow s ((D.chart q hq).χ y)) = D.V (D.flow s ((D.chart q hq).χ y)) := by
-    intro y hy s hs
-    have hfz := hA y hy s hs
-    have hfy := (D.chart q hq).f_chart_of_mem_leftModelSphere hRq hy
-    refine hsame _ ((D.notMem_closedSmallBalls_iff).2 fun x hx =>
-      hdesc y hy s hs x hx) (by rw [hfz]; rw [hT] at hs; constructor <;> linarith only [hs.1, hs.2, hgap1, hgap3, hε, hδ]) ?_
-    by_cases h5 : f (D.flow s ((D.chart q hq).χ y)) ≤ f p + 5 * δ
-    · left
-      intro hmem
-      linarith only [h5, hmem.1]
-    · right
-      push Not at h5
-      obtain ⟨s₁, hs₁, hs₁b⟩ := hback y hy
-      refine ⟨-s + s₁, ?_, ?_⟩
-      · intro s' hs'
-        rw [D.flow_flow]
-        rw [uIcc_of_ge (by linarith only [hs₁.2, hs.1])] at hs'
-        by_cases hss : 0 ≤ s + s'
-        · rw [hA y hy (s + s') ⟨hss, by linarith only [hs'.2, hs.2]⟩]
-          rw [hfz] at h5
-          constructor <;> linarith only [h5, hs'.2, hss, hε, hδ]
-        · push Not at hss
-          have h1 := GradientLikeStrip.f_flow_le_f_p_of_posPart_eq_zero (D := D) hq (hyrm y hy)
-            hy.1 hss.le
-          have h2 := GradientLikeStrip.le_f_flow_of_nonpos (D := D) hfs ((D.chart q hq).χ y)
-            hss.le
-          rw [hfy] at h2
-          constructor <;> linarith only [h1, h2, hgap2, hεδ, hε, hδ]
-      · rw [D.flow_flow, show s + (-s + s₁) = s₁ by ring]
-        exact hs₁b
-  have hC : ∀ y ∈ (D.chart q hq).leftModelSphere ε, ∀ s ∈ Icc 0 T,
-      D'.flow s ((D.chart q hq).χ y) = D.flow s ((D.chart q hq).χ y) := by
-    intro y hy s hs
-    refine flow_eq_of_agree_along D D' fun s' hs' => (hB y hy s' ?_).2
-    rw [uIcc_of_le hs.1] at hs'
-    exact ⟨hs'.1, hs'.2.trans hs.2⟩
+    exact lt_of_pow_lt_pow_left₀ 2 hrmpos.le (by rw [h1]; exact hεrm)
+  obtain ⟨hA, hB, hC⟩ := isolate_flow_agreement D D' hq hfs hε hεδ
+    hgap1 hgap2 hgap3 hT hRq hyrm hdesc hsame
   have hw : ∀ t : ℝ, (fun i => circ2 t (Fin.cast hkq i)) ≠ 0 := by
     intro t h0
     have h1 : Real.cos (2 * Real.pi * t) = 0 := by
@@ -1131,7 +1214,8 @@ theorem exists_isolate_of_fine [SigmaCompactSpace M] [DecidableEq M] {p q : M}
     have h1 := hA y hy _ hcT
     have h2 := (hB y hy _ hcT).1
     rw [hyt]
-    constructor <;> linarith only [h1, h2]
+    have hflev := h1.trans (sub_sub_cancel (f q - ε) c)
+    exact ⟨hflev, h2.trans hflev⟩
   have hγcont : Continuous γ := by
     rw [hγ]
     exact (isLevelLoop_leftLoop hfs D hq hkq hε hRq (by linarith only [hgap1, hδ, hc1, hε]) hc2
@@ -1145,7 +1229,7 @@ theorem exists_isolate_of_fine [SigmaCompactSpace M] [DecidableEq M] {p q : M}
     refine meetsRightOnce_transfer hfs D D' hp hp (hchart p hp).1 (hchart p hp).2.1
       (hchart p hp).2.2.2.1 hgp hε ?_ hc1 (by linarith only [hc2, hgap3, hε, hδ]) (fun t => (hlevγ t).1)
       (fun t s hs x hx => (hflowγ t s hs).2 x hx)
-      (fun t => (hflowγ t _ ⟨by linarith only [hc1], le_rfl⟩).1) hmeet
+      (fun t => (hflowγ t _ ⟨sub_nonneg.mpr hc1, le_rfl⟩).1) hmeet
     rw [hfarp.1]
     have := pow_le_pow_left₀ hrmppos.le hrmpR 2
     linarith only [this, hrmp.2.1, hε]
@@ -1161,10 +1245,13 @@ theorem exists_isolate_of_fine [SigmaCompactSpace M] [DecidableEq M] {p q : M}
   have hε''pos : 0 < ε'' := by rw [hε'']; linarith only [hm0, hε']
   have hε''lt : ε'' < ε' := by rw [hε'']; linarith only [hm2]
   have hmε'' : m < 2 * ε'' := by rw [hε'']; linarith only [hm2]
+  have hε''ε : ε'' ≤ ε := hε''lt.le.trans hε'ε
+  have hr₀p'' : (D'.chart p hp).r₀ ^ 2 < 2 * ε'' := hmp.trans_lt hmε''
+  have hr₀q'' : (D'.chart q hq).r₀ ^ 2 < 2 * ε'' := hmq.trans_lt hmε''
   have hS3 : (∀ t, descendsFreely D' (c - (g p + ε'')) (γ t)) ∧
       meetsRightOnce D' p hp ε'' c γ :=
-    meetsRightOnce_of_le hgs D' hp (ε := ε) (ε' := ε'') (c := c) hε''pos (by linarith only [hε''lt, hε'ε])
-    (by linarith only [hmp, hmε'']) (by rw [hfarp.2]; linarith only [hrmp.2.1, hε]) (by rw [hgp]; exact hc1) (by linarith only [hc2, hgap3, hε, hδ])
+    meetsRightOnce_of_le hgs D' hp (ε := ε) (ε' := ε'') (c := c) hε''pos hε''ε
+    hr₀p'' (by rw [hfarp.2]; linarith only [hrmp.2.1, hε]) (by rw [hgp]; exact hc1) (by linarith only [hc2, hgap3, hε, hδ])
     (by
       intro x hx hxp y hy hmem
       have hb := hballg x hx y hy
@@ -1186,12 +1273,10 @@ theorem exists_isolate_of_fine [SigmaCompactSpace M] [DecidableEq M] {p q : M}
       refine (hflowγ t s hs).2 x hx ⟨z, ?_, by rw [← hzx, (hchart x hx).1]⟩
       exact (show morseNorm n z ≤ (D'.chart x hx).r₀ from hz).trans (hchart x hx).2.2.1)
     hmeet'
-  have hε''ε : ε'' ≤ ε := by linarith only [hε''lt, hε'ε]
-  have hr₀q'' : (D'.chart q hq).r₀ ^ 2 < 2 * ε'' := by linarith only [hmq, hmε'']
   have hR'q : 2 * ε < (D'.chart q hq).R' ^ 2 := by
     rw [(hchart q hq).2.2.2.2.1]
     have := pow_lt_pow_left₀ (D.chart q hq).hRR' (D.chart q hq).R_pos.le two_ne_zero
-    linarith only [this, hRq]
+    exact hRq.trans_lt this
   have hS2 := leftLoop_eq_of_le D' hq hkq' (ε := ε) (ε' := ε'') (c := c) hε''pos hε''ε
     hr₀q'' hR'q
     (by
@@ -1213,29 +1298,9 @@ theorem exists_isolate_of_fine [SigmaCompactSpace M] [DecidableEq M] {p q : M}
     exact hS3.2
   have hcritIoo : ∀ x, g x ∈ Ioo a b → DifferentialGeometry.Topology.Morse.IsCriticalPointAt I g x → x ∈ crit := fun x hx hc =>
     (hcritg' x).2 ⟨hx, hc⟩
-  have hreg : ∀ x, g x = f p - 2 * δ ∨ g x = f q + δ → ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I g x := by
-    intro x hx hc
-    have hxab : g x ∈ Ioo a b := by
-      rcases hx with h | h <;> rw [h] <;> constructor <;> linarith only [hgap1, hgap2, hgap3, hδ]
-    have hxc := hcritIoo x hxab hc
-    by_cases hxp : x = p
-    · subst hxp
-      rw [hgp] at hx
-      rcases hx with h | h <;> linarith only [h, hgap2, hδ]
-    by_cases hxq : x = q
-    · subst hxq
-      rw [hgq] at hx
-      rcases hx with h | h <;> linarith only [h, hgap2, hδ]
-    rcases hval x hxc hxp hxq with h | h <;> rcases hx with h' | h' <;> linarith only [h, h', hgap2, hδ]
-  have honly : ∀ x, g x ∈ Ioo (f p - 2 * δ) (f q + δ) → DifferentialGeometry.Topology.Morse.IsCriticalPointAt I g x → x = p ∨ x = q := by
-    intro x hx hc
-    have hxab : g x ∈ Ioo a b := ⟨by linarith only [hx.1, hgap1, hδ], by linarith only [hx.2, hgap3, hδ]⟩
-    have hxc := hcritIoo x hxab hc
-    by_contra hcon
-    push Not at hcon
-    rcases hval x hxc hcon.1 hcon.2 with h | h
-    · linarith only [h, hx.1, hδ]
-    · linarith only [h, hx.2, hδ]
+  obtain ⟨ha', hb', hpb, hqb, hpq, hreg, honly⟩ :=
+    isolate_critical_levels (fun x => DifferentialGeometry.Topology.Morse.IsCriticalPointAt I g x)
+      hδ hgap1 hgap2 hgap3 hgp hgq hcritIoo hval
   have hother : ∀ x (hx : x ∈ crit), x ≠ p → x ≠ q → ∀ y ∈ D'.smallBall x hx,
       g y ∉ Icc (f p - 2 * δ) (f q + δ) := by
     intro x hx hxp hxq y hy hmem
@@ -1245,12 +1310,14 @@ theorem exists_isolate_of_fine [SigmaCompactSpace M] [DecidableEq M] {p q : M}
     · linarith only [h, hmem.1, hb.2, hδ]
     · linarith only [h, hmem.2, hb.1, hδ]
   have hpair := isCancellingPair_of_ambient hg D' hcritg' hp hq hkp' hkq'
-    (a' := f p - 2 * δ) (b' := f q + δ) (by linarith only [hgap1, hδ]) (by linarith only [hgap3, hδ]) hreg
-    (by rw [hgp]; constructor <;> linarith only [hgap2, hδ]) (by rw [hgq]; constructor <;> linarith only [hgap2, hδ])
-    (by rw [hgp, hgq]; linarith only [hgap2, hδ]) honly hother hε''pos
-    ⟨by linarith only [hmp, hmε''], by linarith only [hε''lt, hcp.2], by linarith only [hmq, hmε''], by linarith only [hε''lt, hcq.2]⟩
-    (by rw [hgp]; linarith only [hc1, hε''lt, hε'ε]) (by rw [hgq]; linarith only [hc2, hε''lt, hε'ε]) hmeetF
-  exact ⟨g, hmod, hg, hcritg, hidxg, f p - 2 * δ, f q + δ, by linarith only [hgap1, hδ], by linarith only [hgap3, hδ], hreg, hpair⟩
+    (a' := f p - 2 * δ) (b' := f q + δ) ha' hb' hreg
+    (by rw [hgp]; exact hpb) (by rw [hgq]; exact hqb)
+    (by rw [hgp, hgq]; exact hpq) honly hother hε''pos
+    ⟨hr₀p'', (mul_lt_mul_of_pos_left hε''lt (by norm_num)).trans hcp.2,
+      hr₀q'', (mul_lt_mul_of_pos_left hε''lt (by norm_num)).trans hcq.2⟩
+    (by rw [hgp]; linarith only [hc1, hε''lt, hε'ε])
+    (by rw [hgq]; linarith only [hc2, hε''lt, hε'ε]) hmeetF
+  exact ⟨g, hmod, hg, hcritg, hidxg, f p - 2 * δ, f q + δ, ha', hb', hreg, hpair⟩
 
 theorem exists_isolate_partner [SigmaCompactSpace M] [DecidableEq M] {p q : M}
     (h : isPartnerConfig I f a b p q) :

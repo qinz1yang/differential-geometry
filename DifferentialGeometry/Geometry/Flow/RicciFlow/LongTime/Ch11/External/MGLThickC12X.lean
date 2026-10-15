@@ -147,8 +147,10 @@ theorem exists_thick_uniformization_C12X :
     funext (normalizedUniversalCoverProjectiveQuotientHomeomorph_apply_mk
       g H.complete (-1 / 4) hκ o hsec i)
   have he : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (e ∘ π[σ.range]) :=
-    hproj.symm ▸
-      normalizedUniversalCoverProjection_isLocalDiffeomorph g H.complete (-1 / 4) hκ o hsec i
+    Eq.ndrec (motive := fun f : HUpper 3 → H.Carrier =>
+      IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ f)
+      (normalizedUniversalCoverProjection_isLocalDiffeomorph g H.complete (-1 / 4) hκ o hsec i)
+      hproj.symm
   have hmetric : ∀ (p : HUpper 3) (v w : TangentSpace (𝓡 3) p),
       H.metric.inner ((e ∘ π[σ.range]) p)
         (mfderiv (𝓡 3) (𝓡 3) (e ∘ π[σ.range]) p v)
@@ -160,7 +162,14 @@ theorem exists_thick_uniformization_C12X :
     have hinner :=
       normalizedUniversalCoverProjection_inner g H.complete (-1 / 4) hκ o hsec i p v w
     norm_num only at hinner
-    exact hproj.symm ▸ hinner
+    exact Eq.ndrec (motive := fun f : HUpper 3 → H.Carrier =>
+      H.metric.inner (f p)
+        (mfderiv (𝓡 3) (𝓡 3) f p v)
+        (mfderiv (𝓡 3) (𝓡 3) f p w) =
+      4 * Hyperboloid.riemannianMetric.inner ((Hyperboloid.hUpperDiffeomorph 3) p)
+        (mfderiv (𝓡 3) (𝓡 3) (Hyperboloid.hUpperDiffeomorph 3) p v)
+        (mfderiv (𝓡 3) (𝓡 3) (Hyperboloid.hUpperDiffeomorph 3) p w))
+      hinner hproj.symm
   have htf : ∀ a : σ.range, IsOfFinOrder a → a = 1 := fun a ha =>
     (projective_range_normalizedUniversalCoverDeckRepresentation_isOfFinOrder_iff_eq_one
       g H.complete (-1 / 4) hκ o hsec i a).mp ha

@@ -71,29 +71,27 @@ theorem divergence_nonpos_of_localMax
   have hG (j : Fin d) : DifferentiableAt ℝ
       (fun y => fderiv ℝ u y (EuclideanSpace.single j 1)) x :=
     hD.clm_apply (differentiableAt_const _)
-  have hflux (i : Fin d) :
-      fderiv ℝ (fun y => DeGiorgi.matMulE (a y) (DeGiorgi.smoothGradField u y) i) x
-        (EuclideanSpace.single i 1) =
-        ∑ j, a x i j * fderiv ℝ (fderiv ℝ u) x
-          (EuclideanSpace.single i 1) (EuclideanSpace.single j 1) := by
-    change fderiv ℝ (fun y => ∑ j, a y i j *
-      fderiv ℝ u y (EuclideanSpace.single j 1)) x (EuclideanSpace.single i 1) = _
-    rw [fderiv_fun_sum (fun j _ => (ha i j).fun_mul (hG j))]
-    simp only [sum_apply]
-    apply Finset.sum_congr rfl
-    intro j _
-    rw [fderiv_fun_mul (ha i j) (hG j),
-      fderiv_clm_apply hD (differentiableAt_const _)]
-    simp only [add_apply, smul_apply, smul_eq_mul, fderiv_const_apply,
-      ContinuousLinearMap.comp_zero, zero_add, ContinuousLinearMap.flip_apply,
-      hm.fderiv_eq_zero, zero_apply, zero_mul, mul_zero, add_zero]
-  have heq : (∑ i, fderiv ℝ
-      (fun y => DeGiorgi.matMulE (a y) (DeGiorgi.smoothGradField u y) i) x
-        (EuclideanSpace.single i 1)) = matrixLap (a x) (fderiv ℝ (fderiv ℝ u) x) := by
-    simp_rw [hflux]
-    simp only [matrixLap, EuclideanSpace.basisFun_apply, smul_eq_mul]
-  rw [heq]
-  exact matrixLap_fderiv_nonpos_of_localMax hu hm (a x) hpos
+  have hH (j : Fin d) :
+      fderiv ℝ (fun y => fderiv ℝ u y (EuclideanSpace.single j 1)) x =
+        (fderiv ℝ (fderiv ℝ u) x).flip (EuclideanSpace.single j 1) := by
+    rw [fderiv_clm_apply hD (differentiableAt_const _)]
+    simp only [fderiv_const_apply, ContinuousLinearMap.comp_zero, zero_add]
+  have hprod (i j : Fin d) :
+      fderiv ℝ (fun y => a y i j * fderiv ℝ u y (EuclideanSpace.single j 1)) x =
+        a x i j • (fderiv ℝ (fderiv ℝ u) x).flip (EuclideanSpace.single j 1) := by
+    rw [fderiv_fun_mul (ha i j) (hG j), hH j, hm.fderiv_eq_zero]
+    simp only [zero_apply, zero_smul, add_zero]
+  refine le_of_eq_of_le ?_ (matrixLap_fderiv_nonpos_of_localMax hu hm (a x) hpos)
+  simp only [matrixLap, EuclideanSpace.basisFun_apply, smul_eq_mul]
+  apply Finset.sum_congr rfl
+  intro i _
+  change fderiv ℝ (fun y => ∑ j, a y i j *
+    fderiv ℝ u y (EuclideanSpace.single j 1)) x (EuclideanSpace.single i 1) = _
+  rw [fderiv_fun_sum (fun j _ => (ha i j).fun_mul (hG j))]
+  simp only [sum_apply]
+  exact Finset.sum_congr rfl (fun j _ => by
+    rw [hprod i j]
+    rfl)
 
 end DifferentialGeometry.Analysis
 

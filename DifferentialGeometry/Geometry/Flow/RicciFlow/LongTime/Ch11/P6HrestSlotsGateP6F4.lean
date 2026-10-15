@@ -463,8 +463,9 @@ theorem hrestP_of_slots_gate_P6F4 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hφ : StrictMono φ := hψ.comp fun a b hab => Nat.add_lt_add_right hab 1
   have hφt : Tendsto φ atTop atTop := hφ.tendsto_atTop
   have hφk : ∀ k : ℕ, (k : ℝ) + 1 ≤ (φ k : ℝ) := fun k => by
-    have := hψ.id_le (k + 1)
-    exact_mod_cast this
+    have hk : ((k + 1 : ℕ) : ℝ) ≤ (ψ (k + 1) : ℝ) :=
+      Nat.cast_le.mpr (hψ.id_le (k + 1))
+    simpa only [Nat.cast_add, Nat.cast_one] using hk
   have hlate' : ∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno (φ k) : ℝ) := fun k =>
     (hφk k).trans ((le_add_of_nonneg_right zero_le_one).trans (hlate (φ k)))
   have hRr' : ∀ k : ℕ, (k : ℝ) + 1 ≤ R (φ k) := fun k =>

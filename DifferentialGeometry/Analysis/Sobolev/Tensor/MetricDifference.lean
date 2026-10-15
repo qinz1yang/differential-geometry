@@ -44,6 +44,121 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
+private lemma norm_iteratedFDeriv_mul_le_uniform_three
+    (f g : E → ℝ) (s : Set E) (hs : IsOpen s)
+    (hf : ContDiffOn ℝ ∞ f s) (hg : ContDiffOn ℝ ∞ g s)
+    (P R : ℝ) (hP : 0 ≤ P) (hR : 0 ≤ R)
+    (x : E) (hx : x ∈ s)
+    (hf_bound : ∀ l : ℕ, l ≤ 3 → ‖iteratedFDerivWithin ℝ l f s x‖ ≤ P)
+    (hg_bound : ∀ l : ℕ, l ≤ 3 → ‖iteratedFDerivWithin ℝ l g s x‖ ≤ R)
+    (j : ℕ) (hj : j ≤ 3) :
+    ‖iteratedFDeriv ℝ j (fun z => f z * g z) x‖ ≤
+      ∑ q ∈ Finset.range 4,
+        ∑ l ∈ Finset.range (q + 1), (q.choose l : ℝ) * P * R := by
+  have hLeib := norm_iteratedFDerivWithin_mul_le
+    (𝕜 := ℝ) (f := f) (g := g) (n := j) hf hg
+    (hs.uniqueDiffOn (𝕜 := ℝ)) hx (by exact_mod_cast le_top)
+  rw [iteratedFDerivWithin_of_isOpen (𝕜 := ℝ)
+    (f := fun z => f z * g z) j hs hx] at hLeib
+  have hterm : ∀ l ∈ Finset.range (j + 1),
+      (j.choose l : ℝ) * ‖iteratedFDerivWithin ℝ l f s x‖ *
+          ‖iteratedFDerivWithin ℝ (j - l) g s x‖ ≤
+        (j.choose l : ℝ) * P * R := by
+    intro l hl
+    have hlj : l ≤ j := Nat.le_of_lt_succ (Finset.mem_range.mp hl)
+    have hchoose : 0 ≤ (j.choose l : ℝ) := Nat.cast_nonneg _
+    exact mul_le_mul
+      (mul_le_mul_of_nonneg_left (hf_bound l (hlj.trans hj)) hchoose)
+      (hg_bound (j - l) ((Nat.sub_le j l).trans hj))
+      (norm_nonneg _) (mul_nonneg hchoose hP)
+  exact hLeib.trans ((Finset.sum_le_sum hterm).trans
+    (Finset.single_le_sum
+      (f := fun q : ℕ =>
+        ∑ l ∈ Finset.range (q + 1), (q.choose l : ℝ) * P * R)
+      (fun q _ => Finset.sum_nonneg fun l _ =>
+        mul_nonneg (mul_nonneg (Nat.cast_nonneg _) hP) hR)
+      (Finset.mem_range.mpr (Nat.lt_succ_of_le hj))))
+
+omit [BoundarylessManifold I M] in
+private lemma metricDifference_raw_chart_derivative_le
+    (gBase g : SmoothRiemannianMetric I M)
+    (α : M) (a c : Fin (Module.finrank ℝ E))
+    (Q : ℝ) (hQ : 0 ≤ Q)
+    (hseq : ∀ m : ℕ, m ≤ 3 → ∀ x ∈ tsupport
+      ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
+      ‖iteratedFDeriv ℝ m (chartGramOnE (I := I) g α a c)
+        (extChartAt I α x)‖ ≤ Q)
+    (hbase : ∀ m : ℕ, m ≤ 3 → ∀ x ∈ tsupport
+      ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
+      ‖iteratedFDeriv ℝ m (chartGramOnE (I := I) gBase α a c)
+        (extChartAt I α x)‖ ≤ Q)
+    (m : ℕ) (hm : m ≤ 3) (y : EuclN)
+    (hyK : y ∈ chartPouKernel (I := I) (M := M) α) :
+    ‖iteratedFDeriv ℝ m
+      (tensorComponentEuclideanChart (I := I) (M := M) gBase 0 2
+        (metricDifferenceCcTensor (I := I) (M := M) gBase g) α
+        (![] : Fin 0 → Fin (Module.finrank ℝ E)) ![a, c]) y‖ ≤
+      ∑ q ∈ Finset.range 4,
+        ‖((toEuclidean (E := E)).symm : EuclN →L[ℝ] E)‖ ^ q * (Q + Q) := by
+  classical
+  let e : E ≃L[ℝ] EuclN := toEuclidean (E := E)
+  let T : SmoothCcTensor gBase 0 2 :=
+    metricDifferenceCcTensor (I := I) (M := M) gBase g
+  rw [chartPouKernel] at hyK
+  obtain ⟨z, ⟨x, hx, hxz⟩, hzy⟩ := hyK
+  have hcoord : e.symm y = extChartAt I α x := by
+    calc
+      e.symm y = e.symm (toEuclidean (E := E) z) := by rw [hzy]
+      _ = z := e.symm_apply_apply z
+      _ = extChartAt I α x := hxz.symm
+  have hx_source : x ∈ (extChartAt I α).source := by
+    rw [extChartAt_source]
+    exact chartAtlasPOU_isSubordinate (I := I) (M := M) α hx
+  have hx_int : extChartAt I α x ∈ interior (extChartAt I α).target :=
+    extChartAt_target_subset_interior_of_boundaryless (I := I) α
+      ((extChartAt I α).map_source hx_source)
+  have hy_int : e.symm y ∈ interior (extChartAt I α).target := by rwa [hcoord]
+  have hbridge := norm_iteratedFDeriv_rawPullR_le_iteratedFDerivWithin_rawCompOnE
+    (I := I) (M := M) gBase T α ![a, c] m hy_int
+  have hrawComp :
+      ‖iteratedFDerivWithin ℝ m
+        (tensorChartComponentOnModel (I := I) (M := M) gBase T α ![a, c])
+        (interior (extChartAt I α).target) (e.symm y)‖ ≤ Q + Q := by
+    have heq := gramDiff_eqOn (I := I) (M := M) gBase g gBase α a c
+    change Set.EqOn
+      (fun w : E => chartGramOnE (I := I) g α a c w -
+        chartGramOnE (I := I) gBase α a c w)
+      (tensorChartComponentOnModel (I := I) (M := M) gBase T α ![a, c])
+      (interior (extChartAt I α).target) at heq
+    rw [← iteratedFDerivWithin_congr (𝕜 := ℝ) heq hy_int m]
+    rw [iteratedFDerivWithin_of_isOpen (𝕜 := ℝ) m isOpen_interior hy_int]
+    have hseq_cd : ContDiffAt ℝ ∞
+        (chartGramOnE (I := I) g α a c) (e.symm y) :=
+      ((chartGramOnE_contDiffOn (I := I) g α a c).mono
+        interior_subset).contDiffAt (isOpen_interior.mem_nhds hy_int)
+    have hbase_cd : ContDiffAt ℝ ∞
+        (chartGramOnE (I := I) gBase α a c) (e.symm y) :=
+      ((chartGramOnE_contDiffOn (I := I) gBase α a c).mono
+        interior_subset).contDiffAt (isOpen_interior.mem_nhds hy_int)
+    change ‖iteratedFDeriv ℝ m
+      (chartGramOnE (I := I) g α a c - chartGramOnE (I := I) gBase α a c)
+      (e.symm y)‖ ≤ Q + Q
+    rw [iteratedFDeriv_sub_apply
+      (hseq_cd.of_le (by exact_mod_cast le_top))
+      (hbase_cd.of_le (by exact_mod_cast le_top))]
+    refine (norm_sub_le _ _).trans (add_le_add ?_ ?_)
+    · rw [hcoord]
+      exact hseq m hm x hx
+    · rw [hcoord]
+      exact hbase m hm x hx
+  exact hbridge.trans
+    ((mul_le_mul_of_nonneg_left hrawComp (pow_nonneg (norm_nonneg _) m)).trans
+      (Finset.single_le_sum
+        (f := fun q : ℕ => ‖(e.symm : EuclN →L[ℝ] E)‖ ^ q * (Q + Q))
+        (fun q _ => mul_nonneg (pow_nonneg (norm_nonneg _) q) (add_nonneg hQ hQ))
+        (Finset.mem_range.mpr (Nat.lt_succ_of_le hm))))
+
 omit [BoundarylessManifold I M] in
 theorem metricDifference_chart_derivative_uniform_bound
     {ι : Type*}
@@ -61,7 +176,6 @@ theorem metricDifference_chart_derivative_uniform_bound
             (metricDifferenceCcTensor (I := I) (M := M) gBase (gSeq k))
             α (![] : Fin 0 → Fin (Module.finrank ℝ E)) Jdx) y‖ ≤ C := by
   classical
-  let e : E ≃L[ℝ] EuclN := toEuclidean (E := E)
   obtain ⟨B₀, hB₀⟩ :=
     metricCovDerivNorm_bddOn (I := I) isCompact_univ 0 gBase gBase
   obtain ⟨B₁, hB₁⟩ :=
@@ -191,13 +305,6 @@ theorem metricDifference_chart_derivative_uniform_bound
         intro z hz
         rw [hraw_def, chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hz]
         rfl
-      have hLeib := norm_iteratedFDerivWithin_mul_le
-        (𝕜 := ℝ) (f := ρ) (g := raw) (n := j) hρ_cd hraw_cd
-        ((chartTargetEuclid_isOpen (I := I) (M := M) α).uniqueDiffOn (𝕜 := ℝ)) hyT
-        (by exact_mod_cast le_top)
-      rw [iteratedFDerivWithin_of_isOpen (𝕜 := ℝ)
-        (f := fun z => ρ z * raw z) j
-        (chartTargetEuclid_isOpen (I := I) (M := M) α) hyT] at hLeib
       have hraw_bound : ∀ m : ℕ, m ≤ 3 →
           ‖iteratedFDerivWithin ℝ m raw
             (chartTargetEuclid (I := I) (M := M) α) y‖ ≤ R := by
@@ -212,112 +319,22 @@ theorem metricDifference_chart_derivative_uniform_bound
           rw [hraw_def, chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hz]
           rfl
         rw [(Filter.EventuallyEq.iteratedFDeriv ℝ hraw_ev m).self_of_nhds]
-        rw [chartPouKernel] at hyK
-        obtain ⟨z, ⟨x, hx, hxz⟩, hzy⟩ := hyK
-        have hcoord : e.symm y = extChartAt I α x := by
-          calc
-            e.symm y =
-                e.symm (toEuclidean (E := E) z) := by rw [hzy]
-            _ = z := e.symm_apply_apply z
-            _ = extChartAt I α x := hxz.symm
-        have hx_source : x ∈ (extChartAt I α).source := by
-          rw [extChartAt_source]
-          exact chartAtlasPOU_isSubordinate (I := I) (M := M) α hx
-        have hx_int : extChartAt I α x ∈ interior (extChartAt I α).target :=
-          extChartAt_target_subset_interior_of_boundaryless (I := I) α
-            ((extChartAt I α).map_source hx_source)
-        have hy_int : e.symm y ∈
-            interior (extChartAt I α).target := by rwa [hcoord]
-        have hbridge :=
-          norm_iteratedFDeriv_rawPullR_le_iteratedFDerivWithin_rawCompOnE
-            (I := I) (M := M) gBase T α ![a, c] m hy_int
-        have hrawComp :
-            ‖iteratedFDerivWithin ℝ m
-              (tensorChartComponentOnModel (I := I) (M := M) gBase T α ![a, c])
-              (interior (extChartAt I α).target)
-              (e.symm y)‖ ≤ Q + Q := by
-          have heq := gramDiff_eqOn (I := I) (M := M)
-            gBase (gSeq k) gBase α a c
-          change Set.EqOn
-            (fun w : E => chartGramOnE (I := I) (gSeq k) α a c w -
-              chartGramOnE (I := I) gBase α a c w)
-            (tensorChartComponentOnModel (I := I) (M := M) gBase T α ![a, c])
-            (interior (extChartAt I α).target) at heq
-          rw [← iteratedFDerivWithin_congr (𝕜 := ℝ) heq hy_int m]
-          rw [iteratedFDerivWithin_of_isOpen (𝕜 := ℝ) m isOpen_interior hy_int]
-          have hseq : ContDiffAt ℝ ∞
-              (chartGramOnE (I := I) (gSeq k) α a c)
-              (e.symm y) :=
-            ((chartGramOnE_contDiffOn (I := I) (gSeq k) α a c).mono
-              interior_subset).contDiffAt (isOpen_interior.mem_nhds hy_int)
-          have hbasecd : ContDiffAt ℝ ∞
-              (chartGramOnE (I := I) gBase α a c)
-              (e.symm y) :=
-            ((chartGramOnE_contDiffOn (I := I) gBase α a c).mono
-              interior_subset).contDiffAt (isOpen_interior.mem_nhds hy_int)
-          change ‖iteratedFDeriv ℝ m
-            (chartGramOnE (I := I) (gSeq k) α a c -
-              chartGramOnE (I := I) gBase α a c)
-            (e.symm y)‖ ≤ Q + Q
-          rw [iteratedFDeriv_sub_apply
-            (hseq.of_le (by exact_mod_cast le_top))
-            (hbasecd.of_le (by exact_mod_cast le_top))]
-          refine (norm_sub_le _ _).trans (add_le_add ?_ ?_)
-          · rw [hcoord]
-            simpa only [gAll, Option.elim] using hGram m hm α hα (some k) x hx a c
-          · rw [hcoord]
-            simpa only [gAll, Option.elim] using hGram m hm α hα none x hx a c
-        have hterm :
-            ‖(e.symm : EuclN →L[ℝ] E)‖ ^ m *
-                ‖iteratedFDerivWithin ℝ m
-                  (tensorChartComponentOnModel (I := I) (M := M) gBase T α ![a, c])
-                  (interior (extChartAt I α).target)
-                  (e.symm y)‖ ≤
-              ‖(e.symm : EuclN →L[ℝ] E)‖ ^ m *
-                (Q + Q) := by
-          exact mul_le_mul_of_nonneg_left hrawComp (pow_nonneg (norm_nonneg _) m)
-        refine hbridge.trans (hterm.trans ?_)
-        dsimp [R]
-        exact Finset.single_le_sum
-          (f := fun q : ℕ =>
-            ‖(e.symm : EuclN →L[ℝ] E)‖ ^ q * (Q + Q))
-          (fun q _ => mul_nonneg (pow_nonneg (norm_nonneg _) q)
-            (add_nonneg hQ_nn hQ_nn))
-          (Finset.mem_range.mpr (Nat.lt_succ_of_le hm))
-      have hterm : ∀ l ∈ Finset.range (j + 1),
-          (j.choose l : ℝ) *
-              ‖iteratedFDerivWithin ℝ l ρ
-                (chartTargetEuclid (I := I) (M := M) α) y‖ *
-              ‖iteratedFDerivWithin ℝ (j - l) raw
-                (chartTargetEuclid (I := I) (M := M) α) y‖ ≤
-            (j.choose l : ℝ) * P * R := by
-        intro l hl
-        have hlj : l ≤ j := Nat.le_of_lt_succ (Finset.mem_range.mp hl)
-        have hρl : ‖iteratedFDerivWithin ℝ l ρ
-            (chartTargetEuclid (I := I) (M := M) α) y‖ ≤ P := by
+        exact metricDifference_raw_chart_derivative_le
+          (I := I) (M := M) gBase (gSeq k) α a c Q hQ_nn
+          (fun m hm x hx => by
+            simpa only [gAll, Option.elim] using hGram m hm α hα (some k) x hx a c)
+          (fun m hm x hx => by
+            simpa only [gAll, Option.elim] using hGram m hm α hα none x hx a c)
+          m hm y hyK
+      exact norm_iteratedFDeriv_mul_le_uniform_three
+        ρ raw (chartTargetEuclid (I := I) (M := M) α)
+        (chartTargetEuclid_isOpen (I := I) (M := M) α) hρ_cd hraw_cd
+        P R hP_nn hR_nn y hyT
+        (fun l hl => by
           rw [iteratedFDerivWithin_of_isOpen (𝕜 := ℝ) (f := ρ) l
             (chartTargetEuclid_isOpen (I := I) (M := M) α) hyT]
-          exact (hCPou α l (hlj.trans hj) y hyK).trans (hCPou_le α hα)
-        have hrawl := hraw_bound (j - l) ((Nat.sub_le j l).trans hj)
-        have hchoose : 0 ≤ (j.choose l : ℝ) := Nat.cast_nonneg _
-        calc
-          (j.choose l : ℝ) *
-                ‖iteratedFDerivWithin ℝ l ρ
-                  (chartTargetEuclid (I := I) (M := M) α) y‖ *
-                ‖iteratedFDerivWithin ℝ (j - l) raw
-                  (chartTargetEuclid (I := I) (M := M) α) y‖
-              ≤ ((j.choose l : ℝ) * P) * R :=
-                mul_le_mul (mul_le_mul_of_nonneg_left hρl hchoose) hrawl
-                  (norm_nonneg _) (mul_nonneg hchoose hP_nn)
-          _ = (j.choose l : ℝ) * P * R := rfl
-      refine hLeib.trans ((Finset.sum_le_sum hterm).trans ?_)
-      dsimp [C]
-      exact Finset.single_le_sum
-        (f := fun q : ℕ =>
-          ∑ l ∈ Finset.range (q + 1), (q.choose l : ℝ) * P * R)
-        (fun q _ => Finset.sum_nonneg fun l _ =>
-          mul_nonneg (mul_nonneg (Nat.cast_nonneg _) hP_nn) hR_nn)
-        (Finset.mem_range.mpr (Nat.lt_succ_of_le hj))
+          exact (hCPou α l hl y hyK).trans (hCPou_le α hα))
+        hraw_bound j hj
     · have hev0 :
           tensorChartComp (I := I) (M := M) gBase 0 2 T α
               (![] : Fin 0 → Fin (Module.finrank ℝ E)) ![a, c] =ᶠ[nhds y]

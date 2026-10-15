@@ -462,35 +462,17 @@ private theorem curvatureOperatorContractedTensorAt_pairing
       funext q
       fin_cases q <;> rfl
     rw [hb]
-    have hsum :
-        (∑ i, ∑ j,
-            A ![basis.toBasis i, basis.toBasis j,
-                basis.toBasis (tail 0), basis.toBasis (tail 1)] *
-              a ![basis.toBasis i, basis.toBasis j]) =
-          ∑ i, ∑ j,
-            A ![basis i, basis j, basis (tail 0), basis (tail 1)] *
-              a ![basis i, basis j] := by
-      rfl
-    rw [hsum]
-    calc
-      ((-1 / 2 : Real) * ∑ i, ∑ j,
-            A ![basis i, basis j,
-                basis (tail 0), basis (tail 1)] *
-              a ![basis i, basis j]) *
-          b ![basis (tail 0), basis (tail 1)] =
-        (-1 / 2 : Real) *
-          ((∑ i, ∑ j,
-              A ![basis i, basis j, basis (tail 0), basis (tail 1)] *
-                a ![basis i, basis j]) *
-            b ![basis (tail 0), basis (tail 1)]) := by ring
-      _ = _ := by
-        rw [Finset.sum_mul]
-        refine congrArg (fun z => (-1 / 2 : Real) * z) ?_
-        refine Finset.sum_congr rfl fun i _ => ?_
-        rw [Finset.sum_mul]
+    change ((-1 / 2 : Real) * ∑ i, ∑ j,
+        A ![basis i, basis j, basis (tail 0), basis (tail 1)] *
+          a ![basis i, basis j]) *
+        b ![basis (tail 0), basis (tail 1)] = _
+    rw [mul_assoc, Finset.sum_mul]
+    refine congrArg (fun z => (-1 / 2 : Real) * z) ?_
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Finset.sum_mul]
   rw [hleft, curvatureOperatorPairingAt_eq_sum_orthonormal
     (I := I) g x basis.toBasis horth]
-  rw [show (-1 / 2 : Real) = -(1 / 2 : Real) by ring]
+  rw [neg_div]
   rw [Finset.sum_comm]
   refine congrArg (fun z => -(1 / 2 : Real) * z) ?_
   refine Finset.sum_congr rfl fun i _ => ?_

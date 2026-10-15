@@ -357,6 +357,14 @@ theorem metricRm04StandardAt_of_exponentialRealBase_inner
       Real.exp (-p.1) * metricRm04StandardAt h p.2 v.2 w.2 w.2 v.2 -
         (1 / 4 : ℝ) * (G.inner p v v * G.inner p w w - G.inner p v w ^ 2) := by
   dsimp only [TangentSpace] at *
+  let : IsManifold (𝓘(ℝ, ℝ).prod I) ∞ (ℝ × M) := inferInstance
+  let : FiniteDimensional ℝ (ℝ × E) := inferInstance
+  let : TopologicalSpace (TotalSpace (ℝ × E)
+      (TangentSpace (𝓘(ℝ, ℝ).prod I) : ℝ × M → Type _)) := inferInstance
+  let : FiberBundle (ℝ × E)
+      (TangentSpace (𝓘(ℝ, ℝ).prod I) : ℝ × M → Type _) := inferInstance
+  let : VectorBundle ℝ (ℝ × E)
+      (TangentSpace (𝓘(ℝ, ℝ).prod I) : ℝ × M → Type _) := inferInstance
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
   obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
     (V := TangentSpace I) (n := (⊤ : ℕ∞)) p.2 v.2

@@ -283,12 +283,15 @@ theorem hNoEscPos_of_ABC_v4_O56 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   intro A hA s y z ρ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11
   have a1 := hA1 A hA s y z ρ h1 h2 h3 h5 h6 h8 h9 h10 h11
   have a2 := hA2 A hA s y ρ h1 h2 h3 h5 h6 h9 h11 a1
-  obtain ⟨x, hQ, hqQ, hqlim, rho, hrho, f, hf, r, hr, hrlim, Pl, Fc, Mc, hcan, hradial, hcompact,
-    hcapture, hlower, zz, hfinite, hdist, hhigh, hQlim, κ, σ, hκ, hσlim, hloc, htrace⟩ :=
-    hE A hA s y z ρ h1 h2 h3 h4 h5 h6 h8 h9 h10 h11 a1 a2
-  exact hC2_O53 Hp Ctime hP2 s x hQ hqQ hqlim (alpha := 1 / 4000000) (by norm_num) (by norm_num)
-    heps hrho f hf r hr hrlim Pl Fc Mc hcan hradial hcompact hcapture hlower zz hfinite hdist hhigh
-    hQlim σ hκ hσlim hloc htrace
+  obtain ⟨x, hQ, hx⟩ := hE A hA s y z ρ h1 h2 h3 h4 h5 h6 h8 h9 h10 h11 a1 a2
+  obtain ⟨rho, hrho, f, hf, r, hr, hrlim, Pl, Fc, Mc, hlimit⟩ := hx.2.2
+  obtain ⟨zz, hescape⟩ := hlimit.2.2.2.2.2
+  obtain ⟨κ, σ, htrace⟩ := hescape.2.2.2.2
+  exact hC2_O53 Hp Ctime hP2 s x hQ hx.1 hx.2.1 (alpha := 1 / 4000000)
+    (by norm_num) (by norm_num) heps hrho f hf r hr hrlim Pl Fc Mc
+    hlimit.1 hlimit.2.1 hlimit.2.2.1 hlimit.2.2.2.1 hlimit.2.2.2.2.1 zz
+    hescape.1 hescape.2.1 hescape.2.2.1 hescape.2.2.2.1 σ
+    htrace.1 htrace.2.1 htrace.2.2.1 htrace.2.2.2
 
 /-- **hKL70 in U-form** (the A13/A09 `hKL70` binder without `∃ Dcap hD`, cap premise `¬ capPtU_O56`):
 the extra canonical-witness premise of `hKL70` is dropped.  Use with

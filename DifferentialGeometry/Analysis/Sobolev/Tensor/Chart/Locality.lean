@@ -144,11 +144,17 @@ theorem wtwokTwoNorm_eq_finset_sum
             iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (2 * k) 2
               (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
               (chartTargetEuclid (I := I) (M := M) α) := by
-  unfold wtwokTwoNorm
-  rw [tsum_eq_sum]
-  intro α hα
-  exact wtwokTwoNorm_chartTerm_eq_zero_of_notMem_finset
-    (I := I) (M := M) g k T hα
+  let chartTerm : M → ℝ≥0∞ := fun α =>
+    ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
+      ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
+        iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (2 * k) 2
+          (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
+          (chartTargetEuclid (I := I) (M := M) α)
+  have hzero : ∀ α ∉ chartAtlasPOUFinset (I := I) (M := M), chartTerm α = 0 :=
+    fun α hα => wtwokTwoNorm_chartTerm_eq_zero_of_notMem_finset
+      (I := I) (M := M) g k T hα
+  exact tsum_eq_sum (f := chartTerm)
+    (s := chartAtlasPOUFinset (I := I) (M := M)) hzero
 
 def wtwokTwoChartTerm
     (g : SmoothRiemannianMetric I M) {r s : ℕ}

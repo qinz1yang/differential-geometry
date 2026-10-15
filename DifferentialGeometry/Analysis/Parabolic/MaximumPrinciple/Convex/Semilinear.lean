@@ -900,6 +900,24 @@ private lemma withLp_prod_fst_norm_le {F : Type*} [NormedAddCommGroup F] (a : F)
     nlinarith [sq_nonneg ‖b‖]
   simpa [abs_of_nonneg] using sq_le_sq.mp hsq
 
+omit completeF in
+private lemma semilinear_lift_inner (a : F) (b : ℝ) (y : WithLp 2 (F × ℝ)) :
+    inner ℝ (WithLp.toLp 2 (a, b)) y =
+      inner ℝ a (WithLp.ofLp y).1 + (WithLp.ofLp y).2 * b := by
+  rw [real_inner_comm, WithLp.prod_inner_apply]
+  simp [real_inner_comm]
+  ring
+
+private lemma semilinear_product_rule (a k b c d e : ℝ) :
+    a * (b + c) - k * a * (d - e) =
+      a * (-k) * (d - e) + a * (b + c) := by
+  ring
+
+private lemma semilinear_parabolic_nonneg (a b c k r : ℝ)
+    (htime : 0 ≤ a * (b + c) - k * a * r) (hlap : a * b ≤ 0) :
+    0 ≤ a * (c - k * r) := by
+  nlinarith only [htime, hlap]
+
 theorem closed_convex_heat_reaction_mem_of_timeDep_tangent_lipschitzOnBalls
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
@@ -950,10 +968,7 @@ theorem closed_convex_heat_reaction_mem_of_timeDep_tangent_lipschitzOnBalls
       have hfun : (fun x : M => inner ℝ (u' t x) y) =
           fun x : M => innerScalarization u (WithLp.ofLp y).1 t x + (WithLp.ofLp y).2 * t := by
         funext x
-        rw [real_inner_comm, WithLp.prod_inner_apply]
-        simp only [u']
-        simp [innerScalarization, real_inner_comm]
-        ring
+        exact semilinear_lift_inner (u t x) t y
       rw [hfun]
       exact hsum
     · intro y t ht x
@@ -964,10 +979,7 @@ theorem closed_convex_heat_reaction_mem_of_timeDep_tangent_lipschitzOnBalls
       have hfun : (fun s : Real => innerScalarization u (WithLp.ofLp y).1 s x + (WithLp.ofLp y).2 * s) =
           fun s : Real => inner ℝ (u' s x) y := by
         funext s
-        rw [real_inner_comm, WithLp.prod_inner_apply]
-        simp only [u']
-        simp [innerScalarization, real_inner_comm]
-        ring
+        exact (semilinear_lift_inner (u s x) s y).symm
       have htarget :
           laplacianAt (I := I) G t (innerScalarization u (WithLp.ofLp y).1 t) x +
               inner ℝ (reaction t x (u t x)) (WithLp.ofLp y).1 + (WithLp.ofLp y).2 =
@@ -978,30 +990,23 @@ theorem closed_convex_heat_reaction_mem_of_timeDep_tangent_lipschitzOnBalls
           have hfunx : (fun x : M => inner ℝ (u' t x) y) =
               fun x : M => innerScalarization u (WithLp.ofLp y).1 t x + (WithLp.ofLp y).2 * t := by
             funext x
-            rw [real_inner_comm, WithLp.prod_inner_apply]
-            simp only [u']
-            simp [innerScalarization, real_inner_comm]
-            ring
+            exact semilinear_lift_inner (u t x) t y
           rw [hfunx]
-          have hconst : ContMDiff I 𝓘(Real, Real) ∞ (fun _ : M => (WithLp.ofLp y).2 * t) := contMDiff_const
-          have hsum_lap := laplacianAt_add (I := I) G (t := t)
-            (f := innerScalarization u (WithLp.ofLp y).1 t)
-            (h := fun _ : M => (WithLp.ofLp y).2 * t) (x := x)
-            ((hsol.scalarSliceSmooth (WithLp.ofLp y).1 t ((RealTimeInterval.closed 0 T hT).regular_subset ht)).mdifferentiable (by simp))
-            (hconst.mdifferentiable (by simp))
-            (gradientFun_mdiffAt (I := I) (G.metric t) (hsol.scalarSliceSmooth (WithLp.ofLp y).1 t ((RealTimeInterval.closed 0 T hT).regular_subset ht)) x)
-            (gradientFun_mdiffAt (I := I) (G.metric t) hconst x)
-          have hconst_lap : laplacianAt (I := I) G t (fun _ : M => (WithLp.ofLp y).2 * t) x = 0 := by
-            change laplacian (I := I) (G.connection t) (G.metric t)
-                (fun _ : M => (WithLp.ofLp y).2 * t) x = 0
-            exact laplacian_const (I := I) (G.connection t) (G.metric t) ((WithLp.ofLp y).2 * t) x
-          rw [hconst_lap] at hsum_lap
-          simpa using hsum_lap
+          have hf : ∀ z : M, MDifferentiableAt I 𝓘(Real, Real)
+              (innerScalarization u (WithLp.ofLp y).1 t) z :=
+            (hsol.scalarSliceSmooth (WithLp.ofLp y).1 t
+              ((RealTimeInterval.closed 0 T hT).regular_subset ht)).mdifferentiable (by simp)
+          change laplacian (I := I) (G.connection t) (G.metric t)
+              (fun z : M => innerScalarization u (WithLp.ofLp y).1 t z + (WithLp.ofLp y).2 * t) x =
+            laplacian (I := I) (G.connection t) (G.metric t)
+              (innerScalarization u (WithLp.ofLp y).1 t) x
+          simpa only [sub_neg_eq_add] using
+            (laplacian_sub_const (I := I) (G.connection t) (G.metric t)
+              (-((WithLp.ofLp y).2 * t)) hf x)
         rw [hlapl]
-        rw [real_inner_comm, WithLp.prod_inner_apply]
-        simp only [u', reac']
-        simp [real_inner_comm]
-        ring
+        change _ = _ + inner ℝ (WithLp.toLp 2 (reaction t x (u t x), (1 : ℝ))) y
+        rw [semilinear_lift_inner, mul_one]
+        exact add_assoc _ _ _
       change HasDerivAt (fun s : Real => inner ℝ (u' s x) y)
         (laplacianAt (I := I) G t (fun x : M => inner ℝ (u' t x) y) x +
           inner ℝ (reac' t x (u' t x)) y) t
@@ -1099,9 +1104,7 @@ theorem closed_convex_heat_reaction_mem_of_timeDep_tangent_lipschitzOnBalls
       calc
         inner ℝ (u' s y - p) ν' =
             inner ℝ (u' s y - q) ν' + inner ℝ (q - p) ν' := by
-          rw [← inner_add_left]
-          congr 2
-          abel
+          rw [← inner_add_left, sub_add_sub_cancel]
         _ ≤ ‖u' s y - q‖ * ‖ν'‖ + 0 :=
           add_le_add (real_inner_le_norm _ _) (by
             rw [real_inner_comm]
@@ -1115,12 +1118,14 @@ theorem closed_convex_heat_reaction_mem_of_timeDep_tangent_lipschitzOnBalls
         (Real.exp_pos (-KK * r.1)).le
       have hright := mul_le_mul_of_nonneg_right (hq₀max hr) (norm_nonneg ν')
       have hz₀ : z q₀.1 q₀.2 = d q₀ * ‖ν'‖ := by
-        simp only [z, d, ν', real_inner_self_eq_norm_sq, hdist₀]
-        ring
+        change Real.exp (-KK * q₀.1) * inner ℝ ν' ν' = _
+        rw [real_inner_self_eq_norm_sq]
+        change _ = (Real.exp (-KK * q₀.1) * Metric.infDist (u' q₀.1 q₀.2) K) * ‖ν'‖
+        rw [hdist₀, pow_two, mul_assoc]
       calc
         z r.1 r.2 ≤ Real.exp (-KK * r.1) *
             (Metric.infDist (u' r.1 r.2) K * ‖ν'‖) := hleft
-        _ = d r * ‖ν'‖ := by simp only [d]; ring
+        _ = d r * ‖ν'‖ := (mul_assoc _ _ _).symm
         _ ≤ d q₀ * ‖ν'‖ := hright
         _ = z q₀.1 q₀.2 := hz₀.symm
     have hzspatial : IsLocalMax (z q₀.1) q₀.2 := by
@@ -1163,15 +1168,7 @@ theorem closed_convex_heat_reaction_mem_of_timeDep_tangent_lipschitzOnBalls
         rfl
       · dsimp [innerScalarization]
         rw [inner_sub_left]
-        rw [WithLp.prod_inner_apply p ν']
-        rw [show inner ℝ (WithLp.ofLp p).2 (WithLp.ofLp ν').2 =
-            (WithLp.ofLp p).2 * (WithLp.ofLp ν').2 by
-          rw [mul_comm]
-          rfl]
-        rw [starRingEnd_apply, star_trivial]
-        rw [WithLp.ofLp_fst p, WithLp.ofLp_fst ν',
-          WithLp.ofLp_snd p, WithLp.ofLp_snd ν']
-        ring
+        exact semilinear_product_rule _ _ _ _ _ _
     have hztime : 0 ≤
         Real.exp (-KK * q₀.1) *
             (laplacianAt (I := I) G q₀.1 (innerScalarization u' ν' q₀.1) q₀.2 +
@@ -1212,7 +1209,7 @@ theorem closed_convex_heat_reaction_mem_of_timeDep_tangent_lipschitzOnBalls
       rw [hzlapEq] at hzlap
       rw [show u' q₀.1 q₀.2 - p = ν' from rfl,
         real_inner_self_eq_norm_sq] at hztime
-      nlinarith only [hztime, hzlap]
+      exact semilinear_parabolic_nonneg _ _ _ _ _ hztime hzlap
     have hpK' : (WithLp.ofLp p).2 ∈ Set.Icc 0 T ∧ (WithLp.ofLp p).1 ∈ C (WithLp.ofLp p).2 := by
       rw [hK_eq] at hpK
       exact hpK
@@ -1322,10 +1319,10 @@ theorem closed_convex_heat_reaction_mem_of_timeDep_tangent_lipschitzOnBalls
           rw [sub_add_cancel]
         _ ≤ ‖p - u' q₀.1 q₀.2‖ + ‖u' q₀.1 q₀.2‖ := norm_add_le _ _
         _ ≤ R₀ + R₀ := add_le_add (by simpa [norm_sub_rev] using hdistp) hu'bound
-        _ = 2 * R₀ := by ring
+        _ = 2 * R₀ := (two_mul R₀).symm
     have hu'mem : u' q₀.1 q₀.2 ∈ Metric.closedBall 0 (2 * R₀) := by
       rw [mem_closedBall_zero_iff]
-      exact le_trans hu'bound (by linarith only [hR₀])
+      exact le_trans hu'bound (by rw [two_mul]; exact le_add_of_nonneg_left hR₀)
     have hp'mem : p ∈ Metric.closedBall 0 (2 * R₀) := by
       rw [mem_closedBall_zero_iff]
       exact hp'bound
@@ -1338,19 +1335,21 @@ theorem closed_convex_heat_reaction_mem_of_timeDep_tangent_lipschitzOnBalls
             reac' q₀.1 q₀.2 p‖ := real_inner_le_norm _ _
         _ ≤ ‖ν'‖ * ((L : Real) * ‖u' q₀.1 q₀.2 - p‖) :=
           mul_le_mul_of_nonneg_left hLip (norm_nonneg ν')
-        _ = (L : Real) * ‖ν'‖ ^ 2 := by rw [show u' q₀.1 q₀.2 - p = ν' from rfl]; ring
+        _ = (L : Real) * ‖ν'‖ ^ 2 := by
+          rw [show u' q₀.1 q₀.2 - p = ν' from rfl, pow_two]
+          exact mul_left_comm _ _ _
     have hreaction :
         inner ℝ (reac' q₀.1 q₀.2 (u' q₀.1 q₀.2)) ν' ≤
           (L : Real) * ‖ν'‖ ^ 2 := by
       rw [real_inner_comm] at hreactionp hinnerLip
       rw [inner_sub_left] at hinnerLip
-      linarith only [hinnerLip, hreactionp]
+      exact (sub_le_iff_le_add.mp hinnerLip).trans (add_le_of_nonpos_right hreactionp)
     have hstrict :
         Real.exp (-KK * q₀.1) *
           (inner ℝ (reac' q₀.1 q₀.2 (u' q₀.1 q₀.2)) ν' - KK * ‖ν'‖ ^ 2) < 0 := by
       apply mul_neg_of_pos_of_neg (Real.exp_pos _)
-      dsimp [KK]
-      nlinarith only [hreaction, sq_pos_of_pos hνpos]
+      exact sub_neg.mpr (hreaction.trans_lt
+        (mul_lt_mul_of_pos_right (lt_add_one (L : ℝ)) (sq_pos_of_pos hνpos)))
     exact (not_lt_of_ge hparabolicNonneg) hstrict
   intro t ht x
   rcases eq_or_lt_of_le ht.2 with htEq | htlt

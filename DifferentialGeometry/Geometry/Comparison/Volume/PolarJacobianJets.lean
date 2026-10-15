@@ -61,8 +61,11 @@ theorem matrixCurve_det_sqrt_jets_at_identity
         rw [hG0, hB0] at hmul
         simpa only [Matrix.adjugate_one, Matrix.zero_apply, mul_zero,
           zero_add] using hmul
-      have hsum := HasDerivAt.fun_sum hinner
-      simpa [Matrix.one_apply] using hsum
+      have hsum : HasDerivAt
+          (fun t ↦ ∑ j, (G t).adjugate i j * B t j i)
+          (((1 : Matrix (Fin n) (Fin n) ℝ) * C) i i) 0 :=
+        HasDerivAt.fun_sum hinner
+      simpa only [Matrix.one_mul] using hsum
     exact HasDerivAt.fun_sum houter
   have hdetTwo : iteratedDeriv 2 (fun t ↦ (G t).det) 0 =
       Matrix.trace C := by

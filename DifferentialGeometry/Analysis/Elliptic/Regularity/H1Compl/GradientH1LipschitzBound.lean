@@ -459,91 +459,62 @@ theorem chartPushedPartial_h1_lipschitz
     · exact hC_grad_nn
   refine ⟨C, hC_nn, ?_⟩
   intro v
-  have h_aeEq := chartPushedPartial_aeEq_fderiv_chartSmoothExt
-    (I := I) (M := M) g α j v
-  rw [eLpNorm_congr_ae h_aeEq]
-  have h_support : Function.support (fun y : EuclN => (fderiv ℝ
-        (chartSmoothExt (I := I) (M := M) α
-          (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * v.toFun x)) y)
-        (EuclideanSpace.single j 1)) ⊆ kPouCompact (I := I) (M := M) α := by
-    intro y hy
-    have hy_ne : (fderiv ℝ
-        (chartSmoothExt (I := I) (M := M) α
-          (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * v.toFun x)) y)
-        (EuclideanSpace.single j 1) ≠ 0 := hy
-    have h_funeq : chartSmoothExt (I := I) (M := M) α
-        (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * v.toFun x) =
-        smoothChartExt (I := I) (M := M) g α v := by
-      funext z
-      classical
-      by_cases hz : (toEuclidean (E := E)).symm z ∈ (extChartAt I α).target
-      · change (if (toEuclidean (E := E)).symm z ∈ (extChartAt I α).target then
-            (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * v.toFun x)
-              ((extChartAt I α).symm ((toEuclidean (E := E)).symm z))
-          else 0) = _
-        rw [ite_eq_left hz]
-        rw [smoothChartExt_apply_of_mem_target (I := I) (M := M) g α v hz]
-      · change (if (toEuclidean (E := E)).symm z ∈ (extChartAt I α).target then
-            (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * v.toFun x)
-              ((extChartAt I α).symm ((toEuclidean (E := E)).symm z))
-          else 0) = _
-        rw [ite_eq_right hz]
-        rw [smoothChartExt_apply_of_notMem_target (I := I) (M := M) g α v hz]
-    rw [h_funeq] at hy_ne
-    change (smoothChartExtPartial (I := I) (M := M) g α j v y) ≠ 0 at hy_ne
-    exact smoothChartExtPartial_tsupport_subset_kPouCompact (I := I) (M := M) g α j v
-      (subset_tsupport _ hy_ne)
+  let f : EuclN → ℝ := chartSmoothExt (I := I) (M := M) α
+    (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * v.toFun x)
+  let df : EuclN → ℝ := fun y => (fderiv ℝ f y) (EuclideanSpace.single j 1)
+  have h_funeq : f = smoothChartExt (I := I) (M := M) g α v := by
+    funext z
+    change (if (toEuclidean (E := E)).symm z ∈ (extChartAt I α).target then
+        (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * v.toFun x)
+          ((extChartAt I α).symm ((toEuclidean (E := E)).symm z))
+      else 0) = _
+    by_cases hz : (toEuclidean (E := E)).symm z ∈ (extChartAt I α).target
+    · rw [ite_eq_left hz, smoothChartExt_apply_of_mem_target (I := I) (M := M) g α v hz]
+    · rw [ite_eq_right hz, smoothChartExt_apply_of_notMem_target (I := I) (M := M) g α v hz]
+  have h_df_eq : df = smoothChartExtPartial (I := I) (M := M) g α j v := by
+    change (fun y : EuclN => (fderiv ℝ f y) (EuclideanSpace.single j 1)) = _
+    rw [h_funeq]
+    rfl
+  have h_support : Function.support df ⊆ kPouCompact (I := I) (M := M) α := by
+    rw [h_df_eq]
+    exact (subset_tsupport _).trans
+      (smoothChartExtPartial_tsupport_subset_kPouCompact (I := I) (M := M) g α j v)
+  have h_aeEq : chartPushedPartial (I := I) (M := M) g α j v =ᵐ[
+      (chartPulledWeightedMeasure (I := I) g α).restrict
+        (chartTargetEuclid (I := I) (M := M) α)] df :=
+    chartPushedPartial_aeEq_fderiv_chartSmoothExt (I := I) (M := M) g α j v
+  refine (eLpNorm_congr_ae h_aeEq).le.trans ?_
   have h_density_le := eLpNorm_chartPulledWeighted_le_eLpNorm_volume_of_support_in_kPou
-    (I := I) (M := M) g α (f := fun y : EuclN => (fderiv ℝ
-      (chartSmoothExt (I := I) (M := M) α
-        (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * v.toFun x)) y)
-      (EuclideanSpace.single j 1)) h_support
+    (I := I) (M := M) g α h_support
   refine h_density_le.trans ?_
-  have h_grad_bd := hC_grad_bd v.smooth j
-  have h_v_le := eLpNorm_v_toFun_le_norm (I := I) (M := M) v
-  have h_grad_le := eLpNorm_sqrt_grad_v_le_norm (I := I) (M := M) v
+  have h_norm_nn : (0 : ℝ) ≤ ‖v‖ := norm_nonneg _
   have h_sum_le :
       eLpNorm v.toFun 2 (riemannianVolumeMeasure (I := I) (M := M) g) +
         eLpNorm (fun x : M => Real.sqrt
           (g.inner x (gradFun (I := I) g v.toFun x) (gradFun (I := I) g v.toFun x))) 2
             (riemannianVolumeMeasure (I := I) (M := M) g) ≤
-        ENNReal.ofReal ‖v‖ + ENNReal.ofReal ‖v‖ := add_le_add h_v_le h_grad_le
-  have h_norm_nn : (0 : ℝ) ≤ ‖v‖ := norm_nonneg _
-  have h_two_norm : ENNReal.ofReal ‖v‖ + ENNReal.ofReal ‖v‖ = 2 * ENNReal.ofReal ‖v‖ := by
+        2 * ENNReal.ofReal ‖v‖ := by
     rw [two_mul]
-  calc ENNReal.ofReal M_sqrt *
-        eLpNorm (fun y : EuclN => (fderiv ℝ
-            (chartSmoothExt (I := I) (M := M) α
-              (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * v.toFun x)) y)
-            (EuclideanSpace.single j 1)) 2
-          ((volume : Measure EuclN).restrict (chartTargetEuclid (I := I) (M := M) α))
-      ≤ ENNReal.ofReal M_sqrt *
-          (ENNReal.ofReal C_grad *
-            (eLpNorm v.toFun 2 (riemannianVolumeMeasure (I := I) (M := M) g) +
-              eLpNorm (fun x : M => Real.sqrt
-                (g.inner x (gradFun (I := I) g v.toFun x) (gradFun (I := I) g v.toFun x))) 2
-                (riemannianVolumeMeasure (I := I) (M := M) g))) := by
-        gcongr
-    _ ≤ ENNReal.ofReal M_sqrt *
-          (ENNReal.ofReal C_grad * (ENNReal.ofReal ‖v‖ + ENNReal.ofReal ‖v‖)) := by
-        gcongr
-    _ = ENNReal.ofReal M_sqrt *
-          (ENNReal.ofReal C_grad * (2 * ENNReal.ofReal ‖v‖)) := by rw [h_two_norm]
-    _ = ENNReal.ofReal (M_sqrt * 2 * C_grad) * ENNReal.ofReal ‖v‖ := by
-        rw [show (M_sqrt * 2 * C_grad : ℝ) = M_sqrt * (C_grad * 2) from by ring]
-        rw [ENNReal.ofReal_mul hM_sqrt_nn]
-        rw [ENNReal.ofReal_mul hC_grad_nn]
-        rw [show (ENNReal.ofReal 2 : ℝ≥0∞) = 2 from by
-          rw [show (2 : ℝ≥0∞) = ((2 : ℕ) : ℝ≥0∞) from by norm_cast]
-          rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) from by norm_num]
-          rw [ENNReal.ofReal_natCast]]
-        ring
-    _ = ENNReal.ofReal C * (‖v‖₊ : ℝ≥0∞) := by
-        rw [hC_def]
-        congr 1
-        rw [show ((‖v‖₊ : ℝ≥0∞) : ℝ≥0∞) = ENNReal.ofReal ‖v‖ from by
-          rw [ENNReal.ofReal, Real.toNNReal_of_nonneg h_norm_nn]
-          rfl]
+    exact add_le_add (eLpNorm_v_toFun_le_norm (I := I) (M := M) v)
+      (eLpNorm_sqrt_grad_v_le_norm (I := I) (M := M) v)
+  have h_grad_bd :
+      eLpNorm df 2
+        ((volume : Measure EuclN).restrict (chartTargetEuclid (I := I) (M := M) α)) ≤
+        ENNReal.ofReal C_grad * (2 * ENNReal.ofReal ‖v‖) :=
+    (hC_grad_bd v.smooth j).trans
+      (mul_le_mul_of_nonneg_left h_sum_le (show 0 ≤ ENNReal.ofReal C_grad from bot_le))
+  have h_scalar :
+      ENNReal.ofReal M_sqrt * (ENNReal.ofReal C_grad * (2 * ENNReal.ofReal ‖v‖)) =
+        ENNReal.ofReal C * (‖v‖₊ : ℝ≥0∞) := by
+    rw [hC_def, ENNReal.ofReal_mul (mul_nonneg hM_sqrt_nn (by norm_num)),
+      ENNReal.ofReal_mul hM_sqrt_nn]
+    rw [show (ENNReal.ofReal (2 : ℝ) : ℝ≥0∞) = 2 from by norm_num]
+    rw [show (‖v‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖v‖ from by
+      rw [ENNReal.ofReal, Real.toNNReal_of_nonneg h_norm_nn]
+      rfl]
+    ac_rfl
+  exact (mul_le_mul_of_nonneg_left h_grad_bd
+    (show 0 ≤ ENNReal.ofReal M_sqrt from bot_le)).trans_eq h_scalar
 
 noncomputable def chartPushedPartialLipschitzCanonical
     (g : SmoothRiemannianMetric I M) (α : M)

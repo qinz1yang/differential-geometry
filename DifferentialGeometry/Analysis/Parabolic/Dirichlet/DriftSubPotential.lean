@@ -182,34 +182,39 @@ theorem dirichletDriftSubPotentialForm_apply_H1ComplDirichlet
     dirichletDriftSubPotentialForm q Y a (H1ComplDirichletToLp q u) v =
       inner ℝ (dirichletDirectionalDerivativeCLM q Y u) (H1ComplDirichletToLp q v) -
         inner ℝ (H1ComplDirichletToLp q u) (smoothMulLp q a (H1ComplDirichletToLp q v)) := by
+  let uLp := H1ComplDirichletToLp q u
+  let vLp := H1ComplDirichletToLp q v
+  let du := dirichletDirectionalDerivativeCLM q Y u
+  let dv := dirichletDirectionalDerivativeCLM q Y v
   let b : C^∞⟮I_half n, M; ℝ⟯ :=
     ⟨divergence (I := I_half n) (leviCivitaConnectionOfMetric (I := I_half n) q) Y,
       leviCivita_divergence_contMDiff q Y⟩
-  have hsplit : smoothMulLp q (driftSubPotentialAdjointCoefficient q Y a)
-      (H1ComplDirichletToLp q v) =
-      smoothMulLp q b (H1ComplDirichletToLp q v) +
-        smoothMulLp q a (H1ComplDirichletToLp q v) := by
+  have hsplit : smoothMulLp q (driftSubPotentialAdjointCoefficient q Y a) vLp =
+      smoothMulLp q b vLp + smoothMulLp q a vLp := by
     apply Lp.ext
     filter_upwards [smoothMulLp_apply_coeFn q (driftSubPotentialAdjointCoefficient q Y a)
-        (H1ComplDirichletToLp q v),
-      smoothMulLp_apply_coeFn q b (H1ComplDirichletToLp q v),
-      smoothMulLp_apply_coeFn q a (H1ComplDirichletToLp q v),
-      Lp.coeFn_add (smoothMulLp q b (H1ComplDirichletToLp q v))
-        (smoothMulLp q a (H1ComplDirichletToLp q v))] with x hcx hbx hax hsx
+        vLp,
+      smoothMulLp_apply_coeFn q b vLp,
+      smoothMulLp_apply_coeFn q a vLp,
+      Lp.coeFn_add (smoothMulLp q b vLp) (smoothMulLp q a vLp)]
+      with x hcx hbx hax hsx
     rw [hsx, Pi.add_apply, hcx, hbx, hax]
     change (divergence (I := I_half n)
-      (leviCivitaConnectionOfMetric (I := I_half n) q) Y x + a x) *
-        H1ComplDirichletToLp q v x = _
+      (leviCivitaConnectionOfMetric (I := I_half n) q) Y x + a x) * vLp x = _
     exact add_mul _ _ _
   have hgreen := inner_dirichletDirectionalDerivativeCLM_add_inner q Y u v
-  change inner ℝ (H1ComplDirichletToLp q u)
-    (-(dirichletDirectionalDerivativeCLM q Y v +
-      smoothMulLp q (driftSubPotentialAdjointCoefficient q Y a)
-        (H1ComplDirichletToLp q v))) = _
+  change inner ℝ du vLp + inner ℝ uLp dv =
+    -inner ℝ uLp (smoothMulLp q b vLp) at hgreen
+  change inner ℝ uLp (-(dv +
+      smoothMulLp q (driftSubPotentialAdjointCoefficient q Y a) vLp)) =
+    inner ℝ du vLp - inner ℝ uLp (smoothMulLp q a vLp)
   rw [hsplit, inner_neg_right, inner_add_right, inner_add_right]
-  change _ + _ = -inner ℝ (H1ComplDirichletToLp q u)
-    (smoothMulLp q b (H1ComplDirichletToLp q v)) at hgreen
-  linarith only [hgreen]
+  have harith (A B C D : ℝ) (h : A + B = -C) :
+      -(B + (C + D)) = A - D := by
+    rw [neg_add_rev, neg_add_rev, ← h]
+    simp only [sub_eq_add_neg, add_assoc, add_neg_cancel, add_zero]
+    exact add_comm _ _
+  exact harith _ _ _ _ hgreen
 
 theorem dirichletDriftSubPotentialForm_apply_smooth
     (q : SmoothRiemannianMetric (I_half n) M)

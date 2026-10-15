@@ -48,8 +48,8 @@ theorem product_flow_metric_eq_of_terminal_scalar_constant
   have hinner : (S.family.metric t).inner (x, z) (v, c) (w, d) =
       ((S.family.metric t).sliceFst (0 : ℝ)).inner x v w +
         (euclideanMetric (E := ℝ)).inner z c d := by
-    conv_lhs => rw [hprod t ht]
-    erw [SmoothRiemannianMetric.prod_inner]
+    exact (congrArg (fun g => g.inner (x, z) (v, c) (w, d)) (hprod t ht)).trans
+      (by erw [SmoothRiemannianMetric.prod_inner])
   have hline : (euclideanMetric (E := ℝ)).inner z c d = c * d :=
     (DifferentialGeometry.euclideanMetric_inner z c d).trans
       (by change d * c = c * d; exact mul_comm _ _)

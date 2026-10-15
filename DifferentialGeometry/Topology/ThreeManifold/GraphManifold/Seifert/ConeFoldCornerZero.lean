@@ -508,24 +508,25 @@ theorem exists_hasDerivAt_angleTwoHole (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z �
       (σ.wallTwo (horoCurve z 0) * κ) 0 := by
     refine ((hasDerivAt_coneProfile hK (η 0)).comp 0 hη').congr_deriv ?_
     rw [h0, hκ]
-    ring
+    exact mul_left_comm _ _ _
   obtain ⟨hw, hw'⟩ := σ.wallTwo_horo_deriv hθ hz.1
-  have hPc : ContDiffAt ℝ ∞ (fun u : ℂ => innerCofactor K η₀ (σ.etaOne u) (σ.cofTwo u)) z := by
-    have h1 := σ.contDiffAt_etaOne_of_domTwo hz
-    have h2 := σ.contDiffAt_cofTwo hz
-    have hηz := σ.etaOne_pos hz.1
-    unfold innerCofactor
-    have hd : (η₀ ^ 2 + K) * (σ.etaOne z ^ 2 + K) ≠ 0 := by positivity
-    have hG'' := (contDiff_coneProfile hK).contDiffAt (x := σ.etaOne z)
-    exact (((contDiffAt_const.add (hG''.comp z h1)).add contDiffAt_const).mul
-      (contDiffAt_const.sub ((contDiffAt_const.sub (hG''.comp z h1)).pow 2))).mul
-      (h2.mul ((contDiffAt_const.mul ((h1.mul contDiffAt_const).add contDiffAt_const)).div
-        (contDiffAt_const.mul ((h1.pow 2).add contDiffAt_const)) hd))
   have hPd : DifferentiableAt ℝ
       (fun t : ℝ => innerCofactor K η₀ (η t) (σ.cofTwo (horoCurve z t))) 0 := by
-    have := ((hPc.differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt_of_eq (0 : ℝ)
-      (hasDerivAt_horoCurve hz.1) h0.symm).differentiableAt
-    simpa [Function.comp_def, hη] using this
+    have h1 : DifferentiableAt ℝ η 0 := hη'.differentiableAt
+    have h2 : DifferentiableAt ℝ (fun t : ℝ => σ.cofTwo (horoCurve z t)) 0 := by
+      have hcof := ((σ.contDiffAt_cofTwo hz).differentiableAt (by simp)).hasFDerivAt
+      exact (hcof.comp_hasDerivAt_of_eq (0 : ℝ) (hasDerivAt_horoCurve hz.1)
+        h0.symm).differentiableAt
+    have hd : (η₀ ^ 2 + K) * (η 0 ^ 2 + K) ≠ 0 :=
+      mul_ne_zero (add_pos_of_nonneg_of_pos (sq_nonneg _) hK).ne'
+        (add_pos_of_nonneg_of_pos (sq_nonneg _) hK).ne'
+    have hG : DifferentiableAt ℝ (fun t => coneProfile K (η t)) 0 := hB.differentiableAt
+    unfold innerCofactor
+    exact ((((differentiableAt_const _).add hG).add (differentiableAt_const _)).mul
+      ((differentiableAt_const _).sub (((differentiableAt_const _).sub hG).pow 2))).mul
+      (h2.mul (((differentiableAt_const _).mul ((h1.mul (differentiableAt_const _)).add
+        (differentiableAt_const _))).div
+        ((differentiableAt_const _).mul ((h1.pow 2).add (differentiableAt_const _))) hd))
   have hP0 : ∀ᶠ t : ℝ in 𝓝 0, 0 < innerCofactor K η₀ (η t) (σ.cofTwo (horoCurve z t)) := by
     filter_upwards [hev] with t ht
     exact innerCofactor_pos hK hη₀pos (σ.etaOne_pos ht.1) (σ.cofTwo_pos ht)
@@ -564,16 +565,9 @@ theorem exists_hasDerivAt_angleTwoHole (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z �
       (mul_pos (by norm_num : (0 : ℝ) < 2 * |-(3 / 2) - 3 / 2|) hA₀pos))
   · have hB0 : 0 < coneProfile K (η 0) :=
       lt_of_lt_of_le (by norm_num) (half_le_coneProfile hK (η 0))
-    have e : 2 * |-(3 / 2) - 3 / 2| * coneProfile K (η 0) * κ /
-        ((-(3 / 2) - 3 / 2) * Real.sqrt (innerCofactor K η₀ (η 0) (σ.cofTwo (horoCurve z 0)))) =
-        -(2 * coneProfile K (η 0) * κ /
-          Real.sqrt (innerCofactor K η₀ (η 0) (σ.cofTwo (horoCurve z 0)))) := by
-      rw [show |-(3 / 2) - (3 / 2 : ℝ)| = 3 by norm_num,
-        show -(3 / 2) - (3 / 2 : ℝ) = -3 by norm_num]
-      simp only [div_eq_mul_inv, mul_inv_rev, inv_neg]
-      ring
-    rw [e]
-    exact neg_lt_zero.mpr (div_pos (mul_pos (mul_pos (by norm_num) hB0) hκpos) hsq)
+    exact div_neg_of_pos_of_neg
+      (mul_pos (mul_pos (by norm_num : (0 : ℝ) < 2 * |-(3 / 2) - 3 / 2|) hB0) hκpos)
+      (mul_neg_of_neg_of_pos (by norm_num : -(3 / 2) - (3 / 2 : ℝ) < 0) hsq)
 
 def angleHole (a b : ℝ) (z : ℂ) : ℝ :=
   coneStep a b (horoX z) * σ.angleZeroHole z + (1 - coneStep a b (horoX z)) * σ.angleTwoHole z

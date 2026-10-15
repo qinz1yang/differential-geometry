@@ -298,17 +298,7 @@ theorem exists_diffeomorph_graph_of_tangent_sectional_lower_bound_in_product_cha
   have hfV : IsSmoothEmbedding I I₀ ∞ fV :=
     DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_intoOpen I I₀ V fV hf
   let e : A → O := Φ.symm ∘ fV
-  have he : IsSmoothEmbedding I (J.prod 𝓘(ℝ)) ∞ e := by
-    have hec : ContMDiff I (J.prod 𝓘(ℝ)) ∞ e := Φ.symm.contMDiff.comp hfV.contMDiff
-    refine ⟨DifferentialGeometry.Topology.Manifold.isImmersion_of_injective_mfderiv
-      (by decide) hec ?_,
-      (hec.continuous.isClosedEmbedding (Φ.symm.injective.comp hfV.isEmbedding.injective)).isEmbedding⟩
-    intro q
-    rw [mfderiv_comp q (Φ.symm.contMDiff.mdifferentiableAt (by decide))
-      (hfV.contMDiff.mdifferentiableAt (by decide))]
-    exact (Φ.symm.mfderivToContinuousLinearEquiv (by decide) (fV q)).injective.comp
-      ((hfV.isImmersion.isImmersionAt q).mfderiv_injective (by simp))
-  let G := Diffeomorph.pullbackMetricCross (g.restrictOpen V) Φ
+  have hec : ContMDiff I (J.prod 𝓘(ℝ)) ∞ e := Φ.symm.contMDiff.comp hfV.contMDiff
   have hpoint (q : A) : Φ (e q) = fV q := Φ.apply_symm_apply (fV q)
   have hdf (q : A) : mfderiv I I₀ fV q = mfderiv I I₀ f q := by
     exact (DifferentialGeometry.mfderiv_subtypeVal_comp fV q).symm
@@ -317,15 +307,25 @@ theorem exists_diffeomorph_graph_of_tangent_sectional_lower_bound_in_product_cha
         mfderiv I I₀ f q v := by
     have hc := mfderiv_comp_apply q
       (Φ.contMDiff.mdifferentiableAt (by decide))
-      (he.contMDiff.mdifferentiableAt (by decide)) v
+      (hec.mdifferentiableAt (by decide)) v
     have heq : (Φ : O → V) ∘ e = fV := funext hpoint
     rw [heq, hdf] at hc
     exact hc.symm
+  have he : IsSmoothEmbedding I (J.prod 𝓘(ℝ)) ∞ e := by
+    refine ⟨DifferentialGeometry.Topology.Manifold.isImmersion_of_injective_mfderiv
+      (by decide) hec ?_,
+      (Φ.symm.toHomeomorph.isEmbedding.comp hfV.isEmbedding)⟩
+    intro q u v huv
+    apply (hf.isImmersion.isImmersionAt q).mfderiv_injective (by simp)
+    exact (hcomp q u).symm.trans
+      ((congrArg (mfderiv (J.prod 𝓘(ℝ)) I₀ Φ (e q)) huv).trans (hcomp q v))
+  let G := Diffeomorph.pullbackMetricCross (g.restrictOpen V) Φ
   have hinner (q : A) (v w : TangentSpace I q) :
       G.inner (e q) (mfderiv I (J.prod 𝓘(ℝ)) e q v)
         (mfderiv I (J.prod 𝓘(ℝ)) e q w) =
       g.inner (f q) (mfderiv I I₀ f q v) (mfderiv I I₀ f q w) := by
-    rw [Diffeomorph.pullbackMetricCross_inner, hcomp, hcomp]
+    rw [Diffeomorph.pullbackMetricCross_inner (g.restrictOpen V) Φ (e q)
+      (mfderiv I (J.prod 𝓘(ℝ)) e q v) (mfderiv I (J.prod 𝓘(ℝ)) e q w), hcomp, hcomp]
     change g.inner ((Φ (e q)).val) _ _ = _
     rw [hpoint]
   have hRm (q : A) (u v : TangentSpace I q) :
@@ -335,18 +335,28 @@ theorem exists_diffeomorph_graph_of_tangent_sectional_lower_bound_in_product_cha
       metricRm04StandardAt g (f q)
         (mfderiv I I₀ f q u) (mfderiv I I₀ f q v)
         (mfderiv I I₀ f q v) (mfderiv I I₀ f q u) := by
-    rw [metricRm04Standard_pullbackCross, hcomp, hcomp, hpoint]
-    let u' : TangentSpace I₀ (fV q) := mfderiv I I₀ f q u
-    let v' : TangentSpace I₀ (fV q) := mfderiv I I₀ f q v
-    have hr := metricRm04StandardAt_restrictOpen g V (fV q) u' v' v' u'
+    rw [metricRm04Standard_pullbackCross (g.restrictOpen V) Φ (e q)
+      (mfderiv I (J.prod 𝓘(ℝ)) e q u) (mfderiv I (J.prod 𝓘(ℝ)) e q v)
+      (mfderiv I (J.prod 𝓘(ℝ)) e q v) (mfderiv I (J.prod 𝓘(ℝ)) e q u), hcomp, hcomp]
+    let u' : TangentSpace I₀ (Φ (e q)) := mfderiv I I₀ f q u
+    let v' : TangentSpace I₀ (Φ (e q)) := mfderiv I I₀ f q v
+    have hr := metricRm04StandardAt_restrictOpen g V (Φ (e q)) u' v' v' u'
     simp only [mfderiv_subtype_val_apply] at hr
-    exact hr
+    refine hr.trans ?_
+    exact congrArg (fun p : M => metricRm04StandardAt g p
+      (mfderiv I I₀ f q u) (mfderiv I I₀ f q v)
+      (mfderiv I I₀ f q v) (mfderiv I I₀ f q u))
+      (congrArg Subtype.val (hpoint q))
   exact exists_diffeomorph_graph_of_tangent_sectional_lower_bound_in_open_product
     h O G e he hdim hdim2 hη hsmallη
     (fun q m hm => hsmall (fV q) (mem_range_self q) m hm) (by
       intro q u v
-      rw [hinner, hinner, hinner, hRm]
-      exact hsec q u v)
+      exact (congrArg₂ (fun x y : ℝ => x ≤ y)
+        (congrArg (fun x : ℝ => c * x)
+          (congrArg₂ (fun x y : ℝ => x - y)
+            (congrArg₂ (fun x y : ℝ => x * y) (hinner q u u) (hinner q v v))
+            (congrArg (fun x : ℝ => x ^ 2) (hinner q u v))))
+        (hRm q u v)).mpr (hsec q u v))
 
 theorem interior_eq_empty_of_frontier_sectional_lower_bound_in_product_chart
     (f : A → M) (hf : IsSmoothEmbedding I I₀ ∞ f)

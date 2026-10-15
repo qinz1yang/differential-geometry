@@ -136,34 +136,22 @@ theorem tensorHeatSemigroupHsExt_eq_abstractSpectralSemigroup
         (tensorHsHilbertBasis (I := I) (M := M)
           (g := g) (r := r) (s := s) σ)
         (fun i => tensor_lambda_nonneg (I := I) (M := M) i) t := by
+  have hcancel (w a x y : ℝ) (hw : 0 < w)
+      (h : Real.sqrt w * y = a * (Real.sqrt w * x)) : a * x = y :=
+    mul_left_cancel₀ (Real.sqrt_pos.mpr hw).ne'
+      ((mul_left_comm (Real.sqrt w) a x).trans h.symm)
   apply ContinuousLinearMap.ext
   intro T
   apply TensorHs.ext
   funext i
-  set b := tensorHsHilbertBasis (I := I) (M := M)
-    (g := g) (r := r) (s := s) σ with hb
-  have habs := abstractSpectralSemigroup_repr_apply b
-    (fun i => tensor_lambda_nonneg (I := I) (M := M) i) ht T i
-  rw [hb, tensorHsHilbertBasis_repr_apply_apply,
-    tensorHsHilbertBasis_repr_apply_apply] at habs
-  have hsqrt_ne : Real.sqrt
-      (tensorSobolevWeight (I := I) (M := M) i σ) ≠ 0 :=
-    (Real.sqrt_pos.mpr
-      (tensorSobolevWeight_pos (I := I) (M := M) i σ)).ne'
-  apply mul_left_cancel₀ hsqrt_ne
   rw [tensorHeatSemigroupHsExt_coeff (I := I) (M := M) ht]
-  rw [heatCoeff_def] at habs
-  calc
-    Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) *
-          (Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
-            T.coeff i) =
-        Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
-          (Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) *
-            T.coeff i) := by ring
-    _ = Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) *
-          (abstractSpectralSemigroup b
-            (fun i => tensor_lambda_nonneg (I := I) (M := M) i) t T).coeff i :=
-      habs.symm
+  refine hcancel (tensorSobolevWeight (I := I) (M := M) i σ) _ _ _
+    (tensorSobolevWeight_pos (I := I) (M := M) i σ) ?_
+  simpa only [tensorHsHilbertBasis_repr_apply_apply, heatCoeff_def] using
+    (abstractSpectralSemigroup_repr_apply
+      (tensorHsHilbertBasis (I := I) (M := M)
+        (g := g) (r := r) (s := s) σ)
+      (fun i => tensor_lambda_nonneg (I := I) (M := M) i) ht T i)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorHeatSemigroupHsExt_continuousOn

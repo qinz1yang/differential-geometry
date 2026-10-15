@@ -341,6 +341,54 @@ private lemma chartModelBasis_repr_christoffelVWSum
     (fun hq => absurd (Finset.mem_univ q) hq)]
   rw [Module.Basis.repr_self_apply, ite_eq_left rfl, mul_one]
 
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
+private lemma basis_linearMap_weighted_sum
+    {ι : Type*} [Fintype ι] (B : Module.Basis ι ℝ E) (V W : E)
+    (D : ι → ι → ι → E →L[ℝ] ℝ) :
+    (∑ i : ι, ∑ j : ι, ∑ m : ι,
+      ((B.repr V) i * (B.repr W) j * D i j m V) • B m) =
+      ∑ i : ι, ∑ j : ι, ∑ k : ι, ∑ m : ι,
+        ((B.repr V) k * (B.repr V) i * (B.repr W) j) •
+          (D i j m (B k) • B m) := by
+  classical
+  refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
+  have hD (m : ι) : D i j m V = ∑ k : ι, (B.repr V) k * D i j m (B k) := by
+    conv_lhs => rw [← B.sum_repr V]
+    rw [map_sum]
+    refine Finset.sum_congr rfl (fun k _ => ?_)
+    rw [map_smul, smul_eq_mul]
+  simp_rw [hD, Finset.mul_sum, Finset.sum_smul]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl (fun k _ => Finset.sum_congr rfl (fun m _ => ?_))
+  rw [smul_smul]
+  congr 1
+  ac_rfl
+
+private lemma christoffel_weighted_coeff_sum
+    {ι : Type*} [Fintype ι] (a b : ι → ℝ) (Γ : ι → ι → ι → ℝ) (z : ι) :
+    (∑ p : ι, ∑ q : ι, a p * (∑ i : ι, ∑ j : ι, a i * b j * Γ i j q) * Γ p q z) =
+      ∑ i : ι, ∑ j : ι, ∑ k : ι, ∑ l : ι,
+        a i * a k * b j * Γ k l z * Γ i j l := by
+  classical
+  simp only [Finset.mul_sum, Finset.sum_mul]
+  calc
+    (∑ p : ι, ∑ q : ι, ∑ i : ι, ∑ j : ι, a p * (a i * b j * Γ i j q) * Γ p q z) =
+        ∑ p : ι, ∑ i : ι, ∑ j : ι, ∑ q : ι,
+          a p * (a i * b j * Γ i j q) * Γ p q z := by
+      refine Finset.sum_congr rfl (fun p _ => ?_)
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl (fun i _ => ?_)
+      rw [Finset.sum_comm]
+    _ = ∑ i : ι, ∑ j : ι, ∑ p : ι, ∑ q : ι,
+          a p * (a i * b j * Γ i j q) * Γ p q z := by
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl (fun i _ => ?_)
+      rw [Finset.sum_comm]
+    _ = _ := by
+      refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ =>
+        Finset.sum_congr rfl (fun k _ => Finset.sum_congr rfl (fun l _ => ?_))))
+      ac_rfl
+
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -422,54 +470,10 @@ theorem covApply_covApply_linearExtensionTangent_basepoint_eq
   rw [trivToE_self_apply (I := I) x₀ v]
   rw [← tangentCoord_eq_centeredChartTangentEquiv (I := I) x₀ v]
   rw [map_add]
-  have hv_basis : V =
-      ∑ k : Fin (Module.finrank ℝ E), (B.repr V) k • B k := by
-    exact (B.sum_repr V).symm
   congr 1
-  · have hLHS1 :
-        (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          ∑ m : Fin (Module.finrank ℝ E),
-            ((B.repr V) i * (B.repr W) j *
-                (fderiv ℝ (fun y : E => Γ i j m y)
-                  c) (tangentCoord (I := I) x₀ v)) •
-                B m) =
-          ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-            ∑ k : Fin (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-              ((B.repr V) k * (B.repr V) i *
-                  (B.repr W) j) •
-                ((fderiv ℝ (fun y : E => Γ i j m y)
-                    c) (B k) • B m) := by
-      refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
-      have hfd : ∀ m : Fin (Module.finrank ℝ E),
-          (fderiv ℝ (fun y : E => Γ i j m y)
-              c) (tangentCoord (I := I) x₀ v) =
-            ∑ k : Fin (Module.finrank ℝ E),
-              (B.repr V) k *
-                (fderiv ℝ (fun y : E => Γ i j m y)
-                  c) (B k) := by
-        intro m
-        conv_lhs => rw [← hV_def, hv_basis]
-        rw [map_sum]
-        refine Finset.sum_congr rfl (fun k _ => ?_)
-        rw [map_smul, smul_eq_mul]
-      rw [show (∑ m : Fin (Module.finrank ℝ E),
-            ((B.repr V) i * (B.repr W) j *
-                (fderiv ℝ (fun y : E => Γ i j m y)
-                  c) (tangentCoord (I := I) x₀ v)) •
-                B m) =
-          ∑ m : Fin (Module.finrank ℝ E), ∑ k : Fin (Module.finrank ℝ E),
-            ((B.repr V) i * (B.repr W) j *
-                ((B.repr V) k *
-                  (fderiv ℝ (fun y : E => Γ i j m y)
-                    c) (B k))) • B m from by
-        refine Finset.sum_congr rfl (fun m _ => ?_)
-        rw [hfd m, Finset.mul_sum, Finset.sum_smul]]
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl (fun k _ => Finset.sum_congr rfl (fun m _ => ?_))
-      rw [smul_smul]
-      congr 1
-      ac_rfl
-    rw [hLHS1]
+  · exact congrArg (trivFromE (I := I) x₀ x₀)
+      (basis_linearMap_weighted_sum B V W
+        (fun i j m => fderiv ℝ (fun y : E => Γ i j m y) c))
   · refine congrArg (trivFromE (I := I) x₀ x₀) ?_
     rw [sum3_collect_basis_inner (fun p q r =>
       (B.repr V) p *
@@ -487,39 +491,16 @@ theorem covApply_covApply_linearExtensionTangent_basepoint_eq
         Γ i j l c)]
     refine Finset.sum_congr rfl (fun z _ => ?_)
     refine congrArg (fun t : ℝ => t • B z) ?_
-    have hLHScoeff :
-        (∑ p : Fin (Module.finrank ℝ E), ∑ q : Fin (Module.finrank ℝ E),
-          (B.repr V) p *
-            (B.repr
-              (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-                ∑ m : Fin (Module.finrank ℝ E),
-                  ((B.repr V) i * (B.repr W) j *
-                      Γ i j m c) •
-                    B m)) q *
-            Γ p q z c) =
-          ∑ p : Fin (Module.finrank ℝ E), ∑ q : Fin (Module.finrank ℝ E),
-            ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-              (B.repr V) p * (B.repr V) i *
-                (B.repr W) j *
-                Γ i j q c *
-                Γ p q z c := by
-      refine Finset.sum_congr rfl (fun p _ => Finset.sum_congr rfl (fun q _ => ?_))
-      rw [chartModelBasis_repr_christoffelVWSum (I := I) g x₀ V W c q]
-      simp only [Finset.sum_mul, Finset.mul_sum]
-      refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
-      change (B.repr V) p * ((B.repr V) i * (B.repr W) j * Γ i j q c) *
-          Γ p q z c =
-        (B.repr V) p * (B.repr V) i * (B.repr W) j * Γ i j q c * Γ p q z c
-      simp only [mul_assoc]
-    rw [hLHScoeff]
-    rw [sum4_scalar_swap_pairs (fun p q i j =>
-      (B.repr V) p * (B.repr V) i *
-        (B.repr W) j *
-        Γ i j q c *
-        Γ p q z c)]
-    refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ =>
-      Finset.sum_congr rfl (fun k _ => Finset.sum_congr rfl (fun l _ => ?_))))
-    ac_rfl
+    have hrepr (q : Fin (Module.finrank ℝ E)) :
+        (B.repr (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
+          ∑ m : Fin (Module.finrank ℝ E),
+            ((B.repr V) i * (B.repr W) j * Γ i j m c) • B m)) q =
+          ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
+            (B.repr V) i * (B.repr W) j * Γ i j q c :=
+      chartModelBasis_repr_christoffelVWSum (I := I) g x₀ V W c q
+    simp_rw [hrepr]
+    exact christoffel_weighted_coeff_sum (B.repr V) (B.repr W)
+      (fun i j m => Γ i j m c) z
 
 def polyCoordExtensionTangent (x₀ : M) (P : E → E) :
     Π b : M, TangentSpace I b :=

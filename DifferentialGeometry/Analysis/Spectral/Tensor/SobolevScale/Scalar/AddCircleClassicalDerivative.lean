@@ -29,9 +29,13 @@ theorem hasDerivAt_scalarHsToContinuous
         (tensorHsInclusion (by norm_num :
           ((Module.finrank ℝ ℝ / 2 + 1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ))
           (parameterDerivativeHs g 1 u)) (x : AddCircle (1 : ℝ))) x := by
-  let L := (scalarHsToContinuous g).comp (tensorHsInclusion (by norm_num :
+  let L : TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1) →L[ℝ]
+      C(AddCircle (1 : ℝ), ℝ) :=
+    (scalarHsToContinuous g).comp (tensorHsInclusion (by norm_num :
     ((Module.finrank ℝ ℝ / 2 + 1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1))
-  let D := ((scalarHsToContinuous g).comp (tensorHsInclusion (by norm_num :
+  let D : TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1) →L[ℝ]
+      C(AddCircle (1 : ℝ), ℝ) :=
+    ((scalarHsToContinuous g).comp (tensorHsInclusion (by norm_num :
     ((Module.finrank ℝ ℝ / 2 + 1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ)))).comp (parameterDerivativeHs g 1)
   obtain ⟨v, hv, hvlim⟩ := mem_closure_iff_seq_limit.mp
     (ccToHsLin_dense (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) g 0
@@ -45,11 +49,16 @@ theorem hasDerivAt_scalarHsToContinuous
   intro i t
   have hval (z : AddCircle (1 : ℝ)) :
       L (v i) z = TensorRSField.scalar0 (S i).toSection z := by
-    simp only [L, ContinuousLinearMap.comp_apply]
+    change scalarHsToContinuous g
+      (tensorHsInclusion (by norm_num :
+        ((Module.finrank ℝ ℝ / 2 + 1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1) (v i)) z = _
     rw [hcore, tensorHsInclusion_ccTensorToHs, scalarHsToContinuous_apply_ccTensorToHs]
   have hder (z : AddCircle (1 : ℝ)) :
       D (v i) z = TensorRSField.scalar0 (parameterDerivativeCcTensor g (S i)).toSection z := by
-    simp only [D, ContinuousLinearMap.comp_apply]
+    change scalarHsToContinuous g
+      (tensorHsInclusion (by norm_num :
+        ((Module.finrank ℝ ℝ / 2 + 1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ))
+        (parameterDerivativeHs g 1 (v i))) z = _
     rw [hcore, parameterDerivativeHs_apply_ccTensorToHs,
       tensorHsInclusion_ccTensorToHs, scalarHsToContinuous_apply_ccTensorToHs]
   have hsmooth : ContDiff ℝ ∞ (fun r : ℝ =>

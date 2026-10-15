@@ -461,10 +461,10 @@ private theorem exists_circle_solution_with_h2_diffusion
   have ha₂ : (fun t => tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1) (a₂ t)) =ᵐ[timeMeasure T] aa :=
     Classical.choose_spec hfieldLift
-  refine ⟨T, hT, u, force, a₂, hu, hstateR, hlink, htrace, hderiv, hpde, ?_, ?_⟩
-  · exact ae_parameter_principal_bounds_of_coefficient_lift g hR.le A
-      (fun t => J (field t)) a₂ ha₂ hstate hsmall
-  · exact ae_circle_component_equation_of_coefficient_lift g f₀ field force aa a₂ ha₂ hpde
+  have hsmall₂ := ae_parameter_principal_bounds_of_coefficient_lift (ι := ι) g hR.le A
+    (fun t => J (field t)) a₂ ha₂ hstate hsmall
+  have hpde₂ := ae_circle_component_equation_of_coefficient_lift g f₀ field force aa a₂ ha₂ hpde
+  exact ⟨T, hT, u, force, a₂, hu, hstateR, hlink, htrace, hderiv, hpde, hsmall₂, hpde₂⟩
 
 private theorem graph_fixed_point_with_h2_diffusion
     {ι : Type*} [Fintype ι]

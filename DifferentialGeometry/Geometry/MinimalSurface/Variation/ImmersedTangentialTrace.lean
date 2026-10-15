@@ -231,6 +231,51 @@ private theorem sourceDerivative_restrict_ambient_field
     congrArg (fun x : M => L x (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z v : E)) hγ0
   exact hcov.trans (hvector.trans hbase)
 
+private theorem divergence_eq_orthonormal_trace
+    (N : TopologicalSpace.Opens ℂ) (gN : SmoothRiemannianMetric 𝓘(ℝ, ℂ) N)
+    (Z : Cₛ^∞⟮𝓘(ℝ, ℂ); ℂ, (TangentSpace 𝓘(ℝ, ℂ) : N → Type _)⟯)
+    (q : N) (b : Module.Basis (Fin 2) ℝ (TangentSpace 𝓘(ℝ, ℂ) q))
+    (hb : ∀ i j, gN.inner q (b i) (b j) = if i = j then 1 else 0) :
+    divergenceG gN Z q =
+      ∑ i : Fin 2, gN.inner q ((LeviCivita gN).toFun Z.toFun q (b i)) (b i) := by
+  have hinv : MetricInverseInBasis gN q b
+      (fun i j => if i = j then (1 : ℝ) else 0) := by
+    intro i j
+    constructor
+    · rw [Finset.sum_eq_single i]
+      · simpa only [ite_true, one_mul] using hb i j
+      · intro k _ hk
+        simp only [ite_eq_right (Ne.symm hk), zero_mul]
+      · intro h
+        exact (h (Finset.mem_univ i)).elim
+    · rw [Finset.sum_eq_single j]
+      · simpa only [ite_true, mul_one] using hb i j
+      · intro k _ hk
+        simp only [ite_eq_right hk, mul_zero]
+      · intro h
+        exact (h (Finset.mem_univ j)).elim
+  have htrace : divergenceG gN Z q =
+      ∑ i : Fin 2, gN.inner q ((LeviCivita gN).toFun Z.toFun q (b i)) (b i) := by
+    rw [divergence_g_eq_leviCivita_divergence_of_isInteriorPoint gN Z
+      (BoundarylessManifold.isInteriorPoint : q ∈ (𝓘(ℝ, ℂ)).interior N),
+      ← LeviCivita_eq_leviCivitaConnectionOfMetric, divergence_eq]
+    have ht := linearMap_trace_eq_sum_inv_inner_apply gN q b
+      (fun i j => if i = j then (1 : ℝ) else 0) hinv
+      ((LeviCivita gN).toFun Z.toFun q).toLinearMap
+    refine ht.trans ?_
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [Finset.sum_eq_single i]
+    · simpa only [ite_true, one_mul] using
+        (show gN.inner q
+            (((LeviCivita gN).toFun Z.toFun q).toLinearMap (b i)) (b i) =
+          gN.inner q ((LeviCivita gN).toFun Z.toFun q (b i)) (b i) from rfl)
+    · intro j _ hji
+      simp only [ite_eq_right (Ne.symm hji), zero_mul]
+    · intro h
+      exact (h (Finset.mem_univ i)).elim
+  exact htrace
+
 omit [NeZero (Module.finrank ℝ E)] in
 /-- For the actual induced metric, zero vector mean curvature and compact
 source support cancel the integrated tangential derivative of the ambient field.
@@ -288,42 +333,7 @@ theorem integral_tangential_trace_eq_zero_of_zero_mean_curvature
     change metricSharp gN q _ = 0
     rw [hα, metricSharp_def, map_zero]
   have hdiv (q : N) : divergenceG gN Z q = T q := by
-    have hinv : MetricInverseInBasis gN q (b q)
-        (fun i j => if i = j then (1 : ℝ) else 0) := by
-      intro i j
-      constructor
-      · rw [Finset.sum_eq_single i]
-        · simpa only [ite_true, one_mul] using hb q i j
-        · intro k _ hk
-          simp only [ite_eq_right (Ne.symm hk), zero_mul]
-        · intro h
-          exact (h (Finset.mem_univ i)).elim
-      · rw [Finset.sum_eq_single j]
-        · simpa only [ite_true, mul_one] using hb q i j
-        · intro k _ hk
-          simp only [ite_eq_right hk, mul_zero]
-        · intro h
-          exact (h (Finset.mem_univ j)).elim
-    have htrace : divergenceG gN Z q =
-        ∑ i : Fin 2, gN.inner q ((LeviCivita gN).toFun Z.toFun q (b q i)) (b q i) := by
-      rw [divergence_g_eq_leviCivita_divergence_of_isInteriorPoint gN Z
-        (BoundarylessManifold.isInteriorPoint : q ∈ (𝓘(ℝ, ℂ)).interior N),
-        ← LeviCivita_eq_leviCivitaConnectionOfMetric, divergence_eq]
-      have ht := linearMap_trace_eq_sum_inv_inner_apply gN q (b q)
-        (fun i j => if i = j then (1 : ℝ) else 0) hinv
-        ((LeviCivita gN).toFun Z.toFun q).toLinearMap
-      refine ht.trans ?_
-      apply Finset.sum_congr rfl
-      intro i _
-      rw [Finset.sum_eq_single i]
-      · simpa only [ite_true, one_mul] using
-          (show gN.inner q
-              (((LeviCivita gN).toFun Z.toFun q).toLinearMap (b q i)) (b q i) =
-            gN.inner q ((LeviCivita gN).toFun Z.toFun q (b q i)) (b q i) from rfl)
-      · intro j _ hji
-        simp only [ite_eq_right (Ne.symm hji), zero_mul]
-      · intro h
-        exact (h (Finset.mem_univ i)).elim
+    have htrace := divergence_eq_orthonormal_trace N gN Z q (b q) (hb q)
     rw [htrace]
     have hUq : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U (q : ℂ) :=
       contMDiffAt_subtype_iff.mp (hU.contMDiffAt (x := q))

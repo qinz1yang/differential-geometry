@@ -1325,19 +1325,23 @@ private theorem earlier_ball_survives_and_volume_le_exp_of_protected_terminal_ba
   let last := H.activeStage t
   have hle : first ≤ last := H.activeStage_mono hbt
   let U := H.backwardSurvivorDomain first last hle
-  let π := H.backwardSurvivorMap first last hle first le_rfl hle
+  let π : U → (H.stage first).Carrier :=
+    H.backwardSurvivorMap first last hle first le_rfl hle
   have hπ := H.backwardSurvivorMap_isLocalDiffeomorph first last hle first le_rfl hle
   let gb := H.stageMetric first b.val
   let gT := H.stageMetric last t.val
   let ρ := Real.exp (-9) * r / 8
-  have hρ : 0 < ρ := by dsimp [ρ]; positivity
+  have hρ : 0 < ρ :=
+    div_pos (mul_pos (Real.exp_pos (-9)) hr) (by norm_num)
   have hρr : ρ < r / 2 := by
     have he : Real.exp (-9) ≤ 1 := Real.exp_le_one_iff.mpr (by norm_num)
     have hh := mul_le_mul_of_nonneg_right he hr.le
     dsimp only [ρ]
-    linarith
+    linarith only [hh, hr]
   have hecancel : Real.exp 9 * Real.exp (-9) = 1 := by rw [← Real.exp_add]; norm_num
-  have hexpρ : Real.exp 9 * ρ = r / 8 := by dsimp [ρ]; nlinarith [hecancel]
+  have hexpρ : Real.exp 9 * ρ = r / 8 := by
+    dsimp only [ρ]
+    rw [← mul_div_assoc, ← mul_assoc, hecancel, one_mul]
   let W : TopologicalSpace.Opens (H.stageAt t).Carrier :=
     ⟨riemannianBallOf gT p σ,
       isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist _ p) continuous_const⟩
@@ -1350,7 +1354,7 @@ private theorem earlier_ball_survives_and_volume_le_exp_of_protected_terminal_ba
   have hinc : IsLocalDiffeomorph ThreeModel ThreeModel ∞ inc := fun x =>
     isLocalDiffeomorphAt_subtypeCodRestrict (fun x : W => hsurvive x.property)
       (isLocalDiffeomorph_subtype_val W x)
-  let f := π ∘ inc
+  let f : W → (H.stage first).Carrier := π ∘ inc
   have hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f := isLocalDiffeomorph_comp hπ hinc
   have hfinj : Function.Injective f :=
     (H.backwardSurvivorMap_injective first last hle first le_rfl hle).comp
@@ -1368,30 +1372,34 @@ private theorem earlier_ball_survives_and_volume_le_exp_of_protected_terminal_ba
       (Geometry.isSigmaCompact_of_isOpen ThreeModel W.isOpen)
     let : MeasurableSpace W := borel W
     let : BorelSpace W := ⟨rfl⟩
-    obtain ⟨S₀, hS₀, hmetric, _⟩ := exists_trace_solution_on_closed_buffer H b t hlt
-    let S := S₀.localPullback inc hinc
-    have hS : IsSolutionOn S := hS₀.localPullback inc hinc
+    obtain ⟨S₀, hS₀, hmetric, hjump⟩ := exists_trace_solution_on_closed_buffer H b t hlt
+    let S : SolutionOn (I := ThreeModel) (M := W)
+        (RealTimeInterval.closed b.val t.val hlt.le) := S₀.localPullback inc hinc
+    have hS : IsSolutionOn (I := ThreeModel) (M := W) S := hS₀.localPullback inc hinc
     have hS₀b : S₀.base.metric b.val = localPullMetric gb π hπ :=
       hmetric first le_rfl hle ⟨b.val, le_rfl, hbt⟩ (H.activeStage_mem b)
     have hS₀t : S₀.base.metric t.val = gT.restrictOpen U := by
-      have h := hmetric last hle le_rfl ⟨t.val, hbt, le_rfl⟩ (H.activeStage_mem t)
-      have he : H.backwardSurvivorMap first last hle last hle le_rfl =
-          (Subtype.val : U → (H.stage last).Carrier) := funext (H.backwardSurvivorMap_last first last hle)
-      change S₀.base.metric t.val = localPullMetric gT
-        (H.backwardSurvivorMap first last hle last hle le_rfl)
-        (H.backwardSurvivorMap_isLocalDiffeomorph first last hle last hle le_rfl) at h
-      simp only [he] at h
-      exact h.trans (localPullMetric_subtype_val gT U)
+      as_aux_lemma =>
+        have h := hmetric last hle le_rfl ⟨t.val, hbt, le_rfl⟩ (H.activeStage_mem t)
+        have he : H.backwardSurvivorMap first last hle last hle le_rfl =
+            (Subtype.val : U → (H.stage last).Carrier) := funext (H.backwardSurvivorMap_last first last hle)
+        change S₀.base.metric t.val = localPullMetric gT
+          (H.backwardSurvivorMap first last hle last hle le_rfl)
+          (H.backwardSurvivorMap_isLocalDiffeomorph first last hle last hle le_rfl) at h
+        simp only [he] at h
+        exact h.trans (localPullMetric_subtype_val gT U)
     have hSb : S.base.metric b.val = localPullMetric gb f hf := by
-      change localPullMetric (S₀.base.metric b.val) inc hinc = _
-      rw [hS₀b]
-      exact localPullMetric_comp gb π inc hπ hinc hf
+      as_aux_lemma =>
+        change localPullMetric (S₀.base.metric b.val) inc hinc = _
+        rw [hS₀b]
+        exact localPullMetric_comp gb π inc hπ hinc hf
     have hSt : S.base.metric t.val = gT.restrictOpen W := by
-      change localPullMetric (S₀.base.metric t.val) inc hinc = _
-      rw [hS₀t, ← localPullMetric_subtype_val]
-      rw [localPullMetric_comp _ Subtype.val inc (isLocalDiffeomorph_subtype_val U) hinc
-        (isLocalDiffeomorph_subtype_val W)]
-      exact localPullMetric_subtype_val gT W
+      as_aux_lemma =>
+        change localPullMetric (S₀.base.metric t.val) inc hinc = _
+        rw [hS₀t, ← localPullMetric_subtype_val]
+        rw [localPullMetric_comp _ Subtype.val inc (isLocalDiffeomorph_subtype_val U) hinc
+          (isLocalDiffeomorph_subtype_val W)]
+        exact localPullMetric_subtype_val gT W
     have hσ2 : 0 < σ ^ 2 := sq_pos_of_pos hσ
     have hσ4 : 0 < σ ^ 4 := pow_pos hσ 4
     have hsqrt : Real.sqrt (1 / σ ^ 4) = 1 / σ ^ 2 := by
@@ -1399,26 +1407,34 @@ private theorem earlier_ball_survives_and_volume_le_exp_of_protected_terminal_ba
       rw [he, Real.sqrt_sq (by positivity)]
     have hRm (s : ℝ) (hs : s ∈ Icc b.val t.val) (x : W) :
         normSq0S (S.base.metric s) x 4 (S.base.rm04 s x) ≤ 1 / σ ^ 4 := by
-      let sH : Icc (0 : ℝ) H.horizon := ⟨s, b.property.1.trans hs.1, hs.2.trans t.property.2⟩
-      have hbs : b ≤ sH := hs.1
-      have hst : sH ≤ t := hs.2
-      let A : BackwardPointTrace H first last hle x.val := Classical.choice (inc x).property
-      have h := hcontrol x.val x.property A sH hbs hst
-      apply (le_div_iff₀ hσ4).mpr
-      change normSq0S (localPullMetric (S₀.base.metric s) inc hinc) x 4
-        (metricRm04At (localPullMetric (S₀.base.metric s) inc hinc) x) * σ ^ 4 ≤ 1
-      rw [normSq0S_metricRm04At_localPullMetric,
-        hmetric (H.activeStage sH) (H.activeStage_mono hbs) (H.activeStage_mono hst)
-          ⟨s, hs⟩ (H.activeStage_mem sH), normSq0S_metricRm04At_localPullMetric,
-        H.backwardSurvivorMap_eq_point first last hle (H.activeStage sH)
-          (H.activeStage_mono hbs) (H.activeStage_mono hst) (inc x) A]
-      simpa only [mul_comm] using h
+      as_aux_lemma =>
+        let sH : Icc (0 : ℝ) H.horizon := ⟨s, b.property.1.trans hs.1, hs.2.trans t.property.2⟩
+        have hbs : b ≤ sH := hs.1
+        have hst : sH ≤ t := hs.2
+        let A : BackwardPointTrace H first last hle x.val := Classical.choice (inc x).property
+        have h := hcontrol x.val x.property A sH hbs hst
+        apply (le_div_iff₀ hσ4).mpr
+        change normSq0S (localPullMetric (S₀.base.metric s) inc hinc) x 4
+          (metricRm04At (localPullMetric (S₀.base.metric s) inc hinc) x) * σ ^ 4 ≤ 1
+        rw [normSq0S_metricRm04At_localPullMetric,
+          hmetric (H.activeStage sH) (H.activeStage_mono hbs) (H.activeStage_mono hst)
+            ⟨s, hs⟩ (H.activeStage_mem sH), normSq0S_metricRm04At_localPullMetric,
+          H.backwardSurvivorMap_eq_point first last hle (H.activeStage sH)
+            (H.activeStage_mono hbs) (H.activeStage_mono hst) (inc x) A]
+        simpa only [mul_comm] using h
+    have hincval (x : W) : (inc x).val = x.val := rfl
+    have hprotectW : riemannianClosedBallOf gT z (r / 2) ⊆ W := hprotect
+    clear_value S
+    clear hS₀b hS₀t hmetric hS₀ hjump S₀ hcontrol hπ hinc
+    clear_value gb π inc gT W U
+    clear hprotect hsurvive p hle
+    have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
     let L := (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (1 / σ ^ 4) * |b.val - t.val|
     have hL : L ≤ 9 := by
       dsimp only [L]
       rw [hsqrt, abs_of_nonpos (sub_nonpos.mpr (show b.val ≤ t.val from hbt))]
-      norm_num [ThreeSpace]
-      have hd : t.val - b.val ≤ σ ^ 2 := by linarith
+      norm_num [hdim]
+      have hd : t.val - b.val ≤ σ ^ 2 := by linarith only [htime]
       calc
         _ = 9 * ((t.val - b.val) / σ ^ 2) := by ring
         _ ≤ 9 * 1 := mul_le_mul_of_nonneg_left ((div_le_one hσ2).mpr hd) (by norm_num)
@@ -1436,8 +1452,12 @@ private theorem earlier_ball_survives_and_volume_le_exp_of_protected_terminal_ba
         ← ENNReal.ofReal_mul (Real.exp_pos _).le]
       apply ENNReal.ofReal_le_ofReal
       change Real.exp L * (2 * ρ) ≤ r / 2
-      have hh := mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr hL) (by positivity : 0 ≤ 2 * ρ)
-      nlinarith [hexpρ]
+      calc
+        Real.exp L * (2 * ρ) ≤ Real.exp 9 * (2 * ρ) :=
+          mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr hL)
+            (mul_nonneg (by norm_num) hρ.le)
+        _ = r / 4 := by rw [mul_left_comm, hexpρ]; ring
+        _ ≤ r / 2 := by linarith only [hr]
     have hcompact : IsCompact {y : (H.stageAt t).Carrier | riemannianEDistOf gT z y ≤ (R : ℝ≥0∞)} :=
       (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist gT z) continuous_const).isCompact
     have hR : (R : ℝ≥0∞) = ENNReal.ofReal (r / 2) := by
@@ -1449,7 +1469,7 @@ private theorem earlier_ball_survives_and_volume_le_exp_of_protected_terminal_ba
     have hRball : {y : (H.stageAt t).Carrier | riemannianEDistOf gT z y ≤ (R : ℝ≥0∞)} ⊆ W := by
       intro y hy
       rw [hR] at hy
-      exact hprotect hy
+      exact hprotectW hy
     have hcpt := isCompact_intrinsic_closedBall_of_terminal_ball gT W S hS (Subset.refl _)
       (Subset.refl _) hRm ⟨le_rfl, hbt⟩ hSt zW hcompact hRball hfit
     have hcpt' : IsCompact (riemannianClosedBallOf (localPullMetric gb f hf) zW (2 * ρ)) := by
@@ -1457,27 +1477,34 @@ private theorem earlier_ball_survives_and_volume_le_exp_of_protected_terminal_ba
     let K := riemannianBallOf (S.base.metric b.val) zW ρ
     have hKopen : IsOpen K := isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist _ zW) continuous_const
     have hKimage : f '' K = riemannianBallOf gb (f zW) ρ := by
-      dsimp only [K]
-      rw [hSb]
-      exact Geometry.Metric.image_riemannianBallOf_localPullMetric gb f hf hfinj zW hρ (by linarith) hcpt'
+      as_aux_lemma =>
+        dsimp only [K]
+        rw [hSb]
+        exact Geometry.Metric.image_riemannianBallOf_localPullMetric gb f hf hfinj zW hρ
+          (by linarith only [hρ]) hcpt'
     have hKsub (y : W) (hy : y ∈ K) : y.val ∈ riemannianBallOf gT z (r / 2) := by
       have hbound := (riemannianEDistOf_le_restrictOpen gT W zW y).trans (hdist y)
       have hm : ENNReal.ofReal (Real.exp 9) * riemannianEDistOf (S.base.metric b.val) zW y ≤
           ENNReal.ofReal (Real.exp 9) * ENNReal.ofReal ρ := mul_le_mul_right hy.le _
       have hh := hbound.trans hm
       rw [← ENNReal.ofReal_mul (Real.exp_pos 9).le, hexpρ] at hh
-      exact hh.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity : 0 < r / 2)).mpr (by linarith))
+      exact hh.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity : 0 < r / 2)).mpr
+        (by linarith only [hr]))
     constructor
     · intro y hy
       obtain ⟨x, hx, rfl⟩ := hKimage.symm ▸ hy
-      exact ⟨inc x, hKsub x hx, rfl⟩
+      refine ⟨inc x, ?_, rfl⟩
+      change (inc x).val ∈ riemannianBallOf gT z (r / 2)
+      rw [hincval]
+      exact hKsub x hx
     · have hborn : riemannianVolumeMeasure ThreeModel W (S.base.metric b.val) K =
           riemannianVolumeMeasure ThreeModel (H.stage first).Carrier gb (riemannianBallOf gb (f zW) ρ) := by
-        rw [← hKimage]
-        apply Geometry.Measure.riemannianVolumeMeasure_image_eq_of_injective_local_isometry
-          (S.base.metric b.val) gb f hf hfinj _ hKopen.measurableSet
-        intro x v w
-        rw [hSb, localPullMetric_inner]
+        as_aux_lemma =>
+          rw [← hKimage]
+          apply Geometry.Measure.riemannianVolumeMeasure_image_eq_of_injective_local_isometry
+            (S.base.metric b.val) gb f hf hfinj _ hKopen.measurableSet
+          intro x v w
+          simp only [hSb, localPullMetric_inner]
       have hvol := Geometry.Measure.riemannianVolumeMeasure_apply_le_of_inner_le
         (S.base.metric t.val) (S.base.metric b.val) (Real.exp_pos 18) hKopen.measurableSet
         (fun x _ v => by
@@ -1488,18 +1515,21 @@ private theorem earlier_ball_survives_and_volume_le_exp_of_protected_terminal_ba
           change 2 * (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (1 / σ ^ 4) * |b.val - t.val| ≤ 18
           change L ≤ 9 at hL
           dsimp only [L] at hL
-          linarith)
+          linarith only [hL])
       have hfactor : Real.sqrt (Real.exp 18 ^ Module.finrank ℝ ThreeSpace) = Real.exp 27 := by
-        rw [← Real.exp_nat_mul, ← Real.exp_half]
-        norm_num [ThreeSpace]
+        rw [hdim, ← Real.exp_nat_mul, ← Real.exp_half]
+        norm_num
       rw [hfactor, hborn, hSt] at hvol
       have hterminal : riemannianVolumeMeasure ThreeModel W (gT.restrictOpen W) K ≤
           riemannianVolumeMeasure ThreeModel (H.stage last).Carrier gT (riemannianBallOf gT z (r / 2)) := by
-        rw [Geometry.Measure.riemannianVolumeMeasure_image_eq_of_injective_local_isometry
-          (gT.restrictOpen W) gT Subtype.val (isLocalDiffeomorph_subtype_val W) Subtype.val_injective
-          (fun x v w => by rw [SmoothRiemannianMetric.restrictOpen_inner, mfderiv_subtype_val_apply,
-            mfderiv_subtype_val_apply]) hKopen.measurableSet]
-        exact MeasureTheory.measure_mono (by rintro _ ⟨x, hx, rfl⟩; exact hKsub x hx)
+        as_aux_lemma =>
+          have heq := Geometry.Measure.riemannianVolumeMeasure_image_eq_of_injective_local_isometry
+            (gT.restrictOpen W) gT Subtype.val (isLocalDiffeomorph_subtype_val W) Subtype.val_injective
+            (fun x v w => by
+              simp only [SmoothRiemannianMetric.restrictOpen_inner, mfderiv_subtype_val_apply])
+            hKopen.measurableSet
+          exact heq.le.trans (MeasureTheory.measure_mono
+            (by rintro _ ⟨x, hx, rfl⟩; exact hKsub x hx))
       have hh := hvol.trans (mul_le_mul_right hterminal (ENNReal.ofReal (Real.exp 27)))
       have hm := mul_le_mul_right hh (ENNReal.ofReal (Real.exp (-27)))
       have he : ENNReal.ofReal (Real.exp (-27)) * ENNReal.ofReal (Real.exp 27) = 1 := by

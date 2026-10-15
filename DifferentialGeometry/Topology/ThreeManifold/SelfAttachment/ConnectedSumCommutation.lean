@@ -137,9 +137,9 @@ theorem selfAttachmentConnectedSumHomeomorph_commonCore
   let q := adjunctionLower (i := SelfAttachment.boundaryInclusion)
     (adjunctionLower (i := m.toBallChart.boundaryMap) φ ∘ ψ)
     (adjunctionLower (i := m.toBallChart.boundaryMap) φ x)
-  exact (congrArg (fun y => T (C y)) (Homeomorph.symm_apply_apply H q)).trans
-    (congrArg T (adjunctionAttachmentsHomeomorphComm_lower_lower
-      m.toBallChart.boundaryMap φ SelfAttachment.boundaryInclusion ψ x))
+  change T (C (H.symm (H q))) = _
+  rw [Homeomorph.symm_apply_apply, adjunctionAttachmentsHomeomorphComm_lower_lower]
+  rfl
 
 
 def connectedSumCoreCollar (p : ConnectedSumQuotient.CollarDomain) : c'.toBallChart.DoublePunctured d'.toBallChart :=

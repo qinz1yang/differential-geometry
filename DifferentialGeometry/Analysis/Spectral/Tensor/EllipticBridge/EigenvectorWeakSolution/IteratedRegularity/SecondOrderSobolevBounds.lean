@@ -438,37 +438,38 @@ private lemma eigenvectorChartIteratedPartial_wkpNorm_two_two_le_shared
     tensorChartBilinear_chartComponent_and_weakPartials_memW1p
       (g := g) (r := r) (s := s) (α := α) (P₀ := P₀) D
       hΩ''_open hΩ''_compact_closure hR₀_pos h_room
+  have h_chosen_ae_wp : ∀ i' : Fin (Module.finrank ℝ E),
+      DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
+          2 i' D.uChart Ω''
+        =ᵐ[(volume : Measure EuclN).restrict Ω''] D.weakPartial i' := by
+    intro i'
+    have h_dwp_weak_uChart_Ω'' : DeGiorgi.HasWeakPartialDeriv
+        (d := Module.finrank ℝ E) i' (D.weakPartial i') D.uChart Ω'' :=
+      DeGiorgi.HasWeakPartialDeriv.restrict hΩ''_open hΩ''_in_chart
+        (D.weak_partial_isWeakPartial i')
+    have h_chosen_partial : DeGiorgi.HasWeakPartialDeriv
+        (d := Module.finrank ℝ E) i'
+        (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
+          2 i' D.uChart Ω'') D.uChart Ω'' :=
+      DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_isWeakPartial_of_mem
+        h_uChart_memW1p i'
+    have h_chosen_local : MeasureTheory.LocallyIntegrable
+        (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
+          2 i' D.uChart Ω'') ((volume : Measure EuclN).restrict Ω'') :=
+      (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_memLp_of_mem
+        h_uChart_memW1p i').locallyIntegrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)
+    have h_dwp_local : MeasureTheory.LocallyIntegrable (D.weakPartial i')
+        ((volume : Measure EuclN).restrict Ω'') :=
+      (h_wp_memW1p i').1.locallyIntegrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)
+    exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ''_open h_chosen_partial
+      h_dwp_weak_uChart_Ω'' h_chosen_local h_dwp_local
   have h_uChart_memWkp_two_Ω'' :
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
         (d := Module.finrank ℝ E) 2 2 D.uChart Ω'' := by
     refine ⟨h_uChart_memW1p, fun j => ?_⟩
-    have h_dwp_weak_uChart_Ω'' : DeGiorgi.HasWeakPartialDeriv
-        (d := Module.finrank ℝ E) j (D.weakPartial j) D.uChart Ω'' :=
-      DeGiorgi.HasWeakPartialDeriv.restrict hΩ''_open hΩ''_in_chart
-        (D.weak_partial_isWeakPartial j)
-    have h_chosen_partial : DeGiorgi.HasWeakPartialDeriv
-        (d := Module.finrank ℝ E) j
-        (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-          2 j D.uChart Ω'') D.uChart Ω'' :=
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_isWeakPartial_of_mem
-        h_uChart_memW1p j
-    have h_chosen_local : MeasureTheory.LocallyIntegrable
-        (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-          2 j D.uChart Ω'') ((volume : Measure EuclN).restrict Ω'') :=
-      (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_memLp_of_mem
-        h_uChart_memW1p j).locallyIntegrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-    have h_dwp_local : MeasureTheory.LocallyIntegrable (D.weakPartial j)
-        ((volume : Measure EuclN).restrict Ω'') :=
-      (h_wp_memW1p j).1.locallyIntegrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-    have h_ae :
-        DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-          2 j D.uChart Ω'' =ᵐ[(volume : Measure EuclN).restrict Ω'']
-            D.weakPartial j :=
-      DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ''_open h_chosen_partial
-        h_dwp_weak_uChart_Ω'' h_chosen_local h_dwp_local
     rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.one_iff_memW1p]
     exact (DifferentialGeometry.Analysis.Sobolev.Euclidean.MemW1p_congr_ae
-      hΩ''_open h_ae.symm).mp (h_wp_memW1p j)
+      hΩ''_open (h_chosen_ae_wp j).symm).mp (h_wp_memW1p j)
   set RHS_inner : ℝ≥0∞ :=
     DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
       (d := Module.finrank ℝ E) 1 2 P (chartTargetEuclid (I := I) (M := M) α)
@@ -672,31 +673,6 @@ private lemma eigenvectorChartIteratedPartial_wkpNorm_two_two_le_shared
           rw [ENNReal.ofReal_mul hC₁_nn, ENNReal.ofReal_add hA_nn hB_nn]
       _ ≤ ENNReal.ofReal C₁ * RHS_inner :=
           mul_le_mul_right h_ofReal_AB_le_RHS _
-  have h_chosen_ae_wp : ∀ i' : Fin (Module.finrank ℝ E),
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-          2 i' D.uChart Ω''
-        =ᵐ[(volume : Measure EuclN).restrict Ω''] D.weakPartial i' := by
-    intro i'
-    have h_dwp_weak_uChart_Ω'' : DeGiorgi.HasWeakPartialDeriv
-        (d := Module.finrank ℝ E) i' (D.weakPartial i') D.uChart Ω'' :=
-      DeGiorgi.HasWeakPartialDeriv.restrict hΩ''_open hΩ''_in_chart
-        (D.weak_partial_isWeakPartial i')
-    have h_chosen_partial : DeGiorgi.HasWeakPartialDeriv
-        (d := Module.finrank ℝ E) i'
-        (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-          2 i' D.uChart Ω'') D.uChart Ω'' :=
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_isWeakPartial_of_mem
-        h_uChart_memW1p i'
-    have h_chosen_local : MeasureTheory.LocallyIntegrable
-        (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-          2 i' D.uChart Ω'') ((volume : Measure EuclN).restrict Ω'') :=
-      (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_memLp_of_mem
-        h_uChart_memW1p i').locallyIntegrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-    have h_dwp_local : MeasureTheory.LocallyIntegrable (D.weakPartial i')
-        ((volume : Measure EuclN).restrict Ω'') :=
-      (h_wp_memW1p i').1.locallyIntegrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-    exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ''_open h_chosen_partial
-      h_dwp_weak_uChart_Ω'' h_chosen_local h_dwp_local
   have h_per_i_bound : ∀ i' : Fin (Module.finrank ℝ E),
       DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
           (d := Module.finrank ℝ E) 1 2

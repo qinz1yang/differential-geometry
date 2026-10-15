@@ -28,6 +28,19 @@ private theorem hasDerivWithinAt_of_trace
   exact ((DifferentialGeometry.Analysis.hasDerivWithinAt_linearMap_trace hd).congr
     (fun s hs => (htrace s hs).symm) (htrace t ht).symm).congr_deriv hderiv
 
+private theorem hasDerivWithinAt_of_trace_add
+    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    {f : ℝ → X →L[ℝ] X} {A B : X →L[ℝ] X} {g : ℝ → ℝ} {a b : ℝ}
+    {J : Set ℝ} {t : ℝ} (ht : t ∈ J) (hd : HasDerivWithinAt f (A + B) J t)
+    (htrace : ∀ s ∈ J, LinearMap.trace ℝ X (f s).toLinearMap = g s)
+    (hA : LinearMap.trace ℝ X A.toLinearMap = a)
+    (hB : LinearMap.trace ℝ X B.toLinearMap = b) :
+    HasDerivWithinAt g (a + b) J t := by
+  refine hasDerivWithinAt_of_trace ht hd htrace ?_
+  change LinearMap.trace ℝ X (A.toLinearMap + B.toLinearMap) = a + b
+  exact (map_add (LinearMap.trace ℝ X) A.toLinearMap B.toLinearMap).trans
+    (congrArg₂ (fun u v : ℝ => u + v) hA hB)
+
 theorem metricScalarAt_hasDerivWithinAt_of_ricci_ode
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn S) (t : D.RegularTime)
@@ -59,10 +72,6 @@ theorem metricScalarAt_hasDerivWithinAt_of_ricci_ode
   have hreact := trace_curvatureOperatorReactionEndomorphism3_metric_pullback (S.family.metric t)
     (RiemannianMetric.ofInnerProductSpace V) (ι t) (hmetric t ht) x
     ((VectorBundle.finrank_eq ℝ F V x).trans hdim)
-  refine hasDerivWithinAt_of_trace ht hd htrace ?_
-  change LinearMap.trace ℝ (⋀[ℝ]^2 (V x)) (_ + _) = _
-  erw [map_add, hlap]
-  exact congrArg (fun r => laplacian (LeviCivita (S.family.metric t)) (S.family.metric t)
-    (metricScalarAt (S.family.metric t)) x + r) hreact
+  exact hasDerivWithinAt_of_trace_add ht hd htrace hlap hreact
 
 end DifferentialGeometry.PDE.RicciFlow

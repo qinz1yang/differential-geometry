@@ -351,25 +351,25 @@ lemma cutoff_uChart_hasWeakPartialDeriv_univ
     (fderiv ℝ χ x) ei * D.uChart x + χ x * D.weakPartial i x with hG_def
   have h_LHS_eq :
       ∫ x in (Set.univ : Set EuclN), χ x * D.uChart x * (fderiv ℝ ψ x) ei =
-      ∫ x in chartTargetEuclid (I := I) (M := M) α,
+      ∫ x in tsupport χ,
         χ x * D.uChart x * (fderiv ℝ ψ x) ei := by
     rw [setIntegral_univ]
     refine (setIntegral_eq_integral_of_forall_compl_eq_zero
-      (s := chartTargetEuclid (I := I) (M := M) α)
+      (s := tsupport χ)
       (f := fun x => χ x * D.uChart x * (fderiv ℝ ψ x) ei)
       (fun x hx => ?_)).symm
-    have hx_notin_χ : x ∉ tsupport χ := fun h => hx (hχ_support_in h)
+    have hx_notin_χ : x ∉ tsupport χ := hx
     have hχx : χ x = 0 := image_eq_zero_of_notMem_tsupport hx_notin_χ
     change χ x * D.uChart x * (fderiv ℝ ψ x) ei = 0
     simp [hχx]
   have h_RHS_eq :
       ∫ x in (Set.univ : Set EuclN), G x * ψ x =
-      ∫ x in chartTargetEuclid (I := I) (M := M) α, G x * ψ x := by
+      ∫ x in tsupport χ, G x * ψ x := by
     rw [setIntegral_univ]
     refine (setIntegral_eq_integral_of_forall_compl_eq_zero
-      (s := chartTargetEuclid (I := I) (M := M) α)
+      (s := tsupport χ)
       (f := fun x => G x * ψ x) (fun x hx => ?_)).symm
-    have hx_notin_χ : x ∉ tsupport χ := fun h => hx (hχ_support_in h)
+    have hx_notin_χ : x ∉ tsupport χ := hx
     have hχx : χ x = 0 := image_eq_zero_of_notMem_tsupport hx_notin_χ
     have h_partial_χ_support_subset :
         tsupport (fun y : EuclN => (fderiv ℝ χ y) ei) ⊆ tsupport χ := by
@@ -408,186 +408,51 @@ lemma cutoff_uChart_hasWeakPartialDeriv_univ
   have hwp_l1_support : Integrable (D.weakPartial i)
       ((volume : Measure EuclN).restrict (tsupport χ)) :=
     hwp_l2_support.integrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-  have h_χ_aesm_support : AEStronglyMeasurable χ
-      ((volume : Measure EuclN).restrict (tsupport χ)) :=
-    hχ_cont.aestronglyMeasurable.restrict
-  have hψ_aesm_support : AEStronglyMeasurable ψ
-      ((volume : Measure EuclN).restrict (tsupport χ)) :=
-    hψ_cont.aestronglyMeasurable.restrict
-  have h_dχ_aesm_support : AEStronglyMeasurable (fun x : EuclN => (fderiv ℝ χ x) ei)
-      ((volume : Measure EuclN).restrict (tsupport χ)) :=
-    h_dχ_cont.aestronglyMeasurable.restrict
-  have h_dψ_aesm_support : AEStronglyMeasurable (fun x : EuclN => (fderiv ℝ ψ x) ei)
-      ((volume : Measure EuclN).restrict (tsupport χ)) :=
-    h_dψ_cont.aestronglyMeasurable.restrict
-  obtain ⟨M_χ, hM_χ_nn, hM_χ_bd⟩ : ∃ M_χ : ℝ, 0 ≤ M_χ ∧ ∀ x, |χ x| ≤ M_χ := by
-    by_cases hSupport_empty : (tsupport χ).Nonempty
-    · obtain ⟨xMax, _hxMax_in, hxMax_max⟩ :=
-        h_support_compact.exists_isMaxOn hSupport_empty hχ_cont.abs.continuousOn
-      refine ⟨|χ xMax|, abs_nonneg _, ?_⟩
-      intro x
-      by_cases hx : x ∈ tsupport χ
-      · exact hxMax_max hx
-      · have hχx : χ x = 0 := image_eq_zero_of_notMem_tsupport hx
-        rw [hχx, abs_zero]; exact abs_nonneg _
-    · refine ⟨0, le_refl _, ?_⟩
-      intro x
-      by_cases hx : x ∈ tsupport χ
-      · exact absurd ⟨x, hx⟩ hSupport_empty
-      · have hχx : χ x = 0 := image_eq_zero_of_notMem_tsupport hx
-        rw [hχx, abs_zero]
-  obtain ⟨M_ψ, hM_ψ_nn, hM_ψ_bd⟩ : ∃ M_ψ : ℝ, 0 ≤ M_ψ ∧
-      ∀ x ∈ tsupport χ, |ψ x| ≤ M_ψ := by
-    by_cases hSupport_empty : (tsupport χ).Nonempty
-    · obtain ⟨xMax, hxMax_in, hxMax_max⟩ :=
-        h_support_compact.exists_isMaxOn hSupport_empty hψ_cont.abs.continuousOn
-      refine ⟨|ψ xMax|, abs_nonneg _, ?_⟩
-      intro x hx
-      exact hxMax_max hx
-    · refine ⟨0, le_refl _, ?_⟩
-      intro x hx
-      exact absurd ⟨x, hx⟩ hSupport_empty
-  obtain ⟨M_dψ, hM_dψ_nn, hM_dψ_bd⟩ : ∃ M_dψ : ℝ, 0 ≤ M_dψ ∧
-      ∀ x ∈ tsupport χ, |(fderiv ℝ ψ x) ei| ≤ M_dψ := by
-    by_cases hSupport_empty : (tsupport χ).Nonempty
-    · obtain ⟨xMax, hxMax_in, hxMax_max⟩ :=
-        h_support_compact.exists_isMaxOn hSupport_empty h_dψ_cont.abs.continuousOn
-      refine ⟨|(fderiv ℝ ψ xMax) ei|, abs_nonneg _, ?_⟩
-      intro x hx
-      exact hxMax_max hx
-    · refine ⟨0, le_refl _, ?_⟩
-      intro x hx
-      exact absurd ⟨x, hx⟩ hSupport_empty
-  obtain ⟨M_dχ, hM_dχ_nn, hM_dχ_bd⟩ : ∃ M_dχ : ℝ, 0 ≤ M_dχ ∧
-      ∀ x ∈ tsupport χ, |(fderiv ℝ χ x) ei| ≤ M_dχ := by
-    by_cases hSupport_empty : (tsupport χ).Nonempty
-    · obtain ⟨xMax, hxMax_in, hxMax_max⟩ :=
-        h_support_compact.exists_isMaxOn hSupport_empty h_dχ_cont.abs.continuousOn
-      refine ⟨|(fderiv ℝ χ xMax) ei|, abs_nonneg _, ?_⟩
-      intro x hx
-      exact hxMax_max hx
-    · refine ⟨0, le_refl _, ?_⟩
-      intro x hx
-      exact absurd ⟨x, hx⟩ hSupport_empty
-  have h_χ_dψ_bdd : ∀ᵐ x ∂((volume : Measure EuclN).restrict (tsupport χ)),
-      ‖χ x * (fderiv ℝ ψ x) ei‖ ≤ M_χ * M_dψ := by
+  have h_integrable_mul_continuous (f a : EuclN → ℝ)
+      (hf : Integrable f ((volume : Measure EuclN).restrict (tsupport χ)))
+      (ha : Continuous a) :
+      Integrable (fun x => f x * a x)
+        ((volume : Measure EuclN).restrict (tsupport χ)) := by
+    obtain ⟨C, _hC_nn, hC_bd⟩ : ∃ C : ℝ, 0 ≤ C ∧
+        ∀ x ∈ tsupport χ, |a x| ≤ C := by
+      by_cases hSupport_nonempty : (tsupport χ).Nonempty
+      · obtain ⟨xMax, _hxMax_in, hxMax_max⟩ :=
+          h_support_compact.exists_isMaxOn hSupport_nonempty ha.abs.continuousOn
+        refine ⟨|a xMax|, abs_nonneg _, ?_⟩
+        intro x hx
+        exact hxMax_max hx
+      · refine ⟨0, le_refl _, ?_⟩
+        intro x hx
+        exact absurd ⟨x, hx⟩ hSupport_nonempty
+    have ha_aesm : AEStronglyMeasurable a
+        ((volume : Measure EuclN).restrict (tsupport χ)) :=
+      ha.aestronglyMeasurable.restrict
+    refine hf.mul_bdd (c := C) ha_aesm ?_
     rw [ae_restrict_iff' h_support_meas]
     refine Filter.Eventually.of_forall ?_
     intro x hx
-    rw [Real.norm_eq_abs, abs_mul]
-    exact mul_le_mul (hM_χ_bd x) (hM_dψ_bd x hx) (abs_nonneg _) hM_χ_nn
-  have h_ψ_dχ_bdd : ∀ᵐ x ∂((volume : Measure EuclN).restrict (tsupport χ)),
-      ‖ψ x * (fderiv ℝ χ x) ei‖ ≤ M_ψ * M_dχ := by
-    rw [ae_restrict_iff' h_support_meas]
-    refine Filter.Eventually.of_forall ?_
-    intro x hx
-    rw [Real.norm_eq_abs, abs_mul]
-    exact mul_le_mul (hM_ψ_bd x hx) (hM_dχ_bd x hx) (abs_nonneg _) hM_ψ_nn
-  have h_χ_ψ_bdd : ∀ᵐ x ∂((volume : Measure EuclN).restrict (tsupport χ)),
-      ‖χ x * ψ x‖ ≤ M_χ * M_ψ := by
-    rw [ae_restrict_iff' h_support_meas]
-    refine Filter.Eventually.of_forall ?_
-    intro x hx
-    rw [Real.norm_eq_abs, abs_mul]
-    exact mul_le_mul (hM_χ_bd x) (hM_ψ_bd x hx) (abs_nonneg _) hM_χ_nn
-  have h_χ_dψ_aesm : AEStronglyMeasurable
-      (fun x : EuclN => χ x * (fderiv ℝ ψ x) ei)
-      ((volume : Measure EuclN).restrict (tsupport χ)) :=
-    h_χ_aesm_support.mul h_dψ_aesm_support
+    rw [Real.norm_eq_abs]
+    exact hC_bd x hx
   have h_term1_int : Integrable
       (fun x => D.uChart x * (χ x * (fderiv ℝ ψ x) ei))
       ((volume : Measure EuclN).restrict (tsupport χ)) :=
-    hu_l1_support.mul_bdd h_χ_dψ_aesm h_χ_dψ_bdd
-  have h_χ_ψ_aesm : AEStronglyMeasurable
-      (fun x : EuclN => χ x * ψ x)
-      ((volume : Measure EuclN).restrict (tsupport χ)) :=
-    h_χ_aesm_support.mul hψ_aesm_support
+    h_integrable_mul_continuous D.uChart (fun x => χ x * (fderiv ℝ ψ x) ei)
+      hu_l1_support (hχ_cont.mul h_dψ_cont)
   have h_term2_int : Integrable
       (fun x => D.weakPartial i x * (χ x * ψ x))
       ((volume : Measure EuclN).restrict (tsupport χ)) :=
-    hwp_l1_support.mul_bdd h_χ_ψ_aesm h_χ_ψ_bdd
-  have h_ψ_dχ_aesm : AEStronglyMeasurable
-      (fun x : EuclN => ψ x * (fderiv ℝ χ x) ei)
-      ((volume : Measure EuclN).restrict (tsupport χ)) :=
-    hψ_aesm_support.mul h_dχ_aesm_support
+    h_integrable_mul_continuous (D.weakPartial i) (fun x => χ x * ψ x)
+      hwp_l1_support (hχ_cont.mul hψ_cont)
   have h_term3_int : Integrable
       (fun x => D.uChart x * (ψ x * (fderiv ℝ χ x) ei))
       ((volume : Measure EuclN).restrict (tsupport χ)) :=
-    hu_l1_support.mul_bdd h_ψ_dχ_aesm h_ψ_dχ_bdd
-  have h_integrand_LHS_zero_outside :
-      ∀ x, x ∉ tsupport χ → χ x * D.uChart x * (fderiv ℝ ψ x) ei = 0 := by
-    intro x hx
-    have hχx : χ x = 0 := image_eq_zero_of_notMem_tsupport hx
-    rw [hχx, zero_mul, zero_mul]
-  have h_integrand_term1_zero_outside :
-      ∀ x, x ∉ tsupport χ → D.uChart x * (χ x * (fderiv ℝ ψ x) ei) = 0 := by
-    intro x hx
-    have hχx : χ x = 0 := image_eq_zero_of_notMem_tsupport hx
-    rw [hχx, zero_mul, mul_zero]
-  have h_integrand_term3_zero_outside :
-      ∀ x, x ∉ tsupport χ → D.uChart x * (ψ x * (fderiv ℝ χ x) ei) = 0 := by
-    intro x hx
-    have h_partial_χ_support_subset :
-        tsupport (fun y : EuclN => (fderiv ℝ χ y) ei) ⊆ tsupport χ := by
-      rw [hei_def]
-      exact tsupport_fderiv_apply_subset ℝ (EuclideanSpace.single i 1)
-    have hx_notin_dχ : x ∉ tsupport (fun y : EuclN => (fderiv ℝ χ y) ei) :=
-      fun h => hx (h_partial_χ_support_subset h)
-    have hdχx :
-        (fun y : EuclN => (fderiv ℝ χ y) ei) x = 0 :=
-      image_eq_zero_of_notMem_tsupport
-        (f := fun y : EuclN => (fderiv ℝ χ y) ei) hx_notin_dχ
-    have hdχx' : (fderiv ℝ χ x) ei = 0 := hdχx
-    rw [hdχx', mul_zero, mul_zero]
+    h_integrable_mul_continuous D.uChart (fun x => ψ x * (fderiv ℝ χ x) ei)
+      hu_l1_support (hψ_cont.mul h_dχ_cont)
   have h_integrand_term2_zero_outside :
       ∀ x, x ∉ tsupport χ → D.weakPartial i x * (χ x * ψ x) = 0 := by
     intro x hx
     have hχx : χ x = 0 := image_eq_zero_of_notMem_tsupport hx
     rw [hχx, zero_mul, mul_zero]
-  have h_integrand_RHS_zero_outside :
-      ∀ x, x ∉ tsupport χ → G x * ψ x = 0 := by
-    intro x hx
-    have hχx : χ x = 0 := image_eq_zero_of_notMem_tsupport hx
-    have h_partial_χ_support_subset :
-        tsupport (fun y : EuclN => (fderiv ℝ χ y) ei) ⊆ tsupport χ := by
-      rw [hei_def]
-      exact tsupport_fderiv_apply_subset ℝ (EuclideanSpace.single i 1)
-    have hx_notin_dχ : x ∉ tsupport (fun y : EuclN => (fderiv ℝ χ y) ei) :=
-      fun h => hx (h_partial_χ_support_subset h)
-    have hdχx :
-        (fun y : EuclN => (fderiv ℝ χ y) ei) x = 0 :=
-      image_eq_zero_of_notMem_tsupport
-        (f := fun y : EuclN => (fderiv ℝ χ y) ei) hx_notin_dχ
-    have hdχx' : (fderiv ℝ χ x) ei = 0 := hdχx
-    rw [hG_def]
-    simp [hχx, hdχx']
-  have h_LHS_chart_to_support :
-      ∫ x in chartTargetEuclid (I := I) (M := M) α,
-        χ x * D.uChart x * (fderiv ℝ ψ x) ei =
-      ∫ x in tsupport χ, χ x * D.uChart x * (fderiv ℝ ψ x) ei :=
-    setIntegral_eq_of_subset_of_forall_sdiff_eq_zero
-      h_chart_open.measurableSet hχ_support_in
-      (fun x hx => h_integrand_LHS_zero_outside x hx.2)
-  have h_RHS_chart_to_support :
-      ∫ x in chartTargetEuclid (I := I) (M := M) α, G x * ψ x =
-      ∫ x in tsupport χ, G x * ψ x :=
-    setIntegral_eq_of_subset_of_forall_sdiff_eq_zero
-      h_chart_open.measurableSet hχ_support_in
-      (fun x hx => h_integrand_RHS_zero_outside x hx.2)
-  have h_term1_chart_to_support :
-      ∫ x in chartTargetEuclid (I := I) (M := M) α,
-        D.uChart x * (χ x * (fderiv ℝ ψ x) ei) =
-      ∫ x in tsupport χ, D.uChart x * (χ x * (fderiv ℝ ψ x) ei) :=
-    setIntegral_eq_of_subset_of_forall_sdiff_eq_zero
-      h_chart_open.measurableSet hχ_support_in
-      (fun x hx => h_integrand_term1_zero_outside x hx.2)
-  have h_term3_chart_to_support :
-      ∫ x in chartTargetEuclid (I := I) (M := M) α,
-        D.uChart x * (ψ x * (fderiv ℝ χ x) ei) =
-      ∫ x in tsupport χ, D.uChart x * (ψ x * (fderiv ℝ χ x) ei) :=
-    setIntegral_eq_of_subset_of_forall_sdiff_eq_zero
-      h_chart_open.measurableSet hχ_support_in
-      (fun x hx => h_integrand_term3_zero_outside x hx.2)
   have h_term2_chart_to_support :
       ∫ x in chartTargetEuclid (I := I) (M := M) α,
         D.weakPartial i x * (χ x * ψ x) =
@@ -609,7 +474,9 @@ lemma cutoff_uChart_hasWeakPartialDeriv_univ
         = D.uChart x * (χ x * (fderiv ℝ ψ x) ei + ψ x * (fderiv ℝ χ x) ei) := by
           rw [h_pt]
       _ = D.uChart x * (χ x * (fderiv ℝ ψ x) ei) +
-          D.uChart x * (ψ x * (fderiv ℝ χ x) ei) := by ring
+          D.uChart x * (ψ x * (fderiv ℝ χ x) ei) :=
+        mul_add (D.uChart x) (χ x * (fderiv ℝ ψ x) ei)
+          (ψ x * (fderiv ℝ χ x) ei)
   have h_ibp_chart_LHS_chart_to_support :
       ∫ x in chartTargetEuclid (I := I) (M := M) α,
         D.uChart x * (fderiv ℝ (fun y => χ y * ψ y) x) ei =
@@ -634,13 +501,15 @@ lemma cutoff_uChart_hasWeakPartialDeriv_univ
     rw [hdχψx', mul_zero]
   rw [h_ibp_chart_LHS_chart_to_support, h_term2_chart_to_support] at h_ibp_chart
   rw [h_ibp_chart_LHS_split] at h_ibp_chart
-  rw [h_LHS_chart_to_support, h_RHS_chart_to_support]
+  have h_mul_swap (a b c : ℝ) : a * b * c = b * (a * c) :=
+    (mul_assoc a b c).trans (mul_left_comm a b c)
   have h_LHS_pt :
       ∫ x in tsupport χ, χ x * D.uChart x * (fderiv ℝ ψ x) ei =
       ∫ x in tsupport χ, D.uChart x * (χ x * (fderiv ℝ ψ x) ei) := by
     refine MeasureTheory.integral_congr_ae ?_
     refine Filter.Eventually.of_forall ?_
-    intro x; ring
+    intro x
+    exact h_mul_swap (χ x) (D.uChart x) ((fderiv ℝ ψ x) ei)
   have h_RHS_split :
       ∫ x in tsupport χ, G x * ψ x =
       (∫ x in tsupport χ, D.uChart x * (ψ x * (fderiv ℝ χ x) ei)) +
@@ -649,9 +518,16 @@ lemma cutoff_uChart_hasWeakPartialDeriv_univ
     refine MeasureTheory.integral_congr_ae ?_
     refine Filter.Eventually.of_forall ?_
     intro x
-    rw [hG_def]; ring
+    change ((fderiv ℝ χ x) ei * D.uChart x + χ x * D.weakPartial i x) * ψ x =
+      D.uChart x * (ψ x * (fderiv ℝ χ x) ei) + D.weakPartial i x * (χ x * ψ x)
+    exact (add_mul _ _ _).trans (congrArg₂ (fun a b : ℝ => a + b)
+      ((h_mul_swap ((fderiv ℝ χ x) ei) (D.uChart x) (ψ x)).trans
+        (congrArg (fun t : ℝ => D.uChart x * t)
+          (mul_comm ((fderiv ℝ χ x) ei) (ψ x))))
+      (h_mul_swap (χ x) (D.weakPartial i x) (ψ x)))
   rw [h_LHS_pt, h_RHS_split]
-  linarith [h_ibp_chart]
+  apply eq_neg_iff_add_eq_zero.mpr
+  rw [← add_assoc, h_ibp_chart, neg_add_cancel]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_weak_partials_cutoff_uChart

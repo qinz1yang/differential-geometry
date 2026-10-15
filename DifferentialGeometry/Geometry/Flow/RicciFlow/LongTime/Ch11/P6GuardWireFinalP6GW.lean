@@ -166,170 +166,176 @@ theorem pickedBallShortWindowGuarded_final_of_hgood_P6GW {Cg β Rad D T κ : ℝ
               ((K n).toHistory.activeStage_mono hvt)) r'') :
     PickedBallShortWindowGuarded_final_P6GW β Rad (Cg * R n) (ρnc n) κ eps C1 C2 Ct Cgrad (K n)
       ((htl n).trans (htK n)) (t n) (yG n) := by
-  have hfin : (K n).time (Fin.last (K n).eventCount) < (K n).horizon := (htl n).trans (htK n)
-  have hv1 : (K n).time (Fin.last (K n).eventCount) < σ n := by
-    rw [hσ n]
-    exact htl n
-  have hact : (K n).toHistory.activeStage (σ n) = Fin.last (K n).eventCount :=
-    (K n).toHistory.activeStage_eq_last_of_time_last_le (σ n) hv1.le
-  have hsq : 0 < Real.sqrt (R n) := Real.sqrt_pos.mpr hRpos
-  have hRadL' : Rad ≤ L n := by linarith
-  refine ⟨fun x hx hRx => ?_, fun x hx v' hv' hwin hRx hg ξ => ?_,
-    fun τ hτ1 hτ2 hτ3 hτ4 z hz zz hzz b hb hbρ hball => ?_⟩
-  · -- (1) witness at the top time
-    have key : ∀ (k : Fin ((K n).eventCount + 1)) (hk : (K n).toHistory.activeStage (σ n) = k)
-        (yk x' : ((K n).toHistory.stage k).Carrier), HEq (y n) yk →
-        x' ∈ riemannianBallOf ((K n).toHistory.stageMetric k (σ n)) yk (Rad / Real.sqrt (R n)) →
-        Cg * R n ≤ metricScalarAt ((K n).toHistory.stageMetric k (σ n)) x' →
-        ∃ W : SpatialCanonicalWitness ((K n).toHistory.stageMetric k (σ n)) eps C1 C2 x',
-          W.capTubeHasNeckChart eps := by
-      intro k hk
-      subst hk
-      intro yk x' hy hx' hR'
-      obtain rfl := eq_of_heq hy
-      have hvL0 : (σ n : ℝ) - L n ^ 2 / R n ≤ σ n := by
-        have := div_nonneg (sq_nonneg (L n)) hRpos.le
-        linarith
-      have hd : riemannianEDistOf
-            ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
-            ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
-              ((K n).toHistory.activeStage_mono (has n))
-              ((K n).toHistory.activeStage_mono (le_rfl.trans (hsT n)))) x' ≤
-          riemannianEDistOf
+  as_aux_lemma =>
+    have hfin : (K n).time (Fin.last (K n).eventCount) < (K n).horizon := (htl n).trans (htK n)
+    have hv1 : (K n).time (Fin.last (K n).eventCount) < σ n := by
+      rw [hσ n]
+      exact htl n
+    have hact : (K n).toHistory.activeStage (σ n) = Fin.last (K n).eventCount :=
+      (K n).toHistory.activeStage_eq_last_of_time_last_le (σ n) hv1.le
+    have hsq : 0 < Real.sqrt (R n) := Real.sqrt_pos.mpr hRpos
+    have hRadL' : Rad ≤ L n :=
+      hRadL.trans (div_le_self hL0 (by norm_num))
+    refine ⟨?_, ?_, ?_⟩
+    · -- (1) witness at the top time
+      intro x hx hRx
+      have key : ∀ (k : Fin ((K n).eventCount + 1)) (hk : (K n).toHistory.activeStage (σ n) = k)
+          (yk x' : ((K n).toHistory.stage k).Carrier), HEq (y n) yk →
+          x' ∈ riemannianBallOf ((K n).toHistory.stageMetric k (σ n)) yk (Rad / Real.sqrt (R n)) →
+          Cg * R n ≤ metricScalarAt ((K n).toHistory.stageMetric k (σ n)) x' →
+          ∃ W : SpatialCanonicalWitness ((K n).toHistory.stageMetric k (σ n)) eps C1 C2 x',
+            W.capTubeHasNeckChart eps := by
+        intro k hk
+        subst hk
+        intro yk x' hy hx' hR'
+        obtain rfl := eq_of_heq hy
+        have hvL0 : (σ n : ℝ) - L n ^ 2 / R n ≤ σ n :=
+          sub_le_self (σ n : ℝ) (div_nonneg (sq_nonneg (L n)) hRpos.le)
+        have hd : riemannianEDistOf
               ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
               ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
                 ((K n).toHistory.activeStage_mono (has n))
-                ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
-            ENNReal.ofReal (L n / Real.sqrt (R n)) :=
-        (riemannianEDistOf_triangle _ _ _ _).trans (add_le_add le_rfl (hx'.le.trans
-          (ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_right hRadL' hsq.le))))
-      exact (hgood n (σ n) (has n) le_rfl hvL0 x' hd hR').1
-    have hx' : x ∈ riemannianBallOf ((K n).toHistory.stageMetric (Fin.last (K n).eventCount)
-        (σ n)) (yG n) (Rad / Real.sqrt (R n)) := by
-      rw [ObservedHistory.stageMetric_last_of_lt (h := hfin), hσ n, hRn n]
-      exact hx
-    have hR' : Cg * R n ≤ metricScalarAt ((K n).toHistory.stageMetric
-        (Fin.last (K n).eventCount) (σ n)) x := by
-      rw [ObservedHistory.stageMetric_last_of_lt (h := hfin), hσ n]
-      exact hRx.le
-    have hres := key (Fin.last (K n).eventCount) hact (yG n) x (hyG n) hx' hR'
-    rw [ObservedHistory.stageMetric_last_of_lt (h := hfin), hσ n] at hres
-    exact hres
-  · -- (2) gradient on the window
-    have hτ0 : 0 ≤ v' := ((K n).toHistory.time_nonneg _).trans hv'.1.le
-    have hτh : v' ≤ (K n).toHistory.horizon := (hv'.2.trans (htK n)).le
-    let τ : Icc (0 : ℝ) (K n).toHistory.horizon := ⟨v', hτ0, hτh⟩
-    have hactτ : (K n).toHistory.activeStage τ = Fin.last (K n).eventCount :=
-      (K n).toHistory.activeStage_eq_last_of_time_last_le τ hv'.1.le
-    have hs1 : (σ n : ℝ) - β / R n ≤ v' := by
-      rw [hσ n, hRn n]
-      exact hwin
-    have hs2 : v' < σ n := by
-      rw [hσ n]
-      exact hv'.2
-    have hav' : aSeed n ≤ τ := by
-      change (aSeed n : ℝ) ≤ v'
-      linarith
-    have hvs' : τ ≤ σ n := hs2.le
-    have hvL' : (σ n : ℝ) - L n ^ 2 / R n ≤ (τ : ℝ) := by
-      change (σ n : ℝ) - L n ^ 2 / R n ≤ v'
-      linarith
-    have h1 : (K n).toHistory.activeStage (aSeed n) ≤ Fin.last (K n).eventCount :=
-      Fin.le_last _
-    have h2 : Fin.last (K n).eventCount ≤ (K n).toHistory.activeStage (Tn n) :=
-      hact ▸ (K n).toHistory.activeStage_mono (hsT n)
-    have key2 : ∀ (k : Fin ((K n).eventCount + 1)) (hk : (K n).toHistory.activeStage (σ n) = k)
-        (h1' : (K n).toHistory.activeStage (aSeed n) ≤ k)
-        (h2' : k ≤ (K n).toHistory.activeStage (Tn n)) (x'' yk : ((K n).toHistory.stage k).Carrier),
-        HEq (y n) yk →
-        x'' ∈ riemannianBallOf ((K n).toHistory.stageMetric k (σ n)) yk (Rad / Real.sqrt (R n)) →
-        (K n).toHistory.time k < v' →
-        Cg * R n < metricScalarAt ((K n).toHistory.stageMetric k v') x'' →
-        GuardKX_C11KX (metricScalarAt ((K n).toHistory.stageMetric k (σ n))) (Cg * R n) Ct
-          (σ n) v' x'' →
-        riemannianEDistOf ((K n).toHistory.stageMetric k v') ((seedTrace n).point k h1' h2') x'' ≤
-          riemannianEDistOf
-              ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
-              ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
-                ((K n).toHistory.activeStage_mono (has n))
-                ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
-            ENNReal.ofReal (L n / Real.sqrt (R n)) := by
-      intro k hk
-      subst hk
-      intro h1' h2' x'' yk hy hx'' htk hRk hgk
-      obtain rfl := eq_of_heq hy
-      exact hW x'' hx'' v' hs1 hs2 htk hRk hgk
-    have hx' : x ∈ riemannianBallOf ((K n).toHistory.stageMetric (Fin.last (K n).eventCount)
-        (σ n)) (yG n) (Rad / Real.sqrt (R n)) := by
-      rw [ObservedHistory.stageMetric_last_of_lt (h := hfin), hσ n, hRn n]
-      exact hx
-    have hRv : Cg * R n < metricScalarAt ((K n).toHistory.stageMetric
-        (Fin.last (K n).eventCount) v') x := by
-      rw [ObservedHistory.stageMetric_last_of_lt (h := hfin)]
-      exact hRx
-    have hg' : GuardKX_C11KX (metricScalarAt ((K n).toHistory.stageMetric
-        (Fin.last (K n).eventCount) (σ n))) (Cg * R n) Ct (σ n) v' x := by
-      rw [ObservedHistory.stageMetric_last_of_lt (h := hfin), hσ n]
-      exact hg
-    have hd := key2 (Fin.last (K n).eventCount) hact h1 h2 x (yG n) (hyG n) hx' hv'.1 hRv
-      hg'
-    have key3 : ∀ (k : Fin ((K n).eventCount + 1)) (hk : (K n).toHistory.activeStage τ = k)
-        (h1' : (K n).toHistory.activeStage (aSeed n) ≤ k)
-        (h2' : k ≤ (K n).toHistory.activeStage (Tn n)) (x' : ((K n).toHistory.stage k).Carrier),
-        riemannianEDistOf ((K n).toHistory.stageMetric k τ) ((seedTrace n).point k h1' h2') x' ≤
-          riemannianEDistOf
-              ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
-              ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
-                ((K n).toHistory.activeStage_mono (has n))
-                ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
-            ENNReal.ofReal (L n / Real.sqrt (R n)) →
-        Cg * R n ≤ metricScalarAt ((K n).toHistory.stageMetric k τ) x' →
-        ∃ W : SpatialCanonicalWitness ((K n).toHistory.stageMetric k τ) eps C1 C2 x',
-          W.capTubeHasNeckChart eps := by
-      intro k hk
-      subst hk
-      intro h1' h2' x' hd' hR'
-      exact (hgood n τ hav' hvs' hvL' x' hd' hR').1
-    have hres := key3 (Fin.last (K n).eventCount) hactτ h1 h2 x hd hRv.le
-    rw [ObservedHistory.stageMetric_last_of_lt (h := hfin)] at hres
-    obtain ⟨W, -⟩ := hres
-    have hR0 : 0 ≤ (((K n).finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar v' x :=
-      W.Q_pos.le
-    exact (W.gradient ξ).trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_right hC2 hR0) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
-  · -- (3) κ on the window, trivial trace
-    have hactτ : (K n).toHistory.activeStage τ = Fin.last (K n).eventCount :=
-      (K n).toHistory.activeStage_eq_last_of_time_last_le τ hτ3.le
-    have hτσ : τ ≤ σ n := by
-      change (τ : ℝ) ≤ σ n
-      rw [hσ n]
-      exact hτ2
-    have key : ∀ (k : Fin ((K n).eventCount + 1)) (hk : (K n).toHistory.activeStage (σ n) = k)
-        (y' z' : ((K n).toHistory.stage k).Carrier), HEq (y n) y' →
-        z' ∈ riemannianBallOf ((K n).toHistory.stageMetric k (σ n)) y' (D / Real.sqrt (R n)) →
-        ∃ x : ((K n).toHistory.stageAt (σ n)).Carrier, HEq x z' ∧
-          x ∈ riemannianBallOf
-            ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n)) (y n)
-            (D / Real.sqrt (R n)) := by
-      intro k hk
-      subst hk
-      intro y' z' hy hz'
-      obtain rfl := eq_of_heq hy
-      exact ⟨z', HEq.rfl, hz'⟩
-    have hzD : z ∈ riemannianBallOf ((K n).toHistory.stageMetric (Fin.last (K n).eventCount)
-        (σ n)) (yG n) (D / Real.sqrt (R n)) := by
-      rw [ObservedHistory.stageMetric_last_of_lt (h := hfin), hσ n, hRn n]
-      exact riemannianBallOf_mono _ _ (div_le_div_of_nonneg_right hRadD (Real.sqrt_nonneg _)) hz
-    obtain ⟨x, hxz, hxb⟩ := key (Fin.last (K n).eventCount) hact (yG n) z (hyG n) hzD
-    have hwin' : (σ n : ℝ) - T / R n ≤ τ := by
-      have h1 := div_le_div_of_nonneg_right hβT hRpos.le
-      have h2 : (t n : ℝ) - β / R n ≤ τ := by
-        rw [hRn n]
-        exact hτ1
-      rw [hσ n]
-      linarith
-    exact kappa_sameStage_of_trace_P6AN3 (K n).toHistory hτσ (hactτ.trans hact.symm) x zz
-      (hzz.trans hxz.symm) hκ hb hbρ (hK x hxb τ hτσ hwin') hball
+                ((K n).toHistory.activeStage_mono (le_rfl.trans (hsT n)))) x' ≤
+            riemannianEDistOf
+                ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
+                ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
+                  ((K n).toHistory.activeStage_mono (has n))
+                  ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
+              ENNReal.ofReal (L n / Real.sqrt (R n)) :=
+          (riemannianEDistOf_triangle _ _ _ _).trans (add_le_add le_rfl (hx'.le.trans
+            (ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_right hRadL' hsq.le))))
+        exact (hgood n (σ n) (has n) le_rfl hvL0 x' hd hR').1
+      have hx' : x ∈ riemannianBallOf ((K n).toHistory.stageMetric (Fin.last (K n).eventCount)
+          (σ n)) (yG n) (Rad / Real.sqrt (R n)) := by
+        rw [ObservedHistory.stageMetric_last_of_lt (h := hfin), hσ n, hRn n]
+        exact hx
+      have hR' : Cg * R n ≤ metricScalarAt ((K n).toHistory.stageMetric
+          (Fin.last (K n).eventCount) (σ n)) x := by
+        rw [ObservedHistory.stageMetric_last_of_lt (h := hfin), hσ n]
+        exact hRx.le
+      have hres : ∃ W : SpatialCanonicalWitness
+          ((K n).toHistory.stageMetric (Fin.last (K n).eventCount) (σ n)) eps C1 C2 x,
+          W.capTubeHasNeckChart eps :=
+        key (Fin.last (K n).eventCount) hact (yG n) x (hyG n) hx' hR'
+      rw [ObservedHistory.stageMetric_last_of_lt (h := hfin), hσ n] at hres
+      exact hres
+    · -- (2) gradient on the window
+      intro x hx v' hv' hwin hRx hg ξ
+      have hτ0 : 0 ≤ v' := ((K n).toHistory.time_nonneg _).trans hv'.1.le
+      have hτh : v' ≤ (K n).toHistory.horizon := (hv'.2.trans (htK n)).le
+      let τ : Icc (0 : ℝ) (K n).toHistory.horizon := ⟨v', hτ0, hτh⟩
+      have hactτ : (K n).toHistory.activeStage τ = Fin.last (K n).eventCount :=
+        (K n).toHistory.activeStage_eq_last_of_time_last_le τ hv'.1.le
+      have hs1 : (σ n : ℝ) - β / R n ≤ v' := by
+        rw [hσ n, hRn n]
+        exact hwin
+      have hs2 : v' < σ n := by
+        rw [hσ n]
+        exact hv'.2
+      have hav' : aSeed n ≤ τ :=
+        show (aSeed n : ℝ) ≤ v' from le_trans hav hs1
+      have hvs' : τ ≤ σ n := hs2.le
+      have hvL' : (σ n : ℝ) - L n ^ 2 / R n ≤ (τ : ℝ) :=
+        show (σ n : ℝ) - L n ^ 2 / R n ≤ v' from le_trans hvL hs1
+      have h1 : (K n).toHistory.activeStage (aSeed n) ≤ Fin.last (K n).eventCount :=
+        Fin.le_last _
+      have h2 : Fin.last (K n).eventCount ≤ (K n).toHistory.activeStage (Tn n) :=
+        hact ▸ (K n).toHistory.activeStage_mono (hsT n)
+      have key2 : ∀ (k : Fin ((K n).eventCount + 1)) (hk : (K n).toHistory.activeStage (σ n) = k)
+          (h1' : (K n).toHistory.activeStage (aSeed n) ≤ k)
+          (h2' : k ≤ (K n).toHistory.activeStage (Tn n)) (x'' yk : ((K n).toHistory.stage k).Carrier),
+          HEq (y n) yk →
+          x'' ∈ riemannianBallOf ((K n).toHistory.stageMetric k (σ n)) yk (Rad / Real.sqrt (R n)) →
+          (K n).toHistory.time k < v' →
+          Cg * R n < metricScalarAt ((K n).toHistory.stageMetric k v') x'' →
+          GuardKX_C11KX (metricScalarAt ((K n).toHistory.stageMetric k (σ n))) (Cg * R n) Ct
+            (σ n) v' x'' →
+          riemannianEDistOf ((K n).toHistory.stageMetric k v') ((seedTrace n).point k h1' h2') x'' ≤
+            riemannianEDistOf
+                ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
+                ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
+                  ((K n).toHistory.activeStage_mono (has n))
+                  ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
+              ENNReal.ofReal (L n / Real.sqrt (R n)) := by
+        intro k hk
+        subst hk
+        intro h1' h2' x'' yk hy hx'' htk hRk hgk
+        obtain rfl := eq_of_heq hy
+        exact hW x'' hx'' v' hs1 hs2 htk hRk hgk
+      have hx' : x ∈ riemannianBallOf ((K n).toHistory.stageMetric (Fin.last (K n).eventCount)
+          (σ n)) (yG n) (Rad / Real.sqrt (R n)) := by
+        rw [ObservedHistory.stageMetric_last_of_lt (h := hfin), hσ n, hRn n]
+        exact hx
+      have hRv : Cg * R n < metricScalarAt ((K n).toHistory.stageMetric
+          (Fin.last (K n).eventCount) v') x := by
+        rw [ObservedHistory.stageMetric_last_of_lt (h := hfin)]
+        exact hRx
+      have hg' : GuardKX_C11KX (metricScalarAt ((K n).toHistory.stageMetric
+          (Fin.last (K n).eventCount) (σ n))) (Cg * R n) Ct (σ n) v' x := by
+        rw [ObservedHistory.stageMetric_last_of_lt (h := hfin), hσ n]
+        exact hg
+      have hd := key2 (Fin.last (K n).eventCount) hact h1 h2 x (yG n) (hyG n) hx' hv'.1 hRv
+        hg'
+      have key3 : ∀ (k : Fin ((K n).eventCount + 1)) (hk : (K n).toHistory.activeStage τ = k)
+          (h1' : (K n).toHistory.activeStage (aSeed n) ≤ k)
+          (h2' : k ≤ (K n).toHistory.activeStage (Tn n)) (x' : ((K n).toHistory.stage k).Carrier),
+          riemannianEDistOf ((K n).toHistory.stageMetric k τ) ((seedTrace n).point k h1' h2') x' ≤
+            riemannianEDistOf
+                ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
+                ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
+                  ((K n).toHistory.activeStage_mono (has n))
+                  ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
+              ENNReal.ofReal (L n / Real.sqrt (R n)) →
+          Cg * R n ≤ metricScalarAt ((K n).toHistory.stageMetric k τ) x' →
+          ∃ W : SpatialCanonicalWitness ((K n).toHistory.stageMetric k τ) eps C1 C2 x',
+            W.capTubeHasNeckChart eps := by
+        intro k hk
+        subst hk
+        intro h1' h2' x' hd' hR'
+        exact (hgood n τ hav' hvs' hvL' x' hd' hR').1
+      have hres : ∃ W : SpatialCanonicalWitness
+          ((K n).toHistory.stageMetric (Fin.last (K n).eventCount) τ) eps C1 C2 x,
+          W.capTubeHasNeckChart eps :=
+        key3 (Fin.last (K n).eventCount) hactτ h1 h2 x hd hRv.le
+      rw [ObservedHistory.stageMetric_last_of_lt (h := hfin)] at hres
+      obtain ⟨W, -⟩ := hres
+      have hR0 : 0 ≤ (((K n).finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar v' x :=
+        W.Q_pos.le
+      exact (W.gradient ξ).trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right hC2 hR0) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
+    · -- (3) κ on the window, trivial trace
+      intro τ hτ1 hτ2 hτ3 hτ4 z hz zz hzz b hb hbρ hball
+      have hactτ : (K n).toHistory.activeStage τ = Fin.last (K n).eventCount :=
+        (K n).toHistory.activeStage_eq_last_of_time_last_le τ hτ3.le
+      have hτσ : τ ≤ σ n := by
+        change (τ : ℝ) ≤ σ n
+        rw [hσ n]
+        exact hτ2
+      have key : ∀ (k : Fin ((K n).eventCount + 1)) (hk : (K n).toHistory.activeStage (σ n) = k)
+          (y' z' : ((K n).toHistory.stage k).Carrier), HEq (y n) y' →
+          z' ∈ riemannianBallOf ((K n).toHistory.stageMetric k (σ n)) y' (D / Real.sqrt (R n)) →
+          ∃ x : ((K n).toHistory.stageAt (σ n)).Carrier, HEq x z' ∧
+            x ∈ riemannianBallOf
+              ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n)) (y n)
+              (D / Real.sqrt (R n)) := by
+        intro k hk
+        subst hk
+        intro y' z' hy hz'
+        obtain rfl := eq_of_heq hy
+        exact ⟨z', HEq.rfl, hz'⟩
+      have hzD : z ∈ riemannianBallOf ((K n).toHistory.stageMetric (Fin.last (K n).eventCount)
+          (σ n)) (yG n) (D / Real.sqrt (R n)) := by
+        rw [ObservedHistory.stageMetric_last_of_lt (h := hfin), hσ n, hRn n]
+        exact riemannianBallOf_mono _ _ (div_le_div_of_nonneg_right hRadD (Real.sqrt_nonneg _)) hz
+      obtain ⟨x, hxz, hxb⟩ := key (Fin.last (K n).eventCount) hact (yG n) z (hyG n) hzD
+      have hwin' : (σ n : ℝ) - T / R n ≤ τ := by
+        have hβwin : (σ n : ℝ) - β / R n ≤ (τ : ℝ) := by
+          rw [hσ n, hRn n]
+          exact hτ1
+        exact le_trans
+          (sub_le_sub_left (div_le_div_of_nonneg_right hβT hRpos.le) (σ n : ℝ)) hβwin
+      exact kappa_sameStage_of_trace_P6AN3 (K n).toHistory hτσ (hactτ.trans hact.symm) x zz
+        (hzz.trans hxz.symm) hκ hb hbρ (hK x hxb τ hτσ hwin') hball
 
 /-- **序列版（`_P6GW`，PROVISIONAL：binder = guarded hseed `hseedG`）**：AN4
 `pickedBallShortWindow_final_seq_of_hgood_P6AN4` 的孪生，`hseedTop` 换成**严格更弱**的 `hseedG`（同一结论只在 guard

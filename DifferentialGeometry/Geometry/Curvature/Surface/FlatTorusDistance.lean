@@ -187,9 +187,15 @@ theorem exists_developing_cover_of_flat (hE : Module.finrank ℝ E = 2)
       hsmooth.contMDiffOn)
   have hinjd : ∀ y, Injective (mfderiv 𝓘(ℝ, E) I cov y) := fun y =>
     ((hcov y).mfderivToContinuousLinearEquiv (by decide)).injective
-  have hsymm : ∀ y u v, B y u v = B y v u := fun y u v => k.symm (cov y) _ _
+  have hB_apply : ∀ y u v, B y u v =
+      k.inner (cov y) (mfderiv 𝓘(ℝ, E) I cov y u) (mfderiv 𝓘(ℝ, E) I cov y v) :=
+    fun y u v => rfl
+  have hsymm : ∀ y u v, B y u v = B y v u := fun y u v =>
+    (hB_apply y u v).trans ((k.symm (cov y) (mfderiv 𝓘(ℝ, E) I cov y u)
+      (mfderiv 𝓘(ℝ, E) I cov y v)).trans (hB_apply y v u).symm)
   have hpos : ∀ y v, v ≠ 0 → 0 < B y v v := fun y v hv =>
-    k.pos (cov y) _ (fun h => hv (hinjd y (h.trans (map_zero _).symm)))
+    (k.pos (cov y) (mfderiv 𝓘(ℝ, E) I cov y v)
+      (fun h => hv (hinjd y (h.trans (map_zero _).symm)))).trans_eq (hB_apply y v v).symm
   let Gf : M → (E →L[ℝ] E) → (E →L[ℝ] E →L[ℝ] ℝ) := fun p D =>
     (k.inner p : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (E := E) (F := E) (E' := E) (F' := E) D D
   have hperB : ∀ {w : E}, (∀ y, cov (y + w) = cov y) → ∀ y, B (y + w) = B y := by
@@ -230,7 +236,7 @@ theorem exists_developing_cover_of_flat (hE : Module.finrank ℝ E = 2)
   have hinv : ∀ w, ∀ l ∈ Λ, Ψ (w + l) = Ψ w := by
     intro w l hl
     obtain ⟨n₁, n₂, rfl⟩ := mem_sup_zmultiples_iff.mp hl
-    simp only [Ψ, hsymmlat, hlatv]
+    exact (congrArg cov (hsymmlat n₁ n₂ w)).trans (hlatv n₁ n₂ (φ.symm w))
   have hfibΨ : ∀ w w', Ψ w = Ψ w' → w' - w ∈ Λ := by
     intro w w' h
     obtain ⟨n₁, n₂, hn⟩ := hfib _ _ h
@@ -264,13 +270,12 @@ theorem exists_developing_cover_of_flat (hE : Module.finrank ℝ E = 2)
     have hcomp : mfderiv 𝓘(ℝ, ℂ) I Ψ w = (mfderiv 𝓘(ℝ, E) I cov (φ.symm w)).comp
         (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) φ.symm w) := mfderiv_comp w hc hs
     have hsd : mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) φ.symm w = ((φ' (φ.symm w)).symm : ℂ →L[ℝ] E) := by
-      rw [mfderiv_eq_fderiv]
-      exact (hdsymm w).fderiv
+      exact mfderiv_eq_fderiv.trans (hdsymm w).fderiv
     let h' : ℂ := h
     have key : mfderiv 𝓘(ℝ, ℂ) I Ψ w h =
         mfderiv 𝓘(ℝ, E) I cov (φ.symm w) ((φ' (φ.symm w)).symm h') := by
-      rw [hcomp, ContinuousLinearMap.comp_apply, hsd]
-      rfl
+      exact (congrArg (fun A : ℂ →L[ℝ] E => A h') hcomp).trans
+        (congrArg (fun A : ℂ →L[ℝ] E => mfderiv 𝓘(ℝ, E) I cov (φ.symm w) (A h')) hsd)
     have happ : φ' (φ.symm w) ((φ' (φ.symm w)).symm h') = h' :=
       ContinuousLinearEquiv.apply_symm_apply _ _
     have hB' : k.inner (cov (φ.symm w))
@@ -284,7 +289,8 @@ theorem exists_developing_cover_of_flat (hE : Module.finrank ℝ E = 2)
           (mfderiv 𝓘(ℝ, E) I cov (φ.symm w) ((φ' (φ.symm w)).symm h'))
           (mfderiv 𝓘(ℝ, E) I cov (φ.symm w) ((φ' (φ.symm w)).symm h')))) :=
         (congrArg enorm key).trans (hnorm _ _)
-      _ = ENNReal.ofReal ‖h'‖ := by rw [hB', Real.sqrt_sq (norm_nonneg _)]
+      _ = ENNReal.ofReal ‖h'‖ :=
+        congrArg ENNReal.ofReal ((congrArg Real.sqrt hB').trans (Real.sqrt_sq (norm_nonneg h')))
       _ = ‖h‖ₑ := by rw [ofReal_norm, enorm_tangentSpace_vectorSpace]; rfl
   have hcont : Continuous Ψ := hloc.contMDiff.continuous
   have hopen : IsOpenMap Ψ := hloc.isLocalHomeomorph.isOpenMap

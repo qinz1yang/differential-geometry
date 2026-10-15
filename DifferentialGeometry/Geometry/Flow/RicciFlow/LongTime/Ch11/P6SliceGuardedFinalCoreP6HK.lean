@@ -27,6 +27,24 @@ universe u
 
 open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
+private theorem slice_core_map_fifth_conj {P₁ P₂ P₃ P₄ P₅ P₆ : Prop}
+    (h : P₁ ∧ P₂ ∧ P₃ ∧ P₄ ∧ P₅) (f : P₅ → P₆) : P₁ ∧ P₂ ∧ P₃ ∧ P₄ ∧ P₆ :=
+  ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, f h.2.2.2.2⟩
+
+private theorem slice_core_window_lower {a s b r : ℝ} (ha : 0 ≤ a)
+    (h : a ≤ s - b / r) : b / r ≤ s := by
+  linarith only [ha, h]
+
+private theorem slice_core_time_budget {t s b a r v : ℝ}
+    (ht : t ≤ s - (b - a) / r) (hv : s + a / r ≤ v) : t ≤ v - b / r := by
+  rw [sub_div] at ht
+  linarith only [ht, hv]
+
+private theorem slice_core_before_horizon {v s t a r : ℝ} (hr : 0 < r) (ha : a < 0)
+    (hv : v ≤ s + a / r) (hs : s ≤ t) : v < t := by
+  have hneg : a / r < 0 := div_neg_of_neg_of_pos ha hr
+  linarith only [hv, hs, hneg]
+
 /-- **F4 late 切片二分核心形 final 孪生的局部版（`_P6SD`，PROVED）**：`hsliceR_lateHI_core_final_P6HF`
 （P6SliceLateCgFinalP6HF:34）逐字，改动同 G2 L3：`hqR` → `hRn1`；单切片换 G4a F3；event / final 两个 U 侧块
 各多 D2 / D1 两合取（D1 = full-history trace 形，证明里经 `backwardPointTraceOfPrefix` 转 F3 的 prefix 形）。 -/
@@ -320,7 +338,8 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_localG_P6HK
   have hrad' : ∀ᶠ n in atTop, Rmin ≤ (p n).modelRadius :=
     (hnat.eventually_ge_atTop Rmin).mono fun n hn => hn.trans (hrad n)
   have hord' : ∀ᶠ n in atTop, m₀ ≤ (p n).modelOrder :=
-    (eventually_ge_atTop m₀).mono fun n hn => le_trans (by omega) (hord n)
+    (eventually_ge_atTop m₀).mono fun n hn =>
+      hn.trans ((Nat.le_add_right n 2).trans (hord n))
   have hbirth : ∀ᶠ n : ℕ in atTop, ∀ i hi b,
       max ((n : ℝ) + 1) (Q n) ≤ Cbirth * ((recordsK n i hi).static b).neck.scale ∧
       1 ≤ a₀ n * ((recordsK n i hi).static b).neck.scale := by
@@ -328,21 +347,23 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_localG_P6HK
     have hs := hscaleK n i hi b
     have hC1 : 1 ≤ ((n : ℝ) + 1) * Cbirth := (div_le_iff₀ hCbirth).1 hn1
     have hq : (n : ℝ) + 1 ≤ max ((n : ℝ) + 1) (Q n) := le_max_left _ _
-    have hn0 : (0 : ℝ) ≤ n := n.cast_nonneg
+    have hq0 : 0 ≤ max ((n : ℝ) + 1) (Q n) :=
+      (add_nonneg n.cast_nonneg zero_le_one).trans hq
     refine ⟨?_, hbA i hi b⟩
-    calc max ((n : ℝ) + 1) (Q n) = max ((n : ℝ) + 1) (Q n) * 1 := by ring
+    calc max ((n : ℝ) + 1) (Q n) = max ((n : ℝ) + 1) (Q n) * 1 := (mul_one _).symm
       _ ≤ max ((n : ℝ) + 1) (Q n) * (((n : ℝ) + 1) * Cbirth) :=
-        mul_le_mul_of_nonneg_left hC1 (by linarith only [hq, hn0])
-      _ = ((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n) * Cbirth := by ring
+        mul_le_mul_of_nonneg_left hC1 hq0
+      _ = ((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n) * Cbirth := by
+        rw [← mul_assoc, mul_comm (max ((n : ℝ) + 1) (Q n))]
       _ ≤ ((recordsK n i hi).static b).neck.scale * Cbirth :=
         mul_le_mul_of_nonneg_right hs hCbirth.le
-      _ = Cbirth * ((recordsK n i hi).static b).neck.scale := by ring
+      _ = Cbirth * ((recordsK n i hi).static b).neck.scale := mul_comm _ _
   have hT1 : 0 < -σ₁ := neg_pos.mpr (h12.trans_lt hσ₂)
   have hRσ : ∀ᶠ n in atTop, Λ - σ₁ ≤ R n * σ n := by
     filter_upwards [hwin (max (Λ - σ₁) 1) (lt_max_of_lt_right one_pos)] with n hn
     have ha0 : (0 : ℝ) ≤ aSeed n := (aSeed n).2.1
     have hRn := hRpos n
-    have h1 : max (Λ - σ₁) 1 / R n ≤ σ n := by linarith only [hn, ha0]
+    have h1 : max (Λ - σ₁) 1 / R n ≤ σ n := slice_core_window_lower ha0 hn
     rw [div_le_iff₀ hRn] at h1
     exact (le_max_left (Λ - σ₁) 1).trans (h1.trans_eq (mul_comm _ _))
   filter_upwards [Filter.Eventually.filter_mono hl hδ, Filter.Eventually.filter_mono hl hrad',
@@ -361,35 +382,29 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_localG_P6HK
     rw [neg_div, sub_neg_eq_add]
     exact hv1
   have hav : aSeed n ≤ v := show (aSeed n : ℝ) ≤ v from e10.trans hvwin
-  have hT₀v : T₀ n ≤ v - Bw / R n := by
-    have : (Bw - σ₁) / R n = Bw / R n - σ₁ / R n := sub_div _ _ _
-    rw [this] at e11
-    linarith only [e11, hv1]
+  have hT₀v : T₀ n ≤ v - Bw / R n := slice_core_time_budget e11 hv1
   have hΛv : Λ ≤ R n * v := by
-    have hRv : R n * ((σ n : ℝ) + σ₁ / R n) ≤ R n * v :=
-      mul_le_mul_of_nonneg_left hv1 (hRpos n).le
-    have hRne := (hRpos n).ne'
-    have heq : R n * ((σ n : ℝ) + σ₁ / R n) = R n * σ n + σ₁ := by
-      field_simp
-    linarith only [hRv, heq, e7]
+    calc Λ = (Λ - σ₁) + σ₁ := (sub_add_cancel _ _).symm
+      _ ≤ R n * σ n + σ₁ := add_le_add e7 le_rfl
+      _ = R n * ((σ n : ℝ) + σ₁ / R n) := by
+        rw [mul_add, mul_comm (R n) (σ₁ / R n), div_mul_cancel₀ _ (hRpos n).ne']
+      _ ≤ R n * v := mul_le_mul_of_nonneg_left hv1 (hRpos n).le
   have hL0 : 0 ≤ L n / 4 / Real.sqrt (R n) := by
-    have hLn : 0 ≤ L n := by linarith only [e9, hDd]
+    have hLn : 0 ≤ L n := (mul_nonneg (by norm_num : (0 : ℝ) ≤ 4) hDd.le).trans e9
     exact div_nonneg (div_nonneg hLn (by norm_num)) (Real.sqrt_nonneg _)
   have hbudget (d : ℝ≥0∞) :
       d + ENNReal.ofReal (L n / 4 / Real.sqrt (R n)) +
         ENNReal.ofReal (Dd / Real.sqrt (R n)) ≤
       d + ENNReal.ofReal ((L n / 4 + Dd) / Real.sqrt (R n)) := by
-    rw [add_assoc, ← ENNReal.ofReal_add hL0 (by positivity), ← add_div]
+    rw [add_assoc, ← ENNReal.ofReal_add hL0 (div_nonneg hDd.le (Real.sqrt_nonneg _)), ← add_div]
   by_cases hlastF : (K n).toHistory.activeStage v = Fin.last (K n).eventCount
   · -- final slab 内部切片：final 单切片二分
     have ht1 : (K n).time (Fin.last (K n).eventCount) < v := by
       have h := hage
       rw [hlastF] at h
       exact h
-    have ht2 : (v : ℝ) < (K n).horizon := by
-      have h1 : σ₂ / R n < 0 := div_neg_of_neg_of_pos hσ₂ (hRpos n)
-      have h2 : (σ n : ℝ) ≤ (K n).horizon := (σ n).2.2
-      linarith only [hv2, h1, h2]
+    have ht2 : (v : ℝ) < (K n).horizon :=
+      slice_core_before_horizon (hRpos n) hσ₂ hv2 (σ n).2.2
     have h1 : (K n).toHistory.activeStage (aSeed n) ≤ Fin.last (K n).eventCount := Fin.le_last _
     have h2 : Fin.last (K n).eventCount ≤ (K n).toHistory.activeStage (Tn n) :=
       hlastF.symm.le.trans ((K n).toHistory.activeStage_mono (hvt.trans (hsT n)))
@@ -402,7 +417,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_localG_P6HK
       (hfn.trans le_rfl) hjσ
     refine hmainF (K n) (T₀ n) (recordsK n) (hcanK n) e2 e3 e4 (hpinchK0 n) (recordsF n)
       (1 / ((n : ℝ) + 1)) (hδF n) e1 (max ((n : ℝ) + 1) (Q n)) (a₀ n)
-      (lt_of_lt_of_le (by positivity) (le_max_left _ _)) (fun x => (hHI n x).1)
+      (lt_of_lt_of_le (add_pos_of_nonneg_of_pos n.cast_nonneg zero_lt_one) (le_max_left _ _)) (fun x => (hHI n x).1)
       (fun x => (hHI n x).2) e5 (hfin n) (G n) (hG n) (hpinchF n)
       (fun i _ y' t' ht hR' => hslabK n i (Fin.castSucc_lt_last i) y' t' ht
         ((le_max_right _ _).trans_lt hR')) v ht1 ht2
@@ -412,16 +427,16 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_localG_P6HK
       (tr₁.point _ le_rfl _) _ _ hs _ (e12 x₁ hx₁ v hav hvt hv1 tr₁)
       ((tr₁.restrictFirst hfn hjσ).point (Fin.last (K n).eventCount) le_rfl hjσ) hzj ?_
     intro w hw hzw hRw
-    refine (fun H => ?hU) (e14 v ht1 ht2 hv1 hv2 x₁ hx₁ hjσ (tr₁.restrictFirst hfn hjσ) h1 h2 w
-      (hw.trans (hbudget _)) hzw hRw)
-    case hU =>
-      obtain ⟨u1, u2, u3, u4, u5⟩ := H
-      exact ⟨u1, u2, u3, u4, fun i first hf z hz Btr v' hv' hBv' hg hR =>
-        u5 (Fin.castLE (Nat.le_of_lt_succ (Fin.last (K n).eventCount).isLt) i)
-          (Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ (Fin.last (K n).eventCount).isLt))
-            first)
-          (Fin.le_def.mpr (Fin.le_def.mp hf)) z hz
-          ((K n).backwardPointTraceOfPrefix (Fin.last (K n).eventCount) Btr) v' hv' hBv' hg hR⟩
+    refine slice_core_map_fifth_conj
+      (e14 v ht1 ht2 hv1 hv2 x₁ hx₁ hjσ (tr₁.restrictFirst hfn hjσ) h1 h2 w
+        (hw.trans (hbudget _)) hzw hRw) ?_
+    intro u5
+    exact fun i first hf z hz Btr v' hv' hBv' hg hR =>
+      u5 (Fin.castLE (Nat.le_of_lt_succ (Fin.last (K n).eventCount).isLt) i)
+        (Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ (Fin.last (K n).eventCount).isLt))
+          first)
+        (Fin.le_def.mpr (Fin.le_def.mp hf)) z hz
+        ((K n).backwardPointTraceOfPrefix (Fin.last (K n).eventCount) Btr) v' hv' hBv' hg hR
   have hlast : (K n).toHistory.activeStage v ≠ Fin.last (K n).eventCount := hlastF
   obtain ⟨j', hj'⟩ := Fin.exists_castSucc_eq.mpr hlast
   have ht1 : (K n).time j'.castSucc < v := by
@@ -433,7 +448,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_localG_P6HK
       rw [← hj']
       exact j'.isLt
     have h := (K n).toHistory.activeStage_before_next v hlt
-    have heq : (⟨((K n).toHistory.activeStage v : ℕ) + 1, by omega⟩ :
+    have heq : (⟨((K n).toHistory.activeStage v : ℕ) + 1, Nat.succ_lt_succ hlt⟩ :
         Fin ((K n).toHistory.eventCount + 1)) = j'.succ := by
       apply Fin.ext
       simp only [← hj', Fin.val_castSucc, Fin.val_succ]
@@ -453,7 +468,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_localG_P6HK
     (hfn.trans le_rfl) hjσ
   refine hmain (K n) (T₀ n) (recordsK n) (hcanK n) e2 e3 e4 (hpinchK0 n) (recordsF n)
     (1 / ((n : ℝ) + 1)) (hδF n) e1 (max ((n : ℝ) + 1) (Q n)) (a₀ n)
-    (lt_of_lt_of_le (by positivity) (le_max_left _ _)) (fun x => (hHI n x).1)
+    (lt_of_lt_of_le (add_pos_of_nonneg_of_pos n.cast_nonneg zero_lt_one) (le_max_left _ _)) (fun x => (hHI n x).1)
     (fun x => (hHI n x).2) e5 j'
     (fun i _ y' t' ht hR' => hslabK n i (Fin.castSucc_lt_last i) y' t' ht
       ((le_max_right _ _).trans_lt hR')) v ht1 ht2
@@ -464,15 +479,15 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_localG_P6HK
     (tr₁.point _ le_rfl _) _ _ hs _ (e12 x₁ hx₁ v hav hvt hv1 tr₁)
     ((tr₁.restrictFirst hfn hjσ).point j'.castSucc le_rfl hjσ) hzj ?_
   intro w hw hzw hRw
-  refine (fun H => ?hUe) (e13 j' v ht1 ht2 hv1 hv2 x₁ hx₁ hjσ (tr₁.restrictFirst hfn hjσ) h1 h2 w
-    (hw.trans (hbudget _)) hzw hRw)
-  case hUe =>
-    obtain ⟨u1, u2, u3, u4, u5⟩ := H
-    exact ⟨u1, u2, u3, u4, fun i first hf z hz Btr v' hv' hBv' hg hR =>
-      u5 (Fin.castLE (Nat.le_of_lt_succ j'.castSucc.isLt) i)
-        (Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ j'.castSucc.isLt)) first)
-        (Fin.le_def.mpr (Fin.le_def.mp hf)) (Fin.lt_def.mpr i.isLt) z hz
-        ((K n).backwardPointTraceOfPrefix j'.castSucc Btr) v' hv' hBv' hg hR⟩
+  refine slice_core_map_fifth_conj
+    (e13 j' v ht1 ht2 hv1 hv2 x₁ hx₁ hjσ (tr₁.restrictFirst hfn hjσ) h1 h2 w
+      (hw.trans (hbudget _)) hzw hRw) ?_
+  intro u5
+  exact fun i first hf z hz Btr v' hv' hBv' hg hR =>
+    u5 (Fin.castLE (Nat.le_of_lt_succ j'.castSucc.isLt) i)
+      (Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ j'.castSucc.isLt)) first)
+      (Fin.le_def.mpr (Fin.le_def.mp hf)) (Fin.lt_def.mpr i.isLt) z hz
+      ((K n).backwardPointTraceOfPrefix j'.castSucc Btr) v' hv' hBv' hg hR
 
 /-- **F5 final 支条件形 `hbcadC` ⇐ late 切片数据 + 条件形 U 侧（局部孪生，`_P6SD`，PROVED）**：DEPTH3 §2
 `hbcadC_lateHI_of_slice_data_final_cond_P6DP3` 逐字，`hqR` → `hRn1`，`hUVC` / `hUVCF` 多 D2 / D1，

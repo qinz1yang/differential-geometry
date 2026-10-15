@@ -125,13 +125,10 @@ theorem IsWeakEvolutionSolution.exists_lp_h1_hessian_chartPullback_mul
               fderiv ℝ η z (EuclideanSpace.single k 1) * H₀ i j (t, z) := by
   intro μ₀ H₀ hH₀
   classical
-  obtain ⟨K, hK⟩ := hu.exists_local_third_weak_derivative hXcont hacont
-    α hΩ hΩc hΩs hXsmooth ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω H₀ hH₀
-  have hΩ₀c : IsCompact (closure Ω₀) :=
-    hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
-  have hΩ₀s : closure Ω₀ ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target :=
-    hΩ₀Ω.trans (subset_closure.trans hΩs)
-  refine ⟨K, hK, ?_⟩
-  exact exists_lp_h1_hessian_cutoff_of_joint_partials q α hΩ₀ hΩ₀c hΩ₀s hη hηs H₀ K hK
+  exact (hu.exists_local_third_weak_derivative hXcont hacont
+    α hΩ hΩc hΩs hXsmooth ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω H₀ hH₀).elim fun K hK =>
+    ⟨K, hK, exists_lp_h1_hessian_cutoff_of_joint_partials q α hΩ₀
+      (hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure))
+      (hΩ₀Ω.trans (subset_closure.trans hΩs)) hη hηs H₀ K hK⟩
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

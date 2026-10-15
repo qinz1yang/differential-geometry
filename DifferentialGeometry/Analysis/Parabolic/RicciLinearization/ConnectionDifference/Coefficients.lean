@@ -1893,7 +1893,7 @@ private theorem kOneSec_deriv_eq_covariantJet_kernel (g₀ : SmoothRiemannianMet
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ Af Bf Cf x,
     rs13ContrVec_covGrad_eq (I := I) (M := M)
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ Af Bf Df x] at hE0
-  linarith [hL, hR, hExt, hexpC1, hexpC2, hE1, hE0]
+  linear_combination (norm := abel) hL - hR + hExt + hexpC1 + hexpC2 - hE1 - hE0
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in

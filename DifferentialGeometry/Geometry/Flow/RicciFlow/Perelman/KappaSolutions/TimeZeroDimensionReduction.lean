@@ -200,15 +200,8 @@ theorem timeZero_surface_product_in_rescaled_metricCompactness
                       (mfderiv (𝓘(ℝ, V).prod 𝓘(ℝ, ℝ)) I F (q, t) (v, a))
                       (mfderiv (𝓘(ℝ, V).prod 𝓘(ℝ, ℝ)) I F (q, t) (w, c)) =
                         gN.inner q v w + a * c) := by
-  let C := inp.metricCompactness (spatialRescaledPointedSeq_complete g hg x lam hlam)
-    (spatialRescaledPointedSeq_connected g x lam hlam)
-  let L := C.limit
-  let _ : TopologicalSpace L.M := L.topology
-  let _ : ChartedSpace H L.M := L.charted
-  let _ : IsManifold I ∞ L.M := L.smooth
-  let _ : T2Space L.M := L.t2
+  intro C L instTop instChart instSmooth instT2 instSigma
   let _ : T2Space (TangentBundle I L.M) := L.t2TangentBundle
-  let _ : SigmaCompactSpace L.M := L.sigmaCompact
   let _ : ConnectedSpace L.M := metricCompactness_limit_connected inp
     (spatialRescaledPointedSeq_complete g hg x lam hlam)
     (spatialRescaledPointedSeq_connected g x lam hlam)

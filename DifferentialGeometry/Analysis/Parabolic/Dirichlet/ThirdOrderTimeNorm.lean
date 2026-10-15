@@ -69,10 +69,12 @@ theorem ae_memWkp_succ_and_memLp_wkpNorm_of_cutoff_gradient
       MemLp (fun t => (iteratedWeakSobolevNorm (m + 1) 2
         (fun z => H1ComplDirichletToLp q (u t)
           ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z))) Ω₁).toReal) 2 μ := by
-  let uLp := hu.toLp u
-  let U := dirichletLocalSpacetimeLp q α hΩ.measurableSet hΩc
+  let uLp : Lp (H1ComplDirichlet q) 2 μ := hu.toLp u
+  let U : Lp ℝ 2 (μ.prod (volume.restrict Ω)) :=
+    dirichletLocalSpacetimeLp q α hΩ.measurableSet hΩc
     (hΩs.trans (image_mono interior_subset)) μ uLp
-  let W := fun i => dirichletLocalSpacetimeWeakPartialLp q α hΩ hΩc hΩs μ i uLp
+  let W : Fin (Module.finrank ℝ EuN) → Lp ℝ 2 (μ.prod (volume.restrict Ω)) :=
+    fun i => dirichletLocalSpacetimeWeakPartialLp q α hΩ hΩc hΩs μ i uLp
   have hU : MemLp (U : Z × EuStd → ℝ) 2 (μ.prod (volume.restrict Ω₁)) :=
     (Lp.memLp U).mono_measure (Measure.prod_mono le_rfl (Measure.restrict_mono hsub le_rfl))
   have heqU : ∀ᵐ t ∂μ, (fun z => U (t, z)) =ᵐ[volume.restrict Ω₁]
@@ -84,7 +86,8 @@ theorem ae_memWkp_succ_and_memLp_wkpNorm_of_cutoff_gradient
       (Filter.Eventually.of_forall fun z => congrArg
         (fun w : H1ComplDirichlet q => H1ComplDirichletToLp q w
           ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z))) hut)
-  have heqW (i) : ∀ᵐ t ∂μ, (fun z => W i (t, z)) =ᵐ[volume.restrict Ω₁]
+  have heqW (i : Fin (Module.finrank ℝ EuN)) :
+      ∀ᵐ t ∂μ, (fun z => W i (t, z)) =ᵐ[volume.restrict Ω₁]
       fun z => H1ComplDirichletToLp q (v i t)
         ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z)) := by
     filter_upwards [dirichletLocalSpacetimeWeakPartialLp_coeFn q α hΩ hΩc hΩs μ i uLp,
@@ -98,26 +101,27 @@ theorem ae_memWkp_succ_and_memLp_wkpNorm_of_cutoff_gradient
       (htu.trans (chartInverse_eq_ae_of_cutoff q α hΩ hΩc hΩs hΩ₁ hsub
         (H1ComplDirichletToLp q (v i t))
         (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t)) hηone hvt).symm)
-  have hWmem (i) : ∀ᵐ t ∂μ, MemWkp m 2 (fun z => W i (t, z)) Ω₁ := by
-    filter_upwards [hW i, heqW i] with t ht he
-    exact (MemWkp_congr_ae (by norm_num) hΩ₁ he).mpr ht
-  have hWn (i) : MemLp (fun t => (iteratedWeakSobolevNorm m 2
+  have hWmem (i : Fin (Module.finrank ℝ EuN)) :
+      ∀ᵐ t ∂μ, MemWkp m 2 (fun z => W i (t, z)) Ω₁ :=
+    ((hW i).and (heqW i)).mono fun _ h =>
+      (MemWkp_congr_ae (by norm_num) hΩ₁ h.2).mpr h.1
+  have hWn (i : Fin (Module.finrank ℝ EuN)) : MemLp (fun t => (iteratedWeakSobolevNorm m 2
       (fun z => W i (t, z)) Ω₁).toReal) 2 μ := by
     apply (hWnorm i).ae_eq
-    filter_upwards [heqW i] with t ht
-    exact congrArg ENNReal.toReal (wkpNorm_congr_ae (by norm_num) hΩ₁ ht.symm)
-  have hfirst (i) : ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv i
+    exact (heqW i).mono fun _ ht =>
+      congrArg ENNReal.toReal (wkpNorm_congr_ae (by norm_num) hΩ₁ ht.symm)
+  have hfirst (i : Fin (Module.finrank ℝ EuN)) : ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv i
       (fun z => W i (t, z)) (fun z => U (t, z)) Ω₁ :=
     (hasWeakPartialDeriv_dirichletLocalSpacetimeWeakPartialLp q α hΩ hΩc hΩs μ i uLp).mono
       (fun _ ht => DeGiorgi.HasWeakPartialDeriv.restrict hΩ₁ hsub ht)
   obtain ⟨hmem, hnorm⟩ := ae_memWkp_succ_and_memLp_wkpNorm_of_weak_partials
     hΩ₁ (by norm_num : (1 : ℝ≥0∞) ≤ 2) (by norm_num) hU hWmem hWn hfirst
   constructor
-  · filter_upwards [hmem, heqU] with t ht he
-    exact (MemWkp_congr_ae (by norm_num) hΩ₁ he).mp ht
+  · exact (hmem.and heqU).mono fun _ h =>
+      (MemWkp_congr_ae (by norm_num) hΩ₁ h.2).mp h.1
   · apply hnorm.ae_eq
-    filter_upwards [heqU] with t ht
-    exact congrArg ENNReal.toReal (wkpNorm_congr_ae (by norm_num) hΩ₁ ht)
+    exact heqU.mono fun _ ht =>
+      congrArg ENNReal.toReal (wkpNorm_congr_ae (by norm_num) hΩ₁ ht)
 
 theorem ae_memWkp_three_and_memLp_wkpNorm_of_cutoff_gradient_timeH1
     {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}

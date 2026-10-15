@@ -146,81 +146,83 @@ theorem exists_timeH1_cutoff_gradient_scalar_source_of_heat_timeH1
   obtain ⟨R, H, S, hR, hH, hHsym, hSformula, hS, hfixed, hsource⟩ :=
     exists_timeH1_cutoff_gradient_dual_deriv_of_heat_timeH1 hG hT hreg q hCg hequiv Cv hCv0
       hCvtop hvol α hΩ hΩc hΩs hΩ₀ hΩ₀Ω ha hb hab u f w hwmass hwderiv hη hηc hηs Df hDf
-  let C := fun k p => (r p)⁻¹ * S k p - ((r p)⁻¹ * fderiv ℝ r p (1, 0)) * (σ p * V k p)
-  let B := fun k p => η p.2 * C k p -
-    ∑ i, ∑ j, A i j p * H k i p *
-      fderiv ℝ (fun z => η z.2 / r z) p (0, EuclideanSpace.single j 1)
-  have hsub : Ω₀ ⊆ Ω := subset_closure.trans hΩ₀Ω
-  have hΩ₀c : IsCompact (closure Ω₀) :=
-    hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
-  have hΩ₀s := hΩ₀Ω.trans (subset_closure.trans hΩs)
-  have htime : Icc a b ⊆ Icc (0 : ℝ) T := fun t ht => ⟨ha.le.trans ht.1, ht.2.trans hb.le⟩
-  have hμ : μ = volume.restrict (Icc a b) := Measure.restrict_restrict_of_subset htime
-  refine ⟨H, hH, hHsym, B, ?_⟩
-  intro Q E P
-  have hQ := hsource.1
-  have hB := hsource.2.1
-  have hpacket := hsource.2.2
-  refine ⟨hQ, hB, ?_⟩
-  intro k
-  let v := Classical.choose (hpacket k)
-  have hpv := Classical.choose_spec (hpacket k)
-  let w' := Classical.choose hpv
-  have hpw := Classical.choose_spec hpv
-  let ℓ := Classical.choose hpw
-  have hp := Classical.choose_spec hpw
-  have hv := hp.1
-  have hw := hp.2.1
-  have hd := hp.2.2.1
-  have hℓ := hp.2.2.2.2
-  have hν : ν ≤ (timeMeasure T).prod (volume.restrict Ω) :=
-    Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono hsub le_rfl)
-  have hV : MemLp (V k) 2 ν := (Lp.memLp (V k)).mono_measure hν
-  have hflux (j) : ∀ᵐ t ∂μ, ∀ᵐ z ∂volume.restrict Ω₀,
-      Q k j (t, z) = (∑ i, (σ (t, z) * invGramOnEuclid (g t) α i j z) *
-        dirichletLocalWeakPartialLp q α hΩ₀ hΩ₀c hΩ₀s i (v t) z) - E k j (t, z) := by
-    have hf := ae_cutoff_gradient_flux_eq_density_ratio q g α hΩ hΩc hΩs hΩ₀ hΩ₀c hΩ₀s
-      hsub u v k (H k) hv (hH k) hη hηc j
-    have hVeq := ae_restrict_of_ae (s := Icc a b)
-      (dirichletLocalSpacetimeWeakPartialLp_coeFn q α hΩ hΩc hΩs (timeMeasure T) k u)
-    filter_upwards [hf, hVeq] with t ht hVt
-    have he := hVt.filter_mono (ae_mono (Measure.restrict_mono hsub le_rfl))
-    filter_upwards [ht, he] with z hz hVz
-    simpa only [← hVz] using hz
-  have hexForm := exists_local_dirichlet_bilinear_form_family q (G := G) hG
-    isCompact_Icc (htime.trans hreg) α hΩ₀ hΩ₀c hΩ₀s
-  let form := Classical.choose hexForm
-  have hform := (Classical.choose_spec hexForm).1
-  have hexLm := exists_cutoff_forcing_dual q (G := G) hG isCompact_Icc
-    (htime.trans hreg) α hΩ₀ hΩ₀c hΩ₀s hμ.le (V k) hV hη v ℓ form hform (Q k) (B k) (hQ k) hℓ hflux
-  let Lm := Classical.choose hexLm
-  have hLmSpec := Classical.choose_spec hexLm
-  have hβ := hLmSpec.1
-  have hLm := hLmSpec.2
-  have hpair (z : Lp (H1ComplDirichlet q) 2 μ) :
-      (∫ t, ℓ t (z t) ∂μ) = (∫ t, (ℓ + Lm) t (z t) ∂μ) -
-        ∫ t, form t (v t) (z t) ∂μ := by
-    rw [Lp.integral_add_apply, hLm]
-    exact (add_sub_cancel_right _ _).symm
-  let W : Lp ℝ 2 ν := hV.toLp (V k)
-  have hW : W =ᵐ[ν] V k := hV.coeFn_toLp
-  have hweak (j) : ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv j
-      (fun z => H k j (t, z)) (fun z => W (t, z)) Ω₀ := by
-    have hc := ae_restrict_of_ae (s := Icc a b)
-      (dirichletLocalSpacetimeWeakPartialLp_coeFn q α hΩ hΩc hΩs (timeMeasure T) k u)
-    filter_upwards [hH k j, Measure.ae_ae_of_ae_prod hW, hc] with t ht hwt hct
-    have he : (fun z => W (t, z)) =ᵐ[volume.restrict Ω₀]
-        dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k (u t) :=
-      Filter.EventuallyEq.trans hwt (ae_restrict_of_ae_restrict_of_subset hsub hct)
-    exact Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae hΩ₀ j he.symm ht
-  have hexSource := exists_lp_scalar_source_of_cutoff_pairing q (G := G) hG isCompact_Icc
-    (htime.trans hreg) α hΩ₀ hΩ₀c hΩ₀s hμ.le hη hηs (hB k) hV (H k) hweak (ℓ + Lm) hβ
-  let f' := Classical.choose hexSource
-  have hf := Classical.choose_spec hexSource
-  refine ⟨v, w', ℓ, ℓ + Lm, f', hv, hw, hd, hℓ, hβ, ?_, hf⟩
-  intro z
-  exact (hpair z).trans (congrArg
-    (fun x => (∫ t, (ℓ + Lm) t (z t) ∂μ) - x)
-    (integral_congr_ae (Filter.Eventually.of_forall fun t => hform t (v t) (z t))))
+  as_aux_lemma =>
+    let C := fun k p => (r p)⁻¹ * S k p - ((r p)⁻¹ * fderiv ℝ r p (1, 0)) * (σ p * V k p)
+    let B := fun k p => η p.2 * C k p -
+      ∑ i, ∑ j, A i j p * H k i p *
+        fderiv ℝ (fun z => η z.2 / r z) p (0, EuclideanSpace.single j 1)
+    have hsub : Ω₀ ⊆ Ω := subset_closure.trans hΩ₀Ω
+    have hΩ₀c : IsCompact (closure Ω₀) :=
+      hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
+    have hΩ₀s := hΩ₀Ω.trans (subset_closure.trans hΩs)
+    have htime : Icc a b ⊆ Icc (0 : ℝ) T := fun t ht => ⟨ha.le.trans ht.1, ht.2.trans hb.le⟩
+    have hμ : μ = volume.restrict (Icc a b) := Measure.restrict_restrict_of_subset htime
+    refine ⟨H, hH, hHsym, B, ?_⟩
+    intro Q E P
+    have hQ := hsource.1
+    have hB := hsource.2.1
+    have hpacket := hsource.2.2
+    refine ⟨hQ, hB, ?_⟩
+    intro k
+    as_aux_lemma =>
+      let v := Classical.choose (hpacket k)
+      have hpv := Classical.choose_spec (hpacket k)
+      let w' := Classical.choose hpv
+      have hpw := Classical.choose_spec hpv
+      let ℓ := Classical.choose hpw
+      have hp := Classical.choose_spec hpw
+      have hv := hp.1
+      have hw := hp.2.1
+      have hd := hp.2.2.1
+      have hℓ := hp.2.2.2.2
+      have hν : ν ≤ (timeMeasure T).prod (volume.restrict Ω) :=
+        Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono hsub le_rfl)
+      have hV : MemLp (V k) 2 ν := (Lp.memLp (V k)).mono_measure hν
+      have hflux (j) : ∀ᵐ t ∂μ, ∀ᵐ z ∂volume.restrict Ω₀,
+          Q k j (t, z) = (∑ i, (σ (t, z) * invGramOnEuclid (g t) α i j z) *
+            dirichletLocalWeakPartialLp q α hΩ₀ hΩ₀c hΩ₀s i (v t) z) - E k j (t, z) := by
+        have hf := ae_cutoff_gradient_flux_eq_density_ratio q g α hΩ hΩc hΩs hΩ₀ hΩ₀c hΩ₀s
+          hsub u v k (H k) hv (hH k) hη hηc j
+        have hVeq := ae_restrict_of_ae (s := Icc a b)
+          (dirichletLocalSpacetimeWeakPartialLp_coeFn q α hΩ hΩc hΩs (timeMeasure T) k u)
+        filter_upwards [hf, hVeq] with t ht hVt
+        have he := hVt.filter_mono (ae_mono (Measure.restrict_mono hsub le_rfl))
+        filter_upwards [ht, he] with z hz hVz
+        simpa only [← hVz] using hz
+      have hexForm := exists_local_dirichlet_bilinear_form_family q (G := G) hG
+        isCompact_Icc (htime.trans hreg) α hΩ₀ hΩ₀c hΩ₀s
+      let form := Classical.choose hexForm
+      have hform := (Classical.choose_spec hexForm).1
+      have hexLm := exists_cutoff_forcing_dual q (G := G) hG isCompact_Icc
+        (htime.trans hreg) α hΩ₀ hΩ₀c hΩ₀s hμ.le (V k) hV hη v ℓ form hform (Q k) (B k) (hQ k) hℓ hflux
+      let Lm := Classical.choose hexLm
+      have hLmSpec := Classical.choose_spec hexLm
+      have hβ := hLmSpec.1
+      have hLm := hLmSpec.2
+      have hpair (z : Lp (H1ComplDirichlet q) 2 μ) :
+          (∫ t, ℓ t (z t) ∂μ) = (∫ t, (ℓ + Lm) t (z t) ∂μ) -
+            ∫ t, form t (v t) (z t) ∂μ := by
+        rw [Lp.integral_add_apply, hLm]
+        exact (add_sub_cancel_right _ _).symm
+      let W : Lp ℝ 2 ν := hV.toLp (V k)
+      have hW : W =ᵐ[ν] V k := hV.coeFn_toLp
+      have hweak (j) : ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv j
+          (fun z => H k j (t, z)) (fun z => W (t, z)) Ω₀ := by
+        have hc := ae_restrict_of_ae (s := Icc a b)
+          (dirichletLocalSpacetimeWeakPartialLp_coeFn q α hΩ hΩc hΩs (timeMeasure T) k u)
+        filter_upwards [hH k j, Measure.ae_ae_of_ae_prod hW, hc] with t ht hwt hct
+        have he : (fun z => W (t, z)) =ᵐ[volume.restrict Ω₀]
+            dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k (u t) :=
+          Filter.EventuallyEq.trans hwt (ae_restrict_of_ae_restrict_of_subset hsub hct)
+        exact Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae hΩ₀ j he.symm ht
+      have hexSource := exists_lp_scalar_source_of_cutoff_pairing q (G := G) hG isCompact_Icc
+        (htime.trans hreg) α hΩ₀ hΩ₀c hΩ₀s hμ.le hη hηs (hB k) hV (H k) hweak (ℓ + Lm) hβ
+      let f' := Classical.choose hexSource
+      have hf := Classical.choose_spec hexSource
+      refine ⟨v, w', ℓ, ℓ + Lm, f', hv, hw, hd, hℓ, hβ, ?_, hf⟩
+      intro z
+      exact (hpair z).trans (congrArg
+        (fun x => (∫ t, (ℓ + Lm) t (z t) ∂μ) - x)
+        (integral_congr_ae (Filter.Eventually.of_forall fun t => hform t (v t) (z t))))
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

@@ -79,7 +79,7 @@ theorem exists_adaptedCleanCap_of_disjoint_innermost_cleanDisk [T2Space M]
   obtain ⟨-, -, hCint, -, hCnhds, hρpl, hρ0, hCdpp, hCQ, -, -, -, -⟩ := id hρ
   have hCdom : C ⊆ D.domain := hCint.trans interior_subset
   have hI : ∀ u ∈ Icc (-1 : ℝ) 0, u ∈ Icc (-1 : ℝ) 1 := fun u hu =>
-    ⟨hu.1, by linarith only [hu.2]⟩
+    ⟨hu.1, hu.2.trans zero_le_one⟩
   have hρmaps : ∀ w ∈ J ∪ T, ∀ u ∈ Icc (-1 : ℝ) 1, ρ (w, u) ∈ C := fun w hw u hu =>
     hρpl.bijOn.mapsTo ⟨hw, hu⟩
   have hρdom : ∀ w ∈ J ∪ T, ∀ u ∈ Icc (-1 : ℝ) 1, ρ (w, u) ∈ D.domain := fun w hw u hu =>
@@ -103,8 +103,8 @@ theorem exists_adaptedCleanCap_of_disjoint_innermost_cleanDisk [T2Space M]
     have hCQE : ρ (w, u) ∈ C ∩ (Q ∪ E) := ⟨hρmaps w hw u hu, hmem⟩
     rw [hCQ] at hCQE
     obtain ⟨⟨w', u'⟩, ⟨hw', hu'⟩, heq⟩ := hCQE
-    have h := hρinj w' hw' u' ⟨by linarith only [hu'.1], hu'.2⟩ w hw u hu heq
-    linarith only [hu'.1, h.2]
+    have h := hρinj w' hw' u' ⟨(neg_nonpos.mpr (zero_le_one : (0 : ℝ) ≤ 1)).trans hu'.1, hu'.2⟩ w hw u hu heq
+    exact h.2 ▸ hu'.1
   have hρoutside : ∀ w ∈ J ∪ T, ∀ u ∈ Icc (-1 : ℝ) 1, 0 ≤ u → ρ (w, u) ∈ Q ∪ E := by
     intro w hw u hu hu0
     have hmem : ρ (w, u) ∈ C ∩ (Q ∪ E) := by
@@ -141,9 +141,9 @@ theorem exists_adaptedCleanCap_of_disjoint_innermost_cleanDisk [T2Space M]
   have hs₀b : s₀ ≤ sb := min_le_right _ _
   have hs₀1 : s₀ ≤ 1 := hs₀a.trans hsa1
   have hs₀C : ∀ w ∈ J ∪ T, ∀ u ∈ Icc (-s₀) s₀, ρ (w, u) ∈ interior C := fun w hw u hu =>
-    hsaC w hw u ⟨by linarith only [hu.1, hs₀a], by linarith only [hu.2, hs₀a]⟩
+    hsaC w hw u ⟨(neg_le_neg hs₀a).trans hu.1, hu.2.trans hs₀a⟩
   have hs₀V : ∀ t ∈ T, ∀ u ∈ Icc (-s₀) s₀, ⇑D (ρ (t, u)) ∈ V := fun t ht u hu =>
-    hsbV t ht u ⟨by linarith only [hu.1, hs₀b], by linarith only [hu.2, hs₀b]⟩
+    hsbV t ht u ⟨(neg_le_neg hs₀b).trans hu.1, hu.2.trans hs₀b⟩
   have hρT : IsPLHomeomorphOn ρ (T ×ˢ Icc (-1 : ℝ) 1) (ρ '' (T ×ˢ Icc (-1 : ℝ) 1)) :=
     hρpl.restrict (hTpoly.prod isHPolytope_Icc.isPolyhedron)
       (prod_mono subset_union_right Subset.rfl)
@@ -158,15 +158,15 @@ theorem exists_adaptedCleanCap_of_disjoint_innermost_cleanDisk [T2Space M]
   obtain ⟨hE₂ball, hE₂front, hEE₂⟩ := isPLBall_union_image_outerCollar hE hρT
     (fun x hx => hρ0 x (Or.inr hx)) hout hs₀ hs₀1
   have hs₁ : 0 < s₀ / 2 := half_pos hs₀
-  have hs₁1 : s₀ / 2 ≤ 1 := by linarith only [hs₀1]
+  have hs₁1 : s₀ / 2 ≤ 1 := (half_le_self hs₀.le).trans hs₀1
   obtain ⟨hE'ball, hE'front, hEE'⟩ := isPLBall_union_image_outerCollar hE hρT
     (fun x hx => hρ0 x (Or.inr hx)) hout hs₁ hs₁1
   set A₂ := ρ '' (T ×ˢ Icc (-s₀) 0) with hA₂def
   set A' := ρ '' (T ×ˢ Icc (-(s₀ / 2)) 0) with hA'def
   have hA₂I : ∀ u ∈ Icc (-s₀) 0, u ∈ Icc (-1 : ℝ) 1 := fun u hu =>
-    ⟨by linarith only [hu.1, hs₀1], by linarith only [hu.2]⟩
+    ⟨(neg_le_neg hs₀1).trans hu.1, hu.2.trans zero_le_one⟩
   have hA'I : ∀ u ∈ Icc (-(s₀ / 2)) 0, u ∈ Icc (-s₀) 0 := fun u hu =>
-    ⟨by linarith only [hu.1, hs₀], hu.2⟩
+    ⟨(neg_le_neg (half_le_self hs₀.le)).trans hu.1, hu.2⟩
   have hA'A₂ : A' ⊆ A₂ := image_mono (prod_mono Subset.rfl fun u hu => hA'I u hu)
   have hE'E₂ : E ∪ A' ⊆ interior (E ∪ A₂) := by
     rintro x (hx | ⟨⟨t, u⟩, ⟨ht, hu⟩, rfl⟩)
@@ -245,7 +245,7 @@ theorem exists_adaptedCleanCap_of_disjoint_innermost_cleanDisk [T2Space M]
       exact hQV ⟨k x, hkQ x hx, rfl⟩
     · rw [hβA hx]
       obtain ⟨⟨t, u⟩, ⟨ht, hu⟩, rfl⟩ := hx
-      exact hs₀V t ht u ⟨hu.1, by linarith only [hu.2, hs₀]⟩
+      exact hs₀V t ht u ⟨hu.1, hu.2.trans hs₀.le⟩
   obtain ⟨prism, b, hPcont, hPinj, hPV, hPnhds, hPcenter, hbmaps, hbpa, hbβ, hPpl⟩ :=
     exists_centeredPrism_of_isPLOn hE'ball hE₂ball hE'E₂ hβpl hβinj hV hβV
   set N := prism '' (Convexity.StdSimplex.coordinateSet ℝ (Fin 3) ×ˢ Icc (-1 : ℝ) 1) with hNdef
@@ -264,12 +264,12 @@ theorem exists_adaptedCleanCap_of_disjoint_innermost_cleanDisk [T2Space M]
       Icc_union_Icc_eq_Icc (by norm_num) (by norm_num)]
   have hLoUp : ∀ z ∈ Lo, z ∈ Up → z ∈ Ce := by
     rintro _ ⟨p, hp, rfl⟩ ⟨q, hq, hpq⟩
-    have hpq' := hPinj ⟨hq.1, by linarith only [hq.2.1], hq.2.2⟩
-      ⟨hp.1, hp.2.1, by linarith only [hp.2.2]⟩ hpq
+    have hpq' := hPinj ⟨hq.1, (neg_nonpos.mpr (zero_le_one : (0 : ℝ) ≤ 1)).trans hq.2.1, hq.2.2⟩
+      ⟨hp.1, hp.2.1, hp.2.2.trans zero_le_one⟩ hpq
     have h1 : q.2 = p.2 := congrArg Prod.snd hpq'
     refine ⟨p, ⟨hp.1, ?_⟩, rfl⟩
     change p.2 = 0
-    linarith only [hp.2.2, hq.2.1, h1]
+    exact le_antisymm hp.2.2 (h1 ▸ hq.2.1)
   have hCeβ : Ce ⊆ β '' (E ∪ A₂) := by
     rw [hPcenter]
     exact inter_subset_left
@@ -325,7 +325,7 @@ theorem exists_adaptedCleanCap_of_disjoint_innermost_cleanDisk [T2Space M]
       exact ⟨k x, Or.inl (hkQ x hx), rfl⟩
     · rw [hβA hx]
       obtain ⟨⟨t, u⟩, ⟨ht, hu⟩, rfl⟩ := hx
-      exact ⟨ρ (t, u), Or.inr ⟨(t, u), ⟨ht, by linarith only [hu.1, hs₀1], hu.2⟩, rfl⟩, rfl⟩
+      exact ⟨ρ (t, u), Or.inr ⟨(t, u), ⟨ht, (neg_le_neg hs₀1).trans hu.1, hu.2⟩, rfl⟩, rfl⟩
   have hON : O ⊆ N := hOW.trans interior_subset
   have hOCe : Disjoint O Ce := hOdisj.mono_right (hCeβ.trans hβsub)
   have hOside := hsplit O hOpc hON hOCe
@@ -351,9 +351,9 @@ theorem exists_adaptedCleanCap_of_disjoint_innermost_cleanDisk [T2Space M]
   set A₁ := (fun p => ⇑D (ρ p)) '' (J ×ˢ Ico (-ε) 0) with hA₁def
   set Ain := (fun p => ⇑D (ρ p)) '' (T ×ˢ Ioc 0 ε) with hAindef
   have hIcoI : ∀ u ∈ Ico (-ε) 0, u ∈ Icc (-1 : ℝ) 1 := fun u hu =>
-    ⟨by linarith only [hu.1, hεs₀, hs₀1], by linarith only [hu.2]⟩
+    ⟨(neg_le_neg (hεs₀.trans hs₀1)).trans hu.1, hu.2.le.trans zero_le_one⟩
   have hIocI : ∀ u ∈ Ioc 0 ε, u ∈ Icc (-1 : ℝ) 1 := fun u hu =>
-    ⟨by linarith only [hu.1], by linarith only [hu.2, hεs₀, hs₀1]⟩
+    ⟨(neg_nonpos.mpr (zero_le_one : (0 : ℝ) ≤ 1)).trans hu.1.le, hu.2.trans (hεs₀.trans hs₀1)⟩
   have hA₁pc : IsPreconnected A₁ :=
     ((IsPLSphere.isConnected (n := 0) hJ).isPreconnected.prod
       (convex_Ico (-ε) (0 : ℝ)).isPreconnected).image _
@@ -364,10 +364,10 @@ theorem exists_adaptedCleanCap_of_disjoint_innermost_cleanDisk [T2Space M]
       (hDρcont.mono (prod_mono subset_union_right fun u hu => hIocI u hu))
   have hA₁N : A₁ ⊆ N := by
     rintro _ ⟨⟨j, u⟩, ⟨hj, hu⟩, rfl⟩
-    exact interior_subset (hε₀N j (Or.inl hj) u ⟨by linarith only [hu.1, hεε₀], by linarith only [hu.2, hε₀]⟩)
+    exact interior_subset (hε₀N j (Or.inl hj) u ⟨(neg_le_neg hεε₀).trans hu.1, hu.2.le.trans hε₀.le⟩)
   have hAinN : Ain ⊆ N := by
     rintro _ ⟨⟨t, u⟩, ⟨ht, hu⟩, rfl⟩
-    exact interior_subset (hε₀N t (Or.inr ht) u ⟨by linarith only [hu.1, hε₀], by linarith only [hu.2, hεε₀]⟩)
+    exact interior_subset (hε₀N t (Or.inr ht) u ⟨(neg_nonpos.mpr hε₀.le).trans hu.1.le, hu.2.trans hεε₀⟩)
   have hfarDPP : ∀ x ∈ D.domain, x ∉ Q ∪ ρ '' (T ×ˢ Icc (-1 : ℝ) 0) →
       ⇑D x ∈ ⇑D '' (Q ∪ ρ '' (T ×ˢ Icc (-1 : ℝ) 0)) →
         x ∈ doublePointPreimage (⇑D) D.domain := by
@@ -384,12 +384,12 @@ theorem exists_adaptedCleanCap_of_disjoint_innermost_cleanDisk [T2Space M]
     have hnot : ρ (j, u) ∉ Q ∪ ρ '' (T ×ˢ Icc (-1 : ℝ) 0) := by
       rintro (hq | ⟨⟨t, u'⟩, ⟨ht, hu'⟩, heq⟩)
       · have := (hρJQ j hj u huI).mp hq
-        linarith only [hu.2, this]
+        exact (not_lt_of_ge this) hu.2
       · have h := hρinj t (Or.inr ht) u' (hI u' hu') j (Or.inl hj) u huI heq
         exact Set.disjoint_left.mp hJT hj (by rw [← h.1]; exact ht)
     have hd := hfarDPP (ρ (j, u)) (hρdom j (Or.inl hj) u huI) hnot (hβsub (hCeβ hCe))
     have := hρdpp j (Or.inl hj) u huI hd
-    linarith only [hu.2, this]
+    exact (ne_of_lt hu.2) this
   have hAinCe : Disjoint Ain Ce := by
     refine Set.disjoint_left.mpr ?_
     rintro _ ⟨⟨t, u⟩, ⟨ht, hu⟩, rfl⟩ hCe
@@ -398,13 +398,13 @@ theorem exists_adaptedCleanCap_of_disjoint_innermost_cleanDisk [T2Space M]
       rintro (hq | ⟨⟨t', u'⟩, ⟨ht', hu'⟩, heq⟩)
       · exact hρTQ' t ht u huI hq
       · have h := hρinj t' (Or.inr ht') u' (hI u' hu') t (Or.inr ht) u huI heq
-        linarith only [hu.1, hu'.2, h.2]
+        exact (not_lt_of_ge (h.2 ▸ hu'.2)) hu.1
     have hd := hfarDPP (ρ (t, u)) (hρdom t (Or.inr ht) u huI) hnot (hβsub (hCeβ hCe))
     have := hρdpp t (Or.inr ht) u huI hd
-    linarith only [hu.1, this]
+    exact (ne_of_gt hu.1) this
   have hA₁O : (A₁ ∩ O).Nonempty := by
     obtain ⟨s, hs, hsO⟩ := hgermA ε hε
-    exact ⟨_, ⟨(a₀, -s), ⟨ha₀, by linarith only [hs.2], by linarith only [hs.1]⟩, rfl⟩, hsO⟩
+    exact ⟨_, ⟨(a₀, -s), ⟨ha₀, neg_le_neg hs.2.le, neg_lt_zero.mpr hs.1⟩, rfl⟩, hsO⟩
   have hAinO : (Ain ∩ O).Nonempty := by
     obtain ⟨s, hs, hsO⟩ := hgermB ε hε
     exact ⟨_, ⟨(b₀, s), ⟨hb₀, hs.1, hs.2.le⟩, rfl⟩, hsO⟩
@@ -419,12 +419,14 @@ theorem exists_adaptedCleanCap_of_disjoint_innermost_cleanDisk [T2Space M]
           ⟨(p, 1 * t), ⟨hp, by rw [one_mul]; exact ht.1.le, by rw [one_mul]; exact ht.2⟩, rfl⟩
     · refine ⟨-1, Or.inr rfl, fun p hp t ht hmem => ?_, fun p hp t ht hmem => ?_⟩
       · exact (hsame A₁ hA₁pc hA₁N hA₁Ce O hON hA₁O).2 hO hmem
-          ⟨(p, -1 * t), ⟨hp, by linarith only [ht.2], by linarith only [ht.1]⟩, rfl⟩
+          ⟨(p, -1 * t), ⟨hp, by rw [neg_one_mul]; exact neg_le_neg ht.2, by
+            rw [neg_one_mul]; exact neg_nonpos.mpr ht.1.le⟩, rfl⟩
       · exact (hsame Ain hAinpc hAinN hAinCe O hON hAinO).2 hO hmem
-          ⟨(p, -1 * t), ⟨hp, by linarith only [ht.2], by linarith only [ht.1]⟩, rfl⟩
+          ⟨(p, -1 * t), ⟨hp, by rw [neg_one_mul]; exact neg_le_neg ht.2, by
+            rw [neg_one_mul]; exact neg_nonpos.mpr ht.1.le⟩, rfl⟩
   set O₁ := ρ '' ((J ∪ T) ×ˢ Ioo (-s₀) s₀) with hO₁def
   have hIooI : Ioo (-s₀) s₀ ⊆ Icc (-1 : ℝ) 1 := fun u hu =>
-    ⟨by linarith only [hu.1, hs₀1], by linarith only [hu.2, hs₀1]⟩
+    ⟨(neg_le_neg hs₀1).trans hu.1.le, hu.2.le.trans hs₀1⟩
   have hO₁open : IsOpen O₁ := by
     have hρpl' : IsPLHomeomorphOn ρ ((J ∪ T) ×ˢ Icc (-1 : ℝ) 1) (C ∩ univ) := by
       rw [inter_univ]
@@ -457,11 +459,11 @@ theorem exists_adaptedCleanCap_of_disjoint_innermost_cleanDisk [T2Space M]
   have hF₂c : IsCompact F₂ :=
     (hJcomp.prod isCompact_Icc).image_of_continuousOn
       (hDρcont.mono (prod_mono subset_union_left fun u hu =>
-        ⟨by linarith only [hu.1, hs₀1], by linarith only [hu.2, hε]⟩))
+        ⟨(neg_le_neg hs₀1).trans hu.1, hu.2.trans ((neg_nonpos.mpr hε.le).trans zero_le_one)⟩))
   have hF₃c : IsCompact F₃ :=
     (hTcomp.prod isCompact_Icc).image_of_continuousOn
       (hDρcont.mono (prod_mono subset_union_right fun u hu =>
-        ⟨by linarith only [hu.1, hε], by linarith only [hu.2, hs₀1]⟩))
+        ⟨(neg_nonpos.mpr (zero_le_one : (0 : ℝ) ≤ 1)).trans (hε.le.trans hu.1), hu.2.trans hs₀1⟩))
   have hFclosed : IsClosed (F₁ ∪ F₂ ∪ F₃) := ((hF₁c.union hF₂c).union hF₃c).isClosed
   have hSrcD : ∀ z ∈ β '' (E ∪ A'), ∃ y ∈ Q ∪ A', ⇑D y = z := by
     rintro _ ⟨x, hx | hx, rfl⟩
@@ -472,8 +474,8 @@ theorem exists_adaptedCleanCap_of_disjoint_innermost_cleanDisk [T2Space M]
     · by_cases hyi : y ∈ interior Q
       · exact Or.inl hyi
       · have hyJ : y ∈ J := ⟨subset_closure hy, hyi⟩
-        exact Or.inr ⟨(y, 0), ⟨Or.inl hyJ, by linarith only [hs₀], hs₀⟩, hρ0 y (Or.inl hyJ)⟩
-    · exact Or.inr ⟨(t, u), ⟨Or.inr ht, by linarith only [hu.1, hs₀], by linarith only [hu.2, hs₀]⟩, rfl⟩
+        exact Or.inr ⟨(y, 0), ⟨Or.inl hyJ, neg_lt_zero.mpr hs₀, hs₀⟩, hρ0 y (Or.inl hyJ)⟩
+    · exact Or.inr ⟨(t, u), ⟨Or.inr ht, (neg_lt_neg (half_lt_self hs₀)).trans_le hu.1, hu.2.trans_lt hs₀⟩, rfl⟩
   have hSrcDPP : ∀ y ∈ Q ∪ A', y ∈ doublePointPreimage (⇑D) D.domain → y ∈ J ∪ T := by
     rintro y (hy | ⟨⟨t, u⟩, ⟨ht, hu⟩, rfl⟩) hd
     · exact Or.inl (hclean.subset ⟨hd, hy⟩)
@@ -492,28 +494,28 @@ theorem exists_adaptedCleanCap_of_disjoint_innermost_cleanDisk [T2Space M]
     · have hne : y ≠ x := fun h => hxn (by rw [← h]; exact hSrcO₁ y hy)
       have hyJT := hSrcDPP y hy (hdpp_of_ne y hydom x hxdom hne (hyz.trans hxz.symm))
       have hxJT := hcarrier_pre x hxdom (by rw [hxz, ← hyz]; exact hcarrier_img y hyJT)
-      exact hxn (Or.inr ⟨(x, 0), ⟨hxJT, by linarith only [hs₀], hs₀⟩, hρ0 x hxJT⟩)
-    · have huI : u ∈ Icc (-1 : ℝ) 1 := ⟨by linarith only [hu.1, hs₀1], by linarith only [hu.2, hε]⟩
+      exact hxn (Or.inr ⟨(x, 0), ⟨hxJT, neg_lt_zero.mpr hs₀, hs₀⟩, hρ0 x hxJT⟩)
+    · have huI : u ∈ Icc (-1 : ℝ) 1 := ⟨(neg_le_neg hs₀1).trans hu.1, hu.2.trans ((neg_nonpos.mpr hε.le).trans zero_le_one)⟩
       have hne : ρ (j, u) ∉ Q ∪ A' := by
         rintro (hq | ⟨⟨t, u'⟩, ⟨ht, hu'⟩, heq⟩)
         · have := (hρJQ j hj u huI).mp hq
-          linarith only [hu.2, this, hε]
+          exact (not_le_of_gt hε) (neg_nonneg.mp (this.trans hu.2))
         · have h := hρinj t (Or.inr ht) u' (hA₂I u' (hA'I u' hu')) j (Or.inl hj) u huI heq
           exact Set.disjoint_left.mp hJT hj (by rw [← h.1]; exact ht)
       have hd := hdpp_of_ne (ρ (j, u)) (hρdom j (Or.inl hj) u huI) y hydom
         (fun h => hne (by rw [h]; exact hy)) (hxz.trans hyz.symm)
       have := hρdpp j (Or.inl hj) u huI hd
-      linarith only [hu.2, this, hε]
-    · have huI : u ∈ Icc (-1 : ℝ) 1 := ⟨by linarith only [hu.1, hε], by linarith only [hu.2, hs₀1]⟩
+      exact (not_le_of_gt hε) (neg_nonneg.mp (this ▸ hu.2))
+    · have huI : u ∈ Icc (-1 : ℝ) 1 := ⟨(neg_nonpos.mpr (zero_le_one : (0 : ℝ) ≤ 1)).trans (hε.le.trans hu.1), hu.2.trans hs₀1⟩
       have hne : ρ (t, u) ∉ Q ∪ A' := by
         rintro (hq | ⟨⟨t', u'⟩, ⟨ht', hu'⟩, heq⟩)
         · exact hρTQ' t ht u huI hq
         · have h := hρinj t' (Or.inr ht') u' (hA₂I u' (hA'I u' hu')) t (Or.inr ht) u huI heq
-          linarith only [hu.1, hu'.2, h.2, hε]
+          exact (not_le_of_gt hε) (hu.1.trans (h.2 ▸ hu'.2))
       have hd := hdpp_of_ne (ρ (t, u)) (hρdom t (Or.inr ht) u huI) y hydom
         (fun h => hne (by rw [h]; exact hy)) (hxz.trans hyz.symm)
       have := hρdpp t (Or.inr ht) u huI hd
-      linarith only [hu.1, this, hε]
+      exact (not_le_of_gt hε) (this ▸ hu.1)
   have hKc : IsCompact (b '' (E ∪ A')) :=
     hE'ball.isPolyhedron.isCompact.image_of_continuousOn hbpa.continuousOn
   have hKstd : b '' (E ∪ A') ⊆ Convexity.StdSimplex.coordinateSet ℝ (Fin 3) := by
@@ -532,7 +534,7 @@ theorem exists_adaptedCleanCap_of_disjoint_innermost_cleanDisk [T2Space M]
     · intro x hx
       exact hEA₂ ⟨hx.2, hA'A₂ hx.1⟩
     · intro t ht
-      exact ⟨⟨(t, 0), ⟨ht, by linarith only [hs₀], le_rfl⟩, hρ0 t (Or.inr ht)⟩, hTE ht⟩
+      exact ⟨⟨(t, 0), ⟨ht, neg_nonpos.mpr hs₁.le, le_rfl⟩, hρ0 t (Or.inr ht)⟩, hTE ht⟩
   have hE'E₂' : E ∪ A' ⊆ E ∪ A₂ := union_subset_union_right E hA'A₂
   have hbinj : InjOn b (E ∪ A') := by
     intro x hx y hy hxy
@@ -544,7 +546,7 @@ theorem exists_adaptedCleanCap_of_disjoint_innermost_cleanDisk [T2Space M]
   have hbdA' : ρ '' (T ×ˢ {-(s₀ / 2)}) ⊆ A' :=
     image_mono (prod_mono Subset.rfl fun u hu => ⟨le_of_eq hu.symm, by
       rw [show u = -(s₀ / 2) from hu]
-      linarith only [hs₀]⟩)
+      exact neg_nonpos.mpr hs₁.le⟩)
   have hFD : ∀ x ∈ frontier (E ∪ A'), F x = ⇑D x := by
     intro x hx
     rw [hE'front] at hx
@@ -560,7 +562,7 @@ theorem exists_adaptedCleanCap_of_disjoint_innermost_cleanDisk [T2Space M]
     intro t ht
     rcases hσ with h | h <;> rw [h] <;> constructor <;> linarith only [ht.1, ht.2]
   have hσt1 : ∀ t ∈ Icc (0 : ℝ) h₀, σ * t ∈ Icc (-1 : ℝ) 1 := fun t ht =>
-    ⟨by linarith only [(hσt t ht).1, hh₀1], by linarith only [(hσt t ht).2, hh₀1]⟩
+    ⟨(neg_le_neg hh₀1).trans (hσt t ht).1, (hσt t ht).2.trans hh₀1⟩
   have hFnot : ∀ x ∈ E ∪ A', x ∉ frontier (E ∪ A') → ∀ y ∈ D.domain, F x ≠ ⇑D y := by
     intro x hx hxb y hy hxy
     rw [hE'front] at hxb

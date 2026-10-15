@@ -1584,6 +1584,57 @@ lemma tsupport_chartSmoothExt_pou_subset_chartImage
   rw [← Set.image_image]
   exact hKP_closed.closure_subset_iff.mpr hη_support_KP
 
+private lemma pou_transition_sum_sq_le
+    {ι : Type*} [Fintype ι] (m : ℕ) (f : ι → ℕ → ℝ) :
+    (∑ Q, ∑ j ∈ Finset.range (m + 1), f Q j) ^ 2 ≤
+      (Fintype.card ι : ℝ) * (m + 1 : ℝ) *
+        (∑ Q, ∑ j ∈ Finset.range (m + 1), (f Q j) ^ 2) := by
+  classical
+  have h_inner : ∀ Q, (∑ j ∈ Finset.range (m + 1), f Q j) ^ 2 ≤
+      (m + 1 : ℝ) * (∑ j ∈ Finset.range (m + 1), (f Q j) ^ 2) := by
+    intro Q
+    simpa only [Finset.card_range, Nat.cast_add, Nat.cast_one] using
+      (sq_sum_le_card_mul_sum_sq (s := Finset.range (m + 1)) (f := f Q))
+  calc
+    (∑ Q, ∑ j ∈ Finset.range (m + 1), f Q j) ^ 2 ≤
+        (Fintype.card ι : ℝ) *
+          (∑ Q, (∑ j ∈ Finset.range (m + 1), f Q j) ^ 2) := by
+      simpa only [Finset.card_univ] using
+        (sq_sum_le_card_mul_sum_sq (s := Finset.univ)
+          (f := fun Q => ∑ j ∈ Finset.range (m + 1), f Q j))
+    _ ≤ (Fintype.card ι : ℝ) *
+        (∑ Q, (m + 1 : ℝ) * (∑ j ∈ Finset.range (m + 1), (f Q j) ^ 2)) :=
+      mul_le_mul_of_nonneg_left (Finset.sum_le_sum (fun Q _ => h_inner Q))
+        (Nat.cast_nonneg _)
+    _ = (Fintype.card ι : ℝ) * (m + 1 : ℝ) *
+        (∑ Q, ∑ j ∈ Finset.range (m + 1), (f Q j) ^ 2) := by
+      rw [← Finset.mul_sum]
+      exact (mul_assoc _ _ _).symm
+
+private lemma pou_transition_ofReal_weighted_sq_le
+    {ι : Type*} [Fintype ι] (m : ℕ) (f : ι → ℕ → ℝ)
+    {w a K : ℝ} (hw : 0 ≤ w) (hK : 0 ≤ K)
+    (h : a ^ 2 ≤ K * (∑ Q, ∑ j ∈ Finset.range (m + 1), (f Q j) ^ 2)) :
+    ENNReal.ofReal (w * a ^ 2) ≤ ENNReal.ofReal K *
+      (∑ Q, ∑ j ∈ Finset.range (m + 1), ENNReal.ofReal (w * (f Q j) ^ 2)) := by
+  classical
+  have hsum : ENNReal.ofReal (w *
+      (∑ Q, ∑ j ∈ Finset.range (m + 1), (f Q j) ^ 2)) =
+      ∑ Q, ∑ j ∈ Finset.range (m + 1), ENNReal.ofReal (w * (f Q j) ^ 2) := by
+    rw [Finset.mul_sum, ENNReal.ofReal_sum_of_nonneg
+      (fun Q _ => mul_nonneg hw (Finset.sum_nonneg (fun j _ => sq_nonneg _)))]
+    refine Finset.sum_congr rfl ?_
+    intro Q _
+    rw [Finset.mul_sum, ENNReal.ofReal_sum_of_nonneg
+      (fun j _ => mul_nonneg hw (sq_nonneg _))]
+  calc
+    ENNReal.ofReal (w * a ^ 2) ≤ ENNReal.ofReal
+        (w * (K * (∑ Q, ∑ j ∈ Finset.range (m + 1), (f Q j) ^ 2))) :=
+      ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left h hw)
+    _ = ENNReal.ofReal K *
+        (∑ Q, ∑ j ∈ Finset.range (m + 1), ENNReal.ofReal (w * (f Q j) ^ 2)) := by
+      rw [mul_left_comm w K, ENNReal.ofReal_mul hK, hsum]
+
 lemma eLpNorm_pou_weighted_raw_transition_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T : SmoothCcTensor g r s)
     (γ α : M) (P₀ : TensorCompIdx (E := E) r s) (m : ℕ) :
@@ -2013,56 +2064,17 @@ lemma eLpNorm_pou_weighted_raw_transition_le
       ∑ j ∈ Finset.range (m + 1), ‖iteratedFDeriv ℝ j (v_γ Q) (Φ.toFun y)‖
     set S2 : ℝ := ∑ Q : TensorCompIdx (E := E) r s,
       ∑ j ∈ Finset.range (m + 1), ‖iteratedFDeriv ℝ j (v_γ Q) (Φ.toFun y)‖ ^ 2
-    have hS_nn : 0 ≤ S := Finset.sum_nonneg (fun Q _ =>
-      Finset.sum_nonneg (fun j _ => norm_nonneg _))
-    have hS2_nn : 0 ≤ S2 := Finset.sum_nonneg (fun Q _ =>
-      Finset.sum_nonneg (fun j _ => sq_nonneg _))
-    have h_inner : ∀ Q, (∑ j ∈ Finset.range (m + 1),
-          ‖iteratedFDeriv ℝ j (v_γ Q) (Φ.toFun y)‖) ^ 2 ≤
-        (m + 1 : ℝ) * (∑ j ∈ Finset.range (m + 1),
-          ‖iteratedFDeriv ℝ j (v_γ Q) (Φ.toFun y)‖ ^ 2) := by
-      intro Q
-      simpa [Finset.card_range] using
-        (sq_sum_le_card_mul_sum_sq (s := Finset.range (m + 1))
-          (f := fun j => ‖iteratedFDeriv ℝ j (v_γ Q) (Φ.toFun y)‖))
     have h_outer : S ^ 2 ≤
-        (Fintype.card (TensorCompIdx (E := E) r s) : ℝ) * (m + 1 : ℝ) * S2 := by
-      calc
-        S ^ 2 ≤ (Fintype.card (TensorCompIdx (E := E) r s) : ℝ) *
-              (∑ Q, (∑ j ∈ Finset.range (m + 1),
-                ‖iteratedFDeriv ℝ j (v_γ Q) (Φ.toFun y)‖) ^ 2) := by
-              simpa [S] using
-                (sq_sum_le_card_mul_sum_sq (s := Finset.univ)
-                  (f := fun Q => ∑ j ∈ Finset.range (m + 1),
-                    ‖iteratedFDeriv ℝ j (v_γ Q) (Φ.toFun y)‖))
-        _ ≤ (Fintype.card (TensorCompIdx (E := E) r s) : ℝ) *
-              (∑ Q, (m + 1 : ℝ) * (∑ j ∈ Finset.range (m + 1),
-                ‖iteratedFDeriv ℝ j (v_γ Q) (Φ.toFun y)‖ ^ 2)) := by
-              refine mul_le_mul_of_nonneg_left ?_ (by positivity)
-              exact Finset.sum_le_sum (fun Q _ => h_inner Q)
-        _ = (Fintype.card (TensorCompIdx (E := E) r s) : ℝ) * (m + 1 : ℝ) * S2 := by
-              have h_pull :
-                  (∑ Q : TensorCompIdx (E := E) r s,
-                    (m + 1 : ℝ) * (∑ j ∈ Finset.range (m + 1),
-                      ‖iteratedFDeriv ℝ j (v_γ Q) (Φ.toFun y)‖ ^ 2)) =
-                    (m + 1 : ℝ) * (∑ Q : TensorCompIdx (E := E) r s,
-                      ∑ j ∈ Finset.range (m + 1),
-                        ‖iteratedFDeriv ℝ j (v_γ Q) (Φ.toFun y)‖ ^ 2) :=
-                (Finset.mul_sum (Finset.univ)
-                  (fun Q => ∑ j ∈ Finset.range (m + 1),
-                    ‖iteratedFDeriv ℝ j (v_γ Q) (Φ.toFun y)‖ ^ 2) (m + 1 : ℝ)).symm
-              rw [h_pull]
-              exact (mul_assoc _ _ _).symm
+        (Fintype.card (TensorCompIdx (E := E) r s) : ℝ) * (m + 1 : ℝ) * S2 :=
+      pou_transition_sum_sq_le m (fun Q j => ‖iteratedFDeriv ℝ j (v_γ Q) (Φ.toFun y)‖)
     have hsq' : ‖iteratedFDeriv ℝ m v_α y‖ ^ 2 ≤ (K_pw * S) ^ 2 :=
       pow_le_pow_left₀ (norm_nonneg _) hb 2
     calc
       ‖iteratedFDeriv ℝ m v_α y‖ ^ 2 ≤ (K_pw * S) ^ 2 := hsq'
       _ = K_pw ^ 2 * S ^ 2 := mul_pow _ _ _
-      _ ≤ K_pw ^ 2 * ((Fintype.card (TensorCompIdx (E := E) r s) : ℝ) * (m + 1 : ℝ) * S2) := by
-            exact mul_le_mul_of_nonneg_left h_outer (sq_nonneg _)
-      _ = K_pw ^ 2 * N_terms * S2 := by
-            rw [hN_def]
-            exact (mul_assoc _ _ _).symm
+      _ ≤ K_pw ^ 2 * ((Fintype.card (TensorCompIdx (E := E) r s) : ℝ) * (m + 1 : ℝ) * S2) :=
+        mul_le_mul_of_nonneg_left h_outer (sq_nonneg _)
+      _ = K_pw ^ 2 * N_terms * S2 := (mul_assoc _ _ _).symm
   have h_pou_comp : ∀ y ∈ Ω_αγ,
       ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ)
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) =
@@ -2110,112 +2122,22 @@ lemma eLpNorm_pou_weighted_raw_transition_le
       ENNReal.ofReal (K_pw ^ 2 * N_terms) * pouWeightedG (I := I) (M := M) g r s T γ m
         (Φ.toFun y) := by
     intro y hy
-    rcases hy with ⟨hyΩ, hyC⟩
-    have hsqy := h_sq y ⟨hyΩ, hyC⟩
-    have hpou := h_pou_comp y hyΩ
-    have h_dist : ∀ (POU : ℝ), POU * (∑ Q : TensorCompIdx (E := E) r s,
-          ∑ j ∈ Finset.range (m + 1), ‖iteratedFDeriv ℝ j (v_γ Q) (Φ.toFun y)‖ ^ 2) =
-        ∑ Q : TensorCompIdx (E := E) r s, ∑ j ∈ Finset.range (m + 1),
-          POU * ‖iteratedFDeriv ℝ j (v_γ Q) (Φ.toFun y)‖ ^ 2 := by
-      intro POU
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl ?_
-      intro Q _
-      rw [Finset.mul_sum]
-    have hreal : ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ)
+    simp only [pouWeightedF0, pouWeightedG, pouWeightedIntegrand, pouCoordValue,
+      rawChartFderivNorm]
+    change ENNReal.ofReal (
+        ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ)
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
-          ‖iteratedFDeriv ℝ m v_α y‖ ^ 2 ≤
-        (K_pw ^ 2 * N_terms) * (∑ Q : TensorCompIdx (E := E) r s,
-          ∑ j ∈ Finset.range (m + 1),
+        ‖iteratedFDeriv ℝ m v_α y‖ ^ 2) ≤
+      ENNReal.ofReal (K_pw ^ 2 * N_terms) *
+        (∑ Q : TensorCompIdx (E := E) r s, ∑ j ∈ Finset.range (m + 1),
+          ENNReal.ofReal (
             ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ)
               ((extChartAt I γ).symm ((toEuclidean (E := E)).symm (Φ.toFun y))) *
-            ‖iteratedFDeriv ℝ j (v_γ Q) (Φ.toFun y)‖ ^ 2) := by
-      calc
-        ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ)
-              ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
-            ‖iteratedFDeriv ℝ m v_α y‖ ^ 2
-            ≤ ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ)
-                  ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
-                (K_pw ^ 2 * N_terms * (∑ Q : TensorCompIdx (E := E) r s,
-                  ∑ j ∈ Finset.range (m + 1),
-                    ‖iteratedFDeriv ℝ j (v_γ Q) (Φ.toFun y)‖ ^ 2)) := by
-              exact mul_le_mul_of_nonneg_left hsqy (hPOUγ_nn
-                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
-        _ = (K_pw ^ 2 * N_terms) * (((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ)
-                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
-              (∑ Q : TensorCompIdx (E := E) r s,
-                ∑ j ∈ Finset.range (m + 1),
-                  ‖iteratedFDeriv ℝ j (v_γ Q) (Φ.toFun y)‖ ^ 2)) := by
-              exact mul_left_comm _ _ _
-        _ = (K_pw ^ 2 * N_terms) * (∑ Q : TensorCompIdx (E := E) r s,
-              ∑ j ∈ Finset.range (m + 1),
-                ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ)
-                  ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
-                ‖iteratedFDeriv ℝ j (v_γ Q) (Φ.toFun y)‖ ^ 2) := by
-              rw [h_dist]
-        _ = (K_pw ^ 2 * N_terms) * (∑ Q : TensorCompIdx (E := E) r s,
-              ∑ j ∈ Finset.range (m + 1),
-                ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ)
-                  ((extChartAt I γ).symm ((toEuclidean (E := E)).symm (Φ.toFun y))) *
-                ‖iteratedFDeriv ℝ j (v_γ Q) (Φ.toFun y)‖ ^ 2) := by
-              rw [hpou]
-    have h_ofReal_sum :
-        ENNReal.ofReal (∑ Q : TensorCompIdx (E := E) r s,
-            ∑ j ∈ Finset.range (m + 1),
-              ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ)
-                ((extChartAt I γ).symm ((toEuclidean (E := E)).symm (Φ.toFun y))) *
-              ‖iteratedFDeriv ℝ j (v_γ Q) (Φ.toFun y)‖ ^ 2) =
-          ∑ Q : TensorCompIdx (E := E) r s, ∑ j ∈ Finset.range (m + 1),
-            ENNReal.ofReal (
-              ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ)
-                ((extChartAt I γ).symm ((toEuclidean (E := E)).symm (Φ.toFun y))) *
-              ‖iteratedFDeriv ℝ j (v_γ Q) (Φ.toFun y)‖ ^ 2) := by
-      rw [ENNReal.ofReal_sum_of_nonneg (s := Finset.univ)
-        (f := fun Q => ∑ j ∈ Finset.range (m + 1),
-          ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ)
-            ((extChartAt I γ).symm ((toEuclidean (E := E)).symm (Φ.toFun y))) *
-          ‖iteratedFDeriv ℝ j (v_γ Q) (Φ.toFun y)‖ ^ 2)
-        (fun Q _ => Finset.sum_nonneg (fun j _ => mul_nonneg (hPOUγ_nn
-          ((extChartAt I γ).symm ((toEuclidean (E := E)).symm (Φ.toFun y)))) (sq_nonneg _)))]
-      refine Finset.sum_congr rfl ?_
-      intro Q _
-      rw [ENNReal.ofReal_sum_of_nonneg (s := Finset.range (m + 1))
-        (f := fun j =>
-          ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ)
-            ((extChartAt I γ).symm ((toEuclidean (E := E)).symm (Φ.toFun y))) *
-          ‖iteratedFDeriv ℝ j (v_γ Q) (Φ.toFun y)‖ ^ 2)
-        (fun j _ => mul_nonneg (hPOUγ_nn
-          ((extChartAt I γ).symm ((toEuclidean (E := E)).symm (Φ.toFun y)))) (sq_nonneg _))]
-    calc
-      pouWeightedF0 (I := I) (M := M) g r s T γ α P₀ m y ≤ ENNReal.ofReal (
-            ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ)
-              ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
-            ‖iteratedFDeriv ℝ m v_α y‖ ^ 2) := by
-            simp only [pouWeightedF0, hvα_def, le_refl]
-      _ ≤ ENNReal.ofReal ((K_pw ^ 2 * N_terms) * (∑ Q : TensorCompIdx (E := E) r s,
-            ∑ j ∈ Finset.range (m + 1),
-              ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ)
-                ((extChartAt I γ).symm ((toEuclidean (E := E)).symm (Φ.toFun y))) *
-              ‖iteratedFDeriv ℝ j (v_γ Q) (Φ.toFun y)‖ ^ 2)) :=
-            ENNReal.ofReal_le_ofReal hreal
-      _ = ENNReal.ofReal (K_pw ^ 2 * N_terms) *
-            ENNReal.ofReal (∑ Q : TensorCompIdx (E := E) r s,
-              ∑ j ∈ Finset.range (m + 1),
-                ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ)
-                  ((extChartAt I γ).symm ((toEuclidean (E := E)).symm (Φ.toFun y))) *
-                ‖iteratedFDeriv ℝ j (v_γ Q) (Φ.toFun y)‖ ^ 2) := by
-            rw [ENNReal.ofReal_mul (mul_nonneg (sq_nonneg _) hN_nn)]
-      _ = ENNReal.ofReal (K_pw ^ 2 * N_terms) * (∑ Q : TensorCompIdx (E := E) r s,
-            ∑ j ∈ Finset.range (m + 1),
-              ENNReal.ofReal (
-                ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ)
-                  ((extChartAt I γ).symm ((toEuclidean (E := E)).symm (Φ.toFun y))) *
-                ‖iteratedFDeriv ℝ j (v_γ Q) (Φ.toFun y)‖ ^ 2)) := by
-            rw [h_ofReal_sum]
-      _ = ENNReal.ofReal (K_pw ^ 2 * N_terms) * pouWeightedG (I := I) (M := M) g r s T γ m
-        (Φ.toFun y) := by
-            simp only [pouWeightedG, hvγ_def, pouWeightedIntegrand, pouCoordValue,
-              rawChartFderivNorm]
+            ‖iteratedFDeriv ℝ j (v_γ Q) (Φ.toFun y)‖ ^ 2))
+    rw [h_pou_comp y hy.1]
+    exact pou_transition_ofReal_weighted_sq_le m
+      (fun Q j => ‖iteratedFDeriv ℝ j (v_γ Q) (Φ.toFun y)‖)
+      (hPOUγ_nn _) (mul_nonneg (sq_nonneg _) hN_nn) (h_sq y hy)
   have h_main : (∫⁻ y in Ω_αγ ∩ C, pouWeightedF0 (I := I) (M := M) g r s T γ α P₀ m y ∂volume) ≤
       ENNReal.ofReal (K_pw ^ 2 * N_terms * Kchg ^ 2) *
         pouWeightedSum (I := I) (M := M) g r s T γ m

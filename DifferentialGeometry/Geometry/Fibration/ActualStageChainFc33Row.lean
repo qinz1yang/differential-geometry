@@ -190,11 +190,23 @@ theorem fc33_bases_embedded_BAS (B : Gaf02Bases C R) :
       type_of% (B.circle.spec.base_chart j)) ∧
     (∀ j : P.edge.finite_centres.toFinset, type_of% (B.edge.spec.base_chart j)) ∧
     (∀ j : P.slim.finite_centres.toFinset, type_of% (B.slim.spec.base_chart j)) ∧
-    type_of% B.circle.spec.cover ∧ type_of% B.edge.spec.cover ∧ type_of% B.slim.spec.cover :=
-  ⟨B.finalBase_subset_stageQ_BAS, fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ => rfl,
-    fun j => B.circle.spec.base_chart j, fun j => B.edge.spec.base_chart j,
-    fun j => B.slim.spec.base_chart j, B.circle.spec.cover, B.edge.spec.cover,
-    B.slim.spec.cover⟩
+    type_of% B.circle.spec.cover ∧ type_of% B.edge.spec.cover ∧ type_of% B.slim.spec.cover := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact B.finalBase_subset_stageQ_BAS
+  · intro st
+    rfl
+  · intro j
+    rfl
+  · intro j
+    rfl
+  · intro j
+    rfl
+  · exact fun j => B.circle.spec.base_chart j
+  · exact fun j => B.edge.spec.base_chart j
+  · exact fun j => B.slim.spec.base_chart j
+  · exact B.circle.spec.cover
+  · exact B.edge.spec.cover
+  · exact B.slim.spec.cover
 
 /-- **FC33, the bases are smooth manifolds of dimensions `2, 1, 1`**, embedded in the block space:
 the chart-form manifold structures of the adapter `Gaf02Bases.toSmoothStageBases74` (models `ℝ²`,

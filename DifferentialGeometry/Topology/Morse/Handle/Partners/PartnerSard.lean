@@ -1186,11 +1186,11 @@ theorem exists_small_eps_partner (hf : MorseStrip I f a b) (D : GradientLikeStri
   classical
   have hfs : ContMDiff I 𝓘(ℝ, ℝ) ∞ f := hf.smooth
   set ε₁ : ℝ := min ε β / 2 with hε₁
-  have hε₁pos : 0 < ε₁ := div_pos (lt_min hε hβ) (by norm_num)
-  have hε₁ε : ε₁ ≤ ε := by
-    rw [hε₁]; linarith only [min_le_left ε β, hε]
-  have hε₁β : ε₁ < β := by
-    rw [hε₁]; linarith only [min_le_right ε β, hβ]
+  have hε₁pos : 0 < ε₁ := half_pos (lt_min hε hβ)
+  have hε₁ε : ε₁ ≤ ε :=
+    (half_le_self (lt_min hε hβ).le).trans (min_le_left ε β)
+  have hε₁β : ε₁ < β :=
+    (half_lt_self (lt_min hε hβ)).trans_le (min_le_right ε β)
   obtain ⟨m, hmpos, hm⟩ : ∃ m : ℝ, 0 < m ∧ ∀ x (hx : x ∈ crit), m ≤ (D.chart x hx).r₀ := by
     let S : Finset ℝ := insert 1 (crit.attach.image fun x => (D.chart x.1 x.2).r₀)
     have hne : S.Nonempty := Finset.insert_nonempty _ _
@@ -1207,27 +1207,35 @@ theorem exists_small_eps_partner (hf : MorseStrip I f a b) (D : GradientLikeStri
   have hρ'1 : ρ' ≤ 1 := (min_le_right _ _).trans (min_le_left _ _)
   have hρ'ε₁ : ρ' ≤ ε₁ := (min_le_right _ _).trans (min_le_right _ _)
   have hsq : (ρ' / 2) ^ 2 < 2 * ε₁ := by
-    nlinarith only [hρ'pos, hρ'1, hρ'ε₁, hε₁pos]
+    calc
+      (ρ' / 2) ^ 2 ≤ ρ' ^ 2 :=
+        pow_le_pow_left₀ (half_pos hρ'pos).le (half_le_self hρ'pos.le) 2
+      _ ≤ ρ' := by
+        simpa only [pow_two, mul_one] using mul_le_mul_of_nonneg_left hρ'1 hρ'pos.le
+      _ < ε₁ + ε₁ := hρ'ε₁.trans_lt (lt_add_of_pos_right ε₁ hε₁pos)
+      _ = 2 * ε₁ := (two_mul ε₁).symm
   obtain ⟨E, hE1, hE2, hE3, hE4⟩ :=
     GradientLikeStrip.exists_shrinkAll hfs D hρ'pos fun x hx => hρ'm.trans (hm x hx)
   have hkq₁ : (E.chart q hq).k = 2 := (hE1 q hq).2.1.trans hkq
-  have hr₀le : ∀ x (hx : x ∈ crit), (E.chart x hx).r₀ ≤ (D.chart x hx).r₀ := fun x hx => by
-    rw [hE2 x hx]; linarith only [hm x hx, hρ'm, hmpos]
   have hr₀lt : ∀ x (hx : x ∈ crit), (E.chart x hx).r₀ < (D.chart x hx).r₀ := fun x hx => by
-    rw [hE2 x hx]; linarith only [hm x hx, hρ'm, hmpos]
+    rw [hE2 x hx]
+    exact (half_lt_self hρ'pos).trans_le (hρ'm.trans (hm x hx))
+  have hr₀le : ∀ x (hx : x ∈ crit), (E.chart x hx).r₀ ≤ (D.chart x hx).r₀ :=
+    fun x hx => (hr₀lt x hx).le
   have hVeq : ∀ y, (∀ x (hx : x ∈ crit), y ∉ D.closedSmallBall x hx) → E.V y = D.V y := by
     intro y hy
     refine hE4 y fun x hx hmem => hy x hx ?_
     obtain ⟨z, hz, rfl⟩ := hmem
     exact ⟨z, (show morseNorm n z ≤ (D.chart x hx).r₀ / 2 from hz).trans
-      (by linarith only [(D.chart x hx).hr₀]), rfl⟩
+      (half_le_self (D.chart x hx).hr₀.le), rfl⟩
   have hr₀qE : (E.chart q hq).r₀ ^ 2 < 2 * ε₁ := by rw [hE2 q hq]; exact hsq
   have hr₀pE : (E.chart p hp).r₀ ^ 2 < 2 * ε₁ := by rw [hE2 p hp]; exact hsq
   have hM := meetsRightOnce_of_shrunk_partner hfs D E hp hq hkq hkq₁ hother hε hcst
     ha'p hc hcq hqb' h hε₁pos hε₁ε hE1 hE3 hr₀le hr₀lt hr₀pE hr₀qE hVeq
   refine ⟨E, hkq₁, ε₁, hε₁pos, hε₁ε, hε₁β, fun x hx => ⟨(hE1 x hx).1, (hE1 x hx).2.1,
     (hE1 x hx).2.2.1, (hE1 x hx).2.2.2, hr₀le x hx, ?_⟩, hE3, hr₀pE, hr₀qE, ?_⟩
-  · rw [hE2 x hx]; linarith only [hρ'ρ, hρ'pos]
+  · rw [hE2 x hx]
+    exact (half_le_self hρ'pos.le).trans hρ'ρ
   · exact hM
 
 theorem isCancellingPair_of_ambient [SigmaCompactSpace M] [DecidableEq M]

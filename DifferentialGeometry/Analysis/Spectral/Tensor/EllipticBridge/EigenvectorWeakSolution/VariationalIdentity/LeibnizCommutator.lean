@@ -419,49 +419,69 @@ theorem chartBilinear_diff_variational_identity
       MeasureTheory.integral_add habc hd,
       MeasureTheory.integral_add hab hc,
       MeasureTheory.integral_add ha hb]
-  set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
+  have h_sum_commutator
+      (L A B P : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ)
+      (h : ∀ i j, L i j = A i j + B i j - P i j) :
+      (∑ i, ∑ j, L i j) =
+        (∑ i, ∑ j, A i j) + (∑ i, ∑ j, B i j) - (∑ i, ∑ j, P i j) := by
+    calc (∑ i, ∑ j, L i j)
+        = ∑ i, ∑ j, (A i j + B i j - P i j) :=
+          Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => h i j))
+      _ = _ := by simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib]
+  have h_distribute
+      (A B : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ)
+      (c d e p : ℝ) :
+      ((∑ i, ∑ j, A i j) + (∑ i, ∑ j, B i j) - c + d + e) * p =
+        (∑ i, ∑ j, A i j * p) + (∑ i, ∑ j, B i j * p) +
+          -(c * p) + d * p + e * p := by
+    simp only [sub_eq_add_neg, add_mul, neg_mul, Finset.sum_mul]
+  have h_add_five_eq_sub (a b c d e A B C D E : ℝ)
+      (ha : a = A) (hb : b = B) (hc : c = -C) (hd : d = D) (he : e = E) :
+      a + b + c + d + e = A + B - C + D + E := by
+    rw [ha, hb, hc, hd, he, sub_eq_add_neg]
+  let Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
   have hΩ_meas : MeasurableSet Ω := hΩ_open.measurableSet
-  set ψ_l : EuclN → ℝ := fun y =>
-    (fderiv ℝ ψ y) (EuclideanSpace.single l 1) with hψ_l_def
+  let ψ_l : EuclN → ℝ := fun y =>
+    (fderiv ℝ ψ y) (EuclideanSpace.single l 1)
   have hψ_l_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ_l :=
     contDiff_partial (ψ := ψ) hψ_smooth l
   have hψ_l_cs : HasCompactSupport ψ_l :=
     hasCompactSupport_partial (ψ := ψ) hψ_cs l
   have hψ_l_support : tsupport ψ_l ⊆ Ω :=
     (tsupport_partial_subset ψ l).trans hψ_support
-  set A_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
+  let A_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
     fun i j =>
       ∫ y in Ω,
         (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l) y)
             (EuclideanSpace.single j 1) * D.weakPartial i y * ψ y
-        ∂(volume : Measure EuclN) with hA_pair_def
-  set B_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
+        ∂(volume : Measure EuclN)
+  let B_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
     fun i j =>
       ∫ y in Ω,
         weightedInvGramDerivOnEuclid (I := I) g α i j l y *
           chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j (D.weakPartial i) Ω y *
           ψ y
-        ∂(volume : Measure EuclN) with hB_pair_def
-  set PR_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
+        ∂(volume : Measure EuclN)
+  let PR_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
     fun i j =>
       ∫ y in Ω,
         weightedInvGramOnEuclid (I := I) g α i j y *
           chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 l (D.weakPartial i) Ω y *
           (fderiv ℝ ψ y) (EuclideanSpace.single j 1)
-        ∂(volume : Measure EuclN) with hPR_pair_def
-  set LHS_m_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
+        ∂(volume : Measure EuclN)
+  let LHS_m_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
     fun i j =>
       ∫ y in Ω,
         weightedInvGramOnEuclid (I := I) g α i j y *
           D.weakPartial i y *
           (fderiv ℝ ψ_l y) (EuclideanSpace.single j 1)
-        ∂(volume : Measure EuclN) with hLHS_m_pair_def
+        ∂(volume : Measure EuclN)
   have h_principal_pair : ∀ i j : Fin (Module.finrank ℝ E),
       LHS_m_pair i j = A_pair i j + B_pair i j - PR_pair i j := by
     intro i j
-    set ψ_j : EuclN → ℝ := fun y =>
-      (fderiv ℝ ψ y) (EuclideanSpace.single j 1) with hψ_j_def
+    let ψ_j : EuclN → ℝ := fun y =>
+      (fderiv ℝ ψ y) (EuclideanSpace.single j 1)
     have hψ_j_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ_j :=
       contDiff_partial (ψ := ψ) hψ_smooth j
     have hψ_j_cs : HasCompactSupport ψ_j :=
@@ -480,7 +500,9 @@ theorem chartBilinear_diff_variational_identity
             (fderiv ℝ ψ_l y) (EuclideanSpace.single j 1)
           ∂(volume : Measure EuclN)) = _
       refine setIntegral_congr_fun hΩ_meas (fun y _ => ?_)
-      rw [partial_swap (ψ := ψ) hψ_smooth y j l]
+      exact congrArg (fun z : ℝ =>
+        weightedInvGramOnEuclid (I := I) g α i j y * D.weakPartial i y * z)
+        (partial_swap (ψ := ψ) hψ_smooth y j l)
     have h_pp := chartTarget_integral_mul_fderiv_eq_neg_add_chosenWeakPartial (I := I) (M := M) α
       (h_wp_memW1p i)
       (weightedInvGramOnEuclid_contDiffOn (I := I) g α i j)
@@ -494,15 +516,15 @@ theorem chartBilinear_diff_variational_identity
             weightedInvGramDerivOnEuclid (I := I) g α i j l y *
               D.weakPartial i y * ψ_j y
             ∂(volume : Measure EuclN)) + PR_pair i j) := by
-      rw [h_lhs_schwarz]
-      exact h_pp
+      exact h_lhs_schwarz.trans h_pp
     have h_inner' :
         (∫ y in Ω,
             weightedInvGramDerivOnEuclid (I := I) g α i j l y *
               D.weakPartial i y * ψ_j y
             ∂(volume : Measure EuclN)) =
         -(A_pair i j + B_pair i j) := h_inner
-    rw [h_pp', h_inner', neg_add, neg_neg, sub_eq_add_neg]
+    exact h_pp'.trans ((congrArg (fun z : ℝ => -(z + PR_pair i j)) h_inner').trans
+      (by simp only [neg_add, neg_neg, sub_eq_add_neg]))
   have h_level0 := D.variational_identity ψ_l hψ_l_smooth hψ_l_cs hψ_l_support
   have h_a_cont : ∀ i j : Fin (Module.finrank ℝ E),
       ContinuousOn (weightedInvGramOnEuclid (I := I) g α i j) Ω :=
@@ -577,12 +599,6 @@ theorem chartBilinear_diff_variational_identity
     fun K hKc hKi =>
       memLp_restrict_of_memLp_restrict
         (chosenWeakPartialOrZero_memLp_of_mem h_f_memW1p l) hKc hKi
-  have h_u_wp_local : ∀ (K : Set EuclN), IsCompact K → K ⊆ Ω →
-      MemLp (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 l D.uChart Ω)
-        2 ((volume : Measure EuclN).restrict K) :=
-    fun K hKc hKi =>
-      memLp_restrict_of_memLp_restrict
-        (chosenWeakPartialOrZero_memLp_of_mem h_u_memW1p l) hKc hKi
   have h_int_LHS : ∀ i j : Fin (Module.finrank ℝ E),
       Integrable (fun y => weightedInvGramOnEuclid (I := I) g α i j y *
           D.weakPartial i y *
@@ -613,115 +629,110 @@ theorem chartBilinear_diff_variational_identity
         ((volume : Measure EuclN).restrict Ω) := fun i j =>
     integrable_triple hΩ_open (h_a_cont i j) (h_wp_wp_local i l)
       (hψ_partial_cont j) (hψ_partial_cs j) (hψ_partial_support j)
-  set LHS_principal0 : ℝ :=
+  let LHS_principal0 : ℝ :=
     ∫ y in Ω,
       (∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
           weightedInvGramOnEuclid (I := I) g α i j y *
             D.weakPartial i y *
             (fderiv ℝ ψ_l y) (EuclideanSpace.single j 1))
-      ∂(volume : Measure EuclN) with hLHS_principal0_def
-  set LHS_mass0 : ℝ :=
+      ∂(volume : Measure EuclN)
+  let LHS_mass0 : ℝ :=
     ∫ y in Ω,
       densityOnEuclid (I := I) g α y * D.uChart y * ψ_l y
-      ∂(volume : Measure EuclN) with hLHS_mass0_def
-  set RHS0 : ℝ :=
+      ∂(volume : Measure EuclN)
+  let RHS0 : ℝ :=
     ∫ y in Ω,
       densityOnEuclid (I := I) g α y * D.fChart y * ψ_l y
-      ∂(volume : Measure EuclN) with hRHS0_def
+      ∂(volume : Measure EuclN)
   have h_level0' : LHS_principal0 + LHS_mass0 = RHS0 := h_level0
   have h_swap_principal0 : LHS_principal0 = ∑ i, ∑ j, LHS_m_pair i j := by
     exact h_sum_integral _ _ h_int_LHS
   have h_sum_principal :
       ∑ i, ∑ j, LHS_m_pair i j =
       (∑ i, ∑ j, A_pair i j) + (∑ i, ∑ j, B_pair i j) -
-        (∑ i, ∑ j, PR_pair i j) := by
-    calc ∑ i, ∑ j, LHS_m_pair i j
-        = ∑ i, ∑ j, (A_pair i j + B_pair i j - PR_pair i j) := by
-          refine Finset.sum_congr rfl ?_; intro i _
-          refine Finset.sum_congr rfl ?_; intro j _
-          exact h_principal_pair i j
-      _ = _ := by
-          simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib]
-  set N_C : ℝ :=
+        (∑ i, ∑ j, PR_pair i j) :=
+    h_sum_commutator LHS_m_pair A_pair B_pair PR_pair h_principal_pair
+  let N_C : ℝ :=
     ∫ y in Ω, densityDerivOnEuclid (I := I) g α l y *
-      D.uChart y * ψ y ∂(volume : Measure EuclN) with hN_C_def
-  set N_mass_C2 : ℝ :=
+      D.uChart y * ψ y ∂(volume : Measure EuclN)
+  let N_mass_C2 : ℝ :=
     ∫ y in Ω, densityOnEuclid (I := I) g α y *
       chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 l D.uChart Ω y * ψ y
-      ∂(volume : Measure EuclN) with hN_mass_C2_def
+      ∂(volume : Measure EuclN)
   have h_mass_ibp : LHS_mass0 = -(N_C + N_mass_C2) := by
     have hb := chartTarget_integral_mul_fderiv_eq_neg_add_chosenWeakPartial (I := I) (M := M) α h_u_memW1p
       (densityOnEuclid_contDiffOn (I := I) g α) hψ_smooth hψ_cs hψ_support l
-    change (∫ y in Ω,
-        densityOnEuclid (I := I) g α y * D.uChart y * ψ_l y
-        ∂(volume : Measure EuclN)) = _
-    rw [hb]
-    rfl
-  set N_D : ℝ :=
+    exact hb
+  let N_D : ℝ :=
     ∫ y in Ω, densityDerivOnEuclid (I := I) g α l y *
-      D.fChart y * ψ y ∂(volume : Measure EuclN) with hN_D_def
-  set N_E : ℝ :=
+      D.fChart y * ψ y ∂(volume : Measure EuclN)
+  let N_E : ℝ :=
     ∫ y in Ω, densityOnEuclid (I := I) g α y *
       chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 l D.fChart Ω y * ψ y
-      ∂(volume : Measure EuclN) with hN_E_def
+      ∂(volume : Measure EuclN)
   have h_rhs_ibp : RHS0 = -(N_D + N_E) := by
     have hb := chartTarget_integral_mul_fderiv_eq_neg_add_chosenWeakPartial (I := I) (M := M) α h_f_memW1p
       (densityOnEuclid_contDiffOn (I := I) g α) hψ_smooth hψ_cs hψ_support l
-    change (∫ y in Ω,
-        densityOnEuclid (I := I) g α y * D.fChart y * ψ_l y
-        ∂(volume : Measure EuclN)) = _
-    rw [hb]
-    rfl
+    exact hb
   have h_combine : (∑ i, ∑ j, PR_pair i j) + N_mass_C2 =
       (∑ i, ∑ j, A_pair i j) + (∑ i, ∑ j, B_pair i j) - N_C + N_D + N_E := by
-    have h := h_level0'
-    rw [h_swap_principal0, h_sum_principal, h_mass_ibp, h_rhs_ibp] at h
-    exact h_rearrange _ _ _ _ _ _ _ h
-  set goal_LHS_principal : ℝ :=
+    exact h_rearrange _ _ _ _ _ _ _
+      ((congrArg₂ (fun a b : ℝ => a + b)
+        (h_swap_principal0.trans h_sum_principal) h_mass_ibp).symm.trans
+          (h_level0'.trans h_rhs_ibp))
+  let goal_LHS_principal : ℝ :=
     ∫ y in Ω,
       (∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
           weightedInvGramOnEuclid (I := I) g α i j y *
             chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 l (D.weakPartial i) Ω y *
             (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
-      ∂(volume : Measure EuclN) with hgoal_LHS_principal_def
+      ∂(volume : Measure EuclN)
   have h_goal_principal_eq : goal_LHS_principal = ∑ i, ∑ j, PR_pair i j := by
     exact h_sum_integral _ _ h_int_PR
-  set goal_RHS : ℝ :=
+  let goal_RHS : ℝ :=
     ∫ y in Ω,
       diffVariationalSource (I := I) (M := M) g α D l y * ψ y
-      ∂(volume : Measure EuclN) with hgoal_RHS_def
+      ∂(volume : Measure EuclN)
   have h_goal_RHS_decomp : goal_RHS =
       (∑ i, ∑ j, A_pair i j) + (∑ i, ∑ j, B_pair i j) - N_C + N_D + N_E := by
-    set f_A : EuclN → ℝ := fun y => ∑ i : Fin (Module.finrank ℝ E),
+    let f_A : EuclN → ℝ := fun y => ∑ i : Fin (Module.finrank ℝ E),
       ∑ j : Fin (Module.finrank ℝ E),
         (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l) y)
-          (EuclideanSpace.single j 1) * D.weakPartial i y * ψ y with hf_A_def
-    set f_B : EuclN → ℝ := fun y => ∑ i : Fin (Module.finrank ℝ E),
+          (EuclideanSpace.single j 1) * D.weakPartial i y * ψ y
+    let f_B : EuclN → ℝ := fun y => ∑ i : Fin (Module.finrank ℝ E),
       ∑ j : Fin (Module.finrank ℝ E),
         weightedInvGramDerivOnEuclid (I := I) g α i j l y *
         chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j (D.weakPartial i) Ω y *
-        ψ y with hf_B_def
-    set f_C : EuclN → ℝ := fun y =>
-      -(densityDerivOnEuclid (I := I) g α l y * D.uChart y * ψ y) with hf_C_def
-    set f_D : EuclN → ℝ := fun y =>
-      densityDerivOnEuclid (I := I) g α l y * D.fChart y * ψ y with hf_D_def
-    set f_E : EuclN → ℝ := fun y =>
+        ψ y
+    let f_C : EuclN → ℝ := fun y =>
+      -(densityDerivOnEuclid (I := I) g α l y * D.uChart y * ψ y)
+    let f_D : EuclN → ℝ := fun y =>
+      densityDerivOnEuclid (I := I) g α l y * D.fChart y * ψ y
+    let f_E : EuclN → ℝ := fun y =>
       densityOnEuclid (I := I) g α y *
         chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 l D.fChart Ω y *
-        ψ y with hf_E_def
+        ψ y
     have h_integrand_eq : ∀ y : EuclN,
         diffVariationalSource (I := I) (M := M) g α D l y * ψ y =
         f_A y + f_B y + f_C y + f_D y + f_E y := by
       intro y
-      unfold diffVariationalSource
-      simp only [add_mul, sub_mul, Finset.sum_mul, hf_A_def, hf_B_def, hf_C_def,
-        hf_D_def, hf_E_def, sub_eq_add_neg, neg_mul, ← hΩ_def]
-    rw [show goal_RHS = ∫ y in Ω,
-        diffVariationalSource (I := I) (M := M) g α D l y * ψ y
-        ∂(volume : Measure EuclN) from rfl,
-      setIntegral_congr_fun hΩ_meas (fun y _ => h_integrand_eq y)]
+      exact h_distribute
+        (fun i j =>
+          (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l) y)
+            (EuclideanSpace.single j 1) * D.weakPartial i y)
+        (fun i j => weightedInvGramDerivOnEuclid (I := I) g α i j l y *
+          chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j (D.weakPartial i) Ω y)
+        (densityDerivOnEuclid (I := I) g α l y * D.uChart y)
+        (densityDerivOnEuclid (I := I) g α l y * D.fChart y)
+        (densityOnEuclid (I := I) g α y *
+          chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 l D.fChart Ω y)
+        (ψ y)
+    have h_rhs_expanded : goal_RHS =
+        ∫ y in Ω, (f_A y + f_B y + f_C y + f_D y + f_E y)
+          ∂(volume : Measure EuclN) :=
+      setIntegral_congr_fun hΩ_meas (fun y _ => h_integrand_eq y)
     have hint_A : Integrable f_A ((volume : Measure EuclN).restrict Ω) :=
       integrable_finsetSum _ (fun i _ =>
         integrable_finsetSum _ (fun j _ => h_int_A i j))
@@ -737,31 +748,23 @@ theorem chartBilinear_diff_variational_identity
     have hint_E : Integrable f_E ((volume : Measure EuclN).restrict Ω) :=
       integrable_triple hΩ_open h_dens_cont h_f_wp_local
         hψ_cont hψ_cs hψ_support
-    have h_sum_AB : Integrable (fun y => f_A y + f_B y)
-        ((volume : Measure EuclN).restrict Ω) := hint_A.add hint_B
-    have h_sum_ABC : Integrable (fun y => f_A y + f_B y + f_C y)
-        ((volume : Measure EuclN).restrict Ω) := h_sum_AB.add hint_C
-    have h_sum_ABCD : Integrable (fun y => f_A y + f_B y + f_C y + f_D y)
-        ((volume : Measure EuclN).restrict Ω) := h_sum_ABC.add hint_D
-    rw [h_integral_add_five _ _ _ _ _ _ hint_A hint_B hint_C hint_D hint_E]
     have h_int_f_A : (∫ y in Ω, f_A y ∂(volume : Measure EuclN)) =
         ∑ i, ∑ j, A_pair i j := by
       exact h_sum_integral _ _ h_int_A
     have h_int_f_B : (∫ y in Ω, f_B y ∂(volume : Measure EuclN)) =
         ∑ i, ∑ j, B_pair i j := by
       exact h_sum_integral _ _ h_int_B
-    have h_int_f_C : (∫ y in Ω, f_C y ∂(volume : Measure EuclN)) = -N_C := by
-      change (∫ y in Ω,
-          -(densityDerivOnEuclid (I := I) g α l y * D.uChart y * ψ y)
-          ∂(volume : Measure EuclN)) = _
-      rw [MeasureTheory.integral_neg]
+    have h_int_f_C : (∫ y in Ω, f_C y ∂(volume : Measure EuclN)) = -N_C :=
+      MeasureTheory.integral_neg _
     have h_int_f_D : (∫ y in Ω, f_D y ∂(volume : Measure EuclN)) = N_D := rfl
     have h_int_f_E : (∫ y in Ω, f_E y ∂(volume : Measure EuclN)) = N_E := rfl
-    rw [h_int_f_A, h_int_f_B, h_int_f_C, h_int_f_D, h_int_f_E]
-    simp only [sub_eq_add_neg]
+    exact h_rhs_expanded.trans
+      ((h_integral_add_five _ _ _ _ _ _ hint_A hint_B hint_C hint_D hint_E).trans
+        (h_add_five_eq_sub _ _ _ _ _ _ _ _ _ _
+          h_int_f_A h_int_f_B h_int_f_C h_int_f_D h_int_f_E))
   change goal_LHS_principal + N_mass_C2 = goal_RHS
-  rw [h_goal_principal_eq, h_goal_RHS_decomp]
-  exact h_combine
+  exact (congrArg (fun z : ℝ => z + N_mass_C2) h_goal_principal_eq).trans
+    (h_combine.trans h_goal_RHS_decomp.symm)
 
 def tensorDiffVariationalSource
     {g : SmoothRiemannianMetric I M} {r s : ℕ} {α : M}

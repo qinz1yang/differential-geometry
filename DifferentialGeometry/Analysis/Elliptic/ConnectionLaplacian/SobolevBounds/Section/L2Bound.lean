@@ -224,6 +224,15 @@ private lemma density_pou_sq_le_section
       linarith
     exact mul_le_mul_of_nonneg_right hbound hρ_sq_nn
 
+private lemma section_ofReal_weighted_mul_le
+    {a b c d : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)
+    (h : a * b ≤ c * b) :
+    ENNReal.ofReal a * ENNReal.ofReal (b * d) ≤
+      ENNReal.ofReal c * (ENNReal.ofReal b * ENNReal.ofReal d) := by
+  rw [ENNReal.ofReal_mul hb, ← mul_assoc, ← mul_assoc,
+    ← ENNReal.ofReal_mul ha, ← ENNReal.ofReal_mul hc]
+  exact mul_le_mul_left (ENNReal.ofReal_le_ofReal h) _
+
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem tensorSection_L2NormSq_le_chartSobolevSectionNormPou
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
@@ -243,8 +252,11 @@ theorem tensorSection_L2NormSq_le_chartSobolevSectionNormPou
   let Sfin : Finset M := chartAtlasPOUFinset (I := I) (M := M)
   let cE : ℝ := (euclideanHaarFactor E : ℝ)
   let D : M → ℝ := fun α => chartDensitySupPou (I := I) (M := M) g α + 1
-  let W : M → M → ℝ := fun α x =>
-    ((chartAtlasPOU I M α : M → ℝ) x) ^ 2 * ‖T.toSection x‖ ^ 2
+  let f : M → ℝ := fun x => ‖T.toSection x‖ ^ 2
+  let ρ : M → M → ℝ := fun α x => (chartAtlasPOU I M α : M → ℝ) x
+  let X : M → EuclN → M := fun α y =>
+    (extChartAt I α).symm ((toEuclidean (E := E)).symm y)
+  let W : M → M → ℝ := fun α x => (ρ α x) ^ 2 * f x
   let Q : M → EuclN → ℝ≥0∞ := fun α y =>
     ENNReal.ofReal
         (((chartAtlasPOU I M α : M → ℝ)
@@ -273,20 +285,20 @@ theorem tensorSection_L2NormSq_le_chartSobolevSectionNormPou
     rw [← ofReal_norm, ← ENNReal.ofReal_pow (norm_nonneg _) 2]
   rw [henorm_sq]
   have hpointwise : ∀ x : M,
-      ENNReal.ofReal (‖T.toSection x‖ ^ 2) ≤
+      ENNReal.ofReal (f x) ≤
         ENNReal.ofReal (Sfin.card : ℝ) *
           ∑ α ∈ Sfin, ENNReal.ofReal (W α x) := by
     intro x
     have hle := ENNReal.ofReal_le_ofReal
       (normSq_section_le_card_mul_sum_pou_sq_mul_normSq
         (I := I) (M := M) (r := r) (s := s) (fun b => T.toSection b) x)
-    change ENNReal.ofReal (‖T.toSection x‖ ^ 2) ≤
+    change ENNReal.ofReal (f x) ≤
       ENNReal.ofReal ((Sfin.card : ℝ) * ∑ α ∈ Sfin, W α x) at hle
-    rw [ENNReal.ofReal_mul (Nat.cast_nonneg _),
-      ENNReal.ofReal_sum_of_nonneg (fun α _ => hW_nn α x)] at hle
-    exact hle
+    exact hle.trans_eq ((ENNReal.ofReal_mul (Nat.cast_nonneg _)).trans
+      (congrArg (fun z : ℝ≥0∞ => ENNReal.ofReal (Sfin.card : ℝ) * z)
+        (ENNReal.ofReal_sum_of_nonneg (fun α _ => hW_nn α x))))
   have hman :
-      ∫⁻ x, ENNReal.ofReal (‖T.toSection x‖ ^ 2) ∂μ ≤
+      ∫⁻ x, ENNReal.ofReal (f x) ∂μ ≤
         ENNReal.ofReal (Sfin.card : ℝ) *
           ∑ α ∈ Sfin, ∫⁻ x, ENNReal.ofReal (W α x) ∂μ := by
     calc
@@ -294,11 +306,10 @@ theorem tensorSection_L2NormSq_le_chartSobolevSectionNormPou
           ∑ α ∈ Sfin, ENNReal.ofReal (W α x) ∂μ := lintegral_mono hpointwise
       _ = ENNReal.ofReal (Sfin.card : ℝ) *
           ∫⁻ x, ∑ α ∈ Sfin, ENNReal.ofReal (W α x) ∂μ := by
-        rw [MeasureTheory.lintegral_const_mul']
+        apply MeasureTheory.lintegral_const_mul'
         exact ENNReal.ofReal_ne_top
-      _ = _ := by
-        congr 1
-        exact lintegral_finsetSum _ (fun α _ => hW_meas α)
+      _ = _ := congrArg (fun z : ℝ≥0∞ => ENNReal.ofReal (Sfin.card : ℝ) * z)
+        (lintegral_finsetSum _ (fun α _ => hW_meas α))
   have hchart : ∀ α ∈ Sfin,
       ∫⁻ x, ENNReal.ofReal (W α x) ∂μ ≤ ENNReal.ofReal (cE * D α) * J α := by
     intro α hα
@@ -307,36 +318,33 @@ theorem tensorSection_L2NormSq_le_chartSobolevSectionNormPou
       change α ∈ chartAtlasPOUFinset (I := I) (M := M) at hα
       rw [chartAtlasPOU_finset_mem] at hα
       exact hα.mono (subset_tsupport _)
-    change ∫⁻ x,
-        ENNReal.ofReal (((chartAtlasPOU I M α : M → ℝ) x) ^ 2 *
-          ‖T.toSection x‖ ^ 2)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) ≤ _
-    rw [manifold_lintegral_pou_sq_section_normSq_eq_chartTarget
-      (I := I) (M := M) g T hsec_meas α]
     let F : EuclN → ℝ≥0∞ := fun y =>
-      ENNReal.ofReal
-          (chartDensity g α
-            ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-        ENNReal.ofReal
-          (((chartAtlasPOU I M α : M → ℝ)
-              ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) ^ 2 *
-            ‖T.toSection
-              ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))‖ ^ 2)
+      ENNReal.ofReal (chartDensity g α (X α y)) * ENNReal.ofReal (W α (X α y))
+    have hchange :
+        (∫⁻ x, ENNReal.ofReal (W α x) ∂μ) =
+          (euclideanHaarFactor E : ℝ≥0∞) *
+            ∫⁻ y in chartTargetEuclid (I := I) (M := M) α, F y
+              ∂(volume : Measure EuclN) :=
+      manifold_lintegral_pou_sq_section_normSq_eq_chartTarget
+        (I := I) (M := M) g T hsec_meas α
     have hpt : ∀ y ∈ chartTargetEuclid (I := I) (M := M) α,
         F y ≤ ENNReal.ofReal (D α) * Q α y := by
       intro y hy
-      dsimp only [F, Q]
-      rw [← section_normSq_apply_eq_pushedNormSq
-          (I := I) (M := M) (r := r) (s := s) g T α hy,
-        ENNReal.ofReal_mul (sq_nonneg _), ← mul_assoc, ← mul_assoc]
-      refine mul_le_mul_left ?_ _
-      have hdens_nn : 0 ≤ chartDensity g α
-          ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) :=
-        Real.sqrt_nonneg _
-      rw [← ENNReal.ofReal_mul hdens_nn,
-        ← ENNReal.ofReal_mul (hD_nn α)]
-      exact ENNReal.ofReal_le_ofReal
-        (density_pou_sq_le_section (I := I) (M := M) g α h_support_ne hy)
+      have hnorm :
+          tensorTrivProjPushedNormSq (I := I) (M := M) r s α
+            (fun b : M => T.toSection b) y = f (X α y) :=
+        (section_normSq_apply_eq_pushedNormSq
+          (I := I) (M := M) (r := r) (s := s) g T α hy).symm
+      have hQ : Q α y = ENNReal.ofReal ((ρ α (X α y)) ^ 2) *
+          ENNReal.ofReal (f (X α y)) :=
+        congrArg (fun z : ℝ => ENNReal.ofReal ((ρ α (X α y)) ^ 2) *
+          ENNReal.ofReal z) hnorm
+      change ENNReal.ofReal (chartDensity g α (X α y)) *
+          ENNReal.ofReal ((ρ α (X α y)) ^ 2 * f (X α y)) ≤ _
+      exact (section_ofReal_weighted_mul_le
+        (Real.sqrt_nonneg _) (sq_nonneg _) (hD_nn α)
+        (density_pou_sq_le_section (I := I) (M := M) g α h_support_ne hy)).trans_eq
+          (congrArg (fun z : ℝ≥0∞ => ENNReal.ofReal (D α) * z) hQ.symm)
     have hint :
         ∫⁻ y in chartTargetEuclid (I := I) (M := M) α, F y
             ∂(volume : Measure EuclN) ≤
@@ -346,19 +354,31 @@ theorem tensorSection_L2NormSq_le_chartSobolevSectionNormPou
         (chartTargetEuclid_measurableSet (I := I) (M := M) α)
         (Filter.Eventually.of_forall hpt)
     calc
+      _ = (euclideanHaarFactor E : ℝ≥0∞) *
+          ∫⁻ y in chartTargetEuclid (I := I) (M := M) α, F y
+            ∂(volume : Measure EuclN) := hchange
       _ ≤ (euclideanHaarFactor E : ℝ≥0∞) *
           ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
             ENNReal.ofReal (D α) * Q α y ∂(volume : Measure EuclN) :=
         mul_le_mul_right hint _
       _ = ((euclideanHaarFactor E : ℝ≥0∞) * ENNReal.ofReal (D α)) * J α := by
-        rw [MeasureTheory.lintegral_const_mul']
-        · exact (mul_assoc _ _ _).symm
-        · exact ENNReal.ofReal_ne_top
+        have hpull :
+            (∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+              ENNReal.ofReal (D α) * Q α y ∂(volume : Measure EuclN)) =
+                ENNReal.ofReal (D α) * J α := by
+          apply MeasureTheory.lintegral_const_mul'
+          exact ENNReal.ofReal_ne_top
+        exact (congrArg (fun z : ℝ≥0∞ => (euclideanHaarFactor E : ℝ≥0∞) * z)
+          hpull).trans (mul_assoc _ _ _).symm
       _ = _ := by
-        rw [ENNReal.ofReal_mul hcE_nn]
-        change ((euclideanHaarFactor E : ℝ≥0∞) * ENNReal.ofReal (D α)) * J α =
-          (ENNReal.ofReal (euclideanHaarFactor E : ℝ) * ENNReal.ofReal (D α)) * J α
-        rw [ENNReal.ofReal_coe_nnreal]
+        have hcoe : ENNReal.ofReal cE = (euclideanHaarFactor E : ℝ≥0∞) :=
+          ENNReal.ofReal_coe_nnreal
+        have hc : (euclideanHaarFactor E : ℝ≥0∞) * ENNReal.ofReal (D α) =
+            ENNReal.ofReal (cE * D α) :=
+          (congrArg (fun z : ℝ≥0∞ => z * ENNReal.ofReal (D α))
+            hcoe.symm).trans
+              (ENNReal.ofReal_mul hcE_nn).symm
+        exact congrArg (fun z : ℝ≥0∞ => z * J α) hc
   have hterm : ∀ α ∈ Sfin, cE * D α ≤ K := by
     intro α hα
     exact mul_le_mul_of_nonneg_left
@@ -375,8 +395,7 @@ theorem tensorSection_L2NormSq_le_chartSobolevSectionNormPou
       _ = _ := (Finset.mul_sum _ _ _).symm
   have hconstant : ENNReal.ofReal (Sfin.card : ℝ) * ENNReal.ofReal K =
       ENNReal.ofReal (chartSobolevRawNormPouBridgeConstant (I := I) (M := M) g) := by
-    rw [← ENNReal.ofReal_mul (Nat.cast_nonneg _)]
-    rfl
+    exact (ENNReal.ofReal_mul (Nat.cast_nonneg _)).symm
   have hJ : (∑ α ∈ Sfin, J α) =
       chartSobolevSectionNormPou (I := I) (M := M) g r s T := rfl
   calc
@@ -384,7 +403,8 @@ theorem tensorSection_L2NormSq_le_chartSobolevSectionNormPou
         ∑ α ∈ Sfin, ∫⁻ x, ENNReal.ofReal (W α x) ∂μ := hman
     _ ≤ ENNReal.ofReal (Sfin.card : ℝ) *
         (ENNReal.ofReal K * ∑ α ∈ Sfin, J α) := mul_le_mul_right hsum _
-    _ = _ := by rw [← mul_assoc, hconstant, hJ]
+    _ = _ := (mul_assoc _ _ _).symm.trans
+      (congrArg₂ (fun a b : ℝ≥0∞ => a * b) hconstant hJ)
 
 end Elliptic
 end Analysis

@@ -199,10 +199,10 @@ theorem _root_.GC.MetricGeometry.Cfs15StageOutput.stage_step_generic_BGR {F' : T
         ‖z - u‖ + ε * (σ * l) ∧
       (20 * rd < l → J z = 0 →
         J (adjustmentMap Q (fun y => Q.starProjection (O.ambient y)) ψ z) = 0) := by
-  have hε := O.eps_pos
+  have hε : 0 < ε := O.eps_pos
   have hσl : 0 < σ * l := lt_of_le_of_lt (norm_nonneg _) hz
   by_cases hz0 : z ∈ tsupport ψ
-  · have hx := hloc hz0
+  · have hx : pr u ∈ S := hloc hz0
     have hrx : r (pr u) = σ * l := by rw [hr _ hx, hℓu]
     have hdist : dist (Q.starProjection z) (pr u) ≤ ‖z - u‖ := by
       rw [dist_eq_norm, ← hπ u, ← map_sub]
@@ -211,9 +211,9 @@ theorem _root_.GC.MetricGeometry.Cfs15StageOutput.stage_step_generic_BGR {F' : T
       rw [mem_ball, hrx]
       exact lt_of_le_of_lt hdist hz
     refine ⟨?_, fun hρ hJ => ?_⟩
-    · have h := O.adjust_value_le_BGR Q ψ hψ hx hw
-      rw [hrx] at h
-      linarith
+    · have hvalue := O.adjust_value_le_BGR Q ψ hψ hx hw
+      rw [hrx] at hvalue
+      exact le_of_le_of_eq (hvalue.trans (add_le_add le_rfl hdist)) (add_comm _ _)
     · refine O.adjustment_level_BLOC Q J hQJ ψ (x := pr u) hJ fun _ => ⟨hx, hw, ?_⟩
       intro y hyI hwin
       have hy : y ∈ S := O.I_subset hyI
@@ -223,25 +223,25 @@ theorem _root_.GC.MetricGeometry.Cfs15StageOutput.stage_step_generic_BGR {F' : T
         have h2 : dist v (pr u) < 8 * ε⁻¹ * r (pr u) := mem_ball.mp hv2
         rw [hr y hy] at h1
         rw [hrx] at h2
-        linarith [dist_triangle_left y (pr u) v]
+        exact (dist_triangle_left y (pr u) v).trans (add_le_add h1 h2.le)
       have hlip : |ℓ y - l| ≤ dist y (pr u) := by
         rw [← hℓu, ← map_sub, dist_eq_norm, ← Real.norm_eq_abs]
         exact (ℓ.le_opNorm _).trans (mul_le_of_le_one_left (norm_nonneg _) hℓ)
       have hl0 : 0 ≤ l := by rw [← hℓu]; exact hℓS _ hx
-      have hσ : 0 < σ := by
-        by_contra h
-        have : σ * l ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (not_lt.mp h) hl0
-        linarith
-      have hwin := window_scale_ge_BGR hε hσ hσε hl0 (hℓS y hy) hdyx hlip
-      exact hcontrib y hy (by linarith)
+      have hσ : 0 < σ := lt_of_not_ge fun h =>
+        (not_le_of_gt hσl) (mul_nonpos_of_nonpos_of_nonneg h hl0)
+      have hscale : 99 / 100 * l ≤ ℓ y :=
+        window_scale_ge_BGR hε hσ hσε hl0 (hℓS y hy) hdyx hlip
+      have hthreshold : 3 * rd ≤ 99 / 100 * l := by
+        linarith only [hρ, hl0]
+      exact hcontrib y hy (hthreshold.trans hscale)
   · have h0 : ψ z = 0 := image_eq_zero_of_notMem_tsupport hz0
     have hid : adjustmentMap Q (fun y => Q.starProjection (O.ambient y)) ψ z = z := by
       rw [adjustmentMap_apply, h0, zero_smul, add_zero]
     rw [hid]
     refine ⟨?_, fun _ hJ => hJ⟩
     simp only [sub_self, norm_zero]
-    have := O.eps_pos
-    positivity
+    exact add_nonneg (norm_nonneg _) (mul_nonneg hε.le hσl.le)
 
 end Value
 

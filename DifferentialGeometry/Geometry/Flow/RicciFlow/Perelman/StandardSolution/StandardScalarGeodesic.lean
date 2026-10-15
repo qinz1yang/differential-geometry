@@ -53,12 +53,13 @@ theorem exists_standard_high_scalar_geodesic_tail
     (show B < metricScalarAt (S.metric t) (gamma L) by rw [hend]; exact (le_max_left B C).trans_lt hy)
   refine ⟨gamma, s, hs, hstart, hend, hsmooth, hgeo, hunit, hdist, hscalar, htail, ?_⟩
   by_contra hnot
-  have hd : (riemannianEDistOf (S.metric t) (gamma s) y).toReal ≤ r := by
-    rw [← hend, hdist s ⟨hs.1, hs.2.le⟩ L ⟨hL, le_rfl⟩,
-      abs_of_nonpos (sub_nonpos.mpr hs.2.le)]
-    linarith
+  have hd : (riemannianEDistOf (S.metric t) (gamma s) y).toReal = L - s := by
+    have hsegment := hdist s ⟨hs.1, hs.2.le⟩ L ⟨hL, le_rfl⟩
+    rw [hend, abs_sub_comm s L, abs_of_nonneg (sub_nonneg.mpr hs.2.le)] at hsegment
+    exact hsegment
   have hmem : y ∈ riemannianClosedBallOf (S.metric t) (gamma s) r :=
-    (ENNReal.le_ofReal_iff_toReal_le (riemannianEDistOf_ne_top _ _ _) hr.le).mpr hd
+    (ENNReal.le_ofReal_iff_toReal_le (riemannianEDistOf_ne_top _ _ _) hr.le).mpr
+      (hd.le.trans (le_of_not_gt hnot))
   have hb := hball S t ht htaut ht1 (gamma s) hscalar.le y hmem
   exact (not_lt_of_ge hb) ((le_max_right B C).trans_lt hy)
 

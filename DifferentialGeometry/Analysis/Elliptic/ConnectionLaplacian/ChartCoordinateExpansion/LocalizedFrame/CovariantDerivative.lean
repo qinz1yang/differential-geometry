@@ -419,8 +419,8 @@ theorem cov_RS_covApply_frameVec_eq_coord_expansion
               (fun z : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k z)
               (fun z : M => T₀.toSection z) b) := by
   classical
-  let cov_RS := TensorRSNabla.tensorRSCovariantDerivative I M r s
-    (LeviCivita (I := I) g)
+  generalize hcov : TensorRSNabla.tensorRSCovariantDerivative I M r s
+    (LeviCivita (I := I) g) = cov_RS
   let C : Fin (Module.finrank ℝ E) → M → ℝ :=
     fun k z => chartFrameNormGlobalSmoothCoordMatrix (I := I) (M := M) g α i k z
   let σ : Fin (Module.finrank ℝ E) → Π z : M, TensorRSSpace r s I z :=
@@ -438,8 +438,9 @@ theorem cov_RS_covApply_frameVec_eq_coord_expansion
       (I := I) (M := M) g α i k (b := b) hb
   have hσ : ∀ k, MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
       (fun z : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun w : M => TensorRSSpace r s I w) z (σ k z)) b :=
-    fun k => covApply_chartBasisVecFiber_T₀_mdiffAt
+        (E := fun w : M => TensorRSSpace r s I w) z (σ k z)) b := by
+    subst cov_RS
+    exact fun k => covApply_chartBasisVecFiber_T₀_mdiffAt
       (I := I) (M := M) g r s α T₀ k (b := b) hb_base
   have hS : MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
       (fun z : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
@@ -448,6 +449,7 @@ theorem cov_RS_covApply_frameVec_eq_coord_expansion
       (s_finset := Finset.univ) r s C σ (b := b)
       (fun k _ => hC k) (fun k _ => hσ k)
   have hτS : ∀ᶠ z in 𝓝 b, τ z = S z := by
+    subst cov_RS
     filter_upwards [(chartLeviCivitaGoodSet_isOpen (I := I) α).mem_nhds hb] with z hz
     exact covApply_frameVec_eq_coord_sum_on_goodSet
       (I := I) (M := M) g r s α T₀ i (y := z) hz
@@ -467,10 +469,14 @@ theorem cov_RS_covApply_frameVec_eq_coord_expansion
   change cov_RS.toFun τ b v =
     (∑ k, C k b • cov_RS.toFun (σ k) b v) +
       (∑ k, mvfderiv I (C k) b v • σ k b)
-  have hLeibniz := cov_RS_finsum_smul_section_leibniz_apply
-    (ι := Fin (Module.finrank ℝ E)) (s_finset := Finset.univ)
-    (g := g) (r := r) (s := s) (f := C) (σ := σ) (b := b)
-    (hf := fun k _ => hC k) (hσ := fun k _ => hσ k) (v := v)
+  have hLeibniz : cov_RS.toFun S b v =
+      ∑ k, (C k b • cov_RS.toFun (σ k) b v +
+        mvfderiv I (C k) b v • σ k b) := by
+    subst cov_RS
+    exact cov_RS_finsum_smul_section_leibniz_apply
+      (ι := Fin (Module.finrank ℝ E)) (s_finset := Finset.univ)
+      (g := g) (r := r) (s := s) (f := C) (σ := σ) (b := b)
+      (hf := fun k _ => hC k) (hσ := fun k _ => hσ k) (v := v)
   exact (congrArg (fun L : TangentSpace I b →L[ℝ] TensorRSSpace r s I b => L v)
     hReplace).trans (hLeibniz.trans (Finset.sum_add_distrib))
 

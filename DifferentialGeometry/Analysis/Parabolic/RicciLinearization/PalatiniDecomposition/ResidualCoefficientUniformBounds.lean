@@ -321,6 +321,95 @@ private lemma koszulResidual_permutation_normSq_eq
       rw [rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply]) 0 x
   rwa [iteratedCovGrad_zero, iteratedCovGrad_zero] at h
 
+private lemma koszulResidual_comp_normSq_le_caps
+    (g₀ : SmoothRiemannianMetric I M) (r b c : ℕ)
+    (P : SmoothCcTensor g₀ b c) (T : SmoothCcTensor g₀ r b) (x : M)
+    {CP CT : ℝ}
+    (hP : riemannianFiberNormSq (I := I) (M := M) g₀ b c x (P.toSection x) ≤ CP)
+    (hT : riemannianFiberNormSq (I := I) (M := M) g₀ r b x (T.toSection x) ≤ CT)
+    (hCP : 0 ≤ CP) :
+    riemannianFiberNormSq (I := I) (M := M) g₀ r c x
+      ((ccOperatorFieldComp (I := I) (M := M) g₀ r b c P T).toSection x) ≤ CP * CT :=
+  (koszulResidual_comp_normSq_le (I := I) (M := M) g₀ r b c P T x).trans
+    (mul_le_mul hP hT
+      (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ r b x _) hCP)
+
+private lemma koszulResidual_slotExtend_normSq_le
+    (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
+    (T : SmoothCcTensor g₀ r s) (x : M) {C : ℝ}
+    (hT : riemannianFiberNormSq (I := I) (M := M) g₀ r s x (T.toSection x) ≤ C) :
+    riemannianFiberNormSq (I := I) (M := M) g₀ (r + 1) (s + 1) x
+      ((slotExtend (I := I) (M := M) g₀ r s T).toSection x) ≤
+        (Module.finrank ℝ E : ℝ) * C := by
+  rw [riemannianFiberNormSq_slotExtend_eq]
+  exact mul_le_mul_of_nonneg_left hT (Nat.cast_nonneg _)
+
+private lemma koszulResidual_four_terms_normSq_le
+    (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
+    (A B C D : SmoothCcTensor g₀ r s) (x : M) {K : ℝ}
+    (hA : riemannianFiberNormSq (I := I) (M := M) g₀ r s x (A.toSection x) ≤ K)
+    (hB : riemannianFiberNormSq (I := I) (M := M) g₀ r s x (B.toSection x) ≤ K)
+    (hC : riemannianFiberNormSq (I := I) (M := M) g₀ r s x (C.toSection x) ≤ K)
+    (hD : riemannianFiberNormSq (I := I) (M := M) g₀ r s x (D.toSection x) ≤ K) :
+    riemannianFiberNormSq (I := I) (M := M) g₀ r s x
+      (((A + B) - (C + D)).toSection x) ≤ 16 * K := by
+  rw [SmoothCcTensor.toSection_sub, SmoothCcTensor.toSection_add,
+    SmoothCcTensor.toSection_add]
+  exact real_sixteen_K_bound hA hB hC hD
+    (riemannianFiberNormSq_add_le (I := I) (M := M) g₀ r s x _ _)
+    (riemannianFiberNormSq_add_le (I := I) (M := M) g₀ r s x _ _)
+    (riemannianFiberNormSq_sub_le (I := I) (M := M) g₀ r s x _ _)
+
+private lemma koszulResidual_weightedTerm_normSq_le
+    (g₀ g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
+    (x : M) (τ : Equiv.Perm (Fin 6)) {CD K : ℝ}
+    (hD : riemannianFiberNormSq (I := I) (M := M) g₀ 6 4 x
+      ((cometricDoubleTraceCc (I := I) (M := M) g₀ g 4).toSection x) ≤ CD)
+    (hRaw : riemannianFiberNormSq (I := I) (M := M) g₀ 0 3 x
+      ((koszulCovGradRaw (I := I) (M := M) g₀ T).toSection x) ≤ K)
+    (hK : riemannianFiberNormSq (I := I) (M := M) g₀ 0 3 x
+      ((koszulCovecCc (I := I) g₀ T).toSection x) ≤ K)
+    (hCD : 0 ≤ CD) (hK0 : 0 ≤ K) :
+    riemannianFiberNormSq (I := I) (M := M) g₀ 0 4 x
+      ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g τ T T).toSection x) ≤
+        CD * ((Module.finrank ℝ E : ℝ) * ((Module.finrank ℝ E : ℝ) *
+          ((Module.finrank ℝ E : ℝ) * (K * K)))) := by
+  let f : ℝ := Module.finrank ℝ E
+  have hf : 0 ≤ f := Nat.cast_nonneg _
+  let A := slotExtendIter (I := I) (M := M) g₀ 0 3 3
+    (koszulCovGradRaw (I := I) (M := M) g₀ T)
+  let Z := ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6 A
+    (koszulCovecCc (I := I) g₀ T)
+  have hA : riemannianFiberNormSq (I := I) (M := M) g₀ 3 6 x (A.toSection x) ≤
+      f * (f * (f * K)) :=
+    koszulResidual_slotExtend_normSq_le (I := I) (M := M) g₀ 2 5 _ x
+      (koszulResidual_slotExtend_normSq_le (I := I) (M := M) g₀ 1 4 _ x
+        (koszulResidual_slotExtend_normSq_le (I := I) (M := M) g₀ 0 3 _ x hRaw))
+  have hZ : riemannianFiberNormSq (I := I) (M := M) g₀ 0 6 x (Z.toSection x) ≤
+      f * (f * (f * (K * K))) := by
+    simpa only [mul_assoc] using
+      koszulResidual_comp_normSq_le_caps (I := I) (M := M) g₀ 0 3 6 A _ x hA hK
+        (mul_nonneg hf (mul_nonneg hf (mul_nonneg hf hK0)))
+  have hZperm : riemannianFiberNormSq (I := I) (M := M) g₀ 0 6 x
+      ((rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 τ Z).toSection x) ≤
+      f * (f * (f * (K * K))) := by
+    rw [koszulResidual_permutation_normSq_eq]
+    exact hZ
+  exact koszulResidual_comp_normSq_le_caps (I := I) (M := M) g₀ 0 6 4 _ _ x
+    hD hZperm hCD
+
+private lemma koszulResidual_slotExtendTwo_perm_normSq_le
+    (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 4)
+    (x : M) (τ : Equiv.Perm (Fin 6)) {C : ℝ}
+    (hT : riemannianFiberNormSq (I := I) (M := M) g₀ 0 4 x (T.toSection x) ≤ C) :
+    riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x
+      ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 τ
+        (slotExtendIter (I := I) (M := M) g₀ 0 4 2 T)).toSection x) ≤
+      (Module.finrank ℝ E : ℝ) * ((Module.finrank ℝ E : ℝ) * C) := by
+  rw [koszulResidual_permutation_normSq_eq]
+  exact koszulResidual_slotExtend_normSq_le (I := I) (M := M) g₀ 1 5 _ x
+    (koszulResidual_slotExtend_normSq_le (I := I) (M := M) g₀ 0 4 _ x hT)
+
 theorem koszul_residual_uniform_bound_on_metric_path
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
@@ -416,13 +505,6 @@ theorem koszul_residual_uniform_bound_on_metric_path
   have hss : 0 ≤ s * s := mul_nonneg hs0 hs0
   have hs2 : s * s ≤ 1 := by nlinarith only [hs0, hs1]
   have hsq1 : ((2 : ℝ) * (s * s)) ^ 2 ≤ 4 := by nlinarith only [hss, hs2]
-  have hcomp : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
-      (F.toSection x) ≤
-      riemannianFiberNormSq (I := I) (M := M) g₀ 6 2 x
-          (P.toSection x) *
-        riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x
-          (Xi.toSection x) := by
-    exact koszulResidual_comp_normSq_le (I := I) (M := M) g₀ 2 6 2 P Xi x
   have hPTO : riemannianFiberNormSq (I := I) (M := M) g₀ 6 2 x
       (P.toSection x) ≤
         CP 0 := by
@@ -460,189 +542,26 @@ theorem koszul_residual_uniform_bound_on_metric_path
     refine le_trans h ?_
     have h10 : (0 : ℝ) ≤ 10 := by norm_num
     exact mul_le_mul_of_nonneg_left hcapT1 h10
-  have hslotK : riemannianFiberNormSq (I := I) (M := M) g₀ 3 6 x
-      ((slotExtendIter (I := I) (M := M) g₀ 0 3 3
-        (koszulCovGradRaw (I := I) (M := M) g₀ T)).toSection x) ≤
-      fr * (fr * (fr * (10 * (Csob1 * R) ^ 2))) := by
-    have h3 := riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 2 5
-      (slotExtendIter (I := I) (M := M) g₀ 0 3 2 (koszulCovGradRaw (I := I) (M := M) g₀ T)) 0 x
-    rw [iteratedCovGrad_zero, iteratedCovGrad_zero] at h3
-    have h2 := riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 1 4
-      (slotExtendIter (I := I) (M := M) g₀ 0 3 1 (koszulCovGradRaw (I := I) (M := M) g₀ T)) 0 x
-    rw [iteratedCovGrad_zero, iteratedCovGrad_zero] at h2
-    have h1 := riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 0 3
-      (koszulCovGradRaw (I := I) (M := M) g₀ T) 0 x
-    rw [iteratedCovGrad_zero, iteratedCovGrad_zero] at h1
-    have hnn2 : (0 : ℝ) ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 2 5 x
-        ((slotExtendIter (I := I) (M := M) g₀ 0 3 2
-          (koszulCovGradRaw (I := I) (M := M) g₀ T)).toSection x) :=
-      riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 5 x _
-    have hnn1 : (0 : ℝ) ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 1 4 x
-        ((slotExtendIter (I := I) (M := M) g₀ 0 3 1
-          (koszulCovGradRaw (I := I) (M := M) g₀ T)).toSection x) :=
-      riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 1 4 x _
-    refine le_trans h3 ?_
-    refine mul_le_mul_of_nonneg_left (le_trans h2 ?_) hfr_nn
-    refine mul_le_mul_of_nonneg_left (le_trans h1 ?_) hfr_nn
-    exact mul_le_mul_of_nonneg_left hKRawcap hfr_nn
-  have hZcap : ∀ τ : Equiv.Perm (Fin 6),
-      riemannianFiberNormSq (I := I) (M := M) g₀ 0 6 x
-        ((rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 τ
-          (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-            (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ T))
-            (koszulCovecCc (I := I) g₀ T))).toSection x) ≤ ZB := by
-    intro τ
-    have hperm : riemannianFiberNormSq (I := I) (M := M) g₀ 0 6 x
-        ((rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 τ
-          (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-            (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ T))
-            (koszulCovecCc (I := I) g₀ T))).toSection x) =
-        riemannianFiberNormSq (I := I) (M := M) g₀ 0 6 x
-          ((ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-            (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ T))
-            (koszulCovecCc (I := I) g₀ T)).toSection x) := by
-      exact koszulResidual_permutation_normSq_eq (I := I) (M := M) g₀ 0 6 τ
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-          (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-            (koszulCovGradRaw (I := I) (M := M) g₀ T))
-          (koszulCovecCc (I := I) g₀ T)) x
-    rw [hperm]
-    have hc2 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 6 x
-        ((ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-          (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ T))
-          (koszulCovecCc (I := I) g₀ T)).toSection x) ≤
-        riemannianFiberNormSq (I := I) (M := M) g₀ 3 6 x
-            ((slotExtendIter (I := I) (M := M) g₀ 0 3 3
-              (koszulCovGradRaw (I := I) (M := M) g₀ T)).toSection x) *
-          riemannianFiberNormSq (I := I) (M := M) g₀ 0 3 x
-            ((koszulCovecCc (I := I) g₀ T).toSection x) := by
-      exact koszulResidual_comp_normSq_le (I := I) (M := M) g₀ 0 3 6
-        (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-          (koszulCovGradRaw (I := I) (M := M) g₀ T))
-        (koszulCovecCc (I := I) g₀ T) x
-    refine le_trans hc2 ?_
-    rw [hZB_def]
-    have hknn : (0 : ℝ) ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 0 3 x
-        ((koszulCovecCc (I := I) g₀ T).toSection x) :=
-      riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 3 x _
-    have hslnn : (0 : ℝ) ≤ fr * (fr * (fr * (10 * (Csob1 * R) ^ 2))) := by positivity
-    refine le_trans (mul_le_mul hslotK hKcap hknn hslnn) (le_of_eq (by ring))
   have hWcap : ∀ τ : Equiv.Perm (Fin 6), riemannianFiberNormSq (I := I) (M := M) g₀ 0 4 x
       ((W τ).toSection x) ≤ C4 0 * ZB := by
     intro τ
-    have hcw : riemannianFiberNormSq (I := I) (M := M) g₀ 0 4 x
-        ((W τ).toSection x) ≤
-        riemannianFiberNormSq (I := I) (M := M) g₀ 6 4 x
-            ((cometricDoubleTraceCc (I := I) (M := M) g₀ g
-              4).toSection x) *
-          riemannianFiberNormSq (I := I) (M := M) g₀ 0 6 x
-            ((rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 τ
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-          (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ T))
-          (koszulCovecCc (I := I) g₀ T))).toSection x) := by
-      exact koszulResidual_comp_normSq_le (I := I) (M := M) g₀ 0 6 4
-        (cometricDoubleTraceCc (I := I) (M := M) g₀ g 4)
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 τ
-          (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-            (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-              (koszulCovGradRaw (I := I) (M := M) g₀ T))
-            (koszulCovecCc (I := I) g₀ T))) x
-    refine le_trans hcw ?_
-    have hz := hZcap τ
-    have hznn : (0 : ℝ) ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 0 6 x
-        ((rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 τ
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-          (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ T))
-          (koszulCovecCc (I := I) g₀ T))).toSection x) :=
-      riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 6 x _
-    refine le_trans (mul_le_mul_of_nonneg_right hDT4cap hznn) ?_
-    exact mul_le_mul_of_nonneg_left hz (hC4_nn 0)
-  have hW1 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 4 x
-      ((W sharpGradKoszulPermutationOne).toSection x) ≤ C4 0 * ZB :=
-    hWcap sharpGradKoszulPermutationOne
-  have hW2 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 4 x
-      ((W sharpGradKoszulPermutationTwo).toSection x) ≤ C4 0 * ZB :=
-    hWcap sharpGradKoszulPermutationTwo
-  have hW3 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 4 x
-      ((W sharpGradKoszulPermutationThree).toSection x) ≤ C4 0 * ZB :=
-    hWcap sharpGradKoszulPermutationThree
-  have hW4 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 4 x
-      ((W sharpGradKoszulPermutationFour).toSection x) ≤ C4 0 * ZB :=
-    hWcap sharpGradKoszulPermutationFour
-  have hXsplit : ((X).toSection x : TensorRSSpace 0 4 I x) =
-      (((W sharpGradKoszulPermutationOne).toSection x +
-        (W sharpGradKoszulPermutationTwo).toSection x) -
-        ((W sharpGradKoszulPermutationThree).toSection x +
-        (W sharpGradKoszulPermutationFour).toSection x)) := by
-    rw [SmoothCcTensor.toSection_sub, SmoothCcTensor.toSection_add,
-      SmoothCcTensor.toSection_add]
-    rfl
+    exact koszulResidual_weightedTerm_normSq_le (I := I) (M := M) g₀ g T x τ
+      hDT4cap hKRawcap hKcap (hC4_nn 0) (mul_nonneg (by norm_num) (sq_nonneg _))
   have hXval : riemannianFiberNormSq (I := I) (M := M) g₀ 0 4 x
-      (X.toSection x) ≤ 16 * (C4 0 * ZB) := by
-    rw [hXsplit]
-    have hadd12 := riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 0 4 x
-      ((W sharpGradKoszulPermutationOne).toSection x)
-      ((W sharpGradKoszulPermutationTwo).toSection x)
-    have hadd34 := riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 0 4 x
-      ((W sharpGradKoszulPermutationThree).toSection x)
-      ((W sharpGradKoszulPermutationFour).toSection x)
-    have hsub := riemannianFiberNormSq_sub_le (I := I) (M := M) g₀ 0 4 x
-      ((W sharpGradKoszulPermutationOne).toSection x +
-        (W sharpGradKoszulPermutationTwo).toSection x)
-      ((W sharpGradKoszulPermutationThree).toSection x +
-        (W sharpGradKoszulPermutationFour).toSection x)
-    exact real_sixteen_K_bound hW1 hW2 hW3 hW4 hadd12 hadd34 hsub
-  have hperm6 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x
-      (Xi.toSection x) =
-      riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x
-        ((slotExtendIter (I := I) (M := M) g₀ 0 4 2
-          X).toSection x) := by
-    exact koszulResidual_permutation_normSq_eq (I := I) (M := M) g₀ 2 6
-      termPairTraceSlotPerm6 (slotExtendIter (I := I) (M := M) g₀ 0 4 2 X) x
-  have hslot2 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x
-      ((slotExtendIter (I := I) (M := M) g₀ 0 4 2
-        X).toSection x) ≤
-      fr * (fr * riemannianFiberNormSq (I := I) (M := M) g₀ 0 4 x
-        (X.toSection x)) := by
-    have h2 := riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 1 5
-      (slotExtendIter (I := I) (M := M) g₀ 0 4 1
-        X) 0 x
-    rw [iteratedCovGrad_zero, iteratedCovGrad_zero] at h2
-    have h1 := riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 0 4
-      X 0 x
-    rw [iteratedCovGrad_zero, iteratedCovGrad_zero] at h1
-    refine le_trans h2 ?_
-    refine mul_le_mul_of_nonneg_left ?_ hfr_nn
-    exact h1
+      (X.toSection x) ≤ 16 * (C4 0 * ZB) :=
+    koszulResidual_four_terms_normSq_le (I := I) (M := M) g₀ 0 4 _ _ _ _ x
+      (hWcap sharpGradKoszulPermutationOne) (hWcap sharpGradKoszulPermutationTwo)
+      (hWcap sharpGradKoszulPermutationThree) (hWcap sharpGradKoszulPermutationFour)
   have hXi : riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x
-      (Xi.toSection x) ≤
-      fr * (fr * (16 * (C4 0 * ZB))) := by
-    rw [hperm6]
-    refine le_trans hslot2 ?_
-    refine mul_le_mul_of_nonneg_left ?_ hfr_nn
-    exact mul_le_mul_of_nonneg_left hXval hfr_nn
-  have hcompnn : (0 : ℝ) ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x
-      (Xi.toSection x) :=
-    riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 6 x _
-  have hfnn : (0 : ℝ) ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
-      (F.toSection x) :=
-    riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 2 x _
-  have hXi_nn : (0 : ℝ) ≤ fr * (fr * (16 * (C4 0 * ZB))) := by
-    refine mul_nonneg hfr_nn (mul_nonneg hfr_nn (mul_nonneg (by norm_num)
-      (mul_nonneg (hC4_nn 0) hZB_nn)))
-  calc ((2 : ℝ) * (s * s)) ^ 2 * riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
-        (F.toSection x)
-      ≤ 4 * riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
-          (F.toSection x) :=
-        mul_le_mul_of_nonneg_right hsq1 hfnn
-    _ ≤ 4 * (riemannianFiberNormSq (I := I) (M := M) g₀ 6 2 x
-            (P.toSection x) *
-          riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x
-            (Xi.toSection x)) := by
-        refine mul_le_mul_of_nonneg_left hcomp (by norm_num)
-    _ ≤ 4 * (CP 0 * (fr * (fr * (16 * (C4 0 * ZB))))) := by
-        refine mul_le_mul_of_nonneg_left ?_ (by norm_num)
-        exact mul_le_mul hPTO hXi hcompnn (hCP_nn 0)
+      (Xi.toSection x) ≤ fr * (fr * (16 * (C4 0 * ZB))) :=
+    koszulResidual_slotExtendTwo_perm_normSq_le (I := I) (M := M) g₀ X x
+      termPairTraceSlotPerm6 hXval
+  have hF : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x (F.toSection x) ≤
+      CP 0 * (fr * (fr * (16 * (C4 0 * ZB)))) :=
+    koszulResidual_comp_normSq_le_caps (I := I) (M := M) g₀ 2 6 2 P Xi x
+      hPTO hXi (hCP_nn 0)
+  exact mul_le_mul hsq1 hF
+    (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 2 x _) (by norm_num)
 
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in

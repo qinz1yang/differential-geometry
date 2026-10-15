@@ -162,6 +162,32 @@ private lemma tensor_index_sum_mul_add_one
     Fintype.card_fin, nsmul_eq_mul, Nat.cast_pow]
   ring
 
+private lemma tensor_index_bound_from_partials
+    (n r s : ℕ) (K N : ℝ) (hK : 0 ≤ K) (hN : 0 ≤ N)
+    (hc : 1 ≤ (n : ℝ) ^ r * (n : ℝ) ^ s)
+    (a p d v : (Fin r → Fin n) → (Fin s → Fin n) → ℝ)
+    (ha : ∀ i j, a i j ≤ K * (p i j + 1))
+    (hp : ∀ i j, p i j ≤ N * d i j)
+    (hd : ∀ i j, 0 ≤ d i j) (hv : ∀ i j, 0 ≤ v i j) :
+    (∑ i, ∑ j, a i j) ≤
+      K * ((n : ℝ) ^ r * (n : ℝ) ^ s * (N + 1) *
+        ((∑ i, ∑ j, (d i j + v i j)) + 1)) := by
+  have hsum : (∑ i, ∑ j, p i j) ≤ N * (∑ i, ∑ j, (d i j + v i j)) := by
+    simp only [Finset.mul_sum]
+    exact Finset.sum_le_sum (fun i _ => Finset.sum_le_sum (fun j _ =>
+      (hp i j).trans (mul_le_mul_of_nonneg_left
+        (le_add_of_nonneg_right (hv i j)) hN)))
+  have hnn : 0 ≤ ∑ i, ∑ j, (d i j + v i j) :=
+    Finset.sum_nonneg (fun i _ => Finset.sum_nonneg (fun j _ =>
+      add_nonneg (hd i j) (hv i j)))
+  calc
+    _ ≤ ∑ i, ∑ j, K * (p i j + 1) :=
+      Finset.sum_le_sum (fun i _ => Finset.sum_le_sum (fun j _ => ha i j))
+    _ = K * ((∑ i, ∑ j, p i j) + (n : ℝ) ^ r * (n : ℝ) ^ s) :=
+      tensor_index_sum_mul_add_one n r s K p
+    _ ≤ _ := mul_le_mul_of_nonneg_left
+      (add_le_product_growth hsum hc hN hnn) hK
+
 theorem rawTensorConnLap_riemannianFiberNormSq_le_second_derivative_and_value_on_pou_tsupport
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
@@ -307,74 +333,6 @@ theorem rawTensorConnLap_riemannianFiberNormSq_le_second_derivative_and_value_on
       decide
     simpa only [hnSq_def] using
       euclidPartial_sum_sq_le_iteratedFDeriv_two_sq (E := E) h_cd_at_2
-  set bigSumPartial : ℝ :=
-    ∑ Idx : Fin r → Fin n, ∑ Jdx : Fin s → Fin n,
-      (∑ k : Fin n, ∑ l : Fin n,
-        (euclidPartial (E := E) l
-          (euclidPartial (E := E) k
-            (pushed Idx Jdx)) y) ^ 2)
-    with hBigSumPartial_def
-  set bigSumIterFD : ℝ :=
-    ∑ Idx : Fin r → Fin n, ∑ Jdx : Fin s → Fin n,
-      ‖iteratedFDeriv ℝ 2
-        (pushed Idx Jdx) y‖ ^ 2
-    with hBigSumIterFD_def
-  set bigSumChartPushed : ℝ :=
-    ∑ Idx : Fin r → Fin n, ∑ Jdx : Fin s → Fin n,
-      (pushed Idx Jdx y) ^ 2
-    with hBigSumChartPushed_def
-  set bigSumGoal : ℝ :=
-    ∑ Idx : Fin r → Fin n, ∑ Jdx : Fin s → Fin n,
-      (‖iteratedFDeriv ℝ 2
-        (pushed Idx Jdx) y‖ ^ 2 +
-        (pushed Idx Jdx y) ^ 2)
-    with hBigSumGoal_def
-  have hBigSumGoal_eq : bigSumGoal = bigSumIterFD + bigSumChartPushed := by
-    rw [hBigSumGoal_def, hBigSumIterFD_def, hBigSumChartPushed_def]
-    rw [← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl ?_
-    intro Idx _
-    rw [← Finset.sum_add_distrib]
-  have hBigSumIterFD_nn : 0 ≤ bigSumIterFD := by
-    rw [hBigSumIterFD_def]
-    refine Finset.sum_nonneg (fun _ _ => ?_)
-    refine Finset.sum_nonneg (fun _ _ => ?_)
-    exact sq_nonneg _
-  have hBigSumChartPushed_nn : 0 ≤ bigSumChartPushed := by
-    rw [hBigSumChartPushed_def]
-    refine Finset.sum_nonneg (fun _ _ => ?_)
-    refine Finset.sum_nonneg (fun _ _ => ?_)
-    exact sq_nonneg _
-  have hBigSumGoal_nn : 0 ≤ bigSumGoal := by
-    rw [hBigSumGoal_eq]
-    exact add_nonneg hBigSumIterFD_nn hBigSumChartPushed_nn
-  have hSumOverIJ_constSum :
-      (∑ Idx : Fin r → Fin n, ∑ Jdx : Fin s → Fin n, K_max *
-        ((∑ k : Fin n, ∑ l : Fin n,
-          (euclidPartial (E := E) l
-            (euclidPartial (E := E) k
-              (pushed Idx Jdx)) y) ^ 2)
-          + 1)) =
-        K_max * (bigSumPartial + cardIJ) := by
-    rw [hBigSumPartial_def, hcardIJ_def]
-    exact tensor_index_sum_mul_add_one n r s K_max _
-  have hSumIJ_rawCompSq :
-      (∑ Idx : Fin r → Fin n,
-        ∑ Jdx : Fin s → Fin n,
-          (tensorChartComponentRaw (I := I) (M := M) g r s
-            S α Idx Jdx b) ^ 2) ≤
-      K_max * (bigSumPartial + cardIJ) := by
-    calc
-      _ ≤ _ := Finset.sum_le_sum (fun Idx _ =>
-        Finset.sum_le_sum (fun Jdx _ => hPerIJ Idx Jdx))
-      _ = K_max * (bigSumPartial + cardIJ) := hSumOverIJ_constSum
-  have hBigSumPartial_le :
-      bigSumPartial ≤ nSq * bigSumIterFD := by
-    rw [hBigSumPartial_def, hBigSumIterFD_def, Finset.mul_sum]
-    refine Finset.sum_le_sum (fun Idx _ => ?_)
-    rw [Finset.mul_sum]
-    refine Finset.sum_le_sum (fun Jdx _ => ?_)
-    exact hPartialSum_le Idx Jdx
   have hCard_one_le : (1 : ℝ) ≤ cardIJ := by
     have hN_pos : 0 < n := Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E))
     have h_n_one : (1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hN_pos
@@ -384,22 +342,23 @@ theorem rawTensorConnLap_riemannianFiberNormSq_le_second_derivative_and_value_on
     calc (1 : ℝ) = 1 * 1 := by ring
       _ ≤ (n : ℝ) ^ r * (n : ℝ) ^ s :=
           mul_le_mul h1 h2 zero_le_one (le_trans zero_le_one h1)
-  have hBigSumIterFD_le_Goal : bigSumIterFD ≤ bigSumGoal := by
-    rw [hBigSumGoal_eq]
-    exact le_add_of_nonneg_right hBigSumChartPushed_nn
-  have h_key :
-      bigSumPartial + cardIJ ≤ cardIJ * (nSq + 1) * (bigSumGoal + 1) := by
-    have h_bsp_le_goal : bigSumPartial ≤ nSq * bigSumGoal :=
-      hBigSumPartial_le.trans (mul_le_mul_of_nonneg_left hBigSumIterFD_le_Goal hnSq_nn)
-    exact add_le_product_growth h_bsp_le_goal hCard_one_le hnSq_nn hBigSumGoal_nn
+  have hSumIJ_rawCompSq := tensor_index_bound_from_partials n r s K_max nSq
+    hKmax_nn hnSq_nn hCard_one_le
+    (fun Idx Jdx => (tensorChartComponentRaw (I := I) (M := M) g r s
+      S α Idx Jdx b) ^ 2)
+    (fun Idx Jdx => ∑ k : Fin n, ∑ l : Fin n,
+      (euclidPartial (E := E) l (euclidPartial (E := E) k (pushed Idx Jdx)) y) ^ 2)
+    (fun Idx Jdx => ‖iteratedFDeriv ℝ 2 (pushed Idx Jdx) y‖ ^ 2)
+    (fun Idx Jdx => (pushed Idx Jdx y) ^ 2)
+    hPerIJ hPartialSum_le (fun _ _ => sq_nonneg _) (fun _ _ => sq_nonneg _)
   refine hH_rewritten.trans ?_
   calc
-    _ ≤ C_H * (K_max * (bigSumPartial + cardIJ)) :=
-        mul_le_mul_of_nonneg_left hSumIJ_rawCompSq hC_H_nn
-    _ ≤ C_H * (K_max * (cardIJ * (nSq + 1) * (bigSumGoal + 1))) :=
-        mul_le_mul_of_nonneg_left
-          (mul_le_mul_of_nonneg_left h_key hKmax_nn) hC_H_nn
-    _ = C * (bigSumGoal + 1) := by
+    _ ≤ C_H * (K_max * (cardIJ * (nSq + 1) *
+        ((∑ Idx : Fin r → Fin n, ∑ Jdx : Fin s → Fin n,
+          (‖iteratedFDeriv ℝ 2 (pushed Idx Jdx) y‖ ^ 2 +
+            (pushed Idx Jdx y) ^ 2)) + 1))) :=
+      mul_le_mul_of_nonneg_left hSumIJ_rawCompSq hC_H_nn
+    _ = _ := by
       rw [hC_def]
       simp only [mul_assoc]
       rw [mul_left_comm K_max cardIJ]

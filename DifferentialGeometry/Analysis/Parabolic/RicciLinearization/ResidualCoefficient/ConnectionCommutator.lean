@@ -285,55 +285,18 @@ theorem connectionDifferenceAACommBiContrFibFixedFrame_apply_section_contMDiff
     refine hsmul.congr ?_
     intro x
     rfl
-  set T2 : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) →
-      Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯ :=
-    fun a b =>
-      { toFun := fun x : M =>
-          connectionDifferenceAACommSummandFib (I := I) g₀ g₁ x (B a x) (B b x) (Y x)
-        contMDiff_toFun := hsummand a b } with hT2_def
-  have hcoe1 : ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), T2 a b :
-      Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯) :
-        Π z : M, Tensor0SSpace 2 I z) =
-      ∑ a : Fin (Module.finrank ℝ E),
-        ((∑ b : Fin (Module.finrank ℝ E), T2 a b :
-          Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯) :
-            Π z : M, Tensor0SSpace 2 I z) :=
-    map_sum (ContMDiffSection.coeAddHom I (Tensor0SModel 2 ℝ E) ∞
-      (fun z : M => Tensor0SSpace 2 I z))
-      (fun a => ∑ b : Fin (Module.finrank ℝ E), T2 a b) Finset.univ
-  have hcoe2 : ∀ a : Fin (Module.finrank ℝ E),
-      ((∑ b : Fin (Module.finrank ℝ E), T2 a b :
-        Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯) :
-          Π z : M, Tensor0SSpace 2 I z) =
-      ∑ b : Fin (Module.finrank ℝ E), ((T2 a b : Π z : M, Tensor0SSpace 2 I z)) :=
-    fun a => map_sum (ContMDiffSection.coeAddHom I (Tensor0SModel 2 ℝ E) ∞
-      (fun z : M => Tensor0SSpace 2 I z)) (fun b => T2 a b) Finset.univ
-  have hStot := (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-    T2 a b).contMDiff
-  refine hStot.congr ?_
+  have hsum : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
+      (fun x : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
+        (E := fun z : M => Tensor0SSpace 2 I z) x
+        (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
+          connectionDifferenceAACommSummandFib (I := I) g₀ g₁ x (B a x) (B b x) (Y x))) :=
+    ContMDiff.sum_section (s := Finset.univ)
+      (fun a _ => ContMDiff.sum_section (s := Finset.univ) (fun b _ => hsummand a b))
+  refine hsum.congr ?_
   intro x
   refine congrArg (TotalSpace.mk' (Tensor0SModel 2 ℝ E)
     (E := fun z : M => Tensor0SSpace 2 I z) x) ?_
-  have hval : (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), T2 a b :
-      Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯) x =
-      ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        connectionDifferenceAACommSummandFib (I := I) g₀ g₁ x (B a x) (B b x) (Y x) := by
-    have h1 : (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), T2 a b :
-        Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯) x =
-        ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-          T2 a b : Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯) :
-            Π z : M, Tensor0SSpace 2 I z) x := rfl
-    rw [h1, hcoe1, Finset.sum_apply]
-    refine Finset.sum_congr rfl (fun a _ => ?_)
-    rw [hcoe2 a, Finset.sum_apply]
-    rfl
-  rw [connectionDifferenceAACommBiContrFibFixedFrame, sum_apply]
-  rw [show ∑ a : Fin (Module.finrank ℝ E), (∑ b : Fin (Module.finrank ℝ E),
-      connectionDifferenceAACommSummandFib (I := I) g₀ g₁ x (B a x) (B b x)) (Y x) =
-      ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        connectionDifferenceAACommSummandFib (I := I) g₀ g₁ x (B a x) (B b x) (Y x) from
-    Finset.sum_congr rfl (fun a _ => sum_apply _ _ _)]
-  rw [← hval]
+  simp only [connectionDifferenceAACommBiContrFibFixedFrame, sum_apply]
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in

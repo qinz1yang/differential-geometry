@@ -85,7 +85,7 @@ theorem exists_continuousOn_parameterDerivative_representative
     have heq := funext (fun x => (hder t ht x).deriv)
     exact heq.symm ▸ (D (w t)).continuous.comp (AddCircle.continuous_mk' 1)
   · filter_upwards [hwhi] with t ht
-    rw [ht]
+    refine (congrArg D ht).trans ?_
     dsimp only [D, ContinuousLinearMap.comp_apply]
     apply congrArg (fun z => scalarH1PiToContinuous g
       (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>

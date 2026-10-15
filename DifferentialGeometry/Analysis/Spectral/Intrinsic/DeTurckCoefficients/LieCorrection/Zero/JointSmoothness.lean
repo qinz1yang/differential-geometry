@@ -257,51 +257,17 @@ private theorem lieCorrectionZero_connectionDifferenceVF_apply_jointContMDiffOn
     have hm : m = Fin.cons (m 0) (fun i => Fin.elim0 i) := by
       funext j
       refine Fin.cases rfl (fun j => j.elim0) j
-    have e1 : Tensor0SSpace.toModel
-        (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 p.1 (Z p.1)
-          (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 2 p.1
-            ((PDE.DeTurck.deTurckVF (I := I)
-              (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) gP :
-                Π b : M, TangentSpace I b) p.1)
-            (metricConnectionDifferenceLoweredFib (I := I)
-              (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2)
-              (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g₀ p.1))) m =
-        (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2).inner p.1
-          (PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g₀ p.1
-            ((PDE.DeTurck.deTurckVF (I := I)
-              (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) gP :
-                Π b : M, TangentSpace I b) p.1) (Z p.1)) (m 0) := by
-      change Tensor0SSpace.toModel
-        (metricConnectionDifferenceLoweredFib (I := I)
-          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2)
-          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g₀ p.1)
-        (Fin.cons ((PDE.DeTurck.deTurckVF (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) gP :
-              Π b : M, TangentSpace I b) p.1)
-          (Fin.cons (Z p.1) m)) = _
-      rw [metricConnectionDifferenceLoweredFib_toModel]
-      rfl
-    have e2 : Tensor0SSpace.toModel
-        (DifferentialGeometry.Analysis.Sobolev.TensorHilbert.g0FlatCLM (I := I)
-          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) p.1
-          (PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g₀ p.1
-            ((PDE.DeTurck.deTurckVF (I := I)
-              (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) gP :
-                Π b : M, TangentSpace I b) p.1) (Z p.1))) m =
-        (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2).inner p.1
-          (PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g₀ p.1
-            ((PDE.DeTurck.deTurckVF (I := I)
-              (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) gP :
-                Π b : M, TangentSpace I b) p.1) (Z p.1)) (m 0) := by
-      refine Eq.trans (congrArg (Tensor0SSpace.toModel
-        (DifferentialGeometry.Analysis.Sobolev.TensorHilbert.g0FlatCLM (I := I)
-          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) p.1
-          (PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g₀ p.1
-            ((PDE.DeTurck.deTurckVF (I := I)
-              (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) gP :
-                Π b : M, TangentSpace I b) p.1) (Z p.1)))) hm) ?_
-      exact lieCorrectionZero_toModel_g0Flat (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) p.1 _ (m 0)
-    exact e1.trans e2.symm
+    rw [hm, lieCorrectionZero_toModel_g0Flat]
+    change Tensor0SSpace.toModel
+      (metricConnectionDifferenceLoweredFib (I := I)
+        (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2)
+        (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g₀ p.1)
+      (Fin.cons ((PDE.DeTurck.deTurckVF (I := I)
+          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) gP :
+            Π b : M, TangentSpace I b) p.1)
+        (Fin.cons (Z p.1) (Fin.cons (m 0) (fun i => Fin.elim0 i)))) = _
+    rw [metricConnectionDifferenceLoweredFib_toModel]
+    rfl
   rw [hform, DifferentialGeometry.Analysis.Sobolev.TensorHilbert.inverseMetricSharpFib_g0FlatCLM]
 
 omit [SigmaCompactSpace M] in

@@ -201,7 +201,7 @@ theorem coordInvEvolution
       forall a b : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx E,
         gInv (t : Real) x a b = gInv (t : Real) x b a := by
     intro a b
-    simpa [gInv, coordInv] using
+    exact
       DifferentialGeometry.Tensor.Coordinates.gInvChart_symm (I := I) (S.family.metric (t : Real))
         x0 hx a b
   have hDerivEq :
@@ -216,8 +216,7 @@ theorem coordInvEvolution
     have hInvG : InvG = matrixCLM (fun a b => gInv (t : Real) x a b) := by
       dsimp only [InvG, G, frame]
       rw [hEq]
-      ext v a
-      simp [frameGInvCLM, matrixCLM, gInv, frame]
+      rfl
     have hentry :=
       matrixInvDerivEntry
         (Idx := DifferentialGeometry.Tensor.Coordinates.CoordinateIdx E)
@@ -227,8 +226,9 @@ theorem coordInvEvolution
     change ((-(InvG * Gdot * InvG)) (Pi.single j (1 : Real))) i = _
     rw [hInvG]
     exact hentry
-  refine (hProj.congr_deriv hDerivEq).congr ?_ ?_
-  · intro s _hs
+  have hcoord (s : Real) :
+      gInv s x i j =
+        (ContinuousLinearMap.inverse (G s) (Pi.single j (1 : Real))) i := by
     have hEq := coordInvCLM_eq (I := I) S x0 hx s
     simpa [G, gInv, frame, sum_mul_pi_single] using congrArg
       (fun A : (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx E -> Real) →L[Real]
@@ -238,15 +238,7 @@ theorem coordInvEvolution
           (A (Pi.single (M := fun _ : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx E =>
             Real) j (1 : Real))))
       hEq |>.symm
-  · have hEq := coordInvCLM_eq (I := I) S x0 hx (t : Real)
-    simpa [G, gInv, frame, sum_mul_pi_single] using congrArg
-      (fun A : (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx E -> Real) →L[Real]
-          (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx E -> Real) =>
-        (ContinuousLinearMap.proj i :
-          (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx E -> Real) →L[Real] Real)
-          (A (Pi.single (M := fun _ : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx E =>
-            Real) j (1 : Real))))
-      hEq |>.symm
+  exact (hProj.congr_deriv hDerivEq).congr (fun s _hs => hcoord s) (hcoord (t : Real))
 
 omit [SigmaCompactSpace M] in
 theorem evolution_inverse_metric_inFrame

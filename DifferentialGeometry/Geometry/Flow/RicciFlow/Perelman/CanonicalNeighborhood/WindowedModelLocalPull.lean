@@ -254,22 +254,28 @@ private theorem preservesTangentOrientationAt_comp {A B C : Type*} [TopologicalS
     (hpg : PreservesTangentOrientationAt oB oC g (f y) hbg) :
     ∃ hb : Function.Bijective (mfderiv I3 I3 (g ∘ f) y),
       PreservesTangentOrientationAt oA oC (g ∘ f) y hb := by
-  have hcomp : mfderiv I3 I3 (g ∘ f) y = (mfderiv I3 I3 g (f y)).comp (mfderiv I3 I3 f y) :=
-    mfderiv_comp y hg hf
-  have hb : Function.Bijective (mfderiv I3 I3 (g ∘ f) y) := by
-    rw [hcomp]
-    exact hbg.comp hbf
-  refine ⟨hb, ?_⟩
-  unfold PreservesTangentOrientationAt at hpf hpg ⊢
+  let df : TangentSpace I3 y →L[ℝ] TangentSpace I3 (f y) := mfderiv I3 I3 f y
+  let dg : TangentSpace I3 (f y) →L[ℝ] TangentSpace I3 (g (f y)) := mfderiv I3 I3 g (f y)
+  let ef : TangentSpace I3 y ≃ₗ[ℝ] TangentSpace I3 (f y) :=
+    LinearEquiv.ofBijective df.toLinearMap hbf
+  let eg : TangentSpace I3 (f y) ≃ₗ[ℝ] TangentSpace I3 (g (f y)) :=
+    LinearEquiv.ofBijective dg.toLinearMap hbg
+  have hcomp : mfderiv I3 I3 (g ∘ f) y = dg.comp df := mfderiv_comp y hg hf
+  have hb : Function.Bijective (mfderiv I3 I3 (g ∘ f) y) := hcomp.symm ▸ hbg.comp hbf
+  change Orientation.map (Fin 3) ef (oA.orientation y) = oB.orientation (f y) at hpf
+  change Orientation.map (Fin 3) eg (oB.orientation (f y)) = oC.orientation (g (f y)) at hpg
+  have hp : Orientation.map (Fin 3) (ef.trans eg) (oA.orientation y) =
+      oC.orientation (g (f y)) := by
+    rw [← DifferentialGeometry.VectorBundle.map_orientation_trans_between]
+    exact (congrArg (Orientation.map (Fin 3) eg) hpf).trans hpg
   have he : LinearEquiv.ofBijective (mfderiv I3 I3 (g ∘ f) y).toLinearMap hb =
-      (LinearEquiv.ofBijective (mfderiv I3 I3 f y).toLinearMap hbf).trans
-        (LinearEquiv.ofBijective (mfderiv I3 I3 g (f y)).toLinearMap hbg) := by
-    apply LinearEquiv.ext
-    intro v
-    simp only [LinearEquiv.ofBijective_apply, LinearEquiv.trans_apply,
-      ContinuousLinearMap.coe_coe, hcomp, ContinuousLinearMap.comp_apply]
-  rw [he, ← DifferentialGeometry.VectorBundle.map_orientation_trans_between, hpf, hpg]
-  rfl
+      ef.trans eg := LinearEquiv.ext fun v => DFunLike.congr_fun hcomp v
+  refine ⟨hb, ?_⟩
+  change Orientation.map (Fin 3)
+    (LinearEquiv.ofBijective (mfderiv I3 I3 (g ∘ f) y).toLinearMap hb)
+    (oA.orientation y) = oC.orientation (g (f y))
+  exact (congrArg (fun e : TangentSpace I3 y ≃ₗ[ℝ] TangentSpace I3 (g (f y)) =>
+    Orientation.map (Fin 3) e (oA.orientation y)) he).trans hp
 
 end Comparison
 

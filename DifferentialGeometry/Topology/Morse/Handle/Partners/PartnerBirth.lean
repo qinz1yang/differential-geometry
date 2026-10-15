@@ -1941,6 +1941,83 @@ theorem exists_local_gradientLike [SigmaCompactSpace M] {f₁ : M → ℝ}
   · change 8 * ε' < (cr0.R / 2) ^ 2
     exact alg3 ε' m cr0.R hm hmr hε'm
 
+private theorem gradientLikeInsert_box_bounds {L ρ : ℝ} (hL : 0 < L) (hρ : 0 < ρ) :
+    ρ / 2 < 5 * ρ / 8 ∧ 5 * ρ / 8 < 3 * ρ / 4 ∧ 3 * ρ / 4 < ρ ∧
+      L / 8 < 3 * L / 16 ∧ 3 * L / 16 < L / 4 ∧
+      3 * L / 4 < 13 * L / 16 ∧ 13 * L / 16 < 7 * L / 8 ∧
+      -ρ < L / 8 ∧ 7 * L / 8 < L + ρ := by
+  repeat' constructor
+  all_goals linarith only [hL, hρ]
+
+private theorem gradientLikeInsert_rate {k u v : ℝ} (hk : 0 ≤ k ∧ k ≤ 1)
+    (hu : -1 ≤ u ∧ u ≤ 0) (hv : k ≠ 1 → -1 ≤ v ∧ v ≤ 0) :
+    -1 ≤ k * u + (1 - k) * v ∧ k * u + (1 - k) * v ≤ 0 := by
+  by_cases hk1 : k = 1
+  · simpa only [hk1, one_mul, sub_self, zero_mul, add_zero] using hu
+  have hv' := hv hk1
+  have h1k : 0 ≤ 1 - k := sub_nonneg.mpr hk.2
+  constructor
+  · calc
+      -1 = k * (-1) + (1 - k) * (-1) := by ring
+      _ ≤ k * u + (1 - k) * v := add_le_add
+        (mul_le_mul_of_nonneg_left hu.1 hk.1) (mul_le_mul_of_nonneg_left hv'.1 h1k)
+  · exact add_nonpos (mul_nonpos_of_nonneg_of_nonpos hk.1 hu.2)
+      (mul_nonpos_of_nonneg_of_nonpos h1k hv'.2)
+
+private theorem gradientLikeInsert_unit {k u v : ℝ}
+    (hu : k ≠ 0 → u = -1) (hv : k ≠ 1 → v = -1) :
+    k * u + (1 - k) * v = -1 := by
+  by_cases hk0 : k = 0
+  · rw [hk0, hv (by rw [hk0]; norm_num)]
+    ring
+  by_cases hk1 : k = 1
+  · rw [hk1, hu (by rw [hk1]; norm_num)]
+    ring
+  rw [hu hk0, hv hk1]
+  ring
+
+private theorem gradientLikeInsert_neg {k u v : ℝ} (hk : 0 ≤ k ∧ k ≤ 1)
+    (hu : k ≠ 0 → u < 0) (hv : k ≠ 1 → v < 0) :
+    k * u + (1 - k) * v < 0 := by
+  by_cases hk0 : k = 0
+  · simpa only [hk0, zero_mul, sub_zero, one_mul, zero_add] using
+      hv (by rw [hk0]; norm_num)
+  by_cases hk1 : k = 1
+  · simpa only [hk1, one_mul, sub_self, zero_mul, add_zero] using
+      hu (by rw [hk1]; norm_num)
+  have hu' : k * u < 0 := mul_neg_of_pos_of_neg (lt_of_le_of_ne hk.1 (Ne.symm hk0)) (hu hk0)
+  have hv' : (1 - k) * v < 0 :=
+    mul_neg_of_pos_of_neg (sub_pos.mpr (lt_of_le_of_ne hk.2 hk1)) (hv hk1)
+  exact add_neg hu' hv'
+
+private theorem gradientLikeInsert_disjoint {α β : Type*} [DecidableEq α]
+    {q r : α} {crit : Finset α}
+    (A : ∀ p, p ∈ insert q (insert r crit) → Set β) (Aq Ar : Set β)
+    (Ao : ∀ p, p ∈ crit → Set β)
+    (hq : ∀ hp, A q hp = Aq) (hr : ∀ hp, A r hp = Ar)
+    (ho : ∀ p hp hp', A p hp' = Ao p hp)
+    (hqr : Disjoint Aq Ar) (hqo : ∀ p hp, Disjoint Aq (Ao p hp))
+    (hro : ∀ p hp, Disjoint Ar (Ao p hp))
+    (hoo : ∀ p hp p' hp', p ≠ p' → Disjoint (Ao p hp) (Ao p' hp')) :
+    ∀ p hp p' hp', p ≠ p' → Disjoint (A p hp) (A p' hp') := by
+  have hsplit : ∀ p ∈ insert q (insert r crit), p = q ∨ p = r ∨ p ∈ crit := by
+    intro p hp
+    rcases Finset.mem_insert.1 hp with hp | hp
+    · exact Or.inl hp
+    exact Or.inr (Finset.mem_insert.1 hp)
+  intro p hp p' hp' hpp
+  rcases hsplit p hp with rfl | rfl | hpc <;>
+    rcases hsplit p' hp' with rfl | rfl | hpc'
+  · exact absurd rfl hpp
+  · rw [hq, hr]; exact hqr
+  · rw [hq, ho p' hpc']; exact hqo p' hpc'
+  · rw [hr, hq]; exact hqr.symm
+  · exact absurd rfl hpp
+  · rw [hr, ho p' hpc']; exact hro p' hpc'
+  · rw [ho p hpc, hq]; exact (hqo p hpc).symm
+  · rw [ho p hpc, hr]; exact (hro p hpc).symm
+  · rw [ho p hpc, ho p' hpc']; exact hoo p hpc p' hpc' hpp
+
 theorem exists_gradientLike_insert [SigmaCompactSpace M] [DecidableEq M]
     (hf : MorseStrip I f a b) (D : GradientLikeStrip I f a b crit)
     (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {x₀ : M} {c L ρ : ℝ}
@@ -1978,15 +2055,14 @@ theorem exists_gradientLike_insert [SigmaCompactSpace M] [DecidableEq M]
   set Qo : Set (Fin n → ℝ) := {y | (∀ j, j ≠ B.i₀ → |y j| < 5 * ρ / 8) ∧
     3 * L / 16 < y B.i₀ ∧ y B.i₀ < 13 * L / 16} with hQodef
   have hQoQ : Qo ⊆ Q := fun y hy => ⟨fun j hj => (hy.1 j hj).le, hy.2.1.le, hy.2.2.le⟩
+  obtain ⟨hρ25, hρ53, hρ31, hL23, hL34, hL1316, hL137, hρL, hLρ⟩ :=
+    gradientLikeInsert_box_bounds hL hρ
   have hQmid : Q ⊆ midBox B.i₀ ρ L := fun y hy =>
-    ⟨fun j hj => by linarith only [hρ, hy.1 j hj], by linarith only [hL, hρ, hy.2.1],
-      by linarith only [hL, hρ, hy.2.2]⟩
+    ⟨fun j hj => (hy.1 j hj).trans_lt hρ53, hL23.trans_le hy.2.1, hy.2.2.trans_lt hL137⟩
   have hmidbox : midBox B.i₀ ρ L ⊆ boxSet B.i₀ ρ L := fun y hy =>
-    ⟨fun j hj => by linarith only [hρ, hy.1 j hj], by linarith only [hL, hρ, hy.2.1],
-      by linarith only [hL, hρ, hy.2.2]⟩
+    ⟨fun j hj => (hy.1 j hj).trans hρ31, hρL.trans hy.2.1, hy.2.2.trans hLρ⟩
   have hinQo : innerBox B.i₀ ρ L ⊆ Qo := fun y hy =>
-    ⟨fun j hj => by linarith only [hρ, hy.1 j hj], by linarith only [hL, hρ, hy.2.1],
-      by linarith only [hL, hρ, hy.2.2]⟩
+    ⟨fun j hj => (hy.1 j hj).trans hρ25, hL34.trans hy.2.1, hy.2.2.trans hL1316⟩
   have hKbox : K ⊆ boxSet B.i₀ ρ L :=
     hKin.trans (hinQo.trans (hQoQ.trans (hQmid.trans hmidbox)))
   have hQbox : Q ⊆ boxSet B.i₀ ρ L := hQmid.trans hmidbox
@@ -2092,8 +2168,8 @@ theorem exists_gradientLike_insert [SigmaCompactSpace M] [DecidableEq M]
   have hcritO : ∀ x ∈ O, DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f₁ x ↔ x = q ∨ x = r := by
     intro x hx
     rw [hcrit₁ x]
-    have := hnocrit x (image_mono hmidbox hx)
-    tauto
+    have hn := hnocrit x (image_mono hmidbox hx)
+    exact ⟨fun h => h.elim (fun hc => (hn hc).elim) id, Or.inr⟩
   have hqc : q ∉ crit := fun h => hcrit_out q h (image_mono hKbox hqK)
   have hrc : r ∉ crit := fun h => hcrit_out r h (image_mono hKbox hrK)
   obtain ⟨dq, dr, V, ε', hVs, hVc, hVO, hVrate, hdqK, hdrK, hdqr, hdqε, hdrε, hVunit, hVneg,
@@ -2219,24 +2295,10 @@ theorem exists_gradientLike_insert [SigmaCompactSpace M] [DecidableEq M]
   have hrate₁ : ∀ x, -1 ≤ dfV I f₁ V₁ x ∧ dfV I f₁ V₁ x ≤ 0 := by
     intro x
     rw [hdfV₁]
-    obtain ⟨h1, h2⟩ := hκ01' x
-    obtain ⟨h3, h4⟩ := hVrate x
-    by_cases hk1 : κ x = 1
-    · rw [hk1]
-      simpa only [one_mul, sub_self, zero_mul, add_zero] using And.intro h3 h4
-    · rw [hdfeq x (hκnK x hk1)]
-      obtain ⟨h5, h6⟩ := D.dfV_rate x
-      have e1 : 0 ≤ κ x * (dfV I f₁ V x + 1) := mul_nonneg h1 (by linarith only [h3])
-      have e2 : 0 ≤ (1 - κ x) * (dfV I f D.V x + 1) := mul_nonneg (by linarith only [h2]) (by linarith only [h5])
-      have e3 : κ x * dfV I f₁ V x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos h1 h4
-      have e4 : (1 - κ x) * dfV I f D.V x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by linarith only [h2]) h6
-      constructor
-      · calc
-          -1 = κ x * (-1) + (1 - κ x) * (-1) := by ring
-          _ ≤ κ x * dfV I f₁ V x + (1 - κ x) * dfV I f D.V x :=
-            add_le_add (mul_le_mul_of_nonneg_left h3 h1)
-              (mul_le_mul_of_nonneg_left h5 (sub_nonneg.mpr h2))
-      · exact add_nonpos e3 e4
+    refine gradientLikeInsert_rate (hκ01' x) (hVrate x) ?_
+    intro hk1
+    rw [hdfeq x (hκnK x hk1)]
+    exact D.dfV_rate x
   have hunit₁ : ∀ x ∈ f₁ ⁻¹' Icc a b,
       (∀ p hp, x ∉ (ch p hp).χ '' {y | morseNorm n y < (ch p hp).r₀}) → dfV I f₁ V₁ x = -1 := by
     intro x hx hxB
@@ -2259,14 +2321,7 @@ theorem exists_gradientLike_insert [SigmaCompactSpace M] [DecidableEq M]
         rw [hcho p hp, (hold p hp).1, (hold p hp).2.2.2.2] at this
         exact this hmem
     rw [hdfV₁]
-    by_cases hk0 : κ x = 0
-    · rw [hk0, hB (by rw [hk0]; norm_num)]
-      ring
-    by_cases hk1 : κ x = 1
-    · rw [hk1, hA (by rw [hk1]; norm_num)]
-      ring
-    rw [hA hk0, hB hk1]
-    ring
+    exact gradientLikeInsert_unit hA hB
   have hneg₁ : ∀ x ∈ f₁ ⁻¹' Icc a b, x ∉ insert q (insert r crit) → dfV I f₁ V₁ x < 0 := by
     intro x hx hxc
     have hxq : x ≠ q := fun h => hxc (h ▸ hqmem)
@@ -2283,20 +2338,7 @@ theorem exists_gradientLike_insert [SigmaCompactSpace M] [DecidableEq M]
       rw [← hf₁K x hxK]
       exact hx
     rw [hdfV₁]
-    obtain ⟨h1, h2⟩ := hκ01' x
-    by_cases hk0 : κ x = 0
-    · rw [hk0]
-      have := hB (by rw [hk0]; norm_num)
-      simpa only [zero_mul, sub_zero, one_mul, zero_add] using this
-    by_cases hk1 : κ x = 1
-    · rw [hk1]
-      have := hA (by rw [hk1]; norm_num)
-      simpa only [one_mul, sub_self, zero_mul, add_zero] using this
-    have e1 : κ x * dfV I f₁ V x < 0 :=
-      mul_neg_of_pos_of_neg (lt_of_le_of_ne h1 (Ne.symm hk0)) (hA hk0)
-    have e2 : (1 - κ x) * dfV I f₁ D.V x < 0 :=
-      mul_neg_of_pos_of_neg (by have := lt_of_le_of_ne h2 hk1; exact sub_pos.mpr this) (hB hk1)
-    simpa only [add_zero] using add_lt_add e1 e2
+    exact gradientLikeInsert_neg (hκ01' x) hA hB
   have hqbox : dq.χ '' Metric.ball 0 dq.R' ⊆ B.ψ '' boxSet B.i₀ ρ L := hdqK.trans hintbox
   have hrbox : dr.χ '' Metric.ball 0 dr.R' ⊆ B.ψ '' boxSet B.i₀ ρ L := hdrK.trans hintbox
   have hdisj_old : ∀ p (hp : p ∈ crit) (S : Set M), S ⊆ B.ψ '' boxSet B.i₀ ρ L →
@@ -2305,24 +2347,21 @@ theorem exists_gradientLike_insert [SigmaCompactSpace M] [DecidableEq M]
   have hdisj₁ : ∀ p hp p' hp', p ≠ p' →
       Disjoint ((ch p hp).χ '' Metric.ball 0 (ch p hp).R')
         ((ch p' hp').χ '' Metric.ball 0 (ch p' hp').R') := by
-    intro p hp p' hp' hpp
-    rcases hsplit p hp with rfl | rfl | ⟨hpq, hpr, hpc⟩ <;>
-      rcases hsplit p' hp' with rfl | rfl | ⟨hpq', hpr', hpc'⟩
-    · exact absurd rfl hpp
-    · rw [hchq, hchr]; exact hdqr
-    · rw [hchq, hcho p' hpc', (hold p' hpc').1, (hold p' hpc').2.2.2.1]
-      exact hdisj_old p' hpc' _ hqbox
-    · rw [hchq, hchr]; exact hdqr.symm
-    · exact absurd rfl hpp
-    · rw [hchr, hcho p' hpc', (hold p' hpc').1, (hold p' hpc').2.2.2.1]
-      exact hdisj_old p' hpc' _ hrbox
-    · rw [hchq, hcho p hpc, (hold p hpc).1, (hold p hpc).2.2.2.1]
-      exact (hdisj_old p hpc _ hqbox).symm
-    · rw [hchr, hcho p hpc, (hold p hpc).1, (hold p hpc).2.2.2.1]
-      exact (hdisj_old p hpc _ hrbox).symm
-    · rw [hcho p hpc, (hold p hpc).1, (hold p hpc).2.2.2.1, hcho p' hpc', (hold p' hpc').1,
-        (hold p' hpc').2.2.2.1]
-      exact D.disjoint p hpc p' hpc' hpp
+    refine gradientLikeInsert_disjoint
+      (fun p hp => (ch p hp).χ '' Metric.ball 0 (ch p hp).R')
+      (dq.χ '' Metric.ball 0 dq.R') (dr.χ '' Metric.ball 0 dr.R')
+      (fun p hp => (D.chart p hp).χ '' Metric.ball 0 (D.chart p hp).R')
+      ?_ ?_ ?_ hdqr ?_ ?_ D.disjoint
+    · intro hp
+      rw [hchq]
+    · intro hp
+      rw [hchr]
+    · intro p hp hp'
+      rw [hcho p hp, (hold p hp).1, (hold p hp).2.2.2.1]
+    · intro p hp
+      exact hdisj_old p hp _ hqbox
+    · intro p hp
+      exact hdisj_old p hp _ hrbox
   have hinStrip₁ : ∀ p hp, (ch p hp).χ '' Metric.ball 0 (ch p hp).R' ⊆ f₁ ⁻¹' Ioo a b := by
     have hbox' : B.ψ '' boxSet B.i₀ ρ L ⊆ f₁ ⁻¹' Ioo a b := by
       rintro x ⟨y, hy, rfl⟩

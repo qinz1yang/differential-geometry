@@ -126,6 +126,35 @@ theorem soulCarrier_orders_of_four_le {k : ℕ∞} (hk : 4 ≤ k) :
   refine ⟨WithTop.coe_le_coe.mpr a1, WithTop.coe_le_coe.mpr a2, by exact_mod_cast a3,
     by exact_mod_cast a4, by exact_mod_cast a5, WithTop.coe_le_coe.mpr a6⟩
 
+private theorem soulCarrier_chart_fderiv {φ : EB → B} {b : B → M} {c : M → E} {y : EB}
+    (hφ : MDifferentiableAt 𝓘(ℝ, EB) 𝓘(ℝ, EB) φ y)
+    (hb : MDifferentiableAt 𝓘(ℝ, EB) I b (φ y))
+    (hc : MDifferentiableAt I 𝓘(ℝ, E) c (b (φ y))) (X : EB) :
+    fderiv ℝ (c ∘ (b ∘ φ)) y X =
+      mfderiv I 𝓘(ℝ, E) c (b (φ y))
+        (mfderiv 𝓘(ℝ, EB) I b (φ y) (mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, EB) φ y X)) := by
+  have h1 := mfderiv_comp y hb hφ
+  have h2 := mfderiv_comp y hc (hb.comp y hφ)
+  have e1 := congrArg (fun L : TangentSpace 𝓘(ℝ, EB) y →L[ℝ]
+    TangentSpace 𝓘(ℝ, E) (c (b (φ y))) => L X) h2
+  have e2 := congrArg (fun L : TangentSpace 𝓘(ℝ, EB) y →L[ℝ] TangentSpace I (b (φ y)) =>
+    mfderiv I 𝓘(ℝ, E) c (b (φ y)) (L X)) h1
+  exact (congrArg (fun L : EB →L[ℝ] E => L X)
+    (mfderiv_eq_fderiv (f := c ∘ (b ∘ φ)) (x := y))).symm.trans (e1.trans e2)
+
+private theorem soulCarrier_affineSliceCoeff_isCoercive
+    {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    {C : E → E →L[ℝ] E →L[ℝ] ℝ} {a : E} {J : P →L[ℝ] E} {z : P}
+    (hC : IsCoercive (C (a + J z))) (hJ : Injective J) :
+    IsCoercive (affineSliceCoeff C a J z) := by
+  apply ContinuousLinearMap.isCoercive_of_posDef
+  intro u hu
+  rw [affineSliceCoeff_apply]
+  obtain ⟨κ, hκ, hκu⟩ := hC
+  have hJu : J u ≠ 0 := fun h => hu (hJ (h.trans (map_zero J).symm))
+  exact lt_of_lt_of_le (mul_pos (mul_pos hκ (norm_pos_iff.mpr hJu)) (norm_pos_iff.mpr hJu))
+    (hκu _)
+
 /-- **EXIT-51, pointwise curvature identity.** For any metric `gS` on the carrier with
 `gS = b^* g`, the sectional curvature of `gS` at `s₀` is the sectional curvature of `g` on the image
 plane. -/
@@ -219,7 +248,7 @@ theorem sectionalCurvature_eq_of_totallyGeodesic_carrier [T2Space M]
       rw [Submodule.coe_orthogonalProjectionOnto_apply,
         Submodule.starProjection_eq_self_iff.mpr hmem]
     rw [hJ]
-    abel
+    exact (add_comm _ _).trans (sub_add_cancel _ _)
   have hΦs : ContMDiffOn 𝓘(ℝ, EB) 𝓘(ℝ, E) 3 Φ U := by
     have h1 : ContMDiffOn 𝓘(ℝ, EB) I 3 (fun y => b (ψ.symm y)) U :=
       (hb.of_le h3n1).comp_contMDiffOn (ψ.symm.contMDiffOn.mono inter_subset_left)
@@ -241,20 +270,7 @@ theorem sectionalCurvature_eq_of_totallyGeodesic_carrier [T2Space M]
     have hψd : MDifferentiableAt 𝓘(ℝ, EB) 𝓘(ℝ, EB) ψ.symm y := ψ.symm.mdifferentiableAt h30 hy.1
     have hbd : MDifferentiableAt 𝓘(ℝ, EB) I b (ψ.symm y) := (hb _).mdifferentiableAt hn10
     have hcd : MDifferentiableAt I 𝓘(ℝ, E) c (b (ψ.symm y)) := c.mdifferentiableAt hk0 hy.2
-    have h1 := mfderiv_comp y hbd hψd
-    have h2 := mfderiv_comp y hcd (hbd.comp y hψd)
-    have h3 : mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, E) (c ∘ (b ∘ ψ.symm)) y X =
-        mfderiv I 𝓘(ℝ, E) c (b (ψ.symm y)) (mfderiv 𝓘(ℝ, EB) I b (ψ.symm y)
-          (mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, EB) ψ.symm y X)) := by
-      have e1 := congrArg (fun L : TangentSpace 𝓘(ℝ, EB) y →L[ℝ]
-        TangentSpace 𝓘(ℝ, E) (c (b (ψ.symm y))) => L X) h2
-      have e2 := congrArg (fun L : TangentSpace 𝓘(ℝ, EB) y →L[ℝ] TangentSpace I (b (ψ.symm y)) =>
-        mfderiv I 𝓘(ℝ, E) c (b (ψ.symm y)) (L X)) h1
-      exact e1.trans e2
-    have h4 : fderiv ℝ Φ y X = mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, E) (c ∘ (b ∘ ψ.symm)) y X := by
-      rw [mfderiv_eq_fderiv]
-      rfl
-    exact h4.trans h3
+    exact soulCarrier_chart_fderiv hψd hbd hcd X
   have hpull : ∀ y ∈ U, ∀ X Y : EB,
       (gS.inner (ψ.symm y) : EB →L[ℝ] EB →L[ℝ] ℝ).bilinearComp
         (mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, EB) ψ.symm y : EB →L[ℝ] EB)
@@ -280,9 +296,10 @@ theorem sectionalCurvature_eq_of_totallyGeodesic_carrier [T2Space M]
     injective_mfderiv_of_leftInverse_soulCarrier hn10 hRb (hb s) (hR _ (hbS' s))
   have hinj : ∀ y ∈ U, Injective (fderiv ℝ Φ₀ y) := by
     intro y hy X Y hXY
-    have h1 : fderiv ℝ Φ y X = fderiv ℝ Φ y Y := by
-      rw [hfd y hy, ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply, hXY]
-    rw [hchain y hy, hchain y hy] at h1
+    have h1 := (hchain y hy X).symm.trans
+      ((congrArg (fun L : EB →L[ℝ] E => L X) (hfd y hy)).trans
+        ((congrArg J hXY).trans
+          ((congrArg (fun L : EB →L[ℝ] E => L Y) (hfd y hy)).symm.trans (hchain y hy Y))))
     have hcinj : Injective (mfderiv I 𝓘(ℝ, E) c (b (ψ.symm y))) :=
       Function.LeftInverse.injective (mfderiv_symm_apply_mfderiv_ofOrder hk0 hy.2)
     have hψinj : Injective (mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, EB) ψ.symm y) :=
@@ -304,7 +321,7 @@ theorem sectionalCurvature_eq_of_totallyGeodesic_carrier [T2Space M]
   have hcsc : ContinuousAt (fun z : D => c.symm (a₀ + J z)) z₀ :=
     ContinuousAt.comp (g := c.symm) (f := fun z : D => a₀ + J z)
       (c.symm.contMDiffOn.continuousOn.continuousAt (c.open_target.mem_nhds hz₀W))
-      (by fun_prop : Continuous fun z : D => a₀ + J z).continuousAt
+      (continuous_const.add J.continuous).continuousAt
   have hRz : ContinuousAt (fun z : D => R (c.symm (a₀ + J z))) z₀ := by
     have hRc' : ContinuousAt R (c.symm (a₀ + J z₀)) := by rw [hcx₀]; exact hRc
     exact ContinuousAt.comp (g := R) (f := fun z : D => c.symm (a₀ + J z)) hRc' hcsc
@@ -337,22 +354,15 @@ theorem sectionalCurvature_eq_of_totallyGeodesic_carrier [T2Space M]
     have hbij : Bijective (fderiv ℝ Φ₀ y : EB →ₗ[ℝ] D) :=
       ⟨hinj y hy, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim).mp (hinj y hy)⟩
     exact ⟨(LinearEquiv.ofBijective (fderiv ℝ Φ₀ y : EB →ₗ[ℝ] D) hbij).toContinuousLinearEquiv,
-      by ext; rfl⟩
+      rfl⟩
   have hΦUW : MapsTo Φ₀ U W := fun y hy => by
     change a₀ + J (Φ₀ y) ∈ c.target
     rw [hΦeq y hy]
     exact c.toPartialEquiv.map_source hy.2
   have hCAsymm : ∀ z ∈ W, ∀ u v : D, affineSliceCoeff C a₀ J z u v = affineSliceCoeff C a₀ J z v u :=
     fun z hz u v => hCsymm _ (hWU hz) (J u) (J v)
-  have hCAco : ∀ z ∈ W, IsCoercive (affineSliceCoeff C a₀ J z) := by
-    intro z hz
-    apply ContinuousLinearMap.isCoercive_of_posDef
-    intro u hu
-    rw [affineSliceCoeff_apply]
-    obtain ⟨κ, hκ, hκu⟩ := hCco _ (hWU hz)
-    have hJu : J u ≠ 0 := fun h => hu (hJinj (h.trans (map_zero J).symm))
-    exact lt_of_lt_of_le (mul_pos (mul_pos hκ (norm_pos_iff.mpr hJu)) (norm_pos_iff.mpr hJu))
-      (hκu _)
+  have hCAco : ∀ z ∈ W, IsCoercive (affineSliceCoeff C a₀ J z) :=
+    fun z hz => soulCarrier_affineSliceCoeff_isCoercive (hCco _ (hWU hz)) hJinj
   refine (coefficientSectional_transition_cross
     (b := fun y => (gS.inner (ψ.symm y) : EB →L[ℝ] EB →L[ℝ] ℝ).bilinearComp
       (mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, EB) ψ.symm y : EB →L[ℝ] EB)

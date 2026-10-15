@@ -57,12 +57,15 @@ theorem mfderiv_circleCoverS_FXC2 (ℓ a : ℝ) (t : ℝ) (v : TangentSpace 𝓘
     mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (circleCoverS_FXC2 ℓ a) t v =
       mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s : ℝ => (s : AddCircle (1 : ℝ))) ((t + a) / ℓ)
         (tangentReal_FXC2 ((t + a) / ℓ) (ℓ⁻¹ * realOfTangent_FXC2 v)) := by
+  change mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ)
+    (fun s : ℝ => (((s + a) / ℓ : ℝ) : AddCircle (1 : ℝ))) t v = _
   have h1 : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s : ℝ => (s : AddCircle (1 : ℝ)))
       ((t + a) / ℓ) :=
     AddCircle.contMDiff_coe.mdifferentiableAt (by decide)
   have h2 : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s : ℝ => (s + a) / ℓ) t :=
     (contDiff_shiftDiv_FXC2 ℓ a).contMDiff.mdifferentiableAt (by decide)
-  have hcomp : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (circleCoverS_FXC2 ℓ a) t =
+  have hcomp : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ)
+      (fun s : ℝ => (((s + a) / ℓ : ℝ) : AddCircle (1 : ℝ))) t =
       (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s : ℝ => (s : AddCircle (1 : ℝ))) ((t + a) / ℓ)).comp
         (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s : ℝ => (s + a) / ℓ) t) :=
     mfderiv_comp (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, ℝ)) (I'' := 𝓘(ℝ, ℝ))
@@ -71,11 +74,14 @@ theorem mfderiv_circleCoverS_FXC2 (ℓ a : ℝ) (t : ℝ) (v : TangentSpace 𝓘
       tangentReal_FXC2 ((t + a) / ℓ) (ℓ⁻¹ * realOfTangent_FXC2 v) := by
     rw [mfderiv_eq_fderiv]
     have : HasFDerivAt (fun s : ℝ => (s + a) / ℓ) (ℓ⁻¹ • (ContinuousLinearMap.id ℝ ℝ)) t := by
-      simpa [div_eq_inv_mul] using ((hasFDerivAt_id t).add_const a).const_mul ℓ⁻¹
+      simpa only [div_eq_inv_mul, id] using ((hasFDerivAt_id t).add_const a).const_mul ℓ⁻¹
     rw [this.fderiv]
     rfl
-  exact (congrArg (fun L => L v) hcomp).trans
-    (congrArg (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s : ℝ => (s : AddCircle (1 : ℝ))) ((t + a) / ℓ)) hd)
+  rw [hcomp]
+  change (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s : ℝ => (s : AddCircle (1 : ℝ))) ((t + a) / ℓ))
+    (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s : ℝ => (s + a) / ℓ) t v) = _
+  exact congrArg
+    (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s : ℝ => (s : AddCircle (1 : ℝ))) ((t + a) / ℓ)) hd
 
 theorem mfderiv_loopCoverS_FXC2 (ℓ a : ℝ) (x : sphereCylinder) (v : TangentSpace IC x) :
     mfderiv IC IC (loopCoverS_FXC2 ℓ a) x v =

@@ -99,6 +99,54 @@ private lemma chartGram_partial_bound_riem
     exact happ.trans <| (mul_le_mul_of_nonneg_right (hQ2 k y hy a b) (sq_nonneg V)).trans <|
       le_max_right _ _
 
+private lemma riemann_polynomial_sub_bound
+    {ι : Type*} [Fintype ι]
+    (f f' : ι → ι → ι → ℝ) (df df' : ι → ι → ι → ι → ℝ)
+    (L Mg Cd J : ℝ) (hL0 : 0 ≤ L) (hMg0 : 0 ≤ Mg) (hJ0 : 0 ≤ J)
+    (hL : ∀ a b c, |f a b c - f' a b c| ≤ L * J)
+    (hf : ∀ a b c, |f a b c| ≤ Mg)
+    (hf' : ∀ a b c, |f' a b c| ≤ Mg)
+    (hd : ∀ d a b c, |df d a b c - df' d a b c| ≤ Cd * J)
+    (i j k l : ι) :
+    |(df j i k l - df k i j l + ∑ m, (f j m l * f i k m - f k m l * f i j m)) -
+      (df' j i k l - df' k i j l + ∑ m, (f' j m l * f' i k m - f' k m l * f' i j m))| ≤
+      (2 * Cd + 4 * (Fintype.card ι : ℝ) * L * Mg) * J := by
+  classical
+  have hprod {a b c d : ℝ} (hac : |a - c| ≤ L * J) (hbd : |b - d| ≤ L * J)
+      (hb : |b| ≤ Mg) (hc : |c| ≤ Mg) :
+      |a * b - c * d| ≤ (2 * L * Mg) * J := by
+    have hsplit : a * b - c * d = (a - c) * b + c * (b - d) := by ring
+    rw [hsplit]
+    refine (abs_add_le _ _).trans ?_
+    rw [abs_mul, abs_mul]
+    exact (add_le_add
+      (mul_le_mul hac hb (abs_nonneg _) (mul_nonneg hL0 hJ0))
+      (mul_le_mul hc hbd (abs_nonneg _) hMg0)).trans_eq (by ring)
+  have hfour (a b c d : ℝ) : |(a - b) - (c - d)| ≤ |a - c| + |b - d| := by
+    have heq : (a - b) - (c - d) = (a - c) + -(b - d) := by ring
+    rw [heq]
+    exact (abs_add_le _ _).trans_eq (by rw [abs_neg])
+  have hsum : |(∑ m, (f j m l * f i k m - f k m l * f i j m)) -
+      ∑ m, (f' j m l * f' i k m - f' k m l * f' i j m)| ≤
+      (4 * (Fintype.card ι : ℝ) * L * Mg) * J := by
+    rw [← Finset.sum_sub_distrib]
+    refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+    have hstep : ∀ m ∈ (Finset.univ : Finset ι),
+        |(f j m l * f i k m - f k m l * f i j m) -
+          (f' j m l * f' i k m - f' k m l * f' i j m)| ≤ (4 * L * Mg) * J := by
+      intro m _
+      exact (hfour _ _ _ _).trans <| (add_le_add
+        (hprod (hL j m l) (hL i k m) (hf i k m) (hf' j m l))
+        (hprod (hL k m l) (hL i j m) (hf i j m) (hf' k m l))).trans_eq (by ring)
+    refine (Finset.sum_le_sum hstep).trans_eq ?_
+    rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+    ring
+  have heq (a b c d e g : ℝ) : (a - b + e) - (c - d + g) =
+      ((a - b) - (c - d)) + (e - g) := by ring
+  rw [heq]
+  exact ((abs_add_le _ _).trans (add_le_add
+    ((hfour _ _ _ _).trans (add_le_add (hd j i k l) (hd k i j l))) hsum)).trans_eq (by ring)
+
 theorem exists_abs_chartRiemannTensor_sub_le
     (gRef : SmoothRiemannianMetric I M) (α : M)
     {K : Set M} (hK : IsCompact K)
@@ -242,125 +290,21 @@ theorem exists_abs_chartRiemannTensor_sub_le
       (fun l => hMbu' c l) (fun l => hPu' a b l)
     rw [hMg, hnR]
     exact h
-  have hD1 := hCdiff' j i k l
-  have hD2 := hCdiff' k i j l
   set jet2 : Real := DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M) u u' α z with hjet
   have hjet0 : 0 ≤ jet2 := DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum_nonneg _ _ _ _
   have hjet1 : DifferentialGeometry.Tensor.Coordinates.chartMetricJet1DiffSum (I := I) (M := M) u u' α z ≤ jet2 :=
     DifferentialGeometry.Tensor.Coordinates.chartMetricJet1DiffSum_le_chartMetricJet2DiffSum (I := I) (M := M) u u' α z
-  have hjet10 : 0 ≤ DifferentialGeometry.Tensor.Coordinates.chartMetricJet1DiffSum (I := I) (M := M) u u' α z :=
-    DifferentialGeometry.Tensor.Coordinates.chartMetricJet1DiffSum_nonneg _ _ _ _
-  have hsum : ∀ m : Fin (Module.finrank Real E),
-      |chartChristoffel (I := I) u α j m l z * chartChristoffel (I := I) u α i k m z -
-          chartChristoffel (I := I) u' α j m l z * chartChristoffel (I := I) u' α i k m z| +
-        |chartChristoffel (I := I) u α k m l z * chartChristoffel (I := I) u α i j m z -
-          chartChristoffel (I := I) u' α k m l z * chartChristoffel (I := I) u' α i j m z|
-        ≤ (4 * Clip * Mg) * jet2 := by
-    intro m
-    have hb1 : |chartChristoffel (I := I) u α j m l z -
-          chartChristoffel (I := I) u' α j m l z| ≤ Clip * jet2 :=
-      (hClip' j m l).trans (mul_le_mul_of_nonneg_left hjet1 hClip0)
-    have hb2 : |chartChristoffel (I := I) u α i k m z -
-          chartChristoffel (I := I) u' α i k m z| ≤ Clip * jet2 :=
-      (hClip' i k m).trans (mul_le_mul_of_nonneg_left hjet1 hClip0)
-    have hb3 : |chartChristoffel (I := I) u α k m l z -
-          chartChristoffel (I := I) u' α k m l z| ≤ Clip * jet2 :=
-      (hClip' k m l).trans (mul_le_mul_of_nonneg_left hjet1 hClip0)
-    have hb4 : |chartChristoffel (I := I) u α i j m z -
-          chartChristoffel (I := I) u' α i j m z| ≤ Clip * jet2 :=
-      (hClip' i j m).trans (mul_le_mul_of_nonneg_left hjet1 hClip0)
-    have ht1 : |chartChristoffel (I := I) u α j m l z * chartChristoffel (I := I) u α i k m z -
-          chartChristoffel (I := I) u' α j m l z * chartChristoffel (I := I) u' α i k m z|
-        ≤ Clip * jet2 * Mg + Mg * (Clip * jet2) := by
-      have hsplit :
-          chartChristoffel (I := I) u α j m l z * chartChristoffel (I := I) u α i k m z -
-            chartChristoffel (I := I) u' α j m l z * chartChristoffel (I := I) u' α i k m z =
-          (chartChristoffel (I := I) u α j m l z - chartChristoffel (I := I) u' α j m l z) *
-              chartChristoffel (I := I) u α i k m z +
-            chartChristoffel (I := I) u' α j m l z *
-              (chartChristoffel (I := I) u α i k m z - chartChristoffel (I := I) u' α i k m z) := by
-        ring
-      rw [hsplit]
-      refine (abs_add_le _ _).trans ?_
-      rw [abs_mul, abs_mul]
-      exact add_le_add
-        (mul_le_mul hb1 (hMgu i k m) (abs_nonneg _) (mul_nonneg hClip0 hjet0))
-        (mul_le_mul (hMgu' j m l) hb2 (abs_nonneg _) hMg0)
-    have ht2 : |chartChristoffel (I := I) u α k m l z * chartChristoffel (I := I) u α i j m z -
-          chartChristoffel (I := I) u' α k m l z * chartChristoffel (I := I) u' α i j m z|
-        ≤ Clip * jet2 * Mg + Mg * (Clip * jet2) := by
-      have hsplit :
-          chartChristoffel (I := I) u α k m l z * chartChristoffel (I := I) u α i j m z -
-            chartChristoffel (I := I) u' α k m l z * chartChristoffel (I := I) u' α i j m z =
-          (chartChristoffel (I := I) u α k m l z - chartChristoffel (I := I) u' α k m l z) *
-              chartChristoffel (I := I) u α i j m z +
-            chartChristoffel (I := I) u' α k m l z *
-              (chartChristoffel (I := I) u α i j m z - chartChristoffel (I := I) u' α i j m z) := by
-        ring
-      rw [hsplit]
-      refine (abs_add_le _ _).trans ?_
-      rw [abs_mul, abs_mul]
-      exact add_le_add
-        (mul_le_mul hb3 (hMgu i j m) (abs_nonneg _) (mul_nonneg hClip0 hjet0))
-        (mul_le_mul (hMgu' k m l) hb4 (abs_nonneg _) hMg0)
-    exact (add_le_add ht1 ht2).trans_eq (by ring)
   have hRm : |chartRiemannTensor (I := I) u α i j k l z -
       chartRiemannTensor (I := I) u' α i j k l z| ≤ Cr * jet2 := by
-    rw [chartRiemannTensor_def, chartRiemannTensor_def]
-    set Au : ℝ := partialDeriv (E := E) j (chartChristoffel (I := I) u α i k l) z with hAu
-    set Bu : ℝ := partialDeriv (E := E) k (chartChristoffel (I := I) u α i j l) z with hBu
-    set Su : ℝ := ∑ m : Fin (Module.finrank Real E),
-      (chartChristoffel (I := I) u α j m l z * chartChristoffel (I := I) u α i k m z -
-        chartChristoffel (I := I) u α k m l z * chartChristoffel (I := I) u α i j m z) with hSu
-    set Au' : ℝ := partialDeriv (E := E) j (chartChristoffel (I := I) u' α i k l) z with hAu'
-    set Bu' : ℝ := partialDeriv (E := E) k (chartChristoffel (I := I) u' α i j l) z with hBu'
-    set Su' : ℝ := ∑ m : Fin (Module.finrank Real E),
-      (chartChristoffel (I := I) u' α j m l z * chartChristoffel (I := I) u' α i k m z -
-        chartChristoffel (I := I) u' α k m l z * chartChristoffel (I := I) u' α i j m z) with hSu'
-    have hD1' : |Au - Au'| ≤ Cdiff * jet2 := by rw [hAu, hAu']; exact hD1
-    have hD2' : |Bu - Bu'| ≤ Cdiff * jet2 := by rw [hBu, hBu']; exact hD2
-    have hSub : |Su - Su'| ≤ (4 * nR * Clip * Mg) * jet2 := by
-      rw [hSu, hSu']
-      rw [← Finset.sum_sub_distrib]
-      refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
-      have hstep : ∀ m ∈ (Finset.univ : Finset (Fin (Module.finrank Real E))),
-          |(chartChristoffel (I := I) u α j m l z * chartChristoffel (I := I) u α i k m z -
-                chartChristoffel (I := I) u α k m l z * chartChristoffel (I := I) u α i j m z) -
-              (chartChristoffel (I := I) u' α j m l z * chartChristoffel (I := I) u' α i k m z -
-                chartChristoffel (I := I) u' α k m l z * chartChristoffel (I := I) u' α i j m z)|
-            ≤ (4 * Clip * Mg) * jet2 := by
-        intro m _
-        set aa : ℝ := chartChristoffel (I := I) u α j m l z *
-          chartChristoffel (I := I) u α i k m z with haa
-        set bb : ℝ := chartChristoffel (I := I) u α k m l z *
-          chartChristoffel (I := I) u α i j m z with hbb
-        set cc : ℝ := chartChristoffel (I := I) u' α j m l z *
-          chartChristoffel (I := I) u' α i k m z with hcc
-        set dd : ℝ := chartChristoffel (I := I) u' α k m l z *
-          chartChristoffel (I := I) u' α i j m z with hdd
-        have hsplit : (aa - bb) - (cc - dd) = (aa - cc) - (bb - dd) := by ring
-        have hneg : (aa - cc) - (bb - dd) = (aa - cc) + -(bb - dd) := by ring
-        rw [hsplit, hneg]
-        exact ((abs_add_le (aa - cc) (-(bb - dd))).trans_eq (by rw [abs_neg])).trans (hsum m)
-      refine (Finset.sum_le_sum hstep).trans ?_
-      rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-      have hc : ((Module.finrank Real E : ℝ)) * ((4 * Clip * Mg) * jet2) =
-          (4 * nR * Clip * Mg) * jet2 := by rw [hnR]; ring
-      exact hc.le
-    have hEq : (Au - Bu + Su) - (Au' - Bu' + Su') =
-        (Au - Au') - (Bu - Bu') + (Su - Su') := by ring
-    rw [hEq]
-    calc |(Au - Au') - (Bu - Bu') + (Su - Su')|
-        ≤ |(Au - Au') - (Bu - Bu')| + |Su - Su'| := abs_add_le _ _
-      _ ≤ (|Au - Au'| + |Bu - Bu'|) + |Su - Su'| := by
-          have h : |(Au - Au') - (Bu - Bu')| ≤ |Au - Au'| + |Bu - Bu'| := by
-            have hneg : (Au - Au') - (Bu - Bu') = (Au - Au') + -(Bu - Bu') := by ring
-            rw [hneg]
-            exact (abs_add_le (Au - Au') (-(Bu - Bu'))).trans_eq (by rw [abs_neg])
-          exact add_le_add h le_rfl
-      _ ≤ (Cdiff * jet2 + Cdiff * jet2) + (4 * nR * Clip * Mg) * jet2 := by
-          exact add_le_add (add_le_add hD1' hD2') hSub
-      _ = Cr * jet2 := by rw [hCr]; ring
+    rw [chartRiemannTensor_def, chartRiemannTensor_def, hCr, hnR]
+    simpa only [Fintype.card_fin] using riemann_polynomial_sub_bound
+      (fun a b c => chartChristoffel (I := I) u α a b c z)
+      (fun a b c => chartChristoffel (I := I) u' α a b c z)
+      (fun d a b c => partialDeriv (E := E) d (chartChristoffel (I := I) u α a b c) z)
+      (fun d a b c => partialDeriv (E := E) d (chartChristoffel (I := I) u' α a b c) z)
+      Clip Mg Cdiff jet2 hClip0 hMg0 hjet0
+      (fun a b c => (hClip' a b c).trans (mul_le_mul_of_nonneg_left hjet1 hClip0))
+      hMgu hMgu' hCdiff' i j k l
   set S : Real := ∑ q ∈ Finset.range 3, metricDerivNorm (I := I) q u u' gRef y with hS
   have hS0 : 0 ≤ S := Finset.sum_nonneg fun _ _ => Real.sqrt_nonneg _
   have hjet_le : jet2 ≤ CJ * S := by

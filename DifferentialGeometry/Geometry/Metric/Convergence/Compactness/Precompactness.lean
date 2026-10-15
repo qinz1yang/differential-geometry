@@ -586,7 +586,7 @@ theorem iterFDeriv_tower_le
         _ ≤ b p * D ^ (p + 2) :=
             mul_le_mul le_rfl hprod
               (Finset.prod_nonneg (fun a _ => Real.sqrt_nonneg _)) (hbnn p)
-        _ = D ^ (p + 2) * b p := by ring
+        _ = D ^ (p + 2) * b p := mul_comm _ _
         _ ≤ D ^ (p + 2) * ∑ q ∈ Finset.range (p + 0 + 1), b q := by
             refine mul_le_mul_of_nonneg_left ?_ (pow_nonneg hD0 _)
             exact Finset.single_le_sum (fun q _ => hbnn q)
@@ -610,8 +610,7 @@ theorem iterFDeriv_tower_le
           ((leviCivitaConnectionOfMetric (I := I) gRef) (fun rr : M => V a rr) q)
             ((σ i) q),
           by
-            simpa [TensorLieDeriv.covariantDerivVectorField] using
-              TensorLieDeriv.covariantDeriv_vectorField_contMDiff (I := I)
+            exact TensorLieDeriv.covariantDeriv_vectorField_contMDiff (I := I)
                 (leviCivitaConnectionOfMetric (I := I) gRef) hcov (σ i) (V a)⟩
       let Vf : Fin m → Fin (p + 3) → ContMDiffSection I E (∞ : WithTop ℕ∞)
           (TangentSpace I : M → Type _) := fun i => Fin.cons (σ i) V
@@ -623,6 +622,33 @@ theorem iterFDeriv_tower_le
       choose Cc hCc0 hCcb using hCc
       set c : Fin m → (E →L[Real] Real) :=
         fun i => LinearMap.toContinuousLinearMap (bE.coord i) with hc
+      have hr : (r : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞) := by exact_mod_cast le_top
+      have h_addsum_bound (G : E → Real) (Gs : Fin (p + 2) → E → Real)
+          (w₀ : E) (D0 : Real) (D1 : Fin (p + 2) → Real)
+          (hG : ContDiffAt Real (∞ : WithTop ℕ∞) G w₀)
+          (hGs : ∀ a, ContDiffAt Real (∞ : WithTop ℕ∞) (Gs a) w₀)
+          (hD0 : ‖iteratedFDeriv Real r G w₀‖ ≤ D0)
+          (hD1 : ∀ a, ‖iteratedFDeriv Real r (Gs a) w₀‖ ≤ D1 a) :
+          ‖iteratedFDeriv Real r (fun w => G w + ∑ a, Gs a w) w₀‖
+            ≤ D0 + ∑ a, D1 a := by
+        rw [fun_iteratedFDeriv_add_apply (hG.of_le hr)
+            ((ContDiffAt.sum (fun a _ => hGs a)).of_le hr),
+          iteratedFDeriv_fun_sum_apply (fun a _ => (hGs a).of_le hr)]
+        exact (norm_add_le _ _).trans
+          (add_le_add hD0 ((norm_sum_le _ _).trans (Finset.sum_le_sum (fun a _ => hD1 a))))
+      have h_coord_bound (G : E → Real) (Gs : Fin m → E → Real) (w₀ : E)
+          (D : Fin m → Real)
+          (hderiv : fderiv Real G =ᶠ[𝓝 w₀] fun w => ∑ i, Gs i w • c i)
+          (hGs : ∀ i, ContDiffAt Real (∞ : WithTop ℕ∞) (Gs i) w₀)
+          (hD : ∀ i, ‖iteratedFDeriv Real r (Gs i) w₀‖ ≤ D i) :
+          ‖iteratedFDeriv Real (r + 1) G w₀‖ ≤ ∑ i, ‖c i‖ * D i := by
+        rw [← norm_iteratedFDeriv_fderiv, (hderiv.iteratedFDeriv Real r).eq_of_nhds,
+          iteratedFDeriv_fun_sum_apply
+            (f := fun i (w : E) => Gs i w • c i)
+            (fun i _ => ((hGs i).of_le hr).smul contDiffAt_const)]
+        refine (norm_sum_le _ _).trans (Finset.sum_le_sum (fun i _ => ?_))
+        exact (iteratedFDeriv_smul_const_le (c i) (hGs i)).trans
+          (mul_le_mul_of_nonneg_left (hD i) (norm_nonneg (c i)))
       refine ⟨∑ i : Fin m, ‖c i‖ * (Cf i + ∑ a : Fin (p + 2), Cc i a),
         Finset.sum_nonneg (fun i _ => mul_nonneg (norm_nonneg _)
           (add_nonneg (hCf0 i) (Finset.sum_nonneg (fun a _ => hCc0 i a)))), ?_⟩
@@ -705,7 +731,6 @@ theorem iterFDeriv_tower_le
         filter_upwards [Filter.eventually_all.mpr (fun i => hperi i)] with z' hz'
         rw [clm_eq_sum_coord bE (fderiv Real F z')]
         exact Finset.sum_congr rfl (fun i _ => by rw [hz' i])
-      have hr : (r : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞) := by exact_mod_cast le_top
       have heqf : p + 1 + r + 1 = p + (r + 1) + 1 := by omega
       have hlec : p + r + 1 ≤ p + (r + 1) + 1 := by omega
       have hrange_f : Finset.range (p + 1 + r + 1) = Finset.range (p + (r + 1) + 1) := by
@@ -719,44 +744,23 @@ theorem iterFDeriv_tower_le
             (towerStep (I := I) gRef A0 p V (σ i))) z‖
             ≤ (Cf i + ∑ a : Fin (p + 2), Cc i a) * S := by
         intro i
-        rw [hsplit i,
-          fun_iteratedFDeriv_add_apply ((hcd_first i).of_le hr) ((hcd_corrsum i).of_le hr),
-          iteratedFDeriv_fun_sum_apply (fun a _ => (hcd_correction i a).of_le hr)]
-        refine le_trans (norm_add_le _ _) ?_
+        rw [hsplit i]
         have hfst : ‖iteratedFDeriv Real r (writtenInExtChartAt I 𝓘(Real, Real) x₀
             (fun w : M => (covDerivOfField (I := I) gRef A0 (p + 1)) w
               (fun a => Vf i a w))) z‖ ≤ Cf i * S := by
-          have := hCfb i A0 y hy
-          rwa [hrange_f] at this
-        have hcsum : ‖∑ a : Fin (p + 2), iteratedFDeriv Real r
-            (writtenInExtChartAt I 𝓘(Real, Real) x₀
+          have h := hCfb i A0 y hy
+          rwa [hrange_f] at h
+        have hcorr : ∀ a : Fin (p + 2),
+            ‖iteratedFDeriv Real r (writtenInExtChartAt I 𝓘(Real, Real) x₀
               (fun w : M => (covDerivOfField (I := I) gRef A0 p) w
-                (fun bb => Vc i a bb w))) z‖
-            ≤ (∑ a : Fin (p + 2), Cc i a) * S := by
-          refine le_trans (norm_sum_le _ _) ?_
-          rw [Finset.sum_mul]
-          exact Finset.sum_le_sum (fun a _ =>
-            le_trans (hCcb i a A0 y hy)
-              (mul_le_mul_of_nonneg_left hSc (hCc0 i a)))
-        calc ‖iteratedFDeriv Real r (writtenInExtChartAt I 𝓘(Real, Real) x₀
-              (fun w : M => (covDerivOfField (I := I) gRef A0 (p + 1)) w
-                (fun a => Vf i a w))) z‖
-            + ‖∑ a : Fin (p + 2), iteratedFDeriv Real r
-                (writtenInExtChartAt I 𝓘(Real, Real) x₀
-                  (fun w : M => (covDerivOfField (I := I) gRef A0 p) w
-                    (fun bb => Vc i a bb w))) z‖
-            ≤ Cf i * S + (∑ a : Fin (p + 2), Cc i a) * S := add_le_add hfst hcsum
-          _ = (Cf i + ∑ a : Fin (p + 2), Cc i a) * S := by ring
-      rw [← norm_iteratedFDeriv_fderiv, (hgerm.iteratedFDeriv Real r).eq_of_nhds,
-        iteratedFDeriv_fun_sum_apply
-          (f := fun i (z' : E) => (writtenInExtChartAt I 𝓘(Real, Real) x₀
-            (towerStep (I := I) gRef A0 p V (σ i))) z' • c i)
-          (fun i _ => ((hcd_g i).of_le hr).smul contDiffAt_const)]
-      refine le_trans (norm_sum_le _ _) ?_
-      refine le_trans (Finset.sum_le_sum (fun i _ =>
-        iteratedFDeriv_smul_const_le (c i) (hcd_g i))) ?_
-      refine le_trans (Finset.sum_le_sum (fun i _ =>
-        mul_le_mul_of_nonneg_left (hgi i) (norm_nonneg (c i)))) (le_of_eq ?_)
+                (fun bb => Vc i a bb w))) z‖ ≤ Cc i a * S :=
+          fun a => (hCcb i a A0 y hy).trans
+            (mul_le_mul_of_nonneg_left hSc (hCc0 i a))
+        refine (h_addsum_bound _ _ z (Cf i * S) (fun a => Cc i a * S)
+          (hcd_first i) (hcd_correction i) hfst hcorr).trans (le_of_eq ?_)
+        rw [← Finset.sum_mul, ← add_mul]
+      refine (h_coord_bound F _ z (fun i => (Cf i + ∑ a, Cc i a) * S)
+        hgerm hcd_g hgi).trans (le_of_eq ?_)
       rw [Finset.sum_mul]
       exact Finset.sum_congr rfl (fun i _ => (mul_assoc _ _ _).symm)
 

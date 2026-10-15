@@ -619,8 +619,9 @@ theorem IsWeakEvolutionSolution.exists_continuous_l2_representative_with_mass_en
                 hCg hequiv Cv hCv0 hCvtop hvol t (u t)
                 (smoothMulH1ComplDirichlet q
                   (riemannianVolumeDensitySmoothMap q (G.metric t)) (u t))) := by
-  obtain ⟨Cg, Cv, hCg, hequiv, hCv0, hCvtop, hvol,
-      w, hwinit, hwmass, hwderiv⟩ := hu.exists_mass_timeH1 hXcont hacont
+  rcases hu.exists_mass_timeH1 (q := q) hXcont hacont with
+    ⟨Cg, Cv, hCg, hequiv, hCv0, hCvtop, hvol,
+      w, hwinit, hwmass, hwderiv⟩
   have hzero : (0 : ℝ) ∈ Icc (0 : ℝ) T := ⟨le_rfl, hT⟩
   have hmass : (fun t => resolventDirichlet q
       (H1ComplDirichletToLp q
@@ -636,12 +637,12 @@ theorem IsWeakEvolutionSolution.exists_continuous_l2_representative_with_mass_en
         (riemannianVolumeDensitySmoothMap q (G.metric 0)) f₀) :=
     hwinit.trans (dirichletMassLp_riesz_eq_resolvent_smoothMul_volumeDensity
       Cv hCvtop (hvol 0 hzero) f₀)
-  obtain ⟨U, hUcont, hUae, hUzero, henergy⟩ :=
-    exists_continuous_l2_representative_of_volumeDensity_mass_timeH1
-      hG hT hreg u w f₀ hmass hinit
+  rcases exists_continuous_l2_representative_of_volumeDensity_mass_timeH1
+    (q := q) (G := G) hG hT hreg u w f₀ hmass hinit with
+    ⟨U, hUcont, hUae, hUzero, henergy⟩
   refine ⟨Cg, Cv, hCg, hequiv, hCv0, hCvtop, hvol,
     U, hUcont, hUae, hUzero, fun r s hr hs => ?_⟩
-  rw [henergy r s hr hs]
+  refine (henergy r s hr hs).trans ?_
   apply intervalIntegral.integral_congr_ae_restrict
   have hsub : uIoc r s ⊆ Icc (0 : ℝ) T :=
     uIoc_subset_uIcc.trans (uIcc_subset_Icc hr hs)

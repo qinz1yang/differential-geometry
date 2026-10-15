@@ -1374,73 +1374,43 @@ private lemma per_chart_smooth_sup_bound
     have hgrad_bd := eLpNorm_norm_fderiv_chartSmoothExt_ball_le_wkpNormChart
       (n := n) (M := M) g hp_enn_one hu h_int α
     have hwkp_lt_top : wkpNormChart (n := n) (M := M) 1 (ENNReal.ofReal p) u < ⊤ := by
-      have h_per_α_mem : ∀ β : M,
-          DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkpHalfSpace
-            (d := n) 1 (ENNReal.ofReal p)
-            (chartPushed (n := n) (M := M)
-              (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M) β u)
-            (chartTargetEuclid (n := n) (M := M) β) := by
-        intro β
-        set fβ : M → ℝ := fun x : M =>
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M β
-            : C^∞⟮I_hs, M; ℝ⟯) x * u x with hfβ_def
-        have hfβ_support_chart_source : tsupport fβ ⊆ (chartAt (EuclideanHalfSpace n) β).source :=
-          tsupport_pou_mul_subset_chart_source (n := n) (M := M)
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M)
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I_hs M)
-            β u
-        have hint_image : (extChartAt I_hs β) '' (tsupport fβ) ⊆
-            DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace
-              (chartTargetEuclid (n := n) (M := M) β) :=
-          chartSmoothExtInteriorSupport_image_subset_interior
-            (n := n) (M := M) (α := β) (f := fβ) hfβ_support_chart_source (h_int β)
-        set ext_β : EuN → ℝ := chartSmoothExt (n := n) (M := M) β fβ with hext_β_def
-        have hext_β_smooth : ContDiff ℝ ∞ ext_β := by
-          rw [hext_β_def]
-          exact contDiff_chartSmoothExt_pou_mul (n := n) (M := M) β
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M)
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I_hs M)
-            hu (h_int β)
-        have hext_β_compact : HasCompactSupport ext_β := by
-          rw [hext_β_def]
-          exact hasCompactSupport_chartSmoothExt_pou_mul (n := n) (M := M) β
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M)
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I_hs M) u
-        have hext_β_support : tsupport ext_β ⊆
-            DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace
-              (chartTargetEuclid (n := n) (M := M) β) := by
-          have h1 : tsupport ext_β ⊆ (extChartAt I_hs β) '' (tsupport fβ) := by
-            rw [hext_β_def]
-            exact tsupport_chartSmoothExt_subset (n := n) (M := M) β hfβ_support_chart_source
-          exact h1.trans hint_image
-        have hOpen_int : IsOpen (DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace
-            (chartTargetEuclid (n := n) (M := M) β)) :=
-          interiorHalfSpace_chartTargetEuclid_isOpen (n := n) (M := M) β
-        have hext_β_W1p : DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-            (d := n) 1 (ENNReal.ofReal p) ext_β
-            (DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace
-              (chartTargetEuclid (n := n) (M := M) β)) :=
-          DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp_of_smooth_compactSupport
-            (d := n) hOpen_int hext_β_smooth hext_β_compact hext_β_support hp_enn_one 1
-        have h_ae : ext_β =ᵐ[volume.restrict
-            (DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace
-              (chartTargetEuclid (n := n) (M := M) β))]
-            chartPushed (n := n) (M := M)
-              (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M) β u := by
-          rw [hext_β_def, hfβ_def]
-          exact chartSmoothExt_ae_eq_chartPushed_interior (n := n) (M := M) β u
-        have h_chartPushed_W1p : DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-            (d := n) 1 (ENNReal.ofReal p)
-            (chartPushed (n := n) (M := M)
-              (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M) β u)
-            (DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace
-              (chartTargetEuclid (n := n) (M := M) β)) :=
-          (DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp_congr_ae
-            (d := n) hp_enn_one hOpen_int h_ae).mp hext_β_W1p
-        exact h_chartPushed_W1p
-      have h_mem_chart : MemWkpChart (n := n) (M := M) 1 (ENNReal.ofReal p) u :=
-        h_per_α_mem
-      exact wkpNormChart_lt_top_of_memWkpChart (n := n) (M := M) hp_enn_one h_mem_chart
+      apply wkpNormChart_lt_top_of_memWkpChart (n := n) (M := M) hp_enn_one
+      intro β
+      let fβ : M → ℝ := fun x : M =>
+        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M β
+          : C^∞⟮I_hs, M; ℝ⟯) x * u x
+      let extβ : EuN → ℝ := chartSmoothExt (n := n) (M := M) β fβ
+      let Ωβ : Set EuN := DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace
+        (chartTargetEuclid (n := n) (M := M) β)
+      have hfβ_support : tsupport fβ ⊆ (chartAt (EuclideanHalfSpace n) β).source :=
+        tsupport_pou_mul_subset_chart_source (n := n) (M := M)
+          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M)
+          (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I_hs M) β u
+      have hextβ_support : tsupport extβ ⊆ Ωβ :=
+        (tsupport_chartSmoothExt_subset (n := n) (M := M) β hfβ_support).trans
+          (chartSmoothExtInteriorSupport_image_subset_interior
+            (n := n) (M := M) (α := β) (f := fβ) hfβ_support (h_int β))
+      have hextβ_smooth : ContDiff ℝ ∞ extβ :=
+        contDiff_chartSmoothExt_pou_mul (n := n) (M := M) β
+          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M)
+          (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I_hs M)
+          hu (h_int β)
+      have hextβ_compact : HasCompactSupport extβ :=
+        hasCompactSupport_chartSmoothExt_pou_mul (n := n) (M := M) β
+          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M)
+          (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I_hs M) u
+      have hΩβ_open : IsOpen Ωβ :=
+        interiorHalfSpace_chartTargetEuclid_isOpen (n := n) (M := M) β
+      have hextβ_mem : DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
+          (d := n) 1 (ENNReal.ofReal p) extβ Ωβ :=
+        DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp_of_smooth_compactSupport
+          (d := n) hΩβ_open hextβ_smooth hextβ_compact hextβ_support hp_enn_one 1
+      have hβ_ae : extβ =ᵐ[volume.restrict Ωβ]
+          chartPushed (n := n) (M := M)
+            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M) β u :=
+        chartSmoothExt_ae_eq_chartPushed_interior (n := n) (M := M) β u
+      exact (DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp_congr_ae
+        (d := n) hp_enn_one hΩβ_open hβ_ae).mp hextβ_mem
     have hwkp_ne_top : wkpNormChart (n := n) (M := M) 1 (ENNReal.ofReal p) u ≠ ⊤ :=
       hwkp_lt_top.ne
     set N : ℝ := (wkpNormChart (n := n) (M := M) 1 (ENNReal.ofReal p) u).toReal with hN_def

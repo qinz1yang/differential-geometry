@@ -45,6 +45,10 @@ theorem integral_weak_chart_gradient_test_eq_christoffel
             (DeGiorgi.weakGradientColumn hz x j) a *
             (DeGiorgi.weakGradientColumn hz x j) b)) = 0 := by
   classical
+  have halgebra (u v t A C G : ℝ) (h : G = A - (1 / 2 : ℝ) * C) :
+      2 * u * v - t * (2 * A - C) = 2 * (v * u - t * G) := by
+    rw [h]
+    ring
   let U := chartTargetEuclid (I := 𝓘(ℝ, E)) p
   let Ψ : F → M := fun y => (extChartAt 𝓘(ℝ, E) p).symm ((toEuclidean (E := E)).symm y)
   let B := pullbackMetricCoefficients g Ψ
@@ -106,8 +110,7 @@ theorem integral_weak_chart_gradient_test_eq_christoffel
     rw [hLx]
     dsimp only [L₀] at ⊢ hΓ
     change Γ x j = fderiv ℝ B (z x) _ _ _ - (1 / 2 : ℝ) * fderiv ℝ B (z x) _ _ _ at hΓ
-    rw [hΓ]
-    ring
+    exact halgebra _ _ _ _ _ _ hΓ
   change (∫ x in Metric.ball x₀ a, ∑ j : Fin 2,
     (2 * (fderiv ℝ ζ x (EuclideanSpace.single j 1)) * (DeGiorgi.weakGradientColumn hz x j) k -
       ζ x * (2 * (fderiv ℝ B (z x) (DeGiorgi.weakGradientColumn hz x j))

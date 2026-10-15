@@ -633,206 +633,78 @@ theorem heatSemigroup_continuous_at_zero
     Filter.Tendsto (fun t : ℝ => heatSemigroup (I := I) (M := M) g t u)
         (𝓝[≥] (0 : ℝ)) (𝓝 u) := by
   set b := resolventHilbertEigenbasisSigma (I := I) (M := M) g
-  rw [Metric.tendsto_nhds]
-  intro ε hε
-  have h_summable_sq : Summable (fun i : EigenIdx (I := I) (M := M) g =>
-      (⟪b i, u⟫_ℝ) ^ 2) := summable_basis_coeff_sq (I := I) (M := M) g u
-  have hε16_pos : (0 : ℝ) < ε ^ 2 / 16 := by positivity
-  obtain ⟨T, hT⟩ : ∃ T : Finset (EigenIdx (I := I) (M := M) g),
-      ∑' i : { i : EigenIdx (I := I) (M := M) g // i ∉ T },
-        (⟪b (i : EigenIdx (I := I) (M := M) g), u⟫_ℝ) ^ 2 < ε ^ 2 / 16 := by
-    have h_hsum := h_summable_sq.hasSum
-    rw [HasSum, Metric.tendsto_nhds] at h_hsum
-    have h_evt := h_hsum (ε ^ 2 / 16) hε16_pos
-    obtain ⟨T, hT_T⟩ := h_evt.exists
-    refine ⟨T, ?_⟩
-    have h_split : ∑' i : EigenIdx (I := I) (M := M) g,
-        (⟪b i, u⟫_ℝ) ^ 2 =
-        (∑ i ∈ T, (⟪b i, u⟫_ℝ) ^ 2) +
-        ∑' i : { i : EigenIdx (I := I) (M := M) g // i ∉ T },
-          (⟪b (i : EigenIdx (I := I) (M := M) g), u⟫_ℝ) ^ 2 :=
-      (h_summable_sq.sum_add_tsum_subtype_compl T).symm
-    rw [dist_eq_norm, h_split] at hT_T
-    have h_simp : ∑ i ∈ T, (⟪b i, u⟫_ℝ) ^ 2 -
-        ((∑ i ∈ T, (⟪b i, u⟫_ℝ) ^ 2) +
-          ∑' i : { i : EigenIdx (I := I) (M := M) g // i ∉ T },
-            (⟪b (i : EigenIdx (I := I) (M := M) g), u⟫_ℝ) ^ 2) =
-        -(∑' i : { i : EigenIdx (I := I) (M := M) g // i ∉ T },
-            (⟪b (i : EigenIdx (I := I) (M := M) g), u⟫_ℝ) ^ 2) := by ring
-    rw [h_simp, norm_neg, Real.norm_eq_abs] at hT_T
-    have h_tail_nn : 0 ≤ ∑' i : { i : EigenIdx (I := I) (M := M) g // i ∉ T },
-        (⟪b (i : EigenIdx (I := I) (M := M) g), u⟫_ℝ) ^ 2 := by
-      apply tsum_nonneg
-      intro i; exact sq_nonneg _
-    rwa [abs_of_nonneg h_tail_nn] at hT_T
-  have h_head_tendsto : Tendsto (fun t : ℝ =>
-      ∑ i ∈ T, (Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) - 1) ^ 2 *
-        (⟪b i, u⟫_ℝ) ^ 2) (𝓝 (0 : ℝ)) (𝓝 0) := by
-    have h_each : ∀ i ∈ T, Tendsto (fun t : ℝ =>
-        (Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) - 1) ^ 2 *
-          (⟪b i, u⟫_ℝ) ^ 2) (𝓝 0) (𝓝 0) := by
-      intro i _
-      have h_arg : Tendsto (fun t : ℝ =>
-          -(EigenIdx.lambda (I := I) (M := M) i) * t) (𝓝 (0 : ℝ)) (𝓝 0) := by
-        have h_id : Tendsto (fun t : ℝ => t) (𝓝 (0 : ℝ)) (𝓝 0) := tendsto_id
-        have := h_id.const_mul (-(EigenIdx.lambda (I := I) (M := M) i))
-        simpa using this
-      have h_exp_to_one : Tendsto (fun t : ℝ =>
-          Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t)) (𝓝 (0 : ℝ)) (𝓝 1) := by
-        have := h_arg.rexp
-        simpa [Real.exp_zero] using this
-      have h_diff_to_zero : Tendsto (fun t : ℝ =>
-          Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) - 1)
-          (𝓝 (0 : ℝ)) (𝓝 0) := by
-        have := h_exp_to_one.sub_const 1
-        simpa using this
-      have h_sq_to_zero : Tendsto (fun t : ℝ =>
-          (Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) - 1) ^ 2)
-          (𝓝 (0 : ℝ)) (𝓝 0) := by
-        have := h_diff_to_zero.pow 2
-        simpa using this
-      have := h_sq_to_zero.mul_const ((⟪b i, u⟫_ℝ) ^ 2)
-      simpa using this
-    have h_total : Tendsto (fun t : ℝ =>
-        ∑ i ∈ T, (Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) - 1) ^ 2 *
-          (⟪b i, u⟫_ℝ) ^ 2) (𝓝 0) (𝓝 (∑ i ∈ T, (0 : ℝ))) :=
-      tendsto_finsetSum T h_each
-    simpa using h_total
-  rw [Metric.tendsto_nhds] at h_head_tendsto
-  obtain ⟨δ, hδ_pos, hδ⟩ := Metric.eventually_nhds_iff_ball.mp
-    (h_head_tendsto (ε ^ 2 / 4) (by positivity))
-  rw [Filter.eventually_iff_exists_mem]
-  refine ⟨{t : ℝ | 0 ≤ t ∧ t < δ}, ?_, ?_⟩
-  · rw [mem_nhdsWithin_iff_exists_mem_nhds_inter]
-    refine ⟨Set.Iio δ, Iio_mem_nhds hδ_pos, ?_⟩
-    intro x hx
-    refine ⟨hx.2, ?_⟩
-    exact hx.1
-  intro t ht_in
-  obtain ⟨ht_nn, ht_lt⟩ := ht_in
-  rw [dist_eq_norm]
-  suffices h_sq : ‖heatSemigroup (I := I) (M := M) g t u - u‖ ^ 2 < ε ^ 2 by
-    exact (abs_lt_of_sq_lt_sq' h_sq hε.le).2
-  rw [heatSemigroup_apply_of_nonneg (I := I) (M := M) g ht_nn u]
-  have h_summable_heat := summable_heatTerm (I := I) (M := M) g ht_nn u
-  have h_hsum_heat : HasSum (fun i : EigenIdx (I := I) (M := M) g =>
-      Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) •
-        ⟪b i, u⟫_ℝ • b i)
-      (∑' i, Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) •
-        ⟪b i, u⟫_ℝ • b i) := h_summable_heat.hasSum
-  have h_hsum_basis : HasSum (fun i : EigenIdx (I := I) (M := M) g =>
-      ⟪b i, u⟫_ℝ • b i) u := by
-    have h_repr : HasSum (fun i => b.repr u i • b i) u := b.hasSum_repr u
-    have h_eq : (fun i => b.repr u i • b i) = (fun i => ⟪b i, u⟫_ℝ • b i) := by
-      funext i; rw [b.repr_apply_apply]
-    rw [h_eq] at h_repr
-    exact h_repr
-  have h_hsum_diff : HasSum (fun i : EigenIdx (I := I) (M := M) g =>
-      Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) •
-        ⟪b i, u⟫_ℝ • b i - ⟪b i, u⟫_ℝ • b i)
-      ((∑' i, Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) •
-        ⟪b i, u⟫_ℝ • b i) - u) :=
-    h_hsum_heat.sub h_hsum_basis
-  have h_sum_diff :
-      (∑' i : EigenIdx (I := I) (M := M) g,
-        Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) •
-          ⟪b i, u⟫_ℝ • b i) - u =
-      ∑' i : EigenIdx (I := I) (M := M) g,
-        (Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) - 1) •
-          ⟪b i, u⟫_ℝ • b i := by
+  let c : EigenIdx (I := I) (M := M) g → ℝ := fun i => ⟪b i, u⟫_ℝ
+  let f : ℝ → EigenIdx (I := I) (M := M) g → ℝ := fun t i =>
+    (Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) - 1) * c i
+  have h_summable_sq : Summable (fun i => (c i) ^ 2) :=
+    summable_basis_coeff_sq (I := I) (M := M) g u
+  have h_diff_bound (x : ℝ) (hx : 0 < x) (hx_le : x ≤ 1) :
+      (x - 1) ^ 2 ≤ 4 := by
+    nlinarith only [hx, hx_le, sq_nonneg (x - 1)]
+  have h_f_sq_le (t : ℝ) (ht : 0 ≤ t) (i : EigenIdx (I := I) (M := M) g) :
+      (f t i) ^ 2 ≤ 4 * (c i) ^ 2 := by
+    obtain ⟨h_pos, h_le⟩ := heat_coeff_mem_unit_interval (I := I) (M := M) i ht
+    dsimp only [f]
+    rw [mul_pow]
+    exact mul_le_mul_of_nonneg_right (h_diff_bound _ h_pos h_le) (sq_nonneg _)
+  have h_summable_f_sq (t : ℝ) (ht : 0 ≤ t) : Summable (fun i => (f t i) ^ 2) :=
+    Summable.of_nonneg_of_le (fun i => sq_nonneg _) (h_f_sq_le t ht)
+      (h_summable_sq.mul_left 4)
+  have h_nonneg : ∀ᶠ t : ℝ in 𝓝[≥] (0 : ℝ), 0 ≤ t := self_mem_nhdsWithin
+  have h_each (i : EigenIdx (I := I) (M := M) g) :
+      Tendsto (fun t : ℝ => (f t i) ^ 2) (𝓝[≥] (0 : ℝ)) (𝓝 0) := by
+    have h_cont : Continuous (fun t : ℝ => (f t i) ^ 2) := by
+      dsimp only [f]
+      exact (((Real.continuous_exp.comp (continuous_const.mul continuous_id)).sub
+        continuous_const).mul continuous_const).pow 2
+    have h_zero : (f 0 i) ^ 2 = (0 : ℝ) := by
+      simp only [f, mul_zero, Real.exp_zero, sub_self, zero_mul,
+        zero_pow (by decide : (2 : ℕ) ≠ 0)]
+    have h_limit : Tendsto (fun t : ℝ => (f t i) ^ 2)
+        (𝓝 (0 : ℝ)) (𝓝 ((f 0 i) ^ 2)) := h_cont.tendsto 0
+    rw [h_zero] at h_limit
+    exact h_limit.mono_left nhdsWithin_le_nhds
+  have h_bound : ∀ᶠ t : ℝ in 𝓝[≥] (0 : ℝ),
+      ∀ i : EigenIdx (I := I) (M := M) g, ‖(f t i) ^ 2‖ ≤ 4 * (c i) ^ 2 := by
+    filter_upwards [h_nonneg] with t ht i
+    rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)]
+    exact h_f_sq_le t ht i
+  have h_tsum : Tendsto (fun t : ℝ => ∑' i, (f t i) ^ 2)
+      (𝓝[≥] (0 : ℝ)) (𝓝 0) := by
+    simpa only [tsum_zero] using tendsto_tsum_of_dominated_convergence
+      (h_summable_sq.mul_left 4) h_each h_bound
+  have h_norm_sq (t : ℝ) (ht : 0 ≤ t) :
+      ‖heatSemigroup (I := I) (M := M) g t u - u‖ ^ 2 = ∑' i, (f t i) ^ 2 := by
+    have h_heat : HasSum (fun i : EigenIdx (I := I) (M := M) g =>
+        Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) • c i • b i)
+        (heatSemigroup (I := I) (M := M) g t u) := by
+      rw [heatSemigroup_apply_of_nonneg (I := I) (M := M) g ht u]
+      exact (summable_heatTerm (I := I) (M := M) g ht u).hasSum
+    have h_basis : HasSum (fun i : EigenIdx (I := I) (M := M) g => c i • b i) u := by
+      simpa only [b.repr_apply_apply] using b.hasSum_repr u
+    have h_diff : HasSum (fun i : EigenIdx (I := I) (M := M) g =>
+        Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) • c i • b i - c i • b i)
+        (heatSemigroup (I := I) (M := M) g t u - u) := h_heat.sub h_basis
     have h_summand_eq : (fun i : EigenIdx (I := I) (M := M) g =>
-        Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) •
-          ⟪b i, u⟫_ℝ • b i - ⟪b i, u⟫_ℝ • b i) =
-        (fun i =>
-          (Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) - 1) •
-            ⟪b i, u⟫_ℝ • b i) := by
-      funext i; rw [sub_smul, one_smul]
-    rw [h_summand_eq] at h_hsum_diff
-    exact h_hsum_diff.tsum_eq.symm
-  rw [h_sum_diff]
-  have h_sum_eq :
-      (fun i : EigenIdx (I := I) (M := M) g =>
-        (Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) - 1) •
-          ⟪b i, u⟫_ℝ • b i) =
-      (fun i =>
-        ((Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) - 1) *
-          ⟪b i, u⟫_ℝ) • b i) := by
-    funext i; rw [mul_smul]
-  rw [h_sum_eq]
-  set f : EigenIdx (I := I) (M := M) g → ℝ := fun i =>
-    (Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) - 1) * ⟪b i, u⟫_ℝ
-  have h_f_sq_le : ∀ i, (f i) ^ 2 ≤ 4 * (⟪b i, u⟫_ℝ) ^ 2 := by
-    intro i
-    have h_pos : 0 < Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) :=
-      Real.exp_pos _
-    have h_le : Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) ≤ 1 := by
-      rw [Real.exp_le_one_iff]
-      have hlam : 0 ≤ EigenIdx.lambda (I := I) (M := M) i :=
-        lambda_nonneg (I := I) (M := M) i
-      nlinarith
-    have h_diff_sq : (Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) - 1) ^ 2 ≤ 4 := by
-      nlinarith [h_pos, h_le, sq_nonneg
-        (Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) - 1)]
-    have h_inner_sq_nn : 0 ≤ (⟪b i, u⟫_ℝ) ^ 2 := sq_nonneg _
-    change (f i) ^ 2 ≤ 4 * (⟪b i, u⟫_ℝ) ^ 2
-    have h_factor : (f i) ^ 2 =
-        (Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) - 1) ^ 2 *
-          (⟪b i, u⟫_ℝ) ^ 2 := by
-      change ((Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) - 1) *
-        ⟪b i, u⟫_ℝ) ^ 2 = _
-      ring
-    rw [h_factor]
-    nlinarith [h_diff_sq, h_inner_sq_nn]
-  have h_summable_f_sq : Summable (fun i : EigenIdx (I := I) (M := M) g => (f i) ^ 2) := by
-    refine Summable.of_nonneg_of_le ?_ ?_ (h_summable_sq.mul_left 4)
-    · intro i; positivity
-    · intro i; exact h_f_sq_le i
-  have h_norm_sq_eq := orthonormal_norm_sq_eq_tsum_sq (I := I) (M := M) g f h_summable_f_sq
-  change ‖∑' i, f i • b i‖ ^ 2 < ε ^ 2
-  rw [h_norm_sq_eq]
-  have h_split : ∑' i : EigenIdx (I := I) (M := M) g, (f i) ^ 2 =
-      (∑ i ∈ T, (f i) ^ 2) +
-      ∑' i : { i : EigenIdx (I := I) (M := M) g // i ∉ T },
-        (f (i : EigenIdx (I := I) (M := M) g)) ^ 2 :=
-    (h_summable_f_sq.sum_add_tsum_subtype_compl T).symm
-  rw [h_split]
-  have h_head_bound : ∑ i ∈ T, (f i) ^ 2 < ε ^ 2 / 4 := by
-    have h_in_ball : t ∈ Metric.ball (0 : ℝ) δ := by
-      rw [Metric.mem_ball, dist_zero_right, Real.norm_eq_abs, abs_of_nonneg ht_nn]
-      exact ht_lt
-    have h_dist := hδ t h_in_ball
-    rw [dist_zero_right, Real.norm_eq_abs] at h_dist
-    have h_head_eq_f : ∀ i,
-        (Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) - 1) ^ 2 *
-          (⟪b i, u⟫_ℝ) ^ 2 = (f i) ^ 2 := by
-      intro i
-      change _ = ((Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) - 1) *
-        ⟪b i, u⟫_ℝ) ^ 2
-      ring
-    have h_sum_eq : ∑ i ∈ T, (Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) - 1) ^ 2 *
-        (⟪b i, u⟫_ℝ) ^ 2 = ∑ i ∈ T, (f i) ^ 2 := by
-      apply Finset.sum_congr rfl
-      intros i _; exact h_head_eq_f i
-    rw [h_sum_eq] at h_dist
-    have h_nn : 0 ≤ ∑ i ∈ T, (f i) ^ 2 := by
-      apply Finset.sum_nonneg; intros; exact sq_nonneg _
-    rwa [abs_of_nonneg h_nn] at h_dist
-  have h_tail_bound : ∑' i : { i : EigenIdx (I := I) (M := M) g // i ∉ T },
-      (f (i : EigenIdx (I := I) (M := M) g)) ^ 2 < ε ^ 2 / 4 := by
-    have h_tail_le : ∑' i : { i : EigenIdx (I := I) (M := M) g // i ∉ T },
-        (f (i : EigenIdx (I := I) (M := M) g)) ^ 2 ≤
-        4 * ∑' i : { i : EigenIdx (I := I) (M := M) g // i ∉ T },
-          (⟪b (i : EigenIdx (I := I) (M := M) g), u⟫_ℝ) ^ 2 := by
-      rw [← tsum_mul_left]
-      refine Summable.tsum_le_tsum (fun i => h_f_sq_le i) ?_ ?_
-      · exact h_summable_f_sq.subtype _
-      · exact (h_summable_sq.subtype _).mul_left 4
-    have h_lt : 4 * ∑' i : { i : EigenIdx (I := I) (M := M) g // i ∉ T },
-        (⟪b (i : EigenIdx (I := I) (M := M) g), u⟫_ℝ) ^ 2 < 4 * (ε ^ 2 / 16) := by
-      apply mul_lt_mul_of_pos_left hT (by norm_num : (0 : ℝ) < 4)
-    have h_eq : 4 * (ε ^ 2 / 16) = ε ^ 2 / 4 := by ring
-    linarith [h_tail_le, h_lt, h_eq]
-  linarith [h_head_bound, h_tail_bound]
+        Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) • c i • b i - c i • b i) =
+        (fun i => f t i • b i) := by
+      funext i
+      dsimp only [f]
+      rw [mul_smul, sub_smul, one_smul]
+    rw [h_summand_eq] at h_diff
+    exact (congrArg (fun v : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) =>
+      ‖v‖ ^ 2) h_diff.tsum_eq).symm.trans
+        (orthonormal_norm_sq_eq_tsum_sq (I := I) (M := M) g (f t) (h_summable_f_sq t ht))
+  rw [Metric.tendsto_nhds] at h_tsum ⊢
+  intro ε hε
+  filter_upwards [h_tsum (ε ^ 2) (sq_pos_of_pos hε), h_nonneg] with t h_sum ht
+  rw [dist_zero_right, Real.norm_eq_abs,
+    abs_of_nonneg (tsum_nonneg fun i => sq_nonneg (f t i))] at h_sum
+  rw [dist_eq_norm]
+  have h_sq : ‖heatSemigroup (I := I) (M := M) g t u - u‖ ^ 2 < ε ^ 2 := by
+    rw [h_norm_sq t ht]
+    exact h_sum
+  exact (abs_lt_of_sq_lt_sq' h_sq hε.le).2
 
 end HeatEquation
 end Analysis

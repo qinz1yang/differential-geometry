@@ -220,7 +220,7 @@ theorem hstepW_O74 {P : OrientedThreeStage.{u}} {g : P.Metric}
         exact (hφg j (hj.trans hmceil) p (riemannianBallOf_mono _ _ (by linarith only [h2Rβ]) hp)).trans_le hβδ)
   have hβi : 0 < (βw t₂)⁻¹ := inv_pos.2 hβ0
   obtain ⟨U, hU1, hU2, hU3, hU4⟩ := step_good_O54 H (postMetric F.observation t₂) t₂⁻¹ hpos e he
-    he' hiso φ U' y₀ hβ0 hρ.le (by linarith) hey hU'b hφs hφe hφg
+    he' hiso φ U' y₀ hβ0 hρ.le (by linarith only [hρβ, hβi]) hey hU'b hφs hφe hφg
   have hmin0 : 0 ≤ min ε 1 := le_min hε.le zero_le_one
   have hcm : c * min ε 1 ≤ min ε 1 := mul_le_of_le_one_left hmin0 hc1
   have hσI : ∀ μ : ℝ, Real.smoothTransition μ ∈ Icc (0 : ℝ) 1 :=

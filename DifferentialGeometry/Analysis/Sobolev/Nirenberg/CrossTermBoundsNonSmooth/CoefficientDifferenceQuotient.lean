@@ -422,6 +422,41 @@ private lemma integrable_eta_sq_diffQuot_g_sq_cross2
   exact hint
 
 
+omit [NeZero d] in
+private lemma cross2_abs_sum_integral_bound
+    {α : Type*} [MeasurableSpace α] (μ : Measure α)
+    (F : Fin d → Fin d → α → ℝ) (P Q : Fin d → α → ℝ) (a b : ℝ)
+    (hF : ∀ i j, Integrable (F i j) μ)
+    (hP : ∀ j, Integrable (P j) μ) (hQ : ∀ i, Integrable (Q i) μ)
+    (hbound : ∀ i j x, |F i j x| ≤ a * P j x + b * Q i x) :
+    |∑ i : Fin d, ∑ j : Fin d, ∫ x, F i j x ∂μ| ≤
+      (Fintype.card (Fin d) : ℝ) * (a * ∫ x, ∑ j : Fin d, P j x ∂μ) +
+      (Fintype.card (Fin d) : ℝ) * (b * ∫ x, ∑ i : Fin d, Q i x ∂μ) := by
+  classical
+  have hpair (i j : Fin d) :
+      |∫ x, F i j x ∂μ| ≤ ∫ x, (a * P j x + b * Q i x) ∂μ :=
+    (abs_integral_le_integral_abs).trans
+      (integral_mono (hF i j).abs ((hP j).const_mul a |>.add ((hQ i).const_mul b))
+        (hbound i j))
+  have hsplit (i j : Fin d) :
+      ∫ x, (a * P j x + b * Q i x) ∂μ =
+        a * (∫ x, P j x ∂μ) + b * (∫ x, Q i x ∂μ) := by
+    rw [integral_add ((hP j).const_mul a) ((hQ i).const_mul b),
+      integral_const_mul, integral_const_mul]
+  calc
+    |∑ i : Fin d, ∑ j : Fin d, ∫ x, F i j x ∂μ| ≤
+        ∑ i : Fin d, ∑ j : Fin d, |∫ x, F i j x ∂μ| :=
+      (Finset.abs_sum_le_sum_abs _ _).trans
+        (Finset.sum_le_sum (fun i _ => Finset.abs_sum_le_sum_abs _ _))
+    _ ≤ ∑ i : Fin d, ∑ j : Fin d, ∫ x, (a * P j x + b * Q i x) ∂μ :=
+      Finset.sum_le_sum (fun i _ => Finset.sum_le_sum (fun j _ => hpair i j))
+    _ = _ := by
+      rw [integral_finsetSum _ (fun j _ => hP j),
+        integral_finsetSum _ (fun i _ => hQ i)]
+      simp_rw [hsplit, Finset.sum_add_distrib]
+      simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, ← Finset.mul_sum]
+
+
 theorem coefficient_difference_quotient_mixed_term_bound_nonsmooth_quantitative
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {g : Fin d → E → ℝ}
@@ -454,313 +489,107 @@ theorem coefficient_difference_quotient_mixed_term_bound_nonsmooth_quantitative
           ∑ i : Fin d, ((g i) x) ^ 2
         ∂(volume : Measure E) := by
   classical
-  set M : ℝ := Classical.choose
+  let M : ℝ := Classical.choose
     (SmoothEllipticBilinearForm.bounded_fderiv_a_on_compact (d := d) B k hΩ'_compact)
-    with hM_eq
-  have hM_nn : 0 ≤ M :=
-    (Classical.choose_spec
-      (SmoothEllipticBilinearForm.bounded_fderiv_a_on_compact
-        (d := d) B k hΩ'_compact)).1
-  have h_M : ∀ i j : Fin d, ∀ x ∈ closure Ω',
-      |(fderiv ℝ (fun x : E => B.a x i j) x) (EuclideanSpace.single k 1)| ≤ M :=
-    (Classical.choose_spec
-      (SmoothEllipticBilinearForm.bounded_fderiv_a_on_compact
-        (d := d) B k hΩ'_compact)).2
-  set d_real : ℝ := (Fintype.card (Fin d) : ℝ) with hd_real
-  have hd_pos : 0 < d_real := by
-    rw [hd_real]; exact_mod_cast Fintype.card_pos
-  have hd_nn : 0 ≤ d_real := hd_pos.le
-  have hε'_pos : 0 < ε / d_real := div_pos hε hd_pos
-  set C : ℝ := (M^2 / (4 * (ε / d_real))) * d_real^2 with hC_def
-  have hC_nn : 0 ≤ C := by
-    rw [hC_def]
-    exact mul_nonneg
-      (div_nonneg (sq_nonneg M)
-        (mul_nonneg (by norm_num : (0 : ℝ) ≤ 4) hε'_pos.le))
-      (sq_nonneg d_real)
+  have hM := Classical.choose_spec
+    (SmoothEllipticBilinearForm.bounded_fderiv_a_on_compact (d := d) B k hΩ'_compact)
+  let n : ℝ := (Fintype.card (Fin d) : ℝ)
+  have hn_pos : 0 < n := by
+    dsimp only [n]
+    exact_mod_cast Fintype.card_pos (α := Fin d)
+  have hn_nn : 0 ≤ n := hn_pos.le
+  have hn_one : 1 ≤ n := by
+    dsimp only [n]
+    have hn_nat : 0 < Fintype.card (Fin d) := Fintype.card_pos
+    exact_mod_cast hn_nat
+  have ha_pos : 0 < ε / n := div_pos hε hn_pos
+  let b : ℝ := M^2 / (4 * (ε / n))
+  have hb : 0 ≤ b := div_nonneg (sq_nonneg M)
+    (mul_nonneg (by norm_num : (0 : ℝ) ≤ 4) ha_pos.le)
   intro h hh hh_le
-  have h_thick_in_Ω' : Metric.cthickening |h| (tsupport η) ⊆ Ω' := hh_support_in_Ω' hh_le
-  have h_each_pointwise := fun (i j : Fin d) (x : E) =>
-    cross_2_pointwise_bound_nonsmooth (d := d) B g hη hη_range i j k hM_nn h_M
-      h_thick_in_Ω' hε'_pos x
-  set S : ℝ := ∑ i : Fin d, ∑ j : Fin d, ∫ x,
-        diffQuot k h (fun y : E => B.a y i j) x * (η x)^2 *
-        ((g i) x) *
-        diffQuot k h (g j) x
-      ∂(volume : Measure E) with hS_def
-  rw [abs_neg]
-  have h_abs_sum : |S| ≤
-      ∑ i : Fin d, ∑ j : Fin d, |∫ x,
-          diffQuot k h (fun y : E => B.a y i j) x * (η x)^2 *
-          ((g i) x) *
-          diffQuot k h (g j) x
-        ∂(volume : Measure E)| :=
-    (Finset.abs_sum_le_sum_abs _ _).trans
-      (Finset.sum_le_sum (fun i _ => Finset.abs_sum_le_sum_abs _ _))
-  refine h_abs_sum.trans ?_
-  have h_integrand_int : ∀ i j : Fin d, Integrable (fun x : E =>
-      diffQuot k h (fun y => B.a y i j) x * (η x)^2 *
-        ((g i) x) *
-        diffQuot k h (g j) x) volume :=
-    fun i j => integrable_cross_2_summand_nonsmooth (d := d) B hg_l2 hη hη_support
-      i j k hh
-  have h_first_int : ∀ j : Fin d, Integrable (fun x : E =>
-      (ε / d_real) * (η x)^2 *
-        (diffQuot k h (g j) x)^2) volume :=
-    fun j => integrable_const_eta_sq_diffQuot_g_sq_cross2 (d := d) hg_l2 hη hη_support
-      j k h (ε / d_real)
-  have h_second_int : ∀ i : Fin d, Integrable (fun x : E =>
-      (M^2 / (4 * (ε / d_real))) * (η x)^2 *
-        (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-        ((g i) x)^2) volume :=
-    fun i => integrable_const_eta_sq_indicator_g_sq (d := d) hg_l2 hη hη_support i
-      (M^2 / (4 * (ε / d_real)))
-  have h_pt_bound_int : ∀ i j : Fin d, Integrable (fun x : E =>
-      (ε / d_real) * (η x)^2 *
-        (diffQuot k h (g j) x)^2 +
-      (M^2 / (4 * (ε / d_real))) * (η x)^2 *
-        (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-        ((g i) x)^2) volume :=
-    fun i j => (h_first_int j).add (h_second_int i)
-  have h_per_pair_bound : ∀ i j : Fin d,
-      |∫ x, diffQuot k h (fun y => B.a y i j) x * (η x)^2 *
-          ((g i) x) *
-          diffQuot k h (g j) x ∂(volume : Measure E)| ≤
-      ∫ x, ((ε / d_real) * (η x)^2 *
-          (diffQuot k h (g j) x)^2 +
-        (M^2 / (4 * (ε / d_real))) * (η x)^2 *
-          (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-          ((g i) x)^2) ∂(volume : Measure E) := by
-    intro i j
-    have h_tri := abs_integral_le_integral_abs (μ := (volume : Measure E))
-      (f := fun x : E => diffQuot k h (fun y => B.a y i j) x * (η x)^2 *
-          ((g i) x) *
-          diffQuot k h (g j) x)
-    refine h_tri.trans ?_
-    refine integral_mono_ae ((h_integrand_int i j).abs) (h_pt_bound_int i j) ?_
-    refine Filter.Eventually.of_forall ?_
+  let F (i j : Fin d) (x : E) : ℝ :=
+    diffQuot k h (fun y : E => B.a y i j) x * (η x)^2 *
+      g i x * diffQuot k h (g j) x
+  let P (j : Fin d) (x : E) : ℝ := (η x)^2 * (diffQuot k h (g j) x)^2
+  let Q (i : Fin d) (x : E) : ℝ :=
+    (η x)^2 * (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) * (g i x)^2
+  have hF (i j : Fin d) : Integrable (F i j) volume :=
+    integrable_cross_2_summand_nonsmooth (d := d) B hg_l2 hη hη_support i j k hh
+  have hP (j : Fin d) : Integrable (P j) volume :=
+    integrable_eta_sq_diffQuot_g_sq_cross2 (d := d) hg_l2 hη hη_support j k h
+  have hQ (i : Fin d) : Integrable (Q i) volume := by
+    simpa only [Q, one_mul] using
+      integrable_const_eta_sq_indicator_g_sq (d := d) hg_l2 hη hη_support i 1
+  have hpoint (i j : Fin d) (x : E) :
+      |F i j x| ≤ (ε / n) * P j x + b * Q i x := by
+    simpa only [F, P, Q, b, mul_assoc] using
+      cross_2_pointwise_bound_nonsmooth (d := d) B g hη hη_range i j k hM.1 hM.2
+        (hh_support_in_Ω' hh_le) ha_pos x
+  have hraw := cross2_abs_sum_integral_bound (volume : Measure E) F P Q
+    (ε / n) b hF hP hQ hpoint
+  have hPsum : (∫ x, ∑ j : Fin d, P j x ∂(volume : Measure E)) =
+      ∫ x, (η x)^2 * ∑ j : Fin d, (diffQuot k h (g j) x)^2
+        ∂(volume : Measure E) := by
+    congr 1
+    funext x
+    exact (Finset.mul_sum _ _ _).symm
+  have hg_sq (i : Fin d) : Integrable (fun x : E => (g i x)^2) volume := by
+    have heq : (fun x : E => (g i x)^2) = (g i) * (g i) := by
+      funext x
+      exact sq (g i x)
+    rw [heq]
+    exact MemLp.integrable_mul (p := 2) (q := 2) (hg_l2 i) (hg_l2 i)
+  have hg_sum : Integrable (fun x : E => ∑ i : Fin d, (g i x)^2) volume :=
+    integrable_finsetSum _ (fun i _ => hg_sq i)
+  have hQbound : (∫ x, ∑ i : Fin d, Q i x ∂(volume : Measure E)) ≤
+      ∫ x in Ω', ∑ i : Fin d, (g i x)^2 ∂(volume : Measure E) := by
+    rw [← integral_indicator hΩ'.measurableSet]
+    refine integral_mono (integrable_finsetSum _ (fun i _ => hQ i))
+      (hg_sum.integrableOn.integrable_indicator hΩ'.measurableSet) ?_
     intro x
-    exact h_each_pointwise i j x
-  have h_outer_sum :
-      ∑ i : Fin d, ∑ j : Fin d, |∫ x,
-          diffQuot k h (fun y => B.a y i j) x * (η x)^2 *
-          ((g i) x) *
-          diffQuot k h (g j) x ∂(volume : Measure E)| ≤
-      ∑ i : Fin d, ∑ j : Fin d,
-        ∫ x, ((ε / d_real) * (η x)^2 *
-            (diffQuot k h (g j) x)^2 +
-          (M^2 / (4 * (ε / d_real))) * (η x)^2 *
-            (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-            ((g i) x)^2) ∂(volume : Measure E) :=
-    Finset.sum_le_sum (fun i _ => Finset.sum_le_sum
-      (fun j _ => h_per_pair_bound i j))
-  refine h_outer_sum.trans ?_
-  have h_total_eq :
-      ∑ i : Fin d, ∑ j : Fin d,
-        ∫ x, ((ε / d_real) * (η x)^2 *
-            (diffQuot k h (g j) x)^2 +
-          (M^2 / (4 * (ε / d_real))) * (η x)^2 *
-            (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-            ((g i) x)^2) ∂(volume : Measure E) =
-      ε * ∫ x, (η x)^2 *
-          ∑ j : Fin d, (diffQuot k h (g j) x)^2
-        ∂(volume : Measure E) +
-      d_real * ((M^2 / (4 * (ε / d_real))) *
-        ∫ x, (η x)^2 *
-            ∑ i : Fin d, (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-              ((g i) x)^2
-          ∂(volume : Measure E)) := by
-    let J (j : Fin d) : ℝ := ∫ x, (η x)^2 *
-      (diffQuot k h (g j) x)^2 ∂(volume : Measure E)
-    let K (i : Fin d) : ℝ := ∫ x, (η x)^2 *
-      (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-      ((g i) x)^2 ∂(volume : Measure E)
-    have h_pair (i j : Fin d) :
-        ∫ x, ((ε / d_real) * (η x)^2 *
-            (diffQuot k h (g j) x)^2 +
-          (M^2 / (4 * (ε / d_real))) * (η x)^2 *
-            (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-            ((g i) x)^2) ∂(volume : Measure E) =
-        (ε / d_real) * J j + (M^2 / (4 * (ε / d_real))) * K i := by
-      dsimp only [J, K]
-      rw [integral_add (h_first_int j) (h_second_int i)]
-      simp_rw [mul_assoc, integral_const_mul]
-    have hJ : (∑ j : Fin d, J j) =
-        ∫ x, (η x)^2 * ∑ j : Fin d,
-          (diffQuot k h (g j) x)^2 ∂(volume : Measure E) := by
-      dsimp only [J]
-      rw [← integral_finsetSum _ (fun j _ =>
-        integrable_eta_sq_diffQuot_g_sq_cross2 (d := d) hg_l2 hη hη_support j k h)]
-      congr 1
-      funext x
-      rw [Finset.mul_sum]
-    have hK_int (i : Fin d) : Integrable (fun x : E =>
-        (η x)^2 * (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-          ((g i) x)^2) volume := by
-      simpa only [one_mul] using
-        integrable_const_eta_sq_indicator_g_sq (d := d) hg_l2 hη hη_support i 1
-    have hK : (∑ i : Fin d, K i) =
-        ∫ x, (η x)^2 * ∑ i : Fin d,
-          (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-            ((g i) x)^2 ∂(volume : Measure E) := by
-      dsimp only [K]
-      rw [← integral_finsetSum _ (fun i _ => hK_int i)]
-      congr 1
-      funext x
-      simp only [Finset.mul_sum, mul_assoc]
-    simp_rw [h_pair, Finset.sum_add_distrib]
-    simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-    change d_real * (∑ j : Fin d, (ε / d_real) * J j) +
-        (∑ i : Fin d, d_real * ((M^2 / (4 * (ε / d_real))) * K i)) = _
-    simp only [← Finset.mul_sum]
-    rw [hJ, hK, ← mul_assoc, mul_div_cancel₀ _ (ne_of_gt hd_pos)]
-    simp only [Finset.mul_sum]
-  rw [h_total_eq]
-  have h_M_factor_nn : 0 ≤ M^2 / (4 * (ε / d_real)) := by
-    exact div_nonneg (sq_nonneg M)
-      (mul_nonneg (by norm_num : (0 : ℝ) ≤ 4) hε'_pos.le)
-  have h_d_real_ge_one : 1 ≤ d_real := by
-    rw [hd_real]
-    have hd_natpos : 0 < Fintype.card (Fin d) := Fintype.card_pos
-    exact_mod_cast hd_natpos
-  have h_ind_bound :
-      ∫ x, (η x)^2 *
-        ∑ i : Fin d, (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-          ((g i) x)^2 ∂(volume : Measure E) ≤
-      ∫ x in Ω', ∑ i : Fin d, ((g i) x)^2
-        ∂(volume : Measure E) := by
-    have h_pointwise : ∀ x : E,
-        (η x)^2 * ∑ i : Fin d, (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-          ((g i) x)^2 ≤
-        (Set.indicator Ω' (fun y : E => ∑ i : Fin d,
-          ((g i) y)^2)) x := by
-      intro x
-      by_cases hx : x ∈ tsupport η
-      · have hx_Ω' : x ∈ Ω' :=
-          h_thick_in_Ω' (self_subset_cthickening _ hx)
-        rw [Set.indicator_of_mem hx_Ω']
-        have h_η_in : η x ∈ Set.Icc (0 : ℝ) 1 := hη_range ⟨x, rfl⟩
-        have h_η_sq_le : (η x)^2 ≤ 1 := by
-          have h_η_le : η x ≤ 1 := h_η_in.2
-          have h_η_nn : 0 ≤ η x := h_η_in.1
-          calc (η x)^2 ≤ (1 : ℝ)^2 := by
-                  refine pow_le_pow_left₀ h_η_nn h_η_le 2
-            _ = 1 := one_pow _
-        simp only [Set.indicator_of_mem hx, one_mul]
-        have h_sum_nn : 0 ≤ ∑ i : Fin d, ((g i) x)^2 :=
-          Finset.sum_nonneg (fun i _ => sq_nonneg _)
-        calc (η x)^2 * (∑ i : Fin d, ((g i) x)^2) ≤
-              1 * (∑ i : Fin d, ((g i) x)^2) :=
-            mul_le_mul_of_nonneg_right h_η_sq_le h_sum_nn
-          _ = ∑ i : Fin d, ((g i) x)^2 := one_mul _
-      · have h_η_zero : η x = 0 := image_eq_zero_of_notMem_tsupport hx
-        rw [h_η_zero]
-        simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, zero_mul, ge_iff_le]
-        by_cases hx_Ω' : x ∈ Ω'
-        · rw [Set.indicator_of_mem hx_Ω']
-          exact Finset.sum_nonneg (fun i _ => sq_nonneg _)
-        · rw [Set.indicator_of_notMem hx_Ω']
-    have h_lhs_int : Integrable (fun x : E =>
-        (η x)^2 * ∑ i : Fin d, (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-          ((g i) x)^2) volume := by
-      have h_each_int (i : Fin d) : Integrable (fun x : E =>
-          (η x)^2 * (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-            ((g i) x)^2) volume := by
-        simpa only [one_mul] using
-          integrable_const_eta_sq_indicator_g_sq (d := d) hg_l2 hη hη_support i 1
-      have h_sum_int := integrable_finsetSum (Finset.univ : Finset (Fin d))
-        (fun i _ => h_each_int i)
-      have h_eq : (fun x : E => ∑ i : Fin d,
-          (η x)^2 * (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-            ((g i) x)^2) =
-          (fun x : E => (η x)^2 * ∑ i : Fin d,
-            (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-              ((g i) x)^2) := by
-        funext x
-        simp only [Finset.mul_sum, mul_assoc]
-      rw [h_eq] at h_sum_int
-      exact h_sum_int
-    have h_g_sq_int : ∀ i : Fin d, Integrable (fun x : E => ((g i) x)^2)
-        (volume : Measure E) := by
-      intro i
-      have h_eq : (fun x : E => ((g i) x)^2) = (g i) * (g i) := by
-        funext x
-        change ((g i) x)^2 = ((g i) x) * ((g i) x)
-        exact sq _
-      rw [h_eq]
-      exact MemLp.integrable_mul (p := 2) (q := 2) (hg_l2 i) (hg_l2 i)
-    have h_sum_g_sq_int : Integrable (fun x : E =>
-        ∑ i : Fin d, ((g i) x)^2) (volume : Measure E) :=
-      integrable_finsetSum (Finset.univ : Finset (Fin d))
-        (fun i _ => h_g_sq_int i)
-    have h_sum_g_sq_intOn : IntegrableOn (fun x : E =>
-        ∑ i : Fin d, ((g i) x)^2) Ω' (volume : Measure E) :=
-      h_sum_g_sq_int.integrableOn
-    have h_rhs_int : Integrable (fun y : E =>
-        Set.indicator Ω' (fun z : E => ∑ i : Fin d,
-          ((g i) z)^2) y) volume :=
-      h_sum_g_sq_intOn.integrable_indicator hΩ'.measurableSet
-    have h_int_le := integral_mono h_lhs_int h_rhs_int h_pointwise
-    refine h_int_le.trans ?_
-    rw [show (fun y : E => Set.indicator Ω' (fun z : E => ∑ i : Fin d,
-            ((g i) z)^2) y) =
-        Set.indicator Ω' (fun z : E => ∑ i : Fin d,
-          ((g i) z)^2) from rfl]
-    rw [MeasureTheory.integral_indicator hΩ'.measurableSet]
-  have h_combine :
-      d_real * ((M^2 / (4 * (ε / d_real))) *
-        ∫ x, (η x)^2 *
-            ∑ i : Fin d, (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-              ((g i) x)^2 ∂(volume : Measure E)) ≤
-      C * ∫ x in Ω',
-          ∑ i : Fin d, ((g i) x) ^ 2
-        ∂(volume : Measure E) := by
-    have h_step1 : d_real * ((M^2 / (4 * (ε / d_real))) *
-        ∫ x, (η x)^2 *
-            ∑ i : Fin d, (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-              ((g i) x)^2 ∂(volume : Measure E)) ≤
-        d_real * ((M^2 / (4 * (ε / d_real))) *
-          ∫ x in Ω', ∑ i : Fin d, ((g i) x)^2
-            ∂(volume : Measure E)) := by
-      refine mul_le_mul_of_nonneg_left ?_ hd_nn
-      exact mul_le_mul_of_nonneg_left h_ind_bound h_M_factor_nn
-    refine h_step1.trans ?_
-    have h_J_nn : 0 ≤ ∫ x in Ω',
-        ∑ i : Fin d, ((g i) x)^2
-          ∂(volume : Measure E) := by
-      refine integral_nonneg ?_
-      intro x
-      exact Finset.sum_nonneg (fun i _ => sq_nonneg _)
-    have h_step2 :
-        d_real * ((M^2 / (4 * (ε / d_real))) *
-          ∫ x in Ω', ∑ i : Fin d, ((g i) x)^2
-            ∂(volume : Measure E)) ≤
-        d_real^2 * ((M^2 / (4 * (ε / d_real))) *
-          ∫ x in Ω', ∑ i : Fin d, ((g i) x)^2
-            ∂(volume : Measure E)) := by
-      have h_factor_nn :
-          0 ≤ (M^2 / (4 * (ε / d_real))) *
-            ∫ x in Ω', ∑ i : Fin d, ((g i) x)^2
-              ∂(volume : Measure E) :=
-        mul_nonneg h_M_factor_nn h_J_nn
-      have h_d_le_d_sq : d_real ≤ d_real^2 := by
-        calc
-          d_real = d_real * 1 := (mul_one d_real).symm
-          _ ≤ d_real * d_real :=
-            mul_le_mul_of_nonneg_left h_d_real_ge_one hd_nn
-          _ = d_real^2 := (sq d_real).symm
-      exact mul_le_mul_of_nonneg_right h_d_le_d_sq h_factor_nn
-    refine h_step2.trans ?_
-    have h_C_eq : C = d_real^2 * (M^2 / (4 * (ε / d_real))) := by
-      rw [hC_def]; ring
-    rw [show d_real^2 * ((M^2 / (4 * (ε / d_real))) *
-        ∫ x in Ω', ∑ i : Fin d, ((g i) x)^2
-          ∂(volume : Measure E)) =
-      (d_real^2 * (M^2 / (4 * (ε / d_real)))) *
-        ∫ x in Ω', ∑ i : Fin d, ((g i) x)^2
-          ∂(volume : Measure E) from by ring]
-    rw [← h_C_eq]
-  exact add_le_add le_rfl h_combine
+    by_cases hx : x ∈ tsupport η
+    · have hxΩ : x ∈ Ω' :=
+        hh_support_in_Ω' hh_le (self_subset_cthickening _ hx)
+      rw [Set.indicator_of_mem hxΩ]
+      have hηx := hη_range (show η x ∈ Set.range η from ⟨x, rfl⟩)
+      have hηsq : (η x)^2 ≤ 1 := by
+        simpa only [one_pow] using pow_le_pow_left₀ hηx.1 hηx.2 2
+      calc
+        ∑ i : Fin d, Q i x = (η x)^2 * ∑ i : Fin d, (g i x)^2 := by
+          simp only [Q, Set.indicator_of_mem hx, mul_one, Finset.mul_sum]
+        _ ≤ 1 * ∑ i : Fin d, (g i x)^2 :=
+          mul_le_mul_of_nonneg_right hηsq (Finset.sum_nonneg (fun i _ => sq_nonneg _))
+        _ = _ := one_mul _
+    · simp only [Q, Set.indicator_of_notMem hx, mul_zero, zero_mul,
+        Finset.sum_const_zero]
+      by_cases hxΩ : x ∈ Ω'
+      · rw [Set.indicator_of_mem hxΩ]
+        exact Finset.sum_nonneg (fun i _ => sq_nonneg _)
+      · rw [Set.indicator_of_notMem hxΩ]
+  have hJ : 0 ≤ ∫ x in Ω', ∑ i : Fin d, (g i x)^2 ∂(volume : Measure E) :=
+    integral_nonneg (fun x => Finset.sum_nonneg (fun i _ => sq_nonneg _))
+  have hn_sq : n ≤ n^2 := by
+    calc
+      n = n * 1 := (mul_one n).symm
+      _ ≤ n * n := mul_le_mul_of_nonneg_left hn_one hn_nn
+      _ = n^2 := (sq n).symm
+  have htail : n * (b * ∫ x, ∑ i : Fin d, Q i x ∂(volume : Measure E)) ≤
+      (b * n^2) * ∫ x in Ω', ∑ i : Fin d, (g i x)^2 ∂(volume : Measure E) := by
+    calc
+      _ ≤ n * (b * ∫ x in Ω', ∑ i : Fin d, (g i x)^2
+          ∂(volume : Measure E)) :=
+        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hQbound hb) hn_nn
+      _ ≤ n^2 * (b * ∫ x in Ω', ∑ i : Fin d, (g i x)^2
+          ∂(volume : Measure E)) :=
+        mul_le_mul_of_nonneg_right hn_sq (mul_nonneg hb hJ)
+      _ = _ := by rw [← mul_assoc, mul_comm (n^2) b]
+  have hna : n * (ε / n) = ε := mul_div_cancel₀ ε (ne_of_gt hn_pos)
+  change |∑ i : Fin d, ∑ j : Fin d, ∫ x, F i j x ∂(volume : Measure E)| ≤
+    n * ((ε / n) * ∫ x, ∑ j : Fin d, P j x ∂(volume : Measure E)) +
+    n * (b * ∫ x, ∑ i : Fin d, Q i x ∂(volume : Measure E)) at hraw
+  rw [← mul_assoc, hna, hPsum] at hraw
+  rw [abs_neg]
+  exact hraw.trans (add_le_add le_rfl htail)
 
 
 theorem coefficient_difference_quotient_mixed_term_bound_nonsmooth

@@ -65,22 +65,25 @@ theorem section34_corner_exterior_push_isPLHomeomorphOn (a b : Bool) :
     IsPLHomeomorphOn (section34CornerExteriorPush a b)
       (section34CornerBase a b ×ˢ Icc (0 : ℝ) 1)
       (section34CornerExteriorPush a b '' (section34CornerBase a b ×ˢ Icc (0 : ℝ) 1)) := by
+  have hadd (d : Bool) (x y t u : ℝ) :
+      (x + y) + (if d then -(t + u) / 2 else -(-(t + u)) / 2) =
+        (x + (if d then -t / 2 else -(-t) / 2)) +
+          (y + (if d then -u / 2 else -(-u) / 2)) := by
+    cases d <;> simp only [Bool.false_eq_true, ↓reduceIte, neg_add, add_div,
+      add_assoc, add_left_comm]
+  have hsmul (d : Bool) (c x t : ℝ) :
+      c * x + (if d then -(c * t) / 2 else -(-(c * t)) / 2) =
+        c * (x + (if d then -t / 2 else -(-t) / 2)) := by
+    cases d <;> simp only [Bool.false_eq_true, ↓reduceIte, neg_neg, mul_add,
+      ← mul_div_assoc, mul_neg]
   let L : ((ℝ × ℝ) × ℝ) →ₗ[ℝ] ℝ × ℝ :=
     { toFun := section34CornerExteriorPush a b
       map_add' := by
         intro z w
-        apply Prod.ext
-        · cases a <;> dsimp [section34CornerExteriorPush, section34CornerPush] <;>
-            simp only [neg_add, add_div, add_assoc, add_left_comm]
-        · cases b <;> dsimp [section34CornerExteriorPush, section34CornerPush] <;>
-            simp only [neg_add, add_div, add_assoc, add_left_comm]
+        exact Prod.ext (hadd a z.1.1 w.1.1 z.2 w.2) (hadd b z.1.2 w.1.2 z.2 w.2)
       map_smul' := by
         intro c z
-        apply Prod.ext
-        · cases a <;> dsimp [section34CornerExteriorPush, section34CornerPush] <;>
-            simp only [neg_neg, mul_add, ← mul_div_assoc, mul_neg]
-        · cases b <;> dsimp [section34CornerExteriorPush, section34CornerPush] <;>
-            simp only [neg_neg, mul_add, ← mul_div_assoc, mul_neg] }
+        exact Prod.ext (hsmul a c z.1.1 z.2) (hsmul b c z.1.2 z.2) }
   have hP : IsPolyhedron (section34CornerBase a b ×ˢ Icc (0 : ℝ) 1) :=
     (section34_corner_base_isPolyhedron a b).prod isHPolytope_Icc.isPolyhedron
   exact isPLHomeomorphOn_of_isPiecewiseAffineOn_of_bijOn hP

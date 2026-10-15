@@ -50,9 +50,18 @@ private theorem sectional_upper_bound_of_scalar_estimates
     calc
       _ ≤ gu * gv := sub_le_self _ (sq_nonneg guv)
       _ ≤ ((1 + ε) * Gu) * ((1 + ε) * Gv) := hh
-      _ = _ := by ring
+      _ = _ := by rw [sq]; ac_rfl
   have hcoef : (1 + ε) * (240 * ε) + ε * K ≤ ε * (360 + K) := by
-    nlinarith only [hε, hε0]
+    have hscale : (1 + ε) * (240 : ℝ) ≤ 360 := by
+      calc
+        _ ≤ (1 + (1 / 2 : ℝ)) * 240 :=
+          mul_le_mul_of_nonneg_right (add_le_add le_rfl hε) (by norm_num)
+        _ = _ := by norm_num
+    calc
+      _ = ((1 + ε) * 240) * ε + ε * K := by rw [mul_assoc]
+      _ ≤ 360 * ε + ε * K :=
+        add_le_add (mul_le_mul_of_nonneg_right hscale hε0) le_rfl
+      _ = _ := by rw [mul_add, mul_comm 360 ε]
   have h1 := mul_le_mul_of_nonneg_left hgram hc'
   have h2 := mul_le_mul_of_nonneg_right hcoef hP
   have h3 := mul_le_mul_of_nonneg_right hbudget hP
@@ -61,9 +70,19 @@ private theorem sectional_upper_bound_of_scalar_estimates
     calc
       _ ≤ c' * ((1 + ε) ^ 2 * (Gu * Gv)) +
           (ε * (360 + K)) * (Gu * Gv) := add_le_add h1 h2
-      _ = (ε * (360 + K) + (1 + ε) ^ 2 * c') * (Gu * Gv) := by ring
+      _ = (ε * (360 + K) + (1 + ε) ^ 2 * c') * (Gu * Gv) := by
+        rw [add_mul]
+        ac_rfl
       _ ≤ _ := h3
-  linarith only [hupper, herr, hsum]
+  calc
+    _ ≤ c * (Gu * Gv) -
+        ((1 + ε) * (240 * ε) + ε * K) * (Gu * Gv) :=
+      le_sub_iff_add_le.mpr hsum
+    _ = -(((1 + ε) * (240 * ε) + ε * K) * (Gu * Gv) +
+        -(c * (Gu * Gv))) := by
+      rw [neg_add, neg_neg, sub_eq_add_neg, add_comm]
+    _ ≤ -Rg := neg_le_neg
+      ((sub_le_iff_le_add.mp herr).trans (add_le_add le_rfl hupper))
 
 /-- Upper transfer of sectional bounds (F-a.G1): if `Rm_G(u,v,v,u) ≤ -c·gram_G(u,v)` and the
 `G`-jets of `g - G` of orders `≤ 2` are at most `ε ≤ 1/2` at `x`, then
@@ -104,24 +123,15 @@ theorem metricRm04StandardAt_upper_bound_of_small_metric_derivatives
     calc
       _ ≤ ε * G.inner x u u + G.inner x u u :=
         sub_le_iff_le_add.mp (abs_le.mp h).2
-      _ = _ := by ring
+      _ = _ := by rw [add_mul, one_mul, add_comm]
   have hA : IsAlgCurvForm (fun u v w z : TangentSpace I x =>
       metricRm04StandardAt g x u v w z) :=
     mem_algebraicCurvatureTensorSubmodule.mp
       (metricRm04At_mem_algebraicCurvatureTensorSubmodule g x)
   have hAn : IsAlgCurvForm (fun u v w z : TangentSpace I x =>
       -metricRm04StandardAt g x u v w z) :=
-    { add_left := fun a b y z w => by
-        simp only [hA.add_left a b y z w, neg_add]
-      smul_left := fun t a y z w => by
-        simp only [hA.smul_left t a y z w, mul_neg]
-      anti_first := fun a b z w => by
-        simp only [hA.anti_first a b z w]
-      anti_last := fun a b z w => by
-        simp only [hA.anti_last a b z w]
-      bianchi := fun a b z w => by
-        have h := hA.bianchi a b z w
-        linarith only [h] }
+    mem_algebraicCurvatureTensorSubmodule.mp
+      (Submodule.neg_mem _ (mem_algebraicCurvatureTensorSubmodule.mpr hA))
   let G' : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ :=
     { toFun := fun u => (G.inner x u).toLinearMap
       map_add' := by intros; ext; simp
@@ -145,8 +155,7 @@ theorem metricRm04StandardAt_upper_bound_of_small_metric_derivatives
           metricRm04StandardAt g x u v v u - metricRm04StandardAt G x u v v u ≤
             ((1 + ε) * (240 * ε) + ε * K) *
               (G.inner x u u * G.inner x v v) := by
-        convert (abs_le.mp herr).2 using 1
-        ring
+        simpa only [mul_assoc] using (abs_le.mp herr).2
       exact sectional_upper_bound_of_scalar_estimates hε0 hε hc'
         (metric_inner_self_nonneg G x u) (metric_inner_self_nonneg G x v)
         (metric_inner_self_nonneg g x v) (htwo u) (htwo v) hup herr' hbudget)
@@ -154,7 +163,7 @@ theorem metricRm04StandardAt_upper_bound_of_small_metric_derivatives
   have h := hlow u v
   change c' * (g.inner x u u * g.inner x v v - (g.inner x u v) ^ 2) ≤
     -metricRm04StandardAt g x u v v u at h
-  linarith only [h]
+  simpa only [neg_neg] using neg_le_neg h
 
 /-- Lower transfer to a nonpositive bound (F-a.G2): if `c·gram_G ≤ Rm_G(u,v,v,u)` and the
 `G`-jets of `g - G` of orders `≤ 2` are at most `ε ≤ 1/2` at `x`, then `c'·gram_g ≤ Rm_g(u,v,v,u)`

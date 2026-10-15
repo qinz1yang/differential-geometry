@@ -297,6 +297,63 @@ theorem circle_cutoff_one_of_window_BAUGD
       S.rho (S.markerCentre_BAUGC (.inl j)) * 1 := by rw [h, mul_one]
   exact mul_left_cancel₀ hR.ne' h2
 
+private theorem contributor_cancel_radius_BAUGD (R x : ℝ) (hR : 0 < R)
+    (hx : R * x ≤ R / 50) : x ≤ 1 / 50 := by
+  have hx' : R * x ≤ R * (1 / 50) := by
+    simpa only [div_eq_mul_inv, one_mul] using hx
+  exact le_of_mul_le_mul_left hx' hR
+
+private theorem contributor_norm_bound_BAUGD {H : Type} [NormedAddCommGroup H] (a b : H)
+    (hab : ‖a - b‖ ≤ (1 / 50 : ℝ)) (hb : ‖b‖ ≤ (13 / 2 : ℝ)) : ‖a‖ ≤ (8 : ℝ) := by
+  have htri := norm_le_insert' a b
+  linarith only [htri, hab, hb]
+
+private theorem contributor_scale_bound_BAUGD (a b R d di dq L : ℝ) (hL : 0 ≤ L)
+    (hR : 3 / 4 * R ≤ b) (hab : |a - b| ≤ L * d) (htri : d ≤ di + dq)
+    (hdi : di ≤ 10 * R) (hdq : dq ≤ 10 * R) : |a - b| ≤ 80 / 3 * L * b := by
+  have hscale : L * (20 * R) ≤ 80 / 3 * L * b := by
+    calc
+      _ = (80 / 3) * (L * (3 / 4 * R)) := by ring
+      _ ≤ (80 / 3) * (L * b) :=
+        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hR hL) (by norm_num)
+      _ = _ := by ring
+  calc
+    _ ≤ L * d := hab
+    _ ≤ L * (di + dq) := mul_le_mul_of_nonneg_left htri hL
+    _ ≤ L * (10 * R + 10 * R) := mul_le_mul_of_nonneg_left (add_le_add hdi hdq) hL
+    _ = L * (20 * R) := by ring
+    _ ≤ _ := hscale
+
+private theorem contributor_rho_pair_bound_BAUGD (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
+    (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) (j : S.CircleIdx_BAUGD)
+    (p q : W.pieceInterior ⊤)
+    (hp : letI := inducedMetricSpace S.completion.metric; dist p j.1 < 200 * S.rho j.1)
+    (hq : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 200 * S.rho j.1) :
+    |S.rho p.val - S.rho q.val| ≤
+      Λ * (letI := inducedMetricSpace S.completion.metric; dist p q) := by
+  let _ := inducedMetricSpace S.completion.metric
+  let _ := S.completion.complete
+  have hj := (Set.Finite.mem_toFinset _).mp j.2
+  have hj1 : ENNReal.ofReal 10 < distanceToBoundary W g j.1 :=
+    (S.family.circle.centres_subset hj).1
+  have htr := (S.transport_spec.2.1 j.1 hj1).2
+  have hrj := S.rho_pos j.1
+  have hC : (200 : ℝ) ≤ 2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹ := by
+    have hβinv : 0 ≤ (β 1)⁻¹ := inv_nonneg.mpr hβ1.le
+    have hbinv : 0 ≤ b⁻¹ := inv_nonneg.mpr hb.le
+    linarith only [hΔ, hV, hβinv, hbinv]
+  have hrad := mul_le_mul_of_nonneg_right hC hrj.le
+  have hpK : p ∈ ball j.1 ((2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹) * S.rho j.1) :=
+    ball_subset_ball hrad (mem_ball.mpr hp)
+  have hqK : q ∈ ball j.1 ((2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹) * S.rho j.1) :=
+    ball_subset_ball hrad (mem_ball.mpr hq)
+  have hdist : riemannianEDistOf g p.val q.val = edist p q := htr p hpK q hqK
+  have hlip := S.scale_spec.2.1 p.val q.val
+  have h1 : ENNReal.ofReal |S.rho p.val - S.rho q.val| ≤ ENNReal.ofReal (Λ * dist p q) := by
+    refine hlip.trans ?_
+    rw [hdist, ENNReal.ofReal_mul hΛ, edist_dist]
+  exact (ENNReal.ofReal_le_ofReal_iff (mul_nonneg hΛ dist_nonneg)).mp h1
+
 /-- **(SC) the contributor scale at stage `0`**: for a point `q` of the circle chart `j` with
 `‖η_j(q)‖ ≤ 13/2` (the `ψ₀` localization) and a window contributor `i ∈ S₀` of `x = π₀F_∂(q)`,
 `|ℓ_ρ(i) − ρ(q)| ≤ 80/3 Λρ(q)` (both points in `B(j, 10ρ_j)` by TCP01; `ρ` is `Λ`-Lipschitz). -/
@@ -315,7 +372,7 @@ theorem circle_contributor_scale_BAUGD
           ((actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap q.val)))).Nonempty) :
     |S.scaleMarker_BIF i - S.rho q.val| ≤ 80 / 3 * Λ * S.rho q.val := by
   let _ := inducedMetricSpace S.completion.metric
-  have hΔ : 0 < Δ := by linarith
+  have hΔ : 0 < Δ := zero_lt_one.trans_le hΔ1
   have hq7 : q ∈ S.markerCore7_BAUGC (.inl j) := ⟨hqd, hqη.trans (by norm_num)⟩
   have hjc : j.1 ∈ S.stageCentres_BIF 0 := (Set.Finite.mem_toFinset _).mp j.2
   have hqcore : q ∈ (actualSlotsV2_BAUGD S).stageCore 0 :=
@@ -326,7 +383,12 @@ theorem circle_contributor_scale_BAUGD
     hwin qi hqi
   have hζq : S.circleCutoffW_BAUGD j q.val = 1 :=
     S.markerCutoffW_eq_one_of_core7_BAUGD hΔ (.inl j) hq7
-  have hci := S.circle_scale_comparable_BAUGD hΛ hΔ1 hΛΔ hV hβ1 hb j qi.val (by rw [hζi]; norm_num)
+  have hζipos : 0 < S.circleCutoffW_BAUGD j qi.val := by
+    rw [hζi]
+    exact zero_lt_one
+  have hqid : dist qi j.1 < 200 * S.rho j.1 :=
+    S.circle_dist_lt_of_cutoff_pos_BAUGD j qi hζipos
+  have hci := S.circle_scale_comparable_BAUGD hΛ hΔ1 hΛΔ hV hβ1 hb j qi.val hζipos
   have hcq := S.circle_scale_comparable_BAUGD hΛ hΔ1 hΛΔ hV hβ1 hb j q.val (by rw [hζq]; norm_num)
   have hri := (stageRadius_bounds_V2_BAUGD DP hsg.le hqicore).2
   rw [hqi] at hri
@@ -338,32 +400,22 @@ theorem circle_contributor_scale_BAUGD
   rw [← hqi, stageProj_zero_V2_BAUGD S, stageProj_zero_V2_BAUGD S, dist_eq_norm] at hd2
   have hclose := S.circle_coord_close_BAUGD j hζi hζq
   have hρj := S.rho_pos j.1.val
-  have hη : ‖S.circleCoordW_BAUGD j qi.val - S.circleCoordW_BAUGD j q.val‖ ≤ 1 / 50 := by
-    have h1 : S.rho j.1 * ‖S.circleCoordW_BAUGD j qi.val - S.circleCoordW_BAUGD j q.val‖ ≤
-        S.rho j.1 * (1 / 50) := by linarith
-    exact le_of_mul_le_mul_left h1 hρj
+  have hη : ‖S.circleCoordW_BAUGD j qi.val - S.circleCoordW_BAUGD j q.val‖ ≤ 1 / 50 :=
+    contributor_cancel_radius_BAUGD _ _ hρj (hclose.trans hd2)
   have hηq : ‖S.circleCoordW_BAUGD j q.val‖ ≤ 13 / 2 := by
     rw [← S.circleEta_eq_circleCoordW_BAUGD]; exact hqη
-  have hηi : ‖S.circleCoordW_BAUGD j qi.val‖ ≤ 8 := by
-    have := norm_le_insert' (S.circleCoordW_BAUGD j qi.val) (S.circleCoordW_BAUGD j q.val)
-    linarith
-  have hdi := S.circle_dist_lt_ten_BAUGD j qi
-    (S.circle_dist_lt_of_cutoff_pos_BAUGD j qi (by rw [hζi]; norm_num)) hηi
+  have hηi : ‖S.circleCoordW_BAUGD j qi.val‖ ≤ 8 :=
+    contributor_norm_bound_BAUGD _ _ hη hηq
+  have hdi := S.circle_dist_lt_ten_BAUGD j qi hqid hηi
   have hdq := S.circle_dist_lt_ten_BAUGD j q hqd (hηq.trans (by norm_num))
-  have hli := S.rho_sub_le_circle_BAUGD hΛ hΔ hV hβ1 hb j qi
-    (S.circle_dist_lt_of_cutoff_pos_BAUGD j qi (by rw [hζi]; norm_num))
-  have hlq := S.rho_sub_le_circle_BAUGD hΛ hΔ hV hβ1 hb j q hqd
+  have hρdiff := contributor_rho_pair_bound_BAUGD (S := S) hΛ hΔ hV hβ1 hb j qi q hqid hqd
+  have htri : dist qi q ≤ dist qi j.1 + dist q j.1 := by
+    have ht := dist_triangle qi j.1 q
+    rwa [dist_comm j.1 q] at ht
   have hℓ : S.scaleMarker_BIF i = S.rho qi.val := by
     rw [← hqi, stageProj_zero_V2_BAUGD S, S.scaleMarker_boundaryOriginalMap_BIF]
   rw [hℓ]
-  have e1 : Λ * dist qi j.1 ≤ Λ * (10 * S.rho j.1) := mul_le_mul_of_nonneg_left hdi.le hΛ
-  have e2 : Λ * dist q j.1 ≤ Λ * (10 * S.rho j.1) := mul_le_mul_of_nonneg_left hdq.le hΛ
-  have e3 : Λ * (20 * S.rho j.1) ≤ 80 / 3 * Λ * S.rho q.val := by nlinarith [hcq.1]
-  have h4 : |S.rho qi.val - S.rho q.val| ≤
-      |S.rho qi.val - S.rho j.1.val| + |S.rho q.val - S.rho j.1.val| := by
-    have := abs_sub_le (S.rho qi.val) (S.rho j.1.val) (S.rho q.val)
-    rwa [abs_sub_comm (S.rho j.1.val) (S.rho q.val)] at this
-  linarith
+  exact contributor_scale_bound_BAUGD _ _ _ _ _ _ _ hΛ hcq.1 hρdiff htri hdi.le hdq.le
 
 /-- `2c_wβ/r ≤ 800/9 (c_w/Σ)Λ` for `β = 80/3 Λρ`, `r ≥ 3/5 Σρ`. -/
 theorem smv_const_le_BAUGD {cw₀ sg Λ' ρq r : ℝ} (hcw : 0 ≤ cw₀) (hsg : 0 < sg) (hΛ : 0 ≤ Λ')

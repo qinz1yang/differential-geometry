@@ -290,14 +290,12 @@ theorem metricDerivNorm_eq_raw_pullbackError_of_map_jets
       exact congrArg (fun Q : TangentSpace I z →L[ℝ] TangentSpace I z →L[ℝ] ℝ =>
         tensor0SModelAt (I := I) (M := M) 2 p z (bilinearTensor02 (Q - G.inner z))) hy
   have hB := pullbackError_model_contDiffAt (f := h) (p := p) (n := n) g G hp hh
-  have hAB : iteratedMetricCovariantDerivative G 2 A k p =
-      iteratedMetricCovariantDerivative G 2 B k p :=
-    iteratedMetricCovariantDerivative_eq_of_coordinate_jets G n 2 A B p
+  have hAB := iteratedMetricCovariantDerivative_eq_of_coordinate_jets G n 2 A B p
       (mem_interior_iff_mem_nhds.mp hp) (hB.congr_of_eventuallyEq hgerm) hB
       (fun j _ => (hgerm.iteratedFDeriv ℝ j).self_of_nhds) k hk
   refine Eq.trans ?_ (congrArg (tensor0SFiberNorm G p (2 + k))
     (hAB.trans (iteratedMetricCovariantDerivative_pullbackError_eq_of_map_jets
       (f := f) (h := h) (p := p) (n := n) g G hp hfp heq hf hh hjets k hk).symm))
-  apply metricDerivNorm_eq_iterated_inner_difference
+  exact metricDerivNorm_eq_iterated_inner_difference q G G k p
 
 end DifferentialGeometry.Geometry

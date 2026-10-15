@@ -292,16 +292,14 @@ theorem CuspEmbedding.bcp01b_differential_of_contract (e : CuspEmbedding W g K �
     rw [hsplit]
     exact bcp01b_differential_add_bound h1 h2 hcoef (Real.sqrt_nonneg _)
   · set u₀ := mfderiv halfCollarModel W.model e.toFun p dz with hu₀
-    have hζu : mvfderiv W.model ζ (e.toFun p) u₀ = 1 := by
-      have h := e.mfderiv_height_invFunOn_mfderiv hp dz
-      rw [hdz2] at h
-      exact h
-    have hsub := e.mfderiv_comp_sub_height hp hηd dz
-    rw [hdz2] at hsub
-    change _ = mvfderiv W.model (fun y => η y - ζ y) (e.toFun p) u₀ at hsub
+    have hed : MDifferentiableAt halfCollarModel W.model e.toFun p :=
+      (e.contMDiffOn.contMDiffAt (isOpen_cuspDomain.mem_nhds hp)).mdifferentiableAt (by simp)
+    have hchain : (show ℝ from mfderiv halfCollarModel 𝓘(ℝ, ℝ) (η ∘ e.toFun) p dz) =
+        mvfderiv W.model η (e.toFun p) u₀ := by
+      rw [mfderiv_comp p hηd hed]
+      rfl
     have hηu : mvfderiv W.model η (e.toFun p) u₀ ≥ 1 - ε := by
-      rw [hsplit, hζu, ← hsub]
-      rw [sub_add_cancel]
+      rw [← hchain]
       exact hvertical.1
     have hgu : g.inner (e.toFun p) u₀ u₀ ≤ 1 + δ := by
       have h := e.pullback_inner_vertical_le hp dz rfl

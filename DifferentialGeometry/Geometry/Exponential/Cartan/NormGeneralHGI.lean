@@ -274,39 +274,13 @@ theorem expMapIntrinsic_mfderiv_inner_self_eq_of_radial_curvature
     rw [show V' 0 = i u from hV0'] at hconst
     exact hconst.trans (hi (basis a) u)
   have hspeed : ∀ t : ℝ,
-      g.inner (γ t) (V t) (V t) = g.inner p u u := by
-    intro t
-    change g.inner
-        (intrinsicGeodesic (I := I) g hEnorm p
-          (show TangentSpace I p from u) t)
-        (mfderiv 𝓘(ℝ, ℝ) I
-          (intrinsicGeodesic (I := I) g hEnorm p
-            (show TangentSpace I p from u)) t (1 : ℝ))
-        (mfderiv 𝓘(ℝ, ℝ) I
-          (intrinsicGeodesic (I := I) g hEnorm p
-            (show TangentSpace I p from u)) t (1 : ℝ)) =
-      g.inner p (show TangentSpace I p from u)
-        (show TangentSpace I p from u)
-    exact intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p
+      g.inner (γ t) (V t) (V t) = g.inner p u u := fun t =>
+    intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p
       (show TangentSpace I p from u) t
   have hspeed' : ∀ t : ℝ,
-      g'.inner (γ' t) (V' t) (V' t) = g.inner p u u := by
-    intro t
-    have hs :=
-      intrinsicGeodesic_speedSq_eq (I := I') g' hEnorm' p'
-        (show TangentSpace I' p' from i u) t
-    change g'.inner
-        (intrinsicGeodesic (I := I') g' hEnorm' p'
-          (show TangentSpace I' p' from i u) t)
-        (mfderiv 𝓘(ℝ, ℝ) I'
-          (intrinsicGeodesic (I := I') g' hEnorm' p'
-            (show TangentSpace I' p' from i u)) t (1 : ℝ))
-        (mfderiv 𝓘(ℝ, ℝ) I'
-          (intrinsicGeodesic (I := I') g' hEnorm' p'
-            (show TangentSpace I' p' from i u)) t (1 : ℝ)) =
-      g.inner p (show TangentSpace I p from u)
-        (show TangentSpace I p from u)
-    exact hs.trans (hi u u)
+      g'.inner (γ' t) (V' t) (V' t) = g.inner p u u := fun t =>
+    (intrinsicGeodesic_speedSq_eq (I := I') g' hEnorm' p'
+      (show TangentSpace I' p' from i u) t).trans (hi u u)
   let a0 : Fin (Module.finrank ℝ (TangentSpace I p)) →
       Fin (Module.finrank ℝ (TangentSpace I p)) → ℝ := fun a b =>
     κ * (g.inner p u u * (if a = b then 1 else 0) -
@@ -321,7 +295,11 @@ theorem expMapIntrinsic_mfderiv_inner_self_eq_of_radial_curvature
     intro t ht a b
     rw [hR t ht]
     simp only [map_sub, map_smul, smul_eq_mul]
-    rw [hspeed t, hframeON t ht a b, hvelCoord t ht b, hvelCoord t ht a]
+    exact congrArg (fun z : ℝ => κ * z)
+      (congrArg₂ (fun x y : ℝ => x - y)
+        (congrArg₂ (fun x y : ℝ => x * y) (hspeed t) (hframeON t ht a b))
+        (congrArg₂ (fun x y : ℝ => x * y)
+          (hvelCoord t ht b) (hvelCoord t ht a)))
   have hcoef' : ∀ t ∈ Icc (0 : ℝ) 1, ∀ a b,
       g'.inner (γ' t) (frame' a t)
           ((DifferentialGeometry.Geometry.Curvature.riemannOp
@@ -332,7 +310,11 @@ theorem expMapIntrinsic_mfderiv_inner_self_eq_of_radial_curvature
     intro t ht a b
     rw [hR' t ht]
     simp only [map_sub, map_smul, smul_eq_mul]
-    rw [hspeed' t, hframeON' t ht a b, hvelCoord' t ht b, hvelCoord' t ht a]
+    exact congrArg (fun z : ℝ => κ * z)
+      (congrArg₂ (fun x y : ℝ => x - y)
+        (congrArg₂ (fun x y : ℝ => x * y) (hspeed' t) (hframeON' t ht a b))
+        (congrArg₂ (fun x y : ℝ => x * y)
+          (hvelCoord' t ht b) (hvelCoord' t ht a)))
   let C : ℝ := ∑ a, ∑ b, |a0 a b|
   have hC : 0 ≤ C :=
     Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => abs_nonneg _

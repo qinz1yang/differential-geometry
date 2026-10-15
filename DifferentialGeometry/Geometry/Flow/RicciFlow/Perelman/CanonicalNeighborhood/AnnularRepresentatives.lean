@@ -167,6 +167,12 @@ private theorem exists_convergent_annular_representatives
   have hyx : Tendsto (fun i => P (y i)) atTop (𝓝 x) := hP.continuousAt.tendsto.comp hyB
   exact ⟨fun i => P (y i), w, hyx, hrel⟩
 
+private theorem tendsto_of_sub_tendsto_zero
+    {f h : ℕ → ℝ} {c : ℝ} (hf : Tendsto f atTop (𝓝 c))
+    (hsub : Tendsto (fun i => f i - h i) atTop (𝓝 0)) :
+    Tendsto h atTop (𝓝 c) := by
+  simpa only [sub_sub_cancel, sub_zero] using hf.sub hsub
+
 theorem AnnularConvergence.exists_curvature_rescaled_marked_representatives
     {g : SmoothRiemannianMetric I3 W} {H : FiniteHorn g} {angles : EndAngles H}
     [CompactSpace (UniformSpace.Completion angles.quotient)]
@@ -210,20 +216,15 @@ theorem AnnularConvergence.exists_curvature_rescaled_marked_representatives
       filter_upwards [C.annuli a b ha hab, hrel] with i hi hri
       exact (hi.2.2.2.2.1 o (ray.point (d i)) (y i) (w i)
         (hi.2.2.2.2.2.2 ha1 h1b) hri.1).le
-    simpa only [sub_sub_cancel, sub_zero] using hcone.sub hdiff
+    exact tendsto_of_sub_tendsto_zero hcone hdiff
   have hscaled := hscale.mul hdist
   have hscaled' : Tendsto (fun i => metricDistance
       (scaleMetric (metricScalarAt g (ray.point (d i))) (hQ i) g)
         (ray.point (d i)) (w i)) atTop (𝓝 (lambda * Metric.coneDistance o x)) := by
-    have hfun : (fun i => metricDistance
-        (scaleMetric (metricScalarAt g (ray.point (d i))) (hQ i) g)
-          (ray.point (d i)) (w i)) = fun i =>
-        Real.sqrt (metricScalarAt g (ray.point (d i)) * d i ^ 2) *
-          (dist (ray.point (d i)) (w i) / d i) := by
-      funext i
-      exact rescaled_distance_eq_radial_scale_mul H (hQ i) (hd i).1 _ _
-    rw [hfun]
-    exact hscaled
+    apply hscaled.congr'
+    exact Eventually.of_forall fun i =>
+      (rescaled_distance_eq_radial_scale_mul H (hQ i) (hd i).1
+        (ray.point (d i)) (w i)).symm
   exact ⟨y, w, hyx, hrel, hscaled',
     hscaled'.eventually (eventually_lt_nhds hA)⟩
 

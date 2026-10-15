@@ -149,7 +149,9 @@ theorem exists_uniform_capWindowPoint_spatialCanonicalWitness_at_birth
   have hΦ := H.toHistory.isLocalDiffeomorph_backwardSurvivorIncomingDomain_val_val j.succ k hl G hΞ
   have hinj := H.toHistory.injective_backwardSurvivorIncomingDomain_val_val j.succ k hl G
     hΞs.isEmbedding.injective
-  subst hyz
+  have hgradBirthZ := hyz.symm ▸ hgradBirth
+  have hRyZ := hyz.symm ▸ hRy
+  clear hgradBirth hRy
   set C2 := max Cw (Cgrad : ℝ) with hC2def
   have hgradY : ∀ w : TangentSpace I3 (Ξ z).val.val,
       |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt (Gk.flow.base.metric (H.time k)))
@@ -158,8 +160,8 @@ theorem exists_uniform_capWindowPoint_spatialCanonicalWitness_at_birth
           Real.sqrt (metricScalarAt (Gk.flow.base.metric (H.time k)) (Ξ z).val.val) *
           Real.sqrt ((Gk.flow.base.metric (H.time k)).inner (Ξ z).val.val w w) := by
     intro w
-    refine (hgradBirth w).trans ?_
-    have hRpos : 0 ≤ Gk.flow.scalar (H.time k) (Ξ z).val.val := (hqcan.trans hRy).le
+    refine (hgradBirthZ w).trans ?_
+    have hRpos : 0 ≤ Gk.flow.scalar (H.time k) (Ξ z).val.val := (hqcan.trans hRyZ).le
     gcongr
     all_goals first | exact le_max_right _ _ | exact le_rfl
   have hgS := abs_mfderiv_metricScalarAt_localPullMetric_scaleMetric_le
@@ -224,10 +226,17 @@ theorem exists_uniform_capWindowPoint_spatialCanonicalWitness_at_birth
     SmoothRiemannianMetric.ext_inner fun v w₁ w₂ => by
       simp only [scaleMetric_inner]
       field_simp
-  rw [← hscale]
-  exact ⟨((W.pushforwardOfInjectiveULift hΦ hinj hWr hcpt).scaleMetric q⁻¹ (inv_pos.mpr hq)),
-    SpatialCanonicalWitness.capTubeHasNeckChart.scaleMetric q⁻¹ (inv_pos.mpr hq)
-      (hW.pushforwardOfInjectiveULift hΦ hinj hWr hcpt)⟩
+  have outputScaled : ∃ W : SpatialCanonicalWitness (scaleMetric q⁻¹ (inv_pos.mpr hq)
+      (scaleMetric q hq (Gk.flow.base.metric (H.time k))))
+      ε Cw C2 (Ξ z).val.val, W.capTubeHasNeckChart ε := by
+    exact ⟨((W.pushforwardOfInjectiveULift hΦ hinj hWr hcpt).scaleMetric q⁻¹ (inv_pos.mpr hq)),
+      SpatialCanonicalWitness.capTubeHasNeckChart.scaleMetric q⁻¹ (inv_pos.mpr hq)
+        (hW.pushforwardOfInjectiveULift hΦ hinj hWr hcpt)⟩
+  have output : ∃ W : SpatialCanonicalWitness (Gk.flow.base.metric (H.time k))
+      ε Cw C2 (Ξ z).val.val, W.capTubeHasNeckChart ε :=
+    Eq.mp (congrArg (fun g => ∃ W : SpatialCanonicalWitness g ε Cw C2 (Ξ z).val.val,
+      W.capTubeHasNeckChart ε) hscale) outputScaled
+  exact hyz ▸ output
 
 
 end RetainedCoreHistory

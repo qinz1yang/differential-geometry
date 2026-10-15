@@ -224,18 +224,17 @@ theorem mkHom₃_apply
     (hσ₁ : MDiffAt (T% σ₁) x) (hσ₂ : MDiffAt (T% σ₂) x) (hσ₃ : MDiffAt (T% σ₃) x) :
     mkHom₃ Φ x hΦ₁ hΦ₂ hΦ₃ (σ₁ x) (σ₂ x) (σ₃ x) = Φ σ₁ σ₂ σ₃ := by
   classical
-  have hcoe : (mkHom₃ Φ x hΦ₁ hΦ₂ hΦ₃) (σ₁ x) =
-      mkHom₃FirstSlot Φ x hΦ₁ hΦ₂ hΦ₃ (σ₁ x) := rfl
-  rw [hcoe]
-  have hstep : (mkHom₃FirstSlot Φ x hΦ₁ hΦ₂ hΦ₃ (σ₁ x)) (σ₂ x) (σ₃ x) =
-      Φ (FiberBundle.extend F₁ (σ₁ x)) σ₂ σ₃ := by
-    change (TensorialAt.mkHom₂ (Φ (FiberBundle.extend F₁ (σ₁ x))) x
-      (fun σ₃ hσ₃ => hΦ₂ (FiberBundle.extend F₁ (σ₁ x)) σ₃ (mdifferentiableAt_extend ..) hσ₃)
-      (fun σ₂ hσ₂ => hΦ₃ (FiberBundle.extend F₁ (σ₁ x)) σ₂ (mdifferentiableAt_extend ..) hσ₂))
-      (σ₂ x) (σ₃ x) = _
-    exact TensorialAt.mkHom₂_apply _ _ hσ₂ hσ₃
-  rw [hstep]
-  exact (hΦ₁ σ₂ σ₃ hσ₂ hσ₃).pointwise (mdifferentiableAt_extend ..) hσ₁ (by simp)
+  let τ₁ : Π y : M, V₁ y := FiberBundle.extend F₁ (σ₁ x)
+  have hτ₁ : MDiffAt (T% τ₁) x := mdifferentiableAt_extend ..
+  have h₂ : ∀ τ₃, MDiffAt (T% τ₃) x → TensorialAt I F₂ (Φ τ₁ · τ₃) x :=
+    fun τ₃ hτ₃ => hΦ₂ τ₁ τ₃ hτ₁ hτ₃
+  have h₃ : ∀ τ₂, MDiffAt (T% τ₂) x → TensorialAt I F₃ (Φ τ₁ τ₂) x :=
+    fun τ₂ hτ₂ => hΦ₃ τ₁ τ₂ hτ₁ hτ₂
+  have h₂₃ : TensorialAt.mkHom₂ (Φ τ₁) x h₂ h₃ (σ₂ x) (σ₃ x) = Φ τ₁ σ₂ σ₃ :=
+    TensorialAt.mkHom₂_apply h₂ h₃ hσ₂ hσ₃
+  have h₁ : Φ τ₁ σ₂ σ₃ = Φ σ₁ σ₂ σ₃ :=
+    (hΦ₁ σ₂ σ₃ hσ₂ hσ₃).pointwise hτ₁ hσ₁ (FiberBundle.extend_apply_self F₁ (σ₁ x))
+  exact h₂₃.trans h₁
 
 end mkHom₃
 

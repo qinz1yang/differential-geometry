@@ -62,21 +62,22 @@ private theorem restricted_parabolic_closeness (B : IncomingBackwardNeck H i N r
   have hx' : TopologicalSpace.Opens.inclusion hle x ∈ neckClosedTest δ := by
     have hinv : δ'⁻¹ ≤ δ⁻¹ := by
       simpa only [one_div] using one_div_le_one_div_of_le N.delta_pos h
-    exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
-  have hh := hbound a b hab v (TopologicalSpace.Opens.inclusion hle x) hx'
-  simp only [cylinderTensorCovDeriv_eq_tensor02CovDeriv] at hh ⊢
-  change tensor02CovDerivNormWith a (restrictOpenTensor02FieldOfSubset hle
-    (B.timeDifferenceJet b v))
-      ((shrinkingCylinderMetric ⟨v.1, v.2.2.trans_lt zero_lt_one⟩).restrictOpen (neckBuffer δ'))
-      ((shrinkingCylinderMetric ⟨v.1, v.2.2.trans_lt zero_lt_one⟩).restrictOpen (neckBuffer δ')) x ≤ η
+    exact ⟨(neg_le_neg hinv).trans hx.1, hx.2.trans hinv⟩
   let g := (shrinkingCylinderMetric ⟨v.1, v.2.2.trans_lt zero_lt_one⟩).restrictOpen
     (neckBuffer δ)
-  have hh' : tensor02CovDerivNormWith a (B.timeDifferenceJet b v) g g
-      (TopologicalSpace.Opens.inclusion hle x) ≤ η := hh
-  simp only [← SmoothRiemannianMetric.restrictOpen_flat _ hle]
-  refine le_trans ?_ hh'
-  apply le_of_eq
-  apply tensor02CovDerivNormWith_restrictOpenOfSubset hle
+  let A := B.timeDifferenceJet b v
+  have hh : tensor02CovDerivNormWith a A g g
+      (TopologicalSpace.Opens.inclusion hle x) ≤ η := by
+    have hh := hbound a b hab v (TopologicalSpace.Opens.inclusion hle x) hx'
+    simpa only [tensor02CovDerivNormWith, A, g,
+      cylinderTensorCovDeriv_eq_tensor02CovDeriv] using hh
+  have hnorm : tensor02CovDerivNormWith a (restrictOpenTensor02FieldOfSubset hle A)
+      (g.restrictOpenOfSubset hle) (g.restrictOpenOfSubset hle) x =
+      tensor02CovDerivNormWith a A g g (TopologicalSpace.Opens.inclusion hle x) := by
+    apply tensor02CovDerivNormWith_restrictOpenOfSubset hle
+  have hrestricted := hnorm.le.trans hh
+  simpa only [tensor02CovDerivNormWith, A, g, SmoothRiemannianMetric.restrictOpen_flat,
+    cylinderTensorCovDeriv_eq_tensor02CovDeriv] using hrestricted
 
 private local instance : SigmaCompactSpace (H.event i).incoming.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp

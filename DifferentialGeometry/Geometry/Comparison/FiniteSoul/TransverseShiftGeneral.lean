@@ -150,7 +150,7 @@ theorem transverseSpeedSq_le_one_of_parallel
     rw [finiteRm04_sum_left hr1 g]
     refine Finset.sum_congr rfl fun k _ => ?_
     simp only [hMx, Matrix.of_apply, hjW]
-    ring
+    exact mul_comm _ _
   -- Euclidean vectors and the operator
   set Eq := EuclideanSpace.equiv (Fin n) ℝ with hEq
   set j : ℝ → EuclideanSpace ℝ (Fin n) := fun h => Eq.symm fun i => jW i h with hj
@@ -182,7 +182,7 @@ theorem transverseSpeedSq_le_one_of_parallel
     rw [finiteRm04_sum_right hr1 g, Finset.mul_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
     simp only [hMx, Matrix.of_apply]
-    ring
+    ac_rfl
   have hXX : ∀ h (a : EuclideanSpace ℝ (Fin n)), g.inner (σ h) (Xf h a) (Xf h a) = ‖a‖ ^ 2 := by
     intro h a
     have key : ∀ (B : E →L[ℝ] E →L[ℝ] ℝ) (v : Fin n → E),
@@ -235,8 +235,6 @@ theorem transverseSpeedSq_le_one_of_parallel
         have hc : ContinuousAt (fun h => (⟨σ h, e m h⟩ : TangentBundle I M)) h₀ :=
           (hPc (f m)).continuousAt
         exact continuousAt_snd.comp (ContinuousAt.comp (continuousAt_extChartAt' hsrc) hc)
-      obtain ⟨-, hbsymm0, -⟩ := chartCoeffFinite_data hr1 g q
-        ((extChartAt I q).map_source (mem_extChartAt_source q))
       have hcoef := continuousAt_coefficientRm04_comp (b := chartCoeffFinite g q)
         (isOpen_extChartAt_target q)
         (contDiffOn_chartCoeffFinite g (two_le_coe_add_one hr1) (WithTop.coe_le_coe.mpr le_top) q)

@@ -644,28 +644,41 @@ theorem hgapJ8_of_producers_P6WR2 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hpos : (∀ n : ℕ, 0 < Cb Ctime₀ n ∧ Cb Ctime₀ n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
       (∀ n, 0 < ζ Ctime₀ n) ∧ (∀ n, 0 < δ₀ Ctime₀ n) ∧ 0 < a₀ :=
     ⟨fun n => hCb _ n, fun n => hζ _ n, fun n => hδ₀ _ n, ha₀⟩
-  have hT₀' : ∀ n, Classical.choose (diagonalPack_nom_CXKN (H := F.tower.history) records
+  let pack := diagonalPack_nom_CXKN (H := F.tower.history) records
       (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n) (fun n => ζ Ctime₀ n)
       (fun n => δ₀ Ctime₀ n) (fun n => m₀ Ctime₀ n) hpos.1 hpos.2.1 hpos.2.2.1 hpos.2.2.2
-      (fun _ => 0) hP5L hδq hanti) n ≤ T₀ n := fun n => by
-    have h := hT₀ n
-    unfold lateThrJ8_P6WR2 at h
-    simp only [eq_true hpos, dite_true] at h
-    exact h
+      (fun _ => 0) hP5L hδq hanti
+  have hThr : lateThrJ8_P6WR2 (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n)
+      (fun n => ζ Ctime₀ n) (fun n => δ₀ Ctime₀ n) (fun n => m₀ Ctime₀ n) a₀ records hP5L hδq
+      hanti = Classical.choose pack := dite_eq_left hpos
+  have hT₀' : ∀ n, Classical.choose pack n ≤ T₀ n := hThr ▸ hT₀
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  obtain ⟨hJ10, hK, hJ14, hJ16⟩ := hOpen8 A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock
+  have hOpen := hOpen8 A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock
     h1 hsm hlate seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii
     hRρ hroom hball hdistσ hev hlt
-  obtain ⟨p, recordsK0, hcan, hδ, hacc, hrad, hord, hJ7b, hJ8, hpδ, hprc, hnom⟩ :=
-    Classical.choose_spec (diagonalPack_nom_CXKN (H := F.tower.history) records
-      (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n) (fun n => ζ Ctime₀ n)
-      (fun n => δ₀ Ctime₀ n) (fun n => m₀ Ctime₀ n) hpos.1 hpos.2.1 hpos.2.2.1 hpos.2.2.2
-      (fun _ => 0) hP5L hδq hanti) T₀ hT₀' ind
+  have hJ10 := hOpen.1
+  have hK := hOpen.2.1
+  have hJ14 := hOpen.2.2.1
+  have hJ16 := hOpen.2.2.2
+  obtain ⟨p, recordsK0, hpack⟩ := Classical.choose_spec pack T₀ hT₀' ind
+  have hcan := hpack.1
+  have hδ := hpack.2.1
+  have hacc := hpack.2.2.1
+  have hrad := hpack.2.2.2.1
+  have hord := hpack.2.2.2.2.1
+  have hJ7b := hpack.2.2.2.2.2.1
+  have hJ8 := hpack.2.2.2.2.2.2.1
+  have hpδ := hpack.2.2.2.2.2.2.2.1
+  have hprc := hpack.2.2.2.2.2.2.2.2.1
+  have hnom := hpack.2.2.2.2.2.2.2.2.2
   have hwin_le : ∀ n, T₀ n ≤ max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) := fun n => le_max_left _ _
+  let recordsK := fun (n : ℕ) (i : Fin (Ho n).eventCount)
+      (hi : max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ) =>
+    recordsK0 n i ((hwin_le n).trans hi)
   have hcanW : ∀ n i (hi : max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ) b,
-      ((recordsK0 n i ((hwin_le n).trans hi)).static b).hasCanonicalWindow :=
+      ((recordsK n i hi).static b).hasCanonicalWindow :=
     fun n i hi b => hcan n i ((hwin_le n).trans hi) b
   have hδW : ∀ n (i : Fin (Ho n).eventCount),
       max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ →
@@ -673,46 +686,55 @@ theorem hgapJ8_of_producers_P6WR2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     fun n i hi => hδ n i ((hwin_le n).trans hi)
   have hJ7bW : ∀ n i (hi : max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ) b,
       max (0 : ℝ) 1 ≤
-        Cb Ctime₀ n * ((recordsK0 n i ((hwin_le n).trans hi)).static b).neck.scale :=
+        Cb Ctime₀ n * ((recordsK n i hi).static b).neck.scale :=
     fun n i hi b => hJ7b n i ((hwin_le n).trans hi) b
   have hJ8W : ∀ n i (hi : max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ) b,
-      1 ≤ a₀ * ((recordsK0 n i ((hwin_le n).trans hi)).static b).neck.scale :=
+      1 ≤ a₀ * ((recordsK n i hi).static b).neck.scale :=
     fun n i hi b => hJ8 n i ((hwin_le n).trans hi) b
   have hJ12 : ∃ Tδ : ℝ, ∀ (n : ℕ) (τ : ℝ), Tδ ≤ τ →
       (p n).recenterConstant * (p n).delta τ ≤ 1 / 2 := by
-    have hrc : 0 < q.recenterConstant := by linarith only [q.recenterConstant_ge_four]
+    have htwo : (0 : ℝ) < 2 := by norm_num
+    have hrc : 0 < q.recenterConstant :=
+      lt_of_lt_of_le (by norm_num : (0 : ℝ) < 4) q.recenterConstant_ge_four
+    have hden : 0 < 2 * q.recenterConstant := mul_pos htwo hrc
     obtain ⟨Tδ, hTδ⟩ := Filter.eventually_atTop.mp
-      (hδq.eventually (ge_mem_nhds (show (0 : ℝ) < 1 / (2 * q.recenterConstant) by positivity)))
+      (hδq.eventually (ge_mem_nhds (one_div_pos.mpr hden)))
     refine ⟨Tδ, fun n τ hτ => ?_⟩
     rw [hprc n, hpδ n]
-    have h := hTδ τ hτ
-    rw [le_div_iff₀ (by positivity)] at h
-    nlinarith only [h]
-  obtain ⟨hJ6, hJ7⟩ := hK p (fun n i hi => recordsK0 n i ((hwin_le n).trans hi)) hcanW
-    hδW hacc hrad hord hJ7bW hJ8W
+    apply (le_div_iff₀ htwo).mpr
+    calc
+      (q.recenterConstant * q.delta τ) * 2 = q.delta τ * (2 * q.recenterConstant) := by
+        rw [mul_comm q.recenterConstant (q.delta τ), mul_assoc,
+          mul_comm q.recenterConstant (2 : ℝ)]
+      _ ≤ 1 := (le_div_iff₀ hden).mp (hTδ τ hτ)
+  have hKprops := hK p recordsK hcanW hδW hacc hrad hord hJ7bW hJ8W
+  have hJ6 := hKprops.1
+  have hJ7 := hKprops.2
   -- J13 `hsmO`：KNOM 同一 witness 的 nominal 识别（`hnom`）+ S9 `hrcs`（参考族 = `records`）
   have hJ13 : ∀ ε : ℝ, 0 < ε → ∃ T : ℝ, 0 < T ∧ ∀ τ : ℝ, T ≤ τ → ∀ n (i : Fin (Ho n).eventCount),
       (Ho n).time i.succ ∈ Icc (τ / 2) τ →
       ∀ (hi : max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ) h,
-        (recordsK0 n i ((hwin_le n).trans hi)).nominalRadius h ≤ ε * q.neckRadius τ := by
+        (recordsK n i hi).nominalRadius h ≤ ε * q.neckRadius τ := by
     intro ε' hε'
     obtain ⟨T, hT, hsm⟩ := hrcs ε' hε'
     refine ⟨T, hT, fun τ hτ n i hit hi h => ?_⟩
-    rw [(hnom n i ((hwin_le n).trans hi)).1]
-    exact hsm τ hτ (ind n) i hit h
+    exact (congrFun (hnom n i ((hwin_le n).trans hi)).1 h).le.trans
+      (hsm τ hτ (ind n) i hit h)
   have hJ11' := hJ11 A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
-    hball hdistσ hev hlt p (fun n i hi => recordsK0 n i ((hwin_le n).trans hi)) hcanW hδW hacc
+    hball hdistσ hev hlt p recordsK hcanW hδW hacc
     hrad hord hJ7bW hJ8W hJ6 hJ12 hJ13
   have hJ15' := hJ15 A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
-    hball hdistσ hev hlt p (fun n i hi => recordsK0 n i ((hwin_le n).trans hi)) hcanW hδW hacc
+    hball hdistσ hev hlt p recordsK hcanW hδW hacc
     hrad hord hJ7bW hJ8W hJ6 hJ12 hJ13
-  exact ⟨p, fun _ => q, fun n => GC.LongTime.Ch11.qcanSup_P6WR S (Ho n).horizon,
-    fun n i hi => recordsK0 n i ((hwin_le n).trans hi), a₀, ⟨fun n i => records (ind n) i⟩, ha₀,
+  refine ⟨p, fun _ => q, fun n => GC.LongTime.Ch11.qcanSup_P6WR S (Ho n).horizon,
+    recordsK, a₀, ⟨fun n i => records (ind n) i⟩, ha₀,
     fun n x => hHI (ind n) x, hcanW, hδW, hacc, hrad, hord, hJ6, hJ7, hJ8W,
-    fun n => hC₀.symm ▸ GC.LongTime.Ch11.eventSlabsDerivative_qcanSup_P6WR S εcut Dcut mcut W hshift hoffset F
-      hTower (ind n), hJ10, hJ11', hJ12, hJ13, hJ14, hJ15', hJ16⟩
+    ?_, hJ10, hJ11', hJ12, hJ13, hJ14, hJ15', hJ16⟩
+  intro n
+  exact hC₀.symm ▸ GC.LongTime.Ch11.eventSlabsDerivative_qcanSup_P6WR S εcut Dcut mcut W hshift
+    hoffset F hTower (ind n)
 
 /-- **consumer**：RERUN8B event 重跑核 `false_of_jointPrefix_eventRerun8_P6R8B` 的数据 binder `hgapJ8`
 由 `hgapJ8_of_producers_P6WR2` 供给；余下 = producer 的显式输入（KNOM nominal `hP5L`、S9 `hrcs`、

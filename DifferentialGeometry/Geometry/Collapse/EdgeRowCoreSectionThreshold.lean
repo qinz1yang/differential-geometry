@@ -50,6 +50,13 @@ local instance nezero_finrank_euclidean_three_secthr_LFR28ROW2 :
     NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 
+private theorem exists_counterexample_family {ι : Sort*} {α : ι → Sort*}
+    {P : ∀ i, α i → Prop} (h : ∀ i, ¬ ∀ a, P i a) :
+    ∃ a : ∀ i, α i, ∀ i, ¬ P i (a i) := by
+  classical
+  exact ⟨fun i => Classical.choose (not_forall.mp (h i)),
+    fun i => Classical.choose_spec (not_forall.mp (h i))⟩
+
 /-- **Augmented LFR28 (core-line section), threshold form** — consumed by EGP05 (`(−8.5Δ, 8.5Δ)`)
 and CGP03 (`[−23Δ/4, 23Δ/4]`, by restriction). -/
 theorem edgeSourceSlab_core_section_threshold {Δ σ ε μ τ : ℝ} {Λ : ℝ≥0} (hΔ : 1 ≤ Δ)
@@ -111,60 +118,125 @@ theorem edgeSourceSlab_core_section_threshold {Δ σ ε μ τ : ℝ} {Λ : ℝ�
   have hk : 3 ≤ k := by omega
   refine exists_threshold_of_sequence (c := min (1 / (1000 * Δ)) b₁) (lt_min (by positivity) hb₁)
     fun β hβ0 hβ hβc hneg => ?_
-  choose M hn0 using fun n => not_forall.mp (hneg n)
-  choose iMet hn1 using fun n => not_forall.mp (hn0 n)
-  choose iCh hn2 using fun n => not_forall.mp (hn1 n)
-  choose iMan hn3 using fun n => not_forall.mp (hn2 n)
-  choose iSig hn4 using fun n => not_forall.mp (hn3 n)
-  choose iT2 hn5 using fun n => not_forall.mp (hn4 n)
-  choose iCo hn6 using fun n => not_forall.mp (hn5 n)
-  choose iCon hn7 using fun n => not_forall.mp (hn6 n)
-  choose iRB hn8 using fun n => not_forall.mp (hn7 n)
-  choose iRM hn9 using fun n => not_forall.mp (hn8 n)
-  choose iCRB hn10 using fun n => not_forall.mp (hn9 n)
-  choose g hn11 using fun n => not_forall.mp (hn10 n)
-  choose hEnorm hn12 using fun n => not_forall.mp (hn11 n)
-  choose o hn13 using fun n => not_forall.mp (hn12 n)
-  choose p hn14 using fun n => not_forall.mp (hn13 n)
-  choose hvol hn15 using fun n => not_forall.mp (hn14 n)
-  choose hcurv hn16 using fun n => not_forall.mp (hn15 n)
-  choose hsec hn17 using fun n => not_forall.mp (hn16 n)
-  choose Y hn18 using fun n => not_forall.mp (hn17 n)
-  choose iY hn19 using fun n => not_forall.mp (hn18 n)
-  choose y₀ hn20 using fun n => not_forall.mp (hn19 n)
-  choose α hn21 using fun n => not_forall.mp (hn20 n)
-  choose Q hn22 using fun n => not_forall.mp (hn21 n)
-  choose E hn23 using fun n => not_forall.mp (hn22 n)
-  choose F hn24 using fun n => not_forall.mp (hn23 n)
-  choose f hn25 using fun n => not_forall.mp (hn24 n)
-  choose ρ hn26 using fun n => not_forall.mp (hn25 n)
-  choose OF hn27 using fun n => not_forall.mp (hn26 n)
-  choose Of hn28 using fun n => not_forall.mp (hn27 n)
-  choose hQU hn29 using fun n => not_forall.mp (hn28 n)
-  choose hQp hn30 using fun n => not_forall.mp (hn29 n)
-  choose hQdist hn31 using fun n => not_forall.mp (hn30 n)
-  choose hheight hn32 using fun n => not_forall.mp (hn31 n)
-  choose hQcover hn33 using fun n => not_forall.mp (hn32 n)
-  choose hEc hn34 using fun n => not_forall.mp (hn33 n)
-  choose hpE hn35 using fun n => not_forall.mp (hn34 n)
-  choose hborder hn36 using fun n => not_forall.mp (hn35 n)
-  choose hbordercover hn37 using fun n => not_forall.mp (hn36 n)
-  choose hF hn38 using fun n => not_forall.mp (hn37 n)
-  choose hOF hn39 using fun n => not_forall.mp (hn38 n)
-  choose hCO hn40 using fun n => not_forall.mp (hn39 n)
-  choose hFs hn41 using fun n => not_forall.mp (hn40 n)
-  choose hFgrad hn42 using fun n => not_forall.mp (hn41 n)
-  choose hquot hn43 using fun n => not_forall.mp (hn42 n)
-  choose hHs hn44 using fun n => not_forall.mp (hn43 n)
-  choose hρ hn45 using fun n => not_forall.mp (hn44 n)
-  choose hρp hn46 using fun n => not_forall.mp (hn45 n)
-  choose hρs hn47 using fun n => not_forall.mp (hn46 n)
-  choose hOf hn48 using fun n => not_forall.mp (hn47 n)
-  choose hOfb hn49 using fun n => not_forall.mp (hn48 n)
-  choose hfs hn50 using fun n => not_forall.mp (hn49 n)
-  choose hflip hn51 using fun n => not_forall.mp (hn50 n)
-  choose hfval hn52 using fun n => not_forall.mp (hn51 n)
-  choose hftest hC using fun n => not_forall.mp (hn52 n)
+  obtain ⟨M, hn0⟩ := exists_counterexample_family hneg
+  clear hneg
+  obtain ⟨iMet, hn1⟩ := exists_counterexample_family hn0
+  letI := iMet
+  clear hn0
+  obtain ⟨iCh, hn2⟩ := exists_counterexample_family hn1
+  letI := iCh
+  clear hn1
+  obtain ⟨iMan, hn3⟩ := exists_counterexample_family hn2
+  letI := iMan
+  clear hn2
+  obtain ⟨iSig, hn4⟩ := exists_counterexample_family hn3
+  letI := iSig
+  clear hn3
+  obtain ⟨iT2, hn5⟩ := exists_counterexample_family hn4
+  letI := iT2
+  clear hn4
+  obtain ⟨iCo, hn6⟩ := exists_counterexample_family hn5
+  letI := iCo
+  clear hn5
+  obtain ⟨iCon, hn7⟩ := exists_counterexample_family hn6
+  letI := iCon
+  clear hn6
+  obtain ⟨iRB, hn8⟩ := exists_counterexample_family hn7
+  letI := iRB
+  clear hn7
+  obtain ⟨iRM, hn9⟩ := exists_counterexample_family hn8
+  letI := iRM
+  clear hn8
+  obtain ⟨iCRB, hn10⟩ := exists_counterexample_family hn9
+  letI := iCRB
+  clear hn9
+  obtain ⟨g, hn11⟩ := exists_counterexample_family hn10
+  clear hn10
+  obtain ⟨hEnorm, hn12⟩ := exists_counterexample_family hn11
+  clear hn11
+  obtain ⟨o, hn13⟩ := exists_counterexample_family hn12
+  clear hn12
+  obtain ⟨p, hn14⟩ := exists_counterexample_family hn13
+  clear hn13
+  obtain ⟨hvol, hn15⟩ := exists_counterexample_family hn14
+  clear hn14
+  obtain ⟨hcurv, hn16⟩ := exists_counterexample_family hn15
+  clear hn15
+  obtain ⟨hsec, hn17⟩ := exists_counterexample_family hn16
+  clear hn16
+  obtain ⟨Y, hn18⟩ := exists_counterexample_family hn17
+  clear hn17
+  obtain ⟨iY, hn19⟩ := exists_counterexample_family hn18
+  letI := iY
+  clear hn18
+  obtain ⟨y₀, hn20⟩ := exists_counterexample_family hn19
+  clear hn19
+  obtain ⟨α, hn21⟩ := exists_counterexample_family hn20
+  clear hn20
+  obtain ⟨Q, hn22⟩ := exists_counterexample_family hn21
+  clear hn21
+  obtain ⟨E, hn23⟩ := exists_counterexample_family hn22
+  clear hn22
+  obtain ⟨F, hn24⟩ := exists_counterexample_family hn23
+  clear hn23
+  obtain ⟨f, hn25⟩ := exists_counterexample_family hn24
+  clear hn24
+  obtain ⟨ρ, hn26⟩ := exists_counterexample_family hn25
+  clear hn25
+  obtain ⟨OF, hn27⟩ := exists_counterexample_family hn26
+  clear hn26
+  obtain ⟨Of, hn28⟩ := exists_counterexample_family hn27
+  clear hn27
+  obtain ⟨hQU, hn29⟩ := exists_counterexample_family hn28
+  clear hn28
+  obtain ⟨hQp, hn30⟩ := exists_counterexample_family hn29
+  clear hn29
+  obtain ⟨hQdist, hn31⟩ := exists_counterexample_family hn30
+  clear hn30
+  obtain ⟨hheight, hn32⟩ := exists_counterexample_family hn31
+  clear hn31
+  obtain ⟨hQcover, hn33⟩ := exists_counterexample_family hn32
+  clear hn32
+  obtain ⟨hEc, hn34⟩ := exists_counterexample_family hn33
+  clear hn33
+  obtain ⟨hpE, hn35⟩ := exists_counterexample_family hn34
+  clear hn34
+  obtain ⟨hborder, hn36⟩ := exists_counterexample_family hn35
+  clear hn35
+  obtain ⟨hbordercover, hn37⟩ := exists_counterexample_family hn36
+  clear hn36
+  obtain ⟨hF, hn38⟩ := exists_counterexample_family hn37
+  clear hn37
+  obtain ⟨hOF, hn39⟩ := exists_counterexample_family hn38
+  clear hn38
+  obtain ⟨hCO, hn40⟩ := exists_counterexample_family hn39
+  clear hn39
+  obtain ⟨hFs, hn41⟩ := exists_counterexample_family hn40
+  clear hn40
+  obtain ⟨hFgrad, hn42⟩ := exists_counterexample_family hn41
+  clear hn41
+  obtain ⟨hquot, hn43⟩ := exists_counterexample_family hn42
+  clear hn42
+  obtain ⟨hHs, hn44⟩ := exists_counterexample_family hn43
+  clear hn43
+  obtain ⟨hρ, hn45⟩ := exists_counterexample_family hn44
+  clear hn44
+  obtain ⟨hρp, hn46⟩ := exists_counterexample_family hn45
+  clear hn45
+  obtain ⟨hρs, hn47⟩ := exists_counterexample_family hn46
+  clear hn46
+  obtain ⟨hOf, hn48⟩ := exists_counterexample_family hn47
+  clear hn47
+  obtain ⟨hOfb, hn49⟩ := exists_counterexample_family hn48
+  clear hn48
+  obtain ⟨hfs, hn50⟩ := exists_counterexample_family hn49
+  clear hn49
+  obtain ⟨hflip, hn51⟩ := exists_counterexample_family hn50
+  clear hn50
+  obtain ⟨hfval, hn52⟩ := exists_counterexample_family hn51
+  clear hn51
+  obtain ⟨hftest, hC⟩ := exists_counterexample_family hn52
+  clear hn52
   have hmetric : ∀ n a b, riemannianEDistOf (g n) a b = ENNReal.ofReal (dist a b) :=
     fun n => riemannianEDistOf_eq_ofReal_dist (g n) (hEnorm n)
   have hball : ∀ n R, riemannianBallOf (g n) (p n) R = ball (p n) R :=

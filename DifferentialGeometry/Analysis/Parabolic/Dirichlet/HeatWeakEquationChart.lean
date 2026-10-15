@@ -196,6 +196,15 @@ private theorem integral_chart_test_of_heat_timeH1
         intro z hz
         rw [image_eq_zero_of_notMem_tsupport (fun hs => hz (hslice_s t hs)), mul_zero]
 
+private theorem fderiv_prod_slice_apply
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {φ : ℝ × E → ℝ} {t : ℝ} {z : E}
+    (hφ : DifferentiableAt ℝ φ (t, z)) (v : E) :
+    fderiv ℝ (fun y => φ (t, y)) z v = fderiv ℝ φ (t, z) (0, v) := by
+  have h := hφ.hasFDerivAt.comp z
+    ((hasFDerivAt_const t z).prodMk (hasFDerivAt_id z))
+  exact congrArg (fun L : E →L[ℝ] ℝ => L v) h.fderiv
+
 theorem integral_spacetime_test_divergence_of_heat_timeH1
     (q : SmoothRiemannianMetric I_hs M) (g : ℝ → SmoothRiemannianMetric I_hs M)
     {D : RealTimeInterval} (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)
@@ -297,10 +306,8 @@ theorem integral_spacetime_test_divergence_of_heat_timeH1
     exact Filter.EventuallyEq.trans ht (chartRestrictionLp_coeFn q α hΩ.measurableSet hΩc
       (hΩs.trans (image_mono interior_subset)) 2 (f t))
   have hsp (t : ℝ) (z v : EuStd) :
-      fderiv ℝ (fun y => φ (t, y)) z v = fderiv ℝ φ (t, z) (0, v) := by
-    have h := ((hφ.differentiable (by simp)) (t, z)).hasFDerivAt.comp z
-      ((hasFDerivAt_const t z).prodMk (hasFDerivAt_id z))
-    exact congrArg (fun L => L v) h.fderiv
+      fderiv ℝ (fun y => φ (t, y)) z v = fderiv ℝ φ (t, z) (0, v) :=
+    fderiv_prod_slice_apply (hφ.differentiable (by simp) (t, z)) v
   have hzero : (∫ p, R p ∂ν) + (∫ p, K p ∂ν) = 0 := by
     have h := integral_chart_test_of_heat_timeH1 q g hG hT hreg hCg hequiv Cv hCv0 hCvtop hvol
       u f w hwmass hwderiv α hΩ hΩc hΩs hφ hφc hφi
@@ -332,11 +339,10 @@ theorem integral_spacetime_test_divergence_of_heat_timeH1
         apply integral_congr_ae
         filter_upwards [hvt i] with z hz
         simp only [Q, A, hz, weightedInvGramOnEuclid, densityOnEuclid, invGramOnEuclid,
-          chartInvGramOnE, chartDensityOnE,
           hsp, Finset.mul_sum, Finset.sum_mul]
         apply Finset.sum_congr rfl
         intro j _
-        ring
+        ac_rfl
       · apply integral_congr_ae
         filter_upwards [hft] with z hz
         dsimp only [S]
@@ -357,9 +363,11 @@ theorem integral_spacetime_test_divergence_of_heat_timeH1
     rw [← integral_sub (f := fun p => ρ p * U p * fderiv ℝ φ p (1, 0) + L p)
       (htime.add hL) hsum]
     apply integral_congr_ae
-    exact Eventually.of_forall fun p => by dsimp only [R, K, S, L]; ring
-  rw [heq] at hzero
-  linarith only [hzero]
+    have halg (r u d c v f k : ℝ) :
+        r * u * (d + c * v) + (-k + r * f * v) =
+          (r * u * d + r * (c * u + f) * v) - k := by ring
+    exact Eventually.of_forall fun p => halg _ _ _ _ _ _ _
+  exact eq_sub_iff_add_eq.mpr (sub_eq_zero.mp (heq.symm.trans hzero))
 
 theorem integral_spacetime_test_divergence_restrict_of_heat_timeH1
     (q : SmoothRiemannianMetric I_hs M) (g : ℝ → SmoothRiemannianMetric I_hs M)

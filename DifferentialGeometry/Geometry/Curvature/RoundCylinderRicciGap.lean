@@ -25,6 +25,13 @@ private theorem roundCylinder_axis_bound_coefficient (ε : ℝ) :
   rw [abs_of_pos (by norm_num : (0 : ℝ) < 1 / 2)]
   ring
 
+private theorem roundCylinder_error_bound_transport {V : Type*} [Sub V]
+    (q : V → ℝ) (a b c : V) (r s : ℝ) (hbc : b = c) (hrs : r = s)
+    (h : q (a - b) ≤ r) : q (a - c) ≤ s := by
+  subst c
+  subst s
+  exact h
+
 theorem ricciSharp_roundCylinder_normalized_axis_bound
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [Fact (Module.finrank ℝ E = 2 + 1)]
@@ -58,18 +65,19 @@ theorem ricciSharp_roundCylinder_normalized_axis_bound
   have hreference (z : TangentSpace IC x) :
       let d := ricciSharp g x z - (1 / 2 : ℝ) • (z - (gRef.inner x v z) • v)
       Real.sqrt (gRef.inner x d d) ≤ 1441 * ε * Real.sqrt (gRef.inner x z z) := by
-    dsimp only
-    rw [← hmodel z]
-    exact ricciSharp_roundCylinder_difference_bound g x ε hε hsmall z
+    exact roundCylinder_error_bound_transport
+      (fun w => Real.sqrt (gRef.inner x w w)) (ricciSharp g x z) _ _ _ _
+      (hmodel z) rfl (ricciSharp_roundCylinder_difference_bound g x ε hε hsmall z)
   obtain ⟨heunit, heproj, _⟩ :=
     normalized_axis_for_perturbed_metric g gRef x ε hε (hsmall 0 (by norm_num)) v hv
   refine ⟨heunit, ?_⟩
   intro z
   dsimp only
-  rw [heproj]
   have h := axis_operator_error_for_perturbed_metric g gRef x ε (1441 * ε) (1 / 2)
     hε (hsmall 0 (by norm_num)) v hv (ricciSharp g x).toLinearMap hreference z
-  rw [roundCylinder_axis_bound_coefficient] at h
-  exact h
+  apply roundCylinder_error_bound_transport
+    (fun w => Real.sqrt (g.inner x w w)) (ricciSharp g x z) _ _ _ _ ?_ ?_ h
+  · rw [heproj]
+  · rw [roundCylinder_axis_bound_coefficient]
 
 end DifferentialGeometry.Geometry.Curvature

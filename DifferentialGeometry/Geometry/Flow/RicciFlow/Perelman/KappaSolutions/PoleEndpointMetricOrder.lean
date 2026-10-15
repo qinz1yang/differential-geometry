@@ -34,6 +34,20 @@ attribute [local instance] PointedRiemannianManifold.topology
 local notation "U" => poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
 local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
 
+private theorem poleEndpointRescaledFlowSeq_inner_le_of_ancient
+    (i : ℕ) {kappa : ℝ} (hancient : IsAncientKappaSolution kappa ((U).term i))
+    {s t : ℝ} (hs : s ≤ 0) (ht : t ≤ 0) (hst : s ≤ t)
+    (y : F.M) (w : TangentSpace I y) :
+    (((Y).term i).S.base.metric t).inner y w w ≤
+      (((Y).term i).S.base.metric s).inner y w w := by
+  have hanti := IsAncientKappaSolution.metric_inner_antitoneOn ((U).term i) hancient y w
+  have hle := hanti (by change s - 1 ≤ 0; exact sub_nonpos.mpr (hs.trans zero_le_one))
+    (by change t - 1 ≤ 0; exact sub_nonpos.mpr (ht.trans zero_le_one))
+    (sub_le_sub_right hst 1)
+  have hshift (r : ℝ) := congrArg (fun g : SmoothRiemannianMetric I F.M => g.inner y w w)
+    (poleEndpointRescaledFlowSeq_metric_eq_shift F hcar hreg b hbmem tau q hsigma i r)
+  exact (hshift t).le.trans (hle.trans (hshift s).ge)
+
 theorem HalfLineMetricConvergenceData.metric_inner_antitoneOn_of_poleEndpointRescaledFlowSeq
     (Phi : PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}
     {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
@@ -45,16 +59,9 @@ theorem HalfLineMetricConvergenceData.metric_inner_antitoneOn_of_poleEndpointRes
   change s ≤ 0 at hs
   change t ≤ 0 at ht
   apply co.inner_le_of_eventually_source_inner_le Phi ht hs
-  exact Filter.Eventually.of_forall fun k y w => by
-    rw [poleEndpointRescaledFlowSeq_metric_eq_shift F hcar hreg b hbmem tau q hsigma
-        (phi (co.φ k)) t,
-      poleEndpointRescaledFlowSeq_metric_eq_shift F hcar hreg b hbmem tau q hsigma
-        (phi (co.φ k)) s]
-    have hanti := IsAncientKappaSolution.metric_inner_antitoneOn
-      ((U).term (phi (co.φ k))) (hancient (phi (co.φ k))) y w
-    exact hanti (by change s - 1 ≤ 0; exact sub_nonpos.mpr (hs.trans zero_le_one))
-      (by change t - 1 ≤ 0; exact sub_nonpos.mpr (ht.trans zero_le_one))
-      (sub_le_sub_right hst 1)
+  exact Filter.Eventually.of_forall fun k y w =>
+    poleEndpointRescaledFlowSeq_inner_le_of_ancient F hcar hreg b hbmem tau q hsigma
+      (phi (co.φ k)) (hancient (phi (co.φ k))) hs ht hst y w
 
 theorem HalfLineMetricConvergenceData.metric_inner_le_at_reflected_times
     (Phi : PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}

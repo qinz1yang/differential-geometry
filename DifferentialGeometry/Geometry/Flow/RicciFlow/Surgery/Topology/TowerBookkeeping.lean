@@ -161,63 +161,31 @@ private theorem extendHorizon_restrict_samePresentation_of_time_eq_horizon
         (Fin.cast hc i) t)).symm
   · have hidxE : Fin.castLE (Nat.add_le_add_right (Nat.le_of_lt_succ (E.activeStage b).isLt) 1)
         (Fin.last (E.restrict b).eventCount) =
-        (Fin.last H.eventCount : Fin (E.eventCount + 1)) := by
-      refine Fin.ext ?_
-      have h1 : (Fin.castLE (Nat.add_le_add_right (Nat.le_of_lt_succ (E.activeStage b).isLt) 1)
-          (Fin.last (E.restrict b).eventCount)).val = (E.restrict b).eventCount := rfl
-      have h2 : ((Fin.last H.eventCount : Fin (E.eventCount + 1))).val = H.eventCount := rfl
-      rw [h1, h2, hc]
+        (Fin.last H.eventCount : Fin (E.eventCount + 1)) := Fin.ext hc
     have hidxH : Fin.cast (congrArg (· + 1) hc) (Fin.last (E.restrict b).eventCount)
-        = Fin.last H.eventCount := by
-      refine Fin.ext ?_
-      have h1 : (Fin.cast (congrArg (· + 1) hc)
-          (Fin.last (E.restrict b).eventCount)).val = (E.restrict b).eventCount := rfl
-      have h2 : (Fin.last H.eventCount).val = H.eventCount := rfl
-      rw [h1, h2, hc]
+        = Fin.last H.eventCount := Fin.ext hc
     rw [hidxE, hidxH]
     have hrestrict_time : (E.restrict b).time (Fin.last (E.restrict b).eventCount) =
-        H.toHistory.horizon := by
-      rw [ObservedHistory.restrict_time_last' E b ha]
-      show E.time (Fin.last E.eventCount) = H.toHistory.horizon
-      rw [show E.time (Fin.last E.eventCount) = H.time (Fin.last H.eventCount) from rfl, htime]
-    have ht_eq : t = H.toHistory.horizon := by
-      have h1 := ht
-      rw [ObservedHistory.mem_stageDomain_last'] at h1
-      rw [ObservedHistory.restrict_horizon, hb, hrestrict_time] at h1
-      exact le_antisymm h1.2 h1.1
-    subst ht_eq
-    by_cases hlt : H.toHistory.horizon < T
-    · have hcond : E.time (Fin.last E.eventCount) < E.horizon := by
-        rw [show E.time (Fin.last E.eventCount) = H.time (Fin.last H.eventCount) from rfl, htime,
-          show E.horizon = T from rfl]
-        exact hlt
-      have hL : E.stageMetric (Fin.last H.eventCount) (H.toHistory.horizon) =
-          (E.finalSlab hcond).flow.base.metric (H.toHistory.horizon) :=
-        ObservedHistory.stageMetric_last_of_lt' E hcond (H.toHistory.horizon)
-      have hR : H.toHistory.stageMetric (Fin.last H.eventCount) (H.toHistory.horizon) =
-          H.toHistory.initialMetric (Fin.last H.eventCount) :=
-        ObservedHistory.stageMetric_last_of_le' H.toHistory (le_of_eq htime.symm)
-          (H.toHistory.horizon)
-      rw [hL, hR]
-      have hmid : (E.finalSlab hcond).flow.base.metric H.toHistory.horizon =
-          S.flow.base.metric (H.time (Fin.last H.eventCount)) := by
-        rw [show H.toHistory.horizon = H.time (Fin.last H.eventCount) from htime.symm]
-        rfl
-      exact heq_of_eq (hmid.trans hS)
-    · have hTeq : T = H.toHistory.horizon := le_antisymm (not_lt.mp hlt) hT
-      have hcond : ¬ E.time (Fin.last E.eventCount) < E.horizon := by
-        rw [show E.time (Fin.last E.eventCount) = H.time (Fin.last H.eventCount) from rfl, htime,
-          show E.horizon = T from rfl, hTeq]
-        exact lt_irrefl _
-      have hL : E.stageMetric (Fin.last H.eventCount) (H.toHistory.horizon) =
-          E.initialMetric (Fin.last H.eventCount) :=
-        ObservedHistory.stageMetric_last_of_le' E (not_lt.mp hcond) (H.toHistory.horizon)
-      have hR : H.toHistory.stageMetric (Fin.last H.eventCount) (H.toHistory.horizon) =
-          H.toHistory.initialMetric (Fin.last H.eventCount) :=
-        ObservedHistory.stageMetric_last_of_le' H.toHistory (le_of_eq htime.symm)
-          (H.toHistory.horizon)
-      rw [hL, hR]
-      rfl
+        H.toHistory.horizon :=
+      (ObservedHistory.restrict_time_last' E b ha).trans htime
+    have ht_domain : t ∈ Icc ((E.restrict b).time (Fin.last (E.restrict b).eventCount))
+        (E.restrict b).horizon :=
+      (ObservedHistory.mem_stageDomain_last' (E.restrict b) t).mp ht
+    have ht_eq : t = H.time (Fin.last H.eventCount) :=
+      (le_antisymm (ht_domain.2.trans_eq hb)
+        ((le_of_eq hrestrict_time.symm).trans ht_domain.1)).trans htime.symm
+    have hR : H.toHistory.stageMetric (Fin.last H.eventCount) t =
+        H.initialMetric (Fin.last H.eventCount) :=
+      ObservedHistory.stageMetric_last_of_le' H.toHistory (le_of_eq htime.symm) t
+    have hL : E.stageMetric (Fin.last H.eventCount) t =
+        H.initialMetric (Fin.last H.eventCount) := by
+      by_cases hcond : E.time (Fin.last E.eventCount) < E.horizon
+      · have hmid : (E.finalSlab hcond).flow.base.metric t =
+            S.flow.base.metric (H.time (Fin.last H.eventCount)) :=
+          congrArg S.flow.base.metric ht_eq
+        exact (ObservedHistory.stageMetric_last_of_lt' E hcond t).trans (hmid.trans hS)
+      · exact ObservedHistory.stageMetric_last_of_le' E (not_lt.mp hcond) t
+    exact heq_of_eq (hL.trans hR.symm)
 
 theorem extendHorizon_isPrefixOf_of_time_eq_horizon (H : RetainedCoreHistory.{u}) (T : ℝ)
     (hT : H.horizon ≤ T)

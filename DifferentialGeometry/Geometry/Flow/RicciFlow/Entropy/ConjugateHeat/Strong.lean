@@ -62,6 +62,32 @@ noncomputable def conjA1MR
       (g := S.family.metric (T : Real)) (r := 0) (s := 0)
       (show (1 : Real) ≤ 0 + 1 by norm_num))
 
+private theorem coefficient_comp_control
+    {F G K : Type*} [NormedAddCommGroup F] [NormedSpace Real F]
+    [NormedAddCommGroup G] [NormedSpace Real G]
+    [NormedAddCommGroup K] [NormedSpace Real K]
+    {a b C : Real} {A : Real → G →L[Real] K}
+    (hcont : ContinuousOn A (Set.Icc 0 b))
+    (hbound : ∀ s ∈ Set.Icc (0 : Real) b, ‖A s‖ ≤ C)
+    (inc : F →L[Real] G) (hinc : ‖inc‖ ≤ 1) (hab : a ≤ b) :
+    AEStronglyMeasurable (fun s => (A s).comp inc) (timeMeasure a) ∧
+      ∀ᵐ s ∂timeMeasure a, ‖(A s).comp inc‖ ≤ C := by
+  let : SecondCountableTopologyEither Real (F →L[Real] K) :=
+    ⟨Or.inl inferInstance⟩
+  have hsub : Set.Icc (0 : Real) a ⊆ Set.Icc 0 b :=
+    fun _ hs => ⟨hs.1, hs.2.trans hab⟩
+  have hc := (hcont.mono hsub).clm_comp
+    (continuousOn_const : ContinuousOn (fun _ : Real => inc) (Set.Icc 0 a))
+  unfold timeMeasure
+  refine ⟨hc.aestronglyMeasurable measurableSet_Icc, ?_⟩
+  apply (ae_restrict_iff' measurableSet_Icc).2
+  exact Eventually.of_forall fun s hs =>
+    (ContinuousLinearMap.opNorm_comp_le _ _).trans
+      ((calc
+        ‖A s‖ * ‖inc‖ ≤ ‖A s‖ * 1 :=
+          mul_le_mul_of_nonneg_left hinc (norm_nonneg (A s))
+        _ = ‖A s‖ := mul_one _).trans (hbound s (hsub hs)))
+
 theorem exists_conjugate_heat_coefficient_control
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn (I := I) S) (T : D.RegularTime) :
@@ -137,90 +163,20 @@ theorem exists_conjugate_heat_coefficient_control
   have htau_tau2 : tau ≤ tau2 :=
     (min_le_left (min tau1 tau2) (delta / 2)).trans (min_le_right tau1 tau2)
   have htauone : tau ≤ 1 := htau_tau1.trans htau1one
-  have hIcc1 : Set.Icc (0 : Real) tau ⊆ Set.Icc 0 tau1 := by
-    intro s hs
-    exact ⟨hs.1, hs.2.trans htau_tau1⟩
-  have hIcc2 : Set.Icc (0 : Real) tau ⊆ Set.Icc 0 tau2 := by
-    intro s hs
-    exact ⟨hs.1, hs.2.trans htau_tau2⟩
-  let inc2 := tensorHsInclusion (I := I) (M := M)
-    (g := S.family.metric (T : Real)) (r := 0) (s := 0)
-    (show (2 : Real) ≤ 0 + 2 by norm_num)
-  let inc1 := tensorHsInclusion (I := I) (M := M)
-    (g := S.family.metric (T : Real)) (r := 0) (s := 0)
-    (show (1 : Real) ≤ 0 + 1 by norm_num)
-  have hcont2' : ContinuousOn
-      (fun s : Real => conjA2MR (I := I) (M := M) S T s)
-      (Set.Icc 0 tau) := by
-    have h := (hcont2.mono hIcc2).clm_comp
-      (continuousOn_const : ContinuousOn (fun _ : Real => inc2) (Set.Icc 0 tau))
-    simpa only [conjA2MR, inc2] using h
-  have hcont1' : ContinuousOn
-      (fun s : Real => conjA1MR (I := I) (M := M) S T s)
-      (Set.Icc 0 tau) := by
-    have h := (hcont1.mono hIcc1).clm_comp
-      (continuousOn_const : ContinuousOn (fun _ : Real => inc1) (Set.Icc 0 tau))
-    simpa only [conjA1MR, inc1] using h
-  have hmeas1' : AEStronglyMeasurable
-      (fun s : Real => conjA1MR (I := I) (M := M) S T s)
-      (timeMeasure tau) := by
-    letI : SecondCountableTopologyEither Real
-        (TensorHs (I := I) (M := M) (S.family.metric (T : Real))
-            0 0 (0 + 1) →L[Real]
-          TensorHs (I := I) (M := M) (S.family.metric (T : Real)) 0 0 0) :=
-      ⟨Or.inl inferInstance⟩
-    unfold timeMeasure
-    exact hcont1'.aestronglyMeasurable measurableSet_Icc
-  have hmeas2' : AEStronglyMeasurable
-      (fun s : Real => conjA2MR (I := I) (M := M) S T s)
-      (timeMeasure tau) := by
-    letI : SecondCountableTopologyEither Real
-        (TensorHs (I := I) (M := M) (S.family.metric (T : Real))
-            0 0 (0 + 2) →L[Real]
-          TensorHs (I := I) (M := M) (S.family.metric (T : Real)) 0 0 0) :=
-      ⟨Or.inl inferInstance⟩
-    unfold timeMeasure
-    exact hcont2'.aestronglyMeasurable measurableSet_Icc
-  have hbound1On : ∀ s ∈ Set.Icc (0 : Real) tau,
-      ‖conjA1MR (I := I) (M := M) S T s‖ ≤ (C1 : Real) := by
-    intro s hs
-    calc
-      ‖conjA1MR (I := I) (M := M) S T s‖
-          ≤ ‖conjA1 (I := I) (M := M) S T s‖ * ‖inc1‖ :=
-        ContinuousLinearMap.opNorm_comp_le _ _
-      _ ≤ ‖conjA1 (I := I) (M := M) S T s‖ * 1 :=
-        mul_le_mul_of_nonneg_left
-          (tensorHsInclusion_opNorm_le_one (I := I) (M := M)
-            (g := S.family.metric (T : Real)) (r := 0) (s := 0)
-            (show (1 : Real) ≤ 0 + 1 by norm_num))
-          (norm_nonneg (conjA1 (I := I) (M := M) S T s))
-      _ = ‖conjA1 (I := I) (M := M) S T s‖ := mul_one _
-      _ ≤ (C1 : Real) := hbound1 s (hIcc1 hs)
-  have hbound2On : ∀ s ∈ Set.Icc (0 : Real) tau,
-      ‖conjA2MR (I := I) (M := M) S T s‖ ≤ (C2 : Real) := by
-    intro s hs
-    calc
-      ‖conjA2MR (I := I) (M := M) S T s‖
-          ≤ ‖lapDiffA20 (I := I) (M := M) S.family.metric T s‖ * ‖inc2‖ :=
-        ContinuousLinearMap.opNorm_comp_le _ _
-      _ ≤ ‖lapDiffA20 (I := I) (M := M) S.family.metric T s‖ * 1 :=
-        mul_le_mul_of_nonneg_left
-          (tensorHsInclusion_opNorm_le_one (I := I) (M := M)
-            (g := S.family.metric (T : Real)) (r := 0) (s := 0)
-            (show (2 : Real) ≤ 0 + 2 by norm_num))
-          (norm_nonneg (lapDiffA20 (I := I) (M := M) S.family.metric T s))
-      _ = ‖lapDiffA20 (I := I) (M := M) S.family.metric T s‖ := mul_one _
-      _ ≤ (C2 : Real) := hbound2 s (hIcc2 hs)
-  have hbound1' : ∀ᵐ s ∂timeMeasure tau,
-      ‖conjA1MR (I := I) (M := M) S T s‖ ≤ (C1 : Real) := by
-    unfold timeMeasure
-    exact (ae_restrict_iff' measurableSet_Icc).2
-      (Eventually.of_forall hbound1On)
-  have hbound2' : ∀ᵐ s ∂timeMeasure tau,
-      ‖conjA2MR (I := I) (M := M) S T s‖ ≤ (C2 : Real) := by
-    unfold timeMeasure
-    exact (ae_restrict_iff' measurableSet_Icc).2
-      (Eventually.of_forall hbound2On)
+  obtain ⟨hmeas2', hbound2'⟩ := coefficient_comp_control hcont2 hbound2
+    (tensorHsInclusion (I := I) (M := M)
+      (g := S.family.metric (T : Real)) (r := 0) (s := 0)
+      (show (2 : Real) ≤ 0 + 2 by norm_num))
+    (tensorHsInclusion_opNorm_le_one (I := I) (M := M)
+      (g := S.family.metric (T : Real)) (r := 0) (s := 0)
+      (show (2 : Real) ≤ 0 + 2 by norm_num)) htau_tau2
+  obtain ⟨hmeas1', hbound1'⟩ := coefficient_comp_control hcont1 hbound1
+    (tensorHsInclusion (I := I) (M := M)
+      (g := S.family.metric (T : Real)) (r := 0) (s := 0)
+      (show (1 : Real) ≤ 0 + 1 by norm_num))
+    (tensorHsInclusion_opNorm_le_one (I := I) (M := M)
+      (g := S.family.metric (T : Real)) (r := 0) (s := 0)
+      (show (1 : Real) ≤ 0 + 1 by norm_num)) htau_tau1
   have htaudelta : tau < delta :=
     (min_le_right (min tau1 tau2) (delta / 2)).trans_lt (half_lt_self hdelta)
   have hf_tau : f tau < 1 := by

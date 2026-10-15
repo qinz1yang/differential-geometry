@@ -33,7 +33,11 @@ def prefixAt (k : Fin (H.eventCount + 1)) : RetainedCoreHistory.{u} where
   final_initial := fun h => absurd h (lt_irrefl _)
 
 theorem prefixAt_time_last (k : Fin (H.eventCount + 1)) :
-    (H.prefixAt k).time (Fin.last (H.prefixAt k).eventCount) = (H.prefixAt k).horizon := rfl
+    (H.prefixAt k).time (Fin.last (H.prefixAt k).eventCount) = (H.prefixAt k).horizon := by
+  have hlast :
+      Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ k.isLt)) (Fin.last k.val) = k :=
+    Fin.ext rfl
+  exact congrArg H.time hlast
 
 def backwardPointTraceOfPrefix (k : Fin (H.eventCount + 1))
     {first last : Fin ((H.prefixAt k).eventCount + 1)} {hle : first ≤ last}

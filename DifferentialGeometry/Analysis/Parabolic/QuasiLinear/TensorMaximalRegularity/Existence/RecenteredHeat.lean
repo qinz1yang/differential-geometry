@@ -285,20 +285,23 @@ theorem exists_heatDuhamelVectorEvolution_of_recentered_coefficients
       rw [hΔ']
       simpa only [N, map_add] using
         recentered_remainder_operator_identity m Q J D d q alpha reaction h t v
-    rw [← hi]
-    abel
+    exact sub_eq_iff_eq_add.mpr ((add_comm _ _).trans hi).symm
   let Aconst : ℝ≥0 := ‖m‖₊ * K * ‖Q‖₊
   let Cconst : ℝ≥0 := ‖m‖₊ * L * ‖Q‖₊
   let Kb : ℝ := ‖m‖ * L * ‖Q‖
   let Db : ℝ := B + ‖d‖ * ‖D‖
   let Kf : ℝ := ‖m‖ * K * R * ‖Q‖ + ‖d‖ * ‖D‖ * ‖J‖
   let Df : ℝ := C₀
-  have hKb : 0 ≤ Kb := by dsimp only [Kb]; positivity
-  have hDb : 0 ≤ Db := by dsimp only [Db]; positivity
-  have hKf : 0 ≤ Kf := by dsimp only [Kf]; positivity
+  have hKb : 0 ≤ Kb := mul_nonneg (mul_nonneg (norm_nonneg m) L.coe_nonneg) (norm_nonneg Q)
+  have hDb : 0 ≤ Db := add_nonneg B.coe_nonneg (mul_nonneg (norm_nonneg d) (norm_nonneg D))
+  have hKf : 0 ≤ Kf := add_nonneg
+    (mul_nonneg (mul_nonneg (mul_nonneg (norm_nonneg m) K.coe_nonneg) hR.le) (norm_nonneg Q))
+    (mul_nonneg (mul_nonneg (norm_nonneg d) (norm_nonneg D)) (norm_nonneg J))
   have hDf : 0 ≤ Df := C₀.coe_nonneg
   let ε := min (1 / (16 * (Kb + 1))) (R / (16 * (Kf + 1)))
-  have hε : 0 < ε := by dsimp only [ε]; positivity
+  have hε : 0 < ε := lt_min
+    (div_pos zero_lt_one (mul_pos (by norm_num) (add_pos_of_nonneg_of_pos hKb zero_lt_one)))
+    (div_pos hR (mul_pos (by norm_num) (add_pos_of_nonneg_of_pos hKf zero_lt_one)))
   have hc := DifferentialGeometry.Analysis.Spectral.tensorResolventL2_isCompactOperator
     (I := I) (M := M) g r s
   obtain ⟨δ₁, hδ₁, hnear⟩ := heatVectorField_near_initial hc u₀ hτ hR
@@ -307,7 +310,12 @@ theorem exists_heatDuhamelVectorEvolution_of_recentered_coefficients
     ((R / (16 * (Df + 1))) ^ 2))))
   have hδ₁pos := hδ₁.1
   have hδ₂pos := hδ₂.1
-  have hT₀ : 0 < T₀ := by dsimp only [T₀]; positivity
+  have hT₀ : 0 < T₀ := lt_min hδ₁pos (lt_min hδ₂pos (lt_min zero_lt_one
+    (lt_min
+      (pow_pos (div_pos zero_lt_one
+        (mul_pos (by norm_num) (add_pos_of_nonneg_of_pos hDb zero_lt_one))) 2)
+      (pow_pos (div_pos hR
+        (mul_pos (by norm_num) (add_pos_of_nonneg_of_pos hDf zero_lt_one))) 2))))
   refine ⟨T₀, ⟨hT₀, (min_le_left _ _).trans hδ₁.2⟩, ?_⟩
   intro T hT
   have hTδ₁ : T ≤ δ₁ := hT.2.trans (min_le_left _ _)
@@ -319,6 +327,10 @@ theorem exists_heatDuhamelVectorEvolution_of_recentered_coefficients
   let h := heatVectorField a T u₀
   have hhsmall : ‖h‖ ≤ ε := (hsmall T ⟨hT.1, hTδ₂⟩).le
   have hhnear : ∀ᵐ t ∂timeMeasure T, ‖J (h t) - u₀‖ < R := hnear T ⟨hT.1, hTδ₁⟩
+  have hR2 : R ≤ 2 * R := by
+    calc
+      R ≤ R + R := le_add_of_nonneg_right hR.le
+      _ = 2 * R := (two_mul R).symm
   have htime : ∀ᵐ t ∂timeMeasure T, t ∈ Icc (0 : ℝ) τ := by
     filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
     exact ⟨ht.1, ht.2.trans hTτ⟩
@@ -332,12 +344,12 @@ theorem exists_heatDuhamelVectorEvolution_of_recentered_coefficients
   have hhmem : ∀ᵐ t ∂timeMeasure T, J (h t) ∈ Metric.closedBall u₀ (2 * R) := by
     filter_upwards [hhnear] with t ht
     rw [Metric.mem_closedBall, dist_eq_norm]
-    linarith only [ht, hR]
+    exact ht.le.trans hR2
   have haz := aestronglyMeasurable_of_continuous_time_cylinder
-    ⟨u₀, Metric.mem_closedBall_self (by positivity)⟩ hτ.le hTτ alpha ha
+    ⟨u₀, Metric.mem_closedBall_self (mul_nonneg (by norm_num) hR.le)⟩ hτ.le hTτ alpha ha
     (J.continuous.comp_aestronglyMeasurable (Lp.aestronglyMeasurable h)) hhmem
   have hbz := aestronglyMeasurable_of_continuous_time_cylinder
-    ⟨u₀, Metric.mem_closedBall_self (by positivity)⟩ hτ.le hTτ reaction hb
+    ⟨u₀, Metric.mem_closedBall_self (mul_nonneg (by norm_num) hR.le)⟩ hτ.le hTτ reaction hb
     (J.continuous.comp_aestronglyMeasurable (Lp.aestronglyMeasurable h)) hhmem
   have hFmeas : AEStronglyMeasurable (fun t => N t (h t) - Δ (h t)) (timeMeasure T) := by
     have hmul : Continuous (fun p : W × VectorHs g ι r s a => m p.1 p.2) :=
@@ -348,7 +360,7 @@ theorem exists_heatDuhamelVectorEvolution_of_recentered_coefficients
   have hFbound : ∀ᵐ t ∂timeMeasure T, ‖N t (h t) - Δ (h t)‖ ≤ Kf * ‖h t‖ + Df := by
     filter_upwards [hhnear, htime] with t ht hτt
     have hclose : ‖alpha t (J (h t)) - q‖ ≤ (K : ℝ) * R :=
-      haclose t hτt _ (by linarith only [ht, hR])
+      haclose t hτt _ (ht.le.trans hR2)
     have hzero := recentered_remainder_zero_norm_le m Q J D d q alpha reaction (h t) t hclose
     have heq0 : N t (h t) - Δ (h t) = recenteredRemainder m Q J D d q alpha reaction (h t) t 0 := by
       simpa only [add_zero] using heq t (h t) 0
@@ -358,11 +370,18 @@ theorem exists_heatDuhamelVectorEvolution_of_recentered_coefficients
           ‖d‖ * ‖D‖ * ‖J (h t)‖ := hzero
       _ ≤ ‖m‖ * ((K : ℝ) * R) * (‖Q‖ * ‖h t‖) + (C₀ : ℝ) +
           ‖d‖ * ‖D‖ * (‖J‖ * ‖h t‖) := by
-        gcongr
-        · exact Q.le_opNorm _
-        · exact hbnd t hτt _ (by linarith only [ht, hR])
-        · exact J.le_opNorm _
-      _ = Kf * ‖h t‖ + Df := by dsimp only [Kf, Df]; ring
+        exact add_le_add
+          (add_le_add
+            (mul_le_mul_of_nonneg_left (Q.le_opNorm _)
+              (mul_nonneg (norm_nonneg m) (mul_nonneg K.coe_nonneg hR.le)))
+            (hbnd t hτt _ (ht.le.trans hR2)))
+          (mul_le_mul_of_nonneg_left (J.le_opNorm _)
+            (mul_nonneg (norm_nonneg d) (norm_nonneg D)))
+      _ = Kf * ‖h t‖ + Df := by
+        dsimp only [Kf, Df]
+        rw [add_mul]
+        simp only [mul_assoc]
+        exact add_right_comm _ _ _
   let hFm := memLp_of_ae_norm_le_mul_norm_add_const h hFmeas hFbound
   let F0 := hFm.toLp (fun t => N t (h t) - Δ (h t))
   have hF0ae : F0 =ᵐ[timeMeasure T] (fun t => N t (h t) - Δ (h t)) := hFm.coeFn_toLp
@@ -388,13 +407,14 @@ theorem exists_heatDuhamelVectorEvolution_of_recentered_coefficients
         simpa only [add_sub_add_left_eq_sub] using
           hblip t hτt _ (hmem _ ht.le z hz) _ (hmem _ ht.le w hw))
       u.property v.property
-    have hBt0 : 0 ≤ Kb * ‖h t‖ + Db := by positivity
+    have hBt0 : 0 ≤ Kb * ‖h t‖ + Db :=
+      add_nonneg (mul_nonneg hKb (norm_nonneg _)) hDb
     rw [hBt, Real.norm_eq_abs, abs_of_nonneg hBt0]
     apply hraw.trans
     dsimp only [Aconst, Cconst, Kb, Db]
     simp only [NNReal.coe_mul, coe_nnnorm]
     have hQ := mul_le_mul_of_nonneg_left (Q.le_opNorm (h t))
-      (show 0 ≤ ‖m‖ * (L : ℝ) by positivity)
+      (mul_nonneg (norm_nonneg m) L.coe_nonneg)
     have hcoef : ‖m‖ * (L : ℝ) * ‖Q (h t)‖ + (B : ℝ) + ‖d‖ * ‖D‖ ≤
         ‖m‖ * (L : ℝ) * ‖Q‖ * ‖h t‖ + ((B : ℝ) + ‖d‖ * ‖D‖) := by
       simpa only [mul_assoc, add_assoc] using
@@ -428,7 +448,7 @@ theorem exists_heatDuhamelVectorEvolution_of_recentered_coefficients
     hR.le hT1 Aconst Cconst hbn hfn hsmallA hsmallC
   obtain ⟨F, hF, hstate, hderiv, htrace, hfield⟩ :=
     exists_heatDuhamelVectorEvolution_of_tame_timeL2 hT.1 hR.le
-      (show 0 ≤ R / 4 by positivity) u₀ N Aconst Cconst Bt F0 hPR (by linarith only [hκ]) hstay
+      (div_nonneg hR.le (by norm_num)) u₀ N Aconst Cconst Bt F0 hPR (by linarith only [hκ]) hstay
       hzero htame hmeas
   refine ⟨F, hF, ?_, hderiv, htrace, hfield⟩
   have hsum := Lp.coeFn_add h (maximalRegularityDuhamelVectorField hT.1 0 F)

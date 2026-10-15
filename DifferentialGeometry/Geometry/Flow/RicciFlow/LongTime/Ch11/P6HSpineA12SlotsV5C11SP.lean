@@ -1530,11 +1530,11 @@ theorem a12EnhancedFull_of_slots_v5_C11SP (P : OrientedThreeStage.{u}) (g : P.Me
       2 ≤ pB.modelOrder →
       GC.LongTime.Ch11.collarAdmitsAllOrders_C11E.{u} pB.fixed.collarLength
         pB.fixed.collar_pos) :
-    GC.LongTime.Ch11.A12EnhancedFullConclusion_C11F P g :=
-  GC.LongTime.Ch11.a12EnhancedFull_of_v7two_contracts_C11G7B P g
-    (GC.LongTime.Ch11.hspineTwoLevelTime_of_hnzero_C11SP P g hnzero)
-    (hP6bTwoLevelTime_of_slots_v2_P6HPB2 P g εP6 hεP6 Csel T₀sel Qtsel hmono Cgsel hgapJ hgapJ8
-        hgapJF hgapJF8 hmargin hrecords hpinch hderivL hgradL hdistLA hscaleSep hcollar)
+    GC.LongTime.Ch11.A12EnhancedFullConclusion_C11F P g := by
+  have hspine := GC.LongTime.Ch11.hspineTwoLevelTime_of_hnzero_C11SP P g hnzero
+  have hp6b := hP6bTwoLevelTime_of_slots_v2_P6HPB2 P g εP6 hεP6 Csel T₀sel Qtsel hmono Cgsel hgapJ hgapJ8
+    hgapJF hgapJF8 hmargin hrecords hpinch hderivL hgradL hdistLA hscaleSep hcollar
+  exact GC.LongTime.Ch11.a12EnhancedFull_of_v7two_contracts_C11G7B P g hspine hp6b
 
 /-- **§2.3 consumer**：`hp` 作 binder，C2 G1 的 hspine‴ 直接喂冻结顶层
 `a12EnhancedFull_of_gaps_v7two_C11G7B`。 -/

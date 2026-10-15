@@ -220,12 +220,18 @@ theorem eventually_fdc02_M1_C14Z_EFC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
   refine ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, ?_⟩
   intro w hw hww hwc Y _ _ _ _ gY hmY α hα hstand
   refine (htail w hw hww hwc Y gY hmY α hα hstand).mono ?_
-  intro n hn
-  intro ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM hβ3 hβ2 hb
+  intro n hn ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM hβ3 hβ2 hb
     hbη hs hβ1 hLmax hμ hτ hσc hμΔ hεr he P Kj Ξ Γ S eg c cw Ĉ Z Sl M₁ M₂ hZ hM₁ hM₂ hS
-  have hM := Ĉ.relative_removal_zero_far_EFC hεr he hZ hM₁ hM₂
-  exact hn ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM hβ3 hβ2 hb
-    hbη hs hβ1 hLmax hμ hτ hσc hμΔ P Kj Ξ Γ S eg c cw Ĉ M₂ hM.1 hM.2 hS
+  have hM : IsClosed M₂ ∧
+      ∀ (q : Y n), q ∈ M₂ → ∀ (z : Y n) (hz : z ∈ P.zero.centres),
+        (38 / 100 : ℝ) * (P.zero.zero z hz).radius ≤ dist q z :=
+    Ĉ.relative_removal_zero_far_EFC (Z := Z) (Sl := Sl) (M₁ := M₁) (M₂ := M₂)
+      hεr he hZ hM₁ hM₂
+  apply hn ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM hβ3 hβ2 hb
+    hbη hs hβ1 hLmax hμ hτ hσc hμΔ P Kj Ξ Γ S eg c cw Ĉ M₂
+  · exact hM.1
+  · exact hM.2
+  · exact hS
 
 /-- **FDC04's four-piece cover with the actual zero domains** (point-set level): with
 `Z = ⋃_k Z_k` (ZSP02), `Sl` with ZSP05's point-set hypotheses, `M₁ = M \ int Z`,

@@ -444,6 +444,33 @@ private theorem range_ambient_symm {S : Set (EuclideanSpace ℝ (Fin 2))}
   change Set.range (Subtype.val ∘ ⇑P.symm) = Set.range (Subtype.val ∘ ⇑P)
   rw [Set.range_comp, Path.symm_range, Set.range_comp]
 
+private theorem homotopic_four_arc_rotation {Y : Type*} [TopologicalSpace Y]
+    {a b : Y} (σ : Path a b) (τ : Path b b) (υ : Path b a) (φ : Path a a) :
+    (pathToCircle ((φ.symm.trans (σ.trans τ.symm)).trans υ)).Homotopic
+      (pathToCircle (σ.trans (τ.symm.trans (υ.trans φ.symm)))) := by
+  have h₂ := pathToCircle_homotopic
+    (Path.Homotopic.trans_assoc φ.symm (σ.trans τ.symm) υ)
+  have h₃ := pathToCircle_trans_homotopic_comm φ.symm ((σ.trans τ.symm).trans υ)
+  have h₄ := pathToCircle_homotopic
+    (Path.Homotopic.trans_assoc (σ.trans τ.symm) υ φ.symm)
+  have h₅ := pathToCircle_homotopic
+    (Path.Homotopic.trans_assoc σ τ.symm (υ.trans φ.symm))
+  exact ((h₂.trans h₃).trans h₄).trans h₅
+
+private theorem homotopic_four_arc_reversed_rotation {Y : Type*} [TopologicalSpace Y]
+    {a b : Y} (σ : Path a b) (τ : Path b a) (υ : Path a b) (φ : Path b a) :
+    (pathToCircle ((φ.symm.trans (σ.symm.trans τ.symm)).trans υ.symm).symm).Homotopic
+      (pathToCircle (σ.trans (φ.trans (υ.trans τ)))) := by
+  simp only [Path.trans_symm, Path.symm_symm]
+  have h₁ := pathToCircle_trans_homotopic_comm υ ((τ.trans σ).trans φ)
+  have h₂ := pathToCircle_homotopic (Path.Homotopic.trans_assoc (τ.trans σ) φ υ)
+  have h₃ := pathToCircle_homotopic (Path.Homotopic.trans_assoc τ σ (φ.trans υ))
+  have h₄ := pathToCircle_trans_homotopic_comm τ (σ.trans (φ.trans υ))
+  have h₅ := pathToCircle_homotopic (Path.Homotopic.trans_assoc σ (φ.trans υ) τ)
+  have h₆ := pathToCircle_homotopic
+    ((Path.Homotopic.refl σ).hcomp (Path.Homotopic.trans_assoc φ υ τ))
+  exact ((((h₁.trans h₂).trans h₃).trans h₄).trans h₅).trans h₆
+
 theorem exists_boundaryWordWitnesses_of_cut [T2Space M]
     (hD : NormalSingularCellData D BdM B) {c : hD.singularSet.Branch}
     {A Cc : Set (EuclideanSpace ℝ (Fin 2))} {p q r s : EuclideanSpace ℝ (Fin 2)}
@@ -757,17 +784,13 @@ theorem exists_boundaryWordWitnesses_of_cut [T2Space M]
       (by rw [hrυ]; exact hκrange') (P' := υ) (Q := κ) (fun _ => rfl) hκ
     have hlong := (homotopic_three_subpaths β ⟨t₁, ht₁⟩ ⟨t₂, ht₂⟩ hβt₁ hβt₂).trans
       (hL.hcomp (hM.hcomp hR'))
-    have Wwalk := Wback.ofHomotopicWord (pathToCircle_homotopic (hlong.hcomp hK).symm₂)
-    have Wfront := Wwalk.ofReversedWord
-    rw [pathToCircle_symm, BoundaryWordWitness.comp_neg_comp_neg] at Wfront
-    have hrot₂ := pathToCircle_homotopic
-      (Path.Homotopic.trans_assoc φ.symm (σ.trans τ.symm) υ)
-    have hrot₃ := pathToCircle_trans_homotopic_comm φ.symm ((σ.trans τ.symm).trans υ)
-    have hrot₄ := pathToCircle_homotopic
-      (Path.Homotopic.trans_assoc (σ.trans τ.symm) υ φ.symm)
-    have hrot₅ := pathToCircle_homotopic
-      (Path.Homotopic.trans_assoc σ τ.symm (υ.trans φ.symm))
-    have Wcross := Wfront.ofHomotopicWord (((hrot₂.trans hrot₃).trans hrot₄).trans hrot₅)
+    have Wcross : BoundaryWordWitness G ρ
+        (pathToCircle (σ.trans (τ.symm.trans (υ.trans φ.symm)))) := {
+      param := e
+      loop := pathToCircle (β.trans κ)
+      realizes := hreal
+      homotopic := (pathToCircle_homotopic (hlong.hcomp hK)).trans
+        (homotopic_four_arc_rotation σ τ υ φ) }
     obtain ⟨Gd, hGd, Wdirect⟩ := hD.exists_boundaryWordWitness_direct_of_cut hcut f hf hfρ
       σ₀ υ₀ hp' hq' (hu'.trans hgqu.symm) (hv'.trans hgpv.symm)
       hσinj hυinj hrσ hrυ (σ := σ) (υ := υ) (fun _ => rfl) (fun _ => rfl)
@@ -826,17 +849,9 @@ theorem exists_boundaryWordWitnesses_of_cut [T2Space M]
       (P' := υ.symm) (Q := κ) (fun _ => rfl) hκ
     have hlong := (homotopic_three_subpaths β ⟨t₂, ht₂⟩ ⟨t₁, ht₁⟩ hβt₂ hβt₁).trans
       (hL.hcomp (hM.hcomp hR'))
-    have Wwalk := Wback.ofHomotopicWord (pathToCircle_homotopic (hlong.hcomp hK).symm₂)
-    simp only [Path.trans_symm, Path.symm_symm] at Wwalk
-    have hrot₁ := pathToCircle_trans_homotopic_comm υ ((τ.trans σ).trans φ)
-    have hrot₂ := pathToCircle_homotopic (Path.Homotopic.trans_assoc (τ.trans σ) φ υ)
-    have hrot₃ := pathToCircle_homotopic (Path.Homotopic.trans_assoc τ σ (φ.trans υ))
-    have hrot₄ := pathToCircle_trans_homotopic_comm τ (σ.trans (φ.trans υ))
-    have hrot₅ := pathToCircle_homotopic (Path.Homotopic.trans_assoc σ (φ.trans υ) τ)
-    have hrot₆ := pathToCircle_homotopic
-      ((Path.Homotopic.refl σ).hcomp (Path.Homotopic.trans_assoc φ υ τ))
-    have Wcross := Wwalk.ofHomotopicWord
-      (((((hrot₁.trans hrot₂).trans hrot₃).trans hrot₄).trans hrot₅).trans hrot₆)
+    have Wcross := Wback.ofHomotopicWord
+      ((pathToCircle_homotopic (hlong.hcomp hK).symm₂).trans
+        (homotopic_four_arc_reversed_rotation σ τ υ φ))
     obtain ⟨Gd, hGd, Wdirect⟩ := hD.exists_boundaryWordWitness_direct_of_cut hcut f hf hfρ
       σ₀ υ₀.symm hp' hq' (hv'.trans hgqv.symm) (hu'.trans hgpu.symm)
       hσinj (hυinj.comp unitInterval.symm_bijective.injective) hrσ

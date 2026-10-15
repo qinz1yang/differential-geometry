@@ -119,21 +119,22 @@ theorem riemannianBallOf_sandwich_of_quadratic_close
     riemannianBallOf h p ((R - 1) * s) ⊆ riemannianBallOf standardCapMetric p (R * s) ∧
       riemannianBallOf standardCapMetric p (R * s) ⊆
         riemannianClosedBallOf h p ((R + 1) * s) := by
-  have hc₁ : (0 : ℝ) < 1 - ε := by linarith
-  have hc₂ : (0 : ℝ) < 1 + ε := by linarith
-  have houter := riemannianBallOf_subset_riemannianClosedBallOf_of_inner_le_mul
-    standardCapMetric h hc₂ hupper p (R * s)
-  have hinner := riemannianBallOf_subset_of_mul_inner_le standardCapMetric h hc₁ hlower p (R * s)
-  have hlow := capRadius_lower hε0 hε hR₁ hR₂
-  have hup := capRadius_upper hε0 hε hR₁ hR₂
-  refine ⟨(riemannianBallOf_mono h p ?_).trans hinner, houter.trans ?_⟩
-  · have hstep : (R - 1) * s ≤ (Real.sqrt (1 - ε) * R) * s :=
-      mul_le_mul_of_nonneg_right hlow hs.le
-    simpa only [mul_assoc] using hstep
-  · refine riemannianClosedBallOf_mono h p ?_
-    have hstep : (Real.sqrt (1 + ε) * R) * s ≤ (R + 1) * s :=
-      mul_le_mul_of_nonneg_right hup hs.le
-    simpa only [mul_assoc] using hstep
+  have hc₁ : (0 : ℝ) < 1 - ε :=
+    sub_pos.mpr (lt_trans hε (by norm_num))
+  have hc₂ : (0 : ℝ) < 1 + ε := add_pos_of_pos_of_nonneg zero_lt_one hε0
+  have hlow : (R - 1) * s ≤ Real.sqrt (1 - ε) * (R * s) := by
+    rw [← mul_assoc]
+    exact mul_le_mul_of_nonneg_right (capRadius_lower hε0 hε hR₁ hR₂) hs.le
+  have hup : Real.sqrt (1 + ε) * (R * s) ≤ (R + 1) * s := by
+    rw [← mul_assoc]
+    exact mul_le_mul_of_nonneg_right (capRadius_upper hε0 hε hR₁ hR₂) hs.le
+  exact ⟨Set.Subset.trans (riemannianBallOf_mono (I := ThreeModel) h p hlow)
+      (riemannianBallOf_subset_of_mul_inner_le (I := ThreeModel)
+        standardCapMetric h hc₁ hlower p (R * s)),
+    Set.Subset.trans
+      (riemannianBallOf_subset_riemannianClosedBallOf_of_inner_le_mul (I := ThreeModel)
+        standardCapMetric h hc₂ hupper p (R * s))
+      (riemannianClosedBallOf_mono (I := ThreeModel) h p hup)⟩
 
 theorem standardCapBall_sandwich_of_quadratic_close
     (h : SmoothRiemannianMetric ThreeModel ThreeSpace) {ε s : ℝ} (hε0 : 0 ≤ ε)

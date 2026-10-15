@@ -297,58 +297,6 @@ private lemma fiberNormSqSummand_at_eg_le_chartAlpha_sum
           ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin r) ℝ).compContinuousLinearMap
             (fun k : Fin r => g.inner b (e (K k))))))
       (fun k : Fin s => e (J k)) with hXKJ_def
-  have h_XKJ_eq :
-      XKJ =
-        ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-            (∏ k : Fin r, A (K k) (I' k)) *
-              ((∏ l : Fin s, A (J l) (J' l)) *
-                Tensor0SSpace.eval
-                  ((T : Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b)
-                    ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) r b).symm
-                      ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin r) ℝ).compContinuousLinearMap
-                        (fun k : Fin r =>
-                          g.inner b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (I' k) b)))))
-                  (fun k : Fin s => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (J' k) b)) := by
-    rw [hXKJ_def, h_T_apply]
-    rw [Tensor0SSpace.eval_eq, Tensor0SSpace.sum_apply]
-    refine Finset.sum_congr rfl ?_
-    intro I' _
-    change Tensor0SSpace.eval
-      ((∏ k : Fin r, A (K k) (I' k)) •
-        (T : Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b)
-          ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) r b).symm
-            ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin r) ℝ).compContinuousLinearMap
-              (fun k : Fin r =>
-                g.inner b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (I' k) b)))))
-      (fun k : Fin s => e (J k)) = _
-    rw [Tensor0SSpace.eval_smul, smul_eq_mul]
-    have h_eval := tensor0S_apply_eJ_expand_repr (I := I) (M := M) (s := s)
-      e α A hA
-      (tensor0SSpaceFiberContinuousLinearEquiv (I := I) s b
-        ((T : Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b)
-          ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) r b).symm
-            ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin r) ℝ).compContinuousLinearMap
-              (fun k : Fin r =>
-                g.inner b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (I' k) b)))))) J
-    change Tensor0SSpace.eval
-        ((T : Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b)
-          ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) r b).symm
-            ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin r) ℝ).compContinuousLinearMap
-              (fun k : Fin r =>
-                g.inner b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (I' k) b)))))
-        (fun k : Fin s => e (J k)) =
-      ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-        (∏ l : Fin s, A (J l) (J' l)) *
-          Tensor0SSpace.eval
-            ((T : Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b)
-              ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) r b).symm
-                ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin r) ℝ).compContinuousLinearMap
-                  (fun k : Fin r =>
-                    g.inner b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (I' k) b)))))
-            (fun k : Fin s => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (J' k) b) at h_eval
-    rw [h_eval]
-    rw [Finset.mul_sum]
   set Yfn : (Fin r → Fin (Module.finrank ℝ E)) × (Fin s → Fin (Module.finrank ℝ E)) → ℝ :=
     fun p =>
       Tensor0SSpace.eval
@@ -363,170 +311,56 @@ private lemma fiberNormSqSummand_at_eg_le_chartAlpha_sum
     fun p =>
       (∏ k : Fin r, A (K k) (p.1 k)) * (∏ l : Fin s, A (J l) (p.2 l))
     with hαfn_def
-  have h_XKJ_as_sum :
-      XKJ =
-        ∑ p : (Fin r → Fin (Module.finrank ℝ E)) × (Fin s → Fin (Module.finrank ℝ E)),
-          αfn p * Yfn p := by
-    rw [h_XKJ_eq]
-    rw [show (Finset.univ : Finset ((Fin r → Fin (Module.finrank ℝ E)) ×
-            (Fin s → Fin (Module.finrank ℝ E)))) =
-          (Finset.univ : Finset (Fin r → Fin (Module.finrank ℝ E))) ×ˢ
-          (Finset.univ : Finset (Fin s → Fin (Module.finrank ℝ E))) from
-        (Finset.univ_product_univ).symm]
-    rw [Finset.sum_product]
-    refine Finset.sum_congr rfl ?_
-    intro I' _
-    refine Finset.sum_congr rfl ?_
-    intro J' _
-    change (∏ k : Fin r, A (K k) (I' k)) *
-        ((∏ l : Fin s, A (J l) (J' l)) * Yfn (I', J')) =
-      αfn (I', J') * Yfn (I', J')
-    rw [hαfn_def]
-    ring
-  have h_CS :
-      XKJ ^ 2 ≤
-        (∑ p : (Fin r → Fin (Module.finrank ℝ E)) × (Fin s → Fin (Module.finrank ℝ E)),
-          αfn p ^ 2) *
-        (∑ p : (Fin r → Fin (Module.finrank ℝ E)) × (Fin s → Fin (Module.finrank ℝ E)),
-          Yfn p ^ 2) := by
-    rw [h_XKJ_as_sum]
-    exact Finset.sum_mul_sq_le_sq_mul_sq (R := ℝ) _ αfn Yfn
-  have h_α_sq_split :
-      (∑ p : (Fin r → Fin (Module.finrank ℝ E)) × (Fin s → Fin (Module.finrank ℝ E)),
-        αfn p ^ 2) =
-        (∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          (∏ k : Fin r, A (K k) (I' k)) ^ 2) *
-        (∑ J' : Fin s → Fin (Module.finrank ℝ E),
-          (∏ l : Fin s, A (J l) (J' l)) ^ 2) := by
-    have h_expand :
-        (∑ p : (Fin r → Fin (Module.finrank ℝ E)) × (Fin s → Fin (Module.finrank ℝ E)),
-          αfn p ^ 2) =
-          ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-            ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-              ((∏ k : Fin r, A (K k) (I' k)) ^ 2) *
-              ((∏ l : Fin s, A (J l) (J' l)) ^ 2) := by
-      rw [show (Finset.univ : Finset ((Fin r → Fin (Module.finrank ℝ E)) ×
-              (Fin s → Fin (Module.finrank ℝ E)))) =
-            (Finset.univ : Finset (Fin r → Fin (Module.finrank ℝ E))) ×ˢ
-            (Finset.univ : Finset (Fin s → Fin (Module.finrank ℝ E))) from
-          (Finset.univ_product_univ).symm]
-      rw [Finset.sum_product]
-      refine Finset.sum_congr rfl ?_
-      intro I' _
-      refine Finset.sum_congr rfl ?_
-      intro J' _
-      rw [hαfn_def, mul_pow]
-    rw [h_expand]
-    rw [Finset.sum_mul_sum]
-  have h_prod_sum_K :
-      ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-        (∏ k : Fin r, A (K k) (I' k)) ^ 2 =
-      ∏ k : Fin r, ∑ l : Fin (Module.finrank ℝ E), A (K k) l ^ 2 := by
-    have h_each : ∀ I' : Fin r → Fin (Module.finrank ℝ E),
-        (∏ k : Fin r, A (K k) (I' k)) ^ 2 =
-          ∏ k : Fin r, (A (K k) (I' k)) ^ 2 := by
-      intro I'
-      rw [← Finset.prod_pow]
-    have h_sum_prod :
-        ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∏ k : Fin r, (A (K k) (I' k)) ^ 2 =
-        ∏ k : Fin r, ∑ l : Fin (Module.finrank ℝ E), A (K k) l ^ 2 := by
-      rw [show ∏ k : Fin r, ∑ l : Fin (Module.finrank ℝ E), A (K k) l ^ 2 =
-          ∑ I' ∈ Fintype.piFinset (fun _ : Fin r =>
-              (Finset.univ : Finset (Fin (Module.finrank ℝ E)))),
-            ∏ k : Fin r, (A (K k) (I' k)) ^ 2 from
-        Finset.prod_univ_sum _ _]
-      rw [Fintype.piFinset_univ]
-    calc ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-            (∏ k : Fin r, A (K k) (I' k)) ^ 2
-        = ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-            ∏ k : Fin r, (A (K k) (I' k)) ^ 2 :=
-          Finset.sum_congr rfl (fun I' _ => h_each I')
-      _ = ∏ k : Fin r, ∑ l : Fin (Module.finrank ℝ E), A (K k) l ^ 2 := h_sum_prod
-  have h_prod_sum_J :
-      ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-        (∏ l : Fin s, A (J l) (J' l)) ^ 2 =
-      ∏ l : Fin s, ∑ m : Fin (Module.finrank ℝ E), A (J l) m ^ 2 := by
-    have h_each : ∀ J' : Fin s → Fin (Module.finrank ℝ E),
-        (∏ l : Fin s, A (J l) (J' l)) ^ 2 =
-          ∏ l : Fin s, (A (J l) (J' l)) ^ 2 := by
-      intro J'
-      rw [← Finset.prod_pow]
-    have h_sum_prod :
+  have h_eval (Z : Tensor0SSpace s I b) :
+      Tensor0SSpace.eval Z (fun k : Fin s => e (J k)) =
         ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-          ∏ l : Fin s, (A (J l) (J' l)) ^ 2 =
-        ∏ l : Fin s, ∑ m : Fin (Module.finrank ℝ E), A (J l) m ^ 2 := by
-      rw [show ∏ l : Fin s, ∑ m : Fin (Module.finrank ℝ E), A (J l) m ^ 2 =
-          ∑ J' ∈ Fintype.piFinset (fun _ : Fin s =>
-              (Finset.univ : Finset (Fin (Module.finrank ℝ E)))),
-            ∏ l : Fin s, (A (J l) (J' l)) ^ 2 from
-        Finset.prod_univ_sum _ _]
-      rw [Fintype.piFinset_univ]
-    calc ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-            (∏ l : Fin s, A (J l) (J' l)) ^ 2
-        = ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-            ∏ l : Fin s, (A (J l) (J' l)) ^ 2 :=
-          Finset.sum_congr rfl (fun J' _ => h_each J')
-      _ = ∏ l : Fin s, ∑ m : Fin (Module.finrank ℝ E), A (J l) m ^ 2 := h_sum_prod
-  rw [h_prod_sum_K, h_prod_sum_J] at h_α_sq_split
-  rw [h_α_sq_split] at h_CS
-  have h_Y_sum_split :
-      (∑ p : (Fin r → Fin (Module.finrank ℝ E)) × (Fin s → Fin (Module.finrank ℝ E)),
-        Yfn p ^ 2) =
-        ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-            Yfn (I', J') ^ 2 := by
-    rw [← Finset.univ_product_univ]
-    rw [Finset.sum_product]
-  rw [h_Y_sum_split] at h_CS
-  have h_Y_eq_summand :
-      ∀ I' : Fin r → Fin (Module.finrank ℝ E),
-        ∀ J' : Fin s → Fin (Module.finrank ℝ E),
-          Yfn (I', J') ^ 2 =
-            fiberNormSqSummand (I := I) (M := M) g b r s T
-              (Module.finrank ℝ E)
-              (fun i : Fin (Module.finrank ℝ E) =>
-                DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b) I' J' := by
-    intro I' J'
-    rw [hYfn_def]
-    rfl
-  have h_Y_double_eq :
-      (∑ I' : Fin r → Fin (Module.finrank ℝ E),
-        ∑ J' : Fin s → Fin (Module.finrank ℝ E), Yfn (I', J') ^ 2) =
-        ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-            fiberNormSqSummand (I := I) (M := M) g b r s T
-              (Module.finrank ℝ E)
-              (fun i : Fin (Module.finrank ℝ E) =>
-                DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b) I' J' := by
+          (∏ l : Fin s, A (J l) (J' l)) *
+            Tensor0SSpace.eval Z (fun k : Fin s =>
+              DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (J' k) b) := by
+    exact tensor0S_apply_eJ_expand_repr (I := I) (M := M) (s := s)
+      e α A hA (tensor0SSpaceFiberContinuousLinearEquiv (I := I) s b Z) J
+  have h_XKJ_eq :
+      XKJ = ∑ I' : Fin r → Fin (Module.finrank ℝ E),
+        ∑ J' : Fin s → Fin (Module.finrank ℝ E),
+          (∏ k : Fin r, A (K k) (I' k)) *
+            ((∏ l : Fin s, A (J l) (J' l)) * Yfn (I', J')) := by
+    rw [hXKJ_def, h_T_apply, Tensor0SSpace.eval_eq, Tensor0SSpace.sum_apply]
+    refine Finset.sum_congr rfl (fun I' _ => ?_)
+    change Tensor0SSpace.eval ((∏ k : Fin r, A (K k) (I' k)) • _) _ = _
+    rw [Tensor0SSpace.eval_smul, smul_eq_mul, h_eval, Finset.mul_sum]
+  have h_XKJ_as_sum :
+      XKJ = ∑ p : (Fin r → Fin (Module.finrank ℝ E)) ×
+        (Fin s → Fin (Module.finrank ℝ E)), αfn p * Yfn p := by
+    rw [h_XKJ_eq, ← Finset.univ_product_univ, Finset.sum_product]
     refine Finset.sum_congr rfl (fun I' _ => ?_)
     refine Finset.sum_congr rfl (fun J' _ => ?_)
-    exact h_Y_eq_summand I' J'
-  rw [h_Y_double_eq] at h_CS
-  have h_target_eq :
-      fiberNormSqSummand (I := I) (M := M) g b r s T n e K J = XKJ ^ 2 := by
-    unfold fiberNormSqSummand
-    rfl
-  rw [h_target_eq]
-  have hgoal_eq :
-      (∏ k : Fin r, ∑ l : Fin (Module.finrank ℝ E), A (K k) l ^ 2) *
-        ((∏ l : Fin s, ∑ m : Fin (Module.finrank ℝ E), A (J l) m ^ 2) *
-          ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-            ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-              fiberNormSqSummand (I := I) (M := M) g b r s T
-                (Module.finrank ℝ E)
-                (fun i : Fin (Module.finrank ℝ E) =>
-                  DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b) I' J') =
-        (∏ k : Fin r, ∑ l : Fin (Module.finrank ℝ E), A (K k) l ^ 2) *
-          (∏ l : Fin s, ∑ m : Fin (Module.finrank ℝ E), A (J l) m ^ 2) *
-          ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-            ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-              fiberNormSqSummand (I := I) (M := M) g b r s T
-                (Module.finrank ℝ E)
-                (fun i : Fin (Module.finrank ℝ E) =>
-                  DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b) I' J' := by ring
-  rw [hgoal_eq]
-  exact h_CS
+    exact (mul_assoc _ _ _).symm
+  have h_CS :
+      XKJ ^ 2 ≤ (∑ p, αfn p ^ 2) * (∑ p, Yfn p ^ 2) := by
+    rw [h_XKJ_as_sum]
+    exact Finset.sum_mul_sq_le_sq_mul_sq (R := ℝ) Finset.univ αfn Yfn
+  have h_prod_sq (q : ℕ) (f : Fin q → Fin (Module.finrank ℝ E) → ℝ) :
+      (∑ F : Fin q → Fin (Module.finrank ℝ E), (∏ k : Fin q, f k (F k)) ^ 2) =
+        ∏ k : Fin q, ∑ i : Fin (Module.finrank ℝ E), f k i ^ 2 := by
+    simp_rw [← Finset.prod_pow]
+    have h := Finset.prod_univ_sum
+      (fun _ : Fin q => (Finset.univ : Finset (Fin (Module.finrank ℝ E))))
+      (fun k i => f k i ^ 2)
+    rw [Fintype.piFinset_univ] at h
+    exact h.symm
+  have h_α_sq_split :
+      (∑ p, αfn p ^ 2) =
+        (∏ k : Fin r, ∑ i : Fin (Module.finrank ℝ E), A (K k) i ^ 2) *
+          (∏ l : Fin s, ∑ i : Fin (Module.finrank ℝ E), A (J l) i ^ 2) := by
+    rw [← Finset.univ_product_univ, Finset.sum_product]
+    change (∑ I' : Fin r → Fin (Module.finrank ℝ E),
+      ∑ J' : Fin s → Fin (Module.finrank ℝ E),
+        ((∏ k : Fin r, A (K k) (I' k)) * (∏ l : Fin s, A (J l) (J' l))) ^ 2) = _
+    simp_rw [mul_pow]
+    rw [← Finset.sum_mul_sum, h_prod_sq r (fun k i => A (K k) i),
+      h_prod_sq s (fun l i => A (J l) i)]
+  rw [h_α_sq_split, ← Finset.univ_product_univ, Finset.sum_product] at h_CS
+  exact h_CS.trans_eq (mul_assoc _ _ _)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 private lemma finrank_tangentSpace_eq (b : M) :

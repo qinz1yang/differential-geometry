@@ -205,6 +205,24 @@ private theorem addCircle_pair_standard_periods (T : E ≃L[ℝ] ℝ × ℝ) (y 
     simp only [map_add, T.apply_symm_apply, Prod.fst_add, Prod.snd_add, add_zero,
       AddCircle.coe_add_period]
 
+private theorem injective_mfderiv_addCircle_pair (T : E ≃L[ℝ] ℝ × ℝ) (y : E)
+    (h₁ : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ)
+      (fun z => (((T z).1 : ℝ) : AddCircle (1 : ℝ))) y)
+    (h₂ : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ)
+      (fun z => (((T z).2 : ℝ) : AddCircle (1 : ℝ))) y) :
+    Injective (mfderiv 𝓘(ℝ, E) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ))
+      (fun z => ((((T z).1 : ℝ) : AddCircle (1 : ℝ)),
+        (((T z).2 : ℝ) : AddCircle (1 : ℝ)))) y) := by
+  intro u u' h
+  rw [mfderiv_prodMk h₁ h₂] at h
+  have e1 := injective_mfderiv_coe_comp
+    ((ContinuousLinearMap.fst ℝ ℝ ℝ).comp (T : E →L[ℝ] ℝ × ℝ)) y u u'
+    (congrArg Prod.fst h)
+  have e2 := injective_mfderiv_coe_comp
+    ((ContinuousLinearMap.snd ℝ ℝ ℝ).comp (T : E →L[ℝ] ℝ × ℝ)) y u u'
+    (congrArg Prod.snd h)
+  exact T.injective (Prod.ext e1 e2)
+
 variable [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] {n : ℕ∞ω}
 
@@ -228,13 +246,9 @@ theorem sectionalCurvature_eq_zero_of_diffeomorph_addCircle_prod (hE : Module.fi
   have hpair : ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) ∞ pair := h₁.prodMk h₂
   let cov : E → M := fun z => Φ (pair z)
   have hcovs : ContMDiff 𝓘(ℝ, E) I ∞ cov := Φ.contMDiff.comp hpair
-  have hpair_inj : ∀ y, Injective (mfderiv 𝓘(ℝ, E) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) pair y) := by
-    intro y u u' h
-    rw [mfderiv_prodMk (h₁.mdifferentiableAt (by decide)) (h₂.mdifferentiableAt (by decide))]
-      at h
-    have e1 := injective_mfderiv_coe_comp L₁ y u u' (congrArg Prod.fst h)
-    have e2 := injective_mfderiv_coe_comp L₂ y u u' (congrArg Prod.snd h)
-    exact T.injective (Prod.ext e1 e2)
+  have hpair_inj : ∀ y, Injective (mfderiv 𝓘(ℝ, E) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) pair y) :=
+    fun y => injective_mfderiv_addCircle_pair T y
+      (h₁.mdifferentiableAt (by decide)) (h₂.mdifferentiableAt (by decide))
   have hcov_inj : ∀ y, Injective (mfderiv 𝓘(ℝ, E) I cov y) := by
     intro y
     have hcomp : mfderiv 𝓘(ℝ, E) I cov y =

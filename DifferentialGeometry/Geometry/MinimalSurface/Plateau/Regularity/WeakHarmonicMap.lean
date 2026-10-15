@@ -100,9 +100,8 @@ theorem exists_weak_chart_variational_equation_of_disk_energy_minimizing_sequenc
   have hR : 0 < R := lt_min (half_pos hr₀) (half_pos (sub_pos.mpr hxnorm))
   have hRr : R < r₀ := (min_le_left _ _).trans_lt (half_lt_self hr₀)
   have hRn : ‖x₀‖ + R < 1 := by
-    have h := min_le_right (r₀ / 2) ((1 - ‖x₀‖) / 2)
-    dsimp only [R]
-    linarith only [hxnorm, h]
+    exact (lt_sub_iff_add_lt').mp
+      ((min_le_right _ _).trans_lt (half_lt_self (sub_pos.mpr hxnorm)))
   have hRball : Metric.closedBall x₀ R ⊆ Metric.ball (0 : V) 1 :=
     (Metric.closedBall_subset_closedBall hRr.le).trans hball₀
   have hRrball : Metric.ball x₀ R ⊆ Metric.ball x₀ r₀ := Metric.ball_subset_ball hRr.le
@@ -122,18 +121,22 @@ theorem exists_weak_chart_variational_equation_of_disk_energy_minimizing_sequenc
   let ρ := R / 4
   let c := R / 2
   have hρ : 0 < ρ := div_pos hR (by norm_num)
-  have hρc : ρ < c := by dsimp only [ρ, c]; linarith only [hR]
+  have hρc : ρ < c := by
+    exact (div_lt_div_iff_of_pos_left hR (by norm_num : (0 : ℝ) < 4)
+      (by norm_num : (0 : ℝ) < 2)).mpr (by norm_num)
   have hcR : c < R := half_lt_self hR
   have hρR : ρ < R := hρc.trans hcR
+  have hRclosed := Metric.closedBall_subset_closedBall (x := x₀) hRr.le
+  have hρclosed := Metric.closedBall_subset_closedBall (x := x₀) (hρR.le.trans hRr.le)
   have hsource : Metric.closedBall x₀ ρ ⊆ Metric.ball (0 : V) 1 :=
     (Metric.closedBall_subset_closedBall hρR.le).trans hRball
   let hzρ (k : Fin (Module.finrank ℝ E)) := DeGiorgi.MemW1pWitness.restrict
     Metric.isOpen_ball (Metric.ball_subset_ball hρR.le) (hzR k)
   refine ⟨ρ, hρ, hsource, ?_, ?_, ?_, hzρ, ?_, ?_⟩
-  · exact hzmap.mono_left (Metric.closedBall_subset_closedBall (hρR.le.trans hRr.le))
-  · exact hzc.mono (Metric.closedBall_subset_closedBall (hρR.le.trans hRr.le))
+  · exact hzmap.mono_left hρclosed
+  · exact hzc.mono hρclosed
   · intro x hx
-    exact hzback x (Metric.closedBall_subset_closedBall (hρR.le.trans hRr.le) hx)
+    exact hzback x (hρclosed hx)
   · intro x hx j
     exact hzgrad x (Metric.ball_subset_ball (hρR.le.trans hRr.le) hx) j
   · intro φ hφ hφρ
@@ -160,15 +163,14 @@ theorem exists_weak_chart_variational_equation_of_disk_energy_minimizing_sequenc
           (WithLp.toLp 2 (fun k => (hz₀ k).weakGrad x j))
       rw [hzgrad x (hRrball hx) j]
       exact (pullbackMetricCoefficients_chart_fderiv g p hU hr
-        ⟨hΦU (hvK hx₀), hrmap (Metric.closedBall_subset_closedBall hRr.le
-          (Metric.ball_subset_closedBall hx))⟩ _ _).symm
+        ⟨hΦU (hvK hx₀), hrmap (hRclosed (Metric.ball_subset_closedBall hx))⟩ _ _).symm
     refine integral_metric_energy_variation_eq_zero_of_coordinate_replacement
       Metric.isOpen_ball hρc (Metric.closedBall_subset_ball hcR) hzR hK hUc hKUc hzK β hβ hvR
       hβz A B hB (fun y _ u₁ u₂ => g.symm (Ψ y) _ _)
       (fun y _ => mem_range_self (Ψ y)) hmetric hbase
       (φ := φ) (hφ := hφ) (hφa := hφρ) ?_
     intro qt hqt hqtK hqv
-    have hcb : ‖x₀‖ + c < 1 := by dsimp only [c]; linarith only [hRn, hR]
+    have hcb : ‖x₀‖ + c < 1 := (add_lt_add_right hcR ‖x₀‖).trans hRn
     have hsub : Metric.ball x₀ c \ Metric.closedBall x₀ ρ ⊆ Metric.ball (0 : V) 1 :=
       sdiff_subset.trans ((Metric.ball_subset_ball hcR.le).trans
         (Metric.ball_subset_closedBall.trans hRball))
@@ -187,8 +189,7 @@ theorem exists_weak_chart_variational_equation_of_disk_energy_minimizing_sequenc
           DeGiorgi.weakGradientColumn hw x j :=
         congrArg (WithLp.toLp 2)
           (funext (fun i => congrArg (fun q : V => q j) (congrFun (hgrad i) x)))
-      rw [hx]
-      exact congrArg₂ (fun a b : F => A (w x) a b) hcol hcol
+      exact congrArg₂ (fun a b : F => A a b b) hx hcol
     exact (Finset.sum_congr rfl (fun j _ => heq j)).trans_le hm
 
 end DifferentialGeometry.Geometry

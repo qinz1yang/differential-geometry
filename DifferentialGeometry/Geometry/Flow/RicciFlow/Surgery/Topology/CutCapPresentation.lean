@@ -124,9 +124,15 @@ private theorem not_mem_trivializationAt_sumInl_inr (p : M) (y : M') :
 private theorem not_mem_trivializationAt_sumInr_inl (p : M') (y : M) :
     (Sum.inl y : M ⊕ M') ∉
       (trivializationAt ThreeSpace (TangentSpace ThreeModel) (Sum.inr p)).baseSet := by
-  rw [TangentBundle.trivializationAt_baseSet, ChartedSpace.sum_chartAt_inr,
-    OpenPartialHomeomorph.lift_openEmbedding_source]
-  rintro ⟨z, -, hz⟩
+  have hbase :
+      (trivializationAt ThreeSpace (TangentSpace ThreeModel) (Sum.inr p : M ⊕ M')).baseSet =
+        Sum.inr '' (chartAt ThreeSpace p).source := by
+    rw [TangentBundle.trivializationAt_baseSet, ChartedSpace.sum_chartAt_inr]
+    rfl
+  intro hy
+  have himage : (Sum.inl y : M ⊕ M') ∈ Sum.inr '' (chartAt ThreeSpace p).source :=
+    hbase ▸ hy
+  rcases himage with ⟨z, -, hz⟩
   exact Sum.inr_ne_inl hz
 
 def sumTangentOrientationSection (o : TangentOrientationSection M)

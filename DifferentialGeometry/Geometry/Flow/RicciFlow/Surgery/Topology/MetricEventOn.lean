@@ -120,7 +120,9 @@ theorem exists_metricCutCapEvent_boundaryFrameReversing_of_metricCutCapEventOn :
   let : CompactSpace Disc := hSelectedCompact.2
   let : ChartedSpace EuclideanHalfSpaceProdModel (retainedCore f R) := retainedCoreChartedSpace ThreeModel finrank_threeSpace_eq_three hδ f hf hdisj R
   intro gBar gRet hEvent
-  obtain ⟨_, hTerminal, hGeometry, _, hTensor, _⟩ := hEvent
+  have hTerminal := hEvent.2.1
+  have hGeometry := hEvent.2.2.1
+  have hTensor := hEvent.2.2.2.2.1
   let : Nonempty M := by
     obtain ⟨_, _, _, _, _, _, hFinite, _⟩ := hGeometry
     exact hFinite.1

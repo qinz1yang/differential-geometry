@@ -68,6 +68,27 @@ private theorem exists_iteratedFDeriv_norm_bound_on_compact
     intro y hy
     exact (hKne ⟨y, hy⟩).elim
 
+private theorem exists_iteratedFDeriv_norm_bound_on_compact_range
+    {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup G] [NormedSpace ℝ G]
+    (f : F → G) (U K : Set F) (hU_open : IsOpen U)
+    (hK_compact : IsCompact K) (hK_sub : K ⊆ U)
+    (hf : ContDiffOn ℝ ∞ f U) (k : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ j ∈ Finset.range k, ∀ y ∈ K,
+      ‖iteratedFDeriv ℝ j f y‖ ≤ C := by
+  induction k with
+  | zero =>
+    exact ⟨0, le_rfl, fun j hj => (Finset.notMem_empty j hj).elim⟩
+  | succ k ih =>
+    obtain ⟨C, hC, hC_bound⟩ := ih
+    obtain ⟨D, hD, hD_bound⟩ :=
+      exists_iteratedFDeriv_norm_bound_on_compact f U K hU_open hK_compact hK_sub hf k
+    refine ⟨max C D, hC.trans (le_max_left C D), ?_⟩
+    intro j hj y hy
+    rcases lt_or_eq_of_le (Finset.mem_range_succ_iff.mp hj) with hj | rfl
+    · exact (hC_bound j (Finset.mem_range.mpr hj) y hy).trans (le_max_left C D)
+    · exact (hD_bound y hy).trans (le_max_right C D)
+
 private theorem smulRight_pair_smul
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (a b : F →L[ℝ] ℝ) (c : ℝ) (w : F) :
@@ -75,6 +96,15 @@ private theorem smulRight_pair_smul
   refine ContinuousLinearMap.ext (fun x => ContinuousLinearMap.ext (fun y => ?_))
   change a x • (b y • (c • w)) = c • (a x • (b y • w))
   rw [smul_comm (b y) c w, smul_comm (a x) c (b y • w)]
+
+private theorem contDiffOn_smulRight_pair
+    {X F : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {f : X → ℝ} {U : Set X} (hf : ContDiffOn ℝ ∞ f U)
+    (a b : F →L[ℝ] ℝ) (w : F) :
+    ContDiffOn ℝ ∞ (fun z => a.smulRight (b.smulRight (f z • w))) U := by
+  exact (hf.smul_const (a.smulRight (b.smulRight w))).congr
+    (fun z _ => smulRight_pair_smul a b (f z) w)
 
 omit [CompactSpace M] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -90,23 +120,15 @@ private theorem christoffelBilin_contDiffOn_chartTargetEuclid [I.Boundaryless]
   let Φ : EuclideanSpace ℝ (Fin n) → (E →L[ℝ] E →L[ℝ] E) := fun z =>
     chartChristoffelBilin (I := I) (M := M) g α
       ((extChartAt I α).symm ((toEuclidean (E := E)).symm z))
-  have hΦ : Φ = fun z =>
-    chartChristoffelBilin (I := I) (M := M) g α
-      ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)) := rfl
   let U : Set (EuclideanSpace ℝ (Fin n)) := chartTargetEuclid (I := I) (M := M) α
-  have hU_open : IsOpen U := chartTargetEuclid_isOpen (I := I) (M := M) α
-  let Ψ : EuclideanSpace ℝ (Fin n) → (E →L[ℝ] E →L[ℝ] E) := fun z =>
+  let A : E → (E →L[ℝ] E →L[ℝ] E) := fun x =>
     ∑ i : Fin n, ∑ j : Fin n, ∑ κ : Fin n,
       ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.smulRight
         (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.smulRight
-          (chartChristoffel (I := I) g α i j κ ((toEuclidean (E := E)).symm z) •
+          (chartChristoffel (I := I) g α i j κ x •
             (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) κ))
-  have hΨ : Ψ = fun z =>
-    ∑ i : Fin n, ∑ j : Fin n, ∑ κ : Fin n,
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.smulRight
-        (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.smulRight
-          (chartChristoffel (I := I) g α i j κ ((toEuclidean (E := E)).symm z) •
-            (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) κ)) := rfl
+  let Ψ : EuclideanSpace ℝ (Fin n) → (E →L[ℝ] E →L[ℝ] E) := fun z =>
+    A ((toEuclidean (E := E)).symm z)
   have h_toE_symm_mem_target : ∀ {y : EuclideanSpace ℝ (Fin n)},
       y ∈ U → (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
     intro y hy
@@ -123,11 +145,7 @@ private theorem christoffelBilin_contDiffOn_chartTargetEuclid [I.Boundaryless]
         (extChartAt I α) ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) =
           (toEuclidean (E := E)).symm y :=
       (extChartAt I α).right_inv hy_target
-    simp only [hΦ, hΨ, chartChristoffelBilin]
-    refine Finset.sum_congr rfl (fun i _ => ?_)
-    refine Finset.sum_congr rfl (fun j _ => ?_)
-    refine Finset.sum_congr rfl (fun κ _ => ?_)
-    rw [h_right_inv]
+    exact congrArg A h_right_inv
   have h_target_eq_interior :
       (extChartAt I α).target = interior ((extChartAt I α).target : Set E) :=
     (isOpen_extChartAt_target (I := I) α).interior_eq.symm
@@ -155,39 +173,14 @@ private theorem christoffelBilin_contDiffOn_chartTargetEuclid [I.Boundaryless]
       rw [← h_target_eq_interior]
       exact hz_target
     exact h_outer_contDiffOn.comp (h_inner_contDiff.mono (Set.subset_univ _)) h_maps
-  let N : Fin n → Fin n → Fin n → (E →L[ℝ] E →L[ℝ] E) := fun i j κ =>
-    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.smulRight
-      (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.smulRight
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) κ))
-  have h_summand_eq : ∀ (i j κ : Fin n) (z : EuclideanSpace ℝ (Fin n)),
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.smulRight
-          (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.smulRight
-            (chartChristoffel (I := I) g α i j κ ((toEuclidean (E := E)).symm z) •
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) κ)) =
-        chartChristoffel (I := I) g α i j κ ((toEuclidean (E := E)).symm z) •
-          N i j κ := by
-    intro i j κ z
-    exact smulRight_pair_smul
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap
-      (chartChristoffel (I := I) g α i j κ ((toEuclidean (E := E)).symm z))
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) κ)
   have hΨ_contDiffOn : ContDiffOn ℝ ∞ Ψ U := by
     refine ContDiffOn.sum (fun i _ => ?_)
     refine ContDiffOn.sum (fun j _ => ?_)
     refine ContDiffOn.sum (fun κ _ => ?_)
-    have h_scalar := h_chart_chr_scalar_contDiffOn i j κ
-    have h_eq : (fun z : EuclideanSpace ℝ (Fin n) =>
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.smulRight
-          (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.smulRight
-            (chartChristoffel (I := I) g α i j κ ((toEuclidean (E := E)).symm z) •
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) κ))) =
-        fun z => chartChristoffel (I := I) g α i j κ
-          ((toEuclidean (E := E)).symm z) • N i j κ := by
-      funext z
-      exact h_summand_eq i j κ z
-    rw [h_eq]
-    exact h_scalar.smul_const (N i j κ)
+    exact contDiffOn_smulRight_pair (h_chart_chr_scalar_contDiffOn i j κ)
+      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap
+      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap
+      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) κ)
   have hΦ_contDiffOn : ContDiffOn ℝ ∞ Φ U :=
     hΨ_contDiffOn.congr (fun y hy => hΦΨ_on_U hy)
   exact hΦ_contDiffOn
@@ -207,34 +200,8 @@ theorem christoffel_Ck_bound_from_metric_Ck1 [I.Boundaryless]
                 chartChristoffelBilin (I := I) (M := M) g α
                   ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)))
               y‖ ≤ C := by
-  classical
-  let n : ℕ := Module.finrank ℝ E
-  let Φ : EuclideanSpace ℝ (Fin n) → (E →L[ℝ] E →L[ℝ] E) := fun z =>
-    chartChristoffelBilin (I := I) (M := M) g α
-      ((extChartAt I α).symm ((toEuclidean (E := E)).symm z))
-  let U : Set (EuclideanSpace ℝ (Fin n)) := chartTargetEuclid (I := I) (M := M) α
-  have hU_open : IsOpen U := chartTargetEuclid_isOpen (I := I) (M := M) α
-  have hΦ_contDiffOn : ContDiffOn ℝ ∞ Φ U :=
-    christoffelBilin_contDiffOn_chartTargetEuclid g α
-  have h_per_order : ∀ j_idx : ℕ, ∃ Cj : ℝ, 0 ≤ Cj ∧ ∀ y ∈ K,
-      ‖iteratedFDeriv ℝ j_idx Φ y‖ ≤ Cj :=
-    fun j_idx => exists_iteratedFDeriv_norm_bound_on_compact
-      Φ U K hU_open hK_compact hK_sub hΦ_contDiffOn j_idx
-  choose Cj hCj_nn hCj_bd using h_per_order
-  by_cases hk : k = 0
-  · refine ⟨0, le_refl _, ?_⟩
-    intro j_idx hj
-    subst hk
-    simp at hj
-  · have hk_pos : 0 < k := Nat.pos_of_ne_zero hk
-    have h_nonempty : (Finset.range k).Nonempty :=
-      ⟨0, Finset.mem_range.mpr hk_pos⟩
-    let C : ℝ := (Finset.range k).sup' h_nonempty Cj
-    have hC_ge : ∀ j_idx ∈ Finset.range k, Cj j_idx ≤ C := fun j_idx hj =>
-      Finset.le_sup' Cj hj
-    have hC_nn : 0 ≤ C := le_trans (hCj_nn 0) (hC_ge 0 (Finset.mem_range.mpr hk_pos))
-    refine ⟨C, hC_nn, ?_⟩
-    intro j_idx hj y hy
-    exact (hCj_bd j_idx y hy).trans (hC_ge j_idx hj)
+  exact exists_iteratedFDeriv_norm_bound_on_compact_range _ _ K
+    (chartTargetEuclid_isOpen (I := I) (M := M) α) hK_compact hK_sub
+    (christoffelBilin_contDiffOn_chartTargetEuclid g α) k
 
 end DifferentialGeometry.Analysis.Sobolev.HebeyBlock

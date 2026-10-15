@@ -1403,89 +1403,69 @@ theorem shiftNAt_add_g_quad
   have tensor_zero
       (T : Tensor02At (I := I) (M := M) x) :
       T (vec2 (I := I) (0 : TangentSpace I x) 0) = 0 := by
-    have h := tensor02_smul2 (I := I) (M := M) T
-      (0 : Real) (0 : TangentSpace I x)
-    simpa [quad02, vec2_self_eq_const] using h
-  by_cases hv : v = 0
-  · subst v
-    simp [tensor_zero]
-  · obtain ⟨nb⟩ :=
-      exists_nullOrthonormalBasis3At (I := I) (M := M) g
-        (x := x) (v := v) hdim hv
-    rcases nb.scale with ⟨r, _hr, hscale⟩
-    let C : Tensor02At (I := I) (M := M) x :=
-      (3 : Real) • shiftRic3At (I := I) (M := M) delta g A -
+    simpa only [quad02, vec2_self_eq_const, zero_smul, zero_mul] using
+      tensor02_smul2 (I := I) (M := M) T (0 : Real) (0 : TangentSpace I x)
+  have tensor_scale
+      (T : Tensor02At (I := I) (M := M) x)
+      (r : Real) (w : TangentSpace I x) :
+      T (vec2 (I := I) (r • w) (r • w)) =
+        r ^ 2 * T (vec2 (I := I) w w) := by
+    simpa only [quad02, vec2_self_eq_const, pow_two] using
+      tensor02_smul2 (I := I) (M := M) T r w
+  have propagate
+      (S T U : Tensor02At (I := I) (M := M) x) (k : Real)
+      (h : ∀ (basis : Module.Basis (Fin 3) Real (TangentSpace I x)),
+        DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) g x basis →
+        S (vec2 (I := I) (basis 0) (basis 0)) -
+          T (vec2 (I := I) (basis 0) (basis 0)) =
+          k * U (vec2 (I := I) (basis 0) (basis 0))) :
+      S (vec2 (I := I) v v) - T (vec2 (I := I) v v) =
+        k * U (vec2 (I := I) v v) := by
+    by_cases hv : v = 0
+    · subst v
+      rw [tensor_zero S, tensor_zero T, tensor_zero U, sub_zero, mul_zero]
+    · obtain ⟨nb⟩ :=
+        exists_nullOrthonormalBasis3At (I := I) (M := M) g
+          (x := x) (v := v) hdim hv
+      rcases nb.scale with ⟨r, _hr, hscale⟩
+      have hscaled (V : Tensor02At (I := I) (M := M) x) :
+          V (vec2 (I := I) v v) =
+            r ^ 2 * V (vec2 (I := I) (nb.basis 0) (nb.basis 0)) :=
+        (congrArg (fun w : TangentSpace I x => V (vec2 (I := I) w w))
+          hscale).trans (tensor_scale V r (nb.basis 0))
+      calc
+        S (vec2 (I := I) v v) - T (vec2 (I := I) v v) =
+            r ^ 2 * (S (vec2 (I := I) (nb.basis 0) (nb.basis 0)) -
+              T (vec2 (I := I) (nb.basis 0) (nb.basis 0))) := by
+          rw [hscaled S, hscaled T, mul_sub]
+        _ = r ^ 2 * (k * U (vec2 (I := I) (nb.basis 0) (nb.basis 0))) :=
+          congrArg (r ^ 2 * ·) (h nb.basis nb.orthonormal)
+        _ = k * (r ^ 2 * U (vec2 (I := I) (nb.basis 0) (nb.basis 0))) :=
+          mul_left_comm _ _ _
+        _ = k * U (vec2 (I := I) v v) :=
+          congrArg (k * ·) (hscaled U).symm
+  apply propagate
+  intro basis horth
+  have hmetric00 :
+      metricTensorField (I := I) g x
+          (vec2 (I := I) (basis 0) (basis 0)) = 1 := by
+    simpa only [metricTensorField_apply, vec2_self_eq_const,
+      DifferentialGeometry.Geometry.Curvature.delta3, ite_true] using horth 0 0
+  change shiftNAt (I := I) (M := M) delta t g x
+      (A + c • metricTensorField (I := I) g x)
+      (vec2 (I := I) (basis 0) (basis 0)) -
+    shiftNAt (I := I) (M := M) delta t g x A
+      (vec2 (I := I) (basis 0) (basis 0)) =
+    (c / (1 - 3 * delta)) * (2 * delta - 1) *
+      (3 * shiftRic3At (I := I) (M := M) delta g A
+          (vec2 (I := I) (basis 0) (basis 0)) -
         metricTracePair0SAt (I := I) g
-            (shiftRic3At (I := I) (M := M) delta g A) •
+            (shiftRic3At (I := I) (M := M) delta g A) *
           metricTensorField (I := I) g x
-    have hplus :
-        shiftNAt (I := I) (M := M) delta t g x
-            (A + c • metricTensorField (I := I) g x)
-            (vec2 (I := I) v v) =
-          r ^ 2 *
-            shiftNAt (I := I) (M := M) delta t g x
-              (A + c • metricTensorField (I := I) g x)
-              (vec2 (I := I) (nb.basis 0) (nb.basis 0)) := by
-      simpa [hscale, quad02, vec2_self_eq_const, pow_two] using
-        tensor02_smul2 (I := I) (M := M)
-        (shiftNAt (I := I) (M := M) delta t g x
-          (A + c • metricTensorField (I := I) g x))
-        r (nb.basis 0)
-    have hbase :
-        shiftNAt (I := I) (M := M) delta t g x A
-            (vec2 (I := I) v v) =
-          r ^ 2 *
-            shiftNAt (I := I) (M := M) delta t g x A
-              (vec2 (I := I) (nb.basis 0) (nb.basis 0)) := by
-      simpa [hscale, quad02, vec2_self_eq_const, pow_two] using
-        tensor02_smul2 (I := I) (M := M)
-        (shiftNAt (I := I) (M := M) delta t g x A)
-        r (nb.basis 0)
-    have hC :
-        C (vec2 (I := I) v v) =
-          r ^ 2 * C (vec2 (I := I) (nb.basis 0) (nb.basis 0)) := by
-      simpa [hscale, quad02, vec2_self_eq_const, pow_two] using
-        tensor02_smul2 (I := I) (M := M) C r (nb.basis 0)
-    have hcomp :=
-      shiftNAt_add_g_comp (I := I) (M := M)
-        (delta := delta) (c := c) (t := t)
-        nb.basis nb.orthonormal
-        hden A
-    have hmetric00 :
-        metricTensorField (I := I) g x
-            (vec2 (I := I) (nb.basis 0) (nb.basis 0)) = 1 := by
-      simpa [metricTensorField_apply, vec2, DifferentialGeometry.Geometry.Curvature.vec2,
-        DifferentialGeometry.Geometry.Curvature.delta3] using nb.orthonormal 0 0
-    have hC0 :
-        C (vec2 (I := I) (nb.basis 0) (nb.basis 0)) =
-          3 *
-              shiftRic3At (I := I) (M := M) delta g A
-                (vec2 (I := I) (nb.basis 0) (nb.basis 0)) -
-            metricTracePair0SAt (I := I) g
-              (shiftRic3At (I := I) (M := M) delta g A) := by
-      simp [C, hmetric00, smul_eq_mul]
-    rw [hplus, hbase, hC, hC0]
-    let P : Real :=
-      shiftNAt (I := I) (M := M) delta t g x
-        (A + c • metricTensorField (I := I) g x)
-        (vec2 (I := I) (nb.basis 0) (nb.basis 0))
-    let B : Real :=
-      shiftNAt (I := I) (M := M) delta t g x A
-        (vec2 (I := I) (nb.basis 0) (nb.basis 0))
-    let Q : Real :=
-      3 *
-          shiftRic3At (I := I) (M := M) delta g A
-            (vec2 (I := I) (nb.basis 0) (nb.basis 0)) -
-        metricTracePair0SAt (I := I) g
-          (shiftRic3At (I := I) (M := M) delta g A)
-    let k : Real := (c / (1 - 3 * delta)) * (2 * delta - 1)
-    change r ^ 2 * P - r ^ 2 * B = k * (r ^ 2 * Q)
-    have hcomp' : P - B = k * Q := by
-      simpa [P, B, Q, k] using hcomp
-    calc
-      r ^ 2 * P - r ^ 2 * B = r ^ 2 * (P - B) := by ring
-      _ = r ^ 2 * (k * Q) := by rw [hcomp']
-      _ = k * (r ^ 2 * Q) := by ring
+            (vec2 (I := I) (basis 0) (basis 0)))
+  rw [hmetric00, mul_one]
+  exact shiftNAt_add_g_comp (I := I) (M := M)
+    (delta := delta) (c := c) (t := t) basis horth hden A
 
 omit [IsManifold I 2 M] in
 theorem shiftNAt_comp_shiftBlock

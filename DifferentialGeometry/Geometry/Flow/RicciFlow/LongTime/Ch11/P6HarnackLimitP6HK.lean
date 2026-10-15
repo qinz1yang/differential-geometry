@@ -564,19 +564,23 @@ theorem drift_window_limit_P6HK
       ∀ p x : P.M, riemannianEDistOf (G 0) p x ≠ ⊤ → ∀ t ∈ Ioc (-T) 0,
         riemannianEDistOf (G t) p x ≤ riemannianEDistOf (G 0) p x +
           ENNReal.ofReal (24 * Real.sqrt (T * max C 1) * Real.sqrt T) := by
-  obtain ⟨C, hC, -, hdiv, -⟩ := harnack_window_limit_P6HK hf F Cd hcan hPc hconn hV hVF hφF hWF hT
-    hτ hcτ hcmono hcT hG0 hGsol hψ hconv hsol hQ hPhi hpinch hLip hζ hE heps hC2 hκ hW hderiv hpar
-    happrox
+  obtain ⟨C, hC, -, hdiv, -⟩ := harnack_window_limit_P6HK
+    (X := X) (P := P) (W := W) (h := h) (f := f) (V := V) (N := N) (φ := φ) (hφ := hφ)
+    (T := T) (c := c) (τ := τ) (G := G) (ψ := ψ) (Q := Q) (Phi := Phi) (E := E) (ζ := ζ)
+    (eps := eps) (qW := qW) (C2 := C2) (qD := qD) (Ctime := Ctime) (κ := κ)
+    hf F Cd hcan hPc hconn hV hVF hφF hWF hT hτ hcτ hcmono hcT hG0 hGsol hψ hconv hsol hQ
+    hPhi hpinch hLip hζ hE heps hC2 hκ hW hderiv hpar happrox
   obtain ⟨hVmono, hVcover⟩ := monotone_and_cover_of_riemannianBallOf_eq hconn hV
-  have hcone := curvatureOperator_nonnegative_of_local_pinching_limit_on_window hf hVmono hVcover
-    hcmono hcT hψ hconv hQ hPhi hpinch
-  have hcompl0 : RiemannianMetricComplete (G 0) := by
-    rw [hG0]
-    exact ⟨CheegerGromovCompactness.MetricComplete.complete P hPc⟩
+  have hcone : ∀ t ∈ Ioc (-T) 0, ∀ x : P.M,
+      metricAlgebraicCurvatureTensorAt (G t) x ∈ algebraicCurvatureOperatorNonnegativeCone :=
+    curvatureOperator_nonnegative_of_local_pinching_limit_on_window hf hVmono hVcover
+      hcmono hcT hψ hconv hQ hPhi hpinch
+  have hcompl0 : RiemannianMetricComplete (G 0) :=
+    hG0.symm ▸ ⟨CheegerGromovCompactness.MetricComplete.complete P hPc⟩
+  let S : SolutionOn (I := I3) (M := P.M)
+      (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩) := { base.metric := G }
   have hcomplete : ∀ t ∈ Ioc (-T) 0, RiemannianMetricComplete (G t) := fun t ht =>
-    complete_at_earlier_time_of_ricci_nonnegative
-      ({ base.metric := G } : SolutionOn (I := I3) (M := P.M)
-        (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩)) hGsol
+    complete_at_earlier_time_of_ricci_nonnegative S hGsol
       (a := t) (b := 0) (fun r hr => ⟨ht.1.trans_le hr.1, hr.2⟩)
       (fun r hr => ⟨ht.1.trans hr.1, hr.2⟩)
       (fun r hr x v => metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
@@ -588,12 +592,13 @@ theorem drift_window_limit_P6HK
   have hRK : ∀ t ∈ Ioo (-T) 0, ∀ x : P.M,
       metricScalarAt (G t) x ≤ T * max C 1 / (t + T) := by
     intro t ht x
-    have htT : 0 < t + T := by linarith [ht.1]
+    have htT : 0 < t + T := by simpa only [sub_neg_eq_add] using sub_pos.mpr ht.1
     refine (hdiv t (Ioo_subset_Ioc_self ht) x).trans
       (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left ?_ hT.le) htT.le)
     exact (hC 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩ x).trans (le_max_left _ _)
   exact ⟨C, hC, fun p x hfin t ht =>
-    edist_le_add_of_window_harnack_P6HK hT hGsol hcomplete hconeI hK hRK p x hfin ht⟩
+    edist_le_add_of_window_harnack_P6HK (P := P) (T := T) (G := G) (K := T * max C 1)
+      hT hGsol hcomplete hconeI hK hRK p x hfin ht⟩
 
 /-! ## §3 形状对齐 -/
 

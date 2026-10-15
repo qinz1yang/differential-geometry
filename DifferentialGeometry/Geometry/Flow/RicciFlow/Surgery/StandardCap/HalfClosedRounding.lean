@@ -115,8 +115,8 @@ theorem exists_conformal_rounding :
     exact hclose
   constructor
   · intro x
-    simpa only [roundingMetricOn_restrictOpen, one_div_mul_eq_div] using
-      hgain (h.restrictOpen (roundingCollar A) (interior_subset A)) hi x
+    rw [roundingMetricOn_restrictOpen, one_div_mul_eq_div]
+    exact hgain (h.restrictOpen (roundingCollar A) (interior_subset A)) hi x
   · intro gRef q hq hz m
     exact halfClosedCovDeriv_roundingMetricOn_eq_at_height_zero h gRef q hq hz m
 

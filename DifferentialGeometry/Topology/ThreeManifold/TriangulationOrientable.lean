@@ -174,6 +174,54 @@ universe u
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
 
+private theorem parSign_pair_cancel {a a' b b' : ZMod 2} {c c' d d' σ σ' : ℤ}
+    (hpar : a + b = a' + b') (hσ : σ = parSign a) (hσ' : σ' = parSign a')
+    (hd : d = parSign b) (hd' : d' = parSign b') (hcoeff : d * c + d' * c' = 0) :
+    σ * c + σ' * c' = 0 := by
+  have ha : parSign a = parSign (a + b) * parSign b := by
+    rw [parSign_add, mul_assoc, parSign_mul_self, mul_one]
+  have ha' : parSign a' = parSign (a' + b') * parSign b' := by
+    rw [parSign_add, mul_assoc, parSign_mul_self, mul_one]
+  rw [hσ, hσ', ha, ha', hpar, mul_assoc, mul_assoc, ← mul_add, ← hd, ← hd', hcoeff,
+    mul_zero]
+
+private theorem simplexParity_eq_of_eventuallyEq_affine (o : TangentOrientationSection M)
+    {K : Geometry.SimplicialComplex ℝ E} (h : K.space ≃ₜ M) (r : LinearOrder E)
+    {S : Finset E} (hSK : S ∈ K.faces) (hS4 : S.card = 4)
+    {W : Set ThreeSpace} {Φ : ThreeSpace → E} {y₀ : ThreeSpace}
+    (hWo : IsOpen W) (hΦc : ContinuousOn Φ W) (hΦi : InjOn Φ W)
+    (hΦm : MapsTo Φ W K.space) (hy₀ : y₀ ∈ W)
+    (B : ThreeSpace ≃ᵃ[ℝ] ThreeSpace) {z : ThreeSpace} (hz : z ∈ W)
+    (hBz : B z ∈ openStdSimplex3) (hevz : Φ =ᶠ[𝓝 z] simplexParam r hS4 ∘ B) :
+    orientedParity o hWo (continuousOn_spaceLift h (hΦm hy₀) hΦc hΦm)
+        (injOn_spaceLift h (hΦm hy₀) hΦi hΦm) ⟨z, hz⟩ =
+      simplexParity o h r hSK hS4 ⟨B z, hBz⟩ +
+        if 0 < LinearMap.det (B.linear : ThreeSpace →ₗ[ℝ] ThreeSpace) then 0 else 1 := by
+  have hyb := simplexParam_mapsTo_space r hSK hS4 barycentre3_mem_openStdSimplex3
+  have hFc := continuousOn_spaceLift h hyb (continuous_simplexParam r hS4).continuousOn
+    (simplexParam_mapsTo_space r hSK hS4)
+  have hFi := injOn_spaceLift h hyb (simplexParam_injective r hSK hS4).injOn
+    (simplexParam_mapsTo_space r hSK hS4)
+  have hBc : Continuous B := B.continuous_of_finiteDimensional
+  have hVo : IsOpen (B ⁻¹' openStdSimplex3) := isOpen_openStdSimplex3.preimage hBc
+  have hm : MapsTo B (B ⁻¹' openStdSimplex3) openStdSimplex3 := fun _ hw => hw
+  have hHc := hFc.comp hBc.continuousOn hm
+  have hHi := hFi.comp B.injective.injOn hm
+  have hcongr : spaceLift h Φ y₀ (hΦm hy₀) =ᶠ[𝓝 z]
+      spaceLift h (simplexParam r hS4) barycentre3 hyb ∘ B := by
+    filter_upwards [hevz, hWo.mem_nhds hz, hVo.mem_nhds hBz] with w hw hwW hwV
+    exact (spaceLift_of_mem h (hΦm hy₀) (hΦm hwW)).trans
+      ((congrArg h (Subtype.ext hw)).trans
+        (spaceLift_of_mem h hyb (simplexParam_mapsTo_space r hSK hS4 hwV)).symm)
+  have hGc := continuousOn_spaceLift h (hΦm hy₀) hΦc hΦm
+  have hGi := injOn_spaceLift h (hΦm hy₀) hΦi hΦm
+  change orientedParity o hWo hGc hGi ⟨z, hz⟩ =
+    orientedParity o isOpen_openStdSimplex3 hFc hFi ⟨B z, hBz⟩ +
+      if 0 < LinearMap.det (B.linear : ThreeSpace →ₗ[ℝ] ThreeSpace) then 0 else 1
+  exact (orientedParity_congr hWo hGc hGi hVo hHc hHi hz hBz hcongr).trans
+    (orientedParity_comp_affineEquiv isOpen_openStdSimplex3 hFc hFi B hVo hHc hHi hm
+      ⟨z, hBz⟩)
+
 theorem simplexSign_pair_cancel (o : TangentOrientationSection M)
     {K : Geometry.SimplicialComplex ℝ E} [Finite K.faces] (h : K.space ≃ₜ M)
     (r : LinearOrder E) {t s s' : Finset E} (ht : t ∈ K.faces) (htc : t.card = 3)
@@ -186,49 +234,19 @@ theorem simplexSign_pair_cancel (o : TangentOrientationSection M)
   obtain ⟨hs'K, hs'4, -⟩ := (mem_faceCofaces K).mp hs'
   have hGc := continuousOn_spaceLift h (hΦm hy) hΦc hΦm
   have hGi := injOn_spaceLift h (hΦm hy) hΦi hΦm
-  have key : ∀ {S : Finset E} (hSK : S ∈ K.faces) (hS4 : S.card = 4)
-      (B : ThreeSpace ≃ᵃ[ℝ] ThreeSpace) {z : ThreeSpace} (hz : z ∈ W)
-      (hBz : B z ∈ openStdSimplex3) (hevz : Φ =ᶠ[𝓝 z] simplexParam r hS4 ∘ B),
-      orientedParity o hWo hGc hGi ⟨z, hz⟩ = simplexParity o h r hSK hS4 ⟨B z, hBz⟩ +
-        if 0 < LinearMap.det (B.linear : ThreeSpace →ₗ[ℝ] ThreeSpace) then 0 else 1 := by
-    intro S hSK hS4 B z hz hBz hevz
-    have hy₀ := simplexParam_mapsTo_space r hSK hS4 barycentre3_mem_openStdSimplex3
-    have hFc := continuousOn_spaceLift h hy₀ (continuous_simplexParam r hS4).continuousOn
-      (simplexParam_mapsTo_space r hSK hS4)
-    have hFi := injOn_spaceLift h hy₀ (simplexParam_injective r hSK hS4).injOn
-      (simplexParam_mapsTo_space r hSK hS4)
-    have hBc : Continuous B := B.continuous_of_finiteDimensional
-    have hVo : IsOpen (B ⁻¹' openStdSimplex3) := isOpen_openStdSimplex3.preimage hBc
-    have hm : MapsTo B (B ⁻¹' openStdSimplex3) openStdSimplex3 := fun _ hw => hw
-    have hHc := hFc.comp hBc.continuousOn hm
-    have hHi := hFi.comp B.injective.injOn hm
-    have hcongr : spaceLift h Φ y (hΦm hy) =ᶠ[𝓝 z]
-        spaceLift h (simplexParam r hS4) barycentre3 hy₀ ∘ B := by
-      filter_upwards [hevz, hWo.mem_nhds hz, hVo.mem_nhds hBz] with w hw hwW hwV
-      rw [Function.comp_apply, spaceLift_of_mem h (hΦm hy) (hΦm hwW),
-        spaceLift_of_mem h hy₀ (simplexParam_mapsTo_space r hSK hS4 hwV)]
-      exact congrArg h (Subtype.ext hw)
-    exact (orientedParity_congr hWo hGc hGi hVo hHc hHi hz hBz hcongr).trans
-      (orientedParity_comp_affineEquiv isOpen_openStdSimplex3 hFc hFi B hVo hHc hHi hm
-        ⟨z, hBz⟩)
-  have hconst := (key hsK hs4 A hy hAy hev).symm.trans
-    ((orientedParity_eq_of_isPreconnected (o := o) hWo hGc hGi hWc subset_rfl hy hy').trans
-      (key hs'K hs'4 A' hy' hAy' hev'))
-  rw [detSign_eq_parSign, detSign_eq_parSign] at hsign
-  rw [simplexSign_eq_at o h r hsK hs4 hAy, simplexSign_eq_at o h r hs'K hs'4 hAy']
-  set a := simplexParity o h r hsK hs4 ⟨A y, hAy⟩
-  set a' := simplexParity o h r hs'K hs'4 ⟨A' y', hAy'⟩
-  set b : ZMod 2 := if 0 < LinearMap.det (A.linear : ThreeSpace →ₗ[ℝ] ThreeSpace) then 0 else 1
-  set b' : ZMod 2 :=
-    if 0 < LinearMap.det (A'.linear : ThreeSpace →ₗ[ℝ] ThreeSpace) then 0 else 1
-  change a + b = a' + b' at hconst
-  change parSign b * simplexBoundaryCoefficient r s t +
-    parSign b' * simplexBoundaryCoefficient r s' t = 0 at hsign
-  have ha : parSign a = parSign (a + b) * parSign b := by
-    rw [parSign_add, mul_assoc, parSign_mul_self, mul_one]
-  have ha' : parSign a' = parSign (a' + b') * parSign b' := by
-    rw [parSign_add, mul_assoc, parSign_mul_self, mul_one]
-  rw [ha, ha', hconst, mul_assoc, mul_assoc, ← mul_add, hsign, mul_zero]
+  have hconst :
+      simplexParity o h r hsK hs4 ⟨A y, hAy⟩ +
+          (if 0 < LinearMap.det (A.linear : ThreeSpace →ₗ[ℝ] ThreeSpace) then 0 else 1) =
+        simplexParity o h r hs'K hs'4 ⟨A' y', hAy'⟩ +
+          (if 0 < LinearMap.det (A'.linear : ThreeSpace →ₗ[ℝ] ThreeSpace) then 0 else 1) :=
+    (simplexParity_eq_of_eventuallyEq_affine o h r hsK hs4 hWo hΦc hΦi hΦm hy
+      A hy hAy hev).symm.trans
+      ((orientedParity_eq_of_isPreconnected (o := o) hWo hGc hGi hWc subset_rfl hy hy').trans
+        (simplexParity_eq_of_eventuallyEq_affine o h r hs'K hs'4 hWo hΦc hΦi hΦm hy
+          A' hy' hAy' hev'))
+  exact parSign_pair_cancel hconst (simplexSign_eq_at o h r hsK hs4 hAy)
+    (simplexSign_eq_at o h r hs'K hs'4 hAy') (detSign_eq_parSign A) (detSign_eq_parSign A')
+    hsign
 
 theorem isOrientable_of_homeomorph_tangentOrientation [FiniteDimensional ℝ E]
     (o : TangentOrientationSection M) {K : Geometry.SimplicialComplex ℝ E} [Finite K.faces]

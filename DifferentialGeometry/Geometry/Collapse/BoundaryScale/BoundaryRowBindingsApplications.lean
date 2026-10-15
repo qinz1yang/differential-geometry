@@ -86,13 +86,12 @@ theorem bsa06_scaled_ball_interior_eventually :
   refine ⟨δS, hδS, ?_⟩
   intro δ₀ hδ₀ hδ₀S K hK A hA W _ g B hcoll hder Λ w hΛ hw hwc b
   obtain ⟨ρ, hev, -⟩ := h6 hδ₀ hδ₀S K hK A hA W g B hcoll hder hΛ hw hwc
-  refine ⟨ρ, ?_⟩
   obtain ⟨N, hN⟩ := exists_nat_gt (2 * b)
-  filter_upwards [hev, eventually_ge_atTop N] with n hn hnN
-  obtain ⟨hpos, -, -, -, hcl⟩ := hn
-  refine ⟨hpos, fun p hp => ((hcl p).2.2.2.2 hp).2 b ?_⟩
-  have : (N : ℝ) ≤ n := by exact_mod_cast hnN
-  linarith
+  refine ⟨ρ, (hev.and (eventually_ge_atTop N)).mono ?_⟩
+  intro n hn
+  refine ⟨hn.1.1, fun p hp => ((hn.1.2.2.2.2 p).2.2.2.2 hp).2 b ?_⟩
+  have hn' : (N : ℝ) ≤ (n : ℝ) := Nat.cast_le.mpr hn.2
+  linarith only [hN, hn']
 
 /-- BCP05.a consumer: with `n > 300 V`, a ball `B(z, R⁰)`, `R⁰ ≤ V ρ(z)`, meeting a collar at
 height `≤ 98` has radius `< 1/100`. -/

@@ -151,10 +151,9 @@ theorem mfderiv_busemannProdDiffeomorph
           -s • gradFun (I := I) g b
             (busemannFlow (I := I) g hEnorm hγ hd hRic (-t) z.1) := by
       exact congrArg (fun L : ℝ →L[ℝ] E ↦ L s) hchain.mfderiv
-    rw [hsplit, hhorizontal, htime]
-    simp only [sub_eq_add_neg, neg_smul]
-    dsimp [b]
-    rfl
+    exact hsplit.trans ((congrArg₂ (· + ·) hhorizontal htime).trans (by
+      rw [neg_smul, sub_eq_add_neg]
+      rfl))
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

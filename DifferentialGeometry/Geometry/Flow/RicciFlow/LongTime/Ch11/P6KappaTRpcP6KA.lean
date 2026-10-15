@@ -766,8 +766,10 @@ theorem hkappaL_of_fresh_TRpc_P6KA :
   refine ⟨ε₀, hε₀, ?_⟩
   intro P g F ε C1 C2 Ctime qp Ktr Aseed nr q η₁ C1₁ C2₁ κ Tf hκ hsup hAs hε hε' hCs1 hCs2 hP5L
     hδq hcan₁ hηε hC1 hC2 hC2one hDm hacc hm hδlim hK hfamT
-  exact hkappaL_of_fresh_pc_P6KA hAs hκ (GC.LongTime.Ch11.fresh_rescale_adapter_P6JA hsup)
-    (hfp hAs hε hε' hCs1 hCs2 hP5L hδq hcan₁ hηε hC1 hC2 hC2one hDm hacc hm hδlim hK hfamT)
+  exact @hkappaL_of_fresh_pc_P6KA.{u} P g F ε C1 C2 Ctime Aseed nr κ Tf Ktr hAs hκ
+    (GC.LongTime.Ch11.fresh_rescale_adapter_P6JA hsup)
+    (@hfp P g F ε C1 C2 Ctime qp Ktr Aseed nr q η₁ C1₁ C2₁ hAs hε hε' hCs1 hCs2 hP5L
+      hδq hcan₁ hηε hC1 hC2 hC2one hDm hacc hm hδlim hK hfamT)
 
 /-- **consumer example（`_P6KA`）：driver `hkappaC` 的塔层产出不循环**——traced region 常数取一个数 `K₀`（不是
 `∀ T r` 合同的 `Ktr`），前提里没有 hTR：`∀ᶠ k`、`∀` crossing `p′`、`∀ᶠ t ↑ σ`，**当前中心 `(t, p′)`、

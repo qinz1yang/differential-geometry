@@ -127,8 +127,11 @@ theorem exists_local_contDiffOn_solution_of_homogeneous_metric_divergence_equati
           ∑ i, ∑ j, fderiv ℝ (fun q => A i j q * fderiv ℝ u q (0, EuclideanSpace.single i 1))
             p (0, EuclideanSpace.single j 1) := by
   intro μ ν ρ A U K hK hweak μ₀ ν₀
-  obtain ⟨u, hu, hUu⟩ := exists_local_contDiffOn_ae_eq_of_homogeneous_metric_divergence_equation
-    hG hab hreg α hΩ hΩc hΩs hΩ₀ hΩ₀Ω hac hdb hcd U K hK hweak
+  have hsol : ∃ u : ℝ × EuStd → ℝ,
+      ContDiffOn ℝ (⊤ : ℕ∞) u (Ioo c d ×ˢ Ω₀) ∧ (U =ᵐ[ν₀] u) :=
+    exists_local_contDiffOn_ae_eq_of_homogeneous_metric_divergence_equation
+      hG hab hreg α hΩ hΩc hΩs hΩ₀ hΩ₀Ω hac hdb hcd U K hK hweak
+  obtain ⟨u, hu, hUu⟩ := hsol
   refine ⟨u, hu, hUu, ?_⟩
   have hsub : Ω₀ ⊆ Ω := subset_closure.trans hΩ₀Ω
   let W := toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target
@@ -139,12 +142,18 @@ theorem exists_local_contDiffOn_solution_of_homogeneous_metric_divergence_equati
   have hregion : Ioo c d ×ˢ Ω₀ ⊆ D.regular ×ˢ W :=
     prod_mono (Ioo_subset_Icc_self.trans ((Icc_subset_Icc hac.le hdb.le).trans hreg))
       (hsub.trans (subset_closure.trans hΩs))
+  have hρsmooth : ContDiffOn ℝ ∞ ρ
+      (D.regular ×ˢ (toEuclidean (E := EuN) '' (extChartAt I_hs α).target)) :=
+    densityOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α
   have hρ : ContDiffOn ℝ 1 ρ (Ioo c d ×ˢ Ω₀) :=
-    ((densityOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α).mono
+    (hρsmooth.mono
       (hregion.trans (prod_mono Subset.rfl (image_mono interior_subset)))).of_le (by simp)
-  have hA (i j) : ContDiffOn ℝ 1 (A i j) (Ioo c d ×ˢ Ω₀) :=
-    ((weightedInvGramOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α Subset.rfl i j).mono
-      hregion).of_le (by simp)
+  have hAsmooth (i j : Fin (Module.finrank ℝ EuN)) :
+      ContDiffOn ℝ ∞ (A i j) (D.regular ×ˢ W) :=
+    weightedInvGramOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α Subset.rfl i j
+  have hA (i j : Fin (Module.finrank ℝ EuN)) :
+      ContDiffOn ℝ 1 (A i j) (Ioo c d ×ˢ Ω₀) :=
+    ((hAsmooth i j).mono hregion).of_le (by simp)
   exact weighted_divergence_eq_on_subcylinder hac hdb hΩ₀ hsub ρ A U K hK hweak u
     (hu.of_le (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ ⊤))) hUu hρ hA
 

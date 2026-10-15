@@ -189,22 +189,25 @@ theorem sectionalCurvature_nonneg_of_finite_comparison
       (show 2 ≤ K - 1 by omega)).comp_tendsto_atTop (tendsto_add_atTop_nat k₁)
   have hpos : ∀ y ∈ ({w} : Set (EuclideanSpace ℝ (Fin n))), ∀ v : EuclideanSpace ℝ (Fin n),
       v ≠ 0 → 0 < chartCoeff G x₀ y v v := by
-    rintro y rfl v hv
-    exact chartCoeff_pos G x₀ hwt hv
+    intro y hy v hv
+    exact (mem_singleton_iff.mp hy).symm ▸ chartCoeff_pos G x₀ hwt hv
   -- the lower bound at `w`, for the unshifted sequence
   have hlow₀ : ∀ᶠ i in atTop, ∀ a b : EuclideanSpace ℝ (Fin n),
       -ε i * (pullbackMetricCoefficients (g i) ((j i : N → X i) ∘ e.symm) w a a *
           pullbackMetricCoefficients (g i) ((j i : N → X i) ∘ e.symm) w b b -
           (pullbackMetricCoefficients (g i) ((j i : N → X i) ∘ e.symm) w a b) ^ 2) ≤
         coefficientRm04 (pullbackMetricCoefficients (g i) ((j i : N → X i) ∘ e.symm)) w a b b a := by
-    filter_upwards [hexh {x'} isCompact_singleton, hdist (dist x' q + 1) 1 one_pos,
-      hL.eventually_ge_atTop (dist x' q + 1)] with i hi₁ hi₂ hi₃ a b
+    refine ((hexh {x'} isCompact_singleton).and
+      ((hdist (dist x' q + 1) 1 one_pos).and
+        (hL.eventually_ge_atTop (dist x' q + 1)))).mono ?_
+    rintro i ⟨hi₁, hi₂, hi₃⟩ a b
     have hx'src : x' ∈ (j i).source := hi₁ (mem_singleton x')
     have hjx : dist (j i x') (p i) < L i := by
-      have hd := hi₂ x' (mem_ball.mpr (by linarith only)) q
-        (mem_ball_self (by linarith only [dist_nonneg (x := x') (y := q)]))
-      rw [(hbase i).2] at hd
-      linarith only [hi₃, (abs_sub_lt_iff.mp hd).1]
+      have hd := hi₂ x' (mem_ball.mpr (lt_add_one (dist x' q))) q
+        (mem_ball_self (lt_of_le_of_lt dist_nonneg (lt_add_one (dist x' q))))
+      have hd' : dist (j i x') (j i q) < dist x' q + 1 :=
+        sub_lt_iff_lt_add'.mp (abs_sub_lt_iff.mp hd).1
+      exact (hbase i).2 ▸ lt_of_lt_of_le hd' hi₃
     have hU₀ : IsOpen (e.target ∩ e.symm ⁻¹' (j i).source) :=
       (continuousOn_extChartAt_symm x₀).isOpen_inter_preimage (isOpen_extChartAt_target x₀)
         (j i).open_source
@@ -221,26 +224,27 @@ theorem sectionalCurvature_nonneg_of_finite_comparison
     have hwU₀ : w ∈ e.target ∩ e.symm ⁻¹' (j i).source := by
       refine ⟨hwt, ?_⟩
       change e.symm w ∈ (j i).source
-      rw [hex']
-      exact hx'src
+      exact hex'.symm ▸ hx'src
     have hφO : ((j i : N → X i) ∘ e.symm) w ∈ ball (p i) (L i) := by
-      rw [Function.comp_apply, hex', mem_ball]
-      exact hjx
+      apply mem_ball.mpr
+      change dist (j i (e.symm w)) (p i) < L i
+      exact hex'.symm ▸ hjx
     have hsecO : ∀ z ∈ ball (p i) (L i), SectionalBoundedBelowAt (g i) z (-ε i) := by
       intro z hz
       apply hsec i z
       have hz' : dist z (p i) < L i := mem_ball.mp hz
       change riemannianEDistOf (g i) (p i) z < ENNReal.ofReal (L i)
-      rw [hmetric, dist_comm]
-      exact (ENNReal.ofReal_lt_ofReal_iff (lt_of_le_of_lt dist_nonneg hz')).mpr hz'
+      exact (hmetric i (p i) z).symm ▸
+        (ENNReal.ofReal_lt_ofReal_iff (lt_of_le_of_lt dist_nonneg hz')).mpr
+          (dist_comm z (p i) ▸ hz')
     exact coefficientRm04_lower_of_isLocalDiffeomorphAt (g i) hK hU₀ hφ hwU₀ isOpen_ball hφO
       hsecO a b
   have hlow : ∀ᶠ k in atTop, ∀ y ∈ ({w} : Set (EuclideanSpace ℝ (Fin n))),
       ∀ a b : EuclideanSpace ℝ (Fin n),
       -ε (k + k₁) * (B k y a a * B k y b b - (B k y a b) ^ 2) ≤
         coefficientRm04 (B k) y a b b a := by
-    filter_upwards [(tendsto_add_atTop_nat k₁).eventually hlow₀] with k hk y hy a b
-    exact (mem_singleton_iff.mp hy).symm ▸ hk a b
+    exact ((tendsto_add_atTop_nat k₁).eventually hlow₀).mono
+      (fun k hk y hy a b => (mem_singleton_iff.mp hy).symm ▸ hk a b)
   exact DifferentialGeometry.Analysis.nonneg_coefficientRm04_of_eventual_sectional_lower_bound
     isOpen_ball hwD hB hb hconvB hpos (hε.comp (tendsto_add_atTop_nat k₁)) hlow w
     (mem_singleton w) V W

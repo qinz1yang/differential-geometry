@@ -682,7 +682,9 @@ private theorem reference_exists_continuousOn_sobolev_forcing_successor_timeShif
       scalarSobolevPiInclusion (ι := Fin n) g
       (by push_cast; linarith : ((k + 2 : ℕ) : ℝ) + 2 ≤ ((k + 3 : ℕ) : ℝ) + 2)
         (maximalRegularityDuhamelVectorField hT 0 (Fn x) t) := by
-    simpa only [Fn, Wn, scalarSobolevPiInclusion, hvFamily x x] using hpinFamily x x
+    filter_upwards [hpinFamily x x] with t ht
+    rw [hvFamily x x] at ht
+    exact ht
   have haLim (x₀ : X) (hx₀ : x₀ ∈ D) : Tendsto a (𝓝[D] x₀) (𝓝 (a x₀)) :=
     (hAB x₀ hx₀).fst_nhds
   have hbLim (x₀ : X) (hx₀ : x₀ ∈ D) : Tendsto b (𝓝[D] x₀) (𝓝 (b x₀)) :=

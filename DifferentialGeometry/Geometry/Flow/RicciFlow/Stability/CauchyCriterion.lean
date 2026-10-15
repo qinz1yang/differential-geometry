@@ -664,6 +664,20 @@ theorem exists_localStability_vanishingDuration_witness :
   · exact shortScaledBall_localStabilitySlabDerivativeBound
   · exact shortScaledBall_localStability_tendsto
 
+private theorem sSup_eq_of_pointwise_const_on_nonempty {s : Set ℝ} (hs : s.Nonempty)
+    {f : ℝ → ℝ} {c : ℝ} (hf : ∀ u ∈ s, f u = c) :
+    sSup {r : ℝ | ∃ u ∈ s, f u = r} = c := by
+  have hset : {r : ℝ | ∃ u ∈ s, f u = r} = {r : ℝ | ∃ u ∈ s, c = r} :=
+    Set.ext fun _ =>
+      ⟨fun ⟨u, hu, h⟩ => ⟨u, hu, (hf u hu).symm.trans h⟩,
+        fun ⟨u, hu, h⟩ => ⟨u, hu, (hf u hu).trans h⟩⟩
+  exact (congrArg sSup hset).trans (sSup_eq_of_const_on_nonempty hs)
+
+private theorem not_tendsto_zero_of_pointwise_eq_const {f : ℕ → ℝ} {c : ℝ}
+    (hc : c ≠ 0) (hf : ∀ i, f i = c) (h : Tendsto f atTop (𝓝 0)) : False := by
+  have hconst : Tendsto (fun _ : ℕ => c) atTop (𝓝 0) := (funext hf) ▸ h
+  exact hc (tendsto_nhds_unique tendsto_const_nhds hconst)
+
 theorem exists_localStability_hypotheses_not_conclusion :
     ∃ (θ K : ℝ), 0 < θ ∧ θ < 1 ∧ 0 < K ∧
       ∃ L : ℕ → ℝ, (∀ i, 0 < L i) ∧ Tendsto L atTop atTop ∧
@@ -685,51 +699,19 @@ theorem exists_localStability_hypotheses_not_conclusion :
   · exact isSolutionOn_twoScaledBallSolution
   · exact curvatureNormSq_twoScaledBallSolution_le
   · intro hjet
-    have hA : IsCompact (Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) (1 / 2)) :=
-      isCompact_closedBall (0 : (EuclideanSpace ℝ (Fin 3))) (1 / 2)
-    have htend := hjet (Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) (1 / 2)) hA 0
-    have hval : (fun i : ℕ => metricDerivNormSupOn (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))))
-        (M := ↥(ModelBall (flatBallRadius i)))
-        (Subtype.val ⁻¹' Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) (1 / 2)) 0
-        ((twoScaledBallSolution i).base.metric 0)
-        ((euclideanMetric (E := (EuclideanSpace ℝ (Fin 3)))).restrictOpen (ModelBall (flatBallRadius i)))
-        ((euclideanMetric (E := (EuclideanSpace ℝ (Fin 3)))).restrictOpen (ModelBall (flatBallRadius i))))
-        = fun _ : ℕ => Real.sqrt 3 := by
-      funext i
-      exact metricDerivNormSupOn_twoScaledBallSolution_eq_sqrt_three i
-    rw [hval] at htend
-    exact absurd (tendsto_nhds_unique tendsto_const_nhds htend)
-      (Real.sqrt_pos.mpr (show (0 : ℝ) < 3 by norm_num)).ne'
+    refine not_tendsto_zero_of_pointwise_eq_const
+      (Real.sqrt_pos.mpr (show (0 : ℝ) < 3 by norm_num)).ne' ?_
+      (hjet (Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) (1 / 2))
+        (isCompact_closedBall _ _) 0)
+    exact metricDerivNormSupOn_twoScaledBallSolution_eq_sqrt_three
   · intro hcon
-    have hA : IsCompact (Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) (1 / 2)) :=
-      isCompact_closedBall (0 : (EuclideanSpace ℝ (Fin 3))) (1 / 2)
-    have htend := hcon (Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) (1 / 2)) hA 4 le_rfl
-    have hval : (fun i : ℕ => sSup {r : ℝ | ∃ u ∈ Set.Icc (0 : ℝ) (flatBallTime i),
-        metricDerivNormSupOn (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (flatBallRadius i)))
-          (Subtype.val ⁻¹' Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) (1 / 2)) 4
-          ((twoScaledBallSolution i).base.metric u)
-          ((euclideanMetric (E := (EuclideanSpace ℝ (Fin 3)))).restrictOpen (ModelBall (flatBallRadius i)))
-          ((euclideanMetric (E := (EuclideanSpace ℝ (Fin 3)))).restrictOpen (ModelBall (flatBallRadius i))) = r})
-        = fun _ : ℕ => Real.sqrt 3 := by
-      funext i
-      have hset : {r : ℝ | ∃ u ∈ Set.Icc (0 : ℝ) (flatBallTime i),
-          metricDerivNormSupOn (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (flatBallRadius i)))
-            (Subtype.val ⁻¹' Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) (1 / 2)) 4
-            ((twoScaledBallSolution i).base.metric u)
-            ((euclideanMetric (E := (EuclideanSpace ℝ (Fin 3)))).restrictOpen (ModelBall (flatBallRadius i)))
-            ((euclideanMetric (E := (EuclideanSpace ℝ (Fin 3)))).restrictOpen (ModelBall (flatBallRadius i))) = r} =
-          {r : ℝ | ∃ u ∈ Set.Icc (0 : ℝ) (flatBallTime i), Real.sqrt 3 = r} := by
-        ext r
-        constructor
-        · rintro ⟨u, hu, hru⟩
-          exact ⟨u, hu,
-            (metricDerivNormSupOn_twoScaledBallSolution_eq_sqrt_three_four i u).symm.trans hru⟩
-        · rintro ⟨u, hu, hru⟩
-          exact ⟨u, hu,
-            (metricDerivNormSupOn_twoScaledBallSolution_eq_sqrt_three_four i u).trans hru⟩
-      rw [hset, sSup_eq_of_const_on_nonempty (s := Set.Icc (0 : ℝ) (flatBallTime i))
-        ⟨0, ⟨le_rfl, (flatBallTime_pos i).le⟩⟩]
-    rw [hval] at htend
-    exact absurd (tendsto_nhds_unique tendsto_const_nhds htend)
-      (Real.sqrt_pos.mpr (show (0 : ℝ) < 3 by norm_num)).ne'
+    refine not_tendsto_zero_of_pointwise_eq_const
+      (Real.sqrt_pos.mpr (show (0 : ℝ) < 3 by norm_num)).ne' ?_
+      (hcon (Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) (1 / 2))
+        (isCompact_closedBall _ _) 4 le_rfl)
+    intro i
+    exact sSup_eq_of_pointwise_const_on_nonempty
+      (s := Set.Icc (0 : ℝ) (flatBallTime i))
+      ⟨0, ⟨le_rfl, (flatBallTime_pos i).le⟩⟩
+      (fun u _ => metricDerivNormSupOn_twoScaledBallSolution_eq_sqrt_three_four i u)
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

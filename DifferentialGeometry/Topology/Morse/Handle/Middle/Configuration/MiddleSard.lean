@@ -691,7 +691,28 @@ theorem joinedIn_det_pos {k : ℕ} {A B : Matrix (Fin k) (Fin k) ℝ} (hA : 0 < 
         Matrix.one_mul, Matrix.single_mul_single_same, e2]
       ext a b
       simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.single_apply, Matrix.one_apply]
-      split_ifs <;> subst_vars <;> simp_all [← sub_eq_add_neg]
+      by_cases hai : a = i
+      · subst a
+        by_cases hbi : b = i
+        · subst b
+          simp [hij, hij.symm]
+        · by_cases hbj : b = j
+          · subst b
+            simp [hij, hij.symm]
+          · simp [hij, hij.symm, Ne.symm hbi, Ne.symm hbj]
+      · by_cases haj : a = j
+        · subst a
+          by_cases hbi : b = i
+          · subst b
+            simp [hij, hij.symm]
+          · by_cases hbj : b = j
+            · subst b
+              simp [hij, hij.symm]
+            · simp [hij, hij.symm, Ne.symm hbi, Ne.symm hbj]
+        · by_cases hab : a = b
+          · subst b
+            simp [hai, Ne.symm hai, haj, Ne.symm haj]
+          · simp [hai, Ne.symm hai, haj, Ne.symm haj, hab]
     have hRR : (1 - Matrix.single i i 1 - Matrix.single j j 1 - Matrix.single i j 1
           + Matrix.single j i (1 : ℝ)) * (1 - Matrix.single i i 1 - Matrix.single j j 1
           - Matrix.single i j 1 + Matrix.single j i 1)

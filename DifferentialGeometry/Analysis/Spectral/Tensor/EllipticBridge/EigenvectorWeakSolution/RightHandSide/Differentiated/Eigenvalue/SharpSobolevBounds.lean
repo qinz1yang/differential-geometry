@@ -759,13 +759,15 @@ private lemma sharpDiff_recursion
           g r s i α P₀ (m + 1) l =
           Set.indicator (chartPouKernel (I := I) (M := M) α) Q := by
         rw [eigenvectorChartRHSDiff_succ]
-        funext y
-        rw [hQ_def, hnumFun_def]
-        rcases Classical.em (y ∈ chartPouKernel (I := I) (M := M) α) with
-          h_mem | h_mem
-        · rw [Set.indicator_of_mem h_mem, Set.indicator_of_mem h_mem,
-            one_div, mul_comm, ← div_eq_mul_inv]
-        · rw [Set.indicator_of_notMem h_mem, Set.indicator_of_notMem h_mem]
+        refine congrArg
+          (fun f : EuclN → ℝ =>
+            Set.indicator (chartPouKernel (I := I) (M := M) α) f)
+          (funext fun y => ?_)
+        change numFun y / densityOnEuclid (I := I) g α y =
+          (1 / densityOnEuclid (I := I) g α y) * numFun y
+        exact (div_eq_mul_inv _ _).trans
+          ((mul_comm _ _).trans
+            (congrArg (fun t : ℝ => t * numFun y) (one_div _).symm))
       rw [h_diff_eq]
       have h_strip := sharpDiff_wkpNorm_indicator_eq (I := I) (M := M) α K
         (Q := Q) h_Q_ae_zero

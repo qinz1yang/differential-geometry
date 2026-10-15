@@ -571,6 +571,47 @@ theorem center_of_mass_equation_extension_contDiffOn
   exact ((hfcd.congr_of_eventuallyEq hid).of_le
     (by exact_mod_cast le_max_right 1 n)).contDiffWithinAt
 
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+private theorem weighted_branchInverseCoordinates_eq_zero
+    [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (p : M) (B : DiagonalInverseBranch (I := I) g hEnorm p)
+    {ι : Type} [Fintype ι] (mu : ι → Real) (c : M) (points : ι → M)
+    (hbase : c ∈ (trivializationAt E (TangentSpace I) p).baseSet)
+    (hdom : ∀ i, (c, points i) ∈ B.dom)
+    (hbook : ∑ i : ι, mu i •
+      (show TangentSpace I c from (B.inv (c, points i)).snd) = 0) :
+    (∑ i : ι, mu i • B.diagonalInverseCoordinates (c, points i)) = 0 := by
+  classical
+  have hinvBase (i : ι) :
+      B.inv (c, points i) =
+        (⟨c, (show TangentSpace I c from (B.inv (c, points i)).snd)⟩ :
+          TangentBundle I M) := by
+    refine Bundle.TotalSpace.ext (B.proj_eq (hdom i)) ?_
+    exact heq_of_eq rfl
+  have hterm (i : ι) :
+      B.diagonalInverseCoordinates (c, points i) =
+        (trivializationAt E (TangentSpace I) p).continuousLinearEquivAt Real c hbase
+          (show TangentSpace I c from (B.inv (c, points i)).snd) := by
+    unfold DiagonalInverseBranch.diagonalInverseCoordinates
+    rw [hinvBase i]
+    exact congrArg Prod.snd
+      ((trivializationAt E (TangentSpace I) p).apply_eq_prod_continuousLinearEquivAt
+        Real c hbase _)
+  calc
+    (∑ i : ι, mu i • B.diagonalInverseCoordinates (c, points i)) =
+        (trivializationAt E (TangentSpace I) p).continuousLinearEquivAt Real c hbase
+          (∑ i : ι, mu i •
+            (show TangentSpace I c from (B.inv (c, points i)).snd)) := by
+      simp_rw [hterm]
+      rw [map_sum]
+      exact Finset.sum_congr rfl (fun i _ => (map_smul _ (mu i) _).symm)
+    _ = (trivializationAt E (TangentSpace I) p).continuousLinearEquivAt Real c hbase 0 :=
+      congrArg _ hbook
+    _ = 0 := map_zero _
+
 end SmoothDomain
 
 end CheegerGromovCompactness
@@ -678,14 +719,18 @@ theorem centerOfMass_normalChartCenterOfMassEquationWithBranch_eq_zero_of_normal
     MetricComplete.complete (I := I) (X.obj k) hcomplete
   let : MetricSpace (X.obj k).M :=
     HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
-  dsimp only
-  intro h hρ hρq hρmetric hρexp hpairs
   let points : ι → (X.obj k).M := fun i ↦
     (NormalCoordinates.normalChartAt (I := I) (X.obj k).metric x).symm (xi i)
+  change ∀ h : CenterOfMassConditions (I := I) (X.obj k).metric mu points join p r, _
+  intro h hρ hρq hρmetric hρexp
   let c := centerOfMass (I := I) (X.obj k).metric mu points join p r h
   let B := IsNormalDiag.toBranch (I := I) (X.obj k) hcomplete hconn x hq he
-  change ∀ i, max (riemannianEDist I x c) (riemannianEDist I x (points i)) <
-    ENNReal.ofReal (ρ / 2) at hpairs
+  change (∀ i, max (riemannianEDist I x c) (riemannianEDist I x (points i)) <
+    ENNReal.ofReal (ρ / 2)) →
+      normalChartCenterOfMassEquationWithBranch (I := I) (X.obj k).metric
+        (normal_enorm (I := I) (X.obj k)) x B
+        (NormalCoordinates.normalChartAt (I := I) (X.obj k).metric x c) (mu, xi) = 0
+  intro hpairs
   have hdiff (i : ι) : MDifferentiableAt I 𝓘(Real, Real)
       (CenterOfMass.halfSqDist (points i)) c := by
     let S : Set (X.obj k).M :=
@@ -730,43 +775,16 @@ theorem centerOfMass_normalChartCenterOfMassEquationWithBranch_eq_zero_of_normal
   have hdom (i : ι) : (c, points i) ∈ B.dom := by
     exact (IsNormalDiag.inv_is_min (I := I) hb k hcomplete hconn x hq he hf
       hρ hρq hρmetric hρexp (hpairs i)).choose_spec.1
-  have hinvBase (i : ι) :
-      B.inv (c, points i) =
-        (⟨c, (show TangentSpace I c from (B.inv (c, points i)).snd)⟩ :
-          TangentBundle I (X.obj k).M) := by
-    refine Bundle.TotalSpace.ext (B.proj_eq (hdom i)) ?_
-    exact heq_of_eq rfl
-  have hterm (i : ι) :
-      B.diagonalInverseCoordinates (c, points i) =
-        (trivializationAt E (TangentSpace I) x).continuousLinearEquivAt Real c hbase
-          (show TangentSpace I c from (B.inv (c, points i)).snd) := by
-    unfold DiagonalInverseBranch.diagonalInverseCoordinates
-    rw [hinvBase i]
-    exact congrArg Prod.snd
-      ((trivializationAt E (TangentSpace I) x).apply_eq_prod_continuousLinearEquivAt
-        Real c hbase _)
-  have hcoordinates : (∑ i : ι, mu i • B.diagonalInverseCoordinates (c, points i)) = 0 := by
-    calc
-      (∑ i : ι, mu i • B.diagonalInverseCoordinates (c, points i)) =
-          (trivializationAt E (TangentSpace I) x).continuousLinearEquivAt Real c hbase
-            (∑ i : ι, mu i •
-              (show TangentSpace I c from (B.inv (c, points i)).snd)) := by
-        simp_rw [hterm]
-        rw [map_sum]
-        exact Finset.sum_congr rfl (fun i _ => (map_smul _ (mu i) _).symm)
-      _ = (trivializationAt E (TangentSpace I) x).continuousLinearEquivAt Real c hbase 0 :=
-        congrArg _ hbook
-      _ = 0 := map_zero _
+  have hcoordinates : (∑ i : ι, mu i • B.diagonalInverseCoordinates (c, points i)) = 0 :=
+    weighted_branchInverseCoordinates_eq_zero (I := I) (X.obj k).metric
+      (normal_enorm (I := I) (X.obj k)) x B mu c points hbase hdom hbook
   have hdecode :
       (NormalCoordinates.normalChartAt (I := I) (X.obj k).metric x).symm
           (NormalCoordinates.normalChartAt (I := I) (X.obj k).metric x c) = c :=
     (NormalCoordinates.normalChartAt (I := I) (X.obj k).metric x).left_inv hcSource
-  change normalChartCenterOfMassEquationWithBranch (I := I) (X.obj k).metric
-    (normal_enorm (I := I) (X.obj k)) x B
-    (NormalCoordinates.normalChartAt (I := I) (X.obj k).metric x c) (mu, xi) = 0
-  unfold normalChartCenterOfMassEquationWithBranch
-  rw [hdecode]
-  exact hcoordinates
+  exact (congrArg
+    (fun y : (X.obj k).M ↦ ∑ i : ι, mu i • B.diagonalInverseCoordinates (y, points i))
+    hdecode).trans hcoordinates
 
 end CheegerGromovCompactness
 end DifferentialGeometry

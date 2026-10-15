@@ -125,9 +125,11 @@ theorem IsWeakEvolutionSolution.exists_timeH1_cutoff_hessian_scalar_source
                   ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm x))) ∂μ) := by
   intro μ ν ρ σ r A
   classical
-  obtain ⟨H, K, S, hH, hHsym, hK, hKsym, hS, _, hsource⟩ :=
-    hu.exists_timeH1_cutoff_hessian_dual_deriv hXcont hacont α hΩ hΩc hΩs hXsmooth
-      ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω hη hηs
+  refine (hu.exists_timeH1_cutoff_hessian_dual_deriv hXcont hacont α hΩ hΩc hΩs hXsmooth
+    ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω hη hηs).elim fun H hHKS => ?_
+  refine hHKS.elim fun K hKS => ?_
+  refine hKS.elim fun S hdata => ?_
+  rcases hdata with ⟨hH, hHsym, hK, hKsym, hS, _, hsource⟩
   refine ⟨H, K, S, hH, hHsym, hK, hKsym, hS, ?_⟩
   intro C B P
   let Q := fun k l j p => ∑ i, (η p.2 / r p) * A i j p * K k l i p
@@ -138,14 +140,18 @@ theorem IsWeakEvolutionSolution.exists_timeH1_cutoff_hessian_scalar_source
   have hΩ₀s : closure Ω₀ ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target :=
     hΩ₀Ω.trans (subset_closure.trans hΩs)
   intro k l
-  obtain ⟨ℓ, w, hℓ, hw, hd, _⟩ := htime k l
+  refine (htime k l).elim fun ℓ ht => ?_
+  refine ht.elim fun w htdata => ?_
+  rcases htdata with ⟨hℓ, hw, hd, _⟩
+  refine ⟨ℓ, w, ?_⟩
   have hflux := ae_cutoff_flux_eq_density_ratio q G.metric α hΩ₀ hΩ₀c hΩ₀s
     (H k l) (fun j p => K k l j p) (Lp.memLp (H k l)) (fun j => Lp.memLp (K k l j))
     (fun t => v k l t) (hv k l) (hK k l) hη
-  obtain ⟨β, f, _, hpair, hf, hfsource⟩ := exists_lp_scalar_source_of_cutoff_flux q hG
+  refine (exists_lp_scalar_source_of_cutoff_flux q hG
     isCompact_Icc hreg α hΩ₀ hΩ₀c hΩ₀s (μ := μ) Measure.restrict_le_self
     (H k l) (K k l) (v k l) ℓ hη hηs (hK k l) (Q k l) (B k l)
-    (hQ k l) (hB k l) hℓ hflux
-  exact ⟨ℓ, w, β, f, hw, hd, hpair, hf, hfsource⟩
+    (hQ k l) (hB k l) hℓ hflux).elim fun β hβ => ?_
+  refine hβ.elim fun f hfdata => ?_
+  exact ⟨β, f, hw, hd, hfdata.2⟩
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

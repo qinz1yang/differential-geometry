@@ -166,7 +166,7 @@ theorem exists_smooth_disk_of_sublevel [T2Space Z] [SigmaCompactSpace Z]
   have hht : ∀ x, f (φ' x) + ht x ^ 2 = s' := fun x => by
     simp only [ht]
     rw [Real.sq_sqrt (sub_nonneg.mpr (hφ'le x))]
-    ring
+    exact add_sub_cancel _ _
   let up : Disk 2 → S := fun x => ⟨(⟨φ' x, hφ'W x⟩, ht x), hht x⟩
   let lo : Disk 2 → S := fun x => ⟨(⟨φ' x, hφ'W x⟩, -ht x), by
     rw [hGdef]
@@ -187,7 +187,7 @@ theorem exists_smooth_disk_of_sublevel [T2Space Z] [SigmaCompactSpace Z]
     have hsq : p.1.2 ^ 2 = ht x ^ 2 := by
       have := hht x
       rw [hx] at this
-      linarith only [hp, this]
+      exact add_left_cancel (hp.trans this.symm)
     rcases sq_eq_sq_iff_eq_or_eq_neg.mp hsq with h | h
     · exact Or.inl ⟨x, Subtype.ext (Prod.ext (Subtype.ext hx) h.symm)⟩
     · exact Or.inr ⟨x, Subtype.ext (Prod.ext (Subtype.ext hx) h.symm)⟩
@@ -202,8 +202,8 @@ theorem exists_smooth_disk_of_sublevel [T2Space Z] [SigmaCompactSpace Z]
     · intro h0
       have h4 : f (φ' x) = s' := by
         have := hht x
-        rw [h0] at this
-        linarith only [this]
+        rw [h0, pow_two, zero_mul, add_zero] at this
+        exact this
       have h5 : φ' x ∈ φ' '' diskSphere 2 := by rw [hφ'b]; exact h4
       obtain ⟨z, hz, hzx⟩ := h5
       rwa [← hφ'i hzx]
@@ -220,7 +220,9 @@ theorem exists_smooth_disk_of_sublevel [T2Space Z] [SigmaCompactSpace Z]
       have hxy := hφ'i h1
       subst hxy
       have h2 : -ht y = ht y := congrArg (fun p : S => p.1.2) hy
-      exact ⟨y, (hseam y).mpr (by linarith only [h2]), rfl⟩
+      have h0 : ht y = 0 := le_antisymm
+        (h2.symm.le.trans (neg_nonpos.mpr (Real.sqrt_nonneg _))) (Real.sqrt_nonneg _)
+      exact ⟨y, (hseam y).mpr h0, rfl⟩
     · rintro _ ⟨x, hx, rfl⟩
       exact ⟨⟨x, rfl⟩, ⟨x, (hupl x hx).symm⟩⟩
   have hbdry : up '' diskSphere 2 = lo '' diskSphere 2 := image_congr hupl
@@ -276,7 +278,7 @@ theorem exists_smooth_disk_of_sublevel [T2Space Z] [SigmaCompactSpace Z]
     rw [hGdef]
     have hx : f x.1 = s := x.2
     rw [hx, Real.sq_sqrt hss]
-    ring⟩
+    exact add_sub_cancel _ _⟩
   have hc₁ : ContMDiff 𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ) → ℝ)
       𝓘(ℝ, Fin (Module.finrank ℝ (E × ℝ) - Module.finrank ℝ ℝ) → ℝ) ∞ c₁ :=
     (DifferentialGeometry.Topology.Manifold.contMDiff_regularFiber_iff G s' hG hGreg c₁).mpr
@@ -349,7 +351,7 @@ theorem exists_smooth_disk_of_sublevel [T2Space Z] [SigmaCompactSpace Z]
     rw [hGdef]
     change f (φ x) + √(s' - f (φ x)) ^ 2 = s'
     rw [Real.sq_sqrt (sub_nonneg.mpr ((hφle x).trans hss'.le))]
-    ring⟩
+    exact add_sub_cancel _ _⟩
   have hjφc : Continuous jφ :=
     ((hφ.subtype_mk hφW).prodMk (Real.continuous_sqrt.comp (continuous_const.sub
       (hf.comp hφ)))).subtype_mk _
@@ -412,7 +414,8 @@ theorem exists_smooth_disk_of_sublevel [T2Space Z] [SigmaCompactSpace Z]
       have hp : f p.1.1 + p.1.2 ^ 2 = s' := p.2
       change √(s' - f (φ x)) = p.1.2
       rw [hx]
-      have hsq : s' - f p.1.1 = p.1.2 ^ 2 := by linarith only [hp]
+      have hsq : s' - f p.1.1 = p.1.2 ^ 2 :=
+        sub_eq_iff_eq_add.mpr (hp.symm.trans (add_comm _ _))
       rw [hsq, Real.sqrt_sq h2.le]
   have hPopen : IsOpen (Ψ '' (jφ '' diskInterior 2)) := by
     have hcS : Continuous (fun p : S => f p.1.1) :=
@@ -479,11 +482,8 @@ theorem exists_smooth_disk_of_sublevel [T2Space Z] [SigmaCompactSpace Z]
       rw [h0]
       exact map_zero _
     rw [hz, zero_add] at hu2
-    have hu3 : w.2 = 0 := by
-      rcases mul_eq_zero.mp hu2 with h | h
-      · exfalso
-        linarith only [hq, h]
-      · exact h
+    have hu3 : w.2 = 0 :=
+      (mul_eq_zero.mp hu2).resolve_left (mul_ne_zero two_ne_zero hq.ne')
     have hw0 : w = 0 := Prod.ext hu1 hu3
     apply DifferentialGeometry.Topology.Manifold.mfderiv_regularFiberInclusion_injective G s' hG
       hGreg q

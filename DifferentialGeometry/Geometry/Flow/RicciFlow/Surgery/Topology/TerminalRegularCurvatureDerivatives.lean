@@ -125,13 +125,19 @@ theorem IncomingSlab.exists_curvature_derivative_bounds_of_mem_terminalRegularRe
         ENNReal.ofReal (R / (2 * Real.sqrt K₁)) := by
       rw [hhalf]
       exact hy.le
-    have hshi := shi_local_curvDerivNorm_terminal_of_solution_jets G.flow G.equation
-      (by simp [ThreeSpace] : 2 ≤ Module.finrank ℝ ThreeSpace)
-      ht₁t hK₁ hR hcarrier hregular x hball hcurvSq m t ⟨ht₁t, le_rfl⟩ y hyhalf
+    have hshi : curvDerivNorm m (G.flow.base.metric t) y ≤
+        shiLocalUniformBound (Module.finrank ℝ ThreeSpace) m (K₁ * (t - t₁)) R * K₁ /
+          Real.sqrt (t - t₁) ^ m :=
+      shi_local_curvDerivNorm_terminal_of_solution_jets G.flow G.equation
+        (by simp [ThreeSpace] : 2 ≤ Module.finrank ℝ ThreeSpace)
+        ht₁t hK₁ hR hcarrier hregular x hball hcurvSq m t ⟨ht₁t, le_rfl⟩ y hyhalf
     apply hshi.trans
     change _ ≤ shiLocalUniformBound (Module.finrank ℝ ThreeSpace) m
       (K₁ * (s - t₁)) R * K₁ / Real.sqrt (c - t₁) ^ m
-    have hnum := mul_le_mul_of_nonneg_right
+    have hnum :
+        shiLocalUniformBound (Module.finrank ℝ ThreeSpace) m (K₁ * (t - t₁)) R * K₁ ≤
+          shiLocalUniformBound (Module.finrank ℝ ThreeSpace) m (K₁ * (s - t₁)) R * K₁ :=
+      mul_le_mul_of_nonneg_right
       (shiLocalUniformBound_mono (Module.finrank ℝ ThreeSpace) m hR
         (mul_nonneg hK₁.le (sub_pos.mpr ht₁t).le)
         (mul_le_mul_of_nonneg_left (sub_le_sub_right ht.2.le t₁) hK₁.le)) hK₁.le

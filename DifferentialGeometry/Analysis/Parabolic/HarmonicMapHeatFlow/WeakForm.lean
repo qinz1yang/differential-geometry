@@ -1199,7 +1199,6 @@ private theorem bilin_sq_le
   let a := B u u
   let b := B u v
   let c := B v v
-  have hc0 : 0 ≤ c := hnn v
   have hquad : ∀ t : ℝ, 0 ≤ a + 2 * (t * b) + t ^ 2 * c := by
     intro t
     have h := hnn (u + t • v)
@@ -1216,32 +1215,11 @@ private theorem bilin_sq_le
           ring
     rw [hexpand] at h
     simpa only [a, b, c] using h
-  rcases lt_or_eq_of_le hc0 with hcpos | hczero
-  · have hcne : c ≠ 0 := ne_of_gt hcpos
-    have h := hquad (-b / c)
-    have hsimp : a + 2 * (-b / c * b) + (-b / c) ^ 2 * c =
-        a - b ^ 2 / c := by
-      field_simp
-      ring
-    rw [hsimp] at h
-    change b ^ 2 ≤ a * c
-    exact (div_le_iff₀ hcpos).mp (sub_nonneg.mp h)
-  · have hc : c = 0 := hczero.symm
-    have hquad' : ∀ t : ℝ, 0 ≤ a + 2 * (t * b) := by
-      intro t
-      simpa only [hc, mul_zero, add_zero] using hquad t
-    have hb : b = 0 := by
-      by_contra hbne
-      let t := -(a + 1) / (2 * b)
-      have ht : 2 * (t * b) = -(a + 1) := by
-        dsimp only [t]
-        field_simp
-      have h := hquad' t
-      rw [ht] at h
-      linarith only [h]
-    change b ^ 2 ≤ a * c
-    rw [hb, hc, mul_zero]
-    simp
+  have hd : discrim c (2 * b) a ≤ 0 :=
+    discrim_le_zero (fun t => by nlinarith only [hquad t])
+  change b ^ 2 ≤ a * c
+  dsimp only [discrim] at hd
+  nlinarith only [hd]
 
 private theorem bilin_abs_le
     {V : Type*} [SeminormedAddCommGroup V] [NormedSpace ℝ V]

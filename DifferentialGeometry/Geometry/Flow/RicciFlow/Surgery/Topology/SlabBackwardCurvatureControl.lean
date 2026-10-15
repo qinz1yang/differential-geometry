@@ -76,9 +76,10 @@ theorem sqrt_rmNormSq_le_on_backward_cylinder_of_canonicalWitness
   have hscalar := G.scalar_le_on_backward_cylinder_of_canonicalWitness hC2 hQ hx' ht' ha
     hcan hy ht
   have hc : 0 < localPropagationRadius C2 := localPropagationRadius_pos hC2
-  have hshift : localPropagationRadius C2 / (2 * Q) ≤ 2 * localPropagationRadius C2 / Q := by
-    rw [div_le_div_iff₀ (by positivity) hQ]
-    nlinarith only [mul_pos hc hQ]
+  have hshift : localPropagationRadius C2 / (2 * Q) ≤ 2 * localPropagationRadius C2 / Q :=
+    (div_le_div_of_nonneg_left hc.le hQ
+      (le_mul_of_one_le_left hQ.le one_le_two)).trans
+      (div_le_div_of_nonneg_right (le_mul_of_one_le_left hc.le one_le_two) hQ.le)
   have htmem : t ∈ Ico a s :=
     ⟨ha.le.trans ((sub_le_sub_left hshift t').trans ht.1), ht.2.trans_lt ht'⟩
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
@@ -86,9 +87,9 @@ theorem sqrt_rmNormSq_le_on_backward_cylinder_of_canonicalWitness
     fun r w basis horth c hc' =>
       sqrt_rmNormSq_le_of_abs_orderedSectionalCurvaturesAt_le G.flow r w basis horth hc'
   have hrm := sqrt_rmNormSq_le_of_scalar_le (I := I3)
-    (by positivity : 0 ≤ 2 * Real.sqrt 3) hbridge hPhi hpinch hdim htmem y
-    (by positivity : 0 < 2 * Q)
-    (by linarith only [hscalar] : G.flow.scalar t y ≤ 4 * (2 * Q))
+    (mul_nonneg zero_le_two (Real.sqrt_nonneg 3)) hbridge hPhi hpinch hdim htmem y
+    (mul_pos zero_lt_two hQ)
+    (by rwa [← mul_assoc, show (4 : ℝ) * 2 = 8 by norm_num])
   rw [show 4 * (2 * Q) = 8 * Q by ring] at hrm
   exact hrm.trans_eq (by ring)
 

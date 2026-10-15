@@ -141,58 +141,32 @@ lemma frameTraceSummand_unit_eq_abstract
                   (smoothExtensionTangent (I := I) x w) (fun u => T₀.toSection u) z)
                 (unitZeroSec (I := I) (M := M) z)) y)
         x (smoothOrthoFrame (I := I) g x i x) := by
-  have hB : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (smoothOrthoFrame (I := I) g x i)) :=
+  let B : Π y : M, TangentSpace I y := smoothOrthoFrame (I := I) g x i
+  let W : Π y : M, TangentSpace I y := smoothExtensionTangent (I := I) x w
+  have hB : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% B) :=
     smoothOrthoFrame_smooth (I := I) g x i
-  have hW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (smoothExtensionTangent (I := I) x w)) :=
+  have hW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% W) :=
     smoothExtensionTangent_contMDiff x w
-  have hStep1 := covDeriv_unit_eval_eq_two (I := I) (M := M) g
-    (covApplyBcovApplyT₀Section (I := I) (M := M) g T₀ hW hB) x
-    (smoothOrthoFrame (I := I) g x i x)
-  have hInner := covApply_unit_eval_eq_two (I := I) (M := M) g
-    (covApplyT₀Section (I := I) (M := M) g T₀ hW) (smoothOrthoFrame (I := I) g x i)
-  calc (tensorCov (I := I) g 0 2).toFun
-          (covApply (tensorCov (I := I) g 0 2) (smoothOrthoFrame (I := I) g x i)
-            (covApply (tensorCov (I := I) g 0 2)
-              (smoothExtensionTangent (I := I) x w) (fun y : M => T₀.toSection y))) x
-          (smoothOrthoFrame (I := I) g x i x)
-        (unitZeroSec (I := I) (M := M) x)
-      = (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
-          tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g)
-            (fun y : M => covApplyBcovApplyT₀Section (I := I) (M := M) g T₀ hW hB y) x
-            (smoothOrthoFrame (I := I) g x i x))
-          (unitZeroSec (I := I) (M := M) x) := rfl
-    _ = (Tensor0SNabla.tensor0SCovariantDerivative I M 2 (LeviCivita (I := I) g)).toFun
-          (fun y : M =>
-            (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace 2 I y from
-              covApplyBcovApplyT₀Section (I := I) (M := M) g T₀ hW hB y)
-              (unitZeroSec (I := I) (M := M) y)) x
-          (smoothOrthoFrame (I := I) g x i x) := hStep1
-    _ = (Tensor0SNabla.tensor0SCovariantDerivative I M 2 (LeviCivita (I := I) g)).toFun
-          (fun y : M =>
-            (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace 2 I y from
-              covApply (tensorCov (I := I) g 0 2) (smoothOrthoFrame (I := I) g x i)
-                (fun z : M => covApplyT₀Section (I := I) (M := M) g T₀ hW z) y)
-              (unitZeroSec (I := I) (M := M) y)) x
-          (smoothOrthoFrame (I := I) g x i x) := rfl
-    _ = (Tensor0SNabla.tensor0SCovariantDerivative I M 2 (LeviCivita (I := I) g)).toFun
-          (fun y : M =>
-            covApply (Tensor0SNabla.tensor0SCovariantDerivative I M 2 (LeviCivita (I := I) g))
-              (smoothOrthoFrame (I := I) g x i)
-              (fun z : M =>
-                (show Tensor0SSpace 0 I z →L[ℝ] Tensor0SSpace 2 I z from
-                  covApplyT₀Section (I := I) (M := M) g T₀ hW z)
-                  (unitZeroSec (I := I) (M := M) z)) y) x
-          (smoothOrthoFrame (I := I) g x i x) := by rw [hInner]
-    _ = (Tensor0SNabla.tensor0SCovariantDerivative I M 2 (LeviCivita (I := I) g)).toFun
-          (fun y : M =>
-            covApply (Tensor0SNabla.tensor0SCovariantDerivative I M 2 (LeviCivita (I := I) g))
-              (smoothOrthoFrame (I := I) g x i)
-              (fun z : M =>
-                (show Tensor0SSpace 0 I z →L[ℝ] Tensor0SSpace 2 I z from
-                  covApply (tensorCov (I := I) g 0 2)
-                    (smoothExtensionTangent (I := I) x w) (fun u => T₀.toSection u) z)
-                  (unitZeroSec (I := I) (M := M) z)) y) x
-          (smoothOrthoFrame (I := I) g x i x) := rfl
+  let σ : Cₛ^∞⟮I; TensorRSModel 0 2 ℝ E, (fun y : M => TensorRSSpace 0 2 I y)⟯ :=
+    covApplyT₀Section (I := I) (M := M) g T₀ hW
+  let τ : Cₛ^∞⟮I; TensorRSModel 0 2 ℝ E, (fun y : M => TensorRSSpace 0 2 I y)⟯ :=
+    covApplyBcovApplyT₀Section (I := I) (M := M) g T₀ hW hB
+  let S : Π y : M, Tensor0SSpace 2 I y :=
+    fun y => (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace 2 I y from σ y)
+      (unitZeroSec (I := I) (M := M) y)
+  let U : Π y : M, Tensor0SSpace 2 I y :=
+    fun y => (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace 2 I y from τ y)
+      (unitZeroSec (I := I) (M := M) y)
+  have hInner : U =
+      covApply (Tensor0SNabla.tensor0SCovariantDerivative I M 2 (LeviCivita (I := I) g)) B S :=
+    covApply_unit_eval_eq_two (I := I) (M := M) g σ B
+  change (tensorCov (I := I) g 0 2).toFun (fun y => τ y) x (B x)
+      (unitZeroSec (I := I) (M := M) x) =
+    (Tensor0SNabla.tensor0SCovariantDerivative I M 2 (LeviCivita (I := I) g)).toFun
+      (covApply (Tensor0SNabla.tensor0SCovariantDerivative I M 2 (LeviCivita (I := I) g)) B S)
+      x (B x)
+  rw [← hInner]
+  exact covDeriv_unit_eval_eq_two (I := I) (M := M) g τ x (B x)
 
 omit [CompactSpace M] in
 theorem covGradRoughLapCurv_curry_eq_of_slot0Matching

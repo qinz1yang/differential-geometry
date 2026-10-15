@@ -206,6 +206,29 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
+private theorem sectional_lower_of_upper_O59 {η A B a b c s : ℝ}
+    (hη : 0 ≤ η) (hA : 0 ≤ A) (hb : 0 ≤ b)
+    (haA : a ≤ 2 * A) (hbB : b ≤ 2 * B)
+    (hs : -η * (a * b - c ^ 2) ≤ s) : -(4 * η * (A * B)) ≤ s := by
+  have hprod := mul_le_mul haA hbB hb (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hA)
+  have hprodη := mul_le_mul_of_nonneg_left hprod hη
+  have hsqη := mul_nonneg hη (sq_nonneg c)
+  nlinarith only [hs, hprodη, hsqη]
+
+private theorem nonneg_of_scaled_lower_O59 {s P : ℝ} (hP : 0 ≤ P)
+    (h : ∀ η : ℝ, 0 < η → -(4 * η * P) ≤ s) : 0 ≤ s := by
+  apply le_of_forall_pos_le_add
+  intro δ hδ
+  have hη : 0 < δ / (4 * (P + 1)) := div_pos hδ (by linarith only [hP])
+  have h1 := h _ hη
+  have h2 : 4 * (δ / (4 * (P + 1))) * P ≤ δ := by
+    rw [show 4 * (δ / (4 * (P + 1))) * P = δ * (P / (P + 1)) by field_simp]
+    have hratio : P / (P + 1) ≤ 1 := by
+      rw [div_le_one (by linarith only [hP])]
+      linarith only []
+    simpa only [mul_one] using mul_le_mul_of_nonneg_left hratio hδ.le
+  linarith only [h1, h2]
+
 /-- **Slice-form local Cheeger–Gromov extraction with distance and curvature clauses**
 (`[FROZEN] CH12-O59 G1`). -/
 theorem sliceLocalCGv3_O59 (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
@@ -446,30 +469,10 @@ theorem sliceLocalCGv3_O59 (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
         (mfderiv ThreeModel ThreeModel (F'.map k) x v) (mfderiv ThreeModel ThreeModel (F'.map k) x w)
       have hv := hkb x hxs v
       have hw := hkb x hxs w
-      have hsq := sq_nonneg ((scaleMetric (Q (f k)) (hQ (f k)) (g (f k))).inner (F'.map k x)
-        (mfderiv ThreeModel ThreeModel (F'.map k) x v) (mfderiv ThreeModel ThreeModel (F'.map k) x w))
-      have hv0 := hv.1
-      have hw0 := hw.1
-      have hv1 := hv.2
-      have hw1 := hw.2
-      norm_num at hv0 hw0 hv1 hw1
-      have hprod := mul_le_mul hv1 hw1 hw0 (mul_nonneg (by norm_num) (hpos v))
-      have hprodη := mul_le_mul_of_nonneg_left hprod hη.le
-      have hsqη := mul_nonneg hη.le hsq
-      nlinarith only [hs, hprodη, hsqη]
-    have h0 : 0 ≤ metricRm04StandardAt L.metric x v w w v := by
-      apply le_of_forall_pos_le_add
-      intro δ hδ
-      set P := L.metric.inner x v v * L.metric.inner x w w
-      have hη : 0 < δ / (4 * (P + 1)) := div_pos hδ (by linarith only [hgram])
-      have h1 := hge _ hη
-      have h2 : 4 * (δ / (4 * (P + 1))) * P ≤ δ := by
-        rw [show 4 * (δ / (4 * (P + 1))) * P = δ * (P / (P + 1)) by field_simp]
-        have hratio : P / (P + 1) ≤ 1 := by
-          rw [div_le_one (by linarith only [hgram])]
-          linarith only []
-        simpa only [mul_one] using mul_le_mul_of_nonneg_left hratio hδ.le
-      linarith only [h1, h2]
+      simp only [sub_self, zero_mul, one_add_one_eq_two] at hv hw
+      exact sectional_lower_of_upper_O59 hη.le (hpos v) hw.1 hv.2 hw.2 hs
+    have h0 : 0 ≤ metricRm04StandardAt L.metric x v w w v :=
+      nonneg_of_scaled_lower_O59 hgram hge
     rw [zero_mul]
     exact h0
   · -- SCB

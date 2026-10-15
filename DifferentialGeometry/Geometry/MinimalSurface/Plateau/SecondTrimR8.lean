@@ -526,13 +526,14 @@ theorem second_trim_rank_collar_core_R8 [T2Space M]
         diskExtension (u n) (s • z) = diskExtension (u n) (s • w) → z = w := by
   have hs0 : 0 < s := hρ₁.trans hρ₁s
   obtain ⟨δ, hδ, hnear⟩ := second_trim_near_rank_R8 hs0 hs hqs hus hqrank hCk
+  clear hCk hus hqrank
   have hBc : IsCompact (Metric.closedBall (0 : ℂ) 1) := isCompact_closedBall 0 1
   -- 远处：μ ∈ (ρ₁ / s, 1)
   have hρs : ρ₁ / s < 1 := (div_lt_one hs0).mpr hρ₁s
   set μ : ℝ := (ρ₁ / s + 1) / 2 with hμ
-  have hμ1 : μ < 1 := by rw [hμ]; linarith
+  have hμ1 : μ < 1 := add_div_two_lt_right.mpr hρs
   have hμρ : ρ₁ < s * μ := by
-    have h1 : ρ₁ / s < μ := by rw [hμ]; linarith
+    have h1 : ρ₁ / s < μ := left_lt_add_div_two.mpr hρs
     calc ρ₁ < μ * s := (div_lt_iff₀ hs0).mp h1
       _ = s * μ := mul_comm _ _
   -- 极限盘在 `B` 上：`f₀ z = f₀ w`、`μ ≤ ‖z‖` ⇒ `z = w`
@@ -545,8 +546,8 @@ theorem second_trim_rank_collar_core_R8 [T2Space M]
       change ρ₁ < ‖s • z‖
       rw [norm_smul, Real.norm_eq_abs, abs_of_pos hs0]
       exact hμρ.trans_le (mul_le_mul_of_nonneg_left hμz hs0.le)) (by
-      rw [← diskExtension_coe q ⟨s • z, hzs⟩, ← diskExtension_coe q ⟨s • w, hws⟩]
-      exact hzw)
+      exact (diskExtension_coe q ⟨s • z, hzs⟩).symm.trans
+        (hzw.trans (diskExtension_coe q ⟨s • w, hws⟩)))
     exact smul_right_injective ℂ hs0.ne' (congrArg Subtype.val hcol)
   let S : Set (ℂ × ℂ) := (Metric.closedBall (0 : ℂ) 1 ×ˢ Metric.closedBall (0 : ℂ) 1) ∩
     ({p | μ ≤ ‖p.1‖} ∩ {p | δ ≤ ‖p.1 - p.2‖})
@@ -574,20 +575,27 @@ theorem second_trim_rank_collar_core_R8 [T2Space M]
   · exact hn1.1 z hz w hw hdist hfeq
   · exfalso
     have hmem : (z, w) ∈ S :=
-      ⟨⟨hz, hw⟩, hμz.le, by simpa [dist_eq_norm] using not_lt.mp hdist⟩
+      ⟨⟨hz, hw⟩, hμz.le, by
+        change δ ≤ ‖z - w‖
+        simpa only [dist_eq_norm] using not_lt.mp hdist⟩
     have hlow := hηlow (z, w) hmem
     have hzs := Metric.ball_subset_closedBall (smul_mem_ball_R8 hs0 hs hz)
     have hws := Metric.ball_subset_closedBall (smul_mem_ball_R8 hs0 hs hw)
-    have hc1 : riemannianEDistOf G (diskExtension q (s • z)) (diskExtension (u n) (s • z)) <
+    have hc1 : riemannianEDistOf G (diskExtension q (s • z)) (diskExtension (u n) (s • w)) <
         min η 1 / 2 := by
-      rw [riemannianEDistOf_comm, diskExtension_coe (u n) ⟨s • z, hzs⟩,
-        diskExtension_coe q ⟨s • z, hzs⟩]
-      exact hn2 _
+      calc
+        _ = riemannianEDistOf G (diskExtension (u n) (s • z)) (diskExtension q (s • z)) :=
+          (congrArg (riemannianEDistOf G (diskExtension q (s • z))) hfeq.symm).trans
+            (riemannianEDistOf_comm G _ _)
+        _ = riemannianEDistOf G (u n ⟨s • z, hzs⟩) (q ⟨s • z, hzs⟩) :=
+          congrArg₂ (riemannianEDistOf G) (diskExtension_coe (u n) ⟨s • z, hzs⟩)
+            (diskExtension_coe q ⟨s • z, hzs⟩)
+        _ < _ := hn2 _
     have hc2 : riemannianEDistOf G (diskExtension (u n) (s • w)) (diskExtension q (s • w)) <
-        min η 1 / 2 := by
-      rw [diskExtension_coe (u n) ⟨s • w, hws⟩, diskExtension_coe q ⟨s • w, hws⟩]
-      exact hn2 _
-    rw [hfeq] at hc1
+        min η 1 / 2 :=
+      lt_of_eq_of_lt
+        (congrArg₂ (riemannianEDistOf G) (diskExtension_coe (u n) ⟨s • w, hws⟩)
+          (diskExtension_coe q ⟨s • w, hws⟩)) (hn2 _)
     have htri := (riemannianEDistOf_triangle G (diskExtension q (s • z))
       (diskExtension (u n) (s • w)) (diskExtension q (s • w)))
     have hlt : riemannianEDistOf G (diskExtension q (s • z)) (diskExtension q (s • w)) <

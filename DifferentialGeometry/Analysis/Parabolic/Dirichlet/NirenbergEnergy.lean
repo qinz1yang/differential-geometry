@@ -24,6 +24,106 @@ variable {M : Type*} [TopologicalSpace M]
 
 local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 
+private theorem integral_bilinear_eq_of_pairing_identity
+    {V E : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {μ : Measure ℝ}
+    (J : V →L[ℝ] E) (L : V →L[ℝ] V) (B : V →L[ℝ] V →L[ℝ] ℝ)
+    (hB : ∀ v w, B v w = -inner ℝ (J v) (J (L w)))
+    (F₀ : ℝ → V →L[ℝ] V →L[ℝ] ℝ) (S : ℝ → V →L[ℝ] V)
+    (u W Q : ℝ → V) (ζ β : ℝ → ℝ)
+    (hu : MemLp u 2 μ) (hW : MemLp W 2 μ) (hQ : MemLp Q 2 μ)
+    (hζ : MemLp ζ ∞ μ) (hβ : MemLp β ∞ μ)
+    (hid : (∫ t, inner ℝ (J (u t)) (J (L (β t • W t + ζ t • Q t))) ∂μ) +
+      (∫ t, F₀ t (u t) (S t (L (ζ t • W t))) ∂μ) = 0) :
+    (∫ t, ζ t * F₀ t (u t) (S t (L (W t))) ∂μ) =
+      (∫ t, β t * B (u t) (W t) ∂μ) + ∫ t, ζ t * B (u t) (Q t) ∂μ := by
+  have hintB (v : ℝ → V) (hv : MemLp v 2 μ) :
+      Integrable (fun t => B (u t) (v t)) μ :=
+    MeasureTheory.integrable_bilinear_of_apply_aestronglyMeasurable (fun _ => B)
+      (fun _ _ => aestronglyMeasurable_const) (Eventually.of_forall fun _ => le_rfl) hu hv
+  have hI₁ : Integrable (fun t => β t * B (u t) (W t)) μ :=
+    ((hintB W hW).mul_of_top_right hβ).congr (Eventually.of_forall fun _ => rfl)
+  have hI₂ : Integrable (fun t => ζ t * B (u t) (Q t)) μ :=
+    ((hintB Q hQ).mul_of_top_right hζ).congr (Eventually.of_forall fun _ => rfl)
+  have hpair (t : ℝ) : inner ℝ (J (u t)) (J (L (β t • W t + ζ t • Q t))) =
+      -(β t * B (u t) (W t) + ζ t * B (u t) (Q t)) := by
+    simp only [map_add, map_smul, inner_add_right, inner_smul_right, hB, mul_neg,
+      ← neg_add, neg_neg]
+  have htime : (∫ t, inner ℝ (J (u t))
+      (J (L (β t • W t + ζ t • Q t))) ∂μ) =
+      -((∫ t, β t * B (u t) (W t) ∂μ) + ∫ t, ζ t * B (u t) (Q t) ∂μ) := by
+    rw [← integral_add hI₁ hI₂, ← integral_neg]
+    exact integral_congr_ae (Eventually.of_forall hpair)
+  have hspace : (∫ t, F₀ t (u t) (S t (L (ζ t • W t))) ∂μ) =
+      ∫ t, ζ t * F₀ t (u t) (S t (L (W t))) ∂μ := by
+    apply integral_congr_ae
+    exact Eventually.of_forall fun t => by simp only [map_smul, smul_eq_mul]
+  rw [htime, hspace] at hid
+  exact sub_eq_zero.mp ((sub_eq_add_neg _ _).trans ((add_comm _ _).trans hid))
+
+private theorem integral_cutoff_le_of_pairing_identity
+    {V E : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V]
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {T : ℝ} (u : timeL2 V T)
+    (J : V →L[ℝ] E) (L : V →L[ℝ] V) (B : V →L[ℝ] V →L[ℝ] ℝ)
+    (hBdef : ∀ v w, B v w = -inner ℝ (J v) (J (L w)))
+    (hB : B.flip = B) (hBpos : ∀ v, 0 ≤ B v v)
+    (S : ℝ → V →L[ℝ] V) (hSc : ContinuousOn S (Icc (0 : ℝ) T))
+    (F₀ : ℝ → V →L[ℝ] V →L[ℝ] ℝ)
+    (hF₀ : ∀ y z, AEStronglyMeasurable (fun t => F₀ t y z) (timeMeasure T))
+    (C₀ : ℝ) (hF₀b : ∀ t, ‖F₀ t‖ ≤ C₀)
+    (ζ : ℝ → ℝ) (K : ℝ≥0) (hζsmooth : ContDiff ℝ 1 ζ)
+    (hζ : MemLp ζ ∞ volume) (hζpos : ∀ᵐ t ∂volume, 0 ≤ ζ t)
+    (hζlip : LipschitzWith K ζ)
+    (hid : ∀ s : ℝ,
+      let U : ℝ → V := (Icc (0 : ℝ) T).indicator u
+      let W : ℝ → V := fun t => steklovAverage s U t
+      let Q : ℝ → V := fun t => s⁻¹ • (U (t + s) - U t)
+      (∫ t, inner ℝ (J (u t))
+        (J (L (_root_.deriv ζ t • W t + ζ t • Q t))) ∂timeMeasure T) +
+        (∫ t, F₀ t (u t) (S t (L (ζ t • W t))) ∂timeMeasure T) = 0) :
+    (∫ t, ζ t * F₀ t (u t) (S t (L (u t))) ∂timeMeasure T) ≤
+      (3 * (K : ℝ) / 2) * ∫ t, B (u t) (u t) ∂timeMeasure T := by
+  let : NormedAddCommGroup (V →L[ℝ] V) :=
+    ContinuousLinearMap.toNormedAddCommGroup
+  obtain ⟨CS, hCS⟩ := isCompact_Icc.exists_bound_of_continuousOn hSc
+  let F : ℝ → V →L[ℝ] V →L[ℝ] ℝ :=
+    fun t => (F₀ t).bilinearComp (ContinuousLinearMap.id ℝ _) ((S t).comp L)
+  have hF : ∀ y z, AEStronglyMeasurable (fun t => F t y z) (timeMeasure T) := by
+    intro y z
+    apply DifferentialGeometry.Analysis.Parabolic.TimeSobolev.AEStronglyMeasurable.clm_apply_of_apply_aestronglyMeasurable
+      (fun t => F₀ t y) (hF₀ y) (fun t => S t (L z))
+    exact (memLp_of_continuousOn (hSc.clm_apply continuousOn_const)).aestronglyMeasurable
+  have hFb : ∀ᵐ t ∂timeMeasure T, ‖F t‖ ≤ max C₀ 0 * (max CS 0 * ‖L‖) := by
+    filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
+    dsimp only [F]
+    rw [ContinuousLinearMap.bilinearComp, ContinuousLinearMap.comp_id, ContinuousLinearMap.opNorm_flip]
+    calc
+      _ ≤ ‖(F₀ t).flip‖ * ‖(S t).comp L‖ := ((F₀ t).flip).opNorm_comp_le _
+      _ = ‖F₀ t‖ * ‖(S t).comp L‖ := by rw [ContinuousLinearMap.opNorm_flip]
+      _ ≤ max C₀ 0 * (max CS 0 * ‖L‖) := by
+        apply mul_le_mul ((hF₀b t).trans (le_max_left _ _)) _ (norm_nonneg _) (le_max_right _ _)
+        exact ((S t).opNorm_comp_le L).trans
+          (mul_le_mul_of_nonneg_right ((hCS t ht).trans (le_max_left _ _)) (norm_nonneg _))
+  apply u.integral_mul_bilinear_le_of_cutoff_steklov_identity F hF hFb B hB hBpos
+    hζsmooth hζ hζpos hζlip
+  intro s hs
+  let U : ℝ → V := (Icc (0 : ℝ) T).indicator u
+  let W : ℝ → V := fun t => steklovAverage s U t
+  let Q : ℝ → V := fun t => s⁻¹ • (U (t + s) - U t)
+  have hW : MemLp W 2 (timeMeasure T) :=
+    (memLp_congr_ae (timeL2.coeFn_steklovAverage s u)).mp (Lp.memLp (u.steklovAverage s))
+  have hU : MemLp U 2 volume :=
+    (memLp_indicator_iff_restrict measurableSet_Icc).mpr (Lp.memLp u)
+  have hQ : MemLp Q 2 (timeMeasure T) :=
+    (((hU.comp_measurePreserving (measurePreserving_add_right volume s)).sub hU).const_smul s⁻¹).restrict _
+  exact integral_bilinear_eq_of_pairing_identity J L B hBdef
+    F₀ S (fun t => u t) W Q ζ (_root_.deriv ζ) (Lp.memLp u) hW hQ
+    (hζ.restrict (Icc (0 : ℝ) T))
+    (memLp_top_of_bound hζsmooth.continuous_deriv_one.aestronglyMeasurable K
+      (Eventually.of_forall fun _ => norm_deriv_le_of_lipschitz hζlip)) (hid s)
+
 theorem IsWeakEvolutionSolution.integral_cutoff_volumeDensity_test_le
     {q : SmoothRiemannianMetric I_hs M}
     {D : RealTimeInterval}
@@ -76,14 +176,11 @@ theorem IsWeakEvolutionSolution.integral_cutoff_volumeDensity_test_le
     hu.integral_cutoff_steklovAverage_test_volumeDensity_swap hXcont hacont
   refine ⟨Cg, Cv, hCg, hequiv, hCv0, hCvtop, hvol, ?_⟩
   intro L B hB hBpos ζ K hζsmooth hζ hζpos hζlip hζ0 hζT
-  let : NormedAddCommGroup (V →L[ℝ] V) :=
-    ContinuousLinearMap.toNormedAddCommGroup
   let S : ℝ → V →L[ℝ] V := fun t =>
     smoothMulH1ComplDirichlet q (riemannianVolumeDensitySmoothMap (G.metric t) q)
   have hSc : ContinuousOn S (Icc (0 : ℝ) T) :=
     ((contDiffOn_one_smoothMulH1ComplDirichlet q _ D.regular_isOpen
       (riemannianVolumeDensity_swap_contMDiffOn_of_metricFamilySmoothOn hG q)).mono hreg).continuousOn
-  obtain ⟨CS, hCS⟩ := isCompact_Icc.exists_bound_of_continuousOn hSc
   let F₀ := dirichletWeakFormComplOnIco G.metric X a Bx hX
     hCg hequiv Cv hCv0 hCvtop hvol
   have hF₀ : ∀ y z, AEStronglyMeasurable (fun t => F₀ t y z) (timeMeasure T) :=
@@ -98,80 +195,10 @@ theorem IsWeakEvolutionSolution.integral_cutoff_volumeDensity_test_le
   have hF₀b (t : ℝ) : ‖F₀ t‖ ≤ C₀ :=
     norm_dirichletWeakFormComplOnIco_le G.metric X a Ca Bx hCa0 ha hX
       hCg hequiv Cv hCv0 hCvtop hvol t
-  let F : ℝ → V →L[ℝ] V →L[ℝ] ℝ :=
-    fun t => (F₀ t).bilinearComp (ContinuousLinearMap.id ℝ _) ((S t).comp L)
-  have hF : ∀ y z, AEStronglyMeasurable (fun t => F t y z) (timeMeasure T) := by
-    intro y z
-    apply DifferentialGeometry.Analysis.Parabolic.TimeSobolev.AEStronglyMeasurable.clm_apply_of_apply_aestronglyMeasurable
-      (fun t => F₀ t y) (hF₀ y) (fun t => S t (L z))
-    exact (memLp_of_continuousOn (hSc.clm_apply continuousOn_const)).aestronglyMeasurable
-  have hFb : ∀ᵐ t ∂timeMeasure T, ‖F t‖ ≤ max C₀ 0 * (max CS 0 * ‖L‖) := by
-    filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
-    dsimp only [F]
-    rw [ContinuousLinearMap.bilinearComp, ContinuousLinearMap.comp_id, ContinuousLinearMap.opNorm_flip]
-    calc
-      _ ≤ ‖(F₀ t).flip‖ * ‖(S t).comp L‖ := ((F₀ t).flip).opNorm_comp_le _
-      _ = ‖F₀ t‖ * ‖(S t).comp L‖ := by rw [ContinuousLinearMap.opNorm_flip]
-      _ ≤ max C₀ 0 * (max CS 0 * ‖L‖) := by
-        apply mul_le_mul ((hF₀b t).trans (le_max_left _ _)) _ (norm_nonneg _) (le_max_right _ _)
-        exact ((S t).opNorm_comp_le L).trans
-          (mul_le_mul_of_nonneg_right ((hCS t ht).trans (le_max_left _ _)) (norm_nonneg _))
-  apply u.integral_mul_bilinear_le_of_cutoff_steklov_identity F hF hFb B hB hBpos
-    hζsmooth hζ hζpos hζlip
-  intro s hs
-  let U : ℝ → V := (Icc (0 : ℝ) T).indicator u
-  let W : ℝ → V := fun t => steklovAverage s U t
-  let Q : ℝ → V := fun t => s⁻¹ • (U (t + s) - U t)
-  have hW : MemLp W 2 (timeMeasure T) :=
-    (memLp_congr_ae (timeL2.coeFn_steklovAverage s u)).mp (Lp.memLp (u.steklovAverage s))
-  have hU : MemLp U 2 volume :=
-    (memLp_indicator_iff_restrict measurableSet_Icc).mpr (Lp.memLp u)
-  have hQ : MemLp Q 2 (timeMeasure T) :=
-    (((hU.comp_measurePreserving (measurePreserving_add_right volume s)).sub hU).const_smul s⁻¹).restrict _
-  have hintB (v : ℝ → V) (hv : MemLp v 2 (timeMeasure T)) :
-      Integrable (fun t => B (u t) (v t)) (timeMeasure T) :=
-    MeasureTheory.integrable_bilinear_of_apply_aestronglyMeasurable (fun _ => B)
-      (fun _ _ => aestronglyMeasurable_const) (Eventually.of_forall fun _ => le_rfl) (Lp.memLp u) hv
-  have hβ : MemLp (_root_.deriv ζ) ∞ (timeMeasure T) :=
-    memLp_top_of_bound hζsmooth.continuous_deriv_one.aestronglyMeasurable K
-      (Eventually.of_forall fun _ => norm_deriv_le_of_lipschitz hζlip)
-  have hI₁ := (hintB W hW).mul_of_top_right hβ
-  have hI₂ := (hintB Q hQ).mul_of_top_right (hζ.restrict (Icc (0 : ℝ) T))
-  have hI₁p : Integrable (fun t => _root_.deriv ζ t * B (u t) (W t)) (timeMeasure T) :=
-    hI₁.congr (Eventually.of_forall fun _ => rfl)
-  have hI₂p : Integrable (fun t => ζ t * B (u t) (Q t)) (timeMeasure T) :=
-    hI₂.congr (Eventually.of_forall fun _ => rfl)
-  have hpair (t : ℝ) : inner ℝ (J (u t))
-      (J (L (_root_.deriv ζ t • W t + ζ t • Q t))) =
-      -(_root_.deriv ζ t * B (u t) (W t) + ζ t * B (u t) (Q t)) := by
-    change inner ℝ (J (u t))
-      (J (L (_root_.deriv ζ t • W t + ζ t • Q t))) =
-      -(_root_.deriv ζ t * -inner ℝ (J (u t))
-        (J (L (W t))) + ζ t * -inner ℝ (J (u t))
-        (J (L (Q t))))
-    simp only [map_add, map_smul, inner_add_right, inner_smul_right, mul_neg,
-      ← neg_add, neg_neg]
-  have h := htest L s ζ hζsmooth.contDiffOn hζ0 hζT
-  have htime : (∫ t, inner ℝ (J (u t))
-      (J (L (_root_.deriv ζ t • W t + ζ t • Q t))) ∂timeMeasure T) =
-      -((∫ t, _root_.deriv ζ t * B (u t) (W t) ∂timeMeasure T) +
-        ∫ t, ζ t * B (u t) (Q t) ∂timeMeasure T) := by
-    rw [← integral_add hI₁p hI₂p, ← integral_neg]
-    exact integral_congr_ae (Eventually.of_forall hpair)
-  have hspace : (∫ t, F₀ t (u t) (S t (L (ζ t • W t))) ∂timeMeasure T) =
-      ∫ t, ζ t * F t (u t) (W t) ∂timeMeasure T := by
-    apply integral_congr_ae
-    filter_upwards [] with t
-    simp only [map_smul, smul_eq_mul, F, ContinuousLinearMap.bilinearComp_apply,
-      ContinuousLinearMap.id_apply, ContinuousLinearMap.comp_apply]
-  change (∫ t, inner ℝ (J (u t))
-      (J (L (_root_.deriv ζ t • W t + ζ t • Q t))) ∂timeMeasure T) +
-      (∫ t, F₀ t (u t) (S t (L (ζ t • W t))) ∂timeMeasure T) = 0 at h
-  rw [htime, hspace] at h
-  change (∫ t, ζ t * F t (u t) (W t) ∂timeMeasure T) =
-    (∫ t, _root_.deriv ζ t * B (u t) (W t) ∂timeMeasure T) +
-      ∫ t, ζ t * B (u t) (Q t) ∂timeMeasure T
-  exact sub_eq_zero.mp ((sub_eq_add_neg _ _).trans ((add_comm _ _).trans h))
+  apply integral_cutoff_le_of_pairing_identity u J L B (fun _ _ => rfl) hB hBpos
+    S hSc F₀ hF₀ C₀ hF₀b ζ K hζsmooth hζ hζpos hζlip
+  intro s
+  exact htest L s ζ hζsmooth.contDiffOn hζ0 hζT
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet
 

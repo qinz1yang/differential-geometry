@@ -200,6 +200,46 @@ private lemma gradOrder_one_l2Norm_le
     exact Real.sqrt_le_sqrt (hgrad1 2 U)
   exact hsqrt.trans (sqrt_mul_le_add_of_nonneg ha hb)
 
+private lemma garding_sum_range_mono {f : ℕ → ℝ} (hf : ∀ i, 0 ≤ f i)
+    {a b : ℕ} (hab : a ≤ b) :
+    (∑ i ∈ Finset.range a, f i) ≤ ∑ i ∈ Finset.range b, f i := by
+  exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono hab)
+    (fun i _ _ => hf i)
+
+private lemma garding_lt_add_two (m : ℕ) : m < m + 2 := by
+  omega
+
+private lemma garding_half_range_mono (i m : ℕ) (hi : i < m + 2) :
+    (i + 1) / 2 + 1 ≤ ((m + 2) + 1) / 2 + 1 := by
+  omega
+
+private lemma garding_half_range_shift (m : ℕ) :
+    (m + 1) / 2 + 1 + 1 = ((m + 2) + 1) / 2 + 1 := by
+  omega
+
+private lemma garding_half_range_le (j k : ℕ) (hj : j < 2 * k + 1) :
+    (j + 1) / 2 + 1 ≤ k + 1 := by
+  omega
+
+private lemma garding_sum_shift_le {f : ℕ → ℝ} (hf : ∀ i, 0 ≤ f i) (n : ℕ) :
+    (∑ i ∈ Finset.range n, f (i + 1)) ≤ ∑ i ∈ Finset.range (n + 1), f i := by
+  rw [Finset.sum_range_succ']
+  exact le_add_of_nonneg_right (hf 0)
+
+private lemma garding_sqrt_bound {a x y z : ℝ} (ha : 0 ≤ a)
+    (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z)
+    (h : x ^ 2 ≤ a * (y ^ 2 + z ^ 2)) :
+    x ≤ Real.sqrt a * (y + z) := by
+  rw [← Real.sqrt_sq hx]
+  calc Real.sqrt (x ^ 2)
+      ≤ Real.sqrt (a * (y ^ 2 + z ^ 2)) := Real.sqrt_le_sqrt h
+    _ = Real.sqrt a * Real.sqrt (y ^ 2 + z ^ 2) := Real.sqrt_mul ha _
+    _ ≤ Real.sqrt a * (y + z) := by
+      apply mul_le_mul_of_nonneg_left _ (Real.sqrt_nonneg _)
+      rw [← Real.sqrt_sq (add_nonneg hy hz)]
+      apply Real.sqrt_le_sqrt
+      nlinarith only [mul_nonneg hy hz]
+
 omit [CompactSpace M] in
 private lemma gradOrder_l2Norm_le_lapIter_sum
     (g : SmoothRiemannianMetric I M) (Cg Cc : ℝ)
@@ -252,18 +292,8 @@ private lemma gradOrder_l2Norm_le_lapIter_sum
         have hnHess_nn : 0 ≤ nHess := norm_nonneg _
         have hnLapS_nn : 0 ≤ nLapS := norm_nonneg _
         have hnS_nn : 0 ≤ nS := norm_nonneg _
-        have hgard_fp : nHess ≤ sg * (nLapS + nS) := by
-          rw [hsg_def]
-          rw [← Real.sqrt_sq hnHess_nn]
-          calc Real.sqrt (nHess ^ 2)
-              ≤ Real.sqrt (Cg * (nLapS ^ 2 + nS ^ 2)) := Real.sqrt_le_sqrt hgard2
-            _ = Real.sqrt Cg * Real.sqrt (nLapS ^ 2 + nS ^ 2) := by
-                  rw [Real.sqrt_mul hCg]
-            _ ≤ Real.sqrt Cg * (nLapS + nS) := by
-                  apply mul_le_mul_of_nonneg_left _ (Real.sqrt_nonneg _)
-                  rw [← Real.sqrt_sq (add_nonneg hnLapS_nn hnS_nn)]
-                  apply Real.sqrt_le_sqrt
-                  nlinarith only [mul_nonneg hnLapS_nn hnS_nn]
+        have hgard_fp : nHess ≤ sg * (nLapS + nS) :=
+          garding_sqrt_bound hCg hnHess_nn hnLapS_nn hnS_nn hgard2
         have hΔS_eq : rawTensorConnLapSmooth (I := I) g 0 (2 + m) S =
             rawTensorConnLapSmooth (I := I) g 0 (2 + m) (iteratedCovGrad g 0 2 m U) := by
           rw [hS_def]
@@ -290,7 +320,7 @@ private lemma gradOrder_l2Norm_le_lapIter_sum
               ‖rawTensorConnLapIter (I := I) g 0 2 i
                 (rawTensorConnLapSmooth (I := I) g 0 2 U)‖ := by
           rw [hDefM_def]
-          exact ih m (by omega) (rawTensorConnLapSmooth (I := I) g 0 2 U)
+          exact ih m (garding_lt_add_two m) (rawTensorConnLapSmooth (I := I) g 0 2 U)
         have hlapiter_shift : ∀ i,
             rawTensorConnLapIter (I := I) g 0 2 i
                 (rawTensorConnLapSmooth (I := I) g 0 2 U) =
@@ -323,30 +353,22 @@ private lemma gradOrder_l2Norm_le_lapIter_sum
             apply Finset.sum_congr rfl
             intro i _; rw [hlapiter_shift i]
           rw [hrw]
-          have hshift : ∑ i ∈ Finset.range ((m + 1) / 2 + 1),
-                ‖rawTensorConnLapIter (I := I) g 0 2 (i + 1) U‖ =
-              ∑ i ∈ Finset.Ico 1 ((m + 1) / 2 + 2),
+          calc
+            (∑ i ∈ Finset.range ((m + 1) / 2 + 1),
+                ‖rawTensorConnLapIter (I := I) g 0 2 (i + 1) U‖)
+                ≤ ∑ i ∈ Finset.range ((m + 1) / 2 + 1 + 1),
+                    ‖rawTensorConnLapIter (I := I) g 0 2 i U‖ :=
+              garding_sum_shift_le
+                (f := fun i => ‖rawTensorConnLapIter (I := I) g 0 2 i U‖)
+                (fun i => norm_nonneg _) _
+            _ = ∑ i ∈ Finset.range Rfull,
                 ‖rawTensorConnLapIter (I := I) g 0 2 i U‖ := by
-            rw [Finset.sum_Ico_eq_sum_range]
-            apply Finset.sum_congr (by norm_num) (fun i _ => by
-              simp only [Nat.add_comm])
-          rw [hshift]
-          apply Finset.sum_le_sum_of_subset_of_nonneg
-          · intro x hx
-            rw [Finset.mem_Ico] at hx
-            rw [Finset.mem_range]
-            rw [hRfull_def]; omega
-          · intro i _ _; exact norm_nonneg _
+              rw [garding_half_range_shift m]
         have hlow_sub_le_full : ∀ i, i < m + 2 →
             ∑ j ∈ Finset.range ((i + 1) / 2 + 1),
-                ‖rawTensorConnLapIter (I := I) g 0 2 j U‖ ≤ Sfull := by
-          intro i hi
-          rw [hSfull_def]
-          apply Finset.sum_le_sum_of_subset_of_nonneg
-          · intro x hx
-            rw [Finset.mem_range] at hx ⊢
-            rw [hRfull_def]; omega
-          · intro j _ _; exact norm_nonneg _
+                ‖rawTensorConnLapIter (I := I) g 0 2 j U‖ ≤ Sfull :=
+          fun i hi => garding_sum_range_mono (fun j => norm_nonneg _)
+            (garding_half_range_mono i m hi)
         have hnLapS_le :
             nLapS ≤ B m * Sfull
               + Cc * ∑ i ∈ Finset.range (m + 2), ‖iteratedCovGrad g 0 2 i U‖ := by
@@ -379,9 +401,9 @@ private lemma gradOrder_l2Norm_le_lapIter_sum
           rw [hnS_def, hS_def]
           calc ‖iteratedCovGrad g 0 2 m U‖
               ≤ B m * ∑ j ∈ Finset.range ((m + 1) / 2 + 1),
-                  ‖rawTensorConnLapIter (I := I) g 0 2 j U‖ := ih m (by omega) U
+                  ‖rawTensorConnLapIter (I := I) g 0 2 j U‖ := ih m (garding_lt_add_two m) U
             _ ≤ B m * Sfull :=
-                mul_le_mul_of_nonneg_left (hlow_sub_le_full m (by omega)) (hB_nn m)
+                mul_le_mul_of_nonneg_left (hlow_sub_le_full m (garding_lt_add_two m)) (hB_nn m)
         have hcombine : nLapS + nS ≤
             (B m + Cc * (∑ i ∈ Finset.range (m + 2), B i) + B m) * Sfull := by
           have h1 : nLapS ≤ B m * Sfull + Cc * ((∑ i ∈ Finset.range (m + 2), B i) * Sfull) := by
@@ -456,13 +478,8 @@ theorem allOrder_covGrad_l2Norm_le_lapIter_sum
     intro j hj
     rw [Finset.mem_range] at hj
     have hsub_le : ∑ i ∈ Finset.range ((j + 1) / 2 + 1),
-          ‖rawTensorConnLapIter (I := I) g 0 2 i T‖ ≤ Sk := by
-      rw [hSk_def]
-      apply Finset.sum_le_sum_of_subset_of_nonneg
-      · intro x hx
-        rw [Finset.mem_range] at hx ⊢
-        omega
-      · intro i _ _; exact norm_nonneg _
+          ‖rawTensorConnLapIter (I := I) g 0 2 i T‖ ≤ Sk :=
+      garding_sum_range_mono (fun i => norm_nonneg _) (garding_half_range_le j k hj)
     calc ‖iteratedCovGrad g 0 2 j T‖
         ≤ Cmix j * ∑ i ∈ Finset.range ((j + 1) / 2 + 1),
             ‖rawTensorConnLapIter (I := I) g 0 2 i T‖ := hmix j T

@@ -138,51 +138,57 @@ theorem exists_boundaryEarlyChoices_staged_BSTD1 (K : ℕ) (hK : 10 ≤ K) (A : 
     ∃ E : BoundaryEarlyChoices_BSTD1 K hK A hA, E.ϑ = ϑ ∧ E.c₃ = c₃ ∧ E.Pstar = Pstar ∧ E.N = N ∧
       ∃ P : C14PreFinal, P.toC14Tol = t ∧ Rq.toC14.Meets P ∧ 3 * P.βc ≤ P.β 2 ∧
         E.toBoundaryEarlyParams_BSTD1 = P.toBdryParams_BSTD1 := by
-  obtain ⟨a₂, ha₂e⟩ : ∃ a₂ : ℝ, (bdryThresholds_BSTD1 K hK A hA).a₂ = a₂ := ⟨_, rfl⟩
-  have ha₂ : 0 < a₂ := ha₂e ▸ (bdryThresholds_BSTD1 K hK A hA).a₂_pos
-  have h0 := (bdryThresholds_BSTD1 K hK A hA).chain_BSTD1
-  rw [ha₂e] at h0
-  obtain ⟨p1, rfl, rfl, h1γ, e1, h⟩ :=
-    c14_stage_circ_FAM2b t ha₂ ((Rq.withBdryCaps_BSTG (ϑ 2) (hϑ 2)).γ_pos t) h0
+  let Θ := bdryThresholds_BSTD1 K hK A hA
+  let RqB := Rq.withBdryCaps_BSTG (ϑ 2) (hϑ 2)
+  have ha₂ : 0 < Θ.a₂ := Θ.a₂_pos
+  have h0 := Θ.chain_BSTD1
+  obtain ⟨p1, rfl, h1a, h1γ, e1, h⟩ :=
+    c14_stage_circ_FAM2b t ha₂ (RqB.γ_pos t) h0
   obtain ⟨p2, rfl, h2βc, h2γc, e2σ, e2Δ, h⟩ := c14_stage_collar_STG p1
-    (fun g => min ((Rq.withBdryCaps_BSTG (ϑ 2) (hϑ 2)).βc g.toC14PreCirc)
-      (c14β₂Value_STG (Rq.withBdryCaps_BSTG (ϑ 2) (hϑ 2)) g / 3))
-    (fun g => lt_min ((Rq.withBdryCaps_BSTG (ϑ 2) (hϑ 2)).βc_pos _)
+    (fun g => min (RqB.βc g.toC14PreCirc)
+      (c14β₂Value_STG RqB g / 3))
+    (fun g => lt_min (RqB.βc_pos _)
       (div_pos (c14β₂Value_pos_STG _ g) zero_lt_three))
-    ((Rq.withBdryCaps_BSTG (ϑ 2) (hϑ 2)).γc_pos p1) h
-  have h2 : p2.βc ≤ min p2.β₀ (min ((Rq.withBdryCaps_BSTG (ϑ 2) (hϑ 2)).β₂ p2.toGc_STG)
+    (RqB.γc_pos p1) h
+  have h2 : p2.βc ≤ min p2.β₀ (min (RqB.β₂ p2.toGc_STG)
       (min (1 / 10000000) (p2.γT / 20))) / 3 :=
     h2βc.trans (min_le_right _ _)
   obtain ⟨p3, rfl, h3β₂, h3v, h⟩ :=
-    c14_stage_excl_STG p2 ((Rq.withBdryCaps_BSTG (ϑ 2) (hϑ 2)).β₂_pos p2.toGc_STG) h
+    c14_stage_excl_STG p2 (RqB.β₂_pos p2.toGc_STG) h
   have h3βc : 3 * p3.βc ≤ p3.β₂ := by
     rw [h3v]
-    linarith
+    linarith only [h2]
   obtain ⟨p4, rfl, h4Δ, e4τ, e4bc, h⟩ :=
-    c14_stage_scale_FAM2b p3 ((Rq.withBdryCaps_BSTG (ϑ 2) (hϑ 2)).Δ p3) h
+    c14_stage_scale_FAM2b p3 (RqB.Δ p3) h
   obtain ⟨p5, rfl, h5σc, h5ε, h5μ, h5τ, h5s, h5b', h5s', e5a, e5b, h⟩ := c14_stage_edge_FAM2b p4
-    ((Rq.withBdryCaps_BSTG (ϑ 2) (hϑ 2)).σc_pos p4) ((Rq.withBdryCaps_BSTG (ϑ 2) (hϑ 2)).ε_pos p4)
-    ((Rq.withBdryCaps_BSTG (ϑ 2) (hϑ 2)).μ_pos p4) ((Rq.withBdryCaps_BSTG (ϑ 2) (hϑ 2)).τ_pos p4)
-    ((Rq.withBdryCaps_BSTG (ϑ 2) (hϑ 2)).s_pos p4) ((Rq.withBdryCaps_BSTG (ϑ 2) (hϑ 2)).b'_pos p4)
-    ((Rq.withBdryCaps_BSTG (ϑ 2) (hϑ 2)).s'_pos p4) h
+    (RqB.σc_pos p4) (RqB.ε_pos p4)
+    (RqB.μ_pos p4) (RqB.τ_pos p4)
+    (RqB.s_pos p4) (RqB.b'_pos p4)
+    (RqB.s'_pos p4)
+    (fun σc ε μ τ hσc hσcle hσclt hε hεlt hμ hμle hτ hτle hτsqrt hεle8 hμle8
+      s b' s' hs hslt hsb' hss' hb' hs' hb'τ hs'τ => by
+      obtain ⟨a₀, b₁, ha₀, hb₁, hσ⟩ := h σc ε μ τ hσc hσcle hσclt hε hεlt hμ hμle
+        hτ hτle hτsqrt hεle8 hμle8 s b' s' hs hslt hsb' hss' hb' hs' hb'τ hs'τ
+      exact ⟨a₀, b₁, ha₀, hb₁, fun σ hσpos hσa₂ hσthr hσa₀ =>
+        hσ σ hσpos (hσa₂.trans_eq h1a) hσthr hσa₀⟩)
   obtain ⟨p6, rfl, h6Λ, e6w, h⟩ :=
-    c14_stage_lip_FAM2b p5 ((Rq.withBdryCaps_BSTG (ϑ 2) (hϑ 2)).Λ_pos p5) h
+    c14_stage_lip_FAM2b p5 (RqB.Λ_pos p5) h
   obtain ⟨p7, rfl, h7w, e7bd, h⟩ :=
-    c14_stage_vol_FAM2b p6 ((Rq.withBdryCaps_BSTG (ϑ 2) (hϑ 2)).w_pos p6) h
+    c14_stage_vol_FAM2b p6 (RqB.w_pos p6) h
   obtain ⟨p8, rfl, h8b, h⟩ :=
-    c14_stage_split_FAM2b p7 ((Rq.withBdryCaps_BSTG (ϑ 2) (hϑ 2)).b_pos p7) h
+    c14_stage_split_FAM2b p7 (RqB.b_pos p7) h
   obtain ⟨p9, rfl, h9σs, h9vs, e9b, h⟩ := c14_stage_slim_FAM2b p8
-    ((Rq.withBdryCaps_BSTG (ϑ 2) (hϑ 2)).σs_pos p8) ((Rq.withBdryCaps_BSTG (ϑ 2) (hϑ 2)).vs_pos p8)
+    (RqB.σs_pos p8) (RqB.vs_pos p8)
     h
   obtain ⟨p10, rfl, h10ζ, h10β, h⟩ := c14_stage_beta_FAM2b p9
-    ((Rq.withBdryCaps_BSTG (ϑ 2) (hϑ 2)).ζ_pos p9) ((Rq.withBdryCaps_BSTG (ϑ 2) (hϑ 2)).β₁_pos p9)
+    (RqB.ζ_pos p9) (RqB.β₁_pos p9)
     h
   obtain ⟨p11, rfl, h11cap, e11r, e11d, e11z⟩ :=
-    c14_stage_zero_dep_BSTD1 p10 ((Rq.withBdryCaps_BSTG (ϑ 2) (hϑ 2)).cap_pos p10) h
+    c14_stage_zero_dep_BSTD1 p10 (RqB.cap_pos p10) h
   obtain ⟨P, rfl, h12T, h12e, -⟩ := c14_stage_final_FAM2b p11
-    ((Rq.withBdryCaps_BSTG (ϑ 2) (hϑ 2)).T p11) ((Rq.withBdryCaps_BSTG (ϑ 2) (hϑ 2)).e_pos p11)
+    (RqB.T p11) (RqB.e_pos p11)
     (Q := fun _ _ => True) (fun _ _ _ _ _ _ => trivial)
-  have hM : (Rq.withBdryCaps_BSTG (ϑ 2) (hϑ 2)).toC14.Meets P :=
+  have hM : RqB.toC14.Meets P :=
     ⟨h1γ, h2γc, h2βc.trans (min_le_left _ _), h3β₂, h4Δ, h5σc, h5ε, h5μ, h5τ, h5s, h5b', h5s',
       h6Λ, h7w, h8b, h9σs, h9vs, h10ζ, h10β, h11cap, h12T, h12e⟩
   obtain ⟨hMR, hw2, hvs8⟩ := C14StagedRequestsSTG.meets_of_withBdryCaps_BSTG hM
@@ -221,7 +227,7 @@ theorem exists_boundaryEarlyChoices_staged_BSTD1 (K : ℕ) (hK : 10 ≤ K) (A : 
             b'_lt_τ := P.b'_lt_τ
             s'_lt_τ := P.s'_lt_τ
             σ_pos := P.σ_pos
-            σ_le_a₂ := P.σ_le_a₂.trans_eq ha₂e.symm
+            σ_le_a₂ := P.σ_le_a₂.trans_eq h1a
             σ_le_thr := P.σ_le_thr
             σ_le_a₀ := P.σ_le_a₀.trans_eq e5a
             Λ_pos := P.Λ_pos
@@ -264,7 +270,7 @@ theorem exists_boundaryEarlyChoices_staged_BSTD1 (K : ℕ) (hK : 10 ≤ K) (A : 
             N := N
             N_ge := hN
             w_lt_cap := hw2.trans_lt (half_lt_self hcap)
-            vs_lt_ϑ := hvs8.trans_lt (by linarith) }, rfl, rfl, rfl, rfl, P, rfl, hMR,
+            vs_lt_ϑ := hvs8.trans_lt (by linarith only [hϑ2]) }, rfl, rfl, rfl, rfl, P, rfl, hMR,
     by rw [P.β_two]; exact h3βc, rfl⟩
 
 /-- **Consumer: the staged boundary assignment through the export** (lane BSTG G1's statement with

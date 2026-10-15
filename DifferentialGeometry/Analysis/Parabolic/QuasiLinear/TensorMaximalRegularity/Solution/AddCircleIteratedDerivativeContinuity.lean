@@ -256,21 +256,20 @@ theorem exists_continuousOn_representative_of_iteratedParameterDerivative_forcin
     have hi := congrArg (fun z => z i) (hvlo t ht)
     simpa only [K₂, ContinuousLinearMap.piLpMap_apply,
       ← tensorHsInclusion_trans_apply] using hi
-  have hcompat (t : ℝ) (ht : t ∈ Icc 0 T) (i : ι) :
-      tensorHsInclusion (by norm_num : ((0 : ℕ) : ℝ) ≤ ((0 + 1 : ℕ) : ℝ))
-        (AddCircle.iteratedParameterDerivativeHs g (0 + 1) m (K₁ (u t) i)) =
-      tensorHsInclusion (by norm_num : ((0 : ℕ) : ℝ) ≤ ((0 + 2 : ℕ) : ℝ)) (K₂ (v t) i) := by
-    let D : PiLp 2 (fun _ : ι => TensorHs g 0 0 (m : ℝ)) →L[ℝ]
-        PiLp 2 (fun _ : ι => TensorHs g 0 0 ((0 : ℕ) : ℝ)) :=
-      ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-        (AddCircle.iteratedParameterDerivativeHs g 0 m).comp
-          (tensorHsInclusion (g := g) (r := 0) (s := 0)
-            (by push_cast; linarith : ((0 + m : ℕ) : ℝ) ≤ (m : ℝ))))
-    let J : PiLp 2 (fun _ : ι => TensorHs g 0 0 (1 : ℝ)) →L[ℝ]
-        PiLp 2 (fun _ : ι => TensorHs g 0 0 ((0 : ℕ) : ℝ)) :=
-      ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-        tensorHsInclusion (g := g) (r := 0) (s := 0)
-          (by norm_num : ((0 : ℕ) : ℝ) ≤ (1 : ℝ)))
+  let D : PiLp 2 (fun _ : ι => TensorHs g 0 0 (m : ℝ)) →L[ℝ]
+      PiLp 2 (fun _ : ι => TensorHs g 0 0 ((0 : ℕ) : ℝ)) :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+      (AddCircle.iteratedParameterDerivativeHs g 0 m).comp
+        (tensorHsInclusion (g := g) (r := 0) (s := 0)
+          (by push_cast; linarith : ((0 + m : ℕ) : ℝ) ≤ (m : ℝ))))
+  let J : PiLp 2 (fun _ : ι => TensorHs g 0 0 (1 : ℝ)) →L[ℝ]
+      PiLp 2 (fun _ : ι => TensorHs g 0 0 ((0 : ℕ) : ℝ)) :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+      tensorHsInclusion (g := g) (r := 0) (s := 0)
+        (by norm_num : ((0 : ℕ) : ℝ) ≤ (1 : ℝ)))
+  have hmap (t : ℝ) (ht : t ∈ Icc 0 T) :
+      D ((maximalRegularityDuhamelVectorMap hT 0 F).toFun t) =
+        J ((maximalRegularityDuhamelVectorMap hT 0 FH).toFun t) := by
     have hd : (maximalRegularityDuhamelVectorMap hT 0
         (iteratedParameterDerivativeDuhamelForcing g 0 m hT F)).toFun t =
         D ((maximalRegularityDuhamelVectorMap hT 0 F).toFun t) :=
@@ -284,10 +283,14 @@ theorem exists_continuousOn_representative_of_iteratedParameterDerivative_forcin
       simpa only [map_zero, J] using
         (maximalRegularityDuhamelVectorMap_toFun_tensorHsInclusion
           (by norm_num : ((0 : ℕ) : ℝ) ≤ (1 : ℝ)) hT hc 0 FH ht).symm
-    have hmap := hd.symm.trans (hforcing.trans hvmap)
+    exact hd.symm.trans (hforcing.trans hvmap)
+  have hcompat (t : ℝ) (ht : t ∈ Icc 0 T) (i : ι) :
+      tensorHsInclusion (by norm_num : ((0 : ℕ) : ℝ) ≤ ((0 + 1 : ℕ) : ℝ))
+        (AddCircle.iteratedParameterDerivativeHs g (0 + 1) m (K₁ (u t) i)) =
+      tensorHsInclusion (by norm_num : ((0 : ℕ) : ℝ) ≤ ((0 + 2 : ℕ) : ℝ)) (K₂ (v t) i) := by
     have hdi := congrArg (fun z => z i)
       ((congrArg D (hulo' t ht)).trans
-        (hmap.trans (congrArg J (hvlo' t ht)).symm))
+        ((hmap t ht).trans (congrArg J (hvlo' t ht)).symm))
     simp only [D, J, ContinuousLinearMap.comp_apply, ContinuousLinearMap.piLpMap_apply,
       ← tensorHsInclusion_trans_apply] at hdi
     have hcomm := AddCircle.iteratedParameterDerivativeHs_tensorHsInclusion g
@@ -318,9 +321,10 @@ theorem exists_continuousOn_representative_of_iteratedParameterDerivative_forcin
     apply tensorHsInclusion_injective (g := g) (r := 0) (s := 0)
       (by push_cast; linarith : ((0 + 1 + m : ℕ) : ℝ) ≤ (m : ℝ) + 2)
     have hi := congrArg (fun z => z i) (hWlo t hmem)
-    rw [ht] at hi
+    have hfield := congrArg
+      (fun z : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((m : ℝ) + 1)) => K₁ z i) ht
     simpa only [L, K₁, ContinuousLinearMap.piLpMap_apply,
-      ← tensorHsInclusion_trans_apply] using hi
+      ← tensorHsInclusion_trans_apply] using hi.trans hfield
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 

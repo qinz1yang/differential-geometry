@@ -127,33 +127,16 @@ private lemma chartChristoffelCorrectionWeak_ae_zero_off_support
           chartImagePOUTsupport (I := I) (M := M) α)]
       (fun _ : EuclN => (0 : ℝ)) := by
   classical
-  unfold chartChristoffelCorrectionWeak
-  have h_per_term : ∀ m : Fin (Module.finrank ℝ E),
-      (fun y : EuclN => chartChristoffel (I := I) g α k l m
-          ((toEuclidean (E := E)).symm y) *
-            chosenChartFirstWeakPartial (I := I) (M := M) (u_h := u_h) g α m y)
-        =ᵐ[(volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α \
-            chartImagePOUTsupport (I := I) (M := M) α)]
-      (fun _ : EuclN => (0 : ℝ)) := by
-    intro m
-    have h_partial_ae := chosenChartFirstWeakPartial_ae_zero_off_support
-      (I := I) (M := M) g α hu_h m
-    filter_upwards [h_partial_ae] with y hy
-    rw [hy, mul_zero]
-  have h_sum_ae : ∀ᵐ y ∂((volume : Measure EuclN).restrict
+  have h_all : ∀ᵐ y ∂((volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α \
           chartImagePOUTsupport (I := I) (M := M) α)),
       ∀ m : Fin (Module.finrank ℝ E),
-        chartChristoffel (I := I) g α k l m ((toEuclidean (E := E)).symm y) *
-          chosenChartFirstWeakPartial (I := I) (M := M) (u_h := u_h) g α m y = 0 := by
-    rw [ae_all_iff]
-    intro m
-    exact h_per_term m
-  filter_upwards [h_sum_ae] with y hy_all
-  refine Finset.sum_eq_zero ?_
-  intro m _
-  exact hy_all m
+        chosenChartFirstWeakPartial (I := I) (M := M) (u_h := u_h) g α m y = 0 :=
+    ae_all_iff.mpr fun m => chosenChartFirstWeakPartial_ae_zero_off_support
+      (I := I) (M := M) g α hu_h m
+  filter_upwards [h_all] with y hy_all
+  unfold chartChristoffelCorrectionWeak
+  exact Finset.sum_eq_zero fun m _ => by rw [hy_all m, mul_zero]
 
 private lemma chosenChartSecondWeakPartial_ae_zero_off_support
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -250,106 +233,33 @@ private lemma chartTensorPairingLocal_ae_eq_cutoff
                   (I := I) (M := M) g α φ i j y *
                 chartTensorWeakHessianRaw (I := I) (M := M) (u_h := u_h) g α k l y) := by
   classical
-  set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
-  set K : Set EuclN := chartImagePOUTsupport (I := I) (M := M) α with hK_def
-  set V : Set EuclN := Ω \ K with hV_def
+  set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α
+  set K : Set EuclN := chartImagePOUTsupport (I := I) (M := M) α
   have hΩ_meas : MeasurableSet Ω :=
     (chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet
-  have hK_compact : IsCompact K :=
-    chartImagePOUTsupport_isCompact (I := I) (M := M) α
-  have hK_meas : MeasurableSet K := hK_compact.isClosed.measurableSet
-  have hV_meas : MeasurableSet V := hΩ_meas.diff hK_meas
-  have h_pt_K : ∀ y ∈ K, ∀ i j k l : Fin (Module.finrank ℝ E),
-      invGramOnEuclid (I := I) g α i k y *
-          invGramOnEuclid (I := I) g α j l y *
-          chartHessianPhiOnEuclid (I := I) (M := M) g α φ i j y *
-          chartTensorWeakHessianRaw (I := I) (M := M) (u_h := u_h) g α k l y =
-        cutoffInvGram (I := I) (M := M) g α i k y *
-          cutoffInvGram (I := I) (M := M) g α j l y *
-          DifferentialGeometry.Analysis.Laplacian.HessianTensorChartSmooth.cutoffHessianPhiPub
-            (I := I) (M := M) g α φ i j y *
-          chartTensorWeakHessianRaw (I := I) (M := M) (u_h := u_h) g α k l y := by
-    intro y hy i j k l
-    have hη_one : chartCutoffα (I := I) (M := M) α y = 1 :=
-      chartCutoffα_eq_one_on_K (I := I) (M := M) α y hy
-    unfold cutoffInvGram
-      DifferentialGeometry.Analysis.Laplacian.HessianTensorChartSmooth.cutoffHessianPhiPub
-    rw [hη_one]; ring
+  have hV_meas : MeasurableSet (Ω \ K) := hΩ_meas.diff
+    (chartImagePOUTsupport_isCompact (I := I) (M := M) α).isClosed.measurableSet
   have hae_zero_all : ∀ᵐ y ∂(volume : Measure EuclN),
-      ∀ (k l : Fin (Module.finrank ℝ E)), y ∈ V →
-        chartTensorWeakHessianRaw (I := I) (M := M) (u_h := u_h) g α k l y = 0 := by
-    have h_pair_ae : ∀ (p : Fin (Module.finrank ℝ E) ×
-        Fin (Module.finrank ℝ E)),
-        ∀ᵐ y ∂(volume : Measure EuclN), y ∈ V →
-          chartTensorWeakHessianRaw (I := I) (M := M) (u_h := u_h) g α p.1 p.2 y = 0 := by
-      intro p
-      have h := chartTensorWeakHessianRaw_ae_zero_off_support
-        (I := I) (M := M) g α hu_h p.1 p.2
-      have := (ae_restrict_iff' hV_meas).mp h
-      filter_upwards [this] with y hy hyV
-      exact hy hyV
-    have h_all : ∀ᵐ y ∂(volume : Measure EuclN),
-        ∀ (p : Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E)),
-          y ∈ V →
-            chartTensorWeakHessianRaw (I := I) (M := M) (u_h := u_h) g α p.1 p.2 y = 0 :=
-      ae_all_iff.mpr h_pair_ae
-    filter_upwards [h_all] with y hy k l hyV
-    exact hy ⟨k, l⟩ hyV
+      ∀ k l : Fin (Module.finrank ℝ E), y ∈ Ω \ K →
+        chartTensorWeakHessianRaw (I := I) (M := M) (u_h := u_h) g α k l y = 0 :=
+    ae_all_iff.mpr fun k => ae_all_iff.mpr fun l =>
+      (ae_restrict_iff' hV_meas).mp
+        (chartTensorWeakHessianRaw_ae_zero_off_support
+          (I := I) (M := M) g α hu_h k l)
   refine (ae_restrict_iff' hΩ_meas).mpr ?_
   filter_upwards [hae_zero_all] with y hy_zeros hyΩ
+  rw [chartTensorPairingLocal_def]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  refine Finset.sum_congr rfl fun j _ => ?_
+  refine Finset.sum_congr rfl fun k _ => ?_
+  refine Finset.sum_congr rfl fun l _ => ?_
   by_cases hyK : y ∈ K
-  · rw [chartTensorPairingLocal_def]
-    refine Finset.sum_congr rfl ?_
-    intro i _
-    refine Finset.sum_congr rfl ?_
-    intro j _
-    refine Finset.sum_congr rfl ?_
-    intro k _
-    refine Finset.sum_congr rfl ?_
-    intro l _
-    exact h_pt_K y hyK i j k l
-  · have hyV : y ∈ V := ⟨hyΩ, hyK⟩
-    rw [chartTensorPairingLocal_def]
-    have h_LHS_zero : (∑ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E),
-          ∑ k : Fin (Module.finrank ℝ E),
-            ∑ l : Fin (Module.finrank ℝ E),
-              invGramOnEuclid (I := I) g α i k y *
-                invGramOnEuclid (I := I) g α j l y *
-                chartHessianPhiOnEuclid (I := I) (M := M) g α φ i j y *
-                chartTensorWeakHessianRaw (I := I) (M := M) (u_h := u_h) g α k l y) = 0 := by
-      refine Finset.sum_eq_zero ?_
-      intro i _
-      refine Finset.sum_eq_zero ?_
-      intro j _
-      refine Finset.sum_eq_zero ?_
-      intro k _
-      refine Finset.sum_eq_zero ?_
-      intro l _
-      have hH_zero : chartTensorWeakHessianRaw (I := I) (M := M) (u_h := u_h) g α k l y = 0 :=
-        hy_zeros k l hyV
-      rw [hH_zero, mul_zero]
-    have h_RHS_zero : (∑ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E),
-          ∑ k : Fin (Module.finrank ℝ E),
-            ∑ l : Fin (Module.finrank ℝ E),
-              cutoffInvGram (I := I) (M := M) g α i k y *
-                cutoffInvGram (I := I) (M := M) g α j l y *
-                DifferentialGeometry.Analysis.Laplacian.HessianTensorChartSmooth.cutoffHessianPhiPub
-                  (I := I) (M := M) g α φ i j y *
-                chartTensorWeakHessianRaw (I := I) (M := M) (u_h := u_h) g α k l y) = 0 := by
-      refine Finset.sum_eq_zero ?_
-      intro i _
-      refine Finset.sum_eq_zero ?_
-      intro j _
-      refine Finset.sum_eq_zero ?_
-      intro k _
-      refine Finset.sum_eq_zero ?_
-      intro l _
-      have hH_zero : chartTensorWeakHessianRaw (I := I) (M := M) (u_h := u_h) g α k l y = 0 :=
-        hy_zeros k l hyV
-      rw [hH_zero, mul_zero]
-    rw [h_LHS_zero, h_RHS_zero]
+  · have hη_one : chartCutoffα (I := I) (M := M) α y = 1 :=
+      chartCutoffα_eq_one_on_K (I := I) (M := M) α y hyK
+    simp only [cutoffInvGram,
+      DifferentialGeometry.Analysis.Laplacian.HessianTensorChartSmooth.cutoffHessianPhiPub,
+      hη_one, one_mul]
+  · rw [hy_zeros k l ⟨hyΩ, hyK⟩, mul_zero, mul_zero]
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma cutoffHessianPhiPub_bounded
@@ -513,30 +423,17 @@ theorem chartTensorPairingLocal_memLp_two
       ((volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α)) := by
   classical
-  have h_ae := chartTensorPairingLocal_ae_eq_cutoff
-    (I := I) (M := M) g α φ hu_h
-  have h_cutoff_memLp : MemLp (fun y : EuclN =>
-        ∑ i : Fin (Module.finrank ℝ E),
-          ∑ j : Fin (Module.finrank ℝ E),
-            ∑ k : Fin (Module.finrank ℝ E),
-              ∑ l : Fin (Module.finrank ℝ E),
-                cutoffInvGram (I := I) (M := M) g α i k y *
-                  cutoffInvGram (I := I) (M := M) g α j l y *
-                  Analysis.Laplacian.HessianTensorChartSmooth.cutoffHessianPhiPub
-                    (I := I) (M := M) g α φ i j y *
-                  chartTensorWeakHessianRaw (I := I) (M := M) (u_h := u_h) g α k l y) 2
-      ((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)) := by
-    refine memLp_finsetSum (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
-      (fun i _ => ?_)
-    refine memLp_finsetSum (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
-      (fun j _ => ?_)
-    refine memLp_finsetSum (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
-      (fun k _ => ?_)
-    refine memLp_finsetSum (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
-      (fun l _ => ?_)
-    exact cutoffTensorSummand_memLp_two (I := I) (M := M) g α φ hu_h i j k l
-  exact MemLp.ae_eq h_ae.symm h_cutoff_memLp
+  refine MemLp.ae_eq
+    (chartTensorPairingLocal_ae_eq_cutoff (I := I) (M := M) g α φ hu_h).symm ?_
+  refine memLp_finsetSum (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
+    (fun i _ => ?_)
+  refine memLp_finsetSum (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
+    (fun j _ => ?_)
+  refine memLp_finsetSum (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
+    (fun k _ => ?_)
+  refine memLp_finsetSum (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
+    (fun l _ => ?_)
+  exact cutoffTensorSummand_memLp_two (I := I) (M := M) g α φ hu_h i j k l
 
 noncomputable def chartTensorPairingLocalLp
     (g : SmoothRiemannianMetric I M) (α : M) (φ : C^∞⟮I, M; ℝ⟯)

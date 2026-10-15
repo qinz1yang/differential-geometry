@@ -255,7 +255,6 @@ theorem exists_pointed_finite_metric_subsequence_of_almost_nonnegative_sectional
   let _ : NeZero (Module.finrank ℝ E) := ⟨by simpa [E] using (show n ≠ 0 by omega)⟩
   let _ : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
   let _ : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
-  dsimp only
   obtain ⟨a, C, ha, hC, hmain⟩ :=
     exists_pointed_finite_metric_subsequence_of_curvature_bounds.{u}
       n K hn (by omega) hr hv A hA
@@ -282,7 +281,7 @@ theorem exists_pointed_finite_metric_subsequence_of_almost_nonnegative_sectional
   let _ : ∀ i, ConnectedSpace (P i).M := hconn
   let _ : ∀ i, MetricSpace (P i).M := fun i =>
     HopfRinow.riemMetricSpace (I := 𝓘(ℝ, E)) (M := (P i).M)
-  intro Q hvol hcurv η L hη hL hsec
+  intro hEnorm Q hvol hcurv η L hη hL hsec
   obtain ⟨φ, X, m, hlimit⟩ := hmain P hcomplete hconn Q hvol hcurv
   letI : MetricSpace X := m
   have hφ := hlimit.1

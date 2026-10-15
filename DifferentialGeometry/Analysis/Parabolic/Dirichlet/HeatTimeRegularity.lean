@@ -268,6 +268,41 @@ private theorem inv_mul_density_source_sub_eq {r b t u f : ℝ} (hr : r ≠ 0) :
     r⁻¹ * (b + r * (t * u + f)) - (r⁻¹ * (t * r)) * u = r⁻¹ * b + f := by
   field_simp [hr] <;> ring
 
+omit [NeZero n] in
+private theorem ae_eq_of_weighted_time_deriv_integral
+    {T a b : ℝ} {Ω : Set EuStd} (hΩ : IsOpen Ω) :
+    let ν := ((timeMeasure T).restrict (Icc a b)).prod (volume.restrict Ω)
+    ∀ (U : ℝ × EuStd → ℝ) (S R : Lp ℝ 2 ν) (ρ Q : ℝ × EuStd → ℝ),
+      MemLp U 2 ν → (hQ : MemLp Q 2 ν) →
+      ContDiffOn ℝ (⊤ : ℕ∞) ρ (Ioo a b ×ˢ Ω) →
+      (∀ p ∈ Ioo a b ×ˢ Ω, ρ p ≠ 0) →
+      (∀ φ : ℝ × EuStd → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
+        tsupport φ ⊆ Ioo a b ×ˢ Ω →
+        (∫ p, ρ p * U p * fderiv ℝ φ p (1, 0) ∂ν) = -∫ p, S p * φ p ∂ν) →
+      ((fun p => (ρ p)⁻¹ * S p - ((ρ p)⁻¹ * fderiv ℝ ρ p (1, 0)) * U p)
+        =ᵐ[ν] Q) →
+      (∀ φ : ℝ × EuStd → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
+        tsupport φ ⊆ Ioo a b ×ˢ Ω →
+        (∫ p, U p * fderiv ℝ φ p (1, 0) ∂ν) = -∫ p, R p * φ p ∂ν) →
+      R =ᵐ[ν] Q := by
+  intro ν U S R ρ Q hU hQ hρ hρne hS hQval hR
+  have hQweak : ∀ φ : ℝ × EuStd → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
+      tsupport φ ⊆ Ioo a b ×ˢ Ω →
+      (∫ p, U p * fderiv ℝ φ p (1, 0) ∂ν) = -∫ p, hQ.toLp Q p * φ p ∂ν := by
+    intro φ hφ hφc hφs
+    have he := Sobolev.integral_fderiv_eq_neg_of_weighted_identity
+      (μ := ν) (S := Ioo a b ×ˢ Ω) (isOpen_Ioo.prod hΩ) (1, 0)
+      (hU.locallyIntegrable (by norm_num)) ((Lp.memLp S).locallyIntegrable (by norm_num))
+      hρ hρne hS hφ hφc hφs
+    refine he.trans (congrArg Neg.neg ?_)
+    apply integral_congr_ae
+    filter_upwards [hQval, hQ.coeFn_toLp] with p hp hqp
+    exact congrArg (fun s : ℝ => s * φ p) (hp.trans hqp.symm)
+  have he : R = hQ.toLp Q := lp_eq_of_weak_time_deriv_integral hΩ (by norm_num) hR hQweak
+  exact Filter.EventuallyEq.trans
+    (Filter.Eventually.of_forall fun p => congrArg (fun z : Lp ℝ 2 ν => z p) he)
+    hQ.coeFn_toLp
+
 theorem weak_time_derivative_eq_source_of_heat_timeH1
     {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
     (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)
@@ -353,39 +388,13 @@ theorem weak_time_derivative_eq_source_of_heat_timeH1
         traceTimeDerivMetric (I := I_hs) g p.1
           ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm p.2)) * ρ p :=
       densityOnEuclid_family_fderiv_time_eq (G := G) hG (hreg₀ hpmem.1) α hz
-    calc
-      _ = (ρ p)⁻¹ * (B p + ρ p * ((1 / 2 : ℝ) *
-          traceTimeDerivMetric (I := I_hs) g p.1
-            ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm p.2)) * U p + F p)) -
-          ((ρ p)⁻¹ * ((1 / 2 : ℝ) * traceTimeDerivMetric (I := I_hs) g p.1
-            ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm p.2)) * ρ p)) * U p :=
-        congrArg₂ (fun s d => (ρ p)⁻¹ * s - ((ρ p)⁻¹ * d) * U p) hp hd
-      _ = Q p := by
-        dsimp only [Q]
-        exact inv_mul_density_source_sub_eq (hρne p hz)
-  have hQweak : ∀ φ : ℝ × EuStd → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
-      tsupport φ ⊆ Ioo a b ×ˢ Ω₀ →
-      (∫ p, U p * fderiv ℝ φ p (1, 0) ∂ν) = -∫ p, hQ.toLp Q p * φ p ∂ν := by
-    intro φ hφ hφc hφs
-    have he := Sobolev.integral_fderiv_eq_neg_of_weighted_identity
-      (μ := ν) (S := Ioo a b ×ˢ Ω₀) (isOpen_Ioo.prod hΩ₀) (1, 0)
-      (hU.locallyIntegrable (by norm_num)) ((Lp.memLp S).locallyIntegrable (by norm_num))
-      (hρsmooth.mono (prod_mono hreg₀ (hsub.trans (subset_closure.trans hΩs))))
-      (fun p hp => hρne p (hΩs (subset_closure (hsub hp.2)))) hS hφ hφc hφs
-    refine he.trans (congrArg Neg.neg ?_)
-    apply integral_congr_ae
-    filter_upwards [hQval, hQ.coeFn_toLp] with p hp hqp
-    rw [hp, hqp]
-  have he : R = hQ.toLp Q := lp_eq_of_weak_time_deriv_integral hΩ₀ (by norm_num) hR hQweak
-  have hRQ : R =ᵐ[ν] Q :=
-    Filter.EventuallyEq.trans
-      (Filter.Eventually.of_forall fun p => congrArg (fun z : Lp ℝ 2 ν => z p) he)
-      hQ.coeFn_toLp
+    exact (congrArg₂ (fun s d : ℝ => (ρ p)⁻¹ * s - ((ρ p)⁻¹ * d) * U p) hp hd).trans
+      (inv_mul_density_source_sub_eq (hρne p hz))
+  have hRQ : R =ᵐ[ν] Q := ae_eq_of_weighted_time_deriv_integral hΩ₀ U S R ρ Q hU hQ
+    (hρsmooth.mono (prod_mono hreg₀ (hsub.trans (subset_closure.trans hΩs))))
+    (fun p hp => hρne p (hΩs (subset_closure (hsub hp.2)))) hS hQval hR
   filter_upwards [hRQ, hBval] with p hp hbp
-  rw [hp]
-  dsimp only [Q]
-  rw [hbp]
-  rfl
+  exact hp.trans (congrArg (fun b : ℝ => (ρ p)⁻¹ * b + F p) hbp)
 
 theorem exists_timeH1_chartInverse_of_heat_timeH1
     {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}

@@ -380,15 +380,20 @@ theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain
   have hQpos : 0 < Q := zero_lt_one.trans_le hQ
   have hsQ : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQpos
   have hRnQ : 2 * Q < Rn := two_mul_lt_of_mul_sub_one_lt hQpos hL hyl
-  have hRnpos : 0 < Rn := by linarith
-  have hqRn : q < Rn := by linarith
+  have hQ2 : Q ≤ 2 * Q := le_mul_of_one_le_left hQpos.le (by norm_num)
+  have hQRn : Q ≤ Rn := hQ2.trans hRnQ.le
+  have hRnpos : 0 < Rn := hQpos.trans_le hQRn
+  have hqRn : q < Rn := hqQ.trans_lt (hQ2.trans_lt hRnQ)
+  have hK1 : 1 ≤ K + 1 := hK.trans (le_add_of_nonneg_right zero_le_one)
+  have hL1 : 1 ≤ L := (by norm_num : (1 : ℝ) ≤ 3).trans hL
   obtain ⟨Wy, -⟩ := hW (p N) hqRn
   have hC2 : 1 ≤ C2 := Wy.one_le_comparison_constant
   have hlast : ∀ z ∈ riemannianBallOf (A.flow.base.metric T) (p N) (Real.sqrt Rn)⁻¹,
       A.flow.scalar T z ≤ C2 * Rn := fun z hz =>
     (Wy.scalar_bounds z (Wy.ball_inside (riemannianBallOf_mono _ _ Wy.radius_lower hz))).2
   set Mb := (K + 1) * L * Q with hMbdef
-  have hMb : 0 < Mb := by positivity
+  have hMb : 0 < Mb := mul_pos (mul_pos (zero_lt_one.trans_le hK1)
+    (zero_lt_one.trans_le hL1)) hQpos
   set M := max (max (6 * Mb) (C2 * Rn)) (max (Kc * Q) 1) with hMdef
   have hM6 : 6 * Mb ≤ M := (le_max_left _ _).trans (le_max_left _ _)
   have hMC : C2 * Rn ≤ M := (le_max_right _ _).trans (le_max_left _ _)
@@ -397,73 +402,70 @@ theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain
   have hMup : M ≤ K₃ * L * Q :=
     max_le_secondLevel_mul hK₃6 hK₃C hK₃K hK₃1 hK hQ hL hyu hC2
   have hτ : M * (θ₂ / Rn) ≤ 3 / 2 * K₃ * θ₂ :=
-    mul_div_le_three_halves hMup hθ₂0.le hyl hL hQpos (by linarith)
+    mul_div_le_three_halves hMup hθ₂0.le hyl hL hQpos (zero_le_one.trans hK₃1)
   have hKφ : 0 ≤ 8 * Real.sqrt 3 * (1 + Phi 1 + Phi 0) := by
     have := hPhi.pos 0
     have := hPhi.pos 1
     positivity
   have hr₀ : localPropagationRadius Cgrad / (2 * Real.sqrt (2 * Mb)) =
       localPropagationRadius Cgrad / (2 * Real.sqrt (2 * ((K + 1) * L))) / Real.sqrt Q := by
-    rw [hMbdef, show 2 * ((K + 1) * L * Q) = 2 * ((K + 1) * L) * Q by ring,
-      Real.sqrt_mul (by positivity)]
-    field_simp
+    rw [hMbdef, ← mul_assoc (2 : ℝ) ((K + 1) * L) Q,
+      Real.sqrt_mul (by positivity), ← mul_assoc, div_mul_eq_div_div]
   refine RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball H A x htrace
     hgradient p hp0 hMb (hqQ.trans ?_) hpR (fun k hk => ?_) hRnpos hlast hM6 hMC hMK
     hM1 hθ₂0.le ?_ (ctime_mul_le_half Ctime.coe_nonneg hτ hθ₂b hK₃1 hθ₂0.le)
     (four_mul_le_of_depth hτ hθ₂a hK₃1) ?_
-  · calc Q = 1 * 1 * Q := by ring
-      _ ≤ (K + 1) * L * Q := by
-        apply mul_le_mul_of_nonneg_right _ hQpos.le
-        exact mul_le_mul (by linarith) (by linarith) zero_le_one (by linarith)
+  · exact le_mul_of_one_le_left hQpos.le (one_le_mul_of_one_le_of_one_le hK1 hL1)
   · change riemannianEDistOf _ _ _ < _
     rw [hr₀]
     exact hdist k hk
   · have hT0 : 0 ≤ T := (H.toHistory.time_nonneg _).trans A.lt.le
-    rw [div_le_iff₀ hRnpos]
-    have : Q * T ≤ Rn * T := mul_le_mul_of_nonneg_right (by linarith) hT0
-    linarith
+    rw [div_le_iff₀ hRnpos, mul_comm T Rn]
+    exact hT.trans (mul_le_mul_of_nonneg_right hQRn hT0)
   · refine lt_of_le_of_lt ?_ hD
+    let F : ℝ := 8 * Real.sqrt 3 * (1 + Phi 1 + Phi 0)
+    let r : ℝ := localPropagationRadius Cgrad / (2 * Real.sqrt (2 * ((K + 1) * L)))
+    let E : ℝ := Real.exp (9 * F * (3 / 2 * K₃ * θ₂))
+    let B : ℝ := lam + (N * r + 1)
+    have hE : 0 ≤ E := (Real.exp_pos _).le
     have hsqM : Real.sqrt (8 * M) ≤ Real.sqrt (8 * (K₃ * L)) * Real.sqrt Q := by
       rw [← Real.sqrt_mul (by positivity)]
       apply Real.sqrt_le_sqrt
-      calc 8 * M ≤ 8 * (K₃ * L * Q) := by linarith
+      calc 8 * M ≤ 8 * (K₃ * L * Q) := mul_le_mul_of_nonneg_left hMup (by norm_num)
         _ = 8 * (K₃ * L) * Q := by ring
-    have hexp : Real.exp (9 * (8 * Real.sqrt 3 * (1 + Phi 1 + Phi 0) * M) * (θ₂ / Rn)) ≤
-        Real.exp (9 * (8 * Real.sqrt 3 * (1 + Phi 1 + Phi 0)) * (3 / 2 * K₃ * θ₂)) := by
+    have hexp : Real.exp (9 * (F * M) * (θ₂ / Rn)) ≤ E := by
       apply Real.exp_le_exp.mpr
-      have h9 : 9 * (8 * Real.sqrt 3 * (1 + Phi 1 + Phi 0) * M) * (θ₂ / Rn) =
-          9 * (8 * Real.sqrt 3 * (1 + Phi 1 + Phi 0)) * (M * (θ₂ / Rn)) := by ring
-      rw [h9]
-      exact mul_le_mul_of_nonneg_left hτ (by positivity)
+      change 9 * (F * M) * (θ₂ / Rn) ≤ 9 * F * (3 / 2 * K₃ * θ₂)
+      rw [show 9 * (F * M) * (θ₂ / Rn) = 9 * F * (M * (θ₂ / Rn)) by ring]
+      exact mul_le_mul_of_nonneg_left hτ (mul_nonneg (by norm_num) hKφ)
     have hinvRn : (Real.sqrt Rn)⁻¹ ≤ 1 / Real.sqrt Q := by
       rw [one_div]
-      exact inv_anti₀ hsQ (Real.sqrt_le_sqrt (by linarith))
-    have hlp := localPropagationRadius_pos Cgrad.coe_nonneg
-    have hsum : lam / Real.sqrt Q + (N * (localPropagationRadius Cgrad /
-        (2 * Real.sqrt (2 * ((K + 1) * L))) / Real.sqrt Q) + (Real.sqrt Rn)⁻¹) ≤
-        (lam + (N * (localPropagationRadius Cgrad / (2 * Real.sqrt (2 * ((K + 1) * L)))) + 1)) /
-          Real.sqrt Q := by
+      exact inv_anti₀ hsQ (Real.sqrt_le_sqrt hQRn)
+    have hr : 0 ≤ r := div_nonneg (localPropagationRadius_pos Cgrad.coe_nonneg).le
+      (mul_nonneg zero_le_two (Real.sqrt_nonneg _))
+    have hsum : lam / Real.sqrt Q + (N * (r / Real.sqrt Q) + (Real.sqrt Rn)⁻¹) ≤
+        B / Real.sqrt Q := by
+      dsimp only [B]
       rw [add_div, add_div, mul_div_assoc]
-      linarith
+      exact add_le_add le_rfl (add_le_add le_rfl hinvRn)
+    have hpos : 0 ≤ lam / Real.sqrt Q + (N * (r / Real.sqrt Q) + (Real.sqrt Rn)⁻¹) :=
+      add_nonneg (div_nonneg hlam hsQ.le) (add_nonneg
+        (mul_nonneg (Nat.cast_nonneg N) (div_nonneg hr hsQ.le))
+        (inv_nonneg.mpr (Real.sqrt_nonneg _)))
+    have hprod : Real.sqrt (8 * M) * Real.exp (9 * (F * M) * (θ₂ / Rn)) *
+        (lam / Real.sqrt Q + (N * (r / Real.sqrt Q) + (Real.sqrt Rn)⁻¹)) ≤
+        Real.sqrt (8 * (K₃ * L)) * Real.sqrt Q * E * (B / Real.sqrt Q) :=
+      mul_le_mul (mul_le_mul hsqM hexp (Real.exp_pos _).le
+        (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))) hsum hpos
+        (mul_nonneg (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)) hE)
     rw [hr₀]
-    have hpos1 : 0 ≤ lam / Real.sqrt Q + (N * (localPropagationRadius Cgrad /
-        (2 * Real.sqrt (2 * ((K + 1) * L))) / Real.sqrt Q) + (Real.sqrt Rn)⁻¹) :=
-      add_nonneg (div_nonneg hlam hsQ.le) (add_nonneg (mul_nonneg (Nat.cast_nonneg N)
-        (div_nonneg (div_nonneg hlp.le (mul_nonneg zero_le_two (Real.sqrt_nonneg _)))
-          hsQ.le)) (inv_nonneg.mpr (Real.sqrt_nonneg _)))
-    have hexp0 := Real.exp_pos (9 * (8 * Real.sqrt 3 * (1 + Phi 1 + Phi 0) * M) * (θ₂ / Rn))
-    have hprod := mul_le_mul (mul_le_mul hsqM hexp hexp0.le
-      (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))) hsum hpos1
-      (mul_nonneg (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)) (Real.exp_pos _).le)
-    have heq : Real.sqrt (8 * (K₃ * L)) * Real.sqrt Q *
-        Real.exp (9 * (8 * Real.sqrt 3 * (1 + Phi 1 + Phi 0)) * (3 / 2 * K₃ * θ₂)) *
-        ((lam + (N * (localPropagationRadius Cgrad /
-          (2 * Real.sqrt (2 * ((K + 1) * L)))) + 1)) / Real.sqrt Q) =
-        Real.sqrt (8 * (K₃ * L)) *
-        Real.exp (9 * (8 * Real.sqrt 3 * (1 + Phi 1 + Phi 0)) * (3 / 2 * K₃ * θ₂)) *
-        (lam + (N * (localPropagationRadius Cgrad /
-          (2 * Real.sqrt (2 * ((K + 1) * L)))) + 1)) := by
-      field_simp
-    linarith
+    change 2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
+        Real.exp (9 * (F * M) * (θ₂ / Rn)) *
+          (lam / Real.sqrt Q + (N * (r / Real.sqrt Q) + (Real.sqrt Rn)⁻¹)) ≤
+      2 * StandardCap.transitionEnd + Real.sqrt (8 * (K₃ * L)) * E * B
+    refine add_le_add le_rfl (hprod.trans_eq ?_)
+    calc Real.sqrt (8 * (K₃ * L)) * Real.sqrt Q * E * (B / Real.sqrt Q) =
+        Real.sqrt (8 * (K₃ * L)) * E * ((B / Real.sqrt Q) * Real.sqrt Q) := by ring
+      _ = Real.sqrt (8 * (K₃ * L)) * E * B := by rw [div_mul_cancel₀ B hsQ.ne']
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

@@ -228,6 +228,35 @@ theorem exists_lp_h1_gradient_chartPullback_mul_of_heat_timeH1
   · have he : η z = 0 := image_eq_zero_of_notMem_tsupport hz'
     simp [he]
 
+private theorem eventually_eq_add_of_eventuallyEq
+    {ι B Z : Type*} {l : Filter ι} {P : ι → Prop}
+    (ev : B → Z → ℝ) {d : ι → Z → ℝ} {e : ∀ t, P t → Z → ℝ}
+    {b b' : ι → B}
+    (hd : ∀ᶠ t in l, ∀ ht : P t, ∀ z, d t z = e t ht z + ev (b t) z)
+    (hb : b =ᶠ[l] b') :
+    ∀ᶠ t in l, ∀ ht : P t, ∀ z, d t z = e t ht z + ev (b' t) z :=
+  (hd.and hb).mono fun t ht hp z =>
+    (ht.1 hp z).trans (congrArg (fun x => e t hp z + ev x z) ht.2)
+
+private theorem coeFn_sub_toLp_ae
+    {X : Type*} [NormedAddCommGroup X] {μ : Measure ℝ}
+    (u : Lp X 2 μ) {A : ℝ → X} (hA : MemLp A 2 μ) :
+    (fun t => (u - hA.toLp A) t) =ᵐ[μ] fun t => u t - A t :=
+  (Lp.coeFn_sub u (hA.toLp A)).trans (Filter.EventuallyEq.rfl.sub hA.coeFn_toLp)
+
+private theorem eventually_eq_add_inner_sub
+    {ι X Z : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+    {l : Filter ι} {P : ι → Prop} (J : Z → X)
+    {d : ι → Z → ℝ} {e : ∀ t, P t → Z → ℝ} {f₀ A f : ι → X}
+    (hd : ∀ᶠ t in l, ∀ ht : P t, ∀ z,
+      d t z = e t ht z - inner ℝ (A t) (J z) + inner ℝ (f₀ t) (J z))
+    (hf : f =ᶠ[l] fun t => f₀ t - A t) :
+    ∀ᶠ t in l, ∀ ht : P t, ∀ z, d t z = e t ht z + inner ℝ (f t) (J z) := by
+  refine (hd.and hf).mono ?_
+  intro t ht hp z
+  rw [ht.1 hp z, ht.2, inner_sub_left]
+  exact (sub_add_eq_add_sub _ _ _).trans (add_sub_assoc _ _ _)
+
 theorem exists_local_dirichlet_heat_solution_with_interior_h2
     {D : RealTimeInterval}
     {g : ℝ → SmoothRiemannianMetric I_hs M}
@@ -290,32 +319,24 @@ theorem exists_local_dirichlet_heat_solution_with_interior_h2
         hCg (hequiv t ht) Cv hCv0 hCvtop (hvol t ht) (V t)
         (smoothMulH1ComplDirichlet q (riemannianVolumeDensitySmoothMap (g t) q) v) -
         inner ℝ (Laplacian.smoothMulLp q (a t) (U t)) (J v) + inner ℝ (f₀ t) (J v) := by
-    filter_upwards [heq, hβ] with t ht hβt
-    intro htm v
-    rw [ht htm v, hβt]
-    rfl
+    exact eventually_eq_add_of_eventuallyEq
+      (fun (b : H1ComplDirichlet q →L[ℝ] ℝ) z => b z) heq hβ
   let A := fun t => Laplacian.smoothMulLp q (a t) (U t)
   have hA : MemLp A 2 (timeMeasure T) := memLp_of_continuousOn
     (Laplacian.continuousOn_smoothMulLp_apply q a (ha.mono (prod_mono hreg Subset.rfl)) hcont)
   let f := f₀ - hA.toLp A
   have hf : ∀ᵐ t ∂timeMeasure T, f t = f₀ t - A t := by
-    filter_upwards [Lp.coeFn_sub f₀ (hA.toLp A), hA.coeFn_toLp] with t ht hAt
-    rw [ht, Pi.sub_apply, hAt]
+    exact coeFn_sub_toLp_ae f₀ hA
   have hwmass : ∀ᵐ t ∂timeMeasure T, ∀ z,
       w.toFun t z = inner ℝ (J (V t)) (J z) := by
-    filter_upwards [ae_restrict_mem measurableSet_Icc, hfield] with t ht hft
-    intro z
-    rw [hpoint t ht z, hft]
+    exact ((ae_restrict_mem measurableSet_Icc).and hfield).mono fun t ht z =>
+      (hpoint t ht.1 z).trans (congrArg (fun r => inner ℝ r (J z)) ht.2.symm)
   have hwderiv : ∀ᵐ t ∂timeMeasure T, ∀ ht : t ∈ Icc (0 : ℝ) T, ∀ z,
       w.deriv t z = dirichletWeakFormCompl (g t) 0 0 0 (by intro x; simp)
         hCg (hequiv t ht) Cv hCv0 hCvtop (hvol t ht) (V t)
         (smoothMulH1ComplDirichlet q (riemannianVolumeDensitySmoothMap (g t) q) z) +
           inner ℝ (f t) (J z) := by
-    filter_upwards [heq', hf] with t ht hft
-    intro htm z
-    rw [ht htm z, hft, inner_sub_left]
-    change _ - inner ℝ (A t) (J z) + inner ℝ (f₀ t) (J z) = _
-    exact (sub_add_eq_add_sub _ _ _).trans (add_sub_assoc _ _ _)
+    exact eventually_eq_add_inner_sub (fun z => J z) heq' hf
   refine ⟨w, V, U, hcont, hinit, hfield, hpoint, heq', ?_⟩
   intro α Ω Ω₀ hΩ hΩc hΩs hΩ₀ hΩ₀c hΩ₀Ω c d hc hd
   exact exists_local_second_weak_derivative_of_heat_timeH1 hG hT.le hreg q

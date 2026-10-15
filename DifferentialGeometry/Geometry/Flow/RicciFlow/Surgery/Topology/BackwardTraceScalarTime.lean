@@ -278,7 +278,7 @@ theorem inv_max_scalar_terminal_sub_le_at_time
     ((max q (metricScalarAt (H.initialMetric k.castSucc) (A.point k.castSucc hfk hk)))⁻¹)
     ((max q ((H.event k).incoming.flow.scalar b (A.point k.castSucc hfk hk)))⁻¹)
   dsimp only [B, restrictLast, restrictFirst] at hstep
-  nlinarith
+  nlinarith only [htri, hstep, htail]
 
 
 theorem terminal_scalar_le_two_mul_of_scalar_le_at_time

@@ -2034,7 +2034,10 @@ theorem exists_reach_middleTube_of_mem_pAxialAnnulus {x : M} (hx : x ∈ k.pAxia
     intro t _ hlt
     have hQ : IsClosed {s : ℝ | k.cancellationFlow s x ∈ k.pAxialAnnulus} :=
       k.isCompact_pAxialAnnulus.isClosed.preimage (k.continuous_cancellationFlow_curve x)
-    refine Icc_subset_of_isClosed_of_step hQ (by simp [hx]) fun s hs hIcc => ?_
+    refine Icc_subset_of_isClosed_of_step hQ (by
+      change k.cancellationFlow 0 x ∈ k.pAxialAnnulus
+      rw [k.cancellationFlow_zero]
+      exact hx) fun s hs hIcc => ?_
     have hsW : k.cancellationFlow s x ∈ k.pAxialAnnulus := hIcc (right_mem_Icc.2 hs.1)
     have hsWb := k.pAxialAnnulus_subset_pClosedBall hsW
     have hsO := k.pAxialAnnulus_subset_pOpenAnnulus hsW
@@ -2046,41 +2049,46 @@ theorem exists_reach_middleTube_of_mem_pAxialAnnulus {x : M} (hx : x ∈ k.pAxia
           c.e.mem_image_of_symm_mem (c.pClosedBall_subset_image_ball hsWb)
             ⟨hlt', c.sq_lt_three_ε_of_le_ρB h2⟩
         obtain ⟨ε, hε, hεO⟩ := k.exists_Icc_cancellationFlow_mem_open c.isOpen_annulus_gt hmem
-        refine mem_nhdsGT_iff_exists_Ioc_subset.2 ⟨s + ε, by simp [hε], fun s' hs' => ?_⟩
-        obtain ⟨y, hy, hyx⟩ := hεO s' ⟨by linarith [hs'.1], hs'.2⟩
+        refine mem_nhdsGT_iff_exists_Ioc_subset.2 ⟨s + ε, lt_add_of_pos_right s hε, fun s' hs' => ?_⟩
+        obtain ⟨y, hy, hyx⟩ := hεO s' ⟨(sub_le_self s hε.le).trans hs'.1.le, hs'.2⟩
         change c.ρs ≤ morseNorm n (c.e.χ.symm (k.cancellationFlow s' x))
         rw [← hyx, c.chart_p_symm_eq' hy.2]; exact hy.1.le
       · have hd := k.hasDerivAt_morseNormSq_cancellationFlow_p (c.pClosedBall_subset_pBall' hsWb)
         have hpos := k.dot_pCancellationField_pos_of_inner_sphere heq.symm h3
-        have := eventually_gt_of_hasDerivAt_pos (by linarith : 0 < 2 * dot (c.e.χ.symm (k.cancellationFlow s x))
-          (k.pCancellationField (c.e.χ.symm (k.cancellationFlow s x)))) hd
-        filter_upwards [this] with s' hs'
+        have hsq : ∀ᶠ s' in 𝓝[>] s,
+            morseNorm n (c.e.χ.symm (k.cancellationFlow s x)) ^ 2 <
+              morseNorm n (c.e.χ.symm (k.cancellationFlow s' x)) ^ 2 :=
+          eventually_gt_of_hasDerivAt_pos (mul_pos (by norm_num : (0 : ℝ) < 2) hpos) hd
+        refine hsq.mono (fun (s' : ℝ) hs' => ?_)
         show c.ρs ≤ morseNorm n (c.e.χ.symm (k.cancellationFlow s' x))
         have : c.ρs ^ 2 < morseNorm n (c.e.χ.symm (k.cancellationFlow s' x)) ^ 2 := by rw [heq]; exact hs'
         exact ((pow_lt_pow_iff_left₀ c.ρs_pos.le (ModelField.morseNorm_nonneg _) two_ne_zero).1
           this).le
     obtain ⟨u₁, hu₁, hsub₁⟩ := mem_nhdsGT_iff_exists_Ioc_subset.1 hev₁
     refine mem_nhdsGT_iff_exists_Ioc_subset.2 ⟨min (min u₁ (s + ε₁)) t,
-      lt_min (lt_min hu₁ (by linarith)) hs.2, fun s' hs' => ?_⟩
+      lt_min (lt_min hu₁ (lt_add_of_pos_right s hε₁)) hs.2, fun s' hs' => ?_⟩
     have hs'u : s' ≤ u₁ := hs'.2.trans ((min_le_left _ _).trans (min_le_left _ _))
     have hs'ε : s' ≤ s + ε₁ := hs'.2.trans ((min_le_left _ _).trans (min_le_right _ _))
     have hs't : s' ≤ t := hs'.2.trans (min_le_right _ _)
     have hOp : ∀ u ∈ Icc s s', k.cancellationFlow u x ∈ c.pOpenAnnulus := fun u hu =>
-      hO u ⟨by linarith [hu.1], hu.2.trans hs'ε⟩
+      hO u ⟨(sub_le_self s hε₁.le).trans hu.1, hu.2.trans hs'ε⟩
+    have hderiv : ∀ u ∈ Icc s s',
+        HasDerivAt (fun v : ℝ => axialDefect c.e₁ (c.e.χ.symm (k.cancellationFlow v x)))
+          (axialDefectDeriv c.e₁ (c.e.χ.symm (k.cancellationFlow u x))
+            (k.pCancellationField (c.e.χ.symm (k.cancellationFlow u x)))) u := fun u hu =>
+      k.hasDerivAt_axialDefect_cancellationFlow_p (c.pOpenAnnulus_subset_pBall' (hOp u hu))
+        (c.symm_ne_zero_of_mem_pOpenAnnulus (hOp u hu))
     have hanti : AntitoneOn (fun u => axialDefect c.e₁ (c.e.χ.symm (k.cancellationFlow u x))) (Icc s s') := by
-      refine antitoneOn_of_deriv_nonpos (convex_Icc s s') ?_ ?_ ?_
+      refine antitoneOn_of_hasDerivWithinAt_nonpos
+        (f' := fun u : ℝ => axialDefectDeriv c.e₁ (c.e.χ.symm (k.cancellationFlow u x))
+          (k.pCancellationField (c.e.χ.symm (k.cancellationFlow u x))))
+        (convex_Icc s s') ?_ ?_ ?_
+      · exact fun u hu => (hderiv u hu).continuousAt.continuousWithinAt
+      · exact fun u hu => (hderiv u (interior_subset hu)).hasDerivWithinAt
       · intro u hu
-        exact (k.hasDerivAt_axialDefect_cancellationFlow_p (c.pOpenAnnulus_subset_pBall' (hOp u hu))
-          (c.symm_ne_zero_of_mem_pOpenAnnulus (hOp u hu))).continuousAt.continuousWithinAt
-      · intro u hu
-        have hu' := interior_subset hu
-        exact (k.hasDerivAt_axialDefect_cancellationFlow_p (c.pOpenAnnulus_subset_pBall' (hOp u hu'))
-          (c.symm_ne_zero_of_mem_pOpenAnnulus (hOp u hu'))).differentiableAt.differentiableWithinAt
-      · intro u hu
-        have hu' := interior_subset hu
-        rw [(k.hasDerivAt_axialDefect_cancellationFlow_p (c.pOpenAnnulus_subset_pBall' (hOp u hu'))
-          (c.symm_ne_zero_of_mem_pOpenAnnulus (hOp u hu'))).deriv]
-        exact k.axialDefectDeriv_pCancellationField_nonpos (c.symm_sq_lt_of_mem_pOpenAnnulus (hOp u hu'))
+        have hu' : u ∈ Icc s s' := interior_subset hu
+        exact k.axialDefectDeriv_pCancellationField_nonpos
+          (c.symm_sq_lt_of_mem_pOpenAnnulus (hOp u hu'))
           (c.symm_ne_zero_of_mem_pOpenAnnulus (hOp u hu'))
     have hB' := hanti (left_mem_Icc.2 hs'.1.le) (right_mem_Icc.2 hs'.1.le) hs'.1.le
     have hs'O := hOp s' (right_mem_Icc.2 hs'.1.le)
@@ -2088,8 +2096,9 @@ theorem exists_reach_middleTube_of_mem_pAxialAnnulus {x : M} (hx : x ∈ k.pAxia
       ⟨hsub₁ ⟨hs'.1, hs'u⟩, (hOb_symm (hlt s' ⟨hs.1.trans hs'.1.le, hs't⟩)).le, hB'.trans h3⟩
   have hhit : ∃ s ∈ Icc 0 t₀, k.cancellationFlow s x ∈ Obᶜ := by
     by_contra h
-    push Not at h
-    exact hexit (hinv t₀ ht₀ (fun s hs => not_not.1 (h s hs)) t₀ (right_mem_Icc.2 ht₀))
+    have hstay : ∀ s ∈ Icc 0 t₀, k.cancellationFlow s x ∈ Ob :=
+      fun s hs => Classical.byContradiction (fun hsnot => h ⟨s, hs, hsnot⟩)
+    exact hexit (hinv t₀ ht₀ hstay t₀ (right_mem_Icc.2 ht₀))
   obtain ⟨s₀, hs₀, hs₀E, hmin⟩ := exists_first_time c.isOpen_ball_ρB.isClosed_compl
     (k.continuous_cancellationFlow_curve x) hhit
   have hbefore : ∀ s ∈ Ico 0 s₀, k.cancellationFlow s x ∈ k.pAxialAnnulus := fun s hs =>
@@ -2101,7 +2110,8 @@ theorem exists_reach_middleTube_of_mem_pAxialAnnulus {x : M} (hx : x ∈ k.pAxia
     · refine k.isCompact_pAxialAnnulus.isClosed.mem_of_tendsto
         ((k.continuous_cancellationFlow_curve x).continuousAt.tendsto.mono_left
           (nhdsWithin_le_nhds (s := Iio s₀))) ?_
-      filter_upwards [Ico_mem_nhdsLT h] with s hs using hbefore s hs
+      have hIco : ∀ᶠ s in 𝓝[<] s₀, s ∈ Ico 0 s₀ := Ico_mem_nhdsLT h
+      exact hIco.mono (fun s hs => hbefore s hs)
   have hall : ∀ s ∈ Icc 0 s₀, k.cancellationFlow s x ∈ k.pAxialAnnulus := fun s hs => by
     rcases hs.2.eq_or_lt with h | h
     · rw [h]; exact hs₀W
@@ -2109,19 +2119,22 @@ theorem exists_reach_middleTube_of_mem_pAxialAnnulus {x : M} (hx : x ∈ k.pAxia
   have hs₀Wb := k.pAxialAnnulus_subset_pClosedBall hs₀W
   obtain ⟨h1, h2, h3⟩ := (k.mem_pAxialAnnulus_iff (c.pClosedBall_subset_image_ball hs₀Wb)).1 hs₀W
   have hρ : morseNorm n (c.e.χ.symm (k.cancellationFlow s₀ x)) = c.ρB := by
-    refine le_antisymm h2 ?_
-    by_contra hlt
-    push Not at hlt
+    refine le_antisymm h2 (le_of_not_gt ?_)
+    intro hlt
     exact hs₀E (c.e.mem_image_of_symm_mem (c.pClosedBall_subset_image_ball hs₀Wb) hlt)
   set y := c.e.χ.symm (k.cancellationFlow s₀ x) with hy
   have hχy : c.e.χ y = k.cancellationFlow s₀ x := c.e.symm_image_eq (c.pClosedBall_subset_image_ball hs₀Wb)
   have hf : f (k.cancellationFlow s₀ x) = c.lo₂ := by
-    rw [← hχy, c.f_chart_p (h2.trans c.ρB_le_R), hρ, c.ρB_sq_eq]; ring
+    rw [← hχy, c.f_chart_p (h2.trans c.ρB_le_R), hρ, c.ρB_sq_eq]
+    have hhalf : (2 * (c.lo₂ - f p)) / 2 = c.lo₂ - f p :=
+      (div_eq_iff (two_ne_zero : (2 : ℝ) ≠ 0)).2 (mul_comm _ _)
+    exact (congrArg (fun z : ℝ => f p + z) hhalf).trans
+      ((add_comm (f p) (c.lo₂ - f p)).trans (sub_add_cancel c.lo₂ (f p)))
   obtain ⟨hT, hζ⟩ := k.mem_tube_of_axialDefect_le h1 h2 h3
   rw [hχy] at hT hζ
   refine ⟨s₀, hs₀.1, ⟨k.mem_closedFlowTube_iff.2 ⟨hT, ⟨?_, ?_⟩, hζ.le⟩, hf.ge, ?_⟩, hf, hall⟩
   · rw [hf]; exact c.lo₂_mem_levels
-  · rw [hf]; linarith [c.lo₂_lt_hi₁, c.hi₁_mem_levels]
+  · rw [hf]; exact c.lo₂_lt_hi₁.le.trans c.hi₁_mem_levels
   · rw [hf]; exact c.lo₂_lt_hi₁.le
 
 theorem exists_reach_middleTube_of_mem_pClosedBall

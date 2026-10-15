@@ -12603,20 +12603,24 @@ theorem whitney_corner_frames (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
     Matrix.of fun a k => if h : (a : ℕ) < ℓ then AR y (Fin.cast hkp.symm ⟨a, h⟩) k else
       SR y ⟨(a : ℕ) - ℓ, by omega⟩ k
   have hNdet : ∀ y ∈ KA, (Nmat y).det ≠ 0 := by
+    have hℓ_le : ℓ ≤ n - 1 := by omega
     intro y hy h0
     obtain ⟨c', hc0, hc'⟩ := Matrix.exists_mulVec_eq_zero_iff.2 h0
     apply hc0
     have hA : (AR y).mulVec c' = 0 := by
       funext a
-      have := congrFun hc' ⟨a, by have := a.isLt; omega⟩
-      have ha : (a : ℕ) < ℓ := by have := a.isLt; omega
+      have ha : (a : ℕ) < ℓ := by simpa only [hkp] using a.isLt
+      have := congrFun hc' ⟨a, ha.trans_le hℓ_le⟩
       simp only [Matrix.mulVec, Nmat, dotProduct, Matrix.of_apply, ha, ↓reduceDIte, Fin.cast_mk,
         Fin.eta, Pi.zero_apply] at this
       exact this
     have hB : ∀ b, SR y b ⬝ᵥ c' = 0 := by
       intro b
-      have := congrFun hc' ⟨ℓ + b, by have := b.isLt; omega⟩
-      have hb : ¬ (ℓ + (b : ℕ) < ℓ) := by omega
+      have hbound : ℓ + (b : ℕ) < n - 1 := calc
+        ℓ + (b : ℕ) < ℓ + (n - 1 - ℓ) := Nat.add_lt_add_left b.isLt ℓ
+        _ = n - 1 := Nat.add_sub_of_le hℓ_le
+      have := congrFun hc' ⟨ℓ + b, hbound⟩
+      have hb : ¬ (ℓ + (b : ℕ) < ℓ) := not_lt_of_ge (Nat.le_add_right ℓ (b : ℕ))
       simp only [Matrix.mulVec, Nmat, dotProduct, Matrix.of_apply, hb, ↓reduceDIte,
         Nat.add_sub_cancel_left, Fin.eta, Pi.zero_apply] at this
       exact this

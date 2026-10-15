@@ -498,6 +498,51 @@ private theorem integral_eq_sum_integral_sub_of_weak_form
           integral_finsetSum Finset.univ (fun j _ => hQ i j)
   exact eq_sub_iff_add_eq.mpr (sub_eq_zero.mp (hi.symm.trans hw))
 
+private theorem restrict_prod_le_prod_restrict_bounds
+    {Z W : Type*} [MeasurableSpace Z] [MeasurableSpace W]
+    {μ : Measure Z} {ν : Measure W} [SFinite μ] [SFinite ν]
+    (s r : Set Z) {t u : Set W} (htu : t ⊆ u) :
+    ((μ.restrict s).restrict r).prod (ν.restrict t) ≤
+        (μ.restrict s).prod (ν.restrict u) ∧
+      ((μ.restrict s).restrict r).prod (ν.restrict t) ≤
+        (μ.prod ν).restrict (s ×ˢ u) := by
+  have hbase : ((μ.restrict s).restrict r).prod (ν.restrict t) ≤
+      (μ.restrict s).prod (ν.restrict u) :=
+    Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono htu le_rfl)
+  refine ⟨hbase, ?_⟩
+  rw [← Measure.prod_restrict]
+  exact hbase
+
+private theorem integrable_mul_mul_fderiv_test
+    {d : ℕ} {μ : Measure (ℝ × EuclideanSpace ℝ (Fin d))} [IsFiniteMeasure μ]
+    {φ : ℝ × EuclideanSpace ℝ (Fin d) → ℝ}
+    (hφ : ContDiff ℝ ∞ φ) (hφc : HasCompactSupport φ)
+    {C W : ℝ × EuclideanSpace ℝ (Fin d) → ℝ}
+    (hC : MemLp C ∞ μ) (hW : MemLp W 2 μ)
+    (v : ℝ × EuclideanSpace ℝ (Fin d)) :
+    Integrable (fun p => C p * W p * fderiv ℝ φ p v) μ := by
+  have hd : MemLp (fun p => fderiv ℝ φ p v) ∞ μ :=
+    ((hφ.continuous_fderiv (by norm_num)).clm_apply continuous_const).memLp_top_of_hasCompactSupport
+      (hφc.fderiv_apply ℝ v) μ
+  have hprod : MemLp (fun p => C p * W p) 2 μ :=
+    hC.fun_mul (p := ∞) (q := 2) (r := 2) hW
+  exact (hprod.fun_mul (p := 2) (q := ∞) (r := 2) hd).integrable (by norm_num)
+
+private theorem weak_form_spacetime_integrand_eq
+    {d : ℕ} {φ : ℝ × EuclideanSpace ℝ (Fin d) → ℝ}
+    (hφ : Differentiable ℝ φ) (p : ℝ × EuclideanSpace ℝ (Fin d))
+    (ρ U τ a : ℝ) (V B : Fin d → ℝ) (C : Fin d → Fin d → ℝ) :
+    ρ * (U * fderiv ℝ φ p (1, 0)) +
+      (ρ * ((1 / 2 : ℝ) * τ * (U * φ p)) -
+        (∑ i, V i * ((∑ j, C i j *
+          fderiv ℝ (fun y => φ (p.1, y)) p.2 (EuclideanSpace.single j 1)) * ρ -
+            B i * ρ * φ p)) - ρ * U * (a * φ p)) =
+    ρ * U * fderiv ℝ φ p (1, 0) +
+      ((∑ i, ρ * B i * V i) + ρ * ((1 / 2 : ℝ) * τ - a) * U) * φ p -
+        ∑ i, ∑ j, ρ * C i j * V i * fderiv ℝ φ p (0, EuclideanSpace.single j 1) := by
+  rw [weak_form_integrand_eq]
+  simp only [fderiv_spatial_slice_apply hφ]
+
 theorem IsWeakEvolutionSolution.integral_spacetime_test_divergence
     {q : SmoothRiemannianMetric I_hs M}
     {D : RealTimeInterval}
@@ -561,37 +606,36 @@ theorem IsWeakEvolutionSolution.integral_spacetime_test_divergence
     refine ⟨?_⟩
     rw [Measure.restrict_apply MeasurableSet.univ, univ_inter]
     exact (measure_mono (hΩ₀Ω.trans subset_closure)).trans_lt hΩc.measure_lt_top
-  have hmeasure : ν ≤ (timeMeasure T).prod (volume.restrict Ω) := by
-    dsimp only [ν]
-    exact Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono hΩ₀Ω le_rfl)
+  obtain ⟨hmeasure, hmeasure'⟩ := restrict_prod_le_prod_restrict_bounds
+    (μ := (volume : Measure ℝ)) (ν := (volume : Measure EuStd))
+    (Icc (0 : ℝ) T) (Icc t₀ t₁) hΩ₀Ω
+  have hΩchart : closure Ω ⊆ chartTargetEuclid (I := I_hs) α :=
+    hΩs.trans (image_mono interior_subset)
   obtain ⟨_, h₀, h₁, h₂, h₃⟩ := local_spacetime_weak_form_terms_memLp hG hreg X α
-    (hXcont.mono (Set.prod_mono Subset.rfl (subset_univ _))) hacont
-    hΩ.measurableSet hΩc (hΩs.trans (image_mono interior_subset)) φ
+    (@ContinuousOn.mono _ _ _ _ _ _ _ hXcont
+      (Set.prod_mono Subset.rfl (subset_univ _))) hacont
+    hΩ.measurableSet hΩc hΩchart φ
     (hφ.of_le (by simp)) U V
   have htime : Integrable (fun p => ρ p * U p * fderiv ℝ φ p (1, 0)) ν := by
-    simpa only [ρ, densityOnEuclid, chartDensityOnE, mul_assoc] using (h₀.mono_measure hmeasure).integrable (by norm_num)
+    have ht : Integrable (fun p : ℝ × EuStd => ρ p * (U p * fderiv ℝ φ p (1, 0))) ν :=
+      (h₀.mono_measure hmeasure).integrable (by norm_num)
+    simpa only [mul_assoc] using ht
   have hf : Integrable f ν :=
     ((h₀.add ((h₁.sub (memLp_finsetSum Finset.univ (fun i _ => h₂ i))).sub h₃)).mono_measure
       hmeasure).integrable (by norm_num)
-  have hA (i j : Fin (Module.finrank ℝ EuN)) : MemLp (A i j) ∞ ν := by
-    have hb := weightedInvGramOnEuclid_family_memLp_top hG isCompact_Icc hreg α
-      hΩ.measurableSet hΩc (hΩs.trans (image_mono interior_subset)) i j
-      ((volume : Measure ℝ).prod (volume : Measure EuStd))
-    rw [← Measure.prod_restrict] at hb
-    exact hb.mono_measure hmeasure
-  have hQ (i j : Fin (Module.finrank ℝ EuN)) : Integrable (Q i j) ν := by
-    have hd : MemLp (fun p => fderiv ℝ φ p (0, EuclideanSpace.single j 1)) ∞ ν :=
-      ((hφ.continuous_fderiv (by norm_num)).clm_apply continuous_const).memLp_top_of_hasCompactSupport
-        (hφc.fderiv_apply ℝ (0, EuclideanSpace.single j 1)) ν
-    have hprod : MemLp (fun p : ℝ × EuStd => A i j p * V i p) 2 ν :=
-      (hA i j).fun_mul (p := ∞) (q := 2) (r := 2)
-        ((Lp.memLp (V i)).mono_measure hmeasure)
-    exact (hprod.fun_mul (p := 2) (q := ∞) (r := 2) hd).integrable (by norm_num)
-  have heq (p) : f p = ρ p * U p * fderiv ℝ φ p (1, 0) + L p * φ p - ∑ i, ∑ j, Q i j p := by
-    dsimp only [f, L, Q]
-    rw [weak_form_integrand_eq]
-    simp only [fderiv_spatial_slice_apply (hφ.differentiable (by norm_num))]
-    rfl
+  have hA (i j : Fin (Module.finrank ℝ EuN)) : MemLp (A i j) ∞ ν :=
+    (weightedInvGramOnEuclid_family_memLp_top hG isCompact_Icc hreg α
+      hΩ.measurableSet hΩc hΩchart i j
+      ((volume : Measure ℝ).prod (volume : Measure EuStd))).mono_measure hmeasure'
+  have hQ (i j : Fin (Module.finrank ℝ EuN)) : Integrable (Q i j) ν :=
+    integrable_mul_mul_fderiv_test hφ hφc (hA i j)
+      ((Lp.memLp (V i)).mono_measure hmeasure) (0, EuclideanSpace.single j 1)
+  have heq (p : ℝ × EuStd) :
+      f p = ρ p * U p * fderiv ℝ φ p (1, 0) + L p * φ p - ∑ i, ∑ j, Q i j p :=
+    weak_form_spacetime_integrand_eq (hφ.differentiable (by norm_num)) p (ρ p) (U p)
+      (traceTimeDerivMetric (I := I_hs) G.metric p.1 (x p.2)) (a p.1)
+      (fun i => V i p) (fun i => B i p)
+      (fun i j => invGramOnEuclid (I := I_hs) (G.metric p.1) α i j p.2)
   have hw := hu.integral_spacetime_test_interior hXcont hacont α hΩ hΩc hΩs hφ hφc
     hΩ₀ hΩ₀Ω ht₀ ht₁ hφi
   change (∫ p, f p ∂ν) = 0 at hw

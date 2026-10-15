@@ -493,7 +493,11 @@ private theorem contDiffOn_of_metric_equation_succ
   obtain ⟨c, ha₁c, hct⟩ := exists_between ha₁t
   obtain ⟨d, htd, hdb₁⟩ := exists_between htb₁
   have htime : Icc a₁ b₁ ⊆ Ioo a b := fun t ht => ⟨haa₁.trans_le ht.1, ht.2.trans_lt hb₁b⟩
-  let L : EuN ≃L[ℝ] EuStd := toEuclidean
+  let L : EuN ≃L[ℝ] EuStd := @_root_.toEuclidean EuN
+    (inferInstance : AddCommGroup EuN) (inferInstance : TopologicalSpace EuN)
+    (inferInstance : IsTopologicalAddGroup EuN) (inferInstance : T2Space EuN)
+    (inferInstance : Module ℝ EuN) (inferInstance : ContinuousSMul ℝ EuN)
+    (inferInstance : FiniteDimensional ℝ EuN)
   have hx : L.symm p.2 ∈ interior (extChartAt I α).target := by
     obtain ⟨y, hy, heq⟩ := hΩs hp.2
     rw [← heq]
@@ -524,35 +528,38 @@ private theorem contDiffOn_of_metric_equation_succ
     ((hW.inter (hΩ.preimage s.continuous)).mem_nhds ⟨hzW, by simpa only [mem_preimage, hsz] using hp.2⟩)
   let V := Metric.ball z r
   let V₀ := Metric.ball z (r / 2)
-  have hVc : IsCompact (closure V) := (isCompact_closedBall z r).of_isClosed_subset isClosed_closure
-    (closure_minimal Metric.ball_subset_closedBall Metric.isClosed_closedBall)
-  have hVs : closure V ⊆ W := (closure_minimal Metric.ball_subset_closedBall Metric.isClosed_closedBall).trans
-    (fun x hx => (hball hx).1)
+  have hVball : closure V ⊆ Metric.closedBall z r :=
+    closure_minimal Metric.ball_subset_closedBall Metric.isClosed_closedBall
+  have hVc : IsCompact (closure V) :=
+    (isCompact_closedBall z r).of_isClosed_subset isClosed_closure hVball
+  have hVs : closure V ⊆ W := hVball.trans (fun x hx => (hball hx).1)
   have hVΩ : s '' V ⊆ Ω := by
     rintro y ⟨x, hx, rfl⟩
     exact (hball (Metric.ball_subset_closedBall hx)).2
   have hV₀V : closure V₀ ⊆ V :=
     (closure_minimal Metric.ball_subset_closedBall Metric.isClosed_closedBall).trans
-      (Metric.closedBall_subset_ball (by linarith : r / 2 < r))
+      (Metric.closedBall_subset_ball (half_lt_self hr))
   have hVopen : IsOpen (s '' V) := s.toHomeomorph.isOpenMap _ Metric.isOpen_ball
   let ν₁ := (volume.restrict (Icc a₁ b₁)).prod (volume.restrict (s '' V))
   let B := Icc a₁ b₁ ×ˢ (s '' closure V)
   have hBc : IsCompact B := isCompact_Icc.prod (hVc.image s.continuous)
   have hBsub : B ⊆ Ioo a b ×ˢ Ω := prod_mono htime (by
     rintro y ⟨x, hx, rfl⟩
-    exact (hball ((closure_minimal Metric.ball_subset_closedBall Metric.isClosed_closedBall) hx)).2)
+    exact (hball (hVball hx)).2)
   have hν₁ : ν₁ ≤ (volume.prod volume).restrict B := by
-    rw [show ν₁ = (volume.prod volume).restrict (Icc a₁ b₁ ×ˢ (s '' V)) from Measure.prod_restrict _ _]
-    exact Measure.restrict_mono (Set.prod_mono Subset.rfl (image_mono subset_closure)) le_rfl
-  let : IsFiniteMeasure ((volume.prod volume).restrict B) :=
-    isFiniteMeasure_restrict.mpr hBc.measure_lt_top.ne
-  have hUm : MemLp U 2 ν₁ :=
-    (((hUc.mono hBsub).memLp_top_of_isCompact hBc hBc.measurableSet).mono_exponent le_top).mono_measure hν₁
+    calc
+      ν₁ ≤ (volume.restrict (Icc a₁ b₁)).prod (volume.restrict (s '' closure V)) :=
+        Measure.prod_mono le_rfl (Measure.restrict_mono (image_mono subset_closure) le_rfl)
+      _ = (volume.prod volume).restrict B := Measure.prod_restrict _ _
+  have hUm : MemLp U 2 ν₁ := by
+    let : IsFiniteMeasure ((volume.prod volume).restrict B) :=
+      isFiniteMeasure_restrict.mpr hBc.measure_lt_top.ne
+    exact (((hUc.mono hBsub).memLp_top_of_isCompact hBc hBc.measurableSet).mono_exponent le_top).mono_measure hν₁
   have hKm : MemLp K 2 ν₁ := (hK B hBc hBsub).mono_measure hν₁
   have hKw₁ : ∀ᵐ t ∂volume.restrict (Icc a₁ b₁),
       DeGiorgi.HasWeakGrad (fun z => K (t, z)) (fun z => U (t, z)) (s '' V) := by
-    filter_upwards [hKw.filter_mono (ae_mono (Measure.restrict_mono htime le_rfl))] with t ht
-    exact fun i => (ht i).restrict hVopen hVΩ
+    exact (hKw.filter_mono (ae_mono (Measure.restrict_mono htime le_rfl))).mono
+      (fun t ht i => (ht i).restrict hVopen hVΩ)
   let G : MetricConnectionFamilyOn (I := I) (M := M) D :=
     { metric := g
       connection := fun t => leviCivitaConnectionOfMetric (g t)
@@ -560,23 +567,18 @@ private theorem contDiffOn_of_metric_equation_succ
   have hAc (i j) : ContinuousOn (fun p => A p i j) (Ioo a b ×ˢ Ω) :=
     ((weightedInvGramOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α Subset.rfl i j).mono
       (prod_mono hreg hΩs)).continuousOn
-  have hAK (i j) : LocallyIntegrableOn (fun p => A p i j * K p i)
-      (Ioo a b ×ˢ Ω) (volume.prod volume) := by
-    apply (locallyIntegrableOn_iff (isOpen_Ioo.prod hΩ).isLocallyClosed).mpr
+  have hlocal : Ioo a₁ b₁ ×ˢ (s '' V) ⊆ Ioo a b ×ˢ Ω :=
+    prod_mono (Ioo_subset_Icc_self.trans htime) hVΩ
+  have hflux (j) : LocallyIntegrableOn (fun p => ((A p).transpose *ᵥ (fun i => K p i)) j)
+      (Ioo a₁ b₁ ×ˢ (s '' V)) (volume.prod volume) := by
+    apply (locallyIntegrableOn_iff (isOpen_Ioo.prod hVopen).isLocallyClosed).mpr
     intro C hC hCc
     let : IsFiniteMeasure ((volume.prod volume).restrict C) :=
       isFiniteMeasure_restrict.mpr hCc.measure_lt_top.ne
-    exact IntegrableOn.continuousOn_mul ((hAc i j).mono hC)
-      (((hK C hCc hC).eval_piLp i).integrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)) hCc
-  have hflux (j) : LocallyIntegrableOn (fun p => ((A p).transpose *ᵥ (fun i => K p i)) j)
-      (Ioo a₁ b₁ ×ˢ (s '' V)) (volume.prod volume) := by
-    have hsum (F : Finset (Fin (Module.finrank ℝ EuN))) :
-        LocallyIntegrableOn (fun p => ∑ i ∈ F, A p i j * K p i) (Ioo a b ×ˢ Ω) (volume.prod volume) := by
-      apply (locallyIntegrableOn_iff (isOpen_Ioo.prod hΩ).isLocallyClosed).mpr
-      intro B hB hBc
-      exact integrable_finsetSum F (fun i _ => (hAK i j).integrableOn_compact_subset hB hBc)
-    exact (hsum Finset.univ).mono_set
-      (prod_mono (fun t ht => ⟨haa₁.trans ht.1, ht.2.trans hb₁b⟩) hVΩ)
+    change Integrable (fun p => ∑ i, A p i j * K p i) ((volume.prod volume).restrict C)
+    exact integrable_finsetSum Finset.univ (fun i _ =>
+      IntegrableOn.continuousOn_mul ((hAc i j).mono (hC.trans hlocal))
+        (((hK C hCc (hC.trans hlocal)).eval_piLp i).integrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)) hCc)
   have hw₁ (φ : ℝ × EuStd → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
       (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ioo a₁ b₁ ×ˢ (s '' V)) :
       (∫ q, ρ q * U q * fderiv ℝ φ q (1, 0) ∂ν₁) =
@@ -594,9 +596,15 @@ private theorem contDiffOn_of_metric_equation_succ
             (fun hs => hq ((Set.prod_mono Ioo_subset_Icc_self Subset.rfl)
               (hφs (tsupport_fderiv_apply_subset ℝ v hs)))), mul_zero])
       rwa [hμ₁] at hh
-    have hh := hw φ hφ hφc (hφs.trans
-      (prod_mono (fun t ht => ⟨haa₁.trans ht.1, ht.2.trans hb₁b⟩) hVΩ))
-    simpa only [hint] using hh
+    calc
+      _ = ∫ q, ρ q * U q * fderiv ℝ φ q (1, 0) ∂ν :=
+        (hint (fun q => ρ q * U q) (1, 0)).symm
+      _ = ∑ j, ∫ q, ((A q).transpose *ᵥ (fun i => K q i)) j *
+          fderiv ℝ φ q (0, EuclideanSpace.single j 1) ∂ν :=
+        hw φ hφ hφc (hφs.trans hlocal)
+      _ = _ := Finset.sum_congr rfl (fun j _ =>
+        hint (fun q => ((A q).transpose *ᵥ (fun i => K q i)) j)
+          (0, EuclideanSpace.single j 1))
   obtain ⟨u, hu, heq⟩ := exists_local_contDiffOn_ae_eq_on_closedCell hG α e he hβ
     (ha₁t.trans htb₁) (htime.trans hreg) (Ω := V) Metric.isOpen_ball hVc hVs
     (Ω₀ := V₀) Metric.isOpen_ball hV₀V ha₁c hdb₁ (hct.trans htd)
@@ -604,7 +612,7 @@ private theorem contDiffOn_of_metric_equation_succ
   have hat := contDiffAt_of_affine_ae_eq s isOpen_Ioo Metric.isOpen_ball
     (hUc.mono (prod_mono (fun t ht => ⟨haa₁.trans (ha₁c.trans ht.1), (ht.2.trans hdb₁).trans hb₁b⟩)
       Subset.rfl)) ((image_mono (subset_closure.trans hV₀V)).trans hVΩ) hu heq
-      (t := p.1) (z := z) ⟨hct, htd⟩ (Metric.mem_ball_self (by linarith : 0 < r / 2))
+      (t := p.1) (z := z) ⟨hct, htd⟩ (Metric.mem_ball_self (half_pos hr))
   rw [hsz] at hat
   exact hat.contDiffWithinAt
 

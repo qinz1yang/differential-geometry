@@ -696,6 +696,37 @@ private lemma hasWeakPartialDeriv_chartPushedPartial_smooth
   unfold smoothChartExtPartial
   exact h_identity
 
+private lemma hasWeakPartialDeriv_of_tendsto_of_eLpNorm_bound
+    {d : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin d))}
+    {μ : Measure (EuclideanSpace ℝ (Fin d))} {C : ℝ}
+    (hC : ∀ f : EuclideanSpace ℝ (Fin d) → ℝ,
+      eLpNorm f 2 (volume.restrict Ω) ≤ ENNReal.ofReal C * eLpNorm f 2 μ)
+    (j : Fin d)
+    {u_n g_n : ℕ → EuclideanSpace ℝ (Fin d) → ℝ}
+    {u g : EuclideanSpace ℝ (Fin d) → ℝ}
+    (hu_n : ∀ n, MemLp (u_n n) 2 μ) (hg_n : ∀ n, MemLp (g_n n) 2 μ)
+    (hu : MemLp u 2 μ) (hg : MemLp g 2 μ)
+    (hweak : ∀ n, DeGiorgi.HasWeakPartialDeriv j (g_n n) (u_n n) Ω)
+    (hu_lim : Tendsto (fun n => eLpNorm (fun y => u_n n y - u y) 2 μ) atTop (𝓝 0))
+    (hg_lim : Tendsto (fun n => eLpNorm (fun y => g_n n y - g y) 2 μ) atTop (𝓝 0)) :
+    DeGiorgi.HasWeakPartialDeriv j g u Ω := by
+  have hmem : ∀ {f : EuclideanSpace ℝ (Fin d) → ℝ},
+      MemLp f 2 μ → MemLp f 2 (volume.restrict Ω) := fun {f} hf =>
+    lt_of_le_of_lt (hC f) (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hf)
+  have hlim : ∀ (f : ℕ → EuclideanSpace ℝ (Fin d) → ℝ),
+      Tendsto (fun n => eLpNorm (f n) 2 μ) atTop (𝓝 0) →
+      Tendsto (fun n => eLpNorm (f n) 2 (volume.restrict Ω)) atTop (𝓝 0) := by
+    intro f hf
+    have hscaled := ENNReal.Tendsto.const_mul (a := ENNReal.ofReal C)
+      (b := 0) hf (Or.inr ENNReal.ofReal_ne_top)
+    rw [mul_zero] at hscaled
+    exact tendsto_of_tendsto_of_tendsto_of_le_of_le
+      tendsto_const_nhds hscaled (fun _ => zero_le) (fun n => hC (f n))
+  exact DifferentialGeometry.Analysis.Sobolev.Euclidean.hasWeakPartialDeriv_of_tendsto_eLpNorm
+    (d := d) (p := 2) (by norm_num) j
+    (fun n => hmem (hu_n n)) (fun n => hmem (hg_n n)) (hmem hu) (hmem hg)
+    hweak (hlim _ hu_lim) (hlim _ hg_lim)
+
 omit [NeZero (Module.finrank ℝ E)] in
 theorem hasWeakPartialDeriv_chartPushedWeakPartialLp_on_compact
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -746,27 +777,6 @@ theorem hasWeakPartialDeriv_chartPushedWeakPartialLp_on_compact
   have h_partial_tendsto :=
     chartPushedWeakPartial_lp_tendsto_of_smoothApprox
       (I := I) (M := M) g α j h_tendsto
-  have h_tendsto_vol_of_weighted : ∀ (f : ℕ → EuclN → ℝ),
-      Tendsto (fun n => eLpNorm (f n) 2
-        ((chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartTargetEuclid (I := I) (M := M) α))) atTop (𝓝 0) →
-      Tendsto (fun n => eLpNorm (f n) 2
-        ((volume : Measure EuclN).restrict Ω)) atTop (𝓝 0) := by
-    intro f hf
-    have h_scaled : Tendsto (fun n => ENNReal.ofReal C_vol *
-        eLpNorm (f n) 2
-          ((chartPulledWeightedMeasure (I := I) g α).restrict
-            (chartTargetEuclid (I := I) (M := M) α))) atTop (𝓝 0) := by
-      have h := ENNReal.Tendsto.const_mul (a := ENNReal.ofReal C_vol)
-        (b := 0) hf (Or.inr ENNReal.ofReal_ne_top)
-      simpa only [mul_zero] using h
-    exact tendsto_of_tendsto_of_tendsto_of_le_of_le
-      tendsto_const_nhds h_scaled
-      (fun _ => zero_le) (fun n => hC_vol_Ω (f n))
-  have h_func_tendsto_vol := h_tendsto_vol_of_weighted
-    (fun n y => u_n_chart n y - u_lim_chart y) h_func_tendsto
-  have h_partial_tendsto_vol := h_tendsto_vol_of_weighted
-    (fun n y => g_n_chart n y - g_lim_chart y) h_partial_tendsto
   have hu_n_memLp_w : ∀ n,
       MemLp (u_n_chart n) 2
         ((chartPulledWeightedMeasure (I := I) g α).restrict
@@ -790,20 +800,6 @@ theorem hasWeakPartialDeriv_chartPushedWeakPartialLp_on_compact
         ((chartPulledWeightedMeasure (I := I) g α).restrict
           (chartTargetEuclid (I := I) (M := M) α)) :=
     MeasureTheory.Lp.memLp _
-  have hu_n_memLp : ∀ n, MemLp (u_n_chart n) 2 ((volume : Measure EuclN).restrict Ω) := by
-    intro n
-    refine lt_of_le_of_lt (hC_vol_Ω _) ?_
-    exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top (hu_n_memLp_w n)
-  have hu_lim_memLp : MemLp u_lim_chart 2 ((volume : Measure EuclN).restrict Ω) := by
-    refine lt_of_le_of_lt (hC_vol_Ω _) ?_
-    exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top hu_lim_memLp_w
-  have hg_n_memLp : ∀ n, MemLp (g_n_chart n) 2 ((volume : Measure EuclN).restrict Ω) := by
-    intro n
-    refine lt_of_le_of_lt (hC_vol_Ω _) ?_
-    exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top (hg_n_memLp_w n)
-  have hg_lim_memLp : MemLp g_lim_chart 2 ((volume : Measure EuclN).restrict Ω) := by
-    refine lt_of_le_of_lt (hC_vol_Ω _) ?_
-    exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top hg_lim_memLp_w
   have h_weak_n : ∀ n,
       DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) j
         (g_n_chart n) (u_n_chart n) Ω := by
@@ -814,13 +810,13 @@ theorem hasWeakPartialDeriv_chartPushedWeakPartialLp_on_compact
     refine hasWeakPartialDeriv_chartPushedPartial_smooth
       (I := I) (M := M) g α j (v n) hΩ_open ?_
     exact hΩ_in_K.trans hK_in
-  exact DifferentialGeometry.Analysis.Sobolev.Euclidean.hasWeakPartialDeriv_of_tendsto_eLpNorm
+  exact hasWeakPartialDeriv_of_tendsto_of_eLpNorm_bound hC_vol_Ω
     (d := Module.finrank ℝ E)
-    (p := 2) (by norm_num) j
+    j
     (u_n := u_n_chart) (g_n := g_n_chart)
     (u := u_lim_chart) (g := g_lim_chart)
-    hu_n_memLp hg_n_memLp hu_lim_memLp hg_lim_memLp h_weak_n
-    h_func_tendsto_vol h_partial_tendsto_vol
+    hu_n_memLp_w hg_n_memLp_w hu_lim_memLp_w hg_lim_memLp_w h_weak_n
+    h_func_tendsto h_partial_tendsto
 
 end ChartPushedWeakPartialOnVolume
 end Laplacian

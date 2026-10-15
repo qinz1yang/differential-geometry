@@ -156,6 +156,34 @@ private theorem paired_fold_restrict_target_property
   exact Eq.mp (congrArg P (ψ.toPartialEquiv.right_inv hzψ)) (hP (ψ.symm z) hzB)
 
 
+omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M] in
+private theorem paired_fold_injective_within_congr {F G : ℂ → M} {H : Set ℂ}
+    (heq : EqOn F G H) {z : ℂ} (hz : z ∈ H)
+    (hG : Function.Injective (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) G H z)) :
+    Function.Injective (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F H z) :=
+  Eq.mpr (congrArg (fun D : ℂ →L[ℝ] E => Function.Injective D)
+    (paired_fold_mfderivWithin_congr heq hz)) hG
+
+omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M] in
+private theorem paired_fold_injective_of_within_nhds {F : ℂ → M} {H : Set ℂ}
+    {z : ℂ} (hH : H ∈ 𝓝 z)
+    (hF : Function.Injective (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F H z)) :
+    Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F z) := by
+  rw [← mfderivWithin_of_mem_nhds hH]
+  exact hF
+
+omit [FiniteDimensional ℝ E] [T3Space M] in
+private theorem paired_fold_conormal_sum_ne_zero_congr
+    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {F₁ F₂ G₁ G₂ : ℂ → M} {H : Set ℂ}
+    (heq₁ : EqOn F₁ G₁ H) (heq₂ : EqOn F₂ G₂ H) {z : ℂ} (hz : z ∈ H)
+    (hG : (fun a b : E => a + b) (inwardConormalWithin g G₁ H z)
+      (inwardConormalWithin g G₂ H z) ≠ 0) :
+    (fun a b : E => a + b) (inwardConormalWithin g F₁ H z)
+      (inwardConormalWithin g F₂ H z) ≠ 0 := by
+  exact fun hF => hG ((congrArg₂ (fun a b : E => a + b)
+    (paired_fold_conormal_congr g heq₁ hz) (paired_fold_conormal_congr g heq₂ hz)).symm.trans hF)
+
+
 /-- On the same Morrey minimizer, the genuine paired source disks cannot be
 transverse at their matched marked point if the original disk derivative is
 injective at just those two source points. The full C¹ paired disks and their
@@ -410,33 +438,19 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near_of_inject
   have hd₂ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (diskExtension d ∘ conj)
       (closedHalfDisk 0 (1 / 4)) := hreg₂.congr hF₂
   have hdi₁ : ∀ z ∈ closedHalfDisk 0 (1 / 4), Function.Injective
-      (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension d) (closedHalfDisk 0 (1 / 4)) z) := by
-    intro z hz
-    have hD := paired_fold_mfderivWithin_congr (E := E) hF₁ hz
-    intro v w hvw
-    apply hrank₁ z hz
-    exact (congrArg (fun L : ℂ →L[ℝ] E => L v) hD).symm.trans
-      (hvw.trans (congrArg (fun L : ℂ →L[ℝ] E => L w) hD))
+      (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension d) (closedHalfDisk 0 (1 / 4)) z) :=
+    fun z hz => paired_fold_injective_within_congr hF₁ hz (hrank₁ z hz)
   have hdi₂ : ∀ z ∈ closedHalfDisk 0 (1 / 4), Function.Injective
       (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension d ∘ conj)
-        (closedHalfDisk 0 (1 / 4)) z) := by
-    intro z hz
-    have hD := paired_fold_mfderivWithin_congr (E := E) hF₂ hz
-    intro v w hvw
-    apply hrank₂ z hz
-    exact (congrArg (fun L : ℂ →L[ℝ] E => L v) hD).symm.trans
-      (hvw.trans (congrArg (fun L : ℂ →L[ℝ] E => L w) hD))
+        (closedHalfDisk 0 (1 / 4)) z) :=
+    fun z hz => paired_fold_injective_within_congr hF₂ hz (hrank₂ z hz)
   have hzero : (0 : ℂ) ∈ closedHalfDisk 0 (1 / 4) := by
     refine ⟨(show 0 ≤ (0 : ℂ).im from le_rfl), ?_⟩
     simpa only [Metric.mem_closedBall, Complex.ofReal_zero, dist_self] using hquarter.le
   have hdfold : (inwardConormalWithin g (diskExtension d) (closedHalfDisk 0 (1 / 4)) 0 : E) +
       (tangentSpaceCast 𝓘(ℝ, E) ((diskExtension d ∘ conj) 0) (diskExtension d 0)
         (inwardConormalWithin g (diskExtension d ∘ conj) (closedHalfDisk 0 (1 / 4)) 0) : E) ≠ 0 := by
-    change (fun a b : E => a + b)
-      (inwardConormalWithin g (diskExtension d) (closedHalfDisk 0 (1 / 4)) 0)
-      (inwardConormalWithin g (diskExtension d ∘ conj) (closedHalfDisk 0 (1 / 4)) 0) ≠ 0
-    rw [paired_fold_conormal_congr g hF₁ hzero, paired_fold_conormal_congr g hF₂ hzero]
-    exact hnonzero
+    exact paired_fold_conormal_sum_ne_zero_congr g hF₁ hF₂ hzero hnonzero
   have hdcenter : diskExtension d 0 ∈ interior W := by
     rw [hF₁ hzero, Function.comp_apply, hcenter₁]
     exact hpW
@@ -464,15 +478,13 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near_of_inject
       closedHalfDisk 0 (1 / 4) ∈ 𝓝 z :=
     mem_of_superset ((openHalfDisk 0 (1 / 4)).isOpen.mem_nhds (hopen hz)) hopenClosed
   have hi₁ : ∀ z ∈ Metric.ball (0 : ℂ) r ∩ {z : ℂ | 0 < z.im},
-      Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension d) z) := by
-    intro z hz
-    rw [← mfderivWithin_of_mem_nhds (hclosedNhds z hz)]
-    exact hdi₁ z (mem_of_mem_nhds (hclosedNhds z hz))
+      Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension d) z) :=
+    fun z hz => paired_fold_injective_of_within_nhds (hclosedNhds z hz)
+      (hdi₁ z (mem_of_mem_nhds (hclosedNhds z hz)))
   have hi₂ : ∀ z ∈ Metric.ball (0 : ℂ) r ∩ {z : ℂ | 0 < z.im},
-      Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension d ∘ conj) z) := by
-    intro z hz
-    rw [← mfderivWithin_of_mem_nhds (hclosedNhds z hz)]
-    exact hdi₂ z (mem_of_mem_nhds (hclosedNhds z hz))
+      Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension d ∘ conj) z) :=
+    fun z hz => paired_fold_injective_of_within_nhds (hclosedNhds z hz)
+      (hdi₂ z (mem_of_mem_nhds (hclosedNhds z hz)))
   obtain ⟨w, K, hwLip, hwtrace, _, hwarea⟩ :=
     exists_disk_area_lt_of_chart_fold_divergence_neg g v hvLip χ (by simp) hχsrc hχinside
       hvW Φ hΦ hΦzero Y hY hvelocity 0 r

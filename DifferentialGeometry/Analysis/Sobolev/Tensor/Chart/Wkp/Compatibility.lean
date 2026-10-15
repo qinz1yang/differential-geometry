@@ -268,7 +268,7 @@ theorem secCompDecomp
             chartPullback (I := I) (M := M) β
               (fun z => transCoeffE (I := I) (M := M) r s β α P Q z *
                 secChartComp (I := I) (M := M) r s S β Q.1 Q.2 z) x
-        rw [chartPullback_apply_of_mem (I := I) (M := M) β _ hxβ,
+        simp only [chartPullback_apply_of_mem (I := I) (M := M) β _ hxβ,
           transCoeffE_apply (I := I) (M := M) r s β α P Q hxβ,
           secComp_coord (I := I) (M := M) r s S β Q hxβ,
           transportCoeffManifold_apply]

@@ -207,63 +207,64 @@ theorem crossingContinuation_holds (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.
             |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t y v| ≤
               Cgrad * G.flow.scalar t y * Real.sqrt (G.flow.scalar t y) *
                 Real.sqrt ((G.flow.base.metric t).inner y v v)) := by
-    intro n
-    have hsq : (0 : ℝ) < 1 / (2 * (((n : ℝ) + 1) * qcan n)) :=
-      div_pos one_pos (mul_pos two_pos (mul_pos (by positivity) (hq0 n)))
-    obtain ⟨qs, hqs1, hqs2, p₀, δb, ρb, hacc, hrad, hord, hδb, hρb, H, hH, p, records, hrec,
-        hpinch, hfail⟩ :=
-      hneg n (min (1 / ((n : ℝ) + 1)) (δs n))
-        (min (Real.sqrt (1 / (2 * (((n : ℝ) + 1) * qcan n)))) (ρs n))
-        (min (1 / ((n : ℝ) + 1)) (εs n)) (lt_min (by positivity) (hδs n))
-        (lt_min (Real.sqrt_pos.mpr hsq) (hρs n)) (lt_min (by positivity) (hεs n))
-    have hT := hslice n p₀ δb ρb (hacc.trans (min_le_right _ _)) ((le_max_right _ _).trans hrad)
-      ((le_max_right _ _).trans hord) (hδb.trans (min_le_right _ _))
-      (hρb.trans (min_le_right _ _)) H hH.1 hH.2.2.2.2 p records hrec
-    have hqn : (n : ℝ) + 1 ≤ qcan n ∧ qcan n ≤ qs ∧ qs ≤ Cs * qcan n :=
-      ⟨(le_max_left _ _).trans (hqcan n), hqs1, hqs2⟩
-    have hparn : p₀.modelAccuracy ≤ 1 / ((n : ℝ) + 1) ∧ (n : ℝ) + 1 ≤ max ((n : ℝ) + 1) Rs ∧
-        max ((n : ℝ) + 1) Rs ≤ p₀.modelRadius ∧ n + 2 ≤ p₀.modelOrder ∧
-        δb ≤ 1 / ((n : ℝ) + 1) :=
-      ⟨hacc.trans (min_le_left _ _), le_max_left _ _, hrad, (le_max_left _ _).trans hord,
-        hδb.trans (min_le_left _ _)⟩
-    rcases imp_iff_not_or.mp hfail with hev | hterm
-    · push Not at hev
-      obtain ⟨j, hcan, hder, hgrad, hspat, t₀, ht₀, hcb, hdb, hgb, hsb, hnc, hfail⟩ := hev
-      obtain ⟨hreg, hstart⟩ :=
-        hT j.castSucc _ (H.toHistory.event j).incoming (H.event_initial j) hder
-      obtain ⟨η, t, y, hsliver, hbad, hclause⟩ :=
-        RetainedCoreHistory.exists_sliver_bad_point (H.prefixAt j.castSucc)
-          (H.toHistory.event j).incoming (H.prefixRecords j.castSucc records) (n := n) hCtpos
-          (hq0 n) ht₀ hreg hstart hdb (fun ⟨η, hη, hb⟩ => hfail η hη
-            fun y t hat ht₀' htη hts hR hS => hb y t hat ht₀' htη hts hR
-              ⟨hS.1, fun h' => hS.2 (H.capWindowPoint_of_prefixAt j records h')⟩)
-      exact ⟨H.prefixAt j.castSucc, H.time j.succ, (H.toHistory.event j).incoming, p, p₀,
-        H.prefixRecords j.castSucc records, δb, ρb, qs, t₀, η, t, y,
-        H.inCutoffClass_prefixAt hH j.castSucc,
-        ⟨(H.isContinuationSlab_event hH.2.2.1 j).1, H.event_initial j⟩,
-        H.isCanonicalCutoffRecordFamily_prefixAt j.castSucc hrec, hqn, hparn,
-        fun i b => RetainedCoreHistory.le_static_scale_of_neckRadius_le
-          (H.isCanonicalCutoffRecordFamily_prefixAt j.castSucc hrec) hH.2.2.2.2
-          (mul_pos (by positivity) (hq0 n)) hρb (min_le_left _ _) i b,
-        ⟨H.eventSlabsPinched_prefixAt j.castSucc hpinch, hpinch j⟩,
-        ⟨H.eventSlabsCanonical_prefixAt j.castSucc hcan,
-          H.eventSlabsDerivative_prefixAt j.castSucc hder,
-          H.eventSlabsGradient_prefixAt j.castSucc hgrad,
-          H.eventSlabsSpatiallyCanonical_prefixAt j.castSucc hspat,
-          H.noncollapsedBefore_prefixAt j.castSucc hnc ht₀.1⟩,
-        ⟨ht₀, hcb, hdb, hgb, hsb, H.terminalNoncollapsedBefore_prefixAt j hnc⟩, hsliver, hbad,
-        hclause⟩
-    · obtain ⟨s, G, hG, hpG, hcan, hder, hgrad, hspat, hncL, t₀, ht₀, hcb, hdb, hgb, hsb, hnc,
-        hfail⟩ := hterm
-      obtain ⟨hreg, hstart⟩ := hT (Fin.last H.eventCount) s G hG.2 hder
-      obtain ⟨η, t, y, hsliver, hbad, hclause⟩ :=
-        RetainedCoreHistory.exists_sliver_bad_point H G records (n := n) hCtpos (hq0 n) ht₀ hreg
-          hstart hdb (fun ⟨η, hη, hb⟩ => hfail η hη hb)
-      exact ⟨H, s, G, p, p₀, records, δb, ρb, qs, t₀, η, t, y, hH, hG, hrec, hqn, hparn,
-        fun i b => RetainedCoreHistory.le_static_scale_of_neckRadius_le hrec hH.2.2.2.2
-          (mul_pos (by positivity) (hq0 n)) hρb (min_le_left _ _) i b,
-        ⟨hpinch, hpG⟩, ⟨hcan, hder, hgrad, hspat, hncL⟩, ⟨ht₀, hcb, hdb, hgb, hsb, hnc⟩, hsliver,
-        hbad, hclause⟩
+    as_aux_lemma =>
+      intro n
+      have hsq : (0 : ℝ) < 1 / (2 * (((n : ℝ) + 1) * qcan n)) :=
+        div_pos one_pos (mul_pos two_pos (mul_pos (by positivity) (hq0 n)))
+      obtain ⟨qs, hqs1, hqs2, p₀, δb, ρb, hacc, hrad, hord, hδb, hρb, H, hH, p, records, hrec,
+          hpinch, hfail⟩ :=
+        hneg n (min (1 / ((n : ℝ) + 1)) (δs n))
+          (min (Real.sqrt (1 / (2 * (((n : ℝ) + 1) * qcan n)))) (ρs n))
+          (min (1 / ((n : ℝ) + 1)) (εs n)) (lt_min (by positivity) (hδs n))
+          (lt_min (Real.sqrt_pos.mpr hsq) (hρs n)) (lt_min (by positivity) (hεs n))
+      have hT := hslice n p₀ δb ρb (hacc.trans (min_le_right _ _)) ((le_max_right _ _).trans hrad)
+        ((le_max_right _ _).trans hord) (hδb.trans (min_le_right _ _))
+        (hρb.trans (min_le_right _ _)) H hH.1 hH.2.2.2.2 p records hrec
+      have hqn : (n : ℝ) + 1 ≤ qcan n ∧ qcan n ≤ qs ∧ qs ≤ Cs * qcan n :=
+        ⟨(le_max_left _ _).trans (hqcan n), hqs1, hqs2⟩
+      have hparn : p₀.modelAccuracy ≤ 1 / ((n : ℝ) + 1) ∧ (n : ℝ) + 1 ≤ max ((n : ℝ) + 1) Rs ∧
+          max ((n : ℝ) + 1) Rs ≤ p₀.modelRadius ∧ n + 2 ≤ p₀.modelOrder ∧
+          δb ≤ 1 / ((n : ℝ) + 1) :=
+        ⟨hacc.trans (min_le_left _ _), le_max_left _ _, hrad, (le_max_left _ _).trans hord,
+          hδb.trans (min_le_left _ _)⟩
+      rcases imp_iff_not_or.mp hfail with hev | hterm
+      · push Not at hev
+        obtain ⟨j, hcan, hder, hgrad, hspat, t₀, ht₀, hcb, hdb, hgb, hsb, hnc, hfail⟩ := hev
+        obtain ⟨hreg, hstart⟩ :=
+          hT j.castSucc _ (H.toHistory.event j).incoming (H.event_initial j) hder
+        obtain ⟨η, t, y, hsliver, hbad, hclause⟩ :=
+          RetainedCoreHistory.exists_sliver_bad_point (H.prefixAt j.castSucc)
+            (H.toHistory.event j).incoming (H.prefixRecords j.castSucc records) (n := n) hCtpos
+            (hq0 n) ht₀ hreg hstart hdb (fun ⟨η, hη, hb⟩ => hfail η hη
+              fun y t hat ht₀' htη hts hR hS => hb y t hat ht₀' htη hts hR
+                ⟨hS.1, fun h' => hS.2 (H.capWindowPoint_of_prefixAt j records h')⟩)
+        exact ⟨H.prefixAt j.castSucc, H.time j.succ, (H.toHistory.event j).incoming, p, p₀,
+          H.prefixRecords j.castSucc records, δb, ρb, qs, t₀, η, t, y,
+          H.inCutoffClass_prefixAt hH j.castSucc,
+          ⟨(H.isContinuationSlab_event hH.2.2.1 j).1, H.event_initial j⟩,
+          H.isCanonicalCutoffRecordFamily_prefixAt j.castSucc hrec, hqn, hparn,
+          fun i b => RetainedCoreHistory.le_static_scale_of_neckRadius_le
+            (H.isCanonicalCutoffRecordFamily_prefixAt j.castSucc hrec) hH.2.2.2.2
+            (mul_pos (by positivity) (hq0 n)) hρb (min_le_left _ _) i b,
+          ⟨H.eventSlabsPinched_prefixAt j.castSucc hpinch, hpinch j⟩,
+          ⟨H.eventSlabsCanonical_prefixAt j.castSucc hcan,
+            H.eventSlabsDerivative_prefixAt j.castSucc hder,
+            H.eventSlabsGradient_prefixAt j.castSucc hgrad,
+            H.eventSlabsSpatiallyCanonical_prefixAt j.castSucc hspat,
+            H.noncollapsedBefore_prefixAt j.castSucc hnc ht₀.1⟩,
+          ⟨ht₀, hcb, hdb, hgb, hsb, H.terminalNoncollapsedBefore_prefixAt j hnc⟩, hsliver, hbad,
+          hclause⟩
+      · obtain ⟨s, G, hG, hpG, hcan, hder, hgrad, hspat, hncL, t₀, ht₀, hcb, hdb, hgb, hsb, hnc,
+          hfail⟩ := hterm
+        obtain ⟨hreg, hstart⟩ := hT (Fin.last H.eventCount) s G hG.2 hder
+        obtain ⟨η, t, y, hsliver, hbad, hclause⟩ :=
+          RetainedCoreHistory.exists_sliver_bad_point H G records (n := n) hCtpos (hq0 n) ht₀ hreg
+            hstart hdb (fun ⟨η, hη, hb⟩ => hfail η hη hb)
+        exact ⟨H, s, G, p, p₀, records, δb, ρb, qs, t₀, η, t, y, hH, hG, hrec, hqn, hparn,
+          fun i b => RetainedCoreHistory.le_static_scale_of_neckRadius_le hrec hH.2.2.2.2
+            (mul_pos (by positivity) (hq0 n)) hρb (min_le_left _ _) i b,
+          ⟨hpinch, hpG⟩, ⟨hcan, hder, hgrad, hspat, hncL⟩, ⟨ht₀, hcb, hdb, hgb, hsb, hnc⟩, hsliver,
+          hbad, hclause⟩
   choose H s G p p₀ records δb ρb qs t₀ η t y hH hG hrec hq hpar hscale hpinch hslabs hbefore
     hsliver hbad hclause using hpack
   have hts : ∀ n, t n < s n := fun n => (hbad n).2.2.1.trans (hsliver n).2.1

@@ -756,8 +756,7 @@ theorem lRegularizedRange_scale
     mem_lRegularizedDomain_of_time_slab S hS (time : Real) B.center Z b hbpos.le hslab
   let alpha : Real → N := lRegularizedCurve S (time : Real) B.center Z
   have halpha : ContinuousOn alpha (Icc (0 : Real) b) := by
-    simpa only [alpha] using
-      (lRegularizedCurve_c1On S hS (time : Real) B.center Z hbdom).continuousOn
+    exact (lRegularizedCurve_c1On S hS (time : Real) B.center Z hbdom).continuousOn
   let Q : Real := Real.exp (2 * A * eps * B.radius ^ 2)
   have harg0 : 0 ≤ 2 * A * eps * B.radius ^ 2 :=
     mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hA) heps.le)
@@ -827,7 +826,7 @@ theorem lRegularizedRange_scale
         (S.base.metric ((time : Real) - q ^ 2)).inner x v v ≤
           Q * (S.base.metric (time : Real)).inner x v v := by
       intro x v
-      simpa only [Q] using (hmetric eps heps.le hepsOne B.radius B.radius_pos
+      exact (hmetric eps heps.le hepsOne B.radius B.radius_pos
         hBrho ((time : Real) - q ^ 2) hqt x v).2
     have hdist := edistOf_le_of_quad (I := J)
       (S.base.metric (time : Real))
@@ -907,7 +906,7 @@ theorem lRegularizedRange_scale
               (lVelocity (I := J) alpha q) (lVelocity (I := J) alpha q) ≤
             Q * (S.base.metric ((time : Real) - q ^ 2)).inner (alpha q)
               (lVelocity (I := J) alpha q) (lVelocity (I := J) alpha q) := by
-        simpa only [Q] using (hmetric eps heps.le hepsOne B.radius B.radius_pos
+        exact (hmetric eps heps.le hepsOne B.radius B.radius_pos
           hBrho ((time : Real) - q ^ 2) hqt (alpha q)
             (lVelocity (I := J) alpha q)).1
       calc
@@ -916,8 +915,7 @@ theorem lRegularizedRange_scale
           Q * (S.base.metric ((time : Real) - q ^ 2)).inner (alpha q)
             (lVelocity (I := J) alpha q) (lVelocity (I := J) alpha q) := hquad
         _ ≤ Q * (1 / (8 * eps)) :=
-          mul_le_mul_of_nonneg_left (by
-            simpa only [alpha, lRegularizedSpeedSq] using hqSpeed) hQpos.le
+          mul_le_mul_of_nonneg_left hqSpeed hQpos.le
         _ ≤ (4 / 3 : Real) * (1 / (8 * eps)) :=
           mul_le_mul_of_nonneg_right hQle (by positivity)
         _ = 1 / (6 * eps) := by
@@ -928,7 +926,7 @@ theorem lRegularizedRange_scale
           (lVelocity (I := J) alpha q) (lVelocity (I := J) alpha q))
         volume 0 t := by
       rw [intervalIntegrable_iff_integrableOn_Icc_of_le ht.1.le]
-      simpa only [alpha] using hE
+      exact hE
     have hEC : curveEnergy (I := J) (S.base.metric (time : Real)) alpha 0 t ≤
         t / (6 * eps) := by
       calc
@@ -949,24 +947,28 @@ theorem lRegularizedRange_scale
         rw [← hbSq]
         exact (sq_le_sq₀ ht.1.le hbpos.le).2 (ht.2.trans hs.2)
       exact regularized_energy_reach_lt_half heps B.radius_pos ht.1 htSq
+    have hsqrtt : Real.sqrt (t ^ 2) = t := by
+      rw [Real.sqrt_sq_eq_abs, abs_of_pos ht.1]
     have hhalf := lExp_mem_ball (I := J) S hS time Bhalf Z (t ^ 2)
-      (t / (6 * eps)) (by
-        simpa only [Real.sqrt_sq_eq_abs, abs_of_pos ht.1] using htDom)
-      (by simpa only [Real.sqrt_sq_eq_abs, abs_of_pos ht.1, alpha, Bhalf] using hE)
-      (by simpa only [Real.sqrt_sq_eq_abs, abs_of_pos ht.1, alpha, Bhalf] using hEC)
+      (t / (6 * eps)) (by rw [hsqrtt]; exact htDom)
+      (by rw [hsqrtt]; exact hE)
+      (by rw [hsqrtt]; exact hEC)
       hreach
     have halphaHalf : alpha t ∈ Bhalf.set := by
-      simpa only [alpha, Bhalf, lExp, Real.sqrt_sq_eq_abs, abs_of_pos ht.1] using hhalf
+      change lRegularizedCurve S (time : Real) B.center Z (Real.sqrt (t ^ 2)) ∈
+        Bhalf.set at hhalf
+      rw [hsqrtt] at hhalf
+      exact hhalf
     have hhalfO : Bhalf.set ⊆ O := by
       intro y hy
-      simpa only [O, Bhalf, FlowMetricBall.set, FlowMetricBall.setAt] using hy
+      exact hy
     exact hfrontNot ((interior_maximal hOK hOopen) (hhalfO halphaHalf))
   constructor
   · change riemannianEDistOf (I := J) (S.base.metric (time : Real)) B.center
         (lRegularizedCurve S (time : Real) B.center Z s) ≤
       ENNReal.ofReal (B.radius / 2) at hsK ⊢
     exact hsK
-  · simpa only [alpha] using hKmove s hs hsK
+  · exact hKmove s hs hsK
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

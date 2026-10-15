@@ -720,9 +720,8 @@ theorem hTRs_of_driver_gate_HCTD :
     hbcad⟩ := hpk hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord hε hC1 hC2 hCt
       pF records hprad hpord hpacc hpq hcan hlink hradl hold hδ hrec
   have hte : StandardCap.transitionEnd + 10 < capWindowRadius_C11E + 1 := by
-    have := StandardCap.transitionEnd_pos
     unfold capWindowRadius_C11E
-    linarith
+    linarith only [StandardCap.transitionEnd_pos]
   have hεs : ε ≤ εStrong_C12X.{u} := by rw [hε]; exact hs
   have hcw : εStrong_C12X.{u} ≤ crossingWindowNeckAccuracy.{u} := by
     unfold εStrong_C12X
@@ -771,8 +770,9 @@ theorem hTRs_of_driver_gate_HCTD :
   refine hfr' ind c hc Tn pT hTc aSeed haT hclock hone hsm hvolG h2G ?_ seedTrace σ y R hsT has L
     hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii hdσ ?_ i hi
   · intro k x hx1 hx2
-    have hxpos : 0 < x := by linarith [h2G k]
-    have h0 : 0 ≤ 4 * (c k * x) / 3 := by have := hc k; positivity
+    have hxpos : 0 < x := by linarith only [hx1, h2G k]
+    have h0 : 0 ≤ 4 * (c k * x) / 3 :=
+      div_nonneg (mul_nonneg (by norm_num) (mul_nonneg (hc k).le hxpos.le)) (by norm_num)
     rw [hdq _ h0]
     exact hnrG k x hx1 hx2
   · intro k

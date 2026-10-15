@@ -110,8 +110,13 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distan
                 ENNReal.ofReal ((Nat.card E.transition.trace.tubes.Index : ℝ) * v) ≤
               riemannianVolumeMeasure ThreeModel E.incoming.terminalRegularOpen
                 E.terminal.metric F := by
-  obtain ⟨Cdist, hCdist, fixed, c, hc, hF⟩ :=
+  obtain ⟨Cdist, hCdistData⟩ :=
     exists_uniform_horn_cutoff_record_of_fineCutNecks_of_le_with_radial_coordinates_with_distance_scalars.{u}
+  have hCdist := hCdistData.1
+  obtain ⟨fixed, c, hcData⟩ := hCdistData.2
+  have hc := hcData.1
+  have hF := hcData.2
+  clear hCdistData hcData
   refine ⟨Cdist, hCdist, fixed, c, hc, ?_⟩
   intro P₀ g₀
   have hpinch := pinchingThroughSurgery P₀ g₀
@@ -121,7 +126,13 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distan
   specialize hstrong ε₁ hε₁ hε₁'
   obtain ⟨εs, hεs, -, hstrong⟩ := hstrong
   specialize hF P₀ g₀ eta heta
-  obtain ⟨εP, εF, hεP, hεPη, hεF, hεF11, hF⟩ := hF
+  obtain ⟨εP, εF, hEpsilonData⟩ := hF
+  have hεP := hEpsilonData.1
+  have hεPη := hEpsilonData.2.1
+  have hεF := hEpsilonData.2.2.1
+  have hεF11 := hEpsilonData.2.2.2.1
+  have hF := hEpsilonData.2.2.2.2
+  clear hEpsilonData
   intro B εbar hB hεbar
   specialize hpinch B hB
   obtain ⟨phi, δA, ρA, εA, hphi, hδA, hρA, hεA, hpinch⟩ := hpinch
@@ -150,7 +161,11 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distan
     ⟨max (max Dcap (Dtrace + 1)) Dh, (le_max_right _ _).trans (le_max_left _ _),
       (le_max_left _ _).trans (le_max_left _ _), le_max_right _ _⟩
   specialize hF Dtrace Dbig r (1 / 1000) Ctime hDbigT (by norm_num) le_rfl hr hDtrace
-  obtain ⟨εold, δold, hεold, hδold, hF⟩ := hF
+  obtain ⟨εold, δold, hOldData⟩ := hF
+  have hεold := hOldData.1
+  have hδold := hOldData.2.1
+  have hF := hOldData.2.2
+  clear hOldData
   obtain ⟨acc, hacc, haccold, hacccap, hacch, haccA⟩ :
       ∃ acc : ℝ, 0 < acc ∧ acc ≤ εold ∧ acc ≤ εcap ∧ acc ≤ εh ∧ acc ≤ εA :=
     ⟨min (min εold εcap) (min εh εA), lt_min (lt_min hεold hεcap) (lt_min hεh hεA),
@@ -171,19 +186,28 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distan
     ⟨max (max mcap (⌈(1 / 1000 : ℝ)⁻¹⌉₊ + 2)) mh, (le_max_left _ _).trans (le_max_left _ _),
       (le_max_right _ _).trans (le_max_left _ _), le_max_right _ _⟩
   specialize hF mord acc hacc δb hδb
-  obtain ⟨δ, εcut, -, -, hδη, hεcut, -, hF⟩ := hF
+  obtain ⟨δ, εcut, hCutData⟩ := hF
+  have hδη := hCutData.2.2.1
+  have hεcut := hCutData.2.2.2.1
+  have hF := hCutData.2.2.2.2.2
+  clear hCutData
   have hεc : 0 < min εcut (1 / 4) := lt_min hεcut (by norm_num)
   specialize hsupply (min εcut (1 / 4)) hεc ((min_le_right _ _).trans_lt (by norm_num))
   obtain ⟨Kfine, hK, hsupply⟩ := hsupply
   specialize hF C1s C2s hC2s
-  obtain ⟨C, Λ, -, -, hF⟩ := hF
+  obtain ⟨C, Λ, hScaleData⟩ := hF
+  have hF := hScaleData.2.2
+  clear hScaleData
   obtain ⟨ρb, hρb, hρbmax, hρbh, hρbA⟩ :
       ∃ ρb : ℝ, 0 < ρb ∧ ρb ≤ ρmax ∧ ρb ≤ ρh ∧ ρb ≤ ρA :=
     ⟨min ρmax (min ρh ρA), lt_min hρmax (lt_min hρh hρA), min_le_left _ _,
       (min_le_right _ _).trans (min_le_left _ _), (min_le_right _ _).trans (min_le_right _ _)⟩
   specialize hF qh (1 / 2 * ρb) 1 Kfine hqh0 (mul_pos (by norm_num) hρb) one_pos
     (zero_le_one.trans hK)
-  obtain ⟨Q, v, -, hv, -, hF⟩ := hF
+  obtain ⟨Q, v, hDebitData⟩ := hF
+  have hv := hDebitData.2.1
+  have hF := hDebitData.2.2.2
+  clear hDebitData
   obtain ⟨p₀, hpf, hpD, hpm, hpa, hpc, hpδ, hpρ, hpp⟩ : ∃ p₀ : CutoffParameters,
       p₀.fixed = fixed ∧ p₀.modelRadius = Dbig ∧ p₀.modelOrder = mord ∧
       p₀.modelAccuracy = acc ∧ p₀.recenterConstant = c ∧
@@ -236,11 +260,34 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distan
           (p₀.withNeckRadius ρ' hρ') hG (fun y t ht hy => hderG y t ht (hqh.trans_lt hy))
           (fun y t ht hy => hgradG y t ht (hqh.trans_lt hy)) hstrongG hncG P' hεPη Q hKQ))
   clear * - hF hpf hpD hpm hpa hpc hclass hδη hpρ hs0
-  obtain ⟨ρ, hρ, hρle, -, -, -, -, P, -, -, -, -, -, Qout, E, hOld, K', initialK, i, parameters,
-      n, δO, kO, NO, hδO, rot, hmark, side, hord, hδ1, Nrec, eO, -, hEG, hEL, hbfr, -, -, -, -,
-      -, -, hi, -, -, -, -, -, happend, hpδ', -, hpρ', hpf', hpc', hpm', hpD', hpa', -, -, -,
-      -, -, -, hrecord, hvol, -, hDistance⟩ := hF
-  obtain ⟨Record, -, -, -, -, hwin, hcoordinates, hdeep, hstdE, -, -⟩ := hrecord
+  obtain ⟨ρ, hρ, hρdata⟩ := hF
+  have hρle := hρdata.1
+  obtain ⟨P, hPdata⟩ := hρdata.2.2.2.2.2
+  obtain ⟨Qout, E, hOld, K', initialK, i, parameters,
+      n, δO, kO, NO, hδO, rot, hmark, side, hord, hδ1, Nrec, eO, hEventData⟩ :=
+    hPdata.2.2.2.2.2
+  have hEG := hEventData.2.1
+  have hEL := hEventData.2.2.1
+  have hbfr := hEventData.2.2.2.1
+  have hIndexData := hEventData.2.2.2.2.2.2.2.2.2.2
+  have hi := hIndexData.1
+  have hParameterData := hIndexData.2.2.2.2.2.2
+  have happend := hParameterData.1
+  have hpδ' := hParameterData.2.1
+  have hpρ' := hParameterData.2.2.2.1
+  have hpf' := hParameterData.2.2.2.2.1
+  have hpc' := hParameterData.2.2.2.2.2.1
+  have hpm' := hParameterData.2.2.2.2.2.2.1
+  have hpD' := hParameterData.2.2.2.2.2.2.2.1
+  have hpa' := hParameterData.2.2.2.2.2.2.2.2.1
+  have hRecordData := hParameterData.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  obtain ⟨Record, hRecordProperties⟩ := hRecordData.1
+  have hwin := hRecordProperties.2.2.2.2.1
+  have hcoordinates := hRecordProperties.2.2.2.2.2.1
+  have hdeep := hRecordProperties.2.2.2.2.2.2.1
+  have hstdE := hRecordProperties.2.2.2.2.2.2.2.1
+  have hvol := hRecordData.2.1
+  have hDistance := hRecordData.2.2.2
   obtain ⟨Eappend, hOldAppend, hInitial, hHEq, hK⟩ := happend
   have hDistanceE : parameters.modelAccuracy ≤ 1 / 2 →
       standardCapL + 1 ≤ parameters.modelRadius → E.HasUniformDistanceScalar Cdist :=

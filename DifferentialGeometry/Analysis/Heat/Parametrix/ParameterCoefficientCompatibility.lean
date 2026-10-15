@@ -28,6 +28,61 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
+private theorem heatParametrixCoefficientInCoordinates_eventuallyEq_of_inverse_eventuallyEq
+    {g : SmoothRiemannianMetric I M} {p : M}
+    {Φ : E → M} {Ψ ψ : M → E} {J : E → ℝ}
+    (hψ : ψ =ᶠ[𝓝 p] Ψ) (hψzero : Tendsto ψ (𝓝 p) (𝓝 (0 : E)))
+    (hforw : Tendsto Φ (𝓝 (0 : E)) (𝓝 p))
+    (hraw : ∀ j : ℕ, heatParametrixCoefficientInCoordinates g Φ Ψ J j =ᶠ[𝓝 p]
+      heatParametrixCoefficient g p j) (k : ℕ) :
+    heatParametrixCoefficientInCoordinates g Φ ψ J k =ᶠ[𝓝 p]
+      heatParametrixCoefficientInCoordinates g Φ Ψ J k := by
+  let a : ℕ → M → ℝ := heatParametrixCoefficientInCoordinates g Φ ψ J
+  let b : ℕ → M → ℝ := heatParametrixCoefficientInCoordinates g Φ Ψ J
+  let V : Set M := (normalChartAt g p).source ∩
+    (normalChartAt g p) ⁻¹' Metric.ball (0 : E) (expMapC2Radius g p)
+  have hV : IsOpen V :=
+    (normalChartAt_contMDiffOn g p).continuousOn.isOpen_inter_preimage
+      (normalChartAt g p).open_source Metric.isOpen_ball
+  have hpV : p ∈ V := by
+    refine ⟨normalChartAt_source g p, ?_⟩
+    change normalChartAt g p p ∈ Metric.ball (0 : E) (expMapC2Radius g p)
+    rw [normalChartAt_centre]
+    exact Metric.mem_ball_self (expMapC2Radius_pos g p)
+  have hab : ∀ j : ℕ, a j =ᶠ[𝓝 p] b j := by
+    intro j
+    induction j with
+    | zero =>
+      filter_upwards [hψ] with q hq
+      change (Real.sqrt (J (ψ q)))⁻¹ = (Real.sqrt (J (Ψ q)))⁻¹
+      rw [hq]
+    | succ j ih =>
+      have hΔ : laplacian (LeviCivita g) g (a j) =ᶠ[𝓝 p]
+          laplacian (LeviCivita g) g (b j) := by
+        filter_upwards [ih.eventuallyEq_nhds, (hraw j).eventuallyEq_nhds,
+          hV.mem_nhds hpV] with q hq hr hqV
+        have hs := ((contMDiffOn_heatParametrixCoefficient g p j q hqV).contMDiffAt
+          (hV.mem_nhds hqV)).congr_of_eventuallyEq hr
+        exact laplacian_congr_of_eventuallyEq (LeviCivita g) g
+          (hs.congr_of_eventuallyEq hq) hs hq
+      have hin : (fun v : E => Real.sqrt (J v) *
+          laplacian (LeviCivita g) g (a j) (Φ v)) =ᶠ[𝓝 (0 : E)]
+          fun v : E => Real.sqrt (J v) *
+            laplacian (LeviCivita g) g (b j) (Φ v) := by
+        filter_upwards [hΔ.comp_tendsto hforw] with v hv
+        exact congrArg (fun z => Real.sqrt (J v) * z) hv
+      have hrad := (radialIntegral_eventuallyEq j hin).comp_tendsto hψzero
+      filter_upwards [hψ, hrad] with q hq hr
+      change (Real.sqrt (J (ψ q)))⁻¹ *
+          radialIntegral j (fun v => Real.sqrt (J v) *
+            laplacian (LeviCivita g) g (a j) (Φ v)) (ψ q) =
+        (Real.sqrt (J (Ψ q)))⁻¹ *
+          radialIntegral j (fun v => Real.sqrt (J v) *
+            laplacian (LeviCivita g) g (b j) (Φ v)) (Ψ q)
+      simp only [Function.comp_apply] at hr hq
+      rw [hr, hq]
+  exact hab k
+
 theorem heatParametrixCoefficientInTrivialization_eventuallyEq
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {c p : M}
     (B : DiagonalInverseBranch g hEnorm c)
@@ -91,49 +146,9 @@ theorem heatParametrixCoefficientInTrivialization_eventuallyEq
     have h : Tendsto (Φ ∘ L) (𝓝 (0 : E)) (𝓝 (Φ (L 0))) :=
       (hcont.comp L.continuous).continuousAt
     simpa only [map_zero, hΦzero] using h
-  let V : Set M := (normalChartAt g p).source ∩
-    (normalChartAt g p) ⁻¹' Metric.ball (0 : E) (expMapC2Radius g p)
-  have hV : IsOpen V :=
-    (normalChartAt_contMDiffOn g p).continuousOn.isOpen_inter_preimage
-      (normalChartAt g p).open_source Metric.isOpen_ball
-  have hpV : p ∈ V := by
-    refine ⟨normalChartAt_source g p, ?_⟩
-    change normalChartAt g p p ∈ Metric.ball (0 : E) (expMapC2Radius g p)
-    rw [normalChartAt_centre]
-    exact Metric.mem_ball_self (expMapC2Radius_pos g p)
-  have hab : ∀ j : ℕ, a j =ᶠ[𝓝 p] b j := by
-    intro j
-    induction j with
-    | zero =>
-      filter_upwards [hψ] with q hq
-      change (Real.sqrt (J (L (ψ q))))⁻¹ = (Real.sqrt (J (L (L.symm (Ψ q)))))⁻¹
-      rw [hq]
-      rfl
-    | succ j ih =>
-      have hΔ : laplacian (LeviCivita g) g (a j) =ᶠ[𝓝 p]
-          laplacian (LeviCivita g) g (b j) := by
-        filter_upwards [ih.eventuallyEq_nhds, (hraw j).eventuallyEq_nhds,
-          hV.mem_nhds hpV] with q hq hr hqV
-        have hs := ((contMDiffOn_heatParametrixCoefficient g p j q hqV).contMDiffAt
-          (hV.mem_nhds hqV)).congr_of_eventuallyEq hr
-        exact laplacian_congr_of_eventuallyEq (LeviCivita g) g
-          (hs.congr_of_eventuallyEq hq) hs hq
-      have hin : (fun v : E => Real.sqrt (J (L v)) *
-          laplacian (LeviCivita g) g (a j) (Φ (L v))) =ᶠ[𝓝 (0 : E)]
-          fun v : E => Real.sqrt (J (L v)) *
-            laplacian (LeviCivita g) g (b j) (Φ (L v)) := by
-        filter_upwards [hΔ.comp_tendsto hforw] with v hv
-        exact congrArg (fun z => Real.sqrt (J (L v)) * z) hv
-      have hrad := (radialIntegral_eventuallyEq j hin).comp_tendsto hψzero
-      filter_upwards [hψ, hrad] with q hq hr
-      change (Real.sqrt (J (L (ψ q))))⁻¹ *
-          radialIntegral j (fun v => Real.sqrt (J (L v)) *
-            laplacian (LeviCivita g) g (a j) (Φ (L v))) (ψ q) =
-        (Real.sqrt (J (L (L.symm (Ψ q)))))⁻¹ *
-          radialIntegral j (fun v => Real.sqrt (J (L v)) *
-            laplacian (LeviCivita g) g (b j) (Φ (L v))) (L.symm (Ψ q))
-      simp only [Function.comp_apply] at hr hq
-      rw [hr, hq]
+  have hab (j : ℕ) : a j =ᶠ[𝓝 p] b j :=
+    heatParametrixCoefficientInCoordinates_eventuallyEq_of_inverse_eventuallyEq
+      hψ hψzero hforw hraw j
   rw [ha]
   exact (hab k).trans (hraw k)
 

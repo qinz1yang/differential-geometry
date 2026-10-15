@@ -192,7 +192,10 @@ theorem exists_positive_wholeComponent_transport_P6ST4 {C1 C2 Rlow δ : ℝ} (hC
   obtain ⟨whole, data, sec, hA⟩ := hpos
   set Q := metricScalarAt g x with hQdef
   have hQ : 0 < Q := hRlow.trans_le hRx
-  have hC2p : 0 < C2 := by linarith
+  have hC2p : 0 < C2 := zero_lt_one.trans_le hC2
+  have hδquarter : δ ≤ 1 / 4 := hδ1.trans (by norm_num)
+  have hδhalf : δ ≤ 1 / 2 := hδ1.trans (by norm_num)
+  have hδlt : δ < 1 := hδ1.trans_lt (by norm_num)
   have hcK : IsCompact (connectedComponent x) := whole ▸ W.domain.compact
   let U : Opens P := ⟨connectedComponent x, isOpen_connectedComponent⟩
   have hdomF : W.domain.carrier ⊆ F.source := whole ▸ hsrc
@@ -209,25 +212,32 @@ theorem exists_positive_wholeComponent_transport_P6ST4 {C1 C2 Rlow δ : ℝ} (hC
   have hscal : ∀ y ∈ connectedComponent x,
       |metricScalarAt g' (F y) - metricScalarAt g y| ≤ 1 / (2 * C2) * Q := by
     intro y hy
-    have h := C.abs_metricScalarAt_sub_le_of_rm_bound (U := U) hsrc hδ0 (by linarith) horder hy
+    have h := C.abs_metricScalarAt_sub_le_of_rm_bound (U := U) hsrc hδ0 hδquarter horder hy
       (hrmW y hy)
     refine h.trans ?_
     have hQR : 1 ≤ Q * Rlow⁻¹ := by
       rw [← div_eq_mul_inv, le_div_iff₀ hRlow, one_mul]
       exact hRx
     have hb : 243 * (δ + δ * (3 * (C2 * Q))) ≤ Q * (δ * (243 * (Rlow⁻¹ + 3 * C2))) := by
-      nlinarith
+      have hmul : δ ≤ δ * (Q * Rlow⁻¹) := by
+        simpa only [mul_one] using mul_le_mul_of_nonneg_left hQR hδ0
+      calc
+        243 * (δ + δ * (3 * (C2 * Q))) ≤
+            243 * (δ * (Q * Rlow⁻¹) + δ * (3 * (C2 * Q))) :=
+          mul_le_mul_of_nonneg_left (add_le_add hmul le_rfl) (by norm_num)
+        _ = Q * (δ * (243 * (Rlow⁻¹ + 3 * C2))) := by ring
     have hc : Q * (δ * (243 * (Rlow⁻¹ + 3 * C2))) ≤ Q * (1 / (2 * C2)) :=
       mul_le_mul_of_nonneg_left hδθ hQ.le
-    linarith
+    linarith only [hb, hc]
   set Q' := metricScalarAt g' (F x) with hQ'def
   have hθ2 : 1 / (2 * C2) ≤ 1 / 2 := by
-    apply div_le_div_of_nonneg_left (by norm_num) (by norm_num); linarith
+    apply div_le_div_of_nonneg_left (by norm_num) (by norm_num)
+    linarith only [hC2]
   have hqq := abs_le.mp (hscal x hxc)
   have hθQ : 1 / (2 * C2) * Q ≤ 1 / 2 * Q := mul_le_mul_of_nonneg_right hθ2 hQ.le
-  have hQ'2 : Q / 2 ≤ Q' := by linarith [hqq.1]
-  have hQ'4 : Q' ≤ 2 * Q := by linarith [hqq.2]
-  have hQ' : 0 < Q' := by linarith
+  have hQ'2 : Q / 2 ≤ Q' := by linarith only [hqq.1, hθQ]
+  have hQ'4 : Q' ≤ 2 * Q := by linarith only [hqq.2, hθQ, hQ]
+  have hQ' : 0 < Q' := (half_pos hQ).trans_le hQ'2
   have hr0 : 0 < W.radius :=
     (inv_pos.mpr (Real.sqrt_pos.mpr W.Q_pos)).trans_le W.radius_lower
   set r' := max ((1 + δ) * W.radius) (Real.sqrt Q')⁻¹ with hr'def
@@ -247,18 +257,21 @@ theorem exists_positive_wholeComponent_transport_P6ST4 {C1 C2 Rlow δ : ℝ} (hC
     have hcpt : IsCompact (riemannianClosedBallOf (I := I3) g x (8 * W.radius)) :=
       hcK.of_isClosed_subset (Geometry.Metric.isClosed_riemannianClosedBallOf g x _) hball
     have hsp : Real.sqrt (1 + δ) ≤ 1 + δ := by
-      rw [Real.sqrt_le_left (by linarith)]
-      nlinarith
-    have hsm : 9 / 10 ≤ Real.sqrt (1 - δ) := Real.le_sqrt_of_sq_le (by linarith)
+      rw [Real.sqrt_le_left (by linarith only [hδ0])]
+      nlinarith only [hδ0]
+    have hsm : 9 / 10 ≤ Real.sqrt (1 - δ) :=
+      Real.le_sqrt_of_sq_le (by linarith only [hδ1])
     have hroom : Real.sqrt (1 + δ) * (3 * (2 * W.radius)) <
         Real.sqrt (1 - δ) * (8 * W.radius) := by
-      have h1 : Real.sqrt (1 + δ) * (3 * (2 * W.radius)) ≤ 11 / 10 * (6 * W.radius) :=
-        mul_le_mul (by linarith) (by linarith) (by linarith) (by linarith)
-      have h2 : 9 / 10 * (8 * W.radius) ≤ Real.sqrt (1 - δ) * (8 * W.radius) :=
-        mul_le_mul_of_nonneg_right hsm hRb.le
-      linarith
-    have htr := crossModel_edist_transfer_of_comparison g g' F C x hRb hδ0 (by linarith)
-      (by linarith : (0 : ℝ) ≤ 2 * W.radius) hcpt hball (hball.trans hsrc) hroom
+      calc
+        Real.sqrt (1 + δ) * (3 * (2 * W.radius)) ≤
+            (11 / 10) * (3 * (2 * W.radius)) :=
+          mul_le_mul_of_nonneg_right (hsp.trans (by linarith only [hδ1])) (by positivity)
+        _ < (9 / 10) * (8 * W.radius) := by linarith only [hr0]
+        _ ≤ Real.sqrt (1 - δ) * (8 * W.radius) :=
+          mul_le_mul_of_nonneg_right hsm hRb.le
+    have htr := crossModel_edist_transfer_of_comparison g g' F C x hRb hδ0 hδlt
+      (by positivity : (0 : ℝ) ≤ 2 * W.radius) hcpt hball (hball.trans hsrc) hroom
     rintro _ ⟨y, hy, rfl⟩
     have hyb := W.inside_ball hy
     change riemannianEDistOf g x y < ENNReal.ofReal (2 * W.radius) at hyb
@@ -276,11 +289,14 @@ theorem exists_positive_wholeComponent_transport_P6ST4 {C1 C2 Rlow δ : ℝ} (hC
     rw [← ENNReal.ofReal_toReal hfin, ← ENNReal.ofReal_mul (Real.sqrt_nonneg _),
       ENNReal.ofReal_lt_ofReal_iff (by positivity)]
     have ht0 := ENNReal.toReal_nonneg (a := riemannianEDistOf g x y)
-    have h1 : Real.sqrt (1 + δ) * (riemannianEDistOf g x y).toReal ≤
-        (1 + δ) * (riemannianEDistOf g x y).toReal := mul_le_mul_of_nonneg_right hsp ht0
-    have h2 : (1 + δ) * (riemannianEDistOf g x y).toReal < (1 + δ) * (2 * W.radius) :=
-      mul_lt_mul_of_pos_left hlt (by linarith)
-    linarith
+    calc
+      Real.sqrt (1 + δ) * (riemannianEDistOf g x y).toReal ≤
+          (1 + δ) * (riemannianEDistOf g x y).toReal :=
+        mul_le_mul_of_nonneg_right hsp ht0
+      _ < (1 + δ) * (2 * W.radius) :=
+        mul_lt_mul_of_pos_left hlt (by linarith only [hδ0])
+      _ = 2 * ((1 + δ) * W.radius) := by ring
+      _ ≤ 2 * r' := mul_le_mul_of_nonneg_left hr'1 (by norm_num)
   -- scalar / Rm / volume
   have hsc : ∀ y ∈ (F : P → N) '' W.domain.carrier,
       C2'⁻¹ * Q' ≤ metricScalarAt g' y ∧ metricScalarAt g' y ≤ C2' * Q' := by
@@ -293,23 +309,28 @@ theorem exists_positive_wholeComponent_transport_P6ST4 {C1 C2 Rlow δ : ℝ} (hC
     have hyc : y ∈ connectedComponent x := whole ▸ hy
     have hK : 40 * δ ≤ C2 * Q := hδK.trans (mul_le_mul_of_nonneg_left hRx hC2p.le)
     have hB : normSq0S g y 4 (metricRm04At g y) ≤ (C2 * Q) ^ 2 := by
-      have h0 := normSq0S_nonneg g y 4 (metricRm04At g y)
-      have h1 := Real.sq_sqrt h0
-      nlinarith [Real.sqrt_nonneg (normSq0S g y 4 (metricRm04At g y)), hrmW y hyc]
+      calc
+        normSq0S g y 4 (metricRm04At g y) =
+            (Real.sqrt (normSq0S g y 4 (metricRm04At g y))) ^ 2 :=
+          (Real.sq_sqrt (normSq0S_nonneg g y 4 (metricRm04At g y))).symm
+        _ ≤ (C2 * Q) ^ 2 := pow_le_pow_left₀ (Real.sqrt_nonneg _) (hrmW y hyc) 2
     have h := C.rmNormSq_image_le_of_mem_opens (U := U) hsrc hδ0 hδ1 hK horder hyc hB
     rw [metricRm04_apply]
     have h18 : Real.sqrt (normSq0S g' (F y) 4 (metricRm04At g' (F y))) ≤ 18 * (C2 * Q) := by
       calc Real.sqrt (normSq0S g' (F y) 4 (metricRm04At g' (F y)))
-          ≤ Real.sqrt ((18 * (C2 * Q)) ^ 2) := Real.sqrt_le_sqrt (by nlinarith)
+          ≤ Real.sqrt ((18 * (C2 * Q)) ^ 2) := Real.sqrt_le_sqrt (by nlinarith only [h])
         _ = 18 * (C2 * Q) := Real.sqrt_sq (by positivity)
-    have h3 : 36 * C2 * Q' ≤ C2' * Q' := mul_le_mul_of_nonneg_right (by linarith) hQ'.le
-    nlinarith
+    calc
+      Real.sqrt (normSq0S g' (F y) 4 (metricRm04At g' (F y))) ≤ 18 * (C2 * Q) := h18
+      _ = (36 * C2) * (Q / 2) := by ring
+      _ ≤ (36 * C2) * Q' := mul_le_mul_of_nonneg_left hQ'2 (by positivity)
+      _ ≤ C2' * Q' := mul_le_mul_of_nonneg_right (by linarith only [hC2', hC2]) hQ'.le
   have hvol : ENNReal.ofReal (C2'⁻¹ / (Q' * Real.sqrt Q')) ≤
       riemannianVolumeMeasure I3 N g' ((F : P → N) '' W.domain.carrier) := by
     have hvolW : ENNReal.ofReal (C2⁻¹ / (Q * Real.sqrt Q)) ≤
         riemannianVolumeMeasure I3 P g W.domain.carrier :=
       W.volume (by rw [hA]; trivial)
-    have hV := MetricComparisonOn.volume_image_ge F C rfl hδ0 (by linarith) U.isOpen subset_rfl
+    have hV := MetricComparisonOn.volume_image_ge F C rfl hδ0 hδlt U.isOpen subset_rfl
       hsrc W.domain.compact (le_of_eq whole)
     have hdim : Module.finrank ℝ ThreeSpace = 3 := finrank_euclideanSpace_fin
     rw [hdim] at hV
@@ -324,7 +345,7 @@ theorem exists_positive_wholeComponent_transport_P6ST4 {C1 C2 Rlow δ : ℝ} (hC
   -- alternative：positive（`PositiveComponent` 搬运 + (C1) `SecLower`）
   have hsec' : SecLower g' (C2'⁻¹ * Q') ((F : P → N) '' W.domain.carrier) := by
     rw [whole]
-    exact secLower_image_of_comparison_P6ST4 C U hsrc subset_rfl horder hδ0 (by linarith) hδsec
+    exact secLower_image_of_comparison_P6ST4 C U hsrc subset_rfl horder hδ0 hδhalf hδsec
       hC2 hC2' hRlow hRx hQ'4
       (by change SecLower g (C2⁻¹ * Q) (connectedComponent x); rw [← whole]; exact sec) hrmW'
   have hxint : F x ∈ interior (W.domain.map F hdomF).carrier := by

@@ -242,20 +242,9 @@ theorem exists_presentedStaticCap_neck_heq_window_eq_coordinates_of_finiteMetric
                 S.inclusion (S.witness.window u) =
                   finiteFullWitnessMap ThreeModel (by simp) transitionEnd_pos
                     hδ f hf hdisj hs R c hc (e b) ((w (e b)).window u) := by
-  let : ChartedSpace ThreeSpace Q :=
-    finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
-  let : IsManifold ThreeModel ∞ Q :=
-    finiteCapQuotient_isManifold finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj hs
-  let : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
-  let : CompactSpace Q := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
-  let : CompactSpace Ret :=
-    (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).1
-  let : CompactSpace Disc :=
-    (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).2
   intro oQ oRet oDisc G L E A B a hboundary hB hDisc hCap htrace hG hL
-  subst G
-  have hTerminal : E.terminal = L := eq_of_heq hL
-  subst L
+  subst hG
+  subst hL
   exact exists_presentedStaticCap_neck_heq_window_eq_coordinates_of_finiteMetricEvent hδ hδ1 f hf hdisj hs R o
     hnontrivial hD oQ oRet oDisc E A B a hboundary hB hDisc hCap htrace
 

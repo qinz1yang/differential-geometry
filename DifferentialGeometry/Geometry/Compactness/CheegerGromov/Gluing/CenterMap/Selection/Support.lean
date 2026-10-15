@@ -831,11 +831,9 @@ theorem MetricCompactnessAssumptions.exists_atom_support_fin
         intro z hz
         have hout := ((hk.1.1 alpha).2.2 hz).1
         simp only [← c2_radius_normal_ball_chart_apply (I := I)] at hout ⊢
-        convert hout using 1
-        all_goals
-          simp only [beta, Lphi, phi, NetLimitData.subseq_phi, Function.comp_apply,
-            seqCenterD_subseq, NetLimitData.hatBall_subseq]
-        all_goals rfl
+        simp only [beta, Lphi, phi, NetLimitData.subseq_phi, Function.comp_apply,
+          seqCenterD_subseq, NetLimitData.hatBall_subseq] at hout ⊢
+        convert hout using 1 <;> rfl
       have hcoverPhi (k : Nat) :
           letI : TopologicalSpace (X.obj (Lphi.φ k)).M := (X.obj (Lphi.φ k)).topology
           letI : ChartedSpace H (X.obj (Lphi.φ k)).M := (X.obj (Lphi.φ k)).charted
@@ -856,11 +854,9 @@ theorem MetricCompactnessAssumptions.exists_atom_support_fin
         intro z hz
         have hmem := (hk.1.1 alpha).2.2 hz
         simp only [← c2_radius_normal_ball_chart_apply (I := I)] at hmem ⊢
-        convert hmem.2 using 1
-        all_goals
-          simp only [beta, Lphi, phi, NetLimitData.subseq_phi, Function.comp_apply,
-            seqCenterD_subseq, NetLimitData.innerBall_subseq]
-        all_goals rfl
+        simp only [beta, Lphi, phi, NetLimitData.subseq_phi, Function.comp_apply,
+          seqCenterD_subseq, NetLimitData.innerBall_subseq] at hmem ⊢
+        convert hmem.2 using 1 <;> rfl
       have hgPhi : MapCInfConvergenceOnCompacts Set.univ
           (fun k _ gamma => normalCoordMetric (I := I) (X.obj (Lphi.φ k))
             (seqCenterD inp.decay P Lphi k (gamma.1 : Nat)) 0) gInf := by
@@ -1027,31 +1023,25 @@ theorem MetricCompactnessAssumptions.exists_atom_support_fin
     have hk := hN (shift k) (by simpa only [shift] using Nat.le_add_left N k)
     have hbuf := hk.2.2.2.2
     simp only [← c2_radius_normal_ball_chart_apply (I := I)] at hbuf ⊢
-    convert hbuf using 1
-    all_goals
-      simp only [phi, NetLimitData.subseq_phi, Function.comp_apply,
-        seqCenterD_subseq, NetLimitData.hatSourceBall_subseq]
-    all_goals rfl
+    simp only [phi, NetLimitData.subseq_phi, Function.comp_apply,
+      seqCenterD_subseq, NetLimitData.hatSourceBall_subseq] at hbuf ⊢
+    convert hbuf using 1 <;> rfl
   · intro k
     have hk := hN (shift k) (by simpa only [shift] using Nat.le_add_left N k)
     have hcoreK := hk.2.2.2.1
     simp only [← c2_radius_normal_ball_chart_apply (I := I)] at hcoreK ⊢
-    convert hcoreK using 1
-    all_goals
-      simp only [phi, NetLimitData.subseq_phi, Function.comp_apply,
-        seqCenterD_subseq, NetLimitData.hatSourceBall_subseq]
-    all_goals rfl
+    simp only [phi, NetLimitData.subseq_phi, Function.comp_apply,
+      seqCenterD_subseq, NetLimitData.hatSourceBall_subseq] at hcoreK ⊢
+    convert hcoreK using 1 <;> rfl
   · intro k
     have hk := hN (shift k) (by simpa only [shift] using Nat.le_add_left N k)
     have hgeom := hk.1
     simp only [← c2_radius_normal_ball_chart_apply (I := I), ← c2_radius_normal_ball_chart_radius (I := I)]
       at hgeom ⊢
-    convert hgeom using 1
-    all_goals
-      simp only [phi, NetLimitData.subseq_phi, Function.comp_apply,
-        seqCenterD_subseq, NetLimitData.hatBall_subseq,
-        NetLimitData.innerBall_subseq, NetLimitData.hatSourceBall_subseq]
-    all_goals rfl
+    simp only [phi, NetLimitData.subseq_phi, Function.comp_apply,
+      seqCenterD_subseq, NetLimitData.hatBall_subseq,
+      NetLimitData.innerBall_subseq, NetLimitData.hatSourceBall_subseq] at hgeom ⊢
+    convert hgeom using 1 <;> rfl
   · intro alpha target
     have hs := hspec (⟨alpha, target⟩ : PairSlot)
     refine ⟨hs.1, hs.2.1, hs.2.2.1, hs.2.2.2.1, ?_, ?_,

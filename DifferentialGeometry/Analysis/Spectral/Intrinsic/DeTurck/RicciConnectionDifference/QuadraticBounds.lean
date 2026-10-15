@@ -642,10 +642,8 @@ private theorem aa_pair_point
   change |tensorInnerPointwise (I := I) (M := M) g 0 2 x
       (TensorRSSpace.toModel S) (TensorRSSpace.toModel U)| ≤
     d ^ 2 * C * delta ^ 2 * q
-  nlinarith [sq_abs (tensorInnerPointwise (I := I) (M := M) g 0 2 x
-    (TensorRSSpace.toModel S) (TensorRSSpace.toModel U)),
-    abs_nonneg (tensorInnerPointwise (I := I) (M := M) g 0 2 x
-      (TensorRSSpace.toModel S) (TensorRSSpace.toModel U))]
+  exact (sq_le_sq₀ (abs_nonneg _) hrhs0).mp
+    (by simpa only [sq_abs] using hsq)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -660,6 +658,16 @@ private lemma aa_bound_mono
   exact (ha x u v).trans (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right hab (Real.sqrt_nonneg _))
     (Real.sqrt_nonneg _))
+
+private lemma aa_pairing_budget {a b eta q : Real}
+    (habs : |a| ≤ b * q) (hsmall : 2 * b ≤ eta) (hq : 0 ≤ q) :
+    (-2 : Real) * a ≤ eta * q := by
+  calc
+    (-2 : Real) * a = 2 * (-a) := by ring
+    _ ≤ 2 * |a| := mul_le_mul_of_nonneg_left (neg_le_abs a) (by norm_num)
+    _ ≤ 2 * (b * q) := mul_le_mul_of_nonneg_left habs (by norm_num)
+    _ = (2 * b) * q := (mul_assoc 2 b q).symm
+    _ ≤ eta * q := mul_le_mul_of_nonneg_right hsmall hq
 
 theorem ricciConnectionDifferenceQuadratic_path_pairing_le (g : SmoothRiemannianMetric I M)
     {eta : Real} (heta : 0 < eta) :
@@ -694,10 +702,10 @@ theorem ricciConnectionDifferenceQuadratic_path_pairing_le (g : SmoothRiemannian
     dsimp only [delta0]
     apply (div_lt_iff₀ hden).2
     dsimp only [den]
-    nlinarith [mul_nonneg (le_of_lt heta) hC]
+    nlinarith only [heta, hC, mul_nonneg (le_of_lt heta) hC]
   have htwoC : 2 * C ≤ den := by
     dsimp only [den]
-    nlinarith [mul_nonneg (le_of_lt heta) hC]
+    nlinarith only [heta, hC, mul_nonneg (le_of_lt heta) hC]
   have hbudget0 : 2 * C * delta0 ≤ eta := by
     dsimp only [delta0]
     rw [show 2 * C * (eta / den) = (2 * C * eta) / den by ring]
@@ -737,12 +745,12 @@ theorem ricciConnectionDifferenceQuadratic_path_pairing_le (g : SmoothRiemannian
     exact hs.2
   have hs2 : s ^ 2 ≤ 1 := by
     have hprod : 0 ≤ (1 - s) * (1 + s) :=
-      mul_nonneg (sub_nonneg.mpr hs.2) (by linarith [hs.1])
-    nlinarith
+      mul_nonneg (sub_nonneg.mpr hs.2) (by linarith only [hs.1])
+    nlinarith only [hprod]
   have hPraw := gFibreOpBound_ccTensorBilinSymm_smul
     (I := I) (M := M) g s W hWbound
   have hrad : |s| * delta ≤ delta := by
-    nlinarith [mul_nonneg (sub_nonneg.mpr hsabs) hdelta0']
+    nlinarith only [mul_nonneg (sub_nonneg.mpr hsabs) hdelta0']
   have hPbound : metricCauchySchwarzBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g P) delta :=
     aa_bound_mono (I := I) (M := M) g P hrad
@@ -779,7 +787,7 @@ theorem ricciConnectionDifferenceQuadratic_path_pairing_le (g : SmoothRiemannian
     have hqD0 : 0 ≤ qD := riemannianFiberNormSq_nonneg
       (I := I) (M := M) g 0 3 x _
     have hq : qP ≤ qD := by simpa only [qP, qD] using hgrad x
-    have hq2 : qP ^ 2 ≤ qD ^ 2 := by nlinarith
+    have hq2 : qP ^ 2 ≤ qD ^ 2 := (sq_le_sq₀ hqP0 hqD0).2 hq
     calc
       _ ≤ C0 ^ 2 * qP ^ 2 := by
         simpa only [F, gm, qP] using hFraw x
@@ -836,7 +844,7 @@ theorem ricciConnectionDifferenceQuadratic_path_pairing_le (g : SmoothRiemannian
   have hdeltaOne : delta ≤ 1 :=
     hdeltaHalf.trans (by norm_num)
   have hdeltaSq : delta ^ 2 ≤ delta := by
-    nlinarith [mul_nonneg hdelta0' (sub_nonneg.mpr hdeltaOne)]
+    nlinarith only [mul_nonneg hdelta0' (sub_nonneg.mpr hdeltaOne)]
   have hsmall : 2 * C * delta ^ 2 ≤ eta := by
     calc
       2 * C * delta ^ 2 ≤ 2 * C * delta :=
@@ -844,27 +852,9 @@ theorem ricciConnectionDifferenceQuadratic_path_pairing_le (g : SmoothRiemannian
       _ ≤ 2 * C * delta0 :=
         mul_le_mul_of_nonneg_left hdeltaCap (mul_nonneg (by norm_num) hC)
       _ ≤ eta := hbudget0
-  dsimp only [U, F, gm, D] at habs ⊢
-  calc
-    (-2 : Real) * tensorL2Inner (I := I) (M := M) g 0 2 W.toFun
-        (operatorFieldApply (I := I) (M := M) g 2 2
-          (ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g
-            (metricPerturbationPathFromZero (I := I) (M := M) g W hWbound s)) W).toFun ≤
-      2 * |tensorL2Inner (I := I) (M := M) g 0 2 W.toFun
-        (operatorFieldApply (I := I) (M := M) g 2 2
-          (ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g
-            (metricPerturbationPathFromZero (I := I) (M := M) g W hWbound s)) W).toFun| := by
-        nlinarith [neg_le_abs (tensorL2Inner (I := I) (M := M) g 0 2 W.toFun
-          (operatorFieldApply (I := I) (M := M) g 2 2
-            (ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g
-              (metricPerturbationPathFromZero (I := I) (M := M) g W hWbound s)) W).toFun)]
-    _ ≤ 2 * (C * delta ^ 2 *
-        ‖iteratedCovGrad (I := I) g 0 2 1 W‖ ^ 2) :=
-      mul_le_mul_of_nonneg_left habs (by norm_num)
-    _ = (2 * C * delta ^ 2) *
-        ‖iteratedCovGrad (I := I) g 0 2 1 W‖ ^ 2 := by ring
-    _ ≤ eta * ‖iteratedCovGrad (I := I) g 0 2 1 W‖ ^ 2 :=
-      mul_le_mul_of_nonneg_right hsmall (sq_nonneg _)
+  change (-2 : Real) * tensorL2Inner (I := I) (M := M) g 0 2 W.toFun U.toFun ≤
+    eta * ‖D‖ ^ 2
+  exact aa_pairing_budget habs (by simpa only [mul_assoc] using hsmall) (sq_nonneg _)
 
 end Spectral
 end Analysis

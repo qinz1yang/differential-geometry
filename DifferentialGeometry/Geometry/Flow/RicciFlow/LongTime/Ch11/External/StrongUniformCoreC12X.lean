@@ -63,7 +63,8 @@ theorem exists_capWindowCore_nonNeck_uniform_C12X {ε : ℝ} (hε : 0 < ε) (hε
             Real.sqrt ((Gk.flow.base.metric t).inner y v v)) →
       ∃ W : SpatialCanonicalWitness (Gk.flow.base.metric t) ε Cs (max Cs (Cgrad : ℝ)) y,
         W.capTubeHasNeckChart ε ∧ ∀ n, W.alternative ≠ .neck n := by
-  set Θ := max θcap (1 / 2) with hΘdef
+  let Θ : ℝ := max θcap (1 / 2)
+  have hΘdef : Θ = max θcap (1 / 2) := rfl
   have hΘ1 : Θ < 1 := max_lt hθcap (by norm_num)
   have hΘ0 : 0 < Θ := lt_of_lt_of_le (by norm_num) (le_max_right _ _)
   obtain ⟨Cw, hCw, hM4⟩ :=
@@ -74,7 +75,8 @@ theorem exists_capWindowCore_nonNeck_uniform_C12X {ε : ℝ} (hε : 0 < ε) (hε
   obtain ⟨eta, heta, hlower⟩ :=
     exists_uniform_standard_metric_scalar_lower_comparison Θ hΘ0.le hΘ1
   obtain ⟨Λ, hΛ, hplace⟩ := StandardSolution.exists_window_ball_placement hΘ1
-  set L := 4 * Cw + 1 with hLdef
+  let L : ℝ := 4 * Cw + 1
+  have hLdef : L = 4 * Cw + 1 := rfl
   have hL0 : 0 ≤ L := by positivity
   have hΛL : 0 ≤ Λ * (L + 1) := by positivity
   obtain ⟨D, N, e, hrD, he, hwin⟩ := hM4 (Λ * (L + 1))
@@ -84,7 +86,8 @@ theorem exists_capWindowCore_nonNeck_uniform_C12X {ε : ℝ} (hε : 0 < ε) (hε
   obtain ⟨R, hR, m, -, ζ, δ₀, hζ, -, hδ₀, hbr⟩ := hbridge D e eta hD he heta N
   refine ⟨R, m, by linarith only [hR, hrD, hΛL], ?_⟩
   intro qcan hqcan
-  set ρmax := min (Real.sqrt (Cb / (4 * qcan))) (Real.sqrt (a₀ / 2)) with hρdef
+  let ρmax : ℝ := min (Real.sqrt (Cb / (4 * qcan))) (Real.sqrt (a₀ / 2))
+  have hρdef : ρmax = min (Real.sqrt (Cb / (4 * qcan))) (Real.sqrt (a₀ / 2)) := rfl
   have hρmax : 0 < ρmax := lt_min (Real.sqrt_pos.mpr (by positivity))
     (Real.sqrt_pos.mpr (by positivity))
   have hρ₁ : ρmax ^ 2 ≤ Cb / (4 * qcan) := by
@@ -98,19 +101,46 @@ theorem exists_capWindowCore_nonNeck_uniform_C12X {ε : ℝ} (hε : 0 < ε) (hε
     hts hcur y hcap hRy hgrad
   obtain ⟨j, hl, A, b, x, hanchor, hxD, hage⟩ := hcap
   obtain ⟨hHI1, hHI2⟩ := hHI H.toHistory hId.some
-  set q := ((records j).static b).neck.scale with hqdef
+  let q : ℝ := ((records j).static b).neck.scale
+  have hqdef : q = ((records j).static b).neck.scale := rfl
   have hq : 0 < q := ((records j).static b).neck.scale_pos
   obtain ⟨hbirth, haq⟩ := hrec.birth_scale_bounds hΛδ j b hqcan hCb ha₀ hρb hρ₁ hρ₂
   have hbirth1 : qcan ≤ Cb * q := by linarith only [hbirth, hqcan]
   have hba : H.time j.succ ≤ H.time k := H.time_strictMono.monotone hl
   have hθΘ : θcap ≤ Θ := le_max_left _ _
   have hxD' : ‖x.val‖ < D + 1 := by linarith only [hxD, hrD, hΛL]
-  obtain ⟨G, L', hG, -, hL, -, -, -, -, -, -, -, z, hzx, hy, Ξ, hΞs, -, hΞmark, hΞ, gflow, S,
-      -, hS2, hS3, -, hS5, -, -, Q, -, hclose⟩ :=
-    hbr H p₀ δbound ρbound records hrec hδb hrad hord hacc qcan a₀ θcap hqcan hθΘ hHI1 hHI2 k s
-      Gk hGk hderiv t hkt hts hcur j hl y A b x hanchor hage hxD' hbirth1 haq
+  -- Unpack existential witnesses directly and project the required conjunction fields.
+  refine (hbr H p₀ δbound ρbound records hrec hδb hrad hord hacc qcan a₀ θcap hqcan hθΘ
+    hHI1 hHI2 k s Gk hGk hderiv t hkt hts hcur j hl y A b x hanchor hage hxD' hbirth1 haq).elim
+    fun G hbridgeG => ?_
+  refine hbridgeG.elim fun L' hbridgeData => ?_
+  have hG := hbridgeData.1
+  have hL := hbridgeData.2.2.1
+  refine hbridgeData.2.2.2.elim fun _x₀ hwindow1 => ?_
+  refine hwindow1.elim fun _δ hwindow2 => ?_
+  refine hwindow2.elim fun _kd hwindow3 => ?_
+  refine hwindow3.elim fun _d hwindow4 => ?_
+  refine hwindow4.elim fun _w hwindowData => ?_
+  refine hwindowData.2.elim fun _hDD hzExists => ?_
+  refine hzExists.elim fun z hzData => ?_
+  have hzx := hzData.1
+  refine hzData.2.elim fun hy hmapExists => ?_
+  refine hmapExists.elim fun Ξ hmapData => ?_
+  have hΞs := hmapData.1
+  have hΞmark := hmapData.2.2.1
+  refine hmapData.2.2.2.elim fun hΞ hflowExists => ?_
+  refine hflowExists.elim fun gflow hsolutionExists => ?_
+  refine hsolutionExists.elim fun S hflowData => ?_
+  have hS2 := hflowData.2.1
+  have hS3 := hflowData.2.2.1
+  have hS5 := hflowData.2.2.2.2.1
+  refine hflowData.2.2.2.2.2.2.2.elim fun Q hcomparisonData => ?_
+  have hclose := hcomparisonData.2
+  clear hcomparisonData hflowData hsolutionExists hflowExists hmapData hmapExists hzData
+    hzExists hwindowData hwindow4 hwindow3 hwindow2 hwindow1 hbridgeData hbridgeG
   have hyz : (Ξ z).val.val = y := congrArg Subtype.val hΞmark
-  set T := q * (t - H.time j.succ) with hTdef
+  let T : ℝ := q * (t - H.time j.succ)
+  have hTdef : T = q * (t - H.time j.succ) := rfl
   have hT0 : 0 ≤ T := mul_nonneg hq.le (sub_nonneg.mpr (hba.trans hkt.le))
   have hTθ : T ≤ θcap := by
     have h1 := mul_le_mul_of_nonneg_left hage hq.le
@@ -127,7 +157,8 @@ theorem exists_capWindowCore_nonNeck_uniform_C12X {ε : ℝ} (hε : 0 < ε) (hε
   have hinj := H.toHistory.injective_backwardSurvivorIncomingDomain_val_val j.succ k hl G
     hΞs.isEmbedding.injective
   rw [← hyz] at hRy hgrad ⊢
-  set C2 := max Cw (Cgrad : ℝ) with hC2def
+  let C2 : ℝ := max Cw (Cgrad : ℝ)
+  have hC2def : C2 = max Cw (Cgrad : ℝ) := rfl
   have hgradY : ∀ w : TangentSpace I3 (Ξ z).val.val,
       |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt (Gk.flow.base.metric t))
         (Ξ z).val.val w)| ≤

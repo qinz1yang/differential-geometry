@@ -1760,6 +1760,17 @@ theorem exists_q_piece {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) (hβm : β �
       · have := c.arc_level_inj ⟨s, rfl⟩ hr' hfeq.symm
         exact hin _ hlt this.symm
 
+private theorem band_weighted_sq_eq_zero {η a b : ℝ} (hη : 0 < η)
+    (h : 2 * a ^ 2 + 2 * η * b ^ 2 = 0) : a = 0 ∧ b = 0 := by
+  have hscaled : 2 * (a ^ 2 + η * b ^ 2) = 0 := by
+    rw [mul_add, ← mul_assoc]
+    exact h
+  have hsum : a ^ 2 + η * b ^ 2 = 0 := (mul_eq_zero.1 hscaled).resolve_left two_ne_zero
+  obtain ⟨ha, hb⟩ := (add_eq_zero_iff_of_nonneg (sq_nonneg a)
+    (mul_nonneg hη.le (sq_nonneg b))).1 hsum
+  exact ⟨(pow_eq_zero_iff two_ne_zero).1 ha,
+    (pow_eq_zero_iff two_ne_zero).1 ((mul_eq_zero.1 hb).resolve_left hη.ne')⟩
+
 theorem exists_band_piece :
     ∃ η₀ β₀ : ℝ, 0 < η₀ ∧ 0 < β₀ ∧ β₀ ≤ c.βmax ∧ ∀ η ∈ Ioc 0 η₀, ∀ β ∈ Ioc 0 β₀,
       ∃ K : Set M, isLyapunovOn c.D c.arc K (c.blendedQuadraticFunction η β) (c.blendedArcCoordinate β) ∧
@@ -1801,7 +1812,7 @@ theorem exists_band_piece :
   have hnfray : ∀ s : ℝ, f p ≤ s → morseNormalForm c.dp.hk (f p) (c.pRayAt s) = s := by
     intro s hs
     unfold TransverseCancellingPair.pRayAt
-    rw [hnfrec, Real.sq_sqrt (by linarith only [hs])]
+    rw [hnfrec, Real.sq_sqrt (mul_nonneg (by norm_num) (sub_nonneg.2 hs))]
     ring
   have hcontRay : Continuous c.pRayAt := by
     rw [show c.pRayAt = fun s => Real.sqrt (2 * (s - f p)) • recombine c.dp.hk 0 c.e₁ from
@@ -1859,7 +1870,7 @@ theorem exists_band_piece :
       hpArc.contDiffAt.comp_contMDiffAt (c.dp.contMDiffAt_symm ⟨y, (hWsrc y hy).1, rfl⟩)
     have hρ : 0 ≤ c.ρq := Real.sqrt_nonneg _
     have hH := (c.qHeightProfile_spec.1 (c.qArc (c.qExtendedChart (c.dp.χ y)))
-      (by linarith only [hρ, (hWprop y hy).2.2.2.1]) (hWprop y hy).2.2.2.2).1
+      ((neg_nonpos.2 hρ).trans (hWprop y hy).2.2.2.1.le) (hWprop y hy).2.2.2.2).1
     have h4 : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (fun x => c.qArc (c.qExtendedChart x)) (c.dp.χ y) :=
       hqArc.contDiffAt.comp_contMDiffAt (hΨsm y hy)
     have h3 : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (fun x => c.qHeightProfile (c.qArc (c.qExtendedChart x))) (c.dp.χ y) :=
@@ -1884,12 +1895,14 @@ theorem exists_band_piece :
   have hκ01 : ∀ s, 0 ≤ c.κ β s ∧ c.κ β s ≤ 1 := by
     intro s
     unfold TransverseCancellingPair.κ
-    exact ⟨by linarith only [CancelModel.cut_le_one (c.fb - β) (c.fb + β) s],
-      by linarith only [CancelModel.cut_nonneg (c.fb - β) (c.fb + β) s]⟩
+    exact ⟨sub_nonneg.2 (CancelModel.cut_le_one _ _ _),
+      sub_le_self _ (CancelModel.cut_nonneg _ _ _)⟩
   have hκmono : Monotone (c.κ β) := by
     intro s t hst
     unfold TransverseCancellingPair.κ
-    linarith only [CancelModel.cut_antitone (show c.fb - β < c.fb + β by linarith only [hβ]) hst]
+    exact sub_le_sub_left
+      (CancelModel.cut_antitone
+        ((sub_lt_self _ hβ).trans (lt_add_of_pos_right _ hβ)) hst) 1
   have hκ' : ∀ s, 0 ≤ deriv (c.κ β) s := fun s => hκmono.deriv_nonneg
   obtain ⟨r₃, μ₀, hr₃, hμ₀, hasc'⟩ := hasc η ⟨hη, hηle₃⟩
   obtain ⟨r, hrdef⟩ : ∃ r : ℝ, r = min (min rW r₂) (min r₃
@@ -1908,7 +1921,7 @@ theorem exists_band_piece :
       ‖y - c.pRayAt (morseNormalForm c.dp.hk (f p) y)‖ ≤ r := by
     intro y hy
     rw [hSdef] at hy
-    exact ⟨hWtube y (hy.1.trans (by linarith only [hβle₁])) (hy.2.trans hrW'), hy.1, hy.2⟩
+    exact ⟨hWtube y (hy.1.trans (mul_le_mul_of_nonneg_left hβle₁ (by norm_num))) (hy.2.trans hrW'), hy.1, hy.2⟩
   refine ⟨c.dp.χ '' S, ⟨?_, ?_, ?_, ?_, ?_, μ₀, hμ₀, ?_⟩, ?_⟩
   · have hScl : IsClosed S := by
       rw [hSdef]
@@ -1940,35 +1953,34 @@ theorem exists_band_piece :
   · rintro x ⟨y, hy, rfl⟩
     obtain ⟨hyW, hlev, hdist⟩ := hSW y hy
     obtain ⟨hy₀, hy₁, hT, hq₀, hq⟩ := hWprop y hyW
-    rw [(c.band_dfV (η := η) hβ hy₀ hy₁ (hlev.trans (by linarith only [hβm])) hT hq₀ hq).1]
-    have hQ := (hquad η ⟨hη, hηle₂⟩ y (hlev.trans (by linarith only [hβle₂])) (hdist.trans hr₂')).2
+    rw [(c.band_dfV (η := η) hβ hy₀ hy₁ (hlev.trans (mul_le_mul_of_nonneg_left hβm (by norm_num))) hT hq₀ hq).1]
+    have hQ := (hquad η ⟨hη, hηle₂⟩ y (hlev.trans (mul_le_mul_of_nonneg_left hβle₂ (by norm_num))) (hdist.trans hr₂')).2
     have hθp := ModelField.theta_pos c.dp.hr₀ y
     have hθq := ModelField.theta_pos c.dq.hr₀ (c.qExtendedChart (c.dp.χ y))
     obtain ⟨hk0, hk1⟩ := hκ01 (morseNormalForm c.dp.hk (f p) y)
     have hd := hκ' (morseNormalForm c.dp.hk (f p) y)
     have hP0 : 0 ≤ 2 * ‖negPart c.dp.hk y‖ ^ 2 + 2 * η * ‖c.pPerp y‖ ^ 2 :=
-      add_nonneg (by positivity) (mul_nonneg (mul_nonneg (by norm_num) hη.le) (sq_nonneg _))
+      add_nonneg (mul_nonneg (by norm_num) (sq_nonneg _)) (mul_nonneg (mul_nonneg (by norm_num) hη.le) (sq_nonneg _))
     have hQ0 : 0 ≤ 2 * η * ‖c.qPerp (c.qExtendedChart (c.dp.χ y))‖ ^ 2 +
         2 * ‖posPart c.dq.hk (c.qExtendedChart (c.dp.χ y))‖ ^ 2 :=
-      add_nonneg (mul_nonneg (mul_nonneg (by norm_num) hη.le) (sq_nonneg _)) (by positivity)
+      add_nonneg (mul_nonneg (mul_nonneg (by norm_num) hη.le) (sq_nonneg _)) (mul_nonneg (by norm_num) (sq_nonneg _))
     exact add_nonneg (add_nonneg (mul_nonneg (sub_nonneg.2 hk1) (mul_nonneg hθp.le hP0))
       (mul_nonneg hk0 (mul_nonneg hθq.le hQ0))) (mul_nonneg hd (sub_nonneg.2 hQ))
   · rintro x ⟨y, hy, rfl⟩ hxΓ
     left
     obtain ⟨hyW, hlev, hdist⟩ := hSW y hy
     obtain ⟨hy₀, hy₁, hT, hq₀, hq⟩ := hWprop y hyW
-    rw [(c.band_dfV (η := η) hβ hy₀ hy₁ (hlev.trans (by linarith only [hβm])) hT hq₀ hq).1]
-    have hQ := (hquad η ⟨hη, hηle₂⟩ y (hlev.trans (by linarith only [hβle₂])) (hdist.trans hr₂')).2
+    rw [(c.band_dfV (η := η) hβ hy₀ hy₁ (hlev.trans (mul_le_mul_of_nonneg_left hβm (by norm_num))) hT hq₀ hq).1]
+    have hQ := (hquad η ⟨hη, hηle₂⟩ y (hlev.trans (mul_le_mul_of_nonneg_left hβle₂ (by norm_num))) (hdist.trans hr₂')).2
     have hθp := ModelField.theta_pos c.dp.hr₀ y
     have hθq := ModelField.theta_pos c.dq.hr₀ (c.qExtendedChart (c.dp.χ y))
     obtain ⟨hk0, hk1⟩ := hκ01 (morseNormalForm c.dp.hk (f p) y)
     have hd := hκ' (morseNormalForm c.dp.hk (f p) y)
     have hP0 : 0 ≤ 2 * ‖negPart c.dp.hk y‖ ^ 2 + 2 * η * ‖c.pPerp y‖ ^ 2 :=
-      add_nonneg (by positivity) (mul_nonneg (mul_nonneg (by norm_num) hη.le) (sq_nonneg _))
+      add_nonneg (mul_nonneg (by norm_num) (sq_nonneg _)) (mul_nonneg (mul_nonneg (by norm_num) hη.le) (sq_nonneg _))
     have hQ0 : 0 ≤ 2 * η * ‖c.qPerp (c.qExtendedChart (c.dp.χ y))‖ ^ 2 +
         2 * ‖posPart c.dq.hk (c.qExtendedChart (c.dp.χ y))‖ ^ 2 :=
-      add_nonneg (mul_nonneg (mul_nonneg (by norm_num) hη.le) (sq_nonneg _)) (by positivity)
-    have hT1 := mul_nonneg (sub_nonneg.2 hk1) (mul_nonneg hθp.le hP0)
+      add_nonneg (mul_nonneg (mul_nonneg (by norm_num) hη.le) (sq_nonneg _)) (mul_nonneg (by norm_num) (sq_nonneg _))
     have hT2 := mul_nonneg hk0 (mul_nonneg hθq.le hQ0)
     have hT3 := mul_nonneg hd (sub_nonneg.2 hQ)
     by_contra hle
@@ -1979,16 +1991,11 @@ theorem exists_band_piece :
         have h1 : 0 < 2 * ‖negPart c.dp.hk y‖ ^ 2 + 2 * η * ‖c.pPerp y‖ ^ 2 :=
           lt_of_le_of_ne hP0 (Ne.symm hPne)
         have h2 := mul_pos (sub_pos.2 hk1') (mul_pos hθp h1)
-        linarith only [hle, h2, hT2, hT3]
-      have hu : negPart c.dp.hk y = 0 := by
-        have h1 : ‖negPart c.dp.hk y‖ ^ 2 = 0 := by
-          linarith only [hP, sq_nonneg ‖negPart c.dp.hk y‖, mul_nonneg hη.le (sq_nonneg ‖c.pPerp y‖)]
-        exact norm_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 h1)
-      have hv : c.pPerp y = 0 := by
-        have h1 : η * ‖c.pPerp y‖ ^ 2 = 0 := by
-          linarith only [hP, sq_nonneg ‖negPart c.dp.hk y‖, mul_nonneg hη.le (sq_nonneg ‖c.pPerp y‖)]
-        have h2 : ‖c.pPerp y‖ ^ 2 = 0 := (mul_eq_zero.1 h1).resolve_left hη.ne'
-        exact norm_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 h2)
+        exact (not_lt_of_ge hle) (add_pos_of_pos_of_nonneg
+          (add_pos_of_pos_of_nonneg h2 hT2) hT3)
+      obtain ⟨hu', hv'⟩ := band_weighted_sq_eq_zero hη hP
+      have hu : negPart c.dp.hk y = 0 := norm_eq_zero.1 hu'
+      have hv : c.pPerp y = 0 := norm_eq_zero.1 hv'
       obtain ⟨t, ht⟩ : ∃ t, t = c.pArc y := ⟨_, rfl⟩
       have hyeq : y = recombine c.dp.hk 0 (t • c.e₁) := by
         have h1 := DifferentialGeometry.Topology.Morse.CellAttachment.recombine_decompose c.dp.hk y
@@ -2032,19 +2039,12 @@ theorem exists_band_piece :
         have h1 : 0 < 2 * η * ‖c.qPerp (c.qExtendedChart (c.dp.χ y))‖ ^ 2 +
             2 * ‖posPart c.dq.hk (c.qExtendedChart (c.dp.χ y))‖ ^ 2 := lt_of_le_of_ne hQ0 (Ne.symm hQne)
         have h2 := mul_pos hθq h1
-        rw [hk1'] at hT2 hT1
-        linarith only [hle, h2, hT3]
-      have hqp : c.qPerp (c.qExtendedChart (c.dp.χ y)) = 0 := by
-        have h1 : η * ‖c.qPerp (c.qExtendedChart (c.dp.χ y))‖ ^ 2 = 0 := by
-          linarith only [hQz, sq_nonneg ‖posPart c.dq.hk (c.qExtendedChart (c.dp.χ y))‖,
-            mul_nonneg hη.le (sq_nonneg ‖c.qPerp (c.qExtendedChart (c.dp.χ y))‖)]
-        have h2 : ‖c.qPerp (c.qExtendedChart (c.dp.χ y))‖ ^ 2 = 0 := (mul_eq_zero.1 h1).resolve_left hη.ne'
-        exact norm_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 h2)
-      have hvp : posPart c.dq.hk (c.qExtendedChart (c.dp.χ y)) = 0 := by
-        have h1 : ‖posPart c.dq.hk (c.qExtendedChart (c.dp.χ y))‖ ^ 2 = 0 := by
-          linarith only [hQz, sq_nonneg ‖posPart c.dq.hk (c.qExtendedChart (c.dp.χ y))‖,
-            mul_nonneg hη.le (sq_nonneg ‖c.qPerp (c.qExtendedChart (c.dp.χ y))‖)]
-        exact norm_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 h1)
+        exact (not_lt_of_ge hle) (by
+          simpa only [sub_self, zero_mul, zero_add, one_mul] using
+            (add_pos_of_pos_of_nonneg h2 hT3))
+      obtain ⟨hvp', hqp'⟩ := band_weighted_sq_eq_zero hη ((add_comm _ _).trans hQz)
+      have hqp : c.qPerp (c.qExtendedChart (c.dp.χ y)) = 0 := norm_eq_zero.1 hqp'
+      have hvp : posPart c.dq.hk (c.qExtendedChart (c.dp.χ y)) = 0 := norm_eq_zero.1 hvp'
       have hdom : c.dp.χ y ∈ c.qDom := by
         unfold TransverseCancellingPair.qDom
         exact Or.inr hT
@@ -2061,9 +2061,7 @@ theorem exists_band_piece :
         have h1 := ((hL₀sm η β y hyW).mdifferentiableAt (by simp)).hasMFDerivAt
         have h2 := (((hAsm β y hyW).mdifferentiableAt (by simp)).hasMFDerivAt).const_smul μ
         have h3 := (h1.add h2).mfderiv
-        have hfun : (c.blendedQuadraticFunction η β + μ • c.blendedArcCoordinate β) = fun x => c.blendedQuadraticFunction η β x + μ * c.blendedArcCoordinate β x := by
-          funext x
-          simp [smul_eq_mul]
+        have hfun : (c.blendedQuadraticFunction η β + μ • c.blendedArcCoordinate β) = fun x => c.blendedQuadraticFunction η β x + μ * c.blendedArcCoordinate β x := rfl
         rw [hfun] at h3
         unfold dfV
         rw [h3]
@@ -2071,8 +2069,8 @@ theorem exists_band_piece :
       have h0 : dfV I (fun x => c.blendedQuadraticFunction η β x + μ * c.blendedArcCoordinate β x) c.D.V (c.dp.χ y) = 0 := by
         unfold dfV
         rw [hzero]
-        simp
-      obtain ⟨hL, hA⟩ := c.band_dfV (η := η) hβ hy₀ hy₁ (hlev.trans (by linarith only [hβm])) hT hq₀ hq
+        rfl
+      obtain ⟨hL, hA⟩ := c.band_dfV (η := η) hβ hy₀ hy₁ (hlev.trans (mul_le_mul_of_nonneg_left hβm (by norm_num))) hT hq₀ hq
       have hlev' := abs_le.1 hlev
       rw [hfb] at hlev'
       obtain ⟨t, htdef⟩ : ∃ t, t = Real.sqrt (2 * (morseNormalForm c.dp.hk (f p) y - f p)) :=
@@ -2090,15 +2088,15 @@ theorem exists_band_piece :
         rw [hyr, ModelField.negPart_recombine]
       have hpA : c.pArc y = t := by
         unfold TransverseCancellingPair.pArc
-        rw [hyr, ModelField.posPart_recombine, inner_smul_left, real_inner_self_eq_norm_sq, he₁]
-        simp
+        rw [hyr, ModelField.posPart_recombine, real_inner_smul_left, real_inner_self_eq_norm_sq, he₁]
+        simp only [one_pow, mul_one]
       have hpP : c.pPerp y = 0 := by
         unfold TransverseCancellingPair.pPerp
         rw [hpA, sub_eq_zero, hyr, ModelField.posPart_recombine]
       have hpQ0 : c.pQuad η y = 0 := by
         unfold TransverseCancellingPair.pQuad
         rw [hu, hpP]
-        simp
+        simp only [norm_zero, zero_pow two_ne_zero, mul_zero, sub_self]
       have hΨ := (c.qExtendedChart_p_ray ht (by
         rw [ht2, abs_le]
         constructor <;> linarith only [hlev'.1, hlev'.2, hβm])).2
@@ -2107,8 +2105,8 @@ theorem exists_band_piece :
       rw [← hUdef] at hΨ
       have hqA : c.qArc (c.qExtendedChart (c.dp.χ y)) = U := by
         unfold TransverseCancellingPair.qArc
-        rw [hΨ, ModelField.negPart_recombine, inner_smul_left, real_inner_self_eq_norm_sq, hu₀]
-        simp
+        rw [hΨ, ModelField.negPart_recombine, real_inner_smul_left, real_inner_self_eq_norm_sq, hu₀]
+        simp only [one_pow, mul_one]
       have hqP : c.qPerp (c.qExtendedChart (c.dp.χ y)) = 0 := by
         unfold TransverseCancellingPair.qPerp
         rw [hqA, sub_eq_zero, hΨ, ModelField.negPart_recombine]
@@ -2117,7 +2115,7 @@ theorem exists_band_piece :
       have hqQ0 : c.qQuad η (c.qExtendedChart (c.dp.χ y)) = 0 := by
         unfold TransverseCancellingPair.qQuad
         rw [hqP, hqv]
-        simp
+        simp only [norm_zero, zero_pow two_ne_zero, mul_zero, sub_self]
       have hHq : c.qHeightProfile U = t := by
         have hmem : morseNormalForm c.dp.hk (f p) y ∈
             Icc (c.fb - 3 * c.βmax) (c.fb + 3 * c.βmax) := by
@@ -2133,17 +2131,16 @@ theorem exists_band_piece :
       have hU : 0 < U := hqA ▸ hq₀
       have hHd : deriv c.qHeightProfile U < 0 := by
         have hρ : 0 ≤ c.ρq := Real.sqrt_nonneg _
-        have h1 := (c.qHeightProfile_spec.1 (c.qArc (c.qExtendedChart (c.dp.χ y))) (by linarith only [hρ, hq₀]) hq).2
+        have h1 := (c.qHeightProfile_spec.1 (c.qArc (c.qExtendedChart (c.dp.χ y))) ((neg_nonpos.2 hρ).trans hq₀.le) hq).2
         rwa [hqA] at h1
       have e1 : dfV I (c.blendedQuadraticFunction η β) c.D.V (c.dp.χ y) = 0 := by
         rw [hL, hu, hpP, hqP, hqv, hpQ0, hqQ0]
-        simp
+        simp only [norm_zero, zero_pow two_ne_zero, mul_zero, add_zero, sub_self]
       have e2 : dfV I (c.blendedArcCoordinate β) c.D.V (c.dp.χ y) =
           (1 - c.κ β (morseNormalForm c.dp.hk (f p) y)) * (-(ModelField.theta c.dp.r₀ y * t)) +
             c.κ β (morseNormalForm c.dp.hk (f p) y) *
               (ModelField.theta c.dq.r₀ (c.qExtendedChart (c.dp.χ y)) * (deriv c.qHeightProfile U * U)) := by
-        rw [hA, hpA, hqA, hHq]
-        ring
+        rw [hA, hpA, hqA, hHq, sub_self, mul_zero, add_zero]
       have hneg : (1 - c.κ β (morseNormalForm c.dp.hk (f p) y)) *
             (-(ModelField.theta c.dp.r₀ y * t)) +
             c.κ β (morseNormalForm c.dp.hk (f p) y) *
@@ -2154,13 +2151,13 @@ theorem exists_band_piece :
         rcases hk1.lt_or_eq with hk1' | hk1'
         · have h1 := mul_neg_of_pos_of_neg (sub_pos.2 hk1') hpneg
           have h2 := mul_nonpos_of_nonneg_of_nonpos hk0 hqneg.le
-          linarith only [h1, h2]
+          exact add_neg_of_neg_of_nonpos h1 h2
         · rw [hk1', sub_self, zero_mul, zero_add, one_mul]
           exact hqneg
       rw [hlin, e1, e2] at h0
-      have := mul_neg_of_pos_of_neg hμ hneg
-      linarith only [this, h0]
-    · obtain ⟨w, hw0, hwp, hwq⟩ := hasc' μ ⟨hμ, hμle⟩ y (hlev.trans (by linarith only [hβle₃]))
+      exact (ne_of_lt (mul_neg_of_pos_of_neg hμ hneg))
+        ((zero_add _).symm.trans h0)
+    · obtain ⟨w, hw0, hwp, hwq⟩ := hasc' μ ⟨hμ, hμle⟩ y (hlev.trans (mul_le_mul_of_nonneg_left hβle₃ (by norm_num)))
         (hdist.trans hr₃') hray0
       have hg := c.band_glue_deriv (η := η) (μ := μ) hβ (hy₁.trans_le hrmR) hT hq w
       rw [hzero, hw0] at hg
@@ -2172,9 +2169,9 @@ theorem exists_band_piece :
       rcases hk1.lt_or_eq with hk1' | hk1'
       · have h1 := mul_pos (sub_pos.2 hk1') hwp'
         have h2 := mul_nonneg hk0 hwq'.le
-        linarith only [h1, h2, hg]
+        exact (ne_of_gt (add_pos_of_pos_of_nonneg h1 h2)) hg.symm
       · rw [hk1', sub_self, zero_mul, zero_add, one_mul] at hg
-        linarith only [hg, hwq']
+        exact (ne_of_gt hwq') hg.symm
   · rintro x ⟨hxΓ, hxlev⟩
     have hxlev' : c.fb - 2 * β ≤ f x ∧ f x ≤ c.fb + 2 * β := hxlev
     rw [hfb] at hxlev'
@@ -2190,10 +2187,10 @@ theorem exists_band_piece :
     obtain ⟨t, htdef⟩ : ∃ t, t = Real.sqrt (2 * (f x - f p)) := ⟨_, rfl⟩
     have ht : 0 < t := by
       rw [htdef]
-      exact Real.sqrt_pos.2 (by linarith only [hfxp])
+      exact Real.sqrt_pos.2 (mul_pos (by norm_num) (sub_pos.2 hfxp))
     have ht2 : t ^ 2 = 2 * (f x - f p) := by
       rw [htdef]
-      exact Real.sq_sqrt (by linarith only [hfxp])
+      exact Real.sq_sqrt (mul_pos (by norm_num) (sub_pos.2 hfxp)).le
     have hmemI : f x ∈ Icc (c.fb - 3 * β₁) (c.fb + 3 * β₁) := by
       rw [hfb]
       constructor <;> linarith only [hxlev'.1, hxlev'.2, hβle₁, hβ]
@@ -2210,9 +2207,9 @@ theorem exists_band_piece :
     have hz'r : c.dp.χ (c.pRayAt (f x)) ∈ range (fun t : ℝ => c.D.flow t c.z₀) := by
       rcases hz'arc with (h | h) | h
       · rw [h] at hz'lev
-        linarith only [hz'lev, hfxp]
+        exact False.elim ((ne_of_lt hfxp) hz'lev)
       · rw [h] at hz'lev
-        linarith only [hz'lev, hfxq]
+        exact False.elim ((ne_of_gt hfxq) hz'lev)
       · exact h
     have hxz : x = c.dp.χ (c.pRayAt (f x)) := c.arc_level_inj hxr hz'r hz'lev.symm
     obtain ⟨S', hS'def⟩ : ∃ S' : Set (Fin n → ℝ), S' = {y | |morseNormalForm c.dp.hk (f p) y -

@@ -528,16 +528,19 @@ private theorem punctureEmbedding_half
   refine ⟨IsImmersionOfComplement.isImmersion (F := PUnit.{1}) ?_,
     D.toHomeomorph.isEmbedding.comp _root_.Topology.IsEmbedding.subtypeVal⟩
   intro x
-  let a := A.ambientChart x
+  let a : PartialDiffeomorph (𝓡 2) (𝓡 2) M BaseE2 ∞ := A.ambientChart x
   let v : BaseE2 := WithLp.toLp 2 (fun i => if i = 1 then 1 - a x.val 1 else 0)
   have hv : v 0 = 0 := by simp [v]
-  let d := EuclideanHalfSpace.tangentialShiftDiffeomorph 1 v hv
-  let α₀ := (A.chart x).trans d.toHomeomorph.toOpenPartialHomeomorph
+  let d : EuclideanHalfSpace 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ EuclideanHalfSpace 2 :=
+    EuclideanHalfSpace.tangentialShiftDiffeomorph 1 v hv
+  let α₀ : OpenPartialHomeomorph K (EuclideanHalfSpace 2) :=
+    (A.chart x).trans d.toHomeomorph.toOpenPartialHomeomorph
   let s : Set K := α₀.source ∩ α₀ ⁻¹' {y : EuclideanHalfSpace 2 | 0 < y.val 1}
   have hs : IsOpen s := α₀.isOpen_inter_preimage
     (isOpen_lt continuous_const ((EuclideanSpace.proj 1).continuous.comp continuous_subtype_val))
-  let α := α₀.restr s
-  let c := (((D.symm.toPartialDiffeomorph.trans a).trans
+  let α : OpenPartialHomeomorph K (EuclideanHalfSpace 2) := α₀.restr s
+  let c : PartialDiffeomorph (𝓡∂ 2) (𝓡∂ 2) N (EuclideanHalfSpace 2) ∞ :=
+    (((D.symm.toPartialDiffeomorph.trans a).trans
     (baseTranslation v).toPartialDiffeomorph).trans
     baseSwap.toDiffeomorph.toPartialDiffeomorph).trans halfTwoInterior
   have hαsource : α.source = s := by

@@ -75,6 +75,32 @@ theorem boundaryDerivBound_nonneg_BAUGD : 0 ≤ boundaryDerivBound_BDFB := by
   unfold boundaryDerivBound_BDFB
   positivity
 
+private theorem exists_boundaryGaf02ChainE_of_chain_BAUGD
+    {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax
+      τ γ δ εr e T V vs ζ Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
+    (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg) (Kj : ℕ)
+    (Ξ c cw : Fin 3 → ℝ) {cadj : ℝ}
+    (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
+    (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V) (hβ1 : 0 < β 1)
+    (hb : 0 < b) (he : e ≤ 1 / 10) (hΔ1 : 1 ≤ Δ)
+    (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
+    (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
+    (he40 : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T)
+    (hσs : σs ∈ Icc (0 : ℝ) 1) (hσc : σc ∈ Icc (0 : ℝ) 1)
+    (hγc : γc ∈ Icc (0 : ℝ) 1) (hεr : εr ∈ Icc (0 : ℝ) 1)
+    (hval : BoundaryChainChoiceValidity_BAUGD Ξ Γ Sg eg c cw cadj)
+    (C : BoundaryGaf02Chain DP.toBoundaryAugmentedData Kj Ξ Sg eg c cw
+      boundaryChainCutoffConst_BAUGD boundaryDerivBound_BDFB cutoffKappa_BAUGP2)
+    (hactive : ∀ st, ∃ O, C.slot st = .active O) :
+    ∃ CE : BoundaryGaf02ChainE DP Kj Ξ c cw boundaryChainCutoffConst_BAUGD
+        boundaryDerivBound_BDFB cutoffKappa_BAUGP2 cadj,
+      ∀ st, ∃ O, CE.toChain.slot st = .active O := by
+  have hderiv := S.toBoundarySupplyCore.norm_mvfderiv_boundaryOriginalMap_le_BDFB
+    hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he hΔ1 hLΛ hLmax he40 hT hσs hσc hγc hεr
+    DP.toBoundaryAugmentedData.separated
+  exact ⟨⟨C, ⟨hΛ, hΔ, hμ, hτ, hΔΛ, hV, hβ1, hb, he, hΔ1, hLΛ, hLmax, he40, hT, hσs, hσc, hγc, hεr⟩,
+    hval, hderiv⟩, hactive⟩
+
 /-- **A2-mk v3** (assembler): numbers FIRST (from `Kj`, `cadj` and the explicit early constants),
 THEN every carrier, member and parameter tuple, every supply with the uniform register block and
 EVERY augmented data `DP` over the ACTUAL v2 slot: ONE enhanced chain on `DP`, every slot active
@@ -126,11 +152,9 @@ theorem exists_boundaryGaf02ChainE_mk_BAUGD (Kj : ℕ) {cadj : ℝ} (hcadj : 0 <
   obtain ⟨C, hC⟩ := exists_chain_of_slots_BAUGD DP hΛ hΔ1 hLΛ hV hβ1 hb (le_max_left _ _)
     ((le_max_left _ _).trans (le_max_right _ _)) ((le_max_right _ _).trans (le_max_right _ _))
     (hcw cw hcw0).2 σ
-  refine ⟨⟨C, ⟨hΛ, hΔ, hμ, hτ, hΔΛ, hV, hβ1, hb, he, hΔ1, hLΛ, hLmax, he40, hT, hσs, hσc, hγc, hεr⟩,
-    (hcw cw hcw0).1, fun p v => S.toBoundarySupplyCore.norm_mvfderiv_boundaryOriginalMap_le_BDFB
-      hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he hΔ1 hLΛ hLmax he40 hT hσs hσc hγc hεr
-      DP.toBoundaryAugmentedData.separated p v⟩, fun st => ⟨(hj st).1 ▸ (hO st).some, ?_⟩⟩
-  exact congrFun hC st
+  exact exists_boundaryGaf02ChainE_of_chain_BAUGD DP Kj Ξ c cw
+    hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he hΔ1 hLΛ hLmax he40 hT hσs hσc hγc hεr
+    (hcw cw hcw0).1 C (fun st => ⟨(hj st).1 ▸ (hO st).some, congrFun hC st⟩)
 
 /-- **Inhabitant of the enhanced chain** (consumer of A2-mk v3; empty stage families, all slots
 active): A2-mk's numbers, and for every supply with the uniform register block, the separated

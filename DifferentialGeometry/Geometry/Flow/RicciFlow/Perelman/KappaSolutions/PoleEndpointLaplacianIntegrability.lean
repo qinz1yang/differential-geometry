@@ -87,15 +87,7 @@ private theorem weak_log_coefficients_measurable_bounded_on_compacts
       ∀ K : Set (ℝ × E), IsCompact K → K ⊆ Ω → ∃ M N : ℝ,
         (∀ᵐ z ∂μ.restrict K, ‖b z‖ ≤ M) ∧
         (∀ᵐ z ∂μ.restrict K, ‖c z‖ ≤ N) := by
-  let d := fun z => π (fderiv ℝ f z)
-  let b := fun z => rho z • ((B z (d z)).comp π)
-  let c := fun z => rho z *
-    ((1 / 2 : ℝ) * B z (d z) (d z) - (1 / 2 : ℝ) * R z + q z)
-  change (∀ v, AEStronglyMeasurable (fun z => b z v) (μ.restrict Ω)) ∧
-    AEStronglyMeasurable c (μ.restrict Ω) ∧
-    ∀ K : Set (ℝ × E), IsCompact K → K ⊆ Ω → ∃ M N : ℝ,
-      (∀ᵐ z ∂μ.restrict K, ‖b z‖ ≤ M) ∧
-      (∀ᵐ z ∂μ.restrict K, ‖c z‖ ≤ N)
+  intro d b c
   have hdm : AEStronglyMeasurable d (μ.restrict Ω) :=
     π.continuous.comp_aestronglyMeasurable (measurable_fderiv ℝ f).aestronglyMeasurable
   have hrhom : AEStronglyMeasurable rho (μ.restrict Ω) :=
@@ -107,17 +99,14 @@ private theorem weak_log_coefficients_measurable_bounded_on_compacts
   have hBm : AEStronglyMeasurable B (μ.restrict Ω) :=
     hB.aestronglyMeasurable hΩ.measurableSet
   have hBdm : AEStronglyMeasurable (fun z => B z (d z)) (μ.restrict Ω) :=
-    (isBoundedBilinearMap_apply (𝕜 := ℝ) (E := E →L[ℝ] ℝ)
-      (F := (E →L[ℝ] ℝ) →L[ℝ] ℝ)).continuous.comp_aestronglyMeasurable
-        (hBm.prodMk hdm)
+    (ContinuousLinearMap.id ℝ
+      ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ)).aestronglyMeasurable_comp₂ hBm hdm
   have hQm : AEStronglyMeasurable (fun z => B z (d z) (d z)) (μ.restrict Ω) :=
-    (isBoundedBilinearMap_apply (𝕜 := ℝ) (E := E →L[ℝ] ℝ)
-      (F := ℝ)).continuous.comp_aestronglyMeasurable (hBdm.prodMk hdm)
+    (ContinuousLinearMap.id ℝ ((E →L[ℝ] ℝ) →L[ℝ] ℝ)).aestronglyMeasurable_comp₂ hBdm hdm
   refine ⟨?_, ?_, ?_⟩
   · intro v
-    exact (hrhom.mul (hBdm.apply_continuousLinearMap (π v))).congr
-      (Eventually.of_forall fun z => by
-        simp only [b, smul_apply, ContinuousLinearMap.comp_apply, smul_eq_mul, Pi.mul_apply])
+    change AEStronglyMeasurable (fun z => rho z * B z (d z) (π v)) (μ.restrict Ω)
+    exact hrhom.mul (hBdm.apply_continuousLinearMap (π v))
   · exact hrhom.mul (((hQm.const_mul (1 / 2 : ℝ)).sub (hRm.const_mul (1 / 2 : ℝ))).add hqm)
   · intro K hK hKΩ
     obtain ⟨L, hL, hKL, hLΩ⟩ := exists_compact_between hK hΩ hKΩ
@@ -138,12 +127,8 @@ private theorem weak_log_coefficients_measurable_bounded_on_compacts
     have hA : 0 ≤ A := le_max_right _ _
     have hbounds (z : ℝ × E) (hz : z ∈ K) :
         ‖rho z‖ ≤ A ∧ ‖B z‖ ≤ A ∧ ‖R z‖ ≤ A ∧ ‖q z‖ ≤ A := by
-      have hsum : ‖‖rho z‖ + ‖B z‖ + ‖R z‖ + ‖q z‖‖ ≤ A :=
-        (hA₀ z hz).trans (le_max_left A₀ 0)
-      have hnonneg : 0 ≤ ‖rho z‖ + ‖B z‖ + ‖R z‖ + ‖q z‖ :=
-        add_nonneg (add_nonneg (add_nonneg (norm_nonneg _) (norm_nonneg _))
-          (norm_nonneg _)) (norm_nonneg _)
-      rw [Real.norm_eq_abs, abs_of_nonneg hnonneg] at hsum
+      have hsum : ‖rho z‖ + ‖B z‖ + ‖R z‖ + ‖q z‖ ≤ A :=
+        (le_abs_self _).trans ((hA₀ z hz).trans (le_max_left A₀ 0))
       have hsum₃ : ‖rho z‖ + ‖B z‖ + ‖R z‖ ≤ A :=
         (le_add_of_nonneg_right (norm_nonneg (q z))).trans hsum
       have hsum₂ : ‖rho z‖ + ‖B z‖ ≤ A :=
@@ -155,26 +140,23 @@ private theorem weak_log_coefficients_measurable_bounded_on_compacts
         (le_add_of_nonneg_left (add_nonneg
           (add_nonneg (norm_nonneg (rho z)) (norm_nonneg (B z)))
           (norm_nonneg (R z)))).trans hsum⟩
-    have hBd (z : ℝ × E) (hz : z ∈ K) : ‖B z (d z)‖ ≤ A * D := by
-      calc
-        ‖B z (d z)‖ ≤ ‖B z‖ * ‖d z‖ := (B z).le_opNorm (d z)
-        _ ≤ A * D := mul_le_mul (hbounds z hz).2.1 (hd z hz) (norm_nonneg _) hA
-    have hQ (z : ℝ × E) (hz : z ∈ K) : ‖B z (d z) (d z)‖ ≤ A * D * D := by
-      calc
-        ‖B z (d z) (d z)‖ ≤ ‖B z (d z)‖ * ‖d z‖ :=
-          (B z (d z)).le_opNorm (d z)
-        _ ≤ A * D * D := mul_le_mul (hBd z hz) (hd z hz)
-          (norm_nonneg _) (mul_nonneg hA hD)
+    have hBd (z : ℝ × E) (hz : z ∈ K) : ‖B z (d z)‖ ≤ A * D :=
+      ((B z).le_opNorm (d z)).trans
+        (mul_le_mul (hbounds z hz).2.1 (hd z hz) (norm_nonneg _) hA)
+    have hQ (z : ℝ × E) (hz : z ∈ K) : ‖B z (d z) (d z)‖ ≤ A * D * D :=
+      ((B z (d z)).le_opNorm (d z)).trans
+        (mul_le_mul (hBd z hz) (hd z hz) (norm_nonneg _) (mul_nonneg hA hD))
     refine ⟨A * (A * D * ‖π‖), A * ((1 / 2 : ℝ) * (A * D * D) +
       (1 / 2 : ℝ) * A + A), ?_, ?_⟩
-    · filter_upwards [ae_restrict_mem hK.measurableSet] with z hz
+    · refine (ae_restrict_mem hK.measurableSet).mono ?_
+      intro z hz
       have hcomp : ‖(B z (d z)).comp π‖ ≤ A * D * ‖π‖ :=
         ((B z (d z)).opNorm_comp_le π).trans
           (mul_le_mul_of_nonneg_right (hBd z hz) (norm_nonneg _))
-      change ‖rho z • ((B z (d z)).comp π)‖ ≤ _
-      rw [norm_smul]
-      exact mul_le_mul (hbounds z hz).1 hcomp (norm_nonneg _) hA
-    · filter_upwards [ae_restrict_mem hK.measurableSet] with z hz
+      exact (norm_smul_le (rho z) ((B z (d z)).comp π)).trans
+        (mul_le_mul (hbounds z hz).1 hcomp (norm_nonneg _) hA)
+    · refine (ae_restrict_mem hK.measurableSet).mono ?_
+      intro z hz
       have hhalf : 0 ≤ (1 / 2 : ℝ) := by norm_num
       have hscalar :
           ‖(1 / 2 : ℝ) * B z (d z) (d z) - (1 / 2 : ℝ) * R z + q z‖ ≤
@@ -194,10 +176,9 @@ private theorem weak_log_coefficients_measurable_bounded_on_compacts
               (add_le_add (mul_le_mul_of_nonneg_left (hQ z hz) hhalf)
                 (mul_le_mul_of_nonneg_left (hbounds z hz).2.2.1 hhalf))
               (hbounds z hz).2.2.2
-      change ‖rho z * ((1 / 2 : ℝ) * B z (d z) (d z) -
-        (1 / 2 : ℝ) * R z + q z)‖ ≤ _
-      rw [norm_mul]
-      exact mul_le_mul (hbounds z hz).1 hscalar (norm_nonneg _) hA
+      exact (norm_mul_le (rho z)
+        ((1 / 2 : ℝ) * B z (d z) (d z) - (1 / 2 : ℝ) * R z + q z)).trans
+        (mul_le_mul (hbounds z hz).1 hscalar (norm_nonneg _) hA)
 
 private theorem locallyIntegrableOn_weak_log_coefficient
     {Ω : Set (ℝ × E)} (hΩ : IsOpen Ω)
@@ -212,7 +193,7 @@ private theorem locallyIntegrableOn_weak_log_coefficient
     LocallyIntegrableOn
       (fun z => rho z * ((1 / 2 : ℝ) * B z (d z) (d z) - (1 / 2 : ℝ) * R z + q z))
       Ω μ := by
-  let d := fun z => π (fderiv ℝ f z)
+  intro d
   let c := fun z => rho z *
     ((1 / 2 : ℝ) * B z (d z) (d z) - (1 / 2 : ℝ) * R z + q z)
   change LocallyIntegrableOn c Ω μ
@@ -383,8 +364,8 @@ theorem eventually_locallyIntegrableOn_poleEndpoint_redLength_chart_laplacian_rh
         LocallyIntegrableOn RHS (J ×ˢ V) (volume.prod μ) := by
   have hscalar := Phi.eventually_continuousOn_scalar (fun k => k) tendsto_id
     (J := (Y).D.carrier) Subset.rfl hK
-  filter_upwards [hscalar] with k hk
-  intro metric ell f RHS J V hJ hV hJpos hVt hVK hlip
+  refine hscalar.mono ?_
+  intro k hk metric ell f RHS J V hJ hV hJpos hVt hVK hlip
   let Ω := J ×ˢ V
   let rho : ℝ × E → ℝ := fun p => chartDensityOnE (metric p.1) a p.2
   let B : (ℝ × E) → (E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ :=
@@ -418,21 +399,23 @@ theorem eventually_locallyIntegrableOn_poleEndpoint_redLength_chart_laplacian_rh
       metricScalarAt (((Y).term (phi k)).S.base.metric (1 - p.1))
         (Phi.map k ((extChartAt I a).symm p.2))
     rw [poleEndpointRescaledFlowSeq_metric_eq_shift]
-    have heq : 1 - p.1 - 1 = -p.1 := by ring
+    have heq : 1 - p.1 - 1 = -p.1 := by
+      rw [sub_right_comm, sub_self, zero_sub]
     rw [heq]
     rfl
   have hqterm : ContinuousOn qterm Ω := by
     apply (continuousOn_const.sub hlip.continuousOn).div
       (continuousOn_const.mul continuousOn_fst)
     intro p hp
-    exact mul_ne_zero (by norm_num) (ne_of_gt (lt_trans zero_lt_one (mem_Ioi.mp (hJpos hp.1))))
+    exact mul_ne_zero two_ne_zero (ne_of_gt (lt_trans zero_lt_one (mem_Ioi.mp (hJpos hp.1))))
   have hc : LocallyIntegrableOn c Ω (volume.prod μ) :=
     DifferentialGeometry.Analysis.locallyIntegrableOn_weak_log_coefficient
       hΩ hlip rho S qterm B hrho hS hqterm hB π (volume.prod μ)
   apply hc.congr
-  filter_upwards [ae_restrict_of_ae (hlip.ae_differentiableAt_of_isOpen
-    (μ := volume.prod μ) hΩ),
-    ae_restrict_mem hΩ.measurableSet] with p hdiff hp
+  refine ((ae_restrict_of_ae (hlip.ae_differentiableAt_of_isOpen
+    (μ := volume.prod μ) hΩ)).and (ae_restrict_mem hΩ.measurableSet)).mono ?_
+  intro p h
+  obtain ⟨hdiff, hp⟩ := h
   have hjoint : DifferentiableAt ℝ f p := hdiff hp
   have hspatial : HasFDerivAt (fun z : E => f (p.1, z))
       ((fderiv ℝ f p).comp (ContinuousLinearMap.inr ℝ ℝ E)) p.2 :=
@@ -446,8 +429,9 @@ theorem eventually_locallyIntegrableOn_poleEndpoint_redLength_chart_laplacian_rh
       ((extChartAt I a).symm p.2) :=
     mdifferentiableAt_of_differentiableAt_scalarOnE (hVt hp.2) hdf
   have hds : fderiv ℝ (fun z => f (p.1, z)) p.2 = dj p := by
-    simpa only [dj, π, ContinuousLinearMap.flip_apply, ContinuousLinearMap.compL_apply]
-      using hspatial.fderiv
+    change fderiv ℝ (fun z => f (p.1, z)) p.2 =
+      (fderiv ℝ f p).comp (ContinuousLinearMap.inr ℝ ℝ E)
+    exact hspatial.fderiv
   have hgrad : normGradSqFun (metric p.1) (ell p.1)
       ((extChartAt I a).symm p.2) = B p (dj p) (dj p) := by
     rw [normGradSqFun_def,
@@ -457,7 +441,8 @@ theorem eventually_locallyIntegrableOn_poleEndpoint_redLength_chart_laplacian_rh
       (fderiv ℝ (fun z => f (p.1, z)) p.2) = _
     rw [hds]
   change rho p * ((1 / 2 : ℝ) * B p (dj p) (dj p) - (1 / 2 : ℝ) * S p + qterm p) = _
-  rw [← hgrad]
+  exact congrArg
+    (fun t : ℝ => rho p * ((1 / 2 : ℝ) * t - (1 / 2 : ℝ) * S p + qterm p)) hgrad.symm
 
 theorem locallyIntegrableOn_poleEndpoint_redLength_chart_laplacian_flux
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)

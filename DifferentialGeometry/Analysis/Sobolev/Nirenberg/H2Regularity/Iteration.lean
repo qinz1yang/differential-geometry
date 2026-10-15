@@ -777,406 +777,105 @@ private theorem bilin_partial_eq_integral_perturbed
       ∫ x in Ω, perturbedSource B u f l x * ψ x := by
   classical
   obtain ⟨hu, hu_test⟩ := h_weak
-  have hu_l : ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
-      (fderiv ℝ u y) (EuclideanSpace.single l 1)) := contDiff_partial hu l
-  have hψ_l : ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
-      (fderiv ℝ ψ y) (EuclideanSpace.single l 1)) := contDiff_partial hψ l
-  have hψ_l_support : HasCompactSupport (fun y : E =>
-      (fderiv ℝ ψ y) (EuclideanSpace.single l 1)) :=
+  let D : (E → ℝ) → Fin d → E → ℝ := fun g k x =>
+    (fderiv ℝ g x) (EuclideanSpace.single k 1)
+  let P : Fin d → Fin d → ℝ := fun i j =>
+    ∫ x in Ω, B.a x i j * D (D u i) l x * D ψ j x
+  let Q : Fin d → Fin d → ℝ := fun i j =>
+    ∫ x in Ω, B.a x i j * D u i x * D (D ψ j) l x
+  let A : Fin d → Fin d → ℝ := fun i j =>
+    ∫ x in Ω, D (fun y => B.a y i j) l x * D u i x * D ψ j x
+  let R : Fin d → Fin d → E → ℝ := fun i j x =>
+    D (fun y => D (fun z => B.a z i j) l y * D u i y) j x * ψ x
+  let C : Fin d → Fin d → ℝ := fun i j => ∫ x in Ω, R i j x
+  let Fg : E → ℝ := fun x => D f l x * ψ x
+  let Zg : E → ℝ := fun x => D B.c l x * u x * ψ x
+  let F : ℝ := ∫ x in Ω, Fg x
+  let Zc : ℝ := ∫ x in Ω, Zg x
+  let Zu : ℝ := ∫ x in Ω, B.c x * D u l x * ψ x
+  let Zψ : ℝ := ∫ x in Ω, B.c x * u x * D ψ l x
+  have hψ_l : ContDiff ℝ (⊤ : ℕ∞) (D ψ l) := contDiff_partial hψ l
+  have hψ_l_support : HasCompactSupport (D ψ l) :=
     hψ_support.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single l 1)
-  have hψ_l_tsub : tsupport (fun y : E =>
-      (fderiv ℝ ψ y) (EuclideanSpace.single l 1)) ⊆ Ω :=
-    (tsupport_fderiv_apply_subset (𝕜 := ℝ) (EuclideanSpace.single l 1)).trans
-      hψ_tsub
-  have h_lhs := bilin_decomp B hu_l hψ hψ_support
-  have h_orig := bilin_decomp B hu hψ_l hψ_l_support
-  have h_orig_eq : B.bilin u (fun y : E =>
-        (fderiv ℝ ψ y) (EuclideanSpace.single l 1)) =
-      ∫ x in Ω, f x * (fderiv ℝ ψ x) (EuclideanSpace.single l 1) :=
-    hu_test (fun y : E => (fderiv ℝ ψ y) (EuclideanSpace.single l 1))
-      hψ_l hψ_l_support hψ_l_tsub
-  have h_ibp_f : ∫ x in Ω, f x * (fderiv ℝ ψ x) (EuclideanSpace.single l 1) =
-      -∫ x in Ω, (fderiv ℝ f x) (EuclideanSpace.single l 1) * ψ x :=
-    ibp_smooth_against_test hf hΩ hψ hψ_support hψ_tsub l
-  have h_ibp_correction : ∀ i j : Fin d,
-      ∫ x in Ω,
-        (fderiv ℝ (fun y : E => B.a y i j) x) (EuclideanSpace.single l 1) *
-          (fderiv ℝ u x) (EuclideanSpace.single i 1) *
-          (fderiv ℝ ψ x) (EuclideanSpace.single j 1) =
-      -∫ x in Ω, (fderiv ℝ (fun y : E =>
-          (fderiv ℝ (fun z : E => B.a z i j) y) (EuclideanSpace.single l 1) *
-            (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
-            (EuclideanSpace.single j 1) * ψ x :=
-    fun i j => ibp_principal_correction hΩ B hu hψ hψ_support hψ_tsub l i j
-  have h_princ_zero := fun i j =>
-    principal_summand_integral_zero B hu hψ hψ_support hψ_tsub i j l
-  have h_zero_zero := zeroth_summand_integral_zero B hu hψ hψ_support hψ_tsub l
-  rw [h_lhs]
-  have h_princ_substitute : ∀ i j : Fin d, ∫ x in Ω, B.a x i j *
-        (fderiv ℝ (fun y : E =>
-          (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
-          (EuclideanSpace.single l 1) *
-        (fderiv ℝ ψ x) (EuclideanSpace.single j 1) =
-      (-∫ x in Ω, (fderiv ℝ (fun y : E => B.a y i j) x)
-          (EuclideanSpace.single l 1) *
-        (fderiv ℝ u x) (EuclideanSpace.single i 1) *
-        (fderiv ℝ ψ x) (EuclideanSpace.single j 1)) -
-      ∫ x in Ω, B.a x i j *
-        (fderiv ℝ u x) (EuclideanSpace.single i 1) *
-        (fderiv ℝ (fun y : E =>
-          (fderiv ℝ ψ y) (EuclideanSpace.single j 1)) x)
-          (EuclideanSpace.single l 1) := by
-    intro i j
-    have := h_princ_zero i j
-    linarith
-  have h_lhs_swap : ∀ i j : Fin d,
-      ∫ x in Ω, B.a x i j *
-        (fderiv ℝ (fun y : E =>
-          (fderiv ℝ u y) (EuclideanSpace.single l 1)) x)
-          (EuclideanSpace.single i 1) *
-        (fderiv ℝ ψ x) (EuclideanSpace.single j 1) =
-      ∫ x in Ω, B.a x i j *
-        (fderiv ℝ (fun y : E =>
-          (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
-          (EuclideanSpace.single l 1) *
-        (fderiv ℝ ψ x) (EuclideanSpace.single j 1) := by
-    intro i j
-    refine integral_congr_ae ?_
-    refine Filter.Eventually.of_forall ?_
-    intro x
-    change B.a x i j * (fderiv ℝ (fun y : E =>
-          (fderiv ℝ u y) (EuclideanSpace.single l 1)) x)
-          (EuclideanSpace.single i 1) *
-        (fderiv ℝ ψ x) (EuclideanSpace.single j 1) =
-      B.a x i j * (fderiv ℝ (fun y : E =>
-          (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
-          (EuclideanSpace.single l 1) *
-        (fderiv ℝ ψ x) (EuclideanSpace.single j 1)
-    rw [(mixed_partial_symm hu x i l).symm]
-  have h_lhs_swap_sum :
-      (∑ i : Fin d, ∑ j : Fin d, ∫ x in Ω, B.a x i j *
-        (fderiv ℝ (fun y : E =>
-          (fderiv ℝ u y) (EuclideanSpace.single l 1)) x)
-          (EuclideanSpace.single i 1) *
-        (fderiv ℝ ψ x) (EuclideanSpace.single j 1)) =
-      (∑ i : Fin d, ∑ j : Fin d, ∫ x in Ω, B.a x i j *
-        (fderiv ℝ (fun y : E =>
-          (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
-          (EuclideanSpace.single l 1) *
-        (fderiv ℝ ψ x) (EuclideanSpace.single j 1)) := by
-    refine Finset.sum_congr rfl ?_
-    intro i _
-    refine Finset.sum_congr rfl ?_
-    intro j _
-    exact h_lhs_swap i j
-  rw [h_lhs_swap_sum]
-  set S₁ : ℝ := ∑ i : Fin d, ∑ j : Fin d, ∫ x in Ω,
-      (fderiv ℝ (fun y : E => B.a y i j) x) (EuclideanSpace.single l 1) *
-      (fderiv ℝ u x) (EuclideanSpace.single i 1) *
-      (fderiv ℝ ψ x) (EuclideanSpace.single j 1) with hS₁_def
-  set S₂ : ℝ := ∑ i : Fin d, ∑ j : Fin d, ∫ x in Ω, B.a x i j *
-      (fderiv ℝ u x) (EuclideanSpace.single i 1) *
-      (fderiv ℝ (fun y : E =>
-        (fderiv ℝ ψ y) (EuclideanSpace.single j 1)) x)
-        (EuclideanSpace.single l 1) with hS₂_def
-  set Z₁ : ℝ := ∫ x in Ω, B.c x *
-      (fderiv ℝ u x) (EuclideanSpace.single l 1) * ψ x with hZ₁_def
-  set Z₂ : ℝ := ∫ x in Ω, B.c x * u x *
-      (fderiv ℝ ψ x) (EuclideanSpace.single l 1) with hZ₂_def
-  set Z₃ : ℝ := ∫ x in Ω, (fderiv ℝ B.c x) (EuclideanSpace.single l 1) *
-      u x * ψ x with hZ₃_def
-  have h_principal_sum_eq :
-      (∑ i : Fin d, ∑ j : Fin d, ∫ x in Ω, B.a x i j *
-        (fderiv ℝ (fun y : E =>
-          (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
-          (EuclideanSpace.single l 1) *
-        (fderiv ℝ ψ x) (EuclideanSpace.single j 1)) = -S₁ - S₂ := by
-    rw [hS₁_def, hS₂_def]
-    have hsubst : ∀ i j : Fin d,
-        (∫ x in Ω, B.a x i j *
-          (fderiv ℝ (fun y : E =>
-            (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
-            (EuclideanSpace.single l 1) *
-          (fderiv ℝ ψ x) (EuclideanSpace.single j 1)) =
-        ((-∫ x in Ω, (fderiv ℝ (fun y : E => B.a y i j) x)
-              (EuclideanSpace.single l 1) *
-            (fderiv ℝ u x) (EuclideanSpace.single i 1) *
-            (fderiv ℝ ψ x) (EuclideanSpace.single j 1)) -
-          ∫ x in Ω, B.a x i j *
-            (fderiv ℝ u x) (EuclideanSpace.single i 1) *
-            (fderiv ℝ (fun y : E =>
-              (fderiv ℝ ψ y) (EuclideanSpace.single j 1)) x)
-              (EuclideanSpace.single l 1)) := h_princ_substitute
-    rw [Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl
-      (fun j _ => hsubst i j))]
-    simp only [Finset.sum_sub_distrib, Finset.sum_neg_distrib]
-  rw [h_principal_sum_eq]
-  have h_Z : Z₁ = -Z₃ - Z₂ := by
-    rw [hZ₁_def, hZ₂_def, hZ₃_def]
-    have := h_zero_zero
-    linarith
-  change -S₁ - S₂ + Z₁ = ∫ x in Ω, perturbedSource B u f l x * ψ x
-  rw [h_Z]
-  have h_orig_combined : S₂ + Z₂ =
-      ∫ x in Ω, f x * (fderiv ℝ ψ x) (EuclideanSpace.single l 1) := by
-    have h_S₂_swap : S₂ = ∑ i : Fin d, ∑ j : Fin d, ∫ x in Ω, B.a x i j *
-        (fderiv ℝ u x) (EuclideanSpace.single i 1) *
-        (fderiv ℝ (fun y : E =>
-          (fderiv ℝ ψ y) (EuclideanSpace.single l 1)) x)
-          (EuclideanSpace.single j 1) := by
-      rw [hS₂_def]
-      refine Finset.sum_congr rfl ?_
-      intro i _
-      refine Finset.sum_congr rfl ?_
-      intro j _
-      refine integral_congr_ae ?_
-      refine Filter.Eventually.of_forall ?_
-      intro x
-      change B.a x i j * (fderiv ℝ u x) (EuclideanSpace.single i 1) *
-          (fderiv ℝ (fun y : E =>
-            (fderiv ℝ ψ y) (EuclideanSpace.single j 1)) x)
-            (EuclideanSpace.single l 1) =
-        B.a x i j * (fderiv ℝ u x) (EuclideanSpace.single i 1) *
-          (fderiv ℝ (fun y : E =>
-            (fderiv ℝ ψ y) (EuclideanSpace.single l 1)) x)
-            (EuclideanSpace.single j 1)
-      rw [mixed_partial_symm hψ x j l]
-    have h_eq : S₂ + Z₂ = B.bilin u (fun y : E =>
-        (fderiv ℝ ψ y) (EuclideanSpace.single l 1)) := by
-      rw [h_orig, h_S₂_swap, hZ₂_def]
-    rw [h_eq, h_orig_eq]
-  have h_S₂_Z₂ : S₂ + Z₂ =
-      -∫ x in Ω, (fderiv ℝ f x) (EuclideanSpace.single l 1) * ψ x := by
-    rw [h_orig_combined, h_ibp_f]
-  have h_S₁_eq_neg_correction : S₁ = -(∑ i : Fin d, ∑ j : Fin d,
-      ∫ x in Ω, (fderiv ℝ (fun y : E =>
-        (fderiv ℝ (fun z : E => B.a z i j) y) (EuclideanSpace.single l 1) *
-          (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
-          (EuclideanSpace.single j 1) * ψ x) := by
-    rw [hS₁_def]
-    rw [show (∑ i : Fin d, ∑ j : Fin d, ∫ x in Ω,
-              (fderiv ℝ (fun y : E => B.a y i j) x) (EuclideanSpace.single l 1) *
-              (fderiv ℝ u x) (EuclideanSpace.single i 1) *
-              (fderiv ℝ ψ x) (EuclideanSpace.single j 1)) =
-        ∑ i : Fin d, ∑ j : Fin d, -(-(∫ x in Ω,
-              (fderiv ℝ (fun y : E => B.a y i j) x) (EuclideanSpace.single l 1) *
-              (fderiv ℝ u x) (EuclideanSpace.single i 1) *
-              (fderiv ℝ ψ x) (EuclideanSpace.single j 1))) by simp]
-    rw [show (∑ i : Fin d, ∑ j : Fin d, -(-(∫ x in Ω,
-              (fderiv ℝ (fun y : E => B.a y i j) x) (EuclideanSpace.single l 1) *
-              (fderiv ℝ u x) (EuclideanSpace.single i 1) *
-              (fderiv ℝ ψ x) (EuclideanSpace.single j 1)))) =
-        ∑ i : Fin d, ∑ j : Fin d, -(∫ x in Ω,
-              (fderiv ℝ (fun y : E =>
-                (fderiv ℝ (fun z : E => B.a z i j) y)
-                  (EuclideanSpace.single l 1) *
-                (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
-                (EuclideanSpace.single j 1) * ψ x) by
-      refine Finset.sum_congr rfl ?_
-      intro i _
-      refine Finset.sum_congr rfl ?_
-      intro j _
-      have h := h_ibp_correction i j
-      linarith]
-    simp only [Finset.sum_neg_distrib]
-  rw [h_S₁_eq_neg_correction]
-  have h_dlf : ContDiff ℝ (⊤ : ℕ∞) (fun x : E =>
-      (fderiv ℝ f x) (EuclideanSpace.single l 1)) :=
-    contDiff_partial hf l
-  have h_dlc_u : ContDiff ℝ (⊤ : ℕ∞) (fun x : E =>
-      (fderiv ℝ B.c x) (EuclideanSpace.single l 1) * u x) :=
-    (contDiff_partial B.smooth_c l).mul hu
-  have h_pert_ψ_int :
-      Integrable (fun x : E => perturbedSource B u f l x * ψ x)
-        (volume.restrict Ω) := by
-    have h_pert_smooth : ContDiff ℝ (⊤ : ℕ∞) (perturbedSource B u f l) :=
-      contDiff_perturbedSource B hu hf l
-    have h_support : HasCompactSupport (fun x : E =>
-        perturbedSource B u f l x * ψ x) := hψ_support.mul_left
-    exact ((h_pert_smooth.continuous.mul hψ.continuous).integrable_of_hasCompactSupport
-      h_support).restrict
-  have h_pert_decomp : ∫ x in Ω, perturbedSource B u f l x * ψ x =
-      (∫ x in Ω, (fderiv ℝ f x) (EuclideanSpace.single l 1) * ψ x) -
-      (∫ x in Ω, (fderiv ℝ B.c x) (EuclideanSpace.single l 1) * u x * ψ x) +
-      ∑ i : Fin d, ∑ j : Fin d, ∫ x in Ω,
-        (fderiv ℝ (fun y : E =>
-          (fderiv ℝ (fun z : E => B.a z i j) y) (EuclideanSpace.single l 1) *
-            (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
-          (EuclideanSpace.single j 1) * ψ x := by
-    have hpw : ∀ x : E, perturbedSource B u f l x * ψ x =
-        (fderiv ℝ f x) (EuclideanSpace.single l 1) * ψ x -
-        (fderiv ℝ B.c x) (EuclideanSpace.single l 1) * u x * ψ x +
-        (∑ i : Fin d, ∑ j : Fin d, (fderiv ℝ (fun y : E =>
-          (fderiv ℝ (fun z : E => B.a z i j) y) (EuclideanSpace.single l 1) *
-            (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
-          (EuclideanSpace.single j 1)) * ψ x := by
-      intro x
-      unfold perturbedSource
-      ring
-    have h_int_eq : ∫ x in Ω, perturbedSource B u f l x * ψ x =
-        ∫ x in Ω, ((fderiv ℝ f x) (EuclideanSpace.single l 1) * ψ x -
-          (fderiv ℝ B.c x) (EuclideanSpace.single l 1) * u x * ψ x +
-          (∑ i : Fin d, ∑ j : Fin d, (fderiv ℝ (fun y : E =>
-            (fderiv ℝ (fun z : E => B.a z i j) y) (EuclideanSpace.single l 1) *
-              (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
-            (EuclideanSpace.single j 1)) * ψ x) := by
-      refine integral_congr_ae ?_
-      refine Filter.Eventually.of_forall hpw
-    rw [h_int_eq]
-    have h_T1_int : Integrable (fun x : E =>
-        (fderiv ℝ f x) (EuclideanSpace.single l 1) * ψ x)
-        (volume.restrict Ω) :=
-      ((h_dlf.continuous.mul hψ.continuous).integrable_of_hasCompactSupport
-        hψ_support.mul_left).restrict
-    have h_T2_int : Integrable (fun x : E =>
-        (fderiv ℝ B.c x) (EuclideanSpace.single l 1) * u x * ψ x)
-        (volume.restrict Ω) :=
-      ((h_dlc_u.continuous.mul hψ.continuous).integrable_of_hasCompactSupport
-        hψ_support.mul_left).restrict
-    have h_correction_smooth : ∀ i j : Fin d, ContDiff ℝ (⊤ : ℕ∞) (fun x : E =>
-        (fderiv ℝ (fun y : E =>
-          (fderiv ℝ (fun z : E => B.a z i j) y) (EuclideanSpace.single l 1) *
-            (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
-          (EuclideanSpace.single j 1) * ψ x) := by
-      intro i j
-      have h_deTurckLieConnectionDifferenceDerivative : ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
-          (fderiv ℝ (fun z : E => B.a z i j) y) (EuclideanSpace.single l 1)) :=
-        contDiff_partial (B.contDiff_a i j) l
-      have h_diu : ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
-          (fderiv ℝ u y) (EuclideanSpace.single i 1)) :=
-        contDiff_partial hu i
-      have h_pj : ContDiff ℝ (⊤ : ℕ∞) (fun x : E =>
-          (fderiv ℝ (fun y : E =>
-            (fderiv ℝ (fun z : E => B.a z i j) y) (EuclideanSpace.single l 1) *
-              (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
-            (EuclideanSpace.single j 1)) :=
-        contDiff_partial (h_deTurckLieConnectionDifferenceDerivative.mul h_diu) j
-      exact h_pj.mul hψ
-    have h_correction_int : ∀ i j : Fin d, Integrable (fun x : E =>
-        (fderiv ℝ (fun y : E =>
-          (fderiv ℝ (fun z : E => B.a z i j) y) (EuclideanSpace.single l 1) *
-            (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
-          (EuclideanSpace.single j 1) * ψ x) (volume.restrict Ω) := by
-      intro i j
-      exact (((h_correction_smooth i j).continuous).integrable_of_hasCompactSupport
-        hψ_support.mul_left).restrict
-    have h_sum_int : Integrable (fun x : E =>
-        (∑ i : Fin d, ∑ j : Fin d, (fderiv ℝ (fun y : E =>
-          (fderiv ℝ (fun z : E => B.a z i j) y) (EuclideanSpace.single l 1) *
-            (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
-          (EuclideanSpace.single j 1)) * ψ x) (volume.restrict Ω) := by
-      have heq : (fun x : E =>
-          (∑ i : Fin d, ∑ j : Fin d, (fderiv ℝ (fun y : E =>
-            (fderiv ℝ (fun z : E => B.a z i j) y) (EuclideanSpace.single l 1) *
-              (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
-            (EuclideanSpace.single j 1)) * ψ x) =
-        (fun x : E => ∑ i : Fin d, ∑ j : Fin d,
-          (fderiv ℝ (fun y : E =>
-            (fderiv ℝ (fun z : E => B.a z i j) y) (EuclideanSpace.single l 1) *
-              (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
-            (EuclideanSpace.single j 1) * ψ x) := by
-        funext x; rw [Finset.sum_mul]
+  have hψ_l_tsub : tsupport (D ψ l) ⊆ Ω :=
+    (tsupport_fderiv_apply_subset (𝕜 := ℝ) (EuclideanSpace.single l 1)).trans hψ_tsub
+  have h_lhs : B.bilin (D u l) ψ = (∑ i, ∑ j, P i j) + Zu := by
+    calc
+      _ = (∑ i : Fin d, ∑ j : Fin d, ∫ x in Ω,
+          B.a x i j * D (D u l) i x * D ψ j x) + Zu :=
+        bilin_decomp B (contDiff_partial hu l) hψ hψ_support
+      _ = _ := by
+        apply congrArg (fun t : ℝ => t + Zu)
         refine Finset.sum_congr rfl (fun i _ => ?_)
-        rw [Finset.sum_mul]
-      rw [heq]
-      exact integrable_finsetSum _
-        (fun i _ => integrable_finsetSum _ (fun j _ => h_correction_int i j))
-    have h_form_eq : (fun x : E =>
-          (fderiv ℝ f x) (EuclideanSpace.single l 1) * ψ x -
-          (fderiv ℝ B.c x) (EuclideanSpace.single l 1) * u x * ψ x +
-          (∑ i : Fin d, ∑ j : Fin d, (fderiv ℝ (fun y : E =>
-            (fderiv ℝ (fun z : E => B.a z i j) y) (EuclideanSpace.single l 1) *
-              (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
-            (EuclideanSpace.single j 1)) * ψ x) =
-        (fun x : E =>
-          ((fderiv ℝ f x) (EuclideanSpace.single l 1) * ψ x -
-          (fderiv ℝ B.c x) (EuclideanSpace.single l 1) * u x * ψ x) +
-          (∑ i : Fin d, ∑ j : Fin d,
-            (fderiv ℝ (fun y : E =>
-              (fderiv ℝ (fun z : E => B.a z i j) y) (EuclideanSpace.single l 1) *
-                (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
-              (EuclideanSpace.single j 1) * ψ x)) := by
-      funext x
-      rw [Finset.sum_mul]
-      refine congrArg (fun e =>
-          (fderiv ℝ f x) (EuclideanSpace.single l 1) * ψ x -
-            (fderiv ℝ B.c x) (EuclideanSpace.single l 1) * u x * ψ x + e)
-        ?_
-      refine Finset.sum_congr rfl (fun i _ => ?_)
-      rw [Finset.sum_mul]
-    rw [show (∫ x in Ω,
-          (fderiv ℝ f x) (EuclideanSpace.single l 1) * ψ x -
-          (fderiv ℝ B.c x) (EuclideanSpace.single l 1) * u x * ψ x +
-          (∑ i : Fin d, ∑ j : Fin d, (fderiv ℝ (fun y : E =>
-            (fderiv ℝ (fun z : E => B.a z i j) y) (EuclideanSpace.single l 1) *
-              (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
-            (EuclideanSpace.single j 1)) * ψ x) =
-        ∫ x in Ω,
-          ((fderiv ℝ f x) (EuclideanSpace.single l 1) * ψ x -
-          (fderiv ℝ B.c x) (EuclideanSpace.single l 1) * u x * ψ x) +
-          (∑ i : Fin d, ∑ j : Fin d,
-            (fderiv ℝ (fun y : E =>
-              (fderiv ℝ (fun z : E => B.a z i j) y) (EuclideanSpace.single l 1) *
-                (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
-              (EuclideanSpace.single j 1) * ψ x) by
-      apply integral_congr_ae
-      apply Filter.Eventually.of_forall
-      intro x
-      have := congr_fun h_form_eq x
-      exact this]
-    have h_correction_sum_int : Integrable (fun x : E => ∑ i : Fin d, ∑ j : Fin d,
-        (fderiv ℝ (fun y : E =>
-          (fderiv ℝ (fun z : E => B.a z i j) y) (EuclideanSpace.single l 1) *
-            (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
-          (EuclideanSpace.single j 1) * ψ x) (volume.restrict Ω) :=
-      integrable_finsetSum _
-        (fun i _ => integrable_finsetSum _ (fun j _ => h_correction_int i j))
-    have hLHS : ∫ x in Ω,
-          (fderiv ℝ f x) (EuclideanSpace.single l 1) * ψ x -
-          (fderiv ℝ B.c x) (EuclideanSpace.single l 1) * u x * ψ x +
-          (∑ i : Fin d, ∑ j : Fin d,
-            (fderiv ℝ (fun y : E =>
-              (fderiv ℝ (fun z : E => B.a z i j) y) (EuclideanSpace.single l 1) *
-                (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
-              (EuclideanSpace.single j 1) * ψ x) =
-        (∫ x in Ω,
-          (fderiv ℝ f x) (EuclideanSpace.single l 1) * ψ x -
-          (fderiv ℝ B.c x) (EuclideanSpace.single l 1) * u x * ψ x) +
-        (∫ x in Ω, ∑ i : Fin d, ∑ j : Fin d,
-            (fderiv ℝ (fun y : E =>
-              (fderiv ℝ (fun z : E => B.a z i j) y) (EuclideanSpace.single l 1) *
-                (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
-              (EuclideanSpace.single j 1) * ψ x) :=
-      integral_add (h_T1_int.sub h_T2_int) h_correction_sum_int
-    rw [hLHS]
-    rw [integral_sub h_T1_int h_T2_int]
-    rw [integral_finsetSum _ (fun i _ => integrable_finsetSum _
-        (fun j _ => h_correction_int i j))]
-    refine congrArg (fun e =>
-        ((∫ x in Ω, (fderiv ℝ f x) (EuclideanSpace.single l 1) * ψ x) -
-          ∫ x in Ω, (fderiv ℝ B.c x) (EuclideanSpace.single l 1) * u x * ψ x) + e)
-      ?_
-    refine Finset.sum_congr rfl ?_
-    intro i _
-    rw [integral_finsetSum _ (fun j _ => h_correction_int i j)]
-  rw [h_pert_decomp]
-  change -(-(∑ i : Fin d, ∑ j : Fin d, ∫ x in Ω,
-        (fderiv ℝ (fun y : E =>
-          (fderiv ℝ (fun z : E => B.a z i j) y) (EuclideanSpace.single l 1) *
-            (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
-          (EuclideanSpace.single j 1) * ψ x)) - S₂ + (-Z₃ - Z₂) =
-      ((∫ x in Ω, (fderiv ℝ f x) (EuclideanSpace.single l 1) * ψ x) -
-      (∫ x in Ω, (fderiv ℝ B.c x) (EuclideanSpace.single l 1) * u x * ψ x)) +
-      ∑ i : Fin d, ∑ j : Fin d, ∫ x in Ω,
-        (fderiv ℝ (fun y : E =>
-          (fderiv ℝ (fun z : E => B.a z i j) y) (EuclideanSpace.single l 1) *
-            (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
-          (EuclideanSpace.single j 1) * ψ x
-  have hZ₃_explicit : Z₃ =
-      ∫ x in Ω, (fderiv ℝ B.c x) (EuclideanSpace.single l 1) * u x * ψ x := by
-    rw [hZ₃_def]
-  rw [hZ₃_explicit]
-  linarith
+        refine Finset.sum_congr rfl (fun j _ => ?_)
+        exact integral_congr_ae (Filter.Eventually.of_forall (fun x =>
+          congrArg (fun t : ℝ => B.a x i j * t * D ψ j x)
+            (mixed_partial_symm hu x l i)))
+  have h_orig : (∑ i, ∑ j, Q i j) + Zψ = -F := by
+    calc
+      _ = (∑ i : Fin d, ∑ j : Fin d, ∫ x in Ω,
+          B.a x i j * D u i x * D (D ψ l) j x) + Zψ := by
+        apply congrArg (fun t : ℝ => t + Zψ)
+        refine Finset.sum_congr rfl (fun i _ => ?_)
+        refine Finset.sum_congr rfl (fun j _ => ?_)
+        exact integral_congr_ae (Filter.Eventually.of_forall (fun x =>
+          congrArg (fun t : ℝ => B.a x i j * D u i x * t)
+            (mixed_partial_symm hψ x j l)))
+      _ = B.bilin u (D ψ l) := (bilin_decomp B hu hψ_l hψ_l_support).symm
+      _ = ∫ x in Ω, f x * D ψ l x := hu_test (D ψ l) hψ_l hψ_l_support hψ_l_tsub
+      _ = -F := ibp_smooth_against_test hf hΩ hψ hψ_support hψ_tsub l
+  have h_zero : Zc + Zu + Zψ = 0 :=
+    zeroth_summand_integral_zero B hu hψ hψ_support hψ_tsub l
+  have h_entry : ∀ i j : Fin d, P i j = C i j - Q i j := by
+    intro i j
+    have hp : A i j + P i j + Q i j = 0 :=
+      principal_summand_integral_zero B hu hψ hψ_support hψ_tsub i j l
+    have hc : A i j = -C i j :=
+      ibp_principal_correction hΩ B hu hψ hψ_support hψ_tsub l i j
+    linarith only [hp, hc]
+  have h_sum : (∑ i, ∑ j, P i j) = (∑ i, ∑ j, C i j) - ∑ i, ∑ j, Q i j := by
+    calc
+      _ = ∑ i, ∑ j, (C i j - Q i j) :=
+        Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => h_entry i j))
+      _ = _ := by simp only [Finset.sum_sub_distrib]
+  have hF_int : Integrable Fg (volume.restrict Ω) :=
+    (((contDiff_partial hf l).continuous.mul hψ.continuous).integrable_of_hasCompactSupport
+      hψ_support.mul_left).restrict
+  have hZ_int : Integrable Zg (volume.restrict Ω) :=
+    ((((contDiff_partial B.smooth_c l).mul hu).continuous.mul hψ.continuous).integrable_of_hasCompactSupport hψ_support.mul_left).restrict
+  have hR_int : ∀ i j : Fin d, Integrable (R i j) (volume.restrict Ω) := by
+    intro i j
+    have hs : ContDiff ℝ (⊤ : ℕ∞) (R i j) :=
+      (contDiff_partial ((contDiff_partial (B.contDiff_a i j) l).mul
+        (contDiff_partial hu i)) j).mul hψ
+    exact (hs.continuous.integrable_of_hasCompactSupport hψ_support.mul_left).restrict
+  have hR_sum_int : Integrable (fun x => ∑ i, ∑ j, R i j x) (volume.restrict Ω) :=
+    integrable_finsetSum _ (fun i _ => integrable_finsetSum _ (fun j _ => hR_int i j))
+  have hR_sum : (∫ x in Ω, ∑ i, ∑ j, R i j x) = ∑ i, ∑ j, C i j := by
+    calc
+      _ = ∑ i, ∫ x in Ω, ∑ j, R i j x :=
+        integral_finsetSum _ (fun i _ => integrable_finsetSum _ (fun j _ => hR_int i j))
+      _ = _ := Finset.sum_congr rfl (fun i _ =>
+        integral_finsetSum _ (fun j _ => hR_int i j))
+  have h_expand : ∀ x : E, perturbedSource B u f l x * ψ x =
+      (Fg x - Zg x) + ∑ i, ∑ j, R i j x := by
+    intro x
+    dsimp only [perturbedSource, Fg, Zg, R, D]
+    simp only [add_mul, sub_mul, Finset.sum_mul]
+  have h_pert : (∫ x in Ω, perturbedSource B u f l x * ψ x) =
+      F - Zc + ∑ i, ∑ j, C i j := by
+    calc
+      _ = ∫ x in Ω, (Fg x - Zg x) + ∑ i, ∑ j, R i j x :=
+        integral_congr_ae (Filter.Eventually.of_forall h_expand)
+      _ = (∫ x in Ω, Fg x - Zg x) + (∫ x in Ω, ∑ i, ∑ j, R i j x) :=
+        integral_add (hF_int.sub hZ_int) hR_sum_int
+      _ = _ := congrArg₂ (fun a b : ℝ => a + b) (integral_sub hF_int hZ_int) hR_sum
+  calc
+    B.bilin (D u l) ψ = (∑ i, ∑ j, P i j) + Zu := h_lhs
+    _ = F - Zc + ∑ i, ∑ j, C i j := by
+      rw [h_sum]
+      linarith only [h_orig, h_zero]
+    _ = ∫ x in Ω, perturbedSource B u f l x * ψ x := h_pert.symm
 
 theorem partial_smooth_weak_solution
     {Ω : Set E} (hΩ : IsOpen Ω) (B : SmoothEllipticBilinearForm d Ω)

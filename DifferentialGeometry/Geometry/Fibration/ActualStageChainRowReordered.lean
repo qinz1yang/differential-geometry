@@ -91,8 +91,8 @@ theorem gaf02_chain_row_reordered_CHI (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) 
     θt, hσ, hσ1, hη₂, lt_min hγ₀ one_pos, min_le_right _ _, hηc, hθt, hθt1, fun β₂ hβ₂ hβ₂1 Δ hΔ => ?_⟩
   · obtain ⟨hθ, hΓ, hθΓ, -, hΞ, hat, -, hS, hSΞ, -, he, -, heΓ, -, hcj⟩ := hj j
     refine ⟨hθ, hΓ, hθΓ, hΞ, hat, hS, hSΞ, he, heΓ, hcj, ?_⟩
-    fin_cases j
-    exacts [hcw₀, hcw₁, hcw₂]
+    exact Fin.cases hcw₀ (fun i =>
+      Fin.cases hcw₁ (fun k => Fin.cases hcw₂ (fun l => Fin.elim0 l) k) i) j
   obtain ⟨η₁, hη₁, hrow1'⟩ := hrow1 Δ hΔ
   have hΔ1 : 1 ≤ Δ := by linarith only [hΔ]
   obtain ⟨Lc₁, η₀₁, hLc₁, hη₀₁, hrowE⟩ := fc27_edge_test_pp_GAF4 (Γ := Γ 1) (Sg := S 1) (eg := eg 1)

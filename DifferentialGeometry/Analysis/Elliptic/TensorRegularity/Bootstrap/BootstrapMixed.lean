@@ -361,7 +361,7 @@ theorem perturbedSource_memWkp_of_source_memWkp
       (fun i _ => hCrow_mem i) (fun i => ∑ j : Fin d, K_pair i j)
       (fun i _ => Finset.sum_nonneg (fun j _ => hK_pair_nn i j))
       (iteratedWeakSobolevNorm (d := d) (m + 2) 2 u Ω) (fun i _ => hCrow_norm i)
-    rwa [hKdiv_def]
+    exact h
   have h_pert_eq :
       perturbedSource (d := d) B u f l =
         (fun x => (termA x - termB x) + termC x) := by

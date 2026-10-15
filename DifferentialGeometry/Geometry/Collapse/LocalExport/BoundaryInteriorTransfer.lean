@@ -166,8 +166,9 @@ theorem curvatureDerivativeNorm_of_isometricOnOpen_BDRY1 [SigmaCompactSpace N]
     exact hiso y.val y.2 v w
   have h1 := curvatureDerivativeNorm_of_injective_local_isometry (g₁.restrictOpen S) h₁
     (fun y : S => Φ y.val) hf hinj hmet k ⟨x, hx⟩
-  rw [curvatureDerivativeNorm_restrictOpen] at h1
-  exact h1
+  refine Eq.trans ?_ h1
+  symm
+  apply curvatureDerivativeNorm_restrictOpen
 
 end OpenIsometry
 

@@ -939,44 +939,23 @@ theorem re_bridgeZero_neg_of {z : ℂ} (hz : z ∈ σ.domZero) (h : σ.modTwo z 
   have := div_neg_of_pos_of_neg this h2
   linarith
 
-theorem valid_arc_three {r φ : ℝ} (hr0 : 0 < r) (hr1 : r ≤ 1) (hφ0 : 0 < φ) (hφ1 : φ < σ.θ₃) :
-    arcThree r φ ∈ σ.domOne ∧ arcThree r φ ∈ σ.domZero ∧
-      0 < ‖arcThree r φ‖ + (arcThree r φ).re ∧
-      0 < σ.modThree (arcThree r φ) + (σ.bridgeOne (arcThree r φ)).re ∧
-      0 < σ.modThree (arcThree r φ) - (σ.bridgeZero (arcThree r φ)).re ∧
-      σ.angleOneAtThree (arcThree r φ) ≤ σ.angleZeroAtThree (arcThree r φ) ∧
-      0 ≤ σ.wallSide 0 (arcThree r φ) ∧ 0 ≤ σ.wallSide 1 (arcThree r φ) := by
-  set z := arcThree r φ with hzdef
-  have hpi := Real.pi_pos
-  have hθ := σ.θ₃_le
-  have hn : ‖z‖ = r := by
-    rw [hzdef, arcThree, zero_add, norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one,
-      Complex.norm_real, Real.norm_eq_abs, abs_of_pos hr0]
-  have him : z.im = r * Real.sin φ := by
-    rw [hzdef, arcThree, zero_add, im_ofReal_mul, Complex.exp_ofReal_mul_I_im]
-  have hw1 : σ.wallSide 1 z = r * Real.sin (σ.θ₃ - φ) := by
-    rw [wallSide_one_eq_rotThree, hzdef, arcThree, zero_add,
-      show exp (-((σ.θ₃ : ℂ) * I)) * ((r : ℂ) * exp ((φ : ℂ) * I)) =
-        (r : ℂ) * exp (((φ - σ.θ₃ : ℝ) : ℂ) * I) by
-      rw [mul_left_comm, ← Complex.exp_add]; push_cast; ring_nf,
-      im_ofReal_mul, Complex.exp_ofReal_mul_I_im, show φ - σ.θ₃ = -(σ.θ₃ - φ) by ring,
-      Real.sin_neg]
-    ring
-  have hs1 : 0 < Real.sin φ :=
-    Real.sin_pos_of_pos_of_lt_pi hφ0 (by linarith only [hφ1, hθ, hpi])
-  have hs2 : 0 < Real.sin (σ.θ₃ - φ) :=
-    Real.sin_pos_of_pos_of_lt_pi (sub_pos.2 hφ1) (by linarith only [hφ0, hθ, hpi])
-  have himp : 0 < z.im := by rw [him]; exact mul_pos hr0 hs1
-  have hw1p : 0 < σ.wallSide 1 z := by rw [hw1]; exact mul_pos hr0 hs2
-  have hz2 : ‖z‖ < 2 := by linarith only [hn, hr1]
+private theorem valid_three_of_norm_le_one {z : ℂ} (hn : ‖z‖ ≤ 1)
+    (himp : 0 < z.im) (hw1p : 0 < σ.wallSide 1 z) :
+    z ∈ σ.domOne ∧ z ∈ σ.domZero ∧
+      0 < ‖z‖ + z.re ∧
+      0 < σ.modThree z + (σ.bridgeOne z).re ∧
+      0 < σ.modThree z - (σ.bridgeZero z).re ∧
+      σ.angleOneAtThree z ≤ σ.angleZeroAtThree z ∧
+      0 ≤ σ.wallSide 0 z ∧ 0 ≤ σ.wallSide 1 z := by
+  have hz2 : ‖z‖ < 2 := hn.trans_lt (by norm_num)
   have d1 : z ∈ σ.domOne := by
     refine ⟨?_, ?_, hz2⟩
     · have hne : (exp (-((σ.θ₃ : ℂ) * I)) * z).im ≠ 0 := by
         rw [wallSide_one_eq_rotThree] at hw1p
-        linarith only [hw1p]
+        exact (neg_pos.mp hw1p).ne
       have := norm_add_re_pos_of_im_ne hne
       have hnorm : ‖exp (-((σ.θ₃ : ℂ) * I)) * z‖ = ‖z‖ := by
-        rw [norm_mul, show -((σ.θ₃ : ℂ) * I) = ((-σ.θ₃ : ℝ) : ℂ) * I by push_cast; ring,
+        rw [norm_mul, ← neg_mul, ← ofReal_neg,
           Complex.norm_exp_ofReal_mul_I, one_mul]
       rwa [hnorm] at this
     · have hne : (σ.rotOne z).im ≠ 0 := by
@@ -988,35 +967,82 @@ theorem valid_arc_three {r φ : ℝ} (hr0 : 0 < r) (hr1 : r ≤ 1) (hφ0 : 0 < �
     refine ⟨norm_add_re_pos_of_im_ne himp.ne', ?_, hz2⟩
     have hne : (σ.vertexTwo - z).im ≠ 0 := by
       rw [sub_im, vertexTwo_im']
-      linarith only [himp]
+      exact (sub_neg.mpr himp).ne
     have := norm_add_re_pos_of_im_ne hne
     rwa [← norm_neg, neg_sub, sub_re, vertexTwo_re'] at this
+  have hκ : (0 : ℝ) ≤ 2 / 5 := by norm_num
+  have hupper : (3 : ℝ) / 2 + (2 / 5) * 2 ≤ 13 / 5 := by norm_num
   have hM3 : 13 / 5 ≤ σ.modThree z := by
-    rw [modThree_eq, hn]
+    rw [modThree_eq]
     unfold profileSlope
-    linarith only [hr1, σ.radThree_pos]
+    calc
+      (13 : ℝ) / 5 = 3 - (2 / 5) * 1 := by norm_num
+      _ ≤ 3 - (2 / 5) * (‖z‖ - σ.radThree) :=
+        sub_le_sub_left (mul_le_mul_of_nonneg_left
+          ((sub_le_self _ σ.radThree_pos.le).trans hn) hκ) _
   have hd1 : ‖z - σ.vertexOne‖ ≤ 2 := by
-    have := norm_sub_le z σ.vertexOne
-    rw [norm_vertexOne] at this
-    linarith only [this, hn, hr1, Real.sin_le_one σ.θ₂]
+    calc
+      ‖z - σ.vertexOne‖ ≤ ‖z‖ + ‖σ.vertexOne‖ := norm_sub_le _ _
+      _ = ‖z‖ + Real.sin σ.θ₂ := by rw [norm_vertexOne]
+      _ ≤ 1 + 1 := add_le_add hn (Real.sin_le_one _)
+      _ = 2 := one_add_one_eq_two
   have hd2 : ‖z - σ.vertexTwo‖ ≤ 2 := by
-    have := norm_sub_le z σ.vertexTwo
-    rw [norm_vertexTwo] at this
-    linarith only [this, hn, hr1, Real.sin_le_one σ.θ₁]
+    calc
+      ‖z - σ.vertexTwo‖ ≤ ‖z‖ + ‖σ.vertexTwo‖ := norm_sub_le _ _
+      _ = ‖z‖ + Real.sin σ.θ₁ := by rw [norm_vertexTwo]
+      _ ≤ 1 + 1 := add_le_add hn (Real.sin_le_one _)
+      _ = 2 := one_add_one_eq_two
   have hM1 : σ.modOne z ≤ σ.modThree z := by
     rw [modOne_eq]
     unfold profileSlope
-    linarith only [hd1, hM3, σ.radOne_pos]
+    calc
+      (3 : ℝ) / 2 + (2 / 5) * (‖z - σ.vertexOne‖ - σ.radOne) ≤
+          3 / 2 + (2 / 5) * 2 :=
+        add_le_add le_rfl (mul_le_mul_of_nonneg_left
+          ((sub_le_self _ σ.radOne_pos.le).trans hd1) hκ)
+      _ ≤ 13 / 5 := hupper
+      _ ≤ σ.modThree z := hM3
   have hM2 : σ.modTwo z ≤ σ.modThree z := by
     rw [modTwo_eq]
     unfold profileSlope
-    linarith only [hd2, hM3, σ.radTwo_pos]
+    calc
+      (3 : ℝ) / 2 + (2 / 5) * (‖z - σ.vertexTwo‖ - σ.radTwo) ≤
+          3 / 2 + (2 / 5) * 2 :=
+        add_le_add le_rfl (mul_le_mul_of_nonneg_left
+          ((sub_le_self _ σ.radTwo_pos.le).trans hd2) hκ)
+      _ ≤ 13 / 5 := hupper
+      _ ≤ σ.modThree z := hM3
   have r1 := σ.re_bridgeOne_pos_of d1 hM1
   have r0 := σ.re_bridgeZero_neg_of d0 hM2
   have hM := σ.modThree_pos d1.2.2
   exact ⟨d1, d0, norm_add_re_pos_of_im_ne himp.ne', add_pos hM r1, sub_pos.2 (r0.trans hM),
     (halfArg_lt_negHalfArg_of_re hM r1 r0 (σ.sq_of_bridgeOne_three d1)
       (σ.sq_of_bridgeZero_three d0)).le, himp.le, hw1p.le⟩
+
+theorem valid_arc_three {r φ : ℝ} (hr0 : 0 < r) (hr1 : r ≤ 1) (hφ0 : 0 < φ) (hφ1 : φ < σ.θ₃) :
+    arcThree r φ ∈ σ.domOne ∧ arcThree r φ ∈ σ.domZero ∧
+      0 < ‖arcThree r φ‖ + (arcThree r φ).re ∧
+      0 < σ.modThree (arcThree r φ) + (σ.bridgeOne (arcThree r φ)).re ∧
+      0 < σ.modThree (arcThree r φ) - (σ.bridgeZero (arcThree r φ)).re ∧
+      σ.angleOneAtThree (arcThree r φ) ≤ σ.angleZeroAtThree (arcThree r φ) ∧
+      0 ≤ σ.wallSide 0 (arcThree r φ) ∧ 0 ≤ σ.wallSide 1 (arcThree r φ) := by
+  have hθpi : σ.θ₃ < Real.pi := σ.θ₃_le.trans_lt (half_lt_self Real.pi_pos)
+  have hs1 : 0 < Real.sin φ :=
+    Real.sin_pos_of_pos_of_lt_pi hφ0 (hφ1.trans hθpi)
+  have hs2 : 0 < Real.sin (σ.θ₃ - φ) :=
+    Real.sin_pos_of_pos_of_lt_pi (sub_pos.2 hφ1) ((sub_lt_self _ hφ0).trans hθpi)
+  apply σ.valid_three_of_norm_le_one
+  · rwa [arcThree, zero_add, norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one,
+      Complex.norm_real, Real.norm_eq_abs, abs_of_pos hr0]
+  · rw [arcThree, zero_add, im_ofReal_mul, Complex.exp_ofReal_mul_I_im]
+    exact mul_pos hr0 hs1
+  · rw [wallSide_one_eq_rotThree, arcThree, zero_add,
+      show exp (-((σ.θ₃ : ℂ) * I)) * ((r : ℂ) * exp ((φ : ℂ) * I)) =
+        (r : ℂ) * exp (((φ - σ.θ₃ : ℝ) : ℂ) * I) by
+        rw [mul_left_comm, ← Complex.exp_add, ofReal_sub, sub_mul, sub_eq_add_neg, add_comm],
+      im_ofReal_mul, Complex.exp_ofReal_mul_I_im, ← neg_sub σ.θ₃ φ, Real.sin_neg,
+      mul_neg, neg_neg]
+    exact mul_pos hr0 hs2
 
 theorem contAt_angleThree_of_mem {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
     (h1 : z ≠ σ.vertexOne) (h2 : z ≠ σ.vertexTwo) :

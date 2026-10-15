@@ -375,6 +375,80 @@ private lemma chain_Lop_four_le_Lmax :
         EuclN ≃L[ℝ] E).toContinuousLinearMap‖ ^ 4 ≤ chainLmax (E := E) := by
   unfold chainLmax; exact le_max_right _ _
 
+private lemma chartPushedRaw_sq_derivatives_le_chainLmax
+    (α : M) (u : M → ℝ) (y : EuclN)
+    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
+    ‖iteratedFDeriv ℝ 2 (chartPushedRaw I α u) y‖ ^ 2 +
+        ‖fderiv ℝ (chartPushedRaw I α u) y‖ ^ 2 +
+        (chartPushedRaw I α u y) ^ 2 ≤
+      chainLmax (E := E) *
+        ∑ j ∈ Finset.range 3,
+          ‖iteratedFDeriv ℝ j (u ∘ (extChartAt I α).symm)
+              ((toEuclidean (E := E)).symm y)‖ ^ 2 := by
+  let F : EuclN → ℝ := chartPushedRaw I α u
+  let f : E → ℝ := u ∘ (extChartAt I α).symm
+  let x : E := (toEuclidean (E := E)).symm y
+  let L : ℝ := chainLmax (E := E)
+  change ‖iteratedFDeriv ℝ 2 F y‖ ^ 2 + ‖fderiv ℝ F y‖ ^ 2 + F y ^ 2 ≤
+    L * ∑ j ∈ Finset.range 3, ‖iteratedFDeriv ℝ j f x‖ ^ 2
+  have h0 : F y ^ 2 = f x ^ 2 :=
+    chartPushedRaw_sq_eq_compositionSq (I := I) (M := M) (E := E) (α := α) u hy
+  have h1 : ‖fderiv ℝ F y‖ ^ 2 ≤
+      ‖((toEuclidean (E := E)).symm :
+        EuclN ≃L[ℝ] E).toContinuousLinearMap‖ ^ 2 * ‖fderiv ℝ f x‖ ^ 2 :=
+    fderiv_chartPushedRaw_sq_le_compFderivSq (I := I) (M := M) (E := E) α u hy
+  have h2 : ‖iteratedFDeriv ℝ 2 F y‖ ^ 2 ≤
+      ‖((toEuclidean (E := E)).symm :
+        EuclN ≃L[ℝ] E).toContinuousLinearMap‖ ^ 4 *
+          ‖iteratedFDeriv ℝ 2 f x‖ ^ 2 :=
+    iteratedFDeriv_two_chartPushedRaw_sq_le_compIterSq
+      (I := I) (M := M) (E := E) α u hy
+  have h0_le : F y ^ 2 ≤ L * ‖iteratedFDeriv ℝ 0 f x‖ ^ 2 := by
+    calc
+      F y ^ 2 = ‖iteratedFDeriv ℝ 0 f x‖ ^ 2 := by
+        rw [norm_iteratedFDeriv_zero, Real.norm_eq_abs, sq_abs]
+        exact h0
+      _ = 1 * ‖iteratedFDeriv ℝ 0 f x‖ ^ 2 := (one_mul _).symm
+      _ ≤ L * ‖iteratedFDeriv ℝ 0 f x‖ ^ 2 :=
+        mul_le_mul_of_nonneg_right (one_le_chainLmax (E := E)) (sq_nonneg _)
+  have h1_le : ‖fderiv ℝ F y‖ ^ 2 ≤ L * ‖iteratedFDeriv ℝ 1 f x‖ ^ 2 := by
+    rw [norm_iteratedFDeriv_one]
+    exact le_trans h1
+      (mul_le_mul_of_nonneg_right (chain_Lop_two_le_Lmax (E := E)) (sq_nonneg _))
+  have h2_le : ‖iteratedFDeriv ℝ 2 F y‖ ^ 2 ≤ L * ‖iteratedFDeriv ℝ 2 f x‖ ^ 2 :=
+    le_trans h2
+      (mul_le_mul_of_nonneg_right (chain_Lop_four_le_Lmax (E := E)) (sq_nonneg _))
+  calc
+    ‖iteratedFDeriv ℝ 2 F y‖ ^ 2 + ‖fderiv ℝ F y‖ ^ 2 + F y ^ 2 ≤
+        L * ‖iteratedFDeriv ℝ 2 f x‖ ^ 2 +
+          L * ‖iteratedFDeriv ℝ 1 f x‖ ^ 2 +
+          L * ‖iteratedFDeriv ℝ 0 f x‖ ^ 2 :=
+      add_le_add (add_le_add h2_le h1_le) h0_le
+    _ = L * ∑ j ∈ Finset.range 3, ‖iteratedFDeriv ℝ j f x‖ ^ 2 := by
+      simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
+      ring
+
+private lemma pou_sq_mul_le_of_sq_le
+    (K L ρ a P Q : ℝ) (hK : 0 ≤ K) (hL : 0 ≤ L)
+    (hρ : 0 ≤ ρ) (hρ1 : ρ ≤ 1) (hQ : 0 ≤ Q)
+    (ha : a ^ 2 ≤ K * P) (hP : P ≤ L * Q) :
+    (ρ * a) ^ 2 ≤ K * L * 3 * (ρ * Q) := by
+  have hρsq : ρ ^ 2 ≤ ρ := by
+    simpa only [sq, mul_one] using (mul_le_mul_of_nonneg_left hρ1 hρ)
+  have hthree : K * L ≤ K * L * 3 := by
+    simpa only [mul_one] using
+      (mul_le_mul_of_nonneg_left (by norm_num : (1 : ℝ) ≤ 3) (mul_nonneg hK hL))
+  calc
+    (ρ * a) ^ 2 = ρ ^ 2 * a ^ 2 := mul_pow _ _ _
+    _ ≤ ρ ^ 2 * (K * P) := mul_le_mul_of_nonneg_left ha (sq_nonneg _)
+    _ ≤ ρ ^ 2 * (K * (L * Q)) :=
+      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hP hK) (sq_nonneg _)
+    _ = K * L * (ρ ^ 2 * Q) := by ring
+    _ ≤ K * L * (ρ * Q) :=
+      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hρsq hQ) (mul_nonneg hK hL)
+    _ ≤ K * L * 3 * (ρ * Q) :=
+      mul_le_mul_of_nonneg_right hthree (mul_nonneg hρ hQ)
+
 theorem tensorChartComp_rawConnLap_sq_le_pou_pouSobolev_summand
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     ∃ K : ℝ, 0 ≤ K ∧
@@ -417,7 +491,6 @@ theorem tensorChartComp_rawConnLap_sq_le_pou_pouSobolev_summand
       (Finset.mem_univ (⟨idx, jdx⟩ : (Fin r → Fin n) × (Fin s → Fin n)))
   set Lmax : ℝ := chainLmax (E := E) with hLmax_def
   have hLmax_nn : 0 ≤ Lmax := chainLmax_nonneg
-  have h_one_le_Lmax : (1 : ℝ) ≤ Lmax := one_le_chainLmax
   refine ⟨K_max * Lmax * 3, by positivity, ?_⟩
   intro T Idx Jdx y
   set b : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hb_def
@@ -470,23 +543,11 @@ theorem tensorChartComp_rawConnLap_sq_le_pou_pouSobolev_summand
       (rawTensorConnLapSmooth (I := I) g r s T) α Idx Jdx hy]
     unfold tensorChartComponentPou
     rfl
-  have h_lhs_sq_eq :
-      (tensorChartComp (I := I) (M := M) g r s
-          (rawTensorConnLapSmooth (I := I) g r s T) α Idx Jdx y) ^ 2 =
-        ρ ^ 2 *
-          (tensorChartComponentRaw (I := I) (M := M) g r s
-              (rawTensorConnLapSmooth (I := I) g r s T) α Idx Jdx b) ^ 2 := by
-    rw [h_lhs_eq, mul_pow]
   by_cases hb_support : b ∈ tsupport
       (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)
   swap
   · have hρ_zero : ρ = 0 := image_eq_zero_of_notMem_tsupport hb_support
-    have h_LHS_zero :
-        (tensorChartComp (I := I) (M := M) g r s
-            (rawTensorConnLapSmooth (I := I) g r s T) α Idx Jdx y) ^ 2 = 0 := by
-      rw [h_lhs_sq_eq, hρ_zero]; ring
-    rw [h_LHS_zero]
-    refine mul_nonneg ?_ (mul_nonneg hρ_nn hRHS_nn)
+    rw [h_lhs_eq, hρ_zero, zero_mul, zero_pow (by decide : 2 ≠ 0)]
     positivity
   have hb_inter : b ∈ tsupport
         (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
@@ -525,55 +586,8 @@ theorem tensorChartComp_rawConnLap_sq_le_pou_pouSobolev_summand
               ((toEuclidean (E := E)).symm y)‖ ^ 2 := by
     intro Idx' Jdx'
     rw [h_to_b]
-    let F : EuclN → ℝ := chartPushedRaw I α
-      (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx')
-    let f : E → ℝ :=
-      (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') ∘
-        (extChartAt I α).symm
-    let x : E := (toEuclidean (E := E)).symm y
-    change ‖iteratedFDeriv ℝ 2 F y‖ ^ 2 + ‖fderiv ℝ F y‖ ^ 2 + F y ^ 2 ≤
-      Lmax * ∑ j ∈ Finset.range 3, ‖iteratedFDeriv ℝ j f x‖ ^ 2
-    have h0 : F y ^ 2 = f x ^ 2 :=
-      chartPushedRaw_sq_eq_compositionSq (I := I) (M := M) (E := E) (α := α)
-        (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') hy
-    have h1 : ‖fderiv ℝ F y‖ ^ 2 ≤
-        ‖((toEuclidean (E := E)).symm :
-          EuclN ≃L[ℝ] E).toContinuousLinearMap‖ ^ 2 * ‖fderiv ℝ f x‖ ^ 2 :=
-      fderiv_chartPushedRaw_sq_le_compFderivSq (I := I) (M := M) (E := E) α
-        (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') hy
-    have h2 : ‖iteratedFDeriv ℝ 2 F y‖ ^ 2 ≤
-        ‖((toEuclidean (E := E)).symm :
-          EuclN ≃L[ℝ] E).toContinuousLinearMap‖ ^ 4 *
-            ‖iteratedFDeriv ℝ 2 f x‖ ^ 2 :=
-      iteratedFDeriv_two_chartPushedRaw_sq_le_compIterSq
-        (I := I) (M := M) (E := E) α
-        (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') hy
-    have h0_le : F y ^ 2 ≤ Lmax * ‖iteratedFDeriv ℝ 0 f x‖ ^ 2 := by
-      calc
-        F y ^ 2 = ‖iteratedFDeriv ℝ 0 f x‖ ^ 2 := by
-          rw [norm_iteratedFDeriv_zero, Real.norm_eq_abs, sq_abs]
-          exact h0
-        _ = 1 * ‖iteratedFDeriv ℝ 0 f x‖ ^ 2 := (one_mul _).symm
-        _ ≤ Lmax * ‖iteratedFDeriv ℝ 0 f x‖ ^ 2 :=
-          mul_le_mul_of_nonneg_right h_one_le_Lmax (sq_nonneg _)
-    have h1_le : ‖fderiv ℝ F y‖ ^ 2 ≤
-        Lmax * ‖iteratedFDeriv ℝ 1 f x‖ ^ 2 := by
-      rw [norm_iteratedFDeriv_one]
-      exact le_trans h1
-        (mul_le_mul_of_nonneg_right (chain_Lop_two_le_Lmax (E := E)) (sq_nonneg _))
-    have h2_le : ‖iteratedFDeriv ℝ 2 F y‖ ^ 2 ≤
-        Lmax * ‖iteratedFDeriv ℝ 2 f x‖ ^ 2 :=
-      le_trans h2
-        (mul_le_mul_of_nonneg_right (chain_Lop_four_le_Lmax (E := E)) (sq_nonneg _))
-    calc
-      ‖iteratedFDeriv ℝ 2 F y‖ ^ 2 + ‖fderiv ℝ F y‖ ^ 2 + F y ^ 2 ≤
-          Lmax * ‖iteratedFDeriv ℝ 2 f x‖ ^ 2 +
-            Lmax * ‖iteratedFDeriv ℝ 1 f x‖ ^ 2 +
-            Lmax * ‖iteratedFDeriv ℝ 0 f x‖ ^ 2 :=
-        add_le_add (add_le_add h2_le h1_le) h0_le
-      _ = Lmax * ∑ j ∈ Finset.range 3, ‖iteratedFDeriv ℝ j f x‖ ^ 2 := by
-        simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
-        ring
+    exact chartPushedRaw_sq_derivatives_le_chainLmax (I := I) (M := M) α
+      (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') y hy
   let Spairs : ℝ :=
     ∑ Idx' : Fin r → Fin n, ∑ Jdx' : Fin s → Fin n,
       (‖iteratedFDeriv ℝ 2
@@ -608,35 +622,9 @@ theorem tensorChartComp_rawConnLap_sq_le_pou_pouSobolev_summand
           K_max * Spairs :=
     le_trans h_raw_sq_bound
       (mul_le_mul_of_nonneg_right (hK_pt_le_max Idx Jdx) h_Spairs_nn)
-  have hρ_sq_le_ρ : ρ ^ 2 ≤ ρ := by
-    simpa only [sq, mul_one] using
-      (mul_le_mul_of_nonneg_left hρ_le_one hρ_nn)
-  have h_step3 :
-      K_max * Lmax * (ρ * RHS_pouSobolev) ≤
-        K_max * Lmax * 3 * (ρ * RHS_pouSobolev) := by
-    have h : K_max * Lmax ≤ K_max * Lmax * 3 := by
-      simpa only [mul_one] using
-        (mul_le_mul_of_nonneg_left (by norm_num : (1 : ℝ) ≤ 3)
-          (mul_nonneg hK_max_nn hLmax_nn))
-    exact mul_le_mul_of_nonneg_right h (mul_nonneg hρ_nn hRHS_nn)
-  calc
-    (tensorChartComp (I := I) (M := M) g r s
-        (rawTensorConnLapSmooth (I := I) g r s T) α Idx Jdx y) ^ 2 =
-        ρ ^ 2 *
-          (tensorChartComponentRaw (I := I) (M := M) g r s
-            (rawTensorConnLapSmooth (I := I) g r s T) α Idx Jdx b) ^ 2 :=
-      h_lhs_sq_eq
-    _ ≤ ρ ^ 2 * (K_max * Spairs) :=
-      mul_le_mul_of_nonneg_left h_raw_sq_bound_max (sq_nonneg _)
-    _ ≤ ρ ^ 2 * (K_max * (Lmax * RHS_pouSobolev)) :=
-      mul_le_mul_of_nonneg_left
-        (mul_le_mul_of_nonneg_left h_sum_pairs hK_max_nn) (sq_nonneg _)
-    _ = K_max * Lmax * (ρ ^ 2 * RHS_pouSobolev) := by ring
-    _ ≤ K_max * Lmax * (ρ * RHS_pouSobolev) :=
-      mul_le_mul_of_nonneg_left
-        (mul_le_mul_of_nonneg_right hρ_sq_le_ρ hRHS_nn)
-        (mul_nonneg hK_max_nn hLmax_nn)
-    _ ≤ K_max * Lmax * 3 * (ρ * RHS_pouSobolev) := h_step3
+  rw [h_lhs_eq]
+  exact pou_sq_mul_le_of_sq_le K_max Lmax ρ _ Spairs RHS_pouSobolev
+    hK_max_nn hLmax_nn hρ_nn hρ_le_one hRHS_nn h_raw_sq_bound_max h_sum_pairs
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [CompactSpace M] in
 private lemma pouWeightedSummand_aemeasurable_on_chartTarget

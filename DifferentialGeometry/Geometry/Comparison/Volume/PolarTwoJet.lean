@@ -500,6 +500,18 @@ private theorem intrJetResidual_two_zero_internal
           (show TangentSpace I p from b)
           (show TangentSpace I p from a)
           (show TangentSpace I p from a) := by
+  let R : E := show E from
+    (DifferentialGeometry.Geometry.Curvature.riemannOp
+      (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) p)
+      (show TangentSpace I p from b)
+      (show TangentSpace I p from a)
+      (show TangentSpace I p from a)
+  change (intrinsicJetResidual (I := I) g hEnorm p 0 a b 2 (0, 1) : E) =
+    (-2 : ℝ) • R
+  let termEval : DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm → E :=
+    fun x => (x.eval (I := I) g hEnorm p 0 a b (0, 1) : E)
+  let atomEval : DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom → E :=
+    fun x => (x.eval (I := I) g hEnorm p 0 a b (0, 1) : E)
   let T := DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom
     DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT
   let pathD := DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom
@@ -525,432 +537,311 @@ private theorem intrJetResidual_two_zero_internal
     simp only [intrinsicLaunch3, zero_smul, add_zero]
     exact hs.symm.trans hzero
   have hTzero :
-      DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT.eval
-          (I := I) g hEnorm p 0 a b (0, 1) = 0 := by
+      atomEval (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT) = 0 := by
     apply (tangentSpaceModelContinuousLinearEquiv (I := I)
       (intrinsicLaunch3 (I := I) g hEnorm p 0 a b ((0, 0), 1))).injective
     exact intrAtom_pathT_base_zero (I := I) g hEnorm p a b 1
   have hBzero :
-      (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.bJet 1).eval
-          (I := I) g hEnorm p 0 a b (0, 1) = 0 := by
+      atomEval (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.bJet 1) = 0 := by
     change intrinsicLaunchJet (I := I) g hEnorm p 0 a b 1 (0, 1) = 0
     exact intrinsicLaunchJet_one_zero (I := I) g hEnorm p a b
   have hPathDzero :
-      DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathDt.eval
-          (I := I) g hEnorm p 0 a b (0, 1) = 0 :=
+      atomEval (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathDt) = 0 :=
     DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.path_dt_zero
       (I := I) g hEnorm p 0 a b 0 1
   have hdAonezero :
-      (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.aTime 1).eval
-          (I := I) g hEnorm p 0 a b (0, 1) = 0 := by
+      atomEval (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.aTime 1) = 0 := by
+    dsimp only [atomEval]
     rw [DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.a_time_eq_self]
     exact intrAtom_bTime_one_base_zero (I := I) g hEnorm p a a 1
   have hBval :
-      (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.bJet 0).eval
-          (I := I) g hEnorm p 0 a b (0, 1) =
+      atomEval (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.bJet 0) =
         (show TangentSpace I p from b) := by
     apply (tangentSpaceModelContinuousLinearEquiv (I := I) p).injective
     change (intrinsicLaunchJet (I := I) g hEnorm p 0 a b 0 (0, 1) : E) = b
     rw [intrinsicLaunchJet_zero]
     simpa only [one_smul] using intrinsicLaunchJ_base_zero (I := I) g hEnorm p a b 1
   have hAval :
-      (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.aJet 0).eval
-          (I := I) g hEnorm p 0 a b (0, 1) =
+      atomEval (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.aJet 0) =
         (show TangentSpace I p from a) := by
+    dsimp only [atomEval]
     rw [DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.a_jet_eq_self]
     apply (tangentSpaceModelContinuousLinearEquiv (I := I) p).injective
     change (intrinsicLaunchJet (I := I) g hEnorm p 0 a a 0 (0, 1) : E) = a
     rw [intrinsicLaunchJet_zero]
     simpa only [one_smul] using intrinsicLaunchJ_base_zero (I := I) g hEnorm p a a 1
   have hdAval :
-      (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.aTime 0).eval
-          (I := I) g hEnorm p 0 a b (0, 1) =
+      atomEval (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.aTime 0) =
         (show TangentSpace I p from a) := by
+    dsimp only [atomEval]
     rw [DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.a_time_eq_self]
     exact intrAtom_bTime_zero_base (I := I) g hEnorm p a a 1
+  have hBtermval : termEval B = (show TangentSpace I p from b) := hBval
+  have hdAtermval : termEval dA = (show TangentSpace I p from a) := hdAval
   have hAdA :
-      A.eval (I := I) g hEnorm p 0 a b (0, 1) =
-        dA.eval (I := I) g hEnorm p 0 a b (0, 1) := by
+      termEval (A) =
+        termEval (dA) := by
     exact hAval.trans hdAval.symm
   have hcurv3Eval (x y z : DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm) :
-      ((DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
-        (s3 x y z)).launchDeriv).eval
-          (I := I) g hEnorm p 0 a b (0, 1) =
-        (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 1
-          (Fin.cons A (s3 x y z))).eval
-            (I := I) g hEnorm p 0 a b (0, 1) +
-        ((DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
-          (Function.update (s3 x y z) 0 x.launchDeriv)).eval
-            (I := I) g hEnorm p 0 a b (0, 1) +
-        ((DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
-          (Function.update (s3 x y z) 1 y.launchDeriv)).eval
-            (I := I) g hEnorm p 0 a b (0, 1) +
-        ((DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
-          (Function.update (s3 x y z) 2 z.launchDeriv)).eval
-          (I := I) g hEnorm p 0 a b (0, 1) + 0))) := by
+      termEval ((DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
+        (s3 x y z)).launchDeriv) =
+        termEval (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 1
+          (Fin.cons A (s3 x y z))) +
+        (termEval (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
+          (Function.update (s3 x y z) 0 x.launchDeriv)) +
+        (termEval (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
+          (Function.update (s3 x y z) 1 y.launchDeriv)) +
+        (termEval (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
+          (Function.update (s3 x y z) 2 z.launchDeriv)) + 0))) := by
     rfl
   have hcurv4Eval (w x y z : DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm) :
-      ((DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 1
-        (Fin.cons w (s3 x y z))).launchDeriv).eval
-          (I := I) g hEnorm p 0 a b (0, 1) =
-        (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 2
-          (Fin.cons A (Fin.cons w (s3 x y z)))).eval
-            (I := I) g hEnorm p 0 a b (0, 1) +
-        ((DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 1
-          (Function.update (Fin.cons w (s3 x y z)) 0 w.launchDeriv)).eval
-            (I := I) g hEnorm p 0 a b (0, 1) +
-        ((DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 1
-          (Function.update (Fin.cons w (s3 x y z)) 1 x.launchDeriv)).eval
-            (I := I) g hEnorm p 0 a b (0, 1) +
-        ((DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 1
-          (Function.update (Fin.cons w (s3 x y z)) 2 y.launchDeriv)).eval
-            (I := I) g hEnorm p 0 a b (0, 1) +
-        ((DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 1
-          (Function.update (Fin.cons w (s3 x y z)) 3 z.launchDeriv)).eval
-            (I := I) g hEnorm p 0 a b (0, 1) + 0)))) := by
+      termEval ((DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 1
+        (Fin.cons w (s3 x y z))).launchDeriv) =
+        termEval (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 2
+          (Fin.cons A (Fin.cons w (s3 x y z)))) +
+        (termEval (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 1
+          (Function.update (Fin.cons w (s3 x y z)) 0 w.launchDeriv)) +
+        (termEval (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 1
+          (Function.update (Fin.cons w (s3 x y z)) 1 x.launchDeriv)) +
+        (termEval (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 1
+          (Function.update (Fin.cons w (s3 x y z)) 2 y.launchDeriv)) +
+        (termEval (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 1
+          (Function.update (Fin.cons w (s3 x y z)) 3 z.launchDeriv)) + 0)))) := by
     rfl
   have hz (k : ℕ)
       (slots : Fin (k + 3) → DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm)
       (i : Fin (k + 3))
-      (hi : (slots i).eval (I := I) g hEnorm p 0 a b (0, 1) = 0) :
-      (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv k slots).eval
-          (I := I) g hEnorm p 0 a b (0, 1) = 0 := by
+      (hi : termEval (slots i) = 0) :
+      termEval (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv k slots) = 0 := by
     exact DifferentialGeometry.CheegerGromovCompactness.curvOpN_zero_at
       (I := I) g k _ _ i hi
   have hcurvA := hz 0 (s3 A T A) (1 : Fin 3) (by
-    change DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT.eval
-      (I := I) g hEnorm p 0 a b (0, 1) = 0
+    change atomEval (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT) = 0
     exact hTzero)
-  have hdAlaunchZero : dA.launchDeriv.eval
-      (I := I) g hEnorm p 0 a b (0, 1) = 0 := by
+  have hdAlaunchZero : termEval (dA.launchDeriv) = 0 := by
     change
-      (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.aTime 1).eval
-          (I := I) g hEnorm p 0 a b (0, 1) +
-        (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
-          (s3 A T A)).eval (I := I) g hEnorm p 0 a b (0, 1) = 0
+      atomEval (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.aTime 1) +
+        termEval (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
+          (s3 A T A)) = 0
     rw [hdAonezero, hcurvA, add_zero]
-  have hBlaunchZero : B.launchDeriv.eval
-      (I := I) g hEnorm p 0 a b (0, 1) = 0 := by
-    change (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.bJet 1).eval
-      (I := I) g hEnorm p 0 a b (0, 1) = 0
+  have hBlaunchZero : termEval (B.launchDeriv) = 0 := by
+    change atomEval (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.bJet 1) = 0
     exact hBzero
-  have hAlaunchZero : A.launchDeriv.eval
-      (I := I) g hEnorm p 0 a b (0, 1) = 0 := by
-    change (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.aJet 1).eval
-      (I := I) g hEnorm p 0 a b (0, 1) = 0
+  have hAlaunchZero : termEval (A.launchDeriv) = 0 := by
+    change atomEval (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.aJet 1) = 0
+    dsimp only [atomEval]
     rw [DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.a_jet_eq_self]
     change intrinsicLaunchJet (I := I) g hEnorm p 0 a a 1 (0, 1) = 0
     exact intrinsicLaunchJet_one_zero (I := I) g hEnorm p a a
-  have hPathDlaunchZero : pathD.launchDeriv.eval
-      (I := I) g hEnorm p 0 a b (0, 1) = 0 := by
+  have hPathDlaunchZero : termEval (pathD.launchDeriv) = 0 := by
     rfl
-  have hdBlaunchZero : dB.launchDeriv.eval
-      (I := I) g hEnorm p 0 a b (0, 1) = 0 := by
+  have hdBlaunchZero : termEval (dB.launchDeriv) = 0 := by
+    have htime :
+        atomEval (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.bTime 1) = 0 :=
+      intrAtom_bTime_one_base_zero (I := I) g hEnorm p a b 1
     have hcurvAB := hz 0 (s3 A T B) (1 : Fin 3) (by
-      change DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT.eval
-        (I := I) g hEnorm p 0 a b (0, 1) = 0
+      change atomEval (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT) = 0
       exact hTzero)
     change
-      (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.bTime 1).eval
-          (I := I) g hEnorm p 0 a b (0, 1) +
-        (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
-          (s3 A T B)).eval (I := I) g hEnorm p 0 a b (0, 1) = 0
-    rw [intrAtom_bTime_one_base_zero (I := I) g hEnorm p a b 1,
-      hcurvAB, add_zero]
+      atomEval (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.bTime 1) +
+        termEval (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
+          (s3 A T B)) = 0
+    rw [htime, hcurvAB, add_zero]
   have heqNegZero
-      (v : TangentSpace I (intrinsicLaunch3 (I := I) g hEnorm p 0 a b ((0, 0), 1)))
+      (v : E)
       (hv : v = -v) : v = 0 := by
-    linear_combination (norm := module) (1 / 2 : ℝ) • hv
-  have hcurvRepeated (X Z : DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm) :
-      (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
-        (s3 X X Z)).eval (I := I) g hEnorm p 0 a b (0, 1) = 0 := by
+    have hsum : v + v = 0 := (eq_neg_iff_add_eq_zero.mp hv)
+    have htwo : (2 : ℝ) • v = 0 := by
+      simpa only [two_smul ℝ] using hsum
+    exact (smul_eq_zero.mp htwo).resolve_left (by norm_num : (2 : ℝ) ≠ 0)
+  have hcurvEval (x y z : DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm) :
+      termEval (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
+        (s3 x y z)) =
+        (DifferentialGeometry.Geometry.Curvature.riemannOp
+          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+          (intrinsicLaunch3 (I := I) g hEnorm p 0 a b ((0, 0), 1)))
+          (termEval x) (termEval y) (termEval z) := by
     change DifferentialGeometry.CheegerGromovCompactness.curvOpN (I := I) g 0
       (intrinsicLaunch3 (I := I) g hEnorm p 0 a b ((0, 0), 1))
-      (fun i => (s3 X X Z i).eval (I := I) g hEnorm p 0 a b (0, 1)) = 0
+      (fun i => termEval (s3 x y z i)) = _
     have hslots :
-        (fun i => (s3 X X Z i).eval (I := I) g hEnorm p 0 a b (0, 1)) =
-        DifferentialGeometry.Geometry.Curvature.vec3 (I := I)
-          (X.eval (I := I) g hEnorm p 0 a b (0, 1))
-          (X.eval (I := I) g hEnorm p 0 a b (0, 1))
-          (Z.eval (I := I) g hEnorm p 0 a b (0, 1)) := by
+        (fun i => termEval (s3 x y z i)) =
+        DifferentialGeometry.Geometry.Curvature.vec3 (I := I) (M := M)
+          (show TangentSpace I (intrinsicLaunch3 (I := I) g hEnorm p 0 a b ((0, 0), 1))
+            from termEval x)
+          (show TangentSpace I (intrinsicLaunch3 (I := I) g hEnorm p 0 a b ((0, 0), 1))
+            from termEval y)
+          (show TangentSpace I (intrinsicLaunch3 (I := I) g hEnorm p 0 a b ((0, 0), 1))
+            from termEval z) := by
       funext i
       fin_cases i <;> rfl
     rw [hslots, DifferentialGeometry.CheegerGromovCompactness.curvOpN_zero]
-    change
-      (DifferentialGeometry.Geometry.Curvature.riemannOp
-        (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
-        (intrinsicLaunch3 (I := I) g hEnorm p 0 a b ((0, 0), 1)))
-        (X.eval (I := I) g hEnorm p 0 a b (0, 1))
-        (X.eval (I := I) g hEnorm p 0 a b (0, 1))
-        (Z.eval (I := I) g hEnorm p 0 a b (0, 1)) = 0
-    have hswap := DifferentialGeometry.Geometry.Curvature.riemannOp_swap
+  have hcurvRepeated (X Z : DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm) :
+      termEval (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
+        (s3 X X Z)) = 0 := by
+    rw [hcurvEval]
+    exact heqNegZero _ (DifferentialGeometry.Geometry.Curvature.riemannOp_swap
       (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
       (intrinsicLaunch3 (I := I) g hEnorm p 0 a b ((0, 0), 1))
-      (X.eval (I := I) g hEnorm p 0 a b (0, 1))
-      (X.eval (I := I) g hEnorm p 0 a b (0, 1))
-      (Z.eval (I := I) g hEnorm p 0 a b (0, 1))
-    exact heqNegZero _ hswap
+      (termEval X) (termEval X) (termEval Z))
   have hcurvAdA (Z : DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm) :
-      (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
-        (s3 A dA Z)).eval (I := I) g hEnorm p 0 a b (0, 1) = 0 := by
-    change DifferentialGeometry.CheegerGromovCompactness.curvOpN (I := I) g 0
-      (intrinsicLaunch3 (I := I) g hEnorm p 0 a b ((0, 0), 1))
-      (fun i => (s3 A dA Z i).eval (I := I) g hEnorm p 0 a b (0, 1)) = 0
-    have hslots :
-        (fun i => (s3 A dA Z i).eval (I := I) g hEnorm p 0 a b (0, 1)) =
-        (fun i => (s3 A A Z i).eval (I := I) g hEnorm p 0 a b (0, 1)) := by
-      funext i
-      fin_cases i
-      · rfl
-      · exact hAdA.symm
-      · rfl
-    rw [hslots]
-    exact hcurvRepeated A Z
+      termEval (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
+        (s3 A dA Z)) = 0 := by
+    have h := hcurvRepeated dA Z
+    rw [hcurvEval] at h
+    rw [hcurvEval, hAdA]
+    exact h
   have hlast :
-      ((DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
-        (s3 B T dA)).launchDeriv).eval
-          (I := I) g hEnorm p 0 a b (0, 1) =
-        (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) p)
-          (show TangentSpace I p from b)
-          (show TangentSpace I p from a)
-          (show TangentSpace I p from a) := by
+      termEval ((DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
+        (s3 B T dA)).launchDeriv) =
+        R := by
     rw [hcurv3Eval]
-    rw [hz 1 (Fin.cons A (s3 B T dA)) (2 : Fin 4) (by
-      change DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT.eval
-        (I := I) g hEnorm p 0 a b (0, 1) = 0
-      exact hTzero)]
-    rw [hz 0 (Function.update (s3 B T dA) 0 B.launchDeriv) (0 : Fin 3) (by
-      change B.launchDeriv.eval (I := I) g hEnorm p 0 a b (0, 1) = 0
-      exact hBlaunchZero)]
-    rw [hz 0 (Function.update (s3 B T dA) 2 dA.launchDeriv) (2 : Fin 3) (by
-      change dA.launchDeriv.eval (I := I) g hEnorm p 0 a b (0, 1) = 0
-      exact hdAlaunchZero)]
-    simp only [zero_add, add_zero]
-    change
-      DifferentialGeometry.CheegerGromovCompactness.curvOpN (I := I) g 0
-        (intrinsicLaunch3 (I := I) g hEnorm p 0 a b ((0, 0), 1))
-        (fun i => (Function.update (s3 B T dA) 1 T.launchDeriv i).eval
-          (I := I) g hEnorm p 0 a b (0, 1)) = _
-    have hslots :
-        (fun i => (Function.update (s3 B T dA) 1 T.launchDeriv i).eval
-          (I := I) g hEnorm p 0 a b (0, 1)) =
-        DifferentialGeometry.Geometry.Curvature.vec3 (I := I)
-          ((DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.bJet 0).eval
-            (I := I) g hEnorm p 0 a b (0, 1))
-          ((DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.aTime 0).eval
-            (I := I) g hEnorm p 0 a b (0, 1))
-          ((DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.aTime 0).eval
-            (I := I) g hEnorm p 0 a b (0, 1)) := by
-      funext i
-      fin_cases i <;> rfl
-    rw [hslots, DifferentialGeometry.CheegerGromovCompactness.curvOpN_zero]
-    change
-      (DifferentialGeometry.Geometry.Curvature.riemannOp
-        (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
-        (intrinsicLaunch3 (I := I) g hEnorm p 0 a b ((0, 0), 1)))
-        ((DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.bJet 0).eval
-          (I := I) g hEnorm p 0 a b (0, 1))
-        ((DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.aTime 0).eval
-          (I := I) g hEnorm p 0 a b (0, 1))
-        ((DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.aTime 0).eval
-          (I := I) g hEnorm p 0 a b (0, 1)) = _
-    rw [hBval, hdAval, hbase]
+    simp only [hz 1 (Fin.cons A (s3 B T dA)) (2 : Fin 4) (by
+      change atomEval (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT) = 0
+      exact hTzero),
+      hz 0 (Function.update (s3 B T dA) 0 B.launchDeriv) (0 : Fin 3) (by
+      change termEval (B.launchDeriv) = 0
+      exact hBlaunchZero),
+      hz 0 (Function.update (s3 B T dA) 2 dA.launchDeriv) (2 : Fin 3) (by
+      change termEval (dA.launchDeriv) = 0
+      exact hdAlaunchZero),
+      zero_add, add_zero]
+    change termEval (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
+      (s3 B dA dA)) = _
+    rw [hcurvEval, hBtermval, hdAtermval, hbase]
   have hpenult :
-      ((DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
-        (s3 B dA T)).launchDeriv).eval
-          (I := I) g hEnorm p 0 a b (0, 1) =
-        (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) p)
-          (show TangentSpace I p from b)
-          (show TangentSpace I p from a)
-          (show TangentSpace I p from a) := by
+      termEval ((DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
+        (s3 B dA T)).launchDeriv) =
+        R := by
     rw [hcurv3Eval]
-    rw [hz 1 (Fin.cons A (s3 B dA T)) (3 : Fin 4) (by
-      change DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT.eval
-        (I := I) g hEnorm p 0 a b (0, 1) = 0
-      exact hTzero)]
-    rw [hz 0 (Function.update (s3 B dA T) 0 B.launchDeriv) (0 : Fin 3) (by
-      change B.launchDeriv.eval (I := I) g hEnorm p 0 a b (0, 1) = 0
-      exact hBlaunchZero)]
-    rw [hz 0 (Function.update (s3 B dA T) 1 dA.launchDeriv) (1 : Fin 3) (by
-      change dA.launchDeriv.eval (I := I) g hEnorm p 0 a b (0, 1) = 0
-      exact hdAlaunchZero)]
-    simp only [zero_add]
-    have hmid :
-        (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
-          (Function.update (s3 B dA T) 2 T.launchDeriv)).eval
-            (I := I) g hEnorm p 0 a b (0, 1) =
-          (DifferentialGeometry.Geometry.Curvature.riemannOp
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
-            (intrinsicLaunch3 (I := I) g hEnorm p 0 a b ((0, 0), 1)))
-            ((DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.bJet 0).eval
-              (I := I) g hEnorm p 0 a b (0, 1))
-            ((DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.aTime 0).eval
-              (I := I) g hEnorm p 0 a b (0, 1))
-            ((DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.aTime 0).eval
-              (I := I) g hEnorm p 0 a b (0, 1)) := by
-      change DifferentialGeometry.CheegerGromovCompactness.curvOpN (I := I) g 0
-        (intrinsicLaunch3 (I := I) g hEnorm p 0 a b ((0, 0), 1))
-        (fun i => (Function.update (s3 B dA T) 2 T.launchDeriv i).eval
-          (I := I) g hEnorm p 0 a b (0, 1)) = _
-      have hslots :
-          (fun i => (Function.update (s3 B dA T) 2 T.launchDeriv i).eval
-            (I := I) g hEnorm p 0 a b (0, 1)) =
-          DifferentialGeometry.Geometry.Curvature.vec3 (I := I)
-            ((DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.bJet 0).eval
-              (I := I) g hEnorm p 0 a b (0, 1))
-            ((DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.aTime 0).eval
-              (I := I) g hEnorm p 0 a b (0, 1))
-            ((DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.aTime 0).eval
-              (I := I) g hEnorm p 0 a b (0, 1)) := by
-        funext i
-        fin_cases i <;> rfl
-      rw [hslots, DifferentialGeometry.CheegerGromovCompactness.curvOpN_zero]
-    rw [hmid, add_zero, hBval, hdAval, hbase]
+    simp only [hz 1 (Fin.cons A (s3 B dA T)) (3 : Fin 4) (by
+      change atomEval (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT) = 0
+      exact hTzero),
+      hz 0 (Function.update (s3 B dA T) 0 B.launchDeriv) (0 : Fin 3) (by
+      change termEval (B.launchDeriv) = 0
+      exact hBlaunchZero),
+      hz 0 (Function.update (s3 B dA T) 1 dA.launchDeriv) (1 : Fin 3) (by
+      change termEval (dA.launchDeriv) = 0
+      exact hdAlaunchZero),
+      zero_add]
+    change termEval (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
+      (s3 B dA dA)) + 0 = _
+    rw [add_zero]
+    rw [hcurvEval, hBtermval, hdAtermval, hbase]
   have hfirstLaunch :
-      ((DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 1
-        (Fin.cons T (s3 A T B))).launchDeriv).eval
-          (I := I) g hEnorm p 0 a b (0, 1) = 0 := by
+      termEval ((DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 1
+        (Fin.cons T (s3 A T B))).launchDeriv) = 0 := by
     rw [hcurv4Eval]
-    rw [hz 2 (Fin.cons A (Fin.cons T (s3 A T B))) (1 : Fin 5) (by
-      change DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT.eval
-        (I := I) g hEnorm p 0 a b (0, 1) = 0
-      exact hTzero)]
-    rw [hz 1 (Function.update (Fin.cons T (s3 A T B)) 0 T.launchDeriv)
+    simp only [hz 2 (Fin.cons A (Fin.cons T (s3 A T B))) (1 : Fin 5) (by
+      change atomEval (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT) = 0
+      exact hTzero),
+      hz 1 (Function.update (Fin.cons T (s3 A T B)) 0 T.launchDeriv)
       (2 : Fin 4) (by
-        change DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT.eval
-          (I := I) g hEnorm p 0 a b (0, 1) = 0
-        exact hTzero)]
-    rw [hz 1 (Function.update (Fin.cons T (s3 A T B)) 1 A.launchDeriv)
+        change atomEval (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT) = 0
+        exact hTzero),
+      hz 1 (Function.update (Fin.cons T (s3 A T B)) 1 A.launchDeriv)
       (0 : Fin 4) (by
-        change DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT.eval
-          (I := I) g hEnorm p 0 a b (0, 1) = 0
-        exact hTzero)]
-    rw [hz 1 (Function.update (Fin.cons T (s3 A T B)) 2 T.launchDeriv)
+        change atomEval (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT) = 0
+        exact hTzero),
+      hz 1 (Function.update (Fin.cons T (s3 A T B)) 2 T.launchDeriv)
       (0 : Fin 4) (by
-        change DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT.eval
-          (I := I) g hEnorm p 0 a b (0, 1) = 0
-        exact hTzero)]
-    rw [hz 1 (Function.update (Fin.cons T (s3 A T B)) 3 B.launchDeriv)
+        change atomEval (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT) = 0
+        exact hTzero),
+      hz 1 (Function.update (Fin.cons T (s3 A T B)) 3 B.launchDeriv)
       (0 : Fin 4) (by
-        change DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT.eval
-          (I := I) g hEnorm p 0 a b (0, 1) = 0
-        exact hTzero)]
-    simp only [add_zero]
+        change atomEval (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT) = 0
+        exact hTzero),
+      add_zero]
   have hfifthLaunch :
-      ((DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 1
-        (Fin.cons A (s3 B T T))).launchDeriv).eval
-          (I := I) g hEnorm p 0 a b (0, 1) = 0 := by
+      termEval ((DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 1
+        (Fin.cons A (s3 B T T))).launchDeriv) = 0 := by
     rw [hcurv4Eval]
-    rw [hz 2 (Fin.cons A (Fin.cons A (s3 B T T))) (3 : Fin 5) (by
-      change DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT.eval
-        (I := I) g hEnorm p 0 a b (0, 1) = 0
-      exact hTzero)]
-    rw [hz 1 (Function.update (Fin.cons A (s3 B T T)) 0 A.launchDeriv)
+    simp only [hz 2 (Fin.cons A (Fin.cons A (s3 B T T))) (3 : Fin 5) (by
+      change atomEval (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT) = 0
+      exact hTzero),
+      hz 1 (Function.update (Fin.cons A (s3 B T T)) 0 A.launchDeriv)
       (2 : Fin 4) (by
-        change DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT.eval
-          (I := I) g hEnorm p 0 a b (0, 1) = 0
-        exact hTzero)]
-    rw [hz 1 (Function.update (Fin.cons A (s3 B T T)) 1 B.launchDeriv)
+        change atomEval (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT) = 0
+        exact hTzero),
+      hz 1 (Function.update (Fin.cons A (s3 B T T)) 1 B.launchDeriv)
       (2 : Fin 4) (by
-        change DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT.eval
-          (I := I) g hEnorm p 0 a b (0, 1) = 0
-        exact hTzero)]
-    rw [hz 1 (Function.update (Fin.cons A (s3 B T T)) 2 T.launchDeriv)
+        change atomEval (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT) = 0
+        exact hTzero),
+      hz 1 (Function.update (Fin.cons A (s3 B T T)) 2 T.launchDeriv)
       (3 : Fin 4) (by
-        change DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT.eval
-          (I := I) g hEnorm p 0 a b (0, 1) = 0
-        exact hTzero)]
-    rw [hz 1 (Function.update (Fin.cons A (s3 B T T)) 3 T.launchDeriv)
+        change atomEval (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT) = 0
+        exact hTzero),
+      hz 1 (Function.update (Fin.cons A (s3 B T T)) 3 T.launchDeriv)
       (2 : Fin 4) (by
-        change DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT.eval
-          (I := I) g hEnorm p 0 a b (0, 1) = 0
-        exact hTzero)]
-    simp only [add_zero]
+        change atomEval (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT) = 0
+        exact hTzero),
+      add_zero]
   have hsecondLaunch :
-      ((DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
-        (s3 dA T B)).launchDeriv).eval
-          (I := I) g hEnorm p 0 a b (0, 1) = 0 := by
-    rw [hcurv3Eval]
-    rw [hz 1 (Fin.cons A (s3 dA T B)) (2 : Fin 4) (by
-      change DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT.eval
-        (I := I) g hEnorm p 0 a b (0, 1) = 0
-      exact hTzero)]
-    rw [hz 0 (Function.update (s3 dA T B) 0 dA.launchDeriv) (0 : Fin 3) (by
-      change dA.launchDeriv.eval (I := I) g hEnorm p 0 a b (0, 1) = 0
-      exact hdAlaunchZero)]
+      termEval ((DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
+        (s3 dA T B)).launchDeriv) = 0 := by
     have hmiddle :
-        (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
-          (Function.update (s3 dA T B) 1 T.launchDeriv)).eval
-            (I := I) g hEnorm p 0 a b (0, 1) = 0 := by
-      change (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
-        (s3 dA dA B)).eval (I := I) g hEnorm p 0 a b (0, 1) = 0
+        termEval (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
+          (Function.update (s3 dA T B) 1 T.launchDeriv)) = 0 := by
+      change termEval (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
+        (s3 dA dA B)) = 0
       exact hcurvRepeated dA B
-    rw [hmiddle]
-    rw [hz 0 (Function.update (s3 dA T B) 2 B.launchDeriv) (2 : Fin 3) (by
-      change B.launchDeriv.eval (I := I) g hEnorm p 0 a b (0, 1) = 0
-      exact hBlaunchZero)]
-    simp only [add_zero]
+    rw [hcurv3Eval]
+    simp only [hz 1 (Fin.cons A (s3 dA T B)) (2 : Fin 4) (by
+      change atomEval (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT) = 0
+      exact hTzero),
+      hz 0 (Function.update (s3 dA T B) 0 dA.launchDeriv) (0 : Fin 3) (by
+      change termEval (dA.launchDeriv) = 0
+      exact hdAlaunchZero),
+      hmiddle,
+      hz 0 (Function.update (s3 dA T B) 2 B.launchDeriv) (2 : Fin 3) (by
+      change termEval (B.launchDeriv) = 0
+      exact hBlaunchZero),
+      add_zero]
   have hthirdLaunch :
-      ((DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
-        (s3 A pathD B)).launchDeriv).eval
-          (I := I) g hEnorm p 0 a b (0, 1) = 0 := by
+      termEval ((DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
+        (s3 A pathD B)).launchDeriv) = 0 := by
     rw [hcurv3Eval]
-    rw [hz 1 (Fin.cons A (s3 A pathD B)) (2 : Fin 4) (by
-      change DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathDt.eval
-        (I := I) g hEnorm p 0 a b (0, 1) = 0
-      exact hPathDzero)]
-    rw [hz 0 (Function.update (s3 A pathD B) 0 A.launchDeriv) (0 : Fin 3) (by
-      change A.launchDeriv.eval (I := I) g hEnorm p 0 a b (0, 1) = 0
-      exact hAlaunchZero)]
-    rw [hz 0 (Function.update (s3 A pathD B) 1 pathD.launchDeriv) (1 : Fin 3) (by
-      change pathD.launchDeriv.eval (I := I) g hEnorm p 0 a b (0, 1) = 0
-      exact hPathDlaunchZero)]
-    rw [hz 0 (Function.update (s3 A pathD B) 2 B.launchDeriv) (2 : Fin 3) (by
-      change B.launchDeriv.eval (I := I) g hEnorm p 0 a b (0, 1) = 0
-      exact hBlaunchZero)]
-    simp only [add_zero]
+    simp only [hz 1 (Fin.cons A (s3 A pathD B)) (2 : Fin 4) (by
+      change atomEval (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathDt) = 0
+      exact hPathDzero),
+      hz 0 (Function.update (s3 A pathD B) 0 A.launchDeriv) (0 : Fin 3) (by
+      change termEval (A.launchDeriv) = 0
+      exact hAlaunchZero),
+      hz 0 (Function.update (s3 A pathD B) 1 pathD.launchDeriv) (1 : Fin 3) (by
+      change termEval (pathD.launchDeriv) = 0
+      exact hPathDlaunchZero),
+      hz 0 (Function.update (s3 A pathD B) 2 B.launchDeriv) (2 : Fin 3) (by
+      change termEval (B.launchDeriv) = 0
+      exact hBlaunchZero),
+      add_zero]
   have hfourthLaunch :
-      ((DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
-        (s3 A T dB)).launchDeriv).eval
-          (I := I) g hEnorm p 0 a b (0, 1) = 0 := by
-    rw [hcurv3Eval]
-    rw [hz 1 (Fin.cons A (s3 A T dB)) (2 : Fin 4) (by
-      change DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT.eval
-        (I := I) g hEnorm p 0 a b (0, 1) = 0
-      exact hTzero)]
-    rw [hz 0 (Function.update (s3 A T dB) 0 A.launchDeriv) (0 : Fin 3) (by
-      change A.launchDeriv.eval (I := I) g hEnorm p 0 a b (0, 1) = 0
-      exact hAlaunchZero)]
+      termEval ((DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
+        (s3 A T dB)).launchDeriv) = 0 := by
     have hmiddle :
-        (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
-          (Function.update (s3 A T dB) 1 T.launchDeriv)).eval
-            (I := I) g hEnorm p 0 a b (0, 1) = 0 := by
-      change (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
-        (s3 A dA dB)).eval (I := I) g hEnorm p 0 a b (0, 1) = 0
+        termEval (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
+          (Function.update (s3 A T dB) 1 T.launchDeriv)) = 0 := by
+      change termEval (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
+        (s3 A dA dB)) = 0
       exact hcurvAdA dB
-    rw [hmiddle]
-    rw [hz 0 (Function.update (s3 A T dB) 2 dB.launchDeriv) (2 : Fin 3) (by
-      change dB.launchDeriv.eval (I := I) g hEnorm p 0 a b (0, 1) = 0
-      exact hdBlaunchZero)]
-    simp only [add_zero]
+    rw [hcurv3Eval]
+    simp only [hz 1 (Fin.cons A (s3 A T dB)) (2 : Fin 4) (by
+      change atomEval (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT) = 0
+      exact hTzero),
+      hz 0 (Function.update (s3 A T dB) 0 A.launchDeriv) (0 : Fin 3) (by
+      change termEval (A.launchDeriv) = 0
+      exact hAlaunchZero),
+      hmiddle,
+      hz 0 (Function.update (s3 A T dB) 2 dB.launchDeriv) (2 : Fin 3) (by
+      change termEval (dB.launchDeriv) = 0
+      exact hdBlaunchZero),
+      add_zero]
   let s4 (w x y z : DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm) :
       Fin 4 → DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm :=
     Fin.cons w (s3 x y z)
   have hcorr0Launch :
-      (DifferentialGeometry.CheegerGromovCompactness.intrinsicJacobiCorrectionTerm 0).launchDeriv.eval
-          (I := I) g hEnorm p 0 a b (0, 1) =
-          (DifferentialGeometry.Geometry.Curvature.riemannOp
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) p)
-            (show TangentSpace I p from b)
-            (show TangentSpace I p from a)
-            (show TangentSpace I p from a) +
-          (DifferentialGeometry.Geometry.Curvature.riemannOp
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) p)
-            (show TangentSpace I p from b)
-            (show TangentSpace I p from a)
-            (show TangentSpace I p from a) := by
+      termEval ((DifferentialGeometry.CheegerGromovCompactness.intrinsicJacobiCorrectionTerm 0).launchDeriv) =
+          R +
+          R := by
     have hterm : DifferentialGeometry.CheegerGromovCompactness.intrinsicJacobiCorrectionTerm 0 =
         DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 1 (s4 T A T B) +
           DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0 (s3 dA T B) +
@@ -990,42 +881,30 @@ private theorem intrJetResidual_two_zero_internal
     rw [hlaunchTerm]
     change
       ((((((
-        (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 1
-          (s4 T A T B)).launchDeriv.eval
-            (I := I) g hEnorm p 0 a b (0, 1) +
-        (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
-          (s3 dA T B)).launchDeriv.eval
-            (I := I) g hEnorm p 0 a b (0, 1)) +
-        (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
-          (s3 A pathD B)).launchDeriv.eval
-            (I := I) g hEnorm p 0 a b (0, 1)) +
-        (2 : ℝ) • (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
-          (s3 A T dB)).launchDeriv.eval
-            (I := I) g hEnorm p 0 a b (0, 1)) +
-        (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 1
-          (s4 A B T T)).launchDeriv.eval
-            (I := I) g hEnorm p 0 a b (0, 1)) +
-        (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
-          (s3 B dA T)).launchDeriv.eval
-            (I := I) g hEnorm p 0 a b (0, 1)) +
-        (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
-          (s3 B T dA)).launchDeriv.eval
-            (I := I) g hEnorm p 0 a b (0, 1)) = _
-    rw [hfirstLaunch, hsecondLaunch, hthirdLaunch, hfourthLaunch,
-      hfifthLaunch]
-    rw [smul_zero]
-    repeat' rw [zero_add]
-    rw [hpenult, hlast]
-    rfl
+        termEval ((DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 1
+          (s4 T A T B)).launchDeriv) +
+        termEval ((DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
+          (s3 dA T B)).launchDeriv)) +
+        termEval ((DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
+          (s3 A pathD B)).launchDeriv)) +
+        (2 : ℝ) • termEval ((DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
+          (s3 A T dB)).launchDeriv)) +
+        termEval ((DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 1
+          (s4 A B T T)).launchDeriv)) +
+        termEval ((DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
+          (s3 B dA T)).launchDeriv)) +
+        termEval ((DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
+          (s3 B T dA)).launchDeriv)) = _
+    simp only [s4, hfirstLaunch, hsecondLaunch, hthirdLaunch, hfourthLaunch,
+      hfifthLaunch, hpenult, hlast, smul_zero, zero_add, add_zero]
   let B1 := DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom
     (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.bJet 1)
   let dB1 := DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom
     (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.bTime 1)
-  have hdB1zero : dB1.eval (I := I) g hEnorm p 0 a b (0, 1) = 0 := by
+  have hdB1zero : termEval (dB1) = 0 := by
     exact intrAtom_bTime_one_base_zero (I := I) g hEnorm p a b 1
   have hcorr1 :
-      (DifferentialGeometry.CheegerGromovCompactness.intrinsicJacobiCorrectionTerm 1).eval
-          (I := I) g hEnorm p 0 a b (0, 1) = 0 := by
+      termEval (DifferentialGeometry.CheegerGromovCompactness.intrinsicJacobiCorrectionTerm 1) = 0 := by
     have hterm : DifferentialGeometry.CheegerGromovCompactness.intrinsicJacobiCorrectionTerm 1 =
         DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 1 (s4 T A T B1) +
           DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0 (s3 dA T B1) +
@@ -1039,47 +918,42 @@ private theorem intrJetResidual_two_zero_internal
     rw [hterm]
     change
       ((((((
-        (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 1
-          (s4 T A T B1)).eval (I := I) g hEnorm p 0 a b (0, 1) +
-        (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
-          (s3 dA T B1)).eval (I := I) g hEnorm p 0 a b (0, 1)) +
-        (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
-          (s3 A pathD B1)).eval (I := I) g hEnorm p 0 a b (0, 1)) +
-        (2 : ℝ) • (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
-          (s3 A T dB1)).eval (I := I) g hEnorm p 0 a b (0, 1)) +
-        (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 1
-          (s4 A B1 T T)).eval (I := I) g hEnorm p 0 a b (0, 1)) +
-        (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
-          (s3 B1 dA T)).eval (I := I) g hEnorm p 0 a b (0, 1)) +
-        (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
-          (s3 B1 T dA)).eval (I := I) g hEnorm p 0 a b (0, 1)) = 0
-    rw [hz 1 (s4 T A T B1) (0 : Fin 4) (by
-      change DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT.eval
-        (I := I) g hEnorm p 0 a b (0, 1) = 0
-      exact hTzero)]
-    rw [hz 0 (s3 dA T B1) (1 : Fin 3) (by
-      change DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT.eval
-        (I := I) g hEnorm p 0 a b (0, 1) = 0
-      exact hTzero)]
-    rw [hz 0 (s3 A pathD B1) (1 : Fin 3) (by
-      change DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathDt.eval
-        (I := I) g hEnorm p 0 a b (0, 1) = 0
-      exact hPathDzero)]
-    rw [hz 0 (s3 A T dB1) (1 : Fin 3) (by
-      change DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT.eval
-        (I := I) g hEnorm p 0 a b (0, 1) = 0
-      exact hTzero)]
-    rw [hz 1 (s4 A B1 T T) (2 : Fin 4) (by
-      change DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT.eval
-        (I := I) g hEnorm p 0 a b (0, 1) = 0
-      exact hTzero)]
-    rw [hz 0 (s3 B1 dA T) (0 : Fin 3) (by
-      change B1.eval (I := I) g hEnorm p 0 a b (0, 1) = 0
-      exact hBzero)]
-    rw [hz 0 (s3 B1 T dA) (0 : Fin 3) (by
-      change B1.eval (I := I) g hEnorm p 0 a b (0, 1) = 0
-      exact hBzero)]
-    simp only [add_zero, smul_zero]
+        termEval (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 1
+          (s4 T A T B1)) +
+        termEval (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
+          (s3 dA T B1))) +
+        termEval (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
+          (s3 A pathD B1))) +
+        (2 : ℝ) • termEval (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
+          (s3 A T dB1))) +
+        termEval (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 1
+          (s4 A B1 T T))) +
+        termEval (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
+          (s3 B1 dA T))) +
+        termEval (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0
+          (s3 B1 T dA))) = 0
+    simp only [hz 1 (s4 T A T B1) (0 : Fin 4) (by
+      change atomEval (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT) = 0
+      exact hTzero),
+      hz 0 (s3 dA T B1) (1 : Fin 3) (by
+      change atomEval (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT) = 0
+      exact hTzero),
+      hz 0 (s3 A pathD B1) (1 : Fin 3) (by
+      change atomEval (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathDt) = 0
+      exact hPathDzero),
+      hz 0 (s3 A T dB1) (1 : Fin 3) (by
+      change atomEval (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT) = 0
+      exact hTzero),
+      hz 1 (s4 A B1 T T) (2 : Fin 4) (by
+      change atomEval (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT) = 0
+      exact hTzero),
+      hz 0 (s3 B1 dA T) (0 : Fin 3) (by
+      change termEval (B1) = 0
+      exact hBzero),
+      hz 0 (s3 B1 T dA) (0 : Fin 3) (by
+      change termEval (B1) = 0
+      exact hBzero),
+      add_zero, smul_zero]
   have heval := DifferentialGeometry.CheegerGromovCompactness.intrinsic_jacobi_residual_term_eval
     (I := I) g hEnorm p 0 a b 2
   have hpoint := congrFun (congrFun heval 0) 1
@@ -1092,18 +966,12 @@ private theorem intrJetResidual_two_zero_internal
   rw [hterm]
   change
     (0 + (-1 : ℝ) •
-        (DifferentialGeometry.CheegerGromovCompactness.intrinsicJacobiCorrectionTerm 0).launchDeriv.eval
-          (I := I) g hEnorm p 0 a b (0, 1)) +
+        termEval ((DifferentialGeometry.CheegerGromovCompactness.intrinsicJacobiCorrectionTerm 0).launchDeriv)) +
       (-1 : ℝ) •
-        (DifferentialGeometry.CheegerGromovCompactness.intrinsicJacobiCorrectionTerm 1).eval
-          (I := I) g hEnorm p 0 a b (0, 1) = _
+        termEval (DifferentialGeometry.CheegerGromovCompactness.intrinsicJacobiCorrectionTerm 1) = _
   rw [hcorr0Launch, hcorr1, smul_zero, add_zero, zero_add]
   exact neg_one_smul_add_self_eq_neg_two_smul
-    ((DifferentialGeometry.Geometry.Curvature.riemannOp
-      (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) p)
-      (show TangentSpace I p from b)
-      (show TangentSpace I p from a)
-      (show TangentSpace I p from a))
+    (R)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -1132,6 +1000,9 @@ theorem intrinsicLaunchJet_two_zero
   have hsix : (6 : ℝ) • X = (-2 : ℝ) • R :=
     (intrJetResidual_two_zero_eq_six (I := I) g hEnorm p a b).symm.trans
       (intrJetResidual_two_zero_internal (I := I) g hEnorm p a b)
-  linear_combination (norm := module) (1 / 6 : ℝ) • hsix
+  have hscaled := congrArg (fun v : E => (1 / 6 : ℝ) • v) hsix
+  simpa only [smul_smul, one_smul,
+    show (1 / 6 : ℝ) * 6 = 1 by norm_num,
+    show (1 / 6 : ℝ) * (-2) = -(1 / 3 : ℝ) by norm_num] using hscaled
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

@@ -714,14 +714,16 @@ private theorem exists_prepared_incoming_window_control
     StandardCap.exists_uniform_window_image_scalar_bound_of_scaled_pullback
   obtain ⟨ηbase, εbase, hηbase, hεbase, hεbaseHalf, hbase⟩ :=
     exists_uniform_incoming_window_curvature_bound Cbirth C hCbirth
-  let Cstep := max Cbirth Creset
+  let Cstep : ℝ := max Cbirth Creset
   have hCstep : 0 < Cstep := hCbirth.trans_le (le_max_left _ _)
+  have hcoefPos : 0 < 2*((C : ℝ)+1)*Cstep :=
+    mul_pos (mul_pos zero_lt_two (add_pos_of_nonneg_of_pos C.coe_nonneg zero_lt_one)) hCstep
   have hbasePrepared : preparedIncomingControl.{u, uE, uH, uM} Θ ηbase C P Cstep Cbirth := by
     intro E H₀ _ _ _ _ _ I _ D ε η hD hε hη N
     let Kbirth := (2 * Real.sqrt 3 * (Cbirth + max (2 * Cbirth) (Real.exp 4))) ^ 2
     obtain ⟨Rcompare, hRcompare, m₀, hm₀, ζreset, hζreset, hζresetHalf, hreset⟩ :=
       hreset (I := I) Kbirth D ε η hD hε hη N
-    let Rflow := max 65 Rcompare
+    let Rflow : ℝ := max 65 Rcompare
     have hRflow : 0 < Rflow := lt_of_lt_of_le (by norm_num) (le_max_left _ _)
     obtain ⟨δ₀, hδ₀, hbase⟩ := hbase Rflow (le_max_left _ _)
     refine ⟨Rflow + 1, by dsimp only [Rflow]; linarith only [hRcompare, le_max_right (65 : ℝ) Rcompare],
@@ -740,8 +742,9 @@ private theorem exists_prepared_incoming_window_control
     have hiRs : IsSmoothEmbedding ThreeModel ThreeModel ∞ incR :=
       DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_of_isLocalDiffeomorph_of_injective
         hiR (by intro a b hab; exact Subtype.ext (congrArg (fun v : standardCapWindow Dbig => v.val) hab))
-    let wR := w.restrictWindow hRflow hRDbig
-    let JR := Jbig ∘ incR
+    let wR : StandardCap.CanonicalStaticInsertionWitness d A hA Rflow m ζ :=
+      w.restrictWindow hRflow hRDbig
+    let JR : standardCapWindow Rflow → (H.stage first).Carrier := Jbig ∘ incR
     have hJR : IsSmoothEmbedding ThreeModel ThreeModel ∞ JR := hJbig.comp hiRs (by simp)
     have hζhalf : ζ ≤ 1 / 2 := (hζ.trans (min_le_left _ _)).trans hεbaseHalf
     have hinner (y : standardCapWindow Rflow) : ‖(incR y).val‖ < Dbig :=
@@ -753,7 +756,7 @@ private theorem exists_prepared_incoming_window_control
       have hb := (w.window_inner_bounds hζhalf (hinner y) v).2
       rw [standardCapMetric_eq_metric] at hb
       exact hb
-    have hzeroR : ∀ y (v a : TangentSpace ThreeModel y), wR.windowMetric.inner y v a =
+    have hzeroR : ∀ (y : standardCapWindow Rflow) (v a : TangentSpace ThreeModel y), wR.windowMetric.inner y v a =
         q * (H.initialMetric first).inner (JR y) (mfderiv ThreeModel ThreeModel JR y v)
           (mfderiv ThreeModel ThreeModel JR y a) := by
       intro y v a
@@ -763,8 +766,9 @@ private theorem exists_prepared_incoming_window_control
         (show TangentSpace ThreeModel (incR y) from a)
       have hd := mfderiv_comp y (hJbig.contMDiff.mdifferentiableAt (by simp))
         (hiR.contMDiff.mdifferentiableAt (by simp))
-      simp only [incR, mfderiv_opens_incl] at hd
       dsimp only [TangentSpace] at hd hz ⊢
+      dsimp only [incR] at hd
+      rw [mfderiv_opens_incl] at hd
       rw [hd]
       exact hz
     have hscalarR : ∀ y : standardCapWindow Rflow,
@@ -781,7 +785,7 @@ private theorem exists_prepared_incoming_window_control
         H first last hle s G L hinit JR hJR q q₀ a₀ hq hq₀ hq₀Q haq hzeroR hscalarR
         parameters records hfixed hlower hdelta hderiv hfinal (htime.trans (min_le_right _ _))
         (incD z) x Atrace hanchorR
-    let T := q * (s - H.time first)
+    let T : ℝ := q * (s - H.time first)
     have hT : 0 < T := mul_pos hq (sub_pos.mpr ((H.time_strictMono.monotone hle).trans_lt G.lt))
     obtain ⟨hDR', F, hF, hFmetric, hFzero, hFgram, hFcurv, Q, hQ, hFclose⟩ :=
       hreset wR (le_max_right _ _) hm (hζ.trans (min_le_right _ _)) T hT
@@ -816,7 +820,7 @@ private theorem exists_prepared_incoming_window_control
     exists_incoming_window_control_step_of_earlier_prefix Θ P Creset Cstep C
       hΘ hΘ1 hCstep (le_max_right _ _)
   let δ := min ηbase (min δstep (2 * ((C : ℝ) + 1) * Cstep)⁻¹)
-  have hδ : 0 < δ := lt_min hηbase (lt_min hδstep (by positivity))
+  have hδ : 0 < δ := lt_min hηbase (lt_min hδstep (inv_pos.mpr hcoefPos))
   have hcontrol : ∀ n : ℕ,
       preparedIncomingControl.{u, uE, uH, uM} Θ (((n : ℝ) + 1) * δ / 2) C P Cstep Cbirth := by
     intro n
@@ -832,7 +836,7 @@ private theorem exists_prepared_incoming_window_control
       let Knext := max (P^2) ((2 * Real.sqrt 3 * (Cstep + max (2*Cstep) (Real.exp 4)))^2)
       obtain ⟨Rcompare, hRcompare, mreset, hmreset, ζreset, hζreset, hζresetHalf, hresetD⟩ :=
         hreset (I := I) Knext D ε η hD hε hη N
-      let Rflow := max 65 Rcompare
+      let Rflow : ℝ := max 65 Rcompare
       have hRflow : 0 < Rflow := lt_of_lt_of_le (by norm_num) (le_max_left _ _)
       have hDRflow : D + 1 < Rflow := hRcompare.trans_le (le_max_right _ _)
       obtain ⟨δprotect, hδprotect, hstepR⟩ := hstep Rflow
@@ -895,7 +899,7 @@ private theorem exists_prepared_incoming_window_control
         have hremaining : q*(s-τ) ≤ δ := by
           have ht := htime.trans (min_le_right _ _)
           push_cast at ht
-          nlinarith only [ht, hτlower, hδ]
+          linarith only [ht, hτlower, hδ]
         have hτΘ : q*(τ-H.time first) ≤ Θ :=
           (mul_le_mul_of_nonneg_left (sub_le_sub_right hτs.2.le _) hq.le).trans
             (htime.trans (min_le_left _ _))
@@ -914,8 +918,9 @@ private theorem exists_prepared_incoming_window_control
         have hiRs : IsSmoothEmbedding ThreeModel ThreeModel ∞ incR :=
           DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_of_isLocalDiffeomorph_of_injective
             hiR (by intro a b hab; exact Subtype.ext (congrArg (fun v : standardCapWindow Dbig => v.val) hab))
-        let wR := w.restrictWindow hRflow hRDbig
-        let JR := Jbig ∘ incR
+        let wR : StandardCap.CanonicalStaticInsertionWitness d A hA Rflow m ζ :=
+          w.restrictWindow hRflow hRDbig
+        let JR : standardCapWindow Rflow → (H.stage first).Carrier := Jbig ∘ incR
         have hJR : IsSmoothEmbedding ThreeModel ThreeModel ∞ JR := hJbig.comp hiRs (by simp)
         have hinner (y : standardCapWindow Rflow) : ‖(incR y).val‖ < Dbig := y.property.trans_le hmargin
         have hupper : ∀ y : standardCapWindow Rflow, ∀ v : TangentSpace ThreeModel y,
@@ -925,7 +930,7 @@ private theorem exists_prepared_incoming_window_control
           have hb := (w.window_inner_bounds hζhalf (hinner y) v).2
           rw [standardCapMetric_eq_metric] at hb
           exact hb
-        have hzeroR : ∀ y (v a : TangentSpace ThreeModel y), wR.windowMetric.inner y v a =
+        have hzeroR : ∀ (y : standardCapWindow Rflow) (v a : TangentSpace ThreeModel y), wR.windowMetric.inner y v a =
             q * (H.initialMetric first).inner (JR y) (mfderiv ThreeModel ThreeModel JR y v)
               (mfderiv ThreeModel ThreeModel JR y a) := by
           intro y v a
@@ -935,8 +940,9 @@ private theorem exists_prepared_incoming_window_control
             (show TangentSpace ThreeModel (incR y) from a)
           have hd := mfderiv_comp y (hJbig.contMDiff.mdifferentiableAt (by simp))
             (hiR.contMDiff.mdifferentiableAt (by simp))
-          simp only [incR, mfderiv_opens_incl] at hd
           dsimp only [TangentSpace] at hd hz ⊢
+          dsimp only [incR] at hd
+          rw [mfderiv_opens_incl] at hd
           rw [hd]
           exact hz
         have hDR : D ≤ Rflow := by linarith only [hDRflow]
@@ -957,23 +963,23 @@ private theorem exists_prepared_incoming_window_control
           ⟨next, hnext, hnextlast, hτevent⟩ | hτfinal
         · obtain ⟨G₀, L₀, x₀, B, hsource₀, hinit₀, hreg₀, hterminal₀, hpoint₀, hB⟩ :=
             H.exists_event_prefix_terminal_anchor first last hle next hnext hnextlast hτevent x.val Atrace
-          have hscalarEq : ∀ t y, G₀.flow.scalar t y = (H.event next).incoming.flow.scalar t y := by
-            intro t y
-            change metricScalarAt (G₀.flow.base.metric t) y = _
-            rw [hsource₀]
-            rfl
+          have hscalarEq : ∀ (t : ℝ) (y : (H.stage next.castSucc).Carrier), G₀.flow.scalar t y = (H.event next).incoming.flow.scalar t y :=
+            fun t y => congrArg (fun metric : SmoothRiemannianMetric ThreeModel (H.stage next.castSucc).Carrier =>
+              metricScalarAt metric y) (hsource₀ t)
           have hfinal₀ : ∀ y : (H.stage next.castSucc).Carrier, ∀ t ∈ Ioo (H.time next.castSucc) τ,
               q₀ < G₀.flow.scalar t y →
               |derivWithin (fun v => G₀.flow.scalar v y) (Iic t) t| ≤ C * G₀.flow.scalar t y^2 := by
             intro y t ht hs
             simp only [hscalarEq] at hs ⊢
             exact hderiv next hnext hnextlast y t ⟨ht.1, ht.2.trans hτevent.2⟩ hs
-          have hprior := ihLarge w hlargeR hlargem hlargeζ H first next.castSucc hnext τ G₀ L₀
-            hinit₀ Jbig hJbig q q₀ a₀ hq hq₀ hq₀Q haq hzero parameters records hfixed hlower
-            (fun j hf hl b => (hdelta j hf (hl.trans (next.castSucc_lt_succ.le.trans hnextlast)) b).trans (min_le_left _ _))
-            (fun j hf hl => hderiv j hf (hl.trans (next.castSucc_lt_succ.le.trans hnextlast)))
-            hfinal₀ (le_min hτΘ hτbound) (incD z) x₀ B
-            ((hB first le_rfl hnext).trans hanchor)
+          have hprior : incomingWindowControl H first next.castSucc hnext τ G₀ L₀ Rflow q hq
+              wR.windowMetric JR (incD z) x₀ P Cstep 1 εtip 2 :=
+            ihLarge w hlargeR hlargem hlargeζ H first next.castSucc hnext τ G₀ L₀
+              hinit₀ Jbig hJbig q q₀ a₀ hq hq₀ hq₀Q haq hzero parameters records hfixed hlower
+              (fun j hf hl b => (hdelta j hf (hl.trans (next.castSucc_lt_succ.le.trans hnextlast)) b).trans (min_le_left _ _))
+              (fun j hf hl => hderiv j hf (hl.trans (next.castSucc_lt_succ.le.trans hnextlast)))
+              hfinal₀ (le_min hτΘ hτbound) (incD z) x₀ B
+              ((hB first le_rfl hnext).trans hanchor)
           have hresult := hstepR wR (hmlarge.trans hlargem) hζhalf hupper H first last hle next hnext hnextlast
             JR hJR τ G₀ L₀ hsource₀ hterminal₀ ⟨hτevent.1.le,hτevent.2⟩ q q₀ a₀ hq hqstep haq hzeroR
             s G L hinit (fun j hf hl => hderiv j (hnext.trans hf) hl) hfinal
@@ -988,29 +994,37 @@ private theorem exists_prepared_incoming_window_control
           exact ⟨F,hF,hFmetric,hFzero,hFgram,hFcurv,Q,hQ,hFclose⟩
         · obtain ⟨G₀, L₀, x₀, B, hsource₀, hinit₀, hreg₀, hterminal₀, hpoint₀, hB⟩ :=
             H.exists_incoming_prefix_terminal_anchor first last hle G hinit hτfinal x.val Atrace
-          have hscalarEq : ∀ t y, G₀.flow.scalar t y = G.flow.scalar t y := by
-            intro t y
-            change metricScalarAt (G₀.flow.base.metric t) y = _
-            rw [hsource₀]
-            rfl
+          have hscalarEq : ∀ (t : ℝ) (y : (H.stage last).Carrier), G₀.flow.scalar t y = G.flow.scalar t y :=
+            fun t y => congrArg (fun metric : SmoothRiemannianMetric ThreeModel (H.stage last).Carrier =>
+              metricScalarAt metric y) (hsource₀ t)
           have hfinal₀ : ∀ y : (H.stage last).Carrier, ∀ t ∈ Ioo (H.time last) τ,
               q₀ < G₀.flow.scalar t y →
               |derivWithin (fun v => G₀.flow.scalar v y) (Iic t) t| ≤ C * G₀.flow.scalar t y^2 := by
             intro y t ht hs
             simp only [hscalarEq] at hs ⊢
             exact hfinal y t ⟨ht.1, ht.2.trans hτfinal.2⟩ hs
-          have hprior := ihLarge w hlargeR hlargem hlargeζ H first last hle τ G₀ L₀
-            hinit₀ Jbig hJbig q q₀ a₀ hq hq₀ hq₀Q haq hzero parameters records hfixed hlower
-            (fun j hf hl b => (hdelta j hf hl b).trans (min_le_left _ _)) hderiv
-            hfinal₀ (le_min hτΘ hτbound) (incD z) x₀ B
-            ((hB first le_rfl hle).trans hanchor)
+          have hprior : incomingWindowControl H first last hle τ G₀ L₀ Rflow q hq
+              wR.windowMetric JR (incD z) x₀ P Cstep 1 εtip 2 :=
+            ihLarge w hlargeR hlargem hlargeζ H first last hle τ G₀ L₀
+              hinit₀ Jbig hJbig q q₀ a₀ hq hq₀ hq₀Q haq hzero parameters records hfixed hlower
+              (fun j hf hl b => (hdelta j hf hl b).trans (min_le_left _ _)) hderiv
+              hfinal₀ (le_min hτΘ hτbound) (incD z) x₀ B
+              ((hB first le_rfl hle).trans hanchor)
           have hbudget : 2*C*Cstep*(q*(s-τ)) ≤ 1 := by
-            have hp : 0 < 2*((C : ℝ)+1)*Cstep := by positivity
+            have hp : 0 < 2*((C : ℝ)+1)*Cstep := hcoefPos
             have hd := hremaining.trans ((min_le_right _ _).trans (min_le_right _ _))
             have hh := (le_div_iff₀ hp).mp (show q*(s-τ) ≤ 1/(2*((C : ℝ)+1)*Cstep) from by
               simpa only [one_div] using hd)
-            have hn := mul_nonneg hq.le (sub_nonneg.mpr hτfinal.2.le)
-            nlinarith only [hh, mul_nonneg (show 0 ≤ 2*Cstep by positivity) hn]
+            have hn : 0 ≤ q*(s-τ) := mul_nonneg hq.le (sub_nonneg.mpr hτfinal.2.le)
+            have hcoeff : 2*(C : ℝ)*Cstep ≤ 2*((C : ℝ)+1)*Cstep :=
+              mul_le_mul_of_nonneg_right
+                (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right zero_le_one)
+                  (zero_lt_two : (0 : ℝ) < 2).le) hCstep.le
+            calc
+              2*(C : ℝ)*Cstep*(q*(s-τ)) ≤ (2*((C : ℝ)+1)*Cstep)*(q*(s-τ)) :=
+                mul_le_mul_of_nonneg_right hcoeff hn
+              _ = (q*(s-τ))*(2*((C : ℝ)+1)*Cstep) := mul_comm _ _
+              _ ≤ 1 := hh
           have hresult := incoming_window_control_step_of_final_prefix (ε := ε) (η := η) (N := N) wR H first last hle
             hD hDR hq hCstep (le_max_right _ _) hqstep haq G L hinit G₀ L₀ hsource₀ hterminal₀ hτfinal.2
             JR hzeroR (fun y t ht hs => hfinal y t ⟨hτfinal.1.trans ht.1,ht.2⟩ hs)
@@ -1022,8 +1036,13 @@ private theorem exists_prepared_incoming_window_control
           exact ⟨F,hF,hFmetric,hFzero,hFgram,hFcurv,Q,hQ,hFclose⟩
   obtain ⟨n, hn⟩ := exists_nat_gt (2 * Θ / δ)
   have hlarge : Θ ≤ ((n : ℝ) + 1) * δ / 2 := by
+    apply (le_div_iff₀ (zero_lt_two : (0 : ℝ) < 2)).mpr
     have hh := (div_lt_iff₀ hδ).mp hn
-    nlinarith only [hh, hδ]
+    calc
+      Θ * 2 = 2 * Θ := mul_comm _ _
+      _ ≤ (n : ℝ) * δ := hh.le
+      _ ≤ ((n : ℝ) + 1) * δ :=
+        mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) hδ.le
   exact ⟨P, Cstep, Cbirth, hP, hCstep, hCbirth, @prepared_incoming_control_mono Θ Θ _ P Cstep Cbirth C hlarge (hcontrol n)⟩
 
 theorem exists_uniform_prepared_incoming_cap_window_flow_of_backward_trace

@@ -234,8 +234,7 @@ theorem normalizedGradientRicciSoliton_isometry_classification_of_closed_blowup_
   let : SigmaCompactSpace L.M := L.sigmaCompact
   let : T2Space L.M := L.t2
   let _ : T2Space (TangentBundle I M) := inferInstance
-  change ∀ (Phi : N ≃ₘ⟮J, I⟯ L.M), _
-  intro Phi hPhi
+  refine fun Phi hPhi => ?_
   have hcone : ∀ x : L.M, metricAlgebraicCurvatureTensorAt (L.S.family.metric 0) x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := L.M) :=
     SmoothCGHConverges.curvatureOperator_nonnegative_of_closed_blowup_limit
@@ -244,7 +243,7 @@ theorem normalizedGradientRicciSoliton_isometry_classification_of_closed_blowup_
       algebraicCurvatureOperatorNonnegativeCone (I := J) (M := N) :=
     curvatureOperatorNonnegative_of_pullbackCross (L.S.family.metric 0) h Phi hPhi hcone
   exact normalizedGradientRicciSoliton_isometry_classification_of_nonnegative_of_nonflat
-    hsol hdim hpull hnonflat
+    (I := J) (M := N) (g := h) (f := Fpot) hsol hdim hpull hnonflat
 
 
 theorem normalizedGradientRicciSoliton_isometry_classification_of_closed_blowup_limit_of_orientable

@@ -152,9 +152,9 @@ theorem register_yields_fdcFacts_head_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ →
   obtain ⟨C, hCx⟩ := hchain T hTU'.below_VAL6 R F.family.toLocalChartPacketsC14 hεr0.le hεrε₀
     hΛz x₀
   refine ⟨⟨F, C⟩, hCx, ⟨closedRowsNumerics_of_register_RNUM hT0.below_VAL6 hT0.Nb_eq hT0.cw_eq
-    (by linarith) ⟨F, C⟩⟩, fun B => ⟨fun D => ?_⟩⟩
+    (by linarith only [hεr14]) ⟨F, C⟩⟩, fun B => ⟨fun D => ?_⟩⟩
   -- the register values entering the FDC premises
-  have hεr2 : εr < 1 / 2 := by linarith
+  have hεr2 : εr < 1 / 2 := by linarith only [hεr14]
   have he : R.later.err.co.e₀ ≤ 1 / 1000 := (R.later.e₀_lt.trans_le (min_le_left _ _)).le
   have hwin : ∀ p, firstVolumeScale (M' m).gX p R.later.scale.w / 2 ≤ F.ρ p ∧
       F.ρ p ≤ 2 * firstVolumeScale (M' m).gX p
@@ -179,7 +179,7 @@ theorem register_yields_fdcFacts_head_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ →
     have h1 := R.later.T₀_le_V_VAL6
     have h2 := R.later.Lmax_gt_VAL6
     have h3 := R.later.T₀_pos_VAL6
-    linarith
+    linarith only [hLcT, h1, h2, h3]
   have hσc : R.later.err.co.qe ≤ 1 / 10 ^ 12 := by
     have h1 : R.later.err.co.qe < R.later.circle.θe ^ 2 / 10 ^ 8 :=
       R.later.qe_lt.trans_le ((min_le_left _ _).trans (min_le_left _ _))
@@ -187,8 +187,8 @@ theorem register_yields_fdcFacts_head_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ →
     have h3 := R.later.θe_pos
     have h4 : R.later.circle.θe ^ 2 / 10 ^ 8 ≤ 1 / 10 ^ 12 := by
       rw [div_le_iff₀ (by norm_num)]
-      nlinarith
-    linarith
+      nlinarith only [h2, h3]
+    exact h1.le.trans h4
   -- ZSP05's slim facts for THIS cut choice (every cut choice has them)
   obtain ⟨hSeq, -, hSreg, hScollar, -⟩ :=
     Gaf02ChainEJA.cutChoice_slim_spec_RNUM (P := F.family) C hεr2 D.toCutChoiceOn74

@@ -31,13 +31,12 @@ theorem coefficientSectional_transition_linear {V E : Type*} [NormedAddCommGroup
     coefficientSectional (fun y => (c (L y)).bilinearComp (L : V →L[ℝ] E) (L : V →L[ℝ] E)) x v u =
       coefficientSectional c (L x) (L v) (L u) := by
   have hd : ∀ y : V, fderiv ℝ (L : V → E) y = (L : V →L[ℝ] E) := fun y => L.fderiv
-  have h := coefficientSectional_transition_cross (U := (L : V → E) ⁻¹' W)
+  have hL : ⇑(L : V →L[ℝ] E) = (L : V → E) := rfl
+  simpa only [hd, hL] using coefficientSectional_transition_cross (U := (L : V → E) ⁻¹' W)
     (b := fun y => (c (L y)).bilinearComp (L : V →L[ℝ] E) (L : V →L[ℝ] E)) (Φ := (L : V → E))
     (hW.preimage L.continuous) hW hc hcsymm hcco L.contDiff.contDiffOn (fun _ hy => hy)
     (fun y _ => by rw [hd y]; exact ⟨L, rfl⟩)
     (fun y _ a a' => by rw [hd y]; rfl) hx v u
-  rw [hd x] at h
-  exact h
 
 end DifferentialGeometry.Analysis
 

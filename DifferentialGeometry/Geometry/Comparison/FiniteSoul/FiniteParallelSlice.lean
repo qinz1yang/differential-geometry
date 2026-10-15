@@ -573,6 +573,11 @@ local instance bilinNormedGroupPTsf : NormedAddCommGroup (E →L[ℝ] E →L[ℝ
 local instance bilinNormedSpacePTsf : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
+private theorem projection_neg_eq_of_sub_mem_kernel (Q L : E →L[ℝ] E) (v : E)
+    (h : Q (L (v - Q v)) = 0) : Q (-(L v)) = -(Q.comp L) (Q v) := by
+  rw [map_sub, map_sub, sub_eq_zero] at h
+  simpa only [map_neg, neg_apply, ContinuousLinearMap.comp_apply] using congrArg Neg.neg h
+
 /-- **S3-PT.b** (`2 ≤ r`, slice of order `k ≥ 3`). Along a geodesic arc inside a totally geodesic `C^k`
 slice `Z`, a continuous parallel field tangent to `Z` at time `0` stays tangent to `Z`. Route: in an adapted
 slice chart, total geodesy gives `Γ^⊥(TZ, TZ) = 0` on `Z` (polarization of `x_⊥'' = 0` along tangent
@@ -669,15 +674,7 @@ theorem isParallel_mem_sliceTangent_of_totallyGeodesic
           (geodesicFlow_snd_mem_sliceTangent hr1 g hdom hab hγ (hJ₁ hτ))
       have htan := projection_sliceChristoffelFinite_eq_zero hr1 g hk2 hD htg hA himage hτZ hτc Q
         (fun w hw => (hQ0 w).2 hw) hvelA (hQsub (Y τ))
-      have hsplit : sliceChristoffelFinite g cZ (cZ (g.geodesicFlow p τ).proj)
-          (mfderiv I 𝓘(ℝ, E) cZ (g.geodesicFlow p τ).proj (g.geodesicFlow p τ).snd) (Y τ) =
-          sliceChristoffelFinite g cZ (cZ (g.geodesicFlow p τ).proj)
-            (mfderiv I 𝓘(ℝ, E) cZ (g.geodesicFlow p τ).proj (g.geodesicFlow p τ).snd) (Y τ - Q (Y τ)) +
-          sliceChristoffelFinite g cZ (cZ (g.geodesicFlow p τ).proj)
-            (mfderiv I 𝓘(ℝ, E) cZ (g.geodesicFlow p τ).proj (g.geodesicFlow p τ).snd) (Q (Y τ)) := by
-        rw [← map_add, sub_add_cancel]
-      simp only [hBdef, neg_apply, ContinuousLinearMap.comp_apply, map_neg]
-      rw [hsplit, map_add, htan, zero_add]
+      exact projection_neg_eq_of_sub_mem_kernel Q _ (Y τ) htan
     refine ⟨J, ?_, fun y hy z hz hyT => ?_⟩
     · rw [← hJ]
       exact inter_mem_nhdsWithin _

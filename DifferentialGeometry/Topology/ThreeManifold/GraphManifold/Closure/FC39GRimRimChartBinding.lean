@@ -76,6 +76,91 @@ theorem endCoord_mem_Icc_GRIM (b : Bool) {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) 
   · exact hs
   · exact ⟨by linarith [hs.2], by linarith [hs.1]⟩
 
+private theorem rcb_interval_abs {x d a : ℝ}
+    (hx : x ∈ Ioo (-d) d) (hda : d ≤ a) : |x| < a :=
+  abs_lt.mpr ⟨(neg_le_neg hda).trans_lt hx.1, hx.2.trans_le hda⟩
+
+private theorem rcb_scale_bounds {a d : ℝ} (ha : 0 < a) (had : a ≤ d / 4) :
+    3 * a < d ∧ 2 * a < d := by
+  constructor <;> linarith only [ha, had]
+
+private theorem rcb_radial_lower {a x : ℝ} (ha : 0 < a) (hx : -2 ≤ x) :
+    -(2 * a) ≤ a * x := by
+  calc
+    -(2 * a) = a * (-2) := by rw [mul_neg, mul_comm]
+    _ ≤ a * x := mul_le_mul_of_nonneg_left hx ha.le
+
+private theorem rcb_radial_pos {a d x : ℝ}
+    (ha : 0 < a) (had : a ≤ d / 4) (hd : d < 1) (hx : -2 ≤ x) :
+    0 < 1 + a * x := by
+  calc
+    0 < 1 - 2 * a := sub_pos.mpr ((rcb_scale_bounds ha had).2.trans hd)
+    _ ≤ 1 + a * x := by
+      simpa only [sub_eq_add_neg] using add_le_add (le_refl (1 : ℝ)) (rcb_radial_lower ha hx)
+
+private theorem rcb_widen_Icc {x : ℝ} (hx : x ∈ Icc (-2 : ℝ) 2) : x ∈ Icc (-3 : ℝ) 3 :=
+  ⟨(by norm_num : (-3 : ℝ) ≤ -2).trans hx.1,
+    hx.2.trans (by norm_num : (2 : ℝ) ≤ 3)⟩
+
+private theorem rcb_target_of_projection (Pr : FC39PreparedV2 W E)
+    (κ : PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) (𝓡 2) (ℝ × ℝ) Pr.rows.circle.Base ∞)
+    (χ : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) W.model
+      (Circle × (ℝ × ℝ)) W.Carrier ∞)
+    (hκs : κ.source = rimBox 3)
+    (hχs : ∀ p, p ∈ χ.source ↔ p.2 ∈ rimBox 2)
+    (hχproj : ∀ p : Circle × (ℝ × ℝ), p.2 ∈ rimBox 2 →
+      ∃ hx : χ p ∈ Pr.rows.circle.domain, Pr.rows.circle.proj ⟨χ p, hx⟩ = κ p.2) :
+    χ.target = Pr.rows.circle.tube (κ '' rimBox 2) := by
+  classical
+  have h23 : ∀ v : ℝ × ℝ, v ∈ rimBox 2 → v ∈ rimBox 3 := fun v hv =>
+    ⟨hv.1.trans (by norm_num), hv.2.trans (by norm_num)⟩
+  apply Subset.antisymm
+  · intro x hx
+    have hsrc : χ.symm x ∈ χ.source := χ.toPartialEquiv.map_target hx
+    have hxeq : χ (χ.symm x) = x := χ.toPartialEquiv.right_inv hx
+    have hv2 := (hχs _).mp hsrc
+    obtain ⟨hxd, hpr⟩ := hχproj _ hv2
+    refine ⟨⟨χ (χ.symm x), hxd⟩, ?_, hxeq⟩
+    rw [mem_preimage, hpr]
+    exact mem_image_of_mem κ hv2
+  · rintro _ ⟨y, ⟨v, hv, hyv⟩, rfl⟩
+    have hsrcv : ∀ θ : Circle, (θ, v) ∈ χ.source := fun θ => (hχs _).mpr hv
+    have hcont : Continuous (fun θ : Circle => χ (θ, v)) :=
+      χ.contMDiffOn.continuousOn.comp_continuous (continuous_id.prodMk continuous_const) hsrcv
+    have hfib : range (fun θ : Circle => χ (θ, v)) ⊆ Pr.rows.circle.fibre (κ v) := by
+      rintro _ ⟨θ, rfl⟩
+      obtain ⟨hxd, hpr⟩ := hχproj (θ, v) hv
+      exact ⟨⟨_, hxd⟩, by rw [mem_preimage, hpr]; rfl, rfl⟩
+    have hTf : Pr.rows.circle.fibre (κ v) ∩ χ.target ⊆ range (fun θ : Circle => χ (θ, v)) := by
+      rintro x ⟨⟨x', hx', hx'e⟩, hxT⟩
+      have hsrc : χ.symm x ∈ χ.source := χ.toPartialEquiv.map_target hxT
+      have hxeq : χ (χ.symm x) = x := χ.toPartialEquiv.right_inv hxT
+      have hv2 := (hχs _).mp hsrc
+      obtain ⟨hxd, hpr⟩ := hχproj _ hv2
+      have hpx : Pr.rows.circle.proj ⟨χ (χ.symm x), hxd⟩ = κ v := by
+        have h1 : (⟨χ (χ.symm x), hxd⟩ : Pr.rows.circle.domain) = x' :=
+          Subtype.ext (hxeq.trans hx'e.symm)
+        rw [h1]
+        exact hx'
+      have hvv : (χ.symm x).2 = v := by
+        refine κ.toPartialEquiv.injOn ?_ ?_ (hpr.symm.trans hpx)
+        · rw [hκs]
+          exact h23 _ hv2
+        · rw [hκs]
+          exact h23 _ hv
+      refine ⟨(χ.symm x).1, ?_⟩
+      change χ ((χ.symm x).1, v) = x
+      rw [← hvv]
+      exact hxeq
+    have hrange := Pr.rows.circle.range_eq_fibre_GRIM (fun θ : Circle => χ (θ, v)) hcont hfib
+      χ.open_target (by rintro _ ⟨θ, rfl⟩; exact χ.toPartialEquiv.map_source (hsrcv θ)) hTf
+    have hmem : (y : W.Carrier) ∈ Pr.rows.circle.fibre (κ v) := ⟨y, by
+      rw [mem_preimage, mem_singleton_iff]; exact hyv.symm, rfl⟩
+    rw [← hrange] at hmem
+    obtain ⟨θ, hθ⟩ := hmem
+    rw [← hθ]
+    exact χ.toPartialEquiv.map_source (hsrcv θ)
+
 section PerEnd
 
 variable {Y : Type*} [TopologicalSpace Y] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) Y]
@@ -181,7 +266,7 @@ theorem FC39PreparedV2.exists_endRimChart_GRIM (Pr : FC39PreparedV2 W E)
     intro θ
     have hw : 1 - δ < ‖((circleRimPoint θ : ClosedCell 2) : EuclideanSpace ℝ (Fin 2))‖ := by
       rw [mem_diskRim_iff.mp (circleRimPoint_mem_diskRim θ)]
-      linarith only [hδ0]
+      exact sub_lt_self 1 hδ0
     obtain ⟨hCw, hHmw⟩ := hHmC (circleRimPoint θ) (iccEnd b) hw
     rw [hHmw, hFdef]
     have hpol : rimPolar_GRIM 1 (θ, 0) =
@@ -216,7 +301,7 @@ theorem FC39PreparedV2.exists_endRimChart_GRIM (Pr : FC39PreparedV2 W E)
       (fun q => (j (F q) : W.Carrier)) (θ, ((0 : ℝ), endCoord b 0)) ∈
         Pr.rows.circle.tube (Pr.rows.labelledTubes.base e) := by
     intro θ
-    refine ⟨⟨by rw [abs_zero, one_mul]; exact hδ0, hwin0 0 (by rw [abs_zero]; linarith only [hε])⟩, ?_⟩
+    refine ⟨⟨by rw [abs_zero, one_mul]; exact hδ0, hwin0 0 (by rw [abs_zero]; exact div_pos hε (by norm_num))⟩, ?_⟩
     exact hfibTube (hrimFib ▸ hcentralRim θ)
   obtain ⟨η, hη, hbox⟩ := exists_tube_box_GRIM (fun q => (j (F q) : W.Carrier)) hΩF hFcont hTo
     ((0 : ℝ), endCoord b 0) hz₀
@@ -231,7 +316,7 @@ theorem FC39PreparedV2.exists_endRimChart_GRIM (Pr : FC39PreparedV2 W E)
     rw [← hy'e, hxe, h1]
   -- (3) the end profile
   set δ₀ : ℝ := min η (ε / 2) with hδ₀def
-  have hδ₀ : 0 < δ₀ := lt_min hη (by linarith only [hε])
+  have hδ₀ : 0 < δ₀ := lt_min hη (div_pos hε (by norm_num))
   have hδ₀η : δ₀ ≤ η := min_le_left _ _
   have hδ₀ε : δ₀ ≤ ε / 2 := min_le_right _ _
   set γ : ℝ → Pr.rows.edge.Base :=
@@ -244,7 +329,7 @@ theorem FC39PreparedV2.exists_endRimChart_GRIM (Pr : FC39PreparedV2 W E)
       contMDiff_const.prodMk
         ((contDiff_const.prodMk (contDiff_endCoord_comp_GRIM contDiff_id b)).contMDiff)
     exact (Pr.rows.edge.proj_smooth.comp hj).comp_contMDiffOn (hFsm.comp hc.contMDiffOn
-      fun s hs => hγΩ s (abs_lt.mpr ⟨by linarith only [hs.1, hδ₀ε], by linarith only [hs.2, hδ₀ε]⟩))
+      fun s hs => hγΩ s (rcb_interval_abs hs hδ₀ε))
   have hγ0 : γ 0 = e.1 := hcentralProj 1
   have hφγ : ∀ s, |s| < ε / 2 → φ (γ s) = endCoord b s := fun s hs =>
     (hFval _ (hγΩ s hs).1 (hγΩ s hs).2).1
@@ -277,17 +362,17 @@ theorem FC39PreparedV2.exists_endRimChart_GRIM (Pr : FC39PreparedV2 W E)
     filter_upwards [hm] with s hs
     have hsδ : s < δ₀ := lt_of_lt_of_le hs.2 (min_le_left _ _)
     have hs1 : s < 1 := lt_of_lt_of_le hs.2 (min_le_right _ _)
-    have hsε : |s| < ε / 2 := by rw [abs_of_pos hs.1]; linarith only [hsδ, hδ₀ε]
+    have hsε : |s| < ε / 2 := by rw [abs_of_pos hs.1]; exact hsδ.trans_le hδ₀ε
     set x := j (F ((1 : Circle), ((0 : ℝ), endCoord b s))) with hx
     -- in the raw tube
     have hxT : (x : W.Carrier) ∈ Pr.rows.circle.tube (Pr.rows.labelledTubes.base e) :=
       (hbox 1 0 (endCoord b s) (by rw [sub_zero, abs_zero]; exact hη)
-        (by rw [endCoord_sub_zero_GRIM, abs_of_pos hs.1]; linarith only [hsδ, hδ₀η])).2
+        (by rw [endCoord_sub_zero_GRIM, abs_of_pos hs.1]; exact hsδ.trans_le hδ₀η)).2
     -- on the vertical face of the component
     have hxlev : Pr.rows.edge.height x = Pr.rows.edge.level := by
       have h := (hFval _ (hγΩ s hsε).1 (hγΩ s hsε).2).2
       simp only [neg_zero] at h
-      linarith only [h]
+      exact (sub_eq_zero.mp h).symm
     have hIcc : endCoord b s ∈ Icc (0 : ℝ) 1 := endCoord_mem_Icc_GRIM b ⟨hs.1.le, hs1.le⟩
     have hxproj : Pr.rows.edge.proj x = Pr.rows.edgeModels.intervalBase i ⟨endCoord b s, hIcc⟩ :=
       hφinj (hjV _) (hrange (mem_range_self _)) (by rw [hφβ]; exact hφγ s hsε)
@@ -310,26 +395,33 @@ theorem FC39PreparedV2.exists_endRimChart_GRIM (Pr : FC39PreparedV2 W E)
   obtain ⟨l₁, hl₁, hprof⟩ := exists_endProfile_of_curve_GRIM (N := Pr.rows.edge.Base) Ud.isOpen hUd
     (by rw [hγ0]; exact hUde) hδ₀ hγsm hV hφ (by rw [hγ0, he1]; exact hrange (mem_range_self _))
     ha (fun s hs => by
-      rw [hφγ s (abs_lt.mpr ⟨by linarith only [hs.1, hδ₀ε], by linarith only [hs.2, hδ₀ε]⟩), endCoord_affine_GRIM])
+      rw [hφγ s (rcb_interval_abs hs hδ₀ε), endCoord_affine_GRIM])
     (by rw [hγ0]; exact Pr.rows.labelledTubes.descended_regular e) hdγ0 hpos hδ₀
   -- (4) the corner chart
   obtain ⟨l₂, hl₂, hcorner⟩ := Pr.exists_cornerChartScale_GRIM safe e
   -- (5) the scale, frozen LAST (D62-3 (e))
   set lam : ℝ := min (min l₁ l₂) (min (δ / 4) (η / 4)) with hlamdef
-  have hlam : 0 < lam := lt_min (lt_min hl₁ hl₂) (lt_min (by linarith only [hδ0]) (by linarith only [hη]))
+  have hlam : 0 < lam := lt_min (lt_min hl₁ hl₂) (lt_min (div_pos hδ0 (by norm_num)) (div_pos hη (by norm_num)))
   have hlam1 : lam ≤ l₁ := (min_le_left _ _).trans (min_le_left _ _)
   have hlam2 : lam ≤ l₂ := (min_le_left _ _).trans (min_le_right _ _)
   have hlamδ : lam ≤ δ / 4 := (min_le_right _ _).trans (min_le_left _ _)
   have hlamη : lam ≤ η / 4 := (min_le_right _ _).trans (min_le_right _ _)
   obtain ⟨τ, hτc, hτ0, hτy⟩ := hprof lam hlam hlam1
   obtain ⟨κ, hκs, hκv, hκch, hκ0, hκt, hκbox, hκnf, hκoth⟩ := hcorner lam hlam hlam2
+  have hscaleδ : 3 * lam < δ ∧ 2 * lam < δ := rcb_scale_bounds hlam hlamδ
+  have hscaleη : 3 * lam < η := (rcb_scale_bounds hlam hlamη).1
+  have hτabs : ∀ y ∈ Icc (-3 : ℝ) 3, |τ y| < δ₀ := by
+    intro y hy
+    exact abs_lt.mpr
+      ⟨by linarith only [(hτy y hy).2.2.1, hδ₀],
+        by linarith only [(hτy y hy).2.2.2, hδ₀]⟩
   -- (6) the scaled rim parametrization
   have hτw : ∀ y ∈ Icc (-3 : ℝ) 3, endCoord b (τ y) ∈ Ioo (-(ε / 2)) (1 + ε / 2) := fun y hy =>
-    hwin0 _ (abs_lt.mpr ⟨by linarith only [(hτy y hy).2.2.1, hδ₀ε, hδ₀], by linarith only [(hτy y hy).2.2.2, hδ₀ε, hδ₀]⟩)
+    hwin0 _ ((hτabs y hy).trans_le hδ₀ε)
   obtain ⟨hGsm, hGinj, hGimm, hGval⟩ :=
     rimParamReparam_props_GRIM (P := fun y : Y => φ (Pr.rows.edge.proj (j y)))
       (B := fun y : Y => Pr.rows.edge.level - Pr.rows.edge.height (j y)) hg Fl hFl hFlP hFlB C
-      hδ1 hδr hC hCinj hCimm hCP hCU hlam (by linarith only [hlamδ, hδ0]) hτc (fun y hy => (hτy y hy).2.1) b hτw
+      hδ1 hδr hC hCinj hCimm hCP hCU hlam hscaleδ.1 hτc (fun y hy => (hτy y hy).2.1) b hτw
   set G := rimParam_GRIM Fl C 1 ∘ rimReparam_GRIM lam τ b with hGdef
   have hIcc3 : ∀ p : Circle × (ℝ × ℝ), p.2 ∈ rimBox 3 → p.2.2 ∈ Icc (-3 : ℝ) 3 := fun p hp =>
     ⟨(abs_lt.mp hp.2).1.le, (abs_lt.mp hp.2).2.le⟩
@@ -340,20 +432,26 @@ theorem FC39PreparedV2.exists_endRimChart_GRIM (Pr : FC39PreparedV2 W E)
     have hy := hτy _ (hIcc3 p hp)
     refine (hbox p.1 (lam * p.2.1) (endCoord b (τ p.2.2)) ?_ ?_).2
     · rw [sub_zero, abs_mul, abs_of_pos hlam]
-      nlinarith only [hp.1, abs_nonneg p.2.1, hlam, hlamη, hη]
+      calc
+        lam * |p.2.1| < lam * 3 := mul_lt_mul_of_pos_left hp.1 hlam
+        _ = 3 * lam := mul_comm _ _
+        _ < η := hscaleη
     · rw [endCoord_sub_zero_GRIM]
-      exact abs_lt.mpr ⟨by linarith only [hy.2.2.1, hδ₀η, hδ₀], by linarith only [hy.2.2.2, hδ₀η, hδ₀]⟩
+      exact (hτabs _ (hIcc3 p hp)).trans_le hδ₀η
   have hGh : ∀ p : Circle × (ℝ × ℝ), p.2 ∈ rimBox 3 →
       Pr.rows.edge.height (j (G p)) - Pr.rows.edge.level = lam * p.2.1 := by
     intro p hp
     have h := (hGval p hp).2
-    linarith only [h]
+    calc
+      Pr.rows.edge.height (j (G p)) - Pr.rows.edge.level =
+          -(Pr.rows.edge.level - Pr.rows.edge.height (j (G p))) := (neg_sub _ _).symm
+      _ = lam * p.2.1 := by rw [h, neg_neg]
   have hGres : ∀ p : Circle × (ℝ × ℝ), p.2 ∈ rimBox 3 →
       Pr.rows.slim.residualFn (Pr.rows.junctions.horizontal e) (j (G p)) = lam * p.2.2 := by
     intro p hp
     have hy := hτy _ (hIcc3 p hp)
     have hτε : |τ p.2.2| < ε / 2 :=
-      abs_lt.mpr ⟨by linarith only [hy.2.2.1, hδ₀ε, hδ₀], by linarith only [hy.2.2.2, hδ₀ε, hδ₀]⟩
+      (hτabs _ (hIcc3 p hp)).trans_le hδ₀ε
     have hproj : Pr.rows.edge.proj (j (G p)) = γ (τ p.2.2) :=
       hφinj (hjV _) (hjV _) (by rw [(hGval p hp).1, hφγ _ hτε])
     rw [hdesc _ (hGtube p hp), hproj]
@@ -369,7 +467,7 @@ theorem FC39PreparedV2.exists_endRimChart_GRIM (Pr : FC39PreparedV2 W E)
     rfl
   -- (8) the rim chart
   have h23 : ∀ v : ℝ × ℝ, v ∈ rimBox 2 → v ∈ rimBox 3 := fun v hv =>
-    ⟨by linarith only [hv.1], by linarith only [hv.2]⟩
+    ⟨hv.1.trans (by norm_num), hv.2.trans (by norm_num)⟩
   obtain ⟨χ, hχs, hχv⟩ := exists_rimChart_of_param_GRIM ι hιs G
     (hGsm.mono fun p hp => h23 p.2 hp) (hGinj.mono fun p hp => h23 p.2 hp)
     (fun p hp => hGimm p (h23 p.2 hp))
@@ -391,53 +489,8 @@ theorem FC39PreparedV2.exists_endRimChart_GRIM (Pr : FC39PreparedV2 W E)
     rw [h1]
     exact hpr
   -- target_full (D62-3 (g))
-  have htarget : χ.target = Pr.rows.circle.tube (κ '' rimBox 2) := by
-    apply Subset.antisymm
-    · intro x hx
-      have hsrc : χ.symm x ∈ χ.source := χ.toPartialEquiv.map_target hx
-      have hxeq : χ (χ.symm x) = x := χ.toPartialEquiv.right_inv hx
-      have hv2 := (hχs _).mp hsrc
-      obtain ⟨hxd, hpr⟩ := hχproj _ hv2
-      refine ⟨⟨χ (χ.symm x), hxd⟩, ?_, hxeq⟩
-      rw [mem_preimage, hpr]
-      exact mem_image_of_mem κ hv2
-    · rintro _ ⟨y, ⟨v, hv, hyv⟩, rfl⟩
-      have hsrcv : ∀ θ : Circle, (θ, v) ∈ χ.source := fun θ => (hχs _).mpr hv
-      have hcont : Continuous (fun θ : Circle => χ (θ, v)) :=
-        χ.contMDiffOn.continuousOn.comp_continuous (continuous_id.prodMk continuous_const) hsrcv
-      have hfib : range (fun θ : Circle => χ (θ, v)) ⊆ Pr.rows.circle.fibre (κ v) := by
-        rintro _ ⟨θ, rfl⟩
-        obtain ⟨hxd, hpr⟩ := hχproj (θ, v) hv
-        exact ⟨⟨_, hxd⟩, by rw [mem_preimage, hpr]; rfl, rfl⟩
-      have hTf : Pr.rows.circle.fibre (κ v) ∩ χ.target ⊆ range (fun θ : Circle => χ (θ, v)) := by
-        rintro x ⟨⟨x', hx', hx'e⟩, hxT⟩
-        have hsrc : χ.symm x ∈ χ.source := χ.toPartialEquiv.map_target hxT
-        have hxeq : χ (χ.symm x) = x := χ.toPartialEquiv.right_inv hxT
-        have hv2 := (hχs _).mp hsrc
-        obtain ⟨hxd, hpr⟩ := hχproj _ hv2
-        have hpx : Pr.rows.circle.proj ⟨χ (χ.symm x), hxd⟩ = κ v := by
-          have h1 : (⟨χ (χ.symm x), hxd⟩ : Pr.rows.circle.domain) = x' :=
-            Subtype.ext (hxeq.trans hx'e.symm)
-          rw [h1]
-          exact hx'
-        have hvv : (χ.symm x).2 = v := by
-          refine κ.toPartialEquiv.injOn ?_ ?_ (hpr.symm.trans hpx)
-          · rw [hκs]
-            exact h23 _ hv2
-          · rw [hκs]
-            exact h23 _ hv
-        refine ⟨(χ.symm x).1, ?_⟩
-        change χ ((χ.symm x).1, v) = x
-        rw [← hvv]
-        exact hxeq
-      have hrange := Pr.rows.circle.range_eq_fibre_GRIM (fun θ : Circle => χ (θ, v)) hcont hfib
-        χ.open_target (by rintro _ ⟨θ, rfl⟩; exact χ.toPartialEquiv.map_source (hsrcv θ)) hTf
-      have hmem : (y : W.Carrier) ∈ Pr.rows.circle.fibre (κ v) := ⟨y, by
-        rw [mem_preimage, mem_singleton_iff]; exact hyv.symm, rfl⟩
-      rw [← hrange] at hmem
-      obtain ⟨θ, hθ⟩ := hmem
-      rw [← hθ]
-      exact χ.toPartialEquiv.map_source (hsrcv θ)
+  have htarget : χ.target = Pr.rows.circle.tube (κ '' rimBox 2) :=
+    rcb_target_of_projection Pr κ χ hκs hχs hχproj
   -- the central circle
   have hχ0 : ∀ θ : Circle, χ (θ, (0, 0)) = H.map (circleRimPoint θ, iccEnd b) := by
     intro θ
@@ -456,20 +509,25 @@ theorem FC39PreparedV2.exists_endRimChart_GRIM (Pr : FC39PreparedV2 W E)
     refine ⟨2, by norm_num, le_rfl, LinearIsometryEquiv.refl ℝ (EuclideanSpace ℝ (Fin 2)),
       fun x => 1 + lam * x, τ, contDiff_const.add (contDiff_const.mul contDiff_id), hτc,
       by simp, hτ0, fun x hx => ⟨?_, ?_⟩,
-      fun y hy => (hτy y ⟨by linarith only [hy.1], by linarith only [hy.2]⟩).2.1, ?_⟩
-    · nlinarith only [hx.1, hlam, hlamδ, hδ1]
+      fun y hy => (hτy y (rcb_widen_Icc ⟨(by norm_num : (-2 : ℝ) ≤ 0).trans hy.1, hy.2.le⟩)).2.1, ?_⟩
+    · exact rcb_radial_pos hlam hlamδ hδ1 hx.1.le
     · have hd : HasDerivAt (fun x : ℝ => 1 + lam * x) (lam * 1) x :=
         ((hasDerivAt_id x).const_mul lam).const_add 1
       rw [hd.deriv, mul_one]
       exact hlam
     · intro θ x y w t hx hx' hy hy' hw ht
       have hxy : (x, y) ∈ rimBox 2 :=
-        ⟨abs_lt.mpr ⟨hx, by linarith only [hx']⟩, abs_lt.mpr ⟨by linarith only [hy], hy'⟩⟩
-      have hρ : 0 < 1 + lam * x := by nlinarith only [hx, hlam, hlamδ, hδ1]
+        ⟨abs_lt.mpr ⟨hx, hx'.trans_lt (by norm_num)⟩, abs_lt.mpr ⟨(by norm_num : (-2 : ℝ) < 0).trans_le hy, hy'⟩⟩
+      have hρ : 0 < 1 + lam * x := rcb_radial_pos hlam hlamδ hδ1 hx.le
       have hnw : ‖(w : EuclideanSpace ℝ (Fin 2))‖ = 1 + lam * x := by
         rw [hw, norm_smul, LinearIsometryEquiv.coe_refl, id_eq, hplane, mul_one,
           Real.norm_of_nonneg hρ.le]
-      obtain ⟨hCw, hHmw⟩ := hHmC w t (by rw [hnw]; nlinarith only [hx, hlam, hlamδ, hδ0])
+      obtain ⟨hCw, hHmw⟩ := hHmC w t (by
+        rw [hnw]
+        calc
+          1 - δ < 1 - 2 * lam := sub_lt_sub_left hscaleδ.2 1
+          _ ≤ 1 + lam * x := by
+            simpa only [sub_eq_add_neg] using add_le_add (le_refl (1 : ℝ)) (rcb_radial_lower hlam hx.le))
       have hpol : rimPolar_GRIM 1 (θ, lam * x) = (w : EuclideanSpace ℝ (Fin 2)) := by
         rw [hw]
         simp [rimPolar_GRIM]
@@ -484,8 +542,7 @@ theorem FC39PreparedV2.exists_endRimChart_GRIM (Pr : FC39PreparedV2 W E)
       rw [hχj (θ, (x, y)) hxy, hHm, hG]
   -- the closure lies in the safe tube (D62-3 (i))
   have hbox2 : ∀ v ∈ Icc (-2 : ℝ) 2 ×ˢ Icc (-2 : ℝ) 2, |v.1| ≤ 3 ∧ |v.2| ≤ 3 := fun v hv =>
-    ⟨abs_le.mpr ⟨by linarith only [hv.1.1], by linarith only [hv.1.2]⟩,
-      abs_le.mpr ⟨by linarith only [hv.2.1], by linarith only [hv.2.2]⟩⟩
+    ⟨abs_le.mpr (rcb_widen_Icc hv.1), abs_le.mpr (rcb_widen_Icc hv.2)⟩
   have hclos : closure χ.target ⊆ safe.corner e := by
     set K2 : Set Pr.rows.circle.Base :=
       (fun v : ℝ × ℝ => (Pr.rows.labelledTubes.chart e).toPartialEquiv.symm (lam • v)) ''
@@ -501,8 +558,8 @@ theorem FC39PreparedV2.exists_endRimChart_GRIM (Pr : FC39PreparedV2 W E)
       rw [htarget]
       apply Pr.rows.circle.tube_mono_GSAFE
       rintro _ ⟨v, hv, rfl⟩
-      refine ⟨v, ⟨⟨by linarith only [(abs_lt.mp hv.1).1], by linarith only [(abs_lt.mp hv.1).2]⟩,
-        ⟨by linarith only [(abs_lt.mp hv.2).1], by linarith only [(abs_lt.mp hv.2).2]⟩⟩, (hκv v).symm⟩
+      exact ⟨v, ⟨⟨(abs_lt.mp hv.1).1.le, (abs_lt.mp hv.1).2.le⟩,
+        ⟨(abs_lt.mp hv.2).1.le, (abs_lt.mp hv.2).2.le⟩⟩, (hκv v).symm⟩
     have hsub2 : Pr.rows.circle.tube K2 ⊆ safe.corner e := by
       apply Pr.rows.circle.tube_mono_GSAFE
       rintro _ ⟨v, hv, rfl⟩

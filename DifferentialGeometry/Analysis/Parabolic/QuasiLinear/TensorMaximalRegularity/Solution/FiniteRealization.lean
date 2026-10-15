@@ -49,15 +49,16 @@ theorem contDiff_and_continuousOn_iteratedDeriv_duhamel_realization
       intro i
       exact tensorHsInclusion_trans_apply (g := g) (r := 0) (s := 0)
         hnR hnR_add_one (w t i)
-    rw [hcomp, hwlo t ht]
-    exact h
+    exact hcomp.trans ((congrArg J (hwlo t ht)).trans h)
   have hf (t : ℝ) (ht : t ∈ Icc 0 T) : f t = fun x : ℝ =>
       scalarH1PiToContinuous g (P (f₀ + w t)) (x : AddCircle (1 : ℝ)) := by
-    funext x
-    simp only [f, map_add P f₀ (w t), hlow t ht]
+    exact congrArg (fun v => fun x : ℝ =>
+      scalarH1PiToContinuous g v (x : AddCircle (1 : ℝ)))
+        ((congrArg (fun v => P f₀ + v) (hlow t ht).symm).trans
+          (map_add P f₀ (w t)).symm)
   constructor
   · intro t ht
-    simpa only [hf t ht] using
+    exact (hf t ht).symm ▸
       (AddCircle.contDiff_scalarH1PiToContinuous g n (f₀ + w t))
   · have htime : ContinuousOn (fun t : ℝ => f₀ + w t) (Icc 0 T) :=
       continuousOn_const.add hw

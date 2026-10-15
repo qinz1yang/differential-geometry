@@ -169,18 +169,11 @@ variable {D : BoundaryAugmentedData S S.emptySlots_BIF}
   (hc : ∀ st, S.stageCentres_BIF st = ∅) (hF : Continuous S.boundaryOriginalMap)
 
 /-- **Inhabitant**: the empty set is a slim cut of the empty v2 bases. -/
-theorem emptySlimCut_BIFc : BoundarySlimCut_BIFc (C.emptyBasesV2_BIFc hc hF) ∅ where
-  subset_base := empty_subset _
-  isCompact := isCompact_empty
-  slabs_subset := by
-    rw [S.slimSlabs_eq_empty_BIF (hc 2)]
-    simp only [image_empty, empty_subset]
-  faces_subset := by
-    change C.stageMap 2 '' (frontier _ ∩ ∅) ⊆ _
-    simp only [inter_empty, image_empty, empty_subset]
-  piece_regular := by
-    change closure (interior ((∅ : Set W.Carrier) ∩ _)) = (∅ : Set W.Carrier) ∩ _
-    simp only [empty_inter, interior_empty, closure_empty]
+theorem emptySlimCut_BIFc : BoundarySlimCut_BIFc (C.emptyBasesV2_BIFc hc hF) ∅ := by
+  have hK : (C.emptySlimChoiceV2_BIFc hc hF).K₃ = ∅ := by
+    change (⋃ k : Fin 0, _) = ∅
+    exact iUnion_of_empty _
+  exact hK ▸ (C.emptySlimChoiceV2_BIFc hc hF).slimCut_BIFc
 
 /-- **Inhabitant**: no chart interval, for any graph atlas of the (empty) slim base. -/
 def emptySlimChartIntervals_BIFc {ι : Type*}

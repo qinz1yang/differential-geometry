@@ -66,6 +66,9 @@ private theorem term_g0Term_operatorField_abs_le_jetProduct
   classical
   set a : ℕ := n / 2 with ha_def
   set b : ℕ := n - n / 2 with hb_def
+  have hab : a + b = n := by omega
+  have hjet := termJet_jetProduct_le (I := I) (M := M) g₀ n (2 * b + 1) (2 * a + 2)
+    (by omega) (by omega) (by omega)
   obtain ⟨CfL, hCfL_nn, hCfL⟩ := termJet_iteratedCovGrad_iterL_le (I := I) (M := M) g₀ 2 b
   obtain ⟨CfR, hCfR_nn, hCfR⟩ := termJet_iteratedCovGrad_iterL_le (I := I) (M := M) g₀ 2 a
   obtain ⟨CfG, hCfG_nn, hCfG⟩ :=
@@ -76,11 +79,9 @@ private theorem term_g0Term_operatorField_abs_le_jetProduct
   · set GT : SmoothCcTensor g₀ 0 (2 + 0) :=
       operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) Gf
         (covGrad (I := I) (M := M) g₀ 0 2 u₀)
-      with hGT_def
     have hsym := oneMinusConnLapSmoothIter_l2Inner_sym_split (I := I) (M := M) g₀ 0 2 a b u₀ GT
-    have hab : a + b = n := by omega
     rw [hab] at hsym
-    rw [hsym]
+    refine (congrArg abs hsym).le.trans ?_
     have hL : ‖oneMinusConnLapSmoothIter (I := I) g₀ 0 2 b u₀‖ ≤
         CfL 0 * ∑ q ∈ Finset.range (2 * b + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 q u₀‖ := by
       have h := hCfL 0 u₀
@@ -99,11 +100,10 @@ private theorem term_g0Term_operatorField_abs_le_jetProduct
         intro q hqmem
         rw [Finset.mem_range] at hqmem
         have hstep := hCfG q (covGrad (I := I) (M := M) g₀ 0 2 u₀)
-        rw [← hGT_def] at hstep
         refine le_trans hstep ?_
         refine mul_le_mul_of_nonneg_left ?_ (hCfG_nn q)
         refine le_trans (termJet_jetSum_mono (I := I) (M := M) g₀ (2 + 1)
-          (show q + 1 ≤ 2 * a + 1 by omega) (covGrad (I := I) (M := M) g₀ 0 2 u₀)) ?_
+          (Nat.succ_le_of_lt hqmem) (covGrad (I := I) (M := M) g₀ 0 2 u₀)) ?_
         exact termJet_jetSum_covGrad_le (I := I) (M := M) g₀ 2 (2 * a + 1) u₀
       refine le_trans (Finset.sum_le_sum hq) ?_
       rw [← Finset.sum_mul]
@@ -132,8 +132,7 @@ private theorem term_g0Term_operatorField_abs_le_jetProduct
             ((∑ j ∈ Finset.range (n + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) *
               (∑ j ∈ Finset.range (n + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖)) := by
           refine mul_le_mul_of_nonneg_left ?_ ?_
-          · exact termJet_jetProduct_le (I := I) (M := M) g₀ n (2 * b + 1) (2 * a + 2)
-              (by omega) (by omega) (by omega) u₀
+          · exact hjet u₀
           · exact mul_nonneg (hCfL_nn 0)
               (mul_nonneg (hCfR_nn 0) (Finset.sum_nonneg (fun q _ => hCfG_nn q)))
 

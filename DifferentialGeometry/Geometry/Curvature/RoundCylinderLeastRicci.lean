@@ -36,6 +36,21 @@ private theorem axis_inner_pos_of_small_error
   have hl := (abs_le.mp hcs).1
   linarith only [hl, hε]
 
+private theorem axis_distance_bound_of_telescoping_triangle
+    {V : Type*} [AddCommGroup V] {q : V → ℝ} {w e v : V} {ε : ℝ}
+    (ht : q ((w - e) + (e - v)) ≤ q (w - e) + q (e - v))
+    (hb : q (w - e) ≤ 92352 * ε) (hc : q (e - v) ≤ 2 * ε) :
+    q (w - v) ≤ 92354 * ε := by
+  rw [sub_add_sub_cancel] at ht
+  exact axis_distance_bound_of_triangle ht hb hc
+
+private theorem axis_inner_pos_of_unit_cauchy_schwarz
+    {ε a b c d : ℝ} (hε : ε < 1 / 200000)
+    (hcs : |b| ≤ Real.sqrt c * d) (hb : b = a - 1) (hc : c = 1)
+    (hd : d ≤ 92354 * ε) : 0 < a := by
+  rw [hb, hc, Real.sqrt_one, one_mul] at hcs
+  exact axis_inner_pos_of_small_error hε (hcs.trans hd)
+
 set_option backward.isDefEq.respectTransparency false in
 theorem exists_least_ricci_direction_on_roundCylinder
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -81,16 +96,14 @@ theorem exists_least_ricci_direction_on_roundCylinder
     let a : TangentSpace IC x := w - e
     let b : TangentSpace IC x := e - v
     have ht := sqrt_inner_add_le gRef x a b
-    dsimp only [a, b] at ht
-    rw [sub_add_sub_cancel] at ht
-    exact axis_distance_bound_of_triangle ht hrefdist heclose
+    exact axis_distance_bound_of_telescoping_triangle
+      (q := fun z : TangentSpace IC x => Real.sqrt (gRef.inner x z z)) ht hrefdist heclose
   have hpos : 0 < gRef.inner x v w := by
     have hcs := abs_metric_inner_le_sqrt_metric_quadratic gRef x v (w - v)
-    have hinner : gRef.inner x v (w - v) = gRef.inner x v w - 1 := by
-      rw [map_sub, hv]
-    rw [hinner, hv, Real.sqrt_one, one_mul] at hcs
-    have hcs' : |gRef.inner x v w - 1| ≤ 92354 * ε := hcs.trans hclose
-    exact axis_inner_pos_of_small_error hε hcs'
+    have hinner : gRef.inner x v (w - v) = gRef.inner x v w - 1 :=
+      (map_sub (gRef.inner x v) w v).trans
+        (congrArg (fun t : ℝ => gRef.inner x v w - t) hv)
+    exact axis_inner_pos_of_unit_cauchy_schwarz hε hcs hinner hv hclose
   refine ⟨μ, w, hw, heig, hmin, hμ, hspace, ?_, hclose⟩
   exact (cylinderMetric_axis_inner gS x w) ▸ hpos
 

@@ -283,6 +283,41 @@ theorem exists_branch_deck_analytic_inverse_gauge
       (hanalytic 0 (mem_ball_self (half_pos hR))) hgerm hv0 hDv0
 
 
+private theorem branch_two_lower_coefficients_bound
+    (a b s t : ℝ) {M T : ℝ} (ha : |a| ≤ M) (hb : |b| ≤ M)
+    (hst : |s| + |t| ≤ T) : |a - s| + |b - t| ≤ 2 * M + T := by
+  calc
+    _ ≤ (|a| + |s|) + (|b| + |t|) := add_le_add (abs_sub _ _) (abs_sub _ _)
+    _ = (|a| + |b|) + (|s| + |t|) := add_add_add_comm _ _ _ _
+    _ ≤ (M + M) + T := add_le_add (add_le_add ha hb) hst
+    _ = 2 * M + T := congrArg (fun x : ℝ => x + T) (two_mul M).symm
+
+private theorem branch_two_lower_vectors_bound
+    (A : ℂ →L[ℝ] ℂ) (a : Fin 2 → ℝ) (J : ℝ) {M C D : ℝ}
+    (hA : ‖A‖ ≤ M) (hJ : ‖J‖ ≤ C) (hab : |a 0| + |a 1| ≤ D)
+    (hM : 0 ≤ M) (hC : 0 ≤ C) :
+    ‖J • (∑ j : Fin 2, a j • A ((![1, Complex.I] : Fin 2 → ℂ) j))‖ ≤
+      C * (D * M) := by
+  simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+  have h1 : ‖A 1‖ ≤ M := by
+    have hh : ‖A 1‖ ≤ ‖A‖ := by
+      simpa only [norm_one, mul_one] using A.le_opNorm (1 : ℂ)
+    exact hh.trans hA
+  have hI : ‖A Complex.I‖ ≤ M := by
+    have hh : ‖A Complex.I‖ ≤ ‖A‖ := by
+      simpa only [Complex.norm_I, mul_one] using A.le_opNorm Complex.I
+    exact hh.trans hA
+  rw [norm_smul]
+  apply mul_le_mul hJ _ (norm_nonneg _) hC
+  calc
+    ‖a 0 • A 1 + a 1 • A Complex.I‖ ≤ |a 0| * ‖A 1‖ + |a 1| * ‖A Complex.I‖ := by
+      simpa only [norm_smul, Real.norm_eq_abs] using norm_add_le (a 0 • A 1) (a 1 • A Complex.I)
+    _ ≤ |a 0| * M + |a 1| * M :=
+      add_le_add (mul_le_mul_of_nonneg_left h1 (abs_nonneg _))
+        (mul_le_mul_of_nonneg_left hI (abs_nonneg _))
+    _ = (|a 0| + |a 1|) * M := (add_mul _ _ _).symm
+    _ ≤ D * M := mul_le_mul_of_nonneg_right hab hM
+
 /-- The literal determinant-normalized lower fields in a supplied C1 principal
 chart are measurable and bounded on a smaller centered ball. The original
 coefficient fields and this exact chart are preserved. The column-divergence
@@ -374,40 +409,13 @@ theorem exists_bounded_branch_isothermal_lower_fields
       have hnonneg : (0 : ℝ) ≤ |T y 0| + |T y 1| :=
         add_nonneg (abs_nonneg (T y 0)) (abs_nonneg (T y 1))
       simpa only [Real.norm_eq_abs, abs_of_nonneg hnonneg] using hCT y hyc
-    have hdsum : |d (e.symm y) 0| + |d (e.symm y) 1| ≤ 2 * b₀ + CT := by
-      have h0 : |d (e.symm y) 0| ≤ |beta (e.symm y) 0| + |T y 0| := abs_sub _ _
-      have h1 : |d (e.symm y) 1| ≤ |beta (e.symm y) 1| + |T y 1| := abs_sub _ _
-      calc
-        _ ≤ (|beta (e.symm y) 0| + |T y 0|) +
-            (|beta (e.symm y) 1| + |T y 1|) := add_le_add h0 h1
-        _ = (|beta (e.symm y) 0| + |beta (e.symm y) 1|) +
-            (|T y 0| + |T y 1|) := add_add_add_comm _ _ _ _
-        _ ≤ (b₀ + b₀) + CT :=
-          add_le_add (add_le_add (hbetaBound _ hys 0) (hbetaBound _ hys 1)) hTsum
-        _ = 2 * b₀ + CT := congrArg (fun t : ℝ => t + CT) (two_mul b₀).symm
-    have hE1 : ‖E y 1‖ ≤ CE := by
-      have hh : ‖E y 1‖ ≤ ‖E y‖ := by
-        simpa only [norm_one, mul_one] using (E y).le_opNorm (1 : ℂ)
-      exact hh.trans (hCE y hyc)
-    have hEI : ‖E y Complex.I‖ ≤ CE := by
-      have hh : ‖E y Complex.I‖ ≤ ‖E y‖ := by
-        simpa only [Complex.norm_I, mul_one] using (E y).le_opNorm Complex.I
-      exact hh.trans (hCE y hyc)
-    have hsum : ‖∑ j : Fin 2, d (e.symm y) j • E y ((![1, Complex.I] : Fin 2 → ℂ) j)‖ ≤
-        (2 * b₀ + CT) * CE := by
-      simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
-      calc
-        _ ≤ |d (e.symm y) 0| * ‖E y 1‖ + |d (e.symm y) 1| * ‖E y Complex.I‖ := by
-          simpa only [norm_smul, Real.norm_eq_abs] using norm_add_le
-            (d (e.symm y) 0 • E y 1) (d (e.symm y) 1 • E y Complex.I)
-        _ ≤ |d (e.symm y) 0| * CE + |d (e.symm y) 1| * CE :=
-          add_le_add (mul_le_mul_of_nonneg_left hE1 (abs_nonneg _))
-            (mul_le_mul_of_nonneg_left hEI (abs_nonneg _))
-        _ = (|d (e.symm y) 0| + |d (e.symm y) 1|) * CE := (add_mul _ _ _).symm
-        _ ≤ (2 * b₀ + CT) * CE := mul_le_mul_of_nonneg_right hdsum hCE0
-    change ‖J y • (∑ j : Fin 2, d (e.symm y) j • E y ((![1, Complex.I] : Fin 2 → ℂ) j))‖ ≤ B₀
-    rw [norm_smul]
-    exact mul_le_mul (hCJ y hyc) hsum (norm_nonneg _) hCJ0
+    have hdsum : |d (e.symm y) 0| + |d (e.symm y) 1| ≤ 2 * b₀ + CT :=
+      branch_two_lower_coefficients_bound _ _ _ _
+        (hbetaBound _ hys 0) (hbetaBound _ hys 1) hTsum
+    change ‖J y • (∑ j : Fin 2, d (e.symm y) j • E y ((![1, Complex.I] : Fin 2 → ℂ) j))‖ ≤
+      CJ * ((2 * b₀ + CT) * CE)
+    exact branch_two_lower_vectors_bound (E y) (d (e.symm y)) (J y)
+      (hCE y hyc) (hCJ y hyc) hdsum hCE0 hCJ0
   · intro y hy
     have hys := e.map_target (hballT hy)
     have hJy : |J y| ≤ CJ := by simpa only [Real.norm_eq_abs] using hCJ y (ball_subset_closedBall hy)

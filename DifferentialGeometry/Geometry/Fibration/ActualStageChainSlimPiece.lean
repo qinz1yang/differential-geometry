@@ -68,6 +68,139 @@ variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
   {P : LocalChartPacketsC14Z X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
+private theorem slimPiece_topological_spec_ZSP35
+    {A B : Type*} [TopologicalSpace A] [CompactSpace A]
+    [TopologicalSpace B] [T2Space B] {I : Type*}
+    (f : A → B) (Z : Set A) (U D F Kb : Set B) (faces : I → Set A)
+    (hf : Continuous f) (hUo : IsOpen (f ⁻¹' U))
+    (hrelOpen : ∀ {W : Set A}, W ⊆ f ⁻¹' U → IsOpen W →
+      ∃ O, IsOpen O ∧ O ∩ U = f '' W)
+    (hsat : (interior Z)ᶜ ∩ f ⁻¹' U = f ⁻¹' U ∩ f ⁻¹' D)
+    (hDU : D ⊆ U) (hDimage : D ⊆ range f)
+    (hfront : frontier Z = ⋃ k, faces k)
+    (hfacePoints : ∀ k x, x ∈ faces k → f x ∈ U → f x ∈ F)
+    (hfibre : ∀ k x, x ∈ faces k → f x ∈ U → f ⁻¹' {f x} = faces k)
+    (hKc : IsCompact Kb) (hKB : Kb ⊆ U)
+    (hFK : F ⊆ Subtype.val '' interior (Subtype.val ⁻¹' Kb : Set U))
+    (hDreg : Kb ∩ D ⊆ closure (Subtype.val '' interior
+      (Subtype.val ⁻¹' (Kb ∩ D) : Set U))) :
+    f ⁻¹' (Kb ∩ D) = (interior Z)ᶜ ∩ f ⁻¹' Kb ∧
+    IsCompact (f ⁻¹' (Kb ∩ D)) ∧
+    closure (interior (f ⁻¹' (Kb ∩ D))) = f ⁻¹' (Kb ∩ D) ∧
+    f '' (f ⁻¹' (Kb ∩ D)) = Kb ∩ D ∧
+    f ⁻¹' (Kb ∩ D) ∩ frontier (interior Z)ᶜ ⊆
+      Subtype.val '' interior (Subtype.val ⁻¹' (f ⁻¹' (Kb ∩ D)) :
+        Set ↥(interior Z)ᶜ) ∧
+    f ⁻¹' (Kb ∩ D) ∩ frontier Z =
+      ⋃ k ∈ {k : I | (faces k ∩ f ⁻¹' (Kb ∩ D)).Nonempty}, faces k ∧
+    (let M₁ : Set A := (interior Z)ᶜ
+     let M₂ : Set A := M₁ \ Subtype.val '' interior
+       (Subtype.val ⁻¹' (f ⁻¹' (Kb ∩ D)) : Set M₁)
+     IsCompact M₂ ∧ Z ∪ f ⁻¹' (Kb ∩ D) ∪ M₂ = univ ∧
+      frontier M₂ = (frontier M₁ \ f ⁻¹' (Kb ∩ D)) ∪
+        (frontier (f ⁻¹' (Kb ∩ D)) \ frontier M₁) ∧
+      Disjoint (frontier M₁ \ f ⁻¹' (Kb ∩ D))
+        (frontier (f ⁻¹' (Kb ∩ D)) \ frontier M₁) ∧
+      f ⁻¹' (Kb ∩ D) ∩ M₂ = frontier (f ⁻¹' (Kb ∩ D)) \ frontier M₁ ∧
+      Disjoint (interior Z) (interior (f ⁻¹' (Kb ∩ D))) ∧
+      Disjoint (interior (f ⁻¹' (Kb ∩ D))) (interior M₂) ∧
+      Disjoint (interior Z) (interior M₂)) := by
+  have hSeq : f ⁻¹' (Kb ∩ D) = (interior Z)ᶜ ∩ f ⁻¹' Kb := by
+    ext y
+    constructor
+    · rintro ⟨hyK, hyD⟩
+      have hy : y ∈ f ⁻¹' U ∩ f ⁻¹' D := ⟨hDU hyD, hyD⟩
+      rw [← hsat] at hy
+      exact ⟨hy.1, hyK⟩
+    · rintro ⟨hyM, hyK⟩
+      have hy : y ∈ (interior Z)ᶜ ∩ f ⁻¹' U := ⟨hyM, hKB hyK⟩
+      rw [hsat] at hy
+      exact ⟨hyK, hy.2⟩
+  have hSM : f ⁻¹' (Kb ∩ D) ⊆ (interior Z)ᶜ := by
+    rw [hSeq]
+    exact inter_subset_left
+  have hScl : IsClosed (f ⁻¹' (Kb ∩ D)) := by
+    rw [hSeq]
+    exact isOpen_interior.isClosed_compl.inter (hKc.isClosed.preimage hf)
+  have hSc : IsCompact (f ⁻¹' (Kb ∩ D)) := hScl.isCompact
+  have hSreg : f ⁻¹' (Kb ∩ D) ⊆ closure (interior (f ⁻¹' (Kb ∩ D))) := by
+    intro x hx
+    rw [_root_.mem_closure_iff]
+    intro N hN hxN
+    have hxU : f x ∈ U := hDU hx.2
+    obtain ⟨O, hO, hOB⟩ := hrelOpen
+      (W := N ∩ f ⁻¹' U) inter_subset_right (hN.inter hUo)
+    have hxO : f x ∈ O ∩ U := by
+      rw [hOB]
+      exact ⟨x, ⟨hxN, hxU⟩, rfl⟩
+    obtain ⟨w', hw'O, hw'I⟩ := _root_.mem_closure_iff.mp (hDreg hx) O hO hxO.1
+    obtain ⟨hw'U, O', hO', hw'O', hO'D⟩ :=
+      DifferentialGeometry.Topology.mem_image_interior_preimage_val_iff.mp hw'I
+    have hw' : w' ∈ O ∩ U := ⟨hw'O, hw'U⟩
+    rw [hOB] at hw'
+    obtain ⟨y, ⟨hyN, hyU⟩, rfl⟩ := hw'
+    refine ⟨y, hyN, ?_⟩
+    rw [mem_interior]
+    exact ⟨f ⁻¹' U ∩ f ⁻¹' O', fun z hz => hO'D ⟨hz.2, hz.1⟩,
+      hUo.inter (hO'.preimage hf), hyU, hw'O'⟩
+  have hreg : closure (interior (f ⁻¹' (Kb ∩ D))) = f ⁻¹' (Kb ∩ D) :=
+    Subset.antisymm (closure_minimal interior_subset hScl) hSreg
+  have hfrM : frontier (interior Z)ᶜ ⊆ frontier Z := by
+    rw [frontier_compl]
+    exact frontier_interior_subset
+  have hcollar : f ⁻¹' (Kb ∩ D) ∩ frontier (interior Z)ᶜ ⊆
+      Subtype.val '' interior (Subtype.val ⁻¹' (f ⁻¹' (Kb ∩ D)) :
+        Set ↥(interior Z)ᶜ) := by
+    rintro x ⟨hxS, hxF⟩
+    have hxZ := hfrM hxF
+    rw [hfront] at hxZ
+    obtain ⟨k, hk⟩ := mem_iUnion.mp hxZ
+    have hxU : f x ∈ U := hDU hxS.2
+    obtain ⟨-, O, hO, hxO, hOK⟩ :=
+      DifferentialGeometry.Topology.mem_image_interior_preimage_val_iff.mp
+        (hFK (hfacePoints k x hk hxU))
+    refine DifferentialGeometry.Topology.mem_image_interior_preimage_val_iff.mpr
+      ⟨hSM hxS, f ⁻¹' U ∩ f ⁻¹' O, hUo.inter (hO.preimage hf),
+        ⟨hxU, hxO⟩, fun y hy => ?_⟩
+    rw [hSeq]
+    exact ⟨hy.2, hOK ⟨hy.1.2, hy.1.1⟩⟩
+  have himg : f '' (f ⁻¹' (Kb ∩ D)) = Kb ∩ D := by
+    refine Subset.antisymm (image_preimage_subset _ _) ?_
+    rintro w ⟨hwK, hwD⟩
+    obtain ⟨p, hpw⟩ := hDimage hwD
+    refine ⟨p, ?_, hpw⟩
+    change f p ∈ Kb ∩ D
+    rw [hpw]
+    exact ⟨hwK, hwD⟩
+  have hfaces : f ⁻¹' (Kb ∩ D) ∩ frontier Z =
+      ⋃ k ∈ {k : I | (faces k ∩ f ⁻¹' (Kb ∩ D)).Nonempty}, faces k := by
+    ext x
+    constructor
+    · rintro ⟨hxS, hxZ⟩
+      rw [hfront] at hxZ
+      obtain ⟨k, hk⟩ := mem_iUnion.mp hxZ
+      exact mem_iUnion₂.mpr ⟨k, ⟨x, hk, hxS⟩, hk⟩
+    · intro hx
+      obtain ⟨k, ⟨p, hpF, hpS⟩, hxk⟩ := mem_iUnion₂.mp hx
+      have hpU : f p ∈ U := hDU hpS.2
+      have hxp : f x = f p := by
+        have : x ∈ f ⁻¹' {f p} := by
+          rw [hfibre k p hpF hpU]
+          exact hxk
+        exact this
+      refine ⟨?_, ?_⟩
+      · change f x ∈ Kb ∩ D
+        rw [hxp]
+        exact hpS
+      · rw [hfront]
+        exact mem_iUnion.mpr ⟨k, hxk⟩
+  obtain ⟨-, hcov, hfr2, hdisj, hshared, hd1, hd2, hd3⟩ :=
+    DifferentialGeometry.Topology.relative_interior_removal Z (f ⁻¹' (Kb ∩ D))
+      hSM hreg hcollar
+  exact ⟨hSeq, hSc, hreg, himg, hcollar, hfaces,
+    DifferentialGeometry.Topology.isCompact_relative_interior_removal _ _,
+    hcov, hfr2, hdisj, hshared, hd1, hd2, hd3⟩
+
 /-- **The slim piece over a compact base domain and ZSP05's remainder** (B:6553–6595, 6597–6640):
 for a compact `Kb ⊆ Bs` containing the face set `F₃` in its relative interior and meeting `C₃` in a
 regular set, `M^slim = f⁻¹(Kb ∩ C₃)` equals `M₁ ∩ f⁻¹(Kb)`, is compact and regular closed, maps onto
@@ -105,123 +238,23 @@ theorem slimPiece_spec_ZSP35
       Disjoint (interior (C.slimPiece_ZSP35 Kb)) (interior M₂) ∧
       Disjoint (interior C.zeroUnion_ZSP35) (interior M₂)) := by
   obtain ⟨hsatEq, hC3B, -, -, -⟩ := C.zsp03_slim_saturated_ZSP35 hεr
-  have hfc := C.continuous_slimMap_ZSP35
-  have hUo := C.isOpen_slimSource_ZSP35
   have hclk : ∀ k : P.zero.finite_centres.toFinset,
       IsClosed (zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E) := fun k =>
     (C.toGaf02ChainE.zsp02_domain_ZSP35 hεr k).1.isClosed
   obtain ⟨-, hfrU⟩ := frontier_disjoint_iUnion_ZSP35
     (fun k : P.zero.finite_centres.toFinset => zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E)
     hclk (fun k k' hkk => C.toGaf02ChainE.zsp02_disjoint_ZSP35 hεr hkk)
-  -- `M^slim = M₁ ∩ f⁻¹(Kb)`
-  have hSeq : C.slimPiece_ZSP35 Kb = (interior C.zeroUnion_ZSP35)ᶜ ∩ C.slimMap_ZSP35 ⁻¹' Kb := by
-    ext y
-    constructor
-    · rintro ⟨hyK, hyC⟩
-      have hy : y ∈ C.slimMap_ZSP35 ⁻¹' C.slimBs_ZSP35 ∩ C.slimMap_ZSP35 ⁻¹' C.slimC3_ZSP35 :=
-        ⟨hC3B hyC, hyC⟩
-      rw [← hsatEq] at hy
-      exact ⟨hy.1, hyK⟩
-    · rintro ⟨hyM, hyK⟩
-      have hy : y ∈ (interior C.zeroUnion_ZSP35)ᶜ ∩ C.slimMap_ZSP35 ⁻¹' C.slimBs_ZSP35 :=
-        ⟨hyM, hKB hyK⟩
-      rw [hsatEq] at hy
-      exact ⟨hyK, hy.2⟩
-  have hSM : C.slimPiece_ZSP35 Kb ⊆ (interior C.zeroUnion_ZSP35)ᶜ := by
-    rw [hSeq]
-    exact inter_subset_left
-  -- compactness: a closed subset of the compact carrier
-  have hScl : IsClosed (C.slimPiece_ZSP35 Kb) := by
-    rw [hSeq]
-    exact isOpen_interior.isClosed_compl.inter (hKc.isClosed.preimage hfc)
-  have hSc : IsCompact (C.slimPiece_ZSP35 Kb) := hScl.isCompact
-  -- regularity: `f|U` open and `Kb ∩ C₃` regular in `Bs`
-  have hSreg : C.slimPiece_ZSP35 Kb ⊆ closure (interior (C.slimPiece_ZSP35 Kb)) := by
-    intro x hx
-    rw [_root_.mem_closure_iff]
-    intro N hN hxN
-    have hxU : C.slimMap_ZSP35 x ∈ C.slimBs_ZSP35 := hC3B hx.2
-    obtain ⟨O, hO, hOB⟩ := C.slim_relOpen_ZSP35 (W := N ∩ C.slimMap_ZSP35 ⁻¹' C.slimBs_ZSP35)
-      inter_subset_right (hN.inter hUo)
-    have hxO : C.slimMap_ZSP35 x ∈ O ∩ C.slimBs_ZSP35 := by
-      rw [hOB]
-      exact ⟨x, ⟨hxN, hxU⟩, rfl⟩
-    obtain ⟨w', hw'O, hw'I⟩ := _root_.mem_closure_iff.mp (hDreg hx) O hO hxO.1
-    obtain ⟨hw'B, O', hO', hw'O', hO'D⟩ :=
-      DifferentialGeometry.Topology.mem_image_interior_preimage_val_iff.mp hw'I
-    have hw' : w' ∈ O ∩ C.slimBs_ZSP35 := ⟨hw'O, hw'B⟩
-    rw [hOB] at hw'
-    obtain ⟨y, ⟨hyN, hyU⟩, rfl⟩ := hw'
-    refine ⟨y, hyN, ?_⟩
-    rw [mem_interior]
-    exact ⟨C.slimMap_ZSP35 ⁻¹' C.slimBs_ZSP35 ∩ C.slimMap_ZSP35 ⁻¹' O',
-      fun z hz => hO'D ⟨hz.2, hz.1⟩, hUo.inter (hO'.preimage hfc), hyU, hw'O'⟩
-  have hreg : closure (interior (C.slimPiece_ZSP35 Kb)) = C.slimPiece_ZSP35 Kb :=
-    Subset.antisymm (closure_minimal interior_subset hScl) hSreg
-  -- a frontier point of `M₁` is a zero-face point
-  have hfrM : frontier (interior C.zeroUnion_ZSP35)ᶜ ⊆ frontier C.zeroUnion_ZSP35 := by
-    rw [frontier_compl]
-    exact frontier_interior_subset
-  -- the relative collar along `∂M₁`
-  have hcollar : C.slimPiece_ZSP35 Kb ∩ frontier (interior C.zeroUnion_ZSP35)ᶜ ⊆
-      Subtype.val '' interior (Subtype.val ⁻¹' C.slimPiece_ZSP35 Kb :
-        Set ↥(interior C.zeroUnion_ZSP35)ᶜ) := by
-    rintro x ⟨hxS, hxF⟩
-    have hxZ := hfrM hxF
-    rw [Gaf02ChainE.zeroUnion_ZSP35, hfrU] at hxZ
-    obtain ⟨k, hk⟩ := mem_iUnion.mp hxZ
-    have hxU : C.slimMap_ZSP35 x ∈ C.slimBs_ZSP35 := hC3B hxS.2
-    have hxF3 : C.slimMap_ZSP35 x ∈ C.slimFacePoints_ZSP35 :=
-      mem_iUnion.mpr ⟨k, x, ⟨hk, hxU⟩, rfl⟩
-    obtain ⟨-, O, hO, hxO, hOK⟩ :=
-      DifferentialGeometry.Topology.mem_image_interior_preimage_val_iff.mp (hFK hxF3)
-    refine DifferentialGeometry.Topology.mem_image_interior_preimage_val_iff.mpr
-      ⟨hSM hxS, C.slimMap_ZSP35 ⁻¹' C.slimBs_ZSP35 ∩ C.slimMap_ZSP35 ⁻¹' O,
-        hUo.inter (hO.preimage hfc), ⟨hxU, hxO⟩, fun y hy => ?_⟩
-    rw [hSeq]
-    exact ⟨hy.2, hOK ⟨hy.1.2, hy.1.1⟩⟩
-  -- the image
-  have himg : C.slimMap_ZSP35 '' C.slimPiece_ZSP35 Kb = Kb ∩ C.slimC3_ZSP35 := by
-    refine Subset.antisymm (image_preimage_subset _ _) ?_
-    rintro w ⟨hwK, hwC⟩
-    obtain ⟨p, -, hpw⟩ := id hwC
-    refine ⟨p, ?_, hpw⟩
-    change C.slimMap_ZSP35 p ∈ Kb ∩ C.slimC3_ZSP35
-    rw [hpw]
-    exact ⟨hwK, hwC⟩
-  -- whole zero faces
-  have hfaces : C.slimPiece_ZSP35 Kb ∩ frontier C.zeroUnion_ZSP35 =
-      ⋃ k ∈ {k : P.zero.finite_centres.toFinset |
-          (frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E) ∩
-            C.slimPiece_ZSP35 Kb).Nonempty},
-        frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E) := by
-    ext x
-    constructor
-    · rintro ⟨hxS, hxZ⟩
-      rw [Gaf02ChainE.zeroUnion_ZSP35, hfrU] at hxZ
-      obtain ⟨k, hk⟩ := mem_iUnion.mp hxZ
-      exact mem_iUnion₂.mpr ⟨k, ⟨x, hk, hxS⟩, hk⟩
-    · intro hx
-      obtain ⟨k, ⟨p, hpF, hpS⟩, hxk⟩ := mem_iUnion₂.mp hx
-      have hpU : C.slimMap_ZSP35 p ∈ C.slimBs_ZSP35 := hC3B hpS.2
-      have hfib := C.zsp03_slim_face_fibre_ZSP35 hεr k hpF hpU
-      have hxp : C.slimMap_ZSP35 x = C.slimMap_ZSP35 p := by
-        have : x ∈ C.slimMap_ZSP35 ⁻¹' {C.slimMap_ZSP35 p} := by
-          rw [hfib]
-          exact hxk
-        exact this
-      refine ⟨?_, ?_⟩
-      · change C.slimMap_ZSP35 x ∈ Kb ∩ C.slimC3_ZSP35
-        rw [hxp]
-        exact hpS
-      · rw [Gaf02ChainE.zeroUnion_ZSP35, hfrU]
-        exact mem_iUnion.mpr ⟨k, hxk⟩
-  obtain ⟨-, hcov, hfr2, hdisj, hshared, hd1, hd2, hd3⟩ :=
-    DifferentialGeometry.Topology.relative_interior_removal C.zeroUnion_ZSP35
-      (C.slimPiece_ZSP35 Kb) hSM hreg hcollar
-  exact ⟨hSeq, hSc, hreg, himg, hcollar, hfaces,
-    DifferentialGeometry.Topology.isCompact_relative_interior_removal _ _, hcov, hfr2, hdisj,
-    hshared, hd1, hd2, hd3⟩
+  exact slimPiece_topological_spec_ZSP35 C.slimMap_ZSP35 C.zeroUnion_ZSP35
+    C.slimBs_ZSP35 C.slimC3_ZSP35 C.slimFacePoints_ZSP35 Kb
+    (fun k : P.zero.finite_centres.toFinset =>
+      frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E))
+    C.continuous_slimMap_ZSP35 C.isOpen_slimSource_ZSP35
+    (fun {W} hW hWo => C.slim_relOpen_ZSP35 (W := W) hW hWo) hsatEq hC3B
+    (by rintro w ⟨p, -, hpw⟩; exact ⟨p, hpw⟩)
+    hfrU
+    (fun k x hx hxU => mem_iUnion.mpr ⟨k, x, ⟨hx, hxU⟩, rfl⟩)
+    (fun k x hx hxU => C.zsp03_slim_face_fibre_ZSP35 hεr k hx hxU)
+    hKc hKB hFK hDreg
 
 /-- **ZSP04, closed binding of the shared `K₃` kernel** (B:6531–6595, D74-9): on the final family,
 there is a compact smooth one-dimensional domain `K₃ ⊆ Bs` — finitely many smooth regular arcs AND

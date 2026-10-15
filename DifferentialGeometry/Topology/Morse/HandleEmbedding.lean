@@ -586,6 +586,26 @@ private def cocoreChartEquiv {m k : ℕ} (hk : k ≤ m + 1)
       Module.finrank_pi]
     omega)).toContinuousLinearEquiv
 
+private theorem linearChart_mem_maximalAtlas
+    {E Q : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup Q] [NormedSpace ℝ Q]
+    {X : Type} [TopologicalSpace X] [ChartedSpace E X]
+    [IsManifold 𝓘(ℝ, E) ∞ X]
+    (e : OpenPartialHomeomorph X Q) (L : Q ≃L[ℝ] E)
+    (he : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, Q) ∞ e e.source)
+    (he' : ContMDiffOn 𝓘(ℝ, Q) 𝓘(ℝ, E) ∞ e.symm e.target) :
+    e.trans L.toHomeomorph.toOpenPartialHomeomorph ∈
+      IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ X := by
+  apply OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
+  · change ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (L ∘ e) _
+    simpa only [OpenPartialHomeomorph.trans_source,
+      Homeomorph.toOpenPartialHomeomorph_source, Set.preimage_univ, Set.inter_univ] using
+      L.contDiff.contMDiff.comp_contMDiffOn he
+  · change ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (e.symm ∘ L.symm) _
+    apply he'.comp L.symm.contDiff.contMDiff.contMDiffOn
+    intro z hz
+    exact hz.2
+
 theorem isSmoothEmbedding_cocoreAttachingEmbedding {m k : ℕ} (hk : k ≤ m + 1)
     (c ε r : ℝ) {H : Type} [TopologicalSpace H] {M : Type} [TopologicalSpace M]
     [ChartedSpace H M]
@@ -625,19 +645,15 @@ theorem isSmoothEmbedding_cocoreAttachingEmbedding {m k : ℕ} (hk : k ≤ m + 1
   let e := cocoreLevelChart hk c ε r data (-p.1) b hε hr hb' (f₀ p)
   let L := cocoreChartEquiv hk
   let ψ := e.trans L.toHomeomorph.toOpenPartialHomeomorph
-  have hsource : ψ.source = e.source := by simp [ψ]
+  have hsource : ψ.source = e.source := by
+    simp only [ψ, OpenPartialHomeomorph.trans_source,
+      Homeomorph.toOpenPartialHomeomorph_source, Set.preimage_univ, Set.inter_univ]
   have hψ : ψ ∈ IsManifold.maximalAtlas 𝓘(ℝ, MorseModel m) ∞
       (LevelSetSpace f (c - ε)) := by
-    apply ψ.mem_maximalAtlas_of_contMDiffOn
-    · change ContMDiffOn 𝓘(ℝ, MorseModel m) 𝓘(ℝ, MorseModel m) ∞ (L ∘ e) ψ.source
-      rw [hsource]
-      exact L.contDiff.contMDiff.comp_contMDiffOn
-        (contMDiffOn_cocoreLevelChartForward hk c ε r data (-p.1) b hf hreg hε hb)
-    · change ContMDiffOn 𝓘(ℝ, MorseModel m) 𝓘(ℝ, MorseModel m) ∞ (e.symm ∘ L.symm) ψ.target
-      apply (contMDiffOn_cocoreLevelChartInverse hk c ε r data (-p.1) b
-        hf hreg hε hb' (f₀ p)).comp L.symm.contDiff.contMDiff.contMDiffOn
-      intro z hz
-      exact hz.2
+    exact linearChart_mem_maximalAtlas e L
+      (contMDiffOn_cocoreLevelChartForward hk c ε r data (-p.1) b hf hreg hε hb)
+      (contMDiffOn_cocoreLevelChartInverse hk c ε r data (-p.1) b
+        hf hreg hε hb' (f₀ p))
   have hvalue : ∀ q : AttachingRegion k (m + 1 - k), ψ (f₀ q) = L ((d.extend Iatt) q) := by
     intro q
     change L (cocoreLevelChartForward hk c ε r data (-p.1) b (f₀ q)) = _

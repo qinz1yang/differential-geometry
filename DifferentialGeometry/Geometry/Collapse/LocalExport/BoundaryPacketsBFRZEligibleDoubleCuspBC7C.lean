@@ -306,60 +306,70 @@ theorem lc88_boundary_packets_BFRZ_eligible_doubleCusp_BC7C
               Disjoint (⋃ z, ⋃ hz : z ∈ F.zero.centres,
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius)
                 (⋃ i, tsupport (P.toBoundaryCollarPacket.block i)))) := by
-  exact (exists_doubleCusp_standing_sequence_ratio_INST K).elim fun A hA =>
-    ⟨A, hA.1,
-      (lc88_boundary_packets_BFRZ_eligible_BC7C K hK A (fun w _ _ => hA.1 w)).elim
-        fun δ2 t1 =>
-          t1.2.elim fun a₂ t2 =>
-            ⟨δ2, t1.1, a₂, t2.1, fun γ hγ hγ1 =>
-              (t2.2 γ hγ hγ1).elim fun β₀ t3 =>
-                ⟨β₀, t3.1, t3.2.1, fun βc γc hβc hβγ hγc hγc1 =>
-                  (t3.2.2 βc γc hβc hβγ hγc hγc1).elim fun σ₀ t4 =>
-                    t4.2.elim fun Δ₀ t5 =>
-                      ⟨σ₀, t4.1, Δ₀, t5.1,
-                        fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ =>
-                          (t5.2 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ).elim fun τ₀ t6 =>
-                            t6.2.elim fun bc₀ t7 =>
-                              ⟨τ₀, t6.1, bc₀, t7.1,
-                                fun σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 s b' s'
-                                    i1 i2 i3 i4 i5 i6 i7 i8 =>
-                                  (t7.2 σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 s b' s'
-                                    i1 i2 i3 i4 i5 i6 i7 i8).elim fun a₀ t8 =>
-                                      t8.elim fun b₁ t9 =>
-                                        ⟨a₀, b₁, t9.1, t9.2.1,
-                                          fun σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6 =>
-                                            (t9.2.2 σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6).elim
-                                              fun w₀ t10 =>
-                                                ⟨w₀, t10.1, fun w hw hww hwc =>
-                                                  (t10.2 w hw hww hwc).elim fun bd₀ t11 =>
-                                                    ⟨bd₀, t11.1,
-                                                      fun b hb l1 l2 l3 l4 l5 σs vs m1 m2 m3 =>
-                                                        (t11.2 b hb l1 l2 l3 l4 l5 σs vs
-                                                          m1 m2 m3).elim fun b₀ t12 =>
-                                                            ⟨b₀, t12.1,
-                                                              fun β hβ2 hβ1 hβ1b hβ11 hβ3 ζ cap
-                                                                  hζ1 hζ2 hcap =>
-                                                                (t12.2 β hβ2 hβ1 hβ1b hβ11 hβ3
-                                                                  ζ cap hζ1 hζ2 hcap).elim
-                                                                    fun εr t13 =>
-                                                                      t13.elim fun δ' t14 =>
-                                                                        t14.elim fun Λ' t15 =>
-                                                                          ⟨εr, δ', Λ', t15.1,
-                                                                            t15.2.1, t15.2.2.1,
-                                                                            t15.2.2.2.1,
-                                                                            t15.2.2.2.2.1,
-                                                                            fun T hT hTΛ e he he1
-                                                                                δ₀ hδ₀ hδ₀S =>
-                                                                              (hA.2 δ₀ hδ₀).elim
-                                                                                fun W tW =>
-                                                                                  tW.elim
-                                                                                    fun hW tG =>
-                                                                                      tG.elim
-                                                                                        fun g tB =>
-                                                                                          tB.elim
-                                                                                            fun B ht =>
-                                                                                              letI : ∀ n, ConnectedSpace (W n).Carrier := hW
-                                                                                              ⟨W, hW, g, B, ht.1, ht.2.1, ht.2.2,
-                                                                                                t15.2.2.2.2.2 T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S W g B ht.2.1 ht.2.2⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩
+  refine Exists.imp ?_ (exists_doubleCusp_standing_sequence_ratio_INST K)
+  intro A hA
+  refine ⟨hA.1, ?_⟩
+  refine Exists.imp ?_ (lc88_boundary_packets_BFRZ_eligible_BC7C K hK A (fun w _ _ => hA.1 w))
+  intro δ2 t1
+  refine ⟨t1.1, ?_⟩
+  refine Exists.imp ?_ t1.2
+  intro a₂ t2
+  refine ⟨t2.1, ?_⟩
+  intro γ hγ hγ1
+  refine Exists.imp ?_ (t2.2 γ hγ hγ1)
+  intro β₀ t3
+  refine ⟨t3.1, t3.2.1, ?_⟩
+  intro βc γc hβc hβγ hγc hγc1
+  refine Exists.imp ?_ (t3.2.2 βc γc hβc hβγ hγc hγc1)
+  intro σ₀ t4
+  refine ⟨t4.1, ?_⟩
+  refine Exists.imp ?_ t4.2
+  intro Δ₀ t5
+  refine ⟨t5.1, ?_⟩
+  intro β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
+  refine Exists.imp ?_ (t5.2 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ)
+  intro τ₀ t6
+  refine ⟨t6.1, ?_⟩
+  refine Exists.imp ?_ t6.2
+  intro bc₀ t7
+  refine ⟨t7.1, ?_⟩
+  intro σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 s b' s' i1 i2 i3 i4 i5 i6 i7 i8
+  refine Exists.imp ?_ (t7.2 σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 s b' s' i1 i2 i3 i4 i5 i6 i7 i8)
+  intro a₀ t8
+  refine Exists.imp ?_ t8
+  intro b₁ t9
+  refine ⟨t9.1, t9.2.1, ?_⟩
+  intro σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6
+  refine Exists.imp ?_ (t9.2.2 σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6)
+  intro w₀ t10
+  refine ⟨t10.1, ?_⟩
+  intro w hw hww hwc
+  refine Exists.imp ?_ (t10.2 w hw hww hwc)
+  intro bd₀ t11
+  refine ⟨t11.1, ?_⟩
+  intro b hb l1 l2 l3 l4 l5 σs vs m1 m2 m3
+  refine Exists.imp ?_ (t11.2 b hb l1 l2 l3 l4 l5 σs vs m1 m2 m3)
+  intro b₀ t12
+  refine ⟨t12.1, ?_⟩
+  intro β hβ2 hβ1 hβ1b hβ11 hβ3 ζ cap hζ1 hζ2 hcap
+  refine Exists.imp ?_ (t12.2 β hβ2 hβ1 hβ1b hβ11 hβ3 ζ cap hζ1 hζ2 hcap)
+  intro εr t13
+  refine Exists.imp ?_ t13
+  intro δ' t14
+  refine Exists.imp ?_ t14
+  intro Λ' t15
+  refine ⟨t15.1, t15.2.1, t15.2.2.1, t15.2.2.2.1, t15.2.2.2.2.1, ?_⟩
+  intro T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S
+  refine Exists.imp ?_ (hA.2 δ₀ hδ₀)
+  intro W tW
+  refine Exists.imp ?_ tW
+  intro hW tG
+  refine Exists.imp ?_ tG
+  intro g tB
+  refine Exists.imp ?_ tB
+  intro B ht
+  letI : ∀ n, ConnectedSpace (W n).Carrier := hW
+  exact ⟨ht.1, ht.2.1, ht.2.2,
+    t15.2.2.2.2.2 T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S W g B ht.2.1 ht.2.2⟩
 
 end DifferentialGeometry.Geometry.Collapse

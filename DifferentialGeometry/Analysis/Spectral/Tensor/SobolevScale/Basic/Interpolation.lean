@@ -138,9 +138,6 @@ theorem norm_piLpMap_inclusion_interpolation {ι : Type*} [Fintype ι]
         tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s) hab) u‖ ^ (1 - θ) *
           ‖u‖ ^ θ := by
   exact norm_piLpMap_interpolation_of_norm_sq
-    (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
-      (show (1 - θ) * a + θ * b ≤ b by nlinarith))
-    (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s) hab)
-    hθ hθ1 (fun v => norm_sq_inclusion_interpolation hab hθ hθ1 v) u
+    _ _ hθ hθ1 (norm_sq_inclusion_interpolation hab hθ hθ1) u
 
 end DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorHs

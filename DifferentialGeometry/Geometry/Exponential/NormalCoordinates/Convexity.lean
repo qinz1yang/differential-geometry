@@ -757,43 +757,27 @@ theorem exists_branchEnergy_riemannianEDistOf_germ_of_pullback_extension
     (u : E) ∈ β.hom.source ∧
     (fun z : U => branchEnergy gExt β (z : E)) =ᶠ[𝓝 q]
       (fun z : U => (1 / 2 : ℝ) * (riemannianEDistOf gPull pt z).toReal ^ 2) := by
-  dsimp only
-  let : RiemannianBundle (TangentSpace 𝓘(ℝ, E) : E → Type _) :=
-    ⟨gExt.toRiemannianMetric⟩
-  let (x : E) : NormedAddCommGroup (TangentSpace 𝓘(ℝ, E) x) := inferInstance
-  let (x : E) : NormedSpace ℝ (TangentSpace 𝓘(ℝ, E) x) := inferInstance
-  let : ∀ x : E, ENormSMulClass ℝ (TangentSpace 𝓘(ℝ, E) x) :=
-    fun _ => inferInstance
-  let : IsContinuousRiemannianBundle E (TangentSpace 𝓘(ℝ, E) : E → Type _) :=
-    ⟨gExt.inner, gExt.contMDiff.continuous, by intro x v w; rfl⟩
-  let : EMetricSpace E := EMetricSpace.ofRiemannianMetric 𝓘(ℝ, E) E
-  let : IsRiemannianManifold 𝓘(ℝ, E) E := ⟨fun _ _ => rfl⟩
-  let : UniformSpace E := PseudoEMetricSpace.toUniformSpace
-  let : CompleteSpace E := hcomplete.complete
-  let hExt : IsMetricNorm gExt :=
-    fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt x v
-  let gPull := localPullMetric g (fun z : U => framedExpMap g p z)
-    (isLocalDiffeomorph_restrict_open U hloc)
-  let u := minimizingVec gExt hExt (pt : E) (q : E)
+  intro instRiemannianBundle instTangentNorm instTangentSpace instTangentSMul
+    instContinuousBundle instEMetric instRiemannianManifold instUniform instComplete hExt gPull u
   have ha : 0 ≤ a := (norm_nonneg (pt : E)).trans hpt
-  have hLpos : 0 < L := by linarith
-  have haB : a < B := by linarith
+  have hLpos : 0 < L := (mul_nonneg zero_le_two ha).trans_lt h2aL
+  have haB : a < B := (le_add_of_nonneg_right hLpos.le).trans_lt hbudget
   have hdist : riemannianEDistOf gExt (pt : E) (q : E) ≤ ENNReal.ofReal (2 * a) :=
     (riemannianEDistOf_le_norm_add_norm_of_pullback_extension
       g p gExt hdom hmetric (hpt.trans haB.le) (hq.trans haB.le)).trans
-        (ENNReal.ofReal_le_ofReal (by linarith))
+        (ENNReal.ofReal_le_ofReal (by simpa only [two_mul] using add_le_add hpt hq))
   have hdistReal : (riemannianEDistOf gExt (pt : E) (q : E)).toReal ≤ 2 * a :=
     ENNReal.toReal_le_of_le_ofReal (by positivity) hdist
   have huLen : Real.sqrt (gExt.inner (pt : E) u u) =
       (riemannianEDistOf gExt (pt : E) (q : E)).toReal :=
     minimizingVec_len gExt hExt (pt : E) (q : E)
-  have huL : Real.sqrt (gExt.inner (pt : E) u u) < L := by
-    rw [huLen]
-    exact hdistReal.trans_lt h2aL
+  have huL : Real.sqrt (gExt.inner (pt : E) u u) < L :=
+    huLen.trans_lt (hdistReal.trans_lt h2aL)
   have hnot : ¬ IsConjVec gExt hExt (pt : E) (u : E) := by
     have hunn := metric_inner_self_nonneg gExt (pt : E) u
-    have huSq : gExt.inner (pt : E) u u ≤ L ^ 2 := by
-      nlinarith [Real.sq_sqrt hunn, Real.sqrt_nonneg (gExt.inner (pt : E) u u)]
+    have huSq : gExt.inner (pt : E) u u ≤ L ^ 2 :=
+      (Real.sq_sqrt hunn).symm.trans_le
+        ((sq_le_sq₀ (Real.sqrt_nonneg _) hLpos.le).mpr huL.le)
     have hsmallu : K * gExt.inner (pt : E) u u < (Real.pi / 2) ^ 2 := by
       by_cases hK : 0 ≤ K
       · exact (mul_le_mul_of_nonneg_left huSq hK).trans_lt hsmall
@@ -801,7 +785,7 @@ theorem exists_branchEnergy_riemannianEDistOf_germ_of_pullback_extension
           (sq_pos_of_pos (div_pos Real.pi_pos (by norm_num)))
     apply extension_launch_not_conj gExt hcomplete hcurv (pt : E) (u : E) hsmallu
     have hfence := extension_launch_fenced g p gExt hcomplete hdom hmetric (pt : E) u
-      (by linarith : ‖(pt : E)‖ + Real.sqrt (gExt.inner (pt : E) u u) < B)
+      ((add_le_add hpt huL.le).trans_lt hbudget)
     simpa only [MapsTo, Metric.mem_ball, dist_zero_right] using! hfence
   have hbranch : ∃ β : ExponentialInverseBranch gExt hExt (pt : E), (u : E) ∈ β.hom.source := by
     with_unfolding_all
@@ -812,9 +796,8 @@ theorem exists_branchEnergy_riemannianEDistOf_germ_of_pullback_extension
       Real.sqrt (gExt.inner (pt : E) v v) =
         (riemannianEDist 𝓘(ℝ, E) (pt : E) (q : E)).toReal → v = u := by
     intro v hv hlen
-    have hvL : Real.sqrt (gExt.inner (pt : E) v v) < L := by
-      rw [hlen]
-      exact hdistReal.trans_lt h2aL
+    have hvL : Real.sqrt (gExt.inner (pt : E) v v) < L :=
+      hlen.trans_lt (hdistReal.trans_lt h2aL)
     exact intrinsicGeodesic_initial_velocity_eq_of_pullback_extension
       g p gExt hcomplete hdom hmetric hcurv hbudget h2aL hsmall
       (pt : E) (q : E) (v : E) (u : E) hpt hq hvL huL hv
@@ -829,7 +812,8 @@ theorem exists_branchEnergy_riemannianEDistOf_germ_of_pullback_extension
       ENNReal.ofReal B := by
     apply (add_le_add (ENNReal.ofReal_le_ofReal hpt) hdist).trans_lt
     rw [← ENNReal.ofReal_add ha (by positivity)]
-    exact (ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr (by linarith)
+    exact (ENNReal.ofReal_lt_ofReal_iff ((add_nonneg ha hLpos.le).trans_lt hbudget)).mpr
+      ((add_lt_add_of_le_of_lt (le_refl a) h2aL).trans hbudget)
   have hed : Continuous (fun z : E => riemannianEDistOf gExt (pt : E) z) := by
     exact (continuous_riemannianEDist_to (I := 𝓘(ℝ, E)) (pt : E)).congr
       (fun _ => Manifold.riemannianEDist_comm)
@@ -841,9 +825,11 @@ theorem exists_branchEnergy_riemannianEDistOf_germ_of_pullback_extension
         ENNReal.ofReal B := hc.continuousAt (Iio_mem_nhds hbudget0)
   refine ⟨β, huβ, ?_⟩
   filter_upwards [hgermSub, hnear] with z hz hbudgetz
-  rw [riemannianEDistOf_eq_of_pullback_extension g p U hloc gExt hball hdom
-    (fun z hz => hmetric z hz) pt z hbudgetz]
-  exact hz
+  have hdistEq : riemannianEDistOf gPull pt z =
+      riemannianEDistOf gExt (pt : E) (z : E) :=
+    riemannianEDistOf_eq_of_pullback_extension g p U hloc gExt hball hdom
+      (fun z hz => hmetric z hz) pt z hbudgetz
+  exact hz.trans (congrArg (fun d : ℝ≥0∞ => (1 / 2 : ℝ) * d.toReal ^ 2) hdistEq.symm)
 
 end Germ
 

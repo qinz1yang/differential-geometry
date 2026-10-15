@@ -624,6 +624,25 @@ theorem abs_metricRm04StandardAt_normalFrame_le_of_second_jet_bound
       hsplit.trans (add_le_add (hb b d a c) (hb b c a d))
     _ = 2 * C * ‖a‖ * ‖b‖ * ‖c‖ * ‖d‖ := by ring
 
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
+  [IsManifold I ∞ M] [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
+  [RiemannianBundle (fun x : M => TangentSpace I x)] in
+private theorem normalFrame_second_jet_vec4_eta (p : M) (v : Fin 4 → TangentSpace I p) :
+    v = DifferentialGeometry.Geometry.Curvature.vec4 (v 0) (v 1) (v 2) (v 3) := by
+  funext a
+  fin_cases a <;> rfl
+
+private theorem normalFrame_second_jet_sqrt_card (n : ℕ) (C : ℝ) :
+    Real.sqrt (Fintype.card (Fin 4 → Fin n) : ℝ) * (2 * C) =
+      2 * (n : ℝ) ^ 2 * C := by
+  rw [Fintype.card_fun, Fintype.card_fin, Fintype.card_fin, Nat.cast_pow]
+  have hroot : Real.sqrt ((n : ℝ) ^ 4) = (n : ℝ) ^ 2 := by
+    rw [show (n : ℝ) ^ 4 = ((n : ℝ) ^ 2) ^ 2 from pow_mul _ 2 2,
+      Real.sqrt_sq_eq_abs, abs_of_nonneg (sq_nonneg _)]
+  rw [hroot]
+  exact (mul_assoc _ _ _).symm.trans
+    (congrArg (fun t : ℝ => t * C) (mul_comm _ _))
+
 omit [T2Space (TangentBundle I M)] in
 theorem curvDerivNorm_zero_le_of_normalFrame_second_jet_bound
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -640,7 +659,6 @@ theorem curvDerivNorm_zero_le_of_normalFrame_second_jet_bound
     e.map (normalFrame (I := I) g p).toLinearEquiv
   have hbasis : ∀ i, basis i = normalFrame (I := I) g p ((stdOrthonormalBasis ℝ E) i) := by
     intro i
-    simp only [basis, e, Module.Basis.map_apply, OrthonormalBasis.coe_toBasis]
     rfl
   have horth : ∀ i j,
       g.inner p (basis i) (basis j) = if i = j then (1 : ℝ) else 0 := by
@@ -651,32 +669,20 @@ theorem curvDerivNorm_zero_le_of_normalFrame_second_jet_bound
       (Tensor0SBundle.identityInvMetric (Idx := Fin (Module.finrank ℝ E))) :=
     Tensor0SBundle.metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth
   rw [CheegerGromovCompactness.curvDerivNorm, CheegerGromovCompactness.curvDerivNormSq]
-  refine le_trans (Tensor0SBundle.sqrt_normSq0S_le_card_of_component_bound (I := I) g p 4
+  refine (Tensor0SBundle.sqrt_normSq0S_le_card_of_component_bound (I := I) g p 4
     basis hinv (CheegerGromovCompactness.curvCovDeriv (I := I) (M := M) g 0 p) (2 * C)
-    (mul_nonneg (by norm_num) hC0) ?_) ?_
-  · intro slots
-    rw [Tensor0SBundle.component0S_apply]
-    have hvec : (fun a : Fin 4 => basis (slots a)) =
-        DifferentialGeometry.Geometry.Curvature.vec4 (basis (slots 0)) (basis (slots 1))
-          (basis (slots 2)) (basis (slots 3)) := by
-      funext a
-      fin_cases a <;> rfl
-    rw [hvec, CheegerGromovCompactness.curvZero_apply]
-    simp only [hbasis]
-    have h := abs_metricRm04StandardAt_normalFrame_le_of_second_jet_bound (I := I) g hEnorm p hC
-      ((stdOrthonormalBasis ℝ E) (slots 0)) ((stdOrthonormalBasis ℝ E) (slots 1))
-      ((stdOrthonormalBasis ℝ E) (slots 2)) ((stdOrthonormalBasis ℝ E) (slots 3))
-    simpa only [DifferentialGeometry.CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp,
-      OrthonormalBasis.norm_eq_one, mul_one] using h
-  · rw [Fintype.card_fun, Fintype.card_fin, Fintype.card_fin, Nat.cast_pow]
-    have hroot : Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 4) =
-        (Module.finrank ℝ E : ℝ) ^ 2 := by
-      rw [show (Module.finrank ℝ E : ℝ) ^ 4 =
-          ((Module.finrank ℝ E : ℝ) ^ 2) ^ 2 from pow_mul _ 2 2,
-        Real.sqrt_sq_eq_abs, abs_of_nonneg (sq_nonneg _)]
-    rw [hroot]
-    exact le_of_eq ((mul_assoc _ _ _).symm.trans
-      (congrArg (fun t : ℝ => t * C) (mul_comm _ _)))
+    (mul_nonneg zero_le_two hC0) ?_).trans_eq
+      (normalFrame_second_jet_sqrt_card (Module.finrank ℝ E) C)
+  intro slots
+  rw [Tensor0SBundle.component0S_apply,
+    normalFrame_second_jet_vec4_eta (I := I) p (fun a => basis (slots a)),
+    CheegerGromovCompactness.curvZero_apply]
+  simp only [hbasis]
+  have h := abs_metricRm04StandardAt_normalFrame_le_of_second_jet_bound (I := I) g hEnorm p hC
+    ((stdOrthonormalBasis ℝ E) (slots 0)) ((stdOrthonormalBasis ℝ E) (slots 1))
+    ((stdOrthonormalBasis ℝ E) (slots 2)) ((stdOrthonormalBasis ℝ E) (slots 3))
+  simpa only [DifferentialGeometry.CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp,
+    OrthonormalBasis.norm_eq_one, mul_one] using h
 
 end Curvature
 end Geometry

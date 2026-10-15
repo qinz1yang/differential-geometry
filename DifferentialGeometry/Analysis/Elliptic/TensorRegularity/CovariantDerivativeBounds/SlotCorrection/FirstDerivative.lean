@@ -38,15 +38,9 @@ lemma R_contDiffOn_goodSet
           (fun y : M => T.toSection y) ∘ (extChartAt I α).symm)
       ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) := by
   classical
-  have hsmooth_total :
-      ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-        (fun x : M =>
-          TotalSpace.mk' (TensorRSModel r s ℝ E) x (T.toSection x)) :=
-    T.toSection.contMDiff
-  have hbase :
-      (trivializationAt (TensorRSModel r s ℝ E)
-          (fun x : M => TensorRSSpace r s I x) α).baseSet =
-        (chartAt H α).source := by
+  let e := trivializationAt (TensorRSModel r s ℝ E)
+    (fun x : M => TensorRSSpace r s I x) α
+  have hbase : e.baseSet = (chartAt H α).source := by
     change ((trivializationAt (Tensor0SModel r ℝ E)
         (fun x : M => Tensor0SSpace r I x) α).baseSet) ∩
         ((trivializationAt (Tensor0SModel s ℝ E)
@@ -56,32 +50,20 @@ lemma R_contDiffOn_goodSet
           (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source
     rw [Set.inter_self]
     rfl
-  have hrewrite :
+  have hsection :
       ContMDiffOn I (𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-        (fun x : M =>
-          ((trivializationAt (TensorRSModel r s ℝ E)
-            (fun y : M => TensorRSSpace r s I y) α)
-            ⟨x, T.toSection x⟩).2)
-        (trivializationAt (TensorRSModel r s ℝ E)
-          (fun y : M => TensorRSSpace r s I y) α).baseSet :=
+        (fun x : M => (e ⟨x, T.toSection x⟩).2) e.baseSet :=
     (Bundle.Trivialization.contMDiffOn_section_baseSet_iff
-      (e := trivializationAt (TensorRSModel r s ℝ E)
-        (fun x : M => TensorRSSpace r s I x) α)).mp hsmooth_total.contMDiffOn
-  rw [hbase] at hrewrite
-  have hcenter_of_mass_on_source :
+      (e := e)).mp T.toSection.contMDiff.contMDiffOn
+  have hrepr :
       ContMDiffOn I (𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
         (fun b : M => tensorRSChartESectionRepr (I := I) r s α
           (fun y : M => T.toSection y) b)
-        ((chartAt H α).source) := by
-    refine ContMDiffOn.congr hrewrite ?_
+        e.baseSet := by
+    refine hsection.congr ?_
     intro x hx
-    have hx_base : x ∈ (trivializationAt (TensorRSModel r s ℝ E)
-        (fun y : M => TensorRSSpace r s I y) α).baseSet := by
-      rw [hbase]; exact hx
-    change (trivializationAt (TensorRSModel r s ℝ E)
-        (fun y : M => TensorRSSpace r s I y) α).linearMapAt ℝ x
-        (T.toSection x) = _
-    rw [Bundle.Trivialization.linearMapAt_apply, ite_eq_left hx_base]
+    change e.linearMapAt ℝ x (T.toSection x) = _
+    rw [Bundle.Trivialization.linearMapAt_apply, ite_eq_left hx]
   let φ := extChartAt I α
   have hsymm_on :
       ContMDiffOn 𝓘(ℝ, E) I (∞ : WithTop ℕ∞) φ.symm φ.target :=
@@ -90,10 +72,11 @@ lemma R_contDiffOn_goodSet
       ContMDiffOn 𝓘(ℝ, E) (𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
         (tensorRSChartESectionRepr (I := I) r s α
           (fun y : M => T.toSection y) ∘ φ.symm) φ.target :=
-    hcenter_of_mass_on_source.comp hsymm_on (by
+    hrepr.comp hsymm_on (by
       intro y hy
       have hsource := (extChartAt I α).map_target hy
       rw [extChartAt_source] at hsource
+      rw [hbase]
       exact hsource)
   refine (contMDiffOn_iff_contDiffOn.mp hcomp_on).mono ?_
   intro z hz

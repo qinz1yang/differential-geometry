@@ -20,9 +20,9 @@ private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 theorem PartialStandardSolution.ricciTensor_nonnegative
     (S : PartialStandardSolution) (t : ℝ) (ht : t ∈ S.domain)
     (q : E3) (v : TangentSpace (𝓡 3) q) :
-    0 ≤ ricciTensor (S.metric t) q v v :=
-  ricciTensor_nonnegative_of_curvatureOperator_nonnegative (S.metric t) q
-    (S.curvatureOperator_nonnegative t ht q) v
+    0 ≤ ricciTensor (S.metric t) q v v := by
+  have hcurv := S.curvatureOperator_nonnegative t ht q
+  exact ricciTensor_nonnegative_of_curvatureOperator_nonnegative (S.metric t) q hcurv v
 
 section Maps
 variable {τ : ℝ} {hτ : 0 < τ} {hlt : ENNReal.ofReal τ < uniformStandardLifetime}

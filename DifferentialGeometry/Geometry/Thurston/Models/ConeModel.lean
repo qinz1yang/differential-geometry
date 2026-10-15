@@ -149,13 +149,22 @@ theorem contDiff_bilinear : ContDiff ℝ ∞ P.bilinear := by
   have ht := contDiff_comp_planeDot P.contDiffOn_twist
   have hd : ContDiff ℝ ∞ dotForm := by
     unfold dotForm
-    exact ((hc 0).smul contDiff_const).add ((hc 1).smul contDiff_const)
+    apply ContDiff.add
+    · exact (hc 0).smul contDiff_const
+    · exact (hc 1).smul contDiff_const
   have hf : ContDiff ℝ ∞ P.fibreForm := by
     unfold fibreForm
-    exact contDiff_const.add
-      (ht.smul (((hc 0).smul contDiff_const).sub ((hc 1).smul contDiff_const)))
+    apply ContDiff.add contDiff_const
+    apply ht.smul
+    apply ContDiff.sub
+    · exact (hc 0).smul contDiff_const
+    · exact (hc 1).smul contDiff_const
   unfold bilinear
-  exact ((hb.smul contDiff_const).add (hr.smul (hd.smulRight hd))).add (hf.smulRight hf)
+  apply ContDiff.add
+  · apply ContDiff.add
+    · exact hb.smul contDiff_const
+    · exact hr.smul (hd.smulRight hd)
+  · exact hf.smulRight hf
 
 set_option backward.isDefEq.respectTransparency false in
 def metric : SmoothRiemannianMetric (𝓡 3) ModelCoordinates where

@@ -491,12 +491,14 @@ theorem RetainedCoreHistory.exists_incomingFootprint_regularizedCost_minimum
     intro z hz
     have hz2 := (sq_le_sq₀ hz.1 hv.le).mpr hz.2
     rw [hv2] at hz2
-    exact ⟨by linarith, (sub_le_self _ (sq_nonneg z)).trans hts.le⟩
+    exact ⟨by simpa only [sub_sub_cancel] using sub_le_sub_left hz2 t,
+      (sub_le_self _ (sq_nonneg z)).trans hts.le⟩
   have hreg : ∀ z ∈ Ioo 0 v, t - z ^ 2 ∈ D.regular := by
     intro z hz
     have hz2 := (sq_lt_sq₀ hz.1.le hv.le).mpr hz.2
     rw [hv2] at hz2
-    exact ⟨by linarith, (sub_le_self _ (sq_nonneg z)).trans_lt hts⟩
+    exact ⟨by simpa only [sub_sub_cancel] using sub_lt_sub_left hz2 t,
+      (sub_le_self _ (sq_nonneg z)).trans_lt hts⟩
   apply A.toHistory.exists_regularizedCost_minimum_of_joint_metric_of_action_lt_compact_barrier first
     (Fin.last H.eventCount) (Fin.le_last first) f hf hinj Q hQ hcross le_rfl hv hupper hlower
     S hS (Icc (H.time first) s) Subset.rfl hclock hreg hsmooth g hμ hr hmetric hcompare hscalar

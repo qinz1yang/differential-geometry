@@ -231,6 +231,32 @@ private lemma projection_norm_le_projectionNormMax (r s : ℕ)
     (fun _ _ => norm_nonneg _) (Finset.mem_univ (Idx, Jdx))
   exact h
 
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [T2Space M]
+    [SigmaCompactSpace M] in
+private lemma norm_sq_iteratedFDeriv_two_chartComponentRaw_symm_le
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (S : SmoothCcTensor g r s) (α : M)
+    (Idx : Fin r → Fin (Module.finrank ℝ E))
+    (Jdx : Fin s → Fin (Module.finrank ℝ E))
+    {b : M} (hb_chart : b ∈ (chartAt H α).source) :
+    ‖iteratedFDeriv ℝ 2
+      (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx ∘
+        (extChartAt I α).symm)
+      (extChartAt I α b)‖ ^ 2 ≤
+    projectionNormMax (E := E) r s ^ 2 *
+      ‖iteratedFDeriv ℝ 2
+        (tensorRSChartESectionRepr (I := I) r s α
+            (fun y : M => S.toSection y) ∘ (extChartAt I α).symm)
+        (extChartAt I α b)‖ ^ 2 := by
+  classical
+  have h_norm_le := norm_iteratedFDeriv_two_chartComponentRaw_symm_le
+    (I := I) (M := M) g r s S α Idx Jdx hb_chart
+  have h_bound := h_norm_le.trans
+    (mul_le_mul_of_nonneg_right
+      (projection_norm_le_projectionNormMax (E := E) r s Idx Jdx)
+      (norm_nonneg _))
+  exact (pow_le_pow_left₀ (norm_nonneg _) h_bound 2).trans_eq (mul_pow _ _ _)
+
 omit [CompactSpace M] [SigmaCompactSpace M] in
 theorem iteratedFDeriv_two_rawTensorConnLap_chartComponentRaw_norm_sq_le_rawRepr
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
@@ -250,18 +276,12 @@ theorem iteratedFDeriv_two_rawTensorConnLap_chartComponentRaw_norm_sq_le_rawRepr
                   (fun y : M =>
                     (rawTensorConnLapSmooth (I := I) g r s T).toSection y)) ∘
                 (extChartAt I α).symm)
-              (extChartAt I α b)‖ ^ 2 := by
-  classical
-  refine ⟨projectionNormMax (E := E) r s ^ 2, sq_nonneg _, ?_⟩
-  intro T b hb_chart Idx Jdx
-  have h_norm_le := norm_iteratedFDeriv_two_chartComponentRaw_symm_le
-    (I := I) (M := M) g r s (rawTensorConnLapSmooth (I := I) g r s T)
-      α Idx Jdx hb_chart
-  have h_bound := h_norm_le.trans
-    (mul_le_mul_of_nonneg_right
-      (projection_norm_le_projectionNormMax (E := E) r s Idx Jdx)
-      (norm_nonneg _))
-  exact (pow_le_pow_left₀ (norm_nonneg _) h_bound 2).trans_eq (mul_pow _ _ _)
+              (extChartAt I α b)‖ ^ 2 :=
+  ⟨projectionNormMax (E := E) r s ^ 2, sq_nonneg _,
+    fun T _ hb_chart Idx Jdx =>
+      norm_sq_iteratedFDeriv_two_chartComponentRaw_symm_le
+        (I := I) (M := M) g r s (rawTensorConnLapSmooth (I := I) g r s T)
+          α Idx Jdx hb_chart⟩
 
 end Elliptic
 end Analysis

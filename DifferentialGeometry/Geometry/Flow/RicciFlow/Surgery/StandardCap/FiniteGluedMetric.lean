@@ -98,28 +98,20 @@ private theorem localMetrics_compatible :
   let : ChartedSpace GluedE3 GluedQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ GluedQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   dsimp only
-  intro i j x hi hj v z
-  cases i with
-  | none =>
-    cases j with
-    | none => rfl
-    | some b =>
-      exact finitePreparedMetricOverlap_inner I Fact.out hδ f hf hdisj hs U g R hRet
-        b.val b.property (r b.val) (hfit b) (d₀ b.val.1) (hOriginal b.val.1)
-        (hrec b) (d b) (hmap b) (hside b) (w b) (hstatic b) ⟨x, hj⟩ hi.2 v z
-  | some b =>
-    cases j with
-    | none =>
-      exact (finitePreparedMetricOverlap_inner I Fact.out hδ f hf hdisj hs U g R hRet
-        b.val b.property (r b.val) (hfit b) (d₀ b.val.1) (hOriginal b.val.1)
-        (hrec b) (d b) (hmap b) (hside b) (w b) (hstatic b) ⟨x, hi⟩ hj.2 v z).symm
-    | some c =>
-      by_cases he : b = c
-      · subst c
-        rfl
-      · have hbc : b.val ≠ c.val := fun he' => he (Subtype.ext he')
-        exact (Set.disjoint_left.mp (pairwise_disjoint_finiteCapRestrictedNeighborhoods
-          transitionEnd_pos hδ f hf hdisj r hbc) hi hj).elim
+  have hOverlap (b : GluedB) :=
+    finitePreparedMetricOverlap_inner I Fact.out hδ f hf hdisj hs U g R hRet
+      b.val b.property (r b.val) (hfit b) (d₀ b.val.1) (hOriginal b.val.1)
+      (hrec b) (d b) (hmap b) (hside b) (w b) (hstatic b)
+  rintro (_ | b) (_ | c) x hi hj v z
+  · rfl
+  · exact hOverlap c ⟨x, hj⟩ hi.2 v z
+  · exact (hOverlap b ⟨x, hi⟩ hj.2 v z).symm
+  · by_cases he : b = c
+    · subst c
+      rfl
+    · have hbc : b.val ≠ c.val := fun he' => he (Subtype.ext he')
+      exact (Set.disjoint_left.mp (pairwise_disjoint_finiteCapRestrictedNeighborhoods
+        transitionEnd_pos hδ f hf hdisj r hbc) hi hj).elim
 
 def finiteGluedMetric :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out

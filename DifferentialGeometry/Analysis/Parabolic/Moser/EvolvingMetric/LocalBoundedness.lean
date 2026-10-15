@@ -875,18 +875,18 @@ theorem evolving_local_boundedness_of_subsolution_of_volume_le
         evolvingMoserLocalBound
           (I := I) (M := M) (Module.finrank ℝ E) g rho u
             C G B p₀ a τ t₁ := by
-  let n := Module.finrank ℝ E
+  let n : ℕ := Module.finrank ℝ E
   let : NeZero n := by
     refine ⟨Nat.ne_of_gt ?_⟩
     exact_mod_cast (by linarith : 0 < (n : ℝ))
-  let μ := riemannianVolumeMeasure (I := I) (M := M) q
-  let ν := (volume : Measure ℝ).prod μ
+  let μ : Measure M := riemannianVolumeMeasure (I := I) (M := M) q
+  let ν : Measure (ℝ × M) := (volume : Measure ℝ).prod μ
   let W : Set M := {x | 1 < rho.toFun x}
   let U : Set (ℝ × M) := Ioo τ t₁ ×ˢ W
-  let localBound := evolvingMoserLocalBound
+  let localBound : ℝ := evolvingMoserLocalBound
     (I := I) (M := M) n g rho u C G B p₀ a τ t₁
-  let volumeFactor := max 1 V.toReal
-  let bound := volumeFactor * localBound
+  let volumeFactor : ℝ := max 1 V.toReal
+  let bound : ℝ := volumeFactor * localBound
   let : IsFiniteMeasure μ := by
     dsimp only [μ]
     exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
@@ -914,6 +914,7 @@ theorem evolving_local_boundedness_of_subsolution_of_volume_le
             (fun t x => (hpos t x).le) 0) _)
   have hbound_nonneg : 0 ≤ bound :=
     mul_nonneg (zero_le_one.trans hvolumeFactor) hlocalBound
+  have hucont : Continuous (fun z : ℝ × M => u z.1 z.2) := hu.continuous
   have hintegrable : ∀ k,
       Integrable
         (fun z : ℝ × M => u z.1 z.2 ^ parabolicMoserExponent n p₀ k)
@@ -922,7 +923,7 @@ theorem evolving_local_boundedness_of_subsolution_of_volume_le
     let f : ℝ × M → ℝ := fun z =>
       u z.1 z.2 ^ parabolicMoserExponent n p₀ k
     have hf : Continuous f :=
-      hu.continuous.rpow_const (fun z => Or.inl (hpos z.1 z.2).ne')
+      hucont.rpow_const (fun z => Or.inl (hpos z.1 z.2).ne')
     have hcompact : IsCompact (Icc τ t₁ ×ˢ (Set.univ : Set M)) :=
       isCompact_Icc.prod isCompact_univ
     have hcompact_integrable : IntegrableOn f
@@ -934,8 +935,8 @@ theorem evolving_local_boundedness_of_subsolution_of_volume_le
       (∫ z, u z.1 z.2 ^ parabolicMoserExponent n p₀ k ∂ν.restrict U) ≤
         bound ^ parabolicMoserExponent n p₀ k := by
     intro k
-    let p := parabolicMoserExponent n p₀ k
-    let L := evolvingMoserLocalizedMass
+    let p : ℝ := parabolicMoserExponent n p₀ k
+    let L : ℝ := evolvingMoserLocalizedMass
       (I := I) (M := M) n g rho u p₀ a τ t₁ k
     have hp : 0 < p := parabolicMoserExponent_pos n hp₀pos k
     have hp_one : 1 ≤ p := one_le_two.trans (by
@@ -952,20 +953,23 @@ theorem evolving_local_boundedness_of_subsolution_of_volume_le
     have hL : 0 ≤ L := evolvingMoserLocalizedMass_nonneg
       (I := I) (M := M) n g rho u haτ hτt₁
         (fun t x => (hpos t x).le) k
-    have hintegral_fixed := integral_rpow_le_moserLocalizedMass
+    have hintegral_fixed : (∫ z, u z.1 z.2 ^ p ∂ν.restrict U) ≤
+        moserLocalizedMass (I := I) (M := M) n rho u p₀ a τ t₁ k :=
+      integral_rpow_le_moserLocalizedMass
       (I := I) (M := M) n rho u hu hpos
         (p₀ := p₀) haτ hτt₁ k
-    have hmass_compare := moserLocalizedMass_le_toReal_mul_evolvingMoserLocalizedMass
+    have hmass_compare :
+        moserLocalizedMass (I := I) (M := M) n rho u p₀ a τ t₁ k ≤
+          V.toReal * L :=
+      moserLocalizedMass_le_toReal_mul_evolvingMoserLocalizedMass
       (I := I) (M := M) n g rho u hu hpos
         (p₀ := p₀) haτ hτt₁ hg V hV k
       (fun t ht => hvolume t
         ⟨(moserTimeLevel_le haτ k).trans ht.1, ht.2⟩)
-    have hnormalized := evolvingMoserNormalizedMass_le_of_subsolution
-      (I := I) (M := M) g hdim rho u hu hpos hp₀ haτ hτt₁
-        hB hC hG hg hgram hSobolev hpde htrace hgradient k
-    have hroot : L ^ (1 / p) ≤ localBound := by
-      change L ^ (1 / p) ≤ localBound at hnormalized
-      exact hnormalized
+    have hroot : L ^ (1 / p) ≤ localBound :=
+      evolvingMoserNormalizedMass_le_of_subsolution
+        (I := I) (M := M) g hdim rho u hu hpos hp₀ haτ hτt₁
+          hB hC hG hg hgram hSobolev hpde htrace hgradient k
     have hLbound : L ≤ localBound ^ p := by
       calc
         L = L ^ (1 : ℝ) := (Real.rpow_one L).symm
@@ -987,12 +991,12 @@ theorem evolving_local_boundedness_of_subsolution_of_volume_le
           rw [Real.mul_rpow (zero_le_one.trans hvolumeFactor) hlocalBound]
         _ = bound ^ p := rfl
     exact hintegral_fixed.trans (hmass_compare.trans hscaled)
-  have hpoint :=
+  have hpoint : ∀ z ∈ U, u z.1 z.2 ≤ bound :=
     DifferentialGeometry.Analysis.Integration.le_on_open_of_integral_rpow_le
       (μ := ν) (U := U) hU hbound_nonneg
       (parabolicMoserExponent_pos n hp₀pos)
       (parabolicMoserExponent_tendsto_atTop n hp₀pos)
-      hu.continuous.continuousOn (fun z => (hpos z.1 z.2).le)
+      hucont.continuousOn (fun z => (hpos z.1 z.2).le)
       hintegrable hintegral
   intro t ht x hx
   simpa only [bound, volumeFactor, localBound, n] using

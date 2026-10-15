@@ -336,7 +336,7 @@ theorem exists_rankTwo_adapted_coordinate_parameters {γ R : ℝ}
   let ε : ℝ := γ / 1000
   let τ : ℝ := min (γ / 100) (ε ^ 2 / 100)
   have hε : 0 < ε := by dsimp [ε]; positivity
-  have hε1 : ε < 1 := by dsimp [ε]; linarith
+  have hε1 : ε < 1 := by dsimp [ε]; linarith only [hγone]
   have hτ : 0 < τ := by dsimp [τ]; positivity
   have hτγ : τ ≤ γ / 100 := min_le_left _ _
   have hτε : τ ≤ ε ^ 2 / 100 := min_le_right _ _
@@ -360,9 +360,10 @@ theorem exists_rankTwo_adapted_coordinate_parameters {γ R : ℝ}
     change 2 * (γ / 1000 + τ) < γ / 8
     linarith only [hτγ, hγ]
   have hR4 : 4 < R := by
-    have hinv : 10 < γ⁻¹ := (lt_inv_comm₀ (by norm_num) hγ).mpr (by linarith)
+    have hinv : 10 < γ⁻¹ :=
+      (lt_inv_comm₀ (by norm_num) hγ).mpr (by linarith only [hγone])
     have hh := (le_max_right (2 : ℝ) γ⁻¹).trans_lt hR
-    linarith
+    linarith only [hinv, hh]
   obtain ⟨s, hs, νStar, hνStar, hparameters⟩ :=
     exists_rankTwo_anchor_parameters (by norm_num : (2 : ℝ) ≤ 4) hR4 hτ
   let ν₀ : ℝ := min νStar (γ / 100) / 2
@@ -370,12 +371,13 @@ theorem exists_rankTwo_adapted_coordinate_parameters {γ R : ℝ}
   have hν₀Star : ν₀ < νStar := by
     have hm := min_le_left νStar (γ / 100)
     dsimp [ν₀]
-    linarith
+    linarith only [hm, hνStar]
   have hν₀γ : ν₀ < γ / 100 := by
     have hm := min_le_right νStar (γ / 100)
     dsimp [ν₀]
-    linarith
-  refine ⟨ν₀, hν₀, lt_min (by linarith) (by linarith), ?_⟩
+    linarith only [hm, hγ]
+  refine ⟨ν₀, hν₀,
+    lt_min (by linarith only [hν₀γ, hγ]) (by linarith only [hν₀γ, hγone]), ?_⟩
   intro ν hν hνsmall E instNorm instSpace instFinite instNe H instTop I instBoundary
     M instMetric instChart instManifold instSigma instComplete instRB instRiem instContinuous
     g hEnorm Y instY q y₀ F hsec
@@ -383,8 +385,8 @@ theorem exists_rankTwo_adapted_coordinate_parameters {γ R : ℝ}
   have hνγ : ν < γ / 100 := hνsmall.trans_lt hν₀γ
   have hνone : ν < 1 := F.error_lt_one
   obtain ⟨hbuffer, hanchors⟩ := hparameters ν hν hνs
-  have hs0 : 0 < s := by linarith
-  have hcov : s < ν⁻¹ - ν := by linarith
+  have hs0 : 0 < s := by linarith only [hs, hR4]
+  have hcov : s < ν⁻¹ - ν := by linarith only [hbuffer, hνone, hs0, hR4]
   have hac (t : ℝ) (ht : |t| = s) (j : Fin 2) :
       ∃ a ∈ Metric.ball q ν⁻¹, dist (F.toFun a) (rankTwoAxisPoint j t y₀) < 2 * ν := by
     have hd : dist (rankTwoAxisPoint j t y₀)
@@ -405,7 +407,7 @@ theorem exists_rankTwo_adapted_coordinate_parameters {γ R : ℝ}
     rw [abs_of_pos hs0] at hr
     have hd := Metric.mem_ball.mp hx
     rw [dist_comm] at hd
-    linarith [(abs_lt.mp hr).1]
+    linarith only [hs, hR4, hνone, hd, (abs_lt.mp hr).1]
   have hdiam (j : Fin 2) : ∀ x ∈ Metric.ball q 4,
       ∀ u ∈ minimizingDirectionsTo g hEnorm {A j} x,
       ∀ v ∈ minimizingDirectionsTo g hEnorm {A j} x,

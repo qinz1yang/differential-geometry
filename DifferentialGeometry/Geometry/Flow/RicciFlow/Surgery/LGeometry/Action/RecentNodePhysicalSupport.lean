@@ -244,114 +244,115 @@ theorem exists_physical_cost_support_with_event_local_cap_exclusion_requests_at_
     let h : 0 ≤ E ∧ 0 < rTerm ∧ 0 < qDeriv ∧ 0 < ρ := ⟨hE, hrTerm, hqDeriv, hρ⟩
     simpa only [request, dite_eq_left h] using
       hwindowBarrier Aact E rTerm qDeriv ρ h
-  intro H parameters records hpc hfixed hscalarInitial t first hle v hv hpast
-    p nodeA nodeE nodeR nodeQ nodeRho hdata q hfinite hsmall
-  have hpreserve :=
-    H.fixedHamiltonIveyRegion_and_scalar_lower records ha₀ hfixed hscalarInitial
-  have hscalar : ∀ j (s : ℝ), s ∈ H.stageDomain j →
-      ∀ x : (H.stage j).Carrier,
-        -(3 / a₀) ≤ metricScalarAt (H.stageMetric j s) x := by
-    intro j s hs x
-    have htime := (H.stageDomain_subset j hs).1
-    have hratio : 3 / (a₀ + s) ≤ 3 / a₀ :=
-      div_le_div_of_nonneg_left (by norm_num : (0 : ℝ) ≤ 3) ha₀
-        (le_add_of_nonneg_right htime)
-    have hneg : -(3 / a₀) ≤ -3 / (a₀ + s) := by
-      simpa only [neg_div] using neg_le_neg hratio
-    exact hneg.trans (hpreserve.1 j s hs x).2
-  have hupper : t.val - (0 : ℝ) ^ 2 ∈ H.stageDomain (H.activeStage t) := by
-    simpa only [zero_pow (by decide : 2 ≠ 0), sub_zero] using H.activeStage_mem t
-  have hupperIcc : t.val - (0 : ℝ) ^ 2 ∈
-      Icc (H.time (H.activeStage t)) (H.stageEndTime (H.activeStage t)) :=
-    ⟨H.time_le_of_mem_stageDomain hupper, H.le_stageEndTime_of_mem_stageDomain hupper⟩
-  have hupperSupport : t.val ∈
-      Icc (H.time (H.activeStage t)) (H.stageEndTime (H.activeStage t)) := by
-    simpa only [zero_pow (by decide : 2 ≠ 0), sub_zero] using hupperIcc
-  have hpastDomain : t.val - v ^ 2 ∈ H.stageDomain first :=
-    H.mem_stageDomain_of_mem_Ioo hpast
-  have hscalarClock (j : H.StageInterval first (H.activeStage t))
-      (r : ℝ) (hr : r ∈ Ioo (H.regularizedStageStart t.val 0 j.val)
-        (H.regularizedStageEnd t.val v j.val)) (x : (H.stage j.val).Carrier) :
-      -(3 / a₀) ≤ metricScalarAt (H.stageMetric j.val (t.val - r ^ 2)) x :=
-    hscalar j.val _ (H.mapsTo_regularizedStage_Ioo t.val 0 v j.val hr) x
-  have hcost := H.regularizedCost_eq_regularizedC1Cost first (H.activeStage t) hle
-    t.val (3 / a₀) 0 v hupper hscalarClock p q
-  have hfiniteC1 : H.regularizedC1Cost first (H.activeStage t) hle
-      t.val 0 v p q ≠ ⊤ := by
-    rw [← hcost]
-    exact hfinite
-  obtain ⟨gamma, hC1, hInt, hp, hq, hNodes, hSumC1⟩ :=
-    H.exists_regularizedC1Cost_minimizer_of_ne_top first (H.activeStage t) hle
-      t.val (3 / a₀) 0 v hupper hscalarClock p q hfiniteC1
-  have hAC (j : H.StageInterval first (H.activeStage t)) :
-      Manifold.absolutelyContinuousOnInterval ThreeModel (gamma j)
-        (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val) :=
-    Manifold.absolutelyContinuousOnInterval_of_contMDiffOn (hC1 j).contMDiffOn
-  have hSumCost : (((∑ j : H.StageInterval first (H.activeStage t),
-      H.stageRegularizedAction j.val t.val (gamma j)
-        (H.regularizedStageStart t.val 0 j.val)
-        (H.regularizedStageEnd t.val v j.val)) : ℝ) : WithTop ℝ) =
-      H.regularizedCost first (H.activeStage t) hle t.val (3 / a₀) 0 v p q :=
-    hSumC1.trans hcost.symm
-  have hmin : H.regularizedExtendedAction first (H.activeStage t)
-      t.val (3 / a₀) 0 v gamma =
-      H.regularizedCost first (H.activeStage t) hle t.val (3 / a₀) 0 v p q := by
-    have hext := H.regularizedExtendedAction_eq_sum_action first (H.activeStage t)
-      (le_refl 0) hv.le hupperIcc hpastDomain gamma hInt (fun j => by
-        filter_upwards [ae_restrict_mem measurableSet_Ioo] with r hr
-        exact hscalarClock j r hr (gamma j r))
-    exact hext.trans hSumCost
-  have hcrossAll (i : Fin H.eventCount) (hf : first ≤ i.castSucc)
-      (hl : i.succ ≤ H.activeStage t) :
-      (H.event i).RegularCrossing
-        (gamma ⟨i.castSucc, hf, i.castSucc_le_succ.trans hl⟩
-          (Real.sqrt (t.val - H.time i.succ)))
-        (gamma ⟨i.succ, hf.trans i.castSucc_le_succ, hl⟩
-          (Real.sqrt (t.val - H.time i.succ))) := by
-    obtain ⟨hE, hrTerm, hqDeriv, hρ, hvE, hball, hδnode, hρnode, hlater, hderiv, hraw⟩ :=
-      hdata i hf hl
-    let hbox : 0 ≤ nodeE i ∧ 0 < nodeR i ∧ 0 < nodeQ i ∧ 0 < nodeRho i :=
-      ⟨hE, hrTerm, hqDeriv, hρ⟩
-    simp only [request, dite_eq_left hbox] at hδnode hlater hraw
-    have hsmallAction : (∑ j : H.StageInterval first (H.activeStage t),
+  as_aux_lemma =>
+    intro H parameters records hpc hfixed hscalarInitial t first hle v hv hpast
+      p nodeA nodeE nodeR nodeQ nodeRho hdata q hfinite hsmall
+    have hpreserve :=
+      H.fixedHamiltonIveyRegion_and_scalar_lower records ha₀ hfixed hscalarInitial
+    have hscalar : ∀ j (s : ℝ), s ∈ H.stageDomain j →
+        ∀ x : (H.stage j).Carrier,
+          -(3 / a₀) ≤ metricScalarAt (H.stageMetric j s) x := by
+      intro j s hs x
+      have htime := (H.stageDomain_subset j hs).1
+      have hratio : 3 / (a₀ + s) ≤ 3 / a₀ :=
+        div_le_div_of_nonneg_left (by norm_num : (0 : ℝ) ≤ 3) ha₀
+          (le_add_of_nonneg_right htime)
+      have hneg : -(3 / a₀) ≤ -3 / (a₀ + s) := by
+        simpa only [neg_div] using neg_le_neg hratio
+      exact hneg.trans (hpreserve.1 j s hs x).2
+    have hupper : t.val - (0 : ℝ) ^ 2 ∈ H.stageDomain (H.activeStage t) := by
+      simpa only [zero_pow (by decide : 2 ≠ 0), sub_zero] using H.activeStage_mem t
+    have hupperIcc : t.val - (0 : ℝ) ^ 2 ∈
+        Icc (H.time (H.activeStage t)) (H.stageEndTime (H.activeStage t)) :=
+      ⟨H.time_le_of_mem_stageDomain hupper, H.le_stageEndTime_of_mem_stageDomain hupper⟩
+    have hupperSupport : t.val ∈
+        Icc (H.time (H.activeStage t)) (H.stageEndTime (H.activeStage t)) := by
+      simpa only [zero_pow (by decide : 2 ≠ 0), sub_zero] using hupperIcc
+    have hpastDomain : t.val - v ^ 2 ∈ H.stageDomain first :=
+      H.mem_stageDomain_of_mem_Ioo hpast
+    have hscalarClock (j : H.StageInterval first (H.activeStage t))
+        (r : ℝ) (hr : r ∈ Ioo (H.regularizedStageStart t.val 0 j.val)
+          (H.regularizedStageEnd t.val v j.val)) (x : (H.stage j.val).Carrier) :
+        -(3 / a₀) ≤ metricScalarAt (H.stageMetric j.val (t.val - r ^ 2)) x :=
+      hscalar j.val _ (H.mapsTo_regularizedStage_Ioo t.val 0 v j.val hr) x
+    have hcost := H.regularizedCost_eq_regularizedC1Cost first (H.activeStage t) hle
+      t.val (3 / a₀) 0 v hupper hscalarClock p q
+    have hfiniteC1 : H.regularizedC1Cost first (H.activeStage t) hle
+        t.val 0 v p q ≠ ⊤ := by
+      rw [← hcost]
+      exact hfinite
+    obtain ⟨gamma, hC1, hInt, hp, hq, hNodes, hSumC1⟩ :=
+      H.exists_regularizedC1Cost_minimizer_of_ne_top first (H.activeStage t) hle
+        t.val (3 / a₀) 0 v hupper hscalarClock p q hfiniteC1
+    have hAC (j : H.StageInterval first (H.activeStage t)) :
+        Manifold.absolutelyContinuousOnInterval ThreeModel (gamma j)
+          (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val) :=
+      Manifold.absolutelyContinuousOnInterval_of_contMDiffOn (hC1 j).contMDiffOn
+    have hSumCost : (((∑ j : H.StageInterval first (H.activeStage t),
         H.stageRegularizedAction j.val t.val (gamma j)
           (H.regularizedStageStart t.val 0 j.val)
-          (H.regularizedStageEnd t.val v j.val)) < nodeA i := by
-      have hh := hsmall i hf hl
-      rw [← hSumCost] at hh
-      exact WithTop.coe_lt_coe.mp hh
-    by_contra hbad
-    obtain ⟨b, z, hcap⟩ :=
-      ((H.event i).regularCrossing_or_cap_of_admissible_node
-        (records i).old_eq_retained (hNodes i hf hl)).resolve_left hbad
-    obtain ⟨Dbig, ζ, m, S, hRadius, hm, hζ, hcanonical, hscaleEq⟩ := hraw b
-    have hpoint : gamma ⟨i.succ, hf.trans i.castSucc_le_succ, hl⟩
-        (Real.sqrt (t.val - H.time i.succ)) = S.inclusion (S.witness.cap z) :=
-      Sum.inl_injective (hcap.symm.trans (S.cap_eq z))
-    have hstart : t.val - v ^ 2 < H.time i.succ := by
-      let start : Icc (0 : ℝ) H.horizon :=
-        ⟨t.val - v ^ 2, H.stageDomain_subset first hpastDomain⟩
-      have hactive : H.activeStage start = first :=
-        (H.mem_stageDomain_iff start first).mp hpastDomain
-      by_contra hn
-      have hi : i.succ ≤ first := by
-        simpa only [hactive] using H.le_activeStage start i.succ (not_lt.mp hn)
-      exact (not_le_of_gt (hf.trans_lt i.castSucc_lt_succ)) hi
-    have hcanonicalCopy := hcanonical
-    obtain ⟨_, _, _, _, _, _, _, hcapWindow⟩ := hcanonicalCopy
-    obtain ⟨xPast, hxPast, hwindowPoint⟩ := hcapWindow z
-    exact hwindowBarrier (nodeA i) (nodeE i) (nodeR i) (nodeQ i) (nodeRho i) hbox
-      H parameters records hfixed hscalarInitial t first hle v hv.le hvE hpastDomain
-      p hball gamma hC1 hInt hp hNodes hsmallAction.le i
-      (hf.trans i.castSucc_le_succ) hl hstart.le hpc hδnode hρnode hlater hderiv
-      b Dbig ζ m S hRadius hm hζ hcanonical hscaleEq
-      ⟨xPast, hxPast.trans hRbirth, hwindowPoint.trans hpoint.symm⟩
-  refine ⟨gamma, hC1, hAC, hInt, hp, hq, hNodes, hmin, hcrossAll, ?_⟩
-  intro etaError hetaError
-  exact H.exists_physical_cost_upper_support_of_attained_action_at_closed_pole first (H.activeStage t) hle
-    hv hupperSupport hpast hscalar gamma hAC hInt hNodes
-    (by simpa only [hp, hq] using hmin)
-    (hC1 ⟨first, le_rfl, hle⟩).contMDiffAt hcrossAll hetaError
+          (H.regularizedStageEnd t.val v j.val)) : ℝ) : WithTop ℝ) =
+        H.regularizedCost first (H.activeStage t) hle t.val (3 / a₀) 0 v p q :=
+      hSumC1.trans hcost.symm
+    have hmin : H.regularizedExtendedAction first (H.activeStage t)
+        t.val (3 / a₀) 0 v gamma =
+        H.regularizedCost first (H.activeStage t) hle t.val (3 / a₀) 0 v p q := by
+      have hext := H.regularizedExtendedAction_eq_sum_action first (H.activeStage t)
+        (le_refl 0) hv.le hupperIcc hpastDomain gamma hInt (fun j => by
+          filter_upwards [ae_restrict_mem measurableSet_Ioo] with r hr
+          exact hscalarClock j r hr (gamma j r))
+      exact hext.trans hSumCost
+    have hcrossAll (i : Fin H.eventCount) (hf : first ≤ i.castSucc)
+        (hl : i.succ ≤ H.activeStage t) :
+        (H.event i).RegularCrossing
+          (gamma ⟨i.castSucc, hf, i.castSucc_le_succ.trans hl⟩
+            (Real.sqrt (t.val - H.time i.succ)))
+          (gamma ⟨i.succ, hf.trans i.castSucc_le_succ, hl⟩
+            (Real.sqrt (t.val - H.time i.succ))) := by
+      obtain ⟨hE, hrTerm, hqDeriv, hρ, hvE, hball, hδnode, hρnode, hlater, hderiv, hraw⟩ :=
+        hdata i hf hl
+      let hbox : 0 ≤ nodeE i ∧ 0 < nodeR i ∧ 0 < nodeQ i ∧ 0 < nodeRho i :=
+        ⟨hE, hrTerm, hqDeriv, hρ⟩
+      simp only [request, dite_eq_left hbox] at hδnode hlater hraw
+      have hsmallAction : (∑ j : H.StageInterval first (H.activeStage t),
+          H.stageRegularizedAction j.val t.val (gamma j)
+            (H.regularizedStageStart t.val 0 j.val)
+            (H.regularizedStageEnd t.val v j.val)) < nodeA i := by
+        have hh := hsmall i hf hl
+        rw [← hSumCost] at hh
+        exact WithTop.coe_lt_coe.mp hh
+      by_contra hbad
+      obtain ⟨b, z, hcap⟩ :=
+        ((H.event i).regularCrossing_or_cap_of_admissible_node
+          (records i).old_eq_retained (hNodes i hf hl)).resolve_left hbad
+      obtain ⟨Dbig, ζ, m, S, hRadius, hm, hζ, hcanonical, hscaleEq⟩ := hraw b
+      have hpoint : gamma ⟨i.succ, hf.trans i.castSucc_le_succ, hl⟩
+          (Real.sqrt (t.val - H.time i.succ)) = S.inclusion (S.witness.cap z) :=
+        Sum.inl_injective (hcap.symm.trans (S.cap_eq z))
+      have hstart : t.val - v ^ 2 < H.time i.succ := by
+        let start : Icc (0 : ℝ) H.horizon :=
+          ⟨t.val - v ^ 2, H.stageDomain_subset first hpastDomain⟩
+        have hactive : H.activeStage start = first :=
+          (H.mem_stageDomain_iff start first).mp hpastDomain
+        by_contra hn
+        have hi : i.succ ≤ first := by
+          simpa only [hactive] using H.le_activeStage start i.succ (not_lt.mp hn)
+        exact (not_le_of_gt (hf.trans_lt i.castSucc_lt_succ)) hi
+      have hcanonicalCopy := hcanonical
+      obtain ⟨_, _, _, _, _, _, _, hcapWindow⟩ := hcanonicalCopy
+      obtain ⟨xPast, hxPast, hwindowPoint⟩ := hcapWindow z
+      exact hwindowBarrier (nodeA i) (nodeE i) (nodeR i) (nodeQ i) (nodeRho i) hbox
+        H parameters records hfixed hscalarInitial t first hle v hv.le hvE hpastDomain
+        p hball gamma hC1 hInt hp hNodes hsmallAction.le i
+        (hf.trans i.castSucc_le_succ) hl hstart.le hpc hδnode hρnode hlater hderiv
+        b Dbig ζ m S hRadius hm hζ hcanonical hscaleEq
+        ⟨xPast, hxPast.trans hRbirth, hwindowPoint.trans hpoint.symm⟩
+    refine ⟨gamma, hC1, hAC, hInt, hp, hq, hNodes, hmin, hcrossAll, ?_⟩
+    intro etaError hetaError
+    exact H.exists_physical_cost_upper_support_of_attained_action_at_closed_pole first (H.activeStage t) hle
+      hv hupperSupport hpast hscalar gamma hAC hInt hNodes
+      (by simpa only [hp, hq] using hmin)
+      (hC1 ⟨first, le_rfl, hle⟩).contMDiffAt hcrossAll hetaError
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

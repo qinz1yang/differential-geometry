@@ -366,6 +366,114 @@ private theorem vert_acceleration_norm_le (e : CuspEmbedding W g K δ X)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
+/-- The scalar Hessian differs from differentiating a field evaluation by acceleration. -/
+private theorem vert_hessian_sub_eq {p : W.Carrier} {f : W.Carrier → ℝ}
+    (hf2 : ContMDiffAt W.model 𝓘(ℝ, ℝ) 2 f p)
+    (P : (y : W.Carrier) → TangentSpace W.model y)
+    (hP : MDifferentiableAt W.model (W.model.prod 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))
+      (fun y => (⟨y, P y⟩ : TotalSpace (EuclideanSpace ℝ (Fin 3)) (TangentSpace W.model))) p)
+    (v : TangentSpace W.model p) (hPv : P p = v) :
+    mvfderiv W.model (fun y => mvfderiv W.model f y (P y)) p v -
+      (CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g) f p v v =
+      mvfderiv W.model f p (leviCivitaConnectionOfMetric g P p v) := by
+  have hσ : ContMDiffAt W.model (W.model.prod 𝓘(ℝ, ℝ)) 2 (fun y =>
+      (⟨y, f y⟩ : TotalSpace ℝ (Bundle.Trivial W.Carrier ℝ))) p :=
+    (contMDiffAt_section (F := ℝ) (E := Bundle.Trivial W.Carrier ℝ) p).mpr hf2
+  have hcov : CovariantDerivative.ContMDiffCovariantDerivative
+      (CovariantDerivative.trivial W.model W.Carrier ℝ) ∞ :=
+    inferInstance
+  have hD := (hcov.contMDiffAt (m := 1) hσ (by norm_num)).mdifferentiableAt (by simp)
+  have h := (CovariantDerivative.trivial W.model W.Carrier ℝ).hessian_apply (LeviCivita g) hD hP v
+  simp only [CovariantDerivative.trivial_apply] at h
+  rw [hPv] at h
+  rw [h, sub_sub_cancel]
+  rfl
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+/-- Differentiate the first derivative along a vertical using its pushed forward field. -/
+private theorem vert_iteratedDeriv_two_eq (e : CuspEmbedding W g K δ X)
+    {f : W.Carrier → ℝ} (hf : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ f)
+    (t : Torus) {s : ℝ} (hs : 0 < s) (hs' : s < cuspDepth)
+    (V : Ec → ContMDiffSection halfCollarModel Ec ∞
+      (TangentSpace halfCollarModel : CuspHalfSpace → Type _))
+    (hV : ∀ᶠ r in 𝓝 (t, halfSpaceOneLift s), ∀ c : Ec, V c r = FiberBundle.extend
+      (E := (TangentSpace halfCollarModel : CuspHalfSpace → Type _)) Ec
+        (x := (t, halfSpaceOneLift s)) c r)
+    (hP : MDifferentiableAt W.model (W.model.prod 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))
+      (fun y => (⟨y, VectorField.mpullback W.model halfCollarModel
+        (invFunOn e.toFun cuspDomain) (fun r => V cuspUnitVertical r) y⟩ :
+          TotalSpace (EuclideanSpace ℝ (Fin 3)) (TangentSpace W.model)))
+      (e.toFun (t, halfSpaceOneLift s))) :
+    iteratedDeriv 2 (fun σ => f (e.toFun (t, halfSpaceOneLift σ))) s =
+      mvfderiv W.model (fun y => mvfderiv W.model f y
+        (VectorField.mpullback W.model halfCollarModel (invFunOn e.toFun cuspDomain)
+          (fun r => V cuspUnitVertical r) y)) (e.toFun (t, halfSpaceOneLift s))
+        (mfderiv halfCollarModel W.model e.toFun (t, halfSpaceOneLift s) cuspUnitVertical) := by
+  set q : CuspHalfSpace := (t, halfSpaceOneLift s) with hqdef
+  have hqz : q.2.val 0 = s := by
+    change (halfSpaceOneLift s).1 0 = s
+    rw [halfSpaceOneLift_val_zero, max_eq_left hs.le]
+  have hq : q ∈ cuspDomain := by
+    change q.2.val 0 < cuspDepth
+    rw [hqz]
+    exact hs'
+  set P := VectorField.mpullback W.model halfCollarModel (invFunOn e.toFun cuspDomain)
+    (fun r => V cuspUnitVertical r) with hPdef
+  set v : TangentSpace W.model (e.toFun q) :=
+    mfderiv halfCollarModel W.model e.toFun q cuspUnitVertical with hvdef
+  have hf2 : ContMDiffAt W.model 𝓘(ℝ, ℝ) 2 f (e.toFun q) := (hf _).of_le (by simp)
+  set Ψ : W.Carrier → ℝ := fun y => mvfderiv W.model f y (P y) with hΨ
+  have hΨd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) Ψ (e.toFun q) :=
+    mdifferentiableAt_pairing (mdiffAtCotangent_mvfderiv_of_contMDiffAt hf2) hP
+  set c₀ : ℝ → CuspHalfSpace := fun σ => (t, halfSpaceOneLift σ) with hc₀
+  have hed : MDifferentiableAt halfCollarModel W.model e.toFun q :=
+    (e.contMDiffOn.contMDiffAt (isOpen_cuspDomain.mem_nhds hq)).mdifferentiableAt (by simp)
+  have hderivΨ : deriv (fun σ => Ψ (e.toFun (c₀ σ))) s = mvfderiv W.model Ψ (e.toFun q) v := by
+    have hvert := e.hasDerivAt_vertical (f := Ψ) (x := t) hs hs' hΨd
+    rw [hvert.deriv]
+    rw [mfderiv_comp q hΨd hed]
+    rfl
+  -- `Ψ ∘ e ∘ c₀` is the first derivative of `f` along the vertical
+  have hc₀cont : ContinuousAt c₀ s :=
+    (continuousAt_const : ContinuousAt (fun _ : ℝ => t) s).prodMk
+      (hasMFDerivAt_halfSpaceOneLift_of_pos hs).continuousAt
+  have hev : ∀ᶠ σ in 𝓝 s, 0 < σ ∧ σ < cuspDepth ∧ ∀ c : Ec, (V c (c₀ σ)).2 = c.2 ∧
+      (V cuspUnitVertical (c₀ σ) : TangentSpace halfCollarModel (c₀ σ)) = cuspUnitVertical := by
+    have h1 : ∀ᶠ σ in 𝓝 s, ∀ c : Ec, (V c (c₀ σ)).2 = c.2 ∧
+        (V cuspUnitVertical (c₀ σ) : TangentSpace halfCollarModel (c₀ σ)) = cuspUnitVertical :=
+      hc₀cont.eventually (vert_V_vertical q V hV)
+    filter_upwards [Ioi_mem_nhds hs, Iio_mem_nhds hs', h1] with σ hσ1 hσ2 hσ3
+    exact ⟨hσ1, hσ2, hσ3⟩
+  have heq : (fun σ => Ψ (e.toFun (c₀ σ))) =ᶠ[𝓝 s]
+      deriv (fun σ => f (e.toFun (t, halfSpaceOneLift σ))) := by
+    filter_upwards [hev] with σ ⟨hσ0, hσ1, hσV⟩
+    have hrz : (c₀ σ).2.val 0 = σ := by
+      change (halfSpaceOneLift σ).1 0 = σ
+      rw [halfSpaceOneLift_val_zero, max_eq_left hσ0.le]
+    have hr : c₀ σ ∈ cuspDomain := by
+      change (c₀ σ).2.val 0 < cuspDepth
+      rw [hrz]
+      exact hσ1
+    have hvert := e.hasDerivAt_vertical (f := f) (x := t) hσ0 hσ1
+      ((hf _).mdifferentiableAt (by simp))
+    rw [hvert.deriv]
+    change mvfderiv W.model f (e.toFun (c₀ σ)) (P (e.toFun (c₀ σ))) = _
+    rw [hPdef, e.mpullback_invFunOn_apply hr (fun r => V cuspUnitVertical r), (hσV cuspUnitVertical).2]
+    have hedr : MDifferentiableAt halfCollarModel W.model e.toFun (c₀ σ) :=
+      (e.contMDiffOn.contMDiffAt (isOpen_cuspDomain.mem_nhds hr)).mdifferentiableAt (by simp)
+    have hfr : MDifferentiableAt W.model 𝓘(ℝ, ℝ) f (e.toFun (c₀ σ)) :=
+      (hf _).mdifferentiableAt (by simp)
+    rw [mfderiv_comp (c₀ σ) hfr hedr]
+    rfl
+  have hiter : iteratedDeriv 2 (fun σ => f (e.toFun (t, halfSpaceOneLift σ))) s =
+      mvfderiv W.model Ψ (e.toFun q) v := by
+    rw [iteratedDeriv_succ, iteratedDeriv_one, ← heq.deriv_eq]
+    exact hderivΨ
+  exact hiter
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
 /-- **A1: cusp verticals are almost geodesic.** For every smooth `f` on `W` with
 `|df(u)| ≤ L |u|_g` at `e(t, s)`, `0 < s < 100`, the second derivative of `f` along the vertical
 `σ ↦ e(t, σ)` differs from `Hess_g f(De ∂_z, De ∂_z)` by at most `3δ L` (`K ≥ 1`,
@@ -413,86 +521,11 @@ theorem CuspEmbedding.abs_iteratedDeriv_two_vertical_sub_hessian_le (e : CuspEmb
       (((V cuspUnitVertical).contMDiff _).mdifferentiableAt (by simp)) hinvC2
       (e.isInvertible_mfderiv_invFunOn hq) le_rfl
   have hf2 : ContMDiffAt W.model 𝓘(ℝ, ℝ) 2 f (e.toFun q) := (hf _).of_le (by simp)
-  have hσ : ContMDiffAt W.model (W.model.prod 𝓘(ℝ, ℝ)) 2 (fun y =>
-      (⟨y, f y⟩ : TotalSpace ℝ (Bundle.Trivial W.Carrier ℝ))) (e.toFun q) :=
-    (contMDiffAt_section (F := ℝ) (E := Bundle.Trivial W.Carrier ℝ) (e.toFun q)).mpr hf2
-  have hcov : CovariantDerivative.ContMDiffCovariantDerivative
-      (CovariantDerivative.trivial W.model W.Carrier ℝ) ∞ :=
-    inferInstance
-  have hD := (hcov.contMDiffAt (m := 1) hσ (by norm_num)).mdifferentiableAt (by simp)
-  have h := (CovariantDerivative.trivial W.model W.Carrier ℝ).hessian_apply (LeviCivita g) hD hP v
-  simp only [CovariantDerivative.trivial_apply] at h
   have hPq : P (e.toFun q) = v := by
     rw [hPdef, e.mpullback_invFunOn_apply hq (fun r => V cuspUnitVertical r), hVp]
-  rw [hPq] at h
-  -- the second derivative along the vertical
-  set Ψ : W.Carrier → ℝ := fun y => mvfderiv W.model f y (P y) with hΨ
-  have hΨd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) Ψ (e.toFun q) :=
-    mdifferentiableAt_pairing (mdiffAtCotangent_mvfderiv_of_contMDiffAt hf2) hP
-  set c₀ : ℝ → CuspHalfSpace := fun σ => (t, halfSpaceOneLift σ) with hc₀
-  set D0 : ℝ →L[ℝ] Ec := (0 : ℝ →L[ℝ] Et).prod
-    (ContinuousLinearMap.toSpanSingleton ℝ (WithLp.toLp 2 (fun _ : Fin 1 => (1 : ℝ)))) with hD0
-  have hc₀d : HasMFDerivAt 𝓘(ℝ, ℝ) halfCollarModel c₀ s D0 :=
-    (hasMFDerivAt_const t s).prodMk (hasMFDerivAt_halfSpaceOneLift_of_pos hs)
-  have hD01 : D0 1 = cuspUnitVertical := by
-    rw [hD0]
-    refine Prod.ext rfl ?_
-    ext i
-    fin_cases i
-    simp [cuspUnitVertical]
-  have hed : MDifferentiableAt halfCollarModel W.model e.toFun q :=
-    (e.contMDiffOn.contMDiffAt (isOpen_cuspDomain.mem_nhds hq)).mdifferentiableAt (by simp)
-  have hcomp : HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun σ => Ψ (e.toFun (c₀ σ))) s
-      ((mfderiv W.model 𝓘(ℝ, ℝ) Ψ (e.toFun q)).comp
-        ((mfderiv halfCollarModel W.model e.toFun q).comp D0)) :=
-    hΨd.hasMFDerivAt.comp s (hed.hasMFDerivAt.comp s hc₀d)
-  have hderivΨ : deriv (fun σ => Ψ (e.toFun (c₀ σ))) s = mvfderiv W.model Ψ (e.toFun q) v := by
-    have h1 := hcomp.mfderiv
-    rw [mfderiv_eq_fderiv] at h1
-    have hv := congrArg (fun D => NormedSpace.fromTangentSpace (𝕜 := ℝ) (Ψ (e.toFun (c₀ s)))
-      (D ((NormedSpace.fromTangentSpace (𝕜 := ℝ) s).symm (1 : ℝ)))) h1
-    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
-      ContinuousLinearEquiv.apply_symm_apply, fderiv_apply_one_eq_deriv] at hv
-    rw [hv]
-    change (mfderiv W.model 𝓘(ℝ, ℝ) Ψ (e.toFun q))
-      ((mfderiv halfCollarModel W.model e.toFun q) (D0 1)) = _
-    rw [hD01]
-    rfl
-  -- `Ψ ∘ e ∘ c₀` is the first derivative of `f` along the vertical
-  have hc₀cont : ContinuousAt c₀ s := hc₀d.continuousAt
-  have hev : ∀ᶠ σ in 𝓝 s, 0 < σ ∧ σ < cuspDepth ∧ ∀ c : Ec, (V c (c₀ σ)).2 = c.2 ∧
-      (V cuspUnitVertical (c₀ σ) : TangentSpace halfCollarModel (c₀ σ)) = cuspUnitVertical := by
-    have h1 : ∀ᶠ σ in 𝓝 s, ∀ c : Ec, (V c (c₀ σ)).2 = c.2 ∧
-        (V cuspUnitVertical (c₀ σ) : TangentSpace halfCollarModel (c₀ σ)) = cuspUnitVertical :=
-      hc₀cont.eventually (vert_V_vertical q V hV)
-    filter_upwards [Ioi_mem_nhds hs, Iio_mem_nhds hs', h1] with σ hσ1 hσ2 hσ3
-    exact ⟨hσ1, hσ2, hσ3⟩
-  have heq : (fun σ => Ψ (e.toFun (c₀ σ))) =ᶠ[𝓝 s]
-      deriv (fun σ => f (e.toFun (t, halfSpaceOneLift σ))) := by
-    filter_upwards [hev] with σ ⟨hσ0, hσ1, hσV⟩
-    have hrz : (c₀ σ).2.val 0 = σ := by
-      change (halfSpaceOneLift σ).1 0 = σ
-      rw [halfSpaceOneLift_val_zero, max_eq_left hσ0.le]
-    have hr : c₀ σ ∈ cuspDomain := by
-      change (c₀ σ).2.val 0 < cuspDepth
-      rw [hrz]
-      exact hσ1
-    have hvert := e.hasDerivAt_vertical (f := f) (x := t) hσ0 hσ1
-      ((hf _).mdifferentiableAt (by simp))
-    rw [hvert.deriv]
-    change mvfderiv W.model f (e.toFun (c₀ σ)) (P (e.toFun (c₀ σ))) = _
-    rw [hPdef, e.mpullback_invFunOn_apply hr (fun r => V cuspUnitVertical r), (hσV cuspUnitVertical).2]
-    have hedr : MDifferentiableAt halfCollarModel W.model e.toFun (c₀ σ) :=
-      (e.contMDiffOn.contMDiffAt (isOpen_cuspDomain.mem_nhds hr)).mdifferentiableAt (by simp)
-    have hfr : MDifferentiableAt W.model 𝓘(ℝ, ℝ) f (e.toFun (c₀ σ)) :=
-      (hf _).mdifferentiableAt (by simp)
-    rw [mfderiv_comp (c₀ σ) hfr hedr]
-    rfl
-  have hiter : iteratedDeriv 2 (fun σ => f (e.toFun (t, halfSpaceOneLift σ))) s =
-      mvfderiv W.model Ψ (e.toFun q) v := by
-    rw [iteratedDeriv_succ, iteratedDeriv_one, ← heq.deriv_eq]
-    exact hderivΨ
-  rw [hiter, h, sub_sub_cancel]
+  have hiter := vert_iteratedDeriv_two_eq e hf t hs hs' V hV hP
+  have hh := vert_hessian_sub_eq (g := g) hf2 P hP v hPq
+  rw [hiter, hh]
   change |mvfderiv W.model f (e.toFun q) w| ≤ 3 * δ * L
   calc |mvfderiv W.model f (e.toFun q) w| ≤ L * Real.sqrt (g.inner (e.toFun q) w w) := hdf w
     _ ≤ L * (3 * δ) := mul_le_mul_of_nonneg_left hw hL0

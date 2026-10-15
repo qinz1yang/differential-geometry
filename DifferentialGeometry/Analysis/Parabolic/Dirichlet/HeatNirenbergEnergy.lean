@@ -47,7 +47,19 @@ private theorem heat_nirenberg_energy_scalar
     e ≤ (4 / lam) * ((3 * k / 2) * Cm * U + (C₀ + Cr) * V + Cf * P) := by
   rw [div_mul_eq_mul_div]
   apply (le_div_iff₀ hlam).mpr
-  nlinarith only [he, hcoer, hnegative, hsource, hmass]
+  linarith only [he, hcoer, hnegative, hsource, hmass]
+
+private theorem heat_nirenberg_energy_max_bound
+    {s a b c k U V P : ℝ} (hs : 0 ≤ s) (hU : 0 ≤ k * U)
+    (hV : 0 ≤ V) (hP : 0 ≤ P) :
+    s * ((3 * k / 2) * a * U + b * V + c * P) ≤
+      (s * max (3 / 2 * a) (max b c)) * (k * U + V + P) := by
+  have ha := mul_le_mul_of_nonneg_right (le_max_left (3 / 2 * a) (max b c)) hU
+  have hb := mul_le_mul_of_nonneg_right
+    ((le_max_left b c).trans (le_max_right (3 / 2 * a) (max b c))) hV
+  have hc := mul_le_mul_of_nonneg_right
+    ((le_max_right b c).trans (le_max_right (3 / 2 * a) (max b c))) hP
+  linarith only [mul_le_mul_of_nonneg_left (add_le_add (add_le_add ha hb) hc) hs]
 
 private theorem integral_heat_nirenberg_energy_le
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
@@ -93,8 +105,7 @@ private theorem integral_heat_nirenberg_energy_le
   intro L J B E V hcoerF hmassbound hVbound ζ K hζsmooth hζ hζpos hζlip hζ0 hζT
   let Cf := (2 * (lam / 4))⁻¹
   let Cr := lam * N^2 * C₁
-  let Q : Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q) →L[ℝ]
-      H1ComplDirichlet q →L[ℝ] ℝ := (ContinuousLinearMap.precomp ℝ J).comp (innerSL ℝ)
+  let Q := (ContinuousLinearMap.precomp ℝ J).comp (innerSL ℝ)
   let β : timeL2 (H1ComplDirichlet q →L[ℝ] ℝ) T := Q.compLpL 2 (timeMeasure T) f
   have hβ : ∀ᵐ t ∂timeMeasure T, β t = Q (f t) := Q.coeFn_compLpL f
   have hmass : w.toFun =ᵐ[timeMeasure T] fun t => B (u t) := by
@@ -150,7 +161,7 @@ private theorem integral_heat_nirenberg_energy_le
   have hVI : Integrable V (timeMeasure T) := by
     let R := chartRestrictionLp q α hΩ.measurableSet hΩc
       (hΩs.trans (image_mono interior_subset)) 2
-    let A : H1ComplDirichlet q →L[ℝ] Lp ℝ 2 (volume.restrict Ω) := R.comp J
+    let A := R.comp J
     have hv := Sobolev.integrable_integral_sq_diffQuot_on_comp hΩ.measurableSet
       (isClosed_tsupport η).measurableSet k h hroomh A (Lp.memLp u)
     apply hv.congr
@@ -337,14 +348,30 @@ private theorem exists_heat_nirenberg_energy_bound
   let C₁ := he₁.choose_spec.2.choose
   have hC₁ := he₁.choose_spec.2.choose_spec.1
   have hc₁ := he₁.choose_spec.2.choose_spec.2.2
-  obtain ⟨Ω', hΩ', hηΩ', hΩ'Ω, hΩ'c⟩ :=
-    exists_open_between_and_isCompact_closure hηc hΩ hηs
-  obtain ⟨Ω'', hΩ'', hηΩ'', hΩ''Ω', hΩ''c⟩ :=
-    exists_open_between_and_isCompact_closure hηc hΩ' hηΩ'
-  obtain ⟨r, hr, hrroom⟩ := hΩ''c.exists_cthickening_subset_open hΩ' hΩ''Ω'
-  obtain ⟨Cm, hCm, hmb⟩ := exists_integral_cutoff_sq_diffQuot_chartInverse_le q α hΩ hΩc hΩs
+  have hΩ'prod := exists_open_between_and_isCompact_closure hηc hΩ hηs
+  let Ω' := hΩ'prod.choose
+  have hΩ' := hΩ'prod.choose_spec.1
+  have hηΩ' := hΩ'prod.choose_spec.2.1
+  have hΩ'Ω := hΩ'prod.choose_spec.2.2.1
+  have hΩ'c := hΩ'prod.choose_spec.2.2.2
+  have hΩ''prod := exists_open_between_and_isCompact_closure hηc hΩ' hηΩ'
+  let Ω'' := hΩ''prod.choose
+  have hΩ'' := hΩ''prod.choose_spec.1
+  have hηΩ'' := hΩ''prod.choose_spec.2.1
+  have hΩ''Ω' := hΩ''prod.choose_spec.2.2.1
+  have hΩ''c := hΩ''prod.choose_spec.2.2.2
+  have hrprod := hΩ''c.exists_cthickening_subset_open hΩ' hΩ''Ω'
+  let r := hrprod.choose
+  have hr := hrprod.choose_spec.1
+  have hrroom := hrprod.choose_spec.2
+  have hCmprod := exists_integral_cutoff_sq_diffQuot_chartInverse_le q α hΩ hΩc hΩs
     hΩ' hΩ'' hΩ'c hΩ'Ω hΩ''c hη.continuous hηc hηΩ'' hr hrroom
-  obtain ⟨N, hN⟩ := (hηc.fderiv ℝ).exists_bound_of_continuous (hη.continuous_fderiv (by simp))
+  let Cm := hCmprod.choose
+  have hCm := hCmprod.choose_spec.1
+  have hmb := hCmprod.choose_spec.2
+  have hNprod := (hηc.fderiv ℝ).exists_bound_of_continuous (hη.continuous_fderiv (by simp))
+  let N := hNprod.choose
+  have hN := hNprod.choose_spec
   have hNd k z : |fderiv ℝ η z (EuclideanSpace.single k 1)| ≤ N := by
     calc
       _ = ‖fderiv ℝ η z (EuclideanSpace.single k 1)‖ := (Real.norm_eq_abs _).symm
@@ -392,7 +419,8 @@ private theorem exists_heat_nirenberg_energy_bound
     convert hmb k h (hh.trans hdr) v using 1
     apply integral_congr_ae
     filter_upwards [] with z
-    ring
+    simp only [pow_two]
+    ac_rfl
   let Ei := fun i t => ∫ z, (η z * Sobolev.diffQuot k h
     (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t)) z)^2
   let E := fun t => ∑ i, Ei i t
@@ -426,15 +454,8 @@ private theorem exists_heat_nirenberg_energy_bound
     integral_nonneg_of_ae (hχpos.mono fun t ht => mul_nonneg ht (sq_nonneg _))
   have hPn : 0 ≤ ∫ t, ζ t * P t ∂timeMeasure T :=
     integral_nonneg_of_ae (hχpos.mono fun t ht => mul_nonneg ht (integral_nonneg fun _ => sq_nonneg _))
-  have hb₀ := mul_le_mul_of_nonneg_right (le_max_left (3/2*Cm) (max (C₀+Cr) Cf)) hA
-  have hb₁ := mul_le_mul_of_nonneg_right
-    ((le_max_left (C₀+Cr) Cf).trans (le_max_right (3/2*Cm) (max (C₀+Cr) Cf))) hUn
-  have hb₂ := mul_le_mul_of_nonneg_right
-    ((le_max_right (C₀+Cr) Cf).trans (le_max_right (3/2*Cm) (max (C₀+Cr) Cf))) hPn
   apply hb.trans
-  dsimp only [C, E, Ei, P]
-  nlinarith only [mul_le_mul_of_nonneg_left (add_le_add (add_le_add hb₀ hb₁) hb₂)
-    (show 0 ≤ 4 / lam by positivity)]
+  exact heat_nirenberg_energy_max_bound (show 0 ≤ 4 / lam by positivity) hA hUn hPn
 
 
 theorem exists_integral_cutoff_diffQuot_weakPartial_le_of_heat_timeH1
@@ -479,17 +500,23 @@ theorem exists_integral_cutoff_diffQuot_weakPartial_le_of_heat_timeH1
       metricCompatible := fun t => Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
   let U := toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target
   have hU : IsOpen U := (toEuclidean (E := EuN)).isOpenMap _ isOpen_interior
-  obtain ⟨φ, _, hφ₀⟩ := Sobolev.Chart.exists_smoothMap_mul_chartDensity_eq_one
+  have hφprod := Sobolev.Chart.exists_smoothMap_mul_chartDensity_eq_one
     q α hU (Subset.rfl : U ⊆ U) hΩc hΩs
+  let φ := hφprod.choose
+  have hφ₀ := hφprod.choose_spec.2
   have hφ (z) (hz : z ∈ Ω) := hφ₀ z (subset_closure hz)
-  obtain ⟨lam, hlam, hcoer₀⟩ :=
+  have hlamprod :=
     Laplacian.MetricExtension.exists_uniform_inv_gram_quadratic_lower_bound
       (G := G) hG isCompact_Icc hreg α hΩc (hΩs.trans (image_mono interior_subset))
+  let lam := hlamprod.choose
+  have hlam := hlamprod.choose_spec.1
+  have hcoer₀ := hlamprod.choose_spec.2
   have hcoer : ∀ t ∈ Icc (0 : ℝ) T, ∀ y ∈ Ω, ∀ ξ : Fin (Module.finrank ℝ EuN) → ℝ,
       lam * ∑ i, (ξ i)^2 ≤ ∑ i, ∑ j,
         Laplacian.MetricExtension.invGramOnEuclid (g t) α i j y * ξ i * ξ j := by
     intro t ht y hy ξ
     have hb := hcoer₀ t ht y (subset_closure hy) (WithLp.toLp 2 ξ)
+    change lam * ‖(WithLp.toLp 2 ξ : EuStd)‖^2 ≤ _ at hb
     simp only [EuclideanSpace.norm_sq_eq, Real.norm_eq_abs, sq_abs,
       PiLp.inner_apply, DeGiorgi.matMulE_apply, Matrix.mulVec, dotProduct, Matrix.of_apply,
       Real.inner_apply] at hb
@@ -499,7 +526,7 @@ theorem exists_integral_cutoff_diffQuot_weakPartial_le_of_heat_timeH1
     rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro j hj
-    ring
+    ac_rfl
   exact exists_heat_nirenberg_energy_bound (G := G) hG hT hreg q hCg hequiv Cv hCv0 hCvtop hvol
     α hΩ hΩc hΩs hη hηc hηs hηb φ hφ hlam hcoer
 

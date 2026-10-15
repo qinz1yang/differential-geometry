@@ -74,7 +74,7 @@ theorem exists_timeH1_weighted_weak_partial_dual
       apply congrArg Neg.neg
       exact integral_congr_ae (hQ.symm.mul Filter.EventuallyEq.rfl)
     intro v
-    rw [hw t ht]
+    refine (congrArg (fun A : H1ComplDirichlet q →L[ℝ] ℝ => A v) (hw t ht)).trans ?_
     refine (hLweak (z.toFun t) Q hweak v).trans ?_
     exact integral_congr_ae ((hQ.mul Filter.EventuallyEq.rfl).mul (hR v))
   · filter_upwards [hwd] with t hwt

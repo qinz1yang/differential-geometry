@@ -239,12 +239,6 @@ private theorem metric_curvature_heat_gauge_iff
   let hd := isMetricCompatible_pullback_leviCivita (g t) (κ t) hκ₁ hκmetric
   let _ : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let _ : ∀ x, FiniteDimensional ℝ (W x) := fun x => VectorBundle.finiteDimensional ℝ G W x
-  let _ : ∀ x, NormedAddCommGroup (⋀[ℝ]^2 (V x)) := fun x => inferInstance
-  let _ : ∀ x, InnerProductSpace ℝ (⋀[ℝ]^2 (V x)) := fun x => inferInstance
-  let _ : ∀ x, NormedSpace ℝ (⋀[ℝ]^2 (V x)) := fun x => inferInstance
-  let _ : ∀ x, NormedAddCommGroup (⋀[ℝ]^2 (W x)) := fun x => inferInstance
-  let _ : ∀ x, InnerProductSpace ℝ (⋀[ℝ]^2 (W x)) := fun x => inferInstance
-  let _ : ∀ x, NormedSpace ℝ (⋀[ℝ]^2 (W x)) := fun x => inferInstance
   let _ := Bundle.ExteriorPower.totalSpaceTopology F V 2
   let _ := Bundle.ExteriorPower.fiberBundle F V 2
   let _ := Bundle.ExteriorPower.vector_bundle F V 2

@@ -445,6 +445,21 @@ theorem covDerivComponent_eq_euclidPartial_add_lowerOrder
   rw [inputSlot_sub_outputSlot_eq_lowerOrderTerm (I := I) (M := M) g r s S α m
     Idx Jdx hy]
 
+private theorem contDiffOn_scalar_sum_mul_of_eqOn
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {ι : Type*} [Fintype ι] {t : Set V}
+    (a f h : ι → V → ℝ)
+    (ha : ∀ i, ContDiffOn ℝ ∞ (a i) t)
+    (hf : ∀ i, ContDiffOn ℝ ∞ (f i) t)
+    (heq : ∀ i, Set.EqOn (h i) (f i) t) :
+    ContDiffOn ℝ ∞ (fun x => ∑ i, a i x * h i x) t := by
+  classical
+  have hsum : ContDiffOn ℝ ∞ (fun x => ∑ i, a i x * f i x) t :=
+    ContDiffOn.sum (fun i _ => (ha i).mul (hf i))
+  refine hsum.congr (fun x hx => ?_)
+  exact Finset.sum_congr rfl (fun i _ =>
+    congrArg (fun z : ℝ => a i x * z) (heq i hx))
+
 omit [CompleteSpace E] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem covDerivComponent_lowerOrder_contDiffOn
@@ -463,40 +478,20 @@ theorem covDerivComponent_lowerOrder_contDiffOn
       (covDerivLowerOrderTerm (I := I) (M := M) g r s S α m Idx Jdx)
       (chartTargetEuclid (I := I) (M := M) α) := by
   classical
-  have hsummand : ∀ p : (Fin r → Fin (Module.finrank ℝ E)) ×
-        (Fin s → Fin (Module.finrank ℝ E)),
-      ContDiffOn ℝ ∞
-        (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-          covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx p.1 Jdx p.2 y *
-            tensorChartComponentRaw (I := I) (M := M) g r s S α p.1 p.2
-              ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
-        (chartTargetEuclid (I := I) (M := M) α) := by
-    intro p
-    have hcoeff : ContDiffOn ℝ ∞
-        (covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx p.1 Jdx p.2)
-        (chartTargetEuclid (I := I) (M := M) α) :=
-      covDerivLowerOrderCoeff_contDiffOn (I := I) (M := M) g r s α m
-        Idx p.1 Jdx p.2
-    have hrawfac : ContDiffOn ℝ ∞
-        (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-          tensorChartComponentRaw (I := I) (M := M) g r s S α p.1 p.2
-            ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
-        (chartTargetEuclid (I := I) (M := M) α) := by
-      refine (hraw p.1 p.2).congr (fun y hy => ?_)
-      exact (chartPushedRaw_apply_of_mem (I := I) (M := M) α
-        (tensorChartComponentRaw (I := I) (M := M) g r s S α p.1 p.2) hy).symm
-    exact hcoeff.mul hrawfac
-  have hsum :
-      ContDiffOn ℝ ∞
-        (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-          ∑ p : (Fin r → Fin (Module.finrank ℝ E)) ×
-                (Fin s → Fin (Module.finrank ℝ E)),
-            covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx p.1 Jdx p.2 y *
-              tensorChartComponentRaw (I := I) (M := M) g r s S α p.1 p.2
-                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
-        (chartTargetEuclid (I := I) (M := M) α) :=
-    ContDiffOn.sum (fun p _ => hsummand p)
-  exact hsum
+  exact contDiffOn_scalar_sum_mul_of_eqOn
+    (t := chartTargetEuclid (I := I) (M := M) α)
+    (fun p : (Fin r → Fin (Module.finrank ℝ E)) ×
+        (Fin s → Fin (Module.finrank ℝ E)) =>
+      covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx p.1 Jdx p.2)
+    (fun p => chartPushedRaw I α
+      (tensorChartComponentRaw (I := I) (M := M) g r s S α p.1 p.2))
+    (fun p y => tensorChartComponentRaw (I := I) (M := M) g r s S α p.1 p.2
+      ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
+    (fun p => covDerivLowerOrderCoeff_contDiffOn (I := I) (M := M) g r s α m
+      Idx p.1 Jdx p.2)
+    (fun p => hraw p.1 p.2)
+    (fun p y hy => (chartPushedRaw_apply_of_mem (I := I) (M := M) α
+      (tensorChartComponentRaw (I := I) (M := M) g r s S α p.1 p.2) hy).symm)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in

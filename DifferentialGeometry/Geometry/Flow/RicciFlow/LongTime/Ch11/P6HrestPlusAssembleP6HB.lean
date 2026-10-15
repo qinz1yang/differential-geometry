@@ -489,6 +489,10 @@ theorem canonicalLateCore_of_normalizedS_plus_P6HB :
     exact hbd ind c hc Tn pT hTc aSeed haT hclock h1 hsm seedTrace σ y R hsT has L hRdef hRpos hRr
       hL hsel hgood hwin hwin' hroom hradii (Or.inr hcls)
 
+private theorem mapExistsAnd_P6HB {α : Type} {P Q R : α → Prop}
+    (h : ∃ a, P a ∧ Q a) (f : ∀ a, Q a → R a) : ∃ a, P a ∧ R a :=
+  ⟨h.choose, h.choose_spec.1, f h.choose h.choose_spec.2⟩
+
 /-- **`hbd` 槽填入**：plus 版组装 + G3b `hbd_P6HB`。见文件头。 -/
 theorem canonicalLateCore_of_normalizedS_plus_hbd_P6HB :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
@@ -1045,13 +1049,13 @@ theorem canonicalLateCore_of_normalizedS_plus_hbd_P6HB :
         (∀ k, (Kh k).time (Fin.last (Kh k).eventCount) < (σ k : ℝ) ∧
           (σ k : ℝ) < (Kh k).horizon) → False) →
       GC.LongTime.Ch11.CanonicalLateCore_P6X F ε C1 C2 := by
-  have hH := canonicalLateCore_of_normalizedS_plus_P6HB.{u}
-  refine ⟨hH.choose, hH.choose_spec.1, fun ε hε hsm hεW hεX hεN hεc => ?_⟩
-  have gH := hH.choose_spec.2 ε hε hsm hεW hεX hεN hεc
-  refine ⟨gH.choose, gH.choose_spec.1, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩
+  refine mapExistsAnd_P6HB canonicalLateCore_of_normalizedS_plus_P6HB.{u} ?_
+  intro epsW hH ε hε hsm hεW hεX hεN hεc
+  refine mapExistsAnd_P6HB (hH ε hε hsm hεW hεX hεN hεc) ?_
+  intro C gH C1 C2 Ctime hC1 hC2 hCt
   intro P g F q hanti hcan hder hgapSS hgapF C1f C2f m η₁ C1₁ C2₁ kk Ctime₁ hcapWL hfoot htrans
     hseedFP hcen hrerunE8 hlocH hrerunF8
-  exact gH.choose_spec.2 hC1 hC2 hCt hanti hcan hder hgapSS hgapF
+  exact gH hC1 hC2 hCt hanti hcan hder hgapSS hgapF
     (hbd_P6HB hcapWL hfoot htrans hseedFP hcen hrerunE8 hlocH hrerunF8)
 
 end ObservedHistory

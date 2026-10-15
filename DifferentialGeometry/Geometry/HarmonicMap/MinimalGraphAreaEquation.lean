@@ -479,12 +479,28 @@ theorem chartLeadingPlaneProjection_graph_area_equation
   let F : ℂ → M := fun y => U (e.symm y)
   let Xe : ℂ → E := fun y => X (e.symm y)
   let O : TopologicalSpace.Opens ℂ := ⟨e.target, e.open_target⟩
-  have hdata := chartLeadingPlaneProjection_graph_equation g hs (hU.mono hsdisk)
-    (fun z hz => hconf z (hsdisk hz)) (fun z hz => htension z (hsdisk hz))
-    hchart N hunit hprojN hsplit e hesource he heinverse
+  change ∃ L : ℂ →L[ℝ] E,
+    (∀ w, L w = lift w) ∧ (∀ w, proj (L w) = w) ∧
+    ContDiffOn ℝ ∞ h e.target ∧
+    ∀ y ∈ e.target,
+      Analysis.complexDivergence
+        (fun q => (chartGraphAreaFlux g p (X a) (proj (X a)) L N q (h q)
+          (fderiv ℝ h q 1, fderiv ℝ h q Complex.I)).1)
+        (fun q => (chartGraphAreaFlux g p (X a) (proj (X a)) L N q (h q)
+          (fderiv ℝ h q 1, fderiv ℝ h q Complex.I)).2) y =
+        chartGraphAreaSource g p (X a) (proj (X a)) L N y (h y)
+          (fderiv ℝ h y 1, fderiv ℝ h y Complex.I)
+  have hcoord : (fun q => extChartAt 𝓘(ℝ, E) p (F q)) = Xe := rfl
+  have hcomp : Xe = X ∘ e.symm := rfl
+  have hdata : ContDiffOn ℝ ∞ h e.target ∧
+      ∀ y ∈ e.target, Xe y = X a + lift (y - proj (X a)) + h y • N := by
+    have hd := chartLeadingPlaneProjection_graph_equation g hs (hU.mono hsdisk)
+      (fun z hz => hconf z (hsdisk hz)) (fun z hz => htension z (hsdisk hz))
+      hchart N hunit hprojN hsplit e hesource he heinverse
+    exact ⟨hd.1, hd.2.1⟩
   have hh : ContDiffOn ℝ ∞ h e.target := hdata.1
   have hgraph : ∀ y ∈ e.target,
-      Xe y = X a + lift (y - proj (X a)) + h y • N := hdata.2.1
+      Xe y = X a + lift (y - proj (X a)) + h y • N := hdata.2
   have hX : ContDiffOn ℝ ∞ X s := by
     intro z hz
     exact (((contMDiffAt_extChartAt' (I := 𝓘(ℝ, E)) (n := ∞) (hchart z hz)).comp z
@@ -495,6 +511,9 @@ theorem chartLeadingPlaneProjection_graph_area_equation
     change chartLeadingPlaneProjection g p (U a) b
       (extChartAt 𝓘(ℝ, E) p (U (e.symm y))) = y
     exact (congrFun he (e.symm y)).symm.trans (e.right_inv hy)
+  change proj N = 0 at hprojN
+  change ∀ v : E, v = lift (proj v) + Q N v • N at hsplit
+  clear_value Q proj X lift h Xe
   have hprojD (y : ℂ) (hy : y ∈ e.target) :
       proj.comp (fderiv ℝ Xe y) = ContinuousLinearMap.id ℝ ℂ := by
     have hnear : proj ∘ Xe =ᶠ[𝓝 y] id := by
@@ -532,12 +551,14 @@ theorem chartLeadingPlaneProjection_graph_area_equation
       (hs.mem_nhds (hesource (e.map_target q.property)))).differentiableAt (by simp))
     (fun q => (heinverse.contDiffAt
       (e.open_target.mem_nhds q.property)).differentiableAt (by simp))
-    hFon hFchart rfl (fun q => hprojD q q.property)
+    hFon hFchart (hcoord.trans hcomp)
+    (fun q => by rw [← hcomp]; exact hprojD q q.property)
   refine ⟨L, hL, hprojL, hh, ?_⟩
   intro y hy
   exact complexDivergence_chartGraphAreaFlux_of_harmonic_reparametrization
     O g U F e.symm p (X a) (proj (X a)) L N h hU hψ hmaps hregular.1 hF hregular.2
     (fun _ _ => rfl) hconf htension hh hFchart
-    (fun q hq => by simpa only [hL] using hgraph q hq) ⟨y, hy⟩
+    (fun q hq => (congrFun hcoord q).trans
+      (by simpa only [hL] using hgraph q hq)) ⟨y, hy⟩
 
 end DifferentialGeometry.Geometry

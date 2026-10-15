@@ -40,7 +40,8 @@ theorem cylinderReferenceMetric_inner (q : cylinderReferenceCopy.Q)
 theorem pullback_cylinderReferenceMetric :
     Diffeomorph.pullbackMetricCross cylinderReferenceMetric cylinderReferenceCopy.equiv =
       roundCylinderMetric (E := E3) (n := 2) := by
-  exact Diffeomorph.pullbackMetricCross_symm_eq_iff.mpr rfl
+  apply Diffeomorph.pullbackMetricCross_symm_eq_iff.mpr
+  rfl
 
 theorem cylinderReferenceMetric_edist (q r : cylinderReferenceCopy.Q) :
     riemannianEDistOf cylinderReferenceMetric q r =

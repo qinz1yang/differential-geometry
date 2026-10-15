@@ -53,22 +53,29 @@ theorem exists_smooth_conductivity_harmonic_function_fderiv_ne_zero
     have hden : 0 < 4 * (H + 1) := by positivity
     have hprod : R * (4 * (H + 1)) ≤ 1 :=
       (le_div_iff₀ hden).mp (min_le_right _ _)
-    nlinarith [mul_nonneg hH hR.le]
+    have hHR : H * R ≤ 1 / 4 := by
+      nlinarith only [hprod, hR.le]
+    calc
+      H * R ^ 2 = (H * R) * R := by ring
+      _ ≤ (1 / 4) * R := mul_le_mul_of_nonneg_right hHR hR.le
+      _ ≤ (1 / 4) * (1 / 4) :=
+        mul_le_mul_of_nonneg_left hRquarter (by norm_num)
+      _ < 1 / 4 := by norm_num
   obtain ⟨A, u, v, hAB, hlamEq, hu, hzero, hv, huv, hdiv, hdivClassical⟩ :=
     DeGiorgi.exists_smooth_dirichlet_solution_of_posDef (by norm_num : 2 ≤ 2) B hpos
       (0 : V) (2 * R) (e 0) 0
   have hz : DeGiorgi.MemH01 (fun x => u x - x 0) (Metric.ball (0 : V) (2 * R)) := by
     simpa [PiLp.inner_apply, PiLp.single_apply] using hzero
-  have hbar' := hbar (2 * R) (by positivity) (by linarith) A u v
+  have hbar' := hbar (2 * R) (by positivity) (by linarith only [hRquarter]) A u v
     (DeGiorgi.isHomogeneousWeakSolution_isSolution hu) (fun x _ => congrFun hAB x)
     hz hv.continuousOn huv
   let w : V → ℝ := fun x => v x - x 0
   have hw : ContDiffOn ℝ ∞ w (Metric.ball (0 : V) (2 * R)) :=
     hv.sub ((contDiff_piLp_apply (p := 2) (i := (0 : Fin 2))).contDiffOn)
   have hball : Metric.closedBall (0 : V) R ⊆ Metric.ball 0 (2 * R) :=
-    Metric.closedBall_subset_ball (by linarith)
+    Metric.closedBall_subset_ball (by linarith only [hR])
   have hOne : Metric.closedBall (0 : V) R ⊆ Metric.closedBall 0 1 :=
-    Metric.closedBall_subset_closedBall (by linarith)
+    Metric.closedBall_subset_closedBall (by linarith only [hRquarter])
   have hum : ∀ x ∈ Metric.closedBall (0 : V) R, |w x| ≤ M₀ * R ^ 2 := by
     intro x hx
     have h := (hbar' x (hball hx)).1.trans (hbar' x (hball hx)).2
@@ -112,7 +119,9 @@ theorem exists_smooth_conductivity_harmonic_function_fderiv_ne_zero
     have h1 := (sq_le_sq₀ (abs_nonneg _) hC0).mpr (hdata.2.2.2 1 0)
     simp only [Fin.sum_univ_two]
     simp only [sq_abs] at h0 h1
-    nlinarith
+    calc
+      _ ≤ C ^ 2 + C ^ 2 := add_le_add h0 h1
+      _ ≤ (2 * C) ^ 2 := by nlinarith only [sq_nonneg C]
   have hcoer (x : V) (hx : x ∈ Metric.ball (0 : V) R) (ξ : Fin 2 → ℝ) :
       lam * (∑ i, ξ i ^ 2) ≤ ∑ i, ∑ j, B.a x i j * ξ i * ξ j := by
     have h := B.coercive x (mem_univ _) (WithLp.toLp 2 ξ)
@@ -120,29 +129,29 @@ theorem exists_smooth_conductivity_harmonic_function_fderiv_ne_zero
       Matrix.mulVec, dotProduct, Fin.sum_univ_two, RCLike.inner_apply,
       conj_trivial, Real.norm_eq_abs, sq_abs] at h ⊢
     nlinarith only [h]
-  have hbound := sum_sq_fderiv_le_of_scalar_elliptic_bounds B.a b Metric.isOpen_ball
-    (hw.of_le (by decide))
-    hR (show R ≤ 1 by linarith) hlam hC0 hC0 hC0 (mul_nonneg hM₀ (sq_nonneg R)) hC0 hball
-    (fun x _ => hpos x) (fun x _ i j => (B.smooth_a i j).differentiable (by simp) x)
-    (fun x _ j => (hb j).differentiable (by simp) x) hcoer
-    (fun x hx => (hbounds x (hOne (Metric.ball_subset_closedBall hx))).1)
-    (fun x hx => (hbounds x (hOne (Metric.ball_subset_closedBall hx))).2.1)
-    (fun x hx => (hbounds x (hOne (Metric.ball_subset_closedBall hx))).2.2.2)
-    (fun x hx => (hbounds x (hOne (Metric.ball_subset_closedBall hx))).2.2.1)
-    hforce hum (fun x hx => by
-      rw [hLw x (hball (Metric.ball_subset_closedBall hx)), abs_neg]
-      exact (hbounds x (hOne (Metric.ball_subset_closedBall hx))).2.2.1 0)
+  have hbound : (∑ j, (fderiv ℝ w 0 (e j)) ^ 2) ≤
+      K * (M₀ * R ^ 2) ^ 2 / R ^ 2 +
+        2 * K * (M₀ * R ^ 2) * C + R ^ 2 * (2 * C) ^ 2 := by
+    simpa only [one_pow, mul_one, K, lam] using
+      (sum_sq_fderiv_le_of_scalar_elliptic_bounds B.a b Metric.isOpen_ball
+        (hw.of_le (by decide))
+        hR (show R ≤ 1 by linarith only [hRquarter]) hlam hC0 hC0 hC0 (mul_nonneg hM₀ (sq_nonneg R)) hC0 hball
+        (fun x _ => hpos x) (fun x _ i j => (B.smooth_a i j).differentiable (by simp) x)
+        (fun x _ j => (hb j).differentiable (by simp) x) hcoer
+        (fun x hx => (hbounds x (hOne (Metric.ball_subset_closedBall hx))).1)
+        (fun x hx => (hbounds x (hOne (Metric.ball_subset_closedBall hx))).2.1)
+        (fun x hx => (hbounds x (hOne (Metric.ball_subset_closedBall hx))).2.2.2)
+        (fun x hx => (hbounds x (hOne (Metric.ball_subset_closedBall hx))).2.2.1)
+        hforce hum (fun x hx => by
+          rw [hLw x (hball (Metric.ball_subset_closedBall hx)), abs_neg]
+          exact (hbounds x (hOne (Metric.ball_subset_closedBall hx))).2.2.1 0))
   have hgradBound : (∑ j, (fderiv ℝ w 0 (e j)) ^ 2) < 1 / 4 := by
     have he : K * (M₀ * R ^ 2) ^ 2 / R ^ 2 +
         2 * K * (M₀ * R ^ 2) * C + R ^ 2 * (2 * C) ^ 2 = H * R ^ 2 := by
       dsimp only [H]
       field_simp [hR.ne']
-    change (∑ j, (fderiv ℝ w 0 (e j)) ^ 2) ≤ _ at hbound
-    have hbound' : (∑ j, (fderiv ℝ w 0 (e j)) ^ 2) ≤
-        K * (M₀ * R ^ 2) ^ 2 / R ^ 2 + 2 * K * (M₀ * R ^ 2) * C + R ^ 2 * (2 * C) ^ 2 := by
-      simpa only [one_pow, mul_one, K, lam] using hbound
-    rw [he] at hbound'
-    exact hbound'.trans_lt hsmall
+    rw [he] at hbound
+    exact hbound.trans_lt hsmall
   refine ⟨2 * R, by positivity, v, hv, hdiv, ?_⟩
   intro hvzero
   have hd0 : fderiv ℝ v 0 (e 0) = 0 := by
@@ -162,7 +171,9 @@ theorem exists_smooth_conductivity_harmonic_function_fderiv_ne_zero
     (f := fun j : Fin 2 => (fderiv ℝ w 0 (e j)) ^ 2) (fun j _ => sq_nonneg _)
     (Finset.mem_univ (0 : Fin 2))
   rw [hw0] at hsingle
-  nlinarith
+  have hlarge : (1 : ℝ) ≤ ∑ j, (fderiv ℝ w 0 (e j)) ^ 2 := by
+    simpa only [neg_one_sq] using hsingle
+  exact (by norm_num : ¬ (1 : ℝ) < 1 / 4) (hlarge.trans_lt hgradBound)
 
 end DifferentialGeometry.Analysis
 

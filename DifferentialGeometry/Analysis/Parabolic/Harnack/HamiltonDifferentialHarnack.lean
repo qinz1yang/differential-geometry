@@ -869,7 +869,7 @@ theorem hamilton_quantity_slab_bound_of_ricci_lower_bound
       have hsub : ContinuousOn (fun p : ℝ × M =>
           p.1 * F p.1 p.2 - Real.exp (2 * K * p.1) * (n / 2) - eps * p.1)
           (Set.Icc 0 τ ×ˢ (Set.univ : Set M)) := hsub1.sub hterm3
-      exact hsub.congr (by intro p hp; simp [G])
+      exact hsub
     have hnonempty : (Set.Icc 0 τ ×ˢ (Set.univ : Set M)).Nonempty :=
       ⟨(τ, y), ⟨⟨le_of_lt hτ, le_rfl⟩, trivial⟩⟩
     obtain ⟨sx, hsx, hmax⟩ := hslab.exists_isMaxOn hnonempty hcont
@@ -883,11 +883,10 @@ theorem hamilton_quantity_slab_bound_of_ricci_lower_bound
       have hs_ne0 : s ≠ 0 := by
         intro hs0
         have h0 : G eps 0 x₀ ≤ 0 := by
-          simp [G]
-          have hn0 : 0 ≤ n / 2 := by positivity
-          linarith
+          simpa only [G, mul_zero, zero_mul, Real.exp_zero, one_mul, zero_sub, sub_zero] using
+            (neg_nonpos.mpr (div_nonneg hn_pos.le (by norm_num : (0 : ℝ) ≤ 2)))
         have : G eps s x₀ ≤ 0 := by
-          simpa [hs0] using h0
+          simpa only [hs0] using h0
         exact (not_lt_of_ge this) hmpos
       exact lt_of_le_of_ne hsx0 (Ne.symm hs_ne0)
     have hsreg : s ∈ D.regular := by
@@ -909,25 +908,16 @@ theorem hamilton_quantity_slab_bound_of_ricci_lower_bound
         all_goals first | rfl | (simp only [id_eq]; ring)
       have hexp : HasDerivAt (fun τ' : ℝ => Real.exp (2 * K * τ') * (n / 2))
           (2 * K * Real.exp (2 * K * s) * (n / 2)) s := by
-        have hdexp : HasDerivAt (fun τ' : ℝ => Real.exp (2 * K * τ')) (Real.exp (2 * K * s) *
-          (2 * K)) s := by
-          have hinner : HasDerivAt (fun τ' : ℝ => 2 * K * τ') (2 * K) s := by
-            convert ((hasDerivAt_const s (2 * K)).mul (hasDerivAt_id s)).congr_of_eventuallyEq
-              (Filter.Eventually.of_forall fun _ ↦ rfl) using 1
-            all_goals first | rfl | ring
-          exact ((Real.hasDerivAt_exp (2 * K * s)).comp s hinner).congr_of_eventuallyEq
-            (Filter.Eventually.of_forall fun _ ↦ rfl)
-        convert hdexp.mul (hasDerivAt_const s (n / 2)) using 1
-        all_goals first | rfl | ring
+        simpa only [id_eq, mul_one, mul_comm (Real.exp (2 * K * s)) (2 * K)] using
+          (((hasDerivAt_id s).const_mul (2 * K)).exp.mul_const (n / 2))
       have hconst : HasDerivAt (fun τ' : ℝ => eps * τ') eps s := by
         simpa using (hasDerivAt_id s).const_mul eps
       have hmain : HasDerivAt (fun τ' : ℝ => τ' * F τ' x₀ - Real.exp (2 * K * τ') *
         (n / 2) - eps * τ')
           (F s x₀ + s * deriv (fun τ' : ℝ => F τ' x₀) s -
-            2 * K * Real.exp (2 * K * s) * (n / 2) - eps) s := by
-        convert ((hlin.sub hexp).sub hconst).congr_of_eventuallyEq
-          (Filter.Eventually.of_forall fun _ ↦ rfl) using 1
-      simpa only [G] using hmain
+            2 * K * Real.exp (2 * K * s) * (n / 2) - eps) s :=
+        (hlin.sub hexp).sub hconst
+      exact hmain
     have hval : deriv (fun τ' : ℝ => G eps τ' x₀) s =
         F s x₀ + s * deriv (fun τ' : ℝ => F τ' x₀) s -
           2 * K * Real.exp (2 * K * s) * (n / 2) - eps := hGder.deriv
@@ -936,61 +926,23 @@ theorem hamilton_quantity_slab_bound_of_ricci_lower_bound
       hGder.differentiableAt.hasDerivAt
     have htime : 0 ≤ deriv (fun τ' : ℝ => G eps τ' x₀) s :=
       deriv_nonneg_at_right_endpoint_of_isMaxOn_Icc hspos hzmax hder
-    have hxmax : IsLocalMax (G eps s) x₀ := by
-      exact Filter.Eventually.of_forall (fun y => hmax' (s, y) ⟨⟨hsx.1.1, hsx.1.2⟩, trivial⟩)
-    have hF_s : ContMDiff I 𝓘(ℝ, ℝ) ∞ (F s) := hFslice s hsreg
-    have hslice_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ (G eps s) := by
-      have hmain : ContMDiff I 𝓘(ℝ, ℝ) ∞
-          (fun y : M => s * F s y - Real.exp (2 * K * s) * (n / 2) - eps * s) := by
-        exact ((contMDiff_const.mul hF_s).sub contMDiff_const).sub
-          (contMDiff_const.mul contMDiff_const)
-      simpa [G] using hmain
-    have hlap : laplacianAt (I := I) Gfam s (G eps s) x₀ ≤ 0 := by
-      exact laplacianAt_nonpos_at_spatial_max (I := I) Gfam s hxmax hslice_smooth
-    have hgrad : gradientFun (I := I) g (G eps s) x₀ = 0 :=
-      gradientFun_eq_zero_of_isLocalMax (I := I) g hxmax
-        (hslice_smooth.mdifferentiableAt (x := x₀) (by simp))
-    have hgradF : gradientFun (I := I) g (F s) x₀ = 0 := by
-      have hFslice_cd : ContMDiff I 𝓘(ℝ, ℝ) ∞ (F s) := hF_s
-      have hFslice_mdiff : MDifferentiableAt I 𝓘(ℝ, ℝ) (F s) x₀ :=
-        hFslice_cd.mdifferentiableAt (x := x₀) (by norm_num)
-      have hsmul : gradientFun (I := I) g (fun y : M => s * F s y) x₀ =
-          s • gradientFun (I := I) g (F s) x₀ := by
-        exact gradientFun_const_smul (I := I) g s hFslice_mdiff
-      have hsmul_cd : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun y : M => s * F s y) x₀ :=
-        (contMDiff_const.mul hFslice_cd).mdifferentiableAt (x := x₀) (by norm_num)
-      have hconst_cd : MDifferentiableAt I 𝓘(ℝ, ℝ)
-          (fun _ : M => Real.exp (2 * K * s) * (n / 2) + eps * s) x₀ :=
-        (contMDiff_const (n := ∞) : ContMDiff I 𝓘(ℝ, ℝ) ∞
-          (fun _ : M => Real.exp (2 * K * s) * (n / 2) + eps * s)).mdifferentiableAt
-          (x := x₀) (by norm_num)
-      have hGfun : (G eps s) = fun y : M => s * F s y - (Real.exp (2 * K * s) *
-        (n / 2) + eps * s) := by
-        funext y
-        simp [G]
-        ring
-      have hgrad' : gradientFun (I := I) g (G eps s) x₀ = 0 := hgrad
-      rw [hGfun] at hgrad'
-      have hsub := gradientFun_sub (I := I) g hsmul_cd hconst_cd
-      have hcst : gradientFun (I := I) g (fun _ : M => Real.exp (2 * K * s) *
-        (n / 2) + eps * s) x₀ = 0 :=
-        gradientFun_const (I := I) g (Real.exp (2 * K * s) * (n / 2) + eps * s) x₀
-      rw [hsub, hcst, hsmul] at hgrad'
-      have hsmul0 : s • gradientFun (I := I) g (F s) x₀ = 0 := by
-        exact sub_eq_zero.mp hgrad'
-      exact (smul_eq_zero.mp hsmul0).resolve_left (ne_of_gt hspos)
-    have hF_slice_cd : ContMDiff I 𝓘(ℝ, ℝ) ∞ (F s) := hF_s
+    have hxmaxF : IsLocalMax (F s) x₀ := by
+      refine Filter.Eventually.of_forall fun z => ?_
+      have hmaxF := hmax' (s, z) ⟨⟨hsx.1.1, hsx.1.2⟩, trivial⟩
+      change s * F s z - Real.exp (2 * K * s) * (n / 2) - eps * s ≤
+        s * F s x₀ - Real.exp (2 * K * s) * (n / 2) - eps * s at hmaxF
+      exact (mul_le_mul_iff_right₀ hspos).mp ((sub_le_sub_iff_right _).mp
+        ((sub_le_sub_iff_right _).mp hmaxF))
+    have hF_s_cd : ContMDiff I 𝓘(ℝ, ℝ) ∞ (F s) := hFslice s hsreg
+    have hlap : laplacianAt (I := I) Gfam s (F s) x₀ ≤ 0 :=
+      laplacianAt_nonpos_at_spatial_max (I := I) Gfam s hxmaxF hF_s_cd
+    have hgradF : gradientFun (I := I) g (F s) x₀ = 0 :=
+      gradientFun_eq_zero_of_isLocalMax (I := I) g hxmaxF
+        (hF_s_cd.mdifferentiableAt (x := x₀) (by simp))
     let c2 : ℝ := -(2 * K)
-    have hFqN : ∀ τ' : ℝ, F τ' x₀ =
-        liYauQuantity g f τ' x₀ - (1 - Real.exp (c2 * τ')) * N τ' x₀ := by
-      intro τ'
-      simp [F, N, liYauQuantity, c2]
-      ring
-    have hF_s_cd : ContMDiff I 𝓘(ℝ, ℝ) ∞ (F s) := hF_slice_cd
     have hFle : deriv (fun τ' : ℝ => F τ' x₀) s - laplacianAt (I := I) Gfam s (F s) x₀ ≤
         -(2 / n) * Real.exp (c2 * s) * (liYauQuantity g f s x₀)^2 := by
-      have hconn : Gfam.connection s = LeviCivita (Gfam.metric s) := by
-        simp [Gfam]
+      have hconn : Gfam.connection s = LeviCivita (Gfam.metric s) := rfl
       have hlapF_slice : laplacianAt (I := I) Gfam s (F s) x₀ =
           laplacianOfSmooth (I := I) g (hF_s_cd) x₀ := by
         rw [laplacianAt_eq_delta (I := I) Gfam s hF_s_cd hconn]
@@ -999,84 +951,37 @@ theorem hamilton_quantity_slab_bound_of_ricci_lower_bound
           (s := s) hsreg x₀ hgradF
       rw [hlapF_slice]
       exact h
-    have hlapG : laplacianAt (I := I) Gfam s (G eps s) x₀ =
-        s * laplacianAt (I := I) Gfam s (F s) x₀ := by
-      have hGdef : (G eps s) = fun y : M => s • F s y - (Real.exp (2 * K * s) *
-        (n / 2) + eps * s) := by
-        funext y
-        simp [G]
-        ring
-      have hconn : Gfam.connection s = LeviCivita (Gfam.metric s) := by
-        simp [Gfam]
-      have hcq : laplacianAt (I := I) Gfam s
-          (fun _ : M => Real.exp (2 * K * s) * (n / 2) + eps * s) x₀ = 0 := by
-        rw [laplacianAt_eq_delta (I := I) Gfam s contMDiff_const hconn]
-        exact Δ_g_const (I := I) g (Real.exp (2 * K * s) * (n / 2) + eps * s) x₀
-      have hscd : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y : M => s • F s y) := by
-        rw [show (fun y : M ↦ s • F s y) = (fun _ : M ↦ s) * F s by
-          funext y
-          simp only [smul_eq_mul, Pi.mul_apply]]
-        exact contMDiff_const.mul hF_s_cd
-      have hsub_cd : ContMDiff I 𝓘(ℝ, ℝ) ∞
-          (fun y : M => s • F s y - (Real.exp (2 * K * s) * (n / 2) + eps * s)) :=
-        hscd.sub contMDiff_const
-      have hdiff : laplacianAt (I := I) Gfam s
-          (fun y : M => s • F s y - (Real.exp (2 * K * s) * (n / 2) + eps * s)) x₀ =
-          laplacianAt (I := I) Gfam s (s • F s) x₀ - laplacianAt (I := I) Gfam s
-            (fun _ : M => Real.exp (2 * K * s) * (n / 2) + eps * s) x₀ := by
-        exact laplacianAt_sub (I := I) Gfam s
-          (f := fun y : M => s • F s y)
-          (h := fun _ : M => Real.exp (2 * K * s) * (n / 2) + eps * s)
-          (x := x₀)
-          (fun y : M => hscd.mdifferentiableAt (x := y) (by norm_num))
-          (fun y : M => (contMDiff_const : ContMDiff I 𝓘(ℝ, ℝ) ∞
-            (fun _ : M => Real.exp (2 * K * s) * (n / 2) + eps * s)).mdifferentiableAt (x := y)
-              (by norm_num))
-          (gradientFun_mdiffAt (I := I) (Gfam.metric s) hscd x₀)
-          (gradientFun_mdiffAt (I := I) (Gfam.metric s) (contMDiff_const : ContMDiff I 𝓘(ℝ, ℝ) ∞
-            (fun _ : M => Real.exp (2 * K * s) * (n / 2) + eps * s)) x₀)
-      have hlapS : laplacianAt (I := I) Gfam s (s • F s) x₀ =
-          s * laplacianAt (I := I) Gfam s (F s) x₀ := by
-        exact laplacianAt_smul (I := I) Gfam s s
-          (fun y => hF_s_cd.mdifferentiableAt (x := y) (by simp))
-          (gradientFun_mdiffAt (I := I) (Gfam.metric s) hF_s_cd x₀)
-      rw [hGdef, hdiff, hcq, hlapS]
-      ring
-    have hineq : deriv (fun τ' : ℝ => G eps τ' x₀) s - laplacianAt (I := I) Gfam s (G eps s) x₀ ≤
+    have hineq : deriv (fun τ' : ℝ => G eps τ' x₀) s -
+        s * laplacianAt (I := I) Gfam s (F s) x₀ ≤
         F s x₀ - (2 * s / n) * Real.exp (c2 * s) * (liYauQuantity g f s x₀)^2 -
           2 * K * Real.exp (2 * K * s) * (n / 2) - eps := by
-      rw [hval, hlapG]
+      rw [hval]
       have hlin2 : s * (deriv (fun τ' : ℝ => F τ' x₀) s - laplacianAt (I := I) Gfam s (F s) x₀) ≤
           s * (-(2 / n) * Real.exp (c2 * s) * (liYauQuantity g f s x₀)^2) :=
         mul_le_mul_of_nonneg_left hFle hspos.le
       have hrewrite : s * (-(2 / n) * Real.exp (c2 * s) * (liYauQuantity g f s x₀)^2) =
           -((2 * s / n) * Real.exp (c2 * s) * (liYauQuantity g f s x₀)^2) := by ring
       rw [hrewrite] at hlin2
-      linarith
+      linarith only [hlin2]
     have hnonneg : 0 ≤ deriv (fun τ' : ℝ => G eps τ' x₀) s -
-        laplacianAt (I := I) Gfam s (G eps s) x₀ := by
-      linarith [htime, hlap]
+        s * laplacianAt (I := I) Gfam s (F s) x₀ :=
+      sub_nonneg.mpr ((mul_nonpos_of_nonneg_of_nonpos hspos.le hlap).trans htime)
     have hneg : F s x₀ - (2 * s / n) * Real.exp (c2 * s) * (liYauQuantity g f s x₀)^2 -
         2 * K * Real.exp (2 * K * s) * (n / 2) - eps < 0 := by
-      have hGpos' : 0 < s * F s x₀ - Real.exp (2 * K * s) * (n / 2) - eps * s := by
-        simpa [G] using hmpos
+      have hGpos' : 0 < s * F s x₀ - Real.exp (2 * K * s) * (n / 2) - eps * s := hmpos
       have hNge : 0 ≤ N s x₀ := metric_inner_nonneg g x₀ (gradientFun (I := I) g (f s) x₀)
-      have hcoef : 0 ≤ 1 - Real.exp (c2 * s) := by
-        have hc2le : c2 * s ≤ 0 := by
-          dsimp [c2]
-          exact mul_nonpos_of_nonpos_of_nonneg (by linarith) hspos.le
-        exact sub_nonneg.mpr (Real.exp_le_one_iff.mpr hc2le)
-      have hqeq : liYauQuantity g f s x₀ = F s x₀ + (1 - Real.exp (c2 * s)) * N s x₀ := by
-        have h := hFqN s
-        linarith
+      have hc2le : c2 * s ≤ 0 := by
+        dsimp [c2]
+        exact mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (mul_nonneg (by norm_num) hK))
+          hspos.le
       have hFq : F s x₀ ≤ liYauQuantity g f s x₀ := by
-        rw [hqeq]
-        have hprod : 0 ≤ (1 - Real.exp (c2 * s)) * N s x₀ := mul_nonneg hcoef hNge
-        linarith
+        change Real.exp (c2 * s) * N s x₀ - deriv (fun σ : ℝ => f σ x₀) s ≤
+          N s x₀ - deriv (fun σ : ℝ => f σ x₀) s
+        exact sub_le_sub_right (mul_le_of_le_one_left hNge (Real.exp_le_one_iff.mpr hc2le)) _
       exact hamilton_strict_neg_of_slab_positivity heps hspos hn_pos hK (by rfl) hGpos' hFq
     exact (lt_irrefl (0 : ℝ))
       (lt_of_le_of_lt (le_trans hnonneg hineq) hneg)
-  simpa [G, F, N, f, n] using hG_nonpos eps heps
+  exact hG_nonpos eps heps
 
 omit [SigmaCompactSpace M] in
 theorem heat_solution_hamilton_differential_harnack_of_ricci_lower_bound_on

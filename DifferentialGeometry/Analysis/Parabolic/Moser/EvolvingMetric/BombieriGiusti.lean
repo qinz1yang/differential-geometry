@@ -943,12 +943,10 @@ theorem evolving_bombieri_giusti_reciprocal_reverse_bound_of_cutoff_gradient_bou
     bombieriGiustiIncreasingLevel_ge hdD k
   have haInnerbInner : aInner ≤ bInner :=
     haInnerc.trans (hcd.trans hdbInner)
-  have haOuterPivot : aOuter < pivot := by
-    dsimp only [pivot, bombieriGiustiLatePivot]
-    linarith only [haOuterInner]
-  have hpivotInner : pivot < aInner := by
-    dsimp only [pivot, bombieriGiustiLatePivot]
-    linarith only [haOuterInner]
+  have haOuterPivot : aOuter < pivot :=
+    left_lt_add_div_two.mpr haOuterInner
+  have hpivotInner : pivot < aInner :=
+    add_div_two_lt_right.mpr haOuterInner
   have hpivotbOuter : pivot ≤ bOuter :=
     hpivotInner.le.trans (haInnerbInner.trans hbInnerOuter.le)
   have hmeasureLocalizer : localizedSpacetimeMeasure (I := I) (M := M)
@@ -958,13 +956,7 @@ theorem evolving_bombieri_giusti_reciprocal_reverse_bound_of_cutoff_gradient_bou
       (bombieriGiustiSpatialCutoff_le_reciprocalLocalizer
         rho hlowerUpper k)
     apply Measure.measure_univ_pos.mp
-    have htarget : 0 <
-        localizedSpacetimeMeasure (I := I) (M := M)
-          (bombieriGiustiSpatialCutoff rho lower upper k) aInner bInner
-            Set.univ := by
-      simpa only [aInner, bInner] using
-        (Measure.measure_univ_pos.mpr (hmeasure k))
-    exact htarget.trans_le (hdom Set.univ)
+    exact (Measure.measure_univ_pos.mpr (hmeasure k)).trans_le (hdom Set.univ)
   have hreverse :
       localizedSpacetimeRpowNorm (I := I) (M := M)
           (bombieriGiustiSpatialCutoff rho lower upper k) inv p₀ aInner bInner ≤
@@ -1029,32 +1021,14 @@ theorem evolving_bombieri_giusti_reciprocal_reverse_bound_of_cutoff_gradient_bou
       localizedSpacetimeRpowNorm (I := I) (M := M)
         (bombieriGiustiSpatialCutoff rho lower upper (k + 1))
         inv p aOuter bOuter
-  calc
-    localizedSpacetimeRpowNorm (I := I) (M := M)
-        (bombieriGiustiSpatialCutoff rho lower upper k) inv p₀ aInner bInner ≤
-      reverseCost ^ (1 / p - 1 / p₀) *
-        localizedSpacetimeRpowNorm (I := I) (M := M)
-          (spatialMoserCutoff localizer 0) inv p aOuter bOuter := hreverse
-    _ ≤ canonicalEvolvingLateBombieriGiustiReverseCost
-          (Module.finrank ℝ E) Vfixed Vmoving C G B
-            τ c d D lower upper k ^ (1 / p - 1 / p₀) *
-        localizedSpacetimeRpowNorm (I := I) (M := M)
-          (spatialMoserCutoff localizer 0) inv p aOuter bOuter :=
-      mul_le_mul_of_nonneg_right hcost
-        (localizedSpacetimeRpowNorm_nonneg (I := I) (M := M)
-          (spatialMoserCutoff localizer 0) inv
-          (fun t x => (hinvpos t x).le) p aOuter bOuter)
-    _ ≤ canonicalEvolvingLateBombieriGiustiReverseCost
-          (Module.finrank ℝ E) Vfixed Vmoving C G B
-            τ c d D lower upper k ^ (1 / p - 1 / p₀) *
-        localizedSpacetimeRpowNorm (I := I) (M := M)
-          (bombieriGiustiSpatialCutoff rho lower upper (k + 1))
-          inv p aOuter bOuter :=
-      mul_le_mul_of_nonneg_left hmono
-        (Real.rpow_nonneg
-          (zero_le_one.trans (one_le_canonicalEvolvingLateBombieriGiustiReverseCost
-            (Module.finrank ℝ E) Vfixed Vmoving C G B
-              τ c d D lower upper k)) _)
+  exact hreverse.trans (mul_le_mul hcost hmono
+    (localizedSpacetimeRpowNorm_nonneg (I := I) (M := M)
+      (spatialMoserCutoff localizer 0) inv
+      (fun t x => (hinvpos t x).le) p aOuter bOuter)
+    (Real.rpow_nonneg
+      (zero_le_one.trans (one_le_canonicalEvolvingLateBombieriGiustiReverseCost
+        (Module.finrank ℝ E) Vfixed Vmoving C G B
+          τ c d D lower upper k)) _))
 
 theorem localizedSpacetimeRpowNorm_inv_le_canonicalEvolvingLateBombieriGiustiReverseCost_of_volume_le
     (qMetric : SmoothRiemannianMetric I M)

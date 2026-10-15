@@ -202,24 +202,26 @@ theorem IsWeakEvolutionSolution.exists_timeH1_cutoff_gradient_dual_deriv
                 (hΩ₀Ω.trans (subset_closure.trans hΩs)) j z p.2 ∂ν := by
   intro μ ν ρ σ r A U V
   classical
-  obtain ⟨R, H, F, hR, hH, hHsym, hF, hfixed, hsource⟩ :=
+  obtain ⟨R, H, F, hRH⟩ :=
     hu.exists_lp_cutoff_gradient_tensor_identity hXcont hacont α hΩ hΩc hΩs hXsmooth
       ht₀ ht₁ hΩ₀ hΩ₀Ω hη hηc hηs
-  refine ⟨R, H, F, hR, hH, hHsym, hF, hfixed, ?_⟩
+  refine ⟨R, H, F, hRH.1, hRH.2.1, hRH.2.2.1, hRH.2.2.2.1, hRH.2.2.2.2.1, ?_⟩
   intro C Q B
-  obtain ⟨hQ, hB, hdual, htensor⟩ := hsource
-  refine ⟨hQ, hB, ?_⟩
+  have hsource := hRH.2.2.2.2.2
+  refine ⟨hsource.1, hsource.2.1, ?_⟩
   intro k
-  obtain ⟨v, w, hv, hw⟩ := hu.exists_timeH1_cutoff_gradient_mass_dual hXcont hacont
+  obtain ⟨v, w, hvw⟩ := hu.exists_timeH1_cutoff_gradient_mass_dual hXcont hacont
     α hΩ hΩc hΩs hXsmooth ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω hη hηc hηs k
-  obtain ⟨ℓ, hℓ⟩ := hdual k
-  have hd := deriv_ae_eq_of_cutoff_gradient_tensor_identity α hΩ hΩc hΩs hΩ₀
+  obtain ⟨ℓ, hℓ⟩ := hsource.2.2.1 k
+  have hd : w.deriv =ᵐ[timeMeasure (t₁ - t₀)] fun s => ℓ (t₀ + s) :=
+    deriv_ae_eq_of_cutoff_gradient_tensor_identity α hΩ hΩc hΩs hΩ₀
     (hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure))
     (hΩ₀Ω.trans (subset_closure.trans hΩs)) (subset_closure.trans hΩ₀Ω)
-    hη hηc hηs ht₀.le ht₁.le ht₀₁ u v w ℓ (Q k) (B k) k hv hw hℓ (htensor k)
-  exact ⟨v, w, ℓ, hv, hw, hd,
-    fun ζ hζ0 hζ1 => integral_timeH1_test_of_mass_dual ht₀₁.le
-      ((innerSL ℝ).bilinearComp (H1ComplDirichletToLp q) (H1ComplDirichletToLp q))
-      v w ℓ hw hd ζ hζ0 hζ1, hℓ⟩
+    hη hηc hηs ht₀.le ht₁.le ht₀₁ u v w ℓ (Q k) (B k) k hvw.1 hvw.2 hℓ (hsource.2.2.2 k)
+  refine ⟨v, w, ℓ, hvw.1, hvw.2, hd, ?_, hℓ⟩
+  intro ζ hζ0 hζ1
+  exact integral_timeH1_test_of_mass_dual ht₀₁.le
+    ((innerSL ℝ).bilinearComp (H1ComplDirichletToLp q) (H1ComplDirichletToLp q))
+    v w ℓ hvw.2 hd ζ hζ0 hζ1
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

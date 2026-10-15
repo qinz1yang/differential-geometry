@@ -818,18 +818,20 @@ theorem integrated_early_centered_evolving_log_superlevel_tail_of_supersolution
             ((τ - a) * Wdeviation))
           (8 * Ctail * W) / r := by
   let logu : ℝ → M → ℝ := fun q x => Real.log (u q x)
-  let drift := evolvingLogCenterDrift
+  let drift : ℝ → ℝ := evolvingLogCenterDrift
     (I := I) (M := M) g averagingCutoff Ccenter H
-  let D := ∫ q in a..τ, drift q
-  let Z := (τ - a) * Wdeviation
-  let K := 4 * Ctail * W
-  let center := evolvingLocalizedAverage
+  let D : ℝ := ∫ q in a..τ, drift q
+  let Z : ℝ := (τ - a) * Wdeviation
+  let K : ℝ := 4 * Ctail * W
+  let center : ℝ := evolvingLocalizedAverage
     (I := I) (M := M) g averagingCutoff logu τ
   let tailMass : ℝ → ℝ := fun s =>
     evolvingLocalizedSuperlevelMass
       (I := I) (M := M) g deviationCutoff logu s (center + r)
-  have hlog := contMDiff_log_of_pos hu hpos
-  have hdrift := evolvingLogCenterDrift_continuous
+  have hlog : ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I)
+      (modelWithCornersSelf ℝ ℝ) ∞ (fun p : ℝ × M => logu p.1 p.2) :=
+    contMDiff_log_of_pos hu hpos
+  have hdrift : Continuous drift := evolvingLogCenterDrift_continuous
     (I := I) (M := M) g averagingCutoff Ccenter H hg hgram
       haveragingCutoff hne
   have hdrift_nonneg : ∀ q, 0 ≤ drift q := fun q =>
@@ -855,7 +857,9 @@ theorem integrated_early_centered_evolving_log_superlevel_tail_of_supersolution
   have hsmall : (∫ s in a..τ, tailMass s) ≤ Z := by
     have hconst_int : IntervalIntegrable
         (fun _ : ℝ => Wdeviation) volume a τ := intervalIntegrable_const
-    have hmono := intervalIntegral.integral_mono_on haτ htail_int hconst_int
+    have hmono : (∫ s in a..τ, tailMass s) ≤
+        ∫ _ in a..τ, Wdeviation :=
+      intervalIntegral.integral_mono_on haτ htail_int hconst_int
       (fun s hs =>
         (evolvingLocalizedSuperlevelMass_le_evolvingCutoffMass
           (I := I) (M := M) g deviationCutoff logu s (center + r)
@@ -872,7 +876,7 @@ theorem integrated_early_centered_evolving_log_superlevel_tail_of_supersolution
       add_zero, center, logu]
   have hlarge : D < r → (∫ s in a..τ, tailMass s) ≤ K / (r - D) := by
     intro hDr
-    let q := r - D
+    let q : ℝ := r - D
     let shiftedLevel : ℝ → ℝ := fun s =>
       evolvingShiftedLogCenter
           (I := I) (M := M) g averagingCutoff u Ccenter H τ τ -
@@ -892,16 +896,23 @@ theorem integrated_early_centered_evolving_log_superlevel_tail_of_supersolution
             hlevel_cont hg hdeviationCutoff a τ
     have hlevel : ∀ s ∈ Icc a τ, shiftedLevel s ≤ center + r := by
       intro s hs
-      have hsaccum := haccum s hs
-      dsimp only [shiftedLevel, q]
+      change evolvingShiftedLogCenter
+          (I := I) (M := M) g averagingCutoff u Ccenter H τ τ -
+        (∫ z in τ..s, drift z) + (r - D) ≤ center + r
       rw [hcenter]
-      linarith
+      calc
+        center - (∫ z in τ..s, drift z) + (r - D) ≤
+            center + D + (r - D) :=
+          add_le_add (add_le_add (le_refl center) (haccum s hs))
+            (le_refl (r - D))
+        _ = center + r := by
+          rw [add_assoc, ← add_sub_assoc D r D, add_sub_cancel_left]
     have hmono : (∫ s in a..τ, tailMass s) ≤ ∫ s in a..τ, shiftedMass s := by
       exact intervalIntegral.integral_mono_on haτ htail_int hshifted_int
         (fun s hs => evolvingLocalizedSuperlevelMass_antitone
           (I := I) (M := M) g deviationCutoff logu s
             hdeviationCutoff.continuous (hlevel s hs))
-    have hbound :=
+    have hbound : (∫ s in a..τ, shiftedMass s) ≤ K / q :=
       integrated_early_evolving_log_superlevel_tail_of_supersolution
         (I := I) (M := M) g deviationCutoff averagingCutoff u hu hpos
           Ccenter Ctail H τ W haτ hq hCtail hg hgram hdeviationCutoff
@@ -910,10 +921,11 @@ theorem integrated_early_centered_evolving_log_superlevel_tail_of_supersolution
       (∫ s in a..τ, tailMass s) ≤ ∫ s in a..τ, shiftedMass s := hmono
       _ ≤ K / (r - D) := by
         simpa only [shiftedMass, shiftedLevel, drift, logu, q, K] using hbound
-  have hresult := recentered_tail_le hZ hK hr hsmall hlarge
+  have hresult : (∫ s in a..τ, tailMass s) ≤
+      max (2 * D * Z) (2 * K) / r :=
+    recentered_tail_le hZ hK hr hsmall hlarge
   have hK_eq : 2 * K = 8 * Ctail * W := by
-    dsimp only [K]
-    ring
+    norm_num only [K, ← mul_assoc]
   rw [hK_eq] at hresult
   simpa only [tailMass, center, logu, D, Z, drift] using hresult
 

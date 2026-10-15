@@ -139,22 +139,11 @@ theorem scale_pointwiseMetric_eq_pullback {L : ℝ}
       (injective_pointwiseChart Φ hinj e z₀ hfit hBL) := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  rw [scaleMetric_inner, pointwiseMetric_inner,
-    pullbackMetricOfInjectiveLocalDiffeomorph_inner, scaleMetric_inner,
-    pullbackMetricOfInjectiveLocalDiffeomorph_inner, scaleMetric_inner]
   have hd := hΦ.mdifferentiable (by simp)
   have hc := (contMDiff_pointwiseCylinderMap e z₀ hfit hBL).mdifferentiable (by simp)
-  rw [pointwiseChart, mfderiv_comp x (hd _) (hc _)]
-  change qNew / q * (q * g.inner (Φ (pointwiseCylinderMap e z₀ hfit hBL x))
-      (mfderiv IC I Φ (pointwiseCylinderMap e z₀ hfit hBL x)
-        (mfderiv IC IC (pointwiseCylinderMap e z₀ hfit hBL) x v))
-      (mfderiv IC I Φ (pointwiseCylinderMap e z₀ hfit hBL x)
-        (mfderiv IC IC (pointwiseCylinderMap e z₀ hfit hBL) x w))) =
-    qNew * g.inner (Φ (pointwiseCylinderMap e z₀ hfit hBL x))
-      (mfderiv IC I Φ (pointwiseCylinderMap e z₀ hfit hBL x)
-        (mfderiv IC IC (pointwiseCylinderMap e z₀ hfit hBL) x v))
-      (mfderiv IC I Φ (pointwiseCylinderMap e z₀ hfit hBL x)
-        (mfderiv IC IC (pointwiseCylinderMap e z₀ hfit hBL) x w))
+  simp only [scaleMetric_inner, pointwiseMetric_inner,
+    pullbackMetricOfInjectiveLocalDiffeomorph_inner, pointwiseChart,
+    mfderiv_comp x (hd _) (hc _), ContinuousLinearMap.comp_apply, Function.comp_apply]
   rw [← mul_assoc, div_mul_cancel₀ qNew (ne_of_gt hq)]
 
 end DifferentialGeometry.Geometry.Neck

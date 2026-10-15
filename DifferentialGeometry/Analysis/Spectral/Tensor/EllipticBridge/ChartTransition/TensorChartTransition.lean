@@ -224,43 +224,51 @@ theorem tensorChartComponentRaw_eq_transitionCoeff_sum
     tensorRSModelNormedAddCommGroup r s
   let _ : NormedSpace ℝ (TensorRSModel r s ℝ E) :=
     tensorRSModelNormedSpace r s
-  obtain ⟨hxγ, hxα⟩ := hx
-  rw [tensorChartComponentRaw_def (I := I) (M := M) g r s S α P₀.1 P₀.2]
-  rw [tensorTrivProj_chartTransition (E := E) (I := I) (M := M)
-    g r s S γ α hxγ hxα]
-  set L : TensorRSModel r s ℝ E ≃L[ℝ] TensorRSModel r s ℝ E :=
+  have hexpand (f : TensorRSModel r s ℝ E →L[ℝ] ℝ)
+      (v : TensorRSModel r s ℝ E) :
+      f v = ∑ Q : TensorCompIdx (E := E) r s,
+        f (tensorChartBasisElement (E := E) r s Q.1 Q.2) *
+          tensorChartComponentProjection (E := E) r s Q.1 Q.2 v := by
+    calc
+      f v = f (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
+          ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
+            tensorChartComponentProjection (E := E) r s Idx Jdx v •
+              tensorChartBasisElement (E := E) r s Idx Jdx) :=
+        congrArg f (tensorRSModel_eq_sum_basis (E := E) r s v)
+      _ = ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
+          ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
+            f (tensorChartBasisElement (E := E) r s Idx Jdx) *
+              tensorChartComponentProjection (E := E) r s Idx Jdx v := by
+        simp only [map_sum, map_smul, smul_eq_mul, mul_comm]
+      _ = ∑ Q : TensorCompIdx (E := E) r s,
+          f (tensorChartBasisElement (E := E) r s Q.1 Q.2) *
+            tensorChartComponentProjection (E := E) r s Q.1 Q.2 v :=
+        (Finset.sum_product'
+          (s := (Finset.univ : Finset (Fin r → Fin (Module.finrank ℝ E))))
+          (t := (Finset.univ : Finset (Fin s → Fin (Module.finrank ℝ E))))
+          (f := fun Idx Jdx =>
+            f (tensorChartBasisElement (E := E) r s Idx Jdx) *
+              tensorChartComponentProjection (E := E) r s Idx Jdx v)).symm
+  let L : TensorRSModel r s ℝ E ≃L[ℝ] TensorRSModel r s ℝ E :=
     (rsTriv (E := E) (I := I) (M := M) r s γ).coordChangeL ℝ
-      (rsTriv (E := E) (I := I) (M := M) r s α) x with hL_def
-  have hsum := tensorRSModel_eq_sum_basis (E := E) r s
-    (tensorTrivProj (I := I) (M := M) g r s S γ x)
-  conv_lhs => rw [hsum]
-  rw [show (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-            ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-              tensorChartComponentProjection (E := E) r s Idx Jdx
-                  (tensorTrivProj (I := I) (M := M) g r s S γ x) •
-                tensorChartBasisElement (E := E) r s Idx Jdx) =
-        ∑ Q : TensorCompIdx (E := E) r s,
+      (rsTriv (E := E) (I := I) (M := M) r s α) x
+  let p : TensorRSModel r s ℝ E →L[ℝ] ℝ :=
+    tensorChartComponentProjection (E := E) r s P₀.1 P₀.2
+  let f : TensorRSModel r s ℝ E →L[ℝ] ℝ := p.comp L.toContinuousLinearMap
+  calc
+    tensorChartComponentRaw (I := I) (M := M) g r s S α P₀.1 P₀.2 x =
+        p (tensorTrivProj (I := I) (M := M) g r s S α x) :=
+      tensorChartComponentRaw_def (I := I) (M := M) g r s S α P₀.1 P₀.2 x
+    _ = f (tensorTrivProj (I := I) (M := M) g r s S γ x) :=
+      congrArg p (tensorTrivProj_chartTransition (E := E) (I := I) (M := M)
+        g r s S γ α hx.1 hx.2)
+    _ = ∑ Q : TensorCompIdx (E := E) r s,
+        f (tensorChartBasisElement (E := E) r s Q.1 Q.2) *
           tensorChartComponentProjection (E := E) r s Q.1 Q.2
-              (tensorTrivProj (I := I) (M := M) g r s S γ x) •
-            tensorChartBasisElement (E := E) r s Q.1 Q.2 from
-    (Finset.sum_product'
-      (s := (Finset.univ : Finset (Fin r → Fin (Module.finrank ℝ E))))
-      (t := (Finset.univ : Finset (Fin s → Fin (Module.finrank ℝ E))))
-      (f := fun Idx Jdx =>
-        tensorChartComponentProjection (E := E) r s Idx Jdx
-            (tensorTrivProj (I := I) (M := M) g r s S γ x) •
-          tensorChartBasisElement (E := E) r s Idx Jdx)).symm]
-  rw [map_sum L, map_sum (tensorChartComponentProjection (E := E) r s P₀.1 P₀.2)]
-  refine Finset.sum_congr rfl ?_
-  intro Q _
-  rw [map_smul L, map_smul (tensorChartComponentProjection (E := E) r s P₀.1 P₀.2),
-    smul_eq_mul]
-  rw [show tensorChartComponentProjection (E := E) r s P₀.1 P₀.2
-          (L (tensorChartBasisElement (E := E) r s Q.1 Q.2)) =
-        transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q x from by
-      rw [hL_def]; rfl]
-  rw [tensorChartComponentRaw_def (I := I) (M := M) g r s S γ Q.1 Q.2]
-  ring
+            (tensorTrivProj (I := I) (M := M) g r s S γ x) := hexpand f _
+    _ = ∑ Q : TensorCompIdx (E := E) r s,
+        transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q x *
+          tensorChartComponentRaw (I := I) (M := M) g r s S γ Q.1 Q.2 x := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in

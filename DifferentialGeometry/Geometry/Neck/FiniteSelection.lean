@@ -273,6 +273,10 @@ theorem exists_spatial_neck_chain_with_ordered_overlap_bands :
                     ∀ s t : Icc (-1 : ℝ) 1,
                       e '' ((univ : Set (Sphere 2)) ×ˢ Icc s t) =
                         {y | h (y.1, s) ≤ y.2 ∧ y.2 ≤ h (y.1, t)} := by
+  have insert_overlap_point {X : Type u} {P Q : Prop} {U V R : X → Prop}
+      (z : X) (hz₀ : U z) (hz₁ : V z) (h : P ∧ Q ∧ R z) :
+      P ∧ Q ∧ ∃ z : X, U z ∧ V z ∧ R z :=
+    ⟨h.1, h.2.1, z, hz₀, hz₁, h.2.2⟩
   obtain ⟨eta, heta, hband⟩ := exists_spatial_neck_ordered_overlap_tolerance.{u}
   refine ⟨eta, heta, ?_⟩
   intro eps heps M _ _ _ _ g C hC neck a b
@@ -281,10 +285,10 @@ theorem exists_spatial_neck_chain_with_ordered_overlap_bands :
   refine ⟨n, p, hfirst, hlast, hinj, hdisj, ?_⟩
   intro j
   obtain ⟨z, hz₀, hz₁⟩ := hmeet j
-  obtain ⟨hsub₀, hsub₁, hordered⟩ := hband eps heps M g (p j.castSucc) (p j.succ)
-    (neck (p j.castSucc) (p j.castSucc).property)
-    (neck (p j.succ) (p j.succ).property) z hz₀ hz₁
-  exact ⟨hsub₀, hsub₁, z, hz₀, hz₁, hordered⟩
+  exact insert_overlap_point z hz₀ hz₁
+    (hband eps heps M g (p j.castSucc) (p j.succ)
+      (neck (p j.castSucc) (p j.castSucc).property)
+      (neck (p j.succ) (p j.succ).property) z hz₀ hz₁)
 
 theorem exists_spatial_neck_chain_with_ordered_neighbor_slabs :
     ∃ eta : ℝ, 0 < eta ∧

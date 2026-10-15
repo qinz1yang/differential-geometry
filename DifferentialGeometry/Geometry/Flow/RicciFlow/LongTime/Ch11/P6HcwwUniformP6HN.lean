@@ -72,6 +72,10 @@ theorem capWindow_trace_spatialWitness_theta_P6HN {ε : ℝ} (hε : 0 < ε) (hε
     ∀ C1 C2 : ℝ, Cs ≤ C1 → Cs ≤ C2 →
       ∃ W : SpatialCanonicalWitness (Gk.flow.base.metric t) ε C1 C2 y,
         W.capTubeHasNeckChart ε := by
+  have radiusBound (r a s B : ℝ) (hr : 0 ≤ r) (hs : (1 / 2 : ℝ) ≤ s)
+      (hup : r * s ≤ a) (hB : B = 4 * a + 1) : 2 * r < B := by
+    have hprod := mul_le_mul_of_nonneg_left hs hr
+    linarith only [hprod, hup, hB]
   obtain ⟨cg, Cg, hcg, hCg, hDt⟩ := capWindow_trace_localDt_theta_P6HN.{u} Θ hΘ hΘ1
   obtain ⟨Cw, hCw, hM4⟩ := exists_window_spatialCanonicalWitness_uniform_P6HN (Θ := Θ) hε hε' hΘ1
   obtain ⟨Λ, hΛ, hplace⟩ := StandardSolution.exists_window_ball_placement (Θ := Θ) hΘ1
@@ -88,6 +92,7 @@ theorem capWindow_trace_spatialWitness_theta_P6HN {ε : ℝ} (hε : 0 < ε) (hε
   obtain ⟨R1, hR1, m1, hm1, ζ1, δ1, hζ1, -, hδ1, hbr⟩ :=
     hbridge DW eW eta (by linarith only [hrD, hD, hΛL]) heW heta NW
   obtain ⟨R2, hR2, m2, hm2, ζ2, δ2, hζ2, -, hδ2, hyc⟩ := hDg D hD
+  clear hDt hM4 hbridge hDg
   refine ⟨max R1 R2, hR2.trans_le (le_max_right _ _), max m1 m2, hm1.trans (le_max_left _ _),
     min ζ1 ζ2, min δ1 δ2, lt_min hζ1 hζ2, lt_min hδ1 hδ2, ?_⟩
   intro H p T₀ records hcan hrad hord hacc pF recordsF δbound hdelta hδb qcan a₀ θcap hqcan hθ
@@ -99,7 +104,8 @@ theorem capWindow_trace_spatialWitness_theta_P6HN {ε : ℝ} (hε : 0 < ε) (hε
     hbirth.trans (mul_le_mul_of_nonneg_right (min_le_left _ _) hq.le)
   have hbirth2 : qcan ≤ Cb2 * q :=
     hbirth.trans (mul_le_mul_of_nonneg_right (min_le_right _ _) hq.le)
-  have hxW : ‖x.val‖ < DW + 1 := by linarith only [hxD, hrD, hΛL]
+  have hxW : ‖x.val‖ < DW + 1 :=
+    (hxD.trans_le (le_add_of_nonneg_right hΛL)).trans (hrD.trans (lt_add_one DW))
   obtain ⟨G, L', hG, -, hL, -, -, -, -, -, -, -, z, hzx, hy, Ξ, hΞs, -, hΞmark, hΞ, gflow, S,
       -, hS2, -, -, hS5, -, -, Q, -, hclose⟩ :=
     hbr H records hcan ((le_max_left _ _).trans hrad) ((le_max_left _ _).trans hord)
@@ -110,6 +116,7 @@ theorem capWindow_trace_spatialWitness_theta_P6HN {ε : ℝ} (hε : 0 < ε) (hε
     ((le_max_right _ _).trans hord) (hacc.trans (min_le_right _ _)) recordsF δbound hdelta
     (hδb.trans (min_le_right _ _)) qcan a₀ θcap hqcan hθ hHI hlow k s Gk hGk hderiv t hkt hts
     hcur j hj hl y A b x hanchor hage hxD hbirth2 haq
+  clear hbr hyc
   have hyz : (Ξ z).val.val = y := congrArg Subtype.val hΞmark
   have hba : H.time j.succ ≤ H.time k := H.time_strictMono.monotone hl
   set T := q * (t - H.time j.succ) with hTdef
@@ -122,7 +129,7 @@ theorem capWindow_trace_spatialWitness_theta_P6HN {ε : ℝ} (hε : 0 < ε) (hε
   have hTmem : T ∈ Icc 0 T := ⟨hT0, le_rfl⟩
   have htT : H.time j.succ + T / q = t := by
     rw [hTdef, mul_div_cancel_left₀ _ hq.ne']
-    ring
+    exact add_sub_cancel _ _
   have hST := H.capWindow_flow_metric_eq Gk hl hΞ hq hG hL hS2 hS5 T hTmem
     (by rw [htT]; linarith only [hkt, hts])
   rw [htT] at hST
@@ -141,9 +148,12 @@ theorem capWindow_trace_spatialWitness_theta_P6HN {ε : ℝ} (hε : 0 < ε) (hε
   have hzr : ‖(z : EuclideanSpace ℝ (Fin 3))‖ + Λ * (L + 1) < DW + 1 := by
     linarith only [hz, hrD]
   obtain ⟨hcpt, -⟩ := hplace DW L z hL0 hzr Q T hTΘ (S.base.metric T) (fun y' v => (hlow' y').1 v)
+  clear hplace hlower
   have hCgC2 : Cg ≤ C2 := (le_max_right _ _).trans hC2
   have hCwC2 : Cw ≤ C2 := (le_max_left _ _).trans hC2
   have hR0 : 0 ≤ Gk.flow.scalar t y := le_trans (mul_nonneg hcg.le hq.le) hcR
+  clear hanchor A hage hbirth hbirth1 hbirth2 haq hcur hderiv hGk hcan hacc hrad hord
+    hδb hdelta hHI hlow
   subst hyz
   have hgradOut : ∀ w : TangentSpace I3 ((fun v => (Ξ v).val.val) z),
       |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt (Gk.flow.base.metric t))
@@ -169,23 +179,28 @@ theorem capWindow_trace_spatialWitness_theta_P6HN {ε : ℝ} (hε : 0 < ε) (hε
     have hlowz := (hlow' z).2
     rw [metricScalarAt_restrictOpen] at hlowz
     have hRS : 1 / 2 ≤ metricScalarAt (S.base.metric T) z := by
-      linarith only [hlowz, hQ1]
+      calc
+        (1 / 2 : ℝ) = (1 / 2) * 1 := (mul_one _).symm
+        _ ≤ (1 / 2) * metricScalarAt (Q.val.metric T) z.val :=
+          mul_le_mul_of_nonneg_left hQ1 (by norm_num)
+        _ ≤ metricScalarAt (S.base.metric T) z := hlowz
     have hs : 1 / 2 ≤ Real.sqrt (metricScalarAt (S.base.metric T) z) := by
       have h := Real.sqrt_le_sqrt (show (1 / 2 : ℝ) ^ 2 ≤
-        metricScalarAt (S.base.metric T) z by linarith only [hRS])
+        metricScalarAt (S.base.metric T) z from
+          (by norm_num : (1 / 2 : ℝ) ^ 2 ≤ 1 / 2).trans hRS)
       rwa [Real.sqrt_sq (by norm_num)] at h
     have hr0 : 0 ≤ W.radius :=
       (inv_nonneg.mpr (Real.sqrt_nonneg _)).trans W.radius_lower
     have hup := W.radius_upper
-    rw [le_div_iff₀ (Real.sqrt_pos.mpr (by linarith only [hRS]))] at hup
-    linarith only [mul_le_mul_of_nonneg_left hs hr0, hup, hLdef]
+    rw [le_div_iff₀ (Real.sqrt_pos.mpr
+      ((by norm_num : (0 : ℝ) < 1 / 2).trans_le hRS))] at hup
+    exact radiusBound _ _ _ _ hr0 hs hup hLdef
   obtain ⟨W, hW, hWr⟩ := key
   rw [hST] at hcpt
   have hscale : scaleMetric q⁻¹ (inv_pos.mpr hq) (scaleMetric q hq (Gk.flow.base.metric t)) =
       Gk.flow.base.metric t :=
     SmoothRiemannianMetric.ext_inner fun v w₁ w₂ => by
-      simp only [scaleMetric_inner]
-      field_simp
+      simp only [scaleMetric_inner, ← mul_assoc, inv_mul_cancel₀ hq.ne', one_mul]
   have hC1' : Cw ≤ C1 := (le_max_left _ _).trans hC1
   rw [← hscale]
   exact ⟨((W.pushforwardOfInjectiveULift hΦ hinj hWr hcpt).scaleMetric q⁻¹

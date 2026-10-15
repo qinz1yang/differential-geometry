@@ -86,26 +86,30 @@ theorem IsWeakEvolutionSolution.exists_lp_local_evolution_source
   have hmeasure : μ.prod (volume.restrict Ω₀) ≤
       (timeMeasure T).prod (volume.restrict Ω) :=
     Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono hsub le_rfl)
-  have hρ : MemLp ρ ∞ ((timeMeasure T).prod (volume.restrict Ω)) := by
+  have hκ : (timeMeasure T).prod (volume.restrict Ω) =
+      (volume.prod volume).restrict (Icc (0 : ℝ) T ×ˢ Ω) := by
     rw [timeMeasure, Measure.prod_restrict]
+  have hρ : MemLp ρ ∞ ((timeMeasure T).prod (volume.restrict Ω)) := by
+    rw [hκ]
     exact MetricExtension.densityOnEuclid_family_memLp_top (I := I_hs) (M := M)
       hG isCompact_Icc hreg α hΩ.measurableSet hΩc
       (hΩs.trans (image_mono interior_subset)) (volume.prod volume)
   have hB (i) : MemLp (B i) ∞ ((timeMeasure T).prod (volume.restrict Ω)) := by
-    rw [timeMeasure, Measure.prod_restrict]
+    rw [hκ]
     exact MetricExtension.chartCoeffOnE_comp_toEuclidean_symm_family_memLp_top
       (I := I_hs) (M := M) X isCompact_Icc measurableSet_Icc α
-      (hXcont.mono (Set.prod_mono Subset.rfl (subset_univ _)))
+      (fun p hp => Filter.Tendsto.mono_left (hXcont p ⟨hp.1, mem_univ _⟩)
+        (nhdsWithin_mono p (Set.prod_mono Subset.rfl (subset_univ _))))
       hΩ.measurableSet hΩc (hΩs.trans (image_mono interior_subset)) i (volume.prod volume)
   have hτ : MemLp (fun p => traceTimeDerivMetric (I := I_hs) G.metric p.1 (x p.2))
       ∞ ((timeMeasure T).prod (volume.restrict Ω)) := by
-    rw [timeMeasure, Measure.prod_restrict]
+    rw [hκ]
     exact MetricExtension.traceTimeDerivMetric_comp_chartInverse_memLp_top
       (I := I_hs) (M := M) hG isCompact_Icc hreg α hΩ.measurableSet hΩc
       (hΩs.trans (image_mono interior_subset)) (volume.prod volume)
   have ha : MemLp (fun p : ℝ × EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))) => a p.1)
       ∞ ((timeMeasure T).prod (volume.restrict Ω)) := by
-    rw [timeMeasure, Measure.prod_restrict]
+    rw [hκ]
     have hc := hacont.comp continuousOn_fst (fun _ hp => hp.1 : MapsTo Prod.fst
       (Icc (0 : ℝ) T ×ˢ closure Ω) (Icc (0 : ℝ) T))
     exact hc.memLp_top_of_subset_isCompact (isCompact_Icc.prod hΩc)

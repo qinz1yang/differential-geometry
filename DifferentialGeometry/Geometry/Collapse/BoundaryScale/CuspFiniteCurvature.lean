@@ -192,27 +192,81 @@ private theorem cuspCurv_lower_alg {α β x y z R δ : ℝ} (hα : 0 ≤ α) (h�
     (hR : -(1 / 4 : ℝ) * (α * β) - (360 + 81 / 2) * δ * (α * β) ≤ R) :
     -(1 / 2 : ℝ) * (x * y - z ^ 2) ≤ R := by
   have hP : 0 ≤ α * β := mul_nonneg hα hβ
-  have h1 : 0 ≤ (1 - δ) * α := mul_nonneg (by linarith) hα
-  have h2 : 0 ≤ (1 - δ) * β := mul_nonneg (by linarith) hβ
+  have h1 : 0 ≤ (1 - δ) * α := mul_nonneg (by linarith only [hδ]) hα
+  have h2 : 0 ≤ (1 - δ) * β := mul_nonneg (by linarith only [hδ]) hβ
   have hprod : (1 - δ) * α * ((1 - δ) * β) ≤ x * y :=
     mul_le_mul hx hy h2 (h1.trans hx)
-  have hcoef : 0 ≤ (1 / 2 - 803 * δ) * (α * β) := mul_nonneg (by linarith) hP
+  have hcoef : 0 ≤ (1 / 2 - 803 * δ) * (α * β) := mul_nonneg (by linarith only [hδ]) hP
   have hd2 : δ ^ 2 * (α * β) ≤ δ * (α * β) := by
-    have : δ ^ 2 ≤ δ := by nlinarith
+    have : δ ^ 2 ≤ δ := by nlinarith only [hδ0, hδ]
     exact mul_le_mul_of_nonneg_right this hP
-  nlinarith
+  linarith only [hprod, hz, hR, hcoef]
 
 private theorem cuspCurv_upper_alg {α β x y z R δ : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β)
     (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 6408) (hx : x ≤ (1 + δ) * α) (hy : y ≤ (1 + δ) * β)
     (hy0 : 0 ≤ y) (hR : R ≤ -(1 / 4 : ℝ) * (α * β) + (360 + 81 / 2) * δ * (α * β)) :
     (1 / 8 : ℝ) * (x * y - z ^ 2) ≤ -R := by
   have hP : 0 ≤ α * β := mul_nonneg hα hβ
-  have h1 : 0 ≤ (1 + δ) * α := mul_nonneg (by linarith) hα
+  have h1 : 0 ≤ (1 + δ) * α := mul_nonneg (by linarith only [hδ0]) hα
   have hprod : x * y ≤ (1 + δ) * α * ((1 + δ) * β) := mul_le_mul hx hy hy0 h1
   have hcoef : 0 ≤ (1 / 4 - (360 + 81 / 2) * δ - (1 / 8) * (1 + δ) ^ 2) * (α * β) :=
-    mul_nonneg (by nlinarith) hP
+    mul_nonneg (by nlinarith only [hδ0, hδ]) hP
   have hz := sq_nonneg z
-  nlinarith
+  linarith only [hprod, hz, hR, hcoef]
+
+private theorem cuspCurv_pullback_form {V U : Type*}
+    [AddCommGroup V] [Module ℝ V] [AddCommGroup U] [Module ℝ U]
+    {B : U → U → U → U → ℝ} (hB : IsAlgCurvForm B) (f : V →ₗ[ℝ] U) :
+    IsAlgCurvForm (fun a b c d => B (f a) (f b) (f c) (f d)) :=
+  { add_left := fun a b y z t => by
+      simp only [map_add]
+      exact hB.add_left _ _ _ _ _
+    smul_left := fun r a y z t => by
+      simp only [map_smul]
+      exact hB.smul_left _ _ _ _ _
+    anti_first := fun a b z t => hB.anti_first _ _ _ _
+    anti_last := fun a b z t => hB.anti_last _ _ _ _
+    bianchi := fun a b z t => hB.bianchi _ _ _ _ }
+
+private theorem cuspCurv_neg_form {V : Type*} [AddCommGroup V] [Module ℝ V]
+    {A : V → V → V → V → ℝ} (hA : IsAlgCurvForm A) :
+    IsAlgCurvForm (fun a b c d => -A a b c d) :=
+  { add_left := fun a b y z t => by
+      rw [hA.add_left a b y z t, neg_add]
+    smul_left := fun r a y z t => by
+      rw [hA.smul_left r a y z t, mul_neg]
+    anti_first := fun a b z t => by
+      simp only [hA.anti_first a b z t]
+    anti_last := fun a b z t => by
+      simp only [hA.anti_last a b z t]
+    bianchi := fun a b z t => by
+      simpa only [neg_add, neg_zero] using
+        congrArg (fun r : ℝ => -r) (hA.bianchi a b z t) }
+
+private theorem cuspCurv_diag_bounds {x α δ : ℝ} (hα : 0 ≤ α)
+    (h : |x - α| ≤ δ * Real.sqrt α * Real.sqrt α) :
+    (1 - δ) * α ≤ x ∧ x ≤ (1 + δ) * α := by
+  rw [mul_assoc, Real.mul_self_sqrt hα] at h
+  constructor <;> linarith only [(abs_le.mp h).1, (abs_le.mp h).2]
+
+private theorem cuspCurv_off_bounds {x α β δ : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β)
+    (hδ0 : 0 ≤ δ) (h : |x| ≤ δ * Real.sqrt α * Real.sqrt β) :
+    x ^ 2 ≤ δ ^ 2 * (α * β) := by
+  have h2 := (sq_le_sq₀ (abs_nonneg x)
+    (mul_nonneg (mul_nonneg hδ0 (Real.sqrt_nonneg α)) (Real.sqrt_nonneg β))).mpr h
+  rw [sq_abs] at h2
+  refine h2.trans (le_of_eq ?_)
+  rw [mul_pow, mul_pow, Real.sq_sqrt hα, Real.sq_sqrt hβ]
+  exact mul_assoc _ _ _
+
+private theorem cuspCurv_orth_curv_bounds {R α β δ : ℝ}
+    (h : |R + (1 / 4 : ℝ) * (α * β - (0 : ℝ) ^ 2)| ≤
+      (360 + 81 / 2 : ℝ) * δ * α * β) :
+    -(1 / 4 : ℝ) * (α * β) - (360 + 81 / 2) * δ * (α * β) ≤ R ∧
+      R ≤ -(1 / 4 : ℝ) * (α * β) + (360 + 81 / 2) * δ * (α * β) := by
+  constructor
+  · linarith only [(abs_le.mp h).1]
+  · linarith only [(abs_le.mp h).2]
 
 /-- **Sectional pinching on the collar (G2.c).** For `K ≥ 2` and `0 ≤ δ ≤ 1/6408`, at every point
 of the cusp domain (height zero included) every plane of `T_{e q} W` has
@@ -239,27 +293,8 @@ theorem CuspEmbedding.sectional_pinching
     exact mem_algebraicCurvatureTensorSubmodule.mp
       (metricRm04At_mem_algebraicCurvatureTensorSubmodule g (e.toFun q))
   have hA : IsAlgCurvForm A :=
-    { add_left := fun a b y z t => by
-        simp only [A, map_add]
-        exact hB.add_left _ _ _ _ _
-      smul_left := fun r a y z t => by
-        simp only [A, map_smul]
-        exact hB.smul_left _ _ _ _ _
-      anti_first := fun a b z t => hB.anti_first _ _ _ _
-      anti_last := fun a b z t => hB.anti_last _ _ _ _
-      bianchi := fun a b z t => hB.bianchi _ _ _ _ }
-  have hAn : IsAlgCurvForm (fun a b c d => -A a b c d) :=
-    { add_left := fun a b y z t => by
-        rw [hA.add_left a b y z t, neg_add]
-      smul_left := fun r a y z t => by
-        rw [hA.smul_left r a y z t, mul_neg]
-      anti_first := fun a b z t => by
-        simp only [hA.anti_first a b z t]
-      anti_last := fun a b z t => by
-        simp only [hA.anti_last a b z t]
-      bianchi := fun a b z t => by
-        simpa only [neg_add, neg_zero] using
-          congrArg (fun r : ℝ => -r) (hA.bianchi a b z t) }
+    cuspCurv_pullback_form hB (mfderiv halfCollarModel W.model e.toFun q).toLinearMap
+  have hAn : IsAlgCurvForm (fun a b c d => -A a b c d) := cuspCurv_neg_form hA
   let G' : TangentSpace halfCollarModel q →ₗ[ℝ] TangentSpace halfCollarModel q →ₗ[ℝ] ℝ :=
     { toFun := fun a => (e.cusp.metric.inner q a).toLinearMap
       map_add' := fun a b => LinearMap.ext fun c =>
@@ -289,22 +324,15 @@ theorem CuspEmbedding.sectional_pinching
   have hdiag (a : TangentSpace halfCollarModel q) :
       (1 - δ) * e.cusp.metric.inner q a a ≤ g'' a a ∧
         g'' a a ≤ (1 + δ) * e.cusp.metric.inner q a a := by
-    have h := hm a a
-    rw [mul_assoc, Real.mul_self_sqrt (metric_inner_self_nonneg _ _ _)] at h
     rw [hg'']
-    constructor <;> linarith only [(abs_le.mp h).1, (abs_le.mp h).2]
+    exact cuspCurv_diag_bounds (metric_inner_self_nonneg _ _ _) (hm a a)
   have hoff (a b : TangentSpace halfCollarModel q) (hab : e.cusp.metric.inner q a b = 0) :
       (g'' a b) ^ 2 ≤ δ ^ 2 * (e.cusp.metric.inner q a a * e.cusp.metric.inner q b b) := by
-    have hα := metric_inner_self_nonneg e.cusp.metric q a
-    have hβ := metric_inner_self_nonneg e.cusp.metric q b
     have h := hm a b
     rw [hab, sub_zero] at h
     rw [hg'']
-    have h2 := (sq_le_sq₀ (abs_nonneg _) (by positivity)).mpr h
-    rw [sq_abs] at h2
-    refine h2.trans (le_of_eq ?_)
-    rw [mul_pow, mul_pow, Real.sq_sqrt hα, Real.sq_sqrt hβ]
-    exact mul_assoc _ _ _
+    exact cuspCurv_off_bounds (metric_inner_self_nonneg _ _ _)
+      (metric_inner_self_nonneg _ _ _) hδ0 h
   have hcurv (a b : TangentSpace halfCollarModel q) (hab : e.cusp.metric.inner q a b = 0) :
       -(1 / 4 : ℝ) * (e.cusp.metric.inner q a a * e.cusp.metric.inner q b b) -
           (360 + 81 / 2) * δ * (e.cusp.metric.inner q a a * e.cusp.metric.inner q b b) ≤
@@ -313,12 +341,7 @@ theorem CuspEmbedding.sectional_pinching
           (360 + 81 / 2) * δ * (e.cusp.metric.inner q a a * e.cusp.metric.inner q b b) := by
     have h := hint a b
     rw [hab] at h
-    have h' := abs_le.mp h
-    constructor
-    · change _ ≤ metricRm04StandardAt g (e.toFun q) _ _ _ _
-      linarith only [h'.1]
-    · change metricRm04StandardAt g (e.toFun q) _ _ _ _ ≤ _
-      linarith only [h'.2]
+    exact cuspCurv_orth_curv_bounds h
   have hlow := hA.sectional_lower_bound_of_orthogonal G' g'' hGpos hgsym (c := -(1 / 2)) (by
     intro a b hab
     change e.cusp.metric.inner q a b = 0 at hab

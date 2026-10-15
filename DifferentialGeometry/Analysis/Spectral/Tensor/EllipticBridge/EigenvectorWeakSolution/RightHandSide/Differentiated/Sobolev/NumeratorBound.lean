@@ -1308,134 +1308,74 @@ private lemma eigenvectorChartRHSDiffNumerator_layerB_wkpNorm_le_uniform
               diffNumeratorAggregateK (I := I) (M := M)
                 g r s i α P₀ m K l (fChartEffectivePrev i) := by
   classical
-  have h_pair : ∀ a b : Fin (Module.finrank ℝ E),
-      (∀ i : TensorEigenIdx (I := I) (M := M) g r s,
-          MemWkp (d := Module.finrank ℝ E) K 2
-            (fun y =>
-              weightedInvGramDerivOnEuclid (I := I) g α a b (l (Fin.last m)) y *
-                chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 b
-                  (eigenvectorChartIteratedPartial (I := I) (M := M)
-                    g r s i α P₀ (m + 1) (Fin.cons a (Fin.init l)))
-                  (chartTargetEuclid (I := I) (M := M) α) y)
-            (chartTargetEuclid (I := I) (M := M) α)) ∧
-        ∃ C : ℝ, 0 ≤ C ∧
-          ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
-            iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-                (fun y =>
-                  weightedInvGramDerivOnEuclid (I := I) g α a b
-                      (l (Fin.last m)) y *
-                    chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 b
-                      (eigenvectorChartIteratedPartial (I := I) (M := M)
-                        g r s i α P₀ (m + 1) (Fin.cons a (Fin.init l)))
-                      (chartTargetEuclid (I := I) (M := M) α) y)
-                (chartTargetEuclid (I := I) (M := M) α)
-              ≤ ENNReal.ofReal C *
-                diffNumeratorAggregateK (I := I) (M := M)
-                  g r s i α P₀ m K l (fChartEffectivePrev i) := by
+  let Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α
+  let U : Fin (Module.finrank ℝ E) →
+      TensorEigenIdx (I := I) (M := M) g r s → EuclN → ℝ := fun a i =>
+    eigenvectorChartIteratedPartial (I := I) (M := M)
+      g r s i α P₀ (m + 1) (Fin.cons a (Fin.init l))
+  let W : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) →
+      TensorEigenIdx (I := I) (M := M) g r s → EuclN → ℝ := fun a b i =>
+    chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 b (U a i) Ω
+  let F : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) →
+      TensorEigenIdx (I := I) (M := M) g r s → EuclN → ℝ := fun a b i y =>
+    weightedInvGramDerivOnEuclid (I := I) g α a b (l (Fin.last m)) y * W a b i y
+  let A : TensorEigenIdx (I := I) (M := M) g r s → ℝ≥0∞ := fun i =>
+    diffNumeratorAggregateK (I := I) (M := M)
+      g r s i α P₀ m K l (fChartEffectivePrev i)
+  let B : (TensorEigenIdx (I := I) (M := M) g r s → EuclN → ℝ) → Prop := fun f =>
+    (∀ i, MemWkp (d := Module.finrank ℝ E) K 2 (f i) Ω) ∧
+      ∃ C : ℝ, 0 ≤ C ∧ ∀ i,
+        iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 (f i) Ω
+          ≤ ENNReal.ofReal C * A i
+  have h_sum
+      (f : Fin (Module.finrank ℝ E) →
+        TensorEigenIdx (I := I) (M := M) g r s → EuclN → ℝ)
+      (hf : ∀ j, B (f j)) : B (fun i y => ∑ j, f j i y) := by
+    exact ⟨fun i => memWkp_finset_sum (I := I) (M := M)
+      (α := α) (K := K) (s := Finset.univ) (f := fun j => f j i)
+      (fun j _ => (hf j).1 i),
+      wkpNorm_sum_le_const_mul_aggregate_uniform (I := I) (M := M)
+        (α := α) (K := K) f A (fun j i => (hf j).1 i) (fun j => (hf j).2)⟩
+  have h_order : K + 1 ≤ 2 + K := by omega
+  have h_factor_mem : ∀ a b i,
+      MemWkp (d := Module.finrank ℝ E) K 2 (W a b i) Ω :=
+    fun a b i => ((h_iter i a).le_of_le h_order).chosenWeakPartial_mem b
+  have h_factor_zero : ∀ a b i,
+      W a b i =ᵐ[(volume : Measure EuclN).restrict
+        (Ω \ chartPouKernel (I := I) (M := M) α)] (fun _ => (0 : ℝ)) := by
+    intro a b i
+    exact chosenWeakPartialOrZero_ae_zero_off_chartPouKernel_of_ae_zero
+      (I := I) (M := M) α
+      (eigenvectorChartIteratedPartial_ae_zero_off_chartPouKernel
+        (I := I) (M := M) g r s i α P₀ (m + 1)
+        (Fin.cons a (Fin.init l))) b
+  have h_factor_bound : ∀ a b i,
+      iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 (W a b i) Ω
+        ≤ A i := by
+    intro a b i
+    refine (wkpNorm_chosenWeakPartial_iteratedPartial_succ_le
+      (I := I) (M := M) g r s i α P₀ m K l a b).trans ?_
+    change _ ≤ diffNumeratorAggregateK (I := I) (M := M)
+      g r s i α P₀ m K l (fChartEffectivePrev i)
+    rw [diffNumeratorAggregateK]
+    refine (Finset.single_le_sum (f := fun a =>
+      iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (2 + K) 2 (U a i) Ω)
+      (fun _ _ => zero_le) (Finset.mem_univ a)).trans ?_
+    exact le_trans le_self_add (le_trans le_self_add le_self_add)
+  have h_pair : ∀ a b, B (F a b) := by
     intro a b
     obtain ⟨C₀, hC₀_nn, hC₀⟩ := wkpNorm_coef_mul_factor_le_uniform
       (I := I) (M := M) α K
       (weightedInvGramDerivOnEuclid_contDiffOn (I := I) g α a b (l (Fin.last m)))
-    have h_factor : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
-        MemWkp (d := Module.finrank ℝ E) K 2
-            (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 b
-              (eigenvectorChartIteratedPartial (I := I) (M := M)
-                g r s i α P₀ (m + 1) (Fin.cons a (Fin.init l)))
-              (chartTargetEuclid (I := I) (M := M) α))
-            (chartTargetEuclid (I := I) (M := M) α) ∧
-          chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 b
-              (eigenvectorChartIteratedPartial (I := I) (M := M)
-                g r s i α P₀ (m + 1) (Fin.cons a (Fin.init l)))
-              (chartTargetEuclid (I := I) (M := M) α)
-            =ᵐ[(volume : Measure EuclN).restrict
-              (chartTargetEuclid (I := I) (M := M) α \
-                chartPouKernel (I := I) (M := M) α)] (fun _ => (0 : ℝ)) := by
-      intro i
-      refine ⟨((h_iter i a).le_of_le (by omega)).chosenWeakPartial_mem b, ?_⟩
-      exact chosenWeakPartialOrZero_ae_zero_off_chartPouKernel_of_ae_zero
-        (I := I) (M := M) α
-        (eigenvectorChartIteratedPartial_ae_zero_off_chartPouKernel
-          (I := I) (M := M) g r s i α P₀ (m + 1)
-          (Fin.cons a (Fin.init l))) b
-    refine ⟨fun i => (hC₀ _ (h_factor i).1 (h_factor i).2).1,
-      C₀, hC₀_nn, fun i => ?_⟩
-    refine le_trans ((hC₀ _ (h_factor i).1 (h_factor i).2).2) ?_
-    gcongr
-    refine le_trans (wkpNorm_chosenWeakPartial_iteratedPartial_succ_le
-      (I := I) (M := M) g r s i α P₀ m K l a b) ?_
-    rw [diffNumeratorAggregateK]
-    refine le_trans (Finset.single_le_sum (f := fun a =>
-      iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (2 + K) 2
-        (eigenvectorChartIteratedPartial (I := I) (M := M)
-          g r s i α P₀ (m + 1) (Fin.cons a (Fin.init l)))
-        (chartTargetEuclid (I := I) (M := M) α))
-      (fun k _ => zero_le) (Finset.mem_univ a)) ?_
-    exact le_trans le_self_add (le_trans le_self_add le_self_add)
-  have h_inner : ∀ a : Fin (Module.finrank ℝ E),
-      (∀ i : TensorEigenIdx (I := I) (M := M) g r s,
-          MemWkp (d := Module.finrank ℝ E) K 2
-            (fun y => ∑ b : Fin (Module.finrank ℝ E),
-              weightedInvGramDerivOnEuclid (I := I) g α a b (l (Fin.last m)) y *
-                chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 b
-                  (eigenvectorChartIteratedPartial (I := I) (M := M)
-                    g r s i α P₀ (m + 1) (Fin.cons a (Fin.init l)))
-                  (chartTargetEuclid (I := I) (M := M) α) y)
-            (chartTargetEuclid (I := I) (M := M) α)) ∧
-        ∃ C : ℝ, 0 ≤ C ∧ ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-              (fun y => ∑ b : Fin (Module.finrank ℝ E),
-                weightedInvGramDerivOnEuclid (I := I) g α a b
-                    (l (Fin.last m)) y *
-                  chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 b
-                    (eigenvectorChartIteratedPartial (I := I) (M := M)
-                      g r s i α P₀ (m + 1) (Fin.cons a (Fin.init l)))
-                    (chartTargetEuclid (I := I) (M := M) α) y)
-              (chartTargetEuclid (I := I) (M := M) α)
-            ≤ ENNReal.ofReal C *
-              diffNumeratorAggregateK (I := I) (M := M)
-                g r s i α P₀ m K l (fChartEffectivePrev i) := fun a =>
-    ⟨fun i => memWkp_finset_sum (I := I) (M := M)
-      (α := α) (K := K) (s := Finset.univ)
-      (f := fun b y =>
-        weightedInvGramDerivOnEuclid (I := I) g α a b (l (Fin.last m)) y *
-          chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 b
-            (eigenvectorChartIteratedPartial (I := I) (M := M)
-              g r s i α P₀ (m + 1) (Fin.cons a (Fin.init l)))
-            (chartTargetEuclid (I := I) (M := M) α) y)
-      (fun b _ => (h_pair a b).1 i),
-    wkpNorm_sum_le_const_mul_aggregate_uniform (I := I) (M := M)
-      (α := α) (K := K) (ι := Fin (Module.finrank ℝ E))
-      (ν := TensorEigenIdx (I := I) (M := M) g r s)
-      (fun b => fun i => fun y =>
-        weightedInvGramDerivOnEuclid (I := I) g α a b (l (Fin.last m)) y *
-          chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 b
-            (eigenvectorChartIteratedPartial (I := I) (M := M)
-              g r s i α P₀ (m + 1) (Fin.cons a (Fin.init l)))
-            (chartTargetEuclid (I := I) (M := M) α) y)
-      (fun i => diffNumeratorAggregateK (I := I) (M := M)
-        g r s i α P₀ m K l (fChartEffectivePrev i))
-      (fun b i => (h_pair a b).1 i) (fun b => (h_pair a b).2)⟩
-  exact ⟨fun i => memWkp_finset_sum (I := I) (M := M)
-    (α := α) (K := K) (s := Finset.univ)
-    (f := fun a y => ∑ b : Fin (Module.finrank ℝ E),
-      weightedInvGramDerivOnEuclid (I := I) g α a b (l (Fin.last m)) y *
-        chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 b
-          (eigenvectorChartIteratedPartial (I := I) (M := M)
-            g r s i α P₀ (m + 1) (Fin.cons a (Fin.init l)))
-          (chartTargetEuclid (I := I) (M := M) α) y)
-    (fun a _ => (h_inner a).1 i),
-  wkpNorm_sum_le_const_mul_aggregate_uniform (I := I) (M := M)
-    (α := α) (K := K) (ι := Fin (Module.finrank ℝ E))
-    (ν := TensorEigenIdx (I := I) (M := M) g r s)
-    (fun a => fun i => fun y => ∑ b : Fin (Module.finrank ℝ E),
-      weightedInvGramDerivOnEuclid (I := I) g α a b (l (Fin.last m)) y *
-        chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 b
-          (eigenvectorChartIteratedPartial (I := I) (M := M)
-            g r s i α P₀ (m + 1) (Fin.cons a (Fin.init l)))
-          (chartTargetEuclid (I := I) (M := M) α) y)
-    (fun i => diffNumeratorAggregateK (I := I) (M := M)
-      g r s i α P₀ m K l (fChartEffectivePrev i))
-    (fun a i => (h_inner a).1 i) (fun a => (h_inner a).2)⟩
+    have h_product (i : TensorEigenIdx (I := I) (M := M) g r s) :
+        MemWkp (d := Module.finrank ℝ E) K 2 (F a b i) Ω ∧
+          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 (F a b i) Ω
+            ≤ ENNReal.ofReal C₀ *
+              iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 (W a b i) Ω :=
+      hC₀ (W a b i) (h_factor_mem a b i) (h_factor_zero a b i)
+    exact ⟨fun i => (h_product i).1, C₀, hC₀_nn, fun i =>
+      (h_product i).2.trans (mul_le_mul_of_nonneg_left (h_factor_bound a b i) zero_le)⟩
+  exact h_sum (fun a i y => ∑ b, F a b i y) (fun a => h_sum (F a) (h_pair a))
 
 omit [CompleteSpace E] in
 private lemma eigenvectorChartRHSDiffNumerator_layerC_wkpNorm_le_uniform

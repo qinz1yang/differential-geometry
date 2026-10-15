@@ -182,8 +182,8 @@ theorem mean (σ : Gaf02StageSlot P st Kj sel plane Ξ sg cw) :
     exact O.smv_of_cloud_C15 hx ℓ hpl R₀ βm hβ z hz
   | inactive h =>
     intro x hx
-    rw [gafCloud_eq_empty_GAF8 P h] at hx
-    exact absurd hx (Set.notMem_empty x)
+    have hempty : x ∈ (∅ : Set _) := (gafCloud_eq_empty_GAF8 P h) ▸ hx
+    exact (Set.notMem_empty x hempty).elim
 
 end Gaf02StageSlot
 

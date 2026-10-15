@@ -82,6 +82,62 @@ private theorem compact_homogeneous_norm_bounds_O43
       exact mul_le_mul_of_nonneg_left (hCu.trans (le_max_left _ _)) hr0.le
 
 omit [I.Boundaryless] in
+private theorem compact_tensor_fiber_norm_bounds_O43
+    (g : SmoothRiemannianMetric I M) (s : ℕ) {X : Type*} [TopologicalSpace X]
+    {K : Set X} (hK : IsCompact K) (b : X → M)
+    (e : Trivialization (Tensor0SModel s ℝ E)
+      (π (Tensor0SModel s ℝ E) (fun p : M => Tensor0SSpace s I p))) [e.IsLinear ℝ]
+    (hbase : ∀ y ∈ K, b y ∈ e.baseSet) (hb : ContinuousOn b K) :
+    ∃ m C : ℝ, 0 < m ∧ 0 ≤ C ∧ ∀ y (hy : y ∈ K), ∀ A : Tensor0SSpace s I (b y),
+      m * ‖e.continuousLinearEquivAt ℝ (b y) (hbase y hy) A‖ ≤
+          tensor0SFiberNorm g (b y) s A ∧
+        tensor0SFiberNorm g (b y) s A ≤
+          C * ‖e.continuousLinearEquivAt ℝ (b y) (hbase y hy) A‖ := by
+  let f : X × Tensor0SModel s ℝ E → ℝ := fun z =>
+    tensor0SFiberNorm g (b z.1) s (e.symm (b z.1) z.2)
+  have hmap : ContinuousOn (fun z : X × Tensor0SModel s ℝ E =>
+      (TotalSpace.mk' (Tensor0SModel s ℝ E) (b z.1) (e.symm (b z.1) z.2) :
+        TotalSpace (Tensor0SModel s ℝ E) (fun p : M => Tensor0SSpace s I p)))
+      (K ×ˢ univ) := by
+    have h1 : ContinuousOn (fun z : X × Tensor0SModel s ℝ E => (b z.1, z.2))
+        (K ×ˢ univ) :=
+      (hb.comp continuousOn_fst (fun z (hz : z ∈ K ×ˢ univ) => hz.1)).prodMk continuousOn_snd
+    exact e.continuousOn_symm.comp h1 (fun z hz => ⟨hbase z.1 hz.1, mem_univ _⟩)
+  have hf : ContinuousOn f (K ×ˢ univ) :=
+    Real.continuous_sqrt.comp_continuousOn
+      ((normSq0S_total_cont (I := I) (s := s) g).comp_continuousOn hmap)
+  have hsy : ∀ (p : M) (hp : p ∈ e.baseSet) (v : Tensor0SModel s ℝ E),
+      e.symm p v = (e.continuousLinearEquivAt ℝ p hp).symm v := by
+    intro p hp v
+    rw [e.symm_continuousLinearEquivAt_eq hp, e.symmL_apply hp]
+  have hpos : ∀ z ∈ K ×ˢ sphere (0 : Tensor0SModel s ℝ E) 1, 0 < f z := by
+    intro z hz
+    have hz2 : z.2 ≠ 0 := ne_zero_of_mem_unit_sphere ⟨z.2, hz.2⟩
+    have hne : e.symm (b z.1) z.2 ≠ 0 := by
+      rw [hsy _ (hbase z.1 hz.1)]
+      intro h0
+      have h1 := congrArg (e.continuousLinearEquivAt ℝ _ (hbase z.1 hz.1)) h0
+      rw [ContinuousLinearEquiv.apply_symm_apply, map_zero] at h1
+      exact hz2 h1
+    have h0 := normSq0S_nonneg g (b z.1) s (e.symm (b z.1) z.2)
+    have h1 : normSq0S g (b z.1) s (e.symm (b z.1) z.2) ≠ 0 :=
+      fun h => hne ((normSq0S_eq_zero_iff g _ s _).1 h)
+    exact Real.sqrt_pos.2 (lt_of_le_of_ne h0 (Ne.symm h1))
+  have hhom : ∀ y ∈ K, ∀ (t : ℝ) (v : Tensor0SModel s ℝ E),
+      f (y, t • v) = |t| * f (y, v) := by
+    intro y hy t v
+    simp only [f, hsy _ (hbase y hy), map_smul, fiberNorm_smul_O43]
+  obtain ⟨m, C, hm, hC, hbound⟩ := compact_homogeneous_norm_bounds_O43 hK f hf hhom hpos
+  refine ⟨m, C, hm, hC, fun y hy A => ?_⟩
+  have hA : e.symm (b y) (e.continuousLinearEquivAt ℝ (b y) (hbase y hy) A) = A := by
+    rw [hsy _ (hbase y hy)]
+    exact ContinuousLinearEquiv.symm_apply_apply _ A
+  have h := hbound y hy (e.continuousLinearEquivAt ℝ (b y) (hbase y hy) A)
+  dsimp only [f] at h
+  rw [hA] at h
+  exact h
+
+omit [I.Boundaryless] in
 /-- Two-sided comparison of the fibre norm with the model norm (trivialization at `c`) on a
 compact chart set: continuity of the fibre norm in the trivialization + compactness of
 `K × sphere`. -/
@@ -99,62 +155,10 @@ theorem chartFiberNorm_equiv_O43 (g : SmoothRiemannianMetric I M) (c : M) {K : S
       (trivializationAt E (TangentSpace I : M → Type _) c).baseSet
     simpa only [TangentBundle.trivializationAt_baseSet, extChartAt_source] using
       (extChartAt I c).map_target hy
-  have hmap : ContinuousOn (fun z : E × Tensor0SModel s ℝ E =>
-      (TotalSpace.mk' (Tensor0SModel s ℝ E) ((extChartAt I c).symm z.1)
-        (e.symm ((extChartAt I c).symm z.1) z.2) :
-        TotalSpace (Tensor0SModel s ℝ E) (fun p : M => Tensor0SSpace s I p)))
-      ((extChartAt I c).target ×ˢ univ) := by
-    have h1 : ContinuousOn (fun z : E × Tensor0SModel s ℝ E => ((extChartAt I c).symm z.1, z.2))
-        ((extChartAt I c).target ×ˢ univ) :=
-      ((continuousOn_extChartAt_symm c).comp continuousOn_fst
-        (fun z (hz : z ∈ (extChartAt I c).target ×ˢ univ) => hz.1)).prodMk continuousOn_snd
-    refine e.continuousOn_symm.comp h1 ?_
-    intro z (hz : z ∈ (extChartAt I c).target ×ˢ univ)
-    exact ⟨hbase z.1 hz.1, mem_univ _⟩
-  let f : E × Tensor0SModel s ℝ E → ℝ := fun z =>
-    tensor0SFiberNorm g ((extChartAt I c).symm z.1) s (e.symm ((extChartAt I c).symm z.1) z.2)
-  have hf : ContinuousOn f ((extChartAt I c).target ×ˢ univ) :=
-    Real.continuous_sqrt.comp_continuousOn
-      ((normSq0S_total_cont (I := I) (s := s) g).comp_continuousOn hmap)
-  have hsy : ∀ (b : M) (hb : b ∈ e.baseSet) (v : Tensor0SModel s ℝ E),
-      e.symm b v = (e.continuousLinearEquivAt ℝ b hb).symm v := by
-    intro b hb v
-    rw [e.symm_continuousLinearEquivAt_eq hb, e.symmL_apply hb]
-  have hL : ∀ y (h : y ∈ (extChartAt I c).target), ∀ A : Tensor0SSpace s I ((extChartAt I c).symm y),
-      e.continuousLinearEquivAt ℝ _ (hbase y h) A =
-        tensor0SModelAt s c ((extChartAt I c).symm y) A := fun y h A => rfl
-  have hpos : ∀ z ∈ K ×ˢ sphere (0 : Tensor0SModel s ℝ E) 1, 0 < f z := by
-    intro z hz
-    have hz2 : z.2 ≠ 0 := ne_zero_of_mem_unit_sphere ⟨z.2, hz.2⟩
-    have hne : e.symm ((extChartAt I c).symm z.1) z.2 ≠ 0 := by
-      rw [hsy _ (hbase z.1 (hKt hz.1))]
-      intro h0
-      have h1 := congrArg (e.continuousLinearEquivAt ℝ _ (hbase z.1 (hKt hz.1))) h0
-      rw [ContinuousLinearEquiv.apply_symm_apply, map_zero] at h1
-      exact hz2 h1
-    have h0 := normSq0S_nonneg g ((extChartAt I c).symm z.1) s
-      (e.symm ((extChartAt I c).symm z.1) z.2)
-    have h1 : normSq0S g ((extChartAt I c).symm z.1) s
-        (e.symm ((extChartAt I c).symm z.1) z.2) ≠ 0 :=
-      fun h => hne ((normSq0S_eq_zero_iff g _ s _).1 h)
-    exact Real.sqrt_pos.2 (lt_of_le_of_ne h0 (Ne.symm h1))
-  have hhom : ∀ y ∈ K, ∀ (t : ℝ) (v : Tensor0SModel s ℝ E),
-      f (y, t • v) = |t| * f (y, v) := by
-    intro y hy t v
-    have hp := hbase y (hKt hy)
-    simp only [f, hsy _ hp, map_smul, fiberNorm_smul_O43]
-  obtain ⟨m, C, hm, hC, hbound⟩ := compact_homogeneous_norm_bounds_O43 hK f
-    (hf.mono (prod_mono hKt (subset_univ _))) hhom hpos
-  refine ⟨m, C, hm, hC, fun y hy A => ?_⟩
-  have hp := hbase y (hKt hy)
-  have hA : e.symm ((extChartAt I c).symm y)
-      (tensor0SModelAt s c ((extChartAt I c).symm y) A) = A := by
-    rw [hsy _ hp, ← hL y (hKt hy) A]
-    exact ContinuousLinearEquiv.symm_apply_apply _ A
-  have h := hbound y hy (tensor0SModelAt s c ((extChartAt I c).symm y) A)
-  dsimp only [f] at h
-  rw [hA] at h
-  exact h
+  obtain ⟨m, C, hm, hC, h⟩ := compact_tensor_fiber_norm_bounds_O43 g s hK
+    (extChartAt I c).symm e (fun y hy => hbase y (hKt hy))
+    ((continuousOn_extChartAt_symm c).mono hKt)
+  exact ⟨m, C, hm, hC, fun y hy A => h y hy A⟩
 
 omit [I.Boundaryless] in
 /-- **chartCov-N** ([FROZEN] CH12-O35 chartCov-N): model norm ≤ C · fibre norm. -/

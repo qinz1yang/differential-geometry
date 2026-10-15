@@ -1015,9 +1015,19 @@ theorem eigenvectorChartRHS_wkpNorm_le_uniform
   classical
   obtain ⟨C, hC_nn, hC_bd⟩ := eigenvectorChartRHSNumerator_wkpNorm_le_uniform
     (I := I) (M := M) g r s α P₀ K h_pou
-  refine ⟨C, hC_nn, fun i => ?_⟩
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
+  have hscale (f : EuclN → ℝ) (a : ℝ) (B : ℝ≥0∞)
+      (hf : MemWkp (d := Module.finrank ℝ E) K 2 f Ω)
+      (ha : 0 ≤ a)
+      (hB : iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 f Ω ≤ B) :
+      iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
+        (fun x => a * f x) Ω ≤ ENNReal.ofReal a * B := by
+    rw [wkpNorm_const_smul (d := Module.finrank ℝ E)
+      (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open hf a,
+      Real.enorm_of_nonneg ha]
+    exact mul_le_mul' le_rfl hB
+  refine ⟨C, hC_nn, fun i => ?_⟩
   have hμ_pos : 0 < i.fst.val := eigenIdx_val_pos (I := I) (M := M) g r s i
   have hμ_inv_nn : 0 ≤ (i.fst.val)⁻¹ := le_of_lt (inv_pos.mpr hμ_pos)
   have h_bracket_memWkp : MemWkp (d := Module.finrank ℝ E) K 2
@@ -1058,31 +1068,15 @@ theorem eigenvectorChartRHS_wkpNorm_le_uniform
             (MemWkp.add (d := Module.finrank ℝ E) hp2 hΩ_open
               (MemWkp.sub (d := Module.finrank ℝ E) hp2 hΩ_open hM1 hM2) hM3)
             hM4) hM5) hM6) hM7
-  have hC_bd_i := hC_bd i
-  have h_smul_eq :
-      iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-          (eigenvectorChartRHS (I := I) (M := M)
-            g r s i α P₀) Ω
-        = ENNReal.ofReal (i.fst.val)⁻¹ *
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-            (eigenvectorChartRHSNumerator (I := I) (M := M) g r s i α P₀) Ω := by
-    rw [eigenvectorChartRHS_eq_eigenvalue_inv_smul_numerator (I := I) (M := M)
-      g r s i α P₀]
-    have h := wkpNorm_const_smul (d := Module.finrank ℝ E)
-      (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open h_bracket_memWkp (i.fst.val)⁻¹
-    change iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-        (fun x => (i.fst.val)⁻¹ *
-          eigenvectorChartRHSNumerator (I := I) (M := M) g r s i α P₀ x) Ω = _
-    rw [h, Real.enorm_of_nonneg hμ_inv_nn]
-  rw [h_smul_eq]
   have h_step :
-      ENNReal.ofReal (i.fst.val)⁻¹ *
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-            (eigenvectorChartRHSNumerator (I := I) (M := M) g r s i α P₀) Ω
+      iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
+          (eigenvectorChartRHS (I := I) (M := M) g r s i α P₀) Ω
         ≤ ENNReal.ofReal ((i.fst.val)⁻¹ * C) *
           eigenvectorChartRHSWkpControl (I := I) (M := M) g r s i α P₀ K := by
-    rw [ENNReal.ofReal_mul hμ_inv_nn, mul_assoc]
-    gcongr
+    rw [eigenvectorChartRHS_eq_eigenvalue_inv_smul_numerator (I := I) (M := M)
+      g r s i α P₀, ENNReal.ofReal_mul hμ_inv_nn, mul_assoc]
+    exact hscale (eigenvectorChartRHSNumerator (I := I) (M := M) g r s i α P₀)
+      (i.fst.val)⁻¹ _ h_bracket_memWkp hμ_inv_nn (hC_bd i)
   refine le_trans h_step (le_of_eq ?_)
   simp only [hΩ_def, eigenvectorChartRHSWkpControl, eigenvectorChartComponentWkpNorm,
     eigenvectorCrossLeftWkpControl, eigenvectorCrossRightWkpControl,

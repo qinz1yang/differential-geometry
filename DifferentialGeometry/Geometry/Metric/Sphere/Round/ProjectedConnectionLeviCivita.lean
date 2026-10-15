@@ -130,19 +130,24 @@ theorem dIncl_mlieBracket
       hg, mfderiv_inner_left w (dInclField_mdifferentiableAt (n := n) hZdiff) (W x), ambDeriv_apply]
     simp [mvfderiv, NormedSpace.fromTangentSpace]
     rfl
-  have hbrx : (embedDeriv (𝓡 n) (sphere (0 : E) 1)
-        (mlieBracketSection (𝓡 n) (sphere (0 : E) 1) X Y) (innerCoordFun w) : sphere (0 : E) 1 → ℝ)
-          x
-      = (embedDeriv (𝓡 n) (sphere (0 : E) 1) X
-          (embedDeriv (𝓡 n) (sphere (0 : E) 1) Y (innerCoordFun w)) : sphere (0 : E) 1 → ℝ) x
-        - (embedDeriv (𝓡 n) (sphere (0 : E) 1) Y
-            (embedDeriv (𝓡 n) (sphere (0 : E) 1) X (innerCoordFun w)) : sphere (0 : E) 1 → ℝ)
-              x := by
-    have h := DFunLike.congr_fun hbr x
-    simpa using h
-  rw [hact (mlieBracketSection (𝓡 n) (sphere (0 : E) 1) X Y) x, hsecond Y X, hsecond X Y] at hbrx
   rw [inner_sub_right]
-  exact hbrx
+  calc
+    ⟪w, dIncl (n := n) x (mlieBracket (𝓡 n) (⇑X) (⇑Y) x)⟫
+        = (embedDeriv (𝓡 n) (sphere (0 : E) 1)
+            (mlieBracketSection (𝓡 n) (sphere (0 : E) 1) X Y) (innerCoordFun w)
+            : sphere (0 : E) 1 → ℝ) x :=
+      (hact (mlieBracketSection (𝓡 n) (sphere (0 : E) 1) X Y) x).symm
+    _ = (embedDeriv (𝓡 n) (sphere (0 : E) 1) X
+          (embedDeriv (𝓡 n) (sphere (0 : E) 1) Y (innerCoordFun w))
+          : sphere (0 : E) 1 → ℝ) x
+        - (embedDeriv (𝓡 n) (sphere (0 : E) 1) Y
+            (embedDeriv (𝓡 n) (sphere (0 : E) 1) X (innerCoordFun w))
+            : sphere (0 : E) 1 → ℝ) x :=
+      DFunLike.congr_fun hbr x
+    _ = ⟪w, ambDeriv (n := n) (⇑Y) x (X x)⟫
+          - ⟪w, ambDeriv (n := n) (⇑X) x (Y x)⟫ :=
+      congrArg₂ (fun a b : ℝ => a - b) (hsecond Y X) (hsecond X Y)
+
 
 
 omit [FiniteDimensional ℝ E] in

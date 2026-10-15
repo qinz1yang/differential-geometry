@@ -128,6 +128,25 @@ private theorem lipschitzWith_linear_add_subtype
   change dist (D (u + v.val)) (D (u + w.val)) ≤ ‖D‖ * dist v.val w.val
   exact (D.dist_le_opNorm _ _).trans_eq (by rw [dist_add_left])
 
+private theorem exists_lipschitz_comp_linear_add_on_closedBall
+    {X Y Z : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [PseudoMetricSpace Z]
+    (D : X →L[ℝ] Y) (u : X) {r : ℝ} (hr : 0 < r) {C : ℝ≥0}
+    (N : Metric.ball (D u) r → Z) (hN : LipschitzWith C N)
+    (P : Y → Z → Prop) (hP : ∀ y, P y.val (N y)) :
+    ∃ R : ℝ, 0 < R ∧ ∃ K : ℝ≥0,
+      ∃ alpha : Metric.closedBall (0 : X) R → Z,
+        LipschitzWith K alpha ∧ ∀ v, P (D (u + v.val)) (alpha v) := by
+  let R := r / (2 * (‖D‖ + 1))
+  have hR : 0 < R := div_pos hr (by positivity)
+  let S := Metric.closedBall (0 : X) R
+  have hmap (v : S) : D (u + v.val) ∈ Metric.ball (D u) r :=
+    linear_add_mem_ball_of_closedBall D u hr v
+  let A : S → Metric.ball (D u) r := fun v => ⟨D (u + v.val), hmap v⟩
+  have hA : LipschitzWith ‖D‖₊ A :=
+    lipschitzWith_linear_add_subtype D u hmap
+  exact ⟨R, hR, C * ‖D‖₊, fun v => N (A v), hN.comp hA, fun v => hP (A v)⟩
+
 theorem exists_graphDiffusionCoefficient_h1_on_closedBall
     {ι : Type*} [Fintype ι] (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) :
@@ -151,17 +170,9 @@ theorem exists_graphDiffusionCoefficient_h1_on_closedBall
     (PiLp.continuousLinearEquiv 2 ℝ (fun _ : ι => ℝ)).symm.contDiff
   obtain ⟨r, hr, C, N, hN, _, hNe, _⟩ := exists_scalarH1_composition_on_ball
     g F hF.contDiffOn isOpen_univ (D f₀) (subset_univ _)
-  let R := r / (2 * (‖D‖ + 1))
-  have hR : 0 < R := div_pos hr (by positivity)
-  let S := Metric.closedBall
-    (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R
-  have hmap (v : S) : D (f₀ + v.val) ∈ Metric.ball (D f₀) r :=
-    linear_add_mem_ball_of_closedBall D f₀ hr v
-  let A : S → Metric.ball (D f₀) r := fun v => ⟨D (f₀ + v.val), hmap v⟩
-  have hA : LipschitzWith ‖D‖₊ A :=
-    lipschitzWith_linear_add_subtype D f₀ hmap
-  refine ⟨R, hR, C * ‖D‖₊, fun v => N (A v), hN.comp hA, ?_⟩
-  intro v x
-  exact hNe (A v) x
+  exact exists_lipschitz_comp_linear_add_on_closedBall D f₀ hr N hN
+    (fun w a => ∀ x, scalarH1ToContinuous g a x =
+      F (fun i => scalarH1ToContinuous g (w i) x))
+    (fun w x => hNe w x)
 
 end DifferentialGeometry.Analysis.Parabolic

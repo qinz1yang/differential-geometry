@@ -389,6 +389,50 @@ private theorem lCost_lt_of_joined_head
         (by simpa only [b] using hend)))
       (by simpa only [b] using hreg)) hk
 
+omit [NeZero (Module.finrank Real E)] in
+private theorem chart_rampDown_head
+    (c : Real) (hc : 0 < c) (x q r : M) (u₀ : timeH1 E c)
+    (hu₀c1 : ContDiffOn Real 1 u₀.toFun (Icc (0 : Real) c))
+    (hq : q ∈ (chartAt H x).source) (hr : r ∈ (chartAt H x).source)
+    (hu₀0 : u₀.toFun 0 = extChartAt I x x)
+    (hu₀c : u₀.toFun c = extChartAt I x r)
+    (z : E) (hz : z = extChartAt I x q - extChartAt I x x)
+    (htar : ∀ s : Icc (0 : Real) c,
+      (u₀ + timeH1.rampDown c z).toFun s.1 ∈ (extChartAt I x).target) :
+    ContMDiffOn (modelWithCornersSelf Real Real) I 1
+      (fun s ↦ (extChartAt I x).symm ((u₀ + timeH1.rampDown c z).toFun s))
+      (Icc (0 : Real) c) ∧
+    (extChartAt I x).symm ((u₀ + timeH1.rampDown c z).toFun 0) = q ∧
+    (extChartAt I x).symm ((u₀ + timeH1.rampDown c z).toFun c) = r := by
+  let w₀ : timeH1 E c := u₀ + timeH1.rampDown c z
+  have hwC1 : ContDiffOn Real 1 w₀.toFun (Icc (0 : Real) c) := by
+    have hrampC1 : ContDiffOn Real 1
+        (fun s : Real ↦ ((c - s) / c) • z) (Icc (0 : Real) c) :=
+      (((contDiff_const.sub contDiff_id).div_const c).smul_const z).contDiffOn
+    apply (hu₀c1.add hrampC1).congr
+    intro s hs
+    rw [timeH1.toFun_add _ _ hs, timeH1.rampDown_apply hc.le z hs]
+  refine ⟨?_, ?_, ?_⟩
+  · let w : timeH1 E (c - 0) := (sub_zero c).symm ▸ w₀
+    have hwfun : w.toFun = w₀.toFun := toFun_cast (sub_zero c) w₀
+    apply curve_c1_local I x _ w
+    · intro s hs
+      rw [← extChartAt_source (I := I) x]
+      exact (extChartAt I x).map_target (htar ⟨s, hs⟩)
+    · intro s hs
+      rw [hwfun]
+      simp only [zero_add]
+      exact ((extChartAt I x).right_inv
+        (htar ⟨s, by simpa only [sub_zero] using hs⟩)).symm
+    · rw [hwfun]
+      simpa only [sub_zero] using hwC1
+  · rw [timeH1.toFun_add _ _ ⟨le_rfl, hc.le⟩,
+      timeH1.rampDown_zero hc, hu₀0, hz, add_sub_cancel]
+    exact (extChartAt I x).left_inv (by simpa only [extChartAt_source] using hq)
+  · rw [timeH1.toFun_add _ _ ⟨hc.le, le_rfl⟩,
+      timeH1.rampDown_end hc, add_zero, hu₀c]
+    exact (extChartAt I x).left_inv (by simpa only [extChartAt_source] using hr)
+
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E)] in
@@ -493,66 +537,17 @@ theorem lCost_lt_x_event
   have hu₀c1 : ContDiffOn Real 1 u₀.toFun (Icc (0 : Real) c) := by
     exact (chartCoord_contDiff I x gamma hgamma hgammaSource).congr
       (fun r hr ↦ by simpa only [gamma, Function.comp_apply] using hrep₀ hr)
+  have hu₀0 : u₀.toFun 0 = extChartAt I x x :=
+    (hrep₀ ⟨le_rfl, hc.le⟩).trans (congrArg (extChartAt I x) hstart)
+  have hbetaProps (n : Nat) := chart_rampDown_head (I := I) c hc x (q' n) (alpha c)
+    u₀ hu₀c1 (hq'Source n) (hsrcHead ⟨hc.le, le_rfl⟩) hu₀0
+    (hrep₀ ⟨hc.le, le_rfl⟩) (z' n) rfl
+    (fun r ↦ interior_subset (hKchart (hv'K n r)))
   have hbetaC1 (n : Nat) : ContMDiffOn
-      (modelWithCornersSelf Real Real) I 1 (beta n) (Icc (0 : Real) c) := by
-    let w₀ : timeH1 E c := u₀ + timeH1.rampDown c (z' n)
-    have hwC1 : ContDiffOn Real 1 w₀.toFun (Icc (0 : Real) c) := by
-      have hrampC1 : ContDiffOn Real 1
-          (fun r : Real ↦ ((c - r) / c) • z' n) (Icc (0 : Real) c) :=
-        (((contDiff_const.sub contDiff_id).div_const c).smul_const
-          (z' n)).contDiffOn
-      apply (hu₀c1.add hrampC1).congr
-      intro r hr
-      rw [timeH1.toFun_add _ _ hr, timeH1.rampDown_apply hc.le (z' n) hr]
-    let w : timeH1 E (c - 0) := (sub_zero c).symm ▸ w₀
-    have hwfun : w.toFun = w₀.toFun := toFun_cast (sub_zero c) w₀
-    apply curve_c1_local I x (beta n) w
-    · intro s hs
-      rw [← extChartAt_source (I := I) x]
-      exact (extChartAt I x).map_target
-        (interior_subset (hKchart (hv'K n ⟨s, hs⟩)))
-    · intro r hr
-      rw [hwfun]
-      simp only [beta, zero_add]
-      exact ((extChartAt I x).right_inv
-        (interior_subset (hKchart (hv'K n
-          ⟨r, by simpa only [sub_zero] using hr⟩)))).symm
-    · rw [hwfun]
-      simpa only [sub_zero] using hwC1
-  have hbetaSource (n : Nat) : MapsTo (beta n) (Icc (0 : Real) c)
-      (chartAt H x).source := by
-    intro s hs
-    rw [← extChartAt_source (I := I) x]
-    exact (extChartAt I x).map_target
-      (interior_subset (hKchart (hv'K n ⟨s, hs⟩)))
-  have hbeta₀ (n : Nat) : beta n 0 = q' n := by
-    apply (extChartAt I x).injOn
-    · simpa only [extChartAt_source] using hbetaSource n ⟨le_rfl, hc.le⟩
-    · rw [extChartAt_source]
-      exact hq'Source n
-    · have hright : extChartAt I x (beta n 0) =
-          (u₀ + timeH1.rampDown c (z' n)).toFun 0 :=
-        (extChartAt I x).right_inv
-          (interior_subset (hKchart (hv'K n ⟨0, ⟨le_rfl, hc.le⟩⟩)))
-      have hu₀0 : u₀.toFun 0 = extChartAt I x x := by
-        calc
-          u₀.toFun 0 = extChartAt I x (alpha 0) := by
-            simpa only using hrep₀ ⟨le_rfl, hc.le⟩
-          _ = extChartAt I x x := congrArg (extChartAt I x) hstart
-      rw [hright, timeH1.toFun_add _ _ ⟨le_rfl, hc.le⟩,
-        timeH1.rampDown_zero hc, hu₀0]
-      simp only [z', z, q', add_sub_cancel]
-  have hbetaC (n : Nat) : beta n c = alpha c := by
-    apply (extChartAt I x).injOn
-    · simpa only [extChartAt_source] using hbetaSource n ⟨hc.le, le_rfl⟩
-    · rw [extChartAt_source]
-      exact hsrcHead ⟨hc.le, le_rfl⟩
-    · have hright : extChartAt I x (beta n c) =
-          (u₀ + timeH1.rampDown c (z' n)).toFun c :=
-        (extChartAt I x).right_inv
-          (interior_subset (hKchart (hv'K n ⟨c, ⟨hc.le, le_rfl⟩⟩)))
-      rw [hright, timeH1.toFun_add _ _ ⟨hc.le, le_rfl⟩,
-        timeH1.rampDown_end hc, add_zero, hrep₀ ⟨hc.le, le_rfl⟩]
+      (modelWithCornersSelf Real Real) I 1 (beta n) (Icc (0 : Real) c) :=
+    (hbetaProps n).1
+  have hbeta₀ (n : Nat) : beta n 0 = q' n := (hbetaProps n).2.1
+  have hbetaC (n : Nat) : beta n c = alpha c := (hbetaProps n).2.2
   have hreg₀c : ∀ s ∈ Icc (0 : Real) c, T - s ^ 2 ∈ D.regular := by
     intro s hs
     exact hreg s ⟨hs.1, hs.2.trans hcb.le⟩

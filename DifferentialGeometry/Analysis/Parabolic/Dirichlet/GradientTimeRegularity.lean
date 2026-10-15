@@ -75,8 +75,8 @@ theorem IsWeakEvolutionSolution.exists_timeH1_localWeakPartial
   rw [hμ] at hsource
   obtain ⟨R, hR, DR, hDR, _, _⟩ := hsource
   intro i
-  obtain ⟨w, hw⟩ := exists_timeH1_localWeakPartial_of_spatial_weak_deriv_time_deriv
-    q u α hΩ hΩc hΩs ht₀₁ hI hΩ₀ (subset_closure.trans hΩ₀Ω) R DR hR hDR i
-  exact ⟨w, hw.mono (fun _ hs => hs.1)⟩
+  exact (exists_timeH1_localWeakPartial_of_spatial_weak_deriv_time_deriv
+    q u α hΩ hΩc hΩs ht₀₁ hI hΩ₀ (subset_closure.trans hΩ₀Ω) R DR hR hDR i).imp
+    (fun _ hw => hw.mono (fun _ hs => hs.1))
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

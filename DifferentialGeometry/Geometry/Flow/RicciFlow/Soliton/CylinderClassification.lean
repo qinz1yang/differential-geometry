@@ -117,9 +117,10 @@ theorem gradientRicciSoliton_isometry_dichotomy_of_rank_one_of_exists_nonvanishi
   have hn : normalizedGradientRicciSoliton (I := I) gnorm fnorm := hnormalized
   have hrank' : metricCurvatureOperatorRankAt gnorm x₀ hdim = 1 :=
     (metricCurvatureOperatorRankAt_scaleMetric (I := I) sigma hsigma g x₀ hdim).trans hrank
-  have hclassification :=
-    normalizedGradientRicciSoliton_isometry_dichotomy_of_rank_one_of_exists_nonvanishing_top_form
+  refine ⟨C, ⟨hC, hn, ?_⟩, ?_⟩
+  · exact normalizedGradientRicciSoliton_isometry_dichotomy_of_rank_one_of_exists_nonvanishing_top_form
       (I := I) (g := gnorm) (f := fnorm) (x₀ := x₀) hn hdim hrank' hΩ
-  exact ⟨C, ⟨hC, hn, hclassification⟩, fun D hD => hunique D ⟨hD.1, hD.2.1⟩⟩
+  · intro D hD
+    exact hunique D ⟨hD.1, hD.2.1⟩
 
 end DifferentialGeometry.Geometry

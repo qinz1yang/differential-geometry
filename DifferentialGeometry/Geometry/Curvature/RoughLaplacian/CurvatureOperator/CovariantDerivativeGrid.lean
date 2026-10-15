@@ -160,7 +160,6 @@ theorem exists_GcurvSection_iteratedCovGrad_grid_bound (g : SmoothRiemannianMetr
       (4 : ℝ) ^ k * gridWindowSum kappa 0 (s + 1) k := by
     rw [Real.sq_sqrt]
     exact mul_nonneg (by positivity) (gridWindowSum_nonneg hkappa_nn 0 (s + 1) k)
-  rw [hcsq]
   have hgrid :=
     DifferentialGeometry.Analysis.Spectral.DiffBilinOp.exists_riemannianFiberNormSq_iteratedCovGrad_singleSum_le_at
     (g := g)
@@ -170,11 +169,12 @@ theorem exists_GcurvSection_iteratedCovGrad_grid_bound (g : SmoothRiemannianMetr
     (fun p r W => hkappa p r W x)
     (s + 1) (covGrad (I := I) (M := M) g 0 s S) k
   rw [pureRGenuineDiffOp0_eq_GcurvSection (I := I) (M := M) g s S] at hgrid
-  refine hgrid.trans (le_of_eq ?_)
-  refine congrArg (fun t => ((4 : ℝ) ^ k * gridWindowSum kappa 0 (s + 1) k) * t) ?_
-  rw [Nat.add_comm 1 k]
-  refine Finset.sum_congr rfl (fun q _ => ?_)
-  exact riemannianFiberNormSq_toSection_iteratedCovGrad_covGrad_comm (I := I) (M := M) g s q S x
+  have hsum := Finset.sum_congr
+    (congrArg Finset.range (Nat.add_comm k 1))
+    (fun q _ => riemannianFiberNormSq_toSection_iteratedCovGrad_covGrad_comm
+      (I := I) (M := M) g s q S x)
+  exact hgrid.trans (le_of_eq
+    (congrArg₂ (fun (a b : ℝ) => a * b) hcsq.symm hsum))
 
 end Curvature
 end Geometry

@@ -96,19 +96,15 @@ theorem chart_pou_lip
   let v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
     chartPushedRaw (I := I) (M := M) α (fun x => ρ x * u x)
   have hρ_nonneg (x : M) : 0 ≤ ρ x := by
-    simpa only [ρ] using
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).nonneg α x
+    exact (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).nonneg α x
   have hρ_le_one (x : M) : ρ x ≤ 1 := by
-    simpa only [ρ] using
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).le_one α x
+    exact (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).le_one α x
   have hv_compact : HasCompactSupport v := by
-    simpa only [v, ρ] using
-      ChartTower.hasCompactSupport_chartPushedRaw_pou_mul
-        (I := I) (M := M) α u
+    exact ChartTower.hasCompactSupport_chartPushedRaw_pou_mul
+      (I := I) (M := M) α u
   have hv_support : tsupport v ⊆ Ω := by
-    simpa only [v, ρ, Ω] using
-      ChartTower.tsupport_chartPushedRaw_pou_mul_subset_target
-        (I := I) (M := M) α u
+    exact ChartTower.tsupport_chartPushedRaw_pou_mul_subset_target
+      (I := I) (M := M) α u
   have hρE_smooth : ContDiff ℝ ∞ ρE := by
     have hone : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun _ : M => (1 : ℝ)) :=
       contMDiff_const
@@ -120,13 +116,13 @@ theorem chart_pou_lip
     simpa only [ρE, ρ, mul_one] using h
   have hρE_local : LocallyLipschitz ρE :=
     (hρE_smooth.of_le
-      (by exact_mod_cast (le_top : (1 : ℕ∞) ≤ ⊤))).locallyLipschitz
+      (WithTop.coe_le_coe.mpr (le_top : (1 : ℕ∞) ≤ ⊤))).locallyLipschitz
   have hv_amp : ∀ y, edist (v y) 0 ≤ B := by
     intro y
     by_cases hy : y ∈ Ω
     · change edist
         (chartPushedRaw (I := I) (M := M) α (fun x => ρ x * u x) y) 0 ≤ B
-      rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ (by simpa only [Ω] using hy),
+      rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy,
         edist_zero_right, enorm_eq_nnnorm, ENNReal.coe_le_coe]
       calc
         ‖ρ ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
@@ -143,7 +139,7 @@ theorem chart_pou_lip
     · change edist
         (chartPushedRaw (I := I) (M := M) α (fun x => ρ x * u x) y) 0 ≤ B
       rw [chartPushedRaw_apply_of_notMem (I := I) (M := M) α _
-        (by simpa only [Ω] using hy), edist_self]
+        hy, edist_self]
       exact bot_le
   have hv_local : LocallyLipschitz v := by
     intro y
@@ -167,17 +163,13 @@ theorem chart_pou_lip
         exact (toEuclidean (E := E)).symm.continuous.continuousAt.preimage_mem_nhds hs_full
       let D : ℝ≥0 := ‖(toEuclidean (E := E)).symm.toContinuousLinearMap‖₊
       have hto : LipschitzWith D (toEuclidean (E := E)).symm := by
-        simpa only [D] using (toEuclidean (E := E)).symm.lipschitzWith
+        exact (toEuclidean (E := E)).symm.lipschitzWith
       have hraw : LipschitzOnWith (L * C * D) raw (S ∩ Ω) := by
         intro a ha b hb
-        rw [show raw a =
-            u ((extChartAt I α).symm ((toEuclidean (E := E)).symm a)) by
-          exact chartPushedRaw_apply_of_mem (I := I) (M := M) α u
-            (by simpa only [Ω] using ha.2)]
-        rw [show raw b =
-            u ((extChartAt I α).symm ((toEuclidean (E := E)).symm b)) by
-          exact chartPushedRaw_apply_of_mem (I := I) (M := M) α u
-            (by simpa only [Ω] using hb.2)]
+        change edist (chartPushedRaw (I := I) (M := M) α u a)
+          (chartPushedRaw (I := I) (M := M) α u b) ≤ _
+        rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α u ha.2,
+          chartPushedRaw_apply_of_mem (I := I) (M := M) α u hb.2]
         have hCab : DifferentialGeometry.riemannianEDistOf (I := I) g
               ((extChartAt I α).symm ((toEuclidean (E := E)).symm a))
               ((extChartAt I α).symm ((toEuclidean (E := E)).symm b)) ≤
@@ -202,7 +194,7 @@ theorem chart_pou_lip
       have hw : w ∈ 𝓝 y := by
         exact inter_mem (inter_mem hS ht)
           ((chartTargetEuclid_isOpen (I := I) (M := M) α).mem_nhds
-            (by simpa only [Ω] using hyΩ))
+            hyΩ)
       have hwSΩ : w ⊆ S ∩ Ω := fun _ hz => ⟨hz.1.1, hz.2⟩
       have hwt : w ⊆ t := fun _ hz => hz.1.2
       have hwΩ : w ⊆ Ω := fun _ hz => hz.2
@@ -222,10 +214,8 @@ theorem chart_pou_lip
         exact hρ_le_one _
       have hraw0 : ∀ z ∈ w, dist (raw z) 0 ≤ (B : ℝ) := by
         intro z hz
-        rw [show raw z = u ((extChartAt I α).symm
-            ((toEuclidean (E := E)).symm z)) by
-          exact chartPushedRaw_apply_of_mem (I := I) (M := M) α u
-            (by simpa only [Ω] using hwΩ hz), Real.dist_eq, sub_zero,
+        change dist (chartPushedRaw (I := I) (M := M) α u z) 0 ≤ (B : ℝ)
+        rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α u (hwΩ hz), Real.dist_eq, sub_zero,
           ← Real.norm_eq_abs, ← coe_nnnorm, NNReal.coe_le_coe]
         exact hB _
       have hprod : LipschitzOnWith ((L * C * D) + Kρ * B)
@@ -240,15 +230,10 @@ theorem chart_pou_lip
           rw [show Ω = chartTargetEuclid (I := I) (M := M) α from rfl,
             chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hzΩ
           exact hzΩ
-        rw [show v z = ρ ((extChartAt I α).symm
-            ((toEuclidean (E := E)).symm z)) *
-              u ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)) by
-          exact chartPushedRaw_apply_of_mem (I := I) (M := M) α _
-            (by simpa only [Ω] using hwΩ hz)]
-        rw [show raw z = u ((extChartAt I α).symm
-            ((toEuclidean (E := E)).symm z)) by
-          exact chartPushedRaw_apply_of_mem (I := I) (M := M) α u
-            (by simpa only [Ω] using hwΩ hz)]
+        change chartPushedRaw (I := I) (M := M) α (fun x => ρ x * u x) z =
+          ρE z * chartPushedRaw (I := I) (M := M) α u z
+        rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ (hwΩ hz),
+          chartPushedRaw_apply_of_mem (I := I) (M := M) α u (hwΩ hz)]
         change _ = (if (toEuclidean (E := E)).symm z ∈
             (extChartAt I α).target then
           ρ ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)) else 0) * _
@@ -260,9 +245,8 @@ theorem chart_pou_lip
       · intro a ha b hb
         rw [ha, hb, edist_self]
         exact bot_le
-  simpa only [v, ρ] using
-    (DifferentialGeometry.Analysis.Sobolev.Euclidean.lip_of_local_comp
-      hv_local hv_compact hv_amp)
+  exact DifferentialGeometry.Analysis.Sobolev.Euclidean.lip_of_local_comp
+    hv_local hv_compact hv_amp
 omit [IsManifold I ∞ M] in
 private lemma chart_raw_zero
     (α : M) {a : M → ℝ}

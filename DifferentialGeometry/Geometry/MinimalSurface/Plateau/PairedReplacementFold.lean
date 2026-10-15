@@ -469,6 +469,85 @@ theorem IsMorreyDisk.paired_subdisk_areas_eq
       (fun z hz => (hboundary z hz).symm))
     (paired_subdisk_area_le_of_morrey hu hUext e₁ e₂ hsrc₁ hsrc₂ hinside₁ hinside₂ hboundary)
 
+private theorem paired_fold_contradicts_morrey
+    {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M} {u : C(closedDisk, M)}
+    (hu : IsMorreyDisk g γ u) (v : C(closedDisk, M)) (L : ℝ≥0)
+    (hvLip : ∀ z w : closedDisk, riemannianEDistOf g (v z) (v w) ≤
+      (L : ℝ≥0∞) * edist z w)
+    (hvtrace : diskTrace v = diskTrace u) {W : Set M} (hvW : Set.range v ⊆ W)
+    (hvareaeq : riemannianDiskArea g v = riemannianDiskArea g u)
+    (χ : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞)
+    (hχsrc : Metric.closedBall (0 : ℂ) 1 ⊆ χ.source)
+    (hχinside : χ '' Metric.closedBall (0 : ℂ) 1 ⊆ Metric.ball (0 : ℂ) 1)
+    (ψ₁ ψ₂ : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞)
+    (d : C(closedDisk, M)) (hd_def : d = diskThroughSourceChart v χ hχsrc)
+    (hHsrc : closedHalfDisk 0 (1 / 4) ⊆ ψ₁.source ∩ ψ₂.source)
+    (htarget₁ : ψ₁.target ⊆ Metric.ball (0 : ℂ) 1)
+    (htarget₂ : ψ₂.target ⊆ Metric.ball (0 : ℂ) 1)
+    (hF₁ : EqOn (diskExtension d) (diskExtension u ∘ ψ₁) (closedHalfDisk 0 (1 / 4)))
+    (hF₂ : EqOn (diskExtension d ∘ conj) (diskExtension u ∘ ψ₂)
+      (closedHalfDisk 0 (1 / 4)))
+    (hd₁ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (diskExtension d)
+      (closedHalfDisk 0 (1 / 4)))
+    (hd₂ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (diskExtension d ∘ conj)
+      (closedHalfDisk 0 (1 / 4)))
+    (hdi₁ : ∀ z ∈ closedHalfDisk 0 (1 / 4), Function.Injective
+      (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension d) (closedHalfDisk 0 (1 / 4)) z))
+    (hdi₂ : ∀ z ∈ closedHalfDisk 0 (1 / 4), Function.Injective
+      (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension d ∘ conj)
+        (closedHalfDisk 0 (1 / 4)) z))
+    (hdcenter : diskExtension d 0 ∈ interior W)
+    (hdfold : (inwardConormalWithin g (diskExtension d) (closedHalfDisk 0 (1 / 4)) 0 : E) +
+      (tangentSpaceCast 𝓘(ℝ, E) ((diskExtension d ∘ conj) 0) (diskExtension d 0)
+        (inwardConormalWithin g (diskExtension d ∘ conj) (closedHalfDisk 0 (1 / 4)) 0) : E) ≠ 0) :
+    False := by
+  have hquarter : (0 : ℝ) < 1 / 4 := by norm_num
+  have hopenClosed : (openHalfDisk 0 (1 / 4) : Set ℂ) ⊆ closedHalfDisk 0 (1 / 4) :=
+    fun z hz => ⟨(show 0 < z.im from hz.1).le, Metric.ball_subset_closedBall hz.2⟩
+  have hψsrc : (openHalfDisk 0 (1 / 4) : Set ℂ) ⊆ ψ₁.source ∩ ψ₂.source :=
+    hopenClosed.trans hHsrc
+  obtain ⟨r, Y, Φ, _, hrsmall, hY, _, _, hΦ, hΦzero, hvelocity, hfix, hΦW, hnegative⟩ :=
+    exists_supported_flow_of_reparametrized_nonzero_fold g d (diskExtension u) ψ₁ ψ₂
+      hu.smoothInterior hu.conformal hu.harmonic hquarter
+      (hd₁.of_le (by simp)) (hd₂.of_le (by simp)) hdi₁ hdi₂
+      (ψ₁.contMDiffOn_toFun.mono (fun _ hz => (hψsrc hz).1))
+      (ψ₂.contMDiffOn_toFun.mono (fun _ hz => (hψsrc hz).2))
+      (fun _ hz => htarget₁ (ψ₁.map_source' (hψsrc hz).1))
+      (fun _ hz => htarget₂ (ψ₂.map_source' (hψsrc hz).2))
+      (fun _ hz => ((ψ₁.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (hψsrc hz).1).mfderivToContinuousLinearEquiv
+        (by simp)).bijective)
+      (fun _ hz => ((ψ₂.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (hψsrc hz).2).mfderivToContinuousLinearEquiv
+        (by simp)).bijective)
+      (hF₁.mono hopenClosed) (hF₂.mono hopenClosed) hdcenter hdfold
+  have hopen : Metric.ball (0 : ℂ) r ∩ {z : ℂ | 0 < z.im} ⊆
+      (openHalfDisk 0 (1 / 4) : Set ℂ) :=
+    fun z hz => ⟨hz.2, (Metric.mem_ball.mp hz.1).trans_le hrsmall⟩
+  have hclosedNhds (z : ℂ) (hz : z ∈ Metric.ball (0 : ℂ) r ∩ {z : ℂ | 0 < z.im}) :
+      closedHalfDisk 0 (1 / 4) ∈ 𝓝 z :=
+    mem_of_superset ((openHalfDisk 0 (1 / 4)).isOpen.mem_nhds (hopen hz)) hopenClosed
+  have hi₁ : ∀ z ∈ Metric.ball (0 : ℂ) r ∩ {z : ℂ | 0 < z.im},
+      Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension d) z) := by
+    intro z hz
+    rw [← mfderivWithin_of_mem_nhds (hclosedNhds z hz)]
+    exact hdi₁ z (mem_of_mem_nhds (hclosedNhds z hz))
+  have hi₂ : ∀ z ∈ Metric.ball (0 : ℂ) r ∩ {z : ℂ | 0 < z.im},
+      Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension d ∘ conj) z) := by
+    intro z hz
+    rw [← mfderivWithin_of_mem_nhds (hclosedNhds z hz)]
+    exact hdi₂ z (mem_of_mem_nhds (hclosedNhds z hz))
+  subst d
+  obtain ⟨w, K, hwLip, hwtrace, _, hwarea⟩ :=
+    exists_disk_area_lt_of_chart_fold_divergence_neg g v hvLip χ (by simp) hχsrc hχinside
+      hvW Φ hΦ hΦzero Y hY hvelocity 0 r
+      (by simp only [Complex.ofReal_zero, norm_zero, zero_add]; linarith only [hrsmall])
+      hfix hΦW (hd₁.mono (hopen.trans hopenClosed)) (hd₂.mono (hopen.trans hopenClosed))
+      hi₁ hi₂ hnegative
+  have hwJordan : DiskWeakJordanTrace γ w := by
+    obtain ⟨σ, hσ, hσtrace⟩ := hu.trace
+    exact ⟨σ, hσ, hwtrace.trans (hvtrace.trans hσtrace)⟩
+  have hmin := hu.minimizesLipschitz w hwJordan ⟨K, hwLip⟩
+  exact (not_lt_of_ge hmin) (hwarea.trans_eq hvareaeq)
+
 /-- Global C¹ paired source disks need smooth coordinates only near the marked
 matched boundary point. Smooth local charts are obtained from the supplied
 open-neighborhood regularity and the already invertible C¹ chart derivatives.
@@ -590,9 +669,11 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near
     exact (hbuffer (a • z) (hscaledBuffer
       (Metric.closedBall_subset_closedBall (by norm_num) hz))).2.2.2.2
   let d := diskThroughSourceChart v χ hχsrc
+  have hd_def : d = diskThroughSourceChart v χ hχsrc := rfl
   have hdvalue {z : ℂ} (hz : z ∈ Metric.closedBall (0 : ℂ) 1) :
       diskExtension d z = diskExtension v (f₂ (c (a • z))) :=
     diskExtension_coe d ⟨z, hz⟩
+  clear_value d
   have hB (z : ℂ) (hz : z ∈ Metric.closedBall (0 : ℂ) (2 * (1 / 4 : ℝ))) :
       z ∈ ψ₁.source ∧ z ∈ ψ₂.source := by
     have hz₂ : z ∈ Metric.closedBall (0 : ℂ) 2 :=
@@ -712,50 +793,9 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near
   have hdcenter : diskExtension d 0 ∈ interior W := by
     rw [hF₁ hzero, Function.comp_apply, hcenter₁]
     exact hpW
-  have hopenClosed : (openHalfDisk 0 (1 / 4) : Set ℂ) ⊆ closedHalfDisk 0 (1 / 4) :=
-    fun z hz => ⟨(show 0 < z.im from hz.1).le, Metric.ball_subset_closedBall hz.2⟩
-  have hψsrc : (openHalfDisk 0 (1 / 4) : Set ℂ) ⊆ ψ₁.source ∩ ψ₂.source :=
-    hopenClosed.trans hHsrc
-  obtain ⟨r, Y, Φ, _, hrsmall, hY, _, _, hΦ, hΦzero, hvelocity, hfix, hΦW, hnegative⟩ :=
-    exists_supported_flow_of_reparametrized_nonzero_fold g d (diskExtension u) ψ₁ ψ₂
-      hu.smoothInterior hu.conformal hu.harmonic hquarter
-      (hd₁.of_le (by simp)) (hd₂.of_le (by simp)) hdi₁ hdi₂
-      (ψ₁.contMDiffOn_toFun.mono (fun _ hz => (hψsrc hz).1))
-      (ψ₂.contMDiffOn_toFun.mono (fun _ hz => (hψsrc hz).2))
-      (fun _ hz => htarget₁ (ψ₁.map_source' (hψsrc hz).1))
-      (fun _ hz => htarget₂ (ψ₂.map_source' (hψsrc hz).2))
-      (fun _ hz => ((ψ₁.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (hψsrc hz).1).mfderivToContinuousLinearEquiv
-        (by simp)).bijective)
-      (fun _ hz => ((ψ₂.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (hψsrc hz).2).mfderivToContinuousLinearEquiv
-        (by simp)).bijective)
-      (hF₁.mono hopenClosed) (hF₂.mono hopenClosed) hdcenter hdfold
-  have hopen : Metric.ball (0 : ℂ) r ∩ {z : ℂ | 0 < z.im} ⊆
-      (openHalfDisk 0 (1 / 4) : Set ℂ) :=
-    fun z hz => ⟨hz.2, (Metric.mem_ball.mp hz.1).trans_le hrsmall⟩
-  have hclosedNhds (z : ℂ) (hz : z ∈ Metric.ball (0 : ℂ) r ∩ {z : ℂ | 0 < z.im}) :
-      closedHalfDisk 0 (1 / 4) ∈ 𝓝 z :=
-    mem_of_superset ((openHalfDisk 0 (1 / 4)).isOpen.mem_nhds (hopen hz)) hopenClosed
-  have hi₁ : ∀ z ∈ Metric.ball (0 : ℂ) r ∩ {z : ℂ | 0 < z.im},
-      Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension d) z) := by
-    intro z hz
-    rw [← mfderivWithin_of_mem_nhds (hclosedNhds z hz)]
-    exact hdi₁ z (mem_of_mem_nhds (hclosedNhds z hz))
-  have hi₂ : ∀ z ∈ Metric.ball (0 : ℂ) r ∩ {z : ℂ | 0 < z.im},
-      Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension d ∘ conj) z) := by
-    intro z hz
-    rw [← mfderivWithin_of_mem_nhds (hclosedNhds z hz)]
-    exact hdi₂ z (mem_of_mem_nhds (hclosedNhds z hz))
-  obtain ⟨w, K, hwLip, hwtrace, _, hwarea⟩ :=
-    exists_disk_area_lt_of_chart_fold_divergence_neg g v hvLip χ (by simp) hχsrc hχinside
-      hvW Φ hΦ hΦzero Y hY hvelocity 0 r
-      (by simp only [Complex.ofReal_zero, norm_zero, zero_add]; linarith only [hrsmall])
-      hfix hΦW (hd₁.mono (hopen.trans hopenClosed)) (hd₂.mono (hopen.trans hopenClosed))
-      hi₁ hi₂ hnegative
-  have hwJordan : DiskWeakJordanTrace γ w := by
-    obtain ⟨σ, hσ, hσtrace⟩ := hu.trace
-    exact ⟨σ, hσ, hwtrace.trans (hvtrace.trans hσtrace)⟩
-  have hmin := hu.minimizesLipschitz w hwJordan ⟨K, hwLip⟩
-  exact (not_lt_of_ge hmin) (hwarea.trans_eq hvareaeq)
+  exact paired_fold_contradicts_morrey hu v L hvLip hvtrace hvW hvareaeq
+    χ hχsrc hχinside ψ₁ ψ₂ d hd_def hHsrc htarget₁ htarget₂
+    hF₁ hF₂ hd₁ hd₂ hdi₁ hdi₂ hdcenter hdfold
 
 /-- Genuine smoothly parameterized paired source disks on a Morrey minimizer
 cannot meet transversely at a matched circle point whose image is interior to

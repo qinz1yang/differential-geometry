@@ -226,10 +226,16 @@ private theorem actualPullbackMetric_inner_pos
   have hA : A = B.comp R := by
     have hh : A = mfderiv signedCollarModel (𝓡 3)
         (fun q : sourceStrip H T i d => (T.cuspMap i ∘ L) q.val) p := hnear.mfderiv_eq
-    rw [DifferentialGeometry.mfderiv_restrict_open,
-      mfderiv_comp p.val ((T.cuspEmbedding i).contMDiff.mdifferentiable (by simp) _) hL,
-      hDL] at hh
-    exact hh
+    have hrestrict : (mfderiv signedCollarModel (𝓡 3)
+        (fun q : sourceStrip H T i d => (T.cuspMap i ∘ L) q.val) p :
+        TorusE × ℝ →L[ℝ] EuclideanSpace ℝ (Fin 3)) =
+        mfderiv signedCollarModel (𝓡 3) (T.cuspMap i ∘ L) p.val := by
+      rw [DifferentialGeometry.mfderiv_restrict_open]
+    exact hh.trans (hrestrict.trans
+      ((mfderiv_comp p.val
+        ((T.cuspEmbedding i).contMDiff.mdifferentiable (by simp) _) hL).trans
+        (congrArg (fun P : TorusE × ℝ →L[ℝ] TorusE × EuclideanSpace ℝ (Fin 1) =>
+          B.comp P) hDL)))
   have hΦ : (mfderiv signedCollarModel (𝓡 3) Φ p :
       TorusE × ℝ →L[ℝ] EuclideanSpace ℝ (Fin 3)) = A :=
     (DifferentialGeometry.mfderiv_subtypeVal_comp (U := d.neighborhood) Φ p).symm
@@ -296,7 +302,8 @@ private theorem actualPullback_barrier_data
   change Tensor0SBundle.metricTensorField h p = Tensor0SBundle.metricTensorField g p at hzero
   have hpoint (v w : TangentSpace signedCollarModel p) : h.inner p v w = g.inner p v w := by
     have hvw := congrArg (fun A => A (fun j : Fin 2 => if j = 0 then v else w)) hzero
-    simpa [Tensor0SBundle.metricTensorField_apply] using hvw
+    simpa only [Tensor0SBundle.metricTensorField_apply, ite_true,
+      ite_eq_right (by decide : (1 : Fin 2) ≠ 0)] using hvw
   constructor
   · intro v w
     have hclose := hessFun_eq_of_metric_eqOn_open_closure g h
@@ -306,10 +313,9 @@ private theorem actualPullback_barrier_data
       DifferentialGeometry.mfderiv_subtype_val_apply] at hres
     have hmodel := Operator.ExponentialWarpedProduct.hess_exp_neg_height_sub_one
       (T.cusp i).torusMetric G (signedModelMetric_inner (T.cusp i).torusMetric) p.val v w
-    have hh := hclose.trans (hres.trans hmodel)
-    change hessFun h f p v w = Real.exp (-p.val.2) / 2 * (g.inner p v w + v.2 * w.2) at hh
-    rw [← hpoint] at hh
-    exact hh
+    exact (hclose.trans (hres.trans hmodel)).trans
+      (congrArg (fun x : ℝ => Real.exp (-p.val.2) / 2 * (x + v.2 * w.2))
+        (hpoint v w).symm)
   · have hgrad : gradFun h f p = gradFun g f p := by
       apply DifferentialGeometry.Geometry.Curvature.SmoothRiemannianMetric.eq_of_inner_eq_gen g
       intro v
@@ -320,11 +326,86 @@ private theorem actualPullback_barrier_data
     have hres := gradientFun_restrictOpen G U F p (hF.mdifferentiableAt (by simp))
     simp only [gradient_eq_gradFun, Curvature.restrictOpenTangentField_apply] at hres
     change h.inner p (gradFun h f p) (gradFun h f p) = _
-    rw [hgrad, hpoint]
-    change G.inner p.val (gradFun g f p) (gradFun g f p) = _
-    rw [hres]
-    exact Operator.ExponentialWarpedProduct.inner_grad_exp_neg_height_sub_one
-      (T.cusp i).torusMetric G (signedModelMetric_inner (T.cusp i).torusMetric) p.val
+    exact (congrArg₂ (fun v w : TangentSpace signedCollarModel p => h.inner p v w)
+      hgrad hgrad).trans ((hpoint _ _).trans
+        ((congrArg₂ (fun v w : TangentSpace signedCollarModel p.val =>
+          G.inner p.val v w) hres hres).trans
+          (Operator.ExponentialWarpedProduct.inner_grad_exp_neg_height_sub_one
+            (T.cusp i).torusMetric G
+            (signedModelMetric_inner (T.cusp i).torusMetric) p.val)))
+
+/-- Transport the signed-height identities through a collar diffeomorphism. -/
+private theorem actual_barrier_data_pullback
+    (g : SmoothRiemannianMetric (𝓡 3) d.neighborhood)
+    (Φ : (sourceStrip H T i d) ≃ₘ⟮signedCollarModel, 𝓡 3⟯ d.neighborhood)
+    (ρ : C^∞⟮𝓡 3, d.neighborhood; ℝ⟯) (height : d.neighborhood → ℝ)
+    (hheight_smooth : ContMDiff (𝓡 3) 𝓘(ℝ) ∞ height)
+    (hheight : (height ∘ Φ) = (fun y : sourceStrip H T i d => y.val.2))
+    (p : sourceStrip H T i d)
+    (hhess : ∀ a b : TangentSpace signedCollarModel p,
+      hessFun (Diffeomorph.pullbackMetricCross g Φ) (ρ ∘ Φ) p a b =
+        Real.exp (-p.val.2) / 2 *
+          ((Diffeomorph.pullbackMetricCross g Φ).inner p a b + a.2 * b.2))
+    (hnorm : normGradSqFun (Diffeomorph.pullbackMetricCross g Φ) (ρ ∘ Φ) p =
+      Real.exp (-2 * p.val.2)) :
+    (∀ v w : TangentSpace (𝓡 3) (Φ p),
+      hessFun g ρ (Φ p) v w = Real.exp (-p.val.2) / 2 *
+        (g.inner (Φ p) v w + mvfderiv (𝓡 3) height (Φ p) v *
+          mvfderiv (𝓡 3) height (Φ p) w)) ∧
+    normGradSqFun g ρ (Φ p) = Real.exp (-2 * p.val.2) := by
+  let h := Diffeomorph.pullbackMetricCross g Φ
+  have hdh (a : TangentSpace signedCollarModel p) :
+      mvfderiv (𝓡 3) height (Φ p)
+        (mfderiv signedCollarModel (𝓡 3) Φ p a) = a.2 := by
+    have hc := mvfderiv_comp_apply p
+      (hheight_smooth.mdifferentiableAt (by simp))
+      (Φ.contMDiff.mdifferentiableAt (by simp)) a
+    have hs : mvfderiv signedCollarModel
+        (fun y : sourceStrip H T i d => y.val.2) p a = a.2 := by
+      change mfderiv signedCollarModel 𝓘(ℝ)
+        (fun y : sourceStrip H T i d => y.val.2) p a = a.2
+      rw [DifferentialGeometry.mfderiv_restrict_open, mfderiv_snd]
+      rfl
+    exact hc.symm.trans ((congrArg
+      (fun f : sourceStrip H T i d → ℝ => mvfderiv signedCollarModel f p a)
+      hheight).trans hs)
+  constructor
+  · intro v w
+    let L := Φ.mfderivToContinuousLinearEquiv (by simp) p
+    let a := L.symm v
+    let b := L.symm w
+    have ha : mfderiv signedCollarModel (𝓡 3) Φ p a = v := by
+      rw [← Φ.mfderivToContinuousLinearEquiv_coe (by simp)]
+      exact L.apply_symm_apply v
+    have hb : mfderiv signedCollarModel (𝓡 3) Φ p b = w := by
+      rw [← Φ.mfderivToContinuousLinearEquiv_coe (by simp)]
+      exact L.apply_symm_apply w
+    have hn : hessFun h (ρ ∘ Φ) p a b = hessFun g ρ (Φ p) v w :=
+      (hessFun_pullbackCross g Φ ρ p a b).trans
+        (congrArg₂ (fun x y : TangentSpace (𝓡 3) (Φ p) =>
+          hessFun g ρ (Φ p) x y) ha hb)
+    have hi : h.inner p a b = g.inner (Φ p) v w :=
+      (Diffeomorph.pullbackMetricCross_inner g Φ p a b).trans
+        (congrArg₂ (fun x y : TangentSpace (𝓡 3) (Φ p) =>
+          g.inner (Φ p) x y) ha hb)
+    have hda : mvfderiv (𝓡 3) height (Φ p) v = a.2 :=
+      (congrArg (fun x : TangentSpace (𝓡 3) (Φ p) =>
+        mvfderiv (𝓡 3) height (Φ p) x) ha.symm).trans (hdh a)
+    have hdb : mvfderiv (𝓡 3) height (Φ p) w = b.2 :=
+      (congrArg (fun x : TangentSpace (𝓡 3) (Φ p) =>
+        mvfderiv (𝓡 3) height (Φ p) x) hb.symm).trans (hdh b)
+    have hdata := (hhess a b).trans
+        (congrArg₂ (fun x y : ℝ => Real.exp (-p.val.2) / 2 * (x + y)) hi
+          (congrArg₂ (fun x y : ℝ => x * y) hda.symm hdb.symm))
+    exact hn.symm.trans hdata
+  · have hn := normGradSqFun_eq_of_pullback_inner h g Φ p
+      (Φ.contMDiff.mdifferentiableAt (by simp))
+      (Diffeomorph.pullbackMetricCross_inner g Φ p)
+      (by
+        rw [← Φ.mfderivToContinuousLinearEquiv_coe (by simp)]
+        exact (Φ.mfderivToContinuousLinearEquiv (by simp) p).surjective)
+      ρ (ρ.contMDiff.mdifferentiableAt (by simp))
+    exact hn.symm.trans hnorm
 
 /-- The exact Hessian and gradient norm of the original cusp-height profile on
 the actual ambient collar, including the original boundary. The metric and
@@ -347,63 +428,34 @@ theorem actual_cusp_barrier_data
   let ρ : C^∞⟮𝓡 3, d.neighborhood; ℝ⟯ :=
     ⟨collarRho H T i d, collarRho_smooth H T i d⟩
   obtain ⟨p, rfl⟩ := Φ.surjective q
-  have hp : 0 ≤ p.val.2 := by
-    simpa only [Diffeomorph.coe_toEquiv, Φ, collarHeight_coordinates] using hq
+  have hheightp : collarHeight H T i d (Φ p) = p.val.2 :=
+    collarHeight_coordinates H T i d p
+  have hp : 0 ≤ p.val.2 := hheightp ▸ hq
   obtain ⟨hhess, hnorm⟩ := actualPullback_barrier_data H T i d heq p hp
   have hprofile : (ρ ∘ Φ) = (fun y : sourceStrip H T i d => Real.exp (-y.val.2) - 1) :=
     funext (collarRho_coordinates H T i d)
   have hheight : ((collarHeight H T i d) ∘ Φ) =
       (fun y : sourceStrip H T i d => y.val.2) :=
     funext (collarHeight_coordinates H T i d)
-  have hdh (a : TangentSpace signedCollarModel p) :
-      mvfderiv (𝓡 3) (collarHeight H T i d) (Φ p)
-        (mfderiv signedCollarModel (𝓡 3) Φ p a) = a.2 := by
-    have hc := mvfderiv_comp_apply p
-      ((collarHeight_smooth H T i d).mdifferentiableAt (by simp))
-      (Φ.contMDiff.mdifferentiableAt (by simp)) a
-    rw [hheight] at hc
-    change mfderiv signedCollarModel 𝓘(ℝ)
-      (fun y : sourceStrip H T i d => y.val.2) p a =
-        mvfderiv (𝓡 3) (collarHeight H T i d) (Φ p)
-          (mfderiv signedCollarModel (𝓡 3) Φ p a) at hc
-    rw [DifferentialGeometry.mfderiv_restrict_open, mfderiv_snd] at hc
-    exact hc.symm
+  have hdata := actual_barrier_data_pullback H T i d g Φ ρ (collarHeight H T i d)
+    (collarHeight_smooth H T i d) hheight p
+    (fun a b => (congrArg
+      (fun f : sourceStrip H T i d → ℝ => hessFun h f p a b) hprofile).trans (hhess a b))
+    ((congrArg (fun f : sourceStrip H T i d → ℝ => normGradSqFun h f p)
+      hprofile).trans hnorm)
   constructor
   · intro v w
-    let L := Φ.mfderivToContinuousLinearEquiv (by simp) p
-    let a := L.symm v
-    let b := L.symm w
-    have ha : mfderiv signedCollarModel (𝓡 3) Φ p a = v := by
-      rw [← Φ.mfderivToContinuousLinearEquiv_coe (by simp)]
-      exact L.apply_symm_apply v
-    have hb : mfderiv signedCollarModel (𝓡 3) Φ p b = w := by
-      rw [← Φ.mfderivToContinuousLinearEquiv_coe (by simp)]
-      exact L.apply_symm_apply w
-    have hn := hessFun_pullbackCross g Φ ρ p a b
-    change hessFun h (ρ ∘ Φ) p a b = hessFun g ρ (Φ p)
-      (mfderiv signedCollarModel (𝓡 3) Φ p a)
-      (mfderiv signedCollarModel (𝓡 3) Φ p b) at hn
-    rw [hprofile, hhess a b, ha, hb] at hn
-    have hi := Diffeomorph.pullbackMetricCross_inner g Φ p a b
-    change h.inner p a b = _ at hi
-    rw [ha, hb] at hi
-    have hda := hdh a
-    have hdb := hdh b
-    rw [ha] at hda
-    rw [hb] at hdb
-    rw [hi, ← hda, ← hdb] at hn
-    simpa only [g, ρ, ContMDiffMap.coeFn_mk, Diffeomorph.coe_toEquiv, Φ,
-      collarHeight_coordinates] using hn.symm
-  · have hn := normGradSqFun_eq_of_pullback_inner h g Φ p
-      (Φ.contMDiff.mdifferentiableAt (by simp))
-      (Diffeomorph.pullbackMetricCross_inner g Φ p)
-      (by
-        rw [← Φ.mfderivToContinuousLinearEquiv_coe (by simp)]
-        exact (Φ.mfderivToContinuousLinearEquiv (by simp) p).surjective)
-      ρ (ρ.contMDiff.mdifferentiableAt (by simp))
-    rw [hprofile, hnorm] at hn
-    simpa only [g, ρ, ContMDiffMap.coeFn_mk, Diffeomorph.coe_toEquiv, Φ,
-      collarHeight_coordinates] using hn.symm
+    change hessFun g ρ (Φ p) v w =
+      Real.exp (-collarHeight H T i d (Φ p)) / 2 *
+        (g.inner (Φ p) v w +
+          mvfderiv (𝓡 3) (collarHeight H T i d) (Φ p) v *
+            mvfderiv (𝓡 3) (collarHeight H T i d) (Φ p) w)
+    exact (hdata.1 v w).trans (congrArg (fun r : ℝ => Real.exp (-r) / 2 *
+      (g.inner (Φ p) v w +
+        mvfderiv (𝓡 3) (collarHeight H T i d) (Φ p) v *
+          mvfderiv (𝓡 3) (collarHeight H T i d) (Φ p) w)) hheightp.symm)
+  · change normGradSqFun g ρ (Φ p) = Real.exp (-2 * collarHeight H T i d (Φ p))
+    exact hdata.2.trans (congrArg (fun r : ℝ => Real.exp (-2 * r)) hheightp.symm)
 
 end ActualCollar
 

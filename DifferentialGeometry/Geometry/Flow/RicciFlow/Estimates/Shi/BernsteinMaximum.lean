@@ -390,9 +390,9 @@ theorem bernstein_maximum_of_fixed_cutoff_of_initial_bound
           0 * (cut.chi t0 x0 * F t0 x0) ^ ((3 : Real) / 2) +
             (3 * eps * (T + η)) * (cut.chi t0 x0 * F t0 x0) + C := by
         rw [zero_mul, zero_add]
-        nlinarith [t1, t2, t3, t4,
-          mul_nonneg hC (sub_nonneg.mpr hp2),
-          mul_nonneg (mul_nonneg heps (sub_nonneg.mpr hwT)) hz0]
+        linear_combination t1 + t2 + t3 + t4 +
+          mul_nonneg hC (sub_nonneg.mpr hp2) +
+          3 * mul_nonneg (mul_nonneg heps (sub_nonneg.mpr hwT)) hz0
       have habsorb := polynomial_absorption (a := 0) (b := 3 * eps * (T + η))
         (c := c) (d := C) (z := cut.chi t0 x0 * F t0 x0) hz0 hc hquad
       have hstrict : bernsteinMaximumBound c C eps (T + η) < cut.chi t0 x0 * F t0 x0 :=

@@ -26,25 +26,25 @@ theorem SpatialNeck.image_slab_subset_cap_core_of_center_in_slab
       10000 / Real.sqrt (S.scalar t y) ≤ metricDistance (S.base.metric t) y z) :
     nk.map '' (univ ×ˢ Icc (-4 : ℝ) 4) ⊆ interior cap.core.carrier := by
   have hlen : (4 : ℝ) < eps⁻¹ :=
-    (lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr (by linarith [nk.eps_small])
+    (lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr (by linarith only [heps])
   have hscalar := nk.abs_scalar_ratio_sub_one_le
     (show (q, level) ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ from
       ⟨mem_univ _, by constructor <;>
-        linarith [(abs_le.mp hlevel).1, (abs_le.mp hlevel).2]⟩)
+        linarith only [hlen, (abs_le.mp hlevel).1, (abs_le.mp hlevel).2]⟩)
   rw [hy] at hscalar
   have hypos : 0 < S.scalar t y := by
     have hratio : 0 < metricScalarAt (S.base.metric t) y / metricScalarAt (S.base.metric t) p := by
-      linarith [(abs_le.mp hscalar).1]
+      linarith only [(abs_le.mp hscalar).1, heps]
     exact (div_pos_iff.mp hratio).elim (fun h => h.1) (fun h => (nk.Q_pos.not_gt h.2).elim)
   have hQ : S.scalar t y ≤ 2 * metricScalarAt (S.base.metric t) p := by
     have hratio : metricScalarAt (S.base.metric t) y / metricScalarAt (S.base.metric t) p ≤ 2 := by
-      linarith [(abs_le.mp hscalar).2]
+      linarith only [(abs_le.mp hscalar).2, heps]
     exact (div_le_iff₀ nk.Q_pos).mp hratio
   have hroot : Real.sqrt (S.scalar t y) ≤ 2 * Real.sqrt (metricScalarAt (S.base.metric t) p) := by
-    nlinarith [Real.sq_sqrt hypos.le, Real.sq_sqrt nk.Q_pos.le,
+    nlinarith only [hQ, Real.sq_sqrt hypos.le, Real.sq_sqrt nk.Q_pos.le,
       Real.sqrt_nonneg (S.scalar t y), Real.sqrt_nonneg (metricScalarAt (S.base.metric t) p)]
   have hepsroot : Real.sqrt (1 + eps) ≤ 2 := by
-    nlinarith [Real.sq_sqrt (show 0 ≤ 1 + eps by linarith [nk.eps_pos]),
+    nlinarith only [heps, Real.sq_sqrt (show 0 ≤ 1 + eps by linarith only [nk.eps_pos]),
       Real.sqrt_nonneg (1 + eps)]
   let R := 20 * Real.sqrt (1 + eps) / Real.sqrt (metricScalarAt (S.base.metric t) p)
   have hRlt : R < 10000 / Real.sqrt (S.scalar t y) := by
@@ -53,7 +53,7 @@ theorem SpatialNeck.image_slab_subset_cap_core_of_center_in_slab
     have hq := Real.sqrt_pos.mpr hypos
     have hprod := mul_le_mul hepsroot hroot (by positivity : 0 ≤ Real.sqrt (S.scalar t y))
       (by norm_num : (0 : ℝ) ≤ 2)
-    nlinarith
+    nlinarith only [hprod, hp]
   have hybound := nk.image_slab_subset_closedBall (by norm_num : (0 : ℝ) ≤ 4) hlen
     ⟨(q, level), ⟨mem_univ _, abs_le.mp hlevel⟩, hy⟩
   have hcapture := DifferentialGeometry.Geometry.Metric.riemannianEDistOf_ball_subset_of_le_frontier_distance

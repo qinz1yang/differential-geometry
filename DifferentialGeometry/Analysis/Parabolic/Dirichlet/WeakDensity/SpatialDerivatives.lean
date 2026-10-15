@@ -99,6 +99,25 @@ private theorem exists_local_lp_second_partial_tree
   · intro i
     simpa only [hVone] using hK₀ i
 
+private theorem integral_mul_mul_congr_ae
+    {X : Type*} [MeasurableSpace X] {μ : Measure X}
+    {u v : X → ℝ} (huv : u =ᵐ[μ] v) (f g : X → ℝ) :
+    (∫ x, f x * u x * g x ∂μ) = ∫ x, f x * v x * g x ∂μ :=
+  integral_congr_ae (huv.mono fun x hx =>
+    congrArg (fun z : ℝ => f x * z * g x) hx)
+
+private theorem ae_weak_partial_congr_of_ae_prod_eq
+    {μ : Measure ℝ} [SFinite μ] {Ω : Set EuStd}
+    {u v f g : ℝ × EuStd → ℝ} {i : Fin (Module.finrank ℝ EuN)}
+    (h : ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv i
+      (fun x => f (t, x)) (fun x => u (t, x)) Ω)
+    (hu : u =ᵐ[μ.prod (volume.restrict Ω)] v)
+    (hf : f =ᵐ[μ.prod (volume.restrict Ω)] g) :
+    ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv i
+      (fun x => g (t, x)) (fun x => v (t, x)) Ω := by
+  filter_upwards [h, Measure.ae_ae_of_ae_prod hu, Measure.ae_ae_of_ae_prod hf] with t ht hut hft
+  exact ht.congr_ae hut hft
+
 theorem exists_local_lp_spatial_weak_partial_tree_of_weighted_weak_equation
     (m : ℕ)
     {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
@@ -148,8 +167,16 @@ theorem exists_local_lp_spatial_weak_partial_tree_of_weighted_weak_equation
       as_aux_lemma =>
         by_cases hcd : c ≤ d
         swap
-        · refine ⟨fun _ _ => 0, ?_, ?_, ?_⟩ <;>
-            simp [Icc_eq_empty_of_lt (lt_of_not_ge hcd), Filter.EventuallyEq]
+        · have hμzero : volume.restrict (Icc c d) = 0 := by
+            rw [Icc_eq_empty_of_lt (lt_of_not_ge hcd), Measure.restrict_empty]
+          refine ⟨fun _ _ => 0, ?_, ?_, ?_⟩
+          · simp only [Filter.EventuallyEq, hμzero, Measure.zero_prod, ae_zero,
+              Filter.eventually_bot]
+          · intro k
+            simp only [Filter.EventuallyEq, hμzero, Measure.zero_prod, ae_zero,
+              Filter.eventually_bot]
+          · intro j hj β i
+            simp only [hμzero, ae_zero, Filter.eventually_bot]
         let e : Fin 0 → Fin (Module.finrank ℝ EuN) := fun i => Fin.elim0 i
         let ρ := fun q : ℝ × EuStd => MetricExtension.densityOnEuclid (G.metric q.1) α q.2
         let A := fun i j (q : ℝ × EuStd) =>
@@ -163,10 +190,10 @@ theorem exists_local_lp_spatial_weak_partial_tree_of_weighted_weak_equation
         have hΩ₁s := hΩ₁Ω.trans (subset_closure.trans hΩs)
         let c₁ := (a + c) / 2
         let d₁ := (d + b) / 2
-        have hac₁ : a < c₁ := by dsimp [c₁]; linarith
-        have hc₁c : c₁ < c := by dsimp [c₁]; linarith
-        have hdd₁ : d < d₁ := by dsimp [d₁]; linarith
-        have hd₁b : d₁ < b := by dsimp [d₁]; linarith
+        have hac₁ : a < c₁ := by dsimp only [c₁]; linarith only [hac]
+        have hc₁c : c₁ < c := by dsimp only [c₁]; linarith only [hac]
+        have hdd₁ : d < d₁ := by dsimp only [d₁]; linarith only [hdb]
+        have hd₁b : d₁ < b := by dsimp only [d₁]; linarith only [hdb]
         have hc₁d₁ : c₁ < d₁ := hc₁c.trans_le (hcd.trans hdd₁.le)
         have hI₁ : Icc c₁ d₁ ⊆ Icc a b := Icc_subset_Icc hac₁.le hd₁b.le
         have hI₀ : Icc c d ⊆ Icc c₁ d₁ := Icc_subset_Icc hc₁c.le hdd₁.le
@@ -183,12 +210,13 @@ theorem exists_local_lp_spatial_weak_partial_tree_of_weighted_weak_equation
           Measure.prod_mono hμ₁ (Measure.restrict_mono hsub₁ le_rfl)
         obtain ⟨V, hVzero, hVone, hVweak⟩ :=
           ih hab hreg hΩ hΩc hΩs U F K hspatial hweak FTree hFroot
-            (fun j hj => hFweak j (by omega)) hac₁ hd₁b hΩ₁ hΩ₁Ω
+            (fun j hj => hFweak j (Nat.lt_succ_of_lt hj)) hac₁ hd₁b hΩ₁ hΩ₁Ω
         have hFroot' : FTree 0 e = F := hFroot
         let DF := fun k => FTree 1 (Fin.cons k e)
         have hDF (k) : ∀ᵐ t ∂volume.restrict (Icc a b), DeGiorgi.HasWeakPartialDeriv k
             (fun x => DF k (t, x)) (fun x => F (t, x)) Ω := by
-          simpa only [DF, hFroot'] using hFweak 0 (by omega) e k
+          as_aux_lemma =>
+            simpa only [DF, hFroot'] using hFweak 0 (Nat.zero_lt_succ m) e k
         obtain ⟨H, R, S, hH, hHcomm, _, hRformula, hSformula, hSeq⟩ :=
           exists_local_lp_weak_gradient_equation_of_weighted_weak_equation
             hG hab hreg α hΩ hΩc hΩs U F K hspatial hweak DF hDF
@@ -197,9 +225,12 @@ theorem exists_local_lp_spatial_weak_partial_tree_of_weighted_weak_equation
           as_aux_lemma =>
             apply Sobolev.Euclidean.lp_eq_of_ae_hasWeakPartialDeriv hΩ₁ (by norm_num) j
               (fun t x => K i (t, x)) (H i j) (V 2 (Fin.cons j (Fin.cons i e))) (hH i j)
-            filter_upwards [hVweak 1 (by omega) (Fin.cons i e) j,
-              Measure.ae_ae_of_ae_prod (hVone i)] with t ht he
-            exact ht.congr_ae he Filter.EventuallyEq.rfl
+            exact ae_weak_partial_congr_of_ae_prod_eq
+              (u := V 1 (Fin.cons i e)) (v := K i)
+              (f := V 2 (Fin.cons j (Fin.cons i e)))
+              (g := V 2 (Fin.cons j (Fin.cons i e)))
+              (hVweak 1 (Nat.succ_lt_succ (Nat.zero_lt_succ m)) (Fin.cons i e) j)
+              (hVone i) Filter.EventuallyEq.rfl
         obtain ⟨F₁, hF₁eq, hF₁weak⟩ :=
           Sobolev.Euclidean.exists_lp_weak_partial_tree_restrict
             hμ₁ hΩ₁ hsub₁ (m + 1) FTree hFweak
@@ -223,14 +254,14 @@ theorem exists_local_lp_spatial_weak_partial_tree_of_weighted_weak_equation
                 V 1 (Fin.cons i e) q)) +
                   F₁ 0 e q - fderiv ℝ ρ q (1, 0) * V 0 e q) := by
           as_aux_lemma =>
-            filter_upwards [hRformula, hVzero, ae_all_iff.mpr hVone, hF₁root]
-              with q hq hu hk hf
-            simpa only [hHmatch, ← hu, ← hk, ← hf] using hq
+            exact hRformula.trans (by
+              filter_upwards [hVzero, ae_all_iff.mpr hVone, hF₁root] with q hu hk hf
+              simp only [hHmatch, ← hu, ← hk, ← hf] <;> rfl)
         obtain ⟨RTree, hRroot, hRweak⟩ :=
           Sobolev.Euclidean.exists_lp_weak_partial_tree_of_weighted_divergence_source
             (by norm_num) D.regular_isOpen isCompact_Icc (hI₁.trans hreg) hO hΩ₁ hΩ₁c hΩ₁s m
             ρ A hρsmooth hρne hAsmooth V F₁ R hVweak
-            (fun j hj => hF₁weak j (by omega)) hRformulaV
+            (fun j hj => hF₁weak j (Nat.lt_succ_of_lt hj)) hRformulaV
         have hRroot' : RTree 0 e = R := hRroot
         have hSformulaV (k) : S k =ᵐ[ν₁] fun q => F₁ 1 (Fin.cons k e) q +
             (∑ i, ∑ j, (fderiv ℝ (A i j) q (0, EuclideanSpace.single k 1) *
@@ -240,30 +271,29 @@ theorem exists_local_lp_spatial_weak_partial_tree_of_weighted_weak_equation
             (fderiv ℝ ρ q (0, EuclideanSpace.single k 1) * RTree 0 e q +
               fderiv ℝ (fun w => fderiv ℝ ρ w (0, EuclideanSpace.single k 1)) q (1, 0) *
                 V 0 e q) := by
+          dsimp only [ν₁, μ₁]
           as_aux_lemma =>
-            filter_upwards [hSformula k, hVzero, ae_all_iff.mpr hVone,
-              hF₁eq 1 (Fin.cons k e)] with q hq hu hk hf
-            simpa only [hHmatch, ← hu, ← hk, hRroot', DF, ← hf] using hq
+            exact (hSformula k).trans (by
+              filter_upwards [hVzero, ae_all_iff.mpr hVone, hF₁eq 1 (Fin.cons k e)]
+                with q hu hk hf
+              simp only [hHmatch, ← hu, ← hk, hRroot', DF, ← hf] <;> rfl)
         obtain ⟨STree, hSroot, hSweak⟩ :=
           Sobolev.Euclidean.exists_lp_weak_partial_tree_of_weighted_gradient_source
             (by norm_num) D.regular_isOpen isCompact_Icc (hI₁.trans hreg) hO hΩ₁ hΩ₁c hΩ₁s m
             ρ A hρsmooth hAsmooth V F₁ RTree S hVweak hF₁weak hRweak hSformulaV
         have hKspatial (k i) : ∀ᵐ t ∂μ₁, DeGiorgi.HasWeakPartialDeriv i
             (fun x => H i k (t, x)) (fun x => V 1 (Fin.cons k e) (t, x)) Ω₁ := by
-          filter_upwards [hHcomm i k, Measure.ae_ae_of_ae_prod (hVone k)] with t ht he
-          exact ht.congr_ae (Filter.EventuallyEq.symm he) Filter.EventuallyEq.rfl
+          exact ae_weak_partial_congr_of_ae_prod_eq
+            (u := K k) (v := V 1 (Fin.cons k e)) (f := H i k) (g := H i k)
+            (hHcomm i k) (hVone k).symm Filter.EventuallyEq.rfl
         have hKweak (k) (φ : ℝ × EuStd → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
             (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ioo c₁ d₁ ×ˢ Ω₁) :
             (∫ q, ρ q * V 1 (Fin.cons k e) q * fderiv ℝ φ q (1, 0) ∂ν₁) =
               (∑ j, ∫ q, (∑ i, A i j q * H i k q) *
                 fderiv ℝ φ q (0, EuclideanSpace.single j 1) ∂ν₁) -
                 ∫ q, S k q * φ q ∂ν₁ := by
-          calc
-            _ = ∫ q, ρ q * K k q * fderiv ℝ φ q (1, 0) ∂ν₁ := by
-              apply integral_congr_ae
-              filter_upwards [hVone k] with q hq
-              rw [hq]
-            _ = _ := hSeq k φ hφ hφc hφs
+          exact (integral_mul_mul_congr_ae (hVone k) ρ
+            (fun q => fderiv ℝ φ q (1, 0))).trans (hSeq k φ hφ hφc hφs)
         have hKregular (k) :=
           ih hc₁d₁ (hI₁.trans hreg) hΩ₁ hΩ₁c hΩ₁s
             (V 1 (Fin.cons k e)) (S k) (fun i => H i k) (hKspatial k) (hKweak k)
@@ -276,11 +306,11 @@ theorem exists_local_lp_spatial_weak_partial_tree_of_weighted_weak_equation
           (hWzero k).trans ((hVone k).filter_mono (ae_mono hν₀))
         have hfirst (k) : ∀ᵐ t ∂volume.restrict (Icc c d), DeGiorgi.HasWeakPartialDeriv k
             (fun x => W k 0 e (t, x)) (fun x => U₀ (t, x)) Ω₀ := by
-          as_aux_lemma =>
-            filter_upwards [(hspatial k).filter_mono (ae_mono (hμ₀.trans hμ₁)),
-              Measure.ae_ae_of_ae_prod hU₀, Measure.ae_ae_of_ae_prod (hK₀ k)] with t ht hu hk
-            exact (DeGiorgi.HasWeakPartialDeriv.restrict hΩ₀ (hsub₀.trans hsub₁) ht).congr_ae
-              (Filter.EventuallyEq.symm hu) (Filter.EventuallyEq.symm hk)
+          exact ae_weak_partial_congr_of_ae_prod_eq
+            (u := U) (v := U₀) (f := K k) (g := W k 0 e)
+            (((hspatial k).filter_mono (ae_mono (hμ₀.trans hμ₁))).mono fun _ ht =>
+              DeGiorgi.HasWeakPartialDeriv.restrict hΩ₀ (hsub₀.trans hsub₁) ht)
+            hU₀.symm (hK₀ k).symm
         obtain ⟨Y, hYroot, hYone, hYweak⟩ :=
           Sobolev.Euclidean.exists_lp_weak_partial_tree_succ_of_weak_partials
             (m + 2) U₀ (fun k => W k 0 e) W (fun _ => rfl) hfirst hWweak
@@ -289,5 +319,4 @@ theorem exists_local_lp_spatial_weak_partial_tree_of_weighted_weak_equation
         · intro k
           simpa only [hYone] using hK₀ k
         · simpa only [Nat.add_assoc, Nat.add_comm 1 2] using hYweak
-
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

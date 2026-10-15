@@ -188,7 +188,7 @@ theorem final_factor_one_V2_BAUGD (p : W.Carrier) :
 /-- **The final factorization** `f_j = Θ_j ∘ f_j⁰` at EVERY point (D69-2). -/
 theorem final_factor_V2_BAUGD (st : Fin 3) (p : W.Carrier) :
     C.stageMap st p = C.laterV2_BAUGD st (C.nativeStageMap_BIFc st p) := by
-  fin_cases st
+  refine Fin.cases ?_ (Fin.cases ?_ (Fin.cases ?_ (fun i => Fin.elim0 i))) st
   · exact C.final_factor_zero_V2_BAUGD p
   · exact C.final_factor_one_V2_BAUGD p
   · rfl
@@ -228,17 +228,22 @@ theorem Ψ_contDiffAt_input_V2_BAUGD (st : Fin 3) (hst : st ≠ 0) (p : W.Carrie
     obtain ⟨q, -, -, hx, hr1, -, htube, -, -⟩ := h hz
     have hrpos : 0 < DP.stageRadius st (Sg st)
         ((actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q.val)) := by
-      have := mul_pos (hN.1 st).2.1 (S.rho_pos q.val)
-      linarith
+      exact lt_of_lt_of_le
+        (mul_pos (show (0 : ℝ) < 3 / 5 by norm_num)
+          (mul_pos (hN.1 st).2.1 (S.rho_pos q.val))) hr1
     have hz' : ‖(actualSlotsV2_BAUGD S).stageProj st (C.stage st.castSucc p) -
         (actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q.val)‖ <
         DP.stageRadius st (Sg st)
-          ((actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q.val)) := by linarith
+          ((actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q.val)) :=
+      lt_of_le_of_lt htube (half_lt_self hrpos)
     have hψ : ContDiffAt ℝ ∞ ((actualSlotsV2_BAUGD S).cutoff st) (C.stage st.castSucc p) := by
       have hB := C.cutoff_bindings
-      fin_cases st
-      · exact absurd rfl hst
-      · have h1 := hB.2.1.2.2.2.2 p 1 ⟨zero_le_one, le_rfl⟩
+      revert hst
+      refine Fin.cases ?_ (Fin.cases ?_ (Fin.cases ?_ (fun i => Fin.elim0 i))) st
+      · intro hst
+        exact absurd rfl hst
+      · intro _
+        have h1 := hB.2.1.2.2.2.2 p 1 ⟨zero_le_one, le_rfl⟩
         have e := segment_one_BAUGD (S.boundaryOriginalMap p)
           ((actualSlotsV2_BAUGD S).adjust 0 (C.slot 0).map (S.boundaryOriginalMap p))
         have hpos : 0 < S.scaleMarker_BIF
@@ -248,7 +253,8 @@ theorem Ψ_contDiffAt_input_V2_BAUGD (st : Fin 3) (hst : st ≠ 0) (p : W.Carrie
             0 < S.scaleMarker_BIF z} :=
           isOpen_lt continuous_const S.scaleMarker_BIF.continuous
         exact hB.2.1.1.contDiffAt (hopen.mem_nhds hpos)
-      · exact hB.2.2.1.contDiffAt
+      · intro _
+        exact hB.2.2.1.contDiffAt
     exact adjust_contDiffAt_BAUGD (C.slot st) hx rfl hz' hψ
   · exact adjust_contDiffAt_of_notMem_BAUGD st _ hz
 
@@ -263,14 +269,15 @@ theorem Ψ_two_contDiffAt_proj_V2_BAUGD (p : W.Carrier) :
     obtain ⟨q, -, -, hx, hr1, -, htube, -, -⟩ := h hz
     have hrpos : 0 < DP.stageRadius 2 (Sg 2)
         ((actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap q.val)) := by
-      have := mul_pos (hN.1 2).2.1 (S.rho_pos q.val)
-      linarith
+      exact lt_of_lt_of_le
+        (mul_pos (show (0 : ℝ) < 3 / 5 by norm_num)
+          (mul_pos (hN.1 2).2.1 (S.rho_pos q.val))) hr1
     have hz' : ‖(actualSlotsV2_BAUGD S).stageProj 2 ((actualSlotsV2_BAUGD S).stageProj 1 (C.g₂ p)) -
         (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap q.val)‖ <
         DP.stageRadius 2 (Sg 2)
           ((actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap q.val)) := by
       rw [(stageProj_one_two_V2_BAUGD S (C.g₂ p)).1]
-      linarith
+      exact lt_of_le_of_lt htube (half_lt_self hrpos)
     exact adjust_contDiffAt_BAUGD (C.slot 2) hx rfl hz' C.cutoff_bindings.2.2.1.contDiffAt
   · have hinv := cutoff_two_invariant_V2_BAUGD S
     have hz2 := notMem_tsupport_of_invariant_BAUGD ((actualSlotsV2_BAUGD S).stageProj 1) hinv.2
@@ -294,7 +301,7 @@ theorem later_contDiffAt_one_V2_BAUGD (p : W.Carrier) :
 /-- **`Θ_j` is smooth at every native image point** `f_j⁰(p)`. -/
 theorem later_contDiffAt_V2_BAUGD (st : Fin 3) (p : W.Carrier) :
     ContDiffAt ℝ ∞ (C.laterV2_BAUGD st) (C.nativeStageMap_BIFc st p) := by
-  fin_cases st
+  refine Fin.cases ?_ (Fin.cases ?_ (Fin.cases ?_ (fun i => Fin.elim0 i))) st
   · exact C.later_contDiffAt_zero_V2_BAUGD p
   · exact C.later_contDiffAt_one_V2_BAUGD p
   · exact contDiffAt_id
@@ -328,14 +335,15 @@ theorem input_mem_omega_V2_BAUGD (st : Fin 3) (p : W.Carrier)
   obtain ⟨q, -, -, hx, hr1, -, htube, -, -⟩ := hgen
   have hrpos : 0 < DP.stageRadius st (Sg st)
       ((actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q.val)) := by
-    have := mul_pos (hN.1 st).2.1 (S.rho_pos q.val)
-    linarith
+    exact lt_of_lt_of_le
+      (mul_pos (show (0 : ℝ) < 3 / 5 by norm_num)
+        (mul_pos (hN.1 st).2.1 (S.rho_pos q.val))) hr1
   have hπy : ((actualSlotsV2_BAUGD S).stageQ st).starProjection (C.stage st.castSucc p) =
       (actualSlotsV2_BAUGD S).stageProj st (C.stage st.castSucc p) :=
     DFunLike.congr_fun (stageQ_starProjection_BAUGD (Φ := actualSlotsV2_BAUGD S) st) _
   refine mem_cfs15Omega_of_mem_C15 hx ?_
   rw [hπy, mem_ball, dist_eq_norm]
-  linarith
+  exact lt_of_le_of_lt htube (half_lt_self hrpos)
 
 /-- **Native scope** (D69-2): on an active slot and the plateau `ψ_st(g_st p) = 1`, the native
 image `f_st⁰(p) = a_st(π_st g_st p)` lies in the native zero set `Z_st`. -/

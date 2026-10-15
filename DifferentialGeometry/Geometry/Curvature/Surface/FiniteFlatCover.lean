@@ -185,6 +185,31 @@ private theorem flatFermiMap_isInvertible_of_inner_eq
   exact ⟨(LinearEquiv.ofBijective A.toLinearMap
     ⟨hinj, LinearMap.injective_iff_surjective.mp hinj⟩).toContinuousLinearEquiv, rfl⟩
 
+private theorem flatFermiMap_bilinear_eq_inner_of_orthonormal_basis
+    (b : Module.Basis (Fin 2) ℝ E2)
+    (hb : ∀ i j, inner ℝ (b i) (b j) = if i = j then 1 else 0)
+    (B : E2 →L[ℝ] E2 →L[ℝ] ℝ)
+    (h00 : B (b 0) (b 0) = 1) (h01 : B (b 0) (b 1) = 0)
+    (h10 : B (b 1) (b 0) = 0) (h11 : B (b 1) (b 1) = 1)
+    (v w : E2) : B v w = inner ℝ v w := by
+  have hB : ∀ i j, B (b i) (b j) = inner ℝ (b i) (b j) := by
+    intro i j
+    rw [hb]
+    fin_cases i <;> fin_cases j
+    · exact h00
+    · exact h01
+    · exact h10
+    · exact h11
+  have he : B.toLinearMap = (innerSL ℝ).toLinearMap := by
+    apply b.ext
+    intro i
+    have hi : (B (b i)).toLinearMap = (innerSL ℝ (b i)).toLinearMap := by
+      apply b.ext
+      intro j
+      exact hB i j
+    exact DFunLike.ext _ _ fun x => congrArg (fun L => L x) hi
+  exact congrArg (fun L => L v w) he
+
 theorem exists_flatFermiMap (hr : 3 ≤ r)
     (hnorm : ∀ (x : Z) (v : TangentSpace (𝓡 2) x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (k.inner x v v)))
@@ -208,23 +233,27 @@ theorem exists_flatFermiMap (hr : 3 ≤ r)
   have hp : k.inner p.proj p.snd p.snd = 1 := hv 0 0
   obtain ⟨ξ, hξ0, hξpar, hξc, hξ⟩ := exists_parallel_unit_normal_geodesicFlow k hr1 hnorm p
     (v 1) (hv 1 1) (hv 1 0)
-  have hV : ∀ t ∈ (univ : Set ℝ), ContMDiffAt 𝓘(ℝ, ℝ) (𝓡 2).tangent r
-      (fun t => (⟨(k.geodesicFlow p t).proj, ξ t⟩ : TangentBundle (𝓡 2) Z)) t := by
-    intro t ht
-    exact contMDiffAt_unitNormal_dim_two k hr1 finrank_euclideanSpace_fin p
-      (fun t => by rw [hdom]; exact mem_univ _) hp isOpen_univ hξc.continuousOn
-      (fun t ht => (hξ t).1) (fun t ht => (hξ t).2) ht
   let b := (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis
+  have hb : ∀ i j, inner ℝ (b i) (b j) = if i = j then 1 else 0 :=
+    fun i j => (EuclideanSpace.basisFun (Fin 2) ℝ).inner_eq_ite i j
+  clear_value b
   let f : E2 → Z := shiftChart k p ξ b
-  have hf : ContMDiff (𝓡 2) (𝓡 2) r f := by
-    have hc := contMDiffOn_shiftChart k b hr1 hdom p hV
-    simpa only [Set.prod_univ, Set.preimage_univ, contMDiffOn_univ] using hc
   have hf0 : f 0 = q := by
     change transverseShift k p ξ (finTwoCoords b 0) = q
     rw [map_zero]
     change (k.geodesicFlow
       (⟨(k.geodesicFlow p 0).proj, ξ 0⟩ : TangentBundle (𝓡 2) Z) 0).proj = q
     rw [k.geodesicFlow_zero hr1, k.geodesicFlow_zero hr1]
+  clear_value p
+  have hV : ∀ t ∈ (univ : Set ℝ), ContMDiffAt 𝓘(ℝ, ℝ) (𝓡 2).tangent r
+      (fun t => (⟨(k.geodesicFlow p t).proj, ξ t⟩ : TangentBundle (𝓡 2) Z)) t := by
+    intro t ht
+    exact contMDiffAt_unitNormal_dim_two k hr1 finrank_euclideanSpace_fin p
+      (fun t => by rw [hdom]; exact mem_univ _) hp isOpen_univ hξc.continuousOn
+      (fun t ht => (hξ t).1) (fun t ht => (hξ t).2) ht
+  have hf : ContMDiff (𝓡 2) (𝓡 2) r f := by
+    have hc := contMDiffOn_shiftChart k b hr1 hdom p hV
+    simpa only [Set.prod_univ, Set.preimage_univ, contMDiffOn_univ] using hc
   have hi : ∀ x v w, k.inner (f x) (mfderiv (𝓡 2) (𝓡 2) f x v)
       (mfderiv (𝓡 2) (𝓡 2) f x w) = inner ℝ v w := by
     intro x u w
@@ -234,8 +263,10 @@ theorem exists_flatFermiMap (hr : 3 ≤ r)
       (fun t => (hξ t).1) (fun t => (hξ t).2) hflat
       (finTwoCoords b x).1 (finTwoCoords b x).2
     rw [Prod.mk.eta] at hG
-    exact flatFermiMap_bilinear_eq_inner (shiftCoeff k p ξ b x) (h00.trans hG) h01
+    exact flatFermiMap_bilinear_eq_inner_of_orthonormal_basis b hb
+      (shiftCoeff k p ξ b x) (h00.trans hG) h01
       ((k.symm _ _ _).trans h01) h11 u w
+  clear_value f
   have hinv : ∀ x, (mfderiv (𝓡 2) (𝓡 2) f x).IsInvertible := by
     intro x
     exact flatFermiMap_isInvertible_of_inner_eq (mfderiv (𝓡 2) (𝓡 2) f x)

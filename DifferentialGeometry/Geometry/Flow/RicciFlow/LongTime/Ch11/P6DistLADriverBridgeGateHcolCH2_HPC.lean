@@ -694,9 +694,13 @@ theorem hTRs_of_driver_gate_hcol_HCTD_CH2_HPC :
     hbcad⟩ := hpk hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord hcol hε hC1 hC2 hCt
       pF records hprad hpord hpacc hpq hcan hlink hradl hold hδ hrec
   have hte : StandardCap.transitionEnd + 10 < capWindowRadius_C11E + 1 := by
+    clear hbcad hpin hkap hseed hext hsurv hPhi hκ hw hr₀ Phi κ w r₀ Cst hsep
+    clear hrec hδ hold hradl hlink hcan hpq hpacc hpord hprad records pF hCt hC2 hC1 hε Ctime C2 C1 ε
+    clear hcol hord hrad hacc hq hF q F hS hcert T εReserve Cdist hW hs hfine Γf Γ pB
+    clear hpk hεP6' hle εP6 g P hdrv hε₀ ε₀
     have := StandardCap.transitionEnd_pos
     unfold capWindowRadius_C11E
-    linarith
+    linarith only [StandardCap.transitionEnd_pos]
   have hεs : ε ≤ εStrong_C12X.{u} := by rw [hε]; exact hs
   have hcw : εStrong_C12X.{u} ≤ crossingWindowNeckAccuracy.{u} := by
     unfold εStrong_C12X
@@ -712,26 +716,48 @@ theorem hTRs_of_driver_gate_hcol_HCTD_CH2_HPC :
     rw [hC2]
     exact (zero_le_one.trans (GC.LongTime.Ch11.one_le_C2P6_C11GT6.{u} p6X2HN_CH2.{u} Γ))
   -- 同一 SCRS⁺ 元组（F-24-8）
-  obtain ⟨F₀, q₀, -, recQ, ⟨h1, h2, -⟩, -, -, ⟨-, hanti, hδ₀⟩, ⟨-, hrecQ, -, -⟩, -, hTD₀, -, -,
-    h9⟩ := hS
-  obtain rfl : F = F₀ := (GC.LongTime.Ch11.rawSurgery_eq_of_tower_eq_C11KW (h1.trans hF.symm)).symm
-  have hfineK : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
-      D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
-      ∃ records' : ∀ i : Fin (F.tower.history n).eventCount,
-          T₀ ≤ (F.tower.history n).time i.succ →
-          GeometricCutoffRecord (F.tower.history n).toHistory i p,
-        (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
-        ∀ i hi b, ((records' i hi).static b).neck.scale = ((recQ n i).static b).neck.scale := by
-    intro D ζ m hζ
-    obtain ⟨T₀, hT⟩ := h9 D ζ m hζ
-    refine ⟨T₀, fun n => ?_⟩
-    obtain ⟨p, -, -, -, -, hD, hζ', hm, rec', hlink', hrel⟩ := hT n
-    exact ⟨p, hD, hζ', hm, rec', fun i hi b =>
-      GC.LongTime.Ch11.linkedCanonicalWindow_hasCanonicalWindow_C11E _ (hlink' i hi b),
-      fun i hi b => (hrel i hi).2.2.2.2.1 b⟩
-  have hTD := timeDerivativeSupply_mono_HCTD hTD₀
-    (((GC.LongTime.Ch11.fine_Ctime_le_p6Ctime_A6K.{u} hfine).trans
-      (GC.LongTime.Ch11.p6Ctime_le_p6CtimeHN_CH2.{u} Γ)).trans_eq hCt.symm)
+  have hSupply : ∃ (q₀ : CutoffParameters)
+      (recQ : ∀ n (i : Fin (F.tower.history n).eventCount),
+        GeometricCutoffRecord (F.tower.history n).toHistory i q₀),
+      (∀ x : ℝ, 0 ≤ x → q₀.delta x = (chainDiagonal_C11A T.toChain).delta x ∧
+        q₀.neckRadius x = (chainDiagonal_C11A T.toChain).neckRadius x) ∧
+      AntitoneOn q₀.neckRadius (Ici 0) ∧ Tendsto q₀.delta atTop (𝓝 0) ∧
+      (∀ η : ℝ, 0 < η → ∃ T₀ : ℝ, 0 < T₀ ∧
+        ∀ t : ℝ, T₀ ≤ t → ∀ n : ℕ, ∀ e : Fin (F.tower.history n).eventCount,
+          (F.tower.history n).time e.succ ∈ Icc (t / 2) t →
+          ∀ h, (recQ n e).nominalRadius h ≤ η * q₀.neckRadius t) ∧
+      (∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
+        D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
+        ∃ records' : ∀ i : Fin (F.tower.history n).eventCount,
+            T₀ ≤ (F.tower.history n).time i.succ →
+            GeometricCutoffRecord (F.tower.history n).toHistory i p,
+          (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
+          ∀ i hi b, ((records' i hi).static b).neck.scale = ((recQ n i).static b).neck.scale) ∧
+      GC.LongTime.Ch11.TimeDerivativeSupply_C11E F q₀.neckRadius Ctime := by
+    -- 同一 SCRS⁺ 元组（F-24-8）
+    obtain ⟨F₀, q₀, -, recQ, ⟨h1, h2, -⟩, -, -, ⟨-, hanti, hδ₀⟩, ⟨-, hrecQ, -, -⟩, -, hTD₀, -, -,
+      h9⟩ := hS
+    obtain rfl : F = F₀ := (GC.LongTime.Ch11.rawSurgery_eq_of_tower_eq_C11KW (h1.trans hF.symm)).symm
+    have hfineK : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
+        D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
+        ∃ records' : ∀ i : Fin (F.tower.history n).eventCount,
+            T₀ ≤ (F.tower.history n).time i.succ →
+            GeometricCutoffRecord (F.tower.history n).toHistory i p,
+          (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
+          ∀ i hi b, ((records' i hi).static b).neck.scale = ((recQ n i).static b).neck.scale := by
+      intro D ζ m hζ
+      obtain ⟨T₀, hT⟩ := h9 D ζ m hζ
+      refine ⟨T₀, fun n => ?_⟩
+      obtain ⟨p, -, -, -, -, hD, hζ', hm, rec', hlink', hrel⟩ := hT n
+      exact ⟨p, hD, hζ', hm, rec', fun i hi b =>
+        GC.LongTime.Ch11.linkedCanonicalWindow_hasCanonicalWindow_C11E _ (hlink' i hi b),
+        fun i hi b => (hrel i hi).2.2.2.2.1 b⟩
+    have hTD := timeDerivativeSupply_mono_HCTD hTD₀
+      (((GC.LongTime.Ch11.fine_Ctime_le_p6Ctime_A6K.{u} hfine).trans
+        (GC.LongTime.Ch11.p6Ctime_le_p6CtimeHN_CH2.{u} Γ)).trans_eq hCt.symm)
+    exact ⟨q₀, recQ, h2, hanti, hδ₀, hrecQ, hfineK, hTD⟩
+  obtain ⟨q₀, recQ, h2, hanti, hδ₀, hrecQ, hfineK, hTD⟩ := hSupply
+  clear hS
   have hsupA := GC.LongTime.Ch11.hsupA_of_hP6bEnv_P6JA (hεP6' Γ Γf) hcol T hcert F q₀ hF h2
     hacc hrad hord
   have hdq : ∀ x : ℝ, 0 ≤ x → q₀.neckRadius x = q.neckRadius x := fun x hx =>
@@ -747,8 +773,10 @@ theorem hTRs_of_driver_gate_hcol_HCTD_CH2_HPC :
   refine hfr' ind c hc Tn pT hTc aSeed haT hclock hone hsm hvolG h2G ?_ seedTrace σ y R hsT has L
     hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii hdσ ?_ i hi
   · intro k x hx1 hx2
-    have hxpos : 0 < x := by linarith [h2G k]
-    have h0 : 0 ≤ 4 * (c k * x) / 3 := by have := hc k; positivity
+    have hxpos : 0 < x :=
+      (sub_pos.mpr ((show (1 : ℝ) ^ 2 / 2 < 2 by norm_num).trans (h2G k))).trans_le hx1
+    have h0 : 0 ≤ 4 * (c k * x) / 3 :=
+      div_nonneg (mul_nonneg (by norm_num) (mul_nonneg (hc k).le hxpos.le)) (by norm_num)
     rw [hdq _ h0]
     exact hnrG k x hx1 hx2
   · intro k

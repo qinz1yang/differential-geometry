@@ -61,18 +61,14 @@ theorem zeroLink_of_exits74 {X : Type} [TopologicalSpace X] {W : CompactCarrier.
     (hN : ∀ k, IsOpen (N k)) (hfn : ∀ k, frontier (dom k) ⊆ N k)
     (huv : ∀ k z, z ∈ N k → F k z = uv k z) :
     ZeroLink_LND74 ψ Zr dom inner outer uv := by
-  refine ⟨σ, fun i => ⟨hrange i, hbd i, ?_, ?_, ?_, F (σ i), N (σ i), hN _, hfn _, huv _, ?_⟩⟩
-  · rw [hrange i]
-    exact hin i
-  · rw [hrange i]
-    exact hout i
+  refine ⟨σ, fun i => ⟨hrange i, hbd i, ?_, ?_, ?_,
+    F (σ i), N (σ i), hN (σ i), hfn (σ i), huv (σ i), hratio i⟩⟩
+  · exact (hrange i).symm ▸ hin i
+  · exact (hrange i).symm ▸ hout i
   · intro x hx
-    rw [hnear i] at hx
-    obtain ⟨z, hz, rfl⟩ := hx
-    rw [hratio, ψ.symm_apply_apply]
-    exact huv _ z hz
-  · intro x
-    exact hratio i x
+    obtain ⟨z, hz, rfl⟩ := (show x ∈ ψ '' N (σ i) from hnear i ▸ hx)
+    exact (hratio i (ψ z)).trans (huv (σ i) (ψ.symm (ψ z))
+      ((ψ.symm_apply_apply z).symm ▸ hz))
 
 /-- **The `ZSP02SmoothExit74` assembler**: the exits of the zero stratum written on the link's own
 tables `zeroDom74 / zeroInner74 / zeroOuter74 / zeroUV74` give the exit. -/

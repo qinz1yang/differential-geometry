@@ -132,20 +132,24 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_smooth_parallel_kernel_at_
   let _ := Bundle.ExteriorPower.vector_bundle F V 2
   let _ := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
   let _ := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
-  obtain ⟨A, hA, -, hAspace, -⟩ :=
+  obtain ⟨A, hA, -, hAspace, -⟩ :
+      ∃ A : ℝ → Cₛ^∞⟮I; (⋀[ℝ]^2 F) →L[ℝ] ⋀[ℝ]^2 F,
+        (fun y : M => (⋀[ℝ]^2 (V y)) →L[ℝ] ⋀[ℝ]^2 (V y))⟯, _ :=
     exists_traceNormalizedCurvatureEndomorphism_pullback_sections (F := F) S hS ι hreg hι
   have hslice (r : ℝ) (hr : r ∈ J) :
       ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
         (fun y => TotalSpace.mk' (F →L[ℝ] E) y (ι r y).toContinuousLinearMap) :=
     hι.comp_contMDiff (contMDiff_const.prodMk contMDiff_id) (fun y => ⟨hr, mem_univ y⟩)
-  let pull (r : ℝ) (hr : r ∈ J) := CovariantDerivative.pullbackFiberwiseLinearEquiv
+  let pull (r : ℝ) (hr : r ∈ J) : CovariantDerivative I F V :=
+    CovariantDerivative.pullbackFiberwiseLinearEquiv
     (fun y => (ι r y).toLinearEquiv)
     ((hslice r hr).of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
     (LeviCivita (S.family.metric r))
   have hp (r : ℝ) (hr : r ∈ J) :=
     pullback_curvature_section_evolution_at
       (F := F) S hS ι hJ hreg hr (hslice r hr) (hmetric r hr) hdim (hode r hr)
-  let cov := fun r => if hr : r ∈ J then (pull r hr).exteriorPower 2
+  let cov : ℝ → CovariantDerivative I (⋀[ℝ]^2 F) (fun y => ⋀[ℝ]^2 (V y)) :=
+    fun r => if hr : r ∈ J then (pull r hr).exteriorPower 2
     else (pull b hb).exteriorPower 2
   have hcovsmooth : ∀ r, ContMDiffCovariantDerivative (cov r) ∞ := by
     intro r
@@ -160,12 +164,6 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_smooth_parallel_kernel_at_
     split_ifs with hr
     · exact (hp r hr).2.1
     · exact (hp b hb).2.1
-  have hevol0 : ∀ r ∈ Ioc a b, ∀ y, HasDerivAt (fun u => A u y)
-      (rawBundleEndomorphismConnLap (S.family.metric r) (cov r) (fun z => A r z) y +
-        (curvatureOperatorReactionEndomorphism3 (A r y).toLinearMap).toContinuousLinearMap) r := by
-    intro r hr y
-    simp only [cov, dite_eq_left (hsub hr)]
-    exact (hp r (hsub hr)).2.2 A hA y
   have hArank : ∀ r ∈ Ioc a b, ∀ y, Module.finrank ℝ (A r y).range = q := by
     intro r hr y
     rw [hA r (hsub hr) y]
@@ -183,14 +181,16 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_smooth_parallel_kernel_at_
       (hR r hr y) (ι r y).toContinuousLinearMap
   obtain ⟨K, hK, hparallel, hQ⟩ :=
     DifferentialGeometry.Analysis.Parabolic.curvatureOperator_smooth_parallel_kernel_at_right_endpoint
+      (I := I) (F := ⋀[ℝ]^2 F) (V := fun y => ⋀[ℝ]^2 (V y))
       S.family.metric cov hcovmetric A hab (hAspace.mono (Set.prod_mono hoo Set.Subset.rfl))
       q hArank hApos (fun _ _ => 0) (by
         intro r hr y
-        simpa only [map_zero, add_zero] using (hevol0 r hr y).hasDerivWithinAt (s := Ioc a b))
+        simpa only [cov, dite_eq_left (hsub hr), map_zero, add_zero] using
+          ((hp r (hsub hr)).2.2 A hA y).hasDerivWithinAt (s := Ioc a b))
   refine ⟨K, ?_, ?_, ?_⟩
   · intro x
     rw [hK x, hA b hb x]
-  · simpa only [cov, dite_eq_left hb, pull, hslice] using hparallel
+  · simpa only [cov, dite_eq_left hb] using hparallel
   · intro x v hv
     have h := hQ x v hv
     rw [hA b hb x] at h

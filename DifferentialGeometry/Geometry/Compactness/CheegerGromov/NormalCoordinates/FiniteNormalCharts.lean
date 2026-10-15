@@ -179,6 +179,118 @@ private theorem exists_rotated_chart
   rw [hsource] at h
   exact h.symm
 
+private theorem normal_chart_bounds_of_eqOn [CompleteSpace E]
+    (g : SmoothRiemannianMetric I M) (Φ : E → M)
+    (B : E → E →L[ℝ] E →L[ℝ] ℝ) (a D : ℝ) (K : ℕ)
+    (ha : 0 < a) (hB : ContDiff ℝ ∞ B)
+    (hcoeff : EqOn (pullbackMetricCoefficients g Φ) B (Metric.ball (0 : E) (2 * a)))
+    (hmetric : ∀ z ∈ Metric.ball (0 : E) (2 * a), ∀ v : E,
+      (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ B z v v ∧ B z v v ≤ 2 * ‖v‖ ^ 2)
+    (hderiv : ∀ q, q ≤ K → ∀ z ∈ Metric.ball (0 : E) (2 * a),
+      ‖iteratedFDeriv ℝ q B z‖ ≤ D) :
+    ContDiffOn ℝ ∞ (pullbackMetricCoefficients g Φ) (Metric.ball (0 : E) (2 * a)) ∧
+      ContDiffOn ℝ K (fun z => Ring.inverse
+        (IsCoercive.gramCLM (pullbackMetricCoefficients g Φ z)))
+        (Metric.ball (0 : E) (2 * a)) ∧
+      ∀ z ∈ Metric.closedBall (0 : E) a,
+        (∀ v : E, (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ pullbackMetricCoefficients g Φ z v v ∧
+          pullbackMetricCoefficients g Φ z v v ≤ 2 * ‖v‖ ^ 2) ∧
+        ∀ q : ℕ, q ≤ K →
+          ‖iteratedFDeriv ℝ q (pullbackMetricCoefficients g Φ) z‖ +
+            ‖iteratedFDeriv ℝ q (fun y => Ring.inverse
+              (IsCoercive.gramCLM (pullbackMetricCoefficients g Φ y))) z‖ ≤
+            1 + D + (K.factorial : ℝ) * ((K.factorial : ℝ) * 2 ^ (K + 1)) * max D 1 ^ K := by
+  obtain ⟨hInvSmooth, hInvBound⟩ := inverse_metric_derivative_le K D B hB
+    (Metric.ball (0 : E) (2 * a)) Metric.isOpen_ball
+    (fun z hz v => (hmetric z hz v).1) hderiv
+  refine ⟨hB.contDiffOn.congr (fun z hz => hcoeff hz),
+    hInvSmooth.congr (fun z hz => congrArg (fun B => Ring.inverse (IsCoercive.gramCLM B))
+      (hcoeff hz)), ?_⟩
+  intro z hz
+  have hza : ‖z‖ ≤ a := by simpa only [Metric.mem_closedBall, dist_zero_right] using hz
+  have hzopen : z ∈ Metric.ball (0 : E) (2 * a) := by
+    simpa only [Metric.mem_ball, dist_zero_right] using
+      (show ‖z‖ < 2 * a by linarith only [hza, ha])
+  refine ⟨?_, ?_⟩
+  · intro v
+    rw [hcoeff hzopen]
+    exact hmetric z hzopen v
+  · intro q hq
+    have hevent : pullbackMetricCoefficients g Φ =ᶠ[𝓝 z] B :=
+      Metric.isOpen_ball.eventually_mem hzopen |>.mono (fun y hy => hcoeff hy)
+    have hievent : (fun y => Ring.inverse (IsCoercive.gramCLM
+        (pullbackMetricCoefficients g Φ y))) =ᶠ[𝓝 z]
+        (fun y => Ring.inverse (IsCoercive.gramCLM (B y))) :=
+      hevent.mono (fun y hy => congrArg (fun B => Ring.inverse (IsCoercive.gramCLM B)) hy)
+    rw [(hevent.iteratedFDeriv ℝ q).eq_of_nhds, (hievent.iteratedFDeriv ℝ q).eq_of_nhds]
+    exact (add_le_add (hderiv q hq z hzopen) (hInvBound q hq z hzopen)).trans
+      (by linarith only)
+
+private theorem exists_rotated_chart_with_bounds [CompleteSpace E]
+    (g : SmoothRiemannianMetric I M) (F : E → M)
+    (B : E → E →L[ℝ] E →L[ℝ] ℝ)
+    (hF : ContMDiff 𝓘(ℝ, E) I ∞ F) (hB : ContDiff ℝ ∞ B)
+    (hFB : pullbackMetricCoefficients g F = B)
+    (c : PartialDiffeomorph 𝓘(ℝ, E) I E M ∞) (a D : ℝ) (K : ℕ)
+    (ha : 0 < a) (hc : c.source = Metric.ball (0 : E) (2 * a))
+    (hcF : EqOn c F (Metric.ball (0 : E) (2 * a)))
+    (hmetric : ∀ z ∈ Metric.ball (0 : E) (2 * a), ∀ v : E,
+      (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ B z v v ∧ B z v v ≤ 2 * ‖v‖ ^ 2)
+    (hderiv : ∀ q, q ≤ K → ∀ z ∈ Metric.ball (0 : E) (2 * a),
+      ‖iteratedFDeriv ℝ q B z‖ ≤ D) (Q : E ≃ₗᵢ[ℝ] E) :
+    ∃ Φ : PartialDiffeomorph 𝓘(ℝ, E) I E M ∞,
+      Φ.source = Metric.ball (0 : E) (2 * a) ∧
+      Φ.target = (F ∘ Q) '' Metric.ball (0 : E) (2 * a) ∧
+      EqOn Φ (F ∘ Q) (Metric.ball (0 : E) (2 * a)) ∧
+      Φ 0 = F 0 ∧
+      ContDiffOn ℝ ∞ (pullbackMetricCoefficients g Φ) (Metric.ball (0 : E) (2 * a)) ∧
+      ContDiffOn ℝ K (fun z => Ring.inverse
+        (IsCoercive.gramCLM (pullbackMetricCoefficients g Φ z)))
+        (Metric.ball (0 : E) (2 * a)) ∧
+      ∀ z ∈ Metric.closedBall (0 : E) a,
+        (∀ v : E, (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ pullbackMetricCoefficients g Φ z v v ∧
+          pullbackMetricCoefficients g Φ z v v ≤ 2 * ‖v‖ ^ 2) ∧
+        ∀ q : ℕ, q ≤ K →
+          ‖iteratedFDeriv ℝ q (pullbackMetricCoefficients g Φ) z‖ +
+            ‖iteratedFDeriv ℝ q (fun y => Ring.inverse
+              (IsCoercive.gramCLM (pullbackMetricCoefficients g Φ y))) z‖ ≤
+            1 + D + (K.factorial : ℝ) * ((K.factorial : ℝ) * 2 ^ (K + 1)) * max D 1 ^ K := by
+  obtain ⟨Φ, hsource, htarget, hΦ⟩ := exists_rotated_chart c hc Q
+  have heq : EqOn Φ (F ∘ Q) (Metric.ball (0 : E) (2 * a)) := by
+    intro z hz
+    rw [hΦ]
+    apply hcF
+    simpa only [Metric.mem_ball, dist_zero_right, Q.norm_map] using hz
+  have htarget' : Φ.target = (F ∘ Q) '' Metric.ball (0 : E) (2 * a) := by
+    rw [htarget]
+    apply Set.image_congr
+    intro z hz
+    exact hcF (by simpa only [Metric.mem_ball, dist_zero_right, Q.norm_map] using hz)
+  let BQ : E → E →L[ℝ] E →L[ℝ] ℝ := fun z => rotateForm Q (B (Q z))
+  have hBQ : ContDiff ℝ ∞ BQ := (rotateForm Q).contDiff.comp (hB.comp Q.contDiff)
+  have hcoeff : EqOn (pullbackMetricCoefficients g Φ) BQ
+      (Metric.ball (0 : E) (2 * a)) := by
+    intro z hz
+    rw [pullbackMetricCoefficients_eqOn g Metric.isOpen_ball heq hz,
+      pullbackMetricCoefficients_rotate g F hF Q z, hFB]
+  have hBQmetric : ∀ z ∈ Metric.ball (0 : E) (2 * a), ∀ v : E,
+      (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ BQ z v v ∧ BQ z v v ≤ 2 * ‖v‖ ^ 2 := by
+    intro z hz v
+    have hm := hmetric (Q z)
+      (by simpa only [Metric.mem_ball, dist_zero_right, Q.norm_map] using hz) (Q v)
+    simpa only [BQ, rotateForm_apply, Q.norm_map] using hm
+  have hBQderiv : ∀ q, q ≤ K → ∀ z ∈ Metric.ball (0 : E) (2 * a),
+      ‖iteratedFDeriv ℝ q BQ z‖ ≤ D := by
+    intro q hq z hz
+    exact (rotated_metric_derivative_le Q B hB z q).trans
+      (hderiv q hq (Q z)
+        (by simpa only [Metric.mem_ball, dist_zero_right, Q.norm_map] using hz))
+  have hbounds := normal_chart_bounds_of_eqOn g (Φ : E → M) BQ a D K
+    ha hBQ hcoeff hBQmetric hBQderiv
+  refine ⟨Φ, hsource, htarget', heq, ?_, hbounds.1, hbounds.2.1, hbounds.2.2⟩
+  rw [heq (by simpa using (show 0 < 2 * a by linarith only [ha]))]
+  simp only [Function.comp_apply, map_zero]
+
 end
 
 theorem exists_uniform_complete_normal_charts (n K : ℕ) (hn : 0 < n)
@@ -321,68 +433,18 @@ theorem exists_uniform_complete_normal_charts (n K : ℕ) (hn : 0 < n)
       (fun s hs hsr => herror s hs (hsr.trans h2ar.le))
   obtain ⟨c⟩ := exists_intrinsic_ball_chart P.metric hEnorm p hlocal
     (hinj.injOn_ball hcomplete h2ai)
-  obtain ⟨Φ, hsource, htarget, hΦ⟩ := exists_rotated_chart c.hom c.source_eq Q
-  have heq : EqOn Φ (F ∘ Q) (Metric.ball (0 : E) (2 * a)) := by
-    intro z hz
-    rw [hΦ]
-    apply c.hom_eq
-    simpa only [Metric.mem_ball, dist_zero_right, Q.norm_map] using hz
-  have htarget' : Φ.target = (F ∘ Q) '' Metric.ball (0 : E) (2 * a) := by
-    rw [htarget]
-    apply Set.image_congr
-    intro z hz
-    exact c.hom_eq (by simpa only [Metric.mem_ball, dist_zero_right, Q.norm_map] using hz)
-  let BQ : E → E →L[ℝ] E →L[ℝ] ℝ := fun z => rotateForm Q (B (Q z))
-  have hBQ : ContDiff ℝ ∞ BQ := (rotateForm Q).contDiff.comp (hB.comp Q.contDiff)
-  have hcoeff : EqOn (pullbackMetricCoefficients P.metric Φ) BQ
-      (Metric.ball (0 : E) (2 * a)) := by
-    intro z hz
-    rw [pullbackMetricCoefficients_eqOn P.metric Metric.isOpen_ball heq hz,
-      pullbackMetricCoefficients_rotate P.metric F hF Q z]
-    rfl
-  have hBQmetric : ∀ z ∈ Metric.ball (0 : E) (2 * a), ∀ v : E,
-      (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ BQ z v v ∧ BQ z v v ≤ 2 * ‖v‖ ^ 2 := by
-    intro z hz v
-    have hm := hmetric (Q z)
-      (by simpa only [Metric.mem_ball, dist_zero_right, Q.norm_map] using hz) (Q v)
-    simpa only [BQ, rotateForm_apply, Q.norm_map] using hm
-  have hBQderiv : ∀ q, q ≤ K → ∀ z ∈ Metric.ball (0 : E) (2 * a),
-      ‖iteratedFDeriv ℝ q BQ z‖ ≤ D := by
+  have hderiv : ∀ q, q ≤ K → ∀ z ∈ Metric.ball (0 : E) (2 * a),
+      ‖iteratedFDeriv ℝ q B z‖ ≤ D := by
     intro q hq z hz
-    have hzr : ‖Q z‖ ≤ (1 / 2 : ℝ) := by
-      rw [Q.norm_map]
+    have hzr : ‖z‖ ≤ (1 / 2 : ℝ) := by
       have hz' : ‖z‖ < 2 * a := by simpa only [Metric.mem_ball, dist_zero_right] using hz
-      linarith only [hz', h2ahalf]
-    exact (rotated_metric_derivative_le Q B hB z q).trans
-      ((intrinsicFrameMetric_iteratedFDeriv_norm_le_of_curvature_bounds P hcomplete hconn p
-        K (fun _ => A) hclosed (Q z) q (1 / 2) le_rfl hzr hq).trans (hbD q hq))
-  obtain ⟨hInvSmooth, hInvBound⟩ := inverse_metric_derivative_le K D BQ hBQ
-    (Metric.ball (0 : E) (2 * a)) Metric.isOpen_ball
-    (fun z hz v => (hBQmetric z hz v).1) hBQderiv
-  refine ⟨Φ, hsource, htarget', heq, ?_, ?_, ?_, ?_⟩
-  · rw [heq (by simpa using (show 0 < 2 * a by linarith only [ha]))]
-    simpa only [Function.comp_apply, map_zero] using intrinsicFrame_zero P.metric hEnorm p
-  · exact hBQ.contDiffOn.congr (fun z hz => hcoeff hz)
-  · exact hInvSmooth.congr (fun z hz => congrArg (fun B => Ring.inverse (IsCoercive.gramCLM B))
-      (hcoeff hz))
-  · intro z hz
-    have hza : ‖z‖ ≤ a := by simpa only [Metric.mem_closedBall, dist_zero_right] using hz
-    have hzopen : z ∈ Metric.ball (0 : E) (2 * a) := by
-      simpa only [Metric.mem_ball, dist_zero_right] using (show ‖z‖ < 2 * a by linarith only [hza, ha])
-    refine ⟨?_, ?_⟩
-    · intro v
-      rw [hcoeff hzopen]
-      exact hBQmetric z hzopen v
-    · intro q hq
-      have hevent : pullbackMetricCoefficients P.metric Φ =ᶠ[𝓝 z] BQ :=
-        Metric.isOpen_ball.eventually_mem hzopen |>.mono (fun y hy => hcoeff hy)
-      have hievent : (fun y => Ring.inverse (IsCoercive.gramCLM
-          (pullbackMetricCoefficients P.metric Φ y))) =ᶠ[𝓝 z]
-          (fun y => Ring.inverse (IsCoercive.gramCLM (BQ y))) :=
-        hevent.mono (fun y hy => congrArg (fun B => Ring.inverse (IsCoercive.gramCLM B)) hy)
-      rw [(hevent.iteratedFDeriv ℝ q).eq_of_nhds, (hievent.iteratedFDeriv ℝ q).eq_of_nhds]
-      exact (add_le_add (hBQderiv q hq z hzopen) (hInvBound q hq z hzopen)).trans (by
-        change D + T ≤ 1 + D + T
-        linarith only)
+      exact hz'.le.trans h2ahalf.le
+    exact (intrinsicFrameMetric_iteratedFDeriv_norm_le_of_curvature_bounds P hcomplete hconn p
+      K (fun _ => A) hclosed z q (1 / 2) le_rfl hzr hq).trans (hbD q hq)
+  obtain ⟨Φ, hsource, htarget, heq, hzero, hsmooth, hinverse, hbound⟩ :=
+    exists_rotated_chart_with_bounds P.metric F B hF hB rfl c.hom a D K ha c.source_eq
+      (fun _ hz => c.hom_eq hz) hmetric hderiv Q
+  exact ⟨Φ, hsource, htarget, heq,
+    hzero.trans (intrinsicFrame_zero P.metric hEnorm p), hsmooth, hinverse, hbound⟩
 
 end DifferentialGeometry.CheegerGromovCompactness

@@ -724,10 +724,9 @@ theorem pointedEmbeddingPreimage_openBall_subset_limitOpenBall_of_capture
       (fun t : Set.Icc (0 : ℝ) 1 ↦ join t) :=
     hjoinSmooth.comp
       (contMDiff_subtypeVal_Icc (x := (0 : ℝ)) (y := 1))
-  have hjoinTSmooth : ContMDiff (𝓡∂ 1) I ∞ joinT := by
-    rw [← ContMDiff.subtypeVal_comp_iff
-      (metricTargetOpenSubset (I := I) Φ k) joinT]
-    exact hjoinISmooth
+  have hjoinTSmooth : ContMDiff (𝓡∂ 1) I ∞ joinT :=
+    (ContMDiff.subtypeVal_comp_iff
+      (metricTargetOpenSubset (I := I) Φ k) joinT).mp hjoinISmooth
   let γI : Set.Icc (0 : ℝ) 1 → MetricSourceDomain (I := I) Φ k :=
     fun t ↦ F.symm (joinT t)
   have hγISmooth : ContMDiff (𝓡∂ 1) I ∞ γI :=
@@ -836,8 +835,6 @@ theorem pointedEmbeddingPreimage_openBall_subset_limitOpenBall_of_capture
       _ = (riemannianEDist I Y.basepoint y).toReal :=
         minJoin_arcLength (I := I) Y.metric hEnorm Y.basepoint y
   have hpull_lt : Variation.arcLength (I := I) D.pullbackMetric γ 0 1 < s := by
-    have htop : riemannianEDist I Y.basepoint y ≠ (∞ : ℝ≥0∞) :=
-      Exponential.riemannianEDist_ne_top (I := I) Y.basepoint y
     have hy : riemannianEDist I Y.basepoint y < ENNReal.ofReal s := hx
     exact hpull.trans_lt (ENNReal.toReal_lt_of_lt_ofReal hy)
   have harcLimit : Variation.arcLength (I := I) D.limitMetric γ 0 1 < r := by

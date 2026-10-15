@@ -206,6 +206,89 @@ private lemma palatini_jet_combination_le {r s : ℕ} (g₀ : SmoothRiemannianMe
   rw [hhalf] at h5
   exact palatini_jet_le h1 h2 h3 h4 h5 (sq_nonneg _) hq hd ht hf hc
 
+private lemma palatini_identity_of_half_sub {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (u v w z : V) (s : ℝ)
+    (h : (1 / 2 : ℝ) • (u - v) = w + s • z) :
+    u = v + (2 : ℝ) • w + (2 * s : ℝ) • z := by
+  have htwo : (2 : ℝ) • ((1 / 2 : ℝ) • (u - v)) = u - v := by
+    rw [smul_smul, show (2 : ℝ) * (1 / 2) = 1 by norm_num, one_smul]
+  calc
+    u = v + (2 : ℝ) • ((1 / 2 : ℝ) • (u - v)) := by rw [htwo]; abel
+    _ = v + (2 : ℝ) • w + (2 * s : ℝ) • z := by
+      rw [h, smul_add, smul_smul, add_assoc]
+
+private lemma palatini_family_jointSmoothness (g₀ : SmoothRiemannianMetric I M)
+    {δ : ℝ} (c b0 : SmoothCcTensor g₀ 2 2)
+    (q b t f : ℝ → SmoothCcTensor g₀ 2 2)
+    (hq : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2 q (δ := δ) (δ' := δ))
+    (hb : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2 b (δ := δ) (δ' := δ))
+    (ht : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2 t (δ := δ) (δ' := δ))
+    (hf : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2 f (δ := δ) (δ' := δ)) :
+    linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2
+      (fun s => c + (2 : ℝ) • (q s + ((b s - b0) + (1 / 2 : ℝ) • t s - f s)))
+      (δ := δ) (δ' := δ) := by
+  exact covariantJetJointSmoothness_add_local (I := I) (M := M) g₀ _ _
+    (covariantJetJointSmoothness_const_local (I := I) (M := M) g₀ c)
+    (covariantJetJointSmoothness_const_smul_local (I := I) (M := M) g₀ (2 : ℝ) _
+      (covariantJetJointSmoothness_add_local (I := I) (M := M) g₀ _ _ hq
+        (covariantJetJointSmoothness_sub_local (I := I) (M := M) g₀ _ _
+          (covariantJetJointSmoothness_add_local (I := I) (M := M) g₀ _ _
+            (covariantJetJointSmoothness_sub_local (I := I) (M := M) g₀ _ _ hb
+              (covariantJetJointSmoothness_const_local (I := I) (M := M) g₀ b0))
+            (covariantJetJointSmoothness_const_smul_local (I := I) (M := M) g₀ (1 / 2 : ℝ) _ ht))
+          hf)))
+
+private lemma palatini_jet_constant_nonneg {c q b s f : ℝ}
+    (hc : 0 ≤ c) (hq : 0 ≤ q) (hb : 0 ≤ b) (hs : 0 ≤ s) (hf : 0 ≤ f) :
+    0 ≤ 2 * c + 8 * (2 * q + 2 * (2 * (2 * b + 2 * s) + 2 * f)) := by
+  linarith only [hc, hq, hb, hs, hf]
+
+private lemma palatini_field_fiber_combination_le (g₀ : SmoothRiemannianMetric I M) (x : M)
+    (c q b b0 t f : SmoothCcTensor g₀ 2 2) {C Q B B0 S F : ℝ}
+    (hc : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x (c.toSection x) ≤ C)
+    (hq : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x (q.toSection x) ≤ Q)
+    (hb : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x (b.toSection x) ≤ B)
+    (hb0 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x (b0.toSection x) ≤ B0)
+    (ht : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x (t.toSection x) ≤ S)
+    (hf : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x (f.toSection x) ≤ F) :
+    riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
+        ((c + (2 : ℝ) • (q + ((b - b0 + (1 / 2 : ℝ) • t) - f))).toSection x) ≤
+      2 * C + 8 * (2 * Q + 2 * (2 * (2 * (2 * B + 2 * B0) + 2 * S) + 2 * F)) := by
+  simp only [SmoothCcTensor.toSection_add, SmoothCcTensor.toSection_sub,
+    SmoothCcTensor.toSection_smul, ContMDiffSection.coe_add, ContMDiffSection.coe_sub,
+    ContMDiffSection.coe_smul, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
+  exact palatini_fiber_combination_le g₀ x _ _ _ _ _ _ hc hq hb hb0 ht hf
+
+private lemma palatini_iterated_jet_combination_le (g₀ : SmoothRiemannianMetric I M) (i : ℕ)
+    (c q d t f : SmoothCcTensor g₀ 2 2) {C Q D S F W : ℝ}
+    (hq : ‖iteratedCovGrad (I := I) g₀ 2 2 i q‖ ^ 2 ≤ Q * W)
+    (hd : ‖iteratedCovGrad (I := I) g₀ 2 2 i d‖ ^ 2 ≤ D * W)
+    (ht : ‖iteratedCovGrad (I := I) g₀ 2 2 i t‖ ^ 2 ≤ S * W)
+    (hf : ‖iteratedCovGrad (I := I) g₀ 2 2 i f‖ ^ 2 ≤ F * W)
+    (hc : ‖iteratedCovGrad (I := I) g₀ 2 2 i c‖ ^ 2 ≤ C * W) :
+    ‖iteratedCovGrad (I := I) g₀ 2 2 i
+        (c + (2 : ℝ) • (q + ((d + (1 / 2 : ℝ) • t) - f)))‖ ^ 2 ≤
+      (2 * C + 8 * (2 * Q + 2 * (2 * (2 * D + 2 * S) + 2 * F))) * W := by
+  rw [iteratedCovGrad_add, iteratedCovGrad_smul_real, iteratedCovGrad_add,
+    iteratedCovGrad_sub, iteratedCovGrad_add, iteratedCovGrad_smul_real]
+  exact palatini_jet_combination_le g₀ _ _ _ _ _ hq hd ht hf hc
+
+private lemma palatini_operator_identity_of_half_sub (g₀ : SmoothRiemannianMetric I M)
+    (a c d : SmoothCcTensor g₀ 2 2) (k : SmoothCcTensor g₀ 4 2)
+    (t : SmoothCcTensor g₀ 0 2) (j : SmoothCcTensor g₀ 0 4) (s : ℝ)
+    (h : (1 / 2 : ℝ) •
+        (operatorFieldApply (I := I) (M := M) g₀ 2 2 a t -
+          operatorFieldApply (I := I) (M := M) g₀ 2 2 c t) =
+      operatorFieldApply (I := I) (M := M) g₀ 2 2 d t +
+        operatorFieldApply (I := I) (M := M) g₀ 4 2 k (s • j)) :
+    operatorFieldApply (I := I) (M := M) g₀ 2 2 a t =
+      operatorFieldApply (I := I) (M := M) g₀ 2 2 (c + (2 : ℝ) • d) t +
+        operatorFieldApply (I := I) (M := M) g₀ 4 2 ((2 * s : ℝ) • k) j := by
+  rw [operatorFieldApplication_add_left, operatorFieldApplication_smul_left,
+    operatorFieldApplication_smul_left]
+  apply palatini_identity_of_half_sub (s := s)
+  rwa [operatorFieldApplication_smul_right] at h
+
 theorem exists_riemannPalatini_decomposition_identity_with_bounds
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
@@ -284,10 +367,8 @@ theorem exists_riemannPalatini_decomposition_identity_with_bounds
     fun i => 2 * ‖iteratedCovGrad (I := I) g₀ 2 2 i
         (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀)‖ ^ 2
       + 8 * (2 * KQw i + 2 * (2 * (2 * KBw i + 2 * KSw i) + 2 * KFw i)),
-    fun i => by
-      have h5 : (0 : ℝ) ≤ ‖iteratedCovGrad (I := I) g₀ 2 2 i
-          (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀)‖ ^ 2 := sq_nonneg _
-      linarith only [h5, hKQw_nn i, hKBw_nn i, hKSw_nn i, hKFw_nn i],
+    fun i => palatini_jet_constant_nonneg (sq_nonneg _)
+      (hKQw_nn i) (hKBw_nn i) (hKSw_nn i) (hKFw_nn i),
     ![Equiv.swap (0 : Fin 4) 2, Equiv.swap (1 : Fin 4) 3,
       Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3, 1],
     fun k => Equiv.swap (0 : Fin 4) 1 *
@@ -317,25 +398,15 @@ theorem exists_riemannPalatini_decomposition_identity_with_bounds
               - ricciContractionRemainderField (I := I) (M := M) g₀
                   (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T))),
     ?_, ?_, ?_, ?_⟩
-  · exact covariantJetJointSmoothness_add_local (I := I) (M := M) g₀ _ _
-      (covariantJetJointSmoothness_const_local (I := I) (M := M) g₀
-        (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀))
-      (covariantJetJointSmoothness_const_smul_local (I := I) (M := M) g₀ (2 : ℝ) _
-        (covariantJetJointSmoothness_add_local (I := I) (M := M) g₀ _ _
-          (ricciOrderZeroAACommCoeffField_metricPerturbationPath_covariantJetJointSmoothness (I := I) (M := M)
-            g₀ T hδ hδZ)
-          (covariantJetJointSmoothness_sub_local (I := I) (M := M) g₀ _ _
-            (covariantJetJointSmoothness_add_local (I := I) (M := M) g₀ _ _
-              (covariantJetJointSmoothness_sub_local (I := I) (M := M) g₀ _ _
-                (ricciOrderZeroBackgroundRCommCoeffField_metricPerturbationPath_covariantJetJointSmoothness (I := I) (M := M)
-                  g₀ T hδ hδZ)
-                (covariantJetJointSmoothness_const_local (I := I) (M := M) g₀
-                  (ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀ g₀)))
-              (covariantJetJointSmoothness_const_smul_local (I := I) (M := M) g₀ (1 / 2 : ℝ) _
-                (ricciCovariantTermSharpGradKoszulResidualField_metricPerturbationPath_covariantJetJointSmoothness
-                  (I := I) (M := M) g₀ T hδ hδZ)))
-            (ricciContractionRemainderField_metricPerturbationPath_covariantJetJointSmoothness (I := I) (M := M)
-              g₀ T hδ hδZ))))
+  · exact palatini_family_jointSmoothness g₀ _ _ _ _ _ _
+      (ricciOrderZeroAACommCoeffField_metricPerturbationPath_covariantJetJointSmoothness (I := I) (M := M)
+        g₀ T hδ hδZ)
+      (ricciOrderZeroBackgroundRCommCoeffField_metricPerturbationPath_covariantJetJointSmoothness (I := I) (M := M)
+        g₀ T hδ hδZ)
+      (ricciCovariantTermSharpGradKoszulResidualField_metricPerturbationPath_covariantJetJointSmoothness
+        (I := I) (M := M) g₀ T hδ hδZ)
+      (ricciContractionRemainderField_metricPerturbationPath_covariantJetJointSmoothness (I := I) (M := M)
+        g₀ T hδ hδZ)
   · intro s hs
     have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le hδ₀
     have hs_mem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ) :=
@@ -373,52 +444,14 @@ theorem exists_riemannPalatini_decomposition_identity_with_bounds
         (fun _ => rfl) s,
         hsymmT, smul_smul]
       rfl
-    rw [hfam, operatorFieldApplication_add_left, operatorFieldApplication_smul_left, operatorFieldApplication_smul_left]
-    suffices hfold : (1 / 2 : ℝ) •
-        (operatorFieldApply (I := I) (M := M) g₀ 2 2
-            (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀
-              (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)) T
-          - operatorFieldApply (I := I) (M := M) g₀ 2 2
-              (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀) T) =
-        operatorFieldApply (I := I) (M := M) g₀ 2 2
-            (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀
-                (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
-              + ((ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀
-                    (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
-                  - ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀ g₀)
-                  + (1 / 2 : ℝ) • ricciCovariantTermSharpGradKoszulResidualField (I := I) (M := M) g₀
-                      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T)
-                  - ricciContractionRemainderField (I := I) (M := M) g₀
-                      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T))) T
-          + operatorFieldApply (I := I) (M := M) g₀ 4 2
-              (curvatureActionKernelCoeffField (I := I) (M := M) g₀
-                (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
-                (ccTensorUnitValueSection (I := I) (M := M) g₀ T)
-                (ccTensorUnitValueSection_contMDiff (I := I) (M := M) g₀ T)
-                (Equiv.swap (0 : Fin 4) 2) (Equiv.swap (1 : Fin 4) 3)
-                (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3) 1)
-              (iteratedCovGrad (I := I) g₀ 0 2 2 (s • T)) by
-      have h2 : operatorFieldApply (I := I) (M := M) g₀ 2 2
-            (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀
-              (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)) T
-          - operatorFieldApply (I := I) (M := M) g₀ 2 2
-              (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀) T =
-          (2 : ℝ) • ((1 / 2 : ℝ) •
-            (operatorFieldApply (I := I) (M := M) g₀ 2 2
-                (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)) T
-              - operatorFieldApply (I := I) (M := M) g₀ 2 2
-                  (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀) T)) := by
-        rw [smul_smul, show (2 : ℝ) * (1 / 2) = 1 by norm_num, one_smul]
-      rw [hfold, iteratedCovGrad_smul_real, operatorFieldApplication_smul_right, smul_add, smul_smul] at h2
-      rw [sub_eq_iff_eq_add] at h2
-      rw [h2]
-      abel
+    rw [hfam]
+    apply palatini_operator_identity_of_half_sub (s := s)
     have hprim :=
       ricci_curvature_coefficient_difference_apply_eq_residual_add_hessian
         (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T) htie hPsymm T
     rw [operatorFieldApplication_add_left, operatorFieldApplication_sub_left, operatorFieldApplication_add_left,
-      coeffOpApply_slotSwapField_eq_apply_of_symm (I := I) (M := M) g₀ _ T hTsymm] at hprim
+      coeffOpApply_slotSwapField_eq_apply_of_symm (I := I) (M := M) g₀ _ T hTsymm,
+      iteratedCovGrad_smul_real] at hprim
     rw [operatorFieldApplication_add_left, operatorFieldApplication_sub_left, operatorFieldApplication_add_left]
     exact hprim
   · intro s hs x
@@ -433,43 +466,25 @@ theorem exists_riemannPalatini_decomposition_identity_with_bounds
     have hB0 := hKB0 x
     beta_reduce
     rw [Real.sq_sqrt hΛSQ_nn]
-    simp only [SmoothCcTensor.toSection_add, SmoothCcTensor.toSection_sub,
-      SmoothCcTensor.toSection_smul, ContMDiffSection.coe_add, ContMDiffSection.coe_sub,
-      ContMDiffSection.coe_smul, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
-    exact palatini_fiber_combination_le g₀ x _ _ _ _ _ _ hRm hQ hB hB0 hS hF
+    exact palatini_field_fiber_combination_le g₀ x _ _ _ _ _ _ hRm hQ hB hB0 hS hF
   · intro i s hs
     have hQ := hwinQ T hδ_le hδ hδZ hball i s hs
     have hD := hwinB T hδ_le hδ hδZ hball i s hs
     have hS := hwinS T hδ_le hδ hδZ hball i s hs
     have hF := hwinF T hδ_le hδ hδZ hball i s hs
     beta_reduce
-    rw [iteratedCovGrad_add, iteratedCovGrad_smul_real, iteratedCovGrad_add,
-      iteratedCovGrad_sub, iteratedCovGrad_add, iteratedCovGrad_smul_real]
     set jc := iteratedCovGrad (I := I) g₀ 2 2 i
       (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀) with hjc_def
-    set jq := iteratedCovGrad (I := I) g₀ 2 2 i
-      (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀
-        (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)) with hjq_def
-    set jd := iteratedCovGrad (I := I) g₀ 2 2 i
-      (ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
-        - ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀ g₀) with hjd_def
-    set js := iteratedCovGrad (I := I) g₀ 2 2 i
-      (ricciCovariantTermSharpGradKoszulResidualField (I := I) (M := M) g₀
-        (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T)) with hjs_def
-    set jr := iteratedCovGrad (I := I) g₀ 2 2 i
-      (ricciContractionRemainderField (I := I) (M := M) g₀
-        (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T)) with hjr_def
     have hW1 : (1 : ℝ) ≤ 1 + ∑ j ∈ Finset.range (i + 2),
         ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 := by
       have hsum : (0 : ℝ) ≤ ∑ j ∈ Finset.range (i + 2),
           ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 :=
         Finset.sum_nonneg (fun j _ => sq_nonneg _)
-      linarith only [hsum]
+      exact le_add_of_nonneg_right hsum
     have hcW : ‖jc‖ ^ 2 ≤ ‖jc‖ ^ 2 * (1 + ∑ j ∈ Finset.range (i + 2),
         ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2) :=
       le_mul_of_one_le_right (sq_nonneg _) hW1
-    exact palatini_jet_combination_le g₀ jc jq jd js jr hQ hD hS hF hcW
+    exact palatini_iterated_jet_combination_le g₀ i _ _ _ _ _ hQ hD hS hF hcW
 omit [BoundarylessManifold I M] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem riemannPalatiniDecompositionC2Family_riemannianFiberNormSq_le

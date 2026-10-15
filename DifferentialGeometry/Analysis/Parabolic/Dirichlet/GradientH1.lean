@@ -67,13 +67,15 @@ theorem IsWeakEvolutionSolution.exists_lp_h1_gradient_chartPullback_mul
     exists_open_between_and_isCompact_closure hηc.isCompact hΩ hηs
   have hsub : Ω₀ ⊆ Ω := subset_closure.trans hΩ₀Ω
   have hΩ₀s := hΩ₀Ω.trans (subset_closure.trans hΩs)
-  let uμ := ((Lp.memLp u).mono_measure hμle).toLp u
-  let A := dirichletLocalWeakPartialLp q α hΩ₀ hΩ₀c hΩ₀s k
-  let B := dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k
-  let P := A.compLpL 2 μ uμ
-  choose dv hdv using hu.exists_ae_hasWeakPartialDeriv_localWeakPartial_on hXcont hacont
-    α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω
-  let W := fun i => dv k i
+  let uμ : Lp (H1ComplDirichlet q) 2 μ :=
+    ((Lp.memLp u).mono_measure hμle).toLp u
+  let A : H1ComplDirichlet q →L[ℝ] Lp ℝ 2 (volume.restrict Ω₀) :=
+    dirichletLocalWeakPartialLp q α hΩ₀ hΩ₀c hΩ₀s k
+  let B : H1ComplDirichlet q →L[ℝ] Lp ℝ 2 (volume.restrict Ω) :=
+    dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k
+  let P : Lp (Lp ℝ 2 (volume.restrict Ω₀)) 2 μ := A.compLpL 2 μ uμ
+  choose W hW using hu.exists_ae_hasWeakPartialDeriv_localWeakPartial_on hXcont hacont
+    α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω k
   have hPae : ∀ᵐ t ∂μ, (P t : EuStd → ℝ) =ᵐ[volume.restrict Ω₀]
       (A (u t) : EuStd → ℝ) :=
     ((A.coeFn_compLpL uμ).and
@@ -94,7 +96,7 @@ theorem IsWeakEvolutionSolution.exists_lp_h1_gradient_chartPullback_mul
     exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ₀ ho hi hLo hLi
   have hweak : ∀ i, ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv i (fun z => W i (t,z)) (P t) Ω₀ := by
     intro i
-    exact ((hdv k i).and hPae).mono fun t ht =>
+    exact ((hW i).and hPae).mono fun t ht =>
       DifferentialGeometry.Analysis.Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae
         hΩ₀ i ((hgrad t).trans ht.2.symm) ht.1
   obtain ⟨v, hv⟩ := exists_lp_h1ComplDirichlet_chartPullback_mul_of_weak_partials

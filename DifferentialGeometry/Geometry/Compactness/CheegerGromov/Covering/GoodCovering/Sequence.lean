@@ -504,6 +504,39 @@ theorem NetLimitData.nesting (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     nlinarith [mul_pos (lt_of_lt_of_le zero_lt_one (hE1ge1.trans hE12)) hlamβpos]
 
 
+private theorem inter_count_radius_bound {d a b x y r e : Real}
+    (hd : d < 5 * a + 5 * b) (ha : a / 2 ≤ x) (hb : b / 2 ≤ y)
+    (hy : y ≤ e * x) (hx : x ≤ e * r) (he : 1 ≤ e) (hr : 0 ≤ r) :
+    d ≤ 50 * (e * e) * r := by
+  have he0 : 0 ≤ e := zero_le_one.trans he
+  have her : e * r ≤ (e * e) * r := by
+    have hee : e ≤ e * e := by
+      simpa only [mul_one] using mul_le_mul_of_nonneg_left he he0
+    exact mul_le_mul_of_nonneg_right hee hr
+  have ha' : a ≤ 2 * ((e * e) * r) := by
+    calc
+      a ≤ x * 2 := (div_le_iff₀ (by norm_num : (0 : Real) < 2)).mp ha
+      _ ≤ (e * r) * 2 := mul_le_mul_of_nonneg_right hx (by norm_num)
+      _ ≤ ((e * e) * r) * 2 := mul_le_mul_of_nonneg_right her (by norm_num)
+      _ = 2 * ((e * e) * r) := mul_comm _ _
+  have hb' : b ≤ 2 * ((e * e) * r) := by
+    calc
+      b ≤ y * 2 := (div_le_iff₀ (by norm_num : (0 : Real) < 2)).mp hb
+      _ ≤ (e * x) * 2 := mul_le_mul_of_nonneg_right hy (by norm_num)
+      _ ≤ (e * (e * r)) * 2 :=
+        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hx he0) (by norm_num)
+      _ = 2 * ((e * e) * r) := by ring
+  have he2r : 0 ≤ (e * e) * r := mul_nonneg (mul_nonneg he0 he0) hr
+  calc
+    d ≤ 5 * a + 5 * b := hd.le
+    _ ≤ 5 * (2 * ((e * e) * r)) + 5 * (2 * ((e * e) * r)) :=
+      add_le_add (mul_le_mul_of_nonneg_left ha' (by norm_num))
+        (mul_le_mul_of_nonneg_left hb' (by norm_num))
+    _ = 20 * ((e * e) * r) := by ring
+    _ ≤ 50 * ((e * e) * r) := mul_le_mul_of_nonneg_right (by norm_num) he2r
+    _ = 50 * (e * e) * r := (mul_assoc _ _ _).symm
+
+
 theorem NetLimitData.inter_count (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     (hD : 0 < D) (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
     (L : NetLimitData hd D P) (hre : hd.RealizesDistance) (pb : hd.PackingBound D)
@@ -532,7 +565,8 @@ theorem NetLimitData.inter_count (hd : InjectivityRadiusDecay (I := I) X) {D : R
   have hlam0pos : 0 < lam0 := hd.lambda_pos hD 0
   have hE1ge1 : (1 : Real) ≤ Real.exp (hd.C * (10 * lam0)) := by
     rw [show (1 : Real) = Real.exp 0 from Real.exp_zero.symm]
-    exact Real.exp_le_exp.mpr (mul_nonneg hd.C_nonneg (by linarith only [hlam0pos]))
+    exact Real.exp_le_exp.mpr
+      (mul_nonneg hd.C_nonneg (mul_nonneg (by norm_num) hlam0pos.le))
   have hEmul : Real.exp (hd.C * (10 * lam0)) * Real.exp (hd.C * (10 * lam0)) =
       Real.exp (hd.C * (20 * lam0)) := by
     rw [← Real.exp_add]
@@ -550,10 +584,22 @@ theorem NetLimitData.inter_count (hd : InjectivityRadiusDecay (I := I) X) {D : R
     refine ⟨y', hy', ?_⟩
     have ht := dist_triangle y' w xα
     rw [dist_comm w y'] at hwy
-    linarith only [ht, hwx, hwy]
+    calc
+      dist y' xα ≤ dist y' w + dist w xα := ht
+      _ < 5 * L.lamInf β + 5 * L.lamInf α := add_lt_add hwy hwx
+      _ = 5 * L.lamInf α + 5 * L.lamInf β := add_comm _ _
   have : Nonempty ((X.obj (L.φ k)).M) := ⟨(X.obj (L.φ k)).basepoint⟩
   choose! yf hyf hyd using hJdata
   have hα0 : L.lamInf α ≤ lam0 := hd.lambda_antitone hD (L.rInf_mem α).1
+  have hyd0 : ∀ β ∈ J, dist (yf β) xα ≤ 10 * lam0 := by
+    intro β hβ
+    calc
+      dist (yf β) xα ≤ 5 * L.lamInf α + 5 * L.lamInf β := (hyd β hβ).le
+      _ ≤ 5 * lam0 + 5 * lam0 :=
+        add_le_add (mul_le_mul_of_nonneg_left hα0 (by norm_num))
+          (mul_le_mul_of_nonneg_left
+            (hd.lambda_antitone hD (L.rInf_mem β).1) (by norm_num))
+      _ = 10 * lam0 := by ring
   have hrxα : seqRadius hd D P (L.φ k) α = dist xα (X.obj (L.φ k)).basepoint := by
     unfold seqRadius
     exact OrderedNet.netRadius_of_center _ _ _ α hxα'
@@ -563,14 +609,15 @@ theorem NetLimitData.inter_count (hd : InjectivityRadiusDecay (I := I) X) {D : R
     exact h
   have hcap : ∀ β ∈ J, β < pb.A (2 * lam0 * (α : Real) + 10 * lam0) := by
     intro β hβ
-    have hβ0 : L.lamInf β ≤ lam0 := hd.lambda_antitone hD (L.rInf_mem β).1
     have hyβ' : OrderedNet.netCenter (X.obj (L.φ k)).basepoint (hd.lambda D)
         (hd.lambda_continuous D) β = some (yf β) := hyf β hβ
     have hdyO : dist (yf β) (X.obj (L.φ k)).basepoint ≤
         2 * lam0 * (α : Real) + 10 * lam0 := by
-      have ht := dist_triangle (yf β) xα (X.obj (L.φ k)).basepoint
-      have hd1 := hyd β hβ
-      linarith only [ht, hd1, hα0, hβ0, hrkα]
+      calc
+        dist (yf β) (X.obj (L.φ k)).basepoint ≤
+            dist (yf β) xα + dist xα (X.obj (L.φ k)).basepoint := dist_triangle _ _ _
+        _ ≤ 10 * lam0 + 2 * lam0 * (α : Real) := add_le_add (hyd0 β hβ) hrkα
+        _ = 2 * lam0 * (α : Real) + 10 * lam0 := add_comm _ _
     exact OrderedNet.netCenter_index_lt (X.obj (L.φ k)).basepoint
       (hd.lambda_continuous D) (hd.lambda_antitone hD) (fun s => hd.lambda_pos hD s)
       hpack β hyβ' hdyO
@@ -593,12 +640,14 @@ theorem NetLimitData.inter_count (hd : InjectivityRadiusDecay (I := I) X) {D : R
         (hd.lambda_continuous D) (max (b : Nat) (c : Nat)) :=
       (OrderedNet.netList_prefix _ _ _ (le_max_right _ _)).subset
         (OrderedNet.netCenter_mem _ _ _ _ hyc)
-    have hβ0 : L.lamInf (b : Nat) ≤ lam0 := hd.lambda_antitone hD (L.rInf_mem _).1
     have hdyO : dist (yf b) (X.obj (L.φ k)).basepoint ≤
         dist xα (X.obj (L.φ k)).basepoint + 10 * lam0 := by
-      have ht := dist_triangle (yf b) xα (X.obj (L.φ k)).basepoint
-      have hd1 := hyd b b.2
-      linarith only [ht, hd1, hα0, hβ0]
+      calc
+        dist (yf b) (X.obj (L.φ k)).basepoint ≤
+            dist (yf b) xα + dist xα (X.obj (L.φ k)).basepoint := dist_triangle _ _ _
+        _ ≤ 10 * lam0 + dist xα (X.obj (L.φ k)).basepoint :=
+          add_le_add (hyd0 b b.2) le_rfl
+        _ = dist xα (X.obj (L.φ k)).basepoint + 10 * lam0 := add_comm _ _
     exact OrderedNet.netList_separated (X.obj (L.φ k)).basepoint
       (hd.lambda_continuous D) (hd.lambda_antitone hD) (fun s => hd.lambda_pos hD s)
       (max (b : Nat) (c : Nat)) hmb hmc hne hdyO
@@ -607,7 +656,6 @@ theorem NetLimitData.inter_count (hd : InjectivityRadiusDecay (I := I) X) {D : R
         hd.lambda D (dist xα (X.obj (L.φ k)).basepoint + 10 * lam0) := by
     intro b
     have hβJ := b.2
-    have hβ0 : L.lamInf (b : Nat) ≤ lam0 := hd.lambda_antitone hD (L.rInf_mem _).1
     have hyβ' : OrderedNet.netCenter (X.obj (L.φ k)).basepoint (hd.lambda D)
         (hd.lambda_continuous D) (b : Nat) = some (yf b) := hyf b hβJ
     have hrβ : seqRadius hd D P (L.φ k) (b : Nat) =
@@ -625,54 +673,25 @@ theorem NetLimitData.inter_count (hd : InjectivityRadiusDecay (I := I) X) {D : R
     have hd1 := hyd b hβJ
     have hgapβ : dist xα (X.obj (L.φ k)).basepoint -
         dist (yf b) (X.obj (L.φ k)).basepoint ≤ 10 * lam0 := by
-      have ht := dist_triangle xα (yf b) (X.obj (L.φ k)).basepoint
-      rw [dist_comm xα (yf b)] at ht
-      linarith only [ht, hd1, hα0, hβ0]
+      apply sub_le_iff_le_add.mpr
+      calc
+        dist xα (X.obj (L.φ k)).basepoint ≤
+            dist xα (yf b) + dist (yf b) (X.obj (L.φ k)).basepoint := dist_triangle _ _ _
+        _ ≤ 10 * lam0 + dist (yf b) (X.obj (L.φ k)).basepoint :=
+          add_le_add (by simpa only [dist_comm] using hyd0 b hβJ) le_rfl
     have hlamβk : hd.lambda D (dist (yf b) (X.obj (L.φ k)).basepoint) ≤
         Real.exp (hd.C * (10 * lam0)) *
           hd.lambda D (dist xα (X.obj (L.φ k)).basepoint) :=
       hd.lambda_exp_le hD hgapβ
     have hgapR : (dist xα (X.obj (L.φ k)).basepoint + 10 * lam0) -
-        dist xα (X.obj (L.φ k)).basepoint ≤ 10 * lam0 := by linarith only []
+        dist xα (X.obj (L.φ k)).basepoint ≤ 10 * lam0 := (add_sub_cancel_left _ _).le
     have hlamRk : hd.lambda D (dist xα (X.obj (L.φ k)).basepoint) ≤
         Real.exp (hd.C * (10 * lam0)) *
           hd.lambda D (dist xα (X.obj (L.φ k)).basepoint + 10 * lam0) :=
       hd.lambda_exp_le hD hgapR
-    set E1 := Real.exp (hd.C * (10 * lam0)) with hE1d
-    set lkα := hd.lambda D (dist xα (X.obj (L.φ k)).basepoint) with hlkαd
-    set lkβ := hd.lambda D (dist (yf b) (X.obj (L.φ k)).basepoint) with hlkβd
-    set lRk := hd.lambda D (dist xα (X.obj (L.φ k)).basepoint + 10 * lam0) with hlRkd
-    have hlkαpos : 0 < lkα := hd.lambda_pos hD _
-    have hlRkpos : 0 < lRk := hd.lambda_pos hD _
-    have h1 : L.lamInf (b : Nat) ≤ 2 * lkβ := by linarith only [hwβ.1]
-    have h2 : L.lamInf (b : Nat) ≤ 2 * E1 * lkα := by
-      linarith only [h1, hlamβk]
-    have h3 : lkα ≤ 2 * L.lamInf α := hwα.2
-    have h4 : L.lamInf α ≤ 2 * lkα := by linarith only [hwα.1]
-    have h5 : dist (yf b) xα < 25 * E1 * L.lamInf α := by
-      have hβa : L.lamInf (b : Nat) ≤ 4 * E1 * L.lamInf α := by
-        calc
-          L.lamInf (b : Nat) ≤ 2 * E1 * lkα := h2
-          _ ≤ 2 * E1 * (2 * L.lamInf α) :=
-            mul_le_mul_of_nonneg_left h3
-              (mul_nonneg (by norm_num) (le_trans zero_le_one hE1ge1))
-          _ = 4 * E1 * L.lamInf α := by ring
-      have hαa : L.lamInf α ≤ E1 * L.lamInf α := by
-        calc
-          L.lamInf α = 1 * L.lamInf α := (one_mul _).symm
-          _ ≤ E1 * L.lamInf α :=
-            mul_le_mul_of_nonneg_right hE1ge1 (hd.lambda_pos hD (L.rInf α)).le
-      linarith only [hd1, hβa, hαa]
-    have h6 : L.lamInf α ≤ 2 * E1 * lRk := by
-      linarith only [h4, hlamRk]
-    have h7 : (25 : Real) * E1 * L.lamInf α ≤ 50 * (E1 * E1) * lRk := by
-      calc
-        (25 : Real) * E1 * L.lamInf α ≤ (25 * E1) * (2 * E1 * lRk) :=
-          mul_le_mul_of_nonneg_left h6
-            (mul_nonneg (by norm_num) (le_trans zero_le_one hE1ge1))
-        _ = 50 * (E1 * E1) * lRk := by ring
     rw [← hEmul]
-    exact le_of_lt (lt_of_lt_of_le h5 h7)
+    exact inter_count_radius_bound hd1 hwα.1 hwβ.1 hlamβk hlamRk hE1ge1
+      (hd.lambda_pos hD _).le
   have hr0 : 0 < hd.lambda D (dist xα (X.obj (L.φ k)).basepoint + 10 * lam0) :=
     hd.lambda_pos hD _
   have hcapr :
@@ -680,7 +699,7 @@ theorem NetLimitData.inter_count (hd : InjectivityRadiusDecay (I := I) X) {D : R
           hd.lambda D (dist xα (X.obj (L.φ k)).basepoint + 10 * lam0) ≤ vc.r0 := by
     have hdist0 : (0 : Real) ≤ dist xα (X.obj (L.φ k)).basepoint := dist_nonneg
     have harg : (0 : Real) ≤ dist xα (X.obj (L.φ k)).basepoint + 10 * lam0 := by
-      linarith only [hdist0, hlam0pos.le]
+      exact add_nonneg hdist0 (mul_nonneg (by norm_num) hlam0pos.le)
     have hrle0 : hd.lambda D (dist xα (X.obj (L.φ k)).basepoint + 10 * lam0) ≤ lam0 := by
       rw [hlam0def]
       exact hd.lambda_antitone hD harg

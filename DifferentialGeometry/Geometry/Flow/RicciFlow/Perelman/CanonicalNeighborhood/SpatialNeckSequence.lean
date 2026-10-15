@@ -48,6 +48,83 @@ private theorem sequence_gap_gt_six_fifths_step_sum
     linarith only [hc, hjstep, hmiddle, hpos i, hpos j, (hspacing i).1,
       hstep i, hstep (i + 1), hstep j]
 
+private theorem step_lt_remaining_length {eps Q gap : ℝ}
+    (heps : 0 < eps) (hQ : 0 < Q) (hgap : 0 < gap)
+    (hquant : (eps⁻¹) ^ 2 ≤ Q * gap ^ 2) :
+    (eps⁻¹ / 40) / Real.sqrt Q < gap := by
+  have hsep : eps⁻¹ ≤ Real.sqrt Q * gap := by
+    apply (sq_le_sq₀ (inv_pos.mpr heps).le
+      (mul_nonneg (Real.sqrt_nonneg Q) hgap.le)).mp
+    simpa only [mul_pow, Real.sq_sqrt hQ.le] using hquant
+  apply (div_lt_iff₀ (Real.sqrt_pos.mpr hQ)).mpr
+  linarith only [hsep, inv_pos.mpr heps]
+
+private theorem slab_step_numerator_lt {eps : ℝ}
+    (heps : 0 < eps) (hsmall : eps < 1 / 1000000) :
+    eps⁻¹ / 40 < (eps⁻¹ / 10) * Real.sqrt (1 - eps) := by
+  have hi : 0 < eps⁻¹ := inv_pos.mpr heps
+  have hsqrt : 1 / 2 < Real.sqrt (1 - eps) := by
+    apply (sq_lt_sq₀ (by norm_num : (0 : ℝ) ≤ 1 / 2)
+      (Real.sqrt_nonneg (1 - eps))).mp
+    rw [Real.sq_sqrt (by linarith only [hsmall] : 0 ≤ 1 - eps)]
+    norm_num
+    linarith only [hsmall]
+  linarith only [hi,
+    mul_lt_mul_of_pos_left hsqrt (by positivity : 0 < eps⁻¹ / 10)]
+
+private theorem scalar_sqrt_comparable_of_ratio {eps Q R : ℝ}
+    (hsmall : eps < 1 / 1000000) (hQ : 0 < Q) (hR : 0 < R)
+    (hratio : |R / Q - 1| ≤ 4323 * eps) :
+    Real.sqrt Q ≤ 2 * Real.sqrt R ∧ Real.sqrt R ≤ 2 * Real.sqrt Q := by
+  have hQR : Q ≤ 4 * R := by
+    have hh : (1 : ℝ) / 2 ≤ R / Q := by
+      linarith only [hsmall, (abs_le.mp hratio).1]
+    have hh' := (le_div_iff₀ hQ).mp hh
+    linarith only [hh', hR]
+  have hRQ : R ≤ 4 * Q := by
+    apply (div_le_iff₀ hQ).mp
+    linarith only [hsmall, (abs_le.mp hratio).2]
+  exact ⟨sqrt_le_two_mul_sqrt_of_le_four_mul hQ.le hR.le hQR,
+    sqrt_le_two_mul_sqrt_of_le_four_mul hR.le hQ.le hRQ⟩
+
+private theorem annulus_radius_numerator_bounds {eps : ℝ}
+    (heps : 0 < eps) (hsmall : eps < 1 / 1000000) :
+    eps⁻¹ / 40 + 14 < (eps⁻¹ / 36) * Real.sqrt (1 - eps) ∧
+    (eps⁻¹ / 36 + 6) * Real.sqrt (1 + eps) ≤ 3 * eps⁻¹ / 100 ∧
+    (eps⁻¹ / 36) * Real.sqrt (1 + eps) + 14 ≤ 3 * eps⁻¹ / 100 := by
+  have hi : (1000000 : ℝ) < eps⁻¹ := (lt_inv_comm₀ (by norm_num) heps).mpr
+    (by simpa only [one_div] using hsmall)
+  have hm : 99 / 100 ≤ Real.sqrt (1 - eps) := by
+    apply (sq_le_sq₀ (by norm_num : (0 : ℝ) ≤ 99 / 100)
+      (Real.sqrt_nonneg (1 - eps))).mp
+    rw [Real.sq_sqrt (by linarith only [hsmall] : 0 ≤ 1 - eps)]
+    norm_num
+    linarith only [hsmall]
+  have hp : Real.sqrt (1 + eps) ≤ 101 / 100 := by
+    apply (sq_le_sq₀ (Real.sqrt_nonneg (1 + eps))
+      (by norm_num : (0 : ℝ) ≤ 101 / 100)).mp
+    rw [Real.sq_sqrt (by linarith only [heps] : 0 ≤ 1 + eps)]
+    norm_num
+    linarith only [hsmall]
+  refine ⟨?_, ?_, ?_⟩
+  · linarith only [hi,
+      mul_le_mul_of_nonneg_left hm (by linarith only [hi] : 0 ≤ eps⁻¹ / 36)]
+  · linarith only [hi,
+      mul_le_mul_of_nonneg_left hp (by linarith only [hi] : 0 ≤ eps⁻¹ / 36 + 6)]
+  · linarith only [hi,
+      mul_le_mul_of_nonneg_left hp (by linarith only [hi] : 0 ≤ eps⁻¹ / 36)]
+
+private theorem div_le_two_mul_div_of_le_two_mul {c x y : ℝ}
+    (hc : 0 ≤ c) (hx : 0 < x) (hy : 0 < y) (hxy : y ≤ 2 * x) :
+    c / x ≤ (2 * c) / y := by
+  apply (div_le_div_iff₀ hx hy).mpr
+  linarith only [mul_le_mul_of_nonneg_left hxy hc]
+
+private theorem six_fifths_mul_step_sum (e x y : ℝ) :
+    6 / 5 * ((e / 40) / x + (e / 40) / y) =
+      (3 * e / 100) / x + (3 * e / 100) / y := by
+  ring
+
 theorem exists_spatialNeck_sequence_along_isometric_curve
     (g : SmoothRiemannianMetric I3 M) {a b eps : ℝ} (hab : a < b)
     (hsmall : eps < 1 / 1000000)
@@ -107,17 +184,8 @@ theorem exists_spatialNeck_sequence_along_isometric_curve
   have hd (t : Ico a b) : 0 < d t :=
     div_pos (div_pos (inv_pos.mpr heps) (by norm_num)) (Real.sqrt_pos.mpr (hQ t))
   have hfit (t : Ico a b) : (t : ℝ) + d t < b := by
-    have hs := Real.sq_sqrt (hQ t).le
-    have hg : 0 < b - t := sub_pos.mpr t.property.2
-    have hsep : eps⁻¹ ≤ Real.sqrt (metricScalarAt g (gamma t)) * (b - t) := by
-      have hh : (eps⁻¹) ^ 2 ≤ (Real.sqrt (metricScalarAt g (gamma t)) * (b - t)) ^ 2 := by
-        rw [mul_pow, hs]
-        exact hquant t
-      exact (sq_le_sq₀ (inv_pos.mpr heps).le
-        (mul_nonneg (Real.sqrt_nonneg _) hg.le)).mp hh
-    have hh : (eps⁻¹ / 40) / Real.sqrt (metricScalarAt g (gamma t)) < b - t := by
-      apply (div_lt_iff₀ (Real.sqrt_pos.mpr (hQ t))).mpr
-      nlinarith only [hsep, inv_pos.mpr heps]
+    have hh := step_lt_remaining_length heps (hQ t)
+      (sub_pos.mpr t.property.2) (hquant t)
     change (t : ℝ) + (eps⁻¹ / 40) / Real.sqrt (metricScalarAt g (gamma t)) < b
     linarith only [hh]
   obtain ⟨s, hs0, hmono, hlim, hstep⟩ :=
@@ -131,12 +199,7 @@ theorem exists_spatialNeck_sequence_along_isometric_curve
     change riemannianEDistOf g (gamma (s n)) (gamma t) < _
     rw [hgamma, edist_dist, Subtype.dist_eq, Real.dist_eq,
       abs_of_nonpos (sub_nonpos.mpr ht0), neg_sub]
-    have hsqrt : 1 / 2 < Real.sqrt (1 - eps) := by
-      have hh := Real.sq_sqrt (by linarith only [hsmall] : 0 ≤ 1 - eps)
-      nlinarith only [hh, hsmall, Real.sqrt_nonneg (1 - eps)]
-    have hnum : eps⁻¹ / 40 < (eps⁻¹ / 10) * Real.sqrt (1 - eps) := by
-      nlinarith only [hi,
-        mul_lt_mul_of_pos_left hsqrt (by positivity : 0 < eps⁻¹ / 10)]
+    have hnum := slab_step_numerator_lt heps hsmall
     have hgap : (t : ℝ) - s n ≤ d (s n) := by linarith only [ht1, hstep n]
     apply (ENNReal.ofReal_lt_ofReal_iff
       (div_pos (mul_pos (by positivity) (Real.sqrt_pos.mpr (by linarith only [hsmall])))
@@ -169,22 +232,7 @@ theorem exists_spatialNeck_sequence_along_isometric_curve
       rw [← hzval]
       exact (nk n).abs_scalar_ratio_sub_one_le
         ⟨hz.1, by linarith only [hi, hz.2.1], by linarith only [hi, hz.2.2]⟩
-    have hQn : metricScalarAt g (gamma (s n)) ≤
-        4 * metricScalarAt g (gamma (s (n + 1))) := by
-      have hh : (1 : ℝ) / 2 ≤ metricScalarAt g (gamma (s (n + 1))) /
-          metricScalarAt g (gamma (s n)) := by
-        linarith only [hsmall, (abs_le.mp hratio).1]
-      have hh' := (le_div_iff₀ (hQ (s n))).mp hh
-      linarith only [hh', hQ (s (n + 1))]
-    have hQnext : metricScalarAt g (gamma (s (n + 1))) ≤
-        4 * metricScalarAt g (gamma (s n)) := by
-      apply (div_le_iff₀ (hQ (s n))).mp
-      linarith only [hsmall, (abs_le.mp hratio).2]
-    constructor
-    · exact sqrt_le_two_mul_sqrt_of_le_four_mul (hQ (s n)).le
-        (hQ (s (n + 1))).le hQn
-    · exact sqrt_le_two_mul_sqrt_of_le_four_mul (hQ (s (n + 1))).le
-        (hQ (s n)).le hQnext
+    exact scalar_sqrt_comparable_of_ratio hsmall (hQ (s n)) (hQ (s (n + 1))) hratio
   refine ⟨s, nk, hs0, hmono, hlim, ?_, hcover, ?_, ?_, ?_⟩
   · intro n
     have hh := hstep n
@@ -220,20 +268,12 @@ theorem exists_spatialNeck_sequence_along_isometric_curve
         (by simpa only [one_div] using hsmall)
       have hdiv : 7 / Real.sqrt (metricScalarAt g (gamma (s (n + 1)))) ≤
           14 / Real.sqrt (metricScalarAt g (gamma (s n))) := by
-        apply (div_le_div_iff₀ (Real.sqrt_pos.mpr (hQ (s (n + 1))))
-          (Real.sqrt_pos.mpr (hQ (s n)))).mpr
-        linarith only [(hscale n).1]
-      have hm : 99 / 100 ≤ Real.sqrt (1 - eps) := by
-        nlinarith only [hsmall,
-          Real.sq_sqrt (by linarith only [hsmall] : 0 ≤ 1 - eps),
-          Real.sqrt_nonneg (1 - eps)]
-      have hp : Real.sqrt (1 + eps) ≤ 101 / 100 := by
-        nlinarith only [hsmall,
-          Real.sq_sqrt (by linarith only [heps] : 0 ≤ 1 + eps),
-          Real.sqrt_nonneg (1 + eps)]
-      have hn : eps⁻¹ / 40 + 14 < (eps⁻¹ / 36) * Real.sqrt (1 - eps) := by
-        nlinarith only [hi,
-          mul_le_mul_of_nonneg_left hm (by linarith only [hi] : 0 ≤ eps⁻¹ / 36)]
+        simpa only [show (2 : ℝ) * 7 = 14 from by norm_num] using
+          div_le_two_mul_div_of_le_two_mul (by norm_num : (0 : ℝ) ≤ 7)
+            (Real.sqrt_pos.mpr (hQ (s (n + 1))))
+            (Real.sqrt_pos.mpr (hQ (s n))) (hscale n).1
+      have hbounds := annulus_radius_numerator_bounds heps hsmall
+      have hn := hbounds.1
       have hnear : riemannianEDistOf g (gamma (s n)) (gamma (s (n + 1))) +
           ENNReal.ofReal (7 / Real.sqrt (metricScalarAt g (gamma (s (n + 1))))) <
           ENNReal.ofReal ((eps⁻¹ / 36) * Real.sqrt (1 - eps) /
@@ -263,36 +303,31 @@ theorem exists_spatialNeck_sequence_along_isometric_curve
       constructor
       · apply hb.1.trans (ENNReal.ofReal_le_ofReal _)
         apply div_le_div_of_nonneg_right _ (Real.sqrt_nonneg _)
-        nlinarith only [hi,
-          mul_le_mul_of_nonneg_left hp (by linarith only [hi] : 0 ≤ eps⁻¹ / 36 + 6)]
+        exact hbounds.2.1
       · apply hb.2.trans (ENNReal.ofReal_le_ofReal _)
         apply (add_le_add le_rfl hdiv).trans
         rw [← add_div]
         apply div_le_div_of_nonneg_right _ (Real.sqrt_nonneg _)
-        nlinarith only [hi,
-          mul_le_mul_of_nonneg_left hp (by linarith only [hi] : 0 ≤ eps⁻¹ / 36)]
+        exact hbounds.2.2
     choose eta Ψ hsource hleft hright hc hf hsub hballs using hannuli
     have hsepAnn : ∀ i j, i + 1 < j →
         Disjoint (Ψ i '' (univ ×ˢ Icc (0 : ℝ) 1))
           (Ψ j '' (univ ×ˢ Icc (0 : ℝ) 1)) := by
       have hspacing (n : ℕ) : d (s n) ≤ 2 * d (s (n + 1)) ∧
           d (s (n + 1)) ≤ 2 * d (s n) := by
-        have hs := hscale n
         have hn := Real.sqrt_pos.mpr (hQ (s n))
         have hn' := Real.sqrt_pos.mpr (hQ (s (n + 1)))
-        have hi : 0 < eps⁻¹ / 40 := by positivity
+        have hi : 0 ≤ eps⁻¹ / 40 := le_of_lt (div_pos (inv_pos.mpr heps) (by norm_num))
         change (eps⁻¹ / 40) / Real.sqrt (metricScalarAt g (gamma (s n))) ≤ _ ∧ _
         constructor
         · change (eps⁻¹ / 40) / Real.sqrt (metricScalarAt g (gamma (s n))) ≤
             2 * ((eps⁻¹ / 40) / Real.sqrt (metricScalarAt g (gamma (s (n + 1)))))
-          rw [← mul_div_assoc]
-          apply (div_le_div_iff₀ hn hn').mpr
-          nlinarith only [mul_le_mul_of_nonneg_left hs.2 hi.le]
+          simpa only [mul_div_assoc] using
+            div_le_two_mul_div_of_le_two_mul hi hn hn' (hscale n).2
         · change (eps⁻¹ / 40) / Real.sqrt (metricScalarAt g (gamma (s (n + 1)))) ≤
             2 * ((eps⁻¹ / 40) / Real.sqrt (metricScalarAt g (gamma (s n))))
-          rw [← mul_div_assoc]
-          apply (div_le_div_iff₀ hn' hn).mpr
-          nlinarith only [mul_le_mul_of_nonneg_left hs.1 hi.le]
+          simpa only [mul_div_assoc] using
+            div_le_two_mul_div_of_le_two_mul hi hn' hn (hscale n).1
       have hfar (i j : ℕ) (hij : i + 1 < j) :
           (6 : ℝ) / 5 * (d (s i) + d (s j)) < (s (j + 1) : ℝ) - s i := by
         exact sequence_gap_gt_six_fifths_step_sum
@@ -318,7 +353,8 @@ theorem exists_spatialNeck_sequence_along_isometric_curve
       have heq : 6 / 5 * ((eps⁻¹ / 40) / Real.sqrt (metricScalarAt g (gamma (s i))) +
         (eps⁻¹ / 40) / Real.sqrt (metricScalarAt g (gamma (s j)))) =
         (3 * eps⁻¹ / 100) / Real.sqrt (metricScalarAt g (gamma (s i))) +
-        (3 * eps⁻¹ / 100) / Real.sqrt (metricScalarAt g (gamma (s j))) := by ring
+        (3 * eps⁻¹ / 100) / Real.sqrt (metricScalarAt g (gamma (s j))) :=
+        six_fifths_mul_step_sum _ _ _
       rw [heq] at hfar'
       exact (not_lt_of_ge hreal) hfar'
     let _ : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp

@@ -213,12 +213,14 @@ theorem interior_edgeBase_eq_EFC
           (Ĉ.toChain.E p)) / Ĉ.toChain.scale p ≤ 4 * Δ} :=
       Or.inr ⟨(Ĉ.toChain.scale_pos x).2, hT⟩
     obtain ⟨hball, hη, ht, -⟩ := Ĉ.toChain.ratio_localization_FDC hΔ k hv hu hV
+    have hΔpos : 0 < Δ := lt_of_lt_of_le (by norm_num) hΔ
+    have h46 : (401 / 100 : ℝ) * Δ < 6 * Δ :=
+      mul_lt_mul_of_pos_right (by norm_num) hΔpos
     have hmk : blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
         (.inr (.inr (.inl k))) (Ĉ.toChain.E x) = ρ k.1 :=
-      Ĉ.gaf05_edge_plateau_G47 k hball (by linarith)
-        (by change L.edge.smoothing x / ρ x < 6 * Δ; linarith)
-    rw [hmk] at hu
-    exact ⟨hxT, k, hmk, hu⟩
+      Ĉ.gaf05_edge_plateau_G47 k hball (lt_trans hη h46) (lt_trans ht h46)
+    exact ⟨hxT, k, hmk,
+      lt_of_lt_of_eq hu (congrArg (fun r : ℝ => 4 * Δ * r) hmk)⟩
   · refine interior_maximal (fun x hx => ?_) Ĉ.isOpen_edgeCandidate_FDC
     obtain ⟨hxT, k, hv, hu⟩ := hx
     have hxT' : EuclideanSpace.proj (0 : Fin 2) (gafHeightVector L.toLocalChartFamily L.zero

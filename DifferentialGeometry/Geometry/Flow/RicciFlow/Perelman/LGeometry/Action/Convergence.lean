@@ -589,6 +589,10 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
   let : T2Space (L.atTime 0).M := (L.atTime 0).t2
   let : IsManifold I ∞ (L.atTime 0).M := (L.atTime 0).smooth
   let : SigmaCompactSpace (L.atTime 0).M := (L.atTime 0).sigmaCompact
+  let : IsManifold I 1 (L.atTime 0).M := by infer_instance
+  let : IsManifold I 3 (L.atTime 0).M := by infer_instance
+  let : TopologicalSpace (TotalSpace E (TangentSpace I : (L.atTime 0).M → Type uE)) :=
+    inferInstance
   let : TopologicalSpace L.M := L.topology
   let : ChartedSpace H L.M := L.charted
   let : T2Space L.M := L.t2
@@ -597,6 +601,24 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
     change IsManifold I ∞ L.M
     infer_instance
   let : SigmaCompactSpace L.M := L.sigmaCompact
+  let : IsManifold I 1 L.M := by infer_instance
+  let : IsManifold I 3 L.M := by infer_instance
+  let : TopologicalSpace (TotalSpace E (TangentSpace I : L.M → Type uE)) :=
+    inferInstance
+  let targetTopology (n : Nat) : TopologicalSpace (X.term (subseq (co.φ n))).M :=
+    (X.term (subseq (co.φ n))).topology
+  let targetCharted (n : Nat) : ChartedSpace H (X.term (subseq (co.φ n))).M :=
+    (X.term (subseq (co.φ n))).charted
+  let targetSmooth (n : Nat) : IsManifold I ∞ (X.term (subseq (co.φ n))).M :=
+    (X.term (subseq (co.φ n))).smooth
+  let targetSmoothOne (n : Nat) : IsManifold I 1 (X.term (subseq (co.φ n))).M := by
+    infer_instance
+  let targetSmoothThree (n : Nat) : IsManifold I 3 (X.term (subseq (co.φ n))).M := by
+    infer_instance
+  let targetBundleTopology (n : Nat) :
+      TopologicalSpace (TotalSpace E
+        (TangentSpace I : (X.term (subseq (co.φ n))).M → Type uE)) :=
+    inferInstance
   let Q : Set L.M := (extChartAt I p).symm '' K
   have hQc : IsCompact Q :=
     hKc.image_of_continuousOn ((continuousOn_extChartAt_symm p).mono hKChart)
@@ -730,10 +752,9 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
     curve_cont_local I p alphaLim uLim hab hLimChart hLimRep
   have hKinRaw := FlowMetricConvergenceData.integral_inner_chartGramOp_le_liminf (I := I) (X := X)
     Phi R bf hSrc hTgt beta psi co hTime p hLen tau hTauCont hTau
-    hKc hKChart u uLim (by simpa only [len] using huK)
-    huLimK (by simpa only [len] using hu) (by simpa only [len] using hdu)
+    hKc hKChart u uLim huK huLimK hu hdu
   have hKinRaw' : kinLimChart ≤ liminf kinChart atTop := by
-    simpa only [kinLimChart, kinChart, GInf, GSeq, tau, len] using hKinRaw
+    exact hKinRaw
   have hLimMetric : kinLim = kinLimChart := by
     have hMetricEq : (∫ s in a..b, (1 / 2 : Real) *
         (L.S.base.metric (T - s ^ 2)).inner (alphaLim s)
@@ -751,11 +772,9 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
       rfl
     dsimp only [kinLim]
     rw [hMetricEq]
-    convert
-      (integral_mul_inner_mfderiv_eq_integral_chartGramOp_of_timeH1
-        GInf (fun s ↦ T - s ^ 2) (fun _ => (1 / 2 : ℝ))
-        alphaLim p a b hab uLim hLimChart hLimRep) using 1
-    rfl
+    exact integral_mul_inner_mfderiv_eq_integral_chartGramOp_of_timeH1
+      GInf (fun s ↦ T - s ^ 2) (fun _ => (1 / 2 : ℝ))
+      alphaLim p a b hab uLim hLimChart hLimRep
   obtain ⟨kGrow, hkGrow⟩ := bf.grow_cover Q hQc
   have hGrow : ∀ᶠ n in atTop,
       ∀ s : Icc a b, alpha n s.1 ∈ bf.grow (co.φ n) := by
@@ -775,6 +794,9 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
       sourceDomSmooth (I := I) Phi (co.φ n)
     let : SigmaCompactSpace (SourceDomain (I := I) Phi (co.φ n)) :=
       sourceDomSigmaOf (I := I) Phi (co.φ n) (hSrc (co.φ n))
+    let : TopologicalSpace (TotalSpace E
+        (TangentSpace I : SourceDomain (I := I) Phi (co.φ n) → Type uE)) :=
+      inferInstance
     let : TopologicalSpace (X.term (subseq (co.φ n))).M :=
       (X.term (subseq (co.φ n))).topology
     let : ChartedSpace H (X.term (subseq (co.φ n))).M :=
@@ -842,23 +864,10 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
             ((X.term (subseq (co.φ n))).S.base.metric (T - (r + a) ^ 2)).inner
               (mapped n (r + a)) (lVelocity (I := I) (mapped n) (r + a))
               (lVelocity (I := I) (mapped n) (r + a)) := by
-        simpa only [GSeq, mapped, MetricConnectionFamily.restrict_metric,
-          lcMetricFamily, SolutionOn.family_metric] using hExt'.trans hMap
-      have hChartR' :
-          inner Real
-              (((1 / 2 : Real) • chartGramOp (I := I) (GSeq n) p
-                ((fun s ↦ T - s ^ 2) (a + r), (u n).toFun r)) ((u n).deriv r))
-              ((u n).deriv r) =
-            (1 / 2 : Real) *
-              ((GSeq n).metric (T - (r + a) ^ 2)).inner
-                (alpha n (r + a)) (lVelocity (I := I) (alpha n) (r + a))
-                (lVelocity (I := I) (alpha n) (r + a)) := by
-        rw [add_comm r a]
-        convert (congrArg (fun x : ℝ => (1 / 2 : ℝ) * x) hChartR) using 1 <;>
-          first | rfl | simp only [smul_apply, real_inner_smul_left]
-      simpa only [tau, smul_apply, real_inner_smul_left,
-        Function.comp_apply] using
-        hChartR'.trans (congrArg ((1 / 2 : Real) * ·) hPhys)
+        exact hExt'.trans hMap
+      dsimp only [tau]
+      rw [add_comm a r] at hChartR ⊢
+      exact congrArg ((1 / 2 : Real) * ·) (hChartR.trans hPhys)
     have hInt : kinChart n =
         ∫ r in (0 : Real)..len, (1 / 2 : Real) *
           ((X.term (subseq (co.φ n))).S.base.metric (T - (r + a) ^ 2)).inner
@@ -933,7 +942,7 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
     rfl
   have hScalar : TendstoUniformly scalarSeq scalarLim atTop := by
     rw [← hScalarEq]
-    simpa only [scalarSeq, mapped, Function.comp_apply] using hScalarRaw
+    exact hScalarRaw
   let F : Nat → Real → Real := fun n s ↦
     let : TopologicalSpace (X.term (subseq (co.φ n))).M :=
       (X.term (subseq (co.φ n))).topology
@@ -982,9 +991,8 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
     have hSource : MapsTo (alpha n) (Icc a b) (Phi.source (co.φ n)) :=
       fun s hs ↦ bf.grow_subset (co.φ n) (hn ⟨s, hs⟩)
     have hMapCont : ContinuousOn (mapped n) (Icc a b) := by
-      convert (Phi.partialDiffeomorph (co.φ n)).contMDiffOn_toFun.continuousOn.comp
-        (hAlphaCont n) hSource using 1
-      rfl
+      exact (Phi.partialDiffeomorph (co.φ n)).contMDiffOn_toFun.continuousOn.comp
+        (hAlphaCont n) hSource
     have hPair : ContinuousOn (fun s : Real ↦ (T - s ^ 2, mapped n s))
         (Icc a b) :=
       (continuous_const.sub (continuous_id.pow 2)).continuousOn.prodMk
@@ -999,7 +1007,7 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
       simpa only [Function.comp_def] using
         (X.term (subseq (co.φ n))).isSolution.scalarCont.comp hPair hMaps
     have hCont : ContinuousOn (F n) (Icc a b) := by
-      convert (continuous_const.mul (continuous_id.pow 2)).continuousOn.mul hScCont using 1 <;> rfl
+      exact (continuous_const.mul (continuous_id.pow 2)).continuousOn.mul hScCont
     simpa only [uIoc_of_le hab, F, mapped] using
       (hCont.mono Ioc_subset_Icc_self).aestronglyMeasurable measurableSet_Ioc
   obtain ⟨cSc, hcSc⟩ := isCompact_Icc.bddAbove_image hScalarLimCont.norm
@@ -1072,9 +1080,8 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
     have hSource : MapsTo (alpha n) (Icc a b) (Phi.source (co.φ n)) :=
       fun s hs ↦ bf.grow_subset (co.φ n) (hn ⟨s, hs⟩)
     have hMapCont : ContinuousOn (mapped n) (Icc a b) := by
-      convert (Phi.partialDiffeomorph (co.φ n)).contMDiffOn_toFun.continuousOn.comp
-        (hAlphaCont n) hSource using 1
-      rfl
+      exact (Phi.partialDiffeomorph (co.φ n)).contMDiffOn_toFun.continuousOn.comp
+        (hAlphaCont n) hSource
     have hSc : ScalarSTContOn (I := I)
         (M := (X.term (subseq (co.φ n))).M)
         (X.term (subseq (co.φ n))).S :=
@@ -1089,8 +1096,7 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
             (mapped n s) (lVelocity (I := I) (mapped n) s)
             (lVelocity (I := I) (mapped n) s)) volume a b := by
       exact hkin.2
-    simpa only [act, kin, pot, lRegularizedAction, lRegularizedLagrangian] using
-      intervalIntegral.integral_add hKinInt hPotInt
+    exact intervalIntegral.integral_add hKinInt hPotInt
   have hKinNonneg : ∀ n, 0 ≤ kin n := by
     intro n
     let : TopologicalSpace (X.term (subseq (co.φ n))).M :=
@@ -1131,11 +1137,10 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
         (fun n (r : Icc (0 : ℝ) len) =>
           chartGramOp (I := I) (GSeq n) p (tau r.1, (u n).toFun r.1))
         (fun r => chartGramOp (I := I) GInf p (tau r.1, uLim.toFun r.1)) atTop := by
-      simpa only [GSeq, GInf] using
-        (co.tendstoUniformly_chartGramOp Phi R bf hSrc hTgt beta psi p hKChart hKc hGInfCont
-          (tau := fun r : Icc (0 : ℝ) len => tau r.1)
-          (u := fun n r => (u n).toFun r.1) (uLim := fun r => uLim.toFun r.1)
-          (fun r => hTau r.2) (Eventually.of_forall huK) huLimK hu)
+      exact co.tendstoUniformly_chartGramOp Phi R bf hSrc hTgt beta psi p hKChart hKc hGInfCont
+        (tau := fun r : Icc (0 : ℝ) len => tau r.1)
+        (u := fun n r => (u n).toFun r.1) (uLim := fun r => uLim.toFun r.1)
+        (fun r => hTau r.2) (Eventually.of_forall huK) huLimK hu
     have hconv : TendstoUniformlyOn A ALim atTop (Icc (0 : ℝ) len) := by
       rw [tendstoUniformlyOn_iff_tendstoUniformly_comp_coe]
       simpa only [A, ALim, Function.comp_def] using
@@ -1169,8 +1174,7 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
     intervalIntegrable_lKinetic_of_chartH1 L.S L.isSolution.smoothMetric T alphaLim p a b hab uLim
       hLimChart hLimRep (fun s hs ↦ hReg (hBack hs))
   have hLimSplit : lRegularizedAction L.S T alphaLim a b = kinLim + potLim := by
-    simpa only [lRegularizedAction, lRegularizedLagrangian, kinLim, potLim] using
-      intervalIntegral.integral_add hKinLimInt hPotLimInt
+    exact intervalIntegral.integral_add hKinLimInt hPotLimInt
   change lRegularizedAction L.S T alphaLim a b ≤ liminf act atTop
   rw [hLimSplit]
   exact hSum

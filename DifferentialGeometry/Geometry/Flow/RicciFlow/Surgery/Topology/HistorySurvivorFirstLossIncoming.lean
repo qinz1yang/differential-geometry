@@ -43,19 +43,17 @@ theorem exists_first_event_incoming_chart_of_frequently_scalar_le_after_survival
             (H.backwardSurvivorTerminalFaceMap first i hf (Ξ x)).val y := by
   obtain ⟨i, hf, hl, hpast, Φ, hΦ, hbirth, x, hx⟩ :=
     H.exists_first_event_without_regularCrossing first last hle J hJ hnot
-  have hnexti : next ≤ i.castSucc := by
-    by_contra hnotnext
-    have hinext : i.succ ≤ next := by
-      have hlt : i.castSucc < next := lt_of_not_ge hnotnext
-      exact hlt
+  have hnexti : next ≤ i.castSucc := le_of_not_gt fun hi => by
+    have hinext : i.succ ≤ next := hi
     obtain ⟨z, hz⟩ := hsurvived (mem_range_self x)
     let A : BackwardPointTrace H first next hnext z.val := Classical.choice z.property
     let B : BackwardPointTrace H first i.castSucc hf (Φ x).val := Classical.choice (Φ x).property
-    have hA := H.backwardSurvivorMap_eq_point first next hnext first le_rfl hnext z A
-    have hB := H.backwardSurvivorMap_eq_point first i.castSucc hf first le_rfl hf (Φ x) B
+    have hfirst : A.point first le_rfl hnext = B.point first le_rfl hf :=
+      (H.backwardSurvivorMap_eq_point first next hnext first le_rfl hnext z A).symm.trans
+        (hz.trans ((hbirth x).symm.trans
+          (H.backwardSurvivorMap_eq_point first i.castSucc hf first le_rfl hf (Φ x) B)))
     have hpoint : A.point i.castSucc hf (i.castSucc_lt_succ.le.trans hinext) = (Φ x).val :=
-      (A.restrictLast hf (i.castSucc_lt_succ.le.trans hinext)).endpoint_eq_of_point_first_eq B
-        (hA.symm.trans (hz.trans ((hbirth x).symm.trans hB)))
+      (A.restrictLast hf (i.castSucc_lt_succ.le.trans hinext)).endpoint_eq_of_point_first_eq B hfirst
     have hcross := A.crossing i hf hinext
     rw [hpoint] at hcross
     exact hx _ hcross

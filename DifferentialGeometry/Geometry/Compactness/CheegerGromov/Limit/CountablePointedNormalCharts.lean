@@ -175,7 +175,11 @@ theorem exists_countable_pointed_limit_normal_charts_of_approximations
     exists_uniform_pointed_limit_normal_charts_of_approximations.{u, w}
       n K hn hr hv (show 0 < (t : ℝ) + 1 by positivity)
       (hA (2 * ((t : ℝ) + 1) + r + 4) (by positivity))
-  choose a C ha hC hsmall hcharts using H
+  choose a C hAC using H
+  have ha (t : ℕ) : 0 < a t := (hAC t).1
+  have hC (t : ℕ) : 0 < C t := (hAC t).2.1
+  have hsmall (t : ℕ) : 2 * a t < 1 := (hAC t).2.2.1
+  have hcharts (t : ℕ) := (hAC t).2.2.2
   refine ⟨a, C, ha, fun t => ⟨hC t, hsmall t⟩, ?_⟩
   intro P hcomplete hconn
   let _ : ∀ i, TopologicalSpace (P i).M := fun i => (P i).topology
@@ -212,7 +216,13 @@ theorem exists_countable_pointed_limit_normal_charts_of_approximations
     hcharts (j.elim 0 Prod.fst) P hcomplete hconn Q hvol
       (hcurv (2 * (((j.elim 0 Prod.fst : ℕ) : ℝ) + 1) + r + 4) (by positivity))
       X p (q j) R ε F hR hε (hqs j)
-  choose z Φ _ _ hzp hz hzconv hchart _ using each
+  choose z Φ hrest using each
+  have hdata (j : Option (ℕ × ℕ)) :=
+    (hrest j).choose_spec.choose_spec
+  have hzp (j : Option (ℕ × ℕ)) := (hdata j).1
+  have hz (j : Option (ℕ × ℕ)) := (hdata j).2.1
+  have hzconv (j : Option (ℕ × ℕ)) := (hdata j).2.2.1
+  have hchart (j : Option (ℕ × ℕ)) := (hdata j).2.2.2.1
   let w₀ (j : Option (ℕ × ℕ)) : closedBall (0 : E) (a (j.elim 0 Prod.fst) / 8) :=
     ⟨0, mem_closedBall_self (div_nonneg (ha (j.elim 0 Prod.fst)).le (by norm_num))⟩
   let c (i : ℕ) (j : Option (ℕ × ℕ)) (u : closedBall (0 : E) (a (j.elim 0 Prod.fst) / 8)) :
@@ -236,7 +246,7 @@ theorem exists_countable_pointed_limit_normal_charts_of_approximations
       intro i v
       rw [hc0]
       exact (hchart j (σ i)).2.2.2.2.2.2.2.2.1 v
-        (closedBall_subset_ball (by linarith [ha (j.elim 0 Prod.fst)]) v.property)
+        (closedBall_subset_ball (by linarith only [ha (j.elim 0 Prod.fst)]) v.property)
     exact dist_eq_norm_of_radial_chart_limit (w₀ j) p (q j) (fun i => (P (σ i)).basepoint)
       (fun i => F (σ i)) (hε.comp hσ.tendsto_atTop) (fun i => c (σ i) j) (g j) hzero hmem
       hconv hrad' u
@@ -249,14 +259,14 @@ theorem exists_countable_pointed_limit_normal_charts_of_approximations
     intro y hy
     have he : y ∈ (Φ j i : E → (P i).M) '' closedBall 0 (a (j.elim 0 Prod.fst) / 8) := by
       rw [(hchart j i).2.2.2.2.2.2.2.2.2.2 (a (j.elim 0 Prod.fst) / 8)
-        (by linarith [ha (j.elim 0 Prod.fst)])]
+        (by linarith only [ha (j.elim 0 Prod.fst)])]
       exact ball_subset_closedBall hy
     obtain ⟨v, hv, heq⟩ := he
     exact Set.mem_range.mpr ⟨⟨v, hv⟩, heq⟩
   have hopen (j : Option (ℕ × ℕ)) := exists_radial_openPartialHomeomorph_of_closedBall
     (div_pos (ha (j.elim 0 Prod.fst)) (by norm_num : (0 : ℝ) < 16))
-    (by linarith [ha (j.elim 0 Prod.fst)]) (q j) (g j) (hg j).1 (hg j).2.1 (hradg j)
-    ((ball_subset_ball (by linarith [ha (j.elim 0 Prod.fst)])).trans (hcoverage j))
+    (by linarith only [ha (j.elim 0 Prod.fst)]) (q j) (g j) (hg j).1 (hg j).2.1 (hradg j)
+    ((ball_subset_ball (by linarith only [ha (j.elim 0 Prod.fst)])).trans (hcoverage j))
   choose ψ hψs hψt hψlip hψanti hψmap using hopen
   have hsmallcover : (⋃ j : Option (ℕ × ℕ), ball (q j) (a (j.elim 0 Prod.fst) / 64)) = univ :=
     hcover (fun t => a t / 64) (fun t => div_pos (ha t) (by norm_num))
@@ -266,12 +276,12 @@ theorem exists_countable_pointed_limit_normal_charts_of_approximations
     obtain ⟨j, hj⟩ := mem_iUnion.mp (Set.eq_univ_iff_forall.mp hsmallcover x)
     refine ⟨j, ?_⟩
     rw [hψt j]
-    exact ball_subset_ball (by linarith [ha (j.elim 0 Prod.fst)]) hj
+    exact ball_subset_ball (by linarith only [ha (j.elim 0 Prod.fst)]) hj
   · intro j
     obtain ⟨hlip, hanti, hzero, hmem, hconv, _⟩ := hg j
     have hz2 (i : ℕ) : z j i ∈ closedBall (P i).basepoint (R i) ∧
         z j i ∈ ball (P i).basepoint (((j.elim 0 Prod.fst : ℕ) : ℝ) + 2) :=
-      ⟨(hz j i).1, ball_subset_ball (by linarith) (hz j i).2⟩
+      ⟨(hz j i).1, ball_subset_ball (by linarith only) (hz j i).2⟩
     have hψ0 : ψ j 0 = q j :=
       (hψmap j ⟨0, mem_ball_self (div_pos (ha (j.elim 0 Prod.fst)) (by norm_num))⟩).trans hzero
     exact ⟨hqs j, hzp j, hz2, hzconv j, hchart j, hlip, hanti, hzero, hradg j, hmem, hconv,

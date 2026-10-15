@@ -199,56 +199,38 @@ private theorem native_projection_inner
       ∀ (x : Hyperboloid E₃) (v w : TangentSpace I₃ x),
         g.inner (q x) (mfderiv I₃ I q x v) (mfderiv I₃ I q x w) =
           4 * Hyperboloid.riemannianMetric.inner x v w := by
-  let _ : Inhabited M := ⟨x₀⟩
-  let _ : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  let _ : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace H M
-  let _ : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
-  let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
-  let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-  let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr (by norm_num)) g
-  let ĝ := UniversalCover.liftedMetric (I := I) gN
-  let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
-  let _ : IsManifold I 1 (UniversalCover M) :=
-    IsManifold.of_le (I := I) (M := UniversalCover M) (n := ∞) (by decide)
-  let _ : TopologicalSpace.MetrizableSpace (UniversalCover M) := Manifold.metrizableSpace I (UniversalCover M)
-  let _ : T3Space (UniversalCover M) := inferInstance
-  let _ : Bundle.RiemannianBundle (TangentSpace I : UniversalCover M → Type _) := ⟨ĝ.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle E₃ (TangentSpace I : UniversalCover M → Type _) :=
-    ⟨⟨ĝ.inner, ĝ.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  let _ : EMetricSpace (UniversalCover M) := EMetricSpace.ofRiemannianMetric I (UniversalCover M)
-  let _ : PseudoEMetricSpace (UniversalCover M) :=
-    (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
-  let _ : CompleteSpace (UniversalCover M) := hĝ.complete
-  dsimp only
-  intro i
-  let J := Hyperboloid.hUpperDiffeomorph 3
+  intro gN ĝ hĝ i J q x v w
   let P := normalizedUniversalCoverProjection g hg (-1 / 4) (by norm_num) x₀ hsec i
-  let q := P.comp (J.symm.toHomeomorph : C(Hyperboloid E₃, DifferentialGeometry.Hyperbolic.HUpper 3))
-  intro x v w
+  have hP : IsLocalDiffeomorph I₃ I ∞ P :=
+    normalizedUniversalCoverProjection_isLocalDiffeomorph g hg (-1 / 4)
+      (by norm_num) x₀ hsec i
+  have hJs : MDifferentiableAt I₃ I₃ J (J.symm x) :=
+    J.contMDiff.mdifferentiableAt (by simp)
+  have hJis : MDifferentiableAt I₃ I₃ J.symm x :=
+    J.symm.contMDiff.mdifferentiableAt (by simp)
   have hJ (u : TangentSpace I₃ x) :
       mfderiv I₃ I₃ J (J.symm x) (mfderiv I₃ I₃ J.symm x u) = u := by
-    have ht := mfderiv_comp_apply x
-      (J.contMDiff.mdifferentiableAt (by simp))
-      (J.symm.contMDiff.mdifferentiableAt (by simp)) u
+    have ht := mfderiv_comp_apply x hJs hJis u
     have heq : (fun z => J (J.symm z)) = id := funext J.apply_symm_apply
     change mfderiv I₃ I₃ (fun z => J (J.symm z)) x u = _ at ht
     rw [heq, mfderiv_id] at ht
     exact ht.symm
-  have ht := normalizedUniversalCoverProjection_inner g hg (-1 / 4) (by norm_num) x₀ hsec i
-    (J.symm x) (mfderiv I₃ I₃ J.symm x v) (mfderiv I₃ I₃ J.symm x w)
-  rw [hJ, hJ, J.apply_symm_apply] at ht
+  have hinner : g.inner (P (J.symm x))
+      (mfderiv I₃ I P (J.symm x) (mfderiv I₃ I₃ J.symm x v))
+      (mfderiv I₃ I P (J.symm x) (mfderiv I₃ I₃ J.symm x w)) =
+      4 * Hyperboloid.riemannianMetric.inner (J (J.symm x))
+        (mfderiv I₃ I₃ J (J.symm x) (mfderiv I₃ I₃ J.symm x v))
+        (mfderiv I₃ I₃ J (J.symm x) (mfderiv I₃ I₃ J.symm x w)) := by
+    simpa only [neg_div, neg_neg, one_div, inv_inv] using
+      (normalizedUniversalCoverProjection_inner g hg (-1 / 4) (by norm_num) x₀ hsec i
+        (J.symm x) (mfderiv I₃ I₃ J.symm x v) (mfderiv I₃ I₃ J.symm x w))
+  rw [hJ, hJ, J.apply_symm_apply] at hinner
   have hd (u : TangentSpace I₃ x) : mfderiv I₃ I q x u =
       mfderiv I₃ I P (J.symm x) (mfderiv I₃ I₃ J.symm x u) :=
-    mfderiv_comp_apply x
-      ((normalizedUniversalCoverProjection_isLocalDiffeomorph g hg (-1 / 4)
-        (by norm_num) x₀ hsec i).contMDiff.mdifferentiableAt (by simp))
-      (J.symm.contMDiff.mdifferentiableAt (by simp)) u
-  rw [hd, hd]
+    mfderiv_comp_apply x (hP.contMDiff.mdifferentiableAt (by simp)) hJis u
   change g.inner (P (J.symm x))
-    (mfderiv I₃ I P (J.symm x) (mfderiv I₃ I₃ J.symm x v))
-    (mfderiv I₃ I P (J.symm x) (mfderiv I₃ I₃ J.symm x w)) = _
-  norm_num only [neg_div, neg_neg, one_div, inv_inv] at ht
-  exact ht
+    (mfderiv I₃ I q x v) (mfderiv I₃ I q x w) = _
+  exact (congrArg₂ (fun a b => g.inner (P (J.symm x)) a b) (hd v) (hd w)).trans hinner
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

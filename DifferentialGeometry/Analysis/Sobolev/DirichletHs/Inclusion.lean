@@ -309,67 +309,31 @@ private lemma dirichletParseval_norm_sq
       ∑' i : DirichletLaplacianEigenIndex g,
         ‖⟪dirichletLaplacianHilbertBasis g i,
             u⟫_ℝ‖ ^ 2 := by
-  set b := dirichletLaplacianHilbertBasis g
-  have h_par := b.tsum_inner_mul_inner u u
-  have h_sq : ⟪u, u⟫_ℝ = ‖u‖ ^ 2 := real_inner_self_eq_norm_sq u
-  have h_eq : (fun i : DirichletLaplacianEigenIndex g =>
-        ⟪u, b i⟫_ℝ * ⟪b i, u⟫_ℝ) =
-      (fun i => ‖⟪b i, u⟫_ℝ‖ ^ 2) := by
-    funext i
-    rw [show ⟪u, b i⟫_ℝ = ⟪b i, u⟫_ℝ from real_inner_comm _ _,
-        Real.norm_eq_abs, sq_abs, sq]
-  rw [h_eq] at h_par
-  linarith [h_par, h_sq]
+  rw [← (dirichletLaplacianHilbertBasis g).repr.norm_map u,
+    ← real_inner_self_eq_norm_sq, lp.inner_eq_tsum]
+  refine tsum_congr ?_
+  intro i
+  rw [real_inner_self_eq_norm_sq, HilbertBasis.repr_apply_apply]
 
 lemma norm_toL2Fun_le {σ : ℝ} (hσ : 0 ≤ σ)
     (T : DirichletHs g σ) :
     ‖toL2Fun hσ T‖ ≤ ‖T‖ := by
-  have h_l2_sq : ‖toL2Fun hσ T‖ ^ 2 =
-      ∑' i, (T.coeff i) ^ 2 := by
-    have h_par := dirichletParseval_norm_sq
-      (toL2Fun hσ T)
-    have h_eq :
-        (fun i : DirichletLaplacianEigenIndex g =>
-          ‖⟪dirichletLaplacianHilbertBasis g i,
-            toL2Fun hσ T⟫_ℝ‖ ^ 2) =
-        (fun i => (T.coeff i) ^ 2) := by
-      funext i
-      have h_coeff : dirichletL2Coeff
-          (toL2Fun hσ T) i = T.coeff i :=
-        dirichletL2Coeff_toL2Fun hσ T i
-      have h_inner : (⟪dirichletLaplacianHilbertBasis g i,
-          toL2Fun hσ T⟫_ℝ : ℝ) =
-          dirichletL2Coeff
-            (toL2Fun hσ T) i := by
-        unfold dirichletL2Coeff
-        exact (HilbertBasis.repr_apply_apply _ _ _).symm
-      rw [h_inner, h_coeff, Real.norm_eq_abs, sq_abs]
-    rwa [h_eq] at h_par
-  have h_hs_sq : ‖T‖ ^ 2 =
-      ∑' i, dirichletSobolevWeight i σ *
-        (T.coeff i) ^ 2 :=
-    norm_sq_eq_tsum T
-  have h_summ_unweighted :
-      Summable (fun i : DirichletLaplacianEigenIndex g =>
-        (T.coeff i) ^ 2) :=
-    coeff_summable_sq_of_nonneg hσ T
-  have h_le_terms : ∀ i : DirichletLaplacianEigenIndex g,
-      (T.coeff i) ^ 2 ≤
-        dirichletSobolevWeight i σ * (T.coeff i) ^ 2 := by
-    intro i
-    have hw : 1 ≤ dirichletSobolevWeight i σ :=
-      one_le_dirichletSobolevWeight i hσ
-    nlinarith [hw, sq_nonneg (T.coeff i)]
-  have h_tsum_le :
-      ∑' i, (T.coeff i) ^ 2 ≤
-        ∑' i, dirichletSobolevWeight i σ *
-          (T.coeff i) ^ 2 :=
-    Summable.tsum_le_tsum h_le_terms h_summ_unweighted T.weighted_summable
-  have h_sq_le : ‖toL2Fun hσ T‖ ^ 2 ≤ ‖T‖ ^ 2 := by
-    rw [h_l2_sq, h_hs_sq]; exact h_tsum_le
-  have h1 : 0 ≤ ‖toL2Fun hσ T‖ := norm_nonneg _
-  have h2 : 0 ≤ ‖T‖ := norm_nonneg T
-  nlinarith [h_sq_le, h1, h2]
+  have h_l2_norm : ‖toL2Fun hσ T‖ = ‖toL2Seq hσ T‖ :=
+    (dirichletLaplacianHilbertBasis g).repr.symm.norm_map (toL2Seq hσ T)
+  have h_hs_norm : ‖rescaleEquivL2 (g := g) (σ := σ) T‖ = ‖T‖ :=
+    (rescaleEquivL2 (g := g) (σ := σ)).norm_map T
+  rw [h_l2_norm, ← h_hs_norm]
+  apply lp.norm_mono
+  · norm_num
+  · intro i
+    rw [toL2Seq_apply, rescaleEquivL2_apply, norm_mul,
+      Real.norm_eq_abs (Real.sqrt (dirichletSobolevWeight i σ)),
+      abs_of_nonneg (Real.sqrt_nonneg _)]
+    have h_root : (1 : ℝ) ≤ Real.sqrt (dirichletSobolevWeight i σ) := by
+      simpa only [Real.sqrt_one] using
+        Real.sqrt_le_sqrt (one_le_dirichletSobolevWeight i hσ)
+    simpa only [one_mul] using
+      mul_le_mul_of_nonneg_right h_root (norm_nonneg (T.coeff i))
 
 end DirichletHs
 

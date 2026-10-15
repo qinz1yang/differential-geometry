@@ -424,13 +424,17 @@ theorem linearizedRicciConnectionDifferenceOrder0CometricTracedCLM_contMDiff
     (V₂ := fun z : M => Tensor0SBundle.Tensor0SSpace 2 I z)
     (φ := fun x : M => linearizedRicciConnectionDifferenceOrder0CometricTracedCLM (I := I) g₀ g₁ x)
   intro Y
-  have hE0 := linearizedRicciConnectionDifferenceOrder0CLM_field_contMDiff (I := I) g₀ g₁
-    (fun x => Y x) Y.contMDiff
-  have hCK := ricciCometricFourTraceCLM_field_contMDiff (I := I) g₁
-    (fun x => linearizedRicciConnectionDifferenceOrder0CLM (I := I) x
+  let Z : ∀ x : M, Tensor0SBundle.Tensor0SSpace 4 I x :=
+    fun x => linearizedRicciConnectionDifferenceOrder0CLM (I := I) x
       ((connectionDifferenceSection (I := I) g₁ g₀).toSection x)
       ((covGrad (I := I) (M := M) g₀ 1 2
-          (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) (Y x)) hE0
+          (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) (Y x)
+  have hE0 : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel 4 ℝ E)) ∞
+      (fun x : M => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 4 ℝ E)
+        (E := fun z : M => Tensor0SBundle.Tensor0SSpace 4 I z) x (Z x)) :=
+    linearizedRicciConnectionDifferenceOrder0CLM_field_contMDiff (I := I) g₀ g₁
+      (fun x => Y x) Y.contMDiff
+  have hCK := ricciCometricFourTraceCLM_field_contMDiff (I := I) g₁ Z hE0
   refine hCK.congr (fun x => ?_)
   apply TotalSpace.mk_inj.mpr
   rw [linearizedRicciConnectionDifferenceOrder0CometricTracedCLM]

@@ -388,8 +388,7 @@ theorem CuspEmbedding.hasEuclideanSplitting_of_torus_isometry [ConnectedSpace W.
     · rw [hFq q hq, hqz]
       have hyq : WithLp.toLp 2 ((z₀ + r * s - z₀) / r, φT q.1) = y := by
         have h1 : (z₀ + r * s - z₀) / r = s := by
-          field_simp
-          ring
+          rw [add_sub_cancel_left, mul_div_cancel_left₀ _ hr.ne']
         rw [h1]
         change WithLp.toLp 2 (y.fst, φT t) = y
         rw [ht]

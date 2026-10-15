@@ -322,11 +322,13 @@ private theorem exists_same_chart_prospective_historical_rows_from_survivor_foot
               (Gm (s am + t / (O am).scale))) Fm hFm).restrictOpenOfSubset
                 (inf_le_right : neckBuffer (δ n) ⊓ neckBuffer (δ m) ≤ neckBuffer (δ m)) := by
       intro an am hpn hpm han ham
-      subst an
-      subst am
+      have hsame : an = am := han.trans ham.symm
+      cases hsame
       intro Kn Km Fn Fm hFn hFm Gn Gm hmapn hmapm hslabn hslabm hlastn hlastm
-      exact prospective_historical_normalized_pullback_overlap (O j) hpn hpm (hδ1 n) (hδ1 m)
-        Kn Km Fn Fm hFn hFm hmapn hmapm Gn Gm hslabn hslabm hlastn hlastm htime
+      exact prospective_historical_normalized_pullback_overlap (O an) hpn hpm (hδ1 n) (hδ1 m)
+        Kn Km Fn Fm hFn hFm hmapn hmapm Gn Gm hslabn hslabm hlastn hlastm
+        (Eq.mpr (congrArg (fun i : ℕ => s i + t / (O i).scale ∈
+          Icc ((H i).time (first i)) (s i)) han) htime)
     apply hnmetric.trans
     apply Eq.trans (b := _)
     · exact hrowsame (jn + offset n) (jm + offset m) (hprecision n jn) (hprecision m jm)
@@ -517,15 +519,17 @@ theorem exists_prospective_neck_convergence_of_growing_source_traces
     intro n
     cases n with
     | zero => exact hδ
-    | succ n => dsimp [d]; positivity
+    | succ n =>
+      exact div_pos hδ (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) (by norm_num))
   have hd1 : ∀ n, d n < 1 := by
     intro n
     cases n with
     | zero => exact hδ1
     | succ n =>
-      dsimp [d]
-      apply (div_lt_iff₀ (by positivity : 0 < (n : ℝ) + 2)).2
-      nlinarith [Nat.cast_nonneg (α := ℝ) n]
+      exact (div_lt_one (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n)
+        (by norm_num : (0 : ℝ) < 2))).2
+          (hδ1.trans (lt_of_lt_of_le (by norm_num : (1 : ℝ) < 2)
+            (le_add_of_nonneg_left (Nat.cast_nonneg n))))
   have hdlim : Tendsto d atTop (𝓝 0) := by
     have hh : Tendsto (fun n : ℕ => (n : ℝ) + 1) atTop atTop :=
       tendsto_atTop_add_const_right _ 1 (tendsto_natCast_atTop_atTop (R := ℝ))
@@ -534,7 +538,9 @@ theorem exists_prospective_neck_convergence_of_growing_source_traces
     intro n
     cases n with
     | zero => simp [d]
-    | succ n => dsimp [d]; congr 1; push_cast; ring
+    | succ n =>
+      dsimp only [d]
+      rw [Nat.cast_succ, add_assoc, one_add_one_eq_two]
   have htail (n : ℕ) : ∃ m : ℕ, ∀ j, m ≤ j → eps j ≤ d n ∧ (d n)⁻¹ + 1 ≤ radius j := by
     have hp : ∀ᶠ j in atTop, eps j ≤ d n :=
       (heps.eventually (Iio_mem_nhds (hd n))).mono fun j hj => hj.le
@@ -547,13 +553,13 @@ theorem exists_prospective_neck_convergence_of_growing_source_traces
   have hprecision : ∀ n j, eps (j + offset n) ≤ d n := by
     intro n j
     cases n with
-    | zero => simpa [offset, d] using hprecision0 j
-    | succ n => exact (htail (n+1) (j + offset (n+1)) (by dsimp [offset]; omega)).1
+    | zero => exact hprecision0 j
+    | succ n => exact (htail (n+1) (j + offset (n+1)) (Nat.le_add_left _ _)).1
   have hfit : ∀ n j, (d n)⁻¹ + 1 ≤ radius (j + offset n) := by
     intro n j
     cases n with
-    | zero => simpa [offset, d] using hfit0 j
-    | succ n => exact (htail (n+1) (j + offset (n+1)) (by dsimp [offset]; omega)).2
+    | zero => exact hfit0 j
+    | succ n => exact (htail (n+1) (j + offset (n+1)) (Nat.le_add_left _ _)).2
   let K : ∀ n j, Set (J (j + offset n)).terminalRegularOpen :=
     fun n j => (O (j + offset n)).chart ''
       {z | -(radius (j + offset n)) ≤ z.val.2 ∧ z.val.2 ≤ radius (j + offset n)}
@@ -565,10 +571,15 @@ theorem exists_prospective_neck_convergence_of_growing_source_traces
     rw [(O (j + offset n)).interior_image_closedSlab]
     refine ⟨TopologicalSpace.Opens.inclusion
       (neckBuffer_le_of_le (O (j + offset n)).delta_pos (hprecision n j)) z, ?_, rfl⟩
-    constructor <;> dsimp <;> linarith [z.property.1, z.property.2, hfit n j]
+    constructor
+    · change -(radius (j + offset n)) < z.val.2
+      apply (neg_le_neg (hfit n j)).trans_lt
+      simpa only [neg_add, sub_eq_add_neg] using z.property.1
+    · change z.val.2 < radius (j + offset n)
+      exact z.property.2.trans_le (hfit n j)
   have hqevent : ∀ᶠ i in atTop, q / (O i).scale ≤ 1 := by
     filter_upwards [hscale.eventually (eventually_gt_atTop q)] with i hi
-    exact (div_le_iff₀ (O i).scale_pos).2 (by linarith)
+    exact (div_le_one (O i).scale_pos).2 hi.le
   exact exists_subsequence_prospective_historical_neck_recognition H last first hle s J L hinit
     d hd hd1 hdlim eps order O heps horder offset hoffset hprecision hk N hN K
     (fun n j => htrace (j + offset n)) hinside hstart2 C (fun _ => q) hqevent hscale

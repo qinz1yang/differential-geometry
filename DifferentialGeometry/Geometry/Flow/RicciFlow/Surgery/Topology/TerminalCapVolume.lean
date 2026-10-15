@@ -53,6 +53,9 @@ theorem exists_uniform_canonical_cap_nearby_ball_volume_lower
         ENNReal.ofReal κ * ENNReal.ofReal (a / Real.sqrt Q) ^ 3 ≤
           Integral.Measure.riemannianVolumeMeasure ThreeModel G.terminalRegularOpen L.metric
             (riemannianBallOf L.metric y (a / Real.sqrt Q)) := by
+  have htransition_lt : StandardCap.transitionEnd < D := by
+    linarith only [StandardCap.transitionEnd_pos, inv_pos.mpr heps, hr, hfit]
+  have hD : 0 < D := StandardCap.transitionEnd_pos.trans htransition_lt
   obtain ⟨C₀, hC₀, _, η, ε₀, δ₀, B, hB, hη, hε₀, hεhalf, hδ₀, hprepared⟩ :=
     exists_uniform_prepared_incoming_cap_curvature_derivative_bound.{u, 0, 0, u}
       0 D r eps C heps hepssmall hr hfit
@@ -67,20 +70,15 @@ theorem exists_uniform_canonical_cap_nearby_ball_volume_lower
     exact (mul_pos_iff_of_pos_right hQ).mp hpos
   obtain ⟨x₀, δ, k, datum, w, hdatum, hmetric, hcap⟩ := hcanonical
   obtain ⟨u, hu, hucap⟩ := hcap z
-  have hD : 0 < D := by
-    have := StandardCap.transitionEnd_pos
-    have := inv_pos.mpr heps
-    linarith
   let inc : standardCapWindow D → standardCapWindow parameters.modelRadius :=
     TopologicalSpace.Opens.inclusion (by
       intro v hv
       change ‖v‖ < parameters.modelRadius + 1
       change ‖v‖ < D + 1 at hv
-      linarith)
+      exact hv.trans_le (hmargin.trans (le_add_of_nonneg_right zero_le_one)))
   let uSmall : standardCapWindow D := ⟨u.val, by
     change ‖u.val‖ < D + 1
-    have := inv_pos.mpr heps
-    linarith⟩
+    exact (hu.trans_lt htransition_lt).trans (lt_add_one D)⟩
   have hinc : inc uSmall = u := Subtype.ext rfl
   have hmetric' : ∀ v (a b : TangentSpace ThreeModel v), w.windowMetric.inner v a b =
       S.neck.scale * (H.initialMetric j.succ).inner (S.window v)
@@ -108,7 +106,8 @@ theorem exists_uniform_canonical_cap_nearby_ball_volume_lower
     hscale hΞmetric hRmargin uSmall y d hd
   · simpa only [Φ, Function.comp_apply, hΞpoint] using hnear
   · change 2 * ‖u.val‖ + d * Real.sqrt Cscale < R₁ / 2
-    linarith
+    exact (add_le_add (mul_le_mul_of_nonneg_left hu
+      (by norm_num : (0 : ℝ) ≤ 2)) (le_refl (d * Real.sqrt Cscale))).trans_lt hreserve
   · exact ha
   · exact hsmall
 

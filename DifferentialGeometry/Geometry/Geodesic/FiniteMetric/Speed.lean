@@ -158,7 +158,7 @@ theorem hasDerivAt_inner_geodesicFlow (hr : 1 ≤ r) {p : TangentBundle I M} {τ
   have hB : DifferentiableAt ℝ (g.chartInner q.proj) (Z τ).1 :=
     ((g.contDiffOn_chartInner q.proj).contDiffAt
       ((isOpen_extChartAt_target q.proj).mem_nhds htarget)).differentiableAt
-      (by exact_mod_cast (zero_lt_one.trans_le hr).ne')
+      (fun h => (zero_lt_one.trans_le hr).ne' (WithTop.coe_injective h))
   have hker := DifferentialGeometry.MetricKoszul.hasDerivAt_quadratic_metricSpray hZd hB
     (g.isCoercive_chartInner q.proj htarget) (fun v w => g.chartInner_symm q.proj _ v w)
   apply hker.congr_of_eventuallyEq

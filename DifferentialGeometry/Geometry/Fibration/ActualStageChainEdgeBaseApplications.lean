@@ -136,6 +136,12 @@ theorem eventually_fdc01_C14Z_FDC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     ⟨⟨k, (Set.Finite.mem_toFinset _).mpr hk⟩, rfl⟩
   exact ⟨kk, hlist, hηk, hζ, Ĉ.fdc01_base_clauses_FDC hΔ kk hζ hqk hηk htq⟩
 
+private theorem fdc02_compact_pointwise_image {X Z : Type*}
+    [TopologicalSpace X] [TopologicalSpace Z] {A : Set X} {f : X → Z} {Q : X → Prop}
+    (hA : IsCompact A) (hf : Continuous f) (hQ : ∀ x ∈ A, Q x) :
+    IsCompact A ∧ (∀ x ∈ A, Q x) ∧ IsCompact (f '' A) :=
+  ⟨hA, hQ, hA.image hf⟩
+
 /-- **FDC02 on the final closed family** (LC20's tail): for an enhanced chain `Ĉ` and every
 closed `M₂` outside the selected `.38`-zero balls and slim regions, the witnessed edge piece
 `S = M₂ ∩ V ∩ {x | ∃ k, v_k(E x) = R_k, |u_k(E x)| < 4ΔR_k}` is compact, every point of it is in
@@ -230,20 +236,17 @@ theorem eventually_fdc02_C14Z_FDC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
   clear htail hstand hα
   intro ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM hβ3 hβ2 hb
     hbη hs hβ1 hLmax hμ hτ hσc hμΔ P Kj Ξ Γ S eg c cw Ĉ M₂ hM₂ hZ hS
-  have hK := hn ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM hβ3 hβ2
+  specialize hn ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM hβ3 hβ2
     hb hbη hs hβ1 hLmax hμ hτ hσc hμΔ P Kj Ξ Γ S eg c cw Ĉ M₂ hM₂ hZ hS
-  clear hn hwin hM₂ hZ hS
-  have hcont : Continuous fun x => (gafStageQ P.toLocalChartPackets.toLocalChartFamily
-      P.toLocalChartPackets.zero 1).starProjection (Ĉ.toChain.E x) :=
-    (gafStageQ P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero
-      1).starProjection.continuous.comp Ĉ.toChain.stage_smooth.2.2.continuous
-  constructor
-  · exact hK
-  constructor
-  · clear hK hcont
-    rintro x ⟨⟨_, hxV⟩, k, hv, hu⟩
-    have hbase := Ĉ.toChain.stageTwo_mem_base_FDC k hv hu hxV
-    exact ⟨hbase.1, k, hbase.2⟩
-  · exact hK.image hcont
+  clear hwin hM₂ hZ hS hβ3 hβ2 hb hbη hs hβ1 hLmax hμ hτ hσc hμΔ
+    hΔ hβ₂ hβ₂1 hΛ₀ hLc hη₀ hw₀ hw hww hwc
+  clear Lc η₀ w₀ w α β₂ Λ₀
+  refine fdc02_compact_pointwise_image hn
+    ((gafStageQ P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero
+      1).starProjection.continuous.comp Ĉ.toChain.stage_smooth.2.2.continuous) ?_
+  clear hn
+  exact fun x hx => hx.2.elim fun k hk =>
+    let hbase := Ĉ.toChain.stageTwo_mem_base_FDC k hk.1 hk.2 hx.1.2
+    ⟨hbase.1, k, hbase.2⟩
 
 end DifferentialGeometry.Geometry.Collapse

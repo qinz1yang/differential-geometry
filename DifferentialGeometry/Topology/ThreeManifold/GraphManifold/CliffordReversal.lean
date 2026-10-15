@@ -269,87 +269,155 @@ theorem mfderiv_cliffordFold_rightCollar_apply (t : Torus)
     (I' := 𝓡 3) (cliffordFold_cliffordRightCollarSwapped_eventuallyEq.{u} t)) v
   exact (e1.symm.trans e4).trans e2
 
+private theorem orientation_pullback_reflection {V T W : Type*}
+    [AddCommGroup V] [Module ℝ V] [AddCommGroup T] [Module ℝ T]
+    [AddCommGroup W] [Module ℝ W] {n : ℕ}
+    (hV : Fintype.card (Fin n) = Module.finrank ℝ V)
+    (L R : V ≃ₗ[ℝ] W) (D₁ D₂ : W ≃ₗ[ℝ] W) (S : T ≃ₗ[ℝ] W)
+    (P : T →ₗ[ℝ] T) (j : V →ₗ[ℝ] T) (o : Orientation ℝ W (Fin n))
+    (hL : ∀ v, D₁ (L v) = S (P (j v))) (hR : ∀ v, D₂ (R v) = S (j v))
+    (hP : LinearMap.det P < 0) :
+    Orientation.map (Fin n) L.symm (Orientation.map (Fin n) D₁.symm o) =
+      -Orientation.map (Fin n) R.symm (Orientation.map (Fin n) D₂.symm o) := by
+  let A : V ≃ₗ[ℝ] W := L.trans D₁
+  let B : V ≃ₗ[ℝ] W := R.trans D₂
+  let J : V ≃ₗ[ℝ] T := B.trans S.symm
+  have hJ : ∀ v : V, J v = j v := by
+    intro v
+    apply S.injective
+    exact (S.apply_symm_apply (B v)).trans (hR v)
+  have hA : ∀ v : V, A v = S.toLinearMap (P (J v)) := by
+    intro v
+    exact (hL v).trans (congrArg (fun w : T => S (P w)) (hJ v).symm)
+  have hB : ∀ v : V, B v = S.toLinearMap (J v) := by
+    intro v
+    exact (hR v).trans (congrArg S (hJ v).symm)
+  have hdet : LinearMap.det ((A.trans B.symm : V ≃ₗ[ℝ] V) : V →ₗ[ℝ] V) < 0 := by
+    calc
+      LinearMap.det ((A.trans B.symm : V ≃ₗ[ℝ] V) : V →ₗ[ℝ] V) = LinearMap.det P :=
+        det_trans_symm_eq_det A B J P S.toLinearMap hA hB
+      _ < 0 := hP
+  have key := orientation_map_symm_eq_neg_of_det_neg hV A B o hdet
+  have hA' : A.symm = D₁.symm.trans L.symm := LinearEquiv.ext fun _ => rfl
+  have hB' : B.symm = D₂.symm.trans R.symm := LinearEquiv.ext fun _ => rfl
+  rw [hA', hB'] at key
+  have result :
+      Orientation.map (Fin n) L.symm (Orientation.map (Fin n) D₁.symm o) =
+        -Orientation.map (Fin n) R.symm (Orientation.map (Fin n) D₂.symm o) :=
+    (DifferentialGeometry.orientation_map_trans D₁.symm L.symm o).symm.trans
+      (key.trans (congrArg Neg.neg (DifferentialGeometry.orientation_map_trans D₂.symm R.symm o)))
+  exact result
 theorem cliffordReversing :
     ReversesBoundaryOrientation cliffordCutCarrier.{u} cliffordLeftCollar
       (fun p => cliffordRightCollar (cliffordMatching p.1, p.2)) := by
-  intro t
-  let q0 : Torus × EuclideanHalfSpace 1 := (t, halfZero)
-  have hq0l : q0 ∈ cliffordLeftCollar.{u}.source := by
-    rw [cliffordLeftCollar_source]
-    exact halfZero_mem_halfCollarSource t
-  have hq0r : q0 ∈ cliffordRightCollarSwapped.{u}.source := by
-    refine ⟨mem_univ _, ?_⟩
-    change (cliffordMatching t, halfZero) ∈ cliffordRightCollar.{u}.source
-    rw [cliffordRightCollar_source]
-    exact halfZero_mem_halfCollarSource _
-  have hl := cliffordLeftCollar.{u}.isLocalDiffeomorphAt halfCollarModel (𝓡∂ 3) ∞ hq0l
-  have hr := cliffordRightCollarSwapped.{u}.isLocalDiffeomorphAt halfCollarModel (𝓡∂ 3) ∞ hq0r
-  let L := (hl.mfderivToContinuousLinearEquiv (by simp)).toLinearEquiv
-  let R := (hr.mfderivToContinuousLinearEquiv (by simp)).toLinearEquiv
-  refine ⟨L, R, fun v => rfl, fun v => rfl, ?_⟩
-  let D : (x : CliffordCut.{u}) → EuclideanSpace ℝ (Fin 3) ≃ₗ[ℝ] EuclideanSpace ℝ (Fin 3) :=
-    fun x => (Manifold.differentialEquivOfBijective (𝓡∂ 3) (𝓡 3) cliffordFold
-      mfderiv_cliffordFold_bijective x).toLinearEquiv
-  have hO : ∀ x : CliffordCut.{u}, cliffordCutOrientation.orientation x =
-      Orientation.map (Fin 3) (D x).symm
-        (standardThreeSphereLift.{u}.orientation.orientation (cliffordFold x)) := by
-    intro x
-    rw [← orientation_map_cliffordCutOrientation x]
-    exact (Equiv.symm_apply_apply (Orientation.map (Fin 3) (D x)) _).symm
-  let y0 : Torus × ℝ := halfCollarHeight q0
-  have hS := cliffordSeam.{u}.isLocalDiffeomorphAt signedCollarModel (𝓡 3) ∞
-    (halfCollarHeight_mem_cliffordSeam_source.{u} t)
-  let dS := (hS.mfderivToContinuousLinearEquiv (by simp)).toLinearEquiv
-  let A := L.trans (D (cliffordLeftCollar q0))
-  let B := R.trans (D (cliffordRightCollarSwapped q0))
-  let J := B.trans dS.symm
-  let P : (TangentSpace signedCollarModel y0) →ₗ[ℝ] (TangentSpace signedCollarModel y0) :=
-    (LinearMap.id : (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) →ₗ[ℝ] _).prodMap
-      (-LinearMap.id : ℝ →ₗ[ℝ] ℝ)
-  have hJ : ∀ v, J v = mfderiv halfCollarModel signedCollarModel halfCollarHeight q0 v := by
-    intro v
-    apply dS.injective
-    exact (dS.apply_symm_apply (B v)).trans (mfderiv_cliffordFold_rightCollar_apply t v)
-  have hdet : LinearMap.det ((A.trans B.symm : _ ≃ₗ[ℝ] _) :
-      TangentSpace halfCollarModel q0 →ₗ[ℝ] TangentSpace halfCollarModel q0) < 0 := by
-    let Sₗ : TangentSpace signedCollarModel y0 →ₗ[ℝ] EuclideanSpace ℝ (Fin 3) := dS.toLinearMap
-    rw [det_trans_symm_eq_det A B J P Sₗ]
-    · rw [show LinearMap.det P = -1 from
-        det_prodMap_id_neg (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))]
-      norm_num
-    · intro v
-      change D (cliffordLeftCollar q0) (L v) = Sₗ (P (J v))
-      rw [hJ]
-      exact (mfderiv_cliffordFold_leftCollar_apply t v).trans
-        (congrArg Sₗ (mfderiv_seamReflection_apply _ _))
-    · intro v
-      change D (cliffordRightCollarSwapped q0) (R v) = Sₗ (J v)
-      rw [hJ]
-      exact mfderiv_cliffordFold_rightCollar_apply t v
-  have hpt : cliffordFold (cliffordRightCollarSwapped.{u} q0) =
-      cliffordFold (cliffordLeftCollar.{u} q0) := by
-    change sphereSwap (cliffordTorusPoint (cliffordMatching t)).val =
-      (cliffordTorusPoint t).val
-    rw [sphereSwap_cliffordTorusPoint, cliffordMatching_apply, Prod.swap_swap]
-  have hOS : ∀ p₁ p₂ : SphereCarrier.{u}, p₁ = p₂ →
-      standardThreeSphereLift.{u}.orientation.orientation p₁ =
-        standardThreeSphereLift.{u}.orientation.orientation p₂ := by
-    rintro _ _ rfl
-    rfl
-  change Orientation.map (Fin 3) L.symm (cliffordCutOrientation.orientation (cliffordLeftCollar q0))
-    = -Orientation.map (Fin 3) R.symm
-      (cliffordCutOrientation.orientation (cliffordRightCollarSwapped q0))
-  rw [hO, hO, hOS _ _ hpt]
-  let o := standardThreeSphereLift.{u}.orientation.orientation
-    (cliffordFold (cliffordLeftCollar q0))
-  have key := orientation_map_symm_eq_neg_of_det_neg (finrank_halfCollarTangent q0) A B o hdet
-  have hA' : A.symm = (D (cliffordLeftCollar q0)).symm.trans L.symm :=
-    LinearEquiv.ext fun _ => rfl
-  have hB' : B.symm = (D (cliffordRightCollarSwapped q0)).symm.trans R.symm :=
-    LinearEquiv.ext fun _ => rfl
-  rw [hA', hB'] at key
-  exact (DifferentialGeometry.orientation_map_trans (D (cliffordLeftCollar q0)).symm L.symm
-    o).symm.trans (key.trans (congrArg Neg.neg (DifferentialGeometry.orientation_map_trans
-      (D (cliffordRightCollarSwapped q0)).symm R.symm o)))
-
+  have closed :
+      ReversesBoundaryOrientation cliffordCutCarrier.{u} cliffordLeftCollar
+        (fun p => cliffordRightCollar (cliffordMatching p.1, p.2)) := by
+    intro t
+    let q0 : Torus × EuclideanHalfSpace 1 := (t, halfZero)
+    have hq0l : q0 ∈ cliffordLeftCollar.{u}.source := by
+      rw [cliffordLeftCollar_source]
+      exact halfZero_mem_halfCollarSource t
+    have hq0r : q0 ∈ cliffordRightCollarSwapped.{u}.source := by
+      refine ⟨mem_univ _, ?_⟩
+      change (cliffordMatching t, halfZero) ∈ cliffordRightCollar.{u}.source
+      rw [cliffordRightCollar_source]
+      exact halfZero_mem_halfCollarSource _
+    have hl := cliffordLeftCollar.{u}.isLocalDiffeomorphAt halfCollarModel (𝓡∂ 3) ∞ hq0l
+    have hr := cliffordRightCollarSwapped.{u}.isLocalDiffeomorphAt halfCollarModel (𝓡∂ 3) ∞ hq0r
+    let L : TangentSpace halfCollarModel q0 ≃ₗ[ℝ] EuclideanSpace ℝ (Fin 3) :=
+      (hl.mfderivToContinuousLinearEquiv (by simp)).toLinearEquiv
+    let R : TangentSpace halfCollarModel q0 ≃ₗ[ℝ] EuclideanSpace ℝ (Fin 3) :=
+      (hr.mfderivToContinuousLinearEquiv (by simp)).toLinearEquiv
+    refine ⟨L, R, fun v => rfl, fun v => rfl, ?_⟩
+    have hL : ∀ v : TangentSpace halfCollarModel q0,
+        L v = mfderiv halfCollarModel (𝓡∂ 3) cliffordLeftCollar.{u} q0 v := fun _ => rfl
+    have hR : ∀ v : TangentSpace halfCollarModel q0,
+        R v = mfderiv halfCollarModel (𝓡∂ 3) cliffordRightCollarSwapped.{u} q0 v := fun _ => rfl
+    change TangentSpace halfCollarModel q0 ≃ₗ[ℝ] EuclideanSpace ℝ (Fin 3) at L R
+    let D : (x : CliffordCut.{u}) → EuclideanSpace ℝ (Fin 3) ≃ₗ[ℝ] EuclideanSpace ℝ (Fin 3) :=
+      fun x => (Manifold.differentialEquivOfBijective (𝓡∂ 3) (𝓡 3) cliffordFold
+        mfderiv_cliffordFold_bijective x).toLinearEquiv
+    have hD : ∀ (x : CliffordCut.{u}) (v : EuclideanSpace ℝ (Fin 3)),
+        D x v = mfderiv (𝓡∂ 3) (𝓡 3) cliffordFold x v := fun _ _ => rfl
+    have hO : ∀ x : CliffordCut.{u}, cliffordCutOrientation.orientation x =
+        Orientation.map (Fin 3) (D x).symm
+          (standardThreeSphereLift.{u}.orientation.orientation (cliffordFold x)) := by
+      intro x
+      rw [← orientation_map_cliffordCutOrientation x]
+      exact (Equiv.symm_apply_apply (Orientation.map (Fin 3) (D x)) _).symm
+    let y0 : Torus × ℝ := halfCollarHeight q0
+    have hS := cliffordSeam.{u}.isLocalDiffeomorphAt signedCollarModel (𝓡 3) ∞
+      (halfCollarHeight_mem_cliffordSeam_source.{u} t)
+    let dS : TangentSpace signedCollarModel y0 ≃ₗ[ℝ] EuclideanSpace ℝ (Fin 3) :=
+      (hS.mfderivToContinuousLinearEquiv (by simp)).toLinearEquiv
+    have hdS : ∀ w : TangentSpace signedCollarModel y0,
+        dS w = mfderiv signedCollarModel (𝓡 3) cliffordSeam.{u} y0 w := fun _ => rfl
+    change TangentSpace signedCollarModel y0 ≃ₗ[ℝ] EuclideanSpace ℝ (Fin 3) at dS
+    have hleft : ∀ v : TangentSpace halfCollarModel q0,
+        D (cliffordLeftCollar q0) (L v) = dS
+          (mfderiv signedCollarModel signedCollarModel seamReflection y0
+            (mfderiv halfCollarModel signedCollarModel halfCollarHeight q0 v)) := by
+      intro v
+      exact (hD _ (L v)).trans ((congrArg
+        (mfderiv (𝓡∂ 3) (𝓡 3) cliffordFold (cliffordLeftCollar q0)) (hL v)).trans
+          ((mfderiv_cliffordFold_leftCollar_apply t v).trans (hdS _).symm))
+    have hright : ∀ v : TangentSpace halfCollarModel q0,
+        D (cliffordRightCollarSwapped q0) (R v) = dS
+          (mfderiv halfCollarModel signedCollarModel halfCollarHeight q0 v) := by
+      intro v
+      exact (hD _ (R v)).trans ((congrArg
+        (mfderiv (𝓡∂ 3) (𝓡 3) cliffordFold (cliffordRightCollarSwapped q0)) (hR v)).trans
+          ((mfderiv_cliffordFold_rightCollar_apply t v).trans (hdS _).symm))
+    let P : TangentSpace signedCollarModel y0 →ₗ[ℝ] TangentSpace signedCollarModel y0 :=
+      (LinearMap.id : (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) →ₗ[ℝ] _).prodMap
+        (-LinearMap.id : ℝ →ₗ[ℝ] ℝ)
+    have hpt : cliffordFold (cliffordRightCollarSwapped.{u} q0) =
+        cliffordFold (cliffordLeftCollar.{u} q0) := by
+      change sphereSwap (cliffordTorusPoint (cliffordMatching t)).val =
+        (cliffordTorusPoint t).val
+      rw [sphereSwap_cliffordTorusPoint, cliffordMatching_apply, Prod.swap_swap]
+    have hOS : ∀ p₁ p₂ : SphereCarrier.{u}, p₁ = p₂ →
+        standardThreeSphereLift.{u}.orientation.orientation p₁ =
+          standardThreeSphereLift.{u}.orientation.orientation p₂ := by
+      rintro _ _ rfl
+      rfl
+    let j : TangentSpace halfCollarModel q0 →ₗ[ℝ] TangentSpace signedCollarModel y0 :=
+      (mfderiv halfCollarModel signedCollarModel halfCollarHeight q0).toLinearMap
+    have hLP : ∀ v : TangentSpace halfCollarModel q0,
+        D (cliffordLeftCollar q0) (L v) = dS (P (j v)) := by
+      intro v
+      exact (hleft v).trans (congrArg dS (mfderiv_seamReflection_apply _ _))
+    have hRP : ∀ v : TangentSpace halfCollarModel q0,
+        D (cliffordRightCollarSwapped q0) (R v) = dS (j v) := hright
+    have hPdet : LinearMap.det P = -1 :=
+      det_prodMap_id_neg (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))
+    have hP : LinearMap.det P < 0 := hPdet.trans_lt (by norm_num)
+    let o : Orientation ℝ (EuclideanSpace ℝ (Fin 3)) (Fin 3) :=
+      standardThreeSphereLift.{u}.orientation.orientation (cliffordFold (cliffordLeftCollar q0))
+    have hOL : cliffordCutOrientation.orientation (cliffordLeftCollar q0) =
+        Orientation.map (Fin 3) (D (cliffordLeftCollar q0)).symm o := hO _
+    have hOR : cliffordCutOrientation.orientation (cliffordRightCollarSwapped q0) =
+        Orientation.map (Fin 3) (D (cliffordRightCollarSwapped q0)).symm o :=
+      (hO _).trans (congrArg (Orientation.map (Fin 3)
+        (D (cliffordRightCollarSwapped q0)).symm) (hOS _ _ hpt))
+    have key :
+        Orientation.map (Fin 3) L.symm
+            (Orientation.map (Fin 3) (D (cliffordLeftCollar q0)).symm o) =
+          -Orientation.map (Fin 3) R.symm
+            (Orientation.map (Fin 3) (D (cliffordRightCollarSwapped q0)).symm o) :=
+      orientation_pullback_reflection
+        (V := TangentSpace halfCollarModel q0) (T := TangentSpace signedCollarModel y0)
+        (W := EuclideanSpace ℝ (Fin 3)) (n := 3)
+        (finrank_halfCollarTangent q0) L R (D (cliffordLeftCollar q0))
+        (D (cliffordRightCollarSwapped q0)) dS P j o hLP hRP hP
+    have result :
+        Orientation.map (Fin 3) L.symm
+            (cliffordCutOrientation.orientation (cliffordLeftCollar q0)) =
+          -Orientation.map (Fin 3) R.symm
+            (cliffordCutOrientation.orientation (cliffordRightCollarSwapped q0)) :=
+      (congrArg (Orientation.map (Fin 3) L.symm) hOL).trans
+        (key.trans (congrArg (fun z => -Orientation.map (Fin 3) R.symm z) hOR).symm)
+    exact result
+  exact closed
 end GC.GraphManifold

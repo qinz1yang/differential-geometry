@@ -176,26 +176,80 @@ private lemma coordinateFrameCoeff_mdifferentiableAt_center
         (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_isLocalFrame_one (I := I)
           x₀).coeff l y (Z.toFun y)) x₀ := by
   classical
-  have hZ1 : ContMDiffAt I (I.prod 𝓘(Real, E)) (1 : WithTop ℕ∞)
-      (fun y : M => (⟨y, Z.toFun y⟩ : TotalSpace E (TangentSpace I : M -> Type _))) x₀ :=
-    (Z.contMDiff x₀).of_le (by norm_num)
   set e := DifferentialGeometry.Tensor.Coordinates.coordinateTrivializationAt (I := I) x₀ with
     he_def
   have hxe : x₀ ∈ e.baseSet := by
     simp [e, DifferentialGeometry.Tensor.Coordinates.coordinateTrivializationAt]
-  have hraw :=
-    contMDiffAt_localFrameCoeff
-      (I := I) (V := TangentSpace I) (e := e)
-      (b := Module.finBasis Real E) (s := Z.toFun)
-      (k := (1 : WithTop ℕ∞)) hxe hZ1 l
-  have hcoeff : ContMDiffAt I 𝓘(Real, Real) (1 : WithTop ℕ∞)
-      (fun y : M =>
-        (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_isLocalFrame_one (I := I)
-          x₀).coeff l y (Z.toFun y)) x₀ := by
-    change ContMDiffAt I 𝓘(Real, Real) (1 : WithTop ℕ∞)
-      (fun y => (Trivialization.localFrameCoeff I e (Module.finBasis Real E) l y) (Z.toFun y)) x₀
-    exact hraw
-  exact hcoeff.mdifferentiableAt (by norm_num : (1 : WithTop ℕ∞) ≠ 0)
+  change MDifferentiableAt I 𝓘(Real, Real)
+    (fun y => (Trivialization.localFrameCoeff I e (Module.finBasis Real E) l y) (Z.toFun y)) x₀
+  exact mdifferentiableAt_localFrameCoeff
+    (I := I) (V := TangentSpace I) (e := e)
+    (b := Module.finBasis Real E) (s := Z.toFun) hxe Z.mdifferentiableAt l
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
+    [SigmaCompactSpace M] in
+private lemma covariantDerivative_sum_smul_at
+    {ι : Type*} [Fintype ι]
+    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
+    (f : ι → M → Real) (V : ι → (y : M) → TangentSpace I y) (x : M)
+    (hf : ∀ l, MDifferentiableAt I 𝓘(Real, Real) (f l) x)
+    (hV : ∀ l, MDifferentiableAt I (I.prod 𝓘(Real, E))
+      (fun y : M => (⟨y, V l y⟩ : TotalSpace E (TangentSpace I : M -> Type _))) x) :
+    cov (fun y : M => ∑ l, f l y • V l y) x =
+      ∑ l, (f l x • cov (V l) x +
+        (mvfderiv (I := I) (f l) x).smulRight (V l x)) := by
+  classical
+  have hsummand : ∀ l : ι,
+      MDifferentiableAt I (I.prod 𝓘(Real, E))
+        (fun y : M => (⟨y, f l y • V l y⟩ :
+          TotalSpace E (TangentSpace I : M -> Type _))) x :=
+    fun l => (hf l).smul_section (hV l)
+  have hpartial : ∀ s : Finset ι,
+      MDifferentiableAt I (I.prod 𝓘(Real, E))
+        (fun y : M => (⟨y, ∑ l ∈ s, f l y • V l y⟩ :
+          TotalSpace E (TangentSpace I : M -> Type _))) x :=
+    fun _ => MDifferentiableAt.sum_section (fun l _ => hsummand l)
+  have hadd : ∀ s : Finset ι,
+      cov (fun y : M => ∑ l ∈ s, f l y • V l y) x =
+        ∑ l ∈ s, (f l x • cov (V l) x +
+          (mvfderiv (I := I) (f l) x).smulRight (V l x)) := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty =>
+        simp only [Finset.sum_empty]
+        exact cov.isCovariantDerivativeOnUniv.zero
+    | insert a s ha ih =>
+        have heqfun : (fun y : M => ∑ l ∈ insert a s, f l y • V l y) =
+            ((fun y : M => f a y • V a y) + fun y : M => ∑ l ∈ s, f l y • V l y) := by
+          funext y; simp only [Pi.add_apply]; rw [Finset.sum_insert ha]
+        rw [heqfun]
+        rw [cov.isCovariantDerivativeOnUniv.add (hsummand a) (hpartial s)]
+        rw [Finset.sum_insert ha, ih]
+        congr 1
+        have hleib := cov.isCovariantDerivativeOnUniv.leibniz
+          (σ := V a) (g := f a) (hV a) (hf a)
+        change cov (f a • V a) x = _
+        rw [hleib]
+  exact hadd Finset.univ
+
+private lemma frameCoeff_sum_leibniz
+    {ι V W : Type*} [Fintype ι] [DecidableEq ι]
+    [NormedAddCommGroup V] [NormedSpace Real V]
+    [NormedAddCommGroup W] [NormedSpace Real W]
+    (k : ι) (c : W →ₗ[Real] Real) (A : ι → V →L[Real] W)
+    (d : ι → V →L[Real] Real) (v : V) (frame : ι → W) (f : ι → Real)
+    (hc : ∀ l, c (frame l) = if k = l then 1 else 0) :
+    c ((∑ l, (f l • A l + (d l).smulRight (frame l))) v) =
+      d k v + ∑ l, c (A l v) * f l := by
+  have hd : (∑ l, d l v * c (frame l)) = d k v := by
+    simp only [hc, mul_ite, mul_one, mul_zero]
+    rw [Finset.sum_ite_eq, if_pos (Finset.mem_univ k)]
+  rw [sum_apply, map_sum]
+  simp only [add_apply, smul_apply, ContinuousLinearMap.smulRight_apply,
+    map_add, map_smul, smul_eq_mul]
+  rw [Finset.sum_add_distrib, hd, add_comm]
+  exact congrArg (fun t => d k v + t)
+    (Finset.sum_congr rfl fun l _ => mul_comm (f l) (c (A l v)))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
@@ -244,110 +298,30 @@ private lemma coeff_cov_eq_deriv_add_christoffel
   have hZexp : ∀ᶠ y in 𝓝 x₀, Z.toFun y = ∑ l, Zc l y • frame l y := by
     filter_upwards [hu_nhds] with y hy
     exact hframe.coeff_sum_eq (fun z => Z.toFun z) hy
-  have hsummand_diff : ∀ l : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-      MDifferentiableAt I (I.prod 𝓘(Real, E))
-        (fun y : M => (⟨y, Zc l y • frame l y⟩ :
-          TotalSpace E (TangentSpace I : M -> Type _))) x₀ := by
-    intro l
-    exact (hZc_diff l).smul_section (hframevec_diff l)
-  have hpartial_diff : ∀ (s : Finset
-    (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E)),
-      MDifferentiableAt I (I.prod 𝓘(Real, E))
-        (fun y : M => (⟨y, ∑ l ∈ s, Zc l y • frame l y⟩ :
-          TotalSpace E (TangentSpace I : M -> Type _))) x₀ := by
-    intro s
-    induction s using Finset.induction_on with
-    | empty =>
-        have hz : MDifferentiableAt I (I.prod 𝓘(Real, E))
-            (fun y : M => (⟨y, (0 : TangentSpace I y)⟩ :
-              TotalSpace E (TangentSpace I : M -> Type _))) x₀ :=
-          mdifferentiableAt_zeroSection (𝕜 := Real) (E := (TangentSpace I : M → Type _))
-            (F := E) (IB := I) (x := x₀)
-        simpa only [Finset.sum_empty] using hz
-    | insert a s ha ih =>
-        have heq : (fun y : M => (⟨y, ∑ l ∈ insert a s, Zc l y • frame l y⟩ :
-              TotalSpace E (TangentSpace I : M -> Type _))) =
-            (fun y : M => (⟨y, Zc a y • frame a y + ∑ l ∈ s, Zc l y • frame l y⟩ :
-              TotalSpace E (TangentSpace I : M -> Type _))) := by
-          funext y; rw [Finset.sum_insert ha]
-        rw [heq]
-        exact mdifferentiableAt_add_section (hsummand_diff a) ih
-  have hcov_sum :
-      cov (fun y : M => ∑ l, Zc l y • frame l y) x₀ =
-        ∑ l, (Zc l x₀ • cov (frame l) x₀ +
-          (mvfderiv (I := I) (Zc l) x₀).smulRight (frame l x₀)) := by
-    classical
-    have hadd : ∀ (s : Finset
-      (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E)),
-        cov (fun y : M => ∑ l ∈ s, Zc l y • frame l y) x₀ =
-          ∑ l ∈ s, (Zc l x₀ • cov (frame l) x₀ +
-            (mvfderiv (I := I) (Zc l) x₀).smulRight (frame l x₀)) := by
-      intro s
-      induction s using Finset.induction_on with
-      | empty =>
-          simp only [Finset.sum_empty]
-          exact cov.isCovariantDerivativeOnUniv.zero
-      | insert a s ha ih =>
-          have heqfun : (fun y : M => ∑ l ∈ insert a s, Zc l y • frame l y) =
-              ((fun y : M => Zc a y • frame a y) + fun y : M => ∑ l ∈ s, Zc l y • frame l y) := by
-            funext y; simp only [Pi.add_apply]; rw [Finset.sum_insert ha]
-          rw [heqfun]
-          rw [cov.isCovariantDerivativeOnUniv.add (hsummand_diff a) (hpartial_diff s)]
-          rw [Finset.sum_insert ha, ih]
-          congr 1
-          have hleib := cov.isCovariantDerivativeOnUniv.leibniz
-            (σ := fun y => frame a y) (g := Zc a) (hframevec_diff a) (hZc_diff a)
-          have hsmul_eq : (fun y : M => Zc a y • frame a y) = Zc a • (fun y => frame a y) := rfl
-          rw [hsmul_eq, hleib]
-    exact hadd Finset.univ
   have hcovZ :
       cov Z.toFun x₀ =
         ∑ l, (Zc l x₀ • cov (frame l) x₀ +
           (mvfderiv (I := I) (Zc l) x₀).smulRight (frame l x₀)) := by
-    rw [← hcov_sum]
-    exact cov.isCovariantDerivativeOnUniv.congr_of_eventuallyEq hZdiff
-      (hpartial_diff Finset.univ)
-      univ_mem hZexp
-  rw [hcovZ]
-  rw [sum_apply]
-  rw [map_sum]
-  have hk_each : ∀ l,
-      hframe.coeff k x₀
-          ((Zc l x₀ • cov (frame l) x₀ +
-            (mvfderiv (I := I) (Zc l) x₀).smulRight (frame l x₀)) (frame i x₀)) =
-        Zc l x₀ *
-            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame cov frame hframe x₀ i l
-              k +
-          (if k = l then mvfderiv (I := I) (Zc k) x₀ (frame i x₀) else 0) := by
+    calc cov Z.toFun x₀ = cov (fun y : M => ∑ l, Zc l y • frame l y) x₀ :=
+        cov.isCovariantDerivativeOnUniv.congr_of_eventuallyEq hZdiff
+          (MDifferentiableAt.sum_section
+            (fun l _ => (hZc_diff l).smul_section (hframevec_diff l)))
+          univ_mem hZexp
+      _ = _ := covariantDerivative_sum_smul_at cov Zc frame x₀ hZc_diff hframevec_diff
+  have hcoeff_frame : ∀ l,
+      hframe.coeff k x₀ (frame l x₀) = (if k = l then (1 : Real) else 0) := by
     intro l
-    rw [add_apply, smul_apply,
-      ContinuousLinearMap.smulRight_apply, map_add]
-    congr 1
-    · rw [map_smul, smul_eq_mul]
-      congr 1
-    · rw [map_smul, smul_eq_mul]
-      have hcoeff_frame : hframe.coeff k x₀ (frame l x₀) = (if k = l then (1 : Real) else 0) := by
-        rw [IsLocalFrameOn.coeff_apply_of_mem hframe hx₀]
-        rw [show frame l x₀ = (hframe.toBasisAt hx₀) l from
-          (IsLocalFrameOn.toBasisAt_coe hframe hx₀ l).symm]
-        rw [Module.Basis.repr_self_apply]
-        by_cases hlk : l = k
-        · simp only [hlk]
-        · rw [ite_eq_right hlk, ite_eq_right (fun h => hlk h.symm)]
-      rw [hcoeff_frame]
-      by_cases hkl : k = l
-      · subst l
-        simp only [ite_eq_left True.intro, mul_one]
-      · simp only [ite_eq_right hkl, mul_zero]
-  rw [Finset.sum_congr rfl fun l _ => hk_each l]
-  rw [Finset.sum_add_distrib]
-  rw [add_comm]
-  congr 1
-  · rw [Finset.sum_ite_eq Finset.univ k (fun _ => mvfderiv (I := I) (Zc k) x₀ (frame i x₀))]
-    rw [ite_eq_left (Finset.mem_univ k)]
-  · refine Finset.sum_congr rfl fun l _ => ?_
-    rw [hZc_def]
-    exact mul_comm _ _
+    rw [IsLocalFrameOn.coeff_apply_of_mem hframe hx₀]
+    rw [show frame l x₀ = (hframe.toBasisAt hx₀) l from
+      (IsLocalFrameOn.toBasisAt_coe hframe hx₀ l).symm]
+    rw [Module.Basis.repr_self_apply]
+    by_cases hlk : l = k
+    · simp only [hlk]
+    · rw [ite_eq_right hlk, ite_eq_right (fun h => hlk h.symm)]
+  rw [hcovZ]
+  exact frameCoeff_sum_leibniz k (hframe.coeff k x₀)
+    (fun l => cov (frame l) x₀) (fun l => mvfderiv (I := I) (Zc l) x₀)
+    (frame i x₀) (fun l => frame l x₀) (fun l => Zc l x₀) hcoeff_frame
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
@@ -388,6 +362,26 @@ private lemma inner_cov_frame_eq
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [map_smul, smul_apply, smul_eq_mul]
   rw [coeff_cov_eq_deriv_add_christoffel cov Z x₀ i k]
+
+private lemma frame_contraction_sum
+    {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (A B C : ι → ι → Real)
+    (hcontract : ∀ i k, (∑ j, A i j * B k j) = if i = k then 1 else 0) :
+    (∑ i, ∑ j, A i j * ∑ k, C i k * B k j) = ∑ i, C i i := by
+  refine Finset.sum_congr rfl fun i _ => ?_
+  calc (∑ j, A i j * ∑ k, C i k * B k j)
+      = ∑ k, C i k * ∑ j, A i j * B k j := by
+        simp only [Finset.mul_sum]
+        rw [Finset.sum_comm]
+        exact Finset.sum_congr rfl fun k _ =>
+          Finset.sum_congr rfl fun j _ => mul_left_comm _ _ _
+    _ = ∑ k, C i k * (if i = k then 1 else 0) := by
+        exact Finset.sum_congr rfl fun k _ => congrArg (C i k * ·) (hcontract i k)
+    _ = C i i := by
+        rw [Finset.sum_eq_single i]
+        · rw [ite_eq_left rfl, mul_one]
+        · intro k _ hki; rw [ite_eq_right (fun h => hki h.symm), mul_zero]
+        · intro hi; exact absurd (Finset.mem_univ i) hi
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -446,25 +440,7 @@ theorem divergence_g_eq_coordinateFrame_covariant_divergence
       = ∑ i, ∑ j, gInv i j * ∑ k, C i k * g.inner x (frame k x) (frame j x) := by
         refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
         rw [inner_cov_frame_eq (LeviCivita (I := I) g) g Z x i j]
-    _ = ∑ i, ∑ k, C i k * (∑ j, gInv i j * g.inner x (frame k x) (frame j x)) := by
-        refine Finset.sum_congr rfl fun i _ => ?_
-        rw [show (∑ j, gInv i j * ∑ k, C i k * g.inner x (frame k x) (frame j x)) =
-              ∑ j, ∑ k, gInv i j * (C i k * g.inner x (frame k x) (frame j x)) from by
-            refine Finset.sum_congr rfl fun j _ => ?_
-            rw [Finset.mul_sum]]
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl fun k _ => ?_
-        rw [Finset.mul_sum]
-        refine Finset.sum_congr rfl fun j _ => ?_
-        ring
-    _ = ∑ i, ∑ k, C i k * (if i = k then (1 : Real) else 0) := by
-        refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun k _ => ?_
-        rw [hcontract i k]
-    _ = ∑ i, C i i := by
-        refine Finset.sum_congr rfl fun i _ => ?_
-        rw [Finset.sum_eq_single i]
-        · rw [ite_eq_left rfl, mul_one]
-        · intro k _ hki; rw [ite_eq_right (fun h => hki h.symm), mul_zero]
-        · intro hi; exact absurd (Finset.mem_univ i) hi
+    _ = ∑ i, C i i := frame_contraction_sum gInv
+      (fun k j => g.inner x (frame k x) (frame j x)) C hcontract
 
 end DifferentialGeometry.Geometry.Connection

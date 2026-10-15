@@ -217,7 +217,7 @@ theorem second_variation_of_arcLength_eq_indexForm
           (fderiv ℝ G (s, t) (1, 0)) s := by
         have := TwoParameterDerivative.hasDerivAt_slice_fst (fun u v : ℝ => G (u, v)) s t
           ((hGcdiff.differentiable (by simp)).differentiableAt)
-        simpa using this
+        exact this
       set fsh : ℝ → ℝ → M := fun a b : ℝ => f (s + a) b with hfsh
       have hfsh_smooth : IsSmoothVariation (I := I) fsh := by
         have hshift : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (8 : ℕ)
@@ -265,7 +265,7 @@ theorem second_variation_of_arcLength_eq_indexForm
           (fderiv ℝ G (s, t) (1, 0)) s := by
         have := TwoParameterDerivative.hasDerivAt_slice_fst (fun u v : ℝ => G (u, v)) s t
           ((hGcdiff.differentiable (by simp)).differentiableAt)
-        simpa using this
+        exact this
       have hsqrt_slice : HasDerivAt (fun u : ℝ => Real.sqrt (G (u, t)))
           (fderiv ℝ G (s, t) (1, 0) / (2 * Real.sqrt (G (s, t)))) s :=
         hGslice.sqrt (ne_of_gt hpos)
@@ -274,7 +274,7 @@ theorem second_variation_of_arcLength_eq_indexForm
             (fun p : ℝ × ℝ => Real.sqrt (G p)) (s, t) :=
           ((hGcdiff.contDiffAt (x := (s, t))).sqrt (ne_of_gt hpos)).differentiableAt (by simp)
         have := TwoParameterDerivative.hasDerivAt_slice_fst (fun u v : ℝ => Real.sqrt (G (u, v))) s t hslicediff
-        simpa [hP] using this
+        simpa only [hP] using this
       exact hP_isfderiv.unique hsqrt_slice
   have hGpartial_cdiff : ContDiff ℝ (6 : ℕ)
       (fun p : ℝ × ℝ => fderiv ℝ G p (1, 0)) := by
@@ -338,7 +338,7 @@ theorem second_variation_of_arcLength_eq_indexForm
           ((hP_cdiff.differentiableOn (by norm_cast)).differentiableAt
             (hUopen.mem_nhds hsU))
         have := TwoParameterDerivative.hasDerivAt_slice_fst (fun u v : ℝ => P (u, v)) s t hPdiffAt
-        simpa [hQ] using this
+        simpa only [hQ] using this
       set Kset : Set (ℝ × ℝ) := Set.Icc (-δ') δ' ×ˢ Set.Icc (0 : ℝ) L with hKset
       have hKcompact : IsCompact Kset := (isCompact_Icc).prod isCompact_Icc
       have hKne : Kset.Nonempty :=
@@ -475,7 +475,7 @@ theorem second_variation_of_arcLength_eq_indexForm
         have hGslice : HasDerivAt (fun u : ℝ => G (u, t)) (g_s t) 0 := by
           have := TwoParameterDerivative.hasDerivAt_slice_fst (fun u v : ℝ => G (u, v)) 0 t
             ((hGcdiff.differentiable (by simp)).differentiableAt)
-          simpa [hg_sdef] using this
+          simpa only [hg_sdef] using this
         have hS1' : HasDerivAt (fun u : ℝ => G (u, t))
             (2 * g.inner (f 0 t)
               (covDerivAlong (I := I) g (fun s : ℝ => f s t)
@@ -506,7 +506,7 @@ theorem second_variation_of_arcLength_eq_indexForm
           have hGslice : HasDerivAt (fun u : ℝ => G (u, t)) (fderiv ℝ G (0, t) (1, 0)) 0 := by
             have := TwoParameterDerivative.hasDerivAt_slice_fst (fun u v : ℝ => G (u, v)) 0 t
               ((hGcdiff.differentiable (by simp)).differentiableAt)
-            simpa using this
+            exact this
           rw [hPval 0 t (by rw [hG0]; exact one_pos)]
           exact hGslice.sqrt (by rw [hG0]; exact one_ne_zero)
         have hP0 : P (0, t) = 0 := by
@@ -519,7 +519,7 @@ theorem second_variation_of_arcLength_eq_indexForm
           have hprod' : HasDerivAt (fun s : ℝ => P (s, t) * Real.sqrt (G (s, t)))
               (Q (0, t)) 0 := by
             have heq : Q (0, t) * Real.sqrt (G (0, t)) + P (0, t) * P (0, t) = Q (0, t) := by
-              rw [hsqrt0, hP0]; ring
+              simp only [hsqrt0, hP0, mul_one, zero_mul, add_zero]
             rw [← heq]; exact hprod
           have := hprod'.const_mul (2 : ℝ)
           exact this
@@ -535,7 +535,8 @@ theorem second_variation_of_arcLength_eq_indexForm
           rw [hPval s t hGpos]
           have hsqrtne : Real.sqrt (G (s, t)) ≠ 0 := by
             rw [Real.sqrt_ne_zero (le_of_lt hGpos)]; exact ne_of_gt hGpos
-          field_simp
+          rw [mul_left_comm,
+            div_mul_cancel₀ _ (mul_ne_zero (by norm_num : (2 : ℝ) ≠ 0) hsqrtne)]
         have h2Q : 2 * Q (0, t) = g_ss t :=
           (hLHS.congr_of_eventuallyEq hagree.symm).unique hRHS
         exact (eq_div_iff (by norm_num : (2 : ℝ) ≠ 0)).2
@@ -549,6 +550,9 @@ theorem second_variation_of_arcLength_eq_indexForm
             + g.inner (γ t) (covDerivAlong (I := I) g γ Vsec t)
               (covDerivAlong (I := I) g γ Vsec t) := by
         as_aux_lemma =>
+          have hhalf : ∀ a : ℝ, (2 * a) / 2 = a := by
+            intro a
+            ring
           intro t ht
           set c : ℝ → M := fun s : ℝ => f s t with hc
           set velocityTsec : ∀ s : ℝ, TangentSpace I (c s) := fun s : ℝ =>
@@ -608,7 +612,7 @@ theorem second_variation_of_arcLength_eq_indexForm
             exact hcm
           have huniq := (hgss_deriv t).unique hmc''
           rw [huniq]
-          ring
+          exact hhalf _
       have hgss_int :
           (∫ t in (0 : ℝ)..L, g_ss t / 2) = indexForm (I := I) g γ 0 L V V := by
         as_aux_lemma =>
@@ -744,8 +748,8 @@ theorem second_variation_of_arcLength_eq_indexForm
                       (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t))
                       (V t) (γ' t) (γ' t)) (V t) := rfl
             rw [hIFI, hWexp, hskew t]
-            rw [hVsecfun]
-            ring
+            rw [hVsecfun, sub_eq_add_neg]
+            ac_rfl
           have hγ_C1On : ContMDiffOn (𝓘(ℝ, ℝ)) I 1 γ (Set.Icc 0 L) :=
             (hγ_smooth.of_le (by exact_mod_cast (by norm_num : (1 : ℕ) ≤ 8))).contMDiffOn
           have hV_total : ContinuousOn

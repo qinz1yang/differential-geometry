@@ -323,12 +323,11 @@ private theorem line_initial_of_compact_level
   have hdecreasing (N : ℕ) : F (N + 1) ⊆ F N := by
     intro u hu
     refine ⟨hu.1, fun s hs t ht ↦ ?_⟩
-    have hs' : s ∈ Icc (-((N + 1 : ℕ) : ℝ)) ((N + 1 : ℕ) : ℝ) := by
-      simp only [Nat.cast_add, Nat.cast_one]
-      constructor <;> linarith [hs.1, hs.2]
-    have ht' : t ∈ Icc (-((N + 1 : ℕ) : ℝ)) ((N + 1 : ℕ) : ℝ) := by
-      simp only [Nat.cast_add, Nat.cast_one]
-      constructor <;> linarith [ht.1, ht.2]
+    have hN : (N : ℝ) ≤ ((N + 1 : ℕ) : ℝ) := Nat.cast_le.mpr (Nat.le_succ N)
+    have hs' : s ∈ Icc (-((N + 1 : ℕ) : ℝ)) ((N + 1 : ℕ) : ℝ) :=
+      ⟨(neg_le_neg hN).trans hs.1, hs.2.trans hN⟩
+    have ht' : t ∈ Icc (-((N + 1 : ℕ) : ℝ)) ((N + 1 : ℕ) : ℝ) :=
+      ⟨(neg_le_neg hN).trans ht.1, ht.2.trans hN⟩
     exact hu.2 s hs' t ht'
   have hcompact : IsCompact (F 0) :=
     (metricUnitOn_compact g hzero).of_isClosed_subset (hclosed 0)

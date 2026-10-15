@@ -61,6 +61,18 @@ private theorem shift_mem_cthickening_tsupport {d : ℕ}
   rw [hsing, mul_one, Real.norm_eq_abs]
 
 
+private theorem diffQuot_eq_on_tsupport_of_eq_on_cthickening {d : ℕ}
+    (η f g : EuclideanSpace ℝ (Fin d) → ℝ) (k : Fin d) (h : ℝ)
+    (hfg : ∀ x ∈ Metric.cthickening |h| (tsupport η), f x = g x)
+    (x : EuclideanSpace ℝ (Fin d)) (hx : x ∈ tsupport η) :
+    DifferentialGeometry.Analysis.Sobolev.diffQuot k h f x =
+      DifferentialGeometry.Analysis.Sobolev.diffQuot k h g x := by
+  change (if h = 0 then 0 else (f (x + h • EuclideanSpace.single k 1) - f x) / h) =
+    (if h = 0 then 0 else (g (x + h • EuclideanSpace.single k 1) - g x) / h)
+  rw [hfg _ (shift_mem_cthickening_tsupport η k h x hx),
+    hfg x (Metric.self_subset_cthickening _ hx)]
+
+
 theorem weighted_diffQuot_weakPartial_energy_le
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     {g : SmoothRiemannianMetric I M} {α : M}
@@ -307,47 +319,16 @@ theorem weighted_diffQuot_weakPartial_energy_le
         DifferentialGeometry.Analysis.Sobolev.diffQuot
           (d := Module.finrank ℝ E) k h (D.weakPartial l) x := by
     intro l x hx
-    have hx_in_cthick_h : x ∈ Metric.cthickening |h| (tsupport η) :=
-      h_self_subset_cthick_h hx
-    have h_shift_in_cthick_h :
-        x + h • EuclideanSpace.single k 1 ∈
-          Metric.cthickening |h| (tsupport η) := by
-      exact shift_mem_cthickening_tsupport η k h x hx
-    have hG_at : G l x = D.weakPartial l x :=
-      hG_eq_on_cthick_h l x hx_in_cthick_h
-    have hG_shift : G l (x + h • EuclideanSpace.single k 1) =
-        D.weakPartial l (x + h • EuclideanSpace.single k 1) :=
-      hG_eq_on_cthick_h l _ h_shift_in_cthick_h
-    change
-      (if h = 0 then 0 else
-        (G l (x + h • EuclideanSpace.single k 1) - G l x) / h) =
-      (if h = 0 then 0 else
-        (D.weakPartial l (x + h • EuclideanSpace.single k 1) -
-          D.weakPartial l x) / h)
-    rw [ite_eq_right hh, ite_eq_right hh, hG_at, hG_shift]
+    exact diffQuot_eq_on_tsupport_of_eq_on_cthickening η (G l) (D.weakPartial l)
+      k h (hG_eq_on_cthick_h l) x hx
   have h_diffQuot_u_g_eq_on_tsupport : ∀ x ∈ tsupport η,
       DifferentialGeometry.Analysis.Sobolev.diffQuot
         (d := Module.finrank ℝ E) k h u_g x =
       DifferentialGeometry.Analysis.Sobolev.diffQuot
         (d := Module.finrank ℝ E) k h D.uChart x := by
     intro x hx
-    have hx_in_cthick_h : x ∈ Metric.cthickening |h| (tsupport η) :=
-      h_self_subset_cthick_h hx
-    have h_shift_in_cthick_h :
-        x + h • EuclideanSpace.single k 1 ∈
-          Metric.cthickening |h| (tsupport η) := by
-      exact shift_mem_cthickening_tsupport η k h x hx
-    have hu_at : u_g x = D.uChart x :=
-      hu_g_eq_on_cthick_h x hx_in_cthick_h
-    have hu_shift : u_g (x + h • EuclideanSpace.single k 1) =
-        D.uChart (x + h • EuclideanSpace.single k 1) :=
-      hu_g_eq_on_cthick_h _ h_shift_in_cthick_h
-    change
-      (if h = 0 then 0 else
-        (u_g (x + h • EuclideanSpace.single k 1) - u_g x) / h) =
-      (if h = 0 then 0 else
-        (D.uChart (x + h • EuclideanSpace.single k 1) - D.uChart x) / h)
-    rw [ite_eq_right hh, ite_eq_right hh, hu_at, hu_shift]
+    exact diffQuot_eq_on_tsupport_of_eq_on_cthickening η u_g D.uChart
+      k h hu_g_eq_on_cthick_h x hx
   have h_LHS_pointwise :
       (fun x => (η x)^2 *
         ∑ l : Fin (Module.finrank ℝ E),
@@ -405,31 +386,9 @@ theorem weighted_diffQuot_weakPartial_energy_le
         (d := Module.finrank ℝ E) k h
         (fun y : EuclN => weightedInvGramOnEuclid (I := I) g α i j y) x := by
     intro i j x hx
-    have h_shift_in_cthick_h :
-        x + h • EuclideanSpace.single k 1 ∈
-          Metric.cthickening |h| (tsupport η) := by
-      exact shift_mem_cthickening_tsupport η k h x hx
-    have h_shift_in_cthickR0 :
-        x + h • EuclideanSpace.single k 1 ∈
-          Metric.cthickening R₀ (tsupport η) :=
-      h_cthick_h_subset_cthickR0 h_shift_in_cthick_h
-    have hx_in_cthickR0 : x ∈ Metric.cthickening R₀ (tsupport η) :=
-      h_cthick_h_subset_cthickR0 (h_self_subset_cthick_h hx)
-    have hBa_x : B.a x i j = weightedInvGramOnEuclid (I := I) g α i j x :=
-      h_B_a_match x hx_in_cthickR0 i j
-    have hBa_shift :
-        B.a (x + h • EuclideanSpace.single k 1) i j =
-          weightedInvGramOnEuclid (I := I) g α i j
-            (x + h • EuclideanSpace.single k 1) :=
-      h_B_a_match _ h_shift_in_cthickR0 i j
-    change
-      (if h = 0 then 0 else
-        (B.a (x + h • EuclideanSpace.single k 1) i j - B.a x i j) / h) =
-      (if h = 0 then 0 else
-        (weightedInvGramOnEuclid (I := I) g α i j
-            (x + h • EuclideanSpace.single k 1) -
-          weightedInvGramOnEuclid (I := I) g α i j x) / h)
-    rw [ite_eq_right hh, ite_eq_right hh, hBa_x, hBa_shift]
+    exact diffQuot_eq_on_tsupport_of_eq_on_cthickening η (fun y => B.a y i j)
+      (fun y => weightedInvGramOnEuclid (I := I) g α i j y) k h
+      (fun y hy => h_B_a_match y (h_cthick_h_subset_cthickR0 hy) i j) x hx
   have h_RHS_principal_eq :
       ∫ x, ∑ i : Fin (Module.finrank ℝ E),
             ∑ j : Fin (Module.finrank ℝ E),
@@ -444,88 +403,25 @@ theorem weighted_diffQuot_weakPartial_energy_le
           ∂(volume : Measure EuclN) =
       principalTermChartBilinear (I := I) (M := M) D K_0 η k h := by
     unfold principalTermChartBilinear
-    have h_eq_on_tsupport : ∀ x ∈ tsupport η,
+    have h_zero_off : ∀ x ∉ K_0,
         (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Analysis.Sobolev.translate
-            (d := Module.finrank ℝ E) k h
-            (fun y : EuclN => B.a y i j)) x *
-          (η x)^2 *
-          DifferentialGeometry.Analysis.Sobolev.diffQuot
-            (d := Module.finrank ℝ E) k h (G i) x *
-          DifferentialGeometry.Analysis.Sobolev.diffQuot
-            (d := Module.finrank ℝ E) k h (G j) x) =
-        (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Analysis.Sobolev.translate
-            (d := Module.finrank ℝ E) k h
-            (fun y => weightedInvGramOnEuclid (I := I) g α i j y) x *
-          (η x) ^ 2 *
-          DifferentialGeometry.Analysis.Sobolev.diffQuot
-            (d := Module.finrank ℝ E) k h (D.weakPartial i) x *
-          DifferentialGeometry.Analysis.Sobolev.diffQuot
-            (d := Module.finrank ℝ E) k h (D.weakPartial j) x) := by
-      intro x hx
-      refine Finset.sum_congr rfl ?_
-      intro i _
-      refine Finset.sum_congr rfl ?_
-      intro j _
-      rw [h_translate_Ba_eq_on_tsupport i j x hx,
-          h_diffQuot_G_eq_on_tsupport i x hx,
-          h_diffQuot_G_eq_on_tsupport j x hx]
-    have h_eq_zero_off : ∀ x ∉ tsupport η,
-        (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Analysis.Sobolev.translate
-            (d := Module.finrank ℝ E) k h
-            (fun y : EuclN => B.a y i j)) x *
-          (η x)^2 *
-          DifferentialGeometry.Analysis.Sobolev.diffQuot
-            (d := Module.finrank ℝ E) k h (G i) x *
-          DifferentialGeometry.Analysis.Sobolev.diffQuot
-            (d := Module.finrank ℝ E) k h (G j) x) = 0 := by
+          DifferentialGeometry.Analysis.Sobolev.translate k h
+            (fun y : EuclN => B.a y i j) x * (η x)^2 *
+          DifferentialGeometry.Analysis.Sobolev.diffQuot k h (G i) x *
+          DifferentialGeometry.Analysis.Sobolev.diffQuot k h (G j) x) = 0 := by
       intro x hx
       have hη_zero : η x = 0 := image_eq_zero_of_notMem_tsupport hx
-      refine Finset.sum_eq_zero ?_
-      intro i _
-      refine Finset.sum_eq_zero ?_
-      intro j _
-      simp only [hη_zero, zero_pow (by decide : (2 : ℕ) ≠ 0), zero_mul, mul_zero]
-    have h_eq_zero_off_chartBilinear : ∀ x ∉ tsupport η,
-        (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Analysis.Sobolev.translate
-            (d := Module.finrank ℝ E) k h
-            (fun y => weightedInvGramOnEuclid (I := I) g α i j y) x *
-          (η x) ^ 2 *
-          DifferentialGeometry.Analysis.Sobolev.diffQuot
-            (d := Module.finrank ℝ E) k h (D.weakPartial i) x *
-          DifferentialGeometry.Analysis.Sobolev.diffQuot
-            (d := Module.finrank ℝ E) k h (D.weakPartial j) x) = 0 := by
-      intro x hx
-      have hη_zero : η x = 0 := image_eq_zero_of_notMem_tsupport hx
-      refine Finset.sum_eq_zero ?_
-      intro i _
-      refine Finset.sum_eq_zero ?_
-      intro j _
-      simp only [hη_zero, zero_pow (by decide : (2 : ℕ) ≠ 0), zero_mul, mul_zero]
-    have h_compl_zero_LHS : ∀ x ∉ K_0,
-        (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Analysis.Sobolev.translate
-            (d := Module.finrank ℝ E) k h
-            (fun y : EuclN => B.a y i j)) x *
-          (η x)^2 *
-          DifferentialGeometry.Analysis.Sobolev.diffQuot
-            (d := Module.finrank ℝ E) k h (G i) x *
-          DifferentialGeometry.Analysis.Sobolev.diffQuot
-            (d := Module.finrank ℝ E) k h (G j) x) = 0 := by
-      intro x hx
-      rw [hK_0_def] at hx
-      exact h_eq_zero_off x hx
-    have hK_0_meas : MeasurableSet K_0 := by
-      rw [hK_0_def]
-      exact (isClosed_tsupport η).measurableSet
-    rw [← setIntegral_eq_integral_of_forall_compl_eq_zero h_compl_zero_LHS]
-    refine setIntegral_congr_fun hK_0_meas ?_
+      simp only [hη_zero, zero_pow (by decide : (2 : ℕ) ≠ 0), mul_zero, zero_mul,
+        Finset.sum_const_zero]
+    rw [← setIntegral_eq_integral_of_forall_compl_eq_zero h_zero_off]
+    refine setIntegral_congr_fun (isClosed_tsupport η).measurableSet ?_
     intro x hx
-    rw [hK_0_def] at hx
-    exact h_eq_on_tsupport x hx
+    refine Finset.sum_congr rfl ?_
+    intro i _
+    refine Finset.sum_congr rfl ?_
+    intro j _
+    rw [h_translate_Ba_eq_on_tsupport i j x hx,
+      h_diffQuot_G_eq_on_tsupport i x hx, h_diffQuot_G_eq_on_tsupport j x hx]
   have h_LHS_principal_eq :
       B.lam *
         ∫ x, (η x)^2 *
@@ -539,17 +435,7 @@ theorem weighted_diffQuot_weakPartial_energy_le
             DifferentialGeometry.Analysis.Sobolev.diffQuot
               (d := Module.finrank ℝ E) k h (D.weakPartial l) x ^ 2
           ∂(volume : Measure EuclN) := by
-    have h_inner_eq :
-        (fun x => (η x)^2 *
-          ∑ l : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Analysis.Sobolev.diffQuot
-              (d := Module.finrank ℝ E) k h (G l) x)^2) =
-        (fun x => (η x)^2 *
-          ∑ l : Fin (Module.finrank ℝ E),
-            DifferentialGeometry.Analysis.Sobolev.diffQuot
-              (d := Module.finrank ℝ E) k h (D.weakPartial l) x ^ 2) :=
-      h_LHS_pointwise
-    rw [h_inner_eq]
+    rw [h_LHS_pointwise]
   have h_subst : chartBilinearLHS (I := I) (M := M) D K_0 η k h =
       chartBilinearRHS (I := I) (M := M) D K_0 η k h :=
     chartBilinear_substitution_identity_holds (I := I) (M := M) D

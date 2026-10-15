@@ -196,12 +196,13 @@ theorem maximalRegularityDuhamelVectorMap_exists_holderOnWith_firstJet
             ((maximalRegularityDuhamelVectorMap hT u₀ F).toFun p.time)
             (x : AddCircle (1 : ℝ))) p.space))
         (parabolicCylinder (Icc 0 T) (Icc 0 1)) := by
+  let u : timeH1 (PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) T :=
+    maximalRegularityDuhamelVectorMap hT u₀ F
   obtain ⟨w, hw, hlo, hhi, _⟩ :=
-    maximalRegularityDuhamelVectorMap_exists_holderOnWith_parameterDerivative g hT u₀ F
-  obtain ⟨C, hC⟩ := exists_holderOnWith_firstJet_of_timeH1 g
-    (maximalRegularityDuhamelVectorMap hT u₀ F) w hw hlo
-  refine ⟨w, hw, hlo, hhi, ?_, C, hC⟩
-  intro t ht x
-  exact hasDerivAt_realization g (maximalRegularityDuhamelVectorMap hT u₀ F) w hlo ht x
+    maximalRegularityDuhamelVectorMap_exists_holderOnWith_parameterDerivative
+      (ι := ι) g hT u₀ F
+  exact ⟨w, hw, hlo, hhi,
+    fun t ht x => hasDerivAt_realization (ι := ι) g u w hlo ht x,
+    exists_holderOnWith_firstJet_of_timeH1 (ι := ι) g u w hw hlo⟩
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear

@@ -136,6 +136,16 @@ private theorem projected_affine_geodesic_properties
 
 private theorem quarter_negative : (-1 / 4 : ℝ) < 0 := by norm_num
 
+private theorem contMDiff_geodFromTo (x y : H₃) (hxy : x ≠ y) :
+    ContMDiff 𝓘(ℝ, ℝ) I₃ ∞ (HyperbolicConvexity.geodFromTo x y hxy) := by
+  have hcJ : ContMDiff 𝓘(ℝ, ℝ) I₃ ∞
+      (fun t => Hyperboloid.hUpperIsometryEquiv 3 (HyperbolicConvexity.geodFromTo x y hxy t)) := by
+    simp_rw [Hyperboloid.hUpperIsometryEquiv_geodFromTo]
+    exact Hyperboloid.contMDiff_geodesicLine _ _ _ _
+  have h := (Hyperboloid.hUpperDiffeomorph 3).symm.contMDiff.comp hcJ
+  simpa only [Function.comp_def, Hyperboloid.hUpperDiffeomorph_apply,
+    Hyperboloid.hUpperDiffeomorph_symm_apply, IsometryEquiv.symm_apply_apply] using h
+
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
@@ -355,14 +365,8 @@ theorem normalizedUniversalCoverProjection_geodFromTo_half_unit_geodesic
     have hfactor : (-(-1 / 4 : ℝ))⁻¹ = 4 := by norm_num
     rw [hfactor] at h
     exact h
-  have hcJ : ContMDiff 𝓘(ℝ, ℝ) I₃ ∞
-      (fun t => Hyperboloid.hUpperIsometryEquiv 3 (HyperbolicConvexity.geodFromTo x y hxy t)) := by
-    simp_rw [Hyperboloid.hUpperIsometryEquiv_geodFromTo]
-    exact Hyperboloid.contMDiff_geodesicLine _ _ _ _
   have hc : ContMDiff 𝓘(ℝ, ℝ) I₃ ∞ (HyperbolicConvexity.geodFromTo x y hxy) := by
-    have h := (Hyperboloid.hUpperDiffeomorph 3).symm.contMDiff.comp hcJ
-    simpa only [Function.comp_def, Hyperboloid.hUpperDiffeomorph_apply,
-      Hyperboloid.hUpperDiffeomorph_symm_apply, IsometryEquiv.symm_apply_apply] using h
+    exact contMDiff_geodFromTo x y hxy
   exact projected_affine_geodesic_properties g F hF hpres
     (HyperbolicConvexity.geodFromTo x y hxy) hc
     (Hyperboloid.isGeodesic_hUpperIsometryEquiv_geodFromTo x y hxy)

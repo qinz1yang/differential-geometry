@@ -221,6 +221,26 @@ theorem sum_raw_α_sq_le_sum_raw_β_sq_on_pouInter
           ∑ Q ∈ V,
             (tensorChartComponentRaw (I := I) (M := M) g r s T β Q.1 Q.2 b) ^ 2 := by ring
 
+private theorem finite_pou_weighted_square_bound {ι : Type*}
+    (S : Finset ι) (ρ : ι → ℝ) (v a : ℝ) (q : ι → ℝ) (C : ℝ)
+    (h_sum : ∑ i ∈ S, ρ i = 1) (ha : a ≤ 1) (hv : 0 ≤ v)
+    (h_bound : ∀ i ∈ S, (ρ i) ^ 2 * v ≤ C * q i) :
+    a * v ≤ (S.card : ℝ) * C * ∑ i ∈ S, q i := by
+  classical
+  have h_one : (1 : ℝ) ≤ (S.card : ℝ) * ∑ i ∈ S, (ρ i) ^ 2 := by
+    simpa only [one_mul, one_pow, Finset.sum_const, nsmul_eq_mul, mul_one, h_sum] using
+      Finset.sum_mul_sq_le_sq_mul_sq S (fun _ => (1 : ℝ)) ρ
+  calc a * v
+      ≤ v := by simpa only [one_mul] using mul_le_mul_of_nonneg_right ha hv
+    _ ≤ ((S.card : ℝ) * ∑ i ∈ S, (ρ i) ^ 2) * v := by
+      simpa only [one_mul] using mul_le_mul_of_nonneg_right h_one hv
+    _ = (S.card : ℝ) * ∑ i ∈ S, (ρ i) ^ 2 * v := by
+      rw [mul_assoc, Finset.sum_mul]
+    _ ≤ (S.card : ℝ) * ∑ i ∈ S, C * q i :=
+      mul_le_mul_of_nonneg_left (Finset.sum_le_sum h_bound) (Nat.cast_nonneg _)
+    _ = (S.card : ℝ) * C * ∑ i ∈ S, q i := by
+      rw [← Finset.mul_sum, ← mul_assoc]
+
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem pointwise_α_repr_le_sum_β_componentPou_sq
@@ -252,176 +272,71 @@ theorem pointwise_α_repr_le_sum_β_componentPou_sq
   · exact mul_nonneg
       (mul_nonneg hN_pou_nn (mul_nonneg hN_nn (sq_nonneg _))) hK_swap_nn
   intro T α b
-  set ρα : ℝ := (chartAtlasPOU I M α : M → ℝ) b with hρα_def
-  have hρα_nn : 0 ≤ ρα := (chartAtlasPOU I M).nonneg α b
-  have hρα_le_one : ρα ≤ 1 := (chartAtlasPOU I M).le_one α b
-  set V : ℝ := ‖tensorRSChartESectionRepr (I := I) r s α
-      (fun z : M => T.toSection z) b‖ with hV_def
-  have hV_nn : 0 ≤ V := norm_nonneg _
-  have hV_sq_nn : 0 ≤ V ^ 2 := sq_nonneg _
-  by_cases hbα_tsupp :
+  let S := chartAtlasPOUFinset (I := I) (M := M)
+  let ρ : M → ℝ := fun β => (chartAtlasPOU I M β : M → ℝ) b
+  let R : M → ℝ := fun β =>
+    ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
+      ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
+        (tensorChartComponentRaw (I := I) (M := M) g r s T β Idx Jdx b) ^ 2
+  let Q : M → ℝ := fun β =>
+    ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
+      ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
+        (tensorChartComponentPou (I := I) (M := M) g r s T β Idx Jdx b) ^ 2
+  let V : ℝ := ‖tensorRSChartESectionRepr (I := I) r s α
+    (fun z : M => T.toSection z) b‖
+  let A : ℝ := N * Bnorm ^ 2
+  have hA_nn : 0 ≤ A := mul_nonneg hN_nn (sq_nonneg _)
+  have hQ_nn : ∀ β, 0 ≤ Q β := by
+    intro β
+    exact Finset.sum_nonneg (fun Idx _ =>
+      Finset.sum_nonneg (fun Jdx _ => sq_nonneg _))
+  have hQ : ∀ β, (ρ β) ^ 2 * R β = Q β := by
+    intro β
+    dsimp only [ρ, R, Q]
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl (fun Idx _ => ?_)
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl (fun Jdx _ => ?_)
+    unfold tensorChartComponentPou
+    exact (mul_pow _ _ 2).symm
+  have hρ_zero : ∀ β,
+      b ∉ tsupport (fun x : M =>
+        ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) → ρ β = 0 := by
+    intro β hb
+    by_contra hn
+    exact hb (subset_tsupport _ hn)
+  change ρ α * V ^ 2 ≤ N_pou * A * K_swap * ∑ β ∈ S, Q β
+  by_cases hbα :
       b ∈ tsupport (fun x : M =>
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)
-  · have h_repr_sq := reprNormSq_le_sum_components_sq
-      (I := I) (M := M) g r s T α b
-    have h_sum_one := chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) b
-    have h_one_sq : (1 : ℝ) ≤
-        N_pou * ∑ β ∈ chartAtlasPOUFinset (I := I) (M := M),
-          ((chartAtlasPOU I M β : M → ℝ) b) ^ 2 := by
-      have hbase := Finset.sum_mul_sq_le_sq_mul_sq
-        (chartAtlasPOUFinset (I := I) (M := M))
-        (fun _ : M => (1 : ℝ))
-        (fun β : M => (chartAtlasPOU I M β : M → ℝ) b)
-      simp only [one_mul, one_pow] at hbase
-      have h_card : (∑ _β ∈ chartAtlasPOUFinset (I := I) (M := M), (1 : ℝ)) = N_pou := by
-        simp [hN_pou_def]
-      rw [h_card] at hbase
-      have h_sum_eq : ∑ β ∈ chartAtlasPOUFinset (I := I) (M := M),
-            (chartAtlasPOU I M β : M → ℝ) b = 1 := h_sum_one
-      have h_sum_sq_one : (∑ β ∈ chartAtlasPOUFinset (I := I) (M := M),
-            (chartAtlasPOU I M β : M → ℝ) b) ^ 2 = 1 := by
-        rw [h_sum_eq]; norm_num
-      rw [h_sum_sq_one] at hbase
-      exact hbase
-    have h_V_sq_bound : V ^ 2 ≤
-        N_pou * ∑ β ∈ chartAtlasPOUFinset (I := I) (M := M),
-          ((chartAtlasPOU I M β : M → ℝ) b) ^ 2 * V ^ 2 := by
-      have h_mul := mul_le_mul_of_nonneg_right h_one_sq hV_sq_nn
-      rw [one_mul] at h_mul
-      rw [show N_pou * (∑ β ∈ chartAtlasPOUFinset (I := I) (M := M),
-              ((chartAtlasPOU I M β : M → ℝ) b) ^ 2) * V ^ 2 =
-            N_pou * ∑ β ∈ chartAtlasPOUFinset (I := I) (M := M),
-              ((chartAtlasPOU I M β : M → ℝ) b) ^ 2 * V ^ 2 from by
-        rw [mul_assoc, Finset.sum_mul]] at h_mul
-      exact h_mul
-    have h_step1 : ρα * V ^ 2 ≤ V ^ 2 := by
-      nlinarith [hρα_nn, hρα_le_one, hV_sq_nn]
-    have h_per_β : ∀ β ∈ chartAtlasPOUFinset (I := I) (M := M),
-        ((chartAtlasPOU I M β : M → ℝ) b) ^ 2 * V ^ 2 ≤
-          (N * Bnorm ^ 2 * K_swap) *
-            (((chartAtlasPOU I M β : M → ℝ) b) ^ 2 *
-              ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-                ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T β Idx Jdx b) ^ 2) := by
+  · have h_repr : V ^ 2 ≤ A * R α :=
+      reprNormSq_le_sum_components_sq (I := I) (M := M) g r s T α b
+    have h_bound : ∀ β ∈ S, (ρ β) ^ 2 * V ^ 2 ≤ (A * K_swap) * Q β := by
       intro β _
-      by_cases hb_β_tsupp :
+      by_cases hbβ :
           b ∈ tsupport (fun x : M =>
             ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)
-      · have hb_inter :
-            b ∈ tsupport (fun x : M =>
-                ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
-              tsupport (fun x : M =>
-                ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) :=
-          ⟨hbα_tsupp, hb_β_tsupp⟩
-        have h_swap := hK_swap_le T α β b hb_inter
-        have h_chain : V ^ 2 ≤ N * Bnorm ^ 2 * K_swap *
-            ∑ Idx, ∑ Jdx,
-              (tensorChartComponentRaw (I := I) (M := M) g r s T β Idx Jdx b) ^ 2 := by
+      · have h_swap : R α ≤ K_swap * R β :=
+          hK_swap_le T α β b ⟨hbα, hbβ⟩
+        have h_chain : V ^ 2 ≤ (A * K_swap) * R β := by
           calc V ^ 2
-              ≤ N * Bnorm ^ 2 *
-                ∑ Idx, ∑ Jdx,
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx b) ^ 2 :=
-                  h_repr_sq
-            _ ≤ N * Bnorm ^ 2 *
-                (K_swap *
-                  ∑ Idx, ∑ Jdx,
-                    (tensorChartComponentRaw (I := I) (M := M) g r s T β Idx Jdx b) ^ 2) :=
-                  mul_le_mul_of_nonneg_left h_swap
-                    (mul_nonneg hN_nn (sq_nonneg _))
-            _ = N * Bnorm ^ 2 * K_swap *
-                ∑ Idx, ∑ Jdx,
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T β Idx Jdx b) ^ 2 := by ring
-        have h_ρβ_sq_nn : 0 ≤ ((chartAtlasPOU I M β : M → ℝ) b) ^ 2 := sq_nonneg _
-        have h_mul := mul_le_mul_of_nonneg_left h_chain h_ρβ_sq_nn
-        calc ((chartAtlasPOU I M β : M → ℝ) b) ^ 2 * V ^ 2
-            ≤ ((chartAtlasPOU I M β : M → ℝ) b) ^ 2 *
-                (N * Bnorm ^ 2 * K_swap *
-                  ∑ Idx, ∑ Jdx,
-                    (tensorChartComponentRaw (I := I) (M := M) g r s T β Idx Jdx b) ^ 2) := h_mul
-          _ = (N * Bnorm ^ 2 * K_swap) *
-                (((chartAtlasPOU I M β : M → ℝ) b) ^ 2 *
-                  ∑ Idx, ∑ Jdx,
-                    (tensorChartComponentRaw (I := I) (M := M) g r s T β Idx Jdx b) ^ 2) := by ring
-      · have h_ρβ_zero : (chartAtlasPOU I M β : M → ℝ) b = 0 := by
-          have hsub : Function.support
-              ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) ⊆
-            tsupport ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) :=
-            subset_tsupport _
-          by_contra hne
-          have hne' : (chartAtlasPOU I M β : M → ℝ) b ≠ 0 := hne
-          have hin : b ∈ Function.support
-              ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) := by
-            change ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) b ≠ 0
-            exact hne'
-          exact hb_β_tsupp (hsub hin)
-        rw [h_ρβ_zero]
-        ring_nf
-        exact le_refl 0
-    have h_componentPou : ∀ β,
-        ((chartAtlasPOU I M β : M → ℝ) b) ^ 2 *
-          (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-            ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-              (tensorChartComponentRaw (I := I) (M := M) g r s T β Idx Jdx b) ^ 2) =
-        ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-          ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-            (tensorChartComponentPou (I := I) (M := M) g r s T β Idx Jdx b) ^ 2 := by
-      intro β
-      have h_pt : ∀ Idx Jdx,
-          ((chartAtlasPOU I M β : M → ℝ) b) ^ 2 *
-            (tensorChartComponentRaw (I := I) (M := M) g r s T β Idx Jdx b) ^ 2 =
-            (tensorChartComponentPou (I := I) (M := M) g r s T β Idx Jdx b) ^ 2 := by
-        intro Idx Jdx
-        unfold tensorChartComponentPou
-        ring
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl (fun Idx _ => ?_)
-      rw [Finset.mul_sum]
-      exact Finset.sum_congr rfl (fun Jdx _ => h_pt Idx Jdx)
-    calc ρα * V ^ 2
-        ≤ V ^ 2 := h_step1
-      _ ≤ N_pou * ∑ β ∈ chartAtlasPOUFinset (I := I) (M := M),
-              ((chartAtlasPOU I M β : M → ℝ) b) ^ 2 * V ^ 2 := h_V_sq_bound
-      _ ≤ N_pou * ∑ β ∈ chartAtlasPOUFinset (I := I) (M := M),
-              ((N * Bnorm ^ 2 * K_swap) *
-                (((chartAtlasPOU I M β : M → ℝ) b) ^ 2 *
-                  ∑ Idx, ∑ Jdx,
-                    (tensorChartComponentRaw (I := I) (M := M) g r s T β Idx Jdx b) ^ 2)) := by
-              refine mul_le_mul_of_nonneg_left ?_ hN_pou_nn
-              exact Finset.sum_le_sum h_per_β
-      _ = N_pou * (N * Bnorm ^ 2) * K_swap *
-            ∑ β ∈ chartAtlasPOUFinset (I := I) (M := M),
-              (((chartAtlasPOU I M β : M → ℝ) b) ^ 2 *
-                ∑ Idx, ∑ Jdx,
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T β Idx Jdx b) ^ 2) := by
-            rw [← Finset.mul_sum]; ring
-      _ = N_pou * (N * Bnorm ^ 2) * K_swap *
-            ∑ β ∈ chartAtlasPOUFinset (I := I) (M := M),
-              ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-                ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-                  (tensorChartComponentPou (I := I) (M := M) g r s T β Idx Jdx b) ^ 2 := by
-            congr 1
-            refine Finset.sum_congr rfl (fun β _ => ?_)
-            exact h_componentPou β
-  · have h_ρα_zero : ρα = 0 := by
-      have hsub : Function.support
-          ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) ⊆
-        tsupport ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) :=
-        subset_tsupport _
-      by_contra hne
-      have hne' : (chartAtlasPOU I M α : M → ℝ) b ≠ 0 := hne
-      have hin : b ∈ Function.support
-          ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) := by
-        change ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) b ≠ 0
-        exact hne'
-      exact hbα_tsupp (hsub hin)
-    rw [h_ρα_zero, zero_mul]
-    refine mul_nonneg ?_ ?_
-    · exact mul_nonneg
-        (mul_nonneg hN_pou_nn (mul_nonneg hN_nn (sq_nonneg _))) hK_swap_nn
-    · refine Finset.sum_nonneg (fun β _ => ?_)
-      refine Finset.sum_nonneg (fun Idx _ => ?_)
-      refine Finset.sum_nonneg (fun Jdx _ => ?_)
-      exact sq_nonneg _
+              ≤ A * R α := h_repr
+            _ ≤ A * (K_swap * R β) := mul_le_mul_of_nonneg_left h_swap hA_nn
+            _ = (A * K_swap) * R β := (mul_assoc _ _ _).symm
+        rw [← hQ β]
+        calc (ρ β) ^ 2 * V ^ 2
+            ≤ (ρ β) ^ 2 * ((A * K_swap) * R β) :=
+              mul_le_mul_of_nonneg_left h_chain (sq_nonneg _)
+          _ = (A * K_swap) * ((ρ β) ^ 2 * R β) := mul_left_comm _ _ _
+      · simp only [← hQ β, hρ_zero β hbβ, zero_pow (by decide : 2 ≠ 0),
+          zero_mul, mul_zero, le_refl]
+    have h_total := finite_pou_weighted_square_bound S ρ (V ^ 2) (ρ α) Q
+      (A * K_swap) (chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) b)
+      ((chartAtlasPOU I M).le_one α b) (sq_nonneg V) h_bound
+    simpa only [S, hN_pou_def, mul_assoc] using h_total
+  · rw [hρ_zero α hbα, zero_mul]
+    exact mul_nonneg (mul_nonneg (mul_nonneg hN_pou_nn hA_nn) hK_swap_nn)
+      (Finset.sum_nonneg (fun β _ => hQ_nn β))
 
 end TensorSpectral
 end Parabolic

@@ -120,6 +120,13 @@ private theorem abs_axial_le_sqrt_roundCylinderMetric_inner
     _ = Real.sqrt (V.2 * V.2) := by rw [sq]
     _ ≤ Real.sqrt (roundCylinderMetric.inner x V V) := Real.sqrt_le_sqrt hsq
 
+private theorem abs_sub_mul_le_of_abs_le (c z b : ℝ) (hz : |z| ≤ b) :
+    |z - c * z| ≤ |c - 1| * b := by
+  calc
+    |z - c * z| = |(1 - c) * z| := by rw [sub_mul, one_mul]
+    _ = |c - 1| * |z| := by rw [abs_mul, abs_sub_comm (1 : ℝ) c]
+    _ ≤ |c - 1| * b := mul_le_mul_of_nonneg_left hz (abs_nonneg _)
+
 theorem cylinderAxialAlignment_axialScale {δ : ℝ} (A : Set (neckBuffer δ))
     {R : ℝ} (hR : ∀ x ∈ A, |x.1.2| ≤ R) (c₀ : ℝ) (hc₀ : c₀ ≠ 0) :
     cylinderAxialAlignment (roundCylinderMetric.restrictOpen (neckBuffer δ)) A
@@ -131,33 +138,26 @@ theorem cylinderAxialAlignment_axialScale {δ : ℝ} (A : Set (neckBuffer δ))
       |>.mdifferentiableAt (by simp)
   refine ⟨Or.inl rfl, ?_, ?_⟩
   · intro x hx
-    have h2 : x.1.2 - 1 * 1 *
-        (((Perelman.KappaSolutions.cylinderAxialScale c₀ hc₀) ∘ Subtype.val :
-          neckBuffer δ → NeckCylinder) x).2 - 0 = (1 - c₀) * x.1.2 := by
-      simp only [Function.comp_apply, Perelman.KappaSolutions.cylinderAxialScale_apply,
-        one_mul, sub_zero, sub_mul]
-    rw [h2, abs_mul, abs_sub_comm (1 : ℝ) c₀]
-    exact mul_le_mul_of_nonneg_left ((hR x hx).trans (le_max_right _ _)) (abs_nonneg _)
-  · intro x hx V
+    simpa only [Function.comp_apply, Perelman.KappaSolutions.cylinderAxialScale_apply,
+      one_mul, sub_zero] using
+      abs_sub_mul_le_of_abs_le c₀ x.1.2 (max 1 R)
+        ((hR x hx).trans (le_max_right 1 R))
+  · intro x _ V
     have hmf : (mfderiv NeckCylinderModel NeckCylinderModel
         ((Perelman.KappaSolutions.cylinderAxialScale c₀ hc₀) ∘ Subtype.val) x V).2 =
-        c₀ * V.2 := by
-      rw [mfderiv_subtypeVal_comp_opens _ hd x V]
-      exact congrArg Prod.snd
-        (Perelman.KappaSolutions.cylinderAxialScale_mfderiv c₀ hc₀ x.1 V)
-    have h2 : V.2 - 1 * 1 * (c₀ * V.2) = (1 - c₀) * V.2 := by
-      simp only [one_mul, sub_mul]
-    rw [hmf, h2, abs_mul, abs_sub_comm (1 : ℝ) c₀]
+        c₀ * V.2 :=
+      (congrArg Prod.snd (mfderiv_subtypeVal_comp_opens _ hd x V)).trans
+        (congrArg Prod.snd
+          (Perelman.KappaSolutions.cylinderAxialScale_mfderiv c₀ hc₀ x.1 V))
     have hV : |V.2| ≤ Real.sqrt (roundCylinderMetric.inner x.1 V V) :=
       abs_axial_le_sqrt_roundCylinderMetric_inner x.1 V
-    have hm : |c₀ - 1| ≤ (|c₀ - 1| * max 1 R) := by
+    have hm : |c₀ - 1| ≤ |c₀ - 1| * max 1 R := by
       simpa only [mul_one] using
         mul_le_mul_of_nonneg_left (le_max_left (1 : ℝ) R) (abs_nonneg (c₀ - 1))
-    calc |c₀ - 1| * |V.2|
-        ≤ |c₀ - 1| * Real.sqrt (roundCylinderMetric.inner x.1 V V) :=
-          mul_le_mul_of_nonneg_left hV (abs_nonneg _)
-      _ ≤ (|c₀ - 1| * max 1 R) * Real.sqrt (roundCylinderMetric.inner x.1 V V) :=
-          mul_le_mul_of_nonneg_right hm (Real.sqrt_nonneg _)
+    simp only [one_mul]
+    rw [hmf]
+    exact (abs_sub_mul_le_of_abs_le c₀ V.2 _ hV).trans
+      (mul_le_mul_of_nonneg_right hm (Real.sqrt_nonneg _))
 
 theorem not_cylinderAxialAlignment_axialScale_zero {δ : ℝ} (A : Set (neckBuffer δ))
     {c₀ : ℝ} (hc₀ : c₀ ≠ 0) (hc₁ : c₀ ≠ 1) (hne : ∃ x ∈ A, x.1.2 ≠ 0) :

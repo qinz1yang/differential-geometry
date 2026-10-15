@@ -161,12 +161,12 @@ theorem chain_metric_approximation_on_buffered_radii
       obtain ⟨c0R, covR, hc0R0, hcovR0, _hc0Re, _hcovRe, hc0R2, hcovR2,
         hc0Rbudget, hcovRbudget, ⟨⟨DforTail⟩, DrevTailAll⟩⟩ :=
         ih (s + 1) (le_trans hs (Nat.le_succ s))
-      have htail_index : s + 1 + l = s + (l + 1) := by omega
+      have htail_index : s + 1 + l = s + (l + 1) := Nat.add_right_comm s 1 l
       obtain ⟨DrevTail⟩ := DrevTailAll (s + (l + 1)) htail_index
       let δF : ℝ := (1 / 2 : ℝ) ^ (s + l + 1)
       let δR : ℝ := (1 / 2 : ℝ) ^ (s + 1)
-      have hδF0 : 0 ≤ δF := by positivity
-      have hδR0 : 0 ≤ δR := by positivity
+      have hδF0 : 0 ≤ δF := pow_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2) _
+      have hδR0 : 0 ≤ δR := pow_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2) _
       let c0NF : ℝ := sepNextC0 c0F covF δF
       let covNF : ℝ := sepNextCov c0F covF δF B
       let c0NR : ℝ := sepNextC0 c0R covR δR
@@ -271,24 +271,12 @@ theorem chain_metric_approximation_on_buffered_radii
       have hRmid_lt_Rcur : Rmid < Rcur := by
         exact hμρ s l
       let U₁ : TopologicalSpace.Opens (X.obj (σ s)).M :=
-        ⟨Metric.ball ((X.obj (σ s)).basepoint) Rmid, by
-          have hb :
-              @IsOpen (X.obj (σ s)).M
-                (P (σ s)).ms.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
-                (Metric.ball ((X.obj (σ s)).basepoint) Rmid) := by
-            let : MetricSpace (X.obj (σ s)).M := (P (σ s)).ms
-            exact Metric.isOpen_ball
-          rwa [ProperMetricOn.top_eq (X.obj (σ s)) (P (σ s))] at hb⟩
+        ⟨Metric.ball ((X.obj (σ s)).basepoint) Rmid,
+          (P (σ s)).isOpen_ball (X.obj (σ s)) ((X.obj (σ s)).basepoint) Rmid⟩
       let K₂ : TopologicalSpace.Opens (X.obj (σ (s + l))).M :=
         ⟨Metric.ball ((X.obj (σ (s + l))).basepoint) (R (s + l)),
-          by
-            have hb :
-                @IsOpen (X.obj (σ (s + l))).M
-                  (P (σ (s + l))).ms.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
-                  (Metric.ball ((X.obj (σ (s + l))).basepoint) (R (s + l))) := by
-              let : MetricSpace (X.obj (σ (s + l))).M := (P (σ (s + l))).ms
-              exact Metric.isOpen_ball
-            rwa [ProperMetricOn.top_eq (X.obj (σ (s + l))) (P (σ (s + l)))] at hb⟩
+          (P (σ (s + l))).isOpen_ball (X.obj (σ (s + l)))
+            ((X.obj (σ (s + l))).basepoint) (R (s + l))⟩
       have hU₁_nonempty : Nonempty U₁ :=
         ⟨⟨(X.obj (σ s)).basepoint, Metric.mem_ball_self hRmid_pos⟩⟩
       have hK₂_nonempty : Nonempty K₂ :=
@@ -321,7 +309,8 @@ theorem chain_metric_approximation_on_buffered_radii
         exact Metric.closedBall_subset_ball hRmid_lt_Rcur
       have hc0Feta : c0F ≤ 2 * (1 / 2 : ℝ) ^ s :=
         le_trans hc0Fbudget (mul_le_mul_of_nonneg_left (sepTail_le_half_pow s l) (by norm_num))
-      have heta0 : 0 < 2 * (1 / 2 : ℝ) ^ s := by positivity
+      have heta0 : 0 < 2 * (1 / 2 : ℝ) ^ s :=
+        mul_pos (by norm_num) (pow_pos (by norm_num) _)
       have heta1 : 2 * (1 / 2 : ℝ) ^ s < 1 := heta s (le_trans hjN hs)
       have hdata_mid : MapMetricApproximationOn (I := I)
           (Metric.closedEBall ((X.obj (σ s)).basepoint) (ENNReal.ofReal Rmid))
@@ -478,7 +467,8 @@ theorem chain_metric_approximation_on_buffered_radii
             hRmid_pos le_rfl hδR0 hstep_image_radius hclosed_mid_step DstepR_p.forward
             hsrc_step_mid
         intro y hy
-        simpa [Ktail, hΨbase s] using htmp hy
+        change y ∈ Metric.ball ((X.obj (σ (s + 1))).basepoint) (ρ (s + 1) l)
+        simpa only [hΨbase s] using htmp hy
       have hqR1 : sepEnvelope c0R covR ≤ 1 :=
         sepEnvelope_le_one hc0R2 (le_trans hcovR2 (by norm_num : (1 / 2 : ℝ) ≤ 1))
       have hcovR_out : sepEnvelope c0R covR + δR * C ≤ covNext := by
@@ -517,8 +507,6 @@ theorem chain_metric_approximation_on_buffered_radii
           (_root_.PartialDiffeomorph.trans (I := I)
             (chainComp (I := I) (Mf := fun i => (X.obj (σ i)).M) Ψ s l) (Ψ (s + l)) :
               (X.obj (σ s)).M → (X.obj (σ (s + l + 1))).M) := by
-        funext x
-        rw [chainComp_apply_succ]
         rfl
       have hfoldR_eq :
           (chainCompOfAddEq (I := I) (Mf := fun i => (X.obj (σ i)).M) Ψ (l + 1) s
@@ -529,8 +517,6 @@ theorem chain_metric_approximation_on_buffered_radii
             (chainCompOfAddEq (I := I) (Mf := fun i => (X.obj (σ i)).M) Ψ l
               (s + 1) (s + (l + 1)) htail_index) :
               (X.obj (σ s)).M → (X.obj (σ (s + (l + 1)))).M) := by
-        funext x
-        rw [chainCompOfAddEq_apply_succ]
         rfl
       have hsrcFchain : Metric.closedBall ((X.obj (σ s)).basepoint) Rnext ⊆
           (chainComp (I := I) (Mf := fun i => (X.obj (σ i)).M) Ψ s (l + 1)).source := by
@@ -567,8 +553,7 @@ theorem chain_metric_approximation_on_buffered_radii
             (s + (l + 1)) rfl).symm :
             (X.obj (σ (s + (l + 1)))).M → (X.obj (σ s)).M)
           (X.obj (σ (s + (l + 1)))).metric (X.obj (σ s)).metric := by
-        simpa only [hfoldR_eq] using
-          hRclosedSep.congrEq hfoldR_symm_eq
+        exact hRclosedSep
       have hLR_eq :
           (chainCompOfAddEq (I := I) (Mf := fun i => (X.obj (σ i)).M) Ψ (l + 1) s
               (s + (l + 1)) rfl :

@@ -111,9 +111,9 @@ theorem exists_eventual_annularCutoff_riemannian (g : ∀ α, SmoothRiemannianMe
   have hrsce := radialSmoothingConeError_pos (θ := ε / 4) (by positivity)
   have hrsce1 : radialSmoothingConeError (ε / 4) ≤ 1 / 600 := min_le_left _ _
   have hδ0 : 0 < radialSmoothingConeError (ε / 4) / 2 := by positivity
-  have hδ1 : radialSmoothingConeError (ε / 4) / 2 < 1 := by linarith
+  have hδ1 : radialSmoothingConeError (ε / 4) / 2 < 1 := by linarith only [hrsce1]
   have hδr : radialSmoothingConeError (ε / 4) / 2 < radialSmoothingConeError (ε / 4) := by
-    linarith
+    linarith only [hrsce]
   obtain ⟨V, hTV, α₁, h24⟩ := exists_good_annulus_riemannian_cone_scale g hmetric ρ hρ gN
     hmetricN hsecN n hmodel hδ0 hδ1 hT
   obtain ⟨α₂, hα₂⟩ := eventually_atTop.mp (hL.eventually (eventually_ge_atTop (400 * V)))
@@ -123,8 +123,11 @@ theorem exists_eventual_annularCutoff_riemannian (g : ∀ α, SmoothRiemannianMe
   have hLα : 400 * V ≤ L α := hα₂ α ((le_max_right _ _).trans hα.le)
   have hρpos := hρ α p
   have h400 : 400 * r ≤ L α * ρ α p := by
-    have h1 : 400 * V * ρ α p ≤ L α * ρ α p := mul_le_mul_of_nonneg_right hLα hρpos.le
-    nlinarith
+    calc
+      400 * r ≤ 400 * (V * ρ α p) :=
+        mul_le_mul_of_nonneg_left hrV (by norm_num)
+      _ = 400 * V * ρ α p := (mul_assoc _ _ _).symm
+      _ ≤ L α * ρ α p := mul_le_mul_of_nonneg_right hLα hρpos.le
   -- the curvature transfer to the cone scale (before the rescaled metric is installed)
   have hsec' : ∀ y ∈ @Metric.ball (M α) ((mM α).rescale r⁻¹
       (inv_pos.mpr hr)).toPseudoMetricSpace p 400,
@@ -135,15 +138,17 @@ theorem exists_eventual_annularCutoff_riemannian (g : ∀ α, SmoothRiemannianMe
     rw [inv_mul_lt_iff₀ hr] at hy
     have hyL : dist p y < L α * ρ α p := by
       rw [dist_comm]
-      linarith
+      exact hy.trans_le (by simpa only [mul_comm] using h400)
     have hmem : y ∈ riemannianBallOf (g α) p (L α * ρ α p) := by
       change riemannianEDistOf (g α) p y < ENNReal.ofReal (L α * ρ α p)
       rw [hmetric]
-      have hLpos : 0 < L α * ρ α p := by linarith
+      have hLpos : 0 < L α * ρ α p :=
+        (mul_pos (by norm_num : (0 : ℝ) < 400) hr).trans_le h400
       exact (ENNReal.ofReal_lt_ofReal_iff hLpos).mpr hyL
     rw [sectionalBoundedBelowAt_scaleMetric_iff]
     refine (hsec α p y hmem).mono ?_
-    have h60 : 60 * r ≤ L α * ρ α p := by linarith
+    have h60 : 60 * r ≤ L α * ρ α p :=
+      (mul_le_mul_of_nonneg_right (by norm_num : (60 : ℝ) ≤ 400) hr.le).trans h400
     have hsq : (60 * r) ^ 2 ≤ (L α * ρ α p) ^ 2 :=
       pow_le_pow_left₀ (by positivity) h60 2
     have hinv : ((L α * ρ α p) ^ 2)⁻¹ ≤ ((60 * r) ^ 2)⁻¹ :=
@@ -151,7 +156,7 @@ theorem exists_eventual_annularCutoff_riemannian (g : ∀ α, SmoothRiemannianMe
     have heq : -(1 / 60 : ℝ) ^ 2 * r⁻¹ ^ 2 = -((60 * r) ^ 2)⁻¹ := by
       field_simp
     rw [heq]
-    linarith
+    exact neg_le_neg hinv
   refine ⟨r, hr, hTr, hrV, ?_⟩
   -- the Riemannian package of the metric `ĝ` at the cone scale
   let mR : MetricSpace (M α) := (mM α).rescale r⁻¹ (inv_pos.mpr hr)

@@ -19,6 +19,18 @@ open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
+private theorem component_le_chart_sum {A B C : Type*} [Fintype B] [Fintype C]
+    (f : A → B → C → ℝ≥0∞) (a : A) (b : B) (c : C) :
+    f a b c ≤ ∑' a', ∑ b', ∑ c', f a' b' c' := by
+  have hc : f a b c ≤ ∑ c', f a b c' :=
+    Finset.single_le_sum (f := f a b)
+      (fun _ _ => zero_le) (Finset.mem_univ c)
+  have hb : (∑ c', f a b c') ≤ ∑ b', ∑ c', f a b' c' :=
+    Finset.single_le_sum (f := fun b' => ∑ c', f a b' c')
+      (fun _ _ => zero_le) (Finset.mem_univ b)
+  exact hc.trans (hb.trans (ENNReal.le_tsum
+    (f := fun a' => ∑ b', ∑ c', f a' b' c') a))
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -35,21 +47,11 @@ theorem wkpNorm_secComp_le
         (secChartComp (I := I) (M := M) r s S α Idx Jdx)
         (chartTargetEuclid (I := I) (M := M) α) ≤
       wkpTensorNorm (I := I) (M := M) k p S := by
-  let f : M → (Fin r → Fin (Module.finrank ℝ E)) →
-      (Fin s → Fin (Module.finrank ℝ E)) → ℝ≥0∞ :=
-    fun β Idx' Jdx' =>
+  exact component_le_chart_sum
+    (fun β Idx' Jdx' =>
       iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
         (secChartComp (I := I) (M := M) r s S β Idx' Jdx')
-        (chartTargetEuclid (I := I) (M := M) β)
-  change f α Idx Jdx ≤ ∑' β : M, ∑ Idx', ∑ Jdx', f β Idx' Jdx'
-  have hJ : f α Idx Jdx ≤ ∑ Jdx', f α Idx Jdx' :=
-    Finset.single_le_sum (f := f α Idx)
-      (fun _ _ => zero_le) (Finset.mem_univ Jdx)
-  have hI : (∑ Jdx', f α Idx Jdx') ≤ ∑ Idx', ∑ Jdx', f α Idx' Jdx' :=
-    Finset.single_le_sum (f := fun Idx' => ∑ Jdx', f α Idx' Jdx')
-      (fun _ _ => zero_le) (Finset.mem_univ Idx)
-  exact hJ.trans (hI.trans (ENNReal.le_tsum
-    (f := fun β => ∑ Idx', ∑ Jdx', f β Idx' Jdx') α))
+        (chartTargetEuclid (I := I) (M := M) β)) α Idx Jdx
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem secComp_cauchy

@@ -168,7 +168,7 @@ theorem exists_saddle_minimum_aligned_coordinates {f : M → ℝ}
     change (fun y => D (Complex.equivRealProdCLM.symm (κ y))) '' _ = _
     rw [← hκimage]
     simp only [image_image]
-  have haux (i : Bool) :
+  have haux (i : Bool) : ∃ η : ℝ, 0 < η ∧ η ≤ δ ∧
       ∃ (ℓ : MorseModel 2 →L[ℝ] ℝ)
         (e : PartialDiffeomorph I 𝓘(ℝ, ℂ) M ℂ ∞)
         (R : ℂ ≃L[ℝ] ℂ) (Φ : ℝ → Diffeomorph I I M M ∞),
@@ -187,8 +187,7 @@ theorem exists_saddle_minimum_aligned_coordinates {f : M → ℝ}
           V ⊆ C.source ∩ (χ i).target ∩ (W i) ∧
           (∀ y ∈ V, (Φ 1).symm y ∈ e.source ∧
             R (e ((Φ 1).symm y)) = C y) ∧
-          ∃ η : ℝ, 0 < η ∧ η ≤ δ ∧
-            ∀ s ∈ Icc (s₀ - η) (s₀ + η), d (s, if i then 1 else 0) ∈ V) ∧
+          ∀ s ∈ Icc (s₀ - η) (s₀ + η), d (s, if i then 1 else 0) ∈ V) ∧
         ∃ K : Set M, IsCompact K ∧ K ⊆ d.target ∩ (χ i).target ∩ (W i) ∧
           ∀ t y, y ∉ K → Φ t y = y ∧ (Φ t).symm y = y := by
     obtain ⟨R, Φ, hRi, hΦ, hΦi, hΦ0, hΦf, hΦx,
@@ -218,9 +217,9 @@ theorem exists_saddle_minimum_aligned_coordinates {f : M → ℝ}
       have ha : |s - s₀| ≤ min δ (ρ / 2) :=
         abs_le.mpr ⟨by linarith only [hs.1], by linarith only [hs.2]⟩
       exact ha.trans_lt ((min_le_right δ (ρ / 2)).trans_lt (half_lt_self hρ))
-    refine ⟨ℓ i, e i, R, Φ, hxe i, heW i, hef i, hel i, hRi, hΦ, hΦi, hΦ0, hΦf, ?_, ?_,
-      fun t z => hΦf t (χ i z), ⟨V, hV, hxV, ?_, hmatch,
-        min δ (ρ / 2), lt_min hδ (half_pos hρ), min_le_left _ _, hsmall⟩,
+    refine ⟨min δ (ρ / 2), lt_min hδ (half_pos hρ), min_le_left _ _,
+      ℓ i, e i, R, Φ, hxe i, heW i, hef i, hel i, hRi, hΦ, hΦi, hΦ0, hΦf, ?_, ?_,
+      fun t z => hΦf t (χ i z), ⟨V, hV, hxV, ?_, hmatch, hsmall⟩,
       K, hK, hKout, hfix⟩
     · intro t
       have hpK : p ∉ K := fun hpK => (hcritical p (hWin (hKout hpK).2)).1 rfl
@@ -231,17 +230,9 @@ theorem exists_saddle_minimum_aligned_coordinates {f : M → ℝ}
     · intro y hy
       have hs := hVs hy
       exact ⟨⟨hCsource.symm ▸ hs.1.1, (heW i hs.1.2).1⟩, hs.2⟩
-  obtain ⟨ℓ₀, e₀, R₀, Φ₀, hx₀, he₀, hf₀, hl₀, hR₀, hΦ₀, hΦi₀,
-    hΦ0₀, hΦf₀, hΦfix₀, hΦsource₀, hΦnormal₀,
-    ⟨V₀, hV₀, hxV₀, hVs₀, hmatch₀, ηfalse, hηfalse, hηδfalse, hsmallfalse⟩,
-    K₀, hK₀, hKs₀, hfix₀⟩ := haux false
-  obtain ⟨ℓ₁, e₁, R₁, Φ₁, hx₁, he₁, hf₁, hl₁, hR₁, hΦ₁, hΦi₁,
-    hΦ0₁, hΦf₁, hΦfix₁, hΦsource₁, hΦnormal₁,
-    ⟨V₁, hV₁, hxV₁, hVs₁, hmatch₁, ηtrue, hηtrue, hηδtrue, hsmalltrue⟩,
-    K₁, hK₁, hKs₁, hfix₁⟩ := haux true
-  let η (i : Bool) : ℝ := if i then ηtrue else ηfalse
-  have hη (i : Bool) : 0 < η i := by cases i <;> assumption
-  have hηδ (i : Bool) : η i ≤ δ := by cases i <;> assumption
+  let η (i : Bool) : ℝ := (haux i).choose
+  have hη (i : Bool) : 0 < η i := (haux i).choose_spec.1
+  have hηδ (i : Bool) : η i ≤ δ := (haux i).choose_spec.2.1
   let η₀ := min (η false) (η true)
   have hη₀ : 0 < η₀ := lt_min (hη false) (hη true)
   have hηle (i : Bool) : η₀ ≤ η i := by
@@ -286,14 +277,13 @@ theorem exists_saddle_minimum_aligned_coordinates {f : M → ℝ}
   refine ⟨D, hDi, hCs, hCf, hCimage, η₀, hη₀, hηδ₀,
     fun z hz => hds ⟨hsub hz.1, hz.2⟩, hκsmall, hCsmall, ?_⟩
   intro i
-  cases i
-  · exact ⟨ℓ₀, e₀, R₀, Φ₀, hx₀, he₀, hf₀, hl₀, hR₀, hΦ₀, hΦi₀,
-      hΦ0₀, hΦf₀, hΦfix₀, hΦsource₀, hΦnormal₀,
-      ⟨V₀, hV₀, hxV₀, hVs₀, hmatch₀, fun s hs => hsmallfalse s (hsubend false hs)⟩,
-      K₀, hK₀, hKs₀, hfix₀⟩
-  · exact ⟨ℓ₁, e₁, R₁, Φ₁, hx₁, he₁, hf₁, hl₁, hR₁, hΦ₁, hΦi₁,
-      hΦ0₁, hΦf₁, hΦfix₁, hΦsource₁, hΦnormal₁,
-      ⟨V₁, hV₁, hxV₁, hVs₁, hmatch₁, fun s hs => hsmalltrue s (hsubend true hs)⟩,
-      K₁, hK₁, hKs₁, hfix₁⟩
+  obtain ⟨ℓi, ei, Ri, Φi, hxi, hei, hfi, hli, hRi, hΦi, hΦii,
+    hΦ0i, hΦfi, hΦfixi, hΦsourcei, hΦnormali,
+    ⟨Vi, hVi, hxVi, hVsi, hmatchi, hsmalli⟩, Ki, hKi, hKsi, hfixi⟩ :=
+      (haux i).choose_spec.2.2
+  exact ⟨ℓi, ei, Ri, Φi, hxi, hei, hfi, hli, hRi, hΦi, hΦii,
+    hΦ0i, hΦfi, hΦfixi, hΦsourcei, hΦnormali,
+    ⟨Vi, hVi, hxVi, hVsi, hmatchi, fun s hs => hsmalli s (hsubend i hs)⟩,
+    Ki, hKi, hKsi, hfixi⟩
 
 end DifferentialGeometry.Morse

@@ -210,7 +210,7 @@ private theorem tendsto_integral_cutoffHeatParametrix_mul_and_bound
       ∂riemannianVolumeMeasure (I := I) (M := M) g) (𝓝[>] 0) (𝓝 (f p)) ∧
       ∀ᶠ t in 𝓝[>] (0 : ℝ), ∫ y, ‖B.cutoffHeatParametrix χ N t y‖
         ∂riemannianVolumeMeasure (I := I) (M := M) g ≤ 3 := by
-  let a := heatParametrixCoefficientInCoordinates g B.hom B.inv
+  let a : ℕ → M → ℝ := heatParametrixCoefficientInCoordinates g B.hom B.inv
     (fun v => paramDensity g B.hom v / paramDensity g B.hom 0)
   have hpχ : p ∈ tsupport χ := subset_closure (by simp [Function.mem_support, hχp])
   obtain ⟨U, _, hstar, hsub, hpU⟩ := hs p hpχ
@@ -251,15 +251,14 @@ private theorem tendsto_integral_cutoffHeatParametrix_mul_and_bound
     B N χ₀ f hχ₀ hc₀ (by dsimp only [χ₀]; rw [hρp.eq_of_nhds, hχp, one_mul])
     (fun q hq => (hVsub (h₀s q hq)).1)
     (fun q hq => (hVsub (h₀s q hq)).2.1) hf
-  have hcore (t : ℝ) (f : M → ℝ) : (fun y => B.cutoffHeatParametrix χ₀ N t y * f y) =
-      fun y => DifferentialGeometry.Analysis.HeatEquation.cutoffHeatParametrix g B χ₀ N t y * f y := by
-    funext y
+  have hcore (t : ℝ) (y : M) : B.cutoffHeatParametrix χ₀ N t y =
+      DifferentialGeometry.Analysis.HeatEquation.cutoffHeatParametrix g B χ₀ N t y := by
     by_cases hy : y ∈ tsupport χ₀
     · have hcoef := (hVsub (h₀s y hy)).2.2
       have hsum : (∑ k ∈ Finset.range (N + 1), t ^ k * a k y) =
           ∑ k ∈ Finset.range (N + 1), t ^ k * heatParametrixCoefficient g p k y := by
         exact Finset.sum_congr rfl (fun k hk => congrArg (fun z => t ^ k * z) (hcoef k hk))
-      change χ₀ y * ((_ * _) * (∑ k ∈ Finset.range (N + 1), t ^ k * a k y)) * f y = _
+      change χ₀ y * ((_ * _) * (∑ k ∈ Finset.range (N + 1), t ^ k * a k y)) = _
       rw [hsum]
       rfl
     · simp only [cutoffHeatParametrix, DifferentialGeometry.Analysis.HeatEquation.cutoffHeatParametrix,
@@ -296,8 +295,6 @@ private theorem tendsto_integral_cutoffHeatParametrix_mul_and_bound
     simp only [mul_one] at htail₁
     have hbound₁ := htail₁.eventually (gt_mem_nhds (by norm_num : (0 : ℝ) < 1))
     filter_upwards [hbound₀, hbound₁] with t ht₀ ht₁
-    have heq₀ := hcore t (fun _ => 1)
-    simp only [mul_one] at heq₀
     have hi₀ := (integrable_cutoff_mul B hχ₀ hc₀ continuous_const
       (fun q hq => hs q (hs₀ hq)) N t (f := fun _ => 1)).norm
     have hi₁ := (integrable_cutoff_mul B hχ₁ hc₁ continuous_const
@@ -320,8 +317,8 @@ private theorem tendsto_integral_cutoffHeatParametrix_mul_and_bound
       exact norm_add_le _ _
     have hbound : (∫ y, ‖B.cutoffHeatParametrix χ₀ N t y‖
         ∂riemannianVolumeMeasure (I := I) (M := M) g) ≤ 2 := by
-      simpa only [heq₀] using ht₀
-    linarith
+      simpa only [hcore] using ht₀
+    linarith only [hle, hbound, ht₁]
 
 theorem tendsto_integral_cutoffHeatParametrix_mul
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}

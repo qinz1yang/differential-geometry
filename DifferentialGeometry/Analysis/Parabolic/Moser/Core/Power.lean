@@ -637,6 +637,51 @@ theorem caccioppoli_positive_rpow_of_supersolution
   rw [hleft, ← herror]
   simpa only [μ] using hraw
 
+private theorem weighted_caccioppoli_of_differential_inequality
+    {mass dissipation source weight dweight : ℝ → ℝ} {a b : ℝ}
+    (hab : a ≤ b)
+    (hdweight : ContinuousOn dweight (Icc a b))
+    (hweight : ∀ t ∈ Icc a b, HasDerivAt weight (dweight t) t)
+    (hweight_nonneg : ∀ t ∈ Icc a b, 0 ≤ weight t)
+    (hmass : ContDiff ℝ ∞ mass)
+    (hdissipation : ContinuousOn dissipation (Icc a b))
+    (hsource : ContinuousOn source (Icc a b))
+    (hpointwise : ∀ t ∈ Icc a b, dissipation t ≤ deriv mass t + source t) :
+    weight a * mass a - weight b * mass b +
+        (∫ t in a..b, weight t * dissipation t) ≤
+      ∫ t in a..b, (-dweight t) * mass t + weight t * source t := by
+  let negMass : ℝ → ℝ := fun t => -mass t
+  have hnegMass : ContDiff ℝ ∞ negMass := hmass.neg
+  have hdnegMass : ContinuousOn (deriv negMass) (Icc a b) :=
+    (hnegMass.continuous_deriv (by simp)).continuousOn
+  have hnegMass_deriv : ∀ t ∈ Icc a b, HasDerivAt negMass (deriv negMass t) t :=
+    fun t _ => (hnegMass.differentiable (by simp) t).hasDerivAt
+  have hweight_cont : ContinuousOn weight (Icc a b) :=
+    fun t ht => (hweight t ht).continuousAt.continuousWithinAt
+  have hrhs : ContinuousOn
+      (fun t => dweight t * negMass t + weight t * source t) (Icc a b) :=
+    (hdweight.mul hnegMass.continuous.continuousOn).add (hweight_cont.mul hsource)
+  have hpointwise' : ∀ t ∈ Icc a b,
+      dweight t * negMass t + weight t * deriv negMass t +
+          weight t * dissipation t ≤
+        dweight t * negMass t + weight t * source t := by
+    intro t ht
+    have hneg_deriv : deriv negMass t = -deriv mass t :=
+      ((hmass.differentiable (by simp) t).hasDerivAt.neg).deriv
+    have hbase : deriv negMass t + dissipation t ≤ source t := by
+      rw [hneg_deriv]
+      calc
+        -deriv mass t + dissipation t ≤ -deriv mass t + (deriv mass t + source t) :=
+          add_le_add (le_refl _) (hpointwise t ht)
+        _ = source t := by rw [← add_assoc, neg_add_cancel, zero_add]
+    have hmul := mul_le_mul_of_nonneg_left hbase (hweight_nonneg t ht)
+    simpa only [mul_add, add_assoc] using
+      add_le_add (le_refl (dweight t * negMass t)) hmul
+  have hresult := weight_mul_energy_inequality hab hdweight hweight
+    hdnegMass hnegMass_deriv (hweight_cont.mul hdissipation) hrhs hpointwise'
+  simpa only [Pi.mul_apply, negMass, mul_neg, neg_mul, sub_neg_eq_add, sub_eq_add_neg, neg_neg,
+    add_comm] using hresult
+
 theorem weighted_caccioppoli_positive_rpow_of_supersolution
     (g : SmoothRiemannianMetric I M)
     (cutoff : SmoothScalar g)
@@ -686,19 +731,8 @@ theorem weighted_caccioppoli_positive_rpow_of_supersolution
       (smoothScalarSlice (I := I) g w huHalf t)
   let c := 2 * (1 - q) / q
   let e := 2 * q / (1 - q)
-  let negMass : ℝ → ℝ := fun t => -mass t
-  have hmass_smooth : ContDiff ℝ ∞ mass := by
-    simpa only [mass] using
-      contDiff_localizedL2Mass (I := I) (M := M) cutoff w huHalf
-  have hnegMass_smooth : ContDiff ℝ ∞ negMass := by
-    exact hmass_smooth.neg
-  have hdnegMass_cont : ContinuousOn (deriv negMass) (Icc a b) :=
-    (hnegMass_smooth.continuous_deriv (by simp)).continuousOn
-  have hnegMass_deriv : ∀ t ∈ Icc a b, HasDerivAt negMass (deriv negMass t) t := by
-    intro t _
-    exact (hnegMass_smooth.differentiable (by simp) t).hasDerivAt
-  have hweight_cont : ContinuousOn weight (Icc a b) :=
-    fun t ht => (hweight t ht).continuousAt.continuousWithinAt
+  have hmass_smooth : ContDiff ℝ ∞ mass :=
+    contDiff_localizedL2Mass (I := I) (M := M) cutoff w huHalf
   have hdirichlet_cont : ContinuousOn dirichlet (Icc a b) := by
     simpa only [dirichlet] using
       (contDiff_localizedDirichletEnergy (I := I) (M := M) cutoff w huHalf)
@@ -707,13 +741,6 @@ theorem weighted_caccioppoli_positive_rpow_of_supersolution
     simpa only [error] using
       (contDiff_cutoffGradientError (I := I) (M := M) cutoff w huHalf)
         |>.continuous.continuousOn
-  have hdissipation : ContinuousOn (fun t => weight t * (c * dirichlet t))
-      (Icc a b) :=
-    hweight_cont.mul (continuousOn_const.mul hdirichlet_cont)
-  have hrhs : ContinuousOn
-      (fun t => dweight t * negMass t + weight t * (e * error t)) (Icc a b) :=
-    (hdweight.mul hnegMass_smooth.continuous.continuousOn).add
-      (hweight_cont.mul (continuousOn_const.mul herror_cont))
   have hmass_eq : mass = fun t =>
       localizedIntegral (I := I) (M := M) cutoff
         (smoothScalarSlice (I := I) g (fun s x => u s x ^ q)
@@ -725,45 +752,16 @@ theorem weighted_caccioppoli_positive_rpow_of_supersolution
       ∫ x, cutoff.toFun x ^ 2 * u t x ^ q
         ∂(riemannianVolumeMeasure (I := I) (M := M) g)
     exact localizedL2Mass_rpow_half (I := I) (M := M) g cutoff u hu hpos q t
-  have hpointwise : ∀ t ∈ Icc a b,
-      dweight t * negMass t + weight t * deriv negMass t +
-          weight t * (c * dirichlet t) ≤
-        dweight t * negMass t + weight t * (e * error t) := by
-    intro t ht
-    have hdiff := caccioppoli_positive_rpow_of_supersolution
-      (I := I) (M := M) g cutoff u hu hpos hq_pos hq_one t (hpde t ht)
-    have hderiv_eq := congrArg (fun f : ℝ → ℝ => deriv f t) hmass_eq
-    change deriv mass t =
-      deriv
-        (fun s => localizedIntegral (I := I) (M := M) cutoff
-          (smoothScalarSlice (I := I) g (fun r x => u r x ^ q)
-            (contMDiff_rpow_of_pos hu hpos q) s)) t at hderiv_eq
-    change c * dirichlet t ≤
-      deriv
-          (fun s => localizedIntegral (I := I) (M := M) cutoff
-            (smoothScalarSlice (I := I) g (fun r x => u r x ^ q)
-              (contMDiff_rpow_of_pos hu hpos q) s)) t + e * error t at hdiff
-    have hdiff' : c * dirichlet t ≤ deriv mass t + e * error t := by
-      rw [hderiv_eq]
-      exact hdiff
-    have hneg_deriv : deriv negMass t = -deriv mass t := by
-      have h := ((hmass_smooth.differentiable (by simp) t).hasDerivAt.neg).deriv
-      change deriv (-mass) t = -deriv mass t
-      exact h
-    have hbase : deriv negMass t + c * dirichlet t ≤ e * error t := by
-      rw [hneg_deriv]
-      linarith
-    have hmul := mul_le_mul_of_nonneg_left hbase (hweight_nonneg t ht)
-    simpa only [mul_add, add_assoc] using
-      add_le_add (le_refl (dweight t * negMass t)) hmul
-  have hresult := weight_mul_energy_inequality
-    hab hdweight hweight hdnegMass_cont hnegMass_deriv hdissipation hrhs hpointwise
   change weight a * mass a - weight b * mass b +
       (∫ t in a..b, weight t * (c * dirichlet t)) ≤
     ∫ t in a..b, (-dweight t) * mass t + weight t * (e * error t)
-  simpa only [negMass, mul_neg, neg_mul, sub_neg_eq_add, sub_eq_add_neg, neg_neg,
-    add_comm] using
-    hresult
+  refine weighted_caccioppoli_of_differential_inequality hab hdweight hweight
+    hweight_nonneg hmass_smooth (continuousOn_const.mul hdirichlet_cont)
+    (continuousOn_const.mul herror_cont) ?_
+  intro t ht
+  rw [hmass_eq]
+  exact caccioppoli_positive_rpow_of_supersolution
+    (I := I) (M := M) g cutoff u hu hpos hq_pos hq_one t (hpde t ht)
 
 theorem backward_caccioppoli_inner_energy_positive_rpow_of_supersolution
     (g : SmoothRiemannianMetric I M)

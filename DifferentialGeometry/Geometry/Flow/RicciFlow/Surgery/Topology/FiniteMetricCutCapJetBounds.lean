@@ -178,10 +178,13 @@ theorem exists_uniform_metricCutCapEvent_curvature_jet_bounds :
             Real.sqrt (normSq0S gRet q (4 + j)
               (iterCov gRet 4 (metricRm04 gRet) j q)) ≤
               max (K j) (C j * (2 * Qmax) ^ (1 + (j : ℝ) / 2))) := by
-  obtain ⟨c, hc, C, hC, A, hA, hsmall, hfactory⟩ := exists_uniform_metricCutCapEvent_curvature_preserving.{u}
+  have hglobal := exists_uniform_metricCutCapEvent_curvature_preserving.{u}
+  obtain ⟨c, hc, C, hC, A, hA, hsmall, hfactory⟩ := hglobal
   refine ⟨c, hc, C, hC, A, hA, hsmall, ?_⟩
   intro D hD m ε hε
-  obtain ⟨δ₀, hδ₀, hquarter, hmake⟩ := hfactory D hD m ε hε
+  have hparameters := hfactory D hD m ε hε
+  clear hfactory
+  obtain ⟨δ₀, hδ₀, hquarter, hmake⟩ := hparameters
   refine ⟨δ₀, hδ₀, hquarter, ?_⟩
   intro M _ _ _ _ _ o t₀ t₁ G L ι _ precision hδ hle x₀ d₀ f hf hdisj hs hOriginal R hRet hnontrivial
   let Bidx := {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}
@@ -195,14 +198,15 @@ theorem exists_uniform_metricCutCapEvent_curvature_jet_bounds :
   let : CompactSpace Q := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
   let : CompactSpace Ret := (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).1
   let : CompactSpace Disc := (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).2
+  have hconstruction := hmake o G L precision hδ hle x₀ d₀ f hf hdisj hs hOriginal R hRet hnontrivial
+  clear hmake
   obtain ⟨hrec, d, hmap, hside, w, hratio, hw, oQ, oRet, oDisc, F, B, a, hboundary,
-    hchoice, hB, event, hDisc, hCap, htrace, hG, hL, hout, hOld, hBoundary, hpin, hscalar⟩ :=
-      hmake o G L precision hδ hle x₀ d₀ f hf hdisj hs hOriginal R hRet hnontrivial
+    hchoice, hB, event, hDisc, hCap, htrace, hG, hL, hout, hOld, hBoundary, hpin, hscalar⟩ := hconstruction
+  have hjetBound :=
+    finiteFullPreparedMetric_curvature_jets_le_of_neck_scale_bound ThreeModel hδ f hf hdisj hs
+      G.terminalRegularOpen L.metric R hRet c hc x₀ (fun _ => m + 6) d₀
+      hOriginal hrec d hmap hside w hw (fun j _ => (hC j).le) hratio
   exact ⟨hrec, d, hmap, hside, w, hratio, hw, oRet,
-    event, hG, hL, hout, hOld, hBoundary, hpin, hscalar,
-    fun K Qmax hQmax hin hscale q j hj =>
-      finiteFullPreparedMetric_curvature_jets_le_of_neck_scale_bound ThreeModel hδ f hf hdisj hs
-        G.terminalRegularOpen L.metric R hRet c hc x₀ (fun _ => m + 6) d₀
-        hOriginal hrec d hmap hside w hw (fun j _ => (hC j).le) hratio K Qmax hQmax hin hscale q j hj⟩
+    event, hG, hL, hout, hOld, hBoundary, hpin, hscalar, hjetBound⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

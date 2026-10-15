@@ -509,7 +509,7 @@ theorem hderivLStar_of_anchor_threeCase_P6HS {P : OrientedThreeStage.{u}} {g : P
     hRpos hRr hL hsel hgood haS hTnS hroom hradii i hi
   obtain ⟨Λ, hΛdef⟩ : ∃ Λ : ℝ, Λ = max 4 Cg := ⟨_, rfl⟩
   have hΛ4 : (4 : ℝ) ≤ Λ := hΛdef ▸ le_max_left 4 Cg
-  have hΛ0 : 0 < Λ := by linarith
+  have hΛ0 : 0 < Λ := lt_of_lt_of_le (by norm_num : (0 : ℝ) < 4) hΛ4
   have hρ0 : 0 < localPropagationRadius C2 := localPropagationRadius_pos hC2
   obtain ⟨ρg, hρgdef⟩ : ∃ ρg : ℝ, ρg = localPropagationRadius C2 / Real.sqrt (2 * Λ) :=
     ⟨_, rfl⟩
@@ -556,7 +556,8 @@ theorem hderivLStar_of_anchor_threeCase_P6HS {P : OrientedThreeStage.{u}} {g : P
   have h1 : (Kh k).activeStage (aSeed k) ≤ (i k).castSucc :=
     (Kh k).activeStage_le_castSucc_P6HE (i k) (aSeed k) (by rw [← hσs]; exact haσ)
   have h2 : (i k).castSucc ≤ (Kh k).activeStage (Tn k) :=
-    (Kh k).le_activeStage (Tn k) (i k).castSucc (by rw [← hσs] at hcs; linarith)
+    (Kh k).le_activeStage (Tn k) (i k).castSucc
+      (by rw [← hσs] at hcs; exact hcs.le.trans hσT)
   have hδ : 0 < r / Real.sqrt (R k) := div_pos hr hsR
   filter_upwards [hmk p' q hq hcross h1 h2 _ hδ, Ioo_mem_nhdsLT (show max
       ((Kh k).time (i k).castSucc) ((Kh k).time (i k).succ - 1 / R k) < (Kh k).time (i k).succ

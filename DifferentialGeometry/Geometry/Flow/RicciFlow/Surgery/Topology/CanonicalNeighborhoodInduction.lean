@@ -230,9 +230,11 @@ def EventSlabsSpatiallyCanonical (ε C1 C2 qcan : ℝ) (k : Fin (H.eventCount + 
     (H.toHistory.event j).incoming.SpatiallyCanonicalBefore ε C1 C2 qcan (H.time j.succ)
 
 theorem isContinuationSlab_event {B : ℝ} (hB : H.horizon < B) (j : Fin H.eventCount) :
-    H.IsContinuationSlab B j.castSucc (H.toHistory.event j).incoming :=
-  ⟨((H.time_strictMono.monotone (Fin.le_last _)).trans H.time_le_horizon).trans hB.le,
-    H.event_initial j⟩
+    H.IsContinuationSlab B j.castSucc (H.toHistory.event j).incoming := by
+  refine And.intro ?_ (H.event_initial j)
+  exact (show H.time j.succ < B from
+    lt_of_le_of_lt (H.time_strictMono.monotone (Fin.le_last j.succ))
+      (H.time_le_horizon.trans_lt hB)).le
 
 end RetainedCoreHistory
 

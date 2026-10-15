@@ -158,7 +158,8 @@ theorem exists_smooth_centered_chart_of_local_minimality
     have h := Analysis.Sobolev.integral_metric_energy_variation_eq_zero_of_ball_minimality
       hz hzc hzrange hU hKsource B hB (fun y _ v w => g.symm _ _ _)
       hmin hs hsR hφ hφsupp
-    simpa only [B, hψeq, hzs, DeGiorgi.MemW1pWitness.restrict, DeGiorgi.weakGradientColumn] using h
+    rw [← hψeq]
+    exact h
   obtain ⟨_, _, _, hPDE⟩ := exists_weak_chart_equation_of_centered_metric_variation g p y₀
     (hzc.mono hclosed) (hmap.mono_left hclosed) hzs hEL
   let A (k i l : Fin (Module.finrank ℝ E)) (y : H) :=
@@ -187,9 +188,7 @@ theorem exists_smooth_centered_chart_of_local_minimality
   obtain ⟨r, hr, hrs, hzsm⟩ := exists_contDiffOn_of_quadratic_weak_system hs hzs
     (hz1.mono hsub₀) hGeq (by norm_num : (0 : ℝ≥0) < 1 / 8)
     (by norm_num : (1 / 8 : ℝ≥0) < 1) C hC
-    (fun i x hx y hy => by
-      norm_num only [NNReal.coe_div, NNReal.coe_one, NNReal.coe_ofNat]
-      exact hHolder i x (hsub₀ hx) y (hsub₀ hy))
+    (fun i x hx y hy => hHolder i x (hsub₀ hx) y (hsub₀ hy))
     hW (hmap.mono_left hsub) A hA hdiv
   refine ⟨r, hr, hrs.trans hsR, hzsm, ?_⟩
   intro k

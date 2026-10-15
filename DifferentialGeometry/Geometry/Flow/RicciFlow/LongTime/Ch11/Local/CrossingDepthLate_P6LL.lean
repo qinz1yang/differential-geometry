@@ -82,6 +82,20 @@ private theorem crossingDepthLate_scalar_bounds
   · intro z hz
     nlinarith only [hz, hM, hR, hMR, hKR]
 
+private theorem crossingDepthLate_scalar_of_rm
+    {P : OrientedThreeStage.{u}} (g : P.Metric) (x : P.Carrier)
+    {B : ℝ} (hB : 0 ≤ B)
+    (hnorm : normSq0S g x 4 (metricRm04At g x) ≤ B ^ 2) :
+    metricScalarAt g x ≤ 3 ^ 2 * B := by
+  have hsc := scalar_abs_le_rm g x
+  have hfin : (Module.finrank ℝ (TangentSpace ThreeModel x) : ℝ) = 3 := by
+    change ((Module.finrank ℝ ThreeSpace : ℕ) : ℝ) = 3
+    simp [ThreeSpace]
+  rw [hfin] at hsc
+  exact (le_abs_self _).trans
+    (hsc.trans (mul_le_mul_of_nonneg_left
+      ((Real.sqrt_le_sqrt hnorm).trans (Real.sqrt_sq hB).le) (by positivity)))
+
 /-- **`_P6LL`（(2)：`hextend`，late records + hybrid）**：`CrossingDepthExtension:16` 的副本。 -/
 theorem depthExtendable_add_of_windowAnchorBound_late_P6LL
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
@@ -193,25 +207,11 @@ theorem depthExtendable_add_of_windowAnchorBound_late_P6LL
         ((K n).toHistory.activeStage_mono hvt))
       ((K n).toHistory.activeStage v) le_rfl ((K n).toHistory.activeStage_mono hvt)
     have hnorm := hA₁.1 v hva hvt
-    have hsc := scalar_abs_le_rm ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)
+    have hscalar := crossingDepthLate_scalar_of_rm
+      ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)
       (A₁.point ((K n).toHistory.activeStage v) ((K n).toHistory.activeStage_mono hva)
-        ((K n).toHistory.activeStage_mono hvt))
-    have hfin : (Module.finrank ℝ (TangentSpace ThreeModel
-        (A₁.point ((K n).toHistory.activeStage v) ((K n).toHistory.activeStage_mono hva)
-          ((K n).toHistory.activeStage_mono hvt))) : ℝ) = 3 := by
-      change ((Module.finrank ℝ ThreeSpace : ℕ) : ℝ) = 3
-      simp [ThreeSpace]
-    have hsq : Real.sqrt (normSq0S ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)
-        (A₁.point ((K n).toHistory.activeStage v) ((K n).toHistory.activeStage_mono hva)
-          ((K n).toHistory.activeStage_mono hvt)) 4
-        (metricRm04At ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)
-          (A₁.point ((K n).toHistory.activeStage v) ((K n).toHistory.activeStage_mono hva)
-            ((K n).toHistory.activeStage_mono hvt)))) ≤
-        K₁ * (G n).flow.scalar (t n) (y n) :=
-      (Real.sqrt_le_sqrt hnorm).trans (Real.sqrt_sq (by positivity)).le
-    rw [hfin] at hsc
-    refine (le_of_eq (congrArg _ hpt)).trans ((le_abs_self _).trans (hsc.trans ?_))
-    exact hcurvprop _ hsq
+        ((K n).toHistory.activeStage_mono hvt)) (by positivity) hnorm
+    exact (le_of_eq (congrArg _ hpt)).trans (hscalar.trans (hcurvprop _ le_rfl))
   · have hva' : v < a := lt_of_not_ge hva
     have hwa : w ≤ a := hwv.trans hva'.le
     have hanchor := h2 x hx a ha hat'

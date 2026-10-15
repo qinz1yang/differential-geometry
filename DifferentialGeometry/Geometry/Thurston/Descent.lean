@@ -101,9 +101,18 @@ theorem HasThurstonAtlas.descend [T2Space M] {g : SmoothRiemannianMetric I M}
     {k : ThurstonModel} (hg : HasThurstonAtlas g k) {gQ : SmoothRiemannianMetric J N}
     {π : M → N} (hπ : IsLocalDiffeomorph I J ∞ π) (hsurj : Function.Surjective π)
     (hpull : localPullMetric gQ π hπ = g) : HasThurstonAtlas gQ k := by
-  cases k <;> first
-    | exact ModelAtlas.descendAlong hg hπ hsurj hpull
-    | exact CoordinateModelAtlas.descend hg hπ hsurj hpull
+  have descend : ∀ model : ThurstonModel,
+      HasThurstonAtlas g model → HasThurstonAtlas gQ model :=
+    fun model => match model with
+      | .spherical => fun h => ModelAtlas.descendAlong h hπ hsurj hpull
+      | .euclidean => fun h => ModelAtlas.descendAlong h hπ hsurj hpull
+      | .hyperbolic => fun h => CoordinateModelAtlas.descend h hπ hsurj hpull
+      | .sphericalProduct => fun h => ModelAtlas.descendAlong h hπ hsurj hpull
+      | .hyperbolicProduct => fun h => CoordinateModelAtlas.descend h hπ hsurj hpull
+      | .universalSL2 => fun h => CoordinateModelAtlas.descend h hπ hsurj hpull
+      | .nil => fun h => CoordinateModelAtlas.descend h hπ hsurj hpull
+      | .sol => fun h => CoordinateModelAtlas.descend h hπ hsurj hpull
+  exact descend k hg
 
 variable [T2Space M] [SigmaCompactSpace M] [T2Space N] [SigmaCompactSpace N]
 

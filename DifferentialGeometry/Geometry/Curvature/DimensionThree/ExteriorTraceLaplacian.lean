@@ -51,16 +51,7 @@ theorem trace_rawBundleEndomorphismConnLap_metric_pullback
   let _ := Bundle.ExteriorPower.vector_bundle F V 2
   let _ := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
   let _ := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
-  let hι₁ := hι.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)
-  let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
-    (fun y => (ι y).toLinearEquiv) hι₁.clm_bundle_map (LeviCivita g)
-  let T := fun y => (metricRm04At g y).compContinuousLinearMap
-    (fun _ => (ι y).toContinuousLinearMap)
-  let hT : ∀ y, IsAlgCurvForm (fun a b c d => T y ![a,b,c,d]) := fun y =>
-    (mem_algebraicCurvatureTensorSubmodule.mp
-      (metricRm04At_mem_algebraicCurvatureTensorSubmodule g y)).compContinuousLinearMap
-      (ι y).toContinuousLinearMap
-  let R := fun y => exteriorPower.traceNormalizedCurvatureEndomorphism (T y) (hT y)
+  intro hι₁ cov T hT R
   have hTsmooth : ContMDiff I (I.prod 𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : Fin 4 => F) ℝ)) ∞
       (fun y => TotalSpace.mk' (ContinuousMultilinearMap ℝ (fun _ : Fin 4 => F) ℝ)
         (E := Bundle.continuousMultilinearMap ℝ 4 F V) y (T y)) :=
@@ -70,8 +61,11 @@ theorem trace_rawBundleEndomorphismConnLap_metric_pullback
   let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
   have hιinv : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] F)) ∞
       (fun y => TotalSpace.mk' (E →L[ℝ] F) y (ι y).symm.toContinuousLinearMap) := by
-    simpa only [ContinuousLinearMap.inverse_equiv] using
-      hι.clm_bundle_inverse (fun _ => ContinuousLinearMap.isInvertible_equiv)
+    refine (hι.clm_bundle_inverse
+      (fun _ => ContinuousLinearMap.isInvertible_equiv)).congr ?_
+    intro y
+    exact congrArg (TotalSpace.mk' (E →L[ℝ] F) y)
+      (ContinuousLinearMap.inverse_equiv (ι y)).symm
   let _ : CovariantDerivative.ContMDiffCovariantDerivative cov ∞ :=
     CovariantDerivative.ContMDiffCovariantDerivative.pullbackFiberwiseLinearEquiv
       (fun y => (ι y).toLinearEquiv) hι.clm_bundle_map hιinv.clm_bundle_map (LeviCivita g)
@@ -83,7 +77,6 @@ theorem trace_rawBundleEndomorphismConnLap_metric_pullback
     exact trace_traceNormalizedCurvatureEndomorphism_metric_pullback g
       (RiemannianMetric.ofInnerProductSpace V) ι hmetric y
       ((VectorBundle.finrank_eq ℝ F V y).trans hdim)
-  change LinearMap.trace ℝ _ (rawBundleEndomorphismConnLap g (cov.exteriorPower 2) R x).toLinearMap = _
   exact
     (trace_rawBundleEndomorphismConnLap_eq_laplacian_of_isMetricCompatible g
       (cov.exteriorPower 2) (hc.exteriorPower 2) inferInstance R

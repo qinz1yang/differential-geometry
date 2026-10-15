@@ -247,8 +247,12 @@ noncomputable def chartAtHalfSourceSubsetData (x z : s) :
 omit [IsManifold (modelWithCornersSelf ℝ E3) ∞ N] in
 theorem chartAt_half_source_subset (x z : s) :
     letI := subsetChartedSpace s hs
-    z ∈ (chartAt (EuclideanHalfSpace 3) x).source → z.1 ∈ (chartAt E3 x.1).source :=
-  (chartAtHalfSourceSubsetData s hs x z).down
+    z ∈ (chartAt (EuclideanHalfSpace 3) x).source → z.1 ∈ (chartAt E3 x.1).source := by
+  letI := subsetChartedSpace s hs
+  change z ∈ (subsetChart s hs x).source → z.1 ∈ (chartAt E3 x.1).source
+  rw [subsetChart, OpenPartialHomeomorph.trans_source, subsetAmbientChart,
+    OpenPartialHomeomorph.subtypeRestr_source]
+  exact fun hz => hz.1
 
 noncomputable def coreLocalDiffeomorphWitness (x : s) :
     letI := subsetChartedSpace s hs

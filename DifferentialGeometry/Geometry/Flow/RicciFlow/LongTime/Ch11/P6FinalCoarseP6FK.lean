@@ -355,12 +355,19 @@ theorem false_of_jointPrefix_final_coarse_P6FK :
   refine ⟨epsW_CXOU2_pos.{u}, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
   obtain ⟨hC, hdec⟩ := Classical.choose_spec
     ((Classical.choose_spec ancientWitness_decoupled_P6P.{u}).2 ε hε hsmall)
-  rw [p6CoarseC_eq_C11GT6.{u} ⟨hε, hsmall⟩]
-  exact ⟨hC, false_of_jointPrefix_final_exp_P6FK.{u} epsW_CXOU2.{u} ε hε hsmall hεW hεX hεN
-    hεcone _ hC
-    (hcloseF_plus_kappaOnly_exp_P6FK.{u} epsW_CXOU2.{u} ε hε hsmall hεW hεX hεN hεcone _ hC
-      (false_of_selection_finalSlab_lateHI_prefix_exp_P6FK.{u} epsW_CXOU2.{u} ε hε hsmall hεW
-        hεX hεN _ hC (hdec ε hε hεW)))⟩
+  have hcoarse := p6CoarseC_eq_C11GT6.{u} ⟨hε, hsmall⟩
+  constructor
+  · exact hcoarse.symm ▸ hC
+  · intro C1 C2 Ctime hC1 hC2 hCtime P g F q
+    have hC1' := hcoarse ▸ hC1
+    have hC2' := hcoarse ▸ hC2
+    have hCtime' := hcoarse ▸ hCtime
+    exact false_of_jointPrefix_final_exp_P6FK.{u} epsW_CXOU2.{u} ε hε hsmall hεW hεX hεN
+      hεcone _ hC
+      (hcloseF_plus_kappaOnly_exp_P6FK.{u} epsW_CXOU2.{u} ε hε hsmall hεW hεX hεN hεcone _ hC
+        (false_of_selection_finalSlab_lateHI_prefix_exp_P6FK.{u} epsW_CXOU2.{u} ε hε hsmall hεW
+          hεX hεN _ hC (hdec ε hε hεW))) hC1' hC2' hCtime'
+      (P := P) (g := g) (F := F) (q := q)
 
 
 /-- consumer (i)：粗常数形 ⇒ 冻结 final 核逐字（`∃ epsW`、`∃ C` 分别取 `epsW_CXOU2`、`p6CoarseC ε`）。 -/

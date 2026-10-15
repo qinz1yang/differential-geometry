@@ -322,6 +322,18 @@ private theorem fixed_isothermal_interior_zero_accumulation
     rw [e.symm_map_nhds_eq hnE]
   exact mem_interior_iff_mem_nhds.mpr (hi.eventually hw)
 
+private theorem graph_reconstruction_of_splitting
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (P : F →L[ℝ] ℂ) (lift : ℂ → F) (normal : F →L[ℝ] ℝ)
+    (N x₀ x : F) (y : ℂ)
+    (hsplit : ∀ v : F, v = lift (P v) + normal v • N)
+    (hproj : P x = y) :
+    x = x₀ + lift (y - P x₀) + normal (x - x₀) • N := by
+  have h := hsplit (x - x₀)
+  rw [map_sub, hproj] at h
+  exact (sub_eq_iff_eq_add.mp h).trans
+    ((add_comm _ _).trans (add_assoc _ _ _).symm)
+
 section MorreyMaps
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -354,41 +366,38 @@ private theorem smooth_chart_gradient
   apply Complex.ext <;> simp [Function.comp_def,
     Complex.equivRealProdCLM_symm_apply, div_eq_mul_inv]
 
-/-- Image-germ equality of two actual Morrey disks persists at regular interior
-limit points. The two disks retain their own traces and the same original
-metric. Rank is needed only at the two limit points. No global injectivity,
-closedness, transversality alternative, or uniqueness premise is used. -/
-theorem IsMorreyDisk.image_germs_eq_of_regular_interior_limit
-    {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ₁ γ₂ : freeLoop M}
-    {q₁ q₂ : C(closedDisk, M)}
-    (h₁ : IsMorreyDisk g γ₁ q₁) (h₂ : IsMorreyDisk g γ₂ q₂)
+private theorem image_germs_eq_of_regular_interior_limit_of_disk_map_data
+    {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} (U₁ U₂ : ℂ → M)
+    (hUc₁ : Continuous U₁) (hUc₂ : Continuous U₂)
+    (hSmooth₁ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U₁ (Metric.ball (0 : ℂ) 1))
+    (hSmooth₂ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U₂ (Metric.ball (0 : ℂ) 1))
+    (hconf₁ : ∀ z ∈ Metric.ball (0 : ℂ) 1, DiskMapConformalAt g U₁ z)
+    (hconf₂ : ∀ z ∈ Metric.ball (0 : ℂ) 1, DiskMapConformalAt g U₂ z)
+    (htension₁ : ∀ z ∈ Metric.ball (0 : ℂ) 1, diskMapTension g U₁ z = 0)
+    (htension₂ : ∀ z ∈ Metric.ball (0 : ℂ) 1, diskMapTension g U₂ z = 0)
     (hd3 : Module.finrank ℝ E = 3)
     {a b : ℂ} (ha : a ∈ Metric.ball (0 : ℂ) 1)
     (hb : b ∈ Metric.ball (0 : ℂ) 1)
-    (hvalue : diskExtension q₁ a = diskExtension q₂ b)
+    (hvalue : U₁ a = U₂ b)
     (hDa : Function.Injective
-      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension q₁) a))
+      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (U₁) a))
     (hDb : Function.Injective
-      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension q₂) b))
+      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (U₂) b))
     {α β : ℕ → ℂ} (hα : Tendsto α atTop (𝓝 a))
     (hβ : Tendsto β atTop (𝓝 b))
     (hgerm : ∀ᶠ n in atTop,
-      Filter.map (diskExtension q₁) (𝓝 (α n)) =
-        Filter.map (diskExtension q₂) (𝓝 (β n))) :
-    Filter.map (diskExtension q₁) (𝓝 a) =
-      Filter.map (diskExtension q₂) (𝓝 b) := by
+      Filter.map (U₁) (𝓝 (α n)) =
+        Filter.map (U₂) (𝓝 (β n))) :
+    Filter.map (U₁) (𝓝 a) =
+      Filter.map (U₂) (𝓝 b) := by
   set_option backward.isDefEq.respectTransparency.instanceSearchTypes false in
     classical
-    let U₁ : ℂ → M := diskExtension q₁
-    let U₂ : ℂ → M := diskExtension q₂
     let p := U₁ a
     let s₁ : Set ℂ := Metric.ball (0 : ℂ) 1 ∩ U₁ ⁻¹' (chartAt E p).source
     let s₂ : Set ℂ := Metric.ball (0 : ℂ) 1 ∩ U₂ ⁻¹' (chartAt E p).source
     let X₁ : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U₁ z)
     let X₂ : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U₂ z)
     have hUV : U₁ a = U₂ b := hvalue
-    have hUc₁ : Continuous U₁ := q₁.continuous.comp diskRetraction_lipschitz.continuous
-    have hUc₂ : Continuous U₂ := q₂.continuous.comp diskRetraction_lipschitz.continuous
     have hs₁ : IsOpen s₁ :=
       Metric.isOpen_ball.inter ((chartAt E p).open_source.preimage hUc₁)
     have hs₂ : IsOpen s₂ :=
@@ -399,9 +408,9 @@ theorem IsMorreyDisk.image_germs_eq_of_regular_interior_limit
       rw [← hUV]
       exact mem_chart_source E p⟩
     have hU₁ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U₁ s₁ :=
-      h₁.smoothInterior.mono inter_subset_left
+      hSmooth₁.mono inter_subset_left
     have hU₂ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U₂ s₂ :=
-      h₂.smoothInterior.mono inter_subset_left
+      hSmooth₂.mono inter_subset_left
     have hX₁ : ContDiffOn ℝ ∞ X₁ s₁ := by
       intro z hz
       exact (((contMDiffAt_extChartAt' (I := 𝓘(ℝ, E)) (n := ∞) hz.2).comp z
@@ -433,11 +442,14 @@ theorem IsMorreyDisk.image_germs_eq_of_regular_interior_limit
       hrankChart U₂ b hbs.2 (hU₂.contMDiffAt (hs₂.mem_nhds hbs)) hDb
     have hXgerm : ∀ᶠ n in atTop,
         Filter.map X₁ (𝓝 (α n)) = Filter.map X₂ (𝓝 (β n)) := by
-      filter_upwards [hgerm] with n hn
-      change Filter.map U₁ (𝓝 (α n)) = Filter.map U₂ (𝓝 (β n)) at hn
-      change Filter.map ((extChartAt 𝓘(ℝ, E) p) ∘ U₁) (𝓝 (α n)) =
-        Filter.map ((extChartAt 𝓘(ℝ, E) p) ∘ U₂) (𝓝 (β n))
-      rw [← Filter.map_map, ← Filter.map_map, hn]
+      refine hgerm.mono fun n hn => ?_
+      calc
+        Filter.map X₁ (𝓝 (α n)) =
+            Filter.map (extChartAt 𝓘(ℝ, E) p) (Filter.map U₁ (𝓝 (α n))) :=
+          Filter.map_map.symm
+        _ = Filter.map (extChartAt 𝓘(ℝ, E) p) (Filter.map U₂ (𝓝 (β n))) :=
+          congrArg (Filter.map (extChartAt 𝓘(ℝ, E) p)) hn
+        _ = Filter.map X₂ (𝓝 (β n)) := Filter.map_map
     have hrangeX : LinearMap.range (fderiv ℝ X₂ b).toLinearMap ≤
         LinearMap.range (fderiv ℝ X₁ a).toLinearMap :=
       range_fderiv_le_of_two_map_germ_limit hs₂ hs₁ hX₂ hX₁ hbs has hXvalue.symm
@@ -470,12 +482,10 @@ theorem IsMorreyDisk.image_germs_eq_of_regular_interior_limit
       rfl
     obtain ⟨C, r, _, hr, _, _, herr⟩ :=
       chartComplexGradient_leading_projection_fderiv_error g hs₁ (hU₁.of_le (by simp))
-        (fun z hz => h₁.conformal z hz.1) has has.2 hξ hξne hfactor
+        (fun z hz => hconf₁ z hz.1) has has.2 hξ hξne hfactor
     have hFa : fderiv ℝ F₁ a = ContinuousLinearMap.id ℝ ℂ := by
       ext v
       have hbound := herr a (Metric.mem_ball_self hr) v
-      change ‖fderiv ℝ F₁ a v - (a - a) ^ (0 : ℕ) * v‖ ≤
-        C * ‖a - a‖ ^ (0 + 1) * ‖v‖ at hbound
       have hnorm : ‖fderiv ℝ F₁ a v - v‖ ≤ 0 := by
         simpa only [sub_self, norm_zero, Nat.zero_add, pow_zero, pow_one,
           one_mul, mul_zero, zero_mul] using hbound
@@ -503,7 +513,7 @@ theorem IsMorreyDisk.image_germs_eq_of_regular_interior_limit
     obtain ⟨V, hVsub, hVo, haV⟩ := _root_.mem_nhds_iff.mp hnear
     have hVs : V ⊆ s₁ := fun z hz => (hVsub hz).1
     have hnull := chartComplexGradient_isotropic g (hUa.of_le (by simp)) has.2
-      (h₁.conformal a ha)
+      (hconf₁ a ha)
     obtain ⟨N, hNN, hPN, hsplit, _⟩ :=
       chartLeadingPlaneProjection_exists_graph_germs g hd3 hVo (hU₁.mono hVs) haV
         (fun z hz => (hVs hz).2) hξne hnull (fun z hz _ => (hVsub hz).2)
@@ -530,8 +540,8 @@ theorem IsMorreyDisk.image_germs_eq_of_regular_interior_limit
         (t := Metric.ball (X₁ a) ε) e₂.open_target Metric.isOpen_ball
       convert ho₁.inter ho₂ using 1
       ext y
-      simp only [O, mem_inter_iff, mem_preimage]
-      tauto
+      exact ⟨fun h => ⟨⟨h.1.1, h.2.1⟩, h.1.2, h.2.2⟩,
+        fun h => ⟨⟨h.1.1, h.2.1⟩, h.1.2, h.2.2⟩⟩
     have hFvalue : F₁ a = F₂ b := congrArg proj hXvalue
     have hinv₁ : e₁.symm (F₁ a) = a := by rw [← he₁]; exact e₁.left_inv hae₁
     have hinv₂ : e₂.symm (F₁ a) = b := by rw [hFvalue, ← he₂]; exact e₂.left_inv hbe₂
@@ -568,28 +578,18 @@ theorem IsMorreyDisk.image_germs_eq_of_regular_interior_limit
       rw [← he₂]
       exact e₂.right_inv (hOsub hy).2
     have hrecon₁ (y : ℂ) (hy : y ∈ O) :
-        X₁ (e₁.symm y) = X₁ a + lift (y - F₁ a) + H₁ y • N := by
-      have h := hsplit (X₁ (e₁.symm y) - X₁ a)
-      rw [map_sub, hright₁ y hy] at h
-      change X₁ (e₁.symm y) - X₁ a = lift (y - F₁ a) + H₁ y • N at h
-      calc
-        X₁ (e₁.symm y) = (lift (y - F₁ a) + H₁ y • N) + X₁ a :=
-          sub_eq_iff_eq_add.mp h
-        _ = X₁ a + lift (y - F₁ a) + H₁ y • N := by abel
+        X₁ (e₁.symm y) = X₁ a + lift (y - F₁ a) + H₁ y • N :=
+      graph_reconstruction_of_splitting proj lift (Q N) N (X₁ a)
+        (X₁ (e₁.symm y)) y hsplit (hright₁ y hy)
     have hrecon₂ (y : ℂ) (hy : y ∈ O) :
-        X₂ (e₂.symm y) = X₁ a + lift (y - F₁ a) + H₂ y • N := by
-      have h := hsplit (X₂ (e₂.symm y) - X₁ a)
-      rw [map_sub, hright₂ y hy] at h
-      change X₂ (e₂.symm y) - X₁ a = lift (y - F₁ a) + H₂ y • N at h
-      calc
-        X₂ (e₂.symm y) = (lift (y - F₁ a) + H₂ y • N) + X₁ a :=
-          sub_eq_iff_eq_add.mp h
-        _ = X₁ a + lift (y - F₁ a) + H₂ y • N := by abel
+        X₂ (e₂.symm y) = X₁ a + lift (y - F₁ a) + H₂ y • N :=
+      graph_reconstruction_of_splitting proj lift (Q N) N (X₁ a)
+        (X₂ (e₂.symm y)) y hsplit (hright₂ y hy)
     obtain ⟨A, beta, c, hA, hpos, hbeta, hc, hpde⟩ :=
       two_original_maps_graph_height_difference_on g p p (ξ a) N hNN hPN hsplit
         (a₁ := a) (a₂ := b) rfl hUV.symm hs₁ hs₂ hU₁ hU₂
-        (fun z hz => h₁.conformal z hz.1) (fun z hz => h₂.conformal z hz.1)
-        (fun z hz => h₁.harmonic z hz.1) (fun z hz => h₂.harmonic z hz.1)
+        (fun z hz => hconf₁ z hz.1) (fun z hz => hconf₂ z hz.1)
+        (fun z hz => htension₁ z hz.1) (fun z hz => htension₂ z hz.1)
         (fun _ hz => hz.2) (fun _ hz => hz.2) hOo hOo (Subset.refl O) ⟨F₁ a, haO⟩
         H₁ H₂ hH₁ hH₂ e₁.symm e₂.symm
         (hei₁.mono (hOsub.trans inter_subset_left))
@@ -652,6 +652,39 @@ theorem IsMorreyDisk.image_germs_eq_of_regular_interior_limit
     change Filter.map U₁ (𝓝 a) = Filter.map U₂ (𝓝 b)
     rw [← hmap₁, ← hmap₂, Filter.map_map, Filter.map_map]
     exact Filter.map_congr hgraphs
+
+/-- Image-germ equality of two actual Morrey disks persists at regular interior
+limit points. The two disks retain their own traces and the same original
+metric. Rank is needed only at the two limit points. No global injectivity,
+closedness, transversality alternative, or uniqueness premise is used. -/
+theorem IsMorreyDisk.image_germs_eq_of_regular_interior_limit
+    {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ₁ γ₂ : freeLoop M}
+    {q₁ q₂ : C(closedDisk, M)}
+    (h₁ : IsMorreyDisk g γ₁ q₁) (h₂ : IsMorreyDisk g γ₂ q₂)
+    (hd3 : Module.finrank ℝ E = 3)
+    {a b : ℂ} (ha : a ∈ Metric.ball (0 : ℂ) 1)
+    (hb : b ∈ Metric.ball (0 : ℂ) 1)
+    (hvalue : diskExtension q₁ a = diskExtension q₂ b)
+    (hDa : Function.Injective
+      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension q₁) a))
+    (hDb : Function.Injective
+      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension q₂) b))
+    {α β : ℕ → ℂ} (hα : Tendsto α atTop (𝓝 a))
+    (hβ : Tendsto β atTop (𝓝 b))
+    (hgerm : ∀ᶠ n in atTop,
+      Filter.map (diskExtension q₁) (𝓝 (α n)) =
+        Filter.map (diskExtension q₂) (𝓝 (β n))) :
+    Filter.map (diskExtension q₁) (𝓝 a) =
+      Filter.map (diskExtension q₂) (𝓝 b) := by
+  set_option backward.isDefEq.respectTransparency.instanceSearchTypes false in
+    classical
+    let U₁ : ℂ → M := diskExtension q₁
+    let U₂ : ℂ → M := diskExtension q₂
+    exact image_germs_eq_of_regular_interior_limit_of_disk_map_data U₁ U₂
+      (q₁.continuous.comp diskRetraction_lipschitz.continuous)
+      (q₂.continuous.comp diskRetraction_lipschitz.continuous)
+      h₁.smoothInterior h₂.smoothInterior h₁.conformal h₂.conformal
+      h₁.harmonic h₂.harmonic hd3 ha hb hvalue hDa hDb hα hβ hgerm
 
 end MorreyMaps
 

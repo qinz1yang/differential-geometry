@@ -256,6 +256,26 @@ private lemma tendsto_sphereThreeCubeVector_of_boundary (z : I^(Fin 3)) (i : Fin
   have hε8 : 0 < ε / 8 := by positivity
   obtain ⟨δ, hδ1, hδε, hδpos⟩ : ∃ δ : ℝ, δ ≤ 1 / 4 ∧ δ ≤ ε / 8 ∧ 0 < δ :=
     ⟨min (1 / 4) (ε / 8), min_le_left _ _, min_le_right _ _, lt_min (by norm_num) hε8⟩
+  have estimate : ∀ s r : ℝ, (1 / (2 * δ)) ^ 2 ≤ s →
+      r ^ 2 = 4 / (s + 1) → r < ε := by
+    intro s r hs hr
+    have hpos : 0 < (1 / (2 * δ)) ^ 2 := by positivity
+    have hden : (1 / (2 * δ)) ^ 2 ≤ s + 1 :=
+      le_trans hs (le_add_of_nonneg_right (by norm_num))
+    have hmono : 4 / (s + 1) ≤ 4 / (1 / (2 * δ)) ^ 2 :=
+      div_le_div_of_nonneg_left (by norm_num) hpos hden
+    have h16 : 4 / (1 / (2 * δ)) ^ 2 = 16 * δ ^ 2 := by
+      field_simp
+      ring
+    have hδsq : δ ^ 2 ≤ (ε / 8) ^ 2 :=
+      pow_le_pow_left₀ (le_of_lt hδpos) hδε 2
+    have hδ2 : 16 * δ ^ 2 ≤ ε ^ 2 / 4 := by nlinarith only [hδsq]
+    have hεsq : 0 < ε ^ 2 := pow_pos hε 2
+    have hfin : ε ^ 2 / 4 < ε ^ 2 := by linarith only [hεsq]
+    rw [h16] at hmono
+    have hr2 : r ^ 2 < ε ^ 2 :=
+      hr.trans_lt (lt_of_le_of_lt hmono (lt_of_le_of_lt hδ2 hfin))
+    nlinarith only [hr2, hε]
   have core : ∀ z' : I^(Fin 3), z' ∉ Cube.boundary (Fin 3) →
       1 / (2 * δ) ≤ |openCubeCoordinate ((z' i : I) : ℝ)| →
       dist (sphereThreeCubeVector z') (EuclideanSpace.single 3 1) < ε := by
@@ -277,30 +297,8 @@ private lemma tendsto_sphereThreeCubeVector_of_boundary (z : I^(Fin 3)) (i : Fin
           (openCubeCoordinate ((z' j : I) : ℝ)) ^ 2) (fun j _ => sq_nonneg _) (Finset.mem_univ i)
       rw [Fin.sum_univ_three] at hle
       exact le_trans hsq hle
-    have hpos : 0 < (1 / (2 * δ)) ^ 2 := by positivity
-    have h4 : 4 / ((openCubeCoordinate ((z' 0 : I) : ℝ)) ^ 2 +
-        (openCubeCoordinate ((z' 1 : I) : ℝ)) ^ 2 +
-        (openCubeCoordinate ((z' 2 : I) : ℝ)) ^ 2 + 1) < ε ^ 2 := by
-      have hmono : 4 / ((openCubeCoordinate ((z' 0 : I) : ℝ)) ^ 2 +
-          (openCubeCoordinate ((z' 1 : I) : ℝ)) ^ 2 +
-          (openCubeCoordinate ((z' 2 : I) : ℝ)) ^ 2 + 1) ≤ 4 / (1 / (2 * δ)) ^ 2 :=
-        div_le_div_of_nonneg_left (by norm_num) hpos (by linarith)
-      have h16 : 4 / (1 / (2 * δ)) ^ 2 = 16 * δ ^ 2 := by
-        field_simp
-        ring
-      have hδ2 : 16 * δ ^ 2 ≤ ε ^ 2 / 4 := by nlinarith [hδε, hδpos, hε]
-      have hfin : ε ^ 2 / 4 < ε ^ 2 := by nlinarith [hε]
-      linarith [hmono, h16 ▸ hmono, hδ2, hfin]
     rw [hval, dist_eq_norm]
-    have hsq : ‖sphereThreeInteriorParam (openCubeCoordinate ((z' 0 : I) : ℝ),
-        openCubeCoordinate ((z' 1 : I) : ℝ),
-        openCubeCoordinate ((z' 2 : I) : ℝ)) -
-        EuclideanSpace.single 3 1‖ ^ 2 < ε ^ 2 := by
-      rw [norm_sq_sphereThreeInteriorParam_sub_single]
-      exact h4
-    nlinarith [norm_nonneg (sphereThreeInteriorParam
-      (openCubeCoordinate ((z' 0 : I) : ℝ), openCubeCoordinate ((z' 1 : I) : ℝ),
-        openCubeCoordinate ((z' 2 : I) : ℝ)) - EuclideanSpace.single 3 1)]
+    exact estimate _ _ hsum (norm_sq_sphereThreeInteriorParam_sub_single _)
   rcases hi with hi | hi
   · have hU : {z' : I^(Fin 3) | ((z' i : I) : ℝ) < δ} ∈ 𝓝 z := by
       refine IsOpen.mem_nhds ?_ ?_

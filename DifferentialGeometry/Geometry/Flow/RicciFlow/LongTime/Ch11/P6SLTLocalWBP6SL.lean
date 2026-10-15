@@ -703,7 +703,9 @@ theorem false_of_terminal_counterexamples_window_local_P6SL {ε : ℝ}
           (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by linarith)
   have hle := hn z' hdist
   have hscal : metricScalarAt ((Asl n).endpointTerminalLimitMetric _).metric z' =
-      (G n).flow.scalar (t n) (z n) := metricScalarAt_restrictOpen _ _ _
+      (G n).flow.scalar (t n) (z n) :=
+    metricScalarAt_restrictOpen ((Asl n).flow.base.metric (t n))
+      ((Asl n).restrictIncoming le_rfl (Asl n).lt le_rfl).terminalRegularOpen z'
   rw [hscal, div_le_iff₀ (zero_lt_one.trans_le (hQ1 n)), hxQ n] at hle
   have hceil : B * K ≤ (n : ℝ) := (Nat.le_ceil (B * K)).trans (by exact_mod_cast hnB.le)
   have hbig := hbad n

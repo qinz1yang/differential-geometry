@@ -326,8 +326,11 @@ theorem exists_poincare_const_of_uniformlyEquivalent [ConnectedSpace M]
         exact div_mul_cancel₀ _ (ne_of_gt hpos)
       exact sub_eq_zero.mpr hcancel.symm
   have hstep1 : (∫ x, u x ^ 2 ∂μ) ≤ ∫ x, (u x - c) ^ 2 ∂μ := by
-    have hexp : ∀ x, (u x - c) ^ 2 = u x ^ 2 - 2 * c * u x + c ^ 2 := fun x => by ring
-    simp_rw [hexp]
+    have hexp : (fun x : M => (u x - c) ^ 2) =
+        (fun x : M => u x ^ 2 - 2 * c * u x + c ^ 2) := by
+      funext x
+      ring
+    rw [hexp]
     have hI1 : Integrable (fun x => u x ^ 2) μ := hint g (u.contMDiff.continuous.pow 2)
     have hI2 : Integrable (fun x => 2 * c * u x) μ :=
       (hint g u.contMDiff.continuous).const_mul (2 * c)
@@ -345,11 +348,13 @@ theorem exists_poincare_const_of_uniformlyEquivalent [ConnectedSpace M]
     ((gradG (I := I) q u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
   have hstep3 : (∫ x, (u x - c) ^ 2 ∂μ₀) ≤ P * ∫ x, energy g₀ x ∂μ₀ := by
     have h := hPo u' hu'mean
-    have hgr : ∀ x, (gradG (I := I) g₀ u' : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x =
-        (gradG (I := I) g₀ u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x := fun x => by
+    have hgr : (gradG (I := I) g₀ u' : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) =
+        (gradG (I := I) g₀ u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) := by
+      apply DFunLike.ext
+      intro x
       simp only [grad_g_apply]
       exact gradFun_sub_const (I := I) g₀ (u.contMDiff.mdifferentiableAt (by simp)) c
-    simp_rw [hgr] at h
+    rw [hgr] at h
     exact h
   have hgcont : ∀ q : SmoothRiemannianMetric I M, Continuous fun x => energy q x := by
     intro q

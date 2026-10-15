@@ -136,7 +136,7 @@ theorem loopPacketZ_register_FXC2 {σs vs : ℝ} (hσs : 0 < σs) (hσs1 : σs �
           ∃ j ∈ PZ.slim.centres, j ∈ gafStageCore PZ.toLocalChartFamily PZ.zero 2 := by
   obtain ⟨D0, hD00, hD0⟩ := exists_sphereDiam_FXC2
   have hR : 0 < 200 * (D0 + 1) := by positivity
-  have hR1 : 1 ≤ 200 * (D0 + 1) := by linarith
+  have hR1 : 1 ≤ 200 * (D0 + 1) := by linarith only [hD00]
   let z₀ : S2 := slimSpherePole
   have hΔ : (1 : ℝ) ≤ 1200 := by norm_num
   have hK : 5 ≤ 5 := le_rfl
@@ -155,14 +155,14 @@ theorem loopPacketZ_register_FXC2 {σs vs : ℝ} (hσs : 0 < σs) (hσs1 : σs �
   have hb1' : b1 ≤ 1 / 200 := (min_le_left _ _).trans (min_le_right _ _)
   have hD0R : D0 / (200 * (D0 + 1)) ≤ 1 / 200 := by
     rw [div_le_div_iff₀ hR (by norm_num)]
-    nlinarith
+    linarith only []
   have hβ1pos : 0 < β 1 := by rw [hβ1]; exact hb1
-  have hβ1lt : β 1 < 1 := by rw [hβ1]; linarith
-  have hβ2 : β 2 ≤ 3 / 20 := by rw [hβ2e]; linarith
+  have hβ1lt : β 1 < 1 := by rw [hβ1]; linarith only [hb1']
+  have hβ2 : β 2 ≤ 3 / 20 := by rw [hβ2e]; linarith only [hβ₂1]
   have hβ3 : β 3 ≤ 3 / 20 := by rw [hβ3e]; norm_num
   have hthin : β 1 / 2 + D0 / (200 * (D0 + 1)) ≤ 1 / 100 := by
     rw [hβ1]
-    linarith
+    linarith only [hb1', hD0R]
   have hℓ : 8 * (200 * (D0 + 1)) / β 1 ≤ ℓ.1 := by
     rw [hN, hβ1]
     have h1 : 8 / b1 ≤ (N : ℝ) := by
@@ -170,13 +170,14 @@ theorem loopPacketZ_register_FXC2 {σs vs : ℝ} (hσs : 0 < σs) (hσs1 : σs �
       have h2 : (⌈8 / b1⌉₊ : ℝ) ≤ N := by
         change (⌈8 / b1⌉₊ : ℝ) ≤ ((⌈8 / b1⌉₊ + 1 : ℕ) : ℝ)
         push_cast
-        linarith
-      linarith
+        linarith only []
+      linarith only [this, h2]
     have hN0 : (0 : ℝ) ≤ N := Nat.cast_nonneg N
     calc 8 * (200 * (D0 + 1)) / b1 = (200 * (D0 + 1)) * (8 / b1) := by ring
       _ ≤ (200 * (D0 + 1)) * N := mul_le_mul_of_nonneg_left h1 hR.le
-      _ ≤ N * (1200 * (200 * (D0 + 1))) := by nlinarith
-  have hΔR : 2 * D0 ≤ 1200 * (200 * (D0 + 1)) := by nlinarith
+      _ ≤ N * (1200 * (200 * (D0 + 1))) := by
+        nlinarith only [mul_nonneg hN0 hR.le]
+  have hΔR : 2 * D0 ≤ 1200 * (200 * (D0 + 1)) := by linarith only [hD00]
   have hβ0lt : β 1 < β0 := by
     rw [hβ1]
     exact lt_of_le_of_lt ((min_le_left _ _).trans (min_le_left _ _)) (half_lt_self hβ0pos)

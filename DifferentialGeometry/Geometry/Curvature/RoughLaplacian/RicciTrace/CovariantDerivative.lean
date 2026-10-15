@@ -536,33 +536,11 @@ theorem tensorCovDerivAt_ricSlotOpField_eq_nablaRicSlotOpFib
         nablaRicSlotOpFib (I := I) (M := M) g X s x) := by
   apply ContinuousLinearMap.ext
   intro D
-  apply (tensor0SSpaceFiberContinuousLinearEquiv (I := I) (s + 1) x).injective
-  refine ContinuousMultilinearMap.ext (fun m => ?_)
-  change Tensor0SSpace.eval
-      ((show Tensor0SSpace (s + 1) I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-        tensorCovDerivAt (I := I) (M := M) g (s + 1) (s + 1)
-          (ricSlotOpField (I := I) (M := M) g s) x
-            (tangentSpaceModelContinuousLinearEquiv (I := I) x (X x))) D) m =
-    Tensor0SSpace.eval
-      ((show Tensor0SSpace (s + 1) I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-        nablaRicSlotOpFib (I := I) (M := M) g X s x) D) m
-  rw [show m = Fin.cons (m 0) (Matrix.vecTail m) from (Fin.cons_self_tail m).symm]
-  rw [show Tensor0SSpace.eval
-        ((show Tensor0SSpace (s + 1) I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-          nablaRicSlotOpFib (I := I) (M := M) g X s x) D)
-        (Fin.cons (m 0) (Matrix.vecTail m)) =
-      Tensor0SSpace.eval
-        ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x) D
-          (nablaRicciEndo (I := I) g X x (m 0))) (Matrix.vecTail m) from
-    nablaRicSlotOpFib_apply_eval (I := I) (M := M) g X s x D (m 0) (Matrix.vecTail m)]
-  rw [← tensor0S_curry_apply_eval (I := I) (M := M) (n := s)
-    ((show Tensor0SSpace (s + 1) I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-      tensorCovDerivAt (I := I) (M := M) g (s + 1) (s + 1)
-        (ricSlotOpField (I := I) (M := M) g s) x
-          (tangentSpaceModelContinuousLinearEquiv (I := I) x (X x))) D)
-      (m 0) (Matrix.vecTail m)]
-  congr 1
-  exact ricSlotOp_core_curry_reading (I := I) (M := M) g s X x D (m 0)
+  apply (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x).injective
+  apply ContinuousLinearMap.ext
+  intro v0
+  rw [nablaRicSlotOpFib_apply, ContinuousLinearEquiv.apply_symm_apply]
+  exact ricSlotOp_core_curry_reading (I := I) (M := M) g s X x D v0
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 set_option backward.isDefEq.respectTransparency false in

@@ -178,22 +178,19 @@ theorem capProductEDist_zero_le (ε : ℝ) (hε : 0 < ε) (p : ℝ × E2) :
       ENNReal.ofReal |p.1| := by
     rw [show euclideanMetric (E := ℝ) = standardEuclideanMetric ℝ from rfl,
       riemannianEDistOf_standardEuclideanMetric, edist_dist, dist_zero_left, Real.norm_eq_abs]
-  have hs := scaledCapEDist_le ε hε 0 p.2
-  simp only [dist_zero_left] at hs
+  have hs : riemannianEDistOf (scaledCapMetric ε hε) 0 p.2 ≤
+      ENNReal.ofReal (ε * ‖p.2‖) :=
+    (scaledCapEDist_le ε hε 0 p.2).trans_eq
+      (congrArg (fun r : ℝ => ENNReal.ofReal (ε * r)) (dist_zero_left p.2))
   have hleft : riemannianEDistOf (capProductMetric ε hε) (0, 0) (p.1, 0) =
-      riemannianEDistOf (euclideanMetric (E := ℝ)) 0 p.1 := by
-    apply riemannianEDistOf_prod_left
+      riemannianEDistOf (euclideanMetric (E := ℝ)) 0 p.1 :=
+    riemannianEDistOf_prod_left (euclideanMetric (E := ℝ)) (scaledCapMetric ε hε) 0 p.1 0
   have hright : riemannianEDistOf (capProductMetric ε hε) (p.1, 0) p =
-      riemannianEDistOf (scaledCapMetric ε hε) 0 p.2 := by
-    apply riemannianEDistOf_prod_right
-  calc
-    _ ≤ riemannianEDistOf (capProductMetric ε hε) (0, 0) (p.1, 0) +
-        riemannianEDistOf (capProductMetric ε hε) (p.1, 0) p :=
-      riemannianEDistOf_triangle (capProductMetric ε hε) (0, 0) (p.1, 0) p
-    _ = ENNReal.ofReal |p.1| + riemannianEDistOf (scaledCapMetric ε hε) 0 p.2 :=
-      congrArg₂ (fun a b : ENNReal => a + b) (hleft.trans hl) hright
-    _ ≤ ENNReal.ofReal |p.1| + ENNReal.ofReal (ε * ‖p.2‖) := add_le_add le_rfl hs
-    _ = _ := (ENNReal.ofReal_add (abs_nonneg _) (mul_nonneg hε.le (norm_nonneg _))).symm
+      riemannianEDistOf (scaledCapMetric ε hε) 0 p.2 :=
+    riemannianEDistOf_prod_right (euclideanMetric (E := ℝ)) (scaledCapMetric ε hε) p.1 0 p.2
+  exact (riemannianEDistOf_triangle (capProductMetric ε hε) (0, 0) (p.1, 0) p).trans
+    ((add_le_add (hleft.trans hl).le (hright.trans_le hs)).trans_eq
+      (ENNReal.ofReal_add (abs_nonneg _) (mul_nonneg hε.le (norm_nonneg _))).symm)
 
 theorem capProductEDist_slab (ε : ℝ) (hε : 0 < ε) (Δ : ℝ) (p : ℝ × E2)
     (ht : |p.1| ≤ 4 * Δ) (hF : capHeight ε p.2 ≤ 4 * Δ) :

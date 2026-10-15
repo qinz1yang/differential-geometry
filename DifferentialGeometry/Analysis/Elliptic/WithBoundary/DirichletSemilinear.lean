@@ -80,6 +80,25 @@ private theorem resolventDirichletL2_fixedPoint_of_semilinear_solution
       (f - hF.compLp hFzero (H1ComplDirichletToLp g (u : H1ComplDirichlet g)))) = _
   rw [← heq, weightedResolventDirichlet_oneSub_smul_dirichletLaplacian]
 
+private theorem semilinear_resolvent_fixedPoints_eq
+    {E : Type*} [NormedAddCommGroup E] {L : ℝ≥0} (hL : L < 1)
+    {N R : E → E} (hN : LipschitzWith L N) (hR : LipschitzWith 1 R)
+    {f U V : E} (hU : R (f - N U) = U) (hV : R (f - N V) = V) : U = V := by
+  have hdist : dist U V ≤ L * dist U V := by
+    calc
+      dist U V = dist (R (f - N U)) (R (f - N V)) :=
+        congrArg₂ dist hU.symm hV.symm
+      _ ≤ 1 * dist (f - N U) (f - N V) := hR.dist_le_mul _ _
+      _ = dist (N U) (N V) := by rw [one_mul, dist_sub_left]
+      _ ≤ L * dist U V := hN.dist_le_mul U V
+  apply dist_eq_zero.mp
+  have hL' : (L : ℝ) < 1 := hL
+  rcases lt_or_eq_of_le (dist_nonneg (x := U) (y := V)) with hpos | hzero
+  · have hlt : (L : ℝ) * dist U V < dist U V := by
+      simpa only [one_mul] using mul_lt_mul_of_pos_right hL' hpos
+    exact False.elim ((not_lt_of_ge hdist) hlt)
+  · exact hzero.symm
+
 theorem dirichlet_semilinear_solution_unique_of_lipschitz
     (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M)
     (τ : ℝ) (hτ : 0 < τ)
@@ -100,23 +119,9 @@ theorem dirichlet_semilinear_solution_unique_of_lipschitz
       Lp ℝ 2 (riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g) := hF.compLp hFzero
   have hfu := resolventDirichletL2_fixedPoint_of_semilinear_solution g τ hτ hF hFzero f u hu
   have hfv := resolventDirichletL2_fixedPoint_of_semilinear_solution g τ hτ hF hFzero f v hv
-  have hdist : dist U V ≤ L * dist U V := by
-    calc
-      dist U V = dist (weightedResolventDirichletL2 g τ hτ (f - N U))
-          (weightedResolventDirichletL2 g τ hτ (f - N V)) :=
-        congrArg₂ dist hfu.symm hfv.symm
-      _ ≤ 1 * dist (f - N U) (f - N V) :=
-        (weightedResolventDirichletL2_lipschitzWith g τ hτ).dist_le_mul _ _
-      _ = dist (N U) (N V) := by rw [one_mul, dist_sub_left]
-      _ ≤ L * dist U V := (hF.lipschitzWith_compLp hFzero).dist_le_mul U V
-  have hUV : U = V := by
-    apply dist_eq_zero.mp
-    have hL' : (L : ℝ) < 1 := hL
-    rcases lt_or_eq_of_le (dist_nonneg (x := U) (y := V)) with hpos | hzero
-    · have hlt : (L : ℝ) * dist U V < dist U V := by
-        simpa only [one_mul] using mul_lt_mul_of_pos_right hL' hpos
-      exact False.elim ((not_lt_of_ge hdist) hlt)
-    · exact hzero.symm
+  have hUV : U = V := semilinear_resolvent_fixedPoints_eq hL
+    (hF.lipschitzWith_compLp hFzero)
+    (weightedResolventDirichletL2_lipschitzWith g τ hτ) hfu hfv
   have heq : U - τ • dirichletLaplacian g u =
       V - τ • dirichletLaplacian g v := by
     calc

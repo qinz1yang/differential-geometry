@@ -109,78 +109,38 @@ theorem tensorChartComp_eqOn_zero_of_wtwokTwoNorm_zero
     Set.EqOn (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
       (fun _ => (0 : ℝ)) (chartTargetEuclid (I := I) (M := M) α) := by
   classical
-  have hchart_zero :
-      ∑ Idx' : Fin r → Fin (Module.finrank ℝ E),
-        ∑ Jdx' : Fin s → Fin (Module.finrank ℝ E),
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (2 * k) 2
-            (tensorChartComp (I := I) (M := M) g r s T α Idx' Jdx')
-            (chartTargetEuclid (I := I) (M := M) α) = 0 := by
-    have hsumm : Summable
-        (fun β : M =>
-          ∑ Idx' : Fin r → Fin (Module.finrank ℝ E),
-            ∑ Jdx' : Fin s → Fin (Module.finrank ℝ E),
-              iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (2 * k) 2
-                (tensorChartComp (I := I) (M := M) g r s T β Idx' Jdx')
-                (chartTargetEuclid (I := I) (M := M) β)) := ENNReal.summable
-    have htsum0 :
-        (∑' β : M,
-          ∑ Idx' : Fin r → Fin (Module.finrank ℝ E),
-            ∑ Jdx' : Fin s → Fin (Module.finrank ℝ E),
-              iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (2 * k) 2
-                (tensorChartComp (I := I) (M := M) g r s T β Idx' Jdx')
-                (chartTargetEuclid (I := I) (M := M) β)) = 0 := by
-      rw [← wtwokTwoNorm_eq_tsum (I := I) (M := M) g k T]; exact hnorm
-    exact (ENNReal.tsum_eq_zero.mp htsum0) α
+  have sum_zero_apply {ι : Type} [Fintype ι]
+      (f : ι → ℝ≥0∞) (h : ∑ i, f i = 0) (i : ι) : f i = 0 :=
+    (Finset.sum_eq_zero_iff.mp h) i (Finset.mem_univ i)
+  have norm_zero_eLp (d m : ℕ)
+      (u : EuclideanSpace ℝ (Fin d) → ℝ)
+      (Ω : Set (EuclideanSpace ℝ (Fin d)))
+      (h : iteratedWeakSobolevNorm (d := d) m 2 u Ω = 0) :
+      eLpNorm u 2 (volume.restrict Ω) = 0 := by
+    have hsum := (wkpNorm_eq_sum (d := d) m 2 u Ω).symm.trans h
+    have horder := (Finset.sum_eq_zero_iff.mp hsum) 0
+      (Finset.mem_range.mpr (Nat.zero_lt_succ m))
+    have hterm := sum_zero_apply _ horder (fun i : Fin 0 => i.elim0)
+    simpa only [iterWeakPartial_zero] using hterm
+  have htotal :=
+    (wtwokTwoNorm_eq_tsum (I := I) (M := M) g k T).symm.trans hnorm
   have hwkp_zero :
       iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (2 * k) 2
         (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
-        (chartTargetEuclid (I := I) (M := M) α) = 0 := by
-    have hJ :
-        ∑ Jdx' : Fin s → Fin (Module.finrank ℝ E),
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (2 * k) 2
-            (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx')
-            (chartTargetEuclid (I := I) (M := M) α) = 0 :=
-      (Finset.sum_eq_zero_iff.mp hchart_zero) Idx (Finset.mem_univ Idx)
-    exact (Finset.sum_eq_zero_iff.mp hJ) Jdx (Finset.mem_univ Jdx)
-  set u : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
-    tensorChartComp (I := I) (M := M) g r s T α Idx Jdx with hu_def
-  set Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
-    chartTargetEuclid (I := I) (M := M) α with hΩ_def
-  have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
-  have hu_cont : Continuous u :=
-    tensorChartComp_continuous (I := I) (M := M) g r s T α Idx Jdx
-  have heLp_zero : eLpNorm u 2 (volume.restrict Ω) = 0 := by
-    have hsum :
-        iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (2 * k) 2 u Ω =
-          ∑ j ∈ Finset.range (2 * k + 1),
-            ∑ a : Fin j → Fin (Module.finrank ℝ E),
-              eLpNorm (iterWeakPartial (d := Module.finrank ℝ E) 2 j a u Ω) 2
-                (volume.restrict Ω) :=
-      wkpNorm_eq_sum (d := Module.finrank ℝ E) (2 * k) 2 u Ω
-    have hj0 :
-        ∑ a : Fin 0 → Fin (Module.finrank ℝ E),
-          eLpNorm (iterWeakPartial (d := Module.finrank ℝ E) 2 0 a u Ω) 2
-            (volume.restrict Ω) = 0 := by
-      have hzero := hwkp_zero
-      rw [hsum] at hzero
-      have h0mem : (0 : ℕ) ∈ Finset.range (2 * k + 1) := by
-        rw [Finset.mem_range]; omega
-      exact (Finset.sum_eq_zero_iff.mp hzero) 0 h0mem
-    have hUniq : ∀ a : Fin 0 → Fin (Module.finrank ℝ E),
-        a = (fun i : Fin 0 => i.elim0) := fun a => by funext i; exact i.elim0
-    have : Unique (Fin 0 → Fin (Module.finrank ℝ E)) :=
-      { default := fun i : Fin 0 => i.elim0
-        uniq := fun a => (hUniq a).symm ▸ rfl }
-    rw [Fintype.sum_unique
-        (f := fun a : Fin 0 → Fin (Module.finrank ℝ E) =>
-          eLpNorm (iterWeakPartial (d := Module.finrank ℝ E) 2 0 a u Ω) 2
-            (volume.restrict Ω))] at hj0
-    rwa [iterWeakPartial_zero] at hj0
-  have hu_ae : u =ᵐ[volume.restrict Ω] (fun _ => (0 : ℝ)) := by
-    have := (eLpNorm_eq_zero_iff (by norm_num)).mp heLp_zero
-    simpa [Pi.zero_def] using this
-  exact MeasureTheory.Measure.eqOn_open_of_ae_eq hu_ae hΩ_open
-    hu_cont.continuousOn continuousOn_const
+        (chartTargetEuclid (I := I) (M := M) α) = 0 :=
+    sum_zero_apply _
+      (sum_zero_apply _ ((ENNReal.tsum_eq_zero.mp htotal) α) Idx) Jdx
+  have heLp_zero := norm_zero_eLp _ _ _ _ hwkp_zero
+  have hu_ae :
+      tensorChartComp (I := I) (M := M) g r s T α Idx Jdx =ᵐ[
+        volume.restrict (chartTargetEuclid (I := I) (M := M) α)]
+        (fun _ => (0 : ℝ)) := by
+    simpa only [Pi.zero_def] using
+      (eLpNorm_eq_zero_iff (by norm_num)).mp heLp_zero
+  exact MeasureTheory.Measure.eqOn_open_of_ae_eq hu_ae
+    (chartTargetEuclid_isOpen (I := I) (M := M) α)
+    (tensorChartComp_continuous (I := I) (M := M) g r s T α Idx Jdx).continuousOn
+    continuousOn_const
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in

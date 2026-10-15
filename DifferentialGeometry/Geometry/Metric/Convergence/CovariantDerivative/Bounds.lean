@@ -772,11 +772,11 @@ theorem metricCov2_coord
                   frame
                     ((Fin.cons p (fun q : Fin 2 => if q = 0 then b else c) :
                       Fin 3 -> Idx) q) x := by
-            rw [slots3_cons p b c]
             funext q
-            fin_cases q <;>
-              simp [slots, V, DifferentialGeometry.Tensor.Coordinates.slots3, Function.update,
-                hsec_x b, hsec_x c]
+            fin_cases q
+            · rfl
+            · exact hsec_x b
+            · exact hsec_x c
           have hframeComp :
               A (Function.update slots 0 (frame p x)) =
                 DifferentialGeometry.Tensor.Coordinates.metricCovDerivForMetricCompInFrame
@@ -882,11 +882,11 @@ theorem metricCov2_coord
                   frame
                     ((Fin.cons a (fun q : Fin 2 => if q = 0 then p else c) :
                       Fin 3 -> Idx) q) x := by
-            rw [slots3_cons a p c]
             funext q
-            fin_cases q <;>
-              simp [slots, V, DifferentialGeometry.Tensor.Coordinates.slots3, Function.update,
-                hsec_x a, hsec_x c]
+            fin_cases q
+            · exact hsec_x a
+            · rfl
+            · exact hsec_x c
           have hframeComp :
               A (Function.update slots 1 (frame p x)) =
                 DifferentialGeometry.Tensor.Coordinates.metricCovDerivForMetricCompInFrame
@@ -992,11 +992,11 @@ theorem metricCov2_coord
                   frame
                     ((Fin.cons a (fun q : Fin 2 => if q = 0 then b else p) :
                       Fin 3 -> Idx) q) x := by
-            rw [slots3_cons a b p]
             funext q
-            fin_cases q <;>
-              simp [slots, V, DifferentialGeometry.Tensor.Coordinates.slots3, Function.update,
-                hsec_x a, hsec_x b]
+            fin_cases q
+            · exact hsec_x a
+            · exact hsec_x b
+            · rfl
           have hframeComp :
               A (Function.update slots 2 (frame p x)) =
                 DifferentialGeometry.Tensor.Coordinates.metricCovDerivForMetricCompInFrame

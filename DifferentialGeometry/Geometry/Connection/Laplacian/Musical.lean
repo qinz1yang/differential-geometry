@@ -253,10 +253,14 @@ private lemma sharp_second_eq
         (fun y : M => inverseMetricSharpFib (I := I) g y (wB y)) := by
     funext y
     exact sharp_covDeriv (I := I) g w y (B y)
-  rw [hfield, sharp_covDeriv (I := I) g wB x (B x),
-    sharp_covDeriv (I := I) g w x
-      ((LeviCivita (I := I) g).toFun B x (B x)), map_sub]
-  rfl
+  have houter := congrArg
+    (fun A : Π y : M, TangentSpace I y =>
+      (LeviCivita (I := I) g).toFun A x (B x)) hfield
+  exact (congrArg₂ (fun u v : TangentSpace I x => u - v)
+    (houter.trans (sharp_covDeriv (I := I) g wB x (B x)))
+    (sharp_covDeriv (I := I) g w x
+      ((LeviCivita (I := I) g).toFun B x (B x)))).trans
+        (map_sub (inverseMetricSharpFib (I := I) g x) _ _).symm
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
 theorem mixed01_connLap

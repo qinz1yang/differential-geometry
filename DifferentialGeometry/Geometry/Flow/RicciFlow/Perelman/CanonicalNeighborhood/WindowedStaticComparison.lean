@@ -76,9 +76,9 @@ theorem WindowedModelWitness.exists_source_scalar_normalized_spatial_comparison_
           243 * (1 + 3 * K) * K * Real.sqrt 3) * delta)) := by
   have hK0 : 0 < K := zero_lt_one.trans_le hK
   have hfactor : (4 : ℝ) ≤ K * (1 + 3 * K) := by
-    nlinarith [sq_nonneg (K - 1)]
+    nlinarith only [hK, sq_nonneg (K - 1)]
   have hscaled := mul_le_mul_of_nonneg_right hfactor W.eps_pos.le
-  have hdelta : delta ≤ 1 / 4 := by nlinarith [hsmall]
+  have hdelta : delta ≤ 1 / 4 := by nlinarith only [hsmall, hscaled]
   have hq0 : 0 < W.model.S.scalar 0 y := (inv_pos.mpr hK0).trans_le hq.1
   have ht0 : (0 : ℝ) ∈ Icc (-modelDepth delta) 0 :=
     ⟨neg_nonpos.mpr (inv_nonneg.mpr W.eps_pos.le), le_rfl⟩
@@ -96,7 +96,7 @@ theorem WindowedModelWitness.exists_source_scalar_normalized_spatial_comparison_
     (mul_nonneg (by norm_num : (0 : ℝ) ≤ 3) hK0.le)
   norm_num only [Nat.cast_ofNat, Nat.cast_pow, Nat.cast_mul, Nat.cast_add] at hcoef
   have hnear : |c - W.model.S.scalar 0 y| ≤ 243 * (1 + 3 * K) * delta := by
-    exact hcomp.trans (by nlinarith [hcoef])
+    exact hcomp.trans (by nlinarith only [hcoef])
   have hprod : 1 ≤ K * W.model.S.scalar 0 y := by
     have hh := mul_le_mul_of_nonneg_left hq.1 hK0.le
     rwa [mul_inv_cancel₀ hK0.ne'] at hh
@@ -115,12 +115,12 @@ theorem WindowedModelWitness.exists_source_scalar_normalized_spatial_comparison_
       _ = _ := by ring
   have hden : 0 < S.scalar t x * W.model.S.scalar 0 y := mul_pos W.scalar_pos hq0
   have hhalf : |S.scalar t (W.embedding y) / (S.scalar t x * W.model.S.scalar 0 y) - 1| ≤
-      1 / 2 := hratio.trans (by nlinarith [hsmall])
+      1 / 2 := hratio.trans (by nlinarith only [hsmall])
   have habs := abs_le.mp hhalf
   have hlo : (1 : ℝ) / 2 ≤ S.scalar t (W.embedding y) /
-      (S.scalar t x * W.model.S.scalar 0 y) := by linarith
+      (S.scalar t x * W.model.S.scalar 0 y) := by linarith only [habs.1]
   have hhi : S.scalar t (W.embedding y) / (S.scalar t x * W.model.S.scalar 0 y) ≤ 2 := by
-    linarith
+    linarith only [habs.2]
   have hlower := (le_div_iff₀ hden).mp hlo
   have hupper := (div_le_iff₀ hden).mp hhi
   have hmodelLower := mul_le_mul_of_nonneg_left hq.1 W.scalar_pos.le
@@ -129,7 +129,9 @@ theorem WindowedModelWitness.exists_source_scalar_normalized_spatial_comparison_
   rw [hinv] at hmodelLower
   have hsource : (2 * K)⁻¹ * S.scalar t x ≤ S.scalar t (W.embedding y) ∧
       S.scalar t (W.embedding y) ≤ (2 * K) * S.scalar t x := by
-    constructor <;> nlinarith
+    constructor
+    · nlinarith only [hlower, hmodelLower]
+    · nlinarith only [hupper, hmodelUpper]
   have hR : 0 < S.scalar t (W.embedding y) :=
     (mul_pos (inv_pos.mpr (mul_pos (by norm_num) hK0)) W.scalar_pos).trans_le hsource.1
   have hc : 0 < c := div_pos hR W.scalar_pos

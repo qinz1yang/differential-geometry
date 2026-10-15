@@ -297,7 +297,7 @@ theorem eventually_abs_mvfderiv_comp_sub_model_le [∀ i, CompleteSpace (M i)]
   have hρε : ρ * (2 + εS) ≤ ε / 2 := by
     have h1 : ρ ≤ ε / (2 * (2 + εS)) := min_le_right _ _
     rw [le_div_iff₀ (by positivity)] at h1
-    linarith
+    linarith only [h1]
   have hC17 : IsCompact (closedBall q (17 * Δ)) := isCompact_closedBall q _
   have h26 := eventually_inverse_nearest_directions_close_radial hr G hGnorm hGsec g hmetric hK q j
     hexh hconv hdist hcover Φ hΦq hΔ hτ hτ1 hk hkΔ hh hh1 Q A hQp hQdist hheight hQcover hpA
@@ -307,8 +307,8 @@ theorem eventually_abs_mvfderiv_comp_sub_model_le [∀ i, CompleteSpace (M i)]
   intro x ht hr1x hr2x X
   have hxC : x ∈ closedBall q (17 * Δ) := by
     rw [mem_closedBall]
-    have := dist_le_abs_fst_add_axisDist Φ hΦq x
-    linarith
+    have hdistx := dist_le_abs_fst_add_axisDist Φ hΦq x
+    linarith only [hdistx, ht, hr2x, hΔ]
   obtain ⟨vi, hvi⟩ := exists_mem_finiteMinimizingDirectionsTo_of_riemannianEDistOf (g i) (hmetric i)
     (hAc i) ⟨j i q, hpA i⟩ (j i x)
   have hSne : (Φ ⁻¹' {z | z.snd = z₀}).Nonempty := ⟨q, by

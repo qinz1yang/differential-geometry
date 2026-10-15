@@ -62,21 +62,26 @@ theorem map_selfAdjoint_hessian_conjugate
   let _ := S₂.fiberBundle
   let _ := S₂.vector_bundle
   let _ := S₂.contMDiffVectorBundle
-  dsimp only
+  change ∀ (A : Cₛ^∞⟮I; Fin S₂.rank → ℝ, fun y => S₂.fiber y⟯)
+    (x : M) (X Y : TangentSpace I x), _
   intro A x X Y
-  let B := ContMDiffSection.selfAdjointConjugate φ hφ A
-  let DS := D.selfAdjoint hD
-  let CS := C.selfAdjoint hC
-  have hDS := D.contMDiff_selfAdjoint hD
-  have hCS := C.contMDiff_selfAdjoint hC
+  let B : Cₛ^∞⟮I; Fin S₁.rank → ℝ, fun y => S₁.fiber y⟯ :=
+    ContMDiffSection.selfAdjointConjugate φ hφ A
+  let DS : CovariantDerivative I (Fin S₁.rank → ℝ) (fun y => S₁.fiber y) :=
+    D.selfAdjoint hD
+  let CS : CovariantDerivative I (Fin S₂.rank → ℝ) (fun y => S₂.fiber y) :=
+    C.selfAdjoint hC
+  have hDS : ContMDiffCovariantDerivative DS ∞ := D.contMDiff_selfAdjoint hD
+  have hCS : ContMDiffCovariantDerivative CS ∞ := C.contMDiff_selfAdjoint hC
   have hDB : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] (Fin S₁.rank → ℝ))) ∞
       (fun y => TotalSpace.mk' (E →L[ℝ] (Fin S₁.rank → ℝ)) y (DS B y)) :=
-    contMDiffOn_univ.mp (hDS.contMDiff.contMDiff (by simpa using B.contMDiff.contMDiffOn))
+    contMDiffOn_univ.mp (hDS.contMDiff.contMDiff (by exact B.contMDiff.contMDiffOn))
   have hCA : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] (Fin S₂.rank → ℝ))) ∞
       (fun y => TotalSpace.mk' (E →L[ℝ] (Fin S₂.rank → ℝ)) y (CS A y)) :=
-    contMDiffOn_univ.mp (hCS.contMDiff.contMDiff (by simpa using A.contMDiff.contMDiffOn))
+    contMDiffOn_univ.mp (hCS.contMDiff.contMDiff (by exact A.contMDiff.contMDiffOn))
   obtain ⟨Z, hZ⟩ := ContMDiffSection.exists_eq_at
     (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x Y
+  subst Y
   let η : Cₛ^∞⟮I; Fin S₁.rank → ℝ, fun y => S₁.fiber y⟯ :=
     ⟨fun y => DS B y (Z y), hDB.clm_bundle_apply Z.contMDiff⟩
   let τ : Cₛ^∞⟮I; Fin S₂.rank → ℝ, fun y => S₂.fiber y⟯ :=
@@ -87,22 +92,50 @@ theorem map_selfAdjoint_hessian_conjugate
     apply Subtype.ext
     exact (ContinuousLinearEquiv.eq_toContinuousLinearMap_symm_comp _ _).mpr
       (map_selfAdjoint_conjugate φ hφ D hD C hC hparallel A y (Z y))
-  change (φ x).toContinuousLinearEquiv.toContinuousLinearMap.comp
-    (DS.hessian base B x X Y : V₁ x →L[ℝ] V₁ x) =
-    (CS.hessian base A x X Y : V₂ x →L[ℝ] V₂ x).comp
+  have hHB : DS.hessian base B x X (Z x) =
+      DS η x X - DS B x (base Z x X) :=
+    DS.hessian_apply base (hDB.mdifferentiableAt (by simp)) Z.mdifferentiableAt X
+  have hHA : CS.hessian base A x X (Z x) =
+      CS τ x X - CS A x (base Z x X) :=
+    CS.hessian_apply base (hCA.mdifferentiableAt (by simp)) Z.mdifferentiableAt X
+  apply ContinuousLinearMap.ext
+  intro v
+  change (φ x).toContinuousLinearEquiv.toContinuousLinearMap
+      ((DS.hessian base B x X (Z x) : V₁ x →L[ℝ] V₁ x) v) =
+    (CS.hessian base A x X (Z x) : V₂ x →L[ℝ] V₂ x)
+      ((φ x).toContinuousLinearEquiv.toContinuousLinearMap v)
+  have hfirst : (φ x).toContinuousLinearEquiv.toContinuousLinearMap
+      ((DS η x X : V₁ x →L[ℝ] V₁ x) v) =
+      (CS τ x X : V₂ x →L[ℝ] V₂ x)
+        ((φ x).toContinuousLinearEquiv.toContinuousLinearMap v) :=
+    (congrArg (fun U : Cₛ^∞⟮I; Fin S₁.rank → ℝ, fun y => S₁.fiber y⟯ =>
       (φ x).toContinuousLinearEquiv.toContinuousLinearMap
-  rw [← hZ, DS.hessian_apply base (hDB.mdifferentiableAt (by simp)) Z.mdifferentiableAt,
-    CS.hessian_apply base (hCA.mdifferentiableAt (by simp)) Z.mdifferentiableAt,
-    Submodule.coe_sub, Submodule.coe_sub,
-    ContinuousLinearMap.comp_sub, ContinuousLinearMap.sub_comp]
-  change (φ x).toContinuousLinearEquiv.toContinuousLinearMap.comp
-      (DS η x X : V₁ x →L[ℝ] V₁ x) -
-      (φ x).toContinuousLinearEquiv.toContinuousLinearMap.comp
-        (DS B x (base Z x X) : V₁ x →L[ℝ] V₁ x) = _
-  rw [hη]
-  exact congrArg₂ (· - ·)
-    (map_selfAdjoint_conjugate φ hφ D hD C hC hparallel τ x X)
-    (map_selfAdjoint_conjugate φ hφ D hD C hC hparallel A x (base Z x X))
+        ((DS U x X : V₁ x →L[ℝ] V₁ x) v)) hη).trans
+      (congrArg (fun L : V₁ x →L[ℝ] V₂ x => L v)
+        (map_selfAdjoint_conjugate φ hφ D hD C hC hparallel τ x X))
+  have hleft : (φ x).toContinuousLinearEquiv.toContinuousLinearMap
+      ((DS.hessian base B x X (Z x) : V₁ x →L[ℝ] V₁ x) v) =
+      (φ x).toContinuousLinearEquiv.toContinuousLinearMap
+          ((DS η x X : V₁ x →L[ℝ] V₁ x) v) -
+        (φ x).toContinuousLinearEquiv.toContinuousLinearMap
+          ((DS B x (base Z x X) : V₁ x →L[ℝ] V₁ x) v) :=
+    (congrArg (fun U : S₁.fiber x =>
+      (φ x).toContinuousLinearEquiv.toContinuousLinearMap
+        ((U : V₁ x →L[ℝ] V₁ x) v)) hHB).trans
+      (_root_.map_sub (φ x).toContinuousLinearEquiv.toContinuousLinearMap _ _)
+  have hright : (CS.hessian base A x X (Z x) : V₂ x →L[ℝ] V₂ x)
+      ((φ x).toContinuousLinearEquiv.toContinuousLinearMap v) =
+      (CS τ x X : V₂ x →L[ℝ] V₂ x)
+          ((φ x).toContinuousLinearEquiv.toContinuousLinearMap v) -
+        (CS A x (base Z x X) : V₂ x →L[ℝ] V₂ x)
+          ((φ x).toContinuousLinearEquiv.toContinuousLinearMap v) :=
+    congrArg (fun U : S₂.fiber x =>
+      (U : V₂ x →L[ℝ] V₂ x)
+        ((φ x).toContinuousLinearEquiv.toContinuousLinearMap v)) hHA
+  exact hleft.trans ((congrArg₂ (fun a b : V₂ x => a - b) hfirst
+    (congrArg (fun L : V₁ x →L[ℝ] V₂ x => L v)
+      (map_selfAdjoint_conjugate φ hφ D hD C hC hparallel A x (base Z x X)))).trans
+        hright.symm)
 
 end CovariantDerivative
 

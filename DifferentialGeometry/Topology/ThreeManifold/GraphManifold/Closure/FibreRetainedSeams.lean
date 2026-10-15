@@ -248,19 +248,18 @@ private theorem retainedFold_oriented
   obtain ⟨R, hR, hRo⟩ := G.quotient_oriented (ι x)
   have heq : η ∘ f = (G.reconstruction ∘ G.pairing.quotientMap) ∘ ι := funext hsquare
   have hchain : A.trans R = D.trans B := by
-    ext v
+    apply LinearEquiv.ext
+    intro v
     change R (mfderiv K.model G.cutCarrier.model ι x v) =
       mfderiv L.model W.model η (f x) (mfderiv K.model L.model f x v)
-    rw [hR]
     have hc := congrArg (fun g : K.Carrier → W.Carrier => mfderiv K.model W.model g x v) heq
     rw [mfderiv_comp x (hη.contMDiff.mdifferentiable (by simp) (f x))
       (hf.mdifferentiable (by simp) x), mfderiv_comp x
         (G.quotient_smooth.mdifferentiable (by simp) (ι x))
         (hsm.mdifferentiable (by simp) x)] at hc
-    exact hc.symm
+    exact (hR _).trans hc.symm
   refine ⟨D, fun v => rfl, ?_⟩
   apply (Orientation.map (Fin 3) B).injective
-  rw [hηor]
   calc
     Orientation.map (Fin 3) B (Orientation.map (Fin 3) D (K.orientation.orientation x)) =
         Orientation.map (Fin 3) (D.trans B) (K.orientation.orientation x) :=
@@ -274,6 +273,8 @@ private theorem retainedFold_oriented
       congrArg (Orientation.map (Fin 3) R) (ho x)
     _ = W.orientation.orientation (η (f x)) :=
       (hsquare x).symm ▸ hRo
+    _ = Orientation.map (Fin 3) B (L.orientation.orientation (f x)) :=
+      (hηor (f x)).symm
 
 variable (ι : K.Carrier → G.cutCarrier.Carrier)
 variable (hι : _root_.Topology.IsEmbedding ι)

@@ -495,7 +495,8 @@ theorem uniformTwoIdOfFillOn {s : Set M}
   let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
   let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
-  exact uniform_two_id_fill_on (I := I) (g := g) (join := join)
+  exact uniform_two_id_fill_on (I := I) (g := g) (s := s)
+    (μSeq := μSeq) (pointsSeq := pointsSeq) (pSeq := pSeq) (rSeq := rSeq) (join := join)
     (fun k l x hx => inputOfFill (I := I) (g := g) (μ := μSeq k l)
       (points := pointsSeq k l) (join := join) (p := pSeq k l)
       (r := rSeq k l) (qstar := fun x : M => x) x hcomplete (hr k l x hx)

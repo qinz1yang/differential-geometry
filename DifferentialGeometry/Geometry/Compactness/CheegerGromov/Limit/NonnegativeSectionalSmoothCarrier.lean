@@ -162,13 +162,22 @@ theorem exists_pointed_smooth_carrier_limit_of_almost_nonnegative_sectional_curv
   let _ : IsManifold 𝓙 K X := hM
   let _ : IsManifold 𝓙 1 X :=
     IsManifold.of_le (n := (K : ℕ∞ω)) (by exact_mod_cast (show 1 ≤ K by omega))
-  obtain ⟨𝒜, κ, hchart, hst, hκ, hfix, hdetκ, hcomp, hdiff, hleft, hright,
-    G', hG', hnorm, hinvnorm, hlength, hinvlength, hRiemdist, hdist, hcarrierRiem⟩ :=
+  obtain ⟨𝒜, κ, hatlas⟩ :=
     Topology.Manifold.SmoothCarrier.exists_of_contDiff_atlas (by omega : 1 ≤ K)
       ψ hcover (fun j d => (h7 j d).1) hM G hRiem
+  have hchart := hatlas.1
+  have hst := hatlas.2.1
+  have hκ := hatlas.2.2.1
+  have hcomp := hatlas.2.2.2.2.2.1
+  have hdiff := hatlas.2.2.2.2.2.2.1
+  obtain ⟨G', hcarrier⟩ := hatlas.2.2.2.2.2.2.2.2.2
+  have hG' := hcarrier.1
+  have hRiemdist := hcarrier.2.2.2.2.2.1
+  have hdist := hcarrier.2.2.2.2.2.2.1
+  have hcarrierRiem := hcarrier.2.2.2.2.2.2.2
   have hψΩ : ∀ j, (ψ j).source ⊆ ball (0 : E) (a (j.elim 0 Prod.fst)) := by
     intro j
-    obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hsrc, -⟩ := h5 j
+    have hsrc := (h5 j).2.2.2.2.2.2.2.2.2.2.2.2.1
     rw [hsrc]
     exact Metric.ball_subset_ball (by linarith [ha (j.elim 0 Prod.fst)])
   have hmaps : ∀ j, MapsTo (κ j).symm (ψ j).source
@@ -194,8 +203,10 @@ theorem exists_pointed_smooth_carrier_limit_of_almost_nonnegative_sectional_curv
       (ψ j).open_source Metric.isOpen_ball hK (h6 j).1 (h6 j).2.1
       (fun z hz => Analysis.isCoercive_of_half_sq_le fun u => ((h6 j).2.2.1 z hz u).1)
       (hκ j).1 (hκ j).2 (hmaps j) (hsign j) y ((hst j).2 ▸ hy) v w).2
-  exact ⟨φ, X, m, hφ, hXp, hXc, hpc, hcc, p, hGH, c, hM, G, 𝒜, G', hdiff,
-    hG', hRiem, ⟨hcarrierRiem, hRiemdist⟩, hdist, hnonneg⟩
+  refine ⟨φ, X, m, ?_⟩
+  refine ⟨hφ, hXp, hXc, hpc, hcc, p, hGH, c, hM, ?_⟩
+  refine ⟨G, 𝒜, G', ?_⟩
+  exact ⟨hdiff, hG', hRiem, ⟨hcarrierRiem, hRiemdist⟩, hdist, hnonneg⟩
 
 end DifferentialGeometry.CheegerGromovCompactness
 

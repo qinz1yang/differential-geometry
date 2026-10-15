@@ -339,14 +339,14 @@ theorem smooth_cc_h2_local_memWkp_two
         * C_engine :=
       mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _))
         hC_engine_nn
-    linarith
+    linarith only [this]
   have h_one_le_C₀ : (1 : ℝ) ≤ C₀ := by
     rw [hC₀_def]
     have : 0 ≤ ((Fintype.card (Fin d) : ℝ) * (Fintype.card (Fin d) : ℝ))
         * C_engine :=
       mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _))
         hC_engine_nn
-    linarith
+    linarith only [this]
   have hC_engine_le_C₀ : C_engine ≤ C₀ := by
     rw [hC₀_def]
     have h_card_pos : (1 : ℝ) ≤ (Fintype.card (Fin d) : ℝ) := by
@@ -356,9 +356,9 @@ theorem smooth_cc_h2_local_memWkp_two
         ((Fintype.card (Fin d) : ℝ) * (Fintype.card (Fin d) : ℝ)) * C_engine := by
       have h_one_le : (1 : ℝ) ≤
           (Fintype.card (Fin d) : ℝ) * (Fintype.card (Fin d) : ℝ) := by
-        nlinarith [h_card_pos]
-      nlinarith [h_one_le, hC_engine_nn]
-    linarith
+        nlinarith only [h_card_pos]
+      nlinarith only [h_one_le, hC_engine_nn]
+    linarith only [h_le]
   set Nterms : ℕ := ∑ j ∈ Finset.range 3, (d ^ j : ℕ) with hN_def
   have hNterms_real_nn : (0 : ℝ) ≤ (Nterms : ℝ) := Nat.cast_nonneg _
   refine ⟨(Nterms : ℝ) * Real.sqrt C₀, by positivity, ?_⟩
@@ -531,7 +531,7 @@ theorem smooth_cc_h2_local_memWkp_two
           integral_nonneg (fun x => Finset.sum_nonneg (fun j _ => sq_nonneg _))
         have h3 : 0 ≤ ∫ x, (f x) ^ 2 ∂(volume : Measure EE) :=
           integral_nonneg (fun x => sq_nonneg _)
-        rw [hD_def]; linarith
+        rw [hD_def]; linarith only [h1, h3]
       calc ∫ x in Ω'', (u x) ^ 2 ∂(volume : Measure EE)
           ≤ ∫ x, (u x) ^ 2 ∂(volume : Measure EE) := h_le
         _ ≤ D := h_le_D
@@ -587,7 +587,7 @@ theorem smooth_cc_h2_local_memWkp_two
           integral_nonneg (fun x => sq_nonneg _)
         have h3 : 0 ≤ ∫ x, (f x) ^ 2 ∂(volume : Measure EE) :=
           integral_nonneg (fun x => sq_nonneg _)
-        rw [hD_def]; linarith
+        rw [hD_def]; linarith only [h2, h3]
       calc ∫ x in Ω'', ((fderiv ℝ u x) (EuclideanSpace.single (β 0) 1)) ^ 2
               ∂(volume : Measure EE)
           ≤ ∫ x in Ω'', ∑ j : Fin d,

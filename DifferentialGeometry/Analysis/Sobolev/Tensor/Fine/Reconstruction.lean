@@ -600,6 +600,14 @@ theorem fineTerm_joint
           C^∞⟮I, M; ℝ⟯) : M → ℝ)))
       (canonChi_compact (I := I) (M := M) rFine hr z)
       (canonChi_source (I := I) (M := M) rFine hr z)
+  have hnorm {a b c : ℝ≥0∞}
+      (hab : a ≤ ENNReal.ofReal K_cross * b)
+      (hbc : b ≤ ENNReal.ofReal K_mul * c) :
+      a ≤ ENNReal.ofReal (K_cross * K_mul) * c := by
+    exact (hab.trans (mul_le_mul_right hbc _)).trans_eq
+      ((mul_assoc _ _ _).symm.trans
+        (congrArg (fun t : ℝ≥0∞ => t * c)
+          (ENNReal.ofReal_mul hK_cross.le).symm))
   refine ⟨K_cross * K_mul, mul_pos hK_cross hK_mul, ?_⟩
   intro v hv hv_support
   have hv_mul := hmul hv
@@ -608,9 +616,7 @@ theorem fineTerm_joint
       (f := fineCoeffE (I := I) (M := M)
         rFine hr r s z α P Q) (g := v)).trans hv_support
   have hout := hcross hv_mul.1 hprod_support
-  refine ⟨hout.1, hout.2.trans ?_⟩
-  rw [ENNReal.ofReal_mul hK_cross.le, mul_assoc]
-  exact mul_le_mul_right hv_mul.2 _
+  exact ⟨hout.1, hnorm hout.2 hv_mul.2⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem fineCoeffEq

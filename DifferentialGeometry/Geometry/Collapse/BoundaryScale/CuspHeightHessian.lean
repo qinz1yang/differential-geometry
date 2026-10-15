@@ -641,6 +641,23 @@ theorem cusp_leviCivita_symm (Hc : HyperbolicCusp) (p : CuspHalfSpace)
   rw [map_sub, sub_apply, k1, k2]
   ring
 
+private theorem cuspHess_koszul_error_alg
+    {G0 G1 G2 G3 H1 H2 H3 da db dc ea eb ec ta tb tc : ℝ}
+    (h1 : ta = da - ea - ((G1 - H1) + (G2 - H2)))
+    (h2 : tb = db - eb - ((G3 - H3) + (G1 - H1)))
+    (h3 : tc = dc - ec - ((G2 - H2) + (G3 - H3)))
+    (h4 : G0 = (1 / 2 : ℝ) * (da + db - dc))
+    (h5 : H1 = (1 / 2 : ℝ) * (ea + eb - ec)) :
+    G0 - G1 = (1 / 2 : ℝ) * (ta + tb - tc) := by
+  rw [h1, h2, h3, h4, h5]
+  ring
+
+private theorem cuspHess_three_error_le {δ na nb nD ta tb tc : ℝ}
+    (h1 : ta ≤ δ * na * nb * nD) (h2 : tb ≤ δ * nb * nD * na)
+    (h3 : -(δ * nD * na * nb) ≤ tc) :
+    (1 / 2 : ℝ) * (ta + tb - tc) ≤ (3 / 2 : ℝ) * (δ * na * nb * nD) := by
+  linarith only [h1, h2, h3]
+
 /-- **The cusp-height Hessian estimate (Z-H), all pairs.** For a cusp embedding with `K ≥ 1` and
 `0 ≤ δ ≤ 1/4`, at every point of the cusp domain (height zero included), for all `a, b`,
 `|Hess_g ζ(De a, De b) + ½ e^{-z} g_T(a₁, b₁)| ≤ 2 δ |a|_H |b|_H`, where `ζ = z ∘ e⁻¹` and
@@ -737,22 +754,6 @@ theorem CuspEmbedding.abs_hessian_height_add_le (e : CuspEmbedding W g K δ X) (
   have hΓs : ∀ x y : Ec, Γ x y = Γ y x := fun x y => cusp_leviCivita_symm e.cusp p V hV x y
   have hGs : ∀ u v : Ec, Gp u v = Gp v u := fun u v => g.symm _ _ _
   have hHs : ∀ u v : Ec, Hp u v = Hp v u := fun u v => e.cusp.metric.symm _ _ _
-  have hdGs : ∀ x y z : Ec, dG x y z = dG x z y := fun x y z => by
-    change mvfderiv halfCollarModel (fun q => g.inner (e.toFun q)
-      (mfderiv halfCollarModel W.model e.toFun q (V y q))
-      (mfderiv halfCollarModel W.model e.toFun q (V z q))) p x =
-      mvfderiv halfCollarModel (fun q => g.inner (e.toFun q)
-      (mfderiv halfCollarModel W.model e.toFun q (V z q))
-      (mfderiv halfCollarModel W.model e.toFun q (V y q))) p x
-    congr 2
-    funext q
-    exact g.symm _ _ _
-  have hdHs : ∀ x y z : Ec, dH x y z = dH x z y := fun x y z => by
-    change mvfderiv halfCollarModel (fun q => e.cusp.metric.inner q (V y q) (V z q)) p x =
-      mvfderiv halfCollarModel (fun q => e.cusp.metric.inner q (V z q) (V y q)) p x
-    congr 2
-    funext q
-    exact e.cusp.metric.symm _ _ _
   -- the key identity
   have hkey : ∀ c : Ec, Gp (γ - Γ a b) c =
       (1 / 2 : ℝ) * (nT a b c + nT b c a - nT c a b) := fun c => by
@@ -772,12 +773,8 @@ theorem CuspEmbedding.abs_hessian_height_add_le (e : CuspEmbedding W g K δ X) (
     rw [hGs b (Γ a c), hHs b (Γ a c)] at h1
     rw [hGs c (Γ a b), hHs c (Γ a b)] at h2
     rw [hGs a (Γ b c), hHs a (Γ b c)] at h3
-    rw [hdGs b c a, hdHs b c a] at h2
-    rw [hdGs c a b, hdHs c a b] at h3
-    rw [hdGs b c a, hdGs c a b] at h4
-    rw [hdHs b c a, hdHs c a b] at h5
-    rw [e1, h4, h1, h2, h3, h5]
-    ring
+    rw [e1]
+    exact cuspHess_koszul_error_alg h1 h2 h3 h4 h5
   -- the bound on `γ - Γ a b`
   set Dv : Ec := γ - Γ a b with hDvdef
   have hnT : ∀ x y z : Ec, |nT x y z| ≤ δ * Real.sqrt (Hp x x) * Real.sqrt (Hp y y) *
@@ -797,7 +794,7 @@ theorem CuspEmbedding.abs_hessian_height_add_le (e : CuspEmbedding W g K δ X) (
   have b3 := abs_le.mp (hnT Dv a b)
   have hup : Gp Dv Dv ≤ (3 / 2 : ℝ) * (δ * na * nb * nD) := by
     rw [hDD]
-    linarith only [b1.2, b2.2, b3.1]
+    exact cuspHess_three_error_le b1.2 b2.2 b3.1
   have hquad : (1 - δ) * nD ^ 2 ≤ (3 / 2 : ℝ) * (δ * na * nb * nD) := by
     rw [← hDsq]
     exact hlow.trans hup
@@ -810,10 +807,7 @@ theorem CuspEmbedding.abs_hessian_height_add_le (e : CuspEmbedding W g K δ X) (
   have hmodel := cusp_leviCivita_height e.cusp p V hV a b
   change (Γ a b).2 0 = _ at hmodel
   rw [hHessγ, hγsplit, hmodel]
-  have : -((1 / 2 : ℝ) * (Real.exp (-(p.2.val 0)) * e.cusp.torusMetric.inner p.1 a.1 b.1) +
-      Dv.2 0) + (1 / 2 : ℝ) * (Real.exp (-(p.2.val 0)) * e.cusp.torusMetric.inner p.1 a.1 b.1) =
-      -Dv.2 0 := by ring
-  rw [this, abs_neg]
+  rw [neg_add_rev, add_assoc, neg_add_cancel, add_zero, abs_neg]
   exact hheightD.trans hnDle
 
 private theorem cuspHess_core_alg {δ Hv Gv Hs : ℝ} (hδ : δ ≤ 1 / 100)

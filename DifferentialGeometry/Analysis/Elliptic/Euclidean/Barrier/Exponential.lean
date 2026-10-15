@@ -132,6 +132,10 @@ theorem divergence_exponentialBallBarrier
     have hc : ContDiff ℝ 1 (fun y : V => -(2 * k * Real.exp (k * ‖y‖ ^ 2) * y j)) :=
       ((contDiff_const.mul hE).mul hP).neg
     exact hc.differentiable one_ne_zero x
+  have halg (a da k e u v δ : ℝ) :
+      a * -(2 * k * e * (2 * k * u * v + δ)) + -(2 * k * e * v) * da =
+        -(2 * k * e) * (da * v + a * δ + 2 * k * u * a * v) := by
+    ring
   have hpart (i j : Fin d) :
       fderiv ℝ (fun y => A y i j * G y j) x (EuclideanSpace.single i 1) =
         -(2 * k * Real.exp (k * ‖x‖ ^ 2)) *
@@ -144,7 +148,9 @@ theorem divergence_exponentialBallBarrier
     rw [show G x j = _ from smoothGradField_exponentialBallBarrier R k x j]
     rw [show fderiv ℝ (fun y => G y j) x (EuclideanSpace.single i 1) = _ from
       fderiv_smoothGradField_exponentialBallBarrier R k x i j]
-    ring
+    exact halg (A x i j)
+      (fderiv ℝ (fun y => A y i j) x (EuclideanSpace.single i 1))
+      k (Real.exp (k * ‖x‖ ^ 2)) (x i) (x j) (if i = j then 1 else 0)
   have hsum (i : Fin d) :
       fderiv ℝ (fun y => DeGiorgi.matMulE (A y) (G y) i) x (EuclideanSpace.single i 1) =
         ∑ j, fderiv ℝ (fun y => A y i j * G y j) x (EuclideanSpace.single i 1) := by

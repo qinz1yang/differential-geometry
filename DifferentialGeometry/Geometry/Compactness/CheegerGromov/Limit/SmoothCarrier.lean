@@ -264,12 +264,17 @@ theorem exists_pointed_smooth_carrier_limit_of_curvature_bounds
   dsimp only at hmain
   refine ⟨a, C, ha, hC, ?_⟩
   intro P hcomplete hconn Q hvol hcurv
-  obtain ⟨φ, X, m, hφ, hXp, hXc, hpc, hcc, p, hGH, hlen, hseg, ν, R, ε, F, hν, hR, hε, q, z, Φ,
-    τ, g, ψ, hcover, b, h1, h2, h3, h4, h5, h6, h7, h8, h9, hM, G, ⟨hb, hRiem⟩, -⟩ :=
-    hmain P hcomplete hconn Q hvol hcurv
-  exact ⟨φ, X, m, hφ, hXp, hXc, hpc, hcc, p, hGH, hlen, hseg, ν, R, ε, F, hν, hR, hε, q, z, Φ,
-    τ, g, ψ, hcover, b, h1, h2, h3, h4, h5, h6, h7, h8, h9, hM, G, hb, hRiem,
-    Topology.Manifold.SmoothCarrier.exists_of_contDiff_atlas hK ψ hcover
-      (fun j d => (h7 j d).1) hM G hRiem⟩
+  obtain ⟨φ, X, m, hlimit⟩ := hmain P hcomplete hconn Q hvol hcurv
+  refine ⟨φ, X, m, ?_⟩
+  rcases hlimit with ⟨hφ, hXp, hXc, hpc, hcc, p, hlimit⟩
+  refine ⟨hφ, hXp, hXc, hpc, hcc, p, ?_⟩
+  rcases hlimit with ⟨hGH, hlen, hseg, ν, R, ε, F, hlimit⟩
+  refine ⟨hGH, hlen, hseg, ν, R, ε, F, ?_⟩
+  rcases hlimit with ⟨hν, hR, hε, q, z, Φ, τ, g, ψ, hcover, b, hlimit⟩
+  refine ⟨hν, hR, hε, q, z, Φ, τ, g, ψ, hcover, b, ?_⟩
+  rcases hlimit with ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, hM, G, ⟨hb, hRiem⟩, -⟩
+  refine ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, hM, G, hb, hRiem, ?_⟩
+  exact Topology.Manifold.SmoothCarrier.exists_of_contDiff_atlas hK ψ hcover
+    (fun j d => (h7 j d).1) hM G hRiem
 
 end DifferentialGeometry.CheegerGromovCompactness

@@ -341,25 +341,16 @@ theorem surface_metric_unique_of_pullback_eq_prod
         (h₂ t).prod (euclideanMetric (E := Real))) :
     ∀ t : ι, h₁ t = h₂ t := by
   intro t
-  apply SmoothRiemannianMetric.ext_inner
-  intro y u v
   have heq : (h₁ t).prod (euclideanMetric (E := Real)) =
       (h₂ t).prod (euclideanMetric (E := Real)) := (hh₁ t).symm.trans (hh₂ t)
+  apply SmoothRiemannianMetric.ext_inner
+  intro y u v
   have he := congrArg
-      (fun G : SmoothRiemannianMetric
-          ((𝓘(Real, Fin 2 → Real)).prod 𝓘(Real, Real)) (N × Real) =>
-        G.inner (y, (0 : Real))
-        ((u, (0 : Real)) : TangentSpace
-          ((𝓘(Real, Fin 2 → Real)).prod
-            𝓘(Real, Real)) (y, (0 : Real)))
-        ((v, (0 : Real)) : TangentSpace
-          ((𝓘(Real, Fin 2 → Real)).prod
-            𝓘(Real, Real)) (y, (0 : Real)))) heq
-  exact add_right_cancel
-    ((DifferentialGeometry.SmoothRiemannianMetric.prod_inner (h₁ t)
-        (euclideanMetric (E := Real)) (y, (0 : Real)) (u, (0 : Real)) (v, (0 : Real))).symm.trans
-      (he.trans (DifferentialGeometry.SmoothRiemannianMetric.prod_inner (h₂ t)
-        (euclideanMetric (E := Real)) (y, (0 : Real)) (u, (0 : Real)) (v, (0 : Real)))))
+    (fun G : SmoothRiemannianMetric
+        ((𝓘(Real, Fin 2 → Real)).prod 𝓘(Real, Real)) (N × Real) =>
+      G.inner (y, (0 : Real)) (u, (0 : Real)) (v, (0 : Real))) heq
+  simp only [SmoothRiemannianMetric.prod_inner] at he
+  exact add_right_cancel he
 
 end DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
 

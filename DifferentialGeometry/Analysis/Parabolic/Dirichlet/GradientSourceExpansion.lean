@@ -172,6 +172,8 @@ theorem IsWeakEvolutionSolution.weak_gradient_source_eq_finite_sum
   intro μ ν ρ A U V B τ C C₀ R H k F hR hH hF
   have hf := hu.weak_gradient_source_eq hXcont hacont α hΩ hΩc hΩs
     hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω R H k F hR hH hF
-  simpa only [sum_gradientSourceCoefficient_mul_field] using hf
+  filter_upwards [hf] with p hp
+  rw [sum_gradientSourceCoefficient_mul_field]
+  exact hp
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

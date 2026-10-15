@@ -171,18 +171,13 @@ theorem riemannianFiberNormSq_tensorRS_clm_apply_le
     tensorRSRiemannianNormedAddCommGroup (I := I) (M := M) r₂ s₂ x
   let instSourceSpace : NormedSpace ℝ (TensorRSSpace r₁ s₁ I x) := inferInstance
   let instTargetSpace : NormedSpace ℝ (TensorRSSpace r₂ s₂ I x) := inferInstance
-  let φg : TensorRSSpace r₁ s₁ I x →L[ℝ] TensorRSSpace r₂ s₂ I x :=
-    LinearMap.toContinuousLinearMap (φ.toLinearMap)
-  have hφg_apply : ∀ v, φg v = φ v := fun v => by
-    change (LinearMap.toContinuousLinearMap (φ.toLinearMap)) v = φ v
-    rw [LinearMap.coe_toContinuousLinearMap']; rfl
-  refine ⟨‖φg‖ ^ 2, sq_nonneg _, fun v => ?_⟩
+  refine ⟨‖φ‖ ^ 2, sq_nonneg _, fun v => ?_⟩
   rw [riemannianFiberNormSq_eq_bundle_norm_sq_gen (I := I) (M := M) g r₂ s₂ x (φ v),
-      riemannianFiberNormSq_eq_bundle_norm_sq_gen (I := I) (M := M) g r₁ s₁ x v, ← hφg_apply v]
+      riemannianFiberNormSq_eq_bundle_norm_sq_gen (I := I) (M := M) g r₁ s₁ x v]
   calc
-    ‖φg v‖ ^ 2 ≤ (‖φg‖ * ‖v‖) ^ 2 :=
-      pow_le_pow_left₀ (norm_nonneg _) (φg.le_opNorm v) 2
-    _ = ‖φg‖ ^ 2 * ‖v‖ ^ 2 := by rw [mul_pow]
+    ‖φ v‖ ^ 2 ≤ (‖φ‖ * ‖v‖) ^ 2 :=
+      pow_le_pow_left₀ (norm_nonneg _) (φ.le_opNorm v) 2
+    _ = ‖φ‖ ^ 2 * ‖v‖ ^ 2 := by rw [mul_pow]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in

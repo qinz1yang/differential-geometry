@@ -61,10 +61,12 @@ private theorem inner_cov_gradient_restrictOpen
     have hfe : ∀ᶠ y in 𝓝 (x : M), MDifferentiableAt I 𝓘(ℝ, ℝ) f y :=
       ((contMDiffAt_iff_contMDiffAt_nhds (n := 2) (by decide)).mp hf).mono
         fun _ hy => hy.mdifferentiableAt (by decide)
-    filter_upwards [continuous_subtype_val.continuousAt.tendsto.eventually hfe] with y hy
-    rw [inner_gradientFun, mvfderiv_restrictOpen U f y (Y y) hy]
-    change mfderiv I 𝓘(ℝ, ℝ) f (y : M) (Y y) = _
-    rw [show Y y = X (y : M) from restrictOpenTangentSection_apply U X y]
+    apply (continuous_subtype_val.continuousAt.tendsto.eventually hfe).mono
+    intro y hy
+    exact (inner_gradientFun h (fun z : U => f (z : M)) y (Y y)).trans
+      ((mvfderiv_restrictOpen U f y (Y y) hy).trans
+        (congrArg (mfderiv I 𝓘(ℝ, ℝ) f (y : M))
+          (restrictOpenTangentSection_apply U X y)))
   have hdir : MDifferentiableAt I 𝓘(ℝ, ℝ)
       (fun y => mfderiv I 𝓘(ℝ, ℝ) f y (X y)) (x : M) :=
     (mvfderiv_apply_contMDiffAt_of_section_one hf
@@ -81,10 +83,12 @@ private theorem inner_cov_gradient_restrictOpen
     (fun F : M → ℝ => mfderiv I 𝓘(ℝ, ℝ) F (x : M) v) hinner
   have hconn : h.inner x (gradientFun h (fun y : U => f (y : M)) x) (LeviCivita h Y x v) =
       g.inner (x : M) (gradientFun g f (x : M)) (LeviCivita g X (x : M) v) := by
-    rw [inner_gradientFun, mvfderiv_restrictOpen U f x _ (hf.mdifferentiableAt (by decide)),
-      inner_gradientFun]
-    congr 1
-    exact metricCov_restrictOpen_globalSection g U X x v
+    exact (inner_gradientFun h (fun y : U => f (y : M)) x (LeviCivita h Y x v)).trans
+      ((mvfderiv_restrictOpen U f x (LeviCivita h Y x v)
+        (hf.mdifferentiableAt (by decide))).trans
+        ((congrArg (mfderiv I 𝓘(ℝ, ℝ) f (x : M))
+          (metricCov_restrictOpen_globalSection g U X x v)).trans
+          (inner_gradientFun g f (x : M) (LeviCivita g X (x : M) v)).symm))
   have hY : Y x = X (x : M) := restrictOpenTangentSection_apply U X x
   have hterm := congrArg
     (h.inner x (LeviCivita h
@@ -101,14 +105,16 @@ theorem laplacian_restrictOpen_of_contMDiffAt
   have hcov : (LeviCivita (g.restrictOpen U)
       (fun y => gradientFun (g.restrictOpen U) (fun z : U => f (z : M)) y) x : E →L[ℝ] E) =
       LeviCivita g (fun y => gradientFun g f y) (x : M) := by
-    ext v
+    apply ContinuousLinearMap.ext
+    intro v
     apply SmoothRiemannianMetric.eq_of_inner_eq_gen (g.restrictOpen U)
     intro w
     obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
       (V := TangentSpace I) (n := (⊤ : ℕ∞)) (x : M) w
-    simpa only [hX] using! inner_cov_gradient_restrictOpen g U hf X v
-  change LinearMap.trace ℝ E _ = LinearMap.trace ℝ E _
-  rw [hcov]
+    have hinner := inner_cov_gradient_restrictOpen g U hf X v
+    rw [hX] at hinner
+    exact hinner
+  exact congrArg (fun L : E →L[ℝ] E => LinearMap.trace ℝ E L.toLinearMap) hcov
 
 end
 

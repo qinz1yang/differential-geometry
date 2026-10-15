@@ -338,24 +338,25 @@ theorem exists_uniform_prepared_cap_common_flow_until_normalized_time
   have hsTarget : s ≤ t.val := min_le_left _ _
   have hsAge : s ≤ H.time first + Θ / q := min_le_right _ _
   have htime : q * (s - H.time first) ≤ Θ := by
-    have hdiv : s - H.time first ≤ Θ / q := by linarith
-    have hh := (le_div_iff₀ hq).mp hdiv
-    nlinarith
+    have hdiv : s - H.time first ≤ Θ / q := by linarith only [hsAge]
+    have hh : (s - H.time first) * q ≤ Θ := (le_div_iff₀ hq).mp hdiv
+    nlinarith only [hh]
   have hstop : q * (s - H.time first) = Θ ∨ s = t.val := by
     rcases le_total t.val (H.time first + Θ / q) with ht | ht
     · exact Or.inr (min_eq_left ht)
     · left
       have he : s = H.time first + Θ / q := min_eq_right ht
       rw [he]
-      field_simp
-      ring
+      field_simp [ne_of_gt hq]
+      <;> ring
   obtain ⟨y, hy⟩ := hmarker
   obtain ⟨last, hle, hla, G, ⟨L⟩, hsend, hG, hregular⟩ :=
     H.exists_incoming_prefix first stop hs
   have hlt : last ≤ H.activeStage t := hla.trans (H.activeStage_mono hsTarget)
   let Atr : BackwardPointTrace H first (H.activeStage stop) hfs y.val :=
     Classical.choice y.property
-  let Atrace := Atr.restrictLast hle hla
+  let Atrace : BackwardPointTrace H first last hle (Atr.point last hle hla) :=
+    Atr.restrictLast hle hla
   have hanchor : Atrace.point first le_rfl hle = Jbig (inc z) := by
     exact (H.backwardSurvivorMap_eq_point first (H.activeStage stop) hfs
       first le_rfl hfs y Atr).symm.trans hy

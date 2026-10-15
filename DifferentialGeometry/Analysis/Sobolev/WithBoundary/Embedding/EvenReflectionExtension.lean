@@ -1419,202 +1419,112 @@ theorem hasWeakGrad_evenReflectGrad_evenReflect_closedHalfSpace
     DeGiorgi.HasWeakGrad (evenReflectGrad n f) (evenReflect n f) Ω := by
   classical
   intro i φ hφ_smooth hφ_compact hφ_sub
-  set δseq : ℕ → ℝ := fun k => 1 / (k + 1 : ℝ) with hδseq_def
+  have h_product_limit
+      (u : ℕ → EuclideanSpace ℝ (Fin n) → ℝ)
+      (v ψ : EuclideanSpace ℝ (Fin n) → ℝ) (C : ℝ)
+      (hψ : Continuous ψ) (hψ_compact : HasCompactSupport ψ)
+      (hu : ∀ k, AEStronglyMeasurable (u k) (volume.restrict Ω))
+      (h_bound : ∀ k x, ‖u k x‖ ≤ C)
+      (h_lim : ∀ᵐ x ∂(volume.restrict Ω),
+        Filter.Tendsto (fun k : ℕ => u k x) Filter.atTop (nhds (v x))) :
+      Filter.Tendsto (fun k : ℕ => ∫ x in Ω, u k x * ψ x)
+        Filter.atTop (nhds (∫ x in Ω, v x * ψ x)) := by
+    have h_support : HasCompactSupport (fun x => C * ‖ψ x‖) := by
+      apply HasCompactSupport.intro hψ_compact.isCompact
+      intro x hx
+      have hx0 : ψ x = 0 := by
+        by_contra h
+        exact hx (subset_tsupport ψ h)
+      rw [hx0, norm_zero, mul_zero]
+    have h_int : Integrable (fun x => C * ‖ψ x‖) (volume.restrict Ω) :=
+      ((continuous_const.mul hψ.norm).integrable_of_hasCompactSupport h_support).restrict
+    have h_meas : ∀ k, AEStronglyMeasurable
+        (fun x => u k x * ψ x) (volume.restrict Ω) :=
+      fun k => (hu k).mul hψ.aestronglyMeasurable
+    have h_dom : ∀ k, ∀ᵐ x ∂(volume.restrict Ω),
+        ‖u k x * ψ x‖ ≤ C * ‖ψ x‖ := by
+      intro k
+      exact Filter.Eventually.of_forall fun x => by
+        rw [norm_mul]
+        exact mul_le_mul_of_nonneg_right (h_bound k x) (norm_nonneg (ψ x))
+    have h_lim_mul : ∀ᵐ x ∂(volume.restrict Ω),
+        Filter.Tendsto (fun k : ℕ => u k x * ψ x) Filter.atTop
+          (nhds (v x * ψ x)) :=
+      h_lim.mono fun x hx => hx.mul tendsto_const_nhds
+    exact MeasureTheory.tendsto_integral_of_dominated_convergence
+      (fun x => C * ‖ψ x‖) h_meas h_int h_dom h_lim_mul
+  let δseq : ℕ → ℝ := fun k => 1 / (k + 1 : ℝ)
   have hδ_pos : ∀ k, 0 < δseq k := fun k => by
-    rw [hδseq_def]; positivity
-  have hδ_tendsto : Filter.Tendsto δseq Filter.atTop (nhds (0 : ℝ)) := by
-    rw [hδseq_def]
-    exact tendsto_one_div_add_atTop_nhds_zero_nat
-  set fSeq : ℕ → EuclideanSpace ℝ (Fin n) → ℝ :=
-    fun k => shiftDownFun (n := n) (δseq k) f with hf_seq_def
-  have hf_seq_smooth : ∀ k, ContDiff ℝ (⊤ : ℕ∞) (fSeq k) := by
-    intro k; exact contDiff_shiftDownFun (n := n) (δseq k) hf
-  have hf_seq_support_open : ∀ k,
-      tsupport (fSeq k) ⊆
-        DifferentialGeometry.Analysis.Sobolev.Euclidean.openHalfSpace := by
-    intro k
-    exact tsupport_shiftDownFun_subset_openHalfSpace (hδ_pos k) hf_support
+    dsimp [δseq]
+    positivity
+  have hδ_tendsto : Filter.Tendsto δseq Filter.atTop (nhds (0 : ℝ)) :=
+    tendsto_one_div_add_atTop_nhds_zero_nat
+  let fSeq : ℕ → EuclideanSpace ℝ (Fin n) → ℝ :=
+    fun k => shiftDownFun (n := n) (δseq k) f
+  have hf_seq_smooth : ∀ k, ContDiff ℝ (⊤ : ℕ∞) (fSeq k) :=
+    fun k => contDiff_shiftDownFun (n := n) (δseq k) hf
   have h_seq_ibp : ∀ k,
       ∫ x in Ω, evenReflect n (fSeq k) x *
           (fderiv ℝ φ x) (EuclideanSpace.single i 1) =
         -∫ x in Ω, evenReflectGrad n (fSeq k) x i * φ x := by
     intro k
-    have h_grad_seq :
-        DeGiorgi.HasWeakGrad (evenReflectGrad n (fSeq k))
-          (evenReflect n (fSeq k)) Ω :=
-      hasWeakGrad_evenReflectGrad_evenReflect (hf_seq_smooth k)
-        (hf_seq_support_open k) hΩ
-    exact h_grad_seq i φ hφ_smooth hφ_compact hφ_sub
-  have hf_diff : Differentiable ℝ f := hf.differentiable (by simp)
-  have h_fderiv_cont : Continuous (fderiv ℝ f) :=
-    hf.continuous_fderiv (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0)
-  have h_fderiv_compact : HasCompactSupport (fderiv ℝ f) :=
-    hf_compact.fderiv ℝ
-  have h_norm_fderiv_cont : Continuous (fun z => ‖fderiv ℝ f z‖) :=
-    h_fderiv_cont.norm
-  have h_norm_fderiv_compact : HasCompactSupport (fun z => ‖fderiv ℝ f z‖) := by
-    apply HasCompactSupport.intro h_fderiv_compact.isCompact
-    intro x hx
-    have : fderiv ℝ f x = 0 := by
-      by_contra h
-      exact hx (subset_tsupport _ h)
-    rw [this]
-    simp
+    exact hasWeakGrad_evenReflectGrad_evenReflect (hf_seq_smooth k)
+      (tsupport_shiftDownFun_subset_openHalfSpace (hδ_pos k) hf_support) hΩ
+      i φ hφ_smooth hφ_compact hφ_sub
   obtain ⟨C₀, hC₀_bound⟩ : ∃ C₀ : ℝ, ∀ z, ‖f z‖ ≤ C₀ :=
     hf.continuous.bounded_above_of_compact_support hf_compact
-  obtain ⟨C₁, hC₁_bound⟩ : ∃ C₁ : ℝ, ∀ z, ‖fderiv ℝ f z‖ ≤ C₁ := by
-    obtain ⟨C₁, hC₁⟩ := h_norm_fderiv_cont.bounded_above_of_compact_support h_norm_fderiv_compact
-    refine ⟨C₁, fun z => ?_⟩
-    have h := hC₁ z
-    simpa using h
-  have hdφ_cont : Continuous (fun x =>
-      (fderiv ℝ φ x) (EuclideanSpace.single i 1)) :=
+  have h_fderiv_cont : Continuous (fderiv ℝ f) :=
+    hf.continuous_fderiv (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0)
+  obtain ⟨C₁, hC₁_bound⟩ : ∃ C₁ : ℝ, ∀ z, ‖fderiv ℝ f z‖ ≤ C₁ :=
+    h_fderiv_cont.bounded_above_of_compact_support (hf_compact.fderiv ℝ)
+  let dφ : EuclideanSpace ℝ (Fin n) → ℝ :=
+    fun x => (fderiv ℝ φ x) (EuclideanSpace.single i 1)
+  have hdφ_cont : Continuous dφ :=
     (hφ_smooth.continuous_fderiv
       (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0)).clm_apply continuous_const
-  have hdφ_compact : HasCompactSupport (fun x =>
-      (fderiv ℝ φ x) (EuclideanSpace.single i 1)) :=
+  have hdφ_compact : HasCompactSupport dφ :=
     hφ_compact.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single i 1)
+  have h_F_meas : ∀ k, AEStronglyMeasurable
+      (evenReflect n (fSeq k)) (volume.restrict Ω) :=
+    fun k => (continuous_evenReflect (hf_seq_smooth k).continuous).aestronglyMeasurable
+  have h_F_bound : ∀ k x, ‖evenReflect n (fSeq k) x‖ ≤ C₀ :=
+    fun k x => norm_evenReflect_shiftDownFun_le_sup (δseq k) hC₀_bound x
+  have h_F_lim : ∀ᵐ x ∂(volume.restrict Ω),
+      Filter.Tendsto (fun k : ℕ => evenReflect n (fSeq k) x)
+        Filter.atTop (nhds (evenReflect n f x)) :=
+    Filter.Eventually.of_forall fun x =>
+      (tendsto_evenReflect_shiftDownFun (n := n) hf.continuous x).comp hδ_tendsto
   have h_LHS_tendsto :
-      Filter.Tendsto
-        (fun k : ℕ =>
-          ∫ x in Ω, evenReflect n (fSeq k) x *
-            (fderiv ℝ φ x) (EuclideanSpace.single i 1))
-        Filter.atTop
-        (nhds (∫ x in Ω, evenReflect n f x *
-          (fderiv ℝ φ x) (EuclideanSpace.single i 1))) := by
-    set bound_LHS : EuclideanSpace ℝ (Fin n) → ℝ :=
-      fun x => C₀ * ‖(fderiv ℝ φ x) (EuclideanSpace.single i 1)‖ with hbound_LHS_def
-    have h_bound_LHS_cont : Continuous bound_LHS :=
-      continuous_const.mul hdφ_cont.norm
-    have h_bound_LHS_support : HasCompactSupport bound_LHS := by
-      apply HasCompactSupport.intro hdφ_compact.isCompact
-      intro x hx
-      have hx0 : (fderiv ℝ φ x) (EuclideanSpace.single i 1) = 0 := by
-        by_contra h
-        exact hx (subset_tsupport _ h)
-      change C₀ * ‖(fderiv ℝ φ x) (EuclideanSpace.single i 1)‖ = 0
-      rw [hx0]
-      simp
-    have h_bound_LHS_int : Integrable bound_LHS (volume.restrict Ω) :=
-      (h_bound_LHS_cont.integrable_of_hasCompactSupport h_bound_LHS_support).restrict
-    have h_F_meas : ∀ k, AEStronglyMeasurable
-        (fun x : EuclideanSpace ℝ (Fin n) =>
-          evenReflect n (fSeq k) x *
-            (fderiv ℝ φ x) (EuclideanSpace.single i 1)) (volume.restrict Ω) := by
-      intro k
-      refine AEStronglyMeasurable.mul ?_ ?_
-      · exact (continuous_evenReflect (hf_seq_smooth k).continuous).aestronglyMeasurable
-      · exact hdφ_cont.aestronglyMeasurable
-    have h_F_lim_meas : AEStronglyMeasurable
-        (fun x : EuclideanSpace ℝ (Fin n) =>
-          evenReflect n f x *
-            (fderiv ℝ φ x) (EuclideanSpace.single i 1)) (volume.restrict Ω) := by
-      refine AEStronglyMeasurable.mul ?_ ?_
-      · exact (continuous_evenReflect hf.continuous).aestronglyMeasurable
-      · exact hdφ_cont.aestronglyMeasurable
-    have h_F_bound : ∀ k, ∀ᵐ x ∂(volume.restrict Ω),
-        ‖evenReflect n (fSeq k) x *
-          (fderiv ℝ φ x) (EuclideanSpace.single i 1)‖ ≤ bound_LHS x := by
-      intro k
-      refine Filter.Eventually.of_forall (fun x => ?_)
-      change ‖evenReflect n (fSeq k) x *
-          (fderiv ℝ φ x) (EuclideanSpace.single i 1)‖ ≤
-        C₀ * ‖(fderiv ℝ φ x) (EuclideanSpace.single i 1)‖
-      rw [norm_mul]
-      have h1 : ‖evenReflect n (fSeq k) x‖ ≤ C₀ :=
-        norm_evenReflect_shiftDownFun_le_sup (δseq k) hC₀_bound x
-      have h2 : (0 : ℝ) ≤ ‖(fderiv ℝ φ x) (EuclideanSpace.single i 1)‖ :=
-        norm_nonneg _
-      exact mul_le_mul_of_nonneg_right h1 h2
-    have h_F_lim : ∀ᵐ x ∂(volume.restrict Ω),
-        Filter.Tendsto (fun k : ℕ =>
-            evenReflect n (fSeq k) x *
-              (fderiv ℝ φ x) (EuclideanSpace.single i 1))
-          Filter.atTop
-          (nhds (evenReflect n f x *
-            (fderiv ℝ φ x) (EuclideanSpace.single i 1))) := by
-      refine Filter.Eventually.of_forall (fun x => ?_)
-      have h_evRefl_lim :
-          Filter.Tendsto (fun k : ℕ => evenReflect n (fSeq k) x)
-            Filter.atTop (nhds (evenReflect n f x)) :=
-        (tendsto_evenReflect_shiftDownFun (n := n) hf.continuous x).comp hδ_tendsto
-      exact h_evRefl_lim.mul tendsto_const_nhds
-    exact MeasureTheory.tendsto_integral_of_dominated_convergence
-      bound_LHS h_F_meas h_bound_LHS_int h_F_bound h_F_lim
+      Filter.Tendsto (fun k : ℕ => ∫ x in Ω, evenReflect n (fSeq k) x * dφ x)
+        Filter.atTop (nhds (∫ x in Ω, evenReflect n f x * dφ x)) :=
+    h_product_limit (fun k => evenReflect n (fSeq k)) (evenReflect n f) dφ C₀
+      hdφ_cont hdφ_compact h_F_meas h_F_bound h_F_lim
+  have h_G_meas : ∀ k, AEStronglyMeasurable
+      (fun x => evenReflectGrad n (fSeq k) x i) (volume.restrict Ω) :=
+    fun k => (aestronglyMeasurable_evenReflectGrad_component_of_contDiff
+      (hf_seq_smooth k) i).mono_measure Measure.restrict_le_self
+  have h_G_bound : ∀ k x, ‖evenReflectGrad n (fSeq k) x i‖ ≤ C₁ :=
+    fun k x => norm_evenReflectGrad_shiftDownFun_apply_le_sup (δseq k) hf hC₁_bound x i
+  have h_G_lim : ∀ᵐ x ∂(volume.restrict Ω),
+      Filter.Tendsto (fun k : ℕ => evenReflectGrad n (fSeq k) x i)
+        Filter.atTop (nhds (evenReflectGrad n f x i)) :=
+    ae_restrict_of_ae ((tendsto_evenReflectGrad_shiftDownFun_ae hf i).mono
+      fun x h_lim_δ => h_lim_δ.comp hδ_tendsto)
   have h_RHS_tendsto :
-      Filter.Tendsto
-        (fun k : ℕ => -∫ x in Ω, evenReflectGrad n (fSeq k) x i * φ x)
-        Filter.atTop
-        (nhds (-∫ x in Ω, evenReflectGrad n f x i * φ x)) := by
-    have h_inner :
-        Filter.Tendsto
-          (fun k : ℕ => ∫ x in Ω, evenReflectGrad n (fSeq k) x i * φ x)
-          Filter.atTop
-          (nhds (∫ x in Ω, evenReflectGrad n f x i * φ x)) := by
-      set bound_RHS : EuclideanSpace ℝ (Fin n) → ℝ :=
-        fun x => C₁ * ‖φ x‖ with hbound_RHS_def
-      have h_bound_RHS_cont : Continuous bound_RHS :=
-        continuous_const.mul hφ_smooth.continuous.norm
-      have h_bound_RHS_support : HasCompactSupport bound_RHS := by
-        apply HasCompactSupport.intro hφ_compact.isCompact
-        intro x hx
-        have hx0 : φ x = 0 := by
-          by_contra h
-          exact hx (subset_tsupport _ h)
-        change C₁ * ‖φ x‖ = 0
-        rw [hx0]
-        simp
-      have h_bound_RHS_int : Integrable bound_RHS (volume.restrict Ω) :=
-        (h_bound_RHS_cont.integrable_of_hasCompactSupport h_bound_RHS_support).restrict
-      have h_G_meas : ∀ k, AEStronglyMeasurable
-          (fun x : EuclideanSpace ℝ (Fin n) =>
-            evenReflectGrad n (fSeq k) x i * φ x) (volume.restrict Ω) := by
-        intro k
-        refine AEStronglyMeasurable.mul ?_ ?_
-        · exact aestronglyMeasurable_evenReflectGrad_component_of_contDiff
-            (hf_seq_smooth k) i |>.mono_measure (Measure.restrict_le_self)
-        · exact hφ_smooth.continuous.aestronglyMeasurable
-      have h_G_bound : ∀ k, ∀ᵐ x ∂(volume.restrict Ω),
-          ‖evenReflectGrad n (fSeq k) x i * φ x‖ ≤ bound_RHS x := by
-        intro k
-        refine Filter.Eventually.of_forall (fun x => ?_)
-        change ‖evenReflectGrad n (fSeq k) x i * φ x‖ ≤ C₁ * ‖φ x‖
-        rw [norm_mul]
-        have h1 : ‖evenReflectGrad n (fSeq k) x i‖ ≤ C₁ :=
-          norm_evenReflectGrad_shiftDownFun_apply_le_sup (δseq k) hf hC₁_bound x i
-        have h2 : (0 : ℝ) ≤ ‖φ x‖ := norm_nonneg _
-        exact mul_le_mul_of_nonneg_right h1 h2
-      have h_G_lim : ∀ᵐ x ∂(volume.restrict Ω),
-          Filter.Tendsto (fun k : ℕ =>
-              evenReflectGrad n (fSeq k) x i * φ x)
-            Filter.atTop
-            (nhds (evenReflectGrad n f x i * φ x)) := by
-        have h_ae : ∀ᵐ x ∂volume,
-            Filter.Tendsto (fun k : ℕ => evenReflectGrad n (fSeq k) x i)
-              Filter.atTop (nhds (evenReflectGrad n f x i)) :=
-          tendsto_evenReflectGrad_shiftDownFun_ae hf i |>.mp
-            (Filter.Eventually.of_forall (fun x h_lim_δ =>
-              h_lim_δ.comp hδ_tendsto))
-        exact (ae_restrict_of_ae h_ae).mono fun x hx => hx.mul tendsto_const_nhds
-      exact MeasureTheory.tendsto_integral_of_dominated_convergence
-        bound_RHS h_G_meas h_bound_RHS_int h_G_bound h_G_lim
-    exact h_inner.neg
-  have h_lhs_eq_rhs :
-      (fun k : ℕ =>
-          ∫ x in Ω, evenReflect n (fSeq k) x *
-            (fderiv ℝ φ x) (EuclideanSpace.single i 1)) =
-        fun k : ℕ => -∫ x in Ω, evenReflectGrad n (fSeq k) x i * φ x := by
-    funext k
-    exact h_seq_ibp k
+      Filter.Tendsto (fun k : ℕ => ∫ x in Ω, evenReflectGrad n (fSeq k) x i * φ x)
+        Filter.atTop (nhds (∫ x in Ω, evenReflectGrad n f x i * φ x)) :=
+    h_product_limit (fun k x => evenReflectGrad n (fSeq k) x i)
+      (fun x => evenReflectGrad n f x i) φ C₁
+      hφ_smooth.continuous hφ_compact h_G_meas h_G_bound h_G_lim
   have h_LHS_eq_lim :
-      Filter.Tendsto
-        (fun k : ℕ =>
-          ∫ x in Ω, evenReflect n (fSeq k) x *
-            (fderiv ℝ φ x) (EuclideanSpace.single i 1))
-        Filter.atTop
-        (nhds (-∫ x in Ω, evenReflectGrad n f x i * φ x)) := by
-    rw [h_lhs_eq_rhs]
-    exact h_RHS_tendsto
+      Filter.Tendsto (fun k : ℕ => ∫ x in Ω, evenReflect n (fSeq k) x * dφ x)
+        Filter.atTop (nhds (-∫ x in Ω, evenReflectGrad n f x i * φ x)) := by
+    have h_eq :
+        (fun k : ℕ => ∫ x in Ω, evenReflect n (fSeq k) x * dφ x) =
+        (fun k : ℕ => -∫ x in Ω, evenReflectGrad n (fSeq k) x i * φ x) :=
+      funext h_seq_ibp
+    rw [h_eq]
+    exact h_RHS_tendsto.neg
   exact tendsto_nhds_unique h_LHS_tendsto h_LHS_eq_lim
 
 noncomputable def evenReflectMemW1pOfSmoothClosedHalfSpace

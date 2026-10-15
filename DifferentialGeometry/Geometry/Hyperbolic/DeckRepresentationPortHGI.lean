@@ -121,10 +121,8 @@ theorem normalizedUniversalCoverDeckRepresentation_apply (g : SmoothRiemannianMe
       normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i γ z =
         (normalizedUniversalCoverIsometryEquiv g hg κ hκ x₀ hsec i).symm
           (UniversalCover.deckDiffeo (I := I) γ
-            (normalizedUniversalCoverIsometryEquiv g hg κ hκ x₀ hsec i z)) := by
-  intros
-  dsimp only [normalizedUniversalCoverDeckRepresentation]
-  rfl
+            (normalizedUniversalCoverIsometryEquiv g hg κ hκ x₀ hsec i z)) :=
+  fun i γ z => rfl
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

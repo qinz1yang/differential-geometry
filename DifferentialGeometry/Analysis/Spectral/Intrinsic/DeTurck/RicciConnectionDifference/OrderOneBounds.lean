@@ -582,9 +582,10 @@ theorem linearizedRicciConnectionDifferenceOrderOne_path_pairing_le (g : SmoothR
     rw [abs_of_nonneg hs.1]
     exact hs.2
   have hs2 : s ^ 2 ≤ 1 := by
-    have hprod : 0 ≤ (1 - s) * (1 + s) :=
-      mul_nonneg (sub_nonneg.mpr hs.2) (add_nonneg (by norm_num) hs.1)
-    nlinarith only [hprod]
+    calc
+      s ^ 2 = s * s := pow_two s
+      _ ≤ 1 * 1 := mul_le_mul hs.2 hs.2 hs.1 zero_le_one
+      _ = 1 := one_mul 1
   have hPraw := gFibreOpBound_ccTensorBilinSymm_smul
     (I := I) (M := M) g s W hWbound
   have hrad : |s| * delta ≤ delta := by
@@ -593,7 +594,7 @@ theorem linearizedRicciConnectionDifferenceOrderOne_path_pairing_le (g : SmoothR
   have hPbound : metricCauchySchwarzBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g P) delta :=
     one_bound_mono (I := I) (M := M) g P hrad
-      (by simpa only [P] using hPraw)
+      hPraw
   have hgrad : ∀ y : M,
       riemannianFiberNormSq (I := I) (M := M) g 0 3 y
           ((iteratedCovGrad (I := I) g 0 2 1 P).toSection y) ≤
@@ -617,8 +618,7 @@ theorem linearizedRicciConnectionDifferenceOrderOne_path_pairing_le (g : SmoothR
     intro x
     calc
       _ ≤ C0 ^ 2 * riemannianFiberNormSq (I := I) (M := M) g 0 3 x
-          ((iteratedCovGrad (I := I) g 0 2 1 P).toSection x) := by
-        simpa only [F, gm] using hFraw x
+          ((iteratedCovGrad (I := I) g 0 2 1 P).toSection x) := hFraw x
       _ ≤ C0 ^ 2 * riemannianFiberNormSq (I := I) (M := M) g 0 3 x
           (D.toSection x) := mul_le_mul_of_nonneg_left (hgrad x) (sq_nonneg C0)
   have hWfix : ccTensor02Symm (I := I) (M := M) g W = W :=
@@ -632,9 +632,8 @@ theorem linearizedRicciConnectionDifferenceOrderOne_path_pairing_le (g : SmoothR
       C * delta * riemannianFiberNormSq (I := I) (M := M) g 0 3 x
         (D.toSection x) := by
     intro x
-    have h := onePair_point (I := I) (M := M) g W F hC00 hdelta0'
+    exact onePair_point (I := I) (M := M) g W F hC00 hdelta0'
       hWpt hF x
-    simpa only [U, D, C, d] using h
   have hcross :=
     DifferentialGeometry.Integral.L2.SmoothCcTensor.integrable_inner_cross
       (I := I) (M := M) W U
@@ -663,8 +662,7 @@ theorem linearizedRicciConnectionDifferenceOrderOne_path_pairing_le (g : SmoothR
         have hnorm :=
           tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
             (I := I) (M := M) g 0 3 D
-        simpa only [SmoothCcTensor.norm_def] using
-          congrArg (fun z : Real => C * delta * z) hnorm.symm
+        exact congrArg (fun z : Real => C * delta * z) hnorm.symm
   have hsmall : 2 * C * delta ≤ 1 / 8 := by
     have hcap : delta * (16 * (1 + C)) ≤ 1 :=
       (le_div_iff₀ hden).mp hdeltaCap

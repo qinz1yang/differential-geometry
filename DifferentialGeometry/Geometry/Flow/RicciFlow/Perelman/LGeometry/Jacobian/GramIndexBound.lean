@@ -513,7 +513,7 @@ theorem half_trace_inv_lGram_mul_lGramDeriv_le_lK
       (Module.finrank ℝ E : ℝ) / (2 * tau) -
         lK S T (lRegularizedCurve S T x Z) (Real.sqrt tau) /
           (2 * tau * Real.sqrt tau) := by
-  set b := Real.sqrt tau with hbdef
+  let b : ℝ := Real.sqrt tau
   have hb : 0 < b := Real.sqrt_pos.2 htau
   have hbsq : b ^ 2 = tau := Real.sq_sqrt htau.le
   have hIcc : uIcc 0 b = Icc 0 b := uIcc_of_le hb.le

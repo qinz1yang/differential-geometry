@@ -22,25 +22,27 @@ theorem TerminalLimitMetric.curvatureOperatorLowerBoundAt_of_phiAlmostNonnegativ
     (x : G.terminalRegularOpen) :
     curvatureOperatorLowerBoundAt L.metric x (metricAlgebraicCurvatureTensorAt L.metric x)
       (Phi (metricScalarAt L.metric x)) := by
+  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+  have hp := (Perelman.phiAlmostNonnegative_iff_neg_le_leastCurvatureOperatorEigenvalueAt
+    G.flow (Ico a s) Phi (by exact hdim)).mp hpinch
+  have htime : ∀ᶠ t : ℝ in 𝓝[<] s, t ∈ Ioo a s := Ioo_mem_nhdsLT G.lt
+  have heventual : ∀ᶠ t in 𝓝[<] s,
+      -Phi (metricScalarAt (G.flow.base.metric t) x.val) ≤
+        leastCurvatureOperatorEigenvalueAt (G.flow.base.metric t) x.val
+          (metricAlgebraicCurvatureTensorAt (G.flow.base.metric t) x.val) :=
+    htime.mono fun t ht => hp t ⟨ht.1.le, ht.2⟩ x.val
+  have hlimit : -Phi (metricScalarAt L.metric x) ≤
+      leastCurvatureOperatorEigenvalueAt L.metric x
+        (metricAlgebraicCurvatureTensorAt L.metric x) :=
+    le_of_tendsto_of_tendsto
+      (((hPhi.tendsto (metricScalarAt L.metric x)).comp
+        (L.tendsto_metricScalarAt x)).neg)
+      (L.tendsto_leastCurvatureOperatorEigenvalueAt x) heventual
   obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt L.metric x (by
     change Module.finrank ℝ ThreeSpace = 3
-    simp [ThreeSpace])
-  apply (curvatureOperatorLowerBoundAt_iff_neg_leastCurvatureOperatorEigenvalueAt_le
-    basis horth).mpr
-  apply le_of_tendsto_of_tendsto
-    ((L.tendsto_leastCurvatureOperatorEigenvalueAt x).neg)
-    ((hPhi.tendsto _).comp (L.tendsto_metricScalarAt x))
-  have hp := (Perelman.phiAlmostNonnegative_iff_neg_le_leastCurvatureOperatorEigenvalueAt
-    G.flow (Ico a s) Phi (by simp [ThreeSpace])).mp hpinch
-  filter_upwards [Ioo_mem_nhdsLT G.lt] with t ht
-  have htP := hp t ⟨ht.1.le, ht.2⟩ x.val
-  change -Phi (metricScalarAt (G.flow.base.metric t) x.val) ≤
-    leastCurvatureOperatorEigenvalueAt (G.flow.base.metric t) x.val
-      (metricAlgebraicCurvatureTensorAt (G.flow.base.metric t) x.val) at htP
-  change -leastCurvatureOperatorEigenvalueAt (G.flow.base.metric t) x.val
-    (metricAlgebraicCurvatureTensorAt (G.flow.base.metric t) x.val) ≤
-      Phi (metricScalarAt (G.flow.base.metric t) x.val)
-  linarith
+    exact hdim)
+  exact (curvatureOperatorLowerBoundAt_iff_neg_leastCurvatureOperatorEigenvalueAt_le
+    basis horth).mpr (neg_le.mp hlimit)
 
 theorem TerminalLimitMetric.extendedMetric_curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative
     (L : G.TerminalLimitMetric) {Phi : ℝ → ℝ} (hPhi : Continuous Phi)

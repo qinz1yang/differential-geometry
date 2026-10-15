@@ -84,6 +84,51 @@ theorem tendstoUniformly_initial_realization_add
     funext x
     exact ((hf₀ x).hasDerivAt.add (hder t ht x)).deriv.symm
 
+private theorem tendstoUniformly_initial_realization_of_compLpL
+    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ} (hT : 0 < T)
+    (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1)))
+    (u : timeH1 (PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) T)
+    (v : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℝ) + 2))) T)
+    (hpin : (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+      tensorHsInclusion (g := g) (r := 0) (s := 0)
+        (show (1 : ℝ) ≤ (1 : ℝ) + 2 by norm_num))).compLpL 2 (timeMeasure T) v =
+          u.toFunL2)
+    (htrace : timeH1.trace0 _ T u = 0) :
+    let P := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+      tensorHsInclusion (g := g) (r := 0) (s := 0)
+        (show (1 : ℝ) ≤ ((2 : ℕ) : ℝ) + 1 by norm_num))
+    let f := fun t (x : ℝ) => scalarH1PiToContinuous g (P f₀ + u.toFun t)
+      (x : AddCircle (1 : ℝ))
+    TendstoUniformly f (f 0) (𝓝[Icc 0 T] 0) ∧
+      TendstoUniformly (fun t => deriv (f t)) (deriv (f 0)) (𝓝[Icc 0 T] 0) := by
+  intro P f
+  let Q := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+    tensorHsInclusion (g := g) (r := 0) (s := 0)
+      (show (1 : ℝ) ≤ (1 : ℝ) + 2 by norm_num))
+  have hlink : ∀ᵐ t ∂timeMeasure T, Q (v t) = u.toFun t := by
+    have ha := Q.coeFn_compLpL (p := 2) (μ := timeMeasure T) v
+    have hb := coeFn_ofContinuousOn u.continuousOn_toFun
+    filter_upwards [ha, hb] with t hta htb
+    change (Q.compLpL 2 (timeMeasure T) v) t = _ at hta
+    change u.toFunL2 t = _ at htb
+    rw [hpin] at hta
+    exact hta.symm.trans htb
+  let fbase := fun x : ℝ => scalarH1PiToContinuous g (P f₀) (x : AddCircle (1 : ℝ))
+  have hfbase : Differentiable ℝ fbase := by
+    exact (AddCircle.contDiff_two_scalarH1PiToContinuous g f₀).differentiable (by norm_num)
+  have h := tendstoUniformly_initial_realization_add g hT u v hlink htrace fbase hfbase
+  have hf (t : ℝ) : f t = fun x => fbase x +
+      scalarH1PiToContinuous g (u.toFun t) (x : AddCircle (1 : ℝ)) := by
+    funext x
+    simp only [f, fbase, map_add, ContinuousMap.add_apply]
+  have hfzero : f 0 = fbase := by
+    rw [hf]
+    simp only [initial_realization_eq g u htrace, ContinuousMap.zero_apply, add_zero]
+  rw [hfzero]
+  have hfeq := funext hf
+  rw [hfeq]
+  exact h
+
 theorem tendstoUniformly_initial_duhamel_realization
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ} (hT : 0 < T)
     (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1)))
@@ -100,38 +145,11 @@ theorem tendstoUniformly_initial_duhamel_realization
   intro P u f
   let v := maximalRegularityDuhamelVectorField hT (0 : PiLp 2 (fun _ : ι =>
     TensorHs g 0 0 ((1 : ℝ) + 2))) F
-  let Q := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-    tensorHsInclusion (g := g) (r := 0) (s := 0)
-      (show (1 : ℝ) ≤ (1 : ℝ) + 2 by norm_num))
-  have hlink : ∀ᵐ t ∂timeMeasure T, Q (v t) = u.toFun t := by
-    have hpin : Q.compLpL 2 (timeMeasure T) v = u.toFunL2 :=
-      maximalRegularityDuhamelVectorField_toFunL2 hT
+  apply tendstoUniformly_initial_realization_of_compLpL g hT f₀ u v
+  · exact maximalRegularityDuhamelVectorField_toFunL2 hT
       (tensorResolventL2_isCompactOperator
         (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) g 0 0)
       (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℝ) + 2))) F
-    have ha := Q.coeFn_compLpL (p := 2) (μ := timeMeasure T) v
-    have hb := coeFn_ofContinuousOn u.continuousOn_toFun
-    filter_upwards [ha, hb] with t hta htb
-    change (Q.compLpL 2 (timeMeasure T) v) t = _ at hta
-    change u.toFunL2 t = _ at htb
-    rw [hpin] at hta
-    exact hta.symm.trans htb
-  have htrace : timeH1.trace0 _ T u = 0 := by
-    simp only [u, maximalRegularityDuhamelVectorMap_trace0, map_zero]
-  let fbase := fun x : ℝ => scalarH1PiToContinuous g (P f₀) (x : AddCircle (1 : ℝ))
-  have hfbase : Differentiable ℝ fbase := by
-    exact (AddCircle.contDiff_two_scalarH1PiToContinuous g f₀).differentiable (by norm_num)
-  have h := tendstoUniformly_initial_realization_add g hT u v hlink htrace fbase hfbase
-  have hf (t : ℝ) : f t = fun x => fbase x +
-      scalarH1PiToContinuous g (u.toFun t) (x : AddCircle (1 : ℝ)) := by
-    funext x
-    simp only [f, fbase, map_add, ContinuousMap.add_apply]
-  have hfzero : f 0 = fbase := by
-    rw [hf]
-    simp only [initial_realization_eq g u htrace, ContinuousMap.zero_apply, add_zero]
-  rw [hfzero]
-  have hfeq := funext hf
-  rw [hfeq]
-  exact h
+  · simp only [u, maximalRegularityDuhamelVectorMap_trace0, map_zero]
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear

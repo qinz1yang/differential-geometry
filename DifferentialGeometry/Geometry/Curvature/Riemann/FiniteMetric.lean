@@ -361,6 +361,12 @@ theorem sectionalCurvature_eq_coefficientSectional [FiniteDimensional ℝ E] [I.
           (mfderiv 𝓘(ℝ, E) I e.symm y : E →L[ℝ] E)
           (mfderiv 𝓘(ℝ, E) I e.symm y : E →L[ℝ] E))
         (e p) (mfderiv I 𝓘(ℝ, E) e p v) (mfderiv I 𝓘(ℝ, E) e p w) := by
+  change DifferentialGeometry.Analysis.coefficientSectional
+      (pullbackCoefficients g (extChartAt I p).symm) (extChartAt I p p)
+      (mfderiv I 𝓘(ℝ, E) (extChartAt I p) p v)
+      (mfderiv I 𝓘(ℝ, E) (extChartAt I p) p w) =
+    DifferentialGeometry.Analysis.coefficientSectional (pullbackCoefficients g e.symm)
+      (e p) (mfderiv I 𝓘(ℝ, E) e p v) (mfderiv I 𝓘(ℝ, E) e p w)
   exact chartSectional_eq g hn
     (DifferentialGeometry.PartialDiffeomorph.extChartAt I 3 p) e
     (mem_extChartAt_source p) hp v w

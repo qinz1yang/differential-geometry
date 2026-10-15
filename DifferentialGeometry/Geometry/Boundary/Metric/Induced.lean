@@ -628,36 +628,21 @@ theorem inducedMetricInner_contMDiff
         ((trivializationAt E (TangentSpace I) (x₀ : M)).continuousLinearMapAt ℝ (b : M)).comp
           ((boundaryInclusionMfderiv b).comp
             ((trivializationAt hI.boundaryE (TangentSpace hI.boundaryI) x₀).symmL ℝ b))
-      have hψb : ContMDiffAt hI.boundaryI (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
-          (fun b => (⟨0, ψ b⟩ : TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
-            (fun x : ℝ => Bundle.Trivial ℝ E x →L[ℝ] Bundle.Trivial ℝ E x →L[ℝ] Bundle.Trivial ℝ ℝ x))) x₀ := by
-        rw [contMDiffAt_hom_bundle]
-        refine ⟨contMDiffAt_const, ?_⟩
-        apply h_gInner_at.congr_of_eventuallyEq
-        apply Filter.Eventually.of_forall
-        intro b
+      let precomp : (hI.boundaryE →L[ℝ] E) →L[ℝ]
+          ((E →L[ℝ] ℝ) →L[ℝ] hI.boundaryE →L[ℝ] ℝ) :=
+        (ContinuousLinearMap.compL ℝ hI.boundaryE E ℝ).flip
+      have h_precomp : ContMDiffAt hI.boundaryI
+          𝓘(ℝ, (E →L[ℝ] ℝ) →L[ℝ] hI.boundaryE →L[ℝ] ℝ) ∞
+          (fun b => precomp (L b)) x₀ :=
+        precomp.contMDiffAt.comp x₀ h_L_at
+      have h_right : ContMDiffAt hI.boundaryI
+          𝓘(ℝ, E →L[ℝ] hI.boundaryE →L[ℝ] ℝ) ∞
+          (fun b => (precomp (L b)).comp (ψ b)) x₀ :=
+        h_precomp.clm_comp h_gInner_at
+      apply (h_right.clm_comp h_L_at).congr_of_eventuallyEq
+      exact Filter.Eventually.of_forall fun b => by
         ext v w
-        rw [inCoordinates_apply_eq₂ (by simp) (by simp) (by simp)]
-        simp [ψ]
-      have hLb : ContMDiffAt hI.boundaryI (𝓘(ℝ, ℝ).prod 𝓘(ℝ, hI.boundaryE →L[ℝ] E)) ∞
-          (fun b => (⟨0, L b⟩ : TotalSpace (hI.boundaryE →L[ℝ] E)
-            (fun x : ℝ => Bundle.Trivial ℝ hI.boundaryE x →L[ℝ] Bundle.Trivial ℝ E x))) x₀ := by
-        rw [contMDiffAt_hom_bundle]
-        refine ⟨contMDiffAt_const, ?_⟩
-        apply h_L_at.congr_of_eventuallyEq
-        exact Filter.Eventually.of_forall fun b => by
-          simp [ContinuousLinearMap.inCoordinates, L]
-      have h := hψb.clm_bundle_bilinearComp
-        (F₁ := E) (F₂ := E) (F₃ := ℝ) (F₄ := hI.boundaryE) (F₅ := hI.boundaryE)
-        (U₁ := Bundle.Trivial ℝ E) (U₂ := Bundle.Trivial ℝ E) (U₃ := Bundle.Trivial ℝ ℝ)
-        (U₄ := Bundle.Trivial ℝ hI.boundaryE) (U₅ := Bundle.Trivial ℝ hI.boundaryE) hLb hLb
-      rw [contMDiffAt_hom_bundle] at h
-      apply h.2.congr_of_eventuallyEq
-      apply Filter.Eventually.of_forall
-      intro b
-      ext v w
-      rw [inCoordinates_apply_eq₂ (by simp) (by simp) (by simp)]
-      simp [ψ, L]
+        rfl
     refine h_bilinearComp.congr_of_eventuallyEq ?_
     have h_nhds_amb : ∀ᶠ b : BoundaryManifold I M in 𝓝 x₀,
         (b : M) ∈ (trivializationAt E (TangentSpace I) (x₀ : M)).baseSet := by

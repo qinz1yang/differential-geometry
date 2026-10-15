@@ -832,32 +832,16 @@ theorem flow_time_slice_trichotomy_exclusive_at_later_time
       curvatureOperatorReactionEndomorphism3 (curvatureOperatorEndomorphismAt g x
         ⟨metricRm04At g x, metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩).toLinearMap a = 0 := by
     intro x a ha
-    let _ : FiniteDimensional Real (TangentSpace I x [⋀^Fin 2]→L[Real] Real) :=
-      (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2)
-        (Module.finBasis Real (TangentSpace I x))).finiteDimensional_of_finite
     have htwoform : Module.finrank Real (TangentSpace I x [⋀^Fin 2]→L[Real] Real) = 3 := by
       rw [ContinuousAlternatingMap.finrank_continuousAlternatingMap]
-      change (Module.finrank Real E).choose 2 = 3
-      rw [hdim]
-      norm_num
+      exact congrArg (fun n : Nat => n.choose 2) hdim
     apply curvatureOperatorReactionEndomorphism3_eq_zero_of_mem_ker_of_finrank_range_ne_two
       htwoform _ _ ha
     have htri := curvatureOperatorImageAt_finrank_trichotomy_at_later_time S hS hdim hst hreg hR x
-    change Module.finrank Real (curvatureOperatorImageAt g x
-      ⟨metricRm04At g x, metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩) ≠ 2
-    change Module.finrank Real (curvatureOperatorImageAt g x
-        ⟨metricRm04At g x, metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩) = 0 ∨
-      Module.finrank Real (curvatureOperatorImageAt g x
-        ⟨metricRm04At g x, metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩) = 1 ∨
-      Module.finrank Real (curvatureOperatorImageAt g x
-        ⟨metricRm04At g x, metricRm04At_mem_algebraicCurvatureTensorSubmodule g x⟩) = 3 at htri
     rcases htri with hzero | hone | hthree
-    · rw [hzero]
-      decide
-    · rw [hone]
-      decide
-    · rw [hthree]
-      decide
+    · exact fun ht => (by decide : (0 : Nat) ≠ 2) (hzero.symm.trans ht)
+    · exact fun ht => (by decide : (1 : Nat) ≠ 2) (hone.symm.trans ht)
+    · exact fun ht => (by decide : (3 : Nat) ≠ 2) (hthree.symm.trans ht)
   have halts : flat ∨ rankOne ∨ positive := by
     rcases curvature_time_slice_trichotomy_of_derived_data hdim g hnonneg hnull
       (curvatureOperatorImageAt_finrank_eq_at_later_time S hS hdim hst hreg hR)
@@ -890,17 +874,11 @@ theorem flow_time_slice_trichotomy_exclusive_at_later_time
     exact finrank_bot Real _
   refine ⟨halts, ?_, ?_, ?_⟩
   · rintro ⟨hf, h1⟩
-    have h0 := hzero hf
-    have h1' := h1.1 x₀
-    omega
+    exact (by decide : (0 : Nat) ≠ 1) ((hzero hf).symm.trans (h1.1 x₀))
   · rintro ⟨hf, h3⟩
-    have h0 := hzero hf
-    have h3' := h3.1 x₀
-    omega
+    exact (by decide : (0 : Nat) ≠ 3) ((hzero hf).symm.trans (h3.1 x₀))
   · rintro ⟨h1, h3⟩
-    have h1' := h1.1 x₀
-    have h3' := h3.1 x₀
-    omega
+    exact (by decide : (1 : Nat) ≠ 3) ((h1.1 x₀).symm.trans (h3.1 x₀))
 
 theorem flow_time_slice_dichotomy_of_least_eigenvalue_eq_zero_at_later_time
     {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

@@ -351,12 +351,13 @@ private theorem exists_source_depth_and_scale (T : ℝ) (s : ℕ) :
   let d : Set.Ici (0 : ℝ) := ⟨max (max T A) (max B 6) + 1, by
     change 0 ≤ max (max T A) (max B 6) + 1
     have h6 := (le_max_right B (6 : ℝ)).trans (le_max_right (max T A) (max B 6))
-    linarith⟩
+    exact (show (0 : ℝ) ≤ 6 by norm_num).trans
+      (h6.trans (le_add_of_nonneg_right zero_le_one))⟩
   have hdT : T ≤ d.val := (le_max_left T A).trans ((le_max_left _ _).trans (le_add_of_nonneg_right (by norm_num)))
   have hdA : A ≤ d.val := (le_max_right T A).trans ((le_max_left _ _).trans (le_add_of_nonneg_right (by norm_num)))
   have hdB : B < d.val := (le_max_left B 6).trans_lt ((le_max_right _ _).trans_lt (lt_add_one _))
   have hd6 : 6 ≤ d.val := (le_max_right B 6).trans ((le_max_right _ _).trans (le_add_of_nonneg_right (by norm_num)))
-  refine ⟨d, by linarith, hdT, ?_, hA d.val hdA, ?_, ?_⟩
+  refine ⟨d, lt_of_lt_of_le (by norm_num : (0 : ℝ) < 6) hd6, hdT, ?_, hA d.val hdA, ?_, ?_⟩
   · exact hB d.val hdB
   · exact fun ξ c => source_closedBall_eight_subset_cusp g hg x₀ hsec i D ξ d hd6 c
   · have hbounded : Bornology.IsBounded (Topology.cylindricalCore (fun ξ => (e ξ : _ → M)) (fun _ => d.val)) :=
@@ -728,7 +729,7 @@ theorem hyperbolic_topological_stability_of_cusp_count_le
   have hp : 1 ≤ n + 1 := Nat.succ_pos n
   have hbaseApprox : PartialDiffeomorph.isMetricApproximationOn Φ
       (riemannianClosedBallOf g o 1) (n + 1) δ g h :=
-    hΦ.mono (riemannianClosedBallOf_mono g o (show (1 : ℝ) ≤ (n : ℝ) + 1 by linarith only [Nat.cast_nonneg (α := ℝ) n])) le_rfl le_rfl
+    hΦ.mono (riemannianClosedBallOf_mono g o (show (1 : ℝ) ≤ (n : ℝ) + 1 from le_add_of_nonneg_left (Nat.cast_nonneg n))) le_rfl le_rfl
   let oTarget : N := Φ o
   let _ : Inhabited N := ⟨oTarget⟩
   let _ : LocallyPathConnectedSpace N := ChartedSpace.locallyPathConnectedSpace E₃ N

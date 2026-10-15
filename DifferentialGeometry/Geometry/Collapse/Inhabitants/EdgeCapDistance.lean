@@ -141,17 +141,11 @@ theorem capHeight_axis_error (ε : ℝ) (hε : 0 < ε) (p : ℝ × E2) :
     let _capEMetric := capMetric.toPseudoEMetricSpace
     let _capPseudo := capMetric.toPseudoMetricSpace
     |capHeight ε p.2 - Metric.infDist p capProductAxis| ≤ ε := by
-  let capMetric := inducedMetricSpace (capProductMetric ε hε)
-  let _capUniform := capMetric.toUniformSpace
-  let _capEMetric := capMetric.toPseudoEMetricSpace
-  let _capPseudo := capMetric.toPseudoMetricSpace
-  change |capHeight ε p.2 - Metric.infDist p capProductAxis| ≤ ε
-  have hd := capProduct_axis_infDist ε hε p
-  change Metric.infDist p capProductAxis = ε * ‖p.2‖ at hd
-  rw [hd]
-  exact capHeight_axis_error_scalar ε (smoothRadius p.2) ‖p.2‖ hε.le
-    (Real.sqrt_nonneg _) (norm_nonneg p.2) (Real.sq_sqrt (by positivity))
-    (capHeight_norm_le ε hε p.2)
+  exact (congrArg (fun d : ℝ => |capHeight ε p.2 - d| ≤ ε)
+    (capProduct_axis_infDist ε hε p)).mpr
+      (capHeight_axis_error_scalar ε (smoothRadius p.2) ‖p.2‖ hε.le
+        (Real.sqrt_nonneg _) (norm_nonneg p.2) (Real.sq_sqrt (by positivity))
+        (capHeight_norm_le ε hε p.2))
 
 def capProduct_toThree_Isometry (ε : ℝ) (hε : 0 < ε) :
     let threeMetric := inducedMetricSpace (capThreeMetric ε hε)

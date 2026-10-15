@@ -874,8 +874,9 @@ theorem nabla_ricci_norm_sq_in_frame_eq_gradient_norm_sq
     (hbasis : ∀ i : Idx, basis i = frame i x) :
     nablaRicciNormSqInFrame (M := M) (nablaRicComp (I := I) S frame) gInv t x =
       ricciGradSq (I := I) S t x :=
-  nablaRicciNorm_basis (I := I) S (nablaRicComp (I := I) S frame) gInv frame
-    basis hinv hbasis (by intro a i j; rfl)
+  nablaRicciNorm_basis (E := E) (H := H) (I := I) (M := M) (Idx := Idx)
+    (D := D) (t := t) (x := x) S (nablaRicComp (I := I) S frame) gInv frame
+    basis hinv hbasis (fun _ _ _ => rfl)
 
 def curvRicciRicciInFrame
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}

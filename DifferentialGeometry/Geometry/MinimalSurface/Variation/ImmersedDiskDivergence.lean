@@ -249,6 +249,30 @@ private theorem scalar_mean_pairing
       (C * X + A * V - 2 * B * Z) / J + S * L + T * R := by
   ring
 
+private theorem scalar_trace_pairing
+    (A B C J X Y Z : ℝ) :
+    C / J * X + A / J * Y - (2 * B / J) * Z =
+      (C * X + A * Y - 2 * B * Z) / J := by
+  ring
+
+private theorem linear_trace_pairing
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (L : F →L[ℝ] ℝ) (u v w p q : F) (A B C J l r : ℝ)
+    (hp : L p = 0) (hq : L q = 0) :
+    L ((C / J) • u + (A / J) • v - (2 * B / J) • w + l • p + r • q) =
+      (C * L u + A * L v - 2 * B * L w) / J := by
+  simp only [map_add, map_sub, map_smul, smul_eq_mul, hp, hq, mul_zero, add_zero]
+  exact scalar_trace_pairing A B C J (L u) (L v) (L w)
+
+private theorem bilinear_mean_pairing
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (G : F →L[ℝ] F →L[ℝ] ℝ)
+    (u v w p q t : F) (a b c l r : ℝ) :
+    G (a • u + b • v - c • w + l • p + r • q) t =
+      a * G u t + b * G v t - c * G w t + l * G p t + r * G q t := by
+  simp only [map_add, map_sub, map_smul, _root_.add_apply,
+    _root_.sub_apply, _root_.smul_apply, smul_eq_mul]
+
 private theorem meanDensity_normal
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}
     (hs : IsOpen s) (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s)
@@ -334,9 +358,17 @@ private theorem meanDensity_normal
     rw [add_comm Y Z]
     exact scalar_correction_difference B A J Z Y Jy Jx
   have hcancel := scalar_normal_cancellation A B C J X Y Z T V Q hJ hJsq
+  have hpair (t : TangentSpace 𝓘(ℝ, E) (U z)) : g.inner (U z) (meanDensity g U z) t =
+      C / J * g.inner (U z) (H 1 1) t +
+      A / J * g.inner (U z) (H Complex.I Complex.I) t -
+      (2 * B / J) * g.inner (U z) (H 1 Complex.I) t +
+      correctionOne g U z * g.inner (U z) (P 1) t +
+      correctionI g U z * g.inner (U z) (P Complex.I) t :=
+    bilinear_mean_pairing (g.inner (U z)) (H 1 1) (H Complex.I Complex.I)
+      (H 1 Complex.I) (P 1) (P Complex.I) t (C / J) (A / J) (2 * B / J)
+      (correctionOne g U z) (correctionI g U z)
   have h1 : g.inner (U z) (meanDensity g U z) (P 1) = 0 := by
-    simp only [meanDensity, map_add, map_sub, map_smul, _root_.add_apply,
-      _root_.sub_apply, _root_.smul_apply, smul_eq_mul]
+    refine (hpair (P 1)).trans ?_
     rw [g.symm (U z) (P Complex.I) (P 1), hL, hR]
     change C / J * X + A / J * V - (2 * B / J) * Z +
       (((T - V) * J - C * Jx + B * Jy) / J ^ 2) * A +
@@ -348,8 +380,7 @@ private theorem meanDensity_normal
         scalar_mean_pairing A B C J X V Z _ _ A B
       _ = 0 := hcancel.1
   have hI : g.inner (U z) (meanDensity g U z) (P Complex.I) = 0 := by
-    simp only [meanDensity, map_add, map_sub, map_smul, _root_.add_apply,
-      _root_.sub_apply, _root_.smul_apply, smul_eq_mul]
+    refine (hpair (P Complex.I)).trans ?_
     rw [hL, hR]
     change C / J * Y + A / J * Q - (2 * B / J) * T +
       (((T - V) * J - C * Jx + B * Jy) / J ^ 2) * B +
@@ -415,28 +446,20 @@ private theorem meanDensity_eq_zero_of_inducedMeanTrace_eq_zero
   have hSinner := congrArg (g.inner (U z) (meanDensity g U z)) hS
   simp only [map_add, map_sub, map_smul, map_zero, smul_eq_mul] at hSinner
   have hzero : g.inner (U z) (meanDensity g U z) (meanDensity g U z) = 0 := by
-    change g.inner (U z) (meanDensity g U z)
-      ((gramC g U z / riemannianAreaDensity g U z) • diskMapCovariantPartial g U z 1 1 +
-        (gramA g U z / riemannianAreaDensity g U z) •
-          diskMapCovariantPartial g U z Complex.I Complex.I -
-        (2 * gramB g U z / riemannianAreaDensity g U z) •
-          diskMapCovariantPartial g U z 1 Complex.I +
-        correctionOne g U z • diskMapPartial U z 1 +
-        correctionI g U z • diskMapPartial U z Complex.I) = 0
-    simp only [map_add, map_sub, map_smul, smul_eq_mul, hnormal, mul_zero, add_zero]
-    rw [← hpair 1 1, ← hpair Complex.I Complex.I, ← hpair 1 Complex.I]
-    change gramC g U z / riemannianAreaDensity g U z *
-        g.inner (U z) (meanDensity g U z) (II (1 : ℂ) (1 : ℂ)) +
-      gramA g U z / riemannianAreaDensity g U z *
-        g.inner (U z) (meanDensity g U z) (II Complex.I Complex.I) -
-      (2 * gramB g U z / riemannianAreaDensity g U z) *
-        g.inner (U z) (meanDensity g U z) (II (1 : ℂ) Complex.I) = 0
-    calc
-      _ = (gramC g U z * g.inner (U z) (meanDensity g U z) (II (1 : ℂ) (1 : ℂ)) +
-          gramA g U z * g.inner (U z) (meanDensity g U z) (II Complex.I Complex.I) -
-          2 * gramB g U z * g.inner (U z) (meanDensity g U z) (II (1 : ℂ) Complex.I)) /
-            riemannianAreaDensity g U z := by ring
-      _ = 0 := by rw [hSinner]; simp
+    have htrace := linear_trace_pairing (g.inner (U z) (meanDensity g U z))
+      (diskMapCovariantPartial g U z 1 1)
+      (diskMapCovariantPartial g U z Complex.I Complex.I)
+      (diskMapCovariantPartial g U z 1 Complex.I)
+      (diskMapPartial U z 1) (diskMapPartial U z Complex.I)
+      (gramA g U z) (gramB g U z) (gramC g U z) (riemannianAreaDensity g U z)
+      (correctionOne g U z) (correctionI g U z) (hnormal 1) (hnormal Complex.I)
+    change g.inner (U z) (meanDensity g U z) (meanDensity g U z) = _ at htrace
+    rw [htrace, ← hpair 1 1, ← hpair Complex.I Complex.I, ← hpair 1 Complex.I]
+    change (gramC g U z * g.inner (U z) (meanDensity g U z) (II (1 : ℂ) (1 : ℂ)) +
+      gramA g U z * g.inner (U z) (meanDensity g U z) (II Complex.I Complex.I) -
+      2 * gramB g U z * g.inner (U z) (meanDensity g U z) (II (1 : ℂ) Complex.I)) /
+        riemannianAreaDensity g U z = 0
+    rw [hSinner, zero_div]
   by_contra hn
   exact (ne_of_gt (g.pos (U z) (meanDensity g U z) hn)) hzero
 

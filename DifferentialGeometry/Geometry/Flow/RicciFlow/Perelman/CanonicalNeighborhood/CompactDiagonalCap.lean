@@ -340,15 +340,25 @@ theorem exists_diagonal_basepoint_canonical_transport_with_projective_presentati
     hextconn, hextcompact, hsmooth, hboundary, hemb, G, hG, hGo, hGc, hGs⟩ := hci
   have hsource : d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-(L + 1)) (L + 1))) ⊆
       (Phi.partialDiffeomorph i).source := hUB.trans (interior_subset.trans hBi)
-  have hL1 : 0 < L + 1 := by linarith [abs_nonneg p.2]
+  have hL0 : 0 ≤ L := (abs_nonneg p.2).trans hpL.le
+  have hL1 : 0 < L + 1 := add_pos_of_nonneg_of_pos hL0 zero_lt_one
   obtain ⟨e, heSlab, pr, hpr, D, hD, heG⟩ := exists_projectivePresentation_of_diagonal_slab_and_exterior_ball
     d (Phi.partialDiffeomorph i) hL1 hsource G hG hGo
-  refine ⟨hBi, cap', hcore', htube', hmap', hcount', hchain', hdepth', Ks, hKs, hrad, hcap,
-    hextconn, hextcompact, hsmooth, hboundary, hemb, G, hG, hGo, hGc, hGs, e, heSlab, ?_, pr, hpr, D, hD, heG⟩
-  intro z hz
-  rw [heSlab (z.1, L + z.2) ⟨mem_univ _, by constructor <;> linarith [abs_nonneg p.2, hz.1, hz.2]⟩, hmap']
-  change Phi.map i (d (cylinderDiagonalQuotientMap (z.1, L + z.2))) = Phi.map i (cap.tubeMap z)
-  rw [hmap z]
+  have htransport (z : Cylinder) :
+      cap'.tubeMap z = Phi.map i (d (cylinderDiagonalQuotientMap (z.1, L + z.2))) := by
+    rw [hmap']
+    change Phi.map i (cap.tubeMap z) = _
+    exact congrArg (Phi.map i) (hmap z)
+  have heTube (z : Cylinder) (hz : z.2 ∈ Icc (0 : ℝ) 1) :
+      e (Geometry.cylinderDiagonalQuotientDiffeomorph
+        (cylinderDiagonalQuotientMap (z.1, L + z.2))).val = cap'.tubeMap z := by
+    have hzSlab : (z.1, L + z.2) ∈ univ ×ˢ Icc (-(L + 1)) (L + 1) :=
+      ⟨mem_univ _, (neg_nonpos.mpr hL1.le).trans (add_nonneg hL0 hz.1),
+        add_le_add (le_refl L) hz.2⟩
+    exact (heSlab (z.1, L + z.2) hzSlab).trans (htransport z).symm
+  exact ⟨hBi, cap', hcore', htube', hmap', hcount', hchain', hdepth', Ks, hKs, hrad, hcap,
+    hextconn, hextcompact, hsmooth, hboundary, hemb, G, hG, hGo, hGc, hGs, e, heSlab, heTube,
+    pr, hpr, D, hD, heG⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 

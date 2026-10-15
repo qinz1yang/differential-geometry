@@ -217,6 +217,15 @@ open CovariantDerivative
 open DifferentialGeometry.HomConnectionGen
 open DifferentialGeometry.Geometry.Curvature (covApply)
 
+private theorem comp_sub_of_conjugate_for_secondCovDeriv
+    {U V : Type*}
+    [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (Q : U →L[ℝ] V) (L₁ L₂ : U →L[ℝ] U) (R₁ R₂ : V →L[ℝ] V)
+    (h₁ : Q.comp L₁ = R₁.comp Q) (h₂ : Q.comp L₂ = R₂.comp Q) :
+    Q.comp (L₁ - L₂) = (R₁ - R₂).comp Q := by
+  rw [ContinuousLinearMap.comp_sub, h₁, h₂, ContinuousLinearMap.sub_comp]
+
 theorem map_secondCovDeriv_hom_alternating_conjugate
     (φ : ∀ x, V₁ x ≃L[ℝ] V₂ x)
     (hφ : ContMDiff I (I.prod 𝓘(ℝ, F₁ →L[ℝ] F₂)) 1
@@ -241,20 +250,15 @@ theorem map_secondCovDeriv_hom_alternating_conjugate
         (DE (covApply DE Y B) x X - DE B x (base Y x X)) =
       (CE (covApply CE Y (fun y => A y)) x X -
         CE (fun y => A y) x (base Y x X)).comp (Q x).toContinuousLinearMap := by
-  let Q := fun y => (φ y).continuousAlternatingMapCongrLeft (ι := Fin k) (F := ℝ)
-  let D := alternating
-    (pullbackFiberwiseLinearEquiv (fun y => (φ y).toLinearEquiv) hφ.clm_bundle_map cov) k
-  let C := alternating cov k
-  let DE := homBundleCovariantDerivativeGen I M _ _ _ _ D D
-  let CE := homBundleCovariantDerivativeGen I M _ _ _ _ C C
-  let B := fun y => (Q y).symm.toContinuousLinearMap.comp
-    ((A y).comp (Q y).toContinuousLinearMap)
+  intro Q D C DE CE B
   let T : ContMDiffSection I
       ((F₂ [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] F₂ [⋀^Fin k]→L[ℝ] ℝ) ∞
       (fun y => (V₂ y [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] V₂ y [⋀^Fin k]→L[ℝ] ℝ) :=
-    ⟨covApply CE Y (fun y => A y), contMDiffOn_univ.mp
-      (Curvature.covApply_contMDiffOn (cov := CE) Y.contMDiff
-        (by simpa using A.contMDiff))⟩
+    ⟨covApply CE Y (fun y => A y), by
+      apply contMDiffOn_univ.mp
+      apply Curvature.covApply_contMDiffOn (cov := CE)
+      · exact Y.2
+      · exact A.2⟩
   have hfirst (S : ContMDiffSection I
       ((F₂ [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] F₂ [⋀^Fin k]→L[ℝ] ℝ) ∞
       (fun y => (V₂ y [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] V₂ y [⋀^Fin k]→L[ℝ] ℝ))
@@ -270,20 +274,15 @@ theorem map_secondCovDeriv_hom_alternating_conjugate
     funext y
     apply ContinuousLinearMap.ext
     intro a
-    apply (Q y).injective
-    have h := congrArg (fun L => L a) (hfirst A y (Y y))
-    change Q y (DE B y (Y y) a) = Q y ((Q y).symm (T y (Q y a)))
-    rw [ContinuousLinearEquiv.apply_symm_apply]
-    exact h
-  change (Q x).toContinuousLinearMap.comp
-      (DE (covApply DE Y B) x X - DE B x (base Y x X)) = _
-  rw [hDB]
-  apply ContinuousLinearMap.ext
-  intro a
-  simp only [ContinuousLinearMap.comp_apply, sub_apply, map_sub]
-  exact congrArg₂ (fun u v => u - v)
-    (congrArg (fun L => L a) (hfirst T x X))
-    (congrArg (fun L => L a) (hfirst A x (base Y x X)))
+    exact (Q y).eq_symm_apply.mpr
+      (congrArg (fun L => L a) (hfirst A y (Y y)))
+  have hsecond :
+      (Q x).toContinuousLinearMap.comp (DE (covApply DE Y B) x X) =
+        (CE (fun y => T y) x X).comp (Q x).toContinuousLinearMap :=
+    (congrArg (fun S => (Q x).toContinuousLinearMap.comp (DE S x X)) hDB).trans
+      (hfirst T x X)
+  exact comp_sub_of_conjugate_for_secondCovDeriv
+    (Q x).toContinuousLinearMap _ _ _ _ hsecond (hfirst A x (base Y x X))
 
 theorem map_rawBundleConnLap_hom_alternating_conjugate
     (φ : ∀ x, V₁ x ≃L[ℝ] V₂ x)

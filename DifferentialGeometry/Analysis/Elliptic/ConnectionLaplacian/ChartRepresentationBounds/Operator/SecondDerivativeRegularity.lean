@@ -59,7 +59,7 @@ private lemma raw_reprT_contDiffOn_goodSet
   let _h_fib : FiberBundle (TensorRSModel r s ℝ E)
       (fun x : M => TensorRSSpace r s I x) :=
     tensorRSBundleFiber r s
-  let S : SmoothCcTensor g r s := rawTensorConnLapSmooth (I := I) g r s T
+  generalize rawTensorConnLapSmooth (I := I) g r s T = S
   have hsmooth_total :
       ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
         (fun x : M =>

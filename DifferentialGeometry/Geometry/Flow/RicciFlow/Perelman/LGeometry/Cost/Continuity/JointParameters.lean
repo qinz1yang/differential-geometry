@@ -708,6 +708,40 @@ private theorem lCost_lt_of_head_tail_param
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E)] in
+private theorem chart_rampDown_c1_param
+    (p : M) {c : Real} (hc : 0 < c) (u₀ : timeH1 E c)
+    (hu₀ : ContDiffOn Real 1 u₀.toFun (Icc (0 : Real) c))
+    (z : E)
+    (htar : ∀ r : Icc (0 : Real) c,
+      (u₀ + timeH1.rampDown c z).toFun r.1 ∈ (extChartAt I p).target) :
+    ContMDiffOn (modelWithCornersSelf Real Real) I 1
+      (fun s ↦ (extChartAt I p).symm
+        ((u₀ + timeH1.rampDown c z).toFun s)) (Icc (0 : Real) c) := by
+  let w₀ : timeH1 E c := u₀ + timeH1.rampDown c z
+  have hwC1 : ContDiffOn Real 1 w₀.toFun (Icc (0 : Real) c) := by
+    have hrampC1 : ContDiffOn Real 1
+        (fun r : Real ↦ ((c - r) / c) • z) (Icc (0 : Real) c) :=
+      (((contDiff_const.sub contDiff_id).div_const c).smul_const z).contDiffOn
+    apply (hu₀.add hrampC1).congr
+    intro r hr
+    rw [timeH1.toFun_add _ _ hr, timeH1.rampDown_apply hc.le z hr]
+  let w : timeH1 E (c - 0) := (sub_zero c).symm ▸ w₀
+  have hwfun : w.toFun = w₀.toFun := toFun_cast_param (sub_zero c) w₀
+  apply curve_c1_local I p _ w
+  · intro s hs
+    rw [← extChartAt_source (I := I) p]
+    exact (extChartAt I p).map_target (htar ⟨s, hs⟩)
+  · intro r hr
+    rw [hwfun]
+    simp only [zero_add]
+    exact ((extChartAt I p).right_inv
+      (htar ⟨r, by simpa only [sub_zero] using hr⟩)).symm
+  · rw [hwfun]
+    simpa only [sub_zero] using hwC1
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+omit [NeZero (Module.finrank Real E)] in
 theorem lCost_lt_param
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
     {Rn : Nat → Real} {R tau : Real} (hRn : Tendsto Rn atTop (nhds R))
@@ -838,88 +872,20 @@ theorem lCost_lt_param
   have hheadLim : Tendsto
       (fun n ↦ lRegularizedAction S (Rn' n) (beta n) 0 c) atTop
       (nhds (lRegularizedAction S R alpha 0 c)) := by
-    let u₀' : timeH1 E (c - 0) := (sub_zero c).symm ▸ u₀
-    have hu₀' : u₀'.toFun = u₀.toFun :=
-      toFun_cast_param (sub_zero c) u₀
-    have hrep₀' : EqOn u₀'.toFun
-        (fun r ↦ extChartAt I x (alpha (0 + r)))
-        (Icc (0 : Real) (c - 0)) := by
-      rw [hu₀']
-      simpa only [sub_zero, zero_add] using hrep₀
-    have hv'K' : ∀ n (r : Icc (0 : Real) (c - 0)),
-        (u₀' + timeH1.rampDown (c - 0) (z' n)).toFun r.1 ∈ K := by
-      intro n r
-      have hr : r.1 ∈ Icc (0 : Real) c := by simpa only [sub_zero] using r.2
-      have h := hv'K n ⟨r.1, hr⟩
-      rw [timeH1.toFun_add _ _ r.2,
-        timeH1.rampDown_apply (by simpa only [sub_zero] using hc.le) (z' n) r.2,
-        hu₀']
-      rw [timeH1.toFun_add _ _ hr, timeH1.rampDown_apply hc.le (z' n) hr] at h
-      simpa only [sub_zero] using h
-    have hK₀' : ∀ r : Icc (0 : Real) (c - 0), u₀'.toFun r.1 ∈ K := by
-      intro r
-      rw [hu₀']
-      exact hK₀ ⟨r.1, by simpa only [sub_zero] using r.2⟩
     have hlim := chart_head_T_lim (I := I) S hS.smoothMetric ⟨hS.scalarCont⟩
-      hRn' hc x alpha u₀' hsrcHead hrep₀' z' hz' K hKc hKchart
-      hv'K' hK₀' J hJc hJreg
+      hRn' hc x alpha
+    rw [sub_zero] at hlim
+    simp only [sub_zero, zero_add] at hlim
+    exact hlim u₀ hsrcHead hrep₀ z' hz' K hKc hKchart hv'K hK₀ J hJc hJreg
       (fun n s hs ↦ hJn n s ⟨hs.1, hs.2.trans hcb.le⟩)
       (fun s hs ↦ hJlim s ⟨hs.1, hs.2.trans hcb.le⟩)
-    have hactEq (n : Nat) :
-        lRegularizedAction S (Rn' n)
-          (fun s ↦ (extChartAt I x).symm
-            ((u₀' + timeH1.rampDown (c - 0) (z' n)).toFun (s - 0))) 0 c =
-          lRegularizedAction S (Rn' n) (beta n) 0 c := by
-      apply lRegularizedAction_congr (I := I) S (Rn' n) _ _ 0 c
-      intro s hs
-      have hs' : s ∈ Ioo (0 : Real) c := by
-        simpa only [uIoo_of_le hc.le] using hs
-      have hsc : s ∈ Icc (0 : Real) c := ⟨hs'.1.le, hs'.2.le⟩
-      have hsL : s - 0 ∈ Icc (0 : Real) (c - 0) := by
-        simpa only [sub_zero] using hsc
-      simp only [beta]
-      congr 1
-      rw [timeH1.toFun_add _ _ hsL,
-        timeH1.rampDown_apply (by simpa only [sub_zero] using hc.le) (z' n) hsL,
-        hu₀']
-      rw [timeH1.toFun_add _ _ hsc, timeH1.rampDown_apply hc.le (z' n) hsc]
-      simp only [sub_zero]
-    rw [show (fun n ↦ lRegularizedAction S (Rn' n)
-        (fun s ↦ (extChartAt I x).symm
-          ((u₀' + timeH1.rampDown (c - 0) (z' n)).toFun (s - 0))) 0 c) =
-        (fun n ↦ lRegularizedAction S (Rn' n) (beta n) 0 c) by
-          funext n
-          exact hactEq n] at hlim
-    exact hlim
   have hu₀c1 : ContDiffOn Real 1 u₀.toFun (Icc (0 : Real) c) := by
     exact (chartCoord_contDiff I x gamma hgamma hgammaSource).congr
       (fun r hr ↦ by simpa only [gamma, Function.comp_apply] using hrep₀ hr)
   have hbetaC1 (n : Nat) : ContMDiffOn
-      (modelWithCornersSelf Real Real) I 1 (beta n) (Icc (0 : Real) c) := by
-    let w₀ : timeH1 E c := u₀ + timeH1.rampDown c (z' n)
-    have hwC1 : ContDiffOn Real 1 w₀.toFun (Icc (0 : Real) c) := by
-      have hrampC1 : ContDiffOn Real 1
-          (fun r : Real ↦ ((c - r) / c) • z' n) (Icc (0 : Real) c) :=
-        (((contDiff_const.sub contDiff_id).div_const c).smul_const
-          (z' n)).contDiffOn
-      apply (hu₀c1.add hrampC1).congr
-      intro r hr
-      rw [timeH1.toFun_add _ _ hr, timeH1.rampDown_apply hc.le (z' n) hr]
-    let w : timeH1 E (c - 0) := (sub_zero c).symm ▸ w₀
-    have hwfun : w.toFun = w₀.toFun := toFun_cast_param (sub_zero c) w₀
-    apply curve_c1_local I x (beta n) w
-    · intro s hs
-      rw [← extChartAt_source (I := I) x]
-      exact (extChartAt I x).map_target
-        (interior_subset (hKchart (hv'K n ⟨s, hs⟩)))
-    · intro r hr
-      rw [hwfun]
-      simp only [beta, zero_add]
-      exact ((extChartAt I x).right_inv
-        (interior_subset (hKchart (hv'K n
-          ⟨r, by simpa only [sub_zero] using hr⟩)))).symm
-    · rw [hwfun]
-      simpa only [sub_zero] using hwC1
+      (modelWithCornersSelf Real Real) I 1 (beta n) (Icc (0 : Real) c) :=
+    chart_rampDown_c1_param (I := I) x hc u₀ hu₀c1 (z' n)
+      (fun r ↦ interior_subset (hKchart (hv'K n r)))
   have hbetaSource (n : Nat) : MapsTo (beta n) (Icc (0 : Real) c)
       (chartAt H x).source := by
     intro s hs

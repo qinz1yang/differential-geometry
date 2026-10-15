@@ -51,6 +51,23 @@ private theorem abs_inner_sub_rankOne_le_of_two_bounds
     _ ≤ 7205 * ε * ‖c‖ ^ 2 + 2 * ε * ‖c‖ ^ 2 := add_le_add ha hb
     _ = 7207 * ε * ‖c‖ ^ 2 := by rw [← add_mul, ← add_mul]; norm_num
 
+private theorem norm_sub_rankOne_le_of_two_bounds
+    (A : EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3))
+    (v : EuclideanSpace ℝ (Fin 3)) (b : EuclideanSpace ℝ (Fin 3) → ℝ)
+    (ε : ℝ) (hε0 : 0 ≤ ε) (hA : A.IsSymmetric)
+    (ha : ∀ c, |⟪A c, c⟫_ℝ - b c| ≤ 7205 * ε * ‖c‖ ^ 2)
+    (hb : ∀ c, |b c - ⟪v, c⟫_ℝ ^ 2| ≤ 2 * ε * ‖c‖ ^ 2)
+    (c : EuclideanSpace ℝ (Fin 3)) :
+    ‖(A - InnerProductSpace.rankOne ℝ v v) c‖ ≤ 7207 * ε * ‖c‖ := by
+  let T := A - InnerProductSpace.rankOne ℝ v v
+  have hT : T.IsSymmetric := hA.sub (InnerProductSpace.isSymmetric_rankOne_self v)
+  have hquad (d : EuclideanSpace ℝ (Fin 3)) :
+      |⟪T d, d⟫_ℝ| ≤ 7207 * ε * ‖d‖ ^ 2 :=
+    abs_inner_sub_rankOne_le_of_two_bounds A v d (b d) ε (ha d) (hb d)
+  have hnorm := opNorm_le_of_abs_inner_self_le T hT (7207 * ε)
+    (mul_nonneg (by norm_num) hε0) hquad
+  exact (T.le_opNorm c).trans (mul_le_mul_of_nonneg_right hnorm (norm_nonneg c))
+
 theorem exists_unit_rankOne_approx_of_roundCylinder_metric_jets
     (U : TopologicalSpace.Opens (Cyl (E := E)))
     (h : SmoothRiemannianMetric IC U) (x : U) (ε : ℝ) (hε : ε ≤ 1 / 2)
@@ -69,23 +86,12 @@ theorem exists_unit_rankOne_approx_of_roundCylinder_metric_jets
   have hε0 : 0 ≤ ε := (Real.sqrt_nonneg _).trans hs0
   obtain ⟨v, hv, hclose⟩ := exists_unit_bivectorDifferential_approx_of_metricDerivNorm
     g h F x B hB (restricted_height_gradient_unit U x) ε hε hs0
-  let T : EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3) :=
-    traceNormalizedCurvatureOperatorAt h x B - InnerProductSpace.rankOne ℝ v v
-  have hT : T.IsSymmetric :=
+  exact ⟨v, hv, norm_sub_rankOne_le_of_two_bounds
+    (traceNormalizedCurvatureOperatorAt h x B) v
+    (fun c => (mvfderiv IC F x (bivectorNormalAt x B c)) ^ 2) ε hε0
     (ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp
-      (traceNormalizedCurvatureOperatorAt_isSelfAdjoint h x B)).sub
-        (InnerProductSpace.isSymmetric_rankOne_self v)
-  have hquad (c : EuclideanSpace ℝ (Fin 3)) : |⟪T c, c⟫_ℝ| ≤ 7207 * ε * ‖c‖ ^ 2 := by
-    have hc := abs_traceNormalizedCurvatureOperatorAt_sub_height_sq_le U h x ε hε hsmall B hB c
-    change |⟪traceNormalizedCurvatureOperatorAt h x B c, c⟫_ℝ -
-      (mvfderiv IC F x (bivectorNormalAt x B c)) ^ 2| ≤ 7205 * ε * ‖c‖ ^ 2 at hc
-    exact abs_inner_sub_rankOne_le_of_two_bounds
-      (traceNormalizedCurvatureOperatorAt h x B) v c
-      ((mvfderiv IC F x (bivectorNormalAt x B c)) ^ 2) ε hc (hclose c)
-  have hnorm := opNorm_le_of_abs_inner_self_le T hT (7207 * ε)
-    (mul_nonneg (by norm_num) hε0) hquad
-  refine ⟨v, hv, ?_⟩
-  intro c
-  exact (T.le_opNorm c).trans (mul_le_mul_of_nonneg_right hnorm (norm_nonneg c))
+      (traceNormalizedCurvatureOperatorAt_isSelfAdjoint h x B))
+    (abs_traceNormalizedCurvatureOperatorAt_sub_height_sq_le U h x ε hε hsmall B hB)
+    hclose⟩
 
 end DifferentialGeometry.Geometry.Curvature

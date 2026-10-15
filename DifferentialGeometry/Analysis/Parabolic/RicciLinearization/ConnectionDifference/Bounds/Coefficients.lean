@@ -146,7 +146,7 @@ private theorem exists_uniformBound_riemannianFiberNormSq_linearizedRicciConnect
   set δm : ℝ := max δ₀ 0 with hδm_def
   have hδm_nn : 0 ≤ δm := le_max_right _ _
   have hδm_lt : δm < 1 := max_lt hδ₀ one_pos
-  have hqpos : (0 : ℝ) < 1 - δm := by linarith
+  have hqpos : (0 : ℝ) < 1 - δm := by linarith only [hδm_lt]
   obtain ⟨C₀, hC₀0, hpw⟩ :=
     connectionDifference_gFibreNorm_le_iteratedCovGrad_of_lt_one (I := I) (M := M) g₀ hδm_lt
   obtain ⟨Ccd, hCcd0, hcd⟩ :=
@@ -362,7 +362,7 @@ private theorem exists_uniformBound_riemannianFiberNormSq_linearizedRicciConnect
         rw [hMc1, hnn]
         have hkey : (0 : ℝ) ≤ 10 * (Module.finrank ℝ E : ℝ) ^ 2 * q * (C₀ * B - C₀ * G) :=
           mul_nonneg (mul_nonneg (by positivity) hq0) (sub_nonneg.mpr hCAB)
-        linarith [hkey]
+        linarith only [hkey]
       rw [hcomp]
       have h2 := abs_le.mp hb2
       exact sq_le_sq' h2.1 h2.2
@@ -426,7 +426,7 @@ private theorem exists_uniformBound_riemannianFiberNormSq_linearizedRicciConnect
         have hkey : (0 : ℝ) ≤ 12 * (Module.finrank ℝ E : ℝ) ^ 3 * q *
             (C₀ * B * (C₀ * B) - C₀ * G * (C₀ * G)) :=
           mul_nonneg (mul_nonneg (by positivity) hq0) (sub_nonneg.mpr hsq)
-        linarith [hkey]
+        linarith only [hkey]
       rw [hcomp]
       have h2 := abs_le.mp hb2
       exact sq_le_sq' h2.1 h2.2

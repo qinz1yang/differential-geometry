@@ -225,13 +225,24 @@ theorem hamiltonMOrigin_pullback_components_hasDerivWithinAt_of_ricci_ode
   apply hd.congr_deriv
   let R := (ricciEndAt (S.base.metric clock.time)
     (metricRicci (S.base.metric clock.time) x)).toContinuousLinearMap
+  have hR : R = ricciSharp (S.family.metric clock.time) x :=
+    ricciEndAt_metricRicci_eq_ricciSharp (S.base.metric clock.time) x
+  have hBv (i : Fin 2) : B (![a, b] i) = ι clock.time (v i) := by
+    fin_cases i <;> rfl
   have hjet (q : Fin 2) : HasDerivAt
       (fun s => oneTimeUhlenbeckVector (S.base.metric clock.time) clock.time s
-        (B (![a, b] q))) (R (B (![a, b] q))) clock.time := by
+        (B (![a, b] q)))
+      (ricciSharp (S.family.metric clock.time) x (ι clock.time (v q))) clock.time := by
+    rw [← hBv q, ← hR]
     convert (hasDerivAt_const clock.time (B (![a, b] q))).add
       (((hasDerivAt_id clock.time).sub_const clock.time).smul_const (R (B (![a, b] q)))) using 1 <;>
       (try simp only [zero_add, one_smul]); rfl
   have hjetT := hT.hasDerivAt.continuousMultilinearMap_apply hjet
+  have hjet0 : (fun q : Fin 2 => oneTimeUhlenbeckVector (S.base.metric clock.time)
+      clock.time clock.time (B (![a, b] q))) = fun q => ι clock.time (v q) := by
+    funext q
+    simp only [oneTimeUhlenbeckVector, sub_self, zero_smul, add_zero, hBv]
+  rw [hjet0] at hjetT
   have hm := (hamiltonMAt_hasDerivWithinAt_of_ricci_flow S hS clock ht x B hB a b).hasDerivAt
     (D.regular_mem_nhds ht)
   have hjetfun : (fun s => T s
@@ -278,11 +289,6 @@ theorem hamiltonMOrigin_pullback_components_hasDerivWithinAt_of_ricci_ode
   rw [htrace] at hlap
   change _ = _ + _ at hderiv
   rw [show clock.elapsed = clock.time - clock.origin from rfl, ← hlap] at hderiv
-  have hR : R = ricciSharp (S.family.metric clock.time) x :=
-    ricciEndAt_metricRicci_eq_ricciSharp (S.base.metric clock.time) x
-  have hBv (i : Fin 2) : B (![a, b] i) = ι clock.time (v i) := by
-    fin_cases i <;> rfl
-  simp only [oneTimeUhlenbeckVector, sub_self, zero_smul, add_zero, hR, hBv] at hderiv
   exact hderiv
 
 

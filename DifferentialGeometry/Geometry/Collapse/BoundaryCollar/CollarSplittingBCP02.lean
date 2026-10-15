@@ -917,17 +917,23 @@ theorem CuspEmbedding.bcp02 [ConnectedSpace W.Carrier] (e : CuspEmbedding W g K 
   have hγ0 : 0 < γ := hβ.trans hβγ
   have hq₀ : q₀ ∈ cuspDomain := cusp_mem_cuspDomain_of_le (by norm_num [cuspDepth]) hz98
   have hηz₀ := (hb q₀ hq₀ hz2 hz98).1
-  set z₀ : ℝ := q₀.2.val 0 with hz₀
-  set p₀ : W.Carrier := e.toFun q₀ with hp₀
+  let z₀ : ℝ := q₀.2.val 0
+  let p₀ : W.Carrier := e.toFun q₀
   have hz4 : 4 < z₀ := by linarith only [(abs_lt.mp hηz₀).2, hη5, hεβ, hε1]
   have hz96 : z₀ < 96 := by linarith only [(abs_lt.mp hηz₀).1, hη95, hε1]
-  set R₁ : ℝ := β⁻¹ + β + L with hR₁
-  have hR₁0 : 0 < R₁ := by positivity
-  set ρ₁ : ℝ := r * R₁ with hρ₁
+  let R₁ : ℝ := β⁻¹ + β + L
+  have hR₁0 : 0 < R₁ :=
+    add_pos_of_pos_of_nonneg (add_pos (inv_pos.mpr hβ) hβ) hL
+  have hR1 : 1 ≤ R₁ := by linarith only [hinvβ, hβ, hL]
+  let ρ₁ : ℝ := r * R₁
   have hρ0 : 0 < ρ₁ := mul_pos hr hR₁0
-  have hb1 : β ^ 2 < 1 := by nlinarith only [hβ, hβ1]
+  have hb2 : β ^ 2 < β := by
+    calc β ^ 2 = β * β := pow_two β
+      _ < 1 * β := mul_lt_mul_of_pos_right hβ1 hβ
+      _ = β := one_mul β
+  have hb1 : β ^ 2 < 1 := hb2.trans hβ1
   have hρ1 : ρ₁ ≤ 1 / 1000 := le_trans hρ (by linarith only [hb1])
-  set ε' : ℝ := ε * (1 - δ)⁻¹ with hε'
+  let ε' : ℝ := ε * (1 - δ)⁻¹
   have hε'40 : ε' ≤ β ^ 2 / 40 := le_trans hε'b (by linarith only [sq_nonneg β])
   have hΔ := e.bcp02_slab_derivative hη (fun p hp h2 h98 => (hb p hp h2 h98).2.1) hz4 hz96 hρ1
   have hinv : ∀ p ∈ cuspDomain, invFunOn e.toFun cuspDomain (e.toFun p) = p :=
@@ -940,7 +946,7 @@ theorem CuspEmbedding.bcp02 [ConnectedSpace W.Carrier] (e : CuspEmbedding W g K 
       riemannianEDistOf g p₀ y < ENNReal.ofReal (Real.sqrt (1 - δ) * (4 * ρ₁ / 2)) := by
     intro y hy
     have hle : (riemannianEDistOf g y p₀).toReal ≤ ρ₁ := by
-      rw [hρ₁]
+      change (riemannianEDistOf g y p₀).toReal ≤ r * R₁
       have := (inv_mul_le_iff₀ hr).mp hy
       linarith only [this]
     rw [riemannianEDistOf_comm, ← ENNReal.ofReal_toReal (riemannianEDistOf_ne_top g _ _)]
@@ -956,9 +962,6 @@ theorem CuspEmbedding.bcp02 [ConnectedSpace W.Carrier] (e : CuspEmbedding W g K 
         ε' * (riemannianEDistOf g x x').toReal := fun x x' hx hx' =>
     e.abs_sub_le_mul_of_mvfderiv_le (f := fun y => η y - (invFunOn e.toFun cuspDomain y).2.val 0)
       hup16 hδ34 hε'0 hΔ (hball x hx) (hball x' hx')
-  have hp₀R : r⁻¹ * (riemannianEDistOf g p₀ p₀).toReal ≤ R₁ := by
-    rw [riemannianEDistOf_self, ENNReal.toReal_zero, mul_zero]
-    exact hR₁0.le
   -- BCP02.b with the buffer
   have hbuf := fun x x' (hx : r⁻¹ * (riemannianEDistOf g x p₀).toReal ≤ R₁)
       (hx' : r⁻¹ * (riemannianEDistOf g x' p₀).toReal ≤ R₁) =>
@@ -969,7 +972,6 @@ theorem CuspEmbedding.bcp02 [ConnectedSpace W.Carrier] (e : CuspEmbedding W g K 
       |(η x - η p₀) / r - (η x' - η p₀) / r| ≤
         (1 + γ / 2) * (r⁻¹ * (riemannianEDistOf g x x').toReal) := by
     intro x x' hx hx'
-    have hR1 : 1 ≤ R₁ := by linarith only [hinvβ, hβ, hL]
     obtain ⟨-, hup⟩ := hbuf x x' (hx.le.trans hR1) (hx'.le.trans hR1)
     have habs := Real.abs_le_sqrt (le_add_of_nonneg_right (sq_nonneg (r⁻¹ *
       Real.exp (-z₀ / 2) * (riemannianEDistOf e.cusp.torusMetric (invFunOn e.toFun cuspDomain x).1
@@ -977,15 +979,16 @@ theorem CuspEmbedding.bcp02 [ConnectedSpace W.Carrier] (e : CuspEmbedding W g K 
       ((η x - η p₀) / r - (η x' - η p₀) / r) ^ 2 ≤ _)
     have hd0 : 0 ≤ r⁻¹ * (riemannianEDistOf g x x').toReal :=
       mul_nonneg (inv_pos.mpr hr).le ENNReal.toReal_nonneg
-    have hβγ' : β ^ 2 / 20 ≤ γ / 2 := by nlinarith only [hβ, hβ1, hβγ]
+    have hβγ' : β ^ 2 / 20 ≤ γ / 2 := by linarith only [hb2, hβγ, hβ]
     calc _ ≤ _ := habs
       _ ≤ (1 + β ^ 2 / 20) * (r⁻¹ * (riemannianEDistOf g x x').toReal) := hup
-      _ ≤ (1 + γ / 2) * (r⁻¹ * (riemannianEDistOf g x x').toReal) := by gcongr
+      _ ≤ (1 + γ / 2) * (r⁻¹ * (riemannianEDistOf g x x').toReal) :=
+        mul_le_mul_of_nonneg_right (add_le_add le_rfl hβγ') hd0
   refine ⟨?_, hbuf, hlip, ?_, ?_, ?_⟩
   · -- BCP02.a: the splitting
     have hc : 0 < r⁻¹ * Real.exp (-z₀ / 2) := mul_pos (inv_pos.mpr hr) (Real.exp_pos _)
     have hinv₀ : invFunOn e.toFun cuspDomain p₀ = q₀ := hinv q₀ hq₀
-    have hRle : β⁻¹ + β ≤ R₁ := by linarith only [hL]
+    have hRle : β⁻¹ + β ≤ R₁ := le_add_of_nonneg_right hL
     refine @hasEuclideanSplitting_of_coordinate_bounds W.Carrier
       ((inducedMetricSpace g).rescale r⁻¹ (inv_pos.mpr hr)) p₀ β (β ^ 2 / 20)
       (r⁻¹ * Real.exp (-z₀ / 2)) hβ hβ1 (by positivity) (by linarith only [hb1]) ?_ Torus
@@ -993,7 +996,10 @@ theorem CuspEmbedding.bcp02 [ConnectedSpace W.Carrier] (e : CuspEmbedding W g K 
       (fun t t' => (riemannianEDistOf e.cusp.torusMetric t t').toReal) (by simp) ?_ ?_ Torus
       ((inducedMetricSpace e.cusp.torusMetric).rescale _ hc) id surjective_id (fun _ _ => rfl)
     · have hinvβ' : β * β⁻¹ = 1 := mul_inv_cancel₀ hβ.ne'
-      have h3 : β ^ 3 < β := by nlinarith only [hβ, hβ1, hb1]
+      have h3 : β ^ 3 < β := by
+        calc β ^ 3 = β ^ 2 * β := pow_succ β 2
+          _ < 1 * β := mul_lt_mul_of_pos_right hb1 hβ
+          _ = β := one_mul β
       calc 2 * (β ^ 2 / 20) * (β⁻¹ + β) = β / 10 * (β * β⁻¹) + β ^ 3 / 10 := by ring
         _ = β / 10 + β ^ 3 / 10 := by rw [hinvβ', mul_one]
         _ < β / 4 := by linarith only [h3, hβ]
@@ -1013,16 +1019,16 @@ theorem CuspEmbedding.bcp02 [ConnectedSpace W.Carrier] (e : CuspEmbedding W g K 
       hband hspeed
   · -- the image clause
     exact e.bcp02_image hq₀ hγ0 hγ1 hr hrγ hδ0 hδγ hz4 hz96 hε'0.le hε'γ
-      (by linarith only [hinvβ, hβ, hL]) hΔlip
+      hR1 hΔlip
   · intro x hx
     have h := hlip x p₀ hx (by
       rw [riemannianEDistOf_self, ENNReal.toReal_zero, mul_zero]
       exact zero_lt_one)
     rw [sub_self, zero_div, sub_zero] at h
-    have hd0 : 0 ≤ r⁻¹ * (riemannianEDistOf g x p₀).toReal :=
-      mul_nonneg (inv_pos.mpr hr).le ENNReal.toReal_nonneg
-    have : (1 + γ / 2) * (r⁻¹ * (riemannianEDistOf g x p₀).toReal) < 1 + γ := by
-      nlinarith only [hd0, hx, hγ0]
-    linarith only [h, this]
+    have hfactor : 0 < 1 + γ / 2 := by linarith only [hγ0]
+    calc |(η x - η p₀) / r|
+        ≤ (1 + γ / 2) * (r⁻¹ * (riemannianEDistOf g x p₀).toReal) := h
+      _ < (1 + γ / 2) * 1 := mul_lt_mul_of_pos_left hx hfactor
+      _ < 1 + γ := by linarith only [hγ0]
 
 end DifferentialGeometry.Geometry.Collapse

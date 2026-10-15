@@ -225,13 +225,13 @@ theorem false_of_selection_eventSlab_lateHI_closed_Cg_dec_P6R8 {η₁ : ℝ}
   have hpar : ∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1) ∧ (n : ℝ) + 1 ≤ D n ∧
       D n ≤ (p n).modelRadius ∧ n + 2 ≤ (p n).modelOrder ∧
       (1 : ℝ) / ((n : ℝ) + 1) ≤ 1 / ((n : ℝ) + 1) :=
-    fun n => ⟨hacc n, hDn n, by rw [hD n]; exact hrad n, hord n, le_rfl⟩
+    fun n => ⟨hacc n, hDn n, (hD n).trans_le (hrad n), hord n, le_rfl⟩
   have hscale : ∀ (n : ℕ) (i : Fin ((K n).prefixAt (j n).castSucc).eventCount) hi b,
       ((n : ℝ) + 1) * qcan n ≤
         (((K n).prefixLateRecords_P6N (j n).castSucc (recordsK n) i hi).static b).neck.scale :=
-    fun n i hi b => by
-      rw [hqc n]
-      exact hscaleK n (Fin.castLE (Nat.le_of_lt_succ (j n).castSucc.isLt) i) hi b
+    fun n i hi b =>
+      (congrArg (fun q : ℝ => ((n : ℝ) + 1) * q) (hqc n)).trans_le
+        (hscaleK n (Fin.castLE (Nat.le_of_lt_succ (j n).castSucc.isLt) i) hi b)
   have hslab' : ∀ n, (K n).EventSlabsDerivative Ctime (qcan n) (Fin.last (K n).eventCount) :=
     fun n => RetainedCoreHistory.eventSlabsDerivative_mono_P6D (hslabK n) (hQq n)
   have hq0 (n : ℕ) : 0 < qcan n := by
@@ -249,9 +249,8 @@ theorem false_of_selection_eventSlab_lateHI_closed_Cg_dec_P6R8 {η₁ : ℝ}
       mul_nonneg Ctime.coe_nonneg (sq_nonneg _)
     linarith only [h, h0]
   have hqR' : ∀ n, qcan n <
-      ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) := fun n => by
-    rw [hqc n]
-    exact hqR n
+      ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) :=
+    fun n => (hqc n).trans_lt (hqR n)
   have hnot := fun n => (K n).not_capWindowPoint_prefix_of_late_P6N (j n).castSucc (recordsK n)
     (yG n) (hnotK n)
   have hnot' : ∀ n, ¬ ∃ (i : Fin ((K n).prefixAt (j n).castSucc).eventCount)
@@ -308,7 +307,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_Cg_dec_P6R8 {η₁ : ℝ}
     hkappa
   have hρ : Tendsto (fun n => ρnc n *
       Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))) atTop atTop :=
-    hradii.congr fun n => by rw [hRn n]
+    hradii.congr fun n => congrArg (fun q : ℝ => ρnc n * Real.sqrt q) (hRn n)
   have hW := hW_of_selection_Cg_P6M3 hjt htj σ hσ y yG hyG R hRpos hRn Tn aSeed haT hsT has pT
     seedTrace L hL hgood
   have hgrad := hgrad_of_selection_Cg_P6M3 hC20 hjt htj σ hσ y yG hyG R hRpos hRn Tn aSeed haT hsT
@@ -321,8 +320,8 @@ theorem false_of_selection_eventSlab_lateHI_closed_Cg_dec_P6R8 {η₁ : ℝ}
     rw [hRn n] at h4 ⊢
     linarith only [h1, h4]
   have hqC : ∀ n, Cg * R n ≤
-      Cg * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) := fun n => by
-    rw [hRn n]
+      Cg * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) :=
+    fun n => (congrArg (fun q : ℝ => Cg * q) (hRn n)).le
   have hanchor0 := RetainedCoreHistory.hanchor0_lateW_P6LT
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming)

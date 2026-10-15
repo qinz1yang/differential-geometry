@@ -302,7 +302,8 @@ def FinalKernelExpCT_P6FC : Prop :=
 
 /-- **桥 CT ⇒ T（exp 形，PROVED，`_P6FC`）**。 -/
 theorem finalKernelExpT_of_CT_P6FC (h : FinalKernelExpCT_P6FC.{u}) : FinalKernelExpT_P6KT.{u} :=
-  fun ε hε h11 hW hX hN hc => finalBodyT_of_CT_P6FC (h ε hε h11 hW hX hN hc)
+  fun ε hε h11 hW hX hN hc =>
+    @finalBodyT_of_CT_P6FC.{u} ε (p6CoarseC_C11GT6.{u} ε) (h ε hε h11 hW hX hN hc)
 
 /-- **Dec 形条件 final kernel（`_P6FC`）**：`FinalKernelDecT_P6KT2` 逐字，唯一差异同
 `FinalBodyCT_P6FC`（`hdistQ` → `hdistC`）。 -/

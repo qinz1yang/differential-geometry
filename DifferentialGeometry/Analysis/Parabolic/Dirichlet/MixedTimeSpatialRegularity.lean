@@ -162,6 +162,19 @@ private theorem normalize_source {ι : Type*} [Fintype ι]
     Finset.sum_mul, mul_assoc, inv_mul_cancel_left₀ hr]
   simp only [add_assoc]
 
+private theorem normalize_source_sum {ι : Type*} [Fintype ι]
+    (r s u c : ℝ) (a d h : ι → ι → ℝ) (b v : ι → ℝ)
+    (hr : r ≠ 0) (hc : r⁻¹ * s = c) :
+    r⁻¹ * ((∑ i, ∑ j, (a i j * h i j + d i j * v i)) +
+      (∑ i, r * b i * v i) + s * u) =
+    ∑ i : (ι × ι) ⊕ (ι ⊕ Unit),
+      (Sum.elim (fun ij => r⁻¹ * a ij.1 ij.2)
+        (Sum.elim (fun i => (∑ j, r⁻¹ * d i j) + b i) (fun _ => c))) i *
+      (Sum.elim (fun ij => h ij.1 ij.2) (Sum.elim v (fun _ => u))) i := by
+  rw [normalize_source _ _ _ _ _ _ _ _ hr, hc]
+  simp only [Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr,
+    Fintype.sum_prod_type, Fintype.sum_unique, add_assoc]
+
 theorem IsWeakEvolutionSolution.exists_spatial_weak_derivative_time_derivative
     {q : SmoothRiemannianMetric I_hs M}
     {D : RealTimeInterval}
@@ -333,26 +346,25 @@ theorem IsWeakEvolutionSolution.exists_spatial_weak_derivative_time_derivative
         ((image_mono interior_subset) (hΩ₀W (subset_closure hpm.2)))).ne'
     have hcancel := Laplacian.MetricExtension.densityOnEuclid_inv_mul_trace_sub_fderiv_time
       hG (hreg hpm.1) α (hΩ₀W (subset_closure hpm.2)) (a p.1)
-    change R p = ∑ i : (Fin (Module.finrank ℝ EuN) × Fin (Module.finrank ℝ EuN)) ⊕
-      (Fin (Module.finrank ℝ EuN) ⊕ Unit), B i p * Y i p
-    rw [Fintype.sum_sum_type, Fintype.sum_sum_type]
-    change R p = (∑ ij : Fin (Module.finrank ℝ EuN) × Fin (Module.finrank ℝ EuN),
-        P ij.1 ij.2 p * H ij.1 ij.2 p) +
-      ((∑ i, Q i p * V₀ i p) + ∑ _ : Unit, -a p.1 * U₀ p)
-    have hunit : (∑ _ : Unit, -a p.1 * U₀ p) = -a p.1 * U₀ p := by simp
-    rw [Fintype.sum_prod_type, hunit, hu]
-    simp_rw [hpv]
-    rw [hp]
-    change (ρ p)⁻¹ * ((∑ i, ∑ j, (A i j p * H i j p +
-      fderiv ℝ (fun z => A i j (p.1,z)) p.2 (EuclideanSpace.single j 1) * V i p)) +
-      (∑ i, ρ p * Integral.DivergenceTheorem.chartCoeffOnE (I := I_hs) α (X p.1) i
-        ((toEuclidean (E := EuN)).symm p.2) * V i p) +
+    have hsum := normalize_source_sum (ρ p)
       (ρ p * ((1/2 : ℝ) * traceTimeDerivMetric (I := I_hs) G.metric p.1
         ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm p.2)) - a p.1) -
-        fderiv ℝ ρ p (1,0)) * U p) = _
-    rw [normalize_source _ _ _ _ _ _ _ _ hρne]
-    rw [hcancel]
-    simp only [P, Q, add_assoc]
+        fderiv ℝ ρ p (1,0)) (U p) (-a p.1)
+      (fun i j => A i j p)
+      (fun i j => fderiv ℝ (fun z => A i j (p.1,z)) p.2 (EuclideanSpace.single j 1))
+      (fun i j => H i j p)
+      (fun i => Integral.DivergenceTheorem.chartCoeffOnE (I := I_hs) α (X p.1) i
+        ((toEuclidean (E := EuN)).symm p.2))
+      (fun i => V i p) hρne hcancel
+    refine hp.trans (hsum.trans ?_)
+    apply Finset.sum_congr rfl
+    intro i _
+    rcases i with ⟨i,j⟩ | (i | i)
+    · rfl
+    · change Q i p * V i p = Q i p * V₀ i p
+      rw [hpv i]
+    · change -a p.1 * U p = -a p.1 * U₀ p
+      rw [hu]
   obtain ⟨DR, hDR, _, _, hW1, hnorm⟩ :=
     exists_lp_spatial_weak_partials_of_ae_eq_finite_sum hΩ₀ R Y DY B hB hDB hBs hY hRsum
   exact ⟨DR, hDR, hW1, hnorm⟩

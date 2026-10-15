@@ -157,17 +157,26 @@ theorem DifferentialGeometry.Geometry.chartLeadingPlaneProjection_root_lower_ter
   let ε := min ε0 1
   let U := B * (CJ * KR + KR + 2)
   let C := 2 * U + 2 * (m : ℝ) * CK + 1
-  have hU : 0 < U := by dsimp [U]; positivity
-  have hC : 0 < C := by dsimp [C]; positivity
+  have hU : 0 < U :=
+    mul_pos hB (add_pos (add_pos (mul_pos hCJ hKR) hKR) (by norm_num))
+  have hC : 0 < C :=
+    add_pos_of_nonneg_of_pos
+      (add_nonneg (mul_nonneg (by norm_num) hU.le)
+        (mul_nonneg (mul_nonneg (by norm_num) (Nat.cast_nonneg (α := ℝ) m)) hCK.le))
+      zero_lt_one
   have hUC : U ≤ C := by
-    dsimp [C]
-    nlinarith only [hU, mul_nonneg (Nat.cast_nonneg (α := ℝ) m) hCK.le]
+    calc
+      U ≤ U + U := le_add_of_nonneg_right hU.le
+      _ = 2 * U := (two_mul U).symm
+      _ ≤ 2 * U + 2 * (m : ℝ) * CK := le_add_of_nonneg_right
+        (mul_nonneg (mul_nonneg (by norm_num) (Nat.cast_nonneg (α := ℝ) m)) hCK.le)
+      _ ≤ C := le_add_of_nonneg_right zero_le_one
   have hUb : B * (CJ * KR + 1) ≤ U := by
     dsimp [U]
-    nlinarith only [hB, mul_nonneg hB.le hKR.le]
+    exact mul_le_mul_of_nonneg_left (by linarith only [hKR]) hB.le
   have hUc : B * (KR + 1) ≤ U := by
     dsimp [U]
-    nlinarith only [hB, mul_nonneg hB.le (mul_nonneg hCJ.le hKR.le)]
+    exact mul_le_mul_of_nonneg_left (by linarith only [mul_pos hCJ hKR]) hB.le
   have hm0 : m ≠ 0 := Nat.ne_of_gt (lt_of_lt_of_le Nat.zero_lt_one hm)
   refine ⟨ε, C, lt_min hε0 zero_lt_one, min_le_right _ _, hC, ?_⟩
   intro ζ hζ
@@ -203,7 +212,8 @@ theorem DifferentialGeometry.Geometry.chartLeadingPlaneProjection_root_lower_ter
     calc
       _ ≤ ‖w‖ ^ m * (KR * (‖w‖ ^ m)⁻¹) :=
         mul_le_mul_of_nonneg_left hh (pow_nonneg hr.le m)
-      _ = KR := by field_simp [ne_of_gt hr]
+      _ = KR := by
+        rw [mul_left_comm, mul_inv_cancel₀ (pow_ne_zero m (ne_of_gt hr)), mul_one]
   have hpowr : ‖w‖ ^ m ≤ ‖w‖ := by
     simpa only [pow_one] using pow_le_pow_of_le_one hr.le hr1 hm
   have hpow1 : ‖w‖ ^ m ≤ 1 := hpowr.trans hr1
@@ -218,9 +228,12 @@ theorem DifferentialGeometry.Geometry.chartLeadingPlaneProjection_root_lower_ter
         (ContinuousLinearMap.inr ℝ ℝ (ℂ →L[ℝ] ℝ))‖ ≤
         B * (CJ * ‖w‖ * ‖T2 ζ w‖ + 1) := by
     have hh := (hΦ _ (hq t ht)).2.2 (T2 ζ w)
+    dsimp only [PhiRoot]
+    generalize hF : Phi (T2 ζ w) = F at hh ⊢
     refine ⟨?_, hh.2.1, ?_⟩
-    · exact ContDiffAt.comp (f := fun j : Jet => ((P w, j.1), j.2))
-        (g := Phi (T2 ζ w)) (J ζ w t) hh.1 (by fun_prop)
+    · simpa only [Function.comp_def] using
+        (ContDiffAt.comp (f := fun j : Jet => ((P w, j.1), j.2))
+          (g := F) (J ζ w t) hh.1 (by fun_prop))
     · have hnorm := mul_le_mul_of_nonneg_right
         (hwm.2.2.2 ζ hζ t ht) (norm_nonneg (T2 ζ w))
       exact hh.2.2.trans (mul_le_mul_of_nonneg_left

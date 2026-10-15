@@ -103,131 +103,124 @@ theorem secondOrderInterp_lpFiberJet_fin_rs
   have hcc : Continuous c :=
     continuous_riemannianFiberNormSq_section (I := I) (M := M) g r (m + 1 + 1)
       (covGrad (I := I) (M := M) g r (m + 1) (covGrad (I := I) (M := M) g r m w))
-  rcases lt_or_ge (i + 1) k with hreg | hreg
-  · have hiR : (0 : ℝ) < (i : ℝ) := by exact_mod_cast hi1
-    have hi1R : (0 : ℝ) < (i : ℝ) + 1 := add_pos_of_nonneg_of_pos (Nat.cast_nonneg i) one_pos
-    have hi2R : (0 : ℝ) < (i : ℝ) + 2 := add_pos_of_nonneg_of_pos (Nat.cast_nonneg i) (by norm_num)
-    set p : ℝ := (k : ℝ) / (i + 1) with hp_def
-    have hp1 : 1 < p := by
-      rw [hp_def, lt_div_iff₀ hi1R, one_mul]; exact_mod_cast hreg
-    have hp0 : 0 < p := lt_trans one_pos hp1
-    have hp1m : 0 < p - 1 := by linarith
-    set α : ℝ := 2 * (k : ℝ) / i with hα_def
-    set β : ℝ := (k : ℝ) / ((k : ℝ) - ((i : ℝ) + 1)) with hβ_def
-    set γ : ℝ := 2 * (k : ℝ) / (i + 2) with hγ_def
-    have hkmi : 0 < (k : ℝ) - ((i : ℝ) + 1) := by
-      have : ((i : ℝ) + 1) < (k : ℝ) := by exact_mod_cast hreg
-      linarith
-    have hα0 : 0 < α := by rw [hα_def]; exact div_pos (mul_pos (by norm_num) hkR) hiR
-    have hβ0 : 0 < β := by rw [hβ_def]; exact div_pos hkR hkmi
-    have hγ0 : 0 < γ := by rw [hγ_def]; exact div_pos (mul_pos (by norm_num) hkR) hi2R
-    have hbalance : α⁻¹ + β⁻¹ + γ⁻¹ = 1 := by
-      rw [hα_def, hβ_def, hγ_def]
-      rw [inv_div, inv_div, inv_div]
-      field_simp
-      ring
-    set f₁ : M → ℝ := fun x => a x ^ (1 / 2 : ℝ) with hf₁_def
-    set f₂ : M → ℝ := fun x => b x ^ (p - 1) with hf₂_def
-    set f₃ : M → ℝ := fun x => c x ^ (1 / 2 : ℝ) with hf₃_def
-    have hf₁c : Continuous f₁ := hac.rpow_const (fun _ => Or.inr (by norm_num))
-    have hf₂c : Continuous f₂ := hbc.rpow_const (fun _ => Or.inr (le_of_lt hp1m))
-    have hf₃c : Continuous f₃ := hcc.rpow_const (fun _ => Or.inr (by norm_num))
-    have hf₁0 : ∀ x, 0 ≤ f₁ x := fun x => Real.rpow_nonneg (ha0 x) _
-    have hf₂0 : ∀ x, 0 ≤ f₂ x := fun x => Real.rpow_nonneg (hb0 x) _
-    have hf₃0 : ∀ x, 0 ≤ f₃ x := fun x => Real.rpow_nonneg (hc0 x) _
-    have hHolder := real_holder_three_nonneg (I := I) (M := M) g f₁ f₂ f₃
-      hf₁c hf₂c hf₃c hf₁0 hf₂0 hf₃0 hα0 hβ0 hγ0 hbalance
-    have hαexp : (1 / 2 : ℝ) * α = (k : ℝ) / i := by
-      rw [hα_def]; field_simp
-    have he1 : ∀ x, f₁ x ^ α = a x ^ ((k : ℝ) / i) := by
-      intro x; rw [hf₁_def, ← Real.rpow_mul (ha0 x), hαexp]
-    have hγexp : (1 / 2 : ℝ) * γ = (k : ℝ) / (i + 2) := by
-      rw [hγ_def]; field_simp
-    have he3 : ∀ x, f₃ x ^ γ = c x ^ ((k : ℝ) / (i + 2)) := by
-      intro x; rw [hf₃_def, ← Real.rpow_mul (hc0 x), hγexp]
-    have hβexp : (p - 1) * β = p := by
-      have hpm1 : p - 1 = ((k : ℝ) - ((i : ℝ) + 1)) / ((i : ℝ) + 1) := by
-        rw [hp_def, div_sub_one (ne_of_gt hi1R)]
-      rw [hpm1, hβ_def, hp_def, div_mul_div_comm, mul_comm ((k : ℝ) - ((i : ℝ) + 1)) (k : ℝ),
-        mul_div_mul_right _ _ (ne_of_gt hkmi)]
-    have he2 : ∀ x, f₂ x ^ β = b x ^ p := by
-      intro x; rw [hf₂_def, ← Real.rpow_mul (hb0 x), hβexp]
-    rw [MeasureTheory.integral_congr_ae (MeasureTheory.ae_of_all _ he1),
-        MeasureTheory.integral_congr_ae (MeasureTheory.ae_of_all _ he2),
-        MeasureTheory.integral_congr_ae (MeasureTheory.ae_of_all _ he3)] at hHolder
-    have hprod_pt : ∀ x, a x ^ (1 / 2 : ℝ) * b x ^ (p - 1) * c x ^ (1 / 2 : ℝ)
-        = f₁ x * f₂ x * f₃ x := fun x => by rw [hf₁_def, hf₂_def, hf₃_def]
-    have hIBP := weightedCovIBP_lpFiberJet_fin_rs (I := I) (M := M) g k m i r _hk hi1 hreg w
-    rw [show (∫ x, (riemannianFiberNormSq (I := I) (M := M) g r m x (w.toSection x)) ^ (1 / 2 : ℝ) *
-              (riemannianFiberNormSq (I := I) (M := M) g r (m + 1) x
-                ((covGrad (I := I) (M := M) g r m w).toSection x)) ^ ((k : ℝ) / (i + 1) - 1) *
-              (riemannianFiberNormSq (I := I) (M := M) g r (m + 1 + 1) x
-                ((covGrad (I := I) (M := M) g r (m + 1)
-                  (covGrad (I := I) (M := M) g r m w)).toSection x)) ^ (1 / 2 : ℝ) ∂μ)
-            = ∫ x, f₁ x * f₂ x * f₃ x ∂μ from by
-        refine MeasureTheory.integral_congr_ae (MeasureTheory.ae_of_all _ (fun x => ?_))
-        rw [hf₁_def, hf₂_def, hf₃_def, ha_def, hb_def, hc_def, hp_def]] at hIBP
-    set Ia : ℝ := ∫ x, a x ^ ((k : ℝ) / i) ∂μ with hIa_def
-    set Ib : ℝ := ∫ x, b x ^ p ∂μ with hIb_def
-    set Ic : ℝ := ∫ x, c x ^ ((k : ℝ) / (i + 2)) ∂μ with hIc_def
-    have hIa_nn : 0 ≤ Ia := MeasureTheory.integral_nonneg (fun x => Real.rpow_nonneg (ha0 x) _)
-    have hIb_nn : 0 ≤ Ib := MeasureTheory.integral_nonneg (fun x => Real.rpow_nonneg (hb0 x) _)
-    have hIc_nn : 0 ≤ Ic := MeasureTheory.integral_nonneg (fun x => Real.rpow_nonneg (hc0 x) _)
-    set Aw : ℝ := Ia ^ ((i : ℝ) / (2 * k)) with hAw_def
-    set C : ℝ := Ic ^ (((i : ℝ) + 2) / (2 * k)) with hC_def
-    have hAw_nn : 0 ≤ Aw := Real.rpow_nonneg hIa_nn _
-    have hC_nn : 0 ≤ C := Real.rpow_nonneg hIc_nn _
-    have hinvα : (1 : ℝ) / α = (i : ℝ) / (2 * k) := by rw [hα_def]; rw [one_div_div]
-    have hinvγ : (1 : ℝ) / γ = ((i : ℝ) + 2) / (2 * k) := by rw [hγ_def]; rw [one_div_div]
-    set D : ℝ := 2 * (p - 1) + Real.sqrt (Module.finrank ℝ E : ℝ) with hD_def
-    have hsqrt_nn : (0 : ℝ) ≤ Real.sqrt (Module.finrank ℝ E : ℝ) := Real.sqrt_nonneg _
-    have hIb_bound : Ib ≤ D * (Aw * (Ib ^ (1 / β) * C)) := by
-      have hcoef_nn : 0 ≤ D := by
-        rw [hD_def]; exact real_two_mul_add_nonneg hp1m.le hsqrt_nn
-      have hstep : Ib ≤ D * (∫ x, f₁ x * f₂ x * f₃ x ∂μ) := hIBP
-      refine le_trans hstep ?_
-      apply mul_le_mul_of_nonneg_left _ hcoef_nn
-      rw [hinvα, hinvγ] at hHolder
-      rw [hAw_def, hC_def]
-      exact hHolder
-    have hinvp : (1 : ℝ) / p = ((i : ℝ) + 1) / k := by
-      rw [hp_def, one_div_div]
-    have hinvβ : (1 : ℝ) / β = ((k : ℝ) - ((i : ℝ) + 1)) / k := by
-      rw [hβ_def, one_div_div]
-    have hsum_pβ : (1 : ℝ) / p + 1 / β = 1 := by
-      rw [hinvp, hinvβ, ← add_div]
-      rw [show ((i : ℝ) + 1) + ((k : ℝ) - ((i : ℝ) + 1)) = (k : ℝ) from by ring,
-        div_self (ne_of_gt hkR)]
-    have hLHS_sq : (Ib ^ (((i : ℝ) + 1) / (2 * k))) ^ 2 = Ib ^ ((1 : ℝ) / p) := by
-      have hexp : ((i : ℝ) + 1) / (2 * k) * ((2 : ℕ) : ℝ) = (1 : ℝ) / p := by
-        rw [hinvp]; push_cast; ring
-      rw [← Real.rpow_natCast (Ib ^ (((i : ℝ) + 1) / (2 * k))) 2, ← Real.rpow_mul hIb_nn, hexp]
-    have hcoef_le : D ≤ K' := by
-      have hp_le_k : p ≤ (k : ℝ) := by
-        rw [hp_def, div_le_iff₀ hi1R]
-        exact real_le_mul_add_one hkR.le hiR.le
-      have hDk : D ≤ 2 * ((k : ℝ) - 1) + Real.sqrt (Module.finrank ℝ E : ℝ) := by
-        rw [hD_def]; linarith
-      rw [hK'def, gnStepConst]
-      exact le_trans hDk (le_max_left _ _)
-    rw [hLHS_sq]
-    rcases eq_or_lt_of_le hIb_nn with hIb0 | hIbpos
-    · rw [← hIb0, Real.zero_rpow (by rw [hinvp]; exact ne_of_gt (div_pos hi1R hkR))]
-      exact mul_nonneg (mul_nonneg hK'_nn hAw_nn) hC_nn
-    · have hIbβ_pos : 0 < Ib ^ (1 / β) := Real.rpow_pos_of_pos hIbpos _
-      have hIb_split : Ib = Ib ^ ((1 : ℝ) / p) * Ib ^ (1 / β) := by
-        rw [← Real.rpow_add hIbpos, hsum_pβ, Real.rpow_one]
-      have hkey : Ib ^ ((1 : ℝ) / p) * Ib ^ (1 / β) ≤ (D * (Aw * C)) * Ib ^ (1 / β) := by
-        rw [← hIb_split]
-        calc Ib ≤ D * (Aw * (Ib ^ (1 / β) * C)) := hIb_bound
-          _ = (D * (Aw * C)) * Ib ^ (1 / β) := by ring
-      have hcancel : Ib ^ ((1 : ℝ) / p) ≤ D * (Aw * C) :=
-        le_of_mul_le_mul_right hkey hIbβ_pos
-      calc Ib ^ ((1 : ℝ) / p) ≤ D * (Aw * C) := hcancel
-        _ ≤ K' * (Aw * C) := by
-            apply mul_le_mul_of_nonneg_right hcoef_le (mul_nonneg hAw_nn hC_nn)
-        _ = K' * Aw * C := by ring
-  · exfalso; omega
+  have hreg : i + 1 < k := hreg_lt
+  have hiR : (0 : ℝ) < (i : ℝ) := by exact_mod_cast hi1
+  have hi1R : (0 : ℝ) < (i : ℝ) + 1 := add_pos_of_nonneg_of_pos (Nat.cast_nonneg i) one_pos
+  have hi2R : (0 : ℝ) < (i : ℝ) + 2 := add_pos_of_nonneg_of_pos (Nat.cast_nonneg i) (by norm_num)
+  set p : ℝ := (k : ℝ) / (i + 1) with hp_def
+  have hp1 : 1 < p := by
+    rw [hp_def, lt_div_iff₀ hi1R, one_mul]; exact_mod_cast hreg
+  have hp0 : 0 < p := lt_trans one_pos hp1
+  have hp1m : 0 < p - 1 := sub_pos.mpr hp1
+  set α : ℝ := 2 * (k : ℝ) / i with hα_def
+  set β : ℝ := (k : ℝ) / ((k : ℝ) - ((i : ℝ) + 1)) with hβ_def
+  set γ : ℝ := 2 * (k : ℝ) / (i + 2) with hγ_def
+  have hkmi : 0 < (k : ℝ) - ((i : ℝ) + 1) := by
+    have : ((i : ℝ) + 1) < (k : ℝ) := by exact_mod_cast hreg
+    exact sub_pos.mpr this
+  have hα0 : 0 < α := by rw [hα_def]; exact div_pos (mul_pos (by norm_num) hkR) hiR
+  have hβ0 : 0 < β := by rw [hβ_def]; exact div_pos hkR hkmi
+  have hγ0 : 0 < γ := by rw [hγ_def]; exact div_pos (mul_pos (by norm_num) hkR) hi2R
+  have hbalance : α⁻¹ + β⁻¹ + γ⁻¹ = 1 := by
+    rw [hα_def, hβ_def, hγ_def]
+    rw [inv_div, inv_div, inv_div]
+    field_simp
+    ring
+  set f₁ : M → ℝ := fun x => a x ^ (1 / 2 : ℝ) with hf₁_def
+  set f₂ : M → ℝ := fun x => b x ^ (p - 1) with hf₂_def
+  set f₃ : M → ℝ := fun x => c x ^ (1 / 2 : ℝ) with hf₃_def
+  have hf₁c : Continuous f₁ := hac.rpow_const (fun _ => Or.inr (by norm_num))
+  have hf₂c : Continuous f₂ := hbc.rpow_const (fun _ => Or.inr (le_of_lt hp1m))
+  have hf₃c : Continuous f₃ := hcc.rpow_const (fun _ => Or.inr (by norm_num))
+  have hf₁0 : ∀ x, 0 ≤ f₁ x := fun x => Real.rpow_nonneg (ha0 x) _
+  have hf₂0 : ∀ x, 0 ≤ f₂ x := fun x => Real.rpow_nonneg (hb0 x) _
+  have hf₃0 : ∀ x, 0 ≤ f₃ x := fun x => Real.rpow_nonneg (hc0 x) _
+  have hHolder := real_holder_three_nonneg (I := I) (M := M) g f₁ f₂ f₃
+    hf₁c hf₂c hf₃c hf₁0 hf₂0 hf₃0 hα0 hβ0 hγ0 hbalance
+  have hαexp : (1 / 2 : ℝ) * α = (k : ℝ) / i := by
+    rw [hα_def]; field_simp
+  have he1 : ∀ x, f₁ x ^ α = a x ^ ((k : ℝ) / i) := by
+    intro x; rw [hf₁_def, ← Real.rpow_mul (ha0 x), hαexp]
+  have hγexp : (1 / 2 : ℝ) * γ = (k : ℝ) / (i + 2) := by
+    rw [hγ_def]; field_simp
+  have he3 : ∀ x, f₃ x ^ γ = c x ^ ((k : ℝ) / (i + 2)) := by
+    intro x; rw [hf₃_def, ← Real.rpow_mul (hc0 x), hγexp]
+  have hβexp : (p - 1) * β = p := by
+    have hpm1 : p - 1 = ((k : ℝ) - ((i : ℝ) + 1)) / ((i : ℝ) + 1) := by
+      rw [hp_def, div_sub_one (ne_of_gt hi1R)]
+    rw [hpm1, hβ_def, hp_def, div_mul_div_comm, mul_comm ((k : ℝ) - ((i : ℝ) + 1)) (k : ℝ),
+      mul_div_mul_right _ _ (ne_of_gt hkmi)]
+  have he2 : ∀ x, f₂ x ^ β = b x ^ p := by
+    intro x; rw [hf₂_def, ← Real.rpow_mul (hb0 x), hβexp]
+  rw [MeasureTheory.integral_congr_ae (MeasureTheory.ae_of_all _ he1),
+      MeasureTheory.integral_congr_ae (MeasureTheory.ae_of_all _ he2),
+      MeasureTheory.integral_congr_ae (MeasureTheory.ae_of_all _ he3)] at hHolder
+  have hIBP : (∫ x, b x ^ p ∂μ) ≤
+      (2 * (p - 1) + Real.sqrt (Module.finrank ℝ E : ℝ)) *
+        (∫ x, f₁ x * f₂ x * f₃ x ∂μ) :=
+    weightedCovIBP_lpFiberJet_fin_rs (I := I) (M := M) g k m i r _hk hi1 hreg w
+  set Ia : ℝ := ∫ x, a x ^ ((k : ℝ) / i) ∂μ with hIa_def
+  set Ib : ℝ := ∫ x, b x ^ p ∂μ with hIb_def
+  set Ic : ℝ := ∫ x, c x ^ ((k : ℝ) / (i + 2)) ∂μ with hIc_def
+  have hIa_nn : 0 ≤ Ia := MeasureTheory.integral_nonneg (fun x => Real.rpow_nonneg (ha0 x) _)
+  have hIb_nn : 0 ≤ Ib := MeasureTheory.integral_nonneg (fun x => Real.rpow_nonneg (hb0 x) _)
+  have hIc_nn : 0 ≤ Ic := MeasureTheory.integral_nonneg (fun x => Real.rpow_nonneg (hc0 x) _)
+  set Aw : ℝ := Ia ^ ((i : ℝ) / (2 * k)) with hAw_def
+  set C : ℝ := Ic ^ (((i : ℝ) + 2) / (2 * k)) with hC_def
+  have hAw_nn : 0 ≤ Aw := Real.rpow_nonneg hIa_nn _
+  have hC_nn : 0 ≤ C := Real.rpow_nonneg hIc_nn _
+  have hinvα : (1 : ℝ) / α = (i : ℝ) / (2 * k) := by rw [hα_def]; rw [one_div_div]
+  have hinvγ : (1 : ℝ) / γ = ((i : ℝ) + 2) / (2 * k) := by rw [hγ_def]; rw [one_div_div]
+  set D : ℝ := 2 * (p - 1) + Real.sqrt (Module.finrank ℝ E : ℝ) with hD_def
+  have hsqrt_nn : (0 : ℝ) ≤ Real.sqrt (Module.finrank ℝ E : ℝ) := Real.sqrt_nonneg _
+  have hIb_bound : Ib ≤ D * (Aw * (Ib ^ (1 / β) * C)) := by
+    have hcoef_nn : 0 ≤ D := by
+      rw [hD_def]; exact real_two_mul_add_nonneg hp1m.le hsqrt_nn
+    have hstep : Ib ≤ D * (∫ x, f₁ x * f₂ x * f₃ x ∂μ) := hIBP
+    refine le_trans hstep ?_
+    apply mul_le_mul_of_nonneg_left _ hcoef_nn
+    rw [hinvα, hinvγ] at hHolder
+    rw [hAw_def, hC_def]
+    exact hHolder
+  have hinvp : (1 : ℝ) / p = ((i : ℝ) + 1) / k := by
+    rw [hp_def, one_div_div]
+  have hinvβ : (1 : ℝ) / β = ((k : ℝ) - ((i : ℝ) + 1)) / k := by
+    rw [hβ_def, one_div_div]
+  have hsum_pβ : (1 : ℝ) / p + 1 / β = 1 := by
+    rw [hinvp, hinvβ, ← add_div]
+    rw [show ((i : ℝ) + 1) + ((k : ℝ) - ((i : ℝ) + 1)) = (k : ℝ) from by ring,
+      div_self (ne_of_gt hkR)]
+  have hLHS_sq : (Ib ^ (((i : ℝ) + 1) / (2 * k))) ^ 2 = Ib ^ ((1 : ℝ) / p) := by
+    have hexp : ((i : ℝ) + 1) / (2 * k) * ((2 : ℕ) : ℝ) = (1 : ℝ) / p := by
+      rw [hinvp]; push_cast; ring
+    rw [← Real.rpow_natCast (Ib ^ (((i : ℝ) + 1) / (2 * k))) 2, ← Real.rpow_mul hIb_nn, hexp]
+  have hcoef_le : D ≤ K' := by
+    have hp_le_k : p ≤ (k : ℝ) := by
+      rw [hp_def, div_le_iff₀ hi1R]
+      exact real_le_mul_add_one hkR.le hiR.le
+    have hDk : D ≤ 2 * ((k : ℝ) - 1) + Real.sqrt (Module.finrank ℝ E : ℝ) := by
+      rw [hD_def]
+      exact add_le_add (mul_le_mul_of_nonneg_left (sub_le_sub_right hp_le_k 1)
+        (show (0 : ℝ) ≤ 2 by norm_num)) le_rfl
+    rw [hK'def, gnStepConst]
+    exact le_trans hDk (le_max_left _ _)
+  rw [hLHS_sq]
+  rcases eq_or_lt_of_le hIb_nn with hIb0 | hIbpos
+  · rw [← hIb0, Real.zero_rpow (by rw [hinvp]; exact ne_of_gt (div_pos hi1R hkR))]
+    exact mul_nonneg (mul_nonneg hK'_nn hAw_nn) hC_nn
+  · have hIbβ_pos : 0 < Ib ^ (1 / β) := Real.rpow_pos_of_pos hIbpos _
+    have hIb_split : Ib = Ib ^ ((1 : ℝ) / p) * Ib ^ (1 / β) := by
+      rw [← Real.rpow_add hIbpos, hsum_pβ, Real.rpow_one]
+    have hkey : Ib ^ ((1 : ℝ) / p) * Ib ^ (1 / β) ≤ (D * (Aw * C)) * Ib ^ (1 / β) := by
+      rw [← hIb_split]
+      calc Ib ≤ D * (Aw * (Ib ^ (1 / β) * C)) := hIb_bound
+        _ = (D * (Aw * C)) * Ib ^ (1 / β) := by ring
+    have hcancel : Ib ^ ((1 : ℝ) / p) ≤ D * (Aw * C) :=
+      le_of_mul_le_mul_right hkey hIbβ_pos
+    calc Ib ^ ((1 : ℝ) / p) ≤ D * (Aw * C) := hcancel
+      _ ≤ K' * (Aw * C) := by
+          apply mul_le_mul_of_nonneg_right hcoef_le (mul_nonneg hAw_nn hC_nn)
+      _ = K' * Aw * C := by ring
 
 theorem secondOrderInterp_lpFiberJet_sup_rs
     (g : SmoothRiemannianMetric I M) (k r : ℕ) (_hk : 1 ≤ k) :

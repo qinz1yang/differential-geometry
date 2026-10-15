@@ -199,24 +199,27 @@ private theorem tensorScaleLaplacian_eq_of_scalar_core
         ((parameterDerivativeHs g n).comp
           (tensorHsInclusion (g := g) (r := 0) (s := 0)
             (show (n : ℝ) + 1 ≤ (n : ℝ) + 2 by linarith))) := by
-  let L := tensorScaleLaplacian (g := g) (r := 0) (s := 0) (n : ℝ)
-  let R := (appHs g 0 0 n (scalarCc g a)).comp (parameterSecondDerivativeHs g n) +
-    (appHs g 0 0 n (scalarCc g b)).comp
-      ((parameterDerivativeHs g n).comp
-        (tensorHsInclusion (g := g) (r := 0) (s := 0)
-          (show (n : ℝ) + 1 ≤ (n : ℝ) + 2 by linarith)))
-  have heq : (L : _ → _) = R :=
-    (ccToHsLin_dense g 0 (by positivity : (0 : ℝ) ≤ (n : ℝ) + 2)).equalizer
-      L.continuous R.continuous (by
-        funext S
-        simp only [Function.comp_apply, L, R, add_apply,
-          ContinuousLinearMap.comp_apply, ccToHsLin_apply]
-        rw [tensorScaleLaplacian_apply_ccTensorToHs,
-          parameterSecondDerivativeHs_apply_ccTensorToHs,
-          tensorHsInclusion_ccTensorToHs, parameterDerivativeHs_apply_ccTensorToHs,
-          appHs_apply_ccTensorToHs, appHs_apply_ccTensorToHs,
-          app_scalarCc, app_scalarCc, hcore, ccTensorToHs_add])
-  exact ContinuousLinearMap.coeFn_injective heq
+  let codomainMetric : MetricSpace (TensorHs g 0 0 (n : ℝ)) := inferInstance
+  have codomainT2 : T2Space (TensorHs g 0 0 (n : ℝ)) :=
+    @instT2SpaceOfR1SpaceOfT0Space _ _
+      (@instR1Space _ _
+        (@UniformSpace.to_regularSpace _ codomainMetric.toPseudoMetricSpace.toUniformSpace))
+      (@MetricSpace.instT0Space _ codomainMetric)
+  letI : T2Space (TensorHs g 0 0 (n : ℝ)) := codomainT2
+  refine ContinuousLinearMap.coeFn_injective
+    ((ccToHsLin_dense g 0 (by positivity : (0 : ℝ) ≤ (n : ℝ) + 2)).equalizer
+      (γ := TensorHs g 0 0 (n : ℝ))
+      (ContinuousLinearMap.continuous _) (ContinuousLinearMap.continuous _) ?_)
+  funext S
+  simp only [Function.comp_apply, add_apply, ContinuousLinearMap.comp_apply,
+    ccToHsLin_apply]
+  have hLap := tensorScaleLaplacian_apply_ccTensorToHs g (n : ℝ) S
+  rw [hLap, hcore, ccTensorToHs_add]
+  refine congrArg₂ (fun u v : TensorHs g 0 0 (n : ℝ) => u + v) ?_ ?_
+  · rw [parameterSecondDerivativeHs_apply_ccTensorToHs,
+      appHs_apply_ccTensorToHs, app_scalarCc]
+  · rw [tensorHsInclusion_ccTensorToHs, parameterDerivativeHs_apply_ccTensorToHs,
+      appHs_apply_ccTensorToHs, app_scalarCc]
 
 private local instance piLp_continuousAdd {ι : Type*}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ) :

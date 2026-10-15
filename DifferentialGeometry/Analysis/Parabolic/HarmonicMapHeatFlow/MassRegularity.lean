@@ -144,20 +144,8 @@ theorem harmonicMapFlowSpectralMassPointwise_contMDiff
   let dir : Option {i // i ∈ S} → EuclideanSpace ℝ {i // i ∈ S}
     | none => 0
     | some i => b i
-  have hdir : ∀ a : Option {i // i ∈ S}, ∃ R : ℝ, 0 < R ∧
-      ContMDiffOn P (I.prod 𝓘(ℝ, E)) (2 : ℕ∞)
-        (fun p : EuclideanSpace ℝ {i // i ∈ S} × M ↦
-          (TotalSpace.mk' E
-            (harmonicMapFlowSpectralMap (I := I) (M := M) q S p.2 p.1)
-            (mfderiv 𝓘(ℝ, EuclideanSpace ℝ {i // i ∈ S}) I
-              (harmonicMapFlowSpectralMap (I := I) (M := M) q S p.2)
-              p.1
-              ((tangentSpaceModelContinuousLinearEquiv
-                (I := 𝓘(ℝ, EuclideanSpace ℝ {i // i ∈ S}))
-                p.1).symm.toContinuousLinearMap (dir a))) : TangentBundle I M))
-        (Metric.ball 0 R ×ˢ (Set.univ : Set M)) := by
-    intro a
-    exact harmonicMapFlowSpectralCoefficient_contMDiff (I := I) (M := M) q S (dir a)
+  have hdir := fun a : Option {i // i ∈ S} ↦
+    harmonicMapFlowSpectralCoefficient_contMDiff (I := I) (M := M) q S (dir a)
   let rad := fun a : Option {i // i ∈ S} ↦ (hdir a).choose
   have hrad : ∀ a : Option {i // i ∈ S}, 0 < rad a :=
     fun a ↦ (hdir a).choose_spec.1
@@ -175,19 +163,8 @@ theorem harmonicMapFlowSpectralMassPointwise_contMDiff
     exact Finset.inf'_le (s := Finset.univ) (f := rad) (Finset.mem_univ a)
   let D : Set (EuclideanSpace ℝ {i // i ∈ S} × M) :=
     Metric.ball 0 R ×ˢ (Set.univ : Set M)
-  have hsecR : ∀ a : Option {i // i ∈ S},
-      ContMDiffOn P (I.prod 𝓘(ℝ, E)) (2 : ℕ∞)
-        (fun p : EuclideanSpace ℝ {i // i ∈ S} × M ↦
-          (TotalSpace.mk' E
-            (harmonicMapFlowSpectralMap (I := I) (M := M) q S p.2 p.1)
-            (mfderiv 𝓘(ℝ, EuclideanSpace ℝ {i // i ∈ S}) I
-              (harmonicMapFlowSpectralMap (I := I) (M := M) q S p.2)
-              p.1
-              ((tangentSpaceModelContinuousLinearEquiv
-                (I := 𝓘(ℝ, EuclideanSpace ℝ {i // i ∈ S}))
-                p.1).symm.toContinuousLinearMap (dir a))) : TangentBundle I M)) D := by
-    intro a
-    exact (hsec a).mono (Set.prod_mono
+  have hsecR := fun a : Option {i // i ∈ S} ↦
+    (hsec a).mono (Set.prod_mono
       (Metric.ball_subset_ball (hRle a)) (Set.Subset.rfl))
   have hmap : ContMDiffOn P I (2 : ℕ∞)
       (fun p : EuclideanSpace ℝ {i // i ∈ S} × M ↦

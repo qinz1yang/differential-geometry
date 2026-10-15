@@ -81,28 +81,24 @@ theorem cuspTorus_clause_V2b_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
     hF ▸ Or.inr (mem_iUnion.mpr ⟨i, hx⟩)
   obtain ⟨p, hp, hpX⟩ := hi
   have hpy : C.toChain.stageMap 2 p = y := by
-    have hp' : p ∈ Bs.fibre 2 y := hfib ▸ hp
+    have hp' : p ∈ Bs.fibre 2 y := hfib.le hp
     exact hp'.2
   have hpM : p ∈ C.toChain.M₁_BIFc := C.toChain.isClosed_M₁_BCF.frontier_subset (hHf hp)
   have hyK : y ∈ Kset := by
     have h := hK.faces_subset ⟨p, ⟨hHf hp, hpX⟩, hpy⟩
     obtain ⟨-, O, -, hyO, hOK⟩ := mem_relInterior_iff_BCF.mp h
-    exact hOK ⟨hyO, (Bs.image_eq 2 ▸ ⟨p, hpX, hpy⟩ : y ∈ Bs.base 2)⟩
+    exact hOK ⟨hyO, ((Bs.image_eq 2).le ⟨p, hpX, hpy⟩ : y ∈ Bs.base 2)⟩
   have hyD : y ∈ Bs.slimBaseDomain_BIFc := ⟨p, ⟨hpM, hpX⟩, hpy⟩
   have hHS : C.toChain.cuspFront_BIF i ⊆ Bs.slimPieceOf_BIFc Kset := fun q hq => by
-    have hq' : q ∈ Bs.fibre 2 y := hfib ▸ hq
-    exact ⟨hq'.1, by rw [mem_preimage, hq'.2]; exact ⟨hyK, hyD⟩⟩
+    have hq' : q ∈ Bs.fibre 2 y := hfib.le hq
+    exact ⟨hq'.1, show C.toChain.stageMap 2 q ∈ Kset ∩ Bs.slimBaseDomain_BIFc from
+      hq'.2.symm ▸ ⟨hyK, hyD⟩⟩
   have hHrel : C.toChain.cuspFront_BIF i ⊆
       relInterior_BIF C.toChain.M₁_BIFc (Bs.slimPieceOf_BIFc Kset) := fun q hq =>
     hK.piece_inter_frontier_subset_BCF ⟨hHS hq, hHf hq⟩
   refine ⟨y, ⟨hyK, hyD⟩, hfib, hHS, hHrel, fun q hq => ?_, ?_⟩
-  · have hqM : q ∈ C.toChain.M₁_BIFc := C.toChain.isClosed_M₁_BCF.frontier_subset (hHf hq)
-    have hqn : q ∉ interior C.toChain.M₁_BIFc := by
-      have h := hHf hq
-      rw [C.toChain.isClosed_M₁_BCF.frontier_eq] at h
-      exact h.2
-    refine ⟨subset_closure (hHS hq), fun hqi => hqn ?_⟩
-    exact interior_mono (Z.slimPieceOf_subset_M₁_BIF Kset) hqi
+  · exact ⟨subset_closure (hHS hq),
+      fun hqi => (hHf hq).2 (interior_mono (Z.slimPieceOf_subset_M₁_BIF Kset) hqi)⟩
   · refine Set.disjoint_left.mpr fun q hq hq2 => hq2.2 (hHrel hq)
 
 /-- **BCF01 for one compact slim choice on v2b**: face identities (BCF01.b), the cusp-torus clause

@@ -485,12 +485,16 @@ theorem exists_pos_lRegularizedCurve_mem_ball :
     have hbSq : b ^ 2 = eps * B.radius ^ 2 := by
       dsimp only [b]
       rw [mul_pow, Real.sq_sqrt heps.le]
+    have hbSqLt : b ^ 2 < B.radius ^ 2 := by
+      calc
+        b ^ 2 = eps * B.radius ^ 2 := hbSq
+        _ < 1 * B.radius ^ 2 :=
+          mul_lt_mul_of_pos_right (lt_of_le_of_lt heps₀ (by norm_num))
+            (sq_pos_of_pos B.radius_pos)
+        _ = B.radius ^ 2 := one_mul _
     have hslab : Icc ((time : ℝ) - b ^ 2) (time : ℝ) ⊆ D.regular := by
       intro q hq
-      apply hreg
-      constructor
-      · nlinarith [hq.1, sq_pos_of_pos B.radius_pos]
-      · exact hq.2
+      exact hreg ⟨(sub_lt_sub_left hbSqLt (time : ℝ)).trans_le hq.1, hq.2⟩
     let alpha := lRegularizedCurve S (time : ℝ) B.center Z
     have hv (x : M) (v : TangentSpace I x) : v = 0 := by
       apply (tangentSpaceModelContinuousLinearEquiv (I := I) x).injective
@@ -498,7 +502,10 @@ theorem exists_pos_lRegularizedCurve_mem_ball :
     have hspeed (s : ℝ) : lRegularizedSpeedSq S (time : ℝ) alpha s = 0 := by
       unfold lRegularizedSpeedSq
       rw [hv (alpha s) (lVelocity (I := I) alpha s)]
-      simp
+      exact @InnerProductSpace.Core.inner_zero_left Real (TangentSpace I (alpha s))
+        _ _ _ (@instCoreOfCore Real (TangentSpace I (alpha s)) _ _ _
+          ((S.base.metric ((time : ℝ) - s ^ 2)).toRiemannianMetric.toCore
+            (alpha s))) 0
     have hconstant (s : ℝ) (hs : 0 ≤ s)
         (hdom : s ∈ lRegularizedDomain S (time : ℝ) B.center Z) : alpha s = B.center := by
       have hc := (lRegularizedCurve_c1On S hS (time : ℝ) B.center Z hdom).continuousOn
@@ -557,7 +564,7 @@ theorem exists_pos_lRegularizedCurve_mem_ball :
       _ ≤ min epsM (min epsF (1 / 8192)) := min_le_right _ _
       _ ≤ min epsF (1 / 8192) := min_le_right _ _
       _ ≤ 1 / 8192 := min_le_right _ _
-  have hepsOne : eps < 1 := by linarith
+  have hepsOne : eps < 1 := by linarith only [hepsTiny]
   let b : Real := Real.sqrt eps * B.radius
   have hsqrteps : 0 < Real.sqrt eps := Real.sqrt_pos.2 heps
   have hbpos : 0 < b := mul_pos hsqrteps B.radius_pos
@@ -565,14 +572,17 @@ theorem exists_pos_lRegularizedCurve_mem_ball :
     dsimp only [b]
     rw [mul_pow, Real.sq_sqrt heps.le]
   have hbSqLt : b ^ 2 < B.radius ^ 2 := by
-    rw [hbSq]
-    nlinarith [sq_pos_of_pos B.radius_pos]
+    calc
+      b ^ 2 = eps * B.radius ^ 2 := hbSq
+      _ < 1 * B.radius ^ 2 :=
+        mul_lt_mul_of_pos_right hepsOne (sq_pos_of_pos B.radius_pos)
+      _ = B.radius ^ 2 := one_mul _
   have hTreg : (time : Real) ∈ D.regular :=
-    hreg ⟨by nlinarith [sq_pos_of_pos B.radius_pos], le_rfl⟩
+    hreg ⟨sub_lt_self _ (sq_pos_of_pos B.radius_pos), le_rfl⟩
   have hslab : Set.Icc ((time : Real) - b ^ 2) (time : Real) ⊆ D.regular := by
     intro q hq
     apply hreg
-    exact ⟨by linarith [hq.1, hbSqLt], hq.2⟩
+    exact ⟨(sub_lt_sub_left hbSqLt (time : Real)).trans_le hq.1, hq.2⟩
   have hcompleteT :
       RiemannianMetricComplete (I := I) (S.base.metric (time : Real)) :=
     hcomplete (time : Real)
@@ -589,7 +599,13 @@ theorem exists_pos_lRegularizedCurve_mem_ball :
     have hcore : eps * (2 * (n ^ 2 + 1)) ≤ Real.log (4 / 3) := by
       apply (le_div_iff₀ hdenF).mp
       simpa only [epsF] using hepsF'
-    nlinarith [sq_nonneg n, heps.le]
+    calc
+      2 * n ^ 2 * eps = eps * (2 * n ^ 2) := by ring
+      _ ≤ eps * (2 * (n ^ 2 + 1)) :=
+        mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right zero_le_one)
+            (by norm_num)) heps.le
+      _ ≤ Real.log (4 / 3) := hcore
   have hQpos : 0 < Q := Real.exp_pos _
   have hQle : Q ≤ 4 / 3 := by
     calc
@@ -602,7 +618,7 @@ theorem exists_pos_lRegularizedCurve_mem_ball :
     have hqSq : q ^ 2 ≤ b ^ 2 :=
       (sq_le_sq₀ hq.1 hbpos.le).2 hq.2
     rw [hbSq] at hqSq
-    exact ⟨by linarith, by nlinarith [sq_nonneg q]⟩
+    exact ⟨sub_le_sub_left hqSq _, sub_le_self _ (sq_nonneg q)⟩
   have hKmove : ∀ q ∈ Set.Icc (0 : Real) b, alpha q ∈ K →
       riemannianEDistOf (I := I)
           (S.base.metric ((time : Real) - q ^ 2)) B.center (alpha q) <
@@ -653,7 +669,7 @@ theorem exists_pos_lRegularizedCurve_mem_ball :
       exact hKmove u ⟨hu.1, hu.2.trans hq.2⟩ (hqK u hu)
     have hqSpeed := hspeed' hS B hBrho hB hreg hcomplete eps heps hepsS'
       Z q hq hqDom (fun u hu =>
-        (hmove u hu).trans_le (ENNReal.ofReal_le_ofReal (by nlinarith [B.radius_pos])))
+        (hmove u hu).trans_le (ENNReal.ofReal_le_ofReal (by linarith only [B.radius_pos])))
     exact hqSpeed.trans (speed_absorb heps hU0le hone)
   have hcompare : ∀ q ∈ Set.Icc (0 : Real) b, ∀ y : M,
       riemannianEDistOf (S.base.metric (time : Real)) B.center y ≤

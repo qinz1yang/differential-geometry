@@ -79,8 +79,10 @@ private theorem normalVariation_covariantDerivative_norm_sq_complex_of_modelEqui
       (mfderiv 𝓘(ℝ, A) 𝓘(ℝ, E) (fun p : O => V p) q) := by
     rw [hdV]
     exact (hi (ψ q)).comp e.injective
-  let gN := g.pullback (fun q : N => U q) hU hi
-  let gO := g.pullback (fun q : O => V q) hV hj
+  let gN : SmoothRiemannianMetric 𝓘(ℝ, ℂ) N :=
+    g.pullback (fun q : N => U q) hU hi
+  let gO : SmoothRiemannianMetric 𝓘(ℝ, A) O :=
+    g.pullback (fun q : O => V q) hV hj
   have hmetric (q : O) (a c : A) : gO.inner q a c = gN.inner (ψ q) (e a) (e c) := by
     change g.inner (V q)
       (mfderiv 𝓘(ℝ, A) 𝓘(ℝ, E) (fun p : O => V p) q a)
@@ -275,7 +277,7 @@ private theorem normalVariation_covariantDerivative_norm_sq_complex_of_modelEqui
     simp only [hzero, zero_pow (by decide : 2 ≠ 0), Finset.sum_const_zero, add_zero]
   have hQnormal (a c w : ℂ) : B (Q a c) (P w) = 0 :=
     secondFundamentalFormAmbientAt_inner_mfderiv_eq_zero_of_inner_map
-      hU (fun _ _ _ => rfl) z a c w
+      hU (gN := gN) (gM := g) (fun _ _ _ => rfl) z a c w
   have hQ'normal (a c : A) (w : ℂ) : B (Q' a c) (P w) = 0 := by
     have h := secondFundamentalFormAmbientAt_inner_mfderiv_eq_zero_of_inner_map
       hV (gN := gO) (gM := g) (fun _ _ _ => rfl) y a c (e.symm w)

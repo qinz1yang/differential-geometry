@@ -80,25 +80,25 @@ theorem guardedConeLeaf_C11KX : GuardedConeLeaf_C11KX.{u} := by
       hPhi hθ
   have hαa0 : α ≤ a0 * Real.sqrt A := by
     have hh : α ^ 2 ≤ (a0 * Real.sqrt A) ^ 2 := hαθ.trans (min_le_right _ _)
-    nlinarith [mul_pos ha0 hsqrtA]
+    nlinarith only [hh, hα.le, mul_pos ha0 hsqrtA]
   let a := α / Real.sqrt A
   have ha : 0 < a := div_pos hα hsqrtA
   have haa0 : a ≤ a0 := (div_le_iff₀ hsqrtA).mpr hαa0
-  have hab : a < b := (haa0.trans ha0b).trans_lt (by linarith)
+  have hab : a < b := (haa0.trans ha0b).trans_lt (by linarith only [hb])
   have haJ : a * (J + 1) ≤ 1 := (le_div_iff₀ (by positivity)).mp (haa0.trans ha0J)
   have ha1 : a ≤ 1 := haa0.trans ha01
   have hasmall : a ^ 4 * J ^ 2 ≤ 1 := by
-    have h1 : a ^ 2 ≤ a := by nlinarith
+    have h1 : a ^ 2 ≤ a := by nlinarith only [ha.le, ha1]
     have h2 : a ^ 2 * J ≤ 1 :=
-      (mul_le_mul_of_nonneg_right h1 hJ).trans (by linarith)
+      (mul_le_mul_of_nonneg_right h1 hJ).trans (by linarith only [haJ, ha.le])
     have hh := pow_le_pow_left₀ (mul_nonneg (sq_nonneg a) hJ) h2 2
     nlinarith only [hh]
-  refine ⟨a, κ, ha, hκ, by linarith [haa0.trans ha0R], hasmall, ?_⟩
+  refine ⟨a, κ, ha, hκ, by linarith only [haa0.trans ha0R], hasmall, ?_⟩
   filter_upwards [hbuf, hQcβ] with n hn hcn y hy
   obtain ⟨first, htrace, hstart1⟩ := hn.2.2
   have hQp : 0 < Q n := zero_lt_one.trans_le (hQ n)
   have hstart : (H n).time first ≤ s n - θ0 / Q n :=
-    hstart1.trans (by linarith [div_le_div_of_nonneg_right hθ01 hQp.le])
+    hstart1.trans (by linarith only [div_le_div_of_nonneg_right hθ01 hQp.le])
   have hAQ : 1 ≤ A * Q n := (hQ n).trans (le_mul_of_one_le_left hQp.le hA)
   have hsqrtQ : 0 < Real.sqrt (Q n) := Real.sqrt_pos.mpr hQp
   have hsub : riemannianClosedBallOf (L n).metric y (b / Real.sqrt (Q n)) ⊆
@@ -126,7 +126,7 @@ theorem guardedConeLeaf_C11KX : GuardedConeLeaf_C11KX.{u} := by
       have hh := div_le_div_of_nonneg_right hθA (mul_pos hAp hQp).le
       have heq : A * θ0 / (A * Q n) = θ0 / Q n := by field_simp
       rwa [heq] at hh
-    linarith
+    linarith only [hstart, hh]
   have hwn : c n ≤ s n - θ / (A * Q n) := by
     have hθβ : θ / A ≤ β := (div_le_iff₀ hAp).mpr
       (hθA.trans ((mul_comm A θ0).trans_le (mul_le_mul_of_nonneg_right hθ0β hAp.le)))
@@ -135,7 +135,7 @@ theorem guardedConeLeaf_C11KX : GuardedConeLeaf_C11KX.{u} := by
       rw [div_le_iff₀ (mul_pos hAp hQp)]
       calc θ ≤ Q n * (s n - c n) * A := h1
         _ = (s n - c n) * (A * Q n) := by ring
-    linarith
+    linarith only [h2]
   have hIci : Ici (s n - θ / (A * Q n)) ⊆ Ici (c n) := Ici_subset_Ici.mpr hwn
   have hbudget' : 6 * C * θ ≤ 1 :=
     (mul_le_mul_of_nonneg_left hθA (by positivity)).trans hbudget
@@ -144,10 +144,10 @@ theorem guardedConeLeaf_C11KX : GuardedConeLeaf_C11KX.{u} := by
     have h1 : (C : ℝ) * (2 * (A * Q n)) * (θ / (A * Q n)) =
         2 * ((C : ℝ) * θ) * ((A * Q n) / (A * Q n)) := by ring
     rw [h1, div_self hAQp.ne', mul_one]
-    nlinarith [hbudget']
+    linarith only [hbudget']
   have hqM : q n ≤ 2 * (A * Q n) := by
     have := le_mul_of_one_le_left hQp.le hA
-    linarith [hqQ n]
+    linarith only [this, hqQ n, hAQp]
   let U' : Set ((H n).stage (Fin.last (H n).eventCount)).Carrier :=
     {z | z ∈ U n ∧ Rtop n z ≤ 2 * (A * Q n)}
   have hgd : ∀ z ∈ U', ∀ t, t ≤ s n → s n - θ / (A * Q n) ≤ t →
@@ -189,7 +189,7 @@ theorem guardedConeLeaf_C11KX : GuardedConeLeaf_C11KX.{u} := by
       rw [riemannianEDistOf_self]
       exact bot_le))
     hQp hr.le
-    (by linarith [hab.le]) B hB hBr hn.1 hy (by simpa only [hBRadius] using himage) hBσ
+    (by linarith only [hab.le]) B hB hBr hn.1 hy (by simpa only [hBRadius] using himage) hBσ
     (fun t ht hts hct => by
       intro _ _ z hz
       exact htested n t ht hts (hwn.trans hct) z hz.1 (hgd z hz t hts.le hct))

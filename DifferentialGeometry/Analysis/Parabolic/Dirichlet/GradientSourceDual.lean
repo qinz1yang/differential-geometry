@@ -284,7 +284,7 @@ theorem IsWeakEvolutionSolution.exists_lp_cutoff_gradient_source_dual
   intro k
   exact exists_lp_chart_source_sub_divergence_dual α hΩ₀ hΩ₀c hΩ₀s (hB k) (hQ k)
 
-private theorem integral_cutoff_matrix_weak_equation
+private theorem integral_cutoff_matrix_weak_equation_of_memLp
     {d : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin d))} {a b : ℝ}
     {ν : Measure (ℝ × EuclideanSpace ℝ (Fin d))} [IsFiniteMeasure ν]
     {W C r : ℝ × EuclideanSpace ℝ (Fin d) → ℝ}
@@ -293,11 +293,12 @@ private theorem integral_cutoff_matrix_weak_equation
     (hΩ : IsOpen Ω) (hη : ContDiff ℝ (⊤ : ℕ∞) η)
     (hr : ContDiffOn ℝ (⊤ : ℕ∞) r (Ioo a b ×ˢ Ω))
     (hrne : ∀ p ∈ Ioo a b ×ˢ Ω, r p ≠ 0)
-    (hAmem : ∀ i j, MemLp (A i j) ∞ ν) (hC : MemLp C 2 ν)
-    (hηmem : MemLp (fun p : ℝ × EuclideanSpace ℝ (Fin d) => η p.2) ∞ ν)
-    (hrinv : MemLp (fun p => (r p)⁻¹) ∞ ν)
+    (hAmem : ∀ i j, MemLp (A i j) ∞ ν)
     (hdηr : ∀ j, MemLp (fun p => fderiv ℝ (fun z => η z.2 / r z) p
       (0, EuclideanSpace.single j 1)) ∞ ν)
+    (hQmem : ∀ j, MemLp (fun p => ∑ i, (η p.2 / r p) * A i j p * H i p) 2 ν)
+    (hBmem : MemLp (fun p => η p.2 * C p - ∑ i, ∑ j, A i j p * H i p *
+      fderiv ℝ (fun z => η z.2 / r z) p (0, EuclideanSpace.single j 1)) 2 ν)
     (hfixed : ∀ ψ : ℝ × EuclideanSpace ℝ (Fin d) → ℝ,
       ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
       tsupport ψ ⊆ Ioo a b ×ˢ Ω →
@@ -318,11 +319,20 @@ private theorem integral_cutoff_matrix_weak_equation
     apply memLp_finsetSum
     intro i _
     exact (hAmem i j).fun_mul (r := 2) (Lp.memLp (H i))
+  have hE : MemLp (fun p => ∑ i, ∑ j, A i j p * H i p *
+      fderiv ℝ (fun z => η z.2 / r z) p (0, EuclideanSpace.single j 1)) 2 ν := by
+    apply memLp_finsetSum
+    intro i _
+    apply memLp_finsetSum
+    intro j _
+    exact ((hAmem i j).fun_mul (r := 2) (Lp.memLp (H i))).fun_mul (r := 2) (hdηr j)
+  have hηC : MemLp (fun p => η p.2 * C p) 2 ν := by
+    convert hBmem.add hE using 1
+    ext p
+    exact (sub_add_cancel _ _).symm
   have hpQ (j) : LocallyIntegrable (fun p => η p.2 / r p * P j p) ν := by
     have hm : MemLp (fun p => η p.2 / r p * P j p) 2 ν := by
-      convert (hηmem.fun_mul (r := ∞) hrinv).fun_mul (r := 2) (hP j) using 1
-      ext p
-      simp [div_eq_mul_inv]
+      simpa only [P, Finset.mul_sum, mul_assoc] using hQmem j
     exact (hm.integrable (by norm_num)).locallyIntegrable
   have hpB (j) : LocallyIntegrable (fun p => P j p * fderiv ℝ
       (fun z => η z.2 / r z) p (0, EuclideanSpace.single j 1)) ν :=
@@ -362,7 +372,7 @@ private theorem integral_cutoff_matrix_weak_equation
     rw [Finset.sum_comm]
     exact hfixed ψ hψ hψc hψs
   have he := integral_cutoff_weak_equation hΩ hη hr hrne
-    (((hηmem.fun_mul (r := 2) hC).integrable (by norm_num)).locallyIntegrable) hpQ hpB hw
+    ((hηC.integrable (by norm_num)).locallyIntegrable) hpQ hpB hw
     φ hφ hφc hφs
   have hQeq (j) (p : ℝ × EuclideanSpace ℝ (Fin d)) :
       (η p.2 / r p) * P j p = ∑ i, (η p.2 / r p) * A i j p * H i p := by
@@ -375,6 +385,52 @@ private theorem integral_cutoff_matrix_weak_equation
     simp only [P, Finset.sum_mul]
     rw [Finset.sum_comm]
   simpa only [hQeq, hBeq] using he
+
+private theorem integral_cutoff_matrix_weak_equation
+    {d : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin d))} {a b : ℝ}
+    {ν : Measure (ℝ × EuclideanSpace ℝ (Fin d))} [IsFiniteMeasure ν]
+    {W C r : ℝ × EuclideanSpace ℝ (Fin d) → ℝ}
+    {A : Fin d → Fin d → ℝ × EuclideanSpace ℝ (Fin d) → ℝ}
+    {H : Fin d → Lp ℝ 2 ν} {η : EuclideanSpace ℝ (Fin d) → ℝ}
+    (hΩ : IsOpen Ω) (hη : ContDiff ℝ (⊤ : ℕ∞) η)
+    (hr : ContDiffOn ℝ (⊤ : ℕ∞) r (Ioo a b ×ˢ Ω))
+    (hrne : ∀ p ∈ Ioo a b ×ˢ Ω, r p ≠ 0)
+    (hAmem : ∀ i j, MemLp (A i j) ∞ ν) (hC : MemLp C 2 ν)
+    (hηmem : MemLp (fun p : ℝ × EuclideanSpace ℝ (Fin d) => η p.2) ∞ ν)
+    (hrinv : MemLp (fun p => (r p)⁻¹) ∞ ν)
+    (hdηr : ∀ j, MemLp (fun p => fderiv ℝ (fun z => η z.2 / r z) p
+      (0, EuclideanSpace.single j 1)) ∞ ν)
+    (hfixed : ∀ ψ : ℝ × EuclideanSpace ℝ (Fin d) → ℝ,
+      ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
+      tsupport ψ ⊆ Ioo a b ×ˢ Ω →
+      (∫ p, W p * fderiv ℝ ψ p (1, 0) ∂ν) =
+        (∑ i, ∑ j, ∫ p, A i j p * H i p *
+          fderiv ℝ (fun z => ψ z / r z) p (0, EuclideanSpace.single j 1) ∂ν) -
+        ∫ p, C p * ψ p ∂ν)
+    (φ : ℝ × EuclideanSpace ℝ (Fin d) → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
+    (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ioo a b ×ˢ Ω) :
+    (∫ p, η p.2 * W p * fderiv ℝ φ p (1, 0) ∂ν) =
+      (∑ j, ∫ p, (∑ i, (η p.2 / r p) * A i j p * H i p) *
+        fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) -
+      ∫ p, (η p.2 * C p - ∑ i, ∑ j, A i j p * H i p *
+        fderiv ℝ (fun z => η z.2 / r z) p (0, EuclideanSpace.single j 1)) * φ p ∂ν := by
+  have hQ (j) : MemLp (fun p => ∑ i, (η p.2 / r p) * A i j p * H i p) 2 ν := by
+    apply memLp_finsetSum
+    intro i _
+    convert ((hηmem.fun_mul (r := ∞) hrinv).fun_mul (r := ∞) (hAmem i j)).fun_mul
+      (r := 2) (Lp.memLp (H i)) using 1
+    ext p
+    simp only [div_eq_mul_inv]
+  have hB : MemLp (fun p => η p.2 * C p - ∑ i, ∑ j, A i j p * H i p *
+      fderiv ℝ (fun z => η z.2 / r z) p (0, EuclideanSpace.single j 1)) 2 ν := by
+    apply (hηmem.fun_mul (r := 2) hC).sub
+    apply memLp_finsetSum
+    intro i _
+    apply memLp_finsetSum
+    intro j _
+    exact ((hAmem i j).fun_mul (r := 2) (Lp.memLp (H i))).fun_mul (r := 2) (hdηr j)
+  exact integral_cutoff_matrix_weak_equation_of_memLp hΩ hη hr hrne hAmem hdηr
+    hQ hB hfixed φ hφ hφc hφs
 
 theorem IsWeakEvolutionSolution.exists_lp_cutoff_gradient_weak_equation
     {q : SmoothRiemannianMetric I_hs M}
@@ -481,9 +537,6 @@ theorem IsWeakEvolutionSolution.exists_lp_cutoff_gradient_weak_equation
     subset_closure.trans (hΩs.trans (image_mono interior_subset))
   have hΩ₀c : IsCompact (closure Ω₀) :=
     hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
-  have hmeasure : ν ≤ (timeMeasure T).prod (volume.restrict Ω) :=
-    Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono hsub le_rfl)
-  have hV (k) : MemLp (V k) 2 ν := (Lp.memLp (V k)).mono_measure hmeasure
   have hρall : ContDiffOn ℝ (⊤ : ℕ∞) ρ (D.regular ×ˢ Ω) :=
     (MetricExtension.densityOnEuclid_family_contDiffOn hG Subset.rfl α).mono
       (Set.prod_mono Subset.rfl hchart)
@@ -509,16 +562,7 @@ theorem IsWeakEvolutionSolution.exists_lp_cutoff_gradient_weak_equation
       (prod_mono Subset.rfl subset_closure) (μ := (volume : Measure ℝ).prod volume)
     rw [← Measure.prod_restrict] at hb
     exact hb.mono_measure (Measure.prod_mono Measure.restrict_le_self le_rfl)
-  have hrinv : MemLp (fun p => (r p)⁻¹) ∞ ν := hlift _ (hrall.inv hrne).continuousOn
-  have hrt : MemLp (fun p => fderiv ℝ r p (1, 0)) ∞ ν :=
-    hlift _ ((hrall.fderiv_of_isOpen (m := (⊤ : ℕ∞)) (D.regular_isOpen.prod hΩ) (by simp)).clm_apply contDiffOn_const).continuousOn
-  have hσmem : MemLp σ ∞ ν := hlift _ hσall.continuousOn
-  have hηmem : MemLp (fun p : ℝ × EuStd => η p.2) ∞ ν := hlift _ hηall.continuousOn
   have hAmem (i j) : MemLp (A i j) ∞ ν := hlift _ (hAall i j).continuousOn
-  have hC (k) : MemLp (C k) 2 ν :=
-    (hrinv.fun_mul (r := 2) (Lp.memLp (F k))).sub
-      ((hrinv.fun_mul (r := ∞) hrt).fun_mul (r := 2)
-        (hσmem.fun_mul (r := 2) (hV k)))
   have hdηr (j) : MemLp (fun p => fderiv ℝ (fun z : ℝ × EuStd => η z.2 / r z) p
       (0, EuclideanSpace.single j 1)) ∞ ν :=
     hlift _ (((hηall.div hrall hrne).fderiv_of_isOpen (m := (⊤ : ℕ∞)) (D.regular_isOpen.prod hΩ)
@@ -532,8 +576,8 @@ theorem IsWeakEvolutionSolution.exists_lp_cutoff_gradient_weak_equation
     have hSsub : Ioo t₀ t₁ ×ˢ Ω₀ ⊆ D.regular ×ˢ Ω := by
       intro p hp
       exact ⟨hreg ⟨ht₀.le.trans hp.1.1.le, hp.1.2.le.trans ht₁.le⟩, hsub hp.2⟩
-    exact integral_cutoff_matrix_weak_equation hΩ₀ hη (hrall.mono hSsub)
-      (fun p hp => hrne p (hSsub hp)) hAmem (hC k) hηmem hrinv hdηr
-      (hfixed k) φ hφ hφc hφs
+    exact integral_cutoff_matrix_weak_equation_of_memLp hΩ₀ hη (hrall.mono hSsub)
+      (fun p hp => hrne p (hSsub hp)) hAmem hdηr
+      (hfixed_source.2.1 k) (hfixed_source.2.2.1 k) (hfixed k) φ hφ hφc hφs
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

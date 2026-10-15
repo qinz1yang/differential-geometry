@@ -344,8 +344,16 @@ theorem exists_const_sum_eLpNorm_pou_covDerivLowerOrderTerm_le_uniform
   set n : ℕ := Module.finrank ℝ E with hn_def
   set Npair : ℕ := Fintype.card ((Fin r → Fin n) × (Fin s → Fin n))
     with hNpair_def
-  refine ⟨n * (Npair * (Ccoeff * Ccomp)), by positivity, ?_⟩
+  refine ⟨n * (Npair * (Ccoeff * Ccomp)),
+    mul_nonneg (Nat.cast_nonneg n)
+      (mul_nonneg (Nat.cast_nonneg Npair) (mul_nonneg hCcoeff_nn hCcomp_nn)), ?_⟩
   intro S Idx Jdx
+  have hnorm_cast : ENNReal.ofReal ‖S‖ = (‖S‖₊ : ℝ≥0∞) :=
+    (ofReal_norm S).trans (enorm_eq_nnnorm S)
+  have hconstant (k : ℕ) (D : ℝ) :
+      (k : ℝ≥0∞) * (ENNReal.ofReal D * (‖S‖₊ : ℝ≥0∞)) =
+        ENNReal.ofReal ((k : ℝ) * D) * (‖S‖₊ : ℝ≥0∞) := by
+    rw [ENNReal.ofReal_mul (Nat.cast_nonneg k), ENNReal.ofReal_natCast, mul_assoc]
   set μ : Measure EuclN :=
     (volume : Measure EuclN).restrict (chartTargetEuclid (I := I) (M := M) α)
     with hμ_def
@@ -380,28 +388,6 @@ theorem exists_const_sum_eLpNorm_pou_covDerivLowerOrderTerm_le_uniform
       exact chartPushedRaw_pou_mul_lowerOrderTerm_eq
         (I := I) (M := M) g r s S.toCcTensor α m Idx Jdx hy
     rw [eLpNorm_congr_ae hae]
-    have hmeas : ∀ p : (Fin r → Fin n) × (Fin s → Fin n),
-        AEStronglyMeasurable
-          (fun y : EuclN =>
-            covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx p.1
-                Jdx p.2 y *
-              tensorChartComponent (I := I) (M := M) g r s S.toCcTensor α
-                p.1 p.2 y) μ := by
-      intro p
-      rw [hμ_def]
-      have hcont_on : ContinuousOn
-          (fun y : EuclN =>
-            covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx p.1
-                Jdx p.2 y *
-              tensorChartComponent (I := I) (M := M) g r s S.toCcTensor α
-                p.1 p.2 y)
-          (chartTargetEuclid (I := I) (M := M) α) := by
-        refine ContinuousOn.mul ?_ ?_
-        · exact (covDerivLowerOrderCoeff_contDiffOn (I := I) (M := M)
-            g r s α m Idx p.1 Jdx p.2).continuousOn
-        · exact (tensorChartComponent_continuous' (I := I) (M := M)
-            g r s S.toCcTensor α p.1 p.2).continuousOn
-      exact hcont_on.aestronglyMeasurable hμ_meas
     have hcomp_h1 : ∀ p : (Fin r → Fin n) × (Fin s → Fin n),
         eLpNorm (tensorChartComponent (I := I) (M := M)
             g r s S.toCcTensor α p.1 p.2) 2 μ ≤
@@ -411,9 +397,7 @@ theorem exists_const_sum_eLpNorm_pou_covDerivLowerOrderTerm_le_uniform
       have hb := hCcomp S.toCcTensor p.1 p.2
       rw [chartLebesgueMeasure] at hb
       refine hb.trans (mul_le_mul_of_nonneg_left ?_ (zero_le))
-      rw [show ((‖S‖₊ : ℝ≥0∞)) = ENNReal.ofReal ‖S‖ from by
-        rw [show ((‖S‖₊ : ℝ≥0∞)) = ‖S‖ₑ from (enorm_eq_nnnorm S).symm,
-          ← ofReal_norm S]]
+      rw [← hnorm_cast]
       exact ENNReal.ofReal_le_ofReal
         (SmoothCcTensorH1.l2Norm_le_h1Norm (I := I) (M := M) S)
     have hsummand : ∀ p : (Fin r → Fin n) × (Fin s → Fin n),
@@ -442,17 +426,13 @@ theorem exists_const_sum_eLpNorm_pou_covDerivLowerOrderTerm_le_uniform
       refine (h1.trans
         (mul_le_mul_of_nonneg_left (hcomp_h1 p) (zero_le))).trans_eq ?_
       rw [ENNReal.ofReal_mul hCcoeff_nn, mul_assoc]
-    refine (eLpNorm_sum_le (p := (2 : ℝ≥0∞)) (by norm_num)).trans ?_
+    refine (eLpNorm_sum_le (p := (2 : ℝ≥0∞)) one_le_two).trans ?_
     refine (Finset.sum_le_sum (fun p _ => hsummand p)).trans ?_
     rw [Finset.sum_const, Finset.card_univ, ← hNpair_def, nsmul_eq_mul]
-    rw [show ((Npair : ℝ≥0∞)) = ENNReal.ofReal (Npair : ℝ) from by
-      rw [ENNReal.ofReal_natCast]]
-    rw [← mul_assoc, ← ENNReal.ofReal_mul (by positivity)]
+    exact (hconstant Npair (Ccoeff * Ccomp)).le
   refine (Finset.sum_le_sum (fun m _ => hdir m)).trans ?_
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-  rw [show ((n : ℝ≥0∞)) = ENNReal.ofReal (n : ℝ) from by
-    rw [ENNReal.ofReal_natCast]]
-  rw [← mul_assoc, ← ENNReal.ofReal_mul (by positivity)]
+  exact (hconstant n (Npair * (Ccoeff * Ccomp))).le
 
 end TensorSpectral
 end Parabolic

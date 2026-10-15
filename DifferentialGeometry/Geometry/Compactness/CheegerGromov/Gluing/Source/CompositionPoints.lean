@@ -127,16 +127,14 @@ theorem hat_source_points_of_composition
                 (X.obj (L.φ n)).metric (center gamma)).symm
                   (A gamma b (B gamma a ((NormalCoordinates.normalChartAt (I := I)
                     (X.obj (L.φ n)).metric (center gamma)) x)))) < eps := by
-  let : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
-  let : ChartedSpace H (X.obj (L.φ n)).M := (X.obj (L.φ n)).charted
-  let : IsManifold I ∞ (X.obj (L.φ n)).M := (X.obj (L.φ n)).smooth
-  let : SigmaCompactSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).sigmaCompact
-  let : T2Space (X.obj (L.φ n)).M := (X.obj (L.φ n)).t2
-  let : T2Space (TangentBundle I (X.obj (L.φ n)).M) :=
-    (X.obj (L.φ n)).t2TangentBundle
-  let : ConnectedSpace (X.obj (L.φ n)).M := hconn
-  let : TopologicalSpace.MetrizableSpace (X.obj (L.φ n)).M :=
-    Manifold.metrizableSpace I (X.obj (L.φ n)).M
+  let := (X.obj (L.φ n)).topology
+  let := (X.obj (L.φ n)).charted
+  let := (X.obj (L.φ n)).smooth
+  let := (X.obj (L.φ n)).sigmaCompact
+  let := (X.obj (L.φ n)).t2
+  let := (X.obj (L.φ n)).t2TangentBundle
+  let := hconn
+  let := Manifold.metrizableSpace I (X.obj (L.φ n)).M
   let : T3Space (X.obj (L.φ n)).M := inferInstance
   let : RiemannianBundle
       (fun x : (X.obj (L.φ n)).M => TangentSpace I x) :=
@@ -145,8 +143,7 @@ theorem hat_source_points_of_composition
       (fun x : (X.obj (L.φ n)).M => TangentSpace I x) :=
     ⟨(X.obj (L.φ n)).metric.inner,
       (X.obj (L.φ n)).metric.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let : MetricSpace (X.obj (L.φ n)).M :=
-    HopfRinow.riemMetricSpace (I := I) (M := (X.obj (L.φ n)).M)
+  let := HopfRinow.riemMetricSpace (I := I) (M := (X.obj (L.φ n)).M)
   intro gamma eps heps
   let ψ := NormalCoordinates.normalChartAt (I := I) (X.obj (L.φ n)).metric
     (center gamma)
@@ -155,26 +152,22 @@ theorem hat_source_points_of_composition
     ψ.contMDiffOn_toFun.continuousOn.mono (hsrcK gamma)
   have hKimg : IsCompact (ψ '' sourceK gamma) :=
     (hKsrc gamma).image_of_continuousOn hcont
-  have hclose : forall delta : Real, delta > 0 -> exists N : Nat,
-      forall a : Nat, a >= N -> forall b : Nat, b >= N -> forall v : E,
-        v ∈ ψ '' sourceK gamma -> dist (A gamma b (B gamma a v)) v < delta := by
-    intro delta hdelta
-    exact mapCInf_comp_pair_dist_tail
+  have hclose :=
+    mapCInf_comp_pair_dist_tail
       (E := E) (F := E) (U := U gamma) (V := V gamma)
       (K := ψ '' sourceK gamma) (hVopen gamma) (B gamma) (Binf gamma)
       (A gamma) (Ainf gamma) (hB gamma) (hA gamma) (hBcont gamma)
-      (hAcont gamma) (hid gamma) hKimg (hKU gamma) (hKV gamma) delta hdelta
-  obtain ⟨N, hN⟩ :=
-    chart_points_converge_on_source_compact (I := I) (g := (X.obj (L.φ n)).metric)
+      (hAcont gamma) (hid gamma) hKimg (hKU gamma) (hKV gamma)
+  exact
+    (chart_points_converge_on_source_compact (I := I) (g := (X.obj (L.φ n)).metric)
       (p := center gamma)
       (S := NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n ∩
         (NetLimitData.hatBall (I := I) (X := X) (hd := hd) (D := D)
           (P := P) (L := L) (pb := pb) (r := r) (k := n) (γ := gamma) :
           Set (X.obj (L.φ n)).M))
       (Ksrc := sourceK gamma) (hKsrc gamma) (hSsub gamma) (hsrcK gamma)
-      (fun a b v => A gamma b (B gamma a v)) hclose eps heps
-  refine ⟨N, fun a ha b hb x hx hhat => ?_⟩
-  exact hN a ha b hb x ⟨hx, hhat⟩
+      (fun a b v => A gamma b (B gamma a v)) hclose eps heps).imp
+        (fun N hN a ha b hb x hx hhat => hN a ha b hb x ⟨hx, hhat⟩)
 
 omit [FiniteDimensional ℝ E] in
 theorem hatSupportPointsOfComp

@@ -302,10 +302,12 @@ theorem gaf07_slim_whole_fibre_axis_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) 
         (C.toChain.E p)) ⁻¹' {w}) := by
   have hri := hρ i.1
   have hY := C.gaf07_slim_fibre_mem_Y_axis_GAFD hc w i hm hr
-  obtain ⟨p₀, hp₀⟩ := C.gaf07_slim_onto_GAFC w hW
-  have hY₀ := hY p₀ hp₀
-  have hV₀ := C.toChain.slim_mem_patch_of_domain5_BAS i hY₀.1 hY₀.2
-  rw [C.stageMap_two_eq_GAFC, hp₀] at hV₀
+  have hV₀ : w ∈ C.toChain.slimPatch_BAS i := by
+    obtain ⟨p₀, hp₀⟩ := C.gaf07_slim_onto_GAFC w hW
+    have hY₀ := hY p₀ hp₀
+    have hpatch := C.toChain.slim_mem_patch_of_domain5_BAS i hY₀.1 hY₀.2
+    rw [C.stageMap_two_eq_GAFC, hp₀] at hpatch
+    exact hpatch
   have hv : gafSlimMarker P.toLocalChartFamily P.zero i w = ρ i.1 :=
     C.gaf05_slimPatch_marker_GAFC i w hV₀
   have hcoord := slim_retained_coord_eq_GAFC (P := P) i
@@ -343,10 +345,11 @@ theorem gaf07_slim_whole_fibre_axis_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) 
       refine hinj hVp hV₀ ?_
       rw [hcoord, hcoord]
       exact hpa
-  obtain ⟨⟨φ⟩, hconn, -⟩ := C.toChain.gaf07_slim_level_GAFC hc i ha
-  refine ⟨ha, heq, ⟨(Homeomorph.setCongr heq).trans φ.symm⟩, ?_⟩
+  have hlevel := C.toChain.gaf07_slim_level_GAFC hc i ha
+  have hFhomeo := hlevel.1.map fun φ => (Homeomorph.setCongr heq).trans φ.symm
+  refine ⟨ha, heq, hFhomeo, ?_⟩
   rw [heq]
-  exact hconn
+  exact hlevel.2.1
 
 /-- **GAF07, whole stage fibre = whole final fibre, slim stage** (B:6150–6165): for `w ∈ W₃` in the
 axis ratio piece of `i`, `w ∈ V_i⁰` with `Θ₃ w = w` and `f₃⁻¹(w) = (π₃E)⁻¹(w)` as WHOLE subsets. -/

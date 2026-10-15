@@ -92,6 +92,20 @@ theorem integrable_riemannianFiberNormSq_toSection
   exact (riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x
     (W.toSection x)).symm
 
+private theorem le_sqrt_mul_of_integral_sq
+    {α : Type*} [MeasurableSpace α] {μ : Measure α} {f k : α → ℝ}
+    {a b C : ℝ} (hC : 0 ≤ C) (hb : 0 ≤ b)
+    (ha : a ^ 2 = ∫ x, f x ∂μ) (hb_sq : b ^ 2 = ∫ x, k x ∂μ)
+    (hf : Integrable f μ) (hk : Integrable k μ)
+    (hfk : ∀ x, f x ≤ C * k x) : a ≤ Real.sqrt C * b := by
+  have hsq : a ^ 2 ≤ C * b ^ 2 :=
+    ha.le.trans ((integral_mono hf (hk.const_mul C) hfk).trans_eq
+      ((integral_const_mul C k).trans (congrArg (fun t : ℝ => C * t) hb_sq.symm)))
+  have hrhs : (Real.sqrt C * b) ^ 2 = C * b ^ 2 := by
+    rw [mul_pow, Real.sq_sqrt hC]
+  exact le_of_sq_le_sq (hsq.trans_eq hrhs.symm)
+    (mul_nonneg (Real.sqrt_nonneg C) hb)
+
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem norm_homTensorRSApply_le_sqrt_mul
     (Ψ : Π x : M, TensorRSSpace r s I x →L[ℝ] TensorRSSpace r s I x)
@@ -114,29 +128,15 @@ theorem norm_homTensorRSApply_le_sqrt_mul
     rw [SmoothCcTensor.norm_def, ← hsec,
       tensorL2Norm_sq_eq_integral_riemannianFiberNormSq (I := I) (M := M) g r s
         (fun x => W.toSection x)]
-  have hsq_int :
-      ‖homTensorRSApply (I := I) (M := M) g r s s Ψ hΨ W‖ ^ 2 ≤ C * ‖W‖ ^ 2 := by
-    calc
-      ‖homTensorRSApply (I := I) (M := M) g r s s Ψ hΨ W‖ ^ 2 =
-          ∫ x, riemannianFiberNormSq (I := I) (M := M) g r s x (Ψ x (W.toSection x))
-            ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
-        norm_homTensorRSApply_sq_eq_integral (I := I) (M := M) (g := g) (r := r) (s := s)
-          Ψ hΨ W
-      _ ≤ ∫ x, C * riemannianFiberNormSq (I := I) (M := M) g r s x (W.toSection x)
-            ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
-        integral_mono
-          (integrable_riemannianFiberNormSq_homTensorRSApply (I := I) (M := M)
-            (g := g) (r := r) (s := s) Ψ hΨ W)
-          ((integrable_riemannianFiberNormSq_toSection (I := I) (M := M)
-            (g := g) (r := r) (s := s) W).const_mul C)
-          (fun x => hbound x (W.toSection x))
-      _ = C * (∫ x, riemannianFiberNormSq (I := I) (M := M) g r s x (W.toSection x)
-            ∂(riemannianVolumeMeasure (I := I) (M := M) g)) := integral_const_mul C _
-      _ = C * ‖W‖ ^ 2 := congrArg (fun a : ℝ => C * a) hWsq.symm
-  have hsq_rhs : (Real.sqrt C * ‖W‖) ^ 2 = C * ‖W‖ ^ 2 := by
-    rw [mul_pow, Real.sq_sqrt hC]
-  exact le_of_sq_le_sq (hsq_int.trans_eq hsq_rhs.symm)
-    (mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _))
+  exact le_sqrt_mul_of_integral_sq hC (norm_nonneg W)
+    (norm_homTensorRSApply_sq_eq_integral (I := I) (M := M) (g := g) (r := r) (s := s)
+      Ψ hΨ W)
+    hWsq
+    (integrable_riemannianFiberNormSq_homTensorRSApply (I := I) (M := M)
+      (g := g) (r := r) (s := s) Ψ hΨ W)
+    (integrable_riemannianFiberNormSq_toSection (I := I) (M := M)
+      (g := g) (r := r) (s := s) W)
+    (fun x => hbound x (W.toSection x))
 
 def fibreFieldMulSmoothCLM
     (g : SmoothRiemannianMetric I M) (r s : ℕ)

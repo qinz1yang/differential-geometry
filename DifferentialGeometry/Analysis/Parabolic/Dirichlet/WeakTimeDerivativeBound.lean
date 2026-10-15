@@ -318,6 +318,49 @@ private theorem norm_weak_time_source_le
   simpa only [J, aa, VV, Fintype.sum_sum_type, Fintype.sum_prod_type,
       Sum.elim_inl, Sum.elim_inr, Fintype.sum_unique, add_assoc] using hn
 
+private theorem memLp_time_space_of_volume_restrict
+    {P : Type*} [MeasurableSpace P] {η : Measure P} [SFinite η]
+    {T t₀ t₁ : ℝ} {Ω Ω₀ : Set P} {p : ℝ≥0∞} {f : ℝ × P → ℝ}
+    (hf : MemLp f p (((volume : Measure ℝ).prod η).restrict (Icc 0 T ×ˢ Ω)))
+    (hΩ : Ω₀ ⊆ Ω) :
+    MemLp f p (((timeMeasure T).restrict (Icc t₀ t₁)).prod (η.restrict Ω₀)) := by
+  rw [← Measure.prod_restrict] at hf
+  exact hf.mono_measure
+    (Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono hΩ le_rfl))
+
+private theorem norm_weighted_weak_time_source_le
+    {P ι : Type*} [MeasurableSpace P] [Fintype ι] {μ : Measure P}
+    (s : P → ℝ) (a d : ι → ι → P → ℝ)
+    (ha : ∀ i j, MemLp (fun p => s p * a i j p) ∞ μ)
+    (hd : ∀ i j, MemLp (fun p => s p * d i j p) ∞ μ)
+    (c : ι → P → ℝ) (hc : ∀ i, MemLp (fun p => s p * c i p) ∞ μ)
+    (b : P → ℝ) (hb : MemLp (fun p => s p * b p) ∞ μ)
+    (H : ι → ι → Lp ℝ 2 μ)
+    (V : ι → P → ℝ) (hV : ∀ i, MemLp (V i) 2 μ)
+    (U : P → ℝ) (hU : MemLp U 2 μ) (R : Lp ℝ 2 μ)
+    (hR : R =ᵐ[μ] fun p => s p *
+      ((∑ i, ∑ j, (a i j p * H i j p + d i j p * V i p)) +
+        (∑ i, c i p * V i p) + b p * U p)) :
+    ‖R‖ ≤
+      (∑ i, ∑ j, lpNorm (fun p => s p * a i j p) ∞ μ * ‖H i j‖) +
+      (∑ i, ∑ j, lpNorm (fun p => s p * d i j p) ∞ μ * lpNorm (V i) 2 μ) +
+      (∑ i, lpNorm (fun p => s p * c i p) ∞ μ * lpNorm (V i) 2 μ) +
+      lpNorm (fun p => s p * b p) ∞ μ * lpNorm U 2 μ := by
+  have he : R =ᵐ[μ] fun p =>
+      (∑ i, ∑ j, (s p * a i j p) * H i j p) +
+      (∑ i, ∑ j, (s p * d i j p) * V i p) +
+      (∑ i, (s p * c i p) * V i p) + (s p * b p) * U p := by
+    filter_upwards [hR] with p hp
+    rw [hp]
+    simp only [Finset.sum_add_distrib, mul_add, Finset.mul_sum, mul_assoc]
+  have hn := norm_weak_time_source_le
+    (fun i j p => s p * a i j p) (fun i j p => s p * d i j p) ha hd
+    (fun i p => s p * c i p) hc (fun p => s p * b p) hb
+    (fun i j p => H i j p) (fun i j => Lp.memLp (H i j)) V hV U hU R he
+  have hHnorm (i j) : lpNorm (fun p => H i j p) 2 μ = ‖H i j‖ := by
+    rw [← toReal_eLpNorm, Lp.norm_def]
+  simpa only [hHnorm] using hn
+
 theorem IsWeakEvolutionSolution.norm_weak_time_derivative_le
     {q : SmoothRiemannianMetric I_hs M}
     {D : RealTimeInterval}
@@ -399,38 +442,32 @@ theorem IsWeakEvolutionSolution.norm_weak_time_derivative_le
   have hA (i j) : MemLp (A i j) ∞ ν := by
     have hb := MetricExtension.weightedInvGramOnEuclid_family_memLp_top hG isCompact_Icc hreg α
       hΩ₀.measurableSet hΩ₀c hΩ₀target i j (volume.prod volume)
-    rw [← Measure.prod_restrict] at hb
-    exact hb.mono_measure (Measure.prod_mono Measure.restrict_le_self le_rfl)
+    exact memLp_time_space_of_volume_restrict hb Subset.rfl
   have hDA (i j) : MemLp
       (fun p => fderiv ℝ (fun z => A i j (p.1, z)) p.2 (EuclideanSpace.single j 1)) ∞ ν := by
     have hb := MetricExtension.weightedInvGramOnEuclid_family_fderiv_memLp_top hG isCompact_Icc hreg α
       hΩ₀.measurableSet hΩ₀c hΩ₀s i j j (volume.prod volume)
-    rw [← Measure.prod_restrict] at hb
-    exact hb.mono_measure (Measure.prod_mono Measure.restrict_le_self le_rfl)
+    exact memLp_time_space_of_volume_restrict hb Subset.rfl
   have hρ : MemLp ρ ∞ (μ.prod (volume.restrict Ω₀)) := by
     have hb := MetricExtension.densityOnEuclid_family_memLp_top hG isCompact_Icc hreg α
       hΩ₀.measurableSet hΩ₀c (hΩ₀s.trans (image_mono interior_subset)) (volume.prod volume)
-    rw [← Measure.prod_restrict] at hb
-    exact hb.mono_measure (Measure.prod_mono Measure.restrict_le_self le_rfl)
+    exact memLp_time_space_of_volume_restrict hb Subset.rfl
   have hB (i) : MemLp (B i) ∞ (μ.prod (volume.restrict Ω₀)) := by
     have hb := MetricExtension.chartCoeffOnE_comp_toEuclidean_symm_family_memLp_top X isCompact_Icc
       measurableSet_Icc α (hXcont.mono (prod_mono Subset.rfl (subset_univ _)))
       hΩ₀.measurableSet hΩ₀c (hΩ₀s.trans (image_mono interior_subset)) i (volume.prod volume)
-    rw [← Measure.prod_restrict] at hb
-    exact hb.mono_measure (Measure.prod_mono Measure.restrict_le_self le_rfl)
+    exact memLp_time_space_of_volume_restrict hb Subset.rfl
   have hτ : MemLp τ ∞ (μ.prod (volume.restrict Ω₀)) := by
     have hb := MetricExtension.traceTimeDerivMetric_comp_chartInverse_memLp_top hG isCompact_Icc
       hreg α hΩ₀.measurableSet hΩ₀c (hΩ₀s.trans (image_mono interior_subset)) (volume.prod volume)
-    rw [← Measure.prod_restrict] at hb
-    exact hb.mono_measure (Measure.prod_mono Measure.restrict_le_self le_rfl)
+    exact memLp_time_space_of_volume_restrict hb Subset.rfl
   have ha : MemLp (fun p : ℝ × EuStd => a p.1) ∞ (μ.prod (volume.restrict Ω₀)) := by
     have hc := hacont.comp continuousOn_fst (fun _ hp => hp.1 : MapsTo Prod.fst
       (Icc (0 : ℝ) T ×ˢ closure Ω₀) (Icc (0 : ℝ) T))
     have hb := hc.memLp_top_of_subset_isCompact (isCompact_Icc.prod hΩ₀c)
       (measurableSet_Icc.prod hΩ₀.measurableSet) (prod_mono Subset.rfl subset_closure)
       (μ := (volume : Measure ℝ).prod volume)
-    rw [← Measure.prod_restrict] at hb
-    exact hb.mono_measure (Measure.prod_mono Measure.restrict_le_self le_rfl)
+    exact memLp_time_space_of_volume_restrict hb Subset.rfl
   have hC (i) : MemLp (C i) ∞ (μ.prod (volume.restrict Ω₀)) := hρ.fun_mul (r := ∞) (hB i)
   have hC₀ : MemLp C₀ ∞ (μ.prod (volume.restrict Ω₀)) := hρ.fun_mul (r := ∞) ((hτ.const_mul (1 / 2 : ℝ)).sub ha)
   let chartTarget := toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target
@@ -448,35 +485,21 @@ theorem IsWeakEvolutionSolution.norm_weak_time_derivative_le
     have h := (hc.mono (Set.prod_mono hreg hΩV)).memLp_top_of_subset_isCompact
       (isCompact_Icc.prod hΩc) (measurableSet_Icc.prod hΩ.measurableSet)
       (Set.prod_mono Subset.rfl subset_closure) (μ := (volume : Measure ℝ).prod volume)
-    rw [← Measure.prod_restrict] at h
-    exact h.mono_measure hmeasure
+    exact memLp_time_space_of_volume_restrict h hsub
   have hDρ : MemLp (fun p => fderiv ℝ ρ p v) ∞ ν := by
     have hc : ContDiffOn ℝ (⊤ : ℕ∞) (fun p => fderiv ℝ ρ p v) (D.regular ×ˢ chartTarget) :=
       (hρsmooth.fderiv_of_isOpen (D.regular_isOpen.prod hTarget) (by simp)).clm_apply contDiffOn_const
     have h := (hc.continuousOn.mono (Set.prod_mono hreg hΩV)).memLp_top_of_subset_isCompact
       (isCompact_Icc.prod hΩc) (measurableSet_Icc.prod hΩ.measurableSet)
       (Set.prod_mono Subset.rfl subset_closure) (μ := (volume : Measure ℝ).prod volume)
-    rw [← Measure.prod_restrict] at h
-    exact h.mono_measure hmeasure
-  have he : R =ᵐ[ν] fun p =>
-      (∑ i, ∑ j, ((ρ p)⁻¹ * A i j p) * H i j p) +
-      (∑ i, ∑ j, ((ρ p)⁻¹ * fderiv ℝ (fun z => A i j (p.1, z)) p.2
-        (EuclideanSpace.single j 1)) * V i p) +
-      (∑ i, ((ρ p)⁻¹ * C i p) * V i p) +
-      ((ρ p)⁻¹ * (C₀ p - fderiv ℝ ρ p (1, 0))) * U p := by
-    filter_upwards [hformula] with p hp
-    rw [hp]
-    simp only [Finset.sum_add_distrib, mul_add, Finset.mul_sum, mul_assoc]
-  have hn := norm_weak_time_source_le
-    (fun i j p => (ρ p)⁻¹ * A i j p)
-    (fun i j p => (ρ p)⁻¹ * fderiv ℝ (fun z => A i j (p.1, z)) p.2 (EuclideanSpace.single j 1))
-    (fun i j => hρinv.fun_mul (hA i j)) (fun i j => hρinv.fun_mul (hDA i j))
-    (fun i p => (ρ p)⁻¹ * C i p) (fun i => hρinv.fun_mul (hC i))
-    (fun p => (ρ p)⁻¹ * (C₀ p - fderiv ℝ ρ p (1, 0))) (hρinv.fun_mul (hC₀.sub hDρ))
-    (fun i j p => H i j p) (fun i j => Lp.memLp (H i j))
-    (fun i p => V i p) hV U hU R he
-  have hHnorm (i j) : lpNorm (fun p => H i j p) 2 ν = ‖H i j‖ := by
-    rw [← toReal_eLpNorm, Lp.norm_def]
-  simpa only [hHnorm] using hn
+    exact memLp_time_space_of_volume_restrict h hsub
+  exact norm_weighted_weak_time_source_le
+    (fun p => (ρ p)⁻¹) A
+    (fun i j p => fderiv ℝ (fun z => A i j (p.1, z)) p.2 (EuclideanSpace.single j 1))
+    (fun i j => hρinv.fun_mul (r := ∞) (hA i j))
+    (fun i j => hρinv.fun_mul (r := ∞) (hDA i j))
+    C (fun i => hρinv.fun_mul (r := ∞) (hC i))
+    (fun p => C₀ p - fderiv ℝ ρ p (1, 0)) (hρinv.fun_mul (r := ∞) (hC₀.sub hDρ))
+    H (fun i p => V i p) hV U hU R hformula
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

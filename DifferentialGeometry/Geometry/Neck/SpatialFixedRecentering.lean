@@ -121,14 +121,14 @@ theorem exists_spatial_neck_at_limit_of_tendsto_centers
     ((metricScalar_smooth g).continuous.tendsto p |>.comp hx).eventually (Iio_mem_nhds hRpB)
   let r := Real.sqrt (1 - eps) / Real.sqrt B
   have hr : 0 < r := div_pos (Real.sqrt_pos.mpr (by linarith)) (Real.sqrt_pos.mpr hB)
-  have hdist : Tendsto (fun n => riemannianEDistOf g (x n) p) l (𝓝 0) := by
-    have hc := (DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist g p).tendsto p
-    have h := hc.comp hx
-    change Tendsto (fun n => riemannianEDistOf g p (x n)) l (𝓝 (riemannianEDistOf g p p)) at h
-    rw [riemannianEDistOf_self] at h
-    exact h.congr' (Eventually.of_forall fun n => riemannianEDistOf_comm g p (x n))
-  obtain ⟨n, ⟨nk⟩, hR, hd⟩ :=
-    (hnecks.and (hscalar.and (hdist.eventually (Iio_mem_nhds (ENNReal.ofReal_pos.mpr hr))))).exists
+  have hdist : ∀ᶠ n in l, riemannianEDistOf g (x n) p < ENNReal.ofReal r := by
+    have hc : Tendsto (fun y : M => riemannianEDistOf g p y)
+        (𝓝 p) (𝓝 (riemannianEDistOf g p p)) :=
+      (DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist g p).tendsto p
+    rw [riemannianEDistOf_self] at hc
+    exact ((hc.comp hx).eventually (Iio_mem_nhds (ENNReal.ofReal_pos.mpr hr))).mono
+      (fun n hn => (riemannianEDistOf_comm g (x n) p).trans_lt hn)
+  obtain ⟨n, ⟨nk⟩, hR, hd⟩ := (hnecks.and (hscalar.and hdist)).exists
   have hroot := Real.sqrt_pos.mpr nk.Q_pos
   have hrad : r ≤ Real.sqrt (1 - eps) / Real.sqrt (metricScalarAt g (x n)) := by
     apply div_le_div_of_nonneg_left (Real.sqrt_nonneg _) hroot
@@ -144,7 +144,9 @@ theorem exists_spatial_neck_at_limit_of_tendsto_centers
     have hb : |a| ≤ 1 := abs_le.mpr ha.2
     have hm := mul_le_mul_of_nonneg_right hb heps.le
     linarith [nk.eps_small]
-  obtain ⟨out, _, _⟩ := nk.exists_at_coordinate_of_tolerance hsmall hreserve q hshift
-  exact hmap ▸ ⟨out⟩
+  have hout : Nonempty (SpatialNeck g alpha (nk.map (q, a))) :=
+    (nk.exists_at_coordinate_of_tolerance hsmall hreserve q hshift).elim
+      (fun out _ => Nonempty.intro out)
+  exact Eq.ndrec (motive := fun y : M => Nonempty (SpatialNeck g alpha y)) hout hmap
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

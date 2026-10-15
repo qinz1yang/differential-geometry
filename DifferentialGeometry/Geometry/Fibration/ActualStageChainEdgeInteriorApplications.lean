@@ -164,6 +164,12 @@ theorem smaller_set_interior_X2_C14Z_EFC
           P.toLocalChartPackets.zero (Ĉ.toChain.E p)) / Ĉ.toChain.scale p ≤ 4 * Δ})) :=
   Ĉ.smaller_set_interior_X2_EFC k hball hη ht
 
+private theorem mem_relInterior_iff_of_interior_eq_fdc03
+    {A B C : Set X} {x : X} (hx : x ∈ interior A) (hBC : interior B = C) :
+    (x ∈ Subtype.val '' interior (Subtype.val ⁻¹' (A ∩ B) : Set A) ↔ x ∈ C) := by
+  exact (mem_relInterior_iff_of_mem_interior_EFC hx).trans
+    (Iff.of_eq (congrArg (fun U : Set X => x ∈ U) hBC))
+
 /-- **FDC03's relative removal at ambient interior points of the actual `M₂`** (final closed
 family): with `Z = ⋃_k Z_k` (ZSP02), `M₁ = M \ int Z`, `M₂ = M₁ \ int_{M₁} Sl` for a slim set `Sl`,
 `M^edge = M₂ ∩ X₂` and `M₃ = M₂ \ int_{M₂} M^edge`: at every `x ∈ int M₂`,
@@ -217,7 +223,7 @@ theorem fdc03_relative_removal_C14Z_EFC
           ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily
               P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E x)‖ <
             4 * Δ * ρ k.1}) := by
-  refine (mem_relInterior_iff_of_mem_interior_EFC hx).trans ?_
-  exact Set.ext_iff.mp (Ĉ.interior_edgeBase_eq_EFC hΔ hc hϑ hε0 hε hγc hγc1 hβc1) x
+  exact mem_relInterior_iff_of_interior_eq_fdc03 hx
+    (interior_edgeBase_eq_C14Z_EFC (P := P) Ĉ hΔ hc hϑ hε0 hε hγc hγc1 hβc1)
 
 end DifferentialGeometry.Geometry.Collapse

@@ -143,9 +143,8 @@ def cutC1_R74 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
 /-- `C₂ ⊆ B₂ = W₂ ∩ edgeRatio`. -/
 theorem cutC2_subset_R74 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     (Kb : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) :
-    C.cutC2_R74 Kb ⊆ C.toChain.finalBase_BAS 1 ∩ edgeRatio_R74 P := by
-  rintro _ ⟨x, hx, rfl⟩
-  exact hx.2.1
+    C.cutC2_R74 Kb ⊆ C.toChain.finalBase_BAS 1 ∩ edgeRatio_R74 P := fun _ ⟨_, hx, hxy⟩ =>
+  hxy ▸ hx.2.1
 
 end Gaf02ChainE
 

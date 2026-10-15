@@ -316,13 +316,14 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_hessian_equation
       ((Lp.memLp (F k)).locallyIntegrable (by norm_num))
       ((Lp.memLp (DF k l)).locallyIntegrable (by norm_num)) l (hDF k l) φ hφ hφc
       (hφs.trans (prod_mono (subset_univ _) Subset.rfl))
-  choose S hSformula hS using fun k l => exists_lp_differentiated_forcing
+  have hforcing (k l) := exists_lp_differentiated_forcing
     (D.regular_isOpen.prod hΩ) (isOpen_Ioo.prod hΩ₀) hPO hρall hAall hlift
     (hV k) (H k) (K k) (DR k) (F k) (DF k) (hHint k) (hKint k) (htime k)
     (hDFint k) (hF k) l
   refine ⟨R, H, F, hR, hH, hHsym, hFormula, hF, K, DR, DF, hK, hDR, hDF,
-    hDFformula, hFW, hFLp, htime, hKsym, S, hSformula, ?_⟩
+    hDFformula, hFW, hFLp, htime, hKsym,
+    (fun k l => (hforcing k l).choose), (fun k l => (hforcing k l).choose_spec.1), ?_⟩
   intro k l φ hφ hφc hφs
-  simpa only [hKsym k _ l] using hS k l φ hφ hφc hφs
+  simpa only [hKsym k _ l] using (hforcing k l).choose_spec.2 φ hφ hφc hφs
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

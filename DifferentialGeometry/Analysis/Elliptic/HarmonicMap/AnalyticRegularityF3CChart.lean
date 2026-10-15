@@ -495,6 +495,29 @@ private theorem laplacian_comp_trace_F3C {X : ℂ → E} {φ : E → E} {z : ℂ
   rw [hsum] at hchain
   exact hchain
 
+open InnerProductSpace in
+private theorem laplacian_eq_neg_of_transition_F3C {X Y : ℂ → E} {φ : E → E} {z : ℂ}
+    (A B : E →L[ℝ] E →L[ℝ] E)
+    (hX : ContDiffAt ℝ 2 X z) (hφ : ContDiffAt ℝ 2 φ (X z))
+    (hloc : Y =ᶠ[𝓝 z] φ ∘ X)
+    (hΔ : Laplacian.laplacian X z =
+      -(A (fderiv ℝ X z 1) (fderiv ℝ X z 1) +
+        A (fderiv ℝ X z Complex.I) (fderiv ℝ X z Complex.I)))
+    (hT : ∀ v w : E, fderiv ℝ φ (X z) (A v w) =
+      B (fderiv ℝ φ (X z) v) (fderiv ℝ φ (X z) w) +
+        fderiv ℝ (fderiv ℝ φ) (X z) v w) :
+    Laplacian.laplacian Y z =
+      -(B (fderiv ℝ Y z 1) (fderiv ℝ Y z 1) +
+        B (fderiv ℝ Y z Complex.I) (fderiv ℝ Y z Complex.I)) := by
+  have hDX : ∀ v : ℂ, fderiv ℝ Y z v = fderiv ℝ φ (X z) (fderiv ℝ X z v) := by
+    intro v
+    rw [hloc.fderiv_eq, fderiv_comp z (hφ.differentiableAt (by norm_num))
+      (hX.differentiableAt (by norm_num))]
+    rfl
+  rw [(laplacian_congr_nhds hloc).eq_of_nhds, laplacian_comp_trace_F3C hX hφ,
+    hΔ, hDX, hDX, map_neg, map_add, hT, hT]
+  exact neg_add_trace_cancel_F3C _ _ _ _
+
 open DifferentialGeometry.Geometry.Riemannian.Geodesic DifferentialGeometry.Tensor.Coordinates
   DifferentialGeometry.Geometry.Operator InnerProductSpace in
 /-- **(c3) chart 方程（选项 α）**：`e ∈ maximalAtlas ∞`（任意，不必是 `chartAt`）、
@@ -555,21 +578,13 @@ theorem laplacian_chart_eq_christoffelBilin_F3C {ι : Type*} [Fintype ι] [Decid
   have hφy₀ : φ (X₀ z) = e (U z) := by
     rw [hφdef, hX₀e]
     simp only [Function.comp_apply, (chartAt E (U z)).left_inv hsrc₀]
-  have hDX : ∀ v : ℂ, fderiv ℝ (e ∘ U) z v = fderiv ℝ φ (X₀ z) (fderiv ℝ X₀ z v) := by
-    intro v
-    rw [hloc.fderiv_eq, fderiv_comp z (hφ2.differentiableAt (by norm_num))
-      (hX₀.differentiableAt (by norm_num))]
-    rfl
-  -- Laplacian 链式法则（`stdOrthonormalBasis` 迹换成 `1, I`）
-  have hchain := laplacian_comp_trace_F3C hX₀ hφ2
-  rw [(laplacian_congr_nhds hloc).eq_of_nhds, hchain, hΔ₀, hDX, hDX, ← hφy₀]
-  have hT1 := christoffelBilin_transition_F3C G he₀ he (chartModelBasis E) b hy₀ hy₀'
-    (fderiv ℝ X₀ z 1) (fderiv ℝ X₀ z 1)
-  have hTI := christoffelBilin_transition_F3C G he₀ he (chartModelBasis E) b hy₀ hy₀'
-    (fderiv ℝ X₀ z Complex.I) (fderiv ℝ X₀ z Complex.I)
-  rw [← hφdef] at hT1 hTI
-  rw [map_neg, map_add, hT1, hTI]
-  exact neg_add_trace_cancel_F3C _ _ _ _
+  rw [← hφy₀]
+  apply laplacian_eq_neg_of_transition_F3C
+    (christoffelBilin_F3C G (chartAt E (U z)) (chartModelBasis E) (X₀ z))
+    (christoffelBilin_F3C G e b (φ (X₀ z))) hX₀ hφ2 hloc hΔ₀
+  intro v w
+  rw [hφdef]
+  exact christoffelBilin_transition_F3C G he₀ he (chartModelBasis E) b hy₀ hy₀' v w
 
 /-! ## consumer（G1）：`IsMorreyDisk` 的内部（只用 `smoothInterior` + `harmonic`） -/
 

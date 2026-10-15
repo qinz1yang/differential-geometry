@@ -430,9 +430,10 @@ theorem eventually_simultaneous_slim_packets_with_comparison_reordered
     refine intervalIntegral.intervalIntegral_pos_of_pos_on
       ((Real.continuous_sinh.pow 2).intervalIntegrable _ _) (fun x hx => ?_) zero_lt_one
     exact pow_pos (Real.sinh_pos_iff.mpr hx.1) 2
-  have H := eventually_simultaneous_local_cover_with_regular_edge_slabs_reordered.{0, 0, u}
-    (E := E3) (H := E3) (I := 𝓘(ℝ, E3)) hdim hσs hσs1 K A hA
-  refine Exists.elim H fun a₂ H => ⟨a₂, H.1, fun γ hγ hγ1 => ?_⟩
+  refine Exists.elim
+    (eventually_simultaneous_local_cover_with_regular_edge_slabs_reordered.{0, 0, u}
+      (E := E3) (H := E3) (I := 𝓘(ℝ, E3)) hdim hσs hσs1 K A hA)
+    fun a₂ H => ⟨a₂, H.1, fun γ hγ hγ1 => ?_⟩
   refine Exists.elim (H.2 γ hγ hγ1) fun β₀ H =>
     ⟨β₀, H.1, H.2.1, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
   refine Exists.elim (H.2.2 βc γc hβc hβγ hγc hγc1) fun σ₀ H => ⟨σ₀, H.1, ?_⟩
@@ -450,11 +451,10 @@ theorem eventually_simultaneous_slim_packets_with_comparison_reordered
   refine Exists.elim (H.2.2 σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend) fun w₀ H =>
     ⟨w₀, H.1, fun w hw hww hwc b hb hbs hbc hbb₁ hsource εm Rm hεm => ?_⟩
   -- LPA01's `v_*` and `𝒜` for this `w` (A:30301–30306), fixed BEFORE `b₀`
-  have hden : 1 < 2 * (1 + 2 * Λ⁻¹) ^ 3 := by
-    have h := one_le_pow₀ (show 1 ≤ 1 + 2 * Λ⁻¹ by linarith [inv_pos.mpr hΛ]) (n := 3)
-    linarith
   have hv : 0 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) :=
-    div_pos (div_pos hw (by linarith)) (by positivity)
+    div_pos (div_pos hw (mul_pos two_pos
+      (pow_pos (add_pos zero_lt_one (mul_pos two_pos (inv_pos.mpr hΛ))) 3)))
+      (mul_pos (by norm_num) hI)
   refine Exists.elim (slimCentre_comparison_upgrade_threshold hΔ1 hσs hσs1 K hK hv
     (fun R => 2 ^ (K + 2) * A (2 * R + 2) (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) hεm Rm) fun βm Hm => ?_
   refine Exists.elim (H.2 w hw hww hwc b hb hbs hbc hbb₁ hsource) fun b₀ H =>

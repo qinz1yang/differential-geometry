@@ -392,8 +392,9 @@ theorem IsWeakEvolutionSolution.exists_timeH1_cutoff_gradient_energy
   have hexCoerc := exists_local_dirichlet_integral_lower_bound q hG
     isCompact_Icc (htime.trans hreg) α hΩ₀ hΩ₀c hΩ₀s
   let c := Classical.choose hexCoerc
-  have hc := (Classical.choose_spec hexCoerc).1
-  have hcoerc := (Classical.choose_spec hexCoerc).2
+  have hcoercData := Classical.choose_spec hexCoerc
+  have hc := hcoercData.1
+  have hcoerc := hcoercData.2
   intro μ ν ρ σ r A U V
   classical
   obtain ⟨R, hRpacket⟩ :=
@@ -401,18 +402,24 @@ theorem IsWeakEvolutionSolution.exists_timeH1_cutoff_gradient_energy
       ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω hη hηc hηs
   obtain ⟨H, hHpacket⟩ := hRpacket
   obtain ⟨F, hp⟩ := hHpacket
-  have hR := hp.1
-  have hH := hp.2.1
-  have hHsym := hp.2.2.1
-  have hF := hp.2.2.2.1
-  have hfixed := hp.2.2.2.2.1
-  have hsource := hp.2.2.2.2.2
-  refine ⟨R, H, F, hR, hH, hHsym, hF, hfixed, ?_⟩
+  refine Exists.intro R (Exists.intro H (Exists.intro F ?_))
+  refine And.intro hp.1 ?_
+  have hp₁ := hp.2
+  have hH := hp₁.1
+  refine And.intro hH ?_
+  have hp₂ := hp₁.2
+  refine And.intro hp₂.1 ?_
+  have hp₃ := hp₂.2
+  refine And.intro hp₃.1 ?_
+  have hp₄ := hp₃.2
+  refine And.intro hp₄.1 ?_
+  have hsource := hp₄.2
   intro C Q B E
   have hQ := hsource.1
-  have hB := hsource.2.1
-  have htimeH1 := hsource.2.2
-  refine ⟨hQ, hB, c, hc, ?_⟩
+  have hsource₁ := hsource.2
+  have hB := hsource₁.1
+  have htimeH1 := hsource₁.2
+  refine And.intro hQ (And.intro hB (Exists.intro c (And.intro hc ?_)))
   intro k
   have hμ : μ = volume.restrict (Icc t₀ t₁) := Measure.restrict_restrict_of_subset htime
   have hμJ : μ ≤ volume.restrict (Icc t₀ t₁) := hμ.le

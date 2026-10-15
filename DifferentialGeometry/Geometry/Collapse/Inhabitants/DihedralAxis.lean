@@ -223,6 +223,8 @@ theorem exists_dihedralCanonicalLift
   obtain ⟨q, hq⟩ := dihedralProjection_surjective x
   let p := sphereCylinderRechartDiffeomorph.symm q
   let t := p.2
+  have haxis (L : ℝ) : dihedralAxis L x = 2 * L * ‖(t : AddCircle (1 : ℝ))‖ :=
+    (congrArg (dihedralAxis L) hq).symm.trans (dihedralAxis_projection L q)
   let a : CylinderIsometry :=
     (LinearIsometryEquiv.neg ℝ, AffineIsometryEquiv.pointReflection ℝ 0)
   let b : CylinderIsometry :=
@@ -240,12 +242,10 @@ theorem exists_dihedralCanonicalLift
   let n : ℤ := -(round t)
   let p' := cylinderAct (c ^ n) p
   have hn : c ^ n ∈ dihedralGroup 0 (1 / 2) := (dihedralGroup 0 (1 / 2)).zpow_mem hc n
-  have hp' : dihedralProjection (sphereCylinderRechartDiffeomorph p') = x := by
-    rw [dihedralAct_projection (c ^ n) hn p]
-    change dihedralProjection
-      (sphereCylinderRechartDiffeomorph (sphereCylinderRechartDiffeomorph.symm q)) = x
-    rw [sphereCylinderRechartDiffeomorph.apply_symm_apply]
-    exact hq
+  have hp' : dihedralProjection (sphereCylinderRechartDiffeomorph p') = x :=
+    (dihedralAct_projection (c ^ n) hn p).trans
+      ((congrArg dihedralProjection
+        (sphereCylinderRechartDiffeomorph.apply_symm_apply q)).trans hq)
   have ht' : p'.2 = t - (round t : ℝ) := by
     change ((c ^ n).2) t = _
     rw [Prod.pow_snd, line_zpow_apply hcLine n t]
@@ -264,14 +264,8 @@ theorem exists_dihedralCanonicalLift
     have hy0 : 0 ≤ y.2 := ht.symm ▸ norm_nonneg _
     have hyhalf : y.2 ≤ 1 / 2 := ht.symm ▸ hhalf
     refine ⟨y, hy, ⟨hy0, hyhalf⟩, ?_⟩
-    have hny : ‖(y.2 : AddCircle (1 : ℝ))‖ = y.2 := by
-      have h := (AddCircle.norm_coe_eq_abs_iff (1 : ℝ) one_ne_zero).mpr
-        (show |y.2| ≤ |(1 : ℝ)| / 2 by
-          simpa only [abs_one, abs_of_nonneg hy0] using hyhalf)
-      exact h.trans (abs_of_nonneg hy0)
     intro L
-    rw [← hy, dihedralAxis_projection, sphereCylinderRechartDiffeomorph.symm_apply_apply]
-    exact congrArg (fun r => 2 * L * r) hny
+    exact (haxis L).trans (congrArg (fun r : ℝ => 2 * L * r) ht.symm)
   by_cases hp0 : 0 ≤ p'.2
   · apply assemble p' hp'
     simpa only [abs_of_nonneg hp0] using hnorm.symm

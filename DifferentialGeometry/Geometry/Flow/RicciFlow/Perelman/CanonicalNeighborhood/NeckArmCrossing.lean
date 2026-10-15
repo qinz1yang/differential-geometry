@@ -33,18 +33,17 @@ theorem StrongNeck.exists_arm_slice_crossing
       (mapsTo_univ _ _)
   have hzero : (neck.map.symm (a.point 0)).2 = 0 := by
     have hcenter : (neck.center, (0 : ℝ)) ∈ neck.map.source :=
-      neck.domain ⟨mem_univ _, by constructor <;> linarith [inv_pos.mpr neck.eps_pos]⟩
+      neck.domain ⟨mem_univ _, neg_neg_of_pos (inv_pos.mpr neck.eps_pos),
+        inv_pos.mpr neck.eps_pos⟩
     have heq : a.point 0 = neck.map (neck.center, 0) := a.start.trans neck.center_eq.symm
     exact (congrArg (fun q => (neck.map.symm q).2) heq).trans
       (congrArg Prod.snd (neck.map.left_inv' hcenter))
   have hex : h ∈ (fun v => (neck.map.symm (a.point v)).2) '' Icc 0 s := by
-    rcases le_total 0 (neck.map.symm (a.point s)).2 with he | he
-    · apply intermediate_value_Icc hs.1.le hgamma
-      rw [hzero]
-      simpa only [uIcc_of_le he] using hbetween
-    · apply intermediate_value_Icc' hs.1.le hgamma
-      rw [hzero]
-      simpa only [uIcc_of_ge he] using hbetween
+    have hgamma' : ContinuousOn (fun v => (neck.map.symm (a.point v)).2) (uIcc 0 s) := by
+      simpa only [uIcc_of_le hs.1.le] using hgamma
+    have hv := intermediate_value_uIcc hgamma'
+    rw [hzero, uIcc_of_le hs.1.le] at hv
+    exact hv hbetween
   obtain ⟨s', hs', heq⟩ := hex
   have hs'pos : 0 < s' := by
     by_contra hnot

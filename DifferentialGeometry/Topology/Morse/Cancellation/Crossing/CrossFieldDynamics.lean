@@ -718,6 +718,80 @@ theorem exists_backward_clusterPt (hf : MorseStrip I f a b) (D : GradientLikeStr
   refine ⟨r, hrc, by simpa using hstrict 0 le_rfl, ?_, hstrict⟩
   exact (mem_omegaLimit_singleton_iff_mapClusterPt atTop (⇑ψ) x r).1 hr
 
+private theorem backward_model_scaling {k : ℕ} (hk : k ≤ n) {r₀ R t : ℝ}
+    (hr₀ : 0 < r₀) (ht0 : t ≤ 0) {γ : ℝ → Fin n → ℝ}
+    (hγ : ∀ s ∈ Icc t 0, HasDerivAt γ (ModelField.modelField k r₀ (γ s)) s)
+    (hnorm : ∀ s ∈ Icc t 0, morseNorm n (γ s) ≤ R) :
+    ∃ l : ℝ, 0 < l ∧ l ≤ 1 ∧ l ≤ Real.exp ((R ^ 2 + r₀ ^ 2)⁻¹ * t) ∧
+      γ t = recombine hk (l • negPart hk (γ 0)) (l⁻¹ • posPart hk (γ 0)) := by
+  set θ₀ : ℝ := (R ^ 2 + r₀ ^ 2)⁻¹
+  have h0 : (0 : ℝ) ∈ Icc t 0 := ⟨ht0, le_rfl⟩
+  have ht : t ∈ Icc t 0 := ⟨le_rfl, ht0⟩
+  have hΘ : ContinuousOn (fun s => ModelField.theta r₀ (γ s)) (Icc t 0) :=
+    (ModelField.continuous_theta hr₀).comp_continuousOn (ModelField.continuousOn_curve hγ)
+  set Θ' : ℝ → ℝ := fun s => ModelField.theta r₀ (γ ((projIcc t 0 ht0 s : Icc t 0) : ℝ))
+    with hΘ'def
+  have hΘ'c : Continuous Θ' :=
+    hΘ.comp_continuous (continuous_subtype_val.comp continuous_projIcc) fun s => Subtype.mem _
+  have hΘ'eq : ∀ s ∈ Icc t 0, Θ' s = ModelField.theta r₀ (γ s) := by
+    intro s hs
+    simp only [hΘ'def, projIcc_of_mem ht0 hs]
+  have hΘ'nn : ∀ s, 0 ≤ Θ' s := fun s => (ModelField.theta_pos hr₀ _).le
+  set F : ℝ → ℝ := fun s => ∫ u in (0 : ℝ)..s, Θ' u with hFdef
+  have hF : ∀ s, HasDerivAt F (Θ' s) s := fun s =>
+    (hΘ'c.integral_hasStrictDerivAt 0 s).hasDerivAt
+  have hF0 : F 0 = 0 := intervalIntegral.integral_same
+  have hΘ'ge : ∀ s ∈ Icc t 0, θ₀ ≤ Θ' s := by
+    intro s hs
+    rw [hΘ'eq s hs]
+    exact ModelField.theta_ge_of_le hr₀ (hnorm s hs)
+  have hFbound : F t ≤ θ₀ * t := by
+    have hbound := (convex_Icc t 0).mul_sub_le_image_sub_of_le_deriv
+      (fun s _ => (hF s).continuousAt.continuousWithinAt)
+      (fun s _ => (hF s).differentiableAt.differentiableWithinAt)
+      (fun s hs => by
+        rw [(hF s).deriv]
+        exact hΘ'ge s (interior_subset hs))
+    have hbound' := hbound t ht 0 h0 ht0
+    rw [hF0] at hbound'
+    linarith only [hbound']
+  have hu : ∀ s ∈ Icc t 0,
+      HasDerivAt (fun s => Real.exp (-F s) • negPart hk (γ s)) 0 s := by
+    intro s hs
+    have h1 := ((hF s).neg.exp).smul (ModelField.hasDerivAt_negPart_curve hk hγ hs)
+    convert h1 using 1
+    rw [hΘ'eq s hs]
+    module
+  have hu_const := constant_of_has_deriv_right_zero (HasDerivAt.continuousOn hu)
+    (fun s hs => (hu s (Ico_subset_Icc_self hs)).hasDerivWithinAt)
+  have hu_t : Real.exp (-F t) • negPart hk (γ t) = negPart hk (γ 0) := by
+    have := (hu_const t ht).trans (hu_const 0 h0).symm
+    simpa only [hF0, neg_zero, Real.exp_zero, one_smul] using this
+  have hv : ∀ s ∈ Icc t 0,
+      HasDerivAt (fun s => Real.exp (F s) • posPart hk (γ s)) 0 s := by
+    intro s hs
+    have h1 := ((hF s).exp).smul (ModelField.hasDerivAt_posPart_curve hk hγ hs)
+    convert h1 using 1
+    rw [hΘ'eq s hs]
+    module
+  have hv_const := constant_of_has_deriv_right_zero (HasDerivAt.continuousOn hv)
+    (fun s hs => (hv s (Ico_subset_Icc_self hs)).hasDerivWithinAt)
+  have hv_t : Real.exp (F t) • posPart hk (γ t) = posPart hk (γ 0) := by
+    have := (hv_const t ht).trans (hv_const 0 h0).symm
+    simpa only [hF0, neg_zero, Real.exp_zero, one_smul] using this
+  refine ⟨Real.exp (F t), Real.exp_pos _, ?_, Real.exp_le_exp.mpr hFbound, ?_⟩
+  · rw [Real.exp_le_one_iff, hFdef]
+    simp only
+    rw [intervalIntegral.integral_symm]
+    exact neg_nonpos.2 (intervalIntegral.integral_nonneg ht0 fun u _ => hΘ'nn u)
+  · have hneg : negPart hk (γ t) = Real.exp (F t) • negPart hk (γ 0) := by
+      rw [← hu_t, smul_smul, ← Real.exp_add, add_neg_cancel, Real.exp_zero, one_smul]
+    have hpos : posPart hk (γ t) = (Real.exp (F t))⁻¹ • posPart hk (γ 0) := by
+      rw [← hv_t, smul_smul, ← Real.exp_neg, ← Real.exp_add, neg_add_cancel, Real.exp_zero,
+        one_smul]
+    rw [← DifferentialGeometry.Topology.Morse.CellAttachment.recombine_decompose hk (γ t),
+      hneg, hpos]
+
 theorem posPart_eq_zero_of_backward (D : GradientLikeStrip I f a b crit)
     (hfs : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {r : M} (hr : r ∈ crit) {y : Fin n → ℝ}
     (hy : 2 * morseNorm n y ^ 2 < D.rm r hr ^ 2)
@@ -752,68 +826,30 @@ theorem posPart_eq_zero_of_backward (D : GradientLikeStrip I f a b crit)
     intro s hs
     have := hlev (-s) (neg_nonneg.2 hs)
     rwa [neg_neg] at this
+  set θ₀ : ℝ := (R ^ 2 + d.r₀ ^ 2)⁻¹ with hθ₀
+  have hθ₀pos : 0 < θ₀ := by positivity
   have hsc : ∀ s ≤ 0, (∀ s' ∈ Icc s 0, D.flow s' x ∈ O) → ∃ l : ℝ, 0 < l ∧ l ≤ 1 ∧
+      l ≤ Real.exp (θ₀ * s) ∧
       d.χ.symm (D.flow s x) = recombine d.hk (l • u₀) (l⁻¹ • v₀) := by
     intro t ht0 hball
     set γ' : ℝ → Fin n → ℝ := fun s => d.χ.symm (D.flow s x) with hγ'def
-    have h0 : (0 : ℝ) ∈ Icc t 0 := ⟨ht0, le_rfl⟩
-    have ht : t ∈ Icc t 0 := ⟨le_rfl, ht0⟩
     have hγ : ∀ s ∈ Icc t 0, HasDerivAt γ' (ModelField.modelField d.k d.r₀ (γ' s)) s :=
       GradientLikeStrip.hasDerivAt_symm_flow_Icc hr (fun s hs => hball s hs)
     have hγ0 : γ' 0 = y := by
       simp only [hγ'def, GradientLikeStrip.flow_zero]
       exact hsymm y hyR
-    have hΘ : ContinuousOn (fun s => ModelField.theta d.r₀ (γ' s)) (Icc t 0) :=
-      (ModelField.continuous_theta d.hr₀).comp_continuousOn (ModelField.continuousOn_curve hγ)
-    set Θ' : ℝ → ℝ := fun s => ModelField.theta d.r₀ (γ' ((projIcc t 0 ht0 s : Icc t 0) : ℝ))
-      with hΘ'def
-    have hΘ'c : Continuous Θ' :=
-      hΘ.comp_continuous (continuous_subtype_val.comp continuous_projIcc) fun s => Subtype.mem _
-    have hΘ'eq : ∀ s ∈ Icc t 0, Θ' s = ModelField.theta d.r₀ (γ' s) := by
+    have hnorm : ∀ s ∈ Icc t 0, morseNorm n (γ' s) ≤ R := by
       intro s hs
-      simp only [hΘ'def, projIcc_of_mem ht0 hs]
-    have hΘ'nn : ∀ s, 0 ≤ Θ' s := fun s => (ModelField.theta_pos d.hr₀ _).le
-    set F : ℝ → ℝ := fun s => ∫ u in (0 : ℝ)..s, Θ' u with hFdef
-    have hF : ∀ s, HasDerivAt F (Θ' s) s := fun s =>
-      (hΘ'c.integral_hasStrictDerivAt 0 s).hasDerivAt
-    have hF0 : F 0 = 0 := intervalIntegral.integral_same
-    have hu : ∀ s ∈ Icc t 0,
-        HasDerivAt (fun s => Real.exp (-F s) • negPart d.hk (γ' s)) 0 s := by
-      intro s hs
-      have h1 := ((hF s).neg.exp).smul (ModelField.hasDerivAt_negPart_curve d.hk hγ hs)
-      convert h1 using 1
-      rw [hΘ'eq s hs]
-      module
-    have hu_const := constant_of_has_deriv_right_zero (HasDerivAt.continuousOn hu)
-      (fun s hs => (hu s (Ico_subset_Icc_self hs)).hasDerivWithinAt)
-    have hu_t : Real.exp (-F t) • negPart d.hk (γ' t) = negPart d.hk y := by
-      have := (hu_const t ht).trans (hu_const 0 h0).symm
-      simpa [hF0, hγ0] using this
-    have hv : ∀ s ∈ Icc t 0,
-        HasDerivAt (fun s => Real.exp (F s) • posPart d.hk (γ' s)) 0 s := by
-      intro s hs
-      have h1 := ((hF s).exp).smul (ModelField.hasDerivAt_posPart_curve d.hk hγ hs)
-      convert h1 using 1
-      rw [hΘ'eq s hs]
-      module
-    have hv_const := constant_of_has_deriv_right_zero (HasDerivAt.continuousOn hv)
-      (fun s hs => (hv s (Ico_subset_Icc_self hs)).hasDerivWithinAt)
-    have hv_t : Real.exp (F t) • posPart d.hk (γ' t) = posPart d.hk y := by
-      have := (hv_const t ht).trans (hv_const 0 h0).symm
-      simpa [hF0, hγ0] using this
-    refine ⟨Real.exp (F t), Real.exp_pos _, ?_, ?_⟩
-    · rw [Real.exp_le_one_iff, hFdef]
-      simp only
-      rw [intervalIntegral.integral_symm]
-      exact neg_nonpos.2 (intervalIntegral.integral_nonneg ht0 fun u _ => hΘ'nn u)
-    · have hneg : negPart d.hk (γ' t) = Real.exp (F t) • negPart d.hk y := by
-        rw [← hu_t, smul_smul, ← Real.exp_add, add_neg_cancel, Real.exp_zero, one_smul]
-      have hpos : posPart d.hk (γ' t) = (Real.exp (F t))⁻¹ • posPart d.hk y := by
-        rw [← hv_t, smul_smul, ← Real.exp_neg, ← Real.exp_add, neg_add_cancel, Real.exp_zero,
-          one_smul]
-      change γ' t = _
-      rw [← DifferentialGeometry.Topology.Morse.CellAttachment.recombine_decompose d.hk (γ' t),
-        hneg, hpos]
+      obtain ⟨z, hz, hzx⟩ := hball s hs
+      have hzs : γ' s = z := by
+        change d.χ.symm (D.flow s x) = z
+        rw [← hzx]
+        exact hsymm z hz
+      rw [hzs]
+      exact hz.le
+    obtain ⟨l, hl0, hl1, hlrate, heq⟩ := backward_model_scaling d.hk d.hr₀ ht0 hγ hnorm
+    refine ⟨l, hl0, hl1, hlrate, ?_⟩
+    simpa only [hγ0] using heq
   have hlevl : ∀ s ≤ 0, ∀ l : ℝ, 0 < l → D.flow s x ∈ O →
       d.χ.symm (D.flow s x) = recombine d.hk (l • u₀) (l⁻¹ • v₀) →
       ‖l⁻¹ • v₀‖ ^ 2 < ‖l • u₀‖ ^ 2 ∧ morseNorm n (d.χ.symm (D.flow s x)) < R := by
@@ -831,7 +867,7 @@ theorem posPart_eq_zero_of_backward (D : GradientLikeStrip I f a b crit)
     exact hz
   have hmemK : ∀ s ≤ 0, (∀ s' ∈ Icc s 0, D.flow s' x ∈ O) → D.flow s x ∈ K := by
     intro s hs hball
-    obtain ⟨l, hl0, hl1, heq⟩ := hsc s hs hball
+    obtain ⟨l, hl0, hl1, -, heq⟩ := hsc s hs hball
     have hmem := hball s ⟨le_rfl, hs⟩
     obtain ⟨hlt, -⟩ := hlevl s hs l hl0 hmem heq
     obtain ⟨z, hz, hzx⟩ := hmem
@@ -875,55 +911,10 @@ theorem posPart_eq_zero_of_backward (D : GradientLikeStrip I f a b crit)
       · exact hball ⟨hs'.1.trans_le hs''.1, h.trans (lt_add_of_pos_right t hδ)⟩)
     exact hsub ⟨by simp, hs⟩
   have hinO : ∀ s ≤ 0, D.flow s x ∈ O := fun s hs => hKO (hconf s hs)
-  set θ₀ : ℝ := (R ^ 2 + d.r₀ ^ 2)⁻¹ with hθ₀
-  have hθ₀pos : 0 < θ₀ := by positivity
   set γ : ℝ → Fin n → ℝ := fun s => d.χ.symm (D.flow s x) with hγdef
   have hγ0 : γ 0 = y := by
     simp only [hγdef, GradientLikeStrip.flow_zero]
     exact hsymm y hyR
-  have hrate : ∀ T, 0 ≤ T → Real.exp (2 * θ₀ * T) * ‖negPart d.hk (γ (-T))‖ ^ 2 ≤ ‖u₀‖ ^ 2 := by
-    intro T hT
-    have hγ : ∀ s ∈ Icc (-T) 0, HasDerivAt γ (ModelField.modelField d.k d.r₀ (γ s)) s :=
-      GradientLikeStrip.hasDerivAt_symm_flow_Icc hr (fun s hs => hinO s hs.2)
-    have hθ : ∀ s ∈ Icc (-T) (0 : ℝ), θ₀ ≤ ModelField.theta d.r₀ (γ s) := by
-      intro s hs
-      obtain ⟨z, hz, hzx⟩ := hinO s hs.2
-      have hzs : γ s = z := by
-        change d.χ.symm (D.flow s x) = z
-        rw [← hzx]; exact hsymm z hz
-      rw [hzs]
-      exact ModelField.theta_ge_of_le d.hr₀ hz.le
-    set g : ℝ → ℝ := fun s => Real.exp (-(2 * θ₀) * s) * ‖negPart d.hk (γ s)‖ ^ 2 with hgdef
-    have hgd : ∀ s ∈ Icc (-T) 0, HasDerivAt g
-        (Real.exp (-(2 * θ₀) * s) * (-(2 * θ₀)) * ‖negPart d.hk (γ s)‖ ^ 2 +
-          Real.exp (-(2 * θ₀) * s) *
-            (2 * ModelField.theta d.r₀ (γ s) * ‖negPart d.hk (γ s)‖ ^ 2)) s := by
-      intro s hs
-      have h1 : HasDerivAt (fun s => Real.exp (-(2 * θ₀) * s))
-          (Real.exp (-(2 * θ₀) * s) * (-(2 * θ₀))) s := by
-        have := ((hasDerivAt_id' (x := s)).const_mul (-(2 * θ₀))).exp
-        simpa [mul_comm] using this
-      exact h1.mul (ModelField.hasDerivAt_normSq_negPart_curve d.hk hγ hs)
-    have hmono : MonotoneOn g (Icc (-T) 0) := by
-      refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc (-T) 0)
-        (f' := fun s => Real.exp (-(2 * θ₀) * s) * (-(2 * θ₀)) * ‖negPart d.hk (γ s)‖ ^ 2 +
-          Real.exp (-(2 * θ₀) * s) *
-            (2 * ModelField.theta d.r₀ (γ s) * ‖negPart d.hk (γ s)‖ ^ 2))
-        (HasDerivAt.continuousOn hgd) (fun s hs => ?_) (fun s hs => ?_)
-      · rw [interior_Icc] at hs
-        exact (hgd s (Ioo_subset_Icc_self hs)).hasDerivWithinAt
-      · rw [interior_Icc] at hs
-        have h1 := hθ s (Ioo_subset_Icc_self hs)
-        have h2 := Real.exp_pos (-(2 * θ₀) * s)
-        have h3 := sq_nonneg ‖negPart d.hk (γ s)‖
-        have : 0 ≤ Real.exp (-(2 * θ₀) * s) * ‖negPart d.hk (γ s)‖ ^ 2 *
-            (ModelField.theta d.r₀ (γ s) - θ₀) :=
-          mul_nonneg (mul_nonneg h2.le h3) (sub_nonneg.2 h1)
-        nlinarith only [this]
-    have := hmono ⟨le_rfl, neg_nonpos.2 hT⟩ ⟨neg_nonpos.2 hT, le_rfl⟩ (neg_nonpos.2 hT)
-    simp only [hgdef, mul_zero, Real.exp_zero, one_mul, hγ0] at this
-    convert this using 2
-    ring_nf
   obtain ⟨hlt0, -⟩ := hlevl 0 le_rfl 1 one_pos (hinO 0 le_rfl) (by
     rw [one_smul, inv_one, one_smul]
     change γ 0 = _
@@ -933,16 +924,12 @@ theorem posPart_eq_zero_of_backward (D : GradientLikeStrip I f a b crit)
   have hu0pos : 0 < ‖u₀‖ ^ 2 := lt_of_le_of_lt (sq_nonneg _) hlt0
   have hkey : ∀ T, 0 ≤ T → ‖v₀‖ ^ 2 * Real.exp (4 * θ₀ * T) < ‖u₀‖ ^ 2 := by
     intro T hT
-    obtain ⟨l, hl0, -, heq⟩ := hsc (-T) (neg_nonpos.2 hT) fun s' hs' => hinO s' hs'.2
+    obtain ⟨l, hl0, -, hlrate, heq⟩ := hsc (-T) (neg_nonpos.2 hT) fun s' hs' => hinO s' hs'.2
     obtain ⟨hlt, -⟩ := hlevl (-T) (neg_nonpos.2 hT) l hl0 (hinO (-T) (neg_nonpos.2 hT)) heq
-    have hr := hrate T hT
-    have heq' : γ (-T) = recombine d.hk (l • u₀) (l⁻¹ • v₀) := heq
-    rw [heq', DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine] at hr
     have hnu : ‖l • u₀‖ ^ 2 = l ^ 2 * ‖u₀‖ ^ 2 := by
       rw [norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
     have hnv : ‖l⁻¹ • v₀‖ ^ 2 = (l ^ 2)⁻¹ * ‖v₀‖ ^ 2 := by
       rw [norm_smul, Real.norm_eq_abs, mul_pow, sq_abs, inv_pow]
-    rw [hnu] at hr
     rw [hnu, hnv] at hlt
     have hl2 : 0 < l ^ 2 := by positivity
     have hE : Real.exp (4 * θ₀ * T) = Real.exp (2 * θ₀ * T) * Real.exp (2 * θ₀ * T) := by
@@ -953,11 +940,14 @@ theorem posPart_eq_zero_of_backward (D : GradientLikeStrip I f a b crit)
       have := mul_lt_mul_of_pos_left hlt hl2
       rwa [← mul_assoc, mul_inv_cancel₀ hl2.ne', one_mul] at this
     have hEl : E * l ^ 2 ≤ 1 := by
-      have : E * l ^ 2 * ‖u₀‖ ^ 2 ≤ 1 * ‖u₀‖ ^ 2 := by linarith only [hr]
-      exact le_of_mul_le_mul_right this hu0pos
+      have hsq := mul_self_le_mul_self hl0.le hlrate
+      calc
+        E * l ^ 2 ≤ E * (Real.exp (θ₀ * (-T)) * Real.exp (θ₀ * (-T))) :=
+          mul_le_mul_of_nonneg_left (by nlinarith only [hsq]) hEpos.le
+        _ = 1 := by
+          rw [hEdef, ← Real.exp_add, ← Real.exp_add,
+            show 2 * θ₀ * T + (θ₀ * (-T) + θ₀ * (-T)) = 0 by ring, Real.exp_zero]
     rw [hE]
-    have h1 : ‖v₀‖ ^ 2 * (E * E) ≤ l ^ 2 * (l ^ 2 * ‖u₀‖ ^ 2) * (E * E) :=
-      mul_le_mul_of_nonneg_right hv.le (by positivity)
     have h2 : l ^ 2 * (l ^ 2 * ‖u₀‖ ^ 2) * (E * E) = (E * l ^ 2) * (E * l ^ 2) * ‖u₀‖ ^ 2 := by
       ring
     have h3 : (E * l ^ 2) * (E * l ^ 2) ≤ 1 := by

@@ -125,7 +125,13 @@ theorem contMDiff_hilbertSchmidtInnerSL :
       (fun x => (⟨x, (g x).bilinearComp (ev i x) (ev i x)⟩ :
         TotalSpace ((FU →L[ℝ] FV) →L[ℝ] (FU →L[ℝ] FV) →L[ℝ] ℝ)
           (fun x => (U x →L[ℝ] V x) →L[ℝ] (U x →L[ℝ] V x) →L[ℝ] ℝ))) S :=
-    hg.contMDiffOn.clm_bundle_bilinearComp (hev i) (hev i)
+    ContMDiffOn.clm_bundle_bilinearComp
+      (F₁ := FV) (F₂ := FV) (F₃ := ℝ)
+      (F₄ := FU →L[ℝ] FV) (F₅ := FU →L[ℝ] FV)
+      (U₁ := V) (U₂ := V) (U₃ := fun _ : B => ℝ)
+      (U₄ := fun x => U x →L[ℝ] V x) (U₅ := fun x => U x →L[ℝ] V x)
+      (b := id) (φ := g) (A := ev i) (C := ev i)
+      hg.contMDiffOn (hev i) (hev i)
   have hsum := ContMDiffOn.sum_section (s := Finset.univ) (fun i _ => hbil i)
   have heq (x : B) (hx : x ∈ S) :
       (∑ i, (g x).bilinearComp (ev i x) (ev i x)) =

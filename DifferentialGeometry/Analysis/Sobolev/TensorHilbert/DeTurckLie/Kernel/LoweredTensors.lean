@@ -145,8 +145,7 @@ private lemma deTurckLieConnectionDifferenceDerivativeCovKernelCLM_apply (g₁ g
     (v0 p q : TangentSpace I x) :
     deTurckLieConnectionDifferenceDerivKernelCLM (I := I) (M := M) g₁ g_bg x v0 p q =
       connectionDifferenceCovDerivOp (I := I) g₁ g_bg x v0 p q := by
-  rw [deTurckLieConnectionDifferenceDerivKernelCLM, LinearMap.coe_toContinuousLinearMap']
-  rfl
+  exact Eq.refl (connectionDifferenceCovDerivOp (I := I) g₁ g_bg x v0 p q)
 
 private noncomputable def deTurckLieConnectionDifferenceDerivativeLoweredCovec (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x : M) :
     Tensor0SSpace 4 I x :=

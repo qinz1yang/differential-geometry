@@ -161,6 +161,56 @@ private theorem coefficient_pullback_continuous_compact_posSemidef
   exact ⟨hB, hBc, fun p y => (hQpos p).isNonneg.nonneg (L.symm y),
     hB.bounded_above_of_compact_support hBc⟩
 
+private theorem pullbackForm_fderiv_linearEquiv_self
+    {m : ℕ} (L : E ≃L[ℝ] EuclideanSpace ℝ (Fin m))
+    (Q : E →L[ℝ] E →L[ℝ] ℝ)
+    (f : EuclideanSpace ℝ (Fin 2) → E)
+    (x w : EuclideanSpace ℝ (Fin 2)) :
+    CheegerGromovCompactness.pullbackForm (Q, L.symm.toContinuousLinearMap)
+      (fderiv ℝ (L ∘ f) x w) (fderiv ℝ (L ∘ f) x w) =
+      Q (fderiv ℝ f x w) (fderiv ℝ f x w) := by
+  have hd : fderiv ℝ (L ∘ f) x =
+      L.toContinuousLinearMap.comp (fderiv ℝ f x) := L.comp_fderiv
+  rw [hd]
+  change Q (L.symm (L (fderiv ℝ f x w))) (L.symm (L (fderiv ℝ f x w))) = _
+  exact congrArg (fun v : E => Q v v) (L.symm_apply_apply _)
+
+private theorem sum_integral_bilinear_fderiv_eq_of_ae
+    {m : ℕ} {μ : Measure (EuclideanSpace ℝ (Fin 2))} [IsFiniteMeasure μ]
+    (f : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin m))
+    {K : ℝ≥0} (hf : LipschitzWith K f)
+    (B : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin m) →L[ℝ]
+      EuclideanSpace ℝ (Fin m) →L[ℝ] ℝ)
+    (hB : AEStronglyMeasurable B μ) (C : ℝ) (hC : ∀ x, ‖B x‖ ≤ C)
+    (r : EuclideanSpace ℝ (Fin 2) → ℝ)
+    (hpoint : ∀ᵐ x ∂μ,
+      (∑ j : Fin 2, B x (fderiv ℝ f x (EuclideanSpace.single j 1))
+        (fderiv ℝ f x (EuclideanSpace.single j 1))) = 2 * r x) :
+    (∑ j : Fin 2, ∫ x, B x (fderiv ℝ f x (EuclideanSpace.single j 1))
+      (fderiv ℝ f x (EuclideanSpace.single j 1)) ∂μ) = 2 * ∫ x, r x ∂μ := by
+  have hjMem (j : Fin 2) : MemLp
+      (fun x => fderiv ℝ f x (EuclideanSpace.single j 1)) 2 μ := by
+    refine MemLp.of_bound
+      ((measurable_fderiv ℝ f).apply_continuousLinearMap _).aestronglyMeasurable
+      (K : ℝ) (Eventually.of_forall fun x => ?_)
+    have h := (fderiv ℝ f x).le_opNorm (EuclideanSpace.single j 1)
+    have hle : ‖fderiv ℝ f x (EuclideanSpace.single j 1)‖ ≤ ‖fderiv ℝ f x‖ := by
+      simpa only [PiLp.norm_single, norm_one, mul_one] using h
+    exact hle.trans (norm_fderiv_le_of_lipschitz ℝ hf)
+  have hiInt (j : Fin 2) : Integrable
+      (fun x => B x (fderiv ℝ f x (EuclideanSpace.single j 1))
+        (fderiv ℝ f x (EuclideanSpace.single j 1))) μ :=
+    integrable_bilinear_of_apply_aestronglyMeasurable B
+      (fun a b => (hB.apply_continuousLinearMap a).apply_continuousLinearMap b)
+      (Eventually.of_forall hC) (hjMem j) (hjMem j)
+  exact (integral_finsetSum Finset.univ (fun j _ => hiInt j)).symm.trans
+    ((integral_congr_ae hpoint).trans (integral_const_mul (2 : ℝ) r))
+
+private theorem half_mul_le_of_le_two_mul {a b : ℝ} (h : a ≤ 2 * b) :
+    (1 / 2 : ℝ) * a ≤ b := by
+  have hh := mul_le_mul_of_nonneg_left h (by norm_num : (0 : ℝ) ≤ 1 / 2)
+  simpa only [← mul_assoc, show (1 / 2 : ℝ) * 2 = 1 by norm_num, one_mul] using hh
+
 omit [FiniteDimensional ℝ E] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -256,7 +306,7 @@ theorem exists_weighted_chart_energy_le_liminf_of_cutoffs
     (u n).continuous.comp diskRetraction_lipschitz.continuous
   have henergy_nonneg (n : ℕ) (z : ℂ) : 0 ≤ diskMapEnergyDensity g (U n) z := by
     exact div_nonneg (add_nonneg (metric_inner_self_nonneg g _ _)
-      (metric_inner_self_nonneg g _ _)) (by norm_num)
+      (metric_inner_self_nonneg g _ _)) zero_le_two
   obtain ⟨Cρ, hCρ⟩ := hρsmooth.continuous.bounded_above_of_compact_support hρc
   let Dρ : ℝ := max Cρ 0
   have hDρ : 0 ≤ Dρ := le_max_right _ _
@@ -345,45 +395,22 @@ theorem exists_weighted_chart_energy_le_liminf_of_cutoffs
           (fderiv ℝ (f n) x (EuclideanSpace.single j 1))) =
           2 * (ρ (U (k n) (e x)) * diskMapEnergyDensity g (U (k n)) (e x)) := by
       filter_upwards [hmd] with x hx
-      have hd : fderiv ℝ (f n) x = L.toContinuousLinearMap.comp
-          (fderiv ℝ (F ∘ (U (k n) ∘ e)) x) := L.comp_fderiv
-      have hi (j : Fin 2) :
-          Bn n x (fderiv ℝ (f n) x (EuclideanSpace.single j 1))
-            (fderiv ℝ (f n) x (EuclideanSpace.single j 1)) =
-          ρ (U (k n) (e x)) * g.inner (U (k n) (e x))
-            (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) 𝓘(ℝ, E)
-              (U (k n) ∘ e) x (EuclideanSpace.single j 1))
-            (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) 𝓘(ℝ, E)
-              (U (k n) ∘ e) x (EuclideanSpace.single j 1)) := by
-        simp only [Bn, B, CheegerGromovCompactness.pullbackForm_apply, hd,
-          ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
-          L.symm_apply_apply]
-        change ρ (U (k n) (e x)) * pullbackMetricCoefficients g Φ (Φ.symm (U (k n) (e x)))
-          (fderiv ℝ (F ∘ (U (k n) ∘ e)) x (EuclideanSpace.single j 1))
-          (fderiv ℝ (F ∘ (U (k n) ∘ e)) x (EuclideanSpace.single j 1)) = _
-        exact smul_pullbackMetricCoefficients_fderiv_of_tsupport_subset g Φ χ ρ hρ hx
-          (EuclideanSpace.single j 1) (EuclideanSpace.single j 1)
-      simp_rw [hi]
-      rw [← Finset.mul_sum, sum_metric_mfderiv_plane_isometry]
-      exact mul_left_comm _ _ _
-    have hjMem (j : Fin 2) : MemLp
-        (fun x => fderiv ℝ (f n) x (EuclideanSpace.single j 1)) 2 μ := by
-      refine MemLp.of_bound
-        ((measurable_fderiv ℝ (f n)).apply_continuousLinearMap _).aestronglyMeasurable
-        (KP * Cu (k n) : ℝ≥0) (Eventually.of_forall fun x => ?_)
-      have h := (fderiv ℝ (f n) x).le_opNorm (EuclideanSpace.single j 1)
-      have hle : ‖fderiv ℝ (f n) x (EuclideanSpace.single j 1)‖ ≤ ‖fderiv ℝ (f n) x‖ := by
-        simpa using h
-      exact hle.trans (norm_fderiv_le_of_lipschitz ℝ (hf n))
-    have hiInt (j : Fin 2) : Integrable
-        (fun x => Bn n x (fderiv ℝ (f n) x (EuclideanSpace.single j 1))
-          (fderiv ℝ (f n) x (EuclideanSpace.single j 1))) μ :=
-      integrable_bilinear_of_apply_aestronglyMeasurable (Bn n)
-        (fun a b => ((hBn n).apply_continuousLinearMap a).apply_continuousLinearMap b)
-        (Eventually.of_forall fun x => hCbound _) (hjMem j) (hjMem j)
-    rw [← integral_finsetSum _ (fun j _ => hiInt j)]
-    rw [integral_congr_ae hpoint, integral_const_mul]
-    congr 1
+      have hi (j : Fin 2) :=
+        (pullbackForm_fderiv_linearEquiv_self L (Q (U (k n) (e x)))
+          (F ∘ (U (k n) ∘ e)) x (EuclideanSpace.single j 1)).trans
+            (smul_pullbackMetricCoefficients_fderiv_of_tsupport_subset g Φ χ ρ hρ hx
+              (EuclideanSpace.single j 1) (EuclideanSpace.single j 1))
+      have hsum := Finset.sum_congr rfl (fun j (_ : j ∈ (Finset.univ : Finset (Fin 2))) =>
+        hi j)
+      exact hsum.trans ((Finset.mul_sum _ _ _).symm.trans
+        ((congrArg (fun r : ℝ => ρ (U (k n) (e x)) * r)
+          (sum_metric_mfderiv_plane_isometry g (U (k n)) x)).trans
+            (mul_left_comm _ _ _)))
+    have hquadratic := sum_integral_bilinear_fderiv_eq_of_ae (μ := μ) (f n) (hf n)
+      (Bn n) (hBn n) C (fun x => hCbound _) (fun x =>
+        ρ (U (k n) (e x)) * diskMapEnergyDensity g (U (k n)) (e x)) hpoint
+    apply hquadratic.trans
+    apply congrArg (fun r : ℝ => 2 * r)
     have hchange := e.measurePreserving.setIntegral_preimage_emb
       e.toHomeomorph.measurableEmbedding
       (fun z => ρ (U (k n) z) * diskMapEnergyDensity g (U (k n)) z) (ball (0 : ℂ) 1)
@@ -393,20 +420,15 @@ theorem exists_weighted_chart_energy_le_liminf_of_cutoffs
       Measure.restrict_eq_self_of_ae_mem ae_disk_interior
     rw [Measure.restrict_restrict measurableSet_ball,
       inter_eq_left.mpr ball_subset_closedBall] at hrestrict
-    simpa only [q, hrestrict] using hchange
+    exact hchange.trans (congrArg (fun ν : Measure ℂ =>
+      ∫ z, ρ (U (k n) z) * diskMapEnergyDensity g (U (k n)) z ∂ν) hrestrict)
   have hlim : Tendsto
       (fun n => ∑ j : Fin 2, ∫ x in ball 0 1,
         Bn n x (fderiv ℝ (f n) x (EuclideanSpace.single j 1))
           (fderiv ℝ (f n) x (EuclideanSpace.single j 1))) atTop
       (𝓝 (2 * liminf q atTop)) := by
-    simpa only [hidentity] using hkq.const_mul 2
-  rw [hlim.liminf_eq] at hls
-  refine ⟨hv, ?_⟩
-  change (1 / 2 : ℝ) * (∑ j : Fin 2, ∫ x in ball 0 1,
-    Bv x (WithLp.toLp 2 (fun i => (hv i).weakGrad x j))
-      (WithLp.toLp 2 (fun i => (hv i).weakGrad x j))) ≤ liminf q atTop
-  have hhalf := mul_le_mul_of_nonneg_left hls (by norm_num : (0 : ℝ) ≤ 1 / 2)
-  simpa only [← mul_assoc, show (1 / 2 : ℝ) * 2 = 1 by norm_num, one_mul] using hhalf
+    exact (funext hidentity).symm ▸ hkq.const_mul 2
+  exact ⟨hv, half_mul_le_of_le_two_mul (hls.trans_eq hlim.liminf_eq)⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

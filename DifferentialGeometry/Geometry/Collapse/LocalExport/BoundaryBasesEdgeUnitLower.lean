@@ -92,38 +92,41 @@ theorem EdgeFamilyOn.unit_lower_BBP
   have hb1 : b ≤ 1 / 1000 := by
     refine hb.trans ?_
     rw [div_le_div_iff₀ (by positivity) (by norm_num)]
-    nlinarith
+    nlinarith only [hΔ]
   have hbinv : 1000 * Δ ≤ b⁻¹ := by
     rw [le_inv_comm₀ (by positivity) hb0]
     have : b ≤ (1000 * Δ)⁻¹ := by simpa [one_div] using hb
     exact this
   have hxj : dist x j < 100 * Δ * ρ j := mem_ball.mp hx
-  obtain ⟨y, h1, h2, h3⟩ := F.lift_BBP hj (Rx := 100 * Δ) (t := 200 * Δ) hxj (by linarith)
-    (by linarith)
-  have hd1 : 200 * Δ - 3 * b ≤ (ρ j)⁻¹ * dist x y := by linarith [(abs_le.mp h1).1]
-  have hd2 : (ρ j)⁻¹ * dist x y ≤ 200 * Δ + 3 * b := by linarith [(abs_le.mp h1).2]
+  obtain ⟨y, h1, h2, h3⟩ := F.lift_BBP hj (Rx := 100 * Δ) (t := 200 * Δ) hxj
+    (by linarith only [hΔ]) (by linarith only [hbinv, hb1, hΔ])
+  have hd1 : 200 * Δ - 3 * b ≤ (ρ j)⁻¹ * dist x y := by
+    linarith only [(abs_le.mp h1).1]
+  have hd2 : (ρ j)⁻¹ * dist x y ≤ 200 * Δ + 3 * b := by
+    linarith only [(abs_le.mp h1).2]
   have hxy : 100 * Δ * ρ j < dist x y := by
-    have h : 100 * Δ < (ρ j)⁻¹ * dist x y := by linarith
+    have h : 100 * Δ < (ρ j)⁻¹ * dist x y := by linarith only [hd1, hb1, hΔ]
     rwa [lt_inv_mul_iff₀ hrj, mul_comm] at h
   have hyj : y ∈ ball j (1000 * Δ * ρ j) := by
     rw [mem_ball]
-    have h : (ρ j)⁻¹ * dist y j < 1000 * Δ := by linarith
+    have h : (ρ j)⁻¹ * dist y j < 1000 * Δ := by linarith only [h3, hb1, hΔ]
     rwa [inv_mul_lt_iff₀ hrj, mul_comm] at h
   have hne : x ≠ y := fun h => by
     rw [h, dist_self] at hxy
-    nlinarith [mul_pos (by linarith : (0 : ℝ) < Δ) hrj]
+    nlinarith only [hxy, mul_pos (by linarith only [hΔ] : (0 : ℝ) < Δ) hrj]
   obtain ⟨v, hv, hgeo⟩ := exists_minimizing_direction_KC2_BAUGP g hmetric hrj hne
   refine ⟨v, hv, ?_⟩
   have hT := F.test_at_scale_KC2_BAUGP hj hrj hx hyj hxy v hv hgeo
   rw [div_self hrj.ne', one_mul, one_mul] at hT
-  have hDpos : 0 < (ρ j)⁻¹ * dist x y := by linarith
+  have hDpos : 0 < (ρ j)⁻¹ * dist x y := by linarith only [hd1, hb1, hΔ]
   have hq : 1 / (200 * Δ + 3 * b) ≤ ((ρ j)⁻¹ * dist x y)⁻¹ := by
     rw [one_div]
     exact inv_anti₀ hDpos hd2
   have hT' : |mvfderiv 𝓘(ℝ, E3) (F.coord_BAUGA j) x v -
       ((ρ j)⁻¹ * dist x y)⁻¹ * (egpRaw_BAUGP F j y - egpRaw_BAUGP F j x)| < σc := by
-    simpa [div_eq_inv_mul] using hT
-  exact long_test_scalar_KA4 (by linarith) hb0.le hb1 hq (by linarith [(abs_lt.mp h2).1]) hT'
+    simpa only [div_eq_inv_mul] using hT
+  exact long_test_scalar_KA4 (by linarith only [hΔ]) hb0.le hb1 hq
+    (by linarith only [hb0, (abs_lt.mp h2).1]) hT'
 
 end EdgeLowerBBP
 

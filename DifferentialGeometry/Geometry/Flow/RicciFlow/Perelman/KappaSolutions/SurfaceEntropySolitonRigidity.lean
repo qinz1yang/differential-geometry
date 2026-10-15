@@ -100,6 +100,30 @@ private theorem surfaceSoliton_square_continuous
     surfaceEntropy_hessian_norm_eq_chart (I := I) g F x]
   rfl
 
+private theorem surfaceSoliton_two_integrals_eq_zero_iff
+    {X : Type*} [TopologicalSpace X] [CompactSpace X]
+    [MeasurableSpace X] [BorelSpace X]
+    (μ : Measure X) [IsFiniteMeasure μ] [μ.IsOpenPosMeasure]
+    (a b : X → ℝ) (ha : Continuous a) (hb : Continuous b)
+    (ha0 : ∀ x : X, 0 ≤ a x) (hb0 : ∀ x : X, 0 ≤ b x) :
+    -(∫ x, a x ∂μ) - 2 * ∫ x, b x ∂μ = 0 ↔
+      (∀ x : X, a x = 0) ∧ (∀ x : X, b x = 0) := by
+  have hvanish (c : X → ℝ) (hc : Continuous c) (hc0 : ∀ x : X, 0 ≤ c x)
+      (hcz : (∫ x, c x ∂μ) = 0) : ∀ x : X, c x = 0 := by
+    have hcint : Integrable c μ :=
+      hc.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+    have hcae : c =ᵐ[μ] 0 := (integral_eq_zero_iff_of_nonneg hc0 hcint).mp hcz
+    exact fun x => congrFun (MeasureTheory.Measure.eq_of_ae_eq hcae hc continuous_const) x
+  constructor
+  · intro hz
+    have hsquares (u v : ℝ) (hu : 0 ≤ u) (hv : 0 ≤ v) (h : -u - 2 * v = 0) :
+        u = 0 ∧ v = 0 := by
+      constructor <;> linarith only [hu, hv, h]
+    obtain ⟨haz, hbz⟩ := hsquares _ _ (integral_nonneg ha0) (integral_nonneg hb0) hz
+    exact ⟨hvanish a ha ha0 haz, hvanish b hb hb0 hbz⟩
+  · rintro ⟨haz, hbz⟩
+    simp only [haz, hbz, integral_zero, mul_zero, neg_zero, sub_zero]
+
 section Rigidity
 
 variable [CompactSpace M] [Nonempty M]
@@ -132,6 +156,9 @@ theorem surfaceEntropy_static_firstVariation_eq_zero_iff_soliton
     gradFun (I := I) g (F : M → ℝ) x
   let Sq := fun x : M => hessTensorAt (I := I) g (F : M → ℝ) x -
     (ΔG (I := I) g F x / 2) • metricTensor0S (I := I) g x
+  change (-(∫ x, normGradSqFun (I := I) g R x / R x ∂μ) +
+      ∫ x, (R x - r) ^ 2 ∂μ = 0 ↔
+    (∀ x : M, V x = 0) ∧ (∀ x : M, Sq x = 0))
   have htwo :
       -(∫ x, normGradSqFun (I := I) g R x / R x ∂μ) + ∫ x, (R x - r) ^ 2 ∂μ =
         -(∫ x, R x * g.inner x (V x) (V x) ∂μ) -
@@ -149,51 +176,20 @@ theorem surfaceEntropy_static_firstVariation_eq_zero_iff_soliton
     · rw [hv]
       simp only [map_zero, le_refl]
     · exact (g.pos x (V x) hv).le
-  have hA0 : 0 ≤ ∫ x, R x * g.inner x (V x) (V x) ∂μ :=
-    integral_nonneg hAnonneg
-  have hB0 : 0 ≤ ∫ x, normSq0S (I := I) g x 2 (Sq x) ∂μ :=
-    integral_nonneg (fun x => normSq0S_nonneg (I := I) g x 2 (Sq x))
-  constructor
-  · intro hzero
-    rw [htwo] at hzero
-    have hsquares (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hz : -a - 2 * b = 0) :
-        a = 0 ∧ b = 0 := by
-      constructor <;> linarith only [ha, hb, hz]
-    obtain ⟨hAz, hBz⟩ := hsquares _ _ hA0 hB0 hzero
-    let : μ.IsOpenPosMeasure := riemannianVolumeMeasure_isOpenPosMeasure (I := I) (M := M) g
-    have hvanish (a : M → ℝ) (ha : Continuous a) (ha0 : ∀ x : M, 0 ≤ a x)
-        (haz : (∫ x, a x ∂μ) = 0) : ∀ x : M, a x = 0 := by
-      have haint : Integrable a μ :=
-        ha.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-      have haae : a =ᵐ[μ] 0 := (integral_eq_zero_iff_of_nonneg ha0 haint).mp haz
-      exact fun x => congrFun (MeasureTheory.Measure.eq_of_ae_eq haae ha continuous_const) x
-    have hAall : ∀ x : M, R x * g.inner x (V x) (V x) = 0 :=
-      hvanish _ hAc hAnonneg hAz
-    have hBall : ∀ x : M, normSq0S (I := I) g x 2 (Sq x) = 0 :=
-      hvanish _ hBc (fun x => normSq0S_nonneg (I := I) g x 2 (Sq x)) hBz
-    refine ⟨fun x => ?_, fun x => ?_⟩
-    · have hg : g.inner x (V x) (V x) = 0 := by
-        rcases mul_eq_zero.mp (hAall x) with h | h
-        · exact absurd h (hpositive x).ne'
-        · exact h
+  let : μ.IsOpenPosMeasure := riemannianVolumeMeasure_isOpenPosMeasure (I := I) (M := M) g
+  rw [htwo, surfaceSoliton_two_integrals_eq_zero_iff μ _ _ hAc hBc hAnonneg
+    (fun x => normSq0S_nonneg (I := I) g x 2 (Sq x))]
+  refine and_congr (forall_congr' (fun x => ?_)) (forall_congr' (fun x => ?_))
+  · constructor
+    · intro hx
+      have hg : g.inner x (V x) (V x) = 0 :=
+        (mul_eq_zero.mp hx).resolve_left (hpositive x).ne'
       by_contra hv
       exact absurd hg (ne_of_gt (g.pos x (V x) hv))
-    · exact (normSq0S_eq_zero_iff (I := I) g x 2 (Sq x)).mp (hBall x)
-  · rintro ⟨hV, hSq⟩
-    have hAzero : (∫ x, R x * g.inner x (V x) (V x) ∂μ) = 0 := by
-      have hfun : (fun x : M => R x * g.inner x (V x) (V x)) = fun _ => (0 : ℝ) := by
-        funext x
-        have hv : V x = 0 := hV x
-        rw [hv]
-        simp only [map_zero, mul_zero]
-      rw [hfun, integral_zero]
-    have hBzero : (∫ x, normSq0S (I := I) g x 2 (Sq x) ∂μ) = 0 := by
-      have hfun : (fun x : M => normSq0S (I := I) g x 2 (Sq x)) = fun _ => (0 : ℝ) := by
-        funext x
-        exact (normSq0S_eq_zero_iff (I := I) g x 2 (Sq x)).mpr (hSq x)
-      rw [hfun, integral_zero]
-    rw [htwo, hAzero, hBzero]
-    ring
+    · intro hv
+      rw [hv]
+      simp only [map_zero, mul_zero]
+  · exact normSq0S_eq_zero_iff (I := I) g x 2 (Sq x)
 
 theorem surfaceEntropy_static_soliton_equation_of_firstVariation_eq_zero
     (g : SmoothRiemannianMetric I M) (hdim : Module.finrank ℝ E = 2)

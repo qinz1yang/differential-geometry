@@ -93,32 +93,46 @@ theorem exists_fixed_forcing_of_tame_timeL2
       F =ᵐ[timeMeasure T] fun t => N t (aeSetLift
         (show (0 : X) ∈ {x : X | ‖J x‖ ≤ R} by simpa only [Set.mem_ofPred_eq, map_zero, norm_zero] using hR) (L F) t) := by
   classical
-  let hz : (0 : X) ∈ {x : X | ‖J x‖ ≤ R} := by simpa only [Set.mem_ofPred_eq, map_zero, norm_zero] using hR
+  let hz : (0 : X) ∈ {x : X | ‖J x‖ ≤ R} := by
+    have hJ0 : J (0 : X) = 0 := J.toLinearMap.map_zero
+    simpa only [Set.mem_ofPred_eq, hJ0, norm_zero] using hR
   let S := {x : X | ‖J x‖ ≤ R}
   let ball := Metric.closedBall (0 : timeL2 Y T) ρ
+  have hballnorm : ∀ (F : ball), ‖(F : timeL2 Y T)‖ ≤ ρ := by
+    intro F
+    have hdist : dist (F : timeL2 Y T) 0 ≤ ρ := F.property
+    exact (dist_zero_right (F : timeL2 Y T)) ▸ hdist
   have hstate : ∀ (F : ball), ∀ᵐ t ∂(timeMeasure T), L F t ∈ S := by
     intro F
     have hF : ‖(F : timeL2 Y T)‖ ≤ ρ := by
-      simpa only [ball, Metric.mem_closedBall, dist_zero_right] using F.property
+      exact hballnorm F
     filter_upwards [hpoint F] with t ht
     exact ht.trans ((mul_le_mul_of_nonneg_left hF hP).trans hPR)
   let Φ : ball → timeL2 Y T := fun F => timeNemyTameL2 hz hR J
     (fun u => u.property) N A C B F0 hzero htame (L F) (hstate F)
       (hmeas (L F) (hstate F))
   let κ : ℝ := (A : ℝ) * R * H + ‖B‖ * P + 2 * (C : ℝ) * ρ * P * H
-  have hκ0 : 0 ≤ κ := by dsimp only [κ]; positivity
+  have hκ0 : 0 ≤ κ := by
+    dsimp only [κ]
+    exact add_nonneg
+      (add_nonneg (mul_nonneg (mul_nonneg A.coe_nonneg hR) hH)
+        (mul_nonneg (norm_nonneg B) hP))
+      (mul_nonneg (mul_nonneg (mul_nonneg
+        (mul_nonneg (show (0 : ℝ) ≤ 2 by norm_num) C.coe_nonneg) hρ) hP) hH)
   have hΦ : ∀ (F G : ball), ‖Φ F - Φ G‖ ≤ κ * ‖(F : timeL2 Y T) - G‖ := by
     intro F G
+    have hsub : L ((F : timeL2 Y T) - G) = L F - L G :=
+      L.toLinearMap.map_sub _ _
     have hpt : ∀ᵐ t ∂(timeMeasure T), ‖J (((L F) - (L G)) t)‖ ≤ P * ‖(F : timeL2 Y T) - G‖ := by
-      rw [← map_sub]
+      rw [← hsub]
       exact hpoint ((F : timeL2 Y T) - G)
     have hLn : ‖L F - L G‖ ≤ H * ‖(F : timeL2 Y T) - G‖ := by
-      rw [← map_sub]
+      rw [← hsub]
       exact hL _
     have hLF : ‖L F‖ ≤ H * ρ := (hL F).trans (mul_le_mul_of_nonneg_left
-      (show ‖(F : timeL2 Y T)‖ ≤ ρ by simpa only [ball, Metric.mem_closedBall, dist_zero_right] using F.property) hH)
+      (show ‖(F : timeL2 Y T)‖ ≤ ρ by exact hballnorm F) hH)
     have hLG : ‖L G‖ ≤ H * ρ := (hL G).trans (mul_le_mul_of_nonneg_left
-      (show ‖(G : timeL2 Y T)‖ ≤ ρ by simpa only [ball, Metric.mem_closedBall, dist_zero_right] using G.property) hH)
+      (show ‖(G : timeL2 Y T)‖ ≤ ρ by exact hballnorm G) hH)
     have hraw := timeNemyTameL2_sub_norm_le hz hR J (fun u => u.property) N A C B F0 hzero htame
       (L F) (L G) (hstate F) (hstate G) (hmeas (L F) (hstate F)) (hmeas (L G) (hstate G))
       (mul_nonneg hP (norm_nonneg _)) hpt
@@ -128,13 +142,18 @@ theorem exists_fixed_forcing_of_tame_timeL2
       _ ≤ (A : ℝ) * R * (H * ‖(F : timeL2 Y T) - G‖) +
           ‖B‖ * (P * ‖(F : timeL2 Y T) - G‖) +
           (C : ℝ) * (P * ‖(F : timeL2 Y T) - G‖) * (H * ρ + H * ρ) := by
-            gcongr
+            exact add_le_add
+              (add_le_add
+                (mul_le_mul_of_nonneg_left hLn (mul_nonneg A.coe_nonneg hR))
+                (le_refl _))
+              (mul_le_mul_of_nonneg_left (add_le_add hLF hLG)
+                (mul_nonneg C.coe_nonneg (mul_nonneg hP (norm_nonneg _))))
       _ = κ * ‖(F : timeL2 Y T) - G‖ := by dsimp only [κ]; ring
   let zeroBall : ball := ⟨0, by simpa only [ball, Metric.mem_closedBall, dist_self] using hρ⟩
   have hΦ0 : ‖Φ zeroBall‖ ≤ ‖F0‖ := by
     have hcoe := timeNemyTameL2_ae hz hR J (fun u => u.property) N A C B F0 hzero htame
       (L zeroBall) (hstate zeroBall) (hmeas (L zeroBall) (hstate zeroBall))
-    have hzL : L (zeroBall : timeL2 Y T) = 0 := map_zero L
+    have hzL : L (zeroBall : timeL2 Y T) = 0 := L.toLinearMap.map_zero
     have hzcoe := Lp.coeFn_zero (E := X) (p := 2) (μ := timeMeasure T)
     have heq : Φ zeroBall = F0 := by
       apply Lp.ext
@@ -171,7 +190,7 @@ theorem exists_fixed_forcing_of_tame_timeL2
     rw [dite_eq_left (show F ∈ ball from hF)] at hfix
     exact hfix
   refine ⟨F, ?_, hstate Fball, ?_⟩
-  · simpa only [Metric.mem_closedBall, dist_zero_right] using hF
+  · exact hballnorm Fball
   · have hcoe := timeNemyTameL2_ae hz hR J (fun u => u.property) N A C B F0 hzero htame
       (L Fball) (hstate Fball) (hmeas (L Fball) (hstate Fball))
     exact (Filter.EventuallyEq.of_eq (congrArg (fun w : timeL2 Y T => (w : ℝ → Y)) hfix'.symm)).trans hcoe

@@ -1572,9 +1572,13 @@ theorem hP6bTwoLevelTime_of_slots_v2_P6HPB2 (P : OrientedThreeStage.{u}) (g : P.
         (GC.LongTime.Ch11.chainC2_C11KD Γf) P)) := hacc₂
   have hacc : pB.modelAccuracy ≤ εP6 Γ Γf := hacc'.trans (min_le_left _ _)
   obtain ⟨-, hε11, -, hεX, hεN, hεc⟩ := GC.LongTime.Ch11.joint_gates_of_closedBirth_CXOU2.{u} hs hW
-  obtain ⟨F₀, q₀, -, -, ⟨hF₀, -, -⟩, -, -, ⟨-, -, hδ₀⟩, ⟨-, -, -, hP5L₀⟩, -⟩ := id hS
-  have hFF : F = F₀ := GC.LongTime.Ch11.rawSurgery_eq_of_tower_eq_C11KW (hF.trans hF₀.symm)
-  subst F₀
+  have hlinked : ∃ q₀ : CutoffParameters, Tendsto q₀.delta atTop (𝓝 0) ∧
+      GC.LongTime.Ch11.LateLinkedRecordsSupply_C11E F q₀ := by
+    obtain ⟨F₀, q₀, -, -, ⟨hF₀, -, -⟩, -, -, ⟨-, -, hδ₀⟩, ⟨-, -, -, hP5L₀⟩, -⟩ := id hS
+    have hFF : F = F₀ := GC.LongTime.Ch11.rawSurgery_eq_of_tower_eq_C11KW (hF.trans hF₀.symm)
+    exact ⟨q₀, hδ₀, Eq.mp (congrArg (fun G : GC.Interface.RawSurgery P g =>
+      GC.LongTime.Ch11.LateLinkedRecordsSupply_C11E G q₀) hFF.symm) hP5L₀⟩
+  obtain ⟨q₀, hδ₀, hP5L⟩ := hlinked
   have hOS := GC.LongTime.Ch11.outerSupply_twoLevel_C11G2 hS hfine F q hF hq
     (le_refl (GC.GeneralFlow.C1ceil_C11SC.{u} Γ)) (le_refl (GC.GeneralFlow.C2ceil_C11SC.{u} Γ))
     (le_refl Γ.Ctime)
@@ -1594,32 +1598,94 @@ theorem hP6bTwoLevelTime_of_slots_v2_P6HPB2 (P : OrientedThreeStage.{u}) (g : P.
     (C1f := max (p6BadC_C11G2.{u} Γ) 9 + Real.sqrt (p6BadC_C11G2.{u} Γ))
     (C2f := 1200 * p6BadC_C11G2.{u} Γ) (m := htransMBad_C11G7B.{u} Γ)
     (η₁ := p6FineEta_C11GT6 Γ.epsilon) (C1₁ := p6BadC_C11G2.{u} Γ) (C2₁ := p6BadC_C11G2.{u} Γ)
-    (kk := max 2 ⌈Γ.epsilon⁻¹⌉₊) hP5L₀ hδ₀ Γ.epsilon_pos (p6FineEta_pos_C11GT6 Γ.epsilon_pos)
+    (kk := max 2 ⌈Γ.epsilon⁻¹⌉₊) hP5L hδ₀ Γ.epsilon_pos (p6FineEta_pos_C11GT6 Γ.epsilon_pos)
     (GC.LongTime.Ch11.thirteenK_mul_fineEta_le_C11CL3 Γ.epsilon)
     (GC.LongTime.Ch11.fineEta_le_bJS_C11CL3 Γ.epsilon)
     hc1 hc1 le_rfl le_rfl (min_le_left _ _) (min_le_right _ _) hdom.1 (by linarith only [hdom.2])
   have hmo := hmono hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
-  obtain ⟨phi, hphi, hpin⟩ := hpinch hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
-      rfl rfl rfl rfl
-  obtain ⟨Cder, hder⟩ := hderivL hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord rfl
-      rfl rfl rfl rfl
-  obtain ⟨Cgrad, hgrad⟩ := hgradL hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
-      rfl rfl rfl rfl rfl
-  have hfoot := hfootE_of_fresh_hP6bEnv_P6JA (P := P) (g := g) (F := F) (ε := Γ.epsilon)
-    (C1 := C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ) (C2 := C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ)
-    (Ctime := p6Ctime_C11G7B.{u} Γ) (q := q)
-    (C1f := max (p6BadC_C11G2.{u} Γ) 9 + Real.sqrt (p6BadC_C11G2.{u} Γ))
-    (C2f := 1200 * p6BadC_C11G2.{u} Γ) (m := htransMBad_C11G7B.{u} Γ) (kk := max 2 ⌈Γ.epsilon⁻¹⌉₊)
-    (Cg := Cgsel Γ Γf) (Cder := Cder) (Cgrad := Cgrad) (phi := phi) hεc hphi
-    (hmargin hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord rfl rfl rfl rfl)
-    (hrecords hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord rfl rfl rfl rfl)
-    hpin hder hgrad (min_le_right _ _) (hcollar hfine hs hW Cdist εReserve T hcert hS F q hF hq
-        hacc hrad hord)
-    T hcert hF hq hacc' hrad hord
-    (hdistLA hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord rfl rfl rfl rfl)
-    (hscaleSep hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord rfl rfl rfl rfl)
-    Γ.epsilon_pos hε11 hC1f hC2f (GC.LongTime.Ch11.htransMBad_pos_C11G7B.{u} Γ) hm1 le_rfl
-  have hrest := (hB Γ.epsilon Γ.epsilon_pos hε11 hW hW hεX hεN hεc).2
+  have hfoot :
+    ∀ Aseed : ℝ, 1 < Aseed →
+      ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
+        let Kh : ℕ → ObservedHistory.{u} := fun k =>
+          ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory
+        ∀ (Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier),
+          (∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ)) →
+        ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
+          (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ (2 : ℕ)) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
+          (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
+          (∀ k, ENNReal.ofReal (Aseed⁻¹ * 1 ^ 3) ≤
+            riemannianVolumeMeasure ThreeModel ((Kh k).stageAt (Tn k)).Carrier
+              ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
+              (riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k))
+                (pT k) 1)) →
+          (∀ k, 2 < (Tn k : ℝ)) →
+          (∀ k (w : ℝ), (Tn k : ℝ) - 1 ^ 2 / 2 ≤ w → w ≤ (Tn k : ℝ) →
+            q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k) ≤ 1) →
+        ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
+            ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
+          (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
+          (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
+          (∀ k, R k =
+            metricScalarAt ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k)) (y k)) →
+          (∀ k, 0 < R k) → (∀ k : ℕ, (k : ℝ) + 1 ≤ R k) →
+          Tendsto L atTop atTop →
+          (∀ k, ¬ (Kh k).HasSpatialCanonicalTimeControl Γ.epsilon (C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ) (C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ) (p6Ctime_C11G7B.{u} Γ) (σ k) (y k)) →
+          (∀ k, ∀ (v : Icc (0 : ℝ) (Kh k).horizon) (hav : aSeed k ≤ v) (hvs : v ≤ σ k),
+            (σ k : ℝ) - L k ^ (2 : ℕ) / R k ≤ (v : ℝ) →
+            ∀ z : ((Kh k).stageAt v).Carrier,
+              riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage v) v)
+                  ((seedTrace k).point ((Kh k).activeStage v) ((Kh k).activeStage_mono hav)
+                    ((Kh k).activeStage_mono (hvs.trans (hsT k)))) z ≤
+                riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
+                    ((seedTrace k).point ((Kh k).activeStage (σ k))
+                      ((Kh k).activeStage_mono (has k)) ((Kh k).activeStage_mono (hsT k))) (y k) +
+                  ENNReal.ofReal (L k / Real.sqrt (R k)) →
+              4 * R k ≤ metricScalarAt ((Kh k).stageMetric ((Kh k).activeStage v) v) z →
+              (Kh k).HasSpatialCanonicalTimeControl Γ.epsilon (C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ) (C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ) (p6Ctime_C11G7B.{u} Γ) v z) →
+          (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (aSeed k : ℝ) ≤ σ k - T / R k) →
+          (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - 1 ^ (2 : ℕ) / 2 ≤ (σ k : ℝ) - T / R k) →
+          Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ (2 : ℕ) / 2))) atTop atTop →
+          Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
+          (∀ᶠ k in atTop,
+            riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
+                ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
+                  ((Kh k).activeStage_mono (hsT k))) (y k) +
+              ENNReal.ofReal ((L k + 1) / Real.sqrt (R k)) ≤ ENNReal.ofReal ((Aseed + 3) * 1)) →
+        ∀ i : ∀ k, Fin (Kh k).eventCount, (∀ k, (σ k : ℝ) = (Kh k).time (i k).succ) →
+        ∀ᶠ k in atTop, ∀ (p' : ((Kh k).stage (i k).castSucc).Carrier)
+          (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
+          ((Kh k).event (i k)).RegularCrossing p' q →
+          Nonempty (((Kh k).event (i k)).BufferedFootprintData_P6ST2 p' q Γ.epsilon (max (p6BadC_C11G2.{u} Γ) 9 + Real.sqrt (p6BadC_C11G2.{u} Γ)) (1200 * p6BadC_C11G2.{u} Γ) (htransMBad_C11G7B.{u} Γ) (max 2 ⌈Γ.epsilon⁻¹⌉₊)) := by
+    obtain ⟨phi, hphi, hpin⟩ := hpinch hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
+        rfl rfl rfl rfl
+    obtain ⟨Cder, hder⟩ := hderivL hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord rfl
+        rfl rfl rfl rfl
+    obtain ⟨Cgrad, hgrad⟩ := hgradL hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
+        rfl rfl rfl rfl rfl
+    exact hfootE_of_fresh_hP6bEnv_P6JA (P := P) (g := g) (F := F) (ε := Γ.epsilon)
+      (C1 := C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ) (C2 := C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ)
+      (Ctime := p6Ctime_C11G7B.{u} Γ) (q := q)
+      (C1f := max (p6BadC_C11G2.{u} Γ) 9 + Real.sqrt (p6BadC_C11G2.{u} Γ))
+      (C2f := 1200 * p6BadC_C11G2.{u} Γ) (m := htransMBad_C11G7B.{u} Γ) (kk := max 2 ⌈Γ.epsilon⁻¹⌉₊)
+      (Cg := Cgsel Γ Γf) (Cder := Cder) (Cgrad := Cgrad) (phi := phi) hεc hphi
+      (hmargin hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord rfl rfl rfl rfl)
+      (hrecords hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord rfl rfl rfl rfl)
+      hpin hder hgrad (min_le_right _ _) (hcollar hfine hs hW Cdist εReserve T hcert hS F q hF hq
+          hacc hrad hord)
+      T hcert hF hq hacc' hrad hord
+      (hdistLA hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord rfl rfl rfl rfl)
+      (hscaleSep hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord rfl rfl rfl rfl)
+      Γ.epsilon_pos hε11 hC1f hC2f (GC.LongTime.Ch11.htransMBad_pos_C11G7B.{u} Γ) hm1 le_rfl
+  refine hWr Γ.epsilon T hS hfine rfl hs hW (F := F) (q := q) hF hq
+    (Ctime := p6Ctime_C11G7B.{u} Γ) rfl rfl
+    (GC.LongTime.Ch11.p6Ctime_bounds_C11G7B.{u} Γ).1
+    (GC.LongTime.Ch11.p6Ctime_bounds_C11G7B.{u} Γ).2
+    (Csel Γ T F q) (T₀sel Γ T F q) (Qtsel Γ T F q) hmo.1 hmo.2
+    (hgapJ Cbw Rnw ζw δ₀w m₀w hCbw hζw hδ₀w hRnw hm₀w hfine hs hW Cdist εReserve T hcert hS F q hF
+        hq hacc hrad hord
+      rfl rfl rfl rfl rfl rfl rfl)
+    ?_
+  exact (hB Γ.epsilon Γ.epsilon_pos hε11 hW hW hεX hεN hεc).2
     (C1 := C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ) (C2 := C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ)
     (Ctime := p6Ctime_C11G7B.{u} Γ)
     (GC.LongTime.Ch11.coarse_le_C1P6std_C11GT6.{u} Γ)
@@ -1637,20 +1703,11 @@ theorem hP6bTwoLevelTime_of_slots_v2_P6HPB2 (P : OrientedThreeStage.{u}) (g : P.
       rfl rfl rfl rfl rfl rfl rfl)
     (hgapJF8 hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
       rfl rfl rfl rfl rfl rfl rfl)
-    (hcapWL_std_of_P5L_P6HPB Γ hP5L₀)
+    (hcapWL_std_of_P5L_P6HPB Γ hP5L)
     (hcenE_bad_P6HC P g (max 2 ⌈Γ.epsilon⁻¹⌉₊) εP6 hfine hs hW Cdist εReserve T hcert hS F q hF hq
         hacc hrad hord
       rfl rfl rfl rfl rfl rfl rfl)
     hfoot hE hcan₁ (GC.LongTime.Ch11.hdomF_twoLevel_C11G7B.{u} Γ).2.2
-  exact hWr Γ.epsilon T hS hfine rfl hs hW (F := F) (q := q) hF hq
-    (Ctime := p6Ctime_C11G7B.{u} Γ) rfl rfl
-    (GC.LongTime.Ch11.p6Ctime_bounds_C11G7B.{u} Γ).1
-    (GC.LongTime.Ch11.p6Ctime_bounds_C11G7B.{u} Γ).2
-    (Csel Γ T F q) (T₀sel Γ T F q) (Qtsel Γ T F q) hmo.1 hmo.2
-    (hgapJ Cbw Rnw ζw δ₀w m₀w hCbw hζw hδ₀w hRnw hm₀w hfine hs hW Cdist εReserve T hcert hS F q hF
-        hq hacc hrad hord
-      rfl rfl rfl rfl rfl rfl rfl)
-    hrest
 
 /-- **G1′ `a12EnhancedFull_of_slots_v2_P6HPB2`**（PROVISIONAL[hglue (C0), hguard (SPINE-A),
 hnative (SPINE-B)；G1 的全部剩余 binder]）：结论 = `A12EnhancedFullConclusion_C11F P g`（v7two 逐字）。

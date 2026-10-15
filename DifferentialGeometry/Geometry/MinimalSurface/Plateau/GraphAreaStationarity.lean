@@ -245,7 +245,8 @@ theorem IsMorreyDisk.closed_factor_graph_weak_stationarity
         hu.smoothInterior hu.conformal hu.harmonic hsChart N hunit hprojN hsplit
         e heSource he heSmooth y heTarget
     have hLeq : L' = L := ContinuousLinearMap.ext (fun w => (hL' w).trans (hL w).symm)
-    subst L'
+    have heq := heDiv y heTarget
+    rw [hLeq] at heq
     let h : ℂ → ℝ := fun y' => Q N (X (e.symm y') - X a)
     have hjet : fderiv ℝ H =ᶠ[𝓝 y] fderiv ℝ h := hHnear.fderiv
     have hfluxNear : flux =ᶠ[𝓝 y] (fun q =>
@@ -265,7 +266,6 @@ theorem IsMorreyDisk.closed_factor_graph_weak_stationarity
     change fderiv ℝ (fun q => (flux q).1) y 1 +
       fderiv ℝ (fun q => (flux q).2) y Complex.I = source y
     rw [hfirst.fderiv_eq, hsecond.fderiv_eq]
-    have heq := heDiv y heTarget
     dsimp only [Analysis.complexDivergence] at heq
     exact heq.trans (by
       simp only [source, hHnear.eq_of_nhds, hjet.eq_of_nhds, h]

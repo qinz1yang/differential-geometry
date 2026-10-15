@@ -1033,8 +1033,6 @@ theorem movingShi_of_bound
     infer_instance
   let : SigmaCompactSpace F.M := F.sigmaCompact
   let : T2Space F.M := F.t2
-  have hRm := movingRm_of_bound (I := I) F halphaBeta hbetaPsi hslab hreg
-    hcomplete hC hcurv N
   let d : Nat := Module.finrank Real E
   let levels : Finset Nat := Finset.range (N + 2)
   let term : Nat → Real := fun j ↦
@@ -1042,8 +1040,10 @@ theorem movingShi_of_bound
   have hDelta : 0 < (beta - alpha) / 2 :=
     div_pos (sub_pos.mpr halphaBeta) (by norm_num)
   intro k hk _i t ht x _hx
-  have hUniformS := hRm k hk t ht x
-  have hRic := ricTower_normSq_le (I := I) F.S t k x
+  have hUniformS : nablaKRm04NormSqIntrinsic (I := I) F.S k t x ≤
+      rmOpenBound d C alpha beta psi N k :=
+    movingRm_of_bound (I := I) F halphaBeta hbetaPsi hslab hreg
+      hcomplete hC hcurv N k hk t ht x
   have hRicTerm :
       normSq0S (I := I) (F.S.base.metric t) x (2 + k)
           (ricCovTower (I := I) (F.S.base.metric t) (F.S.base.metric t) k x) ≤
@@ -1051,19 +1051,21 @@ theorem movingShi_of_bound
     calc
       _ ≤ (d : Real) ^ ((2 + k) + 2) *
           nablaKRm04NormSqIntrinsic (I := I) F.S k t x := by
-        with_unfolding_all exact hRic
+        with_unfolding_all exact ricTower_normSq_le (I := I) F.S t k x
       _ ≤ (d : Real) ^ ((2 + k) + 2) *
           rmOpenBound d C alpha beta psi N k :=
-        mul_le_mul_of_nonneg_left hUniformS (by positivity)
+        mul_le_mul_of_nonneg_left hUniformS (pow_nonneg (Nat.cast_nonneg d) _)
       _ = term k := rfl
-  have hkMem : k ∈ levels := by
-    simp only [levels, Finset.mem_range]
-    omega
+  have hkMem : k ∈ levels :=
+    Finset.mem_range.mpr (Nat.lt_succ_of_le (hk.trans (Nat.le_succ N)))
   have hTermSum : term k ≤ ∑ j ∈ levels, term j :=
     Finset.single_le_sum (f := term)
-      (fun j _ ↦ by dsimp only [term, rmOpenBound]; positivity) hkMem
-  have hsqrt := Real.sqrt_le_sqrt (hRicTerm.trans hTermSum)
-  simpa [shiOpenConst, term, levels, rmOpenBound, d] using hsqrt
+      (fun j _ ↦ by
+        dsimp only [term, rmOpenBound]
+        exact mul_nonneg (pow_nonneg (Nat.cast_nonneg d) _)
+          (div_nonneg (mul_nonneg (sq_nonneg _) (sq_nonneg _))
+            (pow_nonneg hDelta.le _))) hkMem
+  exact Real.sqrt_le_sqrt (hRicTerm.trans hTermSum)
 
 theorem movingShi_complete
     {D : RealTimeInterval}

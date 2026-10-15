@@ -275,6 +275,10 @@ theorem classical_plateau_boundary_regularity
     ∃ w : Width.SmoothDisk (I := I) (Q := Q),
       w.map = u.map ∧ w.IsConformal g ∧ w.IsHarmonic g := by
   let U := diskExtension u.map
+  let G : Q → E →L[ℝ] E →L[ℝ] ℝ := fun q => g.inner q
+  let conformalPair : Q → (ℂ →L[ℝ] E) → Prop := fun p D =>
+    G p (D 1) (D Complex.I) = 0 ∧
+      G p (D 1) (D 1) = G p (D Complex.I) (D Complex.I)
   have hUc : ContinuousOn U (Metric.closedBall (0 : ℂ) 1) := by
     apply continuousOn_iff_continuous_domRestrict.mpr
     exact u.map.continuous.congr (fun z => (diskExtension_coe u.map z).symm)
@@ -293,22 +297,19 @@ theorem classical_plateau_boundary_regularity
     obtain ⟨F⟩ := u.smooth ⟨z, Metric.ball_subset_closedBall hz⟩ hz
     have he := diskLocalTension_congr_germ g F.map U z (hgerm hz F)
     exact he.symm.trans (hharm _ hz F)
-  have hd (z : ℂ) (hz : z ∈ Metric.ball (0 : ℂ) 1) (v : ℂ) :
-      (u.differential ⟨z, Metric.ball_subset_closedBall hz⟩ v : E) = mfderiv 𝓘(ℝ, ℂ) I U z v := by
-    change mfderivWithin 𝓘(ℝ, ℂ) I U (Metric.closedBall (0 : ℂ) 1) z v = _
-    rw [mfderivWithin_of_mem_nhds (Filter.mem_of_superset
-      (Metric.isOpen_ball.mem_nhds hz) Metric.ball_subset_closedBall)]
+  have hd (z : ℂ) (hz : z ∈ Metric.ball (0 : ℂ) 1) :
+      (mfderivWithin 𝓘(ℝ, ℂ) I U (Metric.closedBall (0 : ℂ) 1) z : ℂ →L[ℝ] E) =
+        mfderiv 𝓘(ℝ, ℂ) I U z :=
+    mfderivWithin_of_mem_nhds (Filter.mem_of_superset
+      (Metric.isOpen_ball.mem_nhds hz) Metric.ball_subset_closedBall)
   have hconf' (z : ℂ) (hz : z ∈ Metric.ball (0 : ℂ) 1) :
-      g.inner (U z) (mfderiv 𝓘(ℝ, ℂ) I U z (1 : ℂ)) (mfderiv 𝓘(ℝ, ℂ) I U z Complex.I) = 0 ∧
-      g.inner (U z) (mfderiv 𝓘(ℝ, ℂ) I U z (1 : ℂ)) (mfderiv 𝓘(ℝ, ℂ) I U z (1 : ℂ)) =
-        g.inner (U z) (mfderiv 𝓘(ℝ, ℂ) I U z Complex.I) (mfderiv 𝓘(ℝ, ℂ) I U z Complex.I) := by
+      conformalPair (U z) (mfderiv 𝓘(ℝ, ℂ) I U z) := by
     have h := hconf ⟨z, Metric.ball_subset_closedBall hz⟩ hz
-    have he : U z = u.map ⟨z, Metric.ball_subset_closedBall hz⟩ := diskExtension_coe u.map ⟨z, Metric.ball_subset_closedBall hz⟩
-    let G : Q → E →L[ℝ] E →L[ℝ] ℝ := fun q => g.inner q
-    change G (U z) (mfderiv 𝓘(ℝ, ℂ) I U z (1 : ℂ)) (mfderiv 𝓘(ℝ, ℂ) I U z Complex.I) = 0 ∧
-      G (U z) (mfderiv 𝓘(ℝ, ℂ) I U z (1 : ℂ)) (mfderiv 𝓘(ℝ, ℂ) I U z (1 : ℂ)) =
-      G (U z) (mfderiv 𝓘(ℝ, ℂ) I U z Complex.I) (mfderiv 𝓘(ℝ, ℂ) I U z Complex.I)
-    rw [← hd z hz (1 : ℂ), ← hd z hz Complex.I, he]
+    have he : U z = u.map ⟨z, Metric.ball_subset_closedBall hz⟩ :=
+      diskExtension_coe u.map ⟨z, Metric.ball_subset_closedBall hz⟩
+    change conformalPair (u.map ⟨z, Metric.ball_subset_closedBall hz⟩)
+      (mfderivWithin 𝓘(ℝ, ℂ) I U (Metric.closedBall (0 : ℂ) 1) z) at h
+    rw [hd z hz, ← he] at h
     exact h
   have htr (z : ℂ) (hz : ‖z‖ = 1) : U z ∈ range (gamma : Surgery.Topology.Circle → Q) := by
     let c : Circle := ⟨z, by
@@ -331,11 +332,7 @@ theorem classical_plateau_boundary_regularity
     (fun z hz => (hconf' z hz).2) hH
   obtain ⟨V, hVc, hVU₀, N, hN, hKN, hV⟩ :=
     DifferentialGeometry.Topology.exists_contMDiffOn_extension_closedDisk hreg
-  have hi : EqOn V U (Metric.ball (0 : ℂ) 1) :=
-    hVU₀.mono Metric.ball_subset_closedBall
-  have hVU := hi.of_subset_closure hVc.continuousOn hUc
-    Metric.ball_subset_closedBall
-    (by rw [closure_ball (0 : ℂ) (by norm_num : (1 : ℝ) ≠ 0)])
+  have hVU : EqOn V U (Metric.closedBall (0 : ℂ) 1) := hVU₀
   let w : SmoothDisk (I := I) (Q := Q) := {
     map := u.map
     smooth := fun z => ⟨{
@@ -347,36 +344,30 @@ theorem classical_plateau_boundary_regularity
       agrees := fun q hq => hVU hq.2 }⟩ }
   have hgV {q : ℂ} (hq : q ∈ Metric.ball (0 : ℂ) 1) : V =ᶠ[𝓝 q] U :=
     Filter.eventuallyEq_of_mem (Metric.isOpen_ball.mem_nhds hq) (fun r hr => hVU (Metric.ball_subset_closedBall hr))
-  let G : Q → E →L[ℝ] E →L[ℝ] ℝ := fun q => g.inner q
   have hCV (q : ℂ) (hq : q ∈ Metric.ball (0 : ℂ) 1) :
-      g.inner (V q) (mfderiv 𝓘(ℝ, ℂ) I V q (1 : ℂ)) (mfderiv 𝓘(ℝ, ℂ) I V q Complex.I) = 0 ∧
-      g.inner (V q) (mfderiv 𝓘(ℝ, ℂ) I V q (1 : ℂ)) (mfderiv 𝓘(ℝ, ℂ) I V q (1 : ℂ)) =
-        g.inner (V q) (mfderiv 𝓘(ℝ, ℂ) I V q Complex.I) (mfderiv 𝓘(ℝ, ℂ) I V q Complex.I) := by
-    have hD : (mfderiv 𝓘(ℝ, ℂ) I V q : ℂ →L[ℝ] E) = mfderiv 𝓘(ℝ, ℂ) I U q := (hgV hq).mfderiv_eq
-    change G (V q) (mfderiv 𝓘(ℝ, ℂ) I V q (1 : ℂ)) (mfderiv 𝓘(ℝ, ℂ) I V q Complex.I) = 0 ∧
-      G (V q) (mfderiv 𝓘(ℝ, ℂ) I V q (1 : ℂ)) (mfderiv 𝓘(ℝ, ℂ) I V q (1 : ℂ)) =
-      G (V q) (mfderiv 𝓘(ℝ, ℂ) I V q Complex.I) (mfderiv 𝓘(ℝ, ℂ) I V q Complex.I)
-    rw [hD, (hgV hq).eq_of_nhds]
+      conformalPair (V q) (mfderiv 𝓘(ℝ, ℂ) I V q) := by
+    rw [(hgV hq).mfderiv_eq, (hgV hq).eq_of_nhds]
     exact hconf' q hq
-  have hVC (q : ℂ) (hq : q ∈ Metric.closedBall (0 : ℂ) 1) :=
+  have hVC (q : ℂ) (hq : q ∈ Metric.closedBall (0 : ℂ) 1) :
+      conformalPair (V q) (mfderiv 𝓘(ℝ, ℂ) I V q) :=
     Geometry.conformal_mfderiv_of_mem_closure g
       (s := Metric.ball (0 : ℂ) 1) (by simpa only [closure_ball (0 : ℂ) (by norm_num : (1 : ℝ) ≠ 0)] using hq)
       ((hV.of_le (ENat.natCast_le_of_coe_top_le_withTop le_rfl 1)).contMDiffAt (hN.mem_nhds (hKN hq)))
       (fun r hr => (hCV r hr).1) (fun r hr => (hCV r hr).2)
-  have hwd (q : Disk) (v : ℂ) : (w.differential q v : E) = mfderiv 𝓘(ℝ, ℂ) I V q v := by
+  have hwd (q : Disk) :
+      (mfderivWithin 𝓘(ℝ, ℂ) I U (Metric.closedBall (0 : ℂ) 1) q : ℂ →L[ℝ] E) =
+        mfderiv 𝓘(ℝ, ℂ) I V q := by
     have hcongr : EqOn U V (Metric.closedBall (0 : ℂ) 1) := hVU.symm
     have h1 := mfderivWithin_congr_of_mem (I := 𝓘(ℝ, ℂ)) (I' := I) hcongr q.property
     have hmd := (hV.contMDiffAt (hN.mem_nhds (hKN q.property))).mdifferentiableAt (by simp)
     have h2 := mfderivWithin_eq_mfderiv (disk_uniqueDiffWithinAt q).uniqueMDiffWithinAt hmd
-    change mfderivWithin 𝓘(ℝ, ℂ) I U (Metric.closedBall (0 : ℂ) 1) q v = _
-    exact congrArg (fun D : ℂ →L[ℝ] E => D v) (h1.trans h2)
+    exact h1.trans h2
   refine ⟨w, rfl, ?_, ?_⟩
   · intro q
     have hp : V q = u.map q := (hVU q.property).trans (diskExtension_coe _ q)
-    change G (u.map q) (w.differential q (1 : ℂ)) (w.differential q Complex.I) = 0 ∧
-      G (u.map q) (w.differential q (1 : ℂ)) (w.differential q (1 : ℂ)) =
-      G (u.map q) (w.differential q Complex.I) (w.differential q Complex.I)
-    rw [hwd, hwd, ← hp]
+    change conformalPair (u.map q)
+      (mfderivWithin 𝓘(ℝ, ℂ) I U (Metric.closedBall (0 : ℂ) 1) q)
+    rw [hwd, ← hp]
     exact hVC q q.property
   · intro q F
     have hqcl : (q : ℂ) ∈ closure (F.domain ∩ Metric.ball (0 : ℂ) 1) :=

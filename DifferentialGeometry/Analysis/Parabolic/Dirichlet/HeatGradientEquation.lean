@@ -367,7 +367,9 @@ theorem exists_lp_weak_gradient_equation_of_heat_timeH1
       rw [← integral_add (hintd _ ((hlift hc).fun_mul (r := 2) hU))
         (hintd _ ((hlift hρ).fun_mul (r := 2) hF))]
       apply integral_congr_ae
-      exact Eventually.of_forall fun p => by dsimp only [L, c]; ring
+      exact Eventually.of_forall fun p => by
+        dsimp only [L, c]
+        rw [mul_add, ← mul_assoc, add_mul]
     have hDLsplit : (∫ p, DL k p * ψ p ∂ν) =
         (∫ p, (c p * V k p + fderiv ℝ c p v * U p) * ψ p ∂ν) +
           ∫ p, (ρ p * Df k p + fderiv ℝ ρ p v * F p) * ψ p ∂ν := by

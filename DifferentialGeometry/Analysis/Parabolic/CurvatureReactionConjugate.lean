@@ -158,19 +158,13 @@ theorem selfAdjoint_reaction_heat_eqOn_conjugate_iff
     exact Subtype.ext (hconj t ht y).symm
   have hiff := selfAdjoint_reaction_heat_conjugate_iff φ hφ
     D hD C hC hparallel g R J t hR x
-  have hderiv : (rawBundleConnLap g (D.selfAdjoint hD) B x : V₁ x →L[ℝ] V₁ x) +
-        (curvatureOperatorReactionSelfAdjoint3 (B x) : V₁ x →L[ℝ] V₁ x) =
-      (rawBundleConnLap g (D.selfAdjoint hD) (Rhat t) x : V₁ x →L[ℝ] V₁ x) +
-        (curvatureOperatorReactionSelfAdjoint3 (Rhat t x) : V₁ x →L[ℝ] V₁ x) :=
-    congrArg (fun f : ∀ y, S₁.fiber y =>
-      (rawBundleConnLap g (D.selfAdjoint hD) f x : V₁ x →L[ℝ] V₁ x) +
-        (curvatureOperatorReactionSelfAdjoint3 (f x) : V₁ x →L[ℝ] V₁ x)) hB
+  rw [← hB]
   constructor
   · intro h
     apply hiff.mp
-    exact (h.congr (fun s hs => (hconj s hs x).symm) (hconj t ht x).symm).congr_deriv hderiv.symm
+    exact h.congr (fun s hs => (hconj s hs x).symm) (hconj t ht x).symm
   · intro h
-    exact ((hiff.mpr h).congr (fun s hs => hconj s hs x) (hconj t ht x)).congr_deriv hderiv
+    exact (hiff.mpr h).congr (fun s hs => hconj s hs x) (hconj t ht x)
 
 
 theorem hasDerivWithinAt_selfAdjoint_reaction_heat_conjugate_iff

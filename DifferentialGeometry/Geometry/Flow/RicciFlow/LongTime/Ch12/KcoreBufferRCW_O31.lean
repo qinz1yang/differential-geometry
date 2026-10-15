@@ -51,6 +51,37 @@ theorem div_sqrt_le_inv_sqrt_O31 {c Ry Rp : ℝ} (hc : 0 < c) (hRy : 0 < Ry) (hR
   calc c = (Real.sqrt Rp)⁻¹ * (c * Real.sqrt Rp) := by field_simp
     _ ≤ (Real.sqrt Rp)⁻¹ * Real.sqrt Ry := mul_le_mul_of_nonneg_left hcs (inv_nonneg.mpr hsp.le)
 
+/-- The short segment fits inside the canonical radius below twice the base scalar. -/
+private theorem short_radius_le_canonical_O31 {Ry Rp : ℝ} (hRy : 0 < Ry)
+    (hRp : 0 < Rp) (hp : Rp < 2 * Ry) :
+    (2 / 5) / Real.sqrt Ry ≤ (Real.sqrt Rp)⁻¹ := by
+  exact div_sqrt_le_inv_sqrt_O31 (by norm_num) hRy hRp
+    (by nlinarith only [hRy, hp])
+
+/-- Two short segments fit inside the canonical radius at the intermediate scalar level. -/
+private theorem doubled_short_radius_le_canonical_O31 {Ry Rp : ℝ} (hRy : 0 < Ry)
+    (hRp : 0 < Rp) (hp : Rp = 3 / 2 * Ry) :
+    (4 / 5) / Real.sqrt Ry ≤ (Real.sqrt Rp)⁻¹ := by
+  exact div_sqrt_le_inv_sqrt_O31 (by norm_num) hRy hRp
+    (by rw [hp]; nlinarith only [hRy])
+
+/-- The escaping scalar lies above the intermediate scalar level. -/
+private theorem intermediate_scalar_le_escape_O31 {Ry Rz C2 : ℝ} (hRy : 0 < Ry)
+    (hC2 : 1 ≤ C2) (hzR : 2 * C2 * Ry < Rz) : 3 / 2 * Ry ≤ Rz := by
+  nlinarith only [hC2, hRy, hzR]
+
+/-- The fixed radius margin absorbs every allowed small radius. -/
+private theorem buffered_radius_add_le_O31 (ρ : ℝ) {b : ℝ} (hb : b ≤ 1 / 4) :
+    (ρ - 19 / 50) + b / Real.sqrt 2 ≤ ρ - (Real.sqrt 2)⁻¹ / 4 := by
+  have hs2 : (7 / 5 : ℝ) ≤ Real.sqrt 2 := by
+    rw [Real.le_sqrt (by norm_num) (by norm_num)]; norm_num
+  have hs2p : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
+  have hinv : (Real.sqrt 2)⁻¹ ≤ 5 / 7 := by
+    rw [inv_le_comm₀ hs2p (by norm_num)]; linarith only [hs2]
+  rw [div_eq_mul_inv b]
+  have hbmul := mul_le_mul_of_nonneg_right hb (inv_nonneg.mpr hs2p.le)
+  linarith only [hbmul, hinv]
+
 /-- **Buffered re-centred witness** (`[FROZEN v2] CH12-O31 G4`). -/
 theorem exists_buffered_rcw_O31 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     (NK : ∀ (s : RegularSlice F.observation) (x : s.stage.Carrier),
@@ -121,7 +152,7 @@ theorem exists_buffered_rcw_O31 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     apply (not_lt_of_ge hb)
     calc Hp.C2 * metricScalarAt g' p < Hp.C2 * (2 * Ry) :=
         mul_lt_mul_of_pos_left hp2 hC2pos
-      _ = 2 * Hp.C2 * Ry := by ring
+      _ = 2 * Hp.C2 * Ry := by rw [← mul_assoc, mul_comm Hp.C2 2]
       _ < metricScalarAt g' (z n) := hzR
   -- no point below `2 Ry` within `2/5` of `z`
   have hshort : ∀ x : (s n).stage.Carrier, metricScalarAt g' x < 2 * Ry →
@@ -131,8 +162,7 @@ theorem exists_buffered_rcw_O31 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     · have hxpos : 0 < metricScalarAt g' x := by linarith only [hRpos, hx3]
       refine hkey x (by linarith only [hRpos, hx3]) hx2
         (lt_of_lt_of_le hxz (ENNReal.ofReal_le_ofReal ?_))
-      exact div_sqrt_le_inv_sqrt_O31 (by norm_num) hRpos hxpos
-        (by nlinarith only [hRpos, hx2])
+      exact short_radius_le_canonical_O31 hRpos hxpos hx2
     · rw [not_le] at hx3
       have hB := (isPathConnected_riemannianBallOf g' x
         (div_pos (by norm_num : (0 : ℝ) < 2 / 5) hsq)).isConnected.isPreconnected
@@ -141,7 +171,7 @@ theorem exists_buffered_rcw_O31 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
         rw [riemannianEDistOf_self]
         exact ENNReal.ofReal_pos.mpr (div_pos (by norm_num) hsq)
       have hmid : 3 / 2 * Ry ∈ Icc (metricScalarAt g' x) (metricScalarAt g' (z n)) :=
-        ⟨hx3.le, by nlinarith only [hC2, hRpos, hzR]⟩
+        ⟨hx3.le, intermediate_scalar_le_escape_O31 hRpos hC2 hzR⟩
       obtain ⟨x', hx'B, hx'⟩ := hB.intermediate_value hxB hxz hcont.continuousOn hmid
       have hx'pos : 0 < metricScalarAt g' x' := by
         rw [hx']; exact mul_pos (by norm_num) hRpos
@@ -159,8 +189,7 @@ theorem exists_buffered_rcw_O31 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
             congr 1; ring
         _ ≤ ENNReal.ofReal (Real.sqrt (metricScalarAt g' x'))⁻¹ :=
             ENNReal.ofReal_le_ofReal
-              (div_sqrt_le_inv_sqrt_O31 (by norm_num) hRpos hx'pos
-                (by rw [hx']; nlinarith only [hRpos]))
+              (doubled_short_radius_le_canonical_O31 hRpos hx'pos hx')
   -- the split point
   by_cases hρ' : 0 < ρ - 19 / 50
   swap
@@ -171,6 +200,8 @@ theorem exists_buffered_rcw_O31 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   have hsplit : riemannianEDistOf g' (y n) (z n) <
       ENNReal.ofReal ((ρ - 19 / 50) / Real.sqrt Ry + (2 / 5) / Real.sqrt Ry) := by
     have : (ρ - 19 / 50) / Real.sqrt Ry + (2 / 5) / Real.sqrt Ry = (ρ + 1 / 50) / Real.sqrt Ry := by
+      rw [← add_div]
+      congr 1
       ring
     rw [this]; exact hz
   obtain ⟨x, hyx, hxz⟩ := exists_riemannianEDistOf_lt_of_lt_add g' (div_pos hρ' hsq)
@@ -198,21 +229,14 @@ theorem exists_buffered_rcw_O31 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   have hC2w : Hp.C2 * metricScalarAt (s n).metric w < metricScalarAt (s n).metric (z n) := by
     change Hp.C2 * metricScalarAt g' w < metricScalarAt g' (z n)
     rw [hw]
-    calc Hp.C2 * (2 * Ry) = 2 * Hp.C2 * Ry := by ring
+    calc Hp.C2 * (2 * Ry) = 2 * Hp.C2 * Ry := by rw [← mul_assoc, mul_comm Hp.C2 2]
       _ < metricScalarAt g' (z n) := hzR
   have hbuf : ∀ b : ℝ, 0 ≤ b → b ≤ 1 / 4 →
       riemannianBallOf (s n).metric w ((b / Real.sqrt 2) / Real.sqrt Ry) ⊆
         riemannianBallOf (s n).metric (y n) ((ρ - (Real.sqrt 2)⁻¹ / 4) / Real.sqrt Ry) := by
     intro b hb0 hb1 q hqB
-    have hs2 : (7 / 5 : ℝ) ≤ Real.sqrt 2 := by
-      rw [Real.le_sqrt (by norm_num) (by norm_num)]; norm_num
     have hs2p : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
-    have hinv : (Real.sqrt 2)⁻¹ ≤ 5 / 7 := by
-      rw [inv_le_comm₀ hs2p (by norm_num)]; linarith only [hs2]
-    have harith : (ρ - 19 / 50) + b / Real.sqrt 2 ≤ ρ - (Real.sqrt 2)⁻¹ / 4 := by
-      rw [div_eq_mul_inv b]
-      have hbmul := mul_le_mul_of_nonneg_right hb1 (inv_nonneg.mpr hs2p.le)
-      linarith only [hbmul, hinv]
+    have harith := buffered_radius_add_le_O31 ρ hb1
     change riemannianEDistOf g' (y n) q < ENNReal.ofReal _
     have hwq : riemannianEDistOf g' w q < ENNReal.ofReal ((b / Real.sqrt 2) / Real.sqrt Ry) :=
       hqB

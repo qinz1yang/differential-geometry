@@ -262,13 +262,17 @@ lemma cutoffCovDerivComponent_le_chartPushedRaw
                 (tensorCovDerivAt (I := I) (M := M) g r s S b
                   (tangentSpaceModelContinuousLinearEquiv (I := I) b
                     (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b))))) := by
-      rw [← tensorCovDerivAt_eq_chartTensorRSCovariantDerivative (I := I) (M := M)
-        g r s S α k hb_good]
-      rw [triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel (I := I) (M := M)
-        r s α hb_source
-        (tensorCovDerivAt (I := I) (M := M) g r s S b
-          (tangentSpaceModelContinuousLinearEquiv (I := I) b
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b)))]
+      exact congrArg (tensorChartComponentProjection (E := E) r s Idx Jdx)
+        ((congrArg
+          ((trivializationAt (TensorRSModel r s ℝ E)
+            (fun z : M => TensorRSSpace r s I z) α).continuousLinearMapAt ℝ b)
+          (tensorCovDerivAt_eq_chartTensorRSCovariantDerivative (I := I) (M := M)
+            g r s S α k hb_good).symm).trans
+          (triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel (I := I) (M := M)
+            r s α hb_source
+            (tensorCovDerivAt (I := I) (M := M) g r s S b
+              (tangentSpaceModelContinuousLinearEquiv (I := I) b
+                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b)))))
     set X : TensorRSModel r s ℝ E :=
       chartRSTwistInv (I := I) (M := M) α b r s
         (TensorRSSpace.toModel

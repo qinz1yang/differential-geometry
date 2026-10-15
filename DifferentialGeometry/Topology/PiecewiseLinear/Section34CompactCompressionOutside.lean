@@ -995,8 +995,14 @@ theorem exists_compactCompression_of_disjoint
       section34CompactCrossingCount (section34CompactSplitDiskImage srcBd f₁) fblBd' s ≤
         section34CompactCrossingCount (section34CompactSplitDiskImage srcBd f₁) fblBd s := by
   classical
-  obtain ⟨hfcell, hfrim, hfV, hf4, hf5, -, hf7, -, -, hsTs, -⟩ := id hinv
-  obtain ⟨-, hf₁, -, -, hmark, -, -, hrimT, hnest, hVcar, -⟩ := id hgraph
+  have hfcell := hinv.1
+  have hfV := hinv.2.2.1
+  have hf4 := hinv.2.2.2.1
+  have hf5 := hinv.2.2.2.2.1
+  have hf7 := hinv.2.2.2.2.2.2.1
+  have hf₁ := hgraph.2.1
+  have hnest := hgraph.2.2.2.2.2.2.2.2.1
+  have hVcar := hgraph.2.2.2.2.2.2.2.2.2.1
   have hVcell := hcut.isPLCellOn_vertexBallImage hf₁
   have hEcell := hcut.isPLCellOn_splitDiskImage hf₁
   let _ : Finite (Section34CompactVertexIndex K K') :=
@@ -1017,7 +1023,6 @@ theorem exists_compactCompression_of_disjoint
   have hΘT : Θ ⊆ T := hTcl.frontier_subset
   have hPb := (hfcell s).isPLBall_three
   have hPfr := (hfcell s).boundary_eq_frontier
-  have hPcl := hPb.isPolyhedron.isClosed
   have hfbs := (hfcell s).boundary_subset
   have hVwb := (hVcell w).isPLBall_three
   have hVwfr := (hVcell w).boundary_eq_frontier
@@ -1157,20 +1162,20 @@ theorem exists_compactCompression_of_disjoint
     exact disjoint_left.mp (hDE e) hx he
   obtain ⟨Wc, Xc, Ein, Eout, Bin, Bout, Ain, Aout, Lin, Lout, Tin, Tout, hShell⟩ :=
     exists_compressionShell hPb hVwb hq hDV hDP hcrossVP hEcc hDEc hOo' hDO'
-  obtain ⟨hW, hX, hXW, hPX, hWeq,
-    hWf, hXf, hEu, hEi, hEinB, hEoutB, hBAin, hBAout, hBinJ, hBoutJ, hEinc, hEoutc, hAinc,
-    hAoutc, hLinc, hLoutc, hBinc, hBoutc, hsubO, hAVF, hLVF, hLinP, hLoutP, hYs, hYsf, R, Lr, g,
-    hRo, hRO,
-    hLrO, hToutR, hclR, hgc, hgLr, hgR, hgT, hRP, hRVF, hRV, hRY, hclRY, R', Lr', g', hR'o,
-    hR'O, hLr'O, hTinR', hclR', hg'c, hg'Lr, hg'R, hg'T, hR'P, hR'VF, hR'V, hR'Y, hToutY,
-    hToutb, hToutf,
-    hToutP, hLinT⟩ := id hShell
+  have hEu := hShell.2.2.2.2.2.2.2.1
+  have hEinB := hShell.2.2.2.2.2.2.2.2.2.1
+  have hEoutB := hShell.2.2.2.2.2.2.2.2.2.2.1
+  have hBinJ := hShell.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hBoutJ := hShell.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hBinc := hShell.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hBoutc := hShell.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hsubO := hShell.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hAVF := hShell.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hLVF := hShell.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
   have hAinO : Ain ⊆ O := fun x hx => hsubO (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl hx)))))
   have hAoutO : Aout ⊆ O := fun x hx => hsubO (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr hx)))))
   have hLinO : Lin ⊆ O := fun x hx => hsubO (Or.inl (Or.inl (Or.inl (Or.inr hx))))
   have hLoutO : Lout ⊆ O := fun x hx => hsubO (Or.inl (Or.inl (Or.inr hx)))
-  have hTinO : Tin ⊆ O := fun x hx => hsubO (Or.inl (Or.inr hx))
-  have hToutO : Tout ⊆ O := fun x hx => hsubO (Or.inr hx)
   have hLΘ : ∀ x ∈ Lin ∪ Lout, x ∉ Θ := by
     intro x hx hxΘ
     have hxO : x ∈ O := hx.elim (fun h => hLinO h) (fun h => hLoutO h)
@@ -1259,7 +1264,6 @@ theorem exists_compactCompression_of_disjoint
       hJsph.isConnected hJsph.isPolyhedron.isClosed hJTr hJo hDΘ hJD hDcl hDJne hDo' hΘD
       continuousOn_id (fun _ _ _ _ he => he) (by simpa only [image_id] using hΘT) hZS
     simpa only [image_id] using hc
-  have hy₀ : yJ ∈ fblBd s ∩ Sg := ⟨hJdb hyJ, hDjSg (hJdD hyJ)⟩
   by_cases hclean : Disjoint (interior (Xc ∪ Tin)) Θ ∧
     ∀ u : Section34CompactVertexIndex K K', ¬ Section34Incident u.1 s.1 →
       Disjoint (Xc ∪ Tin) (section34CompactVertexBallImage src f₁ u)

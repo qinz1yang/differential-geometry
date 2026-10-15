@@ -952,12 +952,13 @@ theorem hrestP_of_jointPrefix_P6HP3 :
           (∀ k, ¬ ∃ W : SpatialCanonicalWitness
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False := by
-  obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hE⟩ := hrerunE8'_of_hgapJ8_P6HP.{u}
-  obtain ⟨epsW, hepsW, hF⟩ := false_of_jointPrefix_final_P6R8B.{u}
-  refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, epsW, hepsW, ?_⟩
-  intro ε hε hsmall hεW hεA hεX hεN hεcone
-  obtain ⟨C, hC, hF'⟩ := hF ε hε hsmall hεW hεX hεN hεcone
-  refine ⟨C, hC, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩
+  refine Exists.elim hrerunE8'_of_hgapJ8_P6HP.{u}
+    (fun c₀ ⟨hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hE⟩ =>
+      Exists.elim false_of_jointPrefix_final_P6R8B.{u} (fun epsW ⟨hepsW, hF⟩ =>
+        ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, epsW, hepsW,
+          fun ε hε hsmall hεW hεA hεX hεN hεcone =>
+            Exists.elim (hF ε hε hsmall hεW hεX hεN hεcone) (fun C ⟨hC, hF'⟩ =>
+              ⟨C, hC, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩)⟩))
   intro P g F q C1f C2f m kk Ctime₀ T₀ Qt ηf Cf hanti hT₀m hQm hgapJ8 hgapJF hgapJF8 hcapWL hcenE
     hfootE htransE hlocH hcan₁ hdomF
   have hC2' : 0 ≤ C2 := by linarith only [hC, hC2]

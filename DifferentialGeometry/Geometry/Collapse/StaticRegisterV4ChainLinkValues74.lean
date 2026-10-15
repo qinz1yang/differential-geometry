@@ -160,13 +160,24 @@ theorem closed_link_values_R74 {K : ℕ} {T : ClosedThresholdsV4 (earlyDataShare
       M.ψ '' S.chain.zeroUnion_ZSP35 ∪ M.ψ '' D.slimSet ∪ M.ψ '' D.M₂ = univ ∧
       ∀ j x, S.stageProjW_R74 j x =
         S.chain.toChain.Θ_BAS j (S.chain.toChain.stageMap_BAS j (M.ψ.symm x)) := by
-  obtain ⟨D, -, -, hcov, hM3⟩ := exists_closedCutChoice74 S B hεr hσc hγ hγ1
-  refine ⟨D, D.edgeSet_W_R74, ?_, ?_, S.stageProjW_ident_R74 B⟩
+  obtain ⟨D, -, -, hcov, hM3⟩ := exists_closedCutChoice74
+    (K := K) (T := T) (R := R) (W := W) (g := g) (M := M)
+    (δ := δ) (εr := εr) (Λz := Λz) S B hεr hσc hγ hγ1
+  refine ⟨D,
+    ClosedCutChoice74.edgeSet_W_R74
+      (K := K) (T := T) (R := R) (W := W) (g := g) (M := M)
+      (δ := δ) (εr := εr) (Λz := Λz) (S := S) (B := B) D,
+    ?_, ?_,
+    ClosedChainEZRowsSource_RGC.stageProjW_ident_R74
+      (K := K) (T := T) (R := R) (W := W) (g := g) (M := M)
+      (δ := δ) (εr := εr) (Λz := Λz) S B⟩
   · rintro _ ⟨x, hx, rfl⟩
-    have h := hM3 hx
-    rw [mem_preimage, ClosedChainEZRowsSource_RGC.stageProjW_R74, comp_apply,
-      M.ψ.symm_apply_apply]
-    exact h
+    let P : M.X → Prop := fun p =>
+      S.chain.toGaf02ChainE.cutQ_R74 0 p ∈ S.chain.toChain.finalBase_BAS 0 ∩
+        gaf07CircleRatio_G47 S.F.family.toLocalChartPacketsC14.toLocalChartPackets
+    have h : P x := hM3 hx
+    change P (M.ψ.symm (M.ψ x))
+    exact (congrArg P (M.ψ.symm_apply_apply x)).mpr h
   · rw [← image_union, ← image_union, hcov, image_univ]
     exact M.ψ.surjective.range_eq
 

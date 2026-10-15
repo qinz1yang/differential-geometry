@@ -55,12 +55,11 @@ theorem Gaf02ChainE.circle_patch_centre_OFC (C : Gaf02ChainE P Kj Ξ Γ S eg c c
   obtain ⟨w, hw, hw0⟩ := h05.2.2.1.surjOn h0
   have hρi := hρ i.1
   have hu : gafCircleVector P.toLocalChartPackets i w = 0 := by
-    have h := hw0
-    rw [smul_apply] at h
-    exact (smul_eq_zero.mp h).resolve_left (inv_ne_zero hρi.ne')
+    exact (smul_eq_zero.mp
+      (show (ρ i.1)⁻¹ • gafCircleVector P.toLocalChartPackets i w = 0 from hw0)).resolve_left
+        (inv_ne_zero hρi.ne')
   have hmem : w ∈ C.toChain.Θ_BAS 0 '' C.toChain.circlePatch_BAS i := by
-    rw [← C.toChain.finalBase_inter_circle_BAS i]
-    exact hw
+    exact (congrArg (fun s => w ∈ s) (C.toChain.finalBase_inter_circle_BAS i)).mp hw
   obtain ⟨w', hw', hΘ⟩ := hmem
   exact ⟨w, hw.1, hu, h05.2.1 w hw, ⟨w', hw', hΘ⟩, C.gaf07_circle_onto_GAFC w hw.1⟩
 

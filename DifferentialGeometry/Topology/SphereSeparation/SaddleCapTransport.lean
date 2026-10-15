@@ -210,7 +210,7 @@ theorem exists_saddle_closing_arc_transport_inter_rectangle
   have hsh : 0 < s * h ^ 2 := mul_pos hs (sq_pos_of_pos hh)
   have hd : 0 < d := lt_min hρ (half_pos hsh)
   have hdρ : d ≤ ρ := min_le_left _ _
-  have hdsh : d < s * h ^ 2 := (min_le_right _ _).trans_lt (by linarith)
+  have hdsh : d < s * h ^ 2 := (min_le_right _ _).trans_lt (by linarith only [hsh])
   let C := β '' {z : ℝ × ℝ | z ∈ Icc (-b) b ×ˢ Icc (-Q) Q ∧
     h ^ 2 ≤ z.1 ^ 2 ∧ |c + (1 - z.1 ^ 2) * (z.2 ^ 2 + 2 * s) / 2 - (c + s)| ≤ d}
   have hC := isCompact_and_subset_regular_saddle_band (c := c)
@@ -229,7 +229,7 @@ theorem exists_saddle_closing_arc_transport_inter_rectangle
       (hC.1.union hF) (fun x hx => hx.elim (hCreg x) (hFreg x))
       isOpen_univ (subset_univ _) hC.1 hC.2
   obtain ⟨ε, hε, hclear⟩ := exists_uniform_box_clearance (Φ := fun t x => Φ t x) hg hΦ.continuous
-    (fun x => by simpa using DFunLike.congr_fun hΦ0 x) hhb (show Q / 2 < Q by linarith)
+    (fun x => by simpa using DFunLike.congr_fun hΦ0 x) hhb (show Q / 2 < Q by linarith only [hQ])
   let δ := min ζ (min ε (min d (min (s * h ^ 2 / 2) (Q ^ 2 / 16))))
   have hδ : 0 < δ := lt_min hζ (lt_min hε (lt_min hd
     (lt_min (half_pos hsh) (div_pos (sq_pos_of_pos hQ) (by norm_num)))))
@@ -252,7 +252,7 @@ theorem exists_saddle_closing_arc_transport_inter_rectangle
     · refine Or.inr ⟨⟨mem_univ _, ?_⟩, hx.2⟩
       have ha := abs_le.mp hx.1
       change (e x).2 ∈ Icc (c + s - ρ) (c + s + ρ)
-      constructor <;> linarith [ha.1, ha.2]
+      constructor <;> linarith only [ha.1, ha.2, hdρ]
   · intro τ hτ σ hσ G r hr hside
     constructor
     · intro x hx
@@ -265,7 +265,7 @@ theorem exists_saddle_closing_arc_transport_inter_rectangle
       · refine Or.inr ⟨⟨mem_univ _, ?_⟩, ?_⟩
         · change (e x).2 ∈ Icc (c + s - ρ) (c + s + ρ)
           rw [hx.1]
-          constructor <;> linarith [hτ.1, hτ.2]
+          constructor <;> linarith only [hτ.1, hτ.2, hδd, hdρ]
         · intro hlarge
           exact hxFar ⟨⟨hlarge.1.1.le, hlarge.1.2.le⟩, ⟨hlarge.2.1.le, hlarge.2.2.le⟩⟩
     have hbox_contact : ∀ t ∈ Icc (-δ) δ, ∀ x,
@@ -289,14 +289,15 @@ theorem exists_saddle_closing_arc_transport_inter_rectangle
           rw [← hwe, hgraph w hw.1, B.symm_apply_apply]
           exact hw.2
         have hzopen : z ∈ Ioo (-k) k ×ˢ Ioo (-R) R := by
-          constructor <;> constructor <;> linarith [hz.1.1.1, hz.1.1.2, hz.1.2.1, hz.1.2.2]
+          constructor <;> constructor <;>
+            linarith only [hz.1.1.1, hz.1.1.2, hz.1.2.1, hz.1.2.2, hbk, hQR]
         have hBz : B z = (e x).1 := by rw [← hzx, hgraph z (hbox hz.1)]
         have hzκ :=
           DifferentialGeometry.Topology.PlanarJordan.eq_saddleBandLevelCurve_of_mem_image_sphere
           B G hσ hk hr hside hzopen (by simpa only [hBz] using hx.2.1)
         have htimepos : δ < τ + s * z.1 ^ 2 := by
           have hm := mul_le_mul_of_nonneg_left hz.2.1 hs.le
-          linarith [hτ.1]
+          linarith only [hm, hδsh, hτ.1, hsh]
         have hinit : B.symm (e (Φ 0 x)).1 = saddleBandLevelCurve s τ σ z.1 := by
           rw [hΦ0]
           change B.symm (e x).1 = _
@@ -305,14 +306,14 @@ theorem exists_saddle_closing_arc_transport_inter_rectangle
         have heq := eq_saddleBandLevelCurve_of_isIntegralCurveOn hδ
           ((hcurve x hxP).mono htime) hreg hinit htimepos hσ
           (show z.1 ∈ Ioo (-1 : ℝ) 1 by
-            constructor <;> linarith [hzopen.1.1, hzopen.1.2])
+            constructor <;> linarith only [hzopen.1.1, hzopen.1.2, hk])
         change B.symm (e (Φ t x)).1 ∈ _ at hmem
         have heqt : B.symm (e (Φ t x)).1 = saddleBandLevelCurve s (τ + t) σ z.1 := heq ht
         rw [heqt] at hmem
         have hu : -h ≤ z.1 ∧ z.1 ≤ h := hmem.1
         have hcases : z.1 = -h ∨ z.1 = h := by
           have hp := mul_nonneg (sub_nonneg.mpr hu.2) (sub_nonneg.mpr hu.1)
-          have hsquare : z.1 ^ 2 = h ^ 2 := by nlinarith [hz.2.1]
+          have hsquare : z.1 ^ 2 = h ^ 2 := by nlinarith only [hp, hz.2.1]
           rcases sq_eq_sq_iff_eq_or_eq_neg.mp hsquare with hzpos | hzneg
           · exact Or.inr hzpos
           · exact Or.inl hzneg
@@ -332,14 +333,14 @@ theorem exists_saddle_closing_arc_transport_inter_rectangle
         g (Φ t x) ∉ Icc (-(h / 2)) (h / 2) ×ˢ Icc (-(Q / 2)) (Q / 2) := by
       intro t ht x hxheight hxcircle hmem
       have hfull : g (Φ t x) ∈ Icc (-h) h ×ˢ Icc (-(Q / 2)) (Q / 2) :=
-        ⟨⟨by linarith [hmem.1.1], by linarith [hmem.1.2]⟩, hmem.2⟩
+        ⟨⟨by linarith only [hmem.1.1, hh], by linarith only [hmem.1.2, hh]⟩, hmem.2⟩
       rcases hbox_contact t ht x hxheight hxcircle hfull with heq | heq
       · rw [heq] at hmem
         have hm : -(h / 2) ≤ -h := hmem.1.1
-        linarith
+        linarith only [hm, hh]
       · rw [heq] at hmem
         have hm : h ≤ h / 2 := hmem.1.2
-        linarith
+        linarith only [hm, hh]
     refine ⟨hbox_contact, hcore, ?_⟩
     intro t ht hτt hmem
     obtain ⟨x, hx, hxt⟩ := hmem
@@ -356,8 +357,8 @@ theorem exists_saddle_closing_arc_transport_inter_rectangle
       simpa only [saddleBandLevelCurve, zero_pow (by norm_num : 2 ≠ 0), mul_zero, add_zero,
         sub_zero, div_one, mem_prod] using this
     constructor
-    · exact ⟨by linarith, by linarith⟩
-    · constructor <;> nlinarith [ht.2, hτ.2]
+    · exact ⟨by linarith only [hh], by linarith only [hh]⟩
+    · constructor <;> nlinarith only [hsigsq, ht.2, hτ.2, hδQ, hQ]
 
 theorem exists_saddle_closing_arc_transport
     {F H M : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]

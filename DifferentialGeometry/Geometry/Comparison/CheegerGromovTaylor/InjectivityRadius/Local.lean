@@ -524,7 +524,7 @@ theorem local_metric_injectivity [I.Boundaryless] [NeZero (Module.finrank ℝ E)
   have hKpos : 0 < (1 : ℝ) / r ^ 2 := by positivity
   have hs : 0 < c₁ * r / 8 := by positivity
   have hs2 : c₁ * r / 8 + c₁ * r / 8 = c₁ * r / 4 := by ring
-  have h4r : c₁ * r / 4 ≤ r := by nlinarith [hc₁one, hr]
+  have h4r : c₁ * r / 4 ≤ r := by nlinarith only [hc₁one, hr]
   have hqnn : 0 ≤ q₀ / r := div_nonneg hq₀nn hr.le
   have hsc : SigmaCompactSpace (connectedComponentOpen (I := I) x) :=
     (isClosed_connectedComponent (x := x)).sigmaCompactSpace
@@ -547,8 +547,8 @@ theorem local_metric_injectivity [I.Boundaryless] [NeZero (Module.finrank ℝ E)
   have hRpi : c₁ * r ≤ Real.pi / Real.sqrt (1 / r ^ 2) := by
     have hpir : Real.pi / (1 / r) = Real.pi * r := by field_simp
     rw [hsqrtK, hpir]
-    have hpi : 1 ≤ Real.pi := by linarith [Real.pi_gt_three]
-    nlinarith [hc₁one, hr]
+    have hpi : 1 ≤ Real.pi := (by norm_num : (1 : ℝ) ≤ 3).trans Real.pi_gt_three.le
+    exact mul_le_mul_of_nonneg_right (hc₁one.trans hpi) hr.le
   have hloc : IsLocalDiffeomorphOn (modelWithCornersSelf ℝ E) I (↑(⊤ : ℕ∞) : WithTop ℕ∞)
       (DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.intrinsicFramedExp
         (I := I) g hEnormM x)
@@ -556,7 +556,7 @@ theorem local_metric_injectivity [I.Boundaryless] [NeZero (Module.finrank ℝ E)
     refine DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.intrinsicFrame_localOn_of_local_curvature
       (I := I) (M := M) g hEnormM x (K := 1 / r ^ 2) (R := r) (r := c₁ * r)
       (le_of_lt hKpos) ?_ ?_ ?_
-    · nlinarith [hc₁one, hr]
+    · simpa only [one_mul] using mul_le_mul_of_nonneg_right hc₁one hr.le
     · intro y hy
       exact hRmK y hy
     · intro t ht0 htr
@@ -586,7 +586,7 @@ theorem local_metric_injectivity [I.Boundaryless] [NeZero (Module.finrank ℝ E)
         simpa only [Metric.eball, Set.mem_ofPred_eq] using hy
       rw [IsRiemannianManifold.out (I := I) y x,
         Manifold.riemannianEDist_comm (I := I) (x := y) (y := x)] at h
-      exact h.trans_le (ENNReal.ofReal_le_ofReal (by nlinarith [hc₁one, hr]))
+      exact h.trans_le (ENNReal.ofReal_le_ofReal (by nlinarith only [hc₁one, hr]))
     exact hRmK y hyr
   have hRicBall : ∀ y : M,
       Manifold.riemannianEDist I x y < ENNReal.ofReal (c₁ * r / 8 + c₁ * r / 8) →
@@ -600,8 +600,8 @@ theorem local_metric_injectivity [I.Boundaryless] [NeZero (Module.finrank ℝ E)
       (I := I) g hEnormM x y] at hy
     exact (by simpa only [riemannianBallOf, Set.mem_ofPred_eq] using
       hy.trans_le (ENNReal.ofReal_le_ofReal h4r))
-  have hfit : c₁ * r / 8 + 2 * (c₁ * r / 8) < c₁ * r := by nlinarith [hr, hc₁pos]
-  have hquarter : c₁ * r / 8 < c₁ * r / 4 := by nlinarith [hr, hc₁pos]
+  have hfit : c₁ * r / 8 + 2 * (c₁ * r / 8) < c₁ * r := by linarith only [hRpos]
+  have hquarter : c₁ * r / 8 < c₁ * r / 4 := by linarith only [hRpos]
   let : MeasurableSpace E := borel E
   let : BorelSpace E := ⟨rfl⟩
   have hCGT := DifferentialGeometry.Geometry.Riemannian.VolumeComparison.intrInj_ge_vol_of_local_ball

@@ -231,62 +231,59 @@ theorem collar_horocycle_acceleration_CV
       (1 / 2 * (H.metric.restrictOpen d.neighborhood).inner (collarSlice_CV d (γ t))
         (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => collarSlice_CV d (γ s)) t 1)
         (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => collarSlice_CV d (γ s)) t 1)) ^ 2 := by
-  have hιs := collarSlice_contMDiff_CV d
-  have hβ : ContMDiff 𝓘(ℝ, ℝ) (𝓡 3) ∞ (fun s => collarSlice_CV d (γ s)) := hιs.comp hγ
+  let g := H.metric.restrictOpen d.neighborhood
+  let ι := collarSlice_CV d
+  let β : ℝ → d.neighborhood := ι ∘ γ
+  let p := ι (γ t)
+  let v := mfderiv 𝓘(ℝ, ℝ) (𝓡 3) β t 1
+  let a := covDerivAlong g β (fun s => mfderiv 𝓘(ℝ, ℝ) (𝓡 3) β s 1) t
+  let n := gradFun g (collarRho H τ j d) p
+  change g.inner p a a = (1 / 2 * g.inner p v v) ^ 2
+  have hιs : ContMDiff torusModel (𝓡 3) ∞ ι := collarSlice_contMDiff_CV d
+  have hβ : ContMDiff 𝓘(ℝ, ℝ) (𝓡 3) ∞ β := hιs.comp hγ
   have hρ := collarRho_smooth H τ j d
-  have hvel : mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => collarSlice_CV d (γ s)) t 1 =
-      mfderiv torusModel (𝓡 3) (collarSlice_CV d) (γ t) (mfderiv 𝓘(ℝ, ℝ) torusModel γ t 1) := by
-    change mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (collarSlice_CV d ∘ γ) t 1 = _
-    rw [mfderiv_comp t ((hιs _).mdifferentiableAt (by simp)) ((hγ t).mdifferentiableAt (by simp))]
-    rfl
-  have hGauss := inner_acceleration_comp_mfderiv_eq_zero_CV (τ.cusp j).torusMetric
-    (H.metric.restrictOpen d.neighborhood) hιs (collarSlice_inner_CV d) hγ hgeo t
-  have hq0 : collarHeight H τ j d (collarSlice_CV d (γ t)) = 0 :=
-    collarHeight_collarSlice_CV d (γ t)
-  obtain ⟨hHess, hgrad⟩ := actual_cusp_barrier_data H τ j d heq (collarSlice_CV d (γ t)) hq0.ge
+  have hvel : v = mfderiv torusModel (𝓡 3) ι (γ t)
+      (mfderiv 𝓘(ℝ, ℝ) torusModel γ t 1) :=
+    mfderiv_comp_apply t ((hιs _).mdifferentiableAt (by simp))
+      ((hγ t).mdifferentiableAt (by simp)) 1
+  have hGauss : ∀ w : TangentSpace torusModel (γ t),
+      g.inner p a (mfderiv torusModel (𝓡 3) ι (γ t) w) = 0 :=
+    inner_acceleration_comp_mfderiv_eq_zero_CV (τ.cusp j).torusMetric
+      g hιs (collarSlice_inner_CV d) hγ hgeo t
+  have hq0 : collarHeight H τ j d p = 0 := collarHeight_collarSlice_CV d (γ t)
+  obtain ⟨hHess, hgrad⟩ := actual_cusp_barrier_data H τ j d heq p hq0.ge
   have hnL : ∀ w : TangentSpace torusModel (γ t),
-      (H.metric.restrictOpen d.neighborhood).inner (collarSlice_CV d (γ t))
-        (gradFun (H.metric.restrictOpen d.neighborhood) (collarRho H τ j d)
-          (collarSlice_CV d (γ t)))
-        (mfderiv torusModel (𝓡 3) (collarSlice_CV d) (γ t) w) = 0 := by
+      g.inner p n (mfderiv torusModel (𝓡 3) ι (γ t) w) = 0 := by
     intro w
     rw [inner_gradFun]
     exact mfderiv_collarSlice_eq_zero_CV d hρ (collarRho_collarSlice_CV d) (γ t) w
-  have hn : (H.metric.restrictOpen d.neighborhood).inner (collarSlice_CV d (γ t))
-      (gradFun (H.metric.restrictOpen d.neighborhood) (collarRho H τ j d)
-        (collarSlice_CV d (γ t)))
-      (gradFun (H.metric.restrictOpen d.neighborhood) (collarRho H τ j d)
-        (collarSlice_CV d (γ t))) = 1 := by
-    rw [hq0, mul_zero, Real.exp_zero] at hgrad
-    exact hgrad
-  have hN := inner_gradFun_acceleration_eq_neg_hessFun_CV (H.metric.restrictOpen d.neighborhood)
-    hρ hβ (fun s => (collarRho_collarSlice_CV d (γ s)).trans
-      (collarRho_collarSlice_CV d (γ 0)).symm) t
-  have hdh : mvfderiv (𝓡 3) (collarHeight H τ j d) (collarSlice_CV d (γ t))
-      (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => collarSlice_CV d (γ s)) t 1) = 0 := by
-    rw [hvel]
-    exact mvfderiv_collarSlice_eq_zero_CV d (collarHeight_smooth H τ j d)
-      (collarHeight_collarSlice_CV d) (γ t) _
-  have hH := hHess (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => collarSlice_CV d (γ s)) t 1)
-    (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => collarSlice_CV d (γ s)) t 1)
-  rw [hq0, neg_zero, Real.exp_zero, hdh, mul_zero, add_zero] at hH
-  have hL : ∀ a : TangentSpace torusModel (γ t), a ≠ 0 →
-      0 < (H.metric.restrictOpen d.neighborhood).inner (collarSlice_CV d (γ t))
-        (mfderiv torusModel (𝓡 3) (collarSlice_CV d) (γ t) a)
-        (mfderiv torusModel (𝓡 3) (collarSlice_CV d) (γ t) a) := by
-    intro a ha
-    rw [collarSlice_inner_CV]
-    exact (τ.cusp j).torusMetric.pos _ a ha
+  have hn : g.inner p n n = 1 :=
+    hgrad.trans (by rw [hq0, mul_zero, Real.exp_zero])
+  have hN : g.inner p n a = _ :=
+    inner_gradFun_acceleration_eq_neg_hessFun_CV g hρ hβ
+      (fun s => (collarRho_collarSlice_CV d (γ s)).trans
+        (collarRho_collarSlice_CV d (γ 0)).symm) t
+  have hdh : mvfderiv (𝓡 3) (collarHeight H τ j d) p v = 0 :=
+    (congrArg (mvfderiv (𝓡 3) (collarHeight H τ j d) p) hvel).trans
+      (mvfderiv_collarSlice_eq_zero_CV d (collarHeight_smooth H τ j d)
+        (collarHeight_collarSlice_CV d) (γ t) _)
+  have hH : _ = 1 / 2 * g.inner p v v := (hHess v v).trans (by
+    rw [hq0, neg_zero, Real.exp_zero, hdh, mul_zero, add_zero])
+  have hL : ∀ w : TangentSpace torusModel (γ t), w ≠ 0 →
+      0 < g.inner p (mfderiv torusModel (𝓡 3) ι (γ t) w)
+        (mfderiv torusModel (𝓡 3) ι (γ t) w) := by
+    intro w hw
+    exact lt_of_lt_of_eq ((τ.cusp j).torusMetric.pos _ w hw)
+      (collarSlice_inner_CV d (γ t) w w).symm
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) =
       Module.finrank ℝ (TangentSpace torusModel (γ t)) + 1 := by
     change _ = Module.finrank ℝ (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) + 1
-    simp [Module.finrank_prod]
-  have hsq := inner_self_eq_sq_of_normal_CV (H.metric.restrictOpen d.neighborhood)
-    (collarSlice_CV d (γ t)) (mfderiv torusModel (𝓡 3) (collarSlice_CV d) (γ t)).toLinearMap
-    hL hdim _ _ hn hnL hGauss
+    simp only [Module.finrank_prod, finrank_euclideanSpace, Fintype.card_fin]
+  have hsq : g.inner p a a = (g.inner p a n) ^ 2 :=
+    inner_self_eq_sq_of_normal_CV g p
+      (mfderiv torusModel (𝓡 3) ι (γ t)).toLinearMap hL hdim n a hn hnL hGauss
   exact hsq.trans ((congrArg (fun r : ℝ => r ^ 2)
-    (((H.metric.restrictOpen d.neighborhood).symm _ _ _).trans
-      (hN.trans (congrArg (fun r : ℝ => -r) hH)))).trans (neg_sq _))
+    ((g.symm p a n).trans (hN.trans (congrArg (fun r : ℝ => -r) hH)))).trans (neg_sq _))
 
 end Collar
 

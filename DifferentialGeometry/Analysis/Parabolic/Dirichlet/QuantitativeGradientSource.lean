@@ -175,12 +175,13 @@ theorem exists_uniform_lp_weak_gradient_equation_source_bound_of_cutoff
         (∫ p, ρ p * V k p * fderiv ℝ φ p (1, 0) ∂ν) =
           (∑ i, ∑ j, ∫ p, A i j p * H k i p *
             fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) - ∫ p, F k p * φ p ∂ν := by
-  obtain ⟨K, L, hK, hL, hquant⟩ :=
-    exists_uniform_local_weak_second_derivative_norm_bound_of_cutoff
+  refine (exists_uniform_local_weak_second_derivative_norm_bound_of_cutoff
       (hG := hG) (hT := hT) (hreg := hreg) (hX := hX) (htrace := htrace) hXcont hacont α hΩ hΩc hΩs
       hΩ' hΩ'' hΩ'c hΩ'Ω hΩ''c hη hηc hηs hr hroom φ hφ hXsmooth hηb hlam hcoer
-      ht₀ ht₁ hΩ₀ hηone
-  refine ⟨K, L, hK, hL, ?_⟩
+      ht₀ ht₁ hΩ₀ hηone).elim fun K hKL => ?_
+  refine hKL.elim fun L hbound => ?_
+  have hquant := hbound.2.2
+  refine ⟨K, L, hbound.1, hbound.2.1, ?_⟩
   intro f₀ u hu μ ν ρ A U V B τ C C₀ DA DDA DC DC₀ Dρ DDρ
   have hΩ₀Ω : closure Ω₀ ⊆ Ω := by
     have hs : Ω₀ ⊆ tsupport η := by
@@ -193,22 +194,30 @@ theorem exists_uniform_lp_weak_gradient_equation_source_bound_of_cutoff
       (hηs.trans (subset_closure.trans ((Metric.self_subset_cthickening (δ := r) _).trans
         (hroom.trans (subset_closure.trans hΩ'Ω)))))
   intro Q KR
-  obtain ⟨R, H, F, hR, hH, hHsym, hFormula, hsource, hF⟩ :=
-    hu.exists_lp_weak_gradient_equation_source_norm_le hXcont hacont α hΩ hΩc hΩs
-      hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω
-  have hHnorm (i k) : ‖H i k‖ ≤ Q i := hquant f₀ u hu i k (H i k) (hH i k)
+  refine (hu.exists_lp_weak_gradient_equation_source_norm_le hXcont hacont α hΩ hΩc hΩs
+      hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω).elim fun R hRH => ?_
+  refine hRH.elim fun H hHF => ?_
+  refine hHF.elim fun F hprops => ?_
+  have hR := hprops.1
+  have hH := hprops.2.1
+  have hsource := hprops.2.2.2.2.1
+  have hHnorm (i k : Fin (Module.finrank ℝ EuN)) : ‖H i k‖ ≤ Q i :=
+    hquant f₀ u hu i k (H i k) (hH i k)
   have hRnorm := hu.norm_weak_time_derivative_le hXcont hacont α hΩ hΩc hΩs
     hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω H hH R hR
   have hRnorm' : ‖R‖ ≤ KR := by
     apply hRnorm.trans
     dsimp only [KR]
     exact sum_mul_add_bound_mono
+      (v := fun i j => ‖H i j‖) (q := Q)
       (fun i j => lpNorm (fun p => (ρ p)⁻¹ * A i j p) ∞ ν) _ _ _
       hHnorm (fun _ _ => lpNorm_nonneg)
-  refine ⟨R, H, F, hR, hH, hHsym, hFormula, hHnorm, hRnorm', ?_, hF⟩
+  refine ⟨R, H, F, hR, hH, hprops.2.2.1, hprops.2.2.2.1, hHnorm, hRnorm', ?_,
+    hprops.2.2.2.2.2⟩
   intro k
   apply (hsource k).trans
   exact sum_mul_add_sum_mul_bound_mono
+    (v := fun i j => ‖H i j‖) (q := Q) (r := ‖R‖) (s := KR)
     (fun i j => lpNorm (DA k i j) ∞ ν) (fun i => lpNorm (C i) ∞ ν)
     _ _ _ _ _ _ hHnorm hRnorm'
     (fun _ _ => lpNorm_nonneg) (fun _ => lpNorm_nonneg) lpNorm_nonneg k

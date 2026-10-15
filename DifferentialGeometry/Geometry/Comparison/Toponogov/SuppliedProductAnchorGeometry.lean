@@ -179,12 +179,18 @@ theorem exists_long_supplied_anchor_inner_parameters {ρ R τ : ℝ}
         intrinsicGeodesic g hEnorm x W (dist x z) = z →
         |g.inner x U W - ((F.toFun z).fst - (F.toFun x).fst) / dist x z| < τ) := by
   have hR : 1 ≤ R := (by norm_num : (1 : ℝ) ≤ 2).trans (hρ.trans hρR.le)
-  have hcont : Continuous (fun e : ℝ => e + Real.sqrt (2 * e)) := by fun_prop
-  have hdiam : Continuous (fun e : ℝ => 2 * Real.sqrt (2 * e)) := by fun_prop
+  have hsqrt : Continuous (fun e : ℝ => Real.sqrt (2 * e)) :=
+    (continuous_const.mul continuous_id).sqrt
+  have hcont : Continuous (fun e : ℝ => e + Real.sqrt (2 * e)) :=
+    continuous_id.add hsqrt
+  have hdiam : Continuous (fun e : ℝ => 2 * Real.sqrt (2 * e)) :=
+    continuous_const.mul hsqrt
   have hlim : Tendsto (fun e : ℝ => e + Real.sqrt (2 * e)) (𝓝[>] 0) (𝓝 0) := by
-    simpa using (hcont.tendsto 0).mono_left nhdsWithin_le_nhds
+    simpa only [mul_zero, Real.sqrt_zero, add_zero] using
+      (hcont.tendsto 0).mono_left nhdsWithin_le_nhds
   have hlimdiam : Tendsto (fun e : ℝ => 2 * Real.sqrt (2 * e)) (𝓝[>] 0) (𝓝 0) := by
-    simpa using (hdiam.tendsto 0).mono_left nhdsWithin_le_nhds
+    simpa only [mul_zero, Real.sqrt_zero] using
+      (hdiam.tendsto 0).mono_left nhdsWithin_le_nhds
   have hid := tendsto_id.mono_left (nhdsWithin_le_nhds : 𝓝[>] (0 : ℝ) ≤ 𝓝 0)
   have hevent : ∀ᶠ e : ℝ in 𝓝[>] 0,
       0 < e ∧ e < 1 ∧ e < τ ∧ e + Real.sqrt (2 * e) < τ ∧
@@ -232,7 +238,8 @@ theorem exists_long_supplied_anchor_inner_parameters {ρ R τ : ℝ}
   have hn {x : M} (U : TangentSpace I x) (hU : g.inner x U U = 1) : ‖U‖ = 1 := by
     rw [norm_eq_sqrt_real_inner, hEnorm.inner_eq, hU, Real.sqrt_one]
   refine ⟨fun x hx => (hvalue x hx).trans heτ, ?_, ?_⟩
-  · refine ⟨2 * Real.sqrt (2 * e), by positivity, hediam, ?_⟩
+  · refine ⟨2 * Real.sqrt (2 * e),
+      mul_nonneg (by norm_num) (Real.sqrt_nonneg _), hediam, ?_⟩
     intro x hx U U' hU hU' hUA hUA'
     have hxR := Metric.ball_subset_ball hρR.le hx
     have hd (a b : M) : (riemannianEDist I a b).toReal = dist a b := by

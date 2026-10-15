@@ -833,18 +833,7 @@ private lemma tendsto_cutoffComponentSummand
           g r s i n).toCcTensor α P
     filter_upwards [hcomp] with y hy
     rw [hy, hc_eq_ci y]
-  have h_lim :
-      (memLp_bdd_mul (I := I) (M := M) α hC_nn hci_bd hci_meas
-        (Lp.memLp (crossRightLimitComponent (I := I) (M := M)
-          g r s i α P))).toLp _ = hlim_memLp.toLp _ := by
-    apply Lp.ext
-    exact (MemLp.coeFn_toLp _).trans (MemLp.coeFn_toLp _).symm
-  rw [show (fun n => (memLp_bdd_mul (I := I) (M := M) α hC_nn hci_bd hci_meas
-        (Lp.memLp (tensorL2ChartComponentCutoff (I := I) (M := M) g r s
-          (((eigenvectorSmoothApprox (I := I) (M := M)
-              g r s i n).toCcTensor) : TensorL2 r s g) α P))).toLp _) =
-      (fun n => (hP_memLp n).toLp _) from funext h_term, h_lim] at h_engine
-  exact h_engine
+  exact h_engine.congr' (Filter.Eventually.of_forall h_term)
 
 omit [CompleteSpace E] in
 private lemma tendsto_cutoffPartialSummand
@@ -897,35 +886,10 @@ private lemma tendsto_cutoffPartialSummand
         atTop
         (𝓝 (cutoffPartialLpLimit (I := I) (M := M)
           g r s i α P k)) := by
-    have h_tendsto :=
+    simpa only [cutoffPartialLpLimit, eigenvectorCutoffChartPartialLp_approx_eq,
+      smul_smul, mul_inv_cancel₀ i.fst.val_ne_zero, one_smul] using
       (eigenvectorCutoffChartPartialLp_tendsto (I := I) (M := M)
         g r s i α P k).const_smul i.fst.val
-    have h_term : ∀ n : ℕ,
-        i.fst.val •
-          ((i.fst.val)⁻¹ •
-            eigenvectorCutoffChartPartialCLM (I := I) (M := M) g r s α P k
-              (smoothToTensorH1Compl (I := I) (M := M) g r s
-                (eigenvectorSmoothApprox (I := I) (M := M)
-                  g r s i n))) =
-          (chosenWeakPartialOrZero_cutoffComponentEuclid_memLp (I := I) (M := M)
-            g r s
-            (eigenvectorSmoothApprox (I := I) (M := M) g r s i n)
-            α P.1 P.2 k).toLp _ := by
-      intro n
-      rw [eigenvectorCutoffChartPartialLp_approx_eq (I := I) (M := M)
-        g r s i α P k n, smul_smul, mul_inv_cancel₀ i.fst.val_ne_zero, one_smul]
-    rw [show (fun n => (chosenWeakPartialOrZero_cutoffComponentEuclid_memLp (I := I) (M := M)
-          g r s
-          (eigenvectorSmoothApprox (I := I) (M := M) g r s i n)
-          α P.1 P.2 k).toLp _) =
-        (fun n => i.fst.val •
-          ((i.fst.val)⁻¹ •
-            eigenvectorCutoffChartPartialCLM (I := I) (M := M) g r s α P k
-              (smoothToTensorH1Compl (I := I) (M := M) g r s
-                (eigenvectorSmoothApprox (I := I) (M := M)
-                  g r s i n))))
-        from funext (fun n => (h_term n).symm)]
-    exact h_tendsto
   have h_engine := tendsto_bdd_mul (I := I) (M := M) α hC_nn hci_bd hci_meas
     h_part_tendsto
   have h_term : ∀ n : ℕ,
@@ -955,19 +919,7 @@ private lemma tendsto_cutoffPartialSummand
           g r s i n).toCcTensor α P.1 P.2 k
     filter_upwards [hpart] with y hy
     rw [hy, hc_eq_ci y]
-  have h_lim :
-      (memLp_bdd_mul (I := I) (M := M) α hC_nn hci_bd hci_meas
-        (Lp.memLp (cutoffPartialLpLimit (I := I) (M := M)
-          g r s i α P k))).toLp _ = hlim_memLp.toLp _ := by
-    apply Lp.ext
-    exact (MemLp.coeFn_toLp _).trans (MemLp.coeFn_toLp _).symm
-  rw [show (fun n => (memLp_bdd_mul (I := I) (M := M) α hC_nn hci_bd hci_meas
-        (Lp.memLp ((chosenWeakPartialOrZero_cutoffComponentEuclid_memLp (I := I) (M := M)
-          g r s
-          (eigenvectorSmoothApprox (I := I) (M := M) g r s i n)
-          α P.1 P.2 k).toLp _))).toLp _) =
-      (fun n => (hP_memLp n).toLp _) from funext h_term, h_lim] at h_engine
-  exact h_engine
+  exact h_engine.congr' (Filter.Eventually.of_forall h_term)
 
 omit [CompleteSpace E] in
 theorem crossRightGradCoeffDivSum_memLp
@@ -1052,6 +1004,8 @@ theorem crossRightGradCoeffDivSum_tendsto
         g r s i α P₀).toLp _)) := by
   classical
   have h_comp := tendsto_sum3 (I := I) (M := M) α
+    (κ₁ := Fin (Module.finrank ℝ E))
+    (κ₂ := TensorCompIdx (E := E) r s) (κ₃ := TensorCompIdx (E := E) r s)
     (f := fun l P Q n y =>
       euclidPartial (E := E) l
           (crossRightDivFactor (I := I) (M := M) g r s α P₀ l P Q) y *
@@ -1091,6 +1045,8 @@ theorem crossRightGradCoeffDivSum_tendsto
           g r s α P₀ l P Q)
         (crossRightLimitComponent (I := I) (M := M) g r s i α P)))
   have h_part := tendsto_sum3 (I := I) (M := M) α
+    (κ₁ := Fin (Module.finrank ℝ E))
+    (κ₂ := TensorCompIdx (E := E) r s) (κ₃ := TensorCompIdx (E := E) r s)
     (f := fun l P Q n y =>
       crossRightDivFactor (I := I) (M := M) g r s α P₀ l P Q y *
         euclidPartial (E := E) l

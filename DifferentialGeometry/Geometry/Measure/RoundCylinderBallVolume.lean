@@ -122,16 +122,56 @@ private theorem roundCylinder_ball_volume_mul_cube_le
   let I := (𝓡 2).prod 𝓘(ℝ)
   let M := Metric.sphere (0 : E) 1 × ℝ
   let _ : IsManifold I ∞ M := inferInstance
-  let g : SmoothRiemannianMetric I M := roundCylinderMetric (E := E) (n := 2)
   let _ : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ)) := ⟨by simp⟩
-  let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
-  let _ : T3Space M := inferInstance
-  let _ : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2) × ℝ)
-      (TangentSpace I : M → Type _) := ⟨⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
-  let _ : PseudoEMetricSpace M := PseudoEMetricSpace.ofRiemannianMetric I M
-  let _ : EMetricSpace M := EMetricSpace.ofT0PseudoEMetricSpace M
-  let _ : IsRiemannianManifold I M := inferInstance
+  have hbound {N : Type _} [TopologicalSpace N]
+      [ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) N]
+      [IsManifold I ∞ N] [TopologicalSpace.MetrizableSpace N] [T3Space N]
+      [SecondCountableTopology N] [SigmaCompactSpace N] (g : SmoothRiemannianMetric I N) (hcomplete : RiemannianMetricComplete g)
+      (hRicci : ∀ (y : N) (v : TangentSpace I y), 0 ≤ ricciTensor g y v v) (p : N) :
+      riemannianVolumeMeasure I N g (riemannianBallOf g p 1) * ENNReal.ofReal (r ^ 3) ≤
+        riemannianVolumeMeasure I N g (riemannianBallOf g p r) := by
+    let _ : RiemannianBundle (TangentSpace I : N → Type _) := ⟨g.toRiemannianMetric⟩
+    let _ : IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2) × ℝ)
+        (TangentSpace I : N → Type _) := ⟨⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
+    let _ : PseudoEMetricSpace N := PseudoEMetricSpace.ofRiemannianMetric I N
+    let _ : EMetricSpace N := EMetricSpace.ofT0PseudoEMetricSpace N
+    let _ : IsRiemannianManifold I N := ⟨fun _ _ => rfl⟩
+    have hcompact : IsCompact (Metric.closedEBall p (ENNReal.ofReal (1 : ℝ))) := by
+      have hset : Metric.closedEBall p (ENNReal.ofReal (1 : ℝ)) =
+          {x : N | riemannianEDistOf (I := I) g p x ≤ ENNReal.ofReal 1} := by
+        ext x
+        rw [Metric.mem_closedEBall', IsRiemannianManifold.out (I := I) p x]
+        rfl
+      rw [hset]
+      exact hcomplete.closedEBall_isCompact p 1
+    have hEnorm : IsMetricNorm (I := I) g :=
+      fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
+    have hbg := bishop_gromov_of_isCompact_closedEBall g hEnorm p
+      (q := 0) (R := 1) (s := r) le_rfl hr hr1 hcompact (by
+        intro y v _
+        simpa only [zero_pow (by norm_num : (2 : ℕ) ≠ 0), mul_zero, neg_zero, zero_mul]
+          using hRicci y v)
+    have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3 := by simp
+    rw [hdim, show (3 : ℕ) - 1 = 2 by decide, hyperbolicRadialVolume_zero,
+      hyperbolicRadialVolume_zero] at hbg
+    simp only [Nat.cast_ofNat, show (2 : ℕ) + 1 = 3 by decide,
+      show (2 : ℝ) + 1 = 3 by norm_num, one_pow] at hbg
+    have hmul := mul_le_mul' hbg (le_rfl : ENNReal.ofReal (3 : ℝ) ≤ ENNReal.ofReal (3 : ℝ))
+    have hcoef : ENNReal.ofReal (r ^ 3 / 3) * ENNReal.ofReal (3 : ℝ) = ENNReal.ofReal (r ^ 3) := by
+      rw [← ENNReal.ofReal_mul (div_nonneg (pow_nonneg hr.le _) (by norm_num))]
+      congr 1
+      exact div_mul_cancel₀ _ (by norm_num : (3 : ℝ) ≠ 0)
+    have hthird : ENNReal.ofReal (1 / 3 : ℝ) * ENNReal.ofReal (3 : ℝ) = 1 := by
+      rw [← ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 1 / 3)]
+      norm_num
+    rw [mul_assoc, hcoef] at hmul
+    have hrhs (v : ℝ≥0∞) : ENNReal.ofReal (1 / 3 : ℝ) * v * ENNReal.ofReal (3 : ℝ) = v := by
+      calc
+        _ = (ENNReal.ofReal (1 / 3 : ℝ) * ENNReal.ofReal (3 : ℝ)) * v := mul_right_comm _ _ _
+        _ = v := by rw [hthird, one_mul]
+    rw [hrhs] at hmul
+    exact hmul
+  let g : SmoothRiemannianMetric I M := roundCylinderMetric (E := E) (n := 2)
   have hmetric : g = (scaleMetric 2 (by norm_num) (Geometry.roundMetric (E := E) (n := 2))).prod
       (euclideanMetric (E := ℝ)) := by
     apply SmoothRiemannianMetric.ext_inner
@@ -144,43 +184,12 @@ private theorem roundCylinder_ball_volume_mul_cube_le
   have hcomplete : RiemannianMetricComplete g := by
     rw [hmetric]
     exact (RiemannianMetricComplete.of_compact _).prod euclideanMetric_complete
-  have hcompact : IsCompact (Metric.closedEBall p (ENNReal.ofReal (1 : ℝ))) := by
-    have hset : Metric.closedEBall p (ENNReal.ofReal (1 : ℝ)) =
-        {x : M | riemannianEDistOf (I := I) g p x ≤ ENNReal.ofReal 1} := by
-      ext x
-      rw [Metric.mem_closedEBall', IsRiemannianManifold.out (I := I) p x]
-      rfl
-    rw [hset]
-    exact hcomplete.closedEBall_isCompact p 1
-  have hEnorm : IsMetricNorm (I := I) g :=
-    fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
-  have hbg := bishop_gromov_of_isCompact_closedEBall g hEnorm p
-    (q := 0) (R := 1) (s := r) le_rfl hr hr1 hcompact (by
-      intro y v _
-      rw [ricciTensor_roundCylinder]
-      simp only [Nat.cast_ofNat, show (2 : ℝ) - 1 = 1 by norm_num, one_mul,
-        zero_pow (by norm_num : (2 : ℕ) ≠ 0), mul_zero, neg_zero, zero_mul]
-      exact metric_inner_self_nonneg (Geometry.roundMetric (E := E) (n := 2)) y.1 v.1)
-  have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3 := by simp
-  rw [hdim, show (3 : ℕ) - 1 = 2 by decide, hyperbolicRadialVolume_zero,
-    hyperbolicRadialVolume_zero] at hbg
-  simp only [Nat.cast_ofNat, show (2 : ℕ) + 1 = 3 by decide,
-    show (2 : ℝ) + 1 = 3 by norm_num, one_pow] at hbg
-  have hmul := mul_le_mul' hbg (le_rfl : ENNReal.ofReal (3 : ℝ) ≤ ENNReal.ofReal (3 : ℝ))
-  have hcoef : ENNReal.ofReal (r ^ 3 / 3) * ENNReal.ofReal (3 : ℝ) = ENNReal.ofReal (r ^ 3) := by
-    rw [← ENNReal.ofReal_mul (div_nonneg (pow_nonneg hr.le _) (by norm_num))]
-    congr 1
-    exact div_mul_cancel₀ _ (by norm_num : (3 : ℝ) ≠ 0)
-  have hthird : ENNReal.ofReal (1 / 3 : ℝ) * ENNReal.ofReal (3 : ℝ) = 1 := by
-    rw [← ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 1 / 3)]
-    norm_num
-  rw [mul_assoc, hcoef] at hmul
-  have hrhs (v : ℝ≥0∞) : ENNReal.ofReal (1 / 3 : ℝ) * v * ENNReal.ofReal (3 : ℝ) = v := by
-    calc
-      _ = (ENNReal.ofReal (1 / 3 : ℝ) * ENNReal.ofReal (3 : ℝ)) * v := mul_right_comm _ _ _
-      _ = v := by rw [hthird, one_mul]
-  rw [hrhs] at hmul
-  exact hmul
+  have hRicci : ∀ (y : M) (v : TangentSpace I y), 0 ≤ ricciTensor g y v v := by
+    intro y v
+    rw [ricciTensor_roundCylinder]
+    simp only [Nat.cast_ofNat, show (2 : ℝ) - 1 = 1 by norm_num, one_mul]
+    exact metric_inner_self_nonneg (Geometry.roundMetric (E := E) (n := 2)) y.1 v.1
+  exact hbound (N := M) g hcomplete hRicci p
 
 theorem exists_pos_mul_cube_le_riemannianVolumeMeasure_roundCylinder_ball :
     ∃ ν : ℝ, 0 < ν ∧ ∀ p : Metric.sphere (0 : E) 1 × ℝ, ∀ r : ℝ, 0 < r → r ≤ 1 →

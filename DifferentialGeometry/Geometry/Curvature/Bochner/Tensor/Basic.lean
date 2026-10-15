@@ -994,6 +994,10 @@ theorem freeze02_deriv
           inner02 (I := I) g x
             (tensor02FreezeNabla (I := I) (nablaA x) (Y x))
             (tensor02FreezeNabla (I := I) (nablaA x) (X x))) := by
+  have hregularity1 : IsManifold I 1 M := inferInstance
+  have hregularity2 : IsManifold I 2 M := inferInstance
+  letI : IsManifold I 1 M := hregularity1
+  letI : IsManifold I 2 M := hregularity2
   let B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 :=
     freeze02Field (I := I) nablaA Y

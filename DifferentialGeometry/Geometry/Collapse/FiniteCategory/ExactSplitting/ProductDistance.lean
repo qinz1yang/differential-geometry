@@ -253,24 +253,23 @@ theorem mfderiv_splittingProductDiffeomorph_fst
   have hexp : HasMFDerivAt 𝓘(ℝ, E) I (fun v : E => g.expMap (⟨x, v⟩ : TangentBundle I M))
       ((0 : ℝ) • w) (ContinuousLinearMap.id ℝ E) :=
     (zero_smul ℝ w).symm ▸ g.hasMFDerivAt_expMap_zero hr1 x
-  have hcomp1 := mfderiv_comp_of_eq hΨd hcd.mdifferentiableAt hc0
-  have hcomp2 := mfderiv_comp_of_eq hexp.mdifferentiableAt hlin.mdifferentiableAt rfl
+  have hΨc : HasMFDerivAt IP I Ψ (c 0) (mfderiv IP I Ψ p) := by
+    rw [hc0]
+    exact hΨd.hasMFDerivAt
+  have hcomp1 := hΨc.comp 0 hcd
+  have hcomp2 := hexp.comp 0 hlin
   have heq : (Ψ : F × {x : M // (e x).fst = 0} → M) ∘ c =
       (fun v : E => g.expMap (⟨x, v⟩ : TangentBundle I M)) ∘ (fun s : ℝ => s • w) :=
     funext fun s => splittingProductDiffeomorph_vertical g hr hnorm e p a s
-  rw [heq, hcomp2, hcd.mfderiv, hexp.mfderiv, hlin.mfderiv] at hcomp1
-  have hu := congrArg (fun L => L 1) hcomp1
-  have key : ∀ q : F × {x : M // (e x).fst = 0}, q = p →
-      (mfderiv IP I Ψ q ((a, 0) : F × P) : E) = mfderiv IP I Ψ p ((a, 0) : F × P) := by
-    rintro q rfl
-    rfl
+  rw [← heq] at hcomp2
+  have hu := congrArg (fun L => L 1) (hcomp1.mfderiv.symm.trans hcomp2.mfderiv)
   have hL : ((1 : ℝ →L[ℝ] ℝ).smulRight a).prod (0 : ℝ →L[ℝ] P) 1 = ((a, 0) : F × P) := by
     simp
   have hR : (ContinuousLinearMap.id ℝ E).comp ((1 : ℝ →L[ℝ] ℝ).smulRight w) 1 = w := by
     simp
   change mfderiv IP I Ψ p ((a, 0) : F × P) = w
-  rw [← key (c 0) hc0, ← hL, ← hR]
-  exact hu.symm
+  rw [← hL, ← hR]
+  exact hu
 
 end Splitting
 

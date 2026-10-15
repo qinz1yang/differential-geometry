@@ -380,6 +380,27 @@ theorem timeL2Inclusion_maximalRegularityDuhamelVectorField
     (timeL2Inclusion_maximalRegularityDuhamelSolutionFieldPi hT hT1 u₀
       (Lp.piLpEquiv (𝕜 := ℝ) (timeMeasure T) F))
 
+private theorem ae_piLpMap_norm_le_of_representatives
+    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
+    {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W]
+    {J : V →L[ℝ] W} (U : PiLp 2 (fun _ : ι => Lp V 2 μ))
+    {v : Ω → PiLp 2 (fun _ : ι => V)} {C : ℝ}
+    (hv : v =ᵐ[μ] fun t => WithLp.toLp 2 (fun i : ι => U i t))
+    (hb : ∀ᵐ t ∂μ,
+      ‖WithLp.toLp 2 (fun i : ι => J.compLpL 2 μ (U i) t)‖ ≤ C) :
+    ∀ᵐ t ∂μ, ‖ContinuousLinearMap.piLpMap 2 (fun _ : ι => J) (v t)‖ ≤ C := by
+  have hcoord : ∀ᵐ t ∂μ, ∀ i : ι,
+      J.compLpL 2 μ (U i) t = J (U i t) :=
+    ae_all_iff.mpr (fun i => J.coeFn_compLpL (U i))
+  filter_upwards [hv, hcoord, hb] with t ht hc hbt
+  rw [ht]
+  refine Eq.trans_le ?_ hbt
+  congr 1
+  apply PiLp.ext
+  intro i
+  exact (hc i).symm
+
 theorem maximalRegularityDuhamelVectorField_Ha1_ae_pointwise_le
     [NeZero (Module.finrank ℝ E)] (hT : 0 < T)
     (F : timeL2 (PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s a)) T) :
@@ -391,34 +412,13 @@ theorem maximalRegularityDuhamelVectorField_Ha1_ae_pointwise_le
           (0 : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2))) F t)‖ ≤
         Real.sqrt (1 + T) * ‖F‖ := by
   let G := Lp.piLpEquiv (𝕜 := ℝ) (timeMeasure T) F
-  let J := tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
-    (show a + 1 ≤ a + 2 by linarith)
-  have hcoord : ∀ᵐ t ∂(timeMeasure T), ∀ i : ι,
-      (timeL2Inclusion (I := I) (M := M) (g := g) (r := r) (s := s)
-        (show a + 1 ≤ a + 2 by linarith)
-        (maximalRegularityDuhamelSolutionField a hT 0 (G i))) t =
-      J (maximalRegularityDuhamelSolutionField a hT 0 (G i) t) := by
-    apply ae_all_iff.mpr
-    intro i
-    exact J.coeFn_compLpL (maximalRegularityDuhamelSolutionField a hT 0 (G i))
-  have hfield := maximalRegularityDuhamelVectorField_ae hT
-    (0 : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2))) F
-  have hbound := maximalRegularityDuhamelSolutionFieldPi_inclusion_Ha1_ae_pointwise_le hT G
-  filter_upwards [hfield, hcoord, hbound] with t hft ht hb
-  rw [hft]
-  have heq : ContinuousLinearMap.piLpMap 2 (fun _ : ι => J)
-      (WithLp.toLp 2 (fun i : ι => maximalRegularityDuhamelSolutionField a hT 0 (G i) t)) =
-    WithLp.toLp 2 (fun i : ι =>
-      (timeL2Inclusion (I := I) (M := M) (g := g) (r := r) (s := s)
-        (show a + 1 ≤ a + 2 by linarith)
-        (maximalRegularityDuhamelSolutionField a hT 0 (G i))) t) := by
-    apply PiLp.ext
-    intro i
-    exact (ht i).symm
-  change ‖ContinuousLinearMap.piLpMap 2 (fun _ : ι => J)
-    (WithLp.toLp 2 (fun i : ι => maximalRegularityDuhamelSolutionField a hT 0 (G i) t))‖ ≤ _
-  rw [heq]
-  simpa only [G, LinearIsometryEquiv.norm_map] using hb
+  refine ae_piLpMap_norm_le_of_representatives (timeMeasure T)
+    (WithLp.toLp 2 (fun i : ι => maximalRegularityDuhamelSolutionField a hT 0 (G i)))
+    (maximalRegularityDuhamelVectorField_ae
+      (I := I) (M := M) (g := g) (r := r) (s := s) (a := a) (ι := ι) hT 0 F) ?_
+  have hnorm : ‖G‖ = ‖F‖ := (Lp.piLpEquiv (𝕜 := ℝ) (timeMeasure T)).norm_map F
+  exact (maximalRegularityDuhamelSolutionFieldPi_inclusion_Ha1_ae_pointwise_le hT G).mono
+    (fun t ht => ht.trans_eq (congrArg (fun n : ℝ => Real.sqrt (1 + T) * n) hnorm))
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 

@@ -767,13 +767,14 @@ theorem hgwResJFD_J6R_of_JFE_DT {P : OrientedThreeStage.{u}} {g : P.Metric}
         ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale)
     (h : HgwResJFE_DT_J6R F q ε C1 C2 Ctime T₀ Qt a₀) :
     HgwResJFD_J6R F q ε C1 C2 Ctime T₀ Qt a₀ := by
+  rcases h with ⟨hdriver, hcross⟩
   have hb := hDextJF_of_drvResF_DT hε hεX hεN hεle hC2 hanti hder hfresh records hfine
-    (h.1 records hfine)
+    (hdriver records hfine)
   refine ⟨hb, ?_⟩
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hevF hlt Qs
-  exact ⟨h.2 A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
+  exact ⟨hcross A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
       hball hdistσ hevF hlt,
     hb A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate

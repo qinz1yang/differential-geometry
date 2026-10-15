@@ -91,12 +91,18 @@ theorem isOpen_slimRegion_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
           (blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) _).continuous))
   · exact (isCompact_range C.continuous_slimMap_ZSP35).isClosed.isOpen_compl
 
+private theorem contMDiff_comp_endomorphism_EFE {Y F : Type}
+    [TopologicalSpace Y] [ChartedSpace E3 Y] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (L : F →L[ℝ] F) {f : Y → F} (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, F) ∞ f) :
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, F) ∞ (L ∘ f) :=
+  L.contMDiff.comp hf
+
 /-- `f₃ = π₃ ∘ E` is smooth. -/
 theorem contMDiff_slimMap_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
-      C.slimMap_ZSP35 :=
-  (gafStageQ P.toLocalChartFamily P.zero 2).starProjection.contDiff.comp_contMDiff
-    C.toChain.stage_smooth.2.2
+      C.slimMap_ZSP35 := by
+  exact contMDiff_comp_endomorphism_EFE
+    (gafStageQ P.toLocalChartFamily P.zero 2).starProjection C.toChain.stage_smooth.2.2
 
 /-- **`f₃` as a proper smooth surface submersion over the closed slim atlas** (draft 74 §5.2 D,
 `ProperSmoothSurfaceSubmersion74`; base `Bs = W₃ ∩ R₃`, atlas `slimAtlas_ZSP35`). -/

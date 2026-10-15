@@ -838,6 +838,75 @@ private lemma partialDeriv_chartChristoffel_joint_continuousOn
   · refine ContinuousOn.mul (chartInvGramOnE_joint_continuousOn (I := I) g_DT α T h_gram0 k l) ?_
     exact ((h_partial2 m i l j).add (h_partial2 m j l i)).sub (h_partial2 m l i j)
 
+omit [NeZero (Module.finrank ℝ E)] in
+private lemma partialDeriv_sum_mul_sub_eq
+    (A B C : Idx E → Idx E → E → ℝ) {y : E} (m : Idx E)
+    (hA : ∀ a b, DifferentiableAt ℝ (A a b) y)
+    (hB : ∀ a b, DifferentiableAt ℝ (B a b) y)
+    (hC : ∀ a b, DifferentiableAt ℝ (C a b) y) :
+    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+        (fun z : E => ∑ a : Idx E, ∑ b : Idx E,
+          A a b z * (B a b z - C a b z)) y =
+      ∑ a : Idx E, ∑ b : Idx E,
+        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (A a b) y *
+            (B a b y - C a b y) +
+          A a b y *
+            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (B a b) y -
+              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (C a b) y)) := by
+  classical
+  have hF : ∀ a b, DifferentiableAt ℝ
+      (fun z : E => A a b z * (B a b z - C a b z)) y :=
+    fun a b => (hA a b).mul ((hB a b).fun_sub (hC a b))
+  rw [partialDeriv_finset_sum_eq
+    (F := fun a z => ∑ b : Idx E, A a b z * (B a b z - C a b z))
+    Finset.univ m (fun a _ => DifferentiableAt.fun_sum (fun b _ => hF a b))]
+  refine Finset.sum_congr rfl (fun a _ => ?_)
+  rw [partialDeriv_finset_sum_eq
+    (F := fun b z => A a b z * (B a b z - C a b z))
+    Finset.univ m (fun b _ => hF a b)]
+  refine Finset.sum_congr rfl (fun b _ => ?_)
+  rw [partialDeriv_mul_eq m (hA a b) ((hB a b).fun_sub (hC a b)),
+    partialDeriv_sub_eq m (hB a b) (hC a b)]
+
+omit [I.Boundaryless] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] in
+private lemma partialDeriv_chartDeTurckVFComp_eq
+    (g g₀ : SmoothRiemannianMetric I M) (α : M) (y : E)
+    (m k : Idx E) (hy : y ∈ interior (extChartAt I α).target) :
+    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+        (chartDeTurckVFComp (I := I) g g₀ α k) y =
+      ∑ a : Idx E, ∑ b : Idx E,
+        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+            (chartInvGramOnE (I := I) g α a b) y *
+          (chartChristoffel (I := I) g α a b k y -
+            chartChristoffel (I := I) g₀ α a b k y) +
+          chartInvGramOnE (I := I) g α a b y *
+            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+                (chartChristoffel (I := I) g α a b k) y -
+              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+                (chartChristoffel (I := I) g₀ α a b k) y)) := by
+  have hInv : ∀ a b, DifferentiableAt ℝ (chartInvGramOnE (I := I) g α a b) y :=
+    fun a b => (((chartInvGramOnE_contDiffOn (I := I) g α a b).mono
+      interior_subset).contDiffAt (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
+  have hΓ : ∀ a b, DifferentiableAt ℝ (chartChristoffel (I := I) g α a b k) y :=
+    fun a b => ((chartChristoffel_contDiffOn_interior (I := I) g α a b k).contDiffAt
+      (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
+  have hΓbg : ∀ a b, DifferentiableAt ℝ (chartChristoffel (I := I) g₀ α a b k) y :=
+    fun a b => ((chartChristoffel_contDiffOn_interior (I := I) g₀ α a b k).contDiffAt
+      (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
+  have hcomp : chartDeTurckVFComp (I := I) g g₀ α k =
+      fun z : E => ∑ a : Idx E, ∑ b : Idx E,
+        chartInvGramOnE (I := I) g α a b z *
+          (chartChristoffel (I := I) g α a b k z -
+            chartChristoffel (I := I) g₀ α a b k z) := by
+    funext z
+    rw [chartDeTurckVFComp_def]
+  rw [hcomp]
+  exact partialDeriv_sum_mul_sub_eq
+    (chartInvGramOnE (I := I) g α)
+    (fun a b => chartChristoffel (I := I) g α a b k)
+    (fun a b => chartChristoffel (I := I) g₀ α a b k) m hInv hΓ hΓbg
+
 omit [I.Boundaryless] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma partialDeriv_chartDeTurckVFComp_joint_continuousOn
@@ -876,48 +945,7 @@ private lemma partialDeriv_chartDeTurckVFComp_joint_continuousOn
                 DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g₀ α a b k) q.2)))
       (Set.Icc (0 : ℝ) T ×ˢ interior (extChartAt I α).target) := by
     intro q hq
-    have hy : q.2 ∈ interior (extChartAt I α).target := hq.2
-    simp only []
-    set g := g_DT q.1
-    have hInv : ∀ a b, DifferentiableAt ℝ (chartInvGramOnE (I := I) g α a b) q.2 := fun a b =>
-      (((chartInvGramOnE_contDiffOn (I := I) g α a b).mono interior_subset).contDiffAt
-        (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
-    have hΓ : ∀ a b, DifferentiableAt ℝ (chartChristoffel (I := I) g α a b k) q.2 := fun a b =>
-      ((chartChristoffel_contDiffOn_interior (I := I) g α a b k).contDiffAt
-        (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
-    have hΓbg : ∀ a b, DifferentiableAt ℝ (chartChristoffel (I := I) g₀ α a b k) q.2 := fun a b =>
-      ((chartChristoffel_contDiffOn_interior (I := I) g₀ α a b k).contDiffAt
-        (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
-    have hcomp : chartDeTurckVFComp (I := I) g g₀ α k =
-        fun z : E => ∑ a : Fin (Module.finrank ℝ E),
-          ∑ b : Fin (Module.finrank ℝ E),
-            chartInvGramOnE (I := I) g α a b z *
-              (chartChristoffel (I := I) g α a b k z -
-                chartChristoffel (I := I) g₀ α a b k z) := by
-      funext z; rw [chartDeTurckVFComp_def]
-    rw [hcomp]
-    have hbDiff : ∀ a b, DifferentiableAt ℝ
-        (fun z : E => chartInvGramOnE (I := I) g α a b z *
-          (chartChristoffel (I := I) g α a b k z -
-            chartChristoffel (I := I) g₀ α a b k z)) q.2 := fun a b =>
-      (hInv a b).mul ((hΓ a b).fun_sub (hΓbg a b))
-    rw [partialDeriv_finset_sum_eq
-      (F := fun (a : Fin (Module.finrank ℝ E)) (z : E) =>
-        ∑ b : Fin (Module.finrank ℝ E),
-        chartInvGramOnE (I := I) g α a b z *
-          (chartChristoffel (I := I) g α a b k z -
-            chartChristoffel (I := I) g₀ α a b k z))
-      Finset.univ m (fun a _ => DifferentiableAt.fun_sum (fun b _ => hbDiff a b))]
-    refine Finset.sum_congr rfl (fun a _ => ?_)
-    rw [partialDeriv_finset_sum_eq
-      (F := fun (b : Fin (Module.finrank ℝ E)) (z : E) =>
-        chartInvGramOnE (I := I) g α a b z *
-        (chartChristoffel (I := I) g α a b k z -
-          chartChristoffel (I := I) g₀ α a b k z))
-      Finset.univ m (fun b _ => hbDiff a b)]
-    refine Finset.sum_congr rfl (fun b _ => ?_)
-    rw [partialDeriv_mul_eq m (hInv a b) ((hΓ a b).fun_sub (hΓbg a b))]
-    rw [partialDeriv_sub_eq m (hΓ a b) (hΓbg a b)]
+    exact partialDeriv_chartDeTurckVFComp_eq (I := I) (g_DT q.1) g₀ α q.2 m k hq.2
   refine ContinuousOn.congr ?_ hrw
   refine continuousOn_finsetSum _ (fun a _ => ?_)
   refine continuousOn_finsetSum _ (fun b _ => ?_)

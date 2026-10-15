@@ -180,13 +180,13 @@ private theorem smooth_disk_segment_mfderiv
     mfderivWithin_comp t hdu
       hdl.hasFDerivAt.hasMFDerivAt.mdifferentiableAt.mdifferentiableWithinAt hmaps hud
   have hdl' := hdl.hasFDerivAt.hasMFDerivAt.hasMFDerivWithinAt.mfderivWithin hud
-  rw [hdl'] at hd
-  have hd1 := congrArg (fun L : ℝ →L[ℝ] TangentSpace I (gamma t) => L 1) hd
-  change mfderivWithin 𝓘(ℝ, ℝ) I gamma (Icc (0 : ℝ) 1) t (1 : ℝ) =
-    (mfderivWithin 𝓘(ℝ, ℂ) I (diskExtension u.map)
-      (Metric.closedBall (0 : ℂ) 1) (line t) :
-      ℂ →L[ℝ] TangentSpace I (gamma t)) ((1 : ℝ) • ((w : ℂ) - (z : ℂ))) at hd1
-  simpa only [one_smul] using! hd1
+  have hline1 : mfderivWithin 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) line (Icc (0 : ℝ) 1) t 1 =
+      (w : ℂ) - (z : ℂ) :=
+    (congrArg (fun L : ℝ →L[ℝ] ℂ => L 1) hdl').trans
+      (one_smul ℝ ((w : ℂ) - (z : ℂ)))
+  exact (congrArg (fun L : ℝ →L[ℝ] TangentSpace I (gamma t) => L 1) hd).trans
+    (congrArg (mfderivWithin 𝓘(ℝ, ℂ) I (diskExtension u.map)
+      (Metric.closedBall (0 : ℂ) 1) (line t)) hline1)
 
 private theorem smooth_disk_edist_bound (g : SmoothRiemannianMetric I Q)
     (u : SmoothDisk (I := I) (Q := Q)) :
@@ -212,8 +212,9 @@ private theorem smooth_disk_edist_bound (g : SmoothRiemannianMetric I Q)
     change mfderivWithin 𝓘(ℝ, ℝ) I gamma (Icc (0 : ℝ) 1) t 1 =
       mfderivWithin 𝓘(ℝ, ℂ) I (diskExtension u.map) (Metric.closedBall (0 : ℂ) 1)
         (line t) ((w : ℂ) - (z : ℂ)) at heq
-    rw [heq]
-    exact hbound (line t) (hmaps ht) ((w : ℂ) - (z : ℂ))
+    exact (congrArg (fun v : TangentSpace I (gamma t) =>
+      Real.sqrt (g.inner (gamma t) v v)) heq).trans_le
+        (hbound (line t) (hmaps ht) ((w : ℂ) - (z : ℂ)))
   have hp := riemannianEDistOf_le_within_speed_bound g gamma hgamma (V * ‖(w : ℂ) - (z : ℂ)‖) hs
   rw [hgamma0, hgamma1, ENNReal.ofReal_mul hV] at hp
   have he : edist z w = ENNReal.ofReal ‖(w : ℂ) - (z : ℂ)‖ := by

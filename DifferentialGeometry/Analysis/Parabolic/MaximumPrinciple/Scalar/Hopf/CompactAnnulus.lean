@@ -676,8 +676,9 @@ theorem scalar_hopf_boundary_comparison_on_compact_annulus
       ∀ x ∈ frontier {x | r ≤ rho x ∧ rho x ≤ R},
         rho x = r → d t x ≤ -eta := by
     intro t ht x hx hrho_x
-    dsimp [d]
-    linarith only [huv_inner t ht x hx hrho_x]
+    exact sub_le_iff_le_add'.mpr
+      ((le_sub_iff_add_le.mpr (huv_inner t ht x hx hrho_x)).trans_eq
+        (sub_eq_add_neg _ _))
   have hd_time : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
       DifferentiableWithinAt Real (fun s => d s x) (Set.Icc 0 T) t := by
     intro t ht htpos x
@@ -700,22 +701,20 @@ theorem scalar_hopf_boundary_comparison_on_compact_annulus
         (⟨y, q⟩ : TotalSpace E (TangentSpace I : M → Type _)))
       exact gradientFun_sub (I := I) (G.metric t)
         (hu_mdiff t ht htpos y) (hv_mdiff t ht htpos y)
-    rw [heq]
-    exact mdifferentiableAt_sub_section
+    exact heq.symm ▸ mdifferentiableAt_sub_section
       (hu_grad t ht htpos x) (hv_grad t ht htpos x)
   have hd_sub : ∀ t ∈ Set.Icc 0 T, 0 < t →
       ∀ x ∈ interior {x | r ≤ rho x ∧ rho x ≤ R},
         parabolicOperatorWithDrift (I := I) G T X d t x ≤ 0 := by
     intro t ht htpos x hx
-    have hsub := parabolic_sub (I := I) G T X u v t x
-      (hu_time t ht htpos x) (hv_time t ht htpos x)
-      (hu_mdiff t ht htpos) (hv_mdiff t ht htpos)
-      (hu_grad t ht htpos x) (hv_grad t ht htpos x)
-    change parabolicOperatorWithDrift (I := I) G T X d t x = _ at hsub
-    rw [hsub]
-    exact sub_nonpos.mpr (hoperator t ht htpos x hx)
+    exact le_of_eq_of_le
+      (parabolic_sub (I := I) G T X u v t x
+        (hu_time t ht htpos x) (hv_time t ht htpos x)
+        (hu_mdiff t ht htpos) (hv_mdiff t ht htpos)
+        (hu_grad t ht htpos x) (hv_grad t ht htpos x))
+      (sub_nonpos.mpr (hoperator t ht htpos x hx))
   have hd_zero : d T p = 0 := by
-    simp only [d, huv_eq, sub_self]
+    exact sub_eq_zero.mpr huv_eq
   have hhopf := scalar_hopf_boundary_point_of_subsolution_on_compact_annulus
     (I := I) G hT X rho hrho hr hrR heta hK hkappa hinit halpha hdom
     hgrad_lower hheat_upper d hd_cont hd_nonpos hd_inner hd_time hd_mdiff

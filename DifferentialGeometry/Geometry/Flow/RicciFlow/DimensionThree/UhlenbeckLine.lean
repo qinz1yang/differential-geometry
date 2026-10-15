@@ -145,6 +145,46 @@ theorem exists_uhlenbeck_isometry_with_rank_one_fixed_section
     S hS hdim ι ordConnected_Ioo hreg hι hmetric hode hR 1 hrank ht₀ x v
       (by simpa only [hinit x] using hv)
 
+private theorem unit_curvatureOperatorImageAnnihilator_section_parallel_at_time
+    [ConnectedSpace M]
+    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (hdim : Module.finrank ℝ E = 3)
+    {α β t : ℝ} (hreg : Ioo α β ⊆ D.regular) (ht : t ∈ Ioo α β)
+    (hR : ∀ r ∈ Ioo α β, ∀ x,
+      (⟨metricRm04At (S.family.metric r) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric r) x⟩ :
+          algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
+            algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
+    (hrank : ∀ x,
+      Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
+        ⟨metricRm04At (S.family.metric t) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) = 1)
+    {U : Set M} (hU : IsOpen U) (X : ∀ x, TangentSpace I x)
+    (hX : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
+      (fun x => TotalSpace.mk' E x (X x)) U)
+    (hunit : ∀ x ∈ U, (S.family.metric t).inner x (X x) (X x) = 1)
+    (hmem : ∀ x ∈ U,
+      X x ∈ curvatureOperatorImageAnnihilatorAt (S.family.metric t) x
+        ⟨metricRm04At (S.family.metric t) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) :
+    ∀ x ∈ U, ∀ w : TangentSpace I x,
+      (LeviCivita (S.family.metric t)) X x w = 0 := by
+  have hprev : (α + t) / 2 < t := by have := ht.1; linarith
+  have hslab : Icc ((α + t) / 2) t ⊆ Ioo α β := by
+    intro r hr
+    exact ⟨by have := ht.1; linarith [hr.1], lt_of_le_of_lt hr.2 ht.2⟩
+  obtain ⟨L, hLrank, hLfiber, hLparallel⟩ :=
+    exists_smooth_parallel_curvatureOperatorImageLine (I := I) (M := M)
+      hdim (S.family.metric t) (metricRm04 (S.family.metric t))
+      (fun y => metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) y)
+      hrank
+      (curvatureOperatorKernelAt_parallel_at_later_time (I := I) (M := M)
+        S hS hdim hprev (hslab.trans hreg) (fun r hr => hR r (hslab hr)))
+  intro x hx w
+  exact L.covariantDerivative_eq_zero_on_of_unit_of_rank_eq_one (S.family.metric t)
+    hLrank hLparallel U hU X (hX.mdifferentiableOn (by simp))
+    (fun y hy => (hLfiber y).symm ▸ hmem y hy) hunit x hx w
+
 theorem uhlenbeck_unit_section_parallel_and_fixed_on_interval
     [ConnectedSpace M]
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
@@ -196,46 +236,55 @@ theorem uhlenbeck_unit_section_parallel_and_fixed_on_interval
     let x : M := Classical.choice (inferInstance : Nonempty M)
     exact (VectorBundle.finrank_eq ℝ F V x).symm.trans
       ((ι t₀ x).toLinearEquiv.finrank_eq.trans hdim)
-  have hfixed x (hx : x ∈ U) :=
+  have hJreg : J ⊆ D.regular := hsub.trans hreg
+  have hRJ : ∀ t ∈ J, ∀ x,
+      (⟨metricRm04At (S.family.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ :
+          algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
+            algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M) :=
+    fun t ht => hR t (hsub ht)
+  have hfixed (x : M) (hx : x ∈ U) :
+      (∀ s ∈ J, ∀ t ∈ J, ι s x (v x) = ι t x (v x)) ∧
+      (∀ s ∈ J, ∀ t ∈ J, ∀ w : TangentSpace I x,
+        (S.family.metric s).inner x (ι s x (v x)) w =
+          (S.family.metric t).inner x (ι t x (v x)) w) :=
     uhlenbeck_section_eq_and_inner_eq_of_mem_curvatureOperatorImageAnnihilatorAt
-      S hS hdimF ι hJ (hsub.trans hreg) hι hmetric hode
-        (fun t ht => hR t (hsub ht)) 1 hrank ht₀ x (v x) (hmem x hx)
-  have hVsmooth t (ht : t ∈ J) : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
+      (E := E) (H := H) (I := I) (M := M) (F := F) (V := V)
+      S hS hdimF ι hJ hJreg hι hmetric hode hRJ 1 hrank ht₀ x (v x) (hmem x hx)
+  have hVsmooth (t : ℝ) (ht : t ∈ J) : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
       (fun x => TotalSpace.mk' E x (ι t x (v x))) U := by
-    have hιt := hι.comp_contMDiff (contMDiff_const.prodMk contMDiff_id)
-      (fun x => ⟨ht, mem_univ x⟩)
+    have hιt : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
+        (fun x : M => TotalSpace.mk' (F →L[ℝ] E) x
+          (E := fun y => V y →L[ℝ] TangentSpace I y)
+          (ι t x).toContinuousLinearMap) :=
+      hι.comp_contMDiff (contMDiff_const.prodMk contMDiff_id)
+        (fun x => ⟨ht, mem_univ x⟩)
     exact hιt.contMDiffOn.clm_bundle_apply hv
-  have hVunit t (ht : t ∈ J) x (hx : x ∈ U) :
+  have hVunit (t : ℝ) (ht : t ∈ J) (x : M) (hx : x ∈ U) :
       (S.family.metric t).inner x (ι t x (v x)) (ι t x (v x)) = 1 :=
     (hmetric t ht x (v x) (v x)).trans (hunit x hx)
-  have hVmem t (ht : t ∈ J) x (hx : x ∈ U) :
+  have hVmem (t : ℝ) (ht : t ∈ J) (x : M) (hx : x ∈ U) :
       ι t x (v x) ∈ curvatureOperatorImageAnnihilatorAt (S.family.metric t) x
         ⟨metricRm04At (S.family.metric t) x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ := by
-    have hline := (curvatureOperatorImageAnnihilatorAt_eq_and_inner_eq_of_rank_one_on_interval
-      S hS hdim hJ (hsub.trans hreg) (fun t ht => hR t (hsub ht)) hrank ht ht₀ x).1
-    dsimp only at hline
+    have hline :
+        curvatureOperatorImageAnnihilatorAt (S.family.metric t) x
+          ⟨metricRm04At (S.family.metric t) x,
+            metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ =
+        curvatureOperatorImageAnnihilatorAt (S.family.metric t₀) x
+          ⟨metricRm04At (S.family.metric t₀) x,
+            metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t₀) x⟩ :=
+      (curvatureOperatorImageAnnihilatorAt_eq_and_inner_eq_of_rank_one_on_interval
+        (I := I) (M := M) S hS hdim hJ hJreg hRJ hrank ht ht₀ x).1
     rw [hline]
     rw [(hfixed x hx).1 t ht t₀ ht₀]
     exact hmem x hx
   refine ⟨hVsmooth, hVunit, hVmem, ?_,
     (fun s hs t ht x hx => (hfixed x hx).1 s hs t ht),
     (fun s hs t ht x hx w => (hfixed x hx).2 s hs t ht w)⟩
-  intro t ht x hx w
-  have hprev : (α + t) / 2 < t := by have := (hsub ht).1; linarith
-  have hslab : Icc ((α + t) / 2) t ⊆ Ioo α β := by
-    intro r hr
-    exact ⟨by have := (hsub ht).1; linarith [hr.1], lt_of_le_of_lt hr.2 (hsub ht).2⟩
-  obtain ⟨L, hLrank, hLfiber, hLparallel⟩ :=
-    exists_smooth_parallel_curvatureOperatorImageLine hdim (S.family.metric t)
-      (metricRm04 (S.family.metric t))
-      (fun y => metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) y)
-      (hrank t ht)
-      (curvatureOperatorKernelAt_parallel_at_later_time S hS hdim hprev
-        (hslab.trans hreg) (fun r hr => hR r (hslab hr)))
-  exact L.covariantDerivative_eq_zero_on_of_unit_of_rank_eq_one (S.family.metric t)
-    hLrank hLparallel U hU (fun y => ι t y (v y))
-    ((hVsmooth t ht).mdifferentiableOn (by simp))
-    (fun y hy => (hLfiber y).symm ▸ hVmem t ht y hy) (hVunit t ht) x hx w
+  intro t ht
+  exact unit_curvatureOperatorImageAnnihilator_section_parallel_at_time
+    (I := I) (M := M) S hS hdim hreg (hsub ht) hR (hrank t ht) hU
+    (fun y => ι t y (v y)) (hVsmooth t ht) (hVunit t ht) (hVmem t ht)
 
 end DifferentialGeometry.PDE.RicciFlow

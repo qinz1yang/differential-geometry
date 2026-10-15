@@ -50,6 +50,29 @@ private theorem cutoff_diffQuot_energy_bound
   convert hfinal using 1
   field_simp
 
+private theorem cutoff_integral_lower_bound
+    {A : Type*} [MeasurableSpace A] {μ : Measure A}
+    {E W U ζ : A → ℝ} {c CF : ℝ}
+    (hEI : Integrable E μ) (hWI : Integrable W μ) (hUI : Integrable U μ)
+    (hζI : MemLp ζ ∞ μ) (hζpos : ∀ t, 0 ≤ ζ t) (hζone : ∀ t, ζ t ≤ 1)
+    (hCF : 0 ≤ CF) (hU : ∀ t, 0 ≤ U t)
+    (hpoint : ∀ᵐ t ∂μ, c * E t ≤ W t + CF * U t) :
+    c * (∫ t, ζ t * E t ∂μ) ≤ (∫ t, ζ t * W t ∂μ) + CF * ∫ t, U t ∂μ := by
+  have hζWI : Integrable (fun t => ζ t * W t) μ :=
+    (hWI.mul_of_top_right hζI).congr (Eventually.of_forall fun _ => rfl)
+  have hζEI : Integrable (fun t => ζ t * E t) μ :=
+    (hEI.mul_of_top_right hζI).congr (Eventually.of_forall fun _ => rfl)
+  rw [← integral_const_mul, ← integral_const_mul, ← integral_add hζWI (hUI.const_mul CF)]
+  apply integral_mono_ae (hζEI.const_mul _) (hζWI.add (hUI.const_mul CF))
+  filter_upwards [hpoint] with t ht
+  calc
+    c * (ζ t * E t) = ζ t * (c * E t) := mul_left_comm _ _ _
+    _ ≤ ζ t * (W t + CF * U t) := mul_le_mul_of_nonneg_left ht (hζpos t)
+    _ = ζ t * W t + ζ t * (CF * U t) := mul_add _ _ _
+    _ ≤ ζ t * W t + CF * U t := add_le_add le_rfl
+      (by simpa only [one_mul] using
+        mul_le_mul_of_nonneg_right (hζone t) (mul_nonneg hCF (hU t)))
+
 theorem exists_uniform_integral_cutoff_diffQuot_weakPartial_le
     {q : SmoothRiemannianMetric I_hs M}
     {D : RealTimeInterval}
@@ -164,10 +187,6 @@ theorem exists_uniform_integral_cutoff_diffQuot_weakPartial_le
       (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i) (Lp.memLp u)
   have huI : Integrable (fun t => ‖u t‖ ^ 2) (timeMeasure T) := (Lp.memLp u).norm.integrable_sq
   have hζI : MemLp ζ ∞ (timeMeasure T) := hζ.restrict _
-  have hζWI : Integrable (fun t => ζ t * W t) (timeMeasure T) :=
-    (hWI.mul_of_top_right hζI).congr (Eventually.of_forall fun _ => rfl)
-  have hζEI : Integrable (fun t => ζ t * E t) (timeMeasure T) :=
-    (hEI.mul_of_top_right hζI).congr (Eventually.of_forall fun _ => rfl)
   have hpair (t : ℝ) : S t (L (u t)) = smoothMulH1ComplDirichlet q
       (riemannianVolumeDensitySmoothMap (G.metric t) q * φ) (N (u t)) := by
     change ((smoothMulH1ComplDirichlet q (riemannianVolumeDensitySmoothMap (G.metric t) q)).comp
@@ -188,22 +207,18 @@ theorem exists_uniform_integral_cutoff_diffQuot_weakPartial_le
     exact hb
   have hInt : lam / 2 * (∫ t, ζ t * E t ∂timeMeasure T) ≤
       (∫ t, ζ t * W t ∂timeMeasure T) + CF * ∫ t, ‖u t‖^2 ∂timeMeasure T := by
-    rw [← integral_const_mul, ← integral_const_mul, ← integral_add hζWI (huI.const_mul CF)]
-    apply integral_mono_ae (hζEI.const_mul _) (hζWI.add (huI.const_mul CF))
-    filter_upwards [hpointAE] with t ht
-    have hb := mul_le_mul_of_nonneg_left ht (hζpos t)
-    have herr := mul_le_mul_of_nonneg_right (hζone t) (mul_nonneg hCF (sq_nonneg ‖u t‖))
-    change lam / 2 * (ζ t * E t) ≤ ζ t * W t + CF * ‖u t‖ ^ 2
-    calc
-      lam / 2 * (ζ t * E t) = ζ t * (lam / 2 * E t) := mul_left_comm _ _ _
-      _ ≤ ζ t * (W t + CF * ‖u t‖ ^ 2) := hb
-      _ = ζ t * W t + ζ t * (CF * ‖u t‖ ^ 2) := mul_add _ _ _
-      _ ≤ ζ t * W t + CF * ‖u t‖ ^ 2 :=
-        add_le_add le_rfl (by simpa only [one_mul] using herr)
+    exact cutoff_integral_lower_bound hEI hWI huI hζI hζpos hζone hCF
+      (fun t => sq_nonneg ‖u t‖) hpointAE
   have htest' : (∫ t, ζ t * W t ∂timeMeasure T) ≤ CE * (K : ℝ) * ∫ t, ‖u t‖^2 ∂timeMeasure T := by
-    change (∫ t, ζ t * F₀ t (u t) (S t (L (u t))) ∂timeMeasure T) ≤ _
-    simp_rw [hpair]
-    exact htest
+    calc
+      (∫ t, ζ t * W t ∂timeMeasure T) =
+          ∫ t, ζ t * F₀ t (u t)
+            (smoothMulH1ComplDirichlet q
+              (riemannianVolumeDensitySmoothMap (G.metric t) q * φ) (N (u t)))
+            ∂timeMeasure T :=
+        integral_congr_ae (Eventually.of_forall fun t =>
+          congrArg (fun v => ζ t * F₀ t (u t) v) (hpair t))
+      _ ≤ _ := htest
   exact cutoff_diffQuot_energy_bound hlam hCE hCF K.coe_nonneg
     (integral_nonneg fun _ => sq_nonneg _) hInt htest'
 

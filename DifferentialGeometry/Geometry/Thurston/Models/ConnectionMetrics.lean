@@ -342,62 +342,44 @@ theorem fderiv_inverseStereoAmbient_apply (p v : ModelCoordinates) :
         (2 * v 1 * stereoDenom p - 2 * p 1 * (2 * p 0 * v 0 + 2 * p 1 * v 1)) /
           stereoDenom p ^ 2,
         2 * (2 * p 0 * v 0 + 2 * p 1 * v 1) / stereoDenom p ^ 2] := by
-  have hψ := contDiff_inverseStereoAmbient
   have hcomp (i : Fin 3) : (fderiv ℝ inverseStereoAmbient p v) i =
       fderiv ℝ (fun q => inverseStereoAmbient q i) p v := by
     have h := ((PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 3 => ℝ) i).hasFDerivAt.comp p
-      ((hψ.differentiable (by decide)) p).hasFDerivAt).fderiv
-    rw [show (fun q => inverseStereoAmbient q i) =
-      (PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 3 => ℝ) i) ∘ inverseStereoAmbient from rfl, h]
-    rfl
+      ((contDiff_inverseStereoAmbient.differentiable (by decide)) p).hasFDerivAt).fderiv
+    exact (congrArg (fun f : ModelCoordinates →L[ℝ] ℝ => f v) h).symm
   have hinv := hasFDerivAt_stereoDenom_inv p
-  have hpos := (stereoDenom_pos p).ne'
   have hInv : (stereoDenom p)⁻¹ = stereoDenom p * (stereoDenom p ^ 2)⁻¹ := by
-    rw [← inv_pow, pow_two, ← mul_assoc, mul_inv_cancel₀ hpos, one_mul]
-  have e0 : (fderiv ℝ inverseStereoAmbient p v) 0 =
-      (2 * v 0 * stereoDenom p - 2 * p 0 * (2 * p 0 * v 0 + 2 * p 1 * v 1)) /
-        stereoDenom p ^ 2 := by
-    have h : HasFDerivAt (fun q => 2 * q 0 * (stereoDenom q)⁻¹) _ p :=
-      ((hasFDerivAt_coord p 0).const_mul 2).mul hinv
-    have hf : (fun q => inverseStereoAmbient q 0) = fun q => 2 * q 0 * (stereoDenom q)⁻¹ := by
-      funext q; simp [inverseStereoAmbient, div_eq_mul_inv]
-    rw [hcomp, hf, h.fderiv]
-    change 2 * p 0 * (-(stereoDenom p ^ 2)⁻¹ * (2 * p 0 * v 0 + 2 * p 1 * v 1)) +
-      (stereoDenom p)⁻¹ * (2 * v 0) = _
-    rw [hInv, div_eq_mul_inv]
+    rw [← inv_pow, pow_two, ← mul_assoc, mul_inv_cancel₀ (stereoDenom_pos p).ne', one_mul]
+  have hcoord (i : Fin 3) :
+      fderiv ℝ (fun q : ModelCoordinates => 2 * q i / stereoDenom q) p v =
+        (2 * v i * stereoDenom p - 2 * p i * (2 * p 0 * v 0 + 2 * p 1 * v 1)) /
+          stereoDenom p ^ 2 := by
+    have h : HasFDerivAt (fun q => 2 * q i * (stereoDenom q)⁻¹) _ p :=
+      ((hasFDerivAt_coord p i).const_mul 2).mul hinv
+    simp only [div_eq_mul_inv]
+    rw [h.fderiv]
+    change 2 * p i * (-(stereoDenom p ^ 2)⁻¹ * (2 * p 0 * v 0 + 2 * p 1 * v 1)) +
+      (stereoDenom p)⁻¹ * (2 * v i) = _
+    rw [hInv]
     ring
-  have e1 : (fderiv ℝ inverseStereoAmbient p v) 1 =
-      (2 * v 1 * stereoDenom p - 2 * p 1 * (2 * p 0 * v 0 + 2 * p 1 * v 1)) /
-        stereoDenom p ^ 2 := by
-    have h : HasFDerivAt (fun q => 2 * q 1 * (stereoDenom q)⁻¹) _ p :=
-      ((hasFDerivAt_coord p 1).const_mul 2).mul hinv
-    have hf : (fun q => inverseStereoAmbient q 1) = fun q => 2 * q 1 * (stereoDenom q)⁻¹ := by
-      funext q; simp [inverseStereoAmbient, div_eq_mul_inv]
-    rw [hcomp, hf, h.fderiv]
-    change 2 * p 1 * (-(stereoDenom p ^ 2)⁻¹ * (2 * p 0 * v 0 + 2 * p 1 * v 1)) +
-      (stereoDenom p)⁻¹ * (2 * v 1) = _
-    rw [hInv, div_eq_mul_inv]
-    ring
-  have e2 : (fderiv ℝ inverseStereoAmbient p v) 2 =
-      2 * (2 * p 0 * v 0 + 2 * p 1 * v 1) / stereoDenom p ^ 2 := by
-    have h : HasFDerivAt (fun q => (q 0 ^ 2 + q 1 ^ 2 - 1) * (stereoDenom q)⁻¹) _ p :=
-      ((((hasFDerivAt_coord p 0).pow 2).add ((hasFDerivAt_coord p 1).pow 2)).sub_const
-        1).mul hinv
-    have hf : (fun q => inverseStereoAmbient q 2) =
-        fun q => (q 0 ^ 2 + q 1 ^ 2 - 1) * (stereoDenom q)⁻¹ := by
-      funext q; simp [inverseStereoAmbient, div_eq_mul_inv]
-    rw [hcomp, hf, h.fderiv]
-    change (p 0 ^ 2 + p 1 ^ 2 - 1) *
-        (-(stereoDenom p ^ 2)⁻¹ * (2 * p 0 * v 0 + 2 * p 1 * v 1)) +
-      (stereoDenom p)⁻¹ * (((2 : ℕ) • p 0 ^ (2 - 1)) * v 0 +
-        ((2 : ℕ) • p 1 ^ (2 - 1)) * v 1) = _
-    simp only [Nat.reduceSub, pow_one, two_nsmul]
-    rw [hInv, div_eq_mul_inv]
-    unfold stereoDenom
-    ring
+  have hthird : (fun q : ModelCoordinates => inverseStereoAmbient q 2) =
+      fun q => 1 - 2 * (stereoDenom q)⁻¹ := by
+    funext q
+    change (q 0 ^ 2 + q 1 ^ 2 - 1) / stereoDenom q = _
+    rw [show q 0 ^ 2 + q 1 ^ 2 - 1 = stereoDenom q - 2 by unfold stereoDenom; ring,
+      sub_div, div_self (stereoDenom_pos q).ne', div_eq_mul_inv]
   ext i
   fin_cases i
-  exacts [e0, e1, e2]
+  · rw [hcomp]
+    exact hcoord 0
+  · rw [hcomp]
+    exact hcoord 1
+  · change (fderiv ℝ inverseStereoAmbient p v) 2 =
+      2 * (2 * p 0 * v 0 + 2 * p 1 * v 1) / stereoDenom p ^ 2
+    rw [hcomp, hthird, ((hinv.const_mul 2).const_sub 1).fderiv]
+    change -(2 * (-(stereoDenom p ^ 2)⁻¹ * (2 * p 0 * v 0 + 2 * p 1 * v 1))) = _
+    rw [div_eq_mul_inv]
+    ring
 
 def inverseStereo (p : ModelCoordinates) : SpatialNeckSphere :=
   ⟨inverseStereoAmbient p, inverseStereoAmbient_mem p⟩

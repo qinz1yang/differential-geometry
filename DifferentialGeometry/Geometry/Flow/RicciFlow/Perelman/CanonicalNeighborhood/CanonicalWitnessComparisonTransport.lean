@@ -246,9 +246,11 @@ theorem StrongNeck.exists_transport_tolerance_of_metricComparisonOn
   have hpU : p ∈ (U : Set P) := by
     have hh := hKU (houter _ hcenter)
     rwa [nk.center_eq] at hh
-  have hclose := hscalar N (C.mono (subset_refl _) le_rfl (min_le_left _ _)) U hF
-    (subset_refl _) ht horder2 hpU
-  change |S'.scalar t (F p) - Q| < min eta (Q / 2) at hclose
+  have C₁ : MetricComparisonOn S.base.metric S'.base.metric F U
+      (Icc (t - 2 * Q⁻¹) t) order delta₁ :=
+    C.mono (subset_refl _) le_rfl (min_le_left _ _)
+  have hclose : |S'.scalar t (F p) - Q| < min eta (Q / 2) :=
+    hscalar N C₁ U hF (subset_refl _) ht horder2 hpU
   set c := S'.scalar t (F p)
   have hceta : |c - Q| < eta := hclose.trans_le (min_le_left _ _)
   have hcQ : Q / 2 < c := by
@@ -275,8 +277,11 @@ theorem StrongNeck.exists_transport_tolerance_of_metricComparisonOn
     intro b s hs y hy v
     exact (C.jet_contDiffOn_of_solutions S hS S' hS' hat hat hwin hslab hreg hslab' hreg'
       b y hy v (parabolicTime t c s) (hmap hs)).differentiableWithinAt (by simp)
-  have hscaled := C.parabolicRescale t c hc order le_rfl (Icc (-1) 0)
-    (uniqueDiffOn_Icc (by norm_num : (-1 : ℝ) < 0)) hmap hdiff
+  have hscaled : MetricComparisonOn (rescaledMetric S t c hc) (rescaledMetric S' t c hc)
+      F U (Icc (-1 : ℝ) 0) order
+      ((max 1 (Real.sqrt c)⁻¹) ^ order * min delta₁ (beta / L)) :=
+    C.parabolicRescale t c hc order le_rfl (Icc (-1) 0)
+      (uniqueDiffOn_Icc (by norm_num : (-1 : ℝ) < 0)) hmap hdiff
   have hroot : Real.sqrt (Q / 2) ≤ Real.sqrt c := Real.sqrt_le_sqrt hcQ.le
   have hfactor : (max 1 (Real.sqrt c)⁻¹) ^ order ≤ L := by
     apply pow_le_pow_left₀ (zero_le_one.trans (le_max_left _ _))
@@ -307,8 +312,10 @@ theorem StrongNeck.exists_transport_tolerance_of_metricComparisonOn
     apply hreg'
     change a < t + r / c ∧ t + r / c < t
     constructor <;> linarith
-  exact htransfer c hc hceta N S' hS' hc hb hdomain hregular F hF rfl
-    (hscaled.mono (subset_refl _) le_rfl hdelta)
+  have C₂ : MetricComparisonOn (rescaledMetric S t c hc) (rescaledMetric S' t c hc)
+      F U (Icc (-1 : ℝ) 0) order beta :=
+    hscaled.mono (subset_refl _) le_rfl hdelta
+  exact htransfer c hc hceta N S' hS' hc hb hdomain hregular F hF rfl C₂
 
 theorem LocalNeck.exists_transport_tolerance_of_metricComparisonOn
     {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := P) D} (hS : IsSolutionOn S)

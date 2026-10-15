@@ -426,12 +426,14 @@ theorem edgeCompactDomain_EFE
               {c | c ∈ U ∧ 0 ≤ φ c} := by
   intro _
   have hproj := C.edgeProj_contMDiff_EFE A
+  have hDiskCont {φ : ClosedCell 2 → X}
+      (hφ : IsSmoothEmbedding (𝓡∂ 2) 𝓘(ℝ, E3) ∞ φ) : Continuous φ :=
+    hφ.isEmbedding.continuous
   have hdisk : ∀ cc : C.edgeBaseOpens_EFE, ∃ φ : ClosedCell 2 → X, Continuous φ ∧
       range φ = Subtype.val '' {x : C.edgeSource_EFE | C.edgeProj_EFE x = cc ∧
-        C.edgeHeight_EFE x ≤ 4 * Δ} := fun cc => by
-    obtain ⟨φ, hφ, hr⟩ := C.toGaf02ChainE.edgeProj_disk_EFE hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc
-      hγc1 hβc1 cc
-    exact ⟨φ, hφ.isEmbedding.continuous, hr⟩
+        C.edgeHeight_EFE x ≤ 4 * Δ} := fun cc =>
+    (C.toGaf02ChainE.edgeProj_disk_EFE hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 cc).imp
+      (fun φ hφ => ⟨hDiskCont hφ.1, hφ.2⟩)
   refine EdgeDisk.edgeCompactDomain_of_actual_faces74 (I := 𝓘(ℝ, E3)) (IB := 𝓡 1)
     C.edgeSource_EFE C.edgeProj_EFE hproj C.edgeHeight_EFE (4 * Δ)
     (C.toGaf02ChainE.cutM2_R74 K₃.carrier) hdisk ?_ hcpt ?_

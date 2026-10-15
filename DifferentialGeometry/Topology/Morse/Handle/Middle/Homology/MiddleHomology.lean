@@ -3410,20 +3410,11 @@ theorem exists_annulus_class (μ : ℕ) (hμ : 1 ≤ μ) (gS : SingularPair.sing
       δ integerCoefficients (TopCat.of ↥B2) (Subtype.val ⁻¹' KS) μ a =
         δ integerCoefficients (TopCat.of ↥B2) (Subtype.val ⁻¹' KS) μ b → a = b := by
     as_aux_lemma =>
-      intro a b hab
-      have hex := (ShortComplex.moduleCat_exact_iff _).1
-        (les_exact₃ integerCoefficients (TopCat.of ↥B2) (Subtype.val ⁻¹' KS) μ)
-      obtain ⟨c, hc⟩ := hex (a - b) (by
-        change δ integerCoefficients (TopCat.of ↥B2) (Subtype.val ⁻¹' KS) μ (a - b) = 0
-        rw [map_sub, hab, sub_self])
       have hz := isZero_of_contractible integerCoefficients ↥B2 (μ + 1) (by omega)
-      have hc0 : c = 0 := by
-        have h : (𝟙 (singularHomology integerCoefficients (TopCat.of ↥B2) (μ + 1))) = 0 := hz.eq_of_src _ _
-        have h' := congrArg
-          (fun f : singularHomology integerCoefficients (TopCat.of ↥B2) (μ + 1) ⟶ singularHomology integerCoefficients (TopCat.of ↥B2) (μ + 1) => f c) h
-        simpa using h'
-      rw [hc0, map_zero] at hc
-      exact sub_eq_zero.1 hc.symm
+      have hmono : Mono (δ integerCoefficients (TopCat.of ↥B2) (Subtype.val ⁻¹' KS) μ) :=
+        (les_exact₃ integerCoefficients (TopCat.of ↥B2) (Subtype.val ⁻¹' KS) μ).mono_g
+          (hz.eq_zero_of_src _)
+      exact (ModuleCat.mono_iff_injective _).1 hmono
   have hann_norm : ∀ z ∈ annulus (μ + 1), 1 ≤ ‖z‖ ∧ ‖z‖ ≤ 2 := fun z hz => hz
   have hc1 : ContinuousOn (ULift.up : EuclideanSpace ℝ (Fin (μ + 1)) → EU.{u} (μ + 1))
         (annulus (μ + 1)) ∧

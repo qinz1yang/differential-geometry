@@ -127,14 +127,14 @@ theorem exists_unit_strict_outward_of_descent
       exact h
     have hcv := hφconv p (δ i) (hδ i).le harc
     have hδ0 := hδ i
-    have hab : (1 - t / δ i) + t / δ i = 1 := by ring
+    have hab : (1 - t / δ i) + t / δ i = 1 := sub_add_cancel _ _
     have ha : 0 ≤ 1 - t / δ i := by
       rw [sub_nonneg, div_le_one hδ0]; exact ht.2
     have hb : 0 ≤ t / δ i := div_nonneg ht.1 hδ0.le
     have h := hcv.2 (left_mem_Icc.2 hδ0.le) (right_mem_Icc.2 hδ0.le) ha hb hab
     have hpt : (1 - t / δ i) • (0 : ℝ) + (t / δ i) • δ i = t := by
       simp only [smul_eq_mul, mul_zero, zero_add]
-      field_simp
+      exact div_mul_cancel₀ t hδ0.ne'
     rw [hpt] at h
     simp only [smul_eq_mul] at h
     have hq0 : (g.geodesicFlow p 0).proj = q := by rw [g.geodesicFlow_zero hr1]
@@ -145,7 +145,7 @@ theorem exists_unit_strict_outward_of_descent
     have hrw : φ q - κi i * t = (1 - t / δ i) * φ q + t / δ i *
         φ (g.geodesicFlow p (δ i)).proj := by
       rw [hκi_def, e2]
-      field_simp
+      field_simp [hδ0.ne']
       ring
     rw [hrw]
     exact h
@@ -185,7 +185,7 @@ theorem exists_unit_strict_outward_of_descent
     · have h := hdesc i t ⟨ht.1, ht.2.trans ((min_le_left _ _).trans (hδ₀le i))⟩
       have : κ₀ * t ≤ κi i * t := mul_le_mul_of_nonneg_right (hκ₀le i) ht.1
       change φ (g.expMap (⟨q, t • u i⟩ : TangentBundle I M)) ≤ φ q - κ₀ * t
-      linarith only [h, this]
+      exact h.trans (sub_le_sub_left this _)
   -- the short geodesic interpolation at `q`
   obtain ⟨WJ, hWJo, hw₀J, hWJsub, LJ, -, hL0, -, -, hexpJ, hsrcJ, -, hJd⟩ :=
     Bundle.ContMDiffRiemannianMetric.exists_shortInterpolation_chart g hr1 q
@@ -273,8 +273,9 @@ theorem exists_unit_strict_outward_of_descent
         refine ⟨by rw [hPt]; exact harc μ ⟨hμ0, hμ1⟩, hsrcJ (z t) hzt μ ⟨hμ0, hμ1⟩, ?_⟩
         have hcv := hφconv p 1 zero_le_one harc
         have h := hcv.2 (left_mem_Icc.2 zero_le_one) (right_mem_Icc.2 zero_le_one)
-          (sub_nonneg.2 hμ1) hμ0 (by ring)
-        have hpt : (1 - μ) • (0 : ℝ) + μ • (1 : ℝ) = μ := by simp
+          (sub_nonneg.2 hμ1) hμ0 (sub_add_cancel _ _)
+        have hpt : (1 - μ) • (0 : ℝ) + μ • (1 : ℝ) = μ := by
+          simp only [smul_eq_mul, mul_zero, mul_one, zero_add]
         rw [hpt] at h
         simp only [smul_eq_mul] at h
         rw [hp0, hp1] at h
@@ -298,11 +299,10 @@ theorem exists_unit_strict_outward_of_descent
           change (1 - μ) • (Ws⁻¹ • Vs) + μ • u j = (w j + Ws)⁻¹ • (w j • u j + Vs)
           have hc1 : (1 - μ) * Ws⁻¹ = (w j + Ws)⁻¹ := by
             rw [hμ]
-            field_simp
-            ring
+            rw [one_sub_div hpos.ne', add_sub_cancel_left, div_mul_eq_mul_div,
+              mul_inv_cancel₀ hWs.ne', one_div]
           have hc2 : μ = (w j + Ws)⁻¹ * w j := by
-            rw [hμ]
-            field_simp
+            exact div_eq_inv_mul _ _
           calc (1 - μ) • (Ws⁻¹ • Vs) + μ • u j =
               (w j + Ws)⁻¹ • Vs + (w j + Ws)⁻¹ • (w j • u j) := by
                 rw [smul_smul, hc1, hc2, mul_smul]
@@ -339,7 +339,7 @@ theorem exists_unit_strict_outward_of_descent
       (κ (P t) - a₀)
     calc dist (P t) q ≤ 2 * DifferentialGeometry.Geometry.Collapse.finiteMetricSeminormAt g q
           (κ (P t) - a₀) := h
-      _ ≤ 2 * (cN * ‖κ (P t) - a₀‖) := by gcongr
+      _ ≤ 2 * (cN * ‖κ (P t) - a₀‖) := mul_le_mul_of_nonneg_left hN zero_le_two
       _ ≤ 2 * cN * (ε * t) := by
           rw [← mul_assoc]; exact mul_le_mul_of_nonneg_left h1 (by positivity)
   have hφlow : φ q - L * dist (P t) q ≤ φ (P t) := by
@@ -354,7 +354,9 @@ theorem exists_unit_strict_outward_of_descent
     have hL0 : (0 : ℝ) ≤ L := NNReal.coe_nonneg L
     have hden : 0 < 4 * ((L : ℝ) + 1) * (2 * cN + 1) := by positivity
     rw [show (L : ℝ) * (2 * cN * (κ₀ / (4 * ((L : ℝ) + 1) * (2 * cN + 1)))) =
-      κ₀ * ((L : ℝ) * (2 * cN) / (4 * ((L : ℝ) + 1) * (2 * cN + 1))) by field_simp]
+      κ₀ * ((L : ℝ) * (2 * cN) / (4 * ((L : ℝ) + 1) * (2 * cN + 1))) by
+        simp only [div_eq_mul_inv]
+        ring]
     have hfrac : (L : ℝ) * (2 * cN) / (4 * ((L : ℝ) + 1) * (2 * cN + 1)) < 1 := by
       rw [div_lt_one hden]
       nlinarith only [hL0, hcN0, mul_nonneg hL0 hcN0]
@@ -363,7 +365,7 @@ theorem exists_unit_strict_outward_of_descent
       _ = κ₀ := mul_one κ₀
   have : κ₀ * t < κ₀ * t := by
     calc κ₀ * t ≤ L * (2 * cN * (ε * t)) := hkey
-      _ = (L * (2 * cN * ε)) * t := by ring
+      _ = (L * (2 * cN * ε)) * t := by simp only [mul_assoc]
       _ < κ₀ * t := mul_lt_mul_of_pos_right hε' htpos
   exact lt_irrefl _ this
 

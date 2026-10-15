@@ -274,6 +274,10 @@ theorem map_riemannianVolumeMeasure_pullbackMetricCross_BQ3
     (ψ : W₀.Carrier ≃ₘ⟮W₀.model, W.model⟯ W.Carrier) :
     Measure.map ψ (riemannianVolumeMeasure W₀.model W₀.Carrier
       (Diffeomorph.pullbackMetricCross g ψ)) = riemannianVolumeMeasure W.model W.Carrier g := by
+  let μ₀ : Measure W₀.Carrier := riemannianVolumeMeasure W₀.model W₀.Carrier
+    (Diffeomorph.pullbackMetricCross g ψ)
+  let μ : Measure W.Carrier := riemannianVolumeMeasure W.model W.Carrier g
+  change Measure.map ψ μ₀ = μ
   obtain ⟨S, hSc, hS⟩ : ∃ S : Set W.Carrier, S.Countable ∧
       ⋃ x ∈ S, (chartAt W.kind.Space x).source = univ :=
     countable_cover_nhds_of_sigmaCompact (fun x => chart_source_mem_nhds W.kind.Space x)
@@ -291,20 +295,23 @@ theorem map_riemannianVolumeMeasure_pullbackMetricCross_BQ3
   · rintro (_ | α)
     · have hb : MeasurableSet (W.model.boundary W.Carrier) :=
         (W.model.isClosed_boundary (by simp : (∞ : WithTop ℕ∞) ≠ 0)).measurableSet
-      change (Measure.map ψ _).restrict (W.model.boundary W.Carrier) =
-        (riemannianVolumeMeasure W.model W.Carrier g).restrict (W.model.boundary W.Carrier)
-      rw [Measure.restrict_eq_zero.mpr, Measure.restrict_eq_zero.mpr
-        (CompactCarrier.riemannianVolumeMeasure_boundary_eq_zero W g)]
-      rw [Measure.map_apply ψ.continuous.measurable hb, ψ.preimage_boundary (by simp)]
-      exact CompactCarrier.riemannianVolumeMeasure_boundary_eq_zero W₀ _
-    · ext B hB
+      change (Measure.map ψ μ₀).restrict (W.model.boundary W.Carrier) =
+        μ.restrict (W.model.boundary W.Carrier)
+      have htarget : μ (W.model.boundary W.Carrier) = 0 :=
+        CompactCarrier.riemannianVolumeMeasure_boundary_eq_zero W g
+      have hsource : Measure.map ψ μ₀ (W.model.boundary W.Carrier) = 0 := by
+        rw [Measure.map_apply ψ.continuous.measurable hb, ψ.preimage_boundary (by simp)]
+        exact CompactCarrier.riemannianVolumeMeasure_boundary_eq_zero W₀ _
+      exact (Measure.restrict_eq_zero.mpr hsource).trans
+        (Measure.restrict_eq_zero.mpr htarget).symm
+    · apply Measure.ext
+      intro B hB
       have hs : MeasurableSet ((chartAt W.kind.Space α.1).source ∩ W.model.interior W.Carrier) :=
         ((chartAt W.kind.Space α.1).open_source.inter
           (W.model.isOpen_interior (by simp : (∞ : WithTop ℕ∞) ≠ 0))).measurableSet
-      change (Measure.map ψ _).restrict ((chartAt W.kind.Space α.1).source ∩
+      change (Measure.map ψ μ₀).restrict ((chartAt W.kind.Space α.1).source ∩
           W.model.interior W.Carrier) B =
-        (riemannianVolumeMeasure W.model W.Carrier g).restrict
-          ((chartAt W.kind.Space α.1).source ∩ W.model.interior W.Carrier) B
+        μ.restrict ((chartAt W.kind.Space α.1).source ∩ W.model.interior W.Carrier) B
       rw [Measure.restrict_apply hB, Measure.restrict_apply hB,
         Measure.map_apply ψ.continuous.measurable (hB.inter hs)]
       exact riemannianVolumeMeasure_preimage_patch_BQ3 g ψ α.1 (hB.inter hs) inter_subset_right

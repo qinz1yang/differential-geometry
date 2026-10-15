@@ -176,10 +176,15 @@ theorem exists_normalParametrization_data
     have hGs : ContMDiffAt 𝓘(ℝ, EB) 𝓘(ℝ, ℝ) mm (fun s => G s α β) s :=
       contMDiffAt_inner_along g hmm_le (hσreg α s) (hσreg β s)
     exact hGs.smul contMDiffAt_const
+  have hJsP : ∀ s a, Js s (P s a) = Js s a := fun s a =>
+    (congrArg (Js s) (hP_apply s a)).trans (hJsJv s _ (hJs_nor s a))
+  have hPJv : ∀ s, ∀ v ∈ normalSubFinite g S (b s), P s (Jv s v) = Jv s v :=
+    fun s v hv => (hP_apply s (Jv s v)).trans (congrArg (Jv s) (hJsJv s v hv))
   have hPidem : ∀ s, P s ∘L P s = P s := by
     intro s
     ext1 a
-    rw [ContinuousLinearMap.comp_apply, hP_apply, hP_apply, hJsJv s _ (hJs_nor s a)]
+    exact (hP_apply s (P s a)).trans
+      ((congrArg (Jv s) (hJsP s a)).trans (hP_apply s a).symm)
   have hPsymm : ∀ s, (P s).adjoint = P s := by
     intro s
     refine ((ContinuousLinearMap.eq_adjoint_iff (P s) (P s)).mpr fun a a' => ?_).symm
@@ -207,8 +212,7 @@ theorem exists_normalParametrization_data
         exact ⟨⟨Js s a, hJs_nor s a⟩, (hP_apply s a).symm⟩
       · rintro _ ⟨v, rfl⟩
         refine ⟨Jv s v, ?_⟩
-        change P s (Jv s v) = Jv s v
-        rw [hP_apply, hJsJv s v v.2]
+        exact hPJv s v v.2
     rw [hrange, LinearMap.finrank_range_of_inj hLinj, hrank s]
   -- S-BUNDLE
   obtain ⟨Phat, Bm, hPhat, hBm, hPhi, hPhs, hBP, hBB, hBB', hPhrank⟩ :=
@@ -219,14 +223,11 @@ theorem exists_normalParametrization_data
     congrArg (fun T => T w) (hBB' s)
   have hBP_apply : ∀ s a, Bm s (P s a) = Phat s (Bm s a) := fun s a =>
     congrArg (fun T => T a) (hBP s)
-  have hBadj_apply : ∀ s w, (Bm s).adjoint (Phat s w) = P s ((Bm s).adjoint w) := by
-    intro s w
-    calc (Bm s).adjoint (Phat s w)
-        = (Bm s).adjoint (Phat s (Bm s ((Bm s).adjoint w))) := by rw [hBB'_apply]
-      _ = (Bm s).adjoint (Bm s (P s ((Bm s).adjoint w))) := by rw [hBP_apply]
-      _ = P s ((Bm s).adjoint w) := by rw [hBB_apply]
-  have hJsP : ∀ s a, Js s (P s a) = Js s a := fun s a => by
-    rw [hP_apply, hJsJv s _ (hJs_nor s a)]
+  have hBadj_apply : ∀ s w, (Bm s).adjoint (Phat s w) = P s ((Bm s).adjoint w) :=
+    fun s w =>
+      (congrArg (fun a => (Bm s).adjoint (Phat s a)) (hBB'_apply s w).symm).trans
+        ((congrArg ((Bm s).adjoint) (hBP_apply s ((Bm s).adjoint w)).symm).trans
+          (hBB_apply s (P s ((Bm s).adjoint w))))
   -- the map `ι`
   set ι : B × EuclideanSpace ℝ (Fin K) → TangentBundle I M := fun p =>
     ⟨b p.1, Js p.1 ((Bm p.1).adjoint p.2)⟩ with hιdef
@@ -258,8 +259,8 @@ theorem exists_normalParametrization_data
   have hΛb : ∀ s (v : TangentSpace I (b s)),
       Λ ⟨b s, v⟩ = (s, Bm s (Jv s v)) := by
     intro s v
-    change (R (b s), Bm (R (b s)) (∑ α, g.inner (b s) v (ρ α (R (b s)) • nf α (b s)) • e α)) = _
-    rw [hRb s]
+    exact congrArg (fun t =>
+      (t, Bm t (∑ α, g.inner (b s) v (ρ α t • nf α (b s)) • e α))) (hRb s)
   -- onto and the normal-set facts
   have hnormal_iff : ∀ s (v : TangentSpace I (b s)),
       (⟨b s, v⟩ : TangentBundle I M) ∈ normalSetFinite g S ↔ v ∈ normalSubFinite g S (b s) :=
@@ -312,12 +313,11 @@ theorem exists_normalParametrization_data
     simp only [JsL, ContinuousLinearMap.comp_apply, sum_apply]
     rfl
   · intro s w
-    change (⟨b s, Js s ((Bm s).adjoint (Phat s w))⟩ : TangentBundle I M) =
-      ⟨b s, Js s ((Bm s).adjoint w)⟩
-    rw [hBadj_apply, hJsP]
+    exact congrArg (fun v => (⟨b s, v⟩ : TangentBundle I M))
+      ((congrArg (Js s) (hBadj_apply s w)).trans (hJsP s ((Bm s).adjoint w)))
   · intro s w hw
-    have hPa : P s ((Bm s).adjoint w) = (Bm s).adjoint w := by
-      rw [← hBadj_apply, hw]
+    have hPa : P s ((Bm s).adjoint w) = (Bm s).adjoint w :=
+      (hBadj_apply s w).symm.trans (congrArg ((Bm s).adjoint) hw)
     refine ⟨(hnormal_iff s _).2 (hJs_nor s _), ?_⟩
     change g.inner (b s) (Js s ((Bm s).adjoint w)) (Js s ((Bm s).adjoint w)) = ‖w‖ ^ 2
     rw [← hJadj, ← hP_apply, hPa, ContinuousLinearMap.adjoint_inner_left, hBB'_apply,
@@ -326,28 +326,31 @@ theorem exists_normalParametrization_data
     obtain ⟨s, rfl⟩ : y ∈ range b := hbS ▸ hv.1
     have hvn : v ∈ normalSubFinite g S (b s) := hv.2
     refine ⟨s, Bm s (Jv s v), ?_, ?_⟩
-    · rw [← hBP_apply, hP_apply, hJsJv s v hvn]
-    · change (⟨b s, Js s ((Bm s).adjoint (Bm s (Jv s v)))⟩ : TangentBundle I M) = ⟨b s, v⟩
-      rw [hBB_apply, hJsJv s v hvn]
+    · exact (hBP_apply s (Jv s v)).symm.trans (congrArg (Bm s) (hPJv s v hvn))
+    · exact congrArg (fun u => (⟨b s, u⟩ : TangentBundle I M))
+        ((congrArg (Js s) (hBB_apply s (Jv s v))).trans (hJsJv s v hvn))
   · intro s
     change (⟨b s, Js s ((Bm s).adjoint 0)⟩ : TangentBundle I M) = ⟨b s, 0⟩
     rw [map_zero]
     congr 1
     simp [hJs]
   · intro s w hw
-    have hPa : P s ((Bm s).adjoint w) = (Bm s).adjoint w := by
-      rw [← hBadj_apply, hw]
-    change Λ ⟨b s, Js s ((Bm s).adjoint w)⟩ = (s, w)
-    rw [hΛb, ← hP_apply, hPa, hBB'_apply]
+    have hPa : P s ((Bm s).adjoint w) = (Bm s).adjoint w :=
+      (hBadj_apply s w).symm.trans (congrArg ((Bm s).adjoint) hw)
+    exact (hΛb s (Js s ((Bm s).adjoint w))).trans
+      (congrArg (fun a => (s, Bm s a)) ((hP_apply s ((Bm s).adjoint w)).symm.trans hPa) |>.trans
+        (congrArg (fun a => (s, a)) (hBB'_apply s w)))
   · rintro ⟨y, v⟩ hv
     obtain ⟨s, rfl⟩ : y ∈ range b := hbS ▸ hv.1
     have hvn : v ∈ normalSubFinite g S (b s) := hv.2
-    rw [hΛb]
+    have hΛv := hΛb s v
     refine ⟨?_, ?_⟩
-    · change Phat s (Bm s (Jv s v)) = Bm s (Jv s v)
-      rw [← hBP_apply, hP_apply, hJsJv s v hvn]
-    · change (⟨b s, Js s ((Bm s).adjoint (Bm s (Jv s v)))⟩ : TangentBundle I M) = ⟨b s, v⟩
-      rw [hBB_apply, hJsJv s v hvn]
+    · exact (congrArg (fun p => Phat p.1 p.2) hΛv).trans
+        (((hBP_apply s (Jv s v)).symm.trans (congrArg (Bm s) (hPJv s v hvn))).trans
+          (congrArg Prod.snd hΛv).symm)
+    · exact (congrArg ι hΛv).trans
+        (congrArg (fun u => (⟨b s, u⟩ : TangentBundle I M))
+          ((congrArg (Js s) (hBB_apply s (Jv s v))).trans (hJsJv s v hvn)))
 
 /-- **§10 normal parametrization** (`2 ≤ r`): the frozen statement minus the unused
 `[NeZero (finrank ℝ E)]`, `hnorm`, `hSc`, `hbinj` (verbatim form: `NormalParamApplications.lean`). -/

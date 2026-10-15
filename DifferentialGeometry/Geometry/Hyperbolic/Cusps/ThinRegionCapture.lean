@@ -172,8 +172,7 @@ theorem exists_depth_ball_subset_image_interior_thinRegion_of_metric_approximati
   let _ : PseudoEMetricSpace (UniversalCover M) :=
     (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
   let _ : CompleteSpace (UniversalCover M) := hĝ.complete
-  dsimp -zetaDelta only
-  intro i rSource D hfinite r hr hr1
+  intro _ _ _ i _ _ rSource D _ hfinite r hr hr1
   have hdeep := exists_depth_deck_displacement_lt_of_metric_approximation g hg κ hκ x₀ hsec i D hfinite r hr
   obtain ⟨T₀, hT₀, hthin⟩ := hdeep
   refine ⟨T₀ + Real.sqrt (-κ) * 5, add_nonneg hT₀ (mul_nonneg (Real.sqrt_nonneg _) (by norm_num)), ?_⟩
@@ -198,7 +197,7 @@ theorem exists_depth_ball_subset_image_interior_thinRegion_of_metric_approximati
   let _ : PseudoEMetricSpace (UniversalCover N) :=
     (EMetricSpace.ofRiemannianMetric I (UniversalCover N)).toPseudoEMetricSpace
   let _ : CompleteSpace (UniversalCover N) := hĝ.complete
-  intro j εMargulis hrMargulis hgeom Φ k ε hε ξ t ht happrox
+  intro _ _ _ j _ _ _ εMargulis hrMargulis hgeom Φ k ε hε ξ _ _ t ht happrox
   let ρs := normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
   let σs := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
     (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρs
@@ -211,7 +210,8 @@ theorem exists_depth_ball_subset_image_interior_thinRegion_of_metric_approximati
   have hCsource (c : C) : e (c, t) ∈ Φ.source := by
     apply (happrox c).1
     change riemannianEDistOf g (e (c, t)) (e (c, t)) ≤ ENNReal.ofReal 9
-    simp [riemannianEDistOf_self]
+    rw [riemannianEDistOf_self]
+    exact zero_le
   have hslice : Continuous (fun c : C => e (c, t)) :=
     e.continuous.comp (continuous_id.prodMk continuous_const)
   have hf : Continuous f := by
@@ -234,10 +234,10 @@ theorem exists_depth_ball_subset_image_interior_thinRegion_of_metric_approximati
           (show riemannianEDistOf h (f c) y < ENNReal.ofReal 2 from hy).le)
     let q := Φ.symm y
     have hq : q ∈ riemannianClosedBallOf g (e (c,t)) 4 := by
-      simpa only [show (2 : ℝ) * 2 = 4 by norm_num] using hcapture.2.2
+      simpa -zetaDelta only [show (2 : ℝ) * 2 = 4 by norm_num] using hcapture.2.2
     have htail := riemannianClosedBallOf_normalizedUniversalCoverCuspCylinderMap_subset_tail
-      g hg κ hκ x₀ hsec i D ξ c t T₀ 1 hT₀ zero_lt_one (by simpa only [mul_one] using ht)
-    have htailq := htail (by simpa only [mul_one] using hq)
+      g hg κ hκ x₀ hsec i D ξ c t T₀ 1 hT₀ zero_lt_one (by simpa -zetaDelta only [mul_one] using ht)
+    have htailq := htail (by simpa -zetaDelta only [mul_one] using hq)
     obtain ⟨⟨c', t'⟩, ht', hpoint⟩ := htailq
     have hnear := nearby_closedBall_subset g hr hr1 hq
     have happq := (happrox c).mono hnear le_rfl le_rfl

@@ -251,57 +251,60 @@ theorem LocalPacketsOnB.bcf02_border_witness_BCF2K
   obtain ⟨Q, hQ0, hQnn, hQd, hQlow, hQcov, hQval⟩ := F.exists_edgeB_border_chart_BCF2K hΔ hi
   set A : Set X := closure
     {y : X | @isEdgePoint.{0, 0} X (mX.rescale (ρ y)⁻¹ (inv_pos.mpr (hρ y))) y Δ b' s'} with hA
-  have hr := hρ i
+  have hr : 0 < ρ i := hρ i
   have hiA : i ∈ A := F.edgeB.mem_closure_weakEdge_BDRY5 hi
   have hval := F.edgeB.smoothing_value i hi
   have hlip := F.lipschitz_scale
-  have hΔΛ : Δ * Λ ≤ 1 / 10 ^ 10 := by nlinarith
   have hD : 0 < Δ * ρ i := mul_pos hΔ hr
-  have hμΔ : μ * Δ ≤ Δ / 10 ^ 8 := by nlinarith
-  have hτΔ : τ * Δ ≤ Δ / 10 ^ 8 := by nlinarith
-  -- normalized distances
+  have hμΔ : μ * Δ ≤ Δ / 10 ^ 8 := by
+    simpa only [div_eq_mul_inv, one_mul, mul_comm] using mul_le_mul_of_nonneg_right hμ hΔ.le
+  have hτΔ : τ * Δ ≤ Δ / 10 ^ 8 := by
+    simpa only [div_eq_mul_inv, one_mul, mul_comm] using mul_le_mul_of_nonneg_right hτ hΔ.le
+  have hμD : μ * (Δ * ρ i) ≤ 1 / 10 ^ 8 * (Δ * ρ i) :=
+    mul_le_mul_of_nonneg_right hμ hD.le
+  have hΛD : 100 * Δ * Λ * ρ i ≤ 1 / 10 ^ 8 * ρ i :=
+    mul_le_mul_of_nonneg_right hlam hr.le
+  -- normalized distances, with the chart domains supplied explicitly
   have hqd : (ρ i)⁻¹ * dist q i < 100 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 hr hq
+  have hq200 : (ρ i)⁻¹ * dist q i < 200 * Δ := by linarith only [hqd, hΔ]
   have hii : (ρ i)⁻¹ * dist i i < 200 * Δ := by rw [dist_self, mul_zero]; positivity
-  have hτ0 : 0 ≤ τ * Δ := by
-    have h := hQd i i hii hii
-    rw [dist_self, dist_self, mul_zero, sub_zero, abs_zero] at h
-    exact h
   -- the first coordinate `t = Q₁(q) = u_i⁰(q)`
   set t := (Q q).fst with htdef
-  have hqv := hQval q hqd
+  have hqv : |F.edgeB.coord_BAUGA i q - t| < μ * Δ := hQval q hqd
   have htb : |t| < 401 / 100 * Δ + μ * Δ := by
     have h1 := abs_sub_abs_le_abs_sub t (F.edgeB.coord_BAUGA i q)
     rw [abs_sub_comm] at h1
-    linarith
-  obtain ⟨a, haA, haB, hat⟩ := hQcov t (by linarith)
+    linarith only [h1, hqv, hηq]
+  obtain ⟨a, haA, haB, hat⟩ := hQcov t (by linarith only [htb, hμΔ, hΔ])
+  have ha200 : (ρ i)⁻¹ * dist a i < 200 * Δ := by linarith only [haB, hΔ]
   -- the witness `a` is close to the centre
   have hai : (ρ i)⁻¹ * dist a i ≤ |t| + 2 * (τ * Δ) := by
-    have h1 := (abs_le.mp (hQd a i (by linarith) hii)).1
+    have h1 := (abs_le.mp (hQd a i ha200 hii)).1
     rw [hQ0] at h1
     have h2 := dist_triangle (Q a) (WithLp.toLp 2 (t, (0 : ℝ))) 0
     rw [dist_toLp_zero_FDC1] at h2
-    linarith
+    linarith only [h1, h2, hat]
   -- an actual weak edge point `q'` near `a`
   obtain ⟨q', hq'E, hq'a⟩ := Metric.mem_closure_iff.mp haA (Δ * ρ i / 1000) (by positivity)
   have hq'a' : (ρ i)⁻¹ * dist q' a < Δ / 1000 := by
     rw [dist_comm, inv_mul_lt_iff₀ hr]
-    linarith
+    linarith only [hq'a]
   have hq'i : (ρ i)⁻¹ * dist q' i < 41 / 10 * Δ := by
-    have h1 := dist_triangle q' a i
-    have h2 : (ρ i)⁻¹ * dist q' i ≤ (ρ i)⁻¹ * dist q' a + (ρ i)⁻¹ * dist a i := by
+    have htri : (ρ i)⁻¹ * dist q' i ≤ (ρ i)⁻¹ * dist q' a + (ρ i)⁻¹ * dist a i := by
       rw [← mul_add]
-      exact mul_le_mul_of_nonneg_left h1 (inv_pos.mpr hr).le
-    linarith
+      exact mul_le_mul_of_nonneg_left (dist_triangle q' a i) (inv_pos.mpr hr).le
+    linarith only [htri, hq'a', hai, htb, hμΔ, hτΔ, hΔ]
   have hq'i' : dist q' i < 41 / 10 * Δ * ρ i := by
-    rw [inv_mul_lt_iff₀ hr] at hq'i
-    linarith
+    simpa only [mul_comm] using (inv_mul_lt_iff₀ hr).mp hq'i
+  have hq'100 : (ρ i)⁻¹ * dist q' i < 100 * Δ := by linarith only [hq'i, hΔ]
+  have hq'200 : (ρ i)⁻¹ * dist q' i < 200 * Δ := by linarith only [hq'i, hΔ]
   -- the tangential coordinate at `q'`
   have hcoord : |F.edgeB.coord_BAUGA i q' - F.edgeB.coord_BAUGA i q| < Δ / 100 := by
-    have h1 := hQval q' (by linarith)
+    have h1 := hQval q' hq'100
     have h2 : |(Q q').fst - (Q a).fst| ≤ (ρ i)⁻¹ * dist q' a + τ * Δ := by
       have h := WithLp.dist_fst_le (Q q') (Q a)
       rw [Real.dist_eq] at h
-      linarith [(abs_le.mp (hQd q' a (by linarith) (by linarith))).2]
+      linarith only [h, (abs_le.mp (hQd q' a hq'200 ha200)).2]
     have h3 : |(Q a).fst - t| ≤ τ * Δ := by
       have h := WithLp.dist_fst_le (Q a) (WithLp.toLp 2 (t, (0 : ℝ)))
       rw [Real.dist_eq] at h
@@ -310,14 +313,13 @@ theorem LocalPacketsOnB.bcf02_border_witness_BCF2K
     have h5 := abs_sub_le (F.edgeB.coord_BAUGA i q') ((Q a).fst) t
     have h6 := abs_sub_le (F.edgeB.coord_BAUGA i q') t (F.edgeB.coord_BAUGA i q)
     rw [abs_sub_comm t] at h6
-    linarith
+    linarith only [h1, h2, h3, h4, h5, h6, hqv, hq'a', hμΔ, hτΔ, hΔ]
   -- the height of `q` bounds `Q₂(q)`
   have hρq : ρ q ≤ ρ i * (1 + 1 / 10 ^ 8) := by
     have h1 := hlip.dist_le_mul q i
     rw [Real.coe_toNNReal _ hΛ, Real.dist_eq] at h1
     have h2 : Λ * dist q i ≤ Λ * (100 * Δ * ρ i) := mul_le_mul_of_nonneg_left (le_of_lt hq) hΛ
-    have h3 : Λ * (100 * Δ * ρ i) ≤ ρ i / 10 ^ 8 := by nlinarith
-    linarith [(abs_le.mp h1).2]
+    linarith only [(abs_le.mp (h1.trans h2)).2, hΛD]
   have hinf : (ρ i)⁻¹ * infDist q A < 4011 / 1000 * Δ := by
     have h1 := (abs_lt.mp (hval q)).1
     have h2 : F.edgeB.smoothing q ≤ 401 / 100 * Δ * ρ q := by
@@ -325,43 +327,40 @@ theorem LocalPacketsOnB.bcf02_border_witness_BCF2K
     have h3 : 401 / 100 * Δ * ρ q ≤ 401 / 100 * Δ * (ρ i * (1 + 1 / 10 ^ 8)) :=
       mul_le_mul_of_nonneg_left hρq (by positivity)
     rw [inv_mul_lt_iff₀ hr]
-    nlinarith
+    linarith only [h1, h2, h3, hμD, hD]
   have hsnd : (Q q).snd ≤ 4011 / 1000 * Δ + 2 * (τ * Δ) := by
-    by_contra hlt
-    push Not at hlt
-    have hlt' : infDist q A < ρ i * (4011 / 1000 * Δ) := by
-      rw [inv_mul_lt_iff₀ hr] at hinf
-      linarith
-    obtain ⟨z, hzA, hz⟩ := (infDist_lt_iff ⟨i, hiA⟩).mp hlt'
+    have hinf' : infDist q A < ρ i * (4011 / 1000 * Δ) := (inv_mul_lt_iff₀ hr).mp hinf
+    obtain ⟨z, hzA, hz⟩ := (infDist_lt_iff ⟨i, hiA⟩).mp hinf'
     have hzq : (ρ i)⁻¹ * dist q z < 4011 / 1000 * Δ := by
       rw [inv_mul_lt_iff₀ hr]
-      linarith
+      linarith only [hz]
     have hzi : (ρ i)⁻¹ * dist z i < 190 * Δ := by
-      have h1 := dist_triangle z q i
-      rw [dist_comm z q] at h1
-      have h2 : (ρ i)⁻¹ * dist z i ≤ (ρ i)⁻¹ * dist q z + (ρ i)⁻¹ * dist q i := by
+      have htri := dist_triangle z q i
+      rw [dist_comm z q] at htri
+      have htri' : (ρ i)⁻¹ * dist z i ≤ (ρ i)⁻¹ * dist q z + (ρ i)⁻¹ * dist q i := by
         rw [← mul_add]
-        exact mul_le_mul_of_nonneg_left h1 (inv_pos.mpr hr).le
-      linarith
-    have h1 := (abs_le.mp (hQd q z (by linarith) (by linarith))).2
+        exact mul_le_mul_of_nonneg_left htri (inv_pos.mpr hr).le
+      linarith only [htri', hzq, hqd, hΔ]
+    have hz200 : (ρ i)⁻¹ * dist z i < 200 * Δ := by linarith only [hzi, hΔ]
+    have h1 := (abs_le.mp (hQd q z hq200 hz200)).2
     have h2 : (Q q).snd - (Q z).snd ≤ dist (Q q) (Q z) := by
       have h := WithLp.dist_snd_le (Q q) (Q z)
       rw [Real.dist_eq] at h
-      linarith [le_abs_self ((Q q).snd - (Q z).snd)]
-    linarith [hQlow z hzA hzi]
+      exact (le_abs_self _).trans h
+    linarith only [h1, h2, hQlow z hzA hzi, hzq]
   -- the distance from `q` to `q'`
   have hqq' : dist q q' < 42 / 10 * Δ * ρ i := by
-    have h1 := (abs_le.mp (hQd q q' (by linarith) (by linarith))).1
+    have h1 := (abs_le.mp (hQd q q' hq200 hq'200)).1
     have h2 := dist_triangle (Q q) (WithLp.toLp 2 (t, (0 : ℝ))) (Q q')
     have h3 := dist_triangle (WithLp.toLp 2 (t, (0 : ℝ))) (Q a) (Q q')
     have h4 : dist (Q q) (WithLp.toLp 2 (t, (0 : ℝ))) = (Q q).snd := by
       rw [htdef, dist_toLp_fst_FDC1, abs_of_nonneg (hQnn q)]
-    have h5 := (abs_le.mp (hQd a q' (by linarith) (by linarith))).2
+    have h5 := (abs_le.mp (hQd a q' ha200 hq'200)).2
     rw [dist_comm a q'] at h5
     rw [dist_comm] at hat
-    have h6 : (ρ i)⁻¹ * dist q q' < 42 / 10 * Δ := by linarith
-    rw [inv_mul_lt_iff₀ hr] at h6
-    linarith
+    have h6 : (ρ i)⁻¹ * dist q q' < 42 / 10 * Δ := by
+      linarith only [h1, h2, h3, h4, h5, hat, hq'a', hsnd, hτΔ, hΔ]
+    simpa only [mul_comm] using (inv_mul_lt_iff₀ hr).mp h6
   -- the height of `q'`
   have htq' : F.edgeB.smoothing q' / ρ q' < Δ / 100 := by
     have hq'A : q' ∈ A := subset_closure hq'E
@@ -372,13 +371,11 @@ theorem LocalPacketsOnB.bcf02_border_witness_BCF2K
       rw [Real.coe_toNNReal _ hΛ, Real.dist_eq] at h2
       have h3 : Λ * dist q' i ≤ Λ * (41 / 10 * Δ * ρ i) :=
         mul_le_mul_of_nonneg_left hq'i'.le hΛ
-      have h4 : Λ * (41 / 10 * Δ * ρ i) ≤ ρ i / 10 ^ 8 := by nlinarith
-      linarith [(abs_le.mp h2).1]
+      linarith only [(abs_le.mp (h2.trans h3)).1, hΛD, hr]
     rw [div_lt_iff₀ (hρ q')]
-    have h5 : μ * (Δ * ρ i) ≤ 1 / 10 ^ 8 * (Δ * ρ i) := mul_le_mul_of_nonneg_right hμ hD.le
     have h6 : Δ / 100 * (ρ i * (1 - 1 / 10 ^ 8)) ≤ Δ / 100 * ρ q' :=
       mul_le_mul_of_nonneg_left hρq' (by positivity)
-    linarith
+    linarith only [h1, hμD, h6, hD]
   exact ⟨q', hq'E, hq'i', hqq', hcoord, htq'⟩
 
 /-- **(Repl_∂), step two, the strong witness before eligibility.** At a revised edge centre `i` that

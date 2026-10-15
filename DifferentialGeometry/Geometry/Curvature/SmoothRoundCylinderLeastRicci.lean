@@ -69,7 +69,8 @@ theorem exists_smooth_least_ricci_direction_on_roundCylinder
         rw [hfderiv, hwbase]
         exact hpos₀
     have hWV : W ⊆ V := fun _ hx ↦ hx.1.1
-    refine ⟨W, hWo, hxW, hWV.trans hVU, μ, w, hμ.mono hWV, hw.mono hWV, ?_⟩
+    refine ⟨W, hWo, hxW, hWV.trans hVU, μ, w, hμ.mono (I := IC) (I' := 𝓘(ℝ)) hWV,
+      hw.mono (I := IC) (I' := IC.tangent) hWV, ?_⟩
     intro x hx
     have hxU := hVU (hWV hx)
     obtain ⟨hwunit, hweigen⟩ := heq x (hWV hx)
@@ -84,7 +85,7 @@ theorem exists_smooth_least_ricci_direction_on_roundCylinder
       exists_least_ricci_direction_on_roundCylinder g x ε hε (hsmall x hxU)
     have hRayleigh (a : ℝ) (v : TangentSpace IC x) (hv : g.inner x v v = 1)
         (he : ricciSharp g x v = a • v) : ricciTensor g x v v = a := by
-      rw [← inner_ricciSharp, he, map_smul, smul_apply, hv]
+      rw [← inner_ricciSharp g x v v, he, map_smul, smul_apply, hv]
       exact mul_one a
     have heval : ν = μ x := le_antisymm
       ((humin (w x) hwunit).trans_eq (hRayleigh (μ x) (w x) hwunit hweigen))
@@ -96,6 +97,6 @@ theorem exists_smooth_least_ricci_direction_on_roundCylinder
     have heqw : u = w x := DifferentialGeometry.Analysis.eq_of_unit_of_mem_span_of_positive_functional
       (g.inner x).toBilinForm (mvfderiv IC Prod.snd x).toLinearMap
       u (w x) hu hwunit hmem hupos hpos
-    rwa [heqw] at huclose
+    simpa only [heqw] using huclose
 
 end DifferentialGeometry.Geometry.Curvature

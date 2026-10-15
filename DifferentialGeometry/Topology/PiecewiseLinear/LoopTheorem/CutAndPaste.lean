@@ -2352,30 +2352,19 @@ theorem exists_boundary_surgery_cell_of_cut_with_source_paths
         rintro z ⟨hzG, hzQ⟩
         exact ⟨(hGdomain.subset hzG).resolve_right hzQ, hzQ⟩
       have hfxD₁ : f₁ x ∈ D₁.domain := hf₁.bijOn.mapsTo hxP
-      have hfxNotD₂ : f₁ x ∉ D₂.domain := by
-        intro hfxD₂
-        have hfxA : f₁ x ∈ A := hinter₁₂.subset ⟨hfxD₁, hfxD₂⟩
-        obtain ⟨z, hz, hzx⟩ := hf₁seam.symm.subset hfxA
-        have hzx' : z = x := hf₁.bijOn.injOn hz.1 hxP hzx
-        exact hxQ (hzx' ▸ hz.2)
       have hfxNotD₃ : f₁ x ∉ D₃.domain := by
         intro hfxD₃
         exact Set.disjoint_left.mp hdisjoint₁₃ hfxD₁ hfxD₃
       have hD₁nhds : D₁.domain ∈ 𝓝[D.domain] (f₁ x) := by
-        apply mem_nhdsWithin_iff_exists_mem_nhds_inter.mpr
-        refine ⟨(D₂.domain ∪ D₃.domain)ᶜ,
-          (D₂.isPLBall_domain.isPolyhedron.isClosed.union
-            D₃.isPLBall_domain.isPolyhedron.isClosed).isOpen_compl.mem_nhds ?_, ?_⟩
-        · rintro (hfxD₂ | hfxD₃)
-          · exact hfxNotD₂ hfxD₂
-          · exact hfxNotD₃ hfxD₃
-        · intro z hz
-          have hzD : z ∈ D.domain := hz.2
-          rw [← hdomains] at hzD
-          rcases hzD with (hzD₁ | hzD₂) | hzD₃
-          · exact hzD₁
-          · exact (hz.1 (Or.inl hzD₂)).elim
-          · exact (hz.1 (Or.inr hzD₃)).elim
+        have hDx : D (f₁ x) = G x :=
+          (congrFun hfun₁ (f₁ x)).symm.trans (hG₁ hxP).symm
+        have houter : outer ∈ 𝓝[D.domain] (f₁ x) :=
+          houter_nhds (f₁ x) (Or.inl hfxD₁) (fun h => hximage (hDx ▸ h))
+        apply Filter.mem_of_superset (Filter.inter_mem houter
+          (mem_nhdsWithin_of_mem_nhds
+            (D₃.isPLBall_domain.isPolyhedron.isClosed.isOpen_compl.mem_nhds hfxNotD₃)))
+        rintro z ⟨hzouter, hzD₃⟩
+        exact hzouter.resolve_right hzD₃
       have hinv : Function.invFunOn f₁ P (f₁ x) = x :=
         hf₁.bijOn.invOn_invFunOn.1 hxP
       have hpre : Function.invFunOn f₁ P ⁻¹' Qᶜ ∈ 𝓝[D₁.domain] (f₁ x) := by
@@ -2412,30 +2401,19 @@ theorem exists_boundary_surgery_cell_of_cut_with_source_paths
         rintro z ⟨hzG, hzP⟩
         exact ⟨(hGdomain.subset hzG).resolve_left hzP, hzP⟩
       have hfxD₃ : f₃ x ∈ D₃.domain := hf₃.bijOn.mapsTo hxQ
-      have hfxNotD₂ : f₃ x ∉ D₂.domain := by
-        intro hfxD₂
-        have hfxC : f₃ x ∈ C := hinter₂₃.subset ⟨hfxD₂, hfxD₃⟩
-        obtain ⟨z, hz, hzx⟩ := hf₃seam.symm.subset hfxC
-        have hzx' : z = x := hf₃.bijOn.injOn hz.2 hxQ hzx
-        exact hxP (hzx' ▸ hz.1)
       have hfxNotD₁ : f₃ x ∉ D₁.domain := by
         intro hfxD₁
         exact Set.disjoint_left.mp hdisjoint₁₃ hfxD₁ hfxD₃
       have hD₃nhds : D₃.domain ∈ 𝓝[D.domain] (f₃ x) := by
-        apply mem_nhdsWithin_iff_exists_mem_nhds_inter.mpr
-        refine ⟨(D₁.domain ∪ D₂.domain)ᶜ,
-          (D₁.isPLBall_domain.isPolyhedron.isClosed.union
-            D₂.isPLBall_domain.isPolyhedron.isClosed).isOpen_compl.mem_nhds ?_, ?_⟩
-        · rintro (hfxD₁ | hfxD₂)
-          · exact hfxNotD₁ hfxD₁
-          · exact hfxNotD₂ hfxD₂
-        · intro z hz
-          have hzD : z ∈ D.domain := hz.2
-          rw [← hdomains] at hzD
-          rcases hzD with (hzD₁ | hzD₂) | hzD₃
-          · exact (hz.1 (Or.inl hzD₁)).elim
-          · exact (hz.1 (Or.inr hzD₂)).elim
-          · exact hzD₃
+        have hDx : D (f₃ x) = G x :=
+          (congrFun hfun₃ (f₃ x)).symm.trans (hG₃ hxQ).symm
+        have houter : outer ∈ 𝓝[D.domain] (f₃ x) :=
+          houter_nhds (f₃ x) (Or.inr hfxD₃) (fun h => hximage (hDx ▸ h))
+        apply Filter.mem_of_superset (Filter.inter_mem houter
+          (mem_nhdsWithin_of_mem_nhds
+            (D₁.isPLBall_domain.isPolyhedron.isClosed.isOpen_compl.mem_nhds hfxNotD₁)))
+        rintro z ⟨hzouter, hzD₁⟩
+        exact hzouter.resolve_left hzD₁
       have hinv : Function.invFunOn f₃ Q (f₃ x) = x :=
         hf₃.bijOn.invOn_invFunOn.1 hxQ
       have hpre : Function.invFunOn f₃ Q ⁻¹' Pᶜ ∈ 𝓝[D₃.domain] (f₃ x) := by

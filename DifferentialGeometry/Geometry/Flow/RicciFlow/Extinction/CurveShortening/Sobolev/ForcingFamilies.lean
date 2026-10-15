@@ -916,14 +916,17 @@ private theorem reference_exists_h2_forcing_tendsto_timeShift
     reference_exists_initial_high_principal_tendsto_top g₀ T x₀ σ hσ fref f hf
       F G hF hS alpha reaction W₃ hW₃ hW₃lim W a₂ hcoeff hW₃low hgood ha₂
   have hVlim : Tendsto V l (𝓝 (V x₀)) := by
-    let D := maximalRegularityVectorFieldL (ι := Fin n) (g := g₀) (r := 0) (s := 0)
-      ((1 : ℕ) : ℝ) hT.le
-    have h : Tendsto (fun x => D (gforce x)) l (𝓝 (D (gforce x₀))) :=
-      (D.continuous.tendsto (gforce x₀)).comp hforce
-    have hD (z : timeL2 (CircleHsPi g₀ (Fin n) ((1 : ℕ) : ℝ)) T) :
-        D z = maximalRegularityDuhamelVectorField hT 0 z :=
-      maximalRegularityVectorFieldL_eq_duhamel hT z
-    simpa only [hD] using h
+    change Tendsto (fun x => maximalRegularityDuhamelVectorField hT 0 (gforce x)) l
+      (𝓝 (maximalRegularityDuhamelVectorField hT 0 (gforce x₀)))
+    as_aux_lemma =>
+      let D := maximalRegularityVectorFieldL (ι := Fin n) (g := g₀) (r := 0) (s := 0)
+        ((1 : ℕ) : ℝ) hT.le
+      have h : Tendsto (fun x => D (gforce x)) l (𝓝 (D (gforce x₀))) :=
+        (D.continuous.tendsto (gforce x₀)).comp hforce
+      have hD (z : timeL2 (CircleHsPi g₀ (Fin n) ((1 : ℕ) : ℝ)) T) :
+          D z = maximalRegularityDuhamelVectorField hT 0 z :=
+        maximalRegularityVectorFieldL_eq_duhamel hT z
+      simpa only [hD] using h
   have hpair := reference_selected_initial_coefficients_tendsto_timeShift
     g₀ T x₀ σ hσ fref f hf F G hF hG hS alpha reaction V hVlim
     W (hWcont x₀) hW a₂ b₂ hcoeff hWV (Eventually.of_forall hgood)

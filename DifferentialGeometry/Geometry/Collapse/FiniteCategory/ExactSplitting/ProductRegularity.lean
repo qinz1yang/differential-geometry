@@ -109,6 +109,10 @@ theorem splittingProductDiffeomorph_metric
       inner ℝ v.1 w.1 + (inducedMetric g hr hnorm e).inner p.2 v.2 w.2 := by
   let _ := splittingFactorChartedSpace g hr hnorm e
   let _ := splittingFactor_isManifold_one g hr hnorm e
+  have hmap : (splittingProductDiffeomorph g hr hnorm e :
+      (F × {x : M // (e x).fst = 0}) → M) = splittingProductMap e :=
+    congrArg Equiv.toFun (splittingProductDiffeomorph_toEquiv g hr hnorm e)
+  rw [hmap]
   exact splittingProductMap_metric g hr hnorm e
 
 private theorem realProductFinal_enorm : ∀ (x : ℝ) (v : TangentSpace 𝓘(ℝ, ℝ) x),

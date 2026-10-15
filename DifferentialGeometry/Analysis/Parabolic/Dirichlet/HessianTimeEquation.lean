@@ -140,7 +140,7 @@ private theorem integral_chart_cutoff_tensor_test
     exact ⟨hreg ⟨ht₀.trans hp.1.1.le, hp.1.2.le.trans ht₁⟩, hsub hp.2⟩
   have hr := hrall.mono hSsub
   intro z τ hτ hτc hτs ψ
-  let U := toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target
+  let U : Set EuStd := toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target
   have hU : IsOpen U := (toEuclidean (E := EuN)).toHomeomorph.isOpenMap _ isOpen_interior
   have hψU : ContDiffOn ℝ (⊤ : ℕ∞) ψ U := by
     apply (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE_contDiffOn α z.smooth).comp
@@ -209,7 +209,8 @@ private theorem integral_chart_cutoff_tensor_test
       ((hφr.continuous_fderiv (by simp)).clm_apply continuous_const).memLp_top_of_hasCompactSupport
         (hφrc.fderiv_apply ℝ (0, EuclideanSpace.single j 1)) ν
     have heq := integral_matrix_flux A K _ hAmem hdφ
-    simpa only [P, ← heq] using hfixed φ hφ hφc hφs
+    exact (hfixed φ hφ hφc hφs).trans
+      (congrArg (fun a : ℝ => a - ∫ p, C p * φ p ∂ν) heq.symm)
   have he := integral_fixed_density_tensor_test (fun j => EuclideanSpace.single j 1)
     hΩ₀ hη hηc hηs hψ hgood hweak hτ hτc hτs hmain herr hsource
   simpa only [hQeq, hBeq] using he
@@ -309,28 +310,38 @@ theorem IsWeakEvolutionSolution.exists_timeH1_cutoff_hessian_dual_deriv
                 (H1ComplDirichletToLp q (ζ.deriv s)) ∂timeMeasure (t₁ - t₀)) +
                 (∫ s, ℓ (t₀ + s) (ζ.toFun s) ∂timeMeasure (t₁ - t₀)) = 0 := by
   intro μ ν ρ σ r A
-  classical
-  obtain ⟨H, K, S, hH, hHsym, hK, hKsym, hS, hfixed, hsource⟩ :=
-    hu.exists_lp_cutoff_hessian_source_dual hXcont hacont α hΩ hΩc hΩs hXsmooth
-      ht₀ ht₁ ht₀₁.le hΩ₀ hΩ₀Ω hη
-  refine ⟨H, K, S, hH, hHsym, hK, hKsym, hS, hfixed, ?_⟩
+  refine (hu.exists_lp_cutoff_hessian_source_dual hXcont hacont α hΩ hΩc hΩs hXsmooth
+    ht₀ ht₁ ht₀₁.le hΩ₀ hΩ₀Ω hη).elim fun H hHK => ?_
+  refine hHK.elim fun K hKS => ?_
+  refine hKS.elim fun S hdata => ?_
+  have hH := hdata.1
+  have hfixed := hdata.2.2.2.2.2.1
+  refine ⟨H, K, S, hH, hdata.2.1, hdata.2.2.1, hdata.2.2.2.1,
+    hdata.2.2.2.2.1, hfixed, ?_⟩
   intro C Q B
-  obtain ⟨hC, hP, hQ, hB, hdηr, hdual⟩ := hsource
-  obtain ⟨v, hv, hmass⟩ := hu.exists_timeH1_cutoff_hessian_mass_dual hXcont hacont
-    α hΩ hΩc hΩs hXsmooth ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω hη hηs H hH
+  have hsource := hdata.2.2.2.2.2.2
+  have hC := hsource.1
+  have hP := hsource.2.1
+  have hQ := hsource.2.2.1
+  have hB := hsource.2.2.2.1
+  have hdηr := hsource.2.2.2.2.1
+  have hdual := hsource.2.2.2.2.2
+  refine (hu.exists_timeH1_cutoff_hessian_mass_dual hXcont hacont
+    α hΩ hΩc hΩs hXsmooth ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω hη hηs H hH).elim fun v hvmass => ?_
+  have hv := hvmass.1
+  have hmass := hvmass.2
   refine ⟨hQ, hB, v, hv, ?_⟩
   have hΩ₀c : IsCompact (closure Ω₀) :=
     hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
-  have hΩ₀s : closure Ω₀ ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target :=
-    hΩ₀Ω.trans (subset_closure.trans hΩs)
+  have hΩ₀s := hΩ₀Ω.trans (subset_closure.trans hΩs)
   intro k l
-  obtain ⟨ℓ, hℓ⟩ := hdual k l
-  obtain ⟨w, hw⟩ := hmass k l
+  refine (hdual k l).elim fun ℓ hℓ => ?_
+  refine (hmass k l).elim fun w hw => ?_
   have hd : w.deriv =ᵐ[timeMeasure (t₁ - t₀)] fun s => ℓ (t₀ + s) :=
     deriv_ae_eq_of_cutoff_tensor_identity α hΩ₀ hΩ₀c hΩ₀s hη hηs ht₀₁ μ
       (Measure.restrict_restrict_of_subset (Icc_subset_Icc ht₀.le ht₁.le))
       (H k l) (v k l) w ℓ (Q k l) (B k l) (hv k l) hw hℓ
-      (integral_chart_cutoff_tensor_test hG hreg α hΩ hΩc hΩs ht₀.le ht₁.le hΩ₀ hΩ₀Ω
+      (integral_chart_cutoff_tensor_test (q := q) (G := G) (T := T) hG hreg α hΩ hΩc hΩs ht₀.le ht₁.le hΩ₀ hΩ₀Ω
         hη hηs (H k l) (K k l) (C k l) (hC k l) (hP k l) (hQ k l) hdηr (hfixed k l))
   refine ⟨ℓ, w, hℓ, hw, hd, ?_⟩
   intro ζ hζ0 hζ1

@@ -336,61 +336,27 @@ omit [NeZero (Module.finrank ℝ E)] in
 lemma norm_heatHkFun_le_self {a : ℝ} {t : ℝ} (ht : 0 < t)
     (T : ScalarHs (I := I) (M := M) g a) :
     ‖heatHkFun (I := I) (M := M) a ht T‖ ≤ ‖T‖ := by
-  have h_a_sq_heat : ‖heatHkFun (I := I) (M := M) a ht T‖ ^ 2 =
-      ∑' i, scalarSobolevWeight (I := I) (M := M) i a *
-        (Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) *
-          T.coeff i) ^ 2 := by
-    have h := norm_sq_eq_tsum (I := I) (M := M)
-      (heatHkFun (I := I) (M := M) a ht T)
-    simpa only [heatHkFun_coeff] using h
-  have h_a_sq : ‖T‖ ^ 2 =
-      ∑' i, scalarSobolevWeight (I := I) (M := M) i a * (T.coeff i) ^ 2 :=
-    norm_sq_eq_tsum (I := I) (M := M) T
-  have h_term_le : ∀ i : EigenIdx (I := I) (M := M) g,
-      scalarSobolevWeight (I := I) (M := M) i a *
-          (Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) *
-            T.coeff i) ^ 2 ≤
-        scalarSobolevWeight (I := I) (M := M) i a * (T.coeff i) ^ 2 := by
+  have scalar_bound (w x c : ℝ) (hw : 0 ≤ w) (hx : x ≤ 0) :
+      w * (Real.exp x * c) ^ 2 ≤ w * c ^ 2 := by
+    have he : Real.exp x ≤ 1 := Real.exp_le_one_iff.mpr hx
+    have he_sq : Real.exp x ^ 2 ≤ 1 := by
+      simpa only [one_pow] using
+        (sq_le_sq₀ (Real.exp_pos x).le zero_le_one).mpr he
+    rw [mul_pow]
+    exact mul_le_mul_of_nonneg_left
+      (le_trans (mul_le_mul_of_nonneg_right he_sq (sq_nonneg c))
+        (le_of_eq (one_mul (c ^ 2)))) hw
+  have h_sq : ‖heatHkFun (I := I) (M := M) a ht T‖ ^ 2 ≤ ‖T‖ ^ 2 := by
+    rw [norm_sq_eq_tsum, norm_sq_eq_tsum]
+    refine Summable.tsum_le_tsum ?_
+      (heatHkFun (I := I) (M := M) a ht T).weighted_summable T.weighted_summable
     intro i
-    set lam := EigenIdx.lambda (I := I) (M := M) i with hlam_def
-    have hlam_nn : 0 ≤ lam := EigenIdx.lambda_nonneg (I := I) (M := M) i
-    have hwa_nn : 0 ≤ scalarSobolevWeight (I := I) (M := M) i a :=
-      scalarSobolevWeight_nonneg (I := I) (M := M) i a
-    have h_exp_le_one :
-        Real.exp (-lam * t) ≤ 1 := by
-      rw [Real.exp_le_one_iff]
-      have : 0 ≤ lam * t := mul_nonneg hlam_nn ht.le
-      nlinarith
-    have h_exp_nn : 0 ≤ Real.exp (-lam * t) := (Real.exp_pos _).le
-    have h_sq_le : (Real.exp (-lam * t) * T.coeff i) ^ 2 ≤ (T.coeff i) ^ 2 := by
-      have h_exp_sq_le : (Real.exp (-lam * t)) ^ 2 ≤ 1 := by
-        nlinarith [h_exp_le_one, h_exp_nn]
-      have hc2 : 0 ≤ (T.coeff i) ^ 2 := sq_nonneg _
-      calc
-        (Real.exp (-lam * t) * T.coeff i) ^ 2
-            = (Real.exp (-lam * t)) ^ 2 * (T.coeff i) ^ 2 := by ring
-        _ ≤ 1 * (T.coeff i) ^ 2 :=
-              mul_le_mul_of_nonneg_right h_exp_sq_le hc2
-        _ = (T.coeff i) ^ 2 := one_mul _
-    exact mul_le_mul_of_nonneg_left h_sq_le hwa_nn
-  have h_summ_heat :
-      Summable (fun i : EigenIdx (I := I) (M := M) g =>
-        scalarSobolevWeight (I := I) (M := M) i a *
-          (Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) *
-            T.coeff i) ^ 2) :=
-    heatHk_weighted_summable (I := I) (M := M) a ht T
-  have h_tsum_le :
-      ∑' i, scalarSobolevWeight (I := I) (M := M) i a *
-          (Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) *
-            T.coeff i) ^ 2 ≤
-        ∑' i, scalarSobolevWeight (I := I) (M := M) i a * (T.coeff i) ^ 2 :=
-    Summable.tsum_le_tsum h_term_le h_summ_heat T.weighted_summable
-  have h_sq_le : ‖heatHkFun (I := I) (M := M) a ht T‖ ^ 2 ≤ ‖T‖ ^ 2 := by
-    rw [h_a_sq_heat, h_a_sq]
-    exact h_tsum_le
-  have h1 : 0 ≤ ‖heatHkFun (I := I) (M := M) a ht T‖ := norm_nonneg _
-  have h2 : 0 ≤ ‖T‖ := norm_nonneg T
-  nlinarith [h_sq_le, h1, h2]
+    exact scalar_bound (scalarSobolevWeight (I := I) (M := M) i a)
+      (-(EigenIdx.lambda (I := I) (M := M) i) * t) (T.coeff i)
+      (scalarSobolevWeight_nonneg (I := I) (M := M) i a)
+      (mul_nonpos_of_nonpos_of_nonneg
+        (neg_nonpos.mpr (EigenIdx.lambda_nonneg (I := I) (M := M) i)) ht.le)
+  exact (sq_le_sq₀ (norm_nonneg _) (norm_nonneg T)).mp h_sq
 
 end ScalarHs
 

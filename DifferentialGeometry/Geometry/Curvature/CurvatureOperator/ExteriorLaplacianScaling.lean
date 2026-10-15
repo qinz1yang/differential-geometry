@@ -148,6 +148,7 @@ private theorem metric_curvature_selfAdjoint_laplacian_scaled
       (F := Fin (exteriorSelfAdjoint (I := I) (F := F) (V := V)).rank → ℝ)
       (V := fun y => (exteriorSelfAdjoint (I := I) (F := F) (V := V)).fiber y)
       g ((D.exteriorPower 2).selfAdjoint (hD.exteriorPower 2)) R x := by
+  intro hι₁ hκ₁ D C hD hC R Q
   let T := fun y => (metricRm04At g y).compContinuousLinearMap
     (fun _ => (ι y).toContinuousLinearMap)
   let hT : ∀ y, IsAlgCurvForm (fun a b c d => T y ![a,b,c,d]) := fun y =>
@@ -171,8 +172,8 @@ private theorem metric_curvature_selfAdjoint_laplacian_scaled
         (κ y).toContinuousLinearMap) = c⁻¹ • A y := by
     simp only [hmap]
     exact traceNormalizedCurvatureSelfAdjoint_scaleMetric_pullback c hc g y (ι y).toContinuousLinearMap
-  dsimp only
-  simp only [hR]
+  have hQ : Q = fun y => c⁻¹ • A y := funext hR
+  rw [hQ]
   exact hscaled
 
 omit [∀ y, FiniteDimensional ℝ (V y)] in
@@ -227,6 +228,7 @@ theorem traceNormalizedCurvatureSelfAdjoint_pullback_laplacian_scaleMetric
       (V := fun y => P.fiber y)
       g ((D.exteriorPower 2).selfAdjoint (hD.exteriorPower 2)) R x := by
   let : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
+  intro P hι₁ hκ₁ D C hD hC R Q
   have hκ : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
       (fun x => TotalSpace.mk' (F →L[ℝ] E) x (κ x).toContinuousLinearMap) :=
     (hι.const_smul_section (a := (Real.sqrt c)⁻¹)).congr (fun y => by

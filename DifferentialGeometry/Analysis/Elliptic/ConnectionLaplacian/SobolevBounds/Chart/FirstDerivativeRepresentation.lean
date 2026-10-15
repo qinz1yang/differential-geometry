@@ -1100,16 +1100,14 @@ theorem chartTargetPouWeightedL2NormSq_fderiv_repr_le_sum_chartComp_bounds
   classical
   obtain ⟨K_pou, hK_pou_nn, hK_pou_bound⟩ :=
     exists_pou_symm_fderiv_uniform_bound (I := I) (M := M) α
-  set Bnorm : ℝ := tensorChartBasisNormConstant (E := E) r s with hBnorm_def
-  have hBnorm_nn : 0 ≤ Bnorm := tensorChartBasisNormConstant_nonneg (E := E) r s
-  set NtoE : ℝ := ‖(toEuclidean (E := E) : E →L[ℝ] EuclN)‖ with hNtoE_def
-  have hNtoE_nn : 0 ≤ NtoE := norm_nonneg _
-  set N : ℝ := ((Finset.univ : Finset
+  let Bnorm : ℝ := tensorChartBasisNormConstant (E := E) r s
+  let NtoE : ℝ := ‖(toEuclidean (E := E) : E →L[ℝ] EuclN)‖
+  let N : ℝ := ((Finset.univ : Finset
       ((Fin r → Fin (Module.finrank ℝ E)) ×
-        (Fin s → Fin (Module.finrank ℝ E)))).card : ℝ) with hN_def
+        (Fin s → Fin (Module.finrank ℝ E)))).card : ℝ)
   have hN_nn : 0 ≤ N := Nat.cast_nonneg _
-  set C1 : ℝ := 2 * N * Bnorm ^ 2 * NtoE ^ 2 with hC1_def
-  set C2 : ℝ := 2 * N * Bnorm ^ 2 * K_pou ^ 2 with hC2_def
+  let C1 : ℝ := 2 * N * Bnorm ^ 2 * NtoE ^ 2
+  let C2 : ℝ := 2 * N * Bnorm ^ 2 * K_pou ^ 2
   have hC1_nn : 0 ≤ C1 := by
     refine mul_nonneg (mul_nonneg (mul_nonneg ?_ hN_nn) (sq_nonneg _)) (sq_nonneg _)
     exact by norm_num
@@ -1118,27 +1116,25 @@ theorem chartTargetPouWeightedL2NormSq_fderiv_repr_le_sum_chartComp_bounds
     exact by norm_num
   refine ⟨C1 + C2, add_nonneg hC1_nn hC2_nn, ?_⟩
   intro T
-  set sym : EuclN → M := fun y : EuclN =>
-    (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hsym_def
-  set lhsIntegrand : EuclN → ℝ≥0∞ := fun y : EuclN =>
+  let sym : EuclN → M := fun y : EuclN =>
+    (extChartAt I α).symm ((toEuclidean (E := E)).symm y)
+  let lhsIntegrand : EuclN → ℝ≥0∞ := fun y : EuclN =>
     ENNReal.ofReal (((chartAtlasPOU I M α : M → ℝ) (sym y)) ^ 2) *
       ENNReal.ofReal
         (‖fderiv ℝ
             (tensorRSChartESectionRepr (I := I) r s α
                 (fun z : M => T.toSection z) ∘ (extChartAt I α).symm)
-            ((toEuclidean (E := E)).symm y)‖ ^ 2) with hlhs_def
-  set fIntegrand : (Fin r → Fin (Module.finrank ℝ E)) →
+            ((toEuclidean (E := E)).symm y)‖ ^ 2)
+  let fIntegrand : (Fin r → Fin (Module.finrank ℝ E)) →
       (Fin s → Fin (Module.finrank ℝ E)) → EuclN → ℝ≥0∞ :=
     fun Idx Jdx y =>
       ENNReal.ofReal
         (‖fderiv ℝ (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx) y‖ ^ 2)
-    with hfInt_def
-  set rIntegrand : (Fin r → Fin (Module.finrank ℝ E)) →
+  let rIntegrand : (Fin r → Fin (Module.finrank ℝ E)) →
       (Fin s → Fin (Module.finrank ℝ E)) → EuclN → ℝ≥0∞ :=
     fun Idx Jdx y =>
       ENNReal.ofReal
         ((tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx (sym y)) ^ 2)
-    with hrInt_def
   have h_pt : ∀ y ∈ chartTargetEuclid (I := I) (M := M) α,
       lhsIntegrand y ≤ ENNReal.ofReal C1 *
         (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
@@ -1149,11 +1145,9 @@ theorem chartTargetPouWeightedL2NormSq_fderiv_repr_le_sum_chartComp_bounds
           ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
             rIntegrand Idx Jdx y) := by
     intro y hy
-    simpa only [hlhs_def, hfInt_def, hrInt_def, hsym_def] using
-      chartTarget_pouWeighted_fderiv_repr_pointwise
-        (I := I) (M := M) g r s T α K_pou C1 C2 hK_pou_nn hK_pou_bound
-          (by simp only [hC1_def, hN_def, hBnorm_def, hNtoE_def])
-          (by simp only [hC2_def, hN_def, hBnorm_def]) y hy
+    exact chartTarget_pouWeighted_fderiv_repr_pointwise
+      (I := I) (M := M) g r s T α K_pou C1 C2 hK_pou_nn hK_pou_bound
+      rfl rfl y hy
   have h_chartTarget_meas : MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
     DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_measurableSet
       (I := I) (M := M) α
@@ -1178,9 +1172,8 @@ theorem chartTargetPouWeightedL2NormSq_fderiv_repr_le_sum_chartComp_bounds
     exact (fderiv_tensorChartComp_sq_ofReal_measurable
       (I := I) (M := M) g r s T α Idx Jdx).aemeasurable
   · intro Idx Jdx
-    simpa only [hrInt_def, hsym_def] using
-      raw_sym_sq_ofReal_aeMeasurable_restrict
-        (I := I) (M := M) g r s T α Idx Jdx
+    exact raw_sym_sq_ofReal_aeMeasurable_restrict
+      (I := I) (M := M) g r s T α Idx Jdx
   · exact (ae_restrict_mem h_chartTarget_meas).mono (fun y hy => h_pt y hy)
   · intro Idx Jdx
     exact chartTarget_fderiv_sq_lintegral_le_wkpNorm

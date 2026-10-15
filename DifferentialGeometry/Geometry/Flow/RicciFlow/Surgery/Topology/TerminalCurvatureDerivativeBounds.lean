@@ -364,7 +364,7 @@ theorem exists_uniform_terminal_closedBall_curvature_derivative_bound
       hfixed hlower (fun k hk hkl => hδ k ((hf.trans j.castSucc_lt_succ.le).trans hk) hkl)
       (fun k hk hkl => hderiv k ((hf.trans j.castSucc_lt_succ.le).trans hk) hkl)
       hfinal (hage.le.trans hηθ) u z A hbirth Q 4 (a + r) a hQpos (by norm_num)
-      hcapscale.le (by linarith) ha x hnear (by norm_num; nlinarith [hreserve])
+      hcapscale.le (add_nonneg ha hr.le) ha x hnear (by norm_num; nlinarith only [hreserve])
     intro y hy m hmN
     exact (hwhole y hy m hmN).2.trans (le_max_right _ _)
 

@@ -592,28 +592,25 @@ theorem integral_nirenberg_flux_lower_bound_local
   have hE : (∫ x, (η x)^2 * ∑ i, (diffQuot k s (g i) x)^2) = ∑ i, En₀ i := by
     simp_rw [Finset.mul_sum]
     rw [integral_finsetSum]
-    · apply Finset.sum_congr rfl; intro i _
-      apply integral_congr_ae; filter_upwards with x; ring
+    · simp only [En₀, mul_pow]
     · intro i _
-      exact ((memLp_cutoff_mul_diffQuot_local hΩ (hg i) hη.continuous hηc k s hηs).integrable_sq).congr
-        (Filter.Eventually.of_forall fun x => by dsimp [En₀]; ring)
+      simpa only [mul_pow] using
+        (memLp_cutoff_mul_diffQuot_local hΩ (hg i) hη.continuous hηc k s hηs).integrable_sq
   have hP : lam * ∑ i, En₀ i ≤ ∑ i, ∑ j, P₀ i j := by
     have hi := integral_shifted_principal_ge_local hΩ hg hη.continuous hηc hA hcoer k s hηs
     rwa [hE] at hi
   have hF (i j') : |F₀ i j' - P₀ i j'| ≤
       ε * (En₀ i + En₀ j') + ((4 * ε)⁻¹ * L^2 + L^4) * G₀ i + (ε⁻¹ * L^4 + 1) * W := by
-    have hi := abs_integral_nirenberg_flux_sub_principal_le_local hΩ hu (hg i) (hg j')
+    rw [mul_add ε (En₀ i) (En₀ j')]
+    exact abs_integral_nirenberg_flux_sub_principal_le_local hΩ hu (hg i) (hg j')
       (hA i j') hη hηc k j' s hηs hε
       (fun x hx => (hAL i j' x hx).1) (fun x hx => (hAL i j' x hx).2) hηb (hηd j')
-    simpa [F₀, P₀, En₀, G₀, W, mul_add, add_mul] using hi
   have hQ (i j') : |Q₀ i j'| ≤ ε * En₀ i + L^2/2 * G₀ i + ((4 * ε)⁻¹ * L^2 + 1/2) * W := by
-    have hi := abs_integral_nirenberg_lower_order_flux_le_local hΩ hu (hg i) (hR i j') hη.continuous hηc k s hηs hε
+    exact abs_integral_nirenberg_lower_order_flux_le_local hΩ hu (hg i) (hR i j') hη.continuous hηc k s hηs hε
       (fun x hx => (hRL i j' x hx).1) (fun x hx => (hRL i j' x hx).2) hηb
-    simpa [Q₀, En₀, G₀, W] using hi
   have hB' (i) : |B₀ i| ≤ ε * En₀ i + L^2/2 * G₀ i + ((4 * ε)⁻¹ * L^2 + 1/2) * W := by
-    have hi := abs_integral_nirenberg_lower_order_flux_le_local hΩ hu (hg i) (hB i) hη.continuous hηc k s hηs hε
+    exact abs_integral_nirenberg_lower_order_flux_le_local hΩ hu (hg i) (hB i) hη.continuous hηc k s hηs hε
       (fun x hx => (hBL i x hx).1) (fun x hx => (hBL i x hx).2) hηb
-    simpa [B₀, En₀, G₀, W] using hi
   have hr : -|a| * W ≤ r := by
     have hi := integral_cutoff_diffQuot_sq_le_restrict hΩ hu hη.continuous hηc hηb k s hηs
     have h1 := mul_le_mul_of_nonneg_right (neg_abs_le a) hi.1
@@ -625,7 +622,7 @@ theorem integral_nirenberg_flux_lower_bound_local
     (fun i => integral_nonneg (fun x => sq_nonneg _)) (integral_nonneg (fun x => sq_nonneg _))
   simp only [Fintype.card_fin] at hi
   have hbound := (hi hP hF hQ hB' hr).2
-  simpa only [En₀, G₀, W, P₀, F₀, Q₀, B₀, r, Cg, Cw, ε, C, Finset.sum_add_distrib] using hbound
+  simpa only [Finset.sum_add_distrib] using hbound
 
 end DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
 

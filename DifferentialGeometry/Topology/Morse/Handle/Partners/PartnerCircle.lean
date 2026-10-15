@@ -1226,9 +1226,10 @@ theorem exists_loop_of_level_arc [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : Mors
       v ≠ 0 := by
     refine hJT (D₂.chart p hp).hk (D.chart p hp).hk hkeq ?_
     obtain ⟨v, hv, hv0⟩ := hJ
-    have hin : HasDerivAt (fun s : ℝ => s / 4) (1 / 4) 0 := (hasDerivAt_id 0).div_const 4
-    exact ⟨(1 / 4 : ℝ) • v, hv.scomp_of_eq 0 hin (by norm_num),
-      smul_ne_zero (by norm_num) hv0⟩
+    have hin : HasDerivAt (fun s : ℝ => s / 4) (1 / 4) 0 :=
+      (hasDerivAt_id (0 : ℝ)).div_const (4 : ℝ)
+    exact ⟨(1 / 4 : ℝ) • v, hv.scomp_of_eq (0 : ℝ) hin (zero_div (4 : ℝ)).symm,
+      smul_ne_zero (div_ne_zero one_ne_zero (by norm_num : (4 : ℝ) ≠ 0)) hv0⟩
   have hy₂ : ∀ s ∈ Icc (-1 : ℝ) 1, morseNorm n (y (s / 4)) < D₂.rm p hp := by
     intro s hs
     rw [hrm₂]

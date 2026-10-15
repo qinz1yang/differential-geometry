@@ -232,6 +232,13 @@ theorem complete_noncompact_three_shrinker_universal_cover_fibres_of_classificat
             q = p ∨ q = (-p.1, -p.2))) := by
   have sphereManifold : IsManifold (𝓡 2) ∞ SphereTwo := inferInstance
   have cylinderManifold : IsManifold CylinderI ∞ Cylinder := inferInstance
+  have sphereManifoldOne : IsManifold (𝓡 2) 1 SphereTwo :=
+    IsManifold.of_le (n := ∞) (by decide)
+  have cylinderManifoldOne : IsManifold CylinderI 1 Cylinder :=
+    IsManifold.of_le (n := ∞) (by decide)
+  have coverManifold : IsManifold I ∞ (UniversalCover M) := inferInstance
+  have coverManifoldOne : IsManifold I 1 (UniversalCover M) :=
+    IsManifold.of_le (n := ∞) (by decide)
   obtain ⟨C, Psi, hmetric, hpotential⟩ := hclass
   have hspos : 0 < Real.sqrt sigma := Real.sqrt_pos.mpr hsigma
   have hsne : Real.sqrt sigma ≠ 0 := ne_of_gt hspos
@@ -289,10 +296,14 @@ theorem complete_noncompact_three_shrinker_universal_cover_fibres_of_classificat
     have hcoef2 : sigma * (Real.sqrt sigma)⁻¹ ^ 2 = 1 := by
       rw [inv_pow, Real.sq_sqrt hsigma.le]
       field_simp
-    dsimp only [down, lineScale] at h
+    change localPullMetric (scaleMetric sigma hsigma g) cover hcoverld =
+      scaleMetric sigma hsigma
+        (Diffeomorph.pullbackMetricCross
+          ((scaleMetric (2 / sigma) (by positivity) (gS)).prod
+            (euclideanMetric (E := ℝ)))
+          (lineScale ((Real.sqrt sigma)⁻¹) hsneinv)) at h
     rw [Diffeomorph.pullbackMetricCross_eq_pullbackMetric,
-      Diffeomorph.pullbackMetric_prodCongr, Diffeomorph.pullbackMetric_refl,
-      lineMul_pullback_euclidean, scaleMetric_prod, scaleMetric_scaleMetric,
+      lineScale_pullback_prod, scaleMetric_prod, scaleMetric_scaleMetric,
       scaleMetric_scaleMetric] at h
     simp only [hcoef, hcoef2] at h
     rw [scaleMetric_one,

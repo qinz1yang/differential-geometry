@@ -165,6 +165,19 @@ theorem lc88_boundary_collapse_packet_doubleCusp_INST2
   exact ⟨W, hW, g, B, hc, hvol, hder,
     hP T hT hTΛ e he he1 Lmax hLmax δ₀ hδ₀ hδ₀S W g B hvol hder⟩
 
+private theorem extendStandingSequenceConclusion_INST2.{u, v, w, x}
+    {α : Sort u} {β : α → Sort v} {γ : (a : α) → β a → Sort w}
+    {δ : (a : α) → (b : β a) → γ a b → Sort x}
+    {p q r s : (a : α) → (b : β a) → (c : γ a b) → δ a b c → Prop}
+    (h : ∃ (a : α) (b : β a) (c : γ a b) (d : δ a b c),
+      p a b c d ∧ q a b c d ∧ r a b c d)
+    (f : ∀ (a : α) (b : β a) (c : γ a b) (d : δ a b c),
+      q a b c d → r a b c d → s a b c d) :
+    ∃ (a : α) (b : β a) (c : γ a b) (d : δ a b c),
+      p a b c d ∧ q a b c d ∧ r a b c d ∧ s a b c d := by
+  obtain ⟨a, b, c, d, hp, hq, hr⟩ := h
+  exact ⟨a, b, c, d, hp, hq, hr, f a b c d hq hr⟩
+
 /-- **T3B_IDX2 (chapter 14) on an actual standing sequence** (review 54 §4, no counterfactual):
 one derivative-control function `A`, then T3B_IDX2's prefix; for every `0 < δ₀ ≤ δStar` the
 double-cusp sequence (as above) carries T3B_IDX2's whole conclusion (packet, scale, cusp
@@ -434,8 +447,9 @@ theorem lc88_boundary_packets_BFR_doubleCusp_INST2
   refine t14.elim fun Λ' t15 => ?_
   refine ⟨εr, δ', Λ', t15.1, t15.2.1, t15.2.2.1, t15.2.2.2.1, t15.2.2.2.2.1,
     fun T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S => ?_⟩
-  obtain ⟨W, hW, g, B, hc, hvol, hder⟩ := hseq δ₀ hδ₀
-  exact ⟨W, hW, g, B, hc, hvol, hder,
-    t15.2.2.2.2.2 T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S W g B hvol hder⟩
+  refine extendStandingSequenceConclusion_INST2 (hseq δ₀ hδ₀) ?_
+  intro W hW g B hvol hder
+  letI := hW
+  exact t15.2.2.2.2.2 T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S W g B hvol hder
 
 end DifferentialGeometry.Geometry.Collapse

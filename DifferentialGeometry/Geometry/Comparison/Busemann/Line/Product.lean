@@ -347,10 +347,9 @@ theorem busemannProdDiffeomorph_apply
       Topology.Morse.manifoldLevelSetIsManifold J b 0 hbJ hregJ
     (busemannProdDiffeomorph g hEnorm hγ hd hRic e).toEquiv p =
       busemannFlow g hEnorm hγ hd hRic (-p.2) p.1.1 := by
-  exact (congrArg
+  exact congrArg
     (fun f : ({x : M // busemann (I := I) γ x = 0} × ℝ) ≃ M => f p)
-    (busemannProdDiffeomorph_toEquiv g hEnorm hγ hd hRic e)).trans
-      (busemannProdEquiv_apply g hEnorm hγ hd hRic p)
+    (busemannProdDiffeomorph_toEquiv g hEnorm hγ hd hRic e)
 
 end Evaluation
 

@@ -273,8 +273,8 @@ theorem redVolume_fixed_terminal_ball_split
     { toPartialEquiv := Φ.toPartialEquiv
       open_source := Φ.open_source
       open_target := Φ.open_target
-      contMDiffOn_toFun := Φ.contMDiffOn_toFun.of_le (by norm_num)
-      contMDiffOn_invFun := Φ.contMDiffOn_invFun.of_le (by norm_num) }
+      contMDiffOn_toFun := Φ.contMDiffOn_toFun.of_le (by decide)
+      contMDiffOn_invFun := Φ.contMDiffOn_invFun.of_le (by decide) }
   have hΨsource : Ψ.source = U := hsource
   have hΨmap : Set.EqOn Ψ (fun Z : E ↦ lExp S T B.center Z tau) Ψ.source := by
     intro Z hZ
@@ -283,8 +283,8 @@ theorem redVolume_fixed_terminal_ball_split
     rwa [← hΨsource]
   have hUmeas : MeasurableSet U := by rw [← hΨsource]; exact Ψ.open_source.measurableSet
   have hnormMeas : Measurable
-      (fun Z : E ↦ Real.sqrt ((S.base.metric T).inner B.center Z Z)) := by
-    fun_prop
+      (fun Z : E ↦ Real.sqrt ((S.base.metric T).inner B.center Z Z)) :=
+    (((S.base.metric T).inner B.center).continuous.clm_apply continuous_id).sqrt.measurable
   have hAmeas : MeasurableSet A := by
     apply hUmeas.inter
     exact measurableSet_le hnormMeas measurable_const

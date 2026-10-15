@@ -77,6 +77,17 @@ private theorem branch_deck_secondJet_zero
         ((hHrot.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)),
       hDDH, hDDrot, sub_self]
 
+private theorem branch_jet_interpolation_base_eq
+    (c : ℂ) (q r : ℝ × (ℂ →L[ℝ] ℝ)) (t : ℝ) :
+    (1 - t) • ((c, q.1), q.2) + t • ((c, r.1), r.2) =
+      ((c, ((1 - t) • q + t • r).1), ((1 - t) • q + t • r).2) := by
+  apply Prod.ext
+  · apply Prod.ext
+    · change (1 - t) • c + t • c = c
+      rw [← add_smul, sub_add_cancel, one_smul]
+    · rfl
+  · rfl
+
 /-- The actual root coordinate and its original projection graph germs produce
 one whole-ball weak equation for every deck-height difference. The principal
 and lower fields are the literal geometric fields; no PDE or coefficient bound
@@ -196,12 +207,12 @@ theorem chartLeadingPlaneProjection_root_pair_weak_equation
   intro X F c H Q proj dirs Y V G A theta Phi R P T2 Jet J1 J2 J PhiRoot duals
     betaRoot cRoot A1 K bTilde cTilde W hH hH0 hDH hDDH hHess
   have hsrc := hchart a has
-  obtain ⟨_hA0, _hKop, hK0, hKC1, _hDK0, _CK, _hCK,
-      _hAnear, _hKnear, _hphysical⟩ :=
+  have hnormalized :=
     chartLeadingPlaneProjection_normalized_conductivity
       g hsrc hb hnull hprojN hunit L hL c hm hH hH0 hDH hHess
-  change K 0 = 1 at hK0
-  change ContDiffAt ℝ 1 K 0 at hKC1
+  have hK0 : K 0 = 1 := hnormalized.2.2.1
+  have hKC1 : ContDiffAt ℝ 1 K 0 := hnormalized.2.2.2.1
+  clear hnormalized
   obtain ⟨rS, hrS, hstructure⟩ :=
     chartLeadingPlaneProjection_normalized_conductivity_structure
       g hsrc hb hnull hprojN hunit L hL c hm hH hH0 hDH hHess
@@ -219,13 +230,9 @@ theorem chartLeadingPlaneProjection_root_pair_weak_equation
     have hh := (hw ζ hζ t ht).1.1
     have hJeq : (1 - t) • ((P (ζ * w), H (ζ * w)), R (ζ * w)) +
         t • ((P w, H w), R w) = ((P w, (J ζ w t).1), (J ζ w t).2) := by
-      apply Prod.ext
-      · apply Prod.ext
-        · change (1 - t) • P (ζ * w) + t • P w = P w
-          have hP : P (ζ * w) = P w := hPζ ζ hζ w
-          rw [hP, ← add_smul, sub_add_cancel, one_smul]
-        · rfl
-      · rfl
+      have hP : P (ζ * w) = P w := hPζ ζ hζ w
+      rw [hP]
+      exact branch_jet_interpolation_base_eq (P w) (J2 ζ w) (J1 w) t
     change Y ((1 - t) • ((P (ζ * w), H (ζ * w)), R (ζ * w)) +
       t • ((P w, H w), R w)) ∈ (extChartAt 𝓘(ℝ, E) p).target at hh
     rwa [hJeq] at hh
@@ -233,9 +240,9 @@ theorem chartLeadingPlaneProjection_root_pair_weak_equation
       ContDiffAt ℝ 2 H w ∧ ContDiffAt ℝ 1 K w ∧
       ∀ ζ : ℂ, ζ ^ (m + 1) = 1 → ∀ t ∈ Icc (0 : ℝ) 1,
         Y ((P w, (J ζ w t).1), (J ζ w t).2) ∈ (extChartAt 𝓘(ℝ, E) p).target := by
-    filter_upwards [eRoot.open_target.mem_nhds he0, hH.eventually (by norm_num),
-      hKC1.eventually (by norm_num), hphysical] with w hw hHw hKw hpw
-    exact ⟨hw, hHw, hKw, hpw⟩
+    exact Filter.Eventually.and (eRoot.open_target.mem_nhds he0)
+      (Filter.Eventually.and (hH.eventually (by norm_num))
+        (Filter.Eventually.and (hKC1.eventually (by norm_num)) hphysical))
   obtain ⟨r0, hr0, hrnear⟩ := Metric.mem_nhds_iff.mp hnear
   let ε := min r0 (min rL rS)
   have hε : 0 < ε := lt_min hr0 (lt_min hrL hrS)
@@ -250,14 +257,12 @@ theorem chartLeadingPlaneProjection_root_pair_weak_equation
     fun w hw => (hnear' w hw).2.1.contDiffWithinAt
   have hKball : ContDiffOn ℝ 1 K (ball (0 : ℂ) ε) :=
     fun w hw => (hnear' w hw).2.2.1.contDiffWithinAt
-  have hKentry (i j : Fin 2) : ContDiffOn ℝ 1 (fun w => K w i j) (ball (0 : ℂ) ε) :=
-    (contDiffOn_pi.mp ((contDiffOn_pi.mp hKball) i)) j
   refine ⟨ε, C, hε, ((min_le_right _ _).trans (min_le_left _ _)).trans hrL1, hC,
     (fun w hw => (hnear' w hw).1), hK0, hKball, ?_, ?_⟩
   · intro w hw
     exact (hstructure w (hεS hw)).2.2
   · intro ζ hζ
-    have hζnorm : ‖ζ‖ = 1 := Complex.norm_eq_one_of_pow_eq_one hζ (by omega)
+    have hζnorm : ‖ζ‖ = 1 := Complex.norm_eq_one_of_pow_eq_one hζ (Nat.succ_ne_zero m)
     have hrot (w : ℂ) (hw : w ∈ ball (0 : ℂ) ε) : ζ * w ∈ ball (0 : ℂ) ε := by
       simpa only [mem_ball, dist_zero_right, norm_mul, hζnorm, one_mul] using hw
     have hWball : ContDiffOn ℝ 2 (W ζ) (ball (0 : ℂ) ε) :=
@@ -266,31 +271,39 @@ theorem chartLeadingPlaneProjection_root_pair_weak_equation
     obtain ⟨hDW0, hDDW0⟩ := branch_deck_secondJet_zero hH hDH hDDH ζ
     change fderiv ℝ (W ζ) 0 = 0 at hDW0
     change fderiv ℝ (fderiv ℝ (W ζ)) 0 = 0 at hDDW0
-    have hpde (w : ℂ) (hw : w ∈ ball (0 : ℂ) ε) :
+    have hpdeAway (w : ℂ) (hw : w ∈ ball (0 : ℂ) ε) (hw0 : w ≠ 0) :
         Analysis.planarScalarOperator K
           (fun v => ![(bTilde ζ v).re, (bTilde ζ v).im]) (cTilde ζ) (W ζ) w = 0 := by
-      by_cases hw0 : w = 0
-      · subst w
-        simp [Analysis.planarScalarOperator, hW0, hDW0, hDDW0]
       have hwtarget := (hnear' w hw).1
       have hζwtarget := (hnear' (ζ * w) (hrot w hw)).1
       have hζ0 : ζ ≠ 0 := by intro h; simp [h] at hζ
       obtain ⟨e₁, hw₁, hs₁, he₁, hei₁⟩ := hgraphs w hwtarget hw0
       obtain ⟨e₂, hw₂, hs₂, he₂, hei₂⟩ :=
         hgraphs (ζ * w) hζwtarget (mul_ne_zero hζ0 hw0)
-      exact chartLeadingPlaneProjection_root_pair_height_difference
+      have hpair := chartLeadingPlaneProjection_root_pair_height_difference
         g hs hU hconformal htension hchart N hunit hprojN hsplit L hL hm
         eRoot e₁ e₂ hs₁ hs₂ he₁ he₂ hei₁ hei₂ hpower
         ζ w hζ hw0 hwtarget hζwtarget hw₁ hw₂ ((hnear' w hw).2.2.2 ζ hζ)
+      exact hpair
     have hlowerBall (w : ℂ) (hw : w ∈ ball (0 : ℂ) ε) :
         ‖bTilde ζ w‖ ≤ C * ‖w‖ ∧ ‖cTilde ζ w‖ ≤ C * ‖w‖ ^ m :=
       ⟨((hlower ζ hζ).2.2 w (hεL hw)).2.1,
         ((hlower ζ hζ).2.2 w (hεL hw)).2.2⟩
-    clear_value K bTilde cTilde W
+    clear_value K bTilde cTilde W H
+    have hKentry (i j : Fin 2) : ContDiffOn ℝ 1 (fun w => K w i j) (ball (0 : ℂ) ε) :=
+      (contDiffOn_pi.mp ((contDiffOn_pi.mp hKball) i)) j
+    have hpde (w : ℂ) (hw : w ∈ ball (0 : ℂ) ε) :
+        Analysis.planarScalarOperator K
+          (fun v => ![(bTilde ζ v).re, (bTilde ζ v).im]) (cTilde ζ) (W ζ) w = 0 := by
+      by_cases hw0 : w = 0
+      · subst w
+        simp [Analysis.planarScalarOperator, hW0, hDW0, hDDW0]
+      exact hpdeAway w hw hw0
     refine ⟨hW0, hDW0, hDDW0, hWball, hlowerBall, hpde, ?_⟩
-    · intro φ hφ hφc hφs
-      exact Analysis.planarScalarOperator_zero_weak_divergence isOpen_ball K
-        (fun v => ![(bTilde ζ v).re, (bTilde ζ v).im]) (cTilde ζ)
-        hKentry hWball hpde φ hφ hφc hφs
+    intro φ hφ hφc hφs
+    have hweak := Analysis.planarScalarOperator_zero_weak_divergence isOpen_ball K
+      (fun v => ![(bTilde ζ v).re, (bTilde ζ v).im]) (cTilde ζ)
+      hKentry hWball hpde φ hφ hφc hφs
+    exact hweak
 
 end DifferentialGeometry.Geometry

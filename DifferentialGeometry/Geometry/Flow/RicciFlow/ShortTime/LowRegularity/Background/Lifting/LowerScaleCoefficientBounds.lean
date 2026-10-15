@@ -466,14 +466,10 @@ theorem exists_lieCorrectionZeroInsertion_backgroundDifference_covariantJetNormS
   let SD : SmoothCcTensor g₀ 1 1 :=
     slotInsertEndoCc (I := I) (M := M) g₀ 0
       (endoDiffSection (I := I) (M := M) g₀ g₁ gB)
-  have hraise_sub :
-      cometricRaiseSlot0Field (I := I) (M := M) g₀ 0
-          (deTurckVectorFieldCovariantDerivativeLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g₀ -
-            deTurckVectorFieldCovariantDerivativeLoweredConnectionDifference (I := I) (M := M) g₀ g₁ gB) =
-        cometricRaiseSlot0Field (I := I) (M := M) g₀ 0
-            (deTurckVectorFieldCovariantDerivativeLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g₀) -
-          cometricRaiseSlot0Field (I := I) (M := M) g₀ 0
-            (deTurckVectorFieldCovariantDerivativeLoweredConnectionDifference (I := I) (M := M) g₀ g₁ gB) := by
+  have hraise_sub (W Z : SmoothCcTensor g₀ 0 2) :
+      cometricRaiseSlot0Field (I := I) (M := M) g₀ 0 (W - Z) =
+        cometricRaiseSlot0Field (I := I) (M := M) g₀ 0 W -
+          cometricRaiseSlot0Field (I := I) (M := M) g₀ 0 Z := by
     apply SmoothCcTensor.ext
     apply ContMDiffSection.ext
     intro x
@@ -489,7 +485,12 @@ theorem exists_lieCorrectionZeroInsertion_backgroundDifference_covariantJetNormS
       SD = cometricRaiseSlot0Field (I := I) (M := M) g₀ 0 AD := by
     dsimp only [SD, AD, endoDiffSection]
     rw [slotInsertEndoCc_sub, connectionDifferenceDeTurckVectorFieldInsert_eq_cometricRaise,
-      connectionDifferenceDeTurckVectorFieldInsert_eq_cometricRaise, ← hraise_sub]
+      connectionDifferenceDeTurckVectorFieldInsert_eq_cometricRaise,
+      ← hraise_sub
+        (deTurckVectorFieldCovariantDerivativeLoweredConnectionDifference
+          (I := I) (M := M) g₀ g₁ g₀)
+        (deTurckVectorFieldCovariantDerivativeLoweredConnectionDifference
+          (I := I) (M := M) g₀ g₁ gB)]
   have hSD : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 1 1 i SD‖ ^ 2) ≤ BA ^ 2 := by
     rw [hSDform]

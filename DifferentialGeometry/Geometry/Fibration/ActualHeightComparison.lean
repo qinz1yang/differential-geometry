@@ -171,94 +171,96 @@ theorem EdgeFamily.collar_height_KA5
           intrinsicGeodesic gR hnR y (R • w₀) (dist y z) = z) →
         |ρ p * mvfderiv 𝓘(ℝ, E3) (fun x => F.smoothing x / ρ x) y w₀ -
           ρ p / dist y z * (hh z - hh y)| < γc := by
-  have hd : (ρ j)⁻¹ * dist p j < 100 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 (hρ j) hp
-  have hc := F.chart_center j hj
-  have hrj := hρ j
-  have hrp := hρ p
-  let Fs := F.smoothing
-  have hq : ∀ y, Fs y / ρ j / (ρ y / ρ j) = Fs y / ρ y := fun y => by
-    have := hρ y
-    field_simp
-  have hqf : (fun y => Fs y / ρ j / (ρ y / ρ j)) = fun y => Fs y / ρ y := funext hq
-  have hmetq := MetricSpace.rescale_inv_ratio mX hrj hrp
-  unfold EdgeFamily.coord at hcoord
-  rw [dite_eq_left hj] at hcoord
-  have hWall : ∀ (y : X) (w₀ : TangentSpace 𝓘(ℝ, E3) y), g.inner y w₀ w₀ = 1 →
-      (scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hrj) 2) g).inner y (ρ j • w₀)
-        (ρ j • w₀) = 1 := fun y w₀ hw₀ => by
-    rw [scaleMetric_inner, gInner_smul_self, hw₀]
-    field_simp
-  have hlinall : ∀ (y : X) (w₀ : TangentSpace 𝓘(ℝ, E3) y),
-      mvfderiv 𝓘(ℝ, E3) (fun z => Fs z / ρ j / (ρ z / ρ j)) y (ρ j • w₀) =
-        ρ j * mvfderiv 𝓘(ℝ, E3) (fun z => Fs z / ρ j / (ρ z / ρ j)) y w₀ := fun y w₀ => by
-    rw [map_smul, smul_eq_mul]
-  have e1all : ∀ a : ℝ, ρ p / ρ j * (ρ j * a) = ρ p * a := fun a => by field_simp
-  have e2all : ∀ d : ℝ, ((ρ j)⁻¹ * d / (ρ p / ρ j))⁻¹ = ρ p / d := fun d => by
-    by_cases hd0 : d = 0
-    · simp [hd0]
-    · field_simp
-  let C := F.chart j hj
-  let hMc : CompleteSpace X := complete_of_compact
-  let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-  let bR := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-  let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-  let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
-    radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-  let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
-  have hc' : C.center = j := hc
-  have hmem : p ∈ ball C.center (100 * Δ) := by
-    rw [hc']
-    exact hd
-  have hcoord' : |C.coord p| ≤ 10 * Δ := hcoord
-  have h1' : Δ / 10 ≤ Fs p / ρ j / (ρ p / ρ j) := by rw [hq]; exact h1
-  have h2' : Fs p / ρ j / (ρ p / ρ j) ≤ 10 * Δ := by rw [hq]; exact h2
-  obtain ⟨hqq, ⟨Φ, hΦ⟩, hJsm, -, -, -, -, htest⟩ := C.collar p hmem hcoord' h1' h2'
-  refine ⟨fun z => (@planeComparisonMap X mR C.Qn C.center p Δ (ρ p / ρ j) z).snd, ?_, ?_⟩
-  · let Φs := @KleinerLottApprox.mapTargetIsometryAt X _ _
-      ((mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)).rescale (ρ p / ρ j)⁻¹ (inv_pos.mpr (div_pos hrp hrj)))
-      _ _ _ _ _ Φ planeSwap_KA5 (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) rfl
-    obtain ⟨φ', hφ'⟩ := exists_finOne_split_KA3 Φs
-    obtain ⟨φ'', hφ''⟩ := exists_kla_transport_KA3 hmetq φ'
-    refine ⟨φ'', fun z => ?_⟩
-    rw [hφ'' z, hφ' z]
-    congr 1
-    change (@KleinerLottApprox.toFun X _
-      ((mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)).rescale (ρ p / ρ j)⁻¹ (inv_pos.mpr (div_pos hrp hrj)))
-      _ _ _ _ Φ z).snd = _
-    rw [hΦ z]
-  · intro y hy z hz hsep w₀ hw₀ hgeo
-    have hy1 : @dist X mX.toDist y p < 100 * ρ p := hy
-    have hz1 : @dist X mX.toDist z p < 100 * ρ p / γc := hz
-    have hy' : y ∈ ball p (100 * (ρ p / ρ j)) := by
-      change (ρ j)⁻¹ * @dist X mX.toDist y p < 100 * (ρ p / ρ j)
-      rw [inv_mul_lt_iff₀ hrj]
+  as_aux_lemma =>
+    have hd : (ρ j)⁻¹ * dist p j < 100 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 (hρ j) hp
+    have hc := F.chart_center j hj
+    have hrj := hρ j
+    have hrp := hρ p
+    let Fs := F.smoothing
+    have hq : ∀ y, Fs y / ρ j / (ρ y / ρ j) = Fs y / ρ y := fun y => by
+      have := hρ y
       field_simp
-      linarith
-    have hy300 : y ∈ ball p (300 * (ρ p / ρ j)) := by
-      change (ρ j)⁻¹ * @dist X mX.toDist y p < 300 * (ρ p / ρ j)
-      rw [inv_mul_lt_iff₀ hrj]
+    have hqf : (fun y => Fs y / ρ j / (ρ y / ρ j)) = fun y => Fs y / ρ y := funext hq
+    have hmetq := MetricSpace.rescale_inv_ratio mX hrj hrp
+    unfold EdgeFamily.coord at hcoord
+    rw [dite_eq_left hj] at hcoord
+    have hWall : ∀ (y : X) (w₀ : TangentSpace 𝓘(ℝ, E3) y), g.inner y w₀ w₀ = 1 →
+        (scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hrj) 2) g).inner y (ρ j • w₀)
+          (ρ j • w₀) = 1 := fun y w₀ hw₀ => by
+      rw [scaleMetric_inner, gInner_smul_self, hw₀]
       field_simp
-      linarith
-    have hz' : z ∈ ball p (100 * (ρ p / ρ j) / γc) := by
-      change (ρ j)⁻¹ * @dist X mX.toDist z p < 100 * (ρ p / ρ j) / γc
-      have e : 100 * (ρ p / ρ j) / γc = (ρ j)⁻¹ * (100 * ρ p / γc) := by ring
-      rw [e]
-      exact mul_lt_mul_of_pos_left hz1 (inv_pos.mpr hrj)
-    have hsep' : ρ p / ρ j < (ρ j)⁻¹ * @dist X mX.toDist y z := by
-      have e : ρ p / ρ j = (ρ j)⁻¹ * ρ p := by ring
-      rw [e]
-      exact mul_lt_mul_of_pos_left hsep (inv_pos.mpr hrj)
-    have hT := htest y hy' z hz' hsep' (ρ j • w₀) (hWall y w₀ hw₀) (hgeo (ρ j) hrj)
-    have hJd := (hJsm.contMDiffAt (isOpen_ball.mem_nhds hy300)).mdifferentiableAt (by simp)
-    have h1c := lt_of_le_of_lt (abs_euclid_one_sub_le_KA2 _ _) hT
-    rw [PiLp.smul_apply, PiLp.smul_apply, PiLp.sub_apply, planeReferenceIsometry_apply_one,
-      planeReferenceIsometry_apply_one, smul_eq_mul, smul_eq_mul,
-      mvfderiv_edgeRef_one_KA5 hJd, hlinall y w₀, hqf] at h1c
-    have hdist : @dist X mR.toDist y z = (ρ j)⁻¹ * @dist X mX.toDist y z := rfl
-    rw [hdist] at h1c
-    rw [e1all, e2all] at h1c
-    exact h1c
+    have hlinall : ∀ (y : X) (w₀ : TangentSpace 𝓘(ℝ, E3) y),
+        mvfderiv 𝓘(ℝ, E3) (fun z => Fs z / ρ j / (ρ z / ρ j)) y (ρ j • w₀) =
+          ρ j * mvfderiv 𝓘(ℝ, E3) (fun z => Fs z / ρ j / (ρ z / ρ j)) y w₀ := fun y w₀ => by
+      rw [map_smul, smul_eq_mul]
+    have e1all : ∀ a : ℝ, ρ p / ρ j * (ρ j * a) = ρ p * a := fun a => by field_simp
+    have e2all : ∀ d : ℝ, ((ρ j)⁻¹ * d / (ρ p / ρ j))⁻¹ = ρ p / d := fun d => by
+      by_cases hd0 : d = 0
+      · simp [hd0]
+      · field_simp
+    let C := F.chart j hj
+    let hMc : CompleteSpace X := complete_of_compact
+    let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
+    let bR := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
+    let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
+      radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
+    let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
+      radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
+    let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
+    have hc' : C.center = j := hc
+    have hmem : p ∈ ball C.center (100 * Δ) := by
+      rw [hc']
+      exact hd
+    have hcoord' : |C.coord p| ≤ 10 * Δ := hcoord
+    have h1' : Δ / 10 ≤ Fs p / ρ j / (ρ p / ρ j) := by rw [hq]; exact h1
+    have h2' : Fs p / ρ j / (ρ p / ρ j) ≤ 10 * Δ := by rw [hq]; exact h2
+    obtain ⟨hqq, ⟨Φ, hΦ⟩, hJsm, -, -, -, -, htest⟩ := C.collar p hmem hcoord' h1' h2'
+    refine ⟨fun z => (@planeComparisonMap X mR C.Qn C.center p Δ (ρ p / ρ j) z).snd, ?_, ?_⟩
+    · let Φs := @KleinerLottApprox.mapTargetIsometryAt X _ _
+        ((mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)).rescale (ρ p / ρ j)⁻¹ (inv_pos.mpr (div_pos hrp hrj)))
+        _ _ _ _ _ Φ planeSwap_KA5 (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) rfl
+      obtain ⟨φ', hφ'⟩ := exists_finOne_split_KA3 Φs
+      obtain ⟨φ'', hφ''⟩ := exists_kla_transport_KA3 hmetq φ'
+      refine ⟨φ'', fun z => ?_⟩
+      rw [hφ'' z, hφ' z]
+      congr 1
+      change (@KleinerLottApprox.toFun X _
+        ((mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)).rescale (ρ p / ρ j)⁻¹ (inv_pos.mpr (div_pos hrp hrj)))
+        _ _ _ _ Φ z).snd = _
+      rw [hΦ z]
+    · intro y hy z hz hsep w₀ hw₀ hgeo
+      have hy1 : @dist X mX.toDist y p < 100 * ρ p := hy
+      have hz1 : @dist X mX.toDist z p < 100 * ρ p / γc := hz
+      have hy' : y ∈ ball p (100 * (ρ p / ρ j)) := by
+        change (ρ j)⁻¹ * @dist X mX.toDist y p < 100 * (ρ p / ρ j)
+        rw [inv_mul_lt_iff₀ hrj]
+        field_simp
+        linarith
+      have hy300 : y ∈ ball p (300 * (ρ p / ρ j)) := by
+        change (ρ j)⁻¹ * @dist X mX.toDist y p < 300 * (ρ p / ρ j)
+        rw [inv_mul_lt_iff₀ hrj]
+        field_simp
+        linarith
+      have hz' : z ∈ ball p (100 * (ρ p / ρ j) / γc) := by
+        change (ρ j)⁻¹ * @dist X mX.toDist z p < 100 * (ρ p / ρ j) / γc
+        have e : 100 * (ρ p / ρ j) / γc = (ρ j)⁻¹ * (100 * ρ p / γc) := by ring
+        rw [e]
+        exact mul_lt_mul_of_pos_left hz1 (inv_pos.mpr hrj)
+      have hsep' : ρ p / ρ j < (ρ j)⁻¹ * @dist X mX.toDist y z := by
+        have e : ρ p / ρ j = (ρ j)⁻¹ * ρ p := by ring
+        rw [e]
+        exact mul_lt_mul_of_pos_left hsep (inv_pos.mpr hrj)
+      have hgeoj := hgeo (ρ j) hrj
+      have hT := htest y hy' z hz' hsep' (ρ j • w₀) (hWall y w₀ hw₀) hgeoj
+      have hJd := (hJsm.contMDiffAt (isOpen_ball.mem_nhds hy300)).mdifferentiableAt (by simp)
+      have h1c := lt_of_le_of_lt (abs_euclid_one_sub_le_KA2 _ _) hT
+      rw [PiLp.smul_apply, PiLp.smul_apply, PiLp.sub_apply, planeReferenceIsometry_apply_one,
+        planeReferenceIsometry_apply_one, smul_eq_mul, smul_eq_mul,
+        mvfderiv_edgeRef_one_KA5 hJd, hlinall y w₀, hqf] at h1c
+      have hdist : @dist X mR.toDist y z = (ρ j)⁻¹ * @dist X mX.toDist y z := rfl
+      rw [hdist] at h1c
+      rw [e1all, e2all] at h1c
+      exact h1c
 
 /-- The model metrics of `LocalChartPackets`, as a named local instance. -/
 local instance instMetricN_TCP04_KA5

@@ -510,23 +510,20 @@ theorem exists_contMDiff_representative_of_supercritical_chart_sobolev
   let : MeasurableSpace M := borel M
   have : BorelSpace M := ⟨rfl⟩
   have hn_pos : 0 < Module.finrank ℝ E := NeZero.pos _
-  have hn_real_pos : (0 : ℝ) < (Module.finrank ℝ E : ℝ) := by exact_mod_cast hn_pos
   have hn_one : 1 ≤ Module.finrank ℝ E := hn_pos
-  have hn_real_one : (1 : ℝ) ≤ (Module.finrank ℝ E : ℝ) := by exact_mod_cast hn_one
+  have hn_real_one : (1 : ℝ) ≤ (Module.finrank ℝ E : ℝ) := by
+    exact_mod_cast hn_one
   have hp_pos : 0 < p := lt_of_le_of_lt (Nat.cast_nonneg _) hp
-  have hp_one : 1 ≤ p := le_trans hn_real_one hp.le
-  have hp_one_strict : 1 < p := lt_of_le_of_lt hn_real_one hp
+  have hp_one : 1 ≤ p := hn_real_one.trans hp.le
+  have hp_one_strict : 1 < p := hn_real_one.trans_lt hp
   have hp_enn_one : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by
     rw [show (1 : ℝ≥0∞) = ENNReal.ofReal 1 from by simp]
     exact ENNReal.ofReal_le_ofReal hp_one
   have h_m1_pos : 1 ≤ m + 1 := Nat.succ_le_succ (Nat.zero_le _)
-  have h_kp_gt_n : (Module.finrank ℝ E : ℝ) < ((m + 1 : ℕ) : ℝ) * p := by
-    have h_m1_real_pos : (1 : ℝ) ≤ ((m + 1 : ℕ) : ℝ) := by
-      push_cast; linarith
-    have h_le : p ≤ ((m + 1 : ℕ) : ℝ) * p := by
-      have := mul_le_mul_of_nonneg_right h_m1_real_pos hp_pos.le
-      simpa using this
-    linarith
+  have h_m1_real : (1 : ℝ) ≤ ((m + 1 : ℕ) : ℝ) := by
+    exact_mod_cast h_m1_pos
+  have h_kp_gt_n : (Module.finrank ℝ E : ℝ) < ((m + 1 : ℕ) : ℝ) * p :=
+    hp.trans_le (le_mul_of_one_le_left hp_pos.le h_m1_real)
   have h_side : 2 ≤ Module.finrank ℝ E ∨ 1 < p := Or.inr hp_one_strict
   obtain ⟨ũ, _C, hũ_cont, _hC_nn, hũ_ae, _hũ_bound⟩ :=
     iterated_sobolev_embedding_chart_C0
@@ -535,66 +532,31 @@ theorem exists_contMDiff_representative_of_supercritical_chart_sobolev
   refine ⟨ũ, ?_, ?_⟩
   · refine contMDiff_of_locally_contMDiffOn ?_
     intro x
-    have hρ_pos : ∃ α : M, 0 <
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) x :=
+    obtain ⟨α, hρα_pos⟩ :=
       (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).exists_pos_of_mem
-        (Set.mem_univ _)
-    obtain ⟨α, hρα_pos⟩ := hρ_pos
-    have hx_source : x ∈ (chartAt H α).source := by
-      refine DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate
-        (I := I) (M := M) α ?_
-      exact subset_tsupport _ (by exact ne_of_gt hρα_pos)
-    have hρα_cont : Continuous (fun y : M =>
-        ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) : M → ℝ) y) :=
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α).contMDiff.continuous
-    set c : ℝ := ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-        : C^∞⟮I, M; ℝ⟯) : M → ℝ) x / 2 with hc_def
-    have hc_pos : 0 < c := by
-      have h_pos_x : 0 <
-        ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) : M → ℝ) x := hρα_pos
-      rw [hc_def]; linarith
-    have hc_lt : c <
-        ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) : M → ℝ) x := by
-      have h_pos_x : 0 <
-        ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) : M → ℝ) x := hρα_pos
-      rw [hc_def]; linarith
-    have h_set_open : IsOpen {y : M | c <
-        ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) : M → ℝ) y} :=
-      hρα_cont.isOpen_preimage _ isOpen_Ioi
-    set V : Set M := (chartAt H α).source ∩ {y : M | c <
-        ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) : M → ℝ) y} with hV_def
-    have hVopen : IsOpen V := (chartAt H α).open_source.inter h_set_open
+        (Set.mem_univ x)
+    let ρ : C^∞⟮I, M; ℝ⟯ :=
+      DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+    have hx_source : x ∈ (chartAt H α).source :=
+      DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate
+        (I := I) (M := M) α (subset_tsupport _ (ne_of_gt hρα_pos))
+    set c : ℝ := ρ x / 2 with hc_def
+    have hc_pos : 0 < c := div_pos hρα_pos (by norm_num)
+    have hc_lt : c < ρ x := half_lt_self hρα_pos
+    set V : Set M := (chartAt H α).source ∩ {y : M | c < ρ y}
+    have hVopen : IsOpen V :=
+      (chartAt H α).open_source.inter
+        (ρ.contMDiff.continuous.isOpen_preimage _ isOpen_Ioi)
     have hxV : x ∈ V := ⟨hx_source, hc_lt⟩
-    have hVsource : V ⊆ (chartAt H α).source := fun y hy => hy.1
-    have hc_bound : ∀ y ∈ V, c ≤
-        ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) : M → ℝ) y := fun y hy => le_of_lt hy.2
-    set y₀ : EuclN := (toEuclidean (E := E)) (extChartAt I α x) with hy₀_def
+    have hVsource : V ⊆ (chartAt H α).source := fun _ hy => hy.1
+    set y₀ : EuclN := (toEuclidean (E := E)) (extChartAt I α x)
     have hy₀_in : y₀ ∈ chartTargetEuclid (I := I) (M := M) α := by
       have hx_ext_source : x ∈ (extChartAt I α).source := by
-        rw [extChartAt_source (I := I)]; exact hx_source
-      refine ⟨extChartAt I α x, (extChartAt I α).map_source hx_ext_source, ?_⟩
-      rfl
+        rw [extChartAt_source (I := I)]
+        exact hx_source
+      exact ⟨extChartAt I α x, (extChartAt I α).map_source hx_ext_source, rfl⟩
     obtain ⟨R, hR_pos, hR_subset⟩ :=
       exists_ball_subset_chartTargetEuclid (I := I) (M := M) α hy₀_in
-    have h_chart_mem :
-        DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-          (d := Module.finrank ℝ E) (m + 1) (ENNReal.ofReal p)
-          (chartPushed (I := I) (M := M)
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u)
-          (chartTargetEuclid (I := I) (M := M) α) :=
-      hu α
-    have h_ball_open : IsOpen (Metric.ball y₀ R) := Metric.isOpen_ball
-    have h_chart_target_open :
-        IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-      chartTargetEuclid_isOpen (I := I) (M := M) α
     have h_chart_mem_ball :
         DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
           (d := Module.finrank ℝ E) (m + 1) (ENNReal.ofReal p)
@@ -602,188 +564,84 @@ theorem exists_contMDiff_representative_of_supercritical_chart_sobolev
             (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u)
           (Metric.ball y₀ R) :=
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.mono_set
-        (d := Module.finrank ℝ E) hp_enn_one h_ball_open
-        hR_subset h_chart_mem
+        (d := Module.finrank ℝ E) hp_enn_one Metric.isOpen_ball hR_subset (hu α)
     obtain ⟨u_α, hu_α_cdiff, hu_α_ae⟩ :=
       DifferentialGeometry.Analysis.Sobolev.EuclideanMorrey.morrey_iteratedFDeriv_representative
         (d := Module.finrank ℝ E) (p := p) (x₀ := y₀) (R := R) hp hR_pos m h_chart_mem_ball
-    have hũ_ae_u :
-        ũ =ᵐ[DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I) g
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)] u :=
-      hũ_ae
-    have h_pushed_ae :
-        chartPushed (I := I) (M := M)
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α ũ
-          =ᵐ[(volume : Measure EuclN).restrict
-            (chartTargetEuclid (I := I) (M := M) α)]
+    let F : EuclN → ℝ := chartPushed (I := I) (M := M)
+      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α ũ
+    have h_pushed_ae : F
+        =ᵐ[(volume : Measure EuclN).restrict (chartTargetEuclid (I := I) (M := M) α)]
           chartPushed (I := I) (M := M)
             (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u :=
       chartPushed_aeEq_of_ae_eq_riemannianMeasure (I := I) (M := M)
-        g α hũ_meas hu_meas hũ_ae_u
+        g α hũ_meas hu_meas hũ_ae
     have h_ball_quarter_open : IsOpen (Metric.ball y₀ (R / 4)) := Metric.isOpen_ball
     have h_ball_quarter_subset_ball : Metric.ball y₀ (R / 4) ⊆ Metric.ball y₀ R := by
       intro z hz
-      rw [Metric.mem_ball] at hz ⊢
-      have hR_quarter_lt : R / 4 ≤ R := by linarith
-      exact lt_of_lt_of_le hz hR_quarter_lt
+      exact lt_of_lt_of_le hz (div_le_self hR_pos.le (by norm_num))
     have h_ball_quarter_subset_target :
         Metric.ball y₀ (R / 4) ⊆ chartTargetEuclid (I := I) (M := M) α :=
       h_ball_quarter_subset_ball.trans hR_subset
-    have h_pushed_ae_quarter :
-        chartPushed (I := I) (M := M)
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α ũ
-          =ᵐ[(volume : Measure EuclN).restrict (Metric.ball y₀ (R / 4))]
+    have h_pushed_ae_quarter : F
+        =ᵐ[(volume : Measure EuclN).restrict (Metric.ball y₀ (R / 4))]
           chartPushed (I := I) (M := M)
             (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u := by
-      have hMeas_target : MeasurableSet
-          (chartTargetEuclid (I := I) (M := M) α) :=
-        h_chart_target_open.measurableSet
-      have hMeas_ball : MeasurableSet (Metric.ball y₀ (R / 4)) :=
-        h_ball_quarter_open.measurableSet
-      rw [Filter.EventuallyEq, MeasureTheory.ae_restrict_iff' hMeas_ball]
-      rw [Filter.EventuallyEq, MeasureTheory.ae_restrict_iff' hMeas_target] at h_pushed_ae
+      rw [Filter.EventuallyEq, MeasureTheory.ae_restrict_iff' h_ball_quarter_open.measurableSet]
+      rw [Filter.EventuallyEq, MeasureTheory.ae_restrict_iff'
+        (chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet] at h_pushed_ae
       filter_upwards [h_pushed_ae] with z hz hz_in
       exact hz (h_ball_quarter_subset_target hz_in)
-    have h_ũ_pushed_ae_u_α :
-        chartPushed (I := I) (M := M)
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α ũ
-          =ᵐ[(volume : Measure EuclN).restrict (Metric.ball y₀ (R / 4))]
-          u_α := h_pushed_ae_quarter.trans hu_α_ae
-    have h_ũ_pushed_contOn :
-        ContinuousOn (chartPushed (I := I) (M := M)
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α ũ)
-          (Metric.ball y₀ (R / 4)) := by
-      have h_full : ContinuousOn (chartPushed (I := I) (M := M)
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α ũ)
-          (chartTargetEuclid (I := I) (M := M) α) :=
-        continuousOn_chartPushed_of_continuous (I := I) (M := M) α hũ_cont
-      exact h_full.mono h_ball_quarter_subset_target
-    have h_u_α_contOn : ContinuousOn u_α (Metric.ball y₀ (R / 4)) :=
-      hu_α_cdiff.continuous.continuousOn
-    have h_pushed_eq_u_α_on_ball :
-        Set.EqOn (chartPushed (I := I) (M := M)
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α ũ)
-          u_α (Metric.ball y₀ (R / 4)) :=
-      MeasureTheory.Measure.eqOn_open_of_ae_eq h_ũ_pushed_ae_u_α
-        h_ball_quarter_open h_ũ_pushed_contOn h_u_α_contOn
+    have h_pushed_eq_u_α_on_ball : Set.EqOn F u_α (Metric.ball y₀ (R / 4)) :=
+      MeasureTheory.Measure.eqOn_open_of_ae_eq (h_pushed_ae_quarter.trans hu_α_ae)
+        h_ball_quarter_open
+        ((continuousOn_chartPushed_of_continuous (I := I) (M := M) α hũ_cont).mono
+          h_ball_quarter_subset_target)
+        hu_α_cdiff.continuous.continuousOn
     set Q : Set M :=
       (chartAt H α).source ∩ extChartAt I α ⁻¹'
         ((toEuclidean (E := E)).symm '' Metric.ball y₀ (R / 4))
-      with hQ_def
-    have hQ_open : IsOpen Q := by
-      refine isOpen_extChartAt_preimage (I := I) α ?_
-      have : IsOpen ((toEuclidean (E := E)).symm '' Metric.ball y₀ (R / 4)) :=
-        (toEuclidean (E := E)).symm.toHomeomorph.isOpenMap _ h_ball_quarter_open
-      exact this
-    set W : Set M := V ∩ Q with hW_def
+    have hQ_open : IsOpen Q :=
+      isOpen_extChartAt_preimage (I := I) α
+        ((toEuclidean (E := E)).symm.toHomeomorph.isOpenMap _ h_ball_quarter_open)
+    set W : Set M := V ∩ Q
     have hW_open : IsOpen W := hVopen.inter hQ_open
     have hxQ : x ∈ Q := by
-      refine ⟨hx_source, ?_⟩
-      refine ⟨y₀, ?_, ?_⟩
-      · rw [Metric.mem_ball]
-        change dist y₀ y₀ < R / 4
-        simp; linarith
+      refine ⟨hx_source, y₀, ?_, ?_⟩
+      · exact Metric.mem_ball_self (div_pos hR_pos (by norm_num))
       · exact (toEuclidean (E := E)).symm_apply_apply (extChartAt I α x)
-    have hxW : x ∈ W := ⟨hxV, hxQ⟩
-    refine ⟨W, hW_open, hxW, ?_⟩
-    have h_ext_smooth : ContMDiffOn I 𝓘(ℝ, E) m (extChartAt I α) W := by
-      have h_ext_chart_smooth : ContMDiffOn I 𝓘(ℝ, E) (∞ : WithTop ℕ∞)
-          (extChartAt I α) (chartAt H α).source :=
-        contMDiffOn_extChartAt (I := I) (n := ∞) (x := α)
-      have h_finite : ContMDiffOn I 𝓘(ℝ, E) m (extChartAt I α) (chartAt H α).source := by
-        refine h_ext_chart_smooth.of_le ?_
-        change ((m : ℕ∞) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞)
-        exact WithTop.coe_le_coe.mpr le_top
-      exact h_finite.mono (fun z hz => hVsource hz.1)
+    refine ⟨W, hW_open, ⟨hxV, hxQ⟩, ?_⟩
+    have h_order : (m : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞) := by
+      change ((m : ℕ∞) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞)
+      exact WithTop.coe_le_coe.mpr le_top
+    have h_ext_smooth : ContMDiffOn I 𝓘(ℝ, E) m (extChartAt I α) W :=
+      ((contMDiffOn_extChartAt (I := I) (n := ∞) (x := α)).of_le h_order).mono
+        (fun _ hy => hVsource hy.1)
     have h_toE_smooth : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, EuclN) m
         ((toEuclidean : E ≃L[ℝ] EuclN) : E → EuclN) :=
       ContinuousLinearMap.contMDiff
         (toEuclidean : E ≃L[ℝ] EuclN).toContinuousLinearMap
-    have h_toE_ext_smooth : ContMDiffOn I 𝓘(ℝ, EuclN) m
-        (fun y : M => (toEuclidean (E := E)) (extChartAt I α y)) W := by
-      intro y hy
-      exact h_toE_smooth.contMDiffAt.comp_contMDiffWithinAt y (h_ext_smooth y hy)
-    have hu_α_contMDiff : ContMDiff 𝓘(ℝ, EuclN) 𝓘(ℝ, ℝ) m u_α :=
-      hu_α_cdiff.contMDiff
-    have h_uα_comp_smooth : ContMDiffOn I 𝓘(ℝ, ℝ) m
+    have h_num_smooth : ContMDiffOn I 𝓘(ℝ, ℝ) m
         (fun y : M => u_α ((toEuclidean (E := E)) (extChartAt I α y))) W := by
       intro y hy
-      exact hu_α_contMDiff.contMDiffAt.comp_contMDiffWithinAt y
-        (h_toE_ext_smooth y hy)
-    have h_rho_smooth : ContMDiff I 𝓘(ℝ, ℝ) (∞ : WithTop ℕ∞)
-        ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) : M → ℝ) :=
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α).contMDiff
-    have h_rho_smooth_m : ContMDiff I 𝓘(ℝ, ℝ) m
-        ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) : M → ℝ) := by
-      refine h_rho_smooth.of_le ?_
-      change ((m : ℕ∞) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞)
-      exact WithTop.coe_le_coe.mpr le_top
-    have h_rho_pos_on_W : ∀ y ∈ W, 0 <
-        ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) : M → ℝ) y := by
-      intro y hy
-      have hyV : y ∈ V := hy.1
-      exact lt_of_lt_of_le hc_pos (hc_bound y hyV)
-    have h_eq_on_W : Set.EqOn ũ
-        (fun y : M =>
-          u_α ((toEuclidean (E := E)) (extChartAt I α y)) /
-            ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-              : C^∞⟮I, M; ℝ⟯) : M → ℝ) y) W := by
-      intro y hy
-      have hy_source : y ∈ (chartAt H α).source := hVsource hy.1
-      have h_push_eq :
-          chartPushed (I := I) (M := M)
-              (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α ũ
-              ((toEuclidean (E := E)) (extChartAt I α y)) =
-            ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-              : C^∞⟮I, M; ℝ⟯) : M → ℝ) y * ũ y :=
-        chartPushed_apply_toE_extChartAt (I := I) (M := M) α ũ hy_source
-      have hyQ : y ∈ Q := hy.2
-      have hyQ_in_ball : (toEuclidean (E := E)) (extChartAt I α y) ∈
-          Metric.ball y₀ (R / 4) := by
-        rcases hyQ.2 with ⟨z', hz'_in, hz'_eq⟩
-        have h_toE_eq :
-            (toEuclidean (E := E)) (extChartAt I α y) = z' := by
-          rw [← hz'_eq]
-          exact (toEuclidean (E := E)).apply_symm_apply z'
-        rw [h_toE_eq]
-        exact hz'_in
-      have h_push_eq_uα :
-          chartPushed (I := I) (M := M)
-              (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α ũ
-              ((toEuclidean (E := E)) (extChartAt I α y)) =
-            u_α ((toEuclidean (E := E)) (extChartAt I α y)) :=
-        h_pushed_eq_u_α_on_ball hyQ_in_ball
-      rw [h_push_eq] at h_push_eq_uα
-      have hρ_pos : 0 <
-          ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-            : C^∞⟮I, M; ℝ⟯) : M → ℝ) y :=
-        h_rho_pos_on_W y hy
-      have hρ_ne : ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) : M → ℝ) y ≠ 0 := ne_of_gt hρ_pos
-      rw [eq_div_iff hρ_ne, mul_comm]
-      exact h_push_eq_uα
-    have h_rho_smooth_on : ContMDiffOn I 𝓘(ℝ, ℝ) m
-        ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) : M → ℝ) W := h_rho_smooth_m.contMDiffOn
+      exact hu_α_cdiff.contMDiff.contMDiffAt.comp_contMDiffWithinAt y
+        (h_toE_smooth.contMDiffAt.comp_contMDiffWithinAt y (h_ext_smooth y hy))
+    have hρ_ne : ∀ y ∈ W, ρ y ≠ 0 :=
+      fun _ hy => ne_of_gt (hc_pos.trans hy.1.2)
     have h_quot_smooth : ContMDiffOn I 𝓘(ℝ, ℝ) m
-        (fun y : M =>
-          u_α ((toEuclidean (E := E)) (extChartAt I α y)) /
-            ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-              : C^∞⟮I, M; ℝ⟯) : M → ℝ) y) W := by
-      have h_div : ContMDiffOn I 𝓘(ℝ, ℝ) m
-          ((fun y : M => u_α ((toEuclidean (E := E)) (extChartAt I α y))) /
-            (fun y : M =>
-              ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-                : C^∞⟮I, M; ℝ⟯) : M → ℝ) y)) W :=
-        h_uα_comp_smooth.div₀ h_rho_smooth_on
-          (fun y hy => ne_of_gt (h_rho_pos_on_W y hy))
-      exact h_div
+        (fun y : M => u_α ((toEuclidean (E := E)) (extChartAt I α y)) / ρ y) W :=
+      h_num_smooth.div₀ (ρ.contMDiff.of_le h_order).contMDiffOn hρ_ne
     refine h_quot_smooth.congr ?_
     intro y hy
-    exact (h_eq_on_W hy)
+    have hy_ball : (toEuclidean (E := E)) (extChartAt I α y) ∈
+        Metric.ball y₀ (R / 4) := by
+      rcases hy.2.2 with ⟨z, hz, heq⟩
+      rw [← heq, (toEuclidean (E := E)).apply_symm_apply]
+      exact hz
+    have h_push : F ((toEuclidean (E := E)) (extChartAt I α y)) = ρ y * ũ y :=
+      chartPushed_apply_toE_extChartAt (I := I) (M := M) α ũ (hVsource hy.1)
+    rw [eq_div_iff (hρ_ne y hy), mul_comm]
+    exact h_push.symm.trans (h_pushed_eq_u_α_on_ball hy_ball)
   · rw [DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure_def]
     exact hũ_ae
 

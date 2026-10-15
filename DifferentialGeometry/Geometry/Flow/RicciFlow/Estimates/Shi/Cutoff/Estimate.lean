@@ -1674,100 +1674,52 @@ theorem estimate_cutoff_at
         intro n hsmall
         let F : Real → M → Real := GfunCut (I := I) B cut m n
         let w : Real → M → Real := fun s y ↦ (aBar + bBar n * s) - F s y
+        have hFrec : ∀ s : Real, s ∈ Set.Icc 0 B.T → 0 < s → ∀ y : M,
+            DifferentiableWithinAt Real (fun r : Real ↦ F r y)
+                (Set.Icc 0 B.T) s ∧
+              (∀ᶠ z in 𝓝 y, MDifferentiableAt I 𝓘(Real, Real) (F s) z) ∧
+              MDifferentiableAt I (I.prod 𝓘(Real, E)) (T% fun z : M ↦
+                gradientFun (I := I) (G.metric s) (F s) z) y ∧
+              parabolicOperatorWithDrift (I := I) G B.T
+                (fun _ z ↦ (0 : TangentSpace I z)) F s y ≤ bBar n := by
+          intro s hs hspos y
+          let support : ParabolicCutoffLowerSupportAt
+              (I := I) G B.T (cut.err n) (cut.chi n) s y :=
+            { phi := cut.chi n
+              eq_at := rfl
+              lower_nhds := by
+                filter_upwards [self_mem_nhdsWithin] with p hp
+                exact ⟨(cut.range n p.1 p.2 hp.1).1, le_rfl⟩
+              time_diff := cut.time_diff n s hs hspos y
+              space_diff_nhds := Filter.Eventually.of_forall fun z => cut.space_diff hs z
+              grad_diff := cut.grad_diff hs y
+              grad_sq_le := cut.grad_sq_le n s hs hspos y
+              parabolic_le := cut.parabolic_le n s hs hspos y }
+          have hrec := GfunSupport_parabolic_le (I := I) B hmpos hgrad support
+            hs hspos (cut.range n s y hs) (cut.err_nonneg n)
+            (fun j hj ↦ by
+              have hgrad_j : TowerNormGradUpTo (I := I) B j := by
+                intro k hk
+                exact hgrad k (hk.trans (Nat.le_of_lt hj))
+              exact IH j hj hgrad_j s hs hspos y)
+            hsmall
+          rw [show GfunLocal (I := I) B support.phi m = F by
+            funext r z
+            change GfunLocal (I := I) B (cut.chi n) m r z =
+              GfunCut (I := I) B cut m n r z
+            rw [GfunLocal, GfunCut]] at hrec
+          simpa only [bBar, hbCore, bErr, hbarTop, hbeta, hC] using hrec
         have hFtime : ∀ s : Real, s ∈ Set.Icc 0 B.T → 0 < s → ∀ y : M,
             DifferentiableWithinAt Real (fun r : Real ↦ F r y)
-              (Set.Icc 0 B.T) s := by
-          intro s hs hspos y
-          simpa only [F] using
-            GfunCut_time_diff (I := I) B cut m n hs hspos y
+              (Set.Icc 0 B.T) s :=
+          fun s hs hspos y ↦ (hFrec s hs hspos y).1
         have hFspace : ∀ s : Real, s ∈ Set.Icc 0 B.T → 0 < s → ∀ y : M,
-            MDifferentiableAt I 𝓘(Real, Real) (F s) y := by
-          intro s hs hspos y
-          simpa only [F] using
-            GfunCut_space_diff (I := I) B cut m n hs hspos y
+            MDifferentiableAt I 𝓘(Real, Real) (F s) y :=
+          fun s hs hspos y ↦ (hFrec s hs hspos y).2.1.self_of_nhds
         have hFgrad : ∀ s : Real, s ∈ Set.Icc 0 B.T → 0 < s → ∀ y : M,
             MDifferentiableAt I (I.prod 𝓘(Real, E)) (T% fun z : M ↦
-              gradientFun (I := I) (G.metric s) (F s) z) y := by
-          intro s hs hspos y
-          let f : Nat → M → Real := fun i z ↦
-            (cut.chi n s z) ^ (i + 1) * B.w i s z
-          let c : Nat → Real := fun i ↦
-            BernsteinTower.Gcoef (I := I) B m i * s ^ i
-          have hf : ∀ i ∈ Finset.range (m + 1), ∀ z : M,
-              MDifferentiableAt I 𝓘(Real, Real) (f i) z := by
-            intro i _ z
-            exact ((cut.space_diff (n := n) hs z).pow (i + 1)).mul
-              (B.spatial_differentiable i s hs hspos z)
-          have hgradf : ∀ i ∈ Finset.range (m + 1),
-              MDifferentiableAt I (I.prod 𝓘(Real, E)) (T% fun z : M ↦
-                gradientFun (I := I) (G.metric s) (f i) z) y := by
-            intro i _
-            let qpow : M → Real := fun z ↦ (cut.chi n s z) ^ (i + 1)
-            let wi : M → Real := B.w i s
-            have hq_space : ∀ z : M,
-                MDifferentiableAt I 𝓘(Real, Real) qpow z := by
-              intro z
-              have hpow := (cut.space_diff (n := n) hs z).pow (i + 1)
-              rw [show cut.chi n s ^ (i + 1) =
-                  (fun y => cut.chi n s y ^ (i + 1)) by
-                funext y
-                rw [Pi.pow_apply]] at hpow
-              exact hpow
-            have hw_space : ∀ z : M,
-                MDifferentiableAt I 𝓘(Real, Real) wi z := by
-              intro z
-              simpa only [wi] using B.spatial_differentiable i s hs hspos z
-            have hq_grad : ∀ z : M,
-                MDifferentiableAt I (I.prod 𝓘(Real, E)) (T% fun u : M ↦
-                  gradientFun (I := I) (G.metric s) qpow u) z := by
-              intro z
-              exact gradientFun_mdiffAt (I := I) (G.metric s)
-                ((cut.space_smooth n s hs).pow (i + 1)) z
-            have hw_grad : ∀ z : M,
-                MDifferentiableAt I (I.prod 𝓘(Real, E)) (T% fun u : M ↦
-                  gradientFun (I := I) (G.metric s) wi u) z := by
-              intro z
-              simpa only [wi] using B.gradient_differentiable i s hs hspos z
-            have hprod_grad :
-                MDifferentiableAt I (I.prod 𝓘(Real, E)) (T% fun z : M ↦
-                  gradientFun (I := I) (G.metric s)
-                    (fun u ↦ qpow u * wi u) z) y := by
-              have hplain :
-                  (fun z : M ↦ gradientFun (I := I) (G.metric s)
-                    (fun u ↦ qpow u * wi u) z) =
-                    (fun z : M ↦
-                      qpow z • gradientFun (I := I) (G.metric s) wi z +
-                      wi z • gradientFun (I := I) (G.metric s) qpow z) := by
-                funext z
-                exact gradientFun_mul (I := I) (G.metric s)
-                  (hq_space z) (hw_space z)
-              rw [show (T% fun z : M ↦ gradientFun (I := I) (G.metric s)
-                  (fun u ↦ qpow u * wi u) z) =
-                  (T% fun z : M ↦
-                    qpow z • gradientFun (I := I) (G.metric s) wi z +
-                    wi z • gradientFun (I := I) (G.metric s) qpow z) by
-                funext z
-                simpa using congrFun hplain z]
-              exact mdifferentiableAt_add_section
-                ((hq_space y).smul_section (hw_grad y))
-                ((hw_space y).smul_section (hq_grad y))
-            simpa only [f, qpow, wi] using hprod_grad
-          rw [show F s =
-              (fun z : M ↦ ∑ i ∈ Finset.range (m + 1), c i * f i z) by
-            funext z
-            change GfunCut (I := I) B cut m n s z = _
-            rw [GfunCut]
-            apply Finset.sum_congr rfl
-            intro i _
-            simp only [c, f]
-            ring]
-          refine mdifferentiableAt_gradientFun_finset_sum (G.metric s)
-            (Finset.range (m + 1)) (fun i z => c i * f i z) y ?_ ?_
-          · intro i hi
-            exact Filter.Eventually.of_forall fun z => (hf i hi z).const_smul (c i)
-          · intro i hi
-            exact mdifferentiableAt_gradientFun_const_mul (G.metric s) (c i)
-              (Filter.Eventually.of_forall (hf i hi)) (hgradf i hi)
+              gradientFun (I := I) (G.metric s) (F s) z) y :=
+          fun s hs hspos y ↦ (hFrec s hs hspos y).2.2.1
         have hFcont : ContinuousOn (fun p : Real × M ↦ F p.1 p.2)
             (Set.Icc 0 B.T ×ˢ cut.support n) := by
           simpa only [F] using
@@ -1823,13 +1775,7 @@ theorem estimate_cutoff_at
               (fun p : Real × M ↦ aBar + bBar n * p.1)
               (Set.Icc 0 B.T ×ˢ cut.support n) :=
             (continuous_const.add (continuous_const.mul continuous_fst)).continuousOn
-          have hsub := haffine.sub hFcont
-          rw [show (fun p : Real × M => aBar + bBar n * p.1) -
-                (fun p => F p.1 p.2) =
-              (fun p => aBar + bBar n * p.1 - F p.1 p.2) by
-            funext p
-            rw [Pi.sub_apply]] at hsub
-          exact hsub
+          exact haffine.sub hFcont
         have hw0 : ∀ y : M, 0 ≤ w 0 y := by
           intro y
           have hy := hinit y
@@ -1844,23 +1790,13 @@ theorem estimate_cutoff_at
             (differentiableWithinAt_const aBar).add
               ((differentiableWithinAt_fun_id (𝕜 := Real)
                 (s := Set.Icc 0 B.T) (x := s)).const_mul (bBar n))
-          have hsub := haffine.sub (hFtime s hs hspos y)
-          rw [show (fun r : Real => aBar + bBar n * r) - (fun r => F r y) =
-              (fun r => aBar + bBar n * r - F r y) by
-            funext r
-            rw [Pi.sub_apply]] at hsub
-          exact hsub
+          exact haffine.sub (hFtime s hs hspos y)
         have hw_mdiff : ∀ s : Real, s ∈ Set.Icc 0 B.T → 0 < s → ∀ y : M,
             MDifferentiableAt I 𝓘(Real, Real) (w s) y := by
           intro s hs hspos y
           have hconst : MDifferentiableAt I 𝓘(Real, Real)
               (fun _z : M => aBar + bBar n * s) y := mdifferentiableAt_const
-          have hsub := hconst.sub (hFspace s hs hspos y)
-          rw [show (fun _z : M => aBar + bBar n * s) - F s =
-              (fun z => aBar + bBar n * s - F s z) by
-            funext z
-            rw [Pi.sub_apply]] at hsub
-          exact hsub
+          exact hconst.sub (hFspace s hs hspos y)
         have hw_grad : ∀ s : Real, s ∈ Set.Icc 0 B.T → 0 < s → ∀ y : M,
             MDifferentiableAt I (I.prod 𝓘(Real, E)) (T% fun z : M ↦
               gradientFun (I := I) (G.metric s) (w s) z) y := by
@@ -1910,19 +1846,8 @@ theorem estimate_cutoff_at
                 huniq (hFtime s hs hspos y)
                 (Filter.Eventually.of_forall (fun z ↦ hFspace s hs hspos z))
                 (hFgrad s hs hspos y)
-          have hsub := GfunCut_parabolic_le (I := I) B cut hmpos
-            hgrad hs hspos y
-            (fun j hj ↦ by
-              have hgrad_j : TowerNormGradUpTo (I := I) B j := by
-                intro k hk
-                exact hgrad k (hk.trans (Nat.le_of_lt hj))
-              exact IH j hj hgrad_j s hs hspos y)
-            hsmall
-          have hsub' : parabolicOperatorWithDrift (I := I) G B.T
-              (fun _ z ↦ (0 : TangentSpace I z)) F s y ≤ bBar n := by
-            simpa only [F, bBar, bCore, bErr] using hsub
           rw [hop]
-          exact sub_nonneg.mpr hsub'
+          exact sub_nonneg.mpr (hFrec s hs hspos y).2.2.2
         have hw_nonneg := strict_barrier_compact (I := I) G B.T
           (fun _ z ↦ (0 : TangentSpace I z)) w (cut.support n)
           (cut.support_compact n) hw_out hw_cont hw0 hw_time hw_mdiff hw_grad

@@ -138,8 +138,10 @@ theorem MemWtwokTwo_sub
     (h₁ : MemWtwokTwo (I := I) (M := M) g k T₁)
     (h₂ : MemWtwokTwo (I := I) (M := M) g k T₂) :
     MemWtwokTwo (I := I) (M := M) g k (T₁ - T₂) := by
-  rw [sub_eq_add_neg]
-  exact MemWtwokTwo_add (I := I) (M := M) g h₁ (MemWtwokTwo_neg (I := I) (M := M) g h₂)
+  exact MemWtwokTwo_add (I := I) (M := M) g
+    (r := r) (s := s) (k := k) (T₁ := T₁) (T₂ := -T₂) h₁
+    (MemWtwokTwo_neg (I := I) (M := M) g
+      (r := r) (s := s) (k := k) (T := T₂) h₂)
 
 def wtwokTwoSubmodule
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (k : ℕ) :

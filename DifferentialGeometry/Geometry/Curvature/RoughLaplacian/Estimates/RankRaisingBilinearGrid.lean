@@ -102,6 +102,18 @@ namespace RankRaisingDiffBilinOp
 
 variable {g : SmoothRiemannianMetric I M} {c : ℕ}
 
+private lemma grid_step_bound_dbRS (j : ℕ) (a b d : ℝ)
+    (ha : a ≤ d) (hb : b ≤ d) :
+    (2 : ℝ) * ((4 : ℝ) ^ j * a) + (2 : ℝ) * ((4 : ℝ) ^ j * b) ≤
+      (4 : ℝ) ^ (j + 1) * d := by
+  have hpow : (0 : ℝ) ≤ (4 : ℝ) ^ j := pow_nonneg (by norm_num) j
+  calc
+    _ ≤ (2 : ℝ) * ((4 : ℝ) ^ j * d) + (2 : ℝ) * ((4 : ℝ) ^ j * d) :=
+      add_le_add
+        (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left ha hpow) (by norm_num))
+        (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hb hpow) (by norm_num))
+    _ = _ := by rw [pow_succ]; ring
+
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -116,117 +128,74 @@ theorem riemannianFiberNormSq_iteratedCovGrad_grid (Φ : RankRaisingDiffBilinOp 
   induction j with
   | zero =>
       intro p r W x
-      have hrhs : (4 : ℝ) ^ 0 * gridWindowSum Φ.kappa p r 0 *
-            ∑ q ∈ Finset.range (p + 0 + 1),
-              riemannianFiberNormSq (I := I) (M := M) g c (r + q) x
-                ((iteratedCovGrad g c r q W).toSection x) =
-          Φ.kappa p r * ∑ q ∈ Finset.range (p + 1),
-              riemannianFiberNormSq (I := I) (M := M) g c (r + q) x
-                ((iteratedCovGrad g c r q W).toSection x) := by
-        rw [pow_zero, one_mul, gridWindowSum_zero, Nat.add_zero]
-      rw [iteratedCovGrad_zero, hrhs]
-      exact Φ.riemannianFiberNormSq_op_le p r W x
+      simpa only [iteratedCovGrad_zero, pow_zero, one_mul, gridWindowSum_zero,
+        Nat.add_zero] using Φ.riemannianFiberNormSq_op_le p r W x
   | succ j ih =>
       intro p r W x
-      set K : ℝ := gridWindowSum Φ.kappa p r (j + 1) with hK_def
-      set S : ℝ := ∑ q ∈ Finset.range (p + (j + 1) + 1),
+      let f : ℕ → ℝ := fun q =>
         riemannianFiberNormSq (I := I) (M := M) g c (r + q) x
-          ((iteratedCovGrad g c r q W).toSection x) with hS_def
-      have hK_nn : 0 ≤ K := gridWindowSum_nonneg Φ.kappa_nonneg p r (j + 1)
-      have hS_nn : 0 ≤ S := Finset.sum_nonneg fun q _ =>
+          ((iteratedCovGrad g c r q W).toSection x)
+      have hf : ∀ q, 0 ≤ f q := fun q =>
         riemannianFiberNormSq_nonneg (I := I) (M := M) g c (r + q) x _
-      have hpow_nn : (0 : ℝ) ≤ (4 : ℝ) ^ j := by positivity
-      rw [show riemannianFiberNormSq (I := I) (M := M) g c ((r + p) + (j + 1)) x
-            ((iteratedCovGrad g c (r + p) (j + 1) (Φ.op p r W)).toSection x) =
-          riemannianFiberNormSq (I := I) (M := M) g c (((r + p) + 1) + j) x
-            ((iteratedCovGrad g c ((r + p) + 1) j
-              (covGrad g c (r + p) (Φ.op p r W))).toSection x) from
-        (riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_dbRS g c (r + p) j (Φ.op p r W) x).symm]
+      let K : ℝ := gridWindowSum Φ.kappa p r (j + 1)
+      let S : ℝ := ∑ q ∈ Finset.range (p + (j + 1) + 1), f q
+      have hK_nn : 0 ≤ K := gridWindowSum_nonneg Φ.kappa_nonneg p r (j + 1)
+      refine (riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_dbRS
+        g c (r + p) j (Φ.op p r W) x).symm.le.trans ?_
       rw [Φ.covGrad_op p r W, iteratedCovGrad_add]
       refine (riemannianFiberNormSq_add_le (I := I) (M := M) g c (((r + p) + 1) + j) x
           ((iteratedCovGrad g c ((r + p) + 1) j (Φ.op (p + 1) r W)).toSection x)
           ((iteratedCovGrad g c ((r + p) + 1) j
             (castCcTensorRank g c (by omega : (r + 1) + p = r + (p + 1))
               (Φ.op p (r + 1) (covGrad g c r W)))).toSection x)).trans ?_
-      set kA : ℝ := gridWindowSum Φ.kappa (p + 1) r j with hkA_def
-      set kB : ℝ := gridWindowSum Φ.kappa p (r + 1) j with hkB_def
-      set sA : ℝ := ∑ q ∈ Finset.range ((p + 1) + j + 1),
-        riemannianFiberNormSq (I := I) (M := M) g c (r + q) x
-          ((iteratedCovGrad g c r q W).toSection x) with hsA_def
-      set sB : ℝ := ∑ q ∈ Finset.range (p + j + 1),
-        riemannianFiberNormSq (I := I) (M := M) g c (r + (q + 1)) x
-          ((iteratedCovGrad g c r (q + 1) W).toSection x) with hsB_def
+      let kA : ℝ := gridWindowSum Φ.kappa (p + 1) r j
+      let kB : ℝ := gridWindowSum Φ.kappa p (r + 1) j
+      let sA : ℝ := ∑ q ∈ Finset.range ((p + 1) + j + 1), f q
+      let sB : ℝ := ∑ q ∈ Finset.range (p + j + 1), f (q + 1)
       have hA : riemannianFiberNormSq (I := I) (M := M) g c ((r + (p + 1)) + j) x
             ((iteratedCovGrad g c (r + (p + 1)) j (Φ.op (p + 1) r W)).toSection x) ≤
-          (4 : ℝ) ^ j * (kA * sA) := by
-        refine (ih (p + 1) r W x).trans_eq ?_
-        rw [hkA_def, hsA_def, mul_assoc]
+          (4 : ℝ) ^ j * (kA * sA) :=
+        (ih (p + 1) r W x).trans_eq (mul_assoc _ _ _)
       have hB0 := ih p (r + 1) (covGrad g c r W) x
       have hBshift : gridWindowSum Φ.kappa p (r + 1) j *
             ∑ q ∈ Finset.range (p + j + 1),
               riemannianFiberNormSq (I := I) (M := M) g c ((r + 1) + q) x
                 ((iteratedCovGrad g c (r + 1) q (covGrad g c r W)).toSection x) =
-          kB * sB := by
-        rw [hkB_def, hsB_def]
-        congr 1
-        exact Finset.sum_congr rfl fun q _ => riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_dbRS g c r q W x
+          kB * sB :=
+        congrArg (fun t : ℝ => kB * t) (Finset.sum_congr rfl fun q _ =>
+          riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_dbRS g c r q W x)
       have hB : riemannianFiberNormSq (I := I) (M := M) g c (((r + 1) + p) + j) x
             ((iteratedCovGrad g c ((r + 1) + p) j
               (Φ.op p (r + 1) (covGrad g c r W))).toSection x) ≤
-          (4 : ℝ) ^ j * (kB * sB) := by
-        refine hB0.trans_eq ?_
-        rw [mul_assoc, ← hBshift]
-      have hkA_le : kA ≤ K := by
-        rw [hkA_def, hK_def]
-        exact gridWindowSum_shift_le Φ.kappa_nonneg p r j 1 0 le_rfl (Nat.zero_le _)
-      have hkB_le : kB ≤ K := by
-        rw [hkB_def, hK_def]
-        exact gridWindowSum_shift_le Φ.kappa_nonneg p r j 0 1 (Nat.zero_le _) le_rfl
-      have hsA_le : sA ≤ S := by
-        rw [hsA_def, hS_def]
-        exact le_of_eq (Finset.sum_congr
-          (by rw [show (p + 1) + j + 1 = p + (j + 1) + 1 from by omega])
-          (fun _ _ => rfl))
-      have hsB_le : sB ≤ S := by
-        rw [hsB_def, hS_def]
-        refine le_trans (sum_range_shift_le_dbRS (p + j + 1)
-          (fun q => riemannianFiberNormSq (I := I) (M := M) g c (r + q) x
-            ((iteratedCovGrad g c r q W).toSection x))
-          (fun q => riemannianFiberNormSq_nonneg (I := I) (M := M) g c (r + q) x _)) ?_
-        exact le_of_eq (Finset.sum_congr
-          (by rw [show (p + j + 1) + 1 = p + (j + 1) + 1 from by omega])
-          (fun _ _ => rfl))
-      have hkA_nn : 0 ≤ kA := gridWindowSum_nonneg Φ.kappa_nonneg (p + 1) r j
-      have hkB_nn : 0 ≤ kB := gridWindowSum_nonneg Φ.kappa_nonneg p (r + 1) j
-      have hsA_nn : 0 ≤ sA :=
-        Finset.sum_nonneg fun q _ => riemannianFiberNormSq_nonneg (I := I) (M := M) g c (r + q) x _
-      have hsB_nn : 0 ≤ sB :=
-        Finset.sum_nonneg fun q _ =>
-          riemannianFiberNormSq_nonneg (I := I) (M := M) g c (r + (q + 1)) x _
+          (4 : ℝ) ^ j * (kB * sB) :=
+        hB0.trans_eq ((mul_assoc _ _ _).trans
+          (congrArg (fun t : ℝ => (4 : ℝ) ^ j * t) hBshift))
+      have hkA_le : kA ≤ K :=
+        gridWindowSum_shift_le Φ.kappa_nonneg p r j 1 0 le_rfl (Nat.zero_le _)
+      have hkB_le : kB ≤ K :=
+        gridWindowSum_shift_le Φ.kappa_nonneg p r j 0 1 (Nat.zero_le _) le_rfl
+      have hsA_le : sA ≤ S := le_of_eq
+        (congrArg (fun n : ℕ => ∑ q ∈ Finset.range n, f q)
+          (by omega : (p + 1) + j + 1 = p + (j + 1) + 1))
+      have hsB_le : sB ≤ S :=
+        (sum_range_shift_le_dbRS (p + j + 1) f hf).trans_eq
+          (congrArg (fun n : ℕ => ∑ q ∈ Finset.range n, f q)
+            (by omega : (p + j + 1) + 1 = p + (j + 1) + 1))
+      have hsA_nn : 0 ≤ sA := Finset.sum_nonneg fun q _ => hf q
+      have hsB_nn : 0 ≤ sB := Finset.sum_nonneg fun q _ => hf (q + 1)
       have hprodA : kA * sA ≤ K * S := mul_le_mul hkA_le hsA_le hsA_nn hK_nn
       have hprodB : kB * sB ≤ K * S := mul_le_mul hkB_le hsB_le hsB_nn hK_nn
       have hgoal : (2 : ℝ) * ((4 : ℝ) ^ j * (kA * sA)) +
             (2 : ℝ) * ((4 : ℝ) ^ j * (kB * sB)) ≤
-          (4 : ℝ) ^ (j + 1) * (K * S) := by
-        have h4 : (4 : ℝ) ^ (j + 1) = 4 * (4 : ℝ) ^ j := by rw [pow_succ]; ring
-        rw [h4]
-        calc
-          _ ≤ (2 : ℝ) * ((4 : ℝ) ^ j * (K * S)) +
-              (2 : ℝ) * ((4 : ℝ) ^ j * (K * S)) :=
-            add_le_add
-              (mul_le_mul_of_nonneg_left
-                (mul_le_mul_of_nonneg_left hprodA hpow_nn) (by norm_num))
-              (mul_le_mul_of_nonneg_left
-                (mul_le_mul_of_nonneg_left hprodB hpow_nn) (by norm_num))
-          _ = _ := by ring
+          (4 : ℝ) ^ (j + 1) * (K * S) :=
+        grid_step_bound_dbRS j (kA * sA) (kB * sB) (K * S) hprodA hprodB
       have htarget : (4 : ℝ) ^ (j + 1) * (K * S) =
           (4 : ℝ) ^ (j + 1) * gridWindowSum Φ.kappa p r (j + 1) *
             ∑ q ∈ Finset.range (p + (j + 1) + 1),
               riemannianFiberNormSq (I := I) (M := M) g c (r + q) x
-                ((iteratedCovGrad g c r q W).toSection x) := by
-        rw [hK_def, hS_def, mul_assoc]
-      rw [htarget] at hgoal
-      refine le_trans ?_ hgoal
+                ((iteratedCovGrad g c r q W).toSection x) :=
+        (mul_assoc _ _ _).symm
+      refine (le_trans ?_ hgoal).trans_eq htarget
       have hb_eq : riemannianFiberNormSq (I := I) (M := M) g c (((r + p) + 1) + j) x
             ((iteratedCovGrad g c ((r + p) + 1) j
               (castCcTensorRank g c (by omega : (r + 1) + p = r + (p + 1))
@@ -237,9 +206,8 @@ theorem riemannianFiberNormSq_iteratedCovGrad_grid (Φ : RankRaisingDiffBilinOp 
         riemannianFiberNormSq_iteratedCovGrad_castCcTensorRank g c
           (by omega : (r + 1) + p = r + (p + 1))
           (Φ.op p (r + 1) (covGrad g c r W)) j x
-      rw [hb_eq]
       exact add_le_add (mul_le_mul_of_nonneg_left hA (by norm_num))
-        (mul_le_mul_of_nonneg_left hB (by norm_num))
+        (mul_le_mul_of_nonneg_left (hb_eq.le.trans hB) (by norm_num))
 
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] [CompleteSpace E] in

@@ -86,6 +86,16 @@ private theorem model_chart_injective_of_inner_preservation
   by_contra hne
   exact (ne_of_gt (hB v hne)) hz
 
+private theorem model_chart_isInvertible_of_inner_preservation
+    (A : E₃ →L[ℝ] E₃) (B C : E₃ →L[ℝ] E₃ →L[ℝ] ℝ)
+    (hB : ∀ v : E₃, v ≠ 0 → 0 < B v v)
+    (hA : ∀ v : E₃, C (A v) (A v) = B v v) : A.IsInvertible := by
+  have hinj := model_chart_injective_of_inner_preservation A B C hB hA
+  have hsurj := LinearMap.surjective_of_injective hinj
+  let D : E₃ ≃L[ℝ] E₃ := ContinuousLinearEquiv.ofBijective A
+    (LinearMap.ker_eq_bot.mpr hinj) (LinearMap.range_eq_top.mpr hsurj)
+  exact ⟨D, rfl⟩
+
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem model_chart_of_complete_curvature_neg_one_on
@@ -153,14 +163,9 @@ private theorem model_chart_of_complete_curvature_neg_one_on
     have hs := Riemannian.Exponential.contMDiff_hyperbolicComparison g hg p i
     apply hs.contMDiffOn.isLocalDiffeomorphOn_of_isInvertible_mfderiv hU (by decide)
     intro y hy
-    have hinj : Function.Injective (mfderiv I₃ I₃ F y) :=
-      model_chart_injective_of_inner_preservation (mfderiv I₃ I₃ F y)
-        (Hyperboloid.riemannianMetric.inner y) (g.inner (F y))
-        (Hyperboloid.riemannianMetric.pos y) (fun v => hmetric y hy v v)
-    have hsurj := LinearMap.surjective_of_injective hinj
-    let D : E₃ ≃L[ℝ] E₃ := ContinuousLinearEquiv.ofBijective (mfderiv I₃ I₃ F y)
-      (LinearMap.ker_eq_bot.mpr hinj) (LinearMap.range_eq_top.mpr hsurj)
-    exact ⟨D, rfl⟩
+    exact model_chart_isInvertible_of_inner_preservation (mfderiv I₃ I₃ F y)
+      (Hyperboloid.riemannianMetric.inner y) (g.inner (F y))
+      (Hyperboloid.riemannianMetric.pos y) (fun v => hmetric y hy v v)
   obtain ⟨Φ, h₀, hΦ⟩ := hloc ⟨Hyperboloid.origin, hU0⟩
   let Ψ := Topology.PartialDiffeomorph.restrict Φ U hU
   have hΨ0 : Hyperboloid.origin ∈ Ψ.source := ⟨h₀, hU0⟩

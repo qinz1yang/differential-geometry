@@ -99,7 +99,10 @@ theorem IsWeakEvolutionSolution.ae_memWkp_three_and_memLp_wkpNorm_interior
     hu.exists_timeH1_cutoff_gradient_scalar_source hXcont hacont α hΩ hΩc hΩs
       hXsmooth hs₀ hs₁ hs₀₁ hΩ₁ hΩ₁Ω hη hηc hηs
   choose v w ℓ β f hproperties using hpacket
-  have h3 := ae_memWkp_three_and_memLp_wkpNorm_of_cutoff_gradient_timeH1
+  have hμtarget : μ.restrict (Icc t₀ t₁) = volume.restrict (Icc t₀ t₁) := by
+    rw [hμ, Measure.restrict_restrict_of_subset htarget]
+  rw [← hμtarget]
+  exact ae_memWkp_three_and_memLp_wkpNorm_of_cutoff_gradient_timeH1
     hG hs₀₁.le (hI.trans hreg) hs₀t₀ ht₁s₁ q α hΩ₁ hΩ₁c hΩ₁s
     hΩ₀ hΩ₀₁ hηone' hμ
     ((Lp.memLp u).mono_measure (Measure.restrict_le_self.trans Measure.restrict_le_self))
@@ -109,7 +112,6 @@ theorem IsWeakEvolutionSolution.ae_memWkp_three_and_memLp_wkpNorm_interior
     (fun i => (hproperties i).2.2.1)
     (fun i => (hproperties i).2.2.2.2.2.1)
     (fun i => (hproperties i).2.2.2.2.2.2.2)
-  simpa only [hμ, Measure.restrict_restrict_of_subset htarget] using h3
 
 theorem IsWeakEvolutionSolution.ae_memWkp_three_interior
     {q : SmoothRiemannianMetric I_hs M}

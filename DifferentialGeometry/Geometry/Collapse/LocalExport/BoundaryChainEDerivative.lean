@@ -335,8 +335,15 @@ theorem deriv_step_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S
       have h1 := mul_nonneg (mul_nonneg ha hbcut) (add_nonneg hL hH₀)
       have h2 := mul_nonneg hΞ (add_nonneg hL hH₀)
       linarith only [h1, h2, heg, hH₀]
-    exact (congrArg (fun u => ‖u - mvfderiv W.model S.boundaryOriginalMap p v‖)
-      (hc.trans hc2)).trans_le
+    have hstep : mvfderiv W.model ((actualSlotsV2_BAUGD S).adjust st σ.map ∘ y) p v =
+        mvfderiv W.model y p v := hc.trans hc2
+    have hnorm :
+        ‖mvfderiv W.model ((actualSlotsV2_BAUGD S).adjust st σ.map ∘ y) p v -
+          mvfderiv W.model S.boundaryOriginalMap p v‖ =
+        ‖mvfderiv W.model y p v - mvfderiv W.model S.boundaryOriginalMap p v‖ :=
+      congrArg (fun u : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) =>
+        ‖u - mvfderiv W.model S.boundaryOriginalMap p v‖) hstep
+    exact hnorm.trans_le
       ((hprior v).trans (mul_le_mul_of_nonneg_right hbig (Real.sqrt_nonneg _)))
 
 end Step

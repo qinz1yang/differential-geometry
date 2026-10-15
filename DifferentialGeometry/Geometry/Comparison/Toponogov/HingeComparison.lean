@@ -351,7 +351,8 @@ theorem hingeComparison_of_realizedConnectors
     have h' := h.mono (by
       intro (t : ℝ) (ht : t ∈ Icc (0 : ℝ) a)
       change -1 * t + a ∈ Icc (0 : ℝ) a
-      constructor <;> linarith [ht.1, ht.2])
+      simp only [neg_one_mul, neg_add_eq_sub]
+      exact ⟨sub_nonneg.mpr ht.2, sub_le_self a ht.1⟩)
     intro t ht
     have heqt : gamma =ᶠ[nhds t]
         (fun s : ℝ ↦ rep.curve (-1 * s + a)) :=
@@ -366,7 +367,7 @@ theorem hingeComparison_of_realizedConnectors
         (mfderiv 𝓘(ℝ, ℝ) I gamma t 1) = 1 := by
     intro t ht
     have htime : a - t ∈ Icc (0 : ℝ) a := by
-      constructor <;> linarith [ht.1, ht.2]
+      exact ⟨sub_nonneg.mpr ht.2, sub_le_self a ht.1⟩
     have hderiv := mfderiv_comp_reverse_apply_one (I := I)
       (gamma := rep.curve) (L := a) (t := t)
       (rep.smooth.mdifferentiableAt (by norm_num))
@@ -476,7 +477,7 @@ theorem hingeComparison_of_realizedConnectors
     positivity
   have hepsilonB : epsilon ≤ b := by
     dsimp only [epsilon]
-    linarith [min_le_right delta b, hb]
+    linarith only [min_le_right delta b, hb]
   have hsupport : ∀ r ∈ Ico (0 : ℝ) epsilon, S.support r ≤ F r := by
     intro r hr
     apply S.support_le r
@@ -484,8 +485,7 @@ theorem hingeComparison_of_realizedConnectors
     rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_nonneg hr.1]
     have hepsDelta : epsilon < delta := by
       dsimp only [epsilon]
-      have hmin := min_le_left delta b
-      linarith
+      linarith only [min_le_left delta b, hdelta]
     exact hr.2.trans hepsDelta
   have hzeroDomain : 0 ∈ S.domain := mem_of_mem_nhds S.domain_mem_nhds
   have hendpoint := convex_endpoint_ge_of_lower_support hb hepsilon hepsilonB

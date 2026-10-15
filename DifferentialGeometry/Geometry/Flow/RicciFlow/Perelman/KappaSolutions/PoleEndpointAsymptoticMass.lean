@@ -55,10 +55,20 @@ theorem tendsto_poleRescaledFlowSeq_redVolume
     Tendsto (fun k => redVolume
       ((poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term (eta k)).S
         0 p theta) atTop (𝓝 (asymptoticReducedVolume F.S b p)) := by
-  have h := intrinsicReducedVolume_tendsto_mul_atTop_of_antitone F.S b p hmono
-    (fun k => hsigma (eta k)) hescape htheta
-  simpa only [poleRescaledFlowSeq_redVolume F hcar hreg b hbmem tau q hsigma
-    _ p htheta] using h
+  have h : Tendsto
+      (fun k => intrinsicReducedVolume F.S b p ((tau (eta k) + b) * theta))
+      atTop (𝓝 (asymptoticReducedVolume F.S b p)) :=
+    intrinsicReducedVolume_tendsto_mul_atTop_of_antitone F.S b p hmono
+      (fun k => hsigma (eta k)) hescape htheta
+  have hseq :
+      (fun k => redVolume
+        ((poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term (eta k)).S
+          0 p theta) =
+      (fun k => intrinsicReducedVolume F.S b p ((tau (eta k) + b) * theta)) :=
+    funext (fun k =>
+      poleRescaledFlowSeq_redVolume F hcar hreg b hbmem tau q hsigma
+        (eta k) p htheta)
+  exact hseq.symm ▸ h
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
 

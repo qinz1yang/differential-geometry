@@ -203,19 +203,13 @@ theorem plugCoreCollarTransport_positive (i : Fin 2) :
     filter_upwards [τ.open_source.mem_nhds hx] with y hy
     exact E.plugCoreCollarTransport_apply h hlin d hs hI heq hc hn hρ hρ1 havρ i y hy
   have hd := he.mfderiv_eq (I := (Cᵢ i).model) (I' := (Sᵢ i).model)
-  have hbτ : Bijective (mfderiv (Cᵢ i).model (Sᵢ i).model τ x) := hd ▸ hb
   refine ⟨LinearEquiv.ofBijective
-    (mfderiv (Cᵢ i).model (Sᵢ i).model τ x).toLinearMap hbτ, fun v => rfl, ?_⟩
-  have hLE : LinearEquiv.ofBijective
-      (mfderiv (Cᵢ i).model (Sᵢ i).model τ x).toLinearMap hbτ =
-      LinearEquiv.ofBijective
-        (mfderiv (Cᵢ i).model (Sᵢ i).model (Kᵢ i).core x).toLinearMap hb := by
-    apply LinearEquiv.ext
-    intro v
+    (mfderiv (Cᵢ i).model (Sᵢ i).model (Kᵢ i).core x).toLinearMap hb, ?_, ?_⟩
+  · intro v
     exact congrArg (fun L : EuclideanSpace ℝ (Fin 3) →L[ℝ]
-      EuclideanSpace ℝ (Fin 3) => L v) hd
-  rw [hLE, E.plugCoreCollarTransport_apply h hlin d hs hI heq hc hn hρ hρ1 havρ i x hx]
-  exact ho
+      EuclideanSpace ℝ (Fin 3) => L v) hd.symm
+  · rw [E.plugCoreCollarTransport_apply h hlin d hs hI heq hc hn hρ hρ1 havρ i x hx]
+    exact ho
 
 theorem plugCoreCollarTransport_collar_target (i : Fin 2) :
     (((Bᵢ i).tori.collar 0).trans

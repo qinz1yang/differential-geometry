@@ -479,24 +479,22 @@ theorem dirichletWeakFormCompl_smoothMul_dirichletNirenbergTest_eq_shifted_integ
         Sobolev.diffQuot k s (B i) z * D i u z) * ((η z)^2 * Sobolev.diffQuot k s V z)) +
       a * ∫ z, Sobolev.diffQuot k s U z * ((η z)^2 * Sobolev.diffQuot k s V z) := by
   intro e ρ A B U P V D R
-  let N := nirenbergTestFunction k s η V
-  have hi := dirichletWeakFormCompl_smoothMul_dirichletNirenbergTest_eq_integral_chart
-    h α hΩ hΩc hΩs X a Bx hX hCg hequiv Cv hCv0 hCvtop hvol φ hη hηc k s hηs u v
-  dsimp only at hi
   have hV : MemLp V 2 (volume.restrict Ω) :=
     (memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs v).memLp
   have hU : MemLp U 2 (volume.restrict Ω) :=
     (memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs u).memLp
-  apply hi.trans
-  apply shifted_form_of_normalized_terms
-  · intro i j
-    exact integral_normalized_dirichlet_nirenberg_flux q h α hΩ hΩc hΩs φ hP hη hηc k i j s hηs u v
-  · intro i
-    have hBi : MemLp (fun z => B i z * D i u z) 2 (volume.restrict Ω) :=
-      (memLp_chart_vector_field_coefficient α hΩ hΩc hΩs X i).fun_mul (r := 2) (Lp.memLp (D i u))
-    exact integral_normalized_weight_nirenberg_eq hΩ.measurableSet hP hBi hV hη.continuous hηc k s hηs
-  · exact integral_normalized_reaction_nirenberg_eq hΩ.measurableSet hP hU hV a
-      hη.continuous hηc k s hηs
+  have hp (i j : Fin (Module.finrank ℝ EuN)) :=
+    integral_normalized_dirichlet_nirenberg_flux
+      q h α hΩ hΩc hΩs φ hP hη hηc k i j s hηs u v
+  have hd (i : Fin (Module.finrank ℝ EuN)) :=
+    integral_normalized_weight_nirenberg_eq hΩ.measurableSet hP
+      ((memLp_chart_vector_field_coefficient α hΩ hΩc hΩs X i).fun_mul
+        (r := 2) (Lp.memLp (D i u))) hV hη.continuous hηc k s hηs
+  have hr := integral_normalized_reaction_nirenberg_eq hΩ.measurableSet hP hU hV a
+    hη.continuous hηc k s hηs
+  exact (dirichletWeakFormCompl_smoothMul_dirichletNirenbergTest_eq_integral_chart
+    h α hΩ hΩc hΩs X a Bx hX hCg hequiv Cv hCv0 hCvtop hvol φ hη hηc k s hηs u v).trans
+      (shifted_form_of_normalized_terms _ _ _ _ _ _ hp hd hr)
 
 theorem dirichletWeakFormCompl_volumeDensity_smoothMul_dirichletNirenbergTest_eq_shifted_integral_chart
     {q : SmoothRiemannianMetric I_hs M}

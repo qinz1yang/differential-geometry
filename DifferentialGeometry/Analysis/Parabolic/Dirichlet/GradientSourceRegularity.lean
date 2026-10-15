@@ -209,10 +209,11 @@ private theorem exists_gradient_source_weak_partials
   have hex (k) := exists_lp_spatial_weak_partials_of_ae_eq_finite_sum hΩ
     (F k) (Y k) (DY k) (Co k) (fun s => (hCo k s).1)
       (fun s j => (hCo k s).2.1 j) (fun s => (hCo k s).2.2) (hYweak k) (hFformula k)
-  choose DF hDF hDFformula hDFnorm hWkp hNorm using hex
-  refine ⟨DF, hDF, ?_, hWkp, hNorm⟩
+  choose DF hDFdata using hex
+  refine ⟨DF, (fun k => (hDFdata k).1), ?_,
+    (fun k => (hDFdata k).2.2.2.1), (fun k => (hDFdata k).2.2.2.2)⟩
   · intro k j
-    filter_upwards [hDFformula k j, ae_all_iff.mpr (hYeq k),
+    filter_upwards [(hDFdata k).2.1 j, ae_all_iff.mpr (hYeq k),
       ae_all_iff.mpr (fun s => hDYeq k s j)] with p hp hy hdy
     rw [hp]
     apply Finset.sum_congr rfl

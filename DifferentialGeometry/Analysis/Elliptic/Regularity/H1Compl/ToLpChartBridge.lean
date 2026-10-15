@@ -328,16 +328,13 @@ theorem eLpNorm_chartPushed_chartPulledWeightedMeasure_restrict_le
       hKα_compact.image (toEuclidean (E := E)).symm.continuous
     have hK_E_ne : K_E.Nonempty := hKne.image _
     have hK_E_sub_target : K_E ⊆ (extChartAt I α).target := by
-      intro x hx
-      rcases hx with ⟨y, hy_kα, hxy⟩
+      rintro x ⟨y, hy_kα, rfl⟩
       have hy_target : y ∈
           DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α :=
         kαCompact_subset_chartTargetEuclid (I := I) (M := M) α hy_kα
-      rcases hy_target with ⟨z, hz_target, hzy⟩
-      have h_x_eq : x = z :=
-        hxy.symm.trans ((congrArg (toEuclidean (E := E)).symm hzy).symm.trans
-          ((toEuclidean (E := E)).symm_apply_apply z))
-      rw [h_x_eq]; exact hz_target
+      rcases hy_target with ⟨z, hz_target, rfl⟩
+      rw [(toEuclidean (E := E)).symm_apply_apply]
+      exact hz_target
     obtain ⟨C_K, hC_K_pos, hC_K_bnd⟩ :=
       Analysis.Sobolev.Chart.eLpNorm_chartPushedRaw_le_const_mul_eLpNorm_riemannianMeasure_uniform
         (I := I) (M := M) g α hK_E_compact hK_E_ne hK_E_sub_target hp_one hp_top
@@ -350,15 +347,14 @@ theorem eLpNorm_chartPushed_chartPulledWeightedMeasure_restrict_le
     have hv_support : tsupport v ⊆ (chartAt H α).source :=
       tsupport_pou_mul_subset_chartSource (I := I) (M := M) α u
     have hv_image_sub_K_E : (extChartAt I α) '' (tsupport v) ⊆ K_E := by
-      intro z hz
-      rcases hz with ⟨x, hx_support_v, hxz⟩
+      rintro z ⟨x, hx_support_v, rfl⟩
       have hx_support_ρα : x ∈ tsupport fun x : M => (chartAtlasPOU I M α : M → ℝ) x :=
         tsupport_pou_mul_subset_tsupport_pou (I := I) (M := M) α u hx_support_v
-      have h_toEz_in_Kα : (toEuclidean (E := E)) z ∈ kαCompact (I := I) (M := M) α := by
-        unfold kαCompact
-        exact ⟨z, ⟨x, hx_support_ρα, hxz⟩, rfl⟩
-      exact ⟨(toEuclidean (E := E)) z, h_toEz_in_Kα,
-        (toEuclidean (E := E)).symm_apply_apply z⟩
+      have h_toEz_in_Kα : (toEuclidean (E := E)) ((extChartAt I α) x) ∈
+          kαCompact (I := I) (M := M) α :=
+        ⟨(extChartAt I α) x, ⟨x, hx_support_ρα, rfl⟩, rfl⟩
+      exact ⟨(toEuclidean (E := E)) ((extChartAt I α) x), h_toEz_in_Kα,
+        (toEuclidean (E := E)).symm_apply_apply ((extChartAt I α) x)⟩
     have h_aeeq :
         DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed (I := I) (M := M)
           (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u =ᵐ[
@@ -371,18 +367,7 @@ theorem eLpNorm_chartPushed_chartPulledWeightedMeasure_restrict_le
         (I := I) (M := M) α)).mpr ?_
       refine Filter.Eventually.of_forall (fun y hy => ?_)
       exact chartPushed_eq_chartPushedRaw_on_chartTarget (I := I) (M := M) α u hy
-    have h_eLp_congr :
-        eLpNorm
-            (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed (I := I) (M := M)
-              (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u) p
-            ((chartPulledWeightedMeasure (I := I) g α).restrict
-              (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-                (I := I) (M := M) α)) =
-          eLpNorm (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α v) p
-            ((chartPulledWeightedMeasure (I := I) g α).restrict
-              (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-                (I := I) (M := M) α)) := MeasureTheory.eLpNorm_congr_ae h_aeeq
-    refine h_eLp_congr.le.trans ?_
+    refine (MeasureTheory.eLpNorm_congr_ae (p := p) h_aeeq).le.trans ?_
     have h_step1 :=
       eLpNorm_chartPulledWeighted_le_density_volume_on_kα
         (I := I) (M := M) g α M_sup hM_sup_pos hM_sup_bd
@@ -403,27 +388,12 @@ theorem eLpNorm_chartPushed_chartPulledWeightedMeasure_restrict_le
           eLpNorm u p (riemannianVolumeMeasure (I := I) (M := M) g) := by
       refine MeasureTheory.eLpNorm_mono_enorm hv_meas.aestronglyMeasurable (fun x => ?_)
       exact enorm_pou_mul_le (I := I) (M := M) α u x
-    calc eLpNorm (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α v) p
-            ((chartPulledWeightedMeasure (I := I) g α).restrict
-              (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-                (I := I) (M := M) α)) ≤
-          ENNReal.ofReal (M_sup ^ (1 / p.toReal)) *
-            eLpNorm (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α v) p
-              ((volume : Measure EuclN).restrict
-                (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-                  (I := I) (M := M) α)) := h_step1
-        _ ≤ ENNReal.ofReal (M_sup ^ (1 / p.toReal)) *
-              (ENNReal.ofReal C_K *
-                eLpNorm v p (riemannianVolumeMeasure (I := I) (M := M) g)) := by
-          exact mul_le_mul' le_rfl h_step2
-        _ ≤ ENNReal.ofReal (M_sup ^ (1 / p.toReal)) *
-              (ENNReal.ofReal C_K *
-                eLpNorm u p (riemannianVolumeMeasure (I := I) (M := M) g)) := by
-          exact mul_le_mul' le_rfl (mul_le_mul' le_rfl h_step3)
-        _ = ENNReal.ofReal (M_sup ^ (1 / p.toReal) * C_K) *
-              eLpNorm u p (riemannianVolumeMeasure (I := I) (M := M) g) := by
-          rw [← mul_assoc]
-          rw [← ENNReal.ofReal_mul (le_of_lt (Real.rpow_pos_of_pos hM_sup_pos _))]
+    have h_bound := h_step1.trans
+      (mul_le_mul' (le_refl (ENNReal.ofReal (M_sup ^ (1 / p.toReal))))
+        (h_step2.trans (mul_le_mul' (le_refl (ENNReal.ofReal C_K)) h_step3)))
+    exact h_bound.trans_eq (by
+      rw [← mul_assoc,
+        ← ENNReal.ofReal_mul (le_of_lt (Real.rpow_pos_of_pos hM_sup_pos _))])
   · refine ⟨1, zero_lt_one, ?_⟩
     intro u hu_meas
     have hρα_zero : ∀ x : M, (chartAtlasPOU I M α : M → ℝ) x = 0 := by
@@ -441,14 +411,8 @@ theorem eLpNorm_chartPushed_chartPulledWeightedMeasure_restrict_le
       unfold DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
       rw [hρα_zero, zero_mul]
     rw [h_chartPushed_zero]
-    have h_eLpNorm_zero :
-        eLpNorm (fun _ : EuclN => (0 : ℝ)) p
-          ((chartPulledWeightedMeasure (I := I) g α).restrict
-            (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) =
-              0 := by
-      have h_zero_eq : (fun _ : EuclN => (0 : ℝ)) = (0 : EuclN → ℝ) := rfl
-      rw [h_zero_eq, MeasureTheory.eLpNorm_zero]
-    rw [h_eLpNorm_zero]
+    change eLpNorm (0 : EuclN → ℝ) p _ ≤ _
+    rw [MeasureTheory.eLpNorm_zero]
     exact zero_le
 
 omit [NeZero (Module.finrank ℝ E)] in

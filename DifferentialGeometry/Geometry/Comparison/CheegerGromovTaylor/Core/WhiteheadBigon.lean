@@ -133,23 +133,20 @@ theorem intrinsicCore_min_regular
   obtain ⟨L, h2aL, hbudget, hsmallL⟩ :=
     exists_short_scale h4aR hsmall
   have ha : 0 ≤ a := (norm_nonneg (pt : E)).trans hpt
-  have haInner : a ≤ 3 * R / 4 := by linarith
+  have htwoa : 0 ≤ 2 * a := mul_nonneg zero_le_two ha
+  have haInner : a ≤ 3 * R / 4 :=
+    (le_add_of_nonneg_right (htwoa.trans h2aL.le)).trans hbudget.le
   have hdist :
       riemannianEDistOf (I := 𝓘(Real, E)) gExt (pt : E) (q : E) ≤
         ENNReal.ofReal (2 * a) :=
     intrinsicExt_edist_le (I := I) g hEnorm p hR hloc hpt hq haInner
-  have hdistReal :
-      (riemannianEDistOf
-        (I := 𝓘(Real, E)) gExt (pt : E) (q : E)).toReal ≤
-          2 * a :=
-    ENNReal.toReal_le_of_le_ofReal (mul_nonneg (by norm_num) ha) hdist
-  have hu2a :
-      Real.sqrt (gExt.inner (pt : E) u u) ≤ 2 * a := by
-    rw [minimizingVec_len
-      (I := 𝓘(Real, E)) gExt hExt (pt : E) (q : E)]
-    exact hdistReal
-  have huL : Real.sqrt (gExt.inner (pt : E) u u) ≤ L :=
-    hu2a.trans h2aL.le
+  have huL : Real.sqrt (gExt.inner (pt : E) u u) ≤ L := calc
+    Real.sqrt (gExt.inner (pt : E) u u) =
+        (riemannianEDistOf
+          (I := 𝓘(Real, E)) gExt (pt : E) (q : E)).toReal :=
+      minimizingVec_len (I := 𝓘(Real, E)) gExt hExt (pt : E) (q : E)
+    _ ≤ 2 * a := ENNReal.toReal_le_of_le_ofReal htwoa hdist
+    _ ≤ L := h2aL.le
   have hfence :
       ∀ t ∈ Set.Icc (0 : Real) 1,
         ‖intrinsicExtLaunch (I := I) g hEnorm p hR hloc

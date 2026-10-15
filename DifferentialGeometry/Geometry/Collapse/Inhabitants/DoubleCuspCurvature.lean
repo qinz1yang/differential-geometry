@@ -283,25 +283,29 @@ private theorem real_sectional (a : ℝ) (ha : 0 < a) (p : ℝ × Torus)
       (0, v.2) = v := by
     apply Prod.ext
     · change v.1 * (1 : ℝ) + 0 = v.1
-      ring
+      simp only [mul_one, add_zero]
     · change v.1 • (0 : EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) + v.2 = v.2
-      simp
+      simp only [smul_zero, zero_add]
   have hw : w.1 • ((1 : ℝ), (0 : EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))) +
       (0, w.2) = w := by
     apply Prod.ext
     · change w.1 * (1 : ℝ) + 0 = w.1
-      ring
+      simp only [mul_one, add_zero]
     · change w.1 • (0 : EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) + w.2 = w.2
-      simp
+      simp only [smul_zero, zero_add]
   have hz : v.1 • ((0 : ℝ), w.2) - w.1 • ((0 : ℝ), v.2) =
       (0, v.1 • w.2 - w.1 • v.2) := by
-    apply Prod.ext <;> simp
+    apply Prod.ext
+    · change v.1 * (0 : ℝ) - w.1 * (0 : ℝ) = 0
+      simp only [mul_zero, sub_self]
+    · rfl
   erw [hv, hw, hz] at hs
   change metricRm04StandardAt (doubleCuspRealMetric a ha) p v w w v = _ at hs
   have hm := real_mixed a ha p 1 1 (v.1 • w.2 - w.1 • v.2) (v.1 • w.2 - w.1 • v.2)
   have ht := real_vertical a ha p v.2 w.2 0
-  refine hs.trans ((congrArg₂ (fun x y : ℝ => x + y) hm ht).trans ?_)
-  ring
+  apply hs.trans
+  simpa only [mul_one, neg_mul, sub_eq_add_neg] using
+    congrArg₂ (fun x y : ℝ => x + y) hm ht
 
 private theorem real_inner (a : ℝ) (ha : 0 < a) (p : ℝ × Torus)
     (v w : ℝ × (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))) :

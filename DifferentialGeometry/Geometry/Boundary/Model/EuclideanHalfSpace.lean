@@ -468,79 +468,27 @@ private theorem inwardCoordAt_self_charted_eq
     DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary.inwardCoordAt
       (M := EuclideanHalfSpace n) α y =
       (instHasSmoothBoundary n).inwardCoordE := by
-  change ((trivializationAt (EuclideanSpace ℝ (Fin n))
-      (TangentSpace (modelWithCornersEuclideanHalfSpace n)) (α : EuclideanHalfSpace n)).symm
-        (y : EuclideanHalfSpace n)) (instHasSmoothBoundary n).inwardCoordE =
-      (instHasSmoothBoundary n).inwardCoordE
-  have h_symmL :
-      ((trivializationAt (EuclideanSpace ℝ (Fin n))
-          (TangentSpace (modelWithCornersEuclideanHalfSpace n))
-          (α : EuclideanHalfSpace n)).symmL ℝ (y : EuclideanHalfSpace n)) =
-        (tangentBundleCore (modelWithCornersEuclideanHalfSpace n)
-          (EuclideanHalfSpace n)).coordChange
-          (achart (EuclideanHalfSpace n) (α : EuclideanHalfSpace n))
-          (achart (EuclideanHalfSpace n) (y : EuclideanHalfSpace n))
-          (y : EuclideanHalfSpace n) :=
-    TangentBundle.symmL_trivializationAt_eq_core (𝕜 := ℝ) hy
-  have h_symm_to_symmL :
-      ((trivializationAt (EuclideanSpace ℝ (Fin n))
-          (TangentSpace (modelWithCornersEuclideanHalfSpace n))
-          (α : EuclideanHalfSpace n)).symm
-            (y : EuclideanHalfSpace n)) (instHasSmoothBoundary n).inwardCoordE =
-        ((trivializationAt (EuclideanSpace ℝ (Fin n))
-            (TangentSpace (modelWithCornersEuclideanHalfSpace n))
-            (α : EuclideanHalfSpace n)).symmL ℝ (y : EuclideanHalfSpace n))
-              (instHasSmoothBoundary n).inwardCoordE :=
-    ((trivializationAt (EuclideanSpace ℝ (Fin n))
-      (TangentSpace (modelWithCornersEuclideanHalfSpace n))
-      (α : EuclideanHalfSpace n)).symmL_apply hy
-        (instHasSmoothBoundary n).inwardCoordE).symm
-  rw [h_symm_to_symmL, h_symmL]
-  rw [tangentBundleCore_coordChange_achart]
-  set z₀ : EuclideanSpace ℝ (Fin n) := extChartAt (modelWithCornersEuclideanHalfSpace n)
-                                          (α : EuclideanHalfSpace n) (y : EuclideanHalfSpace n)
-  have h_z₀_in_range :
-      z₀ ∈ Set.range (modelWithCornersEuclideanHalfSpace n :
-                        EuclideanHalfSpace n → EuclideanSpace ℝ (Fin n)) := by
-    show z₀ ∈ Set.range (modelWithCornersEuclideanHalfSpace n)
-    refine ⟨(y : EuclideanHalfSpace n), ?_⟩
-    change (modelWithCornersEuclideanHalfSpace n) (y : EuclideanHalfSpace n) =
-        extChartAt (modelWithCornersEuclideanHalfSpace n) (α : EuclideanHalfSpace n)
-          (y : EuclideanHalfSpace n)
-    rfl
-  have h_phi_eq_id_on_range :
-      ∀ z ∈ Set.range (modelWithCornersEuclideanHalfSpace n :
-                        EuclideanHalfSpace n → EuclideanSpace ℝ (Fin n)),
-        ((extChartAt (modelWithCornersEuclideanHalfSpace n) (y : EuclideanHalfSpace n)) ∘
-          (extChartAt (modelWithCornersEuclideanHalfSpace n) (α : EuclideanHalfSpace n)).symm) z =
-            z := by
-    intro z hz
-    rcases hz with ⟨h, rfl⟩
-    change (modelWithCornersEuclideanHalfSpace n) ((modelWithCornersEuclideanHalfSpace n).symm
-            (modelWithCornersEuclideanHalfSpace n h)) =
-          (modelWithCornersEuclideanHalfSpace n) h
-    rw [(modelWithCornersEuclideanHalfSpace n).left_inv h]
-  have h_eq_on_range :
-      Set.EqOn ((extChartAt (modelWithCornersEuclideanHalfSpace n) (y : EuclideanHalfSpace n)) ∘
-                  (extChartAt (modelWithCornersEuclideanHalfSpace n)
-                    (α : EuclideanHalfSpace n)).symm)
-                (id : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n))
-                (Set.range (modelWithCornersEuclideanHalfSpace n)) := by
-    intro z hz
-    exact h_phi_eq_id_on_range z hz
-  have h_fderiv_phi :
-      fderivWithin ℝ ((extChartAt (modelWithCornersEuclideanHalfSpace n) (y : EuclideanHalfSpace n))
-        ∘
-                       (extChartAt (modelWithCornersEuclideanHalfSpace n)
-                         (α : EuclideanHalfSpace n)).symm)
-        (Set.range (modelWithCornersEuclideanHalfSpace n)) z₀ =
-      ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin n)) := by
-    have h_unique :
-        UniqueDiffWithinAt ℝ (Set.range (modelWithCornersEuclideanHalfSpace n)) z₀ :=
-      (modelWithCornersEuclideanHalfSpace n).uniqueDiffOn z₀ h_z₀_in_range
-    rw [fderivWithin_congr h_eq_on_range (h_eq_on_range h_z₀_in_range), fderivWithin_id h_unique]
-  rw [h_fderiv_phi]
-  rfl
+  let a : EuclideanHalfSpace n := α
+  let b : EuclideanHalfSpace n := y
+  let w : EuclideanSpace ℝ (Fin n) := (instHasSmoothBoundary n).inwardCoordE
+  let T := trivializationAt (EuclideanSpace ℝ (Fin n))
+    (TangentSpace (modelWithCornersEuclideanHalfSpace n)) a
+  let C := tangentBundleCore (modelWithCornersEuclideanHalfSpace n)
+    (EuclideanHalfSpace n)
+  have hb : b ∈ (chartAt (EuclideanHalfSpace n) a).source := hy
+  have hbC : b ∈ C.baseSet (achart (EuclideanHalfSpace n) b) := by
+    change b ∈ (chartAt (EuclideanHalfSpace n) b).source
+    exact mem_chart_source (EuclideanHalfSpace n) b
+  have hT : T.symmL ℝ b =
+      C.coordChange (achart (EuclideanHalfSpace n) b)
+        (achart (EuclideanHalfSpace n) b) b :=
+    TangentBundle.symmL_trivializationAt_eq_core (𝕜 := ℝ)
+      (I := modelWithCornersEuclideanHalfSpace n) hb
+  change T.symm b w = w
+  exact (T.symmL_apply (R := ℝ) hb w).symm.trans
+    ((congrArg (fun L : EuclideanSpace ℝ (Fin n) →L[ℝ]
+      EuclideanSpace ℝ (Fin n) => L w) hT).trans
+        (C.coordChange_self (achart (EuclideanHalfSpace n) b) b hbC w))
 
 instance instHasOrientableBoundary_self_EuclideanHalfSpace
     (n : ℕ) [NeZero n] :

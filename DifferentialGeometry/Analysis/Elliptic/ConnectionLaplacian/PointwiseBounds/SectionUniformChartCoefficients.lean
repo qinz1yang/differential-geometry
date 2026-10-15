@@ -192,6 +192,147 @@ private lemma uniform_coeff_three_blocks_sq_le
       mul_le_mul_of_nonneg_left (add_le_add (add_le_add ha hb) hc) (by norm_num)
     _ = 3 * (A + B + C) * S := by ring
 
+private lemma uniform_coeff_jet_sum_sq_bound
+    {ι κ : Type*} [Fintype ι] [Fintype κ]
+    (f : ι → κ → EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ)
+    (y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) (idx : ι) (jdx : κ)
+    (C_2 : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ)
+    (C_1 : ι → κ → Fin (Module.finrank ℝ E) → ℝ) (C_0 : ι → κ → ℝ)
+    (B2 B1 B0 : ℝ) (hB2_nn : 0 ≤ B2) (hB1_nn : 0 ≤ B1)
+    (hB2_bd : ∀ k l, |C_2 k l| ≤ B2)
+    (hB1_bd : ∀ i j m, |C_1 i j m| ≤ B1)
+    (hB0_bd : ∀ i j, |C_0 i j| ≤ B0)
+    (hf : ContDiffAt ℝ 2 (f idx jdx) y) :
+    ((∑ k, ∑ l, C_2 k l *
+        euclidPartial (E := E) l (euclidPartial (E := E) k (f idx jdx)) y) +
+      (∑ i, ∑ j, ∑ m, C_1 i j m * euclidPartial (E := E) m (f i j) y) +
+      (∑ i, ∑ j, C_0 i j * f i j y)) ^ 2 ≤
+      3 * ((Module.finrank ℝ E : ℝ) ^ 4 * B2 ^ 2 +
+        (Fintype.card ι : ℝ) * (Fintype.card κ : ℝ) *
+          (Module.finrank ℝ E : ℝ) ^ 2 * B1 ^ 2 +
+        (Fintype.card ι : ℝ) * (Fintype.card κ : ℝ) * B0 ^ 2) *
+        (∑ i, ∑ j, (‖iteratedFDeriv ℝ 2 (f i j) y‖ ^ 2 +
+          ‖fderiv ℝ (f i j) y‖ ^ 2 + (f i j y) ^ 2)) := by
+  classical
+  let n : ℕ := Module.finrank ℝ E
+  let cardI : ℕ := Fintype.card ι
+  let cardJ : ℕ := Fintype.card κ
+  set Block2 : ℝ := ∑ k : Fin n, ∑ l : Fin n,
+    C_2 k l * euclidPartial (E := E) l (euclidPartial (E := E) k (f idx jdx)) y
+  set Block1 : ℝ := ∑ i, ∑ j, ∑ m : Fin n,
+    C_1 i j m * euclidPartial (E := E) m (f i j) y
+  set Block0 : ℝ := ∑ i, ∑ j, C_0 i j * f i j y
+  set N_iter : (ι) → (κ) → ℝ :=
+    fun I' J' =>
+      ‖iteratedFDeriv ℝ 2
+        (f I' J') y‖
+    with hN_iter_def
+  set N_fd : (ι) → (κ) → ℝ :=
+    fun I' J' =>
+      ‖fderiv ℝ (f I' J') y‖
+    with hN_fd_def
+  set R0 : (ι) → (κ) → ℝ :=
+    fun I' J' => f I' J' y
+    with hR0_def
+  set H : (ι) → (κ) → ℝ :=
+    fun I' J' => (N_iter I' J') ^ 2 + (N_fd I' J') ^ 2 + (R0 I' J') ^ 2
+    with hH_def
+  have hH_nn : ∀ I' J', 0 ≤ H I' J' := by
+    intro I' J'
+    have h1 : 0 ≤ (N_iter I' J') ^ 2 := sq_nonneg _
+    have h2 : 0 ≤ (N_fd I' J') ^ 2 := sq_nonneg _
+    have h3 : 0 ≤ (R0 I' J') ^ 2 := sq_nonneg _
+    have h12 : 0 ≤ (N_iter I' J') ^ 2 + (N_fd I' J') ^ 2 :=
+      add_nonneg h1 h2
+    exact add_nonneg h12 h3
+  set BigSum : ℝ := ∑ I' : ι, ∑ J' : κ, H I' J'
+    with hBigSum_def
+  have hBigSum_nn : 0 ≤ BigSum :=
+    Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg (fun _ _ => hH_nn _ _))
+  set f_ij : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
+    f idx jdx
+    with hf_ij_def
+  have h_iter_dom : ‖iteratedFDeriv ℝ 2 f_ij y‖ ^ 2 ≤ BigSum := by
+    have h_le_H : (N_iter idx jdx) ^ 2 ≤ H idx jdx :=
+      (le_add_of_nonneg_right (sq_nonneg (N_fd idx jdx))).trans
+        (le_add_of_nonneg_right (sq_nonneg (R0 idx jdx)))
+    exact h_le_H.trans (uniform_coeff_double_sum_single_le H hH_nn idx jdx)
+  have h_fd_dom : (∑ I', ∑ J', (N_fd I' J') ^ 2) ≤ BigSum := by
+    refine Finset.sum_le_sum (fun I' _ => Finset.sum_le_sum (fun J' _ => ?_))
+    exact (le_add_of_nonneg_left (sq_nonneg (N_iter I' J'))).trans
+      (le_add_of_nonneg_right (sq_nonneg (R0 I' J')))
+  have h_raw_dom : (∑ I', ∑ J', (R0 I' J') ^ 2) ≤ BigSum := by
+    refine Finset.sum_le_sum (fun I' _ => Finset.sum_le_sum (fun J' _ => ?_))
+    exact le_add_of_nonneg_left
+      (add_nonneg (sq_nonneg (N_iter I' J')) (sq_nonneg (N_fd I' J')))
+  have h_Block2_BigSum : Block2 ^ 2 ≤ (n : ℝ) ^ 4 * B2 ^ 2 * BigSum := by
+    have h_each : ∀ k l : Fin n,
+        |C_2 k l * euclidPartial (E := E) l (euclidPartial (E := E) k f_ij) y| ≤
+          B2 * ‖iteratedFDeriv ℝ 2 f_ij y‖ := by
+      intro k l
+      have h_sq : (euclidPartial (E := E) l (euclidPartial (E := E) k f_ij) y) ^ 2 ≤
+          ‖iteratedFDeriv ℝ 2 f_ij y‖ ^ 2 :=
+        euclidPartial_sq_le_iteratedFDeriv_two_sq hf k l
+      have h_abs : |euclidPartial (E := E) l (euclidPartial (E := E) k f_ij) y| ≤
+          ‖iteratedFDeriv ℝ 2 f_ij y‖ :=
+        (abs_le_of_sq_le_sq' (by simpa only [sq_abs] using h_sq) (norm_nonneg _)).2
+      rw [abs_mul]
+      exact mul_le_mul (hB2_bd k l) h_abs (abs_nonneg _) hB2_nn
+    have h_block : Block2 ^ 2 ≤ (n : ℝ) ^ 4 * B2 ^ 2 *
+        ‖iteratedFDeriv ℝ 2 f_ij y‖ ^ 2 :=
+      uniform_coeff_fin_double_sum_sq_le_const
+        (fun k l => C_2 k l *
+          euclidPartial (E := E) l (euclidPartial (E := E) k f_ij) y)
+        B2 ‖iteratedFDeriv ℝ 2 f_ij y‖ h_each
+    exact h_block.trans (mul_le_mul_of_nonneg_left h_iter_dom
+      (mul_nonneg (pow_nonneg (Nat.cast_nonneg n) 4) (sq_nonneg B2)))
+  have h_Block1_BigSum : Block1 ^ 2 ≤
+      (cardI : ℝ) * (cardJ : ℝ) * (n : ℝ) ^ 2 * B1 ^ 2 * BigSum := by
+    have h_each : ∀ (I' : ι)
+        (J' : κ) (m : Fin n),
+        |C_1 I' J' m * euclidPartial (E := E) m
+          (f I' J') y| ≤
+          B1 * N_fd I' J' := by
+      intro I' J' m
+      have h_sq : (euclidPartial (E := E) m
+          (f I' J') y) ^ 2 ≤
+          (N_fd I' J') ^ 2 := euclidPartial_sq_le_fderiv_sq m
+      have h_abs : |euclidPartial (E := E) m
+          (f I' J') y| ≤
+          N_fd I' J' :=
+        (abs_le_of_sq_le_sq' (by simpa only [sq_abs] using h_sq) (norm_nonneg _)).2
+      rw [abs_mul]
+      exact mul_le_mul (hB1_bd I' J' m) h_abs (abs_nonneg _) hB1_nn
+    have h_block : Block1 ^ 2 ≤
+        (cardI : ℝ) * (cardJ : ℝ) * (n : ℝ) ^ 2 * B1 ^ 2 *
+          (∑ I', ∑ J', (N_fd I' J') ^ 2) := by
+      simpa only [Fintype.card_fin] using
+        uniform_coeff_triple_sum_sq_le_of_abs_le
+          (fun I' J' m => C_1 I' J' m * euclidPartial (E := E) m
+            (f I' J') y)
+          N_fd B1 h_each
+    exact h_block.trans (mul_le_mul_of_nonneg_left h_fd_dom
+      (mul_nonneg
+        (mul_nonneg (mul_nonneg (Nat.cast_nonneg cardI) (Nat.cast_nonneg cardJ))
+          (sq_nonneg (n : ℝ))) (sq_nonneg B1)))
+  have h_Block0_BigSum : Block0 ^ 2 ≤
+      (cardI : ℝ) * (cardJ : ℝ) * B0 ^ 2 * BigSum := by
+    have h_each : ∀ (I' : ι)
+        (J' : κ),
+        |C_0 I' J' * R0 I' J'| ≤ B0 * |R0 I' J'| := by
+      intro I' J'
+      rw [abs_mul]
+      exact mul_le_mul_of_nonneg_right (hB0_bd I' J') (abs_nonneg _)
+    have h_block : Block0 ^ 2 ≤ (cardI : ℝ) * (cardJ : ℝ) * B0 ^ 2 *
+        (∑ I', ∑ J', (R0 I' J') ^ 2) := by
+      simpa only [sq_abs] using uniform_coeff_double_sum_sq_le_of_abs_le
+        (fun I' J' => C_0 I' J' * R0 I' J') (fun I' J' => |R0 I' J'|) B0 h_each
+    exact h_block.trans (mul_le_mul_of_nonneg_left h_raw_dom
+      (mul_nonneg (mul_nonneg (Nat.cast_nonneg cardI) (Nat.cast_nonneg cardJ))
+        (sq_nonneg B0)))
+  exact uniform_coeff_three_blocks_sq_le _ _ _ _ _ _ _
+    h_Block2_BigSum h_Block1_BigSum h_Block0_BigSum
+
 theorem rawTensorConnLap_chartα_coeffs_uniform_bound_on_pouTsupport_T0_uniform
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (idx : Fin r → Fin (Module.finrank ℝ E))
@@ -328,181 +469,25 @@ theorem rawTensorConnLap_chartα_coeffs_uniform_bound_on_pouTsupport_T0_uniform
           (mul_nonneg (Nat.cast_nonneg cardI) (Nat.cast_nonneg cardJ))
           (sq_nonneg B0))), ?_⟩
   intro T₀ b hb_inter
-  have hidentity := hformula T₀ hb_inter
-  set y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
-    (toEuclidean (E := E)) ((extChartAt I α) b) with hy_def
-  have hb_tsupp : b ∈ tsupport (fun x : M =>
-      ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) := hb_inter.1
-  have hy_K : y ∈ K_set := ⟨b, hb_tsupp, rfl⟩
-  have hy_target : y ∈ chartTargetEuclid (I := I) (M := M) α := hK_sub hy_K
-  have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
-      (I := I) (M := M) α
-  have hy_mem_nhds : (chartTargetEuclid (I := I) (M := M) α) ∈ nhds y :=
-    h_open.mem_nhds hy_target
-  set lhs : ℝ := tensorChartComponentRaw (I := I) (M := M) g r s
-      (rawTensorConnLapSmooth (I := I) g r s T₀) α idx jdx b with hlhs_def
-  set Block2 : ℝ := ∑ k : Fin n, ∑ l : Fin n,
-      C_2 k l y *
-        euclidPartial (E := E) l
-          (euclidPartial (E := E) k
-            (chartPushedRaw I α
-              (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α idx jdx)))
-          y
-    with hBlock2_def
-  set Block1 : ℝ := ∑ I' : Fin r → Fin (Module.finrank ℝ E), ∑ J' : Fin s → Fin
-    (Module.finrank ℝ E), ∑ m : Fin n,
-      C_1 I' J' m y *
-        euclidPartial (E := E) m
-          (chartPushedRaw I α
-            (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J'))
-          y
-    with hBlock1_def
-  set Block0 : ℝ := ∑ I' : Fin r → Fin (Module.finrank ℝ E), ∑ J' : Fin s → Fin
-    (Module.finrank ℝ E),
-      C_0 I' J' y *
-        chartPushedRaw I α
-          (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J') y
-    with hBlock0_def
-  have h_lhs_eq : lhs = Block2 + Block1 + Block0 := by
-    simp only [hlhs_def, hBlock2_def, hBlock1_def, hBlock0_def, hy_def]
-    exact hidentity
-  set N_iter : (Fin r → Fin (Module.finrank ℝ E)) → (Fin s → Fin (Module.finrank ℝ E)) → ℝ :=
-    fun I' J' =>
-      ‖iteratedFDeriv ℝ 2
-        (chartPushedRaw I α
-          (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J')) y‖
-    with hN_iter_def
-  set N_fd : (Fin r → Fin (Module.finrank ℝ E)) → (Fin s → Fin (Module.finrank ℝ E)) → ℝ :=
-    fun I' J' =>
-      ‖fderiv ℝ (chartPushedRaw I α
-        (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J')) y‖
-    with hN_fd_def
-  set R0 : (Fin r → Fin (Module.finrank ℝ E)) → (Fin s → Fin (Module.finrank ℝ E)) → ℝ :=
-    fun I' J' => chartPushedRaw I α
-      (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J') y
-    with hR0_def
-  set H : (Fin r → Fin (Module.finrank ℝ E)) → (Fin s → Fin (Module.finrank ℝ E)) → ℝ :=
-    fun I' J' => (N_iter I' J') ^ 2 + (N_fd I' J') ^ 2 + (R0 I' J') ^ 2
-    with hH_def
-  have hH_nn : ∀ I' J', 0 ≤ H I' J' := by
-    intro I' J'
-    have h1 : 0 ≤ (N_iter I' J') ^ 2 := sq_nonneg _
-    have h2 : 0 ≤ (N_fd I' J') ^ 2 := sq_nonneg _
-    have h3 : 0 ≤ (R0 I' J') ^ 2 := sq_nonneg _
-    have h12 : 0 ≤ (N_iter I' J') ^ 2 + (N_fd I' J') ^ 2 :=
-      add_nonneg h1 h2
-    exact add_nonneg h12 h3
-  set BigSum : ℝ := ∑ I' : Fin r → Fin (Module.finrank ℝ E), ∑ J' : Fin s → Fin
-    (Module.finrank ℝ E), H I' J'
-    with hBigSum_def
-  have hBigSum_nn : 0 ≤ BigSum :=
-    Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg (fun _ _ => hH_nn _ _))
-  have h_chartPushed_cd_at_2 : ∀ (I' : Fin r → Fin (Module.finrank ℝ E))
-    (J' : Fin s → Fin (Module.finrank ℝ E)),
-      ContDiffAt ℝ 2 (chartPushedRaw I α
-        (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J')) y := by
-    intro I' J'
-    have h_inf : ContDiffAt ℝ ∞ (chartPushedRaw I α
-        (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J')) y :=
-      (chartPushedRaw_tensorChartComponentRaw_contDiffOn
-        (I := I) (M := M) g r s T₀ α I' J').contDiffAt hy_mem_nhds
-    apply h_inf.of_le
-    decide
-  set f_ij : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
-    chartPushedRaw I α
-      (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α idx jdx)
-    with hf_ij_def
-  have h_iter_dom : ‖iteratedFDeriv ℝ 2 f_ij y‖ ^ 2 ≤ BigSum := by
-    have h_le_H : (N_iter idx jdx) ^ 2 ≤ H idx jdx :=
-      (le_add_of_nonneg_right (sq_nonneg (N_fd idx jdx))).trans
-        (le_add_of_nonneg_right (sq_nonneg (R0 idx jdx)))
-    exact h_le_H.trans (uniform_coeff_double_sum_single_le H hH_nn idx jdx)
-  have h_fd_dom : (∑ I', ∑ J', (N_fd I' J') ^ 2) ≤ BigSum := by
-    refine Finset.sum_le_sum (fun I' _ => Finset.sum_le_sum (fun J' _ => ?_))
-    exact (le_add_of_nonneg_left (sq_nonneg (N_iter I' J'))).trans
-      (le_add_of_nonneg_right (sq_nonneg (R0 I' J')))
-  have h_raw_dom : (∑ I', ∑ J', (R0 I' J') ^ 2) ≤ BigSum := by
-    refine Finset.sum_le_sum (fun I' _ => Finset.sum_le_sum (fun J' _ => ?_))
-    exact le_add_of_nonneg_left
-      (add_nonneg (sq_nonneg (N_iter I' J')) (sq_nonneg (N_fd I' J')))
-  have h_Block2_BigSum : Block2 ^ 2 ≤ (n : ℝ) ^ 4 * B2 ^ 2 * BigSum := by
-    have h_each : ∀ k l : Fin n,
-        |C_2 k l y * euclidPartial (E := E) l (euclidPartial (E := E) k f_ij) y| ≤
-          B2 * ‖iteratedFDeriv ℝ 2 f_ij y‖ := by
-      intro k l
-      have h_sq : (euclidPartial (E := E) l (euclidPartial (E := E) k f_ij) y) ^ 2 ≤
-          ‖iteratedFDeriv ℝ 2 f_ij y‖ ^ 2 :=
-        euclidPartial_sq_le_iteratedFDeriv_two_sq (h_chartPushed_cd_at_2 idx jdx) k l
-      have h_abs : |euclidPartial (E := E) l (euclidPartial (E := E) k f_ij) y| ≤
-          ‖iteratedFDeriv ℝ 2 f_ij y‖ :=
-        (abs_le_of_sq_le_sq' (by simpa only [sq_abs] using h_sq) (norm_nonneg _)).2
-      rw [abs_mul]
-      exact mul_le_mul (hB2_bd k l y hy_K) h_abs (abs_nonneg _) hB2_nn
-    have h_block : Block2 ^ 2 ≤ (n : ℝ) ^ 4 * B2 ^ 2 *
-        ‖iteratedFDeriv ℝ 2 f_ij y‖ ^ 2 :=
-      uniform_coeff_fin_double_sum_sq_le_const
-        (fun k l => C_2 k l y *
-          euclidPartial (E := E) l (euclidPartial (E := E) k f_ij) y)
-        B2 ‖iteratedFDeriv ℝ 2 f_ij y‖ h_each
-    exact h_block.trans (mul_le_mul_of_nonneg_left h_iter_dom
-      (mul_nonneg (pow_nonneg (Nat.cast_nonneg n) 4) (sq_nonneg B2)))
-  have h_Block1_BigSum : Block1 ^ 2 ≤
-      (cardI : ℝ) * (cardJ : ℝ) * (n : ℝ) ^ 2 * B1 ^ 2 * BigSum := by
-    have h_each : ∀ (I' : Fin r → Fin (Module.finrank ℝ E))
-        (J' : Fin s → Fin (Module.finrank ℝ E)) (m : Fin n),
-        |C_1 I' J' m y * euclidPartial (E := E) m
-          (chartPushedRaw I α
-            (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J')) y| ≤
-          B1 * N_fd I' J' := by
-      intro I' J' m
-      have h_sq : (euclidPartial (E := E) m
-          (chartPushedRaw I α
-            (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J')) y) ^ 2 ≤
-          (N_fd I' J') ^ 2 := euclidPartial_sq_le_fderiv_sq m
-      have h_abs : |euclidPartial (E := E) m
-          (chartPushedRaw I α
-            (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J')) y| ≤
-          N_fd I' J' :=
-        (abs_le_of_sq_le_sq' (by simpa only [sq_abs] using h_sq) (norm_nonneg _)).2
-      rw [abs_mul]
-      exact mul_le_mul (hB1_bd I' J' m y hy_K) h_abs (abs_nonneg _) hB1_nn
-    have h_block : Block1 ^ 2 ≤
-        (cardI : ℝ) * (cardJ : ℝ) * (n : ℝ) ^ 2 * B1 ^ 2 *
-          (∑ I', ∑ J', (N_fd I' J') ^ 2) := by
-      simpa only [Fintype.card_fin] using
-        uniform_coeff_triple_sum_sq_le_of_abs_le
-          (fun I' J' m => C_1 I' J' m y * euclidPartial (E := E) m
-            (chartPushedRaw I α
-              (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J')) y)
-          N_fd B1 h_each
-    exact h_block.trans (mul_le_mul_of_nonneg_left h_fd_dom
-      (mul_nonneg
-        (mul_nonneg (mul_nonneg (Nat.cast_nonneg cardI) (Nat.cast_nonneg cardJ))
-          (sq_nonneg (n : ℝ))) (sq_nonneg B1)))
-  have h_Block0_BigSum : Block0 ^ 2 ≤
-      (cardI : ℝ) * (cardJ : ℝ) * B0 ^ 2 * BigSum := by
-    have h_each : ∀ (I' : Fin r → Fin (Module.finrank ℝ E))
-        (J' : Fin s → Fin (Module.finrank ℝ E)),
-        |C_0 I' J' y * R0 I' J'| ≤ B0 * |R0 I' J'| := by
-      intro I' J'
-      rw [abs_mul]
-      exact mul_le_mul_of_nonneg_right (hB0_bd I' J' y hy_K) (abs_nonneg _)
-    have h_block : Block0 ^ 2 ≤ (cardI : ℝ) * (cardJ : ℝ) * B0 ^ 2 *
-        (∑ I', ∑ J', (R0 I' J') ^ 2) := by
-      simpa only [sq_abs] using uniform_coeff_double_sum_sq_le_of_abs_le
-        (fun I' J' => C_0 I' J' y * R0 I' J') (fun I' J' => |R0 I' J'|) B0 h_each
-    exact h_block.trans (mul_le_mul_of_nonneg_left h_raw_dom
-      (mul_nonneg (mul_nonneg (Nat.cast_nonneg cardI) (Nat.cast_nonneg cardJ))
-        (sq_nonneg B0)))
-  have h_final : lhs ^ 2 ≤
-      3 * ((n : ℝ) ^ 4 * B2 ^ 2 +
-        (cardI : ℝ) * (cardJ : ℝ) * (n : ℝ) ^ 2 * B1 ^ 2 +
-        (cardI : ℝ) * (cardJ : ℝ) * B0 ^ 2) * BigSum := by
-    rw [h_lhs_eq]
-    exact uniform_coeff_three_blocks_sq_le _ _ _ _ _ _ _
-      h_Block2_BigSum h_Block1_BigSum h_Block0_BigSum
-  exact h_final
+  let y := (toEuclidean (E := E)) ((extChartAt I α) b)
+  have hy_K : y ∈ K_set := ⟨b, hb_inter.1, rfl⟩
+  have hy_mem_nhds : chartTargetEuclid (I := I) (M := M) α ∈ nhds y :=
+    (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
+      (I := I) (M := M) α).mem_nhds (hK_sub hy_K)
+  have hf : ContDiffAt ℝ 2
+      (chartPushedRaw I α
+        (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α idx jdx)) y :=
+    ((chartPushedRaw_tensorChartComponentRaw_contDiffOn
+      (I := I) (M := M) g r s T₀ α idx jdx).contDiffAt hy_mem_nhds).of_le (by decide)
+  rw [hformula T₀ hb_inter]
+  exact uniform_coeff_jet_sum_sq_bound
+    (fun I' J' => chartPushedRaw I α
+      (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J')) y idx jdx
+    (fun k l => C_2 k l y) (fun I' J' m => C_1 I' J' m y)
+    (fun I' J' => C_0 I' J' y) B2 B1 B0 hB2_nn hB1_nn
+    (fun k l => hB2_bd k l y hy_K)
+    (fun I' J' m => hB1_bd I' J' m y hy_K)
+    (fun I' J' => hB0_bd I' J' y hy_K) hf
 
 end Elliptic
 end Analysis

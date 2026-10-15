@@ -300,8 +300,8 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_P6SB2
   have hT1 : T ≤ 1 := (div_le_one hQb0).2 (hc1.trans hQb1)
   have hstep : 2 * (Ctime' : ℝ) * Qb * T ≤ 1 := by
     have h1 : 2 * (Ctime' : ℝ) * Qb * T = (Ctime' : ℝ) / max (Ctime' : ℝ) 1 := by
-      rw [hTdef]
-      field_simp
+      rw [hTdef, mul_assoc, mul_div_cancel₀ _ hQb0.ne', mul_one_div,
+        mul_div_mul_left _ _ (by norm_num : (2 : ℝ) ≠ 0)]
     rw [h1]
     exact (div_le_one hm0).2 (le_max_left _ _)
   have hnat : Tendsto (fun n : ℕ => (n : ℝ) + 1) atTop atTop :=
@@ -328,7 +328,8 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_P6SB2
     have h1 := mul_le_mul_of_nonneg_right hage (hR n).le
     have h2 : θ₀ * (((recordsK n i hi).static b).neck.scale)⁻¹ * R n =
         θ₀ * R n / ((recordsK n i hi).static b).neck.scale := by
-      field_simp
+      rw [div_eq_mul_inv]
+      exact mul_right_comm _ _ _
     have h3 : θ₀ * R n / ((recordsK n i hi).static b).neck.scale ≤ T := by
       rw [div_le_iff₀ hsc]
       exact hsep
@@ -339,8 +340,8 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_P6SB2
   have hσt : (σ n : ℝ) = t n := hσ n
   have hjσ : (K n).time (j n).castSucc < (σ n : ℝ) := by rw [hσt]; exact hjt n
   have hTR : T / R n ≤ 1 / R n := div_le_div_of_nonneg_right hT1 (hR n).le
-  have haSr : (aSeed n : ℝ) ≤ (K n).time i.succ := by
-    linarith only [hwn, hdep, hσt]
+  have haSr : (aSeed n : ℝ) ≤ (K n).time i.succ :=
+    hwn.trans (by rw [hσt]; exact sub_le_comm.mp hdep)
   let a : Icc (0 : ℝ) (K n).toHistory.horizon :=
     ⟨(K n).time i.succ, (aSeed n).2.1.trans haSr,
       (htle.trans hjσ.le).trans (σ n).2.2⟩
@@ -349,9 +350,12 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_P6SB2
   have haσ : a ≤ σ n := htle.trans hjσ.le
   have hdepth : (σ n : ℝ) - a ≤ T / R n := by rw [haval, hσt]; exact hdep
   have hLR : 1 / R n ≤ L n ^ 2 / R n :=
-    div_le_div_of_nonneg_right (by nlinarith only [hL6]) (hR n).le
-  have haL : (σ n : ℝ) - L n ^ 2 / R n ≤ a := by
-    linarith only [hdepth, hTR, hLR]
+    div_le_div_of_nonneg_right
+      (by
+        simpa only [pow_two, one_mul] using
+          mul_le_mul hL6 hL6 zero_le_one (zero_le_one.trans hL6)) (hR n).le
+  have haL : (σ n : ℝ) - L n ^ 2 / R n ≤ a :=
+    (sub_le_sub_left (hTR.trans hLR) _).trans (sub_le_comm.mp hdepth)
   have hRa' : 1 ≤ R n * a :=
     (hRa n).trans (mul_le_mul_of_nonneg_left haSr (hR n).le)
   have hact_a : (K n).toHistory.activeStage a = i.succ :=
@@ -385,8 +389,8 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_P6SB2
   have hcan' : ∀ (e : Fin (K n).eventCount) (he : (a : ℝ) ≤ (K n).toHistory.time e.succ) b,
       ((rec' e he).static b).hasCanonicalWindow := fun e he b => hcanK n e (hi.trans he) b
   have hacc1 : (pK n).modelAccuracy ≤ min ε₀ (1 / 2) := (haccK n).trans hacn
-  have hDm' : StandardCap.transitionEnd + 10 < (pK n).modelRadius := by
-    linarith only [hTEn, hradK n]
+  have hDm' : StandardCap.transitionEnd + 10 < (pK n).modelRadius :=
+    hTEn.trans_le ((le_add_of_nonneg_right zero_le_one).trans (hradK n))
   have hnc' := hnc0 (H := (K n).toHistory) (q := pK n) (T₀ := (a : ℝ)) rec'
     (hacc1.trans (min_le_left _ _)) (le_trans (by omega) (hordK n)) hcan'
   have hact_j : ∀ e : Fin (K n).eventCount, e.succ ≤ (K n).toHistory.activeStage (σ n) →
@@ -398,15 +402,17 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_P6SB2
     have hej := hact_j e he4
     have hse : 0 < ((rec' e he).static b').neck.scale := ((rec' e he).static b').neck.scale_pos
     have hM : 2 * (2 * (Qb * R n)) < ((rec' e he).static b').neck.scale :=
-      lt_scale_of_age_dichotomy_P6SB2 hθ₀ hsc hse (by linarith only [hae]) hage
+      lt_scale_of_age_dichotomy_P6SB2 hθ₀ hsc hse (sub_le_sub_left hae.le (t n)) hage
         (hsep4 n i hi b hl hage) (hsep4 n e (hi.trans he) b' hej)
     have hRQ : R n ≤ Qb * R n := le_mul_of_one_le_left (hR n).le hQb1
     have h6 : 2 * (3 / r ^ 2) < ((rec' e he).static b').neck.scale := by
       have h63 : 2 * (3 / r ^ 2) = 6 / r ^ 2 := by ring
       linarith only [hr6n, hRlt n, hRQ, hM, h63]
-    have hmx : max (3 / r ^ 2) (2 * (Qb * R n)) < ((rec' e he).static b').neck.scale / 2 :=
-      max_lt (by linarith only [h6]) (by linarith only [hM])
-    linarith only [hmx]
+    rcases le_total (3 / r ^ 2) (2 * (Qb * R n)) with hm | hm
+    · rw [max_eq_right hm]
+      exact hM
+    · rw [max_eq_left hm]
+      exact h6
   have hL0 : 0 ≤ L n := le_trans zero_le_one hL6
   have hprotC' := ObservedHistory.hprotC_of_ceiling_guarded_P6SB2 (K n).toHistory (haT n)
     (hsmall n) (hclock n) (seedTrace n) (hsT n) (has n) (y n) (L n) (hR n) hL0 (hgood n) hQb hstep

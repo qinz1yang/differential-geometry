@@ -53,41 +53,33 @@ theorem tensorSecondCovDeriv_add
   classical
   let cov := tensorCov (I := I) g r s
   have hcov_local := cov.isCovariantDerivativeOn (s := (Set.univ : Set M))
-  have hTd (y : M) : MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
-      (fun z : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) z (T z)) y :=
-    (hT y).mdifferentiableAt (by simp)
-  have hT'd (y : M) : MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
-      (fun z : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) z (T' z)) y :=
-    (hT' y).mdifferentiableAt (by simp)
-  have hcovT : MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
-      (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) y (covApply cov Y T y)) x :=
-    (covApplyRS_contMDiff (I := I) g r s hT hY x).mdifferentiableAt (by simp)
-  have hcovT' : MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
-      (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) y (covApply cov Y T' y)) x :=
-    (covApplyRS_contMDiff (I := I) g r s hT' hY x).mdifferentiableAt (by simp)
-  have hadd (y : M) : cov.toFun (fun z : M => T z + T' z) y =
-      cov.toFun T y + cov.toFun T' y := by
-    change cov.toFun (T + T') y = cov.toFun T y + cov.toFun T' y
-    exact hcov_local.add (σ := T) (σ' := T') (hTd y) (hT'd y)
-  have hcovApply_add : covApply cov Y (fun y : M => T y + T' y) =
-      fun y : M => covApply cov Y T y + covApply cov Y T' y := by
+  have hadd {S S' : Π b : M, TensorRSSpace r s I b}
+      (hS : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
+        (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
+          (E := fun z : M => TensorRSSpace r s I z) y (S y)))
+      (hS' : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
+        (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
+          (E := fun z : M => TensorRSSpace r s I z) y (S' y))) :
+      cov.toFun (S + S') = cov.toFun S + cov.toFun S' := by
     funext y
-    exact congrArg (fun A : TangentSpace I y →L[ℝ] TensorRSSpace r s I y =>
-      A (Y y)) (hadd y)
+    exact hcov_local.add (σ := S) (σ' := S')
+      ((hS y).mdifferentiableAt (by simp))
+      ((hS' y).mdifferentiableAt (by simp))
+  have hcovApply_add : covApply cov Y (fun y : M => T y + T' y) =
+      fun y : M => covApply cov Y T y + covApply cov Y T' y :=
+    congrArg (fun D : Π y : M, TangentSpace I y →L[ℝ] TensorRSSpace r s I y =>
+      fun y : M => D y (Y y)) (hadd hT hT')
   have hiter : cov.toFun (covApply cov Y (fun y : M => T y + T' y)) x =
       cov.toFun (covApply cov Y T) x + cov.toFun (covApply cov Y T') x :=
     (congrArg (fun S : Π b : M, TensorRSSpace r s I b =>
       cov.toFun S x) hcovApply_add).trans
-      (hcov_local.add (σ := covApply cov Y T) (σ' := covApply cov Y T') hcovT hcovT')
+      (congrFun (hadd (covApplyRS_contMDiff (I := I) g r s hT hY)
+        (covApplyRS_contMDiff (I := I) g r s hT' hY)) x)
   simp only [tensorSecondCovDeriv_def]
   refine (congrArg₂
     (fun A B : TangentSpace I x →L[ℝ] TensorRSSpace r s I x =>
       A (X x) - B _)
-    hiter (hadd x)).trans ?_
+    hiter (congrFun (hadd hT hT') x)).trans ?_
   exact add_sub_add_comm _ _ _ _
 
 omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in

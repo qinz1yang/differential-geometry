@@ -368,6 +368,51 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
 
 private theorem cornerRayBinding_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
 
+omit ambientDimension in
+private theorem cornerRayBinding_transfer_frame
+    {N : Type*} [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) ∞ N]
+    {ι : Type*} [DecidableEq ι]
+    (k : SmoothRiemannianMetric 𝓘(ℝ, E) N) (c c' : ℝ → N) (F : ι → ℝ → E)
+    (J : Set ℝ) (hJ : IsOpen J) (heq : ∀ r ∈ J, c r = c' r)
+    (hsm : ∀ i r, r ∈ J → ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, E)).tangent ∞
+      (fun q => (⟨c q, F i q⟩ : TangentBundle 𝓘(ℝ, E) N)) r)
+    (hpar : ∀ i r, r ∈ J → covDerivAlong k c (F i) r = 0)
+    (hON : ∀ r, r ∈ J → ∀ i j,
+      k.inner (c r) (F i r) (F j r) = if i = j then 1 else 0)
+    (hperp : ∀ r, r ∈ J → ∀ i,
+      k.inner (c r) (F i r) (curveVelocity (I := 𝓘(ℝ, E)) c r) = 0) :
+    (∀ i r, r ∈ J → ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, E)).tangent ∞
+      (fun q => (⟨c' q, F i q⟩ : TangentBundle 𝓘(ℝ, E) N)) r) ∧
+    (∀ i r, r ∈ J → covDerivAlong k c' (F i) r = 0) ∧
+    (∀ r, r ∈ J → ∀ i j,
+      k.inner (c' r) (F i r) (F j r) = if i = j then 1 else 0) ∧
+    (∀ r, r ∈ J → ∀ i,
+      k.inner (c' r) (F i r) (curveVelocity (I := 𝓘(ℝ, E)) c' r) = 0) := by
+  have hev (r : ℝ) (hr : r ∈ J) : c =ᶠ[𝓝 r] c' := by
+    filter_upwards [hJ.mem_nhds hr] with q hq
+    exact heq q hq
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro i r hr
+    refine (hsm i r hr).congr_of_eventuallyEq ?_
+    exact (hev r hr).mono fun q hq =>
+      (congrArg (fun x : N => (⟨x, F i q⟩ : TangentBundle 𝓘(ℝ, E) N)) hq).symm
+  · intro i r hr
+    exact (covDerivAlong_congr_curve k (γ := c) (γ' := c') (F i) (F i)
+      (hev r hr) (Eventually.of_forall fun _ => rfl)).symm.trans (hpar i r hr)
+  · intro r hr i j
+    exact (congrArg (fun x : N => k.inner x (F i r) (F j r)) (heq r hr)).symm.trans
+      (hON r hr i j)
+  · intro r hr i
+    have hvel : (curveVelocity (I := 𝓘(ℝ, E)) c r : E) =
+        (curveVelocity (I := 𝓘(ℝ, E)) c' r : E) := by
+      unfold curveVelocity
+      rw [(hev r hr).mfderiv_eq]
+      rfl
+    exact ((congrArg (fun x : N => k.inner x (F i r)
+      (curveVelocity (I := 𝓘(ℝ, E)) c' r)) (heq r hr)).symm.trans
+      ((congrArg (fun w : E => k.inner (c r) (F i r) w) hvel).symm)).trans
+        (hperp r hr i)
+
 /-- The common original pole family of `exists_boundary_common_pole_initial_frame` with, for every
 unit inward velocity `v` and every `G`-orthonormal family `e` normal to `v`, the `k`-parallel
 orthonormal normal frame along the actual phase curve `r ↦ boundaryPhasePoint k σ v r` on
@@ -502,12 +547,22 @@ theorem exists_boundary_corner_ray_pole_frame_OX124 (g : SmoothRiemannianMetric 
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k : SmoothRiemannianMetric 𝓘(ℝ, E) U := boundaryInteriorAtlasMetric g
-  dsimp only
-  obtain ⟨G, hcomplete, O, hpO, hG, V, ρ, hρ, hall, hbirth⟩ :=
-    exists_boundary_common_pole_initial_frame g p b hb
+  obtain ⟨G, hGdata⟩ := exists_boundary_common_pole_initial_frame g p b hb
+  have hcomplete := hGdata.1
+  obtain ⟨O, hOdata⟩ := hGdata.2
+  have hpO := hOdata.1
+  have hG := hOdata.2.1
+  obtain ⟨V, ρ, hρdata⟩ := hOdata.2.2
+  have hρ := hρdata.1
+  have hall := hρdata.2.1
+  have hbirth := hρdata.2.2
   refine ⟨G, hcomplete, O, hpO, hG, V, ρ, hρ, hall, ?_⟩
   intro v hv
-  obtain ⟨δ, hδ, a, ha, σ, W, ε, hdata⟩ := hbirth v hv
+  obtain ⟨δ, hδdata⟩ := hbirth v hv
+  have hδ := hδdata.1
+  obtain ⟨a, hadata⟩ := hδdata.2
+  have ha := hadata.1
+  obtain ⟨σ, W, ε, hdata⟩ := hadata.2
   have hvW := hdata.1
   have hε := hdata.2.1
   have hσ := hdata.2.2.1
@@ -524,8 +579,13 @@ theorem exists_boundary_corner_ray_pole_frame_OX124 (g : SmoothRiemannianMetric 
   intro hunit e heON heperp
   let y := extChartAt I p p
   have hy : y = extChartAt I p p := rfl
-  obtain ⟨_hmem, hτ, hgeo, hτ0, hτ'0, hspeed⟩ :=
-    boundaryPoleFlowFamily_complete_OX124 G hcomplete y v
+  have hcompleteFlow := boundaryPoleFlowFamily_complete_OX124 G hcomplete y v
+  have _hmem := hcompleteFlow.1
+  have hτ := hcompleteFlow.2.1
+  have hgeo := hcompleteFlow.2.2.1
+  have hτ0 := hcompleteFlow.2.2.2.1
+  have hτ'0 := hcompleteFlow.2.2.2.2.1
+  have hspeed := hcompleteFlow.2.2.2.2.2
   let τ := boundaryPoleFlowFamily G y v
   have hτdef : τ = boundaryPoleFlowFamily G y v := rfl
   change τ 0 = y at hτ0
@@ -540,36 +600,34 @@ theorem exists_boundary_corner_ray_pole_frame_OX124 (g : SmoothRiemannianMetric 
   have hphase' (r : ℝ) (hr : r ∈ Ioo (-a) (L - a)) :
       (σ v, r) ∈ k.geodesicFlowDomain ∧ boundaryPhasePoint k σ v r = ρ (v, r + a) := by
     have h := hphase (r + a) (htime r hr)
-    rw [hshift r] at h
-    exact ⟨h.1, h.2.1⟩
+    exact ⟨(hshift r) ▸ h.1,
+      (congrArg (boundaryPhasePoint k σ v) (hshift r)).symm.trans h.2.1⟩
   have hallv (r : ℝ) (hr : r ∈ Ioo (-a) (L - a)) :
       τ (r + a) ∈ (O : Set E) ∩ interior (extChartAt I p).target ∧
         (ρ (v, r + a) : M) = (extChartAt I p).symm (τ (r + a)) := by
     have h := hall (v, r + a) (hvV (r + a) (htime r hr))
     exact ⟨h.2.1, h.2.2.1⟩
+  have hambient (r : ℝ) (hr : r ∈ Ioo (-a) (L - a)) :
+      ((boundaryPhasePoint k σ v r : U) : M) = (extChartAt I p).symm (τ (r + a)) :=
+    (congrArg (fun x : U => (x : M)) (hphase' r hr).2).trans (hallv r hr).2
   have hρchart (r : ℝ) (hr : r ∈ Ioo (-a) (L - a)) :
       ((boundaryPhasePoint k σ v r : U) : M) ∈
-        (DifferentialGeometry.Manifold.interiorChart I ∞ p).source := by
-    rw [(hphase' r hr).2, (hallv r hr).2]
-    exact (DifferentialGeometry.Manifold.interiorChart I ∞ p).map_target (hallv r hr).1.2
+        (DifferentialGeometry.Manifold.interiorChart I ∞ p).source :=
+    (hambient r hr).symm ▸
+      (DifferentialGeometry.Manifold.interiorChart I ∞ p).map_target (hallv r hr).1.2
   have hcoord (r : ℝ) (hr : r ∈ Ioo (-a) (L - a)) :
-      extChartAt I p ((boundaryPhasePoint k σ v r : U) : M) = τ (r + a) := by
-    rw [(hphase' r hr).2, (hallv r hr).2]
-    exact (extChartAt I p).right_inv (interior_subset (hallv r hr).1.2)
+      extChartAt I p ((boundaryPhasePoint k σ v r : U) : M) = τ (r + a) :=
+    (congrArg (extChartAt I p) (hambient r hr)).trans
+      ((extChartAt I p).right_inv (interior_subset (hallv r hr).1.2))
   have hρO (r : ℝ) (hr : r ∈ Ioo (-a) (L - a)) : τ (r + a) ∈ O := (hallv r hr).1.1
   have hunitτ : ∀ t, t ∈ Icc (0 : ℝ) L →
       G.inner (τ t) (mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, E)) τ t 1)
-        (mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, E)) τ t 1) = 1 := by
-    intro t _ht
-    rw [hspeed t, hunit]
-  have heON' : ∀ i j, G.inner (τ 0) (e i) (e j) = if i = j then 1 else 0 := by
-    intro i j
-    rw [hτ0]
-    exact heON i j
-  have heperp' : ∀ i, G.inner (τ 0) (mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, E)) τ 0 1) (e i) = 0 := by
-    intro i
-    rw [hτ'0, hτ0]
-    exact heperp i
+        (mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, E)) τ t 1) = 1 :=
+    fun t _ => (hspeed t).trans hunit
+  have heON' : ∀ i j, G.inner (τ 0) (e i) (e j) = if i = j then 1 else 0 :=
+    fun i j => (congrArg (fun x : E => G.inner x (e i) (e j)) hτ0).trans (heON i j)
+  have heperp' : ∀ i, G.inner (τ 0) (mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, E)) τ 0 1) (e i) = 0 :=
+    fun i => (congrArg₂ (fun x w : E => G.inner x w (e i)) hτ0 hτ'0).trans (heperp i)
   obtain ⟨Φ, Z, hframe⟩ :=
     originalCorner_pole_frame_of_basis_OX124 g p G O hG a L hpos haL
       (fun r => boundaryPhasePoint k σ v r) τ hρchart hcoord hρO hτ
@@ -587,43 +645,13 @@ theorem exists_boundary_corner_ray_pole_frame_OX124 (g : SmoothRiemannianMetric 
   have hFON := hframe.2.2.2.2.2.2.2.2.2.2.1
   have hFperp := hframe.2.2.2.2.2.2.2.2.2.2.2.1
   have _hFunit := hframe.2.2.2.2.2.2.2.2.2.2.2.2
-  have hev (r : ℝ) (hr : r ∈ Ioo (-a) (L - a)) :
-      (fun q => Φ.symm (τ (q + a))) =ᶠ[𝓝 r] (fun q => boundaryPhasePoint k σ v q) := by
-    filter_upwards [isOpen_Ioo.mem_nhds hr] with q hq
-    exact hinv q hq
-  have hbase : ∀ {x x' : U}, x = x' → ∀ u w : E, k.inner x u w = k.inner x' u w := by
-    intro x x' h u w
-    subst h
-    rfl
-  refine ⟨L, haL, hLδ, Φ, Z, hsrc, hmap, hmet, hZ0, hZsm, hZpar, hZON,
-    fun r hr => ⟨(hphase' r hr).1, hinv r hr⟩, ?_, ?_, ?_, ?_⟩
-  · intro i r hr
-    refine (hFsm i r hr).congr_of_eventuallyEq ?_
-    filter_upwards [isOpen_Ioo.mem_nhds hr] with q hq
-    exact (congrArg (fun x : U => (⟨x, (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Φ.symm : E → U)
-      (τ (q + a)) (Z i (q + a)) : E)⟩ : TangentBundle 𝓘(ℝ, E) U)) (hinv q hq)).symm
-  · intro i r hr
-    have h := covDerivAlong_congr_curve k (γ := fun q => Φ.symm (τ (q + a)))
-      (γ' := fun q => boundaryPhasePoint k σ v q)
-      (fun q => mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Φ.symm : E → U) (τ (q + a)) (Z i (q + a)))
-      (fun q => mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Φ.symm : E → U) (τ (q + a)) (Z i (q + a)))
-      (hev r hr) (Eventually.of_forall fun _ => rfl)
-    rw [hFpar i r hr] at h
-    exact h.symm
-  · intro r hr i j
-    exact (hbase (hinv r hr) _ _).symm.trans (hFON r hr i j)
-  · intro r hr i
-    have hvel : (curveVelocity (I := 𝓘(ℝ, E)) (fun q => Φ.symm (τ (q + a))) r : E) =
-        (curveVelocity (I := 𝓘(ℝ, E)) (fun q => boundaryPhasePoint k σ v q) r : E) := by
-      unfold curveVelocity
-      rw [(hev r hr).mfderiv_eq]
-      rfl
-    have h := (hbase (hinv r hr)
-      (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Φ.symm : E → U) (τ (r + a)) (Z i (r + a)))
-      (curveVelocity (I := 𝓘(ℝ, E)) (fun q => Φ.symm (τ (q + a))) r)).symm.trans
-        (hFperp r hr i)
-    rw [hvel] at h
-    exact h
+  have htransfer := cornerRayBinding_transfer_frame k
+    (fun q => Φ.symm (τ (q + a))) (fun q => boundaryPhasePoint k σ v q)
+    (fun i q => mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Φ.symm : E → U)
+      (τ (q + a)) (Z i (q + a))) (Ioo (-a) (L - a)) isOpen_Ioo hinv
+    hFsm hFpar hFON hFperp
+  exact ⟨L, haL, hLδ, Φ, Z, hsrc, hmap, hmet, hZ0, hZsm, hZpar, hZON,
+    fun r hr => ⟨(hphase' r hr).1, hinv r hr⟩, htransfer⟩
 
 end Binding
 

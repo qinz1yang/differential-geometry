@@ -71,6 +71,72 @@ private theorem memLp_restrict_time_product
   rw [← Measure.prod_restrict] at hf
   exact hf.mono_measure (Measure.prod_mono Measure.restrict_le_self le_rfl)
 
+private theorem exists_lp_sum_source
+    {d : ℕ} {μ : Measure ℝ} [IsLocallyFiniteMeasure μ]
+    {Ω : Set (EuclideanSpace ℝ (Fin d))} (k : Fin d)
+    {v : Fin d → ℝ × EuclideanSpace ℝ (Fin d) → ℝ}
+    {v₀ : ℝ × EuclideanSpace ℝ (Fin d) → ℝ}
+    (hv : ∀ i, MemLp (v i) 2 (μ.prod (volume.restrict Ω)))
+    (hv₀ : MemLp v₀ 2 (μ.prod (volume.restrict Ω)))
+    (F : Fin d → Lp ℝ 2 (μ.prod (volume.restrict Ω)))
+    (F₀ : Lp ℝ 2 (μ.prod (volume.restrict Ω)))
+    (hF : ∀ i (φ : ℝ × EuclideanSpace ℝ (Fin d) → ℝ),
+      ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ → tsupport φ ⊆ univ ×ˢ Ω →
+        (∫ p, v i p * fderiv ℝ φ p (0, EuclideanSpace.single k 1)
+          ∂μ.prod (volume.restrict Ω)) =
+          -(∫ p, F i p * φ p ∂μ.prod (volume.restrict Ω)))
+    (hF₀ : ∀ (φ : ℝ × EuclideanSpace ℝ (Fin d) → ℝ),
+      ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ → tsupport φ ⊆ univ ×ˢ Ω →
+        (∫ p, v₀ p * fderiv ℝ φ p (0, EuclideanSpace.single k 1)
+          ∂μ.prod (volume.restrict Ω)) =
+          -(∫ p, F₀ p * φ p ∂μ.prod (volume.restrict Ω))) :
+    ∃ H : Lp ℝ 2 (μ.prod (volume.restrict Ω)),
+      ∀ (φ : ℝ × EuclideanSpace ℝ (Fin d) → ℝ),
+        ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ → tsupport φ ⊆ univ ×ˢ Ω →
+          (∫ p, ((∑ i, v i p) + v₀ p) * fderiv ℝ φ p (0, EuclideanSpace.single k 1)
+            ∂μ.prod (volume.restrict Ω)) =
+            -(∫ p, H p * φ p ∂μ.prod (volume.restrict Ω)) := by
+  classical
+  let f := fun p : ℝ × EuclideanSpace ℝ (Fin d) => (∑ i, F i p) + F₀ p
+  have hf : MemLp f 2 (μ.prod (volume.restrict Ω)) :=
+    (memLp_finsetSum Finset.univ fun i _ => Lp.memLp (F i)).add (Lp.memLp F₀)
+  refine ⟨hf.toLp f, ?_⟩
+  intro φ hφ hφc hφs
+  let dφ := fun p : ℝ × EuclideanSpace ℝ (Fin d) =>
+    fderiv ℝ φ p (0, EuclideanSpace.single k 1)
+  have hdφ : Continuous dφ :=
+    (hφ.continuous_fderiv (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0)).clm_apply continuous_const
+  have hdφc : HasCompactSupport dφ := hφc.fderiv_apply (𝕜 := ℝ) (0, EuclideanSpace.single k 1)
+  have hI (i) : Integrable (fun p => v i p * dφ p) (μ.prod (volume.restrict Ω)) :=
+    ((hv i).locallyIntegrable (by norm_num)).integrable_smul_right_of_hasCompactSupport hdφ hdφc
+  have hI₀ : Integrable (fun p => v₀ p * dφ p) (μ.prod (volume.restrict Ω)) :=
+    (hv₀.locallyIntegrable (by norm_num)).integrable_smul_right_of_hasCompactSupport hdφ hdφc
+  have hFI (i) : Integrable (fun p => F i p * φ p) (μ.prod (volume.restrict Ω)) :=
+    ((Lp.memLp (F i)).locallyIntegrable (by norm_num)).integrable_smul_right_of_hasCompactSupport
+      hφ.continuous hφc
+  have hFI₀ : Integrable (fun p => F₀ p * φ p) (μ.prod (volume.restrict Ω)) :=
+    ((Lp.memLp F₀).locallyIntegrable (by norm_num)).integrable_smul_right_of_hasCompactSupport
+      hφ.continuous hφc
+  calc
+    _ = (∑ i, ∫ p, v i p * dφ p ∂μ.prod (volume.restrict Ω)) +
+        ∫ p, v₀ p * dφ p ∂μ.prod (volume.restrict Ω) := by
+      simp_rw [add_mul, Finset.sum_mul]
+      rw [integral_add (integrable_finsetSum _ (fun i _ => hI i)) hI₀,
+        integral_finsetSum _ (fun i _ => hI i)]
+    _ = -(∫ p, f p * φ p ∂μ.prod (volume.restrict Ω)) := by
+      dsimp only [dφ]
+      simp_rw [hF _ φ hφ hφc hφs, hF₀ φ hφ hφc hφs]
+      simp only [f, add_mul, Finset.sum_mul]
+      rw [integral_add (integrable_finsetSum _ (fun i _ => hFI i)) hFI₀,
+        integral_finsetSum _ (fun i _ => hFI i)]
+      simp only [Finset.sum_neg_distrib, neg_add_rev]
+      ring
+    _ = _ := by
+      congr 1
+      apply integral_congr_ae
+      filter_upwards [hf.coeFn_toLp] with p hp
+      rw [hp]
+
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]
@@ -217,41 +283,7 @@ theorem IsWeakEvolutionSolution.exists_lp_weakPartial_localLowerSource
   choose F hF using fun i => exists_lp_product_source hΩ₀ k (hC i) (hDC i) (hCs i) (hV i)
     (Lp.memLp (DV i k)) (hVweak i)
   obtain ⟨F₀, hF₀⟩ := exists_lp_product_source hΩ₀ k hC₀ hDC₀ hC₀s hU (hV k) hUweak
-  let f := fun p : ℝ × EuStd => (∑ i, F i p) + F₀ p
-  have hf : MemLp f 2 (μ.prod (volume.restrict Ω₀)) :=
-    (memLp_finsetSum Finset.univ fun i _ => Lp.memLp (F i)).add (Lp.memLp F₀)
-  refine ⟨hf.toLp f, ?_⟩
-  intro φ hφ hφc hφs
-  let dφ := fun p : ℝ × EuStd => fderiv ℝ φ p (0, EuclideanSpace.single k 1)
-  have hdφ : Continuous dφ := (hφ.continuous_fderiv (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0)).clm_apply continuous_const
-  have hdφc : HasCompactSupport dφ := hφc.fderiv_apply (𝕜 := ℝ) (0, EuclideanSpace.single k 1)
-  have hI (i) : Integrable (fun p => C i p * V i p * dφ p) (μ.prod (volume.restrict Ω₀)) :=
-    (((hC i).fun_mul (r := 2) (hV i)).locallyIntegrable (by norm_num)).integrable_smul_right_of_hasCompactSupport hdφ hdφc
-  have hI₀ : Integrable (fun p => C₀ p * U p * dφ p) (μ.prod (volume.restrict Ω₀)) :=
-    ((hC₀.fun_mul (r := 2) hU).locallyIntegrable (by norm_num)).integrable_smul_right_of_hasCompactSupport hdφ hdφc
-  have hFI (i) : Integrable (fun p => F i p * φ p) (μ.prod (volume.restrict Ω₀)) :=
-    ((Lp.memLp (F i)).locallyIntegrable (by norm_num)).integrable_smul_right_of_hasCompactSupport hφ.continuous hφc
-  have hFI₀ : Integrable (fun p => F₀ p * φ p) (μ.prod (volume.restrict Ω₀)) :=
-    ((Lp.memLp F₀).locallyIntegrable (by norm_num)).integrable_smul_right_of_hasCompactSupport hφ.continuous hφc
-  calc
-    _ = (∑ i, ∫ p, C i p * V i p * dφ p ∂μ.prod (volume.restrict Ω₀)) +
-        ∫ p, C₀ p * U p * dφ p ∂μ.prod (volume.restrict Ω₀) := by
-      change (∫ p, ((∑ i, C i p * V i p) + C₀ p * U p) * dφ p ∂μ.prod (volume.restrict Ω₀)) = _
-      simp_rw [add_mul, Finset.sum_mul]
-      rw [integral_add (integrable_finsetSum _ (fun i _ => hI i)) hI₀,
-        integral_finsetSum _ (fun i _ => hI i)]
-    _ = -(∫ p, f p * φ p ∂μ.prod (volume.restrict Ω₀)) := by
-      dsimp only [dφ]
-      simp_rw [hF _ φ hφ hφc hφs, hF₀ φ hφ hφc hφs]
-      simp only [f, add_mul, Finset.sum_mul]
-      rw [integral_add (integrable_finsetSum _ (fun i _ => hFI i)) hFI₀,
-        integral_finsetSum _ (fun i _ => hFI i)]
-      simp only [Finset.sum_neg_distrib, neg_add_rev]
-      ring
-    _ = _ := by
-      congr 1
-      apply integral_congr_ae
-      filter_upwards [hf.coeFn_toLp] with p hp
-      rw [hp]
+  exact exists_lp_sum_source k (fun i => (hC i).fun_mul (r := 2) (hV i))
+    (hC₀.fun_mul (r := 2) hU) F F₀ hF hF₀
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

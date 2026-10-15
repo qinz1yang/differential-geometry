@@ -753,7 +753,7 @@ theorem exists_closed_realization_C14Z_RGC (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
       dite_eq_left hCT
   have hσthr : R.later.err.σcol ≤ threeSplittingExclusionThreshold.{0, 0} := h5.2.1.2.2.1
   have hβthr : R.later.excl.β₃ ≤ threeSplittingExclusionThreshold.{0, 0} := hβ3 ▸ h8.2.1.2.2.2.2
-  simp only [ClosedFamilyOnTailC14ZV4]
+  dsimp only [ClosedFamilyOnTailC14ZV4]
   refine ⟨eER ▸ hεr _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h8,
     eER ▸ hεr4 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h8,
     eER ▸ hεrcap _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h8,

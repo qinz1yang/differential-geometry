@@ -924,6 +924,121 @@ private theorem exists_level_arc_segment {g : M → ℝ} {c₂ : ℝ}
     rw [h1, hψv]
     exact hv'G
 
+private theorem exists_level_arc_smul_ne_zero : ∀ (m : ℕ) (A : (Fin n → ℝ) →L[ℝ] EuclideanSpace ℝ (Fin m)) (v : Fin n → ℝ) (r : ℝ),
+    r ≠ 0 → A v ≠ 0 → A (r • v) ≠ 0 := by
+  intro m A v r hr hv
+  rw [A.map_smul]
+  exact smul_ne_zero hr hv
+
+private theorem exists_level_arc_scaled_arg : ∀ ρ y : ℝ, 0 < ρ → |y| < 1 / 4 → ρ * (4 * y) ∈ Ioo (-ρ) ρ := by
+  intro ρ y hρ hy
+  rw [abs_lt] at hy
+  constructor <;> nlinarith only [hρ, hy.1, hy.2]
+
+private theorem exists_level_arc_left_arg : ∀ ρ t : ℝ, 0 < ρ → 0 ≤ t → t ≤ 4 / 3 → ρ * (t - 1) ∈ Icc (-ρ) ρ := by
+  intro ρ t hρ h0 h1
+  constructor <;> nlinarith only [hρ, h0, h1]
+
+private theorem exists_level_arc_right_arg : ∀ ρ t : ℝ, 0 < ρ → 5 / 3 < t → t ≤ 3 → ρ * (t - 2) ∈ Icc (-ρ) ρ := by
+  intro ρ t hρ h0 h1
+  constructor <;> nlinarith only [hρ, h0, h1]
+
+private theorem exists_level_arc_cos_int : ∀ (x : ℝ) (k : ℤ), Real.cos (2 * Real.pi * x) = Real.cos (2 * Real.pi * |x - k|) := by
+  intro x k
+  have h : 2 * Real.pi * |x - k| = |2 * Real.pi * (x - k)| := by
+    rw [abs_mul, abs_of_pos (show (0 : ℝ) < 2 * Real.pi by positivity)]
+  rw [h, Real.cos_abs, show 2 * Real.pi * (x - k) = 2 * Real.pi * x - k * (2 * Real.pi) by ring,
+    Real.cos_sub_int_mul_two_pi]
+
+private theorem exists_level_arc_angle_mem : ∀ w : ℝ, 0 ≤ w → w ≤ 1 / 2 → 2 * Real.pi * w ∈ Icc 0 Real.pi := fun w h0 h1 =>
+  ⟨by positivity, (mul_le_mul_of_nonneg_left h1 (by positivity)).trans (le_of_eq (by ring))⟩
+
+private theorem exists_level_arc_cos_le : ∀ c w θ, 0 ≤ w → w ≤ 1 / 2 → (Real.cos (2 * Real.pi * w) ≤ Real.cos (2 * Real.pi * (θ - c)) ↔ ∃ k : ℤ, |θ - c - k| ≤ w) := by
+  intro c w θ hw0 hw1
+  constructor
+  · intro h
+    refine ⟨round (θ - c), ?_⟩
+    have hr := abs_sub_round (θ - c)
+    rw [exists_level_arc_cos_int (θ - c) (round (θ - c))] at h
+    have := (Real.strictAntiOn_cos.le_iff_ge (exists_level_arc_angle_mem w hw0 hw1)
+      (exists_level_arc_angle_mem _ (abs_nonneg _) hr)).1 h
+    exact le_of_mul_le_mul_left this (by positivity)
+  · rintro ⟨k, hk⟩
+    rw [exists_level_arc_cos_int (θ - c) k]
+    exact (Real.strictAntiOn_cos.le_iff_ge (exists_level_arc_angle_mem w hw0 hw1)
+      (exists_level_arc_angle_mem _ (abs_nonneg _) (hk.trans hw1))).2
+      (mul_le_mul_of_nonneg_left hk (by positivity))
+
+private theorem exists_level_arc_cos_lt : ∀ c w θ, 0 ≤ w → w ≤ 1 / 2 → (Real.cos (2 * Real.pi * w) < Real.cos (2 * Real.pi * (θ - c)) ↔ ∃ k : ℤ, |θ - c - k| < w) := by
+  intro c w θ hw0 hw1
+  constructor
+  · intro h
+    refine ⟨round (θ - c), ?_⟩
+    have hr := abs_sub_round (θ - c)
+    rw [exists_level_arc_cos_int (θ - c) (round (θ - c))] at h
+    have := (Real.strictAntiOn_cos.lt_iff_gt (exists_level_arc_angle_mem w hw0 hw1)
+      (exists_level_arc_angle_mem _ (abs_nonneg _) hr)).1 h
+    exact lt_of_mul_lt_mul_left this (by positivity)
+  · rintro ⟨k, hk⟩
+    rw [exists_level_arc_cos_int (θ - c) k]
+    exact (Real.strictAntiOn_cos.lt_iff_gt (exists_level_arc_angle_mem w hw0 hw1)
+      (exists_level_arc_angle_mem _ (abs_nonneg _) (hk.le.trans hw1))).2
+      (mul_lt_mul_of_pos_left hk (by positivity))
+
+private theorem exists_level_arc_mfderiv_affine : ∀ (σ : ℝ → M) (α β t : ℝ), MDifferentiableAt 𝓘(ℝ, ℝ) I σ (α * t + β) →
+    mfderiv 𝓘(ℝ, ℝ) I (fun t => σ (α * t + β)) t 1 =
+      α • mfderiv 𝓘(ℝ, ℝ) I σ (α * t + β) 1 := by
+  intro σ α β t hσ
+  have hcd : ContDiff ℝ ∞ (fun t : ℝ => α * t + β) :=
+    (contDiff_const.mul contDiff_id).add contDiff_const
+  have haff : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => α * t + β) t :=
+    hcd.contMDiff.mdifferentiableAt (by simp)
+  have h := mfderiv_comp_apply (f := fun t : ℝ => α * t + β) (g := σ) t hσ haff 1
+  have h1 : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => α * t + β) t 1 = α • (1 : ℝ) := by
+    rw [mfderiv_eq_fderiv]
+    have hd : HasDerivAt (fun t : ℝ => α * t + β) (α * 1) t :=
+      ((hasDerivAt_id t).const_mul α).add_const β
+    exact (fderiv_apply_one_eq_deriv (f := fun t : ℝ => α * t + β) (x := t)).trans
+      (by rw [hd.deriv, smul_eq_mul])
+  rw [h1] at h
+  exact h.trans (ContinuousLinearMap.map_smul _ _ _)
+
+private theorem exists_level_arc_smooth_affine : ∀ (σ : ℝ → M) (ρ α β θ : ℝ), ContMDiffOn 𝓘(ℝ, ℝ) I ∞ σ (Ioo (-ρ) ρ) →
+    α * θ + β ∈ Ioo (-ρ) ρ → ContMDiffAt 𝓘(ℝ, ℝ) I ∞ (fun t => σ (α * t + β)) θ := by
+  intro σ ρ α β θ hσ hθ
+  have hcd : ContDiff ℝ ∞ (fun t : ℝ => α * t + β) :=
+    (contDiff_const.mul contDiff_id).add contDiff_const
+  exact (hσ.contMDiffAt (isOpen_Ioo.mem_nhds hθ)).comp θ hcd.contMDiff.contMDiffAt
+
+private theorem exists_level_arc_transverse_affine : ∀ (m : ℕ) (G : M → EuclideanSpace ℝ (Fin m)) (σ γ : ℝ → M) (ρ c : ℝ) (p : M),
+    0 < ρ → ContMDiffOn 𝓘(ℝ, ℝ) I ∞ σ (Ioo (-ρ) ρ) →
+    γ =ᶠ[𝓝 c] (fun t => σ (ρ * t + -(ρ * c))) → γ c = p →
+    mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) G p (mfderiv 𝓘(ℝ, ℝ) I σ 0 1) ≠ 0 →
+    mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) G (γ c) (mfderiv 𝓘(ℝ, ℝ) I γ c 1) ≠ 0 := by
+  intro m G σ γ ρ c p hρ hσ hev hγc htr
+  have hz : ρ * c + -(ρ * c) = 0 := by ring
+  have hmd0 : MDifferentiableAt 𝓘(ℝ, ℝ) I σ (ρ * c + -(ρ * c)) := by
+    rw [hz]
+    exact (hσ.contMDiffAt (isOpen_Ioo.mem_nhds ⟨by linarith only [hρ], hρ⟩)).mdifferentiableAt
+      (by simp)
+  have hd : mfderiv 𝓘(ℝ, ℝ) I γ c 1 = ρ • mfderiv 𝓘(ℝ, ℝ) I σ 0 1 := by
+    rw [hev.mfderiv_eq]
+    change mfderiv 𝓘(ℝ, ℝ) I (fun t => σ (ρ * t + -(ρ * c))) c 1 = _
+    rw [exists_level_arc_mfderiv_affine σ ρ (-(ρ * c)) c hmd0, mfderiv_congr_point hz]
+    rfl
+  rw [hd, mfderiv_congr_point hγc]
+  exact exists_level_arc_smul_ne_zero _ _ _ _ hρ.ne' htr
+
+private theorem exists_level_arc_period_shift : ∀ (ρ θ θ' β : ℝ) (k k' : ℤ), 0 < ρ →
+    (4 * ρ) * θ + (-(4 * ρ * k) - β) = (4 * ρ) * θ' + (-(4 * ρ * k') - β) →
+    ∃ j : ℤ, θ' = θ + j := by
+  intro ρ θ θ' β k k' hρ h
+  refine ⟨k' - k, ?_⟩
+  have h4 : (4 * ρ) * (θ' - θ - (k' - k)) = 0 := by linear_combination -h
+  rcases mul_eq_zero.1 h4 with h5 | h5
+  · exact absurd h5 (by positivity)
+  · push_cast; linarith only [h5]
+
 theorem exists_level_arc {g : M → ℝ} (hg : MorseStrip I g a b) (D : GradientLikeStrip I g a b crit)
     {q₁ q₂ : M} (hq₁ : q₁ ∈ crit) (hq₂ : q₂ ∈ crit) {ε : ℝ} {ℓ : ℕ} {c c₂ κ : ℝ}
     (hS : D.SlideSetup hq₁ hq₂ ε ℓ c c₂ κ) (L : Finset M)
@@ -943,21 +1058,9 @@ theorem exists_level_arc {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradient
       mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin (D.chart q₂ hq₂).k)) (D.rightCoord q₂ hq₂ ε) (γ 2)
           (mfderiv 𝓘(ℝ, ℝ) I γ 2 1) ≠ 0 := by
   classical
-  have hlin : ∀ (m : ℕ) (A : (Fin n → ℝ) →L[ℝ] EuclideanSpace ℝ (Fin m)) (v : Fin n → ℝ) (r : ℝ),
-      r ≠ 0 → A v ≠ 0 → A (r • v) ≠ 0 := by
-    intro m A v r hr hv
-    rw [A.map_smul]
-    exact smul_ne_zero hr hv
-  have harg : ∀ ρ y : ℝ, 0 < ρ → |y| < 1 / 4 → ρ * (4 * y) ∈ Ioo (-ρ) ρ := by
-    intro ρ y hρ hy
-    rw [abs_lt] at hy
-    constructor <;> nlinarith only [hρ, hy.1, hy.2]
-  have harI1 : ∀ ρ t : ℝ, 0 < ρ → 0 ≤ t → t ≤ 4 / 3 → ρ * (t - 1) ∈ Icc (-ρ) ρ := by
-    intro ρ t hρ h0 h1
-    constructor <;> nlinarith only [hρ, h0, h1]
-  have harI2 : ∀ ρ t : ℝ, 0 < ρ → 5 / 3 < t → t ≤ 3 → ρ * (t - 2) ∈ Icc (-ρ) ρ := by
-    intro ρ t hρ h0 h1
-    constructor <;> nlinarith only [hρ, h0, h1]
+  have harg := exists_level_arc_scaled_arg
+  have harI1 := exists_level_arc_left_arg
+  have harI2 := exists_level_arc_right_arg
   obtain ⟨J, hJdef⟩ : ∃ J : Set ℝ, J = Icc 0 (15 / 16) ∪ Icc (17 / 16) (31 / 16) ∪ Icc (33 / 16) 3 :=
     ⟨_, rfl⟩
   have hJc : IsCompact J := by
@@ -985,14 +1088,6 @@ theorem exists_level_arc {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradient
       {θ | Real.cos (2 * Real.pi * w) ≤ Real.cos (2 * Real.pi * (θ - c))} := ⟨_, rfl⟩
   obtain ⟨Uo, hUodef⟩ : ∃ Uo : ℝ → ℝ → Set ℝ, Uo = fun c w =>
       {θ | Real.cos (2 * Real.pi * w) < Real.cos (2 * Real.pi * (θ - c))} := ⟨_, rfl⟩
-  have hcosk : ∀ (x : ℝ) (k : ℤ), Real.cos (2 * Real.pi * x) = Real.cos (2 * Real.pi * |x - k|) := by
-    intro x k
-    have h : 2 * Real.pi * |x - k| = |2 * Real.pi * (x - k)| := by
-      rw [abs_mul, abs_of_pos (show (0 : ℝ) < 2 * Real.pi by positivity)]
-    rw [h, Real.cos_abs, show 2 * Real.pi * (x - k) = 2 * Real.pi * x - k * (2 * Real.pi) by ring,
-      Real.cos_sub_int_mul_two_pi]
-  have hwI : ∀ w : ℝ, 0 ≤ w → w ≤ 1 / 2 → 2 * Real.pi * w ∈ Icc 0 Real.pi := fun w h0 h1 =>
-    ⟨by positivity, (mul_le_mul_of_nonneg_left h1 (by positivity)).trans (le_of_eq (by ring))⟩
   have hw16 : (0 : ℝ) ≤ 1 / 16 ∧ (1 / 16 : ℝ) ≤ 1 / 2 := by norm_num
   have hw32 : (0 : ℝ) ≤ 1 / 32 ∧ (1 / 32 : ℝ) ≤ 1 / 2 := by norm_num
   have hw64 : (0 : ℝ) ≤ 1 / 64 ∧ (1 / 64 : ℝ) ≤ 1 / 2 := by norm_num
@@ -1000,40 +1095,11 @@ theorem exists_level_arc {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradient
   have h3216 : (1 / 32 : ℝ) < 1 / 16 := by norm_num
   have h164 : (1 / 16 : ℝ) < 1 / 4 := by norm_num
   have hmemP : ∀ c w θ, 0 ≤ w → w ≤ 1 / 2 → (θ ∈ Pc c w ↔ ∃ k : ℤ, |θ - c - k| ≤ w) := by
-    intro c w θ hw0 hw1
     rw [hPcdef]
-    simp only [mem_ofPred_eq]
-    constructor
-    · intro h
-      refine ⟨round (θ - c), ?_⟩
-      have hr := abs_sub_round (θ - c)
-      rw [hcosk (θ - c) (round (θ - c))] at h
-      have := (Real.strictAntiOn_cos.le_iff_ge (hwI w hw0 hw1)
-        (hwI _ (abs_nonneg _) hr)).1 h
-      exact le_of_mul_le_mul_left this (by positivity)
-    · rintro ⟨k, hk⟩
-      rw [hcosk (θ - c) k]
-      exact (Real.strictAntiOn_cos.le_iff_ge (hwI w hw0 hw1)
-        (hwI _ (abs_nonneg _) (hk.trans hw1))).2
-        (mul_le_mul_of_nonneg_left hk (by positivity))
+    exact exists_level_arc_cos_le
   have hmemU : ∀ c w θ, 0 ≤ w → w ≤ 1 / 2 → (θ ∈ Uo c w ↔ ∃ k : ℤ, |θ - c - k| < w) := by
-    intro c w θ hw0 hw1
     rw [hUodef]
-    simp only [mem_ofPred_eq]
-    constructor
-    · intro h
-      refine ⟨round (θ - c), ?_⟩
-      have hr := abs_sub_round (θ - c)
-      rw [hcosk (θ - c) (round (θ - c))] at h
-      have := (Real.strictAntiOn_cos.lt_iff_gt (hwI w hw0 hw1)
-        (hwI _ (abs_nonneg _) hr)).1 h
-      exact lt_of_mul_lt_mul_left this (by positivity)
-    · rintro ⟨k, hk⟩
-      rw [hcosk (θ - c) k]
-      exact (Real.strictAntiOn_cos.lt_iff_gt (hwI w hw0 hw1)
-        (hwI _ (abs_nonneg _) (hk.le.trans hw1))).2
-        (mul_lt_mul_of_pos_left hk (by positivity))
-  clear hcosk hwI
+    exact exists_level_arc_cos_lt
   have hPcl : ∀ c w, IsClosed (Pc c w) := fun c w => by
     rw [hPcdef]; exact isClosed_le continuous_const (by fun_prop)
   have hUop : ∀ c w, IsOpen (Uo c w) := fun c w => by
@@ -1050,48 +1116,9 @@ theorem exists_level_arc {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradient
     rw [show 2 * Real.pi * (θ + 1 - c) = 2 * Real.pi * (θ - c) + 2 * Real.pi by ring,
       Real.cos_add_two_pi]
   clear hUodef
-  have hmaff : ∀ (σ : ℝ → M) (α β t : ℝ), MDifferentiableAt 𝓘(ℝ, ℝ) I σ (α * t + β) →
-      mfderiv 𝓘(ℝ, ℝ) I (fun t => σ (α * t + β)) t 1 =
-        α • mfderiv 𝓘(ℝ, ℝ) I σ (α * t + β) 1 := by
-    intro σ α β t hσ
-    have hcd : ContDiff ℝ ∞ (fun t : ℝ => α * t + β) :=
-      (contDiff_const.mul contDiff_id).add contDiff_const
-    have haff : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => α * t + β) t :=
-      hcd.contMDiff.mdifferentiableAt (by simp)
-    have h := mfderiv_comp_apply (f := fun t : ℝ => α * t + β) (g := σ) t hσ haff 1
-    have h1 : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => α * t + β) t 1 = α • (1 : ℝ) := by
-      rw [mfderiv_eq_fderiv]
-      have hd : HasDerivAt (fun t : ℝ => α * t + β) (α * 1) t :=
-        ((hasDerivAt_id t).const_mul α).add_const β
-      exact (fderiv_apply_one_eq_deriv (f := fun t : ℝ => α * t + β) (x := t)).trans
-        (by rw [hd.deriv, smul_eq_mul])
-    rw [h1] at h
-    exact h.trans (ContinuousLinearMap.map_smul _ _ _)
-  have hsmaff : ∀ (σ : ℝ → M) (ρ α β θ : ℝ), ContMDiffOn 𝓘(ℝ, ℝ) I ∞ σ (Ioo (-ρ) ρ) →
-      α * θ + β ∈ Ioo (-ρ) ρ → ContMDiffAt 𝓘(ℝ, ℝ) I ∞ (fun t => σ (α * t + β)) θ := by
-    intro σ ρ α β θ hσ hθ
-    have hcd : ContDiff ℝ ∞ (fun t : ℝ => α * t + β) :=
-      (contDiff_const.mul contDiff_id).add contDiff_const
-    exact (hσ.contMDiffAt (isOpen_Ioo.mem_nhds hθ)).comp θ hcd.contMDiff.contMDiffAt
-  have htrv : ∀ (m : ℕ) (G : M → EuclideanSpace ℝ (Fin m)) (σ γ : ℝ → M) (ρ c : ℝ) (p : M),
-      0 < ρ → ContMDiffOn 𝓘(ℝ, ℝ) I ∞ σ (Ioo (-ρ) ρ) →
-      γ =ᶠ[𝓝 c] (fun t => σ (ρ * t + -(ρ * c))) → γ c = p →
-      mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) G p (mfderiv 𝓘(ℝ, ℝ) I σ 0 1) ≠ 0 →
-      mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) G (γ c) (mfderiv 𝓘(ℝ, ℝ) I γ c 1) ≠ 0 := by
-    intro m G σ γ ρ c p hρ hσ hev hγc htr
-    have hz : ρ * c + -(ρ * c) = 0 := by ring
-    have hmd0 : MDifferentiableAt 𝓘(ℝ, ℝ) I σ (ρ * c + -(ρ * c)) := by
-      rw [hz]
-      exact (hσ.contMDiffAt (isOpen_Ioo.mem_nhds ⟨by linarith only [hρ], hρ⟩)).mdifferentiableAt
-        (by simp)
-    have hd : mfderiv 𝓘(ℝ, ℝ) I γ c 1 = ρ • mfderiv 𝓘(ℝ, ℝ) I σ 0 1 := by
-      rw [hev.mfderiv_eq]
-      change mfderiv 𝓘(ℝ, ℝ) I (fun t => σ (ρ * t + -(ρ * c))) c 1 = _
-      rw [hmaff σ ρ (-(ρ * c)) c hmd0, mfderiv_congr_point hz]
-      rfl
-    rw [hd, mfderiv_congr_point hγc]
-    exact hlin _ _ _ _ hρ.ne' htr
-  clear hlin
+  have hmaff := exists_level_arc_mfderiv_affine (I := I) (M := M)
+  have hsmaff := exists_level_arc_smooth_affine (I := I) (M := M)
+  have htrv := exists_level_arc_transverse_affine (I := I) (M := M)
   have hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ g := hg.smooth
   have hε := hS.hε
   have hκ := hS.hκ
@@ -1595,15 +1622,7 @@ theorem exists_level_arc {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradient
       exact Or.inr ⟨k, hin2 θ k hk', ((hγ₁lam θ (Or.inr ⟨k, hk⟩)).trans
         (heq2 θ k _ le_rfl hk')).self_of_nhds⟩
   clear h3216 hmemU heq1 heq2 hin1 hin2 hγ₁lam
-  have hshift : ∀ (ρ θ θ' β : ℝ) (k k' : ℤ), 0 < ρ →
-      (4 * ρ) * θ + (-(4 * ρ * k) - β) = (4 * ρ) * θ' + (-(4 * ρ * k') - β) →
-      ∃ j : ℤ, θ' = θ + j := by
-    intro ρ θ θ' β k k' hρ h
-    refine ⟨k' - k, ?_⟩
-    have h4 : (4 * ρ) * (θ' - θ - (k' - k)) = 0 := by linear_combination -h
-    rcases mul_eq_zero.1 h4 with h5 | h5
-    · exact absurd h5 (by positivity)
-    · push_cast; linarith only [h5]
+  have hshift := exists_level_arc_period_shift
   have hinj : ∀ θ θ' s, (θ, s) ∈ (Uo (1 / 4) (1 / 32) ∪ Uo (1 / 2) (1 / 32)) ×ˢ (univ : Set ℝ) → (θ', s) ∈ (Uo (1 / 4) (1 / 32) ∪ Uo (1 / 2) (1 / 32)) ×ˢ (univ : Set ℝ) →
       hh θ s = hh θ' s → ∃ k : ℤ, θ' = θ + k := by
     rintro θ θ' s ⟨hθ, -⟩ ⟨hθ', -⟩ heq

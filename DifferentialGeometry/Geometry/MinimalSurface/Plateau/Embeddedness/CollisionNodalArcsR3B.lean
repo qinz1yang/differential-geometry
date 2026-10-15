@@ -150,129 +150,186 @@ theorem CuspIncompressibility.ConsumerAudit.confHarm_zero_germ_or_smooth_nodal_a
       CuspIncompressibility.ConsumerAudit.confHarm_weak_inverse_gauge_with_contact_R3B
         hsmI hconfI hharmI hd3 ha hb hab hvalue hDa hDb hnot
   refine ⟨N, e₁, e₂, O, ?_⟩
-  obtain ⟨hNN, hdata⟩ := hdata
+  have hNN := hdata.1
+  have hdata := hdata.2
   refine ⟨hNN, ?_⟩
-  obtain ⟨hPN, hdata⟩ := hdata
+  have hPN := hdata.1
+  have hdata := hdata.2
   refine ⟨hPN, ?_⟩
-  obtain ⟨hsplit, hdata⟩ := hdata
+  have hsplit := hdata.1
+  have hdata := hdata.2
   refine ⟨hsplit, ?_⟩
-  obtain ⟨hae₁, hdata⟩ := hdata
+  have hae₁ := hdata.1
+  have hdata := hdata.2
   refine ⟨hae₁, ?_⟩
-  obtain ⟨hbe₂, hdata⟩ := hdata
+  have hbe₂ := hdata.1
+  have hdata := hdata.2
   refine ⟨hbe₂, ?_⟩
-  obtain ⟨he₁s, hdata⟩ := hdata
+  have he₁s := hdata.1
+  have hdata := hdata.2
   refine ⟨he₁s, ?_⟩
-  obtain ⟨he₂s, hdata⟩ := hdata
+  have he₂s := hdata.1
+  have hdata := hdata.2
   refine ⟨he₂s, ?_⟩
-  obtain ⟨hdisj, hdata⟩ := hdata
+  have hdisj := hdata.1
+  have hdata := hdata.2
   refine ⟨hdisj, ?_⟩
-  obtain ⟨he₁, hdata⟩ := hdata
+  have he₁ := hdata.1
+  have hdata := hdata.2
   refine ⟨he₁, ?_⟩
-  obtain ⟨he₂, hdata⟩ := hdata
+  have he₂ := hdata.1
+  have hdata := hdata.2
   refine ⟨he₂, ?_⟩
-  obtain ⟨hOo, hdata⟩ := hdata
+  have hOo := hdata.1
+  have hdata := hdata.2
   refine ⟨hOo, ?_⟩
-  obtain ⟨haO, hdata⟩ := hdata
+  have haO := hdata.1
+  have hdata := hdata.2
   refine ⟨haO, ?_⟩
-  obtain ⟨hOsub, hdata⟩ := hdata
+  have hOsub := hdata.1
+  have hdata := hdata.2
   refine ⟨hOsub, ?_⟩
-  obtain ⟨hw0, hdata⟩ := hdata
+  have hw0 := hdata.1
+  have hdata := hdata.2
   refine ⟨hw0, ?_⟩
-  obtain ⟨hDw0, hdata⟩ := hdata
+  have hDw0 := hdata.1
+  have hdata := hdata.2
   refine ⟨hDw0, ?_⟩
-  obtain ⟨hrecon, hdata⟩ := hdata
+  have hrecon := hdata.1
+  have hdata := hdata.2
   refine ⟨hrecon, ?_⟩
   obtain ⟨A, beta, c, e, lam, hdata⟩ := hdata
   refine ⟨A, beta, c, e, lam, ?_⟩
-  obtain ⟨hpdeOriginal, hdata⟩ := hdata
+  have hpdeOriginal := hdata.1
+  have hdata := hdata.2
   refine ⟨hpdeOriginal, ?_⟩
-  obtain ⟨hep, hdata⟩ := hdata
+  have hep := hdata.1
+  have hdata := hdata.2
   refine ⟨hep, ?_⟩
-  obtain ⟨heO, hdata⟩ := hdata
+  have heO := hdata.1
+  have hdata := hdata.2
   refine ⟨heO, ?_⟩
-  obtain ⟨he0, hdata⟩ := hdata
+  have he0 := hdata.1
+  have hdata := hdata.2
   refine ⟨he0, ?_⟩
-  obtain ⟨he, hdata⟩ := hdata
+  have he := hdata.1
+  have hdata := hdata.2
   refine ⟨he, ?_⟩
-  obtain ⟨hei, hdata⟩ := hdata
+  have hei := hdata.1
+  have hdata := hdata.2
   refine ⟨hei, ?_⟩
-  obtain ⟨hlam, hdata⟩ := hdata
+  have hlam := hdata.1
+  have hdata := hdata.2
   refine ⟨hlam, ?_⟩
-  obtain ⟨hlampos, hdata⟩ := hdata
+  have hlampos := hdata.1
+  have hdata := hdata.2
   refine ⟨hlampos, ?_⟩
-  obtain ⟨hv0, hdata⟩ := hdata
+  have hv0 := hdata.1
+  have hdata := hdata.2
   refine ⟨hv0, ?_⟩
-  obtain ⟨hDv0, hdata⟩ := hdata
+  have hDv0 := hdata.1
+  have hdata := hdata.2
   refine ⟨hDv0, ?_⟩
-  obtain ⟨hv, hdata⟩ := hdata
+  have hv := hdata.1
+  have hdata := hdata.2
   refine ⟨hv, ?_⟩
-  obtain ⟨hB, hdata⟩ := hdata
+  have hB := hdata.1
+  have hdata := hdata.2
   refine ⟨hB, ?_⟩
-  obtain ⟨hq, hdata⟩ := hdata
+  have hq := hdata.1
+  have hdata := hdata.2
   refine ⟨hq, ?_⟩
-  obtain ⟨hpde, hdata⟩ := hdata
+  have hpde := hdata.1
+  have hdata := hdata.2
   refine ⟨hpde, ?_⟩
-  obtain ⟨hmap, hdata⟩ := hdata
+  have hmap := hdata.1
+  have hdata := hdata.2
   refine ⟨hmap, ?_⟩
-  obtain ⟨hzeros, hdata⟩ := hdata
+  have hzeros := hdata.1
+  have hdata := hdata.2
   refine ⟨hzeros, ?_⟩
-  obtain ⟨hZ0, hdata⟩ := hdata
+  have hZ0 := hdata.1
+  have hdata := hdata.2
   refine ⟨hZ0, ?_⟩
-  obtain ⟨hZ, hdata⟩ := hdata
+  have hZ := hdata.1
+  have hdata := hdata.2
   refine ⟨hZ, ?_⟩
-  obtain ⟨hlinear, hdata⟩ := hdata
+  have hlinear := hdata.1
+  have hdata := hdata.2
   refine ⟨hlinear, ?_⟩
-  obtain ⟨hconjugate, hdata⟩ := hdata
+  have hconjugate := hdata.1
+  have hdata := hdata.2
   refine ⟨hconjugate, ?_⟩
-  obtain ⟨hsystem, hdata⟩ := hdata
+  have hsystem := hdata.1
+  have hdata := hdata.2
   refine ⟨hsystem, ?_⟩
-  obtain ⟨hzero, hdata⟩ := hdata
+  have hzero := hdata.1
+  have hdata := hdata.2
   refine ⟨hzero, ?_⟩
   obtain ⟨T, C, hdata⟩ := hdata
   refine ⟨T, C, ?_⟩
-  obtain ⟨hTo, hdata⟩ := hdata
+  have hTo := hdata.1
+  have hdata := hdata.2
   refine ⟨hTo, ?_⟩
-  obtain ⟨h0T, hdata⟩ := hdata
+  have h0T := hdata.1
+  have hdata := hdata.2
   refine ⟨h0T, ?_⟩
-  obtain ⟨hTe, hdata⟩ := hdata
+  have hTe := hdata.1
+  have hdata := hdata.2
   refine ⟨hTe, ?_⟩
-  obtain ⟨hC, hdata⟩ := hdata
+  have hC := hdata.1
+  have hdata := hdata.2
   refine ⟨hC, ?_⟩
-  obtain ⟨hbound, hdata⟩ := hdata
+  have hbound := hdata.1
+  have hdata := hdata.2
   refine ⟨hbound, ?_⟩
   obtain ⟨R, hdata⟩ := hdata
   refine ⟨R, ?_⟩
-  obtain ⟨hR, hdata⟩ := hdata
+  have hR := hdata.1
+  have hdata := hdata.2
   refine ⟨hR, ?_⟩
-  obtain ⟨hRT, hdata⟩ := hdata
+  have hRT := hdata.1
+  have hdata := hdata.2
   refine ⟨hRT, ?_⟩
-  obtain ⟨hk, hdata⟩ := hdata
+  have hk := hdata.1
+  have hdata := hdata.2
   refine ⟨hk, ?_⟩
   obtain ⟨K, hdata⟩ := hdata
   refine ⟨K, ?_⟩
-  obtain ⟨hKmeas, hdata⟩ := hdata
+  have hKmeas := hdata.1
+  have hdata := hdata.2
   refine ⟨hKmeas, ?_⟩
-  obtain ⟨hKeq, hdata⟩ := hdata
+  have hKeq := hdata.1
+  have hdata := hdata.2
   refine ⟨hKeq, ?_⟩
-  obtain ⟨hKbound, hdata⟩ := hdata
+  have hKbound := hdata.1
+  have hdata := hdata.2
   refine ⟨hKbound, ?_⟩
-  obtain ⟨hKzero, hdata⟩ := hdata
+  have hKzero := hdata.1
+  have hdata := hdata.2
   refine ⟨hKzero, ?_⟩
   obtain ⟨P, hdata⟩ := hdata
   refine ⟨P, ?_⟩
-  obtain ⟨hnear, hdata⟩ := hdata
+  have hnear := hdata.1
+  have hdata := hdata.2
   refine ⟨hnear, ?_⟩
-  obtain ⟨hunit, hdata⟩ := hdata
+  have hunit := hdata.1
+  have hdata := hdata.2
   refine ⟨hunit, ?_⟩
-  obtain ⟨hH0, hdata⟩ := hdata
+  have hH0 := hdata.1
+  have hdata := hdata.2
   refine ⟨hH0, ?_⟩
-  obtain ⟨hrep, hdata⟩ := hdata
+  have hrep := hdata.1
+  have hdata := hdata.2
   refine ⟨hrep, ?_⟩
-  obtain ⟨hPunit, hdata⟩ := hdata
+  have hPunit := hdata.1
+  have hdata := hdata.2
   refine ⟨hPunit, ?_⟩
-  obtain ⟨hweak, hdata⟩ := hdata
+  have hweak := hdata.1
+  have hdata := hdata.2
   refine ⟨hweak, ?_⟩
-  obtain ⟨hcontinuous, hdata⟩ := hdata
+  have hcontinuous := hdata.1
+  have hdata := hdata.2
   refine ⟨hcontinuous, ?_⟩
   have hintegral := hdata
   refine ⟨hintegral, ?_⟩

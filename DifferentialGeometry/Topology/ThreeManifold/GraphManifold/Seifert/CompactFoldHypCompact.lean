@@ -125,6 +125,13 @@ theorem norm_le_of_mem {z : ℂ} (hz : z ∈ σ.triangle) :
   have t11 := sideOneThree_lt_one h
   have t20 := sideTwoThree_pos h
   have t21 := sideTwoThree_lt_one h
+  have hd₁ : 0 < 1 + sideOneThree σ ^ 2 :=
+    add_pos_of_pos_of_nonneg zero_lt_one (sq_nonneg _)
+  have hd₂ : 0 < 1 + sideTwoThree σ ^ 2 :=
+    add_pos_of_pos_of_nonneg zero_lt_one (sq_nonneg _)
+  have hdz : 0 < 1 + normSq z :=
+    add_pos_of_pos_of_nonneg zero_lt_one (Complex.normSq_nonneg z)
+  have hk : 0 ≤ 2 / (1 + normSq z) := (div_pos zero_lt_two hdz).le
   have hs := sin_pos_of_le (θ₃_pos σ) (θ₃_le σ)
   have hs2 := sin_pos_of_le (θ₂_pos σ) (θ₂_le σ)
   have hcs := Real.sin_sq_add_cos_sq σ.θ₃
@@ -142,40 +149,41 @@ theorem norm_le_of_mem {z : ℂ} (hz : z ∈ σ.triangle) :
     ring
   have hnv1 : normSq σ.vertexOne = sideOneThree σ ^ 2 := by
     rw [normSq_apply, hv1re, hv1im]
-    linear_combination (sideOneThree σ ^ 2) * hcs
+    rw [← pow_two, ← pow_two, mul_pow, mul_pow, ← mul_add,
+      add_comm (Real.cos σ.θ₃ ^ 2), hcs, mul_one]
   rw [klein_re, klein_im, hv1re, hv1im, hnv1] at hv
-  have hq1 : 0 < (1 + sideOneThree σ ^ 2) / 2 := by positivity
+  have hq1 : 0 < (1 + sideOneThree σ ^ 2) / 2 := div_pos hd₁ zero_lt_two
   have hA1 := (mul_eq_zero.1 hv).resolve_left hq1.ne'
-  have hqz : 0 < (1 + normSq z) / 2 := by linarith only [Complex.normSq_nonneg z]
+  have hqz : 0 < (1 + normSq z) / 2 := div_pos hdz zero_lt_two
   have hA := (mul_nonneg_iff_of_pos_left hqz).1 hw2
   have hy : 0 ≤ (klein z).im := by
     rw [klein_im]
     have hzi : 0 ≤ z.im := hz.2 0
-    have hk : 0 ≤ 2 / (1 + normSq z) := by have := Complex.normSq_nonneg z; positivity
     exact mul_nonneg hk hzi
   have hw1 : 0 ≤ Real.sin σ.θ₃ * (klein z).re - Real.cos σ.θ₃ * (klein z).im := by
     have := hz.2 1
     rw [wallSide_one_apply] at this
     rw [klein_re, klein_im]
-    have hk : 0 ≤ 2 / (1 + normSq z) := by have := Complex.normSq_nonneg z; positivity
-    convert mul_nonneg hk this using 1 <;> ring
-  have hm₁ : 0 < 2 / (1 + sideOneThree σ ^ 2) * sideOneThree σ := by positivity
-  have hm₂ : 0 < 2 * sideTwoThree σ / (1 + sideTwoThree σ ^ 2) := by positivity
+    convert mul_nonneg hk this using 1
+    ring
+  have hm₁ : 0 < 2 / (1 + sideOneThree σ ^ 2) * sideOneThree σ :=
+    mul_pos (div_pos zero_lt_two hd₁) t10
+  have hm₂ : 0 < 2 * sideTwoThree σ / (1 + sideTwoThree σ ^ 2) :=
+    div_pos (mul_pos zero_lt_two t20) hd₂
   have hm₂t : 2 * sideTwoThree σ / (1 + sideTwoThree σ ^ 2) * (1 + sideTwoThree σ ^ 2) =
-      2 * sideTwoThree σ := div_mul_cancel₀ _ (by positivity)
+      2 * sideTwoThree σ := div_mul_cancel₀ _ hd₂.ne'
   have hb := bary_bound_aux (X := (klein z).re) (Y := (klein z).im) (m₁ := 2 /
     (1 + sideOneThree σ ^ 2) * sideOneThree σ) hs (Real.cos_le_one _) hcs hm₁ hm₂ t20 hs2 hm₂t
     hy hw1 hA
-    (by linear_combination hA1)
+    (by simpa only [mul_assoc] using hA1)
   have hK : ‖klein z‖ ^ 2 = (klein z).re ^ 2 + (klein z).im ^ 2 := by
-    rw [Complex.sq_norm, normSq_apply]; ring
+    simp only [Complex.sq_norm, normSq_apply, ← pow_two]
   have hM : max (2 / (1 + sideOneThree σ ^ 2) * sideOneThree σ)
       (2 * sideTwoThree σ / (1 + sideTwoThree σ ^ 2)) ≤
       2 * max (sideOneThree σ) (sideTwoThree σ) /
         (1 + max (sideOneThree σ) (sideTwoThree σ) ^ 2) := by
     apply max_le
-    · rw [show 2 / (1 + sideOneThree σ ^ 2) * sideOneThree σ =
-          2 * sideOneThree σ / (1 + sideOneThree σ ^ 2) by ring]
+    · rw [div_mul_eq_mul_div]
       exact frac_mono t10.le (le_max_left _ _) (max_le t11.le t21.le)
     · exact frac_mono t20.le (le_max_right _ _) (max_le t11.le t21.le)
   have hKn : ‖klein z‖ ≤ 2 * max (sideOneThree σ) (sideTwoThree σ) /

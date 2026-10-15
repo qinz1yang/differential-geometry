@@ -169,23 +169,20 @@ theorem smul_dirichletLaplacian_weightedResolventDirichlet
       ⟨weightedResolventDirichlet g τ hτ f,
         weightedResolventDirichlet_mem_dirichletLaplacianDomain g τ hτ f⟩ =
       weightedResolventDirichletL2 g τ hτ f - f := by
-  rw [dirichletLaplacian_apply]
   have hpre : (dirichletResolventEquiv g).symm
       ⟨weightedResolventDirichlet g τ hτ f,
         weightedResolventDirichlet_mem_dirichletLaplacianDomain g τ hτ f⟩ =
       (1 - τ⁻¹) • weightedResolventDirichletL2 g τ hτ f + τ⁻¹ • f := by
     apply resolventDirichlet_injective g
-    rw [resolventDirichlet_dirichletResolventEquiv_symm]
-    exact weightedResolventDirichlet_eq_resolventDirichlet g τ hτ f
-  rw [hpre]
-  change τ • (weightedResolventDirichletL2 g τ hτ f -
-      ((1 - τ⁻¹) • weightedResolventDirichletL2 g τ hτ f + τ⁻¹ • f)) = _
+    exact (resolventDirichlet_dirichletResolventEquiv_symm g _).trans
+      (weightedResolventDirichlet_eq_resolventDirichlet g τ hτ f)
   have halg (a b : Lp ℝ 2
       (riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g)) :
-      a - ((1 - τ⁻¹) • a + τ⁻¹ • b) = τ⁻¹ • (a - b) := by
-    rw [sub_smul, one_smul, smul_sub]
-    abel
-  rw [halg, smul_smul, mul_inv_cancel₀ hτ.ne', one_smul]
+      τ • (a - ((1 - τ⁻¹) • a + τ⁻¹ • b)) = a - b := by
+    rw [sub_smul, one_smul, sub_add_eq_sub_sub, sub_sub_cancel, ← smul_sub,
+      smul_smul, mul_inv_cancel₀ hτ.ne', one_smul]
+  exact (congrArg (fun z => τ • (weightedResolventDirichletL2 g τ hτ f - z)) hpre).trans
+    (halg (weightedResolventDirichletL2 g τ hτ f) f)
 
 theorem weightedResolventDirichlet_oneSub_smul_dirichletLaplacian
     (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M)

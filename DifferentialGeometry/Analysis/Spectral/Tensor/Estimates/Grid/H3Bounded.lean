@@ -77,9 +77,14 @@ private theorem bfg_four_eq (b : Nat -> Real) :
     change
       (((List.Nat.antidiagonalTuple 1 4).filter
         (fun e => forall m, e m <= 3)).map fun e => ∏ m, b (e m)).sum = 0
-    norm_num [List.Nat.antidiagonalTuple, Fin.forall_fin_succ,
-      Fin.prod_univ_succ, Matrix.cons_val_two, List.filter_cons,
-      List.map_cons, List.sum_cons]
+    have hlist :
+        (List.Nat.antidiagonalTuple 1 4).filter
+          (fun e => forall m, e m <= 3) =
+          [] := by decide
+    rw [hlist]
+    simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+      Fin.prod_univ_succ, Fin.prod_univ_zero,
+      Matrix.cons_val_zero, Matrix.cons_val_succ, mul_one, add_zero]
   have h2 :
       (∑ e ∈ (Finset.Nat.antidiagonalTuple 2 4).filter
         (fun e => forall m, e m <= 3), ∏ m, b (e m)) =
@@ -87,9 +92,16 @@ private theorem bfg_four_eq (b : Nat -> Real) :
     change
       (((List.Nat.antidiagonalTuple 2 4).filter
         (fun e => forall m, e m <= 3)).map fun e => ∏ m, b (e m)).sum = _
-    norm_num [List.Nat.antidiagonalTuple, Fin.forall_fin_succ,
-      Fin.prod_univ_succ, Matrix.cons_val_two, List.filter_cons,
-      List.map_cons, List.sum_cons]
+    have hlist :
+        (List.Nat.antidiagonalTuple 2 4).filter
+          (fun e => forall m, e m <= 3) =
+          [![1, 3],
+        ![2, 2],
+        ![3, 1]] := by decide
+    rw [hlist]
+    simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+      Fin.prod_univ_succ, Fin.prod_univ_zero,
+      Matrix.cons_val_zero, Matrix.cons_val_succ, mul_one, add_zero]
     ring
   have h3 :
       (∑ e ∈ (Finset.Nat.antidiagonalTuple 3 4).filter
@@ -99,9 +111,25 @@ private theorem bfg_four_eq (b : Nat -> Real) :
     change
       (((List.Nat.antidiagonalTuple 3 4).filter
         (fun e => forall m, e m <= 3)).map fun e => ∏ m, b (e m)).sum = _
-    norm_num [List.Nat.antidiagonalTuple, Fin.forall_fin_succ,
-      Fin.prod_univ_succ, Matrix.cons_val_two, List.filter_cons,
-      List.map_cons, List.sum_cons]
+    have hlist :
+        (List.Nat.antidiagonalTuple 3 4).filter
+          (fun e => forall m, e m <= 3) =
+          [![0, 1, 3],
+        ![0, 2, 2],
+        ![0, 3, 1],
+        ![1, 0, 3],
+        ![1, 1, 2],
+        ![1, 2, 1],
+        ![1, 3, 0],
+        ![2, 0, 2],
+        ![2, 1, 1],
+        ![2, 2, 0],
+        ![3, 0, 1],
+        ![3, 1, 0]] := by decide
+    rw [hlist]
+    simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+      Fin.prod_univ_succ, Fin.prod_univ_zero,
+      Matrix.cons_val_zero, Matrix.cons_val_succ, mul_one, add_zero]
     ring
   have h4 :
       (∑ e ∈ (Finset.Nat.antidiagonalTuple 4 4).filter
@@ -111,9 +139,44 @@ private theorem bfg_four_eq (b : Nat -> Real) :
     change
       (((List.Nat.antidiagonalTuple 4 4).filter
         (fun e => forall m, e m <= 3)).map fun e => ∏ m, b (e m)).sum = _
-    norm_num [List.Nat.antidiagonalTuple, Fin.forall_fin_succ,
-      Fin.prod_univ_succ, Matrix.cons_val_two, Matrix.cons_val_three,
-      List.filter_cons, List.map_cons, List.sum_cons]
+    have hlist :
+        (List.Nat.antidiagonalTuple 4 4).filter
+          (fun e => forall m, e m <= 3) =
+          [![0, 0, 1, 3],
+        ![0, 0, 2, 2],
+        ![0, 0, 3, 1],
+        ![0, 1, 0, 3],
+        ![0, 1, 1, 2],
+        ![0, 1, 2, 1],
+        ![0, 1, 3, 0],
+        ![0, 2, 0, 2],
+        ![0, 2, 1, 1],
+        ![0, 2, 2, 0],
+        ![0, 3, 0, 1],
+        ![0, 3, 1, 0],
+        ![1, 0, 0, 3],
+        ![1, 0, 1, 2],
+        ![1, 0, 2, 1],
+        ![1, 0, 3, 0],
+        ![1, 1, 0, 2],
+        ![1, 1, 1, 1],
+        ![1, 1, 2, 0],
+        ![1, 2, 0, 1],
+        ![1, 2, 1, 0],
+        ![1, 3, 0, 0],
+        ![2, 0, 0, 2],
+        ![2, 0, 1, 1],
+        ![2, 0, 2, 0],
+        ![2, 1, 0, 1],
+        ![2, 1, 1, 0],
+        ![2, 2, 0, 0],
+        ![3, 0, 0, 1],
+        ![3, 0, 1, 0],
+        ![3, 1, 0, 0]] := by decide
+    rw [hlist]
+    simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+      Fin.prod_univ_succ, Fin.prod_univ_zero,
+      Matrix.cons_val_zero, Matrix.cons_val_succ, mul_one, add_zero]
     ring
   unfold Combinatorics.boundedFactorGrid
   simp only [Finset.sum_range_succ, Finset.Nat.antidiagonalTuple_zero_succ,

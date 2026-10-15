@@ -87,10 +87,9 @@ theorem dirichletWeakFormCompl_zero_h1ComplDirichletChartPullback
     simp only [zero_mul, mul_zero, integral_zero]
   have hcancel (a b c : ℝ) (hb : b = 0) (hc : c = 0) : a + b - c = a := by
     rw [hb, hc, add_zero, sub_zero]
-  have he := dirichletWeakFormCompl_apply_h1ComplDirichletChartPullback_eq_integral_chart
-    q α hΩ hΩc hΩs 0 0 B hX hCg hequiv Cv hCv0 hCvtop hvol u hψ hψs
-  dsimp only at he
-  exact he.trans (hcancel _ _ _ hzero hpotential)
+  exact (dirichletWeakFormCompl_apply_h1ComplDirichletChartPullback_eq_integral_chart
+    q α hΩ hΩc hΩs 0 0 B hX hCg hequiv Cv hCv0 hCvtop hvol u hψ hψs).trans
+    (hcancel _ _ _ hzero hpotential)
 
 theorem inner_sub_inner_eq_integral_dirichlet_chart
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}

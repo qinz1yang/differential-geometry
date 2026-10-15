@@ -127,6 +127,20 @@ private theorem component_sum_smul
   intro i _
   rw [map_smul L, map_smul p, smul_eq_mul, mul_comm]
 
+private theorem component_sum_smul_prod
+    {V ι κ : Type*} [AddCommMonoid V] [Module ℝ V] [Fintype ι] [Fintype κ]
+    {FL : Type*} [FunLike FL V V] [LinearMapClass FL ℝ V V]
+    {FP : Type*} [FunLike FP V ℝ] [LinearMapClass FP ℝ V ℝ]
+    (L : FL) (p : FP) (v : V) (b : ι → κ → V) (c : ι → κ → ℝ)
+    (hv : v = ∑ i : ι, ∑ j : κ, c i j • b i j) :
+    p (L v) = ∑ Q : ι × κ, p (L (b Q.1 Q.2)) * c Q.1 Q.2 := by
+  classical
+  exact component_sum_smul L p v (fun Q : ι × κ => b Q.1 Q.2)
+    (fun Q : ι × κ => c Q.1 Q.2)
+    (hv.trans (Finset.sum_product'
+      (s := (Finset.univ : Finset ι)) (t := (Finset.univ : Finset κ))
+      (f := fun i j => c i j • b i j)).symm)
+
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
 theorem secCompRaw_trans
@@ -148,25 +162,16 @@ theorem secCompRaw_trans
     (rawRSTriv (E := E) (I := I) (M := M) r s γ).coordChangeL ℝ
       (rawRSTriv (E := E) (I := I) (M := M) r s α) x
   let p := tensorChartComponentProjection (E := E) r s P₀.1 P₀.2
-  let b : TensorCompIdx (E := E) r s → TensorRSModel r s ℝ E :=
-    fun Q => tensorChartBasisElement (E := E) r s Q.1 Q.2
-  let c : TensorCompIdx (E := E) r s → ℝ :=
-    fun Q => tensorChartComponentProjection (E := E) r s Q.1 Q.2 v
-  have hv : v = ∑ Q : TensorCompIdx (E := E) r s, c Q • b Q :=
-    (tensorRSModel_eq_sum_basis (E := E) r s v).trans
-      (Finset.sum_product'
-        (s := (Finset.univ : Finset (Fin r → Fin (Module.finrank ℝ E))))
-        (t := (Finset.univ : Finset (Fin s → Fin (Module.finrank ℝ E))))
-        (f := fun Idx Jdx =>
-          tensorChartComponentProjection (E := E) r s Idx Jdx v •
-            tensorChartBasisElement (E := E) r s Idx Jdx)).symm
   change p (secTriv (I := I) (M := M) r s S α x) =
-    ∑ Q : TensorCompIdx (E := E) r s, p (L (b Q)) * c Q
-  calc
-    p (secTriv (I := I) (M := M) r s S α x) = p (L v) :=
-      congrArg p (secTriv_trans (E := E) (I := I) (M := M) r s S γ α hx.1 hx.2)
-    _ = ∑ Q : TensorCompIdx (E := E) r s, p (L (b Q)) * c Q :=
-      component_sum_smul L p v b c hv
+    ∑ Q : TensorCompIdx (E := E) r s,
+      p (L (tensorChartBasisElement (E := E) r s Q.1 Q.2)) *
+        tensorChartComponentProjection (E := E) r s Q.1 Q.2 v
+  exact (congrArg p
+    (secTriv_trans (E := E) (I := I) (M := M) r s S γ α hx.1 hx.2)).trans
+      (component_sum_smul_prod L p v
+        (tensorChartBasisElement (E := E) r s)
+        (fun Idx Jdx => tensorChartComponentProjection (E := E) r s Idx Jdx v)
+        (tensorRSModel_eq_sum_basis (E := E) r s v))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in

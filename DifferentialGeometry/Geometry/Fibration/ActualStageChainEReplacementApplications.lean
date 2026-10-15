@@ -100,20 +100,28 @@ theorem eventually_fdc01_exact_C14Z_FDC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ
                 P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k)))
                 ((gafStageQ P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero
                   1).starProjection (Ĉ.toChain.E q))‖ / ρY k.1 < 3 * Δ := by
+  have hΔpos : 0 < Δ := lt_of_lt_of_le (by norm_num) hΔ
   obtain ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, htail⟩ := eventually_fdc01_chain_replacement_C14Z_FDC hΔ hβ₂
     hβ₂1 hΛ₀
   refine ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, ?_⟩
   intro w hw hww hwc Y _ _ _ _ gY hmY α hα hstand
-  filter_upwards [htail w hw hww hwc Y gY hmY α hα hstand] with n hn
-  intro ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM hβ3 hβ2 hb
+  refine (htail w hw hww hwc Y gY hmY α hα hstand).mono ?_
+  intro n hn ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM hβ3 hβ2 hb
     hbη hs hβ1 hLmax hμ hτ hσc hμΔ P Kj Ξ Γ S eg c cw Ĉ j hj q hq hηq htq hZ hS
-  obtain ⟨k, hlist, hηk, hζ, -, h3, h4⟩ := hn ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax
+  obtain ⟨k, hk⟩ := hn ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax
     τ γ δ εr e T V vs ζ Λz oM hβ3 hβ2 hb hbη hs hβ1 hLmax hμ hτ hσc hμΔ P Kj Ξ Γ S eg c cw
     Ĉ.toChain j hj q hq hηq htq hZ hS
-  have hv := Ĉ.edge_exact_marker_FDC k (by rw [hζ]; exact one_ne_zero)
-    (by linarith only [hηk, hΔ]) (by linarith only [htq, hΔ])
-  obtain ⟨h5, h6⟩ := stageQ_edge_repl_FDC P.toLocalChartPackets k (Ĉ.toChain.E q) hv h3
-  exact ⟨k, hlist, hηk, hζ, hv, h3, h4, h5, h6⟩
+  have hηk : |P.edge.coord k.1 q| < 2 * Δ := hk.2.1
+  have hζ : P.edge.cutoff k.1 q = 1 := hk.2.2.1
+  have h3 := hk.2.2.2.2.1
+  have hζ0 : P.edge.cutoff k.1 q ≠ 0 := ne_of_eq_of_ne hζ one_ne_zero
+  have hv : blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily
+      P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E q) = ρY k.1 :=
+    Ĉ.edge_exact_marker_FDC k hζ0
+      (lt_of_lt_of_le hηk (mul_le_mul_of_nonneg_right (by norm_num) hΔpos.le))
+      (lt_of_le_of_lt htq (mul_lt_mul_of_pos_right (by norm_num) hΔpos))
+  refine ⟨k, hk.1, hηk, hζ, hv, h3, hk.2.2.2.2.2, ?_⟩
+  exact stageQ_edge_repl_FDC P.toLocalChartPackets k (Ĉ.toChain.E q) hv h3
 
 /-- **FDC02's compactness on the final closed family, modulo `W₂`** (LC20's tail): for an enhanced
 chain `Ĉ` and every closed `M₂` outside the selected `.38`-zero balls and slim regions, the set

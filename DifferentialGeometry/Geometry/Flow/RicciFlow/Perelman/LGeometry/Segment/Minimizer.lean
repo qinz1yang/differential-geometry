@@ -102,13 +102,13 @@ theorem exists_isLSegmentMinimizer_of_complete_bounded_curvature
     intro tau htau z
     have ht : T - tau ∈ Icc (T - b ^ 2) T := by
       constructor <;> linarith [sq_nonneg a, htau.1, htau.2]
-    have hs := scalar_abs_le_rm (I := I) (S.base.metric (T - tau)) z
-    apply neg_le_of_abs_le
-    simpa only [SolutionOn.scalar, SolutionFamily.scalar, SolutionFamily.rm04,
-      metricRm04_apply,
-      show Module.finrank ℝ (TangentSpace I z) = Module.finrank ℝ E by rfl] using
-      hs.trans (mul_le_mul_of_nonneg_left
-        (Real.sqrt_le_sqrt (hRm _ ht z)) (sq_nonneg _))
+    have hs : |S.scalar (T - tau) z| ≤
+        (Module.finrank ℝ E : ℝ) ^ 2 *
+          Real.sqrt (normSq0S (I := I) (S.base.metric (T - tau)) z 4
+            (S.base.rm04 (T - tau) z)) :=
+      scalar_abs_le_rm (I := I) (S.base.metric (T - tau)) z
+    exact neg_le_of_abs_le (hs.trans (mul_le_mul_of_nonneg_left
+      (Real.sqrt_le_sqrt (hRm _ ht z)) (sq_nonneg _)))
   exact ⟨gamma, hgamma,
     (isLSegmentMinimizer_squareRootReparametrization_iff S hS.smoothMetric
       ⟨hS.scalarCont⟩ T _ a b ha hab.le hR hregBack x y gamma hgamma).mpr

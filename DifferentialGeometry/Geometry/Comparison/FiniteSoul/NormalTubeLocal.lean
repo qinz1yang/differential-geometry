@@ -292,6 +292,67 @@ private theorem continuousAt_normalTube_param
     (contMDiffAt_totalSpace.mp hsec).2.continuousAt
   exact (hcv.sub continuousAt_const).add (hBv.clm_apply hdv)
 
+private theorem normalTube_localDiffeomorph
+    (m : ℕ∞) (hm_ge : (1 : ℕ∞ω) ≤ (m : ℕ∞ω))
+    (T : E → M) (V₀ : Set E) (hV₀o : IsOpen V₀) (h0V₀ : (0 : E) ∈ V₀)
+    (hTs : ∀ z ∈ V₀, ContMDiffAt 𝓘(ℝ, E) I (m : ℕ∞ω) T z)
+    (hLinv : (mfderiv 𝓘(ℝ, E) I T 0).IsInvertible) :
+    IsLocalDiffeomorphAt 𝓘(ℝ, E) I (m : ℕ∞ω) T 0 := by
+  have : IsManifold I (1 : ℕ∞ω) M := IsManifold.of_le (n := ∞) (by exact_mod_cast le_top)
+  have hT1 : IsLocalDiffeomorphAt 𝓘(ℝ, E) I 1 T 0 :=
+    DifferentialGeometry.Coordinates.contMDiffAt_isLocalDiffeomorphAt_of_mfderiv le_rfl
+      (by exact_mod_cast (WithTop.one_ne_top : (1 : ℕ∞) ≠ ⊤)) ((hTs 0 h0V₀).of_le hm_ge) hLinv
+  obtain ⟨Φ₁, h0Φ₁, hEq₁⟩ := hT1
+  set U₁ : Set E := Φ₁.source ∩ V₀ with hU₁
+  have hU₁o : IsOpen U₁ := Φ₁.open_source.inter hV₀o
+  have hinvU₁ : ∀ z ∈ U₁, (mfderiv 𝓘(ℝ, E) I T z).IsInvertible := fun z hz =>
+    (show IsLocalDiffeomorphAt 𝓘(ℝ, E) I 1 T z from ⟨Φ₁, hz.1, hEq₁⟩).isInvertible_mfderiv
+      one_ne_zero
+  have : IsManifold I (m : ℕ∞ω) M := IsManifold.of_le (n := ∞) (by exact_mod_cast le_top)
+  have hTU₁ : ContMDiffOn 𝓘(ℝ, E) I (m : ℕ∞ω) T U₁ :=
+    fun z hz => (hTs z hz.2).contMDiffWithinAt
+  exact hTU₁.isLocalDiffeomorphOn_of_isInvertible_mfderiv
+    hU₁o hm_ge hinvU₁ ⟨0, h0Φ₁, h0V₀⟩
+
+private theorem normalTube_reconstruct
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (c : PartialDiffeomorph I 𝓘(ℝ, E) M E (r : ℕ∞ω))
+    (hk0 : (r : ℕ∞ω) ≠ 0) (y₀ : E) (D : Submodule ℝ E) [D.HasOrthogonalProjection]
+    (v : TangentBundle I M) (hvc : v.proj ∈ c.source)
+    (huD : c v.proj - y₀ ∈ D)
+    (hnormal : ∀ t ∈ D, slicePullbackFinite g c (c v.proj)
+      (mfderiv I 𝓘(ℝ, E) c v.proj v.snd) t = 0) :
+    sliceTubeParam g c y₀ D
+      ((c v.proj - y₀) + gramOpFinite (slicePullbackFinite g c (c v.proj))
+        (mfderiv I 𝓘(ℝ, E) c v.proj v.snd)) = v := by
+  set y : E := c v.proj with hy
+  set u : E := y - y₀ with hu
+  set a : E := mfderiv I 𝓘(ℝ, E) c v.proj v.snd with ha
+  set B : E → E →L[ℝ] E →L[ℝ] ℝ := slicePullbackFinite g c with hB
+  set P : E →L[ℝ] E := D.starProjection with hP
+  set w' : E := gramOpFinite (B y) a with hw'
+  set prm : E := u + w' with hprm
+  have hyt : y ∈ c.target := c.toPartialEquiv.map_source hvc
+  have hcyx : c.symm y = v.proj := c.toPartialEquiv.left_inv hvc
+  have hdcsa : mfderiv 𝓘(ℝ, E) I c.symm y a = v.snd :=
+    mfderiv_symm_apply_mfderiv_ofOrder hk0 hvc v.snd
+  have hw'D : w' ∈ Dᗮ := by
+    rw [Submodule.mem_orthogonal]
+    intro t ht
+    rw [real_inner_comm, hw', inner_gramOpFinite]
+    exact hnormal t ht
+  have hPprm : P prm = u :=
+    Submodule.eq_starProjection_of_mem_orthogonal huD
+      (by rw [hprm, add_sub_cancel_left]; exact hw'D)
+  have hσ : y₀ + P prm = y := by rw [hPprm, hu]; abel
+  change sliceTubeParam g c y₀ D prm = v
+  simp only [sliceTubeParam]
+  rw [hσ]
+  have hres : prm - P prm = w' := by rw [hPprm, hprm, add_sub_cancel_left]
+  rw [hres, hw', normalRaiseFinite_gramOpFinite
+    (isCoercive_slicePullbackFinite g hk0 hyt), hdcsa]
+  exact tangentBundle_mk_eq hcyx rfl
+
 /-- **The local normal tube at a point of a `C^r` slice.** -/
 theorem exists_local_normalTube
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
@@ -361,20 +422,8 @@ theorem exists_local_normalTube
     ⟨(LinearEquiv.ofBijective (L : E →ₗ[ℝ] E) ⟨hLinj, hLsurj⟩).toContinuousLinearEquiv,
       by ext v; rfl⟩
   -- inverse function theorem
-  have : IsManifold I (1 : ℕ∞ω) M := IsManifold.of_le (n := ∞) (by exact_mod_cast le_top)
-  have hT1 : IsLocalDiffeomorphAt 𝓘(ℝ, E) I 1 T 0 :=
-    DifferentialGeometry.Coordinates.contMDiffAt_isLocalDiffeomorphAt_of_mfderiv le_rfl
-      (by exact_mod_cast (WithTop.one_ne_top : (1 : ℕ∞) ≠ ⊤)) ((hTs 0 h0V₀).of_le hm_ge) hLinv
-  obtain ⟨Φ₁, h0Φ₁, hEq₁⟩ := hT1
-  set U₁ : Set E := Φ₁.source ∩ V₀ with hU₁
-  have hU₁o : IsOpen U₁ := Φ₁.open_source.inter hV₀o
-  have hinvU₁ : ∀ z ∈ U₁, (mfderiv 𝓘(ℝ, E) I T z).IsInvertible := fun z hz =>
-    (show IsLocalDiffeomorphAt 𝓘(ℝ, E) I 1 T z from ⟨Φ₁, hz.1, hEq₁⟩).isInvertible_mfderiv
-      one_ne_zero
-  have : IsManifold I m M := IsManifold.of_le (n := ∞) (by rw [hm]; exact_mod_cast le_top)
-  have hTU₁ : ContMDiffOn 𝓘(ℝ, E) I m T U₁ := fun z hz => (hTs z hz.2).contMDiffWithinAt
   obtain ⟨Φ, h0Φ, hEq⟩ :=
-    hTU₁.isLocalDiffeomorphOn_of_isInvertible_mfderiv hU₁o hm_ge hinvU₁ ⟨0, h0Φ₁, h0V₀⟩
+    normalTube_localDiffeomorph (r - 1) hm_ge T V₀ hV₀o h0V₀ hTs hLinv
   -- the local inverse
   set W : Set M := Φ.target ∩ (Φ.symm : M → E) ⁻¹' (Φ.source ∩ V₀) with hW
   have hWo : IsOpen W := Φ.symm.contMDiffOn.continuousOn.isOpen_inter_preimage Φ.open_target
@@ -433,24 +482,8 @@ theorem exists_local_normalTube
       exact hv.2 X hX
     rw [hB, slicePullbackFinite_apply, hdcsa]
     exact key _ hcyx _ htan
-  set w' : E := gramOpFinite (B y) a with hw'
-  have hw'D : w' ∈ Dᗮ := by
-    rw [Submodule.mem_orthogonal]
-    intro t ht
-    rw [real_inner_comm, hw', inner_gramOpFinite]
-    exact hnormal t ht
-  have hprmv : prm v = u + w' := rfl
-  have hPprm : P (prm v) = u := by
-    rw [hprmv]
-    exact Submodule.eq_starProjection_of_mem_orthogonal huD (by rw [add_sub_cancel_left]; exact hw'D)
-  have hσ : y₀ + P (prm v) = y := by rw [hPprm, hu]; abel
-  have hJv : J (prm v) = v := by
-    change sliceTubeParam g c y₀ D (prm v) = v
-    simp only [sliceTubeParam]
-    rw [hσ]
-    have hres : prm v - P (prm v) = w' := by rw [hPprm, hprmv, add_sub_cancel_left]
-    rw [hres, hw', normalRaiseFinite_gramOpFinite (hBco y hyt), hdcsa]
-    exact tangentBundle_mk_eq hcyx rfl
+  have hJv : J (prm v) = v :=
+    normalTube_reconstruct g c hk0 y₀ D v hvc huD hnormal
   have hTv : T (prm v) = g.expMap v := by
     change g.expMap (J (prm v)) = g.expMap v
     rw [hJv]

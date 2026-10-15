@@ -153,7 +153,7 @@ theorem crossingDepthHI_extend_noJ10_CXJP
     DepthExtendable Hs ts ys R σ
       (Tstar + 1 / (32 * (((Ctime' * (max Cg 1).toNNReal : ℝ≥0) : ℝ) + 1) * (M + 1)))  := by
   subst hHs
-  obtain rfl := eq_of_heq hts'
+  cases hts'
   have hRfun : R = fun n => (G n).flow.scalar (t n) (y n) := funext hRn
   subst hRfun
   intro φ hφ Tstar M hT hM hext hanc A hA
@@ -164,51 +164,56 @@ theorem crossingDepthHI_extend_noJ10_CXJP
   have hC0 : (0 : ℝ) ≤ Ctime' := Ctime'.coe_nonneg
   have hm1 : (1 : ℝ) ≤ max Cg 1 := le_max_right _ _
   set Ce : ℝ := (Ctime' : ℝ) * max Cg 1 with hCedef
-  have hCe0 : 0 ≤ Ce := mul_nonneg hC0 (by linarith)
+  have hCe0 : 0 ≤ Ce := mul_nonneg hC0 (zero_le_one.trans hm1)
   set Tg : ℝ := Tstar + 1 / (32 * (Ce + 1) * (M + 1)) with hTg
   set Δ : ℝ := 1 / (8 * (Ce + 1) * (M + 1)) with hΔ
   have hΔ0 : 0 < Δ := by positivity
   set T' : ℝ := max (Tstar - Δ / 2) (Tstar / 2) with hT'
   have hT'0 : 0 < T' := lt_max_of_lt_right (half_pos hT)
-  have hT'lt : T' < Tstar := max_lt (by linarith) (by linarith)
+  have hT'lt : T' < Tstar :=
+    max_lt (sub_lt_self _ (half_pos hΔ0)) (by linarith only [hT])
   have hTgΔ : Tg = Tstar + Δ / 4 := by
     rw [hTg, hΔ]
     field_simp
     ring
   have hgap : Tg - T' ≤ 3 * Δ / 4 := by
-    have := le_max_left (Tstar - Δ / 2) (Tstar / 2)
-    linarith
+    have hleft : Tstar - Δ / 2 ≤ T' := le_max_left _ _
+    linarith only [hleft, hTgΔ]
   have hgap0 : 0 ≤ Tg - T' := by
-    have : T' < Tstar := hT'lt
-    linarith
+    linarith only [hT'lt, hTgΔ, hΔ0]
   have hTg0 : 0 < Tg := by positivity
   set Qa : ℝ := max (max M Cg) 1 with hQadef
   have hQa1 : 1 ≤ Qa := le_max_right _ _
   have hQaCe : (Ctime' : ℝ) * Qa ≤ (Ce + 1) * (M + 1) := by
     have h1 : Qa ≤ max Cg 1 * (M + 1) := by
-      refine max_le (max_le ?_ ?_) ?_ <;> nlinarith [le_max_left Cg 1]
+      have hCg : Cg ≤ max Cg 1 := le_max_left _ _
+      refine max_le (max_le ?_ ?_) ?_ <;> nlinarith only [hM, hm1, hCg]
     have h2 : (Ctime' : ℝ) * Qa ≤ Ce * (M + 1) := by
       rw [hCedef, mul_assoc]
       exact mul_le_mul_of_nonneg_left h1 hC0
-    nlinarith
+    exact h2.trans (mul_le_mul_of_nonneg_right
+      (le_add_of_nonneg_right zero_le_one) (add_nonneg hM zero_le_one))
   have hstep : 2 * (Ctime' : ℝ) * Qa * (Tg - T') ≤ 1 := by
     have hpos : 0 < (Ce + 1) * (M + 1) := by positivity
     have e1 : 2 * (Ctime' : ℝ) * Qa * (Tg - T') ≤ 2 * ((Ce + 1) * (M + 1)) * (3 * Δ / 4) := by
-      have := mul_le_mul hQaCe hgap hgap0 hpos.le
-      nlinarith
+      have hprod : (Ctime' : ℝ) * Qa * (Tg - T') ≤
+          ((Ce + 1) * (M + 1)) * (3 * Δ / 4) :=
+        mul_le_mul hQaCe hgap hgap0 hpos.le
+      simpa only [mul_assoc] using
+        mul_le_mul_of_nonneg_left hprod (show (0 : ℝ) ≤ 2 by norm_num)
     have e2 : 2 * ((Ce + 1) * (M + 1)) * (3 * Δ / 4) = 3 / 16 := by
       rw [hΔ]
       field_simp
       ring
-    linarith
+    linarith only [e1, e2]
   obtain ⟨K₁, hK₁, hev1⟩ := hext T' hT'0 hT'lt A hA
   have hev2 := hanc T' hT'0 hT'lt A hA
   set Qb : ℝ := max Qa (9 * K₁) with hQbdef
   have hQaQb : Qa ≤ Qb := le_max_left _ _
   have hQb1 : 1 ≤ Qb := hQa1.trans hQaQb
   have hK₁9 : 9 * K₁ ≤ 2 * Qb := by
-    have := le_max_right Qa (9 * K₁)
-    linarith
+    have hright : 9 * K₁ ≤ Qb := le_max_right _ _
+    linarith only [hright, hQb1]
   have hCgQb : max Cg 1 ≤ Qb :=
     (max_le ((le_max_right _ _).trans (le_max_left _ _)) (le_max_right _ _)).trans hQaQb
   obtain ⟨K₀, hK₀, hev3⟩ := RetainedCoreHistory.crossingTracedHI_noJ10_P6JC hphi recordsF hHI
@@ -241,14 +246,14 @@ theorem crossingDepthHI_extend_noJ10_CXJP
   refine ⟨K₀, hK₀, ?_⟩
   filter_upwards [hev1, hev2, hφ.tendsto_atTop.eventually hev3,
     hφ.tendsto_atTop.eventually hevn] with i h1 h2 h3 h4
-  generalize φ i = n at h1 h2 h3 h4 ⊢
+  let n : ℕ := φ i
   obtain ⟨⟨hεn, hwn⟩, ⟨hRn1, hL1⟩, ⟨hL2, hL3⟩, hsc, hRtn⟩ := h4
   set KH := (H n).extendAt (hend n) (G n) (hGi n) (hat n) (hts n) with hKH
   set Rn : ℝ := (G n).flow.scalar (t n) (y n) with hRndef
   have hR' : 0 < Rn := by linarith only [hRn1]
   have hut0 : 0 ≤ t n - Tg / Rn := by
     rw [sub_nonneg, div_le_iff₀ hR']
-    linarith
+    simpa only [mul_comm] using hRtn.le
   let uu : Icc (0 : ℝ) KH.toHistory.horizon :=
     ⟨t n - Tg / Rn, hut0, show t n - Tg / Rn ≤ t n from sub_le_self _ (div_pos hTg0 hR').le⟩
   refine h3 (ys n) (hys n) uu rfl ?_

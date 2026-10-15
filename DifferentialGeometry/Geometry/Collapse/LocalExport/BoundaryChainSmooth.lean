@@ -278,6 +278,26 @@ theorem adjust_eq_of_notMem_BAUGD (st : Fin 3)
     (hz : z ∉ tsupport (Φ.cutoff st)) : Φ.adjust st a z = z :=
   adjustmentMap_eq_of_notMem_tsupport_BAUGD _ _ _ hz
 
+private theorem adjust_comp_contMDiff_of_tube_BAUGD {D : BoundaryAugmentedData S Φ}
+    {st : Fin 3} {Kj : ℕ} {Ξ sg cw : ℝ} (σ : BoundaryStageSlot_BIF D st Kj Ξ sg cw)
+    {f x : W.Carrier → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
+    {r : W.Carrier → ℝ}
+    (hf : ContMDiff W.model
+      𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞ f)
+    (h : ∀ p, f p ∈ tsupport (Φ.cutoff st) →
+      x p ∈ Φ.stageCloud st ∧ D.stageRadius st sg (x p) = r p ∧
+      ‖Φ.stageProj st (f p) - x p‖ < r p ∧ ContDiffAt ℝ ∞ (Φ.cutoff st) (f p)) :
+    ContMDiff W.model
+      𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞
+      (Φ.adjust st σ.map ∘ f) := by
+  intro p
+  have hΨ : ContDiffAt ℝ ∞ (Φ.adjust st σ.map) (f p) := by
+    by_cases hz : f p ∈ tsupport (Φ.cutoff st)
+    · obtain ⟨hx, hr, hz', hψ⟩ := h p hz
+      exact adjust_contDiffAt_BAUGD σ hx hr hz' hψ
+    · exact adjust_contDiffAt_of_notMem_BAUGD st σ.map hz
+  exact hΨ.contMDiffAt.comp p (hf p)
+
 end SlotLevel
 
 namespace BoundaryGaf02Chain
@@ -430,70 +450,48 @@ theorem stage_smooth_BAUGD (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100
   -- stage one
   have h1 : ContMDiff W.model
       𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞ C.g₁ := by
-    intro p
-    have hΨ : ContDiffAt ℝ ∞ ((actualSlots_BAUGD S).adjust 0 (C.slot 0).map)
-        (S.boundaryOriginalMap p) := by
-      by_cases hz : S.boundaryOriginalMap p ∈ tsupport ((actualSlots_BAUGD S).cutoff 0)
-      · have hx := stageCloud_of_cutoff_zero_BAUGD C hz
-        have hr := stageRadius_of_mem_BAUGD D hΔ (Sg 0) hx
-        have hz' : ‖(actualSlots_BAUGD S).stageProj 0 (S.boundaryOriginalMap p) -
-            (actualSlots_BAUGD S).stageProj 0 (S.boundaryOriginalMap p)‖ < Sg 0 * S.rho p := by
-          rw [sub_self, norm_zero]; exact mul_pos (hN.1 0).2.1 (S.rho_pos p)
-        exact adjust_contDiffAt_BAUGD (C.slot 0) hx hr hz' hB.1.1.contDiffAt
-      · exact adjust_contDiffAt_of_notMem_BAUGD 0 _ hz
-    exact hΨ.contMDiffAt.comp p (hF p)
+    refine adjust_comp_contMDiff_of_tube_BAUGD (C.slot 0)
+      (x := fun p => (actualSlots_BAUGD S).stageProj 0 (S.boundaryOriginalMap p))
+      (r := fun p => Sg 0 * S.rho p) hF ?_
+    intro p hz
+    have hx := stageCloud_of_cutoff_zero_BAUGD C hz
+    refine ⟨hx, stageRadius_of_mem_BAUGD D hΔ (Sg 0) hx, ?_, hB.1.1.contDiffAt⟩
+    rw [sub_self, norm_zero]
+    exact mul_pos (hN.1 0).2.1 (S.rho_pos p)
   -- stage two
   have h2 : ContMDiff W.model
       𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞ C.g₂ := by
-    intro p
-    have hΨ : ContDiffAt ℝ ∞ ((actualSlots_BAUGD S).adjust 1 (C.slot 1).map) (C.g₁ p) := by
-      by_cases hz : C.g₁ p ∈ tsupport ((actualSlots_BAUGD S).cutoff 1)
-      · have hx := C.stageCloud_of_cutoff_one_BAUGD hz
-        have hr := stageRadius_of_mem_BAUGD D hΔ (Sg 1) hx
-        have hρ := S.rho_pos p
-        have hc0s : c 0 ≤ 3 * Sg 1 / 10 := hN.2.2.2.2.2.1
-        have he1 := C.g₁_error_lt_BAUGD hΔ p
-        have hwx := norm_stageProj_sub_le_BAUGD (Φ := actualSlots_BAUGD S) 1 (C.g₁ p)
-          (S.boundaryOriginalMap p)
-        have hsg1 := (hN.1 1).2.1
-        have hz' : ‖(actualSlots_BAUGD S).stageProj 1 (C.g₁ p) -
-            (actualSlots_BAUGD S).stageProj 1 (S.boundaryOriginalMap p)‖ < Sg 1 * S.rho p := by
-          exact projected_tube_lt_BAUGD hwx he1 hc0s hsg1 hρ
-        have hscale := (hB.2.1.2.2.2.2 p 1 ⟨zero_le_one, le_rfl⟩).1
-        rw [sub_self, zero_smul, zero_add, one_smul] at hscale
-        have hopen : IsOpen {z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) |
-            0 < S.scaleMarker_BIF z} :=
-          isOpen_lt continuous_const S.scaleMarker_BIF.continuous
-        exact adjust_contDiffAt_BAUGD (C.slot 1) hx hr hz'
-          (hB.2.1.1.contDiffAt (hopen.mem_nhds hscale))
-      · exact adjust_contDiffAt_of_notMem_BAUGD 1 _ hz
-    exact hΨ.contMDiffAt.comp p (h1 p)
+    refine adjust_comp_contMDiff_of_tube_BAUGD (C.slot 1)
+      (x := fun p => (actualSlots_BAUGD S).stageProj 1 (S.boundaryOriginalMap p))
+      (r := fun p => Sg 1 * S.rho p) h1 ?_
+    intro p hz
+    have hx := C.stageCloud_of_cutoff_one_BAUGD hz
+    have hz' := projected_tube_lt_BAUGD
+      (norm_stageProj_sub_le_BAUGD (Φ := actualSlots_BAUGD S) 1 (C.g₁ p)
+        (S.boundaryOriginalMap p))
+      (C.g₁_error_lt_BAUGD hΔ p) hN.2.2.2.2.2.1 (hN.1 1).2.1 (S.rho_pos p)
+    refine ⟨hx, stageRadius_of_mem_BAUGD D hΔ (Sg 1) hx, hz', ?_⟩
+    have hscale := (hB.2.1.2.2.2.2 p 1 ⟨zero_le_one, le_rfl⟩).1
+    rw [sub_self, zero_smul, zero_add, one_smul] at hscale
+    have hopen : IsOpen {z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) |
+        0 < S.scaleMarker_BIF z} :=
+      isOpen_lt continuous_const S.scaleMarker_BIF.continuous
+    exact hB.2.1.1.contDiffAt (hopen.mem_nhds hscale)
   -- stage three
   have h3 : ContMDiff W.model
       𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞ C.E := by
-    intro p
-    have hΨ : ContDiffAt ℝ ∞ ((actualSlots_BAUGD S).adjust 2 (C.slot 2).map) (C.g₂ p) := by
-      by_cases hz : C.g₂ p ∈ tsupport ((actualSlots_BAUGD S).cutoff 2)
-      · have hx := C.stageCloud_of_cutoff_two_BAUGD hz
-        have hr := stageRadius_of_mem_BAUGD D hΔ (Sg 2) hx
-        have hρ := S.rho_pos p
-        have hc1s : c 1 ≤ 3 * Sg 2 / 10 := hN.2.2.2.2.2.2.2.2.2.2.1
-        have he2 := C.g₂_error_lt_BAUGD hΔ p
-        have hwx := norm_stageProj_sub_le_BAUGD (Φ := actualSlots_BAUGD S) 2 (C.g₂ p)
-          (S.boundaryOriginalMap p)
-        have hsg2 := (hN.1 2).2.1
-        have hz' : ‖(actualSlots_BAUGD S).stageProj 2 (C.g₂ p) -
-            (actualSlots_BAUGD S).stageProj 2 (S.boundaryOriginalMap p)‖ < Sg 2 * S.rho p := by
-          exact projected_tube_lt_BAUGD hwx he2 hc1s hsg2 hρ
-        exact adjust_contDiffAt_BAUGD (C.slot 2) hx hr hz' hB.2.2.1.contDiffAt
-      · exact adjust_contDiffAt_of_notMem_BAUGD 2 _ hz
-    exact hΨ.contMDiffAt.comp p (h2 p)
-  intro k
-  fin_cases k
-  · exact hF
-  · exact h1
-  · exact h2
-  · exact h3
+    refine adjust_comp_contMDiff_of_tube_BAUGD (C.slot 2)
+      (x := fun p => (actualSlots_BAUGD S).stageProj 2 (S.boundaryOriginalMap p))
+      (r := fun p => Sg 2 * S.rho p) h2 ?_
+    intro p hz
+    have hx := C.stageCloud_of_cutoff_two_BAUGD hz
+    exact ⟨hx, stageRadius_of_mem_BAUGD D hΔ (Sg 2) hx,
+      projected_tube_lt_BAUGD
+        (norm_stageProj_sub_le_BAUGD (Φ := actualSlots_BAUGD S) 2 (C.g₂ p)
+          (S.boundaryOriginalMap p))
+        (C.g₂_error_lt_BAUGD hΔ p) hN.2.2.2.2.2.2.2.2.2.2.1 (hN.1 2).2.1 (S.rho_pos p),
+      hB.2.2.1.contDiffAt⟩
+  exact Fin.cases hF (Fin.cases h1 (Fin.cases h2 (Fin.cases h3 (fun i => Fin.elim0 i))))
 
 /-- **Consumer** (BCG6-K's input): the final map `C.E` is smooth on the whole original carrier. -/
 theorem contMDiff_E_BAUGD (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)

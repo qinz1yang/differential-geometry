@@ -1068,7 +1068,7 @@ theorem eigenvectorChartRHSDiffNumerator_wkpNorm_le_chartcpt_sharp
   have h_prev_mem_K : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
       MemWkp (d := Module.finrank ℝ E) K 2 (fChartEffectivePrev i)
         (chartTargetEuclid (I := I) (M := M) α) := fun i =>
-    (h_prev_mem_succ i).le_of_le (by omega)
+    (h_prev_mem_succ i).le_of_le (Nat.le_succ K)
   obtain ⟨CA, hCA_nn, hCA⟩ :=
     sharp_invGramDerivCoeff_mul_iteratedPartial_wkpNorm_le (I := I) (M := M) g r s α P₀ m K l
       CatomA eAtomA hCatomA_nn hAtomA_bd
@@ -1099,7 +1099,8 @@ theorem eigenvectorChartRHSDiffNumerator_wkpNorm_le_chartcpt_sharp
   have hCD_prod_nn : 0 ≤ CD * CatomD := mul_nonneg hCD_nn hCatomD_nn
   have hCE_prod_nn : 0 ≤ CE * CatomE := mul_nonneg hCE_nn hCatomE_nn
   refine ⟨CA * CatomA + CB * CatomB + CC * CatomC + CD * CatomD + CE * CatomE,
-    e, by positivity, fun i => ?_⟩
+    e, add_nonneg (add_nonneg (add_nonneg (add_nonneg hCA_prod_nn hCB_prod_nn)
+      hCC_prod_nn) hCD_prod_nn) hCE_prod_nn, fun i => ?_⟩
   have hΩ_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
     chartTargetEuclid_isOpen (I := I) (M := M) α
   set Rhs : ℝ≥0∞ := ENNReal.ofReal
@@ -1137,39 +1138,39 @@ theorem eigenvectorChartRHSDiffNumerator_wkpNorm_le_chartcpt_sharp
   have h_num_eq : (fun y => eigenvectorChartRHSDiffNumerator
       (I := I) (M := M)
       g r s i α P₀ m l (fChartEffectivePrev i) y) =
-      fun y => layerA y + layerB y - layerC y + layerD y + layerE y := by
-    funext y
-    show eigenvectorChartRHSDiffNumerator (I := I) (M := M)
-        g r s i α P₀ m l (fChartEffectivePrev i) y =
-      layerA y + layerB y - layerC y + layerD y + layerE y
-    rw [hlayerA_def, hlayerB_def, hlayerC_def, hlayerD_def, hlayerE_def,
-      eigenvectorChartRHSDiffNumerator]
+      fun y => layerA y + layerB y - layerC y + layerD y + layerE y := rfl
+  have hmul_mem {coef factor : EuclN → ℝ}
+      (hcoef : ContDiffOn ℝ (⊤ : ℕ∞) coef
+        (chartTargetEuclid (I := I) (M := M) α))
+      (hfactor : MemWkp (d := Module.finrank ℝ E) K 2 factor
+        (chartTargetEuclid (I := I) (M := M) α))
+      (hzero : factor =ᵐ[(volume : Measure EuclN).restrict
+        (chartTargetEuclid (I := I) (M := M) α \
+          chartPouKernel (I := I) (M := M) α)] (fun _ => (0 : ℝ))) :
+      MemWkp (d := Module.finrank ℝ E) K 2 (fun y => coef y * factor y)
+        (chartTargetEuclid (I := I) (M := M) α) := by
+    obtain ⟨_, _, hcoef_mul⟩ :=
+      sharp_wkpNorm_coef_mul_factor_le_uniform (I := I) (M := M) α K hcoef
+    exact (hcoef_mul factor hfactor hzero).1
   have hA_mem : MemWkp (d := Module.finrank ℝ E) K 2 layerA
       (chartTargetEuclid (I := I) (M := M) α) := by
-    rw [hlayerA_def]
     refine sharp_memWkp_finset_sum (α := α) (K := K) Finset.univ
       (fun a _ => ?_)
     refine sharp_memWkp_finset_sum (α := α) (K := K) Finset.univ
       (fun b _ => ?_)
-    obtain ⟨_Kc_ab, _hKc_ab_nn, hKc_ab⟩ := sharp_wkpNorm_coef_mul_factor_le_uniform
-      (I := I) (M := M) α K
+    exact hmul_mem
       (sharp_layerA_coeff_contDiffOn (I := I) (M := M) g α m l a b)
-    exact (hKc_ab _
       (sharp_iter_memWkp (I := I) (M := M) g r s i α P₀ (m + 1) K
         (Fin.cons a (Fin.init l)))
       (eigenvectorChartIteratedPartial_ae_zero_off_chartPouKernel
         (I := I) (M := M) g r s i α P₀ (m + 1)
-        (Fin.cons a (Fin.init l)))).1
+        (Fin.cons a (Fin.init l)))
   have hB_mem : MemWkp (d := Module.finrank ℝ E) K 2 layerB
       (chartTargetEuclid (I := I) (M := M) α) := by
-    rw [hlayerB_def]
     refine sharp_memWkp_finset_sum (α := α) (K := K) Finset.univ
       (fun a _ => ?_)
     refine sharp_memWkp_finset_sum (α := α) (K := K) Finset.univ
       (fun b _ => ?_)
-    obtain ⟨_Kc_ab, _hKc_ab_nn, hKc_ab⟩ := sharp_wkpNorm_coef_mul_factor_le_uniform
-      (I := I) (M := M) α K
-      (weightedInvGramDerivOnEuclid_contDiffOn (I := I) g α a b (l (Fin.last m)))
     have h_chosen_mem : MemWkp (d := Module.finrank ℝ E) K 2
         (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
           (d := Module.finrank ℝ E) 2 b
@@ -1193,30 +1194,24 @@ theorem eigenvectorChartRHSDiffNumerator_wkpNorm_le_chartcpt_sharp
         (eigenvectorChartIteratedPartial_ae_zero_off_chartPouKernel
           (I := I) (M := M) g r s i α P₀ (m + 1)
           (Fin.cons a (Fin.init l))) b
-    exact (hKc_ab _ h_chosen_mem h_chosen_ae_zero).1
+    exact hmul_mem
+      (weightedInvGramDerivOnEuclid_contDiffOn (I := I) g α a b (l (Fin.last m)))
+      h_chosen_mem h_chosen_ae_zero
   have hC_mem : MemWkp (d := Module.finrank ℝ E) K 2 layerC
       (chartTargetEuclid (I := I) (M := M) α) := by
-    rw [hlayerC_def]
-    obtain ⟨_Kc, _hKc_nn, hKc⟩ := sharp_wkpNorm_coef_mul_factor_le_uniform
-      (I := I) (M := M) α K
+    exact hmul_mem
       (densityDerivOnEuclid_contDiffOn (I := I) g α (l (Fin.last m)))
-    exact (hKc _
       (sharp_iter_memWkp (I := I) (M := M) g r s i α P₀ m K
         (Fin.init l))
       (eigenvectorChartIteratedPartial_ae_zero_off_chartPouKernel
-        (I := I) (M := M) g r s i α P₀ m (Fin.init l))).1
+        (I := I) (M := M) g r s i α P₀ m (Fin.init l))
   have hD_mem : MemWkp (d := Module.finrank ℝ E) K 2 layerD
       (chartTargetEuclid (I := I) (M := M) α) := by
-    rw [hlayerD_def]
-    obtain ⟨_Kc, _hKc_nn, hKc⟩ := sharp_wkpNorm_coef_mul_factor_le_uniform
-      (I := I) (M := M) α K
+    exact hmul_mem
       (densityDerivOnEuclid_contDiffOn (I := I) g α (l (Fin.last m)))
-    exact (hKc _ (h_prev_mem_K i) (h_prev_zero i)).1
+      (h_prev_mem_K i) (h_prev_zero i)
   have hE_mem : MemWkp (d := Module.finrank ℝ E) K 2 layerE
       (chartTargetEuclid (I := I) (M := M) α) := by
-    rw [hlayerE_def]
-    obtain ⟨_Kc, _hKc_nn, hKc⟩ := sharp_wkpNorm_coef_mul_factor_le_uniform
-      (I := I) (M := M) α K (densityOnEuclid_contDiffOn (I := I) g α)
     have h_chosen_mem : MemWkp (d := Module.finrank ℝ E) K 2
         (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
           (d := Module.finrank ℝ E) 2 (l (Fin.last m))
@@ -1232,7 +1227,8 @@ theorem eigenvectorChartRHSDiffNumerator_wkpNorm_le_chartcpt_sharp
               chartPouKernel (I := I) (M := M) α)] (fun _ => (0 : ℝ)) :=
       chosenWeakPartialOrZero_ae_zero_off_chartPouKernel_of_ae_zero
         (I := I) (M := M) α (h_prev_zero i) (l (Fin.last m))
-    exact (hKc _ h_chosen_mem h_chosen_ae_zero).1
+    exact hmul_mem (densityOnEuclid_contDiffOn (I := I) g α)
+      h_chosen_mem h_chosen_ae_zero
   have hCA_e : iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 layerA
       (chartTargetEuclid (I := I) (M := M) α) ≤
       ENNReal.ofReal (CA * CatomA * (i.fst.val)⁻¹ ^ e) * Rhs := by
@@ -1298,9 +1294,7 @@ theorem eigenvectorChartRHSDiffNumerator_wkpNorm_le_chartcpt_sharp
           (chartTargetEuclid (I := I) (M := M) α) :=
     wkpNorm_add_le (d := Module.finrank ℝ E) (by norm_num) hΩ_open hABC_mem hD_mem
   have h_split : (fun y => layerA y + layerB y - layerC y + layerD y
-        + layerE y) = (fun y => sABCD y + layerE y) := by
-    funext y
-    rw [hsABCD_def, hsABC_def, hsAB_def]
+        + layerE y) = (fun y => sABCD y + layerE y) := rfl
   have h_tri :
       iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
           (fun y => layerA y + layerB y - layerC y + layerD y + layerE y)

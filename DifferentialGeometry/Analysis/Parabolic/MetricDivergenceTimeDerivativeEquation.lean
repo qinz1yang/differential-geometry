@@ -210,6 +210,39 @@ theorem exists_local_weak_time_derivative_equation_of_metric_divergence_equation
   · intro φ hφ hφc hφs
     simpa only [Fintype.sum_prod_type] using hCweak φ hφ hφc hφs
 
+private theorem snoc_empty_eq_cons {ι : Type*} (e : Fin 0 → ι) (i : ι) :
+    (Fin.snoc e i : Fin 1 → ι) = Fin.cons i e := by
+  ext j
+  fin_cases j
+  rfl
+
+private theorem snoc_cons_empty_eq_cons {ι : Type*} (e : Fin 0 → ι) (i j : ι) :
+    (Fin.snoc (Fin.cons j e) i : Fin 2 → ι) = Fin.cons j (Fin.cons i e) := by
+  ext l
+  fin_cases l <;> rfl
+
+private theorem time_derivative_finite_sum_formula {ι X : Type*} [Fintype ι]
+    (Ft P Q : ∀ m : ℕ, (Fin m → ι) → X → ℝ)
+    (r₁ r₂ : X → ℝ) (a₁ a₂ : ι → ι → X → ℝ) (e : Fin 0 → ι) (p : X) :
+    Ft 0 e p +
+        (∑ i, ∑ j, (a₁ i j p * P 2 (Fin.cons j (Fin.cons i e)) p +
+          a₂ i j p * P 1 (Fin.cons i e) p)) -
+        (r₁ p * Q 0 e p + r₂ p * P 0 e p) =
+      ∑ k : Unit ⊕ (Bool ⊕ ((ι × ι) ⊕ (ι × ι))),
+        (Sum.elim (fun _ _ => 1)
+          (Sum.elim (fun b p => if b then -r₁ p else -r₂ p)
+            (Sum.elim (fun ij p => a₁ ij.1 ij.2 p) (fun ij p => a₂ ij.1 ij.2 p))) k p) *
+        (Sum.elim (fun _ m β p => Ft m β p)
+          (Sum.elim (fun b m β p => if b then Q m β p else P m β p)
+            (Sum.elim (fun ij m β p => P (m + 2) (Fin.snoc (Fin.snoc β ij.2) ij.1) p)
+              (fun ij m β p => P (m + 1) (Fin.snoc β ij.1) p))) k 0 e p) := by
+  simp only [Fintype.sum_sum_type, Fintype.sum_unique, Sum.elim_inl,
+    Sum.elim_inr, Fintype.sum_bool, Bool.false_eq_true, ↓reduceIte,
+    Fintype.sum_prod_type, snoc_empty_eq_cons, snoc_cons_empty_eq_cons, one_mul]
+  simp_rw [Finset.sum_add_distrib]
+  simp only [sub_eq_add_neg, neg_add_rev, neg_mul]
+  ac_rfl
+
 theorem exists_local_weak_partial_trees_of_time_derivative_equation_of_metric_divergence_equation
     {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
     (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)
@@ -385,24 +418,16 @@ theorem exists_local_weak_partial_trees_of_time_derivative_equation_of_metric_di
         fderiv ℝ (fun y => fderiv ℝ ρ y (1, 0)) p (1, 0) * P 0 e p) := by
     filter_upwards [hC, hP, ae_all_iff.mpr hKalign] with p hc hu hk
     change P 0 e p = U p at hu
-    rw [hc]
-    simp only [hHalign, hQalign, hk, hu]
-    rfl
+    simpa only [← hHalign, ← hQalign, ← hk, ← hu] using hc
   have hsum : C =ᵐ[ν₀] fun p => ∑ j : Idx, B j p * Y j 0 e p := by
     filter_upwards [hformula] with p hp
-    have hsnoc (i : Fin (Module.finrank ℝ EuN)) :
-        (Fin.snoc e i : Fin 1 → Fin (Module.finrank ℝ EuN)) = Fin.cons i e := by
-      ext j; fin_cases j; rfl
-    have hsnoc₂ (i j : Fin (Module.finrank ℝ EuN)) :
-        (Fin.snoc (Fin.cons j e) i : Fin 2 → Fin (Module.finrank ℝ EuN)) =
-          Fin.cons j (Fin.cons i e) := by ext l; fin_cases l <;> rfl
-    rw [hp]
-    simp only [Idx, B, Y, Fintype.sum_sum_type, Fintype.sum_unique, Sum.elim_inl,
-      Sum.elim_inr, Fintype.sum_bool, Bool.false_eq_true, ↓reduceIte, Fintype.sum_prod_type,
-      hsnoc, hsnoc₂, one_mul]
-    simp_rw [Finset.sum_add_distrib]
-    simp only [sub_eq_add_neg, neg_add_rev, neg_mul]
-    ac_rfl
+    exact hp.trans (time_derivative_finite_sum_formula
+      (fun m β p => Ft m β p) (fun m β p => P m β p) (fun m β p => Q m β p)
+      (fun p => fderiv ℝ ρ p (1, 0))
+      (fun p => fderiv ℝ (fun y => fderiv ℝ ρ y (1, 0)) p (1, 0))
+      (fun i j p => fderiv ℝ (A i j) p (1, 0))
+      (fun i j p => fderiv ℝ (fun y => fderiv ℝ (A i j) y (1, 0)) p
+        (0, EuclideanSpace.single j 1)) e p)
   have hfinite (N : ℕ) := exists_lp_weak_partial_tree_of_finite_sum_of_contDiffOn
     (μ := μ) isCompact_Icc hW hΩ₀
     (hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure))
@@ -411,7 +436,8 @@ theorem exists_local_weak_partial_trees_of_time_derivative_equation_of_metric_di
   obtain ⟨CF, hCF, hCFw⟩ := exists_lp_weak_partial_tree_of_finite_orders (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ₀ C (by
     intro N
     obtain ⟨T, hT, hTw⟩ := hfinite N
-    exact ⟨T, by rw [hT], hTw⟩)
+    exact ⟨T, Filter.Eventually.of_forall
+      (fun p => congrArg (fun f : Lp ℝ 2 ν₀ => f p) hT), hTw⟩)
   refine ⟨P, Q, CF, hP, hPweak, hQweak, hCFw, hQtime, hCF.trans hformula, ?_⟩
   intro φ hφ hφc hφs
   have hEq := hCweak φ hφ hφc hφs

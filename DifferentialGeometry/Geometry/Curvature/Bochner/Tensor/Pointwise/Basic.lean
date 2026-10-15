@@ -292,57 +292,49 @@ theorem riemannianFiberNormSq_tensor3rdCurvGenuine_le
         (tensor3rdCurvGenuine (I := I) g r s W T x) ≤
       (2 * (Module.finrank ℝ E : ℝ)) * (Module.finrank ℝ E : ℝ) * (cR + cdR) := by
   classical
-  set n : ℕ := Module.finrank ℝ E with hn
-  set F : Fin n → TensorRSSpace r s I x := fun i =>
+  let A : Fin (Module.finrank ℝ E) → TensorRSSpace r s I x := fun i =>
     riemannSec (tensorCov (I := I) g r s) (smoothOrthoFrame (I := I) g x i) W
-        (covApply (tensorCov (I := I) g r s) (smoothOrthoFrame (I := I) g x i) T) x
-      + (tensorCov (I := I) g r s).toFun
-          (fun b : M => riemannSec (tensorCov (I := I) g r s)
-            (smoothOrthoFrame (I := I) g x i) W T b) x
-          (smoothOrthoFrame (I := I) g x i x) with hF
-  have hsum : tensor3rdCurvGenuine (I := I) g r s W T x = ∑ i : Fin n, F i := rfl
-  rw [hsum]
-  have hcard := riemannianFiberNormSq_sum_le_card_mul (I := I) (M := M) g r s x
-    (Finset.univ : Finset (Fin n)) F
-  rw [Finset.card_univ, Fintype.card_fin] at hcard
-  have hper : ∀ i : Fin n,
-      riemannianFiberNormSq (I := I) (M := M) g r s x (F i) ≤ 2 * (cR + cdR) := by
+      (covApply (tensorCov (I := I) g r s) (smoothOrthoFrame (I := I) g x i) T) x
+  let B : Fin (Module.finrank ℝ E) → TensorRSSpace r s I x := fun i =>
+    (tensorCov (I := I) g r s).toFun
+      (fun b : M => riemannSec (tensorCov (I := I) g r s)
+        (smoothOrthoFrame (I := I) g x i) W T b) x
+      (smoothOrthoFrame (I := I) g x i x)
+  let q : TensorRSSpace r s I x → ℝ :=
+    riemannianFiberNormSq (I := I) (M := M) g r s x
+  have hA : ∀ i, q (A i) ≤ cR := hR
+  have hB : ∀ i, q (B i) ≤ cdR := hdR
+  have htwo (a b c d : ℝ) (ha : a ≤ c) (hb : b ≤ d) :
+      2 * a + 2 * b ≤ 2 * (c + d) := by
+    exact (add_le_add
+      (mul_le_mul_of_nonneg_left ha (by norm_num : (0 : ℝ) ≤ 2))
+      (mul_le_mul_of_nonneg_left hb (by norm_num : (0 : ℝ) ≤ 2))).trans_eq
+        (mul_add (2 : ℝ) c d).symm
+  have hper : ∀ i, q (A i + B i) ≤ 2 * (cR + cdR) := by
     intro i
-    have hadd := riemannianFiberNormSq_add_le (I := I) (M := M) g r s x
-      (riemannSec (tensorCov (I := I) g r s) (smoothOrthoFrame (I := I) g x i) W
-        (covApply (tensorCov (I := I) g r s) (smoothOrthoFrame (I := I) g x i) T) x)
-      ((tensorCov (I := I) g r s).toFun
-        (fun b : M => riemannSec (tensorCov (I := I) g r s)
-          (smoothOrthoFrame (I := I) g x i) W T b) x
-        (smoothOrthoFrame (I := I) g x i x))
-    have h1 := hR i
-    have h2 := hdR i
-    calc riemannianFiberNormSq (I := I) (M := M) g r s x (F i)
-        ≤ 2 * riemannianFiberNormSq (I := I) (M := M) g r s x
-              (riemannSec (tensorCov (I := I) g r s) (smoothOrthoFrame (I := I) g x i) W
-                (covApply (tensorCov (I := I) g r s) (smoothOrthoFrame (I := I) g x i) T) x) +
-            2 * riemannianFiberNormSq (I := I) (M := M) g r s x
-              ((tensorCov (I := I) g r s).toFun
-                (fun b : M => riemannSec (tensorCov (I := I) g r s)
-                  (smoothOrthoFrame (I := I) g x i) W T b) x
-                (smoothOrthoFrame (I := I) g x i x)) := hadd
-      _ ≤ 2 * cR + 2 * cdR := by
-            have := mul_le_mul_of_nonneg_left h1 (by norm_num : (0 : ℝ) ≤ 2)
-            have := mul_le_mul_of_nonneg_left h2 (by norm_num : (0 : ℝ) ≤ 2)
-            linarith
-      _ = 2 * (cR + cdR) := by ring
-  have hsum_le : ∑ i : Fin n, riemannianFiberNormSq (I := I) (M := M) g r s x (F i) ≤
-      (n : ℝ) * (2 * (cR + cdR)) := by
-    calc ∑ i : Fin n, riemannianFiberNormSq (I := I) (M := M) g r s x (F i)
-        ≤ ∑ _i : Fin n, (2 * (cR + cdR)) := Finset.sum_le_sum (fun i _ => hper i)
-      _ = (n : ℝ) * (2 * (cR + cdR)) := by
-            rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-  have hn_nn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
-  calc riemannianFiberNormSq (I := I) (M := M) g r s x (∑ i : Fin n, F i)
-      ≤ (n : ℝ) * ∑ i : Fin n, riemannianFiberNormSq (I := I) (M := M) g r s x (F i) := hcard
-    _ ≤ (n : ℝ) * ((n : ℝ) * (2 * (cR + cdR))) :=
-        mul_le_mul_of_nonneg_left hsum_le hn_nn
-    _ = (2 * (n : ℝ)) * (n : ℝ) * (cR + cdR) := by ring
+    have hadd : q (A i + B i) ≤ 2 * q (A i) + 2 * q (B i) :=
+      riemannianFiberNormSq_add_le (I := I) (M := M) g r s x (A i) (B i)
+    exact hadd.trans (htwo (q (A i)) (q (B i)) cR cdR (hA i) (hB i))
+  have hcard : q (∑ i, (A i + B i)) ≤
+      (Module.finrank ℝ E : ℝ) * ∑ i, q (A i + B i) := by
+    simpa only [Finset.card_univ, Fintype.card_fin] using
+      riemannianFiberNormSq_sum_le_card_mul (I := I) (M := M) g r s x
+        (Finset.univ : Finset (Fin (Module.finrank ℝ E))) (fun i => A i + B i)
+  have hsum_le : ∑ i, q (A i + B i) ≤
+      (Module.finrank ℝ E : ℝ) * (2 * (cR + cdR)) := by
+    calc ∑ i, q (A i + B i)
+        ≤ ∑ _i : Fin (Module.finrank ℝ E), (2 * (cR + cdR)) :=
+          Finset.sum_le_sum (fun i _ => hper i)
+      _ = (Module.finrank ℝ E : ℝ) * (2 * (cR + cdR)) := by
+        rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  change q (∑ i, (A i + B i)) ≤ _
+  calc q (∑ i, (A i + B i))
+      ≤ (Module.finrank ℝ E : ℝ) * ∑ i, q (A i + B i) := hcard
+    _ ≤ (Module.finrank ℝ E : ℝ) *
+        ((Module.finrank ℝ E : ℝ) * (2 * (cR + cdR))) :=
+      mul_le_mul_of_nonneg_left hsum_le (Nat.cast_nonneg (Module.finrank ℝ E))
+    _ = (2 * (Module.finrank ℝ E : ℝ)) * (Module.finrank ℝ E : ℝ) * (cR + cdR) := by
+      ring
 
 omit [CompactSpace M] [I.Boundaryless] in
 theorem tensor3rdCurv_pure_R_eq_riemannOp

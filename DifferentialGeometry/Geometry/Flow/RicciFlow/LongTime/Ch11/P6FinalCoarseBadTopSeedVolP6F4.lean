@@ -962,19 +962,32 @@ theorem hrestP_of_jointPrefix_bad_coarse_seedVol_P6F4 :
       H.HasSpatialCanonicalTimeControl ηf Cf Cf Cf.toNNReal v z →
       H.HasSpatialCanonicalTimeControl ηf cb cb Cf.toNNReal v z := fun hg =>
     hasSpatialCanonicalTimeControl_mono_all_P6P le_rfl hηs hcb hcb le_rfl hg
-  have hE8 := hE ε hε hsmall hεA hεX hεN hεcone hC2' Ctime₀ T₀ Qt hgapJ8
-  have hF8 := hrerunF8'_of_hgapJF8_P6HP hε hsmall hεA hεX hεN hεcone hC2' T₀ Qt hgapJF8
-  exact hrestP_of_slots_seedVol_P6F4 (η₁ := ηf) (C1₁ := cb) (C2₁ := cb) (Ctime₁ := Cf.toNNReal)
-    hcapWL hcenE hfootE htransE
-    (hlocH_of_transfers_P6LH F hε hsmall (GC.LongTime.Ch11.thirteenK_mul_fineEta_le_C11CL3 ε)
-      (GC.LongTime.Ch11.fineEta_le_bJS_C11CL3 ε) hL1 hL2)
-    (fun A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y R hsT has L h9 h10
-      h11 h12 h13 hsel => hE8 A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y
-        R hsT has L h9 h10 h11 h12 h13 (fun k hg => hsel k (hmono hg)))
-    (fun A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y R hsT has L h9 h10
-      h11 h12 h13 hsel => hF8 A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y
-        R hsT has L h9 h10 h11 h12 h13 (fun k hg => hsel k (hmono hg)))
-    (hF' hC1 hC2 hCt T₀ Qt hgapJF) hcan₁ ⟨hcbC1, hcbC2, hCt₁⟩ hηε hsmall hanti hT₀m hQm
+  have hE8 := hE ε hε hsmall hεA hεX hεN hεcone
+    (C1 := C1) (C2 := C2) (Ctime := Ctime) hC2'
+    (P := P) (g := g) (F := F) (q := q) Ctime₀ T₀ Qt hgapJ8
+  have hF8 := hrerunF8'_of_hgapJF8_P6HP (ε := ε) hε hsmall hεA hεX hεN hεcone
+    (C1 := C1) (C2 := C2) (Ctime := Ctime) hC2'
+    (P := P) (g := g) (F := F) (q := q) T₀ Qt hgapJF8
+  refine hrestP_of_slots_seedVol_P6F4
+    (P := P) (g := g) (F := F) (q := q) (T₀ := T₀) (Qt := Qt)
+    (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
+    (C1f := C1f) (C2f := C2f) (m := m) (kk := kk)
+    (η₁ := ηf) (C1₁ := cb) (C2₁ := cb) (Ctime₁ := Cf.toNNReal)
+    hcapWL hcenE hfootE htransE ?_ ?_ ?_ ?_ hcan₁
+    ⟨hcbC1, hcbC2, hCt₁⟩ hηε hsmall hanti hT₀m hQm
+  · exact hlocH_of_transfers_P6LH F hε hsmall
+      (GC.LongTime.Ch11.thirteenK_mul_fineEta_le_C11CL3 ε)
+      (GC.LongTime.Ch11.fineEta_le_bJS_C11CL3 ε) hL1 hL2
+  · refine fun A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y R hsT has L h9 h10
+      h11 h12 h13 hsel => ?_
+    exact hE8 A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y
+      R hsT has L h9 h10 h11 h12 h13 (fun k hg => hsel k (hmono hg))
+  · refine fun A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y R hsT has L h9 h10
+      h11 h12 h13 hsel => ?_
+    exact hF8 A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y
+      R hsT has L h9 h10 h11 h12 h13 (fun k hg => hsel k (hmono hg))
+  · exact hF' (C1 := C1) (C2 := C2) (Ctime := Ctime) hC1 hC2 hCt
+      (P := P) (g := g) (F := F) (q := q) T₀ Qt hgapJF
 
 end ObservedHistory
 

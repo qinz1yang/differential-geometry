@@ -44,9 +44,10 @@ variable {P Q : OrientedThreeStage.{u}} {t₀ t₁ : ℝ}
 
 include hB hboundary in
 private theorem sphere_reparametrization_coe (y : Sphere 2) : (a b.1 y : ThreeSpace) = A y := by
-  have h := congrArg (fun x : ThreeBall => (x : ThreeSpace)) (hboundary b.1 y)
-  rw [hB] at h
-  exact h.symm
+  have h : (B b.1 (sphereToThreeBall y) : ThreeSpace) = A y :=
+    hB (sphereToThreeBall y)
+  exact Eq.ndrec (motive := fun x : ThreeBall => (x : ThreeSpace) = A y)
+    h (hboundary b.1 y)
 
 def PresentedStaticCap.ofReparametrizedCapping : PresentedStaticCap E fixed D m η b := by
   let ha := sphere_reparametrization_coe E b B a hboundary A hB

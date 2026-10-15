@@ -115,20 +115,8 @@ private theorem exists_jensen_of_pullback_extension
         CenterOfMass.StrictMidJensenOn join {z : U | ‖(z : E)‖ ≤ a}
           (fun z => (1 / 2 : ℝ) * (riemannianEDistOf gPull pt z).toReal ^ 2) := by
   classical
-  dsimp only
-  let gPull := localPullMetric g (fun z : U => framedExpMap g p z)
-    (isLocalDiffeomorph_restrict_open U hloc)
+  intro gPull instRiemannian instContinuous instEMetric instManifold instUniform instComplete hExt
   let : T2Space (TangentBundle I M) := inferInstance
-  let : RiemannianBundle (TangentSpace 𝓘(ℝ, E) : E → Type _) :=
-    ⟨gExt.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle E (TangentSpace 𝓘(ℝ, E) : E → Type _) :=
-    ⟨gExt.inner, gExt.contMDiff.continuous, by intro z v w; rfl⟩
-  let : EMetricSpace E := EMetricSpace.ofRiemannianMetric 𝓘(ℝ, E) E
-  let : IsRiemannianManifold 𝓘(ℝ, E) E := ⟨fun _ _ => rfl⟩
-  let : UniformSpace E := PseudoEMetricSpace.toUniformSpace
-  let : CompleteSpace E := hcomplete.complete
-  let hExt : IsMetricNorm gExt :=
-    fun z v => tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt z v
   have hscale : ∃ L : ℝ, 2 * a < L ∧ a + L < B ∧ K * L ^ 2 < (Real.pi / 2) ^ 2 := by
     have hc : ∀ᶠ L in 𝓝[>] (2 * a), K * L ^ 2 < (Real.pi / 2) ^ 2 :=
       Filter.Eventually.filter_mono inf_le_left
@@ -342,9 +330,9 @@ theorem exists_geodesic_join_strictMidJensenOn_of_pullback_extension
         CenterOfMass.StrictMidJensenOn join {z : U | ‖(z : E)‖ ≤ a}
           (fun z => (1 / 2 : ℝ) * (riemannianEDistOf gPull pt z).toReal ^ 2) := by
   classical
+  intro gPull instRiemannian instContinuous instEMetric instManifold instUniform instComplete hExt
   by_cases hdim : Module.finrank ℝ E = 0
   · let : Subsingleton E := Module.finrank_zero_iff.mp hdim
-    dsimp only
     refine ⟨fun x _ _ => x, ?_, ?_⟩
     · intro x hx y _
       refine ⟨contMDiff_const, ?_, rfl, Subsingleton.elim _ _, fun _ _ => hx, ?_⟩
