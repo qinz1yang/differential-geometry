@@ -949,9 +949,19 @@ theorem hrestP_of_jointPrefix_bad_coarse_noHtransE_P6HR :
           (∀ k, ¬ ∃ W : SpatialCanonicalWitness
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False := by
-  obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hpos, hB⟩ :=
-    hrestP_of_jointPrefix_bad_coarse_P6FK.{u}
-  refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hpos, ?_⟩
+  refine Exists.imp (fun c₀ => And.imp_right ?_) hrestP_of_jointPrefix_bad_coarse_P6FK.{u}
+  refine Exists.imp (fun Cb => ?_)
+  refine Exists.imp (fun Rn => ?_)
+  refine Exists.imp (fun ζ => ?_)
+  refine Exists.imp (fun δ₀ => ?_)
+  refine Exists.imp (fun m₀ => ?_)
+  refine And.imp_right ?_
+  refine And.imp_right ?_
+  refine And.imp_right ?_
+  refine And.imp_right ?_
+  refine And.imp_right ?_
+  refine And.imp_right ?_
+  intro hB
   intro ε hε hsmall hεW hεA hεX hεN hεcone
   have hB₁ := hB ε hε hsmall hεW hεA hεX hεN hεcone
   refine ⟨hB₁.1, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩

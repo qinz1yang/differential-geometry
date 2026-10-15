@@ -69,24 +69,19 @@ theorem StrongNeck.axial_fderiv_eq_of_right_trans
     exact hz.1
   have hev : (fun a : ℝ => (nk₁'.map.symm (nk₀'.map (z.1, a))).2) =ᶠ[𝓝 z.2]
       fun a : ℝ => (nk₁.map.symm (nk₀.map (z.1, a))).2 := by
-    have hmem : {a : ℝ | (z.1, a) ∈ nk₀'.map.source ∧ nk₀.map (z.1, a) ∈ e.source} ∈
-        𝓝 z.2 := by
-      have h1 : {a : ℝ | (z.1, a) ∈ nk₀'.map.source} ∈ 𝓝 z.2 :=
-        (nk₀'.map.open_source.preimage
-          (continuous_const.prodMk continuous_id)).mem_nhds hz
-      have h2 : {a : ℝ | nk₀.map (z.1, a) ∈ e.source} ∈ 𝓝 z.2 := by
-        have hc : ContinuousAt (fun a : ℝ => nk₀.map (z.1, a)) z.2 :=
-          (nk₀.map.contMDiffOn_toFun.continuousOn.continuousAt
-            (nk₀.map.open_source.mem_nhds hz0)).comp
-            (continuous_const.continuousAt.prodMk continuous_id.continuousAt)
-        exact hc.preimage_mem_nhds (e.open_source.mem_nhds hzs)
-      exact Filter.inter_mem h1 h2
+    have hc : ContinuousAt (fun a : ℝ => nk₀.map (z.1, a)) z.2 :=
+      (nk₀.map.contMDiffOn_toFun.continuousOn.continuousAt
+        (nk₀.map.open_source.mem_nhds hz0)).comp
+        (continuous_const.continuousAt.prodMk continuous_id.continuousAt)
+    have hmem : {a : ℝ | nk₀.map (z.1, a) ∈ e.source} ∈ 𝓝 z.2 :=
+      hc.preimage_mem_nhds (e.open_source.mem_nhds hzs)
     refine Filter.eventually_of_mem hmem ?_
     intro a ha
+    change nk₀.map (z.1, a) ∈ e.source at ha
     rw [h₁, h₀]
     beta_reduce
-    simp only [partialDiffeomorph_trans_apply, PartialDiffeomorph.trans_symm_apply, ha.2]
-  rw [hev.fderiv_eq]
+    simp only [partialDiffeomorph_trans_apply, PartialDiffeomorph.trans_symm_apply, ha]
+  exact congrArg (fun A : ℝ →L[ℝ] ℝ => A 1) hev.fderiv_eq
 
 def orderedNeckChainTransport
     {Dm : RealTimeInterval} {Sm : SolutionOn (I := I3) (M := P) Dm}

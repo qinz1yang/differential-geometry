@@ -344,15 +344,15 @@ theorem exists_window_pointed_flow_limit_of_isTracedRegion
     exact hb s hs
   have hcT' : ∀ s ∈ Ioc (-T) 0, ∃ k : ℕ, -(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * T) < s := by
     intro s hs
-    obtain ⟨k, hk⟩ := hcex (-s) (by linarith [hs.1])
-    exact ⟨k, by linarith⟩
+    obtain ⟨k, hk⟩ := hcex (-s) (neg_lt.mp hs.1)
+    exact ⟨k, neg_lt.mp hk⟩
   have hpinchc : ∀ k : ℕ, ∀ᶠ n in atTop,
       ∀ s ∈ Icc (-(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * T)) 0, ∀ x : W k n,
         curvatureOperatorLowerBoundAt (h k n s) x (metricAlgebraicCurvatureTensorAt (h k n s) x)
           (Perelman.rescalePinchingFunction (R n) Phi (metricScalarAt (h k n s) x)) := by
     intro k
     filter_upwards [hpinchW k] with n hn s hs x
-    exact hn s ⟨by linarith [hs.1, hcT k], hs.2⟩ x
+    exact hn s ⟨(neg_le_neg (hcT k).le).trans hs.1, hs.2⟩ x
   have hcone := curvatureOperator_nonnegative_of_local_pinching_limit_on_window hf hVmono hVcover
     hcmono hcT' hψ hconvG hRlim hPhi hpinchc
   have hcompl0 : RiemannianMetricComplete (G 0) := by
@@ -379,7 +379,8 @@ theorem exists_window_pointed_flow_limit_of_isTracedRegion
   have hRmG : ∀ s ∈ Ioc (-T) 0, ∀ x : P.M,
       Tensor0SBundle.normSq0S (G s) x 4 (metricRm04At (G s) x) ≤ K ^ 2 :=
     normSq0S_metricRm04At_le_of_local_flow_limit_on_window hf hVmono hVcover hcmono hcT' hψ
-      hconvG fun k => (hRm k).mono fun n hn s hs x => hn s ⟨by linarith [hs.1, hcT k], hs.2⟩ x
+      hconvG fun k => (hRm k).mono fun n hn s hs x =>
+        hn s ⟨(neg_le_neg (hcT k).le).trans hs.1, hs.2⟩ x
   have hbase : (∀ n, metricScalarAt ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n) =
       R n) → metricScalarAt P.metric P.basepoint = 1 := by
     intro hscal
@@ -388,7 +389,7 @@ theorem exists_window_pointed_flow_limit_of_isTracedRegion
     · filter_upwards [hblock 0] with n hn z
       obtain ⟨-, -, h0eq, -⟩ := hn
       have hdom : (t n : ℝ) + 0 / R n ∈ (H n).stageDomain ((H n).activeStage (t n)) := by
-        simpa using (H n).activeStage_mem (t n)
+        simpa only [zero_div, add_zero] using (H n).activeStage_mem (t n)
       have h0 := h0eq 0 ⟨neg_nonpos.mpr hT.le, le_rfl⟩ hdom
       rw [zero_div, add_zero] at h0
       rw [h0, metricScalarAt_scaleMetric, metricScalarAt_restrictOpen]

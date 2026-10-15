@@ -137,8 +137,8 @@ theorem NormalizedNeck.exists_buffered_long_neck_region
   obtain ⟨nk,_,hmap⟩ := N.exists_spatialNeck hprecision (hsmall.trans_lt (by norm_num)) hk
   have hepspos : 0 < eps := N.delta_pos.trans_le hprecision
   have hinv : eps⁻¹ ≤ δ₀⁻¹ := inv_anti₀ N.delta_pos hprecision
-  have ha0 : 0 < a := by linarith
-  have haδ : a < eps⁻¹ := by linarith
+  have ha0 : 0 < a := by linarith only [ha]
+  have haδ : a < eps⁻¹ := by linarith only [ha0, hfit]
   have hslab : (univ ×ˢ Icc (-a) a : Set NeckCylinder) ⊆ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ := by
     intro z hz
     exact ⟨hz.1,(neg_lt_neg haδ).trans_le hz.2.1,hz.2.2.trans_lt haδ⟩
@@ -148,13 +148,14 @@ theorem NormalizedNeck.exists_buffered_long_neck_region
   let : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
     (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
       (0 : ThreeSpace) (by norm_num : (0 : ℝ) ≤ 1))
-  have hUconn : IsConnected U := (isConnected_univ.prod (isConnected_Icc (by linarith : -a ≤ a))).image nk.map
+  have hUconn : IsConnected U := (isConnected_univ.prod (isConnected_Icc (by linarith only [ha0] : -a ≤ a))).image nk.map
     (nk.map.contMDiffOn_toFun.continuousOn.mono (hslab.trans nk.domain))
   have hUexact : U = N.chart '' {z : neckBuffer δ₀ | -a ≤ z.val.2 ∧ z.val.2 ≤ a} := by
     ext x
     constructor
     · rintro ⟨z,hz,rfl⟩
-      have hzbuf : z ∈ neckBuffer δ₀ := by constructor <;> linarith [hz.2.1,hz.2.2]
+      have hzbuf : z ∈ neckBuffer δ₀ := by
+        constructor <;> linarith only [hz.2.1, hz.2.2, haδ, hinv]
       exact ⟨⟨z,hzbuf⟩,hz.2,(hmap ⟨z,hzbuf⟩).symm⟩
     · rintro ⟨z,hz,rfl⟩
       exact ⟨z.val,⟨mem_univ _,hz⟩,hmap z⟩
@@ -166,49 +167,59 @@ theorem NormalizedNeck.exists_buffered_long_neck_region
     rintro x ⟨q,rfl⟩
     apply hinter
     refine ⟨q.val,⟨mem_univ _,?_,?_⟩,?_⟩
-    · linarith [q.property.1]
-    · linarith [q.property.2]
+    · linarith only [q.property.1, hpublic]
+    · linarith only [q.property.2, hpublic]
     · exact hmap (TopologicalSpace.Opens.inclusion (neckBuffer_le_of_le N.delta_pos hδ) q)
   have hUK : U ⊆ interior K := by
     let V := nk.map '' (univ ×ˢ Ioo (-(3*a)) (3*a))
     have hVopen : IsOpen V := nk.map.toOpenPartialHomeomorph.isOpen_image_of_subset_source
       (isOpen_univ.prod isOpen_Ioo) (fun z hz => nk.domain ⟨hz.1,
-        by linarith [hz.2.1],by linarith [hz.2.2]⟩)
+        by linarith only [hz.2.1, hfit, ha0],
+        by linarith only [hz.2.2, hfit, ha0]⟩)
     have hVK : V ⊆ K := by
       rw [hKexact]
       rintro x ⟨z,hz,rfl⟩
-      have hzbuf : z ∈ neckBuffer δ₀ := by constructor <;> linarith [hz.2.1,hz.2.2]
+      have hzbuf : z ∈ neckBuffer δ₀ := by
+        constructor <;> linarith only [hz.2.1, hz.2.2, hfit, hinv, ha0]
       exact ⟨⟨z,hzbuf⟩,⟨hz.2.1.le,hz.2.2.le⟩,(hmap ⟨z,hzbuf⟩).symm⟩
     apply (image_mono ?_).trans (hVopen.subset_interior_iff.mpr hVK)
     intro z hz
-    exact ⟨hz.1,by linarith [hz.2.1],by linarith [hz.2.2]⟩
+    exact ⟨hz.1,by linarith only [hz.2.1, ha0],by linarith only [hz.2.2, ha0]⟩
   have hinner : riemannianClosedBallOf g N.center ((4*a/5)/Real.sqrt N.scale) ⊆ interior U := by
-    have hcap := nk.ball_subset_image_slab (by linarith : 0 < 9*a/10) (by linarith : 9*a/10 < eps⁻¹)
+    have hcap := nk.ball_subset_image_slab (by linarith only [ha0] : 0 < 9*a/10)
+      (by linarith only [haδ, ha0] : 9*a/10 < eps⁻¹)
     have hsqrt : 9/10 < Real.sqrt (1-eps) := by
-      have hs := Real.sq_sqrt (by linarith : 0 ≤ 1-eps)
-      nlinarith [Real.sqrt_nonneg (1-eps)]
+      have hs := Real.sq_sqrt (by linarith only [hsmall] : 0 ≤ 1-eps)
+      nlinarith only [hs, Real.sqrt_nonneg (1-eps), hsmall]
     have hr : (4*a/5)/Real.sqrt N.scale < (9*a/10)*Real.sqrt (1-eps)/Real.sqrt (metricScalarAt g N.center) := by
       rw [← N.scale_scalar]
       apply div_lt_div_of_pos_right _ (Real.sqrt_pos.mpr N.scale_pos)
-      nlinarith
+      calc
+        4*a/5 < (9*a/10)*(9/10) := by linarith only [ha0]
+        _ < (9*a/10)*Real.sqrt (1-eps) :=
+          mul_lt_mul_of_pos_left hsqrt (by linarith only [ha0])
     intro x hx
     obtain ⟨z,hz,rfl⟩ := hcap (hx.trans_lt ((ENNReal.ofReal_lt_ofReal_iff
-      (div_pos (mul_pos (by linarith) (Real.sqrt_pos.mpr (by linarith)))
+      (div_pos (mul_pos (by linarith only [ha0]) (Real.sqrt_pos.mpr (by linarith only [hsmall])))
         (Real.sqrt_pos.mpr nk.Q_pos))).mpr hr))
-    exact hinter ⟨z,⟨hz.1,by linarith [hz.2.1],by linarith [hz.2.2]⟩,rfl⟩
+    exact hinter ⟨z,⟨hz.1,by linarith only [hz.2.1, ha0],
+      by linarith only [hz.2.2, ha0]⟩,rfl⟩
   have hUouter : U ⊆ riemannianBallOf g N.center ((7*a/5)/Real.sqrt N.scale) := by
     have hsqrt : Real.sqrt (1+eps) < 11/10 := by
-      have hs := Real.sq_sqrt (by linarith [hepspos] : 0 ≤ 1+eps)
-      nlinarith [Real.sqrt_nonneg (1+eps)]
+      have hs := Real.sq_sqrt (by linarith only [hepspos] : 0 ≤ 1+eps)
+      nlinarith only [hs, Real.sqrt_nonneg (1+eps), hsmall]
     have hr : (a+6)*Real.sqrt (1+eps)/Real.sqrt (metricScalarAt g N.center) < (7*a/5)/Real.sqrt N.scale := by
       rw [← N.scale_scalar]
       apply div_lt_div_of_pos_right _ (Real.sqrt_pos.mpr N.scale_pos)
-      nlinarith
+      calc
+        (a+6)*Real.sqrt (1+eps) < (a+6)*(11/10) :=
+          mul_lt_mul_of_pos_left hsqrt (by linarith only [ha0])
+        _ < 7*a/5 := by linarith only [ha]
     intro x hx
     exact (nk.image_slab_subset_closedBall ha0.le haδ hx).trans_lt
       ((ENNReal.ofReal_lt_ofReal_iff (div_pos (by positivity) (Real.sqrt_pos.mpr N.scale_pos))).mpr hr)
   refine ⟨U,K,hUexact,hKexact,hU,hUconn,hK,hKconn,hUK,?_,hchartU,hinner,hUouter,hcball,hball,houter,hscalar⟩
-  exact ⟨(nk.center,0),⟨mem_univ _,by constructor <;> linarith⟩,nk.center_eq⟩
+  exact ⟨(nk.center,0),⟨mem_univ _,by constructor <;> linarith only [ha0]⟩,nk.center_eq⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 

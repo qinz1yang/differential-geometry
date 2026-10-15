@@ -30,6 +30,50 @@ universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
 
+private theorem tube_time_scale_S147 (τ r : ℝ) :
+    (1600 * τ) * (r / 40) ^ 2 = τ * r ^ 2 := by
+  ring
+
+private theorem tube_product_scale_S147 (τ K : ℝ) :
+    9 * K * (1600 * (τ + τ)) = τ * (28800 * K) := by
+  ring
+
+private theorem tube_exp_bound_S147 {K τ : ℝ} (hK : 0 < K) (hτ : 0 < τ)
+    (h28 : τ * (28800 * K) ≤ 1 / 2) : Real.exp (9 * K * (1600 * τ)) < 2 := by
+  have hx0 : 0 < 9 * K * (1600 * τ) := by positivity
+  have hx1 : 9 * K * (1600 * τ) ≤ 1 / 4 := by
+    have : 9 * K * (1600 * τ) = τ * (28800 * K) / 2 := by ring
+    linarith only [this, h28]
+  have h := Real.exp_bound_div_one_sub_of_interval' hx0 (by linarith only [hx1])
+  have : 1 / (1 - 9 * K * (1600 * τ)) ≤ 2 := by
+    rw [div_le_iff₀ (by linarith only [hx1])]
+    linarith only [hx1]
+  linarith only [h, this]
+
+private theorem tube_depth_bound_S147 {τ θ a ρ R : ℝ}
+    (hτ : 0 < τ) (ha : 0 < a) (ha1 : a ≤ 1) (hρ : 0 < ρ)
+    (hρR : ρ ≤ R) (hR : 0 < R) (hb : a ≤ θ / (2 * τ) / R ^ 2) :
+    (1600 * (τ + τ)) * (a * ρ / 40) ^ 2 ≤ θ := by
+  have h1 : a * R ^ 2 ≤ θ / (2 * τ) := (le_div_iff₀ (by positivity)).mp hb
+  have hRR : ρ ^ 2 ≤ R ^ 2 := by gcongr
+  have hasq : a ^ 2 ≤ a := by nlinarith only [ha, ha1]
+  have hB : (a * ρ) ^ 2 ≤ θ / (2 * τ) := by
+    calc (a * ρ) ^ 2 = a ^ 2 * ρ ^ 2 := by ring
+      _ ≤ a * R ^ 2 := by
+        calc a ^ 2 * ρ ^ 2 ≤ a * ρ ^ 2 := by gcongr
+          _ ≤ a * R ^ 2 := by gcongr
+      _ ≤ θ / (2 * τ) := h1
+  have h2 : (2 * τ) * (a * ρ) ^ 2 ≤ θ := by
+    have := (le_div_iff₀ (by positivity : (0 : ℝ) < 2 * τ)).mp hB
+    linarith only [this]
+  rw [tube_time_scale_S147]
+  linarith only [h2]
+
+private theorem tube_curvature_scale_S147 (K r : ℝ) (hr : 0 < r) :
+    K / (r / 40) ^ 2 = 1600 * K * (r ^ 2)⁻¹ := by
+  field_simp [hr.ne']
+  <;> ring
+
 theorem hFEcore_of_trace_T_S147
     (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     (hFront : ∀ (θ Dcap : ℝ), StandardCap.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
@@ -260,36 +304,17 @@ theorem hFEcore_of_trace_T_S147
   have hτGpos : 0 < τG := by positivity
   have hτBpos : 0 < τB := by positivity
   have hτK : 9 * K' * τB ≤ c₀ * θ := by
-    have : 9 * K' * τB = τs * (28800 * K') := by rw [hτB]; ring
-    linarith only [this, h28a]
+    rw [hτB, tube_product_scale_S147]
+    exact h28a
   have hτB9 : 9 * K' * τB ≤ 1 := by
-    have : 9 * K' * τB = τs * (28800 * K') := by rw [hτB]; ring
-    linarith only [this, h28b]
+    rw [hτB, tube_product_scale_S147]
+    exact h28b.trans (by norm_num)
   have hexpG : Real.exp (9 * K' * τG) < 2 := by
-    have hx0 : 0 < 9 * K' * τG := by positivity
-    have hx1 : 9 * K' * τG ≤ 1 / 4 := by
-      have : 9 * K' * τG = τs * (28800 * K') / 2 := by rw [hτG]; ring
-      linarith only [this, h28b]
-    have h := Real.exp_bound_div_one_sub_of_interval' hx0 (by linarith only [hx1])
-    have : 1 / (1 - 9 * K' * τG) ≤ 2 := by
-      rw [div_le_iff₀ (by linarith only [hx1])]
-      linarith only [hx1]
-    linarith only [h, this]
+    rw [hτG]
+    exact tube_exp_bound_S147 hK' hτs h28b
   have hτr : τB * (θ' * ρ / 40) ^ 2 ≤ θ := by
-    have h1' : θ' * R ^ 2 ≤ θ / (2 * τs) := (le_div_iff₀ (by positivity)).mp hθ'9
-    have hRR : ρ ^ 2 ≤ R ^ 2 := by gcongr
-    have hθ'sq : θ' ^ 2 ≤ θ' := by nlinarith only [hθ', hθ'1]
-    have hB' : (θ' * ρ) ^ 2 ≤ θ / (2 * τs) := by
-      calc (θ' * ρ) ^ 2 = θ' ^ 2 * ρ ^ 2 := by ring
-        _ ≤ θ' * R ^ 2 := by
-          calc θ' ^ 2 * ρ ^ 2 ≤ θ' * ρ ^ 2 := by gcongr
-            _ ≤ θ' * R ^ 2 := by gcongr
-        _ ≤ θ / (2 * τs) := h1'
-    have h2' : (2 * τs) * (θ' * ρ) ^ 2 ≤ θ := by
-      have := (le_div_iff₀ (by positivity : (0 : ℝ) < 2 * τs)).mp hB'
-      linarith only [this]
-    have : τB * (θ' * ρ / 40) ^ 2 = (2 * τs) * (θ' * ρ) ^ 2 := by rw [hτB]; ring
-    linarith only [this, h2']
+    rw [hτB]
+    exact tube_depth_bound_S147 hτs hθ' hθ'1 hρ hρR hRpos hθ'9
   -- the centre trace `X` over `[a₀, top]` with the Rm bound (first-exit, G3)
   obtain ⟨a₀, hat, X, ha₀, hbound⟩ := hTr' s hsTFt T₀ hTFt₀ hT₀b pp records h1 h2 h3 h4 hmr hacc₅ hord
     hlink p ρ hρ hρbF hev hnn hsec hvol hRb q hq hnc θ' hθ' hθ'T q' hq'
@@ -323,7 +348,7 @@ theorem hFEcore_of_trace_T_S147
         hvol hRb _ hq hnc θ' hθ' hθ'H τB hτBpos hτB9 j hj B htube b x hx hmem hsc hage')
     hno'
   have hl₀ : (a₀ : ℝ) ≤ s.time - τB * (θ' * ρ / 40) ^ 2 := by
-    rw [ha₀, hτB]; apply le_of_eq; ring
+    rw [ha₀, hτB, tube_time_scale_S147]
   have hbarT := hbar_tower_S137 s hat hl₀ X hbound hbarP
   have hbound' := seed_trace_ball_bound_of_restriction_CX2 (sliceTowerHistory_CX2 s)
     (sliceTowerTime_CX2 s) (hat := hat) X (R := 20 * (θ' * ρ / 40)) hbound
@@ -369,7 +394,8 @@ theorem hFEcore_of_trace_T_S147
     refine ⟨?_, h.2⟩
     have h1 := h.1
     change (a₀ : ℝ) < _ at h1
-    have h0 : (a₀ : ℝ) = s.time - τB * (θ' * ρ / 40) ^ 2 := by rw [ha₀, hτB]; ring
+    have h0 : (a₀ : ℝ) = s.time - τB * (θ' * ρ / 40) ^ 2 := by
+      rw [ha₀, hτB, tube_time_scale_S147]
     rw [h0] at h1
     exact h1
   have htr := traced_family_of_trace_S130 H
@@ -391,9 +417,9 @@ theorem hFEcore_of_trace_T_S147
     rw [← hpt]
     refine htr.mono hr (by linarith only [hr]) (by positivity) (le_of_eq ?_) (by positivity)
       (le_of_eq ?_)
-    · rw [hτG]; ring
-    · field_simp
-      norm_num
+    · rw [hτG, tube_time_scale_S147]
+    · simpa only [div_eq_mul_inv] using
+        tube_curvature_scale_S147 K' (θ' * ρ) (mul_pos hθ' hρ)
   exact key
 
 end GC.LongTime.Ch12

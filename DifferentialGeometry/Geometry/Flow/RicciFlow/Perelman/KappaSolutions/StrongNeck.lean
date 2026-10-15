@@ -70,7 +70,6 @@ theorem strongNeckNormalizedMetric_inner (S : SolutionOn (I := I) (M := M) D)
       S.scalar t p * (S.base.metric (t + s / S.scalar t p)).inner (Phi x)
         (mfderiv SpatialNeckCylinderModel I Phi x v)
         (mfderiv SpatialNeckCylinderModel I Phi x w) := by
-  rw [strongNeckNormalizedMetric, scaleMetric_inner, immersionInducedMetric_inner]
   rfl
 
 

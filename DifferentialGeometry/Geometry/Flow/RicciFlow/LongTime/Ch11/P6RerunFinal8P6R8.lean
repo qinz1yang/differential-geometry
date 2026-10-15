@@ -280,7 +280,7 @@ theorem hcloseF_plus_dec_P6R8 {η₁ : ℝ}
     filter_upwards [hdistQ D T hD hT, hL.eventually_ge_atTop 0] with n hn hL0
     intro x hx v hav hvs hvT tr
     refine (hn x hx v hav hvs hvT tr).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
-    exact div_le_div_of_nonneg_right (by linarith) (Real.sqrt_nonneg _)
+    exact div_le_div_of_nonneg_right (by linarith only [hL0]) (Real.sqrt_nonneg _)
   have hqRR : ∀ n : ℕ, max ((n : ℝ) + 1) (Q n) ≤ R n :=
     fun n => (hqR n).le.trans_eq (hRn n).symm
   -- U 侧：event 块（逐字 P6CG）+ final slab 块（G3a，`hκRF` / `hclosGF`）
@@ -289,7 +289,8 @@ theorem hcloseF_plus_dec_P6R8 {η₁ : ℝ}
     hroom hdistσ hκR hclosG
   have hUVGF := ObservedHistory.hUVGF_of_selection_Cg_P6HF (Ctime' := Ctime') (Cg := Cg) hC2' hfin
     hG Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin hroom hdistσ hκRF hclosGF
-  have hbcad := ObservedHistory.hbcad_lateHI_of_slice_data_final_P6HF hεcone hκ hphi (by linarith)
+  have hbcad := ObservedHistory.hbcad_lateHI_of_slice_data_final_P6HF hεcone hκ hphi
+    (by linarith only [hCg])
     hfin hG recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK hpinchF hderF σ y
       R
     hRpos hqRR hT₀ Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV hdistQ hUVG hUVGF
@@ -310,20 +311,17 @@ theorem hcloseF_plus_dec_P6R8 {η₁ : ℝ}
   have hslab' : ∀ n, (K n).EventSlabsDerivative Ctime (qcan n) (Fin.last (K n).eventCount) :=
     fun n => RetainedCoreHistory.eventSlabsDerivative_mono_P6D (hslabK n) (hQq n)
   have hq0 (n : ℕ) : 0 < qcan n := by
-    have := hqcan n
-    have : (0 : ℝ) ≤ n := n.cast_nonneg
-    linarith
+    exact lt_of_lt_of_le (by positivity : (0 : ℝ) < (n : ℝ) + 1) (hqcan n)
   have hctime : ((2 * Ctime : ℝ≥0) : ℝ) = 2 * (Ctime : ℝ) := by push_cast; ring
   have hderG : ∀ n, (G n).DerivativeBoundBefore (2 * Ctime) (2 * qcan n) (t n) :=
     fun n x v hv hR => by
       have hlt : qcan n < (G n).flow.scalar v x := by
-        have := hq0 n
-        linarith
+        linarith only [hq0 n, hR]
       have h := hderF n x v ⟨hv.1, hv.2.trans (htK n)⟩ ((hQq n).trans_lt hlt)
       rw [hctime]
       have h0 : 0 ≤ (Ctime : ℝ) * (G n).flow.scalar v x ^ 2 :=
         mul_nonneg Ctime.coe_nonneg (sq_nonneg _)
-      linarith
+      linarith only [h, h0]
   have hqR' : ∀ n, qcan n < (G n).flow.scalar (t n) (yG n) := fun n => by
     rw [hqc n]
     exact hqR n
@@ -392,11 +390,9 @@ theorem hcloseF_plus_dec_P6R8 {η₁ : ℝ}
     has pT seedTrace L hL hgood hwin hdist
   have hq2 : ∀ n, 2 * qcan n ≤ Cg * R n := fun n => by
     have h1 := hqR' n
-    have h2 := hqcan n
-    have h3 : (0 : ℝ) ≤ n := n.cast_nonneg
     have h4 : 2 * R n ≤ Cg * R n := mul_le_mul_of_nonneg_right hCg (hRpos n).le
     rw [hRn n] at h4 ⊢
-    linarith
+    linarith only [h1, h4]
   have hqC : ∀ n, Cg * R n ≤ Cg * (G n).flow.scalar (t n) (yG n) := fun n => by
     rw [hRn n]
   have hGi : ∀ n, (G n).flow.base.metric ((K n).time (Fin.last (K n).eventCount)) =

@@ -120,7 +120,7 @@ theorem sphereCapBallReflection_preservesOrientation :
     sphereCapBallReflection.preservesOrientation sphereCapBallStandardOrientation
       sphereCapBallStandardOrientation.opposite := by
   intro x
-  let A := fun y : ClosedCell 3 =>
+  let A : ClosedCell 3 → SphereCapOrientationE3 ≃ₗ[ℝ] SphereCapOrientationE3 := fun y =>
     (differentialEquivOfBijective (𝓡∂ 3) (𝓡 3)
       (Subtype.val : ClosedCell 3 → SphereCapOrientationE3)
       (closedCell_inclusion_mfderiv_bijective 2) y).toLinearEquiv
@@ -129,6 +129,10 @@ theorem sphereCapBallReflection_preservesOrientation :
   have hc : D.trans (A (sphereCapBallReflection x)) = (A x).trans (LinearEquiv.neg ℝ) := by
     apply LinearEquiv.ext
     intro v
+    change mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : ClosedCell 3 → SphereCapOrientationE3)
+      (sphereCapBallReflection x)
+      (mfderiv (𝓡∂ 3) (𝓡∂ 3) sphereCapBallReflection x v) =
+        -(mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : ClosedCell 3 → SphereCapOrientationE3) x v)
     have hi := (isSmoothEmbedding_closedCell_inclusion 2).contMDiff.mdifferentiableAt
       (by simp) (x := sphereCapBallReflection x)
     have hd := sphereCapBallReflection.contMDiff.mdifferentiableAt (by simp) (x := x)
@@ -142,14 +146,17 @@ theorem sphereCapBallReflection_preservesOrientation :
       (-(Subtype.val : ClosedCell 3 → SphereCapOrientationE3)) x) v = _ at h
     rw [hix.hasMFDerivAt.neg.mfderiv] at h
     exact h.symm
+  have hA (y : ClosedCell 3) :
+      Orientation.map (Fin 3) (A y) (sphereCapBallStandardOrientation.orientation y) =
+        sphereCapEuclideanOrientation := sphereCapBallStandardOrientation_inclusion y
   apply (Orientation.map (Fin 3) (A (sphereCapBallReflection x))).injective
   change Orientation.map (Fin 3) (A (sphereCapBallReflection x))
     (Orientation.map (Fin 3) D (sphereCapBallStandardOrientation.orientation x)) =
       Orientation.map (Fin 3) (A (sphereCapBallReflection x))
         (-sphereCapBallStandardOrientation.orientation (sphereCapBallReflection x))
   rw [← DifferentialGeometry.orientation_map_trans, hc,
-    DifferentialGeometry.orientation_map_trans, sphereCapBallStandardOrientation_inclusion,
-    sphereCapEuclideanNeg_map, Orientation.map_neg, sphereCapBallStandardOrientation_inclusion]
+    DifferentialGeometry.orientation_map_trans, hA,
+    sphereCapEuclideanNeg_map, Orientation.map_neg, hA]
 
 def sphereCapSignedReferenceOrientation :
     ManifoldOrientation sphereSignedCollarModel (ClosureSphere.{u} × ℝ) 3 :=

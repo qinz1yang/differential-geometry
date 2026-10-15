@@ -89,8 +89,10 @@ theorem exists_uniform_riemannianFiberNormSq_riemannOp_bound
     exists_bound_riemannianFiberNormSq_smoothCcTensor g 0 s
       (curvatureContraction (I := I) (M := M) g s Z hX hY)
   refine ⟨K_R, hK_nonneg, fun x => ?_⟩
-  have hx := hK x
-  rwa [curvatureContraction_toSection_apply (I := I) (M := M) g s Z hX hY x] at hx
+  exact le_of_eq_of_le
+    (congrArg (riemannianFiberNormSq (I := I) (M := M) g 0 s x)
+      (curvatureContraction_toSection_apply (I := I) (M := M) g s Z hX hY x).symm)
+    (hK x)
 
 def covGradCurvatureContraction
     (g : SmoothRiemannianMetric I M) (s : ℕ)

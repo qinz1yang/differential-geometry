@@ -20,6 +20,51 @@ open scoped Manifold ContDiff ENNReal
 namespace GC.LongTime.Ch12
 universe u
 
+private theorem hdist_epsilon_bounds_S101 {old : ℕ} (L : Fin old → ℝ)
+    (hL : ∀ i', 0 < L i') :
+    let ε := 1 / (1 + ∑ i', 1 / L i')
+    0 < ε ∧ ε ≤ 1 ∧ ∀ i', ε ≤ L i' := by
+  dsimp only
+  have hsum : 0 ≤ ∑ i', 1 / L i' :=
+    Finset.sum_nonneg fun i' _ => (one_div_pos.mpr (hL i')).le
+  have hden : 0 < 1 + ∑ i', 1 / L i' := by linarith only [hsum]
+  refine ⟨one_div_pos.mpr hden, (div_le_one hden).mpr ?_, ?_⟩
+  · linarith only [hsum]
+  · intro i'
+    have h1 : 1 / L i' ≤ ∑ i', 1 / L i' :=
+      Finset.single_le_sum (f := fun i' => 1 / L i')
+        (fun i' _ => (one_div_pos.mpr (hL i')).le) (Finset.mem_univ i')
+    apply (div_le_iff₀ hden).mpr
+    have hc : L i' * (1 / L i') = 1 := by
+      rw [one_div, mul_inv_cancel₀ (ne_of_gt (hL i'))]
+    nlinarith only [h1, hL i', hc]
+
+private theorem hdist_old_radius_bounds_S101 (R α : ℝ) (hap : 0 < α)
+    (hαr : α < 1 / (|R| + 1)) : α ≤ 1 ∧ R ≤ 2 * α⁻¹ := by
+  have hden : 0 < |R| + 1 := by positivity
+  have hbound : 1 / (|R| + 1) ≤ 1 := by
+    rw [div_le_one hden]
+    linarith only [abs_nonneg R]
+  refine ⟨(le_of_lt hαr).trans hbound, ?_⟩
+  have hmul : α * (|R| + 1) < 1 := by
+    have := mul_lt_mul_of_pos_right hαr hden
+    rwa [one_div, inv_mul_cancel₀ (ne_of_gt hden)] at this
+  rw [le_mul_inv_iff₀ hap]
+  nlinarith only [hmul, hap, le_abs_self R, abs_nonneg R]
+
+private theorem hdist_four_path_budget_S101 (L ε η₁ η₂ : ℝ) (hL : 0 < L)
+    (hεL : ε ≤ L) (hη₁ : η₁ ≤ ε / 100) (hη₂ : η₂ ≤ ε / 100)
+    (hη₁0 : 0 ≤ η₁) (hη₂0 : 0 ≤ η₂) :
+    ENNReal.ofReal (2 * (L / 20)) + ENNReal.ofReal (2 * (L / 20)) +
+      ENNReal.ofReal (2 * (3 * (η₁ + η₂))) + ENNReal.ofReal (2 * (3 * (η₁ + η₂))) <
+      ENNReal.ofReal (L / 2) := by
+  rw [← ENNReal.ofReal_add (by positivity) (by positivity),
+    ← ENNReal.ofReal_add (by positivity) (by positivity),
+    ← ENNReal.ofReal_add (by positivity) (by positivity)]
+  apply (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr
+  have hη : η₁ + η₂ ≤ 2 * (ε / 100) := by linarith only [hη₁, hη₂]
+  linarith only [hη, hεL, hL]
+
 theorem hdist_S101 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : GC.Interface.RawSurgery P g) (wstar a : ℝ)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
@@ -174,6 +219,7 @@ theorem hdist_S101 {P : OrientedThreeStage.{u}} {g : P.Metric}
                 riemannianEDistOf (scaleMetric r⁻¹ (inv_pos.mpr (lt_of_lt_of_le hT hr)) (postMetric F.observation r))
                   (mold i' r hri q) (smoothedPhysicalMap_CX5 H T hT θ f E r hr H.basepoint) < ENNReal.ofReal (L i' / 2)) := by
   intro L hL
+  have hεbounds := hdist_epsilon_bounds_S101 L hL
   choose K α Ω hs hαpos hαanti hαlim hsm hemb hball hck using hold
   -- T0 i' : for r ≥ T0 i', α i' r < 1 / (|Rold i'| + 1) (so α ≤ 1 and Rold i' ≤ 2 / α)
   have hT0 : ∀ i', ∃ T0 : ℝ, ∀ r, T0 ≤ r → α i' r < 1 / (|Rold i'| + 1) := fun i' =>
@@ -183,28 +229,16 @@ theorem hdist_S101 {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨J2, hJ2⟩ := Filter.eventually_atTop.mp
     (S.times_tendsto.eventually_ge_atTop (∑ i', |T0 i'|))
   refine ⟨(1 / (1 + ∑ i', 1 / L i')) / 100, by
-    have : 0 ≤ ∑ i', 1 / L i' := Finset.sum_nonneg fun i' _ => (one_div_pos.mpr (hL i')).le
-    positivity, max J1 J2, ?_⟩
+    exact div_pos hεbounds.1 (by norm_num), max J1 J2, ?_⟩
   intro i hi T hTi hT θ hθ1 hθ2 hθ3 f E η ρ ν hS8 hanchor i' r t hr ht hri hti hrt htr q hq hxq
   obtain ⟨hεη, hS8'⟩ := hS8
   obtain ⟨w, ⟨j, hmem, γ₁, γ₂, hγ₁, hγ₂, hγ₁0, hγ₁1, hγ₂1, hγB, hγs⟩, ⟨γ'₁, γ'₂, hγ'₁, hγ'₂, hγ'₁0, hγ'₁γ₂, hγ'₂1, hγ'B, hγ's⟩⟩ :=
     hJ1 i ((le_max_left _ _).trans hi) T hTi hT θ hθ1 hθ2 hθ3 f E η ρ ν hS8' hanchor
       i' r t hr ht hri hti hrt htr q hq hxq
   set ε := (1 / (1 + ∑ i', 1 / L i')) with hεdef
-  have hsum : 0 ≤ ∑ i', 1 / L i' := Finset.sum_nonneg fun i' _ => (one_div_pos.mpr (hL i')).le
-  have hε1 : ε ≤ 1 := by
-    rw [hεdef, div_le_one (by linarith)]; linarith
-  have hεL : ε ≤ L i' := by
-    have h1 : 1 / L i' ≤ ∑ i', 1 / L i' :=
-      Finset.single_le_sum (f := fun i' => 1 / L i') (fun i' _ => (one_div_pos.mpr (hL i')).le)
-        (Finset.mem_univ i')
-    rw [hεdef, div_le_iff₀ (by linarith)]
-    have := hL i'
-    have h2 : 1 ≤ L i' * (1 + ∑ i', 1 / L i') := by
-      have : L i' * (1 / L i') = 1 := by field_simp
-      nlinarith
-    linarith
-  have hεpos : 0 < ε := by rw [hεdef]; positivity
+  have hε1 : ε ≤ 1 := hεbounds.2.1
+  have hεL : ε ≤ L i' := hεbounds.2.2 i'
+  have hεpos : 0 < ε := hεbounds.1
   -- r ≥ T0 i'
   have hrT0 : T0 i' ≤ r := by
     have h1 : T0 i' ≤ ∑ j, |T0 j| :=
@@ -212,25 +246,24 @@ theorem hdist_S101 {P : OrientedThreeStage.{u}} {g : P.Metric}
         (Finset.mem_univ i'))
     have h2 := hJ2 i ((le_max_right _ _).trans hi)
     rw [← hTi] at h2
-    linarith
+    linarith only [h1, h2, hr]
   have hαr := hT0 i' r hrT0
-  have hα1 : α i' r ≤ 1 := by
-    have : 1 / (|Rold i'| + 1) ≤ 1 := by
-      rw [div_le_one (by positivity)]; linarith [abs_nonneg (Rold i')]
-    linarith
+  have hαbounds := hdist_old_radius_bounds_S101 (Rold i') (α i' r) (hαpos i' r hri) hαr
+  have hα1 : α i' r ≤ 1 := hαbounds.1
   have hr0 : 0 < r := lt_of_lt_of_le hT hr
   -- new track: x r to w (two paths)
   have hηj := hεη j
   have hηj1 := hεη (j + 1)
   obtain ⟨hη0, -, -, -, -, -, -, -, -, -, -, -, -, -, hacc, -⟩ := hS8'
   obtain ⟨hfs, -, hfck⟩ := hacc j r hmem
-  have hσN : 0 ≤ 3 * (η j + η (j + 1)) := by have := hη0 j; have := hη0 (j + 1); positivity
+  have hσN : 0 ≤ 3 * (η j + η (j + 1)) :=
+    mul_nonneg (by norm_num) (add_nonneg (hη0 j) (hη0 (j + 1)))
   have hnewc := fun (γ : ℝ → H.Carrier) (hγ : ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 γ (Icc 0 1))
       (hB : ∀ s ∈ Icc (0 : ℝ) 1, γ s ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j))
       (hs : ∀ s ∈ Ioo (0 : ℝ) 1, H.metric.inner (γ s) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) γ s 1)
         (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) γ s 1) ≤ (3 * (η j + η (j + 1))) ^ 2) => edist_image_curve_S101 H (postMetric F.observation r) (inv_pos.mpr hr0)
     (f j r hmem) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) (isOpen_riemannianBallOf_S61 H _) hfs
-    (δ := η j) (σ := 3 * (η j + η (j + 1))) (by linarith) hσN
+    (δ := η j) (σ := 3 * (η j + η (j + 1))) (by linarith only [hηj, hε1]) hσN
     (fun p hp => hfck 0 (Nat.zero_le _) p hp) γ hγ hB hs
   have hn1 := hnewc γ₁ hγ₁ (fun s hs => (hγB s hs).1) (fun s hs => (hγs s hs).1)
   have hn2 := hnewc γ₂ hγ₂ (fun s hs => (hγB s hs).2) (fun s hs => (hγs s hs).2)
@@ -240,12 +273,7 @@ theorem hdist_S101 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hball' : riemannianBallOf (Hold i').metric (Hold i').basepoint (Rold i') ⊆
       riemannianBallOf (Hold i').metric (Hold i').basepoint (2 * (α i' r)⁻¹) := by
     apply riemannianBallOf_mono
-    have hap := hαpos i' r hri
-    have : α i' r * (|Rold i'| + 1) < 1 := by
-      have := mul_lt_mul_of_pos_right hαr (show 0 < |Rold i'| + 1 by positivity)
-      rwa [one_div, inv_mul_cancel₀ (by positivity)] at this
-    rw [le_mul_inv_iff₀ hap]
-    nlinarith [le_abs_self (Rold i'), abs_nonneg (Rold i')]
+    exact hαbounds.2
   have hLi := hL i'
   have holdc := fun (γ : ℝ → (Hold i').Carrier) (hγ : ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 γ (Icc 0 1))
       (hB : ∀ s ∈ Icc (0 : ℝ) 1, γ s ∈ riemannianBallOf (Hold i').metric (Hold i').basepoint (Rold i'))
@@ -253,7 +281,8 @@ theorem hdist_S101 {P : OrientedThreeStage.{u}} {g : P.Metric}
         (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) γ s 1) ≤ (L i' / 20) ^ 2) => edist_image_curve_S101 (Hold i') (postMetric F.observation r)
     (inv_pos.mpr hr0) (mold i' r hri) (riemannianBallOf (Hold i').metric (Hold i').basepoint (2 * (α i' r)⁻¹))
     (isOpen_riemannianBallOf_S61 _ _) ((hsm i' r hri).mono (hball i' r hri)) (δ := α i' r) (σ := L i' / 20) hα1
-    (by positivity) (fun p hp => hck i' r hri 0 (Nat.zero_le _) p hp) γ hγ (fun s hs => hball' (hB s hs)) hs
+    (div_nonneg hLi.le (by norm_num))
+    (fun p hp => hck i' r hri 0 (Nat.zero_le _) p hp) γ hγ (fun s hs => hball' (hB s hs)) hs
   have ho1 := holdc γ'₁ hγ'₁ (fun s hs => (hγ'B s hs).1) (fun s hs => (hγ's s hs).1)
   have ho2 := holdc γ'₂ hγ'₂ (fun s hs => (hγ'B s hs).2) (fun s hs => (hγ's s hs).2)
   rw [hγ'₁0, hγ'₁γ₂] at ho1
@@ -262,12 +291,9 @@ theorem hdist_S101 {P : OrientedThreeStage.{u}} {g : P.Metric}
   -- triangle
   have hsum2 : ENNReal.ofReal (2 * (L i' / 20)) + ENNReal.ofReal (2 * (L i' / 20)) +
       ENNReal.ofReal (2 * (3 * (η j + η (j + 1)))) + ENNReal.ofReal (2 * (3 * (η j + η (j + 1)))) <
-      ENNReal.ofReal (L i' / 2) := by
-    rw [← ENNReal.ofReal_add (by positivity) (by positivity), ← ENNReal.ofReal_add (by positivity) (by positivity),
-      ← ENNReal.ofReal_add (by positivity) (by positivity)]
-    apply (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr
-    have : η j + η (j + 1) ≤ 2 * (ε / 100) := by linarith
-    linarith [hεL, hLi]
+      ENNReal.ofReal (L i' / 2) :=
+    hdist_four_path_budget_S101 (L i') ε (η j) (η (j + 1)) hLi hεL hηj hηj1
+      (hη0 j) (hη0 (j + 1))
   set d := riemannianEDistOf (scaleMetric r⁻¹ (inv_pos.mpr hr0) (postMetric F.observation r)) with hd
   have t1 := riemannianEDistOf_triangle (scaleMetric r⁻¹ (inv_pos.mpr hr0) (postMetric F.observation r))
     (mold i' r hri q) (mold i' r hri (γ'₂ 0)) (smoothedPhysicalMap_CX5 H T hT θ f E r hr H.basepoint)
@@ -286,7 +312,8 @@ theorem hdist_S101 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (ENNReal.ofReal (2 * (3 * (η j + η (j + 1)))) + ENNReal.ofReal (2 * (3 * (η j + η (j + 1)))))) := by
         exact add_le_add ho1 (add_le_add ho2 (add_le_add hn2 hn1))
     _ = ENNReal.ofReal (2 * (L i' / 20)) + ENNReal.ofReal (2 * (L i' / 20)) +
-          ENNReal.ofReal (2 * (3 * (η j + η (j + 1)))) + ENNReal.ofReal (2 * (3 * (η j + η (j + 1)))) := by ring
+          ENNReal.ofReal (2 * (3 * (η j + η (j + 1)))) + ENNReal.ofReal (2 * (3 * (η j + η (j + 1)))) := by
+        simp only [add_assoc]
     _ < _ := hsum2
 
 end GC.LongTime.Ch12

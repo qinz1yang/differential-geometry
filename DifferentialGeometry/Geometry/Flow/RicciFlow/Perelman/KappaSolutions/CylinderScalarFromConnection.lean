@@ -42,7 +42,9 @@ private theorem cylinder_scalar_basis_inr {Idx : Type*} {x : SphereTwo}
       (Module.Basis.singleton_apply Unit ℝ i))
 
 
-theorem doubleSphereCylinderMetric_scalar_native (p : SpatialNeckCylinder) :
+private theorem cylinder_scalar_native_from_connection
+    [IsManifold (𝓡 2) ∞ SphereTwo]
+    [IsManifold SpatialNeckCylinderModel ∞ SpatialNeckCylinder] (p : SpatialNeckCylinder) :
     metricScalarAt doubleSphereCylinderMetric p = 1 := by
   classical
   rcases p with ⟨x, s⟩
@@ -120,5 +122,9 @@ theorem doubleSphereCylinderMetric_scalar_native (p : SpatialNeckCylinder) :
   dsimp only [h]
   rw [metricScalarAt_scaleMetric, roundSphereTwo_metricScalarAt]
   norm_num
+
+theorem doubleSphereCylinderMetric_scalar_native (p : SpatialNeckCylinder) :
+    metricScalarAt doubleSphereCylinderMetric p = 1 := by
+  exact cylinder_scalar_native_from_connection p
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions

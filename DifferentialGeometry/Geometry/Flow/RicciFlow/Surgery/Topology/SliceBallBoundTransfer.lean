@@ -57,60 +57,62 @@ theorem exists_earlier_slice_scalar_ball_transfer {t₀ t q ρ Cq Λ A θ S : �
   have ht₀pos : 0 < t₀ := by
     by_contra hneg
     have : R * t₀ ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hR.le (not_lt.mp hneg)
-    linarith
+    linarith only [hΛ, hΛt, this]
   have hCq : 0 ≤ Cq := by
     by_contra hneg
     have : Cq * R < 0 := mul_neg_of_neg_of_pos (not_le.mp hneg) hR
-    linarith
+    linarith only [hq, hqy, this]
   have hρpos : 0 < ρ := by
     by_contra hneg
     have : ρ * Real.sqrt R ≤ 0 :=
       mul_nonpos_of_nonpos_of_nonneg (not_lt.mp hneg) (Real.sqrt_nonneg _)
-    linarith
+    linarith only [hΛ, hρ, this]
   obtain ⟨σ, hσ, hσd, hσx⟩ := G.exists_mem_Ioo_scalar_metric_close ⟨hat₀, ht₀t.trans_lt hts⟩
-    (lt_min (by linarith : 0 < R / 4) one_pos) (lt_min (half_pos ht₀pos) (div_pos hθ
+    (lt_min (by linarith only [hR] : 0 < R / 4) one_pos) (lt_min (half_pos ht₀pos) (div_pos hθ
       (mul_pos two_pos hS)))
   have hζR : min (R / 4) 1 ≤ R / 4 := min_le_left _ _
   have hζ1 : min (R / 4) 1 ≤ 1 := min_le_right _ _
   have hσ2 : t₀ / 2 ≤ σ := by
-    linarith [min_le_left (t₀ / 2) (θ / (2 * S))]
+    linarith only [hσd, min_le_left (t₀ / 2) (θ / (2 * S))]
   have hσS : S * (t₀ - σ) ≤ θ / 2 := by
-    have h1 : t₀ - σ ≤ θ / (2 * S) := by linarith [min_le_right (t₀ / 2) (θ / (2 * S))]
+    have h1 : t₀ - σ ≤ θ / (2 * S) := by
+      linarith only [hσd, min_le_right (t₀ / 2) (θ / (2 * S))]
     rw [le_div_iff₀ (mul_pos two_pos hS)] at h1
-    linarith
+    linarith only [h1]
   have hdiff : ∀ x, |G.flow.scalar σ x - G.flow.scalar t x| ≤ R / 2 := by
     intro x
     have h1 := (hσx x).1
     have h2 := hclose x
     rw [abs_le] at h1 h2 ⊢
-    constructor <;> linarith [h1.1, h1.2, h2.1, h2.2]
+    constructor <;> linarith only [h1.1, h1.2, h2.1, h2.2, hζR]
   have hy := abs_le.mp (hdiff y)
-  have hRσl : R / 2 ≤ G.flow.scalar σ y := by linarith [hy.1]
-  have hRσu : G.flow.scalar σ y ≤ 3 * R / 2 := by linarith [hy.2]
+  have hRσl : R / 2 ≤ G.flow.scalar σ y := by linarith only [hy.1]
+  have hRσu : G.flow.scalar σ y ≤ 3 * R / 2 := by linarith only [hy.2]
   set Rσ := G.flow.scalar σ y with hRσdef
-  have hRσ : 0 < Rσ := by linarith
+  have hRσ : 0 < Rσ := by linarith only [hR, hRσl]
   have hmetσ : ∀ x (v : TangentSpace ThreeModel x),
       (G.flow.base.metric σ).inner x v v ≤ 2 * (G.flow.base.metric t₀).inner x v v := by
     intro x v
     have hnn := metric_inner_self_nonneg (G.flow.base.metric t₀) x v
     have := (hσx x).2 v
-    nlinarith
+    exact this.trans (mul_le_mul_of_nonneg_right (by linarith only [hζ1]) hnn)
   have hsqrtR : Real.sqrt R / 2 ≤ Real.sqrt Rσ := by
     have h4 : Real.sqrt (R / 4) = Real.sqrt R / 2 := by
       rw [Real.sqrt_div' R (by norm_num : (0 : ℝ) ≤ 4),
         show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 2)]
     rw [← h4]
-    exact Real.sqrt_le_sqrt (by linarith)
-  refine ⟨σ, hσ.1, hσ.2, hσS, ?_, by linarith, ?_, ?_, fun Q hQ hball z hz => ?_⟩
+    exact Real.sqrt_le_sqrt (by linarith only [hR.le, hRσl])
+  refine ⟨σ, hσ.1, hσ.2, hσS, ?_, by linarith only [hΛR, hRσl, hR.le], ?_, ?_,
+    fun Q hQ hball z hz => ?_⟩
   · calc q ≤ Cq * R := hqy
-      _ ≤ Cq * (2 * Rσ) := mul_le_mul_of_nonneg_left (by linarith) hCq
+      _ ≤ Cq * (2 * Rσ) := mul_le_mul_of_nonneg_left (by linarith only [hRσl]) hCq
       _ = 2 * Cq * Rσ := by ring
   · have h1 : R / 2 * (t₀ / 2) ≤ Rσ * σ :=
-      mul_le_mul hRσl hσ2 (by linarith) hRσ.le
-    nlinarith
+      mul_le_mul hRσl hσ2 (by linarith only [ht₀pos]) hRσ.le
+    nlinarith only [hΛt, h1]
   · have h1 : ρ * (Real.sqrt R / 2) ≤ ρ * Real.sqrt Rσ :=
       mul_le_mul_of_nonneg_left hsqrtR hρpos.le
-    nlinarith
+    nlinarith only [hΛ, hρ, h1]
   · have hsub1 := DifferentialGeometry.riemannianBallOf_subset_of_inner_le_mul
       (G.flow.base.metric t) (G.flow.base.metric t₀) y (r := A / Real.sqrt R) (Real.exp_pos 1)
       (fun x _ v => hmet x v)
@@ -124,14 +126,14 @@ theorem exists_earlier_slice_scalar_ball_transfer {t₀ t q ρ Cq Λ A θ S : �
       rw [← Real.sqrt_mul (by norm_num), show (2 : ℝ) * Real.sqrt R = Real.sqrt (4 * R) by
         rw [Real.sqrt_mul (by norm_num), show (4 : ℝ) = 2 ^ 2 by norm_num,
           Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 2)]]
-      exact Real.sqrt_le_sqrt (by linarith)
+      exact Real.sqrt_le_sqrt (by linarith only [hRσu, hR.le])
     have hrad : Real.sqrt 2 * (Real.sqrt (Real.exp 1) * (A / Real.sqrt R)) ≤
         2 * Real.sqrt (Real.exp 1) * A / Real.sqrt Rσ := by
       rw [mul_div_assoc', mul_div_assoc', div_le_div_iff₀ hsR hsRσ]
       have hk : 0 < Real.sqrt (Real.exp 1) * A := mul_pos (Real.sqrt_pos.mpr (Real.exp_pos 1)) hA
-      nlinarith [mul_le_mul_of_nonneg_left hs2 hk.le]
+      nlinarith only [mul_le_mul_of_nonneg_left hs2 hk.le]
     have hzσ := hball z (DifferentialGeometry.riemannianBallOf_mono _ _ hrad hz')
     have hzd := abs_le.mp (hdiff z)
-    nlinarith
+    nlinarith only [hzσ, hzd.1, hRσu, hQ, hR.le]
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

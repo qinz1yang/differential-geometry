@@ -131,7 +131,9 @@ theorem noncollapsedBefore_eventPrefix (j : Fin H.eventCount) {T : ℝ}
   have hAτ := H.eventPrefix_activeStage_val j hjT hTj τ τ' rfl
   have hAa := H.eventPrefix_activeStage_val j hjT hTj a a' rfl
   have hka := (H.eventPrefix j T hjT hTj).toHistory.activeStage_mono hat
-  rw [H.eventPrefix_stageMetric j hjT hTj]
+  have hmetric := H.eventPrefix_stageMetric j hjT hTj
+    ((H.eventPrefix j T hjT hTj).toHistory.activeStage τ) τ
+  rw [hmetric]
   refine H.volume_lower_bound_of_stage_index hH τ' (hτ.trans hT)
     (Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ j.castSucc.isLt))
       ((H.eventPrefix j T hjT hTj).toHistory.activeStage τ)) (Fin.ext hAτ.symm) p hr0 hr a'
@@ -141,10 +143,11 @@ theorem noncollapsedBefore_eventPrefix (j : Fin H.eventCount) {T : ℝ}
   intro x hx
   have hx' : x ∈ riemannianBallOf ((H.eventPrefix j T hjT hTj).toHistory.stageMetric
       ((H.eventPrefix j T hjT hTj).toHistory.activeStage τ) τ) p r := by
-    rw [H.eventPrefix_stageMetric j hjT hTj]
+    rw [hmetric]
     exact hx
   obtain ⟨A, hA1, hA2⟩ := htr x hx'
-  refine ⟨H.backwardPointTraceOfPrefix j.castSucc ⟨A.point, A.endpoint_eq, A.crossing⟩, ?_, ?_⟩
+  let B := H.backwardPointTraceOfPrefix j.castSucc ⟨A.point, A.endpoint_eq, A.crossing⟩
+  refine ⟨B, ?_, ?_⟩
   · intro v hav hvt
     have hvT : (v : ℝ) ≤ T := (show (v : ℝ) ≤ τ from hvt).trans τ.2.2
     let vK : Icc (0 : ℝ) (H.eventPrefix j T hjT hTj).toHistory.horizon := ⟨v, v.2.1, hvT⟩
@@ -152,16 +155,16 @@ theorem noncollapsedBefore_eventPrefix (j : Fin H.eventCount) {T : ℝ}
     have hav' : a ≤ vK := show (a : ℝ) ≤ v from hav
     have hvt' : vK ≤ τ := show (v : ℝ) ≤ τ from hvt
     have h := hA1 vK hav' hvt'
-    rw [H.eventPrefix_stageMetric j hjT hTj] at h
-    refine rm_bound_of_stage_eq _ (m' := Fin.castLE
+    rw [H.eventPrefix_stageMetric j hjT hTj
+      ((H.eventPrefix j T hjT hTj).toHistory.activeStage vK) vK] at h
+    exact rm_bound_of_stage_eq B (m' := Fin.castLE
       (Nat.succ_le_succ (Nat.le_of_lt_succ j.castSucc.isLt))
         ((H.eventPrefix j T hjT hTj).toHistory.activeStage vK))
       (m := H.toHistory.activeStage v) (Fin.ext hAv) _ _
       (Fin.le_def.mpr (Fin.le_def.mp
         ((H.eventPrefix j T hjT hTj).toHistory.activeStage_mono hav')))
       (Fin.le_def.mpr (Fin.le_def.mp
-        ((H.eventPrefix j T hjT hTj).toHistory.activeStage_mono hvt'))) v r ?_
-    exact h
+        ((H.eventPrefix j T hjT hTj).toHistory.activeStage_mono hvt'))) v r h
   · intro i hi hil
     have hil' : i.val + 1 ≤ ((H.eventPrefix j T hjT hTj).toHistory.activeStage τ).val :=
       Fin.le_def.mp hil

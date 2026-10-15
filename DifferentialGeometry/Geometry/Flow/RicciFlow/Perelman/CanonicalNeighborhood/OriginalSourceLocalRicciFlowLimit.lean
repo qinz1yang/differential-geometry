@@ -142,12 +142,22 @@ theorem RealizedFiniteHorn.exists_original_source_local_ricci_flow_limit
   have hVU : V ≤ U := fun _ hz => hVUclosure (subset_closure hz)
   obtain ⟨offset, hoffset⟩ := eventually_atTop.1 (hG.and hmaps)
   have htail := fun k => hoffset (k + offset) (Nat.le_add_left offset k)
-  choose f hfsource hfEq hfbase hfcapture hfimage using fun k => (htail k).2
+  let f := fun k => Classical.choose ((htail k).2)
+  have hfspec := fun k => Classical.choose_spec ((htail k).2)
+  have hfsource := fun k => (hfspec k).1
+  have hfEq := fun k => (hfspec k).2.1
+  have hfbase := fun k => (hfspec k).2.2.1
+  have hfcapture := fun k => (hfspec k).2.2.2.1
+  have hfimage := fun k => (hfspec k).2.2.2.2
   have hVsource : ∀ k, (V : Set Q) ⊆ (f k).source :=
     fun k _ hz => hfsource k (subset_closure (hVU hz))
-  choose T hT hTmetric using fun k =>
+  let hpullback := fun k =>
     KappaSolutions.exists_local_solution_of_partialDiffeomorph
       (S (phi (k + offset))) (hS (phi (k + offset))) (f k) V (hVsource k)
+  let T := fun k => Classical.choose (hpullback k)
+  have hTspec := fun k => Classical.choose_spec (hpullback k)
+  have hT := fun k => (hTspec k).1
+  have hTmetric := fun k => (hTspec k).2
   have hterminal : ∀ k, (T k).base.metric 0 =
       (G (k + offset)).restrictOpenOfSubset hVU := by
     intro k
@@ -178,15 +188,15 @@ theorem RealizedFiniteHorn.exists_original_source_local_ricci_flow_limit
     have h := (hGconv.comp_subseq hshift).restrictOpenOfSubset hVU
     simp only [SmoothRiemannianMetric.restrictOpen_flat] at h
     exact h.congr (Eventually.of_forall fun k => (hterminal k).symm)
-  have hab : -(c / 24) < (0 : ℝ) := by linarith
+  have hab : -(c / 24) < (0 : ℝ) := by linarith only [hc]
   have hslab : Icc (-(c / 24)) 0 ⊆
-      (RealTimeInterval.closed (-(c / 6)) 0 (by linarith)).carrier := by
+      (RealTimeInterval.closed (-(c / 6)) 0 (by linarith only [hc])).carrier := by
     intro t ht
-    exact ⟨by linarith [ht.1], ht.2⟩
+    exact ⟨by linarith only [hc, ht.1], ht.2⟩
   have hreg : Ico (-(c / 24)) 0 ⊆
-      (RealTimeInterval.closed (-(c / 6)) 0 (by linarith)).regular := by
+      (RealTimeInterval.closed (-(c / 6)) 0 (by linarith only [hc])).regular := by
     intro t ht
-    exact ⟨by linarith [ht.1], ht.2⟩
+    exact ⟨by linarith only [hc, ht.1], ht.2⟩
   obtain ⟨rho, hrho, g, hg0, hconv⟩ :=
     exists_metric_subsequence_on_closed_interval_of_terminal_convergence T hT
       (gQ.restrictOpen V) hab hslab hreg hTterminal (by

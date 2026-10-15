@@ -971,13 +971,9 @@ private lemma divergence_oneSidedVF_summand_eq
                 (fun y : M => V.toSection y) b
                 (smoothOrthoFrame (I := I) g b i b)))) := by
   classical
-  set B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    ⟨fun y : M => smoothOrthoFrame (I := I) g b i y,
-      smoothOrthoFrame_smooth (I := I) g b i⟩ with hB_def
-  set Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    oneSidedDirichletVFSection (I := I) (M := M) g s T V with hZ_def
-  set C : Cₛ^∞⟮I; TensorRSModel 0 s ℝ E, (fun x : M => TensorRSSpace 0 s I x)⟯ :=
-    contractFrameSection (I := I) (M := M) g s V b i with hC_def
+  let B := smoothOrthoFrameSection (I := I) (M := M) g b i
+  let Z := oneSidedDirichletVFSection (I := I) (M := M) g s T V
+  let C := contractFrameSection (I := I) (M := M) g s V b i
   have hBb : (B : ∀ y, TangentSpace I y) b = smoothOrthoFrame (I := I) g b i b := rfl
   have hleib := leibniz_inner (I := I) g
     (V := fun y : M => Z y) (W := fun y : M => B y)
@@ -986,7 +982,8 @@ private lemma divergence_oneSidedVF_summand_eq
   have hfun : (fun y : M => g.inner y (Z y) (B y)) =
       tensorInnerScalar (I := I) (M := M) g 0 s T.toSection C := by
     funext y
-    rw [hZ_def, oneSidedDirichletVFSection_apply, inner_oneSidedDirichletVF,
+    dsimp only [Z]
+    rw [oneSidedDirichletVFSection_apply, inner_oneSidedDirichletVF,
       oneSidedDirichletForm_apply, tensorInnerScalar_apply]
     rfl
   have hprod : tangentSectionAction (I := I) B
@@ -1000,11 +997,7 @@ private lemma divergence_oneSidedVF_summand_eq
           (TensorRSSpace.toModel
             (covDerivAlongVFSectionCovariantTensor (I := I) (M := M) g s C B b)) := by
     have hint := loweringIntertwiner (I := I) (M := M) g s
-    rw [show tangentSectionAction (I := I) B
-            (fun y : M => g.inner y (Z y) (B y)) =
-          tangentSectionAction (I := I) B
-            (tensorInnerScalar (I := I) (M := M) g 0 s T.toSection C) from by rw [hfun]]
-    rw [tangentSectionAction_tensorInnerScalar (I := I) (M := M) g 0 s
+    rw [hfun, tangentSectionAction_tensorInnerScalar (I := I) (M := M) g 0 s
       T.toSection C B b]
     congr 1
     · rw [tensorInnerPointwise_eq_liftedTensorSection_inner (I := I) (M := M) g 0 s
@@ -1024,21 +1017,12 @@ private lemma divergence_oneSidedVF_summand_eq
           (contractCovariant 0 s b
             ((LeviCivita (I := I) g).toFun (fun y : M => B y) b
               ((B : ∀ y, TangentSpace I y) b)) (V.toSection b))) := by
-    rw [hZ_def, oneSidedDirichletVFSection_apply, inner_oneSidedDirichletVF,
+    dsimp only [Z]
+    rw [oneSidedDirichletVFSection_apply, inner_oneSidedDirichletVF,
       oneSidedDirichletForm_apply]
-  have hCleib : covDerivAlongVFSectionCovariantTensor (I := I) (M := M) g s C B b =
-      contractCovariant 0 s b ((B : ∀ y, TangentSpace I y) b)
-          ((tensorRSCovariantDerivative I M 0 (s + 1) (LeviCivita (I := I) g)).toFun
-            (fun y : M => V.toSection y) b ((B : ∀ y, TangentSpace I y) b))
-        + contractCovariant 0 s b
-          ((LeviCivita (I := I) g).toFun (fun y : M => B y) b ((B : ∀ y, TangentSpace I y) b))
-          (V.toSection b) := by
-    rw [show covDerivAlongVFSectionCovariantTensor (I := I) (M := M) g s C B b =
-          (tensorRSCovariantDerivative I M 0 s (LeviCivita (I := I) g)).toFun
-            (fun y : M => C y) b ((B : ∀ y, TangentSpace I y) b) from rfl]
-    rw [hC_def]
-    exact contract_covariant_leibniz (I := I) (M := M) g s V
-      (W := fun y : M => B y) (X := fun y : M => B y) B.contMDiff B.contMDiff b
+  have hCleib := contract_covariant_leibniz (I := I) (M := M) g s V
+    (W := fun y : M => B y) (X := fun y : M => B y) B.contMDiff B.contMDiff b
+  change covDerivAlongVFSectionCovariantTensor (I := I) (M := M) g s C B b = _ at hCleib
   have hsummand : g.inner b
         ((LeviCivita (I := I) g).toFun (fun y : M => Z y) b
           ((B : ∀ y, TangentSpace I y) b))
@@ -1048,7 +1032,8 @@ private lemma divergence_oneSidedVF_summand_eq
           ((LeviCivita (I := I) g).toFun (fun y : M => B y) b
             ((B : ∀ y, TangentSpace I y) b)) := by
     rw [tangentSectionAction_def]
-    rw [hleib]; ring
+    rw [hleib]
+    exact (add_sub_cancel_right _ _).symm
   change g.inner b
       ((LeviCivita (I := I) g).toFun (fun y : M => Z y) b
         ((B : ∀ y, TangentSpace I y) b))
@@ -1061,11 +1046,12 @@ private lemma divergence_oneSidedVF_summand_eq
             ((B : ∀ y, TangentSpace I y) b)) from by
       rw [tensorCovDerivAt_def, ContinuousLinearEquiv.symm_apply_apply]
       rfl]
-  rw [hC_def, contractFrameSection_apply]
+  dsimp only [C]
+  rw [contractFrameSection_apply]
   rw [hBb]
   rw [show (fun y : M => (B : ∀ z : M, TangentSpace I z) y) =
         (fun y : M => smoothOrthoFrame (I := I) g b i y) from rfl]
-  ring
+  rw [← add_assoc, add_sub_cancel_right]
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in

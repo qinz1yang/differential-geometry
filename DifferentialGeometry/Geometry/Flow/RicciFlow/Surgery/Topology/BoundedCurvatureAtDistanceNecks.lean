@@ -218,6 +218,37 @@ private theorem eventually_scalar_le_on_inner_ball_of_pointed_convergence
   rw [heq] at h
   exact (le_abs_self _).trans h
 
+private theorem scalar_comparisons_of_normalized_escape_bounds
+    {C q Q R E B : ℝ} (hQ : 0 < Q)
+    (hbig : max 2 (C + 1) < R / Q) (hsmallq : q / Q < 1)
+    (hbound : R / Q < B) (hlarge : C * B < E / Q) :
+    q < R ∧ C * Q < R ∧ (0 ≤ C → C * R < E) := by
+  have hR : max 2 (C + 1) * Q < R := (lt_div_iff₀ hQ).mp hbig
+  have hqQ : q < Q := by
+    simpa only [one_mul] using (div_lt_iff₀ hQ).mp hsmallq
+  have hQR : Q < R := by
+    have hmax : (1 : ℝ) ≤ max 2 (C + 1) :=
+      (by norm_num : (1 : ℝ) ≤ 2).trans (le_max_left _ _)
+    have hle : Q ≤ max 2 (C + 1) * Q := by
+      simpa only [one_mul] using mul_le_mul_of_nonneg_right hmax hQ.le
+    exact hle.trans_lt hR
+  have hCQ : C * Q < R :=
+    (mul_le_mul_of_nonneg_right
+      ((le_add_of_nonneg_right zero_le_one).trans (le_max_right _ _)) hQ.le).trans_lt hR
+  have hRB : R < B * Q := (div_lt_iff₀ hQ).mp hbound
+  have hEQ : C * B * Q < E := (lt_div_iff₀ hQ).mp hlarge
+  refine ⟨hqQ.trans hQR, hCQ, ?_⟩
+  intro hC
+  calc
+    C * R ≤ C * (B * Q) := mul_le_mul_of_nonneg_left hRB.le hC
+    _ = C * B * Q := (mul_assoc C B Q).symm
+    _ < E := hEQ
+
+private theorem endpoint_neck_tolerance_lt_one_div_eleven
+    {alpha : ℝ} (halpha : alpha < 1 / 11) :
+    min (neckModelTolerance (alpha / 26000)) ((alpha / 26000) / 64) < 1 / 11 :=
+  lt_of_le_of_lt (min_le_right _ _) (by linarith only [halpha])
+
 theorem exists_isometric_ray_with_spatialNecks_of_scalar_escape
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ) (A : ∀ i, (P i).ClosedSlab (a i) (s i))
     (Ctime Cgrad : ℝ≥0) (q : ℕ → ℝ)
@@ -359,60 +390,38 @@ theorem exists_isometric_ray_with_spatialNecks_of_scalar_escape
     rw [← (hends (φ n)).1, hmin (φ n) 0 ⟨le_rfl, τ.property.1.trans hn.le⟩ τ
       ⟨τ.property.1, hn.le⟩, zero_sub, abs_neg, abs_of_nonneg τ.property.1]
   · filter_upwards [hellτ, hbig, hsmallq, hAbig, hRτup] with n hn hnbig hnq hnA hnup
-    have hQi : 0 < (A (f (κ₁ (φ n)))).flow.scalar (s (f (κ₁ (φ n)))) (x (f (κ₁ (φ n)))).val :=
-      hQpos _
-    have hRt : metricScalarAt (L (f (κ₁ (φ n)))).metric (γ (φ n) τ) =
-        (A (f (κ₁ (φ n)))).flow.scalar (s (f (κ₁ (φ n)))) (γ (φ n) τ).val := hLscalar _ _
-    have hRe : metricScalarAt (L (f (κ₁ (φ n)))).metric (y (φ n)) =
-        (A (f (κ₁ (φ n)))).flow.scalar (s (f (κ₁ (φ n)))) (y (φ n)).val := hLscalar _ _
-    have h1 : max 2 (C2 + 1) *
-        (A (f (κ₁ (φ n)))).flow.scalar (s (f (κ₁ (φ n)))) (x (f (κ₁ (φ n)))).val <
-        (A (f (κ₁ (φ n)))).flow.scalar (s (f (κ₁ (φ n)))) (γ (φ n) τ).val := by
-      rw [← hRt]
-      exact (lt_div_iff₀ hQi).mp hnbig
-    have h2 : q (f (κ₁ (φ n))) <
-        (A (f (κ₁ (φ n)))).flow.scalar (s (f (κ₁ (φ n)))) (x (f (κ₁ (φ n)))).val := by
-      simpa only [one_mul] using (div_lt_iff₀ hQi).mp hnq
-    have h3 : (A (f (κ₁ (φ n)))).flow.scalar (s (f (κ₁ (φ n)))) (γ (φ n) τ).val <
-        (metricScalarAt Pl.metric (g τ) + 1) *
-          (A (f (κ₁ (φ n)))).flow.scalar (s (f (κ₁ (φ n)))) (x (f (κ₁ (φ n)))).val := by
-      rw [← hRt]
-      exact (div_lt_iff₀ hQi).mp hnup
-    have h4 : C2 * (metricScalarAt Pl.metric (g τ) + 1) *
-        (A (f (κ₁ (φ n)))).flow.scalar (s (f (κ₁ (φ n)))) (x (f (κ₁ (φ n)))).val <
-        (A (f (κ₁ (φ n)))).flow.scalar (s (f (κ₁ (φ n)))) (y (φ n)).val := by
-      rw [← hRe]
-      have hh := hy (φ n)
-      rw [div_eq_iff hQi.ne'] at hh
-      rw [hh]
-      exact mul_lt_mul_of_pos_right hnA hQi
-    have hm2 := le_max_left (2 : ℝ) (C2 + 1)
-    have hmC := le_max_right (2 : ℝ) (C2 + 1)
-    have hq : q (f (κ₁ (φ n))) <
-        (A (f (κ₁ (φ n)))).flow.scalar (s (f (κ₁ (φ n)))) (γ (φ n) τ).val := by
-      have hQlt := (mul_le_mul_of_nonneg_right
-        ((by norm_num : (1 : ℝ) ≤ 2).trans hm2) hQi.le).trans_lt h1
-      simp only [one_mul] at hQlt
-      exact h2.trans hQlt
-    obtain ⟨W0, _⟩ := hW _ _ hq
+    let i : ℕ := f (κ₁ (φ n))
+    let β : ℝ → (G i).terminalRegularOpen := γ (φ n)
+    have hQi : 0 < Q i := hQpos i
+    have hlarge : C2 * (metricScalarAt Pl.metric (g τ) + 1) <
+        metricScalarAt (L i).metric (y (φ n)) / Q i := by
+      rw [hy (φ n)]
+      exact hnA
+    obtain ⟨hq', hleft', hright'⟩ :=
+      scalar_comparisons_of_normalized_escape_bounds hQi hnbig hnq hnup hlarge
+    have hq : q i < (A i).flow.scalar (s i) (β τ).val := by
+      rw [← hLscalar i (β τ)]
+      exact hq'
+    obtain ⟨W0, _⟩ := hW i (β τ).val hq
     have hC2pos : 0 ≤ C2 := zero_le_one.trans W0.one_le_comparison_constant
-    have hleft : C2 * (A (f (κ₁ (φ n)))).flow.scalar (s (f (κ₁ (φ n)))) (γ (φ n) 0).val <
-        (A (f (κ₁ (φ n)))).flow.scalar (s (f (κ₁ (φ n)))) (γ (φ n) τ).val := by
+    have hleft : C2 * (A i).flow.scalar (s i) (β 0).val <
+        (A i).flow.scalar (s i) (β τ).val := by
+      change C2 * (A i).flow.scalar (s i) (γ (φ n) 0).val < _
       rw [(hends (φ n)).1]
-      exact (mul_le_mul_of_nonneg_right
-        ((le_add_of_nonneg_right zero_le_one).trans hmC) hQi.le).trans_lt h1
-    have hright : C2 * (A (f (κ₁ (φ n)))).flow.scalar (s (f (κ₁ (φ n)))) (γ (φ n) τ).val <
-        (A (f (κ₁ (φ n)))).flow.scalar (s (f (κ₁ (φ n)))) (γ (φ n) (ell (φ n))).val := by
+      rw [← hLscalar i (β τ)]
+      exact hleft'
+    have hright : C2 * (A i).flow.scalar (s i) (β τ).val <
+        (A i).flow.scalar (s i) (β (ell (φ n))).val := by
+      change C2 * (A i).flow.scalar (s i) (β τ).val <
+        (A i).flow.scalar (s i) (γ (φ n) (ell (φ n))).val
       rw [(hends (φ n)).2]
-      exact (mul_le_mul_of_nonneg_left h3.le hC2pos).trans_lt
-        (by simpa only [mul_assoc] using h4)
+      rw [← hLscalar i (β τ), ← hLscalar i (y (φ n))]
+      exact hright' hC2pos
     have hmin' : ∀ a ∈ Icc 0 (ell (φ n)), ∀ b ∈ Icc 0 (ell (φ n)), riemannianEDistOf
-        (scaleMetric ((A (f (κ₁ (φ n)))).flow.scalar (s (f (κ₁ (φ n)))) (x (f (κ₁ (φ n)))).val)
-          hQi ((A (f (κ₁ (φ n)))).endpointTerminalLimitMetric (P (f (κ₁ (φ n))))).metric)
-        (γ (φ n) a) (γ (φ n) b) = ENNReal.ofReal |a - b| := hmin (φ n)
-    exact (A (f (κ₁ (φ n)))).nonempty_scaled_spatialNeck_of_minimizing_segment hQi
-      (lt_of_le_of_lt (min_le_right _ _) (by linarith only [halpha1])) heps (hW _) hτpos hn hmin' hq hleft
-      hright
+        (scaleMetric (Q i) hQi (L i).metric) (β a) (β b) = ENNReal.ofReal |a - b| := hmin (φ n)
+    exact (A i).nonempty_scaled_spatialNeck_of_minimizing_segment hQi
+      (endpoint_neck_tolerance_lt_one_div_eleven halpha1) heps (hW i) hτpos hn
+      hmin' hq hleft hright
 
 theorem metricRm04StandardAt_nonneg_of_normalized_terminal_pinching
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ) (A : ∀ i, (P i).ClosedSlab (a i) (s i))

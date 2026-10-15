@@ -92,6 +92,24 @@ private theorem mixedTime_curv_apply_iterCov (g : SmoothRiemannianMetric I3 M) :
                   (I := I3) (M := M) g) (m + 1)) x)) v := by
           rfl
 
+private theorem mixedTime_sum_update_equiv {V : Type u} {n m : ℕ}
+    (e : Fin n ≃ Fin m) (F : (Fin n → V) → ℝ) (G : (Fin m → V) → ℝ)
+    (R Q : V → V) (hG : ∀ w, G w = F (w ∘ e)) (hR : ∀ w, R w = Q w)
+    (v : Fin m → V) :
+    (∑ j : Fin m, G (Function.update v j (R (v j)))) =
+      ∑ i : Fin n, F (Function.update (v ∘ e) i (Q ((v ∘ e) i))) := by
+  classical
+  refine (Fintype.sum_equiv e
+    (fun i => F (Function.update (v ∘ e) i (Q ((v ∘ e) i))))
+    (fun j => G (Function.update v j (R (v j)))) ?_).symm
+  intro i
+  have hslots : Function.update v (e i) (R (v (e i))) ∘ e =
+      Function.update (v ∘ e) i (Q ((v ∘ e) i)) := by
+    rw [hR, Function.update_comp_equiv v e (e i) _, Equiv.symm_apply_apply]
+    rfl
+  exact ((hG (Function.update v (e i) (R (v (e i))))).trans
+    (congrArg F hslots)).symm
+
 omit [SigmaCompactSpace M] in
 theorem exists_slotEquiv_mixedCurvatureJet_value_of_uniqueDiffWithinAt
     {D : RealTimeInterval} (S : SolutionOn (I := I3) (M := M) D)
@@ -118,12 +136,8 @@ theorem exists_slotEquiv_mixedCurvatureJet_value_of_uniqueDiffWithinAt
       have hnabla : nablaKRm04Field (I := I3) S s a =
           iterCov (I := I3) (S.base.metric s) 4 (S.base.rm04 s) a :=
         nablaKRm_eq_iterCov (I := I3) S s a
-      rw [hspat, hiter]
-      change (iterCov (I := I3) (S.base.metric s) 4
-        (DifferentialGeometry.Geometry.Curvature.metricRm04 (I := I3) (M := M)
-          (S.base.metric s)) a x) (v ∘ mixedTimeCurvEquiv a) = _
-      rw [mixedCurvatureTensor_zero]
-      exact congrArg (fun A => A x (v ∘ mixedTimeCurvEquiv a)) hnabla.symm
+      exact hspat.trans (hiter.trans
+        (congrArg (fun A => A x (v ∘ mixedTimeCurvEquiv a)) hnabla.symm))
   | succ b ih =>
       intro s hs v
       set e := mixedTimeCurvEquiv a with hedef
@@ -157,32 +171,21 @@ theorem exists_slotEquiv_mixedCurvatureJet_value_of_uniqueDiffWithinAt
       have hderiv : derivWithin (fun u : ℝ => J.value a b u x v)
           (D.carrier ∩ Set.Iic s) s =
           derivWithin (fun u : ℝ => A u (v ∘ e)) D.carrier s := by
-        rw [(hevt.congr_of_eventuallyEq hIH (ih s hs v)).derivWithin (hint s hs), ← hAe]
+        exact ((hevt.congr_of_eventuallyEq hIH (ih s hs v)).derivWithin
+          (hint s hs)).trans hAe.symm
       have hsum : (∑ j : Fin (a + 4), J.value a b s x (Function.update v j
             (ricciEndAt (I := I3) (S.base.metric s)
               (metricRicciAt (I := I3) (S.base.metric s) x) (v j)))) =
           ∑ i : Fin (4 + a), A s (Function.update (v ∘ e) i
             (ricciSharp (I := I3) (S.base.metric s) x ((v ∘ e) i))) := by
-        refine (Fintype.sum_equiv e
-          (fun i => A s (Function.update (v ∘ e) i
-            (ricciSharp (I := I3) (S.base.metric s) x ((v ∘ e) i))))
-          (fun j => J.value a b s x (Function.update v j
-            (ricciEndAt (I := I3) (S.base.metric s)
-              (metricRicciAt (I := I3) (S.base.metric s) x) (v j)))) ?_).symm
-        intro i
-        have hupd : Function.update v (e i)
-              (ricciSharp (I := I3) (S.base.metric s) x ((v ∘ e) i)) ∘ e =
-            Function.update (v ∘ e) i
-              (ricciSharp (I := I3) (S.base.metric s) x ((v ∘ e) i)) := by
-          rw [Function.update_comp_equiv v e (e i) _, Equiv.symm_apply_apply]
-        have hend : ricciEndAt (I := I3) (S.base.metric s)
-              (metricRicciAt (I := I3) (S.base.metric s) x) (v (e i)) =
-            ricciSharp (I := I3) (S.base.metric s) x ((v ∘ e) i) :=
-          ricciEndAt_metricRicciAt_eq_ricciSharp (I := I3) (S.base.metric s) x (v (e i))
-        rw [ih s hs (Function.update v (e i)
+        exact mixedTime_sum_update_equiv e (fun w => A s w)
+          (fun w => J.value a b s x w)
           (ricciEndAt (I := I3) (S.base.metric s)
-            (metricRicciAt (I := I3) (S.base.metric s) x) (v (e i)))), hend, hupd]
-      rw [hJtime, hmixed, hstep, hderiv, hsum]
+            (metricRicciAt (I := I3) (S.base.metric s) x))
+          (ricciSharp (I := I3) (S.base.metric s) x) (ih s hs)
+          (ricciEndAt_metricRicciAt_eq_ricciSharp (I := I3) (S.base.metric s) x) v
+      exact hJtime.trans
+        ((congrArg₂ (fun d z : ℝ => d + z) hderiv hsum).trans hstep.symm)
 
 omit [SigmaCompactSpace M] in
 theorem mixedCurvatureJet_norm_eq_mixedCurvatureNorm_of_uniqueDiffWithinAt

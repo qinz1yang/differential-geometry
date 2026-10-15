@@ -317,8 +317,8 @@ private theorem terminal_surface_product_of_rank_one_on_interval
     simp
   have hprod (t : ℝ) (ht : t ∈ Set.Ioo s 0) :
       W.base.metric t = (g t).prod (euclideanMetric (E := ℝ)) := by
-    rw [hslice t ht]
-    exact hproduct t ht
+    exact (hproduct t ht).trans
+      (congrArg (fun k => k.prod (euclideanMetric (E := ℝ))) (hslice t ht).symm)
   have hprod0 : W.base.metric 0 = (g 0).prod (euclideanMetric (E := ℝ)) := by
     apply hW.smoothMetric.eq_sliceFst_prod_at_terminal_of_eventually
       (by rw [hK.carrier_eq]; exact Set.mem_Iic.mpr le_rfl)
@@ -331,8 +331,9 @@ private theorem terminal_surface_product_of_rank_one_on_interval
   have hgc : RiemannianMetricComplete (g 0) := by
     have hc : RiemannianMetricComplete (W.base.metric 0) :=
       RiemannianMetricComplete.pullbackCross (U.base.metric 0) Phi (hUc 0 le_rfl)
-    rw [hprod0] at hc
-    exact hc.fst_of_prod (0 : ℝ)
+    have hcp : RiemannianMetricComplete ((g 0).prod (euclideanMetric (E := ℝ))) :=
+      hprod0 ▸ hc
+    exact hcp.fst_of_prod (0 : ℝ)
   have hscalar (t : ℝ) (ht : W.base.metric t = (g t).prod (euclideanMetric (E := ℝ)))
       (y : N) : metricScalarAt (g t) y =
         F.S.scalar t (UniversalCover.proj (Phi (y, 0))) := by
@@ -343,12 +344,12 @@ private theorem terminal_surface_product_of_rank_one_on_interval
         (by simp : Module.finrank ℝ ℝ ≤ 1), add_zero] at hc
     exact hc.trans (F.S.universalCover_scalar t (Phi (y, 0)))
   have hpositive0 (y : N) : 0 < metricScalarAt (g 0) y := by
-    rw [hscalar 0 hprod0]
-    have hp : 0 < metricScalarAt (g (s / 2)) y := by
-      rw [hslice _ hm]
-      exact hpositive _ hm y
-    rw [hscalar _ (hprod _ hm)] at hp
-    exact hp.trans_le (hK.scalar_le_terminal hm.2.le _)
+    have hp : 0 < F.S.scalar (s / 2) (UniversalCover.proj (Phi (y, 0))) :=
+      lt_of_lt_of_eq (hpositive _ hm y)
+        ((congrArg (fun k => metricScalarAt k y) (hslice _ hm).symm).trans
+          (hscalar _ (hprod _ hm) y))
+    exact lt_of_lt_of_eq (hp.trans_le (hK.scalar_le_terminal hm.2.le _))
+      (hscalar 0 hprod0 y).symm
   exact terminal_surface_product_of_morse_product F N (g 0) Phi
     hprod0 hgc hpositive0
 

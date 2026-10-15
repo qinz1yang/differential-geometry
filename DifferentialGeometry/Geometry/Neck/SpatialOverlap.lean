@@ -84,6 +84,51 @@ private theorem intrinsic_edist_comm
   let : RiemannianBundle (TangentSpace I3 : M → Type _) := ⟨g.toRiemannianMetric⟩
   exact Manifold.riemannianEDist_comm (I := I3) (x := x) (y := y)
 
+private theorem spatial_unit_slab_subset_closed_slab_of_common_point
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    [IsManifold I3 ∞ M] [T2Space M]
+    {g : SmoothRiemannianMetric I3 M} {eps R B : ℝ}
+    (hB : 1 < B) (hBinv : B + 1 < eps⁻¹) (hRB : 5 * R < B / 2)
+    (himage : ∀ (p : M) (np : SpatialNeck g eps p) (y : M),
+      y ∈ np.map '' (univ ×ˢ Icc (-1 : ℝ) 1) →
+        riemannianEDistOf (scaleMetric (metricScalarAt g p) np.Q_pos g) p y ≤
+          ENNReal.ofReal R)
+    {p q x : M} (np : SpatialNeck g eps p) (nq : SpatialNeck g eps q)
+    (hscalar : metricScalarAt g q ≤ 4 * metricScalarAt g p)
+    (hxnp : x ∈ np.map '' (univ ×ˢ Icc (-1 : ℝ) 1))
+    (hxnq : x ∈ nq.map '' (univ ×ˢ Icc (-1 : ℝ) 1)) :
+    np.map '' (univ ×ˢ Icc (-1 : ℝ) 1) ⊆ nq.map '' (univ ×ˢ Icc (-B) B) := by
+  intro y hy
+  apply nq.ball_subset_closed_slab (zero_lt_one.trans hB) ((lt_add_one B).trans hBinv)
+  let gq := scaleMetric (metricScalarAt g q) nq.Q_pos g
+  have hqx := himage q nq x hxnq
+  have hpx := (scaled_edist_le_twice g nq.Q_pos np.Q_pos hscalar p x).trans
+    (mul_le_mul' le_rfl (himage p np x hxnp))
+  have hpy := (scaled_edist_le_twice g nq.Q_pos np.Q_pos hscalar p y).trans
+    (mul_le_mul' le_rfl (himage p np y hy))
+  have hqp : riemannianEDistOf gq q p ≤ ENNReal.ofReal R + 2 * ENNReal.ofReal R := by
+    apply (intrinsic_edist_triangle gq q x p).trans
+    rw [intrinsic_edist_comm gq x p]
+    exact add_le_add hqx hpx
+  have hqy : riemannianEDistOf gq q y ≤
+      (ENNReal.ofReal R + 2 * ENNReal.ofReal R) + 2 * ENNReal.ofReal R :=
+    (intrinsic_edist_triangle gq q p y).trans (add_le_add hqp hpy)
+  have hreal : (ENNReal.ofReal R + 2 * ENNReal.ofReal R) + 2 * ENNReal.ofReal R =
+      ENNReal.ofReal (5 * R) := by
+    have heq : (ENNReal.ofReal R + 2 * ENNReal.ofReal R) + 2 * ENNReal.ofReal R =
+        5 * ENNReal.ofReal R := by ring
+    rw [heq, ← ENNReal.ofReal_ofNat 5, ← ENNReal.ofReal_mul (by norm_num)]
+  rw [hreal] at hqy
+  exact hqy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff
+    (div_pos (zero_lt_one.trans hB) (by norm_num))).mpr hRB)
+
+private theorem spatial_unit_slab_isPreconnected :
+    IsPreconnected (univ ×ˢ Icc (-1 : ℝ) 1 : Set Cylinder) := by
+  let : PreconnectedSpace (Sphere 2) := Subtype.preconnectedSpace
+    (isPreconnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
+      (0 : ThreeSpace) 1)
+  exact isPreconnected_univ.prod isPreconnected_Icc
+
 theorem exists_spatial_neck_intersection_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ eta < 1 / 200000 ∧
       ∀ eps : ℝ, eps ≤ eta →
@@ -106,30 +151,30 @@ theorem exists_spatial_neck_intersection_tolerance :
                 σ • Geometry.Operator.gradFun g nk₁.cylindricalChart.axial x)) ≤ 369424 * eps := by
   obtain ⟨R, hR, hbound⟩ := exists_uniform_closed_slab_radius.{u}
   let B : ℝ := 12 * (R + 1)
-  have hB : 1 < B := by dsimp only [B]; linarith
+  have hB : 1 < B := by dsimp only [B]; linarith only [hR]
   let eta : ℝ := min (1 / 400000) (min (1 / 32) (1 / (2 * B)))
   have heta : 0 < eta := by dsimp only [eta]; positivity
   have heta_small : eta < 1 / 200000 := by
     have := min_le_left (1 / 400000 : ℝ) (min (1 / 32) (1 / (2 * B)))
     dsimp only [eta]
-    linarith
+    linarith only [this]
   refine ⟨eta, heta, heta_small, ?_⟩
   intro eps heps M _ _ _ _ g p₀ p₁ nk₀ nk₁ hmeet
   have hsmall : eps < 1 / 200000 := heps.trans_lt heta_small
   have heps32 : eps ≤ 1 / 32 := heps.trans ((min_le_right _ _).trans (min_le_left _ _))
   have hepsB : eps ≤ 1 / (2 * B) := heps.trans ((min_le_right _ _).trans (min_le_right _ _))
   have hBinv : B + 1 < eps⁻¹ := by
-    have hbpos : 0 < 2 * B := by linarith
+    have hbpos : 0 < 2 * B := by linarith only [hB]
     have hm := (le_div_iff₀ hbpos).mp hepsB
-    apply (lt_inv_comm₀ (by linarith : 0 < B + 1) nk₀.eps_pos).mpr
+    apply (lt_inv_comm₀ (by linarith only [hB] : 0 < B + 1) nk₀.eps_pos).mpr
     rw [inv_eq_one_div]
-    apply (lt_div_iff₀ (by linarith : 0 < B + 1)).mpr
-    nlinarith [nk₀.eps_pos]
-  have hunit : (1 : ℝ) < eps⁻¹ := by linarith
+    apply (lt_div_iff₀ (by linarith only [hB] : 0 < B + 1)).mpr
+    nlinarith only [hm, hB, nk₀.eps_pos]
+  have hunit : (1 : ℝ) < eps⁻¹ := hB.trans ((lt_add_one B).trans hBinv)
   have hunitCore : (univ ×ˢ Icc (-1 : ℝ) 1 : Set Cylinder) ⊆
       univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ := by
     intro z hz
-    exact ⟨hz.1, by constructor <;> linarith [hz.2.1, hz.2.2]⟩
+    exact ⟨hz.1, (neg_lt_neg hunit).trans_le hz.2.1, hz.2.2.trans_lt hunit⟩
   obtain ⟨x, hx₀, hx₁⟩ := hmeet
   have hratio₁ := nk₁.scalar_ratio_of_common_point nk₀ hsmall
     ((image_mono hunitCore) hx₁) ((image_mono hunitCore) hx₀)
@@ -137,11 +182,13 @@ theorem exists_spatial_neck_intersection_tolerance :
     ((image_mono hunitCore) hx₀) ((image_mono hunitCore) hx₁)
   have hscalar₁ : metricScalarAt g p₁ ≤ 4 * metricScalarAt g p₀ := by
     have h := (abs_le.mp hratio₁).2
-    have hdiv : metricScalarAt g p₁ / metricScalarAt g p₀ ≤ 4 := by linarith
+    have hdiv : metricScalarAt g p₁ / metricScalarAt g p₀ ≤ 4 := by
+      linarith only [h, hsmall]
     exact (div_le_iff₀ nk₀.Q_pos).mp hdiv
   have hscalar₀ : metricScalarAt g p₀ ≤ 4 * metricScalarAt g p₁ := by
     have h := (abs_le.mp hratio₀).2
-    have hdiv : metricScalarAt g p₀ / metricScalarAt g p₁ ≤ 4 := by linarith
+    have hdiv : metricScalarAt g p₀ / metricScalarAt g p₁ ≤ 4 := by
+      linarith only [h, hsmall]
     exact (div_le_iff₀ nk₁.Q_pos).mp hdiv
   have himage (p : M) (np : SpatialNeck g eps p) (y : M)
       (hy : y ∈ np.map '' (univ ×ˢ Icc (-1 : ℝ) 1)) :
@@ -154,36 +201,15 @@ theorem exists_spatial_neck_intersection_tolerance :
       (hxnp : x ∈ np.map '' (univ ×ˢ Icc (-1 : ℝ) 1))
       (hxnq : x ∈ nq.map '' (univ ×ˢ Icc (-1 : ℝ) 1)) :
       np.map '' (univ ×ˢ Icc (-1 : ℝ) 1) ⊆ nq.map '' (univ ×ˢ Icc (-B) B) := by
-    intro y hy
-    apply nq.ball_subset_closed_slab (by linarith) (by linarith)
-    let gq := scaleMetric (metricScalarAt g q) nq.Q_pos g
-    have hqx := himage q nq x hxnq
-    have hpx := (scaled_edist_le_twice g nq.Q_pos np.Q_pos hscalar p x).trans
-      (mul_le_mul' le_rfl (himage p np x hxnp))
-    have hpy := (scaled_edist_le_twice g nq.Q_pos np.Q_pos hscalar p y).trans
-      (mul_le_mul' le_rfl (himage p np y hy))
-    have hqp : riemannianEDistOf gq q p ≤ ENNReal.ofReal R + 2 * ENNReal.ofReal R := by
-      apply (intrinsic_edist_triangle gq q x p).trans
-      rw [intrinsic_edist_comm gq x p]
-      exact add_le_add hqx hpx
-    have hqy : riemannianEDistOf gq q y ≤
-        (ENNReal.ofReal R + 2 * ENNReal.ofReal R) + 2 * ENNReal.ofReal R :=
-      (intrinsic_edist_triangle gq q p y).trans (add_le_add hqp hpy)
-    have hreal : (ENNReal.ofReal R + 2 * ENNReal.ofReal R) + 2 * ENNReal.ofReal R =
-        ENNReal.ofReal (5 * R) := by
-      have heq : (ENNReal.ofReal R + 2 * ENNReal.ofReal R) + 2 * ENNReal.ofReal R =
-          5 * ENNReal.ofReal R := by ring
-      rw [heq, ← ENNReal.ofReal_ofNat 5, ← ENNReal.ofReal_mul (by norm_num)]
-    rw [hreal] at hqy
-    exact hqy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity : 0 < B / 2)).mpr
-      (by dsimp only [B]; linarith))
+    exact spatial_unit_slab_subset_closed_slab_of_common_point hB hBinv
+      (by dsimp only [B]; linarith only [hR]) himage np nq hscalar hxnp hxnq
   have hBcore : (univ ×ˢ Icc (-B) B : Set Cylinder) ⊆
       univ ×ˢ Ioo (-eps⁻¹ + 1) (eps⁻¹ - 1) := by
     intro z hz
-    exact ⟨hz.1, by constructor <;> linarith [hz.2.1, hz.2.2]⟩
+    exact ⟨hz.1, by constructor <;> linarith only [hBinv, hz.2.1, hz.2.2]⟩
   have hunitB : (univ ×ˢ Icc (-1 : ℝ) 1 : Set Cylinder) ⊆ univ ×ˢ Icc (-B) B := by
     intro z hz
-    exact ⟨hz.1, by constructor <;> linarith [hz.2.1, hz.2.2]⟩
+    exact ⟨hz.1, (neg_le_neg hB.le).trans hz.2.1, hz.2.2.trans hB.le⟩
   let S := nk₀.map '' (univ ×ˢ Icc (-1 : ℝ) 1) ∪ nk₁.map '' (univ ×ˢ Icc (-1 : ℝ) 1)
   have hsub₀ : S ⊆ nk₀.map '' (univ ×ˢ Ioo (-eps⁻¹ + 1) (eps⁻¹ - 1)) :=
     union_subset ((image_mono hunitB).trans (image_mono hBcore))
@@ -197,10 +223,7 @@ theorem exists_spatial_neck_intersection_tolerance :
       (nk.map.contMDiffOn_toFun.continuousOn.mono (hunitCore.trans nk.domain))
   have hpre (p : M) (nk : SpatialNeck g eps p) :
       IsPreconnected (nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1)) := by
-    let : PreconnectedSpace (Sphere 2) := Subtype.preconnectedSpace
-      (isPreconnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
-        (0 : ThreeSpace) 1)
-    exact (isPreconnected_univ.prod isPreconnected_Icc).image nk.map
+    exact spatial_unit_slab_isPreconnected.image nk.map
       (nk.map.contMDiffOn_toFun.continuousOn.mono (hunitCore.trans nk.domain))
   have hSpre : IsPreconnected S := IsPreconnected.union x hx₀ hx₁ (hpre p₀ nk₀) (hpre p₁ nk₁)
   have hSin (p : M) (nk : SpatialNeck g eps p)
@@ -208,7 +231,7 @@ theorem exists_spatial_neck_intersection_tolerance :
       S ⊆ nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) := by
     apply hs.trans (image_mono _)
     intro z hz
-    exact ⟨hz.1, by constructor <;> linarith [hz.2.1, hz.2.2]⟩
+    exact ⟨hz.1, by constructor <;> linarith only [hz.2.1, hz.2.2]⟩
   obtain ⟨σ, hσ, hgrad⟩ := nk₀.exists_sign_axial_gradient_bound_on_preconnected nk₁
     hsmall hsmall hSpre (hSin p₀ nk₀ hsub₀) (hSin p₁ nk₁ hsub₁)
   refine ⟨(hcompact p₀ nk₀).union (hcompact p₁ nk₁),

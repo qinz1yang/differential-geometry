@@ -446,23 +446,23 @@ theorem fold_surjOn {F : ℂ → ℂ} (hF1 : ∀ z, 1 / 10 ≤ ‖z - foldCenter
       rintro v ⟨hvc, hvp⟩
       obtain ⟨hpl, hvim⟩ := hvp
       obtain ⟨hn3, hn1, hn2⟩ := (planarFunction_three_neg_iff v).1 hpl
-      obtain ⟨H₁, -, hH₁⟩ := exists_lt_foldRho (show (‖v‖ + 3) / 2 < 3 by linarith)
+      obtain ⟨H₁, -, hH₁⟩ := exists_lt_foldRho
+        (show (‖v‖ + 3) / 2 < 3 by linarith only [hn3])
       set s := (min ‖v - 3 / 2‖ ‖v + 3 / 2‖ + 1 / 2) / 2
+      have hmin : 1 / 2 < min ‖v - 3 / 2‖ ‖v + 3 / 2‖ := lt_min hn1 hn2
       have hs1 : 1 / 2 < s := by
-        have := lt_min hn1 hn2
         simp only [s]
-        linarith
+        linarith only [hmin]
       have hs2 : s < ‖v - 3 / 2‖ := by
-        have := min_le_left ‖v - 3 / 2‖ ‖v + 3 / 2‖
         simp only [s]
-        linarith
+        linarith only [hmin, min_le_left ‖v - 3 / 2‖ ‖v + 3 / 2‖]
       have hs3 : s < ‖v + 3 / 2‖ := by
-        have := min_le_right ‖v - 3 / 2‖ ‖v + 3 / 2‖
         simp only [s]
-        linarith
+        linarith only [hmin, min_le_right ‖v - 3 / 2‖ ‖v + 3 / 2‖]
       obtain ⟨H₂, -, hH₂⟩ := exists_bridgeSigma_lt hs1
       set H := max (max H₁ H₂) 1
       have hH1 : 1 ≤ H := le_max_right _ _
+      have hHhalf : 1 / 2 ≤ H := le_trans (by norm_num) hH1
       have hHa : H₁ ≤ H := le_trans (le_max_left _ _) (le_max_left _ _)
       have hHb : H₂ ≤ H := le_trans (le_max_right _ _) (le_max_left _ _)
       set N := {w : ℂ | ‖w‖ < (‖v‖ + 3) / 2 ∧ s < ‖w - 3 / 2‖ ∧ s < ‖w + 3 / 2‖}
@@ -470,46 +470,51 @@ theorem fold_surjOn {F : ℂ → ℂ} (hF1 : ∀ z, 1 / 10 ≤ ‖z - foldCenter
         refine (isOpen_lt continuous_norm continuous_const).inter
           ((isOpen_lt continuous_const (continuous_id.sub continuous_const).norm).inter
             (isOpen_lt continuous_const (continuous_id.add continuous_const).norm))
-      have hvN : v ∈ N := ⟨by linarith, hs2, hs3⟩
+      have hvN : v ∈ N := ⟨by linarith only [hn3], hs2, hs3⟩
       have hK : ∀ z ∈ triangleSet, F z ∈ N → z ∈ hexagonSet H := by
         intro z hz hFz
         have hy0 := hz.1
         obtain ⟨k1, k2, k3⟩ := hFz
-        refine mem_hexagonSet (by linarith) hz ?_ ?_ ?_
+        refine mem_hexagonSet hHhalf hz ?_ ?_ ?_
         · by_contra hc
           push Not at hc
-          rw [hF1 z (norm_sub_foldCenter_ge_of_im (Or.inr (by linarith))),
-            foldMap_of_im_gt_one hz (by linarith), norm_cornerInf hy0] at k1
-          linarith [hH₁ z.im (by linarith)]
+          have hy1 : 1 < z.im := lt_of_le_of_lt hH1 hc
+          rw [hF1 z (norm_sub_foldCenter_ge_of_im (Or.inr hy1)),
+            foldMap_of_im_gt_one hz hy1, norm_cornerInf hy0] at k1
+          exact lt_asymm k1 (hH₁ z.im (le_trans hHa hc.le))
         · by_contra hc
           push Not at hc
-          have hq := im_lt_quarter_of_heightOne_gt_one hy0 (by linarith)
+          have hd : 1 < heightOne z.re z.im := lt_of_le_of_lt hH1 hc
+          have hq := im_lt_quarter_of_heightOne_gt_one hy0 hd
           rw [hF1 z (norm_sub_foldCenter_ge_of_im (Or.inl hq)),
-            foldMap_of_heightOne (by linarith), norm_cornerZero_sub] at k2
-          linarith [hH₂ _ (by linarith : H₂ ≤ heightOne z.re z.im)]
+            foldMap_of_heightOne (lt_trans (by norm_num : (3 / 5 : ℝ) < 1) hd),
+            norm_cornerZero_sub] at k2
+          exact lt_asymm k2 (hH₂ _ (le_trans hHb hc.le))
         · by_contra hc
           push Not at hc
-          have hq := im_lt_quarter_of_heightOne_gt_one hy0 (by linarith)
+          have hd : 1 < heightOne (1 / 2 - z.re) z.im := lt_of_le_of_lt hH1 hc
+          have hq := im_lt_quarter_of_heightOne_gt_one hy0 hd
           have h0 : ¬ 3 / 5 < heightOne z.re z.im := fun h0 => by
-            have := heightHalf_lt_of_heightOne (x := z.re) hy0 (by linarith)
-            linarith
+            have := heightHalf_lt_of_heightOne (x := z.re) hy0 (by linarith only [h0])
+            linarith only [this, hd]
           rw [hF1 z (norm_sub_foldCenter_ge_of_im (Or.inl hq)),
-            foldMap_of_heightHalf h0 (by linarith), norm_cornerHalf_add] at k3
-          linarith [hH₂ _ (by linarith : H₂ ≤ heightOne (1 / 2 - z.re) z.im)]
+            foldMap_of_heightHalf h0 (lt_trans (by norm_num : (3 / 5 : ℝ) < 1) hd),
+            norm_cornerHalf_add] at k3
+          exact lt_asymm k3 (hH₂ _ (le_trans hHb hc.le))
       have hcomp : IsCompact (F '' hexagonSet H) := by
         refine (isCompact_hexagonSet H).image_of_continuousOn fun z hz => ?_
-        exact (hF2 z (hexagonSet_subset (by linarith) hz).1).continuousAt.continuousWithinAt
+        exact (hF2 z (hexagonSet_subset hHhalf hz).1).continuousAt.continuousWithinAt
       have hv1 : v ∈ closure (N ∩ F '' triangleInterior) := hNo.inter_closure ⟨hvN, hvc⟩
       have hv2 : v ∈ F '' hexagonSet H := by
         refine hcomp.isClosed.closure_subset (closure_mono ?_ hv1)
         rintro _ ⟨hN, z, hz, rfl⟩
         exact ⟨z, hK z (triangleInterior_subset hz) hN, rfl⟩
       obtain ⟨z, hzK, rfl⟩ := hv2
-      have hzΔ := hexagonSet_subset (by linarith) hzK
+      have hzΔ := hexagonSet_subset hHhalf hzK
       by_cases hzI : z ∈ triangleInterior
       · exact ⟨z, hzI, rfl⟩
       · have := im_eq_zero_of_boundary hwall hzΔ hzI
-        linarith
+        exact ((ne_of_gt hvim) this).elim
     obtain ⟨z, hz, hzu⟩ := isPreconnected_foldPantsUpper.subset_of_closure_inter_subset hopen hne
       hclos ⟨hu.1, him⟩
     exact ⟨z, triangleInterior_subset hz, hzu⟩
@@ -534,13 +539,15 @@ theorem fold_surjOn {F : ℂ → ℂ} (hF1 : ∀ z, 1 / 10 ≤ ‖z - foldCenter
       have hw0 : 0 ≤ wallTwo (⟨0, y⟩ : ℂ).re (⟨0, y⟩ : ℂ).im := by
         unfold wallTwo
         change 0 ≤ (0 : ℝ) ^ 2 + y ^ 2 - 0 / 2
-        nlinarith [sq_nonneg y]
+        nlinarith only [sq_nonneg y]
       refine ⟨⟨0, y⟩, ⟨hy, le_rfl, by norm_num, hw0⟩, ?_⟩
       rw [hF1 _ (norm_sub_foldCenter_ge_of_re (Or.inl (by simp))), foldMap_wall_zero hy, hya,
         hua]
     rcases lt_or_ge a (-2) with hb | hb
-    · obtain ⟨y, hy, hya⟩ := exists_foldRho_eq (by linarith : 2 < -a) (by linarith)
-      refine ⟨⟨1 / 2, y⟩, ⟨hy, by norm_num, le_rfl, by unfold wallTwo; simp; nlinarith⟩, ?_⟩
+    · obtain ⟨y, hy, hya⟩ := exists_foldRho_eq
+        (by linarith only [hb] : 2 < -a) (by linarith only [a1])
+      refine ⟨⟨1 / 2, y⟩,
+        ⟨hy, by norm_num, le_rfl, by unfold wallTwo; simp; nlinarith only [sq_nonneg y]⟩, ?_⟩
       rw [hF1 _ (norm_sub_foldCenter_ge_of_re (Or.inr (by simp; norm_num))),
         foldMap_wall_one hy, hya, hua]
       push_cast
@@ -548,13 +555,15 @@ theorem fold_surjOn {F : ℂ → ℂ} (hF1 : ∀ z, 1 / 10 ≤ ‖z - foldCenter
     have hc1 : -1 < a := by
       by_contra hc
       push Not at hc
-      have : |a + 3 / 2| ≤ 1 / 2 := abs_le.2 ⟨by linarith, by linarith⟩
-      linarith
+      have : |a + 3 / 2| ≤ 1 / 2 :=
+        abs_le.2 ⟨by linarith only [hb], by linarith only [hc]⟩
+      exact (not_le_of_gt hn2) this
     have hc2 : a < 1 := by
       by_contra hc
       push Not at hc
-      have : |a - 3 / 2| ≤ 1 / 2 := abs_le.2 ⟨by linarith, by linarith⟩
-      linarith
+      have : |a - 3 / 2| ≤ 1 / 2 :=
+        abs_le.2 ⟨by linarith only [hc], by linarith only [ha]⟩
+      exact (not_le_of_gt hn1) this
     obtain ⟨t, ht, hta⟩ := exists_holeInv_wall_two hc1 hc2
     refine ⟨_, mem_triangleSet_wall_two ht, ?_⟩
     rw [hF1 _ (norm_sub_foldCenter_ge_of_wallTwo (by rw [wallTwo_wall_two_point ht]; norm_num)),

@@ -67,6 +67,27 @@ theorem WindowedModelWitness.curvature_bound_on_canonical_domain
   rw [← mul_assoc, mul_inv_cancel₀ W.scalar_pos.ne', one_mul] at hh
   simpa only [mul_comm] using hh
 
+private theorem canonicalBounds_volume_lower_bound_of_scale
+    {a b q : ℝ} {vModel vScaled vSource : ℝ≥0∞}
+    (ha : 0 ≤ a) (hq : 0 < q)
+    (hmodel : ENNReal.ofReal b ≤ vModel)
+    (hge : ENNReal.ofReal a * vModel ≤ vScaled)
+    (hscale : vScaled = ENNReal.ofReal (Real.sqrt q) ^ 3 * vSource) :
+    ENNReal.ofReal (a * b / (q * Real.sqrt q)) ≤ vSource := by
+  have hpow : ENNReal.ofReal (Real.sqrt q) ^ 3 =
+      ENNReal.ofReal (q * Real.sqrt q) := by
+    rw [← ENNReal.ofReal_pow (Real.sqrt_nonneg _), pow_succ, Real.sq_sqrt hq.le]
+  have hchain : ENNReal.ofReal (a * b) ≤
+      vSource * ENNReal.ofReal (q * Real.sqrt q) := by
+    rw [ENNReal.ofReal_mul ha]
+    exact (mul_le_mul' le_rfl hmodel).trans (hge.trans_eq
+      (hscale.trans ((congrArg (fun c : ℝ≥0∞ => c * vSource) hpow).trans (mul_comm _ _))))
+  have hsQ : 0 < q * Real.sqrt q := mul_pos hq (Real.sqrt_pos.mpr hq)
+  have hne : ENNReal.ofReal (q * Real.sqrt q) ≠ 0 :=
+    ENNReal.ofReal_ne_zero_iff.mpr hsQ
+  rw [ENNReal.ofReal_div_of_pos hsQ, ENNReal.div_le_iff hne ENNReal.ofReal_ne_top]
+  exact hchain
+
 theorem WindowedModelWitness.volume_lower_bound_on_canonical_domain
     {delta kappa eps C1 C2 : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness delta kappa S x t)
@@ -102,24 +123,8 @@ theorem WindowedModelWitness.volume_lower_bound_on_canonical_domain
   have hscale := volume_scale_apply (I := I3) (S.scalar t x) W.scalar_pos
     (S.base.metric t) (W.embedding '' K.domain.carrier)
   rw [hdim] at hscale hge
-  have hpow : ENNReal.ofReal (Real.sqrt (S.scalar t x)) ^ 3 =
-      ENNReal.ofReal (S.scalar t x * Real.sqrt (S.scalar t x)) := by
-    rw [← ENNReal.ofReal_pow (Real.sqrt_nonneg _)]
-    congr 1
-    rw [show Real.sqrt (S.scalar t x) ^ 3 =
-      Real.sqrt (S.scalar t x) ^ 2 * Real.sqrt (S.scalar t x) by ring,
-      Real.sq_sqrt W.scalar_pos.le]
-  have hchain : ENNReal.ofReal (Real.sqrt ((1 - delta) ^ 3) * C2⁻¹) ≤
-      riemannianVolumeMeasure I3 M (S.base.metric t) (W.embedding '' K.domain.carrier) *
-        ENNReal.ofReal (S.scalar t x * Real.sqrt (S.scalar t x)) := by
-    rw [ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
-    exact (mul_le_mul' le_rfl hmodel).trans (hge.trans_eq (by rw [hscale, hpow, mul_comm]))
-  have hsQ : 0 < S.scalar t x * Real.sqrt (S.scalar t x) :=
-    mul_pos W.scalar_pos (Real.sqrt_pos.mpr W.scalar_pos)
-  have hne : ENNReal.ofReal (S.scalar t x * Real.sqrt (S.scalar t x)) ≠ 0 :=
-    ENNReal.ofReal_ne_zero_iff.mpr hsQ
-  rw [ENNReal.ofReal_div_of_pos hsQ, ENNReal.div_le_iff hne ENNReal.ofReal_ne_top]
-  exact hchain
+  exact canonicalBounds_volume_lower_bound_of_scale
+    (Real.sqrt_nonneg _) W.scalar_pos hmodel hge hscale
 
 theorem WindowedModelWitness.volume_lower_bound_on_canonical_domain_of_le_half
     {delta kappa eps C1 C2 : ℝ} {x : M} {t : ℝ}

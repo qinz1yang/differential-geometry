@@ -49,22 +49,26 @@ theorem historyStrongNeck_of_strongNeck (H : ObservedHistory.{u}) (k : Fin (H.ev
   have : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
   have hR : 0 ≤ (G.flow.scalar t y)⁻¹ := inv_nonneg.mpr nk.Q_pos.le
-  have hstart := nk.time_domain ⟨le_rfl, sub_le_self _ hR⟩
-  have hend := nk.time_domain ⟨sub_le_self _ hR, le_rfl⟩
+  have hstart : H.time k ≤ t - (G.flow.scalar t y)⁻¹ :=
+    (nk.time_domain ⟨le_rfl, sub_le_self _ hR⟩).1
+  have hend : t < s := (nk.time_domain ⟨sub_le_self _ hR, le_rfl⟩).2
   have hreg : Ioo (t - (G.flow.scalar t y)⁻¹) t ⊆
       (RealTimeInterval.closedOpen (H.time k) s G.lt).regular :=
-    fun r hr => ⟨hstart.1.trans_lt hr.1, hr.2.trans hend.2⟩
+    fun r hr => ⟨hstart.trans_lt hr.1, hr.2.trans hend⟩
   let tk : TruncatedNeck G.flow eps (1 / 5) y t := TruncatedNeck.ofStrongNeck nk (by norm_num)
     (by norm_num) fun b r hr z hz v =>
       nk.comparison_jet_differentiableWithinAt_of_lt_one G.equation (by norm_num) hreg b hr z hz v
   refine ⟨k, le_rfl, G.lt, fun τ => (G.flow.base.metric τ).restrictOpen U,
-    (tk.time_domain ⟨le_rfl, sub_le_self _ (mul_nonneg (by norm_num) hR)⟩).1, ?_, fun _ _ => rfl,
-    DifferentialGeometry.CheegerGromovCompactness.isSolutionOn_restrictOpen G.flow G.equation U,
-    ⟨y, H.mem_backwardSurvivorDomain_self k y⟩, rfl,
-    ⟨tk.restrictOpen (x := ⟨y, H.mem_backwardSurvivorDomain_self k y⟩) (fun _ => rfl)
-      (fun p _ => H.mem_backwardSurvivorDomain_self k p)⟩⟩
-  intro j hf hl
-  exact absurd (hl.trans hf) (not_le.mpr j.castSucc_lt_succ)
+    ?_, ?_, ?_, ?_, ?_⟩
+  · exact (tk.time_domain ⟨le_rfl, sub_le_self _ (mul_nonneg (by norm_num) hR)⟩).1
+  · intro j hf hl
+    exact absurd (hl.trans hf) (not_le.mpr j.castSucc_lt_succ)
+  · exact fun _ _ => rfl
+  · exact DifferentialGeometry.CheegerGromovCompactness.isSolutionOn_restrictOpen
+      G.flow G.equation U
+  · refine ⟨⟨y, H.mem_backwardSurvivorDomain_self k y⟩, rfl, ?_⟩
+    exact ⟨tk.restrictOpen (x := ⟨y, H.mem_backwardSurvivorDomain_self k y⟩) (fun _ => rfl)
+      (fun p _ => H.mem_backwardSurvivorDomain_self k p)⟩
 
 end ObservedHistory
 

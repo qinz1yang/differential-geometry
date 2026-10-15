@@ -283,6 +283,16 @@ private theorem half_trace_le_algebra (v L A R N : ℝ) (hv : 0 < v)
   rw [e] at key
   nlinarith only [key]
 
+private theorem half_trace_le_matrix {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (G N R : Matrix ι ι ℝ) (c : ℝ) (hG : G.transpose = G) :
+    trace (G⁻¹ * (c • (N + N.transpose) + (2 : ℝ) • R)) =
+      c * (trace (G⁻¹ * N) + trace (G⁻¹ * N)) + 2 * trace (G⁻¹ * R) := by
+  have htrT : trace (G⁻¹ * N.transpose) = trace (G⁻¹ * N) := by
+    rw [← Matrix.trace_transpose, Matrix.transpose_mul, Matrix.transpose_transpose,
+      Matrix.transpose_nonsing_inv, hG, Matrix.trace_mul_comm]
+  rw [Matrix.mul_add, Matrix.mul_smul, Matrix.mul_smul, Matrix.mul_add, Matrix.trace_add,
+    Matrix.trace_smul, Matrix.trace_smul, Matrix.trace_add, htrT, smul_eq_mul, smul_eq_mul]
+
 theorem half_trace_le (hP : ch.IsAdaptedFrame P) (hn : 0 < ch.n) (hv : 0 < v)
     (hli : LinearIndependent ℝ fun i => ch.jacobiField i (ch.n - 1) v)
     (hnn : ∀ V : ch.toLWindowChain.Field, (∀ k < ch.n, ContMDiff 𝓘(ℝ, ℝ) ThreeModel.tangent 8
@@ -301,27 +311,23 @@ theorem half_trace_le (hP : ch.IsAdaptedFrame P) (hn : 0 < ch.n) (hv : 0 < v)
         (∑ k ∈ Finset.range ch.n,
           lRegularizedAction (ch.W k).S T (ch.γ k) (ch.c k) (ch.c (k + 1))) / (4 * v ^ 3) +
         3 / (2 * v ^ 2) := by
-  rw [ch.lGram_last hn hv, ch.lGramDeriv_last hn hv]
-  set k₀ := ch.n - 1 with hk₀
-  set g := (ch.W k₀).S.base.metric (T - v ^ 2) with hg
-  set x := ch.γ k₀ v with hx
-  set G : Matrix (Fin (Module.finrank ℝ ThreeSpace)) (Fin (Module.finrank ℝ ThreeSpace)) ℝ :=
-    Matrix.of fun i i' => g.inner x (ch.jacobiField i k₀ v) (ch.jacobiField i' k₀ v) with hG
-  set N : Matrix (Fin (Module.finrank ℝ ThreeSpace)) (Fin (Module.finrank ℝ ThreeSpace)) ℝ :=
+  let k₀ := ch.n - 1
+  let g := (ch.W k₀).S.base.metric (T - v ^ 2)
+  let x := ch.γ k₀ v
+  let G : Matrix (Fin (Module.finrank ℝ ThreeSpace)) (Fin (Module.finrank ℝ ThreeSpace)) ℝ :=
+    Matrix.of fun i i' => g.inner x (ch.jacobiField i k₀ v) (ch.jacobiField i' k₀ v)
+  let N : Matrix (Fin (Module.finrank ℝ ThreeSpace)) (Fin (Module.finrank ℝ ThreeSpace)) ℝ :=
     Matrix.of fun i i' => ch.toLWindowChain.boundaryForm (ch.jacobiField i) k₀ v
-      (ch.jacobiField i' k₀ v) with hN
-  set Rm : Matrix (Fin (Module.finrank ℝ ThreeSpace)) (Fin (Module.finrank ℝ ThreeSpace)) ℝ :=
+      (ch.jacobiField i' k₀ v)
+  let Rm : Matrix (Fin (Module.finrank ℝ ThreeSpace)) (Fin (Module.finrank ℝ ThreeSpace)) ℝ :=
     Matrix.of fun i i' => (ch.W k₀).S.ricciAt (T - v ^ 2) x
-      (vec2 (ch.jacobiField i k₀ v) (ch.jacobiField i' k₀ v)) with hRm
+      (vec2 (ch.jacobiField i k₀ v) (ch.jacobiField i' k₀ v))
   have hmain : trace (G⁻¹ * N) ≤ 2 * ∑ l, ch.toLWindowChain.historyLIndex
       (fun k s => (s / v) • P l k s) (fun k s => (s / v) • P l k s) :=
     trace_inv_gram_le hP hn hv hli hnn
   have hGs : G.transpose = G := by
     ext i j
     exact g.symm x _ _
-  have htrT : trace (G⁻¹ * N.transpose) = trace (G⁻¹ * N) := by
-    rw [← Matrix.trace_transpose, Matrix.transpose_mul, Matrix.transpose_transpose,
-      Matrix.transpose_nonsing_inv, hGs, Matrix.trace_mul_comm]
   have hON := hP.2.2
   rw [ch.c_n] at hON
   have hspan : ∀ l, P l k₀ v ∈ Submodule.span ℝ (range fun i => ch.jacobiField i k₀ v) := by
@@ -345,9 +351,13 @@ theorem half_trace_le (hP : ch.IsAdaptedFrame P) (hn : 0 < ch.n) (hv : 0 < v)
   have hsum := sum_historyLIndex hP hn hv
   rw [ch.c_n] at hsum
   simp only [energy] at hsum
-  rw [Matrix.mul_add, Matrix.mul_smul, Matrix.mul_smul, Matrix.mul_add, Matrix.trace_add,
-    Matrix.trace_smul, Matrix.trace_smul, Matrix.trace_add, htrT, hRtr, smul_eq_mul, smul_eq_mul]
   rw [hsum] at hmain
+  have htrace := congrArg₂ (fun A B : Matrix (Fin (Module.finrank ℝ ThreeSpace))
+      (Fin (Module.finrank ℝ ThreeSpace)) ℝ => trace (A⁻¹ * B))
+    (ch.lGram_last hn hv) (ch.lGramDeriv_last hn hv)
+  change _ = trace (G⁻¹ * ((1 / (2 * v)) • (N + N.transpose) + (2 : ℝ) • Rm)) at htrace
+  rw [half_trace_le_matrix G N Rm _ hGs, hRtr] at htrace
+  rw [htrace]
   exact half_trace_le_algebra v
     (lRegularizedLagrangian (ch.W k₀).S T (ch.γ k₀) v)
     (∑ k ∈ Finset.range ch.n,

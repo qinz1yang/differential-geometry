@@ -64,17 +64,15 @@ theorem phi_err_S62 (B : BufferedPersistentCores F K) {t : ℝ} (ht : B.start �
         ((postStage F.observation t).toClosedOrientedManifold.componentOpen C))
       K (B.accuracy t) ((D.truncation x.1.1).cusp x.1.2) φ := by
   set gs := scaleMetric t⁻¹ (inv_pos.mpr (B.start_pos.trans_le ht)) (postMetric F.observation t) with hgs
-  set W := stageCarrier_S62 (postStage F.observation t).toClosedOrientedManifold with hW
+  set W := stageCarrier_S62 (postStage F.observation t).toClosedOrientedManifold
   have hrange : ∀ p ∈ cuspDomain, (D.truncation x.1.1).cuspMap x.1.2 p ∈ B.toCores.domain x.1.1 t :=
     fun p hp => stageCusp_mem_domain_S51 D x.1 hp
   have hf : ContMDiffOn (𝓡 3) W.model ∞ (B.toCores.map x.1.1 t ht) (B.toCores.domain x.1.1 t) :=
     B.toCores.smooth x.1.1 t ht
-  have himm' : ∀ y : (B.model x.1.1).Carrier, y ∈ B.toCores.domain x.1.1 t →
-      Function.Injective (mfderiv (𝓡 3) (𝓡 3) (B.toCores.map x.1.1 t ht) y) := by
+  have himm : ∀ y : (B.model x.1.1).Carrier, y ∈ B.toCores.domain x.1.1 t →
+      Function.Injective (mfderiv (𝓡 3) W.model (B.toCores.map x.1.1 t ht) y) := by
     intro y hy
     exact ((isLocalDiffeomorphAt_map_S28 ht x.1.1 hy).mfderivToContinuousLinearEquiv (by simp)).injective
-  have himm : ∀ y : (B.model x.1.1).Carrier, y ∈ B.toCores.domain x.1.1 t →
-      Function.Injective (mfderiv (𝓡 3) W.model (B.toCores.map x.1.1 t ht) y) := himm'
   have e : rawPullbackError_C4 gs (B.model x.1.1).metric (B.toCores.map x.1.1 t ht) =
       fun y : (B.model x.1.1).Carrier => ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) y) ℝ).symm.toContinuousLinearMap.comp
         ((t⁻¹ : ℝ) • localPullInner (postMetric F.observation t) (B.toCores.map x.1.1 t ht) y -
@@ -95,11 +93,16 @@ theorem phi_err_S62 (B : BufferedPersistentCores F K) {t : ℝ} (ht : B.start �
           ((D.truncation x.1.1).cuspMap x.1.2 p)) ≤ B.accuracy t := by
     intro k hk p hp
     have hp100 : p.2.val 0 < 100 := hp
-    have h0 : 0 ≤ p.2.val 0 + D.level := by linarith [p.2.2, D.two_le]
+    have h0 : 0 ≤ p.2.val 0 + D.level :=
+      add_nonneg p.2.2 ((by norm_num : (0 : ℝ) ≤ 2).trans D.two_le)
     have hb : (D.truncation x.1.1).cuspMap x.1.2 p ∈ riemannianBallOf (B.model x.1.1).metric
         (B.model x.1.1).basepoint (2 * (B.accuracy t)⁻¹) :=
       hball x.1.1 x.1.2 (p.1, halfSpaceOneLift (p.2.val 0 + D.level)) (by
-        rw [GC.LongTime.CuspP1.lift_height_CPA2 h0]; linarith)
+        rw [GC.LongTime.CuspP1.lift_height_CPA2 h0]
+        calc
+          p.2.val 0 + D.level ≤ 200 + D.level :=
+            add_le_add_left (hp100.le.trans (by norm_num : (100 : ℝ) ≤ 200)) D.level
+          _ = D.level + 200 := add_comm 200 D.level)
     have hbe := B.buffer_error x.1.1 t ht k (hk.trans (le_max_left _ _)) _ hb
     rw [e]
     exact hbe.le
@@ -107,7 +110,7 @@ theorem phi_err_S62 (B : BufferedPersistentCores F K) {t : ℝ} (ht : B.start �
       (B.toCores.map x.1.1 t ht ∘ (D.truncation x.1.1).cuspMap x.1.2) :=
     cuspMetricErrorBound_of_H_C4 (W := W) (D.truncation x.1.1) x.1.2 gs K (B.accuracy t)
       (B.toCores.map x.1.1 t ht) (B.toCores.domain x.1.1 t) hrange hf himm herr
-  refine cuspMetricErrorBound_transfer_S34 (W₀ := stageCarrier_S62 (postStage F.observation t).toClosedOrientedManifold)
+  refine cuspMetricErrorBound_transfer_S34 (W₀ := W)
     (P := NoCuts.carrier (sliceM_S28 C)) gs Subtype.val ?_ _ ?_ K (B.accuracy t)
     ((D.truncation x.1.1).cusp x.1.2) φ _ hsm (fun p hp => hφ p hp) hstage
   · exact contMDiff_subtype_val

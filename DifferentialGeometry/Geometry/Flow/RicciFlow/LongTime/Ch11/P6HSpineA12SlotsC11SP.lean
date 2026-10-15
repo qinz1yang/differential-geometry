@@ -1215,10 +1215,16 @@ theorem a12EnhancedFull_of_slots_C11SP (P : OrientedThreeStage.{u}) (g : P.Metri
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
           Nonempty (((Kh k).event (i k)).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk)) :
-    GC.LongTime.Ch11.A12EnhancedFullConclusion_C11F P g :=
-  a12EnhancedFull_of_slots_P6HPB P g
+    GC.LongTime.Ch11.A12EnhancedFullConclusion_C11F P g := by
+  apply a12EnhancedFull_of_slots_P6HPB P g
     (GC.LongTime.Ch11.hspineTwoLevelTime_C11SP P g hglue hguard hnative)
-    kk εP6 hεP6 Csel T₀sel Qtsel hmono hgapJ hgapJ8 hgapJF hgapJF8 hcenE hfootE
+    kk εP6 hεP6 Csel T₀sel Qtsel hmono
+  · exact hgapJ
+  · exact hgapJ8
+  · exact hgapJF
+  · exact hgapJF8
+  · exact hcenE
+  · exact hfootE
 
 end ObservedHistory
 

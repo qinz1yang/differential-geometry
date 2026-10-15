@@ -226,6 +226,19 @@ def hgapJ8Q_loc_V11_CH2
               C * ((Kh n).event j').incoming.flow.scalar v w) ∧
       (∀ n, (q.neckRadius (Tno n : ℝ) ^ 2)⁻¹ ≤ Qs n)
 
+private theorem eventually_mul_le_half {d : ℝ → ℝ} {a : ℝ}
+    (ha : 0 < a) (hd : Tendsto d atTop (𝓝 0)) :
+    ∃ T : ℝ, ∀ τ : ℝ, T ≤ τ → a * d τ ≤ 1 / 2 := by
+  have hden : 0 < 2 * a := mul_pos (by norm_num) ha
+  obtain ⟨T, hT⟩ := Filter.eventually_atTop.mp
+    (hd.eventually (ge_mem_nhds (show (0 : ℝ) < 1 / (2 * a) from
+      div_pos zero_lt_one hden)))
+  refine ⟨T, fun τ hτ => ?_⟩
+  have h := (le_div_iff₀ hden).mp (hT τ hτ)
+  calc
+    a * d τ = (d τ * (2 * a)) / 2 := by ring
+    _ ≤ 1 / 2 := div_le_div_of_nonneg_right h (by norm_num)
+
 /-- J8 producer（`_V11`）：`hgapJ8_loc_of_producers_q0kTD_J16` 逐字，结论加 `hQsρ`（R34）。 -/
 theorem hgapJ8_loc_of_producers_q0kTD_Q_V11_CH2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
@@ -565,8 +578,7 @@ theorem hgapJ8_loc_of_producers_q0kTD_Q_V11_CH2 {P : OrientedThreeStage.{u}} {g 
       (fun n => δ₀ Ctime₀ n) (fun n => m₀ Ctime₀ n) hpos.1 hpos.2.1 hpos.2.2.1 hpos.2.2.2
       (fun _ => 0) hP5L hδq hanti) n ≤ T₀ n := fun n => by
     have h := hT₀ n
-    unfold lateThrJ8_P6WR2 at h
-    simp only [eq_true hpos, dite_true] at h
+    rw [lateThrJ8_P6WR2, dif_pos hpos] at h
     exact h
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
@@ -601,14 +613,12 @@ theorem hgapJ8_loc_of_producers_q0kTD_Q_V11_CH2 {P : OrientedThreeStage.{u}} {g 
     fun n i hi b => hJ8 n i ((hwin_le n).trans hi) b
   have hJ12 : ∃ Tδ : ℝ, ∀ (n : ℕ) (τ : ℝ), Tδ ≤ τ →
       (p n).recenterConstant * (p n).delta τ ≤ 1 / 2 := by
-    have hrc : 0 < q.recenterConstant := by linarith [q.recenterConstant_ge_four]
-    obtain ⟨Tδ, hTδ⟩ := Filter.eventually_atTop.mp
-      (hδq.eventually (ge_mem_nhds (show (0 : ℝ) < 1 / (2 * q.recenterConstant) by positivity)))
+    have hrc : 0 < q.recenterConstant :=
+      lt_of_lt_of_le (by norm_num : (0 : ℝ) < 4) q.recenterConstant_ge_four
+    obtain ⟨Tδ, hTδ⟩ := eventually_mul_le_half hrc hδq
     refine ⟨Tδ, fun n τ hτ => ?_⟩
     rw [hprc n, hpδ n]
-    have h := hTδ τ hτ
-    rw [le_div_iff₀ (by positivity)] at h
-    nlinarith
+    exact hTδ τ hτ
   have hscW : ∀ n i (hi : max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ) b,
       ((recordsK0 n i ((hwin_le n).trans hi)).static b).neck.scale =
         ((records (ind n) i).static b).neck.scale :=

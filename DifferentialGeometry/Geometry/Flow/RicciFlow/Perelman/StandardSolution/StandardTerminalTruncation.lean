@@ -35,12 +35,13 @@ private theorem intrinsic_bound_on_ambient (k : ℕ) (ell B A : ℝ)
     Real.sqrt (normSq0S g x (4 + k) (iterCov g 4 (metricRm04 g) k x)) ≤ A := by
   let U : Opens E3 := ⊤
   let q : U := ⟨x, mem_univ x⟩
-  have hh := hA U (g.restrictOpen U) q
+  let gU := g.restrictOpen U
+  have hh := hA U gU q
     (fun v => hlow x v)
     (fun j hj => (metricDerivNorm_restrictOpen g DifferentialGeometry.PDE.RicciFlow.StandardCap.metric
       DifferentialGeometry.PDE.RicciFlow.StandardCap.metric U j q).le.trans (hb j hj x))
   have he := normSq_iterCov_metricRm04_of_metric_isometry_on_open
-    (g.restrictOpen U) g (⊤ : Opens U) (Subtype.val : U → E3)
+    gU g (⊤ : Opens U) (Subtype.val : U → E3)
     (contMDiff_subtype_val.contMDiffOn)
     (fun y _ v w => by
       rw [mfderiv_subtype_val_apply, mfderiv_subtype_val_apply]
@@ -124,20 +125,17 @@ theorem standard_uniform_terminal_truncation_jets :
     exact hh.trans ((mul_le_mul_of_nonneg_left hTα (hL j)).trans
       (Finset.single_le_sum (s := Finset.range (N + 1)) (a := j) (f := fun i => L i * α)
         (fun i _ => mul_nonneg (hL i) hα.le) (Finset.mem_range.mpr (by omega))))
-  refine ⟨G, hEq, hzero, hc, he, hCov, hLip, hj, hpde, hgram, hclosed, ?_, ?_⟩
-  · intro R hR
-    exact ⟨metricTruncation_complete (G T) R hR Λ⁻¹
+  exact ⟨G, hEq, hzero, hc, he, hCov, hLip, hj, hpde, hgram, hclosed,
+    fun R hR => ⟨metricTruncation_complete (G T) R hR Λ⁻¹
         (inv_pos.mpr (zero_lt_one.trans_le hΛ)) hlower,
       htruncLower R hR,
       fun _ hx v w => metricTruncation_inner_core (G T) R hR hx v w,
-      fun _ hx v w => metricTruncation_inner_end (G T) R hR hx v w⟩
-  · intro R hR hlarge
-    have hb (N j : ℕ) (hjN : j ≤ N) (x : E3) :
-        metricDerivNorm j (metricTruncation (G T) R hR)
-          DifferentialGeometry.PDE.RicciFlow.StandardCap.metric DifferentialGeometry.PDE.RicciFlow.StandardCap.metric x ≤ D N :=
-      hκbound N (G T) R hR hlarge (Q N) (hQ N) (hinput N) j hjN x
-    refine ⟨hb, ?_⟩
-    intro k x
-    exact intrinsic_bound_on_ambient k ell (D (k + 2)) (A k) (hAbound k)
-      (metricTruncation (G T) R hR) (htruncLower R hR) (hb (k + 2)) x
+      fun _ hx v w => metricTruncation_inner_end (G T) R hR hx v w⟩,
+    fun R hR hlarge => by
+      have hb (N j : ℕ) (hjN : j ≤ N) (x : E3) :
+          metricDerivNorm j (metricTruncation (G T) R hR)
+            DifferentialGeometry.PDE.RicciFlow.StandardCap.metric DifferentialGeometry.PDE.RicciFlow.StandardCap.metric x ≤ D N :=
+        hκbound N (G T) R hR hlarge (Q N) (hQ N) (hinput N) j hjN x
+      exact ⟨hb, fun k x => intrinsic_bound_on_ambient k ell (D (k + 2)) (A k) (hAbound k)
+        (metricTruncation (G T) R hR) (htruncLower R hR) (hb (k + 2)) x⟩⟩
 end DifferentialGeometry.PDE.RicciFlow

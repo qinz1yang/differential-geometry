@@ -311,21 +311,27 @@ private theorem sphereCapPatch_orientation_compatible (a b : B.SphereCapPatchInd
       (carrierSurgeryPatchTangentEquiv (B.sphereCapOrientationTransition a b) hp)
       ((B.sphereCapPatchOrientation a).orientation p) =
         (B.sphereCapPatchOrientation b).orientation (B.sphereCapOrientationTransition a b p) := by
+  revert p hp
   cases a with
   | inl x =>
     cases b with
     | inl y =>
-      exact sphereCapTransition_identity (B.sphereCapOrientationTransition (.inl x) (.inl y))
+      intro p hp
+      exact sphereCapTransition_identity (I := C.model) (M := B.sphereCapCoreOpen)
+        (B.sphereCapOrientationTransition (.inl x) (.inl y))
         (C.orientation.restrictOpen B.sphereCapCoreOpen)
         (fun q hq => B.sphereCapCoreCoreTransition_apply x y q hq) hp
     | inr b =>
       cases b with
       | inl j =>
+        intro p hp
         have h : p ∈ (∅ : Set B.sphereCapCoreOpen) :=
           B.sphereCapCoreBallTransition_empty x j ▸ hp
         exact h.elim
       | inr j =>
-        exact sphereCapTransition_reverse
+        intro p hp
+        exact sphereCapTransition_reverse (I := C.model) (J := sphereSignedCollarModel)
+          (M := B.sphereCapCoreOpen) (N := ClosureSphere.{u} × ℝ)
           (B.sphereCapOrientationTransition (.inl x) (.inr (.inr j)))
           (B.sphereCapOrientationTransition (.inr (.inr j)) (.inl x))
           (B.sphereCapPatchOrientation (.inl x)) (B.sphereCapPatchOrientation (.inr (.inr j)))
@@ -336,15 +342,18 @@ private theorem sphereCapPatch_orientation_compatible (a b : B.SphereCapPatchInd
     | inl i =>
       cases b with
       | inl x =>
+        intro p hp
         have h : p ∈ (∅ : Set (ULift.{u} sphereCapBallOpen)) :=
           B.sphereCapBallCoreTransition_empty i x ▸ hp
         exact h.elim
       | inr b =>
         cases b with
         | inl j =>
+          intro p hp
           by_cases hij : i = j
           · subst j
-            exact sphereCapTransition_identity
+            exact sphereCapTransition_identity (I := 𝓡∂ 3)
+              (M := ULift.{u} sphereCapBallOpen)
               (B.sphereCapOrientationTransition (.inr (.inl i)) (.inr (.inl i)))
               (B.sphereCapPatchOrientation (.inr (.inl i)))
               (fun q hq => (B.sphereCapPatch (.inr (.inl i))).left_inv hq.1) hp
@@ -352,9 +361,11 @@ private theorem sphereCapPatch_orientation_compatible (a b : B.SphereCapPatchInd
               B.sphereCapBallBallTransition_empty i j hij ▸ hp
             exact h.elim
         | inr j =>
+          intro p hp
           have hij := B.sphereCapBallSignedTransition_index i j hp
           subst j
-          exact sphereCapTransition_reverse
+          exact sphereCapTransition_reverse (I := 𝓡∂ 3) (J := sphereSignedCollarModel)
+            (M := ULift.{u} sphereCapBallOpen) (N := ClosureSphere.{u} × ℝ)
             (B.sphereCapOrientationTransition (.inr (.inl i)) (.inr (.inr i)))
             (B.sphereCapOrientationTransition (.inr (.inr i)) (.inr (.inl i)))
             (B.sphereCapPatchOrientation (.inr (.inl i)))
@@ -363,17 +374,22 @@ private theorem sphereCapPatch_orientation_compatible (a b : B.SphereCapPatchInd
             (fun q hq => B.sphereCapSignedBall_orientation i hq) hp
     | inr i =>
       cases b with
-      | inl x => exact B.sphereCapSignedCore_orientation x i hp
+      | inl x =>
+        intro p hp
+        exact B.sphereCapSignedCore_orientation x i hp
       | inr b =>
         cases b with
         | inl j =>
+          intro p hp
           have hij := B.sphereCapSignedBallTransition_index i j hp
           subst j
           exact B.sphereCapSignedBall_orientation i hp
         | inr j =>
+          intro p hp
           by_cases hij : i = j
           · subst j
-            exact sphereCapTransition_identity
+            exact sphereCapTransition_identity (I := sphereSignedCollarModel)
+              (M := ClosureSphere.{u} × ℝ)
               (B.sphereCapOrientationTransition (.inr (.inr i)) (.inr (.inr i)))
               (B.sphereCapPatchOrientation (.inr (.inr i)))
               (fun q hq => (B.sphereCapSignedSeam i).left_inv hq.1) hp

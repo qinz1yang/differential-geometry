@@ -107,7 +107,7 @@ theorem exists_historical_footprint_flow_limit
       ∀ x ∈ riemannianClosedBallOf (g₀ n) (p n) (a/2), curvDerivNorm m (g₀ n) x ≤ C := by
     intro m
     obtain ⟨C,hC,hb⟩ := hflowJets m
-    exact ⟨C,hC,fun n => hb n 0 ⟨by linarith,le_rfl⟩⟩
+    exact ⟨C,hC,fun n => hb n 0 ⟨by linarith only [hθ],le_rfl⟩⟩
   classical
   let K := fun n => (N n).chart ''
     {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}
@@ -123,54 +123,54 @@ theorem exists_historical_footprint_flow_limit
   have hcompleteX : SeqMetricComplete X := ⟨fun n => (hcomplete n).complete⟩
   have hconn : ∀ n, ConnectedSpace (X.obj n).M := by
     intro n
-    exact (N n).connectedSpace_historical_footprint (hprecision n) a (by linarith) hfit (htrace n)
+    exact (N n).connectedSpace_historical_footprint (hprecision n) a (by linarith only [ha]) hfit (htrace n)
   have hjetsX : ∀ m : ℕ, ∃ C : ℝ, 0 ≤ C ∧
       ∀ᶠ n in Filter.atTop, HasLocalCurvDerivBound (X.obj n) (X.obj n).basepoint (a/8) m C := by
     intro m
     obtain ⟨C,hC,hbound⟩ := hderiv m
     refine ⟨C,hC,Filter.Eventually.of_forall fun n x hx => ?_⟩
     have hx' : x ∈ riemannianClosedBallOf (g₀ n) (p n) (a/8) := by
-      rw [← hclosed n (a/8) (by linarith) (by linarith)]
+      rw [← hclosed n (a/8) (by linarith only [ha]) (by linarith only [ha])]
       exact hx
     have hx2 : x ∈ riemannianClosedBallOf (g₀ n) (p n) (2*a) :=
-      hx'.trans (ENNReal.ofReal_le_ofReal (by linarith))
+      hx'.trans (ENNReal.ofReal_le_ofReal (by linarith only [ha]))
     change curvDerivNorm m (g' n) x ≤ C
     rw [hjets n m x (hKU n hx2)]
-    exact hbound n x (hx'.trans (ENNReal.ofReal_le_ofReal (by linarith)))
+    exact hbound n x (hx'.trans (ENNReal.ofReal_le_ofReal (by linarith only [ha])))
   have hinjX : ∀ᶠ n in Filter.atTop, ∀ x : (X.obj n).M,
       riemannianEDistOf (X.obj n).metric (X.obj n).basepoint x ≤ ENNReal.ofReal (a/16) →
         HasInjRadiusAt (X.obj n) x η := by
     refine Filter.Eventually.of_forall fun n x hx => ?_
     exact hasInjRadiusAt_of_expMap_injOn (X.obj n) x hη
-      (hinj n x (hx.trans (ENNReal.ofReal_le_ofReal (by linarith))))
+      (hinj n x (hx.trans (ENNReal.ofReal_le_ofReal (by linarith only [ha]))))
   have hagree : ∀ᶠ n in Filter.atTop, ∀ x ∈ riemannianBallOf
       (X.obj n).metric (X.obj n).basepoint (a/8), (g₀ n).inner x = (X.obj n).metric.inner x := by
     refine Filter.Eventually.of_forall fun n x hx => ?_
     have hx' : x ∈ riemannianClosedBallOf (g₀ n) (p n) (a/8) := by
-      rw [← hclosed n (a/8) (by linarith) (by linarith)]
+      rw [← hclosed n (a/8) (by linarith only [ha]) (by linarith only [ha])]
       exact le_of_lt (show riemannianEDistOf (g' n) (p n) x < ENNReal.ofReal (a/8) from hx)
-    exact (heq n x (hKU n (hx'.trans (ENNReal.ofReal_le_ofReal (by linarith))))).symm
+    exact (heq n x (hKU n (hx'.trans (ENNReal.ofReal_le_ofReal (by linarith only [ha]))))).symm
   have hslab : Icc (-(θ/4)) 0 ⊆
       (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)).carrier := by
     intro t ht
-    exact ⟨by linarith [ht.1],ht.2⟩
+    exact ⟨by linarith only [hθ, ht.1],ht.2⟩
   have hregular : Ico (-(θ/4)) 0 ⊆
       (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)).regular := by
     intro t ht
-    exact ⟨by linarith [ht.1],ht.2⟩
+    exact ⟨by linarith only [hθ, ht.1],ht.2⟩
   apply exists_local_flow_limit_of_local_metric_agreement X
     (fun n => (S n : SolutionOn (I := ThreeModel) (M := (X.obj n).M) _)) hS hcompleteX hconn
-    (by linarith : 0 ≤ a/16) (by linarith : a/16 < a/8) hη
-    (by linarith : -(θ/4) < 0) hslab hregular hjetsX hinjX hagree
+    (by linarith only [ha] : 0 ≤ a/16) (by linarith only [ha] : a/16 < a/8) hη
+    (by linarith only [hθ] : -(θ/4) < 0) hslab hregular hjetsX hinjX hagree
   · intro n
-    exact hclosed n (a/16) (by linarith) (by linarith)
+    exact hclosed n (a/16) (by linarith only [ha]) (by linarith only [ha])
   · intro n x hx
-    rw [← hclosed n (a/8) (by linarith) (by linarith)]
+    rw [← hclosed n (a/8) (by linarith only [ha]) (by linarith only [ha])]
     exact le_of_lt (show riemannianEDistOf (g' n) (p n) x < ENNReal.ofReal (a/8) from hx)
   · intro m
     obtain ⟨C,hC,hb⟩ := hflowJets m
     refine ⟨C,hC,Filter.Eventually.of_forall fun n t ht x hx => ?_⟩
-    exact hb n t ⟨by linarith [ht.1],ht.2⟩ x
-      (hx.trans (ENNReal.ofReal_le_ofReal (by linarith)))
+    exact hb n t ⟨by linarith only [hθ, ht.1],ht.2⟩ x
+      (hx.trans (ENNReal.ofReal_le_ofReal (by linarith only [ha])))
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

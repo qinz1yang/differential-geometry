@@ -276,32 +276,24 @@ private theorem exists_prepared_spatial_chain_with_quality_and_native_certificat
     cases n with
     | zero => exact hbaseQuality
     | succ n =>
-      obtain ⟨_, _, hPrepared, hShift, _, hStage, hMetric, _, _, _, _⟩ := hRetained n
-      exact reserve_quality_of_same_prepared_class hStage.symm hMetric.symm
-        (congrArg (fun s => (3 : ℝ) ^ (n + 1) - s) hShift).symm
-        hPrepared.symm (hFutureQuality n)
+      exact reserve_quality_of_same_prepared_class
+        (hRetained n).2.2.2.2.2.1.symm (hRetained n).2.2.2.2.2.2.1.symm
+        (congrArg (fun s => (3 : ℝ) ^ (n + 1) - s) (hRetained n).2.2.2.1).symm
+        (hRetained n).2.2.1.symm (hFutureQuality n)
   have hAllFit : ∀ n, (S.state n).radius * Real.sqrt (S.state n).prepared.Qall ≤
       100 * cMax := by
     intro n
     cases n with
     | zero => exact hbaseFit
-    | succ n =>
-      obtain ⟨_, _, _, _, _, _, _, _, _, hFit, _⟩ := hRetained n
-      exact hFit
-  refine ⟨S, future, r, hFutureQuality, hAllQuality, rfl, hAllFit,
-    fun n => (chain n).2, ?_, ?_, ?_, ?_⟩
-  · intro n
-    obtain ⟨hr, hRadius, hPrepared, hShift, hOffset, hStage, hMetric, _, _, _, _⟩ := hRetained n
-    exact ⟨hr, hRadius, hPrepared, hShift, hOffset, hStage, hMetric⟩
-  · intro n
-    obtain ⟨_, _, _, _, _, _, _, hQuarter, _, _, _⟩ := hRetained n
-    exact hQuarter
-  · intro n
-    obtain ⟨_, _, _, _, _, _, _, _, hRequest, _, _⟩ := hRetained n
-    exact hRequest
-  · refine ⟨fun n => ?_⟩
-    obtain ⟨_, _, _, _, _, _, _, _, _, _, hW⟩ := hRetained n
-    exact Classical.choice hW
+    | succ n => exact (hRetained n).2.2.2.2.2.2.2.2.2.1
+  exact ⟨S, future, r, hFutureQuality, hAllQuality, rfl, hAllFit,
+    fun n => (chain n).2,
+    fun n => ⟨(hRetained n).1, (hRetained n).2.1, (hRetained n).2.2.1,
+      (hRetained n).2.2.2.1, (hRetained n).2.2.2.2.1,
+      (hRetained n).2.2.2.2.2.1, (hRetained n).2.2.2.2.2.2.1⟩,
+    fun n => (hRetained n).2.2.2.2.2.2.2.1,
+    fun n => (hRetained n).2.2.2.2.2.2.2.2.1,
+    ⟨fun n => Classical.choice (hRetained n).2.2.2.2.2.2.2.2.2.2⟩⟩
 
 /-- Retain all states of this same chain from the supplied base quality. -/
 private theorem exists_prepared_spatial_chain_with_quality_and_native_certificate_and_small_test_margin_with_reserve_quality

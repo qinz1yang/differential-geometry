@@ -155,7 +155,7 @@ theorem curvDerivNorm_historical_localPullback_le_of_backwardPointTrace
   let B := 4 * Real.sqrt 3 * A * (1 + Phi 4 + Phi 0)
   have hQpos : 0 < Q := zero_lt_one.trans_le hQ
   have hApos : 0 < A := zero_lt_one.trans_le hA
-  have hAQ : 1 ≤ A * Q := by nlinarith
+  have hAQ : 1 ≤ A * Q := by nlinarith only [hA, hQ]
   have hAQpos : 0 < A * Q := mul_pos hApos hQpos
   have hB : 0 < B := by dsimp only [B]; positivity [hPhi.pos 4, hPhi.pos 0]
   have hcs : s - θ / Q ≤ s := sub_le_self _ (div_nonneg hθ.le hQpos.le)
@@ -177,13 +177,13 @@ theorem curvDerivNorm_historical_localPullback_le_of_backwardPointTrace
     have hfour := hPhi.rescale_le hAQ 4
     change (A * Q)⁻¹ * Phi ((A * Q) * 4) ≤ Phi 4 at hfour
     have hfour' := (inv_mul_le_iff₀ hAQpos).mp hfour
-    have hzero : Phi 0 ≤ (A * Q) * Phi 0 := by nlinarith [hPhi.pos 0]
+    have hzero : Phi 0 ≤ (A * Q) * Phi 0 := by nlinarith only [hPhi.pos 0, hAQ]
     have hin : A * Q + Phi (4 * (A * Q)) + Phi 0 ≤ (A * Q) * (1 + Phi 4 + Phi 0) := by
       rw [mul_comm (A * Q) 4] at hfour'
-      nlinarith
+      nlinarith only [hfour', hzero]
     have hh := mul_le_mul_of_nonneg_left hin (by positivity : 0 ≤ 4 * Real.sqrt 3)
     dsimp only [B]
-    nlinarith
+    nlinarith only [hh]
   have hcurv : ∀ t ∈ Icc (s - θ / Q) s,
       ∀ y : H.backwardSurvivorIncomingFootprint first last hle G K,
         f y ∈ riemannianClosedBallOf L.metric (f (Ψ z)) (r / Real.sqrt Q) → curvDerivNormSq 0 (T.base.metric t) y ≤ (B * Q) ^ 2 := by
@@ -201,9 +201,9 @@ theorem curvDerivNorm_historical_localPullback_le_of_backwardPointTrace
     simp only [neg_div, zero_div] at hlo hhi
     constructor
     · have hhalf : θ / 2 / Q ≤ θ / Q :=
-        div_le_div_of_nonneg_right (by linarith : θ / 2 ≤ θ) hQpos.le
-      linarith
-    · linarith
+        div_le_div_of_nonneg_right (by linarith only [hθ] : θ / 2 ≤ θ) hQpos.le
+      linarith only [hc, hlo, hhalf]
+    · linarith only [hhi]
   have hpull := H.localPullMetric_backwardSurvivorIncomingFootprint_eq
     (first := first) (last := last) (hle := hle) (G := G) (L := L)
     K K gflow gBound hslabs hBoundSlabs hlast hBoundLast Ψ Ψ hΨ hΨ rfl hclock

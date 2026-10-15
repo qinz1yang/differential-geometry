@@ -99,10 +99,11 @@ theorem exists_sourced_boundaryEarlyData_BQ2 (K : ℕ) :
   obtain ⟨hN, hP, hPs, hPz, hL, hΞ, hΞr, hC⟩ := closedEarlyDataV3_fields_VAL3 K
   refine ⟨δS, hδS, fun δ hδ hle => ?_⟩
   exact
-    { N_ge := hN, P_ge := hP, P_ge_sgp := hPs, P_ge_zero := hPz, L₀_ge := hL, Ξ_cfs15 := hΞ
-      Ξ_range := hΞr
-      lc18_le := fun _ _ _ => le_rfl
-      I₁_eq := fun _ _ _ => rfl
+    { toPartialBoundaryThresholdValidityV2_BQ :=
+        { N_ge := hN, P_ge := hP, P_ge_sgp := hPs, P_ge_zero := hPz, L₀_ge := hL, Ξ_cfs15 := hΞ
+          Ξ_range := hΞr
+          lc18_le := fun _ _ _ => le_rfl
+          I₁_eq := fun _ _ _ => rfl }
       C_ge := hC
       C₀_eq := rfl
       bsa01_volume := fun W g K' δ' hK hδ0 hδ' B i p hp r hr =>

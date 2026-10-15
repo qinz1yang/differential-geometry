@@ -215,14 +215,15 @@ theorem exists_finite_soul_tube_bundle_data_dim_three [NoncompactSpace M] [Conne
         (∀ z : TotalSpace F V, g.inner (ι z).proj (ι z).snd (ι z).snd = ‖z.2‖ ^ 2) ∧
         (∀ z, ι z ∈ normalSetFinite g S) ∧
         (∀ v ∈ normalSetFinite g S, ∃ z, ι z = v) := by
-    intro d hS hd3' EB _ _ _ hEB B _ _ _ _ _ b hb hbinj hbS hbinv
-    obtain ⟨F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, ι, hdimEF, hι, hιb, hιlin, hιnorm, hιν,
-        hιonto⟩ := exists_soul_bundle_data_of_base hr2 g hS (by rw [hdim]; exact hd3') hEB b hb
-          hbS hbinv
-    exact ⟨S, ε, ψ, EB, inferInstance, inferInstance, inferInstance, B, inferInstance,
-      inferInstance, inferInstance, inferInstance, F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7,
-      b, ι, hdimEF.trans hdim, hSc, hSne, hout, hε, hψs, hψ, hψexp, hdS, hbinj, hbS, hbinv, hι,
-      hιb, hιlin, hιnorm, hιν, hιonto⟩
+    as_aux_lemma =>
+      intro d hS hd3' EB _ _ _ hEB B _ _ _ _ _ b hb hbinj hbS hbinv
+      obtain ⟨F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, ι, hdimEF, hι, hιb, hιlin, hιnorm, hιν,
+          hιonto⟩ := exists_soul_bundle_data_of_base hr2 g hS (by rw [hdim]; exact hd3') hEB b hb
+            hbS hbinv
+      exact ⟨S, ε, ψ, EB, inferInstance, inferInstance, inferInstance, B, inferInstance,
+        inferInstance, inferInstance, inferInstance, F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7,
+        b, ι, hdimEF.trans hdim, hSc, hSne, hout, hε, hψs, hψ, hψexp, hdS, hbinj, hbS, hbinv, hι,
+        hιb, hιlin, hιnorm, hιν, hιonto⟩
   -- the case split on the soul dimension
   set d := maxSliceDimOfOrder I (r : ℕ∞ω) S with hddef
   have hd : d < 3 := hdim ▸ hd3

@@ -409,10 +409,11 @@ theorem hgapJ8_loc_of_producers_P6KT2c_CH2 {P : OrientedThreeStage.{u}} {g : P.M
   have hpos : (∀ n : ℕ, 0 < Cb Ctime₀ n ∧ Cb Ctime₀ n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
       (∀ n, 0 < ζ Ctime₀ n) ∧ (∀ n, 0 < δ₀ Ctime₀ n) ∧ 0 < a₀ :=
     ⟨fun n => hCb _ n, fun n => hζ _ n, fun n => hδ₀ _ n, ha₀⟩
-  have hT₀' : ∀ n, Classical.choose (diagonalPack_nom_CXKN (H := F.tower.history) records
+  let pack := diagonalPack_nom_CXKN (H := F.tower.history) records
       (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n) (fun n => ζ Ctime₀ n)
       (fun n => δ₀ Ctime₀ n) (fun n => m₀ Ctime₀ n) hpos.1 hpos.2.1 hpos.2.2.1 hpos.2.2.2
-      (fun _ => 0) hP5L hδq hanti) n ≤ T₀ n := fun n => by
+      (fun _ => 0) hP5L hδq hanti
+  have hT₀' : ∀ n, Classical.choose pack n ≤ T₀ n := fun n => by
     have h := hT₀ n
     unfold lateThrJ8_P6WR2 at h
     simp only [eq_true hpos, dite_true] at h
@@ -424,13 +425,14 @@ theorem hgapJ8_loc_of_producers_P6KT2c_CH2 {P : OrientedThreeStage.{u}} {g : P.M
     h1 hsm hlate seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii
     hRρ hroom hball hdistσ hev hlt
   obtain ⟨p, recordsK0, hcan, hδ, hacc, hrad, hord, hJ7b, hJ8, hpδ, hprc, hnom⟩ :=
-    Classical.choose_spec (diagonalPack_nom_CXKN (H := F.tower.history) records
-      (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n) (fun n => ζ Ctime₀ n)
-      (fun n => δ₀ Ctime₀ n) (fun n => m₀ Ctime₀ n) hpos.1 hpos.2.1 hpos.2.2.1 hpos.2.2.2
-      (fun _ => 0) hP5L hδq hanti) T₀ hT₀' ind
+    Classical.choose_spec pack T₀ hT₀' ind
   have hwin_le : ∀ n, T₀ n ≤ max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) := fun n => le_max_left _ _
+  let recordsKW : ∀ n (i : Fin (Ho n).eventCount),
+      max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ →
+        GeometricCutoffRecord (Ho n).toHistory i (p n) :=
+    fun n i hi => recordsK0 n i ((hwin_le n).trans hi)
   have hcanW : ∀ n i (hi : max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ) b,
-      ((recordsK0 n i ((hwin_le n).trans hi)).static b).hasCanonicalWindow :=
+      ((recordsKW n i hi).static b).hasCanonicalWindow :=
     fun n i hi b => hcan n i ((hwin_le n).trans hi) b
   have hδW : ∀ n (i : Fin (Ho n).eventCount),
       max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ →
@@ -438,28 +440,28 @@ theorem hgapJ8_loc_of_producers_P6KT2c_CH2 {P : OrientedThreeStage.{u}} {g : P.M
     fun n i hi => hδ n i ((hwin_le n).trans hi)
   have hJ7bW : ∀ n i (hi : max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ) b,
       max (0 : ℝ) 1 ≤
-        Cb Ctime₀ n * ((recordsK0 n i ((hwin_le n).trans hi)).static b).neck.scale :=
+        Cb Ctime₀ n * ((recordsKW n i hi).static b).neck.scale :=
     fun n i hi b => hJ7b n i ((hwin_le n).trans hi) b
   have hJ8W : ∀ n i (hi : max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ) b,
-      1 ≤ a₀ * ((recordsK0 n i ((hwin_le n).trans hi)).static b).neck.scale :=
+      1 ≤ a₀ * ((recordsKW n i hi).static b).neck.scale :=
     fun n i hi b => hJ8 n i ((hwin_le n).trans hi) b
   have hJ12 : ∃ Tδ : ℝ, ∀ (n : ℕ) (τ : ℝ), Tδ ≤ τ →
       (p n).recenterConstant * (p n).delta τ ≤ 1 / 2 := by
-    have hrc : 0 < q.recenterConstant := by linarith [q.recenterConstant_ge_four]
+    have hrc : 0 < q.recenterConstant := by linarith only [q.recenterConstant_ge_four]
     obtain ⟨Tδ, hTδ⟩ := Filter.eventually_atTop.mp
       (hδq.eventually (ge_mem_nhds (show (0 : ℝ) < 1 / (2 * q.recenterConstant) by positivity)))
     refine ⟨Tδ, fun n τ hτ => ?_⟩
     rw [hprc n, hpδ n]
     have h := hTδ τ hτ
     rw [le_div_iff₀ (by positivity)] at h
-    nlinarith
-  obtain ⟨hJ6, hJ7⟩ := hK p (fun n i hi => recordsK0 n i ((hwin_le n).trans hi)) hcanW
+    nlinarith only [h]
+  obtain ⟨hJ6, hJ7⟩ := hK p recordsKW hcanW
     hδW hacc hrad hord hJ7bW hJ8W
   -- J13 `hsmO`：KNOM 同一 witness 的 nominal 识别（`hnom`）+ S9 `hrcs`（参考族 = `records`）
   have hJ13 : ∀ ε : ℝ, 0 < ε → ∃ T : ℝ, 0 < T ∧ ∀ τ : ℝ, T ≤ τ → ∀ n (i : Fin (Ho n).eventCount),
       (Ho n).time i.succ ∈ Icc (τ / 2) τ →
       ∀ (hi : max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ) h,
-        (recordsK0 n i ((hwin_le n).trans hi)).nominalRadius h ≤ ε * q.neckRadius τ := by
+        (recordsKW n i hi).nominalRadius h ≤ ε * q.neckRadius τ := by
     intro ε' hε'
     obtain ⟨T, hT, hsm⟩ := hrcs ε' hε'
     refine ⟨T, hT, fun τ hτ n i hit hi h => ?_⟩
@@ -467,14 +469,14 @@ theorem hgapJ8_loc_of_producers_P6KT2c_CH2 {P : OrientedThreeStage.{u}} {g : P.M
     exact hsm τ hτ (ind n) i hit h
   have hJ11' := hJ11 A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
-    hball hdistσ hev hlt p (fun n i hi => recordsK0 n i ((hwin_le n).trans hi)) hcanW hδW hacc
+    hball hdistσ hev hlt p recordsKW hcanW hδW hacc
     hrad hord hJ7bW hJ8W hJ6 hJ12 hJ13
   have hJ15' := hJ15 A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
-    hball hdistσ hev hlt p (fun n i hi => recordsK0 n i ((hwin_le n).trans hi)) hcanW hδW hacc
+    hball hdistσ hev hlt p recordsKW hcanW hδW hacc
     hrad hord hJ7bW hJ8W hJ6 hJ12 hJ13
   refine ⟨p, fun _ => q, fun n => max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹,
-    fun n i hi => recordsK0 n i ((hwin_le n).trans hi), a₀, ⟨fun n i => records (ind n) i⟩, ha₀,
+    recordsKW, a₀, ⟨fun n i => records (ind n) i⟩, ha₀,
     fun n x => hHI (ind n) x, hcanW, hδW, hacc, hrad, hord, hJ6, hJ7, hJ8W,
     GC.LongTime.Ch11.hslabKT_of_supply_P6KT2 hTD le_rfl hanti (fun t ht => q.neckRadius_pos t ht)
       ind _ (fun n => (Tno n : ℝ)) (fun _ => le_max_right _ _),

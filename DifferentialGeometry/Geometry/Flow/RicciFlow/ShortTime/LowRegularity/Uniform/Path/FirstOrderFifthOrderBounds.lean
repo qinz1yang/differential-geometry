@@ -269,7 +269,7 @@ theorem low1_path_h3
         q ^ 2 + Cw * y ^ 2 := by
     rw [Finset.sum_range_succ]
     dsimp only [Cw]
-    nlinarith [hTlowSq, hTtop]
+    nlinarith only [hTlowSq, hTtop]
   have hWjet : ∑ j ∈ Finset.range 4,
       ‖iteratedCovGrad (I := I) g 0 3 j W‖ ^ 2 ≤
         q ^ 2 + Cw * y ^ 2 := by
@@ -350,7 +350,7 @@ theorem low1_path_h3
           (Finset.range_mono (by omega))
         intro j _ _
         exact sq_nonneg _
-      linarith [hisub.trans hTjet5]
+      linarith only [hisub.trans hTjet5]
     calc
       _ ≤ ∑ i ∈ Finset.range 4,
           Kc i * (1 + q ^ 2 + Cw * y ^ 2) := Finset.sum_le_sum hterm
@@ -408,7 +408,8 @@ theorem low1_path_h3
       rw [show (2 * (Real.sqrt K0 * q + Real.sqrt K1 * P)) ^ 2 =
         4 * (K0 * q ^ 2 + K1 * P ^ 2 +
           2 * Real.sqrt K0 * Real.sqrt K1 * q * P) by
-        nlinarith only [Real.sq_sqrt hK0, Real.sq_sqrt hK1]]
+        simp only [mul_pow, add_sq, Real.sq_sqrt hK0, Real.sq_sqrt hK1]
+        ring]
       have hcross : 0 ≤ 2 * Real.sqrt K0 * Real.sqrt K1 * q * P :=
         mul_nonneg
           (mul_nonneg

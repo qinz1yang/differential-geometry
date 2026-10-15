@@ -76,6 +76,25 @@ theorem backwardForwardErrorJet_hasDerivWithinAt
     smul_apply, smul_eq_mul, Pi.add_def] using hmain.add herr
 
 
+private theorem bufferedJetNorm_smul_add_bound (epsilon : ℝ)
+    (gCov gNorm : SmoothRiemannianMetric SpatialNeckCylinderModel (spatialNeckBuffer epsilon))
+    (A B : Tensor0SField (I := SpatialNeckCylinderModel)
+      (M := spatialNeckBuffer epsilon) (n := ∞) 2)
+    (a : ℕ) (x : spatialNeckBuffer epsilon) (k C D : ℝ)
+    (hA : tensor02CovDerivNormWith a A gCov gNorm x ≤ C)
+    (hB : tensor02CovDerivNormWith a B gCov gNorm x ≤ D) :
+    tensor02CovDerivNormWith a (k • A + B) gCov gNorm x ≤ |k| * C + D := by
+  calc
+    _ ≤ tensor02CovDerivNormWith a (k • A) gCov gNorm x +
+        tensor02CovDerivNormWith a B gCov gNorm x :=
+      bufferedJetNorm_add_le epsilon gCov gNorm (k • A) B a x
+    _ = |k| * tensor02CovDerivNormWith a A gCov gNorm x +
+        tensor02CovDerivNormWith a B gCov gNorm x := by
+      rw [tensor02CovDerivNormWith_smul]
+    _ ≤ |k| * C + D :=
+      add_le_add (mul_le_mul_of_nonneg_left hA (abs_nonneg k)) hB
+
+
 theorem backwardForwardErrorJet_covNorm_le
     (epsilon c : ℝ) (hc : (1 : ℝ) / 2 ≤ c)
     (J : ℕ → ℝ → Tensor0SField (I := SpatialNeckCylinderModel)
@@ -91,11 +110,11 @@ theorem backwardForwardErrorJet_covNorm_le
   have hmodel := cylinderTimeErrorJet_covNorm_le epsilon c s hs q a x
   have hreference := strongNeckBackground_backward_forward_covNorm_le epsilon
     (1 - s / c) s (backwardForward_time_mapsTo hc hs) hs (J q (1 - s / c)) a x
-  have hsum := bufferedJetNorm_add_le epsilon (strongNeckBackgroundMetric epsilon s)
-    (strongNeckBackgroundMetric epsilon s) ((c * (-c⁻¹) ^ q) • J q (1 - s / c))
-    (cylinderTimeErrorJet epsilon c q s) a x
-  rw [tensor02CovDerivNormWith_smul] at hsum
-  have hscale := mul_le_mul_of_nonneg_left hreference (abs_nonneg (c * (-c⁻¹) ^ q))
-  exact hsum.trans ((add_le_add hscale hmodel).trans_eq (by ring))
+  have hsum := bufferedJetNorm_smul_add_bound epsilon (strongNeckBackgroundMetric epsilon s)
+    (strongNeckBackgroundMetric epsilon s) (J q (1 - s / c))
+    (cylinderTimeErrorJet epsilon c q s) a x (c * (-c⁻¹) ^ q) _ _ hreference hmodel
+  exact hsum.trans_eq
+    (congrArg (fun r : ℝ => r + |c - 1| * (3 * Real.sqrt 3))
+      (mul_assoc _ _ _).symm)
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions

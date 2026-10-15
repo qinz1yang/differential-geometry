@@ -160,14 +160,13 @@ theorem exists_finite_model_product_metric
     exists_finite_model_exact_splitting n K hn hK hr hv A hA g hmetric p hvol hcurv hη hL hsec Φ hδ
   let := mN
   let := cN
-  refine ⟨φ, hφ, N, mN, cN, hMN, G, q, j, hprop, hRiem, ?_⟩
-  refine And.imp_right (And.imp_right (And.imp_right (And.imp_right
-    (And.imp_right (And.imp_right (And.imp_right (And.imp_right ?_))))))) hlimit
-  intro hsplit
+  obtain ⟨hconn, hGH, hpoint, hcompact, hcoeff, hdist, hcover, hsecN, hsplit⟩ := hlimit
   obtain ⟨W, m, w, hWp, hWc, hzW, e, he, hcoord, hregular⟩ := hsplit
   let := m
   obtain ⟨-, hZ, -, -, -, hΨ, hΨs, -, -⟩ := hregular
-  refine ⟨W, m, w, hWp, hWc, hzW, e, he, hcoord, hZ, hΨ, hΨs, ?_⟩
-  exact finiteLimit_productMetric K hK G hRiem e
+  exact ⟨φ, hφ, N, mN, cN, hMN, G, q, j, hprop, hRiem,
+    hconn, hGH, hpoint, hcompact, hcoeff, hdist, hcover, hsecN,
+    W, m, w, hWp, hWc, hzW, e, he, hcoord, hZ, hΨ, hΨs,
+    finiteLimit_productMetric K hK G hRiem e⟩
 
 end DifferentialGeometry.Geometry.Collapse.FiniteCategory

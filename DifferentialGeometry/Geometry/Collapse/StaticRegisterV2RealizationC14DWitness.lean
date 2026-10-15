@@ -413,7 +413,7 @@ theorem exists_closed_realization_C14D_WIT (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
         ε μ τ s b' s' σ Λ w b σs vs β ζ cap T e Lmax hc else 0
   have hthr : (0 : ℝ) < threeSplittingExclusionThreshold.{0, 0} :=
       threeSplittingExclusionThreshold_pos
-  refine ⟨{
+  let T : ClosedThresholdsV2 D := {
     Nb := U.Nb, Nb_nonneg := U.Nb_nonneg, cw := U.cw, cw_nonneg := U.cw_nonneg
     circleUp := fun st θs θe θ₂ => min (U.circleUp st θs θe θ₂) (1 / 100)
     circleUp_pos := fun st θs θe θ₂ => lt_min (U.circleUp_pos st θs θe θ₂) (by norm_num)
@@ -486,7 +486,8 @@ theorem exists_closed_realization_C14D_WIT (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
         ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w
         sp.b er.co.qs er.co.ve (closedβV3 sp.β₁ ex) er.co.ζ er.co.ε₀ sp.T₀ er.co.e₀ Lmax)
     H := fun m => (m : ℝ) + 2
-    H_tendsto := htend }, ?_, fun _ => rfl, min_le_right _ _, ?_⟩
+    H_tendsto := htend }
+  refine ⟨T, ?_, fun _ => rfl, min_le_right _ _, ?_⟩
   · exact ⟨rfl, rfl, rfl, rfl, rfl, fun _ _ _ _ => min_le_left _ _, min_le_left _ _,
       fun _ _ _ => min_le_left _ _, fun _ _ _ _ => le_max_left _ _, fun _ _ _ => min_le_left _ _,
       fun _ _ _ _ => min_le_left _ _, fun _ _ _ _ _ => min_le_left _ _,
@@ -580,12 +581,12 @@ theorem exists_closed_realization_C14D_WIT (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
       (min_le_left _ _))))).le,
     (hσlt.trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
       (min_le_right _ _))))).le⟩,
-    R.later.Λ_pos, by linarith [R.later.regScale_two],
+    R.later.Λ_pos, by linarith only [R.later.regScale_two],
     by
       have h := R.later.regScale_L
       unfold closedLongLength at h
       rw [lt_div_iff₀ (by positivity)]
-      nlinarith,
+      nlinarith only [h],
     (R.later.regScale_100.trans (by norm_num)).le,
     c14_staged_budget_FAM2b hγc0 hε8000 hroot hΛγc hτ0.le hτγc,
     R.later.lfr29_Λ.trans_eq (by norm_num), R.later.regScale_100.le⟩

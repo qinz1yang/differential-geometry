@@ -33,6 +33,20 @@ namespace GC.LongTime.Ch12
 
 universe u
 
+private theorem hB1_forget_tail_O47
+    {G X S Γ : Type*} {Φ : S → Type*}
+    {strict : S → Prop} {compat : G → Prop}
+    {maps : G → X → (f : S) → Φ f → Prop}
+    {start isometry blowup necks : G → X → Γ → Prop}
+    (h : ∃ g : G, ∃ x : X, ∃ f : S, strict f ∧ compat g ∧
+      ∃ φ : Φ f, maps g x f φ ∧
+        ∃ γ : Γ, start g x γ ∧ isometry g x γ ∧ blowup g x γ ∧ necks g x γ) :
+    ∃ g : G, ∃ x : X, ∃ f : S, strict f ∧
+      ∃ φ : Φ f, maps g x f φ ∧
+        ∃ γ : Γ, start g x γ ∧ isometry g x γ ∧ blowup g x γ := by
+  obtain ⟨g, x, f, hf, _, φ, hφ, γ, hγ0, hiso, hblow, _⟩ := h
+  exact ⟨g, x, f, hf, φ, hφ, γ, hγ0, hiso, hblow⟩
+
 /-- **B1 v2 → O38's hB1** (forgetful: the topology and `T2Space` come from the metric). -/
 theorem hB1_of_v2_O47 {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ} (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
@@ -152,10 +166,10 @@ theorem hB1_of_v2_O47 {P : OrientedThreeStage.{u}} {g : P.Metric}
             riemannianEDistOf gL (γ t₁) (γ t₂) = ENNReal.ofReal |t₁ - t₂|) ∧
           Tendsto (fun t => metricScalarAt gL (γ t)) (𝓝[<] ρ) atTop) := by
   intro A hA s y z ρ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11
-  obtain ⟨LM, mLM, cLM, iLM, sLM, gL, x₀, f, hf, -, φ, hφ, γ, hγ0, hiso, hblow, -⟩ :=
+  obtain ⟨LM, mLM, cLM, iLM, sLM, h⟩ :=
     hB1v2 A hA s y z ρ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11
-  exact ⟨LM, inferInstance, cLM, iLM, inferInstance, sLM, gL, x₀, f, hf, φ, hφ, γ, hγ0, hiso,
-    hblow⟩
+  refine ⟨LM, inferInstance, cLM, iLM, inferInstance, sLM, ?_⟩
+  exact hB1_forget_tail_O47 h
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2

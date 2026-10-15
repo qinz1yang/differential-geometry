@@ -1058,157 +1058,163 @@ theorem riemannianFiberNormSq_iteratedCovGrad_linRicciOrder0RiemannHalfCombInput
           ∑ l ∈ Finset.range (i + 1), csw l)),
     fun i => ?_, ?_⟩
   · have h1 : (0 : ℝ) ≤ 2 * C0 i + CD i + cbg i := by
-      have := hC0_nn i; have := hCD_nn i; have := hcbg_nn i; linarith
+      exact add_nonneg (add_nonneg (mul_nonneg (by norm_num) (hC0_nn i))
+        (hCD_nn i)) (hcbg_nn i)
     have h2 : (0 : ℝ) ≤ diagonalGridGrowthFactor (E := E) i *
         ((∑ n ∈ Finset.range (i + 1), (2 * C0 n + CD n + cbg n)) *
           ∑ l ∈ Finset.range (i + 1), csw l) :=
       mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) i)
         (mul_nonneg
           (Finset.sum_nonneg (fun n _ => by
-            have := hC0_nn n; have := hCD_nn n; have := hcbg_nn n; linarith))
+            exact add_nonneg (add_nonneg (mul_nonneg (by norm_num) (hC0_nn n))
+              (hCD_nn n)) (hcbg_nn n)))
           (Finset.sum_nonneg (fun l _ => hcsw_nn l)))
-    linarith
+    exact add_nonneg (mul_nonneg (by norm_num) h1) (mul_nonneg (by norm_num) h2)
   intro g₁ P htie δ hδ_le hδ0 hbound i x
-  have hb : ∀ j : ℕ, 0 ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-      ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x) :=
+  let L := linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀ g₁
+  let R₁ := ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁
+  let R₀ := ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀
+  let S := ccInputSlotSwapField (I := I) (M := M) g₀
+  let G := L + (1 / 2 : ℝ) • R₁
+  let b : ℕ → ℝ := fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
+    ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)
+  have hsec_add (n : ℕ) (A B : SmoothCcTensor g₀ 2 2) :
+      (iteratedCovGrad (I := I) g₀ 2 2 n (A + B)).toSection x =
+        (iteratedCovGrad (I := I) g₀ 2 2 n A).toSection x
+          + (iteratedCovGrad (I := I) g₀ 2 2 n B).toSection x := by
+    rw [iteratedCovGrad_add (I := I) g₀ 2 2 n A B, SmoothCcTensor.toSection_add]
+    rfl
+  have hsec_sub (n : ℕ) (A B : SmoothCcTensor g₀ 2 2) :
+      (iteratedCovGrad (I := I) g₀ 2 2 n (A - B)).toSection x =
+        (iteratedCovGrad (I := I) g₀ 2 2 n A).toSection x
+          - (iteratedCovGrad (I := I) g₀ 2 2 n B).toSection x := by
+    rw [iteratedCovGrad_sub (I := I) g₀ 2 2 n A B, SmoothCcTensor.toSection_sub]
+    rfl
+  have hsec_smul (n : ℕ) (c : ℝ) (A : SmoothCcTensor g₀ 2 2) :
+      (iteratedCovGrad (I := I) g₀ 2 2 n (c • A)).toSection x =
+        c • (iteratedCovGrad (I := I) g₀ 2 2 n A).toSection x := by
+    rw [iteratedCovGrad_smul_real (I := I) g₀ 2 2 n c A, SmoothCcTensor.toSection_smul]
+    rfl
+  have hb : ∀ j : ℕ, 0 ≤ b j :=
     fun j => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + j) x _
   rw [← pJetGridWindow_eq_tripleSum (I := I) (M := M) g₀ P x i]
+  change riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
+    ((iteratedCovGrad (I := I) g₀ 2 2 i
+      (G - ccInputSlotSymm (I := I) (M := M) g₀ G)).toSection x) ≤ _ * pJetGridWindow b i
   have hW1 : 1 ≤ pJetGridWindow
-      (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) i :=
+      b i :=
     one_le_pJetGridWindow _ hb i
   have hW_nn : 0 ≤ pJetGridWindow
-      (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) i :=
+      b i :=
     le_trans zero_le_one hW1
   have hG : ∀ n : ℕ, n ≤ i →
       riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + n) x
           ((iteratedCovGrad (I := I) g₀ 2 2 n
-            (linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀ g₁
-              + (1 / 2 : ℝ) • ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁)).toSection
+            G).toSection
             x) ≤
         (2 * C0 n + CD n + cbg n) *
-          pJetGridWindow (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) i := by
+          pJetGridWindow b i := by
     intro n hn
     have hWmono : pJetGridWindow
-        (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) n ≤
-        pJetGridWindow (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) i :=
+        b n ≤
+        pJetGridWindow b i :=
       pJetGridWindow_mono _ hb hn
     have hO0 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + n) x
         ((iteratedCovGrad (I := I) g₀ 2 2 n
-          (linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀ g₁)).toSection x) ≤
-        C0 n * pJetGridWindow (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) n := by
+          L).toSection x) ≤
+        C0 n * pJetGridWindow b n := by
       rw [pJetGridWindow_eq_tripleSum (I := I) (M := M) g₀ P x n]
       exact hC0 g₁ P htie hδ_le hδ0 hbound n x
     have hbgd : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + n) x
         ((iteratedCovGrad (I := I) g₀ 2 2 n
-          (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁
-            - ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀)).toSection x) ≤
-        CD n * pJetGridWindow (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) n := by
+          (R₁
+            - R₀)).toSection x) ≤
+        CD n * pJetGridWindow b n := by
       rw [pJetGridWindow_eq_tripleSum (I := I) (M := M) g₀ P x n]
       exact hCD g₁ P htie hδ_le hδ0 hbound n x
     have hfix : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + n) x
         ((iteratedCovGrad (I := I) g₀ 2 2 n
-          (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀)).toSection x) ≤ cbg n :=
+          R₀).toSection x) ≤ cbg n :=
       hcbg n x
     have hsec2 : (iteratedCovGrad (I := I) g₀ 2 2 n
-        (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁)).toSection x =
+        R₁).toSection x =
         (iteratedCovGrad (I := I) g₀ 2 2 n
-          (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁
-            - ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀)).toSection x
+          (R₁
+            - R₀)).toSection x
         + (iteratedCovGrad (I := I) g₀ 2 2 n
-            (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀)).toSection x := by
-      conv_lhs => rw [show ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁ =
-        (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁
-          - ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀)
-        + ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀ from by abel]
-      rw [iteratedCovGrad_add (I := I) g₀ 2 2 n _ _, SmoothCcTensor.toSection_add]
-      rfl
+            R₀).toSection x := by
+      simpa only [sub_add_cancel] using hsec_add n (R₁ - R₀) R₀
     have hV : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + n) x
         ((iteratedCovGrad (I := I) g₀ 2 2 n
-          (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁)).toSection x) ≤
-        2 * (CD n * pJetGridWindow (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0
-            (2 + j) x ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) n)
+          R₁).toSection x) ≤
+        2 * (CD n * pJetGridWindow b n)
           + 2 * cbg n := by
       rw [hsec2]
       refine le_trans (riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 2 (2 + n) x _ _) ?_
-      linarith [hbgd, hfix]
+      exact add_le_add (mul_le_mul_of_nonneg_left hbgd (by norm_num))
+        (mul_le_mul_of_nonneg_left hfix (by norm_num))
     have hsm : (iteratedCovGrad (I := I) g₀ 2 2 n
-        ((1 / 2 : ℝ) • ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁)).toSection x =
+        ((1 / 2 : ℝ) • R₁)).toSection x =
         (1 / 2 : ℝ) • ((iteratedCovGrad (I := I) g₀ 2 2 n
-          (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁)).toSection x) := by
-      rw [iteratedCovGrad_smul_real (I := I) g₀ 2 2 n (1 / 2 : ℝ)
-        (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁), SmoothCcTensor.toSection_smul]
-      rfl
+          R₁).toSection x) := by
+      exact hsec_smul n (1 / 2) R₁
     have hsecG : (iteratedCovGrad (I := I) g₀ 2 2 n
-        (linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀ g₁
-          + (1 / 2 : ℝ) • ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁)).toSection x =
+        G).toSection x =
         (iteratedCovGrad (I := I) g₀ 2 2 n
-          (linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀ g₁)).toSection x
+          L).toSection x
         + (iteratedCovGrad (I := I) g₀ 2 2 n
-            ((1 / 2 : ℝ) • ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁)).toSection x := by
-      rw [iteratedCovGrad_add (I := I) g₀ 2 2 n _ _, SmoothCcTensor.toSection_add]
-      rfl
+            ((1 / 2 : ℝ) • R₁)).toSection x := by
+      exact hsec_add n L ((1 / 2 : ℝ) • R₁)
     rw [hsecG, hsm]
     refine le_trans (riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 2 (2 + n) x _ _) ?_
     rw [riemannianFiberNormSq_smul_value (I := I) (M := M) g₀ 2 (2 + n) x (1 / 2 : ℝ) _,
       show (1 / 2 : ℝ) ^ 2 = 1 / 4 from by norm_num]
-    have e1 : C0 n * pJetGridWindow (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0
-        (2 + j) x ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) n ≤
-        C0 n * pJetGridWindow (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) i :=
+    have e1 : C0 n * pJetGridWindow b n ≤
+        C0 n * pJetGridWindow b i :=
       mul_le_mul_of_nonneg_left hWmono (hC0_nn n)
-    have e2 : CD n * pJetGridWindow (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0
-        (2 + j) x ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) n ≤
-        CD n * pJetGridWindow (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) i :=
+    have e2 : CD n * pJetGridWindow b n ≤
+        CD n * pJetGridWindow b i :=
       mul_le_mul_of_nonneg_left hWmono (hCD_nn n)
-    have e3 : cbg n ≤ cbg n * pJetGridWindow (fun j => riemannianFiberNormSq (I := I) (M := M)
-        g₀ 0 (2 + j) x ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) i :=
+    have e3 : cbg n ≤ cbg n * pJetGridWindow b i :=
       le_mul_of_one_le_right (hcbg_nn n) hW1
-    linarith [hO0, hV, e1, e2, e3]
+    have hcombine (u v c d b w z : ℝ)
+        (hu : u ≤ c * w) (hv : v ≤ 2 * (d * w) + 2 * b)
+        (hc : c * w ≤ c * z) (hd : d * w ≤ d * z) (hb : b ≤ b * z) :
+        2 * u + 2 * (1 / 4 * v) ≤ (2 * c + d + b) * z := by
+      linarith only [hu, hv, hc, hd, hb]
+    exact hcombine _ _ _ _ _ _ _ hO0 hV e1 e2 e3
   have hXb : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
       ((iteratedCovGrad (I := I) g₀ 2 2 i
         (ccOperatorFieldComp (I := I) (M := M) g₀ 2 2 2
-          (linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀ g₁
-            + (1 / 2 : ℝ) • ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁)
-          (ccInputSlotSwapField (I := I) (M := M) g₀))).toSection x) ≤
+          G
+          S)).toSection x) ≤
       diagonalGridGrowthFactor (E := E) i *
         ((∑ n ∈ Finset.range (i + 1), (2 * C0 n + CD n + cbg n)) *
           ∑ l ∈ Finset.range (i + 1), csw l) *
-        pJetGridWindow (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) i := by
+        pJetGridWindow b i := by
     refine le_trans
       (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
       (I := I) (M := M) g₀ i 2 2 2
-      (linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀ g₁
-        + (1 / 2 : ℝ) • ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁)
-      (ccInputSlotSwapField (I := I) (M := M) g₀) x) ?_
+      G
+      S x) ?_
     have hterm : ∀ n ∈ Finset.range (i + 1),
         riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + n) x
             ((iteratedCovGrad (I := I) g₀ 2 2 n
-              (linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀ g₁
-                + (1 / 2 : ℝ) • ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁)).toSection
+              G).toSection
               x) *
           ∑ l ∈ Finset.range (i + 1 - n),
             riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + l) x
               ((iteratedCovGrad (I := I) g₀ 2 2 l
-                (ccInputSlotSwapField (I := I) (M := M) g₀)).toSection x) ≤
+                S).toSection x) ≤
         ((2 * C0 n + CD n + cbg n) * ∑ l ∈ Finset.range (i + 1), csw l) *
-          pJetGridWindow (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) i := by
+          pJetGridWindow b i := by
       intro n hn
       rw [Finset.mem_range] at hn
       have h1 := hG n (by omega)
       have h2 : (∑ l ∈ Finset.range (i + 1 - n),
           riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + l) x
             ((iteratedCovGrad (I := I) g₀ 2 2 l
-              (ccInputSlotSwapField (I := I) (M := M) g₀)).toSection x)) ≤
+              S).toSection x)) ≤
           ∑ l ∈ Finset.range (i + 1), csw l := by
         refine le_trans (Finset.sum_le_sum (fun l _ => hcsw l x)) ?_
         refine Finset.sum_le_sum_of_subset_of_nonneg
@@ -1218,80 +1224,67 @@ theorem riemannianFiberNormSq_iteratedCovGrad_linRicciOrder0RiemannHalfCombInput
       have hsw_nn : 0 ≤ ∑ l ∈ Finset.range (i + 1 - n),
           riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + l) x
             ((iteratedCovGrad (I := I) g₀ 2 2 l
-              (ccInputSlotSwapField (I := I) (M := M) g₀)).toSection x) :=
+              S).toSection x) :=
         Finset.sum_nonneg (fun l _ =>
           riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 (2 + l) x _)
       have hKW_nn : 0 ≤ (2 * C0 n + CD n + cbg n) *
-          pJetGridWindow (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) i :=
-        mul_nonneg (by have := hC0_nn n; have := hCD_nn n; have := hcbg_nn n; linarith) hW_nn
+          pJetGridWindow b i :=
+        mul_nonneg (by exact add_nonneg (add_nonneg (mul_nonneg (by norm_num) (hC0_nn n))
+              (hCD_nn n)) (hcbg_nn n)) hW_nn
       calc riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + n) x
             ((iteratedCovGrad (I := I) g₀ 2 2 n
-              (linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀ g₁
-                + (1 / 2 : ℝ) • ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁)).toSection
+              G).toSection
               x) *
             ∑ l ∈ Finset.range (i + 1 - n),
               riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + l) x
                 ((iteratedCovGrad (I := I) g₀ 2 2 l
-                  (ccInputSlotSwapField (I := I) (M := M) g₀)).toSection x)
+                  S).toSection x)
           ≤ ((2 * C0 n + CD n + cbg n) *
-              pJetGridWindow (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-                ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) i) *
+              pJetGridWindow b i) *
               ∑ l ∈ Finset.range (i + 1), csw l :=
             mul_le_mul h1 h2 hsw_nn hKW_nn
         _ = ((2 * C0 n + CD n + cbg n) * ∑ l ∈ Finset.range (i + 1), csw l) *
-              pJetGridWindow (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-                ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) i := by
-            ring
+              pJetGridWindow b i := by
+            rw [mul_assoc, mul_comm (pJetGridWindow _ i) _, ← mul_assoc]
     refine le_trans (mul_le_mul_of_nonneg_left (Finset.sum_le_sum hterm)
       (operatorFieldApplicationGdiag_nonneg (E := E) i)) (le_of_eq ?_)
-    rw [← Finset.sum_mul, ← Finset.sum_mul]
-    ring
+    rw [← Finset.sum_mul, ← Finset.sum_mul, ← mul_assoc]
   rw [sub_ccInputSlotSymm_eq_half_smul_sub_ccOperatorFieldComp (I := I) (M := M) g₀
-    (linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀ g₁
-      + (1 / 2 : ℝ) • ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁)]
+    G]
   have hmain : (iteratedCovGrad (I := I) g₀ 2 2 i
-      ((1 / 2 : ℝ) • (linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀ g₁
-          + (1 / 2 : ℝ) • ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁
+      ((1 / 2 : ℝ) • (G
         - ccOperatorFieldComp (I := I) (M := M) g₀ 2 2 2
-          (linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀ g₁
-            + (1 / 2 : ℝ) • ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁)
-          (ccInputSlotSwapField (I := I) (M := M) g₀)))).toSection x =
+          G
+          S))).toSection x =
       (1 / 2 : ℝ) • ((iteratedCovGrad (I := I) g₀ 2 2 i
-        (linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀ g₁
-            + (1 / 2 : ℝ) • ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁
+        (G
           - ccOperatorFieldComp (I := I) (M := M) g₀ 2 2 2
-            (linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀ g₁
-              + (1 / 2 : ℝ) • ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁)
-            (ccInputSlotSwapField (I := I) (M := M) g₀))).toSection x) := by
-    rw [iteratedCovGrad_smul_real (I := I) g₀ 2 2 i (1 / 2 : ℝ) _,
-      SmoothCcTensor.toSection_smul]
-    rfl
+            G
+            S)).toSection x) := by
+    exact hsec_smul i (1 / 2) _
   rw [hmain, riemannianFiberNormSq_smul_value (I := I) (M := M) g₀ 2 (2 + i) x (1 / 2 : ℝ) _,
     show (1 / 2 : ℝ) ^ 2 = 1 / 4 from by norm_num]
   have hsub : (iteratedCovGrad (I := I) g₀ 2 2 i
-      (linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀ g₁
-          + (1 / 2 : ℝ) • ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁
+      (G
         - ccOperatorFieldComp (I := I) (M := M) g₀ 2 2 2
-          (linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀ g₁
-            + (1 / 2 : ℝ) • ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁)
-          (ccInputSlotSwapField (I := I) (M := M) g₀))).toSection x =
+          G
+          S)).toSection x =
       (iteratedCovGrad (I := I) g₀ 2 2 i
-        (linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀ g₁
-          + (1 / 2 : ℝ) • ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁)).toSection x
+        G).toSection x
       - (iteratedCovGrad (I := I) g₀ 2 2 i
           (ccOperatorFieldComp (I := I) (M := M) g₀ 2 2 2
-            (linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀ g₁
-              + (1 / 2 : ℝ) • ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁)
-            (ccInputSlotSwapField (I := I) (M := M) g₀))).toSection x := by
-    rw [iteratedCovGrad_sub (I := I) g₀ 2 2 i _ _, SmoothCcTensor.toSection_sub]
-    rfl
+            G
+            S)).toSection x := by
+    exact hsec_sub i _ _
   rw [hsub]
   refine le_trans (mul_le_mul_of_nonneg_left
     (riemannianFiberNormSq_sub_le (I := I) (M := M) g₀ 2 (2 + i) x _ _)
     (by norm_num : (0 : ℝ) ≤ 1 / 4)) ?_
   have hGi := hG i le_rfl
-  linarith [hGi, hXb]
+  have hcombine (u v c d w : ℝ) (hu : u ≤ c * w) (hv : v ≤ d * w) :
+      1 / 4 * (2 * u + 2 * v) ≤ (1 / 2 * c + 1 / 2 * d) * w := by
+    linarith only [hu, hv]
+  exact hcombine _ _ _ _ _ hGi hXb
 
 
 theorem linearizedRicciConnectionDifferenceOrder0RiemannHalfCombination_perOrder_l2_tameEnvelope

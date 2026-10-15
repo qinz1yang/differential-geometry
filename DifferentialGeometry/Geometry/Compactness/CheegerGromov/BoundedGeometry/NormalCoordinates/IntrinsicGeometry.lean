@@ -727,17 +727,16 @@ theorem exists_intr_radii
     Real.sqrt ((Fintype.card
       (Fin (Module.finrank Real E)) : Real)) *
         hgeom.C 0 * (X.obj k).metric.inner x u u
+  have hKnorm : K = S * ‖z‖ ^ 2 := by
+    simp only [K, S, u, normalFrame_normSq]
   have hK : 0 ≤ K := by
-    dsimp only [K, u]
-    rw [normalFrame_normSq]
-    change 0 ≤ S * ‖z‖ ^ 2
+    rw [hKnorm]
     exact mul_nonneg hS (sq_nonneg ‖z‖)
   have hsq : ‖z‖ ^ 2 ≤ r₀ ^ 2 :=
     (sq_le_sq₀ (norm_nonneg z) hr₀.le).2 hzRadius.le
   have hKle : K ≤ κ := by
     calc
-      K = S * ‖z‖ ^ 2 := by
-        simp only [K, S, u, normalFrame_normSq]
+      K = S * ‖z‖ ^ 2 := hKnorm
       _ ≤ S * r₀ ^ 2 := mul_le_mul_of_nonneg_left hsq hS
       _ ≤ κ := hcap
   have herr : gronwallBound 0 (max K 1) K 1 ≤ 1 / 4 := by
@@ -746,7 +745,7 @@ theorem exists_intr_radii
         buffer ≤ (1 / 4 : Real) -
           gronwallBound 0 (max K 1) K 1 := by
       simpa only [mul_one] using hsmallK
-    linarith
+    linarith only [hsmallK', hbuffer]
   obtain ⟨hmodelLe, hmodelGe⟩ :=
     quarter_models (K := K) (s := ‖v‖) (norm_nonneg _) herr
   have hRm :=
@@ -778,7 +777,7 @@ theorem exists_intr_radii
     hmodelGe.trans hlower1
   have hmetricNonneg : 0 ≤ (X.obj k).metric.inner q J J := by
     rcases eq_or_ne J 0 with hJ | hJ
-    · simp [hJ]
+    · simp only [hJ, map_zero, le_refl]
     · exact ((X.obj k).metric.pos q J hJ).le
   have hlowerSq :
       ((3 / 4 : Real) * ‖v‖) ^ 2 ≤
@@ -801,7 +800,9 @@ theorem exists_intr_radii
     rw [intrinsicFrameCLM_apply]
     rfl
   rw [hmetric]
-  constructor <;> nlinarith [sq_nonneg ‖v‖]
+  constructor
+  · nlinarith only [hlowerSq, sq_nonneg ‖v‖]
+  · nlinarith only [hupperSq, sq_nonneg ‖v‖]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

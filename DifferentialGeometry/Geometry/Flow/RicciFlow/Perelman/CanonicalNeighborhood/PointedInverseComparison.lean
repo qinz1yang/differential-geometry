@@ -169,20 +169,15 @@ theorem eventually_inverse_metricComparisonOn_on_compact
     have hUV : e.symm '' (U : Set (X.obj (subseq k)).M) ⊆ (V : Set L.M) := by
       rintro z ⟨y, hy, rfl⟩
       exact e.symm.map_source hy
-    have hF : (F.symm : U → V) = DifferentialGeometry.PartialDiffeomorph.opensMap e.symm hUV := by
-      funext z
-      rfl
+    have hF : (F.symm : U → V) = DifferentialGeometry.PartialDiffeomorph.opensMap e.symm hUV := rfl
     have hv := DifferentialGeometry.PartialDiffeomorph.opensMap_mfderiv e.symm
       (show (U : Set (X.obj (subseq k)).M) ⊆ e.symm.source from subset_rfl) hUV y v
     have hw := DifferentialGeometry.PartialDiffeomorph.opensMap_mfderiv e.symm
       (show (U : Set (X.obj (subseq k)).M) ⊆ e.symm.source from subset_rfl) hUV y w
-    change (Diffeomorph.pullbackMetricCross D.limitMetric F.symm).inner y v w = _
-    erw [Diffeomorph.pullbackMetricCross_inner]
     change L.metric.inner (F.symm y : L.M)
       (mfderiv I3 I3 F.symm y v) (mfderiv I3 I3 F.symm y w) = _
     rw [hF]
-    erw [hv, hw]
-    rfl
+    exact congrArg₂ (fun v' w' => L.metric.inner (e.symm (y : (X.obj (subseq k)).M)) v' w') hv hw
   have hpull : Diffeomorph.pullbackMetricCross (h.restrictOpen U) F = D.pullbackMetric := rfl
   have hinverse : Diffeomorph.pullbackMetricCross D.pullbackMetric F.symm = h.restrictOpen U :=
     Diffeomorph.pullbackMetricCross_symm_eq_iff.mp hpull
@@ -201,8 +196,7 @@ theorem eventually_inverse_metricComparisonOn_on_compact
     exact (show e.symm (e z) = z from e.left_inv' (hsource hz)).symm ▸ hz
   have hnorm := metricDerivNorm_pullbackCross D.limitMetric D.pullbackMetric D.pullbackMetric
     F.symm a y
-  rw [hinverse] at hnorm
-  exact hnorm.trans_le (hbound (F.symm y) hyK a ha)
+  exact (hinverse ▸ hnorm).trans_le (hbound (F.symm y) hyK a ha)
 
 theorem eventually_rescaled_inverse_metricComparisonOn_on_compact
     (C : MetricConvergenceData Phi)

@@ -683,53 +683,51 @@ theorem a12EnhancedFull_v11p_V11
           metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
               (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤ C * R n)),
     GC.LongTime.Ch11.A12EnhancedFullConclusion_C11F P g := by
-  exact fun hresJ hresJ8 hresJF hresJF8 hTRs =>
-    Exists.elim hdistLA_win_of_TRs_gate_hcol_HCTD_CHN_HPC.{u} fun ε₁ hε₁DL =>
-      have hε₁ : 0 < ε₁ := hε₁DL.1
-      have hDL := hε₁DL.2
-      have hε₀G := (Classical.choose_spec hTRs_of_driver_gate_hcol_HCTD_CHN_HPC.{u}).1
-      have hGate := (Classical.choose_spec hTRs_of_driver_gate_hcol_HCTD_CHN_HPC.{u}).2
-      let e' : ClosedBirthConstants → ClosedBirthConstants → ℝ := fun Γ Γf =>
-        min (min (min (εSel_W9S.{u} Γ Γf)
-          (Classical.choose hTRs_of_driver_gate_hcol_HCTD_CHN_HPC.{u})) ε₁)
-          (min GC.LongTime.Ch11.εProf_C11E.{u}
-          (GC.LongTime.Ch11.epsilon0_C11FR Γf.epsilon (GC.LongTime.Ch11.chainC1_C11KD Γf)
-            (GC.LongTime.Ch11.chainC2_C11KD Γf) P))
-      have hm : ∀ Γ Γf, e' Γ Γf ≤ εSel_W9S.{u} Γ Γf := fun _ _ =>
-        (min_le_left _ _).trans ((min_le_left _ _).trans (min_le_left _ _))
-      have hpos : ∀ Γ Γf, 0 < e' Γ Γf := fun Γ Γf =>
-        lt_min (lt_min (lt_min (εSel_pos_W9S.{u} Γ Γf) hε₀G) hε₁)
-          (lt_min GC.LongTime.Ch11.εProf_pos_C11E.{u} (GC.LongTime.Ch11.epsilon0_pos_C11FR.{u} _ _ _ _))
-      Exists.elim (GC.LongTime.Ch11.hspineTwoLevelTime_of_recent_PB_CXW_CHN.{u} P g)
-        fun Rn hmnSlot => Exists.elim hmnSlot fun mn hslot =>
-          GC.LongTime.Ch11.a12EnhancedFull_of_v8_collar_actual_hcap_CHN_HPC P g Rn mn hslot
-            (hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11p_V11 P g e' hpos
-              (fun _ _ => 4) (fun _ _ => le_rfl)
-              (fun Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hRn hm₀ {pB Γ Γf}
-                  hfine he1 he2 Cdist εR T hbud hS F q hFT hq hacc =>
-                hresJ Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hRn hm₀
-                  (pB := pB) (Γ := Γ) (Γf := Γf)
-                  hfine he1 he2 Cdist εR T hbud hS F q hFT hq (hacc.trans (hm Γ Γf)))
-              (fun Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hRn hm₀ {pB Γ Γf}
-                  hfine he1 he2 Cdist εR T hbud hS F q hFT hq hacc =>
-                hresJ8 Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hRn hm₀
-                  (pB := pB) (Γ := Γ) (Γf := Γf)
-                  hfine he1 he2 Cdist εR T hbud hS F q hFT hq (hacc.trans (hm Γ Γf)))
-              (fun {pB Γ Γf} hfine he1 he2 Cdist εR T hbud hS F q hFT hq hacc =>
-                hresJF (pB := pB) (Γ := Γ) (Γf := Γf)
-                  hfine he1 he2 Cdist εR T hbud hS F q hFT hq (hacc.trans (hm Γ Γf)))
-              (fun {pB Γ Γf} hfine he1 he2 Cdist εR T hbud hS F q hFT hq hacc =>
-                hresJF8 (pB := pB) (Γ := Γ) (Γf := Γf)
-                  hfine he1 he2 Cdist εR T hbud hS F q hFT hq (hacc.trans (hm Γ Γf)))
-              (hinit_slot_P6HI P g e') (hrecT_slot_P6HI P g e')
-              (hDL P g e' (fun _ _ => (min_le_left _ _).trans (min_le_right _ _))
-                (hGate P g e'
-                  (fun _ _ => (min_le_left _ _).trans ((min_le_left _ _).trans (min_le_right _ _)))
-                  (fun _ _ => min_le_right _ _)
-                  (fun {pB Γ Γf} hfine he1 he2 Cdist εR T hbud hS F q hFT hq hacc =>
-                    hTRs (pB := pB) (Γ := Γ) (Γf := Γf)
-                      hfine he1 he2 Cdist εR T hbud hS F q hFT hq
-                      (hacc.trans (min_le_min (min_le_left _ _) le_rfl))))))
+  intro hresJ hresJ8 hresJF hresJF8 hTRs
+  rcases hdistLA_win_of_TRs_gate_hcol_HCTD_CHN_HPC.{u} with ⟨ε₁, hε₁, hDL⟩
+  have hε₀G := (Classical.choose_spec hTRs_of_driver_gate_hcol_HCTD_CHN_HPC.{u}).1
+  have hGate := (Classical.choose_spec hTRs_of_driver_gate_hcol_HCTD_CHN_HPC.{u}).2
+  let e' : ClosedBirthConstants → ClosedBirthConstants → ℝ := fun Γ Γf =>
+    min (min (min (εSel_W9S.{u} Γ Γf)
+      (Classical.choose hTRs_of_driver_gate_hcol_HCTD_CHN_HPC.{u})) ε₁)
+      (min GC.LongTime.Ch11.εProf_C11E.{u}
+      (GC.LongTime.Ch11.epsilon0_C11FR Γf.epsilon (GC.LongTime.Ch11.chainC1_C11KD Γf)
+        (GC.LongTime.Ch11.chainC2_C11KD Γf) P))
+  have hm : ∀ Γ Γf, e' Γ Γf ≤ εSel_W9S.{u} Γ Γf := fun _ _ =>
+    (min_le_left _ _).trans ((min_le_left _ _).trans (min_le_left _ _))
+  have hpos : ∀ Γ Γf, 0 < e' Γ Γf := fun Γ Γf =>
+    lt_min (lt_min (lt_min (εSel_pos_W9S.{u} Γ Γf) hε₀G) hε₁)
+      (lt_min GC.LongTime.Ch11.εProf_pos_C11E.{u} (GC.LongTime.Ch11.epsilon0_pos_C11FR.{u} _ _ _ _))
+  rcases GC.LongTime.Ch11.hspineTwoLevelTime_of_recent_PB_CXW_CHN.{u} P g with
+    ⟨Rn, mn, hslot⟩
+  apply GC.LongTime.Ch11.a12EnhancedFull_of_v8_collar_actual_hcap_CHN_HPC P g Rn mn hslot
+  refine hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11p_V11 P g e' hpos
+    (fun _ _ => 4) (fun _ _ => le_rfl) ?_ ?_ ?_ ?_
+    (hinit_slot_P6HI P g e') (hrecT_slot_P6HI P g e') ?_
+  · intro Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hRn hm₀ pB Γ Γf
+      hfine he1 he2 Cdist εR T hbud hS F q hFT hq hacc
+    exact hresJ Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hRn hm₀
+      (pB := pB) (Γ := Γ) (Γf := Γf)
+      hfine he1 he2 Cdist εR T hbud hS F q hFT hq (hacc.trans (hm Γ Γf))
+  · intro Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hRn hm₀ pB Γ Γf
+      hfine he1 he2 Cdist εR T hbud hS F q hFT hq hacc
+    exact hresJ8 Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hRn hm₀
+      (pB := pB) (Γ := Γ) (Γf := Γf)
+      hfine he1 he2 Cdist εR T hbud hS F q hFT hq (hacc.trans (hm Γ Γf))
+  · intro pB Γ Γf hfine he1 he2 Cdist εR T hbud hS F q hFT hq hacc
+    exact hresJF (pB := pB) (Γ := Γ) (Γf := Γf)
+      hfine he1 he2 Cdist εR T hbud hS F q hFT hq (hacc.trans (hm Γ Γf))
+  · intro pB Γ Γf hfine he1 he2 Cdist εR T hbud hS F q hFT hq hacc
+    exact hresJF8 (pB := pB) (Γ := Γ) (Γf := Γf)
+      hfine he1 he2 Cdist εR T hbud hS F q hFT hq (hacc.trans (hm Γ Γf))
+  · apply hDL P g e' (fun _ _ => (min_le_left _ _).trans (min_le_right _ _))
+    apply hGate P g e'
+      (fun _ _ => (min_le_left _ _).trans ((min_le_left _ _).trans (min_le_right _ _)))
+      (fun _ _ => min_le_right _ _)
+    intro pB Γ Γf hfine he1 he2 Cdist εR T hbud hS F q hFT hq hacc
+    exact hTRs (pB := pB) (Γ := Γ) (Γf := Γf)
+      hfine he1 he2 Cdist εR T hbud hS F q hFT hq
+      (hacc.trans (min_le_min (min_le_left _ _) le_rfl))
 
 /-- consumer：任意 9 binder 实参 ⇒ A12′ 结论（`_hTRs ⇒ _hdistLA`：`hdistLA_win_of_TRs_DLW_CHN`）。 -/
 theorem a12_v11p_apply_V11 (P : OrientedThreeStage.{u}) (g : P.Metric) :

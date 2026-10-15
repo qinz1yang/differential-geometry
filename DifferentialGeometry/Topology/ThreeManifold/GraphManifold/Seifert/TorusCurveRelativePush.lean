@@ -220,7 +220,7 @@ theorem exists_relative_bigon (Ψ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
   have htr' : ∀ t ∈ crossSet g, deriv g t ≠ 0 := by
     rintro t ⟨k, hk⟩
     rw [hderiv]
-    exact htr t k (by simp only [hgdef] at hk; linarith)
+    exact htr t k (by simp only [hgdef] at hk; linarith only [hk])
   set S₀ : Set (ℝ × ℝ) := {p | IsUpperArc g p.1 p.2 ∧ p.1 ∈ Ioo 0 1 ∧ p.2 < 1} with hS₀
   have hfin : S₀.Finite := by
     refine Set.Finite.of_finite_image (f := Prod.fst)
@@ -233,7 +233,7 @@ theorem exists_relative_bigon (Ψ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
       exact Prod.ext he' hb
   have hS₀n : S₀.Nonempty := by
     obtain ⟨a, b, ha, hb, hab⟩ := harc
-    exact ⟨(a, b), hab, ⟨ha, by linarith [hab.lt]⟩, hb⟩
+    exact ⟨(a, b), hab, ⟨ha, by linarith only [hab.lt, hb]⟩, hb⟩
   obtain ⟨p, hp, hmin⟩ := Set.exists_min_image S₀ (fun p => |x p.2 - x p.1|) hfin hS₀n
   set a := p.1
   set b := p.2
@@ -242,11 +242,11 @@ theorem exists_relative_bigon (Ψ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
   have hb1 : b < 1 := hp.2.2
   obtain ⟨k, hk⟩ := hab.level
   set c := σ + (k : ℝ) with hcdef
-  have hga : (γ a).2 = c := by simp only [hgdef] at hk; linarith
+  have hga : (γ a).2 = c := by simp only [hgdef] at hk; linarith only [hk]
   have hgb : (γ b).2 = c := by
     have := hab.same
     simp only [hgdef] at this hk
-    linarith
+    linarith only [this, hk]
   have hHd (t : ℝ) : HasDerivAt g (deriv g t) t := (hgd t).hasDerivAt
   have hcross_a : a ∈ crossSet g := ⟨k, hk⟩
   have hcross_b : b ∈ crossSet g := ⟨k, hab.same.trans hk⟩
@@ -255,10 +255,10 @@ theorem exists_relative_bigon (Ψ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
     push Not at hle
     have hlt : deriv g a < 0 := lt_of_le_of_ne hle (htr' a hcross_a)
     have hn : HasDerivAt (fun u => -g u) (-deriv g a) a := (hHd a).neg
-    obtain ⟨u, hu, hu'⟩ := ((eventually_lt_right_of_hasDerivAt_pos hn (by linarith)).and
+    obtain ⟨u, hu, hu'⟩ := ((eventually_lt_right_of_hasDerivAt_pos hn (by linarith only [hlt])).and
       (Ioo_mem_nhdsGT hab.lt)).exists
     have := (hab.between u hu').1
-    linarith
+    linarith only [this, hu]
   have hdneg : deriv g b < 0 := by
     by_contra hle
     push Not at hle
@@ -267,30 +267,30 @@ theorem exists_relative_bigon (Ψ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
       (Ioo_mem_nhdsLT hab.lt)).exists
     have := (hab.between u hu').1
     rw [hab.same] at hu
-    linarith
+    linarith only [this, hu]
   have hgl : ∀ᶠ u in 𝓝[<] a, g u < g a := eventually_lt_left_of_hasDerivAt_pos (hHd a) hdpos
   have hgr : ∀ᶠ u in 𝓝[>] b, g u < g b := by
     have hn : HasDerivAt (fun u => -g u) (-deriv g b) b := (hHd b).neg
-    filter_upwards [eventually_lt_right_of_hasDerivAt_pos hn (by linarith)] with u hu
-    linarith
+    filter_upwards [eventually_lt_right_of_hasDerivAt_pos hn (by linarith only [hdneg])] with u hu
+    linarith only [hu]
   have hl : ∀ᶠ u in 𝓝[<] a, (γ u).2 < c := by
     filter_upwards [hgl] with u hu
     simp only [hgdef] at hu
-    linarith
+    linarith only [hu, hga]
   have hr : ∀ᶠ u in 𝓝[>] b, (γ u).2 < c := by
     filter_upwards [hgr] with u hu
     simp only [hgdef] at hu
-    linarith
+    linarith only [hu, hgb]
   have habove : ∀ t ∈ Ioo a b, c < (γ t).2 := by
     intro t ht
     have := (hab.between t ht).1
     simp only [hgdef] at this
-    linarith
+    linarith only [this, hga]
   have hbelow : ∀ t ∈ Ioo a b, (γ t).2 < c + 1 := by
     intro t ht
     have := (hab.between t ht).2
     simp only [hgdef] at this
-    linarith
+    linarith only [this, hga]
   have hγinj : Function.Injective γ := by
     intro t u he
     rw [hγ, hγ] at he
@@ -300,15 +300,15 @@ theorem exists_relative_bigon (Ψ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
   have hM : ∀ t ∈ Icc a b, (γ t).2 < c + 1 := by
     intro t ht
     rcases eq_or_lt_of_le ht.1 with he | hlt
-    · rw [← he, hga]; linarith
+    · rw [← he, hga]; linarith only
     · rcases eq_or_lt_of_le ht.2 with he' | hlt'
-      · rw [he', hgb]; linarith
+      · rw [he', hgb]; linarith only
       · exact hbelow t ⟨hlt, hlt'⟩
   have hxab : ∀ t ∈ Icc a b, x t ∈ Ioo (0 : ℝ) 1 := by
     intro t ht
     simp only [hxdef]
     rw [hγ]
-    exact hL1 t ⟨by linarith [ht.1], by linarith [ht.2]⟩
+    exact hL1 t ⟨by linarith only [ha0, ht.1], by linarith only [hb1, ht.2]⟩
   set D := bigonRegion γ a b with hDdef
   have hDx : ∀ q ∈ D, q.1 ∈ Ioo (0 : ℝ) 1 := by
     have hcurve : ∀ q ∈ bigonCurveSet γ a b, q.1 ∈ Ioo (0 : ℝ) 1 := by
@@ -321,11 +321,11 @@ theorem exists_relative_bigon (Ψ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
         rw [mem_uIcc] at h1
         constructor
         · rcases h1 with h1 | h1
-          · linarith [h1.1, ha'.1]
-          · linarith [h1.1, hb'.1]
+          · exact ha'.1.trans_le h1.1
+          · exact hb'.1.trans_le h1.1
         · rcases h1 with h1 | h1
-          · linarith [h1.2, hb'.2]
-          · linarith [h1.2, ha'.2]
+          · exact h1.2.trans_lt hb'.2
+          · exact h1.2.trans_lt ha'.2
     intro q hq
     constructor
     · by_contra hn
@@ -337,11 +337,11 @@ theorem exists_relative_bigon (Ψ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
         intro z hz hzJ
         exact absurd (hcurve z hzJ).1 (not_lt.mpr hz)
       · intro R
-        refine ⟨(-|R| - 1, 0), show -|R| - 1 ≤ (0 : ℝ) by linarith [abs_nonneg R], ?_⟩
+        refine ⟨(-|R| - 1, 0), show -|R| - 1 ≤ (0 : ℝ) by linarith only [abs_nonneg R], ?_⟩
         have h1 : |(-|R| - 1 : ℝ)| ≤ ‖((-|R| - 1 : ℝ), (0 : ℝ))‖ := by
           rw [← Real.norm_eq_abs]; exact norm_fst_le ((-|R| - 1 : ℝ), (0 : ℝ))
-        rw [abs_of_neg (by linarith [abs_nonneg R])] at h1
-        linarith [le_abs_self R]
+        rw [abs_of_neg (by linarith only [abs_nonneg R])] at h1
+        linarith only [h1, le_abs_self R]
     · by_contra hn
       push Not at hn
       refine not_mem_bigonRegion_of_connected hbig.jordan (Z := {q : ℝ × ℝ | 1 ≤ q.1})
@@ -351,11 +351,11 @@ theorem exists_relative_bigon (Ψ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
         intro z hz hzJ
         exact absurd (hcurve z hzJ).2 (not_lt.mpr hz)
       · intro R
-        refine ⟨(|R| + 2, 0), show (1 : ℝ) ≤ |R| + 2 by linarith [abs_nonneg R], ?_⟩
+        refine ⟨(|R| + 2, 0), show (1 : ℝ) ≤ |R| + 2 by linarith only [abs_nonneg R], ?_⟩
         have h1 : |(|R| + 2 : ℝ)| ≤ ‖((|R| + 2 : ℝ), (0 : ℝ))‖ := by
           rw [← Real.norm_eq_abs]; exact norm_fst_le ((|R| + 2 : ℝ), (0 : ℝ))
-        rw [abs_of_pos (by linarith [abs_nonneg R])] at h1
-        linarith [le_abs_self R]
+        rw [abs_of_pos (by linarith only [abs_nonneg R])] at h1
+        linarith only [h1, le_abs_self R]
   set Γ : ℤ → ℝ → ℝ × ℝ := fun n t => Ψ (t, n) with hΓdef
   have hΓ0 : Γ 0 = γ := funext fun t => by simp only [hΓdef, Int.cast_zero, hγ]
   have hfam : ∀ (n : ℤ) t, Ψ (t, n) ∈ D → n = 0 ∧ t ∈ Icc a b := by
@@ -372,29 +372,32 @@ theorem exists_relative_bigon (Ψ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
       have hm : |R| + |X| < m := by
         have := Int.le_ceil (|R| + |X|)
         simp only [m, Int.cast_add, Int.cast_one]
-        linarith
+        linarith only [this]
       have hf (j : ℤ) : Ψ (t + j, i) = (X + j, (Ψ (t, i)).2) := by
         have := hdeck (t, i) j 0
         simp only [Int.cast_zero, add_zero] at this
         exact this
       have hnorm (y : ℝ × ℝ) : |y.1| ≤ ‖y‖ := by
         rw [← Real.norm_eq_abs]; exact norm_fst_le y
-      refine ⟨⟨t + m, by linarith [abs_nonneg R, abs_nonneg X], ?_⟩,
-        ⟨t + ((-m : ℤ) : ℝ), by push_cast; linarith [abs_nonneg R, abs_nonneg X], ?_⟩⟩
+      refine ⟨⟨t + m, by linarith only [hm, abs_nonneg R, abs_nonneg X], ?_⟩,
+        ⟨t + ((-m : ℤ) : ℝ), by push_cast; linarith only [hm, abs_nonneg R, abs_nonneg X], ?_⟩⟩
       · change R < ‖Ψ (t + m, i)‖
         rw [hf]
         have h1 := hnorm (X + m, (Ψ (t, i)).2)
         have h2 : |X + (m : ℝ)| ≥ X + m := le_abs_self _
-        linarith [le_abs_self R, neg_abs_le X]
+        linarith only [h1, h2, hm, le_abs_self R, neg_abs_le X]
       · change R < ‖Ψ (t + ((-m : ℤ) : ℝ), i)‖
         rw [hf]
         push_cast
         have h1 := hnorm (X + -(m : ℝ), (Ψ (t, i)).2)
         have h2 : |X + -(m : ℝ)| ≥ -(X + -(m : ℝ)) := neg_le_abs _
-        linarith [le_abs_self R, le_abs_self X]
+        linarith only [h1, h2, hm, le_abs_self R, le_abs_self X]
     · change (Ψ (t, i)).2 = c at ht
       rw [hΓ] at ht
-      have hk' : (γ t).2 = σ + ((k - i : ℤ) : ℝ) := by push_cast; simp only at ht; linarith
+      have hk' : (γ t).2 = σ + ((k - i : ℤ) : ℝ) := by
+        push_cast
+        simp only at ht
+        linarith only [ht, hcdef]
       have hd := htr t (k - i) hk'
       obtain ⟨u, hu, hu'⟩ := exists_lt_of_hasDerivAt_ne
         ((hγs.snd.differentiable (by simp) t).hasDerivAt) hd hδ
@@ -402,7 +405,7 @@ theorem exists_relative_bigon (Ψ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
       change c < (Ψ (u, i)).2
       rw [hΓ]
       simp only at ht hu' ⊢
-      linarith
+      linarith only [ht, hu']
     · change (Ψ (a', i)).2 = c at ha'
       change (Ψ (b', i)).2 = c at hb'
       have ha'D : Ψ (a', i) ∈ D := hsub ⟨a', ⟨le_rfl, hab'.le⟩, rfl⟩
@@ -414,14 +417,17 @@ theorem exists_relative_bigon (Ψ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
       have ha'I := hL2 a' (by rw [← hγ]; exact ha'x)
       have hb'I := hL2 b' (by rw [← hγ]; exact hb'x)
       have hup : IsUpperArc g a' b' := by
-        refine ⟨hab', ⟨k - i, by simp only [hgdef]; push_cast; linarith⟩,
-          by simp only [hgdef]; linarith, fun u hu => ?_⟩
+        refine ⟨hab', ⟨k - i, by
+          simp only [hgdef]
+          push_cast
+          linarith only [ha', hcdef]⟩,
+          by simp only [hgdef]; linarith only [ha', hb'], fun u hu => ?_⟩
         have := hbetw u hu
         change c < (Ψ (u, i)).2 ∧ (Ψ (u, i)).2 < c + 1 at this
         rw [hΓ] at this
         simp only at this
         simp only [hgdef]
-        constructor <;> linarith [this.1, this.2]
+        constructor <;> linarith only [this.1, this.2, ha']
       have := hmin (a', b') ⟨hup, ha'I, hb'I.2⟩
       change |(γ b).1 - (γ a).1| ≤ |(Ψ (b', i)).1 - (Ψ (a', i)).1|
       rw [hΓ, hΓ]
@@ -441,8 +447,13 @@ theorem exists_relative_bigon (Ψ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
     have h3 := hDx z hz
     have h4 := hDx _ hz'
     simp only at h2 h4
-    exact ⟨bigonInt_eq_zero_of_abs_lt_one (by rw [abs_lt]; constructor <;> linarith [h3.1, h3.2,
-      h4.1, h4.2]), bigonInt_eq_zero_of_abs_lt_one (by rw [abs_lt]; constructor <;> linarith)⟩
+    constructor
+    · apply bigonInt_eq_zero_of_abs_lt_one
+      rw [abs_lt]
+      constructor <;> linarith only [h3.1, h3.2, h4.1, h4.2]
+    · apply bigonInt_eq_zero_of_abs_lt_one
+      rw [abs_lt]
+      constructor <;> linarith only [h1.1, h1.2, h2.1, h2.2]
   have hinjD : InjOn torusCover D := by
     intro z hz z' hz' he
     obtain ⟨m, n, hmn⟩ := torusCover_eq_torusCover_iff.mp he
@@ -473,7 +484,7 @@ theorem exists_relative_bigon (Ψ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
     rw [hp] at hy
     obtain ⟨rfl, ht⟩ := hfam n p.1 hy
     apply hpF
-    refine ⟨⟨by linarith [ht.1], by linarith [ht.2]⟩, ?_⟩
+    refine ⟨⟨by linarith only [ht.1, hε], by linarith only [ht.2, hε]⟩, ?_⟩
     rw [hn, Int.cast_zero]
     norm_num
   set N := T ∩ {y : ℝ × ℝ | |y.2 - c| < 1} ∩ Pᶜ ∩ {y : ℝ × ℝ | y.1 ∈ Ioo (0 : ℝ) 1}
@@ -483,14 +494,22 @@ theorem exists_relative_bigon (Ψ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
   refine ⟨c, a, b, ε, N, hab.lt, hε, ⟨k, rfl⟩, hga, hgb, habove, ?_, hNo, ?_, ?_, ?_, ?_,
     fun y hy => hy.2⟩
   · intro t ht hside
-    have h1 : ε < δ₁ := by have := min_le_left δ₁ δ₂; simp only [ε]; linarith
-    have h2 : ε < δ₂ := by have := min_le_right δ₁ δ₂; simp only [ε]; linarith
+    have h1 : ε < δ₁ := by
+      have := min_le_left δ₁ δ₂
+      simp only [ε]
+      linarith only [this, hδ₁]
+    have h2 : ε < δ₂ := by
+      have := min_le_right δ₁ δ₂
+      simp only [ε]
+      linarith only [this, hδ₂]
     rcases hside with h | h
-    · exact hδ₁P t ⟨by linarith [ht.1], h⟩
-    · exact hδ₂P t ⟨h, by linarith [ht.2]⟩
+    · exact hδ₁P t ⟨by linarith only [ht.1, h1], h⟩
+    · exact hδ₂P t ⟨h, by linarith only [ht.2, h2]⟩
   · intro y hy
     obtain ⟨h1, h2⟩ := hDy y hy
-    exact ⟨⟨⟨hDT hy, show |y.2 - c| < 1 by rw [abs_lt]; constructor <;> linarith⟩, hDP y hy⟩,
+    exact ⟨⟨⟨hDT hy, show |y.2 - c| < 1 by
+      rw [abs_lt]
+      constructor <;> linarith only [h1, h2]⟩, hDP y hy⟩,
       hDx y hy⟩
   · exact fun y hy => hy.1.1.2
   · intro m n z hz hz'
@@ -498,8 +517,8 @@ theorem exists_relative_bigon (Ψ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
     have h1 := congrArg Prod.fst he
     have h2 := congrArg Prod.snd he
     simp only at h1 h2
-    exact ⟨by exact_mod_cast (show (m : ℝ) = 0 by linarith),
-      by exact_mod_cast (show (n : ℝ) = 0 by linarith)⟩
+    exact ⟨by exact_mod_cast (show (m : ℝ) = 0 by linarith only [h1]),
+      by exact_mod_cast (show (n : ℝ) = 0 by linarith only [h2])⟩
   · intro t n ht
     by_contra hcon
     apply ht.1.2
@@ -507,7 +526,7 @@ theorem exists_relative_bigon (Ψ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
     have hn : n = 0 := by
       refine bigonInt_eq_zero_of_abs_lt_one ?_
       rw [abs_lt]
-      constructor <;> linarith [hm.2.1, hm.2.2]
+      constructor <;> linarith only [hm.2.1, hm.2.2]
     exact ⟨hn, hm.1⟩
 
 def sgnSwap (ζ : ℤ) (hζ : ζ * ζ = 1) : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ) where

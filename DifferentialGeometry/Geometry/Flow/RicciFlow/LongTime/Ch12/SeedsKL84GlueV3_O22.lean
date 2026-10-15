@@ -126,8 +126,8 @@ theorem hG2_of_kl82_v3_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hε'le : ε' ≤ ε := min_le_left _ _
   have hε'half : ε' ≤ 1 / 2 := min_le_right _ _
   have hhalf : ϖ / 2 ≤ (1 - ε') * ϖ := by
-    have h1 := mul_le_mul_of_nonneg_right (by linarith : (1 / 2 : ℝ) ≤ 1 - ε') hω.le
-    linarith
+    have h1 := mul_le_mul_of_nonneg_right (by linarith only [hε'half] : (1 / 2 : ℝ) ≤ 1 - ε') hω.le
+    linarith only [h1]
   obtain ⟨θ₀, hθ₀, hG1⟩ := almost_euclidean_subball_CX7.{u} w hw ε' hε'pos
   set θ : ℝ := min θ₀ 1 with hθdef
   have hθ : 0 < θ := lt_min hθ₀ one_pos
@@ -142,19 +142,19 @@ theorem hG2_of_kl82_v3_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hκτ₂ : κ ≤ τ₂ := (min_le_right _ _).trans (min_le_left _ _)
   have hκK1 : κ ≤ 1 / (K + 1) := (min_le_right _ _).trans (min_le_right _ _)
   have hκK : κ * K ≤ 1 := by
-    have h1 := mul_le_mul_of_nonneg_right hκK1 (by linarith : (0 : ℝ) ≤ K + 1)
-    rw [one_div, inv_mul_cancel₀ (by linarith : (K + 1) ≠ 0)] at h1
-    have h2 := mul_le_mul_of_nonneg_left (by linarith : K ≤ K + 1) hκ.le
-    linarith
-  have hκ1 : κ ≤ 1 := by linarith
+    have h1 := mul_le_mul_of_nonneg_right hκK1 (by linarith only [hK] : (0 : ℝ) ≤ K + 1)
+    rw [one_div, inv_mul_cancel₀ (by linarith only [hK] : (K + 1) ≠ 0)] at h1
+    have h2 := mul_le_mul_of_nonneg_left (by linarith only : K ≤ K + 1) hκ.le
+    exact h2.trans h1
+  have hκ1 : κ ≤ 1 := by linarith only [hκ40]
   have hκ2K : κ ^ 2 * K ≤ 1 := by
     calc κ ^ 2 * K = κ * (κ * K) := by ring
       _ ≤ κ * 1 := mul_le_mul_of_nonneg_left hκK hκ.le
-      _ ≤ 1 := by linarith
+      _ ≤ 1 := by simpa only [mul_one] using hκ1
   have hκ2τ : κ ^ 2 ≤ τ₂ := by
     calc κ ^ 2 = κ * κ := sq κ
       _ ≤ 1 * κ := mul_le_mul_of_nonneg_right hκ1 hκ.le
-      _ ≤ τ₂ := by linarith
+      _ ≤ τ₂ := by simpa only [one_mul] using hκτ₂
   have hκ2 : κ ^ 2 ≤ 1 := pow_le_one₀ hκ.le hκ1
   set m : ℝ := min τ₀ (min τ₁ τ₂) with hmdef
   have hm : 0 < m := lt_min hτ₀ (lt_min hτ₁ hτ₂)
@@ -163,32 +163,32 @@ theorem hG2_of_kl82_v3_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hmτ₂ : m ≤ τ₂ := (min_le_right _ _).trans (min_le_right _ _)
   have hκm1 : κ ^ 2 * m ≤ τ₁ := by
     have := mul_le_mul_of_nonneg_right hκ2 hm.le
-    linarith
+    linarith only [this, hmτ₁]
   have hκm2 : κ ^ 2 * m ≤ τ₂ := by
     have := mul_le_mul_of_nonneg_right hκ2 hm.le
-    linarith
+    linarith only [this, hmτ₂]
   set σ : ℝ := min (1 / 4) (m / 4) with hσdef
   have hσ : 0 < σ := lt_min (by norm_num) (by positivity)
   have hσ4 : σ ≤ 1 / 4 := min_le_left _ _
-  have hσ2 : σ ≤ 1 / 2 := by linarith
+  have hσ2 : σ ≤ 1 / 2 := by linarith only [hσ4]
   have hσm : σ ≤ m / 4 := min_le_right _ _
   have hσ2m : σ ^ 2 ≤ m / 8 := by
     calc σ ^ 2 = σ * σ := sq σ
       _ ≤ (1 / 2) * σ := mul_le_mul_of_nonneg_right hσ2 hσ.le
-      _ ≤ m / 8 := by linarith
+      _ ≤ m / 8 := by linarith only [hσm]
   have hσsq : σ ^ 2 ≤ 1 / 4 := by
     calc σ ^ 2 = σ * σ := sq σ
       _ ≤ (1 / 2) * (1 / 2) := mul_le_mul hσ2 hσ2 hσ.le (by norm_num)
       _ = 1 / 4 := by norm_num
   have hσκ : σ * κ ≤ 1 / 80 := by
     have := mul_le_mul hσ2 hκ40 hκ.le (by norm_num : (0 : ℝ) ≤ 1 / 2)
-    linarith
+    linarith only [this]
   have hσκτ : σ ^ 2 * κ ^ 2 ≤ τ₂ := by
     have := mul_le_mul_of_nonneg_right hσsq (sq_nonneg κ)
-    linarith
+    linarith only [this, hκ2τ, sq_nonneg κ]
   have h3σκK : 3 * σ ^ 2 * (κ ^ 2 * K) ≤ 1 := by
     have := mul_le_mul hσsq hκ2K (by positivity) (by norm_num)
-    linarith
+    linarith only [this]
   set c₁ : ℝ := min (csd * (ϖ / 20)) (ϖ / 2) with hc₁def
   have hc₁ : 0 < c₁ := lt_min (by positivity) (by positivity)
   have hc₁sd : c₁ ≤ csd * (ϖ / 20) := min_le_left _ _
@@ -198,7 +198,7 @@ theorem hG2_of_kl82_v3_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
   · have hkt : 0 < (κ * θ) ^ 2 := by positivity
     have e : 2 * (σ * κ * θ) ^ 2 = 2 * σ ^ 2 * (κ * θ) ^ 2 := by ring
     rw [e]
-    linarith [mul_le_mul_of_nonneg_right hσ2m hkt.le, mul_pos hm hkt]
+    linarith only [mul_le_mul_of_nonneg_right hσ2m hkt.le, mul_pos hm hkt]
   intro s hs p r hr hrb hsec hvol hrec
   obtain ⟨y, hysub, hyvol⟩ := hG1 _
     (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s)) s.time) p r hr hsec hvol
@@ -221,13 +221,13 @@ theorem hG2_of_kl82_v3_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (fun q hq => (hsec q (hysub (riemannianBallOf_mono _ _ hθr hq))).mono (by
       have h1 : (r ^ 2)⁻¹ ≤ ((θ * r) ^ 2)⁻¹ :=
         inv_anti₀ (by positivity) (pow_le_pow_left₀ hr0.le hr0r 2)
-      linarith))
+      linarith only [h1]))
     (fun z hz ρ hρ hρr => by
       refine (ENNReal.ofReal_le_ofReal ?_).trans
         (hyvol z (riemannianBallOf_mono _ _ hθr hz) ρ hρ (hρr.trans hθr))
-      have h1 : 1 - ε ≤ 1 - ε' := by linarith
+      have h1 : 1 - ε ≤ 1 - ε' := by linarith only [hε'le]
       have h3 : 0 ≤ ϖ * ρ ^ 3 := by positivity
-      linarith [mul_le_mul_of_nonneg_right h1 h3])
+      linarith only [mul_le_mul_of_nonneg_right h1 h3])
   refine ⟨y, hyp, fun v hv => ?_⟩
   have hvt : v ≤ sliceTop_S8 s := v.property.2
   have hvR : (v : ℝ) ≤ s.time := v.property.2
@@ -236,7 +236,7 @@ theorem hG2_of_kl82_v3_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hav : a ≤ v := by
     change (a : ℝ) ≤ v
     rw [haeq]
-    linarith [mul_le_mul_of_nonneg_right hκm1 hθr2.le]
+    linarith only [hv, ewin, mul_le_mul_of_nonneg_right hκm1 hθr2.le]
   have hTFv := hTF v hav hvt
   have hK0 : 0 ≤ K * ((θ * r) ^ 2)⁻¹ := by positivity
   refine ⟨X.point (s.history.activeStage v) (s.history.activeStage_mono hav)
@@ -248,7 +248,7 @@ theorem hG2_of_kl82_v3_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
     exact heq_of_eq X.endpoint_eq
   · refine hasSmall_of_traced_S23 hTFv (by positivity) ?_ ?_ hK0 ?_
     · have := mul_le_mul_of_nonneg_right hσκ hr0.le
-      linarith
+      linarith only [this, hr0]
     · calc (σ * κ * θ * r) ^ 2 = (σ ^ 2 * κ ^ 2) * (θ * r) ^ 2 := by ring
         _ ≤ τ₂ * (θ * r) ^ 2 := mul_le_mul_of_nonneg_right hσκτ hθr2.le
     · refine le_inv_of_mul_le_one_O12 (by positivity) ?_
@@ -268,17 +268,17 @@ theorem hG2_of_kl82_v3_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
       refine (ENNReal.ofReal_le_ofReal ?_).trans
         (hyvol y hyB (σ * κ * θ * r) (by positivity) ?_)
       · have h3 : 0 ≤ (σ * κ * θ * r) ^ 3 := by positivity
-        linarith [mul_le_mul_of_nonneg_right hc₁ϖ h3]
+        linarith only [mul_le_mul_of_nonneg_right hc₁ϖ h3]
       · have := mul_le_mul_of_nonneg_right hσκ hr0.le
-        linarith
+        linarith only [this, hθr, hr0]
     · have hvlt : (v : ℝ) < s.time := lt_of_le_of_ne hvR hvt'
       have hr1 : 0 < κ * (θ * r) := by positivity
       have hr1sq : 0 < (κ * (θ * r)) ^ 2 := by positivity
-      have hτpos : 0 < (s.time - v) / (κ * (θ * r)) ^ 2 := div_pos (by linarith) hr1sq
+      have hτpos : 0 < (s.time - v) / (κ * (θ * r)) ^ 2 := div_pos (by linarith only [hvlt]) hr1sq
       have hτle : (s.time - v) / (κ * (θ * r)) ^ 2 ≤ τ₀ := by
         rw [div_le_iff₀ hr1sq]
         have e : (κ * θ) ^ 2 * m * r ^ 2 = m * (κ * (θ * r)) ^ 2 := by ring
-        linarith [mul_le_mul_of_nonneg_right hmτ₀ hr1sq.le]
+        linarith only [hv, e, mul_le_mul_of_nonneg_right hmτ₀ hr1sq.le]
       have hKr1 : K * ((θ * r) ^ 2)⁻¹ ≤ ((κ * (θ * r)) ^ 2)⁻¹ := by
         refine le_inv_of_mul_le_one_O12 hr1sq ?_
         have e : K * ((θ * r) ^ 2)⁻¹ * (κ * (θ * r)) ^ 2 = κ ^ 2 * K := by
@@ -286,18 +286,19 @@ theorem hG2_of_kl82_v3_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
         rw [e]
         exact hκ2K
       have hr1le : κ * (θ * r) ≤ 1 / 40 * (θ * r) := mul_le_mul_of_nonneg_right hκ40 hr0.le
-      have hr1ρ : κ * (θ * r) ≤ θ * r / 40 := by linarith
+      have hr1ρ : κ * (θ * r) ≤ θ * r / 40 := by linarith only [hr1le]
       have hwin : ((sliceTop_S8 s : Icc (0 : ℝ) s.history.horizon) : ℝ) - τ₂ * (θ * r) ^ 2 ≤ v := by
         change s.time - τ₂ * (θ * r) ^ 2 ≤ v
-        linarith [mul_le_mul_of_nonneg_right hκm2 hθr2.le]
+        linarith only [hv, ewin, mul_le_mul_of_nonneg_right hκm2 hθr2.le]
       have hinputs := kl82_inputs_of_traced_family_O12 (hat := hat) X hK0 hr1ρ hKr1 hTF v hav hvt hwin
       have htopvol : ENNReal.ofReal (ϖ / 2 * (κ * (θ * r)) ^ 3) ≤ ballVolume
           (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s)) s.time) y
           (κ * (θ * r)) := by
         refine (ENNReal.ofReal_le_ofReal ?_).trans
-          (hyvol y hyB (κ * (θ * r)) hr1 (by linarith))
+          (hyvol y hyB (κ * (θ * r)) hr1 (by
+            linarith only [hr1le, hθr, hr0]))
         have h3 : 0 ≤ (κ * (θ * r)) ^ 3 := by positivity
-        linarith [mul_le_mul_of_nonneg_right hhalf h3]
+        linarith only [mul_le_mul_of_nonneg_right hhalf h3]
       obtain ⟨_, hvolv⟩ := hkl s.history (sliceTop_S8 s) y (κ * (θ * r))
         ((s.time - v) / (κ * (θ * r)) ^ 2) (K * ((θ * r) ^ 2)⁻¹) v hvt
         (X.restrictFirst (s.history.activeStage_mono hav) (s.history.activeStage_mono hvt))
@@ -313,13 +314,13 @@ theorem hG2_of_kl82_v3_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
             (-((κ * (θ * r) / 4) ^ 2)⁻¹) := by
         intro q hq
         refine (sectional_of_traced_O12 hTFv hK0 q
-          (riemannianBallOf_mono _ _ (by linarith) hq)).mono ?_
+          (riemannianBallOf_mono _ _ (by linarith only [hr1ρ, hr1]) hq)).mono ?_
         have h1 : ((κ * (θ * r)) ^ 2)⁻¹ ≤ ((κ * (θ * r) / 4) ^ 2)⁻¹ :=
-          inv_anti₀ (by positivity) (by rw [div_pow]; linarith)
-        linarith
+          inv_anti₀ (by positivity) (by rw [div_pow]; linarith only [sq_nonneg (κ * (θ * r))])
+        linarith only [h1, hKr1]
       have har : σ * κ * θ * r ≤ κ * (θ * r) / 4 := by
         have := mul_le_mul_of_nonneg_right hσ4 hr1.le
-        linarith
+        linarith only [this]
       obtain ⟨_, hvol'⟩ := hsd _ (s.history.stageMetric (s.history.activeStage v) v)
         (X.point (s.history.activeStage v) (s.history.activeStage_mono hav)
           (s.history.activeStage_mono hvt))
@@ -329,6 +330,6 @@ theorem hG2_of_kl82_v3_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
           exact hvolv)
       refine (ENNReal.ofReal_le_ofReal ?_).trans hvol'
       have h3 : 0 ≤ (σ * κ * θ * r) ^ 3 := by positivity
-      linarith [mul_le_mul_of_nonneg_right hc₁sd h3]
+      linarith only [mul_le_mul_of_nonneg_right hc₁sd h3]
 
 end GC.LongTime.Ch12

@@ -76,8 +76,12 @@ private theorem radius_div_scale_le_of_two_points
   have hbound := (mul_le_mul_of_nonneg_right hmin hc.le).trans (hsep.trans hd)
   apply (div_le_iff₀ hh).mpr
   apply (mul_le_mul_iff_left₀ hc).mp
-  field_simp at *
-  nlinarith only [hbound]
+  have hcancel : (D + 2 * D / c) * h * c = D * h * c + 2 * D * h := by
+    calc
+      _ = D * h * c + (2 * D / c) * c * h := by ring
+      _ = _ := by rw [div_mul_cancel₀ _ hc.ne']
+  rw [hcancel]
+  linarith only [hbound]
 
 include hmetric hsec hq hr hcompact hcover havoid in
 theorem exists_scalar_distance_upper_bound_of_convergent_neck_separators
@@ -160,6 +164,6 @@ theorem exists_scalar_distance_upper_bound_of_convergent_neck_separators
   simp only [one_div, div_inv_eq_mul] at hbound
   have hsq := pow_le_pow_left₀ (mul_nonneg dist_nonneg hQ.le) hbound 2
   rw [mul_pow, Real.sq_sqrt nk.Q_pos.le] at hsq
-  nlinarith only [hsq]
+  simpa only [show (2 : ℝ) * 7 = 14 by norm_num, mul_comm] using hsq
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

@@ -87,6 +87,102 @@ def standardParabolicSequence (B : ℝ) (hB : 0 < B)
   rw [parabolicSolution_scalar]
   rfl
 
+private theorem standardParabolicSequence_intrinsic_properties (B : ℝ) (hB : 0 < B)
+    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → E3)
+    (htime : ∀ i, time i ∈ (S i).domain ∧ 3 / 4 ≤ time i ∧ time i < 1)
+    (hpoint : ∀ i, metricScalarAt ((S i).metric (time i)) (point i) = B) :
+    let X := standardParabolicSequence B hB S time point htime
+    (∀ i, ConnectedSpace (X.term i).M) ∧
+    (∀ i t, t ∈ (X.interval i).carrier → MetricComplete ((X.term i).atTime t)) ∧
+    (∀ i, ∃ C : ℝ, PointedFlowRmNormSqBounded (X.term i) C) ∧
+    (∀ i, PointedFlowScalarAtBase (X.term i) 1) ∧
+    (∀ i, SpatiallyKappaNoncollapsedBelowScale (X.term i).S
+      (standardParabolicNoncollapseCoeff / 1000000) (Real.sqrt B * Real.sqrt 1250)) ∧
+    (∀ i, PhiAlmostNonnegative (X.term i).S (X.interval i).carrier
+      (rescalePinchingFunction B (fun _ => 1))) := by
+  let X := standardParabolicSequence B hB S time point htime
+  have hdom (i : ℕ) (s : ℝ) (hs : s ∈ Icc (-(B / 2)) 0) :
+      time i + s / B ∈ (S i).domain :=
+    (standard_parabolic_window (S i) (htime i).1 hB (htime i).2.1).1 hs
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro i
+    change ConnectedSpace E3
+    infer_instance
+  · intro i s hs
+    exact ((S i).complete _ (hdom i s hs)).scaleMetric B hB |>.complete
+  · intro i
+    obtain ⟨K, _, hK⟩ := (S i).curvature_bound (time i)
+      ((mem_lifetimeInterval_carrier (S i).lifetime (S i).lifetime_pos _).mp (htime i).1).1
+      ((mem_lifetimeInterval_carrier (S i).lifetime (S i).lifetime_pos _).mp (htime i).1).2
+    refine ⟨B⁻¹ ^ 2 * K ^ 2, ?_⟩
+    intro s hs x
+    have hsdom := hdom i s hs
+    have hold := hK (time i + s / B)
+      ⟨((mem_lifetimeInterval_carrier (S i).lifetime (S i).lifetime_pos _).mp hsdom).1,
+        by have hh := div_nonpos_of_nonpos_of_nonneg hs.2 hB.le; linarith only [hh]⟩ x
+    have heq := parabolicRmNormSq (S i).toSolutionOn (time i) B hB (htime i).1 s x
+    exact heq.le.trans (mul_le_mul_of_nonneg_left (Real.sqrt_le_iff.mp hold).2 (sq_nonneg B⁻¹))
+  · intro i
+    change (parabolicSolution (S i).toSolutionOn (time i) B hB (htime i).1).scalar 0 (point i) = 1
+    rw [parabolicSolution_scalar]
+    change B⁻¹ * metricScalarAt ((S i).metric (time i + 0 / B)) (point i) = 1
+    rw [zero_div, add_zero, hpoint i, inv_mul_cancel₀ hB.ne']
+  · intro i
+    let D := RealTimeInterval.closed ((time i) - 1 / 2) (time i) (by linarith only)
+    have ha : 0 < time i - 1 / 2 := by linarith only [(htime i).2.1]
+    have hn := standard_late_slab_spatial_noncollapse (S i) ha
+      (by linarith only : time i - 1 / 2 ≤ time i) (htime i).1 (htime i).2.2
+    have hn' := parabolic_spatial_noncollapse ((S i).toSolutionOn.timeRestrict D)
+      (time i) B hB ⟨by linarith only, le_rfl⟩
+      (standardParabolicNoncollapseCoeff / 1000000) (Real.sqrt (5000 * (time i - 1 / 2))) hn
+    refine ⟨mul_pos (Real.sqrt_pos.mpr hB) (Real.sqrt_pos.mpr (by norm_num)), ?_⟩
+    intro s ball hr
+    have hs : time i + (s : ℝ) / B ∈ D.carrier := by
+      change time i - 1 / 2 ≤ time i + (s : ℝ) / B ∧ time i + (s : ℝ) / B ≤ time i
+      constructor
+      · have hh := (le_div_iff₀ hB).mpr (show -(1 / 2 : ℝ) * B ≤ (s : ℝ) by linarith only [s.property.1]); linarith only [hh]
+      · have hh := div_nonpos_of_nonpos_of_nonneg s.property.2 hB.le; linarith only [hh]
+    exact hn'.2 ⟨s, hs⟩ ⟨ball.center, ball.radius, ball.radius_pos⟩
+      (hr.trans (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (by linarith only [(htime i).2.1]))
+        (Real.sqrt_nonneg B)))
+  · intro i s hs x
+    have hp := PartialStandardSolution.phiAlmostNonnegative (S i) (Phi := fun _ => 1) (fun _ => zero_le_one)
+    have hh := phiAlmostNonnegative_paraSolution (S i).toSolutionOn hB (htime i).1 hp
+    exact hh s (hdom i s hs) x
+
+private theorem standard_parabolic_inverse_bound {eps B Q : ℝ}
+    (heps : 0 < eps) (heB : 2 / eps ≤ B) (hQ : 2 ≤ Q) :
+    (eps * Q)⁻¹ ≤ B / 4 := by
+  have hprod : 2 ≤ eps * B := by simpa [mul_comm] using (div_le_iff₀ heps).mp heB
+  have heQ : 0 < eps * Q := mul_pos heps (lt_of_lt_of_le (by norm_num) hQ)
+  rw [inv_eq_one_div]
+  apply (div_le_iff₀ heQ).mpr
+  have hfour := mul_le_mul hprod hQ (by norm_num : (0 : ℝ) ≤ 2)
+    (le_trans (by norm_num : (0 : ℝ) ≤ 2) hprod)
+  nlinarith only [hfour]
+
+private theorem standardNormalizedSource_orientedWitness (S : PartialStandardSolution)
+    (t B : ℝ) (ht : t ∈ S.domain) (hB : 0 < B) (htlate : 3 / 4 ≤ t) (p : E3)
+    (o : Surgery.Topology.TangentOrientationSection E3) {eps s : ℝ}
+    (heps : 0 < eps) (heB : 2 / eps ≤ B) (hs : s ∈ Icc (-(B / 4)) 0) (x : E3)
+    (hx : 2 ≤ (standardNormalizedSource S t B ht hB htlate p).S.scalar s x)
+    (hw : OrientedWitness S.toSolutionOn o eps standardModelKappa x (t + s / B)) :
+    OrientedWitness (standardNormalizedSource S t B ht hB htlate p).S
+      o eps standardModelKappa x s := by
+  let Y := standardNormalizedSource S t B ht hB htlate p
+  have hsfull : s ∈ Icc (-(B / 2)) 0 := ⟨by linarith only [hs.1, hB], hs.2⟩
+  have hp := (orientedWitness_paraSolution_iff S.toSolutionOn o hB ht
+    s x eps standardModelKappa).mpr hw
+  apply orientedWitness_timeRestrict (RealTimeInterval.closed (-(B / 2)) 0
+    (by linarith only [hB])) hsfull ?_ hp
+  intro u hu
+  have hinv : (eps * Y.S.scalar s x)⁻¹ ≤ B / 4 :=
+    standard_parabolic_inverse_bound heps heB hx
+  change -(B / 2) ≤ u ∧ u ≤ 0
+  exact ⟨by
+    have hlo : s - (eps * Y.S.scalar s x)⁻¹ ≤ u := hu.1
+    linarith only [hlo, hs.1, hinv], hu.2.trans hs.2⟩
+
 theorem exists_standard_parabolic_sequence_model_threshold
     {eps : ℝ} (heps : 0 < eps) (heps1 : eps < 1) :
     ∃ B₀ : ℝ, 0 < B₀ ∧ ∀ B : ℝ, B₀ ≤ B →
@@ -123,81 +219,25 @@ theorem exists_standard_parabolic_sequence_model_threshold
       time i + s / B ∈ (S i).domain :=
     (standard_parabolic_window (S i) (htime i).1 hB (htime i).2.1).1 hs
   obtain ⟨o⟩ := nonempty_standard_tangent_orientation
-  refine ⟨hB, fun _ => rfl, fun _ => rfl, ?_, ?_, ?_, ?_, ?_, ?_, (fun _ => o), ?_⟩
-  · intro i
-    change ConnectedSpace E3
-    infer_instance
-  · intro i s hs
-    exact ((S i).complete _ (hdom i s hs)).scaleMetric B hB |>.complete
-  · intro i
-    obtain ⟨K, _, hK⟩ := (S i).curvature_bound (time i)
-      ((mem_lifetimeInterval_carrier (S i).lifetime (S i).lifetime_pos _).mp (htime i).1).1
-      ((mem_lifetimeInterval_carrier (S i).lifetime (S i).lifetime_pos _).mp (htime i).1).2
-    refine ⟨B⁻¹ ^ 2 * K ^ 2, ?_⟩
-    intro s hs x
-    have hsdom := hdom i s hs
-    have hold := hK (time i + s / B)
-      ⟨((mem_lifetimeInterval_carrier (S i).lifetime (S i).lifetime_pos _).mp hsdom).1,
-        by have hh := div_nonpos_of_nonpos_of_nonneg hs.2 hB.le; linarith⟩ x
-    have heq := parabolicRmNormSq (S i).toSolutionOn (time i) B hB (htime i).1 s x
-    exact heq.le.trans (mul_le_mul_of_nonneg_left (Real.sqrt_le_iff.mp hold).2 (sq_nonneg B⁻¹))
-  · intro i
-    change (parabolicSolution (S i).toSolutionOn (time i) B hB (htime i).1).scalar 0 (point i) = 1
-    rw [parabolicSolution_scalar]
-    change B⁻¹ * metricScalarAt ((S i).metric (time i + 0 / B)) (point i) = 1
-    rw [zero_div, add_zero, hpoint i, inv_mul_cancel₀ hB.ne']
-  · intro i
-    let D := RealTimeInterval.closed ((time i) - 1 / 2) (time i) (by linarith)
-    have ha : 0 < time i - 1 / 2 := by linarith [(htime i).2.1]
-    have hn := standard_late_slab_spatial_noncollapse (S i) ha
-      (by linarith : time i - 1 / 2 ≤ time i) (htime i).1 (htime i).2.2
-    have hn' := parabolic_spatial_noncollapse ((S i).toSolutionOn.timeRestrict D)
-      (time i) B hB ⟨by linarith, le_rfl⟩
-      (standardParabolicNoncollapseCoeff / 1000000) (Real.sqrt (5000 * (time i - 1 / 2))) hn
-    refine ⟨mul_pos (Real.sqrt_pos.mpr hB) (Real.sqrt_pos.mpr (by norm_num)), ?_⟩
-    intro s ball hr
-    have hs : time i + (s : ℝ) / B ∈ D.carrier := by
-      change time i - 1 / 2 ≤ time i + (s : ℝ) / B ∧ time i + (s : ℝ) / B ≤ time i
-      constructor
-      · have hh := (le_div_iff₀ hB).mpr (show -(1 / 2 : ℝ) * B ≤ (s : ℝ) by linarith [s.property.1]); linarith
-      · have hh := div_nonpos_of_nonpos_of_nonneg s.property.2 hB.le; linarith
-    exact hn'.2 ⟨s, hs⟩ ⟨ball.center, ball.radius, ball.radius_pos⟩
-      (hr.trans (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (by linarith [(htime i).2.1]))
-        (Real.sqrt_nonneg B)))
-  · intro i s hs x
-    have hp := PartialStandardSolution.phiAlmostNonnegative (S i) (Phi := fun _ => 1) (fun _ => zero_le_one)
-    have hh := phiAlmostNonnegative_paraSolution (S i).toSolutionOn hB (htime i).1 hp
-    exact hh s (hdom i s hs) x
+  obtain ⟨hconnected, hcomplete, hcurvature, hscalar, hnoncollapse, hpinching⟩ :=
+    standardParabolicSequence_intrinsic_properties B hB S time point htime hpoint
+  refine ⟨hB, fun _ => rfl, fun _ => rfl, hconnected, hcomplete, hcurvature,
+    hscalar, hnoncollapse, hpinching, (fun _ => o), ?_⟩
   · intro i s hs x hx
-    have hsfull : s ∈ Icc (-(B / 2)) 0 := ⟨by linarith [hs.1], hs.2⟩
+    have hsfull : s ∈ Icc (-(B / 2)) 0 := ⟨by linarith only [hs.1, hB], hs.2⟩
     have hst : 1 / 2 ≤ time i + s / B := by
-      have h := (le_div_iff₀ hB).mpr (show -(1 / 4 : ℝ) * B ≤ s by linarith [hs.1])
-      linarith [(htime i).2.1]
+      have h := (le_div_iff₀ hB).mpr (show -(1 / 4 : ℝ) * B ≤ s by linarith only [hs.1])
+      linarith only [h, (htime i).2.1]
     have hst1 : time i + s / B < 1 := by
       have h := div_nonpos_of_nonpos_of_nonneg hs.2 hB.le
-      linarith [(htime i).2.2]
+      linarith only [h, (htime i).2.2]
     have hscalar : (X.term i).S.scalar s x = B⁻¹ * metricScalarAt ((S i).metric (time i + s / B)) x := by
-      change (parabolicSolution (S i).toSolutionOn (time i) B hB (htime i).1).scalar s x = _
-      rw [parabolicSolution_scalar]
-      rfl
+      exact standardParabolicSequence_scalar B hB S time point htime i s x
     have hhigh : Q₀ ≤ metricScalarAt ((S i).metric (time i + s / B)) x := by
       rw [hscalar, ← div_eq_inv_mul, le_div_iff₀ hB] at hx
-      linarith
+      linarith only [hx, hQB, hB]
     have hw := hmodel (S i) o x (time i + s / B) (hdom i s hsfull) hst hst1 hhigh
-    have hp := (orientedWitness_paraSolution_iff (S i).toSolutionOn o hB (htime i).1
-      s x eps standardModelKappa).mpr hw
-    apply orientedWitness_timeRestrict (RealTimeInterval.closed (-(B / 2)) 0 (by linarith)) hsfull ?_ hp
-    intro u hu
-    have hsc : 0 < (X.term i).S.scalar s x := lt_of_lt_of_le (by norm_num) hx
-    have hinv : (eps * (X.term i).S.scalar s x)⁻¹ ≤ B / 4 := by
-      have hprod : 2 ≤ eps * B := by simpa [mul_comm] using (div_le_iff₀ heps).mp heB
-      have heQ : 0 < eps * (X.term i).S.scalar s x := mul_pos heps hsc
-      rw [inv_eq_one_div]
-      apply (div_le_iff₀ heQ).mpr
-      nlinarith
-    change -(B / 2) ≤ u ∧ u ≤ 0
-    exact ⟨by
-      have hlo : s - (eps * (X.term i).S.scalar s x)⁻¹ ≤ u := hu.1
-      linarith [hs.1], hu.2.trans hs.2⟩
+    exact standardNormalizedSource_orientedWitness (S i) (time i) B (htime i).1 hB
+      (htime i).2.1 (point i) o heps heB hs x hx hw
 
 end DifferentialGeometry.PDE.RicciFlow

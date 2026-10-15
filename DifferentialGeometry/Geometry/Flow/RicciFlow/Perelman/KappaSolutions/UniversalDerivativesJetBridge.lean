@@ -136,6 +136,47 @@ private local instance bridgeC1 : IsManifold I3 1 M :=
 private local instance bridgeC2 : IsManifold I3 2 M :=
   IsManifold.of_le (I := I3) (M := M) (n := ∞) (by decide)
 
+private theorem bridge_derivWithin_Iic_eval
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (A : ℝ → F) (L : F →L[ℝ] ℝ) (f : ℝ → ℝ) {t : ℝ} (ht : t ≤ 0)
+    (hA : DifferentiableWithinAt ℝ A (Iic (0 : ℝ)) t)
+    (hf : ∀ s : ℝ, s ≤ 0 → f s = L (A s)) :
+    derivWithin f (Iic (0 : ℝ) ∩ Iic t) t =
+      derivWithin (fun s : ℝ => L (A s)) (Iic (0 : ℝ)) t := by
+  have huniq : UniqueDiffWithinAt ℝ (Iic (0 : ℝ)) t :=
+    uniqueDiffOn_Iic (0 : ℝ) t (mem_Iic.mpr ht)
+  have huniqt : UniqueDiffWithinAt ℝ (Iic t) t :=
+    uniqueDiffOn_Iic t t (mem_Iic.mpr le_rfl)
+  have hev : HasDerivWithinAt (fun s : ℝ => L (A s))
+      (L (derivWithin A (Iic (0 : ℝ)) t)) (Iic (0 : ℝ)) t :=
+    L.hasFDerivAt.comp_hasDerivWithinAt t hA.hasDerivWithinAt
+  have hevt := hev.mono (Iic_subset_Iic.mpr ht)
+  have hset : Iic (0 : ℝ) ∩ Iic t = Iic t :=
+    inter_eq_self_of_subset_right (Iic_subset_Iic.mpr ht)
+  calc
+    derivWithin f (Iic (0 : ℝ) ∩ Iic t) t =
+        derivWithin (fun s : ℝ => L (A s)) (Iic t) t := by
+      rw [hset]
+      refine derivWithin_congr (fun s hs => ?_) ?_
+      · exact hf s (le_trans (mem_Iic.mp hs) ht)
+      · exact hf t ht
+    _ = derivWithin (fun s : ℝ => L (A s)) (Iic (0 : ℝ)) t := by
+      rw [hevt.derivWithin huniqt, hev.derivWithin huniq]
+
+private theorem bridge_sum_update_comp_equiv
+    {ι κ V : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
+    (e : ι ≃ κ) (v : κ → V) (f : (κ → V) → ℝ) (g : (ι → V) → ℝ)
+    (R Q : V → V) (hR : ∀ w, R w = Q w)
+    (hf : ∀ w, f w = g (w ∘ e)) :
+    (∑ j : κ, f (Function.update v j (R (v j)))) =
+      ∑ i : ι, g (Function.update (v ∘ e) i (Q ((v ∘ e) i))) := by
+  refine (Fintype.sum_equiv e
+    (fun i => g (Function.update (v ∘ e) i (Q ((v ∘ e) i))))
+    (fun j => f (Function.update v j (R (v j)))) ?_).symm
+  intro i
+  rw [hf, hR, Function.update_comp_equiv v e (e i) _, Equiv.symm_apply_apply]
+  rfl
+
 omit [SigmaCompactSpace M] in
 theorem exists_slotEquiv_mixedCurvatureJet_value
     (S : SolutionOn (I := I3) (M := M) ancientTimeInterval)
@@ -174,59 +215,29 @@ theorem exists_slotEquiv_mixedCurvatureJet_value
       have hAdiff : DifferentiableWithinAt ℝ A (Iic (0 : ℝ)) t := hdiff b t ht
       have huniq : UniqueDiffWithinAt ℝ (Iic (0 : ℝ)) t :=
         uniqueDiffOn_Iic (0 : ℝ) t (mem_Iic.mpr ht)
-      have huniqt : UniqueDiffWithinAt ℝ (Iic t) t :=
-        uniqueDiffOn_Iic t t (mem_Iic.mpr le_rfl)
       have hJtime := J.time a b t htc x v
       have hmixed : mixedCurvatureTensor S a (b + 1) t x =
           metricTimeDerivWithin (I := I3) S.base.metric ancientTimeInterval.carrier A t := rfl
       have hstep := metricTimeDerivWithin_apply (I := I3) (M := M) S.base.metric
         (J := ancientTimeInterval.carrier) (A := A) (t := t)
         (by rw [hcar]; exact hAdiff) (by rw [hcar]; exact huniq) (v ∘ e)
-      have hev : HasDerivWithinAt (fun s : ℝ => A s (v ∘ e))
-          (derivWithin A (Iic (0 : ℝ)) t (v ∘ e)) (Iic (0 : ℝ)) t :=
-        (tensor0SEvalCLM (I := I3) (v ∘ e)).hasFDerivAt.comp_hasDerivWithinAt t
-          hAdiff.hasDerivWithinAt
-      have hevt : HasDerivWithinAt (fun s : ℝ => A s (v ∘ e))
-          (derivWithin A (Iic (0 : ℝ)) t (v ∘ e)) (Iic t) t :=
-        hev.mono (Iic_subset_Iic.mpr ht)
-      have hset : ancientTimeInterval.carrier ∩ Iic t = Iic t := by
-        rw [hcar]
-        exact inter_eq_self_of_subset_right (Iic_subset_Iic.mpr ht)
-      have hcongr : derivWithin (fun s : ℝ => J.value a b s x v)
-          (ancientTimeInterval.carrier ∩ Iic t) t =
-          derivWithin (fun s : ℝ => A s (v ∘ e)) (Iic t) t := by
-        rw [hset]
-        refine derivWithin_congr (fun s hs => ?_) ?_
-        · exact ih s (le_trans (mem_Iic.mp hs) ht) v
-        · exact ih t ht v
       have hderiv : derivWithin (fun s : ℝ => J.value a b s x v)
           (ancientTimeInterval.carrier ∩ Iic t) t =
           derivWithin (fun s : ℝ => A s (v ∘ e)) ancientTimeInterval.carrier t := by
-        rw [hcongr, hevt.derivWithin huniqt, hcar, hev.derivWithin huniq]
+        rw [hcar]
+        exact bridge_derivWithin_Iic_eval A (tensor0SEvalCLM (I := I3) (v ∘ e))
+          (fun s : ℝ => J.value a b s x v) ht hAdiff (fun s hs => ih s hs v)
       have hsum : (∑ j : Fin (a + 4), J.value a b t x (Function.update v j
             (ricciEndAt (I := I3) (S.base.metric t)
               (metricRicciAt (I := I3) (S.base.metric t) x) (v j)))) =
           ∑ i : Fin (4 + a), A t (Function.update (v ∘ e) i
-            (ricciSharp (I := I3) (S.base.metric t) x ((v ∘ e) i))) := by
-        refine (Fintype.sum_equiv e
-          (fun i => A t (Function.update (v ∘ e) i
-            (ricciSharp (I := I3) (S.base.metric t) x ((v ∘ e) i))))
-          (fun j => J.value a b t x (Function.update v j
-            (ricciEndAt (I := I3) (S.base.metric t)
-              (metricRicciAt (I := I3) (S.base.metric t) x) (v j)))) ?_).symm
-        intro i
-        have hupd : Function.update v (e i)
-              (ricciSharp (I := I3) (S.base.metric t) x ((v ∘ e) i)) ∘ e =
-            Function.update (v ∘ e) i
-              (ricciSharp (I := I3) (S.base.metric t) x ((v ∘ e) i)) := by
-          rw [Function.update_comp_equiv v e (e i) _, Equiv.symm_apply_apply]
-        have hend : ricciEndAt (I := I3) (S.base.metric t)
-              (metricRicciAt (I := I3) (S.base.metric t) x) (v (e i)) =
-            ricciSharp (I := I3) (S.base.metric t) x ((v ∘ e) i) :=
-          ricciEndAt_metricRicciAt_eq_ricciSharp (I := I3) (S.base.metric t) x (v (e i))
-        rw [ih t ht (Function.update v (e i)
+            (ricciSharp (I := I3) (S.base.metric t) x ((v ∘ e) i))) :=
+        bridge_sum_update_comp_equiv e v (fun w => J.value a b t x w) (A t)
           (ricciEndAt (I := I3) (S.base.metric t)
-            (metricRicciAt (I := I3) (S.base.metric t) x) (v (e i)))), hend, hupd]
+            (metricRicciAt (I := I3) (S.base.metric t) x))
+          (ricciSharp (I := I3) (S.base.metric t) x)
+          (ricciEndAt_metricRicciAt_eq_ricciSharp (I := I3) (S.base.metric t) x)
+          (fun w => ih t ht w)
       rw [hJtime, hmixed, hstep, hderiv, hsum]
 
 omit [SigmaCompactSpace M] in

@@ -508,8 +508,8 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_short_initialHI_P6HP
                     ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
                     (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   obtain ⟨Phi, hPhi, hP⟩ := hpinch_of_initial_P6HP.{u} hA
-  have hpi := hP K pF recordsF a₀ T₀ ha₀ hAT hHI
-  exact ObservedHistory.hsliceR_lateHI_core_final_short_P6TF.{u} (θ₀ := θ₀) (hθ₀ := hθ₀)
+  obtain ⟨hpinchK0, hpinchF⟩ := hP K pF recordsF a₀ T₀ ha₀ hAT hHI
+  refine ObservedHistory.hsliceR_lateHI_core_final_short_P6TF.{u} (θ₀ := θ₀) (hθ₀ := hθ₀)
     (hθ₀2 := hθ₀2) (ε := ε) (hεle := hεle) (κ := κ) (C1 := C1) (C2 := C2) (hκ := hκ)
     (Ctime := Ctime) (Cgrad := Cgrad) (Cg := Cg) (hCg := hCg) (η₃ := η₃) (Lc := Lc) (hη₃ := hη₃)
     (hLc := hLc) (K := K) (hfin := hfin) (G := G) (hG := hG) (Q := Q) (T₀ := T₀) (p := p) (pF := pF)
@@ -519,9 +519,10 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_short_initialHI_P6HP
     (hRpos := hRpos) (hqR := hqR) (hT₀ := hT₀) (Tn := Tn) (aSeed := aSeed) (haT := haT) (hsT := hsT)
     (has := has) (pT := pT) (seedTrace := seedTrace) (L := L) (hL := hL) (hwin := hwin) (ρV := ρV)
     (hρV := hρV)
-    (phi := Phi) (hphi := hPhi) (hpinchK0 := hpi.1)
-    (hpinchF := hpi.2 (fun n => (K n).horizon) G
-      (fun n => finalSlab_restrictIncoming_initial_P6HP (K n) (hfin n) (G n) (hG n)))
+    (phi := Phi) (hphi := hPhi) (hpinchK0 := ?_) (hpinchF := ?_)
+  · exact hpinchK0
+  · exact hpinchF (fun n => (K n).horizon) G
+      (fun n => finalSlab_restrictIncoming_initial_P6HP (K n) (hfin n) (G n) (hG n))
 
 /-- **G2-3（HDISTQC G1 consumer，`_P6HP`，PROVED 接线；HDISTQC G1 其余前提原样）**：
 `hdistQC_of_C11G3_eventually_P6HQ` 的 `∀ {a₀}, 0 ≤ a₀ → hpin →` 换成 K 层初始数据

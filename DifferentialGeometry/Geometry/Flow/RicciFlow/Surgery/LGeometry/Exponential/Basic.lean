@@ -404,8 +404,8 @@ private theorem exists_eq_of_initialVector {m : Fin (H.eventCount + 1)}
     by
       filter_upwards [(hgeo₂ 0 h0J).2.1.continuousAt.preimage_mem_nhds
         ((transferSet W₁ W₂ hk₁ hk₂).isOpen.mem_nhds hU), hJo.mem_nhds h0J,
-        Ioo_mem_nhds (show -W₁.b < 0 by linarith) hb₁,
-        Ioo_mem_nhds (show -W₂.b < 0 by linarith) hb₂'] with r h1 h2 h3 h4
+        Ioo_mem_nhds (neg_lt_zero.mpr hb₁) hb₁,
+        Ioo_mem_nhds (neg_lt_zero.mpr hb₂') hb₂'] with r h1 h2 h3 h4
       exact ⟨h1, h2, h3, h4⟩
   obtain ⟨η, hη, hηs⟩ := Metric.eventually_nhds_iff.1 hev
   have hK : ∀ r ∈ Ioo (-η) η, lRegularizedCurve W₂.S T x₂ Z₂ r ∈ transferSet W₁ W₂ hk₁ hk₂ ∧
@@ -431,9 +431,11 @@ private theorem exists_eq_of_initialVector {m : Fin (H.eventCount + 1)}
       rw [← sq_abs]
       exact pow_lt_pow_left₀ (abs_lt.2 (hK r hr).2.2.2) (abs_nonneg r) two_ne_zero
     have hr0 := sq_nonneg r
-    exact transferIsometricAt_of_lt W₁ W₂ hk₁ hk₂ (hreg₁ r hr) (hreg₂ r hr) (by linarith)
-      (by linarith) (by rw [ha₁]; linarith) (by rw [ha₂]; linarith)
-  have h0 : (0 : ℝ) ∈ Ioo (-η) η := ⟨by linarith, hη⟩
+    exact transferIsometricAt_of_lt W₁ W₂ hk₁ hk₂ (hreg₁ r hr) (hreg₂ r hr)
+      (sub_lt_sub_left hr₁ T) (sub_lt_sub_left hr₂ T)
+      (by rw [ha₁, zero_pow two_ne_zero, sub_zero]; exact sub_le_self _ hr0)
+      (by rw [ha₂, zero_pow two_ne_zero, sub_zero]; exact sub_le_self _ hr0)
+  have h0 : (0 : ℝ) ∈ Ioo (-η) η := ⟨neg_lt_zero.mpr hη, hη⟩
   obtain ⟨δ, hδ, hδf⟩ := exists_isLRegularizedGeodesicOn_transfer W₁ W₂ hk₁ hk₂ isOpen_Ioo h0
     (lRegularizedCurve W₂.S T x₂ Z₂) (fun r hr => hgeo₂ r (hK r hr).2.1)
     (fun r hr => (hK r hr).1) hreg₁ hmet
@@ -441,7 +443,8 @@ private theorem exists_eq_of_initialVector {m : Fin (H.eventCount + 1)}
     apply W₁.injective ⟨m, hk₁⟩
     rw [hδf 0 h0 m hk₁ hk₂, lRegularizedCurve_zero]
     exact hx.symm
-  have hT₂ : T ∈ W₂.D.regular := by simpa using hreg₂ 0 h0
+  have hT₂ : T ∈ W₂.D.regular := by
+    simpa only [zero_pow two_ne_zero, sub_zero] using hreg₂ 0 h0
   have hcomp : (W₁.f ⟨m, hk₁⟩ ∘ δ) =ᶠ[𝓝 (0 : ℝ)]
       (W₂.f ⟨m, hk₂⟩ ∘ lRegularizedCurve W₂.S T x₂ Z₂) :=
     Filter.eventually_of_mem (isOpen_Ioo.mem_nhds h0) fun r hr => hδf r hr m hk₁ hk₂
@@ -463,7 +466,7 @@ private theorem exists_eq_of_initialVector {m : Fin (H.eventCount + 1)}
   have hcurve : IsLRegularizedCurveOn W₁.S T δ (Ioo (-η) η) x₁ Z₁ := ⟨hδ0, hvel, hδ⟩
   have hc₁ := lRegularizedCurve_eqOn W₁.S W₁.solution T isOpen_Ioo isPreconnected_Ioo h0 hcurve
   refine ⟨η, hη, fun r hr j hj₁ hj₂ => ?_⟩
-  have hrK : r ∈ Ioo (-η) η := ⟨by linarith [hr.1], hr.2⟩
+  have hrK : r ∈ Ioo (-η) η := ⟨(neg_lt_zero.mpr hη).trans_le hr.1, hr.2⟩
   rw [hc₁ hrK, hδf r hrK j hj₁ hj₂]
 
 end LWindow

@@ -303,16 +303,14 @@ theorem eigenvector_crossRightLimit_perK_from_uniform_β
     1 + ∑ P : TensorCompIdx (E := E) r s, Cu P k with hCu_max_def
   have hCu_max_nn : ∀ k, 0 ≤ Cu_max k := fun k => by
     rw [hCu_max_def]
-    have h_sum_nn : 0 ≤ ∑ P : TensorCompIdx (E := E) r s, Cu P k :=
-      Finset.sum_nonneg (fun P _ => hCu_nn P k)
-    linarith
+    exact add_nonneg zero_le_one (Finset.sum_nonneg (fun P _ => hCu_nn P k))
   have hCu_le_max : ∀ P k, Cu P k ≤ Cu_max k := by
     intro P k
     rw [hCu_max_def]
     have h_single : Cu P k ≤ ∑ P' : TensorCompIdx (E := E) r s, Cu P' k :=
       Finset.single_le_sum (f := fun P' => Cu P' k)
         (fun P' _ => hCu_nn P' k) (Finset.mem_univ P)
-    linarith
+    exact h_single.trans (le_add_of_nonneg_left zero_le_one)
   set S : M → Finset M := fun α' => transportChartCenters (I := I) (M := M) α'
     with hS_def
   set CT : ℕ := (S α).card *
@@ -449,7 +447,7 @@ theorem eigenvector_crossRightLimit_perK_from_uniform_β
             Finset.sum_le_sum (fun Q _hQ => h_each_compact_le β Q))
       _ = (CT : ℝ≥0∞) * RHS_each := by
           simp only [Finset.sum_const, hCT_def, nsmul_eq_mul, Nat.cast_mul]
-          ring
+          exact (mul_assoc _ _ _).symm
   have h_cutoff_max_le : iteratedWeakSobolevNorm (d := d) K' 2
       (fun y => ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s
           (tensorResolventEigenbasisVec (I := I) (M := M)
@@ -494,7 +492,7 @@ theorem eigenvector_crossRightLimit_perK_from_uniform_β
     mul_le_mul_of_nonneg_left h_cutoff_le_final (zero_le)
   have hCu_max_nn_K' : 0 ≤ Cu_max K' := hCu_max_nn _
   have h_packCT : (CT : ℝ≥0∞) = ENNReal.ofReal (CT : ℝ) := by
-    simp [hCT_def, ENNReal.ofReal_natCast]
+    simp only [ENNReal.ofReal_natCast]
   have h_pack_left :
       ENNReal.ofReal i.fst.val *
         (ENNReal.ofReal (Cu_max K') *
@@ -549,7 +547,7 @@ theorem eigenvector_crossRightLimit_perK_from_uniform_β
                     ‖tensorResolventEigenbasisVec (I := I) (M := M)
                       (tensorResolventL2_isCompactOperator
                         (I := I) (M := M) g r s) i‖)) := by
-            ring
+            exact (mul_assoc _ _ _).symm
       _ = ENNReal.ofReal (i.fst.val * Cu_max K') *
             (ENNReal.ofReal (CT : ℝ) *
               (ENNReal.ofReal (CN * (i.fst.val)⁻¹ ^ eN) *
@@ -564,7 +562,7 @@ theorem eigenvector_crossRightLimit_perK_from_uniform_β
                 ‖tensorResolventEigenbasisVec (I := I) (M := M)
                   (tensorResolventL2_isCompactOperator
                     (I := I) (M := M) g r s) i‖) := by
-            ring
+            exact (mul_assoc _ _ _).symm
       _ = ENNReal.ofReal (i.fst.val * Cu_max K' * (CT : ℝ)) *
             (ENNReal.ofReal (CN * (i.fst.val)⁻¹ ^ eN) *
               ENNReal.ofReal
@@ -578,7 +576,7 @@ theorem eigenvector_crossRightLimit_perK_from_uniform_β
               ‖tensorResolventEigenbasisVec (I := I) (M := M)
                 (tensorResolventL2_isCompactOperator
                   (I := I) (M := M) g r s) i‖ := by
-            ring
+            exact (mul_assoc _ _ _).symm
       _ = ENNReal.ofReal (i.fst.val * Cu_max K' * (CT : ℝ) *
             (CN * (i.fst.val)⁻¹ ^ eN)) *
             ENNReal.ofReal
@@ -593,7 +591,7 @@ theorem eigenvector_crossRightLimit_perK_from_uniform_β
     have h_reorder :
         i.fst.val * Cu_max K' * (CT : ℝ) * (CN * (i.fst.val)⁻¹ ^ eN) =
           (Cu_max K' * (CT : ℝ) * CN) * (i.fst.val * (i.fst.val)⁻¹ ^ eN) := by
-      ring
+      ac_rfl
     rw [h_reorder]
     have hCC_nn : 0 ≤ Cu_max K' * (CT : ℝ) * CN := by
       have h1 : 0 ≤ Cu_max K' * (CT : ℝ) := mul_nonneg hCu_max_nn_K' hCT_real_nn

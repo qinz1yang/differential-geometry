@@ -91,10 +91,9 @@ theorem exists_tail_BQ (h : PartialBoundaryFamilyOnSeqV2_BQ K A W g B R βd εN 
     ∃ N : ℕ, R.tail ≤ N ∧ ∀ n : ℕ, N ≤ n →
       ∃ P : BoundaryExportPacket (W n) (g n) K A (boundaryCounterexampleRatio δStar (n + 1))
         (cuspTolerance_BCUSP1 (closedβV3 R.later.split.β₁ R.later.excl 1) βd εN), P.cusp = B n := by
-  obtain ⟨-, -, -, -, -, -, δ, -, -, hn⟩ := h
-  exact ⟨R.tail, le_rfl, fun n hN => by
-    obtain ⟨P, hP, -⟩ := hn n hN
-    exact ⟨P, hP⟩⟩
+  obtain ⟨δ, hδ⟩ := h.2.2.2.2.2.2
+  refine ⟨R.tail, le_rfl, fun n hN => ?_⟩
+  exact (hδ.2.2 n hN).imp fun P hP => hP.1
 
 /-- **Consumer**: on the register's tail the member's ratio is below T3B's cusp tolerance
 `βd²/1000`. -/

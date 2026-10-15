@@ -101,24 +101,24 @@ theorem exists_uniform_first_cap_discarding_event_of_not_surviving
                   metricDerivNorm j (S.base.metric t)
                     ((Q.val.metric t).restrictOpen (standardCapWindow D))
                     (StandardCap.metric.restrictOpen (standardCapWindow D)) y < ε := by
-  obtain ⟨P, Creset, Cbirth, hP, hCreset, hCbirth, hwindow⟩ :=
-    exists_uniform_prepared_incoming_cap_window_flow_of_backward_trace Θ C hΘ hΘ1
-  obtain ⟨Rtip, εtip, hRtip, hεtip, hcross⟩ :=
-    exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_of_standard_metric_close Θ hΘ.le hΘ1
+  rcases exists_uniform_prepared_incoming_cap_window_flow_of_backward_trace Θ C hΘ hΘ1 with
+    ⟨P, Creset, Cbirth, hP, hCreset, hCbirth, hwindow⟩
+  rcases exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_of_standard_metric_close Θ hΘ.le hΘ1 with
+    ⟨Rtip, εtip, hRtip, hεtip, hcross⟩
   refine ⟨P, Creset, Cbirth, hP, hCreset, hCbirth, ?_⟩
   intro E H₀ _ _ _ _ _ I _ a Rtarget ε ha hε N
   let b := max a Rtip
   let D := max (b + 2) (Rtarget + 1)
   have hb : 0 < b := ha.trans_le (le_max_left _ _)
-  have hD : 0 < D := lt_of_lt_of_le (by linarith : 0 < b + 2) (le_max_left _ _)
+  have hD : 0 < D := lt_of_lt_of_le (add_pos hb zero_lt_two) (le_max_left _ _)
   have haD : a + 1 < D := by
     have haB : a ≤ b := le_max_left _ _
     have hBD : b + 2 ≤ D := le_max_left _ _
-    linarith
-  have htarget : Rtarget < D := lt_of_lt_of_le (by linarith) (le_max_right _ _)
-  obtain ⟨ηcut, hηcut, hcross⟩ := hcross b (le_max_right _ _)
-  obtain ⟨R, hDR, m₀, hm₀, ζ₀, δwindow, hζ₀, hζhalf, hδwindow, hwindow⟩ :=
-    hwindow (I := I) D ε (min ε εtip) hD hε (lt_min hε hεtip) N
+    exact (add_lt_add_of_le_of_lt haB one_lt_two).trans_le hBD
+  have htarget : Rtarget < D := lt_of_lt_of_le (lt_add_one _) (le_max_right _ _)
+  rcases hcross b (le_max_right _ _) with ⟨ηcut, hηcut, hcross⟩
+  rcases hwindow (I := I) D ε (min ε εtip) hD hε (lt_min hε hεtip) N with
+    ⟨R, hDR, m₀, hm₀, ζ₀, δwindow, hζ₀, hζhalf, hδwindow, hwindow⟩
   refine ⟨D, hD, haD, htarget, R, hDR, m₀, hm₀, ζ₀, min δwindow ηcut,
     hζ₀, hζhalf, lt_min hδwindow hηcut, ?_⟩
   intro M _ _ _ _ g x₀ δ k d A hA Dbig m ζ w hR hm hζ hDD inc
@@ -133,13 +133,13 @@ theorem exists_uniform_first_cap_discarding_event_of_not_surviving
       exact ⟨y.val, y.property, rfl⟩
     · rintro ⟨y, hy, rfl⟩
       exact ⟨⟨y, hy⟩, rfl⟩
-  obtain ⟨i, hf, hil, hpast, zbad, p, Atrace, hbirthTrace, hbad⟩ :=
-    H.exists_first_event_trace_without_regularCrossing first last hle J (by rwa [hrange])
+  rcases H.exists_first_event_trace_without_regularCrossing first last hle J (by rwa [hrange]) with
+    ⟨i, hf, hil, hpast, zbad, p, Atrace, hbirthTrace, hbad⟩
   let z : standardCapWindow D := ⟨zbad.val.val, by
     change ‖zbad.val.val‖ < D + 1
     have hz := zbad.property
     change ‖zbad.val.val‖ ≤ a at hz
-    linarith⟩
+    exact hz.trans_lt ((lt_add_one a).trans (haD.trans (lt_add_one D)))⟩
   have hincz : inc z = zbad.val := Subtype.ext rfl
   have hanchor : Atrace.point first le_rfl hf = Jbig (inc z) := by
     rw [hincz]
@@ -148,19 +148,15 @@ theorem exists_uniform_first_cap_discarding_event_of_not_surviving
       ∀ c, (records j).delta c ≤ δwindow := by
     intro j hj hji c
     exact (hdelta j hj (hji.trans (i.castSucc_lt_succ.le.trans hil)) c).trans (min_le_left _ _)
-  have hderivPrior : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ i.castSucc →
-      ∀ x : (H.stage j.castSucc).Carrier, ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
-        q₀ < (H.event j).incoming.flow.scalar t x →
-        |derivWithin (fun v => (H.event j).incoming.flow.scalar v x) (Iic t) t| ≤
-          C * (H.event j).incoming.flow.scalar t x ^ 2 :=
-    fun j hj hji => hderiv j hj (hji.trans (i.castSucc_lt_succ.le.trans hil))
+  have hderivPrior := fun (j : Fin H.eventCount) (hj : first ≤ j.castSucc)
+    (hji : j.succ ≤ i.castSucc) => hderiv j hj (hji.trans (i.castSucc_lt_succ.le.trans hil))
   have htimei : q * (H.time i.succ - H.time first) ≤ Θ :=
     (mul_le_mul_of_nonneg_left (sub_le_sub_right (H.time_strictMono.monotone hil) _) hq.le).trans htime
-  obtain ⟨hp, Ξ, hΞs, hbirth, hmarked, hΞ, gflow, S, hslabs, hlast, hS, hSzero,
-    hmetric, hgram, hcurv, Q, hQ, hclose⟩ :=
-    hwindow w hR hm hζ H first i.castSucc hf (H.time i.succ) (H.event i).incoming
+  rcases hwindow w hR hm hζ H first i.castSucc hf (H.time i.succ) (H.event i).incoming
       (H.event i).terminal (H.event_initial i) Jbig hJbig q q₀ a₀ hq hq₀ hq₀Q haq hzero
-      parameters records hfixed hlower hδprior hderivPrior (hderiv i hf hil) htimei z p Atrace hanchor
+      parameters records hfixed hlower hδprior hderivPrior (hderiv i hf hil) htimei z p Atrace hanchor with
+    ⟨hp, Ξ, hΞs, hbirth, hmarked, hΞ, gflow, S, hslabs, hlast, hS, hSzero,
+      hmetric, hgram, hcurv, Q, hQ, hclose⟩
   let age := q * (H.time i.succ - H.time first)
   have hage : 0 < age := mul_pos hq (sub_pos.mpr (H.time_strictMono (hf.trans_lt i.castSucc_lt_succ)))
   let Φ := H.backwardSurvivorIncomingMap first i.castSucc hf (H.event i).incoming ∘ Ξ
@@ -169,29 +165,22 @@ theorem exists_uniform_first_cap_discarding_event_of_not_surviving
   have hΦinj : Injective Φ :=
     (H.backwardSurvivorIncomingMap_injective _ _ _ _).comp hΞs.isEmbedding.injective
   have hmet : S.base.metric age = localPullMetric (scaleMetric q hq (H.event i).terminal.metric) Φ hΦ := by
-    apply SmoothRiemannianMetric.ext_inner
-    intro x v z
     have hc : H.time first + age / q = H.time i.succ := by
       dsimp only [age]
       rw [mul_div_cancel_left₀ _ hq.ne']
       ring
     rw [hmetric, hc, hlast _ ⟨(H.event i).incoming.lt.le, le_rfl⟩,
       H.backwardSurvivorIncomingMetric_terminal]
-    rw [localPullMetric_inner, scaleMetric_inner, localPullMetric_inner, localPullMetric_inner, scaleMetric_inner]
-    rw [mfderiv_comp x
-      ((H.backwardSurvivorIncomingMap_isLocalDiffeomorph _ _ _ _).contMDiff.mdifferentiableAt (by simp))
-      (hΞ.contMDiff.mdifferentiableAt (by simp))]
-    rfl
-  have hcp : ∀ x : standardCapWindow D, ‖x.val‖ < D → ∀ j ≤ 2,
-      metricDerivNorm j (localPullMetric (scaleMetric q hq (H.event i).terminal.metric) Φ hΦ)
-        ((Q.val.metric age).restrictOpen (standardCapWindow D))
-        (StandardCap.metric.restrictOpen (standardCapWindow D)) x ≤ εtip := by
-    intro x _ j hj
-    rw [← hmet]
-    exact ((hclose age ⟨hage.le, le_rfl⟩).2 j hj x).le.trans (min_le_right _ _)
+    rw [localPullMetric_scaleMetric, localPullMetric_scaleMetric]
+    apply congrArg (scaleMetric q hq)
+    simp only [localPullMetric, Φ, SmoothRiemannianMetric.pullbackOfImmersion_comp]
+  have hcp := fun (x : standardCapWindow D) (_ : ‖x.val‖ < D) (j : ℕ) (hj : j ≤ 2) => by
+    have hc := ((hclose age ⟨hage.le, le_rfl⟩).2 j hj x).le.trans (min_le_right _ _)
+    rw [hmet] at hc
+    exact hc
   have hcut := hcross H i parameters (records i) (records i).old_eq_retained
     (fun c => (hdelta i hf hil c).trans (min_le_right _ _)) Rtip D le_rfl (le_max_right _ _)
-    (by have := le_max_left (b + 2) (Rtarget + 1); dsimp only [D] at *; linarith)
+    (by have hBD : b + 2 ≤ D := le_max_left _ _; linarith only [hBD])
     Q age ⟨hage.le, htimei⟩ Φ hΦ hΦinj q hq hcp
   have hdiscard : ∀ x ∈ Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ b},
       ∃ z : (H.event i).transition.trace.tubes.core, z.val = x.val ∧

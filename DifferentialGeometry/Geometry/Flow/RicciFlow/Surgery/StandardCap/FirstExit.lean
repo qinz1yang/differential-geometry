@@ -46,27 +46,22 @@ private theorem first_exit_distance_lower
       riemannianEDistOf gX (γ 0) (γ τ) ≠ ⊤ ∧
       R / 2 ≤ (riemannianEDistOf gX (γ 0) (γ τ)).toReal := by
   have hstartR : γ 0 ∈ riemannianBallOf gX pole R :=
-    hstart.trans_le (ENNReal.ofReal_le_ofReal (by linarith))
+    hstart.trans_le (ENNReal.ofReal_le_ofReal (half_le_self hR.le))
   obtain ⟨τ, hτ, hstay, hfront⟩ := DifferentialGeometry.exists_first_exit_frontier
     hK hT hγ.continuousOn (hball hstartR) hexit
-  have hfar : ENNReal.ofReal R ≤ riemannianEDistOf gX pole (γ τ) := by
+  have hdist : ENNReal.ofReal (R / 2) ≤ riemannianEDistOf gX (γ 0) (γ τ) := by
     apply le_of_not_gt
     intro hlt
-    exact hfront.2 (hball hlt)
-  have hdist : ENNReal.ofReal (R / 2) ≤ riemannianEDistOf gX (γ 0) (γ τ) := by
-    have hR2 : 0 ≤ R / 2 := by linarith
-    by_contra hnot
-    have hh : riemannianEDistOf gX pole (γ τ) < ENNReal.ofReal R := by
-      calc
-        _ ≤ riemannianEDistOf gX pole (γ 0) + riemannianEDistOf gX (γ 0) (γ τ) :=
-          riemannianEDistOf_triangle gX pole (γ 0) (γ τ)
-        _ < ENNReal.ofReal (R / 2) + ENNReal.ofReal (R / 2) :=
-          ENNReal.add_lt_add hstart (lt_of_not_ge hnot)
-        _ = ENNReal.ofReal R := by
-          rw [← ENNReal.ofReal_add hR2 hR2]
-          congr 1
-          ring
-    exact (not_lt_of_ge hfar) hh
+    apply hfront.2
+    apply hball
+    show riemannianEDistOf gX pole (γ τ) < ENNReal.ofReal R
+    calc
+      _ ≤ riemannianEDistOf gX pole (γ 0) + riemannianEDistOf gX (γ 0) (γ τ) :=
+        riemannianEDistOf_triangle gX pole (γ 0) (γ τ)
+      _ < ENNReal.ofReal (R / 2) + ENNReal.ofReal (R / 2) :=
+        ENNReal.add_lt_add hstart hlt
+      _ = ENNReal.ofReal R := by
+        rw [← ENNReal.ofReal_add (half_pos hR).le (half_pos hR).le, add_halves]
   have hfinite : riemannianEDistOf gX (γ 0) (γ τ) ≠ ⊤ :=
     ne_top_of_le_ne_top ENNReal.ofReal_ne_top
       (DifferentialGeometry.edistOf_le_arcLength gX hτ.1.le

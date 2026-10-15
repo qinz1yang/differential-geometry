@@ -40,13 +40,7 @@ theorem DepthExtendable.congr (h : DepthExtendable H t y R σ T)
   intro A hA
   obtain ⟨K, hK, hev⟩ := h A hA
   refine ⟨K, hK, ?_⟩
-  have key : ∀ m m' : ℕ, m = m' →
-      (H m).isTracedRegion (t m) (y m) (A / Real.sqrt (R m)) (T / R m) (K * R m) →
-      (H m').isTracedRegion (t m') (y m') (A / Real.sqrt (R m')) (T / R m') (K * R m') := by
-    rintro m _ rfl hm
-    exact hm
-  filter_upwards [hev, hσ] with i hi he
-  exact key _ _ he hi
+  exact (hev.and hσ).mono fun i ⟨hi, he⟩ => he ▸ hi
 
 end ObservedHistory
 

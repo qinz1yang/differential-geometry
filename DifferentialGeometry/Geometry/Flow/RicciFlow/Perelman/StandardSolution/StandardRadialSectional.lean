@@ -41,6 +41,16 @@ theorem exists_uniform_standard_radial_sphere_tangent_sectional_lower_bound
               (mfderiv (𝓡 2) (𝓡 3) f z u) (mfderiv (𝓡 2) (𝓡 3) f z v)
               (mfderiv (𝓡 2) (𝓡 3) f z v) (mfderiv (𝓡 2) (𝓡 3) f z u) := by
   classical
+  let _ : IsManifold (𝓡 2) ∞ S2 := inferInstance
+  let _ : IsManifold (𝓡 2) 1 S2 := inferInstance
+  let _ : IsManifold IC ∞ C := inferInstance
+  let _ : IsManifold IC 1 C := inferInstance
+  let _ : TopologicalSpace (Bundle.TotalSpace (EuclideanSpace ℝ (Fin 2) × ℝ)
+      (TangentSpace IC : C → Type)) := inferInstance
+  let _ : FiberBundle (EuclideanSpace ℝ (Fin 2) × ℝ)
+      (TangentSpace IC : C → Type) := inferInstance
+  let _ : VectorBundle ℝ (EuclideanSpace ℝ (Fin 2) × ℝ)
+      (TangentSpace IC : C → Type) := inferInstance
   let P (S : StandardSolution) (t r : ℝ) : Prop :=
     ∃ f : S2 → E3, IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ f ∧
       frontier (Metric.closedBall (0 : E3) r) = range f ∧
@@ -59,27 +69,28 @@ theorem exists_uniform_standard_radial_sphere_tangent_sectional_lower_bound
       t ∈ Icc 0 theta ∧ (n : ℝ) + 1 ≤ r ∧ ¬ P S t r := by
     by_contra h
     apply hnot
-    refine ⟨(n : ℝ) + 1, by positivity, ?_⟩
+    refine ⟨(n : ℝ) + 1,
+      add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one, ?_⟩
     intro S t ht r hr
     exact not_not.mp fun hn => h ⟨S, t, r, ht, hr, hn⟩
   choose S time r htime hr hfail using hbad
-  have hrpos (n : ℕ) : 0 < r n := (by positivity : (0 : ℝ) < (n : ℝ) + 1).trans_le (hr n)
+  have hrpos (n : ℕ) : 0 < r n := (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one).trans_le (hr n)
   let x (n : ℕ) : E3 := r n • (Geometry.Neck.spherePoint : E3)
   have hxnorm (n : ℕ) : ‖x n‖ = r n := by
     simp only [x, norm_smul, Real.norm_eq_abs, abs_of_pos (hrpos n), norm_eq_of_mem_sphere, mul_one]
   have hescape : Tendsto (fun n =>
       (riemannianEDistOf ((S n).val.metric 0) 0 (x n)).toReal) atTop atTop := by
     have hrinf : Tendsto r atTop atTop := tendsto_atTop_mono
-      (fun n : ℕ => (show (n : ℝ) ≤ (n : ℝ) + 1 by linarith).trans (hr n))
+      (fun n : ℕ => (show (n : ℝ) ≤ (n : ℝ) + 1 from le_add_of_nonneg_right zero_le_one).trans (hr n))
       tendsto_natCast_atTop_atTop
     apply hrinf.congr'
     filter_upwards with n
     rw [(S n).val.initial, StandardCap.distance_zero, hxnorm]
   obtain ⟨t, ht, sigma, hsigma, htlim⟩ := isCompact_Icc.tendsto_subseq htime
   let tau := (theta + 1) / 2
-  have htau : 0 < tau := by dsimp [tau]; linarith
-  have htau1 : tau < 1 := by dsimp [tau]; linarith
-  have hthetau : theta ≤ tau := by dsimp [tau]; linarith
+  have htau : 0 < tau := by dsimp only [tau]; linarith only [htheta]
+  have htau1 : tau < 1 := by dsimp only [tau]; linarith only [htheta1]
+  have hthetau : theta ≤ tau := by dsimp only [tau]; linarith only [htheta1]
   obtain ⟨psi, G, F, hpsi, hconv, hpolar, hlocal⟩ :=
     exists_standard_cylinder_metric_subsequence_at_tendsto_time htau htau1
       (S ∘ sigma) (x ∘ sigma) (time ∘ sigma)

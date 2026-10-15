@@ -63,9 +63,10 @@ theorem standard_curvature_derivative_bounds_of_terminal_scalar_bound
   let B := max A 1
   have hB : 0 < B := lt_of_lt_of_le zero_lt_one (le_max_right _ _)
   let K := 100 * (T * B / tau)
-  have hK : 0 < K := by dsimp [K]; positivity
+  have hK : 0 < K :=
+    mul_pos (by norm_num : (0 : ℝ) < 100) (div_pos (mul_pos hT hB) htau)
   let rho := (R - r) / 2
-  have hrho : 0 < rho := by dsimp [rho]; linarith
+  have hrho : 0 < rho := half_pos (sub_pos.mpr hrR)
   let rad := rho * Real.sqrt K
   have hrad : 0 < rad := mul_pos hrho (Real.sqrt_pos.mpr hK)
   let C : ℕ → ℝ := fun m => max 0
@@ -73,8 +74,8 @@ theorem standard_curvature_derivative_bounds_of_terminal_scalar_bound
   refine ⟨C, fun m => le_max_left _ _, ?_⟩
   intro S t ht htau_t htT p hscalar m s hs y hy
   let a := t - tau
-  have ha : 0 < a := by dsimp [a]; linarith
-  have hat : a < t := by dsimp [a]; linarith
+  have ha : 0 < a := by dsimp [a]; linarith only [htau, htau_t]
+  have hat : a < t := sub_lt_self t htau
   have htime := (mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos t).mp ht
   have hdom : Icc a t ⊆ S.domain := by
     intro v hv
@@ -102,30 +103,39 @@ theorem standard_curvature_derivative_bounds_of_terminal_scalar_bound
         _ ≤ ENNReal.ofReal r + ENNReal.ofReal rho :=
           add_le_add hy ((S.terminal_edist_le ha.le hat.le ht y z).trans hz)
         _ = ENNReal.ofReal (r + rho) := (ENNReal.ofReal_add hr hrho.le).symm
-        _ ≤ ENNReal.ofReal R := ENNReal.ofReal_le_ofReal (by dsimp [rho]; linarith)
+        _ ≤ ENNReal.ofReal R := ENNReal.ofReal_le_ofReal
+          (by dsimp [rho]; linarith only [hrR])
     have hRz : metricScalarAt (S.metric t) z ≤ B := (hscalar z hzR).trans (le_max_left _ _)
     have hhn := S.scalar_time_mul_le (ha.le.trans hv.1) hv.2 ht z
     have hlow := S.one_le_scalar v (hdom hv) z
-    have hvTau : tau ≤ v := by dsimp [a] at hv; linarith [hv.1]
+    have hvTau : tau ≤ v := by dsimp [a] at hv; linarith only [htau_t, hv.1]
     have hupper : metricScalarAt (S.metric v) z ≤ T * B / tau := by
       apply (le_div_iff₀ htau).mpr
       have hh : t * metricScalarAt (S.metric t) z ≤ T * B :=
         (mul_le_mul_of_nonneg_left hRz htime.1).trans
           (mul_le_mul_of_nonneg_right htT hB.le)
       have hl : tau * metricScalarAt (S.metric v) z ≤ v * metricScalarAt (S.metric v) z :=
-        mul_le_mul_of_nonneg_right hvTau (by linarith)
-      nlinarith only [hl, hhn, hh]
+        mul_le_mul_of_nonneg_right hvTau (zero_le_one.trans hlow)
+      calc
+        metricScalarAt (S.metric v) z * tau = tau * metricScalarAt (S.metric v) z :=
+          mul_comm _ _
+        _ ≤ v * metricScalarAt (S.metric v) z := hl
+        _ ≤ t * metricScalarAt (S.metric t) z := hhn
+        _ ≤ T * B := hh
     have hRm := S.normSq_rm_le_scalar_sq v (hdom hv) z
     change normSq0S (S.metric v) z 4 (metricRm04 (S.metric v) z) ≤ _
-    dsimp only [K]
-    nlinarith [sq_le_sq₀ (by linarith : 0 ≤ metricScalarAt (S.metric v) z)
-      (by positivity : 0 ≤ T * B / tau) |>.mpr hupper]
+    have hsq : metricScalarAt (S.metric v) z ^ 2 ≤ (T * B / tau) ^ 2 :=
+      (sq_le_sq₀ (zero_le_one.trans hlow) (div_pos (mul_pos hT hB) htau).le).mpr hupper
+    calc
+      _ ≤ 100 ^ 2 * metricScalarAt (S.metric v) z ^ 2 := hRm
+      _ ≤ 100 ^ 2 * (T * B / tau) ^ 2 := mul_le_mul_of_nonneg_left hsq (sq_nonneg _)
+      _ = K ^ 2 := by dsimp only [K]; ring
   have hshi := Perelman.KappaSolutions.shi_local_curvDerivNorm_terminal_of_solution_jets
     S.toSolutionOn S.isSolutionOn (by simp) hat hK hrad hdom hreg y hball hcurv
-    m s ⟨by dsimp [a]; linarith [hs.1], hs.2⟩ y
+    m s ⟨by dsimp [a]; linarith only [htau, hs.1], hs.2⟩ y
     (by rw [riemannianEDistOf_self]; exact bot_le)
   have ht_a : t - a = tau := by dsimp [a]; ring
-  have hs_a : tau / 2 ≤ s - a := by dsimp [a]; linarith [hs.1]
+  have hs_a : tau / 2 ≤ s - a := by dsimp [a]; linarith only [hs.1]
   norm_num only [ht_a, finrank_euclideanSpace, Fintype.card_fin] at hshi
   apply hshi.trans
   apply le_trans _ (le_max_right 0 _)

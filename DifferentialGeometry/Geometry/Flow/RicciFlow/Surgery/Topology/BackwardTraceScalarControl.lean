@@ -102,6 +102,14 @@ private theorem lipschitzOnWith_inv_max_stageMetric_scalar (k : Fin (K.eventCoun
     exact (K.event i).incoming.lipschitzOnWith_inv_max_scalar_of_derivativeBoundBefore hq hqcan
       (hnext i rfl) (hcurrent i rfl) x
 
+private theorem abs_sub_le_mul_sub_of_bounds {a b c C s u t : ℝ}
+    (hab : |a - b| ≤ C * (s - u)) (hbc : |b - c| ≤ C * (t - s)) :
+    |a - c| ≤ C * (t - u) := by
+  calc
+    |a - c| ≤ |a - b| + |b - c| := abs_sub_le a b c
+    _ ≤ C * (s - u) + C * (t - s) := add_le_add hab hbc
+    _ = C * (t - u) := by ring
+
 theorem inv_max_stageMetric_scalar_sub_le_of_derivativeBoundBefore
     {first k : Fin (K.eventCount + 1)} {hle : first ≤ k} {x : (K.stage k).Carrier}
     (A : BackwardPointTrace K first k hle x) {Ctime : ℝ≥0} {qcan q t : ℝ}
@@ -131,13 +139,7 @@ theorem inv_max_stageMetric_scalar_sub_le_of_derivativeBoundBefore
       abs_of_nonneg (sub_nonneg.mpr htk)] at htop
     simp only [K.stageMetric_initial] at htop
     rw [ObservedHistory.stageMetric_castSucc_apply]
-    have htri := abs_sub_le
-      ((max q ((K.event j').incoming.flow.scalar v (A.point j'.castSucc hfj hjk)))⁻¹)
-      ((max q (metricScalarAt (K.initialMetric k) x))⁻¹)
-      ((max q (metricScalarAt (K.stageMetric k t) x))⁻¹)
-    change |(max q ((K.event j').incoming.flow.scalar v (A.point j'.castSucc hfj hjk)))⁻¹ -
-      (max q (metricScalarAt (K.stageMetric k t) x))⁻¹| ≤ _
-    nlinarith
+    exact abs_sub_le_mul_sub_of_bounds hstep htop
   · subst heq
     have hpt : A.point j hfj hjk = x := A.endpoint_eq
     rw [hpt]

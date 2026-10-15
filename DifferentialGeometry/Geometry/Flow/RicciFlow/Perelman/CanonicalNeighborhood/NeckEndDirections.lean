@@ -14,6 +14,27 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Toponogov
 
+private theorem sqrt_mul_gt_fourteen {a d : ℝ} (ha : 0 < a) (hd : 0 ≤ d)
+    (h : 196 < a * d ^ 2) : 14 < Real.sqrt a * d := by
+  apply (sq_lt_sq₀ (by norm_num) (mul_nonneg (Real.sqrt_nonneg a) hd)).mp
+  rw [mul_pow, Real.sq_sqrt ha.le]
+  norm_num only [show (14 : ℝ) ^ 2 = 196 by norm_num]
+  exact h
+
+private theorem scaled_triangle_radius_lower_bound {Q d a b : ℝ} (hQ : 0 ≤ Q)
+    (hroot : 14 < Q * d) (hball : Q * b ≤ 7) (htri : d ≤ a + b) :
+    7 < Q * a := by
+  have ht := mul_le_mul_of_nonneg_left htri hQ
+  rw [mul_add] at ht
+  linarith only [hball, ht, hroot]
+
+private theorem side_le_of_scaled_separation {Q s a b c : ℝ} (hQ : 0 < Q)
+    (hs : 0 ≤ s) (hmin : 7 ≤ Q * min a b) (hgap : Q * c < 14 * s) :
+    c ≤ 2 * s * min a b := by
+  apply (mul_le_mul_iff_left₀ hQ).mp
+  have hh := mul_le_mul_of_nonneg_left hmin (mul_nonneg (by norm_num : 0 ≤ (2 : ℝ)) hs)
+  linarith only [hh, hgap]
+
 variable {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
   [SigmaCompactSpace M]
   (g : SmoothRiemannianMetric I3 M)
@@ -108,18 +129,13 @@ theorem exists_card_bound_of_separated_radial_segments
     rw [hyrad] at hh
     exact hh.trans (by dsimp [rho]; linarith only [hball i])
   have hroot : 14 < Real.sqrt (metricScalarAt g (x n)) * dist q (x n : UniformSpace.Completion M) := by
-    apply (sq_lt_sq₀ (by norm_num) (mul_nonneg hQ.le dist_nonneg)).mp
-    rw [mul_pow, Real.sq_sqrt nk.Q_pos.le]
-    norm_num only [show (14 : ℝ) ^ 2 = 196 by norm_num]
-    exact hqn
+    exact sqrt_mul_gt_fourteen nk.Q_pos dist_nonneg hqn
   have hfar (i : ι) : 7 < Real.sqrt (metricScalarAt g (x n)) * t i := by
     have htri := dist_triangle q (y i : UniformSpace.Completion M) (x n : UniformSpace.Completion M)
     rw [dist_comm q (y i : UniformSpace.Completion M), hyrad] at htri
     have hb := (mul_le_mul_of_nonneg_left (hball i) hQ.le)
-    have ht' := mul_le_mul_of_nonneg_left htri hQ.le
     rw [mul_div_cancel₀ _ hQ.ne'] at hb
-    rw [mul_add] at ht'
-    linarith only [hb, ht', hroot]
+    exact scaled_triangle_radius_lower_bound hQ.le hroot hb htri
   have hseparated (i j : ι) (hij : i ≠ j) :
       14 * Real.sin (delta / 4) ≤ Real.sqrt (metricScalarAt g (x n)) * dist (y i) (y j) := by
     by_contra hnsep
@@ -129,10 +145,8 @@ theorem exists_card_bound_of_separated_radial_segments
       · rw [min_eq_left hij]; exact (hfar i).le
       · rw [min_eq_right hji]; exact (hfar j).le
     have hside : dist (y i) (y j) ≤ 2 * Real.sin ((delta / 2) / 2) * min (t i) (t j) := by
-      apply (mul_le_mul_iff_left₀ hQ).mp
-      have hh := mul_le_mul_of_nonneg_left hmin (show 0 ≤ 2 * Real.sin (delta / 4) by positivity)
       rw [show delta / 2 / 2 = delta / 4 by ring]
-      linarith only [hh, lt_of_not_ge hnsep]
+      exact side_le_of_scaled_separation hQ hsin.le hmin (lt_of_not_ge hnsep)
     have hup := comparisonAngle_le_of_side_le_sin_mul_min (ht i).1 (ht j).1 dist_nonneg
       (theta := delta / 2) ⟨by positivity, by linarith [Real.pi_pos]⟩ hside
     have heq : radialComparisonAngle (fun i => gamma i) i j (t i) (t j) =

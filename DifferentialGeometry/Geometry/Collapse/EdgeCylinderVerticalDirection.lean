@@ -80,6 +80,7 @@ theorem exists_edgeCylinderProductChart_vertical {N W S : Type} [MetricSpace N] 
       contMDiff_toFun := hΨ.comp (contMDiff_fst.prodMk (hφ.comp contMDiff_snd))
       contMDiff_invFun := (contMDiff_fst.comp hΨs).prodMk (hφs.comp (contMDiff_snd.comp hΨs)) }
   have hΘ : ∀ p : ℝ × S, Θ p = Ψ (p.1, φ p.2) := fun _ => rfl
+  clear_value Θ
   have he : ∀ p : ℝ × S, e (Θ p) = WithLp.toLp 2 (p.1, (e (φ p.2 : N)).snd) := by
     intro p
     rw [hΘ, hΨdef, splittingProductDiffeomorph_apply, splittingFactorProductEquiv_apply,
@@ -105,8 +106,8 @@ theorem exists_edgeCylinderProductChart_vertical {N W S : Type} [MetricSpace N] 
           ((ContinuousLinearMap.fst ℝ ℝ E2).prod
             ((mfderiv (𝓡 2) 𝓘(ℝ, P) φ p.2).comp (ContinuousLinearMap.snd ℝ ℝ E2))) :=
       hcomp.mfderiv
-    change mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) (fun q : ℝ × S => Ψ (q.1, φ q.2)) p u = _
-    rw [hmf]
+    have hΘfun : (Θ : ℝ × S → N) = fun q : ℝ × S => Ψ (q.1, φ q.2) := funext hΘ
+    rw [hΘfun, hmf]
     rfl
   have hpull : ∀ (p : ℝ × S) (v w : TangentSpace (𝓘(ℝ, ℝ).prod (𝓡 2)) p),
       G.inner (Θ p) (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ p v)

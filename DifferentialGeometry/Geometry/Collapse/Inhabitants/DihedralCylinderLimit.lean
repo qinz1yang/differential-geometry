@@ -94,6 +94,60 @@ theorem dihedralCylinderTargetBall_image (ε L s R : ℝ) (hε : 0 < ε) (hL : 0
   · linarith [hb.2]
   · linarith [hb.1]
 
+private theorem dihedralCylinder_chart_ball_edist_eq
+    (gM : SmoothRiemannianMetric (𝓡 3) sphereCylinderRechart)
+    (gQ : SmoothRiemannianMetric (𝓡 3)
+      (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier)
+    (jm : PartialDiffeomorph (𝓡 3) (𝓡 3) sphereCylinderRechart
+      (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier ∞)
+    (hjm : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (jm : sphereCylinderRechart → _))
+    (hmetric : localPullMetric gQ jm hjm = gM)
+    (n x y : sphereCylinderRechart) (r : ℝ≥0)
+    (hsource : {z | riemannianEDistOf gM n z < (3 * r : ℝ≥0)} ⊆ jm.source)
+    (htarget : {q | riemannianEDistOf gQ (jm n) q < (3 * r : ℝ≥0)} ⊆
+      (jm : sphereCylinderRechart → _) '' jm.source)
+    (hxr : x ∈ jm.source) (hyr : y ∈ jm.source)
+    (hxx : riemannianEDistOf gM n x < ((3 * r : ℝ≥0) / 3 : ℝ≥0))
+    (hyy : riemannianEDistOf gM n y < ((3 * r : ℝ≥0) / 3 : ℝ≥0)) :
+    riemannianEDistOf gM x y = riemannianEDistOf gQ (jm x) (jm y) := by
+  let U : TopologicalSpace.Opens sphereCylinderRechart := ⟨jm.source, jm.open_source⟩
+  let V : TopologicalSpace.Opens
+      (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier :=
+    ⟨(jm : sphereCylinderRechart → _) '' (U : Set sphereCylinderRechart),
+      DifferentialGeometry.image_opens_isOpen jm Subset.rfl⟩
+  let D := DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo jm (U := U) Subset.rfl
+  have hmet : gM.restrictOpen U = Diffeomorph.pullbackMetricCross (gQ.restrictOpen V) D := by
+    apply SmoothRiemannianMetric.ext_inner
+    intro z v w
+    rw [SmoothRiemannianMetric.restrictOpen_inner, Diffeomorph.pullbackMetricCross_inner,
+      SmoothRiemannianMetric.restrictOpen_inner]
+    have hm := congrArg (fun g : SmoothRiemannianMetric (𝓡 3) sphereCylinderRechart =>
+      g.inner (z : sphereCylinderRechart) v w) hmetric
+    rw [localPullMetric_inner (I := 𝓡 3) (J := 𝓡 3)
+      gQ jm hjm (z : sphereCylinderRechart) v w] at hm
+    rw [DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo jm Subset.rfl z v,
+      DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo jm Subset.rfl z w]
+    exact hm.symm
+  let xu : U := ⟨x, hxr⟩
+  let yu : U := ⟨y, hyr⟩
+  have hqx : riemannianEDistOf gQ (jm n) (jm x) < ((3 * r : ℝ≥0) / 3 : ℝ≥0) := by
+    have h := (edistOf_localPullMetric_le gQ jm hjm n x)
+    rw [hmetric] at h
+    exact h.trans_lt hxx
+  have hqy : riemannianEDistOf gQ (jm n) (jm y) < ((3 * r : ℝ≥0) / 3 : ℝ≥0) := by
+    have h := (edistOf_localPullMetric_le gQ jm hjm n y)
+    rw [hmetric] at h
+    exact h.trans_lt hyy
+  calc
+    _ = riemannianEDistOf (gM.restrictOpen U) xu yu :=
+      (DifferentialGeometry.Geometry.Metric.riemannianEDistOf_restrictOpen_eq_of_ball_subset
+        gM U n (3 * r) hsource xu yu hxx hyy).symm
+    _ = riemannianEDistOf (gQ.restrictOpen V) (D xu) (D yu) := by
+      rw [hmet, DifferentialGeometry.Geometry.Metric.edistOf_pullbackMetricCross]
+    _ = riemannianEDistOf gQ (jm x) (jm y) :=
+      DifferentialGeometry.Geometry.Metric.riemannianEDistOf_restrictOpen_eq_of_ball_subset
+        gQ V (jm n) (3 * r) htarget (D xu) (D yu) hqx hqy
+
 theorem dihedralCylinder_ball_edist_eq (ε L s : ℝ) (hε : 0 < ε) (hL : 0 < L)
     (r : ℝ≥0) (hr : 0 < r) (hrs : 3 * (r : ℝ) ≤ s) (hrLs : 3 * (r : ℝ) ≤ L - s)
     (A : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3))
@@ -113,30 +167,12 @@ theorem dihedralCylinder_ball_edist_eq (ε L s : ℝ) (hε : 0 < ε) (hL : 0 < L
   let gQ := dihedralMetric.{u} ε L hε hL
   obtain ⟨jm, hjm, hsrc, htgt, hfun, hn, hmetric, hballs⟩ :=
     exists_dihedralCylinderPointedMetricChart ε L hε hL s hs hsL A
-  let U : TopologicalSpace.Opens sphereCylinderRechart := ⟨jm.source, jm.open_source⟩
-  let V : TopologicalSpace.Opens
-      (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier :=
-    ⟨(jm : sphereCylinderRechart → _) '' (U : Set sphereCylinderRechart),
-      DifferentialGeometry.image_opens_isOpen jm Subset.rfl⟩
-  let D := DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo jm (U := U) Subset.rfl
-  have hmet : gM.restrictOpen U = Diffeomorph.pullbackMetricCross (gQ.restrictOpen V) D := by
-    apply SmoothRiemannianMetric.ext_inner
-    intro z v w
-    rw [SmoothRiemannianMetric.restrictOpen_inner, Diffeomorph.pullbackMetricCross_inner,
-      SmoothRiemannianMetric.restrictOpen_inner]
-    have hm := congrArg (fun g : SmoothRiemannianMetric (𝓡 3) sphereCylinderRechart =>
-      g.inner (z : sphereCylinderRechart) v w) hmetric
-    rw [localPullMetric_inner (I := 𝓡 3) (J := 𝓡 3)
-      (dihedralMetric ε L hε hL) jm hjm (z : sphereCylinderRechart) v w] at hm
-    rw [DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo jm Subset.rfl z v,
-      DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo jm Subset.rfl z w]
-    exact hm.symm
-  have hsource : {z | riemannianEDistOf gM n z < (3 * r : ℝ≥0)} ⊆ (U : Set _) := by
+  have hsource : {z | riemannianEDistOf gM n z < (3 * r : ℝ≥0)} ⊆ jm.source := by
     have h := hballs (3 * (r : ℝ)) (by positivity) hrs hrLs
     change riemannianBallOf gM n ((3 * r : ℝ≥0) : ℝ) ⊆ jm.source at h
     change {z | riemannianEDistOf gM n z < (3 * r : ℝ≥0)} ⊆ jm.source
     simpa only [riemannianBallOf, ENNReal.ofReal_coe_nnreal] using h
-  have htarget : {q | riemannianEDistOf gQ (jm n) q < (3 * r : ℝ≥0)} ⊆ (V : Set _) := by
+  have htarget : {q | riemannianEDistOf gQ (jm n) q < (3 * r : ℝ≥0)} ⊆ (jm : sphereCylinderRechart → _) '' jm.source := by
     have h := dihedralCylinderTargetBall_image ε L s (3 * (r : ℝ)) hε hL hs hsL
       (by positivity) hrs hrLs A
     change riemannianBallOf gQ (dihedralCylinderMap L hL s A n)
@@ -145,10 +181,8 @@ theorem dihedralCylinder_ball_edist_eq (ε L s : ℝ) (hε : 0 < ε) (hL : 0 < L
       (jm : sphereCylinderRechart → _) '' jm.source
     rw [hfun, hsrc]
     simpa only [riemannianBallOf, ENNReal.ofReal_coe_nnreal] using h
-  have hxr : x ∈ U := hballs r hrR (by linarith) (by linarith) hx
-  have hyr : y ∈ U := hballs r hrR (by linarith) (by linarith) hy
-  let xu : U := ⟨x, hxr⟩
-  let yu : U := ⟨y, hyr⟩
+  have hxr : x ∈ jm.source := hballs r hrR (by linarith) (by linarith) hx
+  have hyr : y ∈ jm.source := hballs r hrR (by linarith) (by linarith) hy
   have hthird : (3 * r : ℝ≥0) / 3 = r := by field_simp
   have hxx : riemannianEDistOf gM n x < ((3 * r : ℝ≥0) / 3 : ℝ≥0) := by
     rw [hthird]
@@ -158,24 +192,9 @@ theorem dihedralCylinder_ball_edist_eq (ε L s : ℝ) (hε : 0 < ε) (hL : 0 < L
     rw [hthird]
     simpa only [gM, n, riemannianBallOf, Set.mem_ofPred_eq,
       ENNReal.ofReal_coe_nnreal] using hy
-  have hqx : riemannianEDistOf gQ (jm n) (jm x) < ((3 * r : ℝ≥0) / 3 : ℝ≥0) := by
-    have h := (edistOf_localPullMetric_le gQ jm hjm n x)
-    rw [hmetric] at h
-    exact h.trans_lt hxx
-  have hqy : riemannianEDistOf gQ (jm n) (jm y) < ((3 * r : ℝ≥0) / 3 : ℝ≥0) := by
-    have h := (edistOf_localPullMetric_le gQ jm hjm n y)
-    rw [hmetric] at h
-    exact h.trans_lt hyy
-  calc
-    _ = riemannianEDistOf (gM.restrictOpen U) xu yu :=
-      (DifferentialGeometry.Geometry.Metric.riemannianEDistOf_restrictOpen_eq_of_ball_subset
-        gM U n (3 * r) hsource xu yu hxx hyy).symm
-    _ = riemannianEDistOf (gQ.restrictOpen V) (D xu) (D yu) := by
-      rw [hmet, DifferentialGeometry.Geometry.Metric.edistOf_pullbackMetricCross]
-    _ = riemannianEDistOf gQ (jm x) (jm y) :=
-      DifferentialGeometry.Geometry.Metric.riemannianEDistOf_restrictOpen_eq_of_ball_subset
-        gQ V (jm n) (3 * r) htarget (D xu) (D yu) hqx hqy
-    _ = _ := by rw [hfun]
+  have heq := dihedralCylinder_chart_ball_edist_eq gM gQ jm hjm hmetric n x y r
+    hsource htarget hxr hyr hxx hyy
+  simpa only [hfun] using heq
 theorem dihedralCylinder_ball_image (ε L s r : ℝ) (hε : 0 < ε) (hL : 0 < L)
     (hr : 0 < r) (hrs : 3 * r ≤ s) (hrLs : 3 * r ≤ L - s)
     (A : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)) :

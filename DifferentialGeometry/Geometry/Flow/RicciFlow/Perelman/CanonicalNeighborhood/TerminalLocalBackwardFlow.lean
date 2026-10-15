@@ -201,10 +201,11 @@ theorem exists_local_pullback_solutions_of_terminal_metric_convergence
   obtain ⟨Nsource, hsource⟩ := P.maps.source_subset hK
   obtain ⟨N, hN⟩ := eventually_atTop.mp
     (hbound.and (eventually_ge_atTop Nsource))
+  have htail (i : ℕ) := hN (i + N) (Nat.le_add_left N i)
   have hsourceU (i : ℕ) : (U : Set P.limit.M) ⊆
       (P.maps.partialDiffeomorph (i + N)).source :=
-    hU.trans (hsource (i + N) (hN (i + N) (by omega)).2)
-  let D := RealTimeInterval.closed (-delta) 0 (by linarith : -delta ≤ 0)
+    hU.trans (hsource (i + N) (htail i).2)
+  let D := RealTimeInterval.closed (-delta) 0 (neg_nonpos.mpr hdelta.le)
   have hpull (i : ℕ) :
       ∃ S : SolutionOn (I := I3) (M := U) D,
         IsSolutionOn S ∧ ∀ t (x : U) (v w : TangentSpace I3 x),
@@ -217,11 +218,12 @@ theorem exists_local_pullback_solutions_of_terminal_metric_convergence
       (X.term (P.subseq (i + N))).S (X.term (P.subseq (i + N))).isSolution
       (P.maps.partialDiffeomorph (i + N)) U (hsourceU i)
     exact ⟨S'.timeRestrict D, isSolutionOn_timeRestrict hS'
-      (hN (i + N) (by omega)).1.1
-        (hN (i + N) (by omega)).1.2.1, hmetric⟩
-  choose S hS hmet using hpull
-  exact ⟨delta, hdelta, N, S, hS, hsourceU, hmet, C, hC,
-    fun i m t ht x => (hN (i + N) (by omega)).1.2.2 m t ht x (hU x.property)⟩
+      (htail i).1.1 (htail i).1.2.1, hmetric⟩
+  let S : ℕ → SolutionOn (I := I3) (M := U) D := fun i => (hpull i).choose
+  refine ⟨delta, hdelta, N, S, ?_, hsourceU, ?_, C, hC, ?_⟩
+  · exact fun i => (hpull i).choose_spec.1
+  · exact fun i => (hpull i).choose_spec.2
+  · exact fun i m t ht x => (htail i).1.2.2 m t ht x (hU x.property)
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 

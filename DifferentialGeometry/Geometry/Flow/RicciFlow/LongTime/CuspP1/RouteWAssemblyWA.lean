@@ -144,35 +144,41 @@ theorem false_of_top_routeW_WA {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F 
       DiskWeakJordanTrace (γ s hs) v ∧ range v ⊆ M.exterior.region s ∧
       riemannianDiskArea (postMetric F.observation s) v ≤
         morreyAreaS F.observation M.exterior.region T γ s := by
-    intro s hs
-    obtain ⟨v, hvs, hvt, hvW, hvA⟩ := hmin T hT₀ s hs
-    exact ⟨v, hvs, hvt, hvW, hvA.le⟩
-  have hc : 0 < T + H.scalarShift := by linarith [H.scalarShift_pos, h1.trans hT₀]
+    as_aux_lemma =>
+      intro s hs
+      obtain ⟨v, hvs, hvt, hvW, hvA⟩ := hmin T hT₀ s hs
+      exact ⟨v, hvs, hvt, hvW, hvA.le⟩
+  have hc : 0 < T + H.scalarShift :=
+    add_pos (zero_lt_one.trans_le (h1.trans hT₀)) H.scalarShift_pos
   refine false_of_morreyAreaS_transport_IF F.observation M.exterior.region T γ H.scalarShift hc
     F.observation.eventTimes (countable_eventTimes_WA F.observation) ?_ ?_ ?_
-  · intro t₀ ht₀ ε hε
-    by_cases hE : t₀ ∈ F.observation.eventTimes
-    · obtain ⟨η, hη, hd⟩ := hLt t₀ (hTs.trans ht₀) (hT₄.trans ht₀) hE ε hε
-      refine ⟨η, hη, fun s hs hlo hhi => ?_⟩
-      obtain ⟨v, K₀, φ, hvs, hvt, hvW, hvA, hvK, hK, hφ, hφW, hγφ, hmet⟩ :=
-        hd s (hTs.trans hs) (hT₄.trans hs) hlo hhi
-      exact ⟨v, K₀, φ, hvs, hvt, hvW, (hA s hs).symm ▸ hvA, hvK, hK, hφ, hφW, hγφ, hmet⟩
-    · obtain ⟨I, G, D, Φ, hI, ht₀I, hG, hD, hG₀, hΦ, hΦ₀, hι⟩ :=
-        hW t₀ (hTs.trans ht₀) (hT₁.trans ht₀) hE
-      exact ht_left_of_window_WA F.observation M.exterior.region T γ ht₀ hmin' hI ht₀I hG₀
-        (fun t ht ht' => hι t ht (hTs.trans ht'))
-        (hcmp t₀ G D hG hD I hI ht₀I Φ hΦ hΦ₀) ε hε
-  · intro t₀ hE ht₀ ε hε
-    exact ht_right_of_transport_WA F.observation M.exterior.region T γ ht₀ (hmin' t₀ ht₀)
-      (fun ε hε => by
-        obtain ⟨η, hη, hd⟩ := hRt t₀ (hTs.trans ht₀) (hT₃.trans ht₀) hE ε hε
-        exact ⟨η, hη, fun s hs hlo hhi => hd s (hTs.trans hs) hlo hhi⟩) ε hε
-  · rintro t ⟨ht, hE⟩
-    obtain ⟨V, B, d, hV, htV, hBd, hBt, hle, hd⟩ := hB t (hTs.trans ht) (hT₂.trans ht) hE
-    refine ⟨V, B, d, hV, htV, hBd, by rw [hA t ht]; exact hBt, ?_, by rw [hA t ht]; exact hd⟩
-    rintro s ⟨hsV, hs⟩
-    rw [hA s hs]
-    exact hle s hsV (hTs.trans hs) (hT₂.trans hs)
+  · as_aux_lemma =>
+      intro t₀ ht₀ ε hε
+      by_cases hE : t₀ ∈ F.observation.eventTimes
+      · obtain ⟨η, hη, hd⟩ := hLt t₀ (hTs.trans ht₀) (hT₄.trans ht₀) hE ε hε
+        refine ⟨η, hη, fun s hs hlo hhi => ?_⟩
+        obtain ⟨v, K₀, φ, hvs, hvt, hvW, hvA, hvK, hK, hφ, hφW, hγφ, hmet⟩ :=
+          hd s (hTs.trans hs) (hT₄.trans hs) hlo hhi
+        exact ⟨v, K₀, φ, hvs, hvt, hvW, hvA.trans_eq (hA s hs).symm,
+          hvK, hK, hφ, hφW, hγφ, hmet⟩
+      · obtain ⟨I, G, D, Φ, hI, ht₀I, hG, hD, hG₀, hΦ, hΦ₀, hι⟩ :=
+          hW t₀ (hTs.trans ht₀) (hT₁.trans ht₀) hE
+        exact ht_left_of_window_WA F.observation M.exterior.region T γ ht₀ hmin' hI ht₀I hG₀
+          (fun t ht ht' => hι t ht (hTs.trans ht'))
+          (hcmp t₀ G D hG hD I hI ht₀I Φ hΦ hΦ₀) ε hε
+  · as_aux_lemma =>
+      intro t₀ hE ht₀ ε hε
+      exact ht_right_of_transport_WA F.observation M.exterior.region T γ ht₀ (hmin' t₀ ht₀)
+        (fun ε hε => by
+          obtain ⟨η, hη, hd⟩ := hRt t₀ (hTs.trans ht₀) (hT₃.trans ht₀) hE ε hε
+          exact ⟨η, hη, fun s hs hlo hhi => hd s (hTs.trans hs) hlo hhi⟩) ε hε
+  · as_aux_lemma =>
+      rintro t ⟨ht, hE⟩
+      obtain ⟨V, B, d, hV, htV, hBd, hBt, hle, hd⟩ := hB t (hTs.trans ht) (hT₂.trans ht) hE
+      refine ⟨V, B, d, hV, htV, hBd, by rw [hA t ht]; exact hBt, ?_, by rw [hA t ht]; exact hd⟩
+      rintro s ⟨hsV, hs⟩
+      rw [hA s hs]
+      exact hle s hsV (hTs.trans hs) (hT₂.trans hs)
 
 end Top
 

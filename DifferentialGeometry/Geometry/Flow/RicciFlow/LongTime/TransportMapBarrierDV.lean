@@ -174,13 +174,11 @@ theorem exists_C1_barrier_exteriorDiskArea_of_transport_map_DV
     ∃ (V : Set ℝ) (F : ℝ → ℝ) (d : ℝ), IsOpen V ∧ t₀ ∈ V ∧ HasDerivAt F d t₀ ∧
       F t₀ = exteriorDiskArea O W T γ t₀ ∧
       (∀ s ∈ V ∩ Set.Ici T, exteriorDiskArea O W T γ s ≤ F s) ∧ d < b := by
-  refine exists_C1_barrier_of_transport_map_DV O (A := exteriorDiskArea O W T γ)
+  exact exists_C1_barrier_of_transport_map_DV O (A := exteriorDiskArea O W T γ)
     (S := Set.Ici T) (Cls := fun s v => ∃ hs : T ≤ s, isExteriorSpanningDisk (W s) (γ s hs) v)
-    ?_ ι hI hιsm hGι hG ht₀ hTn hTn₀ hΦ hΦ₀ hu hconf hharm ?_ hmin hb
-  · rintro s hsS v ⟨hs, hv⟩
-    exact exteriorDiskArea_le_of_isExteriorSpanningDisk_DV O W T γ hs hv
-  · filter_upwards [hspan] with s hs hsS v hv
-    exact ⟨hsS, hs hsS v hv⟩
+    (fun s _ v ⟨hs, hv⟩ => exteriorDiskArea_le_of_isExteriorSpanningDisk_DV O W T γ hs hv)
+    ι hI hιsm hGι hG ht₀ hTn hTn₀ hΦ hΦ₀ hu hconf hharm
+    (hspan.mono fun s hs hsS v hv => ⟨hsS, hs hsS v hv⟩) hmin hb
 
 /-- A.5 对齐 `example`（O-IFACE design §A.5 的 window 数据块逐字照抄）：该块拆开后恰好给出
 `exists_C1_barrier_of_transport_map_DV` 里关于 window 的全部参数

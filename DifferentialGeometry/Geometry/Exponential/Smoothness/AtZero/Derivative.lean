@@ -423,6 +423,63 @@ section Headline
 variable [I.Boundaryless] [CompleteSpace E]
   [T2Space (TangentBundle I M)]
 
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
+private lemma variationalLinearMapAt_apply_of_shear
+    {f : ℝ → (E × E) → E × E} {α : ℝ → E × E} {t' Mb : ℝ}
+    (ht'_pos : 0 < t') (hMb_nn : 0 ≤ Mb) (hMt'_lt : Mb * t' < 1)
+    (hA_cont : ContinuousOn (fun s => fderiv ℝ (f s) (α s))
+      (Set.Icc (0 - t') (0 + t')))
+    (hA_bd : ∀ s ∈ Set.Icc (0 - t') (0 + t'), ‖fderiv ℝ (f s) (α s)‖ ≤ Mb)
+    (hA_eq : ∀ s ∈ Set.Icc (0 - t') (0 + t'),
+      fderiv ℝ (f s) (α s) =
+        (ContinuousLinearMap.snd ℝ E E).prod (0 : E × E →L[ℝ] E))
+    (ht'_in : t' ∈ Set.Icc (0 - t') (0 + t')) (δx δw : E) :
+    variationalLinearMapAt (f := f) (α := α) (t₀ := 0)
+      ht'_pos hMb_nn hMt'_lt hA_cont hA_bd ht'_in (δx, δw) =
+      (δx + t' • δw, δw) := by
+  have hy_isVarSolution : IsVariationalSolutionOn f α (δx, δw) 0
+      (fun s : ℝ => (δx + s • δw, δw)) (Set.Icc (0 - t') (0 + t')) := by
+    refine ⟨?_, ?_⟩
+    · simp only [zero_smul, add_zero]
+    · intro t ht
+      rw [hA_eq t ht]
+      have hx_part : HasDerivAt (fun s : ℝ => δx + s • δw) δw t := by
+        simpa only [one_smul, id_eq] using
+          ((hasDerivAt_id (𝕜 := ℝ) t).smul_const δw).const_add δx
+      have hw_part : HasDerivAt (fun _ : ℝ => δw) (0 : E) t :=
+        hasDerivAt_const t δw
+      exact (hx_part.prodMk hw_part).hasDerivWithinAt
+  have hvSolution_isSolution := variationalSolutionFun_isSolution
+    ht'_pos hMb_nn hMt'_lt hA_cont hA_bd ((δx, δw) : E × E)
+  have huniq := IsVariationalSolutionOn.unique_Icc ht'_pos hA_cont
+    hvSolution_isSolution hy_isVarSolution
+  exact huniq ht'_in
+
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
+  [I.Boundaryless] [CompleteSpace E] [T2Space (TangentBundle I M)] in
+private lemma mfderiv_eq_id_of_scaled
+    {f : E → M} {t : ℝ} (ht : t ≠ 0)
+    (hf : MDifferentiableAt 𝓘(ℝ, E) I f (0 : E))
+    (hscaled : HasMFDerivAt 𝓘(ℝ, E) I (fun v : E => f (t • v))
+      (0 : E) (t • ContinuousLinearMap.id ℝ E)) :
+    mfderiv 𝓘(ℝ, E) I f (0 : E) = ContinuousLinearMap.id ℝ E := by
+  let L : E →L[ℝ] E := mfderiv 𝓘(ℝ, E) I f (0 : E)
+  have hsmul : HasMFDerivAt 𝓘(ℝ, E) 𝓘(ℝ, E) (fun v : E => t • v)
+      (0 : E) (t • ContinuousLinearMap.id ℝ E) :=
+    ((hasFDerivAt_id (0 : E)).const_smul t).hasMFDerivAt
+  have hf_at : HasMFDerivAt 𝓘(ℝ, E) I f ((fun v : E => t • v) 0) L := by
+    have hpoint : (fun v : E => t • v) 0 = (0 : E) := smul_zero t
+    rw [hpoint]
+    exact hf.hasMFDerivAt
+  have hchain := hf_at.comp (0 : E) hsmul
+  have hLeq : L.comp (t • ContinuousLinearMap.id ℝ E) =
+      t • ContinuousLinearMap.id ℝ E :=
+    hchain.mfderiv.symm.trans hscaled.mfderiv
+  have hfactor : L.comp (t • ContinuousLinearMap.id ℝ E) = t • L := by
+    ext δ
+    exact L.map_smul t δ
+  exact (smul_right_injective (E →L[ℝ] E) ht) (hfactor.symm.trans hLeq)
+
 omit [NeZero (Module.finrank ℝ E)] in
 theorem mfderiv_expMap_at_zero
     (g : SmoothRiemannianMetric I M) (p : M) :
@@ -446,10 +503,12 @@ theorem mfderiv_expMap_at_zero
   have hr' : (0 : ℝ) < r := by exact_mod_cast hr
   have ht'_lt_ε : t' < ε := lt_of_lt_of_le ht'_lt_T_match hT_match_le_ε
   have ht'_in_Icc_t' : t' ∈ Set.Icc (0 - t') (0 + t') := by
-    refine ⟨?_, ?_⟩ <;> linarith
+    constructor <;> linarith only [ht'_pos]
   have hsub_Icc : Set.Icc (0 - t') (0 + t') ⊆ Set.Icc (-ε) ε := by
     intro s hs
-    refine ⟨?_, ?_⟩ <;> [linarith [hs.1]; linarith [hs.2]]
+    constructor
+    · linarith only [hs.1, ht'_lt_ε]
+    · linarith only [hs.2, ht'_lt_ε]
   have hf_C1 : ContDiffOn ℝ 1 (uncurry (chartPhaseVFTime (I := I) g p
       ((extChartAt I p p, (0 : E)) : E × E) b)) (Set.univ : Set (ℝ × (E × E))) :=
     Geodesic.chartPhaseVFTime_uncurry_contDiffOn_univ_one (I := I) g p
@@ -463,85 +522,33 @@ theorem mfderiv_expMap_at_zero
     (t₀ := 0) (x₀ := ((x₀, (0 : E)) : E × E)) (r := r) (tmin := -ε) (tmax := ε)
     (Φ := Φ) hΦ_ILF hf_C1 ht'_pos hMb_nn hMt'_lt hsub_Icc hA_bd hr (t := t')
     ht'_in_Icc_t'
-  set hA_cont :=
+  have hA_cont :=
     (hΦ_ILF.continuousOn_fderiv_along_orbit hf_C1 ((x₀, (0 : E)) : E × E)
-      (Metric.mem_closedBall_self (le_of_lt hr'))).mono hsub_Icc with hA_cont_def
-  set Lmap : E × E →L[ℝ] E × E :=
+      (Metric.mem_closedBall_self (le_of_lt hr'))).mono hsub_Icc
+  let Lmap : E × E →L[ℝ] E × E :=
     variationalLinearMapAt
       (f := chartPhaseVFTime (I := I) g p ((x₀, (0 : E)) : E × E) b)
       (α := fun s => Φ ⟨((x₀, (0 : E)) : E × E), s⟩) (t₀ := 0)
       ht'_pos hMb_nn hMt'_lt hA_cont hA_bd ht'_in_Icc_t'
-    with hLmap_def
+  have hA_eq : ∀ s ∈ Set.Icc (0 - t') (0 + t'),
+      fderiv ℝ (chartPhaseVFTime (I := I) g p ((x₀, (0 : E)) : E × E) b s)
+        (Φ ⟨((x₀, (0 : E)) : E × E), s⟩) =
+        (ContinuousLinearMap.snd ℝ E E).prod (0 : E × E →L[ℝ] E) := by
+    intro s hs
+    have hs_in_match : s ∈ Set.Ioo (-T_match) T_match := by
+      constructor
+      · linarith only [hs.1, ht'_lt_T_match]
+      · linarith only [hs.2, ht'_lt_T_match]
+    rw [hΦ_const_zero s hs_in_match]
+    exact (chartPhaseVFCutoff_hasFDerivAt_zero_section (I := I) g
+      (α := p) hx₀_interior (z₀ := ((x₀, (0 : E)) : E × E)) b
+      (Metric.mem_ball_self b.rIn_pos)).fderiv
   have hLmap_apply : ∀ δx δw : E,
       Lmap ((δx, δw) : E × E) = ((δx + t' • δw, δw) : E × E) := by
     intro δx δw
-    have hΦ_orbit_const_t' : ∀ s ∈ Set.Icc (0 - t') (0 + t'),
-        Φ (((x₀, (0 : E)) : E × E), s) = ((x₀, (0 : E)) : E × E) := by
-      intro s hs
-      have hs_in_match : s ∈ Set.Ioo (-T_match) T_match := by
-        refine ⟨?_, ?_⟩
-        · linarith [hs.1]
-        · linarith [hs.2]
-      exact hΦ_const_zero s hs_in_match
-    have hz0_in : ((x₀, (0 : E)) : E × E) ∈
-        Metric.ball ((x₀, (0 : E)) : E × E) b.rIn :=
-      Metric.mem_ball_self b.rIn_pos
-    have hy_isVarSolution : IsVariationalSolutionOn
-        (chartPhaseVFTime (I := I) g p ((x₀, (0 : E)) : E × E) b)
-        (fun s => Φ ⟨((x₀, (0 : E)) : E × E), s⟩) ((δx, δw) : E × E) 0
-        (fun s : ℝ => ((δx + s • δw, δw) : E × E))
-        (Set.Icc (0 - t') (0 + t')) := by
-      refine ⟨?_, ?_⟩
-      · change ((δx + (0 : ℝ) • δw, δw) : E × E) = ((δx, δw) : E × E)
-        simp
-      · intro t ht
-        have hα_t : Φ ⟨((x₀, (0 : E)) : E × E), t⟩ = ((x₀, (0 : E)) : E × E) :=
-          hΦ_orbit_const_t' t ht
-        have hfderiv_eq :
-            fderiv ℝ (chartPhaseVFTime (I := I) g p ((x₀, (0 : E)) : E × E) b t)
-              (Φ ⟨((x₀, (0 : E)) : E × E), t⟩) =
-            (ContinuousLinearMap.snd ℝ E E).prod (0 : E × E →L[ℝ] E) := by
-          rw [hα_t]
-          have hfd : HasFDerivAt
-              (chartPhaseVFCutoff (I := I) g p ((x₀, (0 : E)) : E × E) b)
-              ((ContinuousLinearMap.snd ℝ E E).prod (0 : E × E →L[ℝ] E))
-              ((x₀, (0 : E)) : E × E) :=
-            chartPhaseVFCutoff_hasFDerivAt_zero_section (I := I) g
-              (α := p) hx₀_interior (z₀ := ((x₀, (0 : E)) : E × E)) b hz0_in
-          exact hfd.fderiv
-        have hy_deriv : HasDerivAt (fun s : ℝ => ((δx + s • δw, δw) : E × E))
-            ((δw, (0 : E)) : E × E) t := by
-          have hx_part : HasDerivAt (fun s : ℝ => δx + s • δw) δw t := by
-            have h1 : HasDerivAt (fun s : ℝ => s • δw) δw t := by
-              have := (hasDerivAt_id (𝕜 := ℝ) t).smul_const δw
-              simpa using this
-            have h2 : HasDerivAt (fun s : ℝ => δx + s • δw) (0 + δw) t :=
-              (hasDerivAt_const t δx).add h1
-            simpa using h2
-          have hw_part : HasDerivAt (fun _ : ℝ => δw) (0 : E) t :=
-            hasDerivAt_const t δw
-          exact hx_part.prodMk hw_part
-        have happly : (ContinuousLinearMap.snd ℝ E E).prod (0 : E × E →L[ℝ] E)
-            (((δx + t • δw, δw) : E × E)) = ((δw, (0 : E)) : E × E) := by
-          ext
-          · rfl
-          · rfl
-        rw [hfderiv_eq, happly]
-        exact hy_deriv.hasDerivWithinAt
-    have hvSolution_isSolution := variationalSolutionFun_isSolution
-      ht'_pos hMb_nn hMt'_lt hA_cont hA_bd ((δx, δw) : E × E)
-    have huniq := IsVariationalSolutionOn.unique_Icc ht'_pos hA_cont
-      hvSolution_isSolution hy_isVarSolution
-    have hvSolution_at_t' := huniq ht'_in_Icc_t'
-    have hLmap_eq :
-        Lmap ((δx, δw) : E × E) =
-          variationalSolutionFun
-            (f := chartPhaseVFTime (I := I) g p ((x₀, (0 : E)) : E × E) b)
-            (α := fun s => Φ ⟨((x₀, (0 : E)) : E × E), s⟩) (t₀ := 0)
-            ht'_pos hMb_nn hMt'_lt hA_cont hA_bd
-            ((δx, δw) : E × E) t' := rfl
-    rw [hLmap_eq, hvSolution_at_t']
-  set Linl : E →L[ℝ] E × E := ContinuousLinearMap.inr ℝ E E with hLinl_def
+    exact variationalLinearMapAt_apply_of_shear
+      ht'_pos hMb_nn hMt'_lt hA_cont hA_bd hA_eq ht'_in_Icc_t' δx δw
+  let Linl : E →L[ℝ] E × E := ContinuousLinearMap.inr ℝ E E
   have hLinl_apply : ∀ w : E, Linl w = ((0 : E), w) := fun _ => rfl
   have hincl : HasFDerivAt (fun v : E => ((x₀, v) : E × E)) Linl (0 : E) := by
     have h1 : HasFDerivAt (fun _ : E => x₀) (0 : E →L[ℝ] E) (0 : E) :=
@@ -605,7 +612,7 @@ theorem mfderiv_expMap_at_zero
     rw [show ((extChartAt I p) p) = x₀ from rfl, hmf_symm] at h1
     exact h1
   have hΦv_fst_at_zero : (fun v : E => (Φ (((x₀, v) : E × E), t')).1) 0 = x₀ := by
-    have h_t'_match : t' ∈ Set.Ioo (-T_match) T_match := ⟨by linarith, ht'_lt_T_match⟩
+    have h_t'_match : t' ∈ Set.Ioo (-T_match) T_match := ⟨by linarith only [ht'_pos, ht'_lt_T_match], ht'_lt_T_match⟩
     have hΦ_zero : Φ (((x₀, (0 : E)) : E × E), t') = ((x₀, (0 : E)) : E × E) :=
       hΦ_const_zero t' h_t'_match
     change (Φ (((x₀, (0 : E)) : E × E), t')).1 = x₀
@@ -621,16 +628,15 @@ theorem mfderiv_expMap_at_zero
       ((ContinuousLinearMap.id ℝ E).comp (t' • ContinuousLinearMap.id ℝ E)) :=
     hsymm_at_fnv0.comp (0 : E) hΦv_fst_mfd
   have hLcomp_eq : (ContinuousLinearMap.id ℝ E).comp (t' • ContinuousLinearMap.id ℝ E) =
-      t' • ContinuousLinearMap.id ℝ E := by
-    ext δ; simp
+      t' • ContinuousLinearMap.id ℝ E :=
+    ContinuousLinearMap.id_comp _
   have hcomp_mfd2 : HasMFDerivAt 𝓘(ℝ, E) I
       ((extChartAt I p).symm ∘ fun v : E => (Φ (((x₀, v) : E × E), t')).1)
       (0 : E) (t' • ContinuousLinearMap.id ℝ E) :=
     hLcomp_eq ▸ hcomp_mfd
   have hcand_eq :
       ((extChartAt I p).symm ∘ fun v : E => (Φ (((x₀, v) : E × E), t')).1) =
-        chartFlowSlice (I := I) Φ p t' := by
-    funext v; rfl
+        chartFlowSlice (I := I) Φ p t' := rfl
   rw [hcand_eq] at hcomp_mfd2
   have hT_match_lt_T : T_match < T := hT_match_lt_T
   have hΦ_target_v_T_match : ∀ v ∈ Metric.ball (0 : E) ρ, ∀ s ∈ Set.Icc (-T_match) T_match,
@@ -661,7 +667,7 @@ theorem mfderiv_expMap_at_zero
       have hmul_one : t' * 1 = t' := mul_one t'
       rw [hmul_one]
       exact hΦ_target_for_v t' (Set.Ioo_subset_Icc_self
-        ⟨by linarith, ht'_lt_T_match⟩)
+        ⟨by linarith only [ht'_pos, ht'_lt_T_match], ht'_lt_T_match⟩)
     have hproj_def :=
       chartFlowOrbitLiftRescaled_proj (I := I) (p := p) (v := v) (t' := t')
         (Φ := Φ) (s := 1) hΦ_target_t'1
@@ -680,64 +686,11 @@ theorem mfderiv_expMap_at_zero
       (fun v : E => expMap (I := I) g p (show TangentSpace I p from t' • v))
       (0 : E) (t' • ContinuousLinearMap.id ℝ E) :=
     hcomp_mfd2.congr_of_eventuallyEq hev_eq
-  have hexpMap_contMDiffAt :=
-    expMap_contMDiffAt_zero (I := I) g p
-  have hexpMap_mdiffAt : MDifferentiableAt 𝓘(ℝ, E) I
-      (fun v : E => (expMap (I := I) g p (show TangentSpace I p from v) : M))
-      (0 : E) :=
-    hexpMap_contMDiffAt.mdifferentiableAt one_ne_zero
-  set Lexp : E →L[ℝ] E :=
-    mfderiv 𝓘(ℝ, E) I
-      (fun v : E => (expMap (I := I) g p (show TangentSpace I p from v) : M)) (0 : E)
-    with hLexp_def
-  have hsmul_hfd : HasFDerivAt (fun v : E => t' • v) (t' • ContinuousLinearMap.id ℝ E)
-      (0 : E) := by
-    have hid : HasFDerivAt (fun v : E => v) (ContinuousLinearMap.id ℝ E) (0 : E) :=
-      hasFDerivAt_id _
-    have := hid.const_smul t'
-    exact this
-  have hsmul_mfd : HasMFDerivAt 𝓘(ℝ, E) 𝓘(ℝ, E) (fun v : E => t' • v) (0 : E)
-      (t' • ContinuousLinearMap.id ℝ E) := hsmul_hfd.hasMFDerivAt
-  have hexp_mfd_zero : HasMFDerivAt 𝓘(ℝ, E) I
-      (fun v : E => (expMap (I := I) g p (show TangentSpace I p from v) : M))
-      ((fun v : E => t' • v) 0) Lexp := by
-    have hpoint : (fun v : E => t' • v) 0 = (0 : E) := by simp
-    rw [hpoint]
-    exact hexpMap_mdiffAt.hasMFDerivAt
-  have hcomp_chain : HasMFDerivAt 𝓘(ℝ, E) I
-      ((fun v : E => (expMap (I := I) g p (show TangentSpace I p from v) : M)) ∘
-        (fun v : E => t' • v))
-      (0 : E) (Lexp.comp (t' • ContinuousLinearMap.id ℝ E)) :=
-    hexp_mfd_zero.comp (0 : E) hsmul_mfd
-  have hcomp_eq2 :
-      ((fun v : E => (expMap (I := I) g p (show TangentSpace I p from v) : M)) ∘
-        (fun v : E => t' • v)) =
-      (fun v : E => expMap (I := I) g p (show TangentSpace I p from t' • v)) := by
-    funext v; rfl
-  rw [hcomp_eq2] at hcomp_chain
-  have hLexp_eq : Lexp.comp (t' • ContinuousLinearMap.id ℝ E) =
-      t' • ContinuousLinearMap.id ℝ E := by
-    have h1 : mfderiv 𝓘(ℝ, E) I
-        (fun v : E => expMap (I := I) g p (show TangentSpace I p from t' • v))
-        (0 : E) = Lexp.comp (t' • ContinuousLinearMap.id ℝ E) :=
-      hcomp_chain.mfderiv
-    have h2 : mfderiv 𝓘(ℝ, E) I
-        (fun v : E => expMap (I := I) g p (show TangentSpace I p from t' • v))
-        (0 : E) = t' • ContinuousLinearMap.id ℝ E :=
-      hexp_scaled_mfd.mfderiv
-    rw [← h1, h2]
-  have ht'_ne : (t' : ℝ) ≠ 0 := ne_of_gt ht'_pos
-  have hsmul_factor : Lexp.comp (t' • ContinuousLinearMap.id ℝ E) =
-      t' • Lexp := by
-    ext δ
-    change Lexp ((t' • ContinuousLinearMap.id ℝ E) δ) = (t' • Lexp) δ
-    change Lexp (t' • δ) = t' • Lexp δ
-    rw [Lexp.map_smul]
-  rw [hsmul_factor] at hLexp_eq
-  have hLexp_id : Lexp = ContinuousLinearMap.id ℝ E :=
-    (smul_right_injective (E →L[ℝ] E) ht'_ne) hLexp_eq
-  rw [hLexp_def] at hLexp_id
-  exact hLexp_id
+  exact mfderiv_eq_id_of_scaled
+    (f := fun v : E => (expMap (I := I) g p (show TangentSpace I p from v) : M))
+    (ne_of_gt ht'_pos)
+    ((expMap_contMDiffAt_zero (I := I) g p).mdifferentiableAt one_ne_zero)
+    hexp_scaled_mfd
 
 end Headline
 

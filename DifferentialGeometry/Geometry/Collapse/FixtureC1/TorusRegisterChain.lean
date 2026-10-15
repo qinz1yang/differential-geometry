@@ -75,16 +75,15 @@ theorem exists_torus_register_chainEJA_OFC (K : ℕ) :
   have hbU := hb.trans_VAL6 h2.1.below_VAL6
   refine ⟨U'.withTorusCap_OFC, hbU, U'.withTorusCap_lc18_OFC, ?_⟩
   intro R Kf δ εr Λz hεr hεr' hΛz x₀
-  have hC := h2.2 _ hb R (torRegPackets_OFC R hbU U'.withTorusCap_lc18_OFC Kf δ εr Λz)
-    hεr hεr' hΛz x₀
+  let P := torRegPackets_OFC R hbU U'.withTorusCap_lc18_OFC Kf δ εr Λz
+  have hC := h2.2 _ hb R P hεr hεr' hΛz x₀
   obtain ⟨C, hCx⟩ := hC
-  have hj := torRegPackets_origin_mem_OFC R hbU U'.withTorusCap_lc18_OFC (Kf := Kf) (δ := δ)
-    (εr := εr) (Λz := Λz)
-  have hcore := gafCloud_zero_nonempty_FXC1
-    (torRegPackets_OFC R hbU U'.withTorusCap_lc18_OFC Kf δ εr Λz).toLocalChartFamily
-    (torRegPackets_OFC R hbU U'.withTorusCap_lc18_OFC Kf δ εr Λz).zero hj (by
-      rw [torRegPackets_origin_coord_OFC, norm_zero]
-      norm_num)
+  have hj : torRegOrigin_OFC R ∈ P.circle.centres :=
+    torRegPackets_origin_mem_OFC R hbU U'.withTorusCap_lc18_OFC (Kf := Kf) (δ := δ)
+      (εr := εr) (Λz := Λz)
+  have hcore := gafCloud_zero_nonempty_FXC1 P.toLocalChartFamily P.zero hj (by
+    rw [torRegPackets_origin_coord_OFC, norm_zero]
+    norm_num)
   have hO := slot_zero_active_FXC1 C.toChain hj
   exact ⟨C, hCx, hj, hcore.1, hcore.2, hO⟩
 

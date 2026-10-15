@@ -34,6 +34,16 @@ open GC.LongTime.Ch11 (p6CoarseC_C11GT6 p6CoarseC_eq_C11GT6 p6FineEta_C11GT6 p6F
 
 namespace ObservedHistory
 
+private theorem recenter_mul_delta_eventually_le_half {δ : ℝ → ℝ} {rc : ℝ}
+    (hrc : 0 < rc) (hδ : Tendsto δ atTop (𝓝 0)) :
+    ∃ Tδ : ℝ, ∀ τ : ℝ, Tδ ≤ τ → rc * δ τ ≤ 1 / 2 := by
+  obtain ⟨Tδ, hTδ⟩ := Filter.eventually_atTop.mp
+    (hδ.eventually (ge_mem_nhds (show (0 : ℝ) < 1 / (2 * rc) by positivity)))
+  refine ⟨Tδ, fun τ hτ => ?_⟩
+  have h := hTδ τ hτ
+  rw [le_div_iff₀ (by positivity)] at h
+  nlinarith only [h]
+
 /-- **事件槽 producer，q₀ witness 收窄（`_P6HGW`，J8 q0kTD 同法）**：
 J7 / J13 由 witness 识别 + `hnom` + `hrcs` 付（J6 留在收窄的 `hOpenJ`），
 J14 → `hDext`，J16 由 J16PT 付。结论 = `hgapJ_loc_P6KT2` 逐字。 -/
@@ -399,14 +409,12 @@ theorem hgapJ_loc_of_producers_q0kTD_J16 {P : OrientedThreeStage.{u}} {g : P.Met
     fun n i hi b => hJ8 n i ((hwin_le n).trans hi) b
   have hJ12 : ∃ Tδ : ℝ, ∀ (n : ℕ) (τ : ℝ), Tδ ≤ τ →
       (p n).recenterConstant * (p n).delta τ ≤ 1 / 2 := by
-    have hrc : 0 < q.recenterConstant := by linarith only [q.recenterConstant_ge_four]
-    obtain ⟨Tδ, hTδ⟩ := Filter.eventually_atTop.mp
-      (hδq.eventually (ge_mem_nhds (show (0 : ℝ) < 1 / (2 * q.recenterConstant) by positivity)))
+    have hrc : 0 < q.recenterConstant :=
+      lt_of_lt_of_le (by norm_num : (0 : ℝ) < 4) q.recenterConstant_ge_four
+    obtain ⟨Tδ, hTδ⟩ := recenter_mul_delta_eventually_le_half hrc hδq
     refine ⟨Tδ, fun n τ hτ => ?_⟩
     rw [hprc n, hpδ n]
-    have h := hTδ τ hτ
-    rw [le_div_iff₀ (by positivity)] at h
-    nlinarith only [h]
+    exact hTδ τ hτ
   have hscW : ∀ n i (hi : max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ) b,
       ((recordsK0 n i ((hwin_le n).trans hi)).static b).neck.scale =
         ((records (ind n) i).static b).neck.scale :=

@@ -149,26 +149,27 @@ private theorem compatible_backward_flows_on_bounded_open_sets
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   have hlocalU (n : ℕ) :=
     hlocal eps heps hle sigma hsigma Phi hPhi X P hcanonical
-      P.limit.basepoint ((n : ℝ) + 1) (by positivity) (U n) (hU n)
+      P.limit.basepoint ((n : ℝ) + 1)
+        (add_nonneg (Nat.cast_nonneg n) zero_le_one) (U n) (hU n)
   choose delta hd N S hS hsource hmetric hterminal C hC hjet using hlocalU
   have hslab (n : ℕ) : Icc (-delta n / 2) 0 ⊆
-      (RealTimeInterval.closed (-delta n) 0 (by have := hd n; linarith)).carrier := by
+      (RealTimeInterval.closed (-delta n) 0 (neg_nonpos.mpr (hd n).le)).carrier := by
     intro t ht
-    exact ⟨by have := hd n; linarith [ht.1], ht.2⟩
+    exact ⟨by linarith only [hd n, ht.1], ht.2⟩
   have hreg (n : ℕ) : Ico (-delta n / 2) 0 ⊆
-      (RealTimeInterval.closed (-delta n) 0 (by have := hd n; linarith)).regular := by
+      (RealTimeInterval.closed (-delta n) 0 (neg_nonpos.mpr (hd n).le)).regular := by
     intro t ht
-    exact ⟨by have := hd n; linarith [ht.1], ht.2⟩
+    exact ⟨by linarith only [hd n, ht.1], ht.2⟩
   obtain ⟨rho, hrho, g, hg0, hgsol, hconv, hoverlap⟩ :=
     exists_common_solution_subsequence_on_terminal_maps_of_terminal_convergence
       X.toFlowSequence P U hpU
-      (fun n => RealTimeInterval.closed (-delta n) 0 (by have := hd n; linarith))
+      (fun n => RealTimeInterval.closed (-delta n) 0 (neg_nonpos.mpr (hd n).le))
       S hS (fun n => P.limit.metric.restrictOpen (U n))
-      (fun n => -delta n / 2) (fun _ => 0) (fun n => by have := hd n; linarith)
+      (fun n => -delta n / 2) (fun _ => 0) (fun n => by linarith only [hd n])
       hslab hreg hterminal (by
         intro n K _hK q
         exact ⟨C n q, hC n q, Eventually.of_forall fun i t ht x _ =>
-          hjet n i q t ⟨by have := hd n; linarith [ht.1], ht.2⟩ x⟩)
+          hjet n i q t ⟨by linarith only [hd n, ht.1], ht.2⟩ x⟩)
       N hsource (fun n i t x v w _ht _hx => hmetric n i t x v w)
   exact ⟨delta, hd, N, S, hS, hsource, hmetric, rho, hrho, g, hg0, hgsol, hconv, hoverlap⟩
 

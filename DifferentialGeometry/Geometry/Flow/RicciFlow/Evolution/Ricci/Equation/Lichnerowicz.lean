@@ -87,6 +87,21 @@ def RicciTraceDerivativeSimplifiesInFrame
         (t : Real) x i j
 
 omit [DecidableEq Idx] in
+private theorem hasDerivWithinAt_doubleSum_mul
+    {s : Set Real} {t : Real}
+    (f g : Idx -> Idx -> Real -> Real)
+    (f' g' : Idx -> Idx -> Real)
+    (hf : forall k l, HasDerivWithinAt (f k l) (f' k l) s t)
+    (hg : forall k l, HasDerivWithinAt (g k l) (g' k l) s t) :
+    HasDerivWithinAt
+      (fun r => ∑ k : Idx, ∑ l : Idx, f k l r * g k l r)
+      (∑ k : Idx, ∑ l : Idx, (f' k l * g k l t + f k l t * g' k l))
+      s t := by
+  exact HasDerivWithinAt.fun_sum (u := (Finset.univ : Finset Idx))
+    (fun k _ => HasDerivWithinAt.fun_sum (u := (Finset.univ : Finset Idx))
+      (fun l _ => (hf k l).mul (hg k l)))
+
+omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] in
 theorem ricciEvolutionEquationInFrame_of_riemann_trace
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -114,41 +129,14 @@ theorem ricciEvolutionEquationInFrame_of_riemann_trace
           (t : Real) x i j)
         D.carrier
         (t : Real) := by
-    dsimp [traceComp, ricciTraceDerivRHSInFrame]
-    simpa [Finset.sum_apply] using
-      (HasDerivWithinAt.fun_sum
-        (u := (Finset.univ : Finset Idx))
-        (A := fun k s =>
-          ∑ l : Idx,
-            gInv s x k l *
-              DifferentialGeometry.Geometry.Curvature.rm04Comp (I := I) (Rm04 s) frame x k i j l)
-        (A' := fun k =>
-          ∑ l : Idx,
-            (inverseMetricEvolutionRHSInFrame (I := I) S gInv frame
-                (t : Real) x k l *
-              DifferentialGeometry.Geometry.Curvature.rm04Comp (I := I) (Rm04 (t : Real)) frame x k
-                i j l +
-            gInv (t : Real) x k l * rm04Dt (t : Real) x k i j l))
-        (s := D.carrier) (x := (t : Real))
-        (fun k _hk =>
-          by
-            simpa [Finset.sum_apply] using
-              (HasDerivWithinAt.fun_sum
-                (u := (Finset.univ : Finset Idx))
-                (A := fun l s =>
-                  gInv s x k l *
-                    DifferentialGeometry.Geometry.Curvature.rm04Comp (I := I) (Rm04 s) frame x k i
-                      j l)
-                (A' := fun l =>
-                  inverseMetricEvolutionRHSInFrame (I := I) S gInv frame
-                      (t : Real) x k l *
-                    DifferentialGeometry.Geometry.Curvature.rm04Comp (I := I) (Rm04 (t : Real))
-                      frame x k i j l +
-                  gInv (t : Real) x k l * rm04Dt (t : Real) x k i j l)
-                (s := D.carrier) (x := (t : Real))
-                (fun l _hl =>
-                  by
-                    exact (h_inv t x (by simp) k l).mul (h_rm t x k i j l)))))
+    exact hasDerivWithinAt_doubleSum_mul
+      (fun k l s => gInv s x k l)
+      (fun k l s =>
+        DifferentialGeometry.Geometry.Curvature.rm04Comp (I := I) (Rm04 s) frame x k i j l)
+      (fun k l => inverseMetricEvolutionRHSInFrame (I := I) S gInv frame (t : Real) x k l)
+      (fun k l => rm04Dt (t : Real) x k i j l)
+      (fun k l => h_inv t x (Set.mem_univ x) k l)
+      (fun k l => h_rm t x k i j l)
   have hricci :
       HasDerivWithinAt
         (fun s : Real => ricciCompInFrame (I := I) S frame s x i j)

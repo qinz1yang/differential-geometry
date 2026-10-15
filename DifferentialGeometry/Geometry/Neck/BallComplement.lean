@@ -61,9 +61,8 @@ theorem exists_uniform_pathConnected_ball_complement_of_metricNoncollapsed
       (hRrc.trans hrc1) (fun y _ => Real.sqrt_le_sqrt (hcurv y))
       (fun s hs hsr => herr s hs (hsr.trans hRrc))
   have hinjective : InjOn (intrinsicFramedExp P.metric hEnorm p)
-      (Metric.ball (0 : ThreeSpace) R) := by
-    have h := (hinj P hcomplete hnc hcurv p).injOn_ball hcomplete hReta
-    with_unfolding_all exact h
+      (Metric.ball (0 : ThreeSpace) R) :=
+    (hinj P hcomplete hnc hcurv p).injOn_ball hcomplete hReta
   obtain ⟨c⟩ := exists_intrinsic_ball_chart P.metric hEnorm p hlocal hinjective
   have hcball : Metric.closedBall (0 : ThreeSpace) (R / 2) ⊆ c.hom.source := by
     rw [c.source_eq]

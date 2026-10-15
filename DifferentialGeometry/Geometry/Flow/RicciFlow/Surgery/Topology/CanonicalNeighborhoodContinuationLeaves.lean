@@ -113,25 +113,25 @@ theorem IsCanonicalCutoffRecordFamily.inv_two_mul_sq_lt_static_scale {H : Retain
   have hr : r < ρ₀ := by
     have h1 : p.delta (H.time i.succ) ^ 2 * p.neckRadius (H.time i.succ) ≤
         p.neckRadius (H.time i.succ) := by
-      have : p.delta (H.time i.succ) ^ 2 ≤ 1 := by nlinarith
-      nlinarith
+      have : p.delta (H.time i.succ) ^ 2 ≤ 1 := by nlinarith only [hdpos, hd1]
+      simpa only [one_mul] using mul_le_mul_of_nonneg_right this hρpos.le
     exact hn.trans_le (h1.trans (hρ i))
   have hNlow : (ρ₀ ^ 2)⁻¹ < N := by
     rw [hsc]
-    exact inv_strictAnti₀ (pow_pos hnpos 2) (by nlinarith)
+    exact inv_strictAnti₀ (pow_pos hnpos 2) (by nlinarith only [hnpos, hr])
   have hNpos : 0 < N := (inv_pos.mpr (pow_pos (hnpos.trans hr) 2)).trans hNlow
   have hΛδα : p₀.recenterConstant * (records i).delta α ≤ 1 / 2 :=
-    (mul_le_mul_of_nonneg_left (hdα.trans (hδ i)) (by linarith)).trans hΛδ
+    (mul_le_mul_of_nonneg_left (hdα.trans (hδ i)) (by linarith only [hΛ])).trans hΛδ
   have hhalf : 1 / 2 ≤ S / N := by
     have := (abs_le.mp (hcmp.trans hΛδα)).1
-    linarith
+    linarith only [this]
   have hS : N / 2 ≤ S := by
     rw [le_div_iff₀ hNpos] at hhalf
-    linarith
+    linarith only [hhalf]
   have h2 : (2 * ρ₀ ^ 2)⁻¹ = (ρ₀ ^ 2)⁻¹ / 2 := by
     rw [mul_inv, div_eq_mul_inv]; ring
   rw [h2]
-  linarith
+  linarith only [hNlow, hS]
 
 def CapWindowPoint {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)

@@ -380,12 +380,11 @@ theorem hTS_S137 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.R
   obtain ⟨bH, TH, θH, εH, hbH, hθH, hεH, hHs⟩ :=
     hshift w hw Λ hΛ θ Dcap C0 hθ hC0 hDcap K₀S hK₀S
   have hte := StandardCap.transitionEnd_pos
-  have hD3 : 3 < Dcap := by linarith
+  have hD3 : 3 < Dcap := by linarith only [hte, hDcap]
   set K₁ : ℝ := K₀S + K₀S / (c₀ * θ) with hK₁
-  have hK₁pos : 0 < K₁ := by positivity
-  have hK₀K₁ : K₀S ≤ K₁ := by
-    have : 0 ≤ K₀S / (c₀ * θ) := by positivity
-    linarith
+  have hK₀K₁ : K₀S ≤ K₁ :=
+    le_add_of_nonneg_right (div_nonneg hK₀S.le (mul_pos hc₀ hθ).le)
+  have hK₁pos : 0 < K₁ := hK₀S.trans_le hK₀K₁
   set R : ℝ := max (Hp.parameters.neckRadius 0) 1 with hR
   have hRpos : 0 < R := lt_max_of_lt_right one_pos
   set θ₂ : ℝ := min θH (min 1 (9 * K₁ * θ / R ^ 2)) with hθ₂
@@ -419,11 +418,11 @@ theorem hTS_S137 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.R
     linarith only [this, hexp]
   have hτK : 9 * K₀S * τ ≤ c₀ * θ :=
     hTS_scale_age_S137 hK₁ hK₀S hc₀ hθ hτ hτ1
-  have hτ9 : 9 * K₀S * τ ≤ 1 := by
-    have : 9 * K₀S * τ ≤ 9 * K₁ * τ := by gcongr
-    linarith only [this, hτ1]
+  have hKτ : 9 * K₀S * τ ≤ 9 * K₁ * τ :=
+    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hK₀K₁ (by norm_num)) hτ.le
+  have hτ9 : 9 * K₀S * τ ≤ 1 := hKτ.trans hτ1.le
   have hexp0 : Real.exp (9 * K₀S * τ) < 2 :=
-    lt_of_le_of_lt (Real.exp_le_exp.mpr (by gcongr)) hexp
+    lt_of_le_of_lt (Real.exp_le_exp.mpr hKτ) hexp
   have hτr : τ * (θ' * ρ) ^ 2 ≤ θ :=
     hTS_window_age_S137 hθ hτ hθ'
       (hθ'₂.trans ((min_le_right _ _).trans (min_le_left _ _))) hρ hρR hRpos
@@ -431,7 +430,6 @@ theorem hTS_S137 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.R
   -- endpoint identification: the tower-restricted endpoint is `q`
   have hqe : restrictPoint_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (sliceTop_S8 s) q' = q :=
     eq_of_heq ((restrictPoint_heq_CX2 _ _ _ q').trans hq')
-  subst hqe
   -- the start time `l = s.time - τ r²` lies in the time interval
   have hhor : (0 : ℝ) ≤ s.history.horizon :=
     (sliceTop_S8 s).property.1.trans (sliceTop_S8 s).property.2
@@ -444,18 +442,14 @@ theorem hTS_S137 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.R
   let l : Icc (0 : ℝ) s.history.horizon :=
     ⟨s.time - τ * (θ' * ρ) ^ 2, hl0,
       (sub_le_self _ (by positivity)).trans (sliceTop_S8 s).property.2⟩
-  have hlt : l ≤ sliceTop_S8 s := by
-    have h0 : 0 ≤ τ * (θ' * ρ) ^ 2 := by positivity
-    change s.time - τ * (θ' * ρ) ^ 2 ≤ s.time
-    linarith only [h0]
+  have hlt : l ≤ sliceTop_S8 s := sub_le_self _ (mul_nonneg hτ.le (sq_nonneg _))
   have hDc : (Dcap - 1) + 2 ≤ pp.modelRadius := by linarith only [hmr, hD3]
   have hFr' := hFr s hsTf T₀ hTf₀ hT₀b pp records h1 h2 h3 h4 hmr hacc₃ hord hlink
   have hno' : ¬ ∃ (j : Fin (sliceHistoryR_O3 F s).eventCount)
       (hj : T₀ - θ ≤ (sliceHistoryR_O3 F s).time j.succ)
       (hl : j.succ ≤ Fin.last (sliceHistoryR_O3 F s).eventCount)
       (B : BackwardPointTrace (sliceHistoryR_O3 F s).toHistory j.succ
-        (Fin.last (sliceHistoryR_O3 F s).eventCount) hl
-        (restrictPoint_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (sliceTop_S8 s) q'))
+        (Fin.last (sliceHistoryR_O3 F s).eventCount) hl q)
       (b : ((sliceHistoryR_O3 F s).toHistory.event j).RetainedBoundaryIndex)
       (x : standardCapWindow pp.modelRadius),
       B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧
@@ -465,7 +459,7 @@ theorem hTS_S137 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.R
     fun ⟨j, hj, hl, B, b, x, he, hx, hag⟩ =>
       hnc ⟨j, hj, hl, B, b, x, he, by linarith only [hx], hag⟩
   have hbarP := hbarP_S137 s (Dc := Dcap - 1) (K := K₀S) (c₀ := c₀) records
-    (restrictPoint_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (sliceTop_S8 s) q')
+    q
     hT₀b hτr hr hτ hc₀ hτK hDc hacc₁ hFr'
     (fun j hj b x hx => hscaleR hacc₂ hord (records j hj) b x
       (by linarith only [hx, hmr, hD3]))
@@ -477,7 +471,8 @@ theorem hTS_S137 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.R
   have htr := hSeed s l hlt q' (θ' * ρ) τ hr hτ hexp0 rfl
     (fun v hv => hwin v hv)
     (fun v hv => hseed v hv)
-    (fun A hbd => hbar_tower_S137 s hlt le_rfl A hbd hbarP)
-  exact htr.mono_bound (by positivity) (by gcongr)
+    (fun A hbd => hbar_tower_S137 s hlt le_rfl A hbd (by rw [hqe]; exact hbarP))
+  exact htr.mono_bound (by positivity)
+    (div_le_div_of_nonneg_right hK₀K₁ (sq_nonneg _))
 
 end GC.LongTime.Ch12

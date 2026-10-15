@@ -440,45 +440,48 @@ theorem eventually_simultaneous_local_cover_with_edge_collars (hdim : Module.fin
                 ball j (r j / 10) ⊆ {x | η j x < 1 / 5}) ∧
             J₀.PairwiseDisjoint fun j =>
               tsupport fun x => annularCutoff cutoffProfile (η j x)) := by
-  obtain ⟨a₂, ha₂, hG3⟩ :=
-    eventually_simultaneous_local_cover.{uE, uH, u, v} (E := E) (H := H) (I := I) hdim
+  rcases eventually_simultaneous_local_cover.{uE, uH, u, v} (E := E) (H := H) (I := I) hdim with
+    ⟨a₂, ha₂, hG3⟩
   refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
-  obtain ⟨β₀, hβ₀, hβ₀a, hG3⟩ := hG3 γ hγ hγ1
+  rcases hG3 γ hγ hγ1 with ⟨β₀, hβ₀, hβ₀a, hG3⟩
   refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
-  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hC⟩ :=
-    exists_edge_collars_of_aligned_family.{uE, uH, u} (E := E) (H := H) (I := I) hβc hβγ hγc hγc1
+  rcases exists_edge_collars_of_aligned_family.{uE, uH, u}
+    (E := E) (H := H) (I := I) hβc hβγ hγc hγc1 with ⟨σ₀, hσ₀, Δ₀, hΔ₀, hC⟩
   refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
   have hΔ1 : 1 ≤ Δ := by
-    have h100 : 100 < 100 / β₂ :=
-      (lt_div_iff₀ hβ₂).mpr (by linarith only [hβ₂small])
-    linarith only [h100, hΔ]
+    have hβ₂100 : β₂ < 100 := hβ₂small.trans (by norm_num)
+    exact (((one_lt_div hβ₂).mpr hβ₂100).trans hΔ).le
   have hΔpos : 0 < Δ := zero_lt_one.trans_le hΔ1
-  obtain ⟨τ₀, hτ₀, κ₀, hκ₀, bc₀, hbc₀, hC⟩ := hC Δ hΔ₀Δ hΔ1
+  rcases hC Δ hΔ₀Δ hΔ1 with ⟨τ₀, hτ₀, κ₀, hκ₀, bc₀, hbc₀, hC⟩
   refine ⟨τ₀, hτ₀, bc₀, hbc₀, fun σc ε μ τ hσc hσcσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs hssmall
     hsb' hss' hb'd hs'd hb'e hs'e => ?_⟩
-  obtain ⟨a₀, ha₀, hG3⟩ := hG3 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ s hs hssmall
+  rcases hG3 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ s hs hssmall with ⟨a₀, ha₀, hG3⟩
   refine ⟨a₀, ha₀, fun b hb hbs hbc hsource => ?_⟩
   have hbsmall : b < 1 / 100 := by
-    have h1 : 100 < b⁻¹ := by nlinarith only [hsource, hΔ1]
-    have h2 := (lt_inv_comm₀ (by norm_num) hb).mp h1
-    linarith only [h2]
-  obtain ⟨b₀, hb₀, hG3⟩ := hG3 b hb hbsmall
+    have h1 : 100 < b⁻¹ :=
+      (le_mul_of_one_le_right (by norm_num : (0 : ℝ) ≤ 100) hΔ1).trans_lt hsource
+    simpa only [one_div] using (lt_inv_comm₀ (by norm_num) hb).mp h1
+  rcases hG3 b hb hbsmall with ⟨b₀, hb₀, hG3⟩
   refine ⟨b₀, hb₀, fun β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone => ?_⟩
-  obtain ⟨εz, δ', Λ', hεz, hδ', hΛ', hG3⟩ := hG3 β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone
+  rcases hG3 β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone with ⟨εz, δ', Λ', hεz, hδ', hΛ', hG3⟩
   refine ⟨εz, δ', Λ', hεz, hδ', hΛ', fun σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend => ?_⟩
-  obtain ⟨w₀, hw₀, hG3⟩ := hG3 σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44
+  rcases hG3 σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 with ⟨w₀, hw₀, hG3⟩
   refine ⟨w₀, hw₀, fun w hw hww hwc T V hT hTΛ hTV X mX _ _ _ g hmetric α hα hstand => ?_⟩
   filter_upwards [hG3 w hw hww hwc T V hT hTΛ hTV X g hmetric α hα hstand,
     hα.eventually_gt_atTop (2 * (10000 * Δ + κ₀⁻¹)), hα.eventually_gt_atTop (2 * b⁻¹)]
     with i hi hακ hαb
-  obtain ⟨ρ, hρpos, hρsm, hρlip, hρb, hsecL, hzero, hmod, hrank, htri, hcirc, J, hJfin, hJS,
-    hJdisj, hJcov, hJmult, Js, Je, hJsfin, hJsS, hJsdisj, hJscov, hJsmult, hJefin, hJeE, hJedisj,
-    hJecovE, hns, hJemult, hcov, hzeroFam⟩ := hi
+  rcases hi with ⟨ρ, hρpos, hρ⟩
+  rcases hρ.2.2.2.2.2.2.2.2.2 with ⟨J, hJ⟩
+  rcases hJ.2.2.2.2.2 with ⟨Js, Je, hJsJe⟩
+  have hsecL := hρ.2.2.2.1
+  have hJefin := hJsJe.2.2.2.2.2.1
+  have hJeE := hJsJe.2.2.2.2.2.2.1
   have hsecκ : ∀ p ∈ Je, ∀ z ∈ ball p (10000 * (Δ * ρ p)),
       SectionalBoundedBelowAt (g i) z (-(κ₀ / ρ p) ^ 2) := by
     intro p _ z hz
     have hρp := hρpos p
-    have hL : 0 < 10000 * Δ + κ₀⁻¹ := by positivity
+    have hL : 0 < 10000 * Δ + κ₀⁻¹ :=
+      add_pos (mul_pos (by norm_num) hΔpos) (inv_pos.mpr hκ₀)
     have hz' : z ∈ ball p ((10000 * Δ + κ₀⁻¹) * ρ p) := by
       refine ball_subset_ball ?_ hz
       rw [add_mul, mul_assoc]
@@ -487,10 +490,11 @@ theorem eventually_simultaneous_local_cover_with_edge_collars (hdim : Module.fin
     rw [neg_le_neg_iff]
     have hκρ : (κ₀ / ρ p) ^ 2 = ((ρ p / κ₀) ^ 2)⁻¹ := by rw [← inv_pow, inv_div]
     rw [hκρ]
-    apply inv_anti₀ (by positivity)
-    apply pow_le_pow_left₀ (by positivity)
+    apply inv_anti₀ (pow_pos (div_pos hρp hκ₀) 2)
+    apply pow_le_pow_left₀ (div_nonneg hρp.le hκ₀.le)
     rw [div_eq_inv_mul]
-    exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_left (by positivity)) hρp.le
+    exact mul_le_mul_of_nonneg_right
+      (le_add_of_nonneg_left (mul_nonneg (by norm_num) hΔpos.le)) hρp.le
   have hsecb : ∀ p ∈ Je, ∀ z ∈ ball p (b⁻¹ * ρ p),
       SectionalBoundedBelowAt (g i) z (-(b / ρ p) ^ 2) := by
     intro p _ z hz
@@ -498,12 +502,16 @@ theorem eventually_simultaneous_local_cover_with_edge_collars (hdim : Module.fin
     have he : -((b⁻¹ * ρ p) ^ 2)⁻¹ = -(b / ρ p) ^ 2 := by
       rw [mul_pow, mul_inv, inv_pow, inv_inv, div_pow, div_eq_mul_inv, ← inv_pow]
     rwa [he] at h
-  refine ⟨ρ, hρpos, hρsm, hρlip, hρb, hsecL, hzero, hmod, hrank, htri, hcirc, J, hJfin, hJS,
-    hJdisj, hJcov, hJmult, Js, Je, hJsfin, hJsS, hJsdisj, hJscov, hJsmult, hJefin, hJeE, hJedisj,
-    hJecovE, hns, hJemult, ?_, hcov, hzeroFam⟩
-  exact hC σc ε μ τ b s b' s' Λ hσc hσcσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ hb hbc hsource hΛ.le hlam
-    hbudget hΛ44 hend hb'd hs'd hb'e hs'e hsb' hss' hbs (X i) (g i) (hmetric i) ρ hρpos Je hJefin
-    hJeE hsecκ hsecb hρlip hρsm
+  exact ⟨ρ, hρpos, hρ.1, hρ.2.1, hρ.2.2.1, hsecL, hρ.2.2.2.2.1, hρ.2.2.2.2.2.1,
+    hρ.2.2.2.2.2.2.1, hρ.2.2.2.2.2.2.2.1, hρ.2.2.2.2.2.2.2.2.1,
+    J, hJ.1, hJ.2.1, hJ.2.2.1, hJ.2.2.2.1, hJ.2.2.2.2.1,
+    Js, Je, hJsJe.1, hJsJe.2.1, hJsJe.2.2.1, hJsJe.2.2.2.1, hJsJe.2.2.2.2.1,
+    hJefin, hJeE, hJsJe.2.2.2.2.2.2.2.1, hJsJe.2.2.2.2.2.2.2.2.1,
+    hJsJe.2.2.2.2.2.2.2.2.2.1, hJsJe.2.2.2.2.2.2.2.2.2.2.1,
+    hC σc ε μ τ b s b' s' Λ hσc hσcσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ hb hbc hsource hΛ.le hlam
+      hbudget hΛ44 hend hb'd hs'd hb'e hs'e hsb' hss' hbs (X i) (g i) (hmetric i) ρ hρpos Je hJefin
+      hJeE hsecκ hsecb hρ.2.1 hρ.1,
+    hJsJe.2.2.2.2.2.2.2.2.2.2.2.1, hJsJe.2.2.2.2.2.2.2.2.2.2.2.2⟩
 
 
 end DifferentialGeometry.Geometry.Collapse

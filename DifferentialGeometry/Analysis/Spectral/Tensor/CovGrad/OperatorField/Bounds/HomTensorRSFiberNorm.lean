@@ -52,6 +52,27 @@ private lemma exists_one_lt_mul_sq_lt {c L : ℝ} (h : c < L) :
   rcases (hev2.and self_mem_nhdsWithin).exists with ⟨r, hr2, hr1⟩
   exact ⟨r, hr1, hr2⟩
 
+private lemma opNorm_comp_comp_le_sq_of_lt
+    {X Y Z W : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    [NormedAddCommGroup W] [NormedSpace ℝ W]
+    (S : Z →L[ℝ] W) (T : Y →L[ℝ] Z) (R : X →L[ℝ] Y)
+    {r : ℝ} (hS : ‖S‖ < r) (hR : ‖R‖ < r) :
+    ‖S.comp (T.comp R)‖ ≤ r ^ 2 * ‖T‖ := by
+  have hr : 0 ≤ r := le_trans (norm_nonneg S) (le_of_lt hS)
+  calc
+    ‖S.comp (T.comp R)‖ ≤ ‖S‖ * ‖T.comp R‖ :=
+      ContinuousLinearMap.opNorm_comp_le _ _
+    _ ≤ ‖S‖ * (‖T‖ * ‖R‖) :=
+      mul_le_mul_of_nonneg_left (ContinuousLinearMap.opNorm_comp_le _ _) (norm_nonneg S)
+    _ ≤ r * (‖T‖ * r) :=
+      mul_le_mul (le_of_lt hS)
+        (mul_le_mul_of_nonneg_left (le_of_lt hR) (norm_nonneg T))
+        (mul_nonneg (norm_nonneg T) (norm_nonneg R)) hr
+    _ = r ^ 2 * ‖T‖ := by ring
+
 private lemma continuous_homBundle_opNorm
     {B : Type*} [TopologicalSpace B]
     {F₁ : Type*} [NormedAddCommGroup F₁] [NormedSpace ℝ F₁]
@@ -115,23 +136,7 @@ private lemma continuous_homBundle_opNorm
     have hSa' := eventually_norm_symmL_trivializationAt_comp_self_lt F₁ E₁ x₀ hr
     filter_upwards [hSc, hSa'] with y hyc hya
     rw [hΨtil_def]
-    calc ‖(((trivializationAt F₂ E₂ x₀).symmL ℝ x₀).comp
-              ((trivializationAt F₂ E₂ x₀).continuousLinearMapAt ℝ y)).comp
-            ((Ψ y).comp (((trivializationAt F₁ E₁ x₀).symmL ℝ y).comp
-              ((trivializationAt F₁ E₁ x₀).continuousLinearMapAt ℝ x₀)))‖
-        ≤ ‖((trivializationAt F₂ E₂ x₀).symmL ℝ x₀).comp
-              ((trivializationAt F₂ E₂ x₀).continuousLinearMapAt ℝ y)‖ *
-            ‖(Ψ y).comp (((trivializationAt F₁ E₁ x₀).symmL ℝ y).comp
-              ((trivializationAt F₁ E₁ x₀).continuousLinearMapAt ℝ x₀))‖ :=
-          ContinuousLinearMap.opNorm_comp_le _ _
-      _ ≤ ‖((trivializationAt F₂ E₂ x₀).symmL ℝ x₀).comp
-              ((trivializationAt F₂ E₂ x₀).continuousLinearMapAt ℝ y)‖ *
-            (‖Ψ y‖ * ‖((trivializationAt F₁ E₁ x₀).symmL ℝ y).comp
-              ((trivializationAt F₁ E₁ x₀).continuousLinearMapAt ℝ x₀)‖) := by
-          gcongr
-          exact ContinuousLinearMap.opNorm_comp_le _ _
-      _ ≤ r * (‖Ψ y‖ * r) := by gcongr
-      _ = r ^ 2 * ‖Ψ y‖ := by ring
+    exact opNorm_comp_comp_le_sq_of_lt _ _ _ hyc hya
   have hrev : ∀ {r : ℝ}, 1 < r → ∀ᶠ y in 𝓝 x₀, ‖Ψ y‖ ≤ r ^ 2 * ‖Ψtil y‖ := by
     intro r hr
     have hSc' := eventually_norm_symmL_trivializationAt_comp_self_lt F₂ E₂ x₀ hr
@@ -150,23 +155,7 @@ private lemma continuous_homBundle_opNorm
         (trivializationAt F₂ E₂ x₀).continuousLinearMapAt_symmL hx₀c,
         (trivializationAt F₂ E₂ x₀).symmL_continuousLinearMapAt hyc_mem]
     rw [hid]
-    calc ‖(((trivializationAt F₂ E₂ x₀).symmL ℝ y).comp
-              ((trivializationAt F₂ E₂ x₀).continuousLinearMapAt ℝ x₀)).comp
-            ((Ψtil y).comp (((trivializationAt F₁ E₁ x₀).symmL ℝ x₀).comp
-              ((trivializationAt F₁ E₁ x₀).continuousLinearMapAt ℝ y)))‖
-        ≤ ‖((trivializationAt F₂ E₂ x₀).symmL ℝ y).comp
-              ((trivializationAt F₂ E₂ x₀).continuousLinearMapAt ℝ x₀)‖ *
-            ‖(Ψtil y).comp (((trivializationAt F₁ E₁ x₀).symmL ℝ x₀).comp
-              ((trivializationAt F₁ E₁ x₀).continuousLinearMapAt ℝ y))‖ :=
-          ContinuousLinearMap.opNorm_comp_le _ _
-      _ ≤ ‖((trivializationAt F₂ E₂ x₀).symmL ℝ y).comp
-              ((trivializationAt F₂ E₂ x₀).continuousLinearMapAt ℝ x₀)‖ *
-            (‖Ψtil y‖ * ‖((trivializationAt F₁ E₁ x₀).symmL ℝ x₀).comp
-              ((trivializationAt F₁ E₁ x₀).continuousLinearMapAt ℝ y)‖) := by
-          gcongr
-          exact ContinuousLinearMap.opNorm_comp_le _ _
-      _ ≤ r * (‖Ψtil y‖ * r) := by gcongr
-      _ = r ^ 2 * ‖Ψtil y‖ := by ring
+    exact opNorm_comp_comp_le_sq_of_lt _ _ _ hyc hya
   change Tendsto (fun y => ‖Ψ y‖) (𝓝 x₀) (𝓝 ‖Ψ x₀‖)
   rw [tendsto_order]
   refine ⟨?_, ?_⟩

@@ -94,31 +94,36 @@ theorem lc88_boundaryPacketsOut_bbr03_IDX4
         BoundaryPacketsOut (W n) (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))
             (B n) εB Λ w β Δ σs σc
           μ b s b' s' ε γc βc Lmax τ γ δ εr e T V := by
-  obtain ⟨δS, hδS, a₂, ha₂, hR⟩ := lc88_boundaryPacketsOut_VAL_IDX4 hσs hσs1 K hK A hA
-  refine ⟨δS, hδS, a₂, ha₂, fun γ hγ hγ1 => ?_⟩
-  obtain ⟨β₀, hβ₀, hβ₀a, hR⟩ := hR γ hγ hγ1
-  refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
-  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hR⟩ := hR βc γc hβc hβγ hγc hγc1
-  refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
-  obtain ⟨τ₀, hτ₀, bc₀, hbc₀, hR⟩ := hR β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
-  refine ⟨τ₀, hτ₀, bc₀, hbc₀, fun σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 s b' s' i1 i2 i3 i4 i5
-    i6 i7 i8 => ?_⟩
-  obtain ⟨a₀, b₁, ha₀, hb₁, hR⟩ := hR σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 s b' s' i1 i2 i3 i4
-    i5 i6 i7 i8
-  refine ⟨a₀, b₁, ha₀, hb₁, fun σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 => ?_⟩
-  obtain ⟨w₀, hw₀, hR⟩ := hR σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5
-  refine ⟨w₀, hw₀, fun w hw hww hwc b hb l1 l2 l3 l4 => ?_⟩
-  obtain ⟨b₀, hb₀, hR⟩ := hR w hw hww hwc b hb l1 l2 l3 l4
-  refine ⟨b₀, hb₀, fun β hβ2 hβ1 hβ1b hβ11 hβ3 ζ hζ1 hζ2 εB hεB hεB1 hεBβ => ?_⟩
-  obtain ⟨εr, δ', Λ', hεr, hεr1, hδ', hΛ', hR⟩ :=
-    hR β hβ2 hβ1 hβ1b hβ11 hβ3 ζ hζ1 hζ2 εB hεB hεB1 hεBβ
-  refine ⟨εr, δ', Λ', hεr, hεr1, hδ', hΛ', fun T hT hTΛ e he he1 Lmax hLmax δ₀ hδ₀ hδ₀S Good
-    hno => ?_⟩
-  -- BBR03's counterexample sequence (universe `0`) at the ratios `δ_{n+1}` for THIS `δ₀`
-  obtain ⟨W, hW, g, B, hseq⟩ :=
-    exists_boundary_counterexample_sequence_of_no_threshold.{0} K A hδ₀ Good hno
-  exact ⟨W, hW, g, B, fun n => (hseq n).1, fun n => (hseq n).2.1, fun n => (hseq n).2.2,
-    hR T hT hTΛ e he he1 Lmax hLmax δ₀ hδ₀ hδ₀S W g B (fun n => (hseq n).1) (fun n => (hseq n).2.1)⟩
+  rcases lc88_boundaryPacketsOut_VAL_IDX4 hσs hσs1 K hK A hA with ⟨δS, hδSRest⟩
+  rcases hδSRest.2 with ⟨a₂, hR⟩
+  exact ⟨δS, hδSRest.1, a₂, hR.1, fun γ hγ hγ1 => by
+    rcases hR.2 γ hγ hγ1 with ⟨β₀, hR⟩
+    exact ⟨β₀, hR.1, hR.2.1, fun βc γc hβc hβγ hγc hγc1 => by
+      rcases hR.2.2 βc γc hβc hβγ hγc hγc1 with ⟨σ₀, hσ₀Rest⟩
+      rcases hσ₀Rest.2 with ⟨Δ₀, hR⟩
+      exact ⟨σ₀, hσ₀Rest.1, Δ₀, hR.1, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => by
+        rcases hR.2 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ with ⟨τ₀, hτ₀Rest⟩
+        rcases hτ₀Rest.2 with ⟨bc₀, hR⟩
+        exact ⟨τ₀, hτ₀Rest.1, bc₀, hR.1,
+          fun σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 s b' s' i1 i2 i3 i4 i5 i6 i7 i8 => by
+          rcases hR.2 σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 s b' s' i1 i2 i3 i4
+            i5 i6 i7 i8 with ⟨a₀, b₁, hR⟩
+          exact ⟨a₀, b₁, hR.1, hR.2.1, fun σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 => by
+            rcases hR.2.2 σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 with ⟨w₀, hR⟩
+            exact ⟨w₀, hR.1, fun w hw hww hwc b hb l1 l2 l3 l4 => by
+              rcases hR.2 w hw hww hwc b hb l1 l2 l3 l4 with ⟨b₀, hR⟩
+              exact ⟨b₀, hR.1, fun β hβ2 hβ1 hβ1b hβ11 hβ3 ζ hζ1 hζ2 εB hεB hεB1 hεBβ => by
+                rcases hR.2 β hβ2 hβ1 hβ1b hβ11 hβ3 ζ hζ1 hζ2 εB hεB hεB1 hεBβ with
+                  ⟨εr, δ', Λ', hR⟩
+                exact ⟨εr, δ', Λ', hR.1, hR.2.1, hR.2.2.1, hR.2.2.2.1,
+                  fun T hT hTΛ e he he1 Lmax hLmax δ₀ hδ₀ hδ₀S Good hno => by
+                  -- BBR03's counterexample sequence (universe `0`) at the ratios `δ_{n+1}` for THIS `δ₀`
+                  rcases exists_boundary_counterexample_sequence_of_no_threshold.{0} K A hδ₀
+                    Good hno with ⟨W, hW, g, B, hseq⟩
+                  exact ⟨W, hW, g, B, fun n => (hseq n).1, fun n => (hseq n).2.1,
+                    fun n => (hseq n).2.2,
+                    hR.2.2.2.2 T hT hTΛ e he he1 Lmax hLmax δ₀ hδ₀ hδ₀S W g B
+                      (fun n => (hseq n).1) (fun n => (hseq n).2.1)⟩⟩⟩⟩⟩⟩⟩⟩⟩
 
 /-- **T3B-R's `BoundaryPacketsOutBFR_BQ` at BBR03's counterexample sequence (non-vacuity of
 `lc88_boundary_packets_BFR_out_BQ_IDX4`).** Under T3B-R's prefix, for every `0 < δ₀ ≤ δStar` and

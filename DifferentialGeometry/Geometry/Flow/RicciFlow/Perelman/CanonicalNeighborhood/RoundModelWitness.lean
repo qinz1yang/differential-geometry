@@ -20,6 +20,26 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
 
+private theorem secLower_zero_of_shrinkingSphericalSpaceFormFlow
+    (P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)
+    [IsManifold I3 1 P.M]
+    (hround : IsShrinkingSphericalSpaceFormFlow (I := I3) P) :
+    SecLower (P.S.base.metric 0) 0 Set.univ := by
+  obtain ⟨T, hT, Dq, e, hmetric⟩ := hround
+  intro y _ v w
+  have ha : 0 < 4 * (T - 0) := by positivity
+  have hm : P.S.base.metric 0 = scaleMetric (4 * (T - 0)) ha
+      (Diffeomorph.pullbackMetricCross Dq.gQuot e) := hmetric 0 le_rfl
+  have hvec : (fun i : Fin 4 => ![v, w, w, v] i) = vec4 (I := I3) v w w v := by
+    funext i
+    fin_cases i <;> rfl
+  rw [zero_mul, hvec, ← metricRm04StandardAt_apply, hm,
+    metricRmStandard_scale, metricRm04Standard_pullbackCross, Dq.gQuot_sectional_one]
+  apply mul_nonneg ha.le
+  have hcs := metric_inner_sq_le Dq.gQuot (e y)
+    (mfderiv I3 (𝓡 3) e y v) (mfderiv I3 (𝓡 3) e y w)
+  nlinarith only [hcs]
+
 theorem exists_canonicalWitness_univ_of_shrinkingSphericalSpaceFormFlow
     (P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)
     (hround : IsShrinkingSphericalSpaceFormFlow (I := I3) P)
@@ -74,21 +94,8 @@ theorem exists_canonicalWitness_univ_of_shrinkingSphericalSpaceFormFlow
     change metricDistance (P.S.base.metric 0) P.basepoint (RC.map z) < 2 * C1
     dsimp [C1]
     linarith only [hD, hDia]
-  have hsec : SecLower (P.S.base.metric 0) 0 Set.univ := by
-    obtain ⟨T, hT, Dq, e, hmetric⟩ := hround
-    intro y _ v w
-    have ha : 0 < 4 * (T - 0) := by positivity
-    have hm : P.S.base.metric 0 = scaleMetric (4 * (T - 0)) ha
-        (Diffeomorph.pullbackMetricCross Dq.gQuot e) := hmetric 0 le_rfl
-    have hvec : (fun i : Fin 4 => ![v, w, w, v] i) = vec4 (I := I3) v w w v := by
-      funext i
-      fin_cases i <;> rfl
-    rw [zero_mul, hvec, ← metricRm04StandardAt_apply, hm,
-      metricRmStandard_scale, metricRm04Standard_pullbackCross, Dq.gQuot_sectional_one]
-    apply mul_nonneg ha.le
-    have hcs := metric_inner_sq_le Dq.gQuot (e y)
-      (mfderiv I3 (𝓡 3) e y v) (mfderiv I3 (𝓡 3) e y w)
-    nlinarith only [hcs]
+  have hsec : SecLower (P.S.base.metric 0) 0 Set.univ :=
+    secLower_zero_of_shrinkingSphericalSpaceFormFlow P hround
   have hop := (secLower_iff_curvatureOperatorLowerBoundAt (P.S.base.metric 0)
     (by simp [ThreeSpace]) 0 Set.univ).mp hsec
   have hrm : ∀ y : P.M, Real.sqrt (FlowMetricBall.rmNormSq P.S 0 y) ≤ 2 := by

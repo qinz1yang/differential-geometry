@@ -124,19 +124,18 @@ theorem contMDiff_splittingProductEquiv_symm
   have ha : ContMDiff I ((𝓘(ℝ, F)).prod I) r
       (fun x => (-(e x).fst, x)) := ht.neg.prodMk contMDiff_id
   have hf := ((contMDiff_splittingFrame_apply g hr hnorm e).of_le le_self_add).comp ha
-  have hexp : ContMDiff I.tangent I r g.expMap := by
-    intro v
-    have hv : v ∈ g.expDomain := by
+  have hexp : ContMDiff (M := TangentBundle I M) (M' := M) I.tangent I r g.expMap := by
+    have hdom : g.expDomain = univ := by
+      apply Set.eq_univ_of_forall
+      intro v
       change (v, (1 : ℝ)) ∈ g.geodesicFlowDomain
       rw [g.geodesicFlowDomain_eq_univ hr hnorm]
       exact mem_univ _
-    exact (g.contMDiffOn_expMap (one_le_two.trans hr)).contMDiffAt
-      ((g.isOpen_expDomain (one_le_two.trans hr)).mem_nhds hv)
-  have hgamma : ContMDiff I I r gamma := by
-    apply (hexp.comp hf).congr
-    intro x
-    simp only [Function.comp_apply, map_neg]
-    rfl
+    exact contMDiffOn_univ.mp (hdom ▸ g.contMDiffOn_expMap (one_le_two.trans hr))
+  have hgamma : ContMDiff I I r gamma :=
+    (hexp.comp hf).congr fun x =>
+      (congrArg (fun v : TangentSpace I x => g.expMap (⟨x, v⟩ : TangentBundle I M))
+        (map_neg (splittingFrame g e x) (e x).fst)).symm
   have hg : ∀ x, gamma x = ((splittingProductEquiv e).symm x).2.val :=
     fun x => (splittingProductEquiv_symm_val_eq_expMap g hr hnorm e x).symm
   have hz : ∀ x, (e (gamma x)).fst = 0 := by
@@ -150,12 +149,8 @@ theorem contMDiff_splittingProductEquiv_symm
     DifferentialGeometry.Manifold.RegularZero.contMDiff_manifold_lift_of_le le_self_add
       (by simp) (fun x => (e x).fst) (splitting_regularZero_input g hr hnorm e).1
       (splitting_regularZero_input g hr hnorm e).2 gamma hgamma hz
-  apply (ht.prodMk hl).congr
-  intro x
-  apply Prod.ext
-  · exact splittingProductEquiv_symm_fst e x
-  · apply Subtype.ext
-    exact (hg x).symm
+  exact (ht.prodMk hl).congr fun x =>
+    Prod.ext (splittingProductEquiv_symm_fst e x) (Subtype.ext (hg x).symm)
 
 def splittingProductInitialDiffeomorph
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))

@@ -196,7 +196,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_bounded_threshold
       min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) := by
     unfold coneAccuracy at hεle
     have h := (le_div_iff₀ (by norm_num : (0 : ℝ) < 13000 * 13000)).mp hεle
-    linarith
+    linarith only [h]
   let K := max Cq 1
   have hK : 1 ≤ K := le_max_right _ _
   by_contra hcon
@@ -204,16 +204,20 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_bounded_threshold
   have hn0 (n : ℕ) : (0 : ℝ) ≤ n := n.cast_nonneg
   choose H hend t S hS y q ρ hq hqy hΛ hwin hW hderiv hfinal hgrad hpinch hpinchF hnc hρ z hz
     hbad using fun n : ℕ => hcon ((n : ℝ) + K + 1) ((n : ℝ) + K + 1)
-      (by linarith [hn0 n]) (by linarith [hn0 n])
+      (by linarith only [hn0 n, hK]) (by linarith only [hn0 n, hK])
   have hRy (n : ℕ) : (n : ℝ) + K + 1 ≤ (S n).flow.scalar (t n) (y n) := hΛ n
-  have hRpos (n : ℕ) : 0 < (S n).flow.scalar (t n) (y n) := by linarith [hRy n, hn0 n]
+  have hRpos (n : ℕ) : 0 < (S n).flow.scalar (t n) (y n) := by
+    linarith only [hRy n, hn0 n, hK]
   have hqK (n : ℕ) : q n ≤ K * (S n).flow.scalar (t n) (y n) :=
     (hqy n).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (hRpos n).le)
   have hcmem (n : ℕ) : max (q n) ((S n).flow.scalar (t n) (y n)) ∈
       Icc ((S n).flow.scalar (t n) (y n)) ((S n).flow.scalar (t n) (z n)) := by
+    have hfactor : K ≤ (n : ℝ) + K + 1 := by linarith only [hn0 n]
+    have hKy : K * (S n).flow.scalar (t n) (y n) < (S n).flow.scalar (t n) (z n) :=
+      lt_of_le_of_lt (mul_le_mul_of_nonneg_right hfactor (hRpos n).le) (hbad n)
     refine ⟨le_max_right _ _, max_le ?_ ?_⟩
-    · nlinarith [hbad n, hqK n, hRpos n, hn0 n]
-    · nlinarith [hbad n, hRpos n, hn0 n]
+    · exact (hqK n).trans hKy.le
+    · exact (le_mul_of_one_le_left (hRpos n).le hK).trans hKy.le
   have hcontR (n : ℕ) : Continuous ((S n).flow.scalar (t n)) :=
     (metricScalar_smooth ((S n).flow.base.metric (t n))).continuous
   choose xc hxc hxz using fun n => exists_riemannianEDistOf_lt_of_mem_Icc_scalar
@@ -234,30 +238,30 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_bounded_threshold
     rw [hRx]
     exact max_le (hqK n) (le_mul_of_one_le_left (hRpos n).le hK)
   have hQ (n : ℕ) : 1 ≤ (S n).flow.scalar (t n) (x n).val := by
-    linarith [hyx n, hRy n, hn0 n]
+    linarith only [hyx n, hRy n, hn0 n, hK]
   have hqQ (n : ℕ) : q n ≤ (S n).flow.scalar (t n) (x n).val := by
     rw [hRx]
     exact le_max_left _ _
   have hQlim : Tendsto (fun n => (S n).flow.scalar (t n) (x n).val) atTop atTop := by
     refine tendsto_atTop_mono (fun n => ?_)
       (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
-    linarith [hyx n, hRy n, hK]
+    linarith only [hyx n, hRy n, hK]
   have hwindow (n : ℕ) : (H n).time (Fin.last (H n).eventCount) ≤
       t n - 1 / (S n).flow.scalar (t n) (x n).val := by
     have h1 : 1 / (S n).flow.scalar (t n) (x n).val ≤ 1 / (S n).flow.scalar (t n) (y n) :=
       one_div_le_one_div_of_le (hRpos n) (hyx n)
     have h2 : 1 / (S n).flow.scalar (t n) (y n) ≤
         ((n : ℝ) + K + 1) / (S n).flow.scalar (t n) (y n) :=
-      div_le_div_of_nonneg_right (by linarith [hn0 n]) (hRpos n).le
-    linarith [hwin n]
+      div_le_div_of_nonneg_right (by linarith only [hn0 n, hK]) (hRpos n).le
+    linarith only [hwin n, h1, h2]
   have hσQ (n : ℕ) : 1 ≤ ρ n * Real.sqrt ((S n).flow.scalar (t n) (x n).val) := by
     have h1 : 1 ≤ ρ n * Real.sqrt ((S n).flow.scalar (t n) (y n)) :=
-      le_trans (by linarith [hn0 n]) (hρ n)
+      le_trans (by linarith only [hn0 n, hK]) (hρ n)
     have hρpos : 0 ≤ ρ n := by
       by_contra hneg
       have := mul_nonpos_of_nonpos_of_nonneg (not_le.mp hneg).le (Real.sqrt_nonneg
         ((S n).flow.scalar (t n) (y n)))
-      linarith
+      linarith only [h1, this]
     exact h1.trans (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (hyx n)) hρpos)
   obtain ⟨B, hB⟩ :=
     RetainedCoreHistory.exists_normalized_scalar_bound_of_bounded_threshold
@@ -299,9 +303,12 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_bounded_threshold
       _ ≤ ENNReal.ofReal (A * Real.sqrt K) := by
           apply ENNReal.ofReal_le_ofReal
           rw [mul_div_assoc', div_le_iff₀ hsy]
-          nlinarith [hratio]
+          calc
+            _ ≤ (Real.sqrt K * Real.sqrt ((S n).flow.scalar (t n) (y n))) * A :=
+              mul_le_mul_of_nonneg_right hratio hA.le
+            _ = _ := by ring
       _ < ENNReal.ofReal (A * Real.sqrt K + 1) :=
-          (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by linarith)
+          (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by linarith only [])
   have hle := hn z' hdist
   have hscal : metricScalarAt ((S n).endpointTerminalLimitMetric _).metric z' =
       (S n).flow.scalar (t n) (z n) := metricScalarAt_restrictOpen _ _ _
@@ -316,9 +323,14 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_bounded_threshold
         B * (K * (S n).flow.scalar (t n) (y n)) := mul_le_mul_of_nonneg_left hxKn hB0
     have h2 : B * K * (S n).flow.scalar (t n) (y n) ≤ n * (S n).flow.scalar (t n) (y n) :=
       mul_le_mul_of_nonneg_right hceil hRyn.le
-    nlinarith
+    have h3 : (S n).flow.scalar (t n) (z n) ≤ n * (S n).flow.scalar (t n) (y n) :=
+      hle.trans (h1.trans (by simpa only [mul_assoc] using h2))
+    have h4 : (n : ℝ) < (n : ℝ) + K + 1 := by linarith only [hK]
+    exact (not_lt_of_ge h3) ((mul_lt_mul_of_pos_right h4 hRyn).trans hbig)
   · have h1 : B * (S n).flow.scalar (t n) (x n).val ≤ 0 :=
       mul_nonpos_of_nonpos_of_nonneg hB0.le (zero_le_one.trans (hQ n))
-    nlinarith
+    have h2 : 0 < (S n).flow.scalar (t n) (z n) :=
+      (mul_pos (by linarith only [hn1, hK]) hRyn).trans hbig
+    exact (not_lt_of_ge (hle.trans h1)) h2
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

@@ -106,19 +106,11 @@ private lemma contMDiff_unitEvalSection (g : SmoothRiemannianMetric I M) (k : �
         (E := fun z : M => Tensor0SSpace k I z) y
         ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace k I y from Z.toSection y)
           (unitZeroSec (I := I) (M := M) y))) := by
-  have hϕ : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 0 ℝ E →L[ℝ] Tensor0SModel k ℝ E)) ∞
-      (fun y : M => TotalSpace.mk' (Tensor0SModel 0 ℝ E →L[ℝ] Tensor0SModel k ℝ E)
-        (E := fun z : M => (Tensor0SSpace 0 I z →L[ℝ] Tensor0SSpace k I z)) y
-        ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace k I y from Z.toSection y))) :=
-    Z.toSection.contMDiff
-  have hv : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 0 ℝ E)) ∞
-      (fun y : M => TotalSpace.mk' (Tensor0SModel 0 ℝ E)
-        (E := fun z : M => Tensor0SSpace 0 I z) y
-        (unitZeroSec (I := I) (M := M) y)) :=
-    contMDiff_unitZeroSection (I := I) (M := M)
   exact ContMDiff.clm_bundle_apply (b := fun y : M => y)
     (E₁ := fun z : M => Tensor0SSpace 0 I z) (E₂ := fun z : M => Tensor0SSpace k I z)
-    (F₁ := Tensor0SModel 0 ℝ E) (F₂ := Tensor0SModel k ℝ E) hϕ hv
+    (F₁ := Tensor0SModel 0 ℝ E) (F₂ := Tensor0SModel k ℝ E)
+    Z.toSection.contMDiff (contMDiff_unitZeroSection (I := I) (M := M))
+
 
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
@@ -135,25 +127,14 @@ private lemma contMDiff_slot0Read (g : SmoothRiemannianMetric I M) (s : ℕ)
             ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace (s + 1) I y from
               Z.toSection y) (unitZeroSec (I := I) (M := M) y))) (X y)))) := by
   have hUzS := contMDiff_unitEvalSection (I := I) (M := M) g (s + 1) Z
-  have hcur : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] Tensor0SModel s ℝ E)) ∞
-      (fun y : M => TotalSpace.mk' (E →L[ℝ] Tensor0SModel s ℝ E)
-        (E := fun z : M => TangentSpace I z →L[ℝ] Tensor0SSpace s I z) y
-        (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s y
-          ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace (s + 1) I y from
-            Z.toSection y) (unitZeroSec (I := I) (M := M) y)))) :=
-    fun y => TensorMultilinear.contMDiffAt_curriedSection_of_contMDiffAt_section
+  have hcur := fun y : M =>
+    TensorMultilinear.contMDiffAt_curriedSection_of_contMDiffAt_section
       (I := I) (M := M)
       (fun z : M => (show Tensor0SSpace 0 I z →L[ℝ] Tensor0SSpace (s + 1) I z from
         Z.toSection z) (unitZeroSec (I := I) (M := M) z)) y (hUzS y)
-  have hCs : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel s ℝ E)) ∞
-      (fun y : M => TotalSpace.mk' (Tensor0SModel s ℝ E)
-        (E := fun z : M => Tensor0SSpace s I z) y
-        ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s y
-          ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace (s + 1) I y from
-            Z.toSection y) (unitZeroSec (I := I) (M := M) y))) (X y))) :=
-    ContMDiff.clm_bundle_apply (b := fun y : M => y)
-      (E₁ := TangentSpace I) (E₂ := fun z : M => Tensor0SSpace s I z)
-      (F₁ := E) (F₂ := Tensor0SModel s ℝ E) hcur hX
+  have hCs := ContMDiff.clm_bundle_apply (b := fun y : M => y)
+    (E₁ := TangentSpace I) (E₂ := fun z : M => Tensor0SSpace s I z)
+    (F₁ := E) (F₂ := Tensor0SModel s ℝ E) hcur hX
   exact contMDiff_tensor0SAsRS_wrap (I := I) (M := M) s hCs
 
 omit [CompactSpace M] [I.Boundaryless] in
@@ -184,94 +165,46 @@ theorem tensor0S_curry_covApply_slot0_leibniz_fib
           Z.toSection x) (unitZeroSec (I := I) (M := M) x)))
         ((LeviCivita (I := I) g).toFun X x (V x)) := by
   classical
-  have hVAt : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-      (fun b : M => TotalSpace.mk' E (E := TangentSpace I) b (V b)) x :=
-    (hV x).mdifferentiableAt (by simp)
-  have hunitAt : MDifferentiableAt I (I.prod 𝓘(ℝ, Tensor0SModel 0 ℝ E))
-      (fun y : M => TotalSpace.mk' (Tensor0SModel 0 ℝ E)
-        (E := fun z : M => Tensor0SSpace 0 I z) y
-        (unitZeroSec (I := I) (M := M) y)) x :=
+  let U := fun y : M =>
+    (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace (s + 1) I y from
+      Z.toSection y) (unitZeroSec (I := I) (M := M) y)
+  let C := fun y : M =>
+    (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s y (U y)) (X y)
+  let ρ := fun y : M =>
+    tensor0SToTensorRS (I := I) (M := M) y (C y)
+  have hVAt := (hV x).mdifferentiableAt (by simp)
+  have hunitAt :=
     ((contMDiff_unitZeroSection (I := I) (M := M)) x).mdifferentiableAt (by simp)
-  have hZAt : MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel 0 (s + 1) ℝ E))
-      (fun y : M => TotalSpace.mk' (TensorRSModel 0 (s + 1) ℝ E)
-        (E := fun z : M => TensorRSSpace 0 (s + 1) I z) y (Z.toSection y)) x :=
-    (Z.toSection.contMDiff x).mdifferentiableAt (by simp)
-  have hA : (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-        covApply (tensorCov (I := I) g 0 (s + 1)) V
-          (fun y : M => Z.toSection y) x)
-        (unitZeroSec (I := I) (M := M) x) =
-      Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g)
-        (fun y : M => (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace (s + 1) I y from
-          Z.toSection y) (unitZeroSec (I := I) (M := M) y)) x (V x) := by
-    have happ := tensorRSCovariantDerivative_apply_of_mdifferentiableAt (I := I) (M := M)
-      0 (s + 1) (LeviCivita (I := I) g) (fun y : M => Z.toSection y)
-      (fun y : M => unitZeroSec (I := I) (M := M) y) V hZAt hunitAt hVAt
-    rw [show (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g)
-          (fun y : M => unitZeroSec (I := I) (M := M) y) x (V x)) = 0 from
-      tensor0SCovariantDerivative_unitZero_eq_zero (I := I) (M := M)
-        (LeviCivita (I := I) g) x (V x)] at happ
-    rw [map_zero, sub_zero] at happ
-    exact happ
-  have hUzS := contMDiff_unitEvalSection (I := I) (M := M) g (s + 1) Z
-  have hUzAt : TensorSectionMDiffAt (I := I) (s + 1)
-      (fun y : M => (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace (s + 1) I y from
-        Z.toSection y) (unitZeroSec (I := I) (M := M) y)) x :=
-    (hUzS x).mdifferentiableAt (by simp)
-  have hB := tensor0SCovariantDerivative_curriedSection_hom_leibniz (I := I) (M := M)
-    g s (fun y : M => (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace (s + 1) I y from
-      Z.toSection y) (unitZeroSec (I := I) (M := M) y)) hUzAt ⟨X, hX⟩ (V x)
-  have hρS := contMDiff_slot0Read (I := I) (M := M) g s Z hX
-  have hρAt : MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel 0 s ℝ E))
-      (fun y : M => TotalSpace.mk' (TensorRSModel 0 s ℝ E)
-        (E := fun z : M => TensorRSSpace 0 s I z) y
-        (tensor0SToTensorRS (I := I) (M := M) y
-          ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s y
-            ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace (s + 1) I y from
-              Z.toSection y) (unitZeroSec (I := I) (M := M) y))) (X y)))) x :=
-    (hρS x).mdifferentiableAt (by simp)
-  have happ2 := tensorRSCovariantDerivative_apply_of_mdifferentiableAt (I := I) (M := M)
-    0 s (LeviCivita (I := I) g)
-    (fun y : M => tensor0SToTensorRS (I := I) (M := M) y
-      ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s y
-        ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace (s + 1) I y from
-          Z.toSection y) (unitZeroSec (I := I) (M := M) y))) (X y)))
-    (fun y : M => unitZeroSec (I := I) (M := M) y) V hρAt hunitAt hVAt
-  rw [show (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g)
-        (fun y : M => unitZeroSec (I := I) (M := M) y) x (V x)) = 0 from
+  have hunit : Tensor0SNabla.tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g)
+      (fun y : M => unitZeroSec (I := I) (M := M) y) x (V x) = 0 :=
     tensor0SCovariantDerivative_unitZero_eq_zero (I := I) (M := M)
-      (LeviCivita (I := I) g) x (V x)] at happ2
-  rw [map_zero, sub_zero] at happ2
-  have hsec : (fun y : M =>
-      (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace s I y from
-        tensor0SToTensorRS (I := I) (M := M) y
-          ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s y
-            ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace (s + 1) I y from
-              Z.toSection y) (unitZeroSec (I := I) (M := M) y))) (X y)))
-        (unitZeroSec (I := I) (M := M) y)) =
-      (fun y : M =>
-        (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s y
-          ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace (s + 1) I y from
-            Z.toSection y) (unitZeroSec (I := I) (M := M) y))) (X y)) := by
+      (LeviCivita (I := I) g) x (V x)
+  have hZAt := (Z.toSection.contMDiff x).mdifferentiableAt (by simp)
+  have hA := tensorRSCovariantDerivative_apply_of_mdifferentiableAt (I := I) (M := M)
+    0 (s + 1) (LeviCivita (I := I) g) (fun y : M => Z.toSection y)
+    (fun y : M => unitZeroSec (I := I) (M := M) y) V hZAt hunitAt hVAt
+  simp only [hunit, map_zero, sub_zero] at hA
+  have hUzAt :=
+    ((contMDiff_unitEvalSection (I := I) (M := M) g (s + 1) Z) x).mdifferentiableAt
+      (by simp)
+  have hB := tensor0SCovariantDerivative_curriedSection_hom_leibniz (I := I) (M := M)
+    g s U hUzAt ⟨X, hX⟩ (V x)
+  have hB' := eq_sub_of_add_eq hB.symm
+  simp only [ContMDiffSection.coeFn_mk, Tensor0SNabla.curriedSection_apply] at hB'
+  have hρAt :=
+    ((contMDiff_slot0Read (I := I) (M := M) g s Z hX) x).mdifferentiableAt (by simp)
+  have hsec : (fun y : M => (ρ y) (unitZeroSec (I := I) (M := M) y)) = C := by
     funext y
-    exact tensor0SAsRS_unit_eval (I := I) (M := M) s y _
-  rw [hsec] at happ2
-  have hC2 : (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
-      covApply (tensorCov (I := I) g 0 s) V
-        (fun y : M => tensor0SToTensorRS (I := I) (M := M) y
-          ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s y
-            ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace (s + 1) I y from
-              Z.toSection y) (unitZeroSec (I := I) (M := M) y))) (X y))) x)
-      (unitZeroSec (I := I) (M := M) x) =
-      Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)
-        (fun y : M =>
-          (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s y
-            ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace (s + 1) I y from
-              Z.toSection y) (unitZeroSec (I := I) (M := M) y))) (X y)) x (V x) :=
-    happ2
-  rw [hA]
-  have hfinal := eq_sub_of_add_eq hB.symm
-  simp only [ContMDiffSection.coeFn_mk, Tensor0SNabla.curriedSection_apply] at hfinal
-  rw [hfinal, ← hC2]
+    exact tensor0SAsRS_unit_eval (I := I) (M := M) s y (C y)
+  have hC := tensorRSCovariantDerivative_apply_of_mdifferentiableAt (I := I) (M := M)
+    0 s (LeviCivita (I := I) g) ρ
+    (fun y : M => unitZeroSec (I := I) (M := M) y) V hρAt hunitAt hVAt
+  simp only [hunit, map_zero, sub_zero, hsec] at hC
+  exact (congrArg (fun T =>
+      (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x T) (X x)) hA).trans
+    (hB'.trans (congrArg (fun T =>
+      T - (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x (U x))
+        ((LeviCivita (I := I) g).toFun X x (V x))) hC.symm))
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in

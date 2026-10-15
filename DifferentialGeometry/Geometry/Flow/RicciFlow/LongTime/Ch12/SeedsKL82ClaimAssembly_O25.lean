@@ -164,7 +164,9 @@ theorem kl82_1_of_claim_O25
     have h2 : 0 ≤ τ⁻¹ * (r0 ^ 2)⁻¹ := by positivity
     calc metricScalarAt (H.stageMetric (H.activeStage v) v) q
         ≤ (C₀ + 4 * B₀) * τ⁻¹ * (r0 ^ 2)⁻¹ := h1
-      _ ≤ (C₀ + 4 * B₀ + 1) * τ⁻¹ * (r0 ^ 2)⁻¹ := by nlinarith
+      _ ≤ (C₀ + 4 * B₀ + 1) * τ⁻¹ * (r0 ^ 2)⁻¹ := by
+        simpa only [mul_assoc] using
+          mul_le_mul_of_nonneg_right (le_add_of_nonneg_right (show (0 : ℝ) ≤ 1 by norm_num)) h2
   · have hsqrt_ta : Real.sqrt ((top : ℝ) - a) = Real.sqrt τ * r0 := by
       rw [ha, show (top : ℝ) - (top - τ * r0 ^ 2) = τ * r0 ^ 2 by ring,
         Real.sqrt_mul hτ.le, Real.sqrt_sq hr0.le]
@@ -181,12 +183,12 @@ theorem kl82_1_of_claim_O25
         rw [← Real.sqrt_mul (by positivity)]
         calc Real.sqrt (C' / 3 * τ) ≤ Real.sqrt ((1 / 256) ^ 2) := Real.sqrt_le_sqrt hm
           _ = 1 / 256 := Real.sqrt_sq (by norm_num)
-      linarith
+      linarith only [hs]
     have hε : Real.sqrt (3 * τ / C') ≤ 1 / 16 := by
       have hτb : τ ≤ C' / 768 := hτ₂'.trans (min_le_left _ _)
       have hm : 3 * τ / C' ≤ (1 / 16) ^ 2 := by
         rw [div_le_iff₀ hC'pos]
-        linarith
+        linarith only [hτb]
       calc Real.sqrt (3 * τ / C') ≤ Real.sqrt ((1 / 16) ^ 2) := Real.sqrt_le_sqrt hm
         _ = 1 / 16 := Real.sqrt_sq (by norm_num)
     have hδr : 16 * Real.sqrt (C' / 3) * Real.sqrt ((top : ℝ) - a) ≤ r0 / 16 := by
@@ -218,15 +220,16 @@ theorem kl82_1_of_claim_O25
             ricciTensor (H.stageMetric (H.activeStage v) v) z w w ≤
               C' / ((v : ℝ) - a) * (H.stageMetric (H.activeStage v) v).inner z w w := by
       intro v hav hvt hav' z hz w'
-      have hs : 0 < (v : ℝ) - a := by linarith
+      have hs : 0 < (v : ℝ) - a := sub_pos.mpr hav'
       have hvt' : (v : ℝ) ≤ top := hvt
       have hsr : (v : ℝ) - a ≤ r0 ^ 2 := by
         rw [ha]
-        have : τ * r0 ^ 2 ≤ r0 ^ 2 := by nlinarith [sq_nonneg r0]
-        linarith
+        have : τ * r0 ^ 2 ≤ r0 ^ 2 := by
+          simpa only [one_mul] using mul_le_mul_of_nonneg_right hτ1 (sq_nonneg r0)
+        linarith only [hvt', this]
       have hzr0 : z ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
           (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) r0 :=
-        lt_of_lt_of_le hz (ENNReal.ofReal_le_ofReal (by linarith))
+        lt_of_lt_of_le hz (ENNReal.ofReal_le_ofReal (by linarith only [hr0]))
       exact ricci_le_inv_time_of_claim_O25 _ z hs hsr hC₀ (hsec v hav hvt z hzr0)
         (hclv v hav hvt hav' z hz) w'
     refine hVT H a top hat x0 X w r0 τ K hw hr0 hτ hτ₁' ha ?_ hsec ?_ hvol
@@ -244,17 +247,20 @@ theorem kl82_1_of_claim_O25
       have hdlt : (riemannianEDistOf (H.stageMetric (H.activeStage top) top) x0 q).toReal <
           r0 / 4 := ENNReal.toReal_lt_of_lt_ofReal hd
       have hdr0 : riemannianEDistOf (H.stageMetric (H.activeStage top) top) x0 q <
-          ENNReal.ofReal r0 := lt_of_lt_of_le hd (ENNReal.ofReal_le_ofReal (by linarith))
+          ENNReal.ofReal r0 := lt_of_lt_of_le hd (ENNReal.ofReal_le_ofReal (by linarith only [hr0]))
       have hb := hboot H hat X A (C := C') (ρ := r0) (R0 := 3 * r0 / 8) hC'pos hr0 hdr0
-        (by linarith) (by linarith) hSF' hRic v hav hvt
+        (by linarith only [hdlt, hδr, hr0]) (by linarith only [hdlt, hδr, hεr, hr0])
+        hSF' hRic v hav hvt
       rw [traceEDist_at_stage_CX11 H X A v hav hvt (H.activeStage v) rfl
         (H.activeStage_mono hav) (H.activeStage_mono hvt)] at hb
       have hδv : 16 * Real.sqrt (C' / 3) * (Real.sqrt ((top : ℝ) - a) -
           Real.sqrt ((v : ℝ) - a)) ≤ 16 * Real.sqrt (C' / 3) * Real.sqrt τ * r0 := by
         rw [hsqrt_ta]
-        have h1 : 0 ≤ Real.sqrt ((v : ℝ) - a) := Real.sqrt_nonneg _
-        have h2 : 0 ≤ Real.sqrt (C' / 3) := Real.sqrt_nonneg _
-        nlinarith
+        calc 16 * Real.sqrt (C' / 3) * (Real.sqrt τ * r0 - Real.sqrt ((v : ℝ) - a))
+            ≤ 16 * Real.sqrt (C' / 3) * (Real.sqrt τ * r0) :=
+              mul_le_mul_of_nonneg_left (sub_le_self _ (Real.sqrt_nonneg _))
+                (mul_nonneg (by norm_num) (Real.sqrt_nonneg _))
+          _ = 16 * Real.sqrt (C' / 3) * Real.sqrt τ * r0 := by ring
       refine hb.trans ?_
       calc ENNReal.ofReal
             ((riemannianEDistOf (H.stageMetric (H.activeStage top) top) x0 q).toReal +
@@ -262,7 +268,7 @@ theorem kl82_1_of_claim_O25
           ≤ ENNReal.ofReal
             ((riemannianEDistOf (H.stageMetric (H.activeStage top) top) x0 q).toReal +
               16 * Real.sqrt (C' / 3) * Real.sqrt τ * r0) :=
-            ENNReal.ofReal_le_ofReal (by linarith)
+            ENNReal.ofReal_le_ofReal (add_le_add le_rfl hδv)
         _ = riemannianEDistOf (H.stageMetric (H.activeStage top) top) x0 q +
               ENNReal.ofReal (16 * Real.sqrt (C' / 3) * Real.sqrt τ * r0) := by
             rw [ENNReal.ofReal_add ENNReal.toReal_nonneg (by positivity),

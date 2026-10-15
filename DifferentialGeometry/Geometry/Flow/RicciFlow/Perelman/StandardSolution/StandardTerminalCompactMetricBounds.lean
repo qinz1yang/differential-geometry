@@ -104,18 +104,14 @@ theorem standard_uniform_terminal_compact_metric_bounds :
     exists_uniform_metric_time_bounds_of_spatial_curvature_bounds
       (I := 𝓡 3) (M := S3) (by simp) τ hτ B hB
   refine ⟨α, hα, Λ, hΛ, C, L, D, A, hC, hL, hD, hA, ell, hell,
-    τ, hτ, B, hB, ΛZ, hΛZ, CZ, LZ, hCZ, hLZ, ?_⟩
-  intro S T hT hTα hTS
+    τ, hτ, B, hB, ΛZ, hΛZ, CZ, LZ, hCZ, hLZ, fun S T hT hTα hTS => ?_⟩
   obtain ⟨G, hEq, hzero, hc, he, hCov, hLip, hj, hpde, hgram, hclosed,
     htrunc, hjets, hflows⟩ := hfamily S T hT hTα hTS
   refine ⟨G, hEq, hzero, hc, he, hCov, hLip, hj, hpde, hgram, hclosed,
-    htrunc, hjets, ?_⟩
-  intro north R hR hlarge
+    htrunc, hjets, fun north R hR hlarge => ?_⟩
   obtain ⟨Z, hZ, hz, hcomp, hg, hp, hm, hfull, hcore⟩ := hflows north R hR hlarge
-  have hspatial (k : ℕ) (t : ℝ) (ht : t ∈ Icc 0 τ) (x : S3) :
-      Real.sqrt (normSq0S (Z.base.metric t) x (4 + k)
-        (nablaKRm04Field Z t k x)) ≤ B k := by
-    exact hm k k 0 (by omega) t ht x
+  have hspatial := fun (k : ℕ) (t : ℝ) (ht : t ∈ Icc 0 τ) (x : S3) =>
+    hm k k 0 (Nat.le_refl k) t ht x
   obtain ⟨heZ, hcZ, hlZ⟩ := henrich Z hZ hg hp hspatial
   exact ⟨Z, hZ, hz, hcomp, hg, hp, hm, hfull, hcore, heZ, hcZ, hlZ⟩
 end DifferentialGeometry.PDE.RicciFlow

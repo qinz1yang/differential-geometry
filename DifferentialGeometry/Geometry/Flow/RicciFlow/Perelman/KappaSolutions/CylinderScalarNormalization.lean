@@ -106,6 +106,27 @@ theorem cylinder_parameter_eq_one_of_scalar_base_one
   have h := (eq_div_iff (by positivity : (2 * T) ≠ 0)).mp heq
   linarith
 
+private theorem scalarCylinderTranslation_inner
+    (g : SmoothRiemannianMetric I M) (d : Cylinder ≃ₘ⟮CylinderI, I⟯ M)
+    (c : ℝ) (x : SphereTwo) (s : ℝ)
+    (v w : TangentSpace (𝓡 2) x) (a b : ℝ) :
+    g.inner (((cylinderLineTranslation c).trans d) (x, s))
+      (mfderiv CylinderI I ((cylinderLineTranslation c).trans d) (x, s) (v, a))
+      (mfderiv CylinderI I ((cylinderLineTranslation c).trans d) (x, s) (w, b)) =
+        g.inner (d (x, s + c)) (mfderiv CylinderI I d (x, s + c) (v, a))
+          (mfderiv CylinderI I d (x, s + c) (w, b)) := by
+  have hderiv (u : TangentSpace (𝓡 2) x) (r : ℝ) :
+      mfderiv CylinderI I ((cylinderLineTranslation c).trans d) (x, s) (u, r) =
+        mfderiv CylinderI I d (x, s + c) (u, r) := by
+    change mfderiv CylinderI I
+      ((d : Cylinder → M) ∘ cylinderLineTranslation c) (x, s) (u, r) = _
+    have h := mfderiv_comp_apply (x, s)
+      (d.mdifferentiable (by decide) (cylinderLineTranslation c (x, s)))
+      ((cylinderLineTranslation c).mdifferentiable (by decide) (x, s)) (u, r)
+    rw [mfderiv_cylinderLineTranslation, cylinderLineTranslation_apply] at h
+    exact h
+  exact congrArg₂ (fun V W => g.inner (d (x, s + c)) V W) (hderiv v a) (hderiv w b)
+
 theorem exists_marked_normalized_cylinder
     (g : ℝ → SmoothRiemannianMetric I M) (T : ℝ) (hT : 0 < T)
     (d : Cylinder ≃ₘ⟮CylinderI, I⟯ M)
@@ -132,24 +153,14 @@ theorem exists_marked_normalized_cylinder
     change d (q.1, (0 : ℝ) + q.2) = p
     rw [zero_add]
     exact d.apply_symm_apply p
-  have hderiv (x : SphereTwo) (s : ℝ) (v : TangentSpace (𝓡 2) x) (a : ℝ) :
-      mfderiv CylinderI I e (x, s) (v, a) =
-        mfderiv CylinderI I d (x, s + q.2) (v, a) := by
-    change mfderiv CylinderI I
-      ((d : Cylinder → M) ∘ cylinderLineTranslation q.2) (x, s) (v, a) = _
-    have h := mfderiv_comp_apply (x, s)
-      (d.mdifferentiable (by decide) (cylinderLineTranslation q.2 (x, s)))
-      ((cylinderLineTranslation q.2).mdifferentiable (by decide) (x, s)) (v, a)
-    rw [mfderiv_cylinderLineTranslation, cylinderLineTranslation_apply] at h
-    exact h
   have hmetric : ∀ t : ℝ, t ≤ 0 → ∀ (x : SphereTwo) (s : ℝ)
       (v w : TangentSpace (𝓡 2) x) (a b : ℝ),
       (g t).inner (e (x, s)) (mfderiv CylinderI I e (x, s) (v, a))
         (mfderiv CylinderI I e (x, s) (w, b)) =
           (2 * (1 - t)) * (sphereMetric).inner x v w + a * b := by
     intro t ht x s v w a b
-    rw [hderiv, hderiv]
-    exact hproduct t ht x (s + q.2) v w a b
+    exact (scalarCylinderTranslation_inner (g t) d q.2 x s v w a b).trans
+      (hproduct t ht x (s + q.2) v w a b)
   refine ⟨q.1, e, hmarked, ?_, hmetric⟩
   apply SmoothRiemannianMetric.ext_inner
   intro z V W

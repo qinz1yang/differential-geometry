@@ -53,19 +53,19 @@ theorem scalar_le_four_mul_max_of_gradient_bound (S : SolutionOn (I := I) (M := 
     rw [hηdef, show (Cgrad : ℝ) * (1 / (16 * ((Cgrad : ℝ) + 1) * m)) * m =
       (Cgrad : ℝ) / (16 * ((Cgrad : ℝ) + 1)) by field_simp]
     rw [div_le_iff₀ (by positivity)]
-    nlinarith
+    nlinarith only [hC]
   obtain ⟨gam, hgam, hgam0, hgam1, hspeed⟩ :=
     exists_path_lintegral_speed_lt_of_mem_closedBall (I := I) (S.base.metric t) hr0 hη hy0
   have hcont : ContinuousOn (fun sig : ℝ => S.scalar t (gam sig)) (Icc 0 1) :=
     (((scalarSmoothOfSolution (I := I) S t).continuous).comp hgam.continuous).continuousOn
   have hkey : ∀ τ ∈ Icc (0 : ℝ) 1, (fun sig : ℝ => S.scalar t (gam sig)) τ ≤ 4 * N := by
-    refine forall_le_of_no_crossing (B := 9 / 4 * N) (by linarith) hcont ?_
+    refine forall_le_of_no_crossing (B := 9 / 4 * N) (by linarith only [hN]) hcont ?_
     intro uu vv h0u huv hv1 hge hstart hend
     have hsub : Icc uu vv ⊆ Icc (0 : ℝ) 1 := Icc_subset_Icc h0u hv1
     have hpos : ∀ w ∈ Icc uu vv, 0 < S.scalar t (gam w) := fun w hw =>
       lt_of_lt_of_le (by positivity) (hge w hw)
     have hqw : ∀ w ∈ Icc uu vv, qcan < S.scalar t (gam w) := fun w hw =>
-      lt_of_lt_of_le (by linarith [le_max_right (S.scalar t x) qcan]) (hge w hw)
+      lt_of_lt_of_le (by linarith only [hN, le_max_right (S.scalar t x) qcan]) (hge w hw)
     have hderiv : ∀ w ∈ Icc uu vv,
         HasDerivAt (fun sig : ℝ => (Real.sqrt (S.scalar t (gam sig)))⁻¹)
           (-(1 / (2 * Real.sqrt (S.scalar t (gam w))) *
@@ -96,31 +96,32 @@ theorem scalar_le_four_mul_max_of_gradient_bound (S : SolutionOn (I := I) (M := 
     have hstart' : S.scalar t (gam uu) ≤ max (9 / 4 * N) (S.scalar t (gam 0)) := hstart
     rw [hgam0] at hstart'
     have hstart2 : S.scalar t (gam uu) ≤ 9 / 4 * N :=
-      hstart'.trans (max_le le_rfl ((le_max_left (S.scalar t x) qcan).trans (by linarith)))
+      hstart'.trans (max_le le_rfl ((le_max_left (S.scalar t x) qcan).trans
+        (by linarith only [hN])))
     have hend' : 4 * N ≤ S.scalar t (gam vv) := hend
     have hsu : Real.sqrt (S.scalar t (gam uu)) ≤ 3 / 2 * m := by
       calc Real.sqrt (S.scalar t (gam uu)) ≤ Real.sqrt ((3 / 2 * m) ^ 2) :=
-            Real.sqrt_le_sqrt (by rw [mul_pow, hmsq]; linarith)
+            Real.sqrt_le_sqrt (by rw [mul_pow, hmsq]; linarith only [hstart2])
         _ = 3 / 2 * m := Real.sqrt_sq (by positivity)
     have hsv : 2 * m ≤ Real.sqrt (S.scalar t (gam vv)) := by
       calc 2 * m = Real.sqrt ((2 * m) ^ 2) := (Real.sqrt_sq (by positivity)).symm
         _ ≤ Real.sqrt (S.scalar t (gam vv)) :=
-            Real.sqrt_le_sqrt (by rw [mul_pow, hmsq]; linarith)
+            Real.sqrt_le_sqrt (by rw [mul_pow, hmsq]; linarith only [hend'])
     have hA : (3 / 2 * m)⁻¹ ≤ (Real.sqrt (S.scalar t (gam uu)))⁻¹ :=
       inv_anti₀ (Real.sqrt_pos.2 (hpos uu (left_mem_Icc.2 huv))) hsu
     have hB : (Real.sqrt (S.scalar t (gam vv)))⁻¹ ≤ (2 * m)⁻¹ :=
       inv_anti₀ (by positivity) hsv
     have hgap : (3 / 2 * m)⁻¹ - (2 * m)⁻¹ ≤ (Cgrad : ℝ) / 2 * (r0 + η) := by
-      have := neg_abs_le ((Real.sqrt (S.scalar t (gam vv)))⁻¹ -
+      have habs := neg_abs_le ((Real.sqrt (S.scalar t (gam vv)))⁻¹ -
         (Real.sqrt (S.scalar t (gam uu)))⁻¹)
-      linarith
+      linarith only [hA, hB, habs, hbud]
     have hgapm : (3 / 2 * m)⁻¹ - (2 * m)⁻¹ = 1 / 6 * m⁻¹ := by
       field_simp
       ring
     rw [hgapm] at hgap
     have hmul := mul_le_mul_of_nonneg_right hgap hm.le
     rw [mul_assoc, inv_mul_cancel₀ hm.ne'] at hmul
-    nlinarith
+    nlinarith only [hmul, hr0b, hηb]
   have h1 := hkey 1 ⟨by norm_num, le_rfl⟩
   simp only [hgam1] at h1
   exact h1

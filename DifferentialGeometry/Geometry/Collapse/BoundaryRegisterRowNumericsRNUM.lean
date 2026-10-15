@@ -163,11 +163,13 @@ theorem exists_boundaryEarlyWithChoice_rows_RNUM (K : ℕ) (hK : 10 ≤ K) (A : 
     (Cρ : ℝ) :
     ∃ EW : BoundaryEarlyWithChoice_BSTD2 K hK A hA egOf, EW.choice = c ∧ EW.χ = χ ∧ EW.θ = θ ∧
       EW.νBA = νBA ∧ EW.early.e < 1 / 1000 ∧ Cρ * EW.early.Λ * EW.early.Δ < 1 / 1000000 := by
-  obtain ⟨EW, hc, hχ, hθ', hν', P, hM, hEP⟩ :=
-    exists_boundaryEarlyWithChoice_of_BSTD2 K hK A hA egOf c χ heg hθ hθ1 hθχ hν hν1 hν3
-      (bdryRowRequests_RNUM Cρ)
-  exact ⟨EW, hc, hχ, hθ', hν', e_lt_milli_of_prefix_RNUM EW.early.toBoundaryEarlyOver_BSTD1 hEP,
-    hC_of_early_request_RNUM EW.early.toBoundaryEarlyOver_BSTD1 hEP hM⟩
+  refine (exists_boundaryEarlyWithChoice_of_BSTD2 K hK A hA egOf c χ heg hθ hθ1 hθχ
+    hν hν1 hν3 (bdryRowRequests_RNUM Cρ)).imp ?_
+  intro EW hEW
+  rcases hEW with ⟨hc, hχ, hθ', hν', P, hM, hEP⟩
+  refine ⟨hc, hχ, hθ', hν', ?_, ?_⟩
+  · exact e_lt_milli_of_prefix_RNUM EW.early.toBoundaryEarlyOver_BSTD1 hEP
+  · exact hC_of_early_request_RNUM EW.early.toBoundaryEarlyOver_BSTD1 hEP hM
 
 /-! ### F1 and the open edge parent: the other numerical premises, from the early choice -/
 

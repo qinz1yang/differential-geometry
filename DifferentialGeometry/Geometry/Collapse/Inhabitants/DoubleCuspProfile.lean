@@ -80,14 +80,19 @@ theorem doubleCuspCylinderCoordinate_smooth :
 theorem doubleCuspCylinderCoordinate_immersion (p : Torus × unitInterval) :
     Injective (mfderiv torusMonodromyCylinderModel (𝓘(ℝ, ℝ).prod torusModel)
       doubleCuspCylinderCoordinate p) := by
-  rw [show doubleCuspCylinderCoordinate =
-    (fun p : Torus × unitInterval => (doubleCuspHeight p.2, p.1)) from rfl]
-  have hd := mfderiv_prodMk (I := torusMonodromyCylinderModel)
+  change Injective (mfderiv torusMonodromyCylinderModel (𝓘(ℝ, ℝ).prod torusModel)
+    (fun p : Torus × unitInterval => (doubleCuspHeight p.2, p.1)) p)
+  have hd : mfderiv torusMonodromyCylinderModel (𝓘(ℝ, ℝ).prod torusModel)
+      (fun p : Torus × unitInterval => (doubleCuspHeight p.2, p.1)) p = _ :=
+    mfderiv_prodMk (I := torusMonodromyCylinderModel)
     ((doubleCuspHeight_smooth.comp contMDiff_snd).mdifferentiableAt (by simp))
     ((contMDiff_fst (n := ∞)).mdifferentiableAt (by simp)) (x := p)
-  change mfderiv torusMonodromyCylinderModel (𝓘(ℝ, ℝ).prod torusModel)
-    (fun p : Torus × unitInterval => (doubleCuspHeight p.2, p.1)) p = _ at hd
   rw [hd]
+  change Injective
+    ((mfderiv torusMonodromyCylinderModel 𝓘(ℝ, ℝ)
+      (doubleCuspHeight ∘ Prod.snd) p).prod
+      (mfderiv torusMonodromyCylinderModel torusModel
+        (Prod.fst : Torus × unitInterval → Torus) p))
   rw [mfderiv_comp p (doubleCuspHeight_smooth.mdifferentiableAt (by simp))
     mdifferentiableAt_snd, mfderiv_snd, mfderiv_fst]
   intro v w h

@@ -70,20 +70,20 @@ theorem torC1_register_closed_OFC (K : ℕ) :
               (torOrientation_OFC (torRegPeriods_OFC R.later.excl.β₂ R.later.β₂_pos))) ∧
             type_of% (torRegChain_zsp02_strong_OFC R hT hlc C (by norm_num)
               (torOrientation_OFC (torRegPeriods_OFC R.later.excl.β₂ R.later.β₂_pos))) := by
-  have h0 := exists_torus_register_chainEJA_OFC K
-  obtain ⟨T, h1⟩ := h0
-  obtain ⟨hT, h2⟩ := h1
-  obtain ⟨hlc, h⟩ := h2
+  refine Exists.elim (exists_torus_register_chainEJA_OFC K) (fun T h1 => ?_)
+  refine Exists.elim h1 (fun hT h2 => ?_)
+  refine Exists.elim h2 (fun hlc h => ?_)
   -- (`obtain ⟨R⟩` on the `Nonempty` times out at `whnf`; use `Classical.choice`)
   have R : ClosedRegisterV4 (earlyDataSharedV4 K) T :=
     Classical.choice (exists_closedRegisterV4 (earlyDataSharedV4 K) T)
   refine ⟨T, hT, hlc, R, ?_⟩
+  have hscale (z : ℝ) : 20 * (z / 20) = z := by ring
   have hΛz : 20 * (T.T₀Low R.stage R.later.circle R.later.excl R.later.err R.later.scale
       R.later.split.b R.later.split.β₁ / 20) ≤ T.T₀Low R.stage R.later.circle R.later.excl
-      R.later.err R.later.scale R.later.split.b R.later.split.β₁ := le_of_eq (by ring)
+      R.later.err R.later.scale R.later.split.b R.later.split.β₁ := le_of_eq (hscale _)
   have hR := h R 5 R.later.circle.γ 0 _ le_rfl R.later.ε₀_pos hΛz (torRegOrigin_OFC R)
-  obtain ⟨C, hC, -⟩ := hR
-  exact ⟨C, hC, torRegChain_records_OFC R hT hlc C, torRegChain_patch_OFC R hT hlc C,
+  refine Exists.elim hR (fun C hC => ?_)
+  exact ⟨C, hC.1, torRegChain_records_OFC R hT hlc C, torRegChain_patch_OFC R hT hlc C,
     torRegChain_gaf07_strong_OFC R hT hlc C le_rfl
       (torOrientation_OFC (torRegPeriods_OFC R.later.excl.β₂ R.later.β₂_pos)),
     torRegChain_zsp02_strong_OFC R hT hlc C (by norm_num)

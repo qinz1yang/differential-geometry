@@ -50,12 +50,17 @@ theorem WindowedModelWitness.almost_isometric_inverse_segment_of_center_distance
   let R := L * (3 * (A + B) + 2)
   let g := W.model.S.base.metric 0
   let h := rescaledMetric S t (S.scalar t x) W.scalar_pos 0
-  have hL : 0 < L := by dsimp only [L]; linarith
-  have hLone : 1 ≤ L := by dsimp only [L]; linarith
+  have hL : 0 < L := add_pos zero_lt_one hdelta
+  have hLone : 1 ≤ L := le_add_of_nonneg_right hdelta.le
   have heps_delta : eps ≤ delta := heps.trans (div_le_self hdelta.le hLone)
   have heps_mul : eps * L ≤ delta := (le_div_iff₀ hL).mp heps
-  have hfactor : 1 ≤ L * (1 - eps) := by dsimp only [L] at *; nlinarith
-  have hLsq : L ≤ L ^ 2 := by nlinarith
+  have hfactor : 1 ≤ L * (1 - eps) := by
+    calc
+      1 = L - delta := by dsimp only [L]; ring
+      _ ≤ L - eps * L := sub_le_sub_left heps_mul L
+      _ = L * (1 - eps) := by ring
+  have hLsq : L ≤ L ^ 2 := by
+    simpa only [mul_one, pow_two] using mul_le_mul_of_nonneg_left hLone hL.le
   have hsource : riemannianClosedBallOf g W.model.basepoint R ⊆ W.embedding.source :=
     (riemannianClosedBallOf_mono _ _
       (hradius.trans (le_add_of_nonneg_right zero_le_one))).trans W.buffered_ball
@@ -77,7 +82,7 @@ theorem WindowedModelWitness.almost_isometric_inverse_segment_of_center_distance
     have hb := inner_self_nonneg h (W.embedding y) (mfderiv I3 I3 W.embedding y v)
     constructor
     · exact hc.2.trans (mul_le_mul_of_nonneg_right
-        ((by dsimp only [L]; nlinarith : 1 + eps ≤ L ^ 2)) ha)
+        ((add_le_add (le_refl (1 : ℝ)) heps_delta).trans hLsq) ha)
     · have hbound : g.inner y v v ≤ L * h.inner (W.embedding y)
           (mfderiv I3 I3 W.embedding y v) (mfderiv I3 I3 W.embedding y v) := by
         calc
@@ -102,7 +107,7 @@ theorem WindowedModelWitness.almost_isometric_inverse_segment_of_center_distance
     change riemannianEDistOf h (W.embedding W.model.basepoint) (γ a) ≤ _
     rw [W.base_map]
     have hd : riemannianEDistOf h (γ 0) (γ a) ≤ ENNReal.ofReal A := by
-      rw [hsegment 0 ⟨by linarith, hA.le⟩ a ha]
+      rw [hsegment 0 ⟨neg_nonpos.mpr hA.le, hA.le⟩ a ha]
       simp only [zero_sub, abs_neg]
       exact ENNReal.ofReal_le_ofReal (abs_le.mpr ha)
     calc
@@ -112,7 +117,7 @@ theorem WindowedModelWitness.almost_isometric_inverse_segment_of_center_distance
       _ = ENNReal.ofReal (A + B) := by rw [← ENNReal.ofReal_add hB hA.le, add_comm]
   refine ⟨?_, ?_⟩
   · have hp := (hcontrol.2 (W.embedding W.model.basepoint) hbaseBall
-      (γ 0) (hball 0 ⟨by linarith, hA.le⟩)).1
+      (γ 0) (hball 0 ⟨neg_nonpos.mpr hA.le, hA.le⟩)).1
     rw [hinvBase, W.base_map] at hp
     exact hp.trans ((mul_le_mul_right hcenter (ENNReal.ofReal L)).trans_eq
       (ENNReal.ofReal_mul hL.le).symm)
@@ -133,8 +138,15 @@ theorem WindowedModelWitness.almost_isometric_inverse_segment_of_center_distance
       have hb := mul_le_mul_of_nonneg_left hreal (sub_nonneg.mpr hdelta_one.le)
       have hn := ENNReal.toReal_nonneg
         (a := riemannianEDistOf g (W.embedding.symm (γ s)) (W.embedding.symm (γ r)))
-      dsimp only [L] at hb
-      nlinarith [mul_nonneg (sq_nonneg delta) hn]
+      calc
+        _ ≤ (1 - delta) * (L *
+            (riemannianEDistOf g (W.embedding.symm (γ s)) (W.embedding.symm (γ r))).toReal) := hb
+        _ = (riemannianEDistOf g (W.embedding.symm (γ s)) (W.embedding.symm (γ r))).toReal -
+            delta ^ 2 *
+              (riemannianEDistOf g (W.embedding.symm (γ s)) (W.embedding.symm (γ r))).toReal := by
+          dsimp only [L]
+          ring
+        _ ≤ _ := sub_le_self _ (mul_nonneg (sq_nonneg delta) hn)
     exact ⟨(ENNReal.ofReal_le_ofReal hlower).trans_eq (ENNReal.ofReal_toReal hfinite), hupper⟩
 
 omit [SigmaCompactSpace M] in

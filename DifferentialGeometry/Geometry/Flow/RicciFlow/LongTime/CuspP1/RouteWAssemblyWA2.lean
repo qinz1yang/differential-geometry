@@ -176,7 +176,8 @@ theorem false_of_top_routeW_WA' {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F
     obtain ⟨v, hvs, hvt, hvW, hvA⟩ := hmin T hT₀ s hs
     exact ⟨v, hvs, hvt, hvW, hvA.le⟩
   have hT1 : 1 ≤ T := h1.trans hT₀
-  have hc : 0 < T + H.scalarShift := by linarith [H.scalarShift_pos]
+  have hc : 0 < T + H.scalarShift :=
+    add_pos (zero_lt_one.trans_le hT1) H.scalarShift_pos
   refine false_of_morreyAreaS_transport_IF F.observation M.exterior.region T γ H.scalarShift hc
     F.observation.eventTimes (countable_eventTimes_WA F.observation) ?_ ?_ ?_
   · intro t₀ ht₀ ε hε
@@ -185,7 +186,8 @@ theorem false_of_top_routeW_WA' {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F
       refine ⟨η, hη, fun s hs hlo hhi => ?_⟩
       obtain ⟨v, K₀, φ, hvs, hvt, hvW, hvA, hvK, hK, hφ, hφW, hγφ, hmet⟩ :=
         hd s (hTs.trans hs) (hT₄.trans hs) hlo hhi
-      exact ⟨v, K₀, φ, hvs, hvt, hvW, (hA s hs).symm ▸ hvA, hvK, hK, hφ, hφW, hγφ, hmet⟩
+      exact ⟨v, K₀, φ, hvs, hvt, hvW, hvA.trans_eq (hA s hs).symm,
+        hvK, hK, hφ, hφW, hγφ, hmet⟩
     · have hlt : M.exterior.start < t₀ := (lt_add_one _).trans_le (hT₅.trans ht₀)
       obtain ⟨I, D, G, Φ, hI, ht₀I, hG, hD, hG₀, -, hΦ, hΦ₀, hι⟩ :=
         window_data_of_no_event_ST cores M.exterior M.model M.port M.loop M.transported

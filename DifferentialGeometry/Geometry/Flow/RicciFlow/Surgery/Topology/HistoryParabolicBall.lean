@@ -681,38 +681,54 @@ private theorem exists_common_flow_of_parabolicallyRmControlledBall_of_time_gt
       S.base.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j) := by
     change localPullMetric (gflow v) Ψ hΨ = _
     rcases lt_or_eq_of_le hv.2 with hvt | rfl
-    · rw [H.metric_eq_stage_pullback_of_backwardSurvivorIncoming first last hle t.val G L gflow
+    · have hg := H.metric_eq_stage_pullback_of_backwardSurvivorIncoming first last hle t.val G L gflow
         (fun i hi hl v hv => hslabs i hi hl v (Ico_subset_Icc_self hv))
         (fun v hv => hlast v (Ico_subset_Icc_self hv)) (fun v _ => hG v)
-        j.val j.property.1 j.property.2 hjv hvt]
-      exact localPullMetric_comp (H.stageMetric j.val v)
+        j.val j.property.1 j.property.2 hjv hvt
+      exact (congrArg (fun g => localPullMetric g Ψ hΨ) hg).trans
+        (localPullMetric_comp (H.stageMetric j.val v)
         (H.backwardSurvivorMap first last hle j.val j.property.1 j.property.2 ∘ Subtype.val) Ψ
         (isLocalDiffeomorph_comp
           (H.backwardSurvivorMap_isLocalDiffeomorph first last hle j.val j.property.1 j.property.2)
-          (isLocalDiffeomorph_subtype_val (H.backwardSurvivorIncomingDomain first last hle G))) hΨ (hf j)
+          (isLocalDiffeomorph_subtype_val (H.backwardSurvivorIncomingDomain first last hle G))) hΨ (hf j))
     · have hj : j = ⟨last, hle, le_rfl⟩ :=
         Subtype.ext ((H.mem_stageDomain_iff t j.val).mp hjv).symm
       subst j
-      rw [hlast _ ⟨ht.le, le_rfl⟩, ObservedHistory.backwardSurvivorIncomingMetric]
-      have hend : L.extendedMetric t.val =
-          (H.stageMetric last t.val).restrictOpen G.terminalRegularOpen :=
-        H.closedPrefixAt_endpointTerminalLimitMetric_extendedMetric t ht le_rfl
-      rw [hend, ← localPullMetric_subtype_val]
       let k := H.backwardSurvivorIncomingMap first last hle G
       have hk := H.backwardSurvivorIncomingMap_isLocalDiffeomorph first last hle G
       have hv := isLocalDiffeomorph_subtype_val (I := ThreeModel) G.terminalRegularOpen
-      have hc := isLocalDiffeomorph_comp hv (isLocalDiffeomorph_comp hk hΨ)
-      rw [localPullMetric_comp _ k Ψ hk hΨ (isLocalDiffeomorph_comp hk hΨ),
-        localPullMetric_comp _ Subtype.val (k ∘ Ψ) hv (isLocalDiffeomorph_comp hk hΨ) hc]
-      apply SmoothRiemannianMetric.ext_inner
-      intro x v w
-      rw [localPullMetric_inner, localPullMetric_inner]
+      have hkΨ := isLocalDiffeomorph_comp hk hΨ
+      have hc := isLocalDiffeomorph_comp hv hkΨ
+      have hg : gflow t.val = localPullMetric (L.extendedMetric t.val) k hk :=
+        hlast _ ⟨ht.le, le_rfl⟩
+      have hend : L.extendedMetric t.val =
+          (H.stageMetric last t.val).restrictOpen G.terminalRegularOpen :=
+        H.closedPrefixAt_endpointTerminalLimitMetric_extendedMetric t ht le_rfl
       have hfend : f ⟨last, hle, le_rfl⟩ = Subtype.val ∘ (k ∘ Ψ) := by
         funext y
         exact H.backwardSurvivorMap_last first last hle (Ψ y).val
-      exact congrArg (fun F : U → (H.stage last).Carrier =>
-        (H.stageMetric last t.val).inner (F x)
-          (mfderiv ThreeModel ThreeModel F x v) (mfderiv ThreeModel ThreeModel F x w)) hfend.symm
+      have hpull (F F' : U → (H.stage last).Carrier)
+          (hF : IsLocalDiffeomorph ThreeModel ThreeModel ∞ F)
+          (hF' : IsLocalDiffeomorph ThreeModel ThreeModel ∞ F') (heq : F = F') :
+          localPullMetric (H.stageMetric last t.val) F hF =
+            localPullMetric (H.stageMetric last t.val) F' hF' := by
+        subst F'
+        rfl
+      calc
+        localPullMetric (gflow t.val) Ψ hΨ =
+            localPullMetric (localPullMetric (L.extendedMetric t.val) k hk) Ψ hΨ :=
+          congrArg (fun g => localPullMetric g Ψ hΨ) hg
+        _ = localPullMetric (L.extendedMetric t.val) (k ∘ Ψ) hkΨ :=
+          localPullMetric_comp _ k Ψ hk hΨ hkΨ
+        _ = localPullMetric ((H.stageMetric last t.val).restrictOpen G.terminalRegularOpen)
+            (k ∘ Ψ) hkΨ :=
+          congrArg (fun g => localPullMetric g (k ∘ Ψ) hkΨ) hend
+        _ = localPullMetric (H.stageMetric last t.val) (Subtype.val ∘ (k ∘ Ψ)) hc := by
+          rw [← localPullMetric_subtype_val]
+          exact localPullMetric_comp _ Subtype.val (k ∘ Ψ) hv hkΨ hc
+        _ = localPullMetric (H.stageMetric last t.val) (f ⟨last, hle, le_rfl⟩)
+            (hf ⟨last, hle, le_rfl⟩) :=
+          hpull _ _ hc (hf ⟨last, hle, le_rfl⟩) hfend.symm
   refine ⟨a, hat, ha, U, rfl, f, hf, ?_, ?_, hflast, S, hS, hmetric, ?_⟩
   · intro j
     exact (H.backwardSurvivorMap_injective first last hle j.val j.property.1 j.property.2).comp
@@ -726,12 +742,17 @@ private theorem exists_common_flow_of_parabolicallyRmControlledBall_of_time_gt
     let j : H.StageInterval first last :=
       ⟨H.activeStage v', H.activeStage_mono hav, H.activeStage_mono hvt⟩
     change r ^ 4 * normSq0S (S.base.metric v) x 4 (metricRm04At (S.base.metric v) x) ≤ 1
-    rw [hmetric j v hv (H.activeStage_mem v'), normSq0S_metricRm04At_localPullMetric]
+    have hnorm := (congrArg
+      (fun g => normSq0S g x 4 (metricRm04At g x))
+      (hmetric j v hv (H.activeStage_mem v'))).trans
+        (normSq0S_metricRm04At_localPullMetric (H.stageMetric j.val v) (f j) (hf j) x)
     obtain ⟨A, hA⟩ := htraces x.val x.property
     have hpoint : f j x = A.point j.val j.property.1 j.property.2 :=
       H.backwardSurvivorMap_eq_point first last hle j.val j.property.1 j.property.2 (Ψ₀ x) A
-    rw [hpoint]
-    exact hA.1 v' hav hvt
+    have hnormpoint := congrArg (fun y => normSq0S (H.stageMetric j.val v) y 4
+      (metricRm04At (H.stageMetric j.val v) y)) hpoint
+    exact (congrArg (fun c : ℝ => r ^ 4 * c) (hnorm.trans hnormpoint)).le.trans
+      (hA.1 v' hav hvt)
 
 open _root_.Manifold TopologicalSpace in
 theorem exists_common_flow_of_parabolicallyRmControlledBall

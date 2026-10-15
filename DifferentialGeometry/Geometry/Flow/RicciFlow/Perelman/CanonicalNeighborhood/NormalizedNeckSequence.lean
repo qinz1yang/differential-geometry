@@ -272,15 +272,19 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_and_disjoint_neck_se
       hkappa (A := A) hA (alpha := alpha / 2) (by positivity) (by linarith only [hsmall])
   refine ⟨epsStar, c, hepsStar, hc, ?_⟩
   intro eps heps hle sigma hsigma Phi hPhi X hnot
-  obtain ⟨f, hf, F, r, hr, hrT, L, hL, maps, C, hcanonical, htargets, hmetrics,
-    hcompact, hbase, hsec, phi, γ, s, g, hphi, hg, hgbase, hγ, hconv, hno, hblow,
-    q, hq, hdist, hmissing, hquant, hnecks⟩ :=
-      hproduce eps heps hle sigma hsigma Phi hPhi X hnot
+  obtain ⟨f, hf, F, r, hr, hrT, L, hL, hlimit⟩ :=
+    hproduce eps heps hle sigma hsigma Phi hPhi X hnot
   clear hproduce
+  refine ⟨f, hf, F, r, hr, hrT, L, hL, ?_⟩
   let _ : PathConnectedSpace L.M := hL
+  obtain ⟨maps, C, hcanonical, htargets, hmetrics, hcompact, hbase, hsec, hgeodesics⟩ :=
+    hlimit
+  refine ⟨maps, C, hcanonical, htargets, hmetrics, hcompact, hbase, hsec, ?_⟩
   let _ : EMetricSpace L.M := L.emetricSpace
   let _ : MetricSpace L.M := EMetricSpace.toMetricSpace
     (fun x y => riemannianEDistOf_ne_top L.metric x y)
+  obtain ⟨phi, γ, s, g, hphi, hg, hgbase, hγ, hconv, hno, hblow,
+    q, hq, hdist, hmissing, hquant, hnecks⟩ := hgeodesics
   have hnecks' : ∀ᶠ tau : Ico 0 F.radius in
       comap (Subtype.val : Ico 0 F.radius → ℝ) (𝓝 F.radius),
       Nonempty (SpatialNeck L.metric alpha (g tau)) := by
@@ -290,11 +294,10 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_and_disjoint_neck_se
       Nonempty (SpatialNeck L.metric (2 * alpha) (g tau)) :=
     hnecks'.mono fun _ hn => hn.map
       (fun nk => nk.mono (by linarith only [ha]) (by linarith only [hsmall]))
-  exact ⟨f, hf, F, r, hr, hrT, L, hL, maps, C, hcanonical, htargets, hmetrics,
-    hcompact, hbase, hsec, phi, γ, s, g, hphi, hg, hgbase, hγ, hconv, hno, hblow,
-    q, hq, hdist, hmissing, hquant, hnecksWide,
-    exists_spatialNeck_sequence_with_punctured_completion L.metric (fun _ _ => rfl)
-      F.radius_pos ha hsmall hsec g hg hblow q hq hnecks'⟩
+  refine ⟨phi, γ, s, g, hphi, hg, hgbase, hγ, hconv, hno, hblow,
+    q, hq, hdist, hmissing, hquant, hnecksWide, ?_⟩
+  exact exists_spatialNeck_sequence_with_punctured_completion L.metric (fun _ _ => rfl)
+    F.radius_pos ha hsmall hsec g hg hblow q hq hnecks'
 
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

@@ -85,28 +85,13 @@ theorem exists_complete_historical_footprint_metric_with_injectivity :
   have hk' : ⌈(2 / a)⁻¹⌉₊ ≤ k := by
     apply (Nat.ceil_mono (show (2 / a)⁻¹ ≤ eps⁻¹ by rw [hinv]; linarith)).trans hk
   have hfit' : 2 * (a / 8) + (1/4 : ℝ) < (2 / a)⁻¹ := by rw [hinv]; linarith
-  have hcompact' : IsCompact (riemannianClosedBallOf
-      (scaleMetric N'.scale N'.scale_pos
-        (localPullMetric (H.event i).terminal.metric f
-          (H.backwardSurvivorFootprintMap_isLocalDiffeomorph first i hle K))) N'.center (2*a)) := by
-    rw [hscaled,hcenter']
-    exact hcpt
-  have hbound' : ∀ x ∈ riemannianClosedBallOf
-      (scaleMetric N'.scale N'.scale_pos
-        (localPullMetric (H.event i).terminal.metric f
-          (H.backwardSurvivorFootprintMap_isLocalDiffeomorph first i hle K))) N'.center (2*a),
-      curvDerivNormSq 0
-        (scaleMetric N'.scale N'.scale_pos
-          (localPullMetric (H.event i).terminal.metric f
-            (H.backwardSurvivorFootprintMap_isLocalDiffeomorph first i hle K))) x ≤
-        (8 * Real.sqrt 3)^2 := by
-    rw [hscaled,hcenter']
-    exact hcurv
-  have hh := hinj (M := H.backwardSurvivorFootprintInterior first i hle K)
+  clear hg₀
+  subst g₀
+  subst p
+  exact hinj (M := H.backwardSurvivorFootprintInterior first i hle K)
     (g := localPullMetric (H.event i).terminal.metric f
       (H.backwardSurvivorFootprintMap_isLocalDiffeomorph first i hle K))
     (eps := 2/a) N' le_rfl hsmall' hk' (a := a/8) (R := 2*a)
-    (by linarith : 0 < a/8) hfit' (by linarith : a/8+(1/4 : ℝ) ≤ 2*a) hcompact' hbound'
-  simpa only [hscaled,hcenter'] using hh
+    (by linarith : 0 < a/8) hfit' (by linarith : a/8+(1/4 : ℝ) ≤ 2*a) hcpt hcurv
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

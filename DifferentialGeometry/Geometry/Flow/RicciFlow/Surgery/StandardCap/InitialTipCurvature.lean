@@ -91,17 +91,15 @@ theorem exists_uniform_initial_tip_ricci_lower_bound_of_local_curvature
       1 * (metric.restrictOpen (standardCapWindow 65)).inner y a a ≤
         ricciTensor (metric.restrictOpen (standardCapWindow 65)) y a a := by
     rw [DifferentialGeometry.Geometry.Curvature.ricciTensor_restrictOpen, mfderiv_subtype_val_apply,
-      SmoothRiemannianMetric.restrictOpen_inner]
-    change 1 * metric.inner 0 a a ≤ ricciTensor metric 0 a a
-    exact (one_mul _).le.trans (ricciTensor_zero (show ThreeSpace from a) (show ThreeSpace from a)).symm.le
+      SmoothRiemannianMetric.restrictOpen_inner, one_mul]
+    exact (ricciTensor_zero (show ThreeSpace from a) (show ThreeSpace from a)).symm.le
   let vy : TangentSpace ThreeModel y := v
   have hlow := ricciTensor_lower_bound_of_small_metric_derivatives
     (S.base.metric t) (metric.restrictOpen (standardCapWindow 65)) y
     (by norm_num : (1 / 1444 : ℝ) ≤ 1 / 2) (by norm_num : (0 : ℝ) ≤ 1 / 2)
     hjets hRic (by norm_num [ThreeSpace]) vy
-  change (1 / 2 : ℝ) * (localPullMetric (L.base.metric t) inc hi).inner y vy vy ≤
-    ricciTensor (localPullMetric (L.base.metric t) inc hi) y vy vy at hlow
-  rw [localPullMetric_inner, ricciTensor_localPull] at hlow
+  erw [localPullMetric_inner (L.base.metric t) inc hi,
+    ricciTensor_localPull (L.base.metric t) inc hi] at hlow
   have hd : mfderiv ThreeModel ThreeModel inc y vy = v := by
     change mfderiv ThreeModel ThreeModel (Opens.inclusion hsub) y vy = v
     rw [mfderiv_opens_incl]

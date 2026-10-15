@@ -109,8 +109,6 @@ theorem SlimProductModel.exists_localDiffeomorph_to_source_SSTD
   have hk : (2 : ℕ∞) ≤ ((K - 2 : ℕ) : ℕ∞) := by exact_mod_cast (show 2 ≤ K - 2 by omega)
   let _ := splittingFactorChartedSpace P.G hk P.enorm P.e
   let _ := splittingFactor_isManifold_one P.G hk P.enorm P.e
-  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hΨapp, -, -, -⟩ :=
-    exactSplitting_regularity P.G hk P.enorm P.e
   let Ψ := splittingProductDiffeomorph P.G hk P.enorm P.e
   have hL : 0 < 10 ^ 6 * Δ / 5 := by positivity
   let s : ℝ → ℝ := fun t => 10 ^ 6 * Δ / 5 * Real.arctan t
@@ -119,7 +117,10 @@ theorem SlimProductModel.exists_localDiffeomorph_to_source_SSTD
   have hfst : ∀ x, (P.e (C x)).fst = s (Ψ.symm x).1 := by
     intro x
     change (P.e (Ψ (S (Ψ.symm x)))).fst = _
-    rw [hΨapp, IsometryEquiv.apply_symm_apply]
+    rw [splittingProductDiffeomorph_apply]
+    change (P.e (P.e.symm (toLp 2
+      (s (Ψ.symm x).1, (P.e (Ψ.symm x).2.val).snd)))).fst = _
+    rw [IsometryEquiv.apply_symm_apply]
     rfl
   have hcyl : ∀ x, |(P.e (C x)).fst| ≤ 95 / 100 * (10 ^ 6 * Δ) := by
     intro x
@@ -144,6 +145,8 @@ theorem SlimProductModel.exists_localDiffeomorph_to_source_SSTD
     ((P.j.contMDiffOn.of_le hK1).contMDiffAt (P.j.open_source.mem_nhds (hsrc x))).comp x (hC x)
   refine ⟨φ, hφ, fun x => ?_, fun x => ⟨C x, hcyl x, rfl⟩⟩
   -- the differential
+  have hn0 : (((K - 2 : ℕ) : ℕ∞) : ℕ∞ω) + 2 ≠ 0 :=
+    ne_of_gt (lt_of_lt_of_le zero_lt_one hn1)
   have hΨd : MDifferentiableAt 𝓘P 𝓘(ℝ, E3) Ψ (S (Ψ.symm x)) :=
     (Ψ.contMDiff.of_le hn1).contMDiffAt.mdifferentiableAt one_ne_zero
   have hΨsd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘P Ψ.symm x :=
@@ -156,18 +159,15 @@ theorem SlimProductModel.exists_localDiffeomorph_to_source_SSTD
   have hSD : HasMFDerivAt 𝓘P 𝓘P S (Ψ.symm x)
       ((mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) s (Ψ.symm x).1).prodMap (mfderiv 𝓘P2 𝓘P2 id (Ψ.symm x).2)) :=
     hsd.prodMap (hasMFDerivAt_id _)
-  have hD : HasMFDerivAt 𝓘(ℝ, E3) 𝓘(ℝ, E3) φ x
-      ((mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) P.j (C x)).comp ((mfderiv 𝓘P 𝓘(ℝ, E3) Ψ (S (Ψ.symm x))).comp
-        (((mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) s (Ψ.symm x).1).prodMap
-          (mfderiv 𝓘P2 𝓘P2 id (Ψ.symm x).2)).comp (mfderiv 𝓘(ℝ, E3) 𝓘P Ψ.symm x)))) :=
+  have hD :=
     hjd.hasMFDerivAt.comp x (hΨd.hasMFDerivAt.comp x (hSD.comp x hΨsd.hasMFDerivAt))
   have hb1 : Bijective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) P.j (C x)) :=
     ((P.j.isLocalDiffeomorphAt 𝓘(ℝ, E3) 𝓘(ℝ, E3) (K : ℕ∞ω) (hsrc x)).mfderivToContinuousLinearEquiv
       (by exact_mod_cast (show K ≠ 0 by omega))).bijective
   have hb2 : Bijective (mfderiv 𝓘P 𝓘(ℝ, E3) Ψ (S (Ψ.symm x))) :=
-    (Ψ.mfderivToContinuousLinearEquiv (by simp) (S (Ψ.symm x))).bijective
+    (Ψ.mfderivToContinuousLinearEquiv hn0 (S (Ψ.symm x))).bijective
   have hb4 : Bijective (mfderiv 𝓘(ℝ, E3) 𝓘P Ψ.symm x) :=
-    (Ψ.symm.mfderivToContinuousLinearEquiv (by simp) x).bijective
+    (Ψ.symm.mfderivToContinuousLinearEquiv hn0 x).bijective
   have hid : Bijective (mfderiv 𝓘P2 𝓘P2 id (Ψ.symm x).2) :=
     ((Diffeomorph.refl 𝓘P2 {x : P.N // (P.e x).fst = 0} 1).mfderivToContinuousLinearEquiv
       one_ne_zero (Ψ.symm x).2).bijective
@@ -175,6 +175,7 @@ theorem SlimProductModel.exists_localDiffeomorph_to_source_SSTD
       (mfderiv 𝓘P2 𝓘P2 id (Ψ.symm x).2)) := by
     rw [ContinuousLinearMap.coe_prodMap']
     exact (bijective_mfderiv_mul_arctan_SSTD hL.ne' _).prodMap hid
+  change Bijective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (P.j ∘ C) x)
   rw [hD.mfderiv]
   exact hb1.comp (hb2.comp (hb3.comp hb4))
 

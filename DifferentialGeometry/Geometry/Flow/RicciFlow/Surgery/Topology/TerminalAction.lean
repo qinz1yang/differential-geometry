@@ -827,6 +827,8 @@ theorem TerminalLimitMetric.exists_split_chartH1_action_le_liminf
       ∃ χ : ℕ → ℕ, StrictMono χ ∧
         lRegularizedAction G.flow T γ' r₀ b ≤
           liminf (fun n => lRegularizedAction G.flow T (α (χ n)) r₀ b) atTop := by
+  have hManifold : IsManifold ThreeModel 1 P.Carrier :=
+    IsManifold.of_le (n := ∞) (by decide)
   let : TopologicalSpace.MetrizableSpace P.Carrier := Manifold.metrizableSpace ThreeModel P.Carrier
   let : MetricSpace P.Carrier := TopologicalSpace.metrizableSpaceMetric P.Carrier
   let γ' := IccExtend hrb.le γ
@@ -834,8 +836,8 @@ theorem TerminalLimitMetric.exists_split_chartH1_action_le_liminf
   obtain ⟨K, hK, hKreg, _, r, δ, _, hδ, hδb, _, htrap⟩ :=
     L.exists_uniform_initial_interval_mapsTo_compact_of_action_le K₀ hK₀ hr₀ hrb hterminal hpast hB hscalar
   let d := r₀ + δ / 2
-  have hrd : r₀ < d := by dsimp [d]; linarith
-  have hdb : d < b := by dsimp [d]; linarith
+  have hrd : r₀ < d := by dsimp only [d]; linarith only [hδ]
+  have hdb : d < b := by dsimp only [d]; linarith only [hδ, hδb]
   have hαhead (n : ℕ) : ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel 1 (α n) (Icc r₀ d) :=
     (hα n).mono (Icc_subset_Icc le_rfl hdb.le)
   have hαtail (n : ℕ) : ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel 1 (α n) (Icc d b) :=
@@ -843,16 +845,20 @@ theorem TerminalLimitMetric.exists_split_chartH1_action_le_liminf
   have hstay (n : ℕ) : MapsTo (α n) (Icc r₀ d) K := by
     intro q hq
     apply htrap b hrb le_rfl (α n) (hα n) (hstart n) (hint n) (hact n)
-    exact ⟨hq.1, le_min (hq.2.trans hdb.le) (by have hh := hq.2; dsimp [d] at hh; linarith)⟩
+    exact ⟨hq.1, le_min (hq.2.trans hdb.le) (by
+      have hh := hq.2
+      dsimp only [d] at hh
+      linarith only [hh, hδ])⟩
   have hihead (n : ℕ) : IntervalIntegrable (lRegularizedLagrangian G.flow T (α n)) volume r₀ d :=
     (hint n).mono_set (by rw [uIcc_of_le hrd.le, uIcc_of_le hrb.le]; exact Icc_subset_Icc le_rfl hdb.le)
   have hitail (n : ℕ) : IntervalIntegrable (lRegularizedLagrangian G.flow T (α n)) volume d b :=
     (hint n).mono_set (by rw [uIcc_of_le hdb.le, uIcc_of_le hrb.le]; exact Icc_subset_Icc hrd.le le_rfl)
-  have hfloor (n : ℕ) (q : ℝ) (hq : q ∈ Ioo r₀ b) : -B ≤ G.flow.scalar (T - q ^ 2) (α n q) := by
-    have hq0 := hr₀.trans hq.1.le
-    have hs := pow_le_pow_left₀ hq0 hq.2.le 2
-    have ht := (sq_lt_sq₀ hr₀ hq0).mpr hq.1
-    exact hscalar (T - q ^ 2) ⟨hpast.trans (sub_le_sub_left hs T), by linarith⟩ (α n q)
+  have hfloor (n : ℕ) (q : ℝ) (hq : q ∈ Ioo r₀ b) :=
+    hscalar (T - q ^ 2) (by
+      have hq0 := hr₀.trans hq.1.le
+      have hs := pow_le_pow_left₀ hq0 hq.2.le 2
+      have ht := (sq_lt_sq₀ hr₀ hq0).mpr hq.1
+      exact ⟨hpast.trans (sub_le_sub_left hs T), by linarith only [hterminal, ht]⟩) (α n q)
   let V := 2 * B * b ^ 2
   let D := b - r₀
   have hV : 0 ≤ V := by dsimp [V]; positivity
@@ -863,15 +869,17 @@ theorem TerminalLimitMetric.exists_split_chartH1_action_le_liminf
   have hlowhead (n : ℕ) : -V * D ≤ head n := by
     have hh := lRegularizedAction_ge_of_scalar_lower_on_interior G.flow T (α n) hr₀ hrd.le hdb.le hB
       (fun q hq => hfloor n q ⟨hq.1, hq.2.trans_le hdb.le⟩) (hihead n)
-    dsimp [head, V, D] at *
-    nlinarith [mul_nonneg hV (sub_nonneg.mpr hdb.le)]
+    exact (mul_le_mul_of_nonpos_left (sub_le_sub_right hdb.le r₀)
+      (neg_nonpos.mpr hV)).trans hh
   have hlowtail (n : ℕ) : -V * D ≤ tail n := by
     have hh := lRegularizedAction_ge_of_scalar_lower_on_interior G.flow T (α n) (hr₀.trans hrd.le) hdb.le le_rfl hB
       (fun q hq => hfloor n q ⟨hrd.le.trans_lt hq.1, hq.2⟩) (hitail n)
-    dsimp [tail, V, D] at *
-    nlinarith [mul_nonneg hV (sub_nonneg.mpr hrd.le)]
-  have hupperhead (n : ℕ) : head n ≤ A + V * D := by linarith [hadd n, hact n, hlowtail n]
-  have huppertail (n : ℕ) : tail n ≤ A + V * D := by linarith [hadd n, hact n, hlowhead n]
+    exact (mul_le_mul_of_nonpos_left (sub_le_sub_left hrd.le b)
+      (neg_nonpos.mpr hV)).trans hh
+  have hupperhead (n : ℕ) : head n ≤ A + V * D := by
+    linarith only [hadd n, hact n, hlowtail n]
+  have huppertail (n : ℕ) : tail n ≤ A + V * D := by
+    linarith only [hadd n, hact n, hlowhead n]
   obtain ⟨z, _, φ, hφ, hpair⟩ := (isCompact_Icc.prod isCompact_Icc).tendsto_subseq
     (fun n => show (head n, tail n) ∈ Icc (-V * D) (A + V * D) ×ˢ Icc (-V * D) (A + V * D) from
       ⟨⟨hlowhead n, hupperhead n⟩, ⟨hlowtail n, huppertail n⟩⟩)
@@ -924,7 +932,7 @@ theorem TerminalLimitMetric.exists_split_chartH1_action_le_liminf
     have hq0 := (hr₀.trans hrd.le).trans hq.1
     have hs := pow_le_pow_left₀ hq0 hq.2 2
     have ht := (sq_lt_sq₀ hr₀ hq0).mpr (hrd.trans_le hq.1)
-    exact ⟨hpast.trans (sub_le_sub_left hs T), by linarith⟩
+    exact ⟨hpast.trans (sub_le_sub_left hs T), by linarith only [hterminal, ht]⟩
   have hconvtail : TendstoUniformly (fun n (q : Icc d b) => α (φ (χ₀ n)) q.val) (fun q => γ' q.val) atTop := by
     intro W hW
     have hh := (hφ.comp hχ₀).tendsto_atTop.eventually (huniform W hW)
@@ -933,7 +941,12 @@ theorem TerminalLimitMetric.exists_split_chartH1_action_le_liminf
     exact hn ⟨q.val, hrd.le.trans q.property.1, q.property.2⟩
   obtain ⟨m₁, t₁, p₁, v₁, hmono₁, hzero₁, hend₁, hsrc₁, hrep₁, hinttail, χ₁, hχ₁, hlsc₁⟩ :=
     exists_chartH1_representation_of_tendstoUniformly_of_lRegularizedAction_le_on_carrier
-      G.flow G.equation.smoothMetric ⟨G.equation.scalarCont⟩ T d b (A + V * D) hdb.le
+      G.flow (by
+        apply @IsSolutionOn.smoothMetric
+        all_goals first | exact hManifold | exact G.equation | infer_instance) (by
+        constructor
+        apply @IsSolutionOn.scalarCont
+        all_goals first | exact hManifold | exact G.equation | infer_instance) T d b (A + V * D) hdb.le
       (fun n => α (φ (χ₀ n))) (fun n => hαtail (φ (χ₀ n))) univ isCompact_univ
       (fun _ _ _ => mem_univ _) (fun n => huppertail (φ (χ₀ n))) γ' hconvtail htailclock
   have htailbound : lRegularizedAction G.flow T γ' d b ≤ z.2 := by

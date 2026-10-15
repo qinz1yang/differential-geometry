@@ -106,9 +106,9 @@ theorem HalfLineMetricConvergenceData.sqrt_redLength_limit_sub_le_distance
     calc
       _ ≤ A * (riemannianEDistOf (((U).term i).S.base.metric (-s))
           (Phi.map (co.φ (rho k)) x) (Phi.map (co.φ (rho k)) y)).toReal := by
-        linarith only [hlip]
+        exact (sub_le_iff_le_add').2 hlip
       _ ≤ A * (L * d) := mul_le_mul_of_nonneg_left hreal hA
-      _ = A * d * L := by ring
+      _ = A * d * L := by rw [mul_comm L d, ← mul_assoc]
   have hlim : Tendsto (fun L : ℝ => A * d * L) (𝓝[>] (1 : ℝ)) (𝓝 (A * d)) := by
     have hid : Tendsto (fun L : ℝ => L) (𝓝[>] (1 : ℝ)) (𝓝 (1 : ℝ)) :=
       tendsto_id.mono_left nhdsWithin_le_nhds
@@ -118,6 +118,6 @@ theorem HalfLineMetricConvergenceData.sqrt_redLength_limit_sub_le_distance
   have hLgt : ∀ᶠ L : ℝ in 𝓝[>] (1 : ℝ), 1 < L := self_mem_nhdsWithin
   have hfinal := ge_of_tendsto hlim (hLgt.mono fun L hL => hbound L hL)
   change Real.sqrt (ell y) ≤ Real.sqrt (ell x) + A * d
-  linarith only [hfinal]
+  exact (sub_le_iff_le_add').1 hfinal
 
 end DifferentialGeometry.CheegerGromovCompactness

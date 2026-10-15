@@ -712,6 +712,9 @@ theorem exists_localSection (x₀ : mobiusBundleSet.{u}) :
     fun x => lensDescend (branchPoint z₀) (branchPoint_lensUnitAction z₀) (lensDown x.val)
   let G : mobiusBundleSet.{u} → ℝ :=
     fun x => lensDescend (sqFn z₀) (sqFn_lensUnitAction z₀) (lensDown x.val)
+  have hdown : ContMDiff (𝓡∂ 3) (𝓡 3) ∞
+      (fun x : mobiusBundleSet.{u} => lensDown x.val) :=
+    contMDiff_lensDown.comp mobiusBundleAtlas.contMDiff_subtype_val
   have hH : ∀ x : mobiusBundleSet.{u}, ∀ w : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1,
       lensDown x.val = mobiusLensGroup.projection w → H x = branchPoint z₀ (lensPair w) := by
     intro x w hw
@@ -727,20 +730,19 @@ theorem exists_localSection (x₀ : mobiusBundleSet.{u}) :
   have hGm : ContMDiff (𝓡∂ 3) 𝓘(ℝ, ℝ) ∞ G := by
     intro x
     obtain ⟨w, hw, hq⟩ := exists_sphere_rep x
-    have h := contMDiffAt_lensDescend (sqFn_lensUnitAction z₀) w (contDiffAt_sqFn z₀
-      (sq_sub_sq_ne_zero_of_bundleQuartic_nonpos (lensPair_ne_zero w) hq))
-    rw [← hw] at h
-    exact h.comp x (contMDiff_lensDown.comp mobiusBundleAtlas.contMDiff_subtype_val).contMDiffAt
+    have h : ContMDiffAt (𝓡 3) 𝓘(ℝ, ℝ) ∞
+        (lensDescend (sqFn z₀) (sqFn_lensUnitAction z₀)) (lensDown x.val) :=
+      hw ▸ contMDiffAt_lensDescend (sqFn_lensUnitAction z₀) w (contDiffAt_sqFn z₀
+        (sq_sub_sq_ne_zero_of_bundleQuartic_nonpos (lensPair_ne_zero w) hq))
+    exact h.comp x (hdown x)
   set V : Set mobiusBundleSet.{u} := G ⁻¹' Ioi 0 with hV
   have hrV : ∀ x ∈ V, ∀ w : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1,
       lensDown x.val = mobiusLensGroup.projection w →
         ((modelPoint (lensPair w)).1 * conj z₀).re ≠ 0 := by
     intro x hx w hw h0
-    have h1 : G x = 0 := by
-      rw [hG x w hw, sqFn, h0]
-      ring
     have h2 : 0 < G x := hx
-    linarith
+    rw [hG x w hw, sqFn, h0, zero_pow (by decide : 2 ≠ 0)] at h2
+    exact (lt_irrefl 0) h2
   have hvalid : ∀ x ∈ V, ‖(H x).1‖ = 1 ∧ (H x).2 ≠ 0 ∧ ‖joukowski (H x).2‖ ≤ 3 := by
     intro x hx
     obtain ⟨w, hw, hq⟩ := exists_sphere_rep x
@@ -754,10 +756,11 @@ theorem exists_localSection (x₀ : mobiusBundleSet.{u}) :
     obtain ⟨w, hw, hq⟩ := exists_sphere_rep x
     have hab := sq_sub_sq_ne_zero_of_bundleQuartic_nonpos (lensPair_ne_zero w) hq
     have hHx : ContMDiffAt (𝓡∂ 3) 𝓘(ℝ, ℂ × ℂ) ∞ H x := by
-      have h := contMDiffAt_lensDescend (branchPoint_lensUnitAction z₀) w
-        (contDiffAt_branchPoint z₀ hab (hrV x hx w hw))
-      rw [← hw] at h
-      exact h.comp x (contMDiff_lensDown.comp mobiusBundleAtlas.contMDiff_subtype_val).contMDiffAt
+      have h : ContMDiffAt (𝓡 3) 𝓘(ℝ, ℂ × ℂ) ∞
+          (lensDescend (branchPoint z₀) (branchPoint_lensUnitAction z₀)) (lensDown x.val) :=
+        hw ▸ contMDiffAt_lensDescend (branchPoint_lensUnitAction z₀) w
+          (contDiffAt_branchPoint z₀ hab (hrV x hx w hw))
+      exact h.comp x (hdown x)
     obtain ⟨h1, h2, h3⟩ := hvalid x hx
     have hH1 : ContMDiffAt (𝓡∂ 3) 𝓘(ℝ, ℂ) ∞ (fun y => (H y).1) x :=
       contDiff_fst.comp_contMDiffAt hHx

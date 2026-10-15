@@ -206,16 +206,16 @@ theorem CanonicalWitness.eventually_image_ball_sandwich_of_backward_comparisons
   have heta : 0 < eta := lt_min (by norm_num) (by positivity)
   have heta8 : eta ≤ 1 / 8 := min_le_left _ _
   have hetam : eta ≤ margin / 8 := min_le_right _ _
-  have ha0 : 0 < a := by linarith
-  have hminus : 0 < 1 - eta := by linarith
-  have hplus : 0 < 1 + eta := by linarith
+  have ha0 : 0 < a := by linarith only [ha, hm]
+  have hminus : 0 < 1 - eta := by linarith only [heta8]
+  have hplus : 0 < 1 + eta := by linarith only [heta]
   have hAcomp : 1 ≤ (1 - eta) * ((1 - eta)⁻¹) ^ 2 := by
     rw [pow_two, ← mul_assoc, mul_inv_cancel₀ hminus.ne', one_mul]
-    exact (one_le_inv₀ hminus).mpr (by linarith)
-  have hLcomp : 1 + eta ≤ (1 + eta) ^ 2 := by nlinarith
+    exact (one_le_inv₀ hminus).mpr (by linarith only [heta])
+  have hLcomp : 1 + eta ≤ (1 + eta) ^ 2 := by nlinarith only [heta]
   have htrans : (1 + eta) * c < 2 * (a / (1 - eta)⁻¹) := by
     have hratio : (1 + eta) * (2 - margin) < 2 * (1 - eta) := by
-      nlinarith [mul_pos heta hm]
+      nlinarith only [heta, hetam, mul_pos heta hm]
     rw [div_inv_eq_mul]
     calc
       _ < (1 + eta) * ((2 - margin) * a) := mul_lt_mul_of_pos_left hreserve hplus
@@ -223,9 +223,11 @@ theorem CanonicalWitness.eventually_image_ball_sandwich_of_backward_comparisons
       _ < (2 * (1 - eta)) * a := mul_lt_mul_of_pos_right hratio ha0
       _ = _ := by ring
   let r := a * (1 - eta)
-  have hr : 1 < r := by dsimp only [r]; nlinarith
+  have hr : 1 < r := by
+    dsimp only [r]
+    nlinarith only [ha, hm, heta, heta8, hetam]
   have hrC : r ≤ max C1 2 :=
-    (mul_le_of_le_one_right ha0.le (by linarith)).trans haC.le
+    (mul_le_of_le_one_right ha0.le (by linarith only [heta])).trans haC.le
   let g i s := scaleMetric (tau (rho i) + b)⁻¹ (inv_pos.mpr (hsigma i))
     (F.S.base.metric (-tau (rho i) + (tau (rho i) + b) * s))
   have hlim := tendsto_original_base_scalar_of_backward_comparisons F tau htau q Phi Sm

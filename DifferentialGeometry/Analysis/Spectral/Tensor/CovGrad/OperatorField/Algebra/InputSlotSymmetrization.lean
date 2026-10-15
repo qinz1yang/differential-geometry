@@ -100,16 +100,12 @@ theorem ccSlotSwapFib_contMDiff :
   intro Y
   let := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
   classical
-  have heq : (fun x : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
+  change ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
+    (fun x : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
       (E := fun z : M => Tensor0SSpace 2 I z) x
-      (inputSlotSwapFib (I := I) (M := M) x (Y x))) =
-      (fun x : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
-        (E := fun z : M => Tensor0SSpace 2 I z) x
-        ((Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
-            (ContinuousMultilinearMap.domDomCongr (Equiv.swap (0 : Fin 2) 1)
-              (Tensor0SSpace.toModel (𝕜 := ℝ) (Y x))) : Tensor0SSpace 2 I x))) := by
-    funext x; rfl
-  rw [heq]
+      (Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
+        (ContinuousMultilinearMap.domDomCongr (Equiv.swap (0 : Fin 2) 1)
+          (Tensor0SSpace.toModel (𝕜 := ℝ) (Y x)))))
   have hYfield : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
       (fun x : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
         (E := fun z : M => Tensor0SSpace 2 I z) x
@@ -127,15 +123,16 @@ theorem ccSlotSwapFib_contMDiff :
       Tensor0SSpace 2 I x))).mp hYfield
   intro τ x₀
   refine (hY (τ ∘ (Equiv.swap (0 : Fin 2) 1)) x₀).congr_of_eventuallyEq ?_
-  filter_upwards [Filter.univ_mem] with x _
-  rw [continuousMultilinearMap_basis_repr, continuousMultilinearMap_basis_repr]
-  change (ContinuousMultilinearMap.domDomCongr (Equiv.swap (0 : Fin 2) 1)
-      (Tensor0SSpace.toModel (𝕜 := ℝ) (Y x)))
-      (fun j => tangentSpaceModelContinuousLinearEquiv (I := I) x
-        ((Bundle.Trivialization.symmL ℝ (trivializationAt E (TangentSpace I) x₀) x)
-          ((Module.finBasis ℝ E) (τ j)))) = _
-  rw [ContinuousMultilinearMap.domDomCongr_apply]
-  rfl
+  exact Filter.Eventually.of_forall fun x => by
+    dsimp only
+    rw [continuousMultilinearMap_basis_repr, continuousMultilinearMap_basis_repr]
+    change (ContinuousMultilinearMap.domDomCongr (Equiv.swap (0 : Fin 2) 1)
+        (Tensor0SSpace.toModel (𝕜 := ℝ) (Y x)))
+        (fun j => tangentSpaceModelContinuousLinearEquiv (I := I) x
+          ((Bundle.Trivialization.symmL ℝ (trivializationAt E (TangentSpace I) x₀) x)
+            ((Module.finBasis ℝ E) (τ j)))) = _
+    rw [ContinuousMultilinearMap.domDomCongr_apply]
+    rfl
 
 def ccInputSlotSwapField (g : SmoothRiemannianMetric I M) : SmoothCcTensor g 2 2 where
   toSection :=

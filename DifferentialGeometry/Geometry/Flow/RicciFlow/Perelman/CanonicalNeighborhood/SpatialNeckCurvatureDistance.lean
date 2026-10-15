@@ -89,8 +89,9 @@ theorem SpatialNeck.exists_distinct_central_sphere_points_same_radius
         dist (y : UniformSpace.Completion M) q = dist (z : UniformSpace.Completion M) q := by
   let _ : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
     (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank
-      (by simp [ThreeSpace] : 1 < Module.finrank ℝ ThreeSpace)) (0 : ThreeSpace)
-      (by norm_num : (0 : ℝ) ≤ 1))
+      (by norm_num only [ThreeSpace, finrank_euclideanSpace, Fintype.card_fin] :
+        1 < Module.finrank ℝ ThreeSpace)) (0 : ThreeSpace)
+      (zero_le_one : (0 : ℝ) ≤ 1))
   have hsource (p : Sphere 2) : (p, (0 : ℝ)) ∈ nk.map.source :=
     nk.domain ⟨mem_univ _, neg_lt_zero.mpr (inv_pos.mpr nk.eps_pos), inv_pos.mpr nk.eps_pos⟩
   let f : Sphere 2 → ℝ := fun p => dist (nk.map (p, 0) : UniformSpace.Completion M) q
@@ -102,8 +103,10 @@ theorem SpatialNeck.exists_distinct_central_sphere_points_same_radius
   have hex : ∃ p : Sphere 2, f p = f (-p) := by
     let p : Sphere 2 := Classical.arbitrary _
     rcases le_total (f p) (f (-p)) with hp | hp
-    · exact intermediate_value_univ₂ (a := p) (b := -p) hf (hf.comp hneg) hp (by simpa using hp)
-    · exact intermediate_value_univ₂ (a := -p) (b := p) hf (hf.comp hneg) (by simpa using hp) hp
+    · exact intermediate_value_univ₂ (a := p) (b := -p) hf (hf.comp hneg) hp
+        (by simpa only [neg_neg] using hp)
+    · exact intermediate_value_univ₂ (a := -p) (b := p) hf (hf.comp hneg)
+        (by simpa only [neg_neg] using hp) hp
   obtain ⟨p, hp⟩ := hex
   refine ⟨nk.map (p, 0), nk.map (-p, 0), ⟨(p, 0), ⟨mem_univ _, rfl⟩, rfl⟩,
     ⟨(-p, 0), ⟨mem_univ _, rfl⟩, rfl⟩, ?_, hp⟩
@@ -115,10 +118,10 @@ theorem SpatialNeck.exists_distinct_central_sphere_points_same_radius
       rw [two_smul]
       calc (p : ThreeSpace) + p = -(p : ThreeSpace) + p := congrArg (fun v : ThreeSpace => v + p) hvec
         _ = 0 := neg_add_cancel _
-    exact (smul_eq_zero.mp hh).resolve_left (by norm_num)
+    exact (smul_eq_zero.mp hh).resolve_left two_ne_zero
   have hnorm : ‖(p : ThreeSpace)‖ = 1 := by simpa only [mem_sphere_zero_iff_norm] using p.property
   rw [hz, norm_zero] at hnorm
-  norm_num at hnorm
+  exact zero_ne_one hnorm
 
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

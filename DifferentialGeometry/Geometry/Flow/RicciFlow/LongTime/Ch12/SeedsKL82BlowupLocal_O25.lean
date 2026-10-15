@@ -137,13 +137,13 @@ theorem blowup_core_local_O25
     intro z hz
     rw [hWset k n hn]
     exact lt_of_le_of_lt hz ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr
-      (by push_cast; linarith))
+      (by push_cast; linarith only))
   have hball : ∀ k : ℕ, ∀ᶠ n in atTop,
       riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint ((k + 1 : ℕ) : ℝ) ⊆
         W k n := by
     intro k
     filter_upwards [hsurv k] with n hn
-    exact (riemannianClosedBallOf_mono _ _ (by push_cast; linarith)).trans (hsubW k n hn)
+    exact (riemannianClosedBallOf_mono _ _ (by push_cast; linarith only)).trans (hsubW k n hn)
   have hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ base.metric := h k n } :
       SolutionOn (I := ThreeModel) (M := W k n)
         (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
@@ -151,7 +151,7 @@ theorem blowup_core_local_O25
     intro k
     filter_upwards [hsurv k] with n hn
     exact hn.2.1 ((k + 2 : ℕ) : ℝ) (Nat.cast_nonneg _)
-      (by have := (Nat.cast_nonneg (k + 2) : (0 : ℝ) ≤ _); linarith)
+      (by have := (Nat.cast_nonneg (k + 2) : (0 : ℝ) ≤ _); linarith only [this])
   have hzero : ∀ k : ℕ, ∀ᶠ n in atTop, h k n 0 = (X.obj n).metric.restrictOpen (W k n) := by
     intro k
     filter_upwards [hsurv k] with n hn
@@ -161,54 +161,58 @@ theorem blowup_core_local_O25
         (x : (X.obj n).M) ∈
           riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint ((k + 1 : ℕ) : ℝ) →
         curvDerivNorm m (h k n s) x ≤ B := by
-    intro k m
-    obtain ⟨B, hB0, hB⟩ := ObservedHistory.exists_curvDerivNorm_bound_of_window (hθ k) (K := K)
-    refine ⟨B m, hB0 m, ?_⟩
-    filter_upwards [hsurv k] with n hn s hs x hx
-    let _ : SigmaCompactSpace (W k n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel (W k n).isOpen)
-    have hcpt : IsCompact (riemannianClosedBallOf (h k n 0) x 1) := by
-      rw [hn.2.2.1]
-      apply ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen
-      refine (riemannianClosedBallOf_subset_of_add_radius_le _ (Nat.cast_nonneg _) zero_le_one
-        ?_ hx).trans (hsubW k n hn)
-      push_cast
-      linarith
-    refine hB (h k n) (hn.2.1 _ (hθ k).le le_rfl) hn.2.2.2.1 x hcpt m s ⟨?_, hs.2⟩
-    have := hs.1
-    push_cast at this ⊢
-    linarith
+    as_aux_lemma =>
+      intro k m
+      obtain ⟨B, hB0, hB⟩ := ObservedHistory.exists_curvDerivNorm_bound_of_window (hθ k) (K := K)
+      refine ⟨B m, hB0 m, ?_⟩
+      filter_upwards [hsurv k] with n hn s hs x hx
+      let _ : SigmaCompactSpace (W k n) := isSigmaCompact_iff_sigmaCompactSpace.mp
+        (Geometry.isSigmaCompact_of_isOpen ThreeModel (W k n).isOpen)
+      have hcpt : IsCompact (riemannianClosedBallOf (h k n 0) x 1) := by
+        rw [hn.2.2.1]
+        apply ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen
+        refine (riemannianClosedBallOf_subset_of_add_radius_le _ (Nat.cast_nonneg _) zero_le_one
+          ?_ hx).trans (hsubW k n hn)
+        push_cast
+        linarith only
+      refine hB (h k n) (hn.2.1 _ (hθ k).le le_rfl) hn.2.2.2.1 x hcpt m s ⟨?_, hs.2⟩
+      have := hs.1
+      push_cast at this ⊢
+      linarith only [this, (Nat.cast_nonneg k : (0 : ℝ) ≤ (k : ℝ))]
   have hcompat : ∀ k l : ℕ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-((min k l + 1 : ℕ) : ℝ)) 0,
       (h k n s).restrictOpenOfSubset (inf_le_left : W k n ⊓ W l n ≤ W k n) =
         (h l n s).restrictOpenOfSubset (inf_le_right : W k n ⊓ W l n ≤ W l n) := by
-    intro k l
-    filter_upwards [hsurv k, hsurv l] with n hk hl s hs
-    obtain ⟨a₁, hat₁, ha₁, f₁, hf₁, hc₁, hl₁, hp₁⟩ := hk.2.2.2.2.2
-    obtain ⟨a₂, hat₂, ha₂, f₂, hf₂, hc₂, hl₂, hp₂⟩ := hl.2.2.2.2.2
-    have hkl := min_le_left (k : ℝ) (l : ℝ)
-    have hlk := min_le_right (k : ℝ) (l : ℝ)
-    have hs1 := hs.1
-    push_cast at hs1
-    have hsk : s ∈ Icc (-(2 * ((k + 2 : ℕ) : ℝ))) 0 := ⟨by push_cast; linarith, hs.2⟩
-    have hsl : s ∈ Icc (-(2 * ((l + 2 : ℕ) : ℝ))) 0 := ⟨by push_cast; linarith, hs.2⟩
-    have hv₁ := ObservedHistory.mem_Icc_of_mem_window (hR n) ha₁ hsk
-    have hv₂ := ObservedHistory.mem_Icc_of_mem_window (hR n) ha₂ hsl
-    let w : Icc (0 : ℝ) (H n).horizon :=
-      ⟨(t n : ℝ) + s / R n, a₁.2.1.trans hv₁.1, hv₁.2.trans (t n).2.2⟩
-    have hja₁ : (H n).activeStage a₁ ≤ (H n).activeStage w :=
-      (H n).activeStage_mono (show a₁ ≤ w from hv₁.1)
-    have hja₂ : (H n).activeStage a₂ ≤ (H n).activeStage w :=
-      (H n).activeStage_mono (show a₂ ≤ w from hv₂.1)
-    have hjt : (H n).activeStage w ≤ (H n).activeStage (t n) :=
-      (H n).activeStage_mono (show w ≤ t n from hv₁.2)
-    have hdom := (H n).activeStage_mem w
-    rw [hp₁ s hsk ⟨_, hja₁, hjt⟩ hdom, hp₂ s hsl ⟨_, hja₂, hjt⟩ hdom,
-      ObservedHistory.scaleMetric_restrictOpenOfSubset,
-      ObservedHistory.scaleMetric_restrictOpenOfSubset]
-    congr 1
-    exact localPullMetric_restrictOpenOfSubset_eq_of_comp_eq _ _ _ _ _ _ _
-      (ObservedHistory.comp_inclusion_eq_of_backward_maps (H n) hat₁ hat₂ f₁ hc₁ hl₁ f₂ hc₂
-        hl₂ _ hja₁ hja₂ hjt)
+    as_aux_lemma =>
+      intro k l
+      filter_upwards [hsurv k, hsurv l] with n hk hl s hs
+      obtain ⟨a₁, hat₁, ha₁, f₁, hf₁, hc₁, hl₁, hp₁⟩ := hk.2.2.2.2.2
+      obtain ⟨a₂, hat₂, ha₂, f₂, hf₂, hc₂, hl₂, hp₂⟩ := hl.2.2.2.2.2
+      have hkl := min_le_left (k : ℝ) (l : ℝ)
+      have hlk := min_le_right (k : ℝ) (l : ℝ)
+      have hs1 := hs.1
+      push_cast at hs1
+      have hsk : s ∈ Icc (-(2 * ((k + 2 : ℕ) : ℝ))) 0 :=
+        ⟨by push_cast; linarith only [hs1, hkl, (Nat.cast_nonneg k : (0 : ℝ) ≤ (k : ℝ))], hs.2⟩
+      have hsl : s ∈ Icc (-(2 * ((l + 2 : ℕ) : ℝ))) 0 :=
+        ⟨by push_cast; linarith only [hs1, hlk, (Nat.cast_nonneg l : (0 : ℝ) ≤ (l : ℝ))], hs.2⟩
+      have hv₁ := ObservedHistory.mem_Icc_of_mem_window (hR n) ha₁ hsk
+      have hv₂ := ObservedHistory.mem_Icc_of_mem_window (hR n) ha₂ hsl
+      let w : Icc (0 : ℝ) (H n).horizon :=
+        ⟨(t n : ℝ) + s / R n, a₁.2.1.trans hv₁.1, hv₁.2.trans (t n).2.2⟩
+      have hja₁ : (H n).activeStage a₁ ≤ (H n).activeStage w :=
+        (H n).activeStage_mono (show a₁ ≤ w from hv₁.1)
+      have hja₂ : (H n).activeStage a₂ ≤ (H n).activeStage w :=
+        (H n).activeStage_mono (show a₂ ≤ w from hv₂.1)
+      have hjt : (H n).activeStage w ≤ (H n).activeStage (t n) :=
+        (H n).activeStage_mono (show w ≤ t n from hv₁.2)
+      have hdom := (H n).activeStage_mem w
+      rw [hp₁ s hsk ⟨_, hja₁, hjt⟩ hdom, hp₂ s hsl ⟨_, hja₂, hjt⟩ hdom,
+        ObservedHistory.scaleMetric_restrictOpenOfSubset,
+        ObservedHistory.scaleMetric_restrictOpenOfSubset]
+      congr 1
+      exact localPullMetric_restrictOpenOfSubset_eq_of_comp_eq _ _ _ _ _ _ _
+        (ObservedHistory.comp_inclusion_eq_of_backward_maps (H n) hat₁ hat₂ f₁ hc₁ hl₁ f₂ hc₂
+          hl₂ _ hja₁ hja₂ hjt)
   -- the time-zero local noncollapsing input of the limit theorem, from the volume test
   have hvolX : ∀ r R' : ℝ, 0 < r → r < R' → ∀ C : ℝ, 0 ≤ C →
       ∃ a κ' : ℝ, 0 < a ∧ 0 < κ' ∧ r + a ≤ R' ∧ a ^ 4 * C ^ 2 ≤ 1 ∧
@@ -216,25 +220,26 @@ theorem blowup_core_local_O25
         ENNReal.ofReal (κ' * a ^ Module.finrank ℝ ThreeSpace) ≤
           Integral.Measure.riemannianVolumeMeasure ThreeModel (X.obj n).M (X.obj n).metric
             (riemannianBallOf (X.obj n).metric x a) := by
-    intro r R' hr hrR' C hC
-    set a := min (min (R' - r) 1) (1 / (C + 1)) with ha
-    have ha0 : 0 < a := lt_min (lt_min (by linarith) one_pos) (by positivity)
-    have ha1 : a ≤ 1 := (min_le_left _ _).trans (min_le_right _ _)
-    have har : a ≤ R' - r := (min_le_left _ _).trans (min_le_left _ _)
-    have haC : a * (C + 1) ≤ 1 := (le_div_iff₀ (by positivity)).mp (min_le_right _ _)
-    have hac : a * C ≤ 1 := by nlinarith
-    have hac0 : 0 ≤ a * C := by positivity
-    have h1 : (a * C) ^ 2 ≤ 1 := by nlinarith
-    have h2 : a ^ 2 ≤ 1 := by nlinarith
-    refine ⟨a, v, ha0, hv, by linarith, ?_, ?_⟩
-    · calc a ^ 4 * C ^ 2 = a ^ 2 * (a * C) ^ 2 := by ring
-        _ ≤ 1 * 1 := mul_le_mul h2 h1 (sq_nonneg _) zero_le_one
-        _ = 1 := one_mul 1
-    · have hD : 0 < r + 1 := by linarith
-      filter_upwards [hvol (r + 1) hD] with n hn x hx
-      have hx' := riemannianClosedBallOf_mono _ _ (show r ≤ r + 1 by linarith) hx
-      have := hn x hx' a ha0 (by linarith)
-      simpa [ThreeSpace] using this
+    as_aux_lemma =>
+      intro r R' hr hrR' C hC
+      set a := min (min (R' - r) 1) (1 / (C + 1)) with ha
+      have ha0 : 0 < a := lt_min (lt_min (by linarith only [hrR']) one_pos) (by positivity)
+      have ha1 : a ≤ 1 := (min_le_left _ _).trans (min_le_right _ _)
+      have har : a ≤ R' - r := (min_le_left _ _).trans (min_le_left _ _)
+      have haC : a * (C + 1) ≤ 1 := (le_div_iff₀ (by positivity)).mp (min_le_right _ _)
+      have hac : a * C ≤ 1 := by nlinarith only [haC, ha0]
+      have hac0 : 0 ≤ a * C := by positivity
+      have h1 : (a * C) ^ 2 ≤ 1 := by nlinarith only [hac, hac0]
+      have h2 : a ^ 2 ≤ 1 := by nlinarith only [ha0, ha1]
+      refine ⟨a, v, ha0, hv, by linarith only [har], ?_, ?_⟩
+      · calc a ^ 4 * C ^ 2 = a ^ 2 * (a * C) ^ 2 := by ring
+          _ ≤ 1 * 1 := mul_le_mul h2 h1 (sq_nonneg _) zero_le_one
+          _ = 1 := one_mul 1
+      · have hD : 0 < r + 1 := by linarith only [hr]
+        filter_upwards [hvol (r + 1) hD] with n hn x hx
+        have hx' := riemannianClosedBallOf_mono _ _ (show r ≤ r + 1 by linarith only) hx
+        have := hn x hx' a ha0 (by linarith only [ha1, hr])
+        simpa [ThreeSpace] using this
   obtain ⟨f, hf, P, F, ⟨C0, hC0⟩, hPc, hconn, -, V, N, hV, hVF, φ, hφ, hφF, G, hG0, hG, ψ, hψ,
       hconv⟩ :=
     exists_ancient_pointed_flow_limit_of_local_solutions X hcompact hvolX W h hball hsol hzero
@@ -249,38 +254,39 @@ theorem blowup_core_local_O25
         (metricAlgebraicCurvatureTensorAt (h k n q) x)
         (Perelman.rescalePinchingFunction (ε n)⁻¹ (fun _ : ℝ => (1 : ℝ))
           (metricScalarAt (h k n q) x)) := by
-    intro k
-    filter_upwards [hsurv k, hsec ((k + 3 : ℕ) : ℝ) (2 * ((k + 2 : ℕ) : ℝ)) (by positivity)
-      (hθ k)] with n hn hsn q hq x
-    obtain ⟨a, hat, ha, fs, hfs, hcr, htop, hp⟩ := hn.2.2.2.2.2
-    have hxball : (x : ((H n).stageAt (t n)).Carrier) ∈ riemannianBallOf
-        ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
-        (((k + 3 : ℕ) : ℝ) / Real.sqrt (R n)) := by
-      have hx : (x : ((H n).stageAt (t n)).Carrier) ∈ (W k n : Set (X.obj n).M) := x.2
-      rw [hn.1] at hx
-      exact hx
-    let Xtr : BackwardPointTrace (H n) ((H n).activeStage a) ((H n).activeStage (t n))
-        ((H n).activeStage_mono hat) x.val :=
-      { point := fun j h1 h2 => fs ⟨j, h1, h2⟩ x
-        endpoint_eq := htop x
-        crossing := fun i hf hl => hcr i hf hl x }
-    have hqθ : q ∈ Icc (-(2 * ((k + 2 : ℕ) : ℝ))) 0 :=
-      ⟨by have := hq.1; push_cast at this ⊢; linarith, hq.2⟩
-    have hv := ObservedHistory.mem_Icc_of_mem_window (hR n) ha hqθ
-    let w : Icc (0 : ℝ) (H n).horizon :=
-      ⟨(t n : ℝ) + q / R n, a.2.1.trans hv.1, hv.2.trans (t n).2.2⟩
-    let j : (H n).StageInterval ((H n).activeStage a) ((H n).activeStage (t n)) :=
-      ⟨(H n).activeStage w, (H n).activeStage_mono (show a ≤ w from hv.1),
-        (H n).activeStage_mono (show w ≤ t n from hv.2)⟩
-    have hq' := hp q hqθ j ((H n).activeStage_mem w)
-    have hs := hsn a hat ha x.val hxball Xtr w hv.1 hv.2
-    have hop := (sectionalBoundedBelowAt_iff_curvatureOperatorLowerBoundAt
-      finrank_euclideanSpace_fin).mp hs
-    have hpull := (curvatureOperatorLowerBoundAt_localPullMetric_iff _ (fs j) (hfs j) x _).mpr hop
-    rw [hq', curvatureOperatorLowerBoundAt_scaleMetric_iff]
-    convert hpull using 1
-    simp only [Perelman.rescalePinchingFunction, inv_inv, mul_one]
-    ring
+    as_aux_lemma =>
+      intro k
+      filter_upwards [hsurv k, hsec ((k + 3 : ℕ) : ℝ) (2 * ((k + 2 : ℕ) : ℝ)) (by positivity)
+        (hθ k)] with n hn hsn q hq x
+      obtain ⟨a, hat, ha, fs, hfs, hcr, htop, hp⟩ := hn.2.2.2.2.2
+      have hxball : (x : ((H n).stageAt (t n)).Carrier) ∈ riemannianBallOf
+          ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
+          (((k + 3 : ℕ) : ℝ) / Real.sqrt (R n)) := by
+        have hx : (x : ((H n).stageAt (t n)).Carrier) ∈ (W k n : Set (X.obj n).M) := x.2
+        rw [hn.1] at hx
+        exact hx
+      let Xtr : BackwardPointTrace (H n) ((H n).activeStage a) ((H n).activeStage (t n))
+          ((H n).activeStage_mono hat) x.val :=
+        { point := fun j h1 h2 => fs ⟨j, h1, h2⟩ x
+          endpoint_eq := htop x
+          crossing := fun i hf hl => hcr i hf hl x }
+      have hqθ : q ∈ Icc (-(2 * ((k + 2 : ℕ) : ℝ))) 0 :=
+        ⟨by have := hq.1; push_cast at this ⊢; linarith only [this, (Nat.cast_nonneg k : (0 : ℝ) ≤ (k : ℝ))], hq.2⟩
+      have hv := ObservedHistory.mem_Icc_of_mem_window (hR n) ha hqθ
+      let w : Icc (0 : ℝ) (H n).horizon :=
+        ⟨(t n : ℝ) + q / R n, a.2.1.trans hv.1, hv.2.trans (t n).2.2⟩
+      let j : (H n).StageInterval ((H n).activeStage a) ((H n).activeStage (t n)) :=
+        ⟨(H n).activeStage w, (H n).activeStage_mono (show a ≤ w from hv.1),
+          (H n).activeStage_mono (show w ≤ t n from hv.2)⟩
+      have hq' := hp q hqθ j ((H n).activeStage_mem w)
+      have hs := hsn a hat ha x.val hxball Xtr w hv.1 hv.2
+      have hop := (sectionalBoundedBelowAt_iff_curvatureOperatorLowerBoundAt
+        finrank_euclideanSpace_fin).mp hs
+      have hpull := (curvatureOperatorLowerBoundAt_localPullMetric_iff _ (fs j) (hfs j) x _).mpr hop
+      rw [hq', curvatureOperatorLowerBoundAt_scaleMetric_iff]
+      convert hpull using 1
+      simp only [Perelman.rescalePinchingFunction, inv_inv, mul_one]
+      ring
   obtain ⟨hcone, hcomplete⟩ := ancient_pointed_flow_limit_curvatureOperator_nonnegative_and_complete
     hf hPc hconn hV hG0 hG hψ hconv hQ' hPhi1 hpinchW
   -- scalar curvature `1` at the base point
@@ -297,17 +303,18 @@ theorem blowup_core_local_O25
   set Bs : ℝ := (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * |K| with hBs
   have hscalW : ∀ k, ∀ᶠ n in atTop, ∀ s ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0, ∀ z : W k n,
       metricScalarAt (h k n s) z ≤ Bs := by
-    intro k
-    filter_upwards [hsurv k] with n hn s hs z
-    have hs' : s ∈ Icc (-(2 * ((k + 2 : ℕ) : ℝ))) 0 :=
-      ⟨by have := hs.1; push_cast at this ⊢; linarith, hs.2⟩
-    have hc := hn.2.2.2.1 s hs' z
-    have hsq : Real.sqrt (Tensor0SBundle.normSq0S (h k n s) z 4 (metricRm04At (h k n s) z)) ≤
-        |K| := by
-      rw [← Real.sqrt_sq_eq_abs]
-      exact Real.sqrt_le_sqrt hc
-    exact (le_abs_self _).trans ((scalar_abs_le_rm (h k n s) z).trans
-      (mul_le_mul_of_nonneg_left hsq (by positivity)))
+    as_aux_lemma =>
+      intro k
+      filter_upwards [hsurv k] with n hn s hs z
+      have hs' : s ∈ Icc (-(2 * ((k + 2 : ℕ) : ℝ))) 0 :=
+        ⟨by have := hs.1; push_cast at this ⊢; linarith only [this, (Nat.cast_nonneg k : (0 : ℝ) ≤ (k : ℝ))], hs.2⟩
+      have hc := hn.2.2.2.1 s hs' z
+      have hsq : Real.sqrt (Tensor0SBundle.normSq0S (h k n s) z 4 (metricRm04At (h k n s) z)) ≤
+          |K| := by
+        rw [← Real.sqrt_sq_eq_abs]
+        exact Real.sqrt_le_sqrt hc
+      exact (le_abs_self _).trans ((scalar_abs_le_rm (h k n s) z).trans
+        (mul_le_mul_of_nonneg_left hsq (by positivity)))
   have hbound := metricScalarAt_le_of_local_flow_limit_O9 hf hV hψ hconv hscalW hconn
   -- time-zero volume growth of the limit, from the volume test
   have hsource : ∀ s : ℝ, 0 < s → ∀ᶠ k : ℕ in atTop,

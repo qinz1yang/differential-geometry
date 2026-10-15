@@ -153,6 +153,25 @@ theorem summable_homModeCoeff (hT : 0 ≤ T)
       (sq_nonneg _)
   · exact weighted_homModeCoeff_le (I := I) (M := M) (a := a) (T := T) hT u₀ i
 
+private theorem weighted_homDerivModeCoeff_scalar_le (lam a T c x : ℝ)
+    (hlam : 0 ≤ lam) (hx : 0 ≤ x) (hmode : x ≤ T * c ^ 2) :
+    (1 + lam) ^ a * (lam ^ 2 * x) ≤
+      T * ((1 + lam) ^ (a + 2) * c ^ 2) := by
+  have hbase : 0 < 1 + lam := by linarith
+  have hweight : (1 + lam) ^ a * (1 + lam) ^ (2 : ℕ) =
+      (1 + lam) ^ (a + 2) := by
+    rw [← Real.rpow_natCast (1 + lam) 2, ← Real.rpow_add hbase]
+    norm_num
+  have hsq : lam ^ 2 ≤ (1 + lam) ^ 2 := by nlinarith
+  calc (1 + lam) ^ a * (lam ^ 2 * x)
+      ≤ (1 + lam) ^ a * ((1 + lam) ^ (2 : ℕ) * (T * c ^ 2)) :=
+        mul_le_mul_of_nonneg_left
+          ((mul_le_mul_of_nonneg_right hsq hx).trans
+            (mul_le_mul_of_nonneg_left hmode (sq_nonneg _)))
+          (Real.rpow_nonneg hbase.le _)
+    _ = T * (((1 + lam) ^ a * (1 + lam) ^ (2 : ℕ)) * c ^ 2) := by ring
+    _ = T * ((1 + lam) ^ (a + 2) * c ^ 2) := by rw [hweight]
+
 omit [NeZero (Module.finrank ℝ E)] in
 theorem weighted_homDerivModeCoeff_le (hT : 0 ≤ T)
     (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
@@ -160,52 +179,16 @@ theorem weighted_homDerivModeCoeff_le (hT : 0 ≤ T)
     tensorSobolevWeight (I := I) (M := M) i a *
         ‖homDerivModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i‖ ^ 2 ≤
       T * (tensorSobolevWeight (I := I) (M := M) i (a + 2) * (u₀.coeff i) ^ 2) := by
-  set lam := TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
-  have hlam_nn : 0 ≤ lam := tensor_lambda_nonneg (I := I) (M := M) i
-  have hbase_pos : (0 : ℝ) < 1 + lam := by linarith
-  have hw_nonneg : 0 ≤ tensorSobolevWeight (I := I) (M := M) i a :=
-    tensorSobolevWeight_nonneg (I := I) (M := M) i a
-  have hderiv_eq :=
-    homDerivModeCoeff_eq_smul (I := I) (M := M) (a := a) (T := T) u₀ i
   have hnorm : ‖homDerivModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i‖ ^ 2 =
-      lam ^ 2 *
+      (TensorEigenIdx.lambda (I := I) (M := M) i) ^ 2 *
         ‖homModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i‖ ^ 2 := by
-    rw [hderiv_eq, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, neg_pow,
+    rw [homDerivModeCoeff_eq_smul (I := I) (M := M) (a := a) (T := T) u₀ i,
+      norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, neg_pow,
       neg_one_sq, one_mul]
-  have hmode :=
-    norm_homModeCoeff_sq_le (I := I) (M := M) (a := a) (T := T) hT u₀ i
-  have hweight : tensorSobolevWeight (I := I) (M := M) i a * (1 + lam) ^ 2 =
-      tensorSobolevWeight (I := I) (M := M) i (a + 2) := by
-    have hexpand : tensorSobolevWeight (I := I) (M := M) i (a + 2) =
-        (1 + lam) ^ (a + 2 : ℝ) := by rw [tensorSobolevWeight, hlam_def]
-    have hbase : tensorSobolevWeight (I := I) (M := M) i a =
-        (1 + lam) ^ (a : ℝ) := by rw [tensorSobolevWeight, hlam_def]
-    rw [hexpand, hbase, ← Real.rpow_natCast (1 + lam) 2,
-      ← Real.rpow_add hbase_pos]
-    norm_num
-  have hlam_sq_le : lam ^ 2 ≤ (1 + lam) ^ 2 := by nlinarith
-  calc tensorSobolevWeight (I := I) (M := M) i a *
-          ‖homDerivModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i‖ ^ 2
-      = tensorSobolevWeight (I := I) (M := M) i a *
-          (lam ^ 2 *
-            ‖homModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i‖ ^ 2) := by
-        rw [hnorm]
-    _ ≤ tensorSobolevWeight (I := I) (M := M) i a *
-          ((1 + lam) ^ 2 * (T * (u₀.coeff i) ^ 2)) := by
-        refine mul_le_mul_of_nonneg_left ?_ hw_nonneg
-        have hmode_nn : 0 ≤ ‖homModeCoeff (I := I) (M := M)
-            (a := a) (T := T) u₀ i‖ ^ 2 := sq_nonneg _
-        have hT_c_nn : 0 ≤ T * (u₀.coeff i) ^ 2 :=
-          mul_nonneg hT (sq_nonneg _)
-        calc lam ^ 2 *
-                ‖homModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i‖ ^ 2
-            ≤ (1 + lam) ^ 2 *
-                ‖homModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i‖ ^ 2 :=
-              mul_le_mul_of_nonneg_right hlam_sq_le hmode_nn
-          _ ≤ (1 + lam) ^ 2 * (T * (u₀.coeff i) ^ 2) :=
-              mul_le_mul_of_nonneg_left hmode (sq_nonneg _)
-    _ = T * (tensorSobolevWeight (I := I) (M := M) i (a + 2) * (u₀.coeff i) ^ 2) := by
-        rw [← hweight]; ring
+  rw [hnorm, tensorSobolevWeight, tensorSobolevWeight]
+  exact weighted_homDerivModeCoeff_scalar_le _ _ _ _ _
+    (tensor_lambda_nonneg (I := I) (M := M) i) (sq_nonneg _)
+    (norm_homModeCoeff_sq_le (I := I) (M := M) (a := a) (T := T) hT u₀ i)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem summable_homDerivModeCoeff (hT : 0 ≤ T)

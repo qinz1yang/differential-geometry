@@ -629,11 +629,11 @@ theorem exists_radial_subset {y : ℂ} (hy : y ∈ ospSlab) :
   have hU2 := hy.2.1
   have hF := hy.2.2
   rw [ospU_eq] at hU0 hU2
-  have hr1 : 1 ≤ ‖y‖ := by nlinarith [norm_nonneg y]
-  have hr0 : 0 < ‖y‖ := by linarith
+  have hr1 : 1 ≤ ‖y‖ := by nlinarith only [hU0, norm_nonneg y]
+  have hr0 : 0 < ‖y‖ := lt_of_lt_of_le zero_lt_one hr1
   have hr3 : ‖y‖ ≤ Real.sqrt 3 := by
     rw [← Real.sqrt_sq (norm_nonneg y)]
-    exact Real.sqrt_le_sqrt (by linarith)
+    exact Real.sqrt_le_sqrt (by linarith only [hU2])
   have hF1 : ospF ((1 : ℝ) • y) = ospF y := by rw [one_smul]
   have hq : ∀ c : ℝ, ospF (c • y) = ospF y + (2 * ‖y‖ ^ 2 - 14 / 5 * y.im) * (c - 1) +
       ‖y‖ ^ 2 * (c - 1) ^ 2 := by
@@ -642,25 +642,25 @@ theorem exists_radial_subset {y : ℂ} (hy : y ∈ ospSlab) :
     ring
   have hseg : ∀ a b : ℝ, 0 < a → (∀ c ∈ Icc a b, 1 ≤ c * ‖y‖ ∧ c * ‖y‖ ≤ Real.sqrt 3) →
       (∀ c ∈ Icc a b, 0 ≤ ospF (c • y)) → (fun c : ℝ => c • y) '' Icc a b ⊆ ospSlab := by
-    rintro a b - hab hFc w ⟨c, hc, rfl⟩
+    rintro a b ha hab hFc w ⟨c, hc, rfl⟩
     obtain ⟨h1, h2⟩ := hab c hc
     have hn : ‖c • y‖ = c * ‖y‖ := by
-      rw [norm_smul, Real.norm_of_nonneg (by nlinarith [hr0])]
+      rw [norm_smul, Real.norm_of_nonneg (le_trans ha.le hc.1)]
     refine ⟨?_, ?_, hFc c hc⟩ <;> rw [ospU_eq, hn]
-    · nlinarith
-    · have := mul_le_mul h2 h2 (by linarith) (Real.sqrt_nonneg 3)
-      nlinarith [sqrt_three_sq]
+    · nlinarith only [h1]
+    · have hsq := mul_le_mul h2 h2 (le_trans zero_le_one h1) (Real.sqrt_nonneg 3)
+      nlinarith only [hsq, sqrt_three_sq]
   by_cases hd : 0 ≤ 2 * ‖y‖ ^ 2 - 14 / 5 * y.im
   · refine ⟨(fun c : ℝ => c • y) '' Icc 1 (Real.sqrt 3 / ‖y‖), ?_, ⟨1, ⟨le_rfl, ?_⟩, one_smul _ _⟩,
       ⟨(Real.sqrt 3 / ‖y‖) • y, ⟨_, ⟨?_, le_rfl⟩, rfl⟩, Or.inl (Or.inr ?_)⟩,
       isPreconnected_Icc.image _ (by fun_prop)⟩
     · refine hseg _ _ one_pos (fun c hc => ⟨?_, ?_⟩) (fun c hc => ?_)
-      · nlinarith [hc.1]
-      · have := (le_div_iff₀ hr0).mp hc.2
-        linarith
+      · exact le_trans hr1 (by
+          simpa only [one_mul] using mul_le_mul_of_nonneg_right hc.1 (norm_nonneg y))
+      · exact (le_div_iff₀ hr0).mp hc.2
       · rw [hq]
-        have := hc.1
-        nlinarith [sq_nonneg (c - 1)]
+        exact add_nonneg (add_nonneg hF (mul_nonneg hd (sub_nonneg.mpr hc.1)))
+          (mul_nonneg (sq_nonneg _) (sq_nonneg _))
     · rw [le_div_iff₀ hr0, one_mul]
       exact hr3
     · rw [le_div_iff₀ hr0, one_mul]
@@ -672,12 +672,13 @@ theorem exists_radial_subset {y : ℂ} (hy : y ∈ ospSlab) :
       ⟨(1 / ‖y‖) • y, ⟨_, ⟨le_rfl, ?_⟩, rfl⟩, Or.inl (Or.inl ?_)⟩,
       isPreconnected_Icc.image _ (by fun_prop)⟩
     · refine hseg _ _ (by positivity) (fun c hc => ⟨?_, ?_⟩) (fun c hc => ?_)
-      · have := (div_le_iff₀ hr0).mp hc.1
-        linarith
-      · nlinarith [hc.2]
+      · simpa only [one_mul] using (div_le_iff₀ hr0).mp hc.1
+      · exact le_trans (by
+          simpa only [one_mul] using mul_le_mul_of_nonneg_right hc.2 (norm_nonneg y)) hr3
       · rw [hq]
-        have := hc.2
-        nlinarith [sq_nonneg (c - 1)]
+        exact add_nonneg
+          (add_nonneg hF (mul_nonneg_of_nonpos_of_nonpos hd'.le (sub_nonpos.mpr hc.2)))
+          (mul_nonneg (sq_nonneg _) (sq_nonneg _))
     · rw [div_le_iff₀ hr0, one_mul]
       exact hr1
     · rw [div_le_iff₀ hr0, one_mul]

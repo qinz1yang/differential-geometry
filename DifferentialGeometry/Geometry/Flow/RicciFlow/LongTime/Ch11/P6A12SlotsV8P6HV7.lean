@@ -1538,11 +1538,12 @@ theorem a12EnhancedFull_of_slots_v8_P6HV7 (P : OrientedThreeStage.{u}) (g : P.Me
   refine ⟨Cbirth, hCb, fun C => ?_⟩
   obtain ⟨Rmod, mmod, εX, hεX, hslot⟩ := hG3 C
   refine ⟨Rmod, mmod, εX, hεX, fun hX hCE => ?_⟩
-  intro hkerJx hkerJ hkerFx hkerF8 εP6 hεP6 Csel T₀sel Qtsel hmono Cgsel hCg4 hgapJ hgapJ8 hgapJF
-      hgapJF8 hinit hrecT hstaySlot hdistLA hS14
-  exact GC.LongTime.Ch11.a12EnhancedFull_of_v8_collar_contracts_P6HV7 P g Rmod mmod (hslot hX hCE)
-    (hP6bTwoLevelTimeCollar_of_slots_v7_P6HV7 P g hkerJx hkerJ hkerFx hkerF8 εP6 hεP6 Csel T₀sel
-        Qtsel hmono Cgsel hCg4 hgapJ hgapJ8 hgapJF hgapJF8 hinit hrecT hstaySlot hdistLA hS14)
+  exact fun hkerJx hkerJ hkerFx hkerF8 εP6 hεP6 Csel T₀sel Qtsel hmono Cgsel hCg4 hgapJ hgapJ8
+      hgapJF hgapJF8 hinit hrecT hstaySlot hdistLA hS14 =>
+    GC.LongTime.Ch11.a12EnhancedFull_of_v8_collar_contracts_P6HV7.{u} P g Rmod mmod
+      (hslot hX hCE)
+      (hP6bTwoLevelTimeCollar_of_slots_v7_P6HV7.{u} P g hkerJx hkerJ hkerFx hkerF8 εP6 hεP6 Csel
+        T₀sel Qtsel hmono Cgsel hCg4 hgapJ hgapJ8 hgapJF hgapJF8 hinit hrecT hstaySlot hdistLA hS14)
 
 /-- **§2.3 验收形 consumer**：hspine ⇐ X ∧ CE（G3，PB 由 v8 provider 付）与 collar 合同 `hp`
 喂 collar 版 v8 顶层。 -/

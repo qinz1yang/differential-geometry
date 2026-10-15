@@ -154,12 +154,12 @@ theorem edgeRowSlab_disk_bundle_of_estimates
     intro x ht hhv
     have ht' : |(x : ℝ × S).1| ≤ 41 / 10 * Δ := by
       change |(x : ℝ × S).1| ≤ 4 * Δ + Δ / 100 at ht
-      linarith
+      linarith only [ht, hΔ]
     have hh' : h (x : ℝ × S).2 ≤ 41 / 10 := by
       change Δ * h (x : ℝ × S).2 ≤ 4 * Δ + Δ / 100 at hhv
       by_contra hcon
       push Not at hcon
-      nlinarith
+      nlinarith only [hΔ, hhv, hcon]
     exact edgeCylinder_row_of_productChart hrne Θ jN G κ hpull V x (hΘV x) (hhx x) (hfj x)
       (hHj x) (h3 x x.2 ht' hh')
   -- the pair vectors
@@ -197,17 +197,17 @@ theorem edgeRowSlab_disk_bundle_of_estimates
     intro x ht hhv
     have ht' : |(x : ℝ × S).1| ≤ 41 / 10 * Δ := by
       change |(x : ℝ × S).1| ≤ 4 * Δ + Δ / 100 at ht
-      linarith
+      linarith only [ht, hΔ]
     change |Δ * h (x : ℝ × S).2 - 4 * Δ| ≤ Δ / 100 at hhv
     have hhv' := abs_le.mp hhv
     have hlo : 39 / 10 ≤ h (x : ℝ × S).2 := by
       by_contra hcon
       push Not at hcon
-      nlinarith [hhv'.1]
+      nlinarith only [hΔ, hhv'.1, hcon]
     have hhi : h (x : ℝ × S).2 ≤ 41 / 10 := by
       by_contra hcon
       push Not at hcon
-      nlinarith [hhv'.2]
+      nlinarith only [hΔ, hhv'.2, hcon]
     have hx9 : dist (x : ℝ × S).2 z₀ < 9 := x.2.2
     obtain ⟨Y, hY1, hY2⟩ := hdir _ hx9 hlo hhi
     have hGNx : ∀ (a : ℝ) (Y : E2), mvfderiv 𝓘(ℝ, E3) GN (Θ x)
@@ -216,7 +216,7 @@ theorem edgeRowSlab_disk_bundle_of_estimates
       intro a Y
       exact hGN _ hx9 hlo hhi (x : ℝ × S).1 a Y
     exact edgeCylinder_vectors_of_productChart hrne Θ jN G κ hpull V x (hΘV x) (hhx x) (hfj x)
-      (hHj x) (h3 x x.2 ht' (by linarith)) hc0 hc (h4' x x.2 ht' hlo hhi) hGNx hY1 hY2
+      (hHj x) (h3 x x.2 ht' hhi) hc0 hc (h4' x x.2 ht' hlo hhi) hGNx hY1 hY2
   -- the compact model window
   set Qc : Set (edgeModelCylinder z₀ Δ) :=
     Subtype.val ⁻¹' (Icc (-(Δ / 100)) (Δ / 100) ×ˢ {s : S | dist s z₀ < 9 ∧ h s ≤ 401 / 100})
@@ -224,7 +224,7 @@ theorem edgeRowSlab_disk_bundle_of_estimates
   have hQsub : Icc (-(Δ / 100)) (Δ / 100) ×ˢ {s : S | dist s z₀ < 9 ∧ h s ≤ 401 / 100} ⊆
       (edgeModelCylinder z₀ Δ : Set (ℝ × S)) := by
     rintro ⟨t, s⟩ ⟨ht, hs⟩
-    refine ⟨⟨by linarith [ht.1], by linarith [ht.2]⟩, hs.1⟩
+    refine ⟨⟨by linarith only [ht.1, hΔ], by linarith only [ht.2, hΔ]⟩, hs.1⟩
   have hQc : IsCompact Qc := by
     rw [hQcdef, Subtype.isCompact_iff]
     convert hQ using 1
@@ -243,7 +243,7 @@ theorem edgeRowSlab_disk_bundle_of_estimates
     refine ⟨abs_le.mp ht, x.2.2, ?_⟩
     by_contra hcon
     push Not at hcon
-    nlinarith
+    nlinarith only [hΔ, hhv, hcon]
   exact edgeSourceSlab_disk_bundle_of_model hW hW9 hh h4 hb hrange hΔ hr Θ jN O hU hf hH
     (fun x => hval x x.2) hrow hpair hQc hQw henc hprop ha₀ h0 hb₀
 

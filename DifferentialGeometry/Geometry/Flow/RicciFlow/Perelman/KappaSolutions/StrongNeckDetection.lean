@@ -189,16 +189,11 @@ private theorem cylindricalComparison_witness
     change Phi.map i (e (yStar, 0)) = _
     rw [hmarked]
     exact Phi.basepoint_map i
-  let jet : ℕ → ℝ → Tensor0SField (I := SpatialNeckCylinderModel) (M := U) (n := ∞) 2 :=
-    fun b s => cylindricalJet (L := L) e U (C.jet b s)
+  let jet := fun (b : ℕ) (s : ℝ) => cylindricalJet (L := L) e U (C.jet b s)
   have hjet (b : ℕ) (s : ℝ) (x : U) (v : Fin 2 → TangentSpace SpatialNeckCylinderModel x) :
       jet b s x v = C.jet b s (e x)
         (fun j => mfderiv SpatialNeckCylinderModel I3 e (x : SpatialNeckCylinder) (v j)) :=
     cylindricalJet_apply (L := L) e U (C.jet b s) x v
-  have hreference (s : ℝ) (hs : s ≤ 0) :
-      strongNeckBackgroundMetric epsilon s =
-        (DifferentialGeometry.Diffeomorph.pullbackMetricCross (L.S.base.metric s) e).restrictOpen U := by
-    rw [strongNeckBackgroundMetric_of_nonpos epsilon s hs, hmetric s hs]
   let W : StrongNeckWitness (X.term (phi i)).S yStar (X.term (phi i)).basepoint 0 epsilon := {
     dimension_three := by simp [ThreeSpace]
     isSolution := (X.term (phi i)).isSolution
@@ -215,7 +210,8 @@ private theorem cylindricalComparison_witness
     jet_zero := by
       intro s hs x v
       exact cylindricalComparison_jet_zero C e (hscalar (phi i)) hQ f hf
-        s x v (hpoint x) (hfmap x) (hd x) (hreference s hs.2)
+        s x v (hpoint x) (hfmap x) (hd x) (by
+          rw [strongNeckBackgroundMetric_of_nonpos epsilon s hs.2, hmetric s hs.2])
     jet_succ := by
       intro b s hs x v
       have ht := metricComparison_hasDerivWithinAt (X.term (phi i)).S
@@ -224,9 +220,9 @@ private theorem cylindricalComparison_witness
         (fun j => mfderiv SpatialNeckCylinderModel I3 e (x : SpatialNeckCylinder) (v j))
       simpa only [hjet] using ht
     closeness := by
-      refine ⟨epsilon / 2, by positivity, by linarith, ?_⟩
+      refine ⟨epsilon / 2, by positivity, by linarith only [hepsilon], ?_⟩
       intro a b hab s hs x _hx
-      rw [hreference s hs.2]
+      rw [strongNeckBackgroundMetric_of_nonpos epsilon s hs.2, ← hmetric s hs.2]
       exact (cylindricalJet_norm (L := L) e U (C.jet b s)
         (L.S.base.metric s) (L.S.base.metric s) a x).le.trans
           (C.close a b hab s hs (e x) (hpoint x)) }

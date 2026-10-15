@@ -41,12 +41,12 @@ theorem exists_uniform_compact_cap_flows :
   let B := fun N => endpointMixedCurvatureBound 3 N τ K A
   refine ⟨τ, hτ, B, (fun N => endpointMixedCurvatureBound_nonneg _ N _ _ _), ?_⟩
   intro north R hR
-  let g₀ := compactDoubleMetric north R hR
+  let g₀ : SmoothRiemannianMetric (𝓡 3) S3 := compactDoubleMetric north R hR
   have hi (x : S3) : Real.sqrt (normSq0S g₀ x 4 (metricRm04 g₀ x)) ≤ A 0 := hA north R hR 0 x
   obtain ⟨T, hT, ⟨P⟩⟩ := exists_compact_flow_beyond_control_time g₀ (by simp) (A 0) hi
   have hτT : τ < T := by simpa only [finrank_euclideanSpace, Fintype.card_fin] using hT
   let D := RealTimeInterval.closed 0 τ hτ.le
-  let S := P.S.timeRestrict D
+  let S : SolutionOn (I := 𝓡 3) (M := S3) D := P.S.timeRestrict D
   have hsub : Icc 0 τ ⊆ Ico 0 T := fun t ht => ⟨ht.1, ht.2.trans_lt hτT⟩
   have hS : IsSolutionOn S := isSolutionOn_timeRestrict P.isSolution hsub
     (fun t ht => ⟨ht.1, ht.2.trans hτT⟩)
@@ -66,26 +66,26 @@ theorem exists_uniform_compact_cap_flows :
     exact curvature_bound_from_initial_compact τ hτ.le (A 0) (by simp only [τ, finrank_euclideanSpace,
       Fintype.card_fin, le_refl]) _ P.S P.isSolution hsub
       (fun t ht => ⟨ht.1, ht.2.trans hτT⟩)
-      (fun x₀ i j => (P.joint x₀ i j).mono (prod_mono hsub subset_rfl)) hinitial
+      hg hinitial
+  have hinit (j : ℕ) (y : S3) :
+      Real.sqrt (nablaKRm04NormSqIntrinsic S j 0 y) ≤ A j := by
+    unfold nablaKRm04NormSqIntrinsic
+    rw [nablaKRm_eq_iterCov]
+    change Real.sqrt (normSq0S (S.base.metric 0) y (4 + j)
+      (iterCov (S.base.metric 0) 4 (metricRm04 (S.base.metric 0)) j y)) ≤ A j
+    rw [hstart]
+    exact hA north R hR j y
+  have hdense : D.carrier ⊆ closure D.regular := by
+    change Icc 0 τ ⊆ closure (Ioo 0 τ)
+    rw [closure_Ioo hτ.ne]
   refine ⟨S, hS, hstart, (fun _ _ => ⟨by infer_instance⟩), hg, ?_, ?_⟩
   · intro t ht x v w
     exact P.pde t (hsub ht) x v w
   · intro N a b hab t ht x
-    have hinit (j : ℕ) (_hj : j ≤ 3 * N) (y : S3) :
-        Real.sqrt (nablaKRm04NormSqIntrinsic S j 0 y) ≤ A j := by
-      unfold nablaKRm04NormSqIntrinsic
-      rw [nablaKRm_eq_iterCov]
-      change Real.sqrt (normSq0S (S.base.metric 0) y (4 + j)
-        (iterCov (S.base.metric 0) 4 (metricRm04 (S.base.metric 0)) j y)) ≤ A j
-      rw [hstart]
-      exact hA north R hR j y
-    have hdense : D.carrier ⊆ closure D.regular := by
-      change Icc 0 τ ⊆ closure (Ioo 0 τ)
-      rw [closure_Ioo hτ.ne]
     have hh := curvature_endpoint_mixed_bound τ hτ.le N K A D S hS (uniqueDiffOn_Icc hτ)
-      hg hdense (Or.inr (inferInstance : CompactSpace S3)) subset_rfl subset_rfl hcurv hinit
+      hg hdense (Or.inr (inferInstance : CompactSpace S3)) subset_rfl subset_rfl hcurv
+      (fun j _ y => hinit j y)
       a b hab t ht x
     simp only [finrank_euclideanSpace, Fintype.card_fin] at hh
-    convert hh using 1
-    all_goals rfl
+    exact hh
 end DifferentialGeometry.PDE.RicciFlow

@@ -126,9 +126,11 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_WA4
               ∀ z ∈ Metric.ball (0 : ℂ) 1, Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) Q z)) →
             range ((⟨Subtype.val, continuous_subtype_val⟩ :
               C(U, (postStage F.observation s).Carrier)).comp q) ⊆ K₀) :
-    hasAttainedExteriorAreaObstructionAfter F (L.decomposition j C) :=
-  hasAttainedExteriorAreaObstructionAfter_of_routeW_WA3 K hK δ H hdec L j hj C hbarW
-    (fun M => ht_left_at_event_IM6 M (hpkt M))
+    hasAttainedExteriorAreaObstructionAfter F (L.decomposition j C) := by
+  refine hasAttainedExteriorAreaObstructionAfter_of_routeW_WA3
+    (P := P) (g := g) (F := F) (slices := slices) K hK δ H hdec L j hj C hbarW ?_
+  intro M
+  exact ht_left_at_event_IM6 M (hpkt M)
 
 /-- consumer：G4 主定理供给 `hasLateSequenceTests_of_thick_thin_and_obstruction` 证明体里
 `hasExteriorAreaObstructionAfter_of_producers` 那一格的 Prop（`.toObstruction`）。 -/

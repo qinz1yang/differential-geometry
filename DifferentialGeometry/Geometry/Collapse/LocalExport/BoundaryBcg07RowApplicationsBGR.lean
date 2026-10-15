@@ -104,8 +104,9 @@ theorem bcg07_row_of_A4_BGR
               Bs.source st)) : Set (Bs.base st)))) := by
   obtain ⟨C⟩ := h
   obtain ⟨Bs, WF⟩ := hA4 C
-  exact ⟨C, Bs, WF, C.bcg07_row_BGR h3βc hβ2 hγ hγ34 hc hC hεr he hrd hrd4 hrdc hprem hθ WF,
-    C.bcg07_row_extras_BGR hεr hrd hrd4 hrdc hprem hθ WF⟩
+  refine ⟨C, Bs, WF, ?_, ?_⟩
+  · exact C.bcg07_row_BGR h3βc hβ2 hγ hγ34 hc hC hεr he hrd hrd4 hrdc hprem hθ WF
+  · exact C.bcg07_row_extras_BGR hεr hrd hrd4 hrdc hprem hθ WF
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 

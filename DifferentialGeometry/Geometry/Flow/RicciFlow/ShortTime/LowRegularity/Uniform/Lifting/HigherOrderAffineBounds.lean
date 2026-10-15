@@ -174,7 +174,7 @@ theorem exists_uniform_higher_order_affine_bounds_at_background
       intervalIntegral.integral_nonneg ht.2 (fun s _ => hEE5nn N s)
     have hfin := hE5 N
     rw [← hTint] at hfin
-    linarith
+    linarith only [hsplit, hrest, hfin]
   have hRpos : 0 < lowRegularityStateRadius K.top K.slope K.outer K.realize :=
     lowRegularityStateRadius_pos K.top_nonneg K.slope_nonneg K.outer_pos K.realize_pos
   let hrealR := lowRegularityMetricRealization (I := I) (M := M) g
@@ -243,12 +243,13 @@ theorem exists_uniform_higher_order_affine_bounds_at_background
     have hq0 : 0 ≤ q := Real.sqrt_nonneg _
     have hq2 : q ^ 2 = E5 := Real.sq_sqrt hE5nn
     have hqbound : (1 + q) ^ 2 ≤ 2 * (1 + E5) := by
-      nlinarith [sq_nonneg (q - 1)]
+      nlinarith only [hq2, sq_nonneg (q - 1)]
     have hβ : β ^ 2 ≤ Cmid + Crid * (1 + E5) := by
       have hy : (B * (1 + q)) ^ 2 ≤ B ^ 2 * (2 * (1 + E5)) := by
-        nlinarith [mul_le_mul_of_nonneg_left hqbound (sq_nonneg B)]
+        simpa only [mul_pow] using
+          mul_le_mul_of_nonneg_left hqbound (sq_nonneg B)
       dsimp only [β, Cmid, Crid]
-      nlinarith [sq_nonneg (A - B * (1 + q))]
+      nlinarith only [hy, sq_nonneg (A - B * (1 + q))]
     have hladder :
         Real.sqrt (∑ i ∈ F,
           tensorSobolevWeight (I := I) (M := M) i ((5 + (k : ℝ)) - 1) *
@@ -284,7 +285,7 @@ theorem exists_uniform_higher_order_affine_bounds_at_background
     dsimp only [E5] at hβmul
     unfold galerkinEnergy at hβmul ⊢
     norm_num only [div_one] at hres
-    exact hres.trans (by linarith)
+    exact hres.trans (by linarith only [hβmul])
   have hinit : ∀ N, galerkinEnergy (I := I) (M := M)
       (eigenIdxFinset (I := I) (M := M) g N) (U N) (5 + (k : ℝ)) 0 ≤ 0 := by
     intro N
@@ -307,7 +308,7 @@ theorem exists_uniform_higher_order_affine_bounds_at_background
     (T := T) (σ := 5 + (k : ℝ)) (ρ := 5) (Cδ := 2 * α + 1)
     (Cmid := Cmid) (seed := 2 * Cseed (5 + k)) (B0 := 0) (c₀ := 0)
     (Crid := Crid) (B := Φ5) (P := P5)
-    (by dsimp only [α] at habs ⊢; nlinarith) hCmid
+    (by dsimp only [α] at habs ⊢; linarith only [habs]) hCmid
     (mul_nonneg (by norm_num) (hCseed (5 + k))) le_rfl hCrid
     hP50 hP5nn hP5cont hP5deriv hP5bd
     (by simpa only [U] using hUcont) (by simpa only [U] using hUderiv)

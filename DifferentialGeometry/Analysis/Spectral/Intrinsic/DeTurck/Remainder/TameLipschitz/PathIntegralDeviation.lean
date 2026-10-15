@@ -166,13 +166,12 @@ theorem deTurckPhiTotPathIntegral_deviation_fibreWeighted_jetL2_ballUniform
       (I := I) (M := M) g₀ a ha_super hR hδ₀
   set dim : ℝ := (Module.finrank ℝ E : ℝ) with hdim_def
   have hdim_nn : (0 : ℝ) ≤ dim := Nat.cast_nonneg _
-  have h1δ₀ : (0 : ℝ) < 1 - δ₀ := by linarith
+  have h1δ₀ : (0 : ℝ) < 1 - δ₀ := sub_pos.mpr hδ₀
   set Sco : ℝ := 8 * CTH 0 + 8 * CR 0 with hSco_def
   have hSco_nn : 0 ≤ Sco := by
-    have := hCTH_nn 0
-    have := hCR_nn 0
     rw [hSco_def]
-    linarith
+    exact add_nonneg (mul_nonneg (by norm_num) (hCTH_nn 0))
+      (mul_nonneg (by norm_num) (hCR_nn 0))
   set Γsq : ℝ := 8 * (∑ i ∈ Finset.range (a + 1), DTH i)
     + 8 * (∑ i ∈ Finset.range (a + 1), DR i) with hΓsq_def
   have hΓsq_nn : 0 ≤ Γsq := by
@@ -181,7 +180,7 @@ theorem deTurckPhiTotPathIntegral_deviation_fibreWeighted_jetL2_ballUniform
     have h2 : 0 ≤ ∑ i ∈ Finset.range (a + 1), DR i :=
       Finset.sum_nonneg fun i _ => hDR_nn i
     rw [hΓsq_def]
-    linarith
+    exact add_nonneg (mul_nonneg (by norm_num) h1) (mul_nonneg (by norm_num) h2)
   refine ⟨Real.sqrt Sco * (dim / (1 - δ₀)), Real.sqrt Γsq,
     mul_nonneg (Real.sqrt_nonneg _) (div_nonneg hdim_nn (le_of_lt h1δ₀)),
     Real.sqrt_nonneg _, ?_⟩
@@ -332,7 +331,7 @@ theorem deTurckPhiTotPathIntegral_deviation_fibreWeighted_jetL2_ballUniform
         rw [Tensor0SBundle.TensorRSSpace.toModel_sub])]
     rw [intervalIntegral.integral_sub hint intervalIntegrable_const,
       intervalIntegral.integral_const]
-    norm_num
+    simp only [sub_zero, one_smul]
   refine ⟨?_, ?_⟩
   · intro x
     rw [heq, hPdev_def]
@@ -351,14 +350,14 @@ theorem deTurckPhiTotPathIntegral_deviation_fibreWeighted_jetL2_ballUniform
           CTH 0 * riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
             ((inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁).toSection x) := by
         have h := hCTH g₁ 0 x
-        simpa using h
+        simpa only [Nat.zero_add, Nat.add_zero, Finset.sum_range_one, iteratedCovGrad_zero] using h
       have hR0 : riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
           ((ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
             - ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀).toSection x) ≤
           CR 0 * riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
             ((inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁).toSection x) := by
         have h := hCR g₁ 0 x
-        simpa using h
+        simpa only [Nat.zero_add, Nat.add_zero, Finset.sum_range_one, iteratedCovGrad_zero] using h
       have hdev := deTurckMetricPrincipalDefectTotal_deviation_riemannianFiberNormSq_le
         (I := I) (M := M) g₀ g₁ (CTH 0) (CR 0) x hTH0 hR0
       have hslot := metricPerturbationPath_inverseMetricDifferenceSlotCoefficient_riemannianFiberNormSq_le
@@ -459,7 +458,7 @@ theorem deTurckPhiTotPathIntegral_deviation_fibreWeighted_jetL2_ballUniform
             (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)) s hs)
       rw [hAeq, hATeq] at hAB
       rw [hΓsq_def]
-      linarith
+      linarith only [hs1, hAB, hCC, hDTHsum, hDRsum]
     exact pathIntegralCoeffField_jetL2_tower_le (I := I) g₀ 4 a Ψdev hSI hSopen hjdev
       hjet
 

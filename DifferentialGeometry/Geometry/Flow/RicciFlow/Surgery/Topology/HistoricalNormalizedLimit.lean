@@ -178,11 +178,11 @@ theorem exists_normalized_nonnegative_parabolic_historical_footprint_flow_limit
       (fun n => hbase (rho n)) (fun n => (L (rho n)).base.metric 0) (g 0)
       (gQ.restrictOpen V) (fun n => hLmetric (rho n) 0) ?_
     · intro n
-      rcases hstat n with ⟨_, _, _, _, _, _, _, _, hzero, _, _, _⟩
-      exact hzero
+      exact (hstat n).2.2.2.2.2.2.2.2.1
     · intro K hK m ε hε
       obtain ⟨N0, hN0⟩ := hconv K hK m ε hε
-      exact ⟨N0, fun n hn => hN0 n hn 0 ⟨by linarith, le_rfl⟩⟩
+      exact ⟨N0, fun n hn => hN0 n hn 0
+        ⟨neg_nonpos.mpr (div_nonneg hθ.le (by norm_num)), le_rfl⟩⟩
   exact ⟨B, hB, hjets, phi, hphi, Q, top, charts, hman, hT2, hSecond,
     gQ, V, q0, Φ, G0, hVcompact, hqV, hsource, hbase, hcapture, himage,
     hmetric0, hconv0, L, hL, hLmetric, hLzero, rho, hrho, g, hg0, hflow,

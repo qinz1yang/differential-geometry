@@ -209,16 +209,19 @@ theorem bsa06_row_eventually_strict_BDRY4 :
   refine ⟨ρ, ?_, hcol⟩
   have hS : 1 < 2 * (1 + 2 / Λ) ^ 3 := by
     have h1 : 1 ≤ 1 + 2 / Λ := le_add_of_nonneg_right (by positivity)
-    nlinarith [one_le_pow₀ (n := 3) h1]
-  have hw'c : w / (2 * (1 + 2 / Λ) ^ 3) < euclideanThreeUnitBallVolume := by
-    have hlt : w / (2 * (1 + 2 / Λ) ^ 3) < w := div_lt_self hw hS
-    linarith [euclideanThreeUnitBallVolume_pos]
+    exact lt_of_lt_of_le (by norm_num : (1 : ℝ) < 2)
+      (by simpa only [mul_one] using
+        mul_le_mul_of_nonneg_left (one_le_pow₀ (n := 3) h1) (by norm_num : (0 : ℝ) ≤ 2))
+  have hw'c : w / (2 * (1 + 2 / Λ) ^ 3) < euclideanThreeUnitBallVolume :=
+    (div_lt_self hw hS).trans
+      (hwc.trans (div_lt_self euclideanThreeUnitBallVolume_pos (by norm_num : (1 : ℝ) < 4)))
   filter_upwards [hev, eventually_boundaryCounterexampleRatio_tail hδ₀ hΛ hw] with n hn htail
   obtain ⟨hsm, hpos, hbd, hlip⟩ := hn
   obtain ⟨h3, -, hnw, hδ0, hδn, -⟩ := htail
-  exact ⟨hpos, hsm, hbd, hlip, hC (W n) (g n) K _ hK hδ0
+  refine ⟨hpos, hsm, hbd, hlip, ?_⟩
+  exact hC (W n) (g n) K (boundaryCounterexampleRatio δ₀ n) hK hδ0
     ((boundaryCounterexampleRatio_le δ₀ n).trans (hδ₀S.trans (min_le_right _ _))) (B n)
-    (hcoll n) (hder n) hA h3 hδn hnw hw'c (ρ n) hpos fun p => (hbd p).2.le⟩
+    (hcoll n) (hder n) hA h3 hδn hnw hw'c (ρ n) hpos (fun p => (hbd p).2.le)
 
 /-- **Consumer: T2 clause (i) verbatim.** Along the counterexample ratios, one scale `ρ_n` with,
 on one tail, smoothness, positivity, the `Λ`-Lipschitz bound for `g_n`, the STRICT LC02 bounds

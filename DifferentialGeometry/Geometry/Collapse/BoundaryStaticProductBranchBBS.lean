@@ -251,21 +251,32 @@ theorem bbr03_reduction_separated_BBS (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
             ∀ i, Set.range (G.external.torusMap (e i)) = B.component i
   · exact Or.inl hthr
   · right
-    have hδ := (bdryThresholds_BSTD1 K hK A hA).δStar_pos
+    have hδ : 0 < (bdryThresholds_BSTD1 K hK A hA).δStar :=
+      (bdryThresholds_BSTD1 K hK A hA).δStar_pos
     obtain ⟨W, hW, g, B, hseq⟩ := exists_boundary_counterexample_sequence_of_no_threshold.{0} K A
       hδ (fun W _ _ B => ∃ G : RawGraphPresentation W, ∃ e : Fin B.count ≃ Fin G.externalCount,
         ∀ i, Set.range (G.external.torusMap (e i)) = B.component i) hthr
-    let S : BoundaryStandingSequence_BSTD1 K A (bdryThresholds_BSTD1 K hK A hA).δStar :=
-      ⟨_, hδ, le_rfl, W, hW, g, B, fun n => (hseq n).1, fun n => (hseq n).2.1⟩
-    refine ⟨S, rfl, fun n => (hseq n).2.2, fun E => ?_⟩
-    obtain ⟨V, R, n₀, hR⟩ := bbr02_graph_or_separated_BBS E S
+    have hS :
+        ∃ S : BoundaryStandingSequence_BSTD1 K A (bdryThresholds_BSTD1 K hK A hA).δStar,
+          S.δ₀ = (bdryThresholds_BSTD1 K hK A hA).δStar ∧
+          ∀ n, ¬ ∃ G : RawGraphPresentation (S.W n),
+            ∃ e : Fin (S.B n).count ≃ Fin G.externalCount,
+              ∀ i, Set.range (G.external.torusMap (e i)) = (S.B n).component i := by
+      let S : BoundaryStandingSequence_BSTD1 K A (bdryThresholds_BSTD1 K hK A hA).δStar :=
+        ⟨_, hδ, le_rfl, W, hW, g, B, fun n => (hseq n).1, fun n => (hseq n).2.1⟩
+      exact ⟨S, rfl, fun n => (hseq n).2.2⟩
+    obtain ⟨S, hSδ, hSng⟩ := hS
+    refine ⟨S, hSδ, hSng, fun E => ?_⟩
+    obtain ⟨V, R, n₀, hR⟩ :=
+      bbr02_graph_or_separated_BBS (K := K) (hK := hK) (A := A) (hA := hA) E S
     refine ⟨V, R, n₀, fun n hn => ?_⟩
-    have hng := (hseq n).2.2
+    have hng : ¬ ∃ G : RawGraphPresentation (S.W n),
+        ∃ e : Fin (S.B n).count ≃ Fin G.externalCount,
+          ∀ i, Set.range (G.external.torusMap (e i)) = (S.B n).component i :=
+      hSng n
     have hempty : IsEmpty (Diffeomorph (torusModel.prod (𝓡∂ 1)) (S.W n).model
         (Torus × Icc (0 : ℝ) 1) (S.W n).Carrier ∞) :=
       ⟨fun D => hng (exists_labelledRawGraphPresentation_of_torusProduct_BBS (S.B n) D)⟩
-    rcases hR n hn with hG | hsep
-    · exact (hng hG).elim
-    · exact ⟨hempty, hsep⟩
+    exact ⟨hempty, Or.resolve_left (hR n hn) hng⟩
 
 end DifferentialGeometry.Geometry.Collapse

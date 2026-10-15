@@ -421,6 +421,49 @@ theorem abs_toModel_riemannOp_tensor0SCov_coframeS_le
     _ = (t : ℝ) * Real.sqrt Kbase := by
           rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
 
+omit [CompleteSpace E] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
+    [CompactSpace M] [NeZero (Module.finrank ℝ E)] in
+private lemma fiberNormSqComponent_zero_left_unitEval
+    (g : SmoothRiemannianMetric I M) (t : ℕ) (x : M)
+    (V : TensorRSSpace 0 t I x) (nb : ℕ) (eb : Fin nb → TangentSpace I x)
+    (K₀ : Fin 0 → Fin nb) (Jp : Fin t → Fin nb) :
+    fiberNormSqComponent (I := I) (M := M) g x 0 t V nb eb K₀ Jp =
+      Tensor0SSpace.eval
+        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x from V)
+          (unitZeroSec (I := I) (M := M) x)) (fun s => eb (Jp s)) := by
+  classical
+  unfold fiberNormSqComponent
+  have hω : ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ).compContinuousLinearMap
+        (fun a => g.inner x (eb (K₀ a)))) = unitZeroSec (I := I) (M := M) x := by
+    apply Tensor0SBundle.Tensor0SSpace.toModel_injective
+    apply ContinuousMultilinearMap.ext
+    intro mm
+    have hL : Tensor0SBundle.Tensor0SSpace.toModel
+        ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ).compContinuousLinearMap
+          (fun a => g.inner x (eb (K₀ a)))) mm = 1 := by
+      rw [show Tensor0SBundle.Tensor0SSpace.toModel
+            ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ).compContinuousLinearMap
+              (fun a => g.inner x (eb (K₀ a)))) mm =
+          ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ).compContinuousLinearMap
+              (fun a => g.inner x (eb (K₀ a)))) (fun a : Fin 0 => a.elim0) from by
+        apply congrArg; funext a; exact a.elim0]
+      rw [ContinuousMultilinearMap.compContinuousLinearMap_apply,
+        ContinuousMultilinearMap.mkPiAlgebra_apply]
+      simp
+    have hR : Tensor0SBundle.Tensor0SSpace.toModel (unitZeroSec (I := I) (M := M) x) mm = 1 := by
+      rw [unitZeroSec_apply (I := I) (M := M) x,
+        Tensor0SBundle.Tensor0SSpace.toModel_ofModel,
+        ContinuousMultilinearMap.constOfIsEmpty_apply]
+    rw [hL, hR]
+  have hω_model :
+      ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ).compContinuousLinearMap
+          (fun a => g.inner x (eb (K₀ a)))) =
+        tensor0SSpaceFiberContinuousLinearEquiv (I := I) (M := M) 0 x
+          (unitZeroSec (I := I) (M := M) x) := by
+    rw [tensor0SSpaceFiberContinuousLinearEquiv_apply]
+    exact hω
+  rw [hω_model, ContinuousLinearEquiv.symm_apply_apply]
+
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem riemannianFiberNormSq_riemannOp_tensorCov_dualTensorFrameS_le
@@ -437,6 +480,26 @@ theorem riemannianFiberNormSq_riemannOp_tensorCov_dualTensorFrameS_le
           (dualTensorFrameS (I := I) (M := M) g x t e J)) ≤
       (Module.finrank ℝ E : ℝ) ^ t * ((t : ℝ) * Real.sqrt Kbase) ^ 2 := by
   classical
+  have hcomponent_unit := fiberNormSqComponent_zero_left_unitEval (I := I) (M := M) g t x
+  have hdual : dualTensorFrameS (I := I) (M := M) g x t e J =
+      unitScalarRSLift (I := I) (M := M) x (coframeS (I := I) (M := M) g x t e J) := by
+    apply tensorRSSpace_ext (𝕜 := ℝ) 0 t x
+    intro τ
+    rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x from
+          dualTensorFrameS (I := I) (M := M) g x t e J) τ =
+        tensor00Scalar (I := I) (M := M) x τ • coframeS (I := I) (M := M) g x t e J from
+      dualTensorFrameS_apply (I := I) (M := M) g x t e J τ]
+    rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x from
+          unitScalarRSLift (I := I) (M := M) x (coframeS (I := I) (M := M) g x t e J)) τ =
+        (tensor0Iso (I := I) M x τ) • coframeS (I := I) (M := M) g x t e J from
+      unitScalarRSLift_apply (I := I) (M := M) x (coframeS (I := I) (M := M) g x t e J) τ]
+    congr 1
+  have hcurvature_unit := riemannOp_tensorCov_unitScalarRSLift_unitEval (I := I) (M := M)
+    g t x (e i) (e j) (coframeS (I := I) (M := M) g x t e J)
+  have hpoint_bound := abs_toModel_riemannOp_tensor0SCov_coframeS_le (I := I) (M := M)
+    g t x (e i) (e j) e J
+  have hnorm_sum := fun nb : ℕ =>
+    riemannianFiberNormSq_eq_sum_componentRS_sq (I := I) (M := M) (n := nb) g x 0 t
   have hii : g.inner x (e i) (e i) ≤ 1 := by rw [horth i i, ite_eq_left rfl]
   have hjj : g.inner x (e j) (e j) ≤ 1 := by rw [horth j j, ite_eq_left rfl]
   let cd : InnerProductSpace.Core ℝ (TangentSpace I x) := g.toRiemannianMetric.toCore x
@@ -465,66 +528,21 @@ theorem riemannianFiberNormSq_riemannOp_tensorCov_dualTensorFrameS_le
   set V : TensorRSSpace 0 t I x :=
     riemannOp (tensorCov (I := I) g 0 t) x (e i) (e j)
       (dualTensorFrameS (I := I) (M := M) g x t e J) with hV_def
-  rw [riemannianFiberNormSq_eq_sum_componentRS_sq (I := I) (M := M) g x 0 t eb hreprT V]
-  have hdual : dualTensorFrameS (I := I) (M := M) g x t e J =
-      unitScalarRSLift (I := I) (M := M) x (coframeS (I := I) (M := M) g x t e J) := by
-    apply tensorRSSpace_ext (𝕜 := ℝ) 0 t x
-    intro τ
-    rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x from
-          dualTensorFrameS (I := I) (M := M) g x t e J) τ =
-        tensor00Scalar (I := I) (M := M) x τ • coframeS (I := I) (M := M) g x t e J from
-      dualTensorFrameS_apply (I := I) (M := M) g x t e J τ]
-    rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x from
-          unitScalarRSLift (I := I) (M := M) x (coframeS (I := I) (M := M) g x t e J)) τ =
-        (tensor0Iso (I := I) M x τ) • coframeS (I := I) (M := M) g x t e J from
-      unitScalarRSLift_apply (I := I) (M := M) x (coframeS (I := I) (M := M) g x t e J) τ]
-    congr 1
+  rw [hnorm_sum nb eb hreprT V]
   have hcomp_eval : ∀ Jp : Fin t → Fin nb,
       fiberNormSqComponent (I := I) (M := M) g x 0 t V nb eb K₀ Jp =
         Tensor0SSpace.eval
           (riemannOp (tensor0SCovariantDerivative I M t (LeviCivita (I := I) g)) x (e i) (e j)
             (coframeS (I := I) (M := M) g x t e J)) (fun s => eb (Jp s)) := by
     intro Jp
-    unfold fiberNormSqComponent
-    have hω : ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ).compContinuousLinearMap
-          (fun a => g.inner x (eb (K₀ a)))) = unitZeroSec (I := I) (M := M) x := by
-      apply Tensor0SBundle.Tensor0SSpace.toModel_injective
-      apply ContinuousMultilinearMap.ext
-      intro mm
-      have hL : Tensor0SBundle.Tensor0SSpace.toModel
-          ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ).compContinuousLinearMap
-            (fun a => g.inner x (eb (K₀ a)))) mm = 1 := by
-        rw [show Tensor0SBundle.Tensor0SSpace.toModel
-              ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ).compContinuousLinearMap
-                (fun a => g.inner x (eb (K₀ a)))) mm =
-            ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ).compContinuousLinearMap
-                (fun a => g.inner x (eb (K₀ a)))) (fun a : Fin 0 => a.elim0) from by
-          apply congrArg; funext a; exact a.elim0]
-        rw [ContinuousMultilinearMap.compContinuousLinearMap_apply,
-          ContinuousMultilinearMap.mkPiAlgebra_apply]
-        simp
-      have hR : Tensor0SBundle.Tensor0SSpace.toModel (unitZeroSec (I := I) (M := M) x) mm = 1 := by
-        rw [unitZeroSec_apply (I := I) (M := M) x,
-          Tensor0SBundle.Tensor0SSpace.toModel_ofModel,
-          ContinuousMultilinearMap.constOfIsEmpty_apply]
-      rw [hL, hR]
-    have hω_model :
-        ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ).compContinuousLinearMap
-            (fun a => g.inner x (eb (K₀ a)))) =
-          tensor0SSpaceFiberContinuousLinearEquiv (I := I) (M := M) 0 x
-            (unitZeroSec (I := I) (M := M) x) := by
-      rw [tensor0SSpaceFiberContinuousLinearEquiv_apply]
-      exact hω
-    rw [hω_model, ContinuousLinearEquiv.symm_apply_apply, hV_def, hdual]
-    rw [riemannOp_tensorCov_unitScalarRSLift_unitEval (I := I) (M := M) g t x (e i) (e j)
-      (coframeS (I := I) (M := M) g x t e J)]
+    rw [hcomponent_unit V nb eb K₀ Jp, hV_def, hdual]
+    rw [hcurvature_unit]
   have hbnd_comp : ∀ Jp : Fin t → Fin nb,
       (fiberNormSqComponent (I := I) (M := M) g x 0 t V nb eb K₀ Jp) ^ 2 ≤
         ((t : ℝ) * Real.sqrt Kbase) ^ 2 := by
     intro Jp
     rw [hcomp_eval Jp]
-    have hbd := abs_toModel_riemannOp_tensor0SCov_coframeS_le (I := I) (M := M) g t x (e i) (e j)
-      e J (fun s => eb (Jp s)) Kbase hKbase hKb hii hjj horth
+    have hbd := hpoint_bound (fun s => eb (Jp s)) Kbase hKbase hKb hii hjj horth
       (fun s => by rw [horthb (Jp s) (Jp s), ite_eq_left rfl])
     exact sq_le_sq' (neg_le_of_abs_le hbd) (le_of_abs_le hbd)
   calc (∑ K : Fin 0 → Fin nb, ∑ Jp : Fin t → Fin nb,
@@ -536,11 +554,8 @@ theorem riemannianFiberNormSq_riemannOp_tensorCov_dualTensorFrameS_le
     _ ≤ ∑ _Jp : Fin t → Fin nb, ((t : ℝ) * Real.sqrt Kbase) ^ 2 :=
           Finset.sum_le_sum (fun Jp _ => hbnd_comp Jp)
     _ = (Module.finrank ℝ E : ℝ) ^ t * ((t : ℝ) * Real.sqrt Kbase) ^ 2 := by
-          rw [Finset.sum_const, Finset.card_univ, Fintype.card_pi]
-          simp only [Fintype.card_fin, Finset.prod_const, Finset.card_univ, nsmul_eq_mul]
-          rw [hnbE]
-          push_cast
-          ring
+          simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fun,
+            Fintype.card_fin, nsmul_eq_mul, hnbE, Nat.cast_pow]
 
 theorem
     exists_uniform_riemannOp_tensorCovS_dualFrameEnergy_single_term_bound_of_leviCivitaGNormBound

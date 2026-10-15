@@ -92,14 +92,21 @@ theorem eventually_abs_height_sub_axisDist_le {N : Type*} [MetricSpace N] {M : �
     rw [mul_pow, mul_pow, Real.sq_sqrt hτ]
     ring
   have h3 := pow_lt_pow_left₀ h1 hsq0 two_ne_zero
-  have hslack : 0 < (h' * Δ) ^ 2 - 202 * τ * Δ ^ 2 := by nlinarith
+  have hslack : 0 < (h' * Δ) ^ 2 - 202 * τ * Δ ^ 2 := by
+    apply sub_pos.mpr
+    calc
+      202 * τ * Δ ^ 2 ≤ 400 * τ * Δ ^ 2 :=
+        mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_right (by norm_num : (202 : ℝ) ≤ 400) hτ) (sq_nonneg Δ)
+      _ = (20 * Real.sqrt τ * Δ) ^ 2 := h2.symm
+      _ < (h' * Δ) ^ 2 := h3
   set η : ℝ := min Δ (((h' * Δ) ^ 2 - 202 * τ * Δ ^ 2) / (403 * Δ)) with hηdef
   have hη0 : 0 < η := lt_min hΔ (by positivity)
   have hηΔ : η ≤ Δ := min_le_left _ _
   have hηs : 403 * Δ * η ≤ (h' * Δ) ^ 2 - 202 * τ * Δ ^ 2 := by
     have h4 : η ≤ ((h' * Δ) ^ 2 - 202 * τ * Δ ^ 2) / (403 * Δ) := min_le_right _ _
     rw [le_div_iff₀ (by positivity)] at h4
-    linarith
+    simpa only [mul_comm η] using h4
   have hq100 : q ∈ ball q (100 * Δ) := mem_ball_self (by positivity)
   filter_upwards [hdist (100 * Δ) η hη0, Metric.tendstoUniformlyOn_iff.mp hcoord η hη0]
     with i hi hci
@@ -108,13 +115,13 @@ theorem eventually_abs_height_sub_axisDist_le {N : Type*} [MetricSpace N] {M : �
   have hDi := abs_lt.mp (hi x hx q hq100)
   have hjx : j i x ∈ ball (j i q) (200 * Δ) := by
     rw [mem_ball]
-    linarith
+    linarith only [hDi.2, hxq, hηΔ, hΔ]
   have hjq : j i q ∈ ball (j i q) (200 * Δ) := mem_ball_self (by positivity)
   have hQn := hQdist i (j i x) hjx (j i q) hjq
   rw [hQp i, dist_zero_right] at hQn
   have hqD : |‖Q i (j i x)‖ - dist x q| ≤ τ * Δ + η := by
     rw [abs_le] at hQn ⊢
-    constructor <;> linarith
+    constructor <;> linarith only [hQn.1, hQn.2, hDi.1, hDi.2]
   have hqsq : ‖Q i (j i x)‖ ^ 2 = (Q i (j i x)).fst ^ 2 + (Q i (j i x)).snd ^ 2 := by
     rw [WithLp.prod_norm_sq_eq_of_L2, Real.norm_eq_abs, Real.norm_eq_abs, sq_abs, sq_abs]
   have hDsq : dist x q ^ 2 = (Φ x).fst ^ 2 + dist (Φ x).snd z₀ ^ 2 := by
@@ -131,8 +138,9 @@ theorem eventually_abs_height_sub_axisDist_le {N : Type*} [MetricSpace N] {M : �
     simpa only [WithLp.toLp_fst, Real.dist_eq, sub_zero] using h6
   have hbound := sq_sub_le_of_norm_sq_bounds hΔ hτ hτ1 hη0.le hηΔ (norm_nonneg _) hxq.le hqD hqsq
     hDsq hu ht (hheight i _ hjx) dist_nonneg
-  have h7 : ((Q i (j i x)).snd - dist (Φ x).snd z₀) ^ 2 ≤ (h' * Δ) ^ 2 := by linarith
-  have h8 : 0 ≤ h' * Δ := by linarith
+  have h7 : ((Q i (j i x)).snd - dist (Φ x).snd z₀) ^ 2 ≤ (h' * Δ) ^ 2 := by
+    linarith only [hbound, hηs]
+  have h8 : 0 ≤ h' * Δ := (hsq0.trans_lt h1).le
   calc |(Q i (j i x)).snd - dist (Φ x).snd z₀|
       = Real.sqrt (((Q i (j i x)).snd - dist (Φ x).snd z₀) ^ 2) := (Real.sqrt_sq_eq_abs _).symm
     _ ≤ Real.sqrt ((h' * Δ) ^ 2) := Real.sqrt_le_sqrt h7

@@ -22,9 +22,9 @@ theorem lt_uniformStandardLifetime_of_uniform_scalar_bound
   obtain ⟨C, hC, hderivative⟩ := exists_standard_high_scalar_time_derivative_bound
   obtain ⟨Q₀, hQ₀, hderiv⟩ := hderivative (T / 2) (half_pos hT)
   let A := max B Q₀ + 1
-  have hA : 0 < A := by dsimp [A]; linarith [le_max_right B Q₀]
-  have hBA : B < A := by dsimp [A]; linarith [le_max_left B Q₀]
-  have hQA : Q₀ < A := by dsimp [A]; linarith [le_max_right B Q₀]
+  have hA : 0 < A := by dsimp [A]; linarith only [hQ₀, le_max_right B Q₀]
+  have hBA : B < A := by dsimp [A]; linarith only [le_max_left B Q₀]
+  have hQA : Q₀ < A := by dsimp [A]; linarith only [le_max_right B Q₀]
   let d := min (T / 4) (min ((1 - T) / 4) (1 / (16 * C * A)))
   have hd : 0 < d := lt_min (by positivity) (lt_min (by positivity) (by positivity))
   have hdT : d ≤ T / 4 := min_le_left _ _
@@ -32,25 +32,23 @@ theorem lt_uniformStandardLifetime_of_uniform_scalar_bound
   have hdA : d ≤ 1 / (16 * C * A) := (min_le_right _ _).trans (min_le_right _ _)
   let a := T - d
   let H := T + d
-  have ha : 0 < a := by dsimp [a]; linarith
-  have haT : a < T := by dsimp [a]; linarith
-  have hhalf : T / 2 ≤ a := by dsimp [a]; linarith
-  have hTH : T < H := by dsimp [H]; linarith
-  have hH1 : H < 1 := by dsimp [H]; linarith
+  have ha : 0 < a := by dsimp [a]; linarith only [hdT, hT]
+  have haT : a < T := by dsimp [a]; linarith only [hd]
+  have hhalf : T / 2 ≤ a := by dsimp [a]; linarith only [hdT, hT]
+  have hTH : T < H := by dsimp [H]; linarith only [hd]
+  have hH1 : H < 1 := by dsimp [H]; linarith only [hd1, hT1]
   have hH : 0 < H := hT.trans hTH
   have hbudget : C * (H - a) < 1 / (2 * A) := by
-    have hm := mul_le_mul_of_nonneg_left hdA (by positivity : 0 ≤ 2 * C)
-    have he : (2 * C) * (1 / (16 * C * A)) = 1 / (8 * A) := by field_simp; ring
-    rw [he] at hm
-    have hinv : 1 / (8 * A) < 1 / (2 * A) :=
-      one_div_lt_one_div_of_lt (by positivity) (by nlinarith)
+    have hCA : 0 < 16 * C * A := by positivity
+    have hdCA : d * (16 * C * A) ≤ 1 := (le_div_iff₀ hCA).mp hdA
+    apply (lt_div_iff₀ (by positivity : 0 < 2 * A)).mpr
     dsimp [H, a]
-    nlinarith
+    nlinarith only [hdCA]
   have hscalar (S : StandardSolution) (t : ℝ) (ht : t ∈ S.val.domain) (htH : t < H)
       (x : E3) : metricScalarAt (S.val.metric t) x < 2 * A := by
     by_cases hta : t < a
     · have hb := hbound S t ht (hta.trans haT) x
-      linarith
+      linarith only [hb, hBA, hA]
     · have hat : a ≤ t := le_of_not_gt hta
       have hdom : Icc a t ⊆ S.val.domain := by
         intro v hv
@@ -60,7 +58,7 @@ theorem lt_uniformStandardLifetime_of_uniform_scalar_bound
       by_contra hlarge
       have hcross : A⁻¹ - (2 * A)⁻¹ ≤ C * (t - a) := by
         apply DifferentialGeometry.Analysis.ODE.inv_sub_inv_le_mul_sub_of_deriv_le_sq
-          hat hA (by linarith)
+          hat hA (by linarith only [hA])
           (fun v hv => (S.val.scalarTime hv hdom x).continuousWithinAt)
           ((hbound S a (hdom ⟨le_rfl, hat⟩) haT x).trans hBA.le) (le_of_not_gt hlarge)
         intro v hv hAv
@@ -86,7 +84,9 @@ theorem lt_uniformStandardLifetime_of_uniform_scalar_bound
     apply Real.sqrt_le_iff.mpr
     constructor
     · positivity
-    · nlinarith [sq_nonneg (100 * metricScalarAt (S.val.metric t) x - 200 * A)]
+    · have hs2 := (sq_le_sq₀ (zero_le_one.trans hRpos)
+        (by positivity : 0 ≤ 2 * A)).mpr hs.le
+      nlinarith only [hb, hs2]
   have hlife (S : StandardSolution) : ENNReal.ofReal H < S.val.lifetime := by
     by_contra hn
     have hle : S.val.lifetime ≤ ENNReal.ofReal H := le_of_not_gt hn

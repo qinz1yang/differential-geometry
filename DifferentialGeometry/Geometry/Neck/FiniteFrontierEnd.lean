@@ -464,6 +464,17 @@ private theorem NeckFrontierState.exists_step_at_of_neck_central
       exact DifferentialGeometry.Topology.connectedComponentIn_interior_union_collar_inter_interior_nonempty
         A.toOpenPartialHomeomorph zero_lt_one hA S.regular.symm.subset
         (hface.subset.trans hfill) hx
+    have hheightBounds (q : Sphere 2) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
+        -(1 / 10 : ℝ) < f q + (3 - f q) * t ∧ f q + (3 - f q) * t ≤ 3 := by
+      have hgap : 0 ≤ 3 - f q := by
+        linarith only [(abs_lt.mp (hfsmall q)).2]
+      constructor
+      · exact lt_of_lt_of_le (abs_lt.mp (hfsmall q)).1
+          (le_add_of_nonneg_right (mul_nonneg hgap ht.1))
+      · calc
+          f q + (3 - f q) * t ≤ f q + (3 - f q) * 1 :=
+            add_le_add le_rfl (mul_le_mul_of_nonneg_left ht.2 hgap)
+          _ = 3 := by ring
     refine ⟨T, subset_union_left, hconnected, hconnectedInterior, hcomponents,
       Or.inl ⟨rfl, hi, p, nk, P, slabReparametrize_source A η.symm hA, ?_, hP0,
         hP1, hsp_ne, ?_, hfill, ?_, ?_, hpoint, ?_⟩⟩
@@ -476,20 +487,19 @@ private theorem NeckFrontierState.exists_step_at_of_neck_central
       refine ⟨(q, f q + (3 - f q) * t), ?_, (hformula q t).symm.trans htx⟩
       have hlen : (4 : ℝ) < eps⁻¹ :=
         (lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr (by linarith [nk.eps_small])
-      have hgap : 0 < 3 - f q := by linarith [(abs_lt.mp (hfsmall q)).2]
+      have hbounds := hheightBounds q ht.2
       constructor
       · exact mem_univ _
-      · constructor <;> nlinarith [ht.2.1, ht.2.2, (abs_lt.mp (hfsmall q)).1,
-          (abs_lt.mp (hfsmall q)).2]
+      · constructor <;> linarith only [hlen, hbounds.1, hbounds.2]
     · rw [hPimg]
       exact fun x hx => (hfresh hx).1
     · rw [hPimg]
       rintro x ⟨⟨q, t⟩, ht, htx⟩
       refine ⟨(q, f q + (3 - f q) * t), ?_, (hformula q t).symm.trans htx⟩
+      have hbounds := hheightBounds q ht.2
       constructor
       · exact mem_univ _
-      · constructor <;> nlinarith [ht.2.1, ht.2.2, (abs_lt.mp (hfsmall q)).1,
-          (abs_lt.mp (hfsmall q)).2]
+      · constructor <;> linarith only [hbounds.1, hbounds.2]
   · obtain ⟨j, κ, A, hA, hzero, hone, hcompact, hinter, hregular, hfront⟩ := hr
     let alive := (S.alive.erase i).erase j.val
     let T : NeckFrontierState g eps ι := by

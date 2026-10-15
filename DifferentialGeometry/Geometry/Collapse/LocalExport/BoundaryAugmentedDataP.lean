@@ -98,6 +98,21 @@ theorem exists_boundaryStageTable_of_empty_BAUGD (Φ : BoundaryInteriorSlots_BIF
     rw [hc] at hp; exact Set.notMem_empty p hp
   have hE' : ∀ x, x ∉ Φ.stageCloudEnlarged st := fun x ⟨p, hp, _⟩ => by
     rw [he] at hp; exact Set.notMem_empty p hp
+  have empty_spec (R : BoundaryStageReferences_BIF Φ st E eta row)
+      (hprune : ∀ a, R.planes.prune a = ContinuousLinearMap.id ℝ _) :
+      BoundaryEnhancedPlaneSpec R Γ sg eg := by
+    exact
+      { prune_slot := fun a _ _ => by rw [hprune a]; rfl
+        cloud_subset := by rw [hc]; exact Set.empty_subset _
+        scale_kept := hsc
+        dimension := fun x hx => (hE x hx).elim
+        cloudy := fun _ _ x hx => (hE x hx).elim
+        normal := fun x hx => (hE x hx).elim
+        small_pp := fun x hx => (hE x hx).elim
+        scale_zero := fun _ x hx => (hE x hx).elim
+        small_block := fun x hx => (hE x hx).elim
+        full_marker := fun _ _ _ _ _ _ _ _ _ _ y hy => (hE y hy).elim
+        zero_block := fun _ _ _ _ _ _ _ hx => (hE _ hx).elim }
   let R₀ : BoundaryStageReferences_BIF Φ st E eta row :=
     { planes :=
         { rpre := fun x => (hE' x.1 x.2).elim
@@ -119,18 +134,7 @@ theorem exists_boundaryStageTable_of_empty_BAUGD (Φ : BoundaryInteriorSlots_BIF
           Pi.zero_apply, map_zero]
       prune_boundary := fun _ _ _ => rfl }
   refine ⟨R₀, ?_⟩
-  exact
-    { prune_slot := fun _ _ _ => rfl
-      cloud_subset := by rw [hc]; exact Set.empty_subset _
-      scale_kept := hsc
-      dimension := fun x hx => (hE x hx).elim
-      cloudy := fun _ _ x hx => (hE x hx).elim
-      normal := fun x hx => (hE x hx).elim
-      small_pp := fun x hx => (hE x hx).elim
-      scale_zero := fun _ x hx => (hE x hx).elim
-      small_block := fun x hx => (hE x hx).elim
-      full_marker := fun _ _ _ _ _ _ _ _ _ _ y hy => (hE y hy).elim
-      zero_block := fun _ _ _ _ _ _ _ hx => (hE _ hx).elim }
+  exact empty_spec R₀ (fun _ => rfl)
 
 /-- **Inhabitant of A1 v2 on the ACTUAL slot**: a separated supply whose circle, `edgeB` and slim
 families are empty has augmented data with the enhanced plane specs over `actualSlots_BAUGD S`, at

@@ -365,14 +365,15 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_moving_spatialNecks
     hτ hK hQ hx hqmin hrange hscale
     V Φ (neckClosedTest δ) (isCompact_neckClosedTest δ) (fun _ => univ)
     (fun _ => isOpen_univ) (fun _ => subset_univ _) himage gC k hclose
-    ((δ - eps) / 2) (by linarith)
+    ((δ - eps) / 2) (half_pos (sub_pos.mpr hepsδ))
   filter_upwards [hnorm] with n hn
   let gN := scaleMetric (Qterm n) (hx n)
     (Diffeomorph.pullbackMetricCross (L.metric.restrictOpen (V n)) (Φ n))
   have hterminal : metricDerivNormSupOn (neckClosedTest δ) k gN gC gC < δ := by
     apply lt_of_le_of_lt (metricDerivNormSupOn_le_of_forall (neckClosedTest δ) k
-      gN gC gC (eps + (δ - eps) / 2) (by have := (neck n).eps_pos; linarith) ?_)
-      (by linarith)
+      gN gC gC (eps + (δ - eps) / 2)
+      (add_nonneg (neck n).eps_pos.le (half_pos (sub_pos.mpr hepsδ)).le) ?_)
+      (by linarith only [hepsδ])
     intro j hj z hz
     have ha := (derivNorm_le_sup (isCompact_neckClosedTest δ) hj
       (scaleMetric (Q n) (hQ n) (gSource n)) gN gC hz).trans hn.le
@@ -380,7 +381,7 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_moving_spatialNecks
     have ht := metricDerivNorm_triangle j gN
       (scaleMetric (Q n) (hQ n) (gSource n)) gC gC z
     rw [metricDerivNorm_symm j gN (scaleMetric (Q n) (hQ n) (gSource n)) gC z] at ht
-    linarith
+    exact ht.trans ((add_le_add ha hb).trans_eq (add_comm _ _))
   let chart : C(neckBuffer δ, G.terminalRegularOpen) :=
     ⟨fun z => (Φ n z).1, continuous_subtype_val.comp (Φ n).continuous⟩
   have hchart : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ chart := by
@@ -394,8 +395,7 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_moving_spatialNecks
       exact ((Φ n).isLocalDiffeomorph.mfderivToContinuousLinearEquiv (by simp) z).injective
     · simp [ThreeSpace]
   have hmarked : chart ⟨((neck n).center, 0), by
-      have := inv_pos.mpr hδ
-      constructor <;> linarith⟩ = x n := by
+      constructor <;> linarith only [inv_pos.mpr hδ]⟩ = x n := by
     apply Subtype.ext
     exact (hmap n _).trans (neck n).center_eq
   let N : NormalizedNeck L.metric δ k :=

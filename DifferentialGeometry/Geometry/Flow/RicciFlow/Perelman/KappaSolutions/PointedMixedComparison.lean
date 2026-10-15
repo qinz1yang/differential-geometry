@@ -118,12 +118,18 @@ theorem eventually_pointed_mixed_comparison
     have h := abs_le.mp (hquadratic t ht x hx v)
     change (1 - ε) * (L.S.base.metric t).inner x v v ≤ (G i t).inner x v v ∧
       (G i t).inner x v v ≤ (1 + ε) * (L.S.base.metric t).inner x v v
-    constructor <;> nlinarith
+    constructor <;> linarith only [h.1, h.2]
   · intro p q hpq t ht x hx
     by_cases htest : a = b ∧ q ≠ 0
     · simp only [jet, ite_eq_left htest, tensor02_covariant_norm_zero]
       exact hε.le
     · simp only [jet, ite_eq_right htest]
-      exact hi ⟨p, by omega⟩ ⟨q, by omega⟩ t (htimes ht) x hx
+      have hq : q ≤ 2 * q := by
+        simpa only [two_mul] using Nat.le_add_right q q
+      exact hi
+        ⟨p, Nat.lt_succ_of_le ((Nat.le_add_right p (2 * q)).trans hpq)⟩
+        ⟨q, Nat.lt_succ_of_le
+          (hq.trans ((Nat.le_add_left (2 * q) p).trans hpq))⟩
+        t (htimes ht) x hx
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions

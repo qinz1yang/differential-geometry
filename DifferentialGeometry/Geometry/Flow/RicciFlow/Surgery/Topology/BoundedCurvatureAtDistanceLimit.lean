@@ -29,6 +29,15 @@ private theorem endpoint_scalar_eq' {P : OrientedThreeStage.{u}} {a s : ℝ}
     metricScalarAt (A.endpointTerminalLimitMetric P).metric x = A.flow.scalar s x.val :=
   metricScalarAt_restrictOpen _ _ _
 
+private theorem endpoint_normalized_scalar_eq_one {P : OrientedThreeStage.{u}} {a s : ℝ}
+    (A : P.ClosedSlab a s)
+    (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen)
+    (hQ : 0 < A.flow.scalar s x.val) :
+    metricScalarAt
+      (scaleMetric (A.flow.scalar s x.val) hQ (A.endpointTerminalLimitMetric P).metric) x = 1 := by
+  rw [metricScalarAt_scaleMetric, endpoint_scalar_eq', inv_mul_cancel₀]
+  exact hQ.ne'
+
 private theorem normalized_inner_ball_volume_lower_bound_of_scaled_tests
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → RetainedCoreHistory.{u})
@@ -115,20 +124,20 @@ private theorem normalized_inner_ball_volume_lower_bound_of_scaled_tests
     ObservedHistory.exists_uniform_parabolically_controlled_incoming_terminal_ball_radius hPhi hθ
   have hαa0 : α ≤ a0 * Real.sqrt A := by
     have hh : α ^ 2 ≤ (a0 * Real.sqrt A) ^ 2 := hαθ.trans (min_le_right _ _)
-    nlinarith [mul_pos ha0 hsqrtA]
+    nlinarith only [hh, hα, mul_pos ha0 hsqrtA]
   let a := α / Real.sqrt A
   have ha : 0 < a := div_pos hα hsqrtA
   have haa0 : a ≤ a0 := (div_le_iff₀ hsqrtA).mpr hαa0
-  have hab : a < b := (haa0.trans ha0b).trans_lt (by linarith)
+  have hab : a < b := (haa0.trans ha0b).trans_lt (by linarith only [hb])
   have haJ : a * (J + 1) ≤ 1 := (le_div_iff₀ (by positivity)).mp (haa0.trans ha0J)
   have ha1 : a ≤ 1 := haa0.trans ha01
   have hasmall : a ^ 4 * J ^ 2 ≤ 1 := by
-    have h1 : a ^ 2 ≤ a := by nlinarith
+    have h1 : a ^ 2 ≤ a := by nlinarith only [ha, ha1]
     have h2 : a ^ 2 * J ≤ 1 :=
-      (mul_le_mul_of_nonneg_right h1 hJ).trans (by linarith)
+      (mul_le_mul_of_nonneg_right h1 hJ).trans (by linarith only [haJ, ha])
     have hh := pow_le_pow_left₀ (mul_nonneg (sq_nonneg a) hJ) h2 2
     nlinarith only [hh]
-  refine ⟨a, κ, ha, hκ, by linarith [haa0.trans ha0R], hasmall, ?_⟩
+  refine ⟨a, κ, ha, hκ, by linarith only [haa0.trans ha0R], hasmall, ?_⟩
   filter_upwards [hbuf] with n hn y hy
   obtain ⟨first, htrace, hstart⟩ := hn.2.2
   have hQp : 0 < Q n := zero_lt_one.trans_le (hQ n)
@@ -156,7 +165,7 @@ private theorem normalized_inner_ball_volume_lower_bound_of_scaled_tests
       have hh := div_le_div_of_nonneg_right hθA (mul_pos hAp hQp).le
       have heq : A * θ0 / (A * Q n) = θ0 / Q n := by field_simp
       rwa [heq] at hh
-    linarith
+    linarith only [hh, hstart]
   have hbudget' : 6 * C * θ ≤ 1 :=
     (mul_le_mul_of_nonneg_left hθA (by positivity)).trans hbudget
   obtain ⟨p, S, _, _, _, _, hslabs, hlast, B, _, hBRadius, hB, _, himage, _, _⟩ :=
@@ -176,7 +185,7 @@ private theorem normalized_inner_ball_volume_lower_bound_of_scaled_tests
     (riemannianClosedBallOf (L n).metric y (b / Real.sqrt (Q n))) hstart'
     (sub_le_self _ (div_nonneg hθ.le (mul_pos hAp hQp).le)) S
     (fun j hf => hslabs j hf (Fin.le_last _)) hlast (x n) y hQp hr.le
-    (by linarith [hab.le]) B hB hBr hn.1 hy (by simpa only [hBRadius] using himage) hBσ
+    (by linarith only [hab.le]) B hB hBr hn.1 hy (by simpa only [hBRadius] using himage) hBσ
     (htested n)
 
 theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_final_slab_window
@@ -272,8 +281,7 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_final
               atTop atTop := by
   intro G L hinit hs Ctime Cgrad q hq hderiv hfinal hgradient x hQ hqQ θ₀ hθ₀ hwindow hfailure
     Phi hPhi hpinch hpinchFinal κ σ₀ σ hκ hσ₀ hσQ htested
-  have hQpos : ∀ i, 0 < (A i).flow.scalar (time i) (x i).val :=
-    fun i => zero_lt_one.trans_le (hQ i)
+  have hQpos := fun i => zero_lt_one.trans_le (hQ i)
   obtain ⟨rho, ind, hrho, hind, hinner, z, hfinite, hdist, hscalarEscape⟩ :=
     exists_terminal_scalar_escape_radius_of_derivative_bounds
       (fun i => (H i).stage (Fin.last (H i).eventCount))
@@ -389,11 +397,8 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_final
     Perelman.KappaSolutions.pointedScalar_base_eq_of_metricCG_canonical_domains M
       hcanonicalDomain (by
         intro n
-        change metricScalarAt (scaleMetric
-          ((A (ind (f n))).flow.scalar (time (ind (f n))) (x (ind (f n))).val)
-          (hQpos (ind (f n))) (L (ind (f n))).metric) (x (ind (f n))) = 1
-        rw [metricScalarAt_scaleMetric, endpoint_scalar_eq', inv_mul_cancel₀]
-        exact (hQpos (ind (f n))).ne')
+        exact endpoint_normalized_scalar_eq_one (A (ind (f n))) (x (ind (f n)))
+          (hQpos (ind (f n))))
   exact ⟨f, hf, r, hr, hrlim, P, F, M, hscalarOne, hcanonicalDomain, hradial, hcompact,
     hcapture, hmetric, fun n => hfinite (f n), hdist.comp hf.tendsto_atTop,
     hscalarEscape.comp hf.tendsto_atTop⟩

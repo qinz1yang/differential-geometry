@@ -81,8 +81,10 @@ theorem StrongNeck.exists_canonicalWitness_of_scalar_pos
   have hbound : 9 ≤ 10 * Real.sqrt (1 - eps) := by
     have hroot : (9 / 10 : ℝ) ≤ Real.sqrt (1 - eps) := by
       apply Real.le_sqrt_of_sq_le
-      linarith [nk.eps_small]
-    linarith
+      exact le_sub_comm.mp (nk.eps_small.le.trans (by norm_num))
+    calc
+      9 = 10 * (9 / 10 : ℝ) := by norm_num
+      _ ≤ 10 * Real.sqrt (1 - eps) := mul_le_mul_of_nonneg_left hroot (by norm_num)
   have hinner : riemannianBallOf (S.base.metric t) x (9 / Real.sqrt Q) ⊆ nk.region :=
     (riemannianBallOf_mono _ _ (div_le_div_of_nonneg_right hbound hroot.le)).trans nk.ball_subset_region
   have houter : nk.region ⊆ riemannianBallOf (S.base.metric t) x (2 * (9 / Real.sqrt Q)) :=
@@ -97,7 +99,7 @@ theorem StrongNeck.exists_canonicalWitness_of_scalar_pos
       rfl }
   let K : CanonicalWitness S eps 9 C x t := {
     Q_pos := hQ
-    time_mem := nk.time_domain ⟨by linarith [inv_pos.mpr nk.Q_pos], le_rfl⟩
+    time_mem := nk.time_domain ⟨sub_le_self _ (inv_nonneg.mpr nk.Q_pos.le), le_rfl⟩
     eps_pos := nk.eps_pos
     eps_lt_one := nk.eps_small.trans (by norm_num)
     domain := domain
@@ -118,7 +120,7 @@ theorem StrongNeck.exists_canonicalWitness_of_scalar_pos
       exact (ENNReal.ofReal_le_ofReal hCvol).trans (by rw [ENNReal.ofReal_toReal hvfin])
     gradient := by
       intro v
-      have h := abs_scalarDifferential_le S t x v
+      have h := abs_scalarDifferential_le (I := I3) S t x v
       have hGQ : G ≤ C * Q * Real.sqrt Q := by
         simpa only [mul_assoc] using (div_le_iff₀ (mul_pos hQ hroot)).mp hCG.le
       exact h.trans (mul_le_mul_of_nonneg_right hGQ (Real.sqrt_nonneg _))

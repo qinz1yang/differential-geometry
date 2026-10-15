@@ -122,6 +122,29 @@ theorem highCurvatureFlowSequence_pullback_limit_curvature
     exact highCurvatureFlowSequence_scalar_le_one_of_pastMaximum
       hT S hS x t htmem htpos hpos hmax (f i) s hi (Psi.map i y)
 
+private theorem ancient_metric_complete_of_sectional_nonnegative
+    (L : PointedRiemannianManifold.{u, 0, 0} (I := I3))
+    (G : ℝ → SmoothRiemannianMetric I3 L.M)
+    (hGsol : IsSolutionOn ({ base.metric := G } : SolutionOn (I := I3) (M := L.M)
+      (RealTimeInterval.infiniteClosed 0 0 le_rfl)))
+    (hcomplete : RiemannianMetricComplete (G 0))
+    (hsec : ∀ s ≤ 0, ∀ (y : L.M) (v w : TangentSpace I3 y),
+      0 ≤ metricRm04StandardAt (G s) y v w w v) :
+    ∀ s ≤ 0, RiemannianMetricComplete (G s) := by
+  intro s hs
+  apply complete_at_earlier_time_of_ricci_nonnegative
+    ({ base.metric := G } : SolutionOn (I := I3) (M := L.M)
+      (RealTimeInterval.infiniteClosed 0 0 le_rfl)) hGsol
+    (a := s) (b := 0) (fun _ ht => ht.2) (fun _ ht => ht.2)
+  · intro r hr y v
+    change 0 ≤ metricRicciAt (G r) y (vec2 v v)
+    rw [metricRicciAt_apply_eq_ricciTensor (I := I3) (G r) y v v]
+    exact DifferentialGeometry.Geometry.Riemannian.BonnetMyers.ricci_nonneg_of_sec
+      (G r) y ((metricRm04At_mem_tensor04SectionalNonnegativeCone_iff (G r) y).mpr
+        (hsec r hr.2.le y)) v
+  · exact hcomplete
+  · exact ⟨le_rfl, hs⟩
+
 theorem highCurvatureFlowSequence_ancient_limit_nonnegative_complete
     {T : ℝ} (hT : 0 < T)
     (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
@@ -179,20 +202,10 @@ theorem highCurvatureFlowSequence_ancient_limit_nonnegative_complete
       { P.limit with metric := G s } Psi C hcanonical htime
   intro s hs
   refine ⟨hsec s hs, ?_⟩
-  apply complete_at_earlier_time_of_ricci_nonnegative
-    ({ base.metric := G } : SolutionOn (I := I3) (M := P.limit.M)
-      (RealTimeInterval.infiniteClosed 0 0 le_rfl)) hGsol
-    (a := s) (b := 0) (fun _ ht => ht.2) (fun _ ht => ht.2)
-  · intro r hr y v
-    change 0 ≤ metricRicciAt (G r) y (vec2 v v)
-    rw [metricRicciAt_apply_eq_ricciTensor (I := I3) (G r) y v v]
-    exact DifferentialGeometry.Geometry.Riemannian.BonnetMyers.ricci_nonneg_of_sec
-      (G r) y ((metricRm04At_mem_tensor04SectionalNonnegativeCone_iff (G r) y).mpr
-        (hsec r hr.2.le y)) v
+  apply ancient_metric_complete_of_sectional_nonnegative P.limit G hGsol _ hsec s hs
   · change RiemannianMetricComplete (G 0)
     rw [hG0]
     exact ⟨P.limit_complete.complete⟩
-  · exact ⟨le_rfl, hs⟩
 
 theorem highCurvatureFlowSequence_ancient_limit_geometry
     {T theta : ℝ} (hT : 0 < T)

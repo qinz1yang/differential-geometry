@@ -71,10 +71,10 @@ theorem exists_uniform_standard_cap_restriction_of_curvature_bound
                     (metric.restrictOpen (standardCapWindow D)) x < η) := by
   obtain ⟨εRm, P, hεRm, hP, hRm⟩ :=
     exists_uniform_curvature_bound_of_standard_metric_close_on_opens Θ hΘ.le hΘ1
-  refine ⟨P, 9 * P, hP, by positivity, ?_⟩
+  refine ⟨P, 9 * P, hP, mul_pos (by norm_num) hP, ?_⟩
   intro E H _ _ _ _ _ I _ K D ε η hD hε hη N
   let e := min (ε / 2) (min (η / 2) εRm)
-  have he : 0 < e := by dsimp only [e]; positivity
+  have he : 0 < e := lt_min (half_pos hε) (lt_min (half_pos hη) hεRm)
   obtain ⟨R, _, hDR, m₀, ζ₀, hζ₀, hcompare⟩ :=
     exists_uniform_standard_cap_comparison_on_bounded_intervals_of_curvature_bound
       (I := I) Θ K (D + 1) e hΘ hΘ1 he (max N 2)
@@ -83,7 +83,10 @@ theorem exists_uniform_standard_cap_restriction_of_curvature_bound
   intro M _ _ _ _ g x₀ δ k d A hA r m ζ w hRr hm hζ T hT hTΘ S hS hzero hgram hcurv
   obtain ⟨Q, hQlife, hclose⟩ := hcompare w hRr ((le_max_left _ _).trans hm)
     (hζ.trans (min_le_left _ _)) T hT hTΘ S hS hzero hgram hcurv
-  have hDr : D ≤ r := by linarith
+  have hDr : D ≤ r := by
+    calc
+      D ≤ D + 1 := le_add_of_nonneg_right zero_le_one
+      _ ≤ r := hDR.le.trans hRr
   let hsub : standardCapWindow D ≤ standardCapWindow r :=
     fun _ hx => hx.trans_le (add_le_add hDr (le_refl 1))
   let inc : standardCapWindow D → standardCapWindow r := Opens.inclusion hsub
@@ -94,7 +97,8 @@ theorem exists_uniform_standard_cap_restriction_of_curvature_bound
     change Function.Injective (mfderiv ThreeModel ThreeModel (Opens.inclusion hsub) y)
     rw [mfderiv_opens_incl]
     exact Function.injective_id
-  let F := S.localPullback inc hi
+  let F : SolutionOn (I := ThreeModel) (M := standardCapWindow D)
+      (RealTimeInterval.closed 0 T hT.le) := S.localPullback inc hi
   have hFmetric (t : ℝ) : F.base.metric t = (S.base.metric t).restrictOpenOfSubset hsub := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v z
@@ -114,16 +118,15 @@ theorem exists_uniform_standard_cap_restriction_of_curvature_bound
       refine ⟨⟨y, ?_⟩, rfl⟩
       change ‖y‖ < r + 1
       change ‖y‖ ≤ D + 1 at hy
-      linarith)
+      exact hy.trans_lt ((hDR.trans_le hRr).trans (lt_add_one r)))
   have hpoint (t : ℝ) (ht : t ∈ Icc 0 T) (j : ℕ) (hj : j ≤ max N 2)
-      (x : standardCapWindow D) :
-      metricDerivNorm j (F.base.metric t)
-        ((Q.val.metric t).restrictOpen (standardCapWindow D))
-        (metric.restrictOpen (standardCapWindow D)) x < e := by
+      (x : standardCapWindow D) := by
     have hx : inc x ∈ {y : standardCapWindow r | ‖y.val‖ ≤ D + 1} := by
       change ‖x.val‖ ≤ D + 1
       exact x.property.le
-    have hp := (derivNorm_le_sup hcompact hj _ _ _ hx).trans_lt (hclose t ht)
+    have hp := (derivNorm_le_sup hcompact hj (S.base.metric t)
+      ((Q.val.metric t).restrictOpen (standardCapWindow r))
+      (metric.restrictOpen (standardCapWindow r)) hx).trans_lt (hclose t ht)
     have heq := metricDerivNorm_flat hsub (S.base.metric t)
       ((Q.val.metric t).restrictOpen (standardCapWindow r))
       (metric.restrictOpen (standardCapWindow r)) j x
@@ -138,8 +141,7 @@ theorem exists_uniform_standard_cap_restriction_of_curvature_bound
           ((min_le_right _ _).trans (min_le_right _ _)))
     have hsq := (Real.sqrt_le_iff).mp hrm |>.2
     have hscalar := scalar_abs_le_rm (F.base.metric t) x
-    change |F.scalar t x| ≤ (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 *
-      Real.sqrt (normSq0S (F.base.metric t) x 4 (metricRm04 (F.base.metric t) x)) at hscalar
+    change |F.scalar t x| ≤ (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * _ at hscalar
     have hdim : (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 = 9 := by simp [ThreeSpace]; norm_num
     rw [hdim] at hscalar
     exact ⟨hsq, hscalar.trans (mul_le_mul_of_nonneg_left hrm (by norm_num))⟩

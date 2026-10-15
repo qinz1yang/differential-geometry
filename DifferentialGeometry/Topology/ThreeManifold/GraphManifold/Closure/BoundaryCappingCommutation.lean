@@ -93,33 +93,43 @@ private theorem boundaryPort_relation {C D : CompactCarrier.{u}}
 private def cappingSumMap : C1.Carrier ⊕ C2.Carrier → C1.Carrier ⊕ Q2.Carrier :=
   Sum.map id K.core
 
-set_option backward.isDefEq.respectTransparency false in
-private theorem cappingSumMap_relation (x y : C1.Carrier ⊕ C2.Carrier) :
-    (P0).gluing.rel x y ↔ (P1).gluing.rel (cappingSumMap C1 C2 Q2 B K x)
-      (cappingSumMap C1 C2 Q2 B K y) := by
-  unfold boundaryCappingUncappedPairing boundaryCappingCappedPairing
-  rw [boundaryPort_relation, boundaryPort_relation]
-  have hinj : Injective (cappingSumMap C1 C2 Q2 B K) :=
-    Function.Injective.sumMap Function.injective_id K.core_embedding.isEmbedding.injective
+private theorem sumMap_boundary_relation {α β γ : Type u} {T : Type*}
+    (k : β → γ) (hk : Injective k) (a : T → α) (b : T → β) (c : T → γ)
+    (hc : ∀ t, c t = k (b t)) (x y : α ⊕ β) :
+    (x = y ∨ ∃ t, (x = Sum.inl (a t) ∧ y = Sum.inr (b t)) ∨
+      (y = Sum.inl (a t) ∧ x = Sum.inr (b t))) ↔
+    (Sum.map id k x = Sum.map id k y ∨ ∃ t,
+      (Sum.map id k x = Sum.inl (a t) ∧ Sum.map id k y = Sum.inr (c t)) ∨
+      (Sum.map id k y = Sum.inl (a t) ∧ Sum.map id k x = Sum.inr (c t))) := by
+  have hinj : Injective (Sum.map (id : α → α) k) :=
+    Function.Injective.sumMap Function.injective_id hk
   constructor
   · rintro (rfl | ⟨t, he | he⟩)
     · exact Or.inl rfl
     · obtain ⟨rfl, rfl⟩ := he
-      right
-      refine ⟨t, Or.inl ⟨rfl, ?_⟩⟩
-      exact congrArg Sum.inr (cappingRetained_zero C2 Q2 B ht K (f t)).symm
+      exact Or.inr ⟨t, Or.inl ⟨rfl, congrArg Sum.inr (hc t).symm⟩⟩
     · obtain ⟨rfl, rfl⟩ := he
-      right
-      refine ⟨t, Or.inr ⟨rfl, ?_⟩⟩
-      exact congrArg Sum.inr (cappingRetained_zero C2 Q2 B ht K (f t)).symm
+      exact Or.inr ⟨t, Or.inr ⟨rfl, congrArg Sum.inr (hc t).symm⟩⟩
   · rintro (he | ⟨t, he | he⟩)
     · exact Or.inl (hinj he)
-    · refine Or.inr ⟨t, Or.inl ⟨hinj he.1, ?_⟩⟩
-      apply hinj
-      exact he.2.trans (congrArg Sum.inr (cappingRetained_zero C2 Q2 B ht K (f t)))
-    · refine Or.inr ⟨t, Or.inr ⟨hinj he.1, ?_⟩⟩
-      apply hinj
-      exact he.2.trans (congrArg Sum.inr (cappingRetained_zero C2 Q2 B ht K (f t)))
+    · exact Or.inr ⟨t, Or.inl ⟨hinj he.1,
+        hinj (he.2.trans (congrArg Sum.inr (hc t)))⟩⟩
+    · exact Or.inr ⟨t, Or.inr ⟨hinj he.1,
+        hinj (he.2.trans (congrArg Sum.inr (hc t)))⟩⟩
+
+set_option backward.isDefEq.respectTransparency false in
+private theorem cappingSumMap_relation (x y : C1.Carrier ⊕ C2.Carrier) :
+    (P0).gluing.rel x y ↔ (P1).gluing.rel (cappingSumMap C1 C2 Q2 B K x)
+      (cappingSumMap C1 C2 Q2 B K y) := by
+  have h0 := boundaryPort_relation hC1 hC2 E1 (boundaryCappingTori C2 B ht)
+    f hrev0 x y
+  have h1 := boundaryPort_relation hC1 hQ2 E1 (boundaryCappingRetained C2 Q2 B ht K)
+    f hrev1 (cappingSumMap C1 C2 Q2 B K x) (cappingSumMap C1 C2 Q2 B K y)
+  exact h0.trans ((sumMap_boundary_relation K.core
+    K.core_embedding.isEmbedding.injective (E1.torusMap 0)
+    (fun t => (boundaryCappingTori C2 B ht).torusMap 0 (f t))
+    (fun t => (boundaryCappingRetained C2 Q2 B ht K).torusMap 0 (f t))
+    (fun t => cappingRetained_zero C2 Q2 B ht K (f t)) x y).trans h1.symm)
 
 def boundaryCappingCore : C((P0).QuotientSpace, (P1).QuotientSpace) where
   toFun := Quotient.map (cappingSumMap C1 C2 Q2 B K)

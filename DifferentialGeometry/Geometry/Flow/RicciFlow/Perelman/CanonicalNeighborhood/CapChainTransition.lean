@@ -167,17 +167,13 @@ omit [T2Space M] [SigmaCompactSpace M] in
 theorem StrongNeck.transition_axial_fderiv_pos_of_map_eq {nk₀ nk₁ : StrongNeck S eps x t}
     (h : nk₁.map = nk₀.map) {z : Cylinder} (hz : z ∈ nk₀.map.source) :
     0 < fderiv ℝ (fun a : ℝ => (nk₁.map.symm (nk₀.map (z.1, a))).2) z.2 1 := by
-  have hz₁ : z ∈ nk₁.map.source := by rw [h]; exact hz
-  have hev : (fun a : ℝ => (nk₁.map.symm (nk₀.map (z.1, a))).2) =ᶠ[𝓝 z.2] fun a : ℝ => a := by
-    refine Filter.eventually_of_mem (U := {a : ℝ | (z.1, a) ∈ nk₁.map.source}) ?_ ?_
-    · refine (nk₁.map.open_source.preimage ?_).mem_nhds ?_
-      · exact Continuous.prodMk_right z.1
-      · simpa using hz₁
+  rw [h]
+  have hev : (fun a : ℝ => (nk₀.map.symm (nk₀.map (z.1, a))).2) =ᶠ[𝓝 z.2] fun a : ℝ => a := by
+    refine Filter.eventually_of_mem (U := {a : ℝ | (z.1, a) ∈ nk₀.map.source}) ?_ ?_
+    · exact (nk₀.map.open_source.preimage (Continuous.prodMk_right z.1)).mem_nhds
+        (show (z.1, z.2) ∈ nk₀.map.source from hz)
     · intro a ha
-      have h1 : nk₀.map (z.1, a) = nk₁.map (z.1, a) := by rw [h]
-      change (nk₁.map.symm (nk₀.map (z.1, a))).2 = a
-      rw [h1]
-      exact congrArg Prod.snd (nk₁.map.left_inv' ha)
+      exact congrArg Prod.snd (nk₀.map.left_inv' ha)
   rw [hev.fderiv_eq]
   simp
 

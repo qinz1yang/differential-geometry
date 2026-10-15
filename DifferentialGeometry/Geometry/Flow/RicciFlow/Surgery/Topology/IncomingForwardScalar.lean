@@ -132,11 +132,11 @@ theorem exists_uniform_curvature_bound_of_normalized_initial_scalar_bound
     (hpinch t htc x hx) hscalar
   have hm : max (2 * (B * Q)) 0 = 2 * (B * Q) := max_eq_left (by positivity)
   have he : Real.exp 4 / (P / Q) = (Real.exp 4 / P) * Q := by field_simp
+  refine hr.trans_eq ?_
   rw [hm, he, show 2 * (B * Q) = (2 * B) * Q by ring,
-    ← max_mul_of_nonneg _ _ hQ.le] at hr
-  change Real.sqrt (normSq0S (G.flow.base.metric t) x 4
-    (metricRm04At (G.flow.base.metric t) x)) ≤ K * Q
-  exact hr.trans_eq (by dsimp only [K]; ring)
+    ← max_mul_of_nonneg _ _ hQ.le]
+  dsimp only [K]
+  ring
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 

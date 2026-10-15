@@ -1034,6 +1034,10 @@ private lemma pathValue_sub_eq_mul_slopeCore
         - realizedRicciPathValue (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x v w s₀ =
       (s - s₀) * slopeCore (I := I) g₀ T T' x v w hδ hδ' s₀ s := by
   classical
+  let gbase := metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀
+  let gpath := metricPerturbationPath (I := I) g₀ T T' hδ hδ' s
+  let velocity := realizedVelocityCc (I := I) g₀ T T' hδ hδ' s₀
+  let sharp := linearizedKoszulSharpField (I := I) g₀ T T' hδ hδ' s₀ s
   have hs₀Icc : s₀ ∈ Set.Icc (0 : ℝ) 1 := Set.mem_Icc_of_Ioo hs₀
   have hsmem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ') :=
     Icc_subset_metricPerturbationPathDomain hδ_lt hδ'_lt hs
@@ -1042,7 +1046,7 @@ private lemma pathValue_sub_eq_mul_slopeCore
     realizedRicciPathValue_eq_ricciTensor_metricPerturbationPath (I := I) g₀ T T' x v w
       hδ_lt hδ hδ'_lt hδ' hs₀Icc]
   rw [ricciTensor_sub_eq_connectionDifference_palatini (I := I)
-    (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x v w]
+    (gbase) (gpath) x v w]
   rw [slopeCore, Finset.mul_sum]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   set Bi : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
@@ -1056,8 +1060,8 @@ private lemma pathValue_sub_eq_mul_slopeCore
       smoothExtensionTangent_contMDiff (I := I) x w⟩ with hWf
   have hs₀mem : s₀ ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ') :=
     Icc_subset_metricPerturbationPathDomain hδ_lt hδ'_lt hs₀Icc
-  have hA : covDerivConnectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀)
-      (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
+  have hA : covDerivConnectionDifference (I := I) (gbase)
+      (gpath)
       (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
       (smoothExtensionTangent (I := I) x v)
       (smoothExtensionTangent (I := I) x w) x =
@@ -1067,8 +1071,8 @@ private lemma pathValue_sub_eq_mul_slopeCore
         (smoothExtensionTangent (I := I) x w) :=
     covDerivConnectionDifference_metricPerturbationPath_eq_smul_covDerivSharp (I := I) g₀ T T' x
       hδ_lt hδ hδ'_lt hδ' hs₀ hsmem Bi Vf Wf
-  have hB : covDerivConnectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀)
-      (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
+  have hB : covDerivConnectionDifference (I := I) (gbase)
+      (gpath)
       (smoothExtensionTangent (I := I) x v)
       (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
       (smoothExtensionTangent (I := I) x w) x =
@@ -1078,75 +1082,28 @@ private lemma pathValue_sub_eq_mul_slopeCore
         (smoothExtensionTangent (I := I) x w) :=
     covDerivConnectionDifference_metricPerturbationPath_eq_smul_covDerivSharp (I := I) g₀ T T' x
       hδ_lt hδ hδ'_lt hδ' hs₀ hsmem Vf Bi Wf
-  have hQ1 : PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
-      (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) x
-      (diffSec (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀))
-        (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))
-        (smoothExtensionTangent (I := I) x v)
-        (smoothExtensionTangent (I := I) x w) x)
-      (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x) =
+  have hQ (Y Z : Π b : M, TangentSpace I b) (e : TangentSpace I x) :
+      PDE.DeTurck.connectionDifference (I := I)
+        (gpath)
+        (gbase) x
+        (diffSec (LeviCivita (I := I) (gbase))
+          (LeviCivita (I := I) (gpath)) Y Z x) e =
       (s - s₀) • ((s - s₀) •
         DifferentialGeometry.Geometry.Operator.metricSharp (I := I)
-          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x
-          (linearizedKoszulCovec (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀)
-            (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s₀) x
-            (linearizedKoszulSharpField (I := I) g₀ T T' hδ hδ' s₀ s
-              (smoothExtensionTangent (I := I) x v)
-              (smoothExtensionTangent (I := I) x w) x)
-            (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x))) := by
-    have h1 : diffSec (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀))
-        (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))
-        (smoothExtensionTangent (I := I) x v)
-        (smoothExtensionTangent (I := I) x w) x =
-        (s - s₀) • linearizedKoszulSharpField (I := I) g₀ T T' hδ hδ' s₀ s
-          (smoothExtensionTangent (I := I) x v)
-          (smoothExtensionTangent (I := I) x w) x :=
+          (gpath) x
+          (linearizedKoszulCovec (I := I) (gbase)
+            (velocity) x
+            (sharp Y Z x) e)) := by
+    have h1 : diffSec (LeviCivita (I := I) (gbase))
+        (LeviCivita (I := I) (gpath)) Y Z x =
+        (s - s₀) • sharp Y Z x :=
       connectionDifference_metricPerturbationPath_eq_smul_sharp (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
-        hs₀mem hsmem x (smoothExtensionTangent (I := I) x w x)
-        (smoothExtensionTangent (I := I) x v x)
+        hs₀mem hsmem x (Z x) (Y x)
     rw [h1, map_smul, smul_apply]
-    congr 1
-    exact connectionDifference_metricPerturbationPath_eq_smul_sharp (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
-      hs₀mem hsmem x
-      (linearizedKoszulSharpField (I := I) g₀ T T' hδ hδ' s₀ s
-        (smoothExtensionTangent (I := I) x v)
-        (smoothExtensionTangent (I := I) x w) x)
-      (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x)
-  have hQ2 : PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
-      (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) x
-      (diffSec (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀))
-        (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))
-        (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
-        (smoothExtensionTangent (I := I) x w) x)
-      (smoothExtensionTangent (I := I) x v x) =
-      (s - s₀) • ((s - s₀) •
-        DifferentialGeometry.Geometry.Operator.metricSharp (I := I)
-          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x
-          (linearizedKoszulCovec (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀)
-            (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s₀) x
-            (linearizedKoszulSharpField (I := I) g₀ T T' hδ hδ' s₀ s
-              (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
-              (smoothExtensionTangent (I := I) x w) x)
-            (smoothExtensionTangent (I := I) x v x))) := by
-    have h1 : diffSec (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀))
-        (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))
-        (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
-        (smoothExtensionTangent (I := I) x w) x =
-        (s - s₀) • linearizedKoszulSharpField (I := I) g₀ T T' hδ hδ' s₀ s
-          (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
-          (smoothExtensionTangent (I := I) x w) x :=
-      connectionDifference_metricPerturbationPath_eq_smul_sharp (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
-        hs₀mem hsmem x (smoothExtensionTangent (I := I) x w x)
-        (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x)
-    rw [h1, map_smul, smul_apply]
-    congr 1
-    exact connectionDifference_metricPerturbationPath_eq_smul_sharp (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
-      hs₀mem hsmem x
-      (linearizedKoszulSharpField (I := I) g₀ T T' hδ hδ' s₀ s
-        (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
-        (smoothExtensionTangent (I := I) x w) x)
-      (smoothExtensionTangent (I := I) x v x)
-  rw [hA, hB, hQ1, hQ2]
+    exact congrArg (fun u : TangentSpace I x => (s - s₀) • u)
+      (connectionDifference_metricPerturbationPath_eq_smul_sharp (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
+        hs₀mem hsmem x (sharp Y Z x) e)
+  rw [hA, hB, hQ, hQ]
   rw [show ∀ (A B qa qb : TangentSpace I x),
       ((s - s₀) • A - (s - s₀) • B) + ((s - s₀) • ((s - s₀) • qa) - (s - s₀) • ((s - s₀) • qb))
         = (s - s₀) • (A - B + (s - s₀) • qa - (s - s₀) • qb) from

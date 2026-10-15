@@ -608,7 +608,13 @@ theorem hgapJF8_loc_of_producers_fresh_P6HA_CHN {P : OrientedThreeStage.{u}} {g 
     hgapJF8_loc_P6KT2 F q (p6FineEta_C11GT6 ε) (p6CoarseCHN_CHN.{u} (p6FineEta_C11GT6 ε))
       (p6CoarseCHN_CHN.{u} (p6FineEta_C11GT6 ε))
       (p6CoarseCHN_CHN.{u} (p6FineEta_C11GT6 ε)).toNNReal ε C1 C2 Ctime T₀ Qt :=
-  hgapJF8_loc_of_producers_P6KT2c_CHN hanti hδq records hP5L hTD ha₀ hHI hT₀ hJ11F8
-    (ObservedHistory.hJ15F8_loc_of_fresh_P6HA_CHN hanti hfresh) hOpenF8J
+  by
+    have hJ15F8 := ObservedHistory.hJ15F8_loc_of_fresh_P6HA_CHN
+      (F := F) (q := q) (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
+      (a₀ := a₀) (T₀ := T₀) (Qt := Qt) hanti hfresh
+    exact hgapJF8_loc_of_producers_P6KT2c_CHN
+      (P := P) (g := g) (F := F) (q := q) (ε := ε) (C1 := C1) (C2 := C2)
+      (Ctime := Ctime) (Ctime₀ := Ctime₀) (a₀ := a₀) (T₀ := T₀) (Qt := Qt)
+      hanti hδq records hP5L hTD ha₀ hHI hT₀ hJ11F8 hJ15F8 hOpenF8J
 end ObservedHistory
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

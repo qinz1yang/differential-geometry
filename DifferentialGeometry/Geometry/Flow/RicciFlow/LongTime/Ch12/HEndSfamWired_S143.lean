@@ -184,10 +184,12 @@ theorem hEndSfam_wired_S143 {P : OrientedThreeStage.{u}} {g : P.Metric}
               (postMetric F.observation s)) (f s hs (E (μ, y))) = ENNReal.ofReal r ∧
             ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric s⁻¹
               (inv_pos.mpr (lt_of_lt_of_le ht hs.1)) (postMetric F.observation s))
-              (f s hs (E (μ, y))) r) :=
-  fun wstar hw old Hold sold mold _Rold H S Φ C hcan _hW _hESC hMIN =>
-    hEnd_wired_S143 F H wstar 1 S Φ C hcan old Hold sold mold hHG03 hHG06 hMIN
-      (holdF old Hold sold mold H) (hNewLimF wstar hw old Hold sold mold H) (hthickWF wstar hw H)
+              (f s hs (E (μ, y))) r) := by
+  intro wstar hw old Hold sold mold _Rold H S Φ C hcan _hW _hESC hMIN
+  refine hEnd_wired_S143 F H wstar 1 S Φ C hcan old Hold sold mold hHG03 hHG06 hMIN ?_ ?_ ?_
+  · exact holdF old Hold sold mold H
+  · exact hNewLimF wstar hw old Hold sold mold H
+  · exact hthickWF wstar hw H
 
 end CX3
 

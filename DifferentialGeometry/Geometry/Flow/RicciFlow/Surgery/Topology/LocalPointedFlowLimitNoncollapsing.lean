@@ -73,12 +73,12 @@ theorem isKappaNoncollapsed_of_local_flow_limit_on_openClosed_of_time_lt
   have hr : 0 < r := B.radius_pos
   have ht0 : t ≤ 0 := time.2.2
   have htT : -T < t := time.2.1
-  have hlowT : -T < t - r ^ 2 := (hB.1 ⟨le_rfl, by nlinarith⟩).1
+  have hlowT : -T < t - r ^ 2 := (hB.1 ⟨le_rfl, sub_le_self t (sq_nonneg r)⟩).1
   have hcpt : ∀ ρ : ℝ, IsCompact (riemannianClosedBallOf (G t) p ρ) :=
     fun ρ => (hcomplete t ⟨htT, ht0⟩).closedEBall_isCompact p ρ
   obtain ⟨k₁, hk₁⟩ := (hcpt r).elim_directed_cover (fun k => (V k : Set P.M))
     (fun k => (V k).isOpen) (fun x _ => mem_iUnion.2 (hVcover x)) hVmono.directed_le
-  obtain ⟨k₂, hk₂⟩ := hcex (r ^ 2 - t) (by linarith)
+  obtain ⟨k₂, hk₂⟩ := hcex (r ^ 2 - t) (by linarith only [hlowT])
   set k : ℕ := max k₁ k₂
   have hKV : riemannianClosedBallOf (G t) p r ⊆ (V k : Set P.M) :=
     hk₁.trans (hVmono (le_max_left k₁ k₂))
@@ -89,14 +89,15 @@ theorem isKappaNoncollapsed_of_local_flow_limit_on_openClosed_of_time_lt
     exact bot_le
   have hpV : p ∈ (V k : Set P.M) := hKV hpK
   set eps : ℝ := min (1 / 10) (1 / (40 * r ^ 2))
-  have hr2 : 0 < r ^ 2 := by positivity
-  have heps : 0 < eps := lt_min (by norm_num) (by positivity)
+  have hr2 : 0 < r ^ 2 := sq_pos_of_pos hr
+  have heps : 0 < eps :=
+    lt_min (by norm_num) (div_pos (by norm_num) (mul_pos (by norm_num) hr2))
   have heps10 : eps ≤ 1 / 10 := min_le_left _ _
   have hepsK : 40 * eps ≤ 1 / r ^ 2 := by
     have h1 : eps ≤ 1 / (40 * r ^ 2) := min_le_right _ _
     have h2 : 40 * (1 / (40 * r ^ 2)) = 1 / r ^ 2 := by field_simp
-    linarith
-  have htk : t ∈ Icc (-c k) 0 := ⟨by linarith, ht0⟩
+    linarith only [h1, h2]
+  have htk : t ∈ Icc (-c k) 0 := ⟨by linarith only [hk, hr2], ht0⟩
   have hfψ : Tendsto (fun i => f (ψ i)) atTop atTop := (hf.comp hψ).tendsto_atTop
   have hev : ∀ᶠ i in atTop, N k ≤ ψ i ∧
       IsSolutionOn ({ base.metric := h k (f (ψ i)) } :
@@ -140,17 +141,17 @@ theorem isKappaNoncollapsed_of_local_flow_limit_on_openClosed_of_time_lt
   set a : ℝ := -(c k + min (τ k) T) / 2 with ha
   have hmin1 : c k < min (τ k) T := lt_min (hcτ k) (hcT k)
   have haτ : -τ k ≤ a := by
-    have := min_le_left (τ k) T
+    have hminτ := min_le_left (τ k) T
     rw [ha]
-    linarith
+    linarith only [hmin1, hminτ]
   have haT : -T < a := by
-    have := min_le_right (τ k) T
+    have hminT := min_le_right (τ k) T
     rw [ha]
-    linarith
+    linarith only [hmin1, hminT]
   have hac : a < -c k := by
     rw [ha]
-    linarith
-  have ha0 : a ≤ 0 := by linarith [hc k]
+    linarith only [hmin1]
+  have ha0 : a ≤ 0 := by linarith only [hac, hc k]
   let Da := RealTimeInterval.closed a 0 ha0
   let Sw : ∀ i, SolutionOn (I := I3) (M := V k) Da := fun i =>
     (({ base.metric := h k (f (m i)) } : SolutionOn (I := I3) (M := W k (f (m i)))
@@ -182,33 +183,33 @@ theorem isKappaNoncollapsed_of_local_flow_limit_on_openClosed_of_time_lt
     intro K hK q e he
     obtain ⟨j₀, hj⟩ := hconv k K hK q e he
     refine ⟨j₀, fun i hi s hs => ?_⟩
-    obtain ⟨_, hb⟩ := hj (i + i₀) (by omega)
+    obtain ⟨_, hb⟩ := hj (i + i₀) (hi.trans (Nat.le_add_right i i₀))
     exact hb s hs
   have hJ : Icc (t - r ^ 2) t ⊆ Icc (-c k) 0 := by
     intro s hs
-    exact ⟨by linarith [hs.1], hs.2.trans ht0⟩
+    exact ⟨by linarith only [hk, hs.1], hs.2.trans ht0⟩
   have hcmp := eventually_metricComparisonOn_of_local_flow_convergence (V k) Sw hSw Glim hGlim
     (a := a) (c := -c k) (b := 0) hac (neg_neg_of_pos (hc k)) rfl (fun _ hx => hx)
     (P.metric.restrictOpen (V k)) hconvW (fun i => h k (f (m i)))
     (fun i => (E i : P.M → W k (f (m i)))) hpair
-    (uniqueDiffOn_Icc (show t - r ^ 2 < t by linarith)) hJ (hcpt r) hKV 2 heps
+    (uniqueDiffOn_Icc (sub_lt_self t hr2)) hJ (hcpt r) hKV 2 heps
   obtain ⟨i, ⟨C⟩⟩ := hcmp.exists
   have hti := hi₀ _ (hm i)
   have hwin5 : Icc (t - (r / 5) ^ 2) t ⊆ Icc (-τ k) 0 := by
     intro s hs
     refine ⟨?_, hs.2.trans ht0⟩
-    have h1 : t - r ^ 2 ≤ t - (r / 5) ^ 2 := by nlinarith
-    linarith [hs.1, hcτ k]
+    have h1 : t - r ^ 2 ≤ t - (r / 5) ^ 2 := by nlinarith only [sq_nonneg r]
+    linarith only [hs.1, hk, hcτ k, h1]
   have hcurvG : ∀ s ∈ Icc (t - r ^ 2) t, ∀ y ∈ riemannianBallOf (G t) p r,
       r ^ 4 * normSq0S (G s) y 4 (metricRm04At (G s) y) ≤ 1 := by
     intro s hs y hy
     simpa only [FlowMetricBall.rmNormSq, SolutionFamily.rm04, metricRm04_apply] using
       hB.2 s hs y hy
-  refine ⟨by positivity, ?_⟩
+  refine ⟨div_pos hκ (by norm_num), ?_⟩
   rw [hdim]
   exact C.volume_ball_ge_of_image_parabolic_volume_bound hr (hcomplete t ⟨htT, ht0⟩)
     (hKV.trans (hsrcE i)) heps heps10 hepsK hκ.le hcurvG
-    (hti.2.2.2 (E i p) (r / 5) (by positivity) hti.2.2.1 hwin5)
+    (hti.2.2.2 (E i p) (r / 5) (div_pos hr (by norm_num)) hti.2.2.1 hwin5)
 
 theorem parabolicallyKappaNoncollapsedBelowScale_of_local_flow_limit_on_openClosed
     {X : PointedRiemannianSeq.{u, 0, 0} I3} {P : PointedRiemannianManifold.{u, 0, 0} I3}

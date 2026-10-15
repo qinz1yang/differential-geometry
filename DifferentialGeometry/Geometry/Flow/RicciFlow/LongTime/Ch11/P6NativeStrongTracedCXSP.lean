@@ -38,8 +38,8 @@ private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by s
 private theorem cylinder_rmNormSq_le_one_CXSP {s : ℝ} (hs : s ≤ 0) (y : Cylinder) :
     normSq0S (cylinderReferenceMetric s) y 4
       (metricRm04At (cylinderReferenceMetric s) y) ≤ 1 := by
-  have hmax : max (2 * (1 - s)) 1 = 2 * (1 - s) := max_eq_left (by linarith)
-  have hp : 0 < 2 * (1 - s) := by linarith
+  have hmax : max (2 * (1 - s)) 1 = 2 * (1 - s) := max_eq_left (by linarith only [hs])
+  have hp : 0 < 2 * (1 - s) := by linarith only [hs]
   have hprod : cylinderReferenceMetric s =
       (scaleMetric (max (2 * (1 - s)) 1)
         (lt_of_lt_of_le zero_lt_one (le_max_right _ _))
@@ -59,8 +59,8 @@ private theorem cylinder_rmNormSq_le_one_CXSP {s : ℝ} (hs : s ≤ 0) (y : Cyli
   have hi : 0 ≤ (2 * (1 - s))⁻¹ := inv_nonneg.mpr hp.le
   have hi' : (2 * (1 - s))⁻¹ ≤ 1 / 2 := by
     rw [inv_le_comm₀ hp (by norm_num)]
-    linarith
-  nlinarith
+    linarith only [hs]
+  nlinarith only [hi, hi']
 
 /-- The actual spatial comparison at every normalized time bounds Rm, without PDE reuse. -/
 private theorem strongNeck_rmNormSq_map_le_CXSP
@@ -99,7 +99,7 @@ private theorem strongNeck_rmNormSq_map_le_CXSP
   have horder : 2 ≤ ⌈eps⁻¹⌉₊ := by
     have hi : (2 : ℝ) ≤ eps⁻¹ := by
       rw [le_inv_comm₀ (by norm_num) nk.eps_pos]
-      linarith [nk.eps_small]
+      linarith only [nk.eps_small]
     exact_mod_cast hi.trans (Nat.le_ceil eps⁻¹)
   have hjet (j : ℕ) (hj : j ≤ 2) :
       metricDerivNorm j G ((nk.cylinder.metric s).restrictOpen O)
@@ -108,10 +108,10 @@ private theorem strongNeck_rmNormSq_map_le_CXSP
     exact nk.comparison.close j 0 (by simpa using hj.trans horder) s hs y hy
   have hpert := sqrt_normSq_metricRm04At_le_of_metricDerivNorm_le
     ((nk.cylinder.metric s).restrictOpen O) G z (delta := eps)
-      (by linarith [nk.eps_small]) hjet
+      (by linarith only [nk.eps_small]) hjet
   have href : Real.sqrt (normSq0S ((nk.cylinder.metric s).restrictOpen O) z 4
       (metricRm04At ((nk.cylinder.metric s).restrictOpen O) z)) ≤ 1 := by
-    rw [rmNormSq_restrictOpen_CXCC,
+    simp only [rmNormSq_restrictOpen_CXCC,
       nk.cylinder.metric_eq_cylinderReferenceMetric hs.2]
     exact (Real.sqrt_le_sqrt (cylinder_rmNormSq_le_one_CXSP hs.2 y)).trans_eq
       Real.sqrt_one
@@ -124,9 +124,9 @@ private theorem strongNeck_rmNormSq_map_le_CXSP
     have hn := Real.sqrt_nonneg
       (normSq0S ((nk.cylinder.metric s).restrictOpen O) z 4
         (metricRm04At ((nk.cylinder.metric s).restrictOpen O) z))
-    nlinarith
+    nlinarith only [hpert, href, heps, hsmall, hprod, hn]
   dsimp only [G] at hbound
-  rw [rmNormSq_scaleMetric_CXCC, riemannNormSq_cross,
+  simp only [rmNormSq_scaleMetric_CXCC, riemannNormSq_cross,
     rmNormSq_restrictOpen_CXCC] at hbound
   change Real.sqrt (Q⁻¹ ^ 2 * normSq0S (S.base.metric (t + s / Q)) (nk.map y) 4
     (metricRm04At (S.base.metric (t + s / Q)) (nk.map y))) ≤ 1200 at hbound
@@ -138,8 +138,10 @@ private theorem strongNeck_rmNormSq_map_le_CXSP
   have hnonneg := Real.sqrt_nonneg
     (normSq0S (S.base.metric (t + s / Q)) (nk.map y) 4
       (metricRm04At (S.base.metric (t + s / Q)) (nk.map y)))
-  have hQ := nk.Q_pos
-  nlinarith
+  calc
+    _ = (Real.sqrt (normSq0S (S.base.metric (t + s / Q)) (nk.map y) 4
+        (metricRm04At (S.base.metric (t + s / Q)) (nk.map y)))) ^ 2 := hsqrt.symm
+    _ ≤ _ := by simpa only [pow_two, mul_comm] using mul_self_le_mul_self hnonneg hbound
 
 private theorem spatialNeck_metric_cast_map_CXSP
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
@@ -199,12 +201,12 @@ theorem native_strong_branch_traced_CXSP
       (spatialNeck_metric_cast_map_CXSP htop nk.toSpatialNeck)
   have hinv : (1 : ℝ) < eps⁻¹ := by
     rw [lt_inv_comm₀ (by norm_num) nk.eps_pos]
-    linarith [nk.eps_small]
+    linarith only [nk.eps_small]
   have hrad : 1 / (2 * Real.sqrt Q) ≤ Real.sqrt (1 - eps) / Real.sqrt Q := by
     have hroot := Real.sqrt_pos.mpr hQ
-    have hs := Real.sq_sqrt (show 0 ≤ 1 - eps by linarith [nk.eps_small])
+    have hs := Real.sq_sqrt (show 0 ≤ 1 - eps by linarith only [nk.eps_small])
     have hn := Real.sqrt_nonneg (1 - eps)
-    have hh : 1 / 2 ≤ Real.sqrt (1 - eps) := by nlinarith [nk.eps_small]
+    have hh : 1 / 2 ≤ Real.sqrt (1 - eps) := by nlinarith only [hs, hn, nk.eps_small]
     calc 1 / (2 * Real.sqrt Q) = (1 / 2) / Real.sqrt Q := by field_simp
       _ ≤ _ := div_le_div_of_nonneg_right hh hroot.le
   have hball : ∀ z ∈ riemannianBallOf g y (1 / (2 * Real.sqrt Q)),
@@ -247,7 +249,7 @@ theorem native_strong_branch_traced_CXSP
     let zU : U := ⟨z, hzU⟩
     let B := Classical.choice (E.survive z hzU)
     have hwdom : w ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ := by
-      exact ⟨hw.1, by linarith [hw.2.1], by linarith [hw.2.2]⟩
+      exact ⟨hw.1, by linarith only [hw.2.1, hinv], by linarith only [hw.2.2, hinv]⟩
     have hwu : nk.map w = zU := Subtype.ext hwz
     have hall (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v)
         (hvt : v ≤ ⟨H.horizon, H.horizon_nonneg, le_rfl⟩) :
@@ -264,14 +266,14 @@ theorem native_strong_branch_traced_CXSP
         constructor
         · have hi : Q * Q⁻¹ = 1 := mul_inv_cancel₀ hQ.ne'
           have hm := mul_le_mul_of_nonneg_left hav' hQ.le
-          nlinarith
+          nlinarith only [hi, hm]
         · exact mul_nonpos_of_nonneg_of_nonpos hQ.le (sub_nonpos.mpr hv')
       have ht : H.horizon + Q * ((v : ℝ) - H.horizon) / Q = v := by
         rw [mul_div_cancel_left₀ _ (show Q ≠ 0 from hQ.ne')]
         ring
       have hn := strongNeck_rmNormSq_map_le_CXSP nk hs hwdom
-      rw [hscalar, ht, hwu, hwindow v hav,
-        normSq0S_metricRm04At_localPullMetric] at hn
+      rw [hscalar, ht, hwu] at hn
+      simp only [hwindow v hav, normSq0S_metricRm04At_localPullMetric] at hn
       have hp : E.atStage (H.activeStage v) (H.activeStage_mono hav) (Fin.le_last _) zU =
           B.point (H.activeStage v) (H.activeStage_mono hav) (Fin.le_last _) := by
         rfl

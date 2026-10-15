@@ -188,30 +188,38 @@ theorem bcg01_boundary_support_lists_BCG1_IDX4
   obtain ⟨δP, hδP, hpair⟩ := bsa06_pair_BDRY2.{0}
   obtain ⟨δC, hδC, hcurv⟩ := bsa04_row.{0}
   refine ⟨min δ2 (min δP δC), lt_min hδ2 (lt_min hδP hδC), a₂, ha₂, fun γ hγ hγ1 => ?_⟩
-  obtain ⟨β₀, hβ₀, hβ₀a, hT2⟩ := hT2 γ hγ hγ1
+  specialize hT2 γ hγ hγ1
+  rcases hT2 with ⟨β₀, hβ₀, hβ₀a, hT2⟩
   refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
-  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hT2⟩ := hT2 βc γc hβc hβγ hγc hγc1
+  specialize hT2 βc γc hβc hβγ hγc hγc1
+  rcases hT2 with ⟨σ₀, hσ₀, Δ₀, hΔ₀, hT2⟩
   refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
   have hΔpos : 0 < Δ := lt_trans (div_pos (by norm_num) hβ₂) hΔ
-  obtain ⟨τ₀, hτ₀, bc₀, hbc₀, hT2⟩ := hT2 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
+  specialize hT2 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
+  rcases hT2 with ⟨τ₀, hτ₀, bc₀, hbc₀, hT2⟩
   refine ⟨τ₀, hτ₀, bc₀, hbc₀, fun σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 s b' s' i1 i2 i3 i4 i5
     i6 i7 i8 => ?_⟩
-  obtain ⟨a₀, b₁, ha₀, hb₁, hT2⟩ := hT2 σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 s b' s' i1 i2 i3
+  specialize hT2 σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 s b' s' i1 i2 i3
     i4 i5 i6 i7 i8
+  rcases hT2 with ⟨a₀, b₁, ha₀, hb₁, hT2⟩
   refine ⟨a₀, b₁, ha₀, hb₁, fun σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 => ?_⟩
-  obtain ⟨w₀, hw₀, hT2⟩ := hT2 σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5
+  specialize hT2 σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5
+  rcases hT2 with ⟨w₀, hw₀, hT2⟩
   refine ⟨w₀, hw₀, fun w hw hww hwc b hb l1 l2 l3 l4 => ?_⟩
-  obtain ⟨b₀, hb₀, hT2⟩ := hT2 w hw hww hwc b hb l1 l2 l3 l4
+  specialize hT2 w hw hww hwc b hb l1 l2 l3 l4
+  rcases hT2 with ⟨b₀, hb₀, hT2⟩
   refine ⟨b₀, hb₀, fun β hβ2 hβ1 hβ1b hβ11 hβ3 hreq ζ hζ1 hζ2 εB hεB hεB1 hεBβ => ?_⟩
-  obtain ⟨εr, δ', Λ', hεr, hεr1, hδ', hΛ', hT2⟩ := hT2 β hβ2 hβ1 hβ1b hβ11 hβ3 ζ hζ1 hζ2
+  specialize hT2 β hβ2 hβ1 hβ1b hβ11 hβ3 ζ hζ1 hζ2
+  rcases hT2 with ⟨εr, δ', Λ', hεr, hεr1, hδ', hΛ', hT2⟩
   refine ⟨εr, δ', Λ', hεr, hεr1, hδ', hΛ', fun T hT hTΛ e he he1 Lmax hLmax δ₀ hδ₀ hδ₀S W _ g B
     hcoll hder => ?_⟩
-  obtain ⟨V, hTV, δ, hδ, hδδ', hev⟩ := hT2 T hT hTΛ e he he1 Lmax hLmax δ₀ hδ₀
+  specialize hT2 T hT hTΛ e he he1 Lmax hLmax δ₀ hδ₀
     (hδ₀S.trans (min_le_left _ _)) W g B hcoll hder
+  rcases hT2 with ⟨V, hTV, δ, hδ, hδδ', hev⟩
   refine ⟨V, hTV, δ, hδ, hδδ', ?_⟩
   have hV0 : 0 ≤ V := hT.le.trans hTV
   obtain ⟨hw', hw'c⟩ := lpa01_volume_bounds_BDRY5 hΛ hw hwc
-  have hβsq : 0 < β 1 ^ 2 / 1000 := by positivity
+  have hβsq : 0 < β 1 ^ 2 / 1000 := div_pos (pow_pos hβ1 2) (by norm_num)
   have hnR : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
   have htail : ∀ᶠ n : ℕ in atTop,
       (3 : ℝ) ≤ (n : ℝ) ∧
@@ -268,8 +276,7 @@ theorem bcg01_boundary_support_lists_BCG1_IDX4
   -- the collar smallness for `P`
   have hcolP : ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
       ρ ((P.cusp.collar i).toFun q) ≤ β 1 ^ 3 / 2000 := by
-    rw [hP]
-    exact hcol
+    exact hP.symm ▸ hcol
   have hsmall : ∀ (i : Fin P.cusp.count), ∀ q ∈ cuspDomain, q.2.val 0 ≤ 96 →
       ρ ((P.cusp.collar i).toFun q) ≤ β 1 ^ 3 / (2000 * (1 + 0)) := by
     intro i q _ hq
@@ -296,8 +303,7 @@ theorem bcg01_boundary_support_lists_BCG1_IDX4
       ofReal_five_lt_distanceToBoundary_BDRY1 (W n) (g n) hRpos.le hR5 hyg
     have hyW : @scaledSplittingRank.{0, 0} (W n).Carrier (inducedMetricSpace (g n)) ρ hρpos β
         y.val = 0 := by
-      rw [← hrank y hy5]
-      exact hy0
+      exact (hrank y hy5).symm.trans hy0
     exact P.zeroBall_disjoint_enlargedCollar_96 i ρ hρpos β ζ 0 hβ1 hζ1 hζ2 le_rfl hδβ hεBβ
       (hsmall i) z.val _ V n hV0 h300 hR (hscale z.val) hz10 ⟨y.val, hyg, hyW⟩
   -- the four-family cover on `D ≥ 35`

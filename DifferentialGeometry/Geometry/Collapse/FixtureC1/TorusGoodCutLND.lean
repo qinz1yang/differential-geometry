@@ -84,32 +84,29 @@ theorem torRegChain_goodCut_LND (hεr : εr < 1 / 2)
         IsSmoothEmbedding (𝓡 1) 𝓘(ℝ, E3) ∞ f ∧ range f = C.toGaf02ChainE.cutQ_R74 0 ⁻¹' {w} := by
   have hn := R.cut_numerics_OCL hT
   have hrow := R.torus_row_numbers_OFC hT
+  let P := torRegPacketsZ_OFC R hT hlc Kf δ εr Λz oM
+  let D : CutChoiceOn74 C.toGaf02ChainE :=
+    C.goodCutOn_OCL (P := P) hεr hn.1 hn.2.1 hn.2.2
   have hz : C.toGaf02ChainE.zeroUnion_ZSP35 = ∅ := by
     unfold Gaf02ChainE.zeroUnion_ZSP35
     refine iUnion_eq_empty.2 fun k => ?_
     have hk := (Set.Finite.mem_toFinset _).1 k.2
     exact absurd hk (notMem_empty _)
-  have hf := C.goodCutOn_facts_OCL (P := torRegPacketsZ_OFC R hT hlc Kf δ εr Λz oM) hεr hn.1
+  have hf := C.goodCutOn_facts_OCL (P := P) hεr hn.1
     hn.2.1 hn.2.2
   have hj := (Set.Finite.mem_toFinset
     (torRegPackets_OFC R hT hlc Kf δ εr Λz).circle.finite_centres
     (a := torRegOrigin_OFC R)).mpr (torRegPackets_origin_mem_OFC R hT hlc)
   have hpc := C.toGaf02ChainE.gaf07_circle_piece_GAFD C.c_two_lt hrow.1 hrow.2 ⟨_, hj⟩
   obtain ⟨w₀, hw₀, -⟩ := hpc.2.surjOn (mem_ball_self (by norm_num) : (0 : ℝ²) ∈ ball 0 4)
-  refine ⟨C.goodCutOn_OCL (P := torRegPacketsZ_OFC R hT hlc Kf δ εr Λz oM) hεr hn.1 hn.2.1
-    hn.2.2, hz, ?_, hf.2.2.2, rfl, ⟨w₀, mem_iUnion.2 ⟨_, hw₀.2⟩, hw₀.1⟩,
-    (C.goodCutOn_circleSource_OCL (P := torRegPacketsZ_OFC R hT hlc Kf δ εr Λz oM) hεr hn.1
+  refine ⟨D, hz, ?_, hf.2.2.2, rfl, ⟨w₀, mem_iUnion.2 ⟨_, hw₀.2⟩, hw₀.1⟩,
+    (C.goodCutOn_circleSource_OCL (P := P) hεr hn.1
       hn.2.1 hn.2.2 hrow.1 hrow.2).1, fun w hw => ?_⟩
-  · have key : ∀ Z : Set (torRegTorus_OFC R), Z = ∅ →
-        Z ∪ (C.goodCutOn_OCL (P := torRegPacketsZ_OFC R hT hlc Kf δ εr Λz oM) hεr hn.1 hn.2.1
-          hn.2.2).slimSet ∪ (C.goodCutOn_OCL (P := torRegPacketsZ_OFC R hT hlc Kf δ εr Λz oM)
-          hεr hn.1 hn.2.1 hn.2.2).M₂ = univ →
-        (C.goodCutOn_OCL (P := torRegPacketsZ_OFC R hT hlc Kf δ εr Λz oM) hεr hn.1 hn.2.1
-          hn.2.2).slimSet ∪ (C.goodCutOn_OCL (P := torRegPacketsZ_OFC R hT hlc Kf δ εr Λz oM)
-          hεr hn.1 hn.2.1 hn.2.2).M₂ = univ :=
-      fun Z hZ h => by rwa [hZ, empty_union] at h
-    exact key _ hz hf.2.2.1
-  · exact C.goodCutOn_circle_fibre_OCL (P := torRegPacketsZ_OFC R hT hlc Kf δ εr Λz oM) hεr
+  · have key : ∀ Z A B : Set (torRegTorus_OFC R), Z = ∅ →
+        Z ∪ A ∪ B = univ → A ∪ B = univ :=
+      fun Z A B hZ h => by rwa [hZ, empty_union] at h
+    exact key _ _ _ hz hf.2.2.1
+  · exact C.goodCutOn_circle_fibre_OCL (P := P) hεr
       hn.1 hn.2.1 hn.2.2 hrow.1 hrow.2 hw
 
 end Torus

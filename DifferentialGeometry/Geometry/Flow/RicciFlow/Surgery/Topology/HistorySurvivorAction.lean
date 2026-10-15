@@ -274,25 +274,25 @@ theorem exists_backwardSurvivor_isSolutionOn_action_mem_history
       rw [he] at ht
       exact False.elim ((not_lt_of_ge hs) (ht.1.trans ht.2))
     · have hjlt : j.val < last := lt_of_le_of_ne j.property.2 hjlast
-      obtain ⟨i, hi⟩ : ∃ i : Fin H.eventCount, j.val = i.castSucc := by
-        have hjN : j.val.val < H.eventCount := lt_of_lt_of_le hjlt (Fin.le_last last)
-        exact ⟨⟨j.val.val, hjN⟩, Fin.ext rfl⟩
       rcases j with ⟨j, hjfirst, hjlast'⟩
-      dsimp only at hi
-      subst j
-      have hiLast : i.succ ≤ last := hjlt
-      have hstage := H.mapsTo_regularizedStage_Ioo T 0 v i.castSucc ht
-      simp only [stageDomain, Fin.lastCases_castSucc, mem_Ico] at hstage
-      have hh := (hslabs i hjfirst hiLast _ ⟨hstage.1, hstage.2.le⟩).trans
-        (H.backwardSurvivorSlabMetric_before first last hlt.le i hjfirst hiLast hstage.2)
-      simpa only [stageMetric, Fin.lastCases_castSucc, f] using hh
+      cases j using Fin.lastCases with
+      | last => exact (not_lt_of_ge (Fin.le_last last) hjlt).elim
+      | cast i =>
+        have hiLast : i.succ ≤ last := hjlt
+        have hstage := H.mapsTo_regularizedStage_Ioo T 0 v i.castSucc ht
+        simp only [stageDomain, Fin.lastCases_castSucc, mem_Ico] at hstage
+        have hh := (hslabs i hjfirst hiLast _ ⟨hstage.1, hstage.2.le⟩).trans
+          (H.backwardSurvivorSlabMetric_before first last hlt.le i hjfirst hiLast hstage.2)
+        simpa only [stageMetric, Fin.lastCases_castSucc, f] using hh
   have hmem := H.action_mem_regularizedC1ActionValues_of_common_curve first last hlt.le f hf
     (fun i hi hl z => H.backwardSurvivorMap_crossing first last hlt.le i hi hl z) S hS T le_rfl hv
     hupper hlower (fun t ht => by
       change H.time first ≤ T - t ^ 2 ∧ T - t ^ 2 ≤ H.time last
       have ht2 := (sq_le_sq₀ ht.1 hv).mpr ht.2
-      rw [hv2] at ht2
-      constructor <;> dsimp only [T] <;> nlinarith [sq_nonneg t]) hmetric γ hγ
+      refine ⟨?_, sub_le_self _ (sq_nonneg t)⟩
+      calc
+        H.time first = T - v ^ 2 := by rw [hv2]; simp only [T, sub_sub_cancel]
+        _ ≤ T - t ^ 2 := sub_le_sub_left ht2 T) hmetric γ hγ
   simpa only [f, backwardSurvivorMap_last] using hmem
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory

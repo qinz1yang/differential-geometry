@@ -37,11 +37,11 @@ private theorem central_sphere_edist_lt_of_round_edist_lt
     (scaleMetric (metricScalarAt g x) nk.Q_pos g) (by norm_num : (0 : ℝ) ≤ 1) hcomp
   simp only [Function.comp_apply, hstart, hend] at hdist
   have hupper := (collar_pathELength_bounds nk.cylinder _ nk.map nk.comparison rfl
-    nk.eps_pos.le (by linarith [nk.eps_small]) (by norm_num) nk.domain hcyl hinside).2
+    nk.eps_pos.le (by linarith only [nk.eps_small]) (by norm_num) nk.domain hcyl hinside).2
   have htrans := nk.cylinder.transverse_length_le 0 hgamma
   have hsqrt : Real.sqrt (2 : ℝ) ≤ 2 := (Real.sqrt_le_iff).mpr ⟨by norm_num, by norm_num⟩
   have hsqrt' : Real.sqrt (1 + eps) ≤ 2 :=
-    (Real.sqrt_le_iff).mpr ⟨by norm_num, by linarith [nk.eps_small]⟩
+    (Real.sqrt_le_iff).mpr ⟨by norm_num, by linarith only [nk.eps_small]⟩
   calc
     _ ≤ ENNReal.ofReal (Real.sqrt (1 + eps)) *
         (ENNReal.ofReal (Real.sqrt 2) *
@@ -50,7 +50,12 @@ private theorem central_sphere_edist_lt_of_round_edist_lt
     _ ≤ ENNReal.ofReal (4 : ℝ) *
         metricPathELength (roundMetric (E := ThreeSpace) (n := 2)) gamma 0 1 := by
       rw [← mul_assoc, ← ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
-      exact mul_le_mul' (ENNReal.ofReal_le_ofReal (by nlinarith [Real.sqrt_nonneg (1 + eps)])) le_rfl
+      apply mul_le_mul' _ le_rfl
+      apply ENNReal.ofReal_le_ofReal
+      calc
+        Real.sqrt (1 + eps) * Real.sqrt 2 ≤ 2 * 2 :=
+          mul_le_mul hsqrt' hsqrt (Real.sqrt_nonneg _) (by norm_num)
+        _ = 4 := by norm_num
     _ < ENNReal.ofReal (4 : ℝ) * ENNReal.ofReal r :=
       (ENNReal.mul_lt_mul_iff_right (by norm_num) ENNReal.ofReal_ne_top).mpr hlength
     _ = _ := (ENNReal.ofReal_mul (by norm_num)).symm

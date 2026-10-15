@@ -151,7 +151,13 @@ theorem lpa05_selected_core_boundary_withCarrier
   refine ⟨V, hTV, δ, hδ0, hδδ', ?_⟩
   filter_upwards [hW] with i hi ρ hρ hρc hρw
   obtain ⟨N, C, mN, cN, hMN, mC, o, u, hmodels, Z, hcore, -⟩ := hi ρ hρ hρc hρw
+  have hmodels_core := fun b => (hmodels b).2.2.2.2.1
+  clear h hW hi hmodels hmetric hα hstand hK hA hder hΛ hw hwc hρc hρw
   refine ⟨N, C, mN, cN, hMN, mC, o, u, Z, fun c hc ρ' hρ' => ?_⟩
+  obtain ⟨T₀, hT₀, Ψ, hΨs, hΨi⟩ := hcore c hc ρ' hρ'
+  obtain ⟨hclu, hfru⟩ := core_cases_frontier (u (Z.zero c hc).model)
+    (hmodels_core (Z.zero c hc).model) hT₀
+  clear hcore hmodels_core
   have hR := (Z.zero c hc).radius_pos
   obtain ⟨hlip, -, hclose, -, -, -, -, -, -, -, ⟨O', hO'o, hO'sub, hO'sm, hne⟩, -⟩ :=
     (Z.zero c hc).radial_spec
@@ -171,22 +177,20 @@ theorem lpa05_selected_core_boundary_withCarrier
     rw [@Metric.infDist_singleton (X i) ((mX i).rescale ((Z.zero c hc).radius)⁻¹
       (inv_pos.mpr hR)).toPseudoMetricSpace] at h1
     exact h1
-  obtain ⟨T₀, hT₀, Ψ, hΨs, hΨi⟩ := hcore c hc ρ' hρ'
-  obtain ⟨hclu, hfru⟩ := core_cases_frontier (u (Z.zero c hc).model)
-    (hmodels (Z.zero c hc).model).2.2.2.2.1 hT₀
   have hAc : IsClosed {x | (Z.zero c hc).radial x ≤ ρ'} := isClosed_le hηc continuous_const
   refine ⟨hfr, fun q hq => mvfderiv_gradFun_pos _ (hne q (hlevel q hq)), fun x hx => ?_,
     fun x hx => ?_, T₀, hT₀, Ψ, hΨs, hΨi, ?_⟩
   · have h1 := (abs_lt.mp (hcl x)).2
     have h2 : ((Z.zero c hc).radius)⁻¹ * dist x (Z.zero c hc).center < ρ' - e := by
       rw [inv_mul_lt_iff₀ hR]
-      linarith
-    linarith
+      simpa only [mul_comm] using hx
+    linarith only [h1, h2]
   · have h1 := (abs_lt.mp (hcl x)).1
     have hx' : (Z.zero c hc).radial x ≤ ρ' := hx
-    have h2 : ((Z.zero c hc).radius)⁻¹ * dist x (Z.zero c hc).center < ρ' + e := by linarith
+    have h2 : ((Z.zero c hc).radius)⁻¹ * dist x (Z.zero c hc).center < ρ' + e := by
+      linarith only [h1, hx']
     rw [inv_mul_lt_iff₀ hR] at h2
-    linarith
+    simpa only [mul_comm] using h2
   · rw [← hfr, partialDiffeomorph_image_frontier_of_subset_source Ψ hAc hΨs (hΨi ▸ hclu), hΨi, hfru]
 
 end DifferentialGeometry.Geometry.Collapse

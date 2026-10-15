@@ -303,21 +303,23 @@ theorem WindowedModelWitness.terminal_ball_isCompact_subset_inner_ball
     have hRm : ∀ r ∈ Icc (-1 : ℝ) 0,
         normSq0S (P.base.metric r) y 4 (P.base.rm04 r y) ≤ K0 ^ 2 := by
       intro r hr
-      exact hcurv r ⟨by linarith [hr.1], hr.2⟩ y (hhalfsub hy)
+      exact hcurv r ⟨(show (-4 : ℝ) ≤ -1 by norm_num).trans hr.1, hr.2⟩ y (hhalfsub hy)
     have hh := (metric_inner_exp_bounds_of_curvature_bound P hP hslab' hreg' y hRm
       (s := -1) (t := 0) (by norm_num) (by norm_num) v).2
     have hpower : L ^ 2 = Real.exp (18 * K0) := by
       dsimp only [L]
       rw [sq, ← Real.exp_add]
       congr 1
-      ring
+      rw [← add_mul, show (9 : ℝ) + 9 = 18 by norm_num]
     rw [hpower]
-    norm_num [ThreeSpace, Real.sqrt_sq hK0.le] at hh
+    have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+    norm_num only [hdim, Real.sqrt_sq hK0.le, Nat.cast_ofNat, mul_one, one_mul,
+      sub_zero, zero_sub, neg_neg, mul_assoc] at hh
     exact hh
   have hr : (1 : ℝ) / (4 * L) < (1 / 2) / L := by
     rw [div_div]
     apply div_lt_div_of_pos_left zero_lt_one (by positivity)
-    nlinarith
+    exact mul_lt_mul_of_pos_right (by norm_num : (2 : ℝ) < 4) hL
   exact closedBall_isCompact_subset_of_local_metric_lower (P.base.metric (-1))
     (P.base.metric 0) x (by norm_num) hL hr hhalf hlower
 

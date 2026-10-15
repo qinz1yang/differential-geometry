@@ -379,6 +379,64 @@ private theorem strict_tower_difference_bound
   rw [hZeq q v, shrinkingCylinderMetric_eq_flow] at hh
   exact hh.trans_lt hη
 
+private theorem eventually_strict_reparametrized_error_norm_on_compact
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
+    (g : ℝ → SmoothRiemannianMetric I M)
+    (A B : ℝ → Tensor0SField (I := I) (M := M) ∞ 2)
+    {K : Set M} (hK : IsCompact K) {c ε : ℝ} (hc : c < -1)
+    (hregular : ∀ y ∈ K, ∃ V : Set E, IsOpen V ∧ extChartAt I y y ∈ V ∧
+      V ⊆ (extChartAt I y).target ∧
+      (∀ i j : Fin (Module.finrank ℝ E), ContDiffOn ℝ ∞
+        (fun z : ℝ × E => DifferentialGeometry.Geometry.Operator.chartGramOnE
+          (I := I) (g z.1) y i j z.2) (Icc c 0 ×ˢ V)) ∧
+      (∀ slots : Fin 2 → Fin (Module.finrank ℝ E), ContDiffOn ℝ ∞
+        (fun z : ℝ × E => A z.1 ((extChartAt I y).symm z.2)
+          (fun j => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber
+            (I := I) y (slots j) ((extChartAt I y).symm z.2)))
+          (Icc c 0 ×ˢ V)) ∧
+      (∀ slots : Fin 2 → Fin (Module.finrank ℝ E), ContDiffOn ℝ ∞
+        (fun z : ℝ × E => B z.1 ((extChartAt I y).symm z.2)
+          (fun j => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber
+            (I := I) y (slots j) ((extChartAt I y).symm z.2)))
+          (Icc c 0 ×ˢ V)))
+    (time scale : ℕ → ℝ) (htime : Tendsto time atTop (𝓝 0))
+    (hscale : Tendsto scale atTop (𝓝 1))
+    (hsource : ∀ n, MapsTo (parabolicTime (time n) (scale n)) (Icc (-1 : ℝ) 0) (Icc c 0))
+    (r q : ℕ)
+    (hstrict : ∀ t ∈ Icc (-1 : ℝ) 0, ∀ x ∈ K,
+      tensor02CovDerivNormWith r (A t - B t) (g t) (g t) x < ε) :
+    ∀ᶠ n in atTop, ∀ t ∈ Icc (-1 : ℝ) 0, ∀ x ∈ K,
+      tensor02CovDerivNormWith r
+        ((scale n * (scale n)⁻¹ ^ q) • A (parabolicTime (time n) (scale n) t) - B t)
+        (g t) (g t) x < ε := by
+  have hscaleMetric (metric : SmoothRiemannianMetric I M) :
+      scaleMetric 1 zero_lt_one metric = metric := by
+    apply SmoothRiemannianMetric.ext_inner
+    intro x v w
+    rw [scaleMetric_inner, one_mul]
+  have hcoef : Tendsto (fun n => scale n * (scale n)⁻¹ ^ q) atTop (𝓝 1) := by
+    simpa only [inv_one, one_pow, one_mul] using
+      hscale.mul ((hscale.inv₀ one_ne_zero).pow q)
+  have hlim := eventually_strict_weighted_error_norm_on_compact g A B hK
+    (J := Icc c 0) (L := Icc c 0) hregular
+    time scale (fun _ => 1) (fun n => scale n * (scale n)⁻¹ ^ q) (fun _ => 1)
+    (t₀ := 0) (Q₀ := 1) (c₀ := 1) (alpha₀ := 1) (beta₀ := 1)
+    one_ne_zero (fun _ => zero_lt_one) zero_lt_one htime hscale
+    tendsto_const_nhds hcoef tendsto_const_nhds (lo := (-1 : ℝ)) (hi := 0) (eps := ε) r
+    (fun n t ht => hsource n ht)
+    (fun n t ht => by simpa only [div_one] using
+      (show t ∈ Icc c 0 from ⟨hc.le.trans ht.1, ht.2⟩))
+    (fun t ht => by simpa only [div_one, zero_add] using
+      (show t ∈ Icc c 0 from ⟨hc.le.trans ht.1, ht.2⟩))
+    (fun t ht => by simpa only [div_one] using
+      (show t ∈ Icc c 0 from ⟨hc.le.trans ht.1, ht.2⟩)) (by
+      intro t ht x hx
+      simpa only [div_one, zero_add, one_smul, hscaleMetric] using hstrict t ht x hx)
+  simpa only [parabolicTime, div_one, one_smul, hscaleMetric] using hlim
+
 private theorem exists_neck_metric_time_towers_with_strict_reparametrized_bounds
     {δ ε c a : ℝ} (hac : a < c) (hc : c < -1) (k : ℕ)
     (S : SolutionOn (I := NeckCylinderModel) (M := neckBuffer δ)
@@ -417,11 +475,10 @@ private theorem exists_neck_metric_time_towers_with_strict_reparametrized_bounds
   let _ : SigmaCompactSpace (neckBuffer δ) := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen NeckCylinderModel
       (neckBuffer δ).isOpen)
-  let C : SolutionOn (I := NeckCylinderModel) (M := neckBuffer δ)
-      (RealTimeInterval.closed a 0 (by linarith)) :=
+  let C : type_of% S :=
     { base.metric := fun t =>
         (PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ) }
-  have hC : IsSolutionOn C := shrinkingCylinderMetric_isSolutionOn_neckBuffer_closed
+  have hC := shrinkingCylinderMetric_isSolutionOn_neckBuffer_closed
     δ a (by linarith)
   have hc0 : c < 0 := by linarith
   obtain ⟨A, B, hA0, hB0, hAd, hBd, hdiff, hregular⟩ :=
@@ -432,44 +489,22 @@ private theorem exists_neck_metric_time_towers_with_strict_reparametrized_bounds
   refine ⟨A, B, hA0, hB0, hAd, hBd, hZeq, ?_⟩
   intro time scale htime hscale hsource
   obtain ⟨η, hη, hbound⟩ := hbound
-  have hscaleMetric (g : SmoothRiemannianMetric NeckCylinderModel (neckBuffer δ)) :
-      scaleMetric 1 zero_lt_one g = g := by
-    apply SmoothRiemannianMetric.ext_inner
-    intro x v w
-    rw [scaleMetric_inner, one_mul]
   have hpair (r q : ℕ) (hrq : r + 2 * q ≤ k) :
       ∀ᶠ n in atTop, ∀ t ∈ Icc (-1 : ℝ) 0, ∀ x ∈ neckClosedTest δ,
         tensor02CovDerivNormWith r
           ((scale n * (scale n)⁻¹ ^ q) • A q (parabolicTime (time n) (scale n) t) - B q t)
           (C.base.metric t) (C.base.metric t) x < ε := by
-    have hcoef : Tendsto (fun n => scale n * (scale n)⁻¹ ^ q) atTop (𝓝 1) := by
-      simpa only [inv_one, one_pow, one_mul] using
-        hscale.mul ((hscale.inv₀ one_ne_zero).pow q)
     have hstrict (t : ℝ) (ht : t ∈ Icc (-1 : ℝ) 0) (x : neckBuffer δ)
         (hx : x ∈ neckClosedTest δ) :
         tensor02CovDerivNormWith r (A q t - B q t)
           (C.base.metric t) (C.base.metric t) x < ε :=
       strict_tower_difference_bound hc hη A B Z hZeq r q
         (hbound r q hrq) ht x hx
-    have hlim := eventually_strict_weighted_error_norm_on_compact C.base.metric (A q) (B q)
-      (isCompact_neckClosedTest δ)
-      (J := Icc c 0) (L := Icc c 0) (fun y _hy => by
+    exact eventually_strict_reparametrized_error_norm_on_compact C.base.metric (A q) (B q)
+      (isCompact_neckClosedTest δ) hc (fun y _hy => by
         obtain ⟨V, hV, hpV, hVt, hg, hA, hB⟩ := hregular y
         exact ⟨V, hV, hpV, hVt, hg, hA q, hB q⟩)
-      time scale (fun _ => 1) (fun n => scale n * (scale n)⁻¹ ^ q) (fun _ => 1)
-      (t₀ := 0) (Q₀ := 1) (c₀ := 1) (alpha₀ := 1) (beta₀ := 1)
-      one_ne_zero (fun _ => zero_lt_one) zero_lt_one htime hscale
-      tendsto_const_nhds hcoef tendsto_const_nhds (lo := (-1 : ℝ)) (hi := 0) (eps := ε) r
-      (fun n t ht => hsource n ht)
-      (fun n t ht => by simpa only [div_one] using
-        (show t ∈ Icc c 0 from ⟨hc.le.trans ht.1, ht.2⟩))
-      (fun t ht => by simpa only [div_one, zero_add] using
-        (show t ∈ Icc c 0 from ⟨hc.le.trans ht.1, ht.2⟩))
-      (fun t ht => by simpa only [div_one] using
-        (show t ∈ Icc c 0 from ⟨hc.le.trans ht.1, ht.2⟩)) (by
-        intro t ht x hx
-        simpa only [div_one, zero_add, one_smul, hscaleMetric] using hstrict t ht x hx)
-    simpa only [parabolicTime, div_one, one_smul, hscaleMetric] using hlim
+      time scale htime hscale hsource r q hstrict
   have hfinite : {ij : ℕ × ℕ | ij.1 + 2 * ij.2 ≤ k}.Finite := by
     apply ((Finset.range (k + 1)).product (Finset.range (k + 1))).finite_toSet.subset
     intro ij hij

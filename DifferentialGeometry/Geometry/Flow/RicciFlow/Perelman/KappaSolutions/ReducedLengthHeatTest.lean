@@ -281,20 +281,14 @@ theorem ancient_redLength_time_deriv_add_laplacian_lower_test
       (F.S.base.metric (-tau)) := by
     simpa only [LeviCivita] using
       leviCivitaConnectionOfMetric_isMetricCompatible (I := I) (F.S.base.metric (-tau))
-  have hminEq : IsLocalMin (fun y => phi (tau, y) - psi (tau, extChartAt I q y)) q := by
-    filter_upwards [heq] with y hy
-    change phi (tau, q) - psi (tau, extChartAt I q q) ≤ phi (tau, y) - psi (tau, extChartAt I q y)
-    rw [heq0, hy, sub_self, sub_self]
   have hminEq' : IsLocalMin (fun y => psi (tau, extChartAt I q y) - phi (tau, y)) q := by
     filter_upwards [heq] with y hy
     change psi (tau, extChartAt I q q) - phi (tau, q) ≤ psi (tau, extChartAt I q y) - phi (tau, y)
     rw [heq0, hy, sub_self, sub_self]
-  have hlap := le_antisymm
-    (laplacian_le_of_isLocalMin_sub (LeviCivita (I := I) (F.S.base.metric (-tau)))
-      (F.S.base.metric (-tau)) hcov BoundarylessManifold.isInteriorPoint hspacepsi hspace hminEq')
-    (laplacian_le_of_isLocalMin_sub (LeviCivita (I := I) (F.S.base.metric (-tau)))
-      (F.S.base.metric (-tau)) hcov BoundarylessManifold.isInteriorPoint hspace hspacepsi hminEq)
-  rw [hdt, hlap, laplacian_time_slice_comp_extChartAt (F.S.base.metric (-tau)) q hq psi hpsi]
+  have hlap := laplacian_le_of_isLocalMin_sub (LeviCivita (I := I) (F.S.base.metric (-tau)))
+    (F.S.base.metric (-tau)) hcov BoundarylessManifold.isInteriorPoint hspacepsi hspace hminEq'
+  apply (add_le_add le_rfl hlap).trans
+  rw [hdt, laplacian_time_slice_comp_extChartAt (F.S.base.metric (-tau)) q hq psi hpsi]
   exact htest
 
 theorem ancient_redLength_conjugate_heat_lower_test

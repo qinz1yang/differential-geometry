@@ -193,12 +193,19 @@ theorem hMY_concl_of_c1_limit_trimmed_HC2_R15T
                 Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) Q z) := by
   intro U δ hδ hU G ι γU q hsm hMor hneg hbd
   obtain ⟨⟨ρ₀, hρ₀, hρ₀1, hcol, -⟩, -⟩ :=
-    trim_collar_of_HC_clauses_MR1 t a ha ρ hρ hcvx γU q hsm hMor hbd hneg
-  obtain ⟨⟨Q, hQ⟩, -⟩ := closed_rank_of_HC_clauses_KP t a ha ρ hρ hcvx γU q hsm hMor hbd
-  exact ⟨ρ₀, hρ₀, hρ₀1, fun r hr hr1 v hv hinj hval hchart hder =>
-    hMY_concl_of_hNT_MYN t a ha ρ hρ hcvx γU q hsm hMor hneg hbd
-      (noTransverse_of_c1_limit_trimmed_R15T hQ hcol (hρ₀.trans hr) hr hr1.le
-        hv hinj hval hchart hder)⟩
+    trim_collar_of_HC_clauses_MR1 (P := P) (g := g) (F := F)
+      t a ha ρ hρ hcvx γU q hsm hMor hbd hneg
+  obtain ⟨⟨Q, hQ⟩, -⟩ :=
+    closed_rank_of_HC_clauses_KP (P := P) (g := g) (F := F)
+      t a ha ρ hρ hcvx γU q hsm hMor hbd
+  refine ⟨ρ₀, hρ₀, hρ₀1, ?_⟩
+  intro r hr hr1 v hv hinj hval hchart hder
+  refine hMY_concl_of_hNT_MYN (P := P) (g := g) (F := F)
+    t a ha ρ hρ hcvx γU q hsm hMor hneg hbd ?_
+  exact noTransverse_of_c1_limit_trimmed_R15T
+    (E := EuclideanSpace ℝ (Fin 3)) (M := U)
+    (q := q) (Q := Q) (r := r) (ρ₀ := ρ₀) (v := v)
+    hQ hcol (hρ₀.trans hr) hr hr1.le hv hinj hval hchart hder
 
 /-- Consumer（sanity：G1 的空真情形）：trimmed 盘 `q_r` 单射（例如已经嵌入）时，trimmed 谓词由
 `noTransverse_of_injective_MYN` 空真成立，于是 G1 给出原盘 `diskExtension q` 上的 `hNT` 结论

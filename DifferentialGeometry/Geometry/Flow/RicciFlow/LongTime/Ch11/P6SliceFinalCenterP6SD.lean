@@ -990,17 +990,18 @@ theorem ObservedHistory.hbcadC_final_of_hclosC_sepRhoF_P6SD
             (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤
           C * R n := by
   subst hKh
-  have hUVC := ObservedHistory.hUVC_of_selection_Cg_sepRho_P6SD (Ctime' := Ctime') (Cg := Cg) hC2
-    (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin
-    hroom hdistσ hκR hclosC rfl hCg hRn1 hcanK hacc hrad hord hscaleK hslabK hT₀ hrX hsmall hclock
-    aP haP hpin hRa T₀X hT₀X hOldX hdfin
-  have hUVCF := ObservedHistory.hUVCF_of_selection_Cg_sepRho_P6SD (Ctime' := Ctime') (Cg := Cg) hC2
-    hfin hG Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin hroom hdistσ hκRF
-    hclosCF hCg hRn1 hcanK hacc hrad hord hscaleK hslabK hderF hT₀ hrX hsmall hclock aP haP hpin
-    hRa T₀X hT₀X hOldX hdfin
-  exact ObservedHistory.hbcadC_lateHI_of_slice_data_final_cond_local_P6SD hεle hκ hphi hCg hfin hG
+  refine ObservedHistory.hbcadC_lateHI_of_slice_data_final_cond_local_P6SD
+    (C1 := C1) (C2 := C2) (Cgrad := C2.toNNReal) hεle hκ hphi hCg hfin hG
     recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK hpinchF hderF σ y R hRpos
-    hRn1 hT₀ Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV hdistQC hUVC hUVCF
+    hRn1 hT₀ Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV hdistQC ?_ ?_
+  · exact ObservedHistory.hUVC_of_selection_Cg_sepRho_P6SD (Ctime' := Ctime') (Cg := Cg) hC2
+      (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin
+      hroom hdistσ hκR hclosC rfl hCg hRn1 hcanK hacc hrad hord hscaleK hslabK hT₀ hrX hsmall hclock
+      aP haP hpin hRa T₀X hT₀X hOldX hdfin
+  · exact ObservedHistory.hUVCF_of_selection_Cg_sepRho_P6SD (Ctime' := Ctime') (Cg := Cg) hC2
+      hfin hG Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin hroom hdistσ hκRF
+      hclosCF hCg hRn1 hcanK hacc hrad hord hscaleK hslabK hderF hT₀ hrX hsmall hclock aP haP hpin
+      hRa T₀X hT₀X hOldX hdfin
 
 /-- **consumer（期 4 调用形，final，`_P6SD`）**：F7″ 的输出逐字付 κ 条件形 driver
 `exists_subseq_forall_depthExtendable_kappaC_P6KA` 的 `hbcadC` 槽（DEPTH4C 主定理 final 支 hbcadC 槽同形）。 -/

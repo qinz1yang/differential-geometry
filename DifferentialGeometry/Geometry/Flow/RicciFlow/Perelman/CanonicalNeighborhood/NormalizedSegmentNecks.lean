@@ -47,8 +47,16 @@ theorem exists_strongNeck_near_long_minimizing_segment (kappa B : ℝ)
     have hdivide : -(eps * Q)⁻¹ < s / Q := by
       have hh := (div_lt_div_iff_of_pos_right hQpos).mpr hs.1
       simpa only [modelDepth, neg_div, div_eq_mul_inv, mul_inv_rev, mul_comm, neg_mul] using hh
-    exact ⟨by dsimp only [parabolicTime]; linarith [hstart.1],
-      by dsimp only [parabolicTime]; linarith [div_neg_of_neg_of_pos hs.2 hQpos, ht.2]⟩
+    constructor
+    · dsimp only [parabolicTime]
+      exact lt_of_le_of_lt hstart.1 (by
+        simpa only [sub_eq_add_neg] using add_lt_add_of_le_of_lt (le_refl t) hdivide)
+    · dsimp only [parabolicTime]
+      calc
+        t + s / Q < t + 0 :=
+          add_lt_add_of_le_of_lt (le_refl t) (div_neg_of_neg_of_pos hs.2 hQpos)
+        _ = t := add_zero t
+        _ ≤ 0 := ht.2
   let _ : ConnectedSpace (X.term i).M := X.connected i
   apply hneck (X.term i).M (X.interval i) (X.term i).S (X.term i).isSolution
     eps x t W heps hreg ⟨o⟩ γ a b tau

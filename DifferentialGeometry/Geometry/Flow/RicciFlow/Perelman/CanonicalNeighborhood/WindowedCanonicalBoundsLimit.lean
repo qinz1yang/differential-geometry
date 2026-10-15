@@ -54,6 +54,7 @@ theorem CanonicalWitness.eventually_scalar_bounds_of_windowed_models
   let _ : TopologicalSpace L.M := L.topology
   let _ : ChartedSpace ThreeSpace L.M := L.charted
   let _ : IsManifold I3 ∞ L.M := L.smooth
+  let _ : IsManifold I3 1 L.M := IsManifold.of_le (n := ∞) (by decide)
   let _ : T2Space L.M := L.t2
   let _ : SigmaCompactSpace L.M := L.sigmaCompact
   have hC2 : 0 < C2 := zero_lt_one.trans_le K.one_le_comparison_constant
@@ -68,7 +69,7 @@ theorem CanonicalWitness.eventually_scalar_bounds_of_windowed_models
   have herr : 243 * (1 + 9 * C2) * eta ≤ (2 * C2)⁻¹ := by
     rw [← one_div]
     apply (le_div_iff₀ (by positivity : 0 < 2 * C2)).mpr
-    nlinarith
+    nlinarith only [hsmall]
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   let _ : RegularSpace L.M := inferInstance
   obtain ⟨U, hUopen, hKU, _, hUc⟩ :=
@@ -98,7 +99,7 @@ theorem CanonicalWitness.eventually_scalar_bounds_of_windowed_models
     refine ⟨by positivity, ?_⟩
     rw [show Module.finrank ℝ ThreeSpace = 3 from by simp [ThreeSpace]] at hric
     norm_num only at hric
-    nlinarith
+    nlinarith only [hric, hrm]
   have hRic (v w : TangentSpace I3 y) : |ricciTensor (L.S.base.metric 0) y v w| ≤
       (9 * C2) * Real.sqrt ((L.S.base.metric 0).inner y v v) *
         Real.sqrt ((L.S.base.metric 0).inner y w w) := by
@@ -116,12 +117,12 @@ theorem CanonicalWitness.eventually_scalar_bounds_of_windowed_models
     (N := L.M) (M := M (phi i)) (h := L.S.base.metric) (g := g i) (F := Psi i)
     cmp U' (subset_closure.trans hsource)
     subset_closure (show (0 : ℝ) ∈ Icc (-1 : ℝ) 0 by norm_num) heta.le
-    (by linarith) le_rfl (hKU hy) hRic
+    (by linarith only [heta4]) le_rfl (hKU hy) hRic
   have herror : |metricScalarAt (g i 0) (Psi i y) - L.S.scalar 0 y| ≤ (2 * C2)⁻¹ := by
     apply hdiff.trans
     have hh := scalarComparisonC_le (n := 3) heta.le heta4 (by positivity : 0 ≤ 9 * C2)
     norm_num only [Nat.cast_ofNat, Nat.cast_pow, Nat.cast_mul, Nat.cast_add] at hh
-    exact hh.trans (by nlinarith [herr])
+    exact hh.trans (by nlinarith only [herr])
   have hnorm : metricScalarAt (g i 0) (Psi i y) =
       ((S (phi i)).scalar (t (phi i)) (x (phi i)))⁻¹ *
         (S (phi i)).scalar (t (phi i)) (Psi i y) := by
@@ -133,15 +134,16 @@ theorem CanonicalWitness.eventually_scalar_bounds_of_windowed_models
   rw [hscalar, mul_one, mul_one] at hmod
   have hinv : C2⁻¹ = 2 * (2 * C2)⁻¹ := by field_simp
   have hbound : (2 * C2)⁻¹ ≤ C2 := by
-    have hh := inv_le_one_of_one_le₀ (by linarith [K.one_le_comparison_constant] : 1 ≤ 2 * C2)
+    have hh := inv_le_one_of_one_le₀ (by linarith only [K.one_le_comparison_constant] : 1 ≤ 2 * C2)
     exact hh.trans K.one_le_comparison_constant
   have habs := abs_le.mp herror
   have hlo : (2 * C2)⁻¹ ≤ ((S (phi i)).scalar (t (phi i)) (x (phi i)))⁻¹ *
       (S (phi i)).scalar (t (phi i)) (Psi i y) := by
     rw [hinv] at hmod
-    linarith
+    linarith only [hmod.1, habs.1]
   have hhi : ((S (phi i)).scalar (t (phi i)) (x (phi i)))⁻¹ *
-      (S (phi i)).scalar (t (phi i)) (Psi i y) ≤ 2 * C2 := by linarith
+      (S (phi i)).scalar (t (phi i)) (Psi i y) ≤ 2 * C2 := by
+    linarith only [hmod.2, habs.2, hbound]
   have hlo' := mul_le_mul_of_nonneg_left hlo (W (phi i)).scalar_pos.le
   have hhi' := mul_le_mul_of_nonneg_left hhi (W (phi i)).scalar_pos.le
   rw [← mul_assoc, mul_inv_cancel₀ (W (phi i)).scalar_pos.ne', one_mul] at hlo' hhi'

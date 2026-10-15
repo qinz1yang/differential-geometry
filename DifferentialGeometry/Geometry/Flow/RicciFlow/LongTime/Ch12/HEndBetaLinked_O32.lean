@@ -318,7 +318,9 @@ theorem hpi03_discrete_from_beta_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
     le_mul_of_one_le_left hTpos.le (one_le_pow₀ one_le_two)
   have hpow : ∀ i j : ℕ, i ≤ j → 2 ^ i * T ≤ 2 ^ j * T := fun i j hij =>
     mul_le_mul_of_nonneg_right (pow_le_pow_right₀ one_le_two hij) hTpos.le
-  have hdouble : ∀ j : ℕ, 2 ^ (j + 1) * T = 2 * (2 ^ j * T) := fun j => by ring
+  have hdouble : ∀ j : ℕ, 2 ^ (j + 1) * T = 2 * (2 ^ j * T) := fun j => by
+    rw [pow_succ]
+    ac_rfl
   let ν : ℕ → ℕ := fun j => Nat.findGreatest (fun n => Th n ≤ 2 ^ j * T) j
   have h0 : ∀ j : ℕ, Th 0 ≤ 2 ^ j * T := fun j => hThT.trans (hTle j)
   have hthr : ∀ j : ℕ, Th (ν j) ≤ 2 ^ j * T := fun j =>
@@ -348,31 +350,33 @@ theorem hpi03_discrete_from_beta_O32 {P : OrientedThreeStage.{u}} {g : P.Metric}
       rfl, fun _ => rfl⟩
   have hSj := fun j : ℕ =>
     hS (ν j) (2 ^ j * T) (2 ^ (j + 1) * T) (htj j) (hthr j) (hdouble j) (st j).1 (st j).2
-  have hρmono : Monotone (fun j => (ν j : ℝ) + 1) := fun i j hij => by
-    dsimp only
-    linarith [(Nat.cast_le (α := ℝ)).2 (hνmono hij)]
+  have hρmono : Monotone (fun j => (ν j : ℝ) + 1) := fun i j hij =>
+    add_le_add ((Nat.cast_le (α := ℝ)).2 (hνmono hij)) le_rfl
   refine ⟨fun j => fS (ν j) (2 ^ j * T) (2 ^ (j + 1) * T) (htj j) (hthr j) (hdouble j) (st j).1 (st j).2,
     fun j => ES (ν j) (2 ^ j * T) (2 ^ (j + 1) * T) (htj j) (hthr j) (hdouble j) (st j).1 (st j).2,
     fun j => 1 / ((ν j : ℝ) + 1), fun j => (ν j : ℝ) + 1, ν,
-    ⟨fun j => by positivity, tendsto_one_div_add_atTop_nhds_zero_nat.comp hν, hρmono,
+    ⟨fun j => div_nonneg zero_le_one (add_nonneg (Nat.cast_nonneg _) zero_le_one),
+    tendsto_one_div_add_atTop_nhds_zero_nat.comp hν, hρmono,
     Filter.tendsto_atTop_add_const_right _ 1 (tendsto_natCast_atTop_atTop.comp hν),
-    fun j => by positivity, hνmono, hν, fun j => (hSj j).2.2.1, fun j => (hSj j).2.2.2.1,
+    fun j => add_pos_of_nonneg_of_pos (Nat.cast_nonneg _) zero_lt_one,
+    hνmono, hν, fun j => (hSj j).2.2.1, fun j => (hSj j).2.2.2.1,
     fun j => (hSj j).2.2.2.2.1, fun j => (hSj j).2.2.2.2.2.1, fun j => (hSj j).2.2.2.2.2.2.1,
     fun j => (hSj j).2.2.2.2.2.2.2.1, ?_,
     fun j t ht => ⟨((hSj j).2.2.2.2.2.2.2.2.2.1 t ht).1, ((hSj j).2.2.2.2.2.2.2.2.2.1 t ht).2.1, ((hSj j).2.2.2.2.2.2.2.2.2.1 t ht).2.2.1⟩,
     fun j s hs => ((hSj j).2.2.2.2.2.2.2.2.2.1 s hs).2.2.2,
     fun j t ht μ y hy => (hSj j).2.2.2.2.2.2.2.2.2.2 t ht μ y hy⟩, ?_⟩
   · intro j h1 h2 p hp
-    have hle : (ν j : ℝ) ≤ ν (j + 1) := Nat.cast_le.2 (hνmono (Nat.le_succ j))
-    have hnn : (0 : ℝ) ≤ ν j := Nat.cast_nonneg _
     have hsub : riemannianBallOf H.metric H.basepoint (2 * ((ν j : ℝ) + 1)) ⊆
         riemannianBallOf H.metric H.basepoint (4 * ((ν (j + 1) : ℝ) + 1)) :=
-      riemannianBallOf_mono _ _ (by linarith)
+      riemannianBallOf_mono _ _ (calc
+        2 * ((ν j : ℝ) + 1) ≤ 2 * ((ν (j + 1) : ℝ) + 1) :=
+          mul_le_mul_of_nonneg_left (hρmono (Nat.le_succ j)) (by norm_num)
+        _ ≤ 4 * ((ν (j + 1) : ℝ) + 1) :=
+          mul_le_mul_of_nonneg_right (by norm_num)
+            (add_nonneg (Nat.cast_nonneg _) zero_le_one))
     have e1 := (hSj j).2.2.2.2.2.2.2.2.1 h1 p hp
     have e2 := (hSj (j + 1)).2.1 h2 p (hsub hp)
-    refine e1.trans ?_
-    rw [← hst j]
-    exact e2.symm
+    exact e1.trans ((congrFun (hst j) p).symm.trans e2.symm)
   · intro h0 p hp
     exact ((hSj 0).2.1 h0 p hp).trans (congrFun hst0 p)
 

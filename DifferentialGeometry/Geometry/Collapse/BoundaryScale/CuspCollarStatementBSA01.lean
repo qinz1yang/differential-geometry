@@ -91,7 +91,9 @@ theorem bsa01_row :
   intro W g K δ hK hδ0 hδ B
   have hδS' : δ ≤ δS := hδ.trans (min_le_left _ _)
   have hδc : δ ≤ 1 / 100 := hδ.trans (min_le_right _ _)
-  exact ⟨fun i => bsa01_second_fundamental_form (by omega) hδ0 hδc B i,
-    h W g K δ hK hδ0 hδS' B⟩
+  refine And.intro ?_ (h W g K δ hK hδ0 hδS' B)
+  intro i
+  exact @bsa01_second_fundamental_form.{u} W g K δ
+    (Nat.le_trans (Nat.le_succ 1) hK) hδ0 hδc B i
 
 end DifferentialGeometry.Geometry.Collapse

@@ -550,8 +550,13 @@ theorem hbd_stage_late_P6HB {P : OrientedThreeStage.{u}} {g : P.Metric}
     have h1k := h1 k
     have hT := hTc k
     rw [← hi k]
-    nlinarith [mul_le_mul_of_nonneg_left has' hck.le,
-      mul_nonneg hck.le (by nlinarith : (0 : ℝ) ≤ (Tn k : ℝ) - 2)]
+    have hhalf : (Tn k : ℝ) / 2 ≤ (σ k : ℝ) := by
+      linarith only [hcl, h1k, has']
+    calc
+      ((k : ℝ) + 1) / 2 ≤ c k * (Tn k : ℝ) / 2 :=
+        div_le_div_of_nonneg_right hT (by norm_num)
+      _ = c k * ((Tn k : ℝ) / 2) := mul_div_assoc _ _ _
+      _ ≤ c k * (σ k : ℝ) := mul_le_mul_of_nonneg_left hhalf hck.le
   have hloc : ∀ᶠ k in atTop, aSeed k < σ k → 0 < L k →
       LeftLocalizedBadAt_CXST (fun t : Icc (0 : ℝ) (Kh k).horizon => (t : ℝ))
         (fun t z => ¬ ∃ W : SpatialCanonicalWitness ((Kh k).stageMetric ((Kh k).activeStage t) t)
@@ -568,9 +573,13 @@ theorem hbd_stage_late_P6HB {P : OrientedThreeStage.{u}} {g : P.Metric}
             ((Kh k).activeStage_mono (hsT k))) (y k)) := by
     filter_upwards [hcapWL ind c hc i hlate] with k hW
     intro hak hLk
-    choose pp Rc hW using hW
+    obtain ⟨pp, Rc, hW⟩ := hW
     rw [hRdef k]
-    exact Rc.stage_localizedBad_trans_P6HB hW (haT k) (seedTrace k) (hsT k) (has k) (y k)
+    exact Rc.stage_localizedBad_trans_P6HB
+      (ε := ε) (C1 := C1) (C2 := C2) (C1f := C1f) (C2f := C2f) (m := m) (kk := kk)
+      (η₁ := η₁) (C1₁ := C1₁) (C2₁ := C2₁) (Ctime := Ctime)
+      (Tn := Tn k) (aSeed := aSeed k) (σ := σ k) (pT := pT k) (L := L k)
+      hW (haT k) (seedTrace k) (hsT k) (has k) (y k)
       (hi k) hak (hRdef k ▸ hRpos k) hLk
       (hfoot (ind k) (c k) (hc k) (i k) (σ k) (y k) (hi k) (hsel k))
       (htrans (ind k) (c k) (hc k) (i k))
@@ -582,15 +591,17 @@ theorem hbd_stage_late_P6HB {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hlo : ∀ k, (Kh k).time (i k).castSucc < σ k := fun k => by
     rw [hi k]
     exact (Kh k).time_strictMono (Fin.castSucc_lt_succ (i := i k))
-  have hdat := rerun_data_of_localized_ev_P6HB (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
+  have hdat := rerun_data_of_localized_ev_P6HB (Kh := Kh)
+    (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
+    (Bad := fun k t z => ¬ ∃ W : SpatialCanonicalWitness
+      ((Kh k).stageMetric ((Kh k).activeStage t) t) η₁ C1₁ C2₁ z, W.capTubeHasNeckChart η₁)
     Tn aSeed haT pT seedTrace σ y R L hsT has hRpos hRr hL hgood hwin hwin' hroom
     (fun k => (Kh k).time (i k).castSucc) hlo hloc
-  choose φ hφ hφk t z R' hsT' has' hR'def hlt hbad hR'pos hR'r hgood' hwin2 hwin3 hroom' hradii'
-    using hdat
+  obtain ⟨φ, hφ, hφk, t, z, R', hsT', has', hR'def, hlt, hbad, hR'pos, hR'r, hgood', hwin2,
+    hwin3, hroom', hradii'⟩ := hdat
   have hTc' : ∀ k : ℕ, (k : ℝ) + 1 ≤ c (φ k) * (Tn (φ k) : ℝ) := fun k => by
-    have h := hTc (φ k)
-    have hk : (k : ℝ) ≤ (φ k : ℝ) := by exact_mod_cast hφk k
-    linarith
+    have hk : (k : ℝ) ≤ (φ k : ℝ) := Nat.cast_le.mpr (hφk k)
+    exact (add_le_add hk (le_refl (1 : ℝ))).trans (hTc (φ k))
   exact hrerunE8 (fun k => ind (φ k)) (fun k => c (φ k)) (fun k => hc (φ k))
     (fun k => Tn (φ k)) (fun k => pT (φ k)) hTc' (fun k => aSeed (φ k)) (fun k => haT (φ k))
     (fun k => hclock (φ k)) (fun k => h1 (φ k)) (fun k => hsm (φ k)) (fun k => seedTrace (φ k))

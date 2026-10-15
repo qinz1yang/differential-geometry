@@ -144,14 +144,15 @@ theorem StrongNeck.comparison_jet_differentiableWithinAt_of_lt_one {x : M}
     DifferentiableWithinAt ℝ (fun r => nk.comparison.jet q r y v) (Icc (-1 : ℝ) 0) s := by
   let Q : ℝ := S.scalar t x
   have hQ : 0 < Q := nk.Q_pos
-  have hd0 : 0 ≤ d := by linarith [hs.1, hs.2]
+  have hd0 : 0 ≤ d := neg_nonpos.mp (hs.1.trans hs.2)
   set e : ℝ := (1 + d) / 2 with he
-  have hde : d < e := by rw [he]; linarith
-  have he1 : e < 1 := by rw [he]; linarith
-  have he0 : 0 < e := by rw [he]; linarith
+  have hde : d < e := by rw [he]; linarith only [hd]
+  have he1 : e < 1 := by rw [he]; linarith only [hd]
+  have he0 : 0 < e := by rw [he]; linarith only [hd0]
   have hQi : 0 < Q⁻¹ := inv_pos.mpr hQ
-  have hac : t - Q⁻¹ < t - e * Q⁻¹ := by nlinarith
-  have hct : t - e * Q⁻¹ < t := by nlinarith
+  have hac : t - Q⁻¹ < t - e * Q⁻¹ :=
+    sub_lt_sub_left (mul_lt_of_lt_one_left hQi he1) t
+  have hct : t - e * Q⁻¹ < t := sub_lt_self t (mul_pos he0 hQi)
   have hslab : Icc (t - Q⁻¹) t ⊆ D.carrier := nk.time_domain
   let w : Fin 2 → TangentSpace I3 (nk.map y) := fun j => mfderiv IC I3 nk.map y (v j)
   have hsource0 := (tensor0SEvalCLM (I := I3) (x := nk.map y) w).contDiff.comp_contDiffOn
@@ -165,9 +166,9 @@ theorem StrongNeck.comparison_jet_differentiableWithinAt_of_lt_one {x : M}
     constructor
     · change t - e * Q⁻¹ ≤ t + r / Q
       rw [neg_div, div_eq_mul_inv] at h1
-      linarith
+      linarith only [h1]
     · change t + r / Q ≤ t
-      linarith
+      exact add_le_of_nonpos_right h2
   have hsource : ContDiffOn ℝ ∞
       (fun r => (S.base.metric (parabolicTime t Q r)).inner (nk.map y) (w 0) (w 1))
       (Icc (-e) 0) := by
@@ -189,19 +190,22 @@ theorem StrongNeck.comparison_jet_differentiableWithinAt_of_lt_one {x : M}
         2 * (1 - r) * inner ℝ
           (show ThreeSpace from mfderiv I2 I3 (fun z : Sphere 2 => (z : ThreeSpace)) y.1 (v 0).1)
           (show ThreeSpace from mfderiv I2 I3 (fun z : Sphere 2 => (z : ThreeSpace)) y.1 (v 1).1) +
-            (v 0).2 * (v 1).2) := by fun_prop
+            (v 0).2 * (v 1).2) :=
+      ((contDiff_const.mul (contDiff_const.sub contDiff_id)).mul contDiff_const).add
+        contDiff_const
     exact hh.contDiffOn.congr (fun r hr => nk.cylinder.inner_eq r hr.2 y (v 0) (v 1))
   have hzero : ContDiffOn ℝ ∞ (fun r => nk.comparison.jet 0 r y v) (Icc (-e) 0) :=
     (hpull.sub hcylinder).congr (fun r _ => nk.comparison.jet_zero r y v)
-  have hse : s ∈ Icc (-e) 0 := ⟨by linarith [hs.1], hs.2⟩
+  have hse : s ∈ Icc (-e) 0 := ⟨(neg_le_neg hde.le).trans hs.1, hs.2⟩
   have hnhds : Icc (-e) 0 ∈ 𝓝[Icc (-1 : ℝ) 0] s := by
-    refine mem_nhdsWithin.mpr ⟨Ioi (-e), isOpen_Ioi, show -e < s by linarith [hs.1], ?_⟩
+    refine mem_nhdsWithin.mpr
+      ⟨Ioi (-e), isOpen_Ioi, (neg_lt_neg hde).trans_le hs.1, ?_⟩
     rintro r ⟨hr1, hr2⟩
     exact ⟨le_of_lt hr1, hr2.2⟩
   have hzeroAt : ContDiffWithinAt ℝ ∞ (fun r => nk.comparison.jet 0 r y v) (Icc (-1 : ℝ) 0) s := by
     rw [← contDiffWithinAt_inter' hnhds]
     exact (hzero s hse).mono inter_subset_right
-  have hs1 : s ∈ Icc (-1 : ℝ) 0 := ⟨by linarith [hs.1], hs.2⟩
+  have hs1 : s ∈ Icc (-1 : ℝ) 0 := ⟨(neg_le_neg hd.le).trans hs.1, hs.2⟩
   exact (DifferentialGeometry.Analysis.contDiffWithinAt_derivWithin_tower
     (f := fun b r => nk.comparison.jet b r y v)
     (uniqueDiffOn_Icc (by norm_num : (-1 : ℝ) < 0)) hs1 hzeroAt

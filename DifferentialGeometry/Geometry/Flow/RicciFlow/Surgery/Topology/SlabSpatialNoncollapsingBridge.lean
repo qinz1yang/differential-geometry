@@ -129,10 +129,10 @@ theorem exists_spatial_noncollapsing_of_parabolic_of_derivative_bound
   have hδ0 : 0 < δ := by positivity
   have hδ1 : δ < 1 := by
     rw [hδ, div_lt_one (by positivity)]
-    nlinarith
+    linarith only [hC0]
   have hδC : (Ctime : ℝ) * δ < 1 / 18 := by
     rw [hδ, mul_one_div, div_lt_div_iff₀ (by positivity) (by norm_num)]
-    nlinarith
+    linarith only [hC0]
   set c : ℝ := min (1 / 2) (min δ (1 / (18 * Cp))) with hc
   have hc0 : 0 < c := by positivity
   have hc1 : c ≤ 1 := (min_le_left _ _).trans (by norm_num)
@@ -146,14 +146,20 @@ theorem exists_spatial_noncollapsing_of_parabolic_of_derivative_bound
   have hτs : (τ : ℝ) < s := τ.2.2
   have hcr : (c * B.radius) ^ 2 ≤ δ * B.radius ^ 2 := by
     rw [mul_pow]
-    have : c ^ 2 ≤ δ := by nlinarith
+    have : c ^ 2 ≤ δ := by
+      calc
+        c ^ 2 = c * c := pow_two c
+        _ ≤ c * 1 := mul_le_mul_of_nonneg_left hc1 hc0.le
+        _ = c := mul_one c
+        _ ≤ δ := hcδ
     exact mul_le_mul_of_nonneg_right this hr2.le
-  have hcr1 : (c * B.radius) ^ 2 ≤ B.radius ^ 2 := hcr.trans (by nlinarith)
+  have hcr1 : (c * B.radius) ^ 2 ≤ B.radius ^ 2 := hcr.trans (by
+    simpa only [one_mul] using mul_le_mul_of_nonneg_right hδ1.le hr2.le)
   have hpar' : (B.shrink c hc0).IsParabolicallyRmControlled := by
     refine ⟨fun t ht => ⟨?_, lt_of_le_of_lt ht.2 hτs⟩, ?_⟩
     · have h := ht.1
       change (τ : ℝ) - (c * B.radius) ^ 2 ≤ t at h
-      linarith
+      linarith only [h, ha, hcr1]
     intro u hu x hx
     change (τ : ℝ) - (c * B.radius) ^ 2 ≤ u ∧ u ≤ (τ : ℝ) at hu
     change (c * B.radius) ^ 4 * Perelman.FlowMetricBall.rmNormSq G.flow u x ≤ 1
@@ -168,15 +174,16 @@ theorem exists_spatial_noncollapsing_of_parabolic_of_derivative_bound
       rw [lt_div_iff₀ hr2]
       exact hq
     have hsc := scalar_le_on_backward_window_of_derivativeBoundBefore G hder x hr hδ1 hδC
-      hτs ha hτt hq' hy u ⟨by linarith [hu.1], hu.2⟩
-    have hut : u ∈ Ico a s := ⟨by linarith [hu.1], lt_of_le_of_lt hu.2 hτs⟩
+      hτs ha hτt hq' hy u ⟨by linarith only [hu.1, hcr], hu.2⟩
+    have hut : u ∈ Ico a s :=
+      ⟨by linarith only [hu.1, ha, hcr1], lt_of_le_of_lt hu.2 hτs⟩
     have hpin :=
       Perelman.CanonicalNeighborhood.sqrt_rmNormSq_le_mul_max_scalar_one_of_phiAlmostNonnegative
         hPhi hpinch hdim hut x
     rw [← hCp] at hpin
     have h18 : 1 ≤ 18 / B.radius ^ 2 := by
       rw [le_div_iff₀ hr2]
-      nlinarith
+      nlinarith only [hr, hr1]
     have hmax : max (G.flow.scalar u x) 1 ≤ 18 / B.radius ^ 2 := max_le hsc h18
     have hsq : Real.sqrt (Perelman.FlowMetricBall.rmNormSq G.flow u x) ≤
         Cp * (18 / B.radius ^ 2) :=
@@ -187,8 +194,13 @@ theorem exists_spatial_noncollapsing_of_parabolic_of_derivative_bound
         field_simp
       have h2 : 18 * Cp * c ≤ 1 := by
         rw [le_div_iff₀ (by positivity)] at hcCp
-        linarith
-      have h3 : 18 * Cp * c ^ 2 ≤ 1 := by nlinarith
+        linarith only [hcCp]
+      have h3 : 18 * Cp * c ^ 2 ≤ 1 := by
+        calc
+          18 * Cp * c ^ 2 = (18 * Cp * c) * c := by ring
+          _ ≤ 1 * c := mul_le_mul_of_nonneg_right h2 hc0.le
+          _ = c := one_mul c
+          _ ≤ 1 := hc1
       calc (c * B.radius) ^ 2 * Real.sqrt (Perelman.FlowMetricBall.rmNormSq G.flow u x)
           ≤ (c * B.radius) ^ 2 * (Cp * (18 / B.radius ^ 2)) :=
             mul_le_mul_of_nonneg_left hsq (sq_nonneg _)
@@ -207,7 +219,7 @@ theorem exists_spatial_noncollapsing_of_parabolic_of_derivative_bound
         _ ≤ 1 := pow_le_one₀ hnn hkey
     · have : (c * B.radius) ^ 4 * Perelman.FlowMetricBall.rmNormSq G.flow u x ≤ 0 :=
         mul_nonpos_of_nonneg_of_nonpos (by positivity) hN.le
-      linarith
+      exact this.trans zero_le_one
   have hk := hpar τ (B.shrink c hc0) hτt hcρ hpar'
   have hvol : (B.shrink c hc0).volume ≤ B.volume :=
     Perelman.FlowMetricBall.volume_mono (Perelman.FlowMetricBall.shrink_nested B hc0 hc1)

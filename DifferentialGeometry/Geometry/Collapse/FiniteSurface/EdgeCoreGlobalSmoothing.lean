@@ -85,14 +85,14 @@ theorem finiteSurface_edge_model_core_global (o : ManifoldOrientation (𝓡 2) Z
             Icc (-(4 * Δ)) (4 * Δ) ×ˢ {x | dist x z₀ < 9 ∧ h x ≤ 4} ∧
           Icc (-(4 * Δ)) (4 * Δ) ×ˢ {x | dist x z₀ < 9 ∧ h x ≤ 4} ⊆
             interior (Icc (-(9 / 2 * Δ)) (9 / 2 * Δ) ×ˢ {z | dist z z₀ ≤ 5}) := by
-  have hε' : ε ≤ 1 := by linarith
+  have hε' : ε ≤ 1 := by linarith only [hε1]
   refine ⟨ε ^ 2 / 24000000, by positivity, fun z₀ q δ hδ hδ₀ hq0 hqnn hdist hdense μ hμ hμ1 => ?_⟩
   have : NeZero (Module.finrank ℝ E2) := ⟨by simp⟩
   have : ProperSpace Z := Manifold.properSpace_of_isRiemannianManifold (𝓡 2)
   have hr2 : 2 ≤ r := le_trans (by norm_num) hr
   have hdim : Module.finrank ℝ E2 = 2 := by simp
-  have hε2 : ε ^ 2 ≤ 1 := by nlinarith
-  have hδ1 : δ ≤ 1 / 9600 := hδ₀.trans (by linarith)
+  have hε2 : ε ^ 2 ≤ 1 := by nlinarith only [hε, hε']
+  have hδ1 : δ ≤ 1 / 9600 := hδ₀.trans (by linarith only [hε2])
   ---------------------------------------------------------------- LFR02 with `ε` and `μ`
   set U : Set Z := {x | 1 / 2 < dist x z₀ ∧ dist x z₀ < 37 / 4} with hU
   set C : Set Z := {x | 3 / 4 ≤ dist x z₀ ∧ dist x z₀ ≤ 91 / 10} with hC
@@ -103,23 +103,23 @@ theorem finiteSurface_edge_model_core_global (o : ManifoldOrientation (𝓡 2) Z
     rw [mem_singleton_iff] at hxz
     have := hx.1
     rw [hxz, dist_self] at this
-    linarith
+    norm_num at this
   have hCc : IsCompact C := (isCompact_closedBall z₀ (91 / 10)).of_isClosed_subset
     ((isClosed_le continuous_const (continuous_id.dist continuous_const)).inter
       (isClosed_le (continuous_id.dist continuous_const) continuous_const)) fun x hx => hx.2
-  have hCU : C ⊆ U := fun x hx => ⟨by linarith [hx.1], by linarith [hx.2]⟩
+  have hCU : C ⊆ U := fun x hx => ⟨by linarith only [hx.1], by linarith only [hx.2]⟩
   have hsqrt : 2 * Real.sqrt (600 * δ) ≤ min 1 ε / 100 := by
     have h1 : Real.sqrt (600 * δ) ≤ ε / 200 := by
       rw [show ε / 200 = Real.sqrt ((ε / 200) ^ 2) by rw [Real.sqrt_sq (by positivity)]]
-      exact Real.sqrt_le_sqrt (by nlinarith)
+      exact Real.sqrt_le_sqrt (by nlinarith only [hδ₀])
     rw [min_eq_right hε']
-    linarith
+    linarith only [h1]
   obtain ⟨F, OF, hOF, hCOF, hFs, hFr, -, -, hFlip, -, -, hgrad⟩ :=
     exists_localized_distance_smoothing_lfr02 k hr2 hnorm hε isClosed_singleton
       (singleton_nonempty z₀) hUo hUY (fun x hx v hv v' hv' => by
         have hx₁ : 1 / 2 ≤ dist z₀ x := by rw [dist_comm]; exact hx.1.le
         have hx₂ : dist z₀ x ≤ 37 / 4 := by rw [dist_comm]; exact hx.2.le
-        exact (sqrt_inner_sub_lt_of_endpoint_band k hr2 hnorm hK hδ (by linarith) hq0 hqnn hdist
+        exact (sqrt_inner_sub_lt_of_endpoint_band k hr2 hnorm hK hδ (by linarith only [hδ1]) hq0 hqnn hdist
           hdense hx₁ hx₂ hv hv').trans_le hsqrt) hCc hCU (e := μ) hμ
   have hFc : Continuous F := hFlip.continuous
   have hμ' : μ ≤ 1 / 100 := hμ1.le
@@ -127,7 +127,7 @@ theorem finiteSurface_edge_model_core_global (o : ManifoldOrientation (𝓡 2) Z
     have h := hFr x
     rwa [infDist_singleton] at h
   have hA : ∀ x, 3 / 4 ≤ (fun x => dist x z₀) x → (fun x => dist x z₀) x ≤ 9 → x ∈ OF :=
-    fun x h1 h2 => hCOF ⟨h1, by linarith [h2]⟩
+    fun x h1 h2 => hCOF ⟨h1, by linarith only [h2]⟩
   ---------------------------------------------------------------- LFR23's field
   obtain ⟨V, hV, hVR, O, hO, hAO, hOout, -⟩ :=
     exists_endpoint_field k hr2 hnorm hK hδ hδ1 hq0 hqnn hdist hdense
@@ -135,10 +135,10 @@ theorem finiteSurface_edge_model_core_global (o : ManifoldOrientation (𝓡 2) Z
       1 / 2 < mvfderiv (𝓡 2) F x (V x) := by
     intro x h1 h2
     have hxO : x ∈ O := hAO (show infDist x ({z₀} : Set Z) ∈ Icc (1 / 2 : ℝ) (37 / 4) by
-      rw [infDist_singleton]; exact ⟨by linarith [h1], by linarith [h2]⟩)
+      rw [infDist_singleton]; exact ⟨by linarith only [h1], by linarith only [h2]⟩)
     obtain ⟨v, hv⟩ := (k.finiteMinimizingDirectionsTo_nonempty_isCompact hr2 hnorm
       isClosed_singleton (singleton_nonempty z₀) x).1
-    exact one_half_lt_mvfderiv_of_gradient k hε' (hgrad x (hA x (by linarith) (by linarith)) v hv
+    exact one_half_lt_mvfderiv_of_gradient k hε' (hgrad x (hA x (by linarith only [h1]) (by linarith only [h2])) v hv
       (V x)) (hVR x) (hOout x hxO v hv)
   have hcpt7 : IsCompact {x : Z | (fun x => dist x z₀) x ≤ 7} := isCompact_closedBall z₀ 7
   refine ⟨F, hFc, hFr2, ⟨OF, hOF, fun x hx => hCOF ⟨hx.1, hx.2⟩, hFs, hgrad⟩, edgeModelCore F, rfl,
@@ -146,7 +146,7 @@ theorem finiteSurface_edge_model_core_global (o : ManifoldOrientation (𝓡 2) Z
     fun x hx => edgeModelCore_mem_Icc hμ' hFr2 hx, fun x h1 h2 => ⟨abs_edgeModelCore_sub_lt hμ' hFr2 h1,
       fun v hv w => by
         rw [mvfderiv_edgeModelCore_eq hFc hμ' hFr2 h1]
-        exact hgrad x (hA x (by linarith) h2) v hv w⟩, fun s hs => ?_,
+        exact hgrad x (hA x (by linarith only [h1]) h2) v hv w⟩, fun s hs => ?_,
     ⟨V, hV, hVR, ⟨O, hO, hAO, hOout⟩, fun x h1 h2 => edgeModelCore_field hFc hμ' hFr2 V hdFV h1 h2⟩,
     fun x hx hx4 => mvfderiv_edgeModelCore_ne_zero hFc hμ' hFr2 V hdFV (s := 4)
       ⟨by norm_num, by norm_num⟩ hx hx4,
@@ -163,7 +163,7 @@ theorem finiteSurface_edge_model_core_global (o : ManifoldOrientation (𝓡 2) Z
       change F x ≤ s at hx
       change dist x z₀ ≤ 7
       change -μ < F x - dist x z₀ ∧ F x - dist x z₀ < μ at h2
-      linarith [h2.1, hs.2]
+      linarith only [h2.1, hs.2, hx, hμ']
     obtain ⟨φ, hφ, hφr, hφb⟩ := exists_disk_sublevel_of_smoothing o k hr hnorm hK hδ hδ1 hq0 hqnn
       hdist hdense hFc hμ' hFr hOF hFs (fun x h1 h2 => hCOF ⟨h1, h2⟩) hε' hgrad hs
     obtain ⟨b, hb, hbr, hbb⟩ := edgeCoreSublevel_smooth_disk hdim hFc hOF hFs hA hμ' hFr2 hcpt7 V

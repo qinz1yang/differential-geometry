@@ -609,7 +609,7 @@ theorem exists_regularizedCost_spatial_minimum_of_compact_action_sublevel
     obtain ⟨hint, hsum⟩ := H.intervalIntegrable_and_sum_stageRegularizedAction_of_common_curve
       first last hle f hf S hS T hu huv.le hupper' hlower htime hmetric α hα
     have hproject := hcoercive (fun j => f j ∘ α)
-      (fun j => ((hf j).contMDiff.of_le (by norm_num)).comp hα) hint
+      (fun j => ((hf j).contMDiff.of_le (by decide)).comp hα) hint
       (by change f ⟨last, hle, le_rfl⟩ (α u) = _; rw [hαu])
       (fun i hi hl => by
         obtain ⟨z, _, hz, hzg⟩ := hcross i hi hl (α (Real.sqrt (T - H.time i.succ)))
@@ -627,8 +627,8 @@ theorem exists_regularizedCost_spatial_minimum_of_compact_action_sublevel
         lRegularizedAction S T η u v ≤ A := by
     intro q A hA
     rcases hA with ⟨_, _, _, _, α, hα, hint, hstartα, _, hnode, rfl⟩
-    by_contra hnot
-    have hlow := lt_of_not_ge hnot
+    apply le_of_not_gt
+    intro hlow
     have hstayK := hcoercive α hα hint hstartα hnode
       (hlow.trans (hηact.trans_lt hact))
     have hstay : ∀ j, MapsTo (α j)
@@ -651,25 +651,27 @@ theorem exists_regularizedCost_spatial_minimum_of_compact_action_sublevel
       (f ⟨last, hle, le_rfl⟩ x) (f ⟨first, le_rfl, hle⟩ (η v)) := by
     have hmem := H.action_mem_regularizedC1ActionValues_of_common_curve first last hle f hf hcross
       S hS T hu huv.le hupper' hlower htime hmetric η hη
-    simpa only [hηu] using hmem
+    exact hηu ▸ hmem
   have hcost : H.regularizedCost first last hle T B u v
       (f ⟨last, hle, le_rfl⟩ x) (f ⟨first, le_rfl, hle⟩ (η v)) =
         (lRegularizedAction S T η u v : WithTop ℝ) := by
-    rw [H.regularizedCost_eq_regularizedC1Cost first last hle T B u v hupper hscalar]
-    exact H.regularizedC1Cost_eq_of_minimum first last hle T u v _ _ _ hmemC1
-      (hglobal (f ⟨first, le_rfl, hle⟩ (η v)))
+    exact (H.regularizedCost_eq_regularizedC1Cost first last hle T B u v hupper hscalar _ _).trans
+      (H.regularizedC1Cost_eq_of_minimum first last hle T u v _ _ _ hmemC1
+        (hglobal (f ⟨first, le_rfl, hle⟩ (η v))))
   refine ⟨η, hη, hηu, hηK, hηact,
     H.coe_mem_regularizedActionValues_of_mem_regularizedC1ActionValues first last hle hscalar _ _ hmemC1,
     hcost, ?_⟩
   intro q
-  rw [hcost, H.regularizedCost_eq_regularizedC1Cost first last hle T B u v hupper hscalar]
-  by_cases hne : (H.regularizedC1ActionValues first last hle T u v (f ⟨last, hle, le_rfl⟩ x) q).Nonempty
-  · apply le_csInf (hne.image (fun A : ℝ => (A : WithTop ℝ)))
-    rintro A ⟨r, hr, rfl⟩
-    exact WithTop.coe_le_coe.mpr (hglobal q r hr)
-  · rw [H.regularizedC1Cost_eq_top_of_no_competitor first last hle T u v _ q
-      (Set.not_nonempty_iff_eq_empty.mp hne)]
-    exact le_top
+  have hcostC1 : (lRegularizedAction S T η u v : WithTop ℝ) ≤
+      H.regularizedC1Cost first last hle T u v (f ⟨last, hle, le_rfl⟩ x) q := by
+    by_cases hne : (H.regularizedC1ActionValues first last hle T u v (f ⟨last, hle, le_rfl⟩ x) q).Nonempty
+    · apply le_csInf (hne.image (fun A : ℝ => (A : WithTop ℝ)))
+      rintro A ⟨r, hr, rfl⟩
+      exact WithTop.coe_le_coe.mpr (hglobal q r hr)
+    · exact (H.regularizedC1Cost_eq_top_of_no_competitor first last hle T u v _ q
+        (Set.not_nonempty_iff_eq_empty.mp hne)).symm ▸ le_top
+  exact hcost.le.trans (hcostC1.trans_eq
+    (H.regularizedCost_eq_regularizedC1Cost first last hle T B u v hupper hscalar _ q).symm)
 
 theorem exists_regularizedCost_spatial_minimum_of_joint_metric_of_action_lt_compact_barrier
     (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)

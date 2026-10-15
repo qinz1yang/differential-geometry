@@ -260,7 +260,7 @@ theorem boundaryPacketsOutBFR_iff_rest_BQ2 {W : CompactCarrier.{0}} [ConnectedSp
       ∃ P : BoundaryExportPacket W g K A δn (cuspTolerance_BCUSP1 (β 1) βd εN), P.cusp = B ∧
         BoundaryPacketRestBFR_BQ2 W g K A δn idx Λ w β Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
           T V vs ζ Λ' βd εN P :=
-  Iff.rfl
+  ⟨fun h => h, fun h => h⟩
 
 namespace BoundaryPacketRestBFR_BQ2
 

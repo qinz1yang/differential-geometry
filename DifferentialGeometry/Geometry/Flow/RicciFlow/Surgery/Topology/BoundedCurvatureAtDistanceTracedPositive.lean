@@ -177,7 +177,6 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces
     H time A hinit hs Ctime Cgrad q hq hderiv hfinal hgradient x hQ hqQ
     (RetainedCoreHistory.traced_buffer_of_chain_traces H time A x hQ hθ D hD htime htrace)
     ⟨R, hR, hB⟩ Phi hPhi hpinch hpinchFinal κ σ₀ σ hκ hσ₀ hσQ htested
-  dsimp only at hL1
   obtain ⟨rho, hrho, ind, hind, z, f, hf, r, hr, hrlim, Pl, F₀, M, _, hcan, hradial, hcompact,
       hcapture, hmetric, hfinite, hdist, hescape⟩ := hL1
   let F := PointedRiemannianConvergenceMaps.liftTargetOpen

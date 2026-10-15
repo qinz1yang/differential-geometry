@@ -146,6 +146,75 @@ private theorem pi_div_two_le_arccos_neck_cosine {eps : ℝ} (heps0 : 0 ≤ eps)
     div_nonpos_of_nonpos_of_nonneg (by linarith) (by linarith)
   linarith
 
+private theorem axial_scaled_length_bounds {eps D v : ℝ}
+    (heps0 : 0 < eps) (heps1 : eps < 1 / 11) (hD : 0 < D)
+    (hlo : Real.sqrt (1 - eps) * (3 * D / 2) ≤ v)
+    (hhi : v ≤ Real.sqrt (1 + eps) * (3 * D / 2)) :
+    v ∈ Icc D (2 * D) := by
+  have hsm2 := Real.sq_sqrt (show (0 : ℝ) ≤ 1 - eps by linarith only [heps1])
+  have hsp2 := Real.sq_sqrt (show (0 : ℝ) ≤ 1 + eps by linarith only [heps0])
+  have hsm0 := Real.sqrt_nonneg (1 - eps)
+  have hsp0 := Real.sqrt_nonneg (1 + eps)
+  have hsmlo : 2 / 3 ≤ Real.sqrt (1 - eps) := by
+    nlinarith only [hsm2, hsm0, heps1]
+  have hsphi : Real.sqrt (1 + eps) ≤ 4 / 3 := by
+    nlinarith only [hsp2, hsp0, heps1]
+  constructor
+  · calc D = (2 / 3) * (3 * D / 2) := by ring
+      _ ≤ Real.sqrt (1 - eps) * (3 * D / 2) :=
+        mul_le_mul_of_nonneg_right hsmlo (by positivity)
+      _ ≤ v := hlo
+  · calc v ≤ Real.sqrt (1 + eps) * (3 * D / 2) := hhi
+      _ ≤ (4 / 3) * (3 * D / 2) :=
+        mul_le_mul_of_nonneg_right hsphi (by positivity)
+      _ = 2 * D := by ring
+
+private theorem axial_comparisonAngle_lower_bound {eps H a b c : ℝ}
+    (heps0 : 0 < eps) (heps1 : eps < 1 / 11) (hH : 0 < H)
+    (ha : 0 < a) (hb : 0 < b)
+    (hhi0 : a ≤ Real.sqrt (1 + eps) * H)
+    (hhi1 : b ≤ Real.sqrt (1 + eps) * H)
+    (hlo2 : Real.sqrt (1 - eps) * (2 * H) ≤ c) :
+    Real.arccos ((3 * eps - 1) / (1 + eps)) ≤ comparisonAngle a b c := by
+  have hsm2 := Real.sq_sqrt (show (0 : ℝ) ≤ 1 - eps by linarith only [heps1])
+  have hsp2 := Real.sq_sqrt (show (0 : ℝ) ≤ 1 + eps by linarith only [heps0])
+  unfold comparisonAngle comparisonCosine
+  apply Real.arccos_le_arccos
+  have ep : Real.sqrt (1 + eps) * H * (Real.sqrt (1 + eps) * H) = (1 + eps) * H ^ 2 := by
+    rw [show Real.sqrt (1 + eps) * H * (Real.sqrt (1 + eps) * H) =
+      Real.sqrt (1 + eps) ^ 2 * H ^ 2 by ring, hsp2]
+  have em : Real.sqrt (1 - eps) * (2 * H) * (Real.sqrt (1 - eps) * (2 * H)) =
+      4 * (1 - eps) * H ^ 2 := by
+    rw [show Real.sqrt (1 - eps) * (2 * H) * (Real.sqrt (1 - eps) * (2 * H)) =
+      4 * Real.sqrt (1 - eps) ^ 2 * H ^ 2 by ring, hsm2]
+  have ha_sq : a ^ 2 ≤ (1 + eps) * H ^ 2 := by
+    have h := mul_self_le_mul_self ha.le hhi0
+    rw [ep] at h
+    simpa only [pow_two] using h
+  have hb_sq : b ^ 2 ≤ (1 + eps) * H ^ 2 := by
+    have h := mul_self_le_mul_self hb.le hhi1
+    rw [ep] at h
+    simpa only [pow_two] using h
+  have hc_sq : 4 * (1 - eps) * H ^ 2 ≤ c ^ 2 := by
+    have h := mul_self_le_mul_self (by positivity) hlo2
+    rw [em] at h
+    simpa only [pow_two] using h
+  have hab : a * b ≤ (1 + eps) * H ^ 2 := by
+    have h := mul_le_mul hhi0 hhi1 hb.le (by positivity)
+    rwa [ep] at h
+  rw [div_le_div_iff₀ (by positivity) (by linarith only [heps0])]
+  have hA : (a ^ 2 + b ^ 2 - c ^ 2) * (1 + eps) ≤
+      (2 * (1 + eps) * H ^ 2 - 4 * (1 - eps) * H ^ 2) * (1 + eps) :=
+    mul_le_mul_of_nonneg_right (by linarith only [ha_sq, hb_sq, hc_sq])
+      (by linarith only [heps0])
+  have hB : (3 * eps - 1) * (2 * ((1 + eps) * H ^ 2)) ≤ (3 * eps - 1) * (2 * (a * b)) :=
+    mul_le_mul_of_nonpos_left (by linarith only [hab]) (by linarith only [heps1])
+  calc (a ^ 2 + b ^ 2 - c ^ 2) * (1 + eps)
+      ≤ (2 * (1 + eps) * H ^ 2 - 4 * (1 - eps) * H ^ 2) * (1 + eps) := hA
+    _ = (3 * eps - 1) * (2 * ((1 + eps) * H ^ 2)) := by ring
+    _ ≤ (3 * eps - 1) * (2 * (a * b)) := hB
+    _ = (3 * eps - 1) * (2 * a * b) := by ring
+
 theorem SpatialNeck.exists_axial_minimizingArms {g : SmoothRiemannianMetric I3 M}
     (hg : RiemannianMetricComplete g) {eps : ℝ} {x : M} (nk : SpatialNeck g eps x)
     {D : ℝ} (hD : 0 < D) (hDeps : 9 * D < eps⁻¹) :
@@ -159,14 +228,6 @@ theorem SpatialNeck.exists_axial_minimizingArms {g : SmoothRiemannianMetric I3 M
   have hH : 0 < 3 * D / 2 := by positivity
   have hHeps : 6 * (3 * D / 2) < eps⁻¹ := by linarith only [hDeps]
   have hsQ : 0 < Real.sqrt (metricScalarAt g x) := Real.sqrt_pos.mpr nk.Q_pos
-  have hsm2 := Real.sq_sqrt (show (0 : ℝ) ≤ 1 - eps by linarith only [heps1])
-  have hsp2 := Real.sq_sqrt (show (0 : ℝ) ≤ 1 + eps by linarith only [heps0])
-  have hsm0 := Real.sqrt_nonneg (1 - eps)
-  have hsp0 := Real.sqrt_nonneg (1 + eps)
-  have hsmlo : 2 / 3 ≤ Real.sqrt (1 - eps) := by
-    nlinarith only [hsm2, hsm0, heps1]
-  have hsphi : Real.sqrt (1 + eps) ≤ 4 / 3 := by
-    nlinarith only [hsp2, hsp0, heps1]
   let hgt : Fin 2 → ℝ := ![3 * D / 2, -(3 * D / 2)]
   have habs : ∀ j, |hgt j| = 3 * D / 2 := by
     intro j
@@ -208,9 +269,7 @@ theorem SpatialNeck.exists_axial_minimizingArms {g : SmoothRiemannianMetric I3 M
     rw [nk.center_eq, habs0] at hlo hhi
     change Real.sqrt (metricScalarAt g x) * (arms j).length ∈ Icc D (2 * D)
     rw [hlen j]
-    constructor
-    · nlinarith only [hlo, hsmlo, hD]
-    · nlinarith only [hhi, hsphi, hD]
+    exact axial_scaled_length_bounds heps0 heps1 hD hlo hhi
   · change Real.arccos ((3 * eps - 1) / (1 + eps)) ≤ comparisonAngle (arms 0).length
       (arms 1).length (metricDistance g ((arms 0).point (arms 0).length)
         ((arms 1).point (arms 1).length))
@@ -226,46 +285,8 @@ theorem SpatialNeck.exists_axial_minimizingArms {g : SmoothRiemannianMetric I3 M
       rw [sub_neg_eq_add, abs_of_pos (by positivity)]
       ring
     rw [h01] at hlo2
-    set u0 := Real.sqrt (metricScalarAt g x) * (arms 0).length
-    set u1 := Real.sqrt (metricScalarAt g x) * (arms 1).length
-    set w := Real.sqrt (metricScalarAt g x) *
-      metricDistance g (nk.map (nk.center, hgt 0)) (nk.map (nk.center, hgt 1))
-    set H := 3 * D / 2
-    unfold comparisonAngle comparisonCosine
-    apply Real.arccos_le_arccos
-    have hu0 : 0 < u0 := mul_pos hsQ (arms 0).length_pos
-    have hu1 : 0 < u1 := mul_pos hsQ (arms 1).length_pos
-    have ep : Real.sqrt (1 + eps) * H * (Real.sqrt (1 + eps) * H) = (1 + eps) * H ^ 2 := by
-      rw [show Real.sqrt (1 + eps) * H * (Real.sqrt (1 + eps) * H) =
-        Real.sqrt (1 + eps) ^ 2 * H ^ 2 by ring, hsp2]
-    have em : Real.sqrt (1 - eps) * (2 * H) * (Real.sqrt (1 - eps) * (2 * H)) =
-        4 * (1 - eps) * H ^ 2 := by
-      rw [show Real.sqrt (1 - eps) * (2 * H) * (Real.sqrt (1 - eps) * (2 * H)) =
-        4 * Real.sqrt (1 - eps) ^ 2 * H ^ 2 by ring, hsm2]
-    have hu0sq : u0 ^ 2 ≤ (1 + eps) * H ^ 2 := by
-      have h := mul_self_le_mul_self hu0.le hhi0
-      nlinarith only [h, ep]
-    have hu1sq : u1 ^ 2 ≤ (1 + eps) * H ^ 2 := by
-      have h := mul_self_le_mul_self hu1.le hhi1
-      nlinarith only [h, ep]
-    have hwsq : 4 * (1 - eps) * H ^ 2 ≤ w ^ 2 := by
-      have h := mul_self_le_mul_self (by positivity) hlo2
-      nlinarith only [h, em]
-    have hprod : u0 * u1 ≤ (1 + eps) * H ^ 2 := by
-      have h := mul_le_mul hhi0 hhi1 hu1.le (by positivity)
-      nlinarith only [h, ep]
-    rw [div_le_div_iff₀ (by positivity) (by linarith only [heps0])]
-    have hA : (u0 ^ 2 + u1 ^ 2 - w ^ 2) * (1 + eps) ≤
-        (2 * (1 + eps) * H ^ 2 - 4 * (1 - eps) * H ^ 2) * (1 + eps) :=
-      mul_le_mul_of_nonneg_right (by linarith only [hu0sq, hu1sq, hwsq])
-        (by linarith only [heps0])
-    have hB : (3 * eps - 1) * (2 * ((1 + eps) * H ^ 2)) ≤ (3 * eps - 1) * (2 * (u0 * u1)) :=
-      mul_le_mul_of_nonpos_left (by linarith only [hprod]) (by linarith only [heps1])
-    calc (u0 ^ 2 + u1 ^ 2 - w ^ 2) * (1 + eps)
-        ≤ (2 * (1 + eps) * H ^ 2 - 4 * (1 - eps) * H ^ 2) * (1 + eps) := hA
-      _ = (3 * eps - 1) * (2 * ((1 + eps) * H ^ 2)) := by ring
-      _ ≤ (3 * eps - 1) * (2 * (u0 * u1)) := hB
-      _ = (3 * eps - 1) * (2 * u0 * u1) := by ring
+    exact axial_comparisonAngle_lower_bound heps0 heps1 hH
+      (mul_pos hsQ (arms 0).length_pos) (mul_pos hsQ (arms 1).length_pos) hhi0 hhi1 hlo2
 
 theorem StrongNeck.exists_axial_minimizingArms {J : RealTimeInterval}
     {S : SolutionOn (I := I3) (M := M) J} {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S eps x t)

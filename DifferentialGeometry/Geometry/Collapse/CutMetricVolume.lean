@@ -15,6 +15,40 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
+private theorem inner_symm_of_partialDiffeomorph
+    {H H' : Type*} [TopologicalSpace H] [TopologicalSpace H']
+    {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 3)) H}
+    {I' : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 3)) H'}
+    {N N' : Type*} [TopologicalSpace N] [TopologicalSpace N']
+    [ChartedSpace H N] [ChartedSpace H' N']
+    [IsManifold I ∞ N] [IsManifold I' ∞ N']
+    (g : SmoothRiemannianMetric I' N') (h : SmoothRiemannianMetric I N)
+    (Φ : PartialDiffeomorph I I' N N' ∞)
+    (hforward : ∀ (x : N) (v w : TangentSpace I x),
+      h.inner x v w = g.inner (Φ x) (mfderiv I I' Φ x v) (mfderiv I I' Φ x w)) :
+    ∀ (y : N'), y ∈ Φ.target → ∀ (v w : TangentSpace I' y),
+      g.inner y v w = h.inner (Φ.symm y)
+        (mfderiv I' I Φ.symm y v) (mfderiv I' I Φ.symm y w) := by
+  intro y hy v w
+  have heq : (Φ : N → N') ∘ Φ.symm =ᶠ[𝓝 y] id := by
+    filter_upwards [Φ.open_target.mem_nhds hy] with z hz
+    exact Φ.right_inv' hz
+  have hchain (z : TangentSpace I' y) :
+      mfderiv I I' Φ (Φ.symm y) (mfderiv I' I Φ.symm y z) = z := by
+    have hd := (mfderiv_comp y
+      (Φ.mdifferentiableAt (by simp) (Φ.map_target' hy))
+      (Φ.symm.mdifferentiableAt (by simp) hy)).symm.trans heq.mfderiv_eq
+    have hz := DFunLike.congr_fun hd z
+    rw [mfderiv_id] at hz
+    change mfderiv I I' Φ (Φ.symm y) (mfderiv I' I Φ.symm y z) = z at hz
+    exact hz
+  have hpull := hforward (Φ.symm y)
+    (mfderiv I' I Φ.symm y v) (mfderiv I' I Φ.symm y w)
+  rw [hchain v, hchain w] at hpull
+  have hpoint : g.inner (Φ (Φ.symm y)) v w = g.inner y v w :=
+    congrArg (fun z : N' => g.inner z v w) (Φ.right_inv' hy)
+  exact hpoint.symm.trans hpull.symm
+
 theorem ballVolume_cutPieceMap
     {M : ConnectedClosedOrientedManifold.{u} 3}
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
@@ -98,29 +132,7 @@ theorem ballVolume_cutPieceMap
       change g.inner y v w = h.inner (Φ.symm y)
         (mfderiv (𝓡 3) (D.component i).model Φ.symm y v)
         (mfderiv (𝓡 3) (D.component i).model Φ.symm y w)
-      have heq : (Φ : (D.component i).Carrier → M.Carrier) ∘ Φ.symm =ᶠ[𝓝 y] id := by
-        filter_upwards [Φ.open_target.mem_nhds hy] with z hz
-        exact Φ.right_inv' hz
-      have hchain (z : TangentSpace (𝓡 3) y) :
-          mfderiv (D.component i).model (𝓡 3) Φ (Φ.symm y)
-            (mfderiv (𝓡 3) (D.component i).model Φ.symm y z) = z := by
-        have hd := (mfderiv_comp y
-          (Φ.mdifferentiableAt (by simp) (Φ.map_target' hy))
-          (Φ.symm.mdifferentiableAt (by simp) hy)).symm.trans heq.mfderiv_eq
-        have hz := DFunLike.congr_fun hd z
-        rw [mfderiv_id] at hz
-        change mfderiv (D.component i).model (𝓡 3) Φ (Φ.symm y)
-          (mfderiv (𝓡 3) (D.component i).model Φ.symm y z) = z at hz
-        exact hz
-      have hpull := hforward (Φ.symm y)
-        (mfderiv (𝓡 3) (D.component i).model Φ.symm y v)
-        (mfderiv (𝓡 3) (D.component i).model Φ.symm y w)
-      rw [hchain v, hchain w] at hpull
-      have hpoint : g.inner (Φ (Φ.symm y)) v w = g.inner y v w :=
-        congrArg (fun z : M.Carrier => g.inner z
-          (show EuclideanSpace ℝ (Fin 3) from v) (show EuclideanSpace ℝ (Fin 3) from w))
-          (Φ.right_inv' hy)
-      exact hpoint.symm.trans hpull.symm
+      exact inner_symm_of_partialDiffeomorph g h Φ hforward y hy v w
     let : MeasurableSpace M.Carrier := borel M.Carrier
     let : BorelSpace M.Carrier := ⟨rfl⟩
     have hmeas : MeasurableSet (riemannianBallOf g (cutPieceMap D i p) r) :=

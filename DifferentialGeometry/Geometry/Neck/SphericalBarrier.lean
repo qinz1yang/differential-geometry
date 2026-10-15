@@ -77,27 +77,41 @@ theorem SpatialNeck.exists_short_spherical_barrier
           cneg.toFun q = nk.map (q.1,-3-(q.2 : ℝ)) ∧ (cneg.toFun q ∈ K.carrier ↔ (q.2 : ℝ) ≤ 0)) ∧
         (∀ q : Sphere 2 × symmetricOpenInterval cpos.radius,
           cpos.toFun q = nk.map (q.1,3+(q.2 : ℝ)) ∧ (cpos.toFun q ∈ K.carrier ↔ (q.2 : ℝ) ≤ 0)) := by
-  have hlen : (101 : ℝ) < eps⁻¹ := (lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr (by linarith)
-  have h3 : (3 : ℝ) < eps⁻¹ := by linarith
+  have hlen : (101 : ℝ) < eps⁻¹ :=
+    (lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr (heps.trans (by norm_num))
+  have h3 : (3 : ℝ) < eps⁻¹ := (by norm_num : (3 : ℝ) < 101).trans hlen
   have hsrc : (univ ×ˢ Icc (-3 : ℝ) 3 : Set Cylinder) ⊆ nk.map.source := by
     intro z hz
-    exact nk.domain ⟨hz.1,by linarith [hz.2.1],by linarith [hz.2.2]⟩
+    exact nk.domain ⟨hz.1,(neg_lt_neg h3).trans_le hz.2.1,hz.2.2.trans_lt h3⟩
   obtain ⟨K,hK⟩ := exists_compactDomain_of_cylinder_slab nk.map (by norm_num : (-3 : ℝ)<3) hsrc
   have hband : ∀ z ∈ (univ ×ˢ Icc (-101 : ℝ) 101 : Set Cylinder),
-      2*A < metricScalarAt g (nk.map z) ∧ metricScalarAt g (nk.map z) ≤ 8*C2^2*A := by
+      2*A < metricScalarAt (I := I3) g (nk.map z) ∧
+        metricScalarAt (I := I3) g (nk.map z) ≤ 8*C2^2*A := by
     intro z hz
-    have hs := nk.scalar_bounds_on_image_window ⟨z,⟨hz.1,by linarith [hz.2.1],by linarith [hz.2.2]⟩,rfl⟩
+    have hs := nk.scalar_bounds_on_image_window
+      ⟨z,⟨hz.1,by linarith only [hlen,hz.2.1],by linarith only [hlen,hz.2.2]⟩,rfl⟩
     rw [hscale] at hs
     have hp : 0 < 4*C2*A := by positivity
-    have hl : 2*C2*A < (1-4323*eps)*(4*C2*A) := by nlinarith
-    have h2A : 2*A ≤ 2*C2*A := by nlinarith
+    have hl : 2*C2*A < (1-4323*eps)*(4*C2*A) := by
+      calc
+        2*C2*A = (1/2 : ℝ)*(4*C2*A) := by ring
+        _ < (1-4323*eps)*(4*C2*A) :=
+          mul_lt_mul_of_pos_right (by linarith only [heps]) hp
+    have h2A : 2*A ≤ 2*C2*A := by
+      calc
+        2*A = 1*(2*A) := by ring
+        _ ≤ C2*(2*A) := mul_le_mul_of_nonneg_right hC2 (by positivity)
+        _ = 2*C2*A := by ring
     have hu : (1+4323*eps)*(4*C2*A) ≤ 8*C2^2*A := by
-      have h1 : 1+4323*eps ≤ 2*C2 := by linarith
-      have hh := mul_le_mul_of_nonneg_right h1 hp.le
-      nlinarith
+      calc
+        (1+4323*eps)*(4*C2*A) ≤ (2*C2)*(4*C2*A) :=
+          mul_le_mul_of_nonneg_right (by linarith only [heps,hC2]) hp.le
+        _ = 8*C2^2*A := by ring
     exact ⟨h2A.trans_lt (hl.trans_le hs.1),hs.2.trans hu⟩
-  have hminus : (-3 : ℝ) ∈ Ioo (-eps⁻¹) eps⁻¹ := by constructor <;> linarith
-  have hplus : (3 : ℝ) ∈ Ioo (-eps⁻¹) eps⁻¹ := by constructor <;> linarith
+  have hminus : (-3 : ℝ) ∈ Ioo (-eps⁻¹) eps⁻¹ :=
+    ⟨neg_lt_neg h3,(by norm_num : (-3 : ℝ) < 3).trans h3⟩
+  have hplus : (3 : ℝ) ∈ Ioo (-eps⁻¹) eps⁻¹ :=
+    ⟨(neg_lt_neg h3).trans (by norm_num : (-3 : ℝ) < 3),h3⟩
   obtain ⟨cm,hcm,hcmmap⟩ := nk.exists_slice_collar hminus
   obtain ⟨cp,hcp,hcpmap⟩ := nk.exists_slice_collar hplus
   refine ⟨K,hK,?_,?_,?_,?_,?_,hband,?_,?_,cm.reverse,cp,hcm,hcp,?_,?_⟩
@@ -125,14 +139,14 @@ theorem SpatialNeck.exists_short_spherical_barrier
     · exact nk.slice_isSmoothEmbedding hplus
   · rw [hK]
     rintro y ⟨z,hz,rfl⟩
-    exact hband z ⟨hz.1,by constructor <;> linarith [hz.2.1,hz.2.2]⟩
+    exact hband z ⟨hz.1,by constructor <;> linarith only [hz.2.1,hz.2.2]⟩
   · intro z _ j hj
     exact nk.cylindricalChart_metricCloseOn z (mem_univ _) j hj
   · intro y t ht
-    exact ⟨mem_univ _,by linarith [ht.1],by linarith [ht.2]⟩
+    exact ⟨mem_univ _,(neg_lt_neg hlen).trans_le ht.1,ht.2.trans_lt hlen⟩
   · intro q
     have hqrange : -cm.radius < (q.2 : ℝ) ∧ (q.2 : ℝ) < cm.radius := q.2.property
-    have hm := hcmmap (q.1,⟨-(q.2 : ℝ),by constructor <;> linarith [hqrange.1,hqrange.2]⟩)
+    have hm := hcmmap (q.1,⟨-(q.2 : ℝ),by constructor <;> linarith only [hqrange.1,hqrange.2]⟩)
     change cm.toFun (q.1,⟨-(q.2 : ℝ),_⟩) = _ ∧ _
     constructor
     · simpa only [sub_eq_add_neg] using hm
@@ -141,21 +155,25 @@ theorem SpatialNeck.exists_short_spherical_barrier
       constructor
       · rintro ⟨z,hz,hzq⟩
         have hqsrc : (q.1,-3+ -(q.2 : ℝ)) ∈ nk.map.source := nk.domain
-          ⟨mem_univ _,by linarith [hqrange.1,hqrange.2],by linarith [hqrange.1,hqrange.2]⟩
+          ⟨mem_univ _,by linarith only [hlen,hcm,hqrange.1,hqrange.2],
+            by linarith only [hlen,hcm,hqrange.1,hqrange.2]⟩
         have hh := congrArg Prod.snd (nk.map.injOn (hsrc hz) hqsrc hzq)
-        linarith [hz.2.1]
+        linarith only [hh,hz.2.1]
       · intro hq
-        exact ⟨(q.1,-3+ -(q.2 : ℝ)),⟨mem_univ _,by constructor <;> linarith [hqrange.1,hqrange.2]⟩,rfl⟩
+        exact ⟨(q.1,-3+ -(q.2 : ℝ)),⟨mem_univ _,
+          by constructor <;> linarith only [hq,hcm,hqrange.1,hqrange.2]⟩,rfl⟩
   · intro q
     refine ⟨hcpmap q,?_⟩
     rw [hcpmap q,hK]
     constructor
     · rintro ⟨z,hz,hzq⟩
       have hqsrc : (q.1,3+(q.2 : ℝ)) ∈ nk.map.source := nk.domain
-        ⟨mem_univ _,by linarith [q.2.property.1,q.2.property.2],by linarith [q.2.property.1,q.2.property.2]⟩
+        ⟨mem_univ _,by linarith only [hlen,hcp,q.2.property.1,q.2.property.2],
+          by linarith only [hlen,hcp,q.2.property.1,q.2.property.2]⟩
       have hh := congrArg Prod.snd (nk.map.injOn (hsrc hz) hqsrc hzq)
-      linarith [hz.2.2]
+      linarith only [hh,hz.2.2]
     · intro hq
-      exact ⟨(q.1,3+(q.2 : ℝ)),⟨mem_univ _,by constructor <;> linarith [q.2.property.1,q.2.property.2]⟩,rfl⟩
+      exact ⟨(q.1,3+(q.2 : ℝ)),⟨mem_univ _,
+        by constructor <;> linarith only [hq,hcp,q.2.property.1,q.2.property.2]⟩,rfl⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

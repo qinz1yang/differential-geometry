@@ -104,9 +104,11 @@ theorem CuspEmbedding.riemannianEDistOf_height_zero_one_le (e : CuspEmbedding W 
     refine Prod.ext rfl ?_
     have h := halfSpaceOneLift_val_zero_self halfZero
     rwa [show (halfZero : EuclideanHalfSpace 1).val 0 = 0 from rfl] at h
-  have hd := riemannianEDist_le_pathELength hγ (x := e.toFun (x, halfZero))
+  have hd := riemannianEDist_le_pathELength (I := W.model) hγ (x := e.toFun (x, halfZero))
     (y := e.toFun (x, halfSpaceOneLift 1)) (by simp only [comp_apply, hc0]) rfl zero_le_one
-  change Manifold.riemannianEDist W.model _ _ ≤ _
+  change Manifold.riemannianEDist W.model
+    (e.toFun (x, halfZero)) (e.toFun (x, halfSpaceOneLift 1)) ≤
+      ENNReal.ofReal (Real.sqrt (1 + δ))
   refine hd.trans ?_
   rw [pathELength_eq_lintegral_mfderiv_Ioo]
   have hpt : ∀ t ∈ Ioo (0 : ℝ) 1, ‖mfderiv 𝓘(ℝ, ℝ) W.model (e.toFun ∘ c) t 1‖ₑ ≤

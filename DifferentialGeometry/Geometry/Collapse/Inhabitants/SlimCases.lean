@@ -48,7 +48,8 @@ theorem exists_slimCylinder_packet_model_surface (τ : ℝ) (hτ : 0 < τ) :
   have hvol0 : 0 < μ (ball p 1) := isOpen_ball.measure_pos μ ⟨p, mem_ball_self zero_lt_one⟩
   obtain ⟨v, hv, hvμ⟩ := ENNReal.lt_iff_exists_nnreal_btwn.mp hvol0
   have hvreal : 0 < (v : ℝ) := by exact_mod_cast hv
-  have hvol : ENNReal.ofReal (v : ℝ) ≤ μ (ball p 1) := by simpa using hvμ.le
+  have hvol : ENNReal.ofReal (v : ℝ) ≤ μ (ball p 1) := by
+    simpa only [ENNReal.ofReal_coe_nnreal] using hvμ.le
   obtain ⟨βP, hβP, packet⟩ := exists_slimPacket_threshold hΔ
     (by norm_num : 0 < (1 / 100 : ℝ)) le_rfl 5 (by decide)
     zero_lt_one hvreal (Function.const ℝ A)
@@ -74,11 +75,11 @@ theorem exists_slimCylinder_packet_model_surface (τ : ℝ) (hτ : 0 < τ) :
     exact (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (sq_nonneg β))
       (sectionalCurvatureDenominator_nonneg slimSphereThreeMetric x v w)).trans
         (by simpa only [zero_mul] using slimSphereThree_sectional_nonneg x v w)
-  obtain ⟨⟨P⟩, every⟩ := packet β hβ hβP' sphereCylinderRechart slimSphereThreeMetric
-    slimSphereThreeMetricNorm o p hvol derivatives sectional Y y α hdiam
-  obtain ⟨Q, source, comparison, S, classification⟩ := surface β hβ hβS'
+  obtain ⟨P⟩ := (packet β hβ hβP' sphereCylinderRechart slimSphereThreeMetric
+    slimSphereThreeMetricNorm o p hvol derivatives sectional Y y α hdiam).1
+  rcases surface β hβ hβS'
     sphereCylinderRechart slimSphereThreeMetric slimSphereThreeMetricNorm o p
-    hvol derivatives sectional Y y α hdiam P.toSlimChart
+    hvol derivatives sectional Y y α hdiam P.toSlimChart with ⟨Q, -, -, S, -⟩
   exact ⟨Δ, β, hΔ, hβ, hβτ, hβ1, Y, mY, y, p, α, hdiam, P, Q, ⟨S⟩⟩
 
 end DifferentialGeometry.Geometry.Collapse

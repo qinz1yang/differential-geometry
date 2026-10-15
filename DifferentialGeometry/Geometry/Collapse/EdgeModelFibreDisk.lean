@@ -465,13 +465,15 @@ theorem edgeModelCylinder_disk_bundle
     (edgeModelCylinder_contMDiff_height hW hW9 hh Δ (4 * Δ))
     (edgeModelCylinder_regular J z₀ Δ (4 * Δ) h)
     (edgeModelCylinder_regular_boundary hW hW9 hh h4 hΔ)
+  have hβ0 : (0 : ℝ) ∈ Ioo (-β) β :=
+    ⟨lt_trans ha₀ h0.1, lt_trans h0.2 hb₀⟩
   let _ := regularSublevelChartedSpace (Ψ := fun y : Y => (u y).1)
     (B := fun y => 4 * Δ - (u y).2) hF (contDiff_fst.contMDiff.comp hu)
     ((contDiff_const.sub contDiff_snd).contMDiff.comp hu)
     (fun y hy hB => edgeInterp_source_regular (by omega) j hj hu hval hrow henc y
-      (by rw [hy]; exact ⟨by linarith [h0.1, h0.2], by linarith [h0.1, h0.2]⟩) hB)
+      (hy.symm ▸ hβ0) hB)
     (fun y hy hB => edgeInterp_source_regular_boundary (by omega) j hj hu hval hpair henc y
-      (by rw [hy]; exact ⟨by linarith [h0.1, h0.2], by linarith [h0.1, h0.2]⟩) hB)
+      (hy.symm ▸ hβ0) hB)
   obtain ⟨⟨e₀⟩, hΘ, hbd⟩ := edgeInterp_disk_bundle hr hF j hj
     (edgeModelCylinder_contMDiff_map hW hW9 hh Δ) hu hval hrow hpair hQ hQw henc hprop ha₀ h0 hb₀
   obtain ⟨⟨e₁⟩, -, -, -⟩ := edgeModelCylinder_fibre_closedCell hF hW hW9 hh h4 hb hrange hΔ

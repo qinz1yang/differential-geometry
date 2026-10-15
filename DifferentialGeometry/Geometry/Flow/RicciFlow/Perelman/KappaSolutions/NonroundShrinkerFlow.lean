@@ -94,21 +94,24 @@ theorem exists_poleEndpoint_cylindrical_flow_limit_of_not_round
         ∃ C : MetricConvergenceData Psi,
           (∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData Psi i) ∧
           (∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric) := by
-  obtain ⟨b, hb, hbmem, q, N, hsigma, P, phi, Phi, R, bf, hsrc, htgt, co,
-      hphi, hRP, hR, hconn, hcomplete, hsolution, hf, hscalar, hcomparison, hback,
-      Psi, hPsi, C, hC, href⟩ :=
+  obtain ⟨b, hb, hbmem, q, N, hsigma, P, phi, Phi, R, bf, hsrc, htgt, co, hco⟩ :=
     exists_poleEndpoint_cylindrical_shrinker_limit_of_not_round F hF hnotround p tau htau hescape
+  refine ⟨b, hb, hbmem, q, N, hsigma, P, phi, Phi, R, bf, hsrc, htgt, co, ?_⟩
+  obtain ⟨hphi, hRP, hR, hconn, hcomplete, hsolution, hf, hscalar, hcomparison, hback,
+      Psi, hPsi, C, hC, href⟩ := hco
   obtain ⟨f, hsol, hnormal, hmass, hmasslt, hnoncompact, hmodels⟩ := hf
-  have hG := co.poleEndpoint_isAncientKappaSolution F hF b hbmem (fun i => tau (i + N))
-    (fun i => htau (i + N)) (fun i => q (i + N)) hsigma Phi hconn hcomplete hmodels
-  have hflow := co.poleEndpoint_metric_inner_eq_sub_two_mul_ricci F hF b hbmem
-    (fun i => tau (i + N)) (fun i => htau (i + N)) (fun i => q (i + N)) hsigma Phi
-    hconn hnoncompact hcomplete hsol hmodels
-  exact ⟨b, hb, hbmem, q, N, hsigma, P, phi, Phi, R, bf, hsrc, htgt, co,
-    hphi, hRP, hR, hconn, hcomplete, hsolution,
-    ⟨f, hsol, hnormal, hmass, hmasslt, hnoncompact, hmodels,
-      hmodels.exists_shrinking_quotient_models _ hflow⟩, hscalar, hG, hflow,
+  have hflow : ∀ t : ℝ, t ≤ 0 → ∀ x : P.M, ∀ v w : TangentSpace I3 x,
+      (co.gInf t).inner x v w = (co.gInf 0).inner x v w -
+        2 * t * ricciTensor (co.gInf 0) x v w :=
+    co.poleEndpoint_metric_inner_eq_sub_two_mul_ricci F hF b hbmem
+      (fun i => tau (i + N)) (fun i => htau (i + N)) (fun i => q (i + N)) hsigma Phi
+      hconn hnoncompact hcomplete hsol hmodels
+  refine ⟨hphi, hRP, hR, hconn, hcomplete, hsolution, ?_, hscalar, ?_, hflow,
     hcomparison, hback, Psi, hPsi, C, hC, href⟩
+  · exact ⟨f, hsol, hnormal, hmass, hmasslt, hnoncompact, hmodels,
+      hmodels.exists_shrinking_quotient_models _ hflow⟩
+  · exact co.poleEndpoint_isAncientKappaSolution F hF b hbmem (fun i => tau (i + N))
+      (fun i => htau (i + N)) (fun i => q (i + N)) hsigma Phi hconn hcomplete hmodels
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
 

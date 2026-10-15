@@ -133,7 +133,7 @@ theorem hstopE_body_deep_fixT_R4K :
         w = ((records e he).static b).window x ∧ ‖x.val‖ < q.modelRadius := by
     intro e he w hw
     have h := hnc0 (records e he) (hacc.trans (min_le_left _ _)) hm (hcan e he)
-      (Dcap := q.modelRadius - 1) (by linarith) w hw
+      (Dcap := q.modelRadius - 1) (by linarith only [hDm]) w hw
     simpa only [sub_add_cancel] using h
   have hiT : H.time i.succ ≤ (Tn : ℝ) := by
     rw [← hσi]
@@ -145,9 +145,9 @@ theorem hstopE_body_deep_fixT_R4K :
     have h1 := H.time_strictMono.monotone (not_lt.mp hle)
     have h2 := H.activeStage_time_le aSeed
     have h3 : (aSeed : ℝ) = aSeed.1 := rfl
-    linarith
+    linarith only [h1, h2, haσ, hσi]
   have h2c : i.castSucc ≤ H.activeStage Tn := i.castSucc_lt_succ.le.trans h2i
-  have hLpos : 0 < L := by nlinarith
+  have hLpos : 0 < L := by nlinarith only [hT, hTL, hL]
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.2 hR
   have hδ : 0 < L / 2 / Real.sqrt R := div_pos (div_pos hLpos two_pos) hsR
   have hhalf : ENNReal.ofReal (L / 2 / Real.sqrt R) + ENNReal.ofReal (L / 2 / Real.sqrt R) =
@@ -180,11 +180,12 @@ theorem hstopE_body_deep_fixT_R4K :
         Cg * R ≤ metricScalarAt (H.stageMetric (H.activeStage v) v) z →
         H.HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z := by
     intro w haw hwt hwL z hz hRz
-    refine hgood w haw (hwt.trans htσ) (by linarith) z (hz.trans ?_) hRz
+    refine hgood w haw (hwt.trans htσ) (by linarith only [hwL, ht3, htt, hq4]) z
+      (hz.trans ?_) hRz
     exact (add_le_add hdy le_rfl).trans (le_of_eq (hsum _))
   have hTR : T / R ≤ (L / 2) ^ 2 / R := (div_le_div_iff_of_pos_right hR).2 hTL
-  have haL : (tt : ℝ) - (L / 2) ^ 2 / R ≤ a := by linarith
-  have hdepth : (tt : ℝ) - a ≤ T / R := by linarith
+  have haL : (tt : ℝ) - (L / 2) ^ 2 / R ≤ a := by linarith only [hlo, hTR, htt]
+  have hdepth : (tt : ℝ) - a ≤ T / R := by linarith only [hlo, htt]
   have haS'' : (aSeed : ℝ) ≤ a := haS'
   have hRa' : 1 ≤ R * a := hRa.trans (mul_le_mul_of_nonneg_left haS'' hR.le)
   obtain ⟨zc, hzc⟩ := H.exists_heq_stage_P6JW he z'
@@ -205,7 +206,7 @@ theorem hstopE_body_deep_fixT_R4K :
   have httH : (tt : ℝ) < H.horizon := by
     have h1 : (tt : ℝ) < H.time i.succ := by rw [htt]; exact ht2
     have h2 : (σ : ℝ) ≤ H.horizon := σ.2.2
-    linarith
+    linarith only [h1, h2, hσi]
   subst hKH
   have hgrid0 : ∀ (j : ℕ) (w : Icc (0 : ℝ) KH.toHistory.horizon) (haw : a ≤ w) (hwt : w ≤ tt),
       (w : ℝ) = tt - j * β / R →
@@ -228,7 +229,7 @@ theorem hstopE_body_deep_fixT_R4K :
     max_le (max_le le_rfl ((le_max_right _ _).trans ((le_max_left _ _).trans hQb)))
       ((le_max_right _ _).trans hQb)
   have hscalC := hballT_grid_of_depthInduction_P6BB KH.toHistory haT seedTrace httT haStt y'
-    (L / 2) hR (by linarith) hgood' hβ hβs hQQ haS' hat haL A hgrid0
+    (L / 2) hR (by linarith only [hL]) hgood' hβ hβs hQQ haS' hat haL A hgrid0
   have hprotC := hprotC_scalC_CXJP KH haT hsmall hclock seedTrace httT haStt y' (L / 2) haS' hat A
     hscalC records hDm hnc (fun e he' b hlt => hscale e he' b (lt_of_le_of_lt (hTlo.trans hlo) hlt))
   have hres := hgoodV_scalC_CXJP hC2 KH haT hsmall hclock seedTrace ha₀ hpin httT haStt y' (L / 2)
@@ -236,7 +237,7 @@ theorem hstopE_body_deep_fixT_R4K :
     hKr hKC hℓρ hρL (hT₀.trans haS'') records hOld hcan (hacc.trans (min_le_right _ _)) hDm hprotC
     hzy hdfin hnum v hav hvt
   have hq : L / 2 / 2 / Real.sqrt R ≤ L / 2 / Real.sqrt R :=
-    div_le_div_of_nonneg_right (by linarith) hsR.le
+    div_le_div_of_nonneg_right (by linarith only [hL]) hsR.le
   exact hres.le.trans ((add_le_add hdy (ENNReal.ofReal_le_ofReal hq)).trans (le_of_eq (hsum _)))
 
 /-- consumer。 -/

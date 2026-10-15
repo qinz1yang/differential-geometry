@@ -89,14 +89,15 @@ theorem isKappaNoncollapsed_of_local_flow_limit_of_time_lt
     exact bot_le
   have hpV : p ∈ (V k : Set P.M) := hKV hpK
   set eps : ℝ := min (1 / 10) (1 / (40 * r ^ 2))
-  have hr2 : 0 < r ^ 2 := by positivity
+  have hr2 : 0 < r ^ 2 := sq_pos_of_pos hr
   have heps : 0 < eps := lt_min (by norm_num) (by positivity)
   have heps10 : eps ≤ 1 / 10 := min_le_left _ _
   have hepsK : 40 * eps ≤ 1 / r ^ 2 := by
     have h1 : eps ≤ 1 / (40 * r ^ 2) := min_le_right _ _
     have h2 : 40 * (1 / (40 * r ^ 2)) = 1 / r ^ 2 := by field_simp
-    linarith
-  have htk : t ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0 := ⟨by rw [hk1]; linarith, ht0⟩
+    linarith only [h1, h2]
+  have htk : t ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0 :=
+    ⟨by rw [hk1]; linarith only [hk, sq_nonneg r], ht0⟩
   have hfψ : Tendsto (fun i => f (ψ i)) atTop atTop := (hf.comp hψ).tendsto_atTop
   have hev : ∀ᶠ i in atTop, N k ≤ ψ i ∧
       IsSolutionOn ({ base.metric := h k (f (ψ i)) } :
@@ -175,13 +176,15 @@ theorem isKappaNoncollapsed_of_local_flow_limit_of_time_lt
     intro s hs
     refine ⟨?_, hs.2.trans ht0⟩
     rw [hk1]
-    linarith [hs.1]
+    linarith only [hk, hs.1]
   have hcmp := eventually_metricComparisonOn_of_local_flow_convergence (V k) Sw hSw Glim hGlim
     (a := -((k + 2 : ℕ) : ℝ)) (c := -((k + 1 : ℕ) : ℝ)) (b := 0)
-    (by rw [hk1, hk2]; linarith) (by rw [hk1]; linarith) rfl (fun _ hx => hx)
+    (by rw [hk1, hk2]; linarith only)
+    (by rw [hk1]; linarith only [(Nat.cast_nonneg k : (0 : ℝ) ≤ (k : ℝ))])
+    rfl (fun _ hx => hx)
     (P.metric.restrictOpen (V k)) hconvW (fun i => h k (f (m i)))
     (fun i => (E i : P.M → W k (f (m i)))) hpair
-    (uniqueDiffOn_Icc (show t - r ^ 2 < t by linarith)) hJ (hcpt r) hKV 2 heps
+    (uniqueDiffOn_Icc (show t - r ^ 2 < t by linarith only [hr2])) hJ (hcpt r) hKV 2 heps
   obtain ⟨i, ⟨C⟩⟩ := hcmp.exists
   have hti := hi₀ _ (hm i)
   have hwin5 : Icc (t - (r / 5) ^ 2) t ⊆ Icc (-((k + 2 : ℕ) : ℝ)) 0 := by
@@ -197,7 +200,7 @@ theorem isKappaNoncollapsed_of_local_flow_limit_of_time_lt
   rw [hdim]
   exact C.volume_ball_ge_of_image_parabolic_volume_bound hr (hcomplete t ht0)
     (hKV.trans (hsrcE i)) heps heps10 hepsK hκ.le hcurvG
-    (hti.2.2.2 (E i p) (r / 5) (by positivity) hti.2.2.1 hwin5)
+    (hti.2.2.2 (E i p) (r / 5) (div_pos hr (by norm_num)) hti.2.2.1 hwin5)
 
 theorem parabolicallyKappaNoncollapsedBelowScale_of_local_pinching_flow_limit_of_time_lt
     {X : PointedRiemannianSeq.{u, 0, 0} I3} {P : PointedRiemannianManifold.{u, 0, 0} I3}

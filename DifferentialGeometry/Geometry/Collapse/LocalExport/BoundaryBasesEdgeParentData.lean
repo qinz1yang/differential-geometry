@@ -145,8 +145,8 @@ theorem edge_height_loc5_BBP (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
       rw [hH]
       have hH' : 897 / 1000 ≤ 1 - cfsRamp lc87EdgeTransition 8 9
           (S.family.edgeBHeight_BAUGA q / Δ) := by
-        have : S.edgeHeightRaw q / Δ = S.family.edgeBHeight_BAUGA q / Δ := rfl
-        rw [← this] at *
+        change 897 / 1000 ≤ 1 - cfsRamp lc87EdgeTransition 8 9
+          (S.edgeHeightRaw q / Δ)
         linarith only [hζ, hid]
       have := mul_le_mul hH' hramp (by norm_num) (by linarith only [hH'])
       linarith only [this]

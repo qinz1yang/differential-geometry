@@ -91,20 +91,15 @@ theorem uniformStandardLifetime_le_one : uniformStandardLifetime ≤ 1 := by
   let x : ℕ → E3 := fun n => EuclideanSpace.single 0 (n : ℝ)
   have hescape : Tendsto
       (fun n => (riemannianEDistOf ((S n).val.metric 0) 0 (x n)).toReal) atTop atTop := by
-    have heq : (fun n => (riemannianEDistOf ((S n).val.metric 0) 0 (x n)).toReal) =
-        fun n : ℕ => (n : ℝ) := by
-      funext n
-      rw [(S n).val.initial, StandardCap.distance_zero]
-      simp only [x, EuclideanSpace.single, PiLp.norm_single, Real.norm_eq_abs]
-      exact abs_of_nonneg (Nat.cast_nonneg n)
-    rw [heq]
-    exact tendsto_natCast_atTop_atTop
-  obtain ⟨φ, hφ, Φ, hcharts, bf, co, hinit, hmono, hcharts', hzero, hpull, hcomplete,
-    hjets, hgram, hpde, hsolutions, hconverge, htime⟩ :=
+    apply tendsto_natCast_atTop_atTop.congr
+    intro n
+    symm
+    rw [(S n).val.initial, StandardCap.distance_zero]
+    simp only [x, EuclideanSpace.single, PiLp.norm_single, Real.norm_eq_abs]
+    exact abs_of_nonneg (Nat.cast_nonneg n)
+  obtain ⟨φ, hφ, Φ, hcharts, bf, co, hinit, _, _, hzero, _, _,
+    _, hgram, hpde, _, _, _⟩ :=
       exists_standard_cylinder_closed_limit τ hτ hτLife S x hescape
-  have hid := standard_cylinder_closed_limit_eq_shrinking Φ
-    (standardClosedPointedMaps_sourceSigma Φ) (standardClosedPointedMaps_targetSigma Φ)
-    hinit bf co hzero hgram hpde
   let : TopologicalSpace cylinderPointedReference.M := cylinderPointedReference.topology
   let : ChartedSpace E3 cylinderPointedReference.M := cylinderPointedReference.charted
   let : T2Space cylinderPointedReference.M := cylinderPointedReference.t2
@@ -115,6 +110,8 @@ theorem uniformStandardLifetime_le_one : uniformStandardLifetime ≤ 1 := by
     exact (metric_inner_continuousOn_of_gram co.gInf (Icc 0 τ) hgram p v w).mono
       (Icc_subset_Icc_right honeτ.le)
   · intro t ht
-    exact hid t ⟨ht.1, ht.2.le.trans honeτ.le⟩ ht.2
+    exact standard_cylinder_closed_limit_eq_shrinking Φ
+      (standardClosedPointedMaps_sourceSigma Φ) (standardClosedPointedMaps_targetSigma Φ)
+      hinit bf co hzero hgram hpde t ⟨ht.1, ht.2.le.trans honeτ.le⟩ ht.2
 
 end DifferentialGeometry.PDE.RicciFlow

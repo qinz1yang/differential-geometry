@@ -85,17 +85,20 @@ theorem backwardMetricComparison_hasDerivWithinAt
     fun j => mfderiv SpatialNeckCylinderModel I3 f x (v j)
   have hsource0 : ContDiffOn ℝ ∞
       (fun t => (F.S.base.metric t).inner (f x) (w 0) (w 1)) (Icc (-3 * tau) (-tau)) := by
-    have hh := (tensor0SEvalCLM (I := I3) (x := f x) w).contDiff.comp_contDiffOn
-      (ancientMetricTensor_contDiffOn F (by linarith : -3 * tau < -tau)
-        (neg_nonpos.mpr htau.le) (f x))
-    change ContDiffOn ℝ ∞ (fun t => metricTensorField (F.S.base.metric t) (f x) w)
-      (Icc (-3 * tau) (-tau)) at hh
+    have hh : ContDiffOn ℝ ∞
+        (fun t => metricTensorField (F.S.base.metric t) (f x) w)
+        (Icc (-3 * tau) (-tau)) :=
+      (tensor0SEvalCLM (I := I3) (x := f x) w).contDiff.comp_contDiffOn
+        (ancientMetricTensor_contDiffOn F (by linarith : -3 * tau < -tau)
+          (neg_nonpos.mpr htau.le) (f x))
     simpa only [metricTensorField_apply] using hh
   have hmap : MapsTo (fun t : ℝ => -tau * t) (Icc (1 : ℝ) 3) (Icc (-3 * tau) (-tau)) := by
     intro t ht
-    have hlo := mul_le_mul_of_nonneg_left ht.2 htau.le
-    have hhi := mul_le_mul_of_nonneg_left ht.1 htau.le
-    constructor <;> nlinarith
+    constructor
+    · simpa only [neg_mul, mul_neg, mul_comm] using
+        mul_le_mul_of_nonpos_left ht.2 (neg_nonpos.mpr htau.le)
+    · simpa only [mul_one] using
+        mul_le_mul_of_nonpos_left ht.1 (neg_nonpos.mpr htau.le)
   have hsource : ContDiffOn ℝ ∞
       (fun t => (backwardScaledMetric F.S tau htau t).inner (f x) (w 0) (w 1))
       (Icc (1 : ℝ) 3) := by
@@ -116,6 +119,10 @@ theorem backwardMetricComparison_hasDerivWithinAt
     erw [scalarOneShrinkingCylinderMetric_inner]
     dsimp only [horizontal, axial]
     ring
+  have hregular : ContDiffOn ℝ ∞
+      (fun r => (backwardScaledMetric F.S tau htau r).inner (f x) (w 0) (w 1) -
+        (strongNeckBackgroundMetric epsilon (1 - r)).inner x (v 0) (v 1))
+      (Icc (1 : ℝ) 3) := hsource.sub hlimit
   let g (b : ℕ) (t : ℝ) := iteratedDerivWithin b
     (fun r => (backwardScaledMetric F.S tau htau r).inner (f x) (w 0) (w 1) -
       (strongNeckBackgroundMetric epsilon (1 - r)).inner x (v 0) (v 1)) (Icc (1 : ℝ) 3) t
@@ -124,15 +131,17 @@ theorem backwardMetricComparison_hasDerivWithinAt
       HasDerivWithinAt (g b) (g (b + 1) t) (Icc (1 : ℝ) 3) t := by
     have hb : (b : WithTop ℕ∞) < ∞ :=
       WithTop.coe_lt_coe.mpr (WithTop.coe_lt_top b)
-    have hd := ((hsource.sub hlimit).differentiableOn_iteratedDerivWithin hb htimes t ht).hasDerivWithinAt
+    have hd := (hregular.differentiableOn_iteratedDerivWithin hb htimes t ht).hasDerivWithinAt
     rw [← iteratedDerivWithin_succ] at hd
     exact hd
   have hzero (t : ℝ) (_ht : t ∈ Icc (1 : ℝ) 3) : C.jet 0 t x v = g 0 t := by
     rw [C.jet_zero, C.pullback_eq t x (mem_univ x)]
     simp only [g, iteratedDerivWithin_zero, w]
-  have heq := derivWithin_tower_eq_of_genuine htimes
+  have heq : ∀ b t, t ∈ Icc (1 : ℝ) 3 → C.jet b t x v = g b t :=
+    derivWithin_tower_eq_of_genuine htimes
     (fun b t => C.jet b t x v) g (fun b t ht => C.jet_succ b t ht x (mem_univ x) v) hg hzero
-  have hd := (hg q theta htheta).congr_deriv (heq (q + 1) theta htheta).symm
+  have hd : HasDerivWithinAt (g q) (C.jet (q + 1) theta x v) (Icc (1 : ℝ) 3) theta :=
+    (hg q theta htheta).congr_deriv (heq (q + 1) theta htheta).symm
   exact hd.congr_of_eventuallyEq
     (Filter.eventuallyEq_of_mem self_mem_nhdsWithin (fun t ht => heq q t ht))
     (heq q theta htheta)

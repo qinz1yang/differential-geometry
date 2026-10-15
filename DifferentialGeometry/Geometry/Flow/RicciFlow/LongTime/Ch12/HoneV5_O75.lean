@@ -310,7 +310,8 @@ theorem hone_v5_O75 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interfac
           ckErr_S45 H (postMetric F.observation (2 ^ 0 * (S.slices i).time))
             (2 ^ 0 * (S.slices i).time)⁻¹ g₁ k p < β (2 ^ 0 * (S.slices i).time)) ∧
       ∀ p, HEq (g₁ p) (sliceApprox_O32 S H Φ i p) := by
-    rw [pow_zero, one_mul]
+    rw [show (2 : ℝ) ^ (0 : ℕ) * (S.slices i).time = (S.slices i).time by
+      simp only [pow_zero, one_mul]]
     exact ⟨_, hI i ((le_max_left _ _).trans hiI), fun p => HEq.rfl⟩
   obtain ⟨g₁, hg₁, hheq⟩ := hbase
   obtain ⟨f, E, η, ρ, ν, hsup, hνb, hconj, hstart⟩ :=
@@ -329,7 +330,9 @@ theorem hone_v5_O75 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interfac
     have h3 : (3 : ℝ) ≤ (βη (S.slices i).time)⁻¹ := by
       rw [le_inv_comm₀ (by norm_num) (hβη _)]
       simpa using hlt.le
-    have h4 : (2 : ℝ) ≤ ν j := by linarith [h3.trans (hνb j)]
+    have h4 : (2 : ℝ) ≤ ν j :=
+      (add_le_add_iff_right (1 : ℝ)).mp
+        (by norm_num only; exact h3.trans (hνb j))
     exact_mod_cast h4
   obtain ⟨hη, hηt, hρm, hρ, hρpos, hνm, hν, hE, hEb, hE0, hsupp, hispeed, hEclose, hend, hacc, hlift0,
     hthick⟩ := hconj

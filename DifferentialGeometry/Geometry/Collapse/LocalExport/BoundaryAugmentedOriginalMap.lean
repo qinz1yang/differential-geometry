@@ -128,8 +128,10 @@ theorem contMDiff_boundaryAugmentedMap_BAUGA [Fintype ι] [Fintype κ]
     (hF : ContMDiff I 𝓘(ℝ, BlockSpace (fun _ : ι => ℝ²)) ∞ Fint)
     (hB : ∀ b, ContMDiff I 𝓘(ℝ, ℝ × ℝ) ∞ (B b)) :
     ContMDiff I 𝓘(ℝ, BlockSpace (fun _ : ι ⊕ κ => ℝ²)) ∞ (boundaryAugmentedMap_BAUGA Fint B) := by
-  have hFpi := ((PiLp.continuousLinearEquiv 2 ℝ fun _ : ι => WithLp 2 (ℝ² × ℝ) :
-    BlockSpace (fun _ : ι => ℝ²) →L[ℝ] ∀ _ : ι, WithLp 2 (ℝ² × ℝ))).contMDiff.comp hF
+  have hFpi : ContMDiff I 𝓘(ℝ, ∀ _ : ι, WithLp 2 (ℝ² × ℝ)) ∞
+      (fun p i => Fint p i) :=
+    ((PiLp.continuousLinearEquiv 2 ℝ fun _ : ι => WithLp 2 (ℝ² × ℝ) :
+      BlockSpace (fun _ : ι => ℝ²) →L[ℝ] ∀ _ : ι, WithLp 2 (ℝ² × ℝ))).contMDiff.comp hF
   have hpi : ContMDiff I 𝓘(ℝ, ∀ _ : ι ⊕ κ, WithLp 2 (ℝ² × ℝ)) ∞
       (fun p => Sum.elim (fun i => Fint p i) (fun b => planeBlockEmbed_BAUGA (B b p))) := by
     refine contMDiff_pi_space.2 fun t => ?_

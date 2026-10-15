@@ -182,17 +182,14 @@ theorem inner_singleModeTimeL2_eq_zero
     (inner ℝ (singleModeTimeL2 (I := I) (M := M) (σ := σ) i gf)
       (singleModeTimeL2 (I := I) (M := M) (σ := σ) j hf) : ℝ) = 0 := by
   rw [TimeSobolev.inner_def]
-  rw [show (∫ t in Set.Icc (0 : ℝ) T,
-        inner ℝ (singleModeTimeL2 (I := I) (M := M) (σ := σ) i gf t)
-          (singleModeTimeL2 (I := I) (M := M) (σ := σ) j hf t))
-      = ∫ t in Set.Icc (0 : ℝ) T, (0 : ℝ) from ?_, integral_zero]
-  refine integral_congr_ae ?_
+  apply integral_eq_zero_of_ae
   filter_upwards [singleModeTimeL2_coeFn (I := I) (M := M)
       (σ := σ) i gf,
     singleModeTimeL2_coeFn (I := I) (M := M)
       (σ := σ) j hf] with t hit hjt
   rw [hit, hjt, inner_smul_left, inner_smul_right,
     inner_tensorHsBasisVec_eq_zero (I := I) (M := M) hij, mul_zero, mul_zero]
+  rfl
 
 def singleModeScaledCLM {σ : ℝ}
     {T : ℝ} (i : TensorEigenIdx (I := I) (M := M) g r s) :

@@ -64,18 +64,21 @@ theorem physical_zero_distance (y z : E2) :
   have hr := congrArg ENNReal.toReal he
   simpa only [edist_dist, ENNReal.toReal_ofReal dist_nonneg] using hr
 
+private theorem prod_L2_distance {α β : Type*} [PseudoMetricSpace α] [PseudoMetricSpace β]
+    (a b : α × β) :
+    dist (WithLp.toLp 2 a) (WithLp.toLp 2 b) =
+      Real.sqrt (dist a.1 b.1 ^ 2 + dist a.2 b.2 ^ 2) := by
+  rw [WithLp.prod_dist_eq_add (by norm_num : 0 < (2 : ENNReal).toReal)]
+  norm_num [Real.sqrt_eq_rpow, Real.rpow_two]
+
 theorem physical_L2_distance (a b : ℝ × E2) :
     dist (capProductCoordinates a) (capProductCoordinates b) =
       dist (WithLp.toLp 2 a) (WithLp.toLp 2 b) := by
   have h := physical_squared_distance a.2 b.2 a.1 b.1
   rw [physical_zero_distance] at h
-  have hp : dist (WithLp.toLp 2 a) (WithLp.toLp 2 b) =
-      Real.sqrt (dist a.1 b.1 ^ 2 + dist a.2 b.2 ^ 2) := by
-    rw [WithLp.prod_dist_eq_add (by norm_num : 0 < (2 : ENNReal).toReal)]
-    norm_num [Real.sqrt_eq_rpow, Real.rpow_two]
-  rw [hp, Real.dist_eq, sq_abs]
+  rw [prod_L2_distance, Real.dist_eq, sq_abs]
   apply (sq_eq_sq₀ dist_nonneg (Real.sqrt_nonneg _)).mp
-  rw [Real.sq_sqrt (by positivity)]
+  rw [Real.sq_sqrt (add_nonneg (sq_nonneg _) (sq_nonneg _))]
   exact h
 
 local instance capSurfaceBundle : RiemannianBundle (TangentSpace (𝓡 2) : E2 → Type _) :=

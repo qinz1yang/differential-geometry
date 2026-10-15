@@ -45,19 +45,22 @@ theorem abs_ricci_basis_le_of_quad_S122 (g : SmoothRiemannianMetric (𝓡 3) X) 
   by_cases hij : i = j
   · subst hij
     have h := hq (e i)
-    simpa [hON] using h
+    rw [hON, ite_eq_left rfl, mul_one] at h
+    exact h
   · have hsym := fun v w : TangentSpace (𝓡 3) x => ricciTensor_symm g x v w
     have hgs := fun v w : TangentSpace (𝓡 3) x => g.symm x v w
     have h1 := hq (e i + e j)
     have h2 := hq (e i - e j)
-    have gij : g.inner x (e i) (e j) = 0 := by simp [hON, hij]
+    have gij : g.inner x (e i) (e j) = 0 := by rw [hON, ite_eq_right hij]
     have gji : g.inner x (e j) (e i) = 0 := by rw [← hgs, gij]
-    have gii : g.inner x (e i) (e i) = 1 := by simp [hON]
-    have gjj : g.inner x (e j) (e j) = 1 := by simp [hON]
+    have gii : g.inner x (e i) (e i) = 1 := by rw [hON, ite_eq_left rfl]
+    have gjj : g.inner x (e j) (e j) = 1 := by rw [hON, ite_eq_left rfl]
     have gp : g.inner x (e i + e j) (e i + e j) = 2 := by
-      simp [gij, gji, gii, gjj]; norm_num
+      simp only [map_add, add_apply, gij, gji, gii, gjj]
+      norm_num
     have gm : g.inner x (e i - e j) (e i - e j) = 2 := by
-      simp [gij, gji, gii, gjj]; norm_num
+      simp only [map_sub, sub_apply, gij, gji, gii, gjj]
+      norm_num
     have rp : ricciTensor g x (e i + e j) (e i + e j) =
         ricciTensor g x (e i) (e i) + 2 * ricciTensor g x (e i) (e j) + ricciTensor g x (e j) (e j) := by
       simp only [map_add, add_apply]
@@ -71,7 +74,9 @@ theorem abs_ricci_basis_le_of_quad_S122 (g : SmoothRiemannianMetric (𝓡 3) X) 
     rw [rp] at h1
     rw [rm] at h2
     rw [abs_le] at h1 h2 ⊢
-    constructor <;> nlinarith [h1.1, h1.2, h2.1, h2.2]
+    constructor
+    · linarith only [h1.1, h2.2]
+    · linarith only [h1.2, h2.1]
 
 theorem sqrt_normSq0S_ricci_le_of_quad_S122 (g : SmoothRiemannianMetric (𝓡 3) X)
     (x : X) {c : ℝ} (hc : 0 ≤ c)

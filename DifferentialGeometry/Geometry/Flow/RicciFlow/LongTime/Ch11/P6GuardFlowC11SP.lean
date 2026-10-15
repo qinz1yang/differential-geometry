@@ -98,6 +98,7 @@ theorem exists_local_flow_of_unit_windows_C11SP
       (hx : x.val ∈ riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint (1 / 16)) :
       curvDerivNorm m ((B n).base.metric s) x ≤ J m :=
     (Classical.choose_spec ((Classical.choose_spec (hdata n)).2)).2.2.2 m s hs x hx
+  clear_value U B
   have href : ∀ n, (M.domain n).referenceMetric = (M.domain n).limitMetric := fun n => by
     rw [hcanonical n]
     rfl
@@ -182,6 +183,7 @@ theorem exists_local_flow_of_unit_windows_C11SP
       (hwindowPinching (f (shift n)) s hsFull (Ψ n x))
   have hLambdaSub : Tendsto (fun n => Lambda (f (shift n))) atTop atTop :=
     hLambdaTop.comp (hf.comp hshift).tendsto_atTop
+  clear_value M' Ψ S
   obtain ⟨_σ, _hσ, G, hGzero, hGsol, hGnonnegative, _hGconv⟩ :=
     exists_nonnegative_solution_subsequence_of_pointed_terminal_pullback
       maps' M' hcanonical' V hsource S hS

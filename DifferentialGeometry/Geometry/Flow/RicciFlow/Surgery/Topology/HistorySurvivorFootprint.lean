@@ -129,6 +129,32 @@ private local instance (K : Set (H.event i).incoming.terminalRegularOpen) :
     (Geometry.isSigmaCompact_of_isOpen ThreeModel
       (H.backwardSurvivorFootprintInterior first i hle K).isOpen)
 
+private theorem footprint_restrictOpen_jointContMDiffOn
+    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    (F : ℝ → SmoothRiemannianMetric ThreeModel M) (V : Opens M)
+    [SigmaCompactSpace V] (J : Set ℝ)
+    (hsm : ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel)
+      (ThreeModel.prod 𝓘(ℝ, ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)) ∞
+      (fun q : ℝ × M =>
+        (⟨q.2, (F q.1).inner q.2⟩ : TotalSpace (ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)
+          (fun x => TangentSpace ThreeModel x →L[ℝ] TangentSpace ThreeModel x →L[ℝ] ℝ)))
+      (J ×ˢ univ)) :
+    ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel)
+      (ThreeModel.prod 𝓘(ℝ, ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)) ∞
+      (fun q : ℝ × V =>
+        (⟨q.2, ((F q.1).restrictOpen V).inner q.2⟩ :
+          TotalSpace (ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)
+            (fun x => TangentSpace ThreeModel x →L[ℝ] TangentSpace ThreeModel x →L[ℝ] ℝ)))
+      (J ×ˢ univ) := by
+  apply metricCLMSection_jointContMDiffOn_of_chartGram_on
+    (fun t => (F t).restrictOpen V) _
+  intro p j k
+  apply chartGramMatrix_joint_contMDiffOn_of_pullback F _ hsm
+    (fun t => (F t).restrictOpen V) Subtype.val contMDiff_subtype_val
+  intro t ht x v w
+  simp only [SmoothRiemannianMetric.restrictOpen_inner, mfderiv_subtype_val_apply]
+
 theorem exists_backwardSurvivorFootprint_isSolutionOn
     (K : Set (H.event i).incoming.terminalRegularOpen) :
     ∃ G : ℝ → SmoothRiemannianMetric ThreeModel
@@ -157,25 +183,19 @@ theorem exists_backwardSurvivorFootprint_isSolutionOn
   obtain ⟨F, hslabs, hlast, hsm, hsol⟩ :=
     H.exists_backwardSurvivorTerminal_isSolutionOn first i hle
   let V := H.backwardSurvivorFootprintInterior first i hle K
-  refine ⟨fun t => (F t).restrictOpen V, ?_, ?_, ?_, ?_, ?_⟩
-  · intro j hf hl t ht
-    dsimp only
-    rw [hslabs j hf hl t ht]
-  · intro t ht
-    dsimp only
-    rw [hlast t ht]
-  · dsimp only
-    rw [hlast _ ⟨(H.time_strictMono i.castSucc_lt_succ).le, le_rfl⟩]
-    exact H.backwardSurvivorTerminalFaceMetric_restrict_footprint_terminal first i hle K
-  · apply metricCLMSection_jointContMDiffOn_of_chartGram_on
-      (fun t => (F t).restrictOpen V) _
-    intro p j k
-    apply chartGramMatrix_joint_contMDiffOn_of_pullback F _ hsm
-      (fun t => (F t).restrictOpen V) Subtype.val contMDiff_subtype_val
-    intro t ht x v w
-    simp only [SmoothRiemannianMetric.restrictOpen_inner, mfderiv_subtype_val_apply]
-  · let _ : IsManifold ThreeModel 1 V := IsManifold.of_le (n := ∞) (by decide)
-    exact DifferentialGeometry.CheegerGromovCompactness.isSolutionOn_restrictOpen _ hsol V
+  let restrictMetric : SmoothRiemannianMetric ThreeModel
+      (H.backwardSurvivorTerminalFace first i hle) → SmoothRiemannianMetric ThreeModel V :=
+    fun g => g.restrictOpen V
+  let G : ℝ → SmoothRiemannianMetric ThreeModel V := fun t => restrictMetric (F t)
+  let _ : IsManifold ThreeModel 1 V := IsManifold.of_le (n := ∞) (by decide)
+  exact ⟨G,
+    fun j hf hl t ht => congrArg restrictMetric (hslabs j hf hl t ht),
+    fun t ht => congrArg restrictMetric (hlast t ht),
+    (congrArg restrictMetric
+      (hlast _ ⟨(H.time_strictMono i.castSucc_lt_succ).le, le_rfl⟩)).trans
+        (H.backwardSurvivorTerminalFaceMetric_restrict_footprint_terminal first i hle K),
+    footprint_restrictOpen_jointContMDiffOn F V _ hsm,
+    DifferentialGeometry.CheegerGromovCompactness.isSolutionOn_restrictOpen _ hsol V⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
 

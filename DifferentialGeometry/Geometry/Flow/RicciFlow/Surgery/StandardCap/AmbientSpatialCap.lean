@@ -59,11 +59,11 @@ theorem exists_spatial_cap_frontier_of_window_metric_close
   let K := K0.map F hKsource
   have hK : K.carrier = Φ '' K0.carrier := by
     change F '' K0.carrier = _
-    rw [hF]
+    exact congrArg (fun f : standardCapWindow D → M => f '' K0.carrier) hF
   have hnkeq : ∀ q t, nk.map (q,t) = Φ (old.map (q,t)) := fun q t => hnk (q,t)
+  have hrs : 0 < r+s := by linarith only [transitionEnd_pos, hr, hs.1]
   refine ⟨p,z,hp,hz,nk,K,hK.trans (congrArg (fun V => Φ '' V) hK0),?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
-  · have hrs : 0 < r+s := by linarith [transitionEnd_pos,hs.1]
-    let dil := (LinearEquiv.smulOfNeZero ℝ ThreeSpace (r+s)
+  · let dil := (LinearEquiv.smulOfNeZero ℝ ThreeSpace (r+s)
       hrs.ne').toContinuousLinearEquiv.toDiffeomorph
     let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
       (I := I3) (standardCapWindow D) ⟨z⟩
@@ -75,7 +75,7 @@ theorem exists_spatial_cap_frontier_of_window_metric_close
       have hn : ‖y‖ ≤ r+s := by simpa only [Metric.mem_closedBall,dist_zero_right,mem_ofPred_eq]
         using hy
       change ‖y‖ < D+1
-      linarith [hs.2]
+      linarith only [hn, hfit, hs.2]
     have hdil : dil '' Metric.closedBall (0 : ThreeSpace) 1 =
         Metric.closedBall (0 : ThreeSpace) (r+s) := by
       change (fun y : ThreeSpace => (r+s) • y) '' Metric.closedBall 0 1 = _
@@ -89,7 +89,8 @@ theorem exists_spatial_cap_frontier_of_window_metric_close
       exact hballD (hdil ▸ mem_image_of_mem dil hy)
     have hBimage : B '' Metric.closedBall (0 : ThreeSpace) 1 = K0.carrier := by
       rw [hK0]
-      ext y
+      apply Set.ext
+      intro y
       constructor
       · rintro ⟨a,ha,rfl⟩
         have haD := hballD (hdil ▸ mem_image_of_mem dil ha)
@@ -115,8 +116,8 @@ theorem exists_spatial_cap_frontier_of_window_metric_close
       exact (Set.image_image (f := B) (g := F) (s := Metric.closedBall (0 : ThreeSpace)
         1)).symm.trans
         (congrArg (fun V => F '' V) hBimage)
-  · rw [hK,← show F '' interior K0.carrier = interior (Φ '' K0.carrier) from by
-      simpa only [hF] using K0.image_interior F hKsource]
+  · change Φ z ∈ interior (F '' K0.carrier)
+    rw [← K0.image_interior F hKsource]
     exact ⟨z,hcenter,congrFun hF z⟩
   · intro x hx
     have hxint : x ∈ interior K0.carrier := by
@@ -130,28 +131,22 @@ theorem exists_spatial_cap_frontier_of_window_metric_close
   · intro w
     exact ⟨old.map w.val,hmap w,hnk w.val⟩
   · change frontier (F '' K0.carrier) = _
-    rw [← K0.image_frontier F hKsource,hfront,hF]
-    ext y
-    constructor
-    · rintro ⟨x,⟨q,rfl⟩,rfl⟩
-      exact ⟨q,hnkeq q s⟩
-    · rintro ⟨q,rfl⟩
-      exact ⟨old.map (q,s),mem_range_self q,(hnkeq q s).symm⟩
+    rw [← K0.image_frontier F hKsource,hfront,hF,← Set.range_comp]
+    exact congrArg Set.range (funext fun q => (hnkeq q s).symm)
   · exact nk.isSmoothEmbedding_level (abs_lt.mpr hs)
   · intro q t ht
     rw [hK,hnkeq,hinj.mem_set_image]
     exact hside q t ht
   · have hsc := (curvature_of_injective_local_isometry g h Φ hΦ hinj hmetric p).1
     rwa [hsc] at hscalar
-  · have hrs : 0 < r+s := by linarith [transitionEnd_pos,hs.1]
-    have hR : r+s < r+eps⁻¹ := by linarith [hs.2]
-    have hRD : r+eps⁻¹ < D := by linarith
+  · have hR : r+s < r+eps⁻¹ := by linarith only [hs.2]
+    have hRD : r+eps⁻¹ < D := (lt_add_one _).trans_le hfit
     have hnorm : ∀ x : standardCapWindow D, ‖x.val‖ ≤ r+eps⁻¹ →
         metricDerivNorm 0 g (metric.restrictOpen (standardCapWindow D))
           (metric.restrictOpen (standardCapWindow D)) x ≤ 1 := by
       intro x hx
       have hh := metricDerivNorm_lt_of_sup_lt _ _ _ _ _ hclose (Nat.zero_le _) hx
-      exact hh.le.trans (by linarith)
+      exact hh.le.trans (hηsmall.trans (by norm_num))
     obtain ⟨z',hz',hball⟩ := window_image_closedBall_subset_ball_of_metric_close
       h hrs hR hRD Φ hΦ hinj g hmetric hnorm
     have hzz : z' = z := Subtype.ext (hz'.trans hz.symm)

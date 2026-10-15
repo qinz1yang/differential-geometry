@@ -315,77 +315,94 @@ theorem lc88_boundary_packets_BFRZ_eligible_BC7C
                   ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})) ∧
               Disjoint (⋃ z, ⋃ hz : z ∈ F.zero.centres,
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius)
-                (⋃ i, tsupport (P.toBoundaryCollarPacket.block i)))) := by
-  -- every supplier is destructured by `Exists.elim` and projections (no `obtain` on the large goal)
-  refine (lc88_boundary_packets_BFRZ_BFZD K hK A hA).elim fun δ2 t1 => ?_
-  refine t1.2.elim fun a₂ t2 => ?_
-  refine ⟨δ2, t1.1, a₂, t2.1, fun γ hγ hγ1 => ?_⟩
-  refine (t2.2 γ hγ hγ1).elim fun β₀ t3 => ?_
-  refine ⟨β₀, t3.1, t3.2.1, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
-  refine (t3.2.2 βc γc hβc hβγ hγc hγc1).elim fun σ₀ t4 => ?_
-  refine t4.2.elim fun Δ₀ t5 => ?_
-  refine ⟨σ₀, t4.1, Δ₀, t5.1, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
-  refine (t5.2 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ).elim fun τ₀ t6 => ?_
-  refine t6.2.elim fun bc₀ t7 => ?_
-  refine ⟨τ₀, t6.1, bc₀, t7.1, fun σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 s b' s' i1 i2 i3
-    i4 i5 i6 i7 i8 => ?_⟩
-  refine (t7.2 σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 s b' s' i1 i2 i3 i4 i5 i6 i7
-    i8).elim fun a₀ t8 => ?_
-  refine t8.elim fun b₁ t9 => ?_
-  refine ⟨a₀, b₁, t9.1, t9.2.1, fun σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6 => ?_⟩
-  refine (t9.2.2 σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6).elim fun w₀ t10 => ?_
-  refine ⟨w₀, t10.1, fun w hw hww hwc => ?_⟩
-  refine (t10.2 w hw hww hwc).elim fun bd₀ t11 => ?_
-  refine ⟨bd₀, t11.1, fun b hb l1 l2 l3 l4 l5 σs vs m1 m2 m3 => ?_⟩
-  refine (t11.2 b hb l1 l2 l3 l4 l5 σs vs m1 m2 m3).elim fun b₀ t12 => ?_
-  refine ⟨b₀, t12.1, fun β hβ2 hβ1 hβ1b hβ11 hβ3 ζ cap hζ1 hζ2 hcap => ?_⟩
-  refine (t12.2 β hβ2 hβ1 hβ1b hβ11 hβ3 ζ cap hζ1 hζ2 hcap).elim fun εr t13 => ?_
-  refine t13.elim fun δ' t14 => ?_
-  refine t14.elim fun Λ' t15 => ?_
-  refine ⟨εr, δ', Λ', t15.1, t15.2.1, t15.2.2.1, t15.2.2.2.1, t15.2.2.2.2.1,
-    fun T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S W _ g B hcoll hder => ?_⟩
-  refine (t15.2.2.2.2.2 T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S W g B hcoll hder).elim fun V t16 => ?_
-  refine t16.2.elim fun δ t17 => ?_
-  refine ⟨V, t16.1, δ, t17.1, t17.2.1, fun Lmax hLmax βd εN hβd hεN => ?_⟩
-  have hV0 : 0 ≤ V := hT.le.trans t16.1
-  have hΔ0 : 0 < Δ := lt_trans (div_pos (by norm_num) hβ₂) hΔ
-  have hnR : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
-  refine ((t17.2.2 Lmax hLmax βd εN hβd hεN).and (hnR.eventually_ge_atTop 2)).mono
-    fun n hn => ?_
-  have hn2 : (2 : ℝ) ≤ n := hn.2
-  refine hn.1.elim fun P u1 => ?_
-  refine u1.2.2.elim fun ρ u2 => ?_
-  refine u2.elim fun hρpos u3 => ?_
-  have hbcp := u3.2.2.2.2.2.2.2.2.2.1
-  refine ⟨P, u1.1, u1.2.1, ρ, hρpos, u3.1, u3.2.1, u3.2.2.1, u3.2.2.2.1, u3.2.2.2.2.1,
-    u3.2.2.2.2.2.1, u3.2.2.2.2.2.2.1, u3.2.2.2.2.2.2.2.1, u3.2.2.2.2.2.2.2.2.1, hbcp, ?_⟩
-  refine u3.2.2.2.2.2.2.2.2.2.2.elim fun hconn v1 => ?_
-  refine v1.elim fun ĝ v2 => ?_
-  refine v2.elim fun O v3 => ?_
-  have hle := v3.2.2.2.1
-  refine ⟨hconn, ĝ, O, v3.1, v3.2.1, v3.2.2.1, hle, ?_⟩
-  let instM_BC7C : MetricSpace ((W n).pieceInterior ⊤) := inducedMetricSpace ĝ
-  refine v3.2.2.2.2.elim fun hcomp v4 => ?_
-  refine ⟨hcomp, fun oM => ?_⟩
-  refine (v4 oM).elim fun F v5 => ?_
-  have hC : 100 * Δ < 2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹ := by
-    have h1 : 0 < (β 1)⁻¹ := inv_pos.mpr hβ1
-    have h2 : 0 < b⁻¹ := inv_pos.mpr hb
-    linarith only [hΔ0, hV0, h1, h2]
-  refine ⟨F, LocalPacketsOnBFRZ.weak_edge_eligible_BFZD (W n) (g n) ĝ hle ρ hρpos hn2 hbcp oM F,
-    fun j hj => ?_, v5⟩
-  have hj20 : ENNReal.ofReal 20 < distanceToBoundary (W n) (g n) j :=
-    (F.edgeB_collar_eligible_BC7C hj).1
-  have hj10 : ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) j :=
-    lt_of_le_of_lt (ENNReal.ofReal_le_ofReal (by norm_num)) hj20
-  refine ⟨hj20, fun x hx => ⟨((F.edgeB_collar_eligible_BC7C hj).2 x hx).1, ?_⟩⟩
-  have hρj := hρpos j
-  have hCρ : 100 * Δ * ρ j < (2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹) * ρ j :=
-    mul_lt_mul_of_pos_right hC hρj
-  have hxC : x ∈ Metric.ball j ((2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹) * ρ j) :=
-    mem_ball.mpr (hx.trans hCρ)
-  have hjC : j ∈ Metric.ball j ((2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹) * ρ j) :=
-    mem_ball_self (lt_of_le_of_lt (mul_pos (mul_pos (by norm_num) hΔ0) hρj).le hCρ)
-  exact (v5.2.1 j hj10).2 x hxC j hjC
+                (⋃ i, tsupport (P.toBoundaryCollarPacket.block i)))) :=
+  (lc88_boundary_packets_BFRZ_BFZD K hK A hA).imp fun δ2 t1 =>
+  ⟨t1.1, t1.2.imp fun a₂ t2 =>
+    ⟨t2.1, fun γ hγ hγ1 =>
+      (t2.2 γ hγ hγ1).imp fun β₀ t3 =>
+      ⟨t3.1, t3.2.1, fun βc γc hβc hβγ hγc hγc1 =>
+        (t3.2.2 βc γc hβc hβγ hγc hγc1).imp fun σ₀ t4 =>
+        ⟨t4.1, t4.2.imp fun Δ₀ t5 =>
+          ⟨t5.1, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ =>
+            (t5.2 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ).imp fun τ₀ t6 =>
+            ⟨t6.1, t6.2.imp fun bc₀ t7 =>
+              ⟨t7.1,
+                fun σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 s b' s' i1 i2 i3 i4 i5 i6 i7 i8 =>
+                (t7.2 σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 s b' s' i1 i2 i3 i4 i5 i6 i7
+                  i8).imp fun a₀ t8 =>
+                t8.imp fun b₁ t9 =>
+                ⟨t9.1, t9.2.1, fun σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6 =>
+                  (t9.2.2 σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6).imp fun w₀ t10 =>
+                  ⟨t10.1, fun w hw hww hwc =>
+                    (t10.2 w hw hww hwc).imp fun bd₀ t11 =>
+                    ⟨t11.1, fun b hb l1 l2 l3 l4 l5 σs vs m1 m2 m3 =>
+                      (t11.2 b hb l1 l2 l3 l4 l5 σs vs m1 m2 m3).imp fun b₀ t12 =>
+                      ⟨t12.1, fun β hβ2 hβ1 hβ1b hβ11 hβ3 ζ cap hζ1 hζ2 hcap =>
+                        (t12.2 β hβ2 hβ1 hβ1b hβ11 hβ3 ζ cap hζ1 hζ2 hcap).imp fun εr t13 =>
+                        t13.imp fun δ' t14 =>
+                        t14.imp fun Λ' t15 =>
+                        ⟨t15.1, t15.2.1, t15.2.2.1, t15.2.2.2.1, t15.2.2.2.2.1,
+                          fun T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S W _ g B hcoll hder =>
+                          (t15.2.2.2.2.2 T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S W g B hcoll hder).imp
+                            fun V t16 =>
+                            ⟨t16.1, t16.2.imp fun δ t17 =>
+                              ⟨t17.1, t17.2.1, fun Lmax hLmax βd εN hβd hεN =>
+                                have hV0 : 0 ≤ V := hT.le.trans t16.1
+                                have hΔ0 : 0 < Δ := lt_trans (div_pos (by norm_num) hβ₂) hΔ
+                                have hnR : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop :=
+                                  tendsto_natCast_atTop_atTop
+                                ((t17.2.2 Lmax hLmax βd εN hβd hεN).and
+                                  (hnR.eventually_ge_atTop 2)).mono fun n hn =>
+                                  have hn2 : (2 : ℝ) ≤ n := hn.2
+                                  hn.1.imp fun P u1 =>
+                                  ⟨u1.1, u1.2.1, u1.2.2.imp fun ρ u2 =>
+                                    u2.imp fun hρpos u3 =>
+                                    have hbcp := u3.2.2.2.2.2.2.2.2.2.1
+                                    ⟨u3.1, u3.2.1, u3.2.2.1, u3.2.2.2.1, u3.2.2.2.2.1,
+                                      u3.2.2.2.2.2.1, u3.2.2.2.2.2.2.1, u3.2.2.2.2.2.2.2.1,
+                                      u3.2.2.2.2.2.2.2.2.1, hbcp,
+                                      u3.2.2.2.2.2.2.2.2.2.2.imp fun hconn v1 =>
+                                      v1.imp fun ĝ v2 =>
+                                      v2.imp fun O v3 =>
+                                      have hle := v3.2.2.2.1
+                                      ⟨v3.1, v3.2.1, v3.2.2.1, hle,
+                                        let instM_BC7C : MetricSpace ((W n).pieceInterior ⊤) :=
+                                          inducedMetricSpace ĝ
+                                        v3.2.2.2.2.imp fun hcomp v4 =>
+                                        fun oM =>
+                                          (v4 oM).imp fun F v5 =>
+                                          have hC : 100 * Δ <
+                                              2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹ := by
+                                            have h1 : 0 < (β 1)⁻¹ := inv_pos.mpr hβ1
+                                            have h2 : 0 < b⁻¹ := inv_pos.mpr hb
+                                            linarith only [hΔ0, hV0, h1, h2]
+                                          ⟨LocalPacketsOnBFRZ.weak_edge_eligible_BFZD (W n) (g n) ĝ
+                                              hle ρ hρpos hn2 hbcp oM F,
+                                            (fun j hj => by
+                                              have hj20 : ENNReal.ofReal 20 <
+                                                  distanceToBoundary (W n) (g n) j :=
+                                                (F.edgeB_collar_eligible_BC7C hj).1
+                                              have hj10 : ENNReal.ofReal 10 <
+                                                  distanceToBoundary (W n) (g n) j :=
+                                                lt_of_le_of_lt
+                                                  (ENNReal.ofReal_le_ofReal (by norm_num)) hj20
+                                              refine ⟨hj20, fun x hx =>
+                                                ⟨((F.edgeB_collar_eligible_BC7C hj).2 x hx).1, ?_⟩⟩
+                                              have hρj := hρpos j
+                                              have hCρ : 100 * Δ * ρ j <
+                                                  (2010000 + 2000000 * Δ + 400 * V +
+                                                    (β 1)⁻¹ + b⁻¹) * ρ j :=
+                                                mul_lt_mul_of_pos_right hC hρj
+                                              have hxC : x ∈ Metric.ball j
+                                                  ((2010000 + 2000000 * Δ + 400 * V +
+                                                    (β 1)⁻¹ + b⁻¹) * ρ j) :=
+                                                mem_ball.mpr (hx.trans hCρ)
+                                              have hjC : j ∈ Metric.ball j
+                                                  ((2010000 + 2000000 * Δ + 400 * V +
+                                                    (β 1)⁻¹ + b⁻¹) * ρ j) :=
+                                                mem_ball_self (lt_of_le_of_lt
+                                                  (mul_pos (mul_pos (by norm_num) hΔ0) hρj).le hCρ)
+                                              exact (v5.2.1 j hj10).2 x hxC j hjC),
+                                            v5⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩
 
 end DifferentialGeometry.Geometry.Collapse

@@ -462,8 +462,14 @@ theorem hFE_S150
                 (∀ ρ' : ℝ, 0 < ρ' → ρ' ≤ θ' * ρ →
                   ENNReal.ofReal (w₁ * ρ' ^ 3) ≤
                     ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop_S8 s)) s.time) q' ρ') :=
-  hFE_of_core_S127 Hp (hFEcore_of_trace_T_S150 Hp hFront (hshift_v4_S150 Hp Ctime hP2 hFront)
-    (hTrace_S150 Hp hP2 hCapWin (hBall_S150 Hp)))
+by
+  have hshift := @hshift_v4_S150.{u} P g F δ Hp Ctime hP2 hFront
+  have hball := hBall_S150.{u} (P := P) (g := g) (F := F) (δ := δ) Hp
+  have htrace := hTrace_S150.{u} (P := P) (g := g) (F := F) (δ := δ)
+    Hp hP2 hCapWin hball
+  have hcore := hFEcore_of_trace_T_S150.{u} (P := P) (g := g) (F := F) (δ := δ)
+    Hp hFront hshift htrace
+  exact hFE_of_core_S127.{u} (P := P) (g := g) (F := F) (δ := δ) Hp hcore
 
 /-- **`hZT` from the survival core**: `hZT_of_kl82_S113` fed with `kl82_1_O36`, `hFE_S150` and `hTSwired_S150`.
 Open inputs: `hFront`, `hCapWin`, `hP2`, `hdec`. -/

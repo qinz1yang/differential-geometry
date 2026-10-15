@@ -512,7 +512,11 @@ private theorem edgePlaneCircleSplitting_origin :
       intro j
       simp [edgePlaneCircleLine, PiLp.single_apply]
     · rfl
-  simpa only [hzero, edgePlaneCircleSplitting, edgePlaneCircleLineOrigin] using h
+  change edgePlaneCircleSplitting (edgePlaneCircleLine 0) = _ at h
+  refine (congrArg edgePlaneCircleSplitting hzero.symm).trans (h.trans ?_)
+  apply congrArg (WithLp.toLp 2)
+  apply congrArg (Prod.mk (0 : ℝ))
+  exact Subtype.ext hzero
 
 noncomputable def edgePlaneCircleChart :
     EdgeChart edgePlaneCircleMetric edgePlaneCircleMetricNorm 100000000

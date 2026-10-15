@@ -963,30 +963,33 @@ theorem hrestP_of_jointPrefix_bad_coarse_gate_KC_KFP_V11_CHN :
   refine ⟨hC, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩
   intro P g F q C1f C2f m kk Ctime₀ T₀ Qt ηf Cf cb hcb hL1 hL2 hanti hT₀m hQm hCtt hgapJ8 hgapJF
     hgapJF8 hcapWL hcenE hfootE htransE hcan₁ hCt₁
-  have hC2' : 0 ≤ C2 := by linarith
+  have hC2' : 0 ≤ C2 := (zero_le_one.trans hC).trans hC2
   have hηε : ηf ≤ ε := (p6FineEta_le_C11GT6 ε).trans (half_le_self hε.le)
   have hηs : ηf < 1 / 11 := hηε.trans_lt hsmall
   have hcb1 : 1 ≤ cb := (GC.LongTime.Ch11.one_le_p6CoarseCHN_CHN.{u} ηf).trans hcb
   have hcbC1 : cb ≤ C1 := by
-    have hs := Real.sqrt_nonneg cb
-    have hm : cb ≤ max cb 9 := le_max_left _ _
-    linarith
-  have hcbC2 : cb ≤ C2 := by linarith
+    have hsum : 0 ≤ max cb 9 + Real.sqrt cb :=
+      add_nonneg ((zero_le_one.trans hcb1).trans (le_max_left _ _)) (Real.sqrt_nonneg cb)
+    exact ((le_max_left cb 9).trans (le_add_of_nonneg_right (Real.sqrt_nonneg cb))).trans
+      ((le_mul_of_one_le_left hsum (show (1 : ℝ) ≤ 2 by norm_num)).trans hL1)
+  have hcbC2 : cb ≤ C2 :=
+    (le_mul_of_one_le_left (zero_le_one.trans hcb1)
+      (show (1 : ℝ) ≤ 1200000 by norm_num)).trans hL2
   have hmono : ∀ {H : ObservedHistory.{u}} {v : Icc (0 : ℝ) H.horizon} {z : (H.stageAt v).Carrier},
       H.HasSpatialCanonicalTimeControl ηf Cf Cf Cf.toNNReal v z →
       H.HasSpatialCanonicalTimeControl ηf cb cb Cf.toNNReal v z := fun hg =>
     hasSpatialCanonicalTimeControl_mono_all_P6P le_rfl hηs hcb hcb le_rfl hg
-  have hE8 := hE ε hε hsmall hεA hεX hεN hεcone hC2' Ctime₀ T₀ Qt hCtt hgapJ8
-  have hF8 := hrerunF8'_of_hgapJF8_KFP_CHN hε hsmall hεA hεX hεN hεcone hC2' T₀ Qt hgapJF8
   exact hrestP_of_slots_gate_P6F4 (η₁ := ηf) (C1₁ := cb) (C2₁ := cb) (Ctime₁ := Cf.toNNReal)
     hcapWL hcenE hfootE htransE
     (hlocH_of_transfers_P6LH F hε hsmall (GC.LongTime.Ch11.thirteenK_mul_fineEta_le_C11CL3 ε)
       (GC.LongTime.Ch11.fineEta_le_bJS_C11CL3 ε) hL1 hL2)
     (fun A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y R hsT has L h9 h10
-      h11 h12 h13 hsel => hE8 A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y
+      h11 h12 h13 hsel => hE ε hε hsmall hεA hεX hεN hεcone hC2' Ctime₀ T₀ Qt hCtt hgapJ8
+        A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y
         R hsT has L h9 h10 h11 h12 h13 (fun k hg => hsel k (hmono hg)))
     (fun A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y R hsT has L h9 h10
-      h11 h12 h13 hsel => hF8 A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y
+      h11 h12 h13 hsel => hrerunF8'_of_hgapJF8_KFP_CHN hε hsmall hεA hεX hεN hεcone hC2' T₀ Qt
+        hgapJF8 A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y
         R hsT has L h9 h10 h11 h12 h13 (fun k hg => hsel k (hmono hg)))
     (hF' hC1 hC2 hCt T₀ Qt hgapJF) hcan₁ ⟨hcbC1, hcbC2, hCt₁⟩ hηε hsmall hanti hT₀m hQm
 end ObservedHistory

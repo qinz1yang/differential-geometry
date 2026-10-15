@@ -193,14 +193,14 @@ theorem integrableOn_and_tendsto_integral_poleEndpoint_chartDensity_mul_scalar
       hK.image_of_continuousOn ((continuousOn_extChartAt_symm x).mono hKt)
     have hu := tendstoUniformlyOn_poleEndpoint_scalar
       F hcar hreg b hbmem tau q hsigma Phi R co (c := c) ha hJ
-    rw [Metric.tendstoUniformlyOn_iff] at hu ⊢
+    apply Metric.tendstoUniformlyOn_iff.mpr
     intro epsilon hepsilon
-    filter_upwards [hrho.eventually (hu epsilon hepsilon)] with k hk
+    filter_upwards [hrho.eventually
+      (Metric.tendstoUniformlyOn_iff.mp hu epsilon hepsilon)] with k hk
     intro z hz
     exact hk (z.2, (extChartAt I x).symm z.1) ⟨hz.2, mem_image_of_mem _ hz.1⟩
   have hScalarCont : ∀ᶠ k in atTop, ContinuousOn (scalar k) C := by
-    simpa only [Function.comp_apply] using
-      PointedCGHMaps.eventually_continuousOn_poleEndpoint_scalar_in_chart
+    exact PointedCGHMaps.eventually_continuousOn_poleEndpoint_scalar_in_chart
         F hcar hreg b hbmem tau q hsigma Phi (co.φ ∘ rho)
         (co.strictMono.tendsto_atTop.comp hrho) x hK hKt (c := c) ha
   have hScalar₀ : ContinuousOn scalar₀ C := hScalar.continuousOn hScalarCont.frequently

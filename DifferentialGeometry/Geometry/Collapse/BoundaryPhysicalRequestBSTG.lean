@@ -136,8 +136,10 @@ theorem exists_bdry_staged_physical_BSTG (K : ℕ) (hK : 10 ≤ K) (A : ℝ → 
   obtain ⟨P, hPt, hM, h3, hw, hvs, hP⟩ := h t ϑ₃ hϑ₃ (Rq.withPhysical_BSTG ϑ c₃ hϑ hc₃)
   refine ⟨P, hPt, hM, h3, hw, hvs, ?_⟩
   intro δ₀ hδ₀ hδ₀S W _ g B hcoll hder
-  obtain ⟨V, hTV, δ, hδ, hδδ', h400, -, -, hβd, -, -, -, hev⟩ := hP δ₀ hδ₀ hδ₀S W g B hcoll hder
-  obtain ⟨b1, b2, b3, b4, b5, -, b7⟩ := bdryRd_withPhysical_bounds_BSTG Rq hϑ hc₃ P V
-  exact ⟨V, hTV, δ, hδ, hδδ', h400, hβd, b1, b2, b3, b4, b5, b7, hev⟩
+  obtain ⟨V, hTV, δ, hδ, hδδ', hV⟩ := hP δ₀ hδ₀ hδ₀S W g B hcoll hder
+  have hb := bdryRd_withPhysical_bounds_BSTG Rq hϑ hc₃ P V
+  refine ⟨V, hTV, δ, hδ, hδδ', hV.1, hV.2.2.2.1, ?_⟩
+  exact ⟨hb.1, hb.2.1, hb.2.2.1, hb.2.2.2.1, hb.2.2.2.2.1, hb.2.2.2.2.2.2,
+    hV.2.2.2.2.2.2.2⟩
 
 end DifferentialGeometry.Geometry.Collapse

@@ -67,7 +67,9 @@ theorem exists_uniform_capWindowPoint_bounds {ε : ℝ} (hε : 0 < ε) (hε' : �
   obtain ⟨c₀, hc₀, hQlow⟩ := exists_standard_scalar_lower_bound
   set Θ₃ := 2 * τQ / (c₀ + 2 * τQ) with hΘ₃def
   have hΘ₃ : 0 < Θ₃ := by positivity
-  have hΘ₃1 : Θ₃ < 1 := by rw [hΘ₃def, div_lt_one (by positivity)]; linarith
+  have hΘ₃1 : Θ₃ < 1 := by
+    rw [hΘ₃def, div_lt_one (by positivity)]
+    exact lt_add_of_pos_left _ hc₀
   obtain ⟨cB, CB, -, hCB, hyoung⟩ :=
     exists_uniform_derivative_gradient_bounds_of_cap_window_trace.{u} Θ₃ hΘ₃ hΘ₃1
   refine ⟨Cε, max τQ δ⁻¹ + 1, ⟨max CA CB, le_max_of_le_left hCA.le⟩, hCε, by positivity, ?_⟩
@@ -132,8 +134,7 @@ theorem exists_uniform_capWindowPoint_bounds {ε : ℝ} (hε : 0 < ε) (hε' : �
     rwa [mul_comm θcap, ← mul_assoc, mul_inv_cancel₀ hq.ne', one_mul] at h1
   have hTmem : T ∈ Icc 0 T := ⟨hT0, le_rfl⟩
   have htT : H.time j.succ + T / q = t := by
-    rw [hTdef, mul_div_cancel_left₀ _ hq.ne']
-    ring
+    rw [hTdef, mul_div_cancel_left₀ _ hq.ne', add_comm, sub_add_cancel]
   have hST := H.capWindow_flow_metric_eq Gk hl hΞ hq hG hL hS2 hS5 T hTmem
     (by rw [htT]; linarith only [hkt, hts, hba])
   rw [htT] at hST
@@ -143,13 +144,12 @@ theorem exists_uniform_capWindowPoint_bounds {ε : ℝ} (hε : 0 < ε) (hε' : �
     rfl
   have hRpos : 0 < Gk.flow.scalar t y := hqcan.trans hR
   have hTRS : T * S.scalar T z = Gk.flow.scalar t y * (t - H.time j.succ) := by
-    rw [hRS, hTdef]
-    field_simp
+    rw [hRS, hTdef, mul_mul_mul_comm, mul_inv_cancel₀ hq.ne', one_mul, mul_comm]
   have hwit' : τQ ≤ T * S.scalar T z →
       ∀ o, OrientedWitness S o δ standardModelKappa z T := by
     intro hτ o
     exact hwit Q T hT0 (hTθ.trans hθΘ) S hS3 (fun τ hτ' => (hclose τ hτ').1) o z
-      (by rw [hzx]; linarith only [hxD, hDW]) hτ
+      (by rw [hzx]; exact hxD) hτ
   have hΦ := H.toHistory.isLocalDiffeomorph_backwardSurvivorIncomingDomain_val_val j.succ k hl G hΞ
   have hderivClause : |derivWithin (fun v => Gk.flow.scalar v y) (Iic t) t| ≤
         Ctime * Gk.flow.scalar t y ^ 2 ∧
@@ -172,7 +172,7 @@ theorem exists_uniform_capWindowPoint_bounds {ε : ℝ} (hε : 0 < ε) (hε' : �
     · have hTΘ₃ : Θ₃ ≤ T := by
         have h1 := mul_le_mul_of_nonneg_left (not_le.mp hyng).le hq.le
         rwa [mul_comm Θ₃, ← mul_assoc, mul_inv_cancel₀ hq.ne', one_mul] at h1
-      have hT1 : T < 1 := by linarith only [hTθ, hθcap]
+      have hT1 : T < 1 := hTθ.trans_lt hθcap
       have hlow := (hlower Q (standardCapWindow DW) (S.base.metric T) T
         ⟨hT0, hTθ.trans hθΘ⟩ z (fun i hi => ((hclose T hTmem).2 i hi z).le)).2
       rw [metricScalarAt_restrictOpen] at hlow
@@ -180,8 +180,7 @@ theorem exists_uniform_capWindowPoint_bounds {ε : ℝ} (hε : 0 < ε) (hε' : �
         (hQlow Q z.val T ⟨hT0, hT1⟩) hlow hTΘ₃
       have h := hA Gk S hS3 hΦ hq hkt hts le_rfl hST (hwit' hτ) hδ4
         Ctime Cgrad ((le_max_left _ _).trans hCt') ((le_max_left _ _).trans hCg')
-      subst hyz
-      exact h
+      exact hyz ▸ h
   refine ⟨fun hageC => ?_, hderivClause⟩
   have hτmin' : max τQ δ⁻¹ + 1 ≤ τmin := hτmin
   have hmono : Gk.flow.scalar t y * (t - H.time k) ≤
@@ -189,15 +188,18 @@ theorem exists_uniform_capWindowPoint_bounds {ε : ℝ} (hε : 0 < ε) (hε' : �
     mul_le_mul_of_nonneg_left (sub_le_sub_left hba t) hRpos.le
   have hτ : τQ ≤ T * S.scalar T z := by
     rw [hTRS]
-    linarith only [hmono, hageC, hτmin', le_max_left τQ δ⁻¹]
+    exact (le_max_left τQ δ⁻¹).trans
+      ((le_add_of_nonneg_right zero_le_one).trans (hτmin'.trans (hageC.trans hmono)))
   have hage2 : (δ * Gk.flow.scalar t y)⁻¹ ≤ t - H.time k := by
     have h1 : δ⁻¹ ≤ Gk.flow.scalar t y * (t - H.time k) := by
-      linarith only [hageC, hτmin', le_max_right τQ δ⁻¹]
+      exact (le_max_right τQ δ⁻¹).trans
+        ((le_add_of_nonneg_right zero_le_one).trans (hτmin'.trans hageC))
     rw [inv_le_iff_one_le_mul₀ (mul_pos hδ hRpos)]
     have h2 := mul_le_mul_of_nonneg_left h1 hδ.le
     rw [mul_inv_cancel₀ hδ.ne'] at h2
     have h3 : (t - H.time k) * (δ * Gk.flow.scalar t y) =
-        δ * (Gk.flow.scalar t y * (t - H.time k)) := by ring
+        δ * (Gk.flow.scalar t y * (t - H.time k)) := by
+      rw [mul_left_comm, mul_comm (t - H.time k) (Gk.flow.scalar t y)]
     rw [h3]
     exact h2
   have hOW := H.orientedWitness_of_capWindow_flow Gk hl hΞ hq hkt le_rfl hts hG hL hS2 hS5 hΞs

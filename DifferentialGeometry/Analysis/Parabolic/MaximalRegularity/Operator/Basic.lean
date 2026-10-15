@@ -234,6 +234,20 @@ private theorem tensorSobolevWeight_add_one
   rw [tensorSobolevWeight, tensorSobolevWeight, Real.rpow_add hbase_pos,
     Real.rpow_one]
 
+private theorem weighted_sq_le_of_half_power_mul_le {w b u v C : ℝ}
+    (hw : 0 ≤ w) (hb : 0 ≤ b) (hu : 0 ≤ u)
+    (h : b ^ (1 / 2 : ℝ) * u ≤ C * v) :
+    w * b * u ^ 2 ≤ C ^ 2 * (w * v ^ 2) := by
+  have hsq : (b ^ (1 / 2 : ℝ) * u) ^ 2 ≤ (C * v) ^ 2 := by
+    rw [pow_two, pow_two]
+    exact mul_self_le_mul_self (mul_nonneg (Real.rpow_nonneg hb _) hu) h
+  calc
+    w * b * u ^ 2 = w * ((b ^ (1 / 2 : ℝ) * u) ^ 2) := by
+      rw [mul_pow, ← Real.sqrt_eq_rpow, Real.sq_sqrt hb]
+      exact mul_assoc _ _ _
+    _ ≤ w * ((C * v) ^ 2) := mul_le_mul_of_nonneg_left hsq hw
+    _ = C ^ 2 * (w * v ^ 2) := by rw [mul_pow, mul_left_comm]
+
 omit [NeZero (Module.finrank ℝ E)] in
 theorem weighted_solutionModeCoeff_Ha1_le (hT : 0 < T) (hT1 : T ≤ 1)
     (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
@@ -242,42 +256,13 @@ theorem weighted_solutionModeCoeff_Ha1_le (hT : 0 < T) (hT1 : T ≤ 1)
         ‖solutionModeCoeff (I := I) (M := M) (a := a) hT.le f i‖ ^ 2 ≤
       (2 * Real.sqrt T) ^ 2 * (tensorSobolevWeight (I := I) (M := M) i a *
         ‖timeModeCoeff (I := I) (M := M) f i‖ ^ 2) := by
-  set lam := TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
-  have hlam_nn : 0 ≤ lam := tensor_lambda_nonneg (I := I) (M := M) i
-  have hbase_nn : (0 : ℝ) ≤ 1 + lam := by linarith
-  have hperMode := one_add_lambda_sqrt_mul_norm_solutionModeCoeff_le (I := I) (M := M)
-    (a := a) hT hT1 f i
-  have hwa_nonneg : 0 ≤ tensorSobolevWeight (I := I) (M := M) i a :=
-    tensorSobolevWeight_nonneg (I := I) (M := M) i a
-  have hsol_nonneg : 0 ≤ ‖solutionModeCoeff (I := I) (M := M) (a := a) hT.le f i‖ :=
-    norm_nonneg _
-  have hweight_sq : (1 + lam) = ((1 + lam) ^ (1 / 2 : ℝ)) ^ 2 := by
-    rw [← Real.rpow_natCast ((1 + lam) ^ (1 / 2 : ℝ)) 2, ← Real.rpow_mul hbase_nn]
-    norm_num
-  have hsq : ((1 + lam) ^ (1 / 2 : ℝ) *
-        ‖solutionModeCoeff (I := I) (M := M) (a := a) hT.le f i‖) ^ 2 ≤
-      (2 * Real.sqrt T * ‖timeModeCoeff (I := I) (M := M) f i‖) ^ 2 := by
-    have hlhs_nonneg : 0 ≤ (1 + lam) ^ (1 / 2 : ℝ) *
-        ‖solutionModeCoeff (I := I) (M := M) (a := a) hT.le f i‖ :=
-      mul_nonneg (Real.rpow_nonneg hbase_nn _) hsol_nonneg
-    have hrhs_nonneg : 0 ≤ 2 * Real.sqrt T *
-        ‖timeModeCoeff (I := I) (M := M) f i‖ :=
-      mul_nonneg (by positivity) (norm_nonneg _)
-    nlinarith [hperMode, hlhs_nonneg, hrhs_nonneg]
-  calc tensorSobolevWeight (I := I) (M := M) i (a + 1) *
-          ‖solutionModeCoeff (I := I) (M := M) (a := a) hT.le f i‖ ^ 2
-      = tensorSobolevWeight (I := I) (M := M) i a *
-          (((1 + lam) ^ (1 / 2 : ℝ) *
-            ‖solutionModeCoeff (I := I) (M := M) (a := a) hT.le f i‖) ^ 2) := by
-        rw [tensorSobolevWeight_add_one (I := I) (M := M) i a, hlam_def]
-        rw [mul_pow]
-        rw [← hweight_sq]; ring
-    _ ≤ tensorSobolevWeight (I := I) (M := M) i a *
-          ((2 * Real.sqrt T *
-            ‖timeModeCoeff (I := I) (M := M) f i‖) ^ 2) :=
-        mul_le_mul_of_nonneg_left hsq hwa_nonneg
-    _ = (2 * Real.sqrt T) ^ 2 * (tensorSobolevWeight (I := I) (M := M) i a *
-          ‖timeModeCoeff (I := I) (M := M) f i‖ ^ 2) := by ring
+  rw [tensorSobolevWeight_add_one (I := I) (M := M) i a]
+  exact weighted_sq_le_of_half_power_mul_le
+    (tensorSobolevWeight_nonneg (I := I) (M := M) i a)
+    (add_nonneg zero_le_one (tensor_lambda_nonneg (I := I) (M := M) i))
+    (norm_nonneg _)
+    (one_add_lambda_sqrt_mul_norm_solutionModeCoeff_le (I := I) (M := M)
+      (a := a) hT hT1 f i)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem summable_solutionModeCoeff_Ha1 (hT : 0 < T) (hT1 : T ≤ 1)

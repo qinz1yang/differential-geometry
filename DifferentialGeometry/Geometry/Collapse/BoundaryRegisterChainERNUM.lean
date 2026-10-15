@@ -76,12 +76,12 @@ theorem exists_boundaryChainE_register_RNUM (Kj : ℕ) {cadj : ℝ} (hcadj : 0 <
   have hthr1 := threeSplittingExclusionThreshold_lt.{0, 0}
   obtain ⟨Ξ, Γ, Sg, eg, c, cw, hval, σ, hσ, -, η₂, γ₀, ηc, θt, hη₂, hγ₀, hηc, hθt, -, hP⟩ :=
     exists_boundaryGaf02ChainE_v3_BAUGD Kj (ν := threeSplittingExclusionThreshold.{0, 0} / 3)
-      hcadj (by positivity) (by linarith)
+      hcadj (by positivity) (by linarith only [hthr1])
   let Cβ : ℝ → ℝ → Prop := fun β₂ Δ => 0 < β₂ ∧ β₂ < 1 / 1000000 ∧ 1200 ≤ Δ
   have hrow' : ∀ (β₂ Δ : ℝ) (_ : Cβ β₂ Δ), _ := fun β₂ Δ h => hP β₂ h.1 h.2.1 Δ h.2.2
   choose η₁ θs Lc η₀ hη₁ hθs hθs1 hLc hη₀ hS using hrow'
   clear hθs1 hLc
-  have hP0 : 0 < 16 * bmConst_BAUGC := by linarith [one_le_bmConst_BAUGC]
+  have hP0 : 0 < 16 * bmConst_BAUGC := by linarith only [one_le_bmConst_BAUGC]
   have hegpos : ∀ j, 0 < eg j := fun j => (hval.quality j).2.2.2.1
   let χ : BoundaryChainThresholds_BSTD2 :=
     { ν := threeSplittingExclusionThreshold.{0, 0} / 3
@@ -99,7 +99,7 @@ theorem exists_boundaryChainE_register_RNUM (Kj : ℕ) {cadj : ℝ} (hcadj : 0 <
       Lc₂ := fun β₂ Δ => if h : Cβ β₂ Δ then Lc β₂ Δ h else 1
       η₀₂ := fun β₂ Δ => if h : Cβ β₂ Δ then η₀ β₂ Δ h else 1
       ν_pos := by positivity
-      three_ν_le := by linarith
+      three_ν_le := by linarith only
       eg_pos := fun j => half_pos (hegpos j)
       σ_pos := hσ
       η₂_pos := hη₂
@@ -113,7 +113,7 @@ theorem exists_boundaryChainE_register_RNUM (Kj : ℕ) {cadj : ℝ} (hcadj : 0 <
       η₀₂_pos := fun β₂ Δ => dite_mem_BSTD1 (fun x => 0 < x) (hη₀ β₂ Δ) one_pos }
   refine ⟨Ξ, Γ, Sg, eg, c, cw, χ, hval, fun j => rfl, le_rfl, ?_⟩
   intro Θ E V R K A θ W _ g δn n B oM hθ0 hθ S hsep
-  have hC : Cβ E.β₂ E.Δ := ⟨E.β₂_pos, E.β₂_lt6, by linarith [E.Δ_gt_BSTD2]⟩
+  have hC : Cβ E.β₂ E.Δ := ⟨E.β₂_pos, E.β₂_lt6, by linarith only [E.Δ_gt_BSTD2]⟩
   have e1 : χ.η₁ E.β₂ E.Δ = η₁ E.β₂ E.Δ hC := dite_eq_left hC
   have e2 : χ.Lc₁ E.β₂ E.Δ = Lc E.β₂ E.Δ hC := dite_eq_left hC
   have e3 : χ.η₀₁ E.β₂ E.Δ = η₀ E.β₂ E.Δ hC := dite_eq_left hC

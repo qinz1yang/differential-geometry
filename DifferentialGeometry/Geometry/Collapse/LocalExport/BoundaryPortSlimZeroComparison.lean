@@ -383,6 +383,73 @@ theorem LocalPacketsOnBF.zero_adapted_phys_SGP3_BAUGP
     rw [he] at ht'
     exact ht'
 
+private theorem sgp03_zero_saturation_bound_BAUGP
+    (G : E3 →L[ℝ] E3 →L[ℝ] ℝ) (hGsymm : ∀ z z', G z z' = G z' z)
+    (hGpos : ∀ z, 0 ≤ G z z) (F H : E3 →L[ℝ] ℝ)
+    {q R d r a σ ζ ε θ : ℝ} (hq : 0 < q) (hR : 0 < R) (hd : 0 < d)
+    (hr : r = q⁻¹ * d) (ha : |a| = 1) (hσε : σ ≤ ε) (hζε : ζ ≤ ε)
+    (hε0 : 0 ≤ ε) (hε1 : ε ≤ 1 / 2) (hεθ : 2 * ε + 12 * Real.sqrt ε ≤ θ)
+    (hF : ∀ z, |F z| ≤ (1 + ζ) * R⁻¹ * Real.sqrt (G z z))
+    (hH : ∀ z, |H z| ≤ (1 + σ) * q⁻¹ * Real.sqrt (G z z))
+    (v : E3) (hvv : G v v = d ^ 2)
+    (hFw : 1 - ε ≤ R / d * F v) (hHw : 1 - ε ≤ a * (r⁻¹ * H v)) (w : E3) :
+    |R / q * F w - a * H w| ≤ θ * Real.sqrt (q⁻¹ ^ 2 * G w w) := by
+  let B : E3 →L[ℝ] E3 →L[ℝ] ℝ := (q⁻¹ ^ 2) • G
+  have hB : ∀ z z' : E3, B z z' = q⁻¹ ^ 2 * G z z' := fun _ _ => rfl
+  have hsqrt : ∀ z : E3, Real.sqrt (B z z) = q⁻¹ * Real.sqrt (G z z) := by
+    intro z
+    rw [hB, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (inv_nonneg.mpr hq.le)]
+  have hsymm : ∀ z z' : E3, B z z' = B z' z := by
+    intro z z'
+    rw [hB, hB, hGsymm]
+  have hpos : ∀ z : E3, 0 ≤ B z z := fun z => by
+    rw [hB]
+    exact mul_nonneg (sq_nonneg _) (hGpos z)
+  let f : E3 →L[ℝ] ℝ := (R / q) • F
+  let h : E3 →L[ℝ] ℝ := a • H
+  have hfapp : ∀ z : E3, f z = R / q * F z := fun _ => rfl
+  have happ : ∀ z : E3, h z = a * H z := fun _ => rfl
+  have hs0 : 0 < R / q := div_pos hR hq
+  have hf : ∀ z, |f z| ≤ (1 + ε) * Real.sqrt (B z z) := by
+    intro z
+    rw [hfapp, abs_mul, abs_of_pos hs0, hsqrt]
+    calc R / q * |F z| ≤ R / q * ((1 + ζ) * R⁻¹ * Real.sqrt (G z z)) :=
+        mul_le_mul_of_nonneg_left (hF z) hs0.le
+      _ = (R * R⁻¹) * ((1 + ζ) * (q⁻¹ * Real.sqrt (G z z))) := by ring
+      _ = (1 + ζ) * (q⁻¹ * Real.sqrt (G z z)) := by
+        rw [mul_inv_cancel₀ hR.ne', one_mul]
+      _ ≤ (1 + ε) * (q⁻¹ * Real.sqrt (G z z)) :=
+        mul_le_mul_of_nonneg_right (add_le_add le_rfl hζε)
+          (mul_nonneg (inv_nonneg.mpr hq.le) (Real.sqrt_nonneg _))
+  have hh : ∀ z, |h z| ≤ (1 + ε) * Real.sqrt (B z z) := by
+    intro z
+    rw [happ, abs_mul, ha, one_mul, hsqrt]
+    exact (hH z).trans (by
+      rw [mul_assoc]
+      exact mul_le_mul_of_nonneg_right (add_le_add le_rfl hσε)
+        (mul_nonneg (inv_nonneg.mpr hq.le) (Real.sqrt_nonneg _)))
+  have hcr : q / d = r⁻¹ := by
+    rw [hr, mul_inv_rev, inv_inv, div_eq_mul_inv, mul_comm]
+  have hw : B ((q / d) • v) ((q / d) • v) = 1 := by
+    change q⁻¹ ^ 2 * G ((q / d) • v) ((q / d) • v) = 1
+    simp only [map_smul, smul_apply, smul_eq_mul, hvv]
+    field_simp [hq.ne', hd.ne']
+    <;> ring
+  have hfw : 1 - ε ≤ f ((q / d) • v) := by
+    rw [hfapp, map_smul, smul_eq_mul]
+    have he : R / q * (q / d * F v) = R / d * F v := by
+      calc R / q * (q / d * F v) = (q⁻¹ * q) * (R / d * F v) := by ring
+           _ = R / d * F v := by rw [inv_mul_cancel₀ hq.ne', one_mul]
+    rw [he]
+    exact hFw
+  have hhw : 1 - ε ≤ h ((q / d) • v) := by
+    rw [happ, map_smul, smul_eq_mul, hcr]
+    exact hHw
+  have key := abs_sub_le_of_form_saturation_SGP2 B hsymm hpos f h hε0 hε1 hf hh _ hw hfw hhw w
+  have key' : |R / q * F w - a * H w| ≤
+      (2 * ε + 12 * Real.sqrt ε) * Real.sqrt (q⁻¹ ^ 2 * G w w) := key
+  exact key'.trans (mul_le_mul_of_nonneg_right hεθ (Real.sqrt_nonneg _))
+
 /-- **SGP03, zero coordinate, derivatives, at one point.** Under (SB), SGP02's (R0) sign `a₀` at the
 zero ball `k` meeting `D_i`, and LC73's inputs at `x ∈ D_i` (closed shell, `Λz ≤ R₀/ρ(x)`,
 `.99ρ(i) < ρ(x) < 1.01ρ(i)`): `|s₀ dη₀(w) − a₀ dη_i(w)| ≤ θ√(ρ(i)⁻² g(w, w))`, `s₀ = R₀/ρ(i)`
@@ -479,90 +546,37 @@ theorem sgp03_zero_derivative_SGP3_BAUGP
       hEθ hL6⟩
   have hσε' : σs ≤ ε := (le_max_left _ _).trans hσε
   have hζε : ζ ≤ ε := (le_max_right _ _).trans hσε
-  let B : E3 →L[ℝ] E3 →L[ℝ] ℝ := ((ρ i)⁻¹ ^ 2) • (g.inner x : E3 →L[ℝ] E3 →L[ℝ] ℝ)
-  have hB : ∀ z z' : E3, B z z' = (ρ i)⁻¹ ^ 2 * g.inner x z z' := fun _ _ => rfl
-  have hsqrt : ∀ z : E3, Real.sqrt (B z z) = (ρ i)⁻¹ * Real.sqrt (g.inner x z z) := by
-    intro z
-    rw [hB, Real.sqrt_mul (by positivity), Real.sqrt_sq (by positivity)]
-  have hsymm : ∀ z z' : E3, B z z' = B z' z := by
-    intro z z'
-    rw [hB, hB, g.symm x z z']
-  have hpos : ∀ z : E3, 0 ≤ B z z := fun z => by
-    rw [hB]
-    exact mul_nonneg (by positivity) (gInner_self_nonneg g x z)
   have hR0 : 0 < (P.zero.zero k hk).radius := (P.zero.zero k hk).radius_pos
-  let f : E3 →L[ℝ] ℝ := ((P.zero.zero k hk).radius / ρ i) •
-    (mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x : E3 →L[ℝ] ℝ)
-  let h : E3 →L[ℝ] ℝ := a₀ • (mvfderiv 𝓘(ℝ, E3) (P.slim.centre i hi).coord_BCG2 x : E3 →L[ℝ] ℝ)
-  have hfapp : ∀ z : E3, f z = (P.zero.zero k hk).radius / ρ i *
-      mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x z := fun _ => rfl
-  have happ : ∀ z : E3, h z = a₀ * mvfderiv 𝓘(ℝ, E3) (P.slim.centre i hi).coord_BCG2 x z :=
-    fun _ => rfl
+  have hF : ∀ z : E3, |mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x z| ≤
+      (1 + ζ) * (P.zero.zero k hk).radius⁻¹ * Real.sqrt (g.inner x z z) := by
+    intro z
+    exact abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_ball (mem_ball_self hrx)
+      hdiff hZlip z
+  have hH : ∀ z : E3, |mvfderiv 𝓘(ℝ, E3) (P.slim.centre i hi).coord_BCG2 x z| ≤
+      (1 + σs) * (ρ i)⁻¹ * Real.sqrt (g.inner x z z) :=
+    fun z => (P.slim.centre i hi).abs_mvfderiv_le_SGP2_BAUGP hσs.le hxLi z
   have haabs : |a₀| = 1 := by rcases ha₀ with rfl | rfl <;> norm_num
-  have hs0 : 0 < (P.zero.zero k hk).radius / ρ i := div_pos hR0 hri
-  have hf : ∀ z, |f z| ≤ (1 + ε) * Real.sqrt (B z z) := by
-    intro z
-    have hlip' : ∀ a ∈ ball x (ρ x), ∀ b ∈ ball x (ρ x),
-        |(P.zero.zero k hk).radial a - (P.zero.zero k hk).radial b| ≤
-          (1 + ζ) * (P.zero.zero k hk).radius⁻¹ * dist a b := hZlip
-    have hb := abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_ball (mem_ball_self hrx)
-      hdiff hlip' z
-    have hg0 := Real.sqrt_nonneg (g.inner x z z)
-    rw [hfapp, abs_mul, abs_of_pos hs0, hsqrt]
-    have hk' : (P.zero.zero k hk).radius / ρ i *
-        ((1 + ζ) * (P.zero.zero k hk).radius⁻¹ * Real.sqrt (g.inner x z z)) =
-        (1 + ζ) * ((ρ i)⁻¹ * Real.sqrt (g.inner x z z)) := by field_simp
-    calc (P.zero.zero k hk).radius / ρ i *
-          |mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x z|
-        ≤ (P.zero.zero k hk).radius / ρ i *
-          ((1 + ζ) * (P.zero.zero k hk).radius⁻¹ * Real.sqrt (g.inner x z z)) :=
-          mul_le_mul_of_nonneg_left hb hs0.le
-      _ = (1 + ζ) * ((ρ i)⁻¹ * Real.sqrt (g.inner x z z)) := hk'
-      _ ≤ (1 + ε) * ((ρ i)⁻¹ * Real.sqrt (g.inner x z z)) := by gcongr
-  have hh : ∀ z, |h z| ≤ (1 + ε) * Real.sqrt (B z z) := by
-    intro z
-    have hb := (P.slim.centre i hi).abs_mvfderiv_le_SGP2_BAUGP hσs.le hxLi z
-    rw [happ, abs_mul, haabs, one_mul, hsqrt]
-    calc |mvfderiv 𝓘(ℝ, E3) (P.slim.centre i hi).coord_BCG2 x z|
-        ≤ (1 + σs) * (ρ i)⁻¹ * Real.sqrt (g.inner x z z) := hb
-      _ = (1 + σs) * ((ρ i)⁻¹ * Real.sqrt (g.inner x z z)) := by ring
-      _ ≤ (1 + ε) * ((ρ i)⁻¹ * Real.sqrt (g.inner x z z)) := by gcongr
-  have hcr : ρ i / d = r⁻¹ := by rw [hr]; field_simp
-  have hw : B ((ρ i / d) • v) ((ρ i / d) • v) = 1 := by
-    change (ρ i)⁻¹ ^ 2 * g.inner x ((ρ i / d) • v) ((ρ i / d) • v) = 1
-    rw [gInner_smul_self, hvv, ← hd, hdeq]
-    field_simp
   have hV : 10 * (1000000 * Δ) - 2 * δr + δr < a₀ * (uiy - uix) := by
     linarith only [hay]
-  have hfw : 1 - ε ≤ f ((ρ i / d) • v) := by
-    change 1 - ε ≤ (P.zero.zero k hk).radius / ρ i *
-      mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x ((ρ i / d) • v)
-    rw [map_smul, smul_eq_mul]
-    have hd0 : 0 < d := by rw [hdeq]; positivity
-    have he : (P.zero.zero k hk).radius / ρ i *
-        (ρ i / d * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x v) =
-        (P.zero.zero k hk).radius / d * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x v := by
-      field_simp
-    rw [he]
+  have hfw : 1 - ε ≤ (P.zero.zero k hk).radius / d *
+      mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x v := by
     have hl := sgp03_lower_zero_SGP3 hri hD hr1 hr2 hdeq Tz hinc hV
-    have hq0 : 0 ≤ (3 * δr + 2 * E) / (10 * (1000000 * Δ) - 2 * δr) :=
-      div_nonneg (by linarith only [hδ, hE]) hD.le
     rw [hεdef]
     have := le_max_right σs ζ
     linarith only [hl, this]
-  have hhw : 1 - ε ≤ h ((ρ i / d) • v) := by
-    change 1 - ε ≤ a₀ * mvfderiv 𝓘(ℝ, E3) (P.slim.centre i hi).coord_BCG2 x ((ρ i / d) • v)
-    rw [map_smul, smul_eq_mul, hcr]
+  have hhw : 1 - ε ≤ a₀ * (r⁻¹ *
+      mvfderiv 𝓘(ℝ, E3) (P.slim.centre i hi).coord_BCG2 x v) := by
     have hl := sgp03_lower_i_SGP2 ha₀ hD hr1 hr2 hE Ti hV
     rw [hεdef]
     have := le_max_left σs ζ
     linarith only [hl, this]
-  have key := abs_sub_le_of_form_saturation_SGP2 B hsymm hpos f h hε0 hε1 hf hh _ hw hfw hhw w
-  have key' : |(P.zero.zero k hk).radius / ρ i *
-      mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x w -
-      a₀ * mvfderiv 𝓘(ℝ, E3) (P.slim.centre i hi).coord_BCG2 x w| ≤
-      (2 * ε + 12 * Real.sqrt ε) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := key
-  exact key'.trans (mul_le_mul_of_nonneg_right hεθ (Real.sqrt_nonneg _))
+  have hd0 : 0 < d := by rw [hdeq]; positivity
+  rw [← hd] at hvv
+  exact sgp03_zero_saturation_bound_BAUGP (g.inner x) (g.symm x)
+    (fun z => gInner_self_nonneg g x z)
+    (mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x)
+    (mvfderiv 𝓘(ℝ, E3) (P.slim.centre i hi).coord_BCG2 x)
+    hri hR0 hd0 hr haabs hσε' hζε hε0 hε1 hεθ hF hH v hvv hfw hhw w
 
 /-- **SGP03, zero coordinate, values, at one point** (LC67's GLOBAL difference-Lipschitz bound of
 the radial function, SGP02's (R0) and LFR19's slim value tolerance): at `x ∈ B(i, 10⁶Δρ(i))`,

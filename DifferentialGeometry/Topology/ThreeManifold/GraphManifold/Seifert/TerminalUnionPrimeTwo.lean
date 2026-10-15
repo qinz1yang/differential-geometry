@@ -383,7 +383,8 @@ theorem exists_fibreClass_commute_of_fillingCount_eq_two (h2 : d.fillingCount = 
     ⟨fun q => ⟨⟨B.productToCarrier q, (hPM q).2⟩, hPM q⟩,
       (B.productToCarrier.continuous.subtype_mk _).subtype_mk _⟩
   obtain ⟨fM, hfMb, hfMx⟩ := B.exists_bijective_middleRetraction hmm hcov
-  let eM := preimageValHomeo _ _ hMR₁
+  let eM := preimageValHomeo (G.rightRegion (B.seam m₁))
+    (G.rightRegion (B.seam m₀) ∩ G.rightRegion (B.seam m₁)) hMR₁
   let f' : C(↑(Subtype.val ⁻¹' (G.rightRegion (B.seam m₀) ∩ G.rightRegion (B.seam m₁)) :
       Set (G.rightRegion (B.seam m₁))), G.components.piece (B.piece none)) :=
     fM.comp ⟨eM, eM.continuous⟩
@@ -398,12 +399,17 @@ theorem exists_fibreClass_commute_of_fillingCount_eq_two (h2 : d.fillingCount = 
     exact (hfMb _).comp (bijective_map_homeomorph eM _)
   have hιV : Function.Bijective (FundamentalGroup.map ιV p₀) :=
     (Function.Bijective.of_comp_iff' hf' _).mp hid
-  have hinner := commute_of_cover _ _
-    ((G.isOpen_leftRegion _).preimage continuous_subtype_val)
-    (((G.isOpen_rightRegion _).inter (G.isOpen_rightRegion _)).preimage continuous_subtype_val)
+  have hinner := commute_of_cover (X := G.rightRegion (B.seam m₁))
+    (Y := G.components.piece (B.piece none))
+    (Subtype.val ⁻¹' G.leftRegion (B.seam m₀))
+    (Subtype.val ⁻¹' (G.rightRegion (B.seam m₀) ∩ G.rightRegion (B.seam m₁)))
+    ((G.isOpen_leftRegion (B.seam m₀)).preimage continuous_subtype_val)
+    (((G.isOpen_rightRegion (B.seam m₀)).inter
+      (G.isOpen_rightRegion (B.seam m₁))).preimage continuous_subtype_val)
     hcovR₁ B.product.turn ιV p₀
     (fun u a b => by
-      let e := preimageValHomeo _ _ hL₀R₁
+      let e := preimageValHomeo (G.rightRegion (B.seam m₁))
+        (G.leftRegion (B.seam m₀)) hL₀R₁
       have hinj := (bijective_map_homeomorph e u).1
       have hc := B.commute_leftRegion m₀ (e u)
       apply hinj
@@ -418,8 +424,12 @@ theorem exists_fibreClass_commute_of_fillingCount_eq_two (h2 : d.fillingCount = 
   have := isPathConnected_iff_pathConnectedSpace.mp (G.isPathConnected_rightRegion (B.seam m₁))
   have := G.pathConnectedSpace_inter (B.seam m₁) (B.isSeparating_seam m₁)
   intro g
-  exact commute_of_cover _ _ (G.isOpen_leftRegion _) (G.isOpen_rightRegion _)
-    (G.leftRegion_union_rightRegion _) B.product.turn ((subsetToAmbient _).comp ιV) p₁
+  exact commute_of_cover (X := W.Carrier) (Y := G.components.piece (B.piece none))
+    (G.leftRegion (B.seam m₁)) (G.rightRegion (B.seam m₁))
+    (G.isOpen_leftRegion (B.seam m₁)) (G.isOpen_rightRegion (B.seam m₁))
+    (G.leftRegion_union_rightRegion (B.seam m₁)) B.product.turn
+    ((subsetToAmbient (Subtype.val ⁻¹' (G.rightRegion (B.seam m₀) ∩
+      G.rightRegion (B.seam m₁)) : Set (G.rightRegion (B.seam m₁)))).comp ιV) p₁
     (B.commute_leftRegion m₁) hR₁cen (fun θ => Or.inr (hloop m₁ _ θ)) g
 
 theorem exists_fibreClass_commute (hp : d.ports ≠ 0) :

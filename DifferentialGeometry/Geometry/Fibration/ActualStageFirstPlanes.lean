@@ -284,23 +284,19 @@ theorem firstStagePlanes_of_table_PLN
   choose Acf ccf A1f c1f Bτf cτf hspec using hTab
   have hC : 0 < tcpGraphConst := lt_of_lt_of_le one_pos one_le_tcpGraphConst
   -- the model table and its pruning at every reference
-  obtain ⟨model, hmodel⟩ : ∃ model : P.toLocalChartFamily.circle.finite_centres.toFinset → ℝ² →
-      BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²),
-          ∀ a, model a = tcpModelGraph P.toLocalChartFamily P.zero a.1
-        (tcpListedTags P.toLocalChartFamily P.zero a.1) (tcpListedEdges P.toLocalChartFamily a.1)
-        (Acf a.1 (hm a)) (ccf a.1 (hm a)) (A1f a.1 (hm a)) (c1f a.1 (hm a)) (Bτf a.1 (hm a))
-        (cτf a.1 (hm a)) :=
-    ⟨fun a => tcpModelGraph P.toLocalChartFamily P.zero a.1
-        (tcpListedTags P.toLocalChartFamily P.zero a.1) (tcpListedEdges P.toLocalChartFamily a.1)
-        (Acf a.1 (hm a)) (ccf a.1 (hm a)) (A1f a.1 (hm a)) (c1f a.1 (hm a)) (Bτf a.1 (hm a))
-        (cτf a.1 (hm a)), fun a => rfl⟩
+  let model : P.toLocalChartFamily.circle.finite_centres.toFinset → ℝ² →
+      BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) :=
+    fun a => tcpModelGraph P.toLocalChartFamily P.zero a.1
+      (tcpListedTags P.toLocalChartFamily P.zero a.1) (tcpListedEdges P.toLocalChartFamily a.1)
+      (Acf a.1 (hm a)) (ccf a.1 (hm a)) (A1f a.1 (hm a)) (c1f a.1 (hm a)) (Bτf a.1 (hm a))
+      (cτf a.1 (hm a))
   have hpr := fun a : P.toLocalChartFamily.circle.finite_centres.toFinset =>
     tcp05_pruned_explicit_PLN P hΔ hΛ hsmall hΛ200 a (model a)
-      (by rw [hmodel a]; exact contDiff_tcpModelGraph _ _ _ _ _ _ _ _ _ _ _)
-      (fun u => by rw [hmodel a]; exact tcpModelGraph_own _ _ _ _ _ _ _ _ _ _ _ a rfl u)
-      (by rw [hmodel a]; exact (hspec a.1 (hm a)).1)
-      (by rw [hmodel a]; exact (hspec a.1 (hm a)).2)
-      (fun u h => by rw [hmodel a]; exact tcpModelGraph_scale_fderiv_GAFS _ _ _ _ _ _ _ _ _ _ _ u h)
+      (contDiff_tcpModelGraph _ _ _ _ _ _ _ _ _ _ _)
+      (fun u => tcpModelGraph_own _ _ _ _ _ _ _ _ _ _ _ a rfl u)
+      (hspec a.1 (hm a)).1
+      (hspec a.1 (hm a)).2
+      (fun u h => tcpModelGraph_scale_fderiv_GAFS _ _ _ _ _ _ _ _ _ _ _ u h)
   -- the model preimages and references over `S₁`
   have hpt : ∀ x : gafCloud P.toLocalChartFamily P.zero 0,
       ∃ (p : X) (j : P.toLocalChartFamily.circle.finite_centres.toFinset),
@@ -318,23 +314,21 @@ theorem firstStagePlanes_of_table_PLN
         cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 0) q =
           x.1 := fun x => x.2
   choose rpre hrpre using hrp
-  obtain ⟨D, hDr, hDp, hDref, hDm, hDk, hDc⟩ : ∃ D : StagePlaneData_PLN X (BlockSpace
+  let D : StagePlaneData_PLN X (BlockSpace
       (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ℝ²
       P.toLocalChartFamily.circle.finite_centres.toFinset (gafCloud P.toLocalChartFamily P.zero 0)
-      (gafCloudEnlarged P.toLocalChartFamily P.zero 0),
-      D.rpre = rpre ∧ D.pre = pre ∧ D.ref = ref ∧ D.model = model ∧
-      D.prune = (fun a => blockRestrict (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
-        (firstKeepTags_GAF5 P.toLocalChartFamily P.zero (ρ a.1))) ∧
-      D.coord = (fun a => cgpCircleCoord P.toLocalChartFamily a.1 (hm a)) :=
-    ⟨⟨rpre, pre, ref, model, _, _⟩, rfl, rfl, rfl, rfl, rfl, rfl⟩
+      (gafCloudEnlarged P.toLocalChartFamily P.zero 0) :=
+    ⟨rpre, pre, ref, model,
+      fun a => blockRestrict (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+        (firstKeepTags_GAF5 P.toLocalChartFamily P.zero (ρ a.1)),
+      fun a => cgpCircleCoord P.toLocalChartFamily a.1 (hm a)⟩
   have hDpl : ∀ x (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 0),
       D.plane x = LinearMap.range (fderiv ℝ
         (blockRestrict (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
           (firstKeepTags_GAF5 P.toLocalChartFamily P.zero (ρ (ref ⟨x, hx⟩).1)) ∘
           model (ref ⟨x, hx⟩))
         (cgpCircleCoord P.toLocalChartFamily (ref ⟨x, hx⟩).1 (hm (ref ⟨x, hx⟩)) (pre ⟨x, hx⟩)) :
-          ℝ² →ₗ[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) := fun x hx => by
-    rw [D.plane_of_mem hx, hDk, hDm, hDc, hDref, hDp]
+          ℝ² →ₗ[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) := fun x hx => D.plane_of_mem hx
   -- the witness point of a cloud point
   have hFx : ∀ x (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 0),
       cgpGlobalMap P.toLocalChartFamily P.zero (pre ⟨x, hx⟩) = x := fun x hx => by
@@ -377,13 +371,13 @@ theorem firstStagePlanes_of_table_PLN
             c1 := fun a => c1f a.1 (hm a)
             Bτ := fun a => Bτf a.1 (hm a)
             cτ := fun a => cτf a.1 (hm a)
-            model_eq := fun a => by rw [hDm]; exact hmodel a
-            prune_eq := fun a => by rw [hDk]
-            coord_eq := fun a => by rw [hDc]
-            model_bounds := fun a => by rw [hDk, hDm]; exact (hpr a).2.2.1
-            model_tg := fun a => by rw [hDk, hDm, hDc]; exact (hpr a).2.2.2.1
-            rpre_spec := fun x => by rw [hDr]; exact hrpre x
-            pre_spec := fun x => by rw [hDp, hDref, hDc]; exact hpre x
+            model_eq := fun a => rfl
+            prune_eq := fun a => rfl
+            coord_eq := fun a => rfl
+            model_bounds := fun a => (hpr a).2.2.1
+            model_tg := fun a => (hpr a).2.2.2.1
+            rpre_spec := hrpre
+            pre_spec := hpre
             dimension := hconv.1
             cloudy := hconv.2
             normal := fun x hx q hq => ?_
@@ -391,7 +385,7 @@ theorem firstStagePlanes_of_table_PLN
             small_pp := fun x hx q hq a ha => ?_ }⟩
   · -- TCP06's rank at every preimage
     change tcpNormalSpec_PLN P eg (D.plane x) (D.ref ⟨x, hx⟩).1 q
-    rw [hDpl x hx, hDref]
+    rw [hDpl x hx]
     exact (hpoint x hx).2.2.1 q hq
   · -- EDP01's scale clause
     change D.plane x ≤ _

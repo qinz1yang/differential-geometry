@@ -107,7 +107,7 @@ theorem exists_uniform_redLength_upper_support_second_derivative_bound_on_final_
     intro tau htau
     have hpos : 0 < Real.sqrt tau := Real.sqrt_pos.mpr (hδ.trans_le htau.1)
     have hleft : a₀ < Real.sqrt tau := ha₀.trans_le (Real.sqrt_le_sqrt htau.1)
-    have hright : Real.sqrt tau / 2 < Real.sqrt tau := by linarith
+    have hright : Real.sqrt tau / 2 < Real.sqrt tau := half_lt_self hpos
     have hgap : 0 < Real.sqrt tau - max a₀ (Real.sqrt tau / 2) :=
       sub_pos.mpr (max_lt hleft hright)
     exact hgap.ne'
@@ -138,7 +138,7 @@ theorem exists_uniform_redLength_upper_support_second_derivative_bound_on_final_
   have hc : 0 < max a₀ (Real.sqrt tau / 2) :=
     (half_pos hb).trans_le (le_max_right _ _)
   have hcb : max a₀ (Real.sqrt tau / 2) < Real.sqrt tau :=
-    max_lt (ha₀.trans_le (Real.sqrt_le_sqrt htauInterval.1)) (by linarith)
+    max_lt (ha₀.trans_le (Real.sqrt_le_sqrt htauInterval.1)) (half_lt_self hb)
   obtain ⟨alpha, halpha, hstart, hend, hgeo, haction, f, hf, hcenter,
       hcenterGeo, hfixed, hterminal, _hvelocity, hY, hDY, hC2, htouch,
       hupper, _hsecond⟩ :=

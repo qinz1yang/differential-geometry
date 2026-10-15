@@ -85,7 +85,7 @@ theorem TerminalLimitMetric.exists_cap_midpoint_region_of_normalizedNeck
   have hlen : (102 : ℝ) < δ⁻¹ :=
     (lt_inv_comm₀ (by norm_num) N.delta_pos).mpr (by simpa only [one_div] using hδ)
   have hmid (q : Sphere 2) : (q, (1 / 2 : ℝ)) ∈ neckBuffer δ := by
-    constructor <;> linarith
+    constructor <;> linarith only [hlen]
   let e : Sphere 2 → G.terminalRegularOpen := fun q =>
     (N.cylindricalChart.chart ⟨(q, 1 / 2), hmid q⟩ : G.terminalRegularOpen)
   have he (q : Sphere 2) : (e q).val = cap.tubeMap (q, 1 / 2) :=
@@ -140,19 +140,19 @@ theorem TerminalLimitMetric.exists_cap_midpoint_region_of_normalizedNeck
   · intro z hz
     have hztest : z ∈ neckClosedTest δ := by
       change -δ⁻¹ ≤ z.val.2 ∧ z.val.2 ≤ δ⁻¹
-      constructor <;> linarith [hz.1, hz.2]
+      constructor <;> linarith only [hlen, hz.1, hz.2]
     have hy : N.chart z ∈ N.cylindricalChart.region (neckClosedTest δ) := by
       refine ⟨N.cylindricalChart.chart z, ⟨z, hztest, rfl⟩, ?_⟩
       exact N.cylindricalChart_chart_apply z
     exact N.cylindricalChart.scalar_comparison_of_metricCloseOn L.metric δ
-      (by linarith) (N.cylindricalChart_metricCloseOn hk) (N.chart z) hy
+      (by linarith only [hδ]) (N.cylindricalChart_metricCloseOn hk) (N.chart z) hy
   · intro z hz j hj
     apply N.cylindricalChart_metricCloseOn hk z ?_ j hj
     change -δ⁻¹ ≤ z.val.2 ∧ z.val.2 ≤ δ⁻¹
-    constructor <;> linarith [hz.1, hz.2]
+    constructor <;> linarith only [hlen, hz.1, hz.2]
   · intro q z hz
     change -δ⁻¹ - 1 < z ∧ z < δ⁻¹ + 1
-    constructor <;> linarith [hz.1, hz.2]
+    constructor <;> linarith only [hlen, hz.1, hz.2]
   · intro q
     obtain ⟨hz, hq⟩ := hcoord' q
     have hpoint : (c'.toFun q).val = cap.tubeMap (q.1, 1 / 2 + (q.2 : ℝ)) :=
@@ -162,9 +162,9 @@ theorem TerminalLimitMetric.exists_cap_midpoint_region_of_normalizedNeck
     rw [hpoint, hK₀]
     have hs : 1 / 2 + (q.2 : ℝ) ∈ Icc (0 : ℝ) 1 := by
       have hc' : c'.radius < 1 / 4 := hc
-      constructor <;> linarith [q.2.property.1, q.2.property.2]
+      constructor <;> linarith only [hc', q.2.property.1, q.2.property.2]
     rw [cap.mem_truncated_core_on_tube (by norm_num : (1 / 2 : ℝ) ∈ Ioo 0 1) q.1 hs]
-    constructor <;> intro h <;> linarith
+    constructor <;> intro h <;> linarith only [h]
 
 set_option backward.isDefEq.respectTransparency false in
 theorem TerminalLimitMetric.eventually_cap_midpoint_region

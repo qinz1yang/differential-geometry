@@ -267,16 +267,17 @@ theorem exists_uniform_initial_scalar_and_derivative_bounds_of_initialIdentifica
   have htDeriv : t ≤ τderiv := htτ.trans ((min_le_right _ _).trans (min_le_left _ _))
   have htScalar : t ≤ τscalar := htτ.trans ((min_le_right _ _).trans (min_le_right _ _))
   have hlast : last = 0 := by
-    cases last using Fin.cases with
-    | zero => rfl
-    | succ i =>
-      let j : Fin H.eventCount := ⟨0, Nat.zero_lt_of_lt i.isLt⟩
-      have hfirst := hsingTime H A hsing j.castSucc (H.time j.succ)
-        (H.event j).incoming (H.event_initial j) (hsing j)
-      have hstage : aSing ≤ H.time i.succ := hfirst.trans
-        (H.time_strictMono.monotone
-          (show j.succ ≤ i.succ from Nat.succ_le_succ (Nat.zero_le _)))
-      exact False.elim ((not_lt_of_ge htSing) (hstage.trans_lt ht.1))
+    by_contra hne
+    have hlastval : 0 < last.val :=
+      Nat.pos_of_ne_zero (fun hval => hne (Fin.ext hval))
+    let j : Fin H.eventCount :=
+      ⟨0, lt_of_lt_of_le hlastval (Nat.le_of_lt_succ last.isLt)⟩
+    have hfirst := hsingTime H A hsing j.castSucc (H.time j.succ)
+      (H.event j).incoming (H.event_initial j) (hsing j)
+    have hstage : aSing ≤ H.time last := hfirst.trans
+      (H.time_strictMono.monotone
+        (show j.succ ≤ last from Nat.succ_le_of_lt hlastval))
+    exact (not_lt_of_ge htSing) (hstage.trans_lt ht.1)
   subst last
   have hz : H.time 0 = 0 := H.time_zero
   let F : (H.stage 0).IncomingSlab 0 finish := hz ▸ G

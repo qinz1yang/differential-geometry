@@ -48,9 +48,10 @@ theorem exists_uniform_spatial_neck_image_radius {beta alpha : ℝ}
     exact ⟨⟨y, hKU hy⟩, rfl⟩
   obtain ⟨C, hC⟩ := Metric.isBounded_iff.mp hK.isBounded
   let B : ℝ := max C 0 + 1
-  have hB : 0 < B := by dsimp only [B]; linarith [le_max_right C 0]
-  have hCB : C ≤ B := by dsimp only [B]; linarith [le_max_left C 0]
-  have hc : 0 < 1 + beta := by linarith
+  have hB : 0 < B := add_pos_of_nonneg_of_pos (le_max_right C 0) zero_lt_one
+  have hCB : C ≤ B :=
+    (le_max_left C 0).trans (le_add_of_nonneg_right zero_le_one)
+  have hc : 0 < 1 + beta := add_pos zero_lt_one hbeta
   refine ⟨Real.sqrt (1 + beta) * B, mul_pos (Real.sqrt_pos.mpr hc) hB, ?_⟩
   intro M _ _ _ gm x nk y hy
   have hU : (U : Set Cylinder) ⊆ nk.map.source := nk.domain

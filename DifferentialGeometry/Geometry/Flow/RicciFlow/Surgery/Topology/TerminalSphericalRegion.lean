@@ -65,7 +65,7 @@ theorem exists_uniform_disjoint_spherical_region_of_canonical_neighborhoods :
   obtain ⟨t, ht, hqt⟩ := (htime.and hhigh).exists
   obtain ⟨W, _⟩ := hcanonical x.val t ht hqt
   have hC2 : 1 ≤ C2 := W.one_le_comparison_constant
-  have hδsmall : δ < 1 / 20000 := by linarith [hδeta.trans (min_le_right _ _)]
+  have hδsmall : δ < 1 / 20000 := by linarith only [hδeta.trans (min_le_right _ _)]
   obtain ⟨S, D, hSne, hcover, hD, v, neck, level, sign, collar, hfront, hunion, hgeometry,
     hcollar, hallcompact, hlow, hold⟩ := L.exists_finite_recorded_spherical_barriers_with_compact_component_closures_of_canonical
       hδsmall hcanonical A y hA hqA hyA hnoncompact
@@ -113,17 +113,17 @@ theorem exists_uniform_disjoint_spherical_region_of_canonical_neighborhoods :
         simpa only [Finset.mem_univ, iUnion_true] using hzx
       have hb := (hold x hx.1 hx.2).2 hzx'
       have hupper : 4 * C2 * A ≤ 8 * C2^2 * A :=
-        mul_le_mul_of_nonneg_right (by nlinarith : 4 * C2 ≤ 8 * C2 ^ 2) hA.le
+        mul_le_mul_of_nonneg_right (by nlinarith only [hC2] : 4 * C2 ≤ 8 * C2 ^ 2) hA.le
       exact hb.2.le.trans hupper
     · obtain ⟨i, _, w, hw, rfl⟩ := mem_iUnion₂.mp hzchart
       exact ((hgeometry i.1).2.1 w
-        ⟨hw.1, by constructor <;> linarith [hw.2.1, hw.2.2]⟩).2
+        ⟨hw.1, by constructor <;> linarith only [hw.2.1, hw.2.2]⟩).2
   have hfrontband : ∀ z ∈ frontier K, 2 * A < metricScalarAt L.metric z := by
     intro z hz
     obtain ⟨i, hi, w, rfl⟩ := mem_iUnion₂.mp (hKfront ▸ hz)
     exact ((hgeometry i.1).2.1 (w, level i)
       ⟨mem_univ _, by constructor <;>
-        linarith [(abs_le.mp (hcollar i).1).1, (abs_le.mp (hcollar i).1).2]⟩).1
+        linarith only [(abs_le.mp (hcollar i).1).1, (abs_le.mp (hcollar i).1).2]⟩).1
   have hbne : b.Nonempty := by
     by_contra hn
     have hbempty : b = ∅ := Finset.not_nonempty_iff_eq_empty.mp hn
@@ -146,7 +146,7 @@ theorem exists_uniform_disjoint_spherical_region_of_canonical_neighborhoods :
     let r' := min r 1
     have hr' : 0 < r' := lt_min hr zero_lt_one
     have hscaled (z : ℝ) (hz : z ∈ Ioo (-r') r') : σ * z ∈ Ioo (-r) r := by
-      rcases hσ with rfl | rfl <;> constructor <;> nlinarith [hz.1, hz.2, min_le_left r 1]
+      rcases hσ with rfl | rfl <;> constructor <;> linarith only [hz.1, hz.2, min_le_left r 1]
     refine ⟨(hcollar i).1, (hcollar i).2.2.1, (hgeometry i.1).2.1,
       (hgeometry i.1).2.2.1, (hgeometry i.1).2.2.2, r', σ, hr', min_le_right _ _, hσ,
       (fun z t ht => hsrc z (σ * t) (hscaled t ht)), ?_, ?_⟩

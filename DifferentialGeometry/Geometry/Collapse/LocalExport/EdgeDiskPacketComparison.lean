@@ -113,7 +113,7 @@ theorem edgeChart_productModel_threshold {Δ μ τ : ℝ} {Λ : ℝ≥0} (hΔ : 
                 (chartCoeff Z.G x) y ≤ δ) ∧
             ∀ x ∈ closedBall (Z.Θ (0, Z.s₀)) R, ∃ x' ∈ T, x ∈ (extChartAt 𝓘(ℝ, E3) x').source ∧
               extChartAt 𝓘(ℝ, E3) x' x ∈ interior (L x') := by
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
   obtain ⟨k, rfl⟩ : ∃ k, K = k + 2 := ⟨K - 2, by omega⟩
   have hk : 3 ≤ k := by omega
   refine exists_threshold_of_sequence (c := 1) one_pos fun bs hb0 hbs _ hneg => ?_
@@ -227,16 +227,15 @@ theorem edgeChart_productModel_threshold {Δ μ τ : ℝ} {Λ : ℝ≥0} (hΔ : 
       (Eventually.of_forall fun i x _ => ((c (φ i)).Qn_fst _).symm)
   have hτ' : τ ≤ 1 / 10000 := hτ1.trans (by norm_num)
   have hh : 20 * Real.sqrt τ < 1 / 10 := by
-    have h1 : Real.sqrt τ < 1 / 200 := (Real.sqrt_lt' (by norm_num)).mpr (by
-      have : (1 / 10 ^ 30 : ℝ) < (1 / 200) ^ 2 := by norm_num
-      linarith)
-    linarith
+    have h1 : Real.sqrt τ < 1 / 200 := (Real.sqrt_lt' (by norm_num)).mpr
+      (lt_of_le_of_lt hτ1 (by norm_num))
+    linarith only [h1]
   have hB5 := eventually_edgeSourceSlab_mem_image (fun i => (j i : N → M (φ i))) q hdist
     (fun a b' ha hab => by
       filter_upwards [hcover a b' ha hab] with i hi
       rw [hpt i]
       exact hi)
-    e he hΔ0 (by linarith : μ ≤ 1 / 1000) hτ.le hτ' (le_refl (1 / 1000 : ℝ)) hh (by norm_num)
+    e he hΔ0 (hμ1.trans (by norm_num) : μ ≤ 1 / 1000) hτ.le hτ' (le_refl (1 / 1000 : ℝ)) hh (by norm_num)
     (hΛ.trans (by norm_num)) (fun i => (c (φ i)).Qn) (fun i => E (φ i)) (fun i => F (φ i))
     (fun i => (c (φ i)).coord) (fun i => ρ (φ i))
     (fun i => by rw [hpt i, hcp]; exact hQp (φ i))
@@ -292,7 +291,7 @@ theorem edgeChart_productModel_threshold {Δ μ τ : ℝ} {Λ : ℝ≥0} (hΔ : 
         · rw [← ψ.dist_eq, IsometryEquiv.apply_symm_apply]
           exact hs
         · rw [Θ.apply_symm_apply]
-          exact hsrc7 (ball_subset_closedBall.trans (closedBall_subset_closedBall (by linarith))
+          exact hsrc7 (ball_subset_closedBall.trans (closedBall_subset_closedBall (by linarith only [hΔ]))
             hxq)
         · rw [Θ.apply_symm_apply]
           exact hjx }

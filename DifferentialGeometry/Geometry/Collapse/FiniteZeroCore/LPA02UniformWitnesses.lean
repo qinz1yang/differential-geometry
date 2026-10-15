@@ -250,7 +250,7 @@ theorem lpa02_uniform_joint_zero_witnesses
         dist x (z (k j)).1.1 < ρ' * (max (max R₀ R₃) T * (z (k j)).1.2)
       rw [inv_mul_lt_iff₀ (z (k j)).2.1]
       have hcomm : (z (k j)).1.2 * (ρ' * max (max R₀ R₃) T) =
-          ρ' * (max (max R₀ R₃) T * (z (k j)).1.2) := by ring
+          ρ' * (max (max R₀ R₃) T * (z (k j)).1.2) := by ac_rfl
       rw [hcomm])
   refine ⟨V, hTV, δ, hδ0, hδδ', ?_⟩
   filter_upwards [eventually_gt_atTop α₀,
@@ -264,19 +264,19 @@ theorem lpa02_uniform_joint_zero_witnesses
       SectionalBoundedBelowAt (g i) y (-((1 / 60) ^ 2 * (s * r)⁻¹ ^ 2)) := by
     intro y hy
     have hsV : s ≤ V := hsI.2
-    have hαs : 1600 * s < α i := by linarith
+    have hαs : 1600 * s < α i := by linarith only [hαV, hsV]
     have hy' : y ∈ riemannianBallOf (normalizedCenterMetric (g i) r hr) p (α i / 4) := by
       change riemannianEDistOf (normalizedCenterMetric (g i) r hr) p y < ENNReal.ofReal (α i / 4)
       rw [riemannianEDistOf_normalizedCenterMetric (g i) (hmetric i) hr, MetricSpace.rescale_dist]
       have hd : dist p y < 400 * (s * r) := by rw [dist_comm]; exact Metric.mem_ball.mp hy
       have hlt : r⁻¹ * dist p y < α i / 4 := by
         rw [inv_mul_lt_iff₀ hr]
-        nlinarith
-      exact (ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr hlt
+        nlinarith only [hd, hαs, hr]
+      exact (ENNReal.ofReal_lt_ofReal_iff (by linarith only [hs, hαs])).mpr hlt
     have h := (hdata.2.2.2 p r hr hrv).2.2.1 y hy'
     rw [normalizedCenterMetric_eq_scaleMetric, sectionalBoundedBelowAt_scaleMetric_iff] at h
     refine h.mono ?_
-    have h60 : 60 * s ≤ α i / 4 := by linarith
+    have h60 : 60 * s ≤ α i / 4 := by linarith only [hαs, hs]
     have hsq : ((α i / 4) ^ 2)⁻¹ ≤ ((60 * s) ^ 2)⁻¹ :=
       inv_anti₀ (by positivity) (pow_le_pow_left₀ (by positivity) h60 2)
     have hid : (1 / 60) ^ 2 * (s * r)⁻¹ ^ 2 = ((60 * s) ^ 2)⁻¹ * r⁻¹ ^ 2 := by

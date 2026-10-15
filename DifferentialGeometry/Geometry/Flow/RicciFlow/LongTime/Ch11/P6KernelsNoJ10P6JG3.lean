@@ -495,15 +495,14 @@ theorem hanchor0_eventSlab_noJ10_P6JG3
           (A / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
         ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
           Q * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) := by
+  subst hKh
   have hnat : Tendsto (fun n : ℕ => (n : ℝ) + 1) atTop atTop :=
     tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop
-  have hk := exists_tracedKappa_of_kseq_P6D2 hvolK
-  obtain ⟨ρnc, hradii, hkappa⟩ := hk
-  subst hKh
+  obtain ⟨ρnc, hradii, hkappa⟩ := exists_tracedKappa_of_kseq_P6D2 hvolK
   have hnc := hnc_window_of_tracedKappa_P6M hjt htj σ hσ y yG hyG R hRpos hRn hκd ρnc hkappa
   have hρ : Tendsto (fun n => ρnc n *
       Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))) atTop atTop :=
-    hradii.congr fun n => by rw [hRn n]
+    hradii.congr fun n => congrArg (fun r => ρnc n * Real.sqrt r) (hRn n)
   have hW := hW_of_selection_Cg_P6M3 hjt htj σ hσ y yG hyG R hRpos hRn Tn aSeed haT hsT has pT
     seedTrace L hL hgood
   have hgrad := hgrad_of_selection_sameSlab_Cg_P6CD hC20 hjt htj σ hσ y yG hyG R hRpos hRn Tn
@@ -515,7 +514,8 @@ theorem hanchor0_eventSlab_noJ10_P6JG3
     tendsto_atTop_mono (fun n => (hRlt n).le.trans_eq (hRn n)) hnat
   have hR0 : ∀ n, 0 < ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) :=
     fun n => (hRn n) ▸ hRpos n
-  have hCg0 : ∀ n, 0 < Cg * R n := fun n => mul_pos (by linarith) (hRpos n)
+  have hCg0 : ∀ n, 0 < Cg * R n :=
+    fun n => mul_pos (lt_of_lt_of_le zero_lt_two hCg) (hRpos n)
   have hqC : ∀ n, Cg * R n ≤
       Cg * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) := fun n => by
     rw [hRn n]

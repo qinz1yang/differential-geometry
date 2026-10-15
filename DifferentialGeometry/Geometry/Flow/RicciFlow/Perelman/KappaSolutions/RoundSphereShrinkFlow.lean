@@ -259,7 +259,7 @@ theorem roundSphereShrinkFlow_curvature_bound :
     have htc : t ∈ Soliton.canonicalTimeDomain 1 :=
       roundSphereShrinkFlow_domain (hab ht)
     have htpos : (0 : ℝ) < 1 - 1 * t := Soliton.mem_canonicalTimeDomain_iff.mp htc
-    have hb0 : (0 : ℝ) < 1 - 1 * b := by linarith [hble]
+    have hb0 : (0 : ℝ) < 1 - 1 * b := by linarith only [hble]
     set Phi := Soliton.canonicalFlowDiffeomorph (I := 𝓡 3) roundSphereShrinkFlowMetric
       roundSphereShrinkFlowPotential 1 roundSphereShrinkFlowComplete roundSphereShrinkFlowSoliton
       (Soliton.canonicalFlowParameter 1 t) with hPhi
@@ -285,14 +285,12 @@ theorem roundSphereShrinkFlow_curvature_bound :
       have hz : (Real.sqrt (Tensor0SBundle.normSq0S (I := 𝓡 3) roundSphereShrinkFlowMetric
           (Phi x) 4 (metricRm04At (I := 𝓡 3) (M := RoundSphereShrinkSpace)
             roundSphereShrinkFlowMetric (Phi x)))) ^ 2 ≤ B ^ 2 := by
-        nlinarith [Real.sqrt_nonneg (Tensor0SBundle.normSq0S (I := 𝓡 3)
-          roundSphereShrinkFlowMetric (Phi x) 4 (metricRm04At (I := 𝓡 3)
-            (M := RoundSphereShrinkSpace) roundSphereShrinkFlowMetric (Phi x))), hs, hBpos.le]
+        simpa only [pow_two] using mul_self_le_mul_self (Real.sqrt_nonneg _) hs
       rwa [Real.sq_sqrt hnn] at hz
     have hcoef : (1 - 1 * t)⁻¹ ^ 2 ≤ (1 - 1 * b)⁻¹ ^ 2 := by
       have h1 : (1 - 1 * t)⁻¹ ≤ (1 - 1 * b)⁻¹ := by
         rw [inv_eq_one_div, inv_eq_one_div]
-        exact one_div_le_one_div_of_le hb0 (by linarith [ht.2])
+        exact one_div_le_one_div_of_le hb0 (by linarith only [ht.2])
       have h2 := mul_self_le_mul_self (inv_nonneg.mpr htpos.le) h1
       simpa only [pow_two] using h2
     simp only [SolutionFamily.rm04]

@@ -152,6 +152,11 @@ theorem hpi03_discrete_of_step_v4_O24 {P : OrientedThreeStage.{u}} {g : P.Metric
                 (t⁻¹ • localPullInner (postMetric F.observation t) g₁ q - H.metric.inner q)).uncurryLeft) k p) < b
   choose Th hTh using fun n : ℕ =>
     hreq (1 / ((n : ℝ) + 1)) ((n : ℝ) + 1) n (by positivity) (by positivity)
+  change ∀ (n : ℕ) (t t₂ : ℝ) (ht : 0 < t), Th n ≤ t → t₂ = 2 * t →
+    ∀ g₁ : H.Carrier → (postStage F.observation t).Carrier, Good t g₁ (β t) →
+      ∃ (f : (s : ℝ) → s ∈ Icc t t₂ → H.Carrier → (postStage F.observation s).Carrier)
+        (E : ℝ × H.Carrier → H.Carrier)
+        (g₂ : H.Carrier → (postStage F.observation t₂).Carrier), Good t₂ g₂ (β t₂) ∧ _ at hTh
   choose fS ES gS hS using hTh
   obtain ⟨T, hThT, hTpos, hinit0⟩ := hinit (Th 0)
   have htj : ∀ j : ℕ, 0 < 2 ^ j * T := fun j => by positivity

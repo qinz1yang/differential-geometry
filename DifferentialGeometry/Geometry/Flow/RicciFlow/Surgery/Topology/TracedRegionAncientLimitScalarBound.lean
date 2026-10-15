@@ -39,6 +39,45 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
+private theorem scalarBound_window_lower (k : ℕ) :
+    -(2 * ((k + 2 : ℕ) : ℝ)) ≤ -((k + 1 : ℕ) : ℝ) := by
+  push_cast
+  linarith only [(Nat.cast_nonneg k : (0 : ℝ) ≤ k)]
+
+private theorem scalarBound_double_window_lower (k : ℕ) :
+    -(2 * ((k + 2 : ℕ) : ℝ)) ≤ -((k + 2 : ℕ) : ℝ) := by
+  have hk : (0 : ℝ) ≤ ((k + 2 : ℕ) : ℝ) := Nat.cast_nonneg _
+  linarith only [hk]
+
+private theorem scalarBound_radius_lt (k : ℕ) :
+    ((k + 1 : ℕ) : ℝ) + 1 < ((k + 3 : ℕ) : ℝ) := by
+  push_cast
+  linarith only
+
+private theorem scalarBound_exp_one_sq : Real.exp 1 ^ 2 = Real.exp 2 := by
+  rw [← Real.exp_nat_mul]
+  norm_num
+
+private theorem scalarBound_finite_exception_times {ι : Type u} [Finite ι]
+    (R t t₀ : ℝ) (hR : 0 < R) (time : ι → ℝ) :
+    ((Iic 0 ∩ ({s | t₀ ≤ t + s / R} ∪ {s | ∃ i, t + s / R = time i})) \
+      Icc (-(R * (t - t₀))) 0).Finite := by
+  refine (Set.finite_range fun i => R * (time i - t)).subset ?_
+  rintro s ⟨⟨hs0, hs⟩, hsI⟩
+  have hs0 : s ≤ 0 := hs0
+  rcases hs with hs | ⟨i, hi⟩
+  · refine absurd ⟨?_, hs0⟩ hsI
+    have hs' : (t₀ - t) * R ≤ s :=
+      (le_div_iff₀ hR).mp (show t₀ - t ≤ s / R by
+        have : t₀ ≤ t + s / R := hs
+        linarith only [this])
+    linarith only [hs']
+  · refine ⟨i, ?_⟩
+    have : s / R = time i - t := by linarith only [hi]
+    change R * (time i - t) = s
+    rw [← this, mul_div_assoc']
+    exact mul_div_cancel_left₀ s hR.ne'
+
 theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before :
     ∃ epsW : ℝ, 0 < epsW ∧
     ∀ (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
@@ -178,13 +217,13 @@ theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before 
   have hC1 : 1 ≤ C := hC ▸ le_max_left _ _
   have hC0 : max (2 * |C1|) C2 ≤ C := hC ▸ le_max_right _ _
   have hC00 : 0 ≤ max (2 * |C1|) C2 := le_max_of_le_left (by positivity)
-  have hDe : 0 ≤ D + 2 * eps⁻¹ := by
-    linarith only [hD, inv_pos.mpr heps]
+  have hDe : 0 ≤ D + 2 * eps⁻¹ :=
+    add_nonneg hD.le (mul_nonneg (by norm_num) (inv_pos.mpr heps).le)
   obtain ⟨qW, hqW⟩ : ∃ qW : ℝ,
       qW = max Cs ((Real.exp 1 * (C + (D + 2 * eps⁻¹) * Real.sqrt C)) ^ 2) := ⟨_, rfl⟩
   have hxnn : 0 ≤ Real.exp 1 * (C + (D + 2 * eps⁻¹) * Real.sqrt C) :=
     mul_nonneg (Real.exp_pos 1).le
-      (add_nonneg (by linarith only [hC1]) (mul_nonneg hDe (Real.sqrt_nonneg _)))
+      (add_nonneg (zero_le_one.trans hC1) (mul_nonneg hDe (Real.sqrt_nonneg _)))
   have hqWsq : (Real.exp 1 * (C + (D + 2 * eps⁻¹) * Real.sqrt C)) ^ 2 ≤ qW :=
     hqW ▸ le_max_right _ _
   have hqWs : Cs ≤ qW := hqW ▸ le_max_left _ _
@@ -198,24 +237,8 @@ theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before 
       not_exists] at hsE
     obtain ⟨h1, h2⟩ := hsE hs
     exact ⟨not_le.mp h1, h2⟩
-  have hE : ∀ n, (E n \ Icc (-(R n * (t n - t₀ n))) 0).Finite := by
-    intro n
-    refine (Set.finite_range fun i : Fin ((H n).eventCount + 1) =>
-      R n * ((H n).time i - t n)).subset ?_
-    rintro s ⟨⟨hs0, hs⟩, hsI⟩
-    have hs0 : s ≤ 0 := hs0
-    rcases hs with hs | ⟨i, hi⟩
-    · refine absurd ⟨?_, hs0⟩ hsI
-      have hs' : (t₀ n - t n) * R n ≤ s :=
-        (le_div_iff₀ (hR n)).mp (show t₀ n - t n ≤ s / R n by
-          have : t₀ n ≤ (t n : ℝ) + s / R n := hs
-          linarith only [this])
-      linarith only [hs']
-    · refine ⟨i, ?_⟩
-      have : s / R n = (H n).time i - t n := by linarith only [hi]
-      change R n * ((H n).time i - t n) = s
-      rw [← this, mul_div_assoc']
-      exact mul_div_cancel_left₀ s (hR n).ne'
+  have hE : ∀ n, (E n \ Icc (-(R n * (t n - t₀ n))) 0).Finite :=
+    fun n => scalarBound_finite_exception_times (R n) (t n) (t₀ n) (hR n) (H n).time
   have hreg : ∀ n s, (∀ i, (t n : ℝ) + s / R n ≠ (H n).time i) →
       ∀ hv : (t n : ℝ) + s / R n ∈ Icc (0 : ℝ) (H n).horizon,
         (H n).time ((H n).activeStage ⟨_, hv⟩) < (t n : ℝ) + s / R n :=
@@ -228,10 +251,7 @@ theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before 
     filter_upwards [hblock k] with n hn q hq x
     obtain ⟨-, -, -, ⟨a, -, ha, fs, hfs, -, -, -, hp⟩, -⟩ := hn
     have hqθ : q ∈ Icc (-(2 * ((k + 2 : ℕ) : ℝ))) 0 :=
-      ⟨by
-        have hqlo := hq.1
-        push_cast at hqlo ⊢
-        linarith only [hqlo, (Nat.cast_nonneg k : (0 : ℝ) ≤ k)], hq.2⟩
+      ⟨(scalarBound_window_lower k).trans hq.1, hq.2⟩
     have hv := ObservedHistory.mem_Icc_of_mem_window (hR n) ha hqθ
     let v : Icc (0 : ℝ) (H n).horizon :=
       ⟨(t n : ℝ) + q / R n, a.2.1.trans hv.1, hv.2.trans (t n).2.2⟩
@@ -246,9 +266,7 @@ theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before 
     unfold Perelman.rescalePinchingFunction
     simp only [mul_inv_cancel_left₀ (hR n).ne']
     exact hpull
-  have he2 : Real.exp 1 ^ 2 = Real.exp 2 := by
-    rw [← Real.exp_nat_mul]
-    norm_num
+  have he2 : Real.exp 1 ^ 2 = Real.exp 2 := scalarBound_exp_one_sq
   have hW : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0, s ∉ E n →
       ∀ z : W k n, (z : (X.obj n).M) ∈
         riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint ((k + 1 : ℕ) : ℝ) →
@@ -266,10 +284,7 @@ theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before 
     obtain ⟨hWset, -, h0eq, ⟨a, -, ha, fs, hfs, hinj, -, -, hp⟩, -⟩ := hn
     obtain ⟨hst₀, hne⟩ := hEs n s hs.2 hsE
     have hs' : s ∈ Icc (-(2 * ((k + 2 : ℕ) : ℝ))) 0 :=
-      ⟨by
-        have hslo := hs.1
-        push_cast at hslo ⊢
-        linarith only [hslo, (Nat.cast_nonneg k : (0 : ℝ) ≤ k)], hs.2⟩
+      ⟨(scalarBound_window_lower k).trans hs.1, hs.2⟩
     have hzpos : 0 < metricScalarAt (h k n s) z := hqW0.trans_lt hqz
     have hcpt : IsCompact (riemannianClosedBallOf (h k n 0) z 1) := by
       have hdom : (t n : ℝ) + 0 / R n ∈ (H n).stageDomain ((H n).activeStage (t n)) := by
@@ -292,11 +307,13 @@ theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before 
         _ = ENNReal.ofReal (((k + 1 : ℕ) : ℝ) + 1) :=
             (ENNReal.ofReal_add (by positivity) (by norm_num)).symm
         _ < ENNReal.ofReal ((k + 3 : ℕ) : ℝ) :=
-            (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by push_cast; linarith only)
+            (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (scalarBound_radius_lt k)
     have hsmall : Real.exp 1 * (max (2 * |C1|) C2 + (D + 2 * eps⁻¹) *
         Real.sqrt (max (2 * |C1|) C2)) < Real.sqrt (metricScalarAt (h k n s) z) := by
       refine lt_of_le_of_lt ?_ ((Real.lt_sqrt hxnn).mpr (hqWsq.trans_lt hqz))
-      gcongr
+      exact mul_le_mul_of_nonneg_left
+        (add_le_add hC0
+          (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hC0) hDe)) (Real.exp_pos 1).le
     have key := hB6 (H n) (t n) (hR n)
       ((hqs n).trans (by rw [mul_comm Cs]; exact mul_le_mul_of_nonneg_left hqWs (hR n).le))
       (Real.exp_pos 1) a ha fs hfs hinj hp (hwit n) hs' hst₀ (hreg n s hne) z hcpt
@@ -305,8 +322,8 @@ theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before 
     · exact Or.inl h1
     · have hw0 : 0 < metricScalarAt (h k n s) w := by
         by_contra hneg
-        have := mul_nonpos_of_nonneg_of_nonpos hC00 (not_lt.mp hneg)
-        linarith only [hzpos, h2, this]
+        exact (not_le.mpr hzpos)
+          (h2.trans (mul_nonpos_of_nonneg_of_nonpos hC00 (not_lt.mp hneg)))
       refine Or.inr (Or.inl ⟨w, hw, h2.trans (mul_le_mul_of_nonneg_right hC0 hw0.le),
         h3.trans (mul_le_mul_of_nonneg_right hC0 hzpos.le), h4.trans_le ?_⟩)
       exact ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_right hC0 (Real.sqrt_nonneg _))
@@ -321,10 +338,7 @@ theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before 
     obtain ⟨hst₀, hne⟩ := hEs n s hs.2.le hsE
     exact abs_derivWithin_scalar_le_of_survivor_maps_of_lt (H n) (t n) (hR n) Ctime.2
       (by rw [mul_comm]; exact hqcan n) a ha fs hfs hp (hderiv n)
-      ⟨by
-        have hslo := hs.1
-        push_cast at hslo ⊢
-        linarith only [hslo, (Nat.cast_nonneg k : (0 : ℝ) ≤ k)], hs.2.le⟩ hst₀ (hreg n s hne) z hz
+      ⟨(scalarBound_double_window_lower k).trans_lt hs.1, hs.2.le⟩ hst₀ (hreg n s hne) z hz
   exact hB11 hf F Cd hcan hPc hconn hV hVF hφF hG0 hG hψ hconv
     (fun k => (hblock k).mono fun n hn => hn.2.1) hRlim hPhi hpinchW hlip hsliver hE heps hepsW'
     hC1 hW hder

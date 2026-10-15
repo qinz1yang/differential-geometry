@@ -69,6 +69,14 @@ private lemma eigenvalue_pos
       exact one_ne_zero h_norm.symm)).1
 
 
+private lemma energy_sum_const_bound {ι : Type*}
+    (S : Finset ι) (f : ι → ℝ≥0∞) (c : ℝ) (Rhs : ℝ≥0∞)
+    (hc : 0 ≤ c) (hf : ∀ x ∈ S, f x ≤ ENNReal.ofReal c * Rhs) :
+    (∑ x ∈ S, f x) ≤ ENNReal.ofReal ((S.card : ℝ) * c) * Rhs := by
+  simpa only [Finset.sum_const, nsmul_eq_mul] using
+    sum_le_of_le_ofReal_mul S f (fun _ => c) Rhs (fun _ _ => hc) hf
+
+
 omit [CompleteSpace E] in
 theorem eigenvectorChartRHS_wkpNorm_le_energy_uniform
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -274,542 +282,95 @@ theorem eigenvectorChartRHS_wkpNorm_le_energy_uniform
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
           (chartTargetEuclid (I := I) (M := M) α)
         ≤ ENNReal.ofReal eigenvectorConstant * Rhs := eigenvector_bound i
-  have hS2_inner : ∀ β ∈ transportChartCenters (I := I) (M := M) α,
-      ((∑ Q : TensorCompIdx (E := E) r s,
-            iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (K + 1) 2
-              (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-                  (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-                    (eigenvectorResolvent (I := I) (M := M)
-                      g r s i))
-                  β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) :
-                  EuclN → ℝ) y)
-              (chartTargetEuclid (I := I) (M := M) β))
-        + ∑ β' ∈ transportChartCenters (I := I) (M := M) β,
-            ∑ Q : TensorCompIdx (E := E) r s,
-              iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (K + 1) 2
-                (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-                    (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-                      (eigenvectorResolvent (I := I) (M := M)
-                        g r s i))
-                    β' Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β')) :
-                    EuclN → ℝ) y)
-                (chartTargetEuclid (I := I) (M := M) β'))
-        ≤ ENNReal.ofReal
-            (Cqtot + ((transportChartCenters (I := I) (M := M) β).card : ℝ) *
-              Cqtot) * Rhs := by
-    intro β _hβ
-    have h_inner_β : (∑ Q : TensorCompIdx (E := E) r s,
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (K + 1) 2
-            (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-                (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-                  (eigenvectorResolvent (I := I) (M := M) g r s i))
-                β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) :
-                EuclN → ℝ) y)
-            (chartTargetEuclid (I := I) (M := M) β))
-        ≤ ENNReal.ofReal Cqtot * Rhs := by
-      have h_each : ∀ Q ∈ (Finset.univ : Finset (TensorCompIdx (E := E) r s)),
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (K + 1) 2
-              (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-                  (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-                    (eigenvectorResolvent (I := I) (M := M)
-                      g r s i))
-                  β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) :
-                  EuclN → ℝ) y)
-              (chartTargetEuclid (I := I) (M := M) β)
-            ≤ ENNReal.ofReal highResolventConstant * Rhs := fun Q _hQ => highResolvent_bound i β Q
-      have h_sum := sum_le_of_le_ofReal_mul
-        (Finset.univ : Finset (TensorCompIdx (E := E) r s))
-        (fun Q => iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (K + 1) 2
-            (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-                (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-                  (eigenvectorResolvent (I := I) (M := M)
-                    g r s i))
-                β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) :
-                EuclN → ℝ) y)
-            (chartTargetEuclid (I := I) (M := M) β))
-        (fun _Q => highResolventConstant) Rhs (fun _ _ => highResolventConstant_nonneg) h_each
-      rw [Finset.sum_const, nsmul_eq_mul, Finset.card_univ] at h_sum
-      exact h_sum.trans_eq (by rw [hCqtot_def])
-    have h_inner_β' : (∑ β' ∈ transportChartCenters (I := I) (M := M) β,
-          ∑ Q : TensorCompIdx (E := E) r s,
-            iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (K + 1) 2
-              (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-                  (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-                    (eigenvectorResolvent (I := I) (M := M)
-                      g r s i))
-                  β' Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β')) :
-                  EuclN → ℝ) y)
-              (chartTargetEuclid (I := I) (M := M) β'))
-        ≤ ENNReal.ofReal
-            (((transportChartCenters (I := I) (M := M) β).card : ℝ) * Cqtot) *
-            Rhs := by
-      have h_perβ' : ∀ β' ∈ transportChartCenters (I := I) (M := M) β,
-          (∑ Q : TensorCompIdx (E := E) r s,
-              iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (K + 1) 2
-                (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-                    (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-                      (eigenvectorResolvent (I := I) (M := M)
-                        g r s i))
-                    β' Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β')) :
-                    EuclN → ℝ) y)
-                (chartTargetEuclid (I := I) (M := M) β'))
-            ≤ ENNReal.ofReal Cqtot * Rhs := by
-        intro β' _hβ'
-        have h_each : ∀ Q ∈ (Finset.univ : Finset (TensorCompIdx (E := E) r s)),
-            iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (K + 1) 2
-                (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-                    (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-                      (eigenvectorResolvent (I := I) (M := M)
-                        g r s i))
-                    β' Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β')) :
-                    EuclN → ℝ) y)
-                (chartTargetEuclid (I := I) (M := M) β')
-              ≤ ENNReal.ofReal highResolventConstant * Rhs := fun Q _hQ => highResolvent_bound i β' Q
-        have h_sum := sum_le_of_le_ofReal_mul
-          (Finset.univ : Finset (TensorCompIdx (E := E) r s))
-          (fun Q => iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (K + 1) 2
-              (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-                  (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-                    (eigenvectorResolvent (I := I) (M := M)
-                      g r s i))
-                  β' Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β')) :
-                  EuclN → ℝ) y)
-              (chartTargetEuclid (I := I) (M := M) β'))
-          (fun _Q => highResolventConstant) Rhs (fun _ _ => highResolventConstant_nonneg) h_each
-        rw [Finset.sum_const, nsmul_eq_mul, Finset.card_univ] at h_sum
-        exact h_sum.trans_eq (by rw [hCqtot_def])
-      have h_sum := sum_le_of_le_ofReal_mul
-        (transportChartCenters (I := I) (M := M) β)
-        (fun β' => ∑ Q : TensorCompIdx (E := E) r s,
-            iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (K + 1) 2
-              (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-                  (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-                    (eigenvectorResolvent (I := I) (M := M)
-                      g r s i))
-                  β' Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β')) :
-                  EuclN → ℝ) y)
-              (chartTargetEuclid (I := I) (M := M) β'))
-        (fun _β' => Cqtot) Rhs (fun _ _ => hCqtot_nn) h_perβ'
-      rw [Finset.sum_const, nsmul_eq_mul] at h_sum
-      exact h_sum
-    have h_total :
-        (∑ Q : TensorCompIdx (E := E) r s,
-            iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (K + 1) 2
-              (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-                  (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-                    (eigenvectorResolvent (I := I) (M := M)
-                      g r s i))
-                  β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) :
-                  EuclN → ℝ) y)
-              (chartTargetEuclid (I := I) (M := M) β))
-          + ∑ β' ∈ transportChartCenters (I := I) (M := M) β,
-              ∑ Q : TensorCompIdx (E := E) r s,
-                iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (K + 1) 2
-                  (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-                      (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-                        (eigenvectorResolvent (I := I) (M := M)
-                          g r s i))
-                      β' Q :
-                      Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β')) :
-                      EuclN → ℝ) y)
-                  (chartTargetEuclid (I := I) (M := M) β')
-        ≤ ENNReal.ofReal Cqtot * Rhs +
-            ENNReal.ofReal
-              (((transportChartCenters (I := I) (M := M) β).card : ℝ) *
-                Cqtot) * Rhs := by
-      exact add_le_add h_inner_β h_inner_β'
-    refine h_total.trans (le_of_eq ?_)
-    have hN : 0 ≤ ((transportChartCenters (I := I) (M := M) β).card : ℝ) := by
-      exact_mod_cast Nat.zero_le _
-    rw [ENNReal.ofReal_add hCqtot_nn (mul_nonneg hN hCqtot_nn), add_mul]
-  have hS2 : (∑ β ∈ transportChartCenters (I := I) (M := M) α,
-        ((∑ Q : TensorCompIdx (E := E) r s,
-              iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (K + 1) 2
-                (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-                    (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-                      (eigenvectorResolvent (I := I) (M := M)
-                        g r s i))
-                    β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) :
-                    EuclN → ℝ) y)
-                (chartTargetEuclid (I := I) (M := M) β))
-          + ∑ β' ∈ transportChartCenters (I := I) (M := M) β,
-              ∑ Q : TensorCompIdx (E := E) r s,
-                iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (K + 1) 2
-                  (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-                      (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-                        (eigenvectorResolvent (I := I) (M := M)
-                          g r s i))
-                      β' Q :
-                      Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β')) :
-                      EuclN → ℝ) y)
-                  (chartTargetEuclid (I := I) (M := M) β')))
-      ≤ ENNReal.ofReal Cmid * Rhs := by
-    have h_perβ_nn :
-        ∀ β ∈ transportChartCenters (I := I) (M := M) α,
-          0 ≤ Cqtot +
-              ((transportChartCenters (I := I) (M := M) β).card : ℝ) * Cqtot := by
-      intro β _hβ
-      have hN : (0 : ℝ) ≤
-          ((transportChartCenters (I := I) (M := M) β).card : ℝ) := by
-        exact_mod_cast Nat.zero_le _
-      exact add_nonneg hCqtot_nn (mul_nonneg hN hCqtot_nn)
-    have h_sum := sum_le_of_le_ofReal_mul
-      (transportChartCenters (I := I) (M := M) α)
-      (fun β => (∑ Q : TensorCompIdx (E := E) r s,
-            iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (K + 1) 2
-              (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-                  (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-                    (eigenvectorResolvent (I := I) (M := M)
-                      g r s i))
-                  β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) :
-                  EuclN → ℝ) y)
-              (chartTargetEuclid (I := I) (M := M) β))
-        + ∑ β' ∈ transportChartCenters (I := I) (M := M) β,
-            ∑ Q : TensorCompIdx (E := E) r s,
-              iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (K + 1) 2
-                (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-                    (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-                      (eigenvectorResolvent (I := I) (M := M)
-                        g r s i))
-                    β' Q :
-                    Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β')) :
-                    EuclN → ℝ) y)
-                (chartTargetEuclid (I := I) (M := M) β'))
-      (fun β => Cqtot +
-        ((transportChartCenters (I := I) (M := M) β).card : ℝ) * Cqtot)
-      Rhs h_perβ_nn hS2_inner
-    exact h_sum.trans_eq (by rw [hCmid_def])
-  have hS3 : (∑ β ∈ transportChartCenters (I := I) (M := M) α,
-        ∑ Q : TensorCompIdx (E := E) r s,
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-            (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-                (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-                  (eigenvectorResolvent (I := I) (M := M)
-                    g r s i))
-                β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) :
-                EuclN → ℝ) y)
-            (chartTargetEuclid (I := I) (M := M) β))
-      ≤ ENNReal.ofReal Clow * Rhs := by
-    have h_perβ : ∀ β ∈ transportChartCenters (I := I) (M := M) α,
-        (∑ Q : TensorCompIdx (E := E) r s,
-            iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-              (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-                  (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-                    (eigenvectorResolvent (I := I) (M := M)
-                      g r s i))
-                  β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) :
-                  EuclN → ℝ) y)
-              (chartTargetEuclid (I := I) (M := M) β))
-          ≤ ENNReal.ofReal
-              ((Fintype.card (TensorCompIdx (E := E) r s) : ℝ) * lowResolventConstant) * Rhs := by
-      intro β _hβ
-      have h_each : ∀ Q ∈ (Finset.univ : Finset (TensorCompIdx (E := E) r s)),
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-              (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-                  (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-                    (eigenvectorResolvent (I := I) (M := M)
-                      g r s i))
-                  β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) :
-                  EuclN → ℝ) y)
-              (chartTargetEuclid (I := I) (M := M) β)
-            ≤ ENNReal.ofReal lowResolventConstant * Rhs := fun Q _hQ => lowResolvent_bound i β Q
-      have h_sum := sum_le_of_le_ofReal_mul
-        (Finset.univ : Finset (TensorCompIdx (E := E) r s))
-        (fun Q => iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-            (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-                (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-                  (eigenvectorResolvent (I := I) (M := M)
-                    g r s i))
-                β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) :
-                EuclN → ℝ) y)
-            (chartTargetEuclid (I := I) (M := M) β))
-        (fun _Q => lowResolventConstant) Rhs (fun _ _ => lowResolventConstant_nonneg) h_each
-      rw [Finset.sum_const, nsmul_eq_mul, Finset.card_univ] at h_sum
-      exact h_sum
-    have hQ_nn : (0 : ℝ) ≤
-        (Fintype.card (TensorCompIdx (E := E) r s) : ℝ) * lowResolventConstant := by
-      have hQ : (0 : ℝ) ≤ (Fintype.card (TensorCompIdx (E := E) r s) : ℝ) := by
-        exact_mod_cast Nat.zero_le _
-      exact mul_nonneg hQ lowResolventConstant_nonneg
-    have h_sum := sum_le_of_le_ofReal_mul
-      (transportChartCenters (I := I) (M := M) α)
-      (fun β => ∑ Q : TensorCompIdx (E := E) r s,
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-            (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-                (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-                  (eigenvectorResolvent (I := I) (M := M)
-                    g r s i))
-                β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) :
-                EuclN → ℝ) y)
-            (chartTargetEuclid (I := I) (M := M) β))
-      (fun _β => (Fintype.card (TensorCompIdx (E := E) r s) : ℝ) * lowResolventConstant)
-      Rhs (fun _ _ => hQ_nn) h_perβ
-    rw [Finset.sum_const, nsmul_eq_mul] at h_sum
-    exact h_sum.trans_eq (by rw [hClow_def, hTCard_def])
-  have hS4 : (∑ P : TensorCompIdx (E := E) r s,
-        ∑ k : Fin (Module.finrank ℝ E),
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-            (fun y => ((partialLpLimit (I := I) (M := M)
-                g r s i α P k :
-              Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-              EuclN → ℝ) y)
-            (chartTargetEuclid (I := I) (M := M) α))
-      ≤ ENNReal.ofReal partialConstant' * Rhs := by
-    have h_perP : ∀ P ∈ (Finset.univ : Finset (TensorCompIdx (E := E) r s)),
-        (∑ k : Fin (Module.finrank ℝ E),
-            iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-              (fun y => ((partialLpLimit (I := I) (M := M)
-                  g r s i α P k :
-                Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-                EuclN → ℝ) y)
-              (chartTargetEuclid (I := I) (M := M) α))
-          ≤ ENNReal.ofReal
-              ((Fintype.card (Fin (Module.finrank ℝ E)) : ℝ) * partialConstant) * Rhs := by
-      intro P _hP
-      have h_each : ∀ k ∈ (Finset.univ : Finset (Fin (Module.finrank ℝ E))),
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-              (fun y => ((partialLpLimit (I := I) (M := M)
-                  g r s i α P k :
-                Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-                EuclN → ℝ) y)
-              (chartTargetEuclid (I := I) (M := M) α)
-            ≤ ENNReal.ofReal partialConstant * Rhs := fun k _hk => partial_bound i P k
-      have h_sum := sum_le_of_le_ofReal_mul
-        (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
-        (fun k => iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-            (fun y => ((partialLpLimit (I := I) (M := M)
-                g r s i α P k :
-              Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-              EuclN → ℝ) y)
-            (chartTargetEuclid (I := I) (M := M) α))
-        (fun _k => partialConstant) Rhs (fun _ _ => partialConstant_nonneg) h_each
-      rw [Finset.sum_const, nsmul_eq_mul, Finset.card_univ] at h_sum
-      exact h_sum
-    have hk_nn : (0 : ℝ) ≤
-        (Fintype.card (Fin (Module.finrank ℝ E)) : ℝ) * partialConstant := by
-      have hk : (0 : ℝ) ≤ (Fintype.card (Fin (Module.finrank ℝ E)) : ℝ) := by
-        exact_mod_cast Nat.zero_le _
-      exact mul_nonneg hk partialConstant_nonneg
-    have h_sum := sum_le_of_le_ofReal_mul
-      (Finset.univ : Finset (TensorCompIdx (E := E) r s))
-      (fun P => ∑ k : Fin (Module.finrank ℝ E),
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-            (fun y => ((partialLpLimit (I := I) (M := M)
-                g r s i α P k :
-              Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-              EuclN → ℝ) y)
-            (chartTargetEuclid (I := I) (M := M) α))
-      (fun _P => (Fintype.card (Fin (Module.finrank ℝ E)) : ℝ) * partialConstant)
-      Rhs (fun _ _ => hk_nn) h_perP
-    rw [Finset.sum_const, nsmul_eq_mul, Finset.card_univ] at h_sum
-    exact h_sum.trans_eq (by rw [hCpar'_def])
-  have hS5 : (∑ p : TensorCompIdx (E := E) r s,
-        iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-          (fun y => ((componentLpLimit (I := I) (M := M)
-              g r s i α p :
-            Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-            EuclN → ℝ) y)
-          (chartTargetEuclid (I := I) (M := M) α))
-      ≤ ENNReal.ofReal componentConstant' * Rhs := by
-    have h_each : ∀ p ∈ (Finset.univ : Finset (TensorCompIdx (E := E) r s)),
-        iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-            (fun y => ((componentLpLimit (I := I) (M := M)
-                g r s i α p :
-              Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-              EuclN → ℝ) y)
-            (chartTargetEuclid (I := I) (M := M) α)
-          ≤ ENNReal.ofReal componentConstant * Rhs := fun p _hp => component_bound i p
-    have h_sum := sum_le_of_le_ofReal_mul
-      (Finset.univ : Finset (TensorCompIdx (E := E) r s))
-      (fun p => iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-          (fun y => ((componentLpLimit (I := I) (M := M)
-              g r s i α p :
-            Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-            EuclN → ℝ) y)
-          (chartTargetEuclid (I := I) (M := M) α))
-      (fun _p => componentConstant) Rhs (fun _ _ => componentConstant_nonneg) h_each
-    rw [Finset.sum_const, nsmul_eq_mul, Finset.card_univ] at h_sum
-    exact h_sum.trans_eq (by rw [hCcom'_def])
-  have hS6 : (∑ P : TensorCompIdx (E := E) r s,
-        iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-          (fun y => ((crossRightLimitComponent (I := I) (M := M)
-              g r s i α P :
-            Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-            EuclN → ℝ) y)
-          (chartTargetEuclid (I := I) (M := M) α))
-      ≤ ENNReal.ofReal crossRightConstant' * Rhs := by
-    have h_each : ∀ P ∈ (Finset.univ : Finset (TensorCompIdx (E := E) r s)),
-        iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-            (fun y => ((crossRightLimitComponent (I := I) (M := M)
-                g r s i α P :
-              Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-              EuclN → ℝ) y)
-            (chartTargetEuclid (I := I) (M := M) α)
-          ≤ ENNReal.ofReal crossRightConstant * Rhs := fun P _hP => crossRight_bound i P
-    have h_sum := sum_le_of_le_ofReal_mul
-      (Finset.univ : Finset (TensorCompIdx (E := E) r s))
-      (fun P => iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-          (fun y => ((crossRightLimitComponent (I := I) (M := M)
-              g r s i α P :
-            Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-            EuclN → ℝ) y)
-          (chartTargetEuclid (I := I) (M := M) α))
-      (fun _P => crossRightConstant) Rhs (fun _ _ => crossRightConstant_nonneg) h_each
-    rw [Finset.sum_const, nsmul_eq_mul, Finset.card_univ] at h_sum
-    exact h_sum.trans_eq (by rw [hCcR'_def])
-  have hS7 : (∑ P : TensorCompIdx (E := E) r s,
-        ∑ l : Fin (Module.finrank ℝ E),
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-            (fun y => ((cutoffPartialLpLimit (I := I) (M := M)
-                g r s i α P l :
-              Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-              EuclN → ℝ) y)
-            (chartTargetEuclid (I := I) (M := M) α))
-      ≤ ENNReal.ofReal cutoffConstant' * Rhs := by
-    have h_perP : ∀ P ∈ (Finset.univ : Finset (TensorCompIdx (E := E) r s)),
-        (∑ l : Fin (Module.finrank ℝ E),
-            iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-              (fun y => ((cutoffPartialLpLimit (I := I) (M := M)
-                  g r s i α P l :
-                Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-                EuclN → ℝ) y)
-              (chartTargetEuclid (I := I) (M := M) α))
-          ≤ ENNReal.ofReal
-              ((Fintype.card (Fin (Module.finrank ℝ E)) : ℝ) * cutoffConstant) * Rhs := by
-      intro P _hP
-      have h_each : ∀ l ∈ (Finset.univ : Finset (Fin (Module.finrank ℝ E))),
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-              (fun y => ((cutoffPartialLpLimit (I := I) (M := M)
-                  g r s i α P l :
-                Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-                EuclN → ℝ) y)
-              (chartTargetEuclid (I := I) (M := M) α)
-            ≤ ENNReal.ofReal cutoffConstant * Rhs := fun l _hl => cutoff_bound i P l
-      have h_sum := sum_le_of_le_ofReal_mul
-        (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
-        (fun l => iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-            (fun y => ((cutoffPartialLpLimit (I := I) (M := M)
-                g r s i α P l :
-              Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-              EuclN → ℝ) y)
-            (chartTargetEuclid (I := I) (M := M) α))
-        (fun _l => cutoffConstant) Rhs (fun _ _ => cutoffConstant_nonneg) h_each
-      rw [Finset.sum_const, nsmul_eq_mul, Finset.card_univ] at h_sum
-      exact h_sum
-    have hk_nn : (0 : ℝ) ≤
-        (Fintype.card (Fin (Module.finrank ℝ E)) : ℝ) * cutoffConstant := by
-      have hk : (0 : ℝ) ≤ (Fintype.card (Fin (Module.finrank ℝ E)) : ℝ) := by
-        exact_mod_cast Nat.zero_le _
-      exact mul_nonneg hk cutoffConstant_nonneg
-    have h_sum := sum_le_of_le_ofReal_mul
-      (Finset.univ : Finset (TensorCompIdx (E := E) r s))
-      (fun P => ∑ l : Fin (Module.finrank ℝ E),
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-            (fun y => ((cutoffPartialLpLimit (I := I) (M := M)
-                g r s i α P l :
-              Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-              EuclN → ℝ) y)
-            (chartTargetEuclid (I := I) (M := M) α))
-      (fun _P => (Fintype.card (Fin (Module.finrank ℝ E)) : ℝ) * cutoffConstant)
-      Rhs (fun _ _ => hk_nn) h_perP
-    rw [Finset.sum_const, nsmul_eq_mul, Finset.card_univ] at h_sum
-    exact h_sum.trans_eq (by rw [hCcut'_def])
-  have h_aggr_total :
-      iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-            (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-                (tensorResolventEigenbasisVec (I := I) (M := M)
-                  (tensorResolventL2_isCompactOperator (I := I)
-                    (M := M) g r s) i) α P₀ :
-              Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
-            (chartTargetEuclid (I := I) (M := M) α)
-          + (∑ β ∈ transportChartCenters (I := I) (M := M) α,
-              ((∑ Q : TensorCompIdx (E := E) r s,
-                  iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (K + 1) 2
-                    (fun y => ((tensorL2ChartComponent (I := I) (M := M)
-                        g r s
-                        (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-                          (eigenvectorResolvent (I := I) (M := M)
-                            g r s i))
-                        β Q :
-                        Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) :
-                        EuclN → ℝ) y)
-                    (chartTargetEuclid (I := I) (M := M) β))
-                + ∑ β' ∈ transportChartCenters (I := I) (M := M) β,
-                    ∑ Q : TensorCompIdx (E := E) r s,
-                      iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (K + 1) 2
-                        (fun y => ((tensorL2ChartComponent (I := I) (M := M)
-                            g r s
-                            (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-                              (eigenvectorResolvent (I := I)
-                                (M := M) g r s i))
-                            β' Q :
-                            Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β')) :
-                            EuclN → ℝ) y)
-                        (chartTargetEuclid (I := I) (M := M) β')))
-          + (∑ β ∈ transportChartCenters (I := I) (M := M) α,
-              ∑ Q : TensorCompIdx (E := E) r s,
-                iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-                  (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-                      (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-                        (eigenvectorResolvent (I := I) (M := M)
-                          g r s i))
-                      β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) :
-                      EuclN → ℝ) y)
-                  (chartTargetEuclid (I := I) (M := M) β))
-          + (∑ P : TensorCompIdx (E := E) r s,
-              ∑ k : Fin (Module.finrank ℝ E),
-                iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-                  (fun y => ((partialLpLimit (I := I) (M := M)
-                      g r s i α P k :
-                    Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-                    EuclN → ℝ) y)
-                  (chartTargetEuclid (I := I) (M := M) α))
-          + (∑ p : TensorCompIdx (E := E) r s,
-              iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-                (fun y => ((componentLpLimit (I := I) (M := M)
-                    g r s i α p :
-                  Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-                  EuclN → ℝ) y)
-                (chartTargetEuclid (I := I) (M := M) α))
-          + (∑ P : TensorCompIdx (E := E) r s,
-              iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-                (fun y => ((crossRightLimitComponent (I := I)
-                    (M := M) g r s i α P :
-                  Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-                  EuclN → ℝ) y)
-                (chartTargetEuclid (I := I) (M := M) α))
-          + (∑ P : TensorCompIdx (E := E) r s,
-              ∑ l : Fin (Module.finrank ℝ E),
-                iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-                  (fun y => ((cutoffPartialLpLimit (I := I)
-                      (M := M) g r s i α P l :
-                    Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-                    EuclN → ℝ) y)
-                  (chartTargetEuclid (I := I) (M := M) α))
-        ≤ ENNReal.ofReal Cagg * Rhs := by
-    have hp1 : 0 ≤ eigenvectorConstant + Cmid := add_nonneg eigenvectorConstant_nonneg hCmid_nn
-    have hp2 : 0 ≤ eigenvectorConstant + Cmid + Clow := add_nonneg hp1 hClow_nn
-    have hp3 : 0 ≤ eigenvectorConstant + Cmid + Clow + partialConstant' := add_nonneg hp2 hCpar'_nn
-    have hp4 : 0 ≤ eigenvectorConstant + Cmid + Clow + partialConstant' + componentConstant' := add_nonneg hp3 hCcom'_nn
-    have hp5 : 0 ≤ eigenvectorConstant + Cmid + Clow + partialConstant' + componentConstant' + crossRightConstant' :=
-      add_nonneg hp4 hCcR'_nn
-    have h_expand :
-        ENNReal.ofReal Cagg
-          = ENNReal.ofReal eigenvectorConstant + ENNReal.ofReal Cmid + ENNReal.ofReal Clow
-            + ENNReal.ofReal partialConstant' + ENNReal.ofReal componentConstant' + ENNReal.ofReal crossRightConstant'
-            + ENNReal.ofReal cutoffConstant' := by
-      rw [hCagg_def, ENNReal.ofReal_add hp5 hCcut'_nn,
-        ENNReal.ofReal_add hp4 hCcR'_nn,
-        ENNReal.ofReal_add hp3 hCcom'_nn,
-        ENNReal.ofReal_add hp2 hCpar'_nn,
-        ENNReal.ofReal_add hp1 hClow_nn,
-        ENNReal.ofReal_add eigenvectorConstant_nonneg hCmid_nn]
-    rw [h_expand, add_mul, add_mul, add_mul, add_mul, add_mul, add_mul]
-    refine add_le_add (add_le_add (add_le_add (add_le_add (add_le_add
-      (add_le_add ?_ hS2) hS3) hS4) hS5) hS6) hS7
-    exact hS1
+  have h_high (β : M) :=
+    energy_sum_const_bound (Finset.univ : Finset (TensorCompIdx (E := E) r s))
+      _ highResolventConstant Rhs highResolventConstant_nonneg
+      (fun Q _ => highResolvent_bound i β Q)
+  have hS2_inner (β : M) :=
+    (add_le_add (h_high β)
+      (energy_sum_const_bound (transportChartCenters (I := I) (M := M) β)
+        _ Cqtot Rhs hCqtot_nn (fun β' _ => h_high β'))).trans_eq
+      (show ENNReal.ofReal Cqtot * Rhs +
+          ENNReal.ofReal
+            (((transportChartCenters (I := I) (M := M) β).card : ℝ) * Cqtot) * Rhs
+        = ENNReal.ofReal
+            (Cqtot + ((transportChartCenters (I := I) (M := M) β).card : ℝ) * Cqtot) *
+              Rhs by
+        rw [ENNReal.ofReal_add hCqtot_nn
+          (mul_nonneg (Nat.cast_nonneg _) hCqtot_nn), add_mul])
+  have hS2 := sum_le_of_le_ofReal_mul
+    (transportChartCenters (I := I) (M := M) α) _
+    (fun β => Cqtot +
+      ((transportChartCenters (I := I) (M := M) β).card : ℝ) * Cqtot)
+    Rhs
+    (fun β _ => add_nonneg hCqtot_nn (mul_nonneg (Nat.cast_nonneg _) hCqtot_nn))
+    (fun β _ => hS2_inner β)
+  have h_low (β : M) :=
+    energy_sum_const_bound (Finset.univ : Finset (TensorCompIdx (E := E) r s))
+      _ lowResolventConstant Rhs lowResolventConstant_nonneg
+      (fun Q _ => lowResolvent_bound i β Q)
+  have hS3 := energy_sum_const_bound
+    (transportChartCenters (I := I) (M := M) α) _
+    ((Fintype.card (TensorCompIdx (E := E) r s) : ℝ) * lowResolventConstant)
+    Rhs (mul_nonneg (Nat.cast_nonneg _) lowResolventConstant_nonneg)
+    (fun β _ => h_low β)
+  have h_partial (P : TensorCompIdx (E := E) r s) :=
+    energy_sum_const_bound (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
+      _ partialConstant Rhs partialConstant_nonneg
+      (fun k _ => partial_bound i P k)
+  have hS4 := energy_sum_const_bound
+    (Finset.univ : Finset (TensorCompIdx (E := E) r s)) _
+    ((Fintype.card (Fin (Module.finrank ℝ E)) : ℝ) * partialConstant)
+    Rhs (mul_nonneg (Nat.cast_nonneg _) partialConstant_nonneg)
+    (fun P _ => h_partial P)
+  have hS5 := energy_sum_const_bound
+    (Finset.univ : Finset (TensorCompIdx (E := E) r s))
+    _ componentConstant Rhs componentConstant_nonneg
+    (fun p _ => component_bound i p)
+  have hS6 := energy_sum_const_bound
+    (Finset.univ : Finset (TensorCompIdx (E := E) r s))
+    _ crossRightConstant Rhs crossRightConstant_nonneg
+    (fun P _ => crossRight_bound i P)
+  have h_cutoff (P : TensorCompIdx (E := E) r s) :=
+    energy_sum_const_bound (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
+      _ cutoffConstant Rhs cutoffConstant_nonneg
+      (fun l _ => cutoff_bound i P l)
+  have hS7 := energy_sum_const_bound
+    (Finset.univ : Finset (TensorCompIdx (E := E) r s)) _
+    ((Fintype.card (Fin (Module.finrank ℝ E)) : ℝ) * cutoffConstant)
+    Rhs (mul_nonneg (Nat.cast_nonneg _) cutoffConstant_nonneg)
+    (fun P _ => h_cutoff P)
+  have h_aggr_total :=
+    add_le_add (add_le_add (add_le_add (add_le_add (add_le_add
+      (add_le_add hS1 hS2) hS3) hS4) hS5) hS6) hS7
+  have hp1 : 0 ≤ eigenvectorConstant + Cmid :=
+    add_nonneg eigenvectorConstant_nonneg hCmid_nn
+  have hp2 : 0 ≤ eigenvectorConstant + Cmid + Clow := add_nonneg hp1 hClow_nn
+  have hp3 : 0 ≤ eigenvectorConstant + Cmid + Clow + partialConstant' :=
+    add_nonneg hp2 hCpar'_nn
+  have hp4 : 0 ≤ eigenvectorConstant + Cmid + Clow + partialConstant' + componentConstant' :=
+    add_nonneg hp3 hCcom'_nn
+  have hp5 : 0 ≤ eigenvectorConstant + Cmid + Clow + partialConstant' + componentConstant' +
+      crossRightConstant' := add_nonneg hp4 hCcR'_nn
+  have h_expand :
+      ENNReal.ofReal Cagg
+        = ENNReal.ofReal eigenvectorConstant + ENNReal.ofReal Cmid + ENNReal.ofReal Clow
+          + ENNReal.ofReal partialConstant' + ENNReal.ofReal componentConstant' +
+            ENNReal.ofReal crossRightConstant' + ENNReal.ofReal cutoffConstant' := by
+    rw [hCagg_def, ENNReal.ofReal_add hp5 hCcut'_nn,
+      ENNReal.ofReal_add hp4 hCcR'_nn,
+      ENNReal.ofReal_add hp3 hCcom'_nn,
+      ENNReal.ofReal_add hp2 hCpar'_nn,
+      ENNReal.ofReal_add hp1 hClow_nn,
+      ENNReal.ofReal_add eigenvectorConstant_nonneg hCmid_nn]
+  have h_aggr_bound := h_aggr_total.trans_eq
+    (show ENNReal.ofReal eigenvectorConstant * Rhs + ENNReal.ofReal Cmid * Rhs +
+        ENNReal.ofReal Clow * Rhs + ENNReal.ofReal partialConstant' * Rhs +
+        ENNReal.ofReal componentConstant' * Rhs + ENNReal.ofReal crossRightConstant' * Rhs +
+        ENNReal.ofReal cutoffConstant' * Rhs = ENNReal.ofReal Cagg * Rhs by
+      rw [h_expand, add_mul, add_mul, add_mul, add_mul, add_mul, add_mul])
   refine le_trans (hCrhs_bd i) ?_
-  refine le_trans (mul_le_mul' (le_refl _) h_aggr_total) (le_of_eq ?_)
+  refine le_trans (mul_le_mul' (le_refl _) h_aggr_bound) (le_of_eq ?_)
   rw [← mul_assoc, ← ENNReal.ofReal_mul (by positivity), hRhs_def,
     show (i.fst.val)⁻¹ * Crhs * Cagg = Crhs * Cagg * (i.fst.val)⁻¹ by ring]
 

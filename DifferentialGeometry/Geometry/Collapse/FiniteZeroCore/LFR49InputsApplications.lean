@@ -239,12 +239,12 @@ theorem exists_scale_eventually_open_ball_bundle_type_finite {mdim : ℕ}
     (T₀ := ℓ + 1) hWu (fun y hy => by
       have hy' : ℓ + 1 ≤ u y := hy
       change 0 < u y
-      linarith) huW hW.contMDiffOn
+      exact lt_of_lt_of_le (add_pos_of_nonneg_of_pos hℓ one_pos) hy') huW hW.contMDiffOn
     (fun y hy => by
       have hy' : ℓ + 1 ≤ u y := hy
-      rw [hdu y (by linarith)]
+      rw [hdu y (lt_of_lt_of_le (lt_add_one ℓ) hy')]
       exact one_pos)
-    (fun T hT => hcore T (by linarith))
+    (fun T hT => hcore T (lt_trans (add_pos_of_nonneg_of_pos hℓ one_pos) hT))
   refine ⟨R₀, hR₀, fun R hR => ?_⟩
   filter_upwards [h R hR] with i hi ρ hρ
   obtain ⟨Ψ, hΨs, hΨt⟩ := hi ρ hρ

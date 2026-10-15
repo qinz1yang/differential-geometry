@@ -73,32 +73,40 @@ private theorem continuousOn_halfLine_hamilton_jacobi_residual
   let Ω : Set (ℝ × E) := Ioo a c ×ˢ W
   let d : ℝ × E → E →L[ℝ] ℝ :=
     fun z => fderiv ℝ (fun y : E => f (z.1, y)) z.2
-  let B := fun z : ℝ × E => chartGradientBilin (co.gInf (1 - z.1)) x
-    ((extChartAt I x).symm z.2)
-  let S := fun z : ℝ × E =>
+  let B : ℝ × E → (E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ :=
+    fun z => chartGradientBilin (co.gInf (1 - z.1)) x ((extChartAt I x).symm z.2)
+  let S : ℝ × E → ℝ := fun z =>
     metricScalarAt (co.gInf (1 - z.1)) ((extChartAt I x).symm z.2)
-  let HJ := fun z : ℝ × E => deriv (fun s => f (s, z.2)) z.1 +
+  let HJ : ℝ × E → ℝ := fun z => deriv (fun s => f (s, z.2)) z.1 +
     (1 / 2 : ℝ) * B z (d z) (d z) - (1 / 2 : ℝ) * S z + f z / (2 * z.1)
   have hΩ : IsOpen Ω := isOpen_Ioo.prod hW
-  have hd : ContinuousOn d Ω :=
-    (DifferentialGeometry.Analysis.spatialFDeriv_contDiffOn
-      (G := fun t y => f (t, y)) isOpen_Ioo.uniqueDiffOn hW hf).continuousOn
+  have hfd : ContinuousOn (fderiv ℝ f) Ω :=
+    hf.continuousOn_fderiv_of_isOpen hΩ (by simp)
+  have hdiff (z : ℝ × E) (hz : z ∈ Ω) : DifferentiableAt ℝ f z :=
+    (hf.differentiableOn (by simp) z hz).differentiableAt (hΩ.mem_nhds hz)
+  have hd : ContinuousOn d Ω := by
+    have hcomp : ContinuousOn
+        (fun z : ℝ × E => (fderiv ℝ f z).comp (ContinuousLinearMap.inr ℝ ℝ E)) Ω :=
+      hfd.clm_comp continuousOn_const
+    apply hcomp.congr
+    intro z hz
+    have hspace := ((hdiff z hz).hasFDerivAt.comp z.2
+      (hasFDerivAt_prodMk_right (𝕜 := ℝ) z.1 z.2)).fderiv
+    simpa only [Function.comp_def] using hspace
   have hdt : ContinuousOn (fun z : ℝ × E => deriv (fun s => f (s, z.2)) z.1) Ω := by
-    have hfd : ContinuousOn (fderiv ℝ f) Ω :=
-      hf.continuousOn_fderiv_of_isOpen hΩ (by simp)
     apply (hfd.clm_apply (continuousOn_const (c := (1, (0 : E))))).congr
     intro z hz
-    have hdiff := (hf.differentiableOn (by simp) z hz).differentiableAt (hΩ.mem_nhds hz)
-    have htime := (hdiff.hasFDerivAt.comp z.1
+    have htime := ((hdiff z hz).hasFDerivAt.comp z.1
       (hasFDerivAt_prodMk_left (𝕜 := ℝ) z.1 z.2)).hasDerivAt.deriv
     simpa only [Function.comp_def, ContinuousLinearMap.comp_apply,
       ContinuousLinearMap.inl_apply] using htime
-  have hlag (z : ℝ × E) (hz : z ∈ Ω) : 1 - z.1 < 0 := by
-    have ht : 1 < z.1 := ha.trans hz.1.1
-    linarith
+  have hlag (z : ℝ × E) (hz : z ∈ Ω) : 1 - z.1 < 0 :=
+    sub_neg.mpr (ha.trans hz.1.1)
+  have hshift : ContinuousOn (fun z : ℝ × E => 1 - z.1) Ω :=
+    continuousOn_const.sub continuous_fst.continuousOn
   have hB : ContinuousOn B Ω := by
     apply (co.continuousOn_chartGradientBilin (Φ := Phi) hYreg x).comp
-      ((continuous_const.sub continuous_fst).prodMk continuous_snd).continuousOn
+      (hshift.prodMk continuous_snd.continuousOn)
     intro z hz
     exact ⟨hlag z hz, hWt hz.2⟩
   have hscalar : ContinuousOn (fun z : ℝ × P.M => metricScalarAt (co.gInf z.1) z.2)
@@ -112,17 +120,19 @@ private theorem continuousOn_halfLine_hamilton_jacobi_residual
         (fun z hz => hWt hz.2)
     let ψ : ℝ × E → ℝ × P.M := fun z => (1 - z.1, (extChartAt I x).symm z.2)
     have hψ : ContinuousOn ψ Ω :=
-      (continuous_const.sub continuous_fst).continuousOn.prodMk hchart
+      hshift.prodMk hchart
     have hmaps : MapsTo ψ Ω (Iio (0 : ℝ) ×ˢ (univ : Set P.M)) :=
       fun z hz => ⟨hlag z hz, mem_univ _⟩
     have hcomp := hscalar.comp hψ hmaps
     simpa only [Function.comp_def, ψ, S] using hcomp
+  have hBd : ContinuousOn (fun z => B z (d z)) Ω :=
+    hB.clm_apply hd
   have hquad : ContinuousOn (fun z => B z (d z) (d z)) Ω :=
-    (hB.clm_apply hd).clm_apply hd
+    hBd.clm_apply hd
   have hH : ContinuousOn HJ Ω := by
     apply ((hdt.add (hquad.const_mul (1 / 2))).sub (hS.const_mul (1 / 2))).add
     exact hf.continuousOn.div (continuousOn_const.mul continuous_fst.continuousOn)
-      (fun z hz => mul_ne_zero (by norm_num) (ne_of_gt ((zero_lt_one.trans ha).trans hz.1.1)))
+      (fun z hz => mul_ne_zero two_ne_zero (ne_of_gt ((zero_lt_one.trans ha).trans hz.1.1)))
   exact hH
 
 end Continuity

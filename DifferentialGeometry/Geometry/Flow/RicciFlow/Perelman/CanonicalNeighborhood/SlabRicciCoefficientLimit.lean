@@ -333,14 +333,16 @@ private theorem exists_slice_convergence_of_comparison
     exact hp
   have hW : (W : Set P.M) ⊆ (F.partialDiffeomorph i).source :=
     Set.Subset.refl _
-  have hnorm := MetricComparisonOn.metricDerivNorm_eq_jet_of_pullback_inner
-    (N := P.M) (M := (X.term (f i)).M) (h := g)
-    (g := fun s => (X.term (f i)).S.base.metric s) (F := F.partialDiffeomorph i)
-    Q W hW t D.pullbackMetric hA U hUW hUK a yu
-  change metricDerivNorm a D.pullbackMetric D.limitMetric D.referenceMetric y =
-    tensor02CovDerivNormWith a (Q.jet 0 t) (g t) (g t) (y : P.M) at hnorm
-  rw [hnorm]
-  exact Q.close a 0 (by omega) t ⟨le_rfl, le_rfl⟩ (y : P.M) (hUK (hKU hy))
+  have hnorm :
+      metricDerivNorm a D.pullbackMetric D.limitMetric D.referenceMetric y =
+        tensor02CovDerivNormWith a (Q.jet 0 t) (g t) (g t) (y : P.M) :=
+    MetricComparisonOn.metricDerivNorm_eq_jet_of_pullback_inner
+      (N := P.M) (M := (X.term (f i)).M) (h := g)
+      (g := fun s => (X.term (f i)).S.base.metric s) (F := F.partialDiffeomorph i)
+      Q W hW t D.pullbackMetric hA U hUW hUK a yu
+  exact hnorm.le.trans
+    (Q.close a 0 (by simpa only [Nat.mul_zero, Nat.add_zero] using ha) t
+      ⟨le_rfl, le_rfl⟩ (y : P.M) (hUK (hKU hy)))
 
 theorem ConvergesOn.exists_canonical_metric_convergence
     {P : PointedRiemannianManifold.{u, 0, 0} I3} {f : ℕ → ℕ}

@@ -479,14 +479,17 @@ theorem hgapJ8_noJ10_of_supplyBand6_P6JS {P : OrientedThreeStage.{u}} {g : P.Met
     fun n i hi b => hJ8 n i ((hwin_le n).trans hi) b
   have hJ12 : ∃ Tδ : ℝ, ∀ (n : ℕ) (τ : ℝ), Tδ ≤ τ →
       (p n).recenterConstant * (p n).delta τ ≤ 1 / 2 := by
-    have hrc : 0 < q.recenterConstant := by linarith [q.recenterConstant_ge_four]
+    have hrc : 0 < q.recenterConstant :=
+      lt_of_lt_of_le (by norm_num : (0 : ℝ) < 4) q.recenterConstant_ge_four
     obtain ⟨Tδ, hTδ⟩ := Filter.eventually_atTop.mp
       (hδq.eventually (ge_mem_nhds (show (0 : ℝ) < 1 / (2 * q.recenterConstant) by positivity)))
     refine ⟨Tδ, fun n τ hτ => ?_⟩
     rw [hprc n, hpδ n]
-    have h := hTδ τ hτ
-    rw [le_div_iff₀ (by positivity)] at h
-    nlinarith
+    calc
+      q.recenterConstant * q.delta τ ≤ q.recenterConstant * (1 / (2 * q.recenterConstant)) :=
+        mul_le_mul_of_nonneg_left (hTδ τ hτ) hrc.le
+      _ = 1 / 2 := by
+        rw [mul_one_div, mul_comm (2 : ℝ) q.recenterConstant, ← div_div, div_self hrc.ne']
   have hJ6c := hK p (fun n i hi => recordsK0 n i ((hwin_le n).trans hi)) hcanW
     hδW hacc hrad hord hJ7bW hJ8W
   -- J7 band 形：参考族 `records (ind n)`（参数 `q`）上的 band 合同 ⇐ PARAMCOMPAT + link + 窗口 + late δ，

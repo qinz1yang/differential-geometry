@@ -173,10 +173,10 @@ theorem exists_finite_model_exact_splitting
   let := mN
   let := cN
   let := m
-  obtain ⟨hT, hZ, hRZ, hcZ, hsecZ, hΨ, hΨs, hΨe, hΨm⟩ :=
+  refine ⟨φ, hφ, N, mN, cN, hMN, G, q, j, hprop, hRiem, hconn, hGH, hpt, hexh, hconv, hdist,
+    hcov, hsecG, W, m, w, hWp, hWc, hzW, e, he, hcoord, ?_⟩
+  obtain ⟨hT, hZ, hRZ, hcZ, hsecZ, hproduct⟩ :=
     exactSplitting_of_finite_limit K hK G hRiem e
-  exact ⟨φ, hφ, N, mN, cN, hMN, G, q, j, hprop, hRiem, hconn, hGH, hpt, hexh, hconv, hdist, hcov,
-    hsecG, W, m, w, hWp, hWc, hzW, e, he, hcoord, hT, hZ, hRZ, hcZ, hsecZ hsecG, hΨ, hΨs, hΨe,
-    hΨm⟩
+  exact ⟨hT, hZ, hRZ, hcZ, hsecZ hsecG, hproduct⟩
 
 end DifferentialGeometry.Geometry.Collapse.FiniteCategory

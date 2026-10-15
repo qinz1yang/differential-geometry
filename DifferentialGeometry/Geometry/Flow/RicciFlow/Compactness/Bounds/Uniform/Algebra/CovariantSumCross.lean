@@ -538,28 +538,35 @@ theorem covStepDiff_norm_le
       (by decide : ((1 : WithTop ℕ∞) + 1) ≤ ∞)
   have : ContMDiffVectorBundle 1 E (TangentSpace I : M -> Type _) I :=
     TangentBundle.contMDiffVectorBundle (I := I) (M := M) (n := 1)
-  let D := (tangentMetricData (I := I) g₂ x).metric
-  let : InnerProductSpace.Core Real (TangentSpace I x) := D.toCore
-  let : NormedAddCommGroup (TangentSpace I x) :=
-    @InnerProductSpace.Core.toNormedAddCommGroup Real (TangentSpace I x) _ _ _ D.toCore
-  let : InnerProductSpace Real (TangentSpace I x) :=
-    @InnerProductSpace.ofCore Real (TangentSpace I x) _ _ _ D.toCore.toCore
-  let ob := stdOrthonormalBasis Real (TangentSpace I x)
-  let basis := ob.toBasis
-  have hON : ∀ i j, g₂.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0 := by
-    intro i j
-    have hinner : Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
-      MetricFiberData.toCore_inner D (ob i) (ob j)
-    change g₂.inner x (ob.toBasis i) (ob.toBasis j) = if i = j then (1 : Real) else 0
-    rw [← TangentMetricData.inner_eq
-      (tangentMetricData (I := I) g₂ x) (ob.toBasis i) (ob.toBasis j)]
-    change D.inner (ob i) (ob j) = if i = j then (1 : Real) else 0
-    rw [← hinner]
-    exact ob.inner_eq_ite i j
-  have hinv : MetricInverseInBasis (I := I) g₂ x basis
-      (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
-    intro i j
-    constructor <;> simp [identityInvMetric, diagonalInvMetric, hON]
+  have hbasis : ∃ basis :
+      Module.Basis (Fin (Module.finrank Real (TangentSpace I x))) Real (TangentSpace I x),
+      (∀ i j, g₂.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0) ∧
+        MetricInverseInBasis (I := I) g₂ x basis
+          (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
+    let D := (tangentMetricData (I := I) g₂ x).metric
+    let : InnerProductSpace.Core Real (TangentSpace I x) := D.toCore
+    let : NormedAddCommGroup (TangentSpace I x) :=
+      @InnerProductSpace.Core.toNormedAddCommGroup Real (TangentSpace I x) _ _ _ D.toCore
+    let : InnerProductSpace Real (TangentSpace I x) :=
+      @InnerProductSpace.ofCore Real (TangentSpace I x) _ _ _ D.toCore.toCore
+    let ob := stdOrthonormalBasis Real (TangentSpace I x)
+    let basis := ob.toBasis
+    have hON : ∀ i j, g₂.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0 := by
+      intro i j
+      have hinner : Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
+        MetricFiberData.toCore_inner D (ob i) (ob j)
+      change g₂.inner x (ob.toBasis i) (ob.toBasis j) = if i = j then (1 : Real) else 0
+      rw [← TangentMetricData.inner_eq
+        (tangentMetricData (I := I) g₂ x) (ob.toBasis i) (ob.toBasis j)]
+      change D.inner (ob i) (ob j) = if i = j then (1 : Real) else 0
+      rw [← hinner]
+      exact ob.inner_eq_ite i j
+    have hinv : MetricInverseInBasis (I := I) g₂ x basis
+        (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
+      intro i j
+      constructor <;> simp [identityInvMetric, diagonalInvMetric, hON, -Finset.univ_eq_empty]
+    exact ⟨basis, hON, hinv⟩
+  obtain ⟨basis, hON, hinv⟩ := hbasis
   have hbnorm : ∀ i, Real.sqrt (g₂.inner x (basis i) (basis i)) = 1 := by
     intro i; rw [hON i i]; simp
   set NA := Real.sqrt (normSqRS (I := I) (g := g₂) (x := x) 1 2
@@ -568,10 +575,16 @@ theorem covStepDiff_norm_le
       (leviCivitaConnectionOfMetric (I := I) g₂) x)) with hNA
   set NS := Real.sqrt (normSq0S (I := I) g₂ x s (S x)) with hNS
   set NcovS := Real.sqrt (normSq0S (I := I) g₂ x (s + 1) (covStep (I := I) g₂ s S x)) with hNcovS
+  have hNAnn : 0 ≤ NA := Real.sqrt_nonneg _
   have hNSnn : 0 ≤ NS := Real.sqrt_nonneg _
   have hNcovS_nn : 0 ≤ NcovS := Real.sqrt_nonneg _
   set B : ℝ := (s : ℝ) * CA * NS + (s : ℝ) * NA * NcovS with hB
-  have hBnn : 0 ≤ B := by rw [hB]; positivity
+  have hBnn : 0 ≤ B := by
+    rw [hB]
+    exact add_nonneg
+      (mul_nonneg (mul_nonneg (Nat.cast_nonneg s) hCA) hNSnn)
+      (mul_nonneg (mul_nonneg (Nat.cast_nonneg s) hNAnn) hNcovS_nn)
+  clear_value NA NS NcovS B
   have hcomp : ∀ φ : Fin (s + 2) → Fin (Module.finrank Real (TangentSpace I x)),
       |component0S (I := I) basis
         (covStep (I := I) g₂ (s + 1) (diffStep (I := I) g₁ g₂ s S) x) φ| ≤ B := by
@@ -591,6 +604,17 @@ theorem covStepDiff_norm_le
       smoothExtensionTangent_eq (I := I) x (basis (φ (Fin.succ 0)))
     have hZval : ∀ a : Fin s, Zsec a x = basis (φ a.succ.succ) :=
       fun a => smoothExtensionTangent_eq (I := I) x (basis (φ a.succ.succ))
+    have hA1sec : ∀ a : Fin s,
+        Real.sqrt (g₂.inner x
+          (covDerivConnectionDifference (I := I) g₂ g₁ (fun y : M => Wsec y)
+            (fun y : M => Vsec y) (fun y : M => Zsec a y) x)
+          (covDerivConnectionDifference (I := I) g₂ g₁ (fun y : M => Wsec y)
+            (fun y : M => Vsec y) (fun y : M => Zsec a y) x)) ≤ CA := by
+      intro a
+      have h := hA1 (basis (φ 0)) (basis (φ (Fin.succ 0))) (basis (φ a.succ.succ))
+      simp only [hbnorm, mul_one] at h
+      exact h
+    clear_value Wsec Vsec Zsec
     have htuple : (fun j : Fin (s + 2) => basis (φ j)) =
         Fin.cons (Wsec x) (Fin.cons (Vsec x) (fun a : Fin s => Zsec a x)) := by
       funext j
@@ -627,10 +651,7 @@ theorem covStepDiff_norm_le
           (fun ha => absurd (Finset.mem_univ a) ha), Function.update_self]
       rw [hprodX, ← hNS] at hcs
       refine le_trans hcs (mul_le_mul_of_nonneg_left ?_ hNSnn)
-      have h := hA1 (basis (φ 0)) (basis (φ (Fin.succ 0))) (basis (φ a.succ.succ))
-      rw [hbnorm (φ 0), hbnorm (φ (Fin.succ 0)), hbnorm (φ a.succ.succ),
-        mul_one, mul_one, mul_one] at h
-      exact h
+      exact hA1sec a
     have hY : ∀ a : Fin s,
         |(covStep (I := I) g₂ s S x)
             (Fin.cons (Wsec x) (Function.update (fun b : Fin s => Zsec b x) a
@@ -666,9 +687,7 @@ theorem covStepDiff_norm_le
         (leviCivitaConnectionOfMetric (I := I) g₁)
         (leviCivitaConnectionOfMetric (I := I) g₂)
         (basis (φ (Fin.succ 0))) (basis (φ a.succ.succ))
-      rw [hbnorm (φ (Fin.succ 0)), hbnorm (φ a.succ.succ), mul_one, mul_one, ← hNA] at h
-      rw [hZval a, hVval]
-      exact h
+      simpa only [hZval, hVval, hbnorm, mul_one, ← hNA] using h
     rw [sub_eq_add_neg]
     refine le_trans (abs_add_le _ _) ?_
     rw [abs_neg, abs_neg]
@@ -695,9 +714,10 @@ theorem covStepDiff_norm_le
             ((Fintype.card (Fin (s + 2) → Fin (Module.finrank Real (TangentSpace I x))) : ℝ)
               * B ^ 2) := Real.sqrt_le_sqrt hcard
     _ = Real.sqrt ((Module.finrank ℝ E : ℝ) ^ (s + 2)) * B := by
-        rw [hcard_eq, Real.sqrt_mul (by positivity), Real.sqrt_sq hBnn]
+        rw [hcard_eq, Real.sqrt_mul (pow_nonneg (Nat.cast_nonneg _) _), Real.sqrt_sq hBnn]
     _ = (s : ℝ) * Real.sqrt ((Module.finrank ℝ E : ℝ) ^ (s + 2)) * (CA * NS + NA * NcovS) := by
         rw [hB]; ring
+    _ = _ := by rw [hNS, hNA, hNcovS]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem covStepDiff_jet_le

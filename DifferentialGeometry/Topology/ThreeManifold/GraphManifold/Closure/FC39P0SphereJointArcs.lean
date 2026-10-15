@@ -417,7 +417,7 @@ theorem sphere_arcBase_end (j : Fin 2) (e : Bool) :
 
 theorem iUnion_fin_zero_JOINT2 {α : Type*} (P : Fin 0 → Prop) (s : Fin 0 → Set α) :
     (⋃ (j : Fin 0) (_ : P j), s j) = ∅ :=
-  iUnion_of_empty _
+  iUnion_of_empty (fun j : Fin 0 => ⋃ (_ : P j), s j)
 
 /-! ## The arc layer -/
 

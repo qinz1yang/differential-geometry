@@ -222,11 +222,11 @@ private theorem riemannianFiberNormSq_twoSlotUnitEval_le
         Fin.cons (em a) (Fin.cons (em b) (fun k : Fin s => em (J k))) := by
       funext k
       refine Fin.cases ?_ ?_ k
-      · simp
+      · rfl
       · intro j
         refine Fin.cases ?_ ?_ j
-        · simp
-        · intro i; simp
+        · rfl
+        · intro i; rfl
     have hTcomp :
         fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1 + 1) T n e K₀
             (Fin.cons a (Fin.cons b J)) =
@@ -267,7 +267,7 @@ private theorem riemannianFiberNormSq_twoSlotUnitEval_le
     have hle1 : (g.inner x w w) ^ 2 ≤ 1 := by
       have h0 : 0 ≤ g.inner x w w := by
         rw [← hpars w]; positivity
-      nlinarith [hw, h0]
+      nlinarith only [hw, h0]
     calc (∑ p : Fin n × Fin n,
             (g.inner x (e p.1) w * g.inner x (e p.2) w) * D p.1 p.2 J) ^ 2
         ≤ (∑ p : Fin n × Fin n,
@@ -298,7 +298,7 @@ private theorem riemannianFiberNormSq_twoSlotUnitEval_le
               (Fin.cons pr.1 pr.2)) ^ 2)
           (fun J'' : Fin (s + 1 + 1) → Fin n =>
             (fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1 + 1) T n e K₀ J'') ^ 2)
-          (fun pr => by simp [Fin.consEquiv])]
+          (fun pr => rfl)]
     rw [Fintype.sum_prod_type]
     refine Finset.sum_congr rfl (fun a _ => ?_)
     rw [← Fintype.sum_equiv (Fin.consEquiv (fun _ : Fin (s + 1) => Fin n))
@@ -308,7 +308,7 @@ private theorem riemannianFiberNormSq_twoSlotUnitEval_le
           (fun J' : Fin (s + 1) → Fin n =>
             (fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1 + 1) T n e K₀
               (Fin.cons a J')) ^ 2)
-          (fun pr => by simp [Fin.consEquiv])]
+          (fun pr => rfl)]
     rw [Fintype.sum_prod_type]
   rw [hexpandT]
   calc ∑ J : Fin s → Fin n,

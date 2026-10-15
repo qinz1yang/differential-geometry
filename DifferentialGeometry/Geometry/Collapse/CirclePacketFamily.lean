@@ -122,8 +122,7 @@ theorem exists_circle_packet_at_scale :
     have hy' : r⁻¹ * dist y q < β⁻¹ := hy
     have hyr : y ∈ ball q (β⁻¹ * r) := by
       rw [mem_ball]
-      have := (inv_mul_lt_iff₀ hr).mp hy'
-      linarith
+      simpa only [mul_comm] using (inv_mul_lt_iff₀ hr).mp hy'
     rw [sectionalBoundedBelowAt_scaleMetric_iff]
     simpa only [neg_mul] using hsec y hyr
   let mr : MetricSpace M := m.rescale r⁻¹ hrinv
@@ -144,21 +143,27 @@ theorem exists_circle_packet_at_scale :
   have hx2 : dist x q < 2 := hx
   have hxβ : x ∈ ball q β⁻¹ := by
     rw [mem_ball]
-    have : (4 : ℝ) ≤ β⁻¹ := by
+    have hfour : (4 : ℝ) ≤ β⁻¹ := by
       rw [le_inv_comm₀ (by norm_num) hβpos]
-      linarith
-    linarith
+      simpa only [one_div] using hβq
+    exact hx2.trans_le ((by norm_num : (2 : ℝ) ≤ 4).trans hfour)
   have hdist := F.distortion x hxβ q (mem_ball_self (inv_pos.mpr hβpos))
   rw [F.basepoint] at hdist
   have hfst : ‖(F.toFun x).fst‖ ≤ dist (F.toFun x) (WithLp.toLp 2 ((0 : ℝ²), a)) := by
     have h := WithLp.dist_fst_le (F.toFun x) (WithLp.toLp 2 ((0 : ℝ²), a))
     simpa [dist_zero_right] using h
-  have hxq : x ∈ ball q 200 := mem_ball.mpr (by linarith)
+  have hxq : x ∈ ball q 200 := mem_ball.mpr (hx2.trans (by norm_num : (2 : ℝ) < 200))
   have hc := hclose x hxq
   have habs := (abs_le.mp hdist).2
   have htri : ‖η x‖ ≤ ‖(F.toFun x).fst‖ + ‖η x - (F.toFun x).fst‖ :=
     norm_le_insert' (η x) (F.toFun x).fst
-  linarith
+  have hFd : dist (F.toFun x) (WithLp.toLp 2 ((0 : ℝ²), a)) ≤ dist x q + β := by
+    simpa only [add_comm] using (sub_le_iff_le_add.mp habs)
+  calc
+    ‖η x‖ ≤ ‖(F.toFun x).fst‖ + ‖η x - (F.toFun x).fst‖ := htri
+    _ ≤ (dist x q + β) + γ := add_le_add (hfst.trans hFd) hc.le
+    _ ≤ (2 + 1 / 4) + 1 / 10 := add_le_add (add_le_add hx2.le hβq) hγone.le
+    _ ≤ 8 := by norm_num
 
 /-- **CF2: the finite circle packet family on a closed manifold (LPA06, circle kind).** Data at
 every point `p` of a set `S`, indexed by `S` (an actual KL `σ_p`-map from `(M, ρ(p)⁻¹ d, p)` to a

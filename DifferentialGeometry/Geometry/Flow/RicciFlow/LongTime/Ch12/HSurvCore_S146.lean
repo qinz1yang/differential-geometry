@@ -31,6 +31,18 @@ universe u
 
 variable {δ : ℝ → ℝ}
 
+private theorem hsurv_core_S146_rescale_scalar (K r a : ℝ) (ha : a ≠ 0) (hr : r ≠ 0) :
+    9 * (K * (a / 20) ^ 2 / r ^ 2) / (a / 20) ^ 2 = 9 * K / r ^ 2 := by
+  field_simp
+
+private theorem hsurv_core_S146_rescale_time (K τ r a : ℝ) (ha : a ≠ 0) (hr : r ≠ 0) :
+    9 * (K * (a / 20) ^ 2 / r ^ 2) * (τ * r ^ 2 / (a / 20) ^ 2) = 9 * K * τ := by
+  field_simp
+
+private theorem hsurv_core_S146_mul_scaled_square (K τ r : ℝ) (hr : r ≠ 0) :
+    K / r ^ 2 * (τ * r ^ 2) = K * τ := by
+  field_simp
+
 theorem hsurv_core_S146 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
     (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0) (hP2 : P2_O2 Hp Ctime)
     (hFront : ∀ (θ Dcap : ℝ), StandardCap.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
@@ -127,7 +139,7 @@ theorem hsurv_core_S146 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Inte
   set Cb : ℝ := (1 + (Ctime : ℝ)) * max C0 1 / c₀ with hCbdef
   have hsq : 0 < 120 * Real.sqrt Cb + 1 := by positivity
   refine ⟨1, max Tf T₁, min (1 / (120 * Real.sqrt Cb + 1)) (1 / 60),
-    min εFr (min ε₀' (3 / 4)), one_pos, lt_min (by positivity) (by norm_num),
+    min εFr (min ε₀' (3 / 4)), one_pos, lt_min (one_div_pos.mpr hsq) (by norm_num),
     lt_min hεFr (lt_min hε₀' (by norm_num)), ?_⟩
   intro s hs T₀ hT₀ hT₀s pp records e1 e2 e3 e4 hmr hacc hord hlink p ρ hρ hρb h2 h3 h4 h5 h6 q hq hno
     θ' hθ' hθ'H τ hτ hτK hτθ j hj B htube b x hx hmem hsc hage
@@ -140,9 +152,9 @@ theorem hsurv_core_S146 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Inte
   have hacc34 : pp.modelAccuracy ≤ 3 / 4 := hacc.trans ((min_le_right _ _).trans (min_le_right _ _))
   have hρN : ρ ≤ Hp.parameters.neckRadius s.time := by simpa using hmic s hsT₁ ρ h2
   have hr₀ : 0 < θ' * ρ := mul_pos hθ' hρ
-  have hr₀2 : 0 < (θ' * ρ) ^ 2 := by positivity
+  have hr₀2 : 0 < (θ' * ρ) ^ 2 := pow_pos hr₀ 2
   have hr0' : θ' * ρ ≠ 0 := hr₀.ne'
-  have hKb : 0 ≤ K / (θ' * ρ) ^ 2 := by positivity
+  have hKb : 0 ≤ K / (θ' * ρ) ^ 2 := div_nonneg hK.le hr₀2.le
   have hAρ : 60 * (θ' * ρ) ≤ ρ := by
     have := mul_le_mul_of_nonneg_right hθ60 hρ.le
     linarith only [this]
@@ -162,27 +174,25 @@ theorem hsurv_core_S146 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Inte
         ((sliceHistoryR_O3 F s).time_strictMono.monotone (Fin.le_last _)).trans hlast_le
       have hji : T₀ - θ ≤ (sliceHistoryR_O3 F s).time i.succ := hj.trans hmono
       have hE1 : 1 ≤ Real.exp (9 * (K / (θ' * ρ) ^ 2) * (s.time - (sliceHistoryR_O3 F s).time i.succ)) :=
-        Real.one_le_exp (by have := sub_nonneg.2 hts_i; positivity)
+        Real.one_le_exp (mul_nonneg (mul_nonneg (by norm_num) hKb) (sub_nonneg.2 hts_i))
       have haA : a < 60 * (θ' * ρ) := lt_of_le_of_lt (le_mul_of_one_le_right ha.le hE1) hae
       have hage_i : s.time - (sliceHistoryR_O3 F s).time i.succ < τ * (θ' * ρ) ^ 2 :=
         lt_of_le_of_lt (by linarith only [hmono]) hage
       have ha0 : a ≠ 0 := ha.ne'
-      have hrb : 0 < a / 20 := by positivity
-      have hKbar : 9 * (K * (a / 20) ^ 2 / (θ' * ρ) ^ 2) / (a / 20) ^ 2 = 9 * K / (θ' * ρ) ^ 2 := by
-        field_simp
-      have hτb : 0 < τ * (θ' * ρ) ^ 2 / (a / 20) ^ 2 := by positivity
+      have hrb : 0 < a / 20 := div_pos ha (by norm_num)
+      have hKbar : 9 * (K * (a / 20) ^ 2 / (θ' * ρ) ^ 2) / (a / 20) ^ 2 = 9 * K / (θ' * ρ) ^ 2 :=
+        hsurv_core_S146_rescale_scalar K (θ' * ρ) a ha0 hr0'
+      have hτb : 0 < τ * (θ' * ρ) ^ 2 / (a / 20) ^ 2 :=
+        div_pos (mul_pos hτ hr₀2) (pow_pos hrb 2)
       have hKτ : 9 * (K * (a / 20) ^ 2 / (θ' * ρ) ^ 2) * (τ * (θ' * ρ) ^ 2 / (a / 20) ^ 2) =
-          9 * K * τ := by field_simp
+          9 * K * τ := hsurv_core_S146_rescale_time K τ (θ' * ρ) a ha0 hr0'
       have hagej : s.time - (sliceHistoryR_O3 F s).time i.succ <
           (τ * (θ' * ρ) ^ 2 / (a / 20) ^ 2) * (a / 20) ^ 2 := by
-        rw [div_mul_cancel₀ _ (by positivity)]; exact hage_i
+        rw [div_mul_cancel₀ _ (pow_pos hrb 2).ne']; exact hage_i
       have hFi := hFr s hsTf T₀ hTf₀ hT₀s pp records e1 e2 e3 e4 hmr haccFr hord hlink i hji
-      have hscale : ∀ (b' : ((sliceHistoryR_O3 F s).toHistory.event i).RetainedBoundaryIndex)
-          (x' : standardCapWindow pp.modelRadius), ‖x'.val‖ < Dcap - 1 + 1 →
-          c₀ * ((records i hji).static b').neck.scale ≤
-            metricScalarAt ((sliceHistoryR_O3 F s).toHistory.event i).outputMetric
-              (((records i hji).static b').window x') :=
-        fun b' x' hx' => hscaleR hacc0 hord (records i hji) b' x'
+      have hscale := fun (b' : ((sliceHistoryR_O3 F s).toHistory.event i).RetainedBoundaryIndex)
+          (x' : standardCapWindow pp.modelRadius) (hx' : ‖x'.val‖ < Dcap - 1 + 1) =>
+        hscaleR hacc0 hord (records i hji) b' x'
           (lt_of_lt_of_le hx' (by linarith only [hmr, hDnn]))
       have hout : ∀ z, metricScalarAt ((sliceHistoryR_O3 F s).initialMetric i.succ) z =
           metricScalarAt ((sliceHistoryR_O3 F s).toHistory.event i).outputMetric z := by
@@ -210,21 +220,19 @@ theorem hsurv_core_S146 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Inte
         obtain ⟨yf, hTgt, A, hA⟩ := hS a ha hae _ hmem''
         have hqpos : 0 < ((records i hji).static b').neck.scale :=
           ((records i hji).static b').neck.scale_pos
-        have hlow : c₀ * ((records i hji).static b').neck.scale ≤
-            metricScalarAt ((sliceHistoryR_O3 F s).initialMetric i.succ)
-              (A.point i.succ le_rfl (Fin.le_last _)) := by
-          rw [hA, hout]; exact hscale b' x' hx'
-        have hsc_le : metricScalarAt ((sliceHistoryR_O3 F s).toHistory.event i).outputMetric
-            (((records i hji).static b').window x') ≤ 9 * K / (θ' * ρ) ^ 2 := by
-          rw [← hKbar]; exact hsc'
+        have hlow := hscale b' x' hx'
+        rw [← hout, ← hA] at hlow
+        have hsc_le := hsc'
+        rw [hKbar] at hsc_le
         have hage0 : 0 ≤ s.time - (sliceHistoryR_O3 F s).time i.succ := sub_nonneg.2 hts_i
         have haT : metricScalarAt ((sliceHistoryR_O3 F s).initialMetric i.succ)
             (A.point i.succ le_rfl (Fin.le_last _)) *
             (s.time - (sliceHistoryR_O3 F s).time i.succ) ≤ 1 := by
           rw [hA, hout]
           calc _ ≤ 9 * K / (θ' * ρ) ^ 2 * (τ * (θ' * ρ) ^ 2) :=
-                mul_le_mul hsc_le hage_i.le hage0 (by positivity)
-            _ = 9 * K * τ := by field_simp
+                mul_le_mul hsc_le hage_i.le hage0
+                  (div_nonneg (mul_nonneg (by norm_num) hK.le) hr₀2.le)
+            _ = 9 * K * τ := hsurv_core_S146_mul_scaled_square (9 * K) τ (θ' * ρ) hr0'
             _ ≤ 1 := hτK
         have hbirth := hbirth_pt_S146 Hp s Ctime hP2 hρ hc₀ hqpos hρN i.succ (Fin.le_last _) yf
           (h6 yf hTgt) A hlow haT
@@ -237,12 +245,13 @@ theorem hsurv_core_S146 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Inte
         have hh2 : a / 20 / ρ ≤ 3 * θ' := by
           rw [div_le_iff₀ hρ]; nlinarith only [haA]
         have hsC : 0 ≤ Real.sqrt Cb := Real.sqrt_nonneg _
-        refine shift_le_of_birth_S105 (a := a / 20 / ρ) (C₀ := Cb / 16) hρ (by positivity)
-          (by positivity) ?_ (by field_simp) ?_
+        refine shift_le_of_birth_S105 (a := a / 20 / ρ) (C₀ := Cb / 16) hρ
+          (div_nonneg hCb.le (by norm_num)) (div_nonneg hrb.le hρ.le) ?_ (by field_simp) ?_
         · rw [show 16 * (Cb / 16) = Cb by ring]; exact hbirth
         · calc a / 20 / ρ * (160 * Real.sqrt (Cb / 16)) = a / 20 / ρ * (40 * Real.sqrt Cb) := by
                 rw [hs16]; ring
-            _ ≤ 3 * θ' * (40 * Real.sqrt Cb) := mul_le_mul_of_nonneg_right hh2 (by positivity)
+            _ ≤ 3 * θ' * (40 * Real.sqrt Cb) :=
+              mul_le_mul_of_nonneg_right hh2 (mul_nonneg (by norm_num) hsC)
             _ = 120 * θ' * Real.sqrt Cb := by ring
             _ ≤ 1 := by nlinarith only [hh1, hθ']
       have hnoCap : ¬ ∃ (b' : ((sliceHistoryR_O3 F s).toHistory.event i).RetainedBoundaryIndex)
@@ -285,8 +294,9 @@ theorem hsurv_core_S146 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Inte
         exact ENNReal.ofReal_pos.2 ha)
   have hage1 : 9 * (K / (θ' * ρ) ^ 2) * (s.time - (sliceHistoryR_O3 F s).time j.succ) < 1 := by
     have h1 : K / (θ' * ρ) ^ 2 * (s.time - (sliceHistoryR_O3 F s).time j.succ) <
-        K / (θ' * ρ) ^ 2 * (τ * (θ' * ρ) ^ 2) := mul_lt_mul_of_pos_left hage (by positivity)
-    have h2' : K / (θ' * ρ) ^ 2 * (τ * (θ' * ρ) ^ 2) = K * τ := by field_simp
+        K / (θ' * ρ) ^ 2 * (τ * (θ' * ρ) ^ 2) := mul_lt_mul_of_pos_left hage (div_pos hK hr₀2)
+    have h2' : K / (θ' * ρ) ^ 2 * (τ * (θ' * ρ) ^ 2) = K * τ :=
+      hsurv_core_S146_mul_scaled_square K τ (θ' * ρ) hr0'
     nlinarith only [h1, h2', hτK]
   have hae0 : 20 * (θ' * ρ) * Real.exp (9 * (K / (θ' * ρ) ^ 2) *
       (s.time - (sliceHistoryR_O3 F s).time j.succ)) < 60 * (θ' * ρ) := by
@@ -301,6 +311,6 @@ theorem hsurv_core_S146 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Inte
         ENNReal.ofReal (20 * (θ' * ρ)) := hmem
     rw [(sliceHistoryR_O3 F s).toHistory.event_output j] at this
     exact this
-  exact key j.succ le_rfl (20 * (θ' * ρ)) (by positivity) hae0 _ hmem'
+  exact key j.succ le_rfl (20 * (θ' * ρ)) (mul_pos (by norm_num) hr₀) hae0 _ hmem'
 
 end GC.LongTime.Ch12

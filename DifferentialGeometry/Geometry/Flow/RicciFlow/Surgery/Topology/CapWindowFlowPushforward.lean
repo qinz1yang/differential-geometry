@@ -133,7 +133,7 @@ theorem orientedWitness_of_scaled_localPull_window {T' : ℝ} {hT' : 0 ≤ T'}
     (hage : (δ * Gk.flow.scalar t (Φ z))⁻¹ ≤ t - a) :
     OrientedWitness Gk.flow P.orientation δ κ (Φ z) t := by
   set T := q * (t - b) with hTdef
-  have hT0 : 0 ≤ T := mul_nonneg hq.le (by linarith)
+  have hT0 : 0 ≤ T := mul_nonneg hq.le (sub_nonneg.mpr (hba.trans hat.le))
   have hTmem : T ∈ (RealTimeInterval.closed 0 T' hT').carrier := ⟨hT0, hT⟩
   have htmem : t ∈ (RealTimeInterval.closedOpen a s Gk.lt).carrier := ⟨hat.le, hts⟩
   have htT : b + T / q = t := by
@@ -163,8 +163,7 @@ theorem orientedWitness_of_scaled_localPull_window {T' : ℝ} {hT' : 0 ≤ T'}
     simp
   have hwinq : (δ * (parabolicSolution S T 1 one_pos hTmem).scalar 0 z)⁻¹ =
       q * (δ * Gk.flow.scalar t (Φ z))⁻¹ := by
-    rw [hscal1, hscal]
-    field_simp
+    rw [hscal1, hscal, mul_left_comm δ q⁻¹ _, mul_inv_rev, inv_inv, mul_comm]
   have hlow : ∀ σ ∈ Icc (0 - (δ * (parabolicSolution S T 1 one_pos hTmem).scalar 0 z)⁻¹) 0,
       a ≤ t + σ / q ∧ σ ≤ 0 := by
     intro σ hσ
@@ -172,8 +171,8 @@ theorem orientedWitness_of_scaled_localPull_window {T' : ℝ} {hT' : 0 ≤ T'}
     refine ⟨?_, hσ.2⟩
     have h1 : -(δ * Gk.flow.scalar t (Φ z))⁻¹ ≤ σ / q := by
       rw [le_div_iff₀ hq]
-      linarith [hσ.1]
-    linarith
+      linarith only [hσ.1]
+    linarith only [h1, hage]
   let Φp := partialDiffeomorphOfInjective hΦ hinj
   have hpush := OrientedWitness.ofLocalPull_of_pullback
     (S' := parabolicSolution Gk.flow t q hq htmem) (o := P.orientation) Φp rfl hΦ hw1
@@ -187,19 +186,20 @@ theorem orientedWitness_of_scaled_localPull_window {T' : ℝ} {hT' : 0 ≤ T'}
       change t + σ / q ∈ Ico a s
       refine ⟨h1, ?_⟩
       have : σ / q ≤ 0 := div_nonpos_of_nonpos_of_nonneg h2 hq.le
-      linarith)
+      linarith only [this, hts])
     (by
       intro σ hσ
       obtain ⟨h1, h2⟩ := hlow σ hσ
       have hτ : T + σ ∈ Icc 0 T' := by
-        refine ⟨?_, by linarith⟩
+        refine ⟨?_, by linarith only [hTdef, hT, hσ.2]⟩
         have h4 : q * (t + σ / q - b) = T + σ := by
           rw [hTdef, mul_sub, mul_add, mul_div_cancel₀ _ hq.ne']
           ring
         have h3 : q * (a - b) ≤ q * (t + σ / q - b) :=
-          mul_le_mul_of_nonneg_left (by linarith) hq.le
-        have h5 : 0 ≤ q * (a - b) := mul_nonneg hq.le (by linarith)
-        linarith
+          mul_le_mul_of_nonneg_left (sub_le_sub_right h1 b) hq.le
+        have h5 : 0 ≤ q * (a - b) := mul_nonneg hq.le (sub_nonneg.mpr hba)
+        rw [← h4]
+        exact h5.trans h3
       have hbt : b + (T + σ) / q = t + σ / q := by
         rw [add_div, ← htT]
         ring

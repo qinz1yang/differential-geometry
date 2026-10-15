@@ -72,30 +72,19 @@ theorem doubleCuspMetric_sectional_interior (a : ℝ) (ha : 0 < a) (C : ℝ)
   intro v w
   let vv : TangentSpace (𝓡∂ 3) x := v
   let ww : TangentSpace (𝓡∂ 3) x := w
-  have hv : mfderiv (𝓡∂ 3) (𝓡∂ 3)
-      (Subtype.val : doubleCuspInteriorDomain.{u} → productSet.{u} 2) x vv = v := by
-    rw [mfderiv_subtype_val_apply]
-  have hw : mfderiv (𝓡∂ 3) (𝓡∂ 3)
-      (Subtype.val : doubleCuspInteriorDomain.{u} → productSet.{u} 2) x ww = w := by
-    rw [mfderiv_subtype_val_apply]
   have h1 := metricRm04StandardAt_localPullMetric (doubleCuspMetric.{u} a ha)
     (Subtype.val : doubleCuspInteriorDomain.{u} → productSet.{u} 2)
     (isLocalDiffeomorph_subtype_val doubleCuspInteriorDomain.{u}) x vv ww ww vv
   have h2 := metricRm04StandardAt_localPullMetric (doubleCuspRealMetric a ha)
     doubleCuspInteriorCoordinate.{u} doubleCuspInteriorCoordinate_localDiffeomorph.{u}
     x vv ww ww vv
-  rw [doubleCuspInterior_metric_eq a ha, h2, hv, hw] at h1
-  have hdv : mfderiv (𝓡∂ 3) (𝓘(ℝ, ℝ).prod torusModel)
-      doubleCuspInteriorCoordinate.{u} x vv =
-      mfderiv (𝓡∂ 3) (𝓘(ℝ, ℝ).prod torusModel) doubleCuspCoordinate.{u} p v :=
-    doubleCuspInteriorCoordinate_derivative x vv
-  have hdw : mfderiv (𝓡∂ 3) (𝓘(ℝ, ℝ).prod torusModel)
-      doubleCuspInteriorCoordinate.{u} x ww =
-      mfderiv (𝓡∂ 3) (𝓘(ℝ, ℝ).prod torusModel) doubleCuspCoordinate.{u} p w :=
-    doubleCuspInteriorCoordinate_derivative x ww
+  have heq := congrArg (fun g => metricRm04StandardAt g x vv ww ww vv)
+    (doubleCuspInterior_metric_eq a ha)
+  have hcurv := (h1.symm.trans heq).trans h2
+  simp only [mfderiv_subtype_val_apply, doubleCuspInteriorCoordinate_derivative] at hcurv
   have hcx : doubleCuspInteriorCoordinate x = doubleCuspCoordinate.{u} p := rfl
-  rw [hdv, hdw, hcx] at h1
-  rw [← h1]
+  rw [hcx] at hcurv
+  rw [hcurv]
   change (-C) * ((doubleCuspMetric.{u} a ha).inner p v v *
     (doubleCuspMetric.{u} a ha).inner p w w -
     (doubleCuspMetric.{u} a ha).inner p v w ^ 2) ≤ _

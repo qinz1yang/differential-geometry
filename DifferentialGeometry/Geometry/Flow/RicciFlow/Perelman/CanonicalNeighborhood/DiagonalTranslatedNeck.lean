@@ -152,7 +152,14 @@ theorem exists_strongNeck_diagonal_projection_translate
         intro s hs y hy v
         have hnn := inner_self_nonneg (C.metric s) y v
         simp only [metricTensorField_apply]
-        constructor <;> nlinarith
+        have hmul : 0 ≤ eps * (C.metric s).inner y v v := mul_nonneg heps.le hnn
+        constructor
+        · simpa only [sub_mul, one_mul] using
+            (sub_le_self ((C.metric s).inner y v v) hmul)
+        · simpa only [add_mul, one_mul] using
+            (le_add_of_nonneg_right hmul :
+              (C.metric s).inner y v v ≤
+                (C.metric s).inner y v v + eps * (C.metric s).inner y v v)
       close := by
         intro b c hbc s hs y hy
         have hz : tensor02CovDerivNormWith b 0 (C.metric s) (C.metric s) y = 0 := by

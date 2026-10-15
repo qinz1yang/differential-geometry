@@ -152,6 +152,22 @@ theorem exists_horn_point_outside_compact
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+private theorem riemannianEDistOf_ne_top_of_continuous_nnreal
+    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    [IsManifold ThreeModel ∞ M] [RegularSpace M]
+    (g : DifferentialGeometry.SmoothRiemannianMetric ThreeModel M)
+    (f : ℝ≥0 → M) (hf : Continuous f) (s t : ℝ≥0) :
+    riemannianEDistOf g (f s) (f t) ≠ ⊤ := by
+  let : RiemannianBundle (fun x : M => TangentSpace ThreeModel x) :=
+    ⟨g.toRiemannianMetric⟩
+  let : IsContinuousRiemannianBundle ThreeSpace
+      (fun x : M => TangentSpace ThreeModel x) :=
+    ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
+  let : PseudoEMetricSpace M := PseudoEMetricSpace.ofRiemannianMetric ThreeModel M
+  exact (EMetric.edist_lt_top_of_continuous_of_preconnected hf s t).ne
+
+attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_horn_point_distance_gt_of_isCompact_closedBall
     (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c)
     (y : Sphere 2) {s : ℝ} (hs : 0 ≤ s) (R T : ℝ)
@@ -162,17 +178,10 @@ theorem exists_horn_point_distance_gt_of_isCompact_closedBall
       riemannianEDistOf D.terminal.metric (P.horn c e (y, s)) (P.horn c e (y, t)) ≠ ⊤ := by
   obtain ⟨t, ht, hT, hout⟩ := P.exists_horn_point_outside_compact c e _ hcompact y T
   refine ⟨t, ht, hT, lt_of_not_ge hout, ?_⟩
-  let : RiemannianBundle (fun x : D.slab.terminalRegularOpen => TangentSpace ThreeModel x) :=
-    ⟨D.terminal.metric.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle ThreeSpace
-      (fun x : D.slab.terminalRegularOpen => TangentSpace ThreeModel x) :=
-    ⟨D.terminal.metric.inner, D.terminal.metric.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let : PseudoEMetricSpace D.slab.terminalRegularOpen :=
-    PseudoEMetricSpace.ofRiemannianMetric ThreeModel D.slab.terminalRegularOpen
   let f : ℝ≥0 → D.slab.terminalRegularOpen := fun u => P.horn c e (y, u)
   have hf : Continuous f :=
     (P.horn_proper c e).continuous.comp
       ((continuous_const.prodMk NNReal.continuous_coe).subtype_mk (fun u => u.property))
-  exact (EMetric.edist_lt_top_of_continuous_of_preconnected hf ⟨s, hs⟩ ⟨t, ht⟩).ne
+  exact riemannianEDistOf_ne_top_of_continuous_nnreal D.terminal.metric f hf ⟨s, hs⟩ ⟨t, ht⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation

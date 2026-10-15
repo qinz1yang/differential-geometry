@@ -372,8 +372,9 @@ theorem hKL70_direct_O65 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     fun i => by rw [slice_flow_scalar_O51]; exact hN _ (Nat.le_add_left N i)
   obtain ⟨B, hB⟩ := sliceBound_U_O65 Hp hKcap Ctime hP2 hP5 heps A hA (fun n => s (n + N))
     (fun n => y (n + N)) (h1.comp hsh) (fun n => h2 (n + N)) (h3.comp hsh) (fun n => h4 (n + N))
-    hQ (fun i => σ (i + N)) hκ (hσlim.comp hsh) (fun i => hloc' (i + N)) (ρ + 1) (by linarith)
-  obtain ⟨i, hBi, hzi, hgt⟩ := (hB.and ((hsh.eventually (h10 (ρ + 1) (by linarith))).and
+    hQ (fun i => σ (i + N)) hκ (hσlim.comp hsh) (fun i => hloc' (i + N)) (ρ + 1)
+      (h5.trans_lt (lt_add_one ρ))
+  obtain ⟨i, hBi, hzi, hgt⟩ := (hB.and ((hsh.eventually (h10 (ρ + 1) (lt_add_one ρ))).and
     (hsh.eventually (h8.eventually_gt_atTop B)))).exists
   have hpos : 0 < metricScalarAt (s (i + N)).metric (y (i + N)) :=
     zero_lt_one.trans_le (hN _ (Nat.le_add_left N i))
@@ -402,6 +403,6 @@ theorem hKL70_direct_O65 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   have hz : metricScalarAt (s (i + N)).metric (z (i + N)) /
       metricScalarAt (s (i + N)).metric (y (i + N)) ≤ B :=
     (congrArg (· / metricScalarAt (s (i + N)).metric (y (i + N))) hsc.symm).trans_le hm
-  linarith
+  exact (not_lt_of_ge hz) hgt
 
 end GC.LongTime.Ch12

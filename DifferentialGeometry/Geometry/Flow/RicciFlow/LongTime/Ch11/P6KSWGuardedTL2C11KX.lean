@@ -266,6 +266,7 @@ theorem guardedTL2Leaf_of_cone_ttc_C11KX (hS1 : GuardedConeLeaf_C11KX.{u})
     (hS2 : GuardedTTCLeaf_C11KX.{u}) : GuardedTL2Leaf_C11KX.{u} := by
   intro H time A G L hinit hs Ctime Cgrad q hq U a ha hderiv hfinal hgradient x hQ hqQ hQa Rad hU
     htrace hfailure Phi hPhi hpinch hpinchFinal κ σ₀ σ hκ hσ₀ hσQ htested
+  let Q : ℕ → ℝ := fun i => (A i).flow.scalar (time i) (x i).val
   choose c' hac' hc' hg' using fun i => exists_guard_window_C11KX (A i) (q i) Ctime (a i) (ha i)
   have hgr' : ∀ i, ∀ y ∈ U i, ∀ t ∈ Ioo ((H i).time (Fin.last (H i).eventCount)) (time i),
       c' i ≤ t → q i < (G i).flow.scalar t y → ∀ v : TangentSpace ThreeModel y,
@@ -274,42 +275,49 @@ theorem guardedTL2Leaf_of_cone_ttc_C11KX (hS1 : GuardedConeLeaf_C11KX.{u})
             Real.sqrt (((G i).flow.base.metric t).inner y v v) :=
     fun i y hy t ht hct hqt v =>
       hgradient i y hy t ht ((hac' i).trans hct) hqt (hg' i y t hct ht.2.le) v
-  have hQpos : ∀ i, 0 < (A i).flow.scalar (time i) (x i).val :=
+  have hQpos : ∀ i, 0 < Q i :=
     fun i => zero_lt_one.trans_le (hQ i)
   obtain ⟨R₀, hR₀, hR₀Rad, hfail₀⟩ := hfailure
   have hUt : ∀ i, ∀ᶠ t in 𝓝[<] time i, riemannianBallOf ((G i).flow.base.metric t) (x i).val
       (2 * (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
-        Real.sqrt (2 * (A i).flow.scalar (time i) (x i).val))) ⊆ U i := by
+        Real.sqrt (2 * Q i))) ⊆ U i := by
     intro i
     have hlpr := Perelman.CanonicalNeighborhood.localPropagationRadius_pos Cgrad.coe_nonneg
     have hlpr' := Perelman.CanonicalNeighborhood.localPropagationRadius_le Cgrad.coe_nonneg
-    have hsQ : 0 < Real.sqrt ((A i).flow.scalar (time i) (x i).val) :=
+    have hsQ : 0 < Real.sqrt (Q i) :=
       Real.sqrt_pos.mpr (hQpos i)
-    have hs2 : Real.sqrt ((A i).flow.scalar (time i) (x i).val) ≤
-        Real.sqrt (2 * (A i).flow.scalar (time i) (x i).val) :=
-      Real.sqrt_le_sqrt (by linarith only [hQpos i])
+    have hs2 : Real.sqrt (Q i) ≤
+        Real.sqrt (2 * Q i) :=
+      Real.sqrt_le_sqrt (le_mul_of_one_le_left (hQpos i).le (by norm_num))
     have h1 := div_le_div_of_nonneg_left hlpr.le hsQ hs2
-    have h2 : Real.sqrt ((A i).flow.scalar (time i) (x i).val) *
+    have h2 : Real.sqrt (Q i) *
         (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
-          Real.sqrt ((A i).flow.scalar (time i) (x i).val)) =
+          Real.sqrt (Q i)) =
         Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad :=
       mul_div_cancel₀ _ hsQ.ne'
     have h3 := mul_le_mul_of_nonneg_left h1 hsQ.le
-    have hrad : Real.sqrt ((A i).flow.scalar (time i) (x i).val) *
+    have hrad : Real.sqrt (Q i) *
         (2 * (2 * (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
-          Real.sqrt (2 * (A i).flow.scalar (time i) (x i).val)))) ≤ Rad := by
-      nlinarith only [h3, h2, hlpr', hR₀, hR₀Rad]
+          Real.sqrt (2 * Q i)))) ≤ Rad := by
+      calc
+        _ = 4 * (Real.sqrt (Q i) *
+            (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
+              Real.sqrt (2 * Q i))) := by ring
+        _ ≤ 4 * Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad :=
+          mul_le_mul_of_nonneg_left (h3.trans_eq h2) (by norm_num)
+        _ ≤ 2 := by linarith only [hlpr']
+        _ ≤ R₀ + 2 := le_add_of_nonneg_left hR₀.le
+        _ ≤ Rad := hR₀Rad
     have hρ : 0 < 2 * (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
-        Real.sqrt (2 * (A i).flow.scalar (time i) (x i).val)) := by
-      have : 0 < Real.sqrt (2 * (A i).flow.scalar (time i) (x i).val) := hsQ.trans_le hs2
-      positivity
+        Real.sqrt (2 * Q i)) :=
+      mul_pos (by norm_num) (div_pos hlpr (hsQ.trans_le hs2))
     exact (A i).eventually_moving_ball_subset_of_terminal_ball_P6L (U i) (x i).val hρ
       (endpoint_ball_subset_of_scaled_limit_ball_C11KX (A i) (hQpos i) (x i) (U i) hrad (hU i))
   obtain ⟨rho, ind, hrho, hind, hinner, z, hfinite, hdist, hscalarEscape⟩ :=
     exists_terminal_scalar_escape_radius_of_derivative_bounds_window_P6WB
       (fun i => (H i).stage (Fin.last (H i).eventCount))
       (fun i => (H i).time (Fin.last (H i).eventCount)) time G L x
-      (fun i => (A i).flow.scalar (time i) (x i).val) hQpos Cgrad q hqQ U c' hc' hgr' hUt
+      (fun i => Q i) hQpos Cgrad q hqQ U c' hc' hgr' hUt
       (fun i => (endpoint_scalar_eq_limit_C11KX (A i) (x i)).le) ⟨R₀, hR₀, hfail₀⟩
   have hrhoR : rho ≤ R₀ := by
     by_contra hlt
@@ -320,7 +328,7 @@ theorem guardedTL2Leaf_of_cone_ttc_C11KX (hS1 : GuardedConeLeaf_C11KX.{u})
     refine ⟨B, hB.mono fun i hi y hy => hi.2 y ?_⟩
     exact (hy.trans_le (ENNReal.ofReal_le_ofReal (by linarith only [hlt]))).le
   have hUrho : ∀ i, ∀ y ∈ riemannianBallOf
-      (scaleMetric ((A i).flow.scalar (time i) (x i).val) (zero_lt_one.trans_le (hQ i))
+      (scaleMetric (Q i) (zero_lt_one.trans_le (hQ i))
         (L i).metric) (x i) rho, y.val ∈ U i :=
     fun i y hy => hU i y (DifferentialGeometry.riemannianBallOf_mono _ _
       (by linarith only [hrhoR, hR₀Rad]) hy)
@@ -328,74 +336,81 @@ theorem guardedTL2Leaf_of_cone_ttc_C11KX (hS1 : GuardedConeLeaf_C11KX.{u})
       0 < r ∧ R + r < rho ∧ 1 ≤ Amax ∧ 0 < θ ∧ 6 * Ctime * (Amax * θ) ≤ 1 ∧
       ∀ᶠ i in atTop,
         IsCompact (riemannianClosedBallOf
-          (scaleMetric ((A i).flow.scalar (time i) (x i).val) (hQpos i) (L i).metric)
+          (scaleMetric (Q i) (hQpos i) (L i).metric)
             (x i) (R + r)) ∧
         (∀ y ∈ riemannianClosedBallOf
-          (scaleMetric ((A i).flow.scalar (time i) (x i).val) (hQpos i) (L i).metric)
+          (scaleMetric (Q i) (hQpos i) (L i).metric)
             (x i) (R + r),
-          metricScalarAt (L i).metric y ≤ 2 * (Amax * (A i).flow.scalar (time i) (x i).val)) ∧
+          metricScalarAt (L i).metric y ≤ 2 * (Amax * Q i)) ∧
         ∃ first : Fin ((H i).eventCount + 1),
           (∀ y ∈ riemannianClosedBallOf
-            (scaleMetric ((A i).flow.scalar (time i) (x i).val) (hQpos i) (L i).metric)
+            (scaleMetric (Q i) (hQpos i) (L i).metric)
               (x i) (R + r),
             Nonempty (BackwardPointTrace (H i).toHistory first (Fin.last (H i).eventCount)
               (Fin.le_last first) y.val)) ∧
-          (H i).time first ≤ time i - θ / (A i).flow.scalar (time i) (x i).val := by
+          (H i).time first ≤ time i - θ / Q i := by
     intro R hR hRrho
     let r := (rho - R) / 2
     have hr : 0 < r := half_pos (sub_pos.mpr hRrho)
     have hRr : R + r < rho := by dsimp [r]; linarith only [hRrho]
-    obtain ⟨B, hB⟩ := hinner (R + r) (by positivity) hRr
+    obtain ⟨B, hB⟩ := hinner (R + r) (add_pos hR hr) hRr
     let Amax := max 1 B
     have hAmax : 1 ≤ Amax := le_max_left _ _
+    have hApos : 0 < Amax := zero_lt_one.trans_le hAmax
     have hBA : B ≤ Amax := le_max_right _ _
-    obtain ⟨B', hB'⟩ := hinner (R + r + r / 2) (by positivity)
+    obtain ⟨B', hB'⟩ := hinner (R + r + r / 2) (add_pos (add_pos hR hr) (half_pos hr))
       (by dsimp only [r]; linarith only [hRrho])
-    obtain ⟨θ₀, hθ₀, htr⟩ := htrace (R + r) (r / 2) (max 1 B') (by positivity) (by positivity)
+    obtain ⟨θ₀, hθ₀, htr⟩ := htrace (R + r) (r / 2) (max 1 B') (add_pos hR hr) (half_pos hr)
       (hB'.mono fun i hi y hy => by
         have hb := (div_le_iff₀ (hQpos i)).mp (hi.2 y hy)
-        nlinarith only [hb,
-          mul_le_mul_of_nonneg_right (le_max_right 1 B') (hQpos i).le])
+        exact hb.trans (mul_le_mul_of_nonneg_right (le_max_right 1 B') (hQpos i).le))
     let θ := min θ₀ (1 / (6 * ((Ctime : ℝ) + 1) * Amax))
-    have hθ : 0 < θ := lt_min hθ₀ (by positivity)
+    have hdenpos : 0 < 6 * ((Ctime : ℝ) + 1) * Amax :=
+      mul_pos (mul_pos (by norm_num)
+        (add_pos_of_nonneg_of_pos Ctime.coe_nonneg zero_lt_one)) hApos
+    have hθ : 0 < θ := lt_min hθ₀ (div_pos zero_lt_one hdenpos)
     have hθθ₀ : θ ≤ θ₀ := min_le_left _ _
     have hθbudget : θ * (6 * ((Ctime : ℝ) + 1) * Amax) ≤ 1 :=
-      (le_div_iff₀ (by positivity)).mp (min_le_right _ _)
+      (le_div_iff₀ hdenpos).mp (min_le_right _ _)
     have hbudget : 6 * (Ctime : ℝ) * (Amax * θ) ≤ 1 := by
-      have hC : (0 : ℝ) ≤ Ctime := Ctime.coe_nonneg
-      nlinarith only [hθbudget, mul_nonneg (zero_le_one.trans hAmax) hθ.le]
+      calc
+        _ ≤ 6 * ((Ctime : ℝ) + 1) * (Amax * θ) :=
+          mul_le_mul_of_nonneg_right
+            (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right zero_le_one) (by norm_num))
+            (mul_nonneg hApos.le hθ.le)
+        _ = θ * (6 * ((Ctime : ℝ) + 1) * Amax) := by ring
+        _ ≤ 1 := hθbudget
     refine ⟨r, Amax, θ, hr, hRr, hAmax, hθ, hbudget, ?_⟩
     filter_upwards [hB, htr] with i hi hti
     obtain ⟨first, hfirst, htrf⟩ := hti
     refine ⟨hi.1, ?_, first, htrf, ?_⟩
     · intro y hy
       have hb := (div_le_iff₀ (hQpos i)).mp (hi.2 y hy)
-      have hQi := hQpos i
-      nlinarith only [hb, mul_le_mul_of_nonneg_right hBA hQi.le,
-        mul_nonneg (zero_le_one.trans hAmax) hQi.le]
-    · have hdiv : θ / (A i).flow.scalar (time i) (x i).val ≤
-          θ₀ / (A i).flow.scalar (time i) (x i).val :=
+      exact (hb.trans (mul_le_mul_of_nonneg_right hBA (hQpos i).le)).trans
+        (le_mul_of_one_le_left (mul_nonneg hApos.le (hQpos i).le) (by norm_num))
+    · have hdiv : θ / Q i ≤
+          θ₀ / Q i :=
         div_le_div_of_nonneg_right hθθ₀ (hQpos i).le
-      linarith only [hfirst, hdiv]
+      exact hfirst.trans (sub_le_sub_left hdiv _)
   have hbufR : ∀ R : ℝ, 0 < R → R < rho → ∃ r Amax θ : ℝ,
       0 < r ∧ R + r < rho ∧ 1 ≤ Amax ∧ 0 < θ ∧ 6 * Ctime * (Amax * θ) ≤ 1 ∧
       ∀ᶠ i in atTop,
         IsCompact (riemannianClosedBallOf
-          (scaleMetric ((A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val)
+          (scaleMetric (Q (ind i))
             (hQpos (ind i)) (L (ind i)).metric) (x (ind i)) (R + r)) ∧
         (∀ y ∈ riemannianClosedBallOf
-          (scaleMetric ((A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val)
+          (scaleMetric (Q (ind i))
             (hQpos (ind i)) (L (ind i)).metric) (x (ind i)) (R + r),
           metricScalarAt (L (ind i)).metric y ≤
-            2 * (Amax * (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val)) ∧
+            2 * (Amax * Q (ind i))) ∧
         ∃ first : Fin ((H (ind i)).eventCount + 1),
           (∀ y ∈ riemannianClosedBallOf
-            (scaleMetric ((A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val)
+            (scaleMetric (Q (ind i))
               (hQpos (ind i)) (L (ind i)).metric) (x (ind i)) (R + r),
             Nonempty (BackwardPointTrace (H (ind i)).toHistory first
               (Fin.last (H (ind i)).eventCount) (Fin.le_last first) y.val)) ∧
           (H (ind i)).time first ≤
-            time (ind i) - θ / (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val := by
+            time (ind i) - θ / Q (ind i) := by
     intro R hR hRrho
     obtain ⟨r, Amax, θ, hrr, hrrho, hAmax, hθ, hbudget, hb⟩ := hbuf R hR hRrho
     exact ⟨r, Amax, θ, hrr, hrrho, hAmax, hθ, hbudget, hind.tendsto_atTop.eventually hb⟩
@@ -404,7 +419,7 @@ theorem guardedTL2Leaf_of_cone_ttc_C11KX (hS1 : GuardedConeLeaf_C11KX.{u})
     Phi hPhi (fun i => H (ind i)) (fun i => time (ind i))
     (fun i => G (ind i)) (fun i => L (ind i)) (fun i => hinit (ind i))
     (fun i => hs (ind i)) (fun i => x (ind i)) (fun i => q (ind i))
-    (fun i => (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val)
+    (fun i => Q (ind i))
     (fun i => (A (ind i)).flow.scalar (time (ind i)))
     (fun i y => endpoint_scalar_eq_limit_C11KX (A (ind i)) y) (fun i => hq (ind i))
     (fun i => hqQ (ind i)) (fun i => hQ (ind i)) (fun i => U (ind i)) (fun i => a (ind i))
@@ -412,14 +427,14 @@ theorem guardedTL2Leaf_of_cone_ttc_C11KX (hS1 : GuardedConeLeaf_C11KX.{u})
     (fun i j => hderiv (ind i) j) (fun i => hfinal (ind i))
     (fun i => hpinch (ind i)) (fun i => hpinchFinal (ind i)) (fun i => hUrho (ind i)) hbufR
     (fun i => σ (ind i)) hκ hσ₀ (fun i => hσQ (ind i)) (fun i => htested (ind i))
-  refine ⟨rho, hrho, by linarith only [hrhoR, hR₀Rad], ind, hind, z, ?_⟩
+  refine ⟨rho, hrho, (add_le_add hrhoR (le_refl (2 : ℝ))).trans hR₀Rad, ind, hind, z, ?_⟩
   dsimp only
   have hconv :=
     hS2
       Phi hPhi (fun i => (H (ind i)).toHistory) (fun i => Fin.last (H (ind i)).eventCount)
       (fun i => time (ind i)) (fun i => G (ind i)) (fun i => L (ind i))
       (fun i => hinit (ind i)) (fun i => x (ind i)) (fun i => q (ind i))
-      (fun i => (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val)
+      (fun i => Q (ind i))
       (fun i => (A (ind i)).flow.scalar (time (ind i)))
       (fun i y => endpoint_scalar_eq_limit_C11KX (A (ind i)) y) (fun i => hq (ind i))
       (fun i => hqQ (ind i)) (fun i => hQ (ind i)) (fun i => U (ind i)) (fun i => a (ind i))
@@ -441,7 +456,7 @@ theorem guardedTL2Leaf_of_cone_ttc_C11KX (hS1 : GuardedConeLeaf_C11KX.{u})
       hcanonicalDomain (by
         intro n
         change metricScalarAt (scaleMetric
-          ((A (ind (f n))).flow.scalar (time (ind (f n))) (x (ind (f n))).val)
+          (Q (ind (f n)))
           (hQpos (ind (f n))) (L (ind (f n))).metric) (x (ind (f n))) = 1
         rw [metricScalarAt_scaleMetric, endpoint_scalar_eq_limit_C11KX, inv_mul_cancel₀]
         exact (hQpos (ind (f n))).ne')

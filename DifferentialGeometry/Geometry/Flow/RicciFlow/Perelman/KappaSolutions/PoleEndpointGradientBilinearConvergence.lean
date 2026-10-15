@@ -151,17 +151,19 @@ theorem integrable_and_tendsto_integral_poleEndpoint_redLength_gradient_bilinear
   have hr' : Continuous r' := continuous_snd.prodMk (continuous_const.sub continuous_fst)
   have hrC : MapsTo r C T := by
     intro z hz
-    exact ⟨⟨by dsimp [r]; linarith [hz.2.2], by dsimp [r]; linarith [hz.2.1]⟩, hz.1⟩
+    exact ⟨⟨sub_le_sub_left hz.2.2 1, sub_le_sub_left hz.2.1 1⟩, hz.1⟩
   have hrT : MapsTo r' T C := by
     intro z hz
-    exact ⟨hz.2, ⟨by dsimp [r']; linarith [hz.1.2],
-      by dsimp [r']; linarith [hz.1.1]⟩⟩
+    exact ⟨hz.2, ⟨by dsimp [r']; linarith only [hz.1.2],
+      by dsimp [r']; linarith only [hz.1.1]⟩⟩
   let w' : ℝ × E → ℝ := fun z => w (r' z)
   have hw' : ContinuousOn w' T := hw.comp hr'.continuousOn hrT
   obtain ⟨n, hn⟩ := exists_nat_ge (c' - 1)
   have hwindow : Icc (1 - c') (1 - a') ⊆ Icc (-(n : ℝ)) 0 := by
     intro t ht
-    constructor <;> linarith [ht.1, ht.2]
+    constructor
+    · linarith only [hn, ht.1]
+    · linarith only [ha, haa, ht.2]
   let cw := (flowMetricConvergenceDataOfHalfLineWindow Phi R bf hsrc htgt
     co.φ co.strictMono co.gInf n (co.convergenceOn n).convergence).restrict Phi hwindow
   have hcwMetric : cw.gInf = co.gInf := rfl
@@ -169,7 +171,7 @@ theorem integrable_and_tendsto_integral_poleEndpoint_redLength_gradient_bilinear
   have hcarrier : Icc (1 - c') (1 - a') ⊆ (Y).D.carrier := by
     intro t ht
     change t ≤ 0
-    linarith [ht.2]
+    linarith only [ha, haa, ht.2]
   have hKT : K ⊆ (extChartAt I x).target := hKW.trans hWt
   have hTcarrier : T ⊆ (Y).D.carrier ×ˢ K := fun _ hz => ⟨hcarrier hz.1, hz.2⟩
   have hB (k : ℕ) : ContinuousOn (B k) C := by
@@ -183,18 +185,21 @@ theorem integrable_and_tendsto_integral_poleEndpoint_redLength_gradient_bilinear
     have h := (Geometry.Curvature.continuousOn_chartDensity_smul_chartGradientBilin
       Gk x (fun z hz => hKT hz.2) (hgram.mono hTcarrier) w' hw').comp
         hr.continuousOn hrC
-    simpa only [B, hGk, w', r, r', Function.comp_def, sub_sub_cancel, Prod.eta] using h
+    simp only [hGk, w', r, r', Function.comp_def, sub_sub_cancel, Prod.eta] at h
+    exact h
   have hB₀ : ContinuousOn B₀ C := by
     have h := (cw.continuousOn_chartDensity_smul_chartGradientBilin
       Phi R bf hsrc htgt (1 - c') (1 - a') x hKT hK hcarrier w' hw').comp
         hr.continuousOn hrC
-    simpa only [B₀, hcwMetric, w', r, r', Function.comp_def, sub_sub_cancel, Prod.eta] using h
+    simp only [hcwMetric, w', r, r', Function.comp_def, sub_sub_cancel, Prod.eta] at h
+    exact h
   have hBconv : TendstoUniformlyOn B B₀ atTop C := by
     have h := ((cw.tendstoUniformlyOn_chartDensity_smul_chartGradientBilin
       Phi R bf hsrc htgt (1 - c') (1 - a') x hKT hK hcarrier w' hw').comp r).mono hrC
-    simpa only [B, B₀, hcwMetric, hcwIndex, w', r, r', Function.comp_def,
-      sub_sub_cancel, Prod.eta] using
-      h.seq_tendstoUniformlyOn rho hrho
+    have hseq := h.seq_tendstoUniformlyOn rho hrho
+    simp only [hcwMetric, hcwIndex, w', r, r', Function.comp_def,
+      sub_sub_cancel, Prod.eta] at hseq
+    exact hseq
   obtain ⟨N, hd, hd₀, hstrong⟩ := exists_tendsto_toLp_fderiv_poleEndpoint_redLength_chart
     F hcar hreg b hbmem tau q hsigma Phi R hR bf hsrc htgt co hcomplete hboundary
     kappa hF p hJ ha hbase rho hrho ell hconv x hW hK hKW hWt hWJ haa hcc 2 (by norm_num)

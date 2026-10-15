@@ -225,7 +225,7 @@ theorem native_NJslot_of_SL1_v2_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric
   intro chi hchi Rad dAnchor hdAnchor hfit idx H time p anchor r htime hsmall hvol hnat htlim
     stage metric Qbase hQbase Xall _hanchorR hanchorDist R Rwide hR hRRwide hRwRad B hB k
   have hchip : 0 < chi := zero_lt_one.trans_le hchi
-  have hHpos : 0 < H0 := by linarith only [hH0]
+  have hHpos : 0 < H0 := (by norm_num : (0 : ℝ) < 4).trans_le hH0
   have hr (i : ℕ) : 0 < r i := (hsmall i).1
   have hRwide : 0 < Rwide := hR.trans hRRwide
   let m : ℝ := max m0 (max 1 (B * chi))
@@ -233,27 +233,29 @@ theorem native_NJslot_of_SL1_v2_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric
   have hm1 : 1 ≤ m := (le_max_left _ _).trans (le_max_right _ _)
   have hmp : 0 < m := zero_lt_one.trans_le hm1
   have hBm : B * chi ≤ m := (le_max_right _ _).trans (le_max_right _ _)
-  have hden : 0 < m + 1 := by linarith only [hm1]
+  have hden : 0 < m + 1 := add_pos hmp zero_lt_one
   let RadAux : ℝ := Rwide / Real.sqrt chi
   have hRadAux : 0 < RadAux := div_pos hRwide (Real.sqrt_pos.mpr hchip)
   have hradEq : ∀ {Q' : ℝ}, 0 < Q' → RadAux / Real.sqrt Q' = Rwide / Real.sqrt (chi * Q') := by
     intro Q' hQ'
     change (Rwide / Real.sqrt chi) / Real.sqrt Q' = _
-    rw [Real.sqrt_mul hchip.le]
-    field_simp [(Real.sqrt_pos.mpr hchip).ne', (Real.sqrt_pos.mpr hQ').ne']
+    rw [div_div, Real.sqrt_mul hchip.le]
   have hfitAux : dAnchor + RadAux / Real.sqrt H0 ≤ d0 := by
     have hfitR : Rwide / Real.sqrt (chi * H0) ≤ Rad / Real.sqrt (chi * H0) :=
       div_le_div_of_nonneg_right hRwRad (Real.sqrt_nonneg _)
     rw [hradEq hHpos]
-    linarith only [hfitR, hfit]
+    exact (add_le_add (le_refl dAnchor) hfitR).trans hfit
   let Km : ℝ := 2 * Real.sqrt 3 * ((2 * m) / 2 + max (2 * m) (2 * Real.exp 4))
-  have hKm : 0 < Km := by dsimp only [Km]; positivity
+  have hKm : 0 < Km :=
+    mul_pos (mul_pos zero_lt_two (Real.sqrt_pos.mpr (by norm_num)))
+      (add_pos (div_pos (mul_pos zero_lt_two hmp) zero_lt_two)
+        ((mul_pos zero_lt_two hmp).trans_le (le_max_left _ _)))
   let theta : ℝ := chi * (β0 / (m + 1))
   let Kprim : ℝ := Km / chi
   have htheta : 0 < theta := mul_pos hchip (div_pos hβ0 hden)
   have hKprim : 0 < Kprim := div_pos hKm hchip
   let cB : ℝ := 4 * m / chi
-  have hcB : 0 < cB := div_pos (by linarith only [hmp]) hchip
+  have hcB : 0 < cB := div_pos (mul_pos (by norm_num) hmp) hchip
   obtain ⟨Tm, _hTm, hG1N⟩ := hG1M m hmm0
   obtain ⟨J1, hJ1, hmain⟩ := innerJets_or_born_of_dichotomy_C11SP R Rwide theta Kprim hR.le
     hRRwide htheta hKprim
@@ -282,7 +284,7 @@ theorem native_NJslot_of_SL1_v2_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric
       (div_le_iff₀ (hQbase i)).mp (hi w hwN)
     refine hRz.trans ?_
     rw [hprimary]
-    calc B * (chi * Qaux) = (B * chi) * Qaux := by ring
+    calc B * (chi * Qaux) = (B * chi) * Qaux := (mul_assoc B chi Qaux).symm
          _ ≤ m * Qaux := mul_le_mul_of_nonneg_right hBm hQaux.le
   obtain ⟨_hradpos, _htaupos, a, hat, ha, hdich⟩ := hG1N (idx i) (time i) (p i) (r i)
     ((le_max_left _ _).trans hti) (htime i) (hsmall i) (hvol i) (hnat i) (anchor i) RadAux
@@ -290,16 +292,17 @@ theorem native_NJslot_of_SL1_v2_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric
   have hKeq : Km * Qaux = Kprim * Qbase i := by
     rw [hprimary]
     change Km * Qaux = Km / chi * (chi * Qaux)
-    field_simp [hchip.ne']
+    exact (congrArg (fun v : ℝ => v * Qaux) (div_mul_cancel₀ Km hchip.ne')).symm.trans
+      (mul_assoc (Km / chi) chi Qaux)
   have hceq : 4 * (m * Qaux) = cB * Qbase i := by
     rw [hprimary]
     change 4 * (m * Qaux) = 4 * m / chi * (chi * Qaux)
-    field_simp [hchip.ne']
+    simp only [← mul_assoc, div_mul_cancel₀ _ hchip.ne']
   have ha' : (a : ℝ) = (time i : ℝ) - theta / Qbase i := by
     rw [ha, hprimary]
     congr 1
     change β0 / (m + 1) / Qaux = chi * (β0 / (m + 1)) / (chi * Qaux)
-    field_simp [hchip.ne', hQaux.ne']
+    exact (mul_div_mul_left _ _ hchip.ne').symm
   have hdich' : ∀ x ∈ riemannianBallOf (metric i) (anchor i) (Rwide / Real.sqrt (Qbase i)),
       (∃ Bt : BackwardPointTrace (H i) ((H i).activeStage a) ((H i).activeStage (time i))
           ((H i).activeStage_mono hat) x, Bt.isRmBoundedBy (hat := hat) (Kprim * Qbase i)) ∨

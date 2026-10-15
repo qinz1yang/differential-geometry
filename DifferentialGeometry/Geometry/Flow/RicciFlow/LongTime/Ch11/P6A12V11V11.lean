@@ -650,8 +650,8 @@ theorem a12EnhancedFull_v11_V11
             ENNReal.ofReal (Dd / Real.sqrt (R n)) →
           metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
               (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤ C * R n)),
-    GC.LongTime.Ch11.A12EnhancedFullConclusion_C11F P g := by
-  exact a12EnhancedFull_v11p_V11 P g
+    GC.LongTime.Ch11.A12EnhancedFullConclusion_C11F P g :=
+  a12EnhancedFull_v11p_V11.{u} P g
 
 end ObservedHistory
 

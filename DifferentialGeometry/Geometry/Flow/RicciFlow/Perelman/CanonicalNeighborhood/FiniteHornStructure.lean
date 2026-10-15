@@ -386,13 +386,14 @@ theorem neckSectionBarrier_of_neckEndScale (g : SmoothRiemannianMetric I3 W) (H 
     rw [htube] at hx
     exact endChart_section_diameter_le g H (ray.point (d i)) hgood x hx
   · intro eta heta heta10
-    have hb0 : eta < (eta + 1 / 10) / 2 := by linarith
-    have hb0' : (eta + 1 / 10) / 2 < 1 / 10 := by linarith
-    have ha1 : -1 < -(eta / 2) := by linarith
-    have hb1 : eta / 2 < 1 / 10 := by linarith
+    have hb0 : eta < (eta + 1 / 10) / 2 := by linarith only [heta10]
+    have hb0' : (eta + 1 / 10) / 2 < 1 / 10 := by linarith only [heta10]
+    have ha1 : -1 < -(eta / 2) := by linarith only [heta10]
+    have hb1 : eta / 2 < 1 / 10 := by linarith only [heta10]
     filter_upwards [eventually_mem_tail g H ray d hd hzero,
-      hscale eta ((eta + 1 / 10) / 2) (by linarith) (by linarith) hb0 hb0',
-      hscale (-(eta / 2)) (eta / 2) ha1 (by linarith) (by linarith) hb1,
+      hscale eta ((eta + 1 / 10) / 2) (by linarith only [heta])
+        (by linarith only [heta, hb0]) hb0 hb0',
+      hscale (-(eta / 2)) (eta / 2) ha1 le_rfl (by linarith only [heta]) hb1,
       hlarge.eventually_ge_atTop (max 1 ((2 * transverseShortcutConstant W / eta) ^ 2 + 1))]
       with i hgood hj0 hj1 hbig
     obtain ⟨j0, hsub0, _hsup0, hdeep0⟩ := hj0
@@ -400,28 +401,22 @@ theorem neckSectionBarrier_of_neckEndScale (g : SmoothRiemannianMetric I3 W) (H 
     set E := endChart g H (ray.point (d i)) hgood with hE
     have htube : neckTube g H ray d i = E.cross.tube := by rw [neckTube, dite_eq_left hgood]
     have hdpos : 0 < d i := (hd i).1
-    have hsmul : 1 ≤ metricScalarAt g (ray.point (d i)) * d i ^ 2 :=
-      le_trans (le_max_left _ _) hbig
-    have hs_pos : 0 < metricScalarAt g (ray.point (d i)) := by
-      nlinarith [hsmul, sq_nonneg (d i), sq_pos_of_pos hdpos]
     have hspread : transverseShortcutConstant W /
         Real.sqrt (metricScalarAt g (ray.point (d i)) * d i ^ 2) < eta / 2 := by
       refine sqrt_ratio_bound (transverseShortcutConstant_pos W) heta ?_
       have h2 : (2 * transverseShortcutConstant W / eta) ^ 2 + 1 ≤
           metricScalarAt g (ray.point (d i)) * d i ^ 2 := le_trans (le_max_right _ _) hbig
-      linarith
+      exact lt_of_lt_of_le (lt_add_one _) h2
+    have hle : transverseShortcutConstant W /
+        Real.sqrt (metricScalarAt g (ray.point (d i))) < d i * (eta / 2) :=
+      div_sqrt_lt_mul E.Q_pos hdpos hspread
     have hcenter_ball : ∀ q : Sphere 2,
         dist (E.F (q, 0) : UniformSpace.Completion W) H.endpoint < (1 - (-(eta / 2))) * d i := by
       intro q
-      have hdiam := endChart_section_diameter_le g H (ray.point (d i)) hgood (E.F (q, 0))
+      have hdiam := E.section_diameter_le (E.F (q, 0))
         (by
-          rw [← GlobalNeckTube.range_sectionMap E.cross.tube (1 / 2),
-            show (fun r : Sphere 2 => E.cross.tube.map (r, 1 / 2)) =
-              (fun r : Sphere 2 => E.F (r, 0)) from funext E.cross.center_eq]
-          exact ⟨q, rfl⟩)
-      have hle : transverseShortcutConstant W /
-          Real.sqrt (metricScalarAt g (ray.point (d i))) < d i * (eta / 2) :=
-        div_sqrt_lt_mul hs_pos hdpos hspread
+          rw [← GlobalNeckTube.range_sectionMap E.cross.tube (1 / 2)]
+          exact ⟨q, E.cross.center_eq q⟩)
       have hlt : dist (ray.point (d i)) (E.F (q, 0)) < (eta / 2) * d i := by
         rw [mul_comm (eta / 2) (d i)]
         exact lt_of_le_of_lt hdiam hle
@@ -432,15 +427,13 @@ theorem neckSectionBarrier_of_neckEndScale (g : SmoothRiemannianMetric I3 W) (H 
         _ = dist (ray.point (d i)) (E.F (q, 0)) + d i := by
               rw [UniformSpace.Completion.dist_eq, dist_comm (E.F (q, 0)) (ray.point (d i)),
                 ray.radial (d i) (hd i)]
-        _ < (eta / 2) * d i + d i := by linarith
+        _ < (eta / 2) * d i + d i := add_lt_add_left hlt _
         _ = (1 - (-(eta / 2))) * d i := by ring
     have hcenter_sub1 : ∀ q : Sphere 2, E.F (q, 0) ∈ H.subend j1 :=
       fun q => hsub1 (hcenter_ball q)
     intro c hc0 hc1
     have hc0' : dist (c ⟨0, by simp⟩ : UniformSpace.Completion W) H.endpoint <
-        (1 - eta) * d i := by
-      rw [div_lt_iff₀ hdpos] at hc0
-      linarith
+        (1 - eta) * d i := (div_lt_iff₀ hdpos).mp hc0
     have hh0 : E.cross.tube.height (c ⟨0, by simp⟩) < 1 / 2 := by
       have h := hdeep0 (c ⟨0, by simp⟩) (hsub0 hc0')
       rwa [htube] at h
@@ -448,7 +441,7 @@ theorem neckSectionBarrier_of_neckEndScale (g : SmoothRiemannianMetric I3 W) (H 
       intro hmem
       have h := hsup1 hmem
       have hmono : (1 + eta / 2) * d i < (1 + eta) * d i :=
-        mul_lt_mul_of_pos_right (by linarith) hdpos
+        mul_lt_mul_of_pos_right (add_lt_add_right (half_lt_self heta) 1) hdpos
       rw [lt_div_iff₀ hdpos] at hc1
       exact (not_lt_of_ge (hmono.trans hc1).le) h
     have hh1 : 1 / 2 < E.cross.tube.height (c ⟨1, by simp⟩) :=
@@ -467,10 +460,9 @@ theorem neckSectionBarrier_of_neckEndScale (g : SmoothRiemannianMetric I3 W) (H 
     have hmem' : c ⟨s, hs⟩ ∈ Set.range (fun q : Sphere 2 => E.F (q, (0 : ℝ))) := by
       rwa [show gamma s = c ⟨s, hs⟩ from by
         simp only [gamma, Set.projIcc_of_mem (by norm_num : (0 : ℝ) ≤ 1) hs]] at hmem
-    rw [htube, ← GlobalNeckTube.range_sectionMap E.cross.tube (1 / 2),
-      show (fun q : Sphere 2 => E.cross.tube.map (q, 1 / 2)) =
-        (fun q : Sphere 2 => E.F (q, 0)) from funext E.cross.center_eq]
-    exact hmem'
+    rw [htube, ← GlobalNeckTube.range_sectionMap E.cross.tube (1 / 2)]
+    obtain ⟨q, hq⟩ := hmem'
+    exact ⟨q, (E.cross.center_eq q).trans hq⟩
 
 omit [SigmaCompactSpace W] in
 theorem nonempty_hornBarriers_of_neckEndScale (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)

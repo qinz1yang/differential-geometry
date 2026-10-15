@@ -89,16 +89,12 @@ theorem covGradRoughLapCurv_curry_eq_discrepancy_add_curv_sub_residual
           (covGrad (I := I) (M := M) g 0 2 T₀)).toSection x -
         (covGrad (I := I) (M := M) g 0 2
           (rawTensorConnLapSmooth (I := I) g 0 2 T₀)).toSection x := by
-    rw [covGradRoughLapCurv, SmoothCcTensor.toSection_sub]; rfl
-  rw [hdef]
-  rw [sub_apply, map_sub, sub_apply]
-  rw [covGrad_rawConnLap_unit_eval_curry (I := I) (M := M) g T₀ x w]
-  have hswap := frame_trace_thirdW_eq_covGrad_rawConnLap_sub_residual_add_curv
-    (I := I) (M := M) g T₀ x w
-  rw [covGrad_rawConnLap_unit_eval_curry (I := I) (M := M) g T₀ x w] at hswap
-  rw [covGradRoughLapTraceDiscrepancy_def (I := I) (M := M) g T₀ x w]
-  rw [hswap]
-  abel
+    rfl
+  rw [hdef, sub_apply, map_sub, sub_apply,
+    covGradRoughLapTraceDiscrepancy_def (I := I) (M := M) g T₀ x w,
+    frame_trace_thirdW_eq_covGrad_rawConnLap_sub_residual_add_curv
+      (I := I) (M := M) g T₀ x w,
+    sub_add_eq_sub_sub, sub_add_cancel, sub_sub, sub_add_cancel]
 
 noncomputable def covGradRoughLapTraceDiscrepancyCovariantTensor
     (g : SmoothRiemannianMetric I M) (s : ℕ) (T₀ : SmoothCcTensor g 0 s)

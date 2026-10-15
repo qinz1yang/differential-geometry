@@ -147,9 +147,15 @@ theorem isOpen_circPlaneTargetW (σ σ' : Bool) : IsOpen (circPlaneTargetW σ σ
     exact ⟨h1, h2, ⟨by linarith, h4⟩, ⟨by linarith, h6⟩⟩
 
 theorem contDiffOn_circPlaneMapW (σ σ' : Bool) :
-    ContDiffOn ℝ ∞ (circPlaneMap σ σ') (rimBox (5 / 2)) :=
-  fun v hv => (((contDiffAt_circCornerInvW false σ hv.1).comp v contDiffAt_fst).prodMk
-    ((contDiffAt_circCornerInvW true σ' hv.2).comp v contDiffAt_snd)).contDiffWithinAt
+    ContDiffOn ℝ ∞ (circPlaneMap σ σ') (rimBox (5 / 2)) := by
+  change ContDiffOn ℝ ∞
+    (fun v : ℝ × ℝ => (circCornerInv false σ v.1, circCornerInv true σ' v.2))
+    (rimBox (5 / 2))
+  apply ContDiffOn.prodMk
+  · intro v hv
+    exact ((contDiffAt_circCornerInvW false σ hv.1).comp v contDiffAt_fst).contDiffWithinAt
+  · intro v hv
+    exact ((contDiffAt_circCornerInvW true σ' hv.2).comp v contDiffAt_snd).contDiffWithinAt
 
 /-- **The wide plane corner chart** `(x, y) ↦ (ψ, r)` with slacks `(x / 16, y / 16)`,
 `|x|, |y| < 5/2`. -/

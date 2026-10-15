@@ -124,7 +124,8 @@ theorem exists_standard_comparison_of_cap_window_trace
   set q := Sc.neck.scale with hqdef
   have hq : 0 < q := Sc.neck.scale_pos
   have hR : R ≤ p.modelRadius := hradius ▸ hRp
-  have hDD : D ≤ p.modelRadius := by linarith
+  have hDD : D ≤ p.modelRadius :=
+    (le_add_of_nonneg_right (show (0 : ℝ) ≤ 1 from zero_le_one)).trans (hDR.le.trans hR)
   let F := Gk.closedPrefix t hkt hts
   let G := F.restrictIncoming le_rfl F.lt le_rfl
   let L := F.endpointTerminalLimitMetric (H.stage k)
@@ -149,23 +150,20 @@ theorem exists_standard_comparison_of_cap_window_trace
       qcan < G.flow.scalar τ x' →
       |derivWithin (fun v => G.flow.scalar v x') (Iic τ) τ| ≤ C * G.flow.scalar τ x' ^ 2 :=
     fun x' τ hτ hR => hcur x' τ hτ hR
-  have htime : q * (t - H.time j.succ) ≤ Θ := by
-    have h1 : q * (t - H.time j.succ) ≤ q * (θcap * q⁻¹) :=
+  have htime : q * (t - H.time j.succ) ≤ Θ := calc
+    q * (t - H.time j.succ) ≤ q * (θcap * q⁻¹) :=
       mul_le_mul_of_nonneg_left hage hq.le
-    have h2 : q * (θcap * q⁻¹) = θcap := by field_simp
-    linarith
+    _ = θcap := by rw [mul_left_comm, mul_inv_cancel₀ hq.ne', mul_one]
+    _ ≤ Θ := hθ
   have hxz : (⟨x.val, hxD⟩ : standardCapWindow D).val = x.val := rfl
   have hanchor' : A.point j.succ le_rfl hl =
       Sc.window (TopologicalSpace.Opens.inclusion
         (show standardCapWindow D ≤ standardCapWindow p.modelRadius from fun w hv =>
           (show ‖w‖ < D + 1 from hv).trans_le (add_le_add hDD (le_refl 1)))
         ⟨x.val, hxD⟩) := hanchor
-  obtain ⟨hy, Ξ, hΞs, hΞbirth, hΞmark, hΞ, gflow, S, hS1, hS2, hS3, hS4, hS5, hS6, hS7, Q, hQ,
-      hclose⟩ :=
-    hwindow w hR (horder ▸ hmp) (haccuracy ▸ hζp) H.toHistory j.succ k hl t G L hGk
-      Sc.window Sc.window_smooth q qcan a₀ hq hqcan hbirth haq hmetric p records hHI hlow
-      hdeltas hslabs hfinal htime ⟨x.val, hxD⟩ y A hanchor'
-  exact ⟨G, L, fun _ => rfl, hreg, rfl, x₀, δ, kd, d, w, hmetric, hDD, ⟨x.val, hxD⟩, hxz, hy,
-    Ξ, hΞs, hΞbirth, hΞmark, hΞ, gflow, S, hS1, hS2, hS3, hS4, hS5, hS6, hS7, Q, hQ, hclose⟩
+  refine ⟨G, L, fun _ => rfl, hreg, rfl, x₀, δ, kd, d, w, hmetric, hDD, ⟨x.val, hxD⟩, hxz, ?_⟩
+  exact hwindow w hR (horder ▸ hmp) (haccuracy ▸ hζp) H.toHistory j.succ k hl t G L hGk
+    Sc.window Sc.window_smooth q qcan a₀ hq hqcan hbirth haq hmetric p records hHI hlow
+    hdeltas hslabs hfinal htime ⟨x.val, hxD⟩ y A hanchor'
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory

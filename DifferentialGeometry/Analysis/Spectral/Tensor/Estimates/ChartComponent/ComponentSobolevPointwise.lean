@@ -199,6 +199,21 @@ theorem fderiv_tensorTrivProj_pullback_apply_norm_sq_two_term_split
       (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b).map_add]
   exact norm_add_sq_le_two_mul_sq_add_sq _ _
 
+private lemma sq_apply_le_two_term_of_norm_sq_le
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (P : V →L[ℝ] ℝ) (v : V) (a b : ℝ)
+    (h : ‖v‖ ^ 2 ≤ 2 * a ^ 2 + 2 * b ^ 2) :
+    (P v) ^ 2 ≤ 2 * ‖P‖ ^ 2 * a ^ 2 + 2 * ‖P‖ ^ 2 * b ^ 2 := by
+  have hs : ‖P v‖ ^ 2 ≤ ‖P‖ ^ 2 * ‖v‖ ^ 2 := by
+    have hnorm := mul_self_le_mul_self (norm_nonneg (P v)) (P.le_opNorm v)
+    simpa only [← sq, mul_pow] using hnorm
+  have ht : ‖P v‖ ^ 2 ≤ ‖P‖ ^ 2 * (2 * a ^ 2 + 2 * b ^ 2) :=
+    hs.trans (mul_le_mul_of_nonneg_left h (sq_nonneg ‖P‖))
+  calc
+    (P v) ^ 2 = ‖P v‖ ^ 2 := by rw [Real.norm_eq_abs, sq_abs]
+    _ ≤ ‖P‖ ^ 2 * (2 * a ^ 2 + 2 * b ^ 2) := ht
+    _ = 2 * ‖P‖ ^ 2 * a ^ 2 + 2 * ‖P‖ ^ 2 * b ^ 2 := by ring
+
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 theorem fderiv_tensorChartComponentRaw_pullback_norm_sq_two_term_split
@@ -234,52 +249,15 @@ theorem fderiv_tensorChartComponentRaw_pullback_norm_sq_two_term_split
     chartLeviCivitaGoodSet_extChartAt_mem_interior (I := I) hb
   have hchain := tensorChartComponentRaw_partial_decomp
     (I := I) (M := M) g r s α S hb_chart hb_int Idx Jdx w
-  set P : TensorRSModel r s ℝ E →L[ℝ] ℝ :=
-    tensorChartComponentProjection (E := E) r s Idx Jdx with hP_def
-  set F : TensorRSModel r s ℝ E := fderiv ℝ
-      (tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
-      (extChartAt I α b) w with hF_def
-  have hchain' :
-      fderiv ℝ
-          (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx ∘
-            (extChartAt I α).symm)
-          (extChartAt I α b) w = P F := hchain
-  rw [hchain']
-  have habs_sq : (P F) ^ 2 = ‖P F‖ ^ 2 := by
-    rw [Real.norm_eq_abs, sq_abs]
-  rw [habs_sq]
-  have hPF_le : ‖P F‖ ≤ ‖P‖ * ‖F‖ := P.le_opNorm F
-  have hP_nn : 0 ≤ ‖P‖ := norm_nonneg _
-  have hF_nn : 0 ≤ ‖F‖ := norm_nonneg _
-  have hPF_nn : 0 ≤ ‖P F‖ := norm_nonneg _
-  have hsq_PF : ‖P F‖ ^ 2 ≤ ‖P‖ ^ 2 * ‖F‖ ^ 2 := by
-    have h := mul_self_le_mul_self hPF_nn hPF_le
-    have h_lhs : ‖P F‖ * ‖P F‖ = ‖P F‖ ^ 2 := by rw [sq]
-    have h_rhs : (‖P‖ * ‖F‖) * (‖P‖ * ‖F‖) = ‖P‖ ^ 2 * ‖F‖ ^ 2 := by ring
-    linarith [h, h_lhs.symm.le, h_lhs.le, h_rhs.symm.le, h_rhs.le]
-  have hF_split := fderiv_tensorTrivProj_pullback_apply_norm_sq_two_term_split
+  have hsplit := fderiv_tensorTrivProj_pullback_apply_norm_sq_two_term_split
     (I := I) (M := M) g r s α S X hb w hXb
-  set Tcov : ℝ := ‖(trivializationAt (TensorRSModel r s ℝ E)
-      (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
-    (chartTensorRSCovariantDerivative (I := I) r s g α
-      (fun b' => S.toSection b') X b)‖ with hTcov_def
-  set Tchr : ℝ := ‖(trivializationAt (TensorRSModel r s ℝ E)
-      (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
-    (- (∑ k : Fin r,
-        chartTensorRSInputSlotCorrection (I := I) r s g α
-          (fun b' => S.toSection b') X b k)
-      + (∑ l : Fin s,
-          chartTensorRSOutputSlotCorrection (I := I) r s g α
-            (fun b' => S.toSection b') X b l))‖ with hTchr_def
-  have hF_split' : ‖F‖ ^ 2 ≤ 2 * Tcov ^ 2 + 2 * Tchr ^ 2 := hF_split
-  have hPsq_nn : 0 ≤ ‖P‖ ^ 2 := sq_nonneg _
-  have h_mul : ‖P‖ ^ 2 * ‖F‖ ^ 2 ≤ ‖P‖ ^ 2 * (2 * Tcov ^ 2 + 2 * Tchr ^ 2) :=
-    mul_le_mul_of_nonneg_left hF_split' hPsq_nn
-  have h_chain : ‖P F‖ ^ 2 ≤ ‖P‖ ^ 2 * (2 * Tcov ^ 2 + 2 * Tchr ^ 2) :=
-    hsq_PF.trans h_mul
-  have h_rhs_eq : ‖P‖ ^ 2 * (2 * Tcov ^ 2 + 2 * Tchr ^ 2) =
-      2 * ‖P‖ ^ 2 * Tcov ^ 2 + 2 * ‖P‖ ^ 2 * Tchr ^ 2 := by ring
-  linarith [h_chain, h_rhs_eq.symm.le, h_rhs_eq.le]
+  rw [hchain]
+  exact sq_apply_le_two_term_of_norm_sq_le
+    (tensorChartComponentProjection (E := E) r s Idx Jdx)
+    (fderiv ℝ
+      (tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
+      (extChartAt I α b) w)
+    _ _ hsplit
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in

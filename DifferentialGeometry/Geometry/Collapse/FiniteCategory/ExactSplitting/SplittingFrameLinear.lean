@@ -64,21 +64,14 @@ private theorem pairing_eq_zero_of_nonnegative
   let a := B x y
   let b := B y y
   have hb : 0 ≤ b := hn y
-  have hd : b + 1 ≠ 0 := by positivity
-  have ht := hn (x - (a / (b + 1)) • y)
-  have he : B (x - (a / (b + 1)) • y) (x - (a / (b + 1)) • y) =
-      -2 * a ^ 2 / (b + 1) + a ^ 2 * b / (b + 1) ^ 2 := by
+  have ht := hn ((b + 1) • x - a • y)
+  have he : B ((b + 1) • x - a • y) ((b + 1) • x - a • y) =
+      -(b + 2) * a ^ 2 := by
     simp only [map_sub, map_smul, sub_apply, smul_apply, smul_eq_mul, hx, hs y x]
-    change 0 - a / (b + 1) * a - a / (b + 1) * (a - a / (b + 1) * b) = _
-    field_simp [hd]
+    change (b + 1) * ((b + 1) * 0 - a * a) -
+      a * ((b + 1) * a - a * b) = _
     ring
   rw [he] at ht
-  have hm := mul_nonneg ht (sq_nonneg (b + 1))
-  have hc : (-2 * a ^ 2 / (b + 1) + a ^ 2 * b / (b + 1) ^ 2) * (b + 1) ^ 2 =
-      -(b + 2) * a ^ 2 := by
-    field_simp
-    ring
-  rw [hc] at hm
   have ha : a ^ 2 = 0 := by
     by_contra hne
     have hpos : 0 < a ^ 2 := lt_of_le_of_ne (sq_nonneg a) (Ne.symm hne)
@@ -101,31 +94,30 @@ private theorem frame_eq_unit_lift [NeZero (Module.finrank ℝ E)]
     ((ContinuousLinearMap.compL ℝ E F ℝ).flip D).comp
       ((innerSL ℝ : F →L[ℝ] F →L[ℝ] ℝ).comp D)
   let B : E →L[ℝ] E →L[ℝ] ℝ := G - P
+  have hB (v z : E) : B v z = G v z - inner ℝ (D v) (D z) := rfl
   have hs : ∀ v z : E, B v z = B z v := by
     intro v z
-    change G v z - inner ℝ (D v) (D z) = G z v - inner ℝ (D z) (D v)
-    rw [real_inner_comm]
+    rw [hB, hB, real_inner_comm]
     exact congrArg (fun a => a - inner ℝ (D z) (D v)) (g.symm x v z)
   have hn : ∀ v : E, 0 ≤ B v v := by
     intro v
     have hle := norm_mvfderiv_splitting_fst_le g hr hnorm e x v
     have hsq := mul_self_le_mul_self (norm_nonneg _) hle
     rw [Real.mul_self_sqrt (g.inner_self_nonneg' x v)] at hsq
-    change 0 ≤ G v v - inner ℝ (D v) (D v)
-    rw [real_inner_self_eq_norm_sq]
+    rw [hB, real_inner_self_eq_norm_sq]
     change ‖D v‖ * ‖D v‖ ≤ G v v at hsq
-    nlinarith only [hsq]
+    rw [pow_two]
+    exact sub_nonneg.mpr hsq
   have hw0 : B w w = 0 := by
-    change g.inner x w w - inner ℝ (mvfderiv I (fun y => (e y).fst) x w)
-      (mvfderiv I (fun y => (e y).fst) x w) = 0
-    rw [hw, hD, real_inner_self_eq_norm_sq, hu]
+    change G w w = 1 at hw
+    change D w = u at hD
+    rw [hB, hw, hD, real_inner_self_eq_norm_sq, hu]
     norm_num
   have hp : ∀ v : E, g.inner x w v = inner ℝ u (D v) := by
     intro v
     have h := pairing_eq_zero_of_nonnegative hs hn hw0 v
-    change G w v - inner ℝ (D w) (D v) = 0 at h
     change D w = u at hD
-    rw [hD] at h
+    rw [hB, hD] at h
     exact sub_eq_zero.mp h
   refine ⟨w, hw, hD, ?_⟩
   apply (frameMetricCoercive g x).bilin_injective

@@ -74,8 +74,11 @@ theorem exists_poleEndpoint_cylindrical_shrinker_limit_of_not_round
           (∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData Psi i) ∧
           (∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric) := by
   obtain ⟨b, hb, hbmem, q, N, hsigma, P, phi, Phi, R, bf, hsrc, htgt, co,
-      hphi, hRP, hR, hconn, hcomplete, hsolution, hf, hscalar, hcomparison, hback,
-      Psi, hPsi, C, hC, href⟩ := exists_poleEndpoint_shrinker_limit F hF p tau htau hescape
+      hphi, hRP, hR, hconn, hcomplete, hsolution, hf, htail⟩ :=
+    exists_poleEndpoint_shrinker_limit F hF p tau htau hescape
+  refine ⟨b, hb, hbmem, q, N, hsigma, P, phi, Phi, R, bf, hsrc, htgt, co,
+    hphi, hRP, hR, hconn, hcomplete, hsolution, ?_, htail⟩
+  obtain ⟨hscalar, hcomparison, hback, Psi, hPsi, C, hC, href⟩ := htail
   obtain ⟨f, hsol, hnormal, hmass, hmasslt⟩ := hf
   let Q : PointedRiemannianManifold.{u, 0, 0} I3 := { P with metric := co.gInf 0 }
   have hindex : StrictMono (fun i => phi (co.φ i) + N) :=
@@ -94,10 +97,7 @@ theorem exists_poleEndpoint_cylindrical_shrinker_limit_of_not_round
   have hmodels := noncompactShrinkerIsometryModels_of_noncompact_of_nonflat_three_shrinker
     Q (by simp [ThreeSpace]) (hcomplete 0 le_rfl) hconn hnonflat hnco f hsol hnormal
       (not_compactSpace_iff.mpr hnoncompact)
-  exact ⟨b, hb, hbmem, q, N, hsigma, P, phi, Phi, R, bf, hsrc, htgt, co,
-    hphi, hRP, hR, hconn, hcomplete, hsolution,
-    ⟨f, hsol, hnormal, hmass, hmasslt, hnoncompact, hmodels⟩, hscalar, hcomparison, hback,
-    Psi, hPsi, C, hC, href⟩
+  exact ⟨f, hsol, hnormal, hmass, hmasslt, hnoncompact, hmodels⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
 

@@ -1432,140 +1432,63 @@ theorem eigenvectorChartCrossRightDivergence_memWkp
   unfold eigenvectorChartCrossRightDivergence
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
+  have hp : (1 : ℝ≥0∞) ≤ 2 := by norm_num
+  have hK_compact := chartPouKernel_isCompact (I := I) (M := M) α
+  have hK_in := chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α
+  have h_sum : ∀ (F : Fin (Module.finrank ℝ E) →
+      TensorCompIdx (E := E) r s → TensorCompIdx (E := E) r s → EuclN → ℝ),
+      (∀ l P Q, MemWkp (d := Module.finrank ℝ E) K 2 (F l P Q) Ω) →
+      MemWkp (d := Module.finrank ℝ E) K 2
+        (fun y => ∑ l, ∑ P, ∑ Q, F l P Q y) Ω := by
+    intro F hF
+    exact memWkp_finsetSum (d := Module.finrank ℝ E) hp hΩ_open
+      (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
+      (fun l y => ∑ P, ∑ Q, F l P Q y)
+      (fun l _ => memWkp_finsetSum (d := Module.finrank ℝ E) hp hΩ_open
+        (Finset.univ : Finset (TensorCompIdx (E := E) r s))
+        (fun P y => ∑ Q, F l P Q y)
+        (fun P _ => memWkp_finsetSum (d := Module.finrank ℝ E) hp hΩ_open
+          (Finset.univ : Finset (TensorCompIdx (E := E) r s))
+          (fun Q => F l P Q) (fun Q _ => hF l P Q)))
+  have h_mul : ∀ {coef factor : EuclN → ℝ},
+      ContDiffOn ℝ (⊤ : ℕ∞) coef Ω →
+      (∀ y, y ∉ chartPouKernel (I := I) (M := M) α → coef y = 0) →
+      MemWkp (d := Module.finrank ℝ E) K 2 factor Ω →
+      MemWkp (d := Module.finrank ℝ E) K 2
+        (fun y => Set.indicator (chartPouKernel (I := I) (M := M) α) coef y *
+          factor y) Ω := by
+    intro coef factor hcoef hzero hfactor
+    have h_indic : Set.indicator (chartPouKernel (I := I) (M := M) α) coef =
+        coef := by
+      funext y
+      by_cases hyK : y ∈ chartPouKernel (I := I) (M := M) α
+      · exact Set.indicator_of_mem hyK coef
+      · rw [Set.indicator_of_notMem hyK, hzero y hyK]
+    rw [h_indic]
+    exact memWkp_offKernelSmoothCoef_mul (I := I) (M := M) α K
+      hK_compact hK_in hcoef hzero hfactor
   have h_div : MemWkp (d := Module.finrank ℝ E) K 2
       (crossRightGradCoeffDivLimit (I := I) (M := M)
         g r s i α P₀) Ω := by
     unfold crossRightGradCoeffDivLimit
-    refine MemWkp.add (d := Module.finrank ℝ E) (by norm_num) hΩ_open ?_ ?_
-    · have h_leaf : ∀ (l : Fin (Module.finrank ℝ E))
-          (P Q : TensorCompIdx (E := E) r s),
-          MemWkp (d := Module.finrank ℝ E) K 2
-            (fun y => Set.indicator (chartPouKernel (I := I) (M := M) α)
-                (euclidPartial (E := E) l
-                  (crossRightDivFactor (I := I) (M := M)
-                    g r s α P₀ l P Q)) y *
-              ((crossRightLimitComponent (I := I) (M := M)
-                g r s i α P :
-                Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
-            Ω := by
-        intro l P Q
-        have h_indic : (fun y => Set.indicator (chartPouKernel (I := I) (M := M) α)
-              (euclidPartial (E := E) l
-                (crossRightDivFactor (I := I) (M := M) g r s α P₀ l P Q)) y *
-            ((crossRightLimitComponent (I := I) (M := M)
-              g r s i α P :
-              Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) =
-            (fun y => euclidPartial (E := E) l
-                (crossRightDivFactor (I := I) (M := M) g r s α P₀ l P Q) y *
-              ((crossRightLimitComponent (I := I) (M := M)
-                g r s i α P :
-                Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) := by
-          funext y
-          by_cases hyK : y ∈ chartPouKernel (I := I) (M := M) α
-          · rw [Set.indicator_of_mem hyK]
-          · rw [Set.indicator_of_notMem hyK,
-              euclidPartial_crossRightDivFactor_eq_zero_off_chartPouKernel
-                (I := I) (M := M) g r s α P₀ l P Q hyK]
-        rw [h_indic]
-        exact memWkp_offKernelSmoothCoef_mul (I := I) (M := M) α K
-          (chartPouKernel_isCompact (I := I) (M := M) α)
-          (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)
-          (euclidPartial_crossRightDivFactor_contDiffOn (I := I) (M := M)
-            g r s α P₀ l P Q)
-          (fun y hy => euclidPartial_crossRightDivFactor_eq_zero_off_chartPouKernel
-            (I := I) (M := M) g r s α P₀ l P Q hy)
-          (crossRightLimitComponent_memWkp (I := I) (M := M)
-            g r s i α P K h_pou)
-      exact memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num) hΩ_open
-        (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
-        (fun l y => ∑ P : TensorCompIdx (E := E) r s,
-          ∑ Q : TensorCompIdx (E := E) r s,
-            Set.indicator (chartPouKernel (I := I) (M := M) α)
-                (euclidPartial (E := E) l
-                  (crossRightDivFactor (I := I) (M := M)
-                    g r s α P₀ l P Q)) y *
-              ((crossRightLimitComponent (I := I) (M := M)
-                g r s i α P :
-                Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
-        (fun l _ => memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num)
-          hΩ_open (Finset.univ : Finset (TensorCompIdx (E := E) r s))
-          (fun P y => ∑ Q : TensorCompIdx (E := E) r s,
-            Set.indicator (chartPouKernel (I := I) (M := M) α)
-                (euclidPartial (E := E) l
-                  (crossRightDivFactor (I := I) (M := M)
-                    g r s α P₀ l P Q)) y *
-              ((crossRightLimitComponent (I := I) (M := M)
-                g r s i α P :
-                Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
-          (fun P _ => memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num)
-            hΩ_open (Finset.univ : Finset (TensorCompIdx (E := E) r s))
-            (fun Q y => Set.indicator (chartPouKernel (I := I) (M := M) α)
-                (euclidPartial (E := E) l
-                  (crossRightDivFactor (I := I) (M := M)
-                    g r s α P₀ l P Q)) y *
-              ((crossRightLimitComponent (I := I) (M := M)
-                g r s i α P :
-                Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
-            (fun Q _ => h_leaf l P Q)))
-    · have h_leaf : ∀ (l : Fin (Module.finrank ℝ E))
-          (P Q : TensorCompIdx (E := E) r s),
-          MemWkp (d := Module.finrank ℝ E) K 2
-            (fun y => Set.indicator (chartPouKernel (I := I) (M := M) α)
-                (crossRightDivFactor (I := I) (M := M) g r s α P₀ l P Q) y *
-              ((cutoffPartialLpLimit (I := I) (M := M)
-                g r s i α P l :
-                Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
-            Ω := by
-        intro l P Q
-        have h_indic : (fun y => Set.indicator (chartPouKernel (I := I) (M := M) α)
-              (crossRightDivFactor (I := I) (M := M) g r s α P₀ l P Q) y *
-            ((cutoffPartialLpLimit (I := I) (M := M)
-              g r s i α P l :
-              Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) =
-            (fun y => crossRightDivFactor (I := I) (M := M) g r s α P₀ l P Q y *
-              ((cutoffPartialLpLimit (I := I) (M := M)
-                g r s i α P l :
-                Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) := by
-          funext y
-          by_cases hyK : y ∈ chartPouKernel (I := I) (M := M) α
-          · rw [Set.indicator_of_mem hyK]
-          · rw [Set.indicator_of_notMem hyK,
-              crossRightDivFactor_eq_zero_off_chartPouKernel
-                (I := I) (M := M) g r s α P₀ l P Q hyK]
-        rw [h_indic]
-        exact memWkp_offKernelSmoothCoef_mul (I := I) (M := M) α K
-          (chartPouKernel_isCompact (I := I) (M := M) α)
-          (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)
-          (crossRightDivFactor_contDiffOn (I := I) (M := M) g r s α P₀ l P Q)
-          (fun y hy => crossRightDivFactor_eq_zero_off_chartPouKernel
-            (I := I) (M := M) g r s α P₀ l P Q hy)
-          (cutoffPartialLpLimit_memWkp (I := I) (M := M)
-            g r s i α P l K h_pou)
-      exact memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num) hΩ_open
-        (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
-        (fun l y => ∑ P : TensorCompIdx (E := E) r s,
-          ∑ Q : TensorCompIdx (E := E) r s,
-            Set.indicator (chartPouKernel (I := I) (M := M) α)
-                (crossRightDivFactor (I := I) (M := M) g r s α P₀ l P Q) y *
-              ((cutoffPartialLpLimit (I := I) (M := M)
-                g r s i α P l :
-                Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
-        (fun l _ => memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num)
-          hΩ_open (Finset.univ : Finset (TensorCompIdx (E := E) r s))
-          (fun P y => ∑ Q : TensorCompIdx (E := E) r s,
-            Set.indicator (chartPouKernel (I := I) (M := M) α)
-                (crossRightDivFactor (I := I) (M := M) g r s α P₀ l P Q) y *
-              ((cutoffPartialLpLimit (I := I) (M := M)
-                g r s i α P l :
-                Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
-          (fun P _ => memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num)
-            hΩ_open (Finset.univ : Finset (TensorCompIdx (E := E) r s))
-            (fun Q y => Set.indicator (chartPouKernel (I := I) (M := M) α)
-                (crossRightDivFactor (I := I) (M := M) g r s α P₀ l P Q) y *
-              ((cutoffPartialLpLimit (I := I) (M := M)
-                g r s i α P l :
-                Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
-            (fun Q _ => h_leaf l P Q)))
+    refine MemWkp.add (d := Module.finrank ℝ E) hp hΩ_open ?_ ?_
+    · refine h_sum _ ?_
+      intro l P Q
+      exact h_mul
+        (euclidPartial_crossRightDivFactor_contDiffOn (I := I) (M := M)
+          g r s α P₀ l P Q)
+        (fun y hy => euclidPartial_crossRightDivFactor_eq_zero_off_chartPouKernel
+          (I := I) (M := M) g r s α P₀ l P Q hy)
+        (crossRightLimitComponent_memWkp (I := I) (M := M)
+          g r s i α P K h_pou)
+    · refine h_sum _ ?_
+      intro l P Q
+      exact h_mul
+        (crossRightDivFactor_contDiffOn (I := I) (M := M) g r s α P₀ l P Q)
+        (fun y hy => crossRightDivFactor_eq_zero_off_chartPouKernel
+          (I := I) (M := M) g r s α P₀ l P Q hy)
+        (cutoffPartialLpLimit_memWkp (I := I) (M := M)
+          g r s i α P l K h_pou)
   have h_div_ae_zero : ∀ᵐ y ∂(chartLebesgueMeasure (I := I) (M := M) α),
       y ∉ chartPouKernel (I := I) (M := M) α →
         crossRightGradCoeffDivLimit (I := I) (M := M)
@@ -1574,8 +1497,7 @@ theorem eigenvectorChartCrossRightDivergence_memWkp
       crossRightGradCoeffDivLimit_eq_zero_off_chartPouKernel
         (I := I) (M := M) g r s i α P₀ hy_imp)
   exact memWkp_smoothCoef_mul_aeZeroFactor (I := I) (M := M) α K
-    (chartPouKernel_isCompact (I := I) (M := M) α)
-    (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)
+    hK_compact hK_in
     (one_div_densityOnEuclid_contDiffOn (I := I) (M := M) g α)
     h_div h_div_ae_zero
 

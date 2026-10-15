@@ -138,6 +138,25 @@ theorem mem_Ico_extendHorizon_of_mem_stageDomain {T' : ℝ} (hT' : H.horizon < T
     simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] at hT
     exact hT
 
+private theorem exists_closedSlab_extension_past_right_endpoint
+    {P : OrientedThreeStage.{u}} {a b : ℝ} (S : P.ClosedSlab a b) :
+    ∃ (T' : ℝ) (_ : b < T') (G : P.ClosedSlab a T'),
+      ∀ τ ≤ b, G.flow.base.metric τ = S.flow.base.metric τ := by
+  obtain ⟨d, hbd, S', hS', heq, hjoint⟩ :=
+    exists_isSolutionOn_extension_past_right_endpoint S.lt S.flow S.equation
+      S.smoothUpTo.jointContMDiffOn
+  obtain ⟨T', h1, h2⟩ := exists_between hbd
+  have ha : a < T' := S.lt.trans h1
+  let G : P.ClosedSlab a T' :=
+    ⟨ha, S'.timeRestrict (Geometry.Curvature.RealTimeInterval.closed _ T' ha.le),
+      isSolutionOn_timeRestrict hS' (fun _ ht => ⟨ht.1, ht.2.trans h2.le⟩)
+        (fun _ ht => ⟨ht.1, ht.2.trans h2⟩),
+      OrientedThreeStage.MetricSmoothUpTo.of_contMDiffOn_Ico _ S'.base.metric ha h2
+        (hjoint.mono (prod_mono Ico_subset_Icc_self subset_rfl))⟩
+  refine ⟨T', h1, G, fun τ hτ => ?_⟩
+  change S'.base.metric τ = _
+  exact heq τ hτ
+
 theorem exists_extendHorizon_gt :
     ∃ (T' : ℝ) (_ : H.horizon < T')
       (G : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T')
@@ -147,28 +166,16 @@ theorem exists_extendHorizon_gt :
         G.flow.base.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ := by
   by_cases hlt : H.time (Fin.last H.eventCount) < H.horizon
   · let S := H.finalSlab hlt
-    obtain ⟨d, hbd, S', hS', heq, hjoint⟩ :=
-      exists_isSolutionOn_extension_past_right_endpoint S.lt S.flow S.equation
-        S.smoothUpTo.jointContMDiffOn
-    obtain ⟨T', h1, h2⟩ := exists_between hbd
-    have ha : H.time (Fin.last H.eventCount) < T' := hlt.trans h1
-    let G : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T' :=
-      ⟨ha, S'.timeRestrict (Geometry.Curvature.RealTimeInterval.closed _ T' ha.le),
-        isSolutionOn_timeRestrict hS' (fun _ ht => ⟨ht.1, ht.2.trans h2.le⟩)
-          (fun _ ht => ⟨ht.1, ht.2.trans h2⟩),
-        OrientedThreeStage.MetricSmoothUpTo.of_contMDiffOn_Ico _ S'.base.metric ha h2
-          (hjoint.mono (prod_mono Ico_subset_Icc_self subset_rfl))⟩
+    obtain ⟨T', h1, G, heq⟩ := exists_closedSlab_extension_past_right_endpoint S
     have hmet : ∀ τ ∈ H.toHistory.stageDomain (Fin.last H.eventCount),
         H.toHistory.stageMetric (Fin.last H.eventCount) τ = S.flow.base.metric τ := by
       intro τ _
       simp only [ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left hlt]
       rfl
     refine ⟨T', h1, G, ?_, ?_⟩
-    · change S'.base.metric _ = _
-      rw [heq _ hlt.le]
+    · rw [heq _ hlt.le]
       exact H.final_initial hlt
     · intro τ hτ
-      change S'.base.metric τ = _
       rw [hmet τ hτ]
       simp only [ObservedHistory.stageDomain, Fin.lastCases_last, mem_Icc] at hτ
       exact heq τ hτ.2

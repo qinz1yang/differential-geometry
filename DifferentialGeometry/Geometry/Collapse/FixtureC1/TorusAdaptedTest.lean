@@ -110,9 +110,11 @@ theorem torTest_FXC1 (j : Tor_FXC1 Λ) {γ : ℝ} (hγ : 0 < γ) :
     rw [h2, ← h1', real_inner_self_eq_norm_sq] at hw
     have hw' : R⁻¹ ^ 2 * ‖v‖ ^ 2 = 1 := hw
     have h3 : ‖v‖ ^ 2 = R ^ 2 := by
-      have : R ^ 2 * (R⁻¹ ^ 2 * ‖v‖ ^ 2) = R ^ 2 * 1 := by rw [hw']
-      field_simp at this
-      linarith
+      calc
+        ‖v‖ ^ 2 = (R * R⁻¹) ^ 2 * ‖v‖ ^ 2 := by
+          rw [mul_inv_cancel₀ (ne_of_gt hR), one_pow, one_mul]
+        _ = R ^ 2 * (R⁻¹ ^ 2 * ‖v‖ ^ 2) := by rw [mul_pow, mul_assoc]
+        _ = R ^ 2 := by rw [hw', mul_one]
     exact (sq_eq_sq₀ (norm_nonneg _) hR.le).mp h3
   -- the projected line is the intrinsic geodesic
   have hΓ : IsGeodesic (I := 𝓘(ℝ, E3)) (scaleMetric 1 one_pos gR)
@@ -163,8 +165,11 @@ theorem torTest_FXC1 (j : Tor_FXC1 Λ) {γ : ℝ} (hγ : 0 < γ) :
   have hDlt : dist (torPi_FXC1 Λ xt) z < 2010200 := by
     have h1 : dist (torPi_FXC1 Λ xt) j < 200 := mem_ball.mp hx
     have h2 : dist z j < 201 * 10000 := mem_ball.mp hz
-    have h3 := dist_triangle_right (torPi_FXC1 Λ xt) z j
-    linarith
+    calc
+      dist (torPi_FXC1 Λ xt) z ≤ dist (torPi_FXC1 Λ xt) j + dist z j :=
+        dist_triangle_right (torPi_FXC1 Λ xt) z j
+      _ < 200 + (201 * 10000) := add_lt_add h1 h2
+      _ = 2010200 := by norm_num
   obtain ⟨D, hdD⟩ : ∃ D, D = dist (torPi_FXC1 Λ xt) z := ⟨_, rfl⟩
   rw [← hdD] at hDnn hDlt hxz hgeo' ⊢
   have key := torEta_line_FXC1 Λ hR hβ2 hβ2s hLp j xt v hDnn hxt hnorm hDlt
@@ -173,7 +178,9 @@ theorem torTest_FXC1 (j : Tor_FXC1 Λ) {γ : ℝ} (hγ : 0 < γ) :
   rw [← hgeo', key]
   have hmv : mvfderiv (I := 𝓘(ℝ, E3)) (torEta_FXC1 Λ R j) (torPi_FXC1 Λ xt) w =
       R⁻¹ • planeL_FXC1 v := hmf
-  rw [hmv, smul_smul, inv_mul_cancel₀ (by linarith), one_smul, sub_self, norm_zero]
+  rw [hmv, smul_smul,
+    inv_mul_cancel₀ (ne_of_gt (lt_trans (by norm_num : (0 : ℝ) < 201) hxz)),
+    one_smul, sub_self, norm_zero]
   exact hγ
 
 end Test

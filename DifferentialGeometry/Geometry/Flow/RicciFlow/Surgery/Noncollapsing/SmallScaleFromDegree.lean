@@ -482,8 +482,8 @@ theorem smallScaleNoncollapsingThroughSurgery_of_historyDegreeBound
   set c : ℝ := 1 / (4 * L) with hcdef
   have hc : 0 < c := by positivity
   have hLc : L * c = 1 / 4 := by
-    rw [hcdef]
-    field_simp
+    rw [hcdef, ← mul_div_assoc, mul_one, mul_comm (4 : ℝ) L, div_mul_eq_div_div,
+      div_self (ne_of_gt (lt_of_lt_of_le zero_lt_one hL1))]
   have hc4 : c ≤ 1 / 4 := by
     calc c = 1 * c := (one_mul c).symm
       _ ≤ L * c := mul_le_mul_of_nonneg_right hL1 hc.le
@@ -498,15 +498,13 @@ theorem smallScaleNoncollapsingThroughSurgery_of_historyDegreeBound
       mul_le_mul_of_nonneg_right
         (by linarith only [hLdef, hCg, sq_nonneg (1 + phi 1 + phi 0)]) (sq_nonneg c)
     have h2 : L * c ^ 2 = c / 4 := by
-      rw [show L * c ^ 2 = L * c * c by ring, hLc]
-      ring
+      rw [pow_two, ← mul_assoc, hLc, div_mul_eq_mul_div, one_mul]
     linarith only [h1, h2, hc4]
   have hcpinch : 3072 * (1 + phi 1 + phi 0) ^ 2 * c ^ 4 ≤ 1 := by
     have h1 : 3072 * (1 + phi 1 + phi 0) ^ 2 * c ^ 4 ≤ L * c ^ 4 :=
       mul_le_mul_of_nonneg_right (by linarith only [hLdef, hCg, hCt]) (by positivity)
     have h2 : L * c ^ 4 = c ^ 3 / 4 := by
-      rw [show L * c ^ 4 = L * c * c ^ 3 by ring, hLc]
-      ring
+      rw [pow_succ', ← mul_assoc, hLc, div_mul_eq_mul_div, one_mul]
     have h3 : c ^ 3 ≤ 1 := pow_le_one₀ hc.le (by linarith only [hc4])
     linarith only [h1, h2, h3]
   have hκpos : 0 < min (min (cBG * κ₁) κW) κ₀ := lt_min (lt_min (mul_pos hcBG hκ₁) hκW) hκ₀
@@ -522,7 +520,7 @@ theorem smallScaleNoncollapsingThroughSurgery_of_historyDegreeBound
   have hcη : c ^ 2 / M ≤ η := by
     rw [div_le_iff₀ hMpos]
     have h := le_max_right (max qs (1 / 4)) (c ^ 2 / η)
-    calc c ^ 2 = c ^ 2 / η * η := by field_simp
+    calc c ^ 2 = c ^ 2 / η * η := (div_mul_cancel₀ _ (ne_of_gt hη)).symm
       _ ≤ M * η := mul_le_mul_of_nonneg_right h hη.le
       _ = η * M := mul_comm _ _
   set r₀ : ℝ := min (min ε (c / Real.sqrt M)) 1 with hr₀def

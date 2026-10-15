@@ -115,18 +115,11 @@ theorem ancient_fixed_universal_cover_product_of_null_plane_of_nullPlaneSplittin
               (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Phi (y, s) (v, a))
               (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Phi (y, s) (w, c)) =
             (G.S.family.metric t).inner y v w + a * c := by
-  obtain ⟨G, hG⟩ :=
-    hsplit t₀ ht₀ hdim hcomplete hcurvature hbounded hnotFlat x₀ v₀ w₀ hplane hnull
-  let _ : TopologicalSpace G.M := G.topology
-  let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) G.M := G.charted
-  let _ : IsManifold (𝓡 2) ∞ G.M := G.smooth
-  let _ : IsManifold (𝓡 2) 1 G.M :=
-    IsManifold.of_le (I := 𝓡 2) (M := G.M) (n := ∞) (by decide)
-  let _ : T2Space G.M := G.t2
-  let _ : SigmaCompactSpace G.M := G.sigmaCompact
-  obtain ⟨Phi, hscalarG, hscalar0, hprod⟩ := hG
-  exact ancient_fixed_universal_cover_product_of_negative_time_metric_product
-    (I := I) F G Phi hconnected hcomplete hscalarG hscalar0 hprod
+  exact (hsplit t₀ ht₀ hdim hcomplete hcurvature hbounded hnotFlat
+    x₀ v₀ w₀ hplane hnull).elim fun G hG =>
+      hG.elim fun Phi h =>
+        ancient_fixed_universal_cover_product_of_negative_time_metric_product
+          (I := I) F G Phi hconnected hcomplete h.1 h.2.1 h.2.2
 
 omit [I.Boundaryless] in
 theorem nullPlane_curvatureOperatorImageAt_finrank_cone_membership

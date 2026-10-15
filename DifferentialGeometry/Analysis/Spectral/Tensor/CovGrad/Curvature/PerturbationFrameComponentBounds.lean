@@ -252,59 +252,61 @@ theorem exists_riemannBiContrFib_perturbed_frameComponentSlice_sq_le_of_jetEnvel
   set m : ℝ := max δ₀ 0 with hm_def
   have hm0 : 0 ≤ m := le_max_right _ _
   have hm1 : m < 1 := max_lt hδ₀ (by norm_num)
-  have hmpos : 0 < 1 - m := by linarith
+  have hmpos : 0 < 1 - m := sub_pos.mpr hm1
   have hm_inv_nn : (0 : ℝ) ≤ (1 - m)⁻¹ := inv_nonneg.mpr (le_of_lt hmpos)
   set N : ℝ := (Module.finrank ℝ E : ℝ) with hN_def
   have hN1 : (1 : ℝ) ≤ N := by
     have : 1 ≤ Module.finrank ℝ E := Nat.one_le_iff_ne_zero.mpr (NeZero.ne _)
     rw [hN_def]; exact_mod_cast this
-  have hN0 : (0 : ℝ) ≤ N := by linarith
+  have hN0 : (0 : ℝ) ≤ N := le_trans zero_le_one hN1
   set Ccomp : ℝ := 2 * N ^ 2 * ((1 + m) ^ 2 * C0 * (1 - m)⁻¹) * (1 - m)⁻¹ with hCcomp_def
-  have h1m_nn : (0 : ℝ) ≤ 1 + m := by linarith
+  have h1m_nn : (0 : ℝ) ≤ 1 + m := add_nonneg zero_le_one hm0
   have hCcomp_nn : 0 ≤ Ccomp := by
     rw [hCcomp_def]
     have hpre : 0 ≤ (1 + m) ^ 2 * C0 * (1 - m)⁻¹ :=
-      mul_nonneg (mul_nonneg (by positivity) hC0_nn) hm_inv_nn
+      mul_nonneg (mul_nonneg (sq_nonneg _) hC0_nn) hm_inv_nn
     have h2N : 0 ≤ 2 * N ^ 2 := by positivity
     exact mul_nonneg (mul_nonneg h2N hpre) hm_inv_nn
   refine ⟨N * Ccomp, mul_nonneg hN0 hCcomp_nn, ?_⟩
   intro g₁ P δ hδ_le hδ htie x henv e horth K
+  let frame : Fin (Module.finrank ℝ E) → TangentSpace I x :=
+    fun a => smoothOrthoFrame (I := I) g₁ x a x
   have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le hm1
-  have hδ_inv_nn : (0 : ℝ) ≤ (1 - δ)⁻¹ := inv_nonneg.mpr (by linarith)
+  have hδ_inv_nn : (0 : ℝ) ≤ (1 - δ)⁻¹ := inv_nonneg.mpr (le_of_lt (sub_pos.mpr hδ_lt))
   have hg1δ : ∀ v : TangentSpace I x, g₁.inner x v v ≤ (1 + δ) * g₀.inner x v v := by
     intro v
     have h := gInner_self_le_of_gFibreOpBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ P) hδ x v
     rw [← htie x v v] at h; exact h
   have hframe_g0 : ∀ a : Fin (Module.finrank ℝ E),
-      g₀.inner x (smoothOrthoFrame (I := I) g₁ x a x)
-        (smoothOrthoFrame (I := I) g₁ x a x) ≤ (1 - δ)⁻¹ := by
+      g₀.inner x (frame a)
+        (frame a) ≤ (1 - δ)⁻¹ := by
     intro a
     refine gZeroInner_self_le_neumann_of_g1_unit (I := I) (M := M) g₀ g₁ P hδ_lt hδ htie x _ ?_
-    rw [show g₁.inner x (smoothOrthoFrame (I := I) g₁ x a x)
-          (smoothOrthoFrame (I := I) g₁ x a x)
+    rw [show g₁.inner x (frame a)
+          (frame a)
         = if a = a then (1 : ℝ) else 0 from
       smoothOrthoFrame_orthonormal_at_center (I := I) g₁ x a a]
     simp
   have hgterm : ∀ (a b : Fin (Module.finrank ℝ E)),
-      |g₀.inner x (e (K 0)) (smoothOrthoFrame (I := I) g₁ x a x)
-          * g₀.inner x (e (K 1)) (smoothOrthoFrame (I := I) g₁ x b x)|
+      |g₀.inner x (e (K 0)) (frame a)
+          * g₀.inner x (e (K 1)) (frame b)|
         ≤ (1 - m)⁻¹ := by
     intro a b
     have hinv_le : (1 - δ)⁻¹ ≤ (1 - m)⁻¹ :=
-      inv_le_inv_of_le_of_pos hmpos (by linarith)
+      inv_le_inv_of_le_of_pos hmpos (sub_le_sub_left hδ_le 1)
     have hinv_nn : (0 : ℝ) ≤ (1 - δ)⁻¹ := hδ_inv_nn
     have hsqrt_le : Real.sqrt ((1 - δ)⁻¹) ≤ Real.sqrt ((1 - m)⁻¹) :=
       Real.sqrt_le_sqrt hinv_le
     have hA := g_inner_off_frame_le (I := I) (M := M) g₀ x e horth (K 0)
-      (smoothOrthoFrame (I := I) g₁ x a x) (hframe_g0 a)
+      (frame a) (hframe_g0 a)
     have hB := g_inner_off_frame_le (I := I) (M := M) g₀ x e horth (K 1)
-      (smoothOrthoFrame (I := I) g₁ x b x) (hframe_g0 b)
+      (frame b) (hframe_g0 b)
     have hsqrt_inv_m : Real.sqrt ((1 - m)⁻¹) * Real.sqrt ((1 - m)⁻¹) = (1 - m)⁻¹ := by
       rw [← Real.sqrt_mul (by positivity), Real.sqrt_mul_self (by positivity)]
     rw [abs_mul]
-    calc |g₀.inner x (e (K 0)) (smoothOrthoFrame (I := I) g₁ x a x)|
-          * |g₀.inner x (e (K 1)) (smoothOrthoFrame (I := I) g₁ x b x)|
+    calc |g₀.inner x (e (K 0)) (frame a)|
+          * |g₀.inner x (e (K 1)) (frame b)|
         ≤ Real.sqrt ((1 - m)⁻¹) * Real.sqrt ((1 - m)⁻¹) :=
           mul_le_mul (le_trans hA hsqrt_le) (le_trans hB hsqrt_le) (abs_nonneg _)
             (Real.sqrt_nonneg _)
@@ -313,36 +315,36 @@ theorem exists_riemannBiContrFib_perturbed_frameComponentSlice_sq_le_of_jetEnvel
       (a b : Fin (Module.finrank ℝ E)),
       |g₁.inner x
           (riemannOp (cov := LeviCivita (I := I) g₁) x (e (J 0))
-            (smoothOrthoFrame (I := I) g₁ x a x)
-            (smoothOrthoFrame (I := I) g₁ x b x))
+            (frame a)
+            (frame b))
           (e (J 1))|
         ≤ (1 + m) ^ 2 * C0 * (1 - m)⁻¹ := by
     intro J a b
     set R := riemannOp (cov := LeviCivita (I := I) g₁) x (e (J 0))
-      (smoothOrthoFrame (I := I) g₁ x a x) (smoothOrthoFrame (I := I) g₁ x b x) with hR
+      (frame a) (frame b) with hR
     have hCS := abs_metric_inner_le_sqrt_metric_quadratic (I := I) (M := M) g₁ x R (e (J 1))
     have hg0RR : g₀.inner x R R ≤ C0 ^ 2 * (1 - δ)⁻¹ * (1 - δ)⁻¹ := by
       have hR2 := hC0 g₁ P hδ_le hδ htie x henv (e (J 0))
-        (smoothOrthoFrame (I := I) g₁ x a x) (smoothOrthoFrame (I := I) g₁ x b x)
+        (frame a) (frame b)
       have hJ0 : g₀.inner x (e (J 0)) (e (J 0)) = 1 := by rw [horth (J 0) (J 0)]; simp
       have hfa := hframe_g0 a
       have hfb := hframe_g0 b
       have hC0sq_nn : 0 ≤ C0 ^ 2 := sq_nonneg _
-      have hfa_nn : 0 ≤ g₀.inner x (smoothOrthoFrame (I := I) g₁ x a x)
-          (smoothOrthoFrame (I := I) g₁ x a x) :=
+      have hfa_nn : 0 ≤ g₀.inner x (frame a)
+          (frame a) :=
         metric_inner_self_nonneg (I := I) (M := M) g₀ x _
-      have hfb_nn : 0 ≤ g₀.inner x (smoothOrthoFrame (I := I) g₁ x b x)
-          (smoothOrthoFrame (I := I) g₁ x b x) :=
+      have hfb_nn : 0 ≤ g₀.inner x (frame b)
+          (frame b) :=
         metric_inner_self_nonneg (I := I) (M := M) g₀ x _
       have hstep_le : C0 ^ 2 * g₀.inner x (e (J 0)) (e (J 0))
-              * g₀.inner x (smoothOrthoFrame (I := I) g₁ x a x)
-                  (smoothOrthoFrame (I := I) g₁ x a x)
-              * g₀.inner x (smoothOrthoFrame (I := I) g₁ x b x)
-                  (smoothOrthoFrame (I := I) g₁ x b x)
+              * g₀.inner x (frame a)
+                  (frame a)
+              * g₀.inner x (frame b)
+                  (frame b)
             ≤ C0 ^ 2 * (1 - δ)⁻¹ * (1 - δ)⁻¹ := by
         rw [hJ0, mul_one]
-        have h1 : C0 ^ 2 * g₀.inner x (smoothOrthoFrame (I := I) g₁ x a x)
-            (smoothOrthoFrame (I := I) g₁ x a x) ≤ C0 ^ 2 * (1 - δ)⁻¹ :=
+        have h1 : C0 ^ 2 * g₀.inner x (frame a)
+            (frame a) ≤ C0 ^ 2 * (1 - δ)⁻¹ :=
           mul_le_mul_of_nonneg_left hfa hC0sq_nn
         have hb_nn : (0 : ℝ) ≤ C0 ^ 2 * (1 - δ)⁻¹ := mul_nonneg hC0sq_nn hδ_inv_nn
         exact mul_le_mul h1 hfb hfb_nn hb_nn
@@ -350,31 +352,31 @@ theorem exists_riemannBiContrFib_perturbed_frameComponentSlice_sq_le_of_jetEnvel
     have hg1RR : g₁.inner x R R ≤ (1 + m) * (C0 ^ 2 * (1 - δ)⁻¹ * (1 - δ)⁻¹) := by
       have h := hg1δ R
       have hg0RR_nn : 0 ≤ g₀.inner x R R := metric_inner_self_nonneg (I := I) (M := M) g₀ x R
-      have hδm : (1 + δ) ≤ (1 + m) := by linarith
+      have hδm : (1 + δ) ≤ (1 + m) := add_le_add (le_refl 1) hδ_le
       calc g₁.inner x R R ≤ (1 + δ) * g₀.inner x R R := h
         _ ≤ (1 + m) * g₀.inner x R R :=
             mul_le_mul_of_nonneg_right hδm hg0RR_nn
         _ ≤ (1 + m) * (C0 ^ 2 * (1 - δ)⁻¹ * (1 - δ)⁻¹) :=
-            mul_le_mul_of_nonneg_left hg0RR (by linarith)
+            mul_le_mul_of_nonneg_left hg0RR h1m_nn
     have hg1JJ : g₁.inner x (e (J 1)) (e (J 1)) ≤ (1 + m) := by
       have h := hg1δ (e (J 1))
       have hJ1 : g₀.inner x (e (J 1)) (e (J 1)) = 1 := by rw [horth (J 1) (J 1)]; simp
       rw [hJ1, mul_one] at h
-      linarith
+      exact le_trans h (add_le_add (le_refl 1) hδ_le)
     have hRR_nn : 0 ≤ g₁.inner x R R := metric_inner_self_nonneg (I := I) (M := M) g₁ x R
     have hJJ_nn : 0 ≤ g₁.inner x (e (J 1)) (e (J 1)) :=
       metric_inner_self_nonneg (I := I) (M := M) g₁ x (e (J 1))
     have hbnd1 : (1 + m) * (C0 ^ 2 * (1 - δ)⁻¹ * (1 - δ)⁻¹) ≤
         ((1 + m) * C0 * (1 - m)⁻¹) ^ 2 := by
-      have hinv_le : (1 - δ)⁻¹ ≤ (1 - m)⁻¹ := inv_le_inv_of_le_of_pos hmpos (by linarith)
+      have hinv_le : (1 - δ)⁻¹ ≤ (1 - m)⁻¹ := inv_le_inv_of_le_of_pos hmpos (sub_le_sub_left hδ_le 1)
       have hinv_nn : (0 : ℝ) ≤ (1 - δ)⁻¹ := hδ_inv_nn
-      have h1m : (1 : ℝ) ≤ 1 + m := by linarith
+      have h1m : (1 : ℝ) ≤ 1 + m := le_add_of_nonneg_right hm0
       have hC0sq_nn : (0 : ℝ) ≤ C0 ^ 2 := sq_nonneg _
       have hinvsq_le : (1 - δ)⁻¹ * (1 - δ)⁻¹ ≤ (1 - m)⁻¹ * (1 - m)⁻¹ :=
         mul_le_mul hinv_le hinv_le hinv_nn hm_inv_nn
       have hstep1 : (1 + m) * (C0 ^ 2 * (1 - δ)⁻¹ * (1 - δ)⁻¹)
           ≤ (1 + m) * (C0 ^ 2 * (1 - m)⁻¹ * (1 - m)⁻¹) := by
-        apply mul_le_mul_of_nonneg_left _ (by linarith)
+        apply mul_le_mul_of_nonneg_left _ h1m_nn
         rw [mul_assoc, mul_assoc]
         exact mul_le_mul_of_nonneg_left hinvsq_le hC0sq_nn
       have hstep2 : (1 + m) * (C0 ^ 2 * (1 - m)⁻¹ * (1 - m)⁻¹)
@@ -383,7 +385,7 @@ theorem exists_riemannBiContrFib_perturbed_frameComponentSlice_sq_le_of_jetEnvel
           mul_nonneg (mul_nonneg hC0sq_nn hm_inv_nn) hm_inv_nn
         have hfac : (1 + m) ≤ (1 + m) * (1 + m) := by
           simpa only [mul_one] using
-            mul_le_mul_of_nonneg_left h1m (le_trans (by norm_num) h1m)
+            mul_le_mul_of_nonneg_left h1m (le_trans zero_le_one h1m)
         calc (1 + m) * (C0 ^ 2 * (1 - m)⁻¹ * (1 - m)⁻¹)
             ≤ ((1 + m) * (1 + m)) * (C0 ^ 2 * (1 - m)⁻¹ * (1 - m)⁻¹) :=
               mul_le_mul_of_nonneg_right hfac hpre_nn
@@ -391,7 +393,7 @@ theorem exists_riemannBiContrFib_perturbed_frameComponentSlice_sq_le_of_jetEnvel
       exact le_trans hstep1 hstep2
     have hsqrt_RR : Real.sqrt (g₁.inner x R R) ≤ (1 + m) * C0 * (1 - m)⁻¹ := by
       have hb_nn : 0 ≤ (1 + m) * C0 * (1 - m)⁻¹ :=
-        mul_nonneg (mul_nonneg (by linarith) hC0_nn) hm_inv_nn
+        mul_nonneg (mul_nonneg h1m_nn hC0_nn) hm_inv_nn
       have : Real.sqrt (g₁.inner x R R) ≤
           Real.sqrt (((1 + m) * C0 * (1 - m)⁻¹) ^ 2) :=
         Real.sqrt_le_sqrt (le_trans hg1RR hbnd1)
@@ -399,16 +401,16 @@ theorem exists_riemannBiContrFib_perturbed_frameComponentSlice_sq_le_of_jetEnvel
     have hsqrt_JJ : Real.sqrt (g₁.inner x (e (J 1)) (e (J 1))) ≤ Real.sqrt (1 + m) :=
       Real.sqrt_le_sqrt hg1JJ
     have hsqrt_1m_le : Real.sqrt (1 + m) ≤ 1 + m := by
-      have h1m : (1 : ℝ) ≤ 1 + m := by linarith
+      have h1m : (1 : ℝ) ≤ 1 + m := le_add_of_nonneg_right hm0
       calc Real.sqrt (1 + m) ≤ Real.sqrt ((1 + m) ^ 2) :=
             Real.sqrt_le_sqrt (by
               simpa only [pow_two, mul_one] using
-                mul_le_mul_of_nonneg_left h1m (le_trans (by norm_num) h1m))
-        _ = 1 + m := Real.sqrt_sq (by linarith)
+                mul_le_mul_of_nonneg_left h1m (le_trans zero_le_one h1m))
+        _ = 1 + m := Real.sqrt_sq h1m_nn
     have hsqrtRR_nn : 0 ≤ Real.sqrt (g₁.inner x R R) := Real.sqrt_nonneg _
     have hsqrtJJ_nn : 0 ≤ Real.sqrt (g₁.inner x (e (J 1)) (e (J 1))) := Real.sqrt_nonneg _
     have hRbnd_nn : 0 ≤ (1 + m) * C0 * (1 - m)⁻¹ :=
-      mul_nonneg (mul_nonneg (by linarith) hC0_nn) hm_inv_nn
+      mul_nonneg (mul_nonneg h1m_nn hC0_nn) hm_inv_nn
     have hfinal : Real.sqrt (g₁.inner x R R)
         * Real.sqrt (g₁.inner x (e (J 1)) (e (J 1)))
         ≤ (1 + m) ^ 2 * C0 * (1 - m)⁻¹ := by
@@ -428,72 +430,30 @@ theorem exists_riemannBiContrFib_perturbed_frameComponentSlice_sq_le_of_jetEnvel
     have hsum_abs : |∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
           g₁.inner x
               (riemannOp (cov := LeviCivita (I := I) g₁) x (e (J 0))
-                (smoothOrthoFrame (I := I) g₁ x a x)
-                (smoothOrthoFrame (I := I) g₁ x b x))
+                (frame a)
+                (frame b))
               (e (J 1)) *
-            (g₀.inner x (e (K 0)) (smoothOrthoFrame (I := I) g₁ x a x) *
-              g₀.inner x (e (K 1)) (smoothOrthoFrame (I := I) g₁ x b x))|
+            (g₀.inner x (e (K 0)) (frame a) *
+              g₀.inner x (e (K 1)) (frame b))|
         ≤ N ^ 2 * (((1 + m) ^ 2 * C0 * (1 - m)⁻¹) * (1 - m)⁻¹) := by
       refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
-      have hinner : ∀ a : Fin (Module.finrank ℝ E),
-          |∑ b : Fin (Module.finrank ℝ E),
-              g₁.inner x
-                  (riemannOp (cov := LeviCivita (I := I) g₁) x (e (J 0))
-                    (smoothOrthoFrame (I := I) g₁ x a x)
-                    (smoothOrthoFrame (I := I) g₁ x b x))
-                  (e (J 1)) *
-                (g₀.inner x (e (K 0)) (smoothOrthoFrame (I := I) g₁ x a x) *
-                  g₀.inner x (e (K 1)) (smoothOrthoFrame (I := I) g₁ x b x))|
-            ≤ N * (((1 + m) ^ 2 * C0 * (1 - m)⁻¹) * (1 - m)⁻¹) := by
-        intro a
-        refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
-        calc (∑ b : Fin (Module.finrank ℝ E),
-              |g₁.inner x
-                  (riemannOp (cov := LeviCivita (I := I) g₁) x (e (J 0))
-                    (smoothOrthoFrame (I := I) g₁ x a x)
-                    (smoothOrthoFrame (I := I) g₁ x b x))
-                  (e (J 1)) *
-                (g₀.inner x (e (K 0)) (smoothOrthoFrame (I := I) g₁ x a x) *
-                  g₀.inner x (e (K 1)) (smoothOrthoFrame (I := I) g₁ x b x))|)
-            ≤ ∑ _b : Fin (Module.finrank ℝ E),
-                (((1 + m) ^ 2 * C0 * (1 - m)⁻¹) * (1 - m)⁻¹) := by
-              refine Finset.sum_le_sum (fun b _ => ?_)
-              rw [abs_mul]
-              exact mul_le_mul (htterm J a b) (hgterm a b) (abs_nonneg _) (by positivity)
-          _ = N * (((1 + m) ^ 2 * C0 * (1 - m)⁻¹) * (1 - m)⁻¹) := by
-              rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, hN_def]
-      calc (∑ a : Fin (Module.finrank ℝ E),
-            |∑ b : Fin (Module.finrank ℝ E),
-                g₁.inner x
-                    (riemannOp (cov := LeviCivita (I := I) g₁) x (e (J 0))
-                      (smoothOrthoFrame (I := I) g₁ x a x)
-                      (smoothOrthoFrame (I := I) g₁ x b x))
-                    (e (J 1)) *
-                  (g₀.inner x (e (K 0)) (smoothOrthoFrame (I := I) g₁ x a x) *
-                    g₀.inner x (e (K 1)) (smoothOrthoFrame (I := I) g₁ x b x))|)
-          ≤ ∑ _a : Fin (Module.finrank ℝ E),
-              (N * (((1 + m) ^ 2 * C0 * (1 - m)⁻¹) * (1 - m)⁻¹)) :=
-            Finset.sum_le_sum (fun a _ => hinner a)
+      calc
+        _ ≤ ∑ _a : Fin (Module.finrank ℝ E), ∑ _b : Fin (Module.finrank ℝ E),
+            (((1 + m) ^ 2 * C0 * (1 - m)⁻¹) * (1 - m)⁻¹) := by
+          refine Finset.sum_le_sum (fun a _ => ?_)
+          refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
+          refine Finset.sum_le_sum (fun b _ => ?_)
+          rw [abs_mul]
+          exact mul_le_mul (htterm J a b) (hgterm a b) (abs_nonneg _)
+            (mul_nonneg (mul_nonneg (sq_nonneg _) hC0_nn) hm_inv_nn)
         _ = N ^ 2 * (((1 + m) ^ 2 * C0 * (1 - m)⁻¹) * (1 - m)⁻¹) := by
-            rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, hN_def]
-            ring
-    calc (2 : ℝ) * |∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-            g₁.inner x
-                (riemannOp (cov := LeviCivita (I := I) g₁) x (e (J 0))
-                  (smoothOrthoFrame (I := I) g₁ x a x)
-                  (smoothOrthoFrame (I := I) g₁ x b x))
-                (e (J 1)) *
-              (g₀.inner x (e (K 0)) (smoothOrthoFrame (I := I) g₁ x a x) *
-                g₀.inner x (e (K 1)) (smoothOrthoFrame (I := I) g₁ x b x))|
-        ≤ 2 * (N ^ 2 * (((1 + m) ^ 2 * C0 * (1 - m)⁻¹) * (1 - m)⁻¹)) :=
+          simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+            ← hN_def]
+          ring
+    calc _ ≤ 2 * (N ^ 2 * (((1 + m) ^ 2 * C0 * (1 - m)⁻¹) * (1 - m)⁻¹)) :=
           mul_le_mul_of_nonneg_left hsum_abs (by norm_num)
       _ = Ccomp := by rw [hCcomp_def]; ring
-  calc (∑ J : Fin 2 → Fin (Module.finrank ℝ E),
-          (fiberNormSqComponent (I := I) (M := M) g₀ x 2 2
-            (show TensorRSSpace 2 2 I x from
-              TensorRSSpace.ofCLM (riemannBiContrFib (I := I) g₁ x))
-            (Module.finrank ℝ E) e K J) ^ 2)
-      ≤ ∑ _J : Fin 2 → Fin (Module.finrank ℝ E), Ccomp ^ 2 := by
+  calc _ ≤ ∑ _J : Fin 2 → Fin (Module.finrank ℝ E), Ccomp ^ 2 := by
         refine Finset.sum_le_sum (fun J _ => ?_)
         rw [← sq_abs]
         exact pow_le_pow_left₀ (abs_nonneg _) (hcomp_abs J) 2

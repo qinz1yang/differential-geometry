@@ -70,7 +70,9 @@ theorem exists_common_metric_subsequence_on_terminal_maps_of_terminal_convergenc
       (U := U) (D := D) (S := S) (hS := hS) (R := R)
       (a := a) (b := b) (hab := hab) (hslab := hslab) (hreg := hreg)
       (hterminal := hterminal) (hcurv := hcurv) (N := N)
-  choose g hg0 hconv using hG
+  obtain ⟨g, hg⟩ := Classical.axiomOfChoice hG
+  have hg0 := fun n => (hg n).1
+  have hconv := fun n => (hg n).2
   refine ⟨rho, hrho, g, hg0, hconv, ?_⟩
   intro n m W hWn hWm t htn htm
   let _ : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -93,8 +95,7 @@ theorem exists_common_metric_subsequence_on_terminal_maps_of_terminal_convergenc
     filter_upwards [eventually_ge_atTop (N n), eventually_ge_atTop (N m)] with i hin him
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
-    rw [SmoothRiemannianMetric.restrictSubset_inner,
-      SmoothRiemannianMetric.restrictSubset_inner]
+    simp only [SmoothRiemannianMetric.restrictSubset_inner]
     have hn := hmetric n (rho i - N n) t (TopologicalSpace.Opens.inclusion hWn x) v w htn
       (hsource n (rho i - N n)
         (TopologicalSpace.Opens.inclusion hWn x).property)

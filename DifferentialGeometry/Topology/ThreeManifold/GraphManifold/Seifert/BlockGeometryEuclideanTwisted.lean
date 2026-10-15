@@ -693,9 +693,8 @@ theorem twoConeNormalizedTube_source {W : CompactCarrier.{u}} (q₁ q₂ : ℤ)
 theorem twoConeNormalizedTube_target {W : CompactCarrier.{u}} (q₁ q₂ : ℤ)
     (h₁ : Odd q₁) (h₂ : Odd q₂) (C : SeifertBlockCharts W (twoConeDatum q₁ q₂ h₁ h₂))
     (m : Fin 2) : (twoConeNormalizedTube q₁ q₂ h₁ h₂ C m).target = (C.tube m).target := by
-  ext x
-  change (x ∈ (C.tube m).target ∧ (C.tube m).symm x ∈ Set.univ) ↔ _
-  simp only [Set.mem_univ, and_true]
+  change (C.tube m).target ∩ Set.univ = (C.tube m).target
+  exact Set.inter_univ _
 
 def twoConeNormalizedCharts {W : CompactCarrier.{u}} (q₁ q₂ : ℤ) (h₁ : Odd q₁) (h₂ : Odd q₂)
     (C : SeifertBlockCharts W (twoConeDatum q₁ q₂ h₁ h₂))

@@ -1049,77 +1049,43 @@ private theorem rawTensorConnLap_psi_tensorialAt_left
         (TensorRSNabla.tensorRSCovariantDerivative I M r s
             (LeviCivita (I := I) g)).toFun T y
           ((LeviCivita (I := I) g).toFun X y (Y y)))
-      y where
-  smul := by
-    intro f X hf hX
-    classical
-    set cov_RS := TensorRSNabla.tensorRSCovariantDerivative I M r s
-      (LeviCivita (I := I) g) with hcovRS_def
-    set cov_TM := LeviCivita (I := I) g with hcovTM_def
-    have h_covApply_smul :
-        covApply cov_RS (f • X) T = f • (covApply cov_RS X T) := by
-      funext z
-      change cov_RS.toFun T z ((f • X) z) = f z • (cov_RS.toFun T z (X z))
-      have h_smul_pi : (f • X : Π b : M, TangentSpace I b) z = f z • X z := rfl
-      rw [h_smul_pi, ContinuousLinearMap.map_smul]
-    have hAppX : MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
+      y := by
+  classical
+  let cov_RS : CovariantDerivative I (TensorRSModel r s ℝ E)
+      (fun b : M => TensorRSSpace r s I b) :=
+    TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
+  let cov_TM : CovariantDerivative I E (TangentSpace I : M → Type _) :=
+    LeviCivita (I := I) g
+  have hApp : ∀ (X : Π b : M, TangentSpace I b),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E))
+        (fun z : M => TotalSpace.mk' E (E := TangentSpace I) z (X z)) y →
+      MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
         (fun z : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-          (E := fun w : M => TensorRSSpace r s I w) z
-          (covApply cov_RS X T z)) y :=
-      covApply_covRS_X_T_mdiff_at (I := I) g r s hT_total hX
-    have h_leib_RS := cov_RS.isCovariantDerivativeOn.leibniz
-      (σ := covApply cov_RS X T) (g := f) hAppX hf
-    have h_leib_TM := cov_TM.isCovariantDerivativeOn.leibniz
-      (σ := X) (g := f) hX hf
-    change cov_RS.toFun (covApply cov_RS (f • X) T) y (Y y) -
-        cov_RS.toFun T y (cov_TM.toFun (f • X) y (Y y)) =
-      f y • (cov_RS.toFun (covApply cov_RS X T) y (Y y) -
-        cov_RS.toFun T y (cov_TM.toFun X y (Y y)))
-    rw [h_covApply_smul, h_leib_RS, h_leib_TM]
+          (E := fun w : M => TensorRSSpace r s I w) z (covApply cov_RS X T z)) y := by
+    intro X hX
+    exact covApply_covRS_X_T_mdiff_at (I := I) g r s hT_total hX
+  change TensorialAt I E
+    (fun (X : Π b : M, TangentSpace I b) =>
+      cov_RS.toFun (covApply cov_RS X T) y (Y y) -
+        cov_RS.toFun T y (cov_TM.toFun X y (Y y))) y
+  refine { smul := ?_, add := ?_ }
+  · intro f X hf hX
+    have h_covApply_smul : covApply cov_RS (f • X) T = f • covApply cov_RS X T := by
+      funext z
+      exact (cov_RS.toFun T z).map_smul (f z) (X z)
+    rw [h_covApply_smul, cov_RS.isCovariantDerivativeOn.leibniz (hApp X hX) hf,
+      cov_TM.isCovariantDerivativeOn.leibniz hX hf]
     have h_covApply_pt : covApply cov_RS X T y = cov_RS.toFun T y (X y) := rfl
-    simp only [add_apply, smul_apply,
-      ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.map_add,
-      ContinuousLinearMap.map_smul, smul_sub, h_covApply_pt]
+    simp only [add_apply, smul_apply, ContinuousLinearMap.smulRight_apply,
+      ContinuousLinearMap.map_add, ContinuousLinearMap.map_smul, smul_sub, h_covApply_pt]
     abel
-  add := by
-    intro X X' hX hX'
-    classical
-    set cov_RS := TensorRSNabla.tensorRSCovariantDerivative I M r s
-      (LeviCivita (I := I) g) with hcovRS_def
-    set cov_TM := LeviCivita (I := I) g with hcovTM_def
-    have h_covApply_add :
-        covApply cov_RS (X + X') T =
-          covApply cov_RS X T + covApply cov_RS X' T := by
+  · intro X X' hX hX'
+    have h_covApply_add : covApply cov_RS (X + X') T =
+        covApply cov_RS X T + covApply cov_RS X' T := by
       funext z
-      change cov_RS.toFun T z ((X + X') z) =
-        cov_RS.toFun T z (X z) + cov_RS.toFun T z (X' z)
-      have : (X + X' : Π b : M, TangentSpace I b) z = X z + X' z := rfl
-      rw [this, ContinuousLinearMap.map_add]
-    have hAppX : MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
-        (fun z : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-          (E := fun w : M => TensorRSSpace r s I w) z
-          (covApply cov_RS X T z)) y :=
-      covApply_covRS_X_T_mdiff_at (I := I) g r s hT_total hX
-    have hAppX' : MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
-        (fun z : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-          (E := fun w : M => TensorRSSpace r s I w) z
-          (covApply cov_RS X' T z)) y :=
-      covApply_covRS_X_T_mdiff_at (I := I) g r s hT_total hX'
-    have h_add_RS : cov_RS.toFun (covApply cov_RS X T +
-        covApply cov_RS X' T) y =
-      cov_RS.toFun (covApply cov_RS X T) y +
-        cov_RS.toFun (covApply cov_RS X' T) y :=
-      cov_RS.isCovariantDerivativeOn.add hAppX hAppX'
-    have h_add_TM : cov_TM.toFun (X + X') y =
-        cov_TM.toFun X y + cov_TM.toFun X' y :=
-      cov_TM.isCovariantDerivativeOn.add hX hX'
-    change cov_RS.toFun (covApply cov_RS (X + X') T) y (Y y) -
-        cov_RS.toFun T y (cov_TM.toFun (X + X') y (Y y)) =
-      (cov_RS.toFun (covApply cov_RS X T) y (Y y) -
-        cov_RS.toFun T y (cov_TM.toFun X y (Y y))) +
-      (cov_RS.toFun (covApply cov_RS X' T) y (Y y) -
-        cov_RS.toFun T y (cov_TM.toFun X' y (Y y)))
-    rw [h_covApply_add, h_add_RS, h_add_TM]
+      exact (cov_RS.toFun T z).map_add (X z) (X' z)
+    rw [h_covApply_add, cov_RS.isCovariantDerivativeOn.add (hApp X hX) (hApp X' hX'),
+      cov_TM.isCovariantDerivativeOn.add hX hX']
     simp only [add_apply, ContinuousLinearMap.map_add]
     abel
 

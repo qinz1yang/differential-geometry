@@ -244,6 +244,56 @@ theorem splittingProductMap_dist_sq (e : M ≃ᵢ WithLp 2 (F × Y))
     zero_pow (by decide : 2 ≠ 0), zero_add]
   exact add_comm _ _
 
+private theorem inner_mfderiv_eq_of_l2_dist_sq_manifold
+    {A B X : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
+    [TopologicalSpace B] {K : ModelWithCorners ℝ A B} [K.Boundaryless]
+    [TopologicalSpace X] [ChartedSpace B X]
+    [IsManifold K (r : ℕ∞ω) X] [IsManifold K 1 X]
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : M) (v : TangentSpace I x),
+      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
+    (f b : X → M) (a : X → F)
+    (hf : ContMDiff K I r f) (hb : ContMDiff K I r b)
+    (ha : ContMDiff K 𝓘(ℝ, F) r a)
+    (hdist : ∀ p q : X, dist (f p) (f q) ^ 2 =
+      dist (b p) (b q) ^ 2 + dist (a p) (a q) ^ 2)
+    (p : X) (v w : TangentSpace K p) :
+    g.inner (f p) (mfderiv K I f p v) (mfderiv K I f p w) =
+      g.inner (b p) (mfderiv K I b p v) (mfderiv K I b p w) +
+        inner ℝ (mfderiv K 𝓘(ℝ, F) a p v) (mfderiv K 𝓘(ℝ, F) a p w) := by
+  let c := extChartAt K p
+  let x := c p
+  have hc : ContMDiffAt 𝓘(ℝ, A) K r c.symm x :=
+    (contMDiffOn_extChartAt_symm (n := r) p).contMDiffAt
+      ((isOpen_extChartAt_target p).mem_nhds (mem_extChartAt_target p))
+  have hr0 : (r : ℕ∞ω) ≠ 0 := by
+    exact_mod_cast (zero_lt_one.trans_le (one_le_two.trans hr)).ne'
+  have hd := hc.mdifferentiableAt hr0
+  have hbase : c.symm x = p := c.left_inv (mem_extChartAt_source p)
+  have hDc : mfderiv 𝓘(ℝ, A) K c.symm x = ContinuousLinearMap.id ℝ A := by
+    have h := mfderivWithin_range_extChartAt_symm (I := K) (x := p)
+    rw [ModelWithCorners.range_eq_univ, mfderivWithin_univ] at h
+    exact h
+  have hu := (hf (c.symm x)).mdifferentiableAt hr0
+  have hv := (hb (c.symm x)).mdifferentiableAt hr0
+  have hα := (ha (c.symm x)).mdifferentiableAt hr0
+  have H := FiniteMetricDistance.inner_mfderiv_eq_of_l2_dist_sq g hr hnorm
+    (hu.comp x hd) (hv.comp x hd) ((hα.comp x hd).differentiableAt)
+    (Filter.Eventually.of_forall (fun y => hdist (c.symm x) (c.symm y))) v w
+  rw [mfderiv_comp x hu hd, mfderiv_comp x hv hd, hDc] at H
+  change (g.inner (f (c.symm x)) : E →L[ℝ] E →L[ℝ] ℝ)
+      (mfderiv K I f (c.symm x) v) (mfderiv K I f (c.symm x) w) =
+    (g.inner (b (c.symm x)) : E →L[ℝ] E →L[ℝ] ℝ)
+      (mfderiv K I b (c.symm x) v) (mfderiv K I b (c.symm x) w) +
+      inner ℝ (fderiv ℝ (a ∘ c.symm) x v) (fderiv ℝ (a ∘ c.symm) x w) at H
+  have hA : fderiv ℝ (a ∘ c.symm) x = mfderiv K 𝓘(ℝ, F) a (c.symm x) := by
+    have h := mfderiv_comp x hα hd
+    rw [hDc, mfderiv_eq_fderiv] at h
+    exact h
+  rw [hA, hbase] at H
+  exact H
+
 theorem splittingProductMap_metric
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -264,48 +314,15 @@ theorem splittingProductMap_metric
   let : IsManifold IZ (r : ℕ∞ω) Z := IsManifold.of_le
     (n := (r : ℕ∞ω) + 2) le_self_add
   intro p v w
-  let c := extChartAt IP p
-  let x := c p
-  have hc : ContMDiffAt 𝓘(ℝ, F × P) IP r c.symm x :=
-    (contMDiffOn_extChartAt_symm (n := r) p).contMDiffAt
-      ((isOpen_extChartAt_target p).mem_nhds (mem_extChartAt_target p))
-  have hr0 : (r : ℕ∞ω) ≠ 0 := by
-    exact_mod_cast (zero_lt_one.trans_le (one_le_two.trans hr)).ne'
-  have hd := hc.mdifferentiableAt hr0
-  have hbase : c.symm x = p := c.left_inv (mem_extChartAt_source p)
-  have hDc : mfderiv 𝓘(ℝ, F × P) IP c.symm x = ContinuousLinearMap.id ℝ (F × P) := by
-    have h := mfderivWithin_range_extChartAt_symm (I := IP) (x := p)
-    rw [ModelWithCorners.range_eq_univ, mfderivWithin_univ] at h
-    change (mfderiv 𝓘(ℝ, F × P) IP c.symm x : (F × P) →L[ℝ] (F × P)) =
-      ContinuousLinearMap.id ℝ (F × P) at h
-    exact h
-  have hu := (contMDiff_splittingProductMap g hr hnorm e (c.symm x)).mdifferentiableAt hr0
   have hv := ((contMDiff_splittingFactor_val g hr hnorm e).of_le
     (show (r : ℕ∞ω) ≤ (r : ℕ∞ω) + 2 from le_self_add)).comp
       (contMDiff_snd (I := 𝓘(ℝ, F)) (J := IZ) (M := F) (N := Z) (n := r))
-  have ha : DifferentiableAt ℝ (fun y => (c.symm y).1) x :=
-    ((contMDiff_fst (I := 𝓘(ℝ, F)) (J := IZ)
-      (M := F) (N := Z) (n := r)).contMDiffAt.comp x hc).mdifferentiableAt hr0 |>.differentiableAt
-  have H := FiniteMetricDistance.inner_mfderiv_eq_of_l2_dist_sq g hr hnorm
-    (hu.comp x hd) ((hv _).mdifferentiableAt hr0 |>.comp x hd) ha
-    (Filter.Eventually.of_forall (fun y => splittingProductMap_dist_sq e (c.symm x) (c.symm y)))
-    v w
-  rw [mfderiv_comp x hu hd, mfderiv_comp x ((hv _).mdifferentiableAt hr0) hd, hDc] at H
-  change (g.inner (splittingProductMap e (c.symm x)) : E →L[ℝ] E →L[ℝ] ℝ)
-      (mfderiv IP I (splittingProductMap e) (c.symm x) v)
-      (mfderiv IP I (splittingProductMap e) (c.symm x) w) =
-    (g.inner (c.symm x).2.val : E →L[ℝ] E →L[ℝ] ℝ)
-      (mfderiv IP I (Subtype.val ∘ Prod.snd) (c.symm x) v)
-      (mfderiv IP I (Subtype.val ∘ Prod.snd) (c.symm x) w) +
-      inner ℝ (fderiv ℝ (fun y => (c.symm y).1) x v)
-        (fderiv ℝ (fun y => (c.symm y).1) x w) at H
-  have hA : fderiv ℝ (fun y => (c.symm y).1) x = ContinuousLinearMap.fst ℝ F P := by
-    have h := mfderiv_comp x mdifferentiableAt_fst hd
-    rw [hDc, mfderiv_fst] at h
-    rw [mfderiv_eq_fderiv] at h
-    change fderiv ℝ (fun y => (c.symm y).1) x = ContinuousLinearMap.fst ℝ F P at h
-    exact h
-  rw [hA, hbase] at H
+  have H := inner_mfderiv_eq_of_l2_dist_sq_manifold (K := IP) g hr hnorm
+    (splittingProductMap e) (Subtype.val ∘ Prod.snd) Prod.fst
+    (contMDiff_splittingProductMap g hr hnorm e) hv
+    (contMDiff_fst (I := 𝓘(ℝ, F)) (J := IZ) (M := F) (N := Z) (n := r))
+    (splittingProductMap_dist_sq e) p v w
+  rw [mfderiv_fst] at H
   have hV := mfderiv_comp p
     ((contMDiff_splittingFactor_val g hr hnorm e).mdifferentiableAt (by simp))
     ((contMDiff_snd (I := 𝓘(ℝ, F)) (J := IZ) (M := F) (N := Z)

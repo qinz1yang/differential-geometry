@@ -35,6 +35,19 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
+private theorem rayNeck_workRadius_bounds_P6XS (A H rho : ℝ)
+    (hA : 0 < A) (hH : 4 ≤ H) (hrho : rho + 2 ≤ A * Real.sqrt H + 3) :
+    A ≤ 4 * A + 4 ∧ A + (rho + 1) / Real.sqrt H < 4 * A + 4 := by
+  have hHpos : 0 < H := (by norm_num : (0 : ℝ) < 4).trans_le hH
+  have hsqrt : 2 ≤ Real.sqrt H := by
+    nlinarith only [Real.sq_sqrt hHpos.le, Real.sqrt_nonneg H, hH]
+  have hrhoDiv : (rho + 1) / Real.sqrt H ≤ A + 1 := by
+    apply (div_le_iff₀ (Real.sqrt_pos.mpr hHpos)).mpr
+    nlinarith only [hrho, hsqrt]
+  constructor
+  · linarith only [hA]
+  · linarith only [hrhoDiv, hA]
+
 /-- **XSUP2 supply-threaded fn twin** of `hflowNRay_of_NJseg_PB_C11SP`：
 PB 透传 binder 与结论经 (a) `hdiag` 后加供给前提 (b) `ε₀` 函数化 (c) `Rn Γf / mn Γf`；
 冻结 binder 不动；证明逐字 + `hSUP` 透传。 -/
@@ -184,7 +197,7 @@ theorem hflowNRay_of_NJseg_SupFn_P6XS (P : OrientedThreeStage.{u}) (g : P.Metric
   have hacc₂ : pBase.modelAccuracy ≤ ε₂ := hacc.trans (min_le_right _ _)
   obtain ⟨Hbase, hHbase, hproduce⟩ :=
     hguardEscape S F q hTower hdiag hSUP hacc₀ hradM hord hPB hb A hA
-  have hHb : 0 < Hbase := by linarith only [hHbase]
+  have hHb : 0 < Hbase := (by norm_num : (0 : ℝ) < 4).trans_le hHbase
   intro idx H t s hs p x r htime hsmall hvol hx htlim hbad hnat _hzero hratio
   obtain ⟨N, hrest⟩ := hproduce idx t p x r htime hsmall hvol hx htlim hbad hnat
   let φ : ℕ → ℕ := fun i => i + N
@@ -192,6 +205,7 @@ theorem hflowNRay_of_NJseg_SupFn_P6XS (P : OrientedThreeStage.{u}) (g : P.Metric
     _hOldDistance, _hOldBlow, rho, hrho, hrhoBound, ind, hind, z,
     f, hf, rad, hrad, hradlim, Pl, maps, M, hbaseR, hcanonical,
     hradial, hcompact, htarget, hmetric, hfinite, hdist, hhigh⟩ := hrest
+  clear hNJ hguardEscape hproduce _hOldSegments _hOldDistance _hOldBlow
   let stage := fun i => (H (φ (ind i))).stageAt (t (φ (ind i)))
   let metric := fun i => (H (φ (ind i))).stageMetric
     ((H (φ (ind i))).activeStage (t (φ (ind i)))) (t (φ (ind i)))
@@ -228,19 +242,11 @@ theorem hflowNRay_of_NJseg_SupFn_P6XS (P : OrientedThreeStage.{u}) (g : P.Metric
     S F hTower Hbase hHb idx' t' anchor' r' Q' ht' (fun i => (hsmall' i).1)
     hQ' hscaleDiv hratio' f hf Pl maps0 M hcanonical
   let Awork : ℝ := 4 * A + 4
-  have hAwork : 0 < Awork := by dsimp only [Awork]; positivity
-  have hAAwork : A ≤ Awork := by dsimp only [Awork]; linarith only [hA]
+  have hAwork : 0 < Awork := add_pos (mul_pos (by norm_num) hA) (by norm_num)
+  obtain ⟨hAAwork, hfit⟩ := rayNeck_workRadius_bounds_P6XS A Hbase rho hA hHbase hrhoBound
   have hvol' (i : ℕ) : ENNReal.ofReal (Awork⁻¹ * r' i ^ 3) ≤
       ballVolume (metric i) (p' i) (r' i) :=
     seed_volume_of_parameter_le_CXSP (hsmall' i) hA hAAwork (hvol (φ (ind i)))
-  have hsqrt : 2 ≤ Real.sqrt Hbase := by
-    nlinarith only [Real.sq_sqrt hHb.le, Real.sqrt_nonneg Hbase, hHbase]
-  have hrhoDiv : (rho + 1) / Real.sqrt Hbase ≤ A + 1 := by
-    apply (div_le_iff₀ (Real.sqrt_pos.mpr hHb)).mpr
-    nlinarith only [hrhoBound, hsqrt]
-  have hfit : A + (rho + 1) / Real.sqrt Hbase < Awork := by
-    dsimp only [Awork]
-    linarith only [hrhoDiv, hA]
   have hlower (eta : ℝ) (heta : 0 < eta) : ∀ᶠ n in atTop, ∀ y ∈ maps0.source n,
       ∀ v : TangentSpace ThreeModel y,
         (1 - eta) * Pl.metric.inner y v v ≤
@@ -264,10 +270,9 @@ theorem hflowNRay_of_NJseg_SupFn_P6XS (P : OrientedThreeStage.{u}) (g : P.Metric
     rw [hcanonical (ψ n)]
     rfl
   have hhighSegment : Tendsto (fun n =>
-      metricScalarAt (metric (f n)) (γ n (ell n)) / Q' (f n)) atTop atTop := by
-    convert hhigh using 1
-    funext n
-    rw [(hends n).2.1]
+      metricScalarAt (metric (f n)) (γ n (ell n)) / Q' (f n)) atTop atTop :=
+    hhigh.congr' (Eventually.of_forall (fun n =>
+      congrArg (fun y => metricScalarAt (metric (f n)) y / Q' (f n)) (hends n).2.1.symm))
   have hnecks := eventually_stage_ray_necks_of_timeCore_CXSP hb hε
     Awork hAwork idx' t' p' anchor' r' htime' hsmall' hvol' htlim'
     Hbase hHb Q' hQ' hscaleMul (fun i => hanchorR (ind i)) rho hrho

@@ -44,6 +44,20 @@ def manifoldOrientationCast {E H M : Type*} [NormedAddCommGroup E] [NormedSpace 
     (o : ManifoldOrientation I M n) : ManifoldOrientation I M m :=
   h ▸ o
 
+private theorem normalExtension_injective {V U : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
+    (L : V → U) (n : U) (dt : U →L[ℝ] ℝ)
+    (hn : dt n = 1) (hL : ∀ v, dt (L v) = 0) (hinj : Injective L) :
+    Injective (fun w : ℝ × V => w.1 • n + L w.2) := by
+  intro a b hab
+  change a.1 • n + L a.2 = b.1 • n + L b.2 at hab
+  have ht : a.1 = b.1 := by
+    have h := congrArg dt hab
+    simpa only [map_add, map_smul, hn, hL, smul_eq_mul, mul_one, add_zero] using h
+  have hv : L a.2 = L b.2 := by
+    rw [ht] at hab
+    exact add_left_cancel hab
+  exact Prod.ext ht (hinj hv)
+
 /-- **LFR11 orientation clause and LFR17 for the LFR16 surface factor.** -/
 theorem surfaceFactor_smoothCarrier_oriented {N W : Type u} [MetricSpace N] [ChartedSpace E3 N]
     [IsManifold 𝓘(ℝ, E3) ∞ N] [RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x)]
@@ -111,38 +125,27 @@ theorem surfaceFactor_smoothCarrier_oriented {N W : Type u} [MetricSpace N] [Cha
       finrank_euclideanSpace_fin]
   have hbij : ∀ x, Bijective (ambientNormalFrame f ν x) := by
     intro x
+    let dt : E3 →L[ℝ] ℝ := mvfderiv 𝓘(ℝ, E3) (fun y => (e y).fst) (f x)
+    have hdtν : dt (ν x : E3) = 1 := mvfderiv_splittingFrame G hk hnorm e (f x) 1
+    have hdtD : ∀ v : TangentSpace (𝓡 2) x, dt (mfderiv (𝓡 2) (𝓡 3) f x v : E3) = 0 := by
+      intro v
+      have hmem0 : mfderiv 𝓘(ℝ, P) (𝓡 3) (Subtype.val : Z → N) (φ x)
+          (mfderiv (𝓡 2) 𝓘(ℝ, P) φ x v) ∈ LinearMap.range
+            (mfderiv 𝓘(ℝ, P) (𝓡 3) (Subtype.val : Z → N) (φ x)).toLinearMap := ⟨_, rfl⟩
+      rw [hrange (φ x)] at hmem0
+      exact (congrArg dt (hDf x v)).trans hmem0
+    have hDf_inj : Injective (mfderiv (𝓡 2) (𝓡 3) f x) := by
+      intro v w hvw
+      apply hDφ x
+      apply hinjι (φ x)
+      exact (hDf x v).symm.trans (hvw.trans (hDf x w))
     have hinj : Injective (ambientNormalFrame f ν x) := by
-      rw [injective_iff_map_eq_zero]
-      intro w hw
-      rw [ambientNormalFrame_apply] at hw
-      let dt : E3 →L[ℝ] ℝ := mvfderiv 𝓘(ℝ, E3) (fun y => (e y).fst) (f x)
-      have hdtν : dt (ν x : E3) = 1 := mvfderiv_splittingFrame G hk hnorm e (f x) 1
-      have hdtD : ∀ v : TangentSpace (𝓡 2) x, dt (mfderiv (𝓡 2) (𝓡 3) f x v : E3) = 0 := by
-        intro v
-        have hmem0 : mfderiv 𝓘(ℝ, P) (𝓡 3) (Subtype.val : Z → N) (φ x)
-            (mfderiv (𝓡 2) 𝓘(ℝ, P) φ x v) ∈ LinearMap.range
-              (mfderiv 𝓘(ℝ, P) (𝓡 3) (Subtype.val : Z → N) (φ x)).toLinearMap := ⟨_, rfl⟩
-        rw [hrange (φ x)] at hmem0
-        exact (congrArg dt (hDf x v)).trans hmem0
-      let v' : TangentSpace (𝓡 2) x := w.2
-      let a : E3 := mfderiv (𝓡 2) (𝓡 3) f x v'
-      let n : E3 := ν x
-      change w.1 • n + a = 0 at hw
-      have h0 : dt (w.1 • n + a) = 0 := (congrArg dt hw).trans dt.map_zero
-      have hda : dt a = 0 := hdtD v'
-      have hdn : dt n = 1 := hdtν
-      rw [map_add, map_smul, hdn, hda, smul_eq_mul, mul_one, add_zero] at h0
-      have hw' : a = 0 := by
-        rw [h0, zero_smul, zero_add] at hw
-        exact hw
-      have h3 : mfderiv 𝓘(ℝ, P) (𝓡 3) (Subtype.val : Z → N) (φ x)
-          (mfderiv (𝓡 2) 𝓘(ℝ, P) φ x v') =
-          mfderiv 𝓘(ℝ, P) (𝓡 3) (Subtype.val : Z → N) (φ x) 0 :=
-        (hDf x v').symm.trans (hw'.trans (map_zero _).symm)
-      have h4 : mfderiv (𝓡 2) 𝓘(ℝ, P) φ x v' = 0 :=
-        (hinjι (φ x) h3).trans rfl
-      have h5 : v' = 0 := hDφ x (h4.trans (map_zero _).symm)
-      exact Prod.ext h0 h5
+      intro a b hab
+      apply normalExtension_injective (V := E2) (U := E3)
+        (fun v : E2 => mfderiv (𝓡 2) (𝓡 3) f x v)
+        (ν x : E3) dt hdtν hdtD hDf_inj
+      rw [ambientNormalFrame_apply, ambientNormalFrame_apply] at hab
+      exact hab
     exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hfin).mp hinj⟩
   let oN' : SmoothOrientation (𝓡 3) N :=
     smoothOrientationOfManifoldOrientation (𝓡 3) (manifoldOrientationCast (by simp) oN)

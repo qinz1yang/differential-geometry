@@ -430,7 +430,7 @@ theorem hdistW_finalSlab_of_hgood_local_initialHI_P6HP :
   obtain ⟨Phi, hPhi, hP⟩ := hpinch_anchorFinal_of_initial_P6HP.{u} hA
   have hpinchT := hP K pF recordsF a₀ T₀ ha₀ hAT hHI G (fun n =>
     finalSlab_restrictIncoming_initial_P6HP (K n) ((htl n).trans (htK n)) (G n) (hG n))
-  have hpinT := hpin_of_prefixLast_P6HP recordsF ha₀ hHI Kh hKh
+  have hpinT := @hpin_of_prefixLast_P6HP.{u} K pF recordsF a₀ ha₀ hHI Kh hKh
   exact @hdistW_finalSlab_of_hgood_local_P6AN4.{u} Ctime Phi ε hε hεX hεN hPhi K t htl htK G hG D
     θcap qcan T₀ p pF δb records recordsF yG a₀ hHI hcan hδF hqcan hpar hscale hbirthA hθcap hpinchT
     hslab hderG hqR hnot hT₀ hRt β hβ hβ2 Kh hKh σ y R hσ hyG hRn r₀ w hr₀ hw hseed κ hκ ρnc hradii

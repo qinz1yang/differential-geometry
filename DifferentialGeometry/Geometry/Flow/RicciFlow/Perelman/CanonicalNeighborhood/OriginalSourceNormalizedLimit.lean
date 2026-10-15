@@ -192,15 +192,17 @@ theorem RealizedFiniteHorn.exists_original_source_normalized_nonnegative_local_r
   refine ⟨B, eta, hB, heta, ?_⟩
   intro X H ray d N hQ j hj
   obtain ⟨psi, hpsi, horiginal, S, hS, hmetric, hmetric0, hcomplete, hcenter,
-    hcurv, hderiv, hinj, phi, hphi, horiginal', Q, top, charts, hman, hT2, hsecond,
-    gQ, V, U, q, F, G, hVcompact, hVUclosure, hqV, hG, hGconv, offset, f, hf,
-    hVU, T, hT, hTmetric, hterminal, rho, hrho, horiginalFinal, g, hg0, hflow, hconv⟩ :=
+    hcurv, hderiv, hinj, hpointedLimit⟩ :=
       hlimits' X H ray d N hQ j hj
+  obtain ⟨phi, hphi, horiginal', Q, top, charts, hman, hT2, hsecond, hlimit⟩ := hpointedLimit
   let := top
   let := charts
   let := hman
   let := hT2
   let := hsecond
+  obtain ⟨gQ, V, U, q, F, G, hVcompact, hVUclosure, hqV, hG, hGconv, hpullback⟩ := hlimit
+  obtain ⟨offset, f, hf, hVU, T, hT, hTmetric, hterminal, hflowLimit⟩ := hpullback
+  obtain ⟨rho, hrho, horiginalFinal, g, hg0, hflow, hconv⟩ := hflowLimit
   let _ : LocallyCompactSpace Q := ChartedSpace.locallyCompactSpace ThreeSpace Q
   let _ : SigmaCompactSpace Q := sigmaCompactSpace_of_locallyCompact_secondCountable
   let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -234,7 +236,7 @@ theorem RealizedFiniteHorn.exists_original_source_normalized_nonnegative_local_r
   have hnormalized : metricScalarAt (g 0) ⟨q, hqV⟩ = 1 := by
     have hlim := metricScalarAt_tendsto_of_metricCInfConvergenceOnCompacts
       (fun k => (T (rho k)).base.metric 0) (g 0) (gQ.restrictOpen V)
-      (hslice 0 ⟨by linarith, le_rfl⟩) ⟨q, hqV⟩
+      (hslice 0 ⟨neg_nonpos.mpr (div_nonneg hc.le (by norm_num)), le_rfl⟩) ⟨q, hqV⟩
     have herr : Tendsto (fun k => 1 / ((nseq k : ℝ) + 2)) atTop (𝓝 0) := by
       simpa only [one_div, Function.comp_def] using tendsto_inv_atTop_zero.comp
         (tendsto_atTop_add_const_right atTop 2
@@ -264,8 +266,12 @@ theorem RealizedFiniteHorn.exists_original_source_normalized_nonnegative_local_r
       rw [X.carrier_eq]
       have htdiv : t ≤ t / metricScalarAt H.metric (ray.point (d (N + nseq k))) := by
         apply (le_div_iff₀ hq).2
-        nlinarith [mul_nonpos_of_nonpos_of_nonneg ht.2 (sub_nonneg.mpr (hQ (nseq k)))]
-      exact ⟨by linarith [X.depth_pos (J k)], div_nonpos_of_nonpos_of_nonneg ht.2 hq.le⟩
+        simpa only [mul_one] using mul_le_mul_of_nonpos_left (hQ (nseq k)) ht.2
+      have hdepth : -(2 * X.depth (J k)) ≤ t := by
+        have htwodepth : X.depth (J k) ≤ 2 * X.depth (J k) :=
+          le_mul_of_one_le_left (X.depth_pos (J k)).le (by norm_num)
+        exact (neg_le_neg htwodepth).trans (by simpa only [neg_neg] using neg_le_neg hk)
+      exact ⟨hdepth.trans htdiv, div_nonpos_of_nonpos_of_nonneg ht.2 hq.le⟩
     have hpin : curvatureOperatorLowerBoundAt ((S (nseq k)).base.metric t) (f (rho k) z)
         (metricAlgebraicCurvatureTensorAt ((S (nseq k)).base.metric t) (f (rho k) z))
         (rescalePinchingFunction (A k) Phi
@@ -276,10 +282,12 @@ theorem RealizedFiniteHorn.exists_original_source_normalized_nonnegative_local_r
     exact curvatureOperatorLowerBoundAt_of_partialDiffeomorph_restriction
       (f (rho k)) V (hVsource (rho k)) ((T (rho k)).base.metric t)
       ((S (nseq k)).base.metric t) (hTmetric (rho k) t) z _ hpin
-  exact ⟨psi, hpsi, horiginal, S, hS, hmetric, hmetric0, hcomplete, hcenter,
-    hcurv, hderiv, hinj, phi, hphi, horiginal', Q, top, charts, hman, hT2, hsecond,
-    gQ, V, U, q, F, G, hVcompact, hVUclosure, hqV, hG, hGconv, offset, f, hf,
-    hVU, T, hT, hTmetric, hterminal, rho, hrho, horiginalFinal, g, hg0, hflow,
+  refine ⟨psi, hpsi, horiginal, S, hS, hmetric, hmetric0, hcomplete, hcenter,
+    hcurv, hderiv, hinj, ?_⟩
+  refine ⟨phi, hphi, horiginal', Q, top, charts, hman, hT2, hsecond, ?_⟩
+  refine ⟨gQ, V, U, q, F, G, hVcompact, hVUclosure, hqV, hG, hGconv, ?_⟩
+  refine ⟨offset, f, hf, hVU, T, hT, hTmetric, hterminal, ?_⟩
+  exact ⟨rho, hrho, horiginalFinal, g, hg0, hflow,
     fun _ => hnormalized, hsec, hconv⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

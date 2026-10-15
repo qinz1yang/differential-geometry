@@ -50,15 +50,15 @@ theorem StrongNeck.exists_windowed_transport_tolerance_on_compact
   have hH : 0 < H := by dsimp only [H]; positivity
   have hB : 0 < B := by dsimp only [B]; positivity
   have hF : 0 < F := pow_pos (lt_of_lt_of_le zero_lt_one (le_max_left _ _)) _
-  have hradius : 0 < radius := by dsimp only [radius]; linarith
+  have hradius : 0 < radius := by dsimp only [radius]; linarith only [hR]
   let delta₀ := min (1 / 4) (min (2 * alpha)
     (min (radius⁻¹ ^ 2) (min (beta / F)
       (min (min eta (P.S.scalar 0 y / 4) / (2 * B)) (P.S.scalar 0 y / 4)))))
   have hd0 : 0 < delta₀ := lt_min (by norm_num)
     (lt_min (by positivity)
       (lt_min (sq_pos_of_pos (inv_pos.mpr hradius)) (lt_min (div_pos hbeta hF)
-        (lt_min (div_pos (lt_min heta (by linarith [nk.Q_pos])) (by positivity))
-          (by linarith [nk.Q_pos])))))
+        (lt_min (div_pos (lt_min heta (div_pos nk.Q_pos (by norm_num))) (by positivity))
+          (div_pos nk.Q_pos (by norm_num))))))
   refine ⟨delta₀, hd0, ?_⟩
   intro M _ _ _ _ _ D S delta kappa x t W hd hS hreg hmodel
   subst P
@@ -79,9 +79,8 @@ theorem StrongNeck.exists_windowed_transport_tolerance_on_compact
     rwa [modelRadius, Real.sqrt_sq (inv_nonneg.mpr hradius.le), inv_inv] at hh
   have hUball : (U : Set W.model.M) ⊆ riemannianClosedBallOf (W.model.S.base.metric 0)
       W.model.basepoint (modelRadius delta) :=
-    hUR.trans (riemannianClosedBallOf_mono _ _ (by
-      dsimp only [radius] at hrad
-      linarith))
+    hUR.trans (riemannianClosedBallOf_mono _ _
+      ((le_add_of_nonneg_right zero_le_one).trans hrad))
   have hn : n ≤ modelOrder delta :=
     (Nat.ceil_mono (inv_anti₀ W.eps_pos hdalpha)).trans (Nat.le_add_right _ 1)
   have hyU : y ∈ U := by
@@ -92,7 +91,7 @@ theorem StrongNeck.exists_windowed_transport_tolerance_on_compact
   have hrm : W.model.rmNormSq 0 y ≤ H ^ 2 := by
     have hh := Real.sq_sqrt (pointedFlow_rmNormSq_nonneg W.model 0 y)
     dsimp only [H]
-    nlinarith [Real.sqrt_nonneg (W.model.rmNormSq 0 y)]
+    nlinarith only [hh, Real.sqrt_nonneg (W.model.rmNormSq 0 y)]
   have hcomp := W.scalar_sub_le_of_model_curvature_bound hH.le
     (show (0 : ℝ) ∈ Icc (-modelDepth delta) 0 from
       ⟨neg_nonpos.mpr (inv_nonneg.mpr W.eps_pos.le), le_rfl⟩) (hUball hyU) hrm
@@ -112,15 +111,15 @@ theorem StrongNeck.exists_windowed_transport_tolerance_on_compact
     rw [hh]
     apply hcomp.trans
     dsimp only [B]
-    nlinarith
+    nlinarith only [hconstant, W.eps_pos]
   have hnear : |c - W.model.S.scalar 0 y| < min eta (W.model.S.scalar 0 y / 4) := by
     have hh := (le_div_iff₀ (by positivity : 0 < 2 * B)).mp hdB
     have hm : 0 < min eta (W.model.S.scalar 0 y / 4) :=
-      lt_min heta (by linarith [nk.Q_pos])
-    nlinarith
+      lt_min heta (div_pos nk.Q_pos (by norm_num))
+    nlinarith only [hh, hm, hnear_bound]
   have hdc : delta < c := by
     have hh := (abs_lt.mp (hnear.trans_le (min_le_right _ _))).1
-    linarith [nk.Q_pos]
+    linarith only [hh, hdq, nk.Q_pos]
   have hc : 0 < c := W.eps_pos.trans hdc
   have hcQ : c * S.scalar t x = S.scalar t (W.embedding y) :=
     div_mul_cancel₀ _ W.scalar_pos.ne'
@@ -129,7 +128,7 @@ theorem StrongNeck.exists_windowed_transport_tolerance_on_compact
     exact mul_pos hc W.scalar_pos
   have hclower : W.model.S.scalar 0 y / 2 ≤ c := by
     have hh := (abs_lt.mp (hnear.trans_le (min_le_right _ _))).1
-    linarith [nk.Q_pos]
+    linarith only [hh, nk.Q_pos]
   have hcinv : c⁻¹ ≤ 2 / W.model.S.scalar 0 y := by
     have hh := inv_anti₀ (div_pos nk.Q_pos (by norm_num : (0 : ℝ) < 2)) hclower
     simpa only [inv_div] using hh
@@ -158,7 +157,7 @@ theorem StrongNeck.exists_windowed_transport_tolerance_on_compact
       (le_add_of_nonneg_right zero_le_one)).trans W.buffered_ball)
   have hb : -(c / delta) < -1 := by
     have hh : 1 < c / delta := (lt_div_iff₀ W.eps_pos).mpr (by simpa only [one_mul] using hdc)
-    linarith
+    linarith only [hh]
   have hscale : (delta * S.scalar t x)⁻¹ * S.scalar t (W.embedding y) = c / delta := by
     dsimp only [c]
     field_simp [W.eps_pos.ne', W.scalar_pos.ne']
@@ -171,7 +170,7 @@ theorem StrongNeck.exists_windowed_transport_tolerance_on_compact
     · have hh : -(delta * S.scalar t x)⁻¹ ≤ s / S.scalar t (W.embedding y) := by
         apply (le_div_iff₀ hQ).mpr
         simpa only [neg_mul, hscale] using hs.1
-      linarith
+      linarith only [hh]
     · exact add_le_of_nonpos_right (div_nonpos_of_nonpos_of_nonneg hs.2 hQ.le)
   have hregular : MapsTo (parabolicTime t (S.scalar t (W.embedding y)))
       (Ioo (-(c / delta)) 0) D.regular := by
@@ -182,7 +181,7 @@ theorem StrongNeck.exists_windowed_transport_tolerance_on_compact
     · have hh : -(delta * S.scalar t x)⁻¹ < s / S.scalar t (W.embedding y) := by
         apply (lt_div_iff₀ hQ).mpr
         simpa only [neg_mul, hscale] using hs.1
-      linarith
+      linarith only [hh]
     · exact add_lt_of_neg_right _ (div_neg_of_neg_of_pos hs.2 hQ)
   obtain ⟨nk', hnk⟩ := htransport c hc (hnear.trans_le (min_le_left _ _)) M S hS hQ
     hb hdomain hregular W.embedding hFsource rfl C

@@ -677,14 +677,14 @@ theorem hTR_of_driver_le_P6DP4E2 :
   let K : ℕ → RetainedCoreHistory.{u} := fun n =>
     (F.tower.history (ind n)).rescale_P6N (c n) (hc n)
   have hRlim : Tendsto R atTop atTop :=
-    tendsto_atTop_mono (fun n => by linarith [hRr n]) tendsto_natCast_atTop_atTop
+    tendsto_atTop_mono (fun n => by linarith only [hRr n]) tendsto_natCast_atTop_atTop
   -- hanchor0 ⇐ SLICE-BCBD2 G5 (C = 2), kernel frame (K, i, t, pm)
   have hact : ∀ n, (Kh n).activeStage (t n) = (i n).castSucc := fun n =>
     RetainedCoreHistory.activeStage_eq_castSucc_of_mem_P6FF (H := K n) (i n) (t n) (hslab n)
   have hRc : ∀ n, 0 < ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n) := fun n => by
     have h := (K n).scalar_of_incoming_P6X (i n) (hact n).symm (t n) (pm n) (y' n) (hy' n)
     rw [← h]
-    linarith [hcmpL n, hRpos n]
+    linarith only [hcmpL n, hRpos n]
   have hanchor0 := ObservedHistory.hanchor0_driver_of_kernel_comparable_P6SB2 Kh (K := K) rfl t y'
     (j := i) (yG := pm) (fun n => (hslab n).1) (fun n => (hslab n).2) hy'
     (fun n => ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n)) hRc (fun _ => rfl) R hRpos
@@ -692,15 +692,15 @@ theorem hTR_of_driver_le_P6DP4E2 :
   -- window / half-depth / seed-clock data at the R4 center (r := 1)
   have hwin' : ∀ T' : ℝ, 0 < T' → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ t n - T' / R n := by
     intro T' hT'
-    filter_upwards [haS (T' + 1) (by linarith)] with n hn
+    filter_upwards [haS (T' + 1) (by linarith only [hT'])] with n hn
     have h1 := hclose n
     have h2 : (T' + 1) / R n = T' / R n + 1 / R n := add_div _ _ _
-    linarith
+    linarith only [hn, h1, h2]
   have hhalf : ∀ᶠ n in atTop, (Tn n : ℝ) - (1 : ℝ) ^ 2 / 2 ≤ (t n : ℝ) := by
     filter_upwards [haS 1 one_pos, hTnS 1 one_pos] with n _ hn
-    linarith [hclose n]
+    linarith only [hn, hclose n]
   have htime : ∀ᶠ n in atTop, 2 * (1 : ℝ) ^ 2 ≤ (Tn n : ℝ) :=
-    Filter.Eventually.of_forall fun n => by linarith [hclock n, hone n]
+    Filter.Eventually.of_forall fun n => by linarith only [hclock n, hone n]
   have hL2 : Tendsto (fun n => L n - 2) atTop atTop :=
     (tendsto_atTop_add_const_right atTop (-2) hL).congr fun n => by ring
   have hRr1 : Tendsto (fun n => R n * (1 : ℝ) ^ 2) atTop atTop := by simpa using hRlim
@@ -716,14 +716,14 @@ theorem hTR_of_driver_le_P6DP4E2 :
     (Filter.Eventually.of_forall fun _ => hacc.trans (min_le_right _ _))
     (Filter.Eventually.of_forall fun _ => hord) (Filter.Eventually.of_forall fun _ => hrad)
     (fun T' hT' C hC => by
-      filter_upwards [hsepWK' (T' + 1) (by linarith) C hC] with n hn e _ b he
+      filter_upwards [hsepWK' (T' + 1) (by linarith only [hT']) C hC] with n hn e _ b he
       refine hn e b ?_
       have h1 := hclose n
       have h2 : (T' + 1) / R n = T' / R n + 1 / R n := add_div _ _ _
-      linarith)
+      linarith only [he, h1, h2])
     (fun T' hT' => by
       filter_upwards [hwin' T' hT'] with n hn
-      linarith [hone n])
+      linarith only [hn, hone n])
     hgood' hwin'
   obtain ⟨σd, hσd, hDE⟩ := ObservedHistory.exists_subseq_forall_depthExtendable_kappaC_P6KA Kh t y'
     R hRpos hRlim hhsurvive hanchor0 hhextend hr₀ hw hhseed hκ (fun _ => 1 / 200) hradii hhkappaC

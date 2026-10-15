@@ -52,36 +52,41 @@ theorem exists_capWindow_persistence_inputs_eventually {P₀ : OrientedThreeStag
     obtain ⟨N, hN⟩ := exists_nat_gt (1 / c)
     filter_upwards [eventually_ge_atTop N] with n hn
     have hn' : (N : ℝ) ≤ n := by exact_mod_cast hn
-    rw [div_le_iff₀ (by positivity)]
-    have := (div_lt_iff₀ hc).mp hN
-    nlinarith
+    rw [div_le_iff₀ (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one)]
+    calc (1 : ℝ) ≤ (N : ℝ) * c := ((div_lt_iff₀ hc).mp hN).le
+      _ ≤ ((n : ℝ) + 1) * c := mul_le_mul_of_nonneg_right
+        (hn'.trans (le_add_of_nonneg_right zero_le_one)) hc.le
+      _ = c * ((n : ℝ) + 1) := mul_comm _ _
   have hbig : ∀ c : ℝ, ∀ᶠ n : ℕ in atTop, c ≤ (n : ℝ) + 1 := by
     intro c
     obtain ⟨N, hN⟩ := exists_nat_gt c
     filter_upwards [eventually_ge_atTop N] with n hn
     have hn' : (N : ℝ) ≤ n := by exact_mod_cast hn
-    linarith
+    exact hN.le.trans (hn'.trans (le_add_of_nonneg_right zero_le_one))
   filter_upwards [hinv δ₀ hδ₀, hinv ζ₀ hζ₀, hbig Rw, eventually_ge_atTop m₀, hbig (1 / Cbirth),
     hbig (1 / a₀)] with n hδ hζ hR hm hCb ha
   obtain ⟨hacc, hD, hrad, hord, hdel⟩ := hpar n
   have hq := hqcan n
-  have hq0 : 0 < qcan n := lt_of_lt_of_le (by positivity) hq
-  refine ⟨hdel.trans hδ, hR.trans (hD.trans hrad), le_trans hm (by omega), hacc.trans hζ,
+  have hq0 : 0 < qcan n := lt_of_lt_of_le
+    (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one) hq
+  refine ⟨hdel.trans hδ, hR.trans (hD.trans hrad),
+    (hm.trans (Nat.le_add_right n 2)).trans hord, hacc.trans hζ,
     fun i b => ?_, hq0, hrec n, hGinit n, hslabs n, fun v _ hv =>
       ⟨hv.trans_lt (hbefore n).1.2, (G n).derivativeBoundBefore_mono hv (hbefore n).2⟩⟩
   have hs := hscale n i b
   have hCb' : 1 ≤ Cbirth * ((n : ℝ) + 1) := by
-    rw [div_le_iff₀ hC] at hCb
-    linarith
+    calc (1 : ℝ) ≤ ((n : ℝ) + 1) * Cbirth := (div_le_iff₀ hC).mp hCb
+      _ = Cbirth * ((n : ℝ) + 1) := mul_comm _ _
   have ha' : 1 ≤ a₀ * ((n : ℝ) + 1) := by
-    rw [div_le_iff₀ ha₀] at ha
-    linarith
+    calc (1 : ℝ) ≤ ((n : ℝ) + 1) * a₀ := (div_le_iff₀ ha₀).mp ha
+      _ = a₀ * ((n : ℝ) + 1) := mul_comm _ _
   constructor
   · calc qcan n ≤ Cbirth * ((n : ℝ) + 1) * qcan n := le_mul_of_one_le_left hq0.le hCb'
-      _ = Cbirth * (((n : ℝ) + 1) * qcan n) := by ring
+      _ = Cbirth * (((n : ℝ) + 1) * qcan n) := mul_assoc _ _ _
       _ ≤ Cbirth * ((records n i).static b).neck.scale := mul_le_mul_of_nonneg_left hs hC.le
-  · have hn1 : (1 : ℝ) ≤ (n : ℝ) + 1 := by linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
-    have hsq : (n : ℝ) + 1 ≤ ((n : ℝ) + 1) * qcan n := by nlinarith
+  · have hn1 : (1 : ℝ) ≤ (n : ℝ) + 1 := le_add_of_nonneg_left (Nat.cast_nonneg n)
+    have hsq : (n : ℝ) + 1 ≤ ((n : ℝ) + 1) * qcan n :=
+      le_mul_of_one_le_right (zero_le_one.trans hn1) (hn1.trans hq)
     calc (1 : ℝ) ≤ a₀ * ((n : ℝ) + 1) := ha'
       _ ≤ a₀ * (((n : ℝ) + 1) * qcan n) := mul_le_mul_of_nonneg_left hsq ha₀.le
       _ ≤ a₀ * ((records n i).static b).neck.scale := mul_le_mul_of_nonneg_left hs ha₀.le

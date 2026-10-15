@@ -90,7 +90,9 @@ theorem exists_spatial_neck_disjoint_sphere_annulus_tolerance :
   have hc4 : |c| ≤ 4 := by
     rw [abs_le] at ha ⊢
     have h := abs_lt.mp hc
-    constructor <;> linarith
+    constructor
+    · linarith only [ha.1, h.1]
+    · linarith only [ha.2, h.2]
   obtain ⟨η, h, hh, hbound, hcpoint, hmem, heq⟩ :=
     hgraph eps heps M g p₁ p₀ nk₁ nk₀ u₁ u₀ b c
       (hb.trans (by norm_num)) hc4 hmeet.symm
@@ -99,9 +101,11 @@ theorem exists_spatial_neck_disjoint_sphere_annulus_tolerance :
     have h := abs_lt.mp (hbound q)
     have hc' := abs_lt.mp hc
     rw [abs_lt]
-    constructor <;> linarith
+    constructor
+    · linarith only [h.1, hc'.1]
+    · linarith only [h.2, hc'.2]
   have hlen : (4 : ℝ) < eps⁻¹ :=
-    (lt_inv_comm₀ (by norm_num) nk₀.eps_pos).mpr (by linarith [nk₀.eps_small])
+    (lt_inv_comm₀ (by norm_num) nk₀.eps_pos).mpr (by linarith only [nk₀.eps_small])
   have hne : ∀ q, a ≠ h q := by
     intro q hqa
     apply disjoint_left.mp hdisj ⟨q, rfl⟩
@@ -128,12 +132,12 @@ theorem exists_spatial_neck_disjoint_sphere_annulus_tolerance :
     have h := abs_lt.mp (hsmall z.1)
     have ha' := abs_le.mp ha
     refine ⟨mem_univ _, ?_, ?_⟩
-    · rcases hz' with hz' | hz' <;> linarith [hz'.1, hz'.2]
-    · rcases hz' with hz' | hz' <;> linarith [hz'.1, hz'.2]
+    · rcases hz' with hz' | hz' <;> linarith only [ha'.1, ha'.2, h.1, h.2, hz'.1, hz'.2]
+    · rcases hz' with hz' | hz' <;> linarith only [ha'.1, ha'.2, h.1, h.2, hz'.1, hz'.2]
   have hsource : {z : Cylinder | z.2 ∈ uIcc a (h z.1)} ⊆ nk₀.map.source := by
     intro z hz
     have hz' := hband4 hz
-    exact nk₀.domain ⟨hz'.1, by linarith [hz'.2.1], by linarith [hz'.2.2]⟩
+    exact nk₀.domain ⟨hz'.1, by linarith only [hlen, hz'.2.1], by linarith only [hlen, hz'.2.2]⟩
   obtain ⟨F, hF, hformula, hFimage, hcompact, hfront⟩ := exists_graphBand_partialDiffeomorph
     nk₀.map (fun _ => a) h contMDiff_const hh hne hsource
   obtain ⟨K, hK⟩ := exists_compactDomain_of_cylinder_slab F zero_lt_one hF
@@ -171,7 +175,7 @@ theorem exists_spatial_neck_disjoint_sphere_annulus_tolerance :
     rintro x ⟨z, hz, rfl⟩
     have hz' := hband4 hz
     exact nk₀.scalar_bounds_on_image_window
-      ⟨z, ⟨hz'.1, by linarith [hz'.2.1], by linarith [hz'.2.2]⟩, rfl⟩
+      ⟨z, ⟨hz'.1, by linarith only [hlen, hz'.2.1], by linarith only [hlen, hz'.2.2]⟩, rfl⟩
   refine ⟨η, h, K, F, hh, hsmall, horder, hcpoint, heq, hkrange, hKinterior, hKfront, hF,
     fun q t => hformula (q, t), hK, ?_, hscalar, ?_⟩
   · rw [hkrange]

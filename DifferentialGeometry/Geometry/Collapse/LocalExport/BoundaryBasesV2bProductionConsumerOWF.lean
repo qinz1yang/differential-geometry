@@ -80,9 +80,9 @@ theorem a4_fibre_exits_OWF (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
           Bs.fibre 1 y ∩ {p | C.toChain.heightRatio p = 4 * Δ}) ∧
       (∀ y ∈ Bs.base 2, Nonempty (Bs.fibre 2 y ≃ₜ Metric.sphere (0 : E3) 1) ∨
         Nonempty (Bs.fibre 2 y ≃ₜ Circle × Circle)) := by
-  obtain ⟨Bs, WF⟩ := C.exists_boundaryGaf02BasesV2b_OWF hβ2 hγ hd hK hn hμ hτ hσc hb hc hC hε0 hε
-    hγc hγc1 hβc1
-  exact ⟨Bs, WF.circle_fibre_OWF, WF.edge_fibre_OWF, WF.slim_fibre_OWF⟩
+  exact Exists.elim
+    (C.exists_boundaryGaf02BasesV2b_OWF hβ2 hγ hd hK hn hμ hτ hσc hb hc hC hε0 hε hγc hγc1 hβc1)
+    (fun Bs WF => ⟨Bs, WF.circle_fibre_OWF, WF.edge_fibre_OWF, WF.slim_fibre_OWF⟩)
 
 end BoundaryGaf02ChainE
 

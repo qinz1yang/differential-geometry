@@ -143,6 +143,43 @@ theorem strongNeckBackground_time_difference_tensor
   simp only [heq]
   ring
 
+private theorem strongNeckBackground_time_difference_norm_le
+    (ε v : ℝ) (hv : v ∈ Icc (-1 : ℝ) 0) (x : spatialNeckBuffer ε) :
+    Real.sqrt (normSq0S (strongNeckBackgroundMetric ε v) x 2
+      (metricTensorField (strongNeckBackgroundMetric ε (-1)) x -
+        metricTensorField (strongNeckBackgroundMetric ε 0) x)) ≤ 6 * Real.sqrt 3 := by
+  have hmetric (t : ℝ) (ht : t ∈ Icc (-1 : ℝ) 0) :
+      Real.sqrt (normSq0S (strongNeckBackgroundMetric ε v) x 2
+        (metricTensorField (strongNeckBackgroundMetric ε t) x)) ≤ 3 * Real.sqrt 3 := by
+    have h := (shrinkingCylinder_backward_forward_reference_equivalent (1 - t) v
+      (by constructor <;> linarith [ht.1, ht.2]) hv).2 x.1 (mem_univ _)
+    simp only [sub_sub_cancel] at h
+    have heq : ∀ V : TangentSpace SpatialNeckCylinderModel x,
+        (3 : ℝ)⁻¹ * (strongNeckBackgroundMetric ε t).inner x V V ≤
+            (strongNeckBackgroundMetric ε v).inner x V V ∧
+          (strongNeckBackgroundMetric ε v).inner x V V ≤
+            3 * (strongNeckBackgroundMetric ε t).inner x V V := by
+      intro V
+      rw [strongNeckBackgroundMetric_of_nonpos ε t ht.2,
+        strongNeckBackgroundMetric_of_nonpos ε v hv.2,
+        SmoothRiemannianMetric.restrictOpen_inner,
+        SmoothRiemannianMetric.restrictOpen_inner]
+      exact h V
+    have hb := covNorm0_le (strongNeckBackgroundMetric ε t)
+      (strongNeckBackgroundMetric ε v) x (by norm_num : (1 : ℝ) ≤ 3) heq
+    have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3 := by simp
+    rw [hdim] at hb
+    exact hb
+  have hn0 := hmetric 0 (by norm_num)
+  have hn1 := hmetric (-1) (by norm_num)
+  have htri := _root_.DifferentialGeometry.Tensor0SBundle.sqrt_normSq0S_add_le
+    (strongNeckBackgroundMetric ε v) x 2
+    (metricTensorField (strongNeckBackgroundMetric ε (-1)) x)
+    (-metricTensorField (strongNeckBackgroundMetric ε 0) x)
+  simp only [_root_.DifferentialGeometry.Tensor0SBundle.normSq0S_neg] at htri
+  rw [sub_eq_add_neg]
+  exact htri.trans (by linarith only [hn0, hn1])
+
 theorem strongNeckBackground_time_difference_covNorm_le
     (ε u v : ℝ) (hu : u ∈ Icc (-1 : ℝ) 0) (hv : v ∈ Icc (-1 : ℝ) 0)
     (r : ℕ) (x : spatialNeckBuffer ε) :
@@ -155,50 +192,8 @@ theorem strongNeckBackground_time_difference_covNorm_le
   | zero =>
     rw [strongNeckBackground_time_difference_tensor ε u v hu.2 hv.2,
       tensor02CovDerivNormWith_smul, abs_sub_comm v u]
-    have hmetric (t : ℝ) (ht : t ∈ Icc (-1 : ℝ) 0) :
-        tensor02CovDerivNormWith 0 (metricTensorField (strongNeckBackgroundMetric ε t))
-          (strongNeckBackgroundMetric ε v) (strongNeckBackgroundMetric ε v) x ≤
-          3 * Real.sqrt 3 := by
-      have h := (shrinkingCylinder_backward_forward_reference_equivalent (1 - t) v
-        (by constructor <;> linarith [ht.1, ht.2]) hv).2 x.1 (mem_univ _)
-      have heq : ∀ V : TangentSpace SpatialNeckCylinderModel x,
-          (3 : ℝ)⁻¹ * (strongNeckBackgroundMetric ε t).inner x V V ≤
-              (strongNeckBackgroundMetric ε v).inner x V V ∧
-            (strongNeckBackgroundMetric ε v).inner x V V ≤
-              3 * (strongNeckBackgroundMetric ε t).inner x V V := by
-        intro V
-        simpa only [sub_sub_cancel, strongNeckBackgroundMetric_of_nonpos ε t ht.2,
-          strongNeckBackgroundMetric_of_nonpos ε v hv.2,
-          SmoothRiemannianMetric.restrictOpen_inner] using h V
-      have hb := covNorm0_le (strongNeckBackgroundMetric ε t)
-        (strongNeckBackgroundMetric ε v) x (by norm_num : (1 : ℝ) ≤ 3) heq
-      change Real.sqrt (normSq0S (strongNeckBackgroundMetric ε v) x 2
-        (metricTensorField (strongNeckBackgroundMetric ε t) x)) ≤ 3 * Real.sqrt 3
-      simpa only [metricCovDerivNorm, metricCovDeriv, Nat.rec_zero,
-        show Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3 by simp,
-        Nat.cast_ofNat] using hb
-    have hn0 := hmetric 0 (by norm_num)
-    have hn1 := hmetric (-1) (by norm_num)
-    have hsub : tensor02CovDerivNormWith 0
-        (metricTensorField (strongNeckBackgroundMetric ε (-1)) -
-          metricTensorField (strongNeckBackgroundMetric ε 0))
-        (strongNeckBackgroundMetric ε v) (strongNeckBackgroundMetric ε v) x ≤
-          6 * Real.sqrt 3 := by
-      have htri := _root_.DifferentialGeometry.Tensor0SBundle.sqrt_normSq0S_add_le
-        (strongNeckBackgroundMetric ε v) x 2
-        (metricTensorField (strongNeckBackgroundMetric ε (-1)) x)
-        (-metricTensorField (strongNeckBackgroundMetric ε 0) x)
-      simp only [_root_.DifferentialGeometry.Tensor0SBundle.normSq0S_neg] at htri
-      change Real.sqrt (normSq0S (strongNeckBackgroundMetric ε v) x 2
-        (metricTensorField (strongNeckBackgroundMetric ε (-1)) x -
-          metricTensorField (strongNeckBackgroundMetric ε 0) x)) ≤ _
-      rw [sub_eq_add_neg]
-      change Real.sqrt (normSq0S (strongNeckBackgroundMetric ε v) x 2
-        (metricTensorField (strongNeckBackgroundMetric ε 0) x)) ≤ 3 * Real.sqrt 3 at hn0
-      change Real.sqrt (normSq0S (strongNeckBackgroundMetric ε v) x 2
-        (metricTensorField (strongNeckBackgroundMetric ε (-1)) x)) ≤ 3 * Real.sqrt 3 at hn1
-      exact htri.trans (by linarith)
-    exact mul_le_mul_of_nonneg_left hsub (abs_nonneg _)
+    exact mul_le_mul_of_nonneg_left
+      (strongNeckBackground_time_difference_norm_le ε v hv x) (abs_nonneg _)
   | succ r =>
     rw [tensor02CovDerivNormWith, tensor02_cov_deriv_eq_cov_deriv_of_field,
       covDerivOfField_sub, ← tensor02_cov_deriv_eq_cov_deriv_of_field,

@@ -308,13 +308,14 @@ theorem hNoEscPos_of_ABC_v2_O51 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   intro A hA s y z ρ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11
   have a1 := hA1 A hA s y z ρ h1 h2 h3 h5 h6 h8 h9 h10 h11
   have a2 := hA2 A hA s y ρ h1 h2 h3 h5 h6 h9 h11 a1
-  obtain ⟨LM, mLM, cLM, iLM, sLM, gL, x₀, f, hf, hmetric, φ, hL, γ, hγ0, hiso, hblow, hnk⟩ :=
+  obtain ⟨LM, mLM, cLM, iLM, sLM, gL, x₀, f, hf, hmetric, φ, hL, γ, hγ⟩ :=
     hB1 A hA s y z ρ h1 h2 h3 h4 h5 h6 h8 h9 h10 h11 a1 a2
-  obtain ⟨CM, j1, j2, j3, gC, c₀, ψ, hC0, hCpos, hψ0, hdil, -⟩ :=
-    hB3 A hA s y ρ h5 h6 h11 LM mLM cLM iLM sLM gL x₀ f hf hmetric φ hL γ ⟨hγ0, hiso, hblow⟩ hnk
+  have hRay := And.intro hγ.1 (And.intro hγ.2.1 hγ.2.2.1)
+  obtain ⟨CM, j1, j2, j3, gC, c₀, ψ, hCone⟩ :=
+    hB3 A hA s y ρ h5 h6 h11 LM mLM cLM iLM sLM gL x₀ f hf hmetric φ hL γ hRay hγ.2.2.2
   exact hC2 A hA s y ρ h5 h6 h11 LM inferInstance cLM iLM inferInstance sLM gL x₀ f hf φ hL γ
-    ⟨hγ0, hiso, hblow⟩ CM j1 j2 j3 gC c₀ ψ hC0 hCpos hψ0 hdil
+    hRay CM j1 j2 j3 gC c₀ ψ hCone.1 hCone.2.1 hCone.2.2.1 hCone.2.2.2.1
     (hC1 A hA s y ρ h1 h2 h3 h5 h6 h9 h11 LM inferInstance cLM iLM inferInstance sLM gL x₀ f hf φ
-      hL γ ⟨hγ0, hiso, hblow⟩ CM j1 j2 j3 gC c₀ ψ hC0 hCpos hψ0)
+      hL γ hRay CM j1 j2 j3 gC c₀ ψ hCone.1 hCone.2.1 hCone.2.2.1)
 
 end GC.LongTime.Ch12

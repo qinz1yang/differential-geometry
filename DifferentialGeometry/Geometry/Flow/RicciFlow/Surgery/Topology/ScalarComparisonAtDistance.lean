@@ -52,25 +52,28 @@ theorem exists_scalar_bounds_at_distance_of_final_slab_window_of_le_coneAccuracy
   obtain ⟨Q₁, Λ₁, hQ₁, hΛ₁, hcone⟩ :=
     exists_scalar_bound_at_distance_of_final_slab_window_of_le_coneAccuracy hεle κ C1 C2 hκ
       Ctime Cgrad hphi A hA
-  refine ⟨2 * Q₁, 2 * Q₁ * Λ₁, by linarith, by nlinarith, ?_⟩
+  refine ⟨2 * Q₁, 2 * Q₁ * Λ₁, by linarith only [hQ₁],
+    by nlinarith only [hQ₁, hΛ₁], ?_⟩
   intro H hend t S hS y q ρ hq1 hΛq hwin hW hderiv hfinal hgrad hpinch hpinchF hnc hρ z hz
+  have hQ0 : 0 < 2 * Q₁ := by linarith only [hQ₁]
+  have hΛ0 : 0 < Λ₁ := lt_of_lt_of_le zero_lt_one hΛ₁
+  have hq0 : 0 < q := lt_of_lt_of_le zero_lt_one hq1
   have hRy : 0 < S.flow.scalar t y :=
-    (mul_pos (mul_pos (by linarith : (0 : ℝ) < 2 * Q₁) (by linarith : (0 : ℝ) < Λ₁))
-      (by linarith : (0 : ℝ) < q)).trans hΛq
-  have hΛle : Λ₁ ≤ 2 * Q₁ * Λ₁ := by nlinarith
-  have hup := hcone H hend S hS y q ρ hq1 (by nlinarith)
+    (mul_pos (mul_pos hQ0 hΛ0) hq0).trans hΛq
+  have hΛle : Λ₁ ≤ 2 * Q₁ * Λ₁ := by nlinarith only [hQ₁, hΛ₁]
+  have hup := hcone H hend S hS y q ρ hq1
+    ((mul_le_mul_of_nonneg_right hΛle hq0.le).trans_lt hΛq)
     (hwin.trans (sub_le_sub_left (div_le_div_of_nonneg_right hΛle hRy.le) _)) hW hderiv hfinal
     hgrad hpinch hpinchF hnc (hΛle.trans hρ) z hz
-  refine ⟨?_, hup.trans (by nlinarith)⟩
+  refine ⟨?_, hup.trans (by nlinarith only [hQ₁, hRy])⟩
   by_contra hlow
   rw [not_le] at hlow
-  have hQ0 : 0 < 2 * Q₁ := by linarith
   set c := (2 * Q₁)⁻¹ * S.flow.scalar t y with hcdef
   have hc0 : 0 < c := by positivity
   have hcle : c ≤ S.flow.scalar t y := by
     rw [hcdef]
-    have : (2 * Q₁)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (by linarith)
-    nlinarith
+    have hinv : (2 * Q₁)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (by linarith only [hQ₁])
+    exact (mul_le_mul_of_nonneg_right hinv hRy.le).trans_eq (one_mul _)
   have hcont : Continuous (S.flow.scalar t) :=
     (metricScalar_smooth (S.flow.base.metric t)).continuous
   have hzy : riemannianEDistOf (S.flow.base.metric t) z y <
@@ -81,14 +84,15 @@ theorem exists_scalar_bounds_at_distance_of_final_slab_window_of_le_coneAccuracy
     hcont hzy ⟨hlow.le, hcle⟩
   have hρ0 : 0 < ρ := by
     by_contra hρn
-    have := mul_nonpos_of_nonpos_of_nonneg (not_lt.mp hρn) (Real.sqrt_nonneg (S.flow.scalar t y))
-    nlinarith
+    have hnonpos := mul_nonpos_of_nonpos_of_nonneg (not_lt.mp hρn)
+      (Real.sqrt_nonneg (S.flow.scalar t y))
+    exact (not_le_of_gt (mul_pos hQ0 hΛ0)) (hρ.trans hnonpos)
   have hsq : Real.sqrt (S.flow.scalar t y) / (2 * Q₁) ≤ Real.sqrt c := by
     rw [← Real.sqrt_sq hQ0.le, ← Real.sqrt_div' _ (sq_nonneg _)]
     · apply Real.sqrt_le_sqrt
       rw [hcdef, div_le_iff₀ (by positivity)]
       have : (2 * Q₁)⁻¹ * (2 * Q₁) ^ 2 = 2 * Q₁ := by field_simp
-      nlinarith
+      nlinarith only [hQ₁, hRy, this]
   have hΛw : Λ₁ ≤ ρ * Real.sqrt (S.flow.scalar t w) := by
     rw [hw]
     calc Λ₁ = 2 * Q₁ * Λ₁ / (2 * Q₁) := by field_simp
@@ -98,7 +102,7 @@ theorem exists_scalar_bounds_at_distance_of_final_slab_window_of_le_coneAccuracy
       _ ≤ ρ * Real.sqrt c := mul_le_mul_of_nonneg_left hsq hρ0.le
   have hqw : Λ₁ * q < S.flow.scalar t w := by
     rw [hw, hcdef, lt_inv_mul_iff₀ hQ0]
-    nlinarith
+    nlinarith only [hΛq]
   have hwinw : H.time (Fin.last H.eventCount) ≤ t - Λ₁ / S.flow.scalar t w := by
     rw [hw, hcdef]
     have : Λ₁ / ((2 * Q₁)⁻¹ * S.flow.scalar t y) = 2 * Q₁ * Λ₁ / S.flow.scalar t y := by
@@ -116,7 +120,7 @@ theorem exists_scalar_bounds_at_distance_of_final_slab_window_of_le_coneAccuracy
   rw [hw, hcdef] at hback
   have : Q₁ * ((2 * Q₁)⁻¹ * S.flow.scalar t y) = S.flow.scalar t y / 2 := by
     field_simp
-  linarith
+  linarith only [hback, this, hRy]
 
 theorem eventually_scalar_bounds_at_distance_extendAt_of_le_coneAccuracy
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 ρ qcan : ℝ} (hκ : 0 < κ) (hρ : 0 < ρ)

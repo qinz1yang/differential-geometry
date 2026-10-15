@@ -71,10 +71,12 @@ theorem exists_nonneg_metric_dihedral74 :
 theorem sectionalBoundedBelow_zero_of_euclidean74 {P : ConnectedClosedOrientedManifold.{u} 3}
     (G : GC.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hG : G.model = .euclidean) :
     SectionalBoundedBelow G.metric 0 := by
-  have hA : GC.Geometry.HasThurstonAtlas G.metric .euclidean := hG ▸ G.atlas
+  have hA : GC.Geometry.HasThurstonAtlas G.metric .euclidean :=
+    Eq.mp (congrArg (GC.Geometry.HasThurstonAtlas G.metric) hG) G.atlas
   have hc := (GC.Geometry.hasConstantSectionalCurvature_iff G.metric 0).mp
     (GC.Geometry.hasConstantSectionalCurvature_of_hasThurstonAtlas_euclidean hA)
-  exact sectionalBoundedBelow_zero_of_rm04_eq_mul_gram74 G.metric le_rfl hc
+  intro x v w
+  simpa only [pow_two] using (hc x v w).ge
 
 section SphereTwoTimesCircle
 

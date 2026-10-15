@@ -111,7 +111,7 @@ private theorem joint_observation_step
     -, hτ, hδ₁, hρ₁, hε₁, -, hκ, ha₀, hcl₁⟩ := hcn B ε Λ hB hε hε'
       (hεbarε.trans (min_le_left _ _)) hΛ
   obtain ⟨δR, ρR, εR, DR, mR, κR, hδR, hρR, hεR, _, hκR, hNCR⟩ :=
-    hregular (B + 1) ε Λ (by linarith) hε hε'
+    hregular (B + 1) ε Λ (by linarith only [hB]) hε hε'
       (hεbarε.trans (min_le_right _ _)) hΛ
   obtain ⟨p₀, δbound, ρbound, v, hacc, hD, hm, hδbound, hδle, hρbound, hρle, hΛle, hv, hnext⟩ :=
     hstepε C1 C2 C1s C2s (max q₀ q₁) τmin
@@ -132,7 +132,7 @@ private theorem joint_observation_step
     have hprod : δbound * (2 * Λ) ≤ 1 :=
       (le_div_iff₀ (by positivity : 0 < 2 * Λ)).mp (by simpa only [one_div] using hδΛ)
     have hle := mul_le_mul_of_nonneg_right hΛle hδbound.le
-    nlinarith
+    nlinarith only [hprod, hle]
   obtain ⟨hacc, haccR⟩ := le_min_iff.mp hacc
   obtain ⟨hD, hDR⟩ := max_le_iff.mp hD
   obtain ⟨hm, hmR⟩ := max_le_iff.mp hm
@@ -147,7 +147,7 @@ private theorem joint_observation_step
       H.NoncollapsedBefore κR ε H.horizon := by
     intro H A p records hHB hfamily
     exact hNCR p₀ δbound ρbound haccR hDR hmR hδRle hρRle hΛle
-      H A p records (by linarith) hfamily
+      H A p records (by linarith only [hHB]) hfamily
   refine ⟨p₀, δbound, ρbound, v, ε, κR, haccRequest, hDRequest, hmRequest,
     hδRequest, hρRequest, hrec, hδbound, hρbound, hv, hε, hε', hκR,
     hnoncollapse, ?_⟩

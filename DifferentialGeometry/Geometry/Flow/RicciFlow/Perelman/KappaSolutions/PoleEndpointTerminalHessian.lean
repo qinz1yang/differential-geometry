@@ -150,49 +150,51 @@ theorem HalfLineMetricConvergenceData.poleEndpoint_chart_hessian_of_gradient_con
     exact (Eventually.of_forall fun n z hz =>
       ((hfn n z hz).fderiv_right (m := 1) (by decide)).continuousAt.continuousWithinAt).frequently
   have hVcont : ContinuousOn V₀ W := by
-    apply continuousOn_pi.mpr
-    intro ijk
-    have hsubset : W ⊆ interior (extChartAt I α).target := by
-      rw [(isOpen_extChartAt_target (I := I) α).interior_eq]
-      exact hWK.trans hKt
-    exact ((chartGramOnE_contDiffOn (co.gInf 0) α ijk.1 ijk.2.1).continuousOn.mono
-      (hWK.trans hKt)).prodMk
-      (((chartRicciTensor_contDiffOn_interior (co.gInf 0) α ijk.1 ijk.2.1).continuousOn.mono
-        hsubset).prodMk
-        ((chartChristoffel_contDiffOn_interior (co.gInf 0) α
-          ijk.1 ijk.2.1 ijk.2.2).continuousOn.mono
-          hsubset))
+    as_aux_lemma =>
+      apply continuousOn_pi.mpr
+      intro ijk
+      have hsubset : W ⊆ interior (extChartAt I α).target := by
+        rw [(isOpen_extChartAt_target (I := I) α).interior_eq]
+        exact hWK.trans hKt
+      exact ((chartGramOnE_contDiffOn (co.gInf 0) α ijk.1 ijk.2.1).continuousOn.mono
+        (hWK.trans hKt)).prodMk
+        (((chartRicciTensor_contDiffOn_interior (co.gInf 0) α ijk.1 ijk.2.1).continuousOn.mono
+          hsubset).prodMk
+          ((chartChristoffel_contDiffOn_interior (co.gInf 0) α
+            ijk.1 ijk.2.1 ijk.2.2).continuousOn.mono
+            hsubset))
   have hD2eq (n : ℕ) (z : E) (hz : z ∈ W) :
       fderiv ℝ (fderiv ℝ (fn n)) z = Dn n z := by
-    have hzt : z ∈ (extChartAt I α).target := hKt (hWK hz)
-    let x := (extChartAt I α).symm z
-    have hx : x ∈ (chartAt H α).source := by
-      simpa only [extChartAt_source] using (extChartAt I α).map_target hzt
-    have hxy : extChartAt I α x = z := (extChartAt I α).right_inv hzt
-    have hgood : x ∈ chartLeviCivitaGoodSet (I := I) α := by
-      rw [chartLeviCivitaGoodSet_eq_extChartAt_source]
-      exact (extChartAt I α).map_target hzt
-    have hcomponent (i j : Fin (Module.finrank ℝ E)) :
-        fderiv ℝ (fderiv ℝ (fn n)) z (B i) (B j) = Qn n z i j := by
-      let ev : (E →L[ℝ] ℝ) →L[ℝ] ℝ := ContinuousLinearMap.apply ℝ ℝ (B j)
-      have hfd : DifferentiableAt ℝ (fderiv ℝ (fn n)) z :=
-        ((hfn n z hz).fderiv_right (m := 1) (by decide)).differentiableAt_one
-      have heval : chartIteratedPartialDeriv (I := I) α (fun x => ell (x, θ n)) i j z =
-          fderiv ℝ (fderiv ℝ (fn n)) z (B i) (B j) := by
-        change fderiv ℝ (ev ∘ fderiv ℝ (fn n)) z (B i) = _
-        rw [fderiv_comp z ev.differentiableAt hfd, ev.fderiv]
-        rfl
-      have hh := gradientRicciSoliton_chartIteratedPartialDeriv (hsol n) α hx i j
-      rw [hxy, ricciTensor_chartBasisVec_alpha_eq (co.gInf (1 - θ n)) α i j hgood,
-        hxy] at hh
-      rw [← heval]
-      exact hh
-    calc
-      fderiv ℝ (fderiv ℝ (fn n)) z = ∑ i, (β i).smulRight (∑ j,
-          fderiv ℝ (fderiv ℝ (fn n)) z (B i) (B j) • β j) :=
-        bilinear_basis_reconstruction B (fderiv ℝ (fderiv ℝ (fn n)) z)
-      _ = Dn n z := by
-        simp only [Dn, hcomponent]
+    as_aux_lemma =>
+      have hzt : z ∈ (extChartAt I α).target := hKt (hWK hz)
+      let x := (extChartAt I α).symm z
+      have hx : x ∈ (chartAt H α).source := by
+        simpa only [extChartAt_source] using (extChartAt I α).map_target hzt
+      have hxy : extChartAt I α x = z := (extChartAt I α).right_inv hzt
+      have hgood : x ∈ chartLeviCivitaGoodSet (I := I) α := by
+        rw [chartLeviCivitaGoodSet_eq_extChartAt_source]
+        exact (extChartAt I α).map_target hzt
+      have hcomponent (i j : Fin (Module.finrank ℝ E)) :
+          fderiv ℝ (fderiv ℝ (fn n)) z (B i) (B j) = Qn n z i j := by
+        let ev : (E →L[ℝ] ℝ) →L[ℝ] ℝ := ContinuousLinearMap.apply ℝ ℝ (B j)
+        have hfd : DifferentiableAt ℝ (fderiv ℝ (fn n)) z :=
+          ((hfn n z hz).fderiv_right (m := 1) (by decide)).differentiableAt_one
+        have heval : chartIteratedPartialDeriv (I := I) α (fun x => ell (x, θ n)) i j z =
+            fderiv ℝ (fderiv ℝ (fn n)) z (B i) (B j) := by
+          change fderiv ℝ (ev ∘ fderiv ℝ (fn n)) z (B i) = _
+          rw [fderiv_comp z ev.differentiableAt hfd, ev.fderiv]
+          rfl
+        have hh := gradientRicciSoliton_chartIteratedPartialDeriv (hsol n) α hx i j
+        rw [hxy, ricciTensor_chartBasisVec_alpha_eq (co.gInf (1 - θ n)) α i j hgood,
+          hxy] at hh
+        rw [← heval]
+        exact hh
+      calc
+        fderiv ℝ (fderiv ℝ (fn n)) z = ∑ i, (β i).smulRight (∑ j,
+            fderiv ℝ (fderiv ℝ (fn n)) z (B i) (B j) • β j) :=
+          bilinear_basis_reconstruction B (fderiv ℝ (fderiv ℝ (fn n)) z)
+        _ = Dn n z := by
+          simp only [Dn, hcomponent]
   intro y hy
   have hDprod : Tendsto (fun ny : ℕ × E => fderiv ℝ (fn ny.1) ny.2)
       (atTop ×ˢ 𝓝 y) (𝓝 (fderiv ℝ f₁ y)) := by
@@ -204,12 +206,13 @@ theorem HalfLineMetricConvergenceData.poleEndpoint_chart_hessian_of_gradient_con
         hgradient.tendstoLocallyUniformlyOn y hy)
   have hVprod : Tendsto (fun ny : ℕ × E => Vn ny.1 ny.2)
       (atTop ×ˢ 𝓝 y) (𝓝 (V₀ y)) := by
-    have hbase : Tendsto (fun ny : ℕ × E => V₀ ny.2)
-        (atTop ×ˢ 𝓝[W] y) (𝓝 (V₀ y)) :=
-      (hVcont y hy).tendsto.comp tendsto_snd
-    simpa only [hW.nhdsWithin_eq hy] using hbase.congr_uniformity
-      (tendstoLocallyUniformlyOn_iff_forall_tendsto.mp
-        hVconv.tendstoLocallyUniformlyOn y hy)
+    as_aux_lemma =>
+      have hbase : Tendsto (fun ny : ℕ × E => V₀ ny.2)
+          (atTop ×ˢ 𝓝[W] y) (𝓝 (V₀ y)) :=
+        (hVcont y hy).tendsto.comp tendsto_snd
+      simpa only [hW.nhdsWithin_eq hy] using hbase.congr_uniformity
+        (tendstoLocallyUniformlyOn_iff_forall_tendsto.mp
+          hVconv.tendstoLocallyUniformlyOn y hy)
   have hσ : Tendsto (fun n => 1 / θ n / 2) atTop (𝓝 (1 / 2 : ℝ)) := by
     simpa only [Pi.div_apply, div_one] using
       ((tendsto_const_nhds (x := (1 : ℝ))).div hθlim (by norm_num : (1 : ℝ) ≠ 0)).div_const 2
@@ -235,19 +238,21 @@ theorem HalfLineMetricConvergenceData.poleEndpoint_chart_hessian_of_gradient_con
   have hactual : Tendsto
       (fun ny : ℕ × E => fderiv ℝ (fderiv ℝ (fn ny.1)) ny.2)
       (atTop ×ˢ 𝓝 y) (𝓝 (D₀ y)) := by
-    apply hDnprod.congr'
-    filter_upwards [tendsto_snd.eventually (hW.mem_nhds hy)] with ny hny
-    exact (hD2eq ny.1 ny.2 hny).symm
+    as_aux_lemma =>
+      apply hDnprod.congr'
+      filter_upwards [tendsto_snd.eventually (hW.mem_nhds hy)] with ny hny
+      exact (hD2eq ny.1 ny.2 hny).symm
   have hlimit : HasFDerivAt (fderiv ℝ f₁) (D₀ y) y := by
-    apply hasFDerivAt_of_tendstoUniformlyOnFilter
-      (f := fun n => fderiv ℝ (fn n))
-      (f' := fun n z => fderiv ℝ (fderiv ℝ (fn n)) z)
-      (g := fderiv ℝ f₁) (g' := fun _ => D₀ y)
-      (tendsto_prod_filter_iff.mp hactual)
-    · filter_upwards [tendsto_snd.eventually (hW.mem_nhds hy)] with ny hny
-      exact (((hfn ny.1 ny.2 hny).fderiv_right (m := 1)
-        (by decide)).differentiableAt_one).hasFDerivAt
-    · exact eventually_of_mem (hW.mem_nhds hy) fun z hz => hgradient.tendsto_at hz
+    as_aux_lemma =>
+      apply hasFDerivAt_of_tendstoUniformlyOnFilter
+        (f := fun n => fderiv ℝ (fn n))
+        (f' := fun n z => fderiv ℝ (fderiv ℝ (fn n)) z)
+        (g := fderiv ℝ f₁) (g' := fun _ => D₀ y)
+        (tendsto_prod_filter_iff.mp hactual)
+      · filter_upwards [tendsto_snd.eventually (hW.mem_nhds hy)] with ny hny
+        exact (((hfn ny.1 ny.2 hny).fderiv_right (m := 1)
+          (by decide)).differentiableAt_one).hasFDerivAt
+      · exact eventually_of_mem (hW.mem_nhds hy) fun z hz => hgradient.tendsto_at hz
   refine ⟨hlimit.differentiableAt, ?_⟩
   intro i j
   rw [hlimit.fderiv]

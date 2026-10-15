@@ -141,6 +141,7 @@ theorem volume_ge_extendAt_of_terminalNoncollapsedBefore (H : RetainedCoreHistor
           ((H.extendAt hend G hG hat hts).toHistory.activeStage v) v)
         (riemannianBallOf ((H.extendAt hend G hG hat hts).toHistory.stageMetric
           ((H.extendAt hend G hG hat hts).toHistory.activeStage v) v) p r) := by
+  have hT : H.horizon ≤ t := hend.ge.trans hat.le
   by_cases hva : (v : ℝ) ≤ H.horizon
   · have hagree : ∀ τ ∈ H.toHistory.stageDomain (Fin.last H.eventCount),
         (G.closedPrefix t hat hts).flow.base.metric τ =
@@ -152,33 +153,31 @@ theorem volume_ge_extendAt_of_terminalNoncollapsedBefore (H : RetainedCoreHistor
       exact hG.trans (ObservedHistory.stageMetric_last_of_le (H := H.toHistory)
         (h := le_of_eq hend.symm) (H.time (Fin.last H.eventCount))).symm
     let w : Icc (0 : ℝ) H.horizon := ⟨v, v.2.1, hva⟩
-    have hballH := H.isParabolicallyRmControlledBall_of_extendHorizon (hend ▸ hat.le)
+    have hballH := H.isParabolicallyRmControlledBall_of_extendHorizon hT
       (G.closedPrefix t hat hts) hG hagree w p r hball
     have h1 := hH w p r (hva.trans hend.ge) hr hballH
-    rw [← H.stageMetric_extendHorizon (hend ▸ hat.le) (G.closedPrefix t hat hts) hG hagree _
-      (H.toHistory.activeStage_mem w)] at h1
-    exact h1
+    have hmet := H.stageMetric_extendHorizon hT (G.closedPrefix t hat hts) hG hagree _
+      (H.toHistory.activeStage_mem w)
+    have hvol := congrArg (fun g => Integral.Measure.riemannianVolumeMeasure ThreeModel
+      ((H.extendAt hend G hG hat hts).toHistory.stageAt v).Carrier g
+      (riemannianBallOf g p r)) hmet
+    exact le_of_le_of_eq h1 hvol.symm
   · have hva' : H.time (Fin.last H.eventCount) < v := by rw [hend]; exact lt_of_not_ge hva
+    have hV : H.horizon ≤ (v : ℝ) := hend.ge.trans hva'.le
     have hvs : (v : ℝ) < s := v.2.2.trans_lt hts
     have hagree : ∀ τ ∈ Icc (H.time (Fin.last H.eventCount)) (min t v),
         (G.closedPrefix t hat hts).flow.base.metric τ =
           (G.closedPrefix v hva' hvs).flow.base.metric τ := fun _ _ => rfl
-    have hball' := H.isParabolicallyRmControlledBall_extendHorizon_of_agree (hend ▸ hat.le)
-      (hend ▸ hva'.le) (G.closedPrefix t hat hts) (G.closedPrefix v hva' hvs) hG hG hagree v
+    have hball' := H.isParabolicallyRmControlledBall_extendHorizon_of_agree hT
+      hV (G.closedPrefix t hat hts) (G.closedPrefix v hva' hvs) hG hG hagree v
       le_rfl p r hball
     have h1 := hnc v hva' hvs hv.le ⟨v, v.2.1, le_rfl⟩ p r le_rfl hr hball'
-    have hagree' : ∀ τ ∈ Icc (H.time (Fin.last H.eventCount)) (min v t),
-        (G.closedPrefix v hva' hvs).flow.base.metric τ =
-          (G.closedPrefix t hat hts).flow.base.metric τ := fun _ _ => rfl
-    rw [show (H.extendAt hend G hG hat hts).toHistory.stageMetric
-        ((H.extendAt hend G hG hat hts).toHistory.activeStage v) v =
-        (H.extendHorizon v (hend ▸ hva'.le) (G.closedPrefix v hva' hvs) hG).toHistory.stageMetric
-          ((H.extendHorizon v (hend ▸ hva'.le) (G.closedPrefix v hva' hvs) hG).toHistory.activeStage
-            ⟨v, v.2.1, le_rfl⟩) v from
-      (stageMetric_activeStage_extendHorizon_eq H (hend ▸ hva'.le) (hend ▸ hat.le)
-        (G.closedPrefix v hva' hvs) (G.closedPrefix t hat hts) hG hG hagree'
-        ⟨v, v.2.1, le_rfl⟩ v.2.2).symm]
-    exact h1
+    have hmet := stageMetric_activeStage_extendHorizon_eq H hT hV
+      (G.closedPrefix t hat hts) (G.closedPrefix v hva' hvs) hG hG hagree v le_rfl
+    have hvol := congrArg (fun g => Integral.Measure.riemannianVolumeMeasure ThreeModel
+      ((H.extendAt hend G hG hat hts).toHistory.stageAt v).Carrier g
+      (riemannianBallOf g p r)) hmet
+    exact le_of_le_of_eq h1 hvol.symm
 
 theorem exists_spatialCanonicalWitness_extendAt_of_before (H : RetainedCoreHistory.{u})
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}

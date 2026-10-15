@@ -186,7 +186,10 @@ theorem induced_riemannianEDist_le_ambient_edist
     fun s => hzero _ (projIcc 0 L hL s).property
   let α : ℝ → {x : M // (e x).fst = 0} := fun s => ⟨clipped s, hclipzero s⟩
   have hclip : ContMDiffOn 𝓘(ℝ, ℝ) I 1 clipped (Icc 0 L) := by
-    apply (hγ.of_le (by exact_mod_cast (one_le_two.trans hr))).contMDiffOn.congr
+    have hr1 : (1 : ℕ∞ω) ≤ (r : ℕ∞ω) := by
+      simpa only [← WithTop.coe_one, WithTop.coe_le_coe] using
+        (show (1 : ℕ∞) ≤ r from one_le_two.trans hr)
+    apply (hγ.of_le hr1).contMDiffOn.congr
     intro s hs
     simp only [clipped, projIcc_of_mem _ hs]
   have hα : ContMDiffOn 𝓘(ℝ, ℝ) IZ 1 α (Icc 0 L) := by
@@ -201,7 +204,7 @@ theorem induced_riemannianEDist_le_ambient_edist
     apply Subtype.ext
     simpa only [α, clipped, projIcc_right] using hend
   have hlength : pathELength IZ α 0 L = ENNReal.ofReal L := by
-    rw [pathELength_eq_lintegral_mfderiv_Ioo]
+    rw [pathELength_eq_lintegral_mfderiv_Ioo (I := IZ) (M := {x : M // (e x).fst = 0})]
     have hu : ∀ s ∈ Ioo 0 L, ‖mfderiv 𝓘(ℝ, ℝ) IZ α s 1‖ₑ = 1 := by
       intro s hs
       have hd := (hα s ⟨hs.1.le, hs.2.le⟩).contMDiffAt (Icc_mem_nhds hs.1 hs.2)
@@ -210,26 +213,20 @@ theorem induced_riemannianEDist_le_ambient_edist
       have heq : clipped =ᶠ[𝓝 s] γ := by
         filter_upwards [Ioo_mem_nhds hs.1 hs.2] with v hv
         simp only [clipped, projIcc_of_mem _ ⟨hv.1.le, hv.2.le⟩]
-      calc
-        ‖mfderiv 𝓘(ℝ, ℝ) IZ α s 1‖ₑ =
-            ‖mfderiv IZ I (Subtype.val : {x : M // (e x).fst = 0} → M) (α s)
-              (mfderiv 𝓘(ℝ, ℝ) IZ α s 1)‖ₑ :=
-          (inducedMetric_enorm_val g hr hnorm e (α s) _).symm
-        _ = ‖mfderiv 𝓘(ℝ, ℝ) I clipped s 1‖ₑ := by
-          rw [← ContinuousLinearMap.comp_apply, ← hc]
-          rfl
-        _ = 1 := by
-          rw [hnorm]
-          have hdf := DFunLike.congr_fun (heq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := I)) (1 : ℝ)
-          change @Eq E (mfderiv 𝓘(ℝ, ℝ) I clipped s 1)
-            (mfderiv 𝓘(ℝ, ℝ) I γ s 1) at hdf
-          have hp : clipped s = γ s := heq.self_of_nhds
-          erw [hdf, hp]
-          rw [← hnorm]
-          exact hunit s
+      rw [← inducedMetric_enorm_val g hr hnorm e (α s) (mfderiv 𝓘(ℝ, ℝ) IZ α s 1)]
+      rw [← ContinuousLinearMap.comp_apply, ← hc]
+      change ‖mfderiv 𝓘(ℝ, ℝ) I clipped s 1‖ₑ = 1
+      rw [hnorm]
+      have hdf := DFunLike.congr_fun (heq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := I)) (1 : ℝ)
+      change @Eq E (mfderiv 𝓘(ℝ, ℝ) I clipped s 1)
+        (mfderiv 𝓘(ℝ, ℝ) I γ s 1) at hdf
+      have hp : clipped s = γ s := heq.self_of_nhds
+      erw [hdf, hp]
+      rw [← hnorm]
+      exact hunit s
     rw [setLIntegral_congr_fun measurableSet_Ioo hu]
     simp only [lintegral_const, one_mul, Measure.restrict_apply_univ, Real.volume_Ioo, sub_zero]
-  have h := (riemannianEDist_le_pathELength hα hα0 hαL hL).trans_eq hlength
+  have h := (riemannianEDist_le_pathELength (I := IZ) hα hα0 hαL hL).trans_eq hlength
   simpa only [edist_dist] using h
 
 theorem isRiemannianManifold_inducedMetric

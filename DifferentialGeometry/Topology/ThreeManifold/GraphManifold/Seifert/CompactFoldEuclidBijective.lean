@@ -137,20 +137,21 @@ theorem bijOn_of_local (hU : IsOpen U) (hTU : σ.triangle \ {0} ⊆ U) (hF : Con
     have hmem : F z - ((r / 2 : ℝ) : ℂ) * I ∈ Metric.ball (F z) r := by
       rw [Metric.mem_ball, dist_eq_norm, sub_sub_cancel_left, norm_neg, norm_mul, Complex.norm_I,
         mul_one, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by positivity)]
-      linarith
+      linarith only [hr]
     obtain ⟨w, hw, hfw⟩ := hball hmem
     have := (hmaps (hTi w hw)).2
     rw [hfw] at this
     simp only [Complex.sub_im, Complex.mul_im, Complex.ofReal_re, Complex.I_im, mul_one,
       Complex.ofReal_im, Complex.I_re, mul_zero, add_zero] at this
-    linarith
+    linarith only [this, h0, hr]
   have hclosed : closure (F '' σ.interiorSet) ∩ openHalfSeven ⊆ F '' σ.interiorSet := by
     rintro v ⟨hvc, hv7, hvim⟩
     set m := (‖v‖ + 7 / 2) / 2 with hm
     set δ := min (min (ρ₀ / 2) 1) (7 / 2 - ‖v‖) with hδ
-    have hδ0 : 0 < δ := lt_min (lt_min (by linarith) one_pos) (by linarith)
+    have hδ0 : 0 < δ :=
+      lt_min (lt_min (by linarith only [hρ₀]) one_pos) (by linarith only [hv7])
     have hδρ : δ < ρ₀ := lt_of_le_of_lt (le_trans (min_le_left _ _) (min_le_left _ _))
-      (by linarith)
+      (by linarith only [hρ₀])
     have hδ1 : δ ≤ 1 := le_trans (min_le_left _ _) (min_le_right _ _)
     have hδv : δ ≤ 7 / 2 - ‖v‖ := min_le_right _ _
     set N := {w : ℂ | ‖w‖ < m} with hN
@@ -158,7 +159,7 @@ theorem bijOn_of_local (hU : IsOpen U) (hTU : σ.triangle \ {0} ⊆ U) (hF : Con
     have hvN : v ∈ N := by
       change ‖v‖ < m
       rw [hm]
-      linarith
+      linarith only [hv7]
     set K := {z | z ∈ σ.triangle ∧ δ ≤ ‖z‖} with hK
     have hKmem : ∀ z ∈ σ.triangle \ {0}, F z ∈ N → z ∈ K := by
       intro z hz hfN
@@ -166,18 +167,20 @@ theorem bijOn_of_local (hU : IsOpen U) (hTU : σ.triangle \ {0} ⊆ U) (hF : Con
       by_contra hlt
       push Not at hlt
       have hz0 : 0 < ‖z‖ := norm_pos_iff.2 hz.2
-      have hpow : ‖z‖ ^ σ.p₃ ≤ ‖z‖ := pow_le_of_le_one (norm_nonneg _) (by linarith)
+      have hpow : ‖z‖ ^ σ.p₃ ≤ ‖z‖ :=
+        pow_le_of_le_one (norm_nonneg _) (by linarith only [hlt, hδ1])
         (by have := σ.two_le_p₃; omega)
-      have e := norm_compactOuterGerm hz.2 (p := σ.p₃) (by linarith)
-      rw [← hgerm z hz0 (by linarith)] at e
+      have e := norm_compactOuterGerm hz.2 (p := σ.p₃)
+        (by linarith only [hpow, hlt, hδ1])
+      rw [← hgerm z hz0 (by linarith only [hlt, hδρ])] at e
       have h1 : ‖F z‖ < m := hfN
       rw [e, hm] at h1
-      linarith
+      linarith only [h1, hpow, hlt, hδv]
     have hKsub : K ⊆ σ.triangle \ {0} := fun z hz => ⟨hz.1, fun h0 => by
       rw [mem_singleton_iff] at h0
       have := hz.2
       rw [h0, norm_zero] at this
-      linarith⟩
+      linarith only [hδ0, this]⟩
     have hcomp : IsCompact (F '' K) :=
       (σ.isCompact_triangle_cut δ).image_of_continuousOn
         (fun z hz => (hcont z (hKsub hz)).continuousWithinAt)
@@ -196,7 +199,7 @@ theorem bijOn_of_local (hU : IsOpen U) (hTU : σ.triangle \ {0} ⊆ U) (hF : Con
         exact hzI fun i => lt_of_le_of_ne (hzK.1 i) (hne i).symm
       obtain ⟨i, hi⟩ := this
       have := hreal i z hzK.1 (hKsub hzK).2 hi
-      linarith
+      linarith only [this, hvim]
   have hsub : openHalfSeven ⊆ F '' σ.interiorSet := by
     have hcI : σ.incenter ∈ σ.interiorSet := σ.wallSide_pos_of_near (by simp [σ.inradius_pos])
     exact isPreconnected_openHalfSeven.subset_of_closure_inter_subset hopen
@@ -226,16 +229,17 @@ theorem bijOn_of_local (hU : IsOpen U) (hTU : σ.triangle \ {0} ⊆ U) (hF : Con
   have hp3 := σ.two_le_p₃
   rcases le_or_gt (3 / 2) u.re with h1 | h1
   · set a := min (min (ρ₀ / 2) (1 / 2)) ((7 - 2 * u.re) / 2) with ha
-    have ha0 : 0 < a := lt_min (lt_min (by linarith) (by norm_num)) (by linarith)
+    have ha0 : 0 < a :=
+      lt_min (lt_min (by linarith only [hρ₀]) (by norm_num)) (by linarith only [a2])
     have haρ : a < ρ₀ := lt_of_le_of_lt (le_trans (min_le_left _ _) (min_le_left _ _))
-      (by linarith)
+      (by linarith only [hρ₀])
     have ha1 : a ≤ 1 / 2 := le_trans (min_le_left _ _) (min_le_right _ _)
     have hau : a ≤ (7 - 2 * u.re) / 2 := min_le_right _ _
-    have hpow : a ^ σ.p₃ ≤ a := pow_le_of_le_one ha0.le (by linarith) (by omega)
+    have hpow : a ^ σ.p₃ ≤ a := pow_le_of_le_one ha0.le (by linarith only [ha1]) (by omega)
     set t := a / Real.sin σ.θ₂ with ht
     have hsp := σ.sin_θ₂_pos
     have ht0 : 0 < t := div_pos ha0 hsp
-    have ht1 : t ≤ 1 := (div_le_one hsp).2 (by linarith)
+    have ht1 : t ≤ 1 := (div_le_one hsp).2 (by linarith only [ha1, hs2])
     set g : ℝ → ℂ := fun s => 0 + (s : ℂ) * (σ.vertexOne - 0) with hg
     have hgc : Continuous g := by fun_prop
     have hgm : ∀ s ∈ Icc t 1, g s ∈ σ.triangle \ {0} ∧ σ.wallSide 1 (g s) = 0 := by
@@ -245,7 +249,7 @@ theorem bijOn_of_local (hU : IsOpen U) (hTU : σ.triangle \ {0} ⊆ U) (hF : Con
       · rw [mem_singleton_iff, hg] at h0
         simp only [zero_add, sub_zero, mul_eq_zero, ofReal_eq_zero] at h0
         rcases h0 with h0 | h0
-        · linarith
+        · exact hs0.ne' h0
         · exact σ.vertexOne_ne_zero h0
       · rw [hg, σ.wallSide_lineMap, σ.wallSide_one_zero, σ.wallSide_one_vertexOne]
         ring
@@ -263,22 +267,23 @@ theorem bijOn_of_local (hU : IsOpen U) (hTU : σ.triangle \ {0} ⊆ U) (hF : Con
     obtain ⟨s, hs, hsu⟩ := intermediate_value_Icc' ht1
       (hcomp hgc fun s hs => (hgm s hs).1)
       (show u.re ∈ Icc (F (g 1)).re (F (g t)).re from
-        ⟨by rw [hF1]; exact h1, by rw [hFt]; linarith⟩)
+        ⟨by rw [hF1]; exact h1, by rw [hFt]; linarith only [hpow, hau, ha0]⟩)
     refine ⟨g s, (hgm s hs).1, ?_⟩
     have hsu' : (F (g s)).re = u.re := hsu
     rw [hreal' 1 _ (hgm s hs).1 (hgm s hs).2, hsu', ← hue]
   rcases le_or_gt u.re (-(3 / 2)) with h2 | h2
   · set a := min (min (ρ₀ / 2) (1 / 2)) ((7 + 2 * u.re) / 2) with ha
-    have ha0 : 0 < a := lt_min (lt_min (by linarith) (by norm_num)) (by linarith)
+    have ha0 : 0 < a :=
+      lt_min (lt_min (by linarith only [hρ₀]) (by norm_num)) (by linarith only [a1])
     have haρ : a < ρ₀ := lt_of_le_of_lt (le_trans (min_le_left _ _) (min_le_left _ _))
-      (by linarith)
+      (by linarith only [hρ₀])
     have ha1 : a ≤ 1 / 2 := le_trans (min_le_left _ _) (min_le_right _ _)
     have hau : a ≤ (7 + 2 * u.re) / 2 := min_le_right _ _
-    have hpow : a ^ σ.p₃ ≤ a := pow_le_of_le_one ha0.le (by linarith) (by omega)
+    have hpow : a ^ σ.p₃ ≤ a := pow_le_of_le_one ha0.le (by linarith only [ha1]) (by omega)
     set t := a / Real.sin σ.θ₁ with ht
     have hsp := σ.sin_θ₁_pos
     have ht0 : 0 < t := div_pos ha0 hsp
-    have ht1 : t ≤ 1 := (div_le_one hsp).2 (by linarith)
+    have ht1 : t ≤ 1 := (div_le_one hsp).2 (by linarith only [ha1, hs1])
     set g : ℝ → ℂ := fun s => 0 + (s : ℂ) * (σ.vertexTwo - 0) with hg
     have hgc : Continuous g := by fun_prop
     have hgm : ∀ s ∈ Icc t 1, g s ∈ σ.triangle \ {0} ∧ σ.wallSide 0 (g s) = 0 := by
@@ -288,7 +293,7 @@ theorem bijOn_of_local (hU : IsOpen U) (hTU : σ.triangle \ {0} ⊆ U) (hF : Con
       · rw [mem_singleton_iff, hg] at h0
         simp only [zero_add, sub_zero, mul_eq_zero, ofReal_eq_zero] at h0
         rcases h0 with h0 | h0
-        · linarith
+        · exact hs0.ne' h0
         · exact σ.vertexTwo_ne_zero h0
       · rw [hg, σ.wallSide_lineMap, σ.wallSide_zero_zero, σ.wallSide_zero_vertexTwo]
         ring
@@ -305,7 +310,7 @@ theorem bijOn_of_local (hU : IsOpen U) (hTU : σ.triangle \ {0} ⊆ U) (hF : Con
     obtain ⟨s, hs, hsu⟩ := intermediate_value_Icc ht1
       (hcomp hgc fun s hs => (hgm s hs).1)
       (show u.re ∈ Icc (F (g t)).re (F (g 1)).re from
-        ⟨by rw [hFt]; linarith, by rw [hF1]; exact h2⟩)
+        ⟨by rw [hFt]; linarith only [hpow, hau, ha0], by rw [hF1]; exact h2⟩)
     refine ⟨g s, (hgm s hs).1, ?_⟩
     have hsu' : (F (g s)).re = u.re := hsu
     rw [hreal' 0 _ (hgm s hs).1 (hgm s hs).2, hsu', ← hue]

@@ -258,7 +258,8 @@ theorem lc88_boundaryPacketsOut_VAL
         (∀ n, curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ n)) →
       ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ᶠ n in atTop,
         BoundaryPacketsOut (W n) (g n) K A (boundaryCounterexampleRatio δ₀ n) (B n) εB Λ w β Δ σs σc
-          μ b s b' s' ε γc βc Lmax τ γ δ εr e T V :=
-  lc88_boundary_collapse_packet_BDRY1 hσs hσs1 K hK A hA
+          μ b s b' s' ε γc βc Lmax τ γ δ εr e T V := by
+  dsimp only [BoundaryPacketsOut, BoundaryPacketRest]
+  exact lc88_boundary_collapse_packet_BDRY1 hσs hσs1 K hK A hA
 
 end DifferentialGeometry.Geometry.Collapse

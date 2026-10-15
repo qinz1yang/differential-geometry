@@ -218,13 +218,14 @@ private lemma nablaCurvSec_add_acted
   set cov := LeviCivita (I := I) g with hcov
   have hX := X.contMDiff; have hY := Y.contMDiff; have hZ := Z.contMDiff
   have hW := W.contMDiff; have hW' := W'.contMDiff
-  rw [nablaCurvSec_def, nablaCurvSec_def, nablaCurvSec_def]
+  have hne : (∞ : WithTop ℕ∞) ≠ 0 := by simp
+  have heq : (fun b => (W + W') b) = (fun b => W b) + (fun b => W' b) := by
+    funext b; simp only [ContMDiffSection.coe_add, Pi.add_apply]
+  simp only [nablaCurvSec_def]
   have hsecWW' : (fun b => riemannSec cov (fun b => Y b) (fun b => Z b) (fun b => (W + W') b) b) =
       (fun b => riemannSec cov (fun b => Y b) (fun b => Z b) (fun b => W b) b)
         + (fun b => riemannSec cov (fun b => Y b) (fun b => Z b) (fun b => W' b) b) := by
     funext b
-    have heq : (fun b => (W + W') b) = (fun b => W b) + (fun b => W' b) := by
-      funext b; simp only [ContMDiffSection.coe_add, Pi.add_apply]
     rw [heq]
     simp only [Pi.add_apply]
     exact riemannSec_add_acted_smooth (cov := cov) hY hZ hW hW'
@@ -240,8 +241,8 @@ private lemma nablaCurvSec_add_acted
       cov.toFun (fun b => riemannSec cov (fun b => Y b) (fun b => Z b) (fun b => W b) b) x (X x)
         + cov.toFun (fun b => riemannSec cov (fun b => Y b) (fun b => Z b) (fun b => W' b) b) x
             (X x) := by
-    rw [hsecWW', cov.isCovariantDerivativeOnUniv.add (hRWsm.mdifferentiableAt (by simp))
-      (hRW'sm.mdifferentiableAt (by simp))]
+    rw [hsecWW', cov.isCovariantDerivativeOnUniv.add (hRWsm.mdifferentiableAt hne)
+      (hRW'sm.mdifferentiableAt hne)]
     rfl
   have hcXY := covApply_contMDiff (cov := cov) hX hY
   have h2 : riemannSec cov (covApply cov (fun b => X b) (fun b => Y b)) (fun b => Z b)
@@ -249,8 +250,6 @@ private lemma nablaCurvSec_add_acted
       riemannSec cov (covApply cov (fun b => X b) (fun b => Y b)) (fun b => Z b) (fun b => W b) x
         + riemannSec cov (covApply cov (fun b => X b) (fun b => Y b)) (fun b => Z b)
             (fun b => W' b) x := by
-    have heq : (fun b => (W + W') b) = (fun b => W b) + (fun b => W' b) := by
-      funext b; simp only [ContMDiffSection.coe_add, Pi.add_apply]
     rw [heq]
     exact riemannSec_add_acted_smooth (cov := cov) hcXY hZ hW hW'
   have hcXZ := covApply_contMDiff (cov := cov) hX hZ
@@ -259,8 +258,6 @@ private lemma nablaCurvSec_add_acted
       riemannSec cov (fun b => Y b) (covApply cov (fun b => X b) (fun b => Z b)) (fun b => W b) x
         + riemannSec cov (fun b => Y b) (covApply cov (fun b => X b) (fun b => Z b))
             (fun b => W' b) x := by
-    have heq : (fun b => (W + W') b) = (fun b => W b) + (fun b => W' b) := by
-      funext b; simp only [ContMDiffSection.coe_add, Pi.add_apply]
     rw [heq]
     exact riemannSec_add_acted_smooth (cov := cov) hY hcXZ hW hW'
   have hcovT4 : covApply cov (fun b => X b) (fun b => (W + W') b) =
@@ -268,10 +265,8 @@ private lemma nablaCurvSec_add_acted
     funext b
     change cov.toFun (fun b => (W + W') b) b (X b) =
       cov.toFun (fun b => W b) b (X b) + cov.toFun (fun b => W' b) b (X b)
-    have heq : (fun b => (W + W') b) = (fun b => W b) + (fun b => W' b) := by
-      funext b; simp only [ContMDiffSection.coe_add, Pi.add_apply]
-    rw [heq, cov.isCovariantDerivativeOnUniv.add ((hW b).mdifferentiableAt (by simp))
-      ((hW' b).mdifferentiableAt (by simp))]
+    rw [heq, cov.isCovariantDerivativeOnUniv.add ((hW b).mdifferentiableAt hne)
+      ((hW' b).mdifferentiableAt hne)]
     rfl
   have hcXW := covApply_contMDiff (cov := cov) hX hW
   have hcXW' := covApply_contMDiff (cov := cov) hX hW'
@@ -283,7 +278,7 @@ private lemma nablaCurvSec_add_acted
     rw [hcovT4]
     exact riemannSec_add_acted_smooth (cov := cov) hY hZ hcXW hcXW'
   rw [h1, h2, h3, h4]
-  abel
+  rw [← sub_add_sub_comm, ← sub_add_sub_comm, ← sub_add_sub_comm]
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in

@@ -160,6 +160,11 @@ theorem exists_local_backward_limit_at_final_slab_end_of_trace_chains_kcan_O67
               |(riemannianEDistOf (scaleMetric (A₂ n) (hA₂ n) (Pl.metric.restrictOpen W))
                 (C n a) (C n b)).toReal - (riemannianEDistOf (g 0) a b).toReal| < eta := by
   let G := fun i => (A i).restrictIncoming le_rfl (A i).lt le_rfl
+  letI (i : ℕ) : IsManifold ThreeModel 1
+      ((H i).stage (Fin.last (H i).eventCount)).Carrier := inferInstance
+  letI (i : ℕ) : IsManifold ThreeModel 1 (G i).terminalRegularOpen := inferInstance
+  letI : IsManifold ThreeModel 1 Pl.M := inferInstance
+  letI : IsManifold ThreeModel 1 W := inferInstance
   let L := fun i => (A i).endpointTerminalLimitMetric ((H i).stage (Fin.last (H i).eventCount))
   let Q := fun i => (A i).flow.scalar (time i) (x i).val
   have hQpos : ∀ i, 0 < Q i := fun i => zero_lt_one.trans_le (hQ i)
@@ -182,10 +187,13 @@ theorem exists_local_backward_limit_at_final_slab_end_of_trace_chains_kcan_O67
   have hqk1 (m : ℕ) : 1 ≤ qk m := hqk m
   have hQ₂ (m : ℕ) : 1 ≤ Q₂ m := by
     rw [hQ₂eq]
-    nlinarith [hqk1 m, hQ (f (k m))]
+    calc
+      1 ≤ Q (f (k m)) := hQ (f (k m))
+      _ ≤ Q (f (k m)) * qk m := le_mul_of_one_le_right (hQpos _).le (hqk1 m)
+      _ = qk m * Q (f (k m)) := mul_comm _ _
   have hQQ₂ (m : ℕ) : Q (f (k m)) ≤ Q₂ m := by
-    rw [hQ₂eq]
-    nlinarith [hqk1 m, hQpos (f (k m))]
+    rw [hQ₂eq, mul_comm]
+    exact le_mul_of_one_le_right (hQpos _).le (hqk1 m)
   have hqQ₂ (m : ℕ) : q (f (k m)) ≤ Q₂ m := (hqQ _).trans (hQQ₂ m)
   have hfk : StrictMono (fun m => f (k m)) := hf.comp hk
   have hqklim : Tendsto qk atTop atTop := by
@@ -193,19 +201,23 @@ theorem exists_local_backward_limit_at_final_slab_end_of_trace_chains_kcan_O67
       hratio.eventually (eventually_gt_nhds (by norm_num))
     apply tendsto_atTop_mono' atTop _ ((hQWlim.atTop_div_const (by norm_num : (0 : ℝ) < 2)))
     filter_upwards [hhalf] with m hm
-    have hR := (by linarith [hQW m] : (0 : ℝ) < metricScalarAt Pl.metric (xW m : Pl.M))
-    have := (lt_div_iff₀ hR).mp hm
-    linarith
+    have hR : (0 : ℝ) < metricScalarAt Pl.metric (xW m : Pl.M) :=
+      zero_lt_two.trans_le (hQW m)
+    calc
+      metricScalarAt Pl.metric (xW m : Pl.M) / 2 =
+          (1 / 2 : ℝ) * metricScalarAt Pl.metric (xW m : Pl.M) := by ring
+      _ ≤ qk m := le_of_lt ((lt_div_iff₀ hR).mp hm)
   have hQ₂lim : Tendsto Q₂ atTop atTop :=
     tendsto_atTop_mono (fun m =>
-      (le_mul_of_one_le_right (by linarith [hqk1 m]) (hQ (f (k m)))).trans_eq
+      (le_mul_of_one_le_right (zero_le_one.trans (hqk1 m)) (hQ (f (k m)))).trans_eq
       (hQ₂eq m).symm) hqklim
   have hqy : ∀ᶠ m in atTop, q (f (k m)) < (A (f (k m))).flow.scalar (time (f (k m))) (y m).val := by
     filter_upwards [hqklim.eventually_gt_atTop 1] with m hm
     rw [← hLscalar]
     change q (f (k m)) < Q₂ m
     rw [hQ₂eq]
-    nlinarith [hqQ (f (k m)), hQpos (f (k m))]
+    exact (hqQ (f (k m))).trans_lt (by
+      simpa only [one_mul] using mul_lt_mul_of_pos_right hm (hQpos (f (k m))))
   obtain ⟨m₀, hm₀⟩ := hqy.exists
   obtain ⟨W₀, _⟩ := hW _ _ hm₀
   have hC2 : 1 ≤ C2 := W₀.one_le_comparison_constant
@@ -255,9 +267,9 @@ theorem exists_local_backward_limit_at_final_slab_end_of_trace_chains_kcan_O67
     rw [hHeq m]
     have hh := (hcmp m).2.2.1 z hz v
     have hg := metric_inner_self_nonneg (Gcmp m) z v
-    exact ⟨(mul_le_mul_of_nonneg_right (by linarith : 1 - eta ≤ 1 - 1 / ((m : ℝ) + 2)) hg).trans
+    exact ⟨(mul_le_mul_of_nonneg_right (sub_le_sub_left hm.le 1) hg).trans
       hh.1, hh.2.trans (mul_le_mul_of_nonneg_right
-        (by linarith : 1 + 1 / ((m : ℝ) + 2) ≤ 1 + eta) hg)⟩
+        (add_le_add le_rfl hm.le) hg)⟩
   obtain ⟨j, hj, P₂, V, hp, hpath, tau, htau, g, hgb, hbase₂, hsol, hnonneg, C, hcenter, r, hr,
       hcpt, hcap, hdist⟩ :=
     exists_nonnegative_local_flow_with_comparison_kcan_O23

@@ -322,14 +322,15 @@ theorem tcp05_centre_KA7
                 (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)‖ ≤
             eg * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
   have hri := hρ i
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hθ0' := hθ0.le
-  have hΔΛs : 100 * Δ * Λ ≤ 1 / 100 := by linarith [mul_nonneg hΔ0.le hΛ]
-  have he8 : e ≤ 1 / 8 := by linarith
-  have hT20 : (20 : ℝ) ≤ T := by linarith
+  have hΔΛs : 100 * Δ * Λ ≤ 1 / 100 := by
+    linarith only [hLΛ, mul_nonneg hΔ0.le hΛ]
+  have he8 : e ≤ 1 / 8 := by linarith only [he]
+  have hT20 : (20 : ℝ) ≤ T := by linarith only [hT, hΔ]
   have hΛ20 : Λ ≤ 1 / 20 := by
     have hΛΔ : Λ ≤ Δ * Λ := le_mul_of_one_le_left hΛ hΔ
-    linarith [mul_nonneg hΔ0.le hΛ]
+    linarith only [hΛΔ, hLΛ, mul_nonneg hΔ0.le hΛ]
   obtain ⟨hcnt, hcirc, hslim, hedge, -, hzero⟩ :=
     fc07_input_packet P.toLocalChartPacketsD.toLocalChartPackets hΛ hΔ hμ hτ hLΛ hLmax he hT i
   have hγ : 0 ≤ γ := circle_quality_nonneg_KA4 P.toLocalChartPacketsD.toLocalChartPackets hi
@@ -371,12 +372,14 @@ theorem tcp05_centre_KA7
     have hsh := ((hzero k.1 hk hm).1 i (mem_ball_self (by positivity))).2
     have hib : i ∈ ball k.1 (P.zero.zero k.1 hk).radius := by
       rw [mem_ball, dist_comm]
-      have := (P.zero.zero k.1 hk).radius_pos
-      linarith
+      have hrpos := (P.zero.zero k.1 hk).radius_pos
+      linarith only [hsh, hrpos]
     have h := LocalChartPacketsR.zero_ratio_of_meets P hT20 hΛ20 hk
       ⟨i, hib, mem_ball_self (by positivity)⟩
-    have : (1 : ℝ) ≤ T / 20 := by rw [le_div_iff₀ (by norm_num)]; linarith
-    linarith
+    have hTdiv : (1 : ℝ) ≤ T / 20 := by
+      rw [le_div_iff₀ (by norm_num)]
+      linarith only [hT20]
+    linarith only [h, hTdiv]
   refine ⟨tcpModelGraph P.toLocalChartFamily P.zero i S Se Ac cc A1 c1 Bτ cτ,
     contDiff_tcpModelGraph _ _ _ _ _ _ _ _ _ _ _,
     fun j hj a => tcpModelGraph_own _ _ _ _ _ _ _ _ _ _ _ j hj a, fun a => ?_, fun x hxi h8 => ?_⟩
@@ -462,13 +465,14 @@ theorem tcp05_centre_KA7
       refine ⟨hr, norm_edge_row_le_KA7 hr.1 _
           (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one _ hco),
         hsm.contMDiffAt (isOpen_ball.mem_nhds hx),
-        (edge_conv_KA7 hr.1 _ _ (hTC x hx).1).trans (by linarith), fun w => ?_⟩
+        (edge_conv_KA7 hr.1 _ _ (hTC x hx).1).trans (by linarith only), fun w => ?_⟩
       refine (edge_deriv_conv_KA7 hr.1 _ _ ((hTC x hx).2 w)).trans (le_of_eq ?_)
       ring
     · -- the height input
       obtain ⟨h1, h2, h3⟩ := hτx x hx
-      refine ⟨h1, hBτ.trans one_le_two, h2.trans (by linarith), fun w => (h3 w).trans ?_⟩
-      exact mul_le_mul_of_nonneg_right (by linarith) (Real.sqrt_nonneg _)
+      refine ⟨h1, hBτ.trans one_le_two, h2.trans (by linarith only [hθ0']),
+        fun w => (h3 w).trans ?_⟩
+      exact mul_le_mul_of_nonneg_right (by linarith only [hθ0']) (Real.sqrt_nonneg _)
 
 end Centre
 

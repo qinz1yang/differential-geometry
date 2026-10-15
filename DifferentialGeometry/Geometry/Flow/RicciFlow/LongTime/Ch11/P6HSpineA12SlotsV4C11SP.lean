@@ -1524,11 +1524,11 @@ theorem a12EnhancedFull_of_slots_v4_C11SP (P : OrientedThreeStage.{u}) (g : P.Me
       2 ≤ pB.modelOrder →
       GC.LongTime.Ch11.collarAdmitsAllOrders_C11E.{u} pB.fixed.collarLength
         pB.fixed.collar_pos) :
-    GC.LongTime.Ch11.A12EnhancedFullConclusion_C11F P g :=
-  GC.LongTime.Ch11.a12EnhancedFull_of_v7two_contracts_C11G7B P g
-    (GC.LongTime.Ch11.hspineTwoLevelTime_of_hnreg_C11SP P g hnreg)
-    (hP6bTwoLevelTime_of_slots_v2_P6HPB2 P g εP6 hεP6 Csel T₀sel Qtsel hmono Cgsel hgapJ hgapJ8
-        hgapJF hgapJF8 hmargin hrecords hpinch hderivL hgradL hdistLA hscaleSep hcollar)
+    GC.LongTime.Ch11.A12EnhancedFullConclusion_C11F P g := by
+  apply GC.LongTime.Ch11.a12EnhancedFull_of_v7two_contracts_C11G7B P g
+  · exact GC.LongTime.Ch11.hspineTwoLevelTime_of_hnreg_C11SP P g hnreg
+  · exact hP6bTwoLevelTime_of_slots_v2_P6HPB2 P g εP6 hεP6 Csel T₀sel Qtsel hmono Cgsel
+      hgapJ hgapJ8 hgapJF hgapJF8 hmargin hrecords hpinch hderivL hgradL hdistLA hscaleSep hcollar
 
 end ObservedHistory
 

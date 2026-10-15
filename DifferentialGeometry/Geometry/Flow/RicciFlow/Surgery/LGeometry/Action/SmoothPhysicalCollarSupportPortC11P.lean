@@ -300,14 +300,14 @@ theorem exists_smooth_physical_collar_cost_support
         laplacian (LeviCivita gOriginal) gOriginal (fun y => Aphys (y, T - v ^ (2 : ℕ))) q := by
   classical
   intro Jstage Eevent jo jn jf jl gamma hInt hattain rho eta hrho heta epsilon
-  have hepsilon : 0 < epsilon := div_pos heta (mul_pos (by norm_num) hv)
+  have hepsilon : 0 < epsilon := div_pos heta (mul_pos zero_lt_two hv)
   have hStageGap (k : Fin (H.eventCount + 1)) (hk : k ≤ last) :
       H.time k < H.stageEndTime k := by
     have hkT : H.time k < T := (H.time_strictMono.monotone hk).trans_lt hupper.1
     cases k using Fin.lastCases with
     | last =>
       have hlast : last = Fin.last H.eventCount := le_antisymm (Fin.le_last last) hk
-      simpa only [hlast] using hkT.trans_le hupper.2
+      exact hkT.trans_le (hlast ▸ hupper.2)
     | cast i =>
       simpa only [H.stageEndTime_castSucc] using H.time_strictMono i.castSucc_lt_succ
   have hpos (x : Jstage) :
@@ -333,12 +333,12 @@ theorem exists_smooth_physical_collar_cost_support
     haReserve.trans_le (min_le_right _ _)
   have hupperCut : T - aCut ^ 2 ∈ Icc (H.time last) (H.stageEndTime last) := by
     constructor
-    · have hsqrtSq := Real.sq_sqrt (sub_nonneg.mpr hupper.1.le)
-      have hproduct : 0 < (Real.sqrt (T - H.time last) - aCut) *
-          (Real.sqrt (T - H.time last) + aCut) :=
-        mul_pos (sub_pos.mpr haSqrt)
-          (add_pos (Real.sqrt_pos.mpr (sub_pos.mpr hupper.1)) haCut)
-      nlinarith
+    · have hsq : aCut ^ 2 < T - H.time last := by
+        calc
+          aCut ^ 2 < (Real.sqrt (T - H.time last)) ^ 2 :=
+            (sq_lt_sq₀ haCut.le (Real.sqrt_nonneg _)).2 haSqrt
+          _ = T - H.time last := Real.sq_sqrt (sub_nonneg.mpr hupper.1.le)
+      exact le_sub_comm.mpr hsq.le
     · exact (sub_le_self T (sq_nonneg aCut)).trans hupper.2
   refine ⟨aCut, haCut, haRho, haV, hupperCut, ?_⟩
   intro lo hi hbounds hiv hprefixAC
@@ -353,8 +353,7 @@ theorem exists_smooth_physical_collar_cost_support
   have hsPos : 0 < s 0 := by simpa only [hsCut] using haCut
   have hsUpper : T - (s 0) ^ 2 ∈ Icc (H.time last) (H.stageEndTime last) := by
     simpa only [hsCut] using hupperCut
-  obtain ⟨Jclock, U, psi, F, hsupport, hAction, _hFD, hgradient, hclock,
-      _hhessian, _hlap, _hray, htrace⟩ :=
+  obtain ⟨Jclock, U, psi, F, hsupport, hAction, hjets⟩ :=
     H.exists_smooth_collar_cost_support_with_trace_energy first last hle hv hupper hpast
       Bfloor hscalar gamma lo hi hbounds hiv hprefixAC hInt hattain
       W FC DO DS DT SO SS ST hold hnew j e s hs hslo hshi hsnew hsold hstail hsv
@@ -364,6 +363,9 @@ theorem exists_smooth_physical_collar_cost_support
       hfix hjoinOld hjoinNew hjoinTail hcenterO hcenterOld hcenterNew hcenterTail
       Bframe hexp basis hON hsPos hsUpper hloCut hboundsCut Pframe hLag hHam
       hregFrame halphaFrame hP hDP hONframe hindexInt hscalarJoin hlagJoin hfield hvelocityT
+  have hgradient := hjets.2.1
+  have hclock := hjets.2.2.1
+  have htrace := hjets.2.2.2.2.2.2
   refine ⟨Jclock, U, psi, F, hsupport, hAction, ?_⟩
   intro q Loriginal gOriginal Vorig Roriginal
   have hjoint0 :=
@@ -371,8 +373,8 @@ theorem exists_smooth_physical_collar_cost_support
       (fun k => DO (j k)) (fun k => DS (e k)) DT (fun k => SO (j k))
       (fun k => SS (e k)) ST (fun k => hSO (j k)) (fun k => hSS (e k)) hST
       (fun k => alphaO (j k)) (fun k => alphaS (e k)) alphaT T s
-  obtain ⟨_hS, _hSOeq, _hSSeq, _hSTeq, hmap⟩ := hjoint0
-  obtain ⟨_hmap, _hSmooth, hCenters, _hSplit⟩ := hmap f
+  have hmap := hjoint0.2.2.2.2
+  have hCenters := (hmap f).2.2.1
   have hTailGerm : (fun r => tail (0, r)) =ᶠ[nhds v] alphaT :=
     (hCenters hcenter).2.2 v (by
       change v ∈ Icc (s (⟨2 * N + 1, by omega⟩ : Fin (2 * N + 3)))
@@ -415,8 +417,8 @@ theorem exists_smooth_physical_collar_cost_support
     exact henergy
   refine ⟨htraceOriginal, htraceApprox, ?_⟩
   intro Omega Aphys
-  obtain ⟨_hJ, _hvJ, _hJKT, _hJtimes, _hactionSmooth, hU, hqU, _hpsiSmooth,
-      hFSmooth, _hpsiCenter, hFvalue, hcostF, hsupportNear⟩ := hsupport
+  obtain ⟨hU, hqU, _hpsiSmooth, hFSmooth, _hpsiCenter, hFvalue, hcostF, hsupportNear⟩ :=
+    hsupport.2.2.2.2.2
   have hcost : H.regularizedCost first last hle T Bfloor 0 v (gamma jl 0) q =
       (Loriginal : WithTop ℝ) :=
     hcostF.trans (congrArg (fun r : ℝ => (r : WithTop ℝ)) hFvalue)
@@ -426,7 +428,9 @@ theorem exists_smooth_physical_collar_cost_support
     hgradientOriginal hclockOriginal epsilon htraceApprox
   have hepsilonCancel : 2 * v * epsilon = eta := by
     dsimp only [epsilon]
-    field_simp [hv.ne']
-  simpa only [hepsilonCancel] using hphysical
+    rw [div_eq_mul_inv, mul_left_comm,
+      mul_inv_cancel₀ (mul_ne_zero two_ne_zero hv.ne'), mul_one]
+  rw [hepsilonCancel] at hphysical
+  exact hphysical
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory

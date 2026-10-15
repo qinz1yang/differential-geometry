@@ -128,38 +128,23 @@ private theorem ballDiffeo_mfd {p : M}
       fun y : c.ball => c.hom (y : E) := by
     funext y
     exact c.ballDiffeo_apply y
-  have hfun' : (fun y : c.ball => ((c.ballDiffeo y : c.image) : M)) =ᶠ[nhds z]
-      fun y : c.ball => c.hom (y : E) :=
-    Filter.Eventually.of_forall (fun y => congrFun hfun y)
+  let w : TangentSpace (modelWithCornersSelf Real E) z := v
   have hmap : mfderiv (modelWithCornersSelf Real E) I
-      (fun y : c.ball => ((c.ballDiffeo y : c.image) : M)) z =
+      (fun y : c.ball => ((c.ballDiffeo y : c.image) : M)) z w =
         mfderiv (modelWithCornersSelf Real E) I
-          (fun y : c.ball => c.hom (y : E)) z :=
-    Filter.EventuallyEq.mfderiv_eq
-      (I := modelWithCornersSelf Real E) (I' := I) hfun'
-  rw [hleft] at hmap
-  rw [hright] at hmap
-  have hleftId :
-      (mfderiv I I (Subtype.val : c.image → M) (c.ballDiffeo z)).comp
-          (mfderiv (modelWithCornersSelf Real E) I
-            (c.ballDiffeo : c.ball → c.image) z) =
-        mfderiv (modelWithCornersSelf Real E) I
-          (c.ballDiffeo : c.ball → c.image) z := by
-    ext w
-    exact mfderiv_subtype_val_apply (I := I) c.image (c.ballDiffeo z) _
-  have hrightId :
-      (mfderiv (modelWithCornersSelf Real E) I (fun u : E => c.hom u) (z : E)).comp
-          (mfderiv (modelWithCornersSelf Real E) (modelWithCornersSelf Real E)
-            (Subtype.val : c.ball → E) z) =
-        mfderiv (modelWithCornersSelf Real E) I (fun u : E => c.hom u) (z : E) := by
-    ext w
-    change mfderiv (modelWithCornersSelf Real E) I (fun u : E => c.hom u) (z : E)
+          (fun y : c.ball => c.hom (y : E)) z w :=
+    congrArg (fun f : c.ball → M =>
+      mfderiv (modelWithCornersSelf Real E) I f z w) hfun
+  rw [hleft, hright] at hmap
+  change mfderiv I I (Subtype.val : c.image → M) (c.ballDiffeo z)
+      (mfderiv (modelWithCornersSelf Real E) I
+        (c.ballDiffeo : c.ball → c.image) z w) =
+    mfderiv (modelWithCornersSelf Real E) I (fun u : E => c.hom u) (z : E)
       (mfderiv (modelWithCornersSelf Real E) (modelWithCornersSelf Real E)
-        (Subtype.val : c.ball → E) z w) = _
-    rw [mfderiv_subtype_val_apply (I := modelWithCornersSelf Real E) c.ball z]
-    rfl
-  rw [hleftId, hrightId] at hmap
-  exact DFunLike.congr_fun hmap v
+        (Subtype.val : c.ball → E) z w) at hmap
+  rw [mfderiv_subtype_val_apply (I := I) c.image (c.ballDiffeo z),
+    mfderiv_subtype_val_apply (I := modelWithCornersSelf Real E) c.ball z] at hmap
+  exact hmap
 
 noncomputable def localMetric (g : SmoothRiemannianMetric I M) {p : M}
     (c : NormalBallChart (I := I) p) :

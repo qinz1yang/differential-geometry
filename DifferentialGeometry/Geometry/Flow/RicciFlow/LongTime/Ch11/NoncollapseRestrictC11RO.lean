@@ -131,6 +131,8 @@ private theorem noncollapsedBefore_restrict_aux_C11RO (a : Icc (0 : ℝ) H.horiz
   let L := H.toHistory.restrict a
   let cast : Fin (L.eventCount + 1) → Fin (H.eventCount + 1) :=
     Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ (H.toHistory.activeStage a).isLt))
+  have hcast_le (i j : Fin (L.eventCount + 1)) (hij : i ≤ j) : cast i ≤ cast j := hij
+  have hcast_val (i : Fin (L.eventCount + 1)) : (cast i).val = i.val := rfl
   have hmetric (v : Icc (0 : ℝ) L.horizon) :
       L.stageMetric (L.activeStage v) v =
         H.toHistory.stageMetric (cast (L.activeStage v)) v :=
@@ -147,7 +149,7 @@ private theorem noncollapsedBefore_restrict_aux_C11RO (a : Icc (0 : ℝ) H.horiz
   refine volumeLowerBound_of_stageIndex_C11RO H hH τ' (hτ.trans ha)
     (cast (L.activeStage τ)) hAτ.symm p hr0 hr b'
     hbt hb (cast (L.activeStage b)) hAb.le
-    (Fin.le_def.mpr (Fin.le_def.mp hkb)) ?_
+    (hcast_le (L.activeStage b) (L.activeStage τ) hkb) ?_
   intro x hx
   have hx' : x ∈ riemannianBallOf (L.stageMetric (L.activeStage τ) τ) p r := by
     rw [hmetric]
@@ -164,22 +166,29 @@ private theorem noncollapsedBefore_restrict_aux_C11RO (a : Icc (0 : ℝ) H.horiz
     have hvt' : vL ≤ τ := show (v : ℝ) ≤ τ from hvt
     have h := hA1 vL hbv' hvt'
     rw [hmetric] at h
-    refine rmBound_of_stage_eq_C11RO _ (m' := cast (L.activeStage vL))
+    refine rmBound_of_stage_eq_C11RO (K := H.toHistory)
+      (first := cast (L.activeStage b)) (last := cast (L.activeStage τ))
+      _ (m' := cast (L.activeStage vL))
       (m := H.toHistory.activeStage v) hAv _ _
-      (Fin.le_def.mpr (Fin.le_def.mp (L.activeStage_mono hbv')))
-      (Fin.le_def.mpr (Fin.le_def.mp (L.activeStage_mono hvt'))) v r ?_
+      (hcast_le (L.activeStage b) (L.activeStage vL) (L.activeStage_mono hbv'))
+      (hcast_le (L.activeStage vL) (L.activeStage τ) (L.activeStage_mono hvt')) v r ?_
     exact h
   · intro i hi hil
-    have hil' : i.val + 1 ≤ (L.activeStage τ).val := Fin.le_def.mp hil
+    have hil' : i.val + 1 ≤ (L.activeStage τ).val := by
+      have h := Fin.le_def.mp hil
+      change i.val + 1 ≤ (cast (L.activeStage τ)).val at h
+      rw [hcast_val] at h
+      exact h
     have hk : (L.activeStage τ).val < (H.toHistory.activeStage a).val + 1 :=
       (L.activeStage τ).isLt
     have hi' : (L.activeStage b).val ≤ i.val := by
-      change (cast (L.activeStage b)).val ≤ i.val
-      rw [hAb]
+      rw [← hcast_val (L.activeStage b), hAb]
       exact Fin.le_def.mp hi
-    exact hA2 ⟨i.val, by
+    have h := hA2 ⟨i.val, by
         change i.val < (H.toHistory.activeStage a).val
-        omega⟩ (Fin.le_def.mpr hi') (Fin.le_def.mpr hil')
+        exact Nat.lt_of_succ_le (hil'.trans (Nat.le_of_lt_succ hk))⟩
+      (Fin.le_def.mpr hi') (Fin.le_def.mpr hil')
+    exact h
 
 /-- **noncollapse 沿 `restrict` 回拉**：系数与半径不变；regular-slice 与 crossed-terminal 控制都保留。
 （证明在 `H.toHistory.restrict a` 上做，事件是 `H.event (castLE i)` 本身，避开

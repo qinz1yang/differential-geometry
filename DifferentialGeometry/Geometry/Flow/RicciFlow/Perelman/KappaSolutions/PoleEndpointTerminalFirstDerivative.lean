@@ -79,16 +79,17 @@ theorem poleEndpoint_redLength_limit_chart_terminal_fderiv
   have hθpos (n : ℕ) : 1 < θ n := by
     change 1 < 1 + 1 / ((n : ℝ) + 1)
     have h : 0 < 1 / ((n : ℝ) + 1) := by positivity
-    linarith
+    exact lt_add_of_pos_right 1 h
   have hθband (n : ℕ) : θ n ∈ Icc (1 : ℝ) 2 := by
     refine ⟨(hθpos n).le, ?_⟩
-    have hn : (1 : ℝ) ≤ (n : ℝ) + 1 := by
-      have hn0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-      linarith
+    have hn : (1 : ℝ) ≤ (n : ℝ) + 1 :=
+      le_add_of_nonneg_left (Nat.cast_nonneg n)
     have hdiv : (1 : ℝ) / ((n : ℝ) + 1) ≤ 1 :=
       (div_le_one (by positivity)).mpr hn
     change 1 + 1 / ((n : ℝ) + 1) ≤ 2
-    linarith
+    calc
+      1 + 1 / ((n : ℝ) + 1) ≤ 1 + (1 : ℝ) := add_le_add le_rfl hdiv
+      _ = 2 := by norm_num
   have hθlim : Tendsto θ atTop (𝓝 (1 : ℝ)) := by
     simpa only [add_zero] using tendsto_const_nhds.add
       (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
@@ -165,13 +166,16 @@ theorem poleEndpoint_redLength_limit_chart_terminal_fderiv
     have hσ : |(1 / θ n) / 2| ≤ (1 : ℝ) := by
       have htn : 0 < θ n := zero_lt_one.trans (hθpos n)
       rw [abs_of_nonneg (by positivity)]
-      have h1 : (1 : ℝ) / θ n ≤ 1 := (div_le_one (by linarith [hθpos n])).mpr
+      have h1 : (1 : ℝ) / θ n ≤ 1 := (div_le_one htn).mpr
         (hθpos n).le
-      linarith
+      exact (div_le_div_of_nonneg_right h1 (by norm_num : (0 : ℝ) ≤ 2)).trans
+        (by norm_num)
     have hT : |(1 / θ n) / 2| * (B : ℝ) + B +
         (Module.finrank ℝ E : ℝ) * B * L ≤
         B + B + (Module.finrank ℝ E : ℝ) * B * L := by
-      nlinarith [mul_le_mul_of_nonneg_right hσ B.coe_nonneg]
+      have hmul : |(1 / θ n) / 2| * (B : ℝ) ≤ B :=
+        (mul_le_mul_of_nonneg_right hσ B.coe_nonneg).trans_eq (one_mul _)
+      exact add_le_add (add_le_add hmul le_rfl) le_rfl
     refine hnorm.trans ?_
     change _ ≤ ((B : ℝ) + B + (Module.finrank ℝ E : ℝ) * B * L) *
       ((Module.finrank ℝ E : ℝ) *

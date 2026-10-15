@@ -184,6 +184,69 @@ private lemma bilin_smul_both
   simp only [smul_eq_mul, pow_two]
   ring
 
+open scoped Matrix in
+open DifferentialGeometry.Tensor.Coordinates (chartModelBasis) in
+private lemma curveGram_radialJacobiField_eq_smul
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [FiniteDimensional ℝ V]
+    {K : Type*} [TopologicalSpace K] {J : ModelWithCorners ℝ V K}
+    {N : Type*} [TopologicalSpace N] [ChartedSpace K N] [IsManifold J ∞ N]
+    [J.Boundaryless] [T2Space (TangentBundle J N)]
+    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    (g : SmoothRiemannianMetric J N) (p : N) (u : V) (v : κ → V)
+    (C : Matrix (Fin (Module.finrank ℝ V)) κ ℝ)
+    (hv : ∀ i, v i = ∑ k, C k i • (chartModelBasis V) k)
+    {t : ℝ}
+    (hsrc : t • u ∈ (expMapDiffeo (I := J) g p).source)
+    (hrad : ‖(t • u : V)‖ < expMapC2Radius (I := J) g p) :
+    curveGram (I := J) g (radialCurve (I := J) g p u)
+        (fun i => radialJacobiField (I := J) g p u (v i)) t =
+      (t ^ 2) • (Cᵀ * normalGramMatrix (I := J) g p (t • u) * C) := by
+  classical
+  have hrecomb (i : κ) :
+      radialJacobiField (I := J) g p (t • u) (v i) 1 =
+        ∑ k, C k i • radialJacobiField (I := J) g p (t • u)
+          ((chartModelBasis V) k) 1 :=
+    (congrArg (fun w : V => radialJacobiField (I := J) g p (t • u) w 1)
+      (hv i)).trans (radialJacobi_sum (I := J) g p (t • u)
+        (chartModelBasis V) (fun k => C k i) hrad)
+  have hbase :
+      curveGram (I := J) g (radialCurve (I := J) g p u)
+          (fun k t => radialJacobiField (I := J) g p (t • u)
+            ((chartModelBasis V) k) 1) t =
+        normalGramMatrix (I := J) g p (t • u) := by
+    rw [normalGram_radialMat (I := J) g p hsrc hrad]
+    rfl
+  have hrect :
+      curveGram (I := J) g (radialCurve (I := J) g p u)
+          (fun i t => radialJacobiField (I := J) g p (t • u) (v i) 1) t =
+        (Cᵀ * normalGramMatrix (I := J) g p (t • u) * C) :=
+    (curveGram_rect (I := J) g (radialCurve (I := J) g p u)
+      (fun k t => radialJacobiField (I := J) g p (t • u)
+        ((chartModelBasis V) k) 1)
+      (fun i t => radialJacobiField (I := J) g p (t • u) (v i) 1)
+      t C hrecomb).trans (congrArg (fun G => Cᵀ * G * C) hbase)
+  have hfield (i : κ) :
+      radialJacobiField (I := J) g p u (v i) t =
+        t • radialJacobiField (I := J) g p (t • u) (v i) 1 :=
+    (radialJacobi_scale (I := J) g p u (v i) t).trans
+      (radialJacobi_one_smul (I := J) g p (t • u) (v i) t hrad)
+  calc
+    curveGram (I := J) g (radialCurve (I := J) g p u)
+        (fun i => radialJacobiField (I := J) g p u (v i)) t =
+        (t ^ 2) •
+          curveGram (I := J) g (radialCurve (I := J) g p u)
+            (fun i t => radialJacobiField (I := J) g p (t • u) (v i) 1) t := by
+      ext i j
+      simp only [curveGram, Matrix.of_apply, Matrix.smul_apply]
+      rw [hfield i, hfield j]
+      exact bilin_smul_both
+        (g.inner (radialCurve (I := J) g p u t)) t
+        (radialJacobiField (I := J) g p (t • u) (v i) 1)
+        (radialJacobiField (I := J) g p (t • u) (v j) 1)
+    _ = (t ^ 2) • (Cᵀ * normalGramMatrix (I := J) g p (t • u) * C) :=
+      congrArg ((t ^ 2) • ·) hrect
+
 omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M]
     [NeZero (Module.finrank ℝ E)] in
 open Filter in
@@ -282,56 +345,7 @@ theorem tendsto_curveDensity_radialJacobiField_div_abs_pow
           (fun i => radialJacobiField (I := I) g p u (v i)) t =
         (t ^ 2) • A t := by
     filter_upwards [hsrc, hrad] with t hsrct hradt
-    have hrecomb (i : ι) :
-        radialJacobiField (I := I) g p (t • u) (v i) 1 =
-          ∑ k, C k i • radialJacobiField (I := I) g p (t • u)
-            ((chartModelBasis E) k) 1 := by
-      calc
-        radialJacobiField (I := I) g p (t • u) (v i) 1 =
-            radialJacobiField (I := I) g p (t • u)
-              (∑ k, C k i • (chartModelBasis E) k) 1 := by rw [hv i]
-        _ = _ := radialJacobi_sum (I := I) g p (t • u)
-          (chartModelBasis E) (fun k => C k i) hradt
-    have hbase :
-        curveGram (I := I) g (radialCurve (I := I) g p u)
-            (fun k t => radialJacobiField (I := I) g p (t • u)
-              ((chartModelBasis E) k) 1) t =
-          normalGramMatrix (I := I) g p (t • u) := by
-      rw [normalGram_radialMat (I := I) g p hsrct hradt]
-      rfl
-    have hrect :
-        curveGram (I := I) g (radialCurve (I := I) g p u)
-            (fun i t => radialJacobiField (I := I) g p (t • u) (v i) 1) t =
-          A t := by
-      rw [curveGram_rect (I := I) g (radialCurve (I := I) g p u)
-        (fun k t => radialJacobiField (I := I) g p (t • u)
-          ((chartModelBasis E) k) 1)
-        (fun i t => radialJacobiField (I := I) g p (t • u) (v i) 1)
-        t C hrecomb, hbase]
-    calc
-      curveGram (I := I) g (radialCurve (I := I) g p u)
-          (fun i => radialJacobiField (I := I) g p u (v i)) t =
-          (t ^ 2) •
-            curveGram (I := I) g (radialCurve (I := I) g p u)
-              (fun i t => radialJacobiField (I := I) g p (t • u) (v i) 1) t := by
-        ext i j
-        simp only [curveGram, Matrix.of_apply, Matrix.smul_apply]
-        have hi :
-            radialJacobiField (I := I) g p u (v i) t =
-              t • radialJacobiField (I := I) g p (t • u) (v i) 1 := by
-          exact (radialJacobi_scale (I := I) g p u (v i) t).trans
-            (radialJacobi_one_smul (I := I) g p (t • u) (v i) t hradt)
-        have hj :
-            radialJacobiField (I := I) g p u (v j) t =
-              t • radialJacobiField (I := I) g p (t • u) (v j) 1 := by
-          exact (radialJacobi_scale (I := I) g p u (v j) t).trans
-            (radialJacobi_one_smul (I := I) g p (t • u) (v j) t hradt)
-        rw [hi, hj]
-        exact bilin_smul_both
-          (g.inner (radialCurve (I := I) g p u t)) t
-          (radialJacobiField (I := I) g p (t • u) (v i) 1)
-          (radialJacobiField (I := I) g p (t • u) (v j) 1)
-      _ = (t ^ 2) • A t := congrArg ((t ^ 2) • ·) hrect
+    exact curveGram_radialJacobiField_eq_smul (J := I) g p u v C hv hsrct hradt
   have hdet : Tendsto (fun t => (A t).det) (𝓝[≠] (0 : ℝ)) (𝓝 D.det) := by
     simpa only [Function.comp_def, id_eq] using
       (continuous_id.matrix_det.continuousAt.tendsto.comp hA)

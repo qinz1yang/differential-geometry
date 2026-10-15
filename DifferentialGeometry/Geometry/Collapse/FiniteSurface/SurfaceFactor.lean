@@ -83,15 +83,20 @@ theorem surfaceFactor_of_exactSplitting [ConnectedSpace N] [CompactSpace W]
         (mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, P)) 𝓘(ℝ, E3) (splittingProductDiffeomorph G hr hnorm e) p v)
         (mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, P)) 𝓘(ℝ, E3) (splittingProductDiffeomorph G hr hnorm e) p w) =
       inner ℝ v.1 w.1 + (inducedMetric G hr hnorm e).inner p.2 v.2 w.2) := by
-  let _ := splittingFactorChartedSpace G hr hnorm e
-  let _ := splittingFactor_isManifold_one G hr hnorm e
-  obtain ⟨-, hZm, -, -, -, -, hRiem, -, hconn, -, hΨ, hΨs, -, hmet, -, hnn⟩ :=
-    exactSplitting_regularity G hr hnorm e
-  let φ := splittingFactorEquiv e
-  refine ⟨finrank_euclidean_three_sub_one, φ.toHomeomorph.compactSpace, hconn inferInstance,
-    fun z z' => ?_, inferInstance, hZm, hRiem, hnn hsec, hΨ, hΨs, hmet⟩
-  rw [← φ.apply_symm_apply z, ← φ.apply_symm_apply z', φ.dist_eq]
-  exact hD _ _
+  let _ : ChartedSpace P {x : N // (e x).fst = 0} :=
+    splittingFactorChartedSpace G hr hnorm e
+  let _ : IsManifold 𝓘(ℝ, P) 1 {x : N // (e x).fst = 0} :=
+    splittingFactor_isManifold_one G hr hnorm e
+  have hreg := exactSplitting_regularity G hr hnorm e
+  let φ : W ≃ᵢ {x : N // (e x).fst = 0} := splittingFactorEquiv e
+  have hdiam : ∀ z z' : {x : N // (e x).fst = 0}, dist z z' ≤ D := by
+    intro z z'
+    exact (φ.symm.dist_eq z z') ▸ hD (φ.symm z) (φ.symm z')
+  exact ⟨finrank_euclidean_three_sub_one, φ.toHomeomorph.compactSpace,
+    hreg.2.2.2.2.2.2.2.2.1 inferInstance, hdiam, inferInstance, hreg.2.1,
+    hreg.2.2.2.2.2.2.1, hreg.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2 hsec,
+    hreg.2.2.2.2.2.2.2.2.2.2.1, hreg.2.2.2.2.2.2.2.2.2.2.2.1,
+    hreg.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
 end Kernel
 

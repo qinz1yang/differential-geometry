@@ -51,18 +51,18 @@ private theorem SpatialNeck.half_collar_disjoint_of_level_slab
   obtain ⟨hsub, hcenter⟩ := hslab q₀ q₁ (ν₀ * t₀) (ν₁ * t₁) habs₀ habs₁
     (by rw [heq₀, heq₁]; exact hmeet.symm)
   have hlen : (4 : ℝ) < eps⁻¹ :=
-    (lt_inv_comm₀ (by norm_num) nk₀.eps_pos).mpr (by linarith [nk₀.eps_small])
+    (lt_inv_comm₀ (by norm_num) nk₀.eps_pos).mpr (by linarith only [nk₀.eps_small])
   let γ : ℝ → M := fun t => nk₀.map (q₀, a + ν₀ * t)
   have hγsrc (t : ℝ) (ht : t ∈ Icc (0 : ℝ) t₀) :
       (q₀, a + ν₀ * t) ∈ nk₀.map.source := by
     apply nk₀.domain
     refine ⟨mem_univ _, ?_, ?_⟩ <;> rcases hν₀ with rfl | rfl <;>
-      nlinarith [(abs_le.mp ha).1, (abs_le.mp ha).2, ht.1, ht.2, ht₀.2]
+      linarith only [hlen, (abs_le.mp ha).1, (abs_le.mp ha).2, ht.1, ht.2, ht₀.2]
   have hγcontrol (t : ℝ) (ht : t ∈ Icc (0 : ℝ) t₀) :
       γ t ∈ nk₁.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) := by
     apply hsub
     refine ⟨(q₀, a + ν₀ * t), ⟨mem_univ _, ?_, ?_⟩, rfl⟩ <;>
-      rcases hν₀ with rfl | rfl <;> nlinarith [ht.1, ht.2, ht₀.2]
+      rcases hν₀ with rfl | rfl <;> linarith only [ht.1, ht.2, ht₀.2]
   have hγtarget (t : ℝ) (ht : t ∈ Icc (0 : ℝ) t₀) : γ t ∈ nk₁.map.target := by
     obtain ⟨z, hz, hzγ⟩ := hγcontrol t ht
     exact hzγ ▸ nk₁.map.map_source (nk₁.domain hz)
@@ -80,7 +80,7 @@ private theorem SpatialNeck.half_collar_disjoint_of_level_slab
     rw [← heq₁]
     apply nk₁.domain
     refine ⟨mem_univ _, ?_, ?_⟩ <;> rcases hν₁ with rfl | rfl <;>
-      nlinarith [(abs_le.mp hb).1, (abs_le.mp hb).2, ht₁.1, ht₁.2]
+      linarith only [hlen, (abs_le.mp hb).1, (abs_le.mp hb).2, ht₁.1, ht₁.2]
   have hfinal : f t₀ = t₁ := by
     dsimp only [f, γ]
     rw [heq₀, ← hmeet]
@@ -96,7 +96,7 @@ private theorem SpatialNeck.half_collar_disjoint_of_level_slab
       hf ⟨hf0, hfinal.symm ▸ ht₁.1.le⟩
     have hheight : (nk₁.map.symm (γ t)).2 = b := by
       change ν₁ * ((nk₁.map.symm (γ t)).2 - b) = 0 at hft
-      rcases hν₁ with rfl | rfl <;> nlinarith
+      rcases hν₁ with rfl | rfl <;> linarith only [hft]
     have hsphere : γ t ∈ range (fun q : Sphere 2 => nk₁.map (q, b)) := by
       refine ⟨(nk₁.map.symm (γ t)).1, ?_⟩
       change nk₁.map ((nk₁.map.symm (γ t)).1, b) = γ t
@@ -109,7 +109,7 @@ private theorem SpatialNeck.half_collar_disjoint_of_level_slab
       apply disjoint_left.mp havoid₀ ?_ hsphere
       refine ⟨(q₀, a + ν₀ * t), ?_, rfl⟩
       change 0 < ν₀ * (a + ν₀ * t - a) ∧ ν₀ * (a + ν₀ * t - a) < 1 / 2
-      rcases hν₀ with rfl | rfl <;> constructor <;> nlinarith [ht.2, ht₀.2]
+      rcases hν₀ with rfl | rfl <;> constructor <;> linarith only [htpos, ht.2, ht₀.2]
   have hsmall : |f 0| < 1 / 2 := by
     have h := hcenter q₀
     rcases hν₁ with rfl | rfl

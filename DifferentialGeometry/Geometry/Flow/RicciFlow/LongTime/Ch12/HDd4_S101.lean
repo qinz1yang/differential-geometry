@@ -321,16 +321,16 @@ theorem escape_persistence_v4_S101 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (Filter.eventually_all.2 fun i' : Fin old => eventually_ge_atTop (Jf i')))
   obtain ⟨ε₀, hε₀, J3, hJ3⟩ := hD L hLpos
   refine ⟨ε₀, hε₀, max N J3, ?_⟩
-  intro i hi T hTdef hT θ hθr hθ0 hθ1 f E η ρ ν hconj hanchor i'
-  have hdr := hJ3 i ((le_max_right _ _).trans hi) T hTdef hT θ hθr hθ0 hθ1 f E η ρ ν hconj hanchor
+  rintro i hi T rfl hT θ hθr hθ0 hθ1 f E η ρ ν hconj hanchor i'
+  have hdr := hJ3 i ((le_max_right _ _).trans hi) (S.slices i).time rfl hT θ hθr hθ0 hθ1 f E η ρ ν hconj hanchor
   obtain ⟨⟨hTb, hsold⟩, hJi⟩ := hN i ((le_max_left _ _).trans hi)
-  obtain ⟨-, hη, hηt, hρm, hρ, hρpos, -, hν, hE, hEb, hE0, hsupp, hispeed, hEclose, hend, hacc, hlift0,
-    hthick⟩ := hconj
+  have hρpos := hconj.2.2.2.2.2.1
+  have hE0 := hconj.2.2.2.2.2.2.2.2.2.2.1
+  have hthick := hconj.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
   have hbp : H.basepoint ∈ riemannianBallOf H.metric H.basepoint a := by
     change riemannianEDistOf H.metric H.basepoint H.basepoint < ENNReal.ofReal a
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr ha
-  subst hTdef
   refine ⟨(S.slices i).time, fun t hTt hi' _ => ?_⟩
   have hanc := anchor_escape_S83 S H Φ i hT θ hθ0 f E ρ hρpos hE0 hanchor
   have hcore := no_reentry_dyadic_S83 (X := fun t => (postStage F.observation t).Carrier)
@@ -352,11 +352,13 @@ theorem escape_persistence_v4_S101 {P : OrientedThreeStage.{u}} {g : P.Metric}
         ⟨(dyadicIndex_mem_CX5 hT ht).1, (dyadicIndex_mem_CX5 hT ht).2.le⟩
         (θ (t / dyadicTime_CX5 (S.slices i).time (dyadicIndex_CX5 (S.slices i).time t)))
         H.basepoint hbp
-      rw [hqx] at hthn
-      exact thick_thin_false_S83
-        (fun y => curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr ht0) (postMetric F.observation t)) y)
-        (fun y r => ballVolume (scaleMetric t⁻¹ (inv_pos.mpr ht0) (postMetric F.observation t)) y r)
-        wstar _ hthk hthn
+      obtain ⟨r, hr, hcr, hvol⟩ := hthk
+      have hvol' := hvol.trans_eq
+        ((congrArg (fun y => ballVolume
+          (scaleMetric t⁻¹ (inv_pos.mpr ht0) (postMetric F.observation t)) y r) hqx).symm)
+      exact (not_lt_of_ge hvol') (hthn r hr
+        ((congrArg (curvatureRadius
+          (scaleMetric t⁻¹ (inv_pos.mpr ht0) (postMetric F.observation t))) hqx).trans hcr))
   · rintro r t hr ht h1 h2 ⟨hti, q, hq, hqx⟩
     exact ⟨(hsold i').trans hr, hdr i' r t hr ht ((hsold i').trans hr) hti h1 h2 ⟨q, hq, hqx⟩⟩
   · rintro ⟨hj, q, hq, hqx⟩

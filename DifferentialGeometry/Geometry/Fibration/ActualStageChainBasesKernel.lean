@@ -92,21 +92,19 @@ theorem ker_mfderiv_final_of_patch_BAS {E H' : Type*} [NormedAddCommGroup E] [No
     (hp : f p ∈ markedPatch_BPRE Z u vm R ℓ) (hZ : ∀ᶠ q in 𝓝 p, f q ∈ Z) :
     LinearMap.ker (mfderiv I 𝓘(ℝ, H) (Θ ∘ f) p).toLinearMap =
       LinearMap.ker (mfderiv I 𝓘(ℝ, H) f p).toLinearMap := by
-  have hκ : ∀ w, (R⁻¹ • u) (Θ w) = (R⁻¹ • u) w := fun w => by
-    rw [smul_apply, smul_apply, hret]
-  refine ker_mfderiv_comp_eq_of_left_inverse_BAS (lam := φ ∘ (R⁻¹ • u)) hfd hΘ ?_ ?_
-  · have hb : (R⁻¹ • u) (Θ (f p)) ∈ ball (0 : E') (11 / 2 * ℓ) := by
-      rw [hκ]
-      exact hmaps hp
-    exact ((hφ.contDiffAt (isOpen_ball.mem_nhds hb)).differentiableAt (by simp)).comp _
-      (R⁻¹ • u).differentiableAt
-  · have hmark : ∀ᶠ q in 𝓝 p, f q ∈ markedCondition_BPRE u vm R ℓ :=
-      hfc.continuousAt.eventually_mem ((isOpen_markedCondition_BPRE u vm R ℓ).mem_nhds hp.2)
-    filter_upwards [hZ, hmark] with q hqZ hqm
-    have hq : f q ∈ markedPatch_BPRE Z u vm R ℓ := ⟨hqZ, hqm.1, hqm.2⟩
-    change φ ((R⁻¹ • u) (Θ (f q))) = f q
-    rw [hκ]
-    exact hinv.1 hq
+  let κ : H →L[ℝ] E' := R⁻¹ • u
+  have hκ : ∀ w, κ (Θ w) = κ w := fun w =>
+    congrArg (fun z : E' => R⁻¹ • z) (hret w)
+  have hb : κ (Θ (f p)) ∈ ball (0 : E') (11 / 2 * ℓ) :=
+    (hκ (f p)).symm ▸ hmaps hp
+  have hφd : DifferentiableAt ℝ φ (κ (Θ (f p))) :=
+    (hφ.contDiffAt (isOpen_ball.mem_nhds hb)).differentiableAt (by decide)
+  have hmark : ∀ᶠ q in 𝓝 p, f q ∈ markedCondition_BPRE u vm R ℓ :=
+    hfc.continuousAt.eventually_mem ((isOpen_markedCondition_BPRE u vm R ℓ).mem_nhds hp.2)
+  exact ker_mfderiv_comp_eq_of_left_inverse_BAS hfd hΘ
+    (hφd.comp _ κ.differentiableAt)
+    ((hZ.and hmark).mono fun q hq =>
+      (congrArg φ (hκ (f q))).trans (hinv.1 ⟨hq.1, hq.2⟩))
 
 variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}

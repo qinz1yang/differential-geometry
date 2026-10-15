@@ -378,11 +378,13 @@ theorem expInv_equation_local
   let : RiemannianBundle (fun x : M => TangentSpace I x) :=
     ⟨g.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-    ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
+    ⟨g.inner,
+      ContMDiff.continuous (I := I) (I' := I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ))
+        g.contMDiff, fun _ _ _ => rfl⟩
   let : PseudoEMetricSpace M := PseudoEMetricSpace.ofRiemannianMetric I M
   have : CompleteSpace M := h.complete
   let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
-  set q := centerOfMass (I := I) g μ points join p r h
+  let q : M := centerOfMass (I := I) g μ points join p r h
   obtain ⟨ρ, hρ, hgradρ⟩ := grad_halfSqDist (I := I) g h.enorm q
   refine ⟨ρ, hρ, ?_⟩
   intro hsmall
@@ -390,11 +392,17 @@ theorem expInv_equation_local
     hdiffSummands ?_
   intro i
   by_cases hself : points i = q
-  · rw [hself]
-    have hdiffSelf :
-        MDifferentiableAt I 𝓘(ℝ, ℝ) (CenterOfMass.halfSqDist q) q := by
-      simpa only [hself] using hdiffSummands i
-    exact grad_half_self (I := I) (g := g) q hdiffSelf
+  · have hdiffSelf :
+        MDifferentiableAt I 𝓘(ℝ, ℝ) (CenterOfMass.halfSqDist q) q :=
+      Eq.ndrec
+        (motive := fun pt : M =>
+          MDifferentiableAt I 𝓘(ℝ, ℝ) (CenterOfMass.halfSqDist pt) q)
+        (hdiffSummands i) hself
+    exact Eq.ndrec
+      (motive := fun pt : M =>
+        gradientFun (I := I) g (CenterOfMass.halfSqDist pt) q =
+          -(show TangentSpace I q from NormalCoordinates.normalChartAt (I := I) g q pt))
+      (grad_half_self (I := I) (g := g) q hdiffSelf) hself.symm
   · exact hgradρ (hsrc i) hself (hsmall i hself) (hdiffSummands i)
 
 noncomputable def equationRadius : ℝ :=

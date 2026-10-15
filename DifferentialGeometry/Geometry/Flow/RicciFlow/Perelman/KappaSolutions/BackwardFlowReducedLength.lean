@@ -238,6 +238,24 @@ private theorem eventually_redLength_space_time_bound
         (ENNReal.toReal_nonneg (a := riemannianEDistOf P.metric x y))
       nlinarith only [hcross1, hcross2]
 
+private theorem lipschitzOnWith_prod_of_dist_sum_bound
+    {X Y : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y]
+    {f : X × Y → ℝ} {S : Set (X × Y)} {K : ℝ≥0}
+    (h : ∀ x ∈ S, ∀ y ∈ S,
+      |f x - f y| ≤ (K : ℝ) * (dist x.1 y.1 + dist x.2 y.2)) :
+    LipschitzOnWith (2 * K) f S := by
+  apply LipschitzOnWith.of_dist_le_mul
+  intro x hx y hy
+  change |f x - f y| ≤ ((2 * K : ℝ≥0) : ℝ) * dist x y
+  rw [NNReal.coe_mul, NNReal.coe_ofNat, Prod.dist_eq]
+  calc
+    _ ≤ (K : ℝ) * (dist x.1 y.1 + dist x.2 y.2) := h x hx y hy
+    _ ≤ (K : ℝ) * (max (dist x.1 y.1) (dist x.2 y.2) +
+        max (dist x.1 y.1) (dist x.2 y.2)) :=
+      mul_le_mul_of_nonneg_left
+        (add_le_add (le_max_left _ _) (le_max_right _ _)) K.coe_nonneg
+    _ = _ := by ring
+
 theorem exists_reducedLength_limit_on_rescaled_time_interval
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (p : F.M) (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
@@ -275,21 +293,13 @@ theorem exists_reducedLength_limit_on_rescaled_time_interval
       P Phi C href hcomplete hR hT
     refine ⟨2 * K, ?_⟩
     filter_upwards [hK] with i hi
-    apply LipschitzOnWith.of_dist_le_mul
+    apply lipschitzOnWith_prod_of_dist_sum_bound
     intro x hx y hy
     have hxP : x.1 ∈ Metric.closedBall P.basepoint R :=
       (le_max_left _ _).trans (Metric.mem_closedBall.mp hx)
     have hyP : y.1 ∈ Metric.closedBall P.basepoint R :=
       (le_max_left _ _).trans (Metric.mem_closedBall.mp hy)
-    have h := hi x.2 x.2.property y.2 y.2.property x.1 (hball hR hxP) y.1 (hball hR hyP)
-    change |f i x - f i y| ≤ (K : ℝ) * (dist x.1 y.1 + dist x.2 y.2) at h
-    change |f i x - f i y| ≤ ((2 * K : ℝ≥0) : ℝ) * dist x y
-    rw [NNReal.coe_mul, NNReal.coe_ofNat, Prod.dist_eq]
-    apply h.trans
-    have hd : dist x.1 y.1 + dist x.2 y.2 ≤ 2 * max (dist x.1 y.1) (dist x.2 y.2) := by
-      linarith only [le_max_left (dist x.1 y.1) (dist x.2 y.2),
-        le_max_right (dist x.1 y.1) (dist x.2 y.2)]
-    nlinarith only [mul_le_mul_of_nonneg_left hd K.coe_nonneg]
+    exact hi x.2 x.2.property y.2 y.2.property x.1 (hball hR hxP) y.1 (hball hR hyP)
   have hnonneg (i : ℕ) (z : P.M × Icc (1 : ℝ) T) : 0 ≤ f i z :=
     backward_length_nonneg F hF p _ (mul_pos (htau _) (zero_lt_one.trans_le z.2.property.1))
   have hbdd : ∃ B : ℝ, ∀ᶠ i in atTop, |f i z0| ≤ B := by

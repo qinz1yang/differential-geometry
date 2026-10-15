@@ -131,12 +131,16 @@ theorem closedBand_subset_cap_core_interior_or_center_far_of_spatialNeck
     cap hdepth a q hq hcontact
   · exact Or.inl h
   · refine Or.inr ⟨r,z,hr,he,?_⟩
-    have hbound := T.closedBand_subset_closedBall_of_spatialNeck nk a hmap
-      (mem_image_of_mem (T.tube a) hr)
+    have hbound : T.tube a r ∈ riemannianClosedBallOf (S.base.metric t) p
+        (7 * Real.sqrt (1+eps) / Real.sqrt (metricScalarAt (S.base.metric t) p)) :=
+      T.closedBand_subset_closedBall_of_spatialNeck nk a hmap ⟨r,hr,rfl⟩
+    have hreal : ENNReal.ofReal (10000 / Real.sqrt (S.scalar t x)) ≤
+        ENNReal.ofReal (metricDistance (S.base.metric t) x (T.tube a r)) :=
+      ENNReal.ofReal_le_ofReal hfar
     have hdist : ENNReal.ofReal (10000 / Real.sqrt (S.scalar t x)) ≤
         riemannianEDistOf (S.base.metric t) x (T.tube a r) :=
-      (ENNReal.ofReal_le_ofReal hfar).trans ENNReal.ofReal_toReal_le
-    exact hdist.trans ((riemannianEDistOf_triangle (S.base.metric t) x p (T.tube a r)).trans
+      le_trans hreal ENNReal.ofReal_toReal_le
+    exact le_trans hdist (le_trans (riemannianEDistOf_triangle (S.base.metric t) x p (T.tube a r))
       (add_le_add_right hbound _))
 
 theorem closedBand_subset_cap_core_interior_of_spatialNeck_center_close

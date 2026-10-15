@@ -2443,6 +2443,296 @@ theorem segmentBall_complement_volume_zero [ConnectedSpace M] [PseudoEMetricSpac
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
+private lemma segmentBall_directional_density_cross
+    [ConnectedSpace M] [PseudoEMetricSpace M]
+    [IsRiemannianManifold I M] [CompleteSpace M]
+    [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
+    [Nontrivial E]
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (x : M) {q : ℝ} (hq : 0 ≤ q)
+    (hRic : RicciBoundedBelow (I := I) g
+      (-(((Module.finrank ℝ E - 1 : ℕ) : ℝ) * q ^ 2)))
+    (u : Metric.sphere (0 : E) 1)
+    {a b : Set.Ioi (0 : ℝ)} (hab : a ≤ b) :
+    let d : ℕ := Module.finrank ℝ E - 1
+    let L : E ≃L[ℝ] TangentSpace I x :=
+      normalFrame (I := I) (E := E) g x
+    let B : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
+      normalBasis (I := I) g x
+    let Dn : E → ℝ := fun w =>
+      curveDensity (I := I) g
+        (intrinsicGeodesic (I := I) g hEnorm x (L w))
+        (fun i t =>
+          intrinsicJacobi (I := I) g hEnorm x (L w) (B i) t)
+        1
+    let S : Metric.sphere (0 : E) 1 → Set (Set.Ioi (0 : ℝ)) := fun u =>
+      {r | L (r.1 • u.1) ∈ SegmentInt (I := I) g hEnorm x}
+    let F : Metric.sphere (0 : E) 1 → Set.Ioi (0 : ℝ) → ℝ≥0∞ := fun u =>
+      (S u).indicator fun r => ENNReal.ofReal (Dn (r.1 • u.1))
+    let G : Set.Ioi (0 : ℝ) → ℝ≥0∞ := fun r =>
+      ENNReal.ofReal (hyperbolicDensity (q * r.1) d 1)
+    F u b * G a ≤ F u a * G b := by
+  classical
+  let d : ℕ := Module.finrank ℝ E - 1
+  let L : E ≃L[ℝ] TangentSpace I x :=
+    normalFrame (I := I) (E := E) g x
+  let B : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
+    normalBasis (I := I) g x
+  let Dn : E → ℝ := fun w =>
+    curveDensity (I := I) g
+      (intrinsicGeodesic (I := I) g hEnorm x (L w))
+      (fun i t =>
+        intrinsicJacobi (I := I) g hEnorm x (L w) (B i) t)
+      1
+  let S : Metric.sphere (0 : E) 1 → Set (Set.Ioi (0 : ℝ)) := fun u =>
+    {r | L (r.1 • u.1) ∈ SegmentInt (I := I) g hEnorm x}
+  let F : Metric.sphere (0 : E) 1 → Set.Ioi (0 : ℝ) → ℝ≥0∞ := fun u =>
+    (S u).indicator fun r => ENNReal.ofReal (Dn (r.1 • u.1))
+  let G : Set.Ioi (0 : ℝ) → ℝ≥0∞ := fun r =>
+    ENNReal.ofReal (hyperbolicDensity (q * r.1) d 1)
+  change F u b * G a ≤ F u a * G b
+  have hDn_nonneg (w : E) : 0 ≤ Dn w := by
+    simp only [Dn, curveDensity]
+    exact Real.sqrt_nonneg _
+  have hS_down (u : Metric.sphere (0 : E) 1)
+      {a b : Set.Ioi (0 : ℝ)} (hab : a ≤ b) (hb : b ∈ S u) :
+      a ∈ S u := by
+    change L (b.1 • u.1) ∈ SegmentInt (I := I) g hEnorm x at hb
+    change L (a.1 • u.1) ∈ SegmentInt (I := I) g hEnorm x
+    have hab' : a.1 ≤ b.1 := hab
+    have hratio0 : 0 ≤ a.1 / b.1 :=
+      div_nonneg a.2.le b.2.le
+    have hratio1 : a.1 / b.1 ≤ 1 :=
+      (div_le_one b.2).2 hab'
+    have hscaled :=
+      segmentInt_smul (I := I) g hEnorm hb hratio0 hratio1
+    simpa only [map_smul, smul_smul,
+      div_mul_cancel₀ a.1 b.2.ne'] using hscaled
+  have hu_inner (u : Metric.sphere (0 : E) 1) :
+      g.inner x (L u.1) (L u.1) = 1 := by
+    have hunorm : ‖u.1‖ = 1 := by
+      simpa only [mem_sphere_zero_iff_norm] using u.2
+    simp only [L, normalFrame_inner, real_inner_self_eq_norm_sq,
+      hunorm, one_pow]
+  by_cases hbS : b ∈ S u
+  · have haS : a ∈ S u := hS_down u hab hbS
+    have hbS' := hbS
+    change L (b.1 • u.1) ∈ SegmentInt (I := I) g hEnorm x at hbS'
+    obtain ⟨c, hc, hcb⟩ := hbS'
+    let uT : TangentSpace I x := L u.1
+    have huT_pos : 0 < g.inner x uT uT := by
+      simpa only [uT, hu_inner u] using one_pos
+    have huT0 : uT ≠ 0 := by
+      intro hu0
+      rw [hu0] at huT_pos
+      simp only [map_zero, lt_self_iff_false] at huT_pos
+    have hc0 : 0 < c := one_pos.trans hc
+    have hcb_pos : 0 < c * b.1 := mul_pos hc0 b.2
+    have hcbD :
+        (c * b.1) • uT ∈ SegmentDom (I := I) g hEnorm x := by
+      simpa only [uT, map_smul, smul_smul] using hcb
+    have hcb0 : (c * b.1) • uT ≠ 0 :=
+      smul_ne_zero hcb_pos.ne' huT0
+    have hno :
+        ∀ t ∈ Set.Ioo (0 : ℝ) (c * b.1),
+          ¬ IsConjVec (I := I) g hEnorm x
+            ((t • uT : TangentSpace I x) : E) := by
+      intro t ht
+      have hratio :
+          t / (c * b.1) ∈ Set.Ioo (0 : ℝ) 1 := by
+        exact ⟨div_pos ht.1 hcb_pos,
+          (div_lt_one hcb_pos).2 ht.2⟩
+      have hraw :=
+        segmentDom_no_conj (I := I) g hEnorm hcbD hcb0
+          (t / (c * b.1)) hratio
+      simpa only [smul_smul,
+        div_mul_cancel₀ t hcb_pos.ne'] using hraw
+    have hb_lt : b.1 < c * b.1 :=
+      lt_mul_of_one_lt_left b.2 hc
+    have haWin : a.1 ∈ Set.Ioo (0 : ℝ) (c * b.1) :=
+      ⟨a.2, (show a.1 ≤ b.1 from hab).trans_lt hb_lt⟩
+    have hbWin : b.1 ∈ Set.Ioo (0 : ℝ) (c * b.1) :=
+      ⟨b.2, hb_lt⟩
+    by_cases hd : 0 < d
+    · obtain ⟨v, hON, hperp'⟩ :=
+        exists_perp_pos (I := I) g x uT huT_pos
+      have hperp : ∀ i, g.inner x uT (v i) = 0 := by
+        intro i
+        rw [g.symm x uT (v i)]
+        exact hperp' i
+      let Dt : ℝ → ℝ := fun t =>
+        curveDensity (I := I) g
+          (intrinsicGeodesic (I := I) g hEnorm x uT)
+          (fun i => intrinsicJacobi (I := I) g hEnorm x uT (v i)) t
+      have huT_one : g.inner x uT uT = 1 := by
+        simpa only [uT] using hu_inner u
+      have hanti :
+          AntitoneOn
+            (fun t => Dt t / hyperbolicDensity q d t)
+            (Set.Ioo (0 : ℝ) (c * b.1)) := by
+        simpa only [Dt, d, huT_one, Real.sqrt_one, mul_one] using
+          intrinsicRatioOfFrame (I := I) g hEnorm x uT q
+            (c * b.1) hq hd huT_pos v hON hperp hno hRic
+      have hratio :=
+        hanti haWin hbWin (show a.1 ≤ b.1 from hab)
+      have hHa : 0 < hyperbolicDensity q d a.1 :=
+        hyperbolicDensity_pos hq a.2
+      have hHb : 0 < hyperbolicDensity q d b.1 :=
+        hyperbolicDensity_pos hq b.2
+      have htrans :
+          Dt b.1 * hyperbolicDensity q d a.1 ≤
+            Dt a.1 * hyperbolicDensity q d b.1 :=
+        (div_le_div_iff₀ hHb hHa).1 hratio
+      have hB :
+          ∀ i j, g.inner x (B i) (B j) =
+            if i = j then 1 else 0 := by
+        simpa only [B] using normalBasis_inner (I := I) g x
+      have hLa : L (a.1 • u.1) = a.1 • uT := by
+        simpa only [uT] using L.map_smul a.1 u.1
+      have hLb : L (b.1 • u.1) = b.1 • uT := by
+        simpa only [uT] using L.map_smul b.1 u.1
+      have hDnA :
+          Dn (a.1 • u.1) =
+            curveDensity (I := I) g
+              (intrinsicGeodesic (I := I) g hEnorm x (a.1 • uT))
+              (fun i t =>
+                intrinsicJacobi (I := I) g hEnorm x
+                  (a.1 • uT) (B i) t) 1 := by
+        dsimp only [Dn]
+        rw [hLa]
+      have hDnB :
+          Dn (b.1 • u.1) =
+            curveDensity (I := I) g
+              (intrinsicGeodesic (I := I) g hEnorm x (b.1 • uT))
+              (fun i t =>
+                intrinsicJacobi (I := I) g hEnorm x
+                  (b.1 • uT) (B i) t) 1 := by
+        dsimp only [Dn]
+        rw [hLb]
+      have hDa :
+          a.1 ^ d * Dn (a.1 • u.1) = Dt a.1 := by
+        rw [hDnA]
+        simpa only [d, Dt] using
+          expDens_scale (I := I) g hEnorm x uT huT_pos
+            B hB v hON hperp a.2
+      have hDb :
+          b.1 ^ d * Dn (b.1 • u.1) = Dt b.1 := by
+        rw [hDnB]
+        simpa only [d, Dt] using
+          expDens_scale (I := I) g hEnorm x uT huT_pos
+            B hB v hON hperp b.2
+      have hGa :
+          a.1 ^ d * hyperbolicDensity (q * a.1) d 1 =
+            hyperbolicDensity q d a.1 := by
+        simpa only [mul_one] using
+          hyperbolicDens_scale q a.1 d 1 a.2.ne'
+      have hGb :
+          b.1 ^ d * hyperbolicDensity (q * b.1) d 1 =
+            hyperbolicDensity q d b.1 := by
+        simpa only [mul_one] using
+          hyperbolicDens_scale q b.1 d 1 b.2.ne'
+      have hpowa : 0 < a.1 ^ d := pow_pos a.2 d
+      have hpowb : 0 < b.1 ^ d := pow_pos b.2 d
+      have hreal :
+          Dn (b.1 • u.1) * hyperbolicDensity (q * a.1) d 1 ≤
+            Dn (a.1 • u.1) * hyperbolicDensity (q * b.1) d 1 := by
+        apply (mul_le_mul_iff_right₀ (mul_pos hpowa hpowb)).mp
+        calc
+          (a.1 ^ d * b.1 ^ d) *
+              (Dn (b.1 • u.1) * hyperbolicDensity (q * a.1) d 1) =
+              (b.1 ^ d * Dn (b.1 • u.1)) *
+                (a.1 ^ d * hyperbolicDensity (q * a.1) d 1) := by
+                rw [mul_comm (a.1 ^ d) (b.1 ^ d)]
+                exact mul_mul_mul_comm _ _ _ _
+          _ = Dt b.1 * hyperbolicDensity q d a.1 := by
+            rw [hDb, hGa]
+          _ ≤ Dt a.1 * hyperbolicDensity q d b.1 := htrans
+          _ = (a.1 ^ d * Dn (a.1 • u.1)) *
+              (b.1 ^ d * hyperbolicDensity (q * b.1) d 1) := by
+            rw [hDa, hGb]
+          _ = (a.1 ^ d * b.1 ^ d) *
+              (Dn (a.1 • u.1) * hyperbolicDensity (q * b.1) d 1) :=
+              mul_mul_mul_comm _ _ _ _
+      simp only [F, G, Set.indicator_of_mem hbS,
+        Set.indicator_of_mem haS]
+      rw [← ENNReal.ofReal_mul (hDn_nonneg (b.1 • u.1)),
+        ← ENNReal.ofReal_mul (hDn_nonneg (a.1 • u.1))]
+      exact ENNReal.ofReal_le_ofReal hreal
+    · have hd0 : d = 0 := Nat.eq_zero_of_not_pos hd
+      let v : Fin d → TangentSpace I x := fun i =>
+        isEmptyElim (hd0 ▸ i)
+      have hON :
+          ∀ i j, g.inner x (v i) (v j) =
+            if i = j then 1 else 0 := by
+        intro i
+        exact isEmptyElim (hd0 ▸ i)
+      have hperp : ∀ i, g.inner x uT (v i) = 0 := by
+        intro i
+        exact isEmptyElim (hd0 ▸ i)
+      have hB :
+          ∀ i j, g.inner x (B i) (B j) =
+            if i = j then 1 else 0 := by
+        simpa only [B] using normalBasis_inner (I := I) g x
+      let Dt : ℝ → ℝ := fun t =>
+        curveDensity (I := I) g
+          (intrinsicGeodesic (I := I) g hEnorm x uT)
+          (fun i => intrinsicJacobi (I := I) g hEnorm x uT (v i)) t
+      have hDt (t : ℝ) : Dt t = 1 := by
+        have hgram :
+            curveGram (I := I) g
+                (intrinsicGeodesic (I := I) g hEnorm x uT)
+                (fun i =>
+                  intrinsicJacobi (I := I) g hEnorm x uT (v i)) t =
+              1 := by
+          ext i
+          exact isEmptyElim (hd0 ▸ i)
+        simp only [Dt, curveDensity, hgram, Matrix.det_one, Real.sqrt_one]
+      have hLa : L (a.1 • u.1) = a.1 • uT := by
+        simpa only [uT] using L.map_smul a.1 u.1
+      have hLb : L (b.1 • u.1) = b.1 • uT := by
+        simpa only [uT] using L.map_smul b.1 u.1
+      have hDnA :
+          Dn (a.1 • u.1) =
+            curveDensity (I := I) g
+              (intrinsicGeodesic (I := I) g hEnorm x (a.1 • uT))
+              (fun i t =>
+                intrinsicJacobi (I := I) g hEnorm x
+                  (a.1 • uT) (B i) t) 1 := by
+        dsimp only [Dn]
+        rw [hLa]
+      have hDnB :
+          Dn (b.1 • u.1) =
+            curveDensity (I := I) g
+              (intrinsicGeodesic (I := I) g hEnorm x (b.1 • uT))
+              (fun i t =>
+                intrinsicJacobi (I := I) g hEnorm x
+                  (b.1 • uT) (B i) t) 1 := by
+        dsimp only [Dn]
+        rw [hLb]
+      have hDa : Dn (a.1 • u.1) = 1 := by
+        rw [hDnA]
+        have hscale :=
+          expDens_scale (I := I) g hEnorm x uT huT_pos
+            B hB v hON hperp a.2
+        simpa only [d, hd0, pow_zero, one_mul, Dt, hDt] using hscale
+      have hDb : Dn (b.1 • u.1) = 1 := by
+        rw [hDnB]
+        have hscale :=
+          expDens_scale (I := I) g hEnorm x uT huT_pos
+            B hB v hON hperp b.2
+        simpa only [d, hd0, pow_zero, one_mul, Dt, hDt] using hscale
+      have hGa : hyperbolicDensity (q * a.1) d 1 = 1 := by
+        simp only [hd0, hyperbolicDensity, pow_zero]
+      have hGb : hyperbolicDensity (q * b.1) d 1 = 1 := by
+        simp only [hd0, hyperbolicDensity, pow_zero]
+      simp only [F, G, Set.indicator_of_mem hbS,
+        Set.indicator_of_mem haS, hDa, hDb, hGa, hGb,
+        ENNReal.ofReal_one, mul_one, le_refl]
+  · simp only [F, Set.indicator_of_notMem hbS, zero_mul, zero_le]
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
 theorem segmentBall_vol_rel
     [ConnectedSpace M] [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
@@ -2495,9 +2785,6 @@ theorem segmentBall_vol_rel
       exact hDn_eq w]
     exact continuous_const.mul
       ((expJacobian_continuous (I := I) g hEnorm x).comp L.continuous)
-  have hDn_nonneg (w : E) : 0 ≤ Dn w := by
-    simp only [Dn, curveDensity]
-    exact Real.sqrt_nonneg _
   have hT_meas : MeasurableSet T :=
     (measurableSet_segmentInt (I := I) g hEnorm x).preimage
       L.continuous.measurable
@@ -2528,29 +2815,6 @@ theorem segmentBall_vol_rel
     exact ENNReal.measurable_ofReal.comp
       (((hyperbolicDen_continuous q d).measurable.comp measurable_subtype_coe).div
         (measurable_subtype_coe.pow_const d))
-  have hS_down (u : Metric.sphere (0 : E) 1)
-      {a b : Set.Ioi (0 : ℝ)} (hab : a ≤ b) (hb : b ∈ S u) :
-      a ∈ S u := by
-    change L (b.1 • u.1) ∈ SegmentInt (I := I) g hEnorm x at hb
-    change L (a.1 • u.1) ∈ SegmentInt (I := I) g hEnorm x
-    have hab' : a.1 ≤ b.1 := hab
-    have hratio0 : 0 ≤ a.1 / b.1 :=
-      div_nonneg a.2.le b.2.le
-    have hratio1 : a.1 / b.1 ≤ 1 :=
-      (div_le_one b.2).2 hab'
-    have hscaled :=
-      segmentInt_smul (I := I) g hEnorm hb hratio0 hratio1
-    simpa only [map_smul, smul_smul,
-      div_mul_cancel₀ a.1 b.2.ne'] using hscaled
-  have hu_inner (u : Metric.sphere (0 : E) 1) :
-      g.inner x (L u.1) (L u.1) = 1 := by
-    have hunorm : ‖u.1‖ = 1 := by
-      simpa only [mem_sphere_zero_iff_norm] using u.2
-    simp only [L, normalFrame_inner, real_inner_self_eq_norm_sq,
-      hunorm, one_pow]
-  have hG_pos (r : Set.Ioi (0 : ℝ)) :
-      0 < hyperbolicDensity (q * r.1) d 1 :=
-    hyperbolicDensity_pos (mul_nonneg hq r.2.le) one_pos
   have hsingle (r : Set.Ioi (0 : ℝ)) :
       Measure.volumeIoiPow d ({r} : Set (Set.Ioi (0 : ℝ))) = 0 := by
     rw [Measure.volumeIoiPow]
@@ -2692,221 +2956,7 @@ theorem segmentBall_vol_rel
       {a b : Set.Ioi (0 : ℝ)} (hab : a ≤ b)
       (hbR : b ≤ (⟨R, hR⟩ : Set.Ioi (0 : ℝ))) :
       F u b * G a ≤ F u a * G b := by
-    by_cases hbS : b ∈ S u
-    · have haS : a ∈ S u := hS_down u hab hbS
-      have hbS' := hbS
-      change L (b.1 • u.1) ∈ SegmentInt (I := I) g hEnorm x at hbS'
-      obtain ⟨c, hc, hcb⟩ := hbS'
-      let uT : TangentSpace I x := L u.1
-      have huT_pos : 0 < g.inner x uT uT := by
-        simpa only [uT, hu_inner u] using one_pos
-      have huT0 : uT ≠ 0 := by
-        intro hu0
-        rw [hu0] at huT_pos
-        simp only [map_zero, lt_self_iff_false] at huT_pos
-      have hc0 : 0 < c := one_pos.trans hc
-      have hcb_pos : 0 < c * b.1 := mul_pos hc0 b.2
-      have hcbD :
-          (c * b.1) • uT ∈ SegmentDom (I := I) g hEnorm x := by
-        simpa only [uT, map_smul, smul_smul] using hcb
-      have hcb0 : (c * b.1) • uT ≠ 0 :=
-        smul_ne_zero hcb_pos.ne' huT0
-      have hno :
-          ∀ t ∈ Set.Ioo (0 : ℝ) (c * b.1),
-            ¬ IsConjVec (I := I) g hEnorm x
-              ((t • uT : TangentSpace I x) : E) := by
-        intro t ht
-        have hratio :
-            t / (c * b.1) ∈ Set.Ioo (0 : ℝ) 1 := by
-          exact ⟨div_pos ht.1 hcb_pos,
-            (div_lt_one hcb_pos).2 ht.2⟩
-        have hraw :=
-          segmentDom_no_conj (I := I) g hEnorm hcbD hcb0
-            (t / (c * b.1)) hratio
-        simpa only [smul_smul,
-          div_mul_cancel₀ t hcb_pos.ne'] using hraw
-      have hb_lt : b.1 < c * b.1 :=
-        lt_mul_of_one_lt_left b.2 hc
-      have haWin : a.1 ∈ Set.Ioo (0 : ℝ) (c * b.1) :=
-        ⟨a.2, (show a.1 ≤ b.1 from hab).trans_lt hb_lt⟩
-      have hbWin : b.1 ∈ Set.Ioo (0 : ℝ) (c * b.1) :=
-        ⟨b.2, hb_lt⟩
-      by_cases hd : 0 < d
-      · obtain ⟨v, hON, hperp'⟩ :=
-          exists_perp_pos (I := I) g x uT huT_pos
-        have hperp : ∀ i, g.inner x uT (v i) = 0 := by
-          intro i
-          rw [g.symm x uT (v i)]
-          exact hperp' i
-        let Dt : ℝ → ℝ := fun t =>
-          curveDensity (I := I) g
-            (intrinsicGeodesic (I := I) g hEnorm x uT)
-            (fun i => intrinsicJacobi (I := I) g hEnorm x uT (v i)) t
-        have huT_one : g.inner x uT uT = 1 := by
-          simpa only [uT] using hu_inner u
-        have hanti :
-            AntitoneOn
-              (fun t => Dt t / hyperbolicDensity q d t)
-              (Set.Ioo (0 : ℝ) (c * b.1)) := by
-          simpa only [Dt, d, huT_one, Real.sqrt_one, mul_one] using
-            intrinsicRatioOfFrame (I := I) g hEnorm x uT q
-              (c * b.1) hq hd huT_pos v hON hperp hno hRic
-        have hratio :=
-          hanti haWin hbWin (show a.1 ≤ b.1 from hab)
-        have hHa : 0 < hyperbolicDensity q d a.1 :=
-          hyperbolicDensity_pos hq a.2
-        have hHb : 0 < hyperbolicDensity q d b.1 :=
-          hyperbolicDensity_pos hq b.2
-        have htrans :
-            Dt b.1 * hyperbolicDensity q d a.1 ≤
-              Dt a.1 * hyperbolicDensity q d b.1 :=
-          (div_le_div_iff₀ hHb hHa).1 hratio
-        have hB :
-            ∀ i j, g.inner x (B i) (B j) =
-              if i = j then 1 else 0 := by
-          simpa only [B] using normalBasis_inner (I := I) g x
-        have hLa : L (a.1 • u.1) = a.1 • uT := by
-          simpa only [uT] using L.map_smul a.1 u.1
-        have hLb : L (b.1 • u.1) = b.1 • uT := by
-          simpa only [uT] using L.map_smul b.1 u.1
-        have hDnA :
-            Dn (a.1 • u.1) =
-              curveDensity (I := I) g
-                (intrinsicGeodesic (I := I) g hEnorm x (a.1 • uT))
-                (fun i t =>
-                  intrinsicJacobi (I := I) g hEnorm x
-                    (a.1 • uT) (B i) t) 1 := by
-          dsimp only [Dn]
-          rw [hLa]
-        have hDnB :
-            Dn (b.1 • u.1) =
-              curveDensity (I := I) g
-                (intrinsicGeodesic (I := I) g hEnorm x (b.1 • uT))
-                (fun i t =>
-                  intrinsicJacobi (I := I) g hEnorm x
-                    (b.1 • uT) (B i) t) 1 := by
-          dsimp only [Dn]
-          rw [hLb]
-        have hDa :
-            a.1 ^ d * Dn (a.1 • u.1) = Dt a.1 := by
-          rw [hDnA]
-          simpa only [d, Dt] using
-            expDens_scale (I := I) g hEnorm x uT huT_pos
-              B hB v hON hperp a.2
-        have hDb :
-            b.1 ^ d * Dn (b.1 • u.1) = Dt b.1 := by
-          rw [hDnB]
-          simpa only [d, Dt] using
-            expDens_scale (I := I) g hEnorm x uT huT_pos
-              B hB v hON hperp b.2
-        have hGa :
-            a.1 ^ d * hyperbolicDensity (q * a.1) d 1 =
-              hyperbolicDensity q d a.1 := by
-          simpa only [mul_one] using
-            hyperbolicDens_scale q a.1 d 1 a.2.ne'
-        have hGb :
-            b.1 ^ d * hyperbolicDensity (q * b.1) d 1 =
-              hyperbolicDensity q d b.1 := by
-          simpa only [mul_one] using
-            hyperbolicDens_scale q b.1 d 1 b.2.ne'
-        have hpowa : 0 < a.1 ^ d := pow_pos a.2 d
-        have hpowb : 0 < b.1 ^ d := pow_pos b.2 d
-        have hreal :
-            Dn (b.1 • u.1) * hyperbolicDensity (q * a.1) d 1 ≤
-              Dn (a.1 • u.1) * hyperbolicDensity (q * b.1) d 1 := by
-          apply (mul_le_mul_iff_right₀ (mul_pos hpowa hpowb)).mp
-          calc
-            (a.1 ^ d * b.1 ^ d) *
-                (Dn (b.1 • u.1) * hyperbolicDensity (q * a.1) d 1) =
-                (b.1 ^ d * Dn (b.1 • u.1)) *
-                  (a.1 ^ d * hyperbolicDensity (q * a.1) d 1) := by
-                  rw [mul_comm (a.1 ^ d) (b.1 ^ d)]
-                  exact mul_mul_mul_comm _ _ _ _
-            _ = Dt b.1 * hyperbolicDensity q d a.1 := by
-              rw [hDb, hGa]
-            _ ≤ Dt a.1 * hyperbolicDensity q d b.1 := htrans
-            _ = (a.1 ^ d * Dn (a.1 • u.1)) *
-                (b.1 ^ d * hyperbolicDensity (q * b.1) d 1) := by
-              rw [hDa, hGb]
-            _ = (a.1 ^ d * b.1 ^ d) *
-                (Dn (a.1 • u.1) * hyperbolicDensity (q * b.1) d 1) :=
-                mul_mul_mul_comm _ _ _ _
-        simp only [F, G, Set.indicator_of_mem hbS,
-          Set.indicator_of_mem haS]
-        rw [← ENNReal.ofReal_mul (hDn_nonneg (b.1 • u.1)),
-          ← ENNReal.ofReal_mul (hDn_nonneg (a.1 • u.1))]
-        exact ENNReal.ofReal_le_ofReal hreal
-      · have hd0 : d = 0 := Nat.eq_zero_of_not_pos hd
-        let v : Fin d → TangentSpace I x := fun i =>
-          isEmptyElim (hd0 ▸ i)
-        have hON :
-            ∀ i j, g.inner x (v i) (v j) =
-              if i = j then 1 else 0 := by
-          intro i
-          exact isEmptyElim (hd0 ▸ i)
-        have hperp : ∀ i, g.inner x uT (v i) = 0 := by
-          intro i
-          exact isEmptyElim (hd0 ▸ i)
-        have hB :
-            ∀ i j, g.inner x (B i) (B j) =
-              if i = j then 1 else 0 := by
-          simpa only [B] using normalBasis_inner (I := I) g x
-        let Dt : ℝ → ℝ := fun t =>
-          curveDensity (I := I) g
-            (intrinsicGeodesic (I := I) g hEnorm x uT)
-            (fun i => intrinsicJacobi (I := I) g hEnorm x uT (v i)) t
-        have hDt (t : ℝ) : Dt t = 1 := by
-          have hgram :
-              curveGram (I := I) g
-                  (intrinsicGeodesic (I := I) g hEnorm x uT)
-                  (fun i =>
-                    intrinsicJacobi (I := I) g hEnorm x uT (v i)) t =
-                1 := by
-            ext i
-            exact isEmptyElim (hd0 ▸ i)
-          simp only [Dt, curveDensity, hgram, Matrix.det_one, Real.sqrt_one]
-        have hLa : L (a.1 • u.1) = a.1 • uT := by
-          simpa only [uT] using L.map_smul a.1 u.1
-        have hLb : L (b.1 • u.1) = b.1 • uT := by
-          simpa only [uT] using L.map_smul b.1 u.1
-        have hDnA :
-            Dn (a.1 • u.1) =
-              curveDensity (I := I) g
-                (intrinsicGeodesic (I := I) g hEnorm x (a.1 • uT))
-                (fun i t =>
-                  intrinsicJacobi (I := I) g hEnorm x
-                    (a.1 • uT) (B i) t) 1 := by
-          dsimp only [Dn]
-          rw [hLa]
-        have hDnB :
-            Dn (b.1 • u.1) =
-              curveDensity (I := I) g
-                (intrinsicGeodesic (I := I) g hEnorm x (b.1 • uT))
-                (fun i t =>
-                  intrinsicJacobi (I := I) g hEnorm x
-                    (b.1 • uT) (B i) t) 1 := by
-          dsimp only [Dn]
-          rw [hLb]
-        have hDa : Dn (a.1 • u.1) = 1 := by
-          rw [hDnA]
-          have hscale :=
-            expDens_scale (I := I) g hEnorm x uT huT_pos
-              B hB v hON hperp a.2
-          simpa only [d, hd0, pow_zero, one_mul, Dt, hDt] using hscale
-        have hDb : Dn (b.1 • u.1) = 1 := by
-          rw [hDnB]
-          have hscale :=
-            expDens_scale (I := I) g hEnorm x uT huT_pos
-              B hB v hON hperp b.2
-          simpa only [d, hd0, pow_zero, one_mul, Dt, hDt] using hscale
-        have hGa : hyperbolicDensity (q * a.1) d 1 = 1 := by
-          simp only [hd0, hyperbolicDensity, pow_zero]
-        have hGb : hyperbolicDensity (q * b.1) d 1 = 1 := by
-          simp only [hd0, hyperbolicDensity, pow_zero]
-        simp only [F, G, Set.indicator_of_mem hbS,
-          Set.indicator_of_mem haS, hDa, hDb, hGa, hGb,
-          ENNReal.ofReal_one, mul_one, le_refl]
-    · simp only [F, Set.indicator_of_notMem hbS, zero_mul, zero_le]
+    exact segmentBall_directional_density_cross (I := I) g hEnorm x hq hRic u hab
   have hdir (u : Metric.sphere (0 : E) 1) :
       (∫⁻ r : Set.Ioi (0 : ℝ) in
           Set.Iic (⟨R, hR⟩ : Set.Ioi (0 : ℝ)), F u r

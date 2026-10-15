@@ -130,19 +130,16 @@ theorem exists_restoredPlugCapBallChart :
           hlin d hs hI heq hc hn hρ hρ1 havρ i) g ε).symm) '' ((E.plugComponentCapBallChart h hlin
           d hs hI heq hc hn hρ hρ1 havρ i).chart '' A)) ∧
       ∀ t : Torus, φ (ULift.up ((5 / 4 : ℝ) • (t.1 : ℂ)), t.2) ∈ c.interior := by
-  have hx : (0 : EuclideanSpace ℝ (Fin 3)) ∈ (E.plugComponentCapBallChart h hlin d hs hI heq hc hn
-    hρ hρ1 havρ i).chart.source :=
-    (E.plugComponentCapBallChart h hlin d hs hI heq hc hn hρ hρ1 havρ i).closedBall_subset_source
-      (by simp)
+  let C := E.plugComponentCapCarrier h hlin d hs hI heq hc hn hρ hρ1 havρ i
+  let a := E.plugComponentCapBallChart h hlin d hs hI heq hc hn hρ hρ1 havρ i
+  let G := markedRestorationSolidMap C g ε
+  have hx : (0 : EuclideanSpace ℝ (Fin 3)) ∈ a.chart.source :=
+    a.closedBall_subset_source (by simp)
   obtain ⟨q, hq, ht, he⟩ :=
-    exists_restorationTransportedPatch M φ h3 (E.plugComponentCapCarrier h hlin d hs hI heq hc hn
-      hρ hρ1 havρ i) (markedRestorationSolidMap (E.plugComponentCapCarrier h hlin d hs hI heq hc
-      hn hρ hρ1 havρ i) g ε) (E.plugComponentCapBallChart h hlin d hs hI heq hc hn hρ hρ1 havρ
-      i).chart 0 hx
+    exists_restorationTransportedPatch M φ h3 C G a.chart 0 hx
   let c : BallChart 3 (𝓡 3) M.Carrier :=
     { chart := q
-      closedBall_subset_source := hq.symm ▸ (E.plugComponentCapBallChart h hlin d hs hI heq hc hn
-        hρ hρ1 havρ i).closedBall_subset_source }
+      closedBall_subset_source := hq.symm ▸ a.closedBall_subset_source }
   refine ⟨c, hq.trans
     (E.plugComponentCapChart_source h hlin d hs hI heq hc hn hρ hρ1 havρ i), he, ?_, ?_⟩
   · intro A
@@ -157,9 +154,7 @@ theorem exists_restoredPlugCapBallChart :
       norm_num
     have hsrc : p0 ∈ φ.source := h3 (by change ‖p0.1.down‖ ≤ 3; rw [hnorm]; norm_num)
     have himg : φ p0 ∈ range (regularFibreRestorationFill M φ) :=
-      ⟨(markedRestorationSolidMap (E.plugComponentCapCarrier h hlin d hs hI heq hc hn hρ hρ1 havρ
-        i) g ε).symm ((E.plugComponentCapBallChart h hlin d hs hI heq hc hn hρ hρ1 havρ i).chart
-        x), (he x).symm.trans hpoint⟩
+      ⟨G.symm (a.chart x), (he x).symm.trans hpoint⟩
     rw [regularFibreRestorationFill_range] at himg
     obtain ⟨p, hp, hpeq⟩ := himg
     have hps : p ∈ φ.source := by

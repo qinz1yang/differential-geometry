@@ -219,19 +219,33 @@ theorem augmented_cloud_test_BAUGC {M ι κ E : Type*} [Fintype ι] [Fintype κ]
   classical
   have hC : 0 < Cint + 2 * Cb :=
     lt_of_lt_of_le hCint (le_add_of_nonneg_right (mul_nonneg zero_le_two hCb))
-  refine cloud_test_of_graph_coverage_BAUGC F η D (augmentedModel_BAUGC Ψ J Φb)
+  have hreg : ∀ u ∈ closedBall (Pc (augIntProjCLM_BAUGC (c⁻¹ • x))) (r / c / Γ),
+      ContDiffAt ℝ 2 (augmentedModel_BAUGC Ψ J Φb) u := by
+    intro u hu
+    exact Eq.mpr (congrArg (fun Φ : E → BlockSpace (fun _ : ι ⊕ κ => ℝ²) =>
+      ContDiffAt ℝ 2 Φ u) (augmentedModel_eq_two_BAUGC Ψ Φb hJ))
+      (((augIntInclCLM_BAUGC (ι := ι) (κ := κ)).contDiff.contDiffAt.comp u (hΨreg u hu)).add
+        ((augSlotCLM_BAUGC (ι := ι) b₀).contDiff.contDiffAt.comp u (hbreg u hu)))
+  have hsecond : ∀ u ∈ closedBall (Pc (augIntProjCLM_BAUGC (c⁻¹ • x))) (r / c / Γ),
+      ‖iteratedFDeriv ℝ 2 (augmentedModel_BAUGC Ψ J Φb) u‖ ≤ Cint + 2 * Cb := by
+    intro u hu
+    exact (norm_iteratedFDeriv_two_augmentedModel_le_BAUGC
+      (ι := ι) (κ := κ) (E := E) (Ψ := Ψ) (J := J) (Φb := Φb) (b₀ := b₀) (u := u)
+      hJ (hΨreg u hu) (hbreg u hu)).trans
+      (add_le_add (hΨ2 u hu) (mul_le_mul_of_nonneg_left (hb2 u hu) zero_le_two))
+  have happrox : ∀ q ∈ D, dist (c⁻¹ • F q) (augmentedModel_BAUGC Ψ J Φb (η q)) ≤ eint + eb := by
+    intro q hq
+    have hz : ∀ b, b ≠ b₀ → (c⁻¹ • F q) (Sum.inr b) = 0 := by
+      intro b hb
+      rw [PiLp.smul_apply, hzero q hq b hb, smul_zero]
+    exact (dist_eq_norm _ _).trans_le
+      (norm_sub_augmentedModel_le_BAUGC (c⁻¹ • F q) Ψ Φb hJ (η q) hz (hint q hq) (hslot q hq))
+  exact cloud_test_of_graph_coverage_BAUGC (M := M) (E := E)
+    (H := BlockSpace (fun _ : ι ⊕ κ => ℝ²)) F η D (augmentedModel_BAUGC Ψ J Φb)
     (Pc.comp augIntProjCLM_BAUGC) (norm_comp_augIntProj_le_BAUGC Pc hPc)
-    (comp_augIntProj_augmentedModel_BAUGC Pc hgraph J Φb) T hx hc hΓ hΓ1 hsg hsgΓ hC hsgC he0 heΓ
-    hrlo hrhi (fun u hu => ?_) (fun u hu => ?_) hlocal (fun q hq => ?_) hcover
-  · rw [augmentedModel_eq_two_BAUGC Ψ Φb hJ]
-    exact ((augIntInclCLM_BAUGC (ι := ι) (κ := κ)).contDiff.contDiffAt.comp u (hΨreg u hu)).add
-      ((augSlotCLM_BAUGC (ι := ι) b₀).contDiff.contDiffAt.comp u (hbreg u hu))
-  · refine (norm_iteratedFDeriv_two_augmentedModel_le_BAUGC hJ (hΨreg u hu) (hbreg u hu)).trans ?_
-    exact add_le_add (hΨ2 u hu) (mul_le_mul_of_nonneg_left (hb2 u hu) zero_le_two)
-  · rw [dist_eq_norm]
-    refine norm_sub_augmentedModel_le_BAUGC (c⁻¹ • F q) Ψ Φb hJ (η q) (fun b hb => ?_) (hint q hq)
-      (hslot q hq)
-    rw [PiLp.smul_apply, hzero q hq b hb, smul_zero]
+    (comp_augIntProj_augmentedModel_BAUGC Pc hgraph J Φb) T hx
+    (c := c) (r := r) (Γ := Γ) (sg := sg) (C := Cint + 2 * Cb) (e := eint + eb)
+    hc hΓ hΓ1 hsg hsgΓ hC hsgC he0 heΓ hrlo hrhi hreg hsecond hlocal happrox hcover
 
 /-- The plane encoding is `2`-Lipschitz: `‖planeEmbed B − planeEmbed B'‖ ≤ 2‖B − B'‖`. -/
 theorem norm_planeBlockEmbed_sub_le_BAUGC (B B' : ℝ × ℝ) :

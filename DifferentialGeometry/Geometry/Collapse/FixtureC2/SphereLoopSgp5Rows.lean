@@ -95,11 +95,11 @@ theorem loopSgp456_FXC2 {Δ β₂ eg Γ sg eg₆ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂
   have hr5 : εr < θ₅ / (100 * (1000000 * Δ)) :=
     hεr.trans_le (div_le_div_of_nonneg_right (min_le_right _ _) hq.le)
   have hS4 := h4 X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P hβ
-    (hη.trans (min_le_left _ _)) (by linarith) hΛ hΛΔ he hT hΛz hσs
+    (hη.trans (min_le_left _ _)) ((le_add_of_nonneg_right hLc₅.le).trans hL) hΛ hΛΔ he hT hΛz hσs
     (loopSqMono_FXC2 hθ (min_le_left _ _) hσ) (loopLinMono_FXC2 (min_le_left _ _) hv) hζ
     (loopSqMono_FXC2 hθ (min_le_left _ _) hζ1) hζ2 hr4
   have hS5 := h5 X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P hβ
-    (hη.trans (min_le_right _ _)) (by linarith) hΛ hΛΔ he hT hΛz hσs
+    (hη.trans (min_le_right _ _)) ((le_add_of_nonneg_left hLc₄.le).trans hL) hΛ hΛΔ he hT hΛz hσs
     (loopSqMono_FXC2 hθ (min_le_right _ _) hσ) (loopLinMono_FXC2 (min_le_right _ _) hv) hζ
     (loopSqMono_FXC2 hθ (min_le_right _ _) hζ1) hζ2 hr5
   exact ⟨hS4.1, hS4.2, hS5⟩

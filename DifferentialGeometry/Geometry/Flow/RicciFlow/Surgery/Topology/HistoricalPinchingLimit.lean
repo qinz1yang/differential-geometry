@@ -156,10 +156,11 @@ theorem exists_nonnegative_parabolic_historical_footprint_flow_limit
   have hrest := hex.choose_spec.choose_spec.choose_spec.2
   have hspin (n : ℕ) : Perelman.PhiAlmostNonnegative (S n) (Icc (-θ) 0)
       (Perelman.rescalePinchingFunction (N n).scale Phi) := by
-    rcases hstat n with ⟨_, hslabs, hlast, _, _, _, _, hscale, _, _, _, _⟩
-    exact (A n).phiAlmostNonnegative_parabolic_backwardSurvivorFootprint
-      (first n) (i n) (hle n) _ (G n) hslabs hlast hPhi.contDiff.continuous
-      (hpinch n) (N n).scale_pos (hc n) (S n) (fun s _ => hscale s)
+    as_aux_lemma =>
+      rcases hstat n with ⟨_, hslabs, hlast, _, _, _, _, hscale, _, _, _, _⟩
+      exact (A n).phiAlmostNonnegative_parabolic_backwardSurvivorFootprint
+        (first n) (i n) (hle n) _ (G n) hslabs hlast hPhi.contDiff.continuous
+        (hpinch n) (N n).scale_pos (hc n) (S n) (fun s _ => hscale s)
   refine ⟨p, G, S, hstat, hspin, ?_⟩
   obtain ⟨B, hB, hjets, phi, hphi, Q, top, charts, hman, hT2, hSecond,
     gQ, V, q0, Φ, G0, hVcompact, hqV, hsource, hbase, hcapture, himage,
@@ -175,25 +176,32 @@ theorem exists_nonnegative_parabolic_historical_footprint_flow_limit
     (Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
   have hVsource (n : ℕ) : (V : Set Q) ⊆ (Φ n).source :=
     subset_closure.trans (hsource n)
+  have hLmetric' (n : ℕ) (t : ℝ) (x : V) (v w : TangentSpace ThreeModel x) :
+      ((L n).base.metric t).inner x v w =
+        ((S (phi n)).base.metric t).inner (Φ n x)
+          (mfderiv ThreeModel ThreeModel (Φ n) x v)
+          (mfderiv ThreeModel ThreeModel (Φ n) x w) :=
+    hLmetric n t x v w
   have hnonnegative : ∀ t ∈ Icc (-(θ/4)) 0, ∀ x : V,
       metricAlgebraicCurvatureTensorAt (g t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel) := by
-    intro t ht
-    refine FiniteHorn.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching
-      (fun n => (L (rho n)).base.metric t) (g t) (gQ.restrictOpen V) ?_ hPhi
-      (fun n => (N (phi (rho n))).scale) (fun n => (N (phi (rho n))).scale_pos)
-      (hescape.comp (hphi.comp hrho).tendsto_atTop) ?_
-    · intro K hK m ε hε
-      obtain ⟨N0, hN0⟩ := hconv K hK m ε hε
-      exact ⟨N0, fun n hn => hN0 n hn t ht⟩
-    · exact Eventually.of_forall fun n x => by
-        have hscalar := metricScalarAt_eq_of_partialDiffeomorph_restriction
-          (Φ (rho n)) V (hVsource (rho n)) ((L (rho n)).base.metric t)
-          ((S (phi (rho n))).base.metric t) (hLmetric (rho n) t) x
-        rw [hscalar]
-        apply curvatureOperatorLowerBoundAt_of_partialDiffeomorph_restriction
-          (Φ (rho n)) V (hVsource (rho n)) _ _ (hLmetric (rho n) t)
-        exact hspin (phi (rho n)) t ⟨by linarith [ht.1], ht.2⟩ (Φ (rho n) x)
+    as_aux_lemma =>
+      intro t ht
+      refine FiniteHorn.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching
+        (fun n => (L (rho n)).base.metric t) (g t) (gQ.restrictOpen V) ?_ hPhi
+        (fun n => (N (phi (rho n))).scale) (fun n => (N (phi (rho n))).scale_pos)
+        (hescape.comp (hphi.comp hrho).tendsto_atTop) ?_
+      · intro K hK m ε hε
+        obtain ⟨N0, hN0⟩ := hconv K hK m ε hε
+        exact ⟨N0, fun n hn => hN0 n hn t ht⟩
+      · exact Eventually.of_forall fun n x => by
+          have hscalar := metricScalarAt_eq_of_partialDiffeomorph_restriction
+            (Φ (rho n)) V (hVsource (rho n)) ((L (rho n)).base.metric t)
+            ((S (phi (rho n))).base.metric t) (hLmetric' (rho n) t) x
+          rw [hscalar]
+          apply curvatureOperatorLowerBoundAt_of_partialDiffeomorph_restriction
+            (Φ (rho n)) V (hVsource (rho n)) _ _ (hLmetric' (rho n) t)
+          exact hspin (phi (rho n)) t ⟨by linarith [ht.1], ht.2⟩ (Φ (rho n) x)
   exact ⟨B, hB, hjets, phi, hphi, Q, top, charts, hman, hT2, hSecond,
     gQ, V, q0, Φ, G0, hVcompact, hqV, hsource, hbase, hcapture, himage,
     hmetric0, hconv0, L, hL, hLmetric, hLzero, rho, hrho, g, hg0, hflow,

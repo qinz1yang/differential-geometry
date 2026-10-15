@@ -342,15 +342,14 @@ theorem PreparedSpatialChain.full_clock_physical_requests_of_saved_data
     have hbirth : H.time i.succ ≤ t.val :=
       (H.time_strictMono.monotone hl).trans (H.activeStage_time_le t)
     have hrecent : t.val / 2 < H.time i.succ := by
-      nlinarith [sq_nonneg r]
-    have htwo : t.val ≤ 2 * H.time i.succ := by linarith
+      linarith only [hfull, hsmall, hstart]
+    have htwo : t.val ≤ 2 * H.time i.succ := by linarith only [hrecent]
     have hEntry := hForward (block n i) (nativeIndex n i)
-    dsimp only at hEntry
     have hEntryRadius := hEntry.2.2.2.1
     have hEntryAccuracy := hEntry.2.2.2.2.1
     rw [← hBirth n i] at hEntryRadius hEntryAccuracy
     have hAb : A < 12 * (3 : ℝ) ^ (block n i) :=
-      hEntryAccuracy A (by linarith) (hAccuracy _ ⟨hrecent.le, hbirth⟩)
+      hEntryAccuracy A (lt_of_lt_of_le zero_lt_one hA) (hAccuracy _ ⟨hrecent.le, hbirth⟩)
     have hReserve : rNext (block n i) ≤ q.neckRadius t.val := by
       rw [← (hrNext (block n i)).2]
       exact hEntryRadius t.val ⟨hbirth, htwo⟩
@@ -381,19 +380,17 @@ theorem PreparedSpatialChain.full_clock_physical_requests_of_saved_data
   · intro j hij _ y s hs hsT hscalar
     have hOffset : (S.state (block n i + 1)).offset ≤ j.val := by
       rw [hoffset]
-      have hcount := hCountLo n i
       have hval : i.succ.val ≤ j.val := hij
-      simp only [Fin.val_succ] at hval
-      omega
+      exact (hCountLo n i).trans ((Nat.le_succ i.val).trans hval)
     have hscalar' : ((S.state (block n i + 1)).radius ^ 2)⁻¹ <
         metricScalarAt (H.stageMetric j s) y := by
       rw [(hrNext (block n i)).2]
       exact hscalar
     exact hDerivative (block n i) n j hOffset y s hs (hsT.trans_lt hBand) hscalar'
   · intro b'
-    obtain ⟨_b, raw, _hLabel, hCanonical, _hDelta, _hOrder, _hNeck, _hWitness,
-      _hOutput, _hMetric, _hInclusion, _hCap, _hRetained, _hCollapse,
-      _hWindowMetric, _hWindowPoints, hScale, _hRemaining⟩ := hCap n i b'
+    obtain ⟨_b, raw, hCapData⟩ := hCap n i b'
+    have hCanonical := hCapData.2.1
+    have hScale := hCapData.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
     exact ⟨(W (block n i)).fineParameters.modelRadius,
       (W (block n i)).fineParameters.modelAccuracy,
       (W (block n i)).fineParameters.modelOrder, raw,

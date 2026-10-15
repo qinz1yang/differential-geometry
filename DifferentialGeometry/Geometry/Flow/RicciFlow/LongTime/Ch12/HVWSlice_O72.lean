@@ -102,8 +102,8 @@ theorem hA1_unif_O72 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) :
   intro s y z ρ htime hneck hRy hratio hbdd hesc hρ r hr hrs
   have hsq2 := Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
   have hs2n := Real.sqrt_nonneg 2
-  have hs2a : 1 < Real.sqrt 2 := by nlinarith
-  have hs2b : Real.sqrt 2 ≤ 2 := by nlinarith
+  have hs2a : 1 < Real.sqrt 2 := by nlinarith only [hsq2, hs2n]
+  have hs2b : Real.sqrt 2 ≤ 2 := by nlinarith only [hsq2, hs2n]
   have hs2 : (Real.sqrt 2)⁻¹ < 1 := inv_lt_one_of_one_lt₀ hs2a
   have hs2p : 0 < (Real.sqrt 2)⁻¹ / 4 := by positivity
   have hβpos : 0 < (Real.sqrt Hp.C2)⁻¹ :=
@@ -112,17 +112,18 @@ theorem hA1_unif_O72 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) :
   have hmr : r ≤ m := hm ▸ le_max_left _ _
   have hm19 : ρ - 19 / 50 ≤ m := hm ▸ le_max_right _ _
   have hmpos : 0 < m := lt_of_lt_of_le hr hmr
-  have hmrs : m < ρ - (Real.sqrt 2)⁻¹ / 4 := hm ▸ max_lt hrs (by linarith)
+  have hmrs : m < ρ - (Real.sqrt 2)⁻¹ / 4 := hm ▸ max_lt hrs (by linarith only [hs2])
   obtain ⟨h0, hh0⟩ : ∃ h0 : ℝ,
       h0 = min (min (1 / 4) ((Real.sqrt Hp.C2)⁻¹ / 2)) ((ρ - (Real.sqrt 2)⁻¹ / 4 - m) / 5) :=
     ⟨_, rfl⟩
-  have hh0pos : 0 < h0 := hh0 ▸ lt_min (lt_min (by norm_num) (by positivity)) (by linarith)
+  have hh0pos : 0 < h0 :=
+    hh0 ▸ lt_min (lt_min (by norm_num) (by positivity)) (by linarith only [hmrs])
   have hh01 : h0 ≤ 1 := hh0 ▸ (min_le_left _ _).trans ((min_le_left _ _).trans (by norm_num))
   have hh0β : h0 ≤ (Real.sqrt Hp.C2)⁻¹ / 2 := hh0 ▸ (min_le_left _ _).trans (min_le_right _ _)
   have hh05 : 5 * h0 ≤ ρ - (Real.sqrt 2)⁻¹ / 4 - m := by
     have := min_le_right (min (1 / 4) ((Real.sqrt Hp.C2)⁻¹ / 2))
       ((ρ - (Real.sqrt 2)⁻¹ / 4 - m) / 5)
-    rw [← hh0] at this; linarith
+    rw [← hh0] at this; linarith only [this]
   obtain ⟨N, hN⟩ : ∃ N : ℕ, N = ⌈m / h0⌉₊ := ⟨_, rfl⟩
   have hN1 : m ≤ N * h0 := by
     have := Nat.le_ceil (m / h0); rw [← hN, div_le_iff₀ hh0pos] at this; exact this
@@ -175,8 +176,9 @@ theorem hA1_unif_O72 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) :
     have h1CR : 1 ≤ C' * metricScalarAt (s n).metric (y n) := one_le_mul_of_one_le_of_one_le hC'1 hRy1
     have hanti : Phi (C' * metricScalarAt (s n).metric (y n)) /
         (C' * metricScalarAt (s n).metric (y n)) ≤ Phi 1 / 1 :=
-      hPhi.quotientAntitoneOn (mem_Ioi.mpr one_pos) (mem_Ioi.mpr (by linarith)) h1CR
-    rw [div_one, div_le_iff₀ (by linarith)] at hanti
+      hPhi.quotientAntitoneOn (mem_Ioi.mpr one_pos)
+        (mem_Ioi.mpr (by linarith only [h1CR])) h1CR
+    rw [div_one, div_le_iff₀ (by linarith only [h1CR])] at hanti
     have hsq : (Q0 * Real.sqrt (metricScalarAt (s n).metric (y n))) ^ 2 =
         Q0 ^ 2 * metricScalarAt (s n).metric (y n) := by
       rw [mul_pow, Real.sq_sqrt hRypos.le]
@@ -203,7 +205,7 @@ theorem hA1_unif_O72 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) :
     rw [hRw, Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 2)]
     have e : h0 / Real.sqrt (metricScalarAt (s n).metric (y n)) *
         (Real.sqrt 2 * Real.sqrt (metricScalarAt (s n).metric (y n))) = Real.sqrt 2 * h0 := by
-      field_simp
+      rw [mul_left_comm, div_mul_cancel₀ _ hlam.ne']
     rw [e]
     linarith only [mul_le_mul_of_nonneg_right hs2b hh0pos.le, hh0β]
 

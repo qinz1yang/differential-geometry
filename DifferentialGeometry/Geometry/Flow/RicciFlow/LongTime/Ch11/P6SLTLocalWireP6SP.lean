@@ -752,12 +752,13 @@ theorem exists_hctrl_lateHI_noJ10_prod_P6SP
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n))) :
     ∃ r₀ : ℝ, 0 < r₀ ∧ ∀ r : ℝ, 0 < r → r ≤ r₀ → ∀ᶠ n in atTop,
-      (Kh n).isParabolicallyRmControlledBall (σ n) (y n) (r / Real.sqrt (R n)) :=
-  exists_hctrl_lateHI_noJ10_P6JA hphi hjt htj recordsF hHI hcan hδF hqcan hpar hscale hbirthA hθcap
-    hpinch hslab hderG hnot hT₀ hRt
-    (hanchor0_eventSlab_prod_P6SP hWBloc hεcone hC2G hphi hjt htj hcan hpar hθcap hpinch hnot hT₀
+      (Kh n).isParabolicallyRmControlledBall (σ n) (y n) (r / Real.sqrt (R n)) := by
+  have hanchor0 :=
+    hanchor0_eventSlab_prod_P6SP hWBloc hεcone hC2G hphi hjt htj hcan hpar hθcap hpinch hnot hT₀
       hRt Kh hKh σ hσ y hyG R hR hRn hRlt hκd hvolK Tn aSeed haT hsT has pT seedTrace L hL hCg
-      hgood hwin hdistW hstayLoc)
+      hgood hwin hdistW hstayLoc
+  exact exists_hctrl_lateHI_noJ10_P6JA hphi hjt htj recordsF hHI hcan hδF hqcan hpar hscale hbirthA hθcap
+    hpinch hslab hderG hnot hT₀ hRt hanchor0
     Kh hKh σ y R hσ hyG hRn hR hRlim Hs hHs ts hts' ys hys Tn aSeed haT hsT has pT seedTrace L hL
     hgood TnE aE haTE hsTE hasE pTE seedE haa hseedC hC2G hrX hsmall hclock a₀X ha₀X hpinX hRa qX
     T₀X hT₀X recordsX hOldX hcanX hDmX haccX hmX hsepX hfinX

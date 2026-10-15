@@ -179,9 +179,9 @@ theorem exists_extension_after_metricCutCapEvent_preserving_debit
             ∀ x, B₀ ≤ metricScalarAt (K.coreEvent i).outputMetric x) := by
   obtain ⟨K,B,hprefix,hhorizon,hcount,hend,hout,hmetric,i,hi,hP,ha,hQ,hs,hE⟩ :=
     H.exists_extension_after_metricCutCapEvent_with_source A htime E hOld hinit
-  have hlaws := compact_debit_preservation_of_heq hP.symm hQ.symm ha.symm hs.symm
+  refine ⟨K,B,hprefix,hhorizon,hcount,hend,hout,hmetric,i,hi,hP,ha,hQ,hs,hE,?_⟩
+  exact compact_debit_preservation_of_heq hP.symm hQ.symm ha.symm hs.symm
     (E.toRetainedCoreEvent hOld) (K.coreEvent i) hE v F hF hdebit hcurvature hscalar
-  exact ⟨K,B,hprefix,hhorizon,hcount,hend,hout,hmetric,i,hi,hP,ha,hQ,hs,hE,hlaws⟩
 
 
 end RetainedCoreHistory

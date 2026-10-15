@@ -55,6 +55,13 @@ theorem properSpace_rescale_of_properSpace {X : Type*} (m : MetricSpace X) (c : 
   rw [h1]
   exact @isCompact_closedBall X m.toPseudoMetricSpace h x (r / c)
 
+private theorem sqrt_scale_le_four {a c : ℝ} (hc : 0 ≤ c) (ha : a ≤ 16) :
+    Real.sqrt (c ^ 2 * a) ≤ 4 * c := by
+  rw [Real.sqrt_le_left (mul_nonneg (by norm_num) hc)]
+  calc
+    c ^ 2 * a ≤ c ^ 2 * 16 := mul_le_mul_of_nonneg_left ha (sq_nonneg c)
+    _ = (4 * c) ^ 2 := by ring
+
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -124,10 +131,10 @@ theorem exists_scale_eventually_open_ball_model_type_finite {mdim : ℕ}
   have hR2 : R₂ ≤ R := (le_max_left _ _).trans hRR
   have hRA : 20 * |A₂| + 1 ≤ R := (le_max_left _ _).trans ((le_max_right _ _).trans hRR)
   have hRB : 20 * |B₀| + 1 ≤ R := (le_max_right _ _).trans ((le_max_right _ _).trans hRR)
-  have hR : 0 < R := by linarith [abs_nonneg A₂]
+  have hR : 0 < R := by linarith only [hRA, abs_nonneg A₂]
   have hRi : 0 < R⁻¹ := inv_pos.mpr hR
-  have hA₂R : A₂ ≤ R / 20 := by linarith [le_abs_self A₂]
-  have hB₀R : B₀ < R / 20 := by linarith [le_abs_self B₀]
+  have hA₂R : A₂ ≤ R / 20 := by linarith only [hRA, le_abs_self A₂]
+  have hB₀R : B₀ < R / 20 := by linarith only [hRB, le_abs_self B₀]
   -- `η_i`: LC57 (1)–(2) at scale `R`, in the core theorems' form
   let Q : ∀ i, (M i → ℝ) → Prop := fun i F =>
     letI := (mM i).rescale R⁻¹ (inv_pos.mpr hR)
@@ -167,14 +174,14 @@ theorem exists_scale_eventually_open_ball_model_type_finite {mdim : ℕ}
     have hlt' : u x < T₀ := not_le.mp hlt
     have hxb := hB₀ (show u x ≤ T₀ from hlt'.le)
     rw [mem_ball, dist_comm] at hxb
-    linarith [hx.1]
+    exact (not_lt_of_ge hx.1) (hxb.trans hB₀R)
   let jK : ∀ i, PartialDiffeomorph I I N (M i) (2 : ℕ) := fun i =>
     DifferentialGeometry.PartialDiffeomorph.ofLE (j i) (WithTop.coe_le_coe.mpr le_top)
   have hB4 := eventually_pushforward_inner_le_of_finite_limit hr G hGnorm gSeq hmetricM
     (K := 2) le_rfl n jK hexh hconv hdist hcover hCRc n V (hVW.continuousOn.mono hCRW)
     (a := 1 / 4) (B := 2) two_pos
     (fun x hx v hv => hVdir x (hA₂R.trans hx.1) v hv)
-    (fun x _ => by have := hVB x; norm_num; linarith) (α := 1 / 8) (by norm_num)
+    (fun x _ => by norm_num; exact hVB x) (α := 1 / 8) (by norm_num)
   -- T3 at the rescaled instances
   refine (fun hstep => ?_) (eventually_open_ball_core_type_of_pulled_core
     (mM := fun i => (mM i).rescale R⁻¹ hRi)
@@ -213,7 +220,7 @@ theorem exists_scale_eventually_open_ball_model_type_finite {mdim : ℕ}
           mul_lt_mul_of_pos_left h hRi
       _ = 1 / 40 := by field_simp
   case hcov =>
-    filter_upwards [hcover (3 * R) (4 * R) (by positivity) (by linarith)] with i hi
+    filter_upwards [hcover (3 * R) (4 * R) (by positivity) (by linarith only [hR])] with i hi
     have h1 := MetricSpace.rescale_ball (mM i) R⁻¹ hRi (j i n) (3 * R)
     have h2 := MetricSpace.rescale_ball mN R⁻¹ hRi n (4 * R)
     rw [show R⁻¹ * (3 * R) = 3 by field_simp] at h1
@@ -224,37 +231,34 @@ theorem exists_scale_eventually_open_ball_model_type_finite {mdim : ℕ}
   case hεB =>
     have : ((1 / 64 : ℝ≥0) : ℝ) = 1 / 64 := by norm_num
     rw [this]
-    nlinarith
+    nlinarith only [hRi]
   case hpair =>
     filter_upwards [hB4] with i hi x hxs h1 h2
     have h1' : 1 / 20 ≤ R⁻¹ * dist n x := h1
     have h2' : R⁻¹ * dist n x ≤ 3 := h2
     have hxC : x ∈ CR := by
       constructor
-      · have := mul_le_mul_of_nonneg_left h1' hR.le
-        rw [← mul_assoc, mul_inv_cancel₀ hR.ne', one_mul] at this
-        linarith
-      · have := mul_le_mul_of_nonneg_left h2' hR.le
-        rw [← mul_assoc, mul_inv_cancel₀ hR.ne', one_mul] at this
-        linarith
+      · have hscaled := mul_le_mul_of_nonneg_left h1' hR.le
+        rw [← mul_assoc, mul_inv_cancel₀ hR.ne', one_mul] at hscaled
+        linarith only [hscaled]
+      · have hscaled := mul_le_mul_of_nonneg_left h2' hR.le
+        rw [← mul_assoc, mul_inv_cancel₀ hR.ne', one_mul] at hscaled
+        linarith only [hscaled]
     obtain ⟨hZB, hZdir⟩ := hi x hxC
     set Z := mfderiv I I (j i : N → M i) x (V x) with hZdef
     refine ⟨?_, ?_⟩
     · change √(R⁻¹ ^ 2 * (gSeq i).inner (j i x) Z Z) ≤ 4 * R⁻¹
-      rw [Real.sqrt_le_left (by positivity)]
       have hZB0 : (gSeq i).inner (j i x) Z Z ≤ (2 * 2) ^ 2 := hZB
       have hZB' : (gSeq i).inner (j i x) Z Z ≤ 16 := by norm_num at hZB0; exact hZB0
-      have h16 : R⁻¹ ^ 2 * (gSeq i).inner (j i x) Z Z ≤ R⁻¹ ^ 2 * 16 :=
-        mul_le_mul_of_nonneg_left hZB' (by positivity)
-      nlinarith
+      exact sqrt_scale_le_four hRi.le hZB'
     · have hV' : ∀ w ∈ inwardMinimizingDirections (I := I) (gSeq i) (hSeqNorm i) (j i n) (j i x),
           (gSeq i).inner (j i x) (R⁻¹ • Z) w ≤ -(1 / 8 * R⁻¹) := by
         intro w hw
         have h : (gSeq i).inner (j i x) Z w ≤ -(1 / 8) :=
           inner_le_of_mem_inwardMinimizingDirections_of_finite (gSeq i) (hSeqNorm i) hZdir hw
         rw [map_smul, smul_apply, smul_eq_mul]
-        have := mul_le_mul_of_nonneg_left h hRi.le
-        linarith
+        have hscaled := mul_le_mul_of_nonneg_left h hRi.le
+        linarith only [hscaled]
       have h := radialScaled_field_pairing_le (gSeq i) (hSeqNorm i) hR (j i n) (j i x)
         (R⁻¹ • Z) hV'
       rwa [smul_smul, mul_inv_cancel₀ hR.ne', one_smul] at h
@@ -263,16 +267,18 @@ theorem exists_scale_eventually_open_ball_model_type_finite {mdim : ℕ}
     have hb := hB₀ hx
     rw [mem_ball] at hb
     change R⁻¹ * dist x n < 1 / 20
-    calc R⁻¹ * dist x n < R⁻¹ * (R / 20) := mul_lt_mul_of_pos_left (by linarith) hRi
+    calc R⁻¹ * dist x n < R⁻¹ * (R / 20) :=
+          mul_lt_mul_of_pos_left (hb.trans hB₀R) hRi
       _ = 1 / 20 := by field_simp
   case hη =>
     filter_upwards [hηQ] with i hi
     exact hi
   -- the open cores of `u`
   obtain ⟨T₁, hT₁, hfin⟩ := hstep
-  obtain ⟨Ψb, hΨbs, hΨbt⟩ := hcore ((T₀ + T₁) / 2) (by linarith)
+  obtain ⟨Ψb, hΨbs, hΨbt⟩ := hcore ((T₀ + T₁) / 2) (by linarith only [hT₁])
   filter_upwards [hfin] with i hi ρ hρ
-  obtain ⟨Ψ, hΨs, hΨt⟩ := hi ρ hρ ((T₀ + T₁) / 2) ⟨by linarith, by linarith⟩
+  obtain ⟨Ψ, hΨs, hΨt⟩ := hi ρ hρ ((T₀ + T₁) / 2)
+    ⟨by linarith only [hT₁], by linarith only [hT₁]⟩
   have hball' : @Metric.ball (M i) ((mM i).rescale R⁻¹ hRi).toPseudoMetricSpace (j i n) ρ =
       Metric.ball (j i n) (ρ * R) := by
     have h := MetricSpace.rescale_ball (mM i) R⁻¹ hRi (j i n) (ρ * R)

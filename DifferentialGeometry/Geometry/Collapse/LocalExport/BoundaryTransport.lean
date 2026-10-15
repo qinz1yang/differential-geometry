@@ -144,11 +144,11 @@ theorem infDist_weakEdge_completion_eq_BDRY5
   set Rb : ℝ := (600 * Δ + 2 * β⁻¹) * ρ j with hRb
   have hRb0 : 0 ≤ Rb := by positivity
   have hb := ofReal_buffer_lt_distanceToBoundary_BDRY1 W g ρ hρ hbcp
-    (C := 4 * (600 * Δ + 2 * β⁻¹) / 3) (by positivity) (by linarith) j hj
+    (C := 4 * (600 * Δ + 2 * β⁻¹) / 3) (by positivity) (by linarith only [hn]) j hj
   have he : 3 * (4 * (600 * Δ + 2 * β⁻¹) / 3) * ρ j + 4 = 4 * Rb + 4 := by rw [hRb]; ring
   rw [he] at hb
   have hb1 : ENNReal.ofReal (Rb + 4) ≤ distanceToBoundary W g j :=
-    (ENNReal.ofReal_le_ofReal (by linarith)).trans hb.le
+    (ENNReal.ofReal_le_ofReal (by linarith only [hRb0])).trans hb.le
   have hballN : ∀ r, ball j r = riemannianBallOf ĝ j r := fun r => inducedMetricSpace_ball ĝ j r
   have hdN : ∀ y z : W.pieceInterior ⊤, dist y z = (riemannianEDistOf ĝ y z).toReal :=
     fun y z => inducedMetricSpace_dist ĝ y z
@@ -159,7 +159,8 @@ theorem infDist_weakEdge_completion_eq_BDRY5
     have h4 : Rb = 4 * Rb / 4 := by ring
     rw [h4] at hy hz
     rw [inducedMetricSpace_dist g, hdN,
-      riemannianEDistOf_cut_eq_BDRY1 W g ĝ (by norm_num) heq j (by linarith) hb.le hy hz]
+      riemannianEDistOf_cut_eq_BDRY1 W g ĝ (by norm_num) heq j
+        (mul_nonneg (by norm_num) hRb0) hb.le hy hz]
   have himage : Subtype.val '' ball j Rb =
       @ball W.Carrier (inducedMetricSpace g).toPseudoMetricSpace j.val Rb := by
     rw [hballN, inducedMetricSpace_ball g j.val _]
@@ -175,14 +176,20 @@ theorem infDist_weakEdge_completion_eq_BDRY5
       have h1 : ρ y - ρ j ≤ Λ * dist y j := (le_abs_self _).trans hl
       have h2 : Λ * dist y j ≤ Λ * (3 * (200 * Δ * ρ j)) :=
         mul_le_mul_of_nonneg_left hyj.le hΛ
-      have h3 : Λ * (3 * (200 * Δ * ρ j)) ≤ ρ j := by nlinarith
-      linarith
+      have h3 : Λ * (3 * (200 * Δ * ρ j)) ≤ ρ j := by
+        calc
+          Λ * (3 * (200 * Δ * ρ j)) = (600 * Δ * Λ) * ρ j := by ring
+          _ ≤ 1 * ρ j := mul_le_mul_of_nonneg_right hΔΛ hρj.le
+          _ = ρ j := one_mul _
+      linarith only [h1, h2, h3]
     have h4 : β⁻¹ * ρ y ≤ β⁻¹ * (2 * ρ j) := mul_le_mul_of_nonneg_left hρy hβi.le
-    rw [hRb]
-    nlinarith
+    calc
+      3 * (200 * Δ * ρ j) + β⁻¹ * ρ y ≤
+          3 * (200 * Δ * ρ j) + β⁻¹ * (2 * ρ j) := add_le_add le_rfl h4
+      _ = Rb := by rw [hRb]; ring
   have key := infDist_weakEdge_eq_of_ballIsometry_BDRY5 (m := inducedMetricSpace g) Subtype.val ρ hρ
     (fun y => ρ y) (fun y => hρ y) (fun _ => rfl) (by positivity) hβ hdist himage hbud hjA x hx
-  convert key using 3
+  exact key
 
 end Transport
 

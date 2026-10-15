@@ -132,17 +132,21 @@ theorem CapCore.subset_or_nonempty_union_cylinder_of_frontier
       (range (fun q : Sphere 2 => A (q,0))) := by
     rw [disjoint_left]
     rintro y ⟨q,hq⟩ ⟨r,hr⟩
-    have hh := congrArg Prod.snd (A.injOn (hA ⟨mem_univ _,by norm_num⟩)
-      (hA ⟨mem_univ _,by norm_num⟩) (hq.trans hr.symm))
-    norm_num at hh
+    have hh := congrArg Prod.snd (A.injOn (hA ⟨mem_univ _,⟨zero_le_one, le_rfl⟩⟩)
+      (hA ⟨mem_univ _,⟨le_rfl, zero_le_one⟩⟩) (hq.trans hr.symm))
+    exact one_ne_zero hh
   have hclosed : IsClosed (range (fun q : Sphere 2 => A (q,0))) :=
     (isCompact_range (A.contMDiffOn_toFun.continuousOn.comp_continuous
-      (continuous_id.prodMk continuous_const) (fun q => hA ⟨mem_univ _,by norm_num⟩))).isClosed
+      (continuous_id.prodMk continuous_const)
+      (fun q => hA ⟨mem_univ _,⟨le_rfl, zero_le_one⟩⟩))).isClosed
   let shift : Cylinder ≃ₜ Cylinder :=
     { toFun := fun q => (q.1,1+q.2)
       invFun := fun q => (q.1,q.2-1)
-      left_inv := by intro q; ext <;> simp
-      right_inv := by intro q; ext <;> simp
+      left_inv := fun q => Prod.ext rfl (add_sub_cancel_left 1 q.2)
+      right_inv := fun q => Prod.ext rfl (by
+        change 1 + (q.2 - 1) = q.2
+        rw [add_comm]
+        exact sub_add_cancel q.2 1)
       continuous_toFun := continuous_fst.prodMk (continuous_const.add continuous_snd)
       continuous_invFun := continuous_fst.prodMk (continuous_snd.sub continuous_const) }
   let T := shift.transOpenPartialHomeomorph A.toOpenPartialHomeomorph
@@ -150,7 +154,7 @@ theorem CapCore.subset_or_nonempty_union_cylinder_of_frontier
   have hTs (q : Sphere 2) : (q,0) ∈ T.source := by
     change (q,1+0) ∈ A.source
     rw [add_zero]
-    exact hA ⟨mem_univ _,by norm_num⟩
+    exact hA ⟨mem_univ _,⟨zero_le_one, le_rfl⟩⟩
   rcases DifferentialGeometry.Topology.subset_or_fill_of_shared_cylinder_boundary T hTs
       hLr cap.closure_interior_carrier hLint hclosed
       (by simpa only [hT0] using hends)
@@ -164,20 +168,23 @@ theorem CapCore.subset_or_nonempty_union_cylinder_of_frontier
     let B := D.toPartialDiffeomorph.trans A
     have hB (q : Sphere 2) (t : ℝ) : B (q,t) = A (q,1-t) := by
       change A (q,1+(-1)*t) = A (q,1-t)
-      have he : (1 : ℝ) + (-1) * t = 1 - t := by ring
+      have he : (1 : ℝ) + (-1) * t = 1 - t := by rw [neg_one_mul, sub_eq_add_neg]
       rw [he]
     have hBs : univ ×ˢ Icc (0 : ℝ) 1 ⊆ B.source := by
       rintro ⟨q,t⟩ ⟨_,ht⟩
       refine ⟨mem_univ _, hA ?_⟩
       change (q, 1 + (-1) * t) ∈ univ ×ˢ Icc (0 : ℝ) 1
-      exact ⟨mem_univ _, by constructor <;> linarith [ht.1, ht.2]⟩
+      exact ⟨mem_univ _, by
+        simpa only [neg_one_mul, ← sub_eq_add_neg] using
+          (show (1 : ℝ) - t ∈ Icc (0 : ℝ) 1 from
+            ⟨sub_nonneg.mpr ht.2, sub_le_self _ ht.1⟩)⟩
     have hBi : B '' (univ ×ˢ Icc (0 : ℝ) 1) = L := by
       ext y
       constructor
       · rintro ⟨⟨q,t⟩,⟨_,ht⟩,rfl⟩
-        exact ⟨(q,1-t),⟨mem_univ _,by constructor <;> linarith [ht.1,ht.2]⟩,(hB q t).symm⟩
+        exact ⟨(q,1-t),⟨mem_univ _,⟨sub_nonneg.mpr ht.2, sub_le_self _ ht.1⟩⟩,(hB q t).symm⟩
       · rintro ⟨⟨q,t⟩,⟨_,ht⟩,rfl⟩
-        refine ⟨(q,1-t),⟨mem_univ _,by constructor <;> linarith [ht.1,ht.2]⟩,?_⟩
+        refine ⟨(q,1-t),⟨mem_univ _,⟨sub_nonneg.mpr ht.2, sub_le_self _ ht.1⟩⟩,?_⟩
         rw [hB,sub_sub_cancel]
     have hfrontB : frontier K = range (fun q : Sphere 2 => B (q,0)) := by
       simpa only [hB,sub_zero] using hfront
@@ -188,14 +195,14 @@ theorem CapCore.subset_or_nonempty_union_cylinder_of_frontier
       change T (z,0) = B (q,t) at hz
       rw [hT0] at hz
       have he : A (z,1) = A (q,1-t) := hz.trans (hB q t)
-      have hh := congrArg Prod.snd (A.injOn (hA ⟨mem_univ _,by norm_num⟩)
-        (hA ⟨mem_univ _,by constructor <;> linarith [ht.1,ht.2]⟩) he)
-      linarith
+      have hh := congrArg Prod.snd (A.injOn (hA ⟨mem_univ _,⟨zero_le_one, le_rfl⟩⟩)
+        (hA ⟨mem_univ _,⟨sub_nonneg.mpr ht.2, sub_le_self _ ht.1⟩⟩) he)
+      exact sub_eq_self.mp hh.symm
     have hc := cap.nonempty_union_cylinder B hBs hfrontB hside
     rw [hBi] at hc
     refine ⟨hc, ?_, ?_⟩
     · simpa only [hT0] using hinter
-    · simpa only [union_comm] using hunion
+    · exact (congrArg frontier (union_comm K L)).trans hunion
 
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

@@ -112,7 +112,8 @@ theorem canonicalBefore_end_of_continuation_spatial {ε C1 C2 C1s C2s qcan qs τ
     obtain ⟨η, hη, hder, hgrad, hcan, hspat⟩ :=
       hcont (sSup A) ⟨hTa, hlt⟩ hcanT hderT hgradT hspatT hNT
     have hmem : min (sSup A + η) s ∈ A := by
-      refine ⟨⟨le_min (by linarith) G.lt.le, min_le_right _ _⟩, ?_, ?_, ?_, ?_⟩
+      refine ⟨⟨le_min (hTa.trans (le_add_of_nonneg_right hη.le)) G.lt.le,
+        min_le_right _ _⟩, ?_, ?_, ?_, ?_⟩
       · intro y t ht hR hτ
         rcases lt_or_ge t (sSup A) with htT | hTt
         · exact hcanT y t ⟨ht.1, htT⟩ hR hτ
@@ -134,7 +135,8 @@ theorem canonicalBefore_end_of_continuation_spatial {ε C1 C2 C1s C2s qcan qs τ
         · exact hspat y t ht.1 hTt (lt_of_lt_of_le ht.2 (min_le_left _ _))
             (lt_of_lt_of_le ht.2 (min_le_right _ _)) hR
     have hle : min (sSup A + η) s ≤ sSup A := le_csSup hbdd hmem
-    have hgt : sSup A < min (sSup A + η) s := lt_min (by linarith) hlt
+    have hgt : sSup A < min (sSup A + η) s :=
+      lt_min (lt_add_of_pos_right (sSup A) hη) hlt
     exact absurd hle (not_le.mpr hgt)
   · rw [heq] at hcanT hderT hgradT hspatT
     exact ⟨hcanT, hderT, hgradT, hspatT⟩

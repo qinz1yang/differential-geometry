@@ -1014,17 +1014,17 @@ theorem contMDiffAt_solidNegSectionPoint {y : PlaneLift.{u} × Circle} (hy : con
       (fun p : (PlaneLift.{u} × Circle) × Circle => solidNegSectionPoint p.1 p.2) (y, v) := by
   let s : Set ((PlaneLift.{u} × Circle) × Circle) := {p | coneNegGood p.1}
   have hs : IsOpen s := isOpen_coneNegGood.preimage continuous_fst
-  have hq : ∀ p ∈ s, ContMDiffAt (PlaneCircleModel.prod (𝓡 1)) 𝓘(ℝ, ℂ × ℂ) ∞
-      (fun p : (PlaneLift.{u} × Circle) × Circle => conePairNeg p.1) p :=
-    fun p _ => (contMDiff_conePairNeg.comp contMDiff_fst).contMDiffAt
+  have hq : ContMDiff (PlaneCircleModel.prod (𝓡 1)) 𝓘(ℝ, ℂ × ℂ) ∞
+      (fun p : (PlaneLift.{u} × Circle) × Circle => conePairNeg p.1) :=
+    contMDiff_conePairNeg.comp contMDiff_fst
   have hA : ∀ p ∈ s, ContMDiffAt (PlaneCircleModel.prod (𝓡 1)) 𝓘(ℝ, ℂ) ∞
       (fun p : (PlaneLift.{u} × Circle) × Circle => (coneFirstScaleP (conePairNeg p.1) : ℂ)) p :=
     fun p hp => (Complex.ofRealCLM.contDiff.contDiffAt.comp _
-      (contDiffAt_coneScales hp).1).contMDiffAt.comp p (hq p hp)
+      (contDiffAt_coneScales hp).1).contMDiffAt.comp p hq.contMDiffAt
   have hB : ∀ p ∈ s, ContMDiffAt (PlaneCircleModel.prod (𝓡 1)) 𝓘(ℝ, ℂ) ∞
       (fun p : (PlaneLift.{u} × Circle) × Circle => (coneSecondScaleP (conePairNeg p.1) : ℂ)) p :=
     fun p hp => (Complex.ofRealCLM.contDiff.contDiffAt.comp _
-      (contDiffAt_coneScales hp).2).contMDiffAt.comp p (hq p hp)
+      (contDiffAt_coneScales hp).2).contMDiffAt.comp p hq.contMDiffAt
   have hz : ContMDiff (PlaneCircleModel.prod (𝓡 1)) 𝓘(ℝ, ℂ) ∞
       (fun p : (PlaneLift.{u} × Circle) × Circle => (conePairNeg p.1).1) :=
     (contMDiff_planeLift_down.comp contMDiff_fst).comp contMDiff_fst
@@ -1037,10 +1037,14 @@ theorem contMDiffAt_solidNegSectionPoint {y : PlaneLift.{u} × Circle} (hy : con
   refine (contMDiffOn_of_sphereFirst_sphereSecond hs ?_ ?_).contMDiffAt
     (hs.mem_nhds (show (y, v) ∈ s from hy))
   · intro p hp
-    simp only [solidNegSectionPoint, sphereFirst_sphereOfPair]
+    change ContMDiffWithinAt (PlaneCircleModel.prod (𝓡 1)) 𝓘(ℝ, ℂ) ∞
+      (fun p : (PlaneLift.{u} × Circle) × Circle =>
+        (coneSecondScaleP (conePairNeg p.1) : ℂ) * ((p.2⁻¹ : Circle) : ℂ)) s p
     exact (contMDiffAt_complex_mul (hB p hp) (hvi p)).contMDiffWithinAt
   · intro p hp
-    simp only [solidNegSectionPoint, sphereSecond_sphereOfPair]
+    change ContMDiffWithinAt (PlaneCircleModel.prod (𝓡 1)) 𝓘(ℝ, ℂ) ∞
+      (fun p : (PlaneLift.{u} × Circle) × Circle =>
+        (coneFirstScaleP (conePairNeg p.1) : ℂ) * (conePairNeg p.1).1 * (p.2 : ℂ)) s p
     exact (contMDiffAt_complex_mul (contMDiffAt_complex_mul (hA p hp) (hz p))
       (hv p)).contMDiffWithinAt
 

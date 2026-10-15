@@ -400,8 +400,8 @@ theorem contDiffOn_poleEndpoint_redDensity_limit_time_chart_of_chartResidual_eq_
       (Icc a c ×ˢ ((toEuclidean (E := E)).symm '' closure Ω)) :=
     fun v hv => ⟨hv.1, ⟨v.2, hv.2, rfl⟩⟩
   have huClosure : LocallyLipschitzOn (Icc a c ×ˢ closure Ω) uV := by
-    simpa only [Function.comp_def, T, f, u, uV] using
-      locallyLipschitzOn_comp_lipschitzWith hchart hT hmaps
+    change LocallyLipschitzOn (Icc a c ×ˢ closure Ω) (u ∘ T)
+    exact locallyLipschitzOn_comp_lipschitzWith hchart hT hmaps
   have hu : LocallyLipschitzOn (Icc a c ×ˢ Ω) uV :=
     huClosure.mono (prod_mono Subset.rfl subset_closure)
   let Dτ := RealTimeInterval.openInfinite 1 a ha

@@ -286,8 +286,13 @@ theorem exists_bdryThresholdsBA_of_BSTD2 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → 
   have eSS : SS E.toBdryParamsScale_BSTD1 = σS E.toBdryParamsScale_BSTD1 hc3 := dite_eq_left hc3
   refine ⟨V, hTV, δ, hδ, hδδ'.trans_eq eDP.symm,
     fun Lmax hLmax o1 o2 o3 βd εN hβd hεN hεNθ => ?_⟩
-  rw [eER, eΛz]
-  exact hev Lmax hLmax o1 (eSE ▸ o2) (eSS ▸ o3) βd εN hβd hεN hεNθ
+  let continuation : ℝ → ℝ → Prop := fun εr Λz => ∀ᶠ n in atTop,
+    BoundaryPacketsOutBA_BSTD2 (S.W n) (S.g n) K A (boundaryCounterexampleRatio S.δ₀ (n + 1))
+      (S.B n) ((n + 1 : ℕ) : ℝ) E.Λ E.w E.β E.Δ E.σs E.σc E.μ E.b E.s E.b' E.s' E.ε E.γc E.βc
+      Lmax E.τ E.γ δ εr E.e E.T V E.vs E.ζ Λz βd εN θ
+  change continuation E.εr E.Λz
+  exact (congrArg₂ continuation eER eΛz).mpr
+    (hev Lmax hLmax o1 (eSE ▸ o2) (eSS ▸ o3) βd εN hβd hεN hεNθ)
 
 /-- **The joint (BA) thresholds for every `(θ, ν)`**: the range conditions `0 < θ < 1`,
 `0 < ν < 10⁻⁶` are read AFTER the record (outside the range the record is lane BSTG-D1's

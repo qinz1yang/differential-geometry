@@ -94,8 +94,7 @@ theorem TerminalLimitMetric.exists_connected_spherical_region_with_signed_collar
     rw [frontier_connectedComponentIn_eq_iUnion hK.isClosed
       (fun i : {i // i ∈ b} => F i.val) hF hfrontall y]
     ext z
-    simp only [b', Finset.mem_filter, mem_iUnion, Subtype.exists, exists_prop]
-    tauto
+    simp only [b', Finset.mem_filter, mem_iUnion, Subtype.exists, exists_prop, and_assoc, C]
   have hb' : b'.Nonempty := by
     by_contra hn
     have hfrontempty : frontier C = ∅ := by
@@ -122,7 +121,7 @@ theorem TerminalLimitMetric.exists_connected_spherical_region_with_signed_collar
     have hlevel (i : {i // i ∈ b'}) : |level i.val| < δ⁻¹ := by
       have hlen : (3 : ℝ) < δ⁻¹ :=
         (lt_inv_comm₀ (by norm_num) (neck i.val).eps_pos).mpr
-          (by linarith [(neck i.val).eps_small])
+          (by linarith only [(neck i.val).eps_small])
       exact ((hnecks i.val (hb'sub i.property)).1).trans_lt hlen
     apply exists_isManifold_of_finite_spatial_neck_levels L.metric
       (fun i : {i // i ∈ b'} => v i.val) (fun i => neck i.val)

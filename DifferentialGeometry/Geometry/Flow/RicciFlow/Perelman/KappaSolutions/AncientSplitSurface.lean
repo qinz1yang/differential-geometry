@@ -144,16 +144,22 @@ theorem ancientKappa_null_plane_fixed_round_cylinder {kappa : ℝ}
     change mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I
       ((Phi : G.M × ℝ → UniversalCover F.M) ∘ (eP : SphereTwo × ℝ → G.M × ℝ))
       (x, s) (v, a) = _
-    rw [mfderiv_comp_apply (x, s) (Phi.mdifferentiable (by decide) (eP (x, s)))
-      (eP.mdifferentiable (by decide) (x, s)) (v, a), heP]
-    rfl
+    exact (mfderiv_comp_apply (x, s) (Phi.mdifferentiable (by decide) (eP (x, s)))
+      (eP.mdifferentiable (by decide) (x, s)) (v, a)).trans
+        (congrArg (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Phi (eP (x, s))) (heP x s v a))
   refine ⟨T, hT, Psi, ?_⟩
   intro t ht x s v w a c
   change (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)).inner
     (Phi (e x, s))
       (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Psi (x, s) (v, a))
       (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Psi (x, s) (w, c)) = _
-  rw [hPsi, hPsi, hproduct t ht, hround t ht]
+  exact (congrArg₂ (fun v' w' : TangentSpace I (Phi (e x, s)) =>
+      (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)).inner
+        (Phi (e x, s)) v' w')
+      (hPsi x s v a) (hPsi x s w c)).trans
+    ((hproduct t ht (e x) s
+      (mfderiv (𝓡 2) (𝓡 2) e x v) (mfderiv (𝓡 2) (𝓡 2) e x w) a c).trans
+        (congrArg (fun r : ℝ => r + a * c) (hround t ht x v w)))
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
 

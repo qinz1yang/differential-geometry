@@ -87,7 +87,8 @@ theorem edgeKappa_eq_BBP (j : S.EdgeIdx_BAUGD) :
   rfl
 
 theorem slimKappa_eq_BBP (j : S.SlimIdx_BAUGD) :
-    S.slimKappa_BBP j = (S.rho j.1)⁻¹ • S.slimAxis_BBP j :=
+    S.slimKappa_BBP j = (S.rho j.1)⁻¹ • S.slimAxis_BBP j := by
+  unfold slimKappa_BBP slimAxis_BBP
   rfl
 
 end BoundarySupplyCore

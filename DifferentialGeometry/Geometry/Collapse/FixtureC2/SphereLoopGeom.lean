@@ -92,27 +92,29 @@ theorem loopVolume_ge_cyl_FXC2 (ℓ a : ℝ) (hℓ : 0 < ℓ) {ε : ℝ} (hε : 
   have hnear : ∀ x ∈ U, |x.2| < ε := fun x hx => by
     have h1 := cyl_snd_le_dist_FXC2 x (z, 0)
     have h2 : dist x (z, 0) < ε := hx
-    exact lt_of_le_of_lt (by simpa using h1) h2
+    exact lt_of_le_of_lt (by simpa only [sub_zero] using h1) h2
   have hinj : Set.InjOn (loopCoverS_FXC2 ℓ a) U := by
     intro x hx y hy hxy
     obtain ⟨h1, n, hn⟩ := (loopCoverS_eq_iff_FXC2 a hℓ).mp hxy
     have hxn := hnear x hx
     have hyn := hnear y hy
     have hnl : |(n : ℝ) * ℓ| < ℓ := by
-      have : (n : ℝ) * ℓ = y.2 - x.2 := by linarith
+      have : (n : ℝ) * ℓ = y.2 - x.2 := by linarith only [hn]
       rw [this]
       calc |y.2 - x.2| ≤ |y.2| + |x.2| := abs_sub _ _
         _ < ε + ε := add_lt_add hyn hxn
-        _ ≤ ℓ := by linarith
+        _ ≤ ℓ := by simpa only [two_mul] using h2
     have hn0 : n = 0 := by
       by_contra hne
       have hn1 : (1 : ℝ) ≤ |(n : ℝ)| := by
         have : (1 : ℤ) ≤ |n| := Int.one_le_abs hne
         exact_mod_cast this
       rw [abs_mul, abs_of_pos hℓ] at hnl
-      nlinarith
+      have hmul : ℓ ≤ |(n : ℝ)| * ℓ := by
+        simpa only [one_mul] using mul_le_mul_of_nonneg_right hn1 hℓ.le
+      exact (not_lt_of_ge hmul) hnl
     subst hn0
-    exact Prod.ext h1 (by simpa using hn.symm)
+    exact Prod.ext h1 (by simpa only [Int.cast_zero, zero_mul, add_zero] using hn.symm)
   obtain ⟨Φ, hs, ht, hΦ⟩ := hf1.exists_partialDiffeomorph_of_injOn Metric.isOpen_ball
     ⟨(z, 0), mem_ball_self hε⟩ hinj
   have hmet : ∀ x ∈ Φ.source, ∀ v w : TangentSpace IC x, slimSphereMetric.inner x v w =

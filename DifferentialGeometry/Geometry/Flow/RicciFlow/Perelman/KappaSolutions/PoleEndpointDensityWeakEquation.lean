@@ -114,9 +114,10 @@ theorem exists_lp_weak_equation_poleEndpoint_redDensity_limit_of_chartResidual_e
                 fderiv ℝ φ v (0, EuclideanSpace.single j 1) ∂ν := by
   intro ν f u uV hresidual
   let W := (toEuclidean (E := E)).symm '' closure Ω
-  have hfchart := locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart
-    F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ ha.le hbase
-      rho hrho ell hconv x hΩt hΩJ
+  have hfchart : LocallyLipschitzOn (Icc a c ×ˢ W) f :=
+    locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart
+      F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ ha.le hbase
+        rho hrho ell hconv x hΩt hΩJ
   let T : ℝ × EuStd → ℝ × E := fun v => (v.1, (toEuclidean (E := E)).symm v.2)
   have hT : LipschitzWith (max 1 ‖(toEuclidean (E := E)).symm.toContinuousLinearMap‖₊) T :=
     by
@@ -128,8 +129,7 @@ theorem exists_lp_weak_equation_poleEndpoint_redDensity_limit_of_chartResidual_e
     fun v hv => ⟨hv.1, ⟨v.2, hv.2, rfl⟩⟩
   have hf : LocallyLipschitzOn (Icc a c ×ˢ closure Ω)
       (fun v : ℝ × EuStd => f (v.1, (toEuclidean (E := E)).symm v.2)) := by
-    simpa only [Function.comp_def, T, f] using
-      locallyLipschitzOn_comp_lipschitzWith hfchart hT hmaps
+    exact locallyLipschitzOn_comp_lipschitzWith (f := f) (g := T) hfchart hT hmaps
   let Dτ := RealTimeInterval.openInfinite 1 a ha
   have hYreg : Iio 0 ⊆ (Y).D.regular := by
     change Iio 0 ⊆ ancientTimeInterval.regular

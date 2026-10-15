@@ -24,6 +24,12 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimens
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H' M] [IsManifold J ∞ M]
 
+private theorem hamiltonian_rescaled_pullback_algebra
+    (c theta a b s p : ℝ) (hc : c ≠ 0) (htheta : theta ≠ 0) :
+    c * (a / c + (1 / 2 : ℝ) * b - (1 / 2 : ℝ) * s + p / (2 * (c * theta))) =
+      a + (1 / 2 : ℝ) * (c * b) - (c / 2) * s + p / (2 * theta) := by
+  field_simp [hc, htheta]
+
 omit [I.Boundaryless] in
 private theorem hamiltonian_rescaled_pullback
     (Φ : PartialDiffeomorph J I M F.M ∞) {x : M} (hx : x ∈ Φ.source)
@@ -90,7 +96,7 @@ private theorem hamiltonian_rescaled_pullback
   rw [hgrad, normGradSqFun_scaleMetric, inv_inv] at hnorm
   change normGradSqFun g (phi theta) x = _ at hnorm
   rw [hcancel, hleft x hx, hderiv, hnorm]
-  field_simp
+  exact hamiltonian_rescaled_pullback_algebra c theta _ _ _ _ hc.ne' htheta.ne'
 
 private theorem redLength_upper_test_pullback_of_touching
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)

@@ -62,8 +62,11 @@ theorem WindowedModelWitness.eventually_composed_minimizingArm_prefix_capture
             Psi.symm (a.point v) ∈ Psi.source ∧
             Psi (Psi.symm (a.point v)) = a.point v := by
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  let R := 4 * (A + 1)
-  have hR : 0 < R := by dsimp only [R]; linarith
+  let R : ℝ := 4 * (A + 1)
+  have hR : 0 < R := by dsimp only [R]; linarith only [hA]
+  have hscale (p q : ℝ) (hpq : (1 - (1 / 2 : ℝ)) * p ≤ q)
+      (hq : 0 ≤ q) : p ≤ (2 : ℝ) ^ 2 * q := by
+    linarith only [hpq, hq]
   have hmetricComplete : RiemannianMetricComplete (L.S.base.metric 0) :=
     ⟨MetricComplete.complete (L.atTime 0) hcomplete⟩
   have hK := RiemannianMetricComplete.closedEBall_isCompact hmetricComplete L.basepoint R
@@ -93,12 +96,12 @@ theorem WindowedModelWitness.eventually_composed_minimizingArm_prefix_capture
     change (1 - (1 / 2 : ℝ)) * (L.S.base.metric 0).inner y v v ≤
       g.inner (Psi y) (mfderiv I3 I3 Psi y v) (mfderiv I3 I3 Psi y v) at hh
     have hnonneg := inner_self_nonneg g (Psi y) (mfderiv I3 I3 Psi y v)
-    nlinarith
+    exact hscale _ _ hh hnonneg
   have hcapture : riemannianClosedBallOf g (x (phi i)) A ⊆
       Psi '' riemannianClosedBallOf (L.S.base.metric 0) L.basepoint R := by
     have hh := closedBall_subset_image_of_metric_lower_crossModel (L.S.base.metric 0) g
       Psi L.basepoint hR (show (0 : ℝ) < 2 by norm_num)
-      (show A < R / 2 by dsimp only [R]; linarith) hK hsource hlower
+      (show A < R / 2 by dsimp only [R]; linarith only [hA]) hK hsource hlower
     simpa only [hbase] using hh
   refine ⟨hsource, hbase, ?_⟩
   intro a s hs hAs

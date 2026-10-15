@@ -65,9 +65,15 @@ private theorem restrictedCylinderTensor_norm
         ((DifferentialGeometry.Diffeomorph.pullbackMetricCross g e).restrictOpen
           (spatialNeckBuffer epsilon)) x =
       tensor02CovDerivNormWith a A g g (e x) := by
-  unfold restrictedCylinderTensor
-  rw [tensor02CovDerivNormWith_restrictOpen0S,
-    tensor02CovDerivNormWith_pullbackTensor02FieldCross]
+  calc
+    _ = tensor02CovDerivNormWith a (pullbackTensor02FieldCross e A)
+        (DifferentialGeometry.Diffeomorph.pullbackMetricCross g e)
+        (DifferentialGeometry.Diffeomorph.pullbackMetricCross g e)
+        (x : SpatialNeckCylinder) := by
+      unfold restrictedCylinderTensor
+      apply tensor02CovDerivNormWith_restrictOpen0S
+    _ = _ := by
+      apply tensor02CovDerivNormWith_pullbackTensor02FieldCross
 
 
 def backwardMetricComparisonCylindricalRestriction

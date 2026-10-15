@@ -76,6 +76,7 @@ theorem slim_pieces_nonempty_FXC2
   obtain ⟨K₃, D₃, hD, hKs, hKF, hDreg, hdD⟩ := C.zsp04_D3_ZSP35 hεr
   refine ⟨K₃, D₃, hD, hKs, hKF, hDreg, hdD, ?_⟩
   have hpc := C.slim_pieces_FD4 hεr hK K₃ D₃ hD hKs hKF hDreg hdD
+  refine ⟨hpc, ?_⟩
   have hjc : j ∈ P.toLocalChartFamily.slim.centres := hj
   have hjS : j ∈ zsp04SlimSlabs_ZSP35 P.toLocalChartPackets := by
     refine mem_iUnion.mpr ⟨⟨j, (Set.Finite.mem_toFinset _).mpr hjc⟩, ?_, ?_⟩
@@ -92,17 +93,16 @@ theorem slim_pieces_nonempty_FXC2
     exact mem_univ j
   obtain ⟨-, hSeq, -, -, -, hslab, -, -, -, -, -, -, -, -, hdec, -⟩ := hpc
   have hjP : j ∈ C.slimPiece_ZSP35 K₃.carrier := hslab ⟨hjS, hjI⟩
-  refine ⟨?_, hjP, (hSeq ▸ hjP).2, ?_⟩
-  · exact C.slim_pieces_FD4 hεr hK K₃ D₃ hD hKs hKF hDreg hdD
-  · by_contra hlt
-    have hm : D₃.m = 0 := by omega
-    have hl : D₃.l = 0 := by omega
-    rw [hdec] at hjP
-    rcases hjP with h | h
-    · obtain ⟨k, -⟩ := mem_iUnion.mp h
-      exact absurd k.2 (by omega)
-    · obtain ⟨k, -⟩ := mem_iUnion.mp h
-      exact absurd k.2 (by omega)
+  refine ⟨hjP, (hSeq ▸ hjP).2, ?_⟩
+  by_contra hlt
+  have hm : D₃.m = 0 := by omega
+  have hl : D₃.l = 0 := by omega
+  rw [hdec] at hjP
+  rcases hjP with h | h
+  · obtain ⟨k, -⟩ := mem_iUnion.mp h
+    exact absurd k.2 (by omega)
+  · obtain ⟨k, -⟩ := mem_iUnion.mp h
+    exact absurd k.2 (by omega)
 
 end Gaf02ChainEJA
 

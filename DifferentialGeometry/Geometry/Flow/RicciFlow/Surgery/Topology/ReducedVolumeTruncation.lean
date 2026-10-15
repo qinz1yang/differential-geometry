@@ -213,17 +213,15 @@ theorem regularizedDensity_eq_exp_of_regularizedCost_eq
   exact h2
 
 omit hfloor in
-theorem measurable_regularizedDensity_of_isClosed_regularizedCost_le
-    [∀ j : Fin (H.eventCount + 1), MeasurableSpace (H.stage j).Carrier]
-    [∀ j : Fin (H.eventCount + 1), BorelSpace (H.stage j).Carrier]
-    (first last : Fin (H.eventCount + 1)) (hle : first ≤ last) (T B : ℝ) {v : ℝ} (hv : 0 < v)
-    (p : (H.stage last).Carrier)
-    (hclosed : ∀ c : ℝ,
-      IsClosed {q | H.regularizedCost first last hle T B 0 v p q ≤ (c : WithTop ℝ)}) :
-    Measurable (H.regularizedDensity first last hle T B v p) := by
+private theorem measurable_density_of_closed_withTop_sublevels
+    {X : Type u} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X]
+    (cost : X → WithTop ℝ) (density : X → ℝ≥0∞) (f : ℝ → ℝ≥0∞)
+    (hclosed : ∀ c : ℝ, IsClosed {q | cost q ≤ (c : WithTop ℝ)})
+    (hf : Measurable f)
+    (hzero : ∀ q, cost q = ⊤ → density q = 0)
+    (hfinite : ∀ q (r : ℝ), cost q = (r : WithTop ℝ) → density q = f r) :
+    Measurable density := by
   classical
-  set cost : (H.stage first).Carrier → WithTop ℝ :=
-    fun q => H.regularizedCost first last hle T B 0 v p q with hcost_def
   have htop : MeasurableSet {q | cost q = ⊤} := by
     have hset : {q | cost q = ⊤} = ⋂ n : ℕ, {q | cost q ≤ ((n : ℝ) : WithTop ℝ)}ᶜ := by
       ext q
@@ -253,22 +251,37 @@ theorem measurable_regularizedDensity_of_isClosed_regularizedCost_le
         simp
     rw [hset]
     exact (hclosed c).measurableSet.union (htop.inter (MeasurableSet.const _))
-  have hform : H.regularizedDensity first last hle T B v p = fun q =>
-      if cost q = ⊤ then 0 else
-        ENNReal.ofReal (Real.exp (-WithTop.untopD 0 (cost q) / (2 * v) -
-          (3 / 2 : ℝ) * Real.log (v ^ 2) - (3 / 2 : ℝ) * Real.log (4 * Real.pi))) := by
+  have hform : density = fun q => if cost q = ⊤ then 0 else f (WithTop.untopD 0 (cost q)) := by
     funext q
     by_cases h : cost q = ⊤
     · rw [ite_eq_left h]
-      exact H.regularizedDensity_eq_zero_of_regularizedCost_eq_top first last hle T B v p q h
+      exact hzero q h
     · rw [ite_eq_right h]
       obtain ⟨r, hr⟩ := WithTop.ne_top_iff_exists.mp h
       rw [← hr, WithTop.untopD_coe]
-      exact H.regularizedDensity_eq_exp_of_regularizedCost_eq first last hle T B hv p q
-        hr.symm
+      exact hfinite q r hr.symm
   rw [hform]
-  exact Measurable.ite htop measurable_const (ENNReal.measurable_ofReal.comp
-    (Real.measurable_exp.comp (((hreal.neg.div_const _).sub_const _).sub_const _)))
+  exact Measurable.ite htop measurable_const (hf.comp hreal)
+
+omit hfloor in
+theorem measurable_regularizedDensity_of_isClosed_regularizedCost_le
+    [∀ j : Fin (H.eventCount + 1), MeasurableSpace (H.stage j).Carrier]
+    [∀ j : Fin (H.eventCount + 1), BorelSpace (H.stage j).Carrier]
+    (first last : Fin (H.eventCount + 1)) (hle : first ≤ last) (T B : ℝ) {v : ℝ} (hv : 0 < v)
+    (p : (H.stage last).Carrier)
+    (hclosed : ∀ c : ℝ,
+      IsClosed {q | H.regularizedCost first last hle T B 0 v p q ≤ (c : WithTop ℝ)}) :
+    Measurable (H.regularizedDensity first last hle T B v p) := by
+  exact measurable_density_of_closed_withTop_sublevels
+    (fun q => H.regularizedCost first last hle T B 0 v p q)
+    (H.regularizedDensity first last hle T B v p)
+    (fun r => ENNReal.ofReal (Real.exp (-r / (2 * v) -
+      (3 / 2 : ℝ) * Real.log (v ^ 2) - (3 / 2 : ℝ) * Real.log (4 * Real.pi))))
+    hclosed (ENNReal.measurable_ofReal.comp
+      (Real.measurable_exp.comp
+        (((measurable_id.neg.div_const _).sub_const _).sub_const _)))
+    (fun q h => H.regularizedDensity_eq_zero_of_regularizedCost_eq_top first last hle T B v p q h)
+    (fun q r h => H.regularizedDensity_eq_exp_of_regularizedCost_eq first last hle T B hv p q h)
 
 end ObservedHistory
 

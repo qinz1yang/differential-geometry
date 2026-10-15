@@ -70,6 +70,6 @@ theorem bsa06_scaled_ball_interior_eventually_IDX4 :
   obtain ⟨hpos, -, -, -, hcl⟩ := hn
   refine ⟨hpos, fun p hp => ((hcl p).2.2.2.2 hp).2 b ?_⟩
   have : (N : ℝ) ≤ n := by exact_mod_cast hnN
-  linarith
+  linarith only [hN, this]
 
 end DifferentialGeometry.Geometry.Collapse

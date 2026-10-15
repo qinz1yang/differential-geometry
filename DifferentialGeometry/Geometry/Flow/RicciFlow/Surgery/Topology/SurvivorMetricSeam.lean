@@ -70,38 +70,27 @@ theorem exists_survivor_solution_across_event
   obtain ⟨F, S, hsource, hS, hcross, hstart, hpull⟩ :=
     E.exists_survivor_local_flow G hmetric W x₀ hW
   let gL := fun t => (E.terminal.extendedMetric t).restrictOpen W
-  have hleft : ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel)
-      (ThreeModel.prod 𝓘(ℝ, ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)) ∞
-      (fun q : ℝ × W => (⟨q.2, (gL q.1).inner q.2⟩ :
-        TotalSpace (ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)
-          (fun x => TangentSpace ThreeModel x →L[ℝ]
-            TangentSpace ThreeModel x →L[ℝ] ℝ))) (Icc c s ×ˢ univ) :=
-    E.terminal.extendedMetric_restrictOpen_jointContMDiffOn W hac hcs
-  have hright : ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel)
-      (ThreeModel.prod 𝓘(ℝ, ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)) ∞
-      (fun q : ℝ × W => (⟨q.2, (S.base.metric q.1).inner q.2⟩ :
-        TotalSpace (ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)
-          (fun x => TangentSpace ThreeModel x →L[ℝ]
-            TangentSpace ThreeModel x →L[ℝ] ℝ))) (Icc s d ×ˢ univ) := by
-    have hFsmooth : ContMDiff ThreeModel ThreeModel ∞ (fun x : W => F x.val) :=
-      F.contMDiffOn.comp_contMDiff contMDiff_subtype_val (by
-        intro x
-        rw [hsource]
-        exact x.property)
-    apply metricCLMSection_jointContMDiffOn_of_chartGram_on S.base.metric (Icc s d)
-    intro p i j
-    apply chartGramMatrix_joint_contMDiffOn_of_pullback G.flow.base.metric (Icc s d)
-      (G.smoothUpTo.jointContMDiffOn.mono (fun q hq =>
-        ⟨⟨hq.1.1, hq.1.2.trans_lt hdb⟩, hq.2⟩)) S.base.metric
-      (fun x : W => F x.val) hFsmooth
-    intro t ht x v w
-    have hd := mfderiv_restrict_open (I := ThreeModel) (J := ThreeModel)
-      (F : E.incoming.terminalRegularOpen → Q.Carrier) W x
-    have hv := DFunLike.congr_fun hd v
-    have hw := DFunLike.congr_fun hd w
-    exact (hpull t x v w).trans
-      (congrArg₂ (fun v w : ThreeSpace => (G.flow.base.metric t).inner (F x) v w)
-        hv.symm hw.symm)
+  have hleft := E.terminal.extendedMetric_restrictOpen_jointContMDiffOn W hac hcs
+  have hright := metricCLMSection_jointContMDiffOn_of_chartGram_on
+    S.base.metric (Icc s d) (by
+      have hFsmooth : ContMDiff ThreeModel ThreeModel ∞ (fun x : W => F x.val) :=
+        F.contMDiffOn.comp_contMDiff contMDiff_subtype_val (by
+          intro x
+          rw [hsource]
+          exact x.property)
+      intro p i j
+      apply chartGramMatrix_joint_contMDiffOn_of_pullback G.flow.base.metric (Icc s d)
+        (G.smoothUpTo.jointContMDiffOn.mono (fun q hq =>
+          ⟨⟨hq.1.1, hq.1.2.trans_lt hdb⟩, hq.2⟩)) S.base.metric
+        (fun x : W => F x.val) hFsmooth
+      intro t ht x v w
+      have hd := mfderiv_restrict_open (I := ThreeModel) (J := ThreeModel)
+        (F : E.incoming.terminalRegularOpen → Q.Carrier) W x
+      have hv := DFunLike.congr_fun hd v
+      have hw := DFunLike.congr_fun hd w
+      exact (hpull t x v w).trans
+        (congrArg₂ (fun v w : ThreeSpace => (G.flow.base.metric t).inner (F x) v w)
+          hv.symm hw.symm))
   have hpdeL : ∀ t ∈ Ioo c s, ∀ x : W, ∀ v w : TangentSpace ThreeModel x,
       HasDerivAt (fun u => (gL u).inner x v w) (-2 * ricciTensor (gL t) x v w) t := by
     intro t ht x v w

@@ -153,19 +153,22 @@ theorem lpa05_selected_zero_packets_with_local_comparison
                 (tsupport fun x => annularCutoff cutoffProfile ((Z.zero c' hc').radial x)) := by
   have instNZ_LPA02 : NeZero (Module.finrank ℝ E3) :=
     ⟨by rw [finrank_euclideanSpace_fin]; norm_num⟩
-  obtain ⟨εa, δa, Λa, hεa, hεa4, hδa, hΛa, hAl⟩ :=
+  have hSelectionConstants :=
     exists_selected_zero_packets_of_aligned_metric.{0, 0} (E := E3) (H := E3) (I := I3)
       (finrank_euclideanSpace_fin) hβ hβone hβζ hζone
-  obtain ⟨ε₄, δ₄, Λ₄, hε₄, -, hδ₄, -, h73⟩ :=
+  rcases hSelectionConstants with ⟨εa, δa, Λa, hεa, hεa4, hδa, hΛa, hAl⟩
+  have hCoordinateConstants :=
     selected_center_adapted_coordinate_of_original_buffer.{0, 0} (E := E3) (H := E3) (I := I3)
       hβ hβζ hζone
+  rcases hCoordinateConstants with ⟨ε₄, δ₄, Λ₄, hε₄, -, hδ₄, -, h73⟩
   have hεpos : 0 < min εa ε₄ := lt_min hεa hε₄
   refine ⟨min εa ε₄, min δa δ₄, max Λa Λ₄, hεpos, (min_le_left _ _).trans_lt hεa4,
     lt_min hδa hδ₄, lt_max_of_lt_left hΛa, ?_⟩
   intro T hT hTΛ e he he1 X mX _ _ _ g hmetric α hα hstand K hK A hA hder Λ w hΛ hw hwc
-  obtain ⟨V, hTV, δ, hδ0, hδδ', hW⟩ := lpa02_uniform_joint_zero_witnesses g hmetric hα hstand K
+  have hUniformWitnesses := lpa02_uniform_joint_zero_witnesses g hmetric hα hstand K
     hK A hA hder hΛ hw hwc (ε := min εa ε₄) (δ' := min δa δ₄) (e := e) (T := T) hεpos
     (by linarith [min_le_left εa ε₄]) (lt_min hδa hδ₄) he he1
+  rcases hUniformWitnesses with ⟨V, hTV, δ, hδ0, hδδ', hW⟩
   refine ⟨V, hTV, δ, hδ0, hδδ', ?_⟩
   filter_upwards [hW] with i hi ρ hρ hρc hρw
   rcases isEmpty_or_nonempty (X i) with hX | ⟨⟨p₀⟩⟩
@@ -213,22 +216,25 @@ theorem lpa05_selected_zero_packets_with_local_comparison
     (hprop p) (mC p) (hhom p) (q p) (o p) (hfour p) (hseg p) (hcone p)
   have instNsP_LPA02 : ∀ p, @ProperSpace (Ns p) (mNs p).toPseudoMetricSpace := fun p => (hmod p).2.1
   -- LCP04 (aligned) on ONE selection
-  obtain ⟨J, hfin, hdisj, hmeet, hloc, himp⟩ := hAl (X i) (g i) (mX i) (hmetric i) Ns C (mN := mNs)
+  have hSelectionData := hAl (X i) (g i) (mX i) (hmetric i) Ns C (mN := mNs)
     (mC := mC) (fun p => (hhom p).symm (q p)) o (fun p => (hRCD p).some) (fun _ => δ) η r ρ hρc
     hρ hT ((mul_le_mul_of_nonneg_left (le_max_left _ _) (by norm_num)).trans hTΛ) hTV hlower
     hupper
-  obtain ⟨hshell, hcover, hcoord, hend⟩ := himp fun j _ => ⟨hbuf j, (hmod j).2.2.1,
+  rcases hSelectionData with ⟨J, hfin, hdisj, hmeet, hloc, himp⟩
+  have hSelectedClauses := himp fun j _ => ⟨hbuf j, (hmod j).2.2.1,
     (hmod j).2.2.2.1, (hmod j).2.2.2.2, hδδ'.trans_le (min_le_left _ _), hKL j, (hrad j).1,
     fun x y => ((hrad j).2 x y).trans (mul_le_mul_of_nonneg_right (min_le_left _ _)
       (mul_nonneg (inv_nonneg.mpr (hr j).le) dist_nonneg))⟩
+  rcases hSelectedClauses with ⟨hshell, hcover, hcoord, hend⟩
   -- LPA06's zero cutoffs on the same selection
-  obtain ⟨L, hL0, hcut, hcutdisj⟩ := selected_zero_cutoffs (I := I3) (g i) J r hr hdisj η O
+  have hCutoffData := selected_zero_cutoffs (I := I3) (g i) J r hr hdisj η O
     hεpos.le he1 (fun j _ => @LipschitzWith.continuous (X i) ℝ
       ((mX i).rescale (r j)⁻¹ (inv_pos.mpr (hr j))).toPseudoEMetricSpace _ _ _ (hηs j).1) (fun j _ => (hO j).1)
     (fun j _ => (hO j).2.2.1)
     (fun j _ x hx => (hO j).2.1 ⟨hx.1, hx.2.trans (by norm_num)⟩) (fun j _ x => hclose j x)
     (fun j _ q' hq' => ((hηs j).2.2.2.2.2.2.2.1 q'
       ((hηs j).2.2.2.2.2.2.2.2.2.1 ⟨hq'.1, hq'.2.trans (by norm_num)⟩)).2)
+  rcases hCutoffData with ⟨L, hL0, hcut, hcutdisj⟩
   refine ⟨Ns, C, mNs, cNs, hNs, mC, o, fun b => ⟨(hmod b).2.1, hCp b, hRCD b,
     ⟨(hhom b).symm (q b), (hmod b).2.2.2.2⟩, N b, mN b, cN b, hMN b, G b, hconn b, hRiem b,
     hsecG b, ⟨{ toEquiv := (hhom b).toEquiv, isometry_toFun := (hmod b).1 }⟩⟩, ?_⟩

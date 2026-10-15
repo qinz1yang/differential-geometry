@@ -282,6 +282,44 @@ theorem exists_uniform_finiteFullPreparedMetric_window_ball_capture (R₀ : ℝ)
       x₀ order d₀ hOriginal hrec d hmap hside w b) p hp
 
 
+omit [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)] [I.Boundaryless] [T2Space M] in
+private theorem window_or_retained_ball_of_capture {K : Type*} {D : ℝ}
+    (Φ : K → standardCapWindow D → U) (Q : K → ℝ) (hQ : ∀ b, 0 < Q b)
+    (V : Set U) (T δ : ℝ)
+    (hpreimage : ∀ y : U, y ∉ V →
+      ∃ b : K, ∃ p : standardCapWindow D, ‖p.val‖ ≤ T ∧ Φ b p = y)
+    (hcapture : ∀ b : K, ∀ p : standardCapWindow D, ‖p.val‖ ≤ T →
+      riemannianBallOf (scaleMetric (Q b) (hQ b) g) (Φ b p) δ ⊆
+        (Φ b) '' {x : standardCapWindow D | dist x.val p.val ≤ 1}) :
+    ∀ (q : U) (r : ℝ), (∀ b : K, Real.sqrt (Q b) * r ≤ δ) →
+      (∃ b : K, ∃ x : standardCapWindow D, ‖x.val‖ ≤ T + 1 ∧ Φ b x = q) ∨
+        riemannianBallOf g q r ⊆ V := by
+  intro q r hscale
+  classical
+  by_cases hq : ∃ b : K, ∃ x : standardCapWindow D, ‖x.val‖ ≤ T + 1 ∧ Φ b x = q
+  · exact Or.inl hq
+  right
+  intro y hy
+  by_contra hyold
+  obtain ⟨b, p, hp, himage⟩ := hpreimage y hyold
+  have hback : q ∈ riemannianBallOf g (Φ b p) r := by
+    change riemannianEDistOf g (Φ b p) q < ENNReal.ofReal r
+    rw [himage, riemannianEDistOf_comm]
+    exact hy
+  have hnormalized : q ∈ riemannianBallOf (scaleMetric (Q b) (hQ b) g) (Φ b p) δ := by
+    apply riemannianBallOf_mono _ _ (hscale b)
+    rwa [riemannianBallOf_scaleMetric]
+  obtain ⟨x, hx, hxq⟩ := hcapture b p hp hnormalized
+  apply hq
+  refine ⟨b, x, ?_, hxq⟩
+  change dist x.val p.val ≤ 1 at hx
+  have hn := norm_le_norm_sub_add x.val p.val
+  rw [← dist_eq_norm] at hn
+  calc
+    ‖x.val‖ ≤ dist x.val p.val + ‖p.val‖ := hn
+    _ ≤ 1 + T := add_le_add hx hp
+    _ = T + 1 := add_comm _ _
+
 theorem exists_uniform_finiteFullPreparedMetric_window_or_retained_ball :
     ∃ δ : ℝ, 0 < δ ∧
       ∀ {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -334,37 +372,21 @@ theorem exists_uniform_finiteFullPreparedMetric_window_or_retained_ball :
   let : T2Space Qcap := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
   dsimp only
-  intro q r hscale
-  classical
-  by_cases hq : ∃ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R},
-      ∃ x : standardCapWindow D, ‖x.val‖ ≤ transitionEnd + 1 ∧
-        finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
-          ((w b).window x) = q
-  · exact Or.inl hq
-  right
-  intro y hy
-  by_contra hyold
-  obtain ⟨b, p, hp, himage⟩ := finiteFullWitnessMap_exists_window_preimage_of_notMem_retainedInterior
-    I hδ f hf hdisj hs R c hc U g (fun b => (d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
-    k' d w (by linarith) y hyold
-  let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
-  let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
-  have hback : q ∈ riemannianBallOf gRet (F ((w b).window p)) r := by
-    change riemannianEDistOf gRet (F ((w b).window p)) q < ENNReal.ofReal r
-    rw [show F ((w b).window p) = y from himage, riemannianEDistOf_comm]
-    exact hy
-  have hnormalized : q ∈ riemannianBallOf (scaleMetric Q (d b).scalar_pos gRet)
-      (F ((w b).window p)) δ := by
-    apply riemannianBallOf_mono _ _ (hscale b)
-    rwa [riemannianBallOf_scaleMetric]
-  obtain ⟨x, hx, hxq⟩ := hcapture I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal
-    hrec d hmap hside w heps hD b p hp hnormalized
-  apply hq
-  refine ⟨b, x, ?_, hxq⟩
-  change dist x.val p.val ≤ 1 at hx
-  have hn := norm_le_norm_sub_add x.val p.val
-  rw [← dist_eq_norm] at hn
-  linarith
+  refine window_or_retained_ball_of_capture (𝓡 3)
+    (finiteCapRetained transitionEnd_pos hδ f hf hdisj R) gRet
+    (fun b x => finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
+      ((w b).window x))
+    (fun b => metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)))
+    (fun b => (d b).scalar_pos)
+    (interior (range (finiteRetainedCoreInclusion transitionEnd_pos hδ f hf hdisj R)))
+    transitionEnd δ ?_ ?_
+  · intro y hyold
+    exact finiteFullWitnessMap_exists_window_preimage_of_notMem_retainedInterior
+      I hδ f hf hdisj hs R c hc U g (fun b => (d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+      k' d w (by linarith only [hD, transitionEnd_pos]) y hyold
+  · intro b p hp
+    exact hcapture I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal
+      hrec d hmap hside w heps hD b p hp
 
 end
 

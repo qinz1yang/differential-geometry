@@ -55,10 +55,10 @@ theorem exists_spatial_necks_on_limit_segment_of_windowed_models (kappa : ℝ)
   have hbetaSmall : beta / 2 < 1 / 32 := by
     have h := min_le_right (neckModelTolerance (alpha / 26000)) ((alpha / 26000) / 64)
     dsimp only [beta]
-    linarith
+    linarith only [h, halphaSmall]
   obtain ⟨epsStar, hepsStar, hsource⟩ :=
     exists_eventually_windowed_strongNeck_near_scalar_blowup_endpoint.{u} kappa
-      (alpha := beta / 2) (by positivity) hbetaSmall
+      (alpha := beta / 2) (div_pos hbeta (by norm_num)) hbetaSmall
   refine ⟨epsStar, hepsStar, ?_⟩
   intro X f L F C hcanonical rho hrho ell hell hcompact gamma hstart hmin g hconv
     hblow hscalar eps heps hgood
@@ -69,7 +69,8 @@ theorem exists_spatial_necks_on_limit_segment_of_windowed_models (kappa : ℝ)
     have hbase : ∀ᶠ n in atTop,
         riemannianEDistOf ((X.atTime 0).obj (f n)).metric ((X.atTime 0).obj (f n)).basepoint (gamma n t) ≤
           ENNReal.ofReal (t : ℝ) := by
-      filter_upwards [hwithin] with n hn
+      refine hwithin.mono ?_
+      intro n hn
       change riemannianEDistOf ((X.term (f n)).S.base.metric 0)
         (X.term (f n)).basepoint (gamma n t) ≤ ENNReal.ofReal (t : ℝ)
       rw [← hstart n, hmin n 0 ⟨le_rfl, t.property.1.trans hn.le⟩ t ⟨t.property.1, hn.le⟩]
@@ -78,29 +79,33 @@ theorem exists_spatial_necks_on_limit_segment_of_windowed_models (kappa : ℝ)
       let r := ((t : ℝ) + rho) / 2
       let R := (r + rho) / 2
       let factor := (r + R) / (2 * r)
-      have hr : 0 < r := by dsimp only [r]; linarith [t.property.1, t.property.2]
-      have hrR : r < R := by dsimp only [R, r]; linarith [t.property.2]
-      have hRrho : R < rho := by dsimp only [R, r]; linarith [t.property.2]
+      have hr : 0 < r := by dsimp only [r]; linarith only [hrho, t.property.1]
+      have hrR : r < R := by dsimp only [R, r]; linarith only [t.property.2]
+      have hRrho : R < rho := by dsimp only [R, r]; linarith only [t.property.2]
       have hfactor : 1 < factor := by
         dsimp only [factor]
-        apply (lt_div_iff₀ (by positivity)).mpr
-        linarith
+        apply (lt_div_iff₀ (mul_pos (by norm_num) hr)).mpr
+        linarith only [hrR]
       have hbuffer : factor * r < R := by
-        have heq : factor * r = (r + R) / 2 := by dsimp only [factor]; field_simp
+        have heq : factor * r = (r + R) / 2 := by
+          dsimp only [factor]
+          rw [← div_div, div_mul_cancel₀ _ (ne_of_gt hr)]
         rw [heq]
-        linarith
+        linarith only [hrR]
       have hc := hcompact R (hr.trans hrR).le hRrho
       have hm : metricSourceConvergesOn F (CanonicalMetricCompactness.canonicalSourceData F)
           (riemannianClosedBallOf L.metric L.basepoint R) 0 := by
         rw [← funext hcanonical]
         exact C.converges _ hc 0
-      filter_upwards [pointed_metric_eventually_inverse_ball_capture L.basepoint hr.le
-        hfactor hbuffer hc hm, hbase] with n hn hb
+      refine ((pointed_metric_eventually_inverse_ball_capture L.basepoint hr.le
+        hfactor hbuffer hc hm).and hbase).mono ?_
+      rintro n ⟨hn, hb⟩
       apply (hn.2 (gamma n t) ?_).1
       change riemannianEDistOf ((X.atTime 0).obj (f n)).metric ((F.partialDiffeomorph n) L.basepoint)
         (gamma n t) ≤ ENNReal.ofReal r
       rw [F.basepoint_map]
-      exact hb.trans (ENNReal.ofReal_le_ofReal (by dsimp only [r]; linarith [t.property.2]))
+      exact hb.trans (ENNReal.ofReal_le_ofReal
+        (by dsimp only [r]; linarith only [t.property.2]))
     exact pointedScalar_tendsto_of_inverse_tendsto C hcanonical
       (fun n => gamma n t) hstay (hconv t)
   have hgood' (t : Ico 0 rho) (ht : 2 < metricScalarAt L.metric (g t)) :
@@ -108,8 +113,8 @@ theorem exists_spatial_necks_on_limit_segment_of_windowed_models (kappa : ℝ)
         (∀ s ∈ Ioo (-modelDepth eps) 0,
           parabolicTime 0 ((X.term (f n)).S.scalar 0 (gamma n t)) s ∈
             (X.interval (f n)).regular) ∧ Nonempty (TangentOrientationSection W.model.M) := by
-    filter_upwards [hgood t, (hsourceScalar t).eventually (Ioi_mem_nhds ht)] with n hn hR
-    exact hn hR.le
+    exact ((hgood t).and ((hsourceScalar t).eventually (Ioi_mem_nhds ht))).mono
+      (fun _ h => h.1 h.2.le)
   have hneck := hsource (fun n => (X.term (f n)).M)
     (fun n => X.interval (f n)) (fun n => (X.term (f n)).S)
     (fun n => (X.term (f n)).isSolution) eps heps (fun _ => 0) gamma ell rho hrho hell
@@ -117,13 +122,14 @@ theorem exists_spatial_necks_on_limit_segment_of_windowed_models (kappa : ℝ)
   have hspatial : ∀ᶠ t : Ico 0 rho in comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho),
       ∀ᶠ n in atTop, 2 < metricScalarAt ((X.atTime 0).obj (f n)).metric (gamma n t) →
         Nonempty (SpatialNeck ((X.atTime 0).obj (f n)).metric beta (gamma n t)) := by
-    filter_upwards [hneck] with t ht
-    filter_upwards [ht] with n hn
-    intro _
+    refine hneck.mono ?_
+    intro t ht
+    refine ht.mono ?_
+    intro n hn _
     obtain ⟨nk⟩ := hn
     have nk' := nk.toSpatialNeck
     change Nonempty (SpatialNeck ((X.term (f n)).S.base.metric 0) beta (gamma n t))
-    simpa only [mul_div_cancel₀ beta (by norm_num : (2 : ℝ) ≠ 0)] using
+    simpa only [mul_div_cancel₀ beta (two_ne_zero : (2 : ℝ) ≠ 0)] using
       (show Nonempty (SpatialNeck ((X.term (f n)).S.base.metric 0)
         (2 * (beta / 2)) (gamma n t)) from ⟨nk'⟩)
   exact eventually_spatial_neck_on_limit_ray_of_source_necks C hcanonical halpha halphaSmall

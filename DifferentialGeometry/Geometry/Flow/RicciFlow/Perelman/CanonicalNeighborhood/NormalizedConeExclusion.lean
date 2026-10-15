@@ -102,31 +102,16 @@ theorem normalized_end_cone_exclusion {kappa : ℝ} (hkappa : 0 < kappa) :
   let _ : PseudoMetricSpace W := instPseudo
   let _ : MetricSpace W := instMetric
   intro q0 d hd hKd hcover x hx hQ hlower hupper hcone
-  as_aux_lemma =>
-    obtain ⟨cone⟩ := hcone
-    obtain ⟨j, k, hj, _, hq, hratio, P, hpath, tau, htau, S, C, hS, hterminal, hsec,
-      hscalar, hbase, r, hr, hK, hcapture, hdist⟩ :=
-      hproduce eps heps hle sigma hsigma Phi hPhi X f hf L maps conv hcanonical hcomp
-        W hW q0 d hd hKd hcover x hx hQ hlower
-    as_aux_lemma =>
-      clear hproduce
-      let A := fun n => (X.term (f (k n))).S.scalar 0
-        (maps.partialDiffeomorph (k n) (x (j n) : L.M))
-      have hA (n : ℕ) : 0 < A n := lt_of_lt_of_le zero_lt_one (hq n)
-      change Tendsto (fun n => A n / metricScalarAt L.metric (x (j n) : L.M)) atTop (𝓝 1) at hratio
-      change (∀ᶠ n in atTop, riemannianClosedBallOf P.metric P.basepoint r ⊆ (C n).source ∧
-        riemannianClosedBallOf (scaleMetric (A n) (hA n) (L.metric.restrictOpen W)) (x (j n)) (r / 4) ⊆
-          (C n) '' riemannianClosedBallOf P.metric P.basepoint r) at hcapture
-      change (∀ eta : ℝ, 0 < eta → ∀ᶠ n in atTop,
-        ∀ a ∈ riemannianClosedBallOf P.metric P.basepoint r,
-        ∀ b ∈ riemannianClosedBallOf P.metric P.basepoint r,
-          |metricDistance (scaleMetric (A n) (hA n) (L.metric.restrictOpen W)) (C n a) (C n b) -
-            metricDistance P.metric a b| < eta) at hdist
-      generalize hdef : A = A' at hA hratio hcapture hdist
-      clear hdef hq A
-      as_aux_lemma =>
-        exact intrinsic_end_cone_solution_exclusion L W hW q0 d cone x j hj A' hA
-          hQ hratio hlower hupper P hpath tau htau S C hS hterminal hsec hscalar hbase r hr hK
-          hcapture hdist
+  obtain ⟨cone⟩ := hcone
+  obtain ⟨j, k, hj, _, hq, hratio, P, hpath, tau, htau, S, C, hS, hterminal, hsec,
+    hscalar, hbase, r, hr, hK, hcapture, hdist⟩ :=
+    hproduce eps heps hle sigma hsigma Phi hPhi X f hf L maps conv hcanonical hcomp
+      W hW q0 d hd hKd hcover x hx hQ hlower
+  let A := fun n => (X.term (f (k n))).S.scalar 0
+    (maps.partialDiffeomorph (k n) (x (j n) : L.M))
+  have hA (n : ℕ) : 0 < A n := lt_of_lt_of_le zero_lt_one (hq n)
+  exact intrinsic_end_cone_solution_exclusion L W hW q0 d cone x j hj A hA
+    hQ hratio hlower hupper P hpath tau htau S C hS hterminal hsec hscalar hbase r hr hK
+    hcapture hdist
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

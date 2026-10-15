@@ -684,100 +684,104 @@ theorem c14_stage_edge_FAM2b (p : C14PreScale) {rσc rε rμ rτ rs rb' rs' : �
   have hτ₀ := p.τ₀_pos
   have hγc := p.γc_pos
   have hβ₂ := p.β₂_pos
-  have hΔ : 0 < p.Δ := by linarith [p.Δ_gt6]
+  have hΔ : 0 < p.Δ := (by norm_num : (0 : ℝ) < 1000000).trans p.Δ_gt6
   have hthr := threeSplittingExclusionThreshold_pos.{0, 0}
   -- σc
-  obtain ⟨σc, hσcd⟩ : ∃ σc : ℝ, σc = min (min p.σ₀ rσc) (1 / 10 ^ 10) := ⟨_, rfl⟩
-  have hσc : 0 < σc := by rw [hσcd]; positivity
-  have hσcσ₀ : σc ≤ p.σ₀ := by rw [hσcd]; exact (min_le_left _ _).trans (min_le_left _ _)
-  have hσcR : σc ≤ rσc := by rw [hσcd]; exact (min_le_left _ _).trans (min_le_right _ _)
-  have hσc10 : σc ≤ 1 / 10 ^ 10 := by rw [hσcd]; exact min_le_right _ _
+  let σc : ℝ := min (min p.σ₀ rσc) (1 / 10 ^ 10)
+  have hσc : 0 < σc := lt_min (lt_min hσ₀ hrσc) (by norm_num)
+  have hσcσ₀ : σc ≤ p.σ₀ := by exact (min_le_left _ _).trans (min_le_left _ _)
+  have hσcR : σc ≤ rσc := by exact (min_le_left _ _).trans (min_le_right _ _)
+  have hσc10 : σc ≤ 1 / 10 ^ 10 := by exact min_le_right _ _
   have hσc1 : σc < 1 := hσc10.trans_lt (by norm_num)
   -- ε
-  obtain ⟨ε, hεd⟩ : ∃ ε : ℝ, ε = min rε (min (1 / 10 ^ 8) (p.γc / 16000)) := ⟨_, rfl⟩
-  have hε : 0 < ε := by rw [hεd]; positivity
-  have hεR : ε ≤ rε := by rw [hεd]; exact min_le_left _ _
-  have hε8 : ε ≤ 1 / 10 ^ 8 := by rw [hεd]; exact (min_le_right _ _).trans (min_le_left _ _)
+  let ε : ℝ := min rε (min (1 / 10 ^ 8) (p.γc / 16000))
+  have hε : 0 < ε := lt_min hrε (lt_min (by norm_num) (div_pos hγc (by norm_num)))
+  have hεR : ε ≤ rε := by exact min_le_left _ _
+  have hε8 : ε ≤ 1 / 10 ^ 8 := by exact (min_le_right _ _).trans (min_le_left _ _)
   have hεγ : ε < p.γc / 8000 := by
-    have : ε ≤ p.γc / 16000 := by rw [hεd]; exact (min_le_right _ _).trans (min_le_right _ _)
-    linarith
+    have : ε ≤ p.γc / 16000 := by exact (min_le_right _ _).trans (min_le_right _ _)
+    linarith only [this, hγc]
   have hε1 : ε < 1 / 100 := hε8.trans_lt (by norm_num)
   -- μ
-  obtain ⟨μ, hμd⟩ : ∃ μ : ℝ, μ = min rμ (1 / (2 * 10 ^ 8)) := ⟨_, rfl⟩
-  have hμ : 0 < μ := by rw [hμd]; positivity
-  have hμR : μ ≤ rμ := by rw [hμd]; exact min_le_left _ _
-  have hμh : μ ≤ 1 / (2 * 10 ^ 8) := by rw [hμd]; exact min_le_right _ _
+  let μ : ℝ := min rμ (1 / (2 * 10 ^ 8))
+  have hμ : 0 < μ := lt_min hrμ (by norm_num)
+  have hμR : μ ≤ rμ := by exact min_le_left _ _
+  have hμh : μ ≤ 1 / (2 * 10 ^ 8) := by exact min_le_right _ _
   have hμ8 : μ ≤ 1 / 10 ^ 8 := hμh.trans (by norm_num)
   have hμ8' : μ < 1 / 10 ^ 8 := hμh.trans_lt (by norm_num)
   have hμ6 : μ ≤ 1 / 1000000 := hμh.trans (by norm_num)
   -- τ
-  obtain ⟨τ, hτd⟩ : ∃ τ : ℝ, τ = min p.τ₀ (min rτ (min (1 / 10 ^ 30)
-      (min ((p.γc / 4000) ^ 2 / 7560) (min ((ε ^ 2 / 2800) ^ 2 / 2) (p.β₂ / (8 * p.Δ)))))) :=
-    ⟨_, rfl⟩
-  have hτ : 0 < τ := by rw [hτd]; positivity
-  have hττ₀ : τ ≤ p.τ₀ := by rw [hτd]; exact min_le_left _ _
-  have hτR : τ ≤ rτ := by rw [hτd]; exact (min_le_right _ _).trans (min_le_left _ _)
+  let τ : ℝ := min p.τ₀ (min rτ (min (1 / 10 ^ 30)
+    (min ((p.γc / 4000) ^ 2 / 7560) (min ((ε ^ 2 / 2800) ^ 2 / 2) (p.β₂ / (8 * p.Δ))))))
+  have hτ : 0 < τ :=
+    lt_min hτ₀ (lt_min hrτ (lt_min (by norm_num)
+      (lt_min (div_pos (pow_pos (div_pos hγc (by norm_num)) _) (by norm_num))
+        (lt_min (div_pos (pow_pos (div_pos (pow_pos hε _) (by norm_num)) _) (by norm_num))
+          (div_pos hβ₂ (mul_pos (by norm_num) hΔ))))))
+  have hττ₀ : τ ≤ p.τ₀ := by exact min_le_left _ _
+  have hτR : τ ≤ rτ := by exact (min_le_right _ _).trans (min_le_left _ _)
   have hτ30 : τ ≤ 1 / 10 ^ 30 := by
-    rw [hτd]; exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
+    exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
   have hτ8 : τ < 1 / 10 ^ 8 := hτ30.trans_lt (by norm_num)
   have hτroot : τ < (p.γc / 4000) ^ 2 / 3780 := by
     have : τ ≤ (p.γc / 4000) ^ 2 / 7560 := by
-      rw [hτd]
-      exact (min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
+        exact (min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
         (min_le_left _ _)))
-    have hK : 0 < (p.γc / 4000) ^ 2 := by positivity
-    linarith
+    have hK : 0 < (p.γc / 4000) ^ 2 := pow_pos (div_pos hγc (by norm_num)) _
+    linarith only [this, hK]
   have hτε : τ < (ε ^ 2 / 2800) ^ 2 := by
     have : τ ≤ (ε ^ 2 / 2800) ^ 2 / 2 := by
-      rw [hτd]
-      exact (min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
+        exact (min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
         ((min_le_right _ _).trans (min_le_left _ _))))
-    have hK : 0 < (ε ^ 2 / 2800) ^ 2 := by positivity
-    linarith
+    have hK : 0 < (ε ^ 2 / 2800) ^ 2 := pow_pos (div_pos (pow_pos hε _) (by norm_num)) _
+    exact c14_half_FAM2b hK this
   have hτΔ : 4 * τ * p.Δ < p.β₂ := by
     refine c14_tau_delta_FAM2b hΔ hβ₂ ?_
-    rw [hτd]
     exact (min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
       ((min_le_right _ _).trans (min_le_right _ _))))
   have hθ := c14_tau_sqrt_FAM2b hε hτ.le hτε
   -- b', s'
-  obtain ⟨b', hb'd⟩ : ∃ b' : ℝ, b' = min rb' (min (1 / (2 * (1000000 * p.Δ)))
-      (min (τ * p.Δ / (2 * 1000000000)) (1 / (2 * 10 ^ 8)))) := ⟨_, rfl⟩
-  have hb' : 0 < b' := by rw [hb'd]; positivity
-  have hb'R : b' ≤ rb' := by rw [hb'd]; exact min_le_left _ _
+  let b' : ℝ := min rb' (min (1 / (2 * (1000000 * p.Δ)))
+    (min (τ * p.Δ / (2 * 1000000000)) (1 / (2 * 10 ^ 8))))
+  have hb' : 0 < b' :=
+    lt_min hrb' (lt_min (one_div_pos.mpr (mul_pos (by norm_num) (mul_pos (by norm_num) hΔ)))
+      (lt_min (div_pos (mul_pos hτ hΔ) (by norm_num)) (by norm_num)))
+  have hb'R : b' ≤ rb' := by exact min_le_left _ _
   have hb'D : b' < 1 / (1000000 * p.Δ) := by
     refine c14_half_lt_FAM one_pos (by positivity) ?_
-    rw [hb'd]; exact (min_le_right _ _).trans (min_le_left _ _)
+    exact (min_le_right _ _).trans (min_le_left _ _)
   have hb'E : b' < τ * p.Δ / 1000000000 := by
     refine c14_half_lt_FAM (by positivity) (by norm_num) ?_
-    rw [hb'd]; exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
+    exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
   have hb'8 : b' < 1 / 10 ^ 8 := by
     refine c14_half_lt_FAM one_pos (by norm_num) ?_
-    rw [hb'd]; exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
-  obtain ⟨s', hs'd⟩ : ∃ s' : ℝ, s' = min rs' (min (1 / (2 * (1000000 * p.Δ)))
-      (min (τ * p.Δ / (2 * 1000000000)) (1 / (2 * 10 ^ 8)))) := ⟨_, rfl⟩
-  have hs' : 0 < s' := by rw [hs'd]; positivity
-  have hs'R : s' ≤ rs' := by rw [hs'd]; exact min_le_left _ _
+    exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
+  let s' : ℝ := min rs' (min (1 / (2 * (1000000 * p.Δ)))
+    (min (τ * p.Δ / (2 * 1000000000)) (1 / (2 * 10 ^ 8))))
+  have hs' : 0 < s' :=
+    lt_min hrs' (lt_min (one_div_pos.mpr (mul_pos (by norm_num) (mul_pos (by norm_num) hΔ)))
+      (lt_min (div_pos (mul_pos hτ hΔ) (by norm_num)) (by norm_num)))
+  have hs'R : s' ≤ rs' := by exact min_le_left _ _
   have hs'D : s' < 1 / (1000000 * p.Δ) := by
     refine c14_half_lt_FAM one_pos (by positivity) ?_
-    rw [hs'd]; exact (min_le_right _ _).trans (min_le_left _ _)
+    exact (min_le_right _ _).trans (min_le_left _ _)
   have hs'E : s' < τ * p.Δ / 1000000000 := by
     refine c14_half_lt_FAM (by positivity) (by norm_num) ?_
-    rw [hs'd]; exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
+    exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
   have hs'8 : s' < 1 / 10 ^ 8 := by
     refine c14_half_lt_FAM one_pos (by norm_num) ?_
-    rw [hs'd]; exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
+    exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
   -- s
-  obtain ⟨s, hsd⟩ : ∃ s : ℝ, s = min rs (min (min b' s' / (2 * 100000)) (1 / (2 * 10 ^ 6))) :=
-    ⟨_, rfl⟩
-  have hs : 0 < s := by rw [hsd]; positivity
-  have hsR : s ≤ rs := by rw [hsd]; exact min_le_left _ _
+  let s : ℝ := min rs (min (min b' s' / (2 * 100000)) (1 / (2 * 10 ^ 6)))
+  have hs : 0 < s :=
+    lt_min hrs (lt_min (div_pos (lt_min hb' hs') (by norm_num)) (by norm_num))
+  have hsR : s ≤ rs := by exact min_le_left _ _
   have hs6 : s < 1 / 10 ^ 6 := by
     refine c14_half_lt_FAM one_pos (by norm_num) ?_
-    rw [hsd]; exact (min_le_right _ _).trans (min_le_right _ _)
+    exact (min_le_right _ _).trans (min_le_right _ _)
   have hs1 : s < 1 / 100 := hs6.trans (by norm_num)
   have hsm : s ≤ min b' s' / (2 * 100000) := by
-    rw [hsd]; exact (min_le_right _ _).trans (min_le_left _ _)
+    exact (min_le_right _ _).trans (min_le_left _ _)
   have hsb' : s < b' / 100000 :=
     c14_half_lt_FAM hb' (by norm_num) (hsm.trans (div_le_div_of_nonneg_right (min_le_left _ _)
       (by norm_num)))
@@ -787,7 +791,8 @@ theorem c14_stage_edge_FAM2b (p : C14PreScale) {rσc rε rμ rτ rs rb' rs' : �
   obtain ⟨a₀, b₁, ha₀, hb₁, hQ⟩ := h σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ6 hτ hττ₀ hθ hε8 hμ8 s b'
     s' hs hs1 hsb' hss' hb'D hs'D hb'E hs'E
   have ha₂ := p.a₂_pos
-  have hσ : 0 < min (min p.a₂ threeSplittingExclusionThreshold.{0, 0}) a₀ := by positivity
+  have hσ : 0 < min (min p.a₂ threeSplittingExclusionThreshold.{0, 0}) a₀ :=
+    lt_min (lt_min ha₂ hthr) ha₀
   exact ⟨{
     toC14PreScale := p
     σc := σc

@@ -348,10 +348,11 @@ theorem hgapJ8Q_loc_mono_V11 {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro A _h0 ind Ho Tno pTo r hr _h1 _h2 _h3 _h4 c hc K Kh Tn pT aSeed haT _h5 _h6 _h7 _h8
     seedTrace σ y R hsT has L _h9 hRpos _h10 _h11 _h12 _h13 _h14 _h15 _h16 _h17 _h18 _h19 _h20 _h21
     _h22 _h23 _h24
-  obtain ⟨p, pF, Qs, recordsK, a₀, c0, c1, c2, c3, c4, rest⟩ :=
+  obtain ⟨p, pF, Qs, recordsK, a₀, hout⟩ :=
     h A _h0 ind Tno pTo r hr _h1 _h2 _h3 _h4 aSeed haT _h5 _h6 _h7 _h8 seedTrace σ y R hsT has L _h9
       hRpos _h10 _h11 _h12 _h13 _h14 _h15 _h16 _h17 _h18 _h19 _h20 _h21 _h22 _h23 _h24
-  exact ⟨p, pF, Qs, recordsK, a₀, c0, c1, c2, c3, fun n i hi => (c4 n i hi).trans (hle _ n), rest⟩
+  exact ⟨p, pF, Qs, recordsK, a₀, hout.1, hout.2.1, hout.2.2.1, hout.2.2.2.1,
+    fun n i hi => (hout.2.2.2.2.1 n i hi).trans (hle Ctime₀ n), hout.2.2.2.2.2⟩
 
 /-- **kernel δ₀ 收缩（`_V11`）**：`d C n := min (δ₀ C n) (min (1/2) (√(Cb C n /
 2)))`（`kernelDelta_shrink_P6HA`，Λ := 1）。 -/

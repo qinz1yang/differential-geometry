@@ -299,6 +299,43 @@ variable {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
+private lemma mfderiv_eq_fderiv_of_identity_coordinate_maps
+    (c : M → E) (d : E → N) (f : E → E) (F : M → N) (p : M)
+    (hc0 : c p = 0) (hf0 : f 0 = 0)
+    (hc : MDifferentiableAt I 𝓘(ℝ, E) c p)
+    (hd0_diff : MDifferentiableAt 𝓘(ℝ, E) I d (0 : E))
+    (hf0_diff : DifferentiableAt ℝ f (0 : E))
+    (hcp : mfderiv I 𝓘(ℝ, E) c p = ContinuousLinearMap.id ℝ E)
+    (hd0 : mfderiv 𝓘(ℝ, E) I d (0 : E) = ContinuousLinearMap.id ℝ E)
+    (heq : F =ᶠ[nhds p] d ∘ (f ∘ c)) :
+    mfderiv I I F p = fderiv ℝ f (0 : E) := by
+  have hfc0 : f (c p) = 0 := by
+    rw [hc0]
+    exact hf0
+  have hf : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, E) f (c p) := by
+    rw [hc0]
+    exact hf0_diff.mdifferentiableAt
+  have hd : MDifferentiableAt 𝓘(ℝ, E) I d (f (c p)) := by
+    rw [hfc0]
+    exact hd0_diff
+  have houter : mfderiv I I (d ∘ (f ∘ c)) p =
+      (mfderiv 𝓘(ℝ, E) I d (f (c p))).comp
+        (mfderiv I 𝓘(ℝ, E) (f ∘ c) p) :=
+    mfderiv_comp p hd (hf.comp p hc)
+  have hinner : mfderiv I 𝓘(ℝ, E) (f ∘ c) p =
+      (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) f (c p)).comp
+        (mfderiv I 𝓘(ℝ, E) c p) :=
+    mfderiv_comp p hf hc
+  have hmodel : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) f (c p) = fderiv ℝ f (0 : E) := by
+    rw [hc0]
+    exact mfderiv_eq_fderiv
+  rw [heq.mfderiv_eq, houter, hinner, hfc0, hd0, hcp, hmodel]
+  ext v
+  rfl
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 theorem mfderiv_eq_fderiv_normalChartAt
     [Module.Finite ℝ E]
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric I N)
@@ -315,78 +352,26 @@ theorem mfderiv_eq_fderiv_normalChartAt
       (fun z => normalChartAt (I := I) h (F p)
         (F ((normalChartAt (I := I) g p).symm z))) (0 : E) := by
   classical
-  have hcp : normalChartAt (I := I) g p p = 0 :=
-    normalChartAt_centre (I := I) g p
-  have hcFp : normalChartAt (I := I) h (F p) (F p) = 0 :=
-    normalChartAt_centre (I := I) h (F p)
-  have hcsymm0 : (normalChartAt (I := I) g p).symm (0 : E) = p :=
-    normalChartAt_symm_zero (I := I) g p
-  have hpsrc : p ∈ (normalChartAt (I := I) g p).source :=
-    normalChartAt_source (I := I) g p
-  have hcm : MDifferentiableAt I 𝓘(ℝ, E)
-      (normalChartAt (I := I) g p) p :=
-    (normalChartAt (I := I) g p).mdifferentiableAt one_ne_zero hpsrc
-  have hFm : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, E)
-      (fun z => normalChartAt (I := I) h (F p)
-        (F ((normalChartAt (I := I) g p).symm z)))
-      (normalChartAt (I := I) g p p) := by
-    rw [hcp]
-    exact hF.mdifferentiableAt
-  have hFc_m : MDifferentiableAt I 𝓘(ℝ, E)
-      (fun q => (fun z => normalChartAt (I := I) h (F p)
-        (F ((normalChartAt (I := I) g p).symm z)))
-          (normalChartAt (I := I) g p q)) p :=
-    hFm.comp p hcm
-  have h0tgt : (0 : E) ∈ (normalChartAt (I := I) h (F p)).symm.source := by
-    change (0 : E) ∈ (expMapDiffeo (I := I) h (F p)).source
-    exact zero_mem_expMapDiffeo_source (I := I) h (F p)
-  have hdsymm_m : MDifferentiableAt 𝓘(ℝ, E) I
-      ((normalChartAt (I := I) h (F p)).symm)
-      ((fun z => normalChartAt (I := I) h (F p)
-        (F ((normalChartAt (I := I) g p).symm z)))
-          (normalChartAt (I := I) g p p)) := by
-    have hval : (fun z => normalChartAt (I := I) h (F p)
-        (F ((normalChartAt (I := I) g p).symm z)))
-          (normalChartAt (I := I) g p p) = 0 := by
-      simp only [hcp, hcsymm0, hcFp]
-    rw [hval]
-    exact (normalChartAt (I := I) h (F p)).symm.mdifferentiableAt
-      one_ne_zero h0tgt
-  rw [Filter.EventuallyEq.mfderiv_eq heq]
-  have hsplit := mfderiv_comp (I := I) (I' := 𝓘(ℝ, E)) (I'' := I) p hdsymm_m hFc_m
-  rw [show (fun q => (normalChartAt (I := I) h (F p)).symm
-        (normalChartAt (I := I) h (F p)
-          (F ((normalChartAt (I := I) g p).symm
-            (normalChartAt (I := I) g p q))))) =
-      ((normalChartAt (I := I) h (F p)).symm : E → N) ∘
-        (fun q => (fun z => normalChartAt (I := I) h (F p)
-            (F ((normalChartAt (I := I) g p).symm z)))
-              (normalChartAt (I := I) g p q)) from rfl, hsplit]
-  have hinner := mfderiv_comp (I := I) (I' := 𝓘(ℝ, E)) (I'' := 𝓘(ℝ, E)) p hFm hcm
-  rw [show (fun q => (fun z => normalChartAt (I := I) h (F p)
-        (F ((normalChartAt (I := I) g p).symm z)))
-          (normalChartAt (I := I) g p q)) =
-      ((fun z => normalChartAt (I := I) h (F p)
-          (F ((normalChartAt (I := I) g p).symm z))) ∘
-        (normalChartAt (I := I) g p : M → E)) from rfl] at hsplit ⊢
-  rw [hinner] at hsplit ⊢
-  have hd0 : (fun z => normalChartAt (I := I) h (F p)
-      (F ((normalChartAt (I := I) g p).symm z)))
-        (normalChartAt (I := I) g p p) = 0 := by
-    simp only [hcp, hcsymm0, hcFp]
-  rw [hd0, mfderiv_normalChartAt_symm_zero (I := I) h (F p),
-    mfderiv_normalChartAt_self (I := I) g p]
-  have hmodel : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E)
-      (fun z => normalChartAt (I := I) h (F p)
-        (F ((normalChartAt (I := I) g p).symm z)))
-      (normalChartAt (I := I) g p p) =
-        fderiv ℝ (fun z => normalChartAt (I := I) h (F p)
-          (F ((normalChartAt (I := I) g p).symm z))) (0 : E) := by
-    rw [hcp]
-    exact mfderiv_eq_fderiv
-  rw [hmodel]
-  ext v
-  rfl
+  let c : M → E := normalChartAt (I := I) g p
+  let d : E → N := (normalChartAt (I := I) h (F p)).symm
+  let f : E → E := fun z => normalChartAt (I := I) h (F p)
+    (F ((normalChartAt (I := I) g p).symm z))
+  have hc0 : c p = 0 := normalChartAt_centre (I := I) g p
+  have hf0 : f 0 = 0 := by
+    dsimp only [f]
+    rw [normalChartAt_symm_zero (I := I) g p, normalChartAt_centre (I := I) h (F p)]
+  have hc : MDifferentiableAt I 𝓘(ℝ, E) c p :=
+    normalChartAt_mdifferentiableAt_p (I := I) g p
+  have hd0_diff : MDifferentiableAt 𝓘(ℝ, E) I d (0 : E) :=
+    expMapDiffeo_mdifferentiableAt_zero (I := I) h (F p)
+  have hf0_diff : DifferentiableAt ℝ f (0 : E) := hF
+  have heq' : F =ᶠ[nhds p] d ∘ (f ∘ c) := heq
+  have hd0 : mfderiv 𝓘(ℝ, E) I d (0 : E) = ContinuousLinearMap.id ℝ E :=
+    mfderiv_normalChartAt_symm_zero (I := I) h (F p)
+  have hcp : mfderiv I 𝓘(ℝ, E) c p = ContinuousLinearMap.id ℝ E :=
+    mfderiv_normalChartAt_self (I := I) g p
+  exact mfderiv_eq_fderiv_of_identity_coordinate_maps c d f F p hc0 hf0 hc
+    hd0_diff hf0_diff hcp hd0 heq'
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 theorem eventuallyEq_normalChartAt_roundtrip

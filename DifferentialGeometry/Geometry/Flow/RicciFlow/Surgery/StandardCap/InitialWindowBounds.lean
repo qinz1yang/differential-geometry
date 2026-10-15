@@ -84,6 +84,13 @@ theorem exists_uniform_window_coordinate_derivative_bounds
               change ‖(0 : ThreeSpace)‖ < D + 1
               simp only [norm_zero]
               linarith⟩ : standardCapWindow D) i j) x.val‖ ≤ B := by
+  let : T2Space (standardCapWindow D) := inferInstance
+  let : IsManifold ThreeModel ∞ (standardCapWindow D) := inferInstance
+  let : IsManifold ThreeModel 1 (standardCapWindow D) := inferInstance
+  let : VectorBundle ℝ ThreeSpace
+    (TangentSpace ThreeModel : standardCapWindow D → Type _) := inferInstance
+  let : ContMDiffVectorBundle 1 ThreeSpace
+    (TangentSpace ThreeModel : standardCapWindow D → Type _) ThreeModel := inferInstance
   let gRef := standardCapMetric.restrictOpen (standardCapWindow D)
   let p : standardCapWindow D := ⟨0, by
     change ‖(0 : ThreeSpace)‖ < D + 1
@@ -127,7 +134,7 @@ theorem exists_uniform_window_coordinate_derivative_bounds
     have hh := metricDerivNorm_lt_of_sup_lt _ _ _ _ _ he (hqr.trans hrm) hxD
     rw [show gRef = metric.restrictOpen (standardCapWindow D) from
       congrArg (fun g => g.restrictOpen (standardCapWindow D)) standardCapMetric_eq_metric]
-    exact hh.le.trans (by linarith)
+    exact hh.le.trans (heps.trans (by norm_num))
   have hsum : ∑ q ∈ Finset.range (r + 1), metricDerivNorm q w.windowMetric gRef gRef x ≤
       ((r + 1 : ℕ) : ℝ) := by
     calc

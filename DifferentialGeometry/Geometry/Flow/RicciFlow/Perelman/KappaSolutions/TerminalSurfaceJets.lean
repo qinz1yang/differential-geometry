@@ -188,68 +188,53 @@ private theorem terminal_surface_factor_jet_le {kappa : ℝ} (hK : KLim (I := I)
       shiLocalUniformBound 3 m (K A) (Real.sqrt (K A)) * K A := by
   classical
   let _ : ConnectedSpace F.M := hK.connected
+  let c : ℝ := metricScalarAt (I := 𝓡 2) P.h q
+  let g : SmoothRiemannianMetric I F.M := scaleMetric c hQ (F.S.base.metric 0)
+  let h : SmoothRiemannianMetric (𝓡 2) P.S := scaleMetric c hQ P.h
+  let gU : SmoothRiemannianMetric I (UniversalCover F.M) :=
+    UniversalCover.liftedMetric (I := I) g
+  let gP : SmoothRiemannianMetric ((𝓡 2).prod 𝓘(ℝ, ℝ)) (P.S × ℝ) :=
+    Diffeomorph.pullbackMetricCross gU P.Phi
   have hx : metricScalarAt (I := I) (F.S.base.metric 0)
-      (UniversalCover.proj (P.Phi (q, 0))) = metricScalarAt (I := 𝓡 2) P.h q :=
+      (UniversalCover.proj (P.Phi (q, 0))) = c :=
     universalCover_product_scalar_eq (F.S.base.metric 0) P.h P.Phi P.product q 0
-  have hgP : ∀ (z : P.S) (s : ℝ) (v w : TangentSpace (𝓡 2) z) (a c : ℝ),
-      (Diffeomorph.pullbackMetricCross
-          (UniversalCover.liftedMetric (I := I)
-            (scaleMetric (metricScalarAt (I := 𝓡 2) P.h q) hQ (F.S.base.metric 0)))
-          P.Phi).inner (z, s) (v, a) (w, c) =
-        (scaleMetric (metricScalarAt (I := 𝓡 2) P.h q) hQ P.h).inner z v w +
-          metricScalarAt (I := 𝓡 2) P.h q * (a * c) := by
-    intro z s v w a c
-    have hA := Diffeomorph.pullbackMetricCross_inner
-      (UniversalCover.liftedMetric (I := I)
-        (scaleMetric (metricScalarAt (I := 𝓡 2) P.h q) hQ (F.S.base.metric 0)))
-      P.Phi (z, s) (v, a) (w, c)
-    have hB := liftedMetric_scaleMetric_inner (I₁ := I)
-      (metricScalarAt (I := 𝓡 2) P.h q) hQ (F.S.base.metric 0) (P.Phi (z, s))
+  have hgP : ∀ (z : P.S) (s : ℝ) (v w : TangentSpace (𝓡 2) z) (a b : ℝ),
+      gP.inner (z, s) (v, a) (w, b) = h.inner z v w + c * (a * b) := by
+    intro z s v w a b
+    have hA := Diffeomorph.pullbackMetricCross_inner gU P.Phi (z, s) (v, a) (w, b)
+    have hB := liftedMetric_scaleMetric_inner (I₁ := I) c hQ (F.S.base.metric 0)
+      (P.Phi (z, s))
       (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I P.Phi (z, s) (v, a))
-      (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I P.Phi (z, s) (w, c))
-    have hD : metricScalarAt (I := 𝓡 2) P.h q * (P.h.inner z v w + a * c) =
-        (scaleMetric (metricScalarAt (I := 𝓡 2) P.h q) hQ P.h).inner z v w +
-          metricScalarAt (I := 𝓡 2) P.h q * (a * c) := by
-      rw [scaleMetric_inner]
-      ring
+      (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I P.Phi (z, s) (w, b))
+    have hD : c * (P.h.inner z v w + a * b) = h.inner z v w + c * (a * b) := by
+      change c * (P.h.inner z v w + a * b) =
+        (scaleMetric c hQ P.h).inner z v w + c * (a * b)
+      rw [scaleMetric_inner, mul_add]
     exact hA.trans (hB.trans
-      ((congrArg (fun t : ℝ => metricScalarAt (I := 𝓡 2) P.h q * t)
-        (P.product z s v w a c)).trans hD))
-  have hdist : riemannianEDistOf (I := I)
-      (scaleMetric (metricScalarAt (I := 𝓡 2) P.h q) hQ (F.S.base.metric 0))
+      ((congrArg (fun t : ℝ => c * t) (P.product z s v w a b)).trans hD))
+  have hdist : riemannianEDistOf (I := I) g
       (UniversalCover.proj (P.Phi (q, 0)))
       (UniversalCover.proj (P.Phi (y, 0))) ≤ ENNReal.ofReal A := by
-    refine le_trans (riemannianEDistOf_proj_le _ (P.Phi (q, 0)) (P.Phi (y, 0))) ?_
-    rw [← riemannianEDistOf_pullbackMetricCross
-      (UniversalCover.liftedMetric (I := I)
-        (scaleMetric (metricScalarAt (I := 𝓡 2) P.h q) hQ (F.S.base.metric 0)))
-      P.Phi (q, 0) (y, 0)]
-    exact le_trans (riemannianEDistOf_prodMk_le
-      (scaleMetric (metricScalarAt (I := 𝓡 2) P.h q) hQ P.h) _
-      (metricScalarAt (I := 𝓡 2) P.h q) hgP 0 q y) hy
+    calc
+      _ ≤ riemannianEDistOf (I := I) gU (P.Phi (q, 0)) (P.Phi (y, 0)) :=
+        riemannianEDistOf_proj_le g (P.Phi (q, 0)) (P.Phi (y, 0))
+      _ = riemannianEDistOf (I := (𝓡 2).prod 𝓘(ℝ, ℝ)) gP (q, 0) (y, 0) :=
+        (riemannianEDistOf_pullbackMetricCross gU P.Phi (q, 0) (y, 0)).symm
+      _ ≤ riemannianEDistOf (I := 𝓡 2) h q y :=
+        riemannianEDistOf_prodMk_le h gP c hgP 0 q y
+      _ ≤ ENNReal.ofReal A := hy
   calc
-    curvDerivNorm (I := 𝓡 2) m
-        (scaleMetric (metricScalarAt (I := 𝓡 2) P.h q) hQ P.h) y ≤
-        curvDerivNorm (I := (𝓡 2).prod 𝓘(ℝ, ℝ)) m
-          (Diffeomorph.pullbackMetricCross
-            (UniversalCover.liftedMetric (I := I)
-              (scaleMetric (metricScalarAt (I := 𝓡 2) P.h q) hQ (F.S.base.metric 0)))
-            P.Phi) (y, 0) :=
-      curvDerivNorm_le_product_real_of_inner_eq
-        (scaleMetric (metricScalarAt (I := 𝓡 2) P.h q) hQ P.h) _
-        (metricScalarAt (I := 𝓡 2) P.h q) hQ hgP m y 0
-    _ = curvDerivNorm (I := I) m
-        (UniversalCover.liftedMetric (I := I)
-          (scaleMetric (metricScalarAt (I := 𝓡 2) P.h q) hQ (F.S.base.metric 0)))
-        (P.Phi (y, 0)) :=
-      curvDerivNorm_pullbackMetricCross _ P.Phi m (y, 0)
-    _ = curvDerivNorm (I := I) m
-        (scaleMetric (metricScalarAt (I := 𝓡 2) P.h q) hQ (F.S.base.metric 0))
+    curvDerivNorm (I := 𝓡 2) m h y ≤
+        curvDerivNorm (I := (𝓡 2).prod 𝓘(ℝ, ℝ)) m gP (y, 0) :=
+      curvDerivNorm_le_product_real_of_inner_eq h gP c hQ hgP m y 0
+    _ = curvDerivNorm (I := I) m gU (P.Phi (y, 0)) :=
+      curvDerivNorm_pullbackMetricCross gU P.Phi m (y, 0)
+    _ = curvDerivNorm (I := I) m g
         (UniversalCover.proj (P.Phi (y, 0))) :=
-      curvDerivNorm_liftedMetric _ m (P.Phi (y, 0))
+      curvDerivNorm_liftedMetric g m (P.Phi (y, 0))
     _ ≤ shiLocalUniformBound 3 m (K A) (Real.sqrt (K A)) * K A :=
       klim_rescaled_terminal_jet_bound hK hKbound A hA m
-        (UniversalCover.proj (P.Phi (q, 0))) (metricScalarAt (I := 𝓡 2) P.h q) hQ hx _ hdist
+        (UniversalCover.proj (P.Phi (q, 0))) c hQ hx _ hdist
 
 
 theorem terminal_surface_factor_local_jets {kappa : ℝ} (hK : KLim (I := I) kappa F)

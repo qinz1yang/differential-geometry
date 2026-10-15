@@ -245,12 +245,12 @@ theorem exists_foldCore : ∃ F : ℂ → ℂ, ∃ U : Set ℂ, IsOpen U ∧ (0 
   set r := σ.coreRadius with hr
   set δ := σ.coreMargin with hδdef
   set E := σ.preFold with hE
-  have hr0 : 0 < r := by linarith
+  have hr0 : 0 < r := lt_trans hδ hδr
   have hann : ∀ z : ℂ, r - δ < ‖z - c‖ → ‖z - c‖ < r + δ → z ∈ σ.triangle ∧
       (∀ i, 0 < σ.wallSide i z) ∧ z ≠ 0 ∧ z ≠ σ.vertexOne ∧ z ≠ σ.vertexTwo ∧
       z ∈ σ.goodSet := by
     intro z h1 h2
-    obtain ⟨hT, hpos, h0, a1, a2⟩ := σ.mem_of_near (by linarith : ‖z - c‖ < σ.inradius)
+    obtain ⟨hT, hpos, h0, a1, a2⟩ := σ.mem_of_near (lt_trans h2 hrρ)
     exact ⟨hT, hpos, h0, a1, a2, σ.mem_goodSet hT h0 h1.le⟩
   have hE' : ContDiffOn ℝ ∞ E {z | r - δ < ‖z - c‖ ∧ ‖z - c‖ < r + δ} := fun z hz => by
     obtain ⟨-, -, -, a1, a2, hg⟩ := hann z hz.1 hz.2
@@ -269,11 +269,12 @@ theorem exists_foldCore : ∃ F : ℂ → ℂ, ∃ U : Set ℂ, IsOpen U ∧ (0 
       E q ∈ openHalfSeven := by
     intro q hq
     have hq' : ‖q - c‖ = r := by rwa [mem_sphere_iff_norm] at hq
-    obtain ⟨hT, hpos, h0, a1, a2, hg⟩ := hann q (by linarith) (by linarith)
+    obtain ⟨hT, hpos, h0, a1, a2, hg⟩ :=
+      hann q (by linarith only [hq', hδ]) (by linarith only [hq', hδ])
     exact ⟨hq', hT, h0, (σ.good_preFold hg a1 a2).1.continuousAt,
       σ.norm_preFold_lt hT h0, σ.im_preFold_pos hT hpos⟩
   have hgoodOut : ∀ z ∈ σ.coreOut, z ∈ σ.goodSet := fun z hz =>
-    σ.mem_goodSet hz.1 hz.2.1 (by linarith [hz.2.2])
+    σ.mem_goodSet hz.1 hz.2.1 (by linarith only [hδ, hz.2.2])
   have hEcont : ContinuousOn E σ.coreOut := fun z hz =>
     (σ.contDiffAt_preFold (hgoodOut z hz)).continuousAt.continuousWithinAt
   obtain ⟨qmax, hqmax, hmax⟩ := (isCompact_sphere c r).exists_isMaxOn
@@ -282,13 +283,14 @@ theorem exists_foldCore : ∃ F : ℂ → ℂ, ∃ U : Set ℂ, IsOpen U ∧ (0 
   set M := ‖E qmax‖ with hM
   have hM7 : M < 7 / 2 := (hsph qmax hqmax).2.2.2.2.1
   set s := min (σ.inradius / 64) (7 / 2 - M) with hs
-  have hs0 : 0 < s := lt_min (by linarith) (by linarith)
+  have hs0 : 0 < s := lt_min (div_pos hρ (by norm_num)) (sub_pos.2 hM7)
   have hsρ : s ≤ σ.inradius / 64 := min_le_left _ _
   have hsM : s ≤ 7 / 2 - M := min_le_right _ _
-  have hcn0 : 0 < ‖c‖ := by linarith
+  have hcn0 : 0 < ‖c‖ := lt_of_lt_of_le hρ hcn
   set k := s / ‖c‖ with hk
   have hk0 : 0 ≤ k := div_nonneg hs0.le hcn0.le
-  have hk1 : k ≤ 1 := (div_le_one hcn0).2 (by linarith)
+  have hk1 : k ≤ 1 := (div_le_one hcn0).2
+    (le_trans hsρ (by linarith only [hρ, hcn]))
   have hkc : k * ‖c‖ = s := by rw [hk, div_mul_cancel₀ _ hcn0.ne']
   set zt : ℂ := 0 + (k : ℂ) * (c - 0) with hzt
   have hztT : zt ∈ σ.triangle := σ.lineMap_mem σ.zero_mem_triangle σ.incenter_mem hk0 hk1
@@ -298,28 +300,29 @@ theorem exists_foldCore : ∃ F : ℂ → ℂ, ∃ U : Set ℂ, IsOpen U ∧ (0 
   have hzt0 : zt ≠ 0 := by
     intro h
     rw [h, norm_zero] at hztn
-    linarith
+    linarith only [hztn, hs0]
   have hztc : r < ‖zt - c‖ := by
     have e : zt - c = ((k - 1 : ℝ) : ℂ) * c := by
       rw [hzt]
       push_cast
       ring
-    rw [e, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonpos (by linarith)]
+    rw [e, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonpos (sub_nonpos.2 hk1)]
     have hrv : r = σ.inradius - σ.inradius / 32 := rfl
-    nlinarith
+    nlinarith only [hcn, hsρ, hkc, hrv, hρ]
   have hρ1 := σ.inradius_lt_half
-  have hs1 : s ≤ 1 := by linarith
+  have hs1 : s ≤ 1 := by linarith only [hsρ, hρ1]
   have hpow : s ^ σ.p₃ ≤ s := pow_le_of_le_one hs0.le hs1 (by have := σ.two_le_p₃; omega)
   have hEzt : E zt = compactOuterGerm σ.p₃ zt :=
-    σ.preFold_eq_outer ⟨by rw [hztn]; exact hs0, by rw [hztn]; unfold outerGermRadius; linarith⟩
+    σ.preFold_eq_outer ⟨by rw [hztn]; exact hs0,
+      by rw [hztn]; unfold outerGermRadius; linarith only [hsρ, hρ]⟩
   have hnE : M < ‖E zt‖ := by
-    rw [hEzt, norm_compactOuterGerm hzt0 (by rw [hztn]; linarith), hztn]
-    linarith
+    rw [hEzt, norm_compactOuterGerm hzt0 (by rw [hztn]; linarith only [hpow, hs1]), hztn]
+    linarith only [hpow, hsM, hs0]
   set u₀ := E zt with hu₀
   have hu0 : u₀ ≠ 0 := by
     intro h
     rw [h, norm_zero] at hnE
-    linarith [norm_nonneg (E qmax)]
+    linarith only [hnE, norm_nonneg (E qmax)]
   set S := E '' σ.coreOut ∪ (fun t : ℝ => (t : ℂ) * u₀) '' Ici 1 with hSdef
   have hztout : zt ∈ σ.coreOut := ⟨hztT, hzt0, hztc⟩
   have hSc : IsPreconnected S :=
@@ -338,21 +341,25 @@ theorem exists_foldCore : ∃ F : ℂ → ℂ, ∃ U : Set ℂ, IsOpen U ∧ (0 
     · have h1 := norm_ray_ge hv
       have h2 : ‖E q‖ ≤ M := hmax hq
       rw [hqv] at h2
-      linarith
+      linarith only [h1, h2, hnE]
   set z₀ : ℂ := c + ((r + δ / 2 : ℝ) : ℂ) with hz₀
   have hz₀n : ‖z₀ - c‖ = r + δ / 2 := by
-    rw [hz₀, add_sub_cancel_left, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by linarith)]
+    rw [hz₀, add_sub_cancel_left, Complex.norm_real, Real.norm_eq_abs,
+      abs_of_pos (by linarith only [hr0, hδ])]
   have hout : ∃ z₀, r < ‖z₀ - c‖ ∧ ‖z₀ - c‖ < r + δ ∧ ∃ S : Set ℂ, IsPreconnected S ∧
       E z₀ ∈ S ∧ Disjoint S (E '' sphere c r) ∧ ¬ Bornology.IsBounded S := by
-    obtain ⟨hT, -, h0, -⟩ := hann z₀ (by rw [hz₀n]; linarith) (by rw [hz₀n]; linarith)
-    exact ⟨z₀, by rw [hz₀n]; linarith, by rw [hz₀n]; linarith, S, hSc,
-      Or.inl ⟨z₀, ⟨hT, h0, by rw [hz₀n]; linarith⟩, rfl⟩, hSd, hSb⟩
+    obtain ⟨hT, -, h0, -⟩ := hann z₀
+      (by rw [hz₀n]; linarith only [hδ]) (by rw [hz₀n]; linarith only [hδ])
+    exact ⟨z₀, by rw [hz₀n]; linarith only [hδ],
+      by rw [hz₀n]; linarith only [hδ], S, hSc,
+      Or.inl ⟨z₀, ⟨hT, h0, by rw [hz₀n]; linarith only [hδ]⟩, rfl⟩, hSd, hSb⟩
   obtain ⟨Q, hQs, hQi, hQd, ⟨V, hVo, hsV, hQV⟩, hQc⟩ :=
     exists_core_replacement hδ hδr hE' hdet hinj hout
   have hQE : Q =ᶠ[𝓝 qmax] E := Filter.eventually_of_mem (hVo.mem_nhds (hsV hqmax)) hQV
   have hQpos : ∀ u, 0 < (fderiv ℝ Q u).det := by
     have hq := (hsph qmax hqmax).1
-    obtain ⟨-, -, -, a1, a2, hg⟩ := hann qmax (by linarith) (by linarith)
+    obtain ⟨-, -, -, a1, a2, hg⟩ :=
+      hann qmax (by linarith only [hq, hδ]) (by linarith only [hq, hδ])
     refine det_pos_of_ne_zero hQs hQd (u₀ := qmax) ?_
     rw [hQE.fderiv_eq]
     exact (σ.good_preFold hg a1 a2).2
@@ -399,7 +406,7 @@ theorem exists_foldCore : ∃ F : ℂ → ℂ, ∃ U : Set ℂ, IsOpen U ∧ (0 
     rcases lt_trichotomy ‖z - c‖ r with h | h | h
     · exact Or.inl (Or.inr (by rwa [mem_ball, dist_eq_norm]))
     · exact Or.inl (Or.inl (hsV (by rwa [mem_sphere_iff_norm])))
-    · exact Or.inr ⟨h, σ.mem_goodSet hzT hz0 (by linarith)⟩
+    · exact Or.inr ⟨h, σ.mem_goodSet hzT hz0 (by linarith only [h, hδ])⟩
   · intro z h0 hg h
     exact ⟨Or.inr ⟨h, hg⟩, h0⟩
   · intro z hz
@@ -425,7 +432,7 @@ theorem exists_foldCore : ∃ F : ℂ → ℂ, ∃ U : Set ℂ, IsOpen U ∧ (0 
         rw [hFa, hFQ b (Or.inl hbV)] at hab
         have := hQi hab
         rw [this] at hna
-        linarith
+        linarith only [hna, heq]
     intro z hz z' hz' heq
     by_cases h1 : ‖z - c‖ < r <;> by_cases h2 : ‖z' - c‖ < r
     · rw [hFQ z (Or.inr h1), hFQ z' (Or.inr h2)] at heq

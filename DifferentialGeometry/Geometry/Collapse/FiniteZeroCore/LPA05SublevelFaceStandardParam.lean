@@ -454,6 +454,16 @@ variable {M : Type} [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold I3 ∞ 
   {Nc : Type} [TopologicalSpace Nc] [ChartedSpace E3 Nc]
   {A : Set M}
 
+private theorem embedding_lift_properties_ZSP35 {S X Y : Type*}
+    [TopologicalSpace S] [TopologicalSpace X] [TopologicalSpace Y]
+    {f : X → Y} (hf : IsEmbedding f) {c : S → Y} (hc : Continuous c)
+    (hcr : ∀ x, c x ∈ range f) :
+    let g : S → X := fun x => hf.toHomeomorph.symm ⟨c x, hcr x⟩
+    f ∘ g = c ∧ Continuous g := by
+  refine ⟨?_, hf.toHomeomorph.symm.continuous.comp (hc.subtype_mk hcr)⟩
+  funext x
+  exact congrArg Subtype.val (hf.toHomeomorph.apply_symm_apply ⟨c x, hcr x⟩)
+
 /-- **`ℝP³ ∖ int D³`, standard smooth parametrization of the boundary** (review 70 §4, projective
 branch). The contract's `f` is a smooth EMBEDDING with exact image, not a packaged diffeomorphism:
 the boundary sphere `S² → ℝP³` of the ball chart lies in `range f`, and it lifts through `f` to a
@@ -498,12 +508,8 @@ theorem ProjectiveSoulCoreSublevel.frontier_standard_param_ZSP35 (hA : IsClosed 
     linarith
   let g : Metric.sphere (0 : E3) 1 → {y : Nc // ‖(D.symm y).2‖ ≤ T₀} := fun x =>
     hf.isEmbedding.toHomeomorph.symm ⟨c x, hcr x⟩
-  have hfg : f ∘ g = c := by
-    funext x
-    have := congrArg Subtype.val (hf.isEmbedding.toHomeomorph.apply_symm_apply ⟨c x, hcr x⟩)
-    exact this
-  have hgc : Continuous g :=
-    hf.isEmbedding.toHomeomorph.symm.continuous.comp (hc.continuous.subtype_mk hcr)
+  obtain ⟨hfg, hgc⟩ : f ∘ g = c ∧ Continuous g :=
+    embedding_lift_properties_ZSP35 hf.isEmbedding hc.continuous hcr
   have hg : ContMDiff (𝓡 2) (morseModelWithCornersHalfSpace 2) ∞ g :=
     (ContMDiff.iff_comp_isImmersion hf.isImmersion).mpr ⟨hgc, hfg ▸ hc⟩
   have hginj : Injective g := fun x y hxy => by
@@ -512,7 +518,7 @@ theorem ProjectiveSoulCoreSublevel.frontier_standard_param_ZSP35 (hA : IsClosed 
     rw [hfg] at h1
     exact Subtype.ext (cb.chart.toOpenPartialHomeomorph.injOn (hsph x.2) (hsph y.2) h1)
   have hdg : ∀ x, Injective (mfderiv (𝓡 2) (morseModelWithCornersHalfSpace 2) g x) := fun x =>
-    mfderiv_injective_of_comp_ZSP35 (hg.mdifferentiableAt (by simp))
+    mfderiv_injective_of_comp_ZSP35 (f := g) (g := f) (x := x) (hg.mdifferentiableAt (by simp))
       (hf.contMDiff.mdifferentiableAt (by simp)) (by rw [hfg]; exact hdc x)
   let j : Metric.sphere (0 : E3) 1 → Nc := fun x => (g x).val
   have hval := discCore_inclusion_contMDiff D hd T₀ hT₀

@@ -422,11 +422,9 @@ theorem slice_step_deficit_O7 {F : GC.Interface.RawSurgery P g} {δ : ℝ → �
     · have h1 : j.succ ≤ i.castSucc := by
         rw [Fin.le_def]; rw [Fin.lt_def] at h; simp only [Fin.val_succ, Fin.val_castSucc] at h ⊢
         omega
-      have := H.time_strictMono.monotone h1
-      linarith [ht.1]
+      exact (not_lt_of_ge (H.time_strictMono.monotone h1)) ht.1
     · rw [h] at ht; exact lt_irrefl _ ht.2
-    · have := H.time_strictMono h
-      linarith [ht.2]
+    · exact (not_lt_of_ge (H.time_strictMono h).le) ht.2
   have hdefEv : ∀ i : Fin H.eventCount, ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ),
       s1.time < t → d ≤ metricDeficit_O7 ((H.event i).incoming.flow.base.metric t) c t := by
     intro i t ht hT0t
@@ -442,23 +440,20 @@ theorem slice_step_deficit_O7 {F : GC.Interface.RawSurgery P g} {δ : ℝ → �
       by_contra hlt'
       have h1 : i.castSucc < k := by simpa using hlt'
       have h2 : i.succ ≤ k := Fin.castSucc_lt_iff_succ_le.mp h1
-      have := H.time_strictMono.monotone h2
-      linarith [ht.2, hk]
+      exact (not_le_of_gt ht.2) ((H.time_strictMono.monotone h2).trans hk)
     change d ≤ metricDeficit_O7 (H.stageMetric (H.activeStage ⟨t, ht0.le, htB⟩) t) c t at h1
-    generalize hj : H.activeStage ⟨t, ht0.le, htB⟩ = j at h1
-    rw [hj] at hact
-    subst hact
-    rw [stageMetric_castSucc_S10] at h1
-    exact h1
+    have h2 : d ≤ metricDeficit_O7 (H.stageMetric i.castSucc t) c t :=
+      h1.trans_eq (congrArg (fun j => metricDeficit_O7 (H.stageMetric j t) c t) hact)
+    rw [stageMetric_castSucc_S10] at h2
+    exact h2
   have hdefFin : ∀ t ∈ Ioo (H.time (Fin.last H.eventCount)) H.horizon, s1.time < t →
       d ≤ metricDeficit_O7 ((H.finalSlab hlt).flow.base.metric t) c t := by
     intro t ht hT0t
     have htB : t ≤ H.horizon := ht.2.le
     have ht0 : 0 < t := hpos t hT0t
     have hgap : ∀ j : Fin H.eventCount, H.time j.succ ≠ t := by
-      intro j hj
-      have := H.time_strictMono.monotone (Fin.le_last j.succ)
-      linarith [ht.1]
+      intro j
+      exact ne_of_lt ((H.time_strictMono.monotone (Fin.le_last j.succ)).trans_lt ht.1)
     have hne := not_mem_eventTimes_of_between_O7 F.observation s2.time s2.positive.le ht0 htB hgap
     have h1 := hdef t ⟨hT0t, ht.2⟩ hne
     rw [metricDeficit_postMetric_eq_O7 F.observation s2.time s2.positive.le t ht0 htB c] at h1
@@ -466,11 +461,10 @@ theorem slice_step_deficit_O7 {F : GC.Interface.RawSurgery P g} {δ : ℝ → �
       apply le_antisymm (Fin.le_last _)
       exact H.le_activeStage _ _ ht.1.le
     change d ≤ metricDeficit_O7 (H.stageMetric (H.activeStage ⟨t, ht0.le, htB⟩) t) c t at h1
-    generalize hj : H.activeStage ⟨t, ht0.le, htB⟩ = j at h1
-    rw [hj] at hact
-    subst hact
-    rw [ObservedHistory.stageMetric_last_of_lt (H := H) (h := hlt) t] at h1
-    exact h1
+    have h2 : d ≤ metricDeficit_O7 (H.stageMetric (Fin.last H.eventCount) t) c t :=
+      h1.trans_eq (congrArg (fun j => metricDeficit_O7 (H.stageMetric j t) c t) hact)
+    rw [ObservedHistory.stageMetric_last_of_lt (H := H) (h := hlt) t] at h2
+    exact h2
   have hBt : ∀ n (i : Fin (F.tower.history n).eventCount),
       ∃ K : Set ((F.tower.history n).toHistory.event i).incoming.terminalRegularOpen, IsCompact K ∧
         riemannianVolumeMeasure ThreeModel ((F.tower.history n).toHistory.stage i.succ).Carrier

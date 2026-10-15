@@ -41,18 +41,27 @@ theorem exists_orderedNeckChain_diagonal_tube
   refine ⟨nk, hcenter, hsource, hmap, ?_⟩
   have himage : nk.map '' (univ ×ˢ Icc (0 : ℝ) (R - L)) =
       d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L R)) := by
-    ext y
+    apply Set.ext
+    intro y
     constructor
     · rintro ⟨⟨z, s⟩, ⟨_, hs⟩, rfl⟩
       exact ⟨cylinderDiagonalQuotientMap (z, s + L),
-        ⟨(z, s + L), ⟨mem_univ _, by constructor <;> linarith [hs.1, hs.2]⟩, rfl⟩,
+        ⟨(z, s + L), ⟨mem_univ _, le_add_of_nonneg_left hs.1,
+          le_sub_iff_add_le.mp hs.2⟩, rfl⟩,
         (hmap (z, s)).symm⟩
     · rintro ⟨x, ⟨⟨z, s⟩, ⟨_, hs⟩, rfl⟩, rfl⟩
-      refine ⟨(z, s - L), ⟨mem_univ _, by constructor <;> linarith [hs.1, hs.2]⟩, ?_⟩
-      rw [hmap, sub_add_cancel]
-  rw [← himage]
-  exact ⟨OrderedNeckChain.singleInterval nk (sub_pos.mpr hLR)
-    (neg_neg_of_pos (inv_pos.mpr heps)) hwidth, rfl, fun _ => ⟨rfl, rfl, rfl, rfl⟩⟩
+      refine ⟨(z, s - L), ⟨mem_univ _, sub_nonneg.mpr hs.1,
+        sub_le_sub_right hs.2 L⟩, ?_⟩
+      exact (hmap (z, s - L)).trans
+        (congrArg (fun t : ℝ => d (cylinderDiagonalQuotientMap (z, t)))
+          (sub_add_cancel s L))
+  exact Eq.ndrec
+    (motive := fun U : Set M =>
+      ∃ chain : OrderedNeckChain S eps 0 U,
+        chain.count = 1 ∧ ∀ i, chain.centers i = d (cylinderDiagonalQuotientMap (p, L)) ∧
+          (chain.necks i).map = nk.map ∧ chain.lo i = 0 ∧ chain.hi i = R - L)
+    ⟨OrderedNeckChain.singleInterval nk (sub_pos.mpr hLR)
+      (neg_neg_of_pos (inv_pos.mpr heps)) hwidth, rfl, fun _ => ⟨rfl, rfl, rfl, rfl⟩⟩ himage
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 

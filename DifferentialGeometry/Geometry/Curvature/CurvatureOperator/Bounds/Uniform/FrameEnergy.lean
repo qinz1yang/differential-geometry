@@ -244,6 +244,104 @@ theorem exists_uniform_riemannOp_tensorCovS_dualFrameEnergy_const
   refine mul_le_mul_of_nonneg_right ?_ hK_nonneg
   exact pow_le_pow_left₀ (Nat.cast_nonneg n) (by exact_mod_cast hn_le_d) (t + 2)
 
+omit [SigmaCompactSpace M] [CompactSpace M] [I.Boundaryless] in
+private lemma riemannOp_tensorCovS_frameEnergy_le
+    (g : SmoothRiemannianMetric I M) (t : ℕ) (x : M)
+    {n : ℕ} (e : Fin n → TangentSpace I x)
+    (horth : ∀ i j : Fin n, g.inner x (e i) (e j) = if i = j then (1 : ℝ) else 0)
+    (hrepr : ∀ S : TensorRSSpace 0 t I x,
+      riemannianFiberNormSq (I := I) (M := M) g 0 t x S =
+        ∑ K : Fin 0 → Fin n, ∑ J : Fin t → Fin n,
+          fiberNormSqSummand (I := I) (M := M) g x 0 t S n e K J)
+    (T : TensorRSSpace 0 t I x) :
+    (∑ i : Fin n, ∑ j : Fin n,
+        riemannianFiberNormSq (I := I) (M := M) g 0 t x
+          (riemannOp (tensorCov (I := I) g 0 t) x (e i) (e j) T)) ≤
+      (∑ i : Fin n, ∑ j : Fin n, ∑ J : Fin t → Fin n,
+          riemannianFiberNormSq (I := I) (M := M) g 0 t x
+            (riemannOp (tensorCov (I := I) g 0 t) x (e i) (e j)
+              (dualTensorFrameS (I := I) (M := M) g x t e J))) *
+        riemannianFiberNormSq (I := I) (M := M) g 0 t x T := by
+  classical
+  cases t with
+  | zero =>
+      let N : TensorRSSpace 0 0 I x → ℝ :=
+        riemannianFiberNormSq (I := I) (M := M) g 0 0 x
+      let L : Fin n → Fin n → TensorRSSpace 0 0 I x → TensorRSSpace 0 0 I x :=
+        fun i j S => riemannOp (tensorCov (I := I) g 0 0) x (e i) (e j) S
+      let Cx : ℝ := ∑ i : Fin n, ∑ j : Fin n, ∑ J : Fin 0 → Fin n,
+        N (L i j (dualTensorFrameS (I := I) (M := M) g x 0 e J))
+      let J₀ : Fin 0 → Fin n := fun k => k.elim0
+      have hsum : ∀ f : (Fin 0 → Fin n) → ℝ, (∑ J, f J) = f J₀ := by
+        intro f
+        exact Finset.sum_eq_single J₀
+          (fun J _ hJ => absurd (Subsingleton.elim J J₀) hJ)
+          (fun h => absurd (Finset.mem_univ J₀) h)
+      let φ : TensorRSSpace 0 0 I x → ℝ :=
+        fun S => fiberNormSqComponent (I := I) (M := M) g x 0 0 S n e J₀ J₀
+      have hN : ∀ S : TensorRSSpace 0 0 I x, N S = φ S ^ 2 := by
+        intro S
+        change riemannianFiberNormSq (I := I) (M := M) g 0 0 x S = _
+        rw [hrepr S, hsum, hsum, fiberNormSqSummand_eq_component_sq]
+      let D := dualTensorFrameS (I := I) (M := M) g x 0 e J₀
+      have hφ_unit : φ D = 1 := by
+        change fiberNormSqComponent (I := I) (M := M) g x 0 0 D n e J₀ J₀ = 1
+        rw [fiberNormSqComponent_dualTensorFrameS (I := I) (M := M) g x 0 e horth J₀ J₀ J₀]
+        simp
+      have hφ_smul : ∀ (a : ℝ) (S : TensorRSSpace 0 0 I x), φ (a • S) = a * φ S := by
+        intro a S
+        exact fiberNormSqComponent_smul (I := I) (M := M) g x 0 0 a S n e J₀ J₀
+      have hφ_add : ∀ S S' : TensorRSSpace 0 0 I x, φ (S + S') = φ S + φ S' := by
+        intro S S'
+        exact fiberNormSqComponent_add (I := I) (M := M) g x 0 0 S S' n e J₀ J₀
+      let φL : TensorRSSpace 0 0 I x →ₗ[ℝ] ℝ :=
+        { toFun := φ
+          map_add' := hφ_add
+          map_smul' := by
+            intro a S
+            change φ (a • S) = a * φ S
+            exact hφ_smul a S }
+      have hdim : Module.finrank ℝ (TensorRSSpace 0 0 I x) = Module.finrank ℝ ℝ := by
+        rw [finrank_tensorRSSpace_zero_eq (I := I) (M := M) 0 x,
+          pow_zero, Module.finrank_self]
+      have hφL_surj : Function.Surjective φL := by
+        intro a
+        refine ⟨a • D, ?_⟩
+        change φ (a • D) = a
+        rw [hφ_smul, hφ_unit, mul_one]
+      have hφL_inj : Function.Injective φL :=
+        (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (f := φL) hdim).mpr hφL_surj
+      have hT : T = φ T • D := by
+        apply hφL_inj
+        change φ T = φ (φ T • D)
+        rw [hφ_smul, hφ_unit, mul_one]
+      have hN_smul : ∀ (a : ℝ) (S : TensorRSSpace 0 0 I x), N (a • S) = a ^ 2 * N S := by
+        intro a S
+        rw [hN, hφ_smul, mul_pow, hN]
+      have henergy0_le_C : (∑ i : Fin n, ∑ j : Fin n, N (L i j D)) ≤ Cx := by
+        apply le_of_eq
+        exact Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ =>
+          (hsum (fun J => N (L i j
+            (dualTensorFrameS (I := I) (M := M) g x 0 e J)))).symm))
+      calc
+        (∑ i : Fin n, ∑ j : Fin n, N (L i j T)) =
+            ∑ i : Fin n, ∑ j : Fin n, φ T ^ 2 * N (L i j D) := by
+              refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
+              have hLT : L i j T = φ T • L i j D :=
+                (congrArg (L i j) hT).trans
+                  ((riemannOp (tensorCov (I := I) g 0 0) x (e i) (e j)).map_smul (φ T) D)
+              rw [hLT, hN_smul]
+        _ = φ T ^ 2 * (∑ i : Fin n, ∑ j : Fin n, N (L i j D)) := by
+              simp only [Finset.mul_sum]
+        _ ≤ φ T ^ 2 * Cx := mul_le_mul_of_nonneg_left henergy0_le_C (sq_nonneg _)
+        _ = Cx * N T := by rw [hN, mul_comm]
+  | succ t =>
+      obtain ⟨bse, hbse⟩ :=
+        orthonormal_riemannianFiberNormSq_exists_basis (I := I) (M := M)
+          g (t + 1) x (Nat.succ_pos t) e horth hrepr
+      exact sum_riemannianFiberNormSq_riemannOpS_le_Cx
+        (I := I) (M := M) g x (t + 1) e bse hbse horth hrepr T
+
 omit [SigmaCompactSpace M] in
 theorem exists_continuous_riemannOp_tensorCovS_frameEnergy_bound
     (g : SmoothRiemannianMetric I M) (t : ℕ) :
@@ -272,99 +370,9 @@ theorem exists_continuous_riemannOp_tensorCovS_frameEnergy_bound
     hC_bound x e horth
   have hriemannianFiberNormSq_nonneg : 0 ≤ riemannianFiberNormSq (I := I) (M := M) g 0 t x T :=
     riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 t x T
-  rcases Nat.eq_zero_or_pos t with ht0 | htpos
-  · subst ht0
-    set J₀ : Fin 0 → Fin n := fun k => k.elim0 with hJ₀
-    set φ : TensorRSSpace 0 0 I x → ℝ :=
-      fun S => fiberNormSqComponent (I := I) (M := M) g x 0 0 S n e J₀ J₀ with hφ_def
-    have hriemannianFiberNormSq_sq : ∀ S : TensorRSSpace 0 0 I x,
-        riemannianFiberNormSq (I := I) (M := M) g 0 0 x S = φ S ^ 2 := by
-      intro S
-      rw [hrepr S]
-      rw [Finset.sum_eq_single J₀ (fun K _ hK => absurd (Subsingleton.elim K J₀) hK)
-        (fun h => absurd (Finset.mem_univ J₀) h)]
-      rw [Finset.sum_eq_single J₀ (fun J _ hJ => absurd (Subsingleton.elim J J₀) hJ)
-        (fun h => absurd (Finset.mem_univ J₀) h)]
-      simp only [hφ_def]
-      rw [fiberNormSqSummand_eq_component_sq]
-    have hφ_unit : φ (dualTensorFrameS (I := I) (M := M) g x 0 e J₀) = 1 := by
-      simp only [hφ_def]
-      rw [fiberNormSqComponent_dualTensorFrameS (I := I) (M := M) g x 0 e horth J₀ J₀ J₀]
-      simp
-    have hφ_smul : ∀ (a : ℝ) (S : TensorRSSpace 0 0 I x), φ (a • S) = a * φ S := by
-      intro a S; simp only [hφ_def]; rw [fiberNormSqComponent_smul]
-    have hφ_inj : ∀ S : TensorRSSpace 0 0 I x, φ S = 0 → S = 0 := by
-      intro S hS
-      have hriemannianFiberNormSq0 : riemannianFiberNormSq (I := I) (M := M) g 0 0 x S = 0 := by
-        rw [hriemannianFiberNormSq_sq S, hS]; ring
-      have hpd := riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g 0 0 x S
-      rw [hriemannianFiberNormSq0] at hpd
-      have hSm0 : TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M)
-          (r := 0) (s := 0) (x := x) S = 0 :=
-        (DifferentialGeometry.TensorMetric.tensorInnerPointwise_eq_zero_iff (I := I)
-          (M := M) g 0 0 x _).mp hpd.symm
-      have : TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M)
-          (r := 0) (s := 0) (x := x) S =
-        TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M)
-          (r := 0) (s := 0) (x := x) (0 : TensorRSSpace 0 0 I x) := by
-        rw [hSm0]; exact (map_zero _).symm
-      exact TensorRSSpace.toModel_injective (𝕜 := ℝ) (E := E) (I := I) (M := M) this
-    set D := dualTensorFrameS (I := I) (M := M) g x 0 e J₀ with hD_def
-    have hT_eq : T = φ T • D := by
-      have hdiff : φ (T - φ T • D) = 0 := by
-        simp only [hφ_def]
-        rw [show (T - φ T • D : TensorRSSpace 0 0 I x) = T + (-(φ T)) • D from by
-          rw [neg_smul]; abel]
-        rw [fiberNormSqComponent_add, fiberNormSqComponent_smul]
-        have hφD : fiberNormSqComponent (I := I) (M := M) g x 0 0 D n e J₀ J₀ = 1 := hφ_unit
-        rw [hφD]; ring
-      have hTD : T - φ T • D = 0 := hφ_inj _ hdiff
-      exact sub_eq_zero.mp hTD
-    have hLHS_eq :
-        (∑ i : Fin n, ∑ j : Fin n,
-            riemannianFiberNormSq (I := I) (M := M) g 0 0 x
-              (riemannOp (tensorCov (I := I) g 0 0) x (e i) (e j) T)) =
-          φ T ^ 2 *
-            ∑ i : Fin n, ∑ j : Fin n,
-              riemannianFiberNormSq (I := I) (M := M) g 0 0 x
-                (riemannOp (tensorCov (I := I) g 0 0) x (e i) (e j) D) := by
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl (fun i _ => ?_)
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl (fun j _ => ?_)
-      conv_lhs => rw [hT_eq, (riemannOp (tensorCov (I := I) g 0 0) x (e i) (e j)).map_smul (φ T) D]
-      rw [hriemannianFiberNormSq_sq, hriemannianFiberNormSq_sq]
-      have : φ (φ T • riemannOp (tensorCov (I := I) g 0 0) x (e i) (e j) D) =
-          φ T * φ (riemannOp (tensorCov (I := I) g 0 0) x (e i) (e j) D) := hφ_smul _ _
-      rw [this]; ring
-    rw [hLHS_eq, hriemannianFiberNormSq_sq T]
-    rw [show (fun _ : M => C) x = C from rfl]
-    have hsq_nonneg : (0 : ℝ) ≤ φ T ^ 2 := sq_nonneg _
-    have henergy0_le_C :
-        (∑ i : Fin n, ∑ j : Fin n,
-            riemannianFiberNormSq (I := I) (M := M) g 0 0 x
-              (riemannOp (tensorCov (I := I) g 0 0) x (e i) (e j) D)) ≤ C := by
-      refine le_trans (le_of_eq ?_) hCx_le_C
-      refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
-      rw [Finset.sum_eq_single J₀ (fun J _ hJ => absurd (Subsingleton.elim J J₀) hJ)
-        (fun h => absurd (Finset.mem_univ J₀) h)]
-    rw [mul_comm C (φ T ^ 2)]
-    exact mul_le_mul_of_nonneg_left henergy0_le_C hsq_nonneg
-  · obtain ⟨bse, hbse⟩ :=
-      orthonormal_riemannianFiberNormSq_exists_basis (I := I) (M := M) g t x htpos e horth hrepr
-    calc
-      (∑ i : Fin n, ∑ j : Fin n,
-          riemannianFiberNormSq (I := I) (M := M) g 0 t x
-            (riemannOp (tensorCov (I := I) g 0 t) x (e i) (e j) T))
-          ≤ (∑ i : Fin n, ∑ j : Fin n, ∑ J : Fin t → Fin n,
-              riemannianFiberNormSq (I := I) (M := M) g 0 t x
-                (riemannOp (tensorCov (I := I) g 0 t) x (e i) (e j)
-                  (dualTensorFrameS (I := I) (M := M) g x t e J))) *
-            riemannianFiberNormSq (I := I) (M := M) g 0 t x T :=
-            sum_riemannianFiberNormSq_riemannOpS_le_Cx
-              (I := I) (M := M) g x t e bse hbse horth hrepr T
-      _ ≤ C * riemannianFiberNormSq (I := I) (M := M) g 0 t x T :=
-            mul_le_mul_of_nonneg_right hCx_le_C hriemannianFiberNormSq_nonneg
+  exact le_trans
+    (riemannOp_tensorCovS_frameEnergy_le (I := I) (M := M) g t x e horth hrepr T)
+    (mul_le_mul_of_nonneg_right hCx_le_C hriemannianFiberNormSq_nonneg)
 
 end Elliptic
 end Analysis

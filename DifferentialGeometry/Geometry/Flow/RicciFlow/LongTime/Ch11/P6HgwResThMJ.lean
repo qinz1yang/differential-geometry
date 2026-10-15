@@ -230,10 +230,11 @@ theorem hgwResJ8H_of_J8H8_Th_MJ {P : OrientedThreeStage.{u}} {g : P.Metric}
     HgwResJ8H_V11_CH2 F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ := by
   have hE4 := drvResE4_DT_Cg_of_Th_MJ hη hη' hC1 hC1 hCt hC2 hanti hder hrcs hδq hfine ha₀ hHI0 hT
     (h.2 records hfine ha₀ hHI0 hT₀δ)
+  have hE3 := drvResE3_DT_Cg_HFT_of_E4_V11 hE4
   exact ⟨h.1, hDrvJ_of_drvRes3_DT_Cg_HFT (Cg := 8) (by norm_num) hε hεX hεN hεle hC2 hanti hder
-      hfresh records hfine ha₀ hHI0 hT₀δ (drvResE3_DT_Cg_HFT_of_E4_V11 hE4),
+      hfresh records hfine ha₀ hHI0 hT₀δ hE3,
     hDext_of_drvRes3_DT_Cg_HFT (Cg := 8) (by norm_num) hε hεX hεN hεle hC2 hanti hder
-      hfresh records hfine ha₀ hHI0 hT₀δ (drvResE3_DT_Cg_HFT_of_E4_V11 hE4)⟩
+      hfresh records hfine ha₀ hHI0 hT₀δ hE3⟩
 
 end ObservedHistory
 

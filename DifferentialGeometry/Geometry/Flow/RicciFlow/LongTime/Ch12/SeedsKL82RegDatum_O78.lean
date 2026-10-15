@@ -24,6 +24,44 @@ namespace GC.LongTime.Ch12
 
 universe u
 
+private theorem kl82_datum_margin_R_O78 (N r0 Q ds Aa T : ℝ)
+    (hr0 : 0 < r0) (hQ : 0 < Q) (hAa : 0 < Aa) (hT : 0 < T)
+    (hds7 : ds < 7 * r0 / 16) (hNA : 8192 * (Aa + 16 * T + 1) ^ 2 < N)
+    (hs2 : N * (r0 ^ 2)⁻¹ * (r0 / 16) ^ 2 / 2 < Q * (7 * r0 / 16 - ds) ^ 2) :
+    ds + (Aa + 16 * T + 1) / Real.sqrt Q < ds + (7 * r0 / 16 - ds) / 4 := by
+  have hℓ : 0 < 7 * r0 / 16 - ds := sub_pos.mpr hds7
+  have he : N * (r0 ^ 2)⁻¹ * (r0 / 16) ^ 2 / 2 = N / 512 := by
+    field_simp; ring
+  rw [he] at hs2
+  have hsq : (4 * (Aa + 16 * T + 1)) ^ 2 < (Real.sqrt Q * (7 * r0 / 16 - ds)) ^ 2 := by
+    have he2 : (Real.sqrt Q * (7 * r0 / 16 - ds)) ^ 2 = Q * (7 * r0 / 16 - ds) ^ 2 := by
+      rw [mul_pow, Real.sq_sqrt hQ.le]
+    rw [he2]; nlinarith only [hNA, hs2]
+  have hlt := lt_of_pow_lt_pow_left₀ 2 (by positivity) hsq
+  have hsQ : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
+  have : (Aa + 16 * T + 1) / Real.sqrt Q < (7 * r0 / 16 - ds) / 4 := by
+    rw [div_lt_div_iff₀ hsQ (by norm_num)]; linarith only [hlt]
+  simpa only [add_comm] using (add_lt_add_left this ds)
+
+private theorem kl82_datum_scaled_radius_R_O78 (N r0 Q D : ℝ)
+    (hr0 : 0 < r0) (hQ : 0 < Q) (hD : 0 < D)
+    (hND : 1024 * D ^ 2 ≤ N) (hNQ : N ≤ Q * r0 ^ 2) :
+    D / Real.sqrt Q ≤ r0 / 32 := by
+  have hsQ : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
+  rw [div_le_iff₀ hsQ]
+  have he : (r0 / 32 * Real.sqrt Q * 32) ^ 2 = Q * r0 ^ 2 := by
+    rw [show r0 / 32 * Real.sqrt Q * 32 = r0 * Real.sqrt Q by ring, mul_pow,
+      Real.sq_sqrt hQ.le]
+    ring
+  have h1 : (32 * D) ^ 2 ≤ (r0 / 32 * Real.sqrt Q * 32) ^ 2 := by
+    rw [he, show (32 * D) ^ 2 = 1024 * D ^ 2 by ring]
+    linarith only [hND, hNQ]
+  have h2 := Real.sqrt_le_sqrt h1
+  rw [Real.sqrt_sq (by linarith only [hD] : (0 : ℝ) ≤ 32 * D),
+    Real.sqrt_sq (mul_nonneg (mul_nonneg (by linarith only [hr0]) (Real.sqrt_nonneg Q))
+      (by norm_num) : (0 : ℝ) ≤ r0 / 32 * Real.sqrt Q * 32)] at h2
+  linarith only [h2]
+
 /-- **G3a-3.** Regional blow-up datum of one claim-(C) counterexample with constants `N`
 (`kl82_blowup_datum_O36` with the Reg-input; `Rmax := max K 1` from (Reg-fin K)). -/
 theorem kl82_blowup_datum_R_O78 (N : ℝ) (hN : 1 ≤ N) :
@@ -202,29 +240,18 @@ theorem kl82_blowup_datum_R_O78 (N : ℝ) (hN : 1 ≤ N) :
     have has0 : (a' : ℝ) < (x.1 : ℝ) - T / Q := by linarith only [hTQ, hNQ2, hgap]
     have hasa : (a : ℝ) ≤ (x.1 : ℝ) - T / Q := by linarith only [ha'a, has0]
     let as : Icc (0 : ℝ) H.horizon := ⟨(x.1 : ℝ) - T / Q, a.2.1.trans hasa,
-      (by have := div_pos hT hQ; linarith [x.1.2.2])⟩
+      (by linarith only [div_pos hT hQ, x.1.2.2])⟩
     have has : a ≤ as := hasa
     have hast : as ≤ x.1 := by
       change (x.1 : ℝ) - T / Q ≤ x.1; linarith only [div_pos hT hQ]
     -- margin from the selection
     have hℓ : 0 < 7 * r0 / 16 - ds := sub_pos.mpr hds7
-    have hmarg : ds + (Aa + 16 * T + 1) / Real.sqrt Q < ds + (7 * r0 / 16 - ds) / 4 := by
-      have hs2' : N * (r0 ^ 2)⁻¹ * (r0 / 16) ^ 2 / 2 < Q * (7 * r0 / 16 - ds) ^ 2 := hs2
-      have he : N * (r0 ^ 2)⁻¹ * (r0 / 16) ^ 2 / 2 = N / 512 := by
-        field_simp; ring
-      rw [he] at hs2'
-      have hsq : (4 * (Aa + 16 * T + 1)) ^ 2 < (Real.sqrt Q * (7 * r0 / 16 - ds)) ^ 2 := by
-        have he2 : (Real.sqrt Q * (7 * r0 / 16 - ds)) ^ 2 = Q * (7 * r0 / 16 - ds) ^ 2 := by
-          rw [mul_pow, Real.sq_sqrt hQ.le]
-        rw [he2]; nlinarith only [hNA, hs2']
-      have hlt := lt_of_pow_lt_pow_left₀ 2 (by positivity) hsq
-      have hsQ : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
-      have : (Aa + 16 * T + 1) / Real.sqrt Q < (7 * r0 / 16 - ds) / 4 := by
-        rw [div_lt_div_iff₀ hsQ (by norm_num)]; linarith only [hlt]
-      simpa only [add_comm] using (add_lt_add_left this ds)
+    have hmarg : ds + (Aa + 16 * T + 1) / Real.sqrt Q < ds + (7 * r0 / 16 - ds) / 4 :=
+      kl82_datum_margin_R_O78 N r0 Q ds Aa T hr0 hQ hAa hT hds7 hNA hs2
     have hR0 : ds + (7 * r0 / 16 - ds) / 4 ≤ r0 / 2 := by linarith only [hds7, hds0, hr0]
     have hwin : ((x.1 : Icc (0 : ℝ) H.horizon) : ℝ) - (as : ℝ) = T / Q := by
-      change (x.1 : ℝ) - ((x.1 : ℝ) - T / Q) = T / Q; ring
+      change (x.1 : ℝ) - ((x.1 : ℝ) - T / Q) = T / Q
+      exact sub_sub_cancel _ _
     have hRx : RR x = Q := rfl
     have hscal' : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : as ≤ v) (hvt : v ≤ x.1),
         ∀ z : (H.stageAt v).Carrier,
@@ -255,20 +282,8 @@ theorem kl82_blowup_datum_R_O78 (N : ℝ) (hN : 1 ≤ N) :
     have hvolx := hV H top x0 r0 τ K w a hat X hw hr0 hτ hττ ha hEvt hRfin hsec hvol x.1 hxa1 hxt1
       hgoodx
     have hsQ : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
-    have hDQ : D / Real.sqrt Q ≤ r0 / 32 := by
-      rw [div_le_iff₀ hsQ]
-      have he : (r0 / 32 * Real.sqrt Q * 32) ^ 2 = Q * r0 ^ 2 := by
-        rw [show r0 / 32 * Real.sqrt Q * 32 = r0 * Real.sqrt Q by ring, mul_pow,
-          Real.sq_sqrt hQ.le]
-        ring
-      have h1 : (32 * D) ^ 2 ≤ (r0 / 32 * Real.sqrt Q * 32) ^ 2 := by
-        rw [he, show (32 * D) ^ 2 = 1024 * D ^ 2 by ring]
-        linarith only [hND, hNQ]
-      have h2 := Real.sqrt_le_sqrt h1
-      rw [Real.sqrt_sq (by linarith only [hD] : (0 : ℝ) ≤ 32 * D),
-        Real.sqrt_sq (mul_nonneg (mul_nonneg (by linarith only [hr0]) (Real.sqrt_nonneg Q))
-          (by norm_num) : (0 : ℝ) ≤ r0 / 32 * Real.sqrt Q * 32)] at h2
-      linarith only [h2]
+    have hDQ : D / Real.sqrt Q ≤ r0 / 32 :=
+      kl82_datum_scaled_radius_R_O78 N r0 Q D hr0 hQ hD hND hNQ
     refine blowup_volume_of_local_O30 (H.stageMetric (H.activeStage x.1) x.1)
       (X.point (H.activeStage x.1) (H.activeStage_mono hxa1) (H.activeStage_mono hxt1))
       x.2 (c := w / 10 * (2 / 17) ^ 3 / Real.exp (25 / 16)) (r1 := 15 * r0 / 32)
@@ -276,7 +291,8 @@ theorem kl82_blowup_datum_R_O78 (N : ℝ) (hN : 1 ≤ N) :
       (hyX.trans_le (ENNReal.ofReal_le_ofReal (by linarith only [hDQ])))
       (by linarith only [hDQ, hr0]) (fun z hz ρ hρ hρr => ?_) x' hx' s hs hsD
     have hc : w / 10 * (2 / 17) ^ 3 / Real.exp (25 / 16) * ρ ^ 3 =
-        w / 10 * (2 / 17) ^ 3 * ρ ^ 3 / Real.exp (25 / 16) := by ring
+        w / 10 * (2 / 17) ^ 3 * ρ ^ 3 / Real.exp (25 / 16) :=
+      div_mul_eq_mul_div _ _ _
     rw [hc]
     exact hvolx z hz ρ hρ hρr
 

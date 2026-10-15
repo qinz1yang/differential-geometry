@@ -153,11 +153,11 @@ theorem eventually_nonempty_boundaryLocalPackets_BDRY1_IDX
   obtain ⟨τ₀, hτ₀, bc₀, hbc₀, hbind⟩ := hbind β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
   refine ⟨τ₀, hτ₀, bc₀, hbc₀, fun σc ε μ τ hσc hσcσ₀ _ hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
     hssmall hsb' hss' hb'd hs'd hb'e hs'e => ?_⟩
-  have hb'pos : 0 < b' := by have := hs.trans hsb'; linarith
+  have hb'pos : 0 < b' := by linarith only [hs, hsb']
   obtain ⟨a₀, b₁, ha₀, hb₁, hbind⟩ := hbind σc ε μ τ hσc hσcσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
     hssmall hsb' hss' hb'd hs'd hb'e hs'e
   refine ⟨a₀, b₁, ha₀, hb₁, fun σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend => ?_⟩
-  have hΔΛ : 600 * Δ * Λ ≤ 1 := by nlinarith
+  have hΔΛ : 600 * Δ * Λ ≤ 1 := by nlinarith only [hΛΔ]
   obtain ⟨w₀, hw₀, hbind⟩ := hbind σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend
   have hvol4 : 0 < euclideanThreeUnitBallVolume / 4 := by
     unfold euclideanThreeUnitBallVolume; positivity

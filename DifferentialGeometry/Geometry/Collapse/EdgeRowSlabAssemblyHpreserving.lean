@@ -146,73 +146,36 @@ theorem edgeRowSlab_disk_bundle_of_estimates_Hpreserving
     have hx9 : (x : ℝ × S).2 ∈ Wh := hW9 (mem_closedBall.mpr x.2.2.le)
     exact ((hh _ hx9).contMDiffAt (hW.mem_nhds hx9)).mdifferentiableAt (by simp)
   -- the row vectors
-  have hrow : ∀ x : edgeModelCylinder z₀ Δ,
-      |(((x : ℝ × S).1, Δ * h (x : ℝ × S).2) : ℝ × ℝ).1| ≤ 4 * Δ + Δ / 100 →
-      (((x : ℝ × S).1, Δ * h (x : ℝ × S).2) : ℝ × ℝ).2 ≤ 4 * Δ + Δ / 100 →
-      ∃ X : TangentSpace (𝓘(ℝ, ℝ).prod (𝓡 2)) x,
-        (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
-          (fun y : edgeModelCylinder z₀ Δ => (((y : ℝ × S).1, Δ * h (y : ℝ × S).2) : ℝ × ℝ))
-          x X).1 = 1 ∧
-        |(mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
-          (fun z : edgeModelCylinder z₀ Δ => ((f (jN (Θ z)), H (jN (Θ z))) : ℝ × ℝ))
-          x X).1 - 1| ≤ 1 / 1000 := by
-    intro x ht hhv
+  have hrow := fun (x : edgeModelCylinder z₀ Δ)
+      (ht : |(((x : ℝ × S).1, Δ * h (x : ℝ × S).2) : ℝ × ℝ).1| ≤ 4 * Δ + Δ / 100)
+      (hhv : (((x : ℝ × S).1, Δ * h (x : ℝ × S).2) : ℝ × ℝ).2 ≤ 4 * Δ + Δ / 100) => show (_ : Prop) from by
     have ht' : |(x : ℝ × S).1| ≤ 41 / 10 * Δ := by
       change |(x : ℝ × S).1| ≤ 4 * Δ + Δ / 100 at ht
-      linarith
+      linarith only [hΔ, ht]
     have hh' : h (x : ℝ × S).2 ≤ 41 / 10 := by
       change Δ * h (x : ℝ × S).2 ≤ 4 * Δ + Δ / 100 at hhv
       by_contra hcon
       push Not at hcon
-      nlinarith
+      nlinarith only [hΔ, hhv, hcon]
     exact edgeCylinder_row_of_productChart hrne Θ jN G κ hpull V x (hΘV x) (hhx x) (hfj x)
       (hHj x) (h3 x x.2 ht' hh')
   -- the pair vectors
-  have hpair : ∀ x : edgeModelCylinder z₀ Δ,
-      |(((x : ℝ × S).1, Δ * h (x : ℝ × S).2) : ℝ × ℝ).1| ≤ 4 * Δ + Δ / 100 →
-      |(((x : ℝ × S).1, Δ * h (x : ℝ × S).2) : ℝ × ℝ).2 - 4 * Δ| ≤ Δ / 100 →
-      ∃ X₁ X₂ : TangentSpace (𝓘(ℝ, ℝ).prod (𝓡 2)) x,
-        (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
-          (fun y : edgeModelCylinder z₀ Δ => (((y : ℝ × S).1, Δ * h (y : ℝ × S).2) : ℝ × ℝ))
-          x X₁).1 = 1 ∧
-        (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
-          (fun y : edgeModelCylinder z₀ Δ => (((y : ℝ × S).1, Δ * h (y : ℝ × S).2) : ℝ × ℝ))
-          x X₂).1 = 0 ∧
-        (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
-          (fun y : edgeModelCylinder z₀ Δ => (((y : ℝ × S).1, Δ * h (y : ℝ × S).2) : ℝ × ℝ))
-          x X₁).2 = 0 ∧
-        1 / 2 ≤ (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
-          (fun y : edgeModelCylinder z₀ Δ => (((y : ℝ × S).1, Δ * h (y : ℝ × S).2) : ℝ × ℝ))
-          x X₂).2 ∧
-        |(mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
-          (fun z : edgeModelCylinder z₀ Δ => ((f (jN (Θ z)), H (jN (Θ z))) : ℝ × ℝ))
-          x X₁).1 - 1| ≤ 1 / 1000 ∧
-        |(mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
-          (fun z : edgeModelCylinder z₀ Δ => ((f (jN (Θ z)), H (jN (Θ z))) : ℝ × ℝ))
-          x X₂).1| ≤ 1 / 1000 ∧
-        |(mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
-          (fun z : edgeModelCylinder z₀ Δ => ((f (jN (Θ z)), H (jN (Θ z))) : ℝ × ℝ))
-          x X₁).2| ≤ 1 / 1000 ∧
-        |(mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
-          (fun z : edgeModelCylinder z₀ Δ => ((f (jN (Θ z)), H (jN (Θ z))) : ℝ × ℝ))
-          x X₂).2 -
-          (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
-            (fun y : edgeModelCylinder z₀ Δ => (((y : ℝ × S).1, Δ * h (y : ℝ × S).2) : ℝ × ℝ))
-            x X₂).2| ≤ 1 / 1000 := by
-    intro x ht hhv
+  have hpair := fun (x : edgeModelCylinder z₀ Δ)
+      (ht : |(((x : ℝ × S).1, Δ * h (x : ℝ × S).2) : ℝ × ℝ).1| ≤ 4 * Δ + Δ / 100)
+      (hhv : |(((x : ℝ × S).1, Δ * h (x : ℝ × S).2) : ℝ × ℝ).2 - 4 * Δ| ≤ Δ / 100) => show (_ : Prop) from by
     have ht' : |(x : ℝ × S).1| ≤ 41 / 10 * Δ := by
       change |(x : ℝ × S).1| ≤ 4 * Δ + Δ / 100 at ht
-      linarith
+      linarith only [hΔ, ht]
     change |Δ * h (x : ℝ × S).2 - 4 * Δ| ≤ Δ / 100 at hhv
     have hhv' := abs_le.mp hhv
     have hlo : 39 / 10 ≤ h (x : ℝ × S).2 := by
       by_contra hcon
       push Not at hcon
-      nlinarith [hhv'.1]
+      nlinarith only [hΔ, hhv'.1, hcon]
     have hhi : h (x : ℝ × S).2 ≤ 41 / 10 := by
       by_contra hcon
       push Not at hcon
-      nlinarith [hhv'.2]
+      nlinarith only [hΔ, hhv'.2, hcon]
     have hx9 : dist (x : ℝ × S).2 z₀ < 9 := x.2.2
     obtain ⟨Y, hY1, hY2⟩ := hdir _ hx9 hlo hhi
     have hGNx : ∀ (a : ℝ) (Y : E2), mvfderiv 𝓘(ℝ, E3) GN (Θ x)
@@ -221,7 +184,7 @@ theorem edgeRowSlab_disk_bundle_of_estimates_Hpreserving
       intro a Y
       exact hGN _ hx9 hlo hhi (x : ℝ × S).1 a Y
     exact edgeCylinder_vectors_of_productChart hrne Θ jN G κ hpull V x (hΘV x) (hhx x) (hfj x)
-      (hHj x) (h3 x x.2 ht' (by linarith)) hc0 hc (h4' x x.2 ht' hlo hhi) hGNx hY1 hY2
+      (hHj x) (h3 x x.2 ht' hhi) hc0 hc (h4' x x.2 ht' hlo hhi) hGNx hY1 hY2
   -- the compact model window
   set Qc : Set (edgeModelCylinder z₀ Δ) :=
     Subtype.val ⁻¹' (Icc (-(Δ / 100)) (Δ / 100) ×ˢ {s : S | dist s z₀ < 9 ∧ h s ≤ 401 / 100})
@@ -229,7 +192,7 @@ theorem edgeRowSlab_disk_bundle_of_estimates_Hpreserving
   have hQsub : Icc (-(Δ / 100)) (Δ / 100) ×ˢ {s : S | dist s z₀ < 9 ∧ h s ≤ 401 / 100} ⊆
       (edgeModelCylinder z₀ Δ : Set (ℝ × S)) := by
     rintro ⟨t, s⟩ ⟨ht, hs⟩
-    refine ⟨⟨by linarith [ht.1], by linarith [ht.2]⟩, hs.1⟩
+    refine ⟨⟨by linarith only [hΔ, ht.1], by linarith only [hΔ, ht.2]⟩, hs.1⟩
   have hQc : IsCompact Qc := by
     rw [hQcdef, Subtype.isCompact_iff]
     convert hQ using 1
@@ -248,7 +211,7 @@ theorem edgeRowSlab_disk_bundle_of_estimates_Hpreserving
     refine ⟨abs_le.mp ht, x.2.2, ?_⟩
     by_contra hcon
     push Not at hcon
-    nlinarith
+    nlinarith only [hΔ, hhv, hcon]
   exact edgeSourceSlab_disk_bundle_of_model_Hpreserving hW hW9 hh h4 hb hrange hΔ hr Θ jN O hU hf hH
     (fun x => hval x x.2) hrow hpair hQc hQw henc hprop ha₀ h0 hb₀
 

@@ -365,16 +365,15 @@ conj1 透传；conj2 在任意 `records` / `hrcs` / recent 阈值 / hwit 之上�
 theorem hgwResJFD_J6W_of_J6R {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} {a₀ : ℝ} (h : HgwResJFD_J6R_C2 F q ε C1 C2 Ctime T₀ Qt a₀) :
-    HgwResJFD_J6W F q ε C1 C2 Ctime T₀ Qt a₀ := by
-  refine ⟨h.1, ?_⟩
-  intro _records _hrcs _hTr A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT
+    HgwResJFD_J6W F q ε C1 C2 Ctime T₀ Qt a₀ :=
+  ⟨h.1, fun _records _hrcs _hTr A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT
     hclock h1 hsm hlate seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin'
-    hRt hradii hRρ hroom hball hdistσ hevF hlt Qs
-  have hb := h.2 A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
-    seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
-    hball hdistσ hevF hlt
-  exact ⟨fun p recordsK hcan hδ hacc hrad hord hJ8 _hwit hJ6 =>
-    hb.1 p recordsK hcan hδ hacc hrad hord hJ8 hJ6, hb.2⟩
+    hRt hradii hRρ hroom hball hdistσ hevF hlt =>
+    let hb := h.2 A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
+      seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
+      hball hdistσ hevF hlt
+    ⟨fun p recordsK hcan hδ hacc hrad hord hJ8 _hwit hJ6 =>
+      hb.1 p recordsK hcan hδ hacc hrad hord hJ8 hJ6, hb.2⟩⟩
 
 /-- **旧核 ⇒ 新核（PROVED）**：`HgwResJF8D_J6R_CH2`（J6R）⇒ `HgwResJF8D_J6W_CH2`（J6W）。
 conj1 透传；conj2 在任意 `records` / `hrcs` / recent 阈值 / hwit 之上忽略多出的前提，逐字调用旧核。 -/

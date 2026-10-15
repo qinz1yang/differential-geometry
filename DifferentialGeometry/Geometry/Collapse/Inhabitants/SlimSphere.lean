@@ -173,12 +173,12 @@ theorem exists_slimSphereChart :
     have hab := abs_sub_le a.val.2 0 b.val.2
     rw [sub_zero, zero_sub, abs_neg] at hab
     change dist a.val b.val ≤ _
-    linarith [hheight a, hheight b]
+    linarith only [hupper, hab, hheight a, hheight b]
   let Δ := max 1 (3 * D)
   have hΔ : 1 ≤ Δ := le_max_left _ _
   have hfactor (a b : Y) : dist a b ≤ 10 ^ 3 * Δ := by
     have hDΔ : 3 * D ≤ Δ := le_max_right _ _
-    nlinarith [hybound a b]
+    nlinarith only [hybound a b, hDΔ, hΔ]
   obtain ⟨β₀, hβ₀, hchart⟩ := exists_slimChart hΔ
     (by norm_num : 0 < (1 / 100 : ℝ)) le_rfl
   let β := min β₀ 1 / 2
@@ -196,7 +196,7 @@ theorem exists_slimSphereChart :
       coverage := fun a ha => by
         have hrad : dist (e.symm a) (slimSphereLine 0) < β⁻¹ := by
           rw [← e.dist_eq, e.apply_symm_apply, he]
-          linarith
+          linarith only [ha, hβ]
         have hmem : a ∈ e '' ball (slimSphereLine 0) β⁻¹ :=
           ⟨e.symm a, hrad, e.apply_symm_apply a⟩
         exact (Metric.infDist_le_dist_of_mem hmem).trans (by simpa using hβ.le) }

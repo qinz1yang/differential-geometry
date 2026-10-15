@@ -903,14 +903,18 @@ theorem false_of_jointPrefix_finalRerun8_loc_P6KT2c_CH2
             (∀ k, (Kh k).time (Fin.last (Kh k).eventCount) < (σ k : ℝ) ∧
               (σ k : ℝ) < (Kh k).horizon) →
             (∀ k : ℕ, (k : ℝ) + 1 < R k) →
-          False :=
-  false_of_jointPrefixV_finalRerun8_loc_P6KT2c hkerF8 (η₁ := p6FineEta_C11GT6 ε)
-    (C1₁ := p6CoarseCH2_CH2.{u} (p6FineEta_C11GT6 ε))
-    (C2₁ := p6CoarseCH2_CH2.{u} (p6FineEta_C11GT6 ε))
-    (Ctime₁ := (p6CoarseCH2_CH2.{u} (p6FineEta_C11GT6 ε)).toNNReal)
-    ⟨p6FineEta_pos_C11GT6 hε, (p6FineEta_le_C11GT6 ε).trans_lt ((half_lt_self hε).trans hsmall)⟩
-    hε hεW hεX hεN hεcone (p6CoarseC_le_p6CoarseCH2_CH2 _) (p6CoarseC_le_p6CoarseCH2_CH2 _)
-      (Real.toNNReal_le_toNNReal (p6CoarseC_le_p6CoarseCH2_CH2 _)) hC2' T₀ Qt hgapJF8
+          False := by
+  have h :=
+    @false_of_jointPrefixV_finalRerun8_loc_P6KT2c.{u} hkerF8 (p6FineEta_C11GT6 ε)
+      ⟨p6FineEta_pos_C11GT6 hε, (p6FineEta_le_C11GT6 ε).trans_lt ((half_lt_self hε).trans hsmall)⟩
+      ε hε hεW hεX hεN hεcone
+      (p6CoarseCH2_CH2.{u} (p6FineEta_C11GT6 ε))
+      (p6CoarseCH2_CH2.{u} (p6FineEta_C11GT6 ε))
+      (p6CoarseCH2_CH2.{u} (p6FineEta_C11GT6 ε)).toNNReal
+      (p6CoarseC_le_p6CoarseCH2_CH2 _) (p6CoarseC_le_p6CoarseCH2_CH2 _)
+      (Real.toNNReal_le_toNNReal (p6CoarseC_le_p6CoarseCH2_CH2 _))
+      C1 C2 Ctime hC2' P g F q T₀ Qt hgapJF8
+  exact h
 
 /-- **`hrerunF8'_of_hgapJF8_noJ10_P6JB` 的截断孪生**
 （`_P6KT2c`，PROVISIONAL[截断 kernel

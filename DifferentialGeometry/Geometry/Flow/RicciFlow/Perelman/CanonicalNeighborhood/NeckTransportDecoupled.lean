@@ -208,8 +208,11 @@ def StrongNeck.mono {D : RealTimeInterval} {M : Type u} [TopologicalSpace M]
 theorem neck_window_subset_of_le {alpha beta : ℝ} (hbeta : 0 < beta) (hle : beta ≤ alpha) :
     (Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹ : Set Cylinder) ⊆
       Set.univ ×ˢ Set.Ioo (-beta⁻¹) beta⁻¹ := by
-  have hinv : (2 * alpha)⁻¹ ≤ beta⁻¹ := inv_anti₀ hbeta (by linarith)
-  exact Set.prod_mono (subset_refl _) (Set.Ioo_subset_Ioo (by linarith) hinv)
+  have hinv : (2 * alpha)⁻¹ ≤ beta⁻¹ := inv_anti₀ hbeta
+    (calc beta ≤ alpha := hle
+          _ ≤ alpha + alpha := le_add_of_nonneg_right (hbeta.le.trans hle)
+          _ = 2 * alpha := (two_mul alpha).symm)
+  exact Set.prod_mono (subset_refl _) (Set.Ioo_subset_Ioo (neg_le_neg hinv) hinv)
 
 
 section NeckTransport

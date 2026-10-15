@@ -68,21 +68,21 @@ theorem exists_spatial_neck_frontier_step_tolerance :
   have hQ : metricScalarAt g p₀ ≤ 4 * metricScalarAt g p₁ := by
     apply (div_le_iff₀ nk₁.Q_pos).mp
     have hh := (abs_le.mp hratio).2
-    linarith [heps₀.trans_lt hsmall₀]
+    linarith only [hh, heps₀.trans_lt hsmall₀]
   have hsqrt : Real.sqrt (metricScalarAt g p₀) ≤ 2 * Real.sqrt (metricScalarAt g p₁) := by
-    nlinarith [Real.sq_sqrt nk₀.Q_pos.le, Real.sq_sqrt nk₁.Q_pos.le,
+    nlinarith only [hQ, Real.sq_sqrt nk₀.Q_pos.le, Real.sq_sqrt nk₁.Q_pos.le,
       Real.sqrt_nonneg (metricScalarAt g p₀), Real.sqrt_nonneg (metricScalarAt g p₁)]
   have hepspos := nk₀.eps_pos
   have hCeps : C * eps ≤ 1 / 8 := by
     have hh := (le_div_iff₀ (by positivity : 0 < 8 * C)).mp hepsC
-    nlinarith
+    nlinarith only [hh]
   refine ⟨η, h, hh, ?_, hmem, heq⟩
   intro q
   have hv := (hest (nk₁.map (η q, 0))
     (Or.inl ⟨(η q, 0), ⟨mem_univ _, by norm_num⟩, rfl⟩)).1
   have hqfull : (q, h q) ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ := by
     have hx := hmem q
-    exact ⟨hx.1, by constructor <;> linarith [hx.2.1, hx.2.2]⟩
+    exact ⟨hx.1, by constructor <;> linarith only [hx.2.1, hx.2.2]⟩
   rw [nk₁.axial_map (hunit ⟨mem_univ _, by norm_num⟩), mul_zero,
     hax₁, hax₀, ← heq q, nk₀.axial_map hqfull] at hv
   have habs : |(Real.sqrt (metricScalarAt g p₀))⁻¹ * (h q - 1)| ≤
@@ -107,9 +107,9 @@ theorem exists_spatial_neck_frontier_step_tolerance :
       (C * eps / Real.sqrt (metricScalarAt g p₁)) ≤ 2 * C * eps := by
     rw [← mul_div_assoc]
     apply (div_le_iff₀ hpos₁).mpr
-    nlinarith [mul_le_mul_of_nonneg_right hsqrt (show 0 ≤ C * eps by positivity)]
+    nlinarith only [mul_le_mul_of_nonneg_right hsqrt (show 0 ≤ C * eps by positivity)]
   have hfinal := hmul.trans hupper
-  constructor <;> linarith [(abs_le.mp hfinal).1, (abs_le.mp hfinal).2]
+  constructor <;> linarith only [hCeps, (abs_le.mp hfinal).1, (abs_le.mp hfinal).2]
 
 theorem exists_spatial_neck_frontier_annulus_tolerance :
     ∃ eta : ℝ, 0 < eta ∧

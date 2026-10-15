@@ -141,11 +141,14 @@ theorem hstepW_O54 {P : OrientedThreeStage.{u}} {g : P.Metric}
               (f s hs (E (μ, y))) r) := by
   obtain ⟨βw, hβw, hβw0, ε₁, R₁, k₁, hε₁, hR₁, T₁, hanc⟩ := hanchor
   obtain ⟨εt, Rt, Tt, kt, hεt, hTt, hthick⟩ := step_thick_O50 F H wstar a hthickW
+  clear hthickW
   refine ⟨βw, hβw, hβw0, fun ε R k hε hR => ?_⟩
   obtain ⟨R₂, δ, ρ, m, hR₂, hδ, hρ, hcore⟩ :=
     step_core_O54 hHG06 hHPS01 H Tr hε hR k
+  clear hHG06 hHPS01 Tr
   have hL : 0 < max (max (m : ℝ) (2 * R₂ + 2)) ρ + 1 := by positivity
-  have hc : 0 < min δ (1 / (max (max (m : ℝ) (2 * R₂ + 2)) ρ + 1)) := lt_min hδ (by positivity)
+  have hc : 0 < min δ (1 / (max (max (m : ℝ) (2 * R₂ + 2)) ρ + 1)) :=
+    lt_min hδ (one_div_pos.mpr hL)
   obtain ⟨Tβ, hTβ⟩ := Filter.eventually_atTop.1 (hβw0.eventually (gt_mem_nhds hc))
   obtain ⟨ε', hε'0, hε'ε, hε'δ, hε'1, hε't, hε'one⟩ :
       ∃ ε' : ℝ, 0 < ε' ∧ ε' ≤ ε ∧ ε' ≤ δ ∧ ε' ≤ ε₁ ∧ ε' ≤ εt ∧ ε' ≤ 1 :=
@@ -160,19 +163,24 @@ theorem hstepW_O54 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (le_max_left _ _).trans (le_max_left _ _), (le_max_right _ _).trans (le_max_left _ _),
       (le_max_left _ _).trans ((le_max_left _ _).trans (le_max_right _ _)),
       (le_max_right _ _).trans ((le_max_left _ _).trans (le_max_right _ _)), ?_⟩
-    have := (le_max_right (max R₁ Rt) (a / 4)).trans (le_max_right (max R (2 * R₂ + 2)) _)
-    linarith
+    have ha := (le_max_right (max R₁ Rt) (a / 4)).trans (le_max_right (max R (2 * R₂ + 2)) _)
+    simpa only [mul_comm] using (div_le_iff₀ (by norm_num : (0 : ℝ) < 4)).mp ha
   obtain ⟨k', hkk', hmk', hk₁k', hktk'⟩ : ∃ k' : ℕ, k ≤ k' ∧ m ≤ k' ∧ k₁ ≤ k' ∧ kt ≤ k' :=
     ⟨max (max k m) (max k₁ kt), (le_max_left _ _).trans (le_max_left _ _),
       (le_max_right _ _).trans (le_max_left _ _),
       (le_max_left _ _).trans (le_max_right _ _), (le_max_right _ _).trans (le_max_right _ _)⟩
-  refine ⟨ε', R', k', hε'0, by linarith, hε'ε, hRR', hkk', max (max Tt (T₁ / 2)) (Tβ / 2), ?_⟩
+  refine ⟨ε', R', k', hε'0, hR.trans_le hRR', hε'ε, hRR', hkk',
+    max (max Tt (T₁ / 2)) (Tβ / 2), ?_⟩
   intro t t₂ ht hTe ht₂ f hf
   have hTt' : Tt ≤ t := (le_max_left _ _).trans ((le_max_left _ _).trans hTe)
   have hT₁' : T₁ ≤ t₂ := by
-    have := (le_max_right Tt (T₁ / 2)).trans ((le_max_left _ (Tβ / 2)).trans hTe); linarith
+    have hhalf := (le_max_right Tt (T₁ / 2)).trans ((le_max_left _ (Tβ / 2)).trans hTe)
+    calc T₁ ≤ t * 2 := (div_le_iff₀ (by norm_num : (0 : ℝ) < 2)).mp hhalf
+         _ = t₂ := (mul_comm _ _).trans ht₂.symm
   have hTβ' : Tβ ≤ t₂ := by
-    have := (le_max_right (max Tt (T₁ / 2)) (Tβ / 2)).trans hTe; linarith
+    have hhalf := (le_max_right (max Tt (T₁ / 2)) (Tβ / 2)).trans hTe
+    calc Tβ ≤ t * 2 := (div_le_iff₀ (by norm_num : (0 : ℝ) < 2)).mp hhalf
+         _ = t₂ := (mul_comm _ _).trans ht₂.symm
   have hβc := hTβ t₂ hTβ'
   have hβ0 : 0 < βw t₂ := hβw t₂
   have hβδ : βw t₂ ≤ δ := (lt_of_lt_of_le hβc (min_le_left _ _)).le
@@ -181,41 +189,50 @@ theorem hstepW_O54 {P : OrientedThreeStage.{u}} {g : P.Metric}
       lt_of_lt_of_le hβc (min_le_right _ _)
     rw [one_div] at h1
     exact (lt_inv_comm₀ hL hβ0).2 h1
+  have hLβ' : max (max (m : ℝ) (2 * R₂ + 2)) ρ ≤ (βw t₂)⁻¹ :=
+    (le_add_of_nonneg_right zero_le_one).trans hLβ.le
   have hmβ : (m : ℝ) ≤ (βw t₂)⁻¹ := by
-    have := (le_max_left (m : ℝ) (2 * R₂ + 2)).trans (le_max_left _ ρ); linarith
+    exact ((le_max_left (m : ℝ) (2 * R₂ + 2)).trans (le_max_left _ ρ)).trans hLβ'
   have h2Rβ : 2 * R₂ + 2 ≤ (βw t₂)⁻¹ := by
-    have := (le_max_right (m : ℝ) (2 * R₂ + 2)).trans (le_max_left _ ρ); linarith
+    exact ((le_max_right (m : ℝ) (2 * R₂ + 2)).trans (le_max_left _ ρ)).trans hLβ'
   have hρβ : ρ ≤ (βw t₂)⁻¹ := by
-    have := le_max_right (max (m : ℝ) (2 * R₂ + 2)) ρ; linarith
-  have hmceil : m ≤ ⌈(βw t₂)⁻¹⌉₊ := by exact_mod_cast hmβ.trans (Nat.le_ceil _)
-  have ht₂0 : 0 < t₂ := by linarith
+    exact (le_max_right (max (m : ℝ) (2 * R₂ + 2)) ρ).trans hLβ'
+  have hmceil : m ≤ ⌈(βw t₂)⁻¹⌉₊ := Nat.cast_le.mp (hmβ.trans (Nat.le_ceil _))
+  have ht₂0 : 0 < t₂ := by
+    rw [ht₂]
+    exact mul_pos (by norm_num) ht
   have hpos : 0 < t₂⁻¹ := inv_pos.2 ht₂0
-  have h1 : t₂ ∈ Icc t t₂ := ⟨by linarith, le_rfl⟩
+  have h1 : t₂ ∈ Icc t t₂ := ⟨by
+    calc t ≤ t + t := le_add_of_nonneg_right ht.le
+         _ = 2 * t := (two_mul t).symm
+         _ = t₂ := ht₂.symm, le_rfl⟩
   obtain ⟨hqs, hqi, hqe⟩ := hf t₂ h1
   obtain ⟨φ, U', y₀, hU'b, hφs, hφe, hφg, hφy⟩ := hanc t₂ hT₁' (f t₂ h1) R' hR₁R' hqs hqi
     (fun k'' hk p hp => (hqe k'' (hk.trans hk₁k') p hp).trans_le hε'1)
-  have hR'0 : 0 ≤ R' := by linarith
+  have hR'0 : 0 ≤ R' := hR.le.trans hRR'
   obtain ⟨hqsU, hqemb⟩ := smoothedMap_embedding_S72 H (postMetric F.observation t₂) t₂⁻¹
     (f t₂ h1) id R' hR'0 contMDiff_id Function.bijective_id (fun p _ => rfl)
     (fun p _ => by
-      rw [ckErr_eq_zero_of_eq_id_O40 H id ⊤ (fun x _ => rfl) 0 p (by simp)]; exact one_pos)
+      rw [ckErr_eq_zero_of_eq_id_O40 H id ⊤ (fun x _ => rfl) 0 p (Set.mem_univ p)]; exact one_pos)
     hqs hqi (fun p hp => (hqe 0 (Nat.zero_le _) p hp).trans_le hε'one)
     ⟨riemannianBallOf H.metric H.basepoint R', isOpen_riemannianBallOf_S61 H R'⟩ subset_rfl
   obtain ⟨E, e, he, he', hiso, hey, hEs, hsl, hE0, hsupp, hspeed, hck, hend⟩ :=
     hcore (scaleMetric t₂⁻¹ hpos (postMetric F.observation t₂))
       ⟨riemannianBallOf H.metric H.basepoint R', isOpen_riemannianBallOf_S61 H R'⟩ U' (f t₂ h1) φ y₀
       (riemannianBallOf_mono _ _ hR₂R')
-      ((riemannianBallOf_mono _ _ (by linarith)).trans hU'b)
+      ((riemannianBallOf_mono _ _ (by linarith only [h2Rβ])).trans hU'b)
       hqsU hqemb hφs hφe hφy.symm
       (fun j hj p hp => by
         rw [← ckErr_eq_scale_O19]
-        exact (hqe j (hj.trans hmk') p (riemannianBallOf_mono _ _ (by linarith) hp)).trans_le hε'δ)
+        exact (hqe j (hj.trans hmk') p
+          (riemannianBallOf_mono _ _ (by linarith only [hR₂R', hR'0]) hp)).trans_le hε'δ)
       (fun j hj p hp => by
         rw [← ckErr_eq_scale_O19]
-        exact (hφg j (hj.trans hmceil) p (riemannianBallOf_mono _ _ (by linarith) hp)).trans_le hβδ)
+        exact (hφg j (hj.trans hmceil) p
+          (riemannianBallOf_mono _ _ (by linarith only [h2Rβ]) hp)).trans_le hβδ)
   have hβi : 0 < (βw t₂)⁻¹ := inv_pos.2 hβ0
   obtain ⟨U, hU1, hU2, hU3, hU4⟩ := step_good_O54 H (postMetric F.observation t₂) t₂⁻¹ hpos e he
-    he' hiso φ U' y₀ hβ0 hρ.le (by linarith) hey hU'b hφs hφe hφg
+    he' hiso φ U' y₀ hβ0 hρ.le (by linarith only [hρβ, hβi]) hey hU'b hφs hφe hφg
   refine ⟨E, fun x => φ (e x), ⟨U, hU1, hU2, hU3, hU4⟩, hEs, hsl, hE0, hsupp, hspeed,
     fun μ hμ i hi p _ => hck μ hμ i hi p, fun _ p hp => hend p hp, ?_⟩
   exact hthick t t₂ ht hTt' R R' ε' k' hRtR' hε't hktk' hRR' haR' f hf E (fun μ => (hsl μ).2) hsupp

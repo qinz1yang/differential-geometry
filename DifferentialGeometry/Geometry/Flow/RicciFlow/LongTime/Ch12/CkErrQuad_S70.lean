@@ -35,8 +35,6 @@ theorem abs_pullbackErr_basis_le_S70 (H : FiniteVolumeHyperbolicModel.{u}) {N : 
   set L := mfderiv (𝓡 3) (𝓡 3) f p with hL
   let B : TangentSpace (𝓡 3) p → TangentSpace (𝓡 3) p → ℝ := fun v w =>
     c * g'.inner (f p) (L v) (L w) - H.metric.inner p v w
-  have hBs : ∀ v w, B v w = B w v := fun v w => by
-    simp only [B]; rw [g'.symm (f p) (L v) (L w), H.metric.symm p v w]
   have hBpp : ∀ u v, B (u + v) (u + v) = B u u + 2 * B u v + B v v := fun u v => by
     simp only [B, map_add, add_apply]; rw [g'.symm (f p) (L v) (L u), H.metric.symm p v u]; ring
   have hBmm : ∀ u v, B (u - v) (u - v) = B u u - 2 * B u v + B v v := fun u v => by
@@ -63,14 +61,10 @@ theorem abs_pullbackErr_basis_le_S70 (H : FiniteVolumeHyperbolicModel.{u}) {N : 
     change |B (b i - b j) (b i - b j)| ≤ e * H.metric.inner p (b i - b j) (b i - b j) at h2
     rw [gp, hBpp] at h1
     rw [gm, hBmm] at h2
-    have h3 := hq (b i)
-    have h4 := hq (b j)
-    change |B (b i) (b i)| ≤ e * H.metric.inner p (b i) (b i) at h3
-    change |B (b j) (b j)| ≤ e * H.metric.inner p (b j) (b j) at h4
-    rw [gii] at h3
-    rw [gjj] at h4
-    rw [abs_le] at h1 h2 h3 h4 ⊢
-    constructor <;> nlinarith [h1.1, h1.2, h2.1, h2.2, h3.1, h3.2, h4.1, h4.2]
+    rw [abs_le] at h1 h2 ⊢
+    constructor
+    · linarith only [h1.1, h2.2]
+    · linarith only [h1.2, h2.1]
 
 theorem ckErr_zero_le_of_quad_S70 (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]

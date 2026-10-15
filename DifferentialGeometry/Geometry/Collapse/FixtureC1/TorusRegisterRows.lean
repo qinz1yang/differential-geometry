@@ -92,14 +92,23 @@ theorem torRegChain_gaf07_circle_OFC :
     type_of% (C.gaf07_circle_bundle_GAFC (R.torus_row_numbers_OFC hT).1
       (R.torus_row_numbers_OFC hT).2) ∧
     type_of% C.gaf06_row_GAFD := by
-  have h := R.torus_row_numbers_OFC hT
-  have hj := (Set.Finite.mem_toFinset (torRegPackets_OFC R hT hlc Kf δ εr Λz).circle.finite_centres
-    (a := torRegOrigin_OFC R)).mpr (torRegPackets_origin_mem_OFC R hT hlc)
-  exact ⟨C.gaf07_circle_row_GAFD h.1 h.2,
-    C.toGaf02ChainE.gaf07_circle_piece_GAFD C.c_two_lt h.1 h.2 ⟨_, hj⟩,
-    C.toChain.gaf07_circle_chart_map_GAFD C.c_two_lt h.1 h.2 ⟨_, hj⟩,
-    C.toChain.gaf07_circle_local_trivial_GAFD C.c_two_lt h.1 h.2 ⟨_, hj⟩,
-    C.gaf07_circle_bundle_GAFC h.1 h.2, C.gaf06_row_GAFD⟩
+  exact ⟨C.gaf07_circle_row_GAFD (R.torus_row_numbers_OFC hT).1
+      (R.torus_row_numbers_OFC hT).2,
+    C.toGaf02ChainE.gaf07_circle_piece_GAFD C.c_two_lt (R.torus_row_numbers_OFC hT).1
+      (R.torus_row_numbers_OFC hT).2
+      ⟨torRegOrigin_OFC R, (Set.Finite.mem_toFinset _).mpr
+        (torRegPackets_origin_mem_OFC R hT hlc)⟩,
+    C.toChain.gaf07_circle_chart_map_GAFD C.c_two_lt (R.torus_row_numbers_OFC hT).1
+      (R.torus_row_numbers_OFC hT).2
+      ⟨torRegOrigin_OFC R, (Set.Finite.mem_toFinset _).mpr
+        (torRegPackets_origin_mem_OFC R hT hlc)⟩,
+    C.toChain.gaf07_circle_local_trivial_GAFD C.c_two_lt
+      (R.torus_row_numbers_OFC hT).1 (R.torus_row_numbers_OFC hT).2
+      ⟨torRegOrigin_OFC R, (Set.Finite.mem_toFinset _).mpr
+        (torRegPackets_origin_mem_OFC R hT hlc)⟩,
+    C.gaf07_circle_bundle_GAFC (R.torus_row_numbers_OFC hT).1
+      (R.torus_row_numbers_OFC hT).2,
+    C.gaf06_row_GAFD⟩
 
 /-- **GAF07, the whole STRONG row** on the register chain over the torus (`K_f ≥ 5`), for every
 orientation parameter. -/

@@ -187,24 +187,18 @@ theorem cfs27_stage0_CFSB (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
       ρ (cgpMarkerCentre P.toLocalChartFamily i) ≤ ρ (C.planes₀.ref ⟨x, hx⟩).1 / 2 →
       x (cgpMarkerTag P.toLocalChartFamily P.zero i) = 0 ∧
         ∀ w ∈ C.toChain.plane 0 x, w (cgpMarkerTag P.toLocalChartFamily P.zero i) = 0 := by
-  obtain ⟨hΛ, hΔ, -, -, -, -, -, -, -, -, -⟩ := C.toChain.std
+  have hΛ : 0 ≤ Λ := C.toChain.std.1
+  have hΔ : 1 ≤ Δ := C.toChain.std.2.1
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := C.toChain.small_BAS
-  have hdef : C.toChain.plane 0 x = LinearMap.range (fderiv ℝ
-      (blockRestrict (firstKeepTags_GAF5 P.toLocalChartFamily P.zero
-          (ρ (C.planes₀.ref ⟨x, hx⟩).1)) ∘ C.planes₀.model (C.planes₀.ref ⟨x, hx⟩))
-      (C.planes₀.coord (C.planes₀.ref ⟨x, hx⟩) (C.planes₀.pre ⟨x, hx⟩)) :
-        ℝ² →ₗ[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) := by
-    rw [C.plane_eq.1, ← C.planes₀.prune_eq]
-    simp only [StagePlaneData_PLN.plane, hx, ↓reduceDIte]
-    rfl
+  have hdef := congrFun C.plane_eq.1 x
+  simp only [StagePlaneData_PLN.plane, hx, ↓reduceDIte, stagePlane_PLN] at hdef
+  rw [C.planes₀.prune_eq] at hdef
   refine ⟨hdef, fun i hi => ⟨?_, fun w hw => ?_⟩⟩
   · obtain ⟨hb, -, hpx⟩ := C.planes₀.pre_spec ⟨x, hx⟩
     have hPR := keep_projMap_CFSB P.toLocalChartFamily P.zero hΔ hΛ hsmall
       (.inl (C.planes₀.ref ⟨x, hx⟩)) 0 hb
     change cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 0)
       (C.planes₀.pre ⟨x, hx⟩) = x at hpx
-    change blockRestrict (firstKeepTags_GAF5 P.toLocalChartFamily P.zero
-      (ρ (C.planes₀.ref ⟨x, hx⟩).1)) _ = _ at hPR
     rw [← hpx, ← hPR]
     exact keep_deleted_CFSB P.toLocalChartFamily P.zero i hi _
   · rw [hdef] at hw
@@ -227,29 +221,27 @@ theorem cfs27_stage1_CFSB (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
       ρ (cgpMarkerCentre P.toLocalChartFamily i) ≤ ρ (C.planes₁.ref ⟨x, hx⟩).1 / 2 →
       x (cgpMarkerTag P.toLocalChartFamily P.zero i) = 0 ∧
         ∀ w ∈ C.toChain.plane 1 x, w (cgpMarkerTag P.toLocalChartFamily P.zero i) = 0 := by
-  obtain ⟨hΛ, hΔ, -, -, hLΛ, -, -, -, -, -, -⟩ := C.toChain.std
+  have hΛ : 0 ≤ Λ := C.toChain.std.1
+  have hΔ : 1 ≤ Δ := C.toChain.std.2.1
+  have hLΛ : 1000000 * Δ * Λ < 1 / 100000 := C.toChain.std.2.2.2.2.1
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := C.toChain.small_BAS
-  have hΔ0 : 0 < Δ := by linarith
-  set a := C.planes₁.ref ⟨x, hx⟩ with ha
-  have hfun : blockRestrict (firstKeepTags_GAF5 P.toLocalChartFamily P.zero (ρ a.1)) ∘
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
+  let a := C.planes₁.ref ⟨x, hx⟩
+  have hfun : blockRestrict (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+      (firstKeepTags_GAF5 P.toLocalChartFamily P.zero (ρ a.1)) ∘
       C.planes₁.model a = C.planes₁.prune a ∘ C.planes₁.model a := by
     funext u
     rw [Function.comp_apply, Function.comp_apply, C.planes₁.prune_eq, C.planes₁.model_eq,
       ContinuousLinearMap.id_apply]
     exact keep_egpModel_CFSB P.toLocalChartFamily P.zero hΔ0 hΛ hLΛ _ _ _ u
-  have hdef : C.toChain.plane 1 x = LinearMap.range (fderiv ℝ
-      (blockRestrict (firstKeepTags_GAF5 P.toLocalChartFamily P.zero (ρ a.1)) ∘
-        C.planes₁.model a) (C.planes₁.coord a (C.planes₁.pre ⟨x, hx⟩)) :
-        ℝ →ₗ[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) := by
-    rw [hfun, C.plane_eq.2.1]
-    simp only [StagePlaneData_PLN.plane, hx, ↓reduceDIte]
-    rfl
+  have hdef := congrFun C.plane_eq.2.1 x
+  simp only [StagePlaneData_PLN.plane, hx, ↓reduceDIte, stagePlane_PLN] at hdef
+  rw [← hfun] at hdef
   refine ⟨hdef, fun i hi => ⟨?_, fun w hw => ?_⟩⟩
   · obtain ⟨hb, -, -, hpx⟩ := C.planes₁.pre_spec ⟨x, hx⟩
     have hPR := keep_projMap_CFSB P.toLocalChartFamily P.zero hΔ hΛ hsmall (.inr (.inr a)) 1 hb
     change cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 1)
       (C.planes₁.pre ⟨x, hx⟩) = x at hpx
-    change blockRestrict (firstKeepTags_GAF5 P.toLocalChartFamily P.zero (ρ a.1)) _ = _ at hPR
     rw [← hpx, ← hPR]
     exact keep_deleted_CFSB P.toLocalChartFamily P.zero i hi _
   · rw [hdef] at hw
@@ -273,23 +265,23 @@ theorem cfs27_stage2_CFSB (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
       ρ (cgpMarkerCentre P.toLocalChartFamily i) ≤ ρ (C.planes₂.ref ⟨x, hx⟩).1 / 2 →
       x (cgpMarkerTag P.toLocalChartFamily P.zero i) = 0 ∧
         ∀ w ∈ C.toChain.plane 2 x, w (cgpMarkerTag P.toLocalChartFamily P.zero i) = 0 := by
-  obtain ⟨hΛ, hΔ, -, -, hLΛ, -, -, -, -, -, -⟩ := C.toChain.std
+  have hΛ : 0 ≤ Λ := C.toChain.std.1
+  have hΔ : 1 ≤ Δ := C.toChain.std.2.1
+  have hLΛ : 1000000 * Δ * Λ < 1 / 100000 := C.toChain.std.2.2.2.2.1
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := C.toChain.small_BAS
-  have hΔ0 : 0 < Δ := by linarith
-  set a := C.planes₂.ref ⟨x, hx⟩ with ha
-  have hfun : blockRestrict (firstKeepTags_GAF5 P.toLocalChartFamily P.zero (ρ a.1)) ∘
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
+  let a := C.planes₂.ref ⟨x, hx⟩
+  have ha : a = C.planes₂.ref ⟨x, hx⟩ := rfl
+  have hfun : blockRestrict (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+      (firstKeepTags_GAF5 P.toLocalChartFamily P.zero (ρ a.1)) ∘
       C.planes₂.model a = C.planes₂.prune a ∘ C.planes₂.model a := by
     funext u
     rw [Function.comp_apply, Function.comp_apply, C.planes₂.prune_eq, C.planes₂.model_eq,
       ContinuousLinearMap.id_apply]
     exact keep_sgpFull_CFSB P.toLocalChartFamily P.zero hΔ0 hΛ hLΛ _ _ _ _ _ u
-  have hdef : C.toChain.plane 2 x = LinearMap.range (fderiv ℝ
-      (blockRestrict (firstKeepTags_GAF5 P.toLocalChartFamily P.zero (ρ a.1)) ∘
-        C.planes₂.model a) (C.planes₂.coord a (C.planes₂.pre ⟨x, hx⟩)) :
-        ℝ →ₗ[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) := by
-    rw [hfun, C.plane_eq.2.2]
-    simp only [StagePlaneData_PLN.plane, hx, ↓reduceDIte]
-    rfl
+  have hdef := congrFun C.plane_eq.2.2 x
+  simp only [StagePlaneData_PLN.plane, hx, ↓reduceDIte, stagePlane_PLN] at hdef
+  rw [← hfun] at hdef
   refine ⟨hdef, fun i hi => ⟨?_, fun w hw => ?_⟩⟩
   · obtain ⟨hb, -, hpx⟩ := C.planes₂.pre_spec ⟨x, hx⟩
     have hPR := keep_projMap_CFSB P.toLocalChartFamily P.zero hΔ hΛ hsmall (.inr (.inl a)) 2
@@ -300,7 +292,6 @@ theorem cfs27_stage2_CFSB (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
         norm_num)
     change cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 2)
       (C.planes₂.pre ⟨x, hx⟩) = x at hpx
-    change blockRestrict (firstKeepTags_GAF5 P.toLocalChartFamily P.zero (ρ a.1)) _ = _ at hPR
     rw [← hpx, ← hPR]
     exact keep_deleted_CFSB P.toLocalChartFamily P.zero i hi _
   · rw [hdef] at hw

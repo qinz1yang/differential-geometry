@@ -513,6 +513,23 @@ private theorem order1CLM_metricPerturbationPath_jointContMDiffOn
   exact congrArg (fun t => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 4 ℝ E)
     (E := fun z : M => Tensor0SBundle.Tensor0SSpace 4 I z) p.1 t) rfl
 
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
+    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+private theorem order0CLM_apply_eq (x : M)
+    (A : Tensor0SBundle.TensorRSSpace 1 2 I x)
+    (DA : Tensor0SBundle.TensorRSSpace 1 3 I x)
+    (Z : Tensor0SBundle.Tensor0SSpace 2 I x) :
+    linearizedRicciConnectionDifferenceOrder0CLM (I := I) x A DA Z =
+      slotPermCLM (I := I) cdPerm43201 x (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) cdPerm3102 x (connContrCLM (I := I) 1 1 x A (Z))))
+      + slotPermCLM (I := I) cdPerm42301 x (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) cdPerm3102 x (connContrCLM (I := I) 1 1 x A (slotPermCLM (I := I) cdPerm210 x (Z)))))
+      + slotPermCLM (I := I) cdPerm43102 x (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) cdPerm3120 x (connContrCLM (I := I) 1 1 x A (Z))))
+      + slotPermCLM (I := I) cdPerm41302 x (connContrCLM (I := I) 2 1 x A (connContrCLM (I := I) 1 1 x A (slotPermCLM (I := I) cdPerm210 x (Z))))
+      + slotPermCLM (I := I) cdPerm41203 x (connContrCLM (I := I) 2 1 x A (connContrCLM (I := I) 1 1 x A (Z)))
+      + slotPermCLM (I := I) cdPerm42103 x (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) cdPerm3120 x (connContrCLM (I := I) 1 1 x A (slotPermCLM (I := I) cdPerm210 x (Z)))))
+      - slotPermCLM (I := I) cdPerm43012 x (connContrCLM (I := I) 1 2 x DA (Z))
+      - slotPermCLM (I := I) cdPerm42013 x (connContrCLM (I := I) 1 2 x DA (slotPermCLM (I := I) cdPerm210 x (Z))) := by
+  rfl
+
 omit [SigmaCompactSpace M] in
 set_option backward.isDefEq.respectTransparency false in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -600,8 +617,10 @@ private theorem order0CLM_metricPerturbationPath_jointContMDiffOn
               (jointField_add (I := I) (M := M) (d := 4) (S := S) _ _ hu₃ hu₄) hu₅) hu₆) hu₇)
         hu₈) hu₁) hu₂
   refine hsum.congr (fun p _ => ?_)
-  exact congrArg (fun t => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 4 ℝ E)
-    (E := fun z : M => Tensor0SBundle.Tensor0SSpace 4 I z) p.1 t) rfl
+  apply TotalSpace.mk_inj.mpr
+  simpa only [Af, DAf] using
+    (order0CLM_apply_eq (E := E) (H := H) (I := I) (M := M)
+      p.1 (Af p) (DAf p) (Z p))
 
 set_option backward.isDefEq.respectTransparency false in
 omit [CompactSpace M] in

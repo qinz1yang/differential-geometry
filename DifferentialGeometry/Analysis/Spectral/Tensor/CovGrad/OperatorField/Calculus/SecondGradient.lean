@@ -465,6 +465,21 @@ theorem curvatureDecompositionMonomialFibFixedFrame_eval (W : Π b : M, Tensor0S
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
+private lemma tensorRank2Section_sum_apply {ι : Type*} [Fintype ι]
+    (S : ι → Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯)
+    (x : M) :
+    (∑ i, S i) x = ∑ i, S i x := by
+  have h : ((∑ i, S i :
+      Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯) :
+        Π z : M, Tensor0SSpace 2 I z) =
+      ∑ i, (S i : Π z : M, Tensor0SSpace 2 I z) :=
+    map_sum (ContMDiffSection.coeAddHom I (Tensor0SModel 2 ℝ E) ∞
+      (fun z : M => Tensor0SSpace 2 I z)) S Finset.univ
+  simpa only [Finset.sum_apply] using congrFun h x
+
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+    [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
 theorem curvatureDecompositionMonomialFibFixedFrame_apply_section_contMDiff
     (W : Π b : M, Tensor0SSpace 2 I b)
     (hW : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
@@ -480,10 +495,12 @@ theorem curvatureDecompositionMonomialFibFixedFrame_apply_section_contMDiff
         (curvatureActionMonomialFrameTrace (I := I) (M := M) W σ B x (Y x))) := by
   classical
   let _ := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 4
-  set Yσ : Cₛ^∞⟮I; Tensor0SModel 4 ℝ E, fun z : M => Tensor0SSpace 4 I z⟯ :=
-    { toFun := fun x : M => tensorRank4PermuteCLM (I := I) (M := M) x σ (Y x)
-      contMDiff_toFun := slotPerm4Fib_apply_section_contMDiff (I := I) (M := M) σ Y }
-    with hYσ_def
+  let Yσ : Π x : M, Tensor0SSpace 4 I x :=
+    fun x => tensorRank4PermuteCLM (I := I) (M := M) x σ (Y x)
+  have hYσ : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 4 ℝ E)) ∞
+      (fun x : M => TotalSpace.mk' (Tensor0SModel 4 ℝ E)
+        (E := fun z : M => Tensor0SSpace 4 I z) x (Yσ x)) :=
+    slotPerm4Fib_apply_section_contMDiff (I := I) (M := M) σ Y
   have hsummand : ∀ a b : Fin (Module.finrank ℝ E),
       ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
         (fun x : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
@@ -513,19 +530,17 @@ theorem curvatureDecompositionMonomialFibFixedFrame_apply_section_contMDiff
           (Tensor0SPartialEval.tensor0SPartialEval I M (s := 3)
             (fun z => Yσ z) (fun z => B a z) x)) :=
       Tensor0SPartialEval.contMDiff_tensor0SPartialEval I M (s := 3)
-        (fun z => Yσ z) Yσ.contMDiff (fun z => B a z) (hB a)
-    set Z3 : Cₛ^∞⟮I; Tensor0SModel 3 ℝ E, fun z : M => Tensor0SSpace 3 I z⟯ :=
-      { toFun := fun x : M => Tensor0SPartialEval.tensor0SPartialEval I M (s := 3)
-          (fun z => Yσ z) (fun z => B a z) x
-        contMDiff_toFun := hfeed1 }
-      with hZ3_def
+        (fun z => Yσ z) hYσ (fun z => B a z) (hB a)
+    let Z3 : Π x : M, Tensor0SSpace 3 I x :=
+      fun x => Tensor0SPartialEval.tensor0SPartialEval I M (s := 3)
+        (fun z => Yσ z) (fun z => B a z) x
     have hfeed2 : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
         (fun x : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
           (E := fun z : M => Tensor0SSpace 2 I z) x
           (Tensor0SPartialEval.tensor0SPartialEval I M (s := 2)
             (fun z => Z3 z) (fun z => B b z) x)) :=
       Tensor0SPartialEval.contMDiff_tensor0SPartialEval I M (s := 2)
-        (fun z => Z3 z) Z3.contMDiff (fun z => B b z) (hB b)
+        (fun z => Z3 z) hfeed1 (fun z => B b z) (hB b)
     have hsmul := ContMDiff.smul_section
       (f := fun x : M => Tensor0SSpace.toModel (𝕜 := ℝ) (W x) ![(B a x : E), (B b x : E)])
       (s := fun x : M => Tensor0SPartialEval.tensor0SPartialEval I M (s := 2)
@@ -534,49 +549,26 @@ theorem curvatureDecompositionMonomialFibFixedFrame_apply_section_contMDiff
     refine hsmul.congr ?_
     intro x
     rfl
-  set S : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) →
+  let S : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) →
       Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯ :=
     fun a b =>
       { toFun := fun x : M => curvatureActionMonomialCLM (I := I) (M := M) x
           (Tensor0SSpace.toModel (𝕜 := ℝ) (W x) ![(B a x : E), (B b x : E)]) σ
           (B a x) (B b x) (Y x)
-        contMDiff_toFun := hsummand a b } with hS_def
-  set Stot : Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯ :=
-    ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), S a b with hStot_def
+        contMDiff_toFun := hsummand a b }
+  let Stot : Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯ :=
+    ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), S a b
   have hStot := Stot.contMDiff
   refine hStot.congr ?_
   intro x
   refine congrArg (TotalSpace.mk' (Tensor0SModel 2 ℝ E)
     (E := fun z : M => Tensor0SSpace 2 I z) x) ?_
-  rw [curvatureActionMonomialFrameTrace, hStot_def]
-  have hcoeOuter : ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), S a b :
-      Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯) :
-        Π z : M, Tensor0SSpace 2 I z) =
-      ∑ a : Fin (Module.finrank ℝ E),
-        ((∑ b : Fin (Module.finrank ℝ E), S a b :
-          Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯) :
-          Π z : M, Tensor0SSpace 2 I z) :=
-    map_sum (ContMDiffSection.coeAddHom I (Tensor0SModel 2 ℝ E) ∞
-      (fun z : M => Tensor0SSpace 2 I z))
-      (fun a => ∑ b : Fin (Module.finrank ℝ E), S a b) Finset.univ
-  have hcoeInner : ∀ a : Fin (Module.finrank ℝ E),
-      ((∑ b : Fin (Module.finrank ℝ E), S a b :
-        Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯) :
-        Π z : M, Tensor0SSpace 2 I z) =
-      ∑ b : Fin (Module.finrank ℝ E), ((S a b : Π z : M, Tensor0SSpace 2 I z)) := fun a =>
-    map_sum (ContMDiffSection.coeAddHom I (Tensor0SModel 2 ℝ E) ∞
-      (fun z : M => Tensor0SSpace 2 I z)) (fun b => S a b) Finset.univ
-  have hsum : ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), S a b :
-      Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯) :
-        Π z : M, Tensor0SSpace 2 I z) x =
-      ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        (S a b : Π z : M, Tensor0SSpace 2 I z) x := by
-    rw [hcoeOuter, Finset.sum_apply]
-    refine Finset.sum_congr rfl (fun a _ => ?_)
-    rw [hcoeInner a, Finset.sum_apply]
-  rw [hsum, sum_apply]
+  change _ = ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), S a b :
+      Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯) x)
+  rw [curvatureActionMonomialFrameTrace]
+  rw [tensorRank2Section_sum_apply, sum_apply]
   refine Finset.sum_congr rfl (fun a _ => ?_)
-  rw [sum_apply]
+  rw [tensorRank2Section_sum_apply, sum_apply]
   rfl
 
 def curvatureActionMonomialTrace (g₁ : SmoothRiemannianMetric I M)

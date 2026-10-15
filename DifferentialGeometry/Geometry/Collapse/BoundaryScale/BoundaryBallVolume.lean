@@ -271,7 +271,7 @@ private theorem halfSpace_chart_ratio
         ENNReal.ofReal ((euclideanThreeUnitBallVolume / 2) * R ^ 3) := by
     rw [Geometry.Measure.measure_ball_inter_nonnegative_halfspace volume ell hell,
       Measure.addHaar_ball volume 0 hR.le]
-    simp only [finrank_euclideanSpace_fin] at *
+    simp only [finrank_euclideanSpace_fin]
     have hunit : (volume : Measure BoundaryEuStd) (Metric.ball 0 1) =
         ENNReal.ofReal (euclideanUnitBallVolume 3) := by
       rw [InnerProductSpace.volume_ball]

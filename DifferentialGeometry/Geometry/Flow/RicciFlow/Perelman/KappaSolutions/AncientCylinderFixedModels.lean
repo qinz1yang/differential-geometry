@@ -98,17 +98,20 @@ theorem ancientKappa_null_plane_fixed_cylinder_smooth_models {kappa : ℝ}
   obtain ⟨T, hT, Psi, hproduct, hsurj, hcases⟩ :=
     ancientKappa_null_plane_fixed_cylinder_deck_fibres F hF hdim
       t₀ ht₀ x₀ v₀ w₀ hplane hnull
+  refine ⟨T, hT, ?_⟩
   have hlocal := fixedCylinder_local F Psi
   have hcover := fixedCylinder_covering F Psi
   rcases hcases with ⟨_, hsingle⟩ | ⟨_, hsphere | ⟨c, hdiagonal⟩⟩
-  · have hinj : Function.Injective (fun p : Cylinder => UniversalCover.proj (Psi p)) :=
+  · refine ⟨Psi, hproduct, hlocal, hcover, hsurj, Or.inl ?_⟩
+    have hinj : Function.Injective (fun p : Cylinder => UniversalCover.proj (Psi p)) :=
       fun p q hpq => ((hsingle p q).mp hpq).symm
     obtain ⟨d, hd⟩ := cylinderCover_exists_diffeomorph_of_injective Psi hinj hsurj
-    exact ⟨T, hT, Psi, hproduct, hlocal, hcover, hsurj, Or.inl ⟨⟨d, hd⟩, hsingle⟩⟩
+    exact ⟨⟨d, hd⟩, hsingle⟩
   · have hfibres : ∀ p q : Cylinder,
         UniversalCover.proj (Psi p) = UniversalCover.proj (Psi q) ↔
           q = p ∨ q = (-p.1, p.2) := by
       simpa only [fixedCylinder_antipodal] using hsphere
+    refine ⟨Psi, hproduct, hlocal, hcover, hsurj, Or.inr (Or.inl ⟨?_, hfibres⟩)⟩
     obtain ⟨d, hd⟩ := SphereAntipodalQuotient.exists_product_homeomorph
       (fun p : Cylinder => UniversalCover.proj (Psi p))
       hlocal.contMDiff.continuous hlocal.isOpenMap hsurj hfibres
@@ -120,12 +123,12 @@ theorem ancientKappa_null_plane_fixed_cylinder_smooth_models {kappa : ℝ}
       SphereAntipodalQuotient.productProjection hq
       SphereAntipodalQuotient.surjective_productProjection
       (fun p : Cylinder => UniversalCover.proj (Psi p)) hlocal d hd
-    refine ⟨T, hT, Psi, hproduct, hlocal, hcover, hsurj,
-      Or.inr (Or.inl ⟨⟨D, ?_⟩, hfibres⟩)⟩
+    refine ⟨D, ?_⟩
     intro p
     rw [hD]
     exact hd p
-  · let Psi' := (cylinderLineTranslation c).trans Psi
+  · let Psi' : Cylinder ≃ₘ⟮CylinderI, I⟯ UniversalCover F.M :=
+      (cylinderLineTranslation c).trans Psi
     have hlocal' := fixedCylinder_local F Psi'
     have hcover' := fixedCylinder_covering F Psi'
     have hsurj' := cylinderDeck_recenter_surjective Psi hsurj c
@@ -134,6 +137,9 @@ theorem ancientKappa_null_plane_fixed_cylinder_smooth_models {kappa : ℝ}
           q = p ∨ q = (-p.1, -p.2) := by
       simpa only [fixedCylinder_antipodal] using
         cylinderDeck_recenter_fibres Psi c hdiagonal
+    have hproduct' := cylinderLineTranslation_trans_pullback
+      F.S.family.metric T Psi hproduct c
+    refine ⟨Psi', hproduct', hlocal', hcover', hsurj', Or.inr (Or.inr ⟨?_, hfibres⟩)⟩
     obtain ⟨d, hd⟩ := CylinderDiagonalQuotient.exists_homeomorph
       (fun p : Cylinder => UniversalCover.proj (Psi' p))
       hlocal'.contMDiff.continuous hlocal'.isOpenMap hsurj' hfibres
@@ -141,10 +147,7 @@ theorem ancientKappa_null_plane_fixed_cylinder_smooth_models {kappa : ℝ}
       CylinderDiagonalQuotient.proj CylinderDiagonalQuotient.isLocalDiffeomorph_proj
       CylinderDiagonalQuotient.surjective_proj
       (fun p : Cylinder => UniversalCover.proj (Psi' p)) hlocal' d hd
-    have hproduct' := cylinderLineTranslation_trans_pullback
-      F.S.family.metric T Psi hproduct c
-    refine ⟨T, hT, Psi', hproduct', hlocal', hcover', hsurj',
-      Or.inr (Or.inr ⟨⟨D, ?_⟩, hfibres⟩)⟩
+    refine ⟨D, ?_⟩
     intro p
     rw [hD]
     exact hd p

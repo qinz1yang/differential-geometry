@@ -123,10 +123,8 @@ theorem homTensorRSFieldApply_sub_left (g : SmoothRiemannianMetric I M) (r a c :
       homTensorRSFieldApply (I := I) (M := M) g r a c Qa W - homTensorRSFieldApply (I := I) (M := M)
         g r a c Qb W := by
   apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  rw [SmoothCcTensor.toSection_sub]
-  rfl
+  symm
+  apply SmoothCcTensor.toSection_sub
 
 noncomputable def homTensorRSCovGradSec (g : SmoothRiemannianMetric I M) (r a c : ℕ)
     (Q : HomTensorRSField (E := E) (M := M) r a c I) : HomTensorRSField (E := E) (M := M) r a

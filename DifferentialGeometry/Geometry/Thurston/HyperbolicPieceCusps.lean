@@ -137,12 +137,13 @@ theorem mem_range_collarDeckHom (e : p ⁻¹' {φ (t₀, s₀)}) (g : coveringDe
     (hg : g ∈ MulAction.stabilizer (coveringDeckGroup p)
       (connectedComponentIn (p ⁻¹' range φ) e)) :
     g ∈ (collarDeckHom hp hsurj hφ s₀ t₀ e).range := by
+  let e' : E3 := g⁻¹ • (e : E3)
   have := connectedSpace_ioo
   have he : (e : E3) ∈ p ⁻¹' range φ := by
     change p e ∈ range φ
     rw [e.2]
     exact ⟨_, rfl⟩
-  have hg' : g⁻¹ • (e : E3) ∈ connectedComponentIn (p ⁻¹' range φ) e := by
+  have hg' : e' ∈ connectedComponentIn (p ⁻¹' range φ) e := by
     rw [← smul_connectedComponentIn_eq_self_iff _ _ he]
     exact (MulAction.mem_stabilizer_iff.mp (inv_mem hg))
   have hopen : IsOpen (connectedComponentIn (p ⁻¹' range φ) (e : E3)) :=
@@ -168,20 +169,11 @@ theorem mem_range_collarDeckHom (e : p ⁻¹' {φ (t₀, s₀)}) (g : coveringDe
     hφ.isEmbedding.toHomeomorph_symm_apply
   let γ' : Path (t₀, s₀) (t₀, s₀) :=
     { toFun := fun t => H.symm ⟨β t, hδW t⟩
-      continuous_toFun := H.symm.continuous.comp (by fun_prop)
+      continuous_toFun := H.symm.continuous.comp (β.continuous.subtype_mk hδW)
       source' := by
-        change H.symm ⟨p (δ 0), _⟩ = _
-        simp only [Path.source]
-        convert hH (t₀, s₀) using 2
-        exact Subtype.ext e.2
+        exact (congrArg H.symm (Subtype.ext β.source)).trans (hH (t₀, s₀))
       target' := by
-        change H.symm ⟨p (δ 1), _⟩ = _
-        simp only [Path.target]
-        convert hH (t₀, s₀) using 2
-        apply Subtype.ext
-        change p (g⁻¹ • (e : E3)) = _
-        rw [coveringDeckGroup_map (p := p)]
-        exact e.2 }
+        exact (congrArg H.symm (Subtype.ext β.target)).trans (hH (t₀, s₀)) }
   have hφγ : ∀ t, φ (γ' t) = β t := fun t => by
     change φ (H.symm ⟨β t, hδW t⟩) = β t
     have h := congrArg Subtype.val (H.apply_symm_apply ⟨β t, hδW t⟩)
@@ -202,7 +194,7 @@ theorem mem_range_collarDeckHom (e : p ⁻¹' {φ (t₀, s₀)}) (g : coveringDe
     rw [h2]
     rfl
   have hmono : (hp.monodromy (FundamentalGroup.map (collarTorus hφ s₀) t₀ a) e : E3) =
-      g⁻¹ • (e : E3) := by
+      e' := by
     change (hp.monodromy (FundamentalGroup.toPath
       (FundamentalGroup.map (collarTorus hφ s₀) t₀ a)) e : E3) = _
     rw [← hβ]

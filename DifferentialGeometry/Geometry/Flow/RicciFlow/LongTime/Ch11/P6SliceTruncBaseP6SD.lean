@@ -100,11 +100,11 @@ theorem inv_max_scalar_sub_le_of_time_local_derivative_control_lt_P6SD
           rw [hfun] at hRw
           have hb := hstageBound wI haw hw.2.le hw.2 (H.activeStage t) hactive
             (H.activeStage_mono hat) le_rfl (hbc.trans_lt hw.1) (hw.2.trans_le t.2.2)
-          have hd := hb (by simpa only [A.endpoint_eq] using hRw)
+          simp only [A.endpoint_eq] at hb
           change |derivWithin (fun s => G.flow.scalar s y) (Iic w) w| ≤
             Ctime * ((fun s => G.flow.scalar s y) w) ^ 2
           rw [hfun]
-          simpa only [A.endpoint_eq] using hd)
+          exact hb hRw)
       change LipschitzOnWith Ctime (fun w => (max M ((fun s => G.flow.scalar s y) w))⁻¹)
         (Icc c (t : ℝ)) at hh
       rw [hfun] at hh
@@ -120,66 +120,61 @@ theorem inv_max_scalar_sub_le_of_time_local_derivative_control_lt_P6SD
       subst w
       simp only [edist_self, mul_zero, le_refl]
   intro v hav hvt
-  have hrec :
-      |(max M (metricScalarAt (H.stageMetric (H.activeStage v) v)
-          (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))))⁻¹ -
-        (max M (metricScalarAt (H.stageMetric (H.activeStage t) t) y))⁻¹| ≤
-        Ctime * ((t : ℝ) - v) := by
-    rcases (H.activeStage_mono hvt).lt_or_eq with hlt | heq
-    · have hjlast : H.activeStage v ≠ Fin.last H.eventCount :=
-        ne_of_lt (hlt.trans_le (Fin.le_last _))
-      obtain ⟨i, hi⟩ := Fin.exists_castSucc_eq.mpr hjlast
-      have hf : H.activeStage a ≤ i.castSucc := by rw [hi]; exact H.activeStage_mono hav
-      have hil : i.castSucc < H.activeStage t := by simpa only [hi] using hlt
-      have hl : i.succ ≤ H.activeStage t := Fin.castSucc_lt_iff_succ_le.mp hil
-      have hvdom : (v : ℝ) ∈ Ico (H.time i.castSucc) (H.time i.succ) := by
-        have hd := H.activeStage_mem v
-        rw [← hi] at hd
-        simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using hd
-      have hstep := inv_max_scalar_sub_endpoint_le_on_time_window_P6SB2 A hM i hf hl hvdom
-        (fun j hfj hjl w hw hvw hRw => by
-          have haw : (a : ℝ) ≤ w := (show (a : ℝ) ≤ v from hav).trans hvw
-          have hwlt : w < (t : ℝ) :=
-            hw.2.trans_le ((H.time_strictMono.monotone hjl).trans (H.activeStage_time_le t))
-          have hwt : w ≤ (t : ℝ) := hwlt.le
-          let wI : Icc (0 : ℝ) H.horizon := ⟨w, a.2.1.trans haw, hwt.trans t.2.2⟩
-          have hactive : H.activeStage wI = j.castSucc :=
-            (H.mem_stageDomain_iff wI j.castSucc).mp (by
-              simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
-                (show w ∈ Ico (H.time j.castSucc) (H.time j.succ) from ⟨hw.1.le, hw.2⟩))
-          have hb := hstageBound wI haw hwt hwlt j.castSucc hactive (hf.trans hfj)
-            (j.castSucc_lt_succ.le.trans hjl) hw.1
-            (hw.2.trans_le (H.time_le_horizon_at j.succ))
-          simp only [ObservedHistory.stageMetric_castSucc_apply] at hb
-          exact hb hRw)
-      have hab : (a : ℝ) ≤ H.time (H.activeStage t) :=
-        (show (a : ℝ) ≤ v from hav).trans (hvdom.2.le.trans (H.time_strictMono.monotone hl))
-      have hc : c = H.time (H.activeStage t) := max_eq_right hab
-      have htop := hlip.dist_le_mul (H.time (H.activeStage t))
-        ⟨hc.le, H.activeStage_time_le t⟩ (t : ℝ) ⟨hct, le_rfl⟩
-      rw [Real.dist_eq, Real.dist_eq, abs_sub_comm (H.time (H.activeStage t)) (t : ℝ),
-        abs_of_nonneg (sub_nonneg.mpr (H.activeStage_time_le t))] at htop
-      simp only [H.stageMetric_initial] at htop
-      rw [hvalue_eq _ _ hi.symm (H.activeStage_mono hav) (H.activeStage_mono hvt)
-        hf (i.castSucc_lt_succ.le.trans hl) v, ObservedHistory.stageMetric_castSucc_apply]
-      have htri := abs_sub_le
-        ((max M ((H.event i).incoming.flow.scalar v
-          (A.point i.castSucc hf (i.castSucc_lt_succ.le.trans hl))))⁻¹)
-        ((max M (metricScalarAt (H.initialMetric (H.activeStage t)) y))⁻¹)
-        ((max M (metricScalarAt (H.stageMetric (H.activeStage t) t) y))⁻¹)
-      change |(max M ((H.event i).incoming.flow.scalar v
-        (A.point i.castSucc hf (i.castSucc_lt_succ.le.trans hl))))⁻¹ - _| ≤ _
-      nlinarith
-    · have hvbirth : H.time (H.activeStage t) ≤ (v : ℝ) := by
-        rw [← heq]
-        exact H.activeStage_time_le v
-      have hvc : c ≤ (v : ℝ) := max_le hav hvbirth
-      have hh := hlip.dist_le_mul (v : ℝ) ⟨hvc, hvt⟩ (t : ℝ) ⟨hct, le_rfl⟩
-      rw [hvalue_eq _ _ heq (H.activeStage_mono hav) (H.activeStage_mono hvt)
-        (H.activeStage_mono hat) le_rfl v, A.endpoint_eq]
-      simpa only [Real.dist_eq, abs_sub_comm (v : ℝ) (t : ℝ),
-        abs_of_nonneg (sub_nonneg.mpr (show (v : ℝ) ≤ t from hvt))] using hh
-  exact hrec
+  rcases (H.activeStage_mono hvt).lt_or_eq with hlt | heq
+  · have hjlast : H.activeStage v ≠ Fin.last H.eventCount :=
+      ne_of_lt (hlt.trans_le (Fin.le_last _))
+    obtain ⟨i, hi⟩ := Fin.exists_castSucc_eq.mpr hjlast
+    have hf : H.activeStage a ≤ i.castSucc := by rw [hi]; exact H.activeStage_mono hav
+    have hil : i.castSucc < H.activeStage t := by simpa only [hi] using hlt
+    have hl : i.succ ≤ H.activeStage t := Fin.castSucc_lt_iff_succ_le.mp hil
+    have hvdom : (v : ℝ) ∈ Ico (H.time i.castSucc) (H.time i.succ) := by
+      have hd := H.activeStage_mem v
+      rw [← hi] at hd
+      simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using hd
+    have hstep := inv_max_scalar_sub_endpoint_le_on_time_window_P6SB2 A hM i hf hl hvdom
+      (fun j hfj hjl w hw hvw hRw => by
+        have haw : (a : ℝ) ≤ w := (show (a : ℝ) ≤ v from hav).trans hvw
+        have hwlt : w < (t : ℝ) :=
+          hw.2.trans_le ((H.time_strictMono.monotone hjl).trans (H.activeStage_time_le t))
+        have hwt : w ≤ (t : ℝ) := hwlt.le
+        let wI : Icc (0 : ℝ) H.horizon := ⟨w, a.2.1.trans haw, hwt.trans t.2.2⟩
+        have hactive : H.activeStage wI = j.castSucc :=
+          (H.mem_stageDomain_iff wI j.castSucc).mp (by
+            simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
+              (show w ∈ Ico (H.time j.castSucc) (H.time j.succ) from ⟨hw.1.le, hw.2⟩))
+        have hb := hstageBound wI haw hwt hwlt j.castSucc hactive (hf.trans hfj)
+          (j.castSucc_lt_succ.le.trans hjl) hw.1
+          (hw.2.trans_le (H.time_le_horizon_at j.succ))
+        simp only [ObservedHistory.stageMetric_castSucc_apply] at hb
+        exact hb hRw)
+    have hab : (a : ℝ) ≤ H.time (H.activeStage t) :=
+      (show (a : ℝ) ≤ v from hav).trans (hvdom.2.le.trans (H.time_strictMono.monotone hl))
+    have hc : c = H.time (H.activeStage t) := max_eq_right hab
+    have htop := hlip.dist_le_mul (H.time (H.activeStage t))
+      ⟨hc.le, H.activeStage_time_le t⟩ (t : ℝ) ⟨hct, le_rfl⟩
+    rw [Real.dist_eq, Real.dist_eq, abs_sub_comm (H.time (H.activeStage t)) (t : ℝ),
+      abs_of_nonneg (sub_nonneg.mpr (H.activeStage_time_le t))] at htop
+    simp only [H.stageMetric_initial] at htop
+    rw [hvalue_eq _ _ hi.symm (H.activeStage_mono hav) (H.activeStage_mono hvt)
+      hf (i.castSucc_lt_succ.le.trans hl) v, ObservedHistory.stageMetric_castSucc_apply]
+    have htri := abs_sub_le
+      ((max M ((H.event i).incoming.flow.scalar v
+        (A.point i.castSucc hf (i.castSucc_lt_succ.le.trans hl))))⁻¹)
+      ((max M (metricScalarAt (H.initialMetric (H.activeStage t)) y))⁻¹)
+      ((max M (metricScalarAt (H.stageMetric (H.activeStage t) t) y))⁻¹)
+    change |(max M ((H.event i).incoming.flow.scalar v
+      (A.point i.castSucc hf (i.castSucc_lt_succ.le.trans hl))))⁻¹ - _| ≤ _
+    refine htri.trans ((add_le_add hstep htop).trans_eq ?_)
+    ring
+  · have hvbirth : H.time (H.activeStage t) ≤ (v : ℝ) := by
+      rw [← heq]
+      exact H.activeStage_time_le v
+    have hvc : c ≤ (v : ℝ) := max_le hav hvbirth
+    have hh := hlip.dist_le_mul (v : ℝ) ⟨hvc, hvt⟩ (t : ℝ) ⟨hct, le_rfl⟩
+    rw [hvalue_eq _ _ heq (H.activeStage_mono hav) (H.activeStage_mono hvt)
+      (H.activeStage_mono hat) le_rfl v, A.endpoint_eq]
+    simpa only [Real.dist_eq, abs_sub_comm (v : ℝ) (t : ℝ),
+      abs_of_nonneg (sub_nonneg.mpr (show (v : ℝ) ≤ t from hvt))] using hh
 
 /-- **trace 上的标量下界（bootstrap，`hbound` 只在 `v < t` 要求，`_P6SD`，PROVED）**：导数界只在 `{R > M}` 上要求；端点
 `R(t, y) > 2M` 且 `Ctime·R(t, y)·(t − a) ≤ 1/2` ⇒ 整段 `[a, t]` 上 trace 点 `R > M`（实际

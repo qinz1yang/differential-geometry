@@ -137,18 +137,19 @@ theorem ancient_fixed_universal_cover_product_of_surface_product
     change ((U.family.metric t).sliceFst (0 : ℝ)).inner y v w = _
     rw [SmoothRiemannianMetric.sliceFst_inner, hUprod t ht,
       SmoothRiemannianMetric.prod_inner]
-    simp
+    change _ + inner ℝ (0 : ℝ) 0 = _
+    rw [inner_zero_left, add_zero]
   have hUprod' (t : ℝ) (ht : t < 0) :
       U.family.metric t = (g t).prod (euclideanMetric (E := ℝ)) := by
     rw [hslice t ht]
     exact hUprod t ht
   have hUprod0 : U.family.metric 0 = (g 0).prod (euclideanMetric (E := ℝ)) :=
     hU.smoothMetric.eq_sliceFst_prod_at_terminal_of_lt
-      (by intro t ht; simpa using ht) (euclideanMetric (E := ℝ)) (0 : ℝ) hUprod'
+      (by intro t ht; exact ht) (euclideanMetric (E := ℝ)) (0 : ℝ) hUprod'
   have hUall : ∀ t ∈ ancientTimeInterval.carrier,
       U.family.metric t = (g t).prod (euclideanMetric (E := ℝ)) := by
     intro t ht
-    have ht0 : t ≤ 0 := by simpa using ht
+    have ht0 : t ≤ 0 := ht
     rcases lt_or_eq_of_le ht0 with hlt | rfl
     · exact hUprod' t hlt
     · exact hUprod0

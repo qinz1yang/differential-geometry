@@ -61,12 +61,12 @@ theorem exists_forall_Icc_scalar_riemannNorm_metric_close {t₀ ζ : ℝ} (ht₀
     G.continuousOn_riemannNorm
   obtain ⟨δ₁, hδ₁, h₁⟩ := exists_forall_abs_sub_lt_of_continuousOn hsc ht₀ (half_pos hζ)
   obtain ⟨δ₂, hδ₂, h₂⟩ := exists_forall_abs_sub_lt_of_continuousOn hrn ht₀ (half_pos hζ)
-  have hb : (t₀ + s) / 2 < s := by linarith [ht₀.2]
+  have hb : (t₀ + s) / 2 < s := by linarith only [ht₀.2]
   obtain ⟨K, hK⟩ := G.exists_forall_Icc_riemannNorm_le hb
   set K' : ℝ := max K 0 with hK'def
   have hK'0 : 0 ≤ K' := le_max_right _ _
   set L : ℝ := Real.log (1 + ζ) with hLdef
-  have hL : 0 < L := Real.log_pos (by linarith)
+  have hL : 0 < L := Real.log_pos (by linarith only [hζ])
   have hs : 0 < s - t₀ := sub_pos.mpr ht₀.2
   set δ : ℝ := min (min (δ₁ / 2) (δ₂ / 2)) (min ((s - t₀) / 2) (L / (36 * (K' + 1))))
     with hδdef
@@ -76,14 +76,17 @@ theorem exists_forall_Icc_scalar_riemannNorm_metric_close {t₀ ζ : ℝ} (ht₀
   have hδd : δ ≤ L / (36 * (K' + 1)) := (min_le_right _ _).trans (min_le_right _ _)
   have hδ : 0 < δ := lt_min (lt_min (half_pos hδ₁) (half_pos hδ₂))
     (lt_min (half_pos hs) (div_pos hL (by positivity)))
-  refine ⟨δ, hδ, by linarith, fun t ht t' ht' x => ?_⟩
+  refine ⟨δ, hδ, by linarith only [hδc, ht₀.2], fun t ht t' ht' x => ?_⟩
   have hmem : ∀ r ∈ Icc (max a (t₀ - δ)) (t₀ + δ), r ∈ Ico a s ∧ |r - t₀| < δ₁ ∧
       |r - t₀| < δ₂ ∧ r ∈ Icc a ((t₀ + s) / 2) := by
     intro r hr
     have hra : a ≤ r := (le_max_left _ _).trans hr.1
     have hrl : t₀ - δ ≤ r := (le_max_right _ _).trans hr.1
-    have habs : |r - t₀| ≤ δ := abs_sub_le_iff.mpr ⟨by linarith [hr.2], by linarith⟩
-    exact ⟨⟨hra, by linarith [hr.2]⟩, by linarith, by linarith, ⟨hra, by linarith [hr.2]⟩⟩
+    have habs : |r - t₀| ≤ δ :=
+      abs_sub_le_iff.mpr ⟨by linarith only [hr.2], by linarith only [hrl]⟩
+    exact ⟨⟨hra, by linarith only [hr.2, hδc, ht₀.2]⟩,
+      by linarith only [habs, hδa, hδ₁], by linarith only [habs, hδb, hδ₂],
+      ⟨hra, by linarith only [hr.2, hδc]⟩⟩
   obtain ⟨hti, ht1, ht2, htK⟩ := hmem t ht
   obtain ⟨hti', ht1', ht2', htK'⟩ := hmem t' ht'
   refine ⟨?_, ?_, fun v => ?_⟩
@@ -92,13 +95,13 @@ theorem exists_forall_Icc_scalar_riemannNorm_metric_close {t₀ ζ : ℝ} (ht₀
     simp only at e e'
     rw [abs_sub_lt_iff] at e e'
     rw [abs_le]
-    constructor <;> linarith
+    constructor <;> linarith only [e.1, e.2, e'.1, e'.2]
   · have e := h₂ t hti ht2 x
     have e' := h₂ t' hti' ht2' x
     simp only at e e'
     rw [abs_sub_lt_iff] at e e'
     rw [abs_le]
-    constructor <;> linarith
+    constructor <;> linarith only [e.1, e.2, e'.1, e'.2]
   · have hRm : ∀ r ∈ Icc (max a (t₀ - δ)) (t₀ + δ),
         normSq0S (G.flow.base.metric r) x 4 (G.flow.base.rm04 r x) ≤ K' ^ 2 := by
       intro r hr
@@ -107,24 +110,26 @@ theorem exists_forall_Icc_scalar_riemannNorm_metric_close {t₀ ζ : ℝ} (ht₀
         (G.flow.base.rm04 r x))
       have hn : 0 ≤ G.riemannNorm r x := Real.sqrt_nonneg _
       rw [riemannNorm] at hle hn
-      nlinarith
+      nlinarith only [hsq, hle, hn, hK'0]
     have hcmp := (metric_inner_exp_bounds_of_curvature_bound G.flow G.equation
       (a := max a (t₀ - δ)) (b := t₀ + δ) (C := K' ^ 2)
       (fun r hr => (hmem r hr).1)
-      (fun r hr => ⟨(le_max_left _ _).trans_lt hr.1, by linarith [hr.2]⟩) x hRm ht ht' v).2
+      (fun r hr => ⟨(le_max_left _ _).trans_lt hr.1,
+        by linarith only [hr.2, hδc, ht₀.2]⟩) x hRm ht ht' v).2
     have hdim : (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) : ℝ) = 3 := by simp
     rw [hdim, Real.sqrt_sq hK'0] at hcmp
     have habs : |t - t'| ≤ 2 * δ := by
       have h1 := (le_max_right a (t₀ - δ)).trans ht.1
       have h2 := (le_max_right a (t₀ - δ)).trans ht'.1
-      exact abs_sub_le_iff.mpr ⟨by linarith [ht.2], by linarith [ht'.2]⟩
+      exact abs_sub_le_iff.mpr
+        ⟨by linarith only [ht.2, h2], by linarith only [ht'.2, h1]⟩
     have hKδ : 36 * (K' + 1) * δ ≤ L := by
       rw [le_div_iff₀ (by positivity)] at hδd
-      linarith
+      linarith only [hδd]
     have hexp : 2 * (3 : ℝ) ^ 2 * K' * |t - t'| ≤ L := by
       have := mul_le_mul_of_nonneg_left habs (by positivity : (0 : ℝ) ≤ 18 * K')
-      nlinarith
-    have hL1 : Real.exp L = 1 + ζ := Real.exp_log (by linarith)
+      nlinarith only [this, hKδ, hδ]
+    have hL1 : Real.exp L = 1 + ζ := Real.exp_log (by linarith only [hζ])
     calc (G.flow.base.metric t).inner x v v
         ≤ Real.exp (2 * (3 : ℝ) ^ 2 * K' * |t - t'|) * (G.flow.base.metric t').inner x v v :=
           hcmp

@@ -129,9 +129,9 @@ theorem exists_windowed_spatial_neck_center_transfer_threshold
   let A := 486 * K * (1 + 3 * K)
   let L := max (rho + R * Real.sqrt K) (8 * rho) + 1
   have hKpos : 0 < K := zero_lt_one.trans_le hK
-  have hB : 0 < B := by dsimp [B]; positivity
-  have hA : 0 < A := by dsimp [A]; positivity
-  have hL : 0 < L := by dsimp [L]; positivity
+  have hB : 0 < B := by dsimp only [B]; positivity
+  have hA : 0 < A := by dsimp only [A]; positivity
+  have hL : 0 < L := by dsimp only [L]; positivity
   let delta0 := min (L⁻¹ ^ 2)
     (min (2 * alpha) (min (1 / 4) (min A⁻¹ (neckSourceTolerance alpha / B))))
   refine ⟨delta0, lt_min (sq_pos_of_pos (inv_pos.mpr hL))
@@ -152,10 +152,11 @@ theorem exists_windowed_spatial_neck_center_transfer_threshold
       rw [modelRadius, Real.sqrt_sq (inv_nonneg.mpr hL.le), inv_inv]
     rwa [heq] at hh
   have houterbuffer : rho + R * Real.sqrt K ≤ modelRadius delta :=
-    (le_trans (le_max_left _ _) (by dsimp [L]; linarith)).trans hLbuffer
+    (le_max_left _ _).trans ((le_add_of_nonneg_right zero_le_one).trans hLbuffer)
   have hdistbuffer : 8 * rho ≤ modelRadius delta :=
-    (le_trans (le_max_right _ _) (by dsimp [L]; linarith)).trans hLbuffer
-  have hyrad : rho ≤ modelRadius delta := by nlinarith [houterbuffer, mul_nonneg hR.le (Real.sqrt_nonneg K)]
+    (le_max_right _ _).trans ((le_add_of_nonneg_right zero_le_one).trans hLbuffer)
+  have hyrad : rho ≤ modelRadius delta :=
+    (le_add_of_nonneg_right (mul_nonneg hR.le (Real.sqrt_nonneg K))).trans houterbuffer
   have hynorm := riemannianClosedBallOf_mono _ _ hyrad hy
   have hn : n ≤ modelOrder delta :=
     (Nat.ceil_le_ceil (inv_anti₀ W.eps_pos hdalpha)).trans (Nat.le_add_right _ 1)
@@ -193,7 +194,7 @@ theorem exists_windowed_spatial_neck_center_transfer_threshold
     rw [← ENNReal.ofReal_add hrho (mul_nonneg hR.le (Real.sqrt_nonneg K))] at htri
     exact htri.trans (ENNReal.ofReal_le_ofReal houterbuffer)
   obtain ⟨nk', hmap⟩ := nk.exists_transport_of_local_comparisons hQ W.embedding cmp
-    ha (by linarith) (mul_nonneg hB.le W.eps_pos.le) hbudget le_rfl rfl houter
+    ha (by linarith only [hsmall]) (mul_nonneg hB.le W.eps_pos.le) hbudget le_rfl rfl houter
     ((riemannianClosedBallOf_mono _ _ (le_add_of_nonneg_right zero_le_one)).trans W.buffered_ball)
   refine ⟨nk', hmap, hlo, hhi, ?_⟩
   have hp : W.model.basepoint ∈ riemannianClosedBallOf (W.model.S.base.metric 0)
@@ -208,7 +209,9 @@ theorem exists_windowed_spatial_neck_center_transfer_threshold
     ENNReal.toReal_le_of_le_ofReal hrho hy
   have hsqrt : Real.sqrt (1 + delta) ≤ 2 := by
     apply (Real.sqrt_le_iff).mpr
-    constructor <;> linarith
+    constructor
+    · norm_num
+    · linarith only [hdquarter]
   exact hdistance.trans ((mul_le_mul hsqrt hyreal ENNReal.toReal_nonneg
     (by norm_num : (0 : ℝ) ≤ 2)))
 

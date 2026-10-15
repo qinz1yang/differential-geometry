@@ -124,17 +124,12 @@ theorem finiteFullPreparedMetric_curve_mem_window_of_action_lt
       γ 0 ∈ Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ ρ / 32} →
       lRegularizedAction S poleClock γ 0 v < μ * ρ ^ 2 / (32 * v) - 2 * B * v ^ 3 →
       ∀ u ∈ Icc 0 v, γ u ∈ K := by
-  let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace ModelGE3 ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
-  let : IsManifold (𝓡 3) ∞ ModelGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
-  let : T2Space ModelGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
-  let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
-  let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
-  let Φ := F ∘ (w b).window
-  let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
-  let gQ := scaleMetric Q (d b).scalar_pos gRet
-  let K := Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ ρ}
-  dsimp only
+  intro instLPC instCS instM instT2
+  let := instLPC
+  let := instCS
+  let := instM
+  let := instT2
+  intro gRet F Φ Q gQ K
   intro Δ S hS poleClock γ v μ B hμ hB hγ htime hmetric hscalar hstart hact u hu
   by_contra hnot
   have hu0 : 0 < u := by
@@ -144,10 +139,11 @@ theorem finiteFullPreparedMetric_curve_mem_window_of_action_lt
     apply hnot
     obtain ⟨x, hx, hx0⟩ := hstart
     change ‖x.val‖ ≤ ρ / 32 at hx
-    exact ⟨x, (show ‖x.val‖ ≤ ρ by linarith), hx0⟩
-  have hge := finiteFullPreparedMetric_action_ge_of_leaves_window
-    I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w b heps hρ hρD
-    Δ S hS poleClock γ hμ hB hγ htime hmetric hscalar hstart ⟨u, ⟨hu0, hu.2⟩, hnot⟩
+    exact ⟨x, hx.trans (div_le_self hρ.le (by norm_num)), hx0⟩
+  have hge : μ * ρ ^ 2 / (32 * v) - 2 * B * v ^ 3 ≤ lRegularizedAction S poleClock γ 0 v :=
+    finiteFullPreparedMetric_action_ge_of_leaves_window
+      I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w b heps hρ hρD
+      Δ S hS poleClock γ hμ hB hγ htime hmetric hscalar hstart ⟨u, ⟨hu0, hu.2⟩, hnot⟩
   exact (not_lt_of_ge hge) hact
 
 end DifferentialGeometry.PDE.RicciFlow.StandardCap

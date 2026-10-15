@@ -387,11 +387,18 @@ private theorem restrictionCollar_smooth :
     exact restrictionOldAmbientCoordinate_source F B' b y x.val ho
   let g : Torus × EuclideanHalfSpace 1 → F.fibrePullbackNeighborhood B' b y × Circle :=
     fun q => (α (a q), (L (φ (restrictionRadial.{u} q))).2)
+  have hαa : ContMDiffAt halfCollarModel (SurfaceModel.model B'.kind) ∞
+      (fun q => α (a q)) p :=
+    (α.contMDiffOn.contMDiffAt (α.open_source.mem_nhds hα)).comp p (ha p)
+  have hφr : ContMDiffAt halfCollarModel C.model ∞
+      (fun q => φ (restrictionRadial.{u} q)) p :=
+    (φ.contMDiffOn.contMDiffAt (φ.open_source.mem_nhds hpφ)).comp p
+      (restrictionRadial_smooth p)
+  have hLφr : ContMDiffAt halfCollarModel ((SurfaceModel.model F.base.kind).prod (𝓡 1)) ∞
+      (fun q => L (φ (restrictionRadial.{u} q))) p :=
+    (L.contMDiffOn.contMDiffAt (L.open_source.mem_nhds hL)).comp p hφr
   have hg : ContMDiffAt halfCollarModel ((SurfaceModel.model B'.kind).prod (𝓡 1)) ∞ g p :=
-    ((α.contMDiffOn.contMDiffAt (α.open_source.mem_nhds hα)).comp p (ha p)).prodMk
-      ((contMDiff_snd _).comp p ((L.contMDiffOn.contMDiffAt (L.open_source.mem_nhds hL)).comp p
-        ((φ.contMDiffOn.contMDiffAt (φ.open_source.mem_nhds hpφ)).comp p
-          (restrictionRadial_smooth p))))
+    hαa.prodMk hLφr.snd
   have hd : g p ∈ d.source := by
     rw [F.fibreRestrictionPatch_source]
     exact mem_univ _

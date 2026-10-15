@@ -64,9 +64,12 @@ theorem boundarySequenceAssignmentX_doubleCusp_BSTD2 (K : ℕ) (hK : 10 ≤ K) (
   let S : BoundaryStandingSequence_BSTD1 K A (bdryThresholds_BSTD1 K hK A hA).δStar :=
     ⟨_, hδ, le_rfl, W, hW, g, B, hvol, hder⟩
   obtain ⟨V, R, n₀, hR⟩ := exists_boundarySequenceAssignmentX_BSTD2 E S
-  refine ⟨A, hA, Ξ, c, Γ, Sg, cw, χ, hc2, E, S, hc, V, R, n₀, fun n hn => ⟨hR n hn, ?_,
-    fun {X} _ _ _ _ {g hmetric ρ hρ Kf} P x₀ => hchain E R P x₀⟩⟩
-  obtain ⟨h⟩ := hR n hn
-  exact h.premises_BSTD2
+  refine ⟨A, hA, Ξ, c, Γ, Sg, cw, χ, hc2, E, S, hc, V, R, n₀, ?_⟩
+  intro n hn
+  refine ⟨hR n hn, ?_, ?_⟩
+  · obtain ⟨h⟩ := hR n hn
+    exact h.premises_BSTD2
+  · intro X _ _ _ _ g hmetric ρ hρ Kf P x₀
+    exact hchain E R P x₀
 
 end DifferentialGeometry.Geometry.Collapse

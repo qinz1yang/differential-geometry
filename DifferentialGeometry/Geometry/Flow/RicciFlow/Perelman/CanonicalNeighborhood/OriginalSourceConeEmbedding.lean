@@ -234,47 +234,42 @@ theorem RealizedFiniteHorn.range_mem_nhds_of_marked_original_source_inverse_fami
   let target := fun k => scaleMetric
     (metricScalarAt H.metric (ray.point (d (N + nseq k)))) (hQ (nseq k))
       ((X.term (H.subseq (j (psi (nseq k))))).S.base.metric 0)
+  let scaledHorn : ℕ → SmoothRiemannianMetric I3 H.space := fun n =>
+    scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hQ n) H.metric
+  let center : ℕ → H.space := fun n => ray.point (d (N + n))
   have hcompare : ∀ᶠ k in atTop,
-      let scaled := scaleMetric (metricScalarAt H.metric (ray.point (d (N + nseq k))))
-        (hQ (nseq k)) H.metric
-      let ball := riemannianClosedBallOf scaled (ray.point (d (N + nseq k))) R
+      let scaled := scaledHorn (nseq k)
+      let ball := riemannianClosedBallOf scaled (center (nseq k)) R
       ball ⊆ (H.maps (j (psi (nseq k)))).source ∧
       Nonempty (MetricComparisonOn (fun _ => scaled) (fun _ => target k)
         (H.maps (j (psi (nseq k)))) ball {0} 0 (1 / ((k : ℝ) + 2))) := by
     apply Eventually.of_forall
     intro k
-    obtain ⟨hsrc, ⟨cmp⟩⟩ := hdiagonal (psi (nseq k)) (nseq k) (hpsi.id_le _)
-    refine ⟨hsrc, ⟨cmp.mono (subset_refl _) (Nat.zero_le _) ?_⟩⟩
-    apply one_div_le_one_div_of_le (by positivity)
-    have hik : k ≤ psi (nseq k) := (hnseq.id_le k).trans (hpsi.id_le _)
-    exact_mod_cast Nat.add_le_add_right hik 2
+    have pair := hdiagonal (psi (nseq k)) (nseq k) (hpsi.id_le _)
+    have heps : 1 / ((psi (nseq k) : ℝ) + 2) ≤ 1 / ((k : ℝ) + 2) := by
+      apply one_div_le_one_div_of_le
+        (add_pos_of_nonneg_of_pos (Nat.cast_nonneg k) (by norm_num : (0 : ℝ) < 2))
+      have hik : k ≤ psi (nseq k) := (hnseq.id_le k).trans (hpsi.id_le _)
+      exact add_le_add (show (k : ℝ) ≤ (psi (nseq k) : ℝ) from Nat.cast_le.mpr hik)
+        (le_rfl : (2 : ℝ) ≤ 2)
+    exact ⟨pair.1, pair.2.map (fun cmp =>
+      cmp.mono (subset_refl _) (Nat.zero_le _) heps)⟩
   obtain ⟨delta, hdelta, _, honto⟩ := Cs.exists_capture_radius_subset_range ha hlambda ha1 h1b hR
     (fun k => hd (N + nseq k)) (fun k => hQ (nseq k)) hscale target
     (fun k => H.maps (j (psi (nseq k)))) hcompare g V q rK f herror D hD hoD
     Psi u hcluster huK y w hy hw
   let R' := min R (16 * delta)
-  have hR' : 0 < R' := lt_min hR (by positivity)
-  have hsub (n : ℕ) : riemannianClosedBallOf
-      (scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hQ n) H.metric)
-      (ray.point (d (N + n))) R' ⊆ riemannianClosedBallOf
-      (scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hQ n) H.metric)
-      (ray.point (d (N + n))) R := riemannianClosedBallOf_mono _ _ (min_le_left _ _)
-  have hcompact' (n : ℕ) : IsCompact (riemannianClosedBallOf
-      (scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hQ n) H.metric)
-      (ray.point (d (N + n))) R') :=
+  have hR' : 0 < R' := lt_min hR (mul_pos (by norm_num) hdelta)
+  have hsub (n : ℕ) : riemannianClosedBallOf (scaledHorn n) (center n) R' ⊆
+      riemannianClosedBallOf (scaledHorn n) (center n) R :=
+    riemannianClosedBallOf_mono _ _ (min_le_left _ _)
+  have hcompact' (n : ℕ) : IsCompact (riemannianClosedBallOf (scaledHorn n) (center n) R') :=
     (hcompact n).of_isClosed_subset
       (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist _ _) continuous_const) (hsub n)
-  have hdiagonal' : ∀ i n : ℕ, n ≤ i →
-      let scaled := scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hQ n) H.metric
-      let ball := riemannianClosedBallOf scaled (ray.point (d (N + n))) R'
-      ball ⊆ (H.maps (j i)).source ∧
-      Nonempty (MetricComparisonOn (fun _ => scaled)
-        (fun _ => scaleMetric (metricScalarAt H.metric (ray.point (d (N + n)))) (hQ n)
-          ((X.term (H.subseq (j i))).S.base.metric 0)) (H.maps (j i)) ball {0} i
-            (1 / ((i : ℝ) + 2))) := by
-    intro i n hni
-    obtain ⟨hsrc, ⟨cmp⟩⟩ := hdiagonal i n hni
-    exact ⟨(hsub n).trans hsrc, ⟨cmp.mono (hsub n) le_rfl le_rfl⟩⟩
+  have hdiagonal' (i n : ℕ) (hni : n ≤ i) :=
+    let pair := hdiagonal i n hni
+    And.intro ((hsub n).trans pair.1)
+      (pair.2.map (fun cmp => cmp.mono (hsub n) le_rfl le_rfl))
   obtain ⟨r0, hr0, _, _, hforward⟩ := H.exists_original_source_forward_inverse_capture X ray d N
     j psi nseq hpsi hQ hR' hcompact' hdiagonal' g V U hVU q hq f G hG hsource hmetric hbase
   let r := min r0 rK
@@ -297,18 +292,17 @@ theorem RealizedFiniteHorn.range_mem_nhds_of_marked_original_source_inverse_fami
   let pV : V := ⟨p, hKV hpK⟩
   let v : ℕ → H.space := fun k => (H.maps (j (psi (nseq k)))).symm (f k p)
   have hv : ∀ᶠ k in atTop,
-      metricDistance (scaleMetric (metricScalarAt H.metric (ray.point (d (N + nseq k))))
-        (hQ (nseq k)) H.metric) (ray.point (d (N + nseq k))) (v k) ≤ delta ∧
+      metricDistance (scaledHorn (nseq k)) (center (nseq k)) (v k) ≤ delta ∧
         H.maps (j (psi (nseq k))) (v k) = f k pV := by
     filter_upwards [hforward] with k hk
     have hkp := hk p hp0
-    have hb : metricDistance
-        (scaleMetric (metricScalarAt H.metric (ray.point (d (N + nseq k)))) (hQ (nseq k)) H.metric)
-          (ray.point (d (N + nseq k))) (v k) ≤ R' / 32 :=
-      ENNReal.toReal_le_of_le_ofReal (by positivity) hkp.2.1
+    have hb : metricDistance (scaledHorn (nseq k)) (center (nseq k)) (v k) ≤ R' / 32 :=
+      ENNReal.toReal_le_of_le_ofReal (div_nonneg hR'.le (by norm_num)) hkp.2.1
     refine ⟨hb.trans ?_, hkp.2.2.2⟩
     have hh : R' ≤ 16 * delta := min_le_right _ _
-    linarith
+    apply (div_le_iff₀ (by norm_num : (0 : ℝ) < 32)).2
+    exact hh.trans ((mul_le_mul_of_nonneg_right (by norm_num : (16 : ℝ) ≤ 32)
+      hdelta.le).trans_eq (mul_comm 32 delta))
   obtain ⟨x, hx⟩ := honto pV hpK v hv
   exact ⟨x, congrArg (fun z : V => (z : Q)) hx⟩
 

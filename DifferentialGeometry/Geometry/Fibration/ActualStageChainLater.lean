@@ -128,7 +128,10 @@ theorem gafStageThreeCutoff_starProjection_BAS
       (.inr (.inl j) : CGPTag P.toLocalChartFamily P.zero) ∈
         gafStageTags P.toLocalChartFamily P.zero 1 := fun j =>
     Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
-  have h := cfsUniformAxisCutoff_comp_of_factor lc87EdgeTransition (10 ^ 5 * Δ)
+  have h : gafStageThreeCutoff P.toLocalChartFamily P.zero ∘
+      (gafStageQ P.toLocalChartFamily P.zero 1).starProjection =
+      gafStageThreeCutoff P.toLocalChartFamily P.zero :=
+    cfsUniformAxisCutoff_comp_of_factor lc87EdgeTransition (10 ^ 5 * Δ)
     (fun j : P.toLocalChartFamily.slim.finite_centres.toFinset => ρ j.1)
     (gafSlimVector P.toLocalChartFamily P.zero) (gafSlimMarker P.toLocalChartFamily P.zero)
     (gafStageQ P.toLocalChartFamily P.zero 1).starProjection

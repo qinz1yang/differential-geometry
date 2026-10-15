@@ -96,7 +96,7 @@ private theorem slabComparison_quadraticField_uniform
     have hupper : mappedMetricQuadraticField L k V i p ≤ C0 :=
       (le_abs_self _).trans (by simpa only [Real.norm_eq_abs] using hC0 p hp)
     dsimp only [C]
-    nlinarith [le_abs_self C0]
+    linarith only [hlo, hupper, le_abs_self C0]
   rw [Metric.tendstoUniformlyOn_iff]
   intro eta heta
   let eps : ℝ := eta / (2 * C)
@@ -112,7 +112,7 @@ private theorem slabComparison_quadraticField_uniform
   have hbound := mul_le_mul_of_nonneg_left (hC p hp) heps.le
   rw [Real.dist_eq]
   apply abs_lt.mpr
-  constructor <;> nlinarith
+  constructor <;> nlinarith only [hlo, hhi, hbound, hmul, heta]
 
 private theorem slabMetricTensor_polarization
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]

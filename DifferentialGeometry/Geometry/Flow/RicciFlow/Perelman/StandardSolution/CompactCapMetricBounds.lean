@@ -93,11 +93,8 @@ theorem exists_uniform_compact_cap_metric_bounds :
   intro north R hR
   obtain ⟨S, hS, hzero, hcomplete, hgram, hpde, hbounds⟩ := hflows north R hR
   let g₀ := compactDoubleMetric north R hR
-  have hRm (k : ℕ) (t : ℝ) (ht : t ∈ Icc 0 τ) (x : S3) :
-      normSq0S (S.base.metric t) x (4 + k) (nablaKRm04Field S t k x) ≤ B k ^ 2 := by
-    have hh := hbounds k k 0 (by omega) t ht x
-    change Real.sqrt (normSq0S (S.base.metric t) x (4 + k) (nablaKRm04Field S t k x)) ≤ B k at hh
-    exact (Real.sqrt_le_iff.mp hh).2
+  have hRm (k : ℕ) (t : ℝ) (ht : t ∈ Icc 0 τ) (x : S3) :=
+    (Real.sqrt_le_iff.mp (hbounds k k 0 (by omega) t ht x)).2
   have hequiv := closed_comparison S τ (B 0) hτ.le hB0 g₀ hzero hpde (hRm 0)
   have hShi (N : ℕ) : MovingShiBoundOn univ 0 τ (fun _ t => S.base.metric t) N (κ N) := by
     intro k hk _ t ht x _

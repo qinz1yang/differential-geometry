@@ -169,18 +169,18 @@ theorem exists_pos_mul_cube_le_spatialNeck_normalized_ball_volume :
   have hsub : riemannianClosedBallOf h z r ⊆ U := by
     intro y hy
     have hh := nk.cylinder.closedBall_subset_slab z hr.le hy
-    exact ⟨mem_univ _, by constructor <;> linarith [hh.2.1, hh.2.2, neg_abs_le z.2, le_abs_self z.2]⟩
+    exact ⟨mem_univ _, by constructor <;> linarith only [hz, hh.2.1, hh.2.2, neg_abs_le z.2, le_abs_self z.2]⟩
   have hKsub : K ⊆ U := by
     intro y hy
-    exact hsub (hy.trans (ENNReal.ofReal_le_ofReal (by linarith)))
+    exact hsub (hy.trans (ENNReal.ofReal_le_ofReal (by linarith only [hr])))
   have hK : IsCompact K := nk.cylinder.isCompact_closedBall z (by positivity)
   have hge := MetricComparisonOn.volume_image_ge nk.map nk.comparison
-    (by simp : (0 : ℝ) ∈ ({0} : Set ℝ)) nk.eps_pos.le (by linarith [nk.eps_small])
+    (by simp : (0 : ℝ) ∈ ({0} : Set ℝ)) nk.eps_pos.le (by linarith only [nk.eps_small])
     (isOpen_univ.prod isOpen_Ioo) Subset.rfl nk.domain hK hKsub
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3 := by simp
   rw [hdim] at hge
   have hreference : ENNReal.ofReal (ν * (r / 4) ^ 3) ≤ riemannianVolumeMeasure IC Cylinder h K := by
-    have hh := hvol z (r / 4) (by positivity) (by linarith)
+    have hh := hvol z (r / 4) (by positivity) (by linarith only [hrone])
     rw [← cylinder_metric_zero_eq_round nk.cylinder] at hh
     exact hh.trans (measure_mono (show riemannianBallOf (nk.cylinder.metric 0) z (r / 4) ⊆ K from
       by
@@ -189,10 +189,10 @@ theorem exists_pos_mul_cube_le_spatialNeck_normalized_ball_volume :
         exact hy.le))
   have hfactor : (1 / 4 : ℝ) ≤ Real.sqrt ((1-eps)^3) := by
     have heps : eps < 1 / 11 := nk.eps_small
-    have he : 1 / 2 ≤ 1 - eps := by linarith
+    have he : 1 / 2 ≤ 1 - eps := by linarith only [heps]
     have hs := Real.sq_sqrt (show 0 ≤ (1-eps)^3 by positivity)
     have hcube := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 1/2) he 3
-    nlinarith [Real.sqrt_nonneg ((1-eps)^3)]
+    nlinarith only [hs, hcube, Real.sqrt_nonneg ((1-eps)^3)]
   have himage : nk.map '' K ⊆ riemannianBallOf gn (nk.map z) r := by
     rintro _ ⟨y, hy, rfl⟩
     have hupper : ∀ q ∈ riemannianClosedBallOf h z r, ∀ v : TangentSpace IC q,
@@ -205,10 +205,10 @@ theorem exists_pos_mul_cube_le_spatialNeck_normalized_ball_volume :
         by_cases hv : v = 0
         · simp [hv]
         · exact (h.pos q v hv).le
-      exact hh.trans (mul_le_mul_of_nonneg_right (by linarith [nk.eps_small]) hnn)
+      exact hh.trans (mul_le_mul_of_nonneg_right (by linarith only [nk.eps_small]) hnn)
     have hd := KappaSolutions.edistOf_map_le_of_metric_upper_on_ball h gn nk.map z y
       hr (by norm_num : (0 : ℝ) < 2) (hsub.trans nk.domain) hupper
-      (hy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hr).mpr (by linarith)))
+      (hy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hr).mpr (by linarith only [hr])))
     apply hd.trans_lt
     calc ENNReal.ofReal 2 * riemannianEDistOf h z y
         ≤ ENNReal.ofReal 2 * ENNReal.ofReal (r / 4) := mul_le_mul' le_rfl hy
@@ -216,7 +216,7 @@ theorem exists_pos_mul_cube_le_spatialNeck_normalized_ball_volume :
         rw [← ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 2)]
         congr 1
         ring
-      _ < ENNReal.ofReal r := (ENNReal.ofReal_lt_ofReal_iff hr).mpr (by linarith)
+      _ < ENNReal.ofReal r := (ENNReal.ofReal_lt_ofReal_iff hr).mpr (by linarith only [hr])
   calc ENNReal.ofReal ((ν / 256) * r ^ 3)
       = ENNReal.ofReal (1/4 : ℝ) * ENNReal.ofReal (ν * (r / 4) ^ 3) := by
         rw [← ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 1/4)]

@@ -69,19 +69,6 @@ theorem discCore_symm_isSmoothEmbedding_R74
   let := discCoreChartedSpace D hd T hT
   let := DifferentialGeometry.Manifold.Homeomorph.instIsManifoldPullback
     (I := morseModelWithCornersHalfSpace 2) (n := ∞) (discCoreHomeomorph D T).symm
-  have hf : ContMDiff ((IB.prod 𝓘(ℝ, F)).transContinuousLinearEquiv (bundleRadiusBoundaryEquiv hd))
-      𝓘(ℝ, ℝ) ∞ (fiberRadiusSquared (F := F) (V := V)) :=
-    (bundleRadiusBoundaryEquiv hd).contMDiff_transContinuousLinearEquiv_left.mpr
-      contMDiff_fiberRadiusSquared
-  have hr : ∀ z : TotalSpace F V, fiberRadiusSquared z = T ^ 2 →
-      mfderiv ((IB.prod 𝓘(ℝ, F)).transContinuousLinearEquiv (bundleRadiusBoundaryEquiv hd))
-        𝓘(ℝ, ℝ) (fiberRadiusSquared (F := F) (V := V)) z ≠ 0 := by
-    intro z hz hzero
-    apply mfderiv_fiberRadiusSquared_level_ne_zero (IB := IB) hT z hz
-    exact (isCriticalPointAt_transContinuousLinearEquiv_iff (IB.prod 𝓘(ℝ, F))
-      (bundleRadiusBoundaryEquiv hd) (fiberRadiusSquared (F := F) (V := V)) z).mp hzero
-  have hemb := ZeroModel.SublevelEmbedding.isSmoothEmbedding_sublevel_val
-    (J := IB.prod 𝓘(ℝ, F)) (e := bundleRadiusBoundaryEquiv hd) hf hr
   let Φ : Diffeomorph (morseModelWithCornersHalfSpace 2) (morseModelWithCornersHalfSpace 2)
       {x : N // ‖(D.symm x).2‖ ≤ T}
       {z : TotalSpace F V // fiberRadiusSquared z ≤ T ^ 2} ∞ :=
@@ -89,10 +76,17 @@ theorem discCore_symm_isSmoothEmbedding_R74
       (DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph
         (I := morseModelWithCornersHalfSpace 2) (n := ∞)
         (normClosedDiscSublevelHomeomorph (F := F) (V := V) T hT))
-  have h1 := DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_precomp
+  refine DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_precomp
     (Subtype.val : {z : TotalSpace F V // fiberRadiusSquared z ≤ T ^ 2} → TotalSpace F V)
-    hemb Φ
-  exact h1
+    ?_ Φ
+  exact ZeroModel.SublevelEmbedding.isSmoothEmbedding_sublevel_val
+    (J := IB.prod 𝓘(ℝ, F)) (e := bundleRadiusBoundaryEquiv hd)
+    ((bundleRadiusBoundaryEquiv hd).contMDiff_transContinuousLinearEquiv_left.mpr
+      contMDiff_fiberRadiusSquared) (by
+        intro z hz hzero
+        apply mfderiv_fiberRadiusSquared_level_ne_zero (IB := IB) hT z hz
+        exact (isCriticalPointAt_transContinuousLinearEquiv_iff (IB.prod 𝓘(ℝ, F))
+          (bundleRadiusBoundaryEquiv hd) (fiberRadiusSquared (F := F) (V := V)) z).mp hzero)
 
 /-- **A disc core carried back to the source is a smooth embedding.** For a diffeomorphism `D` of
 the total space onto the model `N` and an ambient partial diffeomorphism `Ψ : X ⇀ N` whose target

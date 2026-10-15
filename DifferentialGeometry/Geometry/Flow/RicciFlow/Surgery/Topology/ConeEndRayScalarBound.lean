@@ -98,6 +98,68 @@ theorem ray_scalar_mul_sq_le_of_spatialNeck_sequence
       simpa only [mul_assoc] using
         mul_le_mul_of_nonneg_left hup (show (0 : ℝ) ≤ 2 by norm_num)
 
+private theorem eventually_ray_scalar_le_of_product_bounds
+    {M : Type u} [TopologicalSpace M] {b a C : ℝ}
+    (g : C(Ico 0 b, M)) (Q : M → ℝ) (hcont : Continuous Q)
+    (times : ℕ → Ico 0 b)
+    (hQ : Tendsto (fun n => Q (g (times n))) atTop atTop)
+    (ha : 0 < a) (hC : 0 < C) (cutoff : Ico 0 b)
+    (hlower : ∀ n, a ≤ Q (g (times n)) * (b - (times n : ℝ)) ^ 2)
+    (hcone : ∀ s : Ico 0 b, (cutoff : ℝ) ≤ s →
+      Q (g s) * (b - (s : ℝ)) ^ 2 ≤ 2 * C) :
+    ∀ᶠ n in atTop, ∀ s : Ico 0 b, (s : ℝ) ≤ times n →
+      Q (g s) ≤ max 1 (2 * C / a) * Q (g (times n)) := by
+  have hK0 : IsCompact (g '' {s : Ico 0 b | (s : ℝ) ≤ cutoff}) := by
+    refine (IsCompact.image ?_ g.continuous)
+    have hcl : {s : Ico 0 b | (s : ℝ) ≤ cutoff} =
+        (Subtype.val : Ico 0 b → ℝ) ⁻¹' Icc 0 (cutoff) := by
+      ext s
+      simp only [mem_ofPred_eq, mem_preimage, mem_Icc]
+      exact ⟨fun h => ⟨s.2.1, h⟩, fun h => h.2⟩
+    rw [hcl]
+    apply (Topology.IsInducing.subtypeVal).isCompact_preimage' isCompact_Icc
+    intro r hr
+    exact ⟨⟨r, hr.1, hr.2.trans_lt (cutoff).2.2⟩, rfl⟩
+  obtain ⟨C₀, hC₀⟩ := (hK0.image hcont).bddAbove
+  filter_upwards [hQ.eventually_ge_atTop (max C₀ 0)] with n hn
+  intro s hs
+  have hRpos : 0 ≤ Q (g (times n)) := (le_max_right _ _).trans hn
+  rcases le_or_gt (s : ℝ) (cutoff) with hsN | hsN
+  · have h1 : Q (g s) ≤ C₀ := hC₀ ⟨g s, ⟨s, hsN, rfl⟩, rfl⟩
+    have h2 : C₀ ≤ Q (g (times n)) := by
+      exact (le_max_left _ _).trans hn
+    calc Q (g s) ≤ Q (g (times n)) := h1.trans h2
+      _ ≤ max 1 (2 * C / a) * Q (g (times n)) :=
+        le_mul_of_one_le_left hRpos (le_max_left _ _)
+  · have hs1 := hcone s hsN.le
+    have hbs : 0 < b - (s : ℝ) := sub_pos.mpr s.2.2
+    have hbt : b - (times n : ℝ) ≤ b - (s : ℝ) := sub_le_sub_left hs b
+    have hbt0 : 0 < b - (times n : ℝ) := sub_pos.mpr (times n).2.2
+    have hlow := hlower n
+    have hsq : (b - (times n : ℝ)) ^ 2 ≤ (b - (s : ℝ)) ^ 2 :=
+      pow_le_pow_left₀ hbt0.le hbt 2
+    have hA : Q (g s) * (b - (times n : ℝ)) ^ 2 ≤ 2 * C := by
+      rcases le_or_gt 0 (Q (g s)) with hR0 | hR0
+      · exact (mul_le_mul_of_nonneg_left hsq hR0).trans hs1
+      · exact (mul_nonpos_of_nonpos_of_nonneg hR0.le (sq_nonneg _)).trans
+          (mul_nonneg (by norm_num) hC.le)
+    have hB : 2 * C ≤ (2 * C / a) *
+        (Q (g (times n)) * (b - (times n : ℝ)) ^ 2) := by
+      have hratio : 0 ≤ 2 * C / a :=
+        div_nonneg (mul_nonneg (by norm_num) hC.le) ha.le
+      calc
+        2 * C = (2 * C / a) * a :=
+          (div_mul_cancel₀ _ (ne_of_gt ha)).symm
+        _ ≤ _ := mul_le_mul_of_nonneg_left hlow hratio
+    have hpos : 0 < (b - (times n : ℝ)) ^ 2 := pow_pos hbt0 2
+    have hC : Q (g s) ≤ 2 * C / a *
+        Q (g (times n)) := by
+      have := hA.trans hB
+      rw [← mul_assoc] at this
+      exact le_of_mul_le_mul_right this hpos
+    exact hC.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hRpos)
+
+
 theorem exists_punctured_cone_end_of_spatial_necks_with_ray_scalar_bound
     {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
     (metric : SmoothRiemannianMetric I3 M)
@@ -167,7 +229,7 @@ theorem exists_punctured_cone_end_of_spatial_necks_with_ray_scalar_bound
   obtain ⟨qW, hqW, hdistW, hmissing, hmap, _, _, _, _, _, hquantW, _, hupper,
     delta, hdelta, hcompact, hcover, happrox, _, _⟩ := hrest
   let u : ℕ → Ico (t 2 : ℝ) b := fun n =>
-    ⟨t (n + 2), htstrict.monotone (by omega), (t (n + 2)).property.2⟩
+    ⟨t (n + 2), htstrict.monotone (Nat.le_add_left 2 n), (t (n + 2)).property.2⟩
   let x : ℕ → W := fun n => gW (u n)
   let times : ℕ → Ico 0 b := fun n => t (n + 2)
   have hux : ∀ n, (x n : M) = g (times n) := fun n => hgW (u n)
@@ -203,64 +265,20 @@ theorem exists_punctured_cone_end_of_spatial_necks_with_ray_scalar_bound
   obtain ⟨N₁, hN₁⟩ := eventually_atTop.mp hC
   have hcone := ray_scalar_mul_sq_le_of_spatialNeck_sequence metric hmetric ha hsmall g hg t
     htstrict htend nk hspacing (N := N₁ + 2) (C := C) (fun n hn => by
-      obtain ⟨k, rfl⟩ : ∃ k, n = k + 2 := ⟨n - 2, by omega⟩
-      exact hN₁ k (by omega))
-  have hK0 : IsCompact (g '' {s : Ico 0 b | (s : ℝ) ≤ t (N₁ + 2)}) := by
-    refine (IsCompact.image ?_ g.continuous)
-    have hcl : {s : Ico 0 b | (s : ℝ) ≤ t (N₁ + 2)} =
-        (Subtype.val : Ico 0 b → ℝ) ⁻¹' Icc 0 (t (N₁ + 2)) := by
-      ext s
-      simp only [mem_ofPred_eq, mem_preimage, mem_Icc]
-      exact ⟨fun h => ⟨s.2.1, h⟩, fun h => h.2⟩
-    rw [hcl]
-    apply (Topology.IsInducing.subtypeVal).isCompact_preimage' isCompact_Icc
-    intro r hr
-    exact ⟨⟨r, hr.1, hr.2.trans_lt (t (N₁ + 2)).2.2⟩, rfl⟩
-  obtain ⟨C₀, hC₀⟩ := (hK0.image (metricScalar_smooth metric).continuous).bddAbove
-  have hc₀ : (0 : ℝ) < ((2 * alpha)⁻¹) ^ 2 / 8 := by positivity
+      have htwo : 2 ≤ n := (Nat.le_add_left 2 N₁).trans hn
+      simpa only [Nat.sub_add_cancel htwo] using
+        hN₁ (n - 2) (Nat.le_sub_of_add_le hn))
+  have hc₀ : (0 : ℝ) < ((2 * alpha)⁻¹) ^ 2 / 8 :=
+    div_pos (pow_pos (inv_pos.mpr (mul_pos (by norm_num) ha)) 2) (by norm_num)
   refine ⟨W, hW, qW, delta, hdelta, hmissing, hmap, hcompact, hcover, x, times,
     hux, htimes, hx, hxdist, hQ, hlower, hupper', happrox,
     max 1 (2 * C / (((2 * alpha)⁻¹) ^ 2 / 8)), le_max_left _ _, ?_⟩
-  filter_upwards [hQ.eventually_ge_atTop (max C₀ 0)] with n hn
-  intro s hs
-  have hRn : metricScalarAt metric (g (times n)) =
-      metricScalarAt (metric.restrictOpen W) (x n) := by
-    rw [metricScalarAt_restrictOpen, hux]
-  have hRpos : 0 ≤ metricScalarAt metric (g (times n)) := by
-    rw [hRn]; exact (le_max_right _ _).trans hn
-  rcases le_or_gt (s : ℝ) (t (N₁ + 2)) with hsN | hsN
-  · have h1 : metricScalarAt metric (g s) ≤ C₀ := hC₀ ⟨g s, ⟨s, hsN, rfl⟩, rfl⟩
-    have h2 : C₀ ≤ metricScalarAt metric (g (times n)) := by
-      rw [hRn]; exact (le_max_left _ _).trans hn
-    calc metricScalarAt metric (g s) ≤ metricScalarAt metric (g (times n)) := h1.trans h2
-      _ ≤ max 1 (2 * C / (((2 * alpha)⁻¹) ^ 2 / 8)) * metricScalarAt metric (g (times n)) :=
-        le_mul_of_one_le_left hRpos (le_max_left _ _)
-  · have hs1 := hcone s hsN.le
-    have hbs : 0 < b - (s : ℝ) := sub_pos.mpr s.2.2
-    have hbt : b - (times n : ℝ) ≤ b - (s : ℝ) := by linarith
-    have hbt0 : 0 < b - (times n : ℝ) := sub_pos.mpr (times n).2.2
-    have hlow := hlower n
-    rw [hxdist, ← hRn] at hlow
-    have hsq : (b - (times n : ℝ)) ^ 2 ≤ (b - (s : ℝ)) ^ 2 :=
-      pow_le_pow_left₀ hbt0.le hbt 2
-    have hA : metricScalarAt metric (g s) * (b - (times n : ℝ)) ^ 2 ≤ 2 * C := by
-      rcases le_or_gt 0 (metricScalarAt metric (g s)) with hR0 | hR0
-      · exact (mul_le_mul_of_nonneg_left hsq hR0).trans hs1
-      · exact (mul_nonpos_of_nonpos_of_nonneg hR0.le (sq_nonneg _)).trans
-          (mul_nonneg (by norm_num) hCpos.le)
-    have hB : 2 * C ≤ (2 * C / (((2 * alpha)⁻¹) ^ 2 / 8)) *
-        (metricScalarAt metric (g (times n)) * (b - (times n : ℝ)) ^ 2) := by
-      have hratio : 0 ≤ 2 * C / (((2 * alpha)⁻¹) ^ 2 / 8) := by positivity
-      calc
-        2 * C = (2 * C / (((2 * alpha)⁻¹) ^ 2 / 8)) * (((2 * alpha)⁻¹) ^ 2 / 8) :=
-          (div_mul_cancel₀ _ (ne_of_gt hc₀)).symm
-        _ ≤ _ := mul_le_mul_of_nonneg_left hlow hratio
-    have hpos : 0 < (b - (times n : ℝ)) ^ 2 := by positivity
-    have hC : metricScalarAt metric (g s) ≤ 2 * C / (((2 * alpha)⁻¹) ^ 2 / 8) *
-        metricScalarAt metric (g (times n)) := by
-      have := hA.trans hB
-      rw [← mul_assoc] at this
-      exact le_of_mul_le_mul_right this hpos
-    exact hC.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hRpos)
+  exact eventually_ray_scalar_le_of_product_bounds g (metricScalarAt metric)
+    (metricScalar_smooth metric).continuous times
+    (by simpa only [metricScalarAt_restrictOpen, hux] using hQ)
+    hc₀ hCpos (t (N₁ + 2))
+    (fun n => by
+      simpa only [metricScalarAt_restrictOpen, hux, hxdist] using hlower n)
+    hcone
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

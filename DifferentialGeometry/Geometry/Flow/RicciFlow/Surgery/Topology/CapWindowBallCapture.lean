@@ -28,7 +28,10 @@ theorem ball_subset_image_capWindow_of_scaled_lower {M : Type*} [TopologicalSpac
     have hd := (StandardCap.radial_difference_le_edist z₀.val y).trans hy
     have hab := (ENNReal.ofReal_le_ofReal_iff hr.le).mp hd
     change ‖y‖ ≤ ‖z₀.val‖ + r
-    linarith [le_abs_self (‖y‖ - ‖z₀.val‖)]
+    calc
+      ‖y‖ = (‖y‖ - ‖z₀.val‖) + ‖z₀.val‖ := (sub_add_cancel _ _).symm
+      _ ≤ r + ‖z₀.val‖ := add_le_add ((le_abs_self _).trans hab) le_rfl
+      _ = ‖z₀.val‖ + r := add_comm _ _
   have hsource : riemannianClosedBallOf StandardCap.metric z₀.val r ⊆
       (standardCapWindow D : Set ThreeSpace) := fun y hy => by
     change ‖y‖ < D + 1
@@ -42,7 +45,11 @@ theorem ball_subset_image_capWindow_of_scaled_lower {M : Type*} [TopologicalSpac
       rwa [localPullMetric_inner] at h
   have hsqrt : 0 < Real.sqrt lam := Real.sqrt_pos.mpr hlam
   have hrad : Real.sqrt lam * (r / (Lc * Real.sqrt lam)) = r / Lc := by
-    field_simp
+    calc
+      Real.sqrt lam * (r / (Lc * Real.sqrt lam)) =
+          (r * Real.sqrt lam) / (Lc * Real.sqrt lam) := by
+        rw [← mul_div_assoc, mul_comm (Real.sqrt lam) r]
+      _ = r / Lc := mul_div_mul_right r Lc (ne_of_gt hsqrt)
   intro y hy
   rw [← riemannianBallOf_scaleMetric lam hlam g, hrad] at hy
   obtain ⟨u, hu, rfl⟩ := hcap hy

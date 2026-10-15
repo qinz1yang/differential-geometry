@@ -188,16 +188,19 @@ theorem bsa06_row_eventually_strict_BDRY4_IDX :
   refine ⟨ρ, ?_, hcol⟩
   have hS : 1 < 2 * (1 + 2 / Λ) ^ 3 := by
     have h1 : 1 ≤ 1 + 2 / Λ := le_add_of_nonneg_right (by positivity)
-    nlinarith [one_le_pow₀ (n := 3) h1]
+    calc
+      (1 : ℝ) < 2 * 1 := by norm_num
+      _ ≤ 2 * (1 + 2 / Λ) ^ 3 :=
+        mul_le_mul_of_nonneg_left (one_le_pow₀ (n := 3) h1) (by norm_num)
   have hw'c : w / (2 * (1 + 2 / Λ) ^ 3) < euclideanThreeUnitBallVolume := by
-    have hlt : w / (2 * (1 + 2 / Λ) ^ 3) < w := div_lt_self hw hS
-    linarith [euclideanThreeUnitBallVolume_pos]
-  filter_upwards [hev, eventually_boundaryCounterexampleRatio_tail_succ_IDX hδ₀ hΛ hw]
-    with n hn htail
-  obtain ⟨hsm, hpos, hbd, hlip⟩ := hn
-  obtain ⟨h3, -, hnw, hδ0, hδn, -⟩ := htail
-  exact ⟨hpos, hsm, hbd, hlip, hC (W n) (g n) K _ hK hδ0
-    ((boundaryCounterexampleRatio_le δ₀ (n + 1)).trans (hδ₀S.trans (min_le_right _ _))) (B n)
-    (hcoll n) (hder n) hA h3 hδn hnw hw'c (ρ n) hpos fun p => (hbd p).2.le⟩
+    exact (div_lt_self hw hS).trans
+      (hwc.trans (div_lt_self euclideanThreeUnitBallVolume_pos (by norm_num)))
+  refine (hev.and (eventually_boundaryCounterexampleRatio_tail_succ_IDX hδ₀ hΛ hw)).mono ?_
+  intro n hn
+  exact ⟨hn.1.2.1, hn.1.1, hn.1.2.2.1, hn.1.2.2.2,
+    hC (W n) (g n) K _ hK hn.2.2.2.2.1
+      ((boundaryCounterexampleRatio_le δ₀ (n + 1)).trans (hδ₀S.trans (min_le_right _ _))) (B n)
+      (hcoll n) (hder n) hA hn.2.1 hn.2.2.2.2.2.1 hn.2.2.2.1 hw'c (ρ n) hn.1.2.1
+      fun p => (hn.1.2.2.1 p).2.le⟩
 
 end DifferentialGeometry.Geometry.Collapse

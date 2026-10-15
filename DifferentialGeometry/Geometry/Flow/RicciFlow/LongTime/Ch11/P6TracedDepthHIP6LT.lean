@@ -515,14 +515,15 @@ theorem exists_subseq_htraced_extendAt_lateHI_P6LT
     ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∀ T : ℝ, 0 < T → DepthExtendable Hs ts ys R σ T := by
   have hR : ∀ n, 0 < R n := fun n => by
     rw [hRn n]
-    exact (lt_of_lt_of_le (by positivity) (hqcan n)).trans (hqR n)
+    exact ((add_pos_of_nonneg_of_pos n.cast_nonneg zero_lt_one).trans_le
+      (hqcan n)).trans (hqR n)
   have hRlim : Tendsto R atTop atTop := by
     refine tendsto_atTop_mono (fun n => ?_) tendsto_natCast_atTop_atTop
     rw [hRn n]
-    linarith [hqcan n, hqR n]
+    exact ((le_add_of_nonneg_right zero_le_one).trans (hqcan n)).trans (hqR n).le
   have hqcan2 : ∀ n, 2 * qcan n ≤ 2 * R n := fun n => by
     rw [hRn n]
-    linarith [hqR n]
+    exact mul_le_mul_of_nonneg_left (hqR n).le zero_le_two
   exact exists_subseq_forall_depthExtendable_P6L Hs ts ys R hR hRlim
     (hsurvive_of_extendAt_lateHI_P6LT hphi recordsF hHI hend hGi hcan hδF hqcan hpar hscale hbirthA
       hθcap hpinch hslab hat hts hderG hqR hnot hT₀ hRt Hs ts ys R hHs hts' hys hRn)

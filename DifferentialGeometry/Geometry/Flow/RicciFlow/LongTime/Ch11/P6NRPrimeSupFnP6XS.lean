@@ -193,12 +193,12 @@ theorem hNRprime_of_sepRho_supply_P6XS (P : OrientedThreeStage.{u}) (g : P.Metri
   have hρ : 0 < q.neckRadius 0 := q.neckRadius_pos 0 le_rfl
   have hc4 := params.recenterConstant_ge_four
   obtain ⟨δK, hδK, hscaleLB⟩ := exists_uniform_static_cap_scale_lower_bound
-    params.recenterConstant (q.neckRadius 0) (1 / a₀) (by linarith) hρ (by positivity)
+    params.recenterConstant (q.neckRadius 0) (1 / a₀) (by linarith only [hc4]) hρ (by positivity)
   have hsq := Real.sqrt_nonneg (5 * Csep)
   have hK₂ : 0 < 8 * Real.sqrt (5 * Csep) * (|StandardCap.transitionEnd| + 10 + 1) + 40000 +
       2 * params.recenterConstant := by
     have : 0 ≤ 8 * Real.sqrt (5 * Csep) * (|StandardCap.transitionEnd| + 10 + 1) := by positivity
-    linarith
+    linarith only [this, hc4]
   have hδs : 0 < min (min (δ₀ Γf.Ctime) δK) (1 / (8 * Real.sqrt (5 * Csep) *
       (|StandardCap.transitionEnd| + 10 + 1) + 40000 + 2 * params.recenterConstant)) :=
     lt_min (lt_min (hδ₀ Γf.Ctime) hδK) (by positivity)
@@ -230,12 +230,12 @@ theorem hNRprime_of_sepRho_supply_P6XS (P : OrientedThreeStage.{u}) (g : P.Metri
       rw [le_div_iff₀ (by positivity)]
       calc θ * q.neckRadius 0 ^ 2 * (16 * B) = q.neckRadius 0 ^ 2 * (16 * (θ * B)) := by ring
         _ ≤ q.neckRadius 0 ^ 2 * 1 :=
-          mul_le_mul_of_nonneg_left (by linarith) (sq_nonneg _)
-        _ = q.neckRadius 0 ^ 2 := by ring
+          mul_le_mul_of_nonneg_left (by linarith only [hθB]) (sq_nonneg _)
+        _ = q.neckRadius 0 ^ 2 := mul_one _
     exact h1'.trans h2'
   have ha_late : T₁ ≤ (a : ℝ) := by
     have := le_max_right TX (T₁ + q.neckRadius 0 ^ 2 / (16 * B) + 1)
-    linarith
+    linarith only [this, ht, hwin, hθQ]
   have hlate : ∀ s : ℝ, (a : ℝ) ≤ s → params.delta s < min (min (δ₀ Γf.Ctime) δK)
       (1 / (8 * Real.sqrt (5 * Csep) * (|StandardCap.transitionEnd| + 10 + 1) + 40000 +
         2 * params.recenterConstant)) := fun s hs => hT₁ s (ha_late.trans hs)
@@ -247,7 +247,8 @@ theorem hNRprime_of_sepRho_supply_P6XS (P : OrientedThreeStage.{u}) (g : P.Metri
     exact (hlate _ (hta.le.trans hti)).le.trans ((min_le_left _ _).trans (min_le_left _ _))
   have he2late : (a : ℝ) ≤ H.time e₂.succ :=
     hta.le.trans (H.time_strictMono.monotone (hl.trans Fin.castSucc_lt_succ.le))
-  have hT2 : H.time e₂.succ - H.time e₁.succ ≤ θ / Q := by linarith
+  have hT2 : H.time e₂.succ - H.time e₁.succ ≤ θ / Q := by
+    linarith only [hwin, hta, hte₂]
   have hδ2 : ∀ α, (records n e₂).delta α *
       (8 * Real.sqrt (5 * Csep) * (|StandardCap.transitionEnd| + 10 + 1) + 40000 +
         2 * params.recenterConstant) ≤ 1 := by
@@ -267,21 +268,23 @@ theorem hNRprime_of_sepRho_supply_P6XS (P : OrientedThreeStage.{u}) (g : P.Metri
     lt_trans (by positivity) hKlt
   have haq : 1 ≤ a₀ * ((records n e₁).static b).neck.scale := by
     have h' := (div_lt_iff₀ ha₀).mp hKlt
-    linarith [mul_comm a₀ ((records n e₁).static b).neck.scale]
+    calc 1 ≤ ((records n e₁).static b).neck.scale * a₀ := h'.le
+      _ = a₀ * ((records n e₁).static b).neck.scale := mul_comm _ _
   have hlt₂ : H.time e₂.castSucc < H.time e₂.succ := H.time_strictMono Fin.castSucc_lt_succ
   have ht' : (H.time e₂.castSucc + H.time e₂.succ) / 2 ∈
-      Ioo (H.time e₂.castSucc) (H.time e₂.succ) := ⟨by linarith, by linarith⟩
+      Ioo (H.time e₂.castSucc) (H.time e₂.succ) :=
+    ⟨by linarith only [hlt₂], by linarith only [hlt₂]⟩
   have hage : (H.time e₂.castSucc + H.time e₂.succ) / 2 - H.time e₁.succ ≤ θ / Q := by
-    linarith
+    linarith only [ht'.2, hT2]
   have hxD : ‖z.val‖ < |StandardCap.transitionEnd| + 10 + 1 := by
     have := le_abs_self StandardCap.transitionEnd
-    linarith
+    linarith only [hz2, this]
   have hBθ : 4 * (B * θ) ≤ 1 / 4 := by
     have := mul_comm B θ
-    linarith
+    linarith only [hθB, this]
   have hB16 : 16 * (B * θ) ≤ 1 := by
     have := mul_comm B θ
-    linarith
+    linarith only [hθB, this]
   have hc₂ : e₂.castSucc ≤ H.activeStage t := Fin.castSucc_lt_succ.le.trans hl₂
   have hs₁ : H.activeStage a ≤ e₁.succ := hf₁.trans Fin.castSucc_lt_succ.le
   have he₁t : H.time e₁.succ ≤ (t : ℝ) :=
@@ -291,19 +294,19 @@ theorem hNRprime_of_sepRho_supply_P6XS (P : OrientedThreeStage.{u}) (g : P.Metri
       mul_le_mul_of_nonneg_left hsc hθ.le
     have h2' : θ * (4 * (B * Q)) = 4 * (θ * B) * Q := by ring
     have h3' : 4 * (θ * B) * Q ≤ 4 * (1 / 16) * Q :=
-      mul_le_mul_of_nonneg_right (by linarith) hQpos.le
-    linarith
+      mul_le_mul_of_nonneg_right (by linarith only [hθB]) hQpos.le
+    linarith only [h1', h2', h3']
   have hage₁ : (t : ℝ) - H.time e₁.succ ≤ 1 / 4 * (((records n e₁).static b).neck.scale)⁻¹ := by
     have hθQ' : θ / Q ≤ 1 / 4 * (((records n e₁).static b).neck.scale)⁻¹ := by
       rw [div_le_iff₀ hQpos]
       have hq := ((records n e₁).static b).neck.scale_pos
       calc θ = θ * ((records n e₁).static b).neck.scale * (((records n e₁).static b).neck.scale)⁻¹
         := by
-            field_simp
+            rw [mul_assoc, mul_inv_cancel₀ hq.ne', mul_one]
         _ ≤ Q / 4 * (((records n e₁).static b).neck.scale)⁻¹ :=
             mul_le_mul_of_nonneg_right hθq (inv_nonneg.mpr hq.le)
         _ = 1 / 4 * (((records n e₁).static b).neck.scale)⁻¹ * Q := by ring
-    linarith
+    linarith only [hwin, hta, hθQ']
   have hsepI := hsepX n t ((le_max_left _ _).trans ht) e₁ b he₁t hage₁
   obtain ⟨W, hW, htube, hderivW, hfinalW⟩ := xclauses_of_supply_sep_P6XS F q params Γf.Ctime hSUP
     hanti records Cbirth (R Γf.Ctime) n t e₁ e₂ b hte₂ hsepI

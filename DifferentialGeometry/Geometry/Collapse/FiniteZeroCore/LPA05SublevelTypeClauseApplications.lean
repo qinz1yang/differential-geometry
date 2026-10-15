@@ -114,9 +114,13 @@ theorem lpa05_selected_sublevels_typed_and_compact
   obtain ⟨V₀, hTV, δ₀, hδ0, hδδ', hW⟩ := h T hT hTΛ e he he1 X g hmetric α hα hstand K hK A hA
     hder oX Λ w hΛ hw hwc
   refine ⟨V₀, hTV, δ₀, hδ0, hδδ', ?_⟩
-  filter_upwards [hW] with i hi ρ hρ hρc hρw
+  refine hW.mono ?_
+  intro i hi ρ hρ hρc hρw
   obtain ⟨N, C, mN, cN, hMN, mC, o, Z, hZ⟩ := hi ρ hρ hρc hρw
-  exact ⟨N, C, mN, cN, hMN, mC, o, Z, fun c hc ρ' hρ' =>
-    ⟨isCompact_of_sublevel_types (hZ c hc ρ' hρ'), hZ c hc ρ' hρ'⟩⟩
+  refine ⟨N, C, mN, cN, hMN, mC, o, Z, ?_⟩
+  intro c hc ρ' hρ'
+  have htype := hZ c hc ρ' hρ'
+  exact ⟨isCompact_of_sublevel_types (M := X i) (oM := oX i)
+    (Nc := N (Z.zero c hc).model) htype, htype⟩
 
 end DifferentialGeometry.Geometry.Collapse

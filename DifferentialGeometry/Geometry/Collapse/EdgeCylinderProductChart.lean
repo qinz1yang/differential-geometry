@@ -76,11 +76,18 @@ theorem exists_edgeCylinderProductChart {N W S : Type} [MetricSpace N] [ChartedS
   have hn : (((k : ℕ∞) : ℕ∞ω) + 2) = ((k + 2 : ℕ) : ℕ∞ω) := withTop_natCast_add_two k
   replace hΨ := hΨ.of_le hn.symm.le
   replace hΨs := hΨs.of_le hn.symm.le
+  have hprod : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 2)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, P))
+      ((k + 2 : ℕ) : ℕ∞ω) (fun q : ℝ × S => (q.1, φ q.2)) :=
+    contMDiff_fst.prodMk (hφ.comp contMDiff_snd)
+  have hprodInv : ContMDiff 𝓘(ℝ, E3) (𝓘(ℝ, ℝ).prod (𝓡 2))
+      ((k + 2 : ℕ) : ℕ∞ω) (fun x : N => ((Ψ.symm x).1, φ.symm (Ψ.symm x).2)) :=
+    (contMDiff_fst.comp hΨs).prodMk (hφs.comp (contMDiff_snd.comp hΨs))
   let Θ : Diffeomorph (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) (ℝ × S) N ((k + 2 : ℕ) : ℕ∞ω) :=
     { toEquiv := (Equiv.prodCongr (Equiv.refl ℝ) φ.toEquiv).trans Ψ.toEquiv
-      contMDiff_toFun := hΨ.comp (contMDiff_fst.prodMk (hφ.comp contMDiff_snd))
-      contMDiff_invFun := (contMDiff_fst.comp hΨs).prodMk (hφs.comp (contMDiff_snd.comp hΨs)) }
+      contMDiff_toFun := hΨ.comp hprod
+      contMDiff_invFun := hprodInv }
   have hΘ : ∀ p : ℝ × S, Θ p = Ψ (p.1, φ p.2) := fun _ => rfl
+  have hΘfun : (Θ : ℝ × S → N) = fun q : ℝ × S => Ψ (q.1, φ q.2) := funext hΘ
   refine ⟨Θ, fun p => ?_, fun p v w => ?_⟩
   · rw [hΘ, hΨdef, splittingProductDiffeomorph_apply, splittingFactorProductEquiv_apply,
       IsometryEquiv.apply_symm_apply]
@@ -95,7 +102,12 @@ theorem exists_edgeCylinderProductChart {N W S : Type} [MetricSpace N] [ChartedS
         ((ContinuousLinearMap.fst ℝ ℝ E2).prod
           ((mfderiv (𝓡 2) 𝓘(ℝ, P) φ p.2).comp (ContinuousLinearMap.snd ℝ ℝ E2))) :=
       (hasMFDerivAt_fst p).prodMk (hφd.hasMFDerivAt.comp p (hasMFDerivAt_snd p))
-    have hcomp := hΨd.hasMFDerivAt.comp p hpr
+    have hcomp : HasMFDerivAt (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3)
+        (fun q : ℝ × S => Ψ (q.1, φ q.2)) p
+        ((mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, P)) 𝓘(ℝ, E3) Ψ (p.1, φ p.2)).comp
+          ((ContinuousLinearMap.fst ℝ ℝ E2).prod
+            ((mfderiv (𝓡 2) 𝓘(ℝ, P) φ p.2).comp (ContinuousLinearMap.snd ℝ ℝ E2)))) :=
+      hΨd.hasMFDerivAt.comp p hpr
     have hmf : mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) (fun q : ℝ × S => Ψ (q.1, φ q.2)) p =
         (mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, P)) 𝓘(ℝ, E3) Ψ (p.1, φ p.2)).comp
           ((ContinuousLinearMap.fst ℝ ℝ E2).prod
@@ -105,14 +117,15 @@ theorem exists_edgeCylinderProductChart {N W S : Type} [MetricSpace N] [ChartedS
         mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, P)) 𝓘(ℝ, E3) Ψ (p.1, φ p.2)
           ((u.1, mfderiv (𝓡 2) 𝓘(ℝ, P) φ p.2 u.2) : ℝ × P) := by
       intro u
-      change mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) (fun q : ℝ × S => Ψ (q.1, φ q.2)) p u = _
-      rw [hmf]
+      rw [hΘfun, hmf]
       rfl
     rw [hD v, hD w, hΘ]
-    refine (hpullΨ (p.1, φ p.2) _ _).trans ?_
+    refine (hpullΨ (p.1, φ p.2)
+      (v.1, mfderiv (𝓡 2) 𝓘(ℝ, P) φ p.2 v.2)
+      (w.1, mfderiv (𝓡 2) 𝓘(ℝ, P) φ p.2 w.2)).trans ?_
     rw [← hκ p.2 v.2 w.2]
     dsimp only
     rw [RCLike.inner_apply, conj_trivial]
-    ring
+    exact congrArg (fun a : ℝ => a + κ.inner p.2 v.2 w.2) (mul_comm w.1 v.1)
 
 end DifferentialGeometry.Geometry.Collapse

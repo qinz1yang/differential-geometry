@@ -119,9 +119,7 @@ theorem torAtBig_FXT (Λ : TorusPeriods_FXC1) (K : ℕ) {ε e δ : ℝ} (hε : 0
   obtain ⟨φ⟩ := klPoint_FXT p (isCompact_univ.isBounded) hδ hδ1 (s * r) hsr hdiam
   have hF := exists_buffered_radial_cutoff_at_scale (torMetric_FXC1 Λ) (torMS_hmetric_FXC1 Λ)
     hsr φ RadialConeData.punit
-    (fun y _ => torMetric_sectional_FXC1 Λ y (by
-      have : 0 ≤ ((1 / 60 : ℝ) ^ 2 * ((s * r)⁻¹) ^ 2) := by positivity
-      linarith))
+    (fun y _ => torMetric_sectional_FXC1 Λ y (neg_nonpos.mpr (mul_nonneg (sq_nonneg _) (sq_nonneg _))))
     hε hε1 hδ2 he he1
   have hδ5 : δ < 1 / 5 := hδ2.trans_le ((min_le_left _ _).trans (by norm_num))
   have hΨ : ∀ ρ' ∈ Icc (1 / 5 : ℝ) 2, ∃ Ψ : PartialDiffeomorph I3 I3 (Tor_FXC1 Λ)
@@ -133,7 +131,9 @@ theorem torAtBig_FXT (Λ : TorusPeriods_FXC1) (K : ℕ) {ε e δ : ℝ} (hε : 0
     rw [Metric.mem_ball]
     have h1 : dist x p ≤ Metric.diam (univ : Set (Tor_FXC1 Λ)) :=
       Metric.dist_le_diam_of_mem isCompact_univ.isBounded (mem_univ x) (mem_univ p)
-    nlinarith [hρ'.1]
+    exact h1.trans_lt (hdiam.trans_lt
+      ((mul_lt_mul_of_pos_right hδ5 hsr).trans_le
+        (mul_le_mul_of_nonneg_right hρ'.1 hsr.le)))
   have : NeZero (Module.finrank ℝ E3) := ⟨by rw [finrank_euclideanSpace_fin]; norm_num⟩
   unfold Lpa02WitnessAtV2
   refine ⟨Tor_FXC1 Λ, torMS_FXC1 Λ, inferInstance, inferInstance,
@@ -146,9 +146,7 @@ theorem torAtBig_FXT (Λ : TorusPeriods_FXC1) (K : ℕ) {ε e δ : ℝ} (hε : 0
     PUnit.{1}, inferInstance, PUnit.unit, ⟨RadialConeData.punit⟩, inferInstance,
     fun τ hτ hτ1 => exists_kleinerLottApprox_rescale_point_of_compactSpace p hτ hτ1,
     Tor_FXC1 Λ, inferInstance, inferInstance, inferInstance, Homeomorph.refl _,
-    fun y _ => torMetric_sectional_FXC1 Λ y (by
-      have : 0 ≤ ((1 / 60 : ℝ) ^ 2 * ((s * r)⁻¹) ^ 2) := by positivity
-      linarith), ⟨φ⟩, hF, hΨ⟩
+    fun y _ => torMetric_sectional_FXC1 Λ y (neg_nonpos.mpr (mul_nonneg (sq_nonneg _) (sq_nonneg _))), ⟨φ⟩, hF, hΨ⟩
 
 theorem euclid_hmetric_FXT (a b : E3) :
     riemannianEDistOf (gE3) a b = ENNReal.ofReal (dist a b) := by

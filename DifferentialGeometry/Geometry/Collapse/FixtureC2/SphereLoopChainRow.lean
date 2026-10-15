@@ -62,12 +62,25 @@ theorem loopChainEJA_regression_FXC2 :
   obtain ⟨σ, η₂, γ₀, ηc, θt, hσ, hσ1, hη₂, hγ₀, hγ₀1, hηc, hθt, hθt1, hrow⟩ := h1
   have hbeta := loopBeta2_FXC2 hσ hη₂
   obtain ⟨β₂, hβ₂pos, hβ₂1, hβ₂σ, hβ₂η⟩ := hbeta
-  have hr1 := hrow β₂ hβ₂pos hβ₂1 1200 (by norm_num)
+  have hr1 := hrow β₂ hβ₂pos hβ₂1 1200 le_rfl
   obtain ⟨η₁, Lc₁, η₀₁, θs, Lc₂, η₀₂, k1, k2, k3, k4, k5, k6, k7, hrow'⟩ := hr1
   have heg1 : 0 < eg 1 := (hj 1).2.2.2.2.2.2.2.1
   have heg0 : 0 < eg 0 := (hj 0).2.2.2.2.2.2.2.1
   have hegp := egpGraphConst_pos_KC4
-  have hsm := loopSmall_FXC2 hθt k4 (by positivity : 0 < eg 1 / (20 * egpGraphConst))
+  have hE : 0 < eg 1 / (20 * egpGraphConst) :=
+    div_pos heg1 (mul_pos (by norm_num) hegp)
+  have h100 : (0 : ℝ) < 100 := by norm_num
+  have hden : (0 : ℝ) < 100 * (1000000 * 1200) := by norm_num
+  have hθtSq : (0 : ℝ) ≤ θt ^ 2 / 1000 :=
+    div_nonneg (sq_nonneg θt) (by norm_num)
+  have hθtDiv : (0 : ℝ) < θt / 100 := div_pos hθt h100
+  have hESq : (0 : ℝ) ≤ (eg 1 / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 :=
+    div_nonneg (sq_nonneg _) (by norm_num)
+  have hEDiv : (0 : ℝ) < eg 1 / (20 * egpGraphConst) / 100 := div_pos hE h100
+  have hEDeltaDiv : (0 : ℝ) < eg 1 / (20 * egpGraphConst) / (100 * (1000000 * 1200)) :=
+    div_pos hE hden
+  have hθsDeltaDiv : (0 : ℝ) < θs / (100 * (1000000 * 1200)) := div_pos k4 hden
+  have hsm := loopSmall_FXC2 hθt k4 hE
     (by norm_num : (0 : ℝ) < 1200)
   obtain ⟨m, hm0, hm1, hm2, hm3, hm4, hm5, hm6, hm7, hm8, hm9⟩ := hsm
   have hlm := loopLmax_FXC2 hσ k2 k6 (by norm_num : (0 : ℝ) < 1200)
@@ -81,12 +94,12 @@ theorem loopChainEJA_regression_FXC2 :
   refine ⟨5, Ξ, Γ, S, eg, c, cw, 1, R, hR, ℓ, β, 1200, m, m, 5, 0, 0, 0, 0, 0, 0, 0, 0, γ₀, 0, L,
     0, 0, 0, 0, 0, 1600 * (1000000 * 1200), 0, m, 0, P, fun x₀ => ?_⟩
   have hC := hrow' P le_rfl (by norm_num) (by norm_num) (by norm_num) hL1 (by norm_num)
-    le_rfl le_rfl (by norm_num) le_rfl (by positivity) (by rw [zero_mul]; positivity)
+    le_rfl le_rfl (by norm_num) le_rfl hθtSq (by simpa only [zero_mul] using hθtDiv.le)
     (by rw [hβ3e]; norm_num) (by rw [hβ3e]; norm_num) (by rw [hβ2e]; exact hβ₂σ)
     (by rw [hβ2e]; exact hβ₂η) hγ₀.le hγ₀ le_rfl hηc.le k1.le hb1 hm0 hm2 hm5 hm0 hm2
-    (by positivity) (by norm_num) hL2 (by rw [mul_zero]; exact heg0) k3.le (by norm_num) hb2 hL3
-    (by positivity) (by rw [zero_mul]; positivity) hm3 hm6 hm3 hm8 (by positivity) hβ2e hb3 hL4
-    hm4 hm7 hm4 hm9 (by positivity) le_rfl x₀
+    hθtDiv.le (by norm_num) hL2 (by rw [mul_zero]; exact heg0) k3.le (by norm_num) hb2 hL3
+    hESq (by simpa only [zero_mul] using hEDiv) hm3 hm6 hm3 hm8 hEDeltaDiv hβ2e hb3 hL4
+    hm4 hm7 hm4 hm9 hθsDeltaDiv le_rfl x₀
   obtain ⟨C, hCx⟩ := hC
   exact ⟨C, hCx, j, hjc, hjcore, slot_two_active_FXC2 C.toChain hjc⟩
 

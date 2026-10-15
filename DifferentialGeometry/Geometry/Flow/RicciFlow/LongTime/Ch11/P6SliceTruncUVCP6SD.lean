@@ -903,22 +903,21 @@ theorem ObservedHistory.hUVC_of_selection_Cg_sepRho_T_P6SD {eps C1' C2' : ℝ} {
   have hm1 : (1 : ℝ) ≤ max (Ctime' : ℝ) 1 := le_max_right _ _
   have hc0 : (0 : ℝ) ≤ 1 / (2 * max (Ctime' : ℝ) 1) := by positivity
   have hc1 : 1 / (2 * max (Ctime' : ℝ) 1) ≤ 1 := by
-    rw [div_le_one (by linarith)]
-    linarith
+    rw [div_le_one (by linarith only [hm1])]
+    linarith only [hm1]
   have hCc : (Ctime' : ℝ) * (1 / (2 * max (Ctime' : ℝ) 1)) ≤ 1 / 2 := by
     rw [mul_one_div, div_le_div_iff₀ (by positivity) (by norm_num)]
-    linarith [le_max_left (Ctime' : ℝ) 1]
+    linarith only [le_max_left (Ctime' : ℝ) 1]
   have hnat : Tendsto (fun n : ℕ => (n : ℝ) + 1) atTop atTop :=
     tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop
   intro Rad B σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd T Kc hDw hDd hT hKc htr
   have hφt : Tendsto φ atTop atTop := hφ.tendsto_atTop
   have hX1 : (1 : ℝ) ≤ max B 0 - σ₁ + 1 := by
-    have := le_max_right B 0
-    linarith
+    linarith only [le_max_right B 0, h12, hσ₂]
   filter_upwards [hclosC Rad B σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd T Kc hDw hDd hT hKc htr,
     Filter.Eventually.filter_mono hφt
       (hL.eventually_ge_atTop (max (2 * max Rad 0) (max B 0 - σ₁ + 1))),
-    Filter.Eventually.filter_mono hφt (hwin (max B 0 - σ₁ + 1) (by linarith)),
+    Filter.Eventually.filter_mono hφt (hwin (max B 0 - σ₁ + 1) (by linarith only [hX1])),
     Filter.Eventually.filter_mono hφt hκR, Filter.Eventually.filter_mono hφt hdistσ,
     Filter.Eventually.filter_mono hφt (hL.eventually_ge_atTop (max (max
       (8 * localPropagationRadius C2')
@@ -931,14 +930,16 @@ theorem ObservedHistory.hUVC_of_selection_Cg_sepRho_T_P6SD {eps C1' C2' : ℝ} {
       (ge_mem_nhds (lt_min hε₀ (by norm_num : (0 : ℝ) < 1 / 2))))]
     with n hcl hLn hwn hκn hdσ hLX2 hT₀n hTEn h9 hr6 hacn
   intro j' v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hwseed hwnear hRw
+  letI : IsManifold ThreeModel ∞ ((Kh n).stage j'.castSucc).Carrier := inferInstance
+  letI : IsManifold ThreeModel ∞ ((Kh n).stageAt (σ n)).Carrier := inferInstance
   have hcl' := hcl j' v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hwseed hwnear hRw
   have hRn := hR n
   have hLX : max B 0 - σ₁ + 1 ≤ L n := (le_max_right _ _).trans hLn
-  have hL0 : 0 ≤ L n := by linarith
+  have hL0 : 0 ≤ L n := by linarith only [hX1, hLX]
   have hRad : 2 * max Rad 0 ≤ L n := (le_max_left _ _).trans hLn
   have hvσ : v ≤ (σ n : ℝ) := by
-    have : σ₂ / R n < 0 := div_neg_of_neg_of_pos hσ₂ hRn
-    linarith
+    have hneg : σ₂ / R n < 0 := div_neg_of_neg_of_pos hσ₂ hRn
+    linarith only [hvσ2, hneg]
   have hwinB : ∀ τ : ℝ, v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ τ →
       (aSeed n : ℝ) ≤ τ ∧ (σ n : ℝ) - L n ^ 2 / R n ≤ τ := fun τ hτ => by
     obtain ⟨e1, e2⟩ := window_P6L3 hRn hRw hvσ1 hτ le_rfl hX1 hLX
@@ -946,7 +947,7 @@ theorem ObservedHistory.hUVC_of_selection_Cg_sepRho_T_P6SD {eps C1' C2' : ℝ} {
   have hwin0 : (aSeed n : ℝ) ≤ v ∧ (σ n : ℝ) - L n ^ 2 / R n ≤ v := by
     have hX0 : max 0 0 - σ₁ + 1 ≤ max B 0 - σ₁ + 1 := by
       rw [max_self]
-      linarith [le_max_right B 0]
+      linarith only [le_max_right B 0]
     obtain ⟨e1, e2⟩ := window_P6L3 (B := 0) (τ := v) hRn hRw hvσ1 (by simp) hX0 hX1 hLX
     exact ⟨hwn.trans e1, e2⟩
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
@@ -970,6 +971,9 @@ theorem ObservedHistory.hUVC_of_selection_Cg_sepRho_T_P6SD {eps C1' C2' : ℝ} {
       (R n) (L n) (hgood n) j' v' hv'.1 (hv'.2.trans hv2) ha (hv'.2.le.trans hvσ) hLτ h1 h2 x
       (hcl' x hx v' hBv' hv'.2.le hv'.1) hRx.le
   · intro i first hf hij z hz Btr v' hv' hBv' hg hRx
+    clear hκR hκn hclosC hcl hcl' hdistσ hdσ hwin hroom htr
+    clear hwnear tr hjσ hx₁ x₁
+    letI : IsManifold ThreeModel ∞ ((Kh n).stage i.castSucc).Carrier := inferInstance
     obtain ⟨ha, hLτ⟩ := hwinB v' hBv'
     obtain ⟨e1, -⟩ := window_P6L3 hRn hRw hvσ1 hBv' le_rfl hX1 hLX
     have hT₀v' : T₀ n ≤ v' := hT₀n.trans e1
@@ -1033,6 +1037,7 @@ theorem ObservedHistory.hUVC_of_selection_Cg_sepRho_T_P6SD {eps C1' C2' : ℝ} {
     let vJ : Icc (0 : ℝ) (K n).toHistory.horizon := ⟨v, h0v, hvσ.trans (σ n).2.2⟩
     let vI : Icc (0 : ℝ) (K n).toHistory.horizon :=
       ⟨v', h0, (hv'v.le.trans hvσ).trans (σ n).2.2⟩
+    letI : IsManifold ThreeModel ∞ ((K n).toHistory.stageAt vJ).Carrier := inferInstance
     have hvJσ : vJ ≤ σ n := hvσ
     have hvJT : vJ ≤ Tn n := hvJσ.trans (hsT n)
     have hvJa : aSeed n ≤ vJ := hwin0.1

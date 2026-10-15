@@ -341,17 +341,25 @@ theorem hG2c_of_baseStep_O34 {P : OrientedThreeStage.{u}} {g : P.Metric}
               (κ₀ * r0) (τ₂ * r0 ^ 2) (K * (r0 ^ 2)⁻¹) := by
   obtain ⟨ε, θ, C, K, τ₁, τ₂, κ, Λ, b, T, hε, hε2, hθ, hθ2, hC, hK, hτ₁, hτ₂, hκ, hΛτ, hb, hbL,
     hT, -, hbase, hstep⟩ := hBS
-  have hΛ : 0 < Λ := by linarith
+  have hΛ : 0 < Λ := (add_pos hτ₁ hτ₂).trans_le hΛτ
   have hbL' : b * (2 * (Λ + τ₁ + τ₂ + 1)) ≤ 1 := (le_div_iff₀ (by positivity)).mp hbL
-  have hb1 : b ≤ 1 := by nlinarith
-  have hbb : b ^ 2 ≤ b := by nlinarith
-  have hΛb : Λ * b ^ 2 ≤ 1 / 2 := by nlinarith
-  have hcert : (τ₁ + τ₂) * b ^ 2 ≤ 1 / 2 := by nlinarith
-  obtain ⟨Tg, hTg, hg⟩ := guardHalf_of_neck_fraction_O28 Hp (by linarith : (0 : ℝ) < C) hθ
+  have hb1 : b ≤ 1 := by
+    have hden : 1 ≤ 2 * (Λ + τ₁ + τ₂ + 1) := by linarith only [hΛ, hτ₁, hτ₂]
+    exact (le_mul_of_one_le_right hb.le hden).trans hbL'
+  have hbb : b ^ 2 ≤ b := by
+    simpa only [pow_two, mul_one] using mul_le_mul_of_nonneg_left hb1 hb.le
+  have hΛb : Λ * b ^ 2 ≤ 1 / 2 := by
+    have hΛle : 2 * Λ ≤ 2 * (Λ + τ₁ + τ₂ + 1) := by linarith only [hτ₁, hτ₂]
+    have hΛb' : b * (2 * Λ) ≤ 1 := (mul_le_mul_of_nonneg_left hΛle hb.le).trans hbL'
+    exact (mul_le_mul_of_nonneg_left hbb hΛ.le).trans (by linarith only [hΛb'])
+  have hcert : (τ₁ + τ₂) * b ^ 2 ≤ 1 / 2 :=
+    (mul_le_mul_of_nonneg_right hΛτ (sq_nonneg b)).trans hΛb
+  obtain ⟨Tg, hTg, hg⟩ := guardHalf_of_neck_fraction_O28 Hp (zero_lt_one.trans_le hC) hθ
   refine ⟨ε, C, K, τ₁, τ₂, κ, b, max (2 * T) Tg, hε, hε2, hC, hK, hτ₁, hτ₂, hκ, hb, hcert,
     lt_max_of_lt_right hTg, ?_⟩
   intro s hTs
   have h2T : 2 * T ≤ s.time := le_trans (le_max_left _ _) hTs
+  have hTs' : T ≤ s.time := by linarith only [hT, h2T]
   have hgs := hg s.time (le_trans (le_max_right _ _) hTs)
   have ht₀ : 0 < s.time := s.positive
   have hind := minimal_bad_history_O34 (sliceTowerHistory_CX2 s)
@@ -378,30 +386,30 @@ theorem hG2c_of_baseStep_O34 {P : OrientedThreeStage.{u}} {g : P.Metric}
               ((sliceTowerHistory_CX2 s).activeStage_mono hwu))
             (κ * r) (τ₂ * r ^ 2) (K * (r ^ 2)⁻¹)))
     (ρ := θ * Hp.parameters.neckRadius s.time) (θ := θ)
-    (mul_pos hθ (Hp.parameters.neckRadius_pos _ ht₀.le)) hθ.le (by linarith)
+    (mul_pos hθ (Hp.parameters.neckRadius_pos _ ht₀.le)) hθ.le (by linarith only [hθ2])
     (fun _ _ _ hi => hi.2.2.1) (by
       rintro u x r ⟨hut, hwin, hrθ, hrb, hreg, hsecu, hvolu⟩ hIH
       have hu0 : 0 ≤ (u : ℝ) := u.2.1
       have hr : 0 < r :=
         lt_of_lt_of_le (mul_pos hθ (Hp.parameters.neckRadius_pos _ ht₀.le)) hrθ
-      have hΛr : 0 ≤ Λ * r ^ 2 := by positivity
-      have hTu : T ≤ (u : ℝ) := by linarith
+      have hΛr : 0 ≤ Λ * r ^ 2 := mul_nonneg hΛ.le (sq_nonneg r)
+      have hTu : T ≤ (u : ℝ) := by linarith only [h2T, hwin, hΛr]
       have hgw : ∀ m (i : Fin (F.tower.history m).eventCount),
           (F.tower.history m).time i.succ ∈ Icc ((u : ℝ) - Λ * r ^ 2) u →
           ∀ h, C * (Hp.records m i).nominalRadius h ≤ r :=
-        fun m i hi h => hgs r hrθ m i ⟨by linarith [hi.1], le_trans hi.2 hut⟩ h
+        fun m i hi h => hgs r hrθ m i ⟨hwin.trans hi.1, le_trans hi.2 hut⟩ h
       by_cases hrn : r ≤ Hp.parameters.neckRadius (u : ℝ)
-      · exact hbase s (by linarith) u hTu hut hreg x r hr hrn hrb hgw hsecu hvolu
+      · exact hbase s hTs' u hTu hut hreg x r hr hrn hrb hgw hsecu hvolu
       · push Not at hrn
-        refine hstep s (by linarith) u hTu hut hreg x r hr hrn hrb hgw hsecu hvolu ?_
+        refine hstep s hTs' u hTu hut hreg x r hr hrn hrb hgw hsecu hvolu ?_
         intro v y r' hvu hwin' hr'θ hr'r hregv hr'b hsecv hvolv
         have hnu : Hp.parameters.neckRadius s.time ≤ Hp.parameters.neckRadius (u : ℝ) :=
           Hp.radius_antitone (mem_Ici.mpr hu0) (mem_Ici.mpr ht₀.le) hut
         have hr'0 : 0 ≤ r' :=
           le_trans (mul_nonneg hθ.le (Hp.parameters.neckRadius_pos _ hu0).le) hr'θ
         exact hIH v y r' hvu hr'0 hr'r
-          ⟨le_trans hvu hut, by linarith, le_trans (mul_le_mul_of_nonneg_left hnu hθ.le) hr'θ,
+          ⟨le_trans hvu hut, hwin.trans hwin', le_trans (mul_le_mul_of_nonneg_left hnu hθ.le) hr'θ,
             hr'b, hregv, hsecv, hvolv⟩)
-  exact hG2c_root_O34 Hp s hθ2 hΛ hΛb (by linarith) hbase hind
+  exact hG2c_root_O34 Hp s hθ2 hΛ hΛb hTs' hbase hind
 
 end GC.LongTime.Ch12

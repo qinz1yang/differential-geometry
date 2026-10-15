@@ -198,8 +198,10 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_WA3
                 (mfderiv (𝓡 3) (𝓡 3) φ p w) ≤
               Real.exp ε * (postMetric F.observation s).inner p w w) :
     hasAttainedExteriorAreaObstructionAfter F (L.decomposition j C) :=
-  hasAttainedExteriorAreaObstructionAfter_of_routeW_WA' K hK δ H hdec L j hj C
-    (hcmp_of_window_WA F) hbarW (fun M => hrightE_of_window_WA M) hleftE
+  hasAttainedExteriorAreaObstructionAfter_of_routeW_WA'
+    (P := P) (g := g) (F := F) K hK δ H hdec (slices := slices) L j hj C
+    (hcmp_of_window_WA (P := P) (g := g) F) hbarW
+    (hrightE_of_window_WA (P := P) (g := g) (F := F) (K := K + 4) (cores := L.cores)) hleftE
 
 /-- consumer：G3 主定理供给 `hasLateSequenceTests_of_thick_thin_and_obstruction` 证明体里
 `hasExteriorAreaObstructionAfter_of_producers` 那一格的 Prop（`.toObstruction`）。 -/

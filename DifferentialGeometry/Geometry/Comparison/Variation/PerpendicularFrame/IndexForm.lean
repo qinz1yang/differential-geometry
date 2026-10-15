@@ -166,6 +166,8 @@ theorem perpCurv_smooth
         (E := (TangentSpace I : M → Type _)) (γ t) (F i t))) :
     ContDiff ℝ ∞ (perpCurvOp (I := I) g γ F) := by
   classical
+  let V : ∀ t : ℝ, TangentSpace I (γ t) :=
+    fun t => mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)
   have hunit : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ).tangent ∞
       (fun t : ℝ => TotalSpace.mk' ℝ
         (E := (TangentSpace 𝓘(ℝ, ℝ) : ℝ → Type _)) t (1 : ℝ)) := by
@@ -209,10 +211,25 @@ theorem perpCurv_smooth
   let : NormedSpace ℝ
       (E × (E →L[ℝ] E →L[ℝ] E →L[ℝ] E)) :=
     Prod.normedSpace
-  have hR0 :=
+  let R : ∀ t : ℝ, TangentSpace I (γ t) →L[ℝ]
+      TangentSpace I (γ t) →L[ℝ] TangentSpace I (γ t) →L[ℝ]
+      TangentSpace I (γ t) := fun t =>
+    DifferentialGeometry.Geometry.Curvature.riemannOp
+      (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) (γ t)
+  have hR0 : ContMDiff 𝓘(ℝ, ℝ)
+      (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] E →L[ℝ] E)) ∞
+      (fun t : ℝ => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] E →L[ℝ] E)
+        (E := fun x : M => TangentSpace I x →L[ℝ]
+          TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x)
+        (γ t) (R t)) :=
     (DifferentialGeometry.Geometry.Curvature.riemannOp_section_contMDiff
       (I := I) (M := M) g).comp hγ
-  have hR1 (j : ι) :=
+  have hR1 (j : ι) : ContMDiff 𝓘(ℝ, ℝ)
+      (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] E)) ∞
+      (fun t : ℝ => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] E)
+        (E := fun x : M => TangentSpace I x →L[ℝ]
+          TangentSpace I x →L[ℝ] TangentSpace I x)
+        (γ t) ((R t) (F j t))) :=
     ContMDiff.clm_bundle_apply
       (F₁ := E) (F₂ := E →L[ℝ] E →L[ℝ] E)
       (E₁ := fun x : M => TangentSpace I x)
@@ -220,40 +237,40 @@ theorem perpCurv_smooth
         TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x)
       (b := γ)
       (ϕ := fun t =>
-        DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
-          (γ t))
+        R t)
       (v := fun t => F j t) hR0 (hF j)
-  have hR2 (j : ι) :=
+  have hR2 (j : ι) : ContMDiff 𝓘(ℝ, ℝ)
+      (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
+      (fun t : ℝ => TotalSpace.mk' (E →L[ℝ] E)
+        (E := fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)
+        (γ t) ((R t) (F j t) (V t))) :=
     ContMDiff.clm_bundle_apply
       (F₁ := E) (F₂ := E →L[ℝ] E)
       (E₁ := fun x : M => TangentSpace I x)
       (E₂ := fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)
       (b := γ)
       (ϕ := fun t =>
-        (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
-          (γ t)) (F j t))
-      (v := fun t => mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
+        (R t) (F j t))
+      (v := fun t => V t)
       (hR1 j) hvel
-  have hR3 (j : ι) :=
+  have hR3 (j : ι) : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
+      (fun t : ℝ => TotalSpace.mk' E
+        (E := (TangentSpace I : M → Type _)) (γ t)
+        ((R t) (F j t) (V t)
+            (V t))) :=
     ContMDiff.clm_bundle_apply
       (F₁ := E) (F₂ := E)
       (E₁ := fun x : M => TangentSpace I x)
       (E₂ := fun x : M => TangentSpace I x)
       (b := γ)
       (ϕ := fun t =>
-        (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
-          (γ t)) (F j t) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)))
-      (v := fun t => mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
+        (R t) (F j t) (V t))
+      (v := fun t => V t)
       (hR2 j) hvel
   have hcoeff (i j : ι) : ContDiff ℝ ∞
       (fun t : ℝ => g.inner (γ t)
-        ((DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
-          (γ t)) (F j t) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
-            (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)))
+        ((R t) (F j t) (V t)
+            (V t))
         (F i t)) :=
     g_inner_contDiff (I := I) g (hR3 j) (hF i)
   rw [contDiff_clm_apply_iff]

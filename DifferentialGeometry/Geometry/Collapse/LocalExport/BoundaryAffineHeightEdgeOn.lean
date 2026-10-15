@@ -168,7 +168,9 @@ theorem bcg02_edge_value_on_BCG2 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) 
   have hρj : 0 < ρ j := hρ j
   have hβ14 : β 1 ≤ 1 / 4 := by linarith only [hβη, hη2]
   have hβ3pos : 0 < β 1 ^ 3 := pow_pos hβ1 3
-  have hεB4 : εB ≤ 1 / 4 := by nlinarith only [hβ1, hβ14, hεβ]
+  have hβsq : β 1 ^ 2 ≤ (1 / 4 : ℝ) ^ 2 := pow_le_pow_left₀ hβ1.le hβ14 2
+  have hε1000 : εB ≤ 1 / 1000 := by linarith only [hβsq, hεβ]
+  have hεB4 : εB ≤ 1 / 4 := by linarith only [hε1000]
   -- BCG01.b: the reference centre is a band point of the `bb`th collar, `ρ(j) < 2 r_∂`
   have hsmall : ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
       ρ ((P.cusp.collar i).toFun q) < β 1 ^ 3 / 1000 := fun i q hq => by
@@ -184,14 +186,13 @@ theorem bcg02_edge_value_on_BCG2 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) 
   -- BCP02 at `p_a = j` with coordinate EXACTLY `U_b`
   have hρη : ρ j ≤ η ^ 3 / 2000 := by
     have h8 : (2 * β 1) ^ 3 ≤ η ^ 3 := pow_le_pow_left₀ (by positivity) hβη 3
-    nlinarith only [hρ2, h8, hβ3pos]
+    linarith only [hρ2, h8, hβ3pos]
+  have hβη' : β 1 ≤ η := by linarith only [hβη, hβ1]
+  have hβsqη : β 1 ^ 2 ≤ η ^ 2 := pow_le_pow_left₀ hβ1.le hβη' 2
   have hwη : w₀ ≤ η ^ 2 / 1000 := by
-    have h4 : (2 * β 1) ^ 2 ≤ η ^ 2 := pow_le_pow_left₀ (by positivity) hβη 2
-    nlinarith only [hwβ, h4]
+    exact hwβ.trans (div_le_div_of_nonneg_right hβsqη (by norm_num))
   have hεη : εB ≤ η ^ 2 / 1000 := by
-    have h4 : (2 * β 1) ^ 2 ≤ η ^ 2 := pow_le_pow_left₀ (by positivity) hβη 2
-    nlinarith only [hεβ, h4]
-  have hε1000 : εB ≤ 1 / 1000 := by nlinarith only [hβ1, hβ14, hεβ]
+    exact hεβ.trans (div_le_div_of_nonneg_right hβsqη (by norm_num))
   have hηj5 : 5 ≤ P.height bb ((P.cusp.collar bb).toFun q₀) := by rw [hq₀j]; linarith only [hη19]
   have hηj95 : P.height bb ((P.cusp.collar bb).toFun q₀) ≤ 95 := by rw [hq₀j]; linarith only [hη91]
   have hKL := P.exists_kleinerLott_height_BCG1 hK hε1000 bb q₀ hρj hη (by linarith only [hη2]) hwη hεη hρη
@@ -213,7 +214,7 @@ theorem bcg02_edge_value_on_BCG2 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) 
     rw [← MetricSpace.rescale_ball (inducedMetricSpace ĝ) (ρ j)⁻¹ (inv_pos.mpr hρj) j
       (η⁻¹ * ρ j)]
     congr 1
-    field_simp
+    rw [mul_comm η⁻¹ (ρ j), ← mul_assoc, inv_mul_cancel₀ hρj.ne', one_mul]
   have hballW : @ball W.Carrier
       ((inducedMetricSpace g).rescale (ρ j)⁻¹ (inv_pos.mpr hρj)).toPseudoMetricSpace j.val η⁻¹ =
       riemannianBallOf g j.val (η⁻¹ * ρ j) := by
@@ -221,7 +222,7 @@ theorem bcg02_edge_value_on_BCG2 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) 
       ← MetricSpace.rescale_ball (inducedMetricSpace g) (ρ j)⁻¹ (inv_pos.mpr hρj) j.val
       (η⁻¹ * ρ j)]
     congr 1
-    field_simp
+    rw [mul_comm η⁻¹ (ρ j), ← mul_assoc, inv_mul_cancel₀ hρj.ne', one_mul]
   have hiso : ∀ x ∈ @ball (W.pieceInterior ⊤)
       ((inducedMetricSpace ĝ).rescale (ρ j)⁻¹ (inv_pos.mpr hρj)).toPseudoMetricSpace j η⁻¹,
       ∀ y ∈ @ball (W.pieceInterior ⊤)

@@ -214,7 +214,9 @@ theorem false_of_selection_eventSlab_late_closed_residual_wired_P6WR :
     hdiv hball hκR hclosG hsel
   obtain ⟨a₀, ha₀, hHI⟩ := exists_initialHI_P6WR F
   obtain ⟨phi, hphi, hP⟩ := exists_phi_eventSlabsPinched_P6D P g
-  exact h' hC1 hC2 hCt hphi hjt htj (fun n i => records (ind n) i) ha₀ (fun n x => hHI (ind n) x)
+  exact h' (K := K) (Q := Q) (T₀ := T₀) (Ctime := Cb.Ctime) (phi := phi) (a₀ := a₀)
+    (pF := fun _ => q) (p := p) (recordsK := recordsK) (j := j) (t := t) (yG := yG)
+    hC1 hC2 hCt hphi hjt htj (fun n i => records (ind n) i) ha₀ (fun n x => hHI (ind n) x)
     hcanK hδF hacc hrad hord hscaleK
     (fun n => hP (K n) ⟨F.tower.initial (ind n)⟩ q (records (ind n)))
     (fun n => GC.LongTime.Ch11.eventSlabsDerivative_qcanSup_P6WR S εcut Dcut mcut W hshift

@@ -117,23 +117,29 @@ theorem dihedralProjection_quarter_same_diagonal {p q : sphereCylinder}
     cylinderDiagonalQuotientMap p = cylinderDiagonalQuotientMap q := by
   obtain ⟨γ, hγ, hact⟩ := (dihedralStandardPresentation.fibres p q).mp hpq
   obtain ⟨n, hn⟩ := dihedralStandard_integer_normalForm hγ
-  have hp' := abs_lt.mp hp
-  have hq' := abs_lt.mp hq
+  have hsum : |q.2| + |p.2| < (1 : ℝ) :=
+    (add_lt_add hq hp).trans (by norm_num)
   have hn0 : n = 0 := by
-    have ht : ((n : ℝ) = q.2 - p.2) ∨ ((n : ℝ) = q.2 + p.2) := by
+    have hnabs : |(n : ℝ)| < 1 := by
       rcases hn with h | h
-      · have hcoord := congrArg Prod.snd ((h p).symm.trans hact)
-        left
-        dsimp only [Prod.snd] at hcoord
-        linarith
-      · have hcoord := congrArg Prod.snd ((h p).symm.trans hact)
-        right
-        dsimp only [Prod.snd] at hcoord
-        linarith
-    have hupper : (n : ℝ) < 1 := by rcases ht with h | h <;> linarith [hp'.1, hp'.2, hq'.1, hq'.2]
-    have hlower : (-1 : ℝ) < n := by rcases ht with h | h <;> linarith [hp'.1, hp'.2, hq'.1, hq'.2]
-    have hi : n < 1 := by exact_mod_cast hupper
-    have hlo : (-1 : ℤ) < n := by exact_mod_cast hlower
+      · have hcoord : p.2 + (n : ℝ) = q.2 :=
+          congrArg Prod.snd ((h p).symm.trans hact)
+        have heq : (n : ℝ) = q.2 - p.2 := by rw [← hcoord, add_sub_cancel_left]
+        rw [heq]
+        calc
+          |q.2 - p.2| ≤ |q.2| + |p.2| := by
+            simpa only [sub_zero, zero_sub, abs_neg] using abs_sub_le q.2 0 p.2
+          _ < 1 := hsum
+      · have hcoord : (n : ℝ) - p.2 = q.2 :=
+          congrArg Prod.snd ((h p).symm.trans hact)
+        have heq : (n : ℝ) = q.2 + p.2 := by rw [← hcoord, sub_add_cancel]
+        rw [heq]
+        calc
+          |q.2 + p.2| ≤ |q.2| + |p.2| := by
+            simpa only [sub_neg_eq_add, sub_zero, zero_add] using abs_sub_le q.2 0 (-p.2)
+          _ < 1 := hsum
+    have hi : n < 1 := by exact_mod_cast (abs_lt.mp hnabs).2
+    have hlo : (-1 : ℤ) < n := by exact_mod_cast (abs_lt.mp hnabs).1
     omega
   subst n
   rcases hn with h | h

@@ -106,6 +106,8 @@ theorem LocalCap.eventually_transport_with_depth_of_windowed_models
   let _ : TopologicalSpace L.M := L.topology
   let _ : ChartedSpace ThreeSpace L.M := L.charted
   let _ : IsManifold I3 ∞ L.M := L.smooth
+  let _ : ∀ j, IsManifold I3 1 (M j) := fun j => inferInstance
+  let _ : IsManifold I3 1 L.M := inferInstance
   have hcont : Continuous (fun y : L.M => metricDistance (L.S.base.metric 0) L.basepoint y) := by
     apply continuous_iff_continuousAt.mpr
     intro y
@@ -120,17 +122,18 @@ theorem LocalCap.eventually_transport_with_depth_of_windowed_models
   obtain ⟨y0, hy0, hmin⟩ := cap.isCompact_tube.exists_isMinOn hne hcont.continuousOn
   let d := metricDistance (L.S.base.metric 0) L.basepoint y0
   have hd : 10000 < d := hfar y0 hy0
-  have hd0 : 0 < d := by linarith
+  have hd0 : 0 < d := lt_trans (by norm_num : (0 : ℝ) < 10000) hd
   let eta := min (1 / 4 : ℝ) ((d - 10000) / (2 * d))
-  have heta : 0 < eta := lt_min (by norm_num) (div_pos (by linarith) (by positivity))
+  have hden : 0 < 2 * d := mul_pos (by norm_num) hd0
+  have heta : 0 < eta := lt_min (by norm_num) (div_pos (sub_pos.mpr hd) hden)
   have heta4 : eta ≤ 1 / 4 := min_le_left _ _
   have hsurvive : 10000 ≤ Real.sqrt (1 - eta) * d := by
-    have hgap := (le_div_iff₀ (by positivity : 0 < 2 * d)).mp
+    have hgap := (le_div_iff₀ hden).mp
       (min_le_right (1 / 4 : ℝ) ((d - 10000) / (2 * d)))
     have hroot : 1 - eta ≤ Real.sqrt (1 - eta) := by
       apply Real.le_sqrt_of_sq_le
-      nlinarith [mul_nonneg heta.le (by linarith : 0 ≤ 1 - eta)]
-    exact (show 10000 ≤ (1 - eta) * d by nlinarith).trans
+      nlinarith only [mul_nonneg heta.le (by linarith only [heta4] : 0 ≤ 1 - eta)]
+    exact (show 10000 ≤ (1 - eta) * d by nlinarith only [hgap, hd]).trans
       (mul_le_mul_of_nonneg_right hroot hd0.le)
   let Psi := fun i => partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding
   let g := fun i => rescaledMetric (S (phi i)) (t (phi i))
@@ -145,7 +148,7 @@ theorem LocalCap.eventually_transport_with_depth_of_windowed_models
     ⟨MetricComplete.complete (L.atTime 0) hcomplete⟩
   have hdist := eventually_metricDistance_bounds_on_compact_of_comparisons
     L.S.base.metric g Psi (show (0 : ℝ) ∈ Icc (-1 : ℝ) 0 by norm_num)
-    heta.le (by linarith : eta < 1)
+    heta.le (lt_of_le_of_lt heta4 (by norm_num : (1 / 4 : ℝ) < 1))
     hc hcompare (cap.isCompact_tube.insert L.basepoint)
   have hcaps := cap.eventually_transport_of_windowed_models hS W hdelta hreg
     L hcomplete hphi F hcmp ha hsmall heps

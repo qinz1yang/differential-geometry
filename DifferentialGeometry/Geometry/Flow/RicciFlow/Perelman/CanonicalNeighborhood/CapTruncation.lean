@@ -91,6 +91,81 @@ theorem LocalCap.nonempty_capCore_truncated_core
   simpa only [himage] using cap.coreModel.nonempty_union_cylinder T hsource hfront hside
 
 
+private theorem localCap_truncated_core_subset_interior
+    (cap : LocalCap S eps x t U) {c : ℝ} (hc : c ∈ Ioo (0 : ℝ) 1) :
+    cap.core.carrier ⊆ interior
+      (cap.core.carrier ∪ cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) c)) := by
+  let V := cap.core.carrier ∪ cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) c)
+  intro y hy
+  by_cases hyint : y ∈ interior cap.core.carrier
+  · exact interior_mono subset_union_left hyint
+  · have hbaseNeighborhood : y ∈ interior U := cap.core_inside hy
+    have hVnear : V ∈ 𝓝 y := by
+      have hremove : y ∉ cap.tubeMap '' (univ ×ˢ Icc (c/2) 1) := by
+        rintro ⟨q,hq,hqy⟩
+        have hqcore : cap.tubeMap q ∈ cap.core.carrier := hqy.symm ▸ hy
+        have heq := (cap.tube_map_mem_core_iff ⟨hq.2.1.trans' (half_pos hc.1).le,hq.2.2⟩).mp hqcore
+        exact (ne_of_gt ((half_pos hc.1).trans_le hq.2.1)) heq
+      have hclosed : IsClosed (cap.tubeMap '' (univ ×ˢ Icc (c/2) 1)) :=
+        ((isCompact_univ.prod isCompact_Icc).image_of_continuousOn
+          (cap.tubeMap.contMDiffOn_toFun.continuousOn.mono (fun q hq =>
+            cap.tube_domain ⟨hq.1,(half_pos hc.1).le.trans hq.2.1,hq.2.2⟩))).isClosed
+      apply Filter.mem_of_superset ((isOpen_interior.inter hclosed.isOpen_compl).mem_nhds ⟨hbaseNeighborhood,hremove⟩)
+      intro q hq
+      rcases cap.union_eq.le (interior_subset hq.1) with hqcore | hqtube
+      · exact Or.inl hqcore
+      · obtain ⟨z,hz,rfl⟩ := cap.tube_eq.symm ▸ hqtube
+        have hzhalf : z.2 < c/2 := by
+          by_contra hn
+          exact hq.2 ⟨z,⟨hz.1,le_of_not_gt hn,hz.2.2⟩,rfl⟩
+        exact Or.inr ⟨z,⟨hz.1,hz.2.1,(hzhalf.trans (half_lt_self hc.1)).le⟩,rfl⟩
+    exact mem_interior_iff_mem_nhds.mpr hVnear
+
+private theorem localCap_truncated_core_frontier
+    (cap : LocalCap S eps x t U) {c : ℝ} (hc : c ∈ Ioo (0 : ℝ) 1)
+    (hVc : IsCompact
+      (cap.core.carrier ∪ cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) c)))
+    (hcoreInt : cap.core.carrier ⊆ interior
+      (cap.core.carrier ∪ cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) c))) :
+    frontier (cap.core.carrier ∪ cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) c)) =
+      range (fun q : Sphere 2 => cap.tubeMap (q,c)) := by
+  let V := cap.core.carrier ∪ cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) c)
+  have hsrc : (univ ×ˢ Icc (0 : ℝ) c : Set Cylinder) ⊆ cap.tubeMap.source :=
+    fun z hz => cap.tube_domain ⟨hz.1,hz.2.1,hz.2.2.trans hc.2.le⟩
+  apply Subset.antisymm
+  · intro y hy
+    have hyV := hVc.isClosed.frontier_subset hy
+    rcases hyV with hycore | ⟨z,hz,rfl⟩
+    · exact False.elim (hy.2 (hcoreInt hycore))
+    · by_cases heq : z.2 = c
+      · exact ⟨z.1,by rw [← heq]⟩
+      have hzlt : z.2 < c := lt_of_le_of_ne hz.2.2 heq
+      by_cases hz0 : z.2 = 0
+      · have hzcore := (cap.tube_map_mem_core_iff (z := z.1) ⟨hz.2.1,hz.2.2.trans hc.2.le⟩).mpr hz0
+        exact False.elim (hy.2 (hcoreInt hzcore))
+      have hzpos : 0 < z.2 := lt_of_le_of_ne hz.2.1 (Ne.symm hz0)
+      have hopen : IsOpen (cap.tubeMap '' (univ ×ˢ Ioo (0 : ℝ) c)) :=
+        cap.tubeMap.toOpenPartialHomeomorph.isOpen_image_of_subset_source (isOpen_univ.prod isOpen_Ioo)
+          (fun q hq => hsrc ⟨hq.1,hq.2.1.le,hq.2.2.le⟩)
+      have hsub : cap.tubeMap '' (univ ×ˢ Ioo (0 : ℝ) c) ⊆ V :=
+        fun q hq => Or.inr (image_mono (prod_mono subset_rfl Ioo_subset_Icc_self) hq)
+      exact False.elim (hy.2 (hopen.subset_interior_iff.mpr hsub ⟨z,⟨hz.1,hzpos,hzlt⟩,rfl⟩))
+  · rintro y ⟨q,rfl⟩
+    have hpoint : cap.tubeMap (q,c) ∈ V := Or.inr ⟨(q,c),⟨mem_univ _,hc.1.le,le_rfl⟩,rfl⟩
+    refine ⟨subset_closure hpoint,?_⟩
+    intro hInt
+    have htend : ContinuousAt (fun s : ℝ => cap.tubeMap (q,s)) c :=
+      (cap.tubeMap.contMDiffOn_toFun.continuousOn.continuousAt
+        (cap.tubeMap.open_source.mem_nhds (hsrc ⟨mem_univ _,hc.1.le,le_rfl⟩))).comp
+        (continuous_const.continuousAt.prodMk continuous_id.continuousAt)
+    have hmem := htend.preimage_mem_nhds (isOpen_interior.mem_nhds hInt)
+    have hR : Ioo c 1 ∈ 𝓝[>] c := Ioo_mem_nhdsGT hc.2
+    have hsmall : ∀ᶠ s in 𝓝[>] c, cap.tubeMap (q,s) ∈ interior V := Filter.mem_of_superset
+      (nhdsWithin_le_nhds hmem) (fun _ h => h)
+    obtain ⟨s,hs,hsv⟩ := ((show ∀ᶠ s in 𝓝[>] c, s ∈ Ioo c 1 from hR).and hsmall).exists
+    have hsc := (cap.mem_truncated_core_on_tube hc q ⟨hc.1.le.trans hs.1.le,hs.2.le⟩).mp (interior_subset hsv)
+    exact (not_lt_of_ge hsc) hs.1
+
 theorem LocalCap.exists_truncated_compactDomain
     (cap : LocalCap S eps x t U) {c : ℝ} (hc : c ∈ Ioo (0 : ℝ) 1) :
     ∃ K : CompactDomain M,
@@ -109,67 +184,10 @@ theorem LocalCap.exists_truncated_compactDomain
     · exact cap.union_eq.ge (Or.inl hy)
     · exact cap.union_eq.ge (Or.inr (cap.tube_eq ▸
         ⟨z,⟨hz.1,hz.2.1,hz.2.2.trans hc.2.le⟩,rfl⟩))
-  have hcoreInt : cap.core.carrier ⊆ interior V := by
-    intro y hy
-    by_cases hyint : y ∈ interior cap.core.carrier
-    · exact interior_mono subset_union_left hyint
-    · have hyfront : y ∈ frontier cap.core.carrier :=
-        ⟨cap.core.compact.isClosed.closure_eq.symm ▸ hy,hyint⟩
-      have hbaseNeighborhood : y ∈ interior U := cap.core_inside hy
-      have hVnear : V ∈ 𝓝 y := by
-        have hremove : y ∉ cap.tubeMap '' (univ ×ˢ Icc (c/2) 1) := by
-          rintro ⟨q,hq,hqy⟩
-          have hqcore : cap.tubeMap q ∈ cap.core.carrier := hqy.symm ▸ hy
-          have heq := (cap.tube_map_mem_core_iff ⟨hq.2.1.trans' (half_pos hc.1).le,hq.2.2⟩).mp hqcore
-          linarith [hq.2.1]
-        have hclosed : IsClosed (cap.tubeMap '' (univ ×ˢ Icc (c/2) 1)) :=
-          ((isCompact_univ.prod isCompact_Icc).image_of_continuousOn
-            (cap.tubeMap.contMDiffOn_toFun.continuousOn.mono (fun q hq =>
-              cap.tube_domain ⟨hq.1,(half_pos hc.1).le.trans hq.2.1,hq.2.2⟩))).isClosed
-        apply Filter.mem_of_superset ((isOpen_interior.inter hclosed.isOpen_compl).mem_nhds ⟨hbaseNeighborhood,hremove⟩)
-        intro q hq
-        rcases cap.union_eq.le (interior_subset hq.1) with hqcore | hqtube
-        · exact Or.inl hqcore
-        · obtain ⟨z,hz,rfl⟩ := cap.tube_eq.symm ▸ hqtube
-          have hzhalf : z.2 < c/2 := by
-            by_contra hn
-            exact hq.2 ⟨z,⟨hz.1,le_of_not_gt hn,hz.2.2⟩,rfl⟩
-          exact Or.inr ⟨z,⟨hz.1,hz.2.1,by linarith⟩,rfl⟩
-      exact mem_interior_iff_mem_nhds.mpr hVnear
-  have hfront : frontier V = range (fun q : Sphere 2 => cap.tubeMap (q,c)) := by
-    apply Subset.antisymm
-    · intro y hy
-      have hyV := hVc.isClosed.frontier_subset hy
-      rcases hyV with hycore | ⟨z,hz,rfl⟩
-      · exact False.elim (hy.2 (hcoreInt hycore))
-      · by_cases heq : z.2 = c
-        · exact ⟨z.1,by rw [← heq]⟩
-        have hzlt : z.2 < c := lt_of_le_of_ne hz.2.2 heq
-        by_cases hz0 : z.2 = 0
-        · have hzcore := (cap.tube_map_mem_core_iff (z := z.1) ⟨hz.2.1,hz.2.2.trans hc.2.le⟩).mpr hz0
-          exact False.elim (hy.2 (hcoreInt hzcore))
-        have hzpos : 0 < z.2 := lt_of_le_of_ne hz.2.1 (Ne.symm hz0)
-        have hopen : IsOpen (cap.tubeMap '' (univ ×ˢ Ioo (0 : ℝ) c)) :=
-          cap.tubeMap.toOpenPartialHomeomorph.isOpen_image_of_subset_source (isOpen_univ.prod isOpen_Ioo)
-            (fun q hq => hsrc ⟨hq.1,hq.2.1.le,hq.2.2.le⟩)
-        have hsub : cap.tubeMap '' (univ ×ˢ Ioo (0 : ℝ) c) ⊆ V :=
-          fun q hq => Or.inr (image_mono (prod_mono subset_rfl Ioo_subset_Icc_self) hq)
-        exact False.elim (hy.2 (hopen.subset_interior_iff.mpr hsub ⟨z,⟨hz.1,hzpos,hzlt⟩,rfl⟩))
-    · rintro y ⟨q,rfl⟩
-      have hpoint : cap.tubeMap (q,c) ∈ V := Or.inr ⟨(q,c),⟨mem_univ _,hc.1.le,le_rfl⟩,rfl⟩
-      refine ⟨subset_closure hpoint,?_⟩
-      intro hInt
-      have htend : ContinuousAt (fun s : ℝ => cap.tubeMap (q,s)) c :=
-        (cap.tubeMap.contMDiffOn_toFun.continuousOn.continuousAt
-          (cap.tubeMap.open_source.mem_nhds (hsrc ⟨mem_univ _,hc.1.le,le_rfl⟩))).comp
-          (continuous_const.continuousAt.prodMk continuous_id.continuousAt)
-      have hmem := htend.preimage_mem_nhds (isOpen_interior.mem_nhds hInt)
-      have hR : Ioo c 1 ∈ 𝓝[>] c := Ioo_mem_nhdsGT hc.2
-      have hsmall : ∀ᶠ s in 𝓝[>] c, cap.tubeMap (q,s) ∈ interior V := Filter.mem_of_superset
-        (nhdsWithin_le_nhds hmem) (fun _ h => h)
-      obtain ⟨s,hs,hsv⟩ := ((show ∀ᶠ s in 𝓝[>] c, s ∈ Ioo c 1 from hR).and hsmall).exists
-      have hsc := (cap.mem_truncated_core_on_tube hc q ⟨hc.1.le.trans hs.1.le,hs.2.le⟩).mp (interior_subset hsv)
-      exact (not_lt_of_ge hsc) hs.1
+  have hcoreInt : cap.core.carrier ⊆ interior V :=
+    localCap_truncated_core_subset_interior cap hc
+  have hfront : frontier V = range (fun q : Sphere 2 => cap.tubeMap (q,c)) :=
+    localCap_truncated_core_frontier cap hc hVc hcoreInt
   have hmeet : (cap.core.carrier ∩ T.carrier).Nonempty := by
     let q := DifferentialGeometry.Topology.sphereTwoNorth
     have hm : cap.tubeMap (q,0) ∈ cap.core.carrier := (cap.tube_map_mem_core_iff ⟨le_rfl,zero_le_one⟩).mpr rfl

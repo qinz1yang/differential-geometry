@@ -129,13 +129,15 @@ theorem exactSplitting_of_finite_limit (K : ℕ) (hK : 4 ≤ K)
           p.2 v.2 w.2) := by
   let _ : RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E) x) := ⟨G.toRiemannianMetric⟩
   let _ : IsRiemannianManifold 𝓘(ℝ, E) N := hRiem
-  let _ := splittingFactorChartedSpace (finiteOrderMetricReindex K hK G)
-    (two_le_finiteOrderReindex K hK) (finiteOrderMetricReindex_enorm K hK G) e
-  let _ := splittingFactor_isManifold_one (finiteOrderMetricReindex K hK G)
-    (two_le_finiteOrderReindex K hK) (finiteOrderMetricReindex_enorm K hK G) e
-  obtain ⟨hT, hZ, -, -, -, -, hRZ, hcZ, -, -, hΨ, hΨs, hΨe, hΨm, -, hsec⟩ :=
-    exactSplitting_regularity (finiteOrderMetricReindex K hK G) (two_le_finiteOrderReindex K hK)
-      (finiteOrderMetricReindex_enorm K hK G) e
-  exact ⟨hT, hZ, hRZ, hcZ, fun h => hsec h, hΨ, hΨs, hΨe, hΨm⟩
+  let G' := finiteOrderMetricReindex K hK G
+  let hK' := two_le_finiteOrderReindex K hK
+  let hG' := finiteOrderMetricReindex_enorm K hK G
+  let _ := splittingFactorChartedSpace G' hK' hG' e
+  let _ := splittingFactor_isManifold_one G' hK' hG' e
+  have h := exactSplitting_regularity G' hK' hG' e
+  have hRZ := h.2.2.2.2.2.2
+  have hΨ := hRZ.2.2.2.2
+  exact ⟨h.1, h.2.1, hRZ.1, hRZ.2.1, fun hsec => hΨ.2.2.2.2.2 hsec,
+    hΨ.1, hΨ.2.1, hΨ.2.2.1, hΨ.2.2.2.1⟩
 
 end DifferentialGeometry.Geometry.ExactSplitting

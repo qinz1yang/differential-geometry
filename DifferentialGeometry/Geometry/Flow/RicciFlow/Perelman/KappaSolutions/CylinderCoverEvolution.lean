@@ -48,8 +48,12 @@ theorem metric_inner_eq_sub_two_mul_ricci
   have hpull : localPullMetric (F.S.base.metric 0) C.projection C.projection_local = g0 := by
     apply SmoothRiemannianMetric.ext_inner
     rintro ⟨y, s⟩ ⟨a, b⟩ ⟨c, d⟩
-    erw [localPullMetric_inner]
     calc
+      _ = (F.S.base.metric 0).inner (C.projection (y, s))
+          (mfderiv CI I C.projection (y, s) (a, b))
+          (mfderiv CI I C.projection (y, s) (c, d)) :=
+        localPullMetric_inner (F.S.base.metric 0) C.projection
+          C.projection_local (y, s) (a, b) (c, d)
       _ = (2 * C.extinctionTime) * (gS).inner y a c + b * d := by
         have hh := C.projection_metric 0 le_rfl y s a c b d
         change (F.S.base.metric 0).inner (C.projection (y, s))
@@ -66,39 +70,51 @@ theorem metric_inner_eq_sub_two_mul_ricci
       ricciTensor (F.S.base.metric 0) (C.projection z)
           (mfderiv CI I C.projection z a) (mfderiv CI I C.projection z b) =
         (gS).inner z.1 a.1 b.1 := by
-    rw [← ricciTensor_localPull (F.S.base.metric 0) C.projection C.projection_local z a b,
-      hpull]
-    change ricciTensor ((scaleMetric (2 * C.extinctionTime)
-      (mul_pos (by norm_num) C.extinctionTime_pos) gS).prod (euclideanMetric (E := ℝ))) z a b = _
-    rw [ricciTensor_productMetric]
-    erw [ricciTensor_scaleMetric, roundMetric_ricciTensor, euclideanMetric_ricciTensor]
-    norm_num
+    calc
+      _ = ricciTensor (localPullMetric (F.S.base.metric 0) C.projection
+          C.projection_local) z a b :=
+        (ricciTensor_localPull (F.S.base.metric 0) C.projection
+          C.projection_local z a b).symm
+      _ = ricciTensor g0 z a b :=
+        congrArg (fun g => ricciTensor g z a b) hpull
+      _ = (gS).inner z.1 a.1 b.1 := by
+        change ricciTensor ((scaleMetric (2 * C.extinctionTime)
+          (mul_pos (by norm_num) C.extinctionTime_pos) gS).prod
+          (euclideanMetric (E := ℝ))) z a b = _
+        rw [ricciTensor_productMetric]
+        erw [ricciTensor_scaleMetric, roundMetric_ricciTensor, euclideanMetric_ricciTensor]
+        norm_num
   obtain ⟨z, rfl⟩ := C.surjective x
   let d := C.projection_local.mfderivToContinuousLinearEquiv
     (by decide : (∞ : WithTop ℕ∞) ≠ 0) z
   obtain ⟨a, ha⟩ := d.surjective v
   obtain ⟨b, hb⟩ := d.surjective w
+  have hcoe := C.projection_local.mfderivToContinuousLinearEquiv_coe
+    (by decide : (∞ : WithTop ℕ∞) ≠ 0) z
   have hda : mfderiv CI I C.projection z a = v := by
-    have hcoe := C.projection_local.mfderivToContinuousLinearEquiv_coe
-      (by decide : (∞ : WithTop ℕ∞) ≠ 0) z
     exact (congrArg (fun f => f a) hcoe).symm.trans ha
   have hdb : mfderiv CI I C.projection z b = w := by
-    have hcoe := C.projection_local.mfderivToContinuousLinearEquiv_coe
-      (by decide : (∞ : WithTop ℕ∞) ≠ 0) z
     exact (congrArg (fun f => f b) hcoe).symm.trans hb
+  have htensor : (F.S.base.metric t).inner (C.projection z)
+      (mfderiv CI I C.projection z a) (mfderiv CI I C.projection z b) =
+      (2 * (C.extinctionTime - t)) * (gS).inner z.1 a.1 b.1 + a.2 * b.2 :=
+    C.projection_metric t ht z.1 z.2 a.1 b.1 a.2 b.2
+  have hzero : (F.S.base.metric 0).inner (C.projection z)
+      (mfderiv CI I C.projection z a) (mfderiv CI I C.projection z b) =
+      (2 * (C.extinctionTime - 0)) * (gS).inner z.1 a.1 b.1 + a.2 * b.2 :=
+    C.projection_metric 0 le_rfl z.1 z.2 a.1 b.1 a.2 b.2
+  have hevol : (F.S.base.metric t).inner (C.projection z)
+      (mfderiv CI I C.projection z a) (mfderiv CI I C.projection z b) =
+      (F.S.base.metric 0).inner (C.projection z)
+        (mfderiv CI I C.projection z a) (mfderiv CI I C.projection z b) -
+        2 * t * ricciTensor (F.S.base.metric 0) (C.projection z)
+          (mfderiv CI I C.projection z a) (mfderiv CI I C.projection z b) := by
+    rw [htensor, hzero, hricci]
+    ring
   change (F.S.base.metric t).inner (C.projection z) v w =
     (F.S.base.metric 0).inner (C.projection z) v w -
       2 * t * ricciTensor (F.S.base.metric 0) (C.projection z) v w
-  rw [← hda, ← hdb, hricci]
-  have htensor := C.projection_metric t ht z.1 z.2 a.1 b.1 a.2 b.2
-  have hzero := C.projection_metric 0 le_rfl z.1 z.2 a.1 b.1 a.2 b.2
-  change (F.S.family.metric t).inner (C.projection z)
-      (mfderiv CI I C.projection z a) (mfderiv CI I C.projection z b) =
-    (F.S.family.metric 0).inner (C.projection z)
-      (mfderiv CI I C.projection z a) (mfderiv CI I C.projection z b) -
-      2 * t * (gS).inner z.1 a.1 b.1
-  erw [htensor, hzero]
-  ring
+  simpa only [hda, hdb] using hevol
 
 end ShrinkingCylinderCover
 

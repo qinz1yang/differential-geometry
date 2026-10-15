@@ -159,14 +159,14 @@ theorem SpatialNeck.exists_annulus_in_intersection_closedBalls
       (div_pos_iff_of_pos_right (Real.sqrt_pos.mpr nk₀.Q_pos)).mp hh
     exact pos_of_mul_pos_left hp (Real.sqrt_nonneg _)
   have hi : 0 < eps⁻¹ := inv_pos.mpr nk₀.eps_pos
-  have hfit' : r < eps⁻¹ := by linarith
+  have hfit' : r < eps⁻¹ := hfit.trans_lt (div_lt_self hi (by norm_num))
   have hcenter : y ∈ nk₀.map '' (univ ×ˢ Icc (-r) r) := by
     apply nk₀.ball_subset_image_slab hr hfit'
     exact (le_add_right le_rfl).trans_lt hnear
   have hy : y ∈ nk₀.map '' (univ ×ˢ Icc (-(eps⁻¹ / 10)) (eps⁻¹ / 10)) := by
     apply image_mono (s := univ ×ˢ Icc (-r) r) _ hcenter
     intro z hz
-    exact ⟨hz.1, by linarith [hz.2.1], hz.2.2.trans hfit⟩
+    exact ⟨hz.1, (neg_le_neg hfit).trans hz.2.1, hz.2.2.trans hfit⟩
   obtain ⟨eta, Ψ, hsource, hleft, hright, hc, hf, hwindow, height, _hheight, hheightmem, hval⟩ :=
     nk₀.exists_annulus_in_nearby_neck nk₁ hsmall hy hdisjoint
   have hgraph (p : Sphere 2) : nk₀.map (p, height p) = nk₁.map (eta p, 0) := by
@@ -182,7 +182,7 @@ theorem SpatialNeck.exists_annulus_in_intersection_closedBalls
     rw [← hgraph p] at hcap
     obtain ⟨z, hz, heq⟩ := hcap
     have hzsrc : z ∈ nk₀.map.source :=
-      nk₀.domain ⟨hz.1, by linarith [hz.2.1], by linarith [hz.2.2]⟩
+      nk₀.domain ⟨hz.1, (neg_lt_neg hfit').trans_le hz.2.1, hz.2.2.trans_lt hfit'⟩
     have hpsrc : (p, height p) ∈ nk₀.map.source := nk₀.domain ⟨mem_univ _, hheightmem p⟩
     have heq' := nk₀.map.toPartialEquiv.injOn hzsrc hpsrc heq
     have hs : height p ∈ Icc (-r) r := by simpa only [heq'] using hz.2
@@ -194,11 +194,11 @@ theorem SpatialNeck.exists_annulus_in_intersection_closedBalls
   change height p * t ∈ uIcc 0 (height p)
   rcases le_total 0 (height p) with hh | hh
   · rw [uIcc_of_le hh]
-    constructor <;> nlinarith [mul_nonneg hh ht.2.1,
-      mul_nonneg hh (sub_nonneg.mpr ht.2.2)]
+    exact ⟨mul_nonneg hh ht.2.1,
+      by simpa only [mul_one] using (mul_le_mul_of_nonneg_left ht.2.2 hh)⟩
   · rw [uIcc_of_ge hh]
-    constructor <;> nlinarith [mul_nonneg (neg_nonneg.mpr hh) ht.2.1,
-      mul_nonneg (neg_nonneg.mpr hh) (sub_nonneg.mpr ht.2.2)]
+    exact ⟨by simpa only [mul_one] using (mul_le_mul_of_nonpos_left ht.2.2 hh),
+      mul_nonpos_of_nonpos_of_nonneg hh ht.2.1⟩
 
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

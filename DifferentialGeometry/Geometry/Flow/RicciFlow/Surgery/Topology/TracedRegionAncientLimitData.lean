@@ -318,6 +318,38 @@ private theorem volume_ball_ge_of_isScaledSurvivorData (H : ObservedHistory.{u})
   rw [hgσ]
   exact hiff
 
+private theorem isScaledSurvivorData_restrictOpenOfSubset_eq
+    (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
+    (y : (H.stageAt t).Carrier) {R ρ₁ θ₁ K₁ ρ₂ θ₂ K₂ : ℝ} (hR : 0 < R)
+    {W₁ W₂ : Opens (H.stageAt t).Carrier}
+    {g₁ : ℝ → SmoothRiemannianMetric ThreeModel W₁}
+    {g₂ : ℝ → SmoothRiemannianMetric ThreeModel W₂}
+    (h₁ : H.isScaledSurvivorData t y R ρ₁ θ₁ K₁ hR W₁ g₁)
+    (h₂ : H.isScaledSurvivorData t y R ρ₂ θ₂ K₂ hR W₂ g₂)
+    {s : ℝ} (hs₁ : s ∈ Icc (-θ₁) 0) (hs₂ : s ∈ Icc (-θ₂) 0) :
+    (g₁ s).restrictOpenOfSubset (inf_le_left : W₁ ⊓ W₂ ≤ W₁) =
+      (g₂ s).restrictOpenOfSubset (inf_le_right : W₁ ⊓ W₂ ≤ W₂) := by
+  obtain ⟨a₁, hat₁, ha₁, f₁, hf₁, -, hc₁, hl₁, hp₁⟩ := h₁.2.2.2.2.2
+  obtain ⟨a₂, hat₂, ha₂, f₂, hf₂, -, hc₂, hl₂, hp₂⟩ := h₂.2.2.2.2.2
+  have hv₁ := ObservedHistory.mem_Icc_of_mem_window hR ha₁ hs₁
+  have hv₂ := ObservedHistory.mem_Icc_of_mem_window hR ha₂ hs₂
+  let v : Icc (0 : ℝ) H.horizon :=
+    ⟨(t : ℝ) + s / R, a₁.2.1.trans hv₁.1, hv₁.2.trans t.2.2⟩
+  have hja₁ : H.activeStage a₁ ≤ H.activeStage v :=
+    H.activeStage_mono (show a₁ ≤ v from hv₁.1)
+  have hja₂ : H.activeStage a₂ ≤ H.activeStage v :=
+    H.activeStage_mono (show a₂ ≤ v from hv₂.1)
+  have hjt : H.activeStage v ≤ H.activeStage t :=
+    H.activeStage_mono (show v ≤ t from hv₁.2)
+  have hdom := H.activeStage_mem v
+  rw [hp₁ s hs₁ ⟨_, hja₁, hjt⟩ hdom, hp₂ s hs₂ ⟨_, hja₂, hjt⟩ hdom,
+    ObservedHistory.scaleMetric_restrictOpenOfSubset,
+    ObservedHistory.scaleMetric_restrictOpenOfSubset]
+  congr 1
+  exact localPullMetric_restrictOpenOfSubset_eq_of_comp_eq _ _ _ _ _ _ _
+    (ObservedHistory.comp_inclusion_eq_of_backward_maps H hat₁ hat₂ f₁ hc₁ hl₁ f₂ hc₂ hl₂ _
+      hja₁ hja₂ hjt)
+
 theorem exists_ancient_pointed_flow_limit_with_survivor_maps_of_isTracedRegion
     (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (y : ∀ n, ((H n).stageAt (t n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
@@ -408,6 +440,9 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_of_isTracedRegion
                           ((G t).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η := by
   intro X
   have hθ (k : ℕ) : 0 < 2 * ((k + 2 : ℕ) : ℝ) := by positivity
+  have htime (k : ℕ) : ((k + 2 : ℕ) : ℝ) ≤ 2 * ((k + 2 : ℕ) : ℝ) := by
+    rw [two_mul]
+    exact le_add_of_nonneg_right (Nat.cast_nonneg _)
   choose K hK0 hKev using fun k : ℕ => htraced ((k + 3 : ℕ) : ℝ) (2 * ((k + 2 : ℕ) : ℝ))
     (by positivity) (hθ k)
   have hex : ∀ k n, ∃ (Wk : Opens (X.obj n).M) (g : ℝ → SmoothRiemannianMetric ThreeModel Wk),
@@ -446,21 +481,21 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_of_isTracedRegion
     intro z hz
     rw [hWset k n hn]
     exact lt_of_le_of_lt hz ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr
-      (by push_cast; linarith))
+      (Nat.cast_lt.mpr (Nat.add_lt_add_left (by decide : 2 < 3) k)))
   have hball : ∀ k : ℕ, ∀ᶠ n in atTop,
       riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint ((k + 1 : ℕ) : ℝ) ⊆
         W k n := by
     intro k
     filter_upwards [hsurv k] with n hn
-    exact (riemannianClosedBallOf_mono _ _ (by push_cast; linarith)).trans (hsubW k n hn)
+    exact (riemannianClosedBallOf_mono _ _
+      (Nat.cast_le.mpr (Nat.add_le_add_left (by decide : 1 ≤ 2) k))).trans (hsubW k n hn)
   have hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ base.metric := h k n } :
       SolutionOn (I := ThreeModel) (M := W k n)
         (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
           (neg_nonpos.mpr (Nat.cast_nonneg _)))) := by
     intro k
     filter_upwards [hsurv k] with n hn
-    exact hn.2.1 ((k + 2 : ℕ) : ℝ) (Nat.cast_nonneg _)
-      (by have := (Nat.cast_nonneg (k + 2) : (0 : ℝ) ≤ _); linarith)
+    exact hn.2.1 ((k + 2 : ℕ) : ℝ) (Nat.cast_nonneg _) (htime k)
   have hzero : ∀ k : ℕ, ∀ᶠ n in atTop, h k n 0 = (X.obj n).metric.restrictOpen (W k n) := by
     intro k
     filter_upwards [hsurv k] with n hn
@@ -481,44 +516,23 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_of_isTracedRegion
       apply ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen
       refine (riemannianClosedBallOf_subset_of_add_radius_le _ (Nat.cast_nonneg _) zero_le_one
         ?_ hx).trans (hsubW k n hn)
-      push_cast
-      linarith
+      exact_mod_cast (le_rfl : k + 1 + 1 ≤ k + 2)
     refine hB (h k n) (hn.2.1 _ (hθ k).le le_rfl) hn.2.2.2.1 x hcpt m s ⟨?_, hs.2⟩
     have := hs.1
     push_cast at this ⊢
-    linarith
+    linarith only [this]
   have hcompat : ∀ k l : ℕ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-((min k l + 1 : ℕ) : ℝ)) 0,
       (h k n s).restrictOpenOfSubset (inf_le_left : W k n ⊓ W l n ≤ W k n) =
         (h l n s).restrictOpenOfSubset (inf_le_right : W k n ⊓ W l n ≤ W l n) := by
     intro k l
     filter_upwards [hsurv k, hsurv l] with n hk hl s hs
-    obtain ⟨a₁, hat₁, ha₁, f₁, hf₁, -, hc₁, hl₁, hp₁⟩ := hk.2.2.2.2.2
-    obtain ⟨a₂, hat₂, ha₂, f₂, hf₂, -, hc₂, hl₂, hp₂⟩ := hl.2.2.2.2.2
-    have hkl := min_le_left (k : ℝ) (l : ℝ)
-    have hlk := min_le_right (k : ℝ) (l : ℝ)
-    have hs1 := hs.1
-    push_cast at hs1
-    have hsk : s ∈ Icc (-(2 * ((k + 2 : ℕ) : ℝ))) 0 := ⟨by push_cast; linarith, hs.2⟩
-    have hsl : s ∈ Icc (-(2 * ((l + 2 : ℕ) : ℝ))) 0 := ⟨by push_cast; linarith, hs.2⟩
-    have hv₁ := ObservedHistory.mem_Icc_of_mem_window (hR n) ha₁ hsk
-    have hv₂ := ObservedHistory.mem_Icc_of_mem_window (hR n) ha₂ hsl
-    let v : Icc (0 : ℝ) (H n).horizon :=
-      ⟨(t n : ℝ) + s / R n, a₁.2.1.trans hv₁.1, hv₁.2.trans (t n).2.2⟩
-    have hja₁ : (H n).activeStage a₁ ≤ (H n).activeStage v :=
-      (H n).activeStage_mono (show a₁ ≤ v from hv₁.1)
-    have hja₂ : (H n).activeStage a₂ ≤ (H n).activeStage v :=
-      (H n).activeStage_mono (show a₂ ≤ v from hv₂.1)
-    have hjt : (H n).activeStage v ≤ (H n).activeStage (t n) :=
-      (H n).activeStage_mono (show v ≤ t n from hv₁.2)
-    have hdom := (H n).activeStage_mem v
-    rw [hp₁ s hsk ⟨_, hja₁, hjt⟩ hdom, hp₂ s hsl ⟨_, hja₂, hjt⟩ hdom,
-      ObservedHistory.scaleMetric_restrictOpenOfSubset,
-      ObservedHistory.scaleMetric_restrictOpenOfSubset]
-    congr 1
-    exact localPullMetric_restrictOpenOfSubset_eq_of_comp_eq _ _ _ _ _ _ _
-      (ObservedHistory.comp_inclusion_eq_of_backward_maps (H n) hat₁ hat₂ f₁ hc₁ hl₁ f₂ hc₂ hl₂ _
-        hja₁ hja₂
-        hjt)
+    have hmk : ((min k l + 1 : ℕ) : ℝ) ≤ ((k + 2 : ℕ) : ℝ) :=
+      Nat.cast_le.mpr (Nat.add_le_add (min_le_left k l) (by decide : 1 ≤ 2))
+    have hml : ((min k l + 1 : ℕ) : ℝ) ≤ ((l + 2 : ℕ) : ℝ) :=
+      Nat.cast_le.mpr (Nat.add_le_add (min_le_right k l) (by decide : 1 ≤ 2))
+    exact isScaledSurvivorData_restrictOpenOfSubset_eq (H n) (t n) (y n) (hR n) hk hl
+      ⟨(neg_le_neg (hmk.trans (htime k))).trans hs.1, hs.2⟩
+      ⟨(neg_le_neg (hml.trans (htime l))).trans hs.1, hs.2⟩
   have hvolX : ∀ r R' : ℝ, 0 < r → r < R' → ∀ C : ℝ, 0 ≤ C →
       ∃ a κ' : ℝ, 0 < a ∧ 0 < κ' ∧ r + a ≤ R' ∧ a ^ 4 * C ^ 2 ≤ 1 ∧
       ∀ᶠ n in atTop, ∀ x ∈ riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint r,
@@ -526,7 +540,7 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_of_isTracedRegion
           Integral.Measure.riemannianVolumeMeasure ThreeModel (X.obj n).M (X.obj n).metric
             (riemannianBallOf (X.obj n).metric x a) := by
     intro r R' hr hrR' C hC
-    obtain ⟨K', hK'0, hK'ev⟩ := htraced (r + 1) 1 (by linarith) one_pos
+    obtain ⟨K', hK'0, hK'ev⟩ := htraced (r + 1) 1 (add_pos hr zero_lt_one) one_pos
     obtain ⟨a, ha0, ha1, hra, haC, haK⟩ := ObservedHistory.exists_small_volume_radius hrR' hC hK'0
     refine ⟨a, κ, ha0, hκ, hra, haC, ?_⟩
     filter_upwards [hK'ev, hRlim.eventually_ge_atTop ((a / ρ) ^ 2)] with n htr hRn x hx
@@ -534,22 +548,18 @@ theorem exists_ancient_pointed_flow_limit_with_survivor_maps_of_isTracedRegion
       have hsq : a / ρ ≤ Real.sqrt (R n) := Real.le_sqrt_of_sq_le hRn
       rw [div_le_iff₀ (Real.sqrt_pos.mpr (hR n))]
       rw [div_le_iff₀ hρ] at hsq
-      linarith
+      simpa only [mul_comm] using hsq
     exact ObservedHistory.scaled_volume_ball_ge_of_isTracedRegion (H n) (t n) (y n) (hR n) hr.le
       ha0 ha1 hK'0 haK hκ.le haρ htr (fun p r hr hpc => hnc n (t n) p r le_rfl hr hpc) x hx
   refine ⟨W, h, fun k => ?_, exists_ancient_pointed_flow_limit_of_local_solutions X hcompact
     hvolX W h hball hsol hzero hjets hcompat⟩
   filter_upwards [hsurv k] with n hn
-  refine ⟨hWset k n hn, hn.2.1 ((k + 2 : ℕ) : ℝ) (Nat.cast_nonneg _) (by push_cast; linarith),
-    fun s hs hdom => hn.2.2.2.2.1 s ⟨?_, hs.2⟩ hdom, hn.2.2.2.2.2, ?_⟩
-  · have := hs.1
-    push_cast at this ⊢
-    linarith
+  refine ⟨hWset k n hn, hn.2.1 ((k + 2 : ℕ) : ℝ) (Nat.cast_nonneg _) (htime k),
+    fun s hs hdom => hn.2.2.2.2.1 s ⟨(neg_le_neg (htime k)).trans hs.1, hs.2⟩ hdom,
+    hn.2.2.2.2.2, ?_⟩
   intro σ hσ z r hr hrρ hsub hcpt hcurv
-  have hlow := (hsub ⟨le_rfl, by nlinarith⟩).1
+  have hlow := (hsub ⟨le_rfl, sub_le_self _ (sq_nonneg r)⟩).1
   refine volume_ball_ge_of_isScaledSurvivorData (H n) (t n) (y n) (hR n) hn hκ.le (hnc n) hr
-    hrρ ?_ hσ.2 z hcpt hcurv
-  push_cast at hlow ⊢
-  linarith
+    hrρ ((neg_le_neg (htime k)).trans hlow) hσ.2 z hcpt hcurv
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory

@@ -187,16 +187,16 @@ theorem riemannianEDistOf_map_eq_of_isometricOn [CompactSpace N]
     {x y : N} (hx : x ∈ riemannianBallOf h p (r / 4)) (hy : y ∈ riemannianBallOf h p (r / 4)) :
     riemannianEDistOf g (Φ x) (Φ y) = riemannianEDistOf h x y := by
   have hr4 : 0 < r / 4 := pos_of_mem_riemannianBallOf hx
-  have hr : 0 < r := by linarith
+  have hr : 0 < r := by linarith only [hr4]
   have hsub : riemannianClosedBallOf h p (7 * r / 8) ⊆ riemannianBallOf h p r :=
-    closedBall_subset_ball (by linarith) (by linarith)
+    closedBall_subset_ball (by linarith only [hr]) (by linarith only [hr])
   have hx' : x ∈ riemannianClosedBallOf h p (r / 4) :=
     le_of_lt (show riemannianEDistOf h p x < ENNReal.ofReal (r / 4) from hx)
   have hy' : y ∈ riemannianClosedBallOf h p (r / 4) :=
     le_of_lt (show riemannianEDistOf h p y < ENNReal.ofReal (r / 4) from hy)
   have hle : riemannianEDistOf g (Φ x) (Φ y) ≤ riemannianEDistOf h x y := by
     have h0 := DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_buffered_ball
-      h g Φ p x y hr4.le (by linarith) one_pos (hsub.trans hsource)
+      h g Φ p x y hr4.le (by linarith only [hr]) one_pos (hsub.trans hsource)
       (fun z hz v => by rw [one_pow, one_mul, hmetric z (hsub hz) v]) hx' hy'
     simpa only [ENNReal.ofReal_one, one_mul] using h0
   refine le_antisymm hle ?_
@@ -219,16 +219,16 @@ theorem riemannianEDistOf_map_eq_of_isometricOn [CompactSpace N]
   have hs0 : 0 ≤ s := ENNReal.toReal_nonneg
   have hsr : s < r / 2 := ENNReal.toReal_lt_of_lt_ofReal hglt
   have hsubx : riemannianClosedBallOf h x (5 * r / 8) ⊆ riemannianBallOf h p r :=
-    closedBall_subset_ball_of_mem_quarter (by linarith) (by linarith) hx
+    closedBall_subset_ball_of_mem_quarter (by linarith only [hr]) (by linarith only [hr]) hx
   have hcpt : IsCompact (riemannianClosedBallOf h x (5 * r / 8)) :=
     (Geometry.Metric.isClosed_riemannianClosedBallOf h x _).isCompact
   have hΦy : Φ y ∈ riemannianClosedBallOf g (Φ x) s := by
     change riemannianEDistOf g (Φ x) (Φ y) ≤ ENNReal.ofReal s
     rw [hsdef, ENNReal.ofReal_toReal hfin]
   obtain ⟨-, hball⟩ := DifferentialGeometry.PartialDiffeomorph.symm_mem_riemannianClosedBall_of_metric_lower
-    h g Φ x hs0 one_pos (by rw [one_mul]; linarith) hcpt (hsubx.trans hsource)
+    h g Φ x hs0 one_pos (by rw [one_mul]; linarith only [hsr, hr]) hcpt (hsubx.trans hsource)
     (fun z hz v => by rw [one_pow, one_mul, hmetric z (hsubx hz) v]) (Φ y) hΦy
-  have hyx : y ∈ riemannianBallOf h p r := closedBall_subset_ball hr4.le (by linarith) hy'
+  have hyx : y ∈ riemannianBallOf h p r := closedBall_subset_ball hr4.le (by linarith only [hr]) hy'
   have hyy : Φ.symm (Φ y) = y := Φ.left_inv' (hsource hyx)
   rw [hyy, one_mul] at hball
   change riemannianEDistOf h x y ≤ ENNReal.ofReal s at hball

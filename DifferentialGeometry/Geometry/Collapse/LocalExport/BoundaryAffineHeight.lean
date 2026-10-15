@@ -89,19 +89,21 @@ theorem tcp02_pair_complete_BCG1 {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) 
   have hτ1 : τ ≤ 1 / 4004 := min_le_left _ _
   have hτE : τ ≤ E₀ / (4 * (1 + 24 * j)) := min_le_right _ _
   have hjR : (j : ℝ) ≤ 2 := by exact_mod_cast hj2
-  have ha : 20 * (j : ℝ) * τ ≤ 1001 := by nlinarith
+  have ha : 20 * (j : ℝ) * τ ≤ 1001 := by nlinarith only [hjR, hτ1, hτ.le]
   have ha2 : 2 * (1001 : ℝ) ≤ τ⁻¹ := by
     rw [le_inv_comm₀ (by norm_num) hτ]
-    linarith
+    linarith only [hτ1]
   have hbud : 2 * (1 + 24 * (j : ℝ)) * τ < E₀ := by
     have h := mul_le_mul_of_nonneg_left hτE (by positivity : (0 : ℝ) ≤ 2 * (1 + 24 * j))
     have h' : 2 * (1 + 24 * (j : ℝ)) * (E₀ / (4 * (1 + 24 * j))) = E₀ / 2 := by
       field_simp
       ring
-    linarith
+    rw [h'] at h
+    exact h.trans_lt (half_lt_self hE)
   obtain ⟨σ₀, hσ₀, hσ₀1, hprop⟩ :=
     exists_scaled_raw_coisometry_parameter_riemannian.{0} (E := E3) (H := E3)
-      (I := 𝓘(ℝ, E3)) hj hj2 (by simp) hτ (by linarith) hν hν1 (by norm_num : (0 : ℝ) < 1001)
+      (I := 𝓘(ℝ, E3)) hj hj2 (by simp) hτ
+      (lt_of_le_of_lt hτ1 (by norm_num)) hν hν1 (by norm_num : (0 : ℝ) < 1001)
       ha ha2
   refine ⟨min σ₀ (1 / 1000), lt_min hσ₀ (by norm_num), min_le_right _ _, fun C hC => ?_⟩
   obtain ⟨η, hη, hη'⟩ := hprop C hC
@@ -124,44 +126,44 @@ theorem tcp02_pair_complete_BCG1 {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) 
       rw [MetricSpace.rescale_dist] at h1
       have h2 : dist y pi < σ₀⁻¹ * ri := by
         rw [inv_mul_lt_iff₀ hri] at h1
-        linarith
+        simpa only [mul_comm] using h1
       have h3 : σ₀⁻¹ ≤ (min σ₀ (1 / 1000))⁻¹ := inv_anti₀ (lt_min hσ₀ (by norm_num)) hσ
-      nlinarith
+      exact h2.trans_le (mul_le_mul_of_nonneg_right h3 hri.le)
     apply (sectionalBoundedBelowAt_scaleMetric_iff (pow_pos (inv_pos.mpr hri) 2)).mpr
     refine (hsec y hy').mono ?_
     rw [inv_pow]
     have hr2 : 0 < (ri ^ 2)⁻¹ := by positivity
-    nlinarith
+    nlinarith only [hσ, hr2]
   have hm : (mX.rescale ri⁻¹ (inv_pos.mpr hri)).rescale (rj / ri)⁻¹ (inv_pos.mpr hs) =
       mX.rescale rj⁻¹ (inv_pos.mpr hrj) :=
     MetricSpace.rescale_inv_ratio mX hri hrj
   obtain ⟨φ', hφ'⟩ := exists_kla_transport_KA3 hm.symm φ
   have hdR : @dist X (mX.rescale ri⁻¹ (inv_pos.mpr hri)).toDist pi pj ≤ C := by
     rw [MetricSpace.rescale_dist, inv_mul_le_iff₀ hri]
-    linarith
+    simpa only [mul_comm] using hd
   obtain ⟨Λ, hΛ, hal⟩ := @hη' X (mX.rescale ri⁻¹ (inv_pos.mpr hri)) _ _ _ hcR
     (scaleMetric (ri⁻¹ ^ 2) (pow_pos (inv_pos.mpr hri) 2) g) hmetR pi hsecR hno A B _ _ a₀ b₀
-    pj ε₁ ε₂ (rj / ri) hs hs1 hs2 hdR hε₁ (by linarith) φ' ψ
+    pj ε₁ ε₂ (rj / ri) hs hs1 hs2 hdR hε₁ (by linarith only [hε₂, hσ]) φ' ψ
   refine ⟨Λ, hΛ, fun x hx => ?_⟩
   have hε₂pos := @KleinerLottApprox.error_pos X _ (mX.rescale ri⁻¹ (inv_pos.mpr hri)) _ _ _ _ ψ
   have hxR : @dist X (mX.rescale ri⁻¹ (inv_pos.mpr hri)).toDist x pi < 1000 := by
     rw [MetricSpace.rescale_dist, inv_mul_lt_iff₀ hri]
-    linarith
+    simpa only [mul_comm] using hx
   have hxτ : x ∈ @ball X (mX.rescale ri⁻¹ (inv_pos.mpr hri)).toPseudoMetricSpace pi τ⁻¹ := by
     change @dist X (mX.rescale ri⁻¹ (inv_pos.mpr hri)).toDist x pi < τ⁻¹
-    linarith
+    linarith only [hxR, ha2]
   have hxψ : x ∈ @ball X (mX.rescale ri⁻¹ (inv_pos.mpr hri)).toPseudoMetricSpace pi ε₂⁻¹ := by
     change @dist X (mX.rescale ri⁻¹ (inv_pos.mpr hri)).toDist x pi < ε₂⁻¹
     have h1 : (3000 : ℝ) ≤ ε₂⁻¹ := by
       rw [le_inv_comm₀ (by norm_num) hε₂pos]
-      have := min_le_right σ₀ (1 / 1000)
-      linarith
-    linarith
+      linarith only [hε₂, min_le_right σ₀ (1 / 1000)]
+    linarith only [hxR, h1]
   have hψx := @KleinerLottApprox.norm_euclidean_fst_le X B (mX.rescale ri⁻¹ (inv_pos.mpr hri)) _
     pi b₀ 2 ε₂ ψ x hxψ
   have hmain := hal x hxτ (by
-    have : ε₂ ≤ 1 := by have := min_le_right σ₀ (1 / 1000); linarith
-    linarith)
+    have hε₂1 : ε₂ ≤ 1 := by
+      linarith only [hε₂, min_le_right σ₀ (1 / 1000)]
+    linarith only [hψx, hxR, hε₂1])
   rw [hφ' x, hφ' pi] at hmain
   exact lt_of_le_of_lt hmain hbud
 

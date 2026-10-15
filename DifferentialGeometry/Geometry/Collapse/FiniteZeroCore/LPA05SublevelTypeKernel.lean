@@ -104,7 +104,6 @@ theorem zero_sublevel_types_of_carrier_FAMZ
       CircleSoulCoreSublevel (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ a} ∨
       ProjectiveSoulCoreSublevel (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ a} ∨
       KleinSoulCoreSublevel (N (Z.zero c hc).model) {x | (Z.zero c hc).radial x ≤ a} := by
-  have hLFR54 := ZeroModel.lfr54_classified_finite_zero_packet.{0, 0, 0, 0, 0, 0, 0, 0, 0}
   intro c hc ρ' hρ'
   obtain ⟨T₀, hT₀, Ψ, hΨs, hΨi⟩ := hcore c hc ρ' hρ'
   have hpN := hprop (Z.zero c hc).model
@@ -162,7 +161,9 @@ theorem zero_sublevel_types_of_carrier_FAMZ
       rw [hΨi]
       ext y
       simp only [mem_ofPred_eq, hu]
-    obtain ⟨Φ, hΦ1, hΦ2⟩ := hLFR54.1 (B := Fin 0 → ℝ) hd (Module.finrank_fin_fun ℝ) D T₀ hT₀
+    obtain ⟨Φ, hΦ1, hΦ2⟩ :=
+      (ZeroModel.lfr54_classified_finite_zero_packet.{0, 0, 0, 0, 0, 0, 0, 0, 0}).1
+        (B := Fin 0 → ℝ) hd (Module.finrank_fin_fun ℝ) D T₀ hT₀
     exact ⟨F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, hd, T₀, hT₀, Ψ, hΨs, hΨi', Φ, hΦ1,
       hΦ2⟩
   · -- circle soul
@@ -174,7 +175,9 @@ theorem zero_sublevel_types_of_carrier_FAMZ
       simp only [mem_ofPred_eq, hu]
     obtain ⟨oV⟩ := nonempty_smoothOrientation_of_ball_chart oM
       ((Z.zero c hc).modelChart 1 h1) hballT D
-    obtain ⟨Φ, hΦ⟩ := hLFR54.2.1 hF2 oV D T₀ hT₀
+    obtain ⟨Φ, hΦ⟩ :=
+      (ZeroModel.lfr54_classified_finite_zero_packet.{0, 0, 0, 0, 0, 0, 0, 0, 0}).2.1
+        hF2 oV D T₀ hT₀
     exact ⟨F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, hd, T₀, hT₀, Ψ, hΨs, hΨi', Φ, hΦ⟩
   · -- surface soul
     right; right; right
@@ -186,7 +189,8 @@ theorem zero_sublevel_types_of_carrier_FAMZ
       simp only [mem_ofPred_eq, hu]
     obtain ⟨oN⟩ := nonempty_smoothOrientation_of_ball_chart oM
       ((Z.zero c hc).modelChart 1 h1) hballT D
-    rcases hLFR54.2.2.1 hd oN hnB kB hkB D (Z.one_end c hc) T₀ hT₀ with
+    rcases (ZeroModel.lfr54_classified_finite_zero_packet.{0, 0, 0, 0, 0, 0, 0, 0, 0}).2.2.1
+        hd oN hnB kB hkB D (Z.one_end c hc) T₀ hT₀ with
       ⟨cb, f, hf1, hf2, hf3⟩ | ⟨Φ, hΦ⟩
     · left
       exact ⟨B, k1, k2, k3, k4, k5, k6, F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, hd, T₀,

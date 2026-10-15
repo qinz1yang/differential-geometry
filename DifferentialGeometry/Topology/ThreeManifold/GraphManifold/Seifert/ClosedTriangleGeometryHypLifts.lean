@@ -43,6 +43,29 @@ namespace Hyp
 
 open TwoConeFold
 
+private theorem contMDiffOn_hypTubeLift {g : ℂ → ℂ} {O : Set ℂ}
+    (hg : ContDiffOn ℝ ∞ g O) (a : ℤ) (P : ℕ) (ℓ : ℝ) {β : ℂ → ℝ}
+    (hβ : ContDiffOn ℝ ∞ β O) :
+    ContMDiffOn (𝓡 3) PlaneCircleModel ∞
+      (fun x => (g (planeOf x) * (eC (a * (x 2 / ℓ + β (planeOf x))) : ℂ),
+        eC (P * (x 2 / ℓ + β (planeOf x))))) (planeOf ⁻¹' O) := by
+  have hmaps : MapsTo planeOf (planeOf ⁻¹' O) O := fun x hx => hx
+  have hproj : ContDiff ℝ ∞ (fun x : ModelCoordinates => x 2 / ℓ) :=
+    ((EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3)).contDiff).div_const ℓ
+  have ht : ContDiffOn ℝ ∞ (fun x : ModelCoordinates => x 2 / ℓ + β (planeOf x))
+      (planeOf ⁻¹' O) :=
+    hproj.contDiffOn.add (hβ.comp contDiff_planeOf.contDiffOn hmaps)
+  have hω : ContDiffOn ℝ ∞ (fun x => g (planeOf x)) (planeOf ⁻¹' O) :=
+    hg.comp contDiff_planeOf.contDiffOn hmaps
+  have hcoe : ContMDiff (𝓡 1) 𝓘(ℝ, ℂ) ∞ (fun w : Circle => (w : ℂ)) := contMDiff_circle_coe
+  refine ContMDiffOn.prodMk ?_ ?_
+  · have h2 : ContMDiffOn (𝓡 3) 𝓘(ℝ, ℂ) ∞
+        (fun x => (eC (a * (x 2 / ℓ + β (planeOf x))) : ℂ)) (planeOf ⁻¹' O) :=
+      hcoe.comp_contMDiffOn (contMDiff_eC.comp_contMDiffOn
+        (contDiffOn_const.mul ht).contMDiffOn)
+    exact chartContMDiffComplexMul.comp_contMDiffOn (hω.contMDiffOn.prodMk_space h2)
+  · exact contMDiff_eC.comp_contMDiffOn (contDiffOn_const.mul ht).contMDiffOn
+
 theorem isLocalDiffeomorphAt_hypTubeLift {g : ℂ → ℂ} {O : Set ℂ} (hO : IsOpen O)
     (hg : ContDiffOn ℝ ∞ g O) (a : ℤ) {P : ℕ} (hP : P ≠ 0) {ℓ : ℝ} (hℓ : ℓ ≠ 0) {β : ℂ → ℝ}
     (hβ : ContDiffOn ℝ ∞ β O) {p : ModelCoordinates} (hp : planeOf p ∈ O)
@@ -52,24 +75,9 @@ theorem isLocalDiffeomorphAt_hypTubeLift {g : ℂ → ℂ} {O : Set ℂ} (hO : I
         eC (P * (x 2 / ℓ + β (planeOf x))))) p := by
   set U : Set ModelCoordinates := planeOf ⁻¹' O with hUdef
   have hU : IsOpen U := hO.preimage contDiff_planeOf.continuous
-  have hmaps : MapsTo planeOf U O := fun x hx => hx
-  have hproj : ContDiff ℝ ∞ (fun x : ModelCoordinates => x 2 / ℓ) :=
-    ((EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3)).contDiff).div_const ℓ
-  have ht : ContDiffOn ℝ ∞ (fun x : ModelCoordinates => x 2 / ℓ + β (planeOf x)) U :=
-    hproj.contDiffOn.add (hβ.comp contDiff_planeOf.contDiffOn hmaps)
-  have hω : ContDiffOn ℝ ∞ (fun x => g (planeOf x)) U :=
-    hg.comp contDiff_planeOf.contDiffOn hmaps
-  have hcoe : ContMDiff (𝓡 1) 𝓘(ℝ, ℂ) ∞ (fun w : Circle => (w : ℂ)) := contMDiff_circle_coe
   have hGs : ContMDiffOn (𝓡 3) PlaneCircleModel ∞
       (fun x => (g (planeOf x) * (eC (a * (x 2 / ℓ + β (planeOf x))) : ℂ),
-        eC (P * (x 2 / ℓ + β (planeOf x))))) U := by
-    refine ContMDiffOn.prodMk ?_ ?_
-    · have h2 : ContMDiffOn (𝓡 3) 𝓘(ℝ, ℂ) ∞
-          (fun x => (eC (a * (x 2 / ℓ + β (planeOf x))) : ℂ)) U :=
-        hcoe.comp_contMDiffOn (contMDiff_eC.comp_contMDiffOn
-          (contDiffOn_const.mul ht).contMDiffOn)
-      exact chartContMDiffComplexMul.comp_contMDiffOn (hω.contMDiffOn.prodMk_space h2)
-    · exact contMDiff_eC.comp_contMDiffOn (contDiffOn_const.mul ht).contMDiffOn
+        eC (P * (x 2 / ℓ + β (planeOf x))))) U := contMDiffOn_hypTubeLift hg a P ℓ hβ
   have hgd : HasFDerivAt g (fderiv ℝ g (planeOf p)) (planeOf p) :=
     ((hg.contDiffAt (hO.mem_nhds hp)).differentiableAt (by simp)).hasFDerivAt
   have hωf : HasFDerivAt (fun x => g (planeOf x)) (fderiv ℝ g (planeOf p) ∘L planeOfL) p :=
@@ -105,9 +113,7 @@ theorem isLocalDiffeomorphAt_hypTubeLift {g : ℂ → ℂ} {O : Set ℂ} (hO : I
     · exact h
   have h1 : g (planeOf p) * L₁ w +
       (eC ((a : ℝ) * (p 2 / ℓ + β (planeOf p))) : ℂ) *
-        fderiv ℝ g (planeOf p) (planeOfL w) = 0 := by
-    have := hw1
-    simpa [mul_comm, mul_left_comm, mul_assoc] using this
+        fderiv ℝ g (planeOf p) (planeOfL w) = 0 := hw1
   rw [hL₁v] at h1
   have hzw : planeOfL w = 0 := by
     have hat : ((((a : ℝ) • Lt) w : ℝ) : ℂ) = 0 := by
@@ -124,8 +130,8 @@ theorem isLocalDiffeomorphAt_hypTubeLift {g : ℂ → ℂ} {O : Set ℂ} (hO : I
     have := htw0
     rw [hLt, add_apply, ContinuousLinearMap.comp_apply, hzw, map_zero,
       add_zero] at this
-    have h3 : ℓ⁻¹ * w 2 = 0 := by simpa using this
-    exact (mul_eq_zero.mp h3).resolve_left (inv_ne_zero hℓ)
+    change ℓ⁻¹ * w 2 = 0 at this
+    exact (mul_eq_zero.mp this).resolve_left (inv_ne_zero hℓ)
   exact eq_zero_of_coords h0 h1' h2'
 
 

@@ -661,34 +661,6 @@ lemma eigenvectorChartRHSDiffNumerator_memWkp_of_iter
     (by norm_num : (1 : ℝ≥0∞) ≤ 2) h_open h_step2 hD
   have h_step4 := MemWkp.add (d := Module.finrank ℝ E)
     (by norm_num : (1 : ℝ≥0∞) ≤ 2) h_open h_step3 hE
-  have h_eq : (fun y =>
-      ((((∑ a : Fin (Module.finrank ℝ E),
-        ∑ b : Fin (Module.finrank ℝ E),
-          (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α a b
-                (l (Fin.last m))) y)
-              (EuclideanSpace.single b 1) *
-            eigenvectorChartIteratedPartial (I := I) (M := M)
-              g r s i α P₀ (m + 1) (Fin.cons a (Fin.init l)) y) +
-        (∑ a : Fin (Module.finrank ℝ E),
-          ∑ b : Fin (Module.finrank ℝ E),
-            weightedInvGramDerivOnEuclid (I := I) g α a b (l (Fin.last m)) y *
-              chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 b
-                (eigenvectorChartIteratedPartial (I := I) (M := M)
-                  g r s i α P₀ (m + 1) (Fin.cons a (Fin.init l)))
-                (chartTargetEuclid (I := I) (M := M) α) y)) -
-        densityDerivOnEuclid (I := I) g α (l (Fin.last m)) y *
-          eigenvectorChartIteratedPartial (I := I) (M := M)
-            g r s i α P₀ m (Fin.init l) y) +
-        densityDerivOnEuclid (I := I) g α (l (Fin.last m)) y *
-          fChartEffectivePrev y) +
-        densityOnEuclid (I := I) g α y *
-          chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 (l (Fin.last m))
-            fChartEffectivePrev (chartTargetEuclid (I := I) (M := M) α) y) =
-      eigenvectorChartRHSDiffNumerator (I := I) (M := M)
-        g r s i α P₀ m l fChartEffectivePrev := by
-    funext y
-    rfl
-  rw [← h_eq]
   exact h_step4
 
 section DivDensityBound

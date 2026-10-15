@@ -11,6 +11,41 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
+private theorem neck_recentering_self_band {R C : ℝ} (hR : 0 < R) (hC : 1 ≤ C) :
+    R / (2 * C) < R ∧ R < 2 * C * R := by
+  have hupper : R < 2 * C * R := by
+    nlinarith only [hR, mul_le_mul_of_nonneg_right hC hR.le]
+  refine ⟨(div_lt_iff₀ (by positivity : 0 < 2 * C)).mpr ?_, hupper⟩
+  simpa only [mul_comm] using hupper
+
+private theorem neck_recentering_fiber_bound {δ C R S : ℝ}
+    (hδsmall : δ < 1 / 20000) (hC : 1 ≤ C) (hR : 0 < R) (hS : 0 < S)
+    (hband : R / (2 * C) < S) :
+    Real.sqrt (1 + δ) * (1 / 2 : ℝ) * Real.sqrt R ≤ 2 * C * Real.sqrt S := by
+  have hsqrt : Real.sqrt (1 + δ) ≤ 2 := by
+    apply (Real.sqrt_le_iff).mpr
+    constructor <;> linarith only [hδsmall]
+  have hmul : R < 2 * C * S := by
+    simpa only [mul_comm] using
+      (div_lt_iff₀ (show 0 < 2 * C by positivity)).mp hband
+  have hpower : 2 * C * S ≤ (2 * C) ^ 2 * S := by
+    apply mul_le_mul_of_nonneg_right _ hS.le
+    nlinarith only [hC]
+  have hroots : Real.sqrt R ≤ 2 * C * Real.sqrt S := by
+    calc
+      _ ≤ Real.sqrt ((2 * C) ^ 2 * S) := Real.sqrt_le_sqrt (hmul.le.trans hpower)
+      _ = _ := by rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (by positivity)]
+  nlinarith only [hroots, mul_le_mul_of_nonneg_right hsqrt (Real.sqrt_nonneg R)]
+
+private theorem neck_recentering_distance_sum {C1 C2 R : ℝ}
+    (hC1 : 0 < C1) (hC2 : 0 < C2) (hR : 0 < R) :
+    ENNReal.ofReal ((8 * C1 + 56 * C2) / Real.sqrt R) +
+        ENNReal.ofReal (2 * C2 / Real.sqrt R) =
+      ENNReal.ofReal ((8 * C1 + 58 * C2) / Real.sqrt R) := by
+  rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
+  congr 1
+  ring
+
 theorem TerminalLimitMetric.exists_spatial_neck_near_high_point_of_canonical_neighborhoods
     (L : G.TerminalLimitMetric) {eps δ q C1 C2 : ℝ}
     (hδ : 0 < δ) (hδsmall : δ < 1 / 20000)
@@ -41,12 +76,10 @@ theorem TerminalLimitMetric.exists_spatial_neck_near_high_point_of_canonical_nei
   rcases L.spatial_neck_or_cap_of_canonical_neighborhoods hδ hδsmall hepsδ hfit hq
       x y hcanonical hx hy hscalar with hneck | hcap
   · obtain ⟨nk⟩ := hneck
-    refine ⟨x, nk, ?_, ?_, ?_⟩
-    · apply (div_lt_iff₀ (by positivity : 0 < 2 * C2)).mpr
-      nlinarith
-    · nlinarith
-    · rw [riemannianEDistOf_self]
-      exact ENNReal.ofReal_pos.mpr (by positivity)
+    have hband := neck_recentering_self_band hxpos hC2
+    refine ⟨x, nk, hband.1, hband.2, ?_⟩
+    rw [riemannianEDistOf_self]
+    exact ENNReal.ofReal_pos.mpr (by positivity)
   · obtain ⟨v, nk, K, _, _, _, hupper, _, hband, hfront, _⟩ := hcap
     have hRv := nk.Q_pos
     have hRvband : metricScalarAt L.metric x / (2 * C2) < metricScalarAt L.metric v ∧
@@ -62,32 +95,17 @@ theorem TerminalLimitMetric.exists_spatial_neck_near_high_point_of_canonical_nei
       apply (lt_inv_comm₀ zero_lt_one hδ).mpr
       simpa using hδsmall.trans (by norm_num : (1 : ℝ) / 20000 < 1)
     have hzv := nk.edist_same_fiber_le nk.center
-      (a := (1 / 2 : ℝ)) (b := 0) (by constructor <;> linarith)
-      (by constructor <;> linarith)
+      (a := (1 / 2 : ℝ)) (b := 0) (by constructor <;> linarith only [hlen])
+      (by constructor <;> linarith only [hlen])
     rw [nk.center_eq] at hzv
-    have hsqrt : Real.sqrt (1 + δ) ≤ 2 := by
-      apply (Real.sqrt_le_iff).mpr
-      constructor <;> linarith
     have hrootx := Real.sqrt_pos.mpr hxpos
     have hrootv := Real.sqrt_pos.mpr hRv
-    have hmul : metricScalarAt L.metric x < 2 * C2 * metricScalarAt L.metric v := by
-      simpa only [mul_comm] using (div_lt_iff₀ (show 0 < 2 * C2 by positivity)).mp hRvband.1
-    have hpower : 2 * C2 * metricScalarAt L.metric v ≤
-        (2 * C2) ^ 2 * metricScalarAt L.metric v := by
-      apply mul_le_mul_of_nonneg_right _ hRv.le
-      nlinarith
-    have hroots : Real.sqrt (metricScalarAt L.metric x) ≤
-        2 * C2 * Real.sqrt (metricScalarAt L.metric v) := by
-      calc
-        _ ≤ Real.sqrt ((2 * C2) ^ 2 * metricScalarAt L.metric v) :=
-          Real.sqrt_le_sqrt (hmul.le.trans hpower)
-        _ = _ := by rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (by positivity)]
     have hzv' : riemannianEDistOf L.metric z v ≤
         ENNReal.ofReal (2 * C2 / Real.sqrt (metricScalarAt L.metric x)) := by
       apply hzv.trans (ENNReal.ofReal_le_ofReal ?_)
       norm_num
       apply (div_le_div_iff₀ hrootv hrootx).mpr
-      nlinarith
+      nlinarith only [neck_recentering_fiber_bound hδsmall hC2 hxpos hRv hRvband.1]
     refine ⟨v, nk, hRvband.1, hRvband.2, ?_⟩
     calc
       _ ≤ riemannianEDistOf L.metric x z + riemannianEDistOf L.metric z v :=
@@ -95,10 +113,7 @@ theorem TerminalLimitMetric.exists_spatial_neck_near_high_point_of_canonical_nei
       _ < ENNReal.ofReal ((8 * C1 + 56 * C2) / Real.sqrt (metricScalarAt L.metric x)) +
           ENNReal.ofReal (2 * C2 / Real.sqrt (metricScalarAt L.metric x)) :=
         ENNReal.add_lt_add_of_lt_of_le (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hzv') hdist hzv'
-      _ = _ := by
-        rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
-        congr 1
-        ring
+      _ = _ := neck_recentering_distance_sum hC1pos hC2pos hxpos
 
 
 theorem exists_spatial_neck_centers_of_terminal_scalar_divergence

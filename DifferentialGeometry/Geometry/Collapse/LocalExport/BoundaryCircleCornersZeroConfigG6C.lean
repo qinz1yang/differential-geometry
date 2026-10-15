@@ -213,7 +213,7 @@ theorem zeroOnly_localData_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
   · rintro p ⟨hpX, ⟨⟨⟨hpOW, hpUk⟩, hpS⟩, hpP⟩⟩
     have hval : -zeroRatio_G6C S k (C.toChain.stageMap 0 p) ≤ 0 ↔ 0 ≤ Z.defFn k p := by
       rw [hratio p hpOW]
-      constructor <;> intro h <;> linarith
+      exact neg_nonpos
     constructor
     · intro hpR f _
       exact hval.mpr (hUkM.subset ⟨hpR.1.1, hpUk⟩).1

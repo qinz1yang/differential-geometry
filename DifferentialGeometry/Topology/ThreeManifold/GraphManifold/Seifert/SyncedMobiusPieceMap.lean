@@ -294,6 +294,33 @@ def liftT (y : U) : D.total.Carrier := (D.chartF (modelSection (D.χinv y))).val
 theorem liftT_val {y : U} (hy : y ∈ range D.χ₀) : (D.liftT y).val = y :=
   D.χ₀_χinv hy
 
+private theorem contMDiffAt_liftT_of_eventually_mem_range {EX : Type*}
+    [NormedAddCommGroup EX] [NormedSpace ℝ EX] {HX : Type*} [TopologicalSpace HX]
+    {J : ModelWithCorners ℝ EX HX} {X : Type*} [TopologicalSpace X] [ChartedSpace HX X]
+    {g : X → U} {x₀ : X}
+    (hg : ContMDiffAt J C.model ∞ (fun x => (g x).val) x₀)
+    (hgr : ∀ᶠ x in 𝓝 x₀, g x ∈ range D.χ₀) :
+    ContMDiffAt J D.total.model ∞ (fun x => D.liftT (g x)) x₀ := by
+  have h2 : ContMDiffAt J C.model ∞ (fun x => ((D.liftT (g x)).val).val) x₀ := by
+    apply hg.congr_of_eventuallyEq
+    filter_upwards [hgr] with x hx
+    rw [D.liftT_val hx]
+  have h3 : ContMDiffAt J C.model ∞ (fun x => (D.liftT (g x)).val) x₀ :=
+    (ContMDiffAt.subtypeVal_comp_iff U _ x₀).mp h2
+  exact contMDiffWithinAt_univ.mp
+    (((CircleFibration.totalAtlas F D.atlas).contMDiffWithinAt_iff_subtype_val
+      (fun x => D.liftT (g x)) univ x₀).mpr h3.contMDiffWithinAt)
+
+private theorem tendsto_χinv_of_eventually_mem_range {X : Type*} [TopologicalSpace X]
+    {g : X → U} {x₀ : X} (hg : Tendsto g (𝓝 x₀) (𝓝 (g x₀)))
+    (hgr : ∀ᶠ x in 𝓝 x₀, g x ∈ range D.χ₀) (hgr₀ : g x₀ ∈ range D.χ₀) :
+    Tendsto (fun x => D.χinv (g x)) (𝓝 x₀) (𝓝 (D.χinv (g x₀))) := by
+  rw [D.isClosedEmbedding_χ₀.isInducing.tendsto_nhds_iff]
+  rw [D.χ₀_χinv hgr₀]
+  apply hg.congr'
+  filter_upwards [hgr] with x hx
+  exact (D.χ₀_χinv hx).symm
+
 theorem contMDiffOn_χinv {EX : Type*} [NormedAddCommGroup EX] [NormedSpace ℝ EX] {HX : Type*}
     [TopologicalSpace HX] {J : ModelWithCorners ℝ EX HX} {X : Type*} [TopologicalSpace X]
     [ChartedSpace HX X] {g : X → U} {V : Set X} (hV : IsOpen V)
@@ -303,27 +330,17 @@ theorem contMDiffOn_χinv {EX : Type*} [NormedAddCommGroup EX] [NormedSpace ℝ 
   set n₀ := D.χinv (g x₀)
   obtain ⟨VN, hVN, hn₀, s, hs, hchart⟩ := MobiusModelChart.exists_localSection n₀
   obtain ⟨W, hW, hq₀W, G, hG, hGev⟩ := D.spec_chart.2 (s n₀)
-  have hgU : ContMDiffAt J C.model ∞ g x₀ :=
-    (ContMDiffAt.subtypeVal_comp_iff U g x₀).mp (hg.contMDiffAt (hV.mem_nhds hx₀))
-  have hlift : ContMDiffAt J D.total.model ∞ (fun x => D.liftT (g x)) x₀ := by
-    have h1 : ContMDiffAt J C.model ∞ (fun x => (g x).val) x₀ :=
-      hg.contMDiffAt (hV.mem_nhds hx₀)
-    have h2 : ContMDiffAt J C.model ∞ (fun x => ((D.liftT (g x)).val).val) x₀ := by
-      apply h1.congr_of_eventuallyEq
-      filter_upwards [hV.mem_nhds hx₀] with x hx
-      rw [D.liftT_val (hgr x hx)]
-    have h3 : ContMDiffAt J C.model ∞ (fun x => (D.liftT (g x)).val) x₀ :=
-      (ContMDiffAt.subtypeVal_comp_iff U _ x₀).mp h2
-    exact contMDiffWithinAt_univ.mp
-      (((CircleFibration.totalAtlas F D.atlas).contMDiffWithinAt_iff_subtype_val
-        (fun x => D.liftT (g x)) univ x₀).mpr h3.contMDiffWithinAt)
-  have hten : Tendsto (fun x => D.χinv (g x)) (𝓝 x₀) (𝓝 n₀) := by
-    rw [D.isClosedEmbedding_χ₀.isInducing.tendsto_nhds_iff]
-    have hgc : Tendsto g (𝓝 x₀) (𝓝 (g x₀)) := hgU.continuousAt
-    rw [D.χ₀_χinv (hgr x₀ hx₀)]
-    apply hgc.congr'
+  have hg₀ : ContMDiffAt J C.model ∞ (fun x => (g x).val) x₀ :=
+    hg.contMDiffAt (hV.mem_nhds hx₀)
+  have hgr_near : ∀ᶠ x in 𝓝 x₀, g x ∈ range D.χ₀ := by
     filter_upwards [hV.mem_nhds hx₀] with x hx
-    exact (D.χ₀_χinv (hgr x hx)).symm
+    exact hgr x hx
+  have hgU : ContMDiffAt J C.model ∞ g x₀ :=
+    (ContMDiffAt.subtypeVal_comp_iff U g x₀).mp hg₀
+  have hlift : ContMDiffAt J D.total.model ∞ (fun x => D.liftT (g x)) x₀ :=
+    D.contMDiffAt_liftT_of_eventually_mem_range hg₀ hgr_near
+  have hten : Tendsto (fun x => D.χinv (g x)) (𝓝 x₀) (𝓝 n₀) :=
+    D.tendsto_χinv_of_eventually_mem_range hgU.continuousAt hgr_near (hgr x₀ hx₀)
   have hsc : ContinuousAt s n₀ := (hs.contMDiffAt (hVN.mem_nhds hn₀)).continuousAt
   have hev1 : ∀ᶠ x in 𝓝 x₀, D.χinv (g x) ∈ VN := hten (hVN.mem_nhds hn₀)
   have hev2 : ∀ᶠ x in 𝓝 x₀, G (D.chartF (s (D.χinv (g x))) : D.total.Carrier) =

@@ -306,6 +306,62 @@ private theorem fderiv_eval3
   have happ := DFunLike.congr_fun hthird.fderiv d
   simpa using happ
 
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
+private theorem metric_jet_pair_le
+    {G : E → E →L[Real] E →L[Real] Real} {r C₁ C₂ : Real}
+    (hsm : ContDiffOn Real (⊤ : ℕ∞) G (Metric.ball (0 : E) r))
+    (hC₂ : 0 ≤ C₂)
+    (h₁ : ∀ q ∈ Metric.ball (0 : E) r, ‖iteratedFDeriv Real 1 G q‖ ≤ C₁)
+    (h₂ : ∀ q ∈ Metric.ball (0 : E) r, ‖iteratedFDeriv Real 2 G q‖ ≤ C₂)
+    {z y : E} (hz : z ∈ Metric.ball (0 : E) r) (hy : y ∈ Metric.ball (0 : E) r) :
+    ‖G y - G z‖ ≤ C₁ * ‖z - y‖ ∧
+      ‖fderiv Real G z - fderiv Real G y‖ ≤ C₂ * ‖z - y‖ := by
+  have hdiff : ∀ q ∈ Metric.ball (0 : E) r, DifferentiableAt Real G q := by
+    intro q hq
+    exact (hsm q hq).contDiffAt (Metric.isOpen_ball.mem_nhds hq) |>.differentiableAt (by simp)
+  have hmetric : ‖G y - G z‖ ≤ C₁ * ‖z - y‖ := by
+    have hmean := (convex_ball (0 : E) r).norm_image_sub_le_of_norm_fderiv_le
+      (𝕜 := Real) (C := C₁) hdiff (fun q hq ↦ by
+        rw [← norm_iteratedFDeriv_one (f := G)]
+        exact h₁ q hq) hz hy
+    calc
+      ‖G y - G z‖ ≤ C₁ * ‖y - z‖ := hmean
+      _ = C₁ * ‖z - y‖ := by rw [norm_sub_rev]
+  have hdiffD : ∀ q ∈ Metric.ball (0 : E) r, DifferentiableAt Real (fderiv Real G) q := by
+    intro q hq
+    have hqsm := (hsm q hq).contDiffAt (Metric.isOpen_ball.mem_nhds hq)
+    have hfdsm : ContDiffAt Real 1 (fderiv Real G) q :=
+      hqsm.fderiv_right (m := 1) (by
+        change ((2 : ℕ∞) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞)
+        exact WithTop.coe_le_coe.mpr le_top)
+    exact hfdsm.differentiableAt_one
+  have hDDbound : ∀ q ∈ Metric.ball (0 : E) r, ‖fderiv Real (fderiv Real G) q‖ ≤ C₂ := by
+    intro q hq
+    refine ContinuousLinearMap.opNorm_le_bound _ hC₂ fun d ↦ ?_
+    refine ContinuousLinearMap.opNorm_le_bound _
+      (mul_nonneg hC₂ (norm_nonneg d)) fun u ↦ ?_
+    have hdu :
+        iteratedFDeriv Real 2 G q (![d, u] : Fin 2 → E) =
+          fderiv Real (fderiv Real G) q d u := by
+      rw [iteratedFDeriv_two_apply]
+      simp [Matrix.cons_val_zero, Matrix.cons_val_one]
+    rw [← hdu]
+    calc
+      ‖iteratedFDeriv Real 2 G q (![d, u] : Fin 2 → E)‖ ≤
+          ‖iteratedFDeriv Real 2 G q‖ *
+            ∏ i : Fin 2, ‖(![d, u] : Fin 2 → E) i‖ :=
+        (iteratedFDeriv Real 2 G q).le_opNorm _
+      _ = ‖iteratedFDeriv Real 2 G q‖ * (‖d‖ * ‖u‖) := by
+        rw [Fin.prod_univ_two]
+        simp [Matrix.cons_val_zero, Matrix.cons_val_one]
+      _ ≤ C₂ * (‖d‖ * ‖u‖) :=
+        mul_le_mul_of_nonneg_right (h₂ q hq)
+          (mul_nonneg (norm_nonneg d) (norm_nonneg u))
+      _ = (C₂ * ‖d‖) * ‖u‖ := (mul_assoc _ _ _).symm
+  have hmean := (convex_ball (0 : E) r).norm_image_sub_le_of_norm_fderiv_le
+    (𝕜 := Real) (C := C₂) hdiffD hDDbound hz hy
+  exact ⟨hmetric, by simpa only [norm_sub_rev] using hmean⟩
+
 omit [NeZero (Module.finrank Real E)] in
 theorem koszul_vec_lip_on
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
@@ -339,83 +395,28 @@ theorem koszul_vec_lip_on
   let U := Metric.ball (0 : E) r
   have hsm : ContDiffOn Real (⊤ : ℕ∞) G U :=
     (normal_coord_metric_cont_diff_on_exp_ball (I := I) (X.obj k) x).mono hrExp
-  have hdiff : ∀ q ∈ U, DifferentiableAt Real G q := by
-    intro q hq
-    exact (hsm q hq).contDiffAt (Metric.isOpen_ball.mem_nhds hq) |>.differentiableAt (by simp)
-  have hmetric : ‖G y - G z‖ ≤ h.metricC 1 * ‖z - y‖ := by
-    have hmean := (convex_ball (0 : E) r).norm_image_sub_le_of_norm_fderiv_le
-      (𝕜 := Real) (C := h.metricC 1) hdiff (fun q hq ↦ by
-        rw [← norm_iteratedFDeriv_one (f := G)]
-        exact h.metric_deriv k 1 x q (hrMetric hq)) hz hy
-    calc
-      ‖G y - G z‖ ≤ h.metricC 1 * ‖y - z‖ := hmean
-      _ = h.metricC 1 * ‖z - y‖ := by rw [norm_sub_rev]
-  have hdiffD : ∀ q ∈ U, DifferentiableAt Real (fderiv Real G) q := by
-    intro q hq
-    have hqsm := (hsm q hq).contDiffAt (Metric.isOpen_ball.mem_nhds hq)
-    have hfdsm : ContDiffAt Real 1 (fderiv Real G) q :=
-      hqsm.fderiv_right (m := 1) (by
-        change ((2 : ℕ∞) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞)
-        exact WithTop.coe_le_coe.mpr le_top)
-    exact hfdsm.differentiableAt_one
+  have hpairs := metric_jet_pair_le hsm (h.metricC_nonneg 2)
+    (fun q hq ↦ h.metric_deriv k 1 x q (hrMetric hq))
+    (fun q hq ↦ h.metric_deriv k 2 x q (hrMetric hq)) hz hy
+  have hmetric : ‖G y - G z‖ ≤ h.metricC 1 * ‖z - y‖ := hpairs.1
+  have hDpair : ‖fderiv Real G z - fderiv Real G y‖ ≤ h.metricC 2 * ‖z - y‖ := hpairs.2
   have hjet : ∀ u a b : E,
       ‖(fderiv Real G z - fderiv Real G y) u a b‖ ≤
         (h.metricC 2 * ‖z - y‖) * ‖u‖ * ‖a‖ * ‖b‖ := by
     intro u a b
-    let F : E → Real := fun q ↦ fderiv Real G q u a b
-    let C : Real := h.metricC 2 * ‖u‖ * ‖a‖ * ‖b‖
-    have hC : 0 ≤ C := by
-      dsimp only [C]
-      exact mul_nonneg
-        (mul_nonneg (mul_nonneg (h.metricC_nonneg 2) (norm_nonneg u)) (norm_nonneg a))
-        (norm_nonneg b)
-    have hFdiff : ∀ q ∈ U, DifferentiableAt Real F q := by
-      intro q hq
-      have hu : HasFDerivAt (fun _ : E ↦ u) 0 q :=
-        hasFDerivAt_const (𝕜 := Real) (x := q) u
-      have ha : HasFDerivAt (fun _ : E ↦ a) 0 q :=
-        hasFDerivAt_const (𝕜 := Real) (x := q) a
-      have hb : HasFDerivAt (fun _ : E ↦ b) 0 q :=
-        hasFDerivAt_const (𝕜 := Real) (x := q) b
-      exact ((((hdiffD q hq).hasFDerivAt.clm_apply hu).clm_apply ha).clm_apply hb).differentiableAt
-    have hFbound : ∀ q ∈ U, ‖fderiv Real F q‖ ≤ C := by
-      intro q hq
-      refine ContinuousLinearMap.opNorm_le_bound _ hC fun d ↦ ?_
-      rw [fderiv_eval3 (hdiffD q hq) d u a b]
-      have hdu :
-          iteratedFDeriv Real 2 G q (![d, u] : Fin 2 → E) =
-            fderiv Real (fderiv Real G) q d u := by
-        rw [iteratedFDeriv_two_apply]
-        simp [Matrix.cons_val_zero, Matrix.cons_val_one]
-      rw [← hdu]
-      calc
-        ‖iteratedFDeriv Real 2 G q (![d, u] : Fin 2 → E) a b‖ ≤
-            ‖iteratedFDeriv Real 2 G q (![d, u] : Fin 2 → E)‖ * ‖a‖ * ‖b‖ :=
-          ContinuousLinearMap.le_opNorm₂ _ a b
-        _ ≤ (‖iteratedFDeriv Real 2 G q‖ *
-              ∏ i : Fin 2, ‖(![d, u] : Fin 2 → E) i‖) * ‖a‖ * ‖b‖ := by
-          gcongr
-          exact (iteratedFDeriv Real 2 G q).le_opNorm _
-        _ = (‖iteratedFDeriv Real 2 G q‖ * (‖d‖ * ‖u‖)) * ‖a‖ * ‖b‖ := by
-          rw [Fin.prod_univ_two]
-          simp [Matrix.cons_val_zero, Matrix.cons_val_one]
-        _ ≤ (h.metricC 2 * (‖d‖ * ‖u‖)) * ‖a‖ * ‖b‖ := by
-          gcongr
-          exact h.metric_deriv k 2 x q (hrMetric hq)
-        _ = C * ‖d‖ := by
-          dsimp only [C]
-          ring
-    have hmean := (convex_ball (0 : E) r).norm_image_sub_le_of_norm_fderiv_le
-      (𝕜 := Real) (C := C) hFdiff hFbound hz hy
     calc
-      ‖(fderiv Real G z - fderiv Real G y) u a b‖ = ‖F z - F y‖ := by
-        simp only [F, sub_apply]
-      _ = ‖F y - F z‖ := norm_sub_rev _ _
-      _ ≤ C * ‖y - z‖ := hmean
-      _ = (h.metricC 2 * ‖z - y‖) * ‖u‖ * ‖a‖ * ‖b‖ := by
-        dsimp only [C]
-        rw [norm_sub_rev y z]
-        ring
+      ‖(fderiv Real G z - fderiv Real G y) u a b‖ ≤
+          ‖(fderiv Real G z - fderiv Real G y) u‖ * ‖a‖ * ‖b‖ :=
+        ContinuousLinearMap.le_opNorm₂ _ a b
+      _ ≤ (‖fderiv Real G z - fderiv Real G y‖ * ‖u‖) * ‖a‖ * ‖b‖ :=
+        mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_right
+            (ContinuousLinearMap.le_opNorm _ u) (norm_nonneg a)) (norm_nonneg b)
+      _ ≤ (h.metricC 2 * ‖z - y‖) * ‖u‖ * ‖a‖ * ‖b‖ :=
+        mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_right
+            (mul_le_mul_of_nonneg_right hDpair (norm_nonneg u))
+            (norm_nonneg a)) (norm_nonneg b)
   exact h.koszul_vec_pair_le k x (hrMetric hz) (hrMetric hy)
     (by simpa only [G] using hmetric)
     (by simpa only [G] using hjet) v w

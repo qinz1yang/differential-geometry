@@ -124,19 +124,24 @@ theorem chart_bounded_jets_O58 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carr
   intro Ψ hΨ herr V hV hVK hVs i hi y hy
   set δ := η / ((‖γ‖ + 1) * (C₁ + 1) * ((n : ℝ) + 2)) with hδ
   set u := chartDisplacement_CX3 (I := 𝓡 3) c Ψ with hu_def
+  let F : (q : H.Carrier) → ContinuousMultilinearMap ℝ
+      (fun _ : Fin 2 => TangentSpace (𝓡 3) q) ℝ := fun q =>
+    ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) q) ℝ).symm.toContinuousLinearMap.comp
+      ((1 : ℝ) • localPullInner H.metric Ψ q - H.metric.inner q)).uncurryLeft
+  let f : E3 → (E3 →L[ℝ] E3 →L[ℝ] ℝ) := fun x =>
+    pullbackForm (P (x + u x), fderiv ℝ (fun z => z + u z) x) - P x
   have hVW : V ⊆ (extChartAt (𝓡 3) c).target ∩ (extChartAt (𝓡 3) c).symm ⁻¹' W :=
     fun x hx => hKzW (hVK hx)
   have hu : ContDiffOn ℝ ∞ u V := displacement_contDiffOn_O58 c hW hΨ hVW (fun x hx => (hVs x hx).1)
   have hΨt : ContDiffOn ℝ ∞ (fun z => z + u z) V := contDiffOn_id.add hu
   have hmaps : MapsTo (fun z => z + u z) V Kz := fun x hx => (hVs x hx).2
   have hX : (‖γ‖ + 1) * ((C₁ + 1) * (((n : ℝ) + 2) * δ)) = η := by
-    rw [hδ]; field_simp
+    rw [← mul_assoc, ← mul_assoc, mul_comm _ δ]
+    exact div_mul_cancel₀ η (ne_of_gt hden)
   have hjet : ∀ i : ℕ, i ≤ n + 1 → ∀ y ∈ V,
-      ‖iteratedFDeriv ℝ i (fun x => pullbackForm (P (x + u x), fderiv ℝ (fun z => z + u z) x) -
-        P x) y‖ ≤ η := by
+      ‖iteratedFDeriv ℝ i f y‖ ≤ η := by
     intro i' hi' y' hy'
-    have hf : ContDiffAt ℝ ∞ (fun x => pullbackForm (P (x + u x), fderiv ℝ (fun z => z + u z) x) -
-        P x) y' := by
+    have hf : ContDiffAt ℝ ∞ f y' := by
       have h1 : ContDiffOn ℝ ∞ (fun x => P (x + u x)) V :=
         hP.comp hΨt (fun x hx => hKzT (hmaps hx))
       have h2 : ContDiffOn ℝ ∞ (fderiv ℝ (fun z => z + u z)) V :=
@@ -144,52 +149,45 @@ theorem chart_bounded_jets_O58 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carr
       have h3 := (pullbackForm.contDiff.comp_contDiffOn (h1.prodMk h2)).sub
         (hP.mono (fun x hx => hKzT (hVK hx)))
       exact h3.contDiffAt (hV.mem_nhds hy')
-    have hβf : ContDiffAt ℝ ∞ (fun x => bilinearTensor02_O43 (pullbackForm (P (x + u x),
-        fderiv ℝ (fun z => z + u z) x) - P x)) y' :=
+    have hβf : ContDiffAt ℝ ∞ (fun x => bilinearTensor02_O43 (f x)) y' :=
       bilinearTensor02_contDiff_O43.contDiffAt.comp y' hf
-    have hmodel : (tensor0SModelInChart (I := 𝓡 3) 2 c (fun q : H.Carrier =>
-        ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) q) ℝ).symm.toContinuousLinearMap.comp
-          ((1 : ℝ) • localPullInner H.metric Ψ q - H.metric.inner q)).uncurryLeft)) =ᶠ[𝓝 y']
-        (fun x => bilinearTensor02_O43 (pullbackForm (P (x + u x),
-          fderiv ℝ (fun z => z + u z) x) - P x)) :=
+    have hmodel : tensor0SModelInChart (I := 𝓡 3) 2 c F =ᶠ[𝓝 y']
+        (fun x => bilinearTensor02_O43 (f x)) :=
       Filter.eventually_of_mem (hV.mem_nhds hy') fun x hx =>
         model_eq_pullbackForm_O58 H c hW hΨ (hVW hx).1 (hVW hx).2 (hVs x hx).1
-    have hEq : (fun x => pullbackForm (P (x + u x), fderiv ℝ (fun z => z + u z) x) - P x) =
-        γ ∘ (fun x => bilinearTensor02_O43 (pullbackForm (P (x + u x),
-          fderiv ℝ (fun z => z + u z) x) - P x)) := funext fun x => (hγ _).symm
+    have hEq : f = γ ∘ (fun x => bilinearTensor02_O43 (f x)) :=
+      funext fun x => (hγ _).symm
     have hsum : ∑ l ∈ Finset.range (n + 1 + 1), tensor0SFiberNorm H.metric
-        ((extChartAt (𝓡 3) c).symm y') (2 + l) (iteratedMetricCovariantDerivative H.metric 2
-          (fun q : H.Carrier =>
-            ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) q) ℝ).symm.toContinuousLinearMap.comp
-              ((1 : ℝ) • localPullInner H.metric Ψ q - H.metric.inner q)).uncurryLeft) l
+        ((extChartAt (𝓡 3) c).symm y') (2 + l) (iteratedMetricCovariantDerivative H.metric 2 F l
           ((extChartAt (𝓡 3) c).symm y')) ≤ ((n : ℝ) + 2) * δ := by
       calc _ ≤ ∑ _l ∈ Finset.range (n + 1 + 1), δ := Finset.sum_le_sum fun l hl =>
             (herr l (Nat.lt_succ_iff.mp (Finset.mem_range.mp hl)) _ (hVW hy').2).le
         _ = ((n : ℝ) + 2) * δ := by
             rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]; push_cast; ring
-    have hcov' := hcov _ (errField_contMDiffOn_O43 H hW hΨ) y' (hVK hy') i' hi'
+    have hcov' := hcov F (errField_contMDiffOn_O43 H hW hΨ) y' (hVK hy') i' hi'
     have hγ0 : 0 ≤ ‖γ‖ := norm_nonneg _
     have hδ0 : 0 ≤ ((n : ℝ) + 2) * δ := by positivity
-    calc _ = ‖iteratedFDeriv ℝ i' (γ ∘ (fun x => bilinearTensor02_O43 (pullbackForm (P (x + u x),
-          fderiv ℝ (fun z => z + u z) x) - P x))) y'‖ := by rw [← hEq]
-      _ ≤ ‖γ‖ * ‖iteratedFDeriv ℝ i' (fun x => bilinearTensor02_O43 (pullbackForm (P (x + u x),
-          fderiv ℝ (fun z => z + u z) x) - P x)) y'‖ :=
+    calc _ = ‖iteratedFDeriv ℝ i' (γ ∘ (fun x => bilinearTensor02_O43 (f x))) y'‖ := by
+          rw [← hEq]
+      _ ≤ ‖γ‖ * ‖iteratedFDeriv ℝ i' (fun x => bilinearTensor02_O43 (f x)) y'‖ :=
           γ.norm_iteratedFDeriv_comp_left hβf (by exact_mod_cast le_top)
-      _ = ‖γ‖ * ‖iteratedFDeriv ℝ i' (tensor0SModelInChart (I := 𝓡 3) 2 c (fun q : H.Carrier =>
-        ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) q) ℝ).symm.toContinuousLinearMap.comp
-          ((1 : ℝ) • localPullInner H.metric Ψ q - H.metric.inner q)).uncurryLeft)) y'‖ := by
+      _ = ‖γ‖ * ‖iteratedFDeriv ℝ i' (tensor0SModelInChart (I := 𝓡 3) 2 c F) y'‖ := by
           rw [(hmodel.iteratedFDeriv ℝ i').eq_of_nhds]
       _ ≤ ‖γ‖ * (C₁ * (((n : ℝ) + 2) * δ)) :=
           mul_le_mul_of_nonneg_left (hcov'.trans (mul_le_mul_of_nonneg_left hsum hC₁)) hγ0
       _ ≤ (‖γ‖ + 1) * ((C₁ + 1) * (((n : ℝ) + 2) * δ)) := by
-          gcongr <;> linarith
+          exact mul_le_mul (le_add_of_nonneg_right zero_le_one)
+            (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) hδ0)
+            (mul_nonneg hC₁ hδ0) (add_nonneg hγ0 zero_le_one)
       _ = η := hX
   have hbd := hC (fun z => z + u z) V hV hVK hΨt hmaps hjet i hi y hy
   have hyK : ‖y‖ ≤ |R₀| := (hR₀ y (hVK hy)).trans (le_abs_self _)
   have hid : ‖iteratedFDeriv ℝ i (id : E3 → E3) y‖ ≤ 1 + |R₀| := by
     rcases Nat.eq_zero_or_pos i with h0 | hpos'
-    · subst h0; rw [norm_iteratedFDeriv_zero]; simp only [id]; linarith [abs_nonneg R₀]
-    · exact (norm_iteratedFDeriv_id_le_S112 y hpos').trans (by linarith [abs_nonneg R₀])
+    · subst h0; rw [norm_iteratedFDeriv_zero]; simp only [id]
+      exact hyK.trans (le_add_of_nonneg_left zero_le_one)
+    · exact (norm_iteratedFDeriv_id_le_S112 y hpos').trans
+        (le_add_of_nonneg_right (abs_nonneg R₀))
   have hsplit : u = (fun z => z + u z) - id := by funext z; simp
   have hyV : y ∈ V := hy
   rw [hsplit, iteratedFDeriv_sub_apply ((hΨt.contDiffAt (hV.mem_nhds hyV)).of_le

@@ -282,7 +282,7 @@ theorem exists_terminal_pointed_convergence_of_not_boundedAtDistance
       rw [hreal]
       apply ENNReal.ofReal_le_ofReal
       change dist y (Y.obj k).basepoint ≤ r at hy
-      with_unfolding_all exact (dist_comm (Y.obj k).basepoint y).le.trans hy)
+      exact (dist_comm (Y.obj k).basepoint y).le.trans hy)
   let F' : FiniteControlledRadius (X.reindex (f ∘ g) (hf.comp hg)) :=
     { radius := F.radius
       radius_pos := F.radius_pos

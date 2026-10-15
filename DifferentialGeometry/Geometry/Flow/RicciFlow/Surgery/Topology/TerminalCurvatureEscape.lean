@@ -330,20 +330,18 @@ private theorem exists_terminal_scalar_level_minimizers
             ENNReal.ofReal |t - u| := by
   classical
   let A : ℕ → ℝ := fun n => min ((n : ℝ) + 2) (metricScalarAt (L n).metric (z n) / Q n)
-  have hA (n) : 2 ≤ A n := le_min (by linarith [Nat.cast_nonneg (α := ℝ) n]) (hhigh n)
+  have hA (n) : 2 ≤ A n :=
+    le_min (le_add_of_nonneg_left (Nat.cast_nonneg (α := ℝ) n)) (hhigh n)
   let g := fun n => scaleMetric (Q n) (hQ n) (L n).metric
   let f := fun n (x : (G n).terminalRegularOpen) => metricScalarAt (L n).metric x / Q n
   have hf (n) : Continuous (f n) := (metricScalar_smooth (L n).metric).continuous.div_const _
   have hK (n) : IsCompact {x : (G n).terminalRegularOpen | f n x ≤ A n} := by
-    have heq : {x : (G n).terminalRegularOpen | f n x ≤ A n} =
-        {x : (G n).terminalRegularOpen | metricScalarAt (L n).metric x ≤ A n * Q n} := by
-      ext x
-      exact div_le_iff₀ (hQ n)
-    rw [heq]
-    exact terminal_level_sublevel_isCompact (L n) (hQ n) (D n) (htime n) (A n * Q n)
+    convert terminal_level_sublevel_isCompact (L n) (hQ n) (D n) (htime n) (A n * Q n) using 1
+    ext x
+    exact div_le_iff₀ (hQ n)
   have hpA (n) : f n (p n) < A n := by
     have hbase : f n (p n) ≤ 1 := (div_le_one (hQ n)).mpr (hp n)
-    linarith [hA n]
+    exact hbase.trans_lt ((by norm_num : (1 : ℝ) < 2).trans_le (hA n))
   have hzA (n) : A n ≤ f n (z n) := min_le_right _ _
   have hfin (n) : riemannianEDistOf (g n) (p n) (z n) ≠ ⊤ := by
     rw [DifferentialGeometry.edistOf_scale]
@@ -406,52 +404,55 @@ theorem exists_terminal_minimizing_segments_at_scalar_escape_radius
       (fun n => G (ind n)) (fun n => L (ind n)) (fun n => p (ind n)) (fun n => z (ind n))
       (Q ∘ ind) (fun n => hQ (ind n)) (D ∘ ind) (fun n => htime (ind n))
       (fun n => hp (ind n)) (fun n => hN (ind n) (Nat.le_add_left N n)) hfinOriginal
-  simp only [Function.comp_apply] at hA hlevel hfiny hle hsegments
+  dsimp only [Function.comp_apply] at hA hlevel hfiny hle hsegments
   let ell := fun n => (riemannianEDistOf
     (scaleMetric (Q (ind n)) (hQ (ind n)) (L (ind n)).metric) (p (ind n)) (y n)).toReal
+  let scalar := fun n (x : (G (ind n)).terminalRegularOpen) =>
+    metricScalarAt (L (ind n)).metric x / Q (ind n)
   have hAhigh : Tendsto A atTop atTop := by
     apply tendsto_atTop.mpr
     intro B
     filter_upwards [(tendsto_natCast_atTop_atTop (R := ℝ)).eventually_ge_atTop B,
       (hhigh.comp hind.tendsto_atTop).eventually_ge_atTop B] with n hn hzn
     rw [hA n]
-    exact le_min (by linarith) hzn
+    exact le_min (hn.trans (le_add_of_nonneg_right (by norm_num))) hzn
   have hinner' : ∀ r : ℝ, 0 < r → r < R → ∃ C : ℝ,
       ∀ᶠ n in atTop, ∀ x : (G (ind n)).terminalRegularOpen,
         riemannianEDistOf (scaleMetric (Q (ind n)) (hQ (ind n)) (L (ind n)).metric) (p (ind n)) x <
-          ENNReal.ofReal r → metricScalarAt (L (ind n)).metric x / Q (ind n) ≤ C := by
+          ENNReal.ofReal r → scalar n x ≤ C := by
     intro r hr hrR
     obtain ⟨C, hC⟩ := hinner r hr hrR
     exact ⟨C, hind.tendsto_atTop.eventually hC⟩
-  have hYhigh : Tendsto (fun n => metricScalarAt (L (ind n)).metric (y n) / Q (ind n)) atTop atTop := by
-    simpa only [hlevel] using hAhigh
+  have hYhigh : Tendsto (fun n => scalar n (y n)) atTop atTop :=
+    hAhigh.congr' (Eventually.of_forall fun n => (hlevel n).symm)
   have hell := (tendsto_radius_of_inner_bounds_of_escape
     (fun n x => riemannianEDistOf (scaleMetric (Q (ind n)) (hQ (ind n)) (L (ind n)).metric) (p (ind n)) x)
-    (fun n x => metricScalarAt (L (ind n)).metric x / Q (ind n)) hR hinner'
+    scalar hR hinner'
     (fun n => z (ind n)) y (fun n => hfinite (ind n)) hle
     (hdist.comp hind.tendsto_atTop) hYhigh).2
   have hellpos (n) : 0 < ell n := by
     have hA2 : 2 ≤ A n := by
       rw [hA n]
-      exact le_min (by linarith [Nat.cast_nonneg (α := ℝ) n]) (hN (ind n) (Nat.le_add_left N n))
+      exact le_min (le_add_of_nonneg_left (Nat.cast_nonneg (α := ℝ) n))
+        (hN (ind n) (Nat.le_add_left N n))
     have hne : (p (ind n)) ≠ y n := by
       intro h
       have hbase := (div_le_one (hQ (ind n))).mpr (hp (ind n))
-      rw [h, hlevel n] at hbase
-      linarith
+      have hybase : scalar n (y n) ≤ 1 := (congrArg (scalar n) h).symm.le.trans hbase
+      have hAone : A n ≤ 1 := (hlevel n).symm.le.trans hybase
+      exact (by norm_num : ¬ (2 : ℝ) ≤ 1) (hA2.trans hAone)
     have hdne : riemannianEDistOf
         (scaleMetric (Q (ind n)) (hQ (ind n)) (L (ind n)).metric) (p (ind n)) (y n) ≠ 0 := by
       intro hzero
-      have hseg := (hsegments n).1
-      have hend := (hsegments n).2.1
-      rw [hzero, ENNReal.toReal_zero, hseg] at hend
-      exact hne hend
+      have hend : gamma n (ell n) = y n := (hsegments n).2.1
+      have hellzero : ell n = 0 := congrArg ENNReal.toReal hzero
+      exact hne ((hsegments n).1.symm.trans (hellzero ▸ hend))
     exact ENNReal.toReal_pos hdne (hfiny n)
   have heqd (n) : riemannianEDistOf
       (scaleMetric (Q (ind n)) (hQ (ind n)) (L (ind n)).metric) (p (ind n)) (y n) = ENNReal.ofReal (ell n) :=
     (ENNReal.ofReal_toReal (hfiny n)).symm
   refine ⟨ind, hind, A, ell, y, gamma, hA, hAhigh, hell, hellpos, hlevel, heqd,
-    (fun n => (heqd n).symm ▸ hle n), ?_, ?_, ?_, ?_, ?_⟩
+    (fun n => (heqd n).symm.le.trans (hle n)), ?_, ?_, ?_, ?_, ?_⟩
   · exact fun n => ⟨(hsegments n).1, (hsegments n).2.1⟩
   · exact fun n => (hsegments n).2.2.1
   · exact fun n => (hsegments n).2.2.2.1

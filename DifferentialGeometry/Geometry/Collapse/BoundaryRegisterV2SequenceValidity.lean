@@ -119,10 +119,11 @@ theorem cuspQuality_lt_BQ (h : BoundaryStrategyRefinesV2_BQ T U) (R : BoundaryRe
 end BoundaryStrategyRefinesV2_BQ
 
 /-- `I(1) = ∫₀¹ sinh² > 0`. -/
-theorem integral_sinh_sq_pos_BQ : 0 < ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2 := by
-  refine intervalIntegral.intervalIntegral_pos_of_pos_on
-    ((Real.continuous_sinh.pow 2).intervalIntegrable 0 1) (fun x hx => ?_) one_pos
-  exact pow_pos (Real.sinh_pos_iff.mpr hx.1) 2
+theorem integral_sinh_sq_pos_BQ : 0 < ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2 :=
+  intervalIntegral.intervalIntegral_pos_of_pos_on
+    (f := fun t : ℝ => Real.sinh t ^ 2)
+    ((Real.continuous_sinh.pow 2).intervalIntegrable 0 1)
+    (fun x hx => pow_pos (Real.sinh_pos_iff.mpr hx.1) 2) one_pos
 
 /-- The boundary early data on the closed constant provenance `closedEarlyDataV3 K`. -/
 def boundaryEarlyDataV3_BQ (K : ℕ) : BoundaryEarlyData :=

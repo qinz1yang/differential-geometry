@@ -441,25 +441,32 @@ theorem exists_disjoint_family_of_steps_O44 {P : OrientedThreeStage.{u}} {g : P.
         obtain ⟨T', hT'⟩ := cesc i
         exact ⟨T', fun t hn hi hT hmem => hT' t hn hi hT
           (Set.image_mono (riemannianBallOf_mono _ _ (le_max_left _ _)) hmem)⟩)
-    refine ⟨⟨H, sH, αn, Ωn, mapH⟩, fun i => ?_, fun i j hij => ?_⟩
-    · induction i using Fin.lastCases with
-      | last => rw [Fin.snoc_last]; exact ⟨hsH, n1, n2, n3, n4, n5, n6, n7, n8, n9⟩
-      | cast j => rw [Fin.snoc_castSucc]; exact hg.1 j
-    · induction i using Fin.lastCases with
-      | last =>
-        induction j using Fin.lastCases with
-        | last => exact absurd rfl hij
-        | cast j =>
-          rw [Fin.snoc_last, Fin.snoc_castSucc]
-          exact ⟨Td, fun t h h' hT => (hTd t j h' h hT).symm⟩
-      | cast i =>
-        induction j using Fin.lastCases with
-        | last =>
-          rw [Fin.snoc_last, Fin.snoc_castSucc]
-          exact ⟨Td, fun t h h' hT => hTd t i h h' hT⟩
-        | cast j =>
-          rw [Fin.snoc_castSucc, Fin.snoc_castSucc]
-          exact hg.2 i j (fun h => hij (congrArg Fin.castSucc h))
+    let y : Y := ⟨H, sH, αn, Ωn, mapH⟩
+    have hy : Single y := ⟨hsH, n1, n2, n3, n4, n5, n6, n7, n8, n9⟩
+    have elast : Fin.snoc (α := fun _ => Y) fam y (Fin.last n) = y :=
+      Fin.snoc_last ..
+    have ecast (i : Fin n) : Fin.snoc (α := fun _ => Y) fam y i.castSucc = fam i :=
+      Fin.snoc_castSucc ..
+    refine ⟨y, ?_, ?_⟩
+    · exact Fin.lastCases ((congrArg Single elast).mpr hy)
+        (fun i => (congrArg Single (ecast i)).mpr (hg.1 i))
+    · intro i
+      refine Fin.lastCases ?_ (fun i => ?_) i
+      · intro j
+        refine Fin.lastCases ?_ (fun j => ?_) j
+        · intro hij
+          exact absurd rfl hij
+        · intro _
+          exact (congrArg₂ PD elast (ecast j)).mpr
+            ⟨Td, fun t h h' hT => (hTd t j h' h hT).symm⟩
+      · intro j
+        refine Fin.lastCases ?_ (fun j => ?_) j
+        · intro _
+          exact (congrArg₂ PD (ecast i) elast).mpr
+            ⟨Td, fun t h h' hT => hTd t i h h' hT⟩
+        · intro hij
+          exact (congrArg₂ PD (ecast i) (ecast j)).mpr
+            (hg.2 i j (fun h => hij (congrArg Fin.castSucc h)))
   obtain ⟨n, fam, hg, hDn, -⟩ := hpi05_select_O21 good Done hv0 hV0
     (fun n fam hg => hvol n (fun i => (fam i).1) (fun i => (fam i).2.1) (fun i => (fam i).2.2.1)
       (fun i => (fam i).2.2.2.1) (fun i => (fam i).2.2.2.2) ⟨fun i => (hg.1 i).1, fun i => (hg.1 i).2.1, fun i => (hg.1 i).2.2.1, fun i => (hg.1 i).2.2.2.1, fun i => (hg.1 i).2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.2.1⟩ (disj n fam hg))

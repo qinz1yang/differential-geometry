@@ -52,14 +52,16 @@ theorem loopSlimRows5_consumer_FXC2 :
           ∃ C : Gaf02ChainEJA (C14of PZ) Kj (fun j => Ξ j (Γ j)) Γ S eg c cw cadj,
           C.x₀ = x₀ ∧ ∃ j ∈ PZ.slim.centres, ∃ O, C.toChain.slot 2 = Gaf02StageSlot.active O := by
   have h0 := loopSlimRows5_FXC2
-  obtain ⟨β₂, θ', Lc', η', Γ₆, sg, eg₆, hθ', hLc', hη', hS, h1⟩ := h0
-  obtain ⟨Ξ, Γ, S, eg, c, cw, R, hR, ℓ, β, σs, vs, γc, Lmax, ζ, hreg, hfacts, hor, hZ⟩ := h1
+  choose β₂ θ' Lc' η' Γ₆ sg eg₆ h0_facts using h0
+  obtain ⟨hθ', hLc', hη', hS, h1⟩ := h0_facts
+  choose Ξ Γ S eg c cw R hR ℓ β σs vs γc Lmax ζ h1_facts using h1
+  obtain ⟨hreg, hfacts, hor, hZ⟩ := h1_facts
   obtain ⟨hβ2, hη, hL, hσs, hσ, hv, hζ, hζ1, hζ2⟩ := hfacts
   refine ⟨5, Ξ, Γ, S, eg, c, cw, 1, R, hR, ℓ, β, 1200, σs, vs, 5, 0, 0, 0, 0, 0, 0, 0, 0, γc, 0,
     Lmax, 0, 0, 0, 0, 0, 1600 * (1000000 * 1200), 0, ζ, 0, Γ₆, sg, 1 / 200, eg₆,
     ⟨hreg.1, hreg.2, le_rfl, by norm_num⟩, hor, fun oM => ?_⟩
   have h2 := hZ oM
-  obtain ⟨PZ, hz0, hcore, hchain⟩ := h2
+  choose PZ hz0 hcore hchain using h2
   have hsgp := loopSlimRows5_sgp_FXC2 hS hθ' hβ2 hη hL hσs hσ hv hζ hζ1 hζ2 PZ (C14of PZ) rfl
   exact ⟨PZ, hsgp.1, hsgp.2.1, hz0, hcore, hchain⟩
 

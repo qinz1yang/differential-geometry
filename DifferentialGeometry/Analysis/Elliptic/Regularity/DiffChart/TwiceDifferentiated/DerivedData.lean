@@ -342,138 +342,78 @@ theorem chosenWeakPartialOrZero_swap_ae_of_memWkp_two
       refine ⟨?_⟩
       rw [Measure.restrict_apply MeasurableSet.univ, Set.univ_inter]
       exact hK_finite
-    have h_int_first : IntegrableOn (fun y =>
-        chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j
-          (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i u Ω) Ω y * ψ y)
+    have h_test_int (a b : Fin (Module.finrank ℝ E)) : IntegrableOn (fun y =>
+        chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 b
+          (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 a u Ω) Ω y * ψ y)
         Ω (volume : Measure EuclN) := by
       have h_int_on_K : IntegrableOn (fun y =>
-        chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j
-          (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i u Ω) Ω y * ψ y)
+        chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 b
+          (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 a u Ω) Ω y * ψ y)
         K (volume : Measure EuclN) := by
         have h_inner_memW1p :
             DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
-              (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i u Ω) Ω := by
-          have h_step := hu.chosenWeakPartial_mem i
+              (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 a u Ω) Ω := by
+          have h_step := hu.chosenWeakPartial_mem a
           rw [MemWkp.one_iff_memW1p] at h_step
           exact h_step
         have h_memLp_Ω :
-            MemLp (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j
-              (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i u Ω) Ω) 2
+            MemLp (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 b
+              (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 a u Ω) Ω) 2
               ((volume : Measure EuclN).restrict Ω) :=
-          chosenWeakPartialOrZero_memLp_of_mem h_inner_memW1p j
+          chosenWeakPartialOrZero_memLp_of_mem h_inner_memW1p b
         have h_eq : ((volume : Measure EuclN).restrict Ω).restrict K =
             (volume : Measure EuclN).restrict K := by
           rw [Measure.restrict_restrict hK_meas]
           congr 1
           exact Set.inter_eq_self_of_subset_left hK_subset
-        have h_memLp_K : MemLp (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j
-            (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i u Ω) Ω) 2
+        have h_memLp_K : MemLp (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 b
+            (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 a u Ω) Ω) 2
             ((volume : Measure EuclN).restrict K) := by
           have := h_memLp_Ω.restrict K
           rw [h_eq] at this
           exact this
         have h_int_K : IntegrableOn
-            (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j
-              (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i u Ω) Ω) K
+            (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 b
+              (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 a u Ω) Ω) K
             (volume : Measure EuclN) :=
           h_memLp_K.integrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)
         exact h_int_K.mul_continuousOn hψ_smooth.continuous.continuousOn hK_compact
       have h_vanish_off_K : ∀ y, y ∉ K →
-          chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j
-            (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i u Ω) Ω y * ψ y = 0 := by
+          chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 b
+            (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 a u Ω) Ω y * ψ y = 0 := by
         intro y hy
         have : ψ y = 0 := image_eq_zero_of_notMem_tsupport hy
         simp [this]
       have h_eq_ind : (fun y =>
-          chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j
-            (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i u Ω) Ω y * ψ y) =
+          chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 b
+            (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 a u Ω) Ω y * ψ y) =
           K.indicator (fun y =>
-            chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j
-              (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i u Ω) Ω y * ψ y) := by
+            chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 b
+              (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 a u Ω) Ω y * ψ y) := by
         funext y
         by_cases hy : y ∈ K
         · simp [Set.indicator_of_mem hy]
         · simp [Set.indicator_of_notMem hy, h_vanish_off_K y hy]
       have h_ind_int : Integrable (K.indicator (fun y =>
-          chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j
-            (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i u Ω) Ω y * ψ y))
+          chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 b
+            (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 a u Ω) Ω y * ψ y))
           (volume : Measure EuclN) :=
         (integrable_indicator_iff hK_meas).mpr h_int_on_K
       have h_full_int : Integrable (fun y =>
-          chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j
-            (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i u Ω) Ω y * ψ y)
+          chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 b
+            (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 a u Ω) Ω y * ψ y)
             (volume : Measure EuclN) := by
         rw [h_eq_ind]; exact h_ind_int
       exact h_full_int.restrict
-    have h_int_second : IntegrableOn (fun y =>
-        chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i
-          (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j u Ω) Ω y * ψ y)
-        Ω (volume : Measure EuclN) := by
-      have h_int_on_K : IntegrableOn (fun y =>
-        chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i
-          (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j u Ω) Ω y * ψ y)
-        K (volume : Measure EuclN) := by
-        have h_inner_memW1p :
-            DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
-              (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j u Ω) Ω := by
-          have h_step := hu.chosenWeakPartial_mem j
-          rw [MemWkp.one_iff_memW1p] at h_step
-          exact h_step
-        have h_memLp_Ω :
-            MemLp (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i
-              (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j u Ω) Ω) 2
-              ((volume : Measure EuclN).restrict Ω) :=
-          chosenWeakPartialOrZero_memLp_of_mem h_inner_memW1p i
-        have h_eq : ((volume : Measure EuclN).restrict Ω).restrict K =
-            (volume : Measure EuclN).restrict K := by
-          rw [Measure.restrict_restrict hK_meas]
-          congr 1
-          exact Set.inter_eq_self_of_subset_left hK_subset
-        have h_memLp_K : MemLp (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i
-            (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j u Ω) Ω) 2
-            ((volume : Measure EuclN).restrict K) := by
-          have := h_memLp_Ω.restrict K
-          rw [h_eq] at this
-          exact this
-        have h_int_K : IntegrableOn
-            (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i
-              (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j u Ω) Ω) K
-            (volume : Measure EuclN) :=
-          h_memLp_K.integrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-        exact h_int_K.mul_continuousOn hψ_smooth.continuous.continuousOn hK_compact
-      have h_vanish_off_K : ∀ y, y ∉ K →
-          chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i
-            (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j u Ω) Ω y * ψ y = 0 := by
-        intro y hy
-        have : ψ y = 0 := image_eq_zero_of_notMem_tsupport hy
-        simp [this]
-      have h_eq_ind : (fun y =>
-          chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i
-            (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j u Ω) Ω y * ψ y) =
-          K.indicator (fun y =>
-            chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i
-              (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j u Ω) Ω y * ψ y) := by
-        funext y
-        by_cases hy : y ∈ K
-        · simp [Set.indicator_of_mem hy]
-        · simp [Set.indicator_of_notMem hy, h_vanish_off_K y hy]
-      have h_ind_int : Integrable (K.indicator (fun y =>
-          chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i
-            (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j u Ω) Ω y * ψ y))
-          (volume : Measure EuclN) :=
-        (integrable_indicator_iff hK_meas).mpr h_int_on_K
-      have h_full_int : Integrable (fun y =>
-          chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i
-            (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j u Ω) Ω y * ψ y)
-            (volume : Measure EuclN) := by
-        rw [h_eq_ind]; exact h_ind_int
-      exact h_full_int.restrict
+    have h_int_first := h_test_int i j
+    have h_int_second := h_test_int j i
     have h_d_mul : ∀ y : EuclN, d_fn y * ψ y =
         chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j
           (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i u Ω) Ω y * ψ y -
         chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i
           (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j u Ω) Ω y * ψ y := by
-      intro y; simp [hd_fn_def]; ring
+      intro y
+      exact sub_mul _ _ _
     simp_rw [h_d_mul]
     rw [integral_sub h_int_first h_int_second]
     rw [integral_chosenSecond_mul_swap hΩ_open hu i j hψ_smooth hψ_cs hψ_support]
@@ -482,9 +422,7 @@ theorem chosenWeakPartialOrZero_swap_ae_of_memWkp_two
     hΩ_open.ae_eq_zero_of_integral_contDiff_smul_eq_zero h_d_li h_zero
   rw [Filter.EventuallyEq, ae_restrict_iff' hΩ_open.measurableSet]
   filter_upwards [h_ae_d_zero] with x hx hx_in
-  have : d_fn x = 0 := hx hx_in
-  simp [hd_fn_def] at this
-  linarith
+  exact sub_eq_zero.mp (hx hx_in)
 
 private lemma chartPushedFirstPartial_memWkp_two_two
     (g : SmoothRiemannianMetric I M) (α : M)

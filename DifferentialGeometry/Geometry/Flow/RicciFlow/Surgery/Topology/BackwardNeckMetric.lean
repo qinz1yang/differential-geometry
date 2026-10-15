@@ -121,15 +121,20 @@ theorem TerminalLimitMetric.neckMetric_timeJets
     have hlo := div_le_div_of_nonneg_right hu.1 N.scale_pos.le
     simp only [neg_div, one_div] at hlo
     have hhi := div_nonpos_of_nonpos_of_nonneg hu.2 N.scale_pos.le
-    constructor <;> dsimp [parabolicTime] <;> linarith
+    constructor
+    · change a ≤ s + u / N.scale
+      linarith only [hleft, hlo]
+    · change s + u / N.scale ≤ s
+      exact add_le_of_nonpos_right hhi
   have hE : ∀ b u, u ∈ Icc (-1 : ℝ) 0 → HasDerivWithinAt (E b) (E (b + 1) u)
       (Icc (-1 : ℝ) 0) u := by
     intro b u hu
     let basis := Module.finBasis ℝ (TangentSpace NeckCylinderModel z)
     apply tensor0S_hasDerivWithinAt_of_components basis
     intro slots
-    let w := fun j => basis (slots j)
-    let pushed := fun j => mfderiv NeckCylinderModel ThreeModel N.chart z (w j)
+    let w : Fin 2 → TangentSpace NeckCylinderModel z := fun j => basis (slots j)
+    let pushed : Fin 2 → TangentSpace ThreeModel (N.chart z) :=
+      fun j => mfderiv NeckCylinderModel ThreeModel N.chart z (w j)
     have hA := Perelman.CanonicalNeighborhood.FiniteHorn.hasDerivWithinAt_rescaled_time_tower
       (fun b t => B b t (N.chart z) pushed) s N.scale htime
       (fun b t ht => (tensor0SEvalCLM (I := ThreeModel) pushed).hasFDerivAt.comp_hasDerivWithinAt
@@ -151,7 +156,8 @@ theorem TerminalLimitMetric.neckMetric_timeJets
         ⟨min t 0, (min_le_right t 0).trans_lt zero_lt_one⟩).restrictOpen (neckBuffer δ)) z)
       (E 0) (Icc (-1 : ℝ) 0) := by
     intro u hu
-    ext w
+    apply ContinuousMultilinearMap.ext
+    intro w
     change (L.neckMetric N u).inner z (w 0) (w 1) - _ = _
     rw [L.neckMetric_inner]
     change N.scale * (L.extendedMetric (s + u / N.scale)).inner (N.chart z)

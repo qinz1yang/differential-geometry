@@ -423,24 +423,31 @@ theorem exists_subseq_htraced_extendAt_late_P6LT
     ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∀ T : ℝ, 0 < T → DepthExtendable Hs ts ys R σ T := by
   have hR : ∀ n, 0 < R n := fun n => by
     rw [hRn n]
-    exact (lt_of_lt_of_le (by positivity) (hqcan n)).trans (hqR n)
+    exact ((add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one).trans_le
+      (hqcan n)).trans (hqR n)
   have hRlim : Tendsto R atTop atTop := by
     refine tendsto_atTop_mono (fun n => ?_) tendsto_natCast_atTop_atTop
     rw [hRn n]
-    linarith [hqcan n, hqR n]
+    exact (show (n : ℝ) ≤ (n : ℝ) + 1 from le_add_of_nonneg_right zero_le_one).trans
+      ((hqcan n).trans (hqR n).le)
   have hqcan2 : ∀ n, 2 * qcan n ≤ 2 * R n := fun n => by
     rw [hRn n]
-    linarith [hqR n]
-  exact exists_subseq_forall_depthExtendable_P6L Hs ts ys R hR hRlim
-    (hsurvive_of_extendAt_late_P6LT hphi recordsF ha₀ hHI hend hGi hcan hδF hqcan hpar hscale hθcap
-      hpinch hslab hat hts hderG hqR hnot hT₀ hRt Hs ts ys R hHs hts' hys hRn)
-    (hanchor0_of_extendAt_P6D2 hend hGi hat hts hanchor0 Hs ts ys R hHs hts' hys hRn)
-    (hextend_of_extendAt_late_P6LT hphi recordsF ha₀ hHI hend hGi hcan hδF hqcan hpar hscale hθcap
-      hpinch hslab hat hts hderG hqR hnot hT₀ hRt Hs ts ys R hHs hts' hys hRn)
-    hr₀ hw hseed hκ ρnc hradii hkappa hphi
-    (hpinch_of_extendAt_P6D2 hend hGi hat hts hpinch Hs ts ys R hHs hts')
+    exact mul_le_mul_of_nonneg_left (hqR n).le (by norm_num : (0 : ℝ) ≤ 2)
+  refine exists_subseq_forall_depthExtendable_P6L Hs ts ys R hR hRlim (Cst := Ctime) ?_ ?_ ?_
+    hr₀ hw hseed hκ ρnc hradii hkappa hphi ?_
     hε hεX hεN hqs hwit (Ctime := 2 * Ctime) (Cq := 2) (qcan := fun n => 2 * qcan n) hqcan2
-    (hderiv_of_extendAt_P6D2 hend hGi hat hts hqcan hslab hderG Hs ts ys R hHs hts') hbcad
+    ?_ hbcad
+  · exact hsurvive_of_extendAt_late_P6LT (Ctime := Ctime) (D := D) (θcap := θcap) (qcan := qcan)
+      (s := s) (t := t) (T₀ := T₀) (p := p) (δb := δb) (records := records) (G := G) (y := y)
+      hphi recordsF ha₀ hHI hend hGi hcan hδF hqcan hpar hscale hθcap
+      hpinch hslab hat hts hderG hqR hnot hT₀ hRt Hs ts ys R hHs hts' hys hRn
+  · exact hanchor0_of_extendAt_P6D2 hend hGi hat hts hanchor0 Hs ts ys R hHs hts' hys hRn
+  · exact hextend_of_extendAt_late_P6LT (Ctime := Ctime) (D := D) (θcap := θcap) (qcan := qcan)
+      (s := s) (t := t) (T₀ := T₀) (p := p) (δb := δb) (records := records) (G := G) (y := y)
+      hphi recordsF ha₀ hHI hend hGi hcan hδF hqcan hpar hscale hθcap
+      hpinch hslab hat hts hderG hqR hnot hT₀ hRt Hs ts ys R hHs hts' hys hRn
+  · exact hpinch_of_extendAt_P6D2 hend hGi hat hts hpinch Hs ts ys R hHs hts'
+  · exact hderiv_of_extendAt_P6D2 hend hGi hat hts hqcan hslab hderG Hs ts ys R hHs hts'
 
 end ObservedHistory
 

@@ -97,7 +97,6 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_final_slab_window
   have hL1 := RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_final_slab_window
     H time A hinit hs Ctime Cgrad q hq hderiv hfinal hgradient x hQ hqQ θ₀ hθ₀ hwindow
     ⟨R, hR, hB⟩ Phi hPhi hpinch hpinchFinal κ σ₀ σ hκ hσ₀ hσQ htested
-  dsimp only at hL1
   obtain ⟨rho, hrho, ind, hind, z, f, hf, r, hr, hrlim, Pl, F₀, M, _, hcan, hradial, hcompact,
       hcapture, hmetric, hfinite, hdist, hescape⟩ := hL1
   let F := PointedRiemannianConvergenceMaps.liftTargetOpen

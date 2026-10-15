@@ -294,21 +294,22 @@ theorem exists_mem_pantsGroup_smul_eq_of_coreFold_eq {F : ℂ → ℂ}
       mul_mem (mul_mem (inv_mem hw') (wallReflection_mem_triangleGroup i)) hw, ?_, ?_⟩
     · refine Units.val_eq_one.mp ?_
       rw [map_mul, map_mul, map_inv, Units.val_mul, Units.val_mul, Units.val_inv_eq_inv_val,
-        val_det_wallReflection, hd]
-      have := val_det_ne_zero (foldChoice z')
-      field_simp
+        val_det_wallReflection, hd, mul_neg_one, neg_mul_neg,
+        inv_mul_cancel₀ (val_det_ne_zero _)]
     · rw [mul_smul, mul_smul, wallReflection_smul_of_mem_wall hiw, heq, inv_smul_smul]
   rcases val_det_eq_one_or_of_mem_triangleGroup hw with hd | hd <;>
     rcases val_det_eq_one_or_of_mem_triangleGroup hw' with hd' | hd'
-  · rw [foldSign_of_det_pos (by rw [hd]; norm_num), foldSign_of_det_pos (by rw [hd']; norm_num)]
+  · rw [foldSign_of_det_pos (by rw [hd]; exact zero_lt_one),
+      foldSign_of_det_pos (by rw [hd']; exact zero_lt_one)]
       at h
     exact hdirect (hinj hζ hζ' h) (by rw [hd, hd'])
-  · rw [foldSign_of_det_pos (by rw [hd]; norm_num), foldSign_of_det_neg (by rw [hd']; norm_num)]
+  · rw [foldSign_of_det_pos (by rw [hd]; exact zero_lt_one),
+      foldSign_of_det_neg (by rw [hd']; exact neg_lt_zero.mpr zero_lt_one)]
       at h
     have hz0 : (F ((foldChoice z' • z' : ℍ) : ℂ)).im = 0 := by
-      have := congrArg Complex.im h
-      rw [Complex.conj_im] at this
-      linarith
+      have hIm := congrArg Complex.im h
+      rw [Complex.conj_im] at hIm
+      exact le_antisymm (neg_nonneg.mp (hIm ▸ hi)) hi'
     have hreal : conj (F ((foldChoice z' • z' : ℍ) : ℂ)) = F ((foldChoice z' • z' : ℍ) : ℂ) :=
       Complex.conj_eq_iff_im.2 hz0
     rw [hreal] at h
@@ -317,20 +318,22 @@ theorem exists_mem_pantsGroup_smul_eq_of_coreFold_eq {F : ℂ → ℂ}
       have := congrArg Complex.im h
       rw [hz0] at this
       exact this)
-    exact hwl heq i hiw (by linarith)
-  · rw [foldSign_of_det_neg (by rw [hd]; norm_num), foldSign_of_det_pos (by rw [hd']; norm_num)]
+    exact hwl heq i hiw (by rw [hd, hd', neg_neg])
+  · rw [foldSign_of_det_neg (by rw [hd]; exact neg_lt_zero.mpr zero_lt_one),
+      foldSign_of_det_pos (by rw [hd']; exact zero_lt_one)]
       at h
     have hz0 : (F ((foldChoice z • z : ℍ) : ℂ)).im = 0 := by
-      have := congrArg Complex.im h
-      rw [Complex.conj_im] at this
-      linarith
+      have hIm := congrArg Complex.im h
+      rw [Complex.conj_im] at hIm
+      exact le_antisymm (neg_nonneg.mp (hIm.symm ▸ hi')) hi
     have hreal : conj (F ((foldChoice z • z : ℍ) : ℂ)) = F ((foldChoice z • z : ℍ) : ℂ) :=
       Complex.conj_eq_iff_im.2 hz0
     rw [hreal] at h
     have heq := hinj hζ hζ' h
     obtain ⟨i, hiw⟩ := hwim _ hζ hz0
-    exact hwl heq i hiw (by linarith)
-  · rw [foldSign_of_det_neg (by rw [hd]; norm_num), foldSign_of_det_neg (by rw [hd']; norm_num)]
+    exact hwl heq i hiw (by rw [hd, hd'])
+  · rw [foldSign_of_det_neg (by rw [hd]; exact neg_lt_zero.mpr zero_lt_one),
+      foldSign_of_det_neg (by rw [hd']; exact neg_lt_zero.mpr zero_lt_one)]
       at h
     exact hdirect (hinj hζ hζ' ((starRingEnd ℂ).injective h)) (by rw [hd, hd'])
 

@@ -46,29 +46,25 @@ theorem boundedAtDistance_of_parabolicCurvatureBounds {eps kappa sigma : ℝ} {P
   obtain ⟨start, curvature, radius, hstart, hK, hR, hcarrier, hregular, hball, hcurv, hcover⟩ :=
     h.exists_window rho hrho
   refine ⟨(Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (curvature ^ 2), fun i y hy => ?_⟩
-  have hzero : curvCovDeriv (I := I3) (M := (X.term i).M) ((X.term i).S.base.metric 0) 0 =
-      metricRm04 (I := I3) (M := (X.term i).M) ((X.term i).S.base.metric 0) := rfl
   have hrm : Tensor0SBundle.normSq0S (I := I3) ((X.term i).S.base.metric 0) y 4
       (metricRm04At (I := I3) ((X.term i).S.base.metric 0) y) ≤ curvature ^ 2 := by
     have hpos : 0 < Real.sqrt curvature := Real.sqrt_pos.mpr hK
     have hle : radius / (2 * Real.sqrt curvature) ≤ radius / Real.sqrt curvature :=
-      div_le_div_of_nonneg_left hR.le hpos (by linarith)
+      div_le_div_of_nonneg_left hR.le hpos (by linarith only [hpos])
     have hcover' : riemannianEDistOf (I := I3) ((X.term i).S.base.metric start)
         (X.term i).basepoint y ≤ ENNReal.ofReal (radius / Real.sqrt curvature) :=
       (hcover i y hy).trans (ENNReal.ofReal_le_ofReal hle)
     have hz := hcurv i 0 ⟨hstart.le, le_rfl⟩ y hcover'
-    rwa [curvDerivNormSq, hzero, metricRm04_apply] at hz
-  have hdim : Module.finrank ℝ (TangentSpace I3 y) = Module.finrank ℝ ThreeSpace := rfl
+    exact hz
   have hscalar := DifferentialGeometry.Geometry.Curvature.scalar_abs_le_rm
     (I := I3) (M := (X.term i).M) ((X.term i).S.base.metric 0) y
-  rw [hdim] at hscalar
   calc metricScalarAt (I := I3) ((X.term i).S.base.metric 0) y
       ≤ |metricScalarAt (I := I3) ((X.term i).S.base.metric 0) y| := le_abs_self _
     _ ≤ (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 *
           Real.sqrt (Tensor0SBundle.normSq0S (I := I3) ((X.term i).S.base.metric 0) y 4
             (metricRm04At (I := I3) ((X.term i).S.base.metric 0) y)) := hscalar
     _ ≤ (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (curvature ^ 2) :=
-        mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hrm) (by positivity)
+        mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hrm) (sq_nonneg _)
 
 theorem terminalDerivativeBounds_of_parabolicCurvatureBounds {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (h : ParabolicCurvatureBoundsAtBase X) :

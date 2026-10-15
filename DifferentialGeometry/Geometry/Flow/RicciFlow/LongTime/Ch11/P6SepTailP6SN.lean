@@ -207,13 +207,12 @@ theorem false_of_selection_eventSlab_late_closed_residual_cond_ev_P6SN :
     pT seedTrace L hL Cg hCg hgood hwin κ Aκ hκ r ρV hρV hroom htime hsmallS hclock hsepWK
     hdistW hsepK hr A hA hAκ R0 hR0 hR0R hLdef hdiv hball hκR hclosG hsel
   obtain ⟨N, hN⟩ := Filter.eventually_atTop.1 (hcws.and hsepK)
-  subst hKh
   have hψ : Tendsto (fun m : ℕ => m + N) atTop atTop := tendsto_add_atTop_nat N
-  have hle : ∀ m : ℕ, (m : ℝ) + 1 ≤ ((m + N : ℕ) : ℝ) + 1 := fun m => by
-    push_cast
-    linarith [(Nat.cast_nonneg N : (0 : ℝ) ≤ N)]
+  have hle : ∀ m : ℕ, (m : ℝ) + 1 ≤ ((m + N : ℕ) : ℝ) + 1 := fun m =>
+    _root_.add_le_add (Nat.cast_le.mpr (Nat.le_add_right m N) :
+      (m : ℝ) ≤ ((m + N : ℕ) : ℝ)) (le_refl (1 : ℝ))
   have hinv : ∀ m : ℕ, 1 / (((m + N : ℕ) : ℝ) + 1) ≤ 1 / ((m : ℝ) + 1) := fun m =>
-    one_div_le_one_div_of_le (by positivity) (hle m)
+    one_div_le_one_div_of_le (add_pos_of_nonneg_of_pos (Nat.cast_nonneg m) zero_lt_one) (hle m)
   exact @hB' C1' C2' Ctime' hC1 hC2 hCt Ctime phi hphi
     (fun m => K (m + N)) (fun m => j (m + N)) (fun m => t (m + N))
     (fun m => hjt (m + N)) (fun m => htj (m + N))
@@ -225,21 +224,22 @@ theorem false_of_selection_eventSlab_late_closed_residual_cond_ev_P6SN :
     (fun m => (hle m).trans (hrad (m + N)))
     (fun m => (Nat.add_le_add_right (Nat.le_add_right m N) 2).trans (hord (m + N)))
     (fun m i hi b => le_trans (mul_le_mul (hle m) (max_le_max (hle m) le_rfl)
-      (le_trans (by positivity) (le_max_left _ _)) (by positivity)) (hscaleK (m + N) i hi b))
+      (le_trans (add_nonneg (Nat.cast_nonneg m) zero_le_one) (le_max_left _ _))
+      (add_nonneg (Nat.cast_nonneg (m + N)) zero_le_one)) (hscaleK (m + N) i hi b))
     (fun m => hpinchK0 (m + N)) (fun m => hslabK (m + N))
     (fun m => lt_of_le_of_lt (max_le_max (hle m) le_rfl) (hqR (m + N)))
     η
     (fun m i hi hl z A' b x hx hxn hage =>
       (hN (m + N) (Nat.le_add_left N m)).1 i hi hl z A' b x hx
-        (hxn.trans_le (by linarith [hle m]))
+        (hxn.trans_le (_root_.add_le_add (hle m) (le_refl (1 : ℝ))))
         (hage.trans (mul_le_mul_of_nonneg_right
-          (by
-            have h2 : (1 : ℝ) / (((m + N : ℕ) : ℝ) + 2) ≤ 1 / ((m : ℝ) + 2) :=
-              one_div_le_one_div_of_le (by positivity)
-                (by push_cast; linarith [(Nat.cast_nonneg N : (0 : ℝ) ≤ N)])
-            linarith)
+          (sub_le_sub_left (one_div_le_one_div_of_le
+            (add_pos_of_nonneg_of_pos (Nat.cast_nonneg m) zero_lt_two)
+            (_root_.add_le_add (Nat.cast_le.mpr (Nat.le_add_right m N) :
+              (m : ℝ) ≤ ((m + N : ℕ) : ℝ)) (le_refl (2 : ℝ)))) 1)
           (inv_nonneg.2 ((recordsK (m + N) i hi).static b).neck.scale_pos.le))))
-    (fun m => (K (m + N)).toHistory) rfl (fun m => σ (m + N)) (fun m => y (m + N))
+    (fun m => Kh (m + N)) (funext fun m => congrFun hKh (m + N))
+    (fun m => σ (m + N)) (fun m => y (m + N))
     (fun m => R (m + N)) (fun m => hσ (m + N)) (fun m => hyG (m + N)) (fun m => hRn (m + N))
     (fun m => hRpos (m + N)) (d.comp (fun m => m + N) hψ)
     (fun B => hψ.eventually (hT₀ B)) (fun m => Tn (m + N)) (fun m => aSeed (m + N))

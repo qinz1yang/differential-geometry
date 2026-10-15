@@ -143,9 +143,12 @@ theorem SpatialCanonicalWitness.capTubeHasNeckChart.mono_eps {eps eps' C1 C2 alp
     rw [halt] at heq
     change SpatialCanonicalAlternative.cap (data.monoEps heps hsmall) deep =
       SpatialCanonicalAlternative.cap cap depth at heq
-    cases heq
+    have hcap : data.monoEps heps hsmall = cap :=
+      SpatialCanonicalAlternative.cap.inj heq
+    subst cap
     obtain ⟨v, nk, hnk⟩ := h data deep halt
-    exact ⟨v, nk.mono halpha halpha', hnk⟩
+    refine ⟨v, nk.mono halpha halpha', ?_⟩
+    exact hnk
   | positive whole data sec =>
     rw [halt] at heq
     cases heq

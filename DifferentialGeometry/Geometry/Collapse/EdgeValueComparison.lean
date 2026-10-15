@@ -116,8 +116,8 @@ theorem eventually_edgeValueComparison
         ((Φ x).fst, Δ * edgeSublevelProfile (G x / Δ)).2| ≤ Δ / 100
  := by
   have hh0 : 0 ≤ h := (by positivity : 0 ≤ 20 * Real.sqrt τ).trans hh.le
-  have hsmall : μ + 2 * τ + h ≤ 1 := by linarith
-  have hmuSmall : μ < 1 / 1000 := by linarith
+  have hsmall : μ + 2 * τ + h ≤ 1 := by linarith only [hbudget, hμ, hl]
+  have hmuSmall : μ < 1 / 1000 := by linarith only [hbudget, hτ, hh0, hl]
   have hheightTail := eventually_abs_height_sub_axisDist_le j q hdist Φ hΦq hΔ hτ hτ1
     Q hQp hQdist hheight hcoord h hh
   have hp20 : q ∈ ball q (20 * Δ) := mem_ball_self (by positivity)
@@ -131,27 +131,32 @@ theorem eventually_edgeValueComparison
     simp only [WithLp.toLp_fst, WithLp.toLp_snd, Real.dist_eq, sub_zero, sq_abs]
   have hxp : dist (x : N) q ≤ 15 * Δ := by
     have hfst := abs_le.mp hxΩ.1
-    have hs1 : (Φ x).fst ^ 2 ≤ (6 * Δ) ^ 2 := by nlinarith
-    have hs2 : dist (Φ x).snd z₀ ^ 2 ≤ (9 * Δ) ^ 2 := by nlinarith [hxΩ.2]
-    nlinarith [show 0 ≤ dist (x : N) q from dist_nonneg]
-  have hx20 : (x : N) ∈ ball q (20 * Δ) := by change dist (x : N) q < 20 * Δ; linarith
+    have hs1 : (Φ x).fst ^ 2 ≤ (6 * Δ) ^ 2 := by
+      nlinarith only [hfst.1, hfst.2, hΔ]
+    have hs2 : dist (Φ x).snd z₀ ^ 2 ≤ (9 * Δ) ^ 2 := by
+      nlinarith only [hr0, hxΩ.2, hΔ]
+    nlinarith only [hsq, hs1, hs2, hΔ,
+      show 0 ≤ dist (x : N) q from dist_nonneg]
+  have hx20 : (x : N) ∈ ball q (20 * Δ) := by
+    change dist (x : N) q < 20 * Δ
+    linarith only [hxp, hΔ]
   have hx100 : (x : N) ∈ ball q (100 * Δ) := by
     change dist (x : N) q < 100 * Δ
-    linarith
+    linarith only [hxp, hΔ]
   have hj20 : j i x ∈ ball (j i q) (20 * Δ) := by
     have hd := (abs_lt.mp (hdi x hx20 q hp20)).2
     change dist (j i x) (j i q) < 20 * Δ
-    linarith
+    linarith only [hd, hxp, hΔ]
   have hj70 : j i x ∈ ball (j i q) (70 * Δ) := by
     change dist (j i x) (j i q) < 70 * Δ
     have hj := hj20
     change dist (j i x) (j i q) < 20 * Δ at hj
-    linarith
+    linarith only [hj, hΔ]
   have hj100 : j i x ∈ ball (j i q) (100 * Δ) := by
     change dist (j i x) (j i q) < 100 * Δ
     have hj := hj20
     change dist (j i x) (j i q) < 20 * Δ at hj
-    linarith
+    linarith only [hj, hΔ]
   have hdb := coarseBorder_abs_infDist_sub_height_le hΔ hτ1 (hQp i) (hQdist i)
     (hheight i) (hpA i) (hborder i) (hbordercover i) hj70
   have hbr := hhi x hx100
@@ -160,17 +165,18 @@ theorem eventually_edgeValueComparison
     rw [Real.dist_eq, hρp i] at hrho
     have hmul := mul_le_mul_of_nonneg_left (le_of_lt hj20) (NNReal.coe_nonneg Λ)
     have htwenty : (Λ : ℝ) * (20 * Δ) ≤ l := by
-      nlinarith [NNReal.coe_nonneg Λ]
+      nlinarith only [hΛ, hΔ, NNReal.coe_nonneg Λ]
     exact hrho.trans (hmul.trans htwenty)
   have hη := abs_edgeValueQuotient_sub_model_le hΔ hl hlhalf hsmall hr0 hxΩ.2
     (hF i (j i x)).le hdb hbr (hG x).le hρx
   have hηstrict : |F i (j i x) / ρ i (j i x) - G x| < Δ / 1000 := by
     have hb := mul_lt_mul_of_pos_right hbudget hΔ
-    linarith
+    linarith only [hη, hb]
   have hprofile := abs_edgeValueProfile_sub_le (η := F i (j i x) / ρ i (j i x))
     (G := G x) hΔ
   have hHstrict : |Δ * edgeSublevelProfile ((F i (j i x) / ρ i (j i x)) / Δ) -
-      Δ * edgeSublevelProfile (G x / Δ)| < Δ / 100 := by linarith
+      Δ * edgeSublevelProfile (G x / Δ)| < Δ / 100 := by
+    linarith only [hprofile, hηstrict, hΔ]
   have haxis : |(Q i (j i x)).fst - (Φ x).fst| < Δ / 1000 := by
     have hc := hci x (ball_subset_closedBall hx100)
     rwa [Real.dist_eq, abs_sub_comm] at hc
@@ -180,12 +186,13 @@ theorem eventually_edgeValueComparison
     have hs := hf i (j i x) hj100
     have hm := mul_lt_mul_of_pos_right hmuSmall hΔ
     rw [sub_add_sub_cancel] at ht
-    linarith
+    linarith only [ht, hs, haxis, hm, hΔ]
   have hdistA : infDist (j i x) (A i) < 41 * Δ / 4 := by
     have hdb' := (abs_le.mp hdb).2
     have hbr' := (abs_le.mp hbr).2
     have hb := mul_lt_mul_of_pos_right hbudget hΔ
-    nlinarith [hxΩ.2, mul_nonneg hμ hΔ.le, mul_nonneg hl hΔ.le]
+    nlinarith only [hdb', hbr', hb, hxΩ.2, hΔ,
+      mul_nonneg hμ hΔ.le, mul_nonneg hl hΔ.le]
   exact ⟨hj20, hdistA, hηstrict, hHstrict, hfvalue, hHstrict.le⟩
 
 end DifferentialGeometry.Geometry.Collapse

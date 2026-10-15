@@ -199,7 +199,8 @@ theorem WindowedModelWitness.exists_composed_original_arm_rays
   have hrealizes (y z : L.M) :
       riemannianEDistOf (L.S.base.metric 0) y z = ENNReal.ofReal (dist y z) := P.realizes y z
   have hdist (y z : L.M) : metricDistance (L.S.base.metric 0) y z = dist y z := by
-    rw [metricDistance, hrealizes, ENNReal.toReal_ofReal dist_nonneg]
+    exact (congrArg ENNReal.toReal (hrealizes y z)).trans
+      (ENNReal.toReal_ofReal dist_nonneg)
   let Psi : ∀ i, PartialDiffeomorph I3 I3 L.M (M (phi i)) ∞ := fun i => partialDiffeomorphTransMixed
     (F.partialDiffeomorph i) (W (phi i)).embedding
   let Q := fun i => (S (phi i)).scalar (t (phi i)) (x (phi i))
@@ -238,23 +239,26 @@ theorem WindowedModelWitness.exists_composed_original_arm_rays
     rw [edistOf_rescaledMetric_zero, (arms i j).edistOf_eq hr hs,
       ENNReal.toReal_mul, ENNReal.toReal_ofReal (hq i).le, ENNReal.toReal_ofReal (abs_nonneg _),
       ← sub_div, abs_div, abs_of_pos (hq i), mul_div_cancel₀ _ (hq i).ne']
+  have hsub (j k : Fin 2) (r s : ℝ≥0) :
+      Tendsto (fun i => metricDistance (L.S.base.metric 0) (f i (j, r)) (f i (k, s)) -
+        metricDistance (g i) ((arms i j).point ((r : ℝ) / Real.sqrt (Q i)))
+          ((arms i k).point ((s : ℝ) / Real.sqrt (Q i)))) atTop (𝓝 0) :=
+    WindowedModelWitness.tendsto_composed_inverse_arm_distance_sub
+      hS W hdelta hreg L hcomplete hphi F hcmp (fun i => arms i j) (fun i => arms i k)
+      (hlength j) (hlength k) r.coe_nonneg s.coe_nonneg
   have hpairs : ∀ j : Fin 2, ∀ r s : ℝ≥0,
       Tendsto (fun i => dist (f i (j, r)) (f i (j, s))) atTop (𝓝 (dist r s)) := by
     intro j r s
-    have he := WindowedModelWitness.tendsto_composed_inverse_arm_distance_sub
-      hS W hdelta hreg L hcomplete hphi F hcmp (fun i => arms i j) (fun i => arms i j)
-      (hlength j) (hlength j) r.coe_nonneg s.coe_nonneg
+    have he := hsub j j r s
     have hs : Tendsto (fun i => metricDistance (g i)
         ((arms i j).point ((r : ℝ) / Real.sqrt (Q i)))
         ((arms i j).point ((s : ℝ) / Real.sqrt (Q i)))) atTop (𝓝 (dist r s)) := by
       apply tendsto_const_nhds.congr'
       filter_upwards [hpair j r s] with i hi
       simpa only [NNReal.dist_eq] using hi.symm
-    change Tendsto (fun i => metricDistance (L.S.base.metric 0) (f i (j, r)) (f i (j, s)) -
-      metricDistance (g i) ((arms i j).point ((r : ℝ) / Real.sqrt (Q i)))
-        ((arms i j).point ((s : ℝ) / Real.sqrt (Q i)))) atTop (𝓝 0) at he
-    have hh := he.add hs
-    simpa only [sub_add_cancel, zero_add, hdist] using hh
+    have hh := (he.add hs).congr' (Eventually.of_forall fun i =>
+      (sub_add_cancel _ _).trans (hdist (f i (j, r)) (f i (j, s))))
+    simpa only [zero_add] using hh
   have hangle' : ∀ r : ℝ≥0, 0 < r → ∀ᶠ i in atTop,
       theta / 2 ≤ comparisonAngle r r (dist (f i (0, r)) (f i (1, r))) := by
     intro r hr
@@ -272,22 +276,18 @@ theorem WindowedModelWitness.exists_composed_original_arm_rays
         ((arms i 1).point ((r : ℝ) / Real.sqrt (Q i)))
       rw [riemannianEDistOf_comm (g i)
         ((arms i 0).point ((r : ℝ) / Real.sqrt (Q i))) (x (phi i))] at htri
-      have hfin (j : Fin 2) : riemannianEDistOf (g i) (x (phi i))
-          ((arms i j).point ((r : ℝ) / Real.sqrt (Q i))) ≠ ⊤ := by
-        have hh : metricDistance (g i) (x (phi i))
-            ((arms i j).point ((r : ℝ) / Real.sqrt (Q i))) = r := by
-          fin_cases j <;> assumption
-        intro ht
-        simp only [metricDistance, ht, ENNReal.toReal_top] at hh
-        exact (ne_of_gt (show (0 : ℝ) < r from hr)) hh.symm
-      have ht := ENNReal.toReal_mono (ENNReal.add_ne_top.mpr ⟨hfin 0, hfin 1⟩) htri
-      rw [ENNReal.toReal_add (hfin 0) (hfin 1)] at ht
+      have hfinite {d : ℝ≥0∞} (hd : d.toReal = (r : ℝ)) : d ≠ ⊤ := by
+        intro htop
+        exact (ne_of_gt (show (0 : ℝ) < r from hr))
+          (hd.symm.trans ((congrArg ENNReal.toReal htop).trans ENNReal.toReal_top))
+      have hfin0 := hfinite h0
+      have hfin1 := hfinite h1
+      have ht := ENNReal.toReal_mono (ENNReal.add_ne_top.mpr ⟨hfin0, hfin1⟩) htri
+      rw [ENNReal.toReal_add hfin0 hfin1] at ht
       change _ ≤ metricDistance (g i) _ _ + metricDistance (g i) _ _ at ht
       rw [h0, h1] at ht
       simpa only [two_mul, metricDistance] using ht
-    have he := WindowedModelWitness.tendsto_composed_inverse_arm_distance_sub
-      hS W hdelta hreg L hcomplete hphi F hcmp (fun i => arms i 0) (fun i => arms i 1)
-      (hlength 0) (hlength 1) r.coe_nonneg r.coe_nonneg
+    have he := hsub 0 1 r r
     have ht := eventually_comparisonAngle_half_lt_of_sub_tendsto_zero hr htheta hb
       (Eventually.of_forall fun _ => ENNReal.toReal_nonneg) he (hangle r hr)
     filter_upwards [ht] with i hi
@@ -299,7 +299,7 @@ theorem WindowedModelWitness.exists_composed_original_arm_rays
       hzero hpairs hangle'
   refine ⟨rays, hcluster, hbase, ?_, ?_⟩
   · intro j r s
-    rw [hdist, (hiso j).dist_eq, NNReal.dist_eq]
+    exact (hdist _ _).trans (((hiso j).dist_eq r s).trans (NNReal.dist_eq r s))
   · simpa only [hdist] using hang
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

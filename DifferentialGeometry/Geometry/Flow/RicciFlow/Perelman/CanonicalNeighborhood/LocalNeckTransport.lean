@@ -53,7 +53,9 @@ theorem StrongNeck.exists_transport_of_local_comparisons
   let W : TopologicalSpace.Opens Cylinder :=
     ⟨Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹, isOpen_univ.prod isOpen_Ioo⟩
   let K : Set Cylinder := Set.univ ×ˢ Set.Icc (-(2 * alpha)⁻¹) (2 * alpha)⁻¹
-  have hrad : (2 * alpha)⁻¹ < alpha⁻¹ := inv_strictAnti₀ ha (by linarith)
+  have hdouble : alpha < 2 * alpha := by
+    simpa only [two_mul] using lt_add_of_pos_right alpha ha
+  have hrad : (2 * alpha)⁻¹ < alpha⁻¹ := inv_strictAnti₀ ha hdouble
   have hKU : K ⊆ U := by
     intro y hy
     exact ⟨hy.1, lt_of_lt_of_le (neg_lt_neg hrad) hy.2.1,
@@ -76,7 +78,7 @@ theorem StrongNeck.exists_transport_of_local_comparisons
     neck_window_subset_of_le (neckModelTolerance_pos ha) (neckModelTolerance_le alpha)
   have hord : ⌈(2 * alpha)⁻¹⌉₊ ≤ ⌈(neckModelTolerance alpha)⁻¹⌉₊ :=
     Nat.ceil_mono (inv_anti₀ (neckModelTolerance_pos ha)
-      ((neckModelTolerance_le alpha).trans (by linarith)))
+      ((neckModelTolerance_le alpha).trans hdouble.le))
   obtain ⟨T⟩ := TransportedErrorTower.nonempty_of_partial_pullback cmp nk.cylinder.metric nk.map
     U W hU hWU houter chi hchi hsupp hchiW (nk.comparison.mono hsub hord le_rfl)
     horder heps (neckModelTolerance_pos ha) (neckModelTolerance_le_smallness alpha) hdiff

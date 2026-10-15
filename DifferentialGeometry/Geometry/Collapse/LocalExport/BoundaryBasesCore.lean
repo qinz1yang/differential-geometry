@@ -58,15 +58,18 @@ include C in
 theorem rank_eq_src_BBP (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hσ : σc ≤ 1 / 4)
     (hb : b ≤ 1 / (1000 * Δ)) (st : Fin 3) {p : W.Carrier} (hp : p ∈ C.baseSource_BBP st) :
     C.toChain.stageRank_BIFc st p = gafStageDim st := by
-  obtain ⟨-, hΔ, -⟩ := C.std
+  have hΔ : 0 < Δ := C.std.2.1
+  have hratio : (401 / 100 : ℝ) < 6 := by norm_num
   fin_cases st
   · obtain ⟨j, q, rfl, hd, hη⟩ := C.circle_source_loc_BBP hp
-    exact C.stage_rank_eq_circle_BBP hβ2 hγ j hd (by linarith only [hη])
+    exact C.stage_rank_eq_circle_BBP hβ2 hγ j hd (hη.trans hratio)
   · obtain ⟨j, q, rfl, hd, hη, ht⟩ := C.edge_source_loc_BBP hp
-    exact C.stage_rank_eq_edge_BBP hσ hb j hd (by linarith only [hη, hΔ])
-      (by linarith only [ht, hΔ])
+    exact C.stage_rank_eq_edge_BBP hσ hb j hd
+      (hη.trans (mul_lt_mul_of_pos_right hratio hΔ))
+      (ht.trans (mul_lt_mul_of_pos_right hratio hΔ))
   · obtain ⟨j, q, rfl, hd, hη⟩ := C.slim_source_loc_BBP hp
-    exact C.stage_rank_eq_slim_BBP j hd (by linarith only [hη, hΔ])
+    exact C.stage_rank_eq_slim_BBP j hd
+      (hη.trans (mul_lt_mul_of_pos_right hratio (mul_pos (by norm_num) hΔ)))
 
 include C in
 /-- **The BASES core** of the boundary chain (G11, without the later-embedding clause): sources

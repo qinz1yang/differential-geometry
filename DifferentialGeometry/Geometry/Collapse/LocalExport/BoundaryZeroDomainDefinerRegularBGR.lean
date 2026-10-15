@@ -57,6 +57,23 @@ theorem mfderiv_eventually_mul_ne_zero_BGR {M : Type*} [TopologicalSpace M] [Cha
   rw [hev.mfderiv_eq, mfderiv_mul_of_eq_zero_ZSP35 hr ha h0]
   exact smul_ne_zero hapos hreg
 
+private theorem mfderiv_eventually_ratio_mul_ne_zero_BGR {M : Type*}
+    [TopologicalSpace M] [ChartedSpace E3 M] {F u v : M → ℝ} {y : M} {q R : ℝ}
+    (hev : F =ᶠ[𝓝 y] fun z => (u z / v z - q) * (R⁻¹ * v z))
+    (hv : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ v)
+    (hR : 0 < R) (hvpos : 0 < v y) (hface : u y = q * v y)
+    (hreg : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun z => u z / v z - q) y ≠ 0) :
+    mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) F y ≠ 0 := by
+  have hrd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun z => u z / v z - q) y := by
+    by_contra hn
+    exact hreg (mfderiv_zero_of_not_mdifferentiableAt hn)
+  have hbd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun z => R⁻¹ * v z) y :=
+    (contMDiffAt_const.mul (hv y)).mdifferentiableAt (by decide)
+  have hr0 : u y / v y - q = 0 := by
+    rw [hface, mul_div_assoc, div_self hvpos.ne', mul_one, sub_self]
+  exact mfderiv_eventually_mul_ne_zero_BGR hev hrd hbd hr0
+    (mul_pos (inv_pos.mpr hR) hvpos).ne' hreg
+
 namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
@@ -164,7 +181,7 @@ theorem mfderiv_zspDefiner_ne_zero_BGR (hεr : εr < 1 / 2) (k : S.ZeroIdx_BAUGC
   intro y hy
   have hR := (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
   have hδ := C.delta_zero_lt_E_BGR
-  have hZE := C.toChain.zeroBind_ZE_BGR (by linarith only [C.T_ge_one_BGR]) C.e_lt_E_BGR k
+  have hZE := C.toChain.zeroBind_ZE_BGR (lt_of_lt_of_le zero_lt_one C.T_ge_one_BGR) C.e_lt_E_BGR k
   have hrad := zsp02_original_radial_BGR S.family.toLocalPacketsOnB S.family.zero k
     C.toChain.zeroBindMap_BGR hδ hZE
   have hyη := abs_lt.mp ((hrad y hy.1).2.2
@@ -174,22 +191,12 @@ theorem mfderiv_zspDefiner_ne_zero_BGR (hεr : εr < 1 / 2) (k : S.ZeroIdx_BAUGC
   have h2 : (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial y < 41 / 100 :=
     by linarith only [hyη.2]
   have hvy := C.zeroMarker_pos_band_BGR k y h1 h2
-  obtain ⟨hud, hvd⟩ := C.contMDiff_zeroCoord_marker_E_BGR k
+  have hvd := (C.contMDiff_zeroCoord_marker_E_BGR k).2
   have hvpos : 0 < (C.toChain.zeroBindMap_BGR y (.inr (.inr (.inr (.inl k))))).snd :=
-    by linarith only [hvy, hR]
-  have hrd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun z =>
-      ((C.toChain.zeroBindMap_BGR z (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
-        (C.toChain.zeroBindMap_BGR z (.inr (.inr (.inr (.inl k))))).snd - 2 / 5) y :=
-    (((hud y).div₀ (hvd y) hvpos.ne').sub contMDiffAt_const).mdifferentiableAt (by decide)
-  have hbd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun z =>
-      ((S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ *
-        (C.toChain.zeroBindMap_BGR z (.inr (.inr (.inr (.inl k))))).snd) y :=
-    ((contMDiffAt_const.mul (hvd y))).mdifferentiableAt (by decide)
-  have hr0 : ((C.toChain.zeroBindMap_BGR y (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
-      (C.toChain.zeroBindMap_BGR y (.inr (.inr (.inr (.inl k))))).snd - 2 / 5 = 0 := by
-    rw [hy.2, mul_div_assoc, div_self hvpos.ne', mul_one, sub_self]
-  exact mfderiv_eventually_mul_ne_zero_BGR (C.zspDefiner_sub_eventually_BGR k y h1 h2) hrd hbd hr0
-    (mul_pos (inv_pos.mpr hR) hvpos).ne' (C.zeroRatio_regular_BGR hεr k y hy)
+    (mul_pos (by norm_num : (0 : ℝ) < 99 / 100) hR).trans hvy
+  exact mfderiv_eventually_ratio_mul_ne_zero_BGR
+    (C.zspDefiner_sub_eventually_BGR k y h1 h2) hvd hR hvpos hy.2
+    (C.zeroRatio_regular_BGR hεr k y hy)
 /-- **The linearized definer of `W` is regular at its zeros**: `{F = 0}` is the actual face
 `= val '' (ZSP02 face)` (G16), `F ∘ val = H_k − 2/5` on `W°` and the inclusion `val` is
 differentiable, so a vanishing `dF` at `val y` would kill `d(H_k − 2/5)(y)`. -/

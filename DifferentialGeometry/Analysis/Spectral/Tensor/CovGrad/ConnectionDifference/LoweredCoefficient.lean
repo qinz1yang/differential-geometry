@@ -292,30 +292,27 @@ private lemma flatTermCoeffCc_true_eq_cometricRaiseSlot0Field
   rw [hLHS, hRHS]
   have hum : unitModel (I := I) (M := M) g₀ 3 (-metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) x =
       Tensor0SSpace.toModel D := rfl
-  rw [show Tensor0SSpace.toModel D
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x u)
-          (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ k))) =
-        unitModel (I := I) (M := M) g₀ 3
-          (-metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) x
-          ![tangentSpaceModelContinuousLinearEquiv (I := I) x u,
-            tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ 0),
-            tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ 1)]
-        from by rw [hum]; congr 1; funext k; fin_cases k <;> rfl]
-  rw [show unitModel (I := I) (M := M) g₀ 3 (-metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) x =
-        - unitModel (I := I) (M := M) g₀ 3 (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) x from by
-      simp only [unitModel]
-      rw [SmoothCcTensor.toSection_neg, ContMDiffSection.coe_neg, Pi.neg_apply,
-        neg_apply, Tensor0SSpace.toModel_neg]]
+  have hneg : unitModel (I := I) (M := M) g₀ 3
+      (-metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) x =
+      -unitModel (I := I) (M := M) g₀ 3
+        (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) x := by
+    simp only [unitModel]
+    rw [SmoothCcTensor.toSection_neg, ContMDiffSection.coe_neg, Pi.neg_apply,
+      neg_apply, Tensor0SSpace.toModel_neg]
+  rw [← hum, hneg]
   change -g₀.inner x
       (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x u (YZ 0)) (YZ 1) =
-    -unitModel (I := I) (M := M) g₀ 3
+    -(unitModel (I := I) (M := M) g₀ 3
       (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) x
-      ![tangentSpaceModelContinuousLinearEquiv (I := I) x u,
-        tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ 0),
-        tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ 1)]
-  rw [connectionDifferenceLoweredCc_unitModel_apply]
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-    Matrix.cons_val_two, Matrix.tail_cons, ContinuousLinearEquiv.symm_apply_apply]
+      (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x u)
+        (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ k))))
+  simpa only [show (1 : Fin 3) = (0 : Fin 2).succ from rfl,
+    show (2 : Fin 3) = (1 : Fin 2).succ from rfl,
+    Fin.cons_zero, Fin.cons_succ, ContinuousLinearEquiv.symm_apply_apply] using
+    congrArg (fun a : ℝ => -a)
+      (connectionDifferenceLoweredCc_unitModel_apply (I := I) g₀ g₁ x
+        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x u)
+          (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ k)))).symm
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem riemannianFiberNormSq_iteratedCovGrad_flatTermCoefficient_eq_connectionDifference

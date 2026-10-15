@@ -107,10 +107,29 @@ theorem exists_poleEndpoint_strongNecks_or_quotient_models_of_not_round
           (∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData Psi i) ∧
           (∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric) := by
   obtain ⟨b, hb, hbmem, q, N, hsigma, P, phi, Phi, R, bf, hsrc, htgt, co,
-      hphi, hRP, hR, hconn, hcomplete, hsolution, hf, hscalar, hG, hflow, hcomparison, hback,
-      Psi, hPsi, C, hC, href⟩ :=
+      hlimit⟩ :=
     exists_poleEndpoint_cylindrical_flow_limit_of_not_round F hF hnotround p tau htau hescape
-  obtain ⟨f, hsol, hnormal, hmass, hmasslt, hnoncompact, hmodels, hcases⟩ := hf
+  have hphi := hlimit.1
+  have hRP := hlimit.2.1
+  have hR := hlimit.2.2.1
+  have hconn := hlimit.2.2.2.1
+  have hcomplete := hlimit.2.2.2.2.1
+  have hsolution := hlimit.2.2.2.2.2.1
+  have hf := hlimit.2.2.2.2.2.2.1
+  have hscalar := hlimit.2.2.2.2.2.2.2.1
+  have hG := hlimit.2.2.2.2.2.2.2.2.1
+  have hflow := hlimit.2.2.2.2.2.2.2.2.2.1
+  have hcomparison := hlimit.2.2.2.2.2.2.2.2.2.2.1
+  have hback := hlimit.2.2.2.2.2.2.2.2.2.2.2.1
+  obtain ⟨Psi, hPsi, C, hC, href⟩ := hlimit.2.2.2.2.2.2.2.2.2.2.2.2
+  obtain ⟨f, hpotential⟩ := hf
+  have hsol := hpotential.1
+  have hnormal := hpotential.2.1
+  have hmass := hpotential.2.2.1
+  have hmasslt := hpotential.2.2.2.1
+  have hnoncompact := hpotential.2.2.2.2.1
+  have hmodels := hpotential.2.2.2.2.2.1
+  have hcases := hpotential.2.2.2.2.2.2
   have hmapeq (i : ℕ) : Psi.map i = Phi.map (co.φ i) := by
     funext y
     exact congrArg (fun e => e y) (hPsi i)

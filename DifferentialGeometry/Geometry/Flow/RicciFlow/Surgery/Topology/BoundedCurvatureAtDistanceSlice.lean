@@ -70,6 +70,47 @@ private theorem sum_range_ite_add {Nc N : ℕ} (a b : ℕ → ℝ) :
   · refine Finset.sum_congr rfl fun j _ => ?_
     rw [ite_eq_right (by omega), Nat.add_sub_cancel_left]
 
+private theorem append_chain_properties {α : Type u}
+    (B : α → ℝ → Set α) (f : α → ℝ) {Nc N : ℕ}
+    (pc pp : ℕ → α) (δc δ : ℕ → ℝ) (h0 : pp 0 = pc Nc)
+    (hδc : ∀ j < Nc, 0 < δc j) (hδ : ∀ j ≤ N, 0 < δ j)
+    (hchainc : ∀ j < Nc, pc (j + 1) ∈ B (pc j) (δc j))
+    (hchain : ∀ j < N, pp (j + 1) ∈ B (pp j) (δ j))
+    {Mc M : ℝ} (hMc : ∀ j < Nc, ∀ z ∈ B (pc j) (δc j), f z ≤ Mc)
+    (hM : ∀ j ≤ N, ∀ z ∈ B (pp j) (δ j), f z ≤ M) (hMcM : Mc ≤ M) :
+    let P : ℕ → α := fun j => if j < Nc then pc j else pp (j - Nc)
+    let Δ : ℕ → ℝ := fun j => if j < Nc then δc j else δ (j - Nc)
+    (∀ j ≤ Nc + N, 0 < Δ j) ∧
+      (∀ j < Nc + N, P (j + 1) ∈ B (P j) (Δ j)) ∧
+      (∀ j ≤ Nc + N, ∀ z ∈ B (P j) (Δ j), f z ≤ M) := by
+  dsimp only
+  refine ⟨?_, ?_, ?_⟩
+  · intro j hj
+    by_cases hjc : j < Nc
+    · rw [ite_eq_left hjc]
+      exact hδc j hjc
+    · rw [ite_eq_right hjc]
+      exact hδ _ (by omega)
+  · intro j hj
+    by_cases hjc : j < Nc
+    · rw [ite_eq_left hjc, ite_eq_left hjc]
+      by_cases hjc' : j + 1 < Nc
+      · rw [ite_eq_left hjc']
+        exact hchainc j hjc
+      · rw [ite_eq_right hjc', show j + 1 - Nc = 0 by omega, h0,
+          show Nc = j + 1 by omega]
+        exact hchainc j (by omega)
+    · rw [ite_eq_right hjc, ite_eq_right hjc,
+        ite_eq_right (show ¬ (j + 1 < Nc) by omega),
+        show j + 1 - Nc = j - Nc + 1 by omega]
+      exact hchain (j - Nc) (by omega)
+  · intro j hj z hz
+    by_cases hjc : j < Nc
+    · rw [ite_eq_left hjc, ite_eq_left hjc] at hz
+      exact (hMc j hjc z hz).trans hMcM
+    · rw [ite_eq_right hjc, ite_eq_right hjc] at hz
+      exact hM _ (by omega) z hz
+
 theorem chain_traces_of_not_capWindowPoint_of_incomingSlab
     (H : RetainedCoreHistory.{u}) (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
@@ -119,13 +160,13 @@ theorem chain_traces_of_not_capWindowPoint_of_incomingSlab
   set H' := H.extendHorizon t hHt S hG with hH'def
   have hh : H'.time (Fin.last H'.eventCount) < H'.horizon := ht
   let t' : Icc (0 : ℝ) H'.toHistory.horizon := ⟨t, H'.horizon_nonneg, le_rfl⟩
-  have hu0 : 0 ≤ t - τ := by linarith
+  have hu0 : 0 ≤ t - τ := sub_nonneg.mpr hτt
   let u' : Icc (0 : ℝ) H'.toHistory.horizon := ⟨t - τ, hu0, by
     change t - τ ≤ t
-    linarith⟩
+    exact sub_le_self t hτ0⟩
   have hut : u' ≤ t' := by
     change t - τ ≤ t
-    linarith
+    exact sub_le_self t hτ0
   have hlastA : H'.toHistory.activeStage t' = Fin.last H.eventCount :=
     H.activeStage_extendHorizon_eq_last hHt S hG t' ht.le
   obtain ⟨h, hfp⟩ := RetainedCoreHistory.extendHorizon_finalSlab_phiAlmostNonnegative
@@ -143,83 +184,60 @@ theorem chain_traces_of_not_capWindowPoint_of_incomingSlab
     · have : Nc = 0 := by omega
       change (if 0 < Nc then pc 0 else pp (0 - Nc)) = y
       rw [ite_eq_right hN, Nat.zero_sub, h0, this, hpc0]
-  have hΔ : ∀ j ≤ Nc + N, 0 < Δ j := by
-    intro j hj
-    by_cases hjc : j < Nc
-    · change 0 < (if j < Nc then δc j else δ (j - Nc))
-      rw [ite_eq_left hjc]
-      exact hδc j hjc
-    · change 0 < (if j < Nc then δc j else δ (j - Nc))
-      rw [ite_eq_right hjc]
-      exact hδ _ (by omega)
+  obtain ⟨hΔ, hchainP', hspaceP'⟩ := append_chain_properties
+    (Nc := Nc) (N := N) (Mc := Mc) (M := M)
+    (fun x r => riemannianBallOf (S.flow.base.metric t) x r) (S.flow.scalar t)
+    pc pp δc δ h0 hδc hδ hchainc hch hMc hb hMcM
   have hchainP : ∀ j < Nc + N, P (j + 1) ∈
       riemannianBallOf (H'.toHistory.stageMetric (Fin.last H.eventCount) t) (P j) (Δ j) := by
-    intro j hj
-    rw [hmet]
-    by_cases hjc : j < Nc
-    · change (if j + 1 < Nc then pc (j + 1) else pp (j + 1 - Nc)) ∈
-        riemannianBallOf (S.flow.base.metric t)
-        (if j < Nc then pc j else pp (j - Nc)) (if j < Nc then δc j else δ (j - Nc))
-      rw [ite_eq_left hjc, ite_eq_left hjc]
-      by_cases hjc' : j + 1 < Nc
-      · rw [ite_eq_left hjc']
-        exact hchainc j hjc
-      · rw [ite_eq_right hjc', show j + 1 - Nc = 0 by omega, h0, show Nc = j + 1 by omega]
-        exact hchainc j (by omega)
-    · change (if j + 1 < Nc then pc (j + 1) else pp (j + 1 - Nc)) ∈
-        riemannianBallOf (S.flow.base.metric t)
-        (if j < Nc then pc j else pp (j - Nc)) (if j < Nc then δc j else δ (j - Nc))
-      rw [ite_eq_right hjc, ite_eq_right hjc, ite_eq_right (show ¬ (j + 1 < Nc) by omega),
-        show j + 1 - Nc = j - Nc + 1 by omega]
-      exact hch (j - Nc) (by omega)
+    as_aux_lemma =>
+      intro j hj
+      rw [hmet]
+      exact hchainP' j hj
   have hspaceP : ∀ j ≤ Nc + N, ∀ w ∈ riemannianBallOf
       (H'.toHistory.stageMetric (Fin.last H.eventCount) t) (P j) (Δ j),
       metricScalarAt (H'.toHistory.stageMetric (Fin.last H.eventCount) t) w ≤ M := by
-    intro j hj w hw
-    rw [hmet] at hw ⊢
-    by_cases hjc : j < Nc
-    · change w ∈ riemannianBallOf (S.flow.base.metric t) (if j < Nc then pc j else pp (j - Nc))
-        (if j < Nc then δc j else δ (j - Nc)) at hw
-      rw [ite_eq_left hjc, ite_eq_left hjc] at hw
-      exact (hMc j hjc w hw).trans hMcM
-    · change w ∈ riemannianBallOf (S.flow.base.metric t) (if j < Nc then pc j else pp (j - Nc))
-        (if j < Nc then δc j else δ (j - Nc)) at hw
-      rw [ite_eq_right hjc, ite_eq_right hjc] at hw
-      exact hb _ (by omega) w hw
+    as_aux_lemma =>
+      intro j hj w hw
+      rw [hmet] at hw ⊢
+      exact hspaceP' j hj w hw
   have hsum : ∑ j ∈ Finset.range (Nc + N + 1), Δ j ≤ lamc + ∑ j ∈ Finset.range (N + 1), δ j := by
     have := sum_range_ite_add (Nc := Nc) (N := N) δc δ
     change ∑ j ∈ Finset.range (Nc + N + 1), (if j < Nc then δc j else δ (j - Nc)) ≤ _
     rw [this]
-    linarith
+    exact _root_.add_le_add hlamc le_rfl
   have htu : (t' : ℝ) - u' = τ := by
     change t - (t - τ) = τ
-    ring
+    exact sub_sub_cancel t τ
   have hnot' : ¬ H'.CapWindowPoint records' (Fin.last H.eventCount) (P 0) t Dcap θ := by
-    rw [hP0]
-    rintro ⟨j, hl, A, b, xw, h1, h2, h3⟩
-    exact hnot ⟨j, hl, ⟨A.point, A.endpoint_eq, A.crossing⟩, b, xw, h1, h2, h3⟩
-  have hres := nonempty_backwardPointTrace_of_chain_of_not_capWindowPoint_aux H' records'
-    (fun i b => hcan i b) (fun i b w => hscale i b w) hacc hphi hpinch hut hh hlastA hfp
-    (Fin.last H.eventCount) hlastA P Δ hΔ hchainP hslabs
-    (RetainedCoreHistory.extendHorizon_finalSlab_derivativeBoundBefore (H := H) (G := G)
-      (hG := hG) (T := t) (hHT := hHt) (hT := ht) (hTs := hts) hderG le_rfl hh)
-    hM1 hq hspaceP (by rw [htu]; exact hC) hDstar hDmodel (by rw [htu]; exact h4)
-    (by
-      rw [htu]
-      refine lt_of_le_of_lt ?_ hD
-      have hs0 : 0 ≤ Real.sqrt (8 * M) *
-          Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) * τ) :=
-        mul_nonneg (Real.sqrt_nonneg _) (Real.exp_pos _).le
-      have := mul_le_mul_of_nonneg_left hsum hs0
-      linarith)
-    hnot' (Nc + k) (by omega) z (by
-      rw [hmet]
-      change z ∈ riemannianBallOf (S.flow.base.metric t)
-        (if Nc + k < Nc then pc (Nc + k) else pp (Nc + k - Nc))
-        (if Nc + k < Nc then δc (Nc + k) else δ (Nc + k - Nc))
-      rw [ite_eq_right (show ¬ (Nc + k < Nc) by omega), ite_eq_right (show ¬ (Nc + k < Nc) by omega),
-        Nat.add_sub_cancel_left]
-      exact hz)
+    as_aux_lemma =>
+      rw [hP0]
+      rintro ⟨j, hl, A, b, xw, h1, h2, h3⟩
+      exact hnot ⟨j, hl, ⟨A.point, A.endpoint_eq, A.crossing⟩, b, xw, h1, h2, h3⟩
+  have hres : Nonempty (BackwardPointTrace H'.toHistory (H'.toHistory.activeStage u')
+      (Fin.last H.eventCount) (hlastA ▸ H'.toHistory.activeStage_mono hut) z) := by
+    as_aux_lemma =>
+      exact nonempty_backwardPointTrace_of_chain_of_not_capWindowPoint_aux H' records'
+        (fun i b => hcan i b) (fun i b w => hscale i b w) hacc hphi hpinch hut hh hlastA hfp
+        (Fin.last H.eventCount) hlastA P Δ hΔ hchainP hslabs
+        (RetainedCoreHistory.extendHorizon_finalSlab_derivativeBoundBefore (H := H) (G := G)
+          (hG := hG) (T := t) (hHT := hHt) (hT := ht) (hTs := hts) hderG le_rfl hh)
+        hM1 hq hspaceP (by rw [htu]; exact hC) hDstar hDmodel (by rw [htu]; exact h4)
+        (by
+          rw [htu]
+          refine lt_of_le_of_lt ?_ hD
+          have hs0 : 0 ≤ Real.sqrt (8 * M) *
+              Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) * τ) :=
+            mul_nonneg (Real.sqrt_nonneg _) (Real.exp_pos _).le
+          exact _root_.add_le_add le_rfl (mul_le_mul_of_nonneg_left hsum hs0))
+        hnot' (Nc + k) (by omega) z (by
+          rw [hmet]
+          change z ∈ riemannianBallOf (S.flow.base.metric t)
+            (if Nc + k < Nc then pc (Nc + k) else pp (Nc + k - Nc))
+            (if Nc + k < Nc then δc (Nc + k) else δ (Nc + k - Nc))
+          rw [ite_eq_right (show ¬ (Nc + k < Nc) by omega),
+            ite_eq_right (show ¬ (Nc + k < Nc) by omega), Nat.add_sub_cancel_left]
+          exact hz)
   obtain ⟨A⟩ := hres
   refine ⟨H'.toHistory.activeStage u', ?_, ⟨⟨A.point, A.endpoint_eq, A.crossing⟩⟩⟩
   exact H'.toHistory.activeStage_time_le u'

@@ -95,6 +95,20 @@ theorem WindowedModelWitness.scalar_sub_le_of_model_curvature_bound
   simpa only [show Module.finrank ℝ ThreeSpace = 3 from by simp [ThreeSpace], Nat.cast_ofNat,
     scalarComparisonC, witnessRiemannC, F, h, ghat, y', SolutionOn.scalar, SolutionFamily.scalar] using hmain
 
+private theorem scalar_ratio_sub_one_le_of_error
+    {a b m C delta : ℝ} (ha : a ≠ 0) (hm : 0 < m) (hC : 0 ≤ C) (hd : 0 ≤ delta)
+    (hprod : 1 ≤ C * m) (herror : |a⁻¹ * b - m| ≤ 243 * (1 + 3 * C) * delta) :
+    |b / (a * m) - 1| ≤ 243 * C * (1 + 3 * C) * delta := by
+  have heq : b / (a * m) - 1 = (a⁻¹ * b - m) / m := by
+    field_simp [ha, hm.ne']
+  rw [heq, abs_div, abs_of_pos hm]
+  apply (div_le_iff₀ hm).mpr
+  calc
+    _ ≤ 243 * (1 + 3 * C) * delta := herror
+    _ ≤ (243 * (1 + 3 * C) * delta) * (C * m) :=
+      le_mul_of_one_le_right (mul_nonneg (by positivity) hd) hprod
+    _ = _ := by ring
+
 theorem WindowedModelWitness.scalar_ratio_sub_one_le_on_canonical_domain
     {delta kappa eps C1 C2 : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness delta kappa S x t)
@@ -109,8 +123,10 @@ theorem WindowedModelWitness.scalar_ratio_sub_one_le_on_canonical_domain
     have hb := K.rm_bound y hy
     rw [hbase, mul_one] at hb
     change Real.sqrt (W.model.rmNormSq 0 y) ≤ C2 at hb
-    have heq := Real.sq_sqrt (pointedFlow_rmNormSq_nonneg W.model 0 y)
-    nlinarith [Real.sqrt_nonneg (W.model.rmNormSq 0 y)]
+    calc
+      W.model.rmNormSq 0 y = (Real.sqrt (W.model.rmNormSq 0 y)) ^ 2 :=
+        (Real.sq_sqrt (pointedFlow_rmNormSq_nonneg W.model 0 y)).symm
+      _ ≤ C2 ^ 2 := (sq_le_sq₀ (Real.sqrt_nonneg _) hC2.le).mpr hb
   have hcomp := W.scalar_sub_le_of_model_curvature_bound hC2.le
     (show (0 : ℝ) ∈ Icc (-modelDepth delta) 0 from
       ⟨neg_nonpos.mpr (inv_nonneg.mpr W.eps_pos.le), le_rfl⟩)
@@ -131,18 +147,9 @@ theorem WindowedModelWitness.scalar_ratio_sub_one_le_on_canonical_domain
     rwa [mul_inv_cancel₀ hC2.ne'] at hh
   have herror : |(S.scalar t x)⁻¹ * S.scalar t (W.embedding y) - W.model.S.scalar 0 y| ≤
       243 * (1 + 3 * C2) * delta := by
-    exact hcomp.trans (by nlinarith [hc])
-  have heq : S.scalar t (W.embedding y) / (S.scalar t x * W.model.S.scalar 0 y) - 1 =
-      ((S.scalar t x)⁻¹ * S.scalar t (W.embedding y) - W.model.S.scalar 0 y) /
-        W.model.S.scalar 0 y := by
-    field_simp [W.scalar_pos.ne', hmodel.ne']
-  rw [heq, abs_div, abs_of_pos hmodel]
-  apply (div_le_iff₀ hmodel).mpr
-  calc
-    _ ≤ 243 * (1 + 3 * C2) * delta := herror
-    _ ≤ (243 * (1 + 3 * C2) * delta) * (C2 * W.model.S.scalar 0 y) :=
-      le_mul_of_one_le_right (mul_nonneg (by positivity) W.eps_pos.le) hprod
-    _ = _ := by ring
+    exact hcomp.trans (by nlinarith only [hc])
+  exact scalar_ratio_sub_one_le_of_error W.scalar_pos.ne' hmodel hC2.le W.eps_pos.le
+    hprod herror
 
 theorem WindowedModelWitness.scalar_bounds_on_canonical_domain
     {delta kappa eps C1 C2 : ℝ} {x : M} {t : ℝ}

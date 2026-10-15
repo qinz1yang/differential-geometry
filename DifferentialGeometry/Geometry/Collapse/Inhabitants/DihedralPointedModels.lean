@@ -422,12 +422,12 @@ theorem dihedralMovingSmooth :
         (dihedralAxis (L (k i)) (z (k i))) (A i)
         (sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0))) =
         (fun i => z (k i)) := funext hA
-    rw [heq] at hg
     have hj := dihedralInterior_nativeCharts.{u} ε hε (fun i => L (k i))
       (fun i => dihedralAxis (L (k i)) (z (k i))) (fun i => hL (k i))
       hd.1 hd.2.1 hd.2.2.1 hd.2.2.2 A
     obtain ⟨jm, ha, hb⟩ := hj
-    exact ⟨k, hk, Or.inl ⟨⟨jm, fun i => (ha i).trans (hA i), hb⟩, hg⟩⟩
+    refine ⟨k, hk, Or.inl ⟨⟨jm, fun i => (ha i).trans (hA i), hb⟩, ?_⟩⟩
+    exact heq ▸ hg
   · obtain ⟨b, c, hc, ht⟩ := hf
     obtain ⟨A, _hCylinder, hA⟩ := dihedralMovingFrames (fun i => L (k i))
       (fun i => hL (k i)) (fun i => z (k i)) GC.GraphManifold.Assembly.northPole
@@ -440,12 +440,12 @@ theorem dihedralMovingSmooth :
         (dihedralEndProjection (sphereCylinderRechartDiffeomorph
           (GC.GraphManifold.Assembly.northPole, cs i)))) = (fun i => z (k i)) :=
       funext (fun i => hA i b)
-    rw [heq] at hg
     have hj := exists_dihedralEnd_nativeCharts.{u} ε hε (fun i => L (k i)) cs
       (fun i => hL (k i)) b GC.GraphManifold.Assembly.northPole c
       (hLt.comp hk.tendsto_atTop) ht A
     obtain ⟨jm, ha, hb⟩ := hj
-    exact ⟨k, hk, Or.inr ⟨c, hc, ⟨jm, fun i => (ha i).trans (hA i b), hb⟩, hg⟩⟩
+    refine ⟨k, hk, Or.inr ⟨c, hc, ⟨jm, fun i => (ha i).trans (hA i b), hb⟩, ?_⟩⟩
+    exact heq ▸ hg
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace

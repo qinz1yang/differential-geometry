@@ -199,8 +199,7 @@ theorem standard_uniform_terminal_core_limits :
   intro north
   let hstage := fun j : ℕ => hflows north (compactCapApproximationRadius (j + 2))
     (compactCapApproximationRadius_large (j + 2)) (compactCapCoreApproximationRadius_large j)
-  let Z := fun j => Classical.choose (hstage j)
-  have hdata := fun j => Classical.choose_spec (hstage j)
+  obtain ⟨Z, hdata⟩ := Classical.axiomOfChoice hstage
   have hZ : ∀ j, IsSolutionOn (Z j) := fun j => (hdata j).1
   have hz := fun j => (hdata j).2.1
   have hm := fun j => (hdata j).2.2.2.2.2.1

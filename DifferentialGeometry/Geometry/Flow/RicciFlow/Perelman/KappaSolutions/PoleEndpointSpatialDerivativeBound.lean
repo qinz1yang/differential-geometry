@@ -135,6 +135,51 @@ theorem eventually_memLp_fderiv_poleEndpoint_redLength_chart
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
+private theorem memLp_fderiv_chart_of_spatial_bound
+    (R : SmoothRiemannianMetric I P.M) {J : Set P.M} {a c C : ℝ}
+    (ell : P.M × ℝ → ℝ) (hC : 0 ≤ C)
+    (hlim : ∀ y ∈ J, ∀ w ∈ J, ∀ t ∈ Icc a c,
+      riemannianEDistOf R y w < ENNReal.ofReal 1 →
+      |ell (y, t) - ell (w, t)| ≤ C * (riemannianEDistOf R y w).toReal)
+    (x : P.M) {W K : Set E} (hW : IsOpen W)
+    (hK : IsCompact K) (hKW : K ⊆ W) (hWt : W ⊆ (extChartAt I x).target)
+    (hWJ : MapsTo (extChartAt I x).symm W J)
+    (μ : Measure (E × ℝ)) [IsFiniteMeasure (μ.restrict (K ×ˢ Icc a c))]
+    (pExp : ℝ≥0∞) :
+    MemLp (fun z : E × ℝ =>
+      (fderiv ℝ (fun v : E × ℝ => ell ((extChartAt I x).symm v.1, v.2)) z).comp
+        (ContinuousLinearMap.inl ℝ E ℝ)) pExp (μ.restrict (K ×ˢ Icc a c)) := by
+  let _ : TopologicalSpace.MetrizableSpace P.M := Manifold.metrizableSpace I P.M
+  let _ : RiemannianBundle (TangentSpace I : P.M → Type _) := ⟨R.toRiemannianMetric⟩
+  let _ : IsContinuousRiemannianBundle E (TangentSpace I : P.M → Type _) :=
+    ⟨R.inner, R.contMDiff.continuous, fun _ _ _ ↦ rfl⟩
+  let _ : PseudoEMetricSpace P.M := PseudoEMetricSpace.ofRiemannianMetric I P.M
+  have hedist (y w : P.M) : edist y w = riemannianEDistOf R y w :=
+    IsRiemannianManifold.out (I := I) y w
+  have hchart : LocallyLipschitzOn W (extChartAt I x).symm := by
+    intro v hv
+    have hdiff : ContMDiffWithinAt 𝓘(ℝ, E) I 1
+        (extChartAt I x).symm (range I) v :=
+      contMDiffWithinAt_extChartAt_symm_range x (hWt hv)
+    obtain ⟨L, V, hV, hLV⟩ := hdiff.exists_lipschitzOnWith I.convex_range
+    exact ⟨L, V, nhdsWithin_mono v (hWt.trans (extChartAt_target_subset_range x)) hV, hLV⟩
+  obtain ⟨B, _hB, hbound⟩ :=
+    Analysis.Calculus.exists_norm_fderiv_comp_inl_le_of_edist_bound
+      hW hK hKW hchart hWJ (fun _ : Unit => ell) hC zero_lt_one (by
+        intro _ y hy w hw t ht hdist
+        simpa only [Real.dist_eq, hedist] using hlim y hy w hw t ht hdist)
+  have hm : Measurable (fun z : E × ℝ =>
+      (fderiv ℝ (fun v : E × ℝ => ell ((extChartAt I x).symm v.1, v.2)) z).comp
+        (ContinuousLinearMap.inl ℝ E ℝ)) :=
+    (((ContinuousLinearMap.compL ℝ E (E × ℝ) ℝ).flip
+      (ContinuousLinearMap.inl ℝ E ℝ)).continuous.measurable).comp
+        (measurable_fderiv ℝ _)
+  apply MemLp.of_bound hm.aestronglyMeasurable B
+  filter_upwards [ae_restrict_mem (hK.measurableSet.prod measurableSet_Icc)] with z hz
+  exact hbound () z.1 hz.1 z.2 hz.2
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
 theorem memLp_fderiv_poleEndpoint_redLength_limit_chart
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
@@ -170,34 +215,7 @@ theorem memLp_fderiv_poleEndpoint_redLength_limit_chart
     filter_upwards [hrho.eventually hmodulus] with k hk
     simpa only [sub_self, abs_zero, mul_zero, add_zero] using
       hk y hy w hw t ht t ht hdist
-  let _ : TopologicalSpace.MetrizableSpace P.M := Manifold.metrizableSpace I P.M
-  let _ : RiemannianBundle (TangentSpace I : P.M → Type _) := ⟨R.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle E (TangentSpace I : P.M → Type _) :=
-    ⟨R.inner, R.contMDiff.continuous, fun _ _ _ ↦ rfl⟩
-  let _ : PseudoEMetricSpace P.M := PseudoEMetricSpace.ofRiemannianMetric I P.M
-  have hedist (y w : P.M) : edist y w = riemannianEDistOf R y w :=
-    IsRiemannianManifold.out (I := I) y w
-  have hchart : LocallyLipschitzOn W (extChartAt I x).symm := by
-    intro v hv
-    have hdiff : ContMDiffWithinAt 𝓘(ℝ, E) I 1
-        (extChartAt I x).symm (range I) v :=
-      contMDiffWithinAt_extChartAt_symm_range x (hWt hv)
-    obtain ⟨L, V, hV, hLV⟩ := hdiff.exists_lipschitzOnWith I.convex_range
-    exact ⟨L, V, nhdsWithin_mono v (hWt.trans (extChartAt_target_subset_range x)) hV, hLV⟩
-  obtain ⟨B, _hB, hbound⟩ :=
-    Analysis.Calculus.exists_norm_fderiv_comp_inl_le_of_edist_bound
-      hW hK hKW hchart hWJ (fun _ : Unit => ell) hC zero_lt_one (by
-        intro _ y hy w hw t ht hdist
-        simpa only [Real.dist_eq, hedist] using hlim y hy w hw t ht hdist)
-  have hm : Measurable (fun z : E × ℝ =>
-      (fderiv ℝ (fun v : E × ℝ => ell ((extChartAt I x).symm v.1, v.2)) z).comp
-        (ContinuousLinearMap.inl ℝ E ℝ)) :=
-    (((ContinuousLinearMap.compL ℝ E (E × ℝ) ℝ).flip
-      (ContinuousLinearMap.inl ℝ E ℝ)).continuous.measurable).comp
-        (measurable_fderiv ℝ _)
-  apply MemLp.of_bound hm.aestronglyMeasurable B
-  filter_upwards [ae_restrict_mem (hK.measurableSet.prod measurableSet_Icc)] with z hz
-  exact hbound () z.1 hz.1 z.2 hz.2
+  exact memLp_fderiv_chart_of_spatial_bound R ell hC hlim x hW hK hKW hWt hWJ μ pExp
 
 end HalfLineMetricConvergenceData
 

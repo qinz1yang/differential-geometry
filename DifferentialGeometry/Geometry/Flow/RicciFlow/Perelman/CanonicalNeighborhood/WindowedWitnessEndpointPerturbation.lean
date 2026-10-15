@@ -96,9 +96,13 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_endpoint
     fun _ hr => hr.2
   have hmodelReg : Ioo (-2 * modelDepth eps - 2) 0 ⊆ ancientTimeInterval.regular :=
     fun _ hr => hr.2
+  have hmodelLeft : -2 * modelDepth eps - 2 < -2 * modelDepth eps - 1 := by
+    linarith only
+  have hmodelRight : -2 * modelDepth eps - 1 < 0 := by
+    linarith only [hdepth]
   obtain ⟨B, hB₀, hBd⟩ := exists_closedWindow_metric_time_fields W.model.S W.model.isSolution
     (a := -2 * modelDepth eps - 2) (c := -2 * modelDepth eps - 1) (b := 0)
-    (by linarith) (by linarith) hmodelSlab hmodelReg
+    hmodelLeft hmodelRight hmodelSlab hmodelReg
   have hB (q : ℕ) (s : ℝ) (hs : s ∈ L) (y : W.model.M) :
       HasDerivWithinAt (fun r => B q r y) (B (q + 1) s y) L s := (hBd q s hs y).2
   have hp : W.model.basepoint ∈ W.embedding.source := by
@@ -112,7 +116,7 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_endpoint
     (congrArg (W.embedding.symm : M → W.model.M) W.base_map.symm).trans
       (W.embedding.left_inv' hp)
   have hcone : W.model.S.scalar 0 W.model.basepoint = 1 := W.model_scalar_base
-  have hmodelSub : Icc (-modelDepth eps) 0 ⊆ L := fun s hs => ⟨by linarith [hs.1], hs.2⟩
+  have hmodelSub : Icc (-modelDepth eps) 0 ⊆ L := fun s hs => ⟨by linarith only [hdepth, hs.1], hs.2⟩
   have hsourceMap₀ : MapsTo (parabolicTime t (S₀.scalar t x)) (Icc (-modelDepth eps) 0)
       (Icc c t) := by
     intro s hs
@@ -141,7 +145,7 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_endpoint
     simp only [hB₀, metricTensorField_apply, mfderiv_id, ContinuousLinearMap.id_apply]
   have hBreg := partial_pullback_time_tower_contDiffOn_closed W.model.S W.model.isSolution
     (a := -2 * modelDepth eps - 2) (c := -2 * modelDepth eps - 1) (b := 0)
-    (by linarith) (by linarith) hmodelSlab hmodelReg F U (Set.subset_univ _) B hBzero
+    hmodelLeft hmodelRight hmodelSlab hmodelReg F U (Set.subset_univ _) B hBzero
     (fun q s hs y _hy => hB q s hs y)
   have hscaleOne (g : SmoothRiemannianMetric I3 W.model.M) :
       scaleMetric 1 zero_lt_one g = g :=
@@ -165,7 +169,7 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_endpoint
     tendsto_const_nhds.sub ((tendsto_const_nhds.mul hscalar).inv₀
       (mul_ne_zero W.eps_pos.ne' W.scalar_pos.ne'))
   have hBuff := eventually_scaled_closedBall_subset (W.model.S.base.metric 0) hcomplete
-    W.model.basepoint (show 0 ≤ modelRadius eps + 1 by linarith) W.embedding.open_source
+    W.model.basepoint (add_nonneg hR.le zero_le_one) W.embedding.open_source
     W.buffered_ball (fun z => W.model.S.scalar 0 z) hscalarModel hcone
   have hOldSmall : riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
       (modelRadius eps) ⊆
@@ -173,7 +177,7 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_endpoint
     intro y hy
     have hyR : riemannianEDistOf (W.model.S.base.metric 0) W.model.basepoint y ≤
         ENNReal.ofReal (modelRadius eps) := hy
-    exact hyR.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr (by linarith))
+    exact hyR.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (add_pos hR zero_lt_one)).mpr (lt_add_one _))
   have hCmp := eventually_scaled_closedBall_subset (W.model.S.base.metric 0) hcomplete
     W.model.basepoint hR.le (isOpen_lt (continuous_riemannianEDist (W.model.S.base.metric 0)
       W.model.basepoint) continuous_const) hOldSmall (fun z => W.model.S.scalar 0 z)
@@ -212,8 +216,8 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_endpoint
       constructor
       · apply (le_div_iff₀ hc).mpr
         have hm := mul_le_mul_of_nonneg_left hcHalf.le
-          (show 0 ≤ 2 * modelDepth eps + 1 by linarith)
-        nlinarith [hs.1]
+          (add_nonneg (mul_nonneg zero_le_two hdepth.le) zero_le_one)
+        nlinarith only [hs.1, hm]
       · exact div_nonpos_of_nonpos_of_nonneg hs.2 hc.le
   let Good (n : ℕ) : Prop := ∃ W' : WindowedModelWitness eps kappa (S n) (x' n) t,
       (∀ (o : TangentOrientationSection M) (oN : TangentOrientationSection W.model.M),
@@ -265,7 +269,7 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_endpoint
         obtain ⟨V₂, hV₂, hp₂, _ht₂, hBc⟩ := hBreg (⟨y, hKU hy⟩ : U)
         obtain ⟨V₃, hV₃, hp₃, _ht₃, hgc⟩ := solution_chartGram_contDiffOn_closed
           W.model.S W.model.isSolution (a := -2 * modelDepth eps - 2)
-          (c := -2 * modelDepth eps - 1) (b := 0) (by linarith) (by linarith) hmodelSlab
+          (c := -2 * modelDepth eps - 1) (b := 0) hmodelLeft hmodelRight hmodelSlab
           hmodelReg y
         refine ⟨V₁ ∩ (V₂ ∩ V₃), hV₁.inter (hV₂.inter hV₃), ⟨hp₁, hp₂, hp₃⟩,
           (fun z hz => ht₁ hz.1), ?_, ?_, ?_⟩

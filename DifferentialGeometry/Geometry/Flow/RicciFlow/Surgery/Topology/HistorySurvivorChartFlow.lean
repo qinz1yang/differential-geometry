@@ -151,6 +151,9 @@ theorem exists_normalized_backwardSurvivor_chart_solution
             (fun z : ℝ × X => chartGramMatrix (L.base.metric z.1) x z.2 k l)
             (Icc 0 (q * (H.time i.succ - H.time first)) ×ˢ
               (trivializationAt ThreeSpace (TangentSpace ThreeModel) x).baseSet) := by
+  have hcomp : (H.backwardSurvivorMap first i.castSucc hle first le_rfl hle) ∘
+      (fun x => (Ξ x).val) = J := funext hbirth
+  subst J
   obtain ⟨G, hslabs, hlast, hjoint, hG⟩ :=
     H.exists_backwardSurvivorTerminal_isSolutionOn first i hle
   have hab : H.time first < H.time i.succ := H.time_strictMono (hle.trans_lt i.castSucc_lt_succ)
@@ -160,26 +163,22 @@ theorem exists_normalized_backwardSurvivor_chart_solution
   obtain ⟨L, hL, hmetric, hgram⟩ := exists_normalized_closed_localPullback hab hq S hG
     (chartGramMatrix_joint_contMDiffOn G _ hjoint) Ξ hΞ
   refine ⟨G, hslabs, hlast, L, hL, ?_, hmetric, hgram⟩
-  rw [hmetric, zero_div, add_zero]
+  rw [hmetric 0, zero_div, add_zero]
   change localPullMetric (scaleMetric q hq (G (H.time first))) Ξ hΞ = g₀
   rw [H.survivor_terminal_metric_initial first i hle G hslabs hlast]
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  rw [localPullMetric_inner, scaleMetric_inner, SmoothRiemannianMetric.restrictOpen_inner]
-  unfold backwardSurvivorInitialMetric
+  simp only [localPullMetric_inner, scaleMetric_inner,
+    SmoothRiemannianMetric.restrictOpen_inner, backwardSurvivorInitialMetric]
   erw [localPullMetric_inner]
-  rw [hzero]
-  have hcomp : (H.backwardSurvivorMap first i.castSucc hle first le_rfl hle) ∘
-      (fun x => (Ξ x).val) = J := funext hbirth
   have hmap : ContMDiff ThreeModel ThreeModel ∞ (fun x => (Ξ x).val) :=
     contMDiff_subtype_val.comp hΞ.contMDiff
   have hder := mfderiv_comp x
     ((H.backwardSurvivorMap_isLocalDiffeomorph first i.castSucc hle first le_rfl hle).contMDiff.mdifferentiableAt (by simp))
     (hmap.mdifferentiableAt (by simp))
-  rw [hcomp] at hder
   have hinc := mfderiv_subtypeVal_comp (I := ThreeModel) (J := ThreeModel) Ξ x
   rw [hinc] at hder
-  rw [hbirth x, hder]
+  rw [hzero x v w, hder]
   rfl
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory

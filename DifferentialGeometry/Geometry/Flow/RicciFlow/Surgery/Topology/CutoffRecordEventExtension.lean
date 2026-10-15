@@ -67,6 +67,22 @@ private theorem crossing_transport
   cases eq_of_heq hE
   exact hf
 
+private theorem event_scalar_transport
+    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
+    (hP : P = P') (hQ : Q = Q') (ha : a = a') (hs : s = s')
+    {E : MetricCutCapEvent P Q a s} {F : MetricCutCapEvent P' Q' a' s'}
+    (hE : HEq E F) {δ : ℝ}
+    (f : C(neckBuffer δ, P.Carrier))
+    (value : (P Q : OrientedThreeStage.{u}) → (a s : ℝ) →
+      MetricCutCapEvent P Q a s → C(neckBuffer δ, P.Carrier) → ℝ) :
+    value P' Q' a' s' F (castStageMap hP f) = value P Q a s E f := by
+  cases hP
+  cases hQ
+  cases ha
+  cases hs
+  cases eq_of_heq hE
+  rfl
+
 private theorem metric_transport
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
     (hP : P = P') (hQ : Q = Q') (ha : a = a') (hs : s = s')
@@ -80,12 +96,10 @@ private theorem metric_transport
     (E.incoming.flow.base.metric t).inner (f x)
       (mfderiv NeckCylinderModel ThreeModel f x V)
       (mfderiv NeckCylinderModel ThreeModel f x W) := by
-  cases hP
-  cases hQ
-  cases ha
-  cases hs
-  cases eq_of_heq hE
-  rfl
+  exact event_scalar_transport hP hQ ha hs hE f
+    (fun _ _ _ _ E f => (E.incoming.flow.base.metric t).inner (f x)
+      (mfderiv NeckCylinderModel ThreeModel f x V)
+      (mfderiv NeckCylinderModel ThreeModel f x W))
 
 
 def IncomingBackwardNeck.ofInitialEmbedding

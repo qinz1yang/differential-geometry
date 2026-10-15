@@ -26,6 +26,25 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
+private theorem windowedArm_partialDiffeomorph_trans_assoc
+    {A B C : Type u}
+    [TopologicalSpace A] [ChartedSpace ThreeSpace A]
+    [TopologicalSpace B] [ChartedSpace ThreeSpace B]
+    [TopologicalSpace C] [ChartedSpace ThreeSpace C]
+    (f : PartialDiffeomorph IC I3 Cylinder A ∞)
+    (g : PartialDiffeomorph I3 I3 A B ∞)
+    (h : PartialDiffeomorph I3 I3 B C ∞) :
+    partialDiffeomorphTransMixed f (partialDiffeomorphTransMixed g h) =
+      partialDiffeomorphTransMixed (partialDiffeomorphTransMixed f g) h := by
+  apply (show Function.Injective (fun k : PartialDiffeomorph IC I3 Cylinder C ∞ =>
+      k.toPartialEquiv) from by
+    intro k l hkl
+    cases k
+    cases l
+    cases hkl
+    rfl)
+  exact (PartialEquiv.trans_assoc f.toPartialEquiv g.toPartialEquiv h.toPartialEquiv).symm
+
 theorem exists_windowed_tolerances_for_original_arm_neck_positions :
     ∃ delta : ℕ → ℝ, (∀ i, 0 < delta i) ∧ Tendsto delta atTop (𝓝 0) ∧
       ∀ (M : ℕ → Type u) [∀ i, TopologicalSpace (M i)]
@@ -94,16 +113,8 @@ theorem exists_windowed_tolerances_for_original_arm_neck_positions :
   obtain ⟨nk, hmap, hmem, htarget, hsides⟩ := hi
   refine ⟨partialDiffeomorphTransMixed e.toPartialDiffeomorph (F.partialDiffeomorph i),
     nk, ?_, hmem, htarget, hsides⟩
-  rw [hmap]
-  apply (show Function.Injective (fun f : PartialDiffeomorph IC I3 Cylinder (M (phi i)) ∞ =>
-      f.toPartialEquiv) from by
-    intro f g h
-    cases f
-    cases g
-    cases h
-    rfl)
-  exact (PartialEquiv.trans_assoc e.toPartialDiffeomorph.toPartialEquiv
-    (F.partialDiffeomorph i).toPartialEquiv (W (phi i)).embedding.toPartialEquiv).symm
+  exact hmap.trans (windowedArm_partialDiffeomorph_trans_assoc e.toPartialDiffeomorph
+    (F.partialDiffeomorph i) (W (phi i)).embedding)
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 end

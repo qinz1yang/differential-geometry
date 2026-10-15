@@ -457,10 +457,8 @@ theorem hrestP_of_slots_gate_HCT {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm
     hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ
     hroom hball hdistσ _hcls
-  have hσpos : ∀ k, 0 < (σ k : ℝ) := fun k => by
-    have := h1 k
-    have hs : (aSeed k : ℝ) ≤ σ k := has k
-    linarith
+  have hσpos : ∀ k, 0 < (σ k : ℝ) := fun k =>
+    lt_of_lt_of_le zero_lt_one ((h1 k).trans (has k))
   obtain ⟨ψ, hψ, hcls4⟩ := exists_strictMono_position4_P6HP σ hσpos
   let φ : ℕ → ℕ := fun k => ψ (k + 1)
   have hφ : StrictMono φ := hψ.comp fun a b hab => Nat.add_lt_add_right hab 1
@@ -468,18 +466,12 @@ theorem hrestP_of_slots_gate_HCT {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hφk : ∀ k : ℕ, (k : ℝ) + 1 ≤ (φ k : ℝ) := fun k => by
     have := hψ.id_le (k + 1)
     exact_mod_cast this
-  have hlate' : ∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno (φ k) : ℝ) := fun k => by
-    have := hlate (φ k)
-    have := hφk k
-    linarith
-  have hRr' : ∀ k : ℕ, (k : ℝ) + 1 ≤ R (φ k) := fun k => by
-    have := hRr (φ k)
-    have := hφk k
-    linarith
-  have hRs : ∀ k : ℕ, (k : ℝ) + 1 < R (φ k) := fun k => by
-    have := hRr (φ k)
-    have := hφk k
-    linarith
+  have hlate' : ∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno (φ k) : ℝ) := fun k =>
+    (hφk k).trans ((le_add_of_nonneg_right zero_le_one).trans (hlate (φ k)))
+  have hRr' : ∀ k : ℕ, (k : ℝ) + 1 ≤ R (φ k) := fun k =>
+    (hφk k).trans ((le_add_of_nonneg_right zero_le_one).trans (hRr (φ k)))
+  have hRs : ∀ k : ℕ, (k : ℝ) + 1 < R (φ k) := fun k =>
+    lt_of_le_of_lt (hφk k) (lt_of_lt_of_le (lt_add_one _) (hRr (φ k)))
   have hT₀l' : ∀ k, T₀ k ≤ c (φ k) * (aSeed (φ k) : ℝ) := fun k =>
     (hT₀m (hφ.id_le k)).trans (hT₀l (φ k))
   have hQR' : ∀ k, Qt k < R (φ k) := fun k => (hQm (hφ.id_le k)).trans_lt (hQR (φ k))
@@ -503,9 +495,9 @@ theorem hrestP_of_slots_gate_HCT {P : OrientedThreeStage.{u}} {g : P.Metric}
               ENNReal.ofReal (L (φ k) / Real.sqrt (R (φ k))) →
           8 * R (φ k) ≤ metricScalarAt ((Kh (φ k)).stageMetric ((Kh (φ k)).activeStage v) v) z →
           (Kh (φ k)).HasSpatialCanonicalTimeControl ε C1 C2 Ctime v z :=
-      fun k v hav hvs hv z hz h8 => hgood (φ k) v hav hvs hv z hz (by
-        have := hRpos (φ k)
-        linarith)
+      fun k v hav hvs hv z hz h8 => hgood (φ k) v hav hvs hv z hz
+        ((mul_le_mul_of_nonneg_right (by norm_num : (4 : ℝ) ≤ 8)
+          (hRpos (φ k)).le).trans h8)
     exact hrerunE8' A hA (fun k => ind (φ k)) (fun k => Tno (φ k)) (fun k => pTo (φ k))
       (fun k => r (φ k)) (fun k => hr (φ k)) hlate' (fun k => htime (φ k))
       (fun k => hsmallo (φ k)) (fun k => hvolo (φ k)) (fun k => aSeed (φ k))
@@ -528,7 +520,11 @@ theorem hrestP_of_slots_gate_HCT {P : OrientedThreeStage.{u}} {g : P.Metric}
       (hroomT.comp hφt) (hradii.comp hφt) (fun k => hQρ (φ k)) (fun k => hroom (φ k))
       (fun k => hball (φ k)) (hφt.eventually hdistσ)
       (fun k => hfin (k + 1)) hRs
-  · exact hbd_stage_jointPrefix_gate_HCT hcapWL hcenE hfootE htransE hrerunE8' hcan₁ hanti hT₀m
+  · exact hbd_stage_jointPrefix_gate_HCT
+      (P := P) (g := g) (F := F) (q := q) (T₀ := T₀) (Qt := Qt)
+      (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
+      (C1f := C1f) (C2f := C2f) (m := m) (η₁ := η₁) (C1₁ := C1₁) (C2₁ := C2₁)
+      (kk := kk) (Ctime₁ := Ctime₁) hcapWL hcenE hfootE htransE hrerunE8' hcan₁ hanti hT₀m
       A hA (fun k => ind (φ k)) (fun k => Tno (φ k)) (fun k => pTo (φ k))
       (fun k => r (φ k)) (fun k => hr (φ k)) hlate' (fun k => htime (φ k))
       (fun k => hsmallo (φ k)) (fun k => hvolo (φ k)) (fun k => aSeed (φ k))
@@ -540,7 +536,11 @@ theorem hrestP_of_slots_gate_HCT {P : OrientedThreeStage.{u}} {g : P.Metric}
       (hroomT.comp hφt) (hradii.comp hφt) (fun k => hQρ (φ k)) (fun k => hroom (φ k))
       (fun k => hball (φ k)) (hφt.eventually hdistσ)
       (fun k => hst (k + 1))
-  · exact hbd_hor_jointPrefix_P6HP hlocH hrerunF8' hcan₁ hanti hT₀m
+  · exact hbd_hor_jointPrefix_P6HP
+      (P := P) (g := g) (F := F) (q := q) (T₀ := T₀) (Qt := Qt)
+      (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
+      (η₁ := η₁) (C1₁ := C1₁) (C2₁ := C2₁) (Ctime₁ := Ctime₁)
+      hlocH hrerunF8' hcan₁ hanti hT₀m
       A hA (fun k => ind (φ k)) (fun k => Tno (φ k)) (fun k => pTo (φ k))
       (fun k => r (φ k)) (fun k => hr (φ k)) hlate' (fun k => htime (φ k))
       (fun k => hsmallo (φ k)) (fun k => hvolo (φ k)) (fun k => aSeed (φ k))

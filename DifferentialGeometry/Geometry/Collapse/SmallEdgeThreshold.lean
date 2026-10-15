@@ -247,6 +247,9 @@ theorem edgeSourceSlab_disk_bundle_threshold_smallSources {Δ σ ε μ τ : ℝ}
   let smallSigma : SigmaCompactSpace S.Carrier := smallModelSigmaCompact S
   let smallTangentHausdorff : T2Space (TangentBundle I3 S.Carrier) := inferInstance
   have hnormS : IsMetricNorm gS := isMetricNorm_of_riemannianBundle gS
+  let innerS : ∀ x : S.Carrier, TangentSpace I3 x → TangentSpace I3 x → ℝ :=
+    fun x u v => gS.inner x u v
+  let gradS : (S.Carrier → ℝ) → ∀ x : S.Carrier, TangentSpace I3 x := gradFun gS
   let oS := Classical.choose (S.exists_orientation oM)
   let pS := S.diffeo.symm p
   let QS := Q ∘ S.diffeo
@@ -340,23 +343,23 @@ theorem edgeSourceSlab_disk_bundle_threshold_smallSources {Δ σ ε μ τ : ℝ}
   have hFgradS : ∀ y ∈ closedBall pS (20 * Δ) ∩
       {z | 3 / 4 * Δ ≤ infDist z ES ∧ infDist z ES ≤ 21 / 2 * Δ},
       ∀ u ∈ gS.finiteMinimizingDirectionsTo ES y,
-        Real.sqrt (gS.inner y (gradFun gS FS y + u) (gradFun gS FS y + u)) < ε := by
+        Real.sqrt (innerS y (gradS FS y + u) (gradS FS y + u)) < ε := by
     intro y hy u hu
     have hyOF := hCO (hregion y hy)
     have hmdF := ((hFs _ hyOF).contMDiffAt (hOF.mem_nhds hyOF)).mdifferentiableAt
       (by simp)
-    rw [smallModel_gradient_add_inner S g F y u hmdF]
-    exact hFgrad (S.diffeo y) (hregion y hy) _
-      (smallModel_minimizingDirection S g hEnorm hnormS E y u hu)
+    exact (congrArg Real.sqrt (smallModel_gradient_add_inner S g F y u hmdF)).trans_lt
+      (hFgrad (S.diffeo y) (hregion y hy) _
+        (smallModel_minimizingDirection S g hEnorm hnormS E y u hu))
   have hquotS : ∀ y ∈ closedBall pS (20 * Δ) ∩
       {z | 3 / 4 * Δ ≤ infDist z ES ∧ infDist z ES ≤ 21 / 2 * Δ},
-      Real.sqrt (gS.inner y (gradFun gS (fun z => FS z / ρS z) y - gradFun gS FS y)
-        (gradFun gS (fun z => FS z / ρS z) y - gradFun gS FS y)) ≤ 100 * Δ * Λ := by
+      Real.sqrt (innerS y (gradS (fun z => FS z / ρS z) y - gradS FS y)
+        (gradS (fun z => FS z / ρS z) y - gradS FS y)) ≤ 100 * Δ * Λ := by
     intro y hy
     have hidentity := smallModel_gradient_difference_inner S g (fun z => F z / ρ z) F y
-    change gS.inner y
-        (gradFun gS (fun z => FS z / ρS z) y - gradFun gS FS y)
-        (gradFun gS (fun z => FS z / ρS z) y - gradFun gS FS y) = _ at hidentity
+    change innerS y
+        (gradS (fun z => FS z / ρS z) y - gradS FS y)
+        (gradS (fun z => FS z / ρS z) y - gradS FS y) = _ at hidentity
     rw [hidentity]
     exact hquot (S.diffeo y) (hregion y hy)
   have hHsS : ∀ x ∈ ball pS (20 * Δ), infDist x ES < 41 / 4 * Δ →
@@ -384,7 +387,7 @@ theorem edgeSourceSlab_disk_bundle_threshold_smallSources {Δ σ ε μ τ : ℝ}
   have hfvalS : ∀ x ∈ ball pS (100 * Δ), |fS x - (αS.toFun x).fst| < μ * Δ :=
     fun x hx => hfval (S.diffeo x) ((hball x _).mp hx)
   have hftestS : ∀ x ∈ ball pS (100 * Δ), ∀ x' ∈ ball pS (1000 * Δ),
-      100 * Δ < dist x x' → ∀ w : TangentSpace I3 x, gS.inner x w w = 1 →
+      100 * Δ < dist x x' → ∀ w : TangentSpace I3 x, innerS x w w = 1 →
       intrinsicGeodesic gS hnormS x w (dist x x') = x' →
       |mvfderiv I3 fS x w - ((αS.toFun x').fst - (αS.toFun x).fst) / dist x x'| < σ := by
     intro x hx x' hx' hdist w hunit hgeo

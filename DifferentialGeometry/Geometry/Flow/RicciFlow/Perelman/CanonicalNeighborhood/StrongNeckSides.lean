@@ -111,6 +111,7 @@ theorem exists_localCapOfCompactSide_outer_radius :
     neckCoreDiameterBound_holds
   refine ⟨eta, Cd + 11 * Real.pi * Real.sqrt 2, heta, by positivity, ?_⟩
   intro M _ _ _ _ J S eps time v nk psi ho core p hp heps hintrinsic hsec c hc hc0
+  have hsmul : Continuous (fun z : ℝ × ThreeSpace => z.1 • z.2) := continuous_smul
   let _ : SigmaCompactSpace M := psi.toHomeomorph.isClosedEmbedding.sigmaCompactSpace
   let _ : ConnectedSpace M := psi.toHomeomorph.connectedSpace_iff.mpr inferInstance
   let _ : NoncompactSpace M := psi.symm.toHomeomorph.isClosedEmbedding.noncompactSpace
@@ -155,10 +156,10 @@ theorem exists_localCapOfCompactSide_outer_radius :
     refine ⟨{
       toFun := fun z => psi.symm ((1 - (z.1 : ℝ)) • psi q + (z.1 : ℝ) • psi z.2)
       continuous_toFun := psi.symm.continuous.comp
-        (((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).smul
-          continuous_const).add
-          ((continuous_subtype_val.comp continuous_fst).smul
-            (psi.continuous.comp continuous_snd)))
+        ((hsmul.comp ((continuous_const.sub
+          (continuous_subtype_val.comp continuous_fst)).prodMk continuous_const)).add
+          (hsmul.comp ((continuous_subtype_val.comp continuous_fst).prodMk
+            (psi.continuous.comp continuous_snd))))
       map_zero_left := ?_
       map_one_left := ?_ }⟩
     · intro x
@@ -203,7 +204,7 @@ theorem exists_localCapOfCompactSide_outer_radius :
       (Cd + 11 * Real.pi * Real.sqrt 2) / Real.sqrt (S.scalar time v) := by
     change 11 * Real.pi * (Real.sqrt 2 / Real.sqrt (S.scalar time v)) ≤ _
     rw [← mul_div_assoc]
-    exact div_le_div_of_nonneg_right (by linarith) hscale.le
+    exact div_le_div_of_nonneg_right (le_add_of_nonneg_left hCd.le) hscale.le
   have hbv : busemann c v ≤ dist p v := by
     have hb := Geometry.Topology.abs_busemann_le hc v
     rw [hc0, dist_comm] at hb
@@ -214,7 +215,8 @@ theorem exists_localCapOfCompactSide_outer_radius :
   rcases hx with hx | hx
   · by_cases hxzero : busemann c x ≤ 0
     · have hd := Metric.dist_le_diam_of_mem hzero.isBounded hpzero hxzero
-      linarith [dist_nonneg (x := p) (y := v)]
+      exact hd.trans (le_add_of_nonneg_left
+        (add_nonneg (dist_nonneg (x := p) (y := v)) hconstant))
     by_cases hxlow : busemann c x < busemann c v
     · have hxpos : 0 ≤ busemann c x := (lt_of_not_ge hxzero).le
       let a : ℝ≥0 := ⟨busemann c x, hxpos⟩
@@ -232,15 +234,16 @@ theorem exists_localCapOfCompactSide_outer_radius :
         rw [zero_sub, abs_neg, abs_of_nonneg hxpos]
       have htri := dist_triangle p (c a) x
       rw [hpdist, dist_comm (c a) x] at htri
-      linarith [Metric.diam_nonneg (s := {z : M | busemann c z ≤ 0})]
+      linarith only [htri, hd, hlevel, hdiameter, hxlow, hbv, hsum,
+        Metric.diam_nonneg (s := {z : M | busemann c z ≤ 0})]
     · have hgap := KappaSolutions.spatialNeckControlEpsilon_inverse_gap
         W'.epsilon_pos (le_refl spatialNeckControlEpsilon)
       have h0 : |(0 : ℝ)| < spatialNeckControlEpsilon⁻¹ + 1 := by
         rw [abs_zero]
-        linarith [inv_pos.mpr spatialNeckControlEpsilon_pos]
+        exact add_pos (inv_pos.mpr spatialNeckControlEpsilon_pos) zero_lt_one
       have hn : |-(5 * Real.pi)| < spatialNeckControlEpsilon⁻¹ + 1 := by
         rw [abs_neg, abs_of_pos (by positivity : 0 < 5 * Real.pi)]
-        linarith [Real.pi_pos]
+        linarith only [hgap, Real.pi_pos]
       have hxl : x ∈ closure (D.lower 0) := by
         change x ∈ closure (nk.bicollarSides psi (axialZero (inv_pos.mpr nk.eps_pos))).compactSide at hx
         rwa [hsides] at hx
@@ -266,10 +269,11 @@ theorem exists_localCapOfCompactSide_outer_radius :
         have hs := spatialNeckScale_pos g v nk.Q_pos
         exact (edist_le_ofReal (by positivity)).mp hedist.le
       have htri := dist_triangle p v (W'.embedding z)
-      linarith [Metric.diam_nonneg (s := {z : M | busemann c z ≤ 0})]
+      exact (htri.trans (add_le_add (le_refl (dist p v)) (hd.trans hsum))).trans
+        (le_add_of_nonneg_right (Metric.diam_nonneg (s := {z : M | busemann c z ≤ 0})))
   · have hcore : x ∈ nk.map '' (univ ×ˢ Icc (-10 : ℝ) 10) := by
       obtain ⟨z, hz, rfl⟩ := hx
-      exact ⟨z, ⟨hz.1, by constructor <;> linarith [hz.2.1, hz.2.2]⟩, rfl⟩
+      exact ⟨z, ⟨hz.1, by constructor <;> linarith only [hz.2.1, hz.2.2]⟩, rfl⟩
     have hv : v ∈ nk.map '' (univ ×ˢ Icc (-10 : ℝ) 10) :=
       ⟨(nk.center, 0), ⟨mem_univ _, by norm_num⟩, nk.center_eq⟩
     have hd := hdiam M J S eps v time nk v hv x hcore
@@ -278,7 +282,8 @@ theorem exists_localCapOfCompactSide_outer_radius :
         (Cd + 11 * Real.pi * Real.sqrt 2) / Real.sqrt (S.scalar time v) :=
       div_le_div_of_nonneg_right (le_add_of_nonneg_right (by positivity)) hscale.le
     have htri := dist_triangle p v x
-    linarith [Metric.diam_nonneg (s := {z : M | busemann c z ≤ 0})]
+    exact (htri.trans (add_le_add (le_refl (dist p v)) (hd.trans hCdle))).trans
+      (le_add_of_nonneg_right (Metric.diam_nonneg (s := {z : M | busemann c z ≤ 0})))
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 

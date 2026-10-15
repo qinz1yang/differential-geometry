@@ -911,23 +911,29 @@ theorem hrestP_of_jointPrefix_bad_coarse_noHtransE_gate_P6F4 :
           (∀ k, ¬ ∃ W : SpatialCanonicalWitness
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False := by
-  obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hpos, hB⟩ :=
-    hrestP_of_jointPrefix_bad_coarse_gate_P6F4.{u}
-  refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hpos, ?_⟩
-  intro ε hε hsmall hεW hεA hεX hεN hεcone
+  refine Exists.imp (fun c₀ => ?_) hrestP_of_jointPrefix_bad_coarse_gate_P6F4.{u}
+  refine And.imp_right ?_
+  refine Exists.imp (fun Cb => ?_)
+  refine Exists.imp (fun Rn => ?_)
+  refine Exists.imp (fun ζ => ?_)
+  refine Exists.imp (fun δ₀ => ?_)
+  refine Exists.imp (fun m₀ => ?_)
+  refine And.imp_right (And.imp_right (And.imp_right (And.imp_right
+    (And.imp_right (And.imp_right ?_)))))
+  intro hB ε hε hsmall hεW hεA hεX hεN hεcone
   have hB₁ := hB ε hε hsmall hεW hεA hεX hεN hεcone
   refine ⟨hB₁.1, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩
   intro P g F q C1f C2f m kk Ctime₀ T₀ Qt ηf Cf cb hcb hL1 hL2 hanti hT₀m hQm hgapJ8 hgapJF hgapJF8
     hcapWL hcenE hfootE hP5L hδq hC1f hC2f hm hm' hC1d hC2d hcan₁ hCt₁
+  refine hB₁.2 hC1 hC2 hCt (P := P) (g := g) (F := F) (q := q) (C1f := C1f) (C2f := C2f) (m := m)
+    (kk := kk) Ctime₀ T₀ Qt (cb := cb) hcb hL1 hL2 hanti hT₀m hQm hgapJ8 hgapJF hgapJF8 hcapWL
+    hcenE hfootE ?_ hcan₁ hCt₁
   have hcb1 : 1 ≤ cb := (GC.LongTime.Ch11.one_le_p6CoarseC_C11GT6.{u} ηf).trans hcb
-  have hE := htransE_of_P5L_P6HD (F := F) (qc := q) (ε := ε) (C1 := C1) (C2 := C2)
+  exact htransE_of_P5L_P6HD (F := F) (qc := q) (ε := ε) (C1 := C1) (C2 := C2)
     (Ctime := Ctime) (C1f := C1f) (C2f := C2f) (m := m) (η₁ := ηf) (C1₁ := cb) (C2₁ := cb)
     (kk := kk) hP5L hδq hε (p6FineEta_pos_C11GT6 hε)
     (GC.LongTime.Ch11.thirteenK_mul_fineEta_le_C11CL3 ε) (GC.LongTime.Ch11.fineEta_le_bJS_C11CL3 ε)
     hcb1 hcb1 hC1f hC2f hm hm' hC1d hC2d
-  exact hB₁.2 hC1 hC2 hCt (P := P) (g := g) (F := F) (q := q) (C1f := C1f) (C2f := C2f) (m := m)
-    (kk := kk) Ctime₀ T₀ Qt (cb := cb) hcb hL1 hL2 hanti hT₀m hQm hgapJ8 hgapJF hgapJF8 hcapWL
-    hcenE hfootE hE hcan₁ hCt₁
 
 /-- **consumer（G1，`_P6F4`）**：G1 ∘ G2 `hfootE_of_fresh_P6F4` 的输出填 HTUBERET
 gate 孪生的 `hfootE″` 槽（类型对齐）；`hεle := hεcone`、`0 < ε < 1/11` 取外层，其余 binder 由 `fun` 的

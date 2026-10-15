@@ -469,9 +469,11 @@ theorem circle_derivative_comparison_KA4
   have hβpos : 0 < β 2 := @KleinerLottApprox.error_pos X _ (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri))
     _ _ _ _ (P.circleAdapted i hi).split
   set ε' := γ + E₀ + β 2 with hε'
-  have hε0 : 0 ≤ ε' := by positivity
+  have hε0 : 0 ≤ ε' := add_nonneg (add_nonneg hγ hE0) hβpos.le
+  have hγε : 1 + γ ≤ 1 + ε' := by linarith only [hE0, hβpos]
   have hxi : x ∈ ball i (200 * ρ i) := by
-    rw [mem_ball]; have := mem_ball.mp hx; linarith
+    rw [mem_ball]
+    linarith only [mem_ball.mp hx, hri]
   set f : TangentSpace 𝓘(ℝ, E3) x →L[ℝ] ℝ² :=
     (ρ j / ρ i) • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x with hfdef
   set gg : TangentSpace 𝓘(ℝ, E3) x →L[ℝ] ℝ² :=
@@ -480,9 +482,10 @@ theorem circle_derivative_comparison_KA4
       Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) := fun v => by
     rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_mul (sq_nonneg _),
       Real.sqrt_sq (inv_pos.mpr hrj).le, Real.sqrt_sq (inv_pos.mpr hri).le]
-    field_simp
+    rw [div_eq_mul_inv, mul_comm (ρ j) (ρ i)⁻¹, mul_assoc,
+      ← mul_assoc (ρ j) (ρ j)⁻¹ _, mul_inv_cancel₀ hrj.ne', one_mul]
   have hfb : ‖f‖ ≤ 1 + ε' := by
-    refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
+    refine ContinuousLinearMap.opNorm_le_bound _ (add_nonneg zero_le_one hε0) fun v => ?_
     have h := circleAdapted_gram_upper_KA2 P hγ hj hxj v
     change ‖(ρ j / ρ i) • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x v‖ ≤ _
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (div_pos hrj hri), hnorm v, ← hsq v]
@@ -492,17 +495,16 @@ theorem circle_derivative_comparison_KA4
         ≤ ρ j / ρ i * ((1 + γ) * Real.sqrt ((ρ j)⁻¹ ^ 2 * g.inner x v v)) :=
           mul_le_mul_of_nonneg_left h hs0
       _ ≤ (1 + ε') * (ρ j / ρ i * Real.sqrt ((ρ j)⁻¹ ^ 2 * g.inner x v v)) := by
-          have : 1 + γ ≤ 1 + ε' := by linarith
-          nlinarith [mul_nonneg hs0 hv0]
+          rw [mul_left_comm]
+          exact mul_le_mul_of_nonneg_right hγε (mul_nonneg hs0 hv0)
   have hgb : ‖gg‖ ≤ 1 + ε' := by
-    refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
+    refine ContinuousLinearMap.opNorm_le_bound _ (add_nonneg zero_le_one hε0) fun v => ?_
     have h := circleAdapted_gram_upper_KA2 P hγ hi hxi v
     rw [hnorm v]
     have hv0 := Real.sqrt_nonneg ((ρ i)⁻¹ ^ 2 * g.inner x v v)
     calc ‖gg v‖ ≤ (1 + γ) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) := h
       _ ≤ (1 + ε') * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) := by
-          have : 1 + γ ≤ 1 + ε' := by linarith
-          nlinarith
+          exact mul_le_mul_of_nonneg_right hγε hv0
   have hrows : ∀ a : Fin 2, ‖(EuclideanSpace.proj a : StrongDual ℝ ℝ²).comp f‖ ≤ 1 + ε' := by
     intro a
     refine (ContinuousLinearMap.opNorm_comp_le _ _).trans ?_
@@ -520,13 +522,14 @@ theorem circle_derivative_comparison_KA4
       hTR a
     refine ⟨ρ i • w₀, ?_, ?_, ?_⟩
     · rw [hnorm, gInner_smul_self, hw₀]
-      have : (ρ i)⁻¹ ^ 2 * (ρ i ^ 2 * 1) = 1 := by field_simp
+      have : (ρ i)⁻¹ ^ 2 * (ρ i ^ 2 * 1) = 1 := by
+        rw [mul_one, ← mul_pow, inv_mul_cancel₀ hri.ne', one_pow]
       rw [this, Real.sqrt_one]
     · have hfe : f (ρ i • w₀) =
           ρ j • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x w₀ := by
         rw [hfdef, smul_apply, map_smul, smul_smul]
         congr 1
-        field_simp
+        exact div_mul_cancel₀ (ρ j) hri.ne'
       rw [hfe]
       exact h1
     · have hge : gg (ρ i • w₀) =
@@ -537,8 +540,7 @@ theorem circle_derivative_comparison_KA4
     hε0 hrows hgb htests
   have hw := (f - A.comp gg).le_opNorm w
   rw [hnorm w] at hw
-  have hcast : ((2 : ℕ) : ℝ) = 2 := by norm_num
-  rw [hcast] at hR
+  norm_num only [Nat.cast_ofNat] at hR
   calc ‖(ρ j / ρ i) • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x w -
         A (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)‖ =
         ‖(f - A.comp gg) w‖ := rfl

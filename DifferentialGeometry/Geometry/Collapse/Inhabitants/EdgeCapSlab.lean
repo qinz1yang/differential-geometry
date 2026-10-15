@@ -115,12 +115,14 @@ theorem slabBoundary_regular (p : productSlab) (hb : slabBoundary p = 0) :
       (fun q : productSlab => (slabCoord q, slabBoundary q)) p) := by
   have hh : rowHeight (p : ℝ × E2) = 4 * capExampleDelta := by
     change 4 * capExampleDelta - rowHeight (p : ℝ × E2) = 0 at hb
-    linarith
+    exact (sub_eq_zero.mp hb).symm
   have hr := rowHeight_boundary_radius (p : ℝ × E2) hh
+  have hdenom : 4 * capExampleDelta ≠ 0 :=
+    mul_ne_zero (by norm_num : (4 : ℝ) ≠ 0) delta_pos.ne'
   have hz : (p : ℝ × E2).2 ≠ 0 := by
     intro hz
     rw [hz, norm_zero, mul_zero] at hr
-    linarith [delta_pos]
+    exact hdenom hr.symm
   have hn : DifferentiableAt ℝ (norm : E2 → ℝ) (p : ℝ × E2).2 :=
     (contDiffAt_norm (n := (1 : ℕ∞ω)) ℝ hz).differentiableAt (by norm_num)
   let L : E2 →L[ℝ] ℝ := fderiv ℝ (norm : E2 → ℝ) (p : ℝ × E2).2
@@ -160,7 +162,7 @@ theorem slabBoundary_regular (p : productSlab) (hb : slabBoundary p = 0) :
       (p : ℝ × E2).2)) = v.2
     rw [map_smul, smul_eq_mul, hL]
     rw [mul_left_comm, hr]
-    field_simp [delta_pos.ne']
+    rw [div_mul_cancel₀ _ hdenom, neg_neg]
 
 def diskRadius : ℝ := 4 * capExampleDelta / capExampleEpsilon
 

@@ -76,14 +76,14 @@ theorem exists_diagonal_basepoint_cap_transport
                   cap'.chain.lo j = 0 ∧ cap'.chain.hi j = 1) ∧
                 (∀ y ∈ cap'.tube, 10000 / Real.sqrt (F.S.scalar (-tau (rho i)) (q (rho i))) ≤
                   metricDistance (F.S.base.metric (-tau (rho i))) (q (rho i)) y) := by
-  obtain ⟨p, hp⟩ := cylinderDiagonalQuotientMap_surjective (d.symm P.basepoint)
+  rcases cylinderDiagonalQuotientMap_surjective (d.toEquiv.symm P.basepoint) with ⟨p, hp⟩
   have hpbase : d (cylinderDiagonalQuotientMap p) = P.basepoint :=
-    (congrArg d hp).trans (d.apply_symm_apply P.basepoint)
+    (congrArg d hp).trans (d.toEquiv.apply_symm_apply P.basepoint)
   have hbpos : 0 < neckModelTolerance alpha := neckModelTolerance_pos ha
   have hbsmall : neckModelTolerance alpha < 1 / 11 :=
-    (neckModelTolerance_le alpha).trans_lt (by linarith)
-  obtain ⟨L, r, C, hL, hpL, hr, hC, cap, hcore, htube, hmap, hmodelCount, hmodelChain, hdepth, hK⟩ :=
-    exists_canonicalWitness_diagonal_shrinking_model Sm d hmetric hbpos hbsmall p 40000
+    (neckModelTolerance_le alpha).trans_lt (by linarith only [ha, hsmall])
+  rcases exists_canonicalWitness_diagonal_shrinking_model Sm d hmetric hbpos hbsmall p 40000 with
+    ⟨L, r, C, hL, hpL, hr, hC, cap, hcore, htube, hmap, hmodelCount, hmodelChain, hdepth, hK⟩
   have hscalar : Sm.scalar 0 P.basepoint = 1 := scalar_eq_one_of_diagonal_shrinking_model Sm d hmetric _
   have hcompareOne := fun K hK order delta hdelta => hcompare K hK 1 zero_lt_one order delta hdelta
   have hlim := tendsto_original_base_scalar_of_backward_comparisons F tau htau q Phi Sm
@@ -97,27 +97,28 @@ theorem exists_diagonal_basepoint_cap_transport
   have hwidth : (L + 1) - L < (2 * alpha)⁻¹ := by
     have hlt : 2 * alpha < 1 := hsmall.trans (by norm_num)
     have hi : 1 < (2 * alpha)⁻¹ := (one_lt_inv₀ (by positivity : 0 < 2 * alpha)).mpr hlt
-    linarith
-  obtain ⟨_nk, _hsource, _hnkmap, hsourceChains⟩ := exists_diagonal_tube_chain_of_backward_comparisons
+    simpa only [add_sub_cancel_left] using hi
+  rcases exists_diagonal_tube_chain_of_backward_comparisons
     F tau htau q Phi Sm hSm d hmetric b hsigma hcompare ha hsmall p.1 L (L + 1) hL
-      (by linarith) hwidth
+      (lt_add_one L) hwidth with ⟨_nk, _hsource, _hnkmap, hsourceChains⟩
   let _ : LocallyCompactSpace P.M := ChartedSpace.locallyCompactSpace ThreeSpace P.M
   let _ : RegularSpace P.M := inferInstance
-  obtain ⟨O, hOo, hUO, _hOuniv, hOc⟩ := exists_open_between_and_isCompact_closure
-    cap.isCompact_carrier isOpen_univ (subset_univ _)
+  rcases exists_open_between_and_isCompact_closure
+    cap.isCompact_carrier isOpen_univ (subset_univ _) with ⟨O, hOo, hUO, _hOuniv, hOc⟩
   have hbuffer : d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-(L + 1)) (L + 1))) ⊆
       interior (closure O) := hUO.trans (by
     calc
       O = interior O := hOo.interior_eq.symm
       _ ⊆ interior (closure O) := interior_mono subset_closure)
-  obtain ⟨N, hN⟩ := Phi.source_subset hOc
+  rcases Phi.source_subset hOc with ⟨N, hN⟩
   refine ⟨p, hpbase, L, r, C, hL, hpL, hr, hC, cap, hcore, htube, hmap, hmodelCount, hmodelChain, hfar, hK, hlim,
     closure O, hOc, hbuffer, ?_⟩
   filter_upwards [eventually_ge_atTop N, hsourceChains, hdeep] with i hi hci hdi
-  obtain ⟨ns, hns, _hinside, chain, hcount, hchain⟩ := hci
+  rcases hci with ⟨ns, hns, _hinside, chain, hcount, hchain⟩
   have hsrc : d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-(L + 1)) (L + 1))) ⊆
       (Phi.partialDiffeomorph i).source := (hUO.trans subset_closure).trans (hN i hi)
-  have htol : neckModelTolerance alpha ≤ 2 * alpha := (neckModelTolerance_le alpha).trans (by linarith)
+  have htol : neckModelTolerance alpha ≤ 2 * alpha :=
+    (neckModelTolerance_le alpha).trans (by linarith only [ha])
   let cap0 := cap.monoEps htol hsmall
   have hcExists : ∃ hc : OrderedNeckChain F.S (2 * alpha) (-tau (rho i))
       ((Phi.partialDiffeomorph i) '' cap0.tube), hc.count = 1 ∧
@@ -131,7 +132,7 @@ theorem exists_diagonal_basepoint_cap_transport
     have hh : property (Phi.map i '' (d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L (L + 1))))) := by
       refine ⟨chain, hcount, ?_⟩
       intro j
-      obtain ⟨hcenter, hneckmap, hlo, hhi⟩ := hchain j
+      rcases hchain j with ⟨hcenter, hneckmap, hlo, hhi⟩
       refine ⟨hcenter, ?_, hlo, by simpa only [add_sub_cancel_left] using hhi⟩
       intro z
       calc
@@ -141,14 +142,14 @@ theorem exists_diagonal_basepoint_cap_transport
     have hset : Phi.map i '' (d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L (L + 1)))) =
         (Phi.partialDiffeomorph i) '' cap0.tube := congrArg (fun V : Set P.M => Phi.map i '' V) htube.symm
     exact Eq.mp (congrArg property hset) hh
-  obtain ⟨hc, hhc, hhcfields⟩ := hcExists
+  rcases hcExists with ⟨hc, hhc, hhcfields⟩
   let cap' := cap0.map (Phi.partialDiffeomorph i) hsrc hc
   have hbase : (Phi.partialDiffeomorph i) (d (cylinderDiagonalQuotientMap p)) = q (rho i) := by
     rw [hpbase]
     exact Phi.basepoint_map i
   refine ⟨hN i hi, ?_⟩
-  have hout : ∃ cap' : LocalCap F.S (2 * alpha)
-      ((Phi.partialDiffeomorph i) (d (cylinderDiagonalQuotientMap p))) (-tau (rho i))
+  let transportedCapAt (x : F.M) : Prop := ∃ cap' : LocalCap F.S (2 * alpha)
+      x (-tau (rho i))
       (Phi.map i '' (d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-(L + 1)) (L + 1))))),
       cap'.core.carrier = Phi.map i '' cap.core.carrier ∧ cap'.tube = Phi.map i '' cap.tube ∧
       cap'.tubeMap = cap.tubeMap.trans (Phi.partialDiffeomorph i) ∧ cap'.chain.count = 1 ∧
@@ -156,9 +157,10 @@ theorem exists_diagonal_basepoint_cap_transport
         (∀ z : Cylinder, (cap'.chain.necks j).map z = Phi.map i (d (cylinderDiagonalQuotientMap (z.1, z.2 + L)))) ∧
         cap'.chain.lo j = 0 ∧ cap'.chain.hi j = 1) ∧
       (∀ y ∈ cap'.tube, 10000 / Real.sqrt (F.S.scalar (-tau (rho i)) (q (rho i))) ≤
-        metricDistance (F.S.base.metric (-tau (rho i))) (q (rho i)) y) := by
+        metricDistance (F.S.base.metric (-tau (rho i))) (q (rho i)) y)
+  have hout : transportedCapAt ((Phi.partialDiffeomorph i) (d (cylinderDiagonalQuotientMap p))) := by
     exact ⟨cap', rfl, rfl, rfl, hhc, hhcfields, hdi⟩
-  rwa [hbase] at hout
+  exact Eq.mp (congrArg transportedCapAt hbase) hout
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 

@@ -59,12 +59,16 @@ theorem torC1_register_rows_OFC (K : ℕ) :
   refine ⟨T, hT, hlc, R, ?_⟩
   have hΛz : 20 * (T.T₀Low R.stage R.later.circle R.later.excl R.later.err R.later.scale
       R.later.split.b R.later.split.β₁ / 20) ≤ T.T₀Low R.stage R.later.circle R.later.excl
-      R.later.err R.later.scale R.later.split.b R.later.split.β₁ := le_of_eq (by ring)
+      R.later.err R.later.scale R.later.split.b R.later.split.β₁ := le_of_eq (by
+    rw [mul_comm (20 : ℝ), div_mul_cancel₀ _ (by norm_num)])
   have hR := h R 5 R.later.circle.γ 0 _ le_rfl R.later.ε₀_pos hΛz (torRegOrigin_OFC R)
   obtain ⟨C, hC, -⟩ := hR
-  exact ⟨C, hC, torRegChain_records_OFC R hT hlc C, torRegChain_gaf07_circle_OFC R hT hlc C,
-    torRegChain_edp01_OFC R hT hlc C, fun oM =>
-      ⟨torRegChain_gaf07_strong_OFC R hT hlc C le_rfl oM,
-        torRegChain_zsp02_strong_OFC R hT hlc C (by norm_num) oM⟩⟩
+  refine ⟨C, hC, ?_, ?_, ?_, ?_⟩
+  · exact torRegChain_records_OFC R hT hlc C
+  · exact torRegChain_gaf07_circle_OFC R hT hlc C
+  · exact torRegChain_edp01_OFC R hT hlc C
+  · intro oM
+    exact ⟨torRegChain_gaf07_strong_OFC R hT hlc C le_rfl oM,
+      torRegChain_zsp02_strong_OFC R hT hlc C (by norm_num) oM⟩
 
 end DifferentialGeometry.Geometry.Collapse

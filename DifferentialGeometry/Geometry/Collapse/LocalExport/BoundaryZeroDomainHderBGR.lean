@@ -160,8 +160,6 @@ theorem zeroBind_hder_of_BGR {Hd : ℝ} (hHd : 0 ≤ Hd)
   have hFd := C.mdifferentiableAt_original_BGR p.val
   have h1 := mvfderiv_clm_comp_val_BGR (augIntProjCLM_BAUGC (ι := S.IntTag_BAUGA)
     (κ := Fin S.packet.cusp.count)) C.toChain.E p hEd v
-  have h2 := mvfderiv_clm_comp_val_BGR (augIntProjCLM_BAUGC (ι := S.IntTag_BAUGA)
-    (κ := Fin S.packet.cusp.count)) S.boundaryOriginalMap p hFd v
   have e1 : mvfderiv 𝓘(ℝ, E3) C.toChain.zeroBindMap_BGR p v =
       augIntProjCLM_BAUGC (ι := S.IntTag_BAUGA) (κ := Fin S.packet.cusp.count)
         (mvfderiv W.model C.toChain.E p.val (mfderiv (𝓡 3) W.model Subtype.val p v)) := h1

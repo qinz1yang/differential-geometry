@@ -71,6 +71,18 @@ private theorem cuspTruncationMap_smooth :
   (contMDiff_id.prodMap truncationHeight_smooth).comp
     torusMonodromyPolarDiffeomorph.{u}.contMDiff
 
+private theorem truncationHeight_prodMap_injective_derivative (p : Torus × unitInterval) :
+    Injective (mfderiv torusMonodromyCylinderModel halfCollarModel
+      (Prod.map id truncationHeight) p) := by
+  rw [mfderiv_prodMap mdifferentiableAt_id
+    (truncationHeight_smooth.mdifferentiableAt (by simp)), mfderiv_id]
+  intro v w hvw
+  change (v.1, mfderiv (𝓡∂ 1) (𝓡∂ 1) truncationHeight p.2 v.2) =
+    (w.1, mfderiv (𝓡∂ 1) (𝓡∂ 1) truncationHeight p.2 w.2) at hvw
+  have hfst := congrArg Prod.fst hvw
+  have hsnd := congrArg Prod.snd hvw
+  exact Prod.ext hfst (truncationHeight_injective_derivative p.2 hsnd)
+
 private theorem cuspTruncationMap_immersion (x : (productSet.{u} 2)) :
     Injective (mfderiv (𝓡∂ 3) halfCollarModel cuspTruncationMap.{u} x) := by
   change Injective (mfderiv (𝓡∂ 3) halfCollarModel
@@ -80,27 +92,12 @@ private theorem cuspTruncationMap_immersion (x : (productSet.{u} 2)) :
     (I' := torusMonodromyCylinderModel) (I'' := halfCollarModel) x
     ((contMDiff_id.prodMap truncationHeight_smooth).mdifferentiableAt (by simp))
     (torusMonodromyPolarDiffeomorph.{u}.contMDiff.mdifferentiableAt (by simp))]
-  have hi : Injective (mfderiv torusMonodromyCylinderModel halfCollarModel
-      (Prod.map id truncationHeight) (torusMonodromyPolarDiffeomorph.{u} x)) := by
-    rw [mfderiv_prodMap mdifferentiableAt_id
-      (truncationHeight_smooth.mdifferentiableAt (by simp)), mfderiv_id]
-    intro v w hvw
-    change (v.1, mfderiv (𝓡∂ 1) (𝓡∂ 1) truncationHeight
-      (torusMonodromyPolarDiffeomorph.{u} x).2 v.2) =
-      (w.1, mfderiv (𝓡∂ 1) (𝓡∂ 1) truncationHeight
-        (torusMonodromyPolarDiffeomorph.{u} x).2 w.2) at hvw
-    apply Prod.ext
-    · have hh := congrArg
-        (fun z : TangentSpace halfCollarModel
-          (Prod.map id truncationHeight (torusMonodromyPolarDiffeomorph.{u} x)) => z.1) hvw
-      exact hh
-    · exact truncationHeight_injective_derivative _ (congrArg Prod.snd hvw)
   have hj : Injective (mfderiv (𝓡∂ 3) torusMonodromyCylinderModel
       torusMonodromyPolarDiffeomorph.{u} x) := by
     rw [← Diffeomorph.mfderivToContinuousLinearEquiv_coe
       torusMonodromyPolarDiffeomorph.{u} (by simp)]
     exact (torusMonodromyPolarDiffeomorph.{u}.mfderivToContinuousLinearEquiv (by simp) x).injective
-  exact hi.comp hj
+  exact (truncationHeight_prodMap_injective_derivative _).comp hj
 
 def cuspTruncationMetric : SmoothRiemannianMetric
     (𝓡∂ 3) (productSet.{u} 2) :=

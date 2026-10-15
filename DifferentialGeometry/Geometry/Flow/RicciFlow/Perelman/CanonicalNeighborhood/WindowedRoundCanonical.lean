@@ -47,9 +47,9 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_round_component
   have hCgrad : 2 * windowedGoodPointConstant (2 * C2) ≤ C :=
     (le_max_right _ _).trans (le_max_right _ _)
   have hCtime : windowedGoodPointConstant (2 * C2) ≤ C := by
-    linarith [windowedGoodPointConstant_pos (2 * C2)]
-  have hC2pos : 0 < C2 := by linarith
-  refine ⟨C, (by linarith), ?_⟩
+    linarith only [hCgrad, windowedGoodPointConstant_pos (2 * C2)]
+  have hC2pos : 0 < C2 := lt_of_lt_of_le zero_lt_one hC2
+  refine ⟨C, (by linarith only [hC4, hC2]), ?_⟩
   intro eps heps hepshalf
   obtain ⟨eta, heta, heta1, d, hd, hroundTransfer⟩ :=
     exists_windowedModelWitness_round_component_of_model_round_component.{u} heps hepshalf
@@ -70,7 +70,7 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_round_component
   have hdrest' := hdrest.trans (min_le_right _ _)
   have hdE : delta ≤ E⁻¹ := hdrest'.trans (min_le_left _ _)
   have hdradius : delta ≤ (4 * C1)⁻¹ ^ 2 := hdrest'.trans (min_le_right _ _)
-  have hd4 : delta ≤ 1 / 4 := by linarith
+  have hd4 : delta ≤ 1 / 4 := hd16.trans (by norm_num)
   have hsmall : 486 * C2 * (1 + 3 * C2) * delta ≤ 1 := by
     have hh := mul_le_mul_of_nonneg_left hdE hE.le
     rwa [mul_inv_cancel₀ hE.ne'] at hh
@@ -81,26 +81,26 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_round_component
         ring
       _ ≤ modelRadius delta := modelRadius_anti W.eps_pos hdradius
   let K : CanonicalWitness W.model.S eta (2 * C1) C2 W.model.basepoint 0 :=
-    K0.enlargeConstants (by linarith) le_rfl
+    K0.enlargeConstants (by linarith only [hC1]) le_rfl
   have hKuniv : K.domain.carrier = univ := hK0univ
   have hKouter : K.domain.carrier ⊆ riemannianBallOf (W.model.S.base.metric 0)
       W.model.basepoint (2 * C1) := by
     have hr : K0.radius ≤ C1 := by
       simpa only [hbase, Real.sqrt_one, div_one] using K0.radius_upper
-    exact K0.inside_ball.trans (riemannianBallOf_mono _ _ (by linarith))
+    exact K0.inside_ball.trans (riemannianBallOf_mono _ _ (by linarith only [hr, hC1]))
   obtain ⟨r, hrlo, hrhi, hrin, hrout⟩ := W.exists_source_image_radius_of_reserve K
     (a := 2 * C1) (b := 2 * C1) (margin := 1 / 2)
-    (by linarith) (by norm_num; exact hd16) (by linarith)
-    (le_max_left _ _) (by linarith) (by rw [hKuniv]; exact subset_univ _)
-    hKouter (by linarith)
-  rw [max_eq_left (by linarith : (2 : ℝ) ≤ 2 * C1)] at hrhi
+    (hd16.trans (by norm_num)) (by norm_num; exact hd16) (by linarith only [hC1])
+    (le_max_left _ _) (by linarith only [hbuffer, hC1]) (by rw [hKuniv]; exact subset_univ _)
+    hKouter (by linarith only [hC1])
+  rw [max_eq_left (by linarith only [hC1] : (2 : ℝ) ≤ 2 * C1)] at hrhi
   let U := W.canonicalDomainImage K hbuffer
   have hwhole : U.carrier = connectedComponent x :=
     W.image_canonical_domain_eq_connectedComponent_of_isOpen K hbuffer
       (by rw [hKuniv]; exact isOpen_univ)
   have R_univ : RoundComponent W.model.S eta W.model.basepoint 0 univ := hK0univ ▸ R
   obtain ⟨R'⟩ := hroundTransfer W hdd R_univ
-  have hCinv2 : C⁻¹ ≤ (2 * C2)⁻¹ := inv_anti₀ (by positivity) (by linarith)
+  have hCinv2 : C⁻¹ ≤ (2 * C2)⁻¹ := inv_anti₀ (by positivity) (by linarith only [hC4, hC2])
   have hmodel : ∀ s ∈ Icc (-(4 : ℝ)) 0, ∀ y ∈
       riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint 2,
         W.model.rmNormSq s y ≤ (2 * C2) ^ 2 := by
@@ -109,12 +109,12 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_round_component
     have hscalar := (K0.scalar_bounds y (by rw [hK0univ]; exact mem_univ y)).2
     rw [hbase, mul_one] at hscalar
     have hh := hlim.rmNormSq_le_of_terminal_scalar_le W.model (by simp [ThreeSpace]) hs.2 y hscalar
-    nlinarith [sq_nonneg C2]
+    nlinarith only [hh, sq_nonneg C2]
   refine ⟨{
     Q_pos := W.scalar_pos
     time_mem := W.time_mem
     eps_pos := heps
-    eps_lt_one := by linarith
+    eps_lt_one := by linarith only [hepshalf]
     domain := U
     center_inside := W.mem_interior_canonicalDomainImage K hbuffer
     radius := r
@@ -131,7 +131,7 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_round_component
   · rintro y ⟨z, hz, rfl⟩
     have hb := W.scalar_bounds_on_canonical_domain K hd4 hbuffer hsmall hz
     exact ⟨(mul_le_mul_of_nonneg_right hCinv2 W.scalar_pos.le).trans hb.1,
-      hb.2.trans (mul_le_mul_of_nonneg_right (by linarith : 2 * C2 ≤ C) W.scalar_pos.le)⟩
+      hb.2.trans (mul_le_mul_of_nonneg_right (by linarith only [hC4, hC2] : 2 * C2 ≤ C) W.scalar_pos.le)⟩
   · rintro y ⟨z, hz, rfl⟩
     exact (W.curvature_bound_on_canonical_domain K hd4 hbuffer hz).trans
       (mul_le_mul_of_nonneg_right hCcurv W.scalar_pos.le)

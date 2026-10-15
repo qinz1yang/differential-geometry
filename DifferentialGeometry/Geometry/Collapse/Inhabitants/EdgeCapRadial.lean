@@ -77,7 +77,8 @@ theorem capRayPoint_angular_metric (θ : AddCircle (1 : ℝ)) (r : ℝ)
       (mfderiv 𝓘(ℝ, ℝ) (𝓡 2) (fun a : AddCircle (1 : ℝ) => capRayPoint a r) θ w) =
       smallFlatCircleMetric.inner θ v w := by
   have hrpos : 0 < r := by
-    nlinarith [transitionEnd_pos, inv_pos.mpr capExampleEpsilon_pos]
+    exact (mul_pos_iff_of_pos_left (inv_pos.mpr capExampleEpsilon_pos)).mp
+      (transitionEnd_pos.trans_le hr)
   have hsrc : (θ, r) ∈ (capPolarPartial capExampleEpsilon capExampleEpsilon_pos).source :=
     (capPolarPartial_source _ _).mpr hrpos
   have hC : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞

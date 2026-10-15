@@ -89,7 +89,7 @@ theorem exists_uniform_curvature_derivative_bound_of_standard_metric_close_on_op
   have hB : 0 ≤ B := add_nonneg hε.le (mul_nonneg hsum hθ)
   obtain ⟨P, hP, hcurv⟩ :=
     exists_pos_bound_intrinsic_curvature_derivative_of_metric_jets_on_opens j ε B hε hB
-  refine ⟨ε, P ^ 2, hε, by positivity, ?_⟩
+  refine ⟨ε, P ^ 2, hε, pow_pos hP 2, ?_⟩
   intro U g S τ hτ x hclose
   obtain ⟨heq, _, htime⟩ := hstd S.val θ hθ le_rfl (hlife S) (hRm S)
   let G := metric.restrictOpen U
@@ -99,11 +99,11 @@ theorem exists_uniform_curvature_derivative_bound_of_standard_metric_close_on_op
     change Λ⁻¹ * G.inner x v v ≤ H.inner x v v at href
     have hd := metricDifference_abs_le g H G x v v
     rw [mul_assoc, Real.mul_self_sqrt (metric_inner_self_nonneg G x v)] at hd
-    have hd' := hd.trans (mul_le_mul_of_nonneg_right (hclose 0 (by omega))
+    have hd' := hd.trans (mul_le_mul_of_nonneg_right (hclose 0 (Nat.zero_le _))
       (metric_inner_self_nonneg G x v))
     have hb := (abs_le.mp hd').1
-    dsimp only [ε] at *
-    linarith
+    dsimp only [ε] at hb ⊢
+    linarith only [href, hb]
   have hj (i : ℕ) (hi : i ≤ j + 2) : metricDerivNorm i g G G x ≤ B := by
     have htime' := htime i τ hτ 0 ⟨le_rfl, hθ⟩ x.val
     rw [S.val.initial, sub_zero, abs_of_nonneg hτ.1] at htime'
@@ -112,7 +112,7 @@ theorem exists_uniform_curvature_derivative_bound_of_standard_metric_close_on_op
       rw [metricDerivNorm_restrictOpen]
       exact htime'
     have hbudget : L i ≤ ∑ k ∈ Finset.range (j + 3), L k :=
-      Finset.single_le_sum (fun k _ => hL k) (Finset.mem_range.mpr (by omega))
+      Finset.single_le_sum (fun k _ => hL k) (Finset.mem_range.mpr (Nat.lt_succ_of_le hi))
     have htail := mul_le_mul hbudget hτ.2 hτ.1 hsum
     exact (metricDerivNorm_triangle i g H G G x).trans
       (add_le_add (hclose i hi) (hrest.trans htail))

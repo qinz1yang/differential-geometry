@@ -64,15 +64,14 @@ theorem exists_finite_model_surface_factor_sphere_or_flat_torus
       Nonempty (S ≃ₜ {x : N // (e x).fst = 0}) ∧
       (Nonempty (S ≃ₘ⟮𝓡 2, 𝓡 2⟯ Metric.sphere (0 : E3) 1) ∨
         Nonempty (S ≃ₘ⟮𝓡 2, 𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)⟯ (AddCircle (1 : ℝ) × AddCircle (1 : ℝ)))) := by
-  obtain ⟨-, -, N, mN, cN, hMN, G, -, -, oN, hprop, hRiem, hconn, -, -, -, -, -, -, -, hsecG, W, m,
-      -, hcpt, hdiam, -, e, -, -, -, -⟩ :=
+  obtain ⟨_, _, N, mN, cN, hMN, G, _, _, oN, hprop, hRiem, hconn, _, _, _, _, _, _, _, hsecG, W, m,
+      _, hcpt, hdiam, _, e, _, _, _, _⟩ :=
     exists_finite_model_compact_surface_factor K hK hr hv A g hmetric p o hvol hcurv hη hL hsec Φ
       hδ hD
   let := mN
   let := cN
   let := m
-  obtain ⟨S, mS, cS, iS, hc, hconn', ho, hφ, htype⟩ :=
-    surfaceFactor_sphere_or_flat_torus_of_finite_limit K hK G hRiem hsecG oN hdiam e
-  exact ⟨N, mN, W, m, e, S, mS, cS, iS, hc, hconn', ho, hφ, htype⟩
+  refine ⟨N, mN, W, m, e, ?_⟩
+  exact surfaceFactor_sphere_or_flat_torus_of_finite_limit K hK G hRiem hsecG oN hdiam e
 
 end DifferentialGeometry.Geometry.Collapse

@@ -131,10 +131,10 @@ theorem exists_original_annular_strainer_constants {σ : ℝ} (hσ : 0 < σ) (h�
   -- The angle at `q` of `(q; p, z)` at curvature `-(1/60)²`.
   have hangle0 : π - θ < comparisonAngleNegCurvature ((1 / 60) ^ 2) D D (dist p z) := by
     apply pi_sub_lt_comparisonAngle_equal (by norm_num) hDpos hpz_nonneg hpz_up
-      (by nlinarith) hθ.le
+      (by nlinarith only [hq2]) hθ.le
     rw [div_lt_iff₀ hDpos]
-    have : 4 * (2 * D - dist p z) < 60 * δ := by linarith
-    nlinarith
+    have : 4 * (2 * D - dist p z) < 60 * δ := by linarith only [hpz_low]
+    nlinarith only [this, hδ2, hq1, hcosθ]
   refine ⟨z, hqz, by linarith, by rw [hqp, hqz]; exact hangle0, ?_, ?_⟩
   · intro x hx hxz
     have hpB : p ∈ ball p 21 := mem_ball_self (by norm_num)
@@ -205,14 +205,21 @@ theorem exists_original_annular_strainer_constants {σ : ℝ} (hσ : 0 < σ) (h�
     have hlams : lam * s = L := by
       rw [hs]
       field_simp
-    have hc_up : lam * dist a b ≤ L + L := by nlinarith
-    have hc_low : 2 * L * cos (θ / 2) < lam * dist a b := by nlinarith
+    have hc_up : lam * dist a b ≤ L + L := by
+      calc
+        lam * dist a b ≤ lam * (2 * s) := mul_le_mul_of_nonneg_left hab_up hlampos.le
+        _ = L + L := by rw [mul_left_comm, hlams]; ring
+    have hc_low : 2 * L * cos (θ / 2) < lam * dist a b := by
+      calc
+        2 * L * cos (θ / 2) = lam * (2 * s * cos (θ / 2)) := by rw [← hlams]; ring
+        _ < lam * dist a b := mul_lt_mul_of_pos_left hchord hlampos
     have hfinal : π - σ < comparisonAngleNegCurvature (sqrt σ ^ 2) L L (lam * dist a b) := by
       apply pi_sub_lt_comparisonAngleNegCurvature_of_excess (sqrt_nonneg σ) hLpos hLpos
         (by rw [sub_self, abs_zero]; positivity) hc_up hσ.le
       have hK : 0 < cosh (sqrt σ * (L + L)) := cosh_pos _
       rw [div_lt_iff₀ (by positivity)]
-      have hexcess : L + L - lam * dist a b < 2 * L * (1 - cos (θ / 2)) := by linarith
+      have hexcess : L + L - lam * dist a b < 2 * L * (1 - cos (θ / 2)) := by
+        linarith only [hc_low]
       have h1 : cosh (sqrt σ * (L + L)) * (L + L - lam * dist a b) * (L + L) <
           cosh (sqrt σ * (L + L)) * (2 * L * (1 - cos (θ / 2))) * (L + L) := by
         apply mul_lt_mul_of_pos_right _ (by positivity)
@@ -223,7 +230,7 @@ theorem exists_original_annular_strainer_constants {σ : ℝ} (hσ : 0 < σ) (h�
         ring
       have h3 : (4 * cosh (sqrt σ * (σ⁻¹ + σ⁻¹)) * (1 - cos (θ / 2))) * (L * L) <
           (1 - cos σ) * (L * L) := mul_lt_mul_of_pos_right hθbudget (by positivity)
-      linarith
+      exact (h1.trans_eq h2).trans h3
     rw [sq_sqrt hσ.le] at hfinal
     refine ⟨a, b, hqa, hqb, by rw [hqa, hap]; ring, by rw [hqb, hbz]; ring, ?_⟩
     rw [hqa, hqb, hlams]

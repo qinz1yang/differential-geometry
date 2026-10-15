@@ -616,23 +616,32 @@ theorem eigenvectorChartRHSDiff_wkpNorm_le_uniform
         rw [diffRHSAggregate_succ, hH_def, hD_def, Fin.snoc_init_self]
       rw [h_target_aggr]
       set C' : ℝ := max Cstep (2 * Cstep * Cih) with hC'_def
-      have hCih_nn' : 0 ≤ Cih := hCih_nn
       have hC'_nn : 0 ≤ C' := le_max_of_le_left hCstep_nn
       rw [mul_add, mul_add, mul_add, add_assoc]
       have h_head_le :
           ENNReal.ofReal Cstep * H
             ≤ ENNReal.ofReal ((i.fst.val)⁻¹ * C') * H := by
-        gcongr
-        have h1 : Cstep ≤ C' := le_max_left _ _
-        nlinarith [h1, hμ_inv_ge_one, hC'_nn, hCstep_nn]
+        have hcoef : Cstep ≤ (i.fst.val)⁻¹ * C' :=
+          le_trans (le_max_left _ _) (by
+            simpa only [one_mul] using
+              mul_le_mul_of_nonneg_right hμ_inv_ge_one hC'_nn)
+        exact mul_le_mul' (ENNReal.ofReal_le_ofReal hcoef) (le_refl H)
       have h_tail_one :
           ENNReal.ofReal Cstep * (ENNReal.ofReal ((i.fst.val)⁻¹ * Cih) * D)
             ≤ ENNReal.ofReal ((i.fst.val)⁻¹ * C' / 2) * D := by
         rw [← mul_assoc, ← ENNReal.ofReal_mul hCstep_nn]
-        gcongr
         have h2C : 2 * Cstep * Cih ≤ C' := le_max_right _ _
-        have h_cs_ci_nn : 0 ≤ Cstep * Cih := mul_nonneg hCstep_nn hCih_nn'
-        nlinarith [h2C, hμ_inv_ge_one, hμ_inv_nn, h_cs_ci_nn]
+        have h_half : Cstep * Cih ≤ C' / 2 :=
+          (le_div_iff₀ (by norm_num : (0 : ℝ) < 2)).2 (by
+            simpa only [mul_assoc, mul_comm, mul_left_comm] using h2C)
+        have hcoef : Cstep * ((i.fst.val)⁻¹ * Cih) ≤ (i.fst.val)⁻¹ * C' / 2 := by
+          calc
+            Cstep * ((i.fst.val)⁻¹ * Cih) = (i.fst.val)⁻¹ * (Cstep * Cih) :=
+              mul_left_comm _ _ _
+            _ ≤ (i.fst.val)⁻¹ * (C' / 2) :=
+              mul_le_mul_of_nonneg_left h_half hμ_inv_nn
+            _ = (i.fst.val)⁻¹ * C' / 2 := (mul_div_assoc _ _ _).symm
+        exact mul_le_mul' (ENNReal.ofReal_le_ofReal hcoef) (le_refl D)
       have h_tail_combine :
           ENNReal.ofReal ((i.fst.val)⁻¹ * C' / 2) * D
               + ENNReal.ofReal ((i.fst.val)⁻¹ * C' / 2) * D

@@ -161,10 +161,9 @@ theorem loopKL_core_FXC2 (ℓ : LoopLen_FXC2) {R δ : ℝ} (hR : 0 < R) (hδ : 0
   have hℓ0 : 0 < ℓ.1 := ℓ.2
   have hRδ : R / δ ≤ ℓ.1 / 4 := by
     have : 4 * R / δ = 4 * (R / δ) := by ring
-    linarith
+    linarith only [hℓ, this]
   have hδinv : R * δ⁻¹ ≤ ℓ.1 / 4 := by
-    have : R / δ = R * δ⁻¹ := div_eq_mul_inv R δ
-    linarith
+    simpa only [div_eq_mul_inv] using hRδ
   obtain ⟨a, hbase⟩ := exists_shift_base_FXC2 ℓ.2 ((loopDiffeo_FXC2 ℓ).symm p)
   have hcover := winLift_cover_FXC2 ℓ.2 a
   have hmem := winLift_mem_FXC2 ℓ.2 a
@@ -174,7 +173,8 @@ theorem loopKL_core_FXC2 (ℓ : LoopLen_FXC2) {R δ : ℝ} (hR : 0 < R) (hδ : 0
   have hdist := loopDist_eq_window_FXC2 ℓ.2 a
   generalize winLift_FXC2 ℓ.2 a = W at hcover hmem huniq hdist
   generalize hp0 : (loopDiffeo_FXC2 ℓ).symm p = p0 at hbase
-  have hWp : W p0 = (p0.1, 0) := huniq hbase ⟨by linarith, by simp; linarith⟩
+  have hWp : W p0 = (p0.1, 0) :=
+    huniq hbase ⟨by linarith only [hℓ0], by dsimp only; linarith only [hℓ0]⟩
   -- the height of a window lift is bounded by the distance to the base point
   have hheight : ∀ x0 : SphereLoop_FXC2, |(W x0).2| ≤ loopDist_FXC2 ℓ.1 ℓ.2 x0 p0 := by
     intro x0
@@ -183,12 +183,12 @@ theorem loopKL_core_FXC2 (ℓ : LoopLen_FXC2) {R δ : ℝ} (hR : 0 < R) (hδ : 0
       rw [hWp]
       simp only [sub_zero]
       rw [abs_le]
-      constructor <;> linarith [hw.1, hw.2]
+      constructor <;> linarith only [hw.1, hw.2]
     rw [hdist x0 p0 h1]
     have := cyl_snd_le_dist_FXC2 (W x0) (W p0)
     rw [hWp] at this
     rw [hWp]
-    simpa using this
+    simpa only [sub_zero] using this
   have hsmall : ∀ x : LoopC_FXC2 ℓ, R⁻¹ * loopDist_FXC2 ℓ.1 ℓ.2 ((loopDiffeo_FXC2 ℓ).symm x) p0 <
       δ⁻¹ → |(W ((loopDiffeo_FXC2 ℓ).symm x)).2| < R * δ⁻¹ := by
     intro x hx
@@ -196,7 +196,7 @@ theorem loopKL_core_FXC2 (ℓ : LoopLen_FXC2) {R δ : ℝ} (hR : 0 < R) (hδ : 0
     have h2 : loopDist_FXC2 ℓ.1 ℓ.2 ((loopDiffeo_FXC2 ℓ).symm x) p0 < R * δ⁻¹ := by
       have := mul_lt_mul_of_pos_left hx hR
       rwa [← mul_assoc, mul_inv_cancel₀ hR.ne', one_mul] at this
-    linarith
+    exact h1.trans_lt h2
   refine ⟨@KleinerLottApprox.mk (LoopC_FXC2 ℓ) (WithLp 2 (ℝ × Z))
     ((loopMS3_FXC2 ℓ).rescale R⁻¹ (inv_pos.mpr hR)) _ p _ δ hδ hδ1
     (fun x => WithLp.toLp 2 (R⁻¹ * (W ((loopDiffeo_FXC2 ℓ).symm x)).2,
@@ -204,7 +204,7 @@ theorem loopKL_core_FXC2 (ℓ : LoopLen_FXC2) {R δ : ℝ} (hR : 0 < R) (hδ : 0
   · show WithLp.toLp 2 (R⁻¹ * (W ((loopDiffeo_FXC2 ℓ).symm p)).2,
       φ.symm (W ((loopDiffeo_FXC2 ℓ).symm p)).1) = _
     rw [hp0, hWp]
-    simp
+    simp only [mul_zero]
   · let mR : MetricSpace (LoopC_FXC2 ℓ) := (loopMS3_FXC2 ℓ).rescale R⁻¹ (inv_pos.mpr hR)
     intro x hx x' hx'
     have hx1 : R⁻¹ * loopDist_FXC2 ℓ.1 ℓ.2 ((loopDiffeo_FXC2 ℓ).symm x) p0 < δ⁻¹ := by
@@ -219,7 +219,7 @@ theorem loopKL_core_FXC2 (ℓ : LoopLen_FXC2) {R δ : ℝ} (hR : 0 < R) (hδ : 0
         ℓ.1 / 2 := by
       rw [abs_lt] at ht ht'
       rw [abs_le]
-      constructor <;> linarith [ht.1, ht.2, ht'.1, ht'.2]
+      constructor <;> linarith only [ht.1, ht.2, ht'.1, ht'.2, hδinv]
     have hL := hdist ((loopDiffeo_FXC2 ℓ).symm x) ((loopDiffeo_FXC2 ℓ).symm x') hclose
     have hsq := cyl_sq_dist_FXC2 (W ((loopDiffeo_FXC2 ℓ).symm x))
       (W ((loopDiffeo_FXC2 ℓ).symm x'))
@@ -234,8 +234,9 @@ theorem loopKL_core_FXC2 (ℓ : LoopLen_FXC2) {R δ : ℝ} (hR : 0 < R) (hδ : 0
         (φ.symm (W ((loopDiffeo_FXC2 ℓ).symm x')).1) =
         R⁻¹ * sphereDist_FXC2 (W ((loopDiffeo_FXC2 ℓ).symm x)).1
           (W ((loopDiffeo_FXC2 ℓ).symm x')).1 := by
-      rw [hφ]
-      simp
+      simpa only [Equiv.apply_symm_apply] using
+        hφ (φ.symm (W ((loopDiffeo_FXC2 ℓ).symm x)).1)
+          (φ.symm (W ((loopDiffeo_FXC2 ℓ).symm x')).1)
     have heq : dist (WithLp.toLp 2 (R⁻¹ * (W ((loopDiffeo_FXC2 ℓ).symm x)).2,
           φ.symm (W ((loopDiffeo_FXC2 ℓ).symm x)).1))
         (WithLp.toLp 2 (R⁻¹ * (W ((loopDiffeo_FXC2 ℓ).symm x')).2,
@@ -257,23 +258,24 @@ theorem loopKL_core_FXC2 (ℓ : LoopLen_FXC2) {R δ : ℝ} (hR : 0 < R) (hδ : 0
     simp only [WithLp.toLp_fst, WithLp.toLp_snd, sub_zero] at hsq
     have hrabs : |y.fst| ≤ dist y (WithLp.toLp 2 ((0 : ℝ), φ.symm p0.1)) := by
       have := abs_fst_le_dist_FXC2 y (WithLp.toLp 2 ((0 : ℝ), φ.symm p0.1))
-      simpa using this
+      simpa only [WithLp.toLp_fst, sub_zero] using this
     set dq := dist y (WithLp.toLp 2 ((0 : ℝ), φ.symm p0.1)) with hdq
     have hdq0 : 0 ≤ dq := dist_nonneg
     have hRr : R * |y.fst| < ℓ.1 / 4 := by
       have h1 : R * |y.fst| ≤ R * dq := mul_le_mul_of_nonneg_left hrabs hR.le
       have h2 : R * dq < R * δ⁻¹ := by
         apply mul_lt_mul_of_pos_left _ hR
-        linarith
-      linarith
+        linarith only [hq, hδ]
+      linarith only [h1, h2, hδinv]
     let xt : sphereCylinder := (φ y.snd, R * y.fst)
     have hwin : xt.2 ∈ Ioc (-(ℓ.1 / 2)) (ℓ.1 / 2) := by
       have : |R * y.fst| = R * |y.fst| := by rw [abs_mul, abs_of_pos hR]
       have h3 : |xt.2| < ℓ.1 / 4 := by
         change |R * y.fst| < ℓ.1 / 4
-        linarith
+        rw [this]
+        exact hRr
       rw [abs_lt] at h3
-      constructor <;> linarith [h3.1, h3.2]
+      constructor <;> linarith only [h3.1, h3.2, hℓ0]
     have hWx : W (loopCoverS_FXC2 ℓ.1 a xt) = xt := huniq rfl hwin
     have hFx : (WithLp.toLp 2 (R⁻¹ * (W ((loopDiffeo_FXC2 ℓ).symm
         (loopDiffeo_FXC2 ℓ (loopCoverS_FXC2 ℓ.1 a xt)))).2,
@@ -287,16 +289,15 @@ theorem loopKL_core_FXC2 (ℓ : LoopLen_FXC2) {R δ : ℝ} (hR : 0 < R) (hδ : 0
     have hcyl : dist xt (p0.1, 0) = R * dq := by
       have h1 := cyl_sq_dist_FXC2 xt (p0.1, 0)
       have h2 : dist y.snd (φ.symm p0.1) = R⁻¹ * sphereDist_FXC2 (φ y.snd) p0.1 := by
-        rw [hφ]
-        simp
+        simpa only [Equiv.apply_symm_apply] using hφ y.snd (φ.symm p0.1)
       have h3 : dq ^ 2 = y.fst ^ 2 + (R⁻¹ * sphereDist_FXC2 (φ y.snd) p0.1) ^ 2 := by
         rw [hdq, hsq, h2]
       refine (sq_eq_sq₀ dist_nonneg (mul_nonneg hR.le hdq0)).mp ?_
       rw [h1, mul_pow, h3]
       change (R * y.fst - 0) ^ 2 + sphereDist_FXC2 (φ y.snd) p0.1 ^ 2 =
         R ^ 2 * (y.fst ^ 2 + (R⁻¹ * sphereDist_FXC2 (φ y.snd) p0.1) ^ 2)
-      field_simp
-      ring
+      rw [sub_zero, mul_add, ← mul_pow, ← mul_pow, ← mul_assoc,
+        mul_inv_cancel₀ hR.ne', one_mul]
     have hball : loopDiffeo_FXC2 ℓ (loopCoverS_FXC2 ℓ.1 a xt) ∈ Metric.ball p δ⁻¹ := by
       rw [Metric.mem_ball, distR_loopMS3_FXC2 ℓ hR, Diffeomorph.symm_apply_apply, hp0]
       have h4 := loopDist_le_cylS_FXC2 ℓ.1 a ℓ.2 xt (p0.1, 0)
@@ -305,8 +306,8 @@ theorem loopKL_core_FXC2 (ℓ : LoopLen_FXC2) {R δ : ℝ} (hR : 0 < R) (hδ : 0
       have h5 : R⁻¹ * loopDist_FXC2 ℓ.1 ℓ.2 (loopCoverS_FXC2 ℓ.1 a xt) p0 ≤ dq := by
         calc R⁻¹ * loopDist_FXC2 ℓ.1 ℓ.2 (loopCoverS_FXC2 ℓ.1 a xt) p0 ≤ R⁻¹ * (R * dq) :=
             mul_le_mul_of_nonneg_left h4 (inv_nonneg.mpr hR.le)
-          _ = dq := by field_simp
-      linarith
+          _ = dq := inv_mul_cancel_left_FXC2 hR dq
+      linarith only [h5, hq, hδ]
     refine le_trans (Metric.infDist_le_dist_of_mem
       (Set.mem_image_of_mem _ hball)) ?_
     change dist y (WithLp.toLp 2 (R⁻¹ * (W ((loopDiffeo_FXC2 ℓ).symm

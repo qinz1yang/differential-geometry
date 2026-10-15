@@ -317,7 +317,7 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11m_hcap_hcol_V11_CHN_HPC
   have hc1 := GC.LongTime.Ch11.one_le_p6BadCHN_CHN.{u} Γ
   have hC1f : 1 ≤ max (p6BadCHN_CHN.{u} Γ) 9 + Real.sqrt (p6BadCHN_CHN.{u} Γ) :=
     le_add_of_le_of_nonneg (le_trans (by norm_num) (le_max_right _ _)) (Real.sqrt_nonneg _)
-  have hC2f : 1 ≤ 1200 * p6BadCHN_CHN.{u} Γ := by linarith
+  have hC2f : 1 ≤ 1200 * p6BadCHN_CHN.{u} Γ := by linarith only [hc1]
   have hm1 : htransMBadHN_CHN.{u} Γ ≤ 1 / 2 := (min_le_left _ _).trans (by norm_num)
   have hE := htransE_of_P5L_P6HD (F := F) (qc := q) (ε := Γ.epsilon)
     (C1 := C1P6_C11GT6.{u} p6X1HN_CHN.{u} Γ) (C2 := C2P6_C11GT6.{u} p6X2HN_CHN.{u} Γ)
@@ -336,18 +336,17 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11m_hcap_hcol_V11_CHN_HPC
     have hte := StandardCap.transitionEnd_pos
     have hrad' := hrad
     unfold capWindowRadius_C11E at hrad'
-    linarith
+    linarith only [hte, hrad']
   have hfresh := hfresh_of_certifiedTower_P6HA T hcert F hF q hq hP3 hprof
     (hacc'.trans ((min_le_right _ _).trans (min_le_right _ _)))
   obtain ⟨δ₀w', hδ₀w', hlew, hδCw⟩ := kernelDelta_shrink_all_V11 hCbw hδ₀w
   obtain ⟨δ₀r', hδ₀r', hler, hδCr⟩ := kernelDelta_shrink_all_V11 hCbr hδ₀r
   have hpc : SurgeryParamCompat_P6PC q 2 :=
     paramCompat_q_of_requestCap_P6SS hq (fun j => by
-      have h0 := hcap j
       have hr := (T.block j).radius_pos
-      have hc0 := (T.request j).accuracyCap
       have hcp : 0 < (T.request j).accuracyCap := (T.ready j).2.cap_pos
-      nlinarith [pow_pos (show (0 : ℝ) < 3 by norm_num) j, mul_pos hcp hr])
+      exact (le_mul_of_one_le_right (mul_pos hcp hr).le
+        (le_add_of_nonneg_left (pow_nonneg (by norm_num : (0 : ℝ) ≤ 3) j))).trans (hcap j))
   obtain ⟨Θw, hΘw0⟩ := hresJ Cbw Rnw ζw δ₀w' m₀w hCbw hζw hδ₀w' hRnw hm₀w hfine hs hW Cdist
     εReserve T hcert hS F q hF hq hacc hrad hord ha₀ hHI
   obtain ⟨Θr, hΘr0⟩ := hresJ8 Cbr Rnr ζr δ₀r' m₀r hCbr hζr hδ₀r' hRnr hm₀r hfine hs hW Cdist
@@ -395,7 +394,7 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11m_hcap_hcol_V11_CHN_HPC
     have h2 : 1200000 * p6BadCHN_CHN.{u} Γ ≤ p6X2HN_CHN.{u} Γ :=
       (le_max_left _ _).trans (le_max_right _ _)
     have h3 := GC.LongTime.Ch11.X_le_C2P6_C11GT6.{u} p6X2HN_CHN.{u} Γ
-    linarith
+    linarith only [h1, h2, h3]
   have hfineR :
       ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
         D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
@@ -442,7 +441,7 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11m_hcap_hcol_V11_CHN_HPC
           have := hT0k k
           have hk := hc k
           have hT := hTno k
-          nlinarith)
+          nlinarith only [h5k, this, hk, hT])
         hc hTno (fun k => (Tno k).2.1) (fun k => h2 k) a9 hR1
         (fun k => by
           have := sel_orig_of_rescale_P6KT2c q (hc k) (Tno := (Tno k : ℝ)) (a8 k)
@@ -485,7 +484,7 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11m_hcap_hcol_V11_CHN_HPC
           have := hT0k k
           have hk := hc k
           have hT := hTno k
-          nlinarith)
+          nlinarith only [h5k, this, hk, hT])
         hc hTno (fun k => (Tno k).2.1) (fun k => h2 k) a9 hR1
         (fun k => by
           have := sel_orig_of_rescale_P6KT2c q (hc k) (Tno := (Tno k : ℝ)) (a8 k)

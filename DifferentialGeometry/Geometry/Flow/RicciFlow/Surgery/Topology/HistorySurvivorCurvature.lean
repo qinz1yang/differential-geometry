@@ -198,7 +198,7 @@ theorem ObservedHistory.exists_backwardSurvivorFootprint_curvature_bound
       have hA := fun j hf hl t ht => hbound j hf hl (A.point j.castSucc hf hl) t ht
       rcases lt_or_eq_of_le hu.2 with hus | rfl
       · have hh := A.riemannNorm_le_of_terminal_scalar_le x hq hqQ hA (hscalar x hx)
-          hPhi hpinch j hf hl ⟨hu.1,hus⟩ (by nlinarith [C.coe_nonneg,hQ])
+          hPhi hpinch j hf hl ⟨hu.1,hus⟩ (by linarith only [htime'])
         rw [(H.event j).terminal.extendedMetric_before hus,rmNormSq_restrictOpen,hy]
         exact hh
       · rw [OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_terminal]

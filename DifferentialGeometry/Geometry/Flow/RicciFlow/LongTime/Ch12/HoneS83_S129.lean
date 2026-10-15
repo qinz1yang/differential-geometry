@@ -302,7 +302,7 @@ theorem hone_S129 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.
     have h3 : (3 : ℝ) ≤ (βη (S.slices i).time)⁻¹ := by
       rw [le_inv_comm₀ (by norm_num) (hβη _)]
       simpa using hlt.le
-    have h4 : (2 : ℝ) ≤ ν j := by linarith [h3.trans (hνb j)]
+    have h4 : (2 : ℝ) ≤ ν j := by linarith only [h3.trans (hνb j)]
     exact_mod_cast h4
   obtain ⟨hη, hηt, hρm, hρ, hρpos, hνm, hν, hE, hEb, hE0, hsupp, hispeed, hEclose, hend, hacc, hlift0,
     hthick⟩ := hconj

@@ -26,6 +26,20 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
+private theorem image_translate_interval {Y : Type*} (f : Cylinder → Y) (L R : ℝ) :
+    (fun z : Cylinder => f (z.1, z.2 + L)) '' (univ ×ˢ Icc (0 : ℝ) (R - L)) =
+      f '' (univ ×ˢ Icc L R) := by
+  ext y
+  constructor
+  · rintro ⟨⟨z, s⟩, ⟨_, hs⟩, rfl⟩
+    exact ⟨(z, s + L), ⟨mem_univ _, le_add_of_nonneg_left hs.1,
+      (le_sub_iff_add_le).mp hs.2⟩, rfl⟩
+  · rintro ⟨⟨z, s⟩, ⟨_, hs⟩, rfl⟩
+    exact ⟨(z, s - L), ⟨mem_univ _, sub_nonneg.mpr hs.1,
+      sub_le_sub_right hs.2 L⟩, by
+        change f (z, s - L + L) = f (z, s)
+        rw [sub_add_cancel]⟩
+
 theorem exists_diagonal_tube_chain_of_backward_comparisons
     (F : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
@@ -59,8 +73,9 @@ theorem exists_diagonal_tube_chain_of_backward_comparisons
           chain.count = 1 ∧ ∀ j, chain.centers j = Phi.map i (d (cylinderDiagonalQuotientMap (p, L))) ∧
             (chain.necks j).map = ns.map ∧ chain.lo j = 0 ∧ chain.hi j = R - L := by
   have hbpos : 0 < neckModelTolerance alpha := neckModelTolerance_pos ha
+  have htwoalpha : 0 < 2 * alpha := mul_pos (by norm_num) ha
   have hbsmall : neckModelTolerance alpha < 1 / 11 :=
-    (neckModelTolerance_le alpha).trans_lt (by linarith)
+    (neckModelTolerance_le alpha).trans_lt (by linarith only [ha, hsmall])
   obtain ⟨nk, _hcenter, hsource, hmap⟩ := exists_strongNeck_diagonal_projection_translate
     Sm d hmetric hbpos hbsmall p L hL.le
   have hLalpha : alpha⁻¹ < L :=
@@ -135,25 +150,19 @@ theorem exists_diagonal_tube_chain_of_backward_comparisons
     hmapNative.trans (hns.trans htrans)
   have hinside : univ ×ˢ Icc (0 : ℝ) (R - L) ⊆ ns'.map.source := by
     intro z hz
-    exact ns'.domain ⟨hz.1, (neg_neg_of_pos (inv_pos.mpr (by positivity : 0 < 2 * alpha))).trans_le hz.2.1,
+    exact ns'.domain ⟨hz.1, (neg_neg_of_pos (inv_pos.mpr htwoalpha)).trans_le hz.2.1,
       hz.2.2.trans_lt hwidth⟩
   refine ⟨ns', hmap', hinside, ?_⟩
   have himage : ns'.map '' (univ ×ˢ Icc (0 : ℝ) (R - L)) =
       Phi.map i '' (d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L R))) := by
     rw [hmap', partialDiffeomorph_image_trans]
     congr 1
-    ext y
-    constructor
-    · rintro ⟨⟨z, s⟩, ⟨_, hs⟩, rfl⟩
-      exact ⟨cylinderDiagonalQuotientMap (z, s + L),
-        ⟨(z, s + L), ⟨mem_univ _, by constructor <;> linarith [hs.1, hs.2]⟩, rfl⟩,
-        (hmap (z, s)).symm⟩
-    · rintro ⟨x, ⟨⟨z, s⟩, ⟨_, hs⟩, rfl⟩, rfl⟩
-      exact ⟨(z, s - L), ⟨mem_univ _, by constructor <;> linarith [hs.1, hs.2]⟩,
-        by rw [hmap, sub_add_cancel]⟩
+    rw [Set.image_image]
+    exact (Set.image_congr (fun z _ => hmap z)).trans
+      (image_translate_interval (fun z : Cylinder => d (cylinderDiagonalQuotientMap z)) L R)
   rw [← himage]
   exact ⟨OrderedNeckChain.singleInterval ns' (sub_pos.mpr hLR)
-    (neg_neg_of_pos (inv_pos.mpr (by positivity : 0 < 2 * alpha))) hwidth,
+    (neg_neg_of_pos (inv_pos.mpr htwoalpha)) hwidth,
     rfl, fun _ => ⟨rfl, rfl, rfl, rfl⟩⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

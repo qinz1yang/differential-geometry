@@ -136,7 +136,9 @@ private theorem core_curry_reading (g₀ : SmoothRiemannianMetric I M) (r s : �
     from rfl,
     hCL_w, ContinuousLinearMap.map_add]
   rw [hcurU_op, ContinuousLinearMap.comp_apply]
-  abel
+  rw [sub_sub]
+  congr 1
+  exact add_comm _ _
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in

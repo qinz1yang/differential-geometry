@@ -296,13 +296,8 @@ theorem isLocalDiffeomorphAt_tubeLift {v : ℂ} (hv : 0 < v.im) {μ : ℂ} (hμ 
   have hzp : 0 < (zOf p).im := hOup hp
   have hd := hasDerivAt_coneDisc hv hzp
   set d := (v - conj v) / (zOf p - conj v) ^ 2 with hddef
-  have hdne : d ≠ 0 := by
-    have h1 : v - conj v ≠ 0 := by
-      intro h
-      have := congrArg Complex.im h
-      simp at this
-      linarith
-    exact div_ne_zero h1 (pow_ne_zero _ (sub_conj_ne_zero hv hzp))
+  have hdne : d ≠ 0 :=
+    div_ne_zero (sub_conj_ne_zero hv hv) (pow_ne_zero _ (sub_conj_ne_zero hv hzp))
   have hωf : HasFDerivAt (coneDisc v)
       ((ContinuousLinearMap.smulRight (1 : ℂ →L[ℂ] ℂ) d).restrictScalars ℝ) (zOf p) :=
     hd.hasFDerivAt.restrictScalars ℝ
@@ -327,18 +322,14 @@ theorem isLocalDiffeomorphAt_tubeLift {v : ℂ} (hv : 0 < v.im) {μ : ℂ} (hμ 
     have hne : ((2 * Real.pi : ℝ) : ℂ) * I * (eC ((P : ℝ) * (p 2 + β (zOf p))) : ℂ) ≠ 0 := by
       refine mul_ne_zero (mul_ne_zero ?_ I_ne_zero) (Circle.coe_ne_zero _)
       exact_mod_cast (by positivity : (2 * Real.pi : ℝ) ≠ 0)
-    have := (mul_eq_zero.mp h2).resolve_left hne
-    have e : (((P : ℝ) • (EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3) +
-        fderiv ℝ β (zOf p) ∘L logPointDeriv p)) w) = (P : ℝ) * tw := rfl
-    rw [e] at this
-    have hPt : (P : ℝ) * tw = 0 := by exact_mod_cast this
-    rcases mul_eq_zero.mp hPt with h | h
-    · exact absurd h (by exact_mod_cast hP)
-    · exact h
+    have hPt := Complex.ofReal_eq_zero.mp ((mul_eq_zero.mp h2).resolve_left hne)
+    change (P : ℝ) * tw = 0 at hPt
+    exact (mul_eq_zero.mp hPt).resolve_left (by exact_mod_cast hP)
   have h1 : (μ * coneDisc v (zOf p)) * L₁ w +
       (eC ((a : ℝ) * (p 2 + β (zOf p))) : ℂ) * (μ * (logPointDeriv p w * d)) = 0 := by
-    have := hw1
-    simpa [ContinuousLinearMap.smulRight_apply, mul_comm, mul_left_comm, mul_assoc] using this
+    change (μ * coneDisc v (zOf p)) * L₁ w +
+      (eC ((a : ℝ) * (p 2 + β (zOf p))) : ℂ) * (μ * (logPointDeriv p w * d)) = 0 at hw1
+    exact hw1
   rw [hL₁v] at h1
   have hzw : logPointDeriv p w = 0 := by
     have hat : ((((a : ℝ) • (EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3) +
@@ -347,16 +338,15 @@ theorem isLocalDiffeomorphAt_tubeLift {v : ℂ} (hv : 0 < v.im) {μ : ℂ} (hμ 
           fderiv ℝ β (zOf p) ∘L logPointDeriv p)) w) = (a : ℝ) * tw := rfl
       rw [e, htw0, mul_zero, ofReal_zero]
     rw [hat, mul_zero, mul_zero, zero_add] at h1
-    have hne : (eC ((a : ℝ) * (p 2 + β (zOf p))) : ℂ) * μ * d ≠ 0 :=
-      mul_ne_zero (mul_ne_zero (Circle.coe_ne_zero _) hμ) hdne
-    have : (eC ((a : ℝ) * (p 2 + β (zOf p))) : ℂ) * μ * d * logPointDeriv p w = 0 := by
-      rw [← h1]; ring
-    exact (mul_eq_zero.mp this).resolve_left hne
+    have hzmul : logPointDeriv p w * d = 0 :=
+      (mul_eq_zero.mp ((mul_eq_zero.mp h1).resolve_left (Circle.coe_ne_zero _))).resolve_left hμ
+    exact (mul_eq_zero.mp hzmul).resolve_right hdne
   obtain ⟨h0, h1'⟩ := logPointDeriv_eq_zero hzw
   have h2' : w 2 = 0 := by
     have := htw0
     rw [htw] at this
-    simpa [hzw] using this
+    change w 2 + fderiv ℝ β (zOf p) (logPointDeriv p w) = 0 at this
+    simpa only [hzw, map_zero, add_zero] using this
   exact eq_zero_of_coords h0 h1' h2'
 
 end TwoConeFold

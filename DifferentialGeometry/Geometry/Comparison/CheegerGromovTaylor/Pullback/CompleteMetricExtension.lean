@@ -1116,6 +1116,24 @@ theorem exists_fenced_curve
   apply exists_join_curve (I := I) g hEnorm p hR hloc
   exact intrinsicExtJoin_fenced (I := I) g hEnorm p hR h4aR hloc hx hy
 
+private theorem radial_lt_add_of_edist_lt
+    {X : Type*} [PseudoEMetricSpace X]
+    (radius : X → Real) (o : X)
+    (hrad : ∀ z, edist o z = ENNReal.ofReal (radius z))
+    {x z : X} {a L : Real}
+    (hx : radius x ≤ a) (ha : 0 ≤ a) (hL : 0 < L)
+    (hd : edist x z < ENNReal.ofReal L) :
+    radius z < a + L := by
+  apply (ENNReal.ofReal_lt_ofReal_iff (add_pos_of_nonneg_of_pos ha hL)).mp
+  calc
+    ENNReal.ofReal (radius z) = edist o z := (hrad z).symm
+    _ ≤ edist o x + edist x z := edist_triangle o x z
+    _ < ENNReal.ofReal a + ENNReal.ofReal L := by
+      rw [hrad x]
+      exact ENNReal.add_lt_add_of_le_of_lt
+        ENNReal.ofReal_ne_top (ENNReal.ofReal_le_ofReal hx) hd
+    _ = ENNReal.ofReal (a + L) := (ENNReal.ofReal_add ha hL.le).symm
+
 theorem intrinsicPull_edist_eq_ext_of_budget
     (g : SmoothRiemannianMetric I M)
     (hEnorm : ∀ (x : M) (v : TangentSpace I x),
@@ -1136,6 +1154,8 @@ theorem intrinsicPull_edist_eq_ext_of_budget
         (intrinsicPullMetric (I := I) g hEnorm p hloc) x y =
       riemannianEDistOf (I := 𝓘(Real, E))
         (intrinsicExtMetric (I := I) g hEnorm p hR hloc) (x : E) (y : E) := by
+  let _ : TopologicalSpace E := inferInstance
+  let _ : TopologicalSpace (intrinsicPullBall (E := E) R) := inferInstance
   let gExt := intrinsicExtMetric (I := I) g hEnorm p hR hloc
   let gPull := intrinsicPullMetric (I := I) g hEnorm p hloc
   let _ : RiemannianBundle
@@ -1187,7 +1207,7 @@ theorem intrinsicPull_edist_eq_ext_of_budget
   have hExtLt :
       Manifold.riemannianEDist 𝓘(Real, E) (x : E) (y : E) <
         ENNReal.ofReal L := by
-    simpa only [gExt, riemannianEDistOf] using hd
+    exact hd
   have hLPos : 0 < L :=
     ENNReal.ofReal_pos.mp (lt_of_le_of_lt bot_le hExtLt)
   have hExtBound :
@@ -1221,17 +1241,12 @@ theorem intrinsicPull_edist_eq_ext_of_budget
         Manifold.pathELength 𝓘(Real, E) γ s t =
           Manifold.pathELength I
             ((intrinsicFramedExp (I := I) g hEnorm p) ∘ η) s t := by
-      rw [show
-        (intrinsicFramedExp (I := I) g hEnorm p) ∘ η =
-          intrinsicExpOn (I := I) g hEnorm p R ∘ γ by
-        funext u
-        rfl]
       exact (intrinsicPull_pathLen (I := I) g hEnorm p hloc hγ).symm
     have hext :
         Manifold.pathELength 𝓘(Real, E) η s t =
           Manifold.pathELength I
             ((intrinsicFramedExp (I := I) g hEnorm p) ∘ η) s t := by
-      simpa only [gExt] using
+      exact
         (intrinsicExt_pathLen (I := I) g hEnorm p hR hloc hη
           (fun u hu => by
             rw [Metric.mem_closedBall, dist_zero_right]
@@ -1267,7 +1282,7 @@ theorem intrinsicPull_edist_eq_ext_of_budget
             ENNReal.ofReal
               ((Manifold.riemannianEDist 𝓘(Real, E)
                 (x : E) (y : E)).toReal) := by
-          simpa only [intrinsicExtJoin, gExt] using
+          exact
             (minJoin_pathLen (I := 𝓘(Real, E)) gExt hExt (x : E) (y : E))
         _ = Manifold.riemannianEDist 𝓘(Real, E) (x : E) (y : E) :=
           ENNReal.ofReal_toReal hExtTop
@@ -1312,43 +1327,13 @@ theorem intrinsicPull_edist_eq_ext_of_budget
           _ < Manifold.riemannianEDist 𝓘(Real, E) (x : E) (y : E) :=
             hγlen
           _ ≤ ENNReal.ofReal L := hExtBound
-      have hx0 := intrinsicPull_dist_zero (I := I) g hEnorm p hR hloc x
-      have hz0 := intrinsicPull_dist_zero (I := I) g hEnorm p hR hloc (γ t)
-      have hnormE :
-          ENNReal.ofReal ‖((γ t : intrinsicPullBall (E := E) R) : E)‖ <
-            ENNReal.ofReal (a + L) := by
-        calc
-          ENNReal.ofReal ‖((γ t : intrinsicPullBall (E := E) R) : E)‖ =
-              Manifold.riemannianEDist 𝓘(Real, E)
-                (intrinsicZero (E := E) hR) (γ t) := by
-            change
-              ENNReal.ofReal ‖((γ t : intrinsicPullBall (E := E) R) : E)‖ =
-                riemannianEDistOf (I := 𝓘(Real, E)) gPull
-                  (intrinsicZero (E := E) hR) (γ t)
-            exact hz0.symm
-          _ ≤ Manifold.riemannianEDist 𝓘(Real, E)
-                (intrinsicZero (E := E) hR) x +
-              Manifold.riemannianEDist 𝓘(Real, E) x (γ t) :=
-            Manifold.riemannianEDist_triangle
-          _ < ENNReal.ofReal a + ENNReal.ofReal L := by
-            have hx0' :
-                Manifold.riemannianEDist 𝓘(Real, E)
-                    (intrinsicZero (E := E) hR) x =
-                  ENNReal.ofReal ‖(x : E)‖ := by
-              change
-                riemannianEDistOf (I := 𝓘(Real, E)) gPull
-                    (intrinsicZero (E := E) hR) x =
-                  ENNReal.ofReal ‖(x : E)‖
-              exact hx0
-            rw [hx0']
-            exact ENNReal.add_lt_add_of_le_of_lt
-              ENNReal.ofReal_ne_top (ENNReal.ofReal_le_ofReal hx) hdist_lt
-          _ = ENNReal.ofReal (a + L) := by
-            rw [← ENNReal.ofReal_add ha hLPos.le]
       have hnorm :
           ‖((γ t : intrinsicPullBall (E := E) R) : E)‖ < a + L :=
-        (ENNReal.ofReal_lt_ofReal_iff (add_pos_of_nonneg_of_pos ha hLPos)).mp
-          hnormE
+        radial_lt_add_of_edist_lt
+          (fun z : intrinsicPullBall (E := E) R => ‖(z : E)‖)
+          (intrinsicZero (E := E) hR)
+          (fun z => intrinsicPull_dist_zero (I := I) g hEnorm p hR hloc z)
+          hx ha hLPos hdist_lt
       exact (hnorm.trans hbudget).le
     let η : Real → E :=
       fun t => ((γ t : intrinsicPullBall (E := E) R) : E)
@@ -1374,7 +1359,7 @@ theorem intrinsicPull_edist_eq_ext_of_budget
     have hlen :
         Manifold.pathELength 𝓘(Real, E) γ 0 1 =
           Manifold.pathELength 𝓘(Real, E) η 0 1 := by
-      simpa only [η] using hlen_of_stay hγC1 hstay
+      exact hlen_of_stay hγC1 hstay
     exact (not_lt_of_ge (hExtPath.trans_eq hlen.symm)) hγlen
 
 theorem intrinsicCore_edist_eq

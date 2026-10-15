@@ -1062,36 +1062,6 @@ private theorem deTurckLieCoeffField_operatorFieldApplication_eq (g₀ g₁ g_bg
       (deTurckLieCovariantDerivativeInsertionFib (I := I) g₁ g_bg x D) vModel = _
   congr 1
   · rw [connectionDifferenceCovDerivBiContrFib, deTurckLieConnectionDifferenceDerivativeBiContrFibFixedFrame_toModel, neg_one_mul]
-    rw [show (- ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-          unitModel (I := I) (M := M) g₀ 2 W x
-              (fun j => if j = 0 then smoothOrthoFrame (I := I) g₁ x a x
-                else smoothOrthoFrame (I := I) g₁ x b x) *
-            (g₁.inner x
-                (deTurckConnectionDifferenceCovDeriv (I := I) g₁ g_bg
-                  (smoothExtensionTangent (I := I) x (v 0))
-                  (smoothExtensionTangent (I := I) x (smoothOrthoFrame (I := I) g₁ x a x))
-                  (smoothExtensionTangent (I := I) x (smoothOrthoFrame (I := I) g₁ x b x)) x) (v 1)
-              + g₁.inner x
-                (deTurckConnectionDifferenceCovDeriv (I := I) g₁ g_bg
-                  (smoothExtensionTangent (I := I) x (v 1))
-                  (smoothExtensionTangent (I := I) x (smoothOrthoFrame (I := I) g₁ x a x))
-                  (smoothExtensionTangent (I := I) x (smoothOrthoFrame (I := I) g₁ x b x)) x)
-                    (v 0))) =
-        - ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-          unitModel (I := I) (M := M) g₀ 2 W x
-              (fun j => if j = 0 then smoothOrthoFrame (I := I) g₁ x a x
-                else smoothOrthoFrame (I := I) g₁ x b x) *
-            (g₁.inner x
-                (deTurckConnectionDifferenceCovDeriv (I := I) g₁ g_bg
-                  (smoothExtensionTangent (I := I) x (v 0))
-                  (smoothExtensionTangent (I := I) x (smoothOrthoFrame (I := I) g₁ x a x))
-                  (smoothExtensionTangent (I := I) x (smoothOrthoFrame (I := I) g₁ x b x)) x) (v 1)
-              + g₁.inner x
-                (deTurckConnectionDifferenceCovDeriv (I := I) g₁ g_bg
-                  (smoothExtensionTangent (I := I) x (v 1))
-                  (smoothExtensionTangent (I := I) x (smoothOrthoFrame (I := I) g₁ x a x))
-                  (smoothExtensionTangent (I := I) x (smoothOrthoFrame (I := I) g₁ x b x)) x) (v 0))
-                    from rfl]
     refine congrArg (fun t => -t) ?_
     refine Finset.sum_congr rfl (fun a _ => ?_)
     refine Finset.sum_congr rfl (fun b _ => ?_)
@@ -1100,7 +1070,7 @@ private theorem deTurckLieCoeffField_operatorFieldApplication_eq (g₀ g₁ g_bg
     rw [unitModel]
     congr 1
     funext j
-    fin_cases j <;> simp <;> rfl
+    fin_cases j <;> rfl
   · rw [deTurckLieCovariantDerivativeInsertionFib_toModel]
     rw [tangentLinearMapToModel_apply, tangentLinearMapToModel_apply,
       tangentSpaceModelContinuousLinearEquiv_symm_apply,
@@ -1113,15 +1083,11 @@ private theorem deTurckLieCoeffField_operatorFieldApplication_eq (g₀ g₁ g_bg
     · rw [unitModel]
       congr 1
       funext j
-      fin_cases j
-      · simp; rfl
-      · simp; rfl
+      fin_cases j <;> rfl
     · rw [unitModel]
       congr 1
       funext j
-      fin_cases j
-      · simp; rfl
-      · simp; rfl
+      fin_cases j <;> rfl
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in

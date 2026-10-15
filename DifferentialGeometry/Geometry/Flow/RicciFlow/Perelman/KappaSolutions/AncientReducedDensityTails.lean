@@ -80,12 +80,8 @@ theorem ancient_redDensity_tail_le_of_redLength_le
     have h := ancientKappa_reducedCost_two_point_between F hF p q x htau
     change _ - 1 - redLength F.S 0 p q tau ≤ redLength F.S 0 p x tau at h
     dsimp only [g]
-    have heq : ((1 / (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)) / tau) *
-        (riemannianEDistOf (I := I) (F.S.base.metric (-tau)) q x).toReal ^ 2 =
-      (1 / (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)) *
-        (riemannianEDistOf (I := I) (F.S.base.metric (-tau)) q x).toReal ^ 2 / tau := by ring
-    rw [heq]
-    linarith
+    rw [div_mul_eq_mul_div, sub_add_eq_sub_sub]
+    exact (sub_le_sub_left hq _).trans h
   have hdensity (x : F.M) : redDensity F.S 0 p x tau =
       Real.exp (-((Module.finrank ℝ E : ℝ) / 2) * Real.log tau -
         ((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi)) *

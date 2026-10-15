@@ -78,12 +78,14 @@ theorem exists_window_spatialCanonicalWitness_of_standard_close {ε : ℝ} (hε 
   have hτ' : 0 < τ' := hτ'def ▸ lt_max_of_lt_left hτQ
   obtain ⟨Θ₃, hΘ₃def⟩ : ∃ Θ₃ : ℝ, Θ₃ = 2 * τ' / (c₀ + 2 * τ') := ⟨_, rfl⟩
   have hΘ₃0 : 0 < Θ₃ := by rw [hΘ₃def]; positivity
-  have hΘ₃1 : Θ₃ < 1 := by rw [hΘ₃def, div_lt_one (by positivity)]; linarith
+  have hΘ₃1 : Θ₃ < 1 := by
+    rw [hΘ₃def, div_lt_one (by positivity)]
+    linarith only [hc₀]
   have ha : 0 < ε / 2 := by positivity
-  have hsmall : 2 * (ε / 2) < 1 / 11 := by linarith
+  have hsmall : 2 * (ε / 2) < 1 / 11 := by linarith only [hε']
   have heps₀ : 0 < neckModelTolerance (ε / 2) := neckModelTolerance_pos ha
   have heps₀s : neckModelTolerance (ε / 2) < 1 / 11 :=
-    (neckModelTolerance_le _).trans_lt (by linarith)
+    (neckModelTolerance_le _).trans_lt (by linarith only [hε'])
   obtain ⟨Cs, hCs, hstd⟩ :=
     StandardSolution.exists_spatialCanonicalWitness_with_margins heps₀ heps₀s hΘ₃1
   obtain ⟨δ₄, hδ₄, htr⟩ :=
@@ -103,7 +105,8 @@ theorem exists_window_spatialCanonicalWitness_of_standard_close {ε : ℝ} (hε 
   have hL0 : 0 ≤ L := by rw [hLdef]; positivity
   obtain ⟨D, NL, eL, hrD, heL, hwit⟩ := hL6 Θ (r + Λ * (L + 1) + 1) hΘ
   have hΛL : 0 ≤ Λ * (L + 1) := by positivity
-  refine ⟨D, max NL (max 2 ⌈(2 * (ε / 2))⁻¹⌉₊), min eL (min eta e₂), by linarith,
+  refine ⟨D, max NL (max 2 ⌈(2 * (ε / 2))⁻¹⌉₊), min eL (min eta e₂),
+    by linarith only [hrD, hΛL],
     lt_min heL (lt_min heta he₂), ?_⟩
   intro Q T hT0 hTΘ S hS hclose z hz C2 hC2 hgrad
   have hTT : T ∈ Icc 0 T := ⟨hT0, le_rfl⟩
@@ -120,21 +123,23 @@ theorem exists_window_spatialCanonicalWitness_of_standard_close {ε : ℝ} (hε 
     obtain ⟨o⟩ := nonempty_window_tangentOrientation D
     have hOW := hwit Q T hT0 hTΘ S hS
       (fun τ hτ i hi v => (hclose τ hτ i (hi.trans (le_max_left _ _)) v).trans_le
-        (min_le_left _ _)) o z (by linarith) ((hτ'def ▸ le_max_left τQ δ₀⁻¹).trans hτ)
+        (min_le_left _ _)) o z (by linarith only [hz, hΛL])
+      ((hτ'def ▸ le_max_left τQ δ₀⁻¹).trans hτ)
     have hRpos : 0 < S.scalar T z := by
       have h1 : 0 < metricScalarAt (Q.val.metric T) z.val :=
         lt_of_lt_of_le (by positivity) (hQlow Q z.val T ⟨hT0, hT1⟩)
       change 0 < metricScalarAt (S.base.metric T) z
-      linarith
+      linarith only [h1, hlow]
     have hwin : Ioo (T - (δ₀ * S.scalar T z)⁻¹) T ⊆ (RealTimeInterval.closed 0 T hT0).regular := by
       have h1 : δ₀⁻¹ ≤ T * S.scalar T z := (hτ'def ▸ le_max_right τQ δ₀⁻¹).trans hτ
       have h2 : (δ₀ * S.scalar T z)⁻¹ ≤ T := by
         rw [inv_le_iff_one_le_mul₀ (mul_pos hδ₀ hRpos)]
         have h3 := mul_le_mul_of_nonneg_left h1 hδ₀.le
         rw [mul_inv_cancel₀ hδ₀.ne'] at h3
-        linarith [show T * (δ₀ * S.scalar T z) = δ₀ * (T * S.scalar T z) by ring]
+        linarith only [h3,
+          show T * (δ₀ * S.scalar T z) = δ₀ * (T * S.scalar T z) by ring]
       intro σ hσ
-      exact ⟨by linarith [hσ.1], hσ.2⟩
+      exact ⟨by linarith only [hσ.1, h2], hσ.2⟩
     obtain ⟨B, hB⟩ := hpipe standardModelKappa (standardCapWindow D)
       (RealTimeInterval.closed 0 T hT0) S hS δ₀ o z T le_rfl hwin hOW
     have h1 : Cold ≤ max Cold (1000 * Cs) := le_max_left _ _
@@ -158,7 +163,7 @@ theorem exists_window_spatialCanonicalWitness_of_standard_close {ε : ℝ} (hε 
       intro y hy
       change ‖y‖ < D + 1
       have : ‖y‖ < D - 1 + 1 := hy
-      linarith
+      linarith only [this]
     have hFz : F z.val = z := Subtype.ext ((DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
       (I := I3) (standardCapWindow D) hne).right_inv' (by
         change z.val ∈ F.source
@@ -179,10 +184,10 @@ theorem exists_window_spatialCanonicalWitness_of_standard_close {ε : ℝ} (hε 
       intro y hy
       have h := hplL y (hsubL hy)
       change ‖y‖ < D - 1 + 1
-      linarith
+      linarith only [h, hz, hrD]
     obtain ⟨Cmp⟩ := hM2 D hne Q T hTy (S.base.metric T) (fun i hi v =>
       (hclose T hTT i (hi.trans (le_max_right _ _)) v).trans_le
-        ((min_le_right _ _).trans (min_le_right _ _))) (D - 1) (by linarith)
+        ((min_le_right _ _).trans (min_le_right _ _))) (D - 1) (by linarith only)
     have hC2' : 1000 * Cs ≤ C2 := (le_max_right _ _).trans hC2
     have hgrad' : ∀ v : TangentSpace I3 (F z.val),
         |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt (S.base.metric T)) (F z.val) v)| ≤
@@ -194,7 +199,8 @@ theorem exists_window_spatialCanonicalWitness_of_standard_close {ε : ℝ} (hε 
     obtain ⟨W', hW', -⟩ := htr (Q.val.metric T) z.val W0 hW0 hM0 hR1 (standardCapWindow (D - 1))
       hcpt hsub (standardCapWindow D) (S.base.metric T) F hUF
       (Cmp.mono subset_rfl le_rfl (min_le_left _ _)) C2 hC2' hgrad'
-    have hCw : 2 * Cs ≤ max Cold (1000 * Cs) := (by linarith : 2 * Cs ≤ 1000 * Cs).trans
+    have hCw : 2 * Cs ≤ max Cold (1000 * Cs) :=
+      (by linarith only [hCs] : 2 * Cs ≤ 1000 * Cs).trans
       (le_max_right _ _)
     rw [← hFz, show ε = 2 * (ε / 2) by ring]
     exact ⟨W'.enlargeConstants hCw le_rfl, hW'.enlarge_constants hCw le_rfl⟩

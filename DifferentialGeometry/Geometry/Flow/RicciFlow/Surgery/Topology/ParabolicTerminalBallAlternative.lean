@@ -320,11 +320,9 @@ theorem exists_uniform_parabolic_ball_or_volume_lower_of_spatial_rm_bound
   obtain ⟨α,hα,hα1,hαθ,hball⟩ :=
     exists_uniform_parabolically_controlled_ball_or_recent_cap_of_spatial_rm_bound hPhi hθ hθsmall
   refine ⟨α,hα,hα1,hαθ,?_⟩
-  intro H first last hle s G L x r q hr hr1
-  dsimp only
+  intro H first last hle s G L x r q hr hr1 Q
   intro hinit hcompact hq hqQ hderiv hfinal hpinch hpinchFinal hRm hcrossTime parameters records hcap
     hmargin hm haccuracy hcanonical hδ a₀ hfixed hlower hscalePremises hroom hbudget
-  let Q := 16 / r ^ 2
   rcases hball H first last hle G L x hr hr1 hinit hcompact hq hqQ
     hderiv (fun y _ => hfinal y.val) hpinch hpinchFinal hRm hcrossTime parameters records hcap
     hroom hbudget with htested | hrecent
@@ -349,7 +347,7 @@ theorem exists_uniform_parabolic_ball_or_volume_lower_of_spatial_rm_bound
       (fun k hk hkl => hδ k ((hf.trans j.castSucc_lt_succ.le).trans hk) hkl)
       (fun k hk hkl => hderiv k ((hf.trans j.castSucc_lt_succ.le).trans hk) hkl)
       hfinal (hage.le.trans hηθ) z y A hbirth Q 4 2 hQ hscale.le (by norm_num) x hnear
-      (by linarith [hreserve]) α hα hsmall
+      (by linarith only [hreserve]) α hα hsmall
     have hrad : α / Real.sqrt Q = α * r / 4 := by
       rw [hroot]
       exact div_div_eq_mul_div α 4 r

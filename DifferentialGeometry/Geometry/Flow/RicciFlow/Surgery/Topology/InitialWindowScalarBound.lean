@@ -89,7 +89,7 @@ theorem RetainedCoreHistory.exists_scalar_le_before_initial_window (P₀ : Orien
     have h₁ : aSing ≤ H.time k :=
       ObservedHistory.le_time_of_ne_zero hsingTime H.toHistory A hsing hk
     have h₂ : t < aSing := ht.trans_le (min_le_left _ _)
-    linarith
+    exact (not_lt_of_ge (h₁.trans hkt)) h₂
   refine ⟨fun j t y hjt hts htη => ?_, fun s G hG t y hlt hts htη => ?_⟩
   · exact (ObservedHistory.scalar_lt_of_stage_eq_zero hscalar H.toHistory A
       (hzero j.castSucc t hjt htη) (H.toHistory.event j).incoming (H.event_initial j) hjt

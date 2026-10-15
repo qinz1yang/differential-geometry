@@ -27,7 +27,7 @@ theorem exists_scalar_metric_comparison_of_standard_close (T : ℝ) (hT : 0 ≤ 
     exact ENNReal.ofReal_lt_one.mpr hT1
   obtain ⟨hlife, K, hK, hRm⟩ := uniformStandardLifetime_slab T hT hTl
   obtain ⟨Λ, hΛ, _, _, _, _, hmetric⟩ := standard_metric_bounds_on_shorter_windows T K hT hK
-  refine ⟨min η₁ η₂, Cup, 2 * Λ, lt_min hη₁ hη₂, hCup, by linarith, ?_⟩
+  refine ⟨min η₁ η₂, Cup, 2 * Λ, lt_min hη₁ hη₂, hCup, by linarith only [hΛ], ?_⟩
   intro Q U g τ hτ x hjets
   obtain ⟨hmet, hsc⟩ := hlower Q U g τ hτ x fun j hj => (hjets j hj).trans (min_le_left _ _)
   obtain ⟨hup, _⟩ := hupper Q U g τ hτ x fun j hj => (hjets j hj).trans (min_le_right _ _)
@@ -36,23 +36,25 @@ theorem exists_scalar_metric_comparison_of_standard_close (T : ℝ) (hT : 0 ≤ 
   have hone : 1 ≤ metricScalarAt ((Q.val.metric τ).restrictOpen U) x := by
     rw [metricScalarAt_restrictOpen]
     exact Q.val.one_le_scalar τ hdom x.val
-  refine ⟨by linarith, hup, ?_⟩
+  refine ⟨by linarith only [hone, hsc], hup, ?_⟩
   intro v
   have hcap := ((hmetric Q.val T hT le_rfl (hlife Q) (hRm Q)).1 τ hτ).2 x.val (mem_univ _) v
   have hcap' : (StandardCap.metric.restrictOpen U).inner x v v ≤
       Λ * ((Q.val.metric τ).restrictOpen U).inner x v v := by
     have h1 := hcap.1
     simp only [SmoothRiemannianMetric.restrictOpen_inner] at h1 ⊢
-    have hΛ0 : 0 < Λ := by linarith
+    have hΛ0 : 0 < Λ := by linarith only [hΛ]
     rw [inv_mul_le_iff₀ hΛ0] at h1
     exact h1
-  have hn := metric_inner_self_nonneg ((Q.val.metric τ).restrictOpen U) x v
   have hm := hmet v
-  have hcoef : 2 * Λ ≤ (2 * Λ) ^ 2 := by nlinarith
-  have hgn : 0 ≤ g.inner x v v := by nlinarith
+  have hcoef : 2 * Λ ≤ (2 * Λ) ^ 2 := by nlinarith only [hΛ]
+  have hgn : 0 ≤ g.inner x v v := metric_inner_self_nonneg g x v
+  have hΛ0 : 0 ≤ Λ := by linarith only [hΛ]
+  have hm' : ((Q.val.metric τ).restrictOpen U).inner x v v ≤ 2 * g.inner x v v := by
+    linarith only [hm]
   calc (StandardCap.metric.restrictOpen U).inner x v v
       ≤ Λ * ((Q.val.metric τ).restrictOpen U).inner x v v := hcap'
-    _ ≤ Λ * (2 * g.inner x v v) := by nlinarith
+    _ ≤ Λ * (2 * g.inner x v v) := mul_le_mul_of_nonneg_left hm' hΛ0
     _ = 2 * Λ * g.inner x v v := by ring
     _ ≤ (2 * Λ) ^ 2 * g.inner x v v := mul_le_mul_of_nonneg_right hcoef hgn
 

@@ -89,6 +89,30 @@ theorem actual_geodesic_deriv2_zero (i : Fin 2) (x : E3) (u : TangentSpace (𝓡
     exact hh
 
 
+private theorem eq_affine_of_deriv2_zero_on_Ioo (F : ℝ → ℝ) (d T : ℝ)
+    (hT : 0 ≤ T) (hF : ContDiff ℝ ∞ F) (hd0 : deriv F 0 = d)
+    (hzero : ∀ t ∈ Ioo (-1 : ℝ) (T + 1), deriv (deriv F) t = 0) :
+    F T = F 0 + T * d := by
+  let G : ℝ → ℝ := fun t => F 0 + t * d
+  have hD : Differentiable ℝ (deriv F) :=
+    (contDiff_infty_iff_deriv.mp hF).2.differentiable (by simp)
+  have h0 : (0 : ℝ) ∈ Ioo (-1 : ℝ) (T + 1) := ⟨by norm_num, by linarith⟩
+  have hder : ∀ t ∈ Ioo (-1 : ℝ) (T + 1), deriv F t = deriv F 0 := by
+    intro t ht
+    exact isOpen_Ioo.is_const_of_deriv_eq_zero
+      (convex_Ioo (-1 : ℝ) (T + 1)).isPreconnected hD.differentiableOn hzero ht h0
+  have hGd (t : ℝ) : HasDerivAt G d t := by
+    convert! ((hasDerivAt_id t).mul_const d).const_add (F 0) using 1
+    simp only [one_mul]
+  have hG : Differentiable ℝ G := fun t => (hGd t).differentiableAt
+  have hEq : EqOn F G (Ioo (-1 : ℝ) (T + 1)) :=
+    isOpen_Ioo.eqOn_of_deriv_eq (convex_Ioo (-1 : ℝ) (T + 1)).isPreconnected
+      (contDiff_infty_iff_deriv.mp hF).1.differentiableOn hG.differentiableOn
+      (fun t ht => by rw [hder t ht, hd0, (hGd t).deriv]) h0
+      (by simp only [G, zero_mul, add_zero])
+  exact hEq ⟨by linarith, by linarith⟩
+
+
 theorem actualComponent_geodesic_affine (i : Fin 2) (x : E3)
     (u : TangentSpace (𝓡 3) x) (hu : capExampleMetric.inner x u u = 1)
     (T : ℝ) (hT : 0 ≤ T)
@@ -98,14 +122,11 @@ theorem actualComponent_geodesic_affine (i : Fin 2) (x : E3)
   let c := intrinsicGeodesic capExampleMetric capExampleMetricNorm x u
   let F := actualComponent i ∘ c
   let d := mvfderiv (I := 𝓡 3) (actualComponent i) x u
-  let G : ℝ → ℝ := fun t => actualComponent i x + t * d
   have hc : ContMDiff 𝓘(ℝ, ℝ) (𝓡 3) ∞ c :=
     intrinsicGeodesic_contMDiff capExampleMetric capExampleMetricNorm x u
   have hc0 : c 0 = x := intrinsicGeodesic_zero capExampleMetric capExampleMetricNorm x u
   have hF : ContDiff ℝ ∞ F :=
     ((actualComponent_smooth i).comp hc).contDiff
-  have hD : Differentiable ℝ (deriv F) :=
-    (contDiff_infty_iff_deriv.mp hF).2.differentiable (by simp)
   have hline := DifferentialGeometry.Analysis.Calculus.hasDerivAt_comp_mfderiv_along
     (𝓡 3) (actualComponent i) c 0 ((actualComponent_smooth i).mdifferentiableAt (by simp))
     (hc.contMDiffAt.mdifferentiableAt (by simp))
@@ -116,23 +137,9 @@ theorem actualComponent_geodesic_affine (i : Fin 2) (x : E3)
     exact intrinsicGeodesic_mfderiv_zero capExampleMetric capExampleMetricNorm x u
   rw [hv, hc0] at hline
   have hd0 : deriv F 0 = d := hline.deriv
-  have h0 : (0 : ℝ) ∈ Ioo (-1 : ℝ) (T + 1) := ⟨by norm_num, by linarith⟩
-  have hder : ∀ t ∈ Ioo (-1 : ℝ) (T + 1), deriv F t = deriv F 0 := by
-    intro t ht
-    apply isOpen_Ioo.is_const_of_deriv_eq_zero (convex_Ioo (-1 : ℝ) (T + 1)).isPreconnected
-      hD.differentiableOn ?_ ht h0
-    intro s hs
-    exact actual_geodesic_deriv2_zero i x u hu T hT hx s hs
-  have hGd (t : ℝ) : HasDerivAt G d t := by
-    convert! ((hasDerivAt_id t).mul_const d).const_add (actualComponent i x) using 1
-    simp only [one_mul]
-  have hG : Differentiable ℝ G := fun t => (hGd t).differentiableAt
-  have hEq : EqOn F G (Ioo (-1 : ℝ) (T + 1)) :=
-    isOpen_Ioo.eqOn_of_deriv_eq (convex_Ioo (-1 : ℝ) (T + 1)).isPreconnected
-      (contDiff_infty_iff_deriv.mp hF).1.differentiableOn hG.differentiableOn
-      (fun t ht => by rw [hder t ht, hd0, (hGd t).deriv]) h0
-      (by simp only [F, G, Function.comp_apply, hc0, zero_mul, add_zero])
-  exact hEq ⟨by linarith, by linarith⟩
+  have h := eq_affine_of_deriv2_zero_on_Ioo F d T hT hF hd0
+    (fun t ht => actual_geodesic_deriv2_zero i x u hu T hT hx t ht)
+  simpa only [F, Function.comp_apply, hc0] using h
 
 
 theorem actualComponent_geodesic_secant (i : Fin 2) (x z : E3)

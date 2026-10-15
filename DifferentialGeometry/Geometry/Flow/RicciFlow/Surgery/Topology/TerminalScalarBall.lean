@@ -57,6 +57,8 @@ theorem TerminalLimitMetric.scalar_le_on_small_ball_of_gradient_bound_on_time_wi
     (hy : y ∈ riemannianClosedBallOf L.metric x
       (localPropagationRadius C / (2 * Real.sqrt (2 * Q)))) :
     metricScalarAt L.metric y ≤ 6 * Q := by
+  have hdouble (z : ℝ) (hz : 0 ≤ z) : z ≤ 2 * z := by
+    simpa only [two_mul] using (le_add_of_nonneg_right hz : z ≤ z + z)
   have htwoQ : 0 < 2 * Q := by positivity
   have hrad : 0 < localPropagationRadius C / Real.sqrt (2 * Q) :=
     div_pos (localPropagationRadius_pos C.coe_nonneg) (Real.sqrt_pos.mpr htwoQ)
@@ -65,11 +67,12 @@ theorem TerminalLimitMetric.scalar_le_on_small_ball_of_gradient_bound_on_time_wi
     apply hy.trans_lt
     apply (ENNReal.ofReal_lt_ofReal_iff hrad).mpr
     have heq : localPropagationRadius C / (2 * Real.sqrt (2 * Q)) =
-        (localPropagationRadius C / Real.sqrt (2 * Q)) / 2 := by ring
+        (localPropagationRadius C / Real.sqrt (2 * Q)) / 2 := by
+      rw [div_div, mul_comm (Real.sqrt (2 * Q)) 2]
     rw [heq]
     exact half_lt_self hrad
   have hbase : ∀ᶠ t in 𝓝[<] s, G.flow.scalar t x.val < 2 * Q :=
-    (L.tendsto_metricScalarAt x).eventually_lt_const (by linarith)
+    (L.tendsto_metricScalarAt x).eventually_lt_const (by linarith only [hx, hQ])
   apply le_of_tendsto (L.tendsto_metricScalarAt y)
   filter_upwards [Ioo_mem_nhdsLT G.lt, Ioo_mem_nhdsLT hcs, hbase, L.eventually_riemannianEDistOf_lt x y hdist] with t ht hct hb hd
   have hgrad (w : P.Carrier) (hw : 2 * (2 * Q) ≤ G.flow.scalar t w)
@@ -77,12 +80,14 @@ theorem TerminalLimitMetric.scalar_le_on_small_ball_of_gradient_bound_on_time_wi
       |scalarDifferential G.flow t w v| ≤
         2 * C * (G.flow.scalar t w * Real.sqrt (G.flow.scalar t w)) *
           Real.sqrt ((G.flow.base.metric t).inner w v v) := by
-    have hhigh : q < G.flow.scalar t w := by linarith
-    have hpos : 0 ≤ G.flow.scalar t w := by linarith
+    have hhigh : q < G.flow.scalar t w := by linarith only [hQ, hqQ, hw]
+    have hpos : 0 ≤ G.flow.scalar t w := by linarith only [hQ, hw]
     have hbound := hgradient w t ht hct.1.le hhigh v
     have hterm : 0 ≤ (C : ℝ) * G.flow.scalar t w * Real.sqrt (G.flow.scalar t w) *
-        Real.sqrt ((G.flow.base.metric t).inner w v v) := by positivity
-    nlinarith
+        Real.sqrt ((G.flow.base.metric t).inner w v v) :=
+      mul_nonneg (mul_nonneg (mul_nonneg C.coe_nonneg hpos) (Real.sqrt_nonneg _))
+        (Real.sqrt_nonneg _)
+    simpa only [mul_assoc] using hbound.trans (hdouble _ hterm)
   have hh := scalar_le_on_ball_of_gradient_bound G.flow C.coe_nonneg htwoQ hgrad hb.le hd.le
   change G.flow.scalar t y.val ≤ 6 * Q
   simpa only [show (3 : ℝ) * (2 * Q) = 6 * Q by ring] using hh

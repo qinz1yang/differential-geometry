@@ -303,34 +303,35 @@ theorem canonicalLateCore_of_normalized_hclos_P6X3 :
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False) →
       GC.LongTime.Ch11.CanonicalLateCore_P6X F ε C1 C2 := by
   obtain ⟨epsW, hepsW, hB⟩ := canonicalLateCore_of_normalized_full_P6X3.{u}
-  refine ⟨epsW, hepsW, fun ε hε hsmall' hεW hεX hεN hεcone => ?_⟩
-  obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall' hεW hεX hεN hεcone
-  refine ⟨C, hC, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩
-  intro P g F q hanti hcan hder hgap hrest
-  refine hB' hC1 hC2 hCt hanti hcan hder ?_ hrest
-  intro ind c hc K Kh Ho Tn pT hTc aSeed haT hclock h1 seedTrace σ y R hsT has L hRdef hRpos hRr
-    hL hsel hgood hwin hwin' hroom hradii hev hlt
-  obtain ⟨Ctime₀, Q, T₀, p, pF, recordsK, a₀, ⟨recordsF⟩, ha₀, hHI, hcanK, hδF, hacc, hrad, hord,
-    hscaleK, hbirthA, hslabK, hT₀a, hQR, hcwpL, hd, hdistQ, hκ, hsmallN, hscalU⟩ :=
-    hgap ind c hc Tn pT hTc aSeed haT hclock h1 seedTrace σ y R hsT has L hRdef hRpos hRr hL hsel
-      hgood hwin hwin' hroom hradii hev hlt
-  refine ⟨Ctime₀, Q, T₀, p, pF, recordsK, a₀, ⟨recordsF⟩, ha₀, hHI, hcanK, hδF, hacc, hrad, hord,
-    hscaleK, hbirthA, hslabK, hT₀a, hQR, hcwpL, hd, hdistQ, hκ, ?_⟩
-  have hR1 : ∀ n, 1 ≤ R n := fun n =>
-    (le_add_of_nonneg_left (Nat.cast_nonneg n)).trans (hRr n)
-  have hRr' : Tendsto (fun n => R n * (fun _ : ℕ => (1 : ℝ)) n ^ 2) atTop atTop := by
-    simp only [one_pow, mul_one]
-    exact tendsto_atTop_mono hRr (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
-  have hlate : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, 1 ≤ R n * ((σ n : ℝ) - T / R n) := by
-    intro T hT
-    filter_upwards [hwin T hT] with n hn
-    have ha1 : (1 : ℝ) ≤ (σ n : ℝ) - T / R n := (h1 n).trans hn
-    calc (1 : ℝ) ≤ R n * 1 := by simpa only [mul_one] using hR1 n
-      _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (hRpos n).le
-  exact hclosG_of_firstExit_P6M4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
-    (fun _ => 1) hL hsmallN hclock hRr' hwin hlate le_rfl
-    (fun n => (F.tower.history (ind n)).toHistory.hpin_rescale_P6X3 (hc n) (recordsF n) (ha₀ n)
-      (hHI n)) hscalU
+  exact ⟨epsW, hepsW, fun ε hε hsmall' hεW hεX hεN hεcone => by
+    obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall' hεW hεX hεN hεcone
+    exact ⟨C, hC, fun {C1 C2 Ctime} hC1 hC2 hCt => by
+      intro P g F q hanti hcan hder hgap hrest
+      exact hB' hC1 hC2 hCt hanti hcan hder (by
+        intro ind c hc K Kh Ho Tn pT hTc aSeed haT hclock h1 seedTrace σ y R hsT has L hRdef hRpos hRr
+          hL hsel hgood hwin hwin' hroom hradii hev hlt
+        obtain ⟨Ctime₀, Q, T₀, p, pF, recordsK, a₀, ⟨recordsF⟩, ha₀, hHI, hcanK, hδF, hacc, hrad, hord,
+          hscaleK, hbirthA, hslabK, hT₀a, hQR, hcwpL, hd, hdistQ, hκ, hsmallN, hscalU⟩ :=
+          hgap ind c hc Tn pT hTc aSeed haT hclock h1 seedTrace σ y R hsT has L hRdef hRpos hRr hL hsel
+            hgood hwin hwin' hroom hradii hev hlt
+        exact ⟨Ctime₀, Q, T₀, p, pF, recordsK, a₀, ⟨recordsF⟩, ha₀, hHI, hcanK, hδF, hacc, hrad, hord,
+          hscaleK, hbirthA, hslabK, hT₀a, hQR, hcwpL, hd, hdistQ, hκ, by
+            have hR1 : ∀ n, 1 ≤ R n := fun n =>
+              (le_add_of_nonneg_left (Nat.cast_nonneg n)).trans (hRr n)
+            have hRr' : Tendsto (fun n => R n * (fun _ : ℕ => (1 : ℝ)) n ^ 2) atTop atTop := by
+              simp only [one_pow, mul_one]
+              exact tendsto_atTop_mono hRr
+                (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
+            have hlate : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, 1 ≤ R n * ((σ n : ℝ) - T / R n) := by
+              intro T hT
+              filter_upwards [hwin T hT] with n hn
+              have ha1 : (1 : ℝ) ≤ (σ n : ℝ) - T / R n := (h1 n).trans hn
+              calc (1 : ℝ) ≤ R n * 1 := by simpa only [mul_one] using hR1 n
+                _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (hRpos n).le
+            exact hclosG_of_firstExit_P6M4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
+              (fun _ => 1) hL hsmallN hclock hRr' hwin hlate le_rfl
+              (fun n => (F.tower.history (ind n)).toHistory.hpin_rescale_P6X3 (hc n) (recordsF n)
+                (ha₀ n) (hHI n)) hscalU⟩) hrest⟩⟩
 
 /-- consumer：同一组前提 ⇒ S15（`LargerBallCanonicalLateSupply_C11E`，经 `s15_of_canonicalLateCore_P6X`）。 -/
 theorem s15_of_normalized_hclos_P6X3 :

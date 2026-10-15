@@ -375,10 +375,11 @@ theorem TerminalLimitMetric.exists_historical_neck_error_bound
   have hτ' := hτ.mono_right nhdsWithin_le_nhds
   let F := Real.sqrt ((3 : ℝ) ^ (k + 2))
   have hF : 0 ≤ F := Real.sqrt_nonneg _
+  have hbudgetF : 2 * F * eps < δ := hbudget
   let η := (δ + 2 * F * eps) / 2
   let ζ := η - 2 * F * eps
-  have hζ : 0 < ζ := by dsimp [ζ, η, F]; linarith
-  have hη : η < δ := by dsimp [η, F]; linarith
+  have hζ : 0 < ζ := by dsimp only [ζ, η]; linarith only [hbudgetF]
+  have hη : η < δ := by dsimp only [η]; linarith only [hbudgetF]
   refine ⟨B, hzero, hB, η, hη, ?_⟩
   have heps : 0 ≤ eps := (nk 0).eps_pos.le
   let E := fun n => |qn n / Q - 1| + |qn n| * |s - τ n|
@@ -395,7 +396,7 @@ theorem TerminalLimitMetric.exists_historical_neck_error_bound
     have ht := ((hratio.sub_const 1).abs.add (hE.const_mul 2)).mul_const (3 * Real.sqrt 3)
     have ht0 : Tendsto (fun n => (|Q / qn n - 1| + 2 * E n) * (3 * Real.sqrt 3))
         atTop (𝓝 0) := by simpa only [sub_self, abs_zero, mul_zero, add_zero, zero_mul] using ht
-    exact ht0.eventually_lt_const (by positivity)
+    exact ht0.eventually_lt_const (div_pos hζ (by norm_num))
   have hfinite (q : Fin (k + 1)) : ∀ᶠ n in atTop, ∀ r : ℕ, r + 2 * q ≤ k →
       ∀ v ∈ Icc (-1 : ℝ) 0, ∀ z ∈ neckClosedTest δ,
         tensor02CovDerivNormWith r
@@ -404,7 +405,12 @@ theorem TerminalLimitMetric.exists_historical_neck_error_bound
           (strongNeckBackgroundMetric δ v) (strongNeckBackgroundMetric δ v) z ≤ η := by
     let e := |Q * Q⁻¹ ^ (q : ℕ)|
     let α := ζ / (4 * (e + 1) * (F + 1))
-    have hα : 0 < α := by dsimp [α, e]; positivity
+    have he : 0 ≤ e := abs_nonneg _
+    have he1 : 0 < e + 1 := add_pos_of_nonneg_of_pos he zero_lt_one
+    have hF1 : 0 < F + 1 := add_pos_of_nonneg_of_pos hF zero_lt_one
+    have hden : 0 < 4 * (e + 1) * (F + 1) :=
+      mul_pos (mul_pos (by norm_num) he1) hF1
+    have hα : 0 < α := div_pos hζ hden
     have hweights : ∀ᶠ n in atTop, |(Q / qn n) * (Q / qn n)⁻¹ ^ (q : ℕ)| ≤ 2 := by
       have ht := (hratio.mul ((hratio.inv₀ one_ne_zero).pow (q : ℕ))).abs
       have ht1 : Tendsto (fun n => |(Q / qn n) * (Q / qn n)⁻¹ ^ (q : ℕ)|)
@@ -428,9 +434,8 @@ theorem TerminalLimitMetric.exists_historical_neck_error_bound
       have heq : T - A = -((N n).tensorPullback
           (B q (Real.clippedAffineTime s (τ n) (qn n) Q v) - B q (s + v / Q))) := by
         rw [(N n).tensorPullback_sub]
-        dsimp [T, A]
-        rw [htime]
-        abel
+        change T - A = -(A - T)
+        exact (neg_sub A T).symm
       rw [heq]
       have hneg : tensor02CovDerivNormWith r
           (-((N n).tensorPullback
@@ -450,7 +455,7 @@ theorem TerminalLimitMetric.exists_historical_neck_error_bound
       exact hh
     have huv : |u - v| ≤ E n := by
       have hb := Real.abs_rescale_time_sub_le (q := qn n) (Q := Q) (s := s) (τ := τ n)
-        (show |v| ≤ 1 from abs_le.mpr ⟨hv.1, by linarith [hv.2]⟩)
+        (show |v| ≤ 1 from abs_le.mpr ⟨hv.1, hv.2.trans (by norm_num)⟩)
       exact (abs_clip_sub_le hv).trans (by simpa only [mul_one] using hb)
     have hfac : Real.sqrt ((3 : ℝ) ^ (r + 2)) ≤ F :=
       Real.sqrt_le_sqrt (pow_le_pow_right₀ (by norm_num) (by omega))
@@ -461,23 +466,26 @@ theorem TerminalLimitMetric.exists_historical_neck_error_bound
           (strongNeckBackgroundMetric δ u) (strongNeckBackgroundMetric δ u) z ≤
         2 * F * eps :=
       mul_le_mul (mul_le_mul hw hfac (Real.sqrt_nonneg _) (by norm_num)) hsource
-        (Real.sqrt_nonneg _) (by positivity)
+        (Real.sqrt_nonneg _) (mul_nonneg (by norm_num) hF)
     have ht : e * Real.sqrt ((3 : ℝ) ^ (r + 2)) *
         tensor02CovDerivNormWith r (T - A)
           (strongNeckBackgroundMetric δ 0) (strongNeckBackgroundMetric δ 0) z ≤ ζ / 4 := by
       have hprod := mul_le_mul
         (mul_le_mul_of_nonneg_left hfac (abs_nonneg _)) hclip.le
-        (Real.sqrt_nonneg _) (by positivity : 0 ≤ e * F)
+        (Real.sqrt_nonneg _) (mul_nonneg he hF)
       have hsmall : e * F * α ≤ ζ / 4 := by
-        dsimp [α]
+        dsimp only [α]
         rw [← mul_div_assoc]
-        apply (div_le_iff₀ (by dsimp [e]; positivity)).mpr
-        have he : 0 ≤ e := abs_nonneg _
-        nlinarith [mul_nonneg he hF]
+        apply (div_le_iff₀ hden).mpr
+        nlinarith only [hζ, mul_nonneg hζ.le he, mul_nonneg hζ.le hF]
       exact hprod.trans hsmall
     have hm' : (|Q / qn n - 1| + 2 * |u - v|) * (3 * Real.sqrt 3) < ζ / 4 :=
-      (mul_le_mul_of_nonneg_right (by linarith) (by positivity)).trans_lt hm
-    exact herror.trans (by change _ ≤ η; dsimp only [ζ] at ht hm'; linarith)
+      (mul_le_mul_of_nonneg_right (by linarith only [huv]) (by positivity)).trans_lt hm
+    apply herror.trans
+    change _ ≤ η
+    calc
+      _ ≤ 2 * F * eps + ζ / 4 + ζ / 4 := add_le_add (add_le_add hs ht) hm'.le
+      _ ≤ η := by dsimp only [ζ]; linarith only [hζ]
   have hall := eventually_all.mpr hfinite
   filter_upwards [hall] with n hn
   intro r q hr

@@ -116,7 +116,7 @@ theorem eventually_nonempty_homeomorph_zeroLevel_slimChart [CompactSpace W]
       TendstoUniformlyOn (fun i x => ((α i).toFun (j i x)).fst) (fun x => (Φ x).fst) atTop C') :
     ∀ᶠ i in atTop, Nonempty ({y // y ∈ ball (p i) (10 ^ 6 * Δ) ∧ (c i).coord y = 0} ≃ₜ
       {x : N // (Φ x).fst = 0}) := by
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
   set L : ℝ := 10 ^ 6 * Δ with hLdef
   have hL : 0 < L := by positivity
   set b : ℝ := 95 / 100 * L with hbdef
@@ -144,15 +144,17 @@ theorem eventually_nonempty_homeomorph_zeroLevel_slimChart [CompactSpace W]
     intro x hx
     refine (dist_le_of_splitting hD Φ hq0 hx).trans_lt ?_
     rw [Real.sqrt_lt' (by positivity)]
-    nlinarith
+    dsimp [b, L]
+    nlinarith only [sq_pos_of_pos hΔ0]
   have hDsh : ∀ x ∈ Cyl, dist (sh x) q < 3 * L := by
     intro x hx
     have hx' : |(Φ (sh x)).fst| ≤ b + ℓ := by
       rw [hshfst]
-      exact (abs_add_le _ _).trans (by rw [abs_of_pos hℓ]; linarith [show |(Φ x).fst| ≤ b from hx])
+      exact (abs_add_le _ _).trans (by rw [abs_of_pos hℓ]; exact add_le_add hx (le_refl ℓ))
     refine (dist_le_of_splitting hD Φ hq0 hx').trans_lt ?_
     rw [Real.sqrt_lt' (by positivity)]
-    nlinarith
+    dsimp [b, ℓ, L]
+    nlinarith only [sq_pos_of_pos hΔ0]
   have hshd : ∀ x, dist x (sh x) = ℓ := fun x => dist_splitting_shift Φ x hℓ.le
   -- LFR18: the vertical field
   obtain ⟨V, hVdir, hVcont, -⟩ := exists_vertical_field_eventually_inverse_directions_close hr G
@@ -161,7 +163,7 @@ theorem eventually_nonempty_homeomorph_zeroLevel_slimChart [CompactSpace W]
   have hball : ∀ᶠ i in atTop, ∀ x ∈ Cyl, j i x ∈ ball (p i) L ∧ dist (j i (sh x)) (p i) < 4 * L ∧
       L < dist (j i x) (j i (sh x)) := by
     filter_upwards [hdist (3 * L) (L / 100) (by positivity)] with i hi x hx
-    have hxq : x ∈ ball q (3 * L) := mem_ball.mpr ((hDb x hx).trans (by linarith))
+    have hxq : x ∈ ball q (3 * L) := mem_ball.mpr ((hDb x hx).trans (by linarith only [hL]))
     have hshq : sh x ∈ ball q (3 * L) := mem_ball.mpr (hDsh x hx)
     have hqq : q ∈ ball q (3 * L) := mem_ball_self (by positivity)
     have h1 := abs_lt.mp (hi x hxq q hqq)
@@ -169,10 +171,10 @@ theorem eventually_nonempty_homeomorph_zeroLevel_slimChart [CompactSpace W]
     have h3 := abs_lt.mp (hi x hxq (sh x) hshq)
     rw [hpt i] at h1 h2
     refine ⟨mem_ball.mpr ?_, ?_, ?_⟩
-    · linarith [hDb x hx]
-    · linarith [hDsh x hx]
+    · linarith only [h1.2, hDb x hx, hL]
+    · linarith only [h2.2, hDsh x hx, hL]
     · rw [hshd x] at h3
-      linarith
+      linarith only [h3.1, hℓdef, hL]
   have hsmooth : ∀ᶠ i in atTop, ∀ x ∈ Cyl, MDifferentiableAt I 𝓘(ℝ, ℝ) (c i).coord (j i x) := by
     filter_upwards [hball] with i hi x hx
     have hxb := (hi x hx).1
@@ -193,7 +195,9 @@ theorem eventually_nonempty_homeomorph_zeroLevel_slimChart [CompactSpace W]
       Bundle.ContMDiffRiemannianMetric.expMap_smul_eq_intrinsicGeodesic (g i) (hEnorm i)] at hwend
     refine (c i).test (j i x) hxb (j i (sh x)) (mem_ball.mpr ?_) hlt w hw1 hwend
     rw [lt_div_iff₀ hσ]
-    nlinarith
+    refine (mul_lt_mul_of_pos_right hshb hσ).trans_le ?_
+    have hσL := mul_le_mul_of_nonneg_left hσ1 (show 0 ≤ 4 * L by positivity)
+    nlinarith only [hσL, hL]
   have hstep2 := eventually_three_quarters_lt_mvfderiv_vertical hr G hGnorm g hmetric hK q j hexh
     hconv hdist hcover Φ hℓ hσ hCyl V hVdir hVcont (fun i => (c i).coord)
     (fun i x => ((α i).toFun x).fst) (fun i => (c i).lipschitz) hsmooth h19 hU hσ1
@@ -201,13 +205,14 @@ theorem eventually_nonempty_homeomorph_zeroLevel_slimChart [CompactSpace W]
       dist ((Φ x).fst) (((α i).toFun (j i x)).fst) < Δ / 100 :=
     Metric.tendstoUniformlyOn_iff.mp (hU Cyl hCyl) (Δ / 100) (by positivity)
   filter_upwards [hexh Cyl hCyl, hball, hsmooth, hstep2, hval,
-    hcover (92 / 100 * L) (93 / 100 * L) (by positivity) (by linarith)] with
+    hcover (92 / 100 * L) (93 / 100 * L) (by positivity) (by linarith only [hL])] with
     i hsrc hbi hsmi hst hvi hcov
   have hJ : ContinuousOn (j i : N → M i) Cyl :=
     ((j i).contMDiffOn_toFun.continuousOn).mono hsrc
   have hJinj : InjOn (j i : N → M i) Cyl := (j i).toPartialEquiv.injOn.mono hsrc
   refine nonempty_homeomorph_zeroLevel_of_splitting (r := r) G hr hGnorm Φ hℓ V hVdir
-    (j i : N → M i) (b := b) (c := Δ / 50) (by positivity) (by nlinarith) hJ hJinj
+    (j i : N → M i) (b := b) (c := Δ / 50) (by positivity)
+    (by nlinarith only [hΔ0, hLdef, hbdef]) hJ hJinj
     (c i).lipschitz.continuous (fun x hx => ?_) (fun x hx => ?_) (fun x hx => ?_)
     (fun x hx _ => (hbi x hx.le).1) (fun y hy hy0 => ?_)
   · have hjd : MDifferentiableAt I I (j i : N → M i) x :=
@@ -217,22 +222,22 @@ theorem eventually_nonempty_homeomorph_zeroLevel_slimChart [CompactSpace W]
     exact (hsmi x hx).comp x hjd
   · have := hst x hx
     change 0 < mvfderiv I (fun y => (c i).coord (j i y)) x (V x)
-    linarith
+    linarith only [this]
   · have h1 := (c i).value (j i x) (hbi x hx).1
     have h2 := hvi x hx
     rw [Real.dist_eq] at h2
     have := abs_sub_le ((c i).coord (j i x)) (((α i).toFun (j i x)).fst) ((Φ x).fst)
     rw [abs_sub_comm (((α i).toFun (j i x)).fst)] at this
-    linarith
+    linarith only [h1, h2, this]
   · have hyd := (c i).enclosure y hy (by rw [hy0, abs_zero]; positivity)
     have hyb : y ∈ ball (j i q) (92 / 100 * L) := by
       rw [hpt i, mem_ball]
-      linarith
+      linarith only [hyd, hLdef, hL]
     obtain ⟨x, hxq, rfl⟩ := hcov hyb
     refine ⟨x, ?_, rfl⟩
     have h1 : |(Φ x).fst - (Φ q).fst| ≤ dist (Φ x) (Φ q) := abs_fst_sub_le_dist_withLp _ _
     rw [hq0, sub_zero, Φ.dist_eq] at h1
     have := mem_ball.mp hxq
-    linarith
+    linarith only [h1, this, hbdef, hL]
 
 end DifferentialGeometry.Geometry.Collapse

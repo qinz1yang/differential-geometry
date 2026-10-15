@@ -220,6 +220,50 @@ theorem cap_selected_angular_coefficient :
   simp only [capExampleEpsilon, div_pow, mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
   field_simp [hp]
 
+private theorem capPolarPartial_metric_formula (ε : ℝ) (hε : 0 < ε)
+    (q : AddCircle (1 : ℝ) × ℝ) (hq : transitionEnd ≤ ε⁻¹ * q.2)
+    (v w : TangentSpace (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) q) :
+    (scaledCapMetric ε hε).inner (capPolarPartial ε hε q)
+      (mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) (capPolarPartial ε hε) q v)
+      (mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) (capPolarPartial ε hε) q w) =
+      v.2 * w.2 + (2 * ε ^ 2 * (2 * Real.pi) ^ 2) *
+        AddCircle.flatMetric.inner q.1 v.1 w.1 := by
+  let r : ℝ := ε⁻¹ * q.2
+  let e : E2 := (capAngle q.1).val
+  let av := mfderiv 𝓘(ℝ, ℝ) (𝓡 1) capAngle q.1 v.1
+  let aw := mfderiv 𝓘(ℝ, ℝ) (𝓡 1) capAngle q.1 w.1
+  let s : ℝ := v.2
+  let t : ℝ := w.2
+  have hV : @Eq E2 (mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2)
+      (capPolarPartial ε hε) q v)
+      ((s / ε) • e + r • dIncl (n := 1) (capAngle q.1) av) := by
+    have H := capPolarPartial_mfderiv ε hε q v
+    change @Eq E2 _ _ at H
+    simpa only [capRadialVelocity, s, r, av, e, div_eq_mul_inv, mul_comm] using H
+  have hW : @Eq E2 (mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2)
+      (capPolarPartial ε hε) q w)
+      ((t / ε) • e + r • dIncl (n := 1) (capAngle q.1) aw) := by
+    have H := capPolarPartial_mfderiv ε hε q w
+    change @Eq E2 _ _ at H
+    simpa only [capRadialVelocity, t, r, aw, e, div_eq_mul_inv, mul_comm] using H
+  have hpoint : capPolarPartial ε hε q = r • e := rfl
+  have hm := congrArg₂ (fun a b : E2 =>
+    (scaledCapMetric ε hε).inner
+      (capPolarPartial ε hε q) a b) hV hW
+  have hp := congrArg (fun x : E2 => (scaledCapMetric ε hε).inner x
+    ((s / ε) • e + r • dIncl (n := 1) (capAngle q.1) av)
+    ((t / ε) • e + r • dIncl (n := 1) (capAngle q.1) aw)) hpoint
+  have hc := scaled_cap_cylindrical_inner ε hε
+    (norm_eq_of_mem_sphere (capAngle q.1))
+    (dIncl_orth (capAngle q.1) av) (dIncl_orth (capAngle q.1) aw) hq s t
+  have hang : @Eq ℝ
+      ⟪dIncl (n := 1) (capAngle q.1) av, dIncl (n := 1) (capAngle q.1) aw⟫_ℝ
+      ((2 * Real.pi) ^ 2 * AddCircle.flatMetric.inner q.1 v.1 w.1) :=
+    (roundMetric_inner (capAngle q.1) av aw).symm.trans (capAngle_round_pullback q.1 v.1 w.1)
+  have hall := (hm.trans hp).trans (hc.trans
+    (congrArg (fun a : ℝ => s * t + 2 * ε ^ 2 * a) hang))
+  simpa only [mul_assoc] using hall
+
 theorem capPolarPartial_selected_metric (q : AddCircle (1 : ℝ) × ℝ)
     (hq : transitionEnd ≤ capExampleEpsilon⁻¹ * q.2)
     (v w : TangentSpace (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) q) :
@@ -230,49 +274,12 @@ theorem capPolarPartial_selected_metric (q : AddCircle (1 : ℝ) × ℝ)
       (mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2)
         (capPolarPartial capExampleEpsilon capExampleEpsilon_pos) q w) =
       (smallFlatCircleMetric.prod (euclideanMetric (E := ℝ))).inner q v w := by
-  let ε : ℝ := capExampleEpsilon
-  let r : ℝ := ε⁻¹ * q.2
-  let e : E2 := (capAngle q.1).val
-  let av := mfderiv 𝓘(ℝ, ℝ) (𝓡 1) capAngle q.1 v.1
-  let aw := mfderiv 𝓘(ℝ, ℝ) (𝓡 1) capAngle q.1 w.1
-  let s : ℝ := v.2
-  let t : ℝ := w.2
-  have hV : @Eq E2 (mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2)
-      (capPolarPartial ε capExampleEpsilon_pos) q v)
-      ((s / ε) • e + r • dIncl (n := 1) (capAngle q.1) av) := by
-    have H := capPolarPartial_mfderiv ε capExampleEpsilon_pos q v
-    change @Eq E2 _ _ at H
-    simpa only [capRadialVelocity, s, r, av, e, div_eq_mul_inv, mul_comm] using H
-  have hW : @Eq E2 (mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2)
-      (capPolarPartial ε capExampleEpsilon_pos) q w)
-      ((t / ε) • e + r • dIncl (n := 1) (capAngle q.1) aw) := by
-    have H := capPolarPartial_mfderiv ε capExampleEpsilon_pos q w
-    change @Eq E2 _ _ at H
-    simpa only [capRadialVelocity, t, r, aw, e, div_eq_mul_inv, mul_comm] using H
-  have hpoint : capPolarPartial ε capExampleEpsilon_pos q = r • e := rfl
-  have hm := congrArg₂ (fun a b : E2 =>
-    (scaledCapMetric ε capExampleEpsilon_pos).inner
-      (capPolarPartial ε capExampleEpsilon_pos q) a b) hV hW
-  have hp := congrArg (fun x : E2 => (scaledCapMetric ε capExampleEpsilon_pos).inner x
-    ((s / ε) • e + r • dIncl (n := 1) (capAngle q.1) av)
-    ((t / ε) • e + r • dIncl (n := 1) (capAngle q.1) aw)) hpoint
-  have hc := scaled_cap_cylindrical_inner ε capExampleEpsilon_pos
-    (norm_eq_of_mem_sphere (capAngle q.1))
-    (dIncl_orth (capAngle q.1) av) (dIncl_orth (capAngle q.1) aw) hq s t
-  have hang : @Eq ℝ
-      ⟪dIncl (n := 1) (capAngle q.1) av, dIncl (n := 1) (capAngle q.1) aw⟫_ℝ
-      ((2 * Real.pi) ^ 2 * AddCircle.flatMetric.inner q.1 v.1 w.1) :=
-    (roundMetric_inner (capAngle q.1) av aw).symm.trans (capAngle_round_pullback q.1 v.1 w.1)
-  have hall := (hm.trans hp).trans (hc.trans
-    (congrArg (fun a : ℝ => s * t + 2 * ε ^ 2 * a) hang))
-  have hcoeff : 2 * ε ^ 2 * (2 * Real.pi) ^ 2 = smallFlatCircleScale ^ 2 :=
-    cap_selected_angular_coefficient
+  have h := capPolarPartial_metric_formula capExampleEpsilon capExampleEpsilon_pos q hq v w
+  rw [cap_selected_angular_coefficient] at h
   rw [SmoothRiemannianMetric.prod_inner]
-  have hreal : @Eq ℝ ((euclideanMetric (E := ℝ)).inner q.2 v.2 w.2) (s * t) := by
-    change ⟪s, t⟫_ℝ = s * t
-    exact Real.inner_apply s t
-  rw [hreal]
-  change _ = smallFlatCircleScale ^ 2 * AddCircle.flatMetric.inner q.1 v.1 w.1 + s * t
-  exact hall.trans (by rw [← mul_assoc, hcoeff]; ring)
+  change _ = smallFlatCircleScale ^ 2 * AddCircle.flatMetric.inner q.1 v.1 w.1 +
+    ⟪v.2, w.2⟫_ℝ
+  rw [Real.inner_apply]
+  exact h.trans (add_comm _ _)
 
 end DifferentialGeometry.Geometry.Collapse.EdgeCapCylindrical

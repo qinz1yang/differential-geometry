@@ -86,19 +86,18 @@ theorem seeds_of_traced_family_CX12 {w K τ₁ τ₂ : ℝ}
   have hκτ₂ : κ ≤ τ₂ := (min_le_right _ _).trans (min_le_left _ _)
   have hκK1 : κ ≤ 1 / (K + 1) := (min_le_right _ _).trans (min_le_right _ _)
   have hκK : κ * K ≤ 1 := by
-    have h1 := mul_le_mul_of_nonneg_right hκK1 (by linarith : (0 : ℝ) ≤ K + 1)
-    rw [one_div, inv_mul_cancel₀ (by linarith : (K + 1) ≠ 0)] at h1
-    have h2 := mul_le_mul_of_nonneg_left (by linarith : K ≤ K + 1) hκ.le
-    linarith
-  have hκ1 : κ ≤ 1 := by linarith
+    calc κ * K ≤ κ * (K + 1) :=
+        mul_le_mul_of_nonneg_left (le_add_of_nonneg_right zero_le_one) hκ.le
+      _ ≤ 1 := (le_div_iff₀ (add_pos hK zero_lt_one)).mp hκK1
+  have hκ1 : κ ≤ 1 := by linarith only [hκ8]
   have hκ2K : κ ^ 2 * K ≤ 1 := by
     calc κ ^ 2 * K = κ * (κ * K) := by ring
       _ ≤ κ * 1 := mul_le_mul_of_nonneg_left hκK hκ.le
-      _ ≤ 1 := by linarith
+      _ ≤ 1 := by simpa only [mul_one] using hκ1
   have hκ2τ : κ ^ 2 ≤ τ₂ := by
     calc κ ^ 2 = κ * κ := sq κ
       _ ≤ 1 * κ := mul_le_mul_of_nonneg_right hκ1 hκ.le
-      _ ≤ τ₂ := by linarith
+      _ ≤ τ₂ := by simpa only [one_mul] using hκτ₂
   have hκ2 : κ ^ 2 ≤ 1 := pow_le_one₀ hκ.le hκ1
   set m : ℝ := min τ₀ (min τ₁ τ₂) with hmdef
   have hm : 0 < m := lt_min hτ₀ (lt_min hτ₁ hτ₂)
@@ -107,40 +106,43 @@ theorem seeds_of_traced_family_CX12 {w K τ₁ τ₂ : ℝ}
   have hmτ₂ : m ≤ τ₂ := (min_le_right _ _).trans (min_le_right _ _)
   have hκm1 : κ ^ 2 * m ≤ τ₁ := by
     have := mul_le_mul_of_nonneg_right hκ2 hm.le
-    linarith
+    linarith only [this, hmτ₁]
   have hκm2 : κ ^ 2 * m ≤ τ₂ := by
     have := mul_le_mul_of_nonneg_right hκ2 hm.le
-    linarith
+    linarith only [this, hmτ₂]
   set σ : ℝ := min (1 / 4) (m / 4) with hσdef
   have hσ : 0 < σ := lt_min (by norm_num) (by positivity)
   have hσ4 : σ ≤ 1 / 4 := min_le_left _ _
-  have hσ2 : σ ≤ 1 / 2 := by linarith
+  have hσ2 : σ ≤ 1 / 2 := by linarith only [hσ4]
   have hσm : σ ≤ m / 4 := min_le_right _ _
   have hσ2m : σ ^ 2 ≤ m / 8 := by
     calc σ ^ 2 = σ * σ := sq σ
       _ ≤ (1 / 2) * σ := mul_le_mul_of_nonneg_right hσ2 hσ.le
-      _ ≤ m / 8 := by linarith
+      _ ≤ m / 8 := by linarith only [hσm]
   have hσsq : σ ^ 2 ≤ 1 / 4 := by
     calc σ ^ 2 = σ * σ := sq σ
       _ ≤ (1 / 2) * (1 / 2) := mul_le_mul hσ2 hσ2 hσ.le (by norm_num)
       _ = 1 / 4 := by norm_num
   have hσκ : σ * κ ≤ 1 / 16 := by
     have := mul_le_mul hσ2 hκ8 hκ.le (by norm_num : (0 : ℝ) ≤ 1 / 2)
-    linarith
+    linarith only [this]
   have hσκτ : σ ^ 2 * κ ^ 2 ≤ τ₂ := by
-    have := mul_le_mul_of_nonneg_right hσsq (sq_nonneg κ)
-    linarith
+    calc σ ^ 2 * κ ^ 2 ≤ 1 * κ ^ 2 :=
+        mul_le_mul_of_nonneg_right (hσsq.trans (by norm_num)) (sq_nonneg κ)
+      _ ≤ τ₂ := by simpa only [one_mul] using hκ2τ
   have h3σκK : 3 * σ ^ 2 * (κ ^ 2 * K) ≤ 1 := by
     have := mul_le_mul hσsq hκ2K (by positivity) (by norm_num)
-    linarith
+    linarith only [this]
   let c₁ := min (csd * (w / 10)) w
   have hc₁ : 0 < c₁ := lt_min (by positivity) hw
   have hc₁sd : c₁ ≤ csd * (w / 10) := min_le_left _ _
   have hc₁w : c₁ ≤ w := min_le_right _ _
   refine ⟨σ * κ, κ ^ 2 * m, c₁, by positivity, ?_, hc₁, hκm1, ?_⟩
   · have hk2 : 0 < κ ^ 2 := by positivity
-    rw [mul_pow]
-    nlinarith [mul_le_mul_of_nonneg_right hσ2m hk2.le, mul_pos hm hk2]
+    calc 2 * (σ * κ) ^ 2 = (2 * σ ^ 2) * κ ^ 2 := by ring
+      _ < m * κ ^ 2 :=
+        mul_lt_mul_of_pos_right (by linarith only [hσ2m, hm]) hk2
+      _ = κ ^ 2 * m := mul_comm _ _
   intro H top x r a hat X Phi hPhi hpin hr hTF hvol v hav hvt hv
   have hK0 : 0 ≤ K * (r ^ 2)⁻¹ := by positivity
   have hTFv := hTF v hav hvt
@@ -148,7 +150,7 @@ theorem seeds_of_traced_family_CX12 {w K τ₁ τ₂ : ℝ}
   constructor
   · refine hasSmall_of_traced_S23 hTFv (by positivity) ?_ ?_ hK0 ?_
     · have := mul_le_mul_of_nonneg_right hσκ hr.le
-      linarith
+      linarith only [this, hr.le]
     · calc (σ * κ * r) ^ 2 = (σ ^ 2 * κ ^ 2) * r ^ 2 := by ring
         _ ≤ τ₂ * r ^ 2 := mul_le_mul_of_nonneg_right hσκτ hr2.le
     · refine le_inv_of_mul_le_one_O12 (by positivity) ?_
@@ -164,23 +166,25 @@ theorem seeds_of_traced_family_CX12 {w K τ₁ τ₂ : ℝ}
       refine (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right hc₁w (by positivity))).trans
         (hvol (σ * κ * r) (by positivity) ?_)
       have := mul_le_mul_of_nonneg_right hσκ hr.le
-      linarith
+      linarith only [this, hr.le]
     · have hlt : (v : ℝ) < top := lt_of_le_of_ne hvt (fun h => heq (Subtype.ext h))
       have hkr : 0 < κ * r := by positivity
       have hkr2 : 0 < (κ * r) ^ 2 := by positivity
-      have hτpos : 0 < ((top : ℝ) - v) / (κ * r) ^ 2 := div_pos (by linarith) hkr2
+      have hτpos : 0 < ((top : ℝ) - v) / (κ * r) ^ 2 := div_pos (sub_pos.mpr hlt) hkr2
       have hτle : ((top : ℝ) - v) / (κ * r) ^ 2 ≤ τ₀ := by
         rw [div_le_iff₀ hkr2]
         have he : κ ^ 2 * m * r ^ 2 = m * (κ * r) ^ 2 := by ring
         rw [he] at hv
-        linarith [mul_le_mul_of_nonneg_right hmτ₀ hkr2.le]
+        linarith only [hv, mul_le_mul_of_nonneg_right hmτ₀ hkr2.le]
       have hKr : K * (r ^ 2)⁻¹ ≤ ((κ * r) ^ 2)⁻¹ := by
         refine le_inv_of_mul_le_one_O12 hkr2 ?_
         have he : K * (r ^ 2)⁻¹ * (κ * r) ^ 2 = κ ^ 2 * K := by field_simp
         rwa [he]
-      have hkr_le : κ * r ≤ r / 8 := by nlinarith
+      have hkr_le : κ * r ≤ r / 8 := by
+        calc κ * r ≤ (1 / 8) * r := mul_le_mul_of_nonneg_right hκ8 hr.le
+          _ = r / 8 := by ring
       have hwin : (top : ℝ) - τ₂ * r ^ 2 ≤ v := by
-        linarith [mul_le_mul_of_nonneg_right hκm2 hr2.le]
+        linarith only [hv, mul_le_mul_of_nonneg_right hκm2 hr2.le]
       have hinputs := kl82_inputs_of_traced_family_O12 (hat := hat) X hK0 hkr_le hKr
         hTF v hav hvt hwin
       obtain ⟨_, hvolv⟩ := hkl H top x (κ * r) (((top : ℝ) - v) / (κ * r) ^ 2)
@@ -189,19 +193,20 @@ theorem seeds_of_traced_family_CX12 {w K τ₁ τ₂ : ℝ}
         hkr hτpos hτle (by field_simp; ring)
         (fun u hvu hut q hq => (hinputs u hvu hut q hq).1)
         (fun u hvu hut q hq => (hinputs u hvu hut q hq).2)
-        (hvol (κ * r) hkr (by nlinarith))
+        (hvol (κ * r) hkr (by
+          simpa only [one_mul] using mul_le_mul_of_nonneg_right hκ1 hr.le))
       have hsecv : ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
           (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) (κ * r / 4),
           SectionalBoundedBelowAt (H.stageMetric (H.activeStage v) v) q (-((κ * r / 4) ^ 2)⁻¹) := by
         intro q hq
         refine (sectional_of_traced_O12 hTFv hK0 q
-          (riemannianBallOf_mono _ _ (by linarith) hq)).mono ?_
+          (riemannianBallOf_mono _ _ (by linarith only [hkr_le, hkr.le]) hq)).mono ?_
         have hsmall : ((κ * r) ^ 2)⁻¹ ≤ ((κ * r / 4) ^ 2)⁻¹ :=
-          inv_anti₀ (by positivity) (by rw [div_pow]; linarith)
-        linarith
+          inv_anti₀ (by positivity) (by rw [div_pow]; linarith only [hkr2.le])
+        exact neg_le_neg (hKr.trans hsmall)
       have har : σ * κ * r ≤ κ * r / 4 := by
         have := mul_le_mul_of_nonneg_right hσ4 hkr.le
-        linarith
+        linarith only [this]
       obtain ⟨_, hvol'⟩ := hsd _ (H.stageMetric (H.activeStage v) v)
         (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))
         (w / 10) (κ * r / 4) (σ * κ * r) (by positivity) (by positivity) har hsecv (by

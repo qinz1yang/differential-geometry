@@ -174,9 +174,10 @@ theorem lpa05_selected_zero_packets_capped_FAM
   intro T hT hTΛ e he he1 X mX _ _ _ g hmetric α hα hstand K hK A hA hder Λ w hΛ hw hwc
   obtain ⟨V, hTV, δ, hδ0, hδδ', hW⟩ := lpa02_uniform_joint_zero_witnesses g hmetric hα hstand K
     hK A hA hder hΛ hw hwc (ε := min (min εa ε₄) (cap / 2)) (δ' := min δa δ₄) (e := e) (T := T)
-    hεpos (by linarith [hε4]) (lt_min hδa hδ₄) he he1
+    hεpos (hε4.trans (by norm_num)) (lt_min hδa hδ₄) he he1
   refine ⟨V, hTV, δ, hδ0, hδδ', ?_⟩
-  filter_upwards [hW] with i hi ρ hρ hρc hρw
+  refine hW.mono ?_
+  intro i hi ρ hρ hρc hρw
   rcases isEmpty_or_nonempty (X i) with hX | ⟨⟨p₀⟩⟩
   · refine ⟨fun _ => E3, fun _ => E3, fun _ => inferInstance, fun _ => inferInstance,
       fun _ => inferInstance, fun _ => inferInstance, fun _ => 0, fun b => (hX.false b).elim, ?_⟩
@@ -209,14 +210,10 @@ theorem lpa05_selected_zero_packets_capped_FAM
     (hηs p).2.1 (hηs p).2.2.2.2.1
   have hclose : ∀ p x, |η p x - (r p)⁻¹ * dist x p| < e := by
     intro p x
-    have h := (hηs p).2.2.1 x
-    have heq : |η p x - (r p)⁻¹ * dist x p| = |η p x - @Metric.infDist (X i)
-        ((mX i).rescale (r p)⁻¹ (inv_pos.mpr (hr p))).toPseudoMetricSpace x {p}| := by
-      rw [@Metric.infDist_singleton (X i)
-        ((mX i).rescale (r p)⁻¹ (inv_pos.mpr (hr p))).toPseudoMetricSpace]
-      rfl
-    rw [heq]
-    exact h
+    refine lt_of_eq_of_lt ?_ ((hηs p).2.2.1 x)
+    rw [@Metric.infDist_singleton (X i)
+      ((mX i).rescale (r p)⁻¹ (inv_pos.mpr (hr p))).toPseudoMetricSpace]
+    rfl
   -- the models: the smooth `Ns` with the pulled-back limit metric
   let mNs : ∀ p, MetricSpace (Ns p) := fun p => @homeomorphComapMetric _ _ (tNs p) (mN p) (hhom p)
   have hmod := fun p => @homeomorphComapMetric_model_clauses (Ns p) (N p) (C p) (tNs p) (mN p)

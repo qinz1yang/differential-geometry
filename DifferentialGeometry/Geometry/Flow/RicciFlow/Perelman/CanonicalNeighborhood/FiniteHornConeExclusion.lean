@@ -226,10 +226,59 @@ theorem exists_pos_not_nonempty_realizedFiniteHorn
   obtain ⟨N, R, j, hR, hj, _, _, hq, hcompact, hdiagonal⟩ :=
     H.exists_original_source_rescaled_diagonal angles ray d hd hzero annuli (fun _ => 0)
   let hQ : ∀ n, 1 ≤ metricScalarAt H.metric (ray.point (d (N + n))) := fun _ => hQall _
-  obtain ⟨psi, hpsi, _, S, _, _, _, _, _, _, _, _, phi, hphi, _, Q,
-    top, charts, hman, hT2, hsecond, gQ, V, U, q, F, G, _, _, hqV, hG, hGconv,
-    offset, f, hf, hVU, T, _, _, _, rho, hrho, _, g, hg0, hflow, hnormalized, hnonnegative, _⟩ :=
-    hlimits' X H ray d N hQ j hj
+  refine Exists.elim (hlimits' X H ray d N hQ j hj) ?_
+  intro psi hpsiData
+  have hpsi := hpsiData.1
+  refine Exists.elim hpsiData.2.2 ?_
+  intro S hSData
+  refine Exists.elim hSData.2.2.2.2.2.2.2.2 ?_
+  intro phi hphiData
+  have hphi := hphiData.1
+  refine Exists.elim hphiData.2.2 ?_
+  intro Q hQData
+  refine Exists.elim hQData ?_
+  intro top htopData
+  refine Exists.elim htopData ?_
+  intro charts hchartsData
+  refine Exists.elim hchartsData ?_
+  intro hman hmanData
+  refine Exists.elim hmanData ?_
+  intro hT2 hT2Data
+  refine Exists.elim hT2Data ?_
+  intro hsecond hsecondData
+  refine Exists.elim hsecondData ?_
+  intro gQ hgQData
+  refine Exists.elim hgQData ?_
+  intro V hVData
+  refine Exists.elim hVData ?_
+  intro U hUData
+  refine Exists.elim hUData ?_
+  intro q hqData
+  refine Exists.elim hqData ?_
+  intro F hFData
+  refine Exists.elim hFData ?_
+  intro G hGData
+  have hqV := hGData.2.2.1
+  have hG := hGData.2.2.2.1
+  have hGconv := hGData.2.2.2.2.1
+  refine Exists.elim hGData.2.2.2.2.2 ?_
+  intro offset hoffsetData
+  refine Exists.elim hoffsetData ?_
+  intro f hfData
+  have hf := hfData.1
+  refine Exists.elim hfData.2 ?_
+  intro hVU hVUData
+  refine Exists.elim hVUData ?_
+  intro T hTData
+  refine Exists.elim hTData.2.2.2 ?_
+  intro rho hrhoData
+  have hrho := hrhoData.1
+  refine Exists.elim hrhoData.2.2 ?_
+  intro g hgData
+  have hg0 := hgData.1
+  have hflow := hgData.2.1
+  have hnormalized := hgData.2.2.1
+  have hnonnegative := hgData.2.2.2.1
   let := top
   let := charts
   let := hman
@@ -261,15 +310,16 @@ theorem exists_pos_not_nonempty_realizedFiniteHorn
         (fun y hy => (hf (rho k)).2.1 hy)
     rw [hnear.eq_of_nhds, hnear.mfderiv_eq]
     exact hk x v w
+  have hdelta : 0 < c / 24 := div_pos hc (by norm_num)
   exact H.false_of_original_source_nonnegative_local_flow_limit X angles ray d N annuli hd
     j psi nseq hpsi hnseq (fun n => zero_lt_one.trans_le (hQ n))
     (a := 1 / 2) (b := 3 / 2) (by norm_num) hlambda (by norm_num) (by norm_num)
     hR hscale' hcompact (fun i n hn => ⟨(hdiagonal i n hn).1, (hdiagonal i n hn).2.1⟩)
     gQ V U hVU q hqV (fun k => f (rho k)) (fun k => G (rho k + offset))
     (hGconv.comp_subseq hindex) (Eventually.of_forall hfsource) hpull
-    (fun k => (hf (rho k)).2.2.1) (delta := c / 24) (by positivity)
+    (fun k => (hf (rho k)).2.2.1) (delta := c / 24) hdelta
     ({ base.metric := g } : SolutionOn (I := I3) (M := V)
-      (RealTimeInterval.closed (-(c / 24)) 0 (by linarith)))
+      (RealTimeInterval.closed (-(c / 24)) 0 (le_of_lt (neg_lt_zero.mpr hdelta))))
     hflow hg0 hnonnegative (hnormalized hqV)
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

@@ -139,19 +139,23 @@ theorem exists_inducedMetric
           (Subtype.val : {x : M // (e x).fst = 0} → M) z v)
         (mfderiv 𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) I
           (Subtype.val : {x : M // (e x).fst = 0} → M) z w) := by
+  let : IsManifold I ((r : ℕ∞ω) + 2) M := IsManifold.of_le (n := ∞) (by
+    simpa only [← WithTop.coe_ofNat, ← WithTop.coe_add, WithTop.coe_le_coe] using
+      (show r + 2 ≤ (⊤ : ℕ∞) from le_top))
+  let _ := splittingFactorChartedSpace g hr hnorm e
+  let _ := splittingFactor_isManifold g hr hnorm e
+  let _ := splittingFactor_isManifold_one g hr hnorm e
+  have hi := contMDiff_splittingFactor_val g hr hnorm e
+  have hinj : ∀ z : {x : M // (e x).fst = 0}, Function.Injective
+      (mfderiv 𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) I
+        (Subtype.val : {x : M // (e x).fst = 0} → M) z) :=
+    fun z => injective_mfderiv_manifold_val (by simp)
+      (fun x => (e x).fst) (splitting_regularZero_input g hr hnorm e).1
+      (splitting_regularZero_input g hr hnorm e).2 z
   cases r using ENat.recTopCoe with
   | top =>
     have h1 : (∞ : ℕ∞ω) + 1 = ∞ := by norm_cast
     have h2 : (∞ : ℕ∞ω) + 2 = ∞ := by norm_cast
-    let : IsManifold I ((∞ : ℕ∞ω) + 2) M :=
-      IsManifold.of_le (n := ∞) (by simp)
-    let _ := splittingFactorChartedSpace g hr hnorm e
-    let _ := splittingFactor_isManifold g hr hnorm e
-    let _ := splittingFactor_isManifold_one g hr hnorm e
-    have hi := contMDiff_splittingFactor_val g hr hnorm e
-    have hinj := fun z => injective_mfderiv_manifold_val (by simp)
-      (fun x => (e x).fst) (splitting_regularZero_input g hr hnorm e).1
-      (splitting_regularZero_input g hr hnorm e).2 z
     let gt : DifferentialGeometry.SmoothRiemannianMetric I M :=
       { g with contMDiff := by simpa only [h1] using g.contMDiff }
     have hit : ContMDiff 𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) I ∞
@@ -164,17 +168,6 @@ theorem exists_inducedMetric
     refine ⟨{ h with contMDiff := ?_ }, fun z v w => rfl⟩
     simpa only [h1] using h.contMDiff
   | coe n =>
-    let : IsManifold I (((n : ℕ∞) : ℕ∞ω) + 2) M :=
-      IsManifold.of_le (n := ∞) (by
-        simpa only [← WithTop.coe_ofNat, ← WithTop.coe_add, WithTop.coe_le_coe] using
-          (show (n : ℕ∞) + 2 ≤ (⊤ : ℕ∞) from le_top))
-    let _ := splittingFactorChartedSpace g hr hnorm e
-    let _ := splittingFactor_isManifold g hr hnorm e
-    let _ := splittingFactor_isManifold_one g hr hnorm e
-    have hi := contMDiff_splittingFactor_val g hr hnorm e
-    have hinj := fun z => injective_mfderiv_manifold_val (by simp)
-      (fun x => (e x).fst) (splitting_regularZero_input g hr hnorm e).1
-      (splitting_regularZero_input g hr hnorm e).2 z
     let : IsManifold 𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ)
         (((n + 1 + 1 : ℕ) : ℕ∞ω)) {x : M // (e x).fst = 0} := by
       simpa [add_assoc] using splittingFactor_isManifold g hr hnorm e

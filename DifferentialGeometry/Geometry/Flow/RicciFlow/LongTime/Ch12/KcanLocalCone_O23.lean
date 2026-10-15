@@ -116,8 +116,8 @@ theorem ricci_lower_of_buffer_O23
             (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric) z v v := by
   intro R hRrho
   set R' : ℝ := max R (rho / 2) with hR'def
-  have hR' : 0 < R' := lt_of_lt_of_le (by linarith) (le_max_right _ _)
-  have hR'rho : R' < rho := max_lt hRrho (by linarith)
+  have hR' : 0 < R' := lt_of_lt_of_le (half_pos hrho) (le_max_right _ _)
+  have hR'rho : R' < rho := max_lt hRrho (half_lt_self hrho)
   have hRR' : R ≤ R' := le_max_left _ _
   obtain ⟨b, A, θ0, hb, -, hA, hθ0, hbudget, hbuf⟩ := hbuffer R' hR' hR'rho
   have hAp : 0 < A := zero_lt_one.trans_le hA
@@ -129,7 +129,7 @@ theorem ricci_lower_of_buffer_O23
     ObservedHistory.exists_uniform_parabolically_controlled_incoming_terminal_ball_radius hPhi hθ
   have hαb : α ≤ b / 2 * Real.sqrt A := by
     have hh : α ^ 2 ≤ (b / 2 * Real.sqrt A) ^ 2 := hαθ.trans (min_le_right _ _)
-    nlinarith [mul_pos (half_pos hb) hsqrtA]
+    nlinarith only [hh, hα, mul_pos (half_pos hb) hsqrtA]
   set q₀ : ℝ := Real.sqrt (9 * A / (2 * α ^ 2)) with hq₀def
   have hq₀sq : 2 * q₀ ^ 2 = 9 * (A / α ^ 2) := by
     rw [hq₀def, Real.sq_sqrt (by positivity)]
@@ -163,12 +163,14 @@ theorem ricci_lower_of_buffer_O23
       have hh := div_le_div_of_nonneg_right hθA (mul_pos hAp hQp).le
       have heq : A * θ0 / (A * Q n) = θ0 / Q n := by field_simp
       rwa [heq] at hh
-    linarith
+    exact hstart.trans (sub_le_sub_left hh (s n))
   have hbudget' : 6 * C * θ ≤ 1 :=
     (mul_le_mul_of_nonneg_left hθA (by positivity)).trans hbudget
   have hradius : α / Real.sqrt (A * Q n) < b / Real.sqrt (Q n) := by
-    rw [Real.sqrt_mul hAp.le, div_lt_div_iff₀ (by positivity) hsqrtQ]
-    nlinarith [mul_pos hb hsqrtA, mul_pos hsqrtA hsqrtQ]
+    rw [Real.sqrt_mul hAp.le, div_lt_div_iff₀ (mul_pos hsqrtA hsqrtQ) hsqrtQ]
+    have hhalf : b / 2 * Real.sqrt A < b * Real.sqrt A :=
+      mul_lt_mul_of_pos_right (half_lt_self hb) hsqrtA
+    simpa only [mul_assoc] using mul_lt_mul_of_pos_right (hαb.trans_lt hhalf) hsqrtQ
   obtain ⟨p, S, hfp, -, -, hSs, -, -, B, -, hBr, hB, hBset, -, -, -⟩ :=
     hball (H n).toHistory first (Fin.last (H n).eventCount) (Fin.le_last first) (G n) (L n) z
       hAQ (hinit n) (div_pos hb hsqrtQ) hcompact (hq n)

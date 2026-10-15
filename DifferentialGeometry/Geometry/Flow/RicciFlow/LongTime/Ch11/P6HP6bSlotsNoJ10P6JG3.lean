@@ -61,11 +61,12 @@ theorem lateLinkedRecordsSupply_of_matched_P6JG3 {P : OrientedThreeStage.{u}} {g
           ((rs i hi).static b).inclusion (((rs i hi).static b).witness.cap z) =
             ((records k i).static b).inclusion (((records k i).static b).witness.cap z)) :
     GC.LongTime.Ch11.LateLinkedRecordsSupply_C11E F q := by
-  intro D ζ m hζ
-  obtain ⟨T, hT⟩ := hP5L D ζ m hζ
-  refine ⟨T, fun k => ?_⟩
-  obtain ⟨p, h1, h2, h3, h4, h5, h6, h7, rs, hrs, -⟩ := hT k
-  exact ⟨p, h1, h2, h3, h4, h5, h6, h7, rs, hrs⟩
+  exact fun D ζ m hζ =>
+    (hP5L D ζ m hζ).imp fun T hT k =>
+      (hT k).imp fun p hp =>
+        ⟨hp.1, hp.2.1, hp.2.2.1, hp.2.2.2.1, hp.2.2.2.2.1,
+          hp.2.2.2.2.2.1, hp.2.2.2.2.2.2.1,
+          hp.2.2.2.2.2.2.2.imp (fun _ hrs => hrs.1)⟩
 
 /-- **G3 切换 example（`_P6JG3`）**：见文件头。 -/
 example

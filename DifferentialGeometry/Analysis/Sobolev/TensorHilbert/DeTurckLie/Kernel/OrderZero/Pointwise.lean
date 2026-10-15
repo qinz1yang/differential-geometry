@@ -225,9 +225,42 @@ private theorem deTurckLieConnectionDifferenceDerivCoeffField_component_sq_le
       ((deTurckLieConnectionDifferenceDerivCoeffField (I := I) g₀ g₁ g_bg).toSection x) n e K J) ^ 2 ≤
       ((Module.finrank ℝ E : ℝ) *
         ((Module.finrank ℝ E : ℝ) * (4 * CK * (κ * κ)))) ^ 2 := by
-  have hunit_sqrt : ∀ i : Fin n, Real.sqrt (g₀.inner x (e i) (e i)) = 1 := by
-    intro i
+  let B : Fin (Module.finrank ℝ E) → TangentSpace I x :=
+    fun a' => smoothOrthoFrame (I := I) g₁ x a' x
+  let A : Fin n → Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) →
+      TangentSpace I x :=
+    fun i a' b' => connectionDifferenceCovDerivOp (I := I) g₁ g_bg x (e i) (B a') (B b')
+  let c : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
+    fun a' b' => Tensor0SSpace.toModel (coframeS (I := I) (M := M) g₀ x 2 e K)
+      ![(B a' : E), (B b' : E)]
+  let f : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
+    fun a' b' => (g₁.inner x (A (J 0) a' b') (e (J 1)) +
+      g₁.inner x (A (J 1) a' b') (e (J 0))) * c a' b'
+  have hunit_sqrt (i : Fin n) : Real.sqrt (g₀.inner x (e i) (e i)) = 1 := by
     rw [hunit i, Real.sqrt_one]
+  have hpair (i j : Fin n) (a' b' : Fin (Module.finrank ℝ E)) :
+      |g₁.inner x (A i a' b') (e j)| ≤ 2 * CK := by
+    refine le_trans (abs_g1_inner_le_two_sqrt (I := I) (M := M) g₀ g₁ P htie
+      (le_of_lt hδP_lt1) hδP_bound x _ _) ?_
+    rw [hunit_sqrt j, mul_one]
+    exact mul_le_mul_of_nonneg_left (hkernel (e i) (hunit i) a' b') (by norm_num)
+  have hframe (i : Fin n) (a' : Fin (Module.finrank ℝ E)) :
+      |g₀.inner x (e i) (B a')| ≤ κ := by
+    refine le_trans (abs_metric_inner_le (I := I) (M := M) g₀ x _ _) ?_
+    rw [hunit_sqrt i, one_mul]
+    exact hpinch a'
+  have hcoframe (a' b' : Fin (Module.finrank ℝ E)) : |c a' b'| ≤ κ * κ := by
+    dsimp only [c]
+    rw [toModel_coframeS_two (I := I) (M := M) g₀ x e K _ _, abs_mul]
+    exact mul_le_mul (hframe (K 0) a') (hframe (K 1) b') (abs_nonneg _) hκ_nn
+  have hsingle (a' b' : Fin (Module.finrank ℝ E)) : |f a' b'| ≤ 4 * CK * (κ * κ) := by
+    dsimp only [f]
+    rw [abs_mul]
+    refine mul_le_mul ?_ (hcoframe a' b') (abs_nonneg _)
+      (mul_nonneg (by norm_num) hCK_nn)
+    exact (abs_add_le _ _).trans
+      ((add_le_add (hpair (J 0) (J 1) a' b') (hpair (J 1) (J 0) a' b')).trans_eq
+        (by ring))
   have hcomp_eq : fiberNormSqComponent (I := I) (M := M) g₀ x 2 2
       ((deTurckLieConnectionDifferenceDerivCoeffField (I := I) g₀ g₁ g_bg).toSection x) n e K J =
     Tensor0SSpace.toModel
@@ -248,107 +281,17 @@ private theorem deTurckLieConnectionDifferenceDerivCoeffField_component_sq_le
             (smoothOrthoFrame (I := I) g₁ x b' x : E)] :=
     deTurckLieConnectionDifferenceDerivativeBiContrFibFixedFrame_toModel (I := I) g₁ g_bg (smoothOrthoFrame (I := I) g₁ x) x
       (coframeS (I := I) (M := M) g₀ x 2 e K) (fun i : Fin 2 => (e (J i) : E))
-  have hsingle : ∀ a' b' : Fin (Module.finrank ℝ E),
-      |(g₁.inner x (connectionDifferenceCovDerivOp (I := I) g₁ g_bg x (e (J 0))
-          (smoothOrthoFrame (I := I) g₁ x a' x) (smoothOrthoFrame (I := I) g₁ x b' x))
-          (e (J 1))
-        + g₁.inner x (connectionDifferenceCovDerivOp (I := I) g₁ g_bg x (e (J 1))
-          (smoothOrthoFrame (I := I) g₁ x a' x) (smoothOrthoFrame (I := I) g₁ x b' x))
-          (e (J 0))) *
-        Tensor0SSpace.toModel (coframeS (I := I) (M := M) g₀ x 2 e K)
-          ![(smoothOrthoFrame (I := I) g₁ x a' x : E),
-            (smoothOrthoFrame (I := I) g₁ x b' x : E)]| ≤ 4 * CK * (κ * κ) := by
-    intro a' b'
-    rw [abs_mul]
-    have hK01 : |g₁.inner x (connectionDifferenceCovDerivOp (I := I) g₁ g_bg x (e (J 0))
-        (smoothOrthoFrame (I := I) g₁ x a' x) (smoothOrthoFrame (I := I) g₁ x b' x))
-        (e (J 1))| ≤ 2 * CK := by
-      refine le_trans (abs_g1_inner_le_two_sqrt (I := I) (M := M) g₀ g₁ P htie
-        (le_of_lt hδP_lt1) hδP_bound x _ _) ?_
-      rw [hunit_sqrt (J 1), mul_one]
-      have h := hkernel (e (J 0)) (hunit (J 0)) a' b'
-      linarith
-    have hK10 : |g₁.inner x (connectionDifferenceCovDerivOp (I := I) g₁ g_bg x (e (J 1))
-        (smoothOrthoFrame (I := I) g₁ x a' x) (smoothOrthoFrame (I := I) g₁ x b' x))
-        (e (J 0))| ≤ 2 * CK := by
-      refine le_trans (abs_g1_inner_le_two_sqrt (I := I) (M := M) g₀ g₁ P htie
-        (le_of_lt hδP_lt1) hδP_bound x _ _) ?_
-      rw [hunit_sqrt (J 0), mul_one]
-      have h := hkernel (e (J 1)) (hunit (J 1)) a' b'
-      linarith
-    have hfac1 : |g₁.inner x (connectionDifferenceCovDerivOp (I := I) g₁ g_bg x (e (J 0))
-        (smoothOrthoFrame (I := I) g₁ x a' x) (smoothOrthoFrame (I := I) g₁ x b' x))
-        (e (J 1))
-        + g₁.inner x (connectionDifferenceCovDerivOp (I := I) g₁ g_bg x (e (J 1))
-          (smoothOrthoFrame (I := I) g₁ x a' x) (smoothOrthoFrame (I := I) g₁ x b' x))
-          (e (J 0))| ≤ 4 * CK := by
-      refine le_trans (abs_add_le _ _) ?_
-      linarith [hK01, hK10]
-    have hfac2 : |Tensor0SSpace.toModel (coframeS (I := I) (M := M) g₀ x 2 e K)
-        ![(smoothOrthoFrame (I := I) g₁ x a' x : E),
-          (smoothOrthoFrame (I := I) g₁ x b' x : E)]| ≤ κ * κ := by
-      rw [toModel_coframeS_two (I := I) (M := M) g₀ x e K _ _]
-      rw [abs_mul]
-      have hcs1 : |g₀.inner x (e (K 0)) (smoothOrthoFrame (I := I) g₁ x a' x)| ≤ κ := by
-        refine le_trans (abs_metric_inner_le (I := I) (M := M) g₀ x _ _) ?_
-        rw [hunit_sqrt (K 0), one_mul]
-        exact hpinch a'
-      have hcs2 : |g₀.inner x (e (K 1)) (smoothOrthoFrame (I := I) g₁ x b' x)| ≤ κ := by
-        refine le_trans (abs_metric_inner_le (I := I) (M := M) g₀ x _ _) ?_
-        rw [hunit_sqrt (K 1), one_mul]
-        exact hpinch b'
-      exact mul_le_mul hcs1 hcs2 (abs_nonneg _) hκ_nn
-    calc |g₁.inner x (connectionDifferenceCovDerivOp (I := I) g₁ g_bg x (e (J 0))
-          (smoothOrthoFrame (I := I) g₁ x a' x) (smoothOrthoFrame (I := I) g₁ x b' x))
-          (e (J 1))
-          + g₁.inner x (connectionDifferenceCovDerivOp (I := I) g₁ g_bg x (e (J 1))
-            (smoothOrthoFrame (I := I) g₁ x a' x) (smoothOrthoFrame (I := I) g₁ x b' x))
-            (e (J 0))| *
-        |Tensor0SSpace.toModel (coframeS (I := I) (M := M) g₀ x 2 e K)
-          ![(smoothOrthoFrame (I := I) g₁ x a' x : E),
-            (smoothOrthoFrame (I := I) g₁ x b' x : E)]|
-        ≤ (4 * CK) * (κ * κ) := by
-          refine mul_le_mul hfac1 hfac2 (abs_nonneg _) ?_
-          linarith [hCK_nn]
-      _ = 4 * CK * (κ * κ) := by ring
   have habs_comp : |fiberNormSqComponent (I := I) (M := M) g₀ x 2 2
       ((deTurckLieConnectionDifferenceDerivCoeffField (I := I) g₀ g₁ g_bg).toSection x) n e K J| ≤
       (Module.finrank ℝ E : ℝ) *
         ((Module.finrank ℝ E : ℝ) * (4 * CK * (κ * κ))) := by
     rw [hcomp_eq, hmodel, neg_one_mul, abs_neg]
-    calc |∑ a' : Fin (Module.finrank ℝ E), ∑ b' : Fin (Module.finrank ℝ E),
-          (g₁.inner x (connectionDifferenceCovDerivOp (I := I) g₁ g_bg x (e (J 0))
-              (smoothOrthoFrame (I := I) g₁ x a' x) (smoothOrthoFrame (I := I) g₁ x b' x))
-              (e (J 1))
-            + g₁.inner x (connectionDifferenceCovDerivOp (I := I) g₁ g_bg x (e (J 1))
-              (smoothOrthoFrame (I := I) g₁ x a' x) (smoothOrthoFrame (I := I) g₁ x b' x))
-              (e (J 0))) *
-            Tensor0SSpace.toModel (coframeS (I := I) (M := M) g₀ x 2 e K)
-              ![(smoothOrthoFrame (I := I) g₁ x a' x : E),
-                (smoothOrthoFrame (I := I) g₁ x b' x : E)]|
-        ≤ ∑ a' : Fin (Module.finrank ℝ E), |∑ b' : Fin (Module.finrank ℝ E),
-          (g₁.inner x (connectionDifferenceCovDerivOp (I := I) g₁ g_bg x (e (J 0))
-              (smoothOrthoFrame (I := I) g₁ x a' x) (smoothOrthoFrame (I := I) g₁ x b' x))
-              (e (J 1))
-            + g₁.inner x (connectionDifferenceCovDerivOp (I := I) g₁ g_bg x (e (J 1))
-              (smoothOrthoFrame (I := I) g₁ x a' x) (smoothOrthoFrame (I := I) g₁ x b' x))
-              (e (J 0))) *
-            Tensor0SSpace.toModel (coframeS (I := I) (M := M) g₀ x 2 e K)
-              ![(smoothOrthoFrame (I := I) g₁ x a' x : E),
-                (smoothOrthoFrame (I := I) g₁ x b' x : E)]| :=
+    change |∑ a', ∑ b', f a' b'| ≤ _
+    calc |∑ a', ∑ b', f a' b'| ≤ ∑ a', |∑ b', f a' b'| :=
           Finset.abs_sum_le_sum_abs _ _
-      _ ≤ ∑ a' : Fin (Module.finrank ℝ E), ∑ b' : Fin (Module.finrank ℝ E),
-          |(g₁.inner x (connectionDifferenceCovDerivOp (I := I) g₁ g_bg x (e (J 0))
-              (smoothOrthoFrame (I := I) g₁ x a' x) (smoothOrthoFrame (I := I) g₁ x b' x))
-              (e (J 1))
-            + g₁.inner x (connectionDifferenceCovDerivOp (I := I) g₁ g_bg x (e (J 1))
-              (smoothOrthoFrame (I := I) g₁ x a' x) (smoothOrthoFrame (I := I) g₁ x b' x))
-              (e (J 0))) *
-            Tensor0SSpace.toModel (coframeS (I := I) (M := M) g₀ x 2 e K)
-              ![(smoothOrthoFrame (I := I) g₁ x a' x : E),
-                (smoothOrthoFrame (I := I) g₁ x b' x : E)]| :=
+      _ ≤ ∑ a', ∑ b', |f a' b'| :=
           Finset.sum_le_sum (fun a' _ => Finset.abs_sum_le_sum_abs _ _)
-      _ ≤ ∑ a' : Fin (Module.finrank ℝ E), ∑ b' : Fin (Module.finrank ℝ E),
+      _ ≤ ∑ _a' : Fin (Module.finrank ℝ E), ∑ _b' : Fin (Module.finrank ℝ E),
             (4 * CK * (κ * κ)) :=
           Finset.sum_le_sum (fun a' _ => Finset.sum_le_sum (fun b' _ => hsingle a' b'))
       _ = (Module.finrank ℝ E : ℝ) *

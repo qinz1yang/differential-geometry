@@ -22,6 +22,31 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 variable {X : FlowSequence.{u}} {depthBound : ℝ}
 
+private theorem hasDerivAt_of_uniformly_converging_ricciCoefficients
+    {a b t : ℝ} (hat : a < t) (htb : t < b)
+    (f r : ℕ → ℝ → ℝ) (g R : ℝ → ℝ)
+    (hderiv : ∃ i0 : ℕ, ∀ i : ℕ, i0 ≤ i → ∀ s ∈ Set.Icc a b,
+      HasDerivWithinAt (f i) (-2 * r i s) (Set.Icc a b) s)
+    (hvalue : ∀ s ∈ Set.Icc a b,
+      Tendsto (fun i => f i s) atTop (𝓝 (g s)))
+    (hric : TendstoUniformlyOn r R atTop (Set.Icc a b)) :
+    HasDerivAt g (-2 * R t) t := by
+  have hr := Metric.tendstoUniformlyOn_iff.mp hric
+  have hunif : ∀ eps : ℝ, 0 < eps → ∃ i0 : ℕ, ∀ i : ℕ, i0 ≤ i →
+      ∀ s ∈ Set.Icc a b, |-2 * r i s - (-2 * R s)| < eps := by
+    intro eps heps
+    obtain ⟨i0, hi0⟩ := Filter.eventually_atTop.mp (hr (eps / 2) (by positivity))
+    refine ⟨i0, fun i hi s hs => ?_⟩
+    have hbound := hi0 i hi s hs
+    rw [dist_comm, Real.dist_eq] at hbound
+    have hfactor : -2 * r i s - (-2 * R s) = -2 * (r i s - R s) := by ring
+    rw [hfactor, abs_mul]
+    norm_num only [abs_of_neg (by norm_num : (-2 : ℝ) < 0), neg_neg]
+    linarith
+  have hlimit := hasDeriv_lim_tail (convex_Icc a b) ⟨hat.le, htb.le⟩
+    f (fun i s => -2 * r i s) g (fun s => -2 * R s) hderiv hvalue hunif
+  exact hlimit.hasDerivAt (Icc_mem_nhds hat htb)
+
 theorem slabComparison_metric_hasDerivAt
     (L : StaticTerminalLimit X depthBound) {delta : ℝ}
     (hle : delta ≤ depthBound) {k : ℕ → ℕ} (hk : StrictMono k)
@@ -72,29 +97,10 @@ theorem slabComparison_metric_hasDerivAt
       Tendsto (fun i => f i s) atTop (𝓝 ((g s).inner x v w)) := by
     intro s hs
     exact slabComparison_metricCoeff_tendsto L hle hcomp hab hsub x v w hs
-  have hric := Metric.tendstoUniformlyOn_iff.mp
+  exact hasDerivAt_of_uniformly_converging_ricciCoefficients hat htb f
+    (mappedRicciCoefficient L k x v w) (fun s => (g s).inner x v w)
+    (fun s => ricciTensor (I := I3) (g s) x v w) hderiv hvalue
     (slabComparison_ricciCoeff_tendstoUniformlyOn L hle hk hcomp hab hsub x v w)
-  have hunif : ∀ eps : ℝ, 0 < eps → ∃ i0 : ℕ, ∀ i : ℕ, i0 ≤ i →
-      ∀ s ∈ Set.Icc a b,
-        |-2 * mappedRicciCoefficient L k x v w i s -
-          (-2 * ricciTensor (I := I3) (g s) x v w)| < eps := by
-    intro eps heps
-    obtain ⟨i0, hi0⟩ := Filter.eventually_atTop.mp (hric (eps / 2) (by positivity))
-    refine ⟨i0, fun i hi s hs => ?_⟩
-    have hbound := hi0 i hi s hs
-    rw [dist_comm, Real.dist_eq] at hbound
-    have hfactor : -2 * mappedRicciCoefficient L k x v w i s -
-        (-2 * ricciTensor (I := I3) (g s) x v w) =
-        -2 * (mappedRicciCoefficient L k x v w i s -
-          ricciTensor (I := I3) (g s) x v w) := by ring
-    rw [hfactor, abs_mul]
-    norm_num only [abs_of_neg (by norm_num : (-2 : ℝ) < 0), neg_neg]
-    linarith
-  have hlimit := hasDeriv_lim_tail (convex_Icc a b) ⟨hat.le, htb.le⟩
-    f (fun i s => -2 * mappedRicciCoefficient L k x v w i s)
-    (fun s => (g s).inner x v w)
-    (fun s => -2 * ricciTensor (I := I3) (g s) x v w) hderiv hvalue hunif
-  exact hlimit.hasDerivAt (Icc_mem_nhds hat htb)
 
 theorem IsSlabLimit.metric_hasDerivAt
     (L : StaticTerminalLimit X depthBound) {delta : ℝ} {hd : 0 < delta}

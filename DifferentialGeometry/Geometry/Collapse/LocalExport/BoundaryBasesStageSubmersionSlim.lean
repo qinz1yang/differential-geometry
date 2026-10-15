@@ -199,19 +199,20 @@ theorem slim_unit_norm_BBP (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤}
     (hu : (S.rho j.1)⁻¹ ^ 2 * S.completion.metric.inner q u u = 1) :
     Real.sqrt (g.inner q.val (mfderiv (𝓡 3) W.model Subtype.val q u)
       (mfderiv (𝓡 3) W.model Subtype.val q u)) = S.rho j.1 := by
-  obtain ⟨hΛ, hΔ, hμ, hτ, hΔΛ, hV, hβ1, hb, he, -⟩ := C.std
+  have hs := C.std
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
-  have hD4 := S.four_le_distanceToBoundary_of_slim_plateau_BBP hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he j
-    hq hη
+  have hD4 := S.four_le_distanceToBoundary_of_slim_plateau_BBP
+    hs.1 hs.2.1 hs.2.2.1 hs.2.2.2.1 hs.2.2.2.2.1 hs.2.2.2.2.2.1
+    hs.2.2.2.2.2.2.1 hs.2.2.2.2.2.2.2.1 hs.2.2.2.2.2.2.2.2.1 j hq hη
   have heq : ∀ y : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g y →
       S.completion.metric.inner y = (pieceInteriorMetric W g ⊤).inner y := fun y hy =>
     S.completion.inner_eq_on_agree y (S.completion.far_subset_agree hy)
   have hr := S.rho_pos j.1
   have hgv := inner_mfderiv_val_BCG7 W g S.completion.metric heq q hD4 u u
   have hI : S.completion.metric.inner q u u = S.rho j.1 ^ 2 := by
-    field_simp at hu
-    linarith only [hu]
+    apply mul_left_cancel₀ (pow_ne_zero 2 (inv_ne_zero hr.ne'))
+    rw [hu, ← mul_pow, inv_mul_cancel₀ hr.ne', one_pow]
   rw [hgv, hI, Real.sqrt_sq hr.le]
 
 /-- **G1b, slim: the stage submersion** (closed twin `Gaf02Chain.stage_submersion_slim_BAS`;

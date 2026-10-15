@@ -76,8 +76,12 @@ theorem exists_frequently_original_arm_opposite_neck_coordinates
   have heps : 0 < neckModelTolerance alpha / 2 := half_pos (neckModelTolerance_pos halpha)
   have hepslt : neckModelTolerance alpha / 2 < neckModelTolerance alpha :=
     half_lt_self (neckModelTolerance_pos halpha)
-  have hepssmall : neckModelTolerance alpha / 2 < 1 / 11 :=
-    hepslt.trans ((neckModelTolerance_le alpha).trans_lt (by linarith))
+  have hepssmall : neckModelTolerance alpha / 2 < 1 / 11 := by
+    have halphalt : alpha < 1 / 11 := calc
+      alpha < alpha + alpha := lt_add_of_pos_right alpha halpha
+      _ = 2 * alpha := (two_mul alpha).symm
+      _ < 1 / 11 := hsmall
+    exact hepslt.trans ((neckModelTolerance_le alpha).trans_lt halphalt)
   obtain ⟨modelNeck, hmodelMap, _hmodelCenter⟩ := hnecks _ heps hepssmall
   have htransport := modelNeck.eventually_transport_of_windowed_models hS W hdelta hreg L hcomplete
     hphi F hcmp halpha hsmall hepslt
@@ -109,10 +113,8 @@ theorem exists_frequently_original_arm_opposite_neck_coordinates
   refine ⟨r, hr, ((hfreq.and_eventually hsourceNecks).and_eventually hcapture).mono ?_⟩
   intro i hi
   obtain ⟨nk, hmap⟩ := hi.1.2
-  have hmem (j : Fin 2) : (r : ℝ) / Real.sqrt (Q i) ∈ Ioo 0 (arms i j).length := by
-    fin_cases j
-    · exact hi.1.1.1.1
-    · exact hi.1.1.1.2
+  have hmem (j : Fin 2) : (r : ℝ) / Real.sqrt (Q i) ∈ Ioo 0 (arms i j).length :=
+    Fin.cases hi.1.1.1.1 (fun j => Fin.cases hi.1.1.1.2 (fun k => Fin.elim0 k) j) j
   have htarget (j : Fin 2) (s : ℝ) (hs : s ∈ Icc 0 ((r : ℝ) / Real.sqrt (Q i))) :
       (arms i j).point s ∈ nk.map.target := by
     have hc := hi.2.2.2 (arms i j) ((r : ℝ) / Real.sqrt (Q i))
@@ -121,10 +123,8 @@ theorem exists_frequently_original_arm_opposite_neck_coordinates
     have hy := (hc.2.2 s hs).1
     rw [hmap]
     exact ⟨hy, mem_univ _⟩
-  have hinv (y : M (phi i)) : nk.map.symm y = e.symm ((Psi i).symm y) := by
-    rw [hmap]
-    rfl
   refine ⟨nk, hmap, hmem, htarget, ?_⟩
-  simpa only [hinv] using hi.1.1.2
+  rw [hmap]
+  exact hi.1.1.2
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

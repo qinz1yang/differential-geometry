@@ -173,7 +173,7 @@ theorem splitSurface_scalar_pos_at_zero_of_negative_product
         (G.S.family.metric t).inner y v w + a * c) :
     ∀ y : G.M, 0 < G.S.scalar 0 y := by
   let _ : T2Space (TangentBundle I F.M) := F.t2TangentBundle
-  let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
+  let _ : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; decide⟩
   let _ : TopologicalSpace G.M := G.topology
   let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) G.M := G.charted
   let _ : IsManifold (𝓡 2) ∞ G.M := G.smooth
@@ -181,38 +181,43 @@ theorem splitSurface_scalar_pos_at_zero_of_negative_product
   have hcomplete' : ∀ t ∈ ancientTimeInterval.regular,
       RiemannianMetricComplete (I := I) (F.S.base.metric t) := by
     intro t ht
-    exact ⟨hcomplete t (le_of_lt (by simpa using ht))⟩
+    exact ⟨hcomplete t (le_of_lt ht)⟩
   have hbounded' : ∀ a b : ℝ, Set.Icc a b ⊆ ancientTimeInterval.regular →
       ∃ C : ℝ, ∀ t ∈ Set.Icc a b, ∀ x : F.M,
         DifferentialGeometry.Tensor0SBundle.normSq0S (I := I)
           (F.S.base.metric t) x 4 (F.S.base.rm04 t x) ≤ C := by
     intro a b hab
     by_cases hle : a ≤ b
-    · have hb : b < 0 := by simpa using hab (Set.mem_Icc.mpr ⟨hle, le_rfl⟩)
-      obtain ⟨C, _, hC⟩ := hbounded (a - 1) b (by linarith) hb.le
+    · have hb : b < 0 := hab (Set.mem_Icc.mpr ⟨hle, le_rfl⟩)
+      obtain ⟨C, _, hC⟩ := hbounded (a - 1) b
+        ((sub_lt_self a zero_lt_one).trans_le hle) hb.le
       refine ⟨C, ?_⟩
       intro t ht x
-      exact hC t ⟨by linarith [ht.1], ht.2⟩ x
+      exact hC t ⟨(sub_le_self a zero_le_one).trans ht.1, ht.2⟩ x
     · exact ⟨0, fun t ht => False.elim (hle (ht.1.trans ht.2))⟩
   have hcone : ∀ t ∈ ancientTimeInterval.regular, ∀ x : F.M,
       metricAlgebraicCurvatureTensorAt (I := I) (F.S.base.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
     intro t ht x
     exact pointedFlow_metricAlgebraicCurvatureTensorAt_mem_nonnegativeCone F hcurvature t
-      (le_of_lt (by simpa using ht)) x
+      (le_of_lt ht) x
   have hprod0 := universalCover_product_inner_at_zero_of_negative_times F G Phi hproduct
   intro y
-  have hle := hamilton_ancient_scalar_le_terminal F.S F.isSolution hcomplete' hbounded'
-    hcone (t := (-1 : ℝ)) (b := 0) (by norm_num) (by simp)
+  have hle : F.S.scalar (-1) (UniversalCover.proj (Phi (y, 0))) ≤
+      F.S.scalar 0 (UniversalCover.proj (Phi (y, 0))) :=
+    hamilton_ancient_scalar_le_terminal F.S F.isSolution hcomplete' hbounded'
+    hcone (t := (-1 : ℝ)) (b := 0) neg_one_lt_zero.le (by simp)
     (by intro t ht; simpa using ht) (UniversalCover.proj (Phi (y, 0)))
-  have hm := universalCover_product_scalar_eq (F.S.family.metric (-1))
-    (G.S.family.metric (-1)) Phi (hproduct (-1) (by norm_num)) y 0
-  have hz := universalCover_product_scalar_eq (F.S.family.metric 0)
-    (G.S.family.metric 0) Phi hprod0 y 0
-  change F.S.scalar (-1) (UniversalCover.proj (Phi (y, 0))) = G.S.scalar (-1) y at hm
-  change F.S.scalar 0 (UniversalCover.proj (Phi (y, 0))) = G.S.scalar 0 y at hz
-  rw [hm, hz] at hle
-  exact (hscalar (-1) (by norm_num) y).trans_le hle
+  have hm : F.S.scalar (-1) (UniversalCover.proj (Phi (y, 0))) = G.S.scalar (-1) y :=
+    universalCover_product_scalar_eq (F.S.family.metric (-1))
+      (G.S.family.metric (-1)) Phi (hproduct (-1) neg_one_lt_zero) y 0
+  have hz : F.S.scalar 0 (UniversalCover.proj (Phi (y, 0))) = G.S.scalar 0 y :=
+    universalCover_product_scalar_eq (F.S.family.metric 0)
+      (G.S.family.metric 0) Phi hprod0 y 0
+  exact (hscalar (-1) neg_one_lt_zero y).trans_le (calc
+    G.S.scalar (-1) y = F.S.scalar (-1) (UniversalCover.proj (Phi (y, 0))) := hm.symm
+    _ ≤ F.S.scalar 0 (UniversalCover.proj (Phi (y, 0))) := hle
+    _ = G.S.scalar 0 y := hz)
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
 

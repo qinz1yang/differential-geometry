@@ -205,7 +205,8 @@ private theorem false_of_terminal_counterexamples {ε : ℝ}
       _ = ENNReal.ofReal (2 * (A / Real.sqrt ((G n).flow.scalar (t n) (y n)))) := by
           rw [← ENNReal.ofReal_add (div_nonneg hA.le (Real.sqrt_nonneg _))
             (div_nonneg hA.le (Real.sqrt_nonneg _))]
-          ring_nf
+          exact congrArg ENNReal.ofReal
+            (two_mul (A / Real.sqrt ((G n).flow.scalar (t n) (y n)))).symm
   have hdist : riemannianEDistOf (scaleMetric ((Asl n).flow.scalar (t n) (x n).val)
       (zero_lt_one.trans_le (hQ1 n))
       ((Asl n).endpointTerminalLimitMetric _).metric) (x n) z' <

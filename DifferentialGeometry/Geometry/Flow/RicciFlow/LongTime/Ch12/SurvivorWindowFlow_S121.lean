@@ -124,35 +124,40 @@ theorem exists_windowFlow_S121 (K : ObservedHistory.{u}) (first last : Fin (K.ev
         (Icc t (2 * t) ×ˢ (Set.univ : Set (K.backwardSurvivorDomain first last ordered))) ∧
       ∀ r ∈ Icc t (2 * t), G.base.metric r = gStage_S110 K first last ordered a b stages g0 r := by
   classical
+  have ht2 : t < 2 * t := by linarith only [ht]
   have hmem : ∀ r ∈ Icc t (2 * t), r ∈ Ico a b ∧ r ∈ Icc (0 : ℝ) K.horizon := fun r hr =>
-    ⟨⟨hat.le.trans hr.1, by linarith [hr.2]⟩, ht.le.trans hr.1, by linarith [hr.2]⟩
+    ⟨⟨hat.le.trans hr.1, hr.2.trans_lt htb⟩, ht.le.trans hr.1, hr.2.trans (htb.le.trans hbh)⟩
   have hfirst : K.time first < t :=
-    time_first_lt_S121 K first last a b t ht hat (by linarith) hbh stages
+    time_first_lt_S121 K first last a b t ht hat (ht2.trans htb) hbh stages
   by_cases h2 : 2 * t < K.time last
   · -- (i) the survivor flow alone
-    have hlt : first < last := K.time_strictMono.lt_iff_lt.mp (by linarith)
+    have hlt : first < last := K.time_strictMono.lt_iff_lt.mp (hfirst.trans (ht2.trans h2))
     obtain ⟨F, hslab, hinit, hsm, hsol⟩ := K.exists_backwardSurvivor_isSolutionOn first last hlt
     refine ⟨RealTimeInterval.closed (K.time first) (K.time last) (K.time_strictMono hlt).le,
       { base := { metric := F } }, hsol, ?_, ?_, ?_⟩
     · intro r hr
-      exact ⟨by linarith [hr.1], by linarith [hr.2]⟩
-    · exact hsm.mono (prod_mono (Icc_subset_Icc hfirst.le (by linarith)) subset_rfl)
+      exact ⟨hfirst.trans_le hr.1, hr.2.trans_lt h2⟩
+    · apply (config := { synthAssignedInstances := false }) @ContMDiffOn.mono
+      · exact hsm
+      · exact prod_mono (Icc_subset_Icc hfirst.le h2.le) subset_rfl
     · intro r hr
       obtain ⟨hs, hs0⟩ := hmem r hr
       rw [gStage_apply_S110 K first last ordered a b stages g0 hs hs0]
       exact survivorFlow_eq_stage_pullback_S107 K first last hlt.le F hslab hinit _
         (stages ⟨r, hs0⟩ hs).1 (stages ⟨r, hs0⟩ hs).2 (K.activeStage_mem ⟨r, hs0⟩)
-        (by linarith [hr.2])
+        (hr.2.trans h2.le)
   · replace h2 : K.time last ≤ 2 * t := not_lt.mp h2
     -- the right piece: the closed prefix of the stage `last` up to `c = (2t + b)/2`
-    obtain ⟨c, hc1, hc2⟩ : ∃ c : ℝ, 2 * t < c ∧ c < b := ⟨(2 * t + b) / 2, by linarith, by linarith⟩
-    have hc0 : (0 : ℝ) ≤ c := by linarith
-    have hch : c ≤ K.horizon := by linarith
+    obtain ⟨c, hc1, hc2⟩ : ∃ c : ℝ, 2 * t < c ∧ c < b :=
+      ⟨(2 * t + b) / 2, by linarith only [htb], by linarith only [htb]⟩
+    have hc0 : (0 : ℝ) ≤ c := ht.le.trans (ht2.le.trans hc1.le)
+    have hch : c ≤ K.horizon := hc2.le.trans hbh
     let c' : Icc (0 : ℝ) K.horizon := ⟨c, hc0, hch⟩
-    have hcab : (c' : ℝ) ∈ Ico a b := ⟨by linarith, hc2⟩
+    have hcab : (c' : ℝ) ∈ Ico a b := ⟨hat.le.trans (ht2.le.trans hc1.le), hc2⟩
     have hactc : K.activeStage c' = last :=
-      le_antisymm (stages c' hcab).2 (K.le_activeStage c' last (by change K.time last ≤ c; linarith))
-    have hlc : K.time last < c := by linarith
+      le_antisymm (stages c' hcab).2
+        (K.le_activeStage c' last (by change K.time last ≤ c; exact h2.trans hc1.le))
+    have hlc : K.time last < c := h2.trans_lt hc1
     obtain ⟨hRj, hRp⟩ := rightPiece_S121 K last c' hactc hlc
       (K.backwardSurvivorDomain first last ordered)
     let gR : ℝ → SmoothRiemannianMetric (𝓡 3) (K.backwardSurvivorDomain first last ordered) :=
@@ -165,12 +170,14 @@ theorem exists_windowFlow_S121 (K : ObservedHistory.{u}) (first last : Fin (K.ev
       · exact isSolutionOn_of_joint_metric (RealTimeInterval.closed (K.time last) c hlc.le)
           (uniqueDiffOn_Icc hlc) _ hRj (fun τ hτ x v w => (hRp τ hτ x v w).hasDerivWithinAt)
       · intro r hr
-        exact ⟨by linarith [hr.1], by linarith [hr.2]⟩
-      · exact hRj.mono (prod_mono (Icc_subset_Icc hlt'.le (by linarith)) subset_rfl)
+        exact ⟨hlt'.trans_le hr.1, hr.2.trans_lt hc1⟩
+      · apply (config := { synthAssignedInstances := false }) @ContMDiffOn.mono
+        · exact hRj
+        · exact prod_mono (Icc_subset_Icc hlt'.le hc1.le) subset_rfl
       · intro r hr
         obtain ⟨hs, hs0⟩ := hmem r hr
         exact (gStage_eq_restrict_S121 K first last ordered a b stages g0 hs hs0
-          (by linarith [hr.1])).symm
+          (hlt'.le.trans hr.1)).symm
     · -- (ii) glue the survivor flow `F` (on `[time first, time last]`) with the prefix at `time last`
       obtain ⟨F, hslab, hinit, hsm, hsol⟩ := K.exists_backwardSurvivor_isSolutionOn first last hlt
       have ha : K.time first < K.time last := K.time_strictMono hlt
@@ -191,9 +198,10 @@ theorem exists_windowFlow_S121 (K : ObservedHistory.{u}) (first last : Fin (K.ev
         { base := { metric := fun τ => if τ ≤ K.time last then F τ else gR τ } },
         isSolutionOn_ite_of_ricciFlow F gR ha hlc hsm hRj hpdeL hRp hmatch, ?_, ?_, ?_⟩
       · intro r hr
-        exact ⟨by linarith [hr.1], by linarith [hr.2]⟩
-      · exact (metricCLMSection_jointContMDiffOn_ite_of_ricciFlow F gR ha hlc hsm hRj hpdeL hRp hmatch).mono
-          (prod_mono (Icc_subset_Icc hfirst.le (by linarith)) subset_rfl)
+        exact ⟨hfirst.trans_le hr.1, hr.2.trans_lt hc1⟩
+      · apply (config := { synthAssignedInstances := false }) @ContMDiffOn.mono
+        · exact metricCLMSection_jointContMDiffOn_ite_of_ricciFlow F gR ha hlc hsm hRj hpdeL hRp hmatch
+        · exact prod_mono (Icc_subset_Icc hfirst.le hc1.le) subset_rfl
       · intro r hr
         obtain ⟨hs, hs0⟩ := hmem r hr
         by_cases hrl : r ≤ K.time last

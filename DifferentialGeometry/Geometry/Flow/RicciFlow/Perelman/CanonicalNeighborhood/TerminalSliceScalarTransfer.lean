@@ -222,14 +222,14 @@ theorem terminal_slice_scalar_transfer {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
     have h1 : delta ≤ 1 / (2 * (nR + 1)) := (min_le_right _ _).trans (min_le_left _ _)
     have h2 : (0 : ℝ) < 2 * (nR + 1) := by positivity
     have hm := (le_div_iff₀ h2).mp h1
-    nlinarith [hnR0, hdelta_pos.le]
+    nlinarith only [hm, hdelta_pos.le]
   have hnum : nR ^ 2 * (864 + 2 * Kb) * delta ≤ 1 / 4 := by
     have h1 : delta ≤ 1 / (4 * (nR ^ 2 * (864 + 2 * Kb) + 1)) :=
       (min_le_right _ _).trans (min_le_right _ _)
     have h2 : (0 : ℝ) < 4 * (nR ^ 2 * (864 + 2 * Kb) + 1) := by positivity
     have hm := (le_div_iff₀ h2).mp h1
     have hpos : 0 ≤ nR ^ 2 * (864 + 2 * Kb) := by positivity
-    nlinarith [hm, hpos]
+    nlinarith only [hm, hdelta_pos.le]
   set eps' : ℝ := min 1 (min delta (delta / (8 * nR + 8))) with heps'def
   have heps'_pos : 0 < eps' := by
     rw [heps'def]
@@ -238,8 +238,8 @@ theorem terminal_slice_scalar_transfer {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
   have hdelta_le_half : delta ≤ 1 / 2 := by
     have h1 : delta ≤ 1 / (2 * (nR + 1)) := (min_le_right _ _).trans (min_le_left _ _)
     have h2 : (1 : ℝ) / (2 * (nR + 1)) ≤ 1 / 2 := by
-      apply div_le_div_of_nonneg_left <;> linarith
-    linarith
+      apply div_le_div_of_nonneg_left <;> linarith only [hnR0]
+    exact h1.trans h2
   have heps'_le_half : eps' ≤ 1 / 2 := heps'_le_delta.trans hdelta_le_half
   have heps'_lambda : 4 * nR * (witnessLambda eps' - 1) ≤ delta := by
     have hlam := witnessLambda_sub_one_le heps'_pos.le heps'_le_half
@@ -247,7 +247,7 @@ theorem terminal_slice_scalar_transfer {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
       (min_le_right _ _).trans (min_le_right _ _)
     have h2 : (0 : ℝ) < 8 * nR + 8 := by positivity
     have hm := (le_div_iff₀ h2).mp h1
-    nlinarith [hlam, hm, hnR0]
+    nlinarith only [hlam, hm, hnR0, heps'_pos.le]
   obtain ⟨t, ht⟩ := hK.elim_finite_subcover (ι := ↥K)
     (fun p : ↥K => riemannianBallOf (I := I3) (B.solution.base.metric s) (p : L.space.M) 1)
     (fun p => isOpen_riemannianBallOf (I := I3) (B.solution.base.metric s) (p : L.space.M) 1)
@@ -285,7 +285,8 @@ theorem terminal_slice_scalar_transfer {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
   have hsrc : y ∈ (L.maps.partialDiffeomorph (B.subseq i)).source := hp_mem hyc
   obtain ⟨Cm⟩ := hne
   have hb := metricComparisonOn_scalar_sub_le_of_ball hrs (p := (p : L.space.M))
-    (R := 1) one_pos (eps := eps') (heps0 := heps'_pos.le) (heps1 := by linarith)
+    (R := 1) one_pos (eps := eps') (heps0 := heps'_pos.le)
+    (heps1 := by linarith only [heps'_le_half])
     (horder := by norm_num) (order := 2) Cm (Set.left_mem_Icc.mpr le_rfl)
     (hdelta0 := hdelta_pos.le) (hdelta1 := hdelta_le_one) (hsmall := hsmall)
     (hepsd := heps'_le_delta) (hlambda := heps'_lambda)

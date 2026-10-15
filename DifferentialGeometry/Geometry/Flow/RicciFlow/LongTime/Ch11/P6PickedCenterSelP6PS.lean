@@ -515,8 +515,8 @@ theorem pickedCenterFootprint_P6PS (n : ℕ) {Dw Dc Tc θ ℓ A r : ℝ} (hRn : 
         ((seedTrace n).point j'.castSucc h1 h2) x < ENNReal.ofReal (A * r) := by
   have hs : 0 < Real.sqrt (R n) := Real.sqrt_pos.2 hRn
   have hX0 : 0 ≤ 8 * θ / (ℓ * Real.sqrt (R n)) :=
-    div_nonneg (by linarith) (mul_pos hℓ hs).le
-  have hL0 : 0 ≤ L n := by linarith
+    div_nonneg (mul_nonneg (by norm_num) hθ) (mul_pos hℓ hs).le
+  have hL0 : 0 ≤ L n := by linarith only [hLR, hDc, hX0]
   have hslice := seedDist_slice_P6PS (haT := haT) (hsT := hsT) (has := has) n hRn hL0 hDc hdl
     haS j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx h1 h2
   have hnext : ∀ e : Fin (K n).toHistory.eventCount, j'.castSucc = e.castSucc →
@@ -542,7 +542,7 @@ theorem pickedCenterFootprint_P6PS (n : ℕ) {Dw Dc Tc θ ℓ A r : ℝ} (hRn : 
     ObservedHistory.stageMetric_castSucc_apply] at hdist
   have hlen : 8 / ℓ * (v - τ) ≤ 8 * θ / (ℓ * Real.sqrt (R n)) / Real.sqrt (R n) := by
     have hsR : Real.sqrt (R n) * Real.sqrt (R n) = R n := Real.mul_self_sqrt hRn.le
-    have hvτ : v - τ ≤ θ / R n := by linarith
+    have hvτ : v - τ ≤ θ / R n := by linarith only [hτ1]
     rw [div_div, mul_assoc, hsR]
     calc 8 / ℓ * (v - τ) ≤ 8 / ℓ * (θ / R n) :=
           mul_le_mul_of_nonneg_left hvτ (div_nonneg (by norm_num) hℓ.le)
@@ -553,12 +553,13 @@ theorem pickedCenterFootprint_P6PS (n : ℕ) {Dw Dc Tc θ ℓ A r : ℝ} (hRn : 
                     ((K n).toHistory.activeStage_mono (has n))
                     ((K n).toHistory.activeStage_mono (hsT n))) (y n)) ≠ ⊤ :=
     ne_top_of_le_ne_top ENNReal.ofReal_ne_top (le_self_add.trans hdσ)
-  have ha0 : 0 ≤ (L n / 4 + Dc) / Real.sqrt (R n) := div_nonneg (by linarith) hs.le
+  have ha0 : 0 ≤ (L n / 4 + Dc) / Real.sqrt (R n) :=
+    div_nonneg (add_nonneg (div_nonneg hL0 (by norm_num)) hDc) hs.le
   have hc0 : 0 ≤ 8 * θ / (ℓ * Real.sqrt (R n)) / Real.sqrt (R n) := div_nonneg hX0 hs.le
   have hsum : (L n / 4 + Dc) / Real.sqrt (R n) +
       8 * θ / (ℓ * Real.sqrt (R n)) / Real.sqrt (R n) < (L n + 1) / Real.sqrt (R n) := by
     rw [← add_div]
-    exact div_lt_div_of_pos_right (by linarith) hs
+    exact div_lt_div_of_pos_right (by linarith only [hLR]) hs
   calc riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric τ)
         ((seedTrace n).point j'.castSucc h1 h2) x
       ≤ riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
@@ -586,7 +587,8 @@ theorem pickedCenterFootprint_P6PS (n : ℕ) {Dw Dc Tc θ ℓ A r : ℝ} (hRn : 
             ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
           ENNReal.ofReal ((L n + 1) / Real.sqrt (R n)) :=
         ENNReal.add_lt_add_left hfin
-          ((ENNReal.ofReal_lt_ofReal_iff (div_pos (by linarith) hs)).2 hsum)
+          ((ENNReal.ofReal_lt_ofReal_iff
+            (div_pos (add_pos_of_nonneg_of_pos hL0 zero_lt_one) hs)).2 hsum)
     _ ≤ ENNReal.ofReal (A * r) := hdσ
 
 /-- **中心 κ 字段 ⇐ FRESH supply（原 seed，`_P6PS`，PROVED；输入 = `hdσ` + 端点 Ricci 点形）**：

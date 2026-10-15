@@ -53,7 +53,7 @@ theorem exists_eventually_strongNeck_at_pointed_images_of_minimizing_segment_lim
           (mfderiv I3 I3 (maps.partialDiffeomorph n) y v)
           (mfderiv I3 I3 (maps.partialDiffeomorph n) y v) ≤ D ^ 2 * L.metric.inner y v v := by
     obtain ⟨N, hN⟩ := KappaSolutions.exists_pointed_full_ambient_quadratic_control
-      C hreference K hK (D ^ 2 - 1) (by nlinarith)
+      C hreference K hK (D ^ 2 - 1) (by nlinarith only [hD])
     filter_upwards [eventually_ge_atTop N] with n hn
     intro y hy v
     have hh := (abs_le.mp ((hN n hn).2 y hy v)).2
@@ -61,7 +61,7 @@ theorem exists_eventually_strongNeck_at_pointed_images_of_minimizing_segment_lim
       (mfderiv I3 I3 (maps.partialDiffeomorph n) y v)
       (mfderiv I3 I3 (maps.partialDiffeomorph n) y v) - L.metric.inner y v v ≤
         (D ^ 2 - 1) * L.metric.inner y v v at hh
-    nlinarith
+    nlinarith only [hh]
   have hdist := maps.tendsto_edist_map_zero hupper hconv
   have hsource : Tendsto (fun n => riemannianEDistOf ((X.term (f n)).S.base.metric 0)
       (maps.partialDiffeomorph n x) (γ n tau)) atTop (𝓝 0) := by

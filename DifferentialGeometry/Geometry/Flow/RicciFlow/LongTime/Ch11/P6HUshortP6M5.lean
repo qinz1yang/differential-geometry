@@ -281,9 +281,8 @@ theorem ObservedHistory.HUshort_of_time_space_P6M5 (Kh : ℕ → ObservedHistory
   have hend := hn j' v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2
       w hwseed hwnear hRw x hx htopx s hs1 hsv hs3 hg z hz'
   have hqA : qthr n ≤ 5 / 4 * (C₀ * ((Kh n).event j').incoming.flow.scalar v w) := by
-    have : 5 / 4 * C₀ * R n ≤ 5 / 4 * C₀ * ((Kh n).event j').incoming.flow.scalar v w :=
-      mul_le_mul_of_nonneg_left hRw (by positivity)
-    linarith
+    simpa only [mul_assoc] using
+      hqn.trans (mul_le_mul_of_nonneg_left hRw (by positivity : 0 ≤ 5 / 4 * C₀))
   have hsb : s ∈ Ioo ((Kh n).time j'.castSucc) ((Kh n).time j'.succ) := ⟨hs3, hsv.trans_lt hv2⟩
   have hvb : v ∈ Ioo ((Kh n).time j'.castSucc) ((Kh n).time j'.succ) := ⟨hv1, hv2⟩
   have hCQ : 0 < C₀ * ((Kh n).event j').incoming.flow.scalar v w := mul_pos hC₀ hQ
@@ -292,7 +291,7 @@ theorem ObservedHistory.HUshort_of_time_space_P6M5 (Kh : ℕ → ObservedHistory
   have h1 : (Ctime : ℝ) * |v - s| ≤ Ctime * (B / ((Kh n).event j').incoming.flow.scalar v w) := by
     apply mul_le_mul_of_nonneg_left _ Ctime.2
     rw [abs_of_nonneg (sub_nonneg.mpr hsv)]
-    linarith
+    linarith only [hs1]
   have h2 : (5 / 4 * (C₀ * ((Kh n).event j').incoming.flow.scalar v w))⁻¹ -
       (4 * (C₀ * ((Kh n).event j').incoming.flow.scalar v w))⁻¹ =
       11 / (20 * C₀ * ((Kh n).event j').incoming.flow.scalar v w) := by
@@ -301,7 +300,7 @@ theorem ObservedHistory.HUshort_of_time_space_P6M5 (Kh : ℕ → ObservedHistory
   have h3 : (Ctime : ℝ) * (B / ((Kh n).event j').incoming.flow.scalar v w) ≤
       11 / (20 * C₀ * ((Kh n).event j').incoming.flow.scalar v w) := by
     rw [← mul_div_assoc, div_le_div_iff₀ hQ (by positivity)]
-    nlinarith [mul_le_mul_of_nonneg_right hbud hQ.le]
+    nlinarith only [mul_le_mul_of_nonneg_right hbud hQ.le, hQ.le]
   have hlt : (Ctime : ℝ) * |v - s| ≤
       (5 / 4 * (C₀ * ((Kh n).event j').incoming.flow.scalar v w))⁻¹ -
         (4 * (C₀ * ((Kh n).event j').incoming.flow.scalar v w))⁻¹ := by
@@ -311,7 +310,7 @@ theorem ObservedHistory.HUshort_of_time_space_P6M5 (Kh : ℕ → ObservedHistory
     (fun t ht hqt => hder n j' z t ht hqt) hqA
     (by positivity : 0 < 4 * (C₀ * ((Kh n).event j').incoming.flow.scalar v w)) hsb hvb hend hlt
   have hmax := mul_le_mul_of_nonneg_right (le_max_right Cb (4 * C₀)) hQ.le
-  nlinarith [htime, hmax]
+  exact htime.trans (by simpa only [mul_assoc] using hmax)
 
 /-- **consumer（`_P6M5`）**：`hder`（树内导数界）+ `hq` + 显式空间 binder `hspace` ⇒ short 形 ⇒（加显式
 顶切片界 `htop`）⇒ `B` 在预算内的 long 形 `HU_P6M5 … B`。 -/

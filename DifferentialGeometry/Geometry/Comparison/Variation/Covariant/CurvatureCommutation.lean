@@ -398,6 +398,48 @@ private lemma slice_transverseVelocity_chartRep_differentiableAt
     exact hbridge
   exact (heq.differentiableAt_iff).mpr (hsec_cdiff.differentiableAt (by simp))
 
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
+    [SigmaCompactSpace M] in
+private lemma fderiv_centered_extChartAt_eq_mfderiv_apply_one
+    {n : WithTop ℕ∞} (hn : n ≠ 0) (γ : ℝ → M) (t : ℝ)
+    (hγ : ContMDiff 𝓘(ℝ, ℝ) I n γ) :
+    fderiv ℝ (fun u : ℝ => extChartAt I (γ t) (γ u)) t (1 : ℝ)
+      = (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ) : E) := by
+  have hsrc : γ t ∈ (chartAt H (γ t)).source := mem_chart_source H (γ t)
+  have hbridge := MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+    (I := I) (M := M) (γ := γ) (hγ.mdifferentiableAt hn) (γ t) hsrc
+  have hcoord : (trivializationAt E (TangentSpace I) (γ t)).continuousLinearMapAt ℝ (γ t)
+      (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)) = mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ) := by
+    rw [TangentBundle.continuousLinearMapAt_trivializationAt_eq_core (I := I) hsrc]
+    exact (tangentBundleCore I M).coordChange_self (achart H (γ t)) (γ t)
+      (mem_achart_source H (γ t)) _
+  exact hbridge.symm.trans hcoord
+
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+private lemma centered_chart_inverse_riemannOp_eq
+    (g : SmoothRiemannianMetric I M) (p : M) (S T Z : E) :
+    (trivializationAt E (TangentSpace I) p).symmL ℝ p
+      ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) p)
+        (riemannOp (Connection.LeviCivita (I := I) g) p
+          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) p).symm S)
+          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) p).symm T)
+          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) p).symm Z)))
+      = riemannOp (Connection.LeviCivita (I := I) g) p S T Z := by
+  simp only [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_apply,
+    tangentSpaceModelContinuousLinearEquiv_apply,
+    DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply]
+  rw [TangentBundle.symmL_trivializationAt_eq_core (I := I) (mem_chart_source H p)]
+  exact (tangentBundleCore I M).coordChange_self (achart H p) p (mem_achart_source H p) _
+
+open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
+private lemma chartCovDerivAlong_eq_of_eventuallyEq
+    (g : SmoothRiemannianMetric I M) (β : M) (γ : ℝ → M)
+    (Y Z : ℝ → E) (t : ℝ) (h : Y =ᶠ[𝓝 t] Z) :
+    chartCovDerivAlong (I := I) g β γ Y t
+      = chartCovDerivAlong (I := I) g β γ Z t := by
+  rw [chartCovDerivAlong_def, chartCovDerivAlong_def, h.deriv_eq, h.eq_of_nhds]
+
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem commute_ds_dt_curvature_innerS
@@ -464,10 +506,12 @@ theorem commute_ds_dt_curvature_innerS
         = (trivializationAt E (TangentSpace I) β).continuousLinearMapAt ℝ (f s t)
             (covDerivAlong (I := I) g (fun v : ℝ => f s v) (fun v : ℝ => velocityS s v) t) := by
     intro s hs
-    rw [hY_chartRepAtBase_u s]
-    exact (chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I) (by norm_num) g
-      (fun w : ℝ => f s w) (fun w : ℝ => velocityS s w) t β (hslice_u s) hs
-      (hinnerL_diff s)).symm
+    exact (congrArg
+      (fun Z : ℝ → E => chartCovDerivAlong (I := I) g β (fun v : ℝ => f s v) Z t)
+      (hY_chartRepAtBase_u s)).trans
+        (chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I) (by norm_num) g
+          (fun w : ℝ => f s w) (fun w : ℝ => velocityS s w) t β (hslice_u s) hs
+          (hinnerL_diff s)).symm
   have hinnerR_diff : ∀ v : ℝ, DifferentiableAt ℝ
       (chartRepAt (I := I) (fun u : ℝ => f u v) (fun u : ℝ => velocityS u v) 0) 0 := fun v =>
     slice_transverseVelocity_chartRep_differentiableAt (I := I) g f hf v
@@ -476,9 +520,12 @@ theorem commute_ds_dt_curvature_innerS
         = (trivializationAt E (TangentSpace I) β).continuousLinearMapAt ℝ (f 0 v)
             (covDerivAlong (I := I) g (fun u : ℝ => f u v) (fun u : ℝ => velocityS u v) 0) := by
     intro v hv
-    rw [hY_chartRepAtBase_v v]
-    exact (chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I) (by norm_num) g
-      (fun w : ℝ => f w v) (fun w : ℝ => velocityS w v) 0 β (hslice_v v) hv (hinnerR_diff v)).symm
+    exact (congrArg
+      (fun Z : ℝ → E => chartCovDerivAlong (I := I) g β (fun u : ℝ => f u v) Z 0)
+      (hY_chartRepAtBase_v v)).trans
+        (chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I) (by norm_num) g
+          (fun w : ℝ => f w v) (fun w : ℝ => velocityS w v) 0 β (hslice_v v) hv
+          (hinnerR_diff v)).symm
   set innerL : ∀ s : ℝ, TangentSpace I ((fun s : ℝ => f s t) s) :=
     fun s => covDerivAlong (I := I) g (fun v : ℝ => f s v) (fun v : ℝ => velocityS s v) t with
                hinnerL_def
@@ -492,7 +539,7 @@ theorem commute_ds_dt_curvature_innerS
     filter_upwards [hopenL.mem_nhds h0L] with s hs
     rw [chartRepAt_apply]
     change (trivializationAt E (TangentSpace I) β).continuousLinearMapAt ℝ (f s t) (innerL s) = _
-    rw [hinnerL_def, ← hinnerL s hs]
+    exact (hinnerL s hs).symm
   have hrepR_eq : chartRepAt (I := I) (fun v : ℝ => f 0 v) innerR t
       =ᶠ[𝓝 t]
         (fun v : ℝ => chartCovDerivAlong (I := I) g β (fun u : ℝ => f u v) (fun u : ℝ => Y u v)
@@ -500,31 +547,27 @@ theorem commute_ds_dt_curvature_innerS
     filter_upwards [hopenR.mem_nhds h0R] with v hv
     rw [chartRepAt_apply]
     change (trivializationAt E (TangentSpace I) β).continuousLinearMapAt ℝ (f 0 v) (innerR v) = _
-    rw [hinnerR_def, ← hinnerR v hv]
+    exact (hinnerR v hv).symm
   have houterL_bridge :
       (trivializationAt E (TangentSpace I) β).continuousLinearMapAt ℝ ((fun s : ℝ => f s t) 0)
           (covDerivAlong (I := I) g (fun s : ℝ => f s t) innerL 0)
         = chartCovDerivAlong (I := I) g β (fun s : ℝ => f s t)
             (fun s : ℝ => chartCovDerivAlong (I := I) g β (fun v : ℝ => f s v)
               (fun v : ℝ => Y s v) t) 0 := by
-    rw [chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I) (by norm_num) g
-      (fun s : ℝ => f s t) innerL 0 β htransverse (by rw [hβ] at hsrcβ ⊢; exact hsrcβ) houterL]
-    rw [show chartRepAtBase (I := I) β (fun s : ℝ => f s t) innerL
-        = chartRepAt (I := I) (fun s : ℝ => f s t) innerL 0 from
-      chartRepAtBase_foot (I := I) (fun s : ℝ => f s t) innerL 0]
-    rw [chartCovDerivAlong_def, chartCovDerivAlong_def, hrepL_eq.deriv_eq, hrepL_eq.eq_of_nhds]
+    exact (chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I) (by norm_num) g
+      (fun s : ℝ => f s t) innerL 0 β htransverse hsrcβ houterL).trans
+        (chartCovDerivAlong_eq_of_eventuallyEq (I := I) g β (fun s : ℝ => f s t)
+          _ _ 0 hrepL_eq)
   have houterR_bridge :
       (trivializationAt E (TangentSpace I) β).continuousLinearMapAt ℝ ((fun v : ℝ => f 0 v) t)
           (covDerivAlong (I := I) g (fun v : ℝ => f 0 v) innerR t)
         = chartCovDerivAlong (I := I) g β (fun v : ℝ => f 0 v)
             (fun v : ℝ => chartCovDerivAlong (I := I) g β (fun u : ℝ => f u v)
               (fun u : ℝ => Y u v) 0) t := by
-    rw [chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I) (by norm_num) g
-      (fun v : ℝ => f 0 v) innerR t β hcentral (by rw [hβ] at hsrcβ ⊢; exact hsrcβ) houterR]
-    rw [show chartRepAtBase (I := I) β (fun v : ℝ => f 0 v) innerR
-        = chartRepAt (I := I) (fun v : ℝ => f 0 v) innerR t from
-      chartRepAtBase_foot (I := I) (fun v : ℝ => f 0 v) innerR t]
-    rw [chartCovDerivAlong_def, chartCovDerivAlong_def, hrepR_eq.deriv_eq, hrepR_eq.eq_of_nhds]
+    exact (chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I) (by norm_num) g
+      (fun v : ℝ => f 0 v) innerR t β hcentral hsrcβ houterR).trans
+        (chartCovDerivAlong_eq_of_eventuallyEq (I := I) g β (fun v : ℝ => f 0 v)
+          _ _ t hrepR_eq)
   have hfootOuterL : (fun s : ℝ => f s t) 0 = β := by rw [hβ]
   have hfootOuterR : (fun v : ℝ => f 0 v) t = β := by rw [hβ]
   have hmemβ : β ∈ (trivializationAt E (TangentSpace I) β).baseSet :=
@@ -534,21 +577,23 @@ theorem commute_ds_dt_curvature_innerS
           (chartCovDerivAlong (I := I) g β (fun s : ℝ => f s t)
             (fun s : ℝ => chartCovDerivAlong (I := I) g β (fun v : ℝ => f s v)
               (fun v : ℝ => Y s v) t) 0) := by
-    rw [← houterL_bridge, hfootOuterL]
     exact ((trivializationAt E (TangentSpace I) β).symmL_continuousLinearMapAt
-      (R := ℝ) hmemβ _).symm
+      (R := ℝ) hmemβ (covDerivAlong (I := I) g (fun s : ℝ => f s t) innerL 0)).symm.trans
+        (congrArg ((trivializationAt E (TangentSpace I) β).symmL ℝ β) houterL_bridge)
   have hRight : covDerivAlong (I := I) g (fun v : ℝ => f 0 v) innerR t
       = (trivializationAt E (TangentSpace I) β).symmL ℝ β
           (chartCovDerivAlong (I := I) g β (fun v : ℝ => f 0 v)
             (fun v : ℝ => chartCovDerivAlong (I := I) g β (fun u : ℝ => f u v)
               (fun u : ℝ => Y u v) 0) t) := by
-    rw [← houterR_bridge, hfootOuterR]
     exact ((trivializationAt E (TangentSpace I) β).symmL_continuousLinearMapAt
-      (R := ℝ) hmemβ _).symm
+      (R := ℝ) hmemβ (covDerivAlong (I := I) g (fun v : ℝ => f 0 v) innerR t)).symm.trans
+        (congrArg ((trivializationAt E (TangentSpace I) β).symmL ℝ β) houterR_bridge)
+  have hcomm := congrArg ((trivializationAt E (TangentSpace I) β).symmL ℝ β) hfixed
+  rw [map_sub] at hcomm
   change covDerivAlong (I := I) g (fun s : ℝ => f s t) innerL 0
       - covDerivAlong (I := I) g (fun v : ℝ => f 0 v) innerR t = _
-  rw [hLeft, hRight, ← map_sub]
-  rw [hfixed]
+  refine (congrArg₂ (fun a b : TangentSpace I β => a - b) hLeft hRight).trans
+    (hcomm.trans ?_)
   have hfoot_source : f 0 t ∈ (chartAt H (f 0 t)).source := mem_chart_source H (f 0 t)
   have hfoot_clm : ∀ x : TangentSpace I (f 0 t),
       (trivializationAt E (TangentSpace I) (f 0 t)).continuousLinearMapAt ℝ (f 0 t) x = x := by
@@ -556,50 +601,21 @@ theorem commute_ds_dt_curvature_innerS
     rw [TangentBundle.continuousLinearMapAt_trivializationAt_eq_core (I := I) hfoot_source]
     exact (tangentBundleCore I M).coordChange_self (achart H (f 0 t)) (f 0 t)
       (mem_achart_source H (f 0 t)) x
-  have hfoot_symmL : ∀ x : TangentSpace I (f 0 t),
-      (trivializationAt E (TangentSpace I) (f 0 t)).symmL ℝ (f 0 t) x = x := by
-    intro x
-    rw [TangentBundle.symmL_trivializationAt_eq_core (I := I) hfoot_source]
-    exact (tangentBundleCore I M).coordChange_self (achart H (f 0 t)) (f 0 t)
-      (mem_achart_source H (f 0 t)) x
   have hslotS : (fderiv ℝ (fun u : ℝ => extChartAt I (f 0 t) (f u t)) 0 (1 : ℝ))
-      = (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f u t) 0 (1 : ℝ) : E) := by
-    have hbridge := MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
-      (I := I) (M := M) (γ := fun u : ℝ => f u t) ((hslice_v t).mdifferentiableAt (by norm_num))
-        (f 0 t)
-      hfoot_source
-    have hcompfun : ((extChartAt I (f 0 t)) ∘ (fun u : ℝ => f u t))
-        = (fun u : ℝ => extChartAt I (f 0 t) (f u t)) := rfl
-    rw [hcompfun, hfoot_clm] at hbridge
-    exact hbridge.symm
+      = (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f u t) 0 (1 : ℝ) : E) :=
+    fderiv_centered_extChartAt_eq_mfderiv_apply_one (I := I) (by norm_num)
+      (fun u : ℝ => f u t) 0 (hslice_v t)
   have hslotT : (fderiv ℝ (fun v : ℝ => extChartAt I (f 0 t) (f 0 v)) t (1 : ℝ))
-      = (mfderiv (𝓘(ℝ, ℝ)) I (fun w : ℝ => f 0 w) t (1 : ℝ) : E) := by
-    have hbridge := MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
-      (I := I) (M := M) (γ := fun w : ℝ => f 0 w) ((hslice_u 0).mdifferentiableAt (by norm_num))
-        (f 0 t)
-      hfoot_source
-    have hcompfun : ((extChartAt I (f 0 t)) ∘ (fun w : ℝ => f 0 w))
-        = (fun w : ℝ => extChartAt I (f 0 t) (f 0 w)) := rfl
-    rw [hcompfun, hfoot_clm] at hbridge
-    exact hbridge.symm
+      = (mfderiv (𝓘(ℝ, ℝ)) I (fun w : ℝ => f 0 w) t (1 : ℝ) : E) :=
+    fderiv_centered_extChartAt_eq_mfderiv_apply_one (I := I) (by norm_num)
+      (fun v : ℝ => f 0 v) t (hslice_u 0)
   have hYft : Y 0 t = (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f u t) 0 (1 : ℝ) : E) := by
     rw [hY]
     change (trivializationAt E (TangentSpace I) β).continuousLinearMapAt ℝ (f 0 t) (velocityS 0 t)
       = mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f u t) 0 (1 : ℝ)
     rw [hβ, hfoot_clm]
   rw [hslotS, hslotT, hYft]
-  rw [show (trivializationAt E (TangentSpace I) β).symmL ℝ β
-        = (trivializationAt E (TangentSpace I) (f 0 t)).symmL ℝ (f 0 t) from by rw [hβ]]
-  simp only [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_apply, tangentSpaceModelContinuousLinearEquiv_apply]
-  rw [hfoot_symmL, hβ]
-  let S : E := mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f u t) 0 (1 : ℝ)
-  let T : E := mfderiv (𝓘(ℝ, ℝ)) I (fun w : ℝ => f 0 w) t (1 : ℝ)
-  change riemannOp (Connection.LeviCivita (I := I) g) (f 0 t)
-      ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) (f 0 t)).symm S)
-      ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) (f 0 t)).symm T)
-      ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) (f 0 t)).symm S) =
-    riemannOp (Connection.LeviCivita (I := I) g) (f 0 t) S T S
-  rw [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply, DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply]
+  exact centered_chart_inverse_riemannOp_eq (I := I) g β _ _ _
 
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in

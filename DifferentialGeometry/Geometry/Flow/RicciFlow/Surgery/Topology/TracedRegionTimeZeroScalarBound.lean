@@ -143,6 +143,11 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule
           (t (ψ i))) (y (ψ i)) (A / Real.sqrt (R (ψ i))),
         metricScalarAt ((H (ψ i)).stageMetric ((H (ψ i)).activeStage (t (ψ i))) (t (ψ i))) x ≤
           C₀ * R (ψ i) := by
+  have pos_of_le_mul {a b c : ℝ} (ha : 0 < a) (hab : a ≤ c * b)
+      (hc : 0 ≤ c) : 0 < b := by
+    by_contra hb
+    exact (ha.trans_le hab).not_ge
+      (mul_nonpos_of_nonneg_of_nonpos hc (not_lt.mp hb))
   obtain ⟨W, h, hblock, hlip, -, hlow, hpinchW, -, f, hf, P, F, ⟨Cd, hcan⟩, hPc, hconn,
       -, V, N, hV, hVF, φ, hφ, hφF, Gloc, hG0, -, -, ψ₁, hψ₁, hconv⟩ :=
     exists_local_pointed_flow_limits_with_time_lipschitz_survivor_maps_of_depth_schedule
@@ -218,18 +223,21 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule
     norm_num
   obtain ⟨hη₀, hslice⟩ :=
     (exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives.{u}).choose_spec
-  set η₀ := (exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives.{u}).choose
-    with hη₀def
-  set alpha := min (η₀ / 2) (1 / 44) with halpha_def
-  have halpha : 0 < alpha := lt_min (by positivity) (by norm_num)
+  let η₀ := (exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives.{u}).choose
+  let alpha := min (η₀ / 2) (1 / 44)
+  have halpha : 0 < alpha := lt_min (half_pos hη₀) (by norm_num)
   have h2α : 2 * alpha ≤ η₀ := by
-    have := min_le_left (η₀ / 2) (1 / 44 : ℝ)
-    linarith
+    calc
+      2 * alpha ≤ 2 * (η₀ / 2) :=
+        mul_le_mul_of_nonneg_left (min_le_left _ _) (by norm_num)
+      _ = η₀ := by ring
   have hsmall2 : 2 * alpha < 1 / 11 := by
-    have := min_le_right (η₀ / 2) (1 / 44 : ℝ)
-    linarith
+    calc
+      2 * alpha ≤ 2 * (1 / 44 : ℝ) :=
+        mul_le_mul_of_nonneg_left (min_le_right _ _) (by norm_num)
+      _ < 1 / 11 := by norm_num
   have hnmt : neckModelTolerance alpha < 1 / 11 :=
-    (neckModelTolerance_le alpha).trans_lt (by linarith)
+    (neckModelTolerance_le alpha).trans_lt (by linarith only [halpha, hsmall2])
   have hεα : eps ≤ neckModelTolerance alpha := heps
   obtain ⟨C', hC'⟩ := hslice P.metric hcompl hcone h2α (by
     refine neck_alternatives_of_local_flow_limit_at_shifted_times halpha hsmall2 hf F Cd hcan
@@ -253,7 +261,7 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule
     obtain ⟨hst₀, hne⟩ := hEs m (σ₀ m) hσ0 hσE'
     have hsτ : σ₀ m ∈ Icc (-τ k) 0 := ⟨(neg_le_neg (hβτle k)).trans hσm.le, hσ0⟩
     have hsIn : σ₀ m ∈ Icc (-(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k)) 0 := ⟨hσm.le, hσ0⟩
-    have hzpos : 0 < metricScalarAt (h k m (σ₀ m)) z := hqW0.trans_lt hqz
+    have hzpos := hqW0.trans_lt hqz
     have hcpt : IsCompact (riemannianClosedBallOf (h k m 0) z 1) := by
       have hdom : ((t m : ℝ) + 0 / R m) ∈ (H m).stageDomain ((H m).activeStage (t m)) := by
         simpa using (H m).activeStage_mem (t m)
@@ -261,10 +269,11 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule
         ObservedHistory.scaleMetric_restrictOpen]
       exact ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen _ _ _ _
         (closedBall_one_subset_of_ball_eq _ _ _ k hWset _ hz)
-    have hsmall : Real.exp 1 * (max (2 * |C1|) C2 + (D + 2 * eps⁻¹) *
-        Real.sqrt (max (2 * |C1|) C2)) < Real.sqrt (metricScalarAt (h k m (σ₀ m)) z) := by
-      refine lt_of_le_of_lt ?_ ((Real.lt_sqrt hxnn).mpr (hqWsq.trans_lt hqz))
-      gcongr
+    have hsmall := lt_of_le_of_lt
+      (mul_le_mul_of_nonneg_left
+        (add_le_add hC0 (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hC0) hDe))
+        (Real.exp_pos 1).le)
+      ((Real.lt_sqrt hxnn).mpr (hqWsq.trans_lt hqz))
     have hqs' : qs m ≤ R m * qW :=
       (hqs m).trans (mul_le_mul_of_nonneg_left hqWs (hR m).le)
     have key := hB6 _ _ (hR m) hqs' (Real.exp_pos 1) a ha fs hfs hinj hp (hwit m) hsτ hst₀
@@ -273,10 +282,7 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule
       (fun y' _ u => by rw [he2]; exact hlowm (σ₀ m) hsIn y' u) hqz hsmall
     rcases key with nk | ⟨w, nk, h2, h3, h4⟩ | h5
     · exact Or.inl (nk.map fun n => n.mono hεα hnmt)
-    · have hw0 : 0 < metricScalarAt (h k m (σ₀ m)) w := by
-        by_contra hneg
-        have := mul_nonpos_of_nonneg_of_nonpos hC00 (not_lt.mp hneg)
-        linarith
+    · have hw0 := pos_of_le_mul hzpos h2 hC00
       refine Or.inr (Or.inl ⟨w, nk.map fun n => n.mono hεα hnmt,
         h2.trans (mul_le_mul_of_nonneg_right hC0 hw0.le),
         h3.trans (mul_le_mul_of_nonneg_right hC0 hzpos.le), h4.trans_le ?_⟩)

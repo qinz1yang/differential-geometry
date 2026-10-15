@@ -205,6 +205,57 @@ theorem secondBlowup_flow_of_traced_C11SP
     hscalarOne, C, hC, r, hr, hcpt, hcap, hdist⟩
 
 
+private theorem tendsto_scalar_of_ratio_C11SP (q s : ℕ → ℝ)
+    (hs : ∀ n, 2 ≤ s n) (hsTop : Tendsto s atTop atTop)
+    (hratio : Tendsto (fun n => q n / s n) atTop (𝓝 1)) :
+    Tendsto q atTop atTop := by
+  have hhalf : ∀ᶠ n in atTop, (1 / 2 : ℝ) < q n / s n :=
+    hratio.eventually (eventually_gt_nhds (by norm_num))
+  apply tendsto_atTop_mono' atTop _ (hsTop.atTop_div_const (by norm_num : (0 : ℝ) < 2))
+  filter_upwards [hhalf] with n hn
+  have hp : 0 < s n := (by norm_num : (0 : ℝ) < 2).trans_le (hs n)
+  have h := (lt_div_iff₀ hp).mp hn
+  linarith only [h]
+
+private theorem time_scale_lower_bound_C11SP (H r t Q : ℝ) (hH : 0 < H)
+    (hr : 0 < r) (ht : 2 * r ^ 2 < t) (hQ : Q = H * (r ^ 2)⁻¹) :
+    2 * H ≤ t * Q := by
+  have hr2 : 0 < r ^ 2 := pow_pos hr 2
+  have h1 : 2 ≤ t * (r ^ 2)⁻¹ := by
+    rw [le_mul_inv_iff₀ hr2]
+    exact ht.le
+  rw [hQ]
+  calc 2 * H = H * 2 := mul_comm _ _
+    _ ≤ H * (t * (r ^ 2)⁻¹) := mul_le_mul_of_nonneg_left h1 hH.le
+    _ = t * (H * (r ^ 2)⁻¹) := mul_left_comm _ _ _
+
+private theorem rescaled_age_lower_bound_C11SP (H q t R Q : ℝ)
+    (hq : 0 ≤ q) (ht : 2 * H ≤ t * Q) (hR : R = q * Q) :
+    2 * H * q ≤ t * R := by
+  rw [hR]
+  calc 2 * H * q ≤ t * Q * q := mul_le_mul_of_nonneg_right ht hq
+    _ = t * (q * Q) := by rw [mul_assoc, mul_comm Q q]
+
+private theorem scalar_cutoff_lower_bound_C11SP (c q H r : ℝ)
+    (hH : 0 < H) (hq : c / H ≤ q) (hr : 0 < r) :
+    c * (r ^ 2)⁻¹ ≤ q * (H * (r ^ 2)⁻¹) := by
+  have h := (div_le_iff₀ hH).mp hq
+  have hi : 0 ≤ (r ^ 2)⁻¹ := (inv_pos.mpr (pow_pos hr 2)).le
+  calc c * (r ^ 2)⁻¹ ≤ (q * H) * (r ^ 2)⁻¹ := mul_le_mul_of_nonneg_right h hi
+    _ = q * (H * (r ^ 2)⁻¹) := mul_assoc _ _ _
+
+private theorem compare_inner_of_error_C11SP (δ eta v w : ℝ) (hδ : δ < eta)
+    (hv : 0 ≤ v) (hw : (1 - δ) * v ≤ w ∧ w ≤ (1 + δ) * v) :
+    (1 - eta) * v ≤ w ∧ w ≤ (1 + eta) * v := by
+  exact ⟨(mul_le_mul_of_nonneg_right (by linarith only [hδ]) hv).trans hw.1,
+    hw.2.trans (mul_le_mul_of_nonneg_right (by linarith only [hδ]) hv)⟩
+
+private theorem scalar_scale_cancel_C11SP {M : Type*} [TopologicalSpace M]
+    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
+    (g : SmoothRiemannianMetric ThreeModel M) (x : M) (Q : ℝ) (hQ : 0 < Q) :
+    metricScalarAt g x = metricScalarAt (scaleMetric Q hQ g) x * Q := by
+  rw [metricScalarAt_scaleMetric, inv_mul_eq_div, div_mul_cancel₀ _ hQ.ne']
+
 /-- G4 装配：G64 行付款（`hpay`）+ G50 seed 尾段 + 前缀和 `η` + ScalarRescaling ⇒ 二次序列的
 traced / canonical / 比较数据，喂 `secondBlowup_flow_of_traced_C11SP`；`xW` 先平移 `N`。 -/
 theorem secondBlowup_assemble_C11SP
@@ -325,51 +376,25 @@ theorem secondBlowup_assemble_C11SP
   let qc : ℕ → ℝ := fun m => metricScalarAt (scaleMetric (Q (iF m)) (hQ (iF m)) (gS m)) (yF m)
   have hR₂ : ∀ m, 0 < R₂ m := fun m => (hpay' m).1
   have hqc : ∀ m, 0 < qc m := fun m => lt_of_lt_of_le zero_lt_one (hq1 m)
-  have hReq : ∀ m, R₂ m = qc m * Q (iF m) := by
-    intro m
-    change metricScalarAt (gS m) (yF m) =
-      metricScalarAt (scaleMetric (Q (iF m)) (hQ (iF m)) (gS m)) (yF m) * Q (iF m)
-    rw [metricScalarAt_scaleMetric, inv_mul_eq_div, div_mul_cancel₀ _ (hQ (iF m)).ne']
+  have hReq : ∀ m, R₂ m = qc m * Q (iF m) := fun m =>
+    scalar_scale_cancel_C11SP (gS m) (yF m) (Q (iF m)) (hQ (iF m))
   have hmeq : ∀ m, scaleMetric (R₂ m) (hR₂ m) (gS m) =
       scaleMetric (qc m) (hqc m) (scaleMetric (Q (iF m)) (hQ (iF m)) (gS m)) := fun m =>
     scaleMetric_mul_eq_C11SP (gS m) (hqc m) (hQ (iF m)) (hR₂ m) (hReq m)
-  have hQWN : Tendsto (fun m => metricScalarAt Pl.metric (xW (m + N) : Pl.M)) atTop atTop :=
-    hQWlim.comp (tendsto_add_atTop_nat N)
+  have hQWN := hQWlim.comp (tendsto_add_atTop_nat N)
   have hratio' : Tendsto (fun m => qc m / metricScalarAt Pl.metric (xW (m + N) : Pl.M))
       atTop (𝓝 1) := hratio
-  have hqtop : Tendsto qc atTop atTop := by
-    have hhalf : ∀ᶠ m in atTop,
-        (1 / 2 : ℝ) < qc m / metricScalarAt Pl.metric (xW (m + N) : Pl.M) :=
-      hratio'.eventually (eventually_gt_nhds (by norm_num))
-    apply tendsto_atTop_mono' atTop _ (hQWN.atTop_div_const (by norm_num : (0 : ℝ) < 2))
-    filter_upwards [hhalf] with m hm
-    have hRp : 0 < metricScalarAt Pl.metric (xW (m + N) : Pl.M) := by
-      linarith only [hQW (m + N)]
-    have h := (lt_div_iff₀ hRp).mp hm
-    linarith only [h]
-  have htQ : ∀ i, 2 * Hbase ≤ (t i : ℝ) * Q i := by
-    intro i
-    have hr2 : 0 < r i ^ 2 := pow_pos (hr i) 2
-    have h1 : 2 ≤ (t i : ℝ) * (r i ^ 2)⁻¹ := by
-      rw [le_mul_inv_iff₀ hr2]
-      exact (htime i).le
-    rw [hQeq i]
-    calc 2 * Hbase = Hbase * 2 := mul_comm _ _
-      _ ≤ Hbase * ((t i : ℝ) * (r i ^ 2)⁻¹) := mul_le_mul_of_nonneg_left h1 hHpos.le
-      _ = (t i : ℝ) * (Hbase * (r i ^ 2)⁻¹) := mul_left_comm _ _ _
+  have hqtop : Tendsto qc atTop atTop :=
+    tendsto_scalar_of_ratio_C11SP qc (fun m => metricScalarAt Pl.metric (xW (m + N) : Pl.M))
+      (fun m => hQW (m + N)) hQWN hratio'
+  have htQ : ∀ i, 2 * Hbase ≤ (t i : ℝ) * Q i := fun i =>
+    time_scale_lower_bound_C11SP Hbase (r i) (t i) (Q i) hHpos (hr i) (htime i) (hQeq i)
   have hage : Tendsto (fun m => (t (iF m) : ℝ) * R₂ m) atTop atTop := by
     apply tendsto_atTop_mono' atTop _ (hqtop.const_mul_atTop (by linarith only [hHpos] :
       (0 : ℝ) < 2 * Hbase))
     refine Eventually.of_forall fun m => ?_
-    change 2 * Hbase * qc m ≤ (t (iF m) : ℝ) * R₂ m
-    rw [hReq m]
-    have h1 := htQ (iF m)
-    have h2 := hq1 m
-    have h3 : 0 ≤ qc m := (hqc m).le
-    calc 2 * Hbase * qc m ≤ (t (iF m) : ℝ) * Q (iF m) * qc m :=
-          mul_le_mul_of_nonneg_right h1 h3
-      _ = (t (iF m) : ℝ) * (qc m * Q (iF m)) := by
-        rw [mul_assoc, mul_comm (Q (iF m)) (qc m)]
+    exact rescaled_age_lower_bound_C11SP Hbase (qc m) (t (iF m)) (R₂ m) (Q (iF m))
+      (hqc m).le (htQ (iF m)) (hReq m)
   have hiT : Tendsto (fun m => (t (iF m) : ℝ)) atTop atTop :=
     htlim.comp hiMono.tendsto_atTop
   have hcan : ∀ᶠ m in atTop,
@@ -387,11 +412,8 @@ theorem secondBlowup_assemble_C11SP
         metricScalarAt (gS m) (yF m) := by
       change _ ≤ R₂ m
       rw [hReq m, hQeq (iF m)]
-      have h := (div_le_iff₀ hHpos).mp hq
-      have hi : 0 ≤ (r (iF m) ^ 2)⁻¹ := by positivity
-      calc max Kb (4 * max C2 1) * (r (iF m) ^ 2)⁻¹ ≤ (qc m * Hbase) * (r (iF m) ^ 2)⁻¹ :=
-            mul_le_mul_of_nonneg_right h hi
-        _ = qc m * (Hbase * (r (iF m) ^ 2)⁻¹) := mul_assoc _ _ _
+      exact scalar_cutoff_lower_bound_C11SP (max Kb (4 * max C2 1)) (qc m) Hbase
+        (r (iF m)) hHpos hq (hr (iF m))
     obtain ⟨Wc, hchart, hpcomp, hgap⟩ := exists_seed_volume_base_CXSP (hsmall (iF m)) hyball
       hhigh (fun z hz hzR => (hcanTC (idx (iF m)) (t (iF m)) (p (iF m)) (r (iF m)) hT
         (htime _) (hsmall _) (hvolF _) z hz hzR).1)
@@ -403,8 +425,7 @@ theorem secondBlowup_assemble_C11SP
   have hlim : Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 2)) atTop (𝓝 0) :=
     tendsto_const_nhds.div_atTop
       (tendsto_atTop_add_const_right atTop 2 tendsto_natCast_atTop_atTop)
-  obtain ⟨j, hj, A₂, hA₂, hrat, P₂, V, hp, hpath, tau, htau, gV, h1, h2, h3, h4, C, hC, rr, hrr,
-      h5, h6, h7⟩ :=
+  obtain ⟨j, hj, A₂, hA₂, hrat, hflow⟩ :=
     secondBlowup_flow_of_traced_C11SP S F hTower θ K0 hθ hK0 ε C1 C2
       (fun m => idx (iF m)) (fun m => t (iF m)) yF R₂ hR₂ (fun _ => rfl)
       (fun m => (hpay' m).2) hage hcan Pl W (fun m => xW (m + N)) qc hqc hratio' Bk hR₀
@@ -419,10 +440,8 @@ theorem secondBlowup_assemble_C11SP
         have hh := (hcmp m).2.2.1 z hz w
         have hg := metric_inner_self_nonneg
           (scaleMetric (qc m) (hqc m) (Pl.metric.restrictOpen W)) z w
-        exact ⟨(mul_le_mul_of_nonneg_right (by linarith only [hm]) hg).trans hh.1,
-          hh.2.trans (mul_le_mul_of_nonneg_right (by linarith only [hm]) hg)⟩)
-  exact ⟨fun n => j n + N, fun a b hab => Nat.add_lt_add_right (hj hab) N, A₂, hA₂, hrat, P₂, V,
-    hp, hpath, tau, htau, gV, h1, h2, h3, h4, C, hC, rr, hrr, h5, h6, h7⟩
+        exact compare_inner_of_error_C11SP _ _ _ _ hm hg hh)
+  exact ⟨fun n => j n + N, fun a b hab => Nat.add_lt_add_right (hj hab) N, A₂, hA₂, hrat, hflow⟩
 
 
 /-- **SPINE-A1 G4**（(A-2)）：第一层 guard 数据（G60 证明体内的 anchor 子列、`Q = Hbase/r²`、

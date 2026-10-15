@@ -161,26 +161,26 @@ theorem exists_nonnegative_local_backward_limit {kappa : ℝ} (hkappa : 0 < kapp
     intro i
     apply X.complete i 0
     rw [X.carrier_eq]
-    exact ⟨by linarith [X.depth_pos i], le_rfl⟩
+    exact ⟨by linarith only [X.depth_pos i], le_rfl⟩
   have hbound : ∀ᶠ i in atTop, ∀ y, metricDistance ((X.term i).S.base.metric 0)
       (X.term i).basepoint y < r → curvDerivNorm 0 ((X.term i).S.base.metric 0) y ≤ B 0 := by
     filter_upwards [hb] with i hi y hy
-    apply hi.2.2 0 0 ⟨by linarith, le_rfl⟩ y
+    apply hi.2.2 0 0 ⟨neg_nonpos.mpr htau.le, le_rfl⟩ y
     let _ := X.connected i
     have hfinite := riemannianEDistOf_ne_top ((X.term i).S.base.metric 0)
       (X.term i).basepoint y
     exact (ENNReal.le_ofReal_iff_toReal_le hfinite hr.le).mpr hy.le
   obtain ⟨eta, heta, hinj⟩ := X.eventually_hasInjRadiusAt_on_closed_ball_of_curvature_bound
-    hncX (r := r / 2) (by positivity) (by linarith) hbound
+    hncX (r := r / 2) (by positivity) (by linarith only [hr]) hbound
   obtain ⟨phi, hphi, Q, top, chart, hman, hT2, hsecond, gQ, V, U, q, F, G,
     hV, hVU, hq, hG, hconv, hF⟩ :=
     exists_finite_pointed_metric_comparison_of_local_curvature_injectivity
       (X.toFlowSequence.atTime 0) hcomplete X.connected (r := r / 2) (R := r)
-      (by positivity) (by linarith) heta (by
+      (by positivity) (by linarith only [hr]) heta (by
         intro m
         refine ⟨B m, hB m, ?_⟩
         filter_upwards [hb] with i hi y hy
-        exact hi.2.2 m 0 ⟨by linarith, le_rfl⟩ y hy) hinj
+        exact hi.2.2 m 0 ⟨neg_nonpos.mpr htau.le, le_rfl⟩ y hy) hinj
   let _ := top
   let _ := chart
   let _ := hman
@@ -206,7 +206,7 @@ theorem exists_nonnegative_local_backward_limit {kappa : ℝ} (hkappa : 0 < kapp
   obtain ⟨N, hN⟩ := eventually_atTop.mp ((hF.and hG).and (hphi.tendsto_atTop hb))
   let f : ℕ → ℕ := fun i => phi (i + N)
   have hf : StrictMono f := hphi.comp (show StrictMono (fun i : ℕ => i + N) from fun _ _ h => Nat.add_lt_add_right h N)
-  choose Psi hsource hEq hbase hcapture hupper using fun i => (hN (i + N) (by omega)).1.1
+  choose Psi hsource hEq hbase hcapture hupper using fun i => (hN (i + N) (Nat.le_add_left N i)).1.1
   have hsrc (i : ℕ) : (V : Set Q) ⊆ (Psi i).source :=
     fun x hx => hsource i (subset_closure (hVU' hx))
   let D := RealTimeInterval.closed (-tau) 0 (neg_nonpos.mpr htau.le)
@@ -217,9 +217,10 @@ theorem exists_nonnegative_local_backward_limit {kappa : ℝ} (hkappa : 0 < kapp
     obtain ⟨S, hS, hmetric⟩ := KappaSolutions.exists_local_solution_of_partialDiffeomorph
       (X.term (f i)).S (X.term (f i)).isSolution (Psi i) V (hsrc i)
     refine ⟨S.timeRestrict D, isSolutionOn_timeRestrict hS ?_ ?_, hmetric⟩
-    · exact (Icc_subset_Icc (by linarith) le_rfl).trans (hN (i + N) (by omega)).2.1
-    · exact (Ioo_subset_Ico_self.trans (Ico_subset_Ico (by linarith) le_rfl)).trans
-        (hN (i + N) (by omega)).2.2.1
+    · exact (Icc_subset_Icc (by linarith only [htau]) le_rfl).trans
+        (hN (i + N) (Nat.le_add_left N i)).2.1
+    · exact (Ioo_subset_Ico_self.trans (Ico_subset_Ico (by linarith only [htau]) le_rfl)).trans
+        (hN (i + N) (Nat.le_add_left N i)).2.2.1
   choose S hS hmetric using hpull
   have hterminal : MetricCInfConvergenceOnCompacts (fun i => (S i).base.metric 0)
       (L.metric.restrictOpen V) (L.metric.restrictOpen V) := by
@@ -236,7 +237,7 @@ theorem exists_nonnegative_local_backward_limit {kappa : ℝ} (hkappa : 0 < kapp
       Filter.eventuallyEq_of_mem ((Psi i).open_source.mem_nhds (hsrc i x.property)) (hEq i)
     have hv := hnear.mfderiv_eq (I := I3) (I' := I3)
     change (G (i + N)).inner ⟨x, hVU' x.property⟩ v w = _
-    erw [(hN (i + N) (by omega)).1.2, hmetric, hnear.self_of_nhds, hv]
+    erw [(hN (i + N) (Nat.le_add_left N i)).1.2, hmetric, hnear.self_of_nhds, hv]
     rfl
   have hjets (i m : ℕ) (t : ℝ) (ht : t ∈ Icc (-tau) 0) (x : V) :
       curvDerivNorm m ((S i).base.metric t) x ≤ B m := by
@@ -245,27 +246,27 @@ theorem exists_nonnegative_local_backward_limit {kappa : ℝ} (hkappa : 0 < kapp
     have hx : riemannianEDistOf ((X.term (f i)).S.base.metric 0)
         (X.term (f i)).basepoint (Psi i x) < ENNReal.ofReal r :=
       hupper i ⟨x, subset_closure x.property, rfl⟩
-    exact (hN (i + N) (by omega)).2.2.2 m t ht (Psi i x) hx.le
+    exact (hN (i + N) (Nat.le_add_left N i)).2.2.2 m t ht (Psi i x) hx.le
   have hslab : Icc (-tau / 2) 0 ⊆ D.carrier := by
     intro t ht
-    exact ⟨by linarith [ht.1], ht.2⟩
+    exact ⟨by linarith only [htau, ht.1], ht.2⟩
   have hreg : Ico (-tau / 2) 0 ⊆ D.regular := by
     intro t ht
-    exact ⟨by linarith [ht.1], ht.2⟩
+    exact ⟨by linarith only [htau, ht.1], ht.2⟩
   obtain ⟨rho, hrho, g, hg0, hg⟩ :=
     exists_metric_subsequence_on_closed_interval_of_terminal_convergence S hS
-      (L.metric.restrictOpen V) (show -tau / 2 < 0 by linarith) hslab hreg hterminal (by
+      (L.metric.restrictOpen V) (show -tau / 2 < 0 by linarith only [htau]) hslab hreg hterminal (by
         intro K _ m
         exact ⟨B m, hB m, Eventually.of_forall fun i t ht x _ =>
-          hjets i m t ⟨by linarith [ht.1], ht.2⟩ x⟩)
+          hjets i m t ⟨by linarith only [htau, ht.1], ht.2⟩ x⟩)
   let P := L.restrictOpen V hq
   have hsol := isSolutionOn_of_fixed_domain_metric_convergence P S hS
-    (show -tau / 2 < 0 by linarith) hslab (Ioo_subset_Ico_self.trans hreg)
+    (show -tau / 2 < 0 by linarith only [htau]) hslab (Ioo_subset_Ico_self.trans hreg)
     rho hrho g hg (by
       intro K hK m
       exact Eventually.of_forall fun i => by
         obtain ⟨C, _, hc⟩ := exists_metric_time_lipschitz_constant_on_compact_of_solution
-          (S i) (hS i) (show -tau / 2 < 0 by linarith) hslab hreg P.metric hK m
+          (S i) (hS i) (show -tau / 2 < 0 by linarith only [htau]) hslab hreg P.metric hK m
         exact ⟨C, fun s hs t ht p hp x hx => hc p hp s hs t ht x hx⟩)
   have hgeometry (t : ℝ) (ht : t ∈ Icc (-tau / 2) 0) :=
     secLower_zero_of_local_normalized_metric_convergence X hPhi (f ∘ rho) (hf.comp hrho)
@@ -278,6 +279,7 @@ theorem exists_nonnegative_local_backward_limit {kappa : ℝ} (hkappa : 0 < kapp
   exact ⟨f, hf, L, V, hq, Psi, (neg_nonpos.mpr htau.le), S, hV,
     fun i => hVU.trans (subset_closure.trans (hsource i)), hbase, hcapture, hupper,
     hS, hmetric, hterminal, ⟨B, hB, hjets⟩, rho, hrho, g, hg0, hsol,
-    fun t ht => (hgeometry t ht).1, (hgeometry 0 ⟨by linarith, le_rfl⟩).2 rfl, hg⟩
+    fun t ht => (hgeometry t ht).1,
+    (hgeometry 0 ⟨by linarith only [htau], le_rfl⟩).2 rfl, hg⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

@@ -82,26 +82,26 @@ theorem seeds_from_kl82_O42 {w : ℝ} (hw : 0 < w) :
   obtain ⟨csd, hcsd, hsd⟩ := seed_scale_down_S21.{u}
   obtain ⟨σ, hσdef⟩ : ∃ σ : ℝ, σ = K₀ / τ₀ + 2 / τ₀ + 100 := ⟨_, rfl⟩
   have hKσ : K₀ / τ₀ ≤ σ := by have : 0 < 2 / τ₀ := by positivity
-                               linarith
+                               linarith only [hσdef, this]
   have h2σ : 2 / τ₀ ≤ σ := by have : 0 < K₀ / τ₀ := by positivity
-                              linarith
-  have h100 : 100 ≤ σ := by have : 0 < K₀ / τ₀ := by positivity
-                            have : 0 < 2 / τ₀ := by positivity
-                            linarith
-  have hσ : 0 < σ := by linarith
-  have hσ1 : 1 ≤ σ := by linarith
+                              linarith only [hσdef, this]
+  have h100 : 100 ≤ σ := by have hKpos : 0 < K₀ / τ₀ := by positivity
+                            have h2pos : 0 < 2 / τ₀ := by positivity
+                            linarith only [hσdef, hKpos, h2pos]
+  have hσ : 0 < σ := by linarith only [h100]
+  have hσ1 : 1 ≤ σ := by linarith only [h100]
   obtain ⟨α, hαdef⟩ : ∃ α : ℝ, α = 1 / (8 * σ) := ⟨_, rfl⟩
   have hα : 0 < α := by rw [hαdef]; positivity
   have hασ : α * σ = 1 / 8 := by rw [hαdef]; field_simp
   obtain ⟨c₁, hc₁def⟩ : ∃ c₁ : ℝ, c₁ = csd * (w / 10) := ⟨_, rfl⟩
-  refine ⟨τ₀, α, τ₀ / 4, c₁, hτ₀, hτ₀1, hα, by positivity, by linarith, by rw [hc₁def]; positivity, ?_⟩
+  refine ⟨τ₀, α, τ₀ / 4, c₁, hτ₀, hτ₀1, hα, by positivity, by linarith only [hτ₀], by rw [hc₁def]; positivity, ?_⟩
   intro H top x0 r0 K a hat X Phi hPhi hpin hr0 ha hSF hsec hvol v hav hvt hv
   have hr2 : 0 < r0 ^ 2 := by positivity
   have hαr : 0 < α * r0 := by positivity
   have hαr4 : α * r0 ≤ r0 / 4 := by
     have : α ≤ 1 / 4 := by
-      rw [hαdef, div_le_div_iff₀ (by positivity) (by norm_num)]; linarith
-    nlinarith
+      rw [hαdef, div_le_div_iff₀ (by positivity) (by norm_num)]; linarith only [hσ1]
+    nlinarith only [this, hr0]
   -- the kl82 output on the full window `[a, top]`
   obtain ⟨hscal, -⟩ := hkl H top x0 r0 τ₀ K a hat X hPhi hpin hr0 hτ₀ le_rfl ha hSF hsec hvol
   constructor
@@ -116,35 +116,35 @@ theorem seeds_from_kl82_O42 {w : ℝ} (hw : 0 < w) :
       have h1 : 2 ≤ τ₀ * σ := by
         have := mul_le_mul_of_nonneg_left h2σ hτ₀.le
         rwa [mul_div_cancel₀ _ hτ₀.ne'] at this
-      have h2 : σ ≤ σ ^ 2 := by nlinarith
-      have h3 : 2 * σ ≤ τ₀ * σ ^ 2 := by nlinarith
-      nlinarith
+      have h3 : 2 * σ ≤ τ₀ * σ ^ 2 := by
+        simpa only [pow_two, mul_assoc] using mul_le_mul_of_nonneg_right h1 hσ.le
+      have h4 : 2 ≤ τ₀ * σ ^ 2 := by linarith only [h3, hσ1]
+      nlinarith only [mul_le_mul_of_nonneg_right h4 hr2.le]
     have hτr : 0 ≤ τ₀ * r0 ^ 2 := by positivity
     have has_mem : (v : ℝ) - r0 ^ 2 / σ ^ 2 ∈ Icc (0 : ℝ) H.horizon := by
       constructor
-      · have := a.2.1
-        linarith
+      · linarith only [a.2.1, ha, hv, hσ2, hτr]
       · have := v.2.2
         have : 0 ≤ r0 ^ 2 / σ ^ 2 := by positivity
-        linarith
+        linarith only [this, v.2.2]
     obtain ⟨as, hasdef⟩ : ∃ as : Icc (0 : ℝ) H.horizon, (as : ℝ) = (v : ℝ) - r0 ^ 2 / σ ^ 2 :=
       ⟨⟨_, has_mem⟩, rfl⟩
     have has : a ≤ as := by
       change (a : ℝ) ≤ (as : ℝ)
       rw [hasdef]
-      linarith
+      linarith only [ha, hv, hσ2, hτr]
     have hasv : as ≤ v := by
       change (as : ℝ) ≤ v
       rw [hasdef]
       have : 0 ≤ r0 ^ 2 / σ ^ 2 := by positivity
-      linarith
+      linarith only [this]
     have hκQ : (r0 ^ 2)⁻¹ ≤ Q := by
       rw [hQdef, div_pow, div_eq_mul_inv]
-      have : (1 : ℝ) ≤ σ ^ 2 := by nlinarith
-      nlinarith [inv_pos.mpr hr2]
+      have : (1 : ℝ) ≤ σ ^ 2 := by nlinarith only [hσ1]
+      simpa only [one_mul] using mul_le_mul_of_nonneg_right this (inv_nonneg.mpr hr2.le)
     have hmarg : (0 : ℝ) + (α * σ + 16 * 1 + 1) / Real.sqrt Q < r0 / 4 := by
       rw [hsQ, hασ, zero_add, div_div_eq_mul_div, div_lt_div_iff₀ hσ (by norm_num)]
-      linarith [mul_le_mul_of_nonneg_left h100 hr0.le]
+      linarith only [mul_le_mul_of_nonneg_left h100 hr0.le, hr0]
     have hself : riemannianEDistOf (H.stageMetric (H.activeStage v) v)
         (X.point (H.activeStage v) (H.activeStage_mono (has.trans hasv))
           (H.activeStage_mono hvt))
@@ -198,14 +198,14 @@ theorem seeds_from_kl82_O42 {w : ℝ} (hw : 0 < w) :
         have := hsec v hav hvt
         rwa [X.endpoint_eq] at this
       obtain ⟨-, hv'⟩ := hsd _ (H.stageMetric (H.activeStage v) v) x0 w r0 (α * r0) hw hαr
-        (by linarith) hsec0 hvol
+        (by linarith only [hαr4, hr0]) hsec0 hvol
       rw [X.endpoint_eq]
       refine (ENNReal.ofReal_le_ofReal ?_).trans hv'
       rw [hc₁def]
       have : 0 < (α * r0) ^ 3 := by positivity
       linarith only [mul_pos (mul_pos hcsd hw) this]
     · have hlt : (v : ℝ) < top := lt_of_le_of_ne hvt (fun h => heq (Subtype.ext h))
-      have hτpos : 0 < ((top : ℝ) - v) / r0 ^ 2 := div_pos (by linarith) hr2
+      have hτpos : 0 < ((top : ℝ) - v) / r0 ^ 2 := div_pos (by linarith only [hlt]) hr2
       have hτle : ((top : ℝ) - v) / r0 ^ 2 ≤ τ₀ := by
         have hτr : 0 ≤ τ₀ * r0 ^ 2 := by positivity
         rw [div_le_iff₀ hr2]; linarith only [hv, hτr]

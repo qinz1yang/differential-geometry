@@ -131,9 +131,10 @@ theorem eventually_circle_packets_two_stratum_reordered (hdim : Module.finrank �
     exists_kl618_metric_model_tail.{u} (E := E) (H := H) (I := I) hdim hσ hσ1 hΛ
   refine ⟨w₀, hw₀, fun w hw hww₀ hwc β hβ hββ₀ X mX _ _ _ g hmetric α hα hstand => ?_⟩
   have hden : 1 < 2 * (1 + 2 * Λ⁻¹) ^ 3 := by
-    have h := one_le_pow₀ (show 1 ≤ 1 + 2 * Λ⁻¹ by linarith [inv_pos.mpr hΛ]) (n := 3)
-    linarith
-  have hv : 0 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) := div_pos hw (by linarith)
+    have h := one_le_pow₀
+      (show 1 ≤ 1 + 2 * Λ⁻¹ by linarith only [inv_pos.mpr hΛ]) (n := 3)
+    linarith only [h]
+  have hv : 0 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) := div_pos hw (zero_lt_one.trans hden)
   have hvc : w / (2 * (1 + 2 * Λ⁻¹) ^ 3) < 4 * Real.pi / 3 := (div_lt_self hw hden).trans hwc
   filter_upwards [eventually_exists_smooth_modifiedScale hdim g hmetric hα hstand hΛ hw hwc,
     hLC09 w hw hww₀ hwc X g hmetric α hα hstand,
@@ -157,9 +158,12 @@ theorem eventually_circle_packets_two_stratum_reordered (hdim : Module.finrank �
     have hlt : L * ρ p < α i * firstVolumeScale (g i) p (α i)⁻¹ := by
       calc L * ρ p < L * (2 * firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) :=
             mul_lt_mul_of_pos_left (hρb p).2.2 hL
-        _ ≤ L * (2 * firstVolumeScale (g i) p (α i)⁻¹) := by gcongr
-        _ < α i * firstVolumeScale (g i) p (α i)⁻¹ := by nlinarith
-    exact ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr hlt).trans_le (hstand i p)
+        _ ≤ L * (2 * firstVolumeScale (g i) p (α i)⁻¹) :=
+          mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hule (by norm_num)) hL.le
+        _ = (2 * L) * firstVolumeScale (g i) p (α i)⁻¹ := by
+          rw [← mul_assoc, mul_comm L (2 : ℝ)]
+        _ < α i * firstVolumeScale (g i) p (α i)⁻¹ := mul_lt_mul_of_pos_right hLα hu
+    exact ((ENNReal.ofReal_lt_ofReal_iff (mul_pos hαpos hu)).mpr hlt).trans_le (hstand i p)
   let : RiemannianBundle (fun x : X i => TangentSpace I x) := ⟨(g i).toRiemannianMetric⟩
   have : IsContinuousRiemannianBundle E (fun x : X i => TangentSpace I x) :=
     isContinuousRiemannianBundle_of_smoothRiemannianMetric (g i)
@@ -167,7 +171,8 @@ theorem eventually_circle_packets_two_stratum_reordered (hdim : Module.finrank �
     constructor
     intro a b
     change edist a b = riemannianEDistOf (g i) a b
-    rw [edist_dist, hmetric]
+    rw [edist_dist]
+    exact (hmetric i a b).symm
   have hEnorm : IsMetricNorm (I := I) (g i) := isMetricNorm_of_riemannianBundle (g i)
   have : IsManifold I 1 (X i) := IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   have : T2Space (TangentBundle I (X i)) := inferInstance
@@ -181,19 +186,21 @@ theorem eventually_circle_packets_two_stratum_reordered (hdim : Module.finrank �
   have hsec1 : ∀ (p : X i), ∀ y ∈ ball p ((β 2)⁻¹ * ρ p),
       SectionalBoundedBelowAt (g i) y (-(β 2 ^ 2 * (ρ p)⁻¹ ^ 2)) := by
     intro p y hy
-    have h := hsec (β 2)⁻¹ hβinv (by linarith) p y hy
+    have h := hsec (β 2)⁻¹ hβinv (by linarith only [hiβ]) p y hy
     have he : -(((β 2)⁻¹ * ρ p) ^ 2)⁻¹ = -(β 2 ^ 2 * (ρ p)⁻¹ ^ 2) := by
       rw [mul_pow, mul_inv, inv_pow, inv_inv, ← inv_pow]
     rwa [he] at h
   have hsec2 : ∀ (p : X i), ∀ y ∈ ball p ((3 * 2000000 + 2 / 3) * ρ p),
       SectionalBoundedBelowAt (g i) y (-((2000000 * ρ p) ^ 2)⁻¹) := by
     intro p y hy
-    refine (hsec (3 * 2000000 + 2 / 3) (by norm_num) (by linarith) p y hy).mono ?_
+    refine (hsec (3 * 2000000 + 2 / 3) (by norm_num)
+      (by linarith only [hiβ, hβinv]) p y hy).mono ?_
     have hρp := hρpos p
     rw [neg_le_neg_iff]
-    apply inv_anti₀ (by positivity)
-    gcongr
-    norm_num
+    apply inv_anti₀ (pow_pos (mul_pos (by norm_num) hρp) 2)
+    exact pow_le_pow_left₀ (mul_nonneg (by norm_num) hρp.le)
+      (mul_le_mul_of_nonneg_right (by norm_num : (2000000 : ℝ) ≤ 3 * 2000000 + 2 / 3)
+        hρp.le) 2
   refine ⟨ρ, hρpos, hρsm, hρlip, fun p => (hρb p).2, hsec, fun p hp => ?_, ?_⟩
   · obtain ⟨Y, mY, a, ⟨F⟩⟩ := hasEuclideanSplitting_of_mem_scaledSplittingStratum_two hp
     obtain ⟨C, mC, c, hCc, hCp, hCdim, hCcomp, hCseg, ⟨f⟩⟩ :=
@@ -212,22 +219,22 @@ theorem eventually_circle_packets_two_stratum_reordered (hdim : Module.finrank �
       obtain ⟨h200, h9⟩ := htsupp hx
       refine ⟨h200, ?_⟩
       rw [mem_preimage, mem_ball, dist_zero_right]
-      linarith
+      exact h9.trans_lt (by norm_num)
     · intro x hx
       have hx' : dist x p < 2 * ρ p := hx
       have hx2 : (ρ p)⁻¹ * dist x p < 2 := by
         rw [inv_mul_lt_iff₀ (hρpos p)]
-        linarith
-      have hx200 : (ρ p)⁻¹ * dist x p < 200 := by linarith
+        simpa only [mul_comm] using hx'
+      have hx200 : (ρ p)⁻¹ * dist x p < 200 := hx2.trans (by norm_num)
       have h8x := h8 x hx2
       refine ⟨⟨hx200, ?_⟩, hζ1 x hx200 h8x⟩
       rw [mem_preimage, mem_ball, dist_zero_right]
-      linarith
+      exact h8x.trans_lt (by norm_num)
     · intro x hx
       have h200 : (ρ p)⁻¹ * dist x p < 200 := (htsupp hx).1
       change dist x p < 200 * ρ p
       rw [inv_mul_lt_iff₀ (hρpos p)] at h200
-      linarith
+      simpa only [mul_comm] using h200
   · rcases isEmpty_or_nonempty (X i) with hX | ⟨⟨p₀⟩⟩
     · exact ⟨∅, finite_empty, empty_subset _, pairwiseDisjoint_empty,
         fun p _ => (hX.false p).elim, fun x => (hX.false x).elim⟩

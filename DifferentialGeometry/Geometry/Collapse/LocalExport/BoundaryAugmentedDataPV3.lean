@@ -108,6 +108,22 @@ theorem exists_boundaryStageTableV3_of_empty_BAUGD (Φ : BoundaryInteriorSlots_B
     rw [hc] at hp; exact Set.notMem_empty p hp
   have hE' : ∀ x, x ∉ Φ.stageCloudEnlarged st := fun x ⟨p, hp, _⟩ => by
     rw [he] at hp; exact Set.notMem_empty p hp
+  have hspec (R : BoundaryStageReferences_BIF Φ st E eta row)
+      (hprune : ∀ a v (i : Fin S.packet.cusp.count),
+        R.planes.prune a v (Sum.inr i) = v (Sum.inr i)) :
+      BoundaryEnhancedPlaneSpecV3 R Γ sg eg :=
+    { prune_slot := hprune
+      cloud_subset := by rw [hc]; exact Set.empty_subset _
+      radius_mcb := fun _ _ _ _ _ x hx => (hE' x hx).elim
+      preimage_comparable := fun x hx => (hE' x hx).elim
+      dimension := fun x hx => (hE x hx).elim
+      cloudy := fun _ _ x hx => (hE x hx).elim
+      normal := fun x hx => (hE x hx).elim
+      small_pp := fun x hx => (hE x hx).elim
+      scale_zero := fun _ x hx => (hE x hx).elim
+      small_block := fun x hx => (hE x hx).elim
+      full_marker := fun _ _ _ _ _ _ _ _ _ _ y hy => (hE y hy).elim
+      zero_block := fun _ _ _ _ _ _ _ hx => (hE _ hx).elim }
   let R₀ : BoundaryStageReferences_BIF Φ st E eta row :=
     { planes :=
         { rpre := fun x => (hE' x.1 x.2).elim
@@ -128,20 +144,7 @@ theorem exists_boundaryStageTableV3_of_empty_BAUGD (Φ : BoundaryInteriorSlots_B
         simp only [augmentedModel_apply_inr_BAUGC, augmentedBlocks_of_notMem_BAUGC _ hi,
           Pi.zero_apply, map_zero]
       prune_boundary := fun _ _ _ => rfl }
-  refine ⟨R₀, ?_⟩
-  exact
-    { prune_slot := fun _ _ _ => rfl
-      cloud_subset := by rw [hc]; exact Set.empty_subset _
-      radius_mcb := fun _ _ _ _ _ x hx => (hE' x hx).elim
-      preimage_comparable := fun x hx => (hE' x hx).elim
-      dimension := fun x hx => (hE x hx).elim
-      cloudy := fun _ _ x hx => (hE x hx).elim
-      normal := fun x hx => (hE x hx).elim
-      small_pp := fun x hx => (hE x hx).elim
-      scale_zero := fun _ x hx => (hE x hx).elim
-      small_block := fun x hx => (hE x hx).elim
-      full_marker := fun _ _ _ _ _ _ _ _ _ _ y hy => (hE y hy).elim
-      zero_block := fun _ _ _ _ _ _ _ hx => (hE _ hx).elim }
+  exact ⟨R₀, hspec R₀ (fun _ _ _ => rfl)⟩
 
 /-- **Inhabitant of A1 (V3) on the ACTUAL v2 slot**: a separated supply whose circle, `edgeB` and
 slim families are empty has augmented data with the enhanced plane specs over

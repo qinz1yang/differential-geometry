@@ -555,14 +555,15 @@ theorem exists_eventually_hasSpatialCanonicalTimeControl_extendAt_P6D2 :
     hr₀ hw hseed hκ ρnc hradii hkappa hε hεX hεN hqs hwit hbcad
   have hR : ∀ n, 0 < R n := fun n => by
     rw [hRn n]
-    exact (lt_of_lt_of_le (by positivity) (hqcan n)).trans (hqR n)
+    exact ((add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one).trans_le
+      (hqcan n)).trans (hqR n)
   have hRlim : Tendsto R atTop atTop := by
     refine tendsto_atTop_mono (fun n => ?_) tendsto_natCast_atTop_atTop
     rw [hRn n]
-    linarith [hqcan n, hqR n]
+    exact (le_add_of_nonneg_right zero_le_one).trans ((hqcan n).trans (hqR n).le)
   have hqcan2 : ∀ n, 2 * qcan n ≤ 2 * R n := fun n => by
     rw [hRn n]
-    linarith [hqR n]
+    exact mul_le_mul_of_nonneg_left (hqR n).le zero_le_two
   have hscal := scal_of_extendAt_P6D2 hend hGi hat hts Hs ts ys R hHs hts' hys hRn
   have hpinchL := hpinch_of_extendAt_P6D2 hend hGi hat hts hpinch Hs ts ys R hHs hts'
   have hderivL := hderiv_of_extendAt_P6D2 hend hGi hat hts hqcan hslab hderG Hs ts ys R hHs hts'

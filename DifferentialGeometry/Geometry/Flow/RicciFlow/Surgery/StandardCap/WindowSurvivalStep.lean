@@ -290,11 +290,15 @@ theorem exists_uniform_incoming_cap_window_step_of_standard_tip_metric_close
         simpa only [one_div] using hd)
     have hτs : τ < s := hτ.2.trans_le (H.time_strictMono.monotone hnextlast) |>.trans Gfinal.lt
     have ht : 0 ≤ q * (s - τ) := mul_nonneg hq.le (sub_nonneg.mpr hτs.le)
-    nlinarith [mul_nonneg (show 0 ≤ 2 * C₀ by positivity) ht]
+    have hcoef : 2 * (C : ℝ) * C₀ ≤ 2 * ((C : ℝ) + 1) * C₀ :=
+      mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right (zero_le_one : (0 : ℝ) ≤ 1))
+          (by norm_num)) hC₀.le
+    exact (mul_le_mul_of_nonneg_right hcoef ht).trans (by simpa only [mul_comm] using hh)
   have ha₀ : 0 < a₀ := by
     by_contra! h
-    have := mul_nonpos_of_nonpos_of_nonneg h hq.le
-    linarith
+    exact (not_le_of_gt (zero_lt_one : (0 : ℝ) < 1))
+      (haq.trans (mul_nonpos_of_nonpos_of_nonneg h hq.le))
   have hp := H.fixedHamiltonIveyRegion_and_scalar_lower records ha₀ hfixed hlower
   have hpinch (j : Fin H.eventCount) (_ : next.castSucc ≤ j.castSucc) (_ : j.succ ≤ last)
       (t : ℝ) (ht : t ∈ Ico (H.time j.castSucc) (H.time j.succ)) (_ : τ ≤ t)
@@ -306,7 +310,8 @@ theorem exists_uniform_incoming_cap_window_step_of_standard_tip_metric_close
     have hregion : InFixedHamiltonIveyRegion ((H.event j).incoming.flow.base.metric t) (a₀ + t) x := by
       simpa only [stageMetric, Fin.lastCases_castSucc] using (hp.1 j.castSucc t hstage x).1
     apply (inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion _ a₀ x).mpr
-    exact fixedHamiltonIveyRegion_antitoneOn ha₀ (by linarith : 0 < a₀ + t) (by linarith)
+    exact fixedHamiltonIveyRegion_antitoneOn ha₀ (add_pos_of_pos_of_nonneg ha₀ ht0)
+      (le_add_of_nonneg_right ht0)
       ((inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion _ (a₀ + t) x).mp hregion)
   have hfull : q * (H.time last - H.time first) ≤ Θ :=
     (mul_le_mul_of_nonneg_left (sub_le_sub_right Gfinal.lt.le _) hq.le).trans hfulltime

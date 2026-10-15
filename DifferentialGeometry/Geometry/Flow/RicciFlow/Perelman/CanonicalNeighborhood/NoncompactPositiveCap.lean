@@ -180,7 +180,7 @@ theorem exists_localCap_ball_sandwich_of_noncompact_ancient_positive
   obtain ⟨Cd, hCd, hdiam⟩ := metricDistance_core_le_of_neckCoreDiameterBound.{u} neckCoreDiameterBound_holds
   let eps := min (alpha / 2) (min eta0 (1 / 44 : ℝ))
   have heps : 0 < eps := lt_min (by positivity) (lt_min heta0 (by norm_num))
-  have hepsa : eps < alpha := (min_le_left _ _).trans_lt (by linarith)
+  have hepsa : eps < alpha := (min_le_left _ _).trans_lt (by linarith only [ha])
   have heps0 : eps ≤ eta0 := (min_le_right _ _).trans (min_le_left _ _)
   have hepsSmall : eps < 1 / 11 := ((min_le_right _ _).trans (min_le_right _ _)).trans_lt (by norm_num)
   obtain ⟨mark, centers, strong, spatial, hsphere, hcores, hescape, hscaled⟩ :=
@@ -200,7 +200,7 @@ theorem exists_localCap_ball_sandwich_of_noncompact_ancient_positive
   have hRp : 0 < R := div_pos (lt_of_lt_of_le (by norm_num) (le_max_left _ _)) (Real.sqrt_pos.mpr hQp)
   have hRroot : (Real.sqrt (F.S.scalar 0 p))⁻¹ ≤ R := by
     rw [← one_div]
-    exact div_le_div_of_nonneg_right (by linarith [le_max_left (10000 : ℝ) H]) (Real.sqrt_nonneg _)
+    exact div_le_div_of_nonneg_right (by linarith only [le_max_left (10000 : ℝ) H]) (Real.sqrt_nonneg _)
   have hfar := hescapeDist.eventually_gt_atTop (16 * (diamB + R))
   have hscaleFar := hscaledDist.eventually_gt_atTop (16 * (Cout + Cd))
   obtain ⟨N, hN⟩ := eventually_atTop.mp (hfar.and hscaleFar)
@@ -220,14 +220,14 @@ theorem exists_localCap_ball_sandwich_of_noncompact_ancient_positive
   let qroot := Real.sqrt (F.S.scalar 0 (centers (tail i)))
   have hqroot : 0 < qroot := Real.sqrt_pos.mpr neck.Q_pos
   have hl : 16 * (diamB + R) < l := (hN (tail i) (Nat.le_add_right N i)).1
-  have hl0 : 0 < l := by linarith
+  have hl0 : 0 < l := by linarith only [hl, hdiamB, hRp]
   have hsl : 16 * (Cout + Cd) < qroot * l := (hN (tail i) (Nat.le_add_right N i)).2
-  have hCsmall : Cout / qroot < l / 16 := (div_lt_iff₀ hqroot).mpr (by nlinarith)
-  have hCdsmall : Cd / qroot < l / 16 := (div_lt_iff₀ hqroot).mpr (by nlinarith)
-  have hBsmall : diamB < l / 16 := by linarith
+  have hCsmall : Cout / qroot < l / 16 := (div_lt_iff₀ hqroot).mpr (by nlinarith only [hsl, hCd])
+  have hCdsmall : Cd / qroot < l / 16 := (div_lt_iff₀ hqroot).mpr (by nlinarith only [hsl, hCout])
+  have hBsmall : diamB < l / 16 := by linarith only [hl, hRp]
   let r := (3 / 4 : ℝ) * l
   have hrpos : 0 < r := by dsimp only [r]; positivity
-  have hrR : R ≤ r := by dsimp only [r]; linarith
+  have hrR : R ≤ r := by dsimp only [r]; linarith only [hl, hdiamB, hl0]
   have hfront (y : F.M) (hy : y ∈ frontier cap.core.carrier) : r ≤ metricDistance (F.S.base.metric 0) p y := by
     have hy0 : y ∈ neck.map '' (univ ×ˢ ({0} : Set ℝ)) := cap.inner_boundary.symm ▸ hy
     have hycore : y ∈ neck.map '' (univ ×ˢ Icc (-10 : ℝ) 10) := by
@@ -245,7 +245,7 @@ theorem exists_localCap_ball_sandwich_of_noncompact_ancient_positive
     change dist y (centers (tail i)) ≤ Cd / qroot at hh
     change l ≤ dist p y + dist y (centers (tail i)) at htri
     dsimp only [r]
-    linarith
+    linarith only [hh, htri, hCdsmall, hl0]
   have hballcore : riemannianBallOf (F.S.base.metric 0) p r ⊆ interior cap.core.carrier :=
     Geometry.Metric.riemannianEDistOf_ball_subset_of_le_frontier_distance (F.S.base.metric 0) cap.center_inside
       (fun y hy => (ENNReal.ofReal_le_iff_le_toReal (riemannianEDistOf_ne_top (F.S.base.metric 0) p y)).mpr (hfront y hy))
@@ -259,7 +259,7 @@ theorem exists_localCap_ball_sandwich_of_noncompact_ancient_positive
     have hlt : metricDistance (F.S.base.metric 0) p y < 2 * r := by
       rw [← hintrinsic]
       dsimp only [r]
-      linarith
+      linarith only [hh, hCsmall, hBsmall, hl0]
     change riemannianEDistOf (F.S.base.metric 0) p y < ENNReal.ofReal (2 * r)
     rw [← ENNReal.ofReal_toReal (riemannianEDistOf_ne_top (F.S.base.metric 0) p y)]
     exact (ENNReal.ofReal_lt_ofReal_iff (by positivity : 0 < 2 * r)).mpr hlt

@@ -184,15 +184,17 @@ theorem prevDeriv_threeCase_P6HS {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 
     |derivWithin (fun w => (H.event i').incoming.flow.scalar w (B.point i'.castSucc hf hij.le))
         (Iic v') v'| ≤
       Ctime * (H.event i').incoming.flow.scalar v' (B.point i'.castSucc hf hij.le) ^ 2 := by
+  letI stageRegularity (k : Fin (H.eventCount + 1)) :
+      IsManifold ThreeModel 1 (H.stage k).Carrier := inferInstance
   -- 基本数值
-  have hR0 : 0 < R := by linarith
+  have hR0 : 0 < R := by linarith only [hR1]
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.2 hR0
-  have hΛ0 : 0 < Λ := by linarith
+  have hΛ0 : 0 < Λ := by linarith only [hΛ]
   have hm1 : (1 : ℝ) ≤ max (Ctime : ℝ) 1 := le_max_right _ _
   have hc0 : (0 : ℝ) ≤ 1 / (2 * max (Ctime : ℝ) 1) := by positivity
   have hc1 : 1 / (2 * max (Ctime : ℝ) 1) ≤ 1 / 2 := by
     rw [div_le_div_iff₀ (by positivity) (by norm_num)]
-    linarith
+    linarith only [hm1]
   have hρ : 0 < localPropagationRadius C2' := localPropagationRadius_pos hC2
   obtain ⟨κ, hκdef⟩ : ∃ κ : ℝ, κ = min (min (1 / 50) (localPropagationRadius C2' / 2))
       (min 1 (1 / (2 * Real.sqrt 3 * (9 + 2 * Real.exp 4)))) := ⟨_, rfl⟩
@@ -281,7 +283,7 @@ theorem prevDeriv_threeCase_P6HS {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 
       have e1 := mul_le_mul_of_nonneg_left hRz0 Ctime.coe_nonneg
       have e2 : (Ctime : ℝ) * (1 / (2 * max (Ctime : ℝ) 1)) ≤ 1 / 2 := by
         rw [mul_one_div, div_le_div_iff₀ (by positivity) (by norm_num)]
-        linarith [le_max_left (Ctime : ℝ) 1]
+        linarith only [le_max_left (Ctime : ℝ) 1]
       change (Ctime : ℝ) * (H.event i₀).incoming.flow.scalar t z * (t - v') ≤ 1 / 2
       nlinarith only [e1, e2]
     have hgt := BackwardPointTrace.scalar_gt_of_time_local_derivative_control_P6SB2 hvtI A hQ
@@ -360,7 +362,7 @@ theorem prevDeriv_threeCase_P6HS {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 
   have hQb1 : (1 : ℝ) ≤ Qb := by rw [hQbdef]; exact le_max_right _ _
   have hQbpos : 0 < Qb := lt_of_lt_of_le one_pos hQb1
   have hQbM : Qb * R ≤ max (Λ * R) Rz := by
-    have hΛR : R ≤ Λ * R := le_mul_of_one_le_left hR0.le (by linarith)
+    have hΛR : R ≤ Λ * R := le_mul_of_one_le_left hR0.le (by linarith only [hΛ])
     have hle : Qb ≤ max (Λ * R) Rz / R := by
       rw [hQbdef]
       refine max_le (max_le ?_ ?_) ?_
@@ -386,7 +388,7 @@ theorem prevDeriv_threeCase_P6HS {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 
     have hT' : 2 * (Ctime : ℝ) * Qb * T = (Ctime : ℝ) / max (Ctime : ℝ) 1 := by
       rw [hTdef]
       field_simp
-    rw [hT', div_le_one (by linarith)]
+    rw [hT', div_le_one (by linarith only [hm1])]
     exact le_max_left _ _
   have hσlast : H.activeStage tI < Fin.last H.eventCount := by
     rw [hact_t]
@@ -433,7 +435,7 @@ theorem prevDeriv_threeCase_P6HS {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 
   rw [← hTeq] at hnum
   have hguard' : ((tI : ℝ) - vI) * max (Λ * R) (metricScalarAt
       (H.stageMetric (H.activeStage tI) tI) z'') ≤ 1 / (2 * max (Ctime : ℝ) 1) := hguard
-  have hstay := ObservedHistory.stay_cstar_of_firstExit_P6SP hC2 (by linarith : (1 : ℝ) ≤ Λ) H
+  have hstay := ObservedHistory.stay_cstar_of_firstExit_P6SP hC2 (by linarith only [hΛ] : (1 : ℝ) ≤ Λ) H
     haT hsmall hclock seedTrace (le_refl (0 : ℝ)) hpin htT hast y'' (L / 2) hR0 hgood' hav hvtI
     hσlast haL hRa hQbdef hTdef hguard' A hℓ hKℓ hℓr hKr hKC hℓρ hρL hT₀ records
     (fun e _ => hOld e) hcan hacc hDm hprot hzy hdtfin hnum vI le_rfl hvtI

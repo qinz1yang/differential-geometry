@@ -377,20 +377,24 @@ theorem false_of_selection_finalSlab_lateHI_prefix_full_exp_P6JK2 :
       False := by
   intro epsW ε hε hsmall hεW hεX hεN C hC hB'
   refine fun hC1 hC2 hCt => ?_
-  intro Ctime phi hphi K t htl htK G hG D θcap qcan T₀ p pF δb records recordsF yG a₀ hHI hcan hδF
-    hqcan hpar hscale hbirthA hθcap hpinch hslab hderG hnot hT₀ hRt hanchor0 Kh hKh σ y R hσ
+  intro Ctime phi hphi K t htl htK G hG
+  obtain rfl : G = fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
+      ((htl n).trans (htK n)) le_rfl := funext hG
+  intro D θcap qcan T₀ p pF δb records recordsF yG a₀ hHI hcan hδF
+    hqcan hpar hscale hbirthA hθcap hpinch hslab hderG hnot hT₀ hRt hanchor0 Kh hKh
+  subst hKh
+  intro σ y R hσ
     hyG hRn r₀ w hr₀ hw hseed κ hκ ρnc hradii hkappa Phi hPhi hpinchK C1s C2s Cs Cq Ctr qs qd hqs
-    hqd hwitC hderivKC hbcadC hR hRlim Hs hHs ts hts' ys hys epsG C1G C2G Cg CtG Tn aSeed haT hsT
+    hqd hwitC hderivKC hbcadC hR hRlim Hs hHs
+  -- E 层（`Hs n` = final 截断 history）的基点对象
+  subst hHs
+  intro ts hts'
+  obtain rfl := eq_of_heq hts'
+  intro ys hys epsG C1G C2G Cg CtG Tn aSeed haT hsT
     has pT seedTrace L hL hgood hdistC TnE aE haTE hsTE hasE pTE seedE haa hseedC
     rX hC2G hrX hsmall hclock a₀X ha₀X hpinX hRa qX
     T₀X hT₀X recordsX hOldX hcanX hDmX haccX hmX hsepX hfinX
     hsel
-  subst hKh
-  obtain rfl : G = fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
-      ((htl n).trans (htK n)) le_rfl := funext hG
-  -- E 层（`Hs n` = final 截断 history）的基点对象
-  subst hHs
-  obtain rfl := eq_of_heq hts'
   let Hs : ℕ → ObservedHistory.{u} := fun n =>
     (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt ((K n).prefixAt_time_last _)
       (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl ((htl n).trans (htK n))

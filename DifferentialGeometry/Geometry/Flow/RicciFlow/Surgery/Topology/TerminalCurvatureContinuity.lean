@@ -39,17 +39,15 @@ theorem TerminalLimitMetric.tendsto_riemannNorm
     (L : G.TerminalLimitMetric) (x : G.terminalRegularOpen) :
     Tendsto (fun t => G.riemannNorm t x.val) (𝓝[<] s)
       (𝓝 (Real.sqrt (normSq0S L.metric x 4 (metricRm04At L.metric x)))) := by
-  let W : TopologicalSpace.Opens G.terminalRegularOpen := ⊤
-  let xW : W := ⟨x, mem_univ x⟩
-  have hc := (L.closedSolution_isSolutionOn W le_rfl G.lt).continuousOn_riemannNorm_time xW
-  have hci := hc s (show s ∈ (RealTimeInterval.closed a s G.lt.le).carrier from ⟨G.lt.le, le_rfl⟩)
+  have hc : ContinuousOn (fun t => Real.sqrt (normSq0S (L.extendedMetric t) x 4
+      (metricRm04At (L.extendedMetric t) x))) (Icc a s) :=
+    ((L.closedSolution_isSolutionOn ⊤ le_rfl G.lt).continuousOn_riemannNorm_time
+      (⟨x, mem_univ x⟩ : (⊤ : TopologicalSpace.Opens G.terminalRegularOpen))).congr
+        (fun t _ => (L.closedSolution_riemannNorm G.lt.le t x).symm)
+  have hci := hc s ⟨G.lt.le, le_rfl⟩
   have hlim := hci.mono_left (nhdsWithin_mono s Ioo_subset_Icc_self)
   rw [nhdsWithin_Ioo_eq_nhdsLT G.lt] at hlim
-  change Tendsto (fun t => Real.sqrt (normSq0S ((L.closedSolution ⊤ G.lt.le).base.metric t)
-      xW 4 ((L.closedSolution ⊤ G.lt.le).base.rm04 t xW))) (𝓝[<] s)
-      (𝓝 (Real.sqrt (normSq0S ((L.closedSolution ⊤ G.lt.le).base.metric s)
-        xW 4 ((L.closedSolution ⊤ G.lt.le).base.rm04 s xW)))) at hlim
-  simp only [xW, W, L.closedSolution_riemannNorm, L.extendedMetric_terminal] at hlim
+  simp only [L.extendedMetric_terminal] at hlim
   apply hlim.congr'
   filter_upwards [self_mem_nhdsWithin] with t ht
   exact L.extendedMetric_riemannNorm_before ht x

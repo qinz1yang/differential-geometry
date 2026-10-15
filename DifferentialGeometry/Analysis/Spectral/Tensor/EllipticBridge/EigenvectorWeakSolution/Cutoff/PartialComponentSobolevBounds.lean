@@ -887,7 +887,7 @@ theorem eigenvector_cutoffPartialLpLimit_perK_from_uniform_β
             Finset.sum_le_sum (fun Q _hQ => h_each_compact_le β Q))
       _ = (CT : ℝ≥0∞) * RHS_each := by
           simp only [Finset.sum_const, hCT_def, nsmul_eq_mul, Nat.cast_mul]
-          ring
+          exact (mul_assoc _ _ _).symm
   have h_cutoff_le_final : iteratedWeakSobolevNorm (d := d) (K' + 1) 2
       (fun y => ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s
           (tensorResolventEigenbasisVec (I := I) (M := M)
@@ -938,82 +938,11 @@ theorem eigenvector_cutoffPartialLpLimit_perK_from_uniform_β
           ‖tensorResolventEigenbasisVec (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M)
               g r s) i‖ := by
-    rw [h_packCT]
-    have hμ_nn : (0 : ℝ) ≤ i.fst.val := hμ_pos.le
-    have hCN_pow_nn : (0 : ℝ) ≤ CN * (i.fst.val)⁻¹ ^ eN := by
-      have hinv_nn : (0 : ℝ) ≤ (i.fst.val)⁻¹ := le_of_lt (inv_pos.mpr hμ_pos)
-      exact mul_nonneg hCN_nn (pow_nonneg hinv_nn _)
-    have hμCu_nn : (0 : ℝ) ≤ i.fst.val * Cu (K' + 1) :=
-      mul_nonneg hμ_nn hCu_nn_K1
-    have hμCuCT_nn : (0 : ℝ) ≤ i.fst.val * Cu (K' + 1) * (CT : ℝ) :=
-      mul_nonneg hμCu_nn hCT_real_nn
-    have hμCu_real_eq :
-        ENNReal.ofReal i.fst.val * ENNReal.ofReal (Cu (K' + 1)) =
-          ENNReal.ofReal (i.fst.val * Cu (K' + 1)) :=
-      (ENNReal.ofReal_mul hμ_nn).symm
-    have hCT_real_eq :
-        ENNReal.ofReal (i.fst.val * Cu (K' + 1)) * ENNReal.ofReal (CT : ℝ) =
-          ENNReal.ofReal (i.fst.val * Cu (K' + 1) * (CT : ℝ)) :=
-      (ENNReal.ofReal_mul hμCu_nn).symm
-    have hCN_pow_eq :
-        ENNReal.ofReal (i.fst.val * Cu (K' + 1) * (CT : ℝ)) *
-            ENNReal.ofReal (CN * (i.fst.val)⁻¹ ^ eN) =
-          ENNReal.ofReal (i.fst.val * Cu (K' + 1) * (CT : ℝ) *
-            (CN * (i.fst.val)⁻¹ ^ eN)) :=
-      (ENNReal.ofReal_mul hμCuCT_nn).symm
-    calc
-      ENNReal.ofReal i.fst.val *
-          (ENNReal.ofReal (Cu (K' + 1)) *
-            (ENNReal.ofReal (CT : ℝ) *
-              (ENNReal.ofReal (CN * (i.fst.val)⁻¹ ^ eN) *
-                ENNReal.ofReal
-                  ‖tensorResolventEigenbasisVec (I := I) (M := M)
-                    (tensorResolventL2_isCompactOperator (I := I) (M := M)
-                      g r s) i‖)))
-          = (ENNReal.ofReal i.fst.val * ENNReal.ofReal (Cu (K' + 1))) *
-              (ENNReal.ofReal (CT : ℝ) *
-                (ENNReal.ofReal (CN * (i.fst.val)⁻¹ ^ eN) *
-                  ENNReal.ofReal
-                    ‖tensorResolventEigenbasisVec (I := I) (M := M)
-                      (tensorResolventL2_isCompactOperator (I := I) (M := M)
-                        g r s) i‖)) := by
-            ring
-      _ = ENNReal.ofReal (i.fst.val * Cu (K' + 1)) *
-            (ENNReal.ofReal (CT : ℝ) *
-              (ENNReal.ofReal (CN * (i.fst.val)⁻¹ ^ eN) *
-                ENNReal.ofReal
-                  ‖tensorResolventEigenbasisVec (I := I) (M := M)
-                    (tensorResolventL2_isCompactOperator (I := I) (M := M)
-                      g r s) i‖)) := by
-            rw [hμCu_real_eq]
-      _ = (ENNReal.ofReal (i.fst.val * Cu (K' + 1)) * ENNReal.ofReal (CT : ℝ)) *
-            (ENNReal.ofReal (CN * (i.fst.val)⁻¹ ^ eN) *
-              ENNReal.ofReal
-                ‖tensorResolventEigenbasisVec (I := I) (M := M)
-                  (tensorResolventL2_isCompactOperator (I := I) (M := M)
-                    g r s) i‖) := by
-            ring
-      _ = ENNReal.ofReal (i.fst.val * Cu (K' + 1) * (CT : ℝ)) *
-            (ENNReal.ofReal (CN * (i.fst.val)⁻¹ ^ eN) *
-              ENNReal.ofReal
-                ‖tensorResolventEigenbasisVec (I := I) (M := M)
-                  (tensorResolventL2_isCompactOperator (I := I) (M := M)
-                    g r s) i‖) := by
-            rw [hCT_real_eq]
-      _ = (ENNReal.ofReal (i.fst.val * Cu (K' + 1) * (CT : ℝ)) *
-              ENNReal.ofReal (CN * (i.fst.val)⁻¹ ^ eN)) *
-            ENNReal.ofReal
-              ‖tensorResolventEigenbasisVec (I := I) (M := M)
-                (tensorResolventL2_isCompactOperator (I := I) (M := M)
-                  g r s) i‖ := by
-            ring
-      _ = ENNReal.ofReal (i.fst.val * Cu (K' + 1) * (CT : ℝ) *
-            (CN * (i.fst.val)⁻¹ ^ eN)) *
-            ENNReal.ofReal
-              ‖tensorResolventEigenbasisVec (I := I) (M := M)
-                (tensorResolventL2_isCompactOperator (I := I) (M := M)
-                  g r s) i‖ := by
-            rw [hCN_pow_eq]
+    rw [h_packCT, ← mul_assoc, ← mul_assoc, ← mul_assoc,
+      ← ENNReal.ofReal_mul hμ_pos.le,
+      ← ENNReal.ofReal_mul (mul_nonneg hμ_pos.le hCu_nn_K1),
+      ← ENNReal.ofReal_mul
+        (mul_nonneg (mul_nonneg hμ_pos.le hCu_nn_K1) hCT_real_nn)]
   have h_scalar_le :
       i.fst.val * Cu (K' + 1) * (CT : ℝ) * (CN * (i.fst.val)⁻¹ ^ eN) ≤
         CN' K' * (i.fst.val)⁻¹ ^ eN := by
@@ -1021,7 +950,7 @@ theorem eigenvector_cutoffPartialLpLimit_perK_from_uniform_β
     have h_reorder :
         i.fst.val * Cu (K' + 1) * (CT : ℝ) * (CN * (i.fst.val)⁻¹ ^ eN) =
           (Cu (K' + 1) * (CT : ℝ) * CN) * (i.fst.val * (i.fst.val)⁻¹ ^ eN) := by
-      ring
+      ac_rfl
     rw [h_reorder]
     have hCC_nn : 0 ≤ Cu (K' + 1) * (CT : ℝ) * CN := by
       have h1 : 0 ≤ Cu (K' + 1) * (CT : ℝ) := mul_nonneg hCu_nn_K1 hCT_real_nn

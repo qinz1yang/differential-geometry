@@ -98,11 +98,12 @@ of nonnegative sectional curvature has one of the four smooth types. -/
 theorem isCompactNonnegativeType_of_sectional_nonneg (P : ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric (𝓡 3) P.Carrier) (hsec : Riemannian.SectionalBoundedBelow g 0) :
     IsCompactNonnegativeType P := by
-  obtain ⟨G, hG | hG | hG⟩ :=
-    GC.Geometry.exists_geometricStructure_of_boundaryless_unconditional g hsec
-  · exact isCompactNonnegativeType_of_spherical P G hG
-  · exact isCompactNonnegativeType_of_sphericalProduct P G hG
-  · exact isCompactNonnegativeType_of_euclidean P G hG
+  exact (GC.Geometry.exists_geometricStructure_of_boundaryless_unconditional g hsec).elim
+    (fun G hG => hG.elim
+      (isCompactNonnegativeType_of_spherical P G)
+      (fun hG => hG.elim
+        (isCompactNonnegativeType_of_sphericalProduct P G)
+        (isCompactNonnegativeType_of_euclidean P G)))
 
 private instance finrankThreeNeZero : NeZero (Module.finrank ℝ E3) := ⟨by simp⟩
 

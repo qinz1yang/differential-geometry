@@ -117,7 +117,7 @@ theorem circle_final_loc_BBP (j : S.CircleIdx_BAUGD) {p : W.Carrier}
       ‖S.circleEta_BIF j.1 q‖ < 401 / 100 := by
   have hE : C.toChain.stageMap 0 p = C.toChain.E p :=
     stageProj_zero_BBP S (C.toChain.E p)
-  rw [hE] at hp
+  have hp := hE ▸ hp
   have hζ : 0 < S.markerCutoffW_BAUGD (Sum.inl j) p := C.final_marker_pos_BBP (Sum.inl j) hp.1
   have herr := C.final_err_le_BBP (Sum.inl j) hζ
   obtain ⟨q, rfl⟩ := S.interior_of_markerCutoffW_pos_BAUGD (Sum.inl j) hζ

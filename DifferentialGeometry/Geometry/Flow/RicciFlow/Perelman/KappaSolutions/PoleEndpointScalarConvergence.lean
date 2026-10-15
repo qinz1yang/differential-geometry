@@ -63,7 +63,7 @@ theorem HalfLineMetricConvergenceData.tendstoUniformlyOn_poleEndpoint_scalar
   filter_upwards [hconv epsilon hepsilon] with k hk
   rintro ⟨t, x⟩ ⟨ht, hx⟩
   have hs : (1 - t, x) ∈ Icc (-(n : ℝ)) 0 ×ˢ K := by
-    exact ⟨⟨by linarith [ht.2], by linarith [ht.1]⟩, hx⟩
+    exact ⟨⟨by linarith only [ht.2, hn], by linarith only [ht.1, ha]⟩, hx⟩
   have hscalar : ((Y).term (phi (co.φ k))).S.scalar (1 - t)
         (Phi.map (co.φ k) x) =
       ((U).term (phi (co.φ k))).S.scalar (-t) (Phi.map (co.φ k) x) := by

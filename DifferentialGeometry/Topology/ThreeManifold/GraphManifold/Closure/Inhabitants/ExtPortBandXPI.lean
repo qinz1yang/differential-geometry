@@ -522,6 +522,46 @@ theorem bandCoord_eq_iff_XPI {p : BandPiece_XPI B} {b : Bool} :
   · simp only [↓reduceIte, bandEndRadius_XPI]
     rw [div_eq_one_iff_eq B.sub_ne, sub_left_inj]
 
+private theorem bandEnd_coord_const_XPI {X : Type} [TopologicalSpace X]
+    (f : X → ℝ) (hf : Continuous f) {s : Set X} (hs : IsPreconnected s)
+    (hvalues : ∀ x ∈ s, f x = 0 ∨ f x = 1) {x y : X} (hx : x ∈ s) (hy : y ∈ s) :
+    f x = f y := by
+  have hzero : (0 : ℝ) < 1 / 2 := by norm_num
+  have hone : (1 / 2 : ℝ) < 1 := by norm_num
+  have hcover : s ⊆ {z | f z < 1 / 2} ∪ {z | 1 / 2 < f z} := by
+    intro z hz
+    rcases hvalues z hz with h | h
+    · left
+      change f z < 1 / 2
+      rw [h]
+      exact hzero
+    · right
+      change 1 / 2 < f z
+      rw [h]
+      exact hone
+  have hdis : Disjoint {z : X | f z < 1 / 2} {z | 1 / 2 < f z} := by
+    apply Set.disjoint_left.mpr
+    intro z hz hw
+    exact lt_asymm (show f z < 1 / 2 from hz) (show 1 / 2 < f z from hw)
+  rcases hs.subset_or_subset (isOpen_lt hf continuous_const)
+    (isOpen_lt continuous_const hf) hdis hcover with hl | hr
+  · have hconstant : ∀ z ∈ s, f z = 0 := by
+      intro z hz
+      rcases hvalues z hz with h | h
+      · exact h
+      · have hzlt : f z < 1 / 2 := hl hz
+        rw [h] at hzlt
+        exact False.elim (lt_asymm hone hzlt)
+    exact (hconstant x hx).trans (hconstant y hy).symm
+  · have hconstant : ∀ z ∈ s, f z = 1 := by
+      intro z hz
+      rcases hvalues z hz with h | h
+      · have hzlt : 1 / 2 < f z := hr hz
+        rw [h] at hzlt
+        exact False.elim (lt_asymm hzero hzlt)
+      · exact h
+    exact (hconstant x hx).trans (hconstant y hy).symm
+
 theorem bandEnd_component_XPI (b : Bool) :
     connectedComponentIn ((𝓡∂ 3).boundary (BandPiece_XPI B)) (bandEndPoint_XPI B b) =
       range (bandEnd_XPI B b) := by
@@ -530,50 +570,13 @@ theorem bandEnd_component_XPI (b : Bool) :
     bandEnd_in_boundary_XPI B b (mem_range_self (1, 1))
   have hmem : bandEndPoint_XPI B b ∈ C := mem_connectedComponentIn hpoint
   have hsub : C ⊆ (𝓡∂ 3).boundary (BandPiece_XPI B) := connectedComponentIn_subset _ _
-  have hcover : C ⊆ {p | bandCoord_XPI B p < 1 / 2} ∪ {p | 1 / 2 < bandCoord_XPI B p} := by
-    intro p hp
-    rcases bandCoord_of_boundary_XPI B (hsub hp) with h | h
-    · exact Or.inl (by change bandCoord_XPI B p < 1 / 2; rw [h]; norm_num)
-    · exact Or.inr (by change 1 / 2 < bandCoord_XPI B p; rw [h]; norm_num)
-  have hdis : Disjoint {p : BandPiece_XPI B | bandCoord_XPI B p < 1 / 2}
-      {p | 1 / 2 < bandCoord_XPI B p} := by
-    refine Set.disjoint_left.mpr fun p hp hq => ?_
-    change bandCoord_XPI B p < 1 / 2 at hp
-    change 1 / 2 < bandCoord_XPI B p at hq
-    linarith
-  have hcases := (isPreconnected_connectedComponentIn : IsPreconnected C).subset_or_subset
-    (isOpen_lt (continuous_bandCoord_XPI B) continuous_const)
-    (isOpen_lt continuous_const (continuous_bandCoord_XPI B)) hdis hcover
-  have hpt := bandCoord_bandEnd_XPI B b (1, 1)
   apply Set.Subset.antisymm
   · intro p hp
     rw [bandEnd_range_XPI]
     apply (bandCoord_eq_iff_XPI (B := B) (b := b)).mp
-    rcases bandCoord_of_boundary_XPI B (hsub hp) with h | h
-    · cases b
-      · exact h
-      · exfalso
-        rcases hcases with hl | hr
-        · have h1 := hl hmem
-          change bandCoord_XPI B (bandEnd_XPI B true (1, 1)) < 1 / 2 at h1
-          rw [hpt] at h1
-          norm_num at h1
-        · have h2 := hr hp
-          change 1 / 2 < bandCoord_XPI B p at h2
-          rw [h] at h2
-          norm_num at h2
-    · cases b
-      · exfalso
-        rcases hcases with hl | hr
-        · have h1 := hl hp
-          change bandCoord_XPI B p < 1 / 2 at h1
-          rw [h] at h1
-          norm_num at h1
-        · have h2 := hr hmem
-          change 1 / 2 < bandCoord_XPI B (bandEnd_XPI B false (1, 1)) at h2
-          rw [hpt] at h2
-          norm_num at h2
-      · exact h
+    exact (bandEnd_coord_const_XPI (bandCoord_XPI B) (continuous_bandCoord_XPI B)
+      isPreconnected_connectedComponentIn (fun q hq => bandCoord_of_boundary_XPI B (hsub hq))
+      hp hmem).trans (bandCoord_bandEnd_XPI B b (1, 1))
   · exact (isPreconnected_range (bandEnd_continuous_XPI B b)).subset_connectedComponentIn
       (mem_range_self (1, 1)) (bandEnd_in_boundary_XPI B b)
 

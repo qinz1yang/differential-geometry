@@ -149,7 +149,7 @@ theorem exists_boundaryEarlyOverXBA_staged_BSTD2 (Θ : BoundaryProducerThreshold
   have esc : E.toBdryParamsScale_BSTD1 =
       C14PreScale.toBdryParamsScale_BSTD2 P.toC14PreScale :=
     congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.toBdryParamsScale_BSTD1) hEP
-  have hΔ : 0 < P.Δ := by linarith [P.Δ_gt6]
+  have hΔ : 0 < P.Δ := by linarith only [P.Δ_gt6]
   -- the requests met by `P`, unfolded
   have hγ : P.γ ≤ θ ^ 2 / 10000000 := hM.γ_le
   have hβ₂ : P.β₂ ≤ min (Θ.σC / 3) (θ ^ 2 / 10000000) := hM.β₂_le
@@ -172,15 +172,15 @@ theorem exists_boundaryEarlyOverXBA_staged_BSTD2 (Θ : BoundaryProducerThreshold
     rwa [le_div_iff₀ (by positivity)] at h
   refine ⟨{ E with
       γ_le_θ := by rw [eγ]; exact hγ
-      three_β₂_le_σC := by rw [eβ₂]; linarith [hβ₂.trans (min_le_left _ _)]
+      three_β₂_le_σC := by rw [eβ₂]; linarith only [hβ₂.trans (min_le_left _ _)]
       β₂_le_θ := by rw [eβ₂]; exact hβ₂.trans (min_le_right _ _)
       μΔ_le_θ := by
         rw [eμ, eΔ]
         have h := mul_le_mul_of_nonneg_right hμ hΔ.le
         have e : θ / (4 * P.Δ) * P.Δ = θ / 4 := by field_simp
-        linarith
+        rwa [e] at h
       σc_le_θ := by rw [eσc]; exact hσc
-      three_b_le_σE := by rw [esc, eb]; linarith [hb.trans (min_le_left _ _)]
+      three_b_le_σE := by rw [esc, eb]; linarith only [hb.trans (min_le_left _ _)]
       b_mul_le := by
         rw [eb, eΔ]
         have h := hb.trans ((min_le_right _ _).trans (min_le_left _ _))
@@ -189,12 +189,12 @@ theorem exists_boundaryEarlyOverXBA_staged_BSTD2 (Θ : BoundaryProducerThreshold
       vs_le_θ := by rw [evs]; exact hvs
       σs_le_θ := by rw [eσs]; exact hσs
       three_ν_le := by rw [eβ, P.β_three]; exact hν
-      two_β₁_le_ηC := by rw [eβ]; linarith [hβ₁.trans (min_le_left _ _)]
+      two_β₁_le_ηC := by rw [eβ]; linarith only [hβ₁.trans (min_le_left _ _)]
       two_β₁_le_ηE := by
-        rw [esc, eβ]; linarith [hβ₁.trans ((min_le_right _ _).trans (min_le_left _ _))]
+        rw [esc, eβ]; linarith only [hβ₁.trans ((min_le_right _ _).trans (min_le_left _ _))]
       two_β₁_le_ηS := by
         rw [esc, eβ]
-        linarith [hβ₁.trans ((min_le_right _ _).trans ((min_le_right _ _).trans
+        linarith only [hβ₁.trans ((min_le_right _ _).trans ((min_le_right _ _).trans
           (min_le_left _ _)))]
       Δβ₁_lt := by
         rw [eΔ, eβ]
@@ -202,13 +202,14 @@ theorem exists_boundaryEarlyOverXBA_staged_BSTD2 (Θ : BoundaryProducerThreshold
         have e6 : P.β 1 * (2 * (1950002 * P.Δ + 1)) =
             1000000 * P.Δ * P.β 1 + P.β 1 * (2900004 * P.Δ + 2) := by ring
         have h6' : 0 < P.β 1 * (2900004 * P.Δ + 2) := by positivity
-        have h6 : 1000000 * P.Δ * P.β 1 < P.β 1 * (2 * (1950002 * P.Δ + 1)) := by linarith
+        have h6 : 1000000 * P.Δ * P.β 1 < P.β 1 * (2 * (1950002 * P.Δ + 1)) := by
+          linarith only [e6, h6']
         have h7 : 1000000 * P.Δ * P.β 1 ^ 3 ≤ 1000000 * P.Δ * P.β 1 :=
           mul_le_mul_of_nonneg_left h3 (by positivity)
-        linarith
+        linarith only [h7, h6, hβ₁m]
       three_β₁_le_σS := by
         rw [esc, eβ]
-        linarith [hβ₁.trans ((min_le_right _ _).trans ((min_le_right _ _).trans
+        linarith only [hβ₁.trans ((min_le_right _ _).trans ((min_le_right _ _).trans
           ((min_le_right _ _).trans (min_le_left _ _))))]
       β₁_mul_le := by rw [eβ, eΔ]; exact hβ₁m
       β₁_le_θ := by

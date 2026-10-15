@@ -150,7 +150,9 @@ theorem bcg03_row_of_A4_BGR
       -- all sources, hence all compact fibre traces, lie in `{D > 5} ⊆ int M`
       (∀ st : Fin 3, Bs.source st ⊆ {p | ENNReal.ofReal 5 < distanceToBoundary W g p}) )  := by
   obtain ⟨C, hact⟩ := h
-  exact ⟨C, hact, (hA4 C).choose, (hA4 C).choose_spec, C.bcg03_row_BGR (hA4 C).choose_spec⟩
+  let Bs := (hA4 C).choose
+  have hBs : BoundaryWholeFiberSpecV2b C.toChain Bs := (hA4 C).choose_spec
+  exact ⟨C, hact, Bs, hBs, C.bcg03_row_BGR hBs⟩
 
 end BoundaryGaf02ChainE
 

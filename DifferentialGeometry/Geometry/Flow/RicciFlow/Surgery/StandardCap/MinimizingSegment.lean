@@ -355,12 +355,13 @@ theorem exists_uniform_scalar_normalized_left_arm_bound_of_endpoint_scalar_gt :
   obtain ⟨Cend, hCend, hleft⟩ := exists_minimizing_segment_left_arm_bound_of_endpoint_scalar_gt D r hRD
   refine ⟨Cend, hCend, ?_⟩
   intro eps heps hsmall hr hfit hdepth N hN g hconv P _ _ _ _ h q hq Φ hΦ hinj hmetric
-  have hD : transitionEnd < D + 1 := by linarith [inv_pos.mpr heps]
+  have hD : transitionEnd < D + 1 := by
+    linarith only [hr, hfit, inv_pos.mpr heps]
   have htwo : 2 ≤ N := by
     have hi : (2 : ℝ) ≤ eps⁻¹ := by
       rw [inv_eq_one_div]
       apply (le_div_iff₀ heps).mpr
-      linarith
+      linarith only [hsmall]
     exact_mod_cast (hi.trans (Nat.le_ceil eps⁻¹)).trans (Nat.cast_le.mpr hN)
   have hcompact : IsCompact {x : standardCapWindow D | ‖x.val‖ ≤ r + eps⁻¹} := by
     have hc : IsCompact {x : ThreeSpace | ‖x‖ ≤ r + eps⁻¹} := by
@@ -369,7 +370,7 @@ theorem exists_uniform_scalar_normalized_left_arm_bound_of_endpoint_scalar_gt :
     exact _root_.Topology.IsInducing.subtypeVal.isCompact_preimage' hc (by
       intro x hx
       change ‖x‖ ≤ r + eps⁻¹ at hx
-      exact ⟨⟨x, by change ‖x‖ < D + 1; linarith⟩, rfl⟩)
+      exact ⟨⟨x, by change ‖x‖ < D + 1; linarith only [hx, hfit]⟩, rfl⟩)
   have hconvCore : MetricCPConvergenceOn
       {x : standardCapWindow D | ‖x.val‖ ≤ transitionEnd} N g
       (metric.restrictOpen (standardCapWindow D)) (metric.restrictOpen (standardCapWindow D)) := by
@@ -382,7 +383,7 @@ theorem exists_uniform_scalar_normalized_left_arm_bound_of_endpoint_scalar_gt :
     change ‖x.val‖ ≤ transitionEnd at hx
     exact (derivNorm_le_sup hcompact hj _ _ _ (by
       change ‖x.val‖ ≤ r + eps⁻¹
-      linarith [inv_pos.mpr heps])).trans (hn0 n hn).le
+      linarith only [hx, hr, inv_pos.mpr heps])).trans (hn0 n hn).le
   have harmevent := hleft eps heps hsmall hr hfit hdepth N hN g hconv P
     (fun n => scaleMetric (q n) (hq n) (h n)) Φ hΦ hinj hmetric
   filter_upwards [hcore D hD N htwo g hconvCore, harmevent] with n hscalar harm

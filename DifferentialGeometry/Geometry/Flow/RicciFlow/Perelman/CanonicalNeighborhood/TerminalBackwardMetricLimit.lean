@@ -66,66 +66,72 @@ theorem exists_backward_metric_limit_of_terminal_scalar_bound
   obtain ⟨delta, hd, hlocalA⟩ := hlocal eps heps hle sigma hsigma Phi hPhi A
   refine ⟨delta, hd, ?_⟩
   intro X P hcanonical hconn hscalar
-  let _ : ConnectedSpace P.limit.M := hconn
+  let L := P.limit
+  let _ : ConnectedSpace L.M := hconn
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  let _ : EMetricSpace P.limit.M := P.limit.emetricSpace
-  let U : ℕ → TopologicalSpace.Opens P.limit.M := fun n =>
-    ⟨riemannianBallOf (I := I3) P.limit.metric P.limit.basepoint ((n : ℝ) + 1), by
-      change IsOpen {x : P.limit.M | edist P.limit.basepoint x < ENNReal.ofReal ((n : ℝ) + 1)}
+  let _ : EMetricSpace L.M := L.emetricSpace
+  let g₀ := L.metric
+  let x₀ := L.basepoint
+  let U : ℕ → TopologicalSpace.Opens L.M := fun n =>
+    ⟨riemannianBallOf (I := I3) g₀ x₀ ((n : ℝ) + 1), by
+      change IsOpen {x : L.M | edist x₀ x < ENNReal.ofReal ((n : ℝ) + 1)}
       exact isOpen_lt (continuous_const.edist continuous_id) continuous_const⟩
-  have hbounded (n : ℕ) : (U n : Set P.limit.M) ⊆
-      riemannianClosedBallOf (I := I3) P.limit.metric P.limit.basepoint ((n : ℝ) + 1) :=
-    fun x hx => (show riemannianEDistOf (I := I3) P.limit.metric
-      P.limit.basepoint x < ENNReal.ofReal ((n : ℝ) + 1) from hx).le
-  have hbase (n : ℕ) : P.limit.basepoint ∈ U n := by
-    change riemannianEDistOf (I := I3) P.limit.metric P.limit.basepoint P.limit.basepoint < _
+  have hbounded (n : ℕ) : (U n : Set L.M) ⊆
+      riemannianClosedBallOf (I := I3) g₀ x₀ ((n : ℝ) + 1) :=
+    fun x hx => (show riemannianEDistOf (I := I3) g₀
+      x₀ x < ENNReal.ofReal ((n : ℝ) + 1) from hx).le
+  have hbase (n : ℕ) : x₀ ∈ U n := by
+    change riemannianEDistOf (I := I3) g₀ x₀ x₀ < _
     rw [riemannianEDistOf_self]
-    exact ENNReal.ofReal_pos.mpr (by positivity)
-  have hmono : Monotone (fun n => (U n : Set P.limit.M)) := by
+    exact ENNReal.ofReal_pos.mpr
+      (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one)
+  have hmono : Monotone (fun n => (U n : Set L.M)) := by
     intro n m hnm
-    exact riemannianBallOf_mono _ _ (by exact_mod_cast Nat.add_le_add_right hnm 1)
-  have hcover : (⋃ n, (U n : Set P.limit.M)) = univ := by
+    exact riemannianBallOf_mono _ _
+      (add_le_add (Nat.cast_le.mpr hnm : (n : ℝ) ≤ (m : ℝ)) (le_rfl : (1 : ℝ) ≤ 1))
+  have hcover : (⋃ n, (U n : Set L.M)) = univ := by
     apply eq_univ_of_forall
     intro x
     obtain ⟨n, hn⟩ := exists_nat_gt (riemannianEDistOf (I := I3)
-      P.limit.metric P.limit.basepoint x).toReal
+      g₀ x₀ x).toReal
     refine mem_iUnion.mpr ⟨n, ?_⟩
     exact (ENNReal.lt_ofReal_iff_toReal_lt
-      (riemannianEDistOf_ne_top P.limit.metric _ _)).mpr (by linarith)
-  have hexhausts : ExhaustsByOpen (fun n => (U n : Set P.limit.M)) := by
+      (riemannianEDistOf_ne_top g₀ _ _)).mpr (lt_trans hn (lt_add_one (n : ℝ)))
+  have hexhausts : ExhaustsByOpen (fun n => (U n : Set L.M)) := by
     refine ⟨fun n => (U n).isOpen, fun n => hmono (Nat.le_succ n), ?_⟩
     intro K hK
-    obtain ⟨n, hn⟩ := hK.elim_directed_cover (fun n => (U n : Set P.limit.M))
+    obtain ⟨n, hn⟩ := hK.elim_directed_cover (fun n => (U n : Set L.M))
       (fun n => (U n).isOpen) (by rw [hcover]; exact subset_univ K)
       (fun n m => ⟨max n m, hmono (le_max_left n m), hmono (le_max_right n m)⟩)
     exact ⟨n, fun m hnm => hn.trans (hmono hnm)⟩
-  have hcomplete : RiemannianMetricComplete (I := I3) P.limit.metric :=
-    ⟨MetricComplete.complete (I := I3) P.limit P.limit_complete⟩
-  have hcompact (n : ℕ) : IsCompact (closure (U n : Set P.limit.M)) := by
-    have hK := hcomplete.closedEBall_isCompact P.limit.basepoint ((n : ℝ) + 1)
+  have hcomplete : RiemannianMetricComplete (I := I3) g₀ :=
+    ⟨MetricComplete.complete (I := I3) L P.limit_complete⟩
+  have hcompact (n : ℕ) : IsCompact (closure (U n : Set L.M)) := by
+    have hK := hcomplete.closedEBall_isCompact x₀ ((n : ℝ) + 1)
     exact hK.of_isClosed_subset isClosed_closure
       (closure_minimal (hbounded n) hK.isClosed)
   obtain ⟨N, S, hS, hsource, hmetric, rho, hrho, g, hg0, hgsol, hconv, hoverlap⟩ :=
     hlocalA X P hcanonical hscalar U hbase hbounded
-  have hUcover : ∀ y : P.limit.M, ∃ n, y ∈ U n := by
+  have hUcover : ∀ y : L.M, ∃ n, y ∈ U n := by
     intro y
-    have hy : y ∈ (⋃ n, (U n : Set P.limit.M)) := by rw [hcover]; trivial
+    have hy : y ∈ (⋃ n, (U n : Set L.M)) := by rw [hcover]; trivial
     exact mem_iUnion.mp hy
   obtain ⟨G, hGsol, hG⟩ := exists_solution_of_compatible_open_cover U hUcover g hgsol
     (fun n m t ht => hoverlap n m (U n ⊓ U m) inf_le_left inf_le_right t ht)
-  have hG0 : G 0 = P.limit.metric := by
+  have hG0 : G 0 = g₀ := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
     obtain ⟨n, hyn⟩ := hUcover y
-    have heq := (hG n 0 ⟨by linarith, le_rfl⟩).trans (hg0 n)
+    have heq := (hG n 0
+      ⟨div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hd.le) zero_le_two, le_rfl⟩).trans (hg0 n)
     exact congrArg (fun k : SmoothRiemannianMetric I3 (U n) => k.inner ⟨y, hyn⟩ v w) heq
-  have hsectional : ∀ t ∈ Icc (-delta / 2) 0, ∀ y : P.limit.M,
+  have hsectional : ∀ t ∈ Icc (-delta / 2) 0, ∀ y : L.M,
       ∀ v w : TangentSpace I3 y, 0 ≤ metricRm04StandardAt (G t) y v w w v := by
     intro t ht y v w
     obtain ⟨n, hyn⟩ := hUcover y
     have hn := secLower_zero_of_normalized_pullback_metric_convergence X hPhi P
       (U n) (hbase n) (N n) rho hrho t ht.2
-      (fun i => (S n i).base.metric t) (g n t) (P.limit.metric.restrictOpen (U n))
+      (fun i => (S n i).base.metric t) (g n t) (g₀.restrictOpen (U n))
       (hsource n) (fun i => hmetric n i t) (by
         intro K hK p epsilon hepsilon
         obtain ⟨j, hj⟩ := hconv n K hK p epsilon hepsilon
@@ -134,7 +140,7 @@ theorem exists_backward_metric_limit_of_terminal_scalar_bound
         0 ≤ metricRm04StandardAt (g n t) x v w w v := by
       have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := I3) v w w v := by
         funext i
-        fin_cases i <;> simp [vec4]
+        fin_cases i <;> rfl
       simpa only [zero_mul, metricRm04StandardAt_apply, hvec] using hn x (mem_univ _) v w
     have hh' := hn' ⟨y, hyn⟩ v w
     rw [← hG n t ht, metricRm04StandardAt_restrictOpen (I := I3) (G t) (U n)
@@ -146,12 +152,13 @@ theorem exists_backward_metric_limit_of_terminal_scalar_bound
   · intro t ht y _hy v w
     have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := I3) v w w v := by
       funext i
-      fin_cases i <;> simp [vec4]
+      fin_cases i <;> rfl
     simpa only [zero_mul, metricRm04StandardAt_apply, hvec] using hsectional t ht y v w
   · intro t ht
     apply complete_at_earlier_time_of_ricci_nonnegative
-      ({ base.metric := G } : SolutionOn (I := I3) (M := P.limit.M)
-        (RealTimeInterval.closed (-delta / 2) 0 (by linarith))) hGsol
+      ({ base.metric := G } : SolutionOn (I := I3) (M := L.M)
+        (RealTimeInterval.closed (-delta / 2) 0
+          (div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hd.le) zero_le_two))) hGsol
       (a := -delta / 2) (b := 0) (fun _ h => h) (fun _ h => h)
     · intro r hr y v
       change 0 ≤ metricRicciAt (G r) y (vec2 v v)

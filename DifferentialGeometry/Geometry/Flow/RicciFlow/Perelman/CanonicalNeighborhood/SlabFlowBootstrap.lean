@@ -78,37 +78,7 @@ private theorem slabMetricCLM_Ioo
         (E := fun y => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ) q.2
         ((g q.1).inner q.2))
       (Set.Ioo a b ×ˢ Set.univ) := by
-  set gsh : ℝ → SmoothRiemannianMetric I M := fun s => g (s + a) with hgsh
-  have haddC : ContMDiff (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞
-      (fun p : ℝ × M => (p.1 + a, p.2)) :=
-    (contMDiff_fst.add contMDiff_const).prodMk contMDiff_snd
-  have hsubC : ContMDiff (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞
-      (fun p : ℝ × M => (p.1 - a, p.2)) :=
-    (contMDiff_fst.sub contMDiff_const).prodMk contMDiff_snd
-  have hgram_sh : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
-      ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
-        (fun p : ℝ × M => chartGramMatrix (I := I) (gsh p.1) x₀ p.2 i j)
-        (Set.Ioo (0 : ℝ) (b - a) ×ˢ
-          (trivializationAt E (TangentSpace I) x₀).baseSet) := by
-    intro x₀ i j
-    have hmaps : Set.MapsTo (fun p : ℝ × M => (p.1 + a, p.2))
-        (Set.Ioo (0 : ℝ) (b - a) ×ˢ
-          (trivializationAt E (TangentSpace I) x₀).baseSet)
-        (Set.Ioo a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
-      rintro ⟨s, m⟩ ⟨hs, hm⟩
-      exact ⟨⟨by linarith [hs.1], by linarith [hs.2]⟩, hm⟩
-    exact (hgram x₀ i j).comp haddC.contMDiffOn hmaps
-  have hsh := metricCLMSection_jointContMDiffOn_of_chartGram
-    (I := I) gsh (b - a) hgram_sh
-  have hmaps2 : Set.MapsTo (fun p : ℝ × M => (p.1 - a, p.2))
-      (Set.Ioo a b ×ˢ (Set.univ : Set M))
-      (Set.Ioo (0 : ℝ) (b - a) ×ˢ (Set.univ : Set M)) := by
-    rintro ⟨t, m⟩ ⟨ht, _⟩
-    exact ⟨⟨by linarith [ht.1], by linarith [ht.2]⟩, Set.mem_univ _⟩
-  have hcomp := hsh.comp hsubC.contMDiffOn hmaps2
-  refine hcomp.congr ?_
-  rintro ⟨t, m⟩ _
-  simp only [Function.comp_apply, hgsh, sub_add_cancel]
+  exact metricCLMSection_jointContMDiffOn_of_chartGram_Ioo (I := I) g a b hgram
 
 omit [CompleteSpace E] [I.Boundaryless] [T2Space M] in
 private theorem slabMetricFrame_Ioo
@@ -168,37 +138,21 @@ private theorem slabMetricFamilySmooth_of_gram
         (fun q : ℝ × M => chartGramMatrix (I := I) (g q.1) p q.2 i j)
         (Ioo a b ×ˢ (trivializationAt E (TangentSpace I) p).baseSet) :=
     fun p i j => (hgram p i j).mono fun q hq => ⟨⟨hq.1.1.le, hq.1.2.le⟩, hq.2⟩
-  refine ⟨?_, hcoeff, htensor, ?_⟩
-  · intro x v w
-    have hcurve : ContMDiffOn 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod I) ∞
-        (fun t : ℝ => (t, x)) (Ioo a b) :=
-      contMDiffOn_id.prodMk contMDiffOn_const
-    have hψ : ContMDiffOn 𝓘(ℝ, ℝ)
-        (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
-        (fun t : ℝ => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
-          (E := fun y => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ) x
-          ((g t).inner x)) (Ioo a b) :=
-      (slabMetricCLM_Ioo g a b hgramOpen).comp hcurve (fun t ht => ⟨ht, mem_univ _⟩)
-    have hv : ContMDiffOn 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, E)) ∞
-        (fun _ : ℝ => TotalSpace.mk' E (E := fun y => TangentSpace I y) x v)
-        (Ioo a b) := contMDiffOn_const
-    have hw : ContMDiffOn 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, E)) ∞
-        (fun _ : ℝ => TotalSpace.mk' E (E := fun y => TangentSpace I y) x w)
-        (Ioo a b) := contMDiffOn_const
-    have happ := ContMDiffOn.clm_bundle_apply₂ (F₁ := E) (F₂ := E) (F₃ := ℝ)
-      (E₁ := TangentSpace I (M := M)) (E₂ := TangentSpace I (M := M))
-      (E₃ := Bundle.Trivial M ℝ) (b := fun _ : ℝ => x)
-      (ψ := fun t : ℝ => (g t).inner x)
-      (v := fun _ : ℝ => v) (w := fun _ : ℝ => w) hψ hv hw
-    have hscalar : ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞
-        (fun t : ℝ => (g t).inner x v w) (Ioo a b) := by
-      intro t ht
-      have hpt := happ t ht
-      rw [Bundle.contMDiffWithinAt_totalSpace] at hpt
-      exact hpt.2
-    exact hscalar.contDiffOn
-  · intro Idx _ frame u hframe i j
-    exact slabMetricFrame_Ioo g a b hgramOpen frame hframe i j
+  by_cases hlt : a < b
+  · have hcont : ∀ (p : M) (i j : Fin (Module.finrank ℝ E)),
+        ContinuousOn
+          (fun q : ℝ × M => chartGramMatrix (I := I) (g q.1) p q.2 i j)
+          (Ico a b ×ˢ (trivializationAt E (TangentSpace I) p).baseSet) :=
+      fun p i j => (hgram p i j).continuousOn.mono
+        (fun q hq => ⟨⟨hq.1.1, hq.1.2.le⟩, hq.2⟩)
+    obtain ⟨htime, _, _, hframe⟩ :=
+      metricFamilySmoothOn_of_chartGram (I := I) g hlt hgramOpen hcont
+    exact ⟨htime, hcoeff, htensor, hframe⟩
+  · refine ⟨?_, hcoeff, htensor, ?_⟩
+    · intro x v w t ht
+      exact (hlt (ht.1.trans ht.2)).elim
+    · intro Idx _ frame u hframe i j p hp
+      exact (hlt (hp.1.1.trans hp.1.2)).elim
 
 end ChartReconstruction
 

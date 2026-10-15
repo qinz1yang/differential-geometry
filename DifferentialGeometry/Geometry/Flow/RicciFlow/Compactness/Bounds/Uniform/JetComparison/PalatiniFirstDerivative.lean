@@ -303,7 +303,9 @@ theorem uniformPalatini1_le
     have h := connectionDifference_gJet_le (I := I) hEq hjet1 (Set.mem_univ x) w v
     unfold DifferentialGeometry.PDE.DeTurck.connectionDifference
       DifferentialGeometry.Geometry.Connection.LeviCivita
-    simpa [C₀, mul_assoc, mul_left_comm, mul_comm] using h
+    rw [mul_right_comm C₀ (Real.sqrt (gBase.inner x v v))
+      (Real.sqrt (gBase.inner x w w))]
+    simpa only [C₀, mul_assoc] using h
   let C₁ : ℝ := 3 / 2 * Λ ^ 4 * (Λ + Λ * Λ ^ 2)
   have hC₁0 : 0 ≤ C₁ := by
     dsimp [C₁]
@@ -322,8 +324,7 @@ theorem uniformPalatini1_le
           Real.sqrt (gBase.inner x w w) *
           Real.sqrt (gBase.inner x u u) := by
     intro x v w u
-    simpa [C₁] using
-      covDerivConnectionDifference_gJet_le (I := I) hEq hjet1 hjet2
+    exact covDerivConnectionDifference_gJet_le (I := I) hEq hjet1 hjet2
         (Set.mem_univ x) v w u
   let C₂ : ℝ :=
     3 / 2 * Λ ^ 5 * Λ + 9 / 2 * Λ ^ 6 * Λ * Λ + 3 * Λ ^ 7 * Λ ^ 3
@@ -359,16 +360,12 @@ theorem uniformPalatini1_le
       (TangentSpace I : M → Type _) :=
     ContMDiffSection.mk
       (fun p => covDerivConnectionDifference (I := I) gBase g₀ Ds Ys Zs p)
-      (by
-        simpa [Ds, Ys, Zs] using
-          covDerivConnectionDifference_contMDiff (I := I) gBase g₀ Ds Ys Zs)
+      (covDerivConnectionDifference_contMDiff (I := I) gBase g₀ Ds Ys Zs)
   let Cdxzs : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _) :=
     ContMDiffSection.mk
       (fun p => covDerivConnectionDifference (I := I) gBase g₀ Ds Xs Zs p)
-      (by
-        simpa [Ds, Xs, Zs] using
-          covDerivConnectionDifference_contMDiff (I := I) gBase g₀ Ds Xs Zs)
+      (covDerivConnectionDifference_contMDiff (I := I) gBase g₀ Ds Xs Zs)
   let P : TangentSpace I x :=
     covDerivConnectionDifference (I := I) gBase g₀ Ds Xs AYZs x
   let Q : TangentSpace I x :=
@@ -382,70 +379,41 @@ theorem uniformPalatini1_le
   have hsplit :
       palatiniJet1At (I := I) gBase g₀ x D X Y Z =
         A₂xy - A₂yx + (P + Q) - (R + S) := by
-    simpa [palatiniJet1At, Ds, Xs, Ys, Zs, A₂xy, A₂yx,
-      AYZs, AXZs, Cdyzs, Cdxzs, P, Q, R, S] using
-      covDerivPal_eq (I := I) gBase g₀ Ds Xs Ys Zs x
+    exact covDerivPal_eq (I := I) gBase g₀ Ds Xs Ys Zs x
   have hprod40 : 0 ≤ prod4 := by
-    dsimp [prod4, L]
-    positivity
+    exact mul_nonneg
+      (mul_nonneg (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
+        (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _)
   have hA₂xy : L A₂xy ≤ C₂ * prod4 := by
-    simpa [A₂xy, Ds, Xs, Ys, Zs, extSec, L, prod4, C₂,
-      mul_assoc] using
+    simpa only [A₂xy, Ds, Xs, Ys, Zs, extSec, ContMDiffSection.coeFn_mk,
+      L, prod4, C₂, mul_assoc] using
       CheegerGromovCompactness.second_covariant_derivative_connection_difference_norm_le (I := I) hEq hjet1 hjet2 hjet3
         (Set.mem_univ x) D X Y Z
   have hA₂yx : L A₂yx ≤ C₂ * prod4 := by
-    have h := CheegerGromovCompactness.second_covariant_derivative_connection_difference_norm_le (I := I)
-      hEq hjet1 hjet2 hjet3 (Set.mem_univ x) D Y X Z
-    simpa [A₂yx, Ds, Xs, Ys, Zs, extSec, L, prod4, C₂, mul_assoc,
-      mul_left_comm, mul_comm] using h
+    have h : L A₂yx ≤ C₂ * (L D * L Y * L X * L Z) := by
+      simpa only [A₂yx, Ds, Xs, Ys, Zs, extSec, ContMDiffSection.coeFn_mk,
+        L, C₂, mul_assoc] using
+        CheegerGromovCompactness.second_covariant_derivative_connection_difference_norm_le (I := I)
+          hEq hjet1 hjet2 hjet3 (Set.mem_univ x) D Y X Z
+    calc
+      L A₂yx ≤ C₂ * (L D * L Y * L X * L Z) := h
+      _ = C₂ * prod4 := by
+        dsimp only [prod4]
+        rw [mul_right_comm (L D) (L Y) (L X)]
   have hAYZ : L (AYZs x) ≤ C₀ * L Y * L Z := by
     have h := hC₀ x Z Y
-    simpa [AYZs, Ys, Zs, L, DifferentialGeometry.PDE.DeTurck.connectionDifference,
-      diffSec, mul_assoc, mul_left_comm, mul_comm] using h
+    rw [mul_right_comm C₀ (L Y) (L Z)]
+    simpa only [AYZs, Ys, Zs, L, DifferentialGeometry.PDE.DeTurck.connectionDifference,
+      diffSec, ContMDiffSection.coeFn_mk, extSec_apply, mul_assoc] using h
   have hAXZ : L (AXZs x) ≤ C₀ * L X * L Z := by
     have h := hC₀ x Z X
-    simpa [AXZs, Xs, Zs, L, DifferentialGeometry.PDE.DeTurck.connectionDifference,
-      diffSec, mul_assoc, mul_left_comm, mul_comm] using h
+    rw [mul_right_comm C₀ (L X) (L Z)]
+    simpa only [AXZs, Xs, Zs, L, DifferentialGeometry.PDE.DeTurck.connectionDifference,
+      diffSec, ContMDiffSection.coeFn_mk, extSec_apply, mul_assoc] using h
   have hCdyz : L (Cdyzs x) ≤ C₁ * L D * L Y * L Z := by
-    have h := hC₁ x D Y Z
-    change Real.sqrt (gBase.inner x
-        (covDerivConnectionDifference (I := I) gBase g₀
-          (extSec (I := I) x D) (extSec (I := I) x Y) (extSec (I := I) x Z) x)
-        (covDerivConnectionDifference (I := I) gBase g₀
-          (extSec (I := I) x D) (extSec (I := I) x Y) (extSec (I := I) x Z) x)) ≤
-      C₁ * Real.sqrt (gBase.inner x D D) * Real.sqrt (gBase.inner x Y Y) *
-        Real.sqrt (gBase.inner x Z Z)
-    have hD :
-        (extSec (I := I) x D : (p : M) → TangentSpace I p) =
-          smoothExtensionTangent (I := I) x D := rfl
-    have hY :
-        (extSec (I := I) x Y : (p : M) → TangentSpace I p) =
-          smoothExtensionTangent (I := I) x Y := rfl
-    have hZ :
-        (extSec (I := I) x Z : (p : M) → TangentSpace I p) =
-          smoothExtensionTangent (I := I) x Z := rfl
-    rw [hD, hY, hZ]
-    exact h
+    exact hC₁ x D Y Z
   have hCdxz : L (Cdxzs x) ≤ C₁ * L D * L X * L Z := by
-    have h := hC₁ x D X Z
-    change Real.sqrt (gBase.inner x
-        (covDerivConnectionDifference (I := I) gBase g₀
-          (extSec (I := I) x D) (extSec (I := I) x X) (extSec (I := I) x Z) x)
-        (covDerivConnectionDifference (I := I) gBase g₀
-          (extSec (I := I) x D) (extSec (I := I) x X) (extSec (I := I) x Z) x)) ≤
-      C₁ * Real.sqrt (gBase.inner x D D) * Real.sqrt (gBase.inner x X X) *
-        Real.sqrt (gBase.inner x Z Z)
-    have hD :
-        (extSec (I := I) x D : (p : M) → TangentSpace I p) =
-          smoothExtensionTangent (I := I) x D := rfl
-    have hX :
-        (extSec (I := I) x X : (p : M) → TangentSpace I p) =
-          smoothExtensionTangent (I := I) x X := rfl
-    have hZ :
-        (extSec (I := I) x Z : (p : M) → TangentSpace I p) =
-          smoothExtensionTangent (I := I) x Z := rfl
-    rw [hD, hX, hZ]
-    exact h
+    exact hC₁ x D X Z
   have hR : L R ≤ C₀ * C₁ * prod4 := by
     have heq :
         covDerivConnectionDifference (I := I) gBase g₀ Ds Ys AXZs x =
@@ -453,12 +421,12 @@ theorem uniformPalatini1_le
             (smoothExtensionTangent (I := I) x (Ds x))
             (smoothExtensionTangent (I := I) x (Ys x))
             (smoothExtensionTangent (I := I) x (AXZs x)) x := by
-      simpa [extSec] using covD_eq_ext (I := I) gBase g₀ Ds Ys AXZs x
+      exact covD_eq_ext (I := I) gBase g₀ Ds Ys AXZs x
     have h := hC₁ x (Ds x) (Ys x) (AXZs x)
     rw [← heq] at h
     have hR1 : L R ≤ C₁ * L D * L Y * L (AXZs x) :=
       palatini_R1 gBase g₀ L D Y Ds Ys AXZs R C₁
-        (fun _ => rfl) rfl (by simp [Ds]) (by simp [Ys]) h
+        (fun _ => rfl) rfl (extSec_apply (I := I) x D) (extSec_apply (I := I) x Y) h
     exact palatini_aux_r C₀ C₁ (L R) (L (AXZs x)) (L D) (L Y) (L X) (L Z)
       hC₁0 (Real.sqrt_nonneg _) (Real.sqrt_nonneg _) hR1 hAXZ
   have hP : L P ≤ C₀ * C₁ * prod4 := by
@@ -468,27 +436,27 @@ theorem uniformPalatini1_le
             (smoothExtensionTangent (I := I) x (Ds x))
             (smoothExtensionTangent (I := I) x (Xs x))
             (smoothExtensionTangent (I := I) x (AYZs x)) x := by
-      simpa [extSec] using covD_eq_ext (I := I) gBase g₀ Ds Xs AYZs x
+      exact covD_eq_ext (I := I) gBase g₀ Ds Xs AYZs x
     have h := hC₁ x (Ds x) (Xs x) (AYZs x)
     rw [← heq] at h
     have hP1 : L P ≤ C₁ * L D * L X * L (AYZs x) :=
       palatini_P1 gBase g₀ L D X Ds Xs AYZs P C₁
-        (fun _ => rfl) rfl (by simp [Ds]) (by simp [Xs]) h
+        (fun _ => rfl) rfl (extSec_apply (I := I) x D) (extSec_apply (I := I) x X) h
     exact palatini_aux_p C₀ C₁ (L P) (L (AYZs x)) (L D) (L X) (L Y) (L Z)
       hC₁0 (Real.sqrt_nonneg _) (Real.sqrt_nonneg _) hP1 hAYZ
   have hQ : L Q ≤ C₀ * C₁ * prod4 := by
     have h := hC₀ x (Cdyzs x) (Xs x)
     exact palatini_aux_q C₀ C₁ (L Q) (L (Cdyzs x)) (L D) (L X) (L Y) (L Z)
       hC₀0 (Real.sqrt_nonneg _)
-      (by simpa [Q, Cdyzs, Xs, L, DifferentialGeometry.PDE.DeTurck.connectionDifference,
-        diffSec] using h)
+      (by simpa only [Q, Cdyzs, Xs, L, DifferentialGeometry.PDE.DeTurck.connectionDifference,
+        diffSec, extSec_apply] using h)
       hCdyz
   have hS : L S ≤ C₀ * C₁ * prod4 := by
     have h := hC₀ x (Cdxzs x) (Ys x)
     exact palatini_aux_s C₀ C₁ (L S) (L (Cdxzs x)) (L D) (L X) (L Y) (L Z)
       hC₀0 (Real.sqrt_nonneg _)
-      (by simpa [S, Cdxzs, Ys, L, DifferentialGeometry.PDE.DeTurck.connectionDifference,
-        diffSec] using h)
+      (by simpa only [S, Cdxzs, Ys, L, DifferentialGeometry.PDE.DeTurck.connectionDifference,
+        diffSec, extSec_apply] using h)
       hCdxz
   have hcore :
       Real.sqrt (gBase.inner x
@@ -504,17 +472,14 @@ theorem uniformPalatini1_le
         Real.sqrt (gBase.inner x
           ((A₂xy - A₂yx) + ((P + Q) - (R + S)))
           ((A₂xy - A₂yx) + ((P + Q) - (R + S)))) := by
-          rw [hsplit]
-          congr 1
-          abel_nf
+          rw [hsplit, add_sub_assoc]
     _ ≤ (2 * C₂ + 4 * C₀ * C₁) * prod4 := hcore
     _ = (2 * C₂ + 4 * C₀ * C₁) *
         Real.sqrt (gBase.inner x D D) *
         Real.sqrt (gBase.inner x X X) *
         Real.sqrt (gBase.inner x Y Y) *
         Real.sqrt (gBase.inner x Z Z) := by
-      dsimp [prod4, L]
-      ring
+      simp only [prod4, L, mul_assoc]
     _ = palatiniOneC Λ * Real.sqrt (gBase.inner x D D) *
         Real.sqrt (gBase.inner x X X) *
         Real.sqrt (gBase.inner x Y Y) *

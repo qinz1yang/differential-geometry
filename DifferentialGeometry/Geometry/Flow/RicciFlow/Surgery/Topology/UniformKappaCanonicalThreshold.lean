@@ -109,7 +109,7 @@ theorem exists_uniform_canonical_threshold_of_parabolically_noncollapsed
     have e : r ^ 2 * ((rho ^ 2)⁻¹ * (r ^ 2)⁻¹) = (rho ^ 2)⁻¹ := by
       field_simp
     rw [hAdef]
-    linarith
+    simpa only [e] using h1
   have hAi : 0 < A⁻¹ := inv_pos.mpr hA
   have hwin' : a ≤ t - A⁻¹ := by rw [hAinv]; exact hwin
   have htime : parabolicTime (t - a - A⁻¹) A 1 + a = t := by
@@ -120,21 +120,21 @@ theorem exists_uniform_canonical_threshold_of_parabolically_noncollapsed
   let _ : CompactSpace U := P.component_compact c
   let _ : ConnectedSpace U := P.component_connected c
   let xU : U := ⟨x, rfl⟩
-  have hτ0 : 0 ≤ t - a - A⁻¹ := by linarith
-  have hτle : t - a - A⁻¹ ≤ t - a := by linarith
+  have hτ0 : 0 ≤ t - a - A⁻¹ := by linarith only [hwin']
+  have hτle : t - a - A⁻¹ ≤ t - a := sub_le_self _ hAi.le
   let W : RealTimeInterval := RealTimeInterval.closed (t - a - A⁻¹) (t - a) hτle
   have hWcar : W.carrier ⊆
       (RealTimeInterval.closedOpen 0 (s - a) (sub_pos.mpr G.lt)).carrier := by
     intro v hv
     change v ∈ Icc (t - a - A⁻¹) (t - a) at hv
     change v ∈ Ico 0 (s - a)
-    exact ⟨hτ0.trans hv.1, by linarith [hv.2]⟩
+    exact ⟨hτ0.trans hv.1, by linarith only [hv.2, hts]⟩
   have hWreg : W.regular ⊆
       (RealTimeInterval.closedOpen 0 (s - a) (sub_pos.mpr G.lt)).regular := by
     intro v hv
     change v ∈ Ioo (t - a - A⁻¹) (t - a) at hv
     change v ∈ Ioo 0 (s - a)
-    exact ⟨by linarith [hv.1], by linarith [hv.2]⟩
+    exact ⟨by linarith only [hv.1, hτ0], by linarith only [hv.2, hts]⟩
   let S1 := G.componentTimeShift c
   have hS1 : IsSolutionOn S1 := G.isSolutionOn_componentTimeShift c
   let Sw := S1.timeRestrict W
@@ -151,7 +151,9 @@ theorem exists_uniform_canonical_threshold_of_parabolically_noncollapsed
     have h2 : v / A ≤ A⁻¹ := by
       rw [div_eq_mul_inv]
       exact mul_le_of_le_one_left hAi.le hv.2
-    constructor <;> linarith
+    constructor
+    · linarith only [h1]
+    · linarith only [h2]
   have h3reg : D3.regular ⊆ (parabolicInterval W (t - a - A⁻¹) A hτW).regular := by
     intro v hv
     change v ∈ Ioo 0 1 at hv
@@ -160,7 +162,9 @@ theorem exists_uniform_canonical_threshold_of_parabolically_noncollapsed
     have h2 : v / A < A⁻¹ := by
       rw [div_eq_mul_inv]
       exact mul_lt_of_lt_one_left hAi hv.2
-    constructor <;> linarith
+    constructor
+    · linarith only [h1]
+    · linarith only [h2]
   let S3 := S2.timeRestrict D3
   have hS3 : IsSolutionOn S3 := isSolutionOn_timeRestrict hS2 h3car h3reg
   have hpinW : Perelman.PhiAlmostNonnegative Sw W.carrier Phi := by
@@ -168,7 +172,7 @@ theorem exists_uniform_canonical_threshold_of_parabolically_noncollapsed
     change v ∈ Icc (t - a - A⁻¹) (t - a) at hv
     have hv' : v + a ∈ Icc (t - (r ^ 2)⁻¹ / G.flow.scalar t x) t := by
       rw [← hAinv]
-      exact ⟨by linarith [hv.1], by linarith [hv.2]⟩
+      exact ⟨by linarith only [hv.1], by linarith only [hv.2]⟩
     have hG := hpinch (v + a) hv' y.val
     change curvatureOperatorLowerBoundAt ((G.flow.base.metric (v + a)).restrictOpen U) y
       (metricAlgebraicCurvatureTensorAt ((G.flow.base.metric (v + a)).restrictOpen U) y)
@@ -189,23 +193,24 @@ theorem exists_uniform_canonical_threshold_of_parabolically_noncollapsed
     have hv : (v : ℝ) ∈ Icc (t - a - A⁻¹) (t - a) := v.2
     have hva : (v : ℝ) + a ∈ (RealTimeInterval.closedOpen a s G.lt).carrier := by
       change (v : ℝ) + a ∈ Ico a s
-      exact ⟨by linarith [hv.1], by linarith [hv.2]⟩
+      exact ⟨by linarith only [hv.1, hτ0], by linarith only [hv.2, hts]⟩
     have hlo : t - (r ^ 2)⁻¹ / G.flow.scalar t x ≤ (v : ℝ) + a := by
       rw [← hAinv]
-      linarith [hv.1]
+      linarith only [hv.1]
     let B' : Perelman.FlowMetricBall G.flow ⟨(v : ℝ) + a, hva⟩ :=
       ⟨B.center, B.radius, B.radius_pos⟩
     have hctrl' : B'.IsParabolicallyRmControlled := by
       refine ⟨fun q hq => ?_, fun q hq y hy => ?_⟩
       · have hq' : q - a ∈ W.carrier :=
-          hctrl.1 ⟨by linarith [hq.1], by linarith [hq.2]⟩
+          hctrl.1 ⟨by linarith only [hq.1], by linarith only [hq.2]⟩
         change q - a ∈ Icc (t - a - A⁻¹) (t - a) at hq'
         change q ∈ Ico a s
-        exact ⟨by linarith [hq'.1], by linarith [hq'.2]⟩
-      · have h := hctrl.2 (q - a) ⟨by linarith [hq.1], by linarith [hq.2]⟩ y hy
+        exact ⟨by linarith only [hq'.1, hτ0], by linarith only [hq'.2, hts]⟩
+      · have h := hctrl.2 (q - a)
+          ⟨by linarith only [hq.1], by linarith only [hq.2]⟩ y hy
         change B.radius ^ 4 * Perelman.FlowMetricBall.rmNormSq G.flow (q - a + a) y ≤ 1 at h
         rwa [sub_add_cancel] at h
-    exact hnc ⟨(v : ℝ) + a, hva⟩ B' hlo (by linarith [hv.2]) hB hctrl'
+    exact hnc ⟨(v : ℝ) + a, hva⟩ B' hlo (by linarith only [hv.2]) hB hctrl'
   have hncW : Perelman.ParabolicallyKappaNoncollapsedBelowScale Sw kappa rho :=
     parabolicallyKappaNoncollapsedBelowScale_restrictOpen_of_isClosed hncAux U
       (P.componentOpen_isClosed c)

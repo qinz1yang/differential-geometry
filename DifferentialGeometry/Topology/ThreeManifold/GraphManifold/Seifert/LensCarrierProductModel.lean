@@ -651,22 +651,20 @@ theorem productCarrierSeam_pos (t : Torus) (s : ℝ) (hs : 0 ≤ s) (h1 : s < 1)
 theorem productCarrierHemisphere_cross_overlap (b : Bool) (p q : UnitDisc.{0} × Circle)
     (he : productCarrierHemisphere b p = productCarrierHemisphere (!b) q) :
     ∃ t, productCarrierHemisphere b p = productCarrierSeam (t, 0) := by
-  have hfold := productCarrierCoordinatesDiffeomorph.injective he
   have hpoint : productHemisphere b p.1 = productHemisphere (!b) q.1 :=
-    congrArg (fun y : ProductSphere × Circle => y.1) hfold
-  have hl := productHemisphere_mem_side b p.1
-  have hr := productHemisphere_mem_side (!b) q.1
-  rw [← hpoint] at hr
+    congrArg Prod.fst (productCarrierCoordinatesDiffeomorph.injective he)
   have hh : productSphereHeight (productHemisphere b p.1) = 0 := by
-    unfold productHemisphereSide at hl hr
-    cases b <;> simp only [Bool.not_false, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
-      at hl hr ⊢
+    have hl := productHemisphere_mem_side b p.1
+    have hr : productHemisphereSide (!b) (productHemisphere b p.1) :=
+      hpoint.symm ▸ productHemisphere_mem_side (!b) q.1
+    cases b
     · exact le_antisymm hr hl
     · exact le_antisymm hl hr
-  refine ⟨(unitOf (productSpherePlane (productHemisphere b p.1)), p.2), ?_⟩
-  rw [productCarrierSeam_zero]
-  exact congrArg productCarrierCoordinatesDiffeomorph
-    (Prod.ext (productSphere_eq_equator_of_height_zero _ hh) rfl)
+  let t : Torus := (unitOf (productSpherePlane (productHemisphere b p.1)), p.2)
+  refine ⟨t, ?_⟩
+  exact (congrArg (fun x : ProductSphere => productCarrierCoordinatesDiffeomorph (x, p.2))
+    (productSphere_eq_equator_of_height_zero _ hh)).trans
+      (productCarrierSeam_zero t).symm
 
 def productCarrierEmbeddedPieces :
     EmbeddedPieceSystem (NoCuts.carrier sphereTwoTimesCircleLift) where

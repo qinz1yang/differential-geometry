@@ -31,10 +31,11 @@ theorem CapCore.exists_capCore_side_of_sphere_embedding
       exact h
     obtain ⟨B, hB, hBs, hBin⟩ :=
       DifferentialGeometry.Topology.ThreeManifold.exists_ball_chart_inside_ball_of_sphere_embedding
-        C hC e he (hCint.symm ▸ hinside)
+        C hC e he (hinside.trans (le_of_eq hCint.symm))
     have hcompact : IsCompact (B '' closedBall (0 : ThreeSpace) 1) :=
       (isCompact_closedBall _ _).image_of_continuousOn (B.contMDiffOn_toFun.continuousOn.mono hB)
-    refine ⟨B '' closedBall (0 : ThreeSpace) 1, ⟨CapCore.ball B hB rfl⟩, hcompact, ?_, ?_, hCint ▸ hBin⟩
+    refine ⟨B '' closedBall (0 : ThreeSpace) 1, ⟨CapCore.ball B hB rfl⟩, hcompact, ?_, ?_,
+      hBin.trans (le_of_eq hCint)⟩
     · apply B.toOpenPartialHomeomorph.closure_interior_image_of_subset_source hB _ hcompact.isClosed
       rw [interior_closedBall _ one_ne_zero, closure_ball _ one_ne_zero]
     · rw [← B.image_frontier_of_isCompact (isCompact_closedBall _ _) hB,
@@ -44,11 +45,13 @@ theorem CapCore.exists_capCore_side_of_sphere_embedding
       DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv
         pr.quotient pr.smooth (fun x => (pr.local_diffeo x).injective) rfl
     have hC1 : closedBall (0 : ThreeSpace) 1 ⊆ C.source :=
-      (closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2)).trans hC
+      (closedBall_subset_closedBall (show (1 : ℝ) ≤ 2 from one_le_two)).trans hC
     obtain ⟨K, B, hB, _, hmodel, hcompact, hreg, hfront, hsubset⟩ :=
       DifferentialGeometry.Topology.ThreeManifold.exists_compact_side_inside_projective_cap_of_sphere_embedding
-        pr.quotient hp pr.onto pr.fibers C F hC1 hF e he (hcore.symm ▸ hinside)
-    refine ⟨K, ?_, hcompact, hreg, hfront, hcore ▸ hsubset⟩
+        pr.quotient hp pr.onto pr.fibers C F hC1 hF e he
+          (hinside.trans (le_of_eq (congrArg interior hcore.symm)))
+    refine ⟨K, ?_, hcompact, hreg, hfront,
+      hsubset.trans (le_of_eq (congrArg interior hcore))⟩
     rcases hmodel with ⟨hK, havoid⟩ | ⟨hK, havoid⟩
     · have hBF : B '' closedBall (0 : ThreeSpace) 1 ⊆ F.source := by
         intro x hx

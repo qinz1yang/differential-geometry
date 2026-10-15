@@ -97,22 +97,25 @@ theorem exists_uniform_incoming_cap_geometry
     have hden : 0 < 2 * (C : ℝ) * C₀ + 1 := by positivity
     have hm := (le_div_iff₀ hden).mp (show θ ≤ 1 / (2 * (C : ℝ) * C₀ + 1) from
       by simpa only [one_div] using hh)
-    nlinarith
+    nlinarith only [hm, hθ.le]
   obtain ⟨gflow, hslabs, hlast, S, hS, hSzero, hmetric, hgram, hRm⟩ :=
     exists_normalized_backwardSurvivorIncoming_chart_solution_curvature_bound G L hinit Ξ hΞ J hbirth
       hq₀ hq hq₀Q w.windowMetric hzero haq
       (fun y j hf hl => hderiv j hf hl _) (fun y => hfinal _) hscalar records hfixed hlower htime2
-  let Φ := H.backwardSurvivorIncomingMap first last hle G ∘ Ξ
+  let Φ : standardCapWindow D → G.terminalRegularOpen :=
+    H.backwardSurvivorIncomingMap first last hle G ∘ Ξ
   have hΦ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Φ :=
     isLocalDiffeomorph_comp (H.backwardSurvivorIncomingMap_isLocalDiffeomorph first last hle G) hΞ
   have hΦinj : Injective Φ :=
     (H.backwardSurvivorIncomingMap_injective first last hle G).comp hΞs.isEmbedding.injective
-  let h := scaleMetric q hq L.metric
-  have hmet : ∀ y (v w : TangentSpace ThreeModel y), (S.base.metric θ).inner y v w =
+  let h : SmoothRiemannianMetric ThreeModel G.terminalRegularOpen := scaleMetric q hq L.metric
+  have hmet : ∀ (y : standardCapWindow D) (v w : TangentSpace ThreeModel y), (S.base.metric θ).inner y v w =
       h.inner (Φ y) (mfderiv ThreeModel ThreeModel Φ y v) (mfderiv ThreeModel ThreeModel Φ y w) := by
     intro y v w
     rw [hmetric]
-    have hclock : H.time first + θ / q = s := by dsimp only [θ]; field_simp; ring
+    have hclock : H.time first + θ / q = s := by
+      dsimp only [θ]
+      rw [mul_div_cancel_left₀ _ hq.ne', add_sub_cancel]
     rw [hclock, hlast s ⟨G.lt.le, le_rfl⟩, H.backwardSurvivorIncomingMetric_terminal]
     rw [localPullMetric_inner, scaleMetric_inner, localPullMetric_inner]
     dsimp only [h]
@@ -122,8 +125,8 @@ theorem exists_uniform_incoming_cap_geometry
       ((H.backwardSurvivorIncomingMap_isLocalDiffeomorph first last hle G).contMDiff.mdifferentiableAt (by simp))
       (hΞ.contMDiff.mdifferentiableAt (by simp))]
     rfl
-  have hcurv : ∀ t ∈ Icc 0 θ, ∀ y : standardCapWindow D, ‖y.val‖ ≤ 64*(r+eps⁻¹) →
-      nablaKRm04NormSqIntrinsic S 0 t y ≤ K₀ := by
+  have hcurv : ∀ (t : ℝ), t ∈ Icc 0 θ → ∀ y : standardCapWindow D, ‖y.val‖ ≤ 64*(r+eps⁻¹) →
+      nablaKRm04NormSqIntrinsic (I := ThreeModel) (M := standardCapWindow D) S 0 t y ≤ K₀ := by
     intro t ht y _
     simpa only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero, Nat.add_zero] using hRm t ht y
   obtain ⟨_, hinner⟩ := hcap w hm (hζ.trans (min_le_right _ _)) _ θ hθ hθone

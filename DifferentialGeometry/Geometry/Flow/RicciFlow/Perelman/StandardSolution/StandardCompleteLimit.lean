@@ -63,7 +63,9 @@ theorem standard_complete_pointed_limit_scalar_bounded
     (neckModelTolerance_le_smallness alpha0).trans_lt
       (backgroundJetSmallness_ceil_lt_self _ ha0 hsmall0)
   have ha : 0 < alpha := half_pos (neckModelTolerance_pos ha0)
-  have hsmall : alpha < 1 / 32 := by dsimp [alpha]; linarith
+  have hsmall : alpha < 1 / 32 := by
+    dsimp [alpha]
+    linarith only [htol, hsmall0, ha0]
   have hnktol : 2 * alpha = neckModelTolerance alpha0 := by dsimp [alpha]; ring
   let kappa := standardModelKappa
   obtain ⟨epsStar, r, D, hepsStar, hr, hD, hwindow⟩ :=
@@ -114,7 +116,8 @@ theorem standard_complete_pointed_limit_scalar_bounded
         (maps.map i x) (W.embedding y) ≤ r := by
       have hn : 0 ≤ metricDistance ((S (subseq i)).metric (time (subseq i)))
           (maps.map i x) (W.embedding y) := ENNReal.toReal_nonneg
-      nlinarith
+      have hm := mul_le_mul_of_nonneg_right hroot hn
+      simpa only [one_mul] using hm.trans hdist
     have hball : W.embedding y ∈ riemannianClosedBallOf (X.obj (subseq i)).metric (maps.map i x) r :=
       (ENNReal.le_ofReal_iff_toReal_le (riemannianEDistOf_ne_top _ _ _) hr.le).mpr hdist0
     have hcompare : metricScalarAt (X.obj (subseq i)).metric (maps.map i x) ≤

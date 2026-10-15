@@ -33,15 +33,16 @@ theorem SpatialNeck.exists_cap_filling_or_containment_of_sphere_subset
       (W ⊆ K ∨ K ∩ W = range (fun z : Sphere 2 => nk.map (z, level)) ∧
         closure (interior (W ∪ K)) = W ∪ K ∧ frontier (W ∪ K) = R ∧
         range (fun z : Sphere 2 => nk.map (z, level)) ⊆ interior (W ∪ K)) := by
+  have hlen : (4 : ℝ) < eps⁻¹ :=
+    (lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr (by linarith [nk.eps_small])
   obtain ⟨K, hcompact, hreg, hfrontK, hKin⟩ :=
     cap.exists_compact_side_of_sphere_embedding (fun z : Sphere 2 => nk.map (z, level))
-      (nk.isSmoothEmbedding_level (hlevel.trans_lt
-        ((lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr (by linarith [nk.eps_small])))) hinside
+      (nk.isSmoothEmbedding_level (hlevel.trans_lt hlen)) hinside
   let A : Cylinder ≃ₜ Cylinder :=
     { toFun := fun z => (z.1, level + z.2)
       invFun := fun z => (z.1, z.2 - level)
-      left_inv := by intro z; ext <;> simp
-      right_inv := by intro z; ext <;> simp
+      left_inv := fun z => Prod.ext rfl (add_sub_cancel_left level z.2)
+      right_inv := fun z => Prod.ext rfl ((add_comm _ _).trans (sub_add_cancel z.2 level))
       continuous_toFun := continuous_fst.prodMk (continuous_const.add continuous_snd)
       continuous_invFun := continuous_fst.prodMk (continuous_snd.sub continuous_const) }
   let T := A.transOpenPartialHomeomorph nk.map.toOpenPartialHomeomorph
@@ -51,18 +52,19 @@ theorem SpatialNeck.exists_cap_filling_or_containment_of_sphere_subset
   have hsrc (z : Sphere 2) : (z, 0) ∈ T.source := by
     change (z, level + 0) ∈ nk.map.source
     rw [add_zero]
-    have hlen : (4 : ℝ) < eps⁻¹ :=
-      (lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr (by linarith [nk.eps_small])
-    exact nk.domain ⟨mem_univ _, by constructor <;>
-      linarith [(abs_le.mp hlevel).1, (abs_le.mp hlevel).2]⟩
+    exact nk.domain ⟨mem_univ _,
+      (neg_lt_neg hlen).trans_le (abs_le.mp hlevel).1,
+      (abs_le.mp hlevel).2.trans_lt hlen⟩
   let _ : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
     (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
       (0 : ThreeSpace) zero_le_one)
+  have hboundary : (fun z : Sphere 2 => T (z, 0)) =
+      (fun z : Sphere 2 => nk.map (z, level)) := funext hzero
   refine ⟨K, hcompact, hreg, hfrontK, hKin, ?_⟩
-  simpa only [hzero] using
+  simpa only [hboundary] using
     DifferentialGeometry.Topology.subset_or_fill_of_shared_cylinder_boundary T hsrc hW hreg
-      hconn hR (by simpa only [hzero] using hfront)
-      (by simpa only [hzero] using hfrontK) (by simpa only [hzero] using hdis)
+      hconn hR (by simpa only [hboundary] using hfront)
+      (by simpa only [hboundary] using hfrontK) (by simpa only [hboundary] using hdis)
 
 theorem SpatialNeck.exists_cap_filling_or_containment
     (nk : SpatialNeck (S.base.metric t) eps p) (heps : eps ≤ 1 / 8646)

@@ -204,13 +204,13 @@ theorem blowup_core_O9
     intro z hz
     rw [hWset k n hn]
     exact lt_of_le_of_lt hz ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr
-      (by push_cast; linarith))
+      (by push_cast; linarith only))
   have hball : ∀ k : ℕ, ∀ᶠ n in atTop,
       riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint ((k + 1 : ℕ) : ℝ) ⊆
         W k n := by
     intro k
     filter_upwards [hsurv k] with n hn
-    exact (riemannianClosedBallOf_mono _ _ (by push_cast; linarith)).trans (hsubW k n hn)
+    exact (riemannianClosedBallOf_mono _ _ (by push_cast; linarith only)).trans (hsubW k n hn)
   have hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ base.metric := h k n } :
       SolutionOn (I := ThreeModel) (M := W k n)
         (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
@@ -218,7 +218,7 @@ theorem blowup_core_O9
     intro k
     filter_upwards [hsurv k] with n hn
     exact hn.2.1 ((k + 2 : ℕ) : ℝ) (Nat.cast_nonneg _)
-      (by have := (Nat.cast_nonneg (k + 2) : (0 : ℝ) ≤ _); linarith)
+      (by have := (Nat.cast_nonneg (k + 2) : (0 : ℝ) ≤ _); linarith only [this])
   have hzero : ∀ k : ℕ, ∀ᶠ n in atTop, h k n 0 = (X.obj n).metric.restrictOpen (W k n) := by
     intro k
     filter_upwards [hsurv k] with n hn
@@ -240,11 +240,11 @@ theorem blowup_core_O9
       refine (riemannianClosedBallOf_subset_of_add_radius_le _ (Nat.cast_nonneg _) zero_le_one
         ?_ hx).trans (hsubW k n hn)
       push_cast
-      linarith
+      linarith only
     refine hB (h k n) (hn.2.1 _ (hθ k).le le_rfl) hn.2.2.2.1 x hcpt m s ⟨?_, hs.2⟩
     have := hs.1
     push_cast at this ⊢
-    linarith
+    linarith only [this]
   have hcompat : ∀ k l : ℕ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-((min k l + 1 : ℕ) : ℝ)) 0,
       (h k n s).restrictOpenOfSubset (inf_le_left : W k n ⊓ W l n ≤ W k n) =
         (h l n s).restrictOpenOfSubset (inf_le_right : W k n ⊓ W l n ≤ W l n) := by
@@ -256,8 +256,10 @@ theorem blowup_core_O9
     have hlk := min_le_right (k : ℝ) (l : ℝ)
     have hs1 := hs.1
     push_cast at hs1
-    have hsk : s ∈ Icc (-(2 * ((k + 2 : ℕ) : ℝ))) 0 := ⟨by push_cast; linarith, hs.2⟩
-    have hsl : s ∈ Icc (-(2 * ((l + 2 : ℕ) : ℝ))) 0 := ⟨by push_cast; linarith, hs.2⟩
+    have hsk : s ∈ Icc (-(2 * ((k + 2 : ℕ) : ℝ))) 0 :=
+      ⟨by push_cast; linarith only [hs1, hkl, (Nat.cast_nonneg k : (0 : ℝ) ≤ k)], hs.2⟩
+    have hsl : s ∈ Icc (-(2 * ((l + 2 : ℕ) : ℝ))) 0 :=
+      ⟨by push_cast; linarith only [hs1, hlk, (Nat.cast_nonneg l : (0 : ℝ) ≤ l)], hs.2⟩
     have hv₁ := ObservedHistory.mem_Icc_of_mem_window (hR n) ha₁ hsk
     have hv₂ := ObservedHistory.mem_Icc_of_mem_window (hR n) ha₂ hsl
     let w : Icc (0 : ℝ) (H n).horizon :=
@@ -285,22 +287,22 @@ theorem blowup_core_O9
             (riemannianBallOf (X.obj n).metric x a) := by
     intro r R' hr hrR' C hC
     set a := min (min (R' - r) 1) (1 / (C + 1)) with ha
-    have ha0 : 0 < a := lt_min (lt_min (by linarith) one_pos) (by positivity)
+    have ha0 : 0 < a := lt_min (lt_min (by linarith only [hrR']) one_pos) (by positivity)
     have ha1 : a ≤ 1 := (min_le_left _ _).trans (min_le_right _ _)
     have har : a ≤ R' - r := (min_le_left _ _).trans (min_le_left _ _)
     have haC : a * (C + 1) ≤ 1 := (le_div_iff₀ (by positivity)).mp (min_le_right _ _)
-    have hac : a * C ≤ 1 := by nlinarith
+    have hac : a * C ≤ 1 := by nlinarith only [haC, ha0]
     have hac0 : 0 ≤ a * C := by positivity
-    have h1 : (a * C) ^ 2 ≤ 1 := by nlinarith
-    have h2 : a ^ 2 ≤ 1 := by nlinarith
-    refine ⟨a, v, ha0, hv, by linarith, ?_, ?_⟩
+    have h1 : (a * C) ^ 2 ≤ 1 := by nlinarith only [hac0, hac]
+    have h2 : a ^ 2 ≤ 1 := by nlinarith only [ha0, ha1]
+    refine ⟨a, v, ha0, hv, by linarith only [har], ?_, ?_⟩
     · calc a ^ 4 * C ^ 2 = a ^ 2 * (a * C) ^ 2 := by ring
         _ ≤ 1 * 1 := mul_le_mul h2 h1 (sq_nonneg _) zero_le_one
         _ = 1 := one_mul 1
-    · have hD : 0 < r + 1 := by linarith
+    · have hD : 0 < r + 1 := by linarith only [hr]
       filter_upwards [hvol (r + 1) hD] with n hn x hx
-      have hx' := riemannianClosedBallOf_mono _ _ (show r ≤ r + 1 by linarith) hx
-      have := hn x hx' a ha0 (by linarith)
+      have hx' := riemannianClosedBallOf_mono _ _ (show r ≤ r + 1 by linarith only) hx
+      have := hn x hx' a ha0 (by linarith only [ha1, hr])
       simpa [ThreeSpace] using this
   obtain ⟨f, hf, P, F, ⟨C0, hC0⟩, hPc, hconn, -, V, N, hV, hVF, φ, hφ, hφF, G, hG0, hG, ψ, hψ,
       hconv⟩ :=
@@ -315,7 +317,8 @@ theorem blowup_core_O9
     filter_upwards [hsurv k] with n hn q hq x
     obtain ⟨a, -, ha, fs, hfs, -, -, hp⟩ := hn.2.2.2.2.2
     have hqθ : q ∈ Icc (-(2 * ((k + 2 : ℕ) : ℝ))) 0 :=
-      ⟨by have := hq.1; push_cast at this ⊢; linarith, hq.2⟩
+      ⟨by have := hq.1; push_cast at this ⊢
+          linarith only [this, (Nat.cast_nonneg k : (0 : ℝ) ≤ k)], hq.2⟩
     have hv := ObservedHistory.mem_Icc_of_mem_window (hR n) ha hqθ
     let w : Icc (0 : ℝ) (H n).horizon :=
       ⟨(t n : ℝ) + q / R n, a.2.1.trans hv.1, hv.2.trans (t n).2.2⟩
@@ -349,7 +352,8 @@ theorem blowup_core_O9
     intro k
     filter_upwards [hsurv k] with n hn s hs z
     have hs' : s ∈ Icc (-(2 * ((k + 2 : ℕ) : ℝ))) 0 :=
-      ⟨by have := hs.1; push_cast at this ⊢; linarith, hs.2⟩
+      ⟨by have := hs.1; push_cast at this ⊢
+          linarith only [this, (Nat.cast_nonneg k : (0 : ℝ) ≤ k)], hs.2⟩
     have hc := hn.2.2.2.1 s hs' z
     have hsq : Real.sqrt (Tensor0SBundle.normSq0S (h k n s) z 4 (metricRm04At (h k n s) z)) ≤
         |K| := by

@@ -184,12 +184,30 @@ theorem exists_uniform_prepared_cap_evolution
     exact (mul_comm q (s - H.time first)).trans_le hh
   by_cases hmarker : Jbig (inc z) ∈
       range (H.backwardSurvivorMap first (H.activeStage stop) hfs first le_rfl hfs)
-  · obtain ⟨hage, hstop, y, hy, last, hle, hla, G, L, hsend, hG,
-      f, hfmap, hinj, hfbirth, hcross, S, hS, hstage, hcurv, Φ, hΦ,
-      hΦval, hmarked, hterminal, Q, hQ, hclose⟩ :=
+  · have survival :=
       hsurvive w hRs hmsm hζs' H first t hbirth Jbig hJbig q q₀ a₀ hq hq₀ hq₀s haq
         hzero parameters records hfixed hlower
         (fun j hj hjt b => (hdelta j hj hjt b).trans (min_le_right _ _)) hderiv z hmarker
+    have hage := survival.1
+    have hstop := survival.2.1
+    obtain ⟨y, hy⟩ := survival.2.2
+    obtain ⟨last, hle, hla, G, L, hslab⟩ := hy.2
+    have hsend := hslab.1
+    have hG := hslab.2.1
+    obtain ⟨f, hfmap, hmaps⟩ := hslab.2.2
+    have hinj := hmaps.1
+    have hfbirth := hmaps.2.1
+    have hcross := hmaps.2.2.1
+    obtain ⟨S, hflow⟩ := hmaps.2.2.2
+    have hS := hflow.1
+    have hstage := hflow.2.1
+    have hcurv := hflow.2.2.1
+    obtain ⟨Φ, hΦ, hlimit⟩ := hflow.2.2.2
+    have hΦval := hlimit.1
+    have hterminal := hlimit.2.2.1
+    obtain ⟨Q, hstandard⟩ := hlimit.2.2.2
+    have hQ := hstandard.1
+    have hclose := hstandard.2
     left
     refine ⟨s, hs, hsTarget, hage, hstop, last, hle, hla.trans hstopTarget, G, L, hsend, hG,
       f, hfmap, hinj, hfbirth, hcross, S, hS, hstage, ?_, Φ, hΦ, hΦval,
@@ -223,12 +241,29 @@ theorem exists_uniform_prepared_cap_evolution
       simpa only [hsc] using
         hderiv j.castSucc hj ((j.castSucc_lt_succ.le.trans hjl).trans hstopTarget) x v
           hvEnd hvTarget (by simpa only [hsc] using hhigh)
-    obtain ⟨i, hf, hil, hpast, f, hfmap, hinj, hfbirth, hcross, S, hS, hSzero,
-      hstage, hcurv, Φ, hΦ, hΦval, hterminal, hdiscarded, Q, hQ, hclose⟩ :=
+    have discarded :=
       hdiscard w hRd hmdm hζd' H first (H.activeStage stop) hfs Jbig hJbig q q₀ a₀ hq hq₀ hq₀d haq
         hzero parameters records hfixed hlower
         (fun j hj hjl b => (hdelta j hj (hjl.trans hstopTarget) b).trans (min_le_left _ _))
         hevents htimeStage hnot
+    obtain ⟨i, hf, hevent⟩ := discarded
+    have hil := hevent.1
+    obtain ⟨f, hfmap, hmaps⟩ := hevent.2.2
+    have hinj := hmaps.1
+    have hfbirth := hmaps.2.1
+    have hcross := hmaps.2.2.1
+    obtain ⟨S, hflow⟩ := hmaps.2.2.2
+    have hS := hflow.1
+    have hSzero := hflow.2.1
+    have hstage := hflow.2.2.1
+    have hcurv := hflow.2.2.2.1
+    obtain ⟨Φ, hΦ, hlimit⟩ := hflow.2.2.2.2
+    have hΦval := hlimit.1
+    have hterminal := hlimit.2.1
+    have hdiscarded := hlimit.2.2.1
+    obtain ⟨Q, hstandard⟩ := hlimit.2.2.2
+    have hQ := hstandard.1
+    have hclose := hstandard.2
     have heventStop : H.time i.succ ≤ s :=
       (H.time_strictMono.monotone hil).trans (H.activeStage_time_le stop)
     have hage : q * (H.time i.succ - H.time first) ≤ Θ :=

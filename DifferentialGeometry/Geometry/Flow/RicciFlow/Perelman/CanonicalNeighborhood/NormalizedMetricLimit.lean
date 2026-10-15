@@ -262,14 +262,15 @@ theorem exists_terminalCurvatureRescaledSequence_metric_limit_of_not_boundedAtDi
   let f := f₀ ∘ shift
   have hf : StrictMono f := hf₀.comp hshift
   let x := fun i => x₀ (shift i)
+  let Q (i : ℕ) : ℝ := (X.term (f i)).S.scalar 0 (x i)
   let r := r₀ ∘ shift
   have hr := fun i => hr₀ (shift i)
   have hlarge := hlarge₀.comp hshift.tendsto_atTop
   have hQr := hQr₀.comp hshift.tendsto_atTop
   have hcontrol := fun i => hcontrol₀ (shift i)
-  have hQone : ∀ i, 1 ≤ (X.term (f i)).S.scalar 0 (x i) := fun i =>
+  have hQone : ∀ i, 1 ≤ Q i := fun i =>
     hN (shift i) (Nat.le_add_left N i)
-  let hQ : ∀ i, 0 < (X.term (f i)).S.scalar 0 (x i) := fun i => (hr i).2.2.2
+  let hQ : ∀ i, 0 < Q i := fun i => (hr i).2.2.2
   let Y := X.terminalCurvatureRescaledSequence f x hQ
   have hjets := rescaled_sequence_local_jets X f hf x hQ r (fun i => (hr i).1)
     hlarge hQr (fun i y hy => (hcontrol i y hy).2) B hB
@@ -284,7 +285,7 @@ theorem exists_terminalCurvatureRescaledSequence_metric_limit_of_not_boundedAtDi
   · apply KappaSolutions.pointedScalar_base_eq_of_metricCG_canonical_domains
       P.convergence.metrics hcanonical
     intro i
-    change metricScalarAt (scaleMetric ((X.term (f (P.subseq i))).S.scalar 0 (x (P.subseq i)))
+    change metricScalarAt (scaleMetric (Q (P.subseq i))
       (hQ (P.subseq i)) ((X.term (f (P.subseq i))).S.base.metric 0)) (x (P.subseq i)) = 1
     rw [metricScalarAt_scaleMetric]
     exact inv_mul_cancel₀ (hQ (P.subseq i)).ne'
@@ -299,19 +300,19 @@ theorem exists_terminalCurvatureRescaledSequence_metric_limit_of_not_boundedAtDi
     have hy := hi.2 (mem_image_of_mem (P.maps.map i) (mem_singleton y))
     let z : (X.term (f (P.subseq i))).M := P.maps.map i y
     have hscal := (hcontrol (P.subseq i) z (hbi z hy)).2
-    change metricScalarAt (scaleMetric ((X.term (f (P.subseq i))).S.scalar 0 (x (P.subseq i)))
+    change metricScalarAt (scaleMetric (Q (P.subseq i))
       (hQ (P.subseq i)) ((X.term (f (P.subseq i))).S.base.metric 0)) z ≤ 2
     rw [metricScalarAt_scaleMetric]
     calc
-      _ ≤ ((X.term (f (P.subseq i))).S.scalar 0 (x (P.subseq i)))⁻¹ *
-          (2 * (X.term (f (P.subseq i))).S.scalar 0 (x (P.subseq i))) :=
+      _ ≤ (Q (P.subseq i))⁻¹ *
+          (2 * Q (P.subseq i)) :=
         mul_le_mul_of_nonneg_left hscal (inv_nonneg.mpr (hQ (P.subseq i)).le)
-      _ = 2 * (((X.term (f (P.subseq i))).S.scalar 0 (x (P.subseq i)))⁻¹ *
-          (X.term (f (P.subseq i))).S.scalar 0 (x (P.subseq i))) := by ring
+      _ = 2 * ((Q (P.subseq i))⁻¹ *
+          Q (P.subseq i)) := by ring
       _ = 2 := by rw [inv_mul_cancel₀ (hQ (P.subseq i)).ne', mul_one]
   · apply sectional_nonnegative_of_pointed_admissible_pinching
       P.convergence.metrics hcanonical hPhi
-      (fun i => (X.term (f i)).S.scalar 0 (x i) * X.scale (f i))
+      (fun i => Q i * X.scale (f i))
       (fun i => mul_pos (hQ i) (X.scale_pos (f i)))
       ((hlarge.atTop_mul_atTop₀ (X.scale_tendsto.comp hf.tendsto_atTop)).comp
         P.strictMono.tendsto_atTop)

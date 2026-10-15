@@ -925,10 +925,20 @@ theorem hgapJF8_cond_noJ10_of_producers_P6JB {P : OrientedThreeStage.{u}} {g : P
                 ENNReal.ofReal (L n / Real.sqrt (R n)))) :
     hgapJF8_cond_noJ10_P6JK F q (p6FineEta_C11GT6 ε) (p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε))
       (p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε))
-      (p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε)).toNNReal ε C1 C2 Ctime T₀ Qt :=
-  hgapJF8_cond_noJ10_of_noJ10_P6JB
-    (hgapJF8_noJ10_of_producers_P6JB hanti hδq records hP5L S
-      εcut Dcut mcut W hshift hoffset hTower ha₀ hHI hT₀ hJ11F8 hJ15F8 hOpenF8J)
+      (p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε)).toNNReal ε C1 C2 Ctime T₀ Qt := by
+  have h := hgapJF8_noJ10_of_producers_P6JB
+    (P := P) (g := g) (F := F) (q := q)
+    (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
+    (pBase := pBase) (Cc := Cc) (a₀ := a₀) (T₀ := T₀) (Qt := Qt)
+    hanti hδq records hP5L S
+    εcut Dcut mcut W hshift hoffset hTower ha₀ hHI hT₀ hJ11F8 hJ15F8 hOpenF8J
+  exact hgapJF8_cond_noJ10_of_noJ10_P6JB
+    (P := P) (g := g) (F := F) (q := q)
+    (η₁ := p6FineEta_C11GT6 ε)
+    (C1₁ := p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε))
+    (C2₁ := p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε))
+    (Ctime₁ := (p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε)).toNNReal)
+    (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime) (T₀ := T₀) (Qt := Qt) h
 
 end ObservedHistory
 

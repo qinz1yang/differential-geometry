@@ -342,132 +342,92 @@ lemma covGrad_covDeriv_leadingSlot_secondOrder_eq_abstract
             (unitEvalSection (I := I) (M := M) g s S) x
             ((covApply (LeviCivita (I := I) g) (covApply (LeviCivita (I := I) g) B B) w) x) := by
   classical
-  have hCwsm : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (covApply (LeviCivita (I := I) g) B w)) :=
-    covApply_contMDiff (cov := LeviCivita (I := I) g) hB hw
+  let lc := LeviCivita (I := I) g
+  let nab := Tensor0SNabla.tensor0SCovariantDerivative I M s lc
+  let nab1 := Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1) lc
+  let U := unitGradFieldCovariantTensor (I := I) (M := M) g s S
+  let V := unitEvalSection (I := I) (M := M) g s S
+  let Cw := covApply lc B w
+  let BB := covApply lc B B
+  change _ =
+    nab.toFun (covApply nab B (covApply nab w V)) x (B x)
+      - (2 : ℝ) • nab.toFun (covApply nab Cw V) x (B x)
+      + nab.toFun V x (covApply lc B Cw x)
+      - nab.toFun (covApply nab w V) x (BB x)
+      + nab.toFun V x (covApply lc BB w x)
+  have hCwsm : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Cw) :=
+    covApply_contMDiff (cov := lc) hB hw
+  have hBBsm : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% BB) :=
+    covApply_contMDiff (cov := lc) hB hB
   have hUsm : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel (s + 1) ℝ E)) ∞
       (fun y : M => TotalSpace.mk' (Tensor0SModel (s + 1) ℝ E)
-        (E := fun z : M => Tensor0SSpace (s + 1) I z) y
-        (unitGradFieldCovariantTensor (I := I) (M := M) g s S y)) :=
+        (E := fun z : M => Tensor0SSpace (s + 1) I z) y (U y)) :=
     contMDiff_unitGradFieldCovariantTensor (I := I) (M := M) g s S
   have hBUsm : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel (s + 1) ℝ E)) ∞
       (fun y : M => TotalSpace.mk' (Tensor0SModel (s + 1) ℝ E)
-        (E := fun z : M => Tensor0SSpace (s + 1) I z) y
-        (covApply (Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1)
-          (LeviCivita (I := I) g)) B (unitGradFieldCovariantTensor (I := I) (M := M) g s S) y)) :=
-    covApply_contMDiff
-      (cov := Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g))
-      hB hUsm
+        (E := fun z : M => Tensor0SSpace (s + 1) I z) y (covApply nab1 B U y)) :=
+    covApply_contMDiff (cov := nab1) hB hUsm
   have hcurBU : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] Tensor0SModel s ℝ E)) ∞
       (fun y : M => TotalSpace.mk' (E →L[ℝ] Tensor0SModel s ℝ E)
         (E := fun z : M => (TangentSpace I z →L[ℝ] Tensor0SSpace s I z)) y
-        (Tensor0SNabla.curriedSection I M
-          (covApply (Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1)
-            (LeviCivita (I := I) g)) B (unitGradFieldCovariantTensor (I := I) (M := M) g s S)) y)) :=
+        (Tensor0SNabla.curriedSection I M (covApply nab1 B U) y)) :=
     (Tensor0SNabla.contMDiff_curriedSection_iff_section (I := I) (M := M)
-      (covApply (Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1)
-        (LeviCivita (I := I) g)) B (unitGradFieldCovariantTensor (I := I) (M := M) g s S))).mp hBUsm
-  rw [tensorSecondCovDeriv_covGrad_unit_eval (I := I) (M := M) g s S hB x]
-  rw [map_sub, sub_apply]
-  rw [curry_covDeriv_succ_eq_covDeriv_curriedSection_sub_connCorrection (I := I) (M := M) g s
-    (covApply (Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1)
-      (LeviCivita (I := I) g)) B (unitGradFieldCovariantTensor (I := I) (M := M) g s S))
-    (Vfield := B) (Y := w) (x := x)
-    ((hcurBU x).mdifferentiableAt (by simp))
-    ((hB x).mdifferentiableAt (by simp)) ((hw x).mdifferentiableAt (by simp))]
-  rw [show (Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g)).toFun
-        (unitGradFieldCovariantTensor (I := I) (M := M) g s S) x
-        ((LeviCivita (I := I) g).toFun B x (B x)) =
-      (Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g)).toFun
-        (unitGradFieldCovariantTensor (I := I) (M := M) g s S) x
-        ((covApply (LeviCivita (I := I) g) B B) x) from rfl]
-  rw [curry_covDeriv_succ_eq_covDeriv_curriedSection_sub_connCorrection (I := I) (M := M) g s
-    (unitGradFieldCovariantTensor (I := I) (M := M) g s S)
-    (Vfield := covApply (LeviCivita (I := I) g) B B) (Y := w) (x := x)
-    ((contMDiff_curried_unitGradFieldCovariantTensor (I := I) (M := M) g s S x).mdifferentiableAt (by simp))
-    ((covApply_contMDiff (cov := LeviCivita (I := I) g) hB hB x).mdifferentiableAt (by simp))
-    ((hw x).mdifferentiableAt (by simp))]
-  rw [show (fun y : M => Tensor0SNabla.curriedSection I M
-        (covApply (Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1)
-          (LeviCivita (I := I) g)) B (unitGradFieldCovariantTensor (I := I) (M := M) g s S)) y (w y)) =
-      (fun y : M =>
-        (Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)).toFun
-            (covApply (Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)) w
-              (unitEvalSection (I := I) (M := M) g s S)) y (B y) -
-          (Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)).toFun
-            (unitEvalSection (I := I) (M := M) g s S) y
-            ((covApply (LeviCivita (I := I) g) B w) y)) from
-    funext (fun y => curry_covApply_unitGradFieldCovariantTensor_eq_abstractHess (I := I) (M := M) g s S hB hw
-      y)]
-  rw [show ((LeviCivita (I := I) g).toFun w x (B x)) = (covApply (LeviCivita (I := I) g) B w x)
-    from rfl]
-  rw [curry_covApply_unitGradFieldCovariantTensor_eq_abstractHess (I := I) (M := M) g s S
-    (w := covApply (LeviCivita (I := I) g) B w) hB hCwsm x]
-  rw [curriedSection_unitGradFieldCovariantTensor_eq_covApply_abstract (I := I) (M := M) g s S w]
-  rw [curriedSection_unitGradFieldCovariantTensor_apply (I := I) (M := M) g s S x
-    ((LeviCivita (I := I) g).toFun w x ((covApply (LeviCivita (I := I) g) B B) x))]
+      (covApply nab1 B U)).mp hBUsm
   have hVsm : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel s ℝ E)) ∞
       (fun y : M => TotalSpace.mk' (Tensor0SModel s ℝ E)
-        (E := fun z : M => Tensor0SSpace s I z) y (unitEvalSection (I := I) (M := M) g s S y)) :=
+        (E := fun z : M => Tensor0SSpace s I z) y (V y)) :=
     contMDiff_unitEvalSection (I := I) (M := M) g s S
-  have hwVsm : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel s ℝ E)) ∞
-      (fun y : M => TotalSpace.mk' (Tensor0SModel s ℝ E)
-        (E := fun z : M => Tensor0SSpace s I z) y
-        (covApply (Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)) w
-          (unitEvalSection (I := I) (M := M) g s S) y)) :=
-    covApply_contMDiff
-      (cov := Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)) hw hVsm
-  have hCwVsm : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel s ℝ E)) ∞
-      (fun y : M => TotalSpace.mk' (Tensor0SModel s ℝ E)
-        (E := fun z : M => Tensor0SSpace s I z) y
-        (covApply (Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g))
-          (covApply (LeviCivita (I := I) g) B w)
-          (unitEvalSection (I := I) (M := M) g s S) y)) :=
-    covApply_contMDiff
-      (cov := Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)) hCwsm hVsm
-  have hsplitB : (Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)).toFun
-        (fun y : M =>
-          (Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)).toFun
-              (covApply (Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)) w
-                (unitEvalSection (I := I) (M := M) g s S)) y (B y) -
-            (Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)).toFun
-              (unitEvalSection (I := I) (M := M) g s S) y
-              ((covApply (LeviCivita (I := I) g) B w) y)) x (B x) =
-      (Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)).toFun
-          (covApply (Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)) B
-            (covApply (Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)) w
-              (unitEvalSection (I := I) (M := M) g s S))) x (B x) -
-        (Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)).toFun
-          (covApply (Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g))
-            (covApply (LeviCivita (I := I) g) B w)
-            (unitEvalSection (I := I) (M := M) g s S)) x (B x) := by
-    have h1 := (covApply_covApply_contMDiff
-      (cov := Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g))
-      hB hw hVsm x).mdifferentiableAt (by simp)
-    have h2 := (covApply_contMDiff
-      (cov := Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g))
-      hCwsm hVsm x).mdifferentiableAt (by simp)
-    rw [show (fun y : M =>
-          (Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)).toFun
-              (covApply (Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)) w
-                (unitEvalSection (I := I) (M := M) g s S)) y (B y) -
-            (Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)).toFun
-              (unitEvalSection (I := I) (M := M) g s S) y
-              ((covApply (LeviCivita (I := I) g) B w) y)) =
-        covApply (Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)) B
-            (covApply (Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)) w
-              (unitEvalSection (I := I) (M := M) g s S)) -
-          covApply (Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g))
-            (covApply (LeviCivita (I := I) g) B w)
-            (unitEvalSection (I := I) (M := M) g s S) from by
-      funext y; simp only [Pi.sub_apply, covApply_apply]]
-    rw [cov_toFun_sub
-      (Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)) h1 h2]
-    simp only [sub_apply]
-  rw [hsplitB]
-  rw [show ((LeviCivita (I := I) g).toFun w x ((covApply (LeviCivita (I := I) g) B B) x)) =
-      (covApply (LeviCivita (I := I) g) (covApply (LeviCivita (I := I) g) B B) w x) from rfl]
-  simp only [two_smul]
-  abel
+  have hsection :
+      (fun y : M => Tensor0SNabla.curriedSection I M (covApply nab1 B U) y (w y)) =
+        covApply nab B (covApply nab w V) - covApply nab Cw V := by
+    funext y
+    exact curry_covApply_unitGradFieldCovariantTensor_eq_abstractHess
+      (I := I) (M := M) g s S hB hw y
+  have hfirst : nab.toFun
+      (fun y : M => Tensor0SNabla.curriedSection I M (covApply nab1 B U) y (w y)) x (B x) =
+      nab.toFun (covApply nab B (covApply nab w V)) x (B x) -
+        nab.toFun (covApply nab Cw V) x (B x) := by
+    have h1 := (covApply_covApply_contMDiff (cov := nab) hB hw hVsm x).mdifferentiableAt
+      (by simp)
+    have h2 := (covApply_contMDiff (cov := nab) hCwsm hVsm x).mdifferentiableAt (by simp)
+    rw [hsection]
+    exact congrArg (fun D : TangentSpace I x →L[ℝ] Tensor0SSpace s I x => D (B x))
+      (cov_toFun_sub nab h1 h2)
+  have hcorrection :
+      Tensor0SNabla.curriedSection I M (covApply nab1 B U) x (Cw x) =
+        nab.toFun (covApply nab Cw V) x (B x) - nab.toFun V x (covApply lc B Cw x) :=
+    curry_covApply_unitGradFieldCovariantTensor_eq_abstractHess
+      (I := I) (M := M) g s S (w := Cw) hB hCwsm x
+  have hleading : tensor0SCurry (I := I) (M := M) s x
+      (nab1.toFun (covApply nab1 B U) x (B x)) (w x) =
+        (nab.toFun (covApply nab B (covApply nab w V)) x (B x) -
+          nab.toFun (covApply nab Cw V) x (B x)) -
+        (nab.toFun (covApply nab Cw V) x (B x) - nab.toFun V x (covApply lc B Cw x)) := by
+    calc
+      _ = nab.toFun
+          (fun y : M => Tensor0SNabla.curriedSection I M (covApply nab1 B U) y (w y)) x (B x) -
+          Tensor0SNabla.curriedSection I M (covApply nab1 B U) x (Cw x) :=
+        curry_covDeriv_succ_eq_covDeriv_curriedSection_sub_connCorrection
+          (I := I) (M := M) g s (covApply nab1 B U) (Vfield := B) (Y := w) (x := x)
+          ((hcurBU x).mdifferentiableAt (by simp))
+          ((hB x).mdifferentiableAt (by simp)) ((hw x).mdifferentiableAt (by simp))
+      _ = _ := congrArg₂ (fun a b : Tensor0SSpace s I x => a - b) hfirst hcorrection
+  have hBB : tensor0SCurry (I := I) (M := M) s x (nab1.toFun U x (BB x)) (w x) =
+      nab.toFun (covApply nab w V) x (BB x) - nab.toFun V x (covApply lc BB w x) :=
+    curry_covApply_unitGradFieldCovariantTensor_eq_abstractHess
+      (I := I) (M := M) g s S (B := BB) hBBsm hw x
+  rw [tensorSecondCovDeriv_covGrad_unit_eval (I := I) (M := M) g s S hB x,
+    map_sub, sub_apply]
+  change tensor0SCurry (I := I) (M := M) s x
+      (nab1.toFun (covApply nab1 B U) x (B x)) (w x) -
+      tensor0SCurry (I := I) (M := M) s x (nab1.toFun U x (BB x)) (w x) = _
+  rw [hleading, hBB]
+  have hcancel (a b c d e : Tensor0SSpace s I x) :
+      (a - b - (b - c)) - (d - e) = a - (2 : ℝ) • b + c - d + e := by
+    simp only [two_smul]
+    abel
+  exact hcancel _ _ _ _ _
+
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem covGrad_covDeriv_leadingSlot_secondOrder_commutation

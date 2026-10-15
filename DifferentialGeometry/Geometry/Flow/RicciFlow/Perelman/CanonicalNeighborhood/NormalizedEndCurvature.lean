@@ -177,6 +177,25 @@ private theorem eventually_source_ball_capture_on_open_end
     (fun _ _ => rfl) ⟨X.interval ∘ f, fun i => X.term (f i)⟩ F hsrc hcmp
     hr hcompact hcover hx ha hquant
 
+private theorem normalized_end_scaled_square_bound {a : ℝ}
+    (ha : 0 < a) (ha1 : a ≤ 1 / 2) : (16 * a) ^ 2 ≤ 64 := by
+  nlinarith only [ha, ha1]
+
+private theorem normalized_end_scalar_interval {Q : ℝ} (hQ : 0 < Q) :
+    Q / 2 < Q ∧ Q < 2 * Q := by
+  constructor <;> linarith only [hQ]
+
+private theorem normalized_end_curvature_radius_bound {a c Q : ℝ}
+    (ha : 0 < a) (hac : a ≤ c / 4) (hQ : 0 < Q) :
+    2 * a / Real.sqrt Q ≤ c / Real.sqrt (2 * Q) := by
+  have hs : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
+  apply (div_le_div_iff₀ hs (Real.sqrt_pos.mpr (by positivity))).mpr
+  have hsqrt : Real.sqrt (2 * Q) ≤ 2 * Real.sqrt Q := by
+    apply (Real.sqrt_le_iff).mpr
+    exact ⟨by positivity, by nlinarith only [Real.sq_sqrt hQ.le, hQ]⟩
+  nlinarith only [mul_le_mul_of_nonneg_left hsqrt (by positivity : 0 ≤ 2 * a),
+    mul_le_mul_of_nonneg_right hac hs.le]
+
 theorem exists_parabolic_curvature_bound_on_normalized_end {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar a tau C : ℝ, 0 < epsStar ∧ 0 < a ∧ a ≤ 1 / 2 ∧ 0 < tau ∧ 0 < C ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
@@ -248,8 +267,8 @@ theorem exists_parabolic_curvature_bound_on_normalized_end {kappa : ℝ} (hkappa
   have hquant' : ∀ᶠ n in atTop,
       (16 * a) ^ 2 < Q n * dist (x n : UniformSpace.Completion W) q ^ 2 := by
     filter_upwards [hquant] with n hn
-    have hs : (16 * a) ^ 2 ≤ 64 := by nlinarith only [ha, ha1]
-    linarith only [hs, hn]
+    exact (normalized_end_scaled_square_bound ha ha1).trans_lt
+      (lt_trans (by norm_num : (64 : ℝ) < 196) hn)
   have hcapture := eventually_source_ball_capture_on_open_end
     X.toFlowSequence L maps hcomp W hr hcompact hcover hx ha hquant'
   have hwindow := hf.tendsto_atTop (hprop eps heps hle sigma hsigma Phi hPhi X)
@@ -258,22 +277,15 @@ theorem exists_parabolic_curvature_bound_on_normalized_end {kappa : ℝ} (hkappa
   refine ⟨hQn, hK, hradial, ?_⟩
   have hscalar := KappaSolutions.pointedScalar_tendsto_of_metricCG_canonical_domains
     conv hcanonical (x n : L.M)
+  have hscalar_bounds := normalized_end_scalar_interval hQpos
   have hscalar' : ∀ᶠ i in atTop,
       (X.term (f i)).S.scalar 0 (maps.partialDiffeomorph i (x n : L.M)) ∈ Ioo (Q n / 2) (2 * Q n) :=
-    hscalar.eventually (Ioo_mem_nhds (by dsimp only [Q]; linarith only [hQpos])
-      (by dsimp only [Q]; linarith only [hQpos]))
+    hscalar.eventually (Ioo_mem_nhds hscalar_bounds.1 hscalar_bounds.2)
   filter_upwards [hcap, hwindow, hscalar'] with i hcap_i hwin_i hscalar_i
-  obtain ⟨hcarrier, hcurv⟩ := hwin_i (2 * Q n) (by linarith only [hQn])
+  obtain ⟨hcarrier, hcurv⟩ := hwin_i (2 * Q n) (hQn.trans hscalar_bounds.2.le)
     (maps.partialDiffeomorph i (x n : L.M)) hscalar_i.2.le
   have htime : -(c / 2) / Q n = -c / (2 * Q n) := by ring
-  have hs : 0 < Real.sqrt (Q n) := Real.sqrt_pos.mpr hQpos
-  have hrad : 2 * a / Real.sqrt (Q n) ≤ c / Real.sqrt (2 * Q n) := by
-    apply (div_le_div_iff₀ hs (Real.sqrt_pos.mpr (by positivity))).mpr
-    have hsqrt : Real.sqrt (2 * Q n) ≤ 2 * Real.sqrt (Q n) := by
-      apply (Real.sqrt_le_iff).mpr
-      exact ⟨by positivity, by nlinarith only [Real.sq_sqrt hQpos.le, hQpos]⟩
-    nlinarith only [mul_le_mul_of_nonneg_left hsqrt (by positivity : 0 ≤ 2 * a),
-      mul_le_mul_of_nonneg_right hac hs.le]
+  have hrad := normalized_end_curvature_radius_bound ha hac hQpos
   refine ⟨hscalar_i, hcap_i.1, hcap_i.2, ?_, ?_⟩
   · simpa only [← htime, Q] using hcarrier
   · intro t ht y hy
@@ -281,6 +293,6 @@ theorem exists_parabolic_curvature_bound_on_normalized_end {kappa : ℝ} (hkappa
       change t ∈ Icc (-(c / 2) / Q n) 0 at ht
       simpa only [htime] using ht) y
       (hy.trans (ENNReal.ofReal_le_ofReal hrad))
-    nlinarith only [hb]
+    exact hb.trans_eq (show C * (2 * Q n) = (2 * C) * Q n by ring)
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

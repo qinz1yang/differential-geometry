@@ -137,18 +137,9 @@ theorem carrier_product_fields {EZ : Type*} [NormedAddCommGroup EZ] [NormedSpace
   · have hΨq : MDifferentiableAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, EZ)) 𝓘(ℝ, E3) Ψ (q.1, φ q.2) :=
       (hΨ _).mdifferentiableAt hn
     have hφq : MDifferentiableAt (𝓡 2) 𝓘(ℝ, EZ) φ q.2 := (hφ q.2).mdifferentiableAt hn
-    have hD : ∀ u : ℝ × E2, mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3)
-        (fun q : ℝ × S => e.symm (toLp 2 (q.1, ψ q.2))) q u =
-        mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, EZ)) 𝓘(ℝ, E3) Ψ (q.1, φ q.2)
-          (u.1, mfderiv (𝓡 2) 𝓘(ℝ, EZ) φ q.2 u.2) := fun u =>
-      (congrArg (fun f => mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) f q u) hfun).trans
-        (mfderiv_comp_prodMap_id_apply Ψ φ q hΨq hφq u)
-    have hpt : e.symm (toLp 2 (q.1, ψ q.2)) = Ψ (q.1, φ q.2) := congrFun hfun q
-    have hcongr : ∀ (x y : N) (a b c d : E3), x = y → a = c → b = d → bN x a b = bN y c d := by
-      rintro x y a b c d rfl rfl rfl
-      rfl
-    refine (hcongr _ _ _ _ _ _ hpt (hD v) (hD w)).trans ((hΨmet (q.1, φ q.2) _ _).trans ?_)
-    rw [hκ]
+    rw [congrFun hfun q, hfun,
+      mfderiv_comp_prodMap_id_apply Ψ φ q hΨq hφq v,
+      mfderiv_comp_prodMap_id_apply Ψ φ q hΨq hφq w, hΨmet, ← hκ]
 
 /-- **The surface structure of the factor of a slim product model.** -/
 theorem nonempty_slimSurfaceFactor {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M}

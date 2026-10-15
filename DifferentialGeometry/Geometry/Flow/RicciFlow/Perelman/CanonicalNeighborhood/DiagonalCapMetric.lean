@@ -301,6 +301,27 @@ namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.Fini
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
+private theorem diagonal_slab_margin_arithmetic
+    (a B m : ℝ) (ha : 0 ≤ a) (hB : 0 < B) (hm : 10000 ≤ m) :
+    let L := 3 * a + B + m + 1
+    a < L ∧ m < L - a ∧
+      ∀ w : ℝ, 0 < w →
+        let R := L + w
+        let r := R - a
+        L < R ∧ 1 ≤ r ∧ max a r + B < 2 * r := by
+  dsimp only
+  refine ⟨?_, ?_, ?_⟩
+  · linarith only [ha, hB, hm]
+  · linarith only [ha, hB]
+  · intro w hw
+    refine ⟨?_, ?_, ?_⟩
+    · linarith only [hw]
+    · linarith only [ha, hB, hm, hw]
+    · have hra : a ≤ 3 * a + B + m + 1 + w - a := by
+        linarith only [ha, hB, hm, hw]
+      rw [max_eq_right hra]
+      linarith only [ha, hm, hw]
+
 private theorem exists_diagonal_slab_ball_sandwich_and_depth_with_margin
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold I3 ∞ M] [T2Space M]
@@ -323,20 +344,12 @@ private theorem exists_diagonal_slab_ball_sandwich_and_depth_with_margin
   let L := 3 * a + B + m + 1
   have ha : 0 ≤ a := abs_nonneg _
   have hm : 10000 ≤ m := le_max_left _ _
-  have hL : a < L := by dsimp only [L]; linarith
-  have hml : m < L - |p.2| := by change m < L - a; dsimp only [L]; linarith
+  obtain ⟨hL, hml, hbounds⟩ := diagonal_slab_margin_arithmetic a B m ha hB hm
   refine ⟨L,hL,hml,?_⟩
   intro w hw
   let R := L + w
   let r := R - a
-  have hLR : L < R := by dsimp only [R]; linarith
-  have hr : 1 ≤ r := by dsimp only [r,R,L]; linarith
-  have hra : a ≤ r := by dsimp only [r,R,L]; linarith
-  have hBr : B < r := by dsimp only [r,R,L]; linarith
-  have hmargin : max |p.2| (R - |p.2|) + B < 2 * r := by
-    change max a r + B < 2 * r
-    rw [max_eq_right hra]
-    linarith
+  obtain ⟨hLR, hr, hmargin⟩ := hbounds w hw
   refine ⟨R,r,rfl,hLR,hr,?_,?_,?_⟩
   · exact diagonal_ball_subset_slab g d hmetric p le_rfl
   · rintro _ ⟨q,hq,rfl⟩

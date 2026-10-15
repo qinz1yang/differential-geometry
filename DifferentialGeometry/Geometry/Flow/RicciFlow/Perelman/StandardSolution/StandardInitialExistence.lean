@@ -19,6 +19,20 @@ private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 private abbrev S3 := Metric.sphere (0 : E4) 1
 
+private theorem cap_ricciNorm_bound [IsManifold (𝓡 3) ∞ S3]
+    (τ : ℝ) (hτ : 0 ≤ τ)
+    (S : SolutionOn (I := 𝓡 3) (M := S3) (RealTimeInterval.closed 0 τ hτ))
+    (t : ℝ) (y : S3) (B : ℝ)
+    (hR : Real.sqrt (normSq0S (S.base.metric t) y 4 (nablaKRm04Field S t 0 y)) ≤ B) :
+    ricciNorm S t y ≤ 81 * B ^ 2 := by
+  have hRsq := (Real.sqrt_le_iff.mp hR).2
+  have hh := ricTower_normSq_le S t 0 y
+  norm_num only [finrank_euclideanSpace, Fintype.card_fin, Nat.cast_ofNat,
+    Nat.reduceAdd, pow_succ, pow_zero] at hh
+  change ricciNorm S t y ≤ 81 *
+    normSq0S (S.base.metric t) y 4 (nablaKRm04Field S t 0 y) at hh
+  exact hh.trans (mul_le_mul_of_nonneg_left hRsq (by norm_num))
+
 theorem exists_uniform_bounded_complete_cap_limit :
     ∃ τ : ℝ, 0 < τ ∧ ∃ K : ℝ, 0 ≤ K ∧ ∀ _north : S3,
     ∃ g : ℝ → SmoothRiemannianMetric (𝓡 3) E3,
@@ -37,18 +51,9 @@ theorem exists_uniform_bounded_complete_cap_limit :
   obtain ⟨S, hS, _, _, _, _, hRm, bf, hsrc, htgt, cLow, hcLow, co,
     hbound, hcovTail, hzero, hc, hg, hpde, _⟩ := hdata north
   refine ⟨co.gInf, hzero, hc, hg, hpde, ?_⟩
-  have hRicSeq (j : ℕ) (t : ℝ) (ht : t ∈ Icc 0 τ) (y : S3) :
-      ricciNorm (S j) t y ≤ 81 * (B 0) ^ 2 := by
-    have hR := hRm 0 j 0 0 (by norm_num) t ht y
-    change Real.sqrt (normSq0S ((S j).base.metric t) y 4
-      (nablaKRm04Field (S j) t 0 y)) ≤ B 0 at hR
-    have hRsq := (Real.sqrt_le_iff.mp hR).2
-    have hh := ricTower_normSq_le (S j) t 0 y
-    norm_num only [finrank_euclideanSpace, Fintype.card_fin, Nat.cast_ofNat,
-      Nat.reduceAdd, pow_succ, pow_zero] at hh
-    change ricciNorm (S j) t y ≤ 81 *
-      normSq0S ((S j).base.metric t) y 4 (nablaKRm04Field (S j) t 0 y) at hh
-    nlinarith
+  have hRicSeq (j : ℕ) (t : ℝ) (ht : t ∈ Icc 0 τ) (y : S3) :=
+    cap_ricciNorm_bound τ hτ.le (S j) t y (B 0)
+      (hRm 0 j 0 0 (by norm_num) t ht y)
   intro t ht x
   have hconv := co.ricNorm_convergence_at (compactCapPointedMaps north S hS)
     metric bf hsrc htgt 0 τ cLow hcLow hbound hcovTail ht x
@@ -57,10 +62,10 @@ theorem exists_uniform_bounded_complete_cap_limit :
     exact Filter.Eventually.of_forall (fun j => hRicSeq (co.φ j) t ht _)
   have hsqrt : Real.sqrt (normSq0S (co.gInf t) x 2 (metricRicci (co.gInf t) x)) ≤ 9 * B 0 := by
     apply Real.sqrt_le_iff.mpr
-    exact ⟨mul_nonneg (by norm_num) (hB 0), by nlinarith⟩
+    exact ⟨mul_nonneg (by norm_num) (hB 0), by nlinarith only [hRic]⟩
   have hthree := sqrt_normSq_metricRm04_le_ricci_three (co.gInf t) x
     (by change Module.finrank ℝ E3 = 3; exact finrank_euclideanSpace_fin)
-  nlinarith
+  linarith only [hthree, hsqrt]
 
 private theorem equation_through_initial (τ : ℝ) (hτ : 0 < τ)
     (g : ℝ → SmoothRiemannianMetric (𝓡 3) E3)

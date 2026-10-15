@@ -348,31 +348,31 @@ theorem hbd_stage_jointPrefix_gate_P6F4 {P : OrientedThreeStage.{u}} {g : P.Metr
   intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm
     hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ
     hroom hball hdistσ hS
-  choose i hi using hS
+  let i (k : ℕ) : Fin (Kh k).eventCount := Classical.choose (hS k)
+  have hi (k : ℕ) : (σ k : ℝ) = (Kh k).time (i k).succ := Classical.choose_spec (hS k)
   have hvolK := fun k => seedVol_of_orig_P6F4 (Ho k) (hr k) (hc k) (hvolo k)
   have hTn2K : ∀ k, 2 < (Tn k : ℝ) := fun k =>
     tn_gt_two_of_orig_P6F4 (Ho k) (hc k) (htime k)
   have hnrK : ∀ k (w : ℝ), (Tn k : ℝ) - 1 ^ 2 / 2 ≤ w → w ≤ (Tn k : ℝ) →
       q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k) ≤ 1 := fun k =>
-    nrGate_of_rescale_P6F4 hanti (hc k) (hTn2K k).le (by linarith [hRr k]) (hQρ k)
+    nrGate_of_rescale_P6F4 hanti (hc k) (hTn2K k).le
+      ((le_add_of_nonneg_left (Nat.cast_nonneg k)).trans (hRr k)) (hQρ k)
   have hTc : ∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ) := fun k => by
     have e : c k * (Tn k : ℝ) = Tno k := by
       change r k ^ 2 * ((Tno k : ℝ) / r k ^ 2) = Tno k
-      field_simp [(hr k).ne']
+      rw [mul_comm, div_mul_cancel₀ _ (hc k).ne']
     rw [e]
     exact hlate k
   have hlate' : Tendsto (fun k => c k * (Kh k).time (i k).succ) atTop atTop := by
     refine tendsto_atTop_mono (fun k => ?_)
       ((tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop).atTop_div_const
         two_pos)
-    have hck := hc k
-    have has' : (aSeed k : ℝ) ≤ σ k := Subtype.coe_le_coe.mpr (has k)
-    have hcl := hclock k
-    have h1k := h1 k
-    have hT := hTc k
     rw [← hi k]
-    nlinarith [mul_le_mul_of_nonneg_left has' hck.le,
-      mul_nonneg hck.le (by nlinarith : (0 : ℝ) ≤ (Tn k : ℝ) - 2)]
+    have hhalf : (Tn k : ℝ) / 2 ≤ (σ k : ℝ) := by
+      have has' : (aSeed k : ℝ) ≤ σ k := Subtype.coe_le_coe.mpr (has k)
+      linarith only [hclock k, (hTn2K k).le, has']
+    have hscaled := mul_le_mul_of_nonneg_left hhalf (hc k).le
+    linarith only [hTc k, hscaled]
   have hloc : ∀ᶠ k in atTop, aSeed k < σ k → 0 < L k →
       LeftLocalizedBadAt_CXST (fun t : Icc (0 : ℝ) (Kh k).horizon => (t : ℝ))
         (fun t z => ¬ ∃ W : SpatialCanonicalWitness
@@ -388,16 +388,15 @@ theorem hbd_stage_jointPrefix_gate_P6F4 {P : OrientedThreeStage.{u}} {g : P.Metr
         (riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
           ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
             ((Kh k).activeStage_mono (hsT k))) (y k)) := by
-    filter_upwards [hcapWL ind c hc i hlate', hcenE ind c hc Tn pT hTc aSeed haT hclock h1 hsm
-      seedTrace σ y R hsT has L hRdef hRpos hRr hL hsel hgood hwin hwin' hroomT hradii i hi,
-      hfootE A hA ind c hc Tn pT hTc aSeed haT hclock h1 hsm hvolK hTn2K hnrK seedTrace σ y R hsT
-          has L hRdef hRpos hRr
-      hL hsel hgood hwin hwin' hroomT hradii hdistσ i hi,
-      htransE ind c hc Tn pT hTc aSeed haT hclock h1 hsm seedTrace σ y R hsT has L hRdef hRpos hRr
-      hL hsel hgood hwin hwin' hroomT hradii i hi]
-      with k hW hE hF hT
-    intro hak _
-    choose pp Rc hW using hW
+    refine ((hcapWL ind c hc i hlate').and
+      ((hcenE ind c hc Tn pT hTc aSeed haT hclock h1 hsm seedTrace σ y R hsT has L hRdef hRpos hRr
+        hL hsel hgood hwin hwin' hroomT hradii i hi).and
+      ((hfootE A hA ind c hc Tn pT hTc aSeed haT hclock h1 hsm hvolK hTn2K hnrK seedTrace σ y R
+        hsT has L hRdef hRpos hRr hL hsel hgood hwin hwin' hroomT hradii hdistσ i hi).and
+      (htransE ind c hc Tn pT hTc aSeed haT hclock h1 hsm seedTrace σ y R hsT has L hRdef hRpos hRr
+        hL hsel hgood hwin hwin' hroomT hradii i hi)))).mono ?_
+    rintro k ⟨hW, hE, hF, hT⟩ hak _
+    obtain ⟨pp, Rc, hW⟩ := hW
     rw [hRdef k] at hE ⊢
     exact Rc.stage_localizedBad_trans_P6HB4 hW (haT k) (seedTrace k) (hsT k) (has k) (y k)
       (hi k) hak hE hF hT (hsel k)

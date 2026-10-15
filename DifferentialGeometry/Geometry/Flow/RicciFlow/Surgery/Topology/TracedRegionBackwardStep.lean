@@ -491,9 +491,11 @@ theorem exists_backwardPointTrace_scalar_le_two_mul_of_backward_step_of_no_event
   refine ⟨A, hscal, hall, hcross, ?_⟩
   intro s hs w hw ξ
   have hK : 0 ≤ 8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * (Q * R₀) := by
-    have := hphi.pos 0
-    have := hphi.pos 1
-    exact mul_nonneg (by positivity) (by linarith)
+    have hphi01 : 0 ≤ 1 + phi 1 + phi 0 :=
+      add_nonneg (add_nonneg zero_le_one (hphi.pos 1).le) (hphi.pos 0).le
+    exact mul_nonneg
+      (mul_nonneg (mul_nonneg (by norm_num) (Real.sqrt_nonneg 3)) hphi01)
+      (zero_le_one.trans hQR)
   have hbound : ∀ r ∈ Icc (u' : ℝ) u,
       normSq0S (H.toHistory.stageMetric (H.toHistory.activeStage u) r)
           (A.point (H.toHistory.activeStage u) (H.toHistory.activeStage_mono hu'u)
@@ -524,10 +526,12 @@ theorem exists_backwardPointTrace_scalar_le_two_mul_of_backward_step_of_no_event
     (fun i hi => H.time_lt_succ_of_activeStage_eq_castSucc u i hi) u.2.2 hbound hs hw ξ
   rw [Real.sqrt_sq hK] at hd
   have habs : |s - w| ≤ (u : ℝ) - u' :=
-    abs_le.mpr ⟨by linarith [hs.1, hw.2], by linarith [hs.2, hw.1]⟩
+    abs_le.mpr ⟨by simpa only [neg_sub] using (sub_le_sub hs.1 hw.2),
+      sub_le_sub hs.2 hw.1⟩
   have hexp : Real.exp (18 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * (Q * R₀)) * |s - w|) ≤
       Real.exp (18 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * (Q * R₀)) * ((u : ℝ) - u')) :=
-    Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left habs (by linarith))
+    Real.exp_le_exp.mpr
+      (mul_le_mul_of_nonneg_left habs (mul_nonneg (by norm_num) hK))
   exact hd.trans (mul_le_mul_of_nonneg_right hexp (metric_inner_self_nonneg _ _ _))
 
 end RetainedCoreHistory

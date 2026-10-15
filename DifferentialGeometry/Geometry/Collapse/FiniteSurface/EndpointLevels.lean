@@ -159,7 +159,7 @@ theorem isPathConnected_sphere_of_endpoint
     exact h3
   obtain ⟨V, -, -, O, -, hAO, -, Φ, hΦ, hΦ0, -, -, -, hcont, hspec, -⟩ :=
     exists_endpoint_field g hr hnorm hsec hδ hδ' hq0 hqnn hdist hdense
-  have ha' : a ∈ Icc (1 / 2 : ℝ) (37 / 4) := ⟨by linarith [ha.1], by linarith [ha.2]⟩
+  have ha' : a ∈ Icc (1 / 2 : ℝ) (37 / 4) := ⟨by linarith only [ha.1], by linarith only [ha.2]⟩
   have hset : {x : M | infDist x ({z₀} : Set M) = a} = sphere z₀ a := by
     ext y
     change infDist y ({z₀} : Set M) = a ↔ _
@@ -174,12 +174,12 @@ theorem isPathConnected_sphere_of_endpoint
     refine ⟨hAO hx', fun hxz => ?_⟩
     rw [mem_singleton_iff] at hxz
     rw [hxz, infDist_singleton, dist_self] at hx
-    linarith [ha.1]
-  · obtain ⟨u, -, hiso, hz⟩ := exists_endpoint_far_segment g hr hnorm (by linarith) hq0 hqnn hdist
+    linarith only [ha.1, hx]
+  · obtain ⟨u, -, hiso, hz⟩ := exists_endpoint_far_segment g hr hnorm (by linarith only [hδ']) hq0 hqnn hdist
       hdense
     refine ⟨g.expMap (⟨z₀, a • u⟩ : TangentBundle I M), ?_⟩
-    have h1 := hiso 0 ⟨le_rfl, by norm_num⟩ a ⟨by linarith [ha.1], by linarith [ha.2]⟩
-    rw [hz, zero_sub, abs_neg, abs_of_nonneg (by linarith [ha.1])] at h1
+    have h1 := hiso 0 ⟨le_rfl, by norm_num⟩ a ⟨by linarith only [ha.1], by linarith only [ha.2]⟩
+    rw [hz, zero_sub, abs_neg, abs_of_nonneg (by linarith only [ha.1])] at h1
     change infDist _ ({z₀} : Set M) = a
     rw [infDist_singleton, dist_comm, h1]
   · have hxa : dist z₀ x = a := by
@@ -190,7 +190,7 @@ theorem isPathConnected_sphere_of_endpoint
       have h := hy
       change infDist y ({z₀} : Set M) = a at h
       rwa [infDist_singleton, dist_comm] at h
-    have hxy := dist_le_three_mul_of_level hq0 hqnn hdist (by linarith [ha.2]) hxa hya
+    have hxy := dist_le_three_mul_of_level hq0 hqnn hdist (by linarith only [ha.2]) hxa hya
     obtain ⟨u, -, hiso, hend⟩ :=
       Bundle.ContMDiffRiemannianMetric.exists_unit_segment_expMap g hr hnorm x y
     set d := dist x y with hd
@@ -206,7 +206,8 @@ theorem isPathConnected_sphere_of_endpoint
     rintro _ ⟨t, ht, rfl⟩
     beta_reduce
     have hd0 : 0 ≤ d := dist_nonneg
-    have htd : t * d ∈ Icc 0 d := ⟨mul_nonneg ht.1 hd0, by nlinarith [ht.2]⟩
+    have htd : t * d ∈ Icc 0 d := ⟨mul_nonneg ht.1 hd0, by
+      simpa only [one_mul] using mul_le_mul_of_nonneg_right ht.2 hd0⟩
     have h1 := hiso 0 ⟨le_rfl, hd0⟩ (t * d) htd
     rw [h0E, zero_sub, abs_neg, abs_of_nonneg htd.1] at h1
     have h2 : dist x (g.expMap (⟨x, (t * d) • u⟩ : TangentBundle I M)) ≤ 3 * δ :=
@@ -219,6 +220,6 @@ theorem isPathConnected_sphere_of_endpoint
       have := dist_triangle z₀ (g.expMap (⟨x, (t * d) • u⟩ : TangentBundle I M)) x
       rwa [dist_comm (g.expMap (⟨x, (t * d) • u⟩ : TangentBundle I M)) x] at this
     rw [dist_comm]
-    constructor <;> linarith [ha.1, ha.2]
+    constructor <;> linarith only [ha.1, ha.2, hδ', hxa, h2, h3, h4]
 
 end DifferentialGeometry.Geometry.Collapse

@@ -81,20 +81,20 @@ theorem exists_neckAlternatives_or_isCompact_localPull_of_spatialCanonicalWitnes
   have hA : 0 < D + 2 * eps⁻¹ := by positivity
   have hρ : (C + (D + 2 * eps⁻¹) * Real.sqrt C) / Real.sqrt Q < r / L := by
     rw [div_lt_div_iff₀ hsQ hL]
-    linarith
+    simpa only [mul_comm] using hsmall
   have hrL : 0 < r / L := div_pos hr hL
   have hCQ : C / Real.sqrt Q < r / L := by
     refine lt_of_le_of_lt (div_le_div_of_nonneg_right ?_ hsQ.le) hρ
-    have : 0 ≤ (D + 2 * eps⁻¹) * Real.sqrt C := by positivity
-    linarith
+    exact le_add_of_nonneg_right (mul_nonneg hA.le (Real.sqrt_nonneg C))
   have hrad : 2 * Wt.radius ≤ C / Real.sqrt Q := by
     have h1 := Wt.radius_upper
     have h2 : 2 * (C1 / Real.sqrt Q) ≤ 2 * |C1| / Real.sqrt Q := by
       rw [mul_div_assoc']
-      exact div_le_div_of_nonneg_right (by linarith [le_abs_self C1]) hsQ.le
+      exact div_le_div_of_nonneg_right
+        (mul_le_mul_of_nonneg_left (le_abs_self C1) (by norm_num)) hsQ.le
     have h3 : 2 * |C1| / Real.sqrt Q ≤ C / Real.sqrt Q :=
       div_le_div_of_nonneg_right (le_max_left _ _) hsQ.le
-    linarith
+    exact (mul_le_mul_of_nonneg_left h1 (by norm_num)).trans (h2.trans h3)
   rcases neck_alternatives_of_spatialCanonicalWitness Wt hWt with hnk | ⟨w, hwdom, hnkw, hQw, hwQ⟩ |
     ⟨hdom, -⟩
   · obtain ⟨nk⟩ := hnk
@@ -103,7 +103,8 @@ theorem exists_neckAlternatives_or_isCompact_localPull_of_spatialCanonicalWitnes
       apply hcap
       refine lt_of_le_of_lt (hwin g nk y hy) ((ENNReal.ofReal_lt_ofReal_iff hrL).mpr ?_)
       refine lt_of_le_of_lt (div_le_div_of_nonneg_right ?_ hsQ.le) hρ
-      nlinarith
+      exact (le_mul_of_one_le_right hA.le hsC).trans
+        (le_add_of_nonneg_left (zero_le_one.trans hC))
     have hn := hpull nk hin
     rw [hleft z] at hn
     exact Or.inl hn
@@ -117,17 +118,17 @@ theorem exists_neckAlternatives_or_isCompact_localPull_of_spatialCanonicalWitnes
     have hd : riemannianEDistOf g (f z) w < ENNReal.ofReal (C / Real.sqrt Q) :=
       (Wt.inside_ball hwdom).trans_le (ENNReal.ofReal_le_ofReal hrad)
     have hsq : Real.sqrt Q ≤ Real.sqrt C * Real.sqrt (metricScalarAt g w) := by
-      rw [← Real.sqrt_mul (by linarith)]
+      rw [← Real.sqrt_mul (zero_le_one.trans hC)]
       exact Real.sqrt_le_sqrt hQwC
     have hwb : (D + 2 * eps⁻¹) / Real.sqrt (metricScalarAt g w) ≤
         (D + 2 * eps⁻¹) * Real.sqrt C / Real.sqrt Q := by
       rw [div_le_div_iff₀ hsRw hsQ]
-      nlinarith
-    have hC0 : 0 ≤ C / Real.sqrt Q := div_nonneg (by linarith) hsQ.le
+      simpa only [mul_assoc] using mul_le_mul_of_nonneg_left hsq hA.le
+    have hC0 : 0 ≤ C / Real.sqrt Q := div_nonneg (zero_le_one.trans hC) hsQ.le
     have hsum : C / Real.sqrt Q + (D + 2 * eps⁻¹) / Real.sqrt (metricScalarAt g w) ≤
         (C + (D + 2 * eps⁻¹) * Real.sqrt C) / Real.sqrt Q := by
       rw [add_div C]
-      linarith
+      linarith only [hwb]
     have hin : ∀ y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, nk.map y ∈ range f := by
       intro y hy
       apply hcap

@@ -62,21 +62,21 @@ theorem nonempty_positiveComponent_of_compact_nonround_ancientKappa
       _hflow, _hcomparison, _hback, Psi, _hPsi, _C, _hC, _href⟩ :=
     exists_poleEndpoint_strongNecks_or_diagonal_canonical_with_projective_presentation_of_not_round
       F hF hnotround F.basepoint tau htau hescape
-  obtain ⟨f, _hsol, _hnormal, hmass, _hmasslt, _hnoncompact, _hmodels, hcases⟩ := hf
-  rcases hcases with ⟨d, hd, hpotential, _hnecks⟩ | ⟨d, _hd, _hpotential⟩ | ⟨_d, _hd, _hpotential, _htubes, hcaps⟩
+  obtain ⟨f, -, -, hmass, -, -, -, hcases⟩ := hf
+  rcases hcases with ⟨d, hd, hpotential, -⟩ | ⟨d, -, -⟩ | ⟨_d, -, -, -, hcaps⟩
   · obtain ⟨e⟩ := nonempty_diffeomorph_sphere_of_compact_ordinary_cylinder F hF b hb F.basepoint P
       (co.gInf 0) f d (hd 0 le_rfl) hpotential hmass
     exact ⟨positiveComponentOfDiffeomorphSphereThree e⟩
   · obtain ⟨e⟩ := nonempty_antipodal_projectivePlane_diffeomorph
     exact (pointedLimit_not_antipodalProduct_diffeomorph Psi (fun _ => orient)
       ⟨(e.prodCongr (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞)).trans d⟩).elim
-  · obtain ⟨_p, _hp, _L, _r, _Cmodel, _rsource, _Csource, _hL, _hpL, _hr, _hCm,
-      _hrs, _hrsC, _hCs, _cap, _hcore, _htube, _hmap, _hcount, _hchain, _hfar,
-      _hK, _hlim, _B, _hBc, _hUB, hcapSource⟩ := hcaps (1 / 100 : ℝ) (by norm_num) (by norm_num)
+  · obtain ⟨_p, _hp, _L, _r, _Cmodel, _rsource, _Csource, -, -, -, -,
+      -, -, -, _cap, -, -, -, -, -, -,
+      -, -, _B, -, -, hcapSource⟩ := hcaps (1 / 100 : ℝ) (by norm_num) (by norm_num)
     obtain ⟨i, hi⟩ := hcapSource.exists
-    obtain ⟨_hBi, _cap', _hcore', _htube', _hmap', _hcount', _hchain', _hdepth',
-      _Ks, _hKs, _hrad, _hcap, _hextconn, _hextcompact, _hsmooth, _hboundary, _hemb,
-      _G, _hG, _hGo, _hGc, _hGs, e, _heSlab, _heCollar, pr, _hpr, _D, _hD, _heBall⟩ := hi
+    obtain ⟨-, _cap', -, -, -, -, -, -,
+      _Ks, -, -, -, -, -, -, -, -,
+      _G, -, -, -, -, e, -, -, pr, -, _D, -, -⟩ := hi
     exact ⟨positiveComponentOfDiffeomorphProjective F.M pr (Diffeomorph.refl I3 F.M ∞)⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions

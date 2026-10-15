@@ -1002,6 +1002,54 @@ end TermBounds
 
 section BracketBound
 
+private lemma eLpNorm_sub_add_sub_sub_add_sub_le_const
+    {X : Type*} [MeasurableSpace X] (μ : Measure X)
+    (f₁ f₂ f₃ f₄ f₅ f₆ f₇ : X → ℝ) (A : ℝ≥0∞)
+    (D₁ D₂ D₃ D₄ D₅ D₆ D₇ : ℝ)
+    (hD₁_nn : 0 ≤ D₁) (hD₂_nn : 0 ≤ D₂) (hD₃_nn : 0 ≤ D₃)
+    (hD₄_nn : 0 ≤ D₄) (hD₅_nn : 0 ≤ D₅) (hD₆_nn : 0 ≤ D₆)
+    (hD₇_nn : 0 ≤ D₇)
+    (hD₁ : eLpNorm f₁ 2 μ ≤ ENNReal.ofReal D₁ * A)
+    (hD₂ : eLpNorm f₂ 2 μ ≤ ENNReal.ofReal D₂ * A)
+    (hD₃ : eLpNorm f₃ 2 μ ≤ ENNReal.ofReal D₃ * A)
+    (hD₄ : eLpNorm f₄ 2 μ ≤ ENNReal.ofReal D₄ * A)
+    (hD₅ : eLpNorm f₅ 2 μ ≤ ENNReal.ofReal D₅ * A)
+    (hD₆ : eLpNorm f₆ 2 μ ≤ ENNReal.ofReal D₆ * A)
+    (hD₇ : eLpNorm f₇ 2 μ ≤ ENNReal.ofReal D₇ * A) :
+    eLpNorm (fun y => f₁ y - f₂ y + f₃ y - f₄ y - f₅ y + f₆ y - f₇ y) 2 μ
+      ≤ ENNReal.ofReal (D₁ + D₂ + D₃ + D₄ + D₅ + D₆ + D₇) * A := by
+  have hp : (1 : ℝ≥0∞) ≤ 2 := by norm_num
+  have h_tri :
+      eLpNorm (fun y => f₁ y - f₂ y + f₃ y - f₄ y - f₅ y + f₆ y - f₇ y) 2 μ
+        ≤ eLpNorm f₁ 2 μ + eLpNorm f₂ 2 μ + eLpNorm f₃ 2 μ +
+          eLpNorm f₄ 2 μ + eLpNorm f₅ 2 μ + eLpNorm f₆ 2 μ + eLpNorm f₇ 2 μ := by
+    refine le_trans (eLpNorm_sub_le hp) ?_
+    refine add_le_add ?_ (le_refl _)
+    refine le_trans (eLpNorm_add_le hp) ?_
+    refine add_le_add ?_ (le_refl _)
+    refine le_trans (eLpNorm_sub_le hp) ?_
+    refine add_le_add ?_ (le_refl _)
+    refine le_trans (eLpNorm_sub_le hp) ?_
+    refine add_le_add ?_ (le_refl _)
+    refine le_trans (eLpNorm_add_le hp) ?_
+    refine add_le_add ?_ (le_refl _)
+    exact eLpNorm_sub_le hp
+  refine h_tri.trans ?_
+  refine (add_le_add (add_le_add (add_le_add (add_le_add (add_le_add
+    (add_le_add hD₁ hD₂) hD₃) hD₄) hD₅) hD₆) hD₇).trans ?_
+  have hD₁₂ := add_nonneg hD₁_nn hD₂_nn
+  have hD₁₂₃ := add_nonneg hD₁₂ hD₃_nn
+  have hD₁₂₃₄ := add_nonneg hD₁₂₃ hD₄_nn
+  have hD₁₂₃₄₅ := add_nonneg hD₁₂₃₄ hD₅_nn
+  have hD₁₂₃₄₅₆ := add_nonneg hD₁₂₃₄₅ hD₆_nn
+  rw [ENNReal.ofReal_add hD₁₂₃₄₅₆ hD₇_nn,
+    ENNReal.ofReal_add hD₁₂₃₄₅ hD₆_nn,
+    ENNReal.ofReal_add hD₁₂₃₄ hD₅_nn,
+    ENNReal.ofReal_add hD₁₂₃ hD₄_nn,
+    ENNReal.ofReal_add hD₁₂ hD₃_nn,
+    ENNReal.ofReal_add hD₁_nn hD₂_nn]
+  rw [add_mul, add_mul, add_mul, add_mul, add_mul, add_mul]
+
 variable (g : SmoothRiemannianMetric I M) (r s : ℕ)
   (α : M) (P₀ : TensorCompIdx (E := E) r s)
 
@@ -1029,78 +1077,15 @@ private lemma eigenvectorChartRHSNumerator_eLpNorm_le_uniform_unconditional :
     (I := I) (M := M) g r s α P₀
   obtain ⟨D7, hD7_nn, hD7⟩ := eigenvectorChartCrossRightDivergence_eLpNorm_le_uniform_unconditional
     (I := I) (M := M) g r s α P₀
-  refine ⟨D1 + D2 + D3 + D4 + D5 + D6 + D7, by positivity, fun i => ?_⟩
-  set μw : Measure EuclN :=
-    (chartPulledWeightedMeasure (I := I) g α).restrict
-      (chartTargetEuclid (I := I) (M := M) α) with hμw_def
-  have hM1 := eigenvectorChartComponentFun_memLp_unconditional (I := I) (M := M) g r s i α P₀
-  have hM2 := eigenvectorChartCrossLeftContraction_memLp_unconditional (I := I) (M := M) g r s i α P₀
-  have hM3 := eigenvectorChartCrossRightContraction_memLp_unconditional (I := I) (M := M) g r s i α P₀
-  have hM4 := covPrincipalRotationCoeffLimit_memLp_unconditional (I := I) (M := M) g r s i α P₀
-  have hM5 := covLowerOrderRotationValueCoeffLimit_memLp_unconditional (I := I) (M := M) g r s i α P₀
-  have hM6 := eigenvectorChartWeightedDivergence_memLp_unconditional (I := I) (M := M) g r s i α P₀
-  have hM7 := eigenvectorChartCrossRightDivergence_memLp_unconditional (I := I) (M := M) g r s i α P₀
-  rw [← hμw_def] at hM1 hM2 hM3 hM4 hM5 hM6 hM7
-  have hB12 := hM1.sub hM2
-  have hB123 := hB12.add hM3
-  have hB1234 := hB123.sub hM4
-  have hB12345 := hB1234.sub hM5
-  have hB123456 := hB12345.add hM6
-  have h_tri :
-      eLpNorm (eigenvectorChartRHSNumerator (I := I) (M := M) g r s i α P₀) 2 μw
-        ≤ eLpNorm (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀) 2 μw
-          + eLpNorm (eigenvectorChartCrossLeftContraction (I := I) (M := M) g r s i α P₀) 2 μw
-          + eLpNorm (eigenvectorChartCrossRightContraction (I := I) (M := M) g r s i α P₀) 2 μw
-          + eLpNorm (covPrincipalRotationCoeffLimit (I := I) (M := M) g r s i α P₀) 2 μw
-          + eLpNorm (covLowerOrderRotationValueCoeffLimit (I := I) (M := M) g r s i α P₀) 2 μw
-          + eLpNorm (eigenvectorChartWeightedDivergence (I := I) (M := M) g r s i α P₀) 2 μw
-          + eLpNorm (eigenvectorChartCrossRightDivergence (I := I) (M := M)
-              g r s i α P₀) 2 μw := by
-    rw [eigenvectorChartRHSNumerator]
-    refine le_trans (eLpNorm_sub_le (by norm_num)) ?_
-    refine add_le_add ?_ (le_refl _)
-    refine le_trans (eLpNorm_add_le (by norm_num)) ?_
-    refine add_le_add ?_ (le_refl _)
-    refine le_trans (eLpNorm_sub_le (by norm_num)) ?_
-    refine add_le_add ?_ (le_refl _)
-    refine le_trans (eLpNorm_sub_le (by norm_num)) ?_
-    refine add_le_add ?_ (le_refl _)
-    refine le_trans (eLpNorm_add_le (by norm_num)) ?_
-    refine add_le_add ?_ (le_refl _)
-    exact eLpNorm_sub_le (by norm_num)
-  refine le_trans h_tri ?_
-  have h_seven :
-      eLpNorm (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀) 2 μw
-        + eLpNorm (eigenvectorChartCrossLeftContraction (I := I) (M := M) g r s i α P₀) 2 μw
-        + eLpNorm (eigenvectorChartCrossRightContraction (I := I) (M := M) g r s i α P₀) 2 μw
-        + eLpNorm (covPrincipalRotationCoeffLimit (I := I) (M := M) g r s i α P₀) 2 μw
-        + eLpNorm (covLowerOrderRotationValueCoeffLimit (I := I) (M := M) g r s i α P₀) 2 μw
-        + eLpNorm (eigenvectorChartWeightedDivergence (I := I) (M := M) g r s i α P₀) 2 μw
-        + eLpNorm (eigenvectorChartCrossRightDivergence (I := I) (M := M) g r s i α P₀) 2 μw
-      ≤ ENNReal.ofReal D1 *
-            eigenvectorChartRHSELpControl (I := I) (M := M) g r s i α P₀
-          + ENNReal.ofReal D2 *
-            eigenvectorChartRHSELpControl (I := I) (M := M) g r s i α P₀
-          + ENNReal.ofReal D3 *
-            eigenvectorChartRHSELpControl (I := I) (M := M) g r s i α P₀
-          + ENNReal.ofReal D4 *
-            eigenvectorChartRHSELpControl (I := I) (M := M) g r s i α P₀
-          + ENNReal.ofReal D5 *
-            eigenvectorChartRHSELpControl (I := I) (M := M) g r s i α P₀
-          + ENNReal.ofReal D6 *
-            eigenvectorChartRHSELpControl (I := I) (M := M) g r s i α P₀
-          + ENNReal.ofReal D7 *
-            eigenvectorChartRHSELpControl (I := I) (M := M) g r s i α P₀ := by
-    exact add_le_add (add_le_add (add_le_add (add_le_add (add_le_add
-      (add_le_add (hD1 i) (hD2 i)) (hD3 i)) (hD4 i)) (hD5 i)) (hD6 i)) (hD7 i)
-  refine le_trans h_seven ?_
-  rw [ENNReal.ofReal_add (by positivity) hD7_nn,
-    ENNReal.ofReal_add (by positivity) hD6_nn,
-    ENNReal.ofReal_add (by positivity) hD5_nn,
-    ENNReal.ofReal_add (by positivity) hD4_nn,
-    ENNReal.ofReal_add (by positivity) hD3_nn,
-    ENNReal.ofReal_add hD1_nn hD2_nn]
-  rw [add_mul, add_mul, add_mul, add_mul, add_mul, add_mul]
+  refine ⟨D1 + D2 + D3 + D4 + D5 + D6 + D7,
+    add_nonneg (add_nonneg (add_nonneg (add_nonneg (add_nonneg
+      (add_nonneg hD1_nn hD2_nn) hD3_nn) hD4_nn) hD5_nn) hD6_nn) hD7_nn,
+    fun i => ?_⟩
+  rw [eigenvectorChartRHSNumerator]
+  exact eLpNorm_sub_add_sub_sub_add_sub_le_const _ _ _ _ _ _ _ _ _
+    D1 D2 D3 D4 D5 D6 D7
+    hD1_nn hD2_nn hD3_nn hD4_nn hD5_nn hD6_nn hD7_nn
+    (hD1 i) (hD2 i) (hD3 i) (hD4 i) (hD5 i) (hD6 i) (hD7 i)
 
 end BracketBound
 

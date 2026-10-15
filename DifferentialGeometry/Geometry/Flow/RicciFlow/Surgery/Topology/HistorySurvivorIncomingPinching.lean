@@ -69,11 +69,13 @@ theorem curvatureOperatorLowerBoundAt_backwardSurvivorIncomingFootprint
         (Phi (metricScalarAt (gflow t) x)) := by
   by_cases hlasttime : H.time last ≤ t
   · rw [hlast t ⟨hlasttime, ht.2⟩]
-    apply pinching_restrictOpen
-    unfold backwardSurvivorIncomingMetric
-    apply pinching_localPullMetric
-    exact L.extendedMetric_curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative
-      hPhi hpinchFinal ⟨hlasttime, ht.2⟩
+    exact pinching_restrictOpen (H.backwardSurvivorIncomingMetric first last hle G L t)
+      (H.backwardSurvivorIncomingFootprint first last hle G K) Phi
+      (pinching_localPullMetric (L.extendedMetric t)
+        (H.backwardSurvivorIncomingMap first last hle G)
+        (H.backwardSurvivorIncomingMap_isLocalDiffeomorph first last hle G) Phi
+        (L.extendedMetric_curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative
+          hPhi hpinchFinal ⟨hlasttime, ht.2⟩))
   · have hti : t < H.time last := lt_of_not_ge hlasttime
     let tH : Icc (0 : ℝ) H.horizon :=
       ⟨t, (H.time_nonneg first).trans ht.1, hti.le.trans (H.time_le_horizon_at last)⟩
@@ -89,12 +91,17 @@ theorem curvatureOperatorLowerBoundAt_backwardSurvivorIncomingFootprint
       refine ⟨H.activeStage_time_le tH, ?_⟩
       exact (H.activeStage_before_next tH (show k.val < H.eventCount from j.isLt)).le
     rw [hslabs j hf hl t htj]
-    apply pinching_restrictOpen
-    apply pinching_restrictOpen
-    unfold backwardSurvivorSlabMetric
-    apply pinching_localPullMetric
-    exact (H.event j).terminal.extendedMetric_curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative
-      hPhi (hpinch j hf hl) htj
+    exact pinching_restrictOpen
+      ((H.backwardSurvivorSlabMetric first last hle j hf hl t).restrictOpen
+        (H.backwardSurvivorIncomingDomain first last hle G))
+      (H.backwardSurvivorIncomingFootprint first last hle G K) Phi
+      (pinching_restrictOpen (H.backwardSurvivorSlabMetric first last hle j hf hl t)
+        (H.backwardSurvivorIncomingDomain first last hle G) Phi
+        (pinching_localPullMetric ((H.event j).terminal.extendedMetric t)
+          (H.backwardSurvivorTerminalMap first last hle j hf hl)
+          (H.backwardSurvivorTerminalMap_isLocalDiffeomorph first last hle j hf hl) Phi
+          ((H.event j).terminal.extendedMetric_curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative
+            hPhi (hpinch j hf hl) htj)))
 
 private local instance :
     SigmaCompactSpace (H.backwardSurvivorIncomingFootprint first last hle G K) := by

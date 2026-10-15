@@ -166,7 +166,8 @@ theorem hpi03_discrete_from_beta_O54 {P : OrientedThreeStage.{u}} {g : P.Metric}
     le_mul_of_one_le_left hTpos.le (one_le_pow₀ one_le_two)
   have hpow : ∀ i j : ℕ, i ≤ j → 2 ^ i * T ≤ 2 ^ j * T := fun i j hij =>
     mul_le_mul_of_nonneg_right (pow_le_pow_right₀ one_le_two hij) hTpos.le
-  have hdouble : ∀ j : ℕ, 2 ^ (j + 1) * T = 2 * (2 ^ j * T) := fun j => by ring
+  have hdouble : ∀ j : ℕ, 2 ^ (j + 1) * T = 2 * (2 ^ j * T) := fun j => by
+    rw [pow_succ, mul_comm (2 ^ j) 2, mul_assoc]
   let ν : ℕ → ℕ := fun j => Nat.findGreatest (fun n => Th n ≤ 2 ^ j * T) (j + nT T)
   have h0 : ∀ j : ℕ, Th 0 ≤ 2 ^ j * T := fun j => hThT.trans (hTle j)
   have hthr : ∀ j : ℕ, Th (ν j) ≤ 2 ^ j * T := fun j =>
@@ -196,9 +197,8 @@ theorem hpi03_discrete_from_beta_O54 {P : OrientedThreeStage.{u}} {g : P.Metric}
       rfl, fun _ => rfl⟩
   have hSj := fun j : ℕ =>
     hS (ν j) (2 ^ j * T) (2 ^ (j + 1) * T) (htj j) (hthr j) (hdouble j) (st j).1 (st j).2
-  have hρmono : Monotone (fun j => (ν j : ℝ) + 1) := fun i j hij => by
-    dsimp only
-    linarith [(Nat.cast_le (α := ℝ)).2 (hνmono hij)]
+  have hρmono : Monotone (fun j => (ν j : ℝ) + 1) := fun i j hij =>
+    add_le_add ((Nat.cast_le (α := ℝ)).2 (hνmono hij)) le_rfl
   refine ⟨fun j => fS (ν j) (2 ^ j * T) (2 ^ (j + 1) * T) (htj j) (hthr j) (hdouble j) (st j).1 (st j).2,
     fun j => ES (ν j) (2 ^ j * T) (2 ^ (j + 1) * T) (htj j) (hthr j) (hdouble j) (st j).1 (st j).2,
     fun j => 1 / ((ν j : ℝ) + 1), fun j => (ν j : ℝ) + 1, ν, fun j => ?_,
@@ -212,16 +212,19 @@ theorem hpi03_discrete_from_beta_O54 {P : OrientedThreeStage.{u}} {g : P.Metric}
     fun j t ht μ y hy => (hSj j).2.2.2.2.2.2.2.2.2.2 t ht μ y hy⟩, ?_⟩
   · have hn : nT T ≤ ν j := Nat.le_findGreatest (Nat.le_add_left _ _)
       ((Nat.findGreatest_spec (P := fun n => Th n ≤ T) (Nat.zero_le _) hThT).trans (hTle j))
-    have hn' : (nT T : ℝ) + 1 ≤ (ν j : ℝ) + 1 := by
-      have := (Nat.cast_le (α := ℝ)).2 hn
-      linarith
+    have hn' : (nT T : ℝ) + 1 ≤ (ν j : ℝ) + 1 :=
+      add_le_add ((Nat.cast_le (α := ℝ)).2 hn) le_rfl
     exact one_div_le_one_div_of_le (by positivity) hn'
   · intro j h1 h2 p hp
     have hle : (ν j : ℝ) ≤ ν (j + 1) := Nat.cast_le.2 (hνmono (Nat.le_succ j))
     have hnn : (0 : ℝ) ≤ ν j := Nat.cast_nonneg _
     have hsub : riemannianBallOf H.metric H.basepoint (2 * ((ν j : ℝ) + 1)) ⊆
         riemannianBallOf H.metric H.basepoint (4 * ((ν (j + 1) : ℝ) + 1)) :=
-      riemannianBallOf_mono _ _ (by linarith)
+      riemannianBallOf_mono _ _ (calc
+        2 * ((ν j : ℝ) + 1) ≤ 2 * ((ν (j + 1) : ℝ) + 1) :=
+          mul_le_mul_of_nonneg_left (add_le_add hle le_rfl) (by norm_num)
+        _ ≤ 4 * ((ν (j + 1) : ℝ) + 1) :=
+          mul_le_mul_of_nonneg_right (by norm_num) (add_nonneg (hnn.trans hle) zero_le_one))
     have e1 := (hSj j).2.2.2.2.2.2.2.2.1 h1 p hp
     have e2 := (hSj (j + 1)).2.1 h2 p (hsub hp)
     refine e1.trans ?_

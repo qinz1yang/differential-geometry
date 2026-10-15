@@ -113,22 +113,24 @@ private theorem exists_spatial_neck_complement_retraction_tolerance :
   let _ := hn
   have hlen : (4 : ℝ) < eps⁻¹ :=
     (lt_inv_comm₀ (by norm_num) (nk (Classical.choice hn)).eps_pos).mpr
-      (by linarith [(nk (Classical.choice hn)).eps_small])
+      (by linarith only [(nk (Classical.choice hn)).eps_small])
   have hsource4 (i : ι) : univ ×ˢ Icc (-4 : ℝ) 4 ⊆ (nk i).map.source := by
     intro z hz
-    exact (nk i).domain ⟨hz.1, by linarith [hz.2.1], by linarith [hz.2.2]⟩
+    exact (nk i).domain ⟨hz.1, by linarith only [hlen, hz.2.1],
+      by linarith only [hlen, hz.2.2]⟩
   have hhigh (i : ι) (z : M) (hz : z ∈ (nk i).map '' (univ ×ˢ Icc (-4 : ℝ) 4)) :
       A < metricScalarAt g z := by
     obtain ⟨w, hw, rfl⟩ := hz
     exact (hA i).trans_le ((nk i).scalar_bounds_on_image_window
-      ⟨w, ⟨hw.1, by linarith [hw.2.1], by linarith [hw.2.2]⟩, rfl⟩).1
+      ⟨w, ⟨hw.1, by linarith only [hlen, hw.2.1],
+        by linarith only [hlen, hw.2.2]⟩, rfl⟩).1
   have hxoutside : x ∉ ⋃ i, range (fun q : Sphere 2 => (nk i).map (q, a i)) := by
     intro hh
     obtain ⟨i, hi⟩ := mem_iUnion.mp hh
     obtain ⟨q, hq⟩ := hi
     exact (not_lt_of_ge hx) (hhigh i x
-      ⟨(q, a i), ⟨mem_univ _, by linarith [(abs_le.mp (ha i)).1],
-        by linarith [(abs_le.mp (ha i)).2]⟩, hq⟩)
+      ⟨(q, a i), ⟨mem_univ _, by linarith only [(abs_le.mp (ha i)).1],
+        by linarith only [(abs_le.mp (ha i)).2]⟩, hq⟩)
   have hxV : x ∈ V := mem_connectedComponentIn hxoutside
   have hVlow : (V ∩ {z | metricScalarAt g z ≤ A}).Nonempty := ⟨x, hxV, hx⟩
   have hVavoid (i : ι) : Disjoint V (range fun q : Sphere 2 => (nk i).map (q, a i)) :=
@@ -149,7 +151,7 @@ private theorem exists_spatial_neck_complement_retraction_tolerance :
     apply mem_iUnion.mpr
     refine ⟨j.1, w, ⟨mem_univ _, ?_, ?_⟩, rfl⟩ <;>
       rcases hν j.2 with h | h <;> rw [h] at hw <;>
-        nlinarith [hw.1, hw.2, (abs_le.mp (ha j.1)).1, (abs_le.mp (ha j.1)).2]
+        nlinarith only [hw.1, hw.2, (abs_le.mp (ha j.1)).1, (abs_le.mp (ha j.1)).2]
   have hTdis : (J : Set (ι × Bool)).Pairwise fun i j =>
       Disjoint (V ∩ T i '' (univ ×ˢ Icc (0 : ℝ) (1 / 8)))
         (V ∩ T j '' (univ ×ˢ Icc (0 : ℝ) (1 / 8))) := by
@@ -173,7 +175,7 @@ private theorem exists_spatial_neck_complement_retraction_tolerance :
       have hsignne : i.2 ≠ j.2 := fun h => hij (Prod.ext hindex h)
       have hzero : wi.2 = 0 := by
         cases hi' : i.2 <;> cases hj' : j.2 <;> simp [hi', hj', ν] at hsignne heq <;>
-          nlinarith [hwi.2.1, hwj.2.1]
+          nlinarith only [heq, hwi.2.1, hwj.2.1]
       apply disjoint_left.mp (hTzero i) ?_ hzV
       refine ⟨wi.1, ?_⟩
       have hwi0 : wi = (wi.1, 0) := Prod.ext rfl hzero
@@ -222,7 +224,7 @@ private theorem exists_spatial_neck_complement_retraction_tolerance :
     obtain ⟨j, hj, ν', hν', hpoint, hgerm⟩ := hcover eps
       (heps.trans ((min_le_right _ _).trans (min_le_right _ _))) M g ι p nk a Finset.univ
       (fun i _ => ha i) i (Finset.mem_univ _) q.1 (q.2 - a i)
-      (by rw [abs_lt]; exact ⟨by linarith [hq.2.1], by linarith [hq.2.2]⟩)
+      (by rw [abs_lt]; exact ⟨by linarith only [hq.2.1], by linarith only [hq.2.2]⟩)
       (by simpa only [add_sub_cancel] using hyoutside)
     have hcomp : connectedComponentIn
         (⋃ j ∈ (Finset.univ : Finset ι), range (fun w : Sphere 2 => (nk j).map (w, a j)))ᶜ

@@ -181,6 +181,16 @@ theorem TerminalLimitMetric.exists_uniform_scalar_comparison_on_cap_neck_windows
   have hzy : z = y := Subtype.ext he
   exact hclose (⟨(le_max_right _ _).trans_lt ht.1, ht.2⟩) y (hzy ▸ hz)
 
+private theorem terminal_scalar_comparison_of_bounds_and_abs_sub_lt
+    {lo hi r m eta : ℝ} (hs : lo ≤ r ∧ r ≤ hi) (herr : |r - m| < eta) :
+    lo - eta < m ∧ m < hi + eta := by
+  have he := abs_lt.mp herr
+  constructor
+  · exact (sub_le_sub_right hs.1 eta).trans_lt (sub_lt_comm.mp he.2)
+  · have hm : m - eta < r := by
+      simpa only [sub_eq_add_neg, add_comm] using (lt_sub_iff_add_lt.mp he.1)
+    exact (sub_lt_iff_lt_add.mp hm).trans_le (add_le_add hs.2 (le_refl eta))
+
 theorem TerminalLimitMetric.exists_canonical_cap_neck_scalar_comparison
     (L : G.TerminalLimitMetric) :
     ∃ epsCan : ℝ, 0 < epsCan ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsCan →
@@ -240,14 +250,12 @@ theorem TerminalLimitMetric.exists_canonical_cap_neck_scalar_comparison
   refine ⟨v, nk, hmap, hv, hsub, herr, ?_, ?_⟩
   · intro y hy
     have hs := W.scalar_bounds y.val hy
-    have he := abs_lt.mp (herr y (Or.inl hy))
-    constructor <;> linarith [hs.1, hs.2, he.1, he.2]
+    exact terminal_scalar_comparison_of_bounds_and_abs_sub_lt hs (herr y (Or.inl hy))
   · intro y hy
     have hs := nk.toSpatialNeck.scalar_bounds_on_image_window hy
-    have he := abs_lt.mp (herr y (Or.inr hy))
     change (1 - 4323 * eps) * G.flow.scalar t v ≤ G.flow.scalar t y.val ∧
       G.flow.scalar t y.val ≤ (1 + 4323 * eps) * G.flow.scalar t v at hs
-    constructor <;> linarith [hs.1, hs.2, he.1, he.2]
+    exact terminal_scalar_comparison_of_bounds_and_abs_sub_lt hs (herr y (Or.inr hy))
 
 theorem TerminalLimitMetric.eventually_ball_subset_cap_core_of_compact_capture
     (L : G.TerminalLimitMetric) {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s))

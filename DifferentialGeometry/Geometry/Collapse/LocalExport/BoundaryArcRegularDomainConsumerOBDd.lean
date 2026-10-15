@@ -29,26 +29,22 @@ theorem exists_Icc_decomposition_Icc_OBDd {a b : ℝ} (ha : 0 ≤ a) (hab : a < 
     (fun t ht => ⟨ha.trans ht.1, ht.2.trans hb⟩) (Set.toFinite _) ?_ ?_
   · rw [frontier_Icc hab.le]
   · intro t ht δ hδ
+    have hstep : 0 < min (δ / 2) ((b - a) / 2) :=
+      lt_min (half_pos hδ) (half_pos (sub_pos.2 hab))
+    have hsmall : min (δ / 2) ((b - a) / 2) < δ :=
+      lt_of_le_of_lt (min_le_left _ _) (half_lt_self hδ)
     by_cases hlt : t + min (δ / 2) ((b - a) / 2) ≤ b
-    · refine ⟨t + min (δ / 2) ((b - a) / 2), ⟨by
-        have := lt_min (half_pos hδ) (half_pos (sub_pos.2 hab))
-        linarith [ht.1], hlt⟩, by
-        have := lt_min (half_pos hδ) (half_pos (sub_pos.2 hab))
-        linarith, ?_⟩
-      have := lt_min (half_pos hδ) (half_pos (sub_pos.2 hab))
-      rw [add_sub_cancel_left, abs_of_pos this]
-      exact lt_of_le_of_lt (min_le_left _ _) (by linarith)
+    · refine ⟨t + min (δ / 2) ((b - a) / 2),
+        ⟨ht.1.trans (le_add_of_nonneg_right hstep.le), hlt⟩,
+        ne_of_gt (lt_add_of_pos_right t hstep), ?_⟩
+      rw [add_sub_cancel_left, abs_of_pos hstep]
+      exact hsmall
     · refine ⟨t - min (δ / 2) ((b - a) / 2), ⟨by
         have h1 := min_le_right (δ / 2) ((b - a) / 2)
-        have h2 := lt_min (half_pos hδ) (half_pos (sub_pos.2 hab))
-        linarith [not_le.1 hlt, ht.2], by
-        have := lt_min (half_pos hδ) (half_pos (sub_pos.2 hab))
-        linarith [ht.2]⟩, by
-        have := lt_min (half_pos hδ) (half_pos (sub_pos.2 hab))
-        linarith, ?_⟩
-      have := lt_min (half_pos hδ) (half_pos (sub_pos.2 hab))
-      rw [sub_sub_cancel_left, abs_neg, abs_of_pos this]
-      exact lt_of_le_of_lt (min_le_left _ _) (by linarith)
+        linarith only [h1, not_le.1 hlt], (sub_le_self t hstep.le).trans ht.2⟩,
+        ne_of_lt (sub_lt_self t hstep), ?_⟩
+      rw [sub_sub_cancel_left, abs_neg, abs_of_pos hstep]
+      exact hsmall
 
 /-- The open-neighbourhood kernel on the line `ℝ¹` (identity graph atlas) and the arc
 `t ↦ t • e₀`. -/

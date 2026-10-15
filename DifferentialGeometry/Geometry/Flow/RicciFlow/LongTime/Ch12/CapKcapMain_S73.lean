@@ -120,6 +120,8 @@ theorem hKcap_S73 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   obtain ⟨T₂, hT₂⟩ := hdec δ₂ hδ₂
   refine ⟨max (max T₁ T₂) Tcap + θ + 1, ?_⟩
   intro s hTs T₀ hT₀ hT₀s p records hrec_ y hcap z' hz'
+  letI : IsManifold ThreeModel 1 s.stage.Carrier :=
+    IsManifold.of_le (I := ThreeModel) (n := ∞) (by decide)
   obtain ⟨hpd, hpn, hpf, hpc, hrad, hlink⟩ := hrec_
   obtain ⟨j, hj, hl, B, b, x, hxB, hxr, hage⟩ := hcap
   set R := records j hj with hR
@@ -157,7 +159,8 @@ theorem hKcap_S73 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     rwa [mul_inv_cancel₀ ha₀.ne'] at this
   have hqT : q * (s.time - (sliceHistoryR_O3 F s).time j.succ) ≤ θ := by
     have := mul_le_mul_of_nonneg_left hage hq.le
-    have e : q * (θ * q⁻¹) = θ := by field_simp
+    have e : q * (θ * q⁻¹) = θ := by
+      rw [mul_left_comm, mul_inv_cancel₀ hq.ne', mul_one]
     linarith only [this, e]
   have hT0 : 0 ≤ q * (s.time - (sliceHistoryR_O3 F s).time j.succ) :=
     mul_nonneg hq.le (sub_nonneg.2 hts)
@@ -182,6 +185,8 @@ theorem hKcap_S73 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   let G := (sliceSlabR_O3 F s).restrictIncoming le_rfl (sliceSlabR_O3 F s).lt le_rfl
   let L := (sliceSlabR_O3 F s).endpointTerminalLimitMetric
     ((sliceHistoryR_O3 F s).stage (Fin.last (sliceHistoryR_O3 F s).eventCount))
+  letI : IsManifold ThreeModel 1 G.terminalRegularOpen :=
+    IsManifold.of_le (I := ThreeModel) (n := ∞) (by decide)
   have hall : ∀ y' : s.stage.Carrier, y' ∈ G.terminalRegularRegion := by
     intro y'
     change y' ∈ ((sliceSlabR_O3 F s).restrictIncoming le_rfl (sliceSlabR_O3 F s).lt le_rfl).terminalRegularRegion
@@ -215,7 +220,7 @@ theorem hKcap_S73 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   have hfin := slice_hfinal_S53 Hp s Ctime (C₀ * q) hP2 hq₀
   -- the kernel call N = 2 (only call)
   obtain ⟨Ξ, hΞs, -, hΞx, hΞ, gflow, S, -, -, hS, hS0, -, -, h10, h11, hcontrol, hcurv⟩ :=
-    hk2 w le_rfl (by omega) (min_le_left _ _) (sliceHistoryR_O3 F s).toHistory j.succ
+    hk2 w le_rfl (by decide) (min_le_left _ _) (sliceHistoryR_O3 F s).toHistory j.succ
       (Fin.last _) hl s.time G L (sliceSlabR_initial_O3 F s) Jbig hJbig q (C₀ * q) a₀ hq
       (mul_pos hC₀ hq) le_rfl h1a hmetric Hp.parameters recsTot (ha₀h s).1 (ha₀h s).2
       (fun j' hj' _ b' => (hrecδ j' hj' b'))
@@ -235,7 +240,7 @@ theorem hKcap_S73 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     (by
       change 1 / 2 ≤ metricScalarAt (S.base.metric 0) z
       rw [hS0]
-      exact hinit w _ hDD (min_le_right _ _) (by omega) z hzD)
+      exact hinit w _ hDD (min_le_right _ _) (by decide) z hzD)
     (fun t ht => h10 2 le_rfl t ht z hzr) L.metric _ hΞloc.1 hΞloc.2
     (fun y' v w' => by
       have := h11 y' v w'
@@ -264,9 +269,10 @@ theorem hKcap_S73 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     have h2 : A / Real.sqrt (metricScalarAt s.metric y) ≤ A / (Real.sqrt q / 2) :=
       div_le_div_of_nonneg_left hA.le (by positivity) h1
     refine h2.trans_eq ?_
-    field_simp
+    rw [div_div_eq_mul_div, mul_comm A 2]
   have hmemL : z'' ∈ riemannianBallOf (scaleMetric q hq L.metric) x' (2 * A) := by
-    have hmul : Real.sqrt q * (2 * A / Real.sqrt q) = 2 * A := by field_simp
+    have hmul : Real.sqrt q * (2 * A / Real.sqrt q) = 2 * A := by
+      rw [div_eq_mul_inv, mul_left_comm, mul_inv_cancel₀ hsq.ne', mul_one]
     have e : riemannianBallOf (scaleMetric q hq L.metric) x' (2 * A) =
         riemannianBallOf L.metric x' (2 * A / Real.sqrt q) := by
       rw [← riemannianBallOf_scaleMetric q hq L.metric x' (2 * A / Real.sqrt q), hmul]
@@ -289,7 +295,7 @@ theorem hKcap_S73 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     have h1 : ‖w'.val‖ < ‖z.val‖ + 2 * (2 * A) := hw'n
     have h2 : ‖z.val‖ < Dcap + 1 := hxr
     linarith only [h1, h2, hDc]
-  have hjet := hcurv 0 (by omega) w' hw'r
+  have hjet := hcurv 0 (by decide) w' hw'r
   rw [Function.comp_apply] at hw'e
   rw [hw'e, hLm] at hjet
   have e1 := curvDerivNormSq_restrictOpen_S53 (M := s.stage.Carrier) s.metric U 0 z''

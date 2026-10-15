@@ -149,19 +149,16 @@ theorem localPullMetric_shrinkingCylinderCover_projection_translate
     localPullMetric (P.S.base.metric t) (C.projection ∘ cylinderLineTranslation R)
       (isLocalDiffeomorph_comp C.projection_local
         (cylinderLineTranslation R).isLocalDiffeomorph) = cylinderReferenceMetric t := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro y v w
-  rcases y with ⟨x, s⟩
-  rcases v with ⟨v, a⟩
-  rcases w with ⟨w, b⟩
-  apply (localPullMetric_inner (P.S.base.metric t)
+  have hT : C.extinctionTime = 1 := C.extinctionTime_eq_one_of_scalar_at_base_one hbase
+  refine SmoothRiemannianMetric.ext_inner ?_
+  rintro ⟨x, s⟩ ⟨v, a⟩ ⟨w, b⟩
+  have hnormalized := congrArg
+    (fun T : ℝ => 2 * (T - t) *
+      (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x v w + a * b) hT
+  exact (localPullMetric_inner (P.S.base.metric t)
     (C.projection ∘ cylinderLineTranslation R) _ (x, s) (v, a) (w, b)).trans
-  apply (C.projection_translate_metric R t ht x s v w a b).trans
-  rw [C.extinctionTime_eq_one_of_scalar_at_base_one hbase]
-  change 2 * (1 - t) * inner ℝ
-    (show ThreeSpace from mfderiv I2 I3 (fun z : Sphere 2 => (z : ThreeSpace)) x v)
-    (show ThreeSpace from mfderiv I2 I3 (fun z : Sphere 2 => (z : ThreeSpace)) x w) + a * b = _
-  exact (cylinderReferenceMetric_inner t ht (x, s) (v, a) (w, b)).symm
+    ((C.projection_translate_metric R t ht x s v w a b).trans
+      (hnormalized.trans (cylinderReferenceMetric_inner t ht (x, s) (v, a) (w, b)).symm))
 
 private def spatialNeckOfNormalizedCylinderProjection
     (P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)

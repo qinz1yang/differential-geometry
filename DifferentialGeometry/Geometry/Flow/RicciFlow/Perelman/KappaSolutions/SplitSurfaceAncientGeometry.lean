@@ -66,7 +66,7 @@ include hproduct
 theorem splitSurface_nonnegativeCurvatureOperator {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := I) kappa F) (t : ℝ) (ht : t ≤ 0) :
     PointedFlowNonnegativeCurvatureOperator (I := 𝓡 2) G t := by
-  intro y n c v w
+  intro y
   let gP := Diffeomorph.pullbackMetricCross
     (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)) Phi
   have hP (q : G.M) (s : ℝ) (a b : TangentSpace (𝓡 2) q) (c d : ℝ) :
@@ -82,16 +82,24 @@ theorem splitSurface_nonnegativeCurvatureOperator {kappa : ℝ}
     intro m d a b
     simpa only [metricRm04StandardAt_apply, SolutionFamily.rm04, metricRm04_apply,
       SolutionOn.family] using
-      hF.nonnegativeCurvatureOperator t (by simpa using ht)
+      hF.nonnegativeCurvatureOperator t ht
         (UniversalCover.proj (Phi (y, 0))) m d a b
-  have hlift :=
+  have hlift : metricAlgebraicCurvatureTensorAt (I := I)
+      (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)) (Phi (y, 0)) ∈
+        algebraicCurvatureOperatorNonnegativeCone (I := I) :=
     (metricAlgebraicCurvatureTensorAt_lifted_mem_operatorNonnegativeCone_iff
       (F.S.family.metric t) (Phi (y, 0))).mpr hbase
-  have hcross := metricCurvatureOperatorNonnegative_pullbackCross
-    (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)) Phi (y, 0) hlift
-  have hsurface :=
+  have hcross : metricAlgebraicCurvatureTensorAt
+      (I := (𝓡 2).prod 𝓘(ℝ, ℝ)) gP (y, (0 : ℝ)) ∈
+        algebraicCurvatureOperatorNonnegativeCone (I := (𝓡 2).prod 𝓘(ℝ, ℝ)) :=
+    metricCurvatureOperatorNonnegative_pullbackCross
+      (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)) Phi (y, 0) hlift
+  have hsurface : metricAlgebraicCurvatureTensorAt (I := 𝓡 2)
+      (G.S.family.metric t) y ∈
+        algebraicCurvatureOperatorNonnegativeCone (I := 𝓡 2) :=
     (metricAlgebraicCurvatureTensorAt_product_real_mem_operatorCone_iff
       (G.S.family.metric t) gP hP y 0).mp hcross
+  intro n c v w
   have htest :=
     (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
       (I := 𝓡 2) (G.S.family.metric t) y).mp hsurface n c v w

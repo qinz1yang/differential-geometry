@@ -444,7 +444,7 @@ theorem exists_metricComparisonDifferenceFibreEndo_neumannFibreBound
               riemannianFiberNormSq (I := I) (M := M) g₀ 0 2 x v := by
   refine ⟨2 * (Module.finrank ℝ E : ℝ), by positivity, ?_⟩
   intro g₁ h htie δ hδ_half hδ_nn hδ x v
-  have hδ_lt1 : δ < 1 := by linarith
+  have hδ_lt1 : δ < 1 := by linarith only [hδ_half]
   rw [metricComparisonDifferenceFibreEndo_apply]
   have hcomp := riemannianFiberNormSq_compRS_le_mul (I := I) (M := M) g₀ 0 2 2 x
     (show TensorRSSpace 2 2 I x from TensorRSSpace.ofCLM
@@ -463,7 +463,7 @@ theorem exists_metricComparisonDifferenceFibreEndo_neumannFibreBound
   have hslot_le := riemannianFiberNormSq_gInvDiffSlotEndo_le (I := I) g₀ g₁ h htie hδ_lt1 hδ_nn hδ x
   have hv_nn : 0 ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 0 2 x v :=
     riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 2 x v
-  have hcoeff : 0 < 1 - δ := by linarith
+  have hcoeff : 0 < 1 - δ := by linarith only [hδ_half]
   have hslot_le' : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
         (show TensorRSSpace 2 2 I x from
           TensorRSSpace.ofCLM (metricComparisonDifferenceSlotEndo (I := I) g₀ g₁ x))
@@ -474,7 +474,7 @@ theorem exists_metricComparisonDifferenceFibreEndo_neumannFibreBound
       mul_nonneg hdimnn (div_nonneg hδ_nn hcoeff.le)
     have hratio : δ / (1 - δ) ≤ 2 * δ := by
       rw [div_le_iff₀ hcoeff]
-      nlinarith [hδ_half, hδ_nn]
+      nlinarith only [hδ_half, hδ_nn]
     have hbase_le : (Module.finrank ℝ E : ℝ) * (δ / (1 - δ))
         ≤ (2 * (Module.finrank ℝ E : ℝ)) * δ := by
       calc (Module.finrank ℝ E : ℝ) * (δ / (1 - δ))

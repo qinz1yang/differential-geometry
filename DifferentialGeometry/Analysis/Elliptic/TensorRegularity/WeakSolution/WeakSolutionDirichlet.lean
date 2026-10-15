@@ -576,7 +576,7 @@ theorem tensorComponent_chartBilinIdentity_of_dirichlet
         ∂(volume : Measure EuclN))) := by
     rw [hLHS_volume, hLHS_split, hgradsum_ibp]
   rw [hbilin_eq]
-  linarith [hsource_eq]
+  linarith only [hsource_eq]
 
 end TensorRegularity
 end Laplacian

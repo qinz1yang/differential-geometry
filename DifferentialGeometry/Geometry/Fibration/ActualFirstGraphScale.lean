@@ -187,12 +187,12 @@ theorem tcp05_centre_scale_GAF5
     P.toLocalChartPacketsD.toLocalChartPackets hΔ hi hθ0'
     (fun j hj hm => (hedge j hj hm).2.2.1.trans (hedge j hj hm).2.2.2.1) hH
   obtain ⟨hcount, hcountE⟩ := tcpListed_card_KA7 P.toLocalChartFamily P.zero i hcnt
-  set S := tcpListedTags P.toLocalChartFamily P.zero i with hSdef
-  set Se := tcpListedEdges P.toLocalChartFamily i with hSedef
-  set Ac := tcpAcOf P.toLocalChartFamily P.zero Acf with hAcdef
-  set cc := tcpCcOf P.toLocalChartPacketsD.toLocalChartPackets i with hccdef
-  set A1 := tcpA1Of P.toLocalChartFamily P.zero i Asf Aef Azf with hA1def
-  set c1 := tcpC1Of P.toLocalChartFamily P.zero i with hc1def
+  let S := tcpListedTags P.toLocalChartFamily P.zero i
+  let Se := tcpListedEdges P.toLocalChartFamily i
+  let Ac := tcpAcOf P.toLocalChartFamily P.zero Acf
+  let cc := tcpCcOf P.toLocalChartPacketsD.toLocalChartPackets i
+  let A1 := tcpA1Of P.toLocalChartFamily P.zero i Asf Aef Azf
+  let c1 := tcpC1Of P.toLocalChartFamily P.zero i
   have hown : ∀ j : P.circle.finite_centres.toFinset, j.1 = i →
       (.inl j : CGPTag P.toLocalChartFamily P.zero) ∈ S :=
     fun j h => (mem_tcpListedTags_KA7 (i := i)).mpr (Or.inl h)

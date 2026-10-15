@@ -121,7 +121,7 @@ theorem metricDistance_slice_transfer {eps kappa sigma : ℝ} {Phi : ℝ → ℝ
           (L.maps.partialDiffeomorph (B.subseq i) z)
           (L.maps.partialDiffeomorph (B.subseq i) y) ≤
         Real.sqrt (1 + eps₀) * rho := by
-  have hR : 0 < 12 * (rho + 1) := by linarith
+  have hR : 0 < 12 * (rho + 1) := by linarith only [hrho]
   have hrs : RiemannianMetricComplete (I := I3) (B.solution.base.metric s) :=
     ⟨MetricComplete.complete { L.space with metric := B.solution.base.metric s }
       (B.complete s hs)⟩
@@ -154,17 +154,21 @@ theorem metricDistance_slice_transfer {eps kappa sigma : ℝ} {Phi : ℝ → ℝ
   have hroom : Real.sqrt (1 + eps₀) * (3 * rho) <
       Real.sqrt (1 - eps₀) * (12 * (rho + 1)) := by
     have h1 : Real.sqrt (1 + eps₀) ≤ 3 / 2 := by
-      have hs1 := Real.sq_sqrt (show (0 : ℝ) ≤ 1 + eps₀ by linarith)
-      nlinarith [Real.sqrt_nonneg (1 + eps₀)]
+      calc
+        Real.sqrt (1 + eps₀) ≤ Real.sqrt ((3 / 2 : ℝ) ^ 2) :=
+          Real.sqrt_le_sqrt (by linarith only [he₁])
+        _ = 3 / 2 := by rw [Real.sqrt_sq_eq_abs, abs_of_pos (by norm_num)]
     have h2 : (1 / 2 : ℝ) ≤ Real.sqrt (1 - eps₀) := by
-      have hs2 := Real.sq_sqrt (show (0 : ℝ) ≤ 1 - eps₀ by linarith)
-      nlinarith [Real.sqrt_nonneg (1 - eps₀)]
+      calc
+        (1 / 2 : ℝ) = Real.sqrt ((1 / 2 : ℝ) ^ 2) := by
+          rw [Real.sqrt_sq_eq_abs, abs_of_pos (by norm_num)]
+        _ ≤ Real.sqrt (1 - eps₀) := Real.sqrt_le_sqrt (by linarith only [he₁])
     have hL : Real.sqrt (1 + eps₀) * (3 * rho) ≤ (3 / 2) * (3 * rho) :=
-      mul_le_mul_of_nonneg_right h1 (by linarith)
+      mul_le_mul_of_nonneg_right h1 (by linarith only [hrho])
     have hRu : (1 / 2 : ℝ) * (12 * (rho + 1)) ≤
         Real.sqrt (1 - eps₀) * (12 * (rho + 1)) :=
-      mul_le_mul_of_nonneg_right h2 (by linarith)
-    linarith
+      mul_le_mul_of_nonneg_right h2 hR.le
+    linarith only [hL, hRu, hrho]
   have : PreconnectedSpace L.space.M := L.connected.toPreconnectedSpace
   have hfin : riemannianEDistOf (I := I3) (B.solution.base.metric s) z y ≠ ⊤ :=
     riemannianEDistOf_ne_top (I := I3) (B.solution.base.metric s) z y
@@ -175,7 +179,7 @@ theorem metricDistance_slice_transfer {eps kappa sigma : ℝ} {Phi : ℝ → ℝ
       (B.solution.base.metric s) z z) hrho).mpr (by rw [riemannianEDistOf_self]; simpa using hrho)
   have hmain := (crossModel_toReal_transfer (h := B.solution.base.metric s)
     (g := (X.term (L.subseq (B.subseq i))).S.base.metric s)
-    (F := L.maps.partialDiffeomorph (B.subseq i)) z hR he₀.le (by linarith) hrho hK hsrc
+    (F := L.maps.partialDiffeomorph (B.subseq i)) z hR he₀.le (by linarith only [he₁]) hrho hK hsrc
     hequiv hroom z hzmem y hymem).2
   exact hmain.trans (mul_le_mul_of_nonneg_left hd (Real.sqrt_nonneg _))
 

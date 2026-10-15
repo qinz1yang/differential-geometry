@@ -240,11 +240,14 @@ theorem hone_S72 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.R
           mold i t hi '' riemannianBallOf (Hold i).metric (Hold i).basepoint (Rold i)) := by
   classical
   obtain ⟨Trc, hTrc⟩ := hrc_of_hdec_S118 Hp hdec
+  clear hdec
   intro old Hold sold mold Rold H S hW hPSC hESC hMIN
   obtain ⟨Φ, C, hcan⟩ := hPSC
   obtain ⟨β, Tth, I, h⟩ := hpi03_discrete_from_endS_O32 F H wstar a S Φ hLTF04
     (hEndSfam old Hold sold mold Rold H S Φ C hcan hW hESC hMIN)
+  clear hLTF04 hEndSfam
   obtain ⟨J0, hJ0⟩ := hEP old Hold sold mold Rold H S Φ hW hESC
+  clear hEP
   obtain ⟨i, hiI, hiT⟩ : ∃ i : ℕ, max I J0 ≤ i ∧ max (max Tth 1) Trc < (S.slices i).time := by
     obtain ⟨N, hN⟩ := eventually_atTop.1 (S.times_tendsto.eventually_gt_atTop (max (max Tth 1) Trc))
     exact ⟨max (max I J0) N, le_max_left _ _, hN _ (le_max_right _ _)⟩
@@ -255,8 +258,10 @@ theorem hone_S72 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.R
   obtain ⟨hη, hηt, hρm, hρ, hρpos, hνm, hν, hE, hEb, hE0, hsupp, hispeed, hEclose, hend, hacc, hlift0,
     hthick⟩ := hconj
   obtain ⟨J1, hneg1⟩ := hneg H _ ρ η ν f hηt hν hacc
+  clear hneg
   have hlift0I := hlift0_of_Ico_tail_S118 Hp H hTpos ρ hρpos f hscale
     (fun n i' hle => hTrc n i' (hTrcle.trans hle)) J1 hneg1 hlift0
+  clear hscale
   obtain ⟨θ, start, hTs, α, Ω, map, hmap, hθr, hθ0, hθ1, h1, h2, h3, h4, h5, h6, h7, h8, h9⟩ :=
     singleModelExplicit_S72 F K H wstar a hTpos f E η ρ ν hη hηt hρm hρ hρpos hν hE hEb hE0 hsupp hispeed
       hEclose hend hacc J1 hlift0I hthick

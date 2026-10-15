@@ -172,9 +172,8 @@ private theorem exists_uniform_oriented_metricCutCapEvent_volume_debit_with_cap_
     (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).1
   let : CompactSpace Disc :=
     (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).2
-  obtain
-    ⟨hrec,d,hmap,hside,w,hratio,hw,hcapPrecision,hlow,oQ,oRet,oDisc,F,B,a,hboundary,hchoice,hB,E,
-    hDisc,hCap,htrace,hG,hL,hOutput,hOld,hBoundary,_⟩ :=
+  choose hrec d hmap hside w hratio hw hcapPrecision hlow oQ oRet oDisc F B a
+    hboundary hchoice hB E hDisc hCap htrace hG hL hOutput hOld hBoundary hVolume using
     hmake o G L precision hδ (fun i => (hle i).trans (min_le_left _ _)) x₀ d₀ f hf hdisj hs
       hOriginal R hRet hnontrivial
   have htubes : E.transition.trace.tubes = TubeSystem.ofBufferedCharts hδ

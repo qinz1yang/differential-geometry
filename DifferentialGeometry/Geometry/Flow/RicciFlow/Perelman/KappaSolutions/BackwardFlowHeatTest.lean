@@ -312,14 +312,15 @@ theorem heat_lower_test_of_rescaled_reducedLength_limit_in_chart
       ∀ theta : ℝ, ∀ x ∈ U, ∀ v w : TangentSpace I x,
         (G' n theta).inner x v w = (c n)⁻¹ * (F.S.base.metric (-(c n * theta))).inner (Phi n x)
           (mfderiv I I (Phi n) x v) (mfderiv I I (Phi n) x w) := by
-    filter_upwards [hG _ hcompact] with n hn
-    obtain ⟨U, hU, hKU, hUsrc, hinner⟩ := hn
-    refine ⟨⟨U, hU⟩, ?_, hUsrc, ?_⟩
-    · rintro x ⟨y, ⟨w, hw, rfl⟩, rfl⟩
-      exact hKU ⟨w.2, interior_subset hw.2, rfl⟩
-    · intro theta x hx v w
-      have htime : c n * ((1 - theta) - 1) = -(c n * theta) := by ring
-      simpa only [G', htime] using hinner (1 - theta) x hx v w
+    as_aux_lemma =>
+      filter_upwards [hG _ hcompact] with n hn
+      obtain ⟨U, hU, hKU, hUsrc, hinner⟩ := hn
+      refine ⟨⟨U, hU⟩, ?_, hUsrc, ?_⟩
+      · rintro x ⟨y, ⟨w, hw, rfl⟩, rfl⟩
+        exact hKU ⟨w.2, interior_subset hw.2, rfl⟩
+      · intro theta x hx v w
+        have htime : c n * ((1 - theta) - 1) = -(c n * theta) := by ring
+        simpa only [G', htime] using hinner (1 - theta) x hx v w
   have hinterval : Icc (1 - T) 0 ⊆ Iic (0 : ℝ) := fun _ ht => ht.2
   have hslab : Icc (-T) 0 ⊆ ancientTimeInterval.carrier := fun _ ht => ht.2
   have hreg : Ioo (-T) 0 ⊆ ancientTimeInterval.regular := fun _ ht => ht.2
@@ -352,21 +353,22 @@ theorem heat_lower_test_of_rescaled_reducedLength_limit_in_chart
       (fun w : ℝ × E => chartChristoffel (I := I) (g w.1) a i j k w.2) V := (hgb i j k).mono hVcont
   have hf : TendstoLocallyUniformlyOn
       (fun n (w : ℝ × E) => redLength F.S 0 p (Phi n ((extChartAt I a).symm w.2)) (c n * w.1)) f atTop V := by
-    apply (tendstoLocallyUniformlyOn_iff_forall_isCompact hV).mpr
-    intro Q hQV hQ
-    let B : ℝ × E → L.M × Icc (1 : ℝ) T :=
-      fun w => ((extChartAt I a).symm w.2, projIcc 1 T hT.le w.1)
-    have hB : ContinuousOn B V := hxcont.prodMk (continuous_projIcc.comp continuous_fst).continuousOn
-    have himage := hQ.image_of_continuousOn (hB.mono hQV)
-    have hcQ := Metric.tendstoUniformlyOn_iff.mp (hell (B '' Q) himage)
-    apply Metric.tendstoUniformlyOn_iff.mpr
-    intro epsilon hepsilon
-    filter_upwards [hcQ epsilon hepsilon] with n hn
-    intro w hw
-    have ht : w.1 ∈ Icc (1 : ℝ) T := ⟨(hQV hw).1.1.le, (hQV hw).1.2.le⟩
-    have hh := hn (B w) ⟨w, hw, rfl⟩
-    simpa only [B, f, projIcc_of_mem hT.le ht] using hh
-  exact redLength_heat_chart_limit F hF p c hc Phi a hV hVdomain
+    as_aux_lemma =>
+      apply (tendstoLocallyUniformlyOn_iff_forall_isCompact hV).mpr
+      intro Q hQV hQ
+      let B : ℝ × E → L.M × Icc (1 : ℝ) T :=
+        fun w => ((extChartAt I a).symm w.2, projIcc 1 T hT.le w.1)
+      have hB : ContinuousOn B V := hxcont.prodMk (continuous_projIcc.comp continuous_fst).continuousOn
+      have himage := hQ.image_of_continuousOn (hB.mono hQV)
+      have hcQ := Metric.tendstoUniformlyOn_iff.mp (hell (B '' Q) himage)
+      apply Metric.tendstoUniformlyOn_iff.mpr
+      intro epsilon hepsilon
+      filter_upwards [hcQ epsilon hepsilon] with n hn
+      intro w hw
+      have ht : w.1 ∈ Icc (1 : ℝ) T := ⟨(hQV hw).1.1.le, (hQV hw).1.2.le⟩
+      have hh := hn (B w) ⟨w, hw, rfl⟩
+      simpa only [B, f, projIcc_of_mem hT.le ht] using hh
+  exact redLength_heat_chart_limit (I := I) (J := I) (M := L.M) F hF p c hc Phi a hV hVdomain
     G' g hlocal hA hB ha hb f hf z hzV phi hphi
 
 theorem backward_flow_reducedLength_limit_heat_lower_test_in_chart

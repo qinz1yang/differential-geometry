@@ -124,7 +124,8 @@ theorem slabComparison_metricCoeff_tendsto
       (F v) (F w)
   have hlimit := symmetricBilin_polarization ((g t).inner x) ((g t).symm x) v w
   have h := (((hquad (v + w)).sub (hquad v)).sub (hquad w)).div_const 2
-  simpa only [← hpolar, ← hlimit] using h
+  rw [funext hpolar, hlimit]
+  exact h
 
 theorem slabComparison_metricCoeff_continuousOn
     (L : StaticTerminalLimit X depthBound) {delta a b : ℝ}

@@ -194,13 +194,17 @@ theorem slimChart_oriented_packet_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ 
     exists_slimPacket_threshold.{u, w} hΔ hσ hσ1 K hK hr hv A
   obtain ⟨βmodel, hβmodel, Hmodel⟩ :=
     slimChart_oriented_zeroFibre_threshold.{u, w} hΔ hσ hσ1 K hK hr hv A hε R
-  refine ⟨min βpacket βmodel, lt_min hβpacket hβmodel, ?_⟩
-  intro β hβ hβb M instMetricM instChartedM instManifoldM instSigmaM instTangentM
-    instCompleteM instConnectedM instBundleM instRiemannianM instContinuousM
-    g hEnorm oM p hvol hcurv hsec Y instMetricY y₀ α hD c
-  exact ⟨(Hpacket β hβ (hβb.trans_le (min_le_left _ _)) M g hEnorm oM p
-      hvol hcurv hsec Y y₀ α hD).2 c,
-    Hmodel β hβ (hβb.trans_le (min_le_right _ _)) M g hEnorm oM p
-      hvol hcurv hsec Y y₀ α hD c⟩
+  exact ⟨min βpacket βmodel, lt_min hβpacket hβmodel,
+    fun β hβ hβb M instMetricM instChartedM instManifoldM instSigmaM instTangentM
+      instCompleteM instConnectedM instBundleM instRiemannianM instContinuousM
+      g hEnorm oM p hvol hcurv hsec Y instMetricY y₀ α hD c =>
+      ⟨(@Hpacket β hβ (hβb.trans_le (min_le_left _ _)) M instMetricM instChartedM
+          instManifoldM instSigmaM instTangentM instCompleteM instConnectedM instBundleM
+          instRiemannianM instContinuousM g hEnorm oM p hvol hcurv hsec
+          Y instMetricY y₀ α hD).2 c,
+        @Hmodel β hβ (hβb.trans_le (min_le_right _ _)) M instMetricM instChartedM
+          instManifoldM instSigmaM instTangentM instCompleteM instConnectedM instBundleM
+          instRiemannianM instContinuousM g hEnorm oM p hvol hcurv hsec
+          Y instMetricY y₀ α hD c⟩⟩
 
 end DifferentialGeometry.Geometry.Collapse

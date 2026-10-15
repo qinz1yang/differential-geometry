@@ -237,14 +237,15 @@ theorem abs_derivWithin_scalar_le_of_survivor_maps (H : ObservedHistory.{u})
   have hvt : v ≤ t := hvI.2
   have hvt' : (v : ℝ) < t := by
     change (t : ℝ) + s / R < t
-    have : s / R < 0 := div_neg_of_neg_of_pos hs.2 hR
-    linarith
+    calc (t : ℝ) + s / R < t + 0 :=
+        add_lt_add_of_le_of_lt (le_refl (t : ℝ)) (div_neg_of_neg_of_pos hs.2 hR)
+      _ = t := add_zero _
   have hreg' := hreg v.2
   let j : H.StageInterval (H.activeStage a) (H.activeStage t) :=
     ⟨H.activeStage v, H.activeStage_mono hav, H.activeStage_mono hvt⟩
   have hlow : H.time (H.activeStage v) - t < s / R := by
     change H.time (H.activeStage v) < (t : ℝ) + s / R at hreg'
-    linarith
+    exact sub_lt_iff_lt_add.mpr (hreg'.trans_eq (add_comm _ _))
   have hlowR : (H.time (H.activeStage v) - t) * R < s := by
     rwa [lt_div_iff₀ hR] at hlow
   have hev : ∀ᶠ s' in 𝓝[Iic s] s, h s' = scaleMetric R hR
@@ -255,10 +256,10 @@ theorem abs_derivWithin_scalar_le_of_survivor_maps (H : ObservedHistory.{u})
     refine hp s' ⟨h1.le, hs'.2.trans hs.2.le⟩ j
       (H.mem_stageDomain_activeStage_of_le v ?_ ?_)
     · have : H.time (H.activeStage v) - t < s' / R := by rwa [lt_div_iff₀ hR]
-      linarith
+      calc H.time (H.activeStage v) ≤ s' / R + t := (sub_lt_iff_lt_add.mp this).le
+        _ = (t : ℝ) + s' / R := add_comm _ _
     · change (t : ℝ) + s' / R ≤ (t : ℝ) + s / R
-      have := div_le_div_of_nonneg_right hs'.2 hR.le
-      linarith
+      exact add_le_add (le_refl (t : ℝ)) (div_le_div_of_nonneg_right hs'.2 hR.le)
   have hs0 := hp s ⟨hs.1.le, hs.2.le⟩ j (H.activeStage_mem v)
   have hRz : metricScalarAt (h s) z =
       R⁻¹ * metricScalarAt (H.stageMetric j.val ((t : ℝ) + s / R)) (f j z) := by

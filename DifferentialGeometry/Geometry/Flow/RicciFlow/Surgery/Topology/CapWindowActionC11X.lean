@@ -110,12 +110,12 @@ theorem exists_uniform_prepared_cap_birth_action_lower_bound_of_parabolicallyRmC
   intro M _ _ _ _ g x₀ δ k d A₀ hA Dbig m ζ w hR hm hζ
   refine ⟨?_, ?_⟩
   · intro Ppost gPost J hJ qWindow hqWindow hinner x hx ell hRm
-    exact hfloor w (hζ.trans (min_le_right _ _)) (by omega : 2 ≤ m)
+    exact hfloor w (hζ.trans (min_le_right _ _)) ((by decide : 2 ≤ 4).trans (hm₀.trans hm))
       gPost J hJ qWindow hqWindow hinner x hx ell hRm
   intro H capFirst t hbirth Jbig hJbig q q₀ a₀ hq hq₀ hq₀Q haq hzero
     parameters records hfixed hlower hdelta hderiv hqscale p hball hlast
     first hfirst v hv hvE hlowerPath hstart alpha halpha hint hscalar hrecent hnode xPast hnormPast hbirthPath
-  have hDD : D ≤ Dbig := by linarith
+  have hDD : D ≤ Dbig := by linarith only [hDR, hR]
   let inc : standardCapWindow D → standardCapWindow Dbig :=
     TopologicalSpace.Opens.inclusion (fun _ hx => hx.trans_le (add_le_add hDD (le_refl 1)))
   have hζ₀' : ζ ≤ ζ₀ := hζ.trans (min_le_left _ _)
@@ -136,12 +136,12 @@ theorem exists_uniform_prepared_cap_birth_action_lower_bound_of_parabolicallyRmC
         exact ENNReal.ofReal_pos.mpr hrTest
       have hRmBirth := hball.terminal_curvature_bound H p hpball
       rw [← heq, H.stageMetric_initial, hp] at hRmBirth
-      have hbound := hfloor w (hζ.trans (min_le_right _ _)) (by omega : 2 ≤ m)
+      have hbound := hfloor w (hζ.trans (min_le_right _ _)) ((by decide : 2 ≤ 4).trans (hm₀.trans hm))
         (H.initialMetric (H.activeStage t)) Jbig hJbig q hq hzero xPast
-        (by have hx := hnormPast; linarith : ‖xPast.val‖ < Dbig) rTest hRmBirth
+        (by linarith only [hnormPast, hgap, hr, haD, hDD] : ‖xPast.val‖ < Dbig) rTest hRmBirth
       have hscale : 19 / rTest ^ 2 ≤ q := (le_max_right _ _).trans hqscale
       have hnineteen := (div_le_iff₀ (sq_pos_of_pos hrTest)).mp hscale
-      nlinarith)
+      exact (by norm_num : ¬ (19 : ℝ) ≤ 18) (hnineteen.trans hbound))
   have hevolution := hevolve w hR hm hζ₀' H capFirst t hstrict Jbig hJbig q q₀ a₀ hq hq₀ hq₀Q haq
     hzero parameters records hfixed hlower hdelta hderiv
   obtain ⟨ta, hat, hta, U, hU, f, hf, hinj, hcross, hflast, S, hS, hmetric, hRm,
@@ -162,7 +162,8 @@ theorem exists_uniform_prepared_cap_birth_action_lower_bound_of_parabolicallyRmC
     change normSq0S (S.base.metric u) x 4 (S.base.rm04 u x) ≤ 1 / rTest ^ 4
     apply (le_div_iff₀ (pow_pos hrTest 4)).mpr
     simpa only [mul_comm] using hRm u ⟨hta.le.trans hu.1, hu.2⟩ x
-  let xPastD : standardCapWindow D := ⟨xPast.val, by change ‖xPast.val‖ < D + 1; linarith⟩
+  let xPastD : standardCapWindow D :=
+    ⟨xPast.val, by change ‖xPast.val‖ < D + 1; linarith only [hnormPast, hgap, hr, haD]⟩
   have hincPast : inc xPastD = xPast := Subtype.ext rfl
   have hrecent' : alpha ⟨H.activeStage t, hfirst.trans hlast, le_rfl⟩ 0 =
       f ⟨H.activeStage t, H.activeStage_mono hat, le_rfl⟩ pU := by
@@ -176,7 +177,7 @@ theorem exists_uniform_prepared_cap_birth_action_lower_bound_of_parabolicallyRmC
       hfirst hcapLast hcapLastTarget (H.activeStage_mono hat) f hf hinj hcross t.val v hv hvE S' hS'
       hupper hlowerPath hcontrolled
       (fun j u hu hstage => hmetric j u ⟨hta.le.trans hu.1, hu.2.le⟩ hstage)
-      hRm' K hK pU hpinterior hseparation D Rbirth a hgap (by linarith)
+      hRm' K hK pU hpinterior hseparation D Rbirth a hgap (by linarith only [haD])
       gcap hgcap hcapinj hcapcross Q (H.time capFirst) s q hbs hsT hstart hq hqscale₀ Scap hScap
       ⟨G.lt.le, hsEnd⟩ (H.time_mem_stageDomain capFirst) hage
       (fun j u hu hstage => hcapmetric j u hstage hu.2)
@@ -200,7 +201,7 @@ theorem exists_uniform_prepared_cap_birth_action_lower_bound_of_parabolicallyRmC
       hfirst hfi hcaplast (H.activeStage_mono hat) f hf hinj hcross t.val v hv hvE S' hS'
       hupper hlowerPath hcontrolled
       (fun j u hu hstage => hmetric j u ⟨hta.le.trans hu.1, hu.2.le⟩ hstage)
-      hRm' K hK pU hpinterior hseparation D Rbirth a hgap (by linarith)
+      hRm' K hK pU hpinterior hseparation D Rbirth a hgap (by linarith only [haD])
       gcap hgcap hcapinj hcapcross Q (H.time capFirst) (H.time i.succ) q hbs hiT hstart hq hqscale₀ Scap hScap
       (by rw [H.stageEndTime_castSucc]; exact ⟨(H.time_strictMono i.castSucc_lt_succ).le, le_rfl⟩)
       (H.time_mem_stageDomain capFirst) hage

@@ -116,12 +116,13 @@ theorem terminal_limit_global_bound_of_frontier {kappa sigma : ℝ} {Phi : ℝ �
         BoundedAtDistance X → TerminalDerivativeBounds X → Nonempty (TerminalLimit X) := by
   let _ := hkappa
   let _ := hsigma
-  obtain ⟨epsStar, hpos, h⟩ := hcompactness
-  refine ⟨epsStar, hpos, fun eps heps hle X hb hd => ?_⟩
-  obtain ⟨P, hcanonical, hconn, hcap, hpre, hcd, hnested, ⟨o, hor⟩, hsb, hnc⟩ :=
-    h eps heps hle X hb hd
-  exact terminal_limit_of_metric_compact_limit hPhi P hcanonical hcap hpre hcd hnested o hor
-    hsb hnc hconn
+  exact hcompactness.elim fun epsStar hstar =>
+    ⟨epsStar, hstar.1, fun eps heps hle X hb hd =>
+      (hstar.2 eps heps hle X hb hd).elim fun P hP =>
+        (hP.2.2.2.2.2.2.1).elim fun o hor =>
+          terminal_limit_of_metric_compact_limit hPhi P hP.1 hP.2.2.1 hP.2.2.2.1
+            hP.2.2.2.2.1 hP.2.2.2.2.2.1 o hor hP.2.2.2.2.2.2.2.1
+            hP.2.2.2.2.2.2.2.2 hP.2.1⟩
 
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

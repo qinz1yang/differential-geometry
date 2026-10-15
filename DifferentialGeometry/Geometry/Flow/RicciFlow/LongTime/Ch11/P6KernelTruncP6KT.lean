@@ -1084,11 +1084,12 @@ theorem false_of_selected_eventInterior_lateHI_cond_kappaOnly_notK_noJ10_P6KT
   obtain ⟨C, hC, hB'⟩ := hB ε hε h11 hεW hεX hεN hεcone
   refine ⟨C, hC, fun {C1' C2' Ctime'} hC1 hC2 hCt => ?_⟩
   intro Ctime phi hphi K Q T₀ tK p pF recordsK recordsF a₀ hHI hcanK hδF hacc hrad hord hscaleK
-    hbirthA hpinchK0 hslabK Kh hKh σ y hpos R hRdef hRpos hRlt hnotKs κd hκd hvolK aP haP hpinL
+    hbirthA hpinchK0 hslabK Kh hKh
+  subst hKh
+  intro σ y hpos R hRdef hRpos hRlt hnotKs κd hκd hvolK aP haP hpinL
     Tn aSeed haT hsT has hTnK hT₀ pT seedTrace L hL Cg hCg hgood hwin hdistC hdistW _κ _Aκ hκ _r _ρV
     hρV hroom hdistσ hκR hclosG hslabsLoc hbcadC hclock hsmall hhalf ha₀ hDmX hT₀X
     hRa hsepX hfinX hsel
-  subst hKh
   have hev := RetainedCoreHistory.eventInterior_data_P6X σ y hpos
   obtain ⟨j, yG, hjt, htj, hyG, hsc⟩ := hev
   have hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) :=

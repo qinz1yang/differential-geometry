@@ -108,12 +108,16 @@ private theorem exists_window_point_of_edist_le {p : CutoffParameters}
   rw [H.toHistory.event_output j] at hinner
   have hTE := StandardCap.transitionEnd_pos
   set sc := ((records j).static b).neck.scale with hsc
-  have hL : 0 < Real.sqrt (2 * sc) := Real.sqrt_pos.mpr (by positivity)
-  have hU : 0 < Real.sqrt (2 / sc) := Real.sqrt_pos.mpr (by positivity)
+  have hL : 0 < Real.sqrt (2 * sc) :=
+    Real.sqrt_pos.mpr (mul_pos (by norm_num) hspos)
+  have hU : 0 < Real.sqrt (2 / sc) :=
+    Real.sqrt_pos.mpr (div_pos (by norm_num) hspos)
   have hLU : Real.sqrt (2 * sc) * Real.sqrt (2 / sc) = 2 := by
-    rw [← Real.sqrt_mul (by positivity), show 2 * sc * (2 / sc) = 2 * 2 by field_simp,
+    rw [← Real.sqrt_mul (mul_nonneg (by norm_num) hspos.le),
+      show 2 * sc * (2 / sc) = 2 * 2 by field_simp,
       Real.sqrt_mul_self (by norm_num)]
-  have hL8 : Real.sqrt (2 * sc) ≤ Real.sqrt (8 * M) := Real.sqrt_le_sqrt (by linarith)
+  have hL8 : Real.sqrt (2 * sc) ≤ Real.sqrt (8 * M) :=
+    Real.sqrt_le_sqrt (by linarith only [hsM])
   have hsqrt8 : 0 ≤ Real.sqrt (8 * M) := Real.sqrt_nonneg _
   have hkey : Real.sqrt (2 * sc) * (Real.sqrt (2 / sc) * ‖xz.val‖ + dd) < Dcap := by
     have h1 : Real.sqrt (2 * sc) * dd ≤ Real.sqrt (8 * M) * dd :=
@@ -121,21 +125,26 @@ private theorem exists_window_point_of_edist_le {p : CutoffParameters}
     have h2 : Real.sqrt (2 * sc) * (Real.sqrt (2 / sc) * ‖xz.val‖) ≤
         2 * StandardCap.transitionEnd := by
       rw [← mul_assoc, hLU]
-      linarith
-    nlinarith
+      exact mul_le_mul_of_nonneg_left hxzn (by norm_num)
+    calc
+      Real.sqrt (2 * sc) * (Real.sqrt (2 / sc) * ‖xz.val‖ + dd) =
+          Real.sqrt (2 * sc) * (Real.sqrt (2 / sc) * ‖xz.val‖) +
+            Real.sqrt (2 * sc) * dd := mul_add _ _ _
+      _ ≤ 2 * StandardCap.transitionEnd + Real.sqrt (8 * M) * dd := add_le_add h2 h1
+      _ < Dcap := hwin
   have hxzD : ‖xz.val‖ < Dcap := by
     have h0 : 0 ≤ Real.sqrt (8 * M) * dd := mul_nonneg (Real.sqrt_nonneg _) hdd0
-    linarith
+    linarith only [h0, hwin, hTE, hxzn]
   have hgap : Real.sqrt (2 / sc) * ‖xz.val‖ + dd < Dcap / Real.sqrt (2 * sc) := by
     rw [lt_div_iff₀ hL]
-    linarith
+    simpa only [mul_comm] using hkey
   set r' := (Dcap / Real.sqrt (2 * sc) - (Real.sqrt (2 / sc) * ‖xz.val‖ + dd)) / 2 with hr'
   have hmargin : Real.sqrt (2 / sc) * ‖xz.val‖ + dd + r' < Dcap / Real.sqrt (2 * sc) := by
     rw [hr']
-    linarith
+    linarith only [hgap]
   have hr'pos : 0 < r' := by
     rw [hr']
-    linarith
+    linarith only [hgap]
   have hbd : ∀ x : standardCapWindow p.modelRadius, ‖x.val‖ < p.modelRadius →
       ∀ v : TangentSpace ThreeModel x,
         (1 - p.modelAccuracy) * StandardCap.metric.inner x.val v v ≤
@@ -152,19 +161,21 @@ private theorem exists_window_point_of_edist_le {p : CutoffParameters}
   have hacc0 := p.modelAccuracy_pos
   have hball := StandardCap.window_ball_subset_image_ball_of_metric_bounds
     (H.toHistory.initialMetric j.succ) (D := p.modelRadius) (R := Dcap) (r := r')
-    (by linarith) hL hU hdd0 ((records j).static b).window hlocW hinjW
+    (by linarith only [hDstar, hDmodel])
+    hL hU hdd0 ((records j).static b).window hlocW hinjW
     (fun x hx v => by
       obtain ⟨hlo, -⟩ := hbd x (hx.trans_le (hDstar.trans hDmodel)) v
       have hi := hinner x v v
       have hn := metric_inner_self_nonneg StandardCap.metric x.val v
-      rw [Real.sq_sqrt (by positivity)]
-      nlinarith)
+      rw [Real.sq_sqrt (mul_nonneg (by norm_num) hspos.le)]
+      nlinarith only [hlo, hi, hn, hacc, hspos])
     (fun x hx v => by
       obtain ⟨-, hup⟩ := hbd x (hx.trans_le (hDstar.trans hDmodel)) v
       have hi := hinner x v v
       have hn := metric_inner_self_nonneg StandardCap.metric x.val v
-      rw [Real.sq_sqrt (by positivity), div_mul_eq_mul_div, le_div_iff₀ hspos]
-      nlinarith)
+      rw [Real.sq_sqrt (div_nonneg (by norm_num) hspos.le), div_mul_eq_mul_div,
+        le_div_iff₀ hspos]
+      nlinarith only [hup, hi, hn, hacc, hspos])
     xz hxzD (q) hnear hmargin
   have hcenter : q ∈
       riemannianBallOf (H.toHistory.initialMetric j.succ)

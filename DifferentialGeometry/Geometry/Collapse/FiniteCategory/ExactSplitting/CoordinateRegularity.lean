@@ -90,17 +90,18 @@ theorem fderiv_fderiv_inner_fst_chart_apply_self_of_unit
       fderiv ℝ (fun y => inner ℝ (e ((extChartAt I x₀).symm y)).fst v) y
         (MetricKoszul.raisedKoszulOp (g.chartInner x₀ y) (fderiv ℝ (g.chartInner x₀) y) w w) := by
   have hr1 : 1 ≤ r := one_le_two.trans hr
-  set κ := extChartAt I x₀ with hκ
-  set f : E → ℝ := fun y => inner ℝ (e (κ.symm y)).fst v with hf
-  set G := g.chartInner x₀ with hG
-  set x : M := κ.symm y with hx
+  let κ := extChartAt I x₀
+  let f : E → ℝ := fun y => inner ℝ (e (κ.symm y)).fst v
+  let G := g.chartInner x₀
+  let x : M := κ.symm y
   have hxs : x ∈ κ.source := κ.map_target hy
-  have hxc : x ∈ (chartAt H x₀).source := by rwa [hκ, extChartAt_source] at hxs
+  have hxc : x ∈ (chartAt H x₀).source := by
+    simpa only [κ, extChartAt_source] using hxs
   have hκx : κ x = y := κ.right_inv hy
-  set w' : TangentSpace I x := mfderiv 𝓘(ℝ, E) I κ.symm y w with hw'
-  set P : TangentBundle I M := ⟨x, w'⟩ with hP
-  set q : TangentBundle I M := ⟨x₀, 0⟩ with hq
-  set Z : ℝ → E × E := fun s => extChartAt I.tangent q (g.geodesicFlow P s) with hZ
+  let w' : TangentSpace I x := mfderiv 𝓘(ℝ, E) I κ.symm y w
+  let P : TangentBundle I M := ⟨x, w'⟩
+  let q : TangentBundle I M := ⟨x₀, 0⟩
+  let Z : ℝ → E × E := fun s => extChartAt I.tangent q (g.geodesicFlow P s)
   have hD : ∀ s : ℝ, (P, s) ∈ g.geodesicFlowDomain := by
     rw [g.geodesicFlowDomain_eq_univ hr hnorm]
     exact fun _ => mem_univ _
@@ -111,7 +112,7 @@ theorem fderiv_fderiv_inner_fst_chart_apply_self_of_unit
     rw [I.range_eq_univ, mfderivWithin_univ] at h
     exact h
   have hZ0 : Z 0 = (y, w) := by
-    simp only [hZ, g.geodesicFlow_zero hr1]
+    simp only [Z, g.geodesicFlow_zero hr1]
     rw [Bundle.ContMDiffRiemannianMetric.extChartAt_tangent_mk x₀ hxc w', hκx]
     congr 1
     exact congrArg (fun L : E →L[ℝ] E => L w) hcomp
@@ -145,10 +146,11 @@ theorem fderiv_fderiv_inner_fst_chart_apply_self_of_unit
   obtain ⟨a, b, hab⟩ := exists_affine_inner_fst_geodesicFlow g hr hnorm e v P hw 0
   have haff : ∀ᶠ s in 𝓝 (0 : ℝ), f (Z s).1 = a + b * s := by
     filter_upwards [hab, hev] with s hs hsc
-    have hsrc : (g.geodesicFlow P s).proj ∈ κ.source := by rwa [hκ, extChartAt_source]
+    have hsrc : (g.geodesicFlow P s).proj ∈ κ.source := by
+      simpa only [κ, extChartAt_source] using hsc
     have h1 : (Z s).1 = κ (g.geodesicFlow P s).proj :=
       TangentBundle.extChartAt_tangent_apply_fst q
-    simp only [hf, h1, κ.left_inv hsrc]
+    simp only [f, h1, κ.left_inv hsrc]
     exact hs
   have hK3 := DifferentialGeometry.Analysis.fderiv_fderiv_apply_self_eq_of_comp_affine
     (Γ := MetricKoszul.raisedKoszulOp (G y) (fderiv ℝ G y)) hfC2 hc hv haff

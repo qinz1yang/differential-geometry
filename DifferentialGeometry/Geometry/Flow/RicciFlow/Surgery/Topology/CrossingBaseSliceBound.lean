@@ -117,18 +117,14 @@ theorem eventually_scalar_le_on_normalized_ball_at_base :
   have hRt₀ := tendsto_scalar_mul_time_atTop hH hG hq hsliver hbad
   have hRsq : Tendsto (fun n => ε * Real.sqrt ((G n).flow.scalar (t n) (y n))) atTop atTop :=
     (Real.tendsto_sqrt_atTop.comp hR).const_mul_atTop hε
-  have hbig : ∀ c : ℝ, ∀ᶠ n : ℕ in atTop, c ≤ (n : ℝ) + 1 := by
-    intro c
-    obtain ⟨N, hN⟩ := exists_nat_ge c
-    filter_upwards [eventually_ge_atTop N] with n hn
-    have : (N : ℝ) ≤ n := by exact_mod_cast hn
-    linarith
+  have hbig : ∀ c : ℝ, ∀ᶠ n : ℕ in atTop, c ≤ (n : ℝ) + 1 := fun c =>
+    (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop).eventually_ge_atTop c
   have hsmall : ∀ c : ℝ, 0 < c → ∀ᶠ n : ℕ in atTop, 1 / ((n : ℝ) + 1) ≤ c := by
     intro c hc
     filter_upwards [hbig (1 / c)] with n hn
     rw [div_le_iff₀ (by positivity)]
     rw [div_le_iff₀ hc] at hn
-    linarith
+    simpa only [mul_comm] using hn
   filter_upwards [hR.eventually_ge_atTop (max Λ₁ Λ₂), hRt₀.eventually_ge_atTop (max Λ₁ Λ₂),
     hRsq.eventually_ge_atTop (max Λ₁ Λ₂), hbig (max R₁ R₂), hbig (max D₁ D₂),
     hsmall (min ζ₁ ζ₂) (lt_min hζ₁ hζ₂), eventually_ge_atTop 2]
@@ -138,15 +134,16 @@ theorem eventually_scalar_le_on_normalized_ball_at_base :
   obtain ⟨hat, ht₀t, htη, hqR, -, hnot⟩ := hbad n
   obtain ⟨hη, hηs, -, hsl, hscη⟩ := hsliver n
   have hΛ : 1 ≤ max Λ₁ Λ₂ := hΛ₁.trans (le_max_left _ _)
-  have hR0 : 0 < (G n).flow.scalar (t n) (y n) := by linarith
+  have hR0 : 0 < (G n).flow.scalar (t n) (y n) :=
+    (lt_of_lt_of_le (by positivity) hq1).trans hqR
   have hqpos : 0 < qs n := lt_of_lt_of_le (by positivity) (hq1.trans hq2)
   have hqsR : qs n ≤ Cs * (G n).flow.scalar (t n) (y n) :=
-    hq3.trans (mul_le_mul_of_nonneg_left hqR.le (by linarith))
+    hq3.trans (mul_le_mul_of_nonneg_left hqR.le (zero_le_one.trans hCs))
   have hts : t n < s n := htη.trans hηs
   have htI : t n ∈ Icc (t₀ n) (t₀ n + η n) := ⟨ht₀t, htη.le⟩
   have hclose : ∀ x, |(G n).flow.scalar (t n) x - (G n).flow.scalar (t₀ n) x| ≤
       (G n).flow.scalar (t n) (y n) / 4 := fun x =>
-    (hsl (t n) htI x).2.1.trans (by linarith)
+    (hsl (t n) htI x).2.1.trans (div_le_div_of_nonneg_right hqR.le (by norm_num))
   have hmet : ∀ x (v : TangentSpace ThreeModel x),
       ((G n).flow.base.metric (t₀ n)).inner x v v ≤
         Real.exp 1 * ((G n).flow.base.metric (t n)).inner x v v := fun x v =>
@@ -158,17 +155,17 @@ theorem eventually_scalar_le_on_normalized_ball_at_base :
       (le_div_iff₀ hη).mpr (hscη i b)
     have hslack : 1 / ((n : ℝ) + 2) / η n * (t n - t₀ n) ≤
         (1 / 2 + 1 / ((n : ℝ) + 2)) - 1 / 2 := by
-      rw [div_mul_eq_mul_div, div_le_iff₀ hη]
-      have : (0 : ℝ) ≤ 1 / ((n : ℝ) + 2) := by positivity
-      nlinarith
+      rw [add_sub_cancel_left, div_mul_eq_mul_div, div_le_iff₀ hη]
+      exact mul_le_mul_of_nonneg_left
+        (sub_le_iff_le_add.mpr (by simpa only [add_comm] using htη.le)) (by positivity)
     have hθn : 1 / 2 + 1 / ((n : ℝ) + 2) ≤ θcap n := by
       have hn2' : (2 : ℝ) ≤ n := by exact_mod_cast hn2
       have h4 : 2 / ((n : ℝ) + 2) ≤ 1 / 2 := by
         rw [div_le_iff₀ (by positivity)]
-        linarith
+        linarith only [hn2']
       have := hθcap n
       have e : 1 / ((n : ℝ) + 2) + 1 / ((n : ℝ) + 2) = 2 / ((n : ℝ) + 2) := by ring
-      linarith
+      linarith only [h4, this, e]
     exact hnot ((hcw.of_le_time ht₀t hS hslack).mono hDc hθn)
   have hslab' := (hslabs n).2.1
   rcases (hbefore n).1.1.lt_or_eq with hlt | heq
@@ -190,7 +187,8 @@ theorem eventually_scalar_le_on_normalized_ball_at_base :
         rw [h0]
         exact (H n).time_zero
       rw [show t₀ n = 0 from heq.symm.trans htime, mul_zero] at hRtn
-      linarith
+      have hmaxpos : 0 < max Λ₁ Λ₂ := zero_lt_one.trans_le hΛ
+      exact (not_le_of_gt hmaxpos) hRtn
     obtain ⟨j, hj⟩ := Fin.exists_succ_eq.mpr hne
     have key : ∀ (k : Fin ((H n).eventCount + 1)) (_ : j.succ = k)
         (Gk : ((H n).stage k).IncomingSlab ((H n).time k) (s n))

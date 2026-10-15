@@ -388,6 +388,34 @@ private theorem lieFirstOrderPiece_connectionDifferenceBackground_metricPerturba
               (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
                 ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2)) := by
   classical
+  have hconvex_bound : ∀ (x y s : ℝ), 0 ≤ s → s ≤ 1 → 0 ≤ x → 0 ≤ y →
+      (1 - s) * y + s * x ≤ x + y := by
+    intro x y s hs0 hs1 hx hy
+    nlinarith only [hs0, hs1, hx, hy]
+  have hnorm_square_bound : ∀ (x y z : ℝ), 0 ≤ x → x ≤ y + z →
+      x ^ 2 ≤ 2 * (y ^ 2 + z ^ 2) := by
+    intro x y z hx hle
+    nlinarith only [hx, hle, sq_nonneg (y - z)]
+  have hwindow_bound : ∀ (x y z : ℝ), x ≤ y → y ≤ 2 * z →
+      1 + x ≤ 2 * (1 + z) := by
+    intro x y z hxy hyz
+    linarith only [hxy, hyz]
+  have hbackground_bound : ∀ (u v b f w : ℝ), u ≤ 2 * v + 2 * b →
+      v ≤ f * (2 * w) → 0 ≤ b → 1 ≤ w → u ≤ (4 * f + 2 * b) * w := by
+    intro u v b f w hu hv hb hw
+    nlinarith only [hu, hv, hb, hw]
+  have hcoefficient_nonneg : ∀ (d c f k q l z : ℝ),
+      0 ≤ d → 0 ≤ c → 0 ≤ k → 0 ≤ q → 0 ≤ l → 0 ≤ z →
+      0 ≤ d * (c * ((f ^ 2 * k) * q + l * (f ^ 2 * z))) := by
+    intro d c f k q l z hd hc hk hq hl hz
+    exact mul_nonneg hd (mul_nonneg hc
+      (add_nonneg (mul_nonneg (mul_nonneg (sq_nonneg f) hk) hq)
+        (mul_nonneg hl (mul_nonneg (sq_nonneg f) hz))))
+  have hfactor : ∀ (d c f k q l z w : ℝ),
+      d * (c * ((f ^ 2 * k) * (q * w) + l * (f ^ 2 * (z * w)))) =
+        (d * (c * ((f ^ 2 * k) * q + l * (f ^ 2 * z)))) * w := by
+    intro d c f k q l z w
+    ring
   obtain ⟨Λcom, hΛcom_nn, hLich⟩ :=
     Analysis.Parabolic.TensorSpectral.exists_lichnerowicz_cometric_metricPerturbationPath_riemannianFiberNormSq_ballUniform
       (I := I) (M := M) g₀ a (R := R) hδ₀
@@ -425,10 +453,8 @@ private theorem lieFirstOrderPiece_connectionDifferenceBackground_metricPerturba
                 + ΛS ^ 2 * ∑ l ∈ Finset.range (k + 1),
                   ‖iteratedCovGrad (I := I) g₀ 3 4 l T‖ ^ 2) := by
     intro k
-    obtain ⟨C, hC_nn, hC⟩ :=
-      exists_integrated_iteratedCovGrad_diagonalProductGrid_twoTerm_rs_le
-        (I := I) (M := M) g₀ 4 3 2 4 k
-    exact ⟨C, hC_nn, fun S T ΛS ΛT h1 h2 h3 h4 => hC S T ΛS ΛT h1 h2 h3 h4⟩
+    exact exists_integrated_iteratedCovGrad_diagonalProductGrid_twoTerm_rs_le
+      (I := I) (M := M) g₀ 4 3 2 4 k
   choose C2 hC2_nn hC2 using h2A
   set fr : ℝ := (Module.finrank ℝ E : ℝ) with hfr_def
   have hfr_nn : 0 ≤ fr := Nat.cast_nonneg _
@@ -441,15 +467,18 @@ private theorem lieFirstOrderPiece_connectionDifferenceBackground_metricPerturba
     have h1 : (0 : ℝ) ≤ ∑ l ∈ Finset.range (i + 1), (4 * Fcd l
         + 2 * ‖iteratedCovGrad (I := I) g₀ 1 2 l
             (lieFirstOrderFixCd (I := I) (M := M) g₀ g_bg)‖ ^ 2) :=
-      Finset.sum_nonneg fun l _ => by
-        have := hFcd_nn l
-        positivity
+      Finset.sum_nonneg fun l _ =>
+        add_nonneg (mul_nonneg (by norm_num) (hFcd_nn l))
+          (mul_nonneg (by norm_num) (sq_nonneg _))
     have h2 := hQth_nn i
     have h3 := hC2_nn i
     have h4 := operatorFieldApplicationGdiag_nonneg (E := E) i
-    have h5 : (0 : ℝ) ≤ 2 * Λcd + 2 * Λfx := by linarith
-    positivity
+    have h5 : (0 : ℝ) ≤ 2 * Λcd + 2 * Λfx := by linarith only [hΛcd_nn, hΛfx_nn]
+    exact hcoefficient_nonneg _ _ _ _ _ _ _ h4 h3 h5
+      (mul_nonneg (by norm_num) h2) hΛcom_nn h1
   · intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball σ' ρ i s hs
+    let gP : SmoothRiemannianMetric I M := metricPerturbationPath (I := I) g₀ T T' hδ hδ' s
+    let TP : SmoothCcTensor g₀ 0 2 := convexPerturbation (I := I) g₀ T T' s
     set W : ℝ := 1 + ∑ j ∈ Finset.range (i + 2),
       (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
         ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2) with hW_def
@@ -459,7 +488,7 @@ private theorem lieFirstOrderPiece_connectionDifferenceBackground_metricPerturba
           (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
             ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2) :=
         Finset.sum_nonneg fun _ _ => add_nonneg (sq_nonneg _) (sq_nonneg _)
-      linarith
+      exact le_add_of_nonneg_right this
     have hW_nn : (0 : ℝ) ≤ W := le_trans zero_le_one hW1
     by_cases hM : Nonempty M
     · have := hM
@@ -470,15 +499,15 @@ private theorem lieFirstOrderPiece_connectionDifferenceBackground_metricPerturba
       have hPball := lieFirstOrder_convexPerturbation_ball (I := I) (M := M) g₀ T T' a
         hTball hT'ball hs
       have hs0 : (0 : ℝ) ≤ s := hs.1
-      have h1ms : (0 : ℝ) ≤ 1 - s := by linarith [hs.2]
+      have h1ms : (0 : ℝ) ≤ 1 - s := by exact sub_nonneg.mpr hs.2
       have hPq : ∀ q : ℕ,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 q (convexPerturbation (I := I) g₀ T T' s)‖ ^ 2 ≤
+          ‖iteratedCovGrad (I := I) g₀ 0 2 q TP‖ ^ 2 ≤
             2 * (‖iteratedCovGrad (I := I) g₀ 0 2 q T‖ ^ 2 +
               ‖iteratedCovGrad (I := I) g₀ 0 2 q T'‖ ^ 2) := by
         intro q
         have heq := tsmConvex_jet_eq (I := I) (M := M) g₀ T T' s q
         have hle : ‖iteratedCovGrad (I := I) g₀ 0 2 q
-            (convexPerturbation (I := I) g₀ T T' s)‖ ≤
+            TP‖ ≤
             ‖iteratedCovGrad (I := I) g₀ 0 2 q T‖ +
               ‖iteratedCovGrad (I := I) g₀ 0 2 q T'‖ := by
           rw [heq]
@@ -494,19 +523,18 @@ private theorem lieFirstOrderPiece_connectionDifferenceBackground_metricPerturba
                   ‖iteratedCovGrad (I := I) g₀ 0 2 q T'‖ := by
                 have hnT := norm_nonneg (iteratedCovGrad (I := I) g₀ 0 2 q T)
                 have hnT' := norm_nonneg (iteratedCovGrad (I := I) g₀ 0 2 q T')
-                nlinarith
+                exact hconvex_bound _ _ s hs0 hs.2 hnT hnT'
         have hnn : (0 : ℝ) ≤ ‖iteratedCovGrad (I := I) g₀ 0 2 q
-            (convexPerturbation (I := I) g₀ T T' s)‖ := norm_nonneg _
-        nlinarith [sq_nonneg (‖iteratedCovGrad (I := I) g₀ 0 2 q T‖ -
-          ‖iteratedCovGrad (I := I) g₀ 0 2 q T'‖)]
+            TP‖ := norm_nonneg _
+        exact hnorm_square_bound _ _ _ hnn hle
       have hPwin : ∀ w : ℕ, w ≤ i + 2 →
           (1 + ∑ q ∈ Finset.range w,
             ‖iteratedCovGrad (I := I) g₀ 0 2 q
-              (convexPerturbation (I := I) g₀ T T' s)‖ ^ 2) ≤ 2 * W := by
+              TP‖ ^ 2) ≤ 2 * W := by
         intro w hw
         have hsum : ∑ q ∈ Finset.range w,
             ‖iteratedCovGrad (I := I) g₀ 0 2 q
-              (convexPerturbation (I := I) g₀ T T' s)‖ ^ 2 ≤
+              TP‖ ^ 2 ≤
             ∑ q ∈ Finset.range w,
               2 * (‖iteratedCovGrad (I := I) g₀ 0 2 q T‖ ^ 2 +
                 ‖iteratedCovGrad (I := I) g₀ 0 2 q T'‖ ^ 2) :=
@@ -528,24 +556,25 @@ private theorem lieFirstOrderPiece_connectionDifferenceBackground_metricPerturba
           rw [Finset.mul_sum]
         rw [hW_def]
         rw [hexp] at hmono
-        linarith [hsum, hmono]
-      obtain ⟨hcd0, _⟩ := hcd (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
-        (convexPerturbation (I := I) g₀ T T' s) htie hδP_le hδP0 hδP hPball
+        exact hwindow_bound _ _ _ hsum hmono
+      obtain ⟨hcd0, _⟩ := hcd gP
+        TP htie hδP_le hδP0 hδP hPball
       have hΨ0 : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 1 2 x
           ((deTurckLieFirstOrderBackgroundConnectionDifference (I := I) (M := M) g₀
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg).toSection x) ≤
+            gP g_bg).toSection x) ≤
           2 * Λcd + 2 * Λfx := by
         intro x
         rw [lieFirstOrder_connectionDifferenceBackground_decomp (I := I) (M := M) g₀
-          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg]
+          gP g_bg]
         refine le_trans (lieFirstOrder_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 1 2 _ _ x) ?_
         have h1 := hcd0 x
         have h2 := hΛfx x
-        linarith
-      have hΨ0_nn : (0 : ℝ) ≤ 2 * Λcd + 2 * Λfx := by linarith
+        exact add_le_add (mul_le_mul_of_nonneg_left h1 (by norm_num))
+          (mul_le_mul_of_nonneg_left h2 (by norm_num))
+      have hΨ0_nn : (0 : ℝ) ≤ 2 * Λcd + 2 * Λfx := by linarith only [hΛcd_nn, hΛfx_nn]
       have hS0 : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
           ((deTurckLieTraceCoeff (I := I) (M := M) g₀
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) σ').toSection x) ≤
+            gP σ').toSection x) ≤
           (Real.sqrt Λcom) ^ 2 := by
         intro x
         rw [Real.sq_sqrt hΛcom_nn, lieFirstOrder_riemannianFiberNormSq_dLTC_toSection_eq]
@@ -553,7 +582,7 @@ private theorem lieFirstOrderPiece_connectionDifferenceBackground_metricPerturba
       have hT0 : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 3 4 x
           ((slotExtend (I := I) (M := M) g₀ 2 3 (slotExtend (I := I) (M := M) g₀ 1 2
             (deTurckLieFirstOrderBackgroundConnectionDifference (I := I) (M := M) g₀
-              (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg))).toSection x) ≤
+              gP g_bg))).toSection x) ≤
           (Real.sqrt (fr ^ 2 * (2 * Λcd + 2 * Λfx))) ^ 2 := by
         intro x
         rw [Real.sq_sqrt (mul_nonneg (by positivity) hΨ0_nn)]
@@ -563,29 +592,31 @@ private theorem lieFirstOrderPiece_connectionDifferenceBackground_metricPerturba
       have hFS : ∑ n ∈ Finset.range (i + 1),
           ‖iteratedCovGrad (I := I) g₀ 4 2 n
             (deTurckLieTraceCoeff (I := I) (M := M) g₀
-              (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) σ')‖ ^ 2 ≤
+              gP σ')‖ ^ 2 ≤
           (2 * Qth i) * W := by
         have heq : ∑ n ∈ Finset.range (i + 1),
             ‖iteratedCovGrad (I := I) g₀ 4 2 n
               (deTurckLieTraceCoeff (I := I) (M := M) g₀
-                (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) σ')‖ ^ 2 =
+                gP σ')‖ ^ 2 =
             ∑ n ∈ Finset.range (i + 1),
               ‖iteratedCovGrad (I := I) g₀ 4 2 n
                 (traceHessianCoeff (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))‖ ^ 2 :=
+                  gP)‖ ^ 2 :=
           Finset.sum_congr rfl fun n _ => lieFirstOrder_normSq_iteratedCovGrad_dLTC_eq (I := I) (M := M)
-            g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) σ' n
+            g₀ gP σ' n
         rw [heq]
-        refine le_trans (hQth (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
-          (convexPerturbation (I := I) g₀ T T' s) htie hδP_le hδP0 hδP hPball i) ?_
+        refine le_trans (hQth gP
+          TP htie hδP_le hδP0 hδP hPball i) ?_
         have hwin := hPwin (i + 1) (by omega)
         have := hQth_nn i
-        nlinarith
+        calc
+          _ ≤ Qth i * (2 * W) := mul_le_mul_of_nonneg_left hwin (hQth_nn i)
+          _ = _ := by rw [← mul_assoc, mul_comm (Qth i) 2]
       have hFT : ∑ l ∈ Finset.range (i + 1),
           ‖iteratedCovGrad (I := I) g₀ 3 4 l
             (slotExtend (I := I) (M := M) g₀ 2 3 (slotExtend (I := I) (M := M) g₀ 1 2
               (deTurckLieFirstOrderBackgroundConnectionDifference (I := I) (M := M) g₀
-                (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)))‖ ^ 2 ≤
+                gP g_bg)))‖ ^ 2 ≤
           fr ^ 2 * ((∑ l ∈ Finset.range (i + 1), (4 * Fcd l
             + 2 * ‖iteratedCovGrad (I := I) g₀ 1 2 l
                 (lieFirstOrderFixCd (I := I) (M := M) g₀ g_bg)‖ ^ 2)) * W) := by
@@ -593,7 +624,7 @@ private theorem lieFirstOrderPiece_connectionDifferenceBackground_metricPerturba
             ‖iteratedCovGrad (I := I) g₀ 3 4 l
               (slotExtend (I := I) (M := M) g₀ 2 3 (slotExtend (I := I) (M := M) g₀ 1 2
                 (deTurckLieFirstOrderBackgroundConnectionDifference (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)))‖ ^ 2 ≤
+                  gP g_bg)))‖ ^ 2 ≤
             fr ^ 2 * ((4 * Fcd l
               + 2 * ‖iteratedCovGrad (I := I) g₀ 1 2 l
                   (lieFirstOrderFixCd (I := I) (M := M) g₀ g_bg)‖ ^ 2) * W) := by
@@ -603,35 +634,35 @@ private theorem lieFirstOrderPiece_connectionDifferenceBackground_metricPerturba
           refine mul_le_mul_of_nonneg_left ?_ (by positivity)
           have hdecomp : ‖iteratedCovGrad (I := I) g₀ 1 2 l
               (deTurckLieFirstOrderBackgroundConnectionDifference (I := I) (M := M) g₀
-                (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)‖ ^ 2 ≤
+                gP g_bg)‖ ^ 2 ≤
               2 * ‖iteratedCovGrad (I := I) g₀ 1 2 l
                   (connectionDifferenceSection (I := I)
-                    (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀)‖ ^ 2
+                    gP g₀)‖ ^ 2
                 + 2 * ‖iteratedCovGrad (I := I) g₀ 1 2 l
                   (lieFirstOrderFixCd (I := I) (M := M) g₀ g_bg)‖ ^ 2 := by
             rw [lieFirstOrder_connectionDifferenceBackground_decomp (I := I) (M := M) g₀
-              (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg]
+              gP g_bg]
             exact lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 1 2 l _ _
           have hcdl : ‖iteratedCovGrad (I := I) g₀ 1 2 l
               (connectionDifferenceSection (I := I)
-                (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀)‖ ^ 2 ≤
+                gP g₀)‖ ^ 2 ≤
               Fcd l * (2 * W) := by
-            refine le_trans (hFcd (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
-              (convexPerturbation (I := I) g₀ T T' s) htie hδP_le hδP0 hδP hPball l) ?_
+            refine le_trans (hFcd gP
+              TP htie hδP_le hδP0 hδP hPball l) ?_
             have hl2 : l + 2 ≤ i + 2 := by
               have := Finset.mem_range.mp hl; omega
             have hwin := hPwin (l + 2) hl2
             have := hFcd_nn l
-            nlinarith
+            exact mul_le_mul_of_nonneg_left hwin (hFcd_nn l)
           have hBfx_nn : (0 : ℝ) ≤ ‖iteratedCovGrad (I := I) g₀ 1 2 l
               (lieFirstOrderFixCd (I := I) (M := M) g₀ g_bg)‖ ^ 2 := sq_nonneg _
-          nlinarith [hdecomp, hcdl, hBfx_nn, hW1]
+          exact hbackground_bound _ _ _ _ _ hdecomp hcdl hBfx_nn hW1
         refine le_trans (Finset.sum_le_sum hstep) ?_
         rw [← Finset.mul_sum, ← Finset.sum_mul]
       have hmaster := lieFirstOrder_piece_normSq_le (I := I) (M := M) g₀
-        (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) σ' ρ
+        gP σ' ρ
         (deTurckLieFirstOrderBackgroundConnectionDifference (I := I) (M := M) g₀
-          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg) i
+          gP g_bg) i
         (C2 i) (Real.sqrt Λcom) (Real.sqrt (fr ^ 2 * (2 * Λcd + 2 * Λfx)))
         ((2 * Qth i) * W)
         (fr ^ 2 * ((∑ l ∈ Finset.range (i + 1), (4 * Fcd l
@@ -643,14 +674,14 @@ private theorem lieFirstOrderPiece_connectionDifferenceBackground_metricPerturba
       refine le_trans hmaster (le_of_eq ?_)
       rw [Real.sq_sqrt hΛcom_nn, Real.sq_sqrt (mul_nonneg (by positivity) hΨ0_nn)]
       dsimp only
-      ring
+      exact hfactor _ _ _ _ _ _ _ _
     · have hIsE := not_nonempty_iff.mp hM
       have h0 := lieFirstOrder_norm_isEmpty (I := I) (M := M) hIsE g₀ 3 (2 + i)
         (iteratedCovGrad (I := I) g₀ 3 2 i
-          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) σ'
+          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ gP σ'
             ρ
             (deTurckLieFirstOrderBackgroundConnectionDifference (I := I) (M := M) g₀
-              (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)))
+              gP g_bg)))
       rw [h0]
       have hP_nn : (0 : ℝ) ≤ diagonalGridGrowthFactor (E := E) i *
           (C2 i * ((fr ^ 2 * (2 * Λcd + 2 * Λfx)) * (2 * Qth i)
@@ -660,16 +691,19 @@ private theorem lieFirstOrderPiece_connectionDifferenceBackground_metricPerturba
         have h1 : (0 : ℝ) ≤ ∑ l ∈ Finset.range (i + 1), (4 * Fcd l
             + 2 * ‖iteratedCovGrad (I := I) g₀ 1 2 l
                 (lieFirstOrderFixCd (I := I) (M := M) g₀ g_bg)‖ ^ 2) :=
-          Finset.sum_nonneg fun l _ => by
-            have := hFcd_nn l
-            positivity
+          Finset.sum_nonneg fun l _ =>
+            add_nonneg (mul_nonneg (by norm_num) (hFcd_nn l))
+              (mul_nonneg (by norm_num) (sq_nonneg _))
         have h2 := hQth_nn i
         have h3 := hC2_nn i
         have h4 := operatorFieldApplicationGdiag_nonneg (E := E) i
-        have h5 : (0 : ℝ) ≤ 2 * Λcd + 2 * Λfx := by linarith
-        positivity
+        have h5 : (0 : ℝ) ≤ 2 * Λcd + 2 * Λfx := by linarith only [hΛcd_nn, hΛfx_nn]
+        exact hcoefficient_nonneg _ _ _ _ _ _ _ h4 h3 h5
+          (mul_nonneg (by norm_num) h2) hΛcom_nn h1
       dsimp only
-      nlinarith
+      calc
+        (0 : ℝ) ^ 2 = 0 := by norm_num
+        _ ≤ _ := mul_nonneg hP_nn hW_nn
 
 private theorem lieFirstOrderPiece_psiB_metricPerturbationPath_allOrder_tameEnvelope
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)

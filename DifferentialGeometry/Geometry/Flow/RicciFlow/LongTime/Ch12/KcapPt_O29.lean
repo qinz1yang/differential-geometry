@@ -116,7 +116,7 @@ theorem hcap_of_Kcap_O29 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   have hT' := (hspec.2.2 (Dcap A) (hD A)).choose_spec
   refine ⟨(hKcap A hA).choose, 1, (hspec.2.2 (Dcap A) (hD A)).choose, hspec.1, le_rfl, ?_⟩
   intro s hs y _ _ hc z hz
-  simp only [kcapPt_O29, hA, ↓reduceDIte] at hc
+  rw [kcapPt_O29, dif_pos hA] at hc
   obtain ⟨T₀, hT₀, hT₀s, p, records, hrec, hcp⟩ := hc
   exact hT' s (hT₀.trans hT₀s) T₀ hT₀ hT₀s p records hrec y hcp z hz
 

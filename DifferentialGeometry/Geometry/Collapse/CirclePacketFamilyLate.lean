@@ -133,16 +133,18 @@ theorem eventually_circle_packet_family (hdim : Module.finrank ℝ E = 3) {Λ : 
   refine ⟨a₂, ha₂, fun γ hγ hγone => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, hfam⟩ := hCF2 γ hγ hγone
   refine ⟨β₀, hβ₀, hβ₀a, fun β hβ hββ₀ => ?_⟩
-  have hσ : 0 < min (a₂ / 2) (1 / 2) := lt_min (by linarith) (by norm_num)
+  have hσ : 0 < min (a₂ / 2) (1 / 2) := lt_min (div_pos ha₂ (by norm_num)) (by norm_num)
   have hσ1 : min (a₂ / 2) (1 / 2) < 1 := (min_le_right _ _).trans_lt (by norm_num)
-  have hσa : min (a₂ / 2) (1 / 2) ≤ a₂ := (min_le_left _ _).trans (by linarith)
+  have hσa : min (a₂ / 2) (1 / 2) ≤ a₂ :=
+    (min_le_left _ _).trans (by linarith only [ha₂])
   obtain ⟨w₀, hw₀, hLC09⟩ :=
     exists_kl618_metric_model_tail.{u} (E := E) (H := H) (I := I) hdim hσ hσ1 hΛ
   refine ⟨w₀, hw₀, fun w hw hww₀ hwc X mX _ _ _ g hmetric α hα hstand => ?_⟩
   have hden : 1 < 2 * (1 + 2 * Λ⁻¹) ^ 3 := by
-    have h := one_le_pow₀ (show 1 ≤ 1 + 2 * Λ⁻¹ by linarith [inv_pos.mpr hΛ]) (n := 3)
-    linarith
-  have hv : 0 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) := div_pos hw (by linarith)
+    have h := one_le_pow₀
+      (show 1 ≤ 1 + 2 * Λ⁻¹ by linarith only [inv_pos.mpr hΛ]) (n := 3)
+    linarith only [h]
+  have hv : 0 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) := div_pos hw (zero_lt_one.trans hden)
   have hvc : w / (2 * (1 + 2 * Λ⁻¹) ^ 3) < 4 * Real.pi / 3 := (div_lt_self hw hden).trans hwc
   filter_upwards [eventually_exists_smooth_modifiedScale hdim g hmetric hα hstand hΛ hw hwc,
     hLC09 w hw hww₀ hwc X g hmetric α hα hstand,
@@ -166,9 +168,13 @@ theorem eventually_circle_packet_family (hdim : Module.finrank ℝ E = 3) {Λ : 
     have hlt : L * ρ p < α i * firstVolumeScale (g i) p (α i)⁻¹ := by
       calc L * ρ p < L * (2 * firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) :=
             mul_lt_mul_of_pos_left (hρb p).2.2 hL
-        _ ≤ L * (2 * firstVolumeScale (g i) p (α i)⁻¹) := by gcongr
-        _ < α i * firstVolumeScale (g i) p (α i)⁻¹ := by nlinarith
-    exact ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr hlt).trans_le (hstand i p)
+        _ ≤ L * (2 * firstVolumeScale (g i) p (α i)⁻¹) :=
+            mul_le_mul_of_nonneg_left
+              (mul_le_mul_of_nonneg_left hule (by norm_num : (0 : ℝ) ≤ 2)) hL.le
+        _ < α i * firstVolumeScale (g i) p (α i)⁻¹ := by
+            rw [← mul_assoc, mul_comm L 2]
+            exact mul_lt_mul_of_pos_right hLα hu'
+    exact ((ENNReal.ofReal_lt_ofReal_iff (mul_pos hαpos hu')).mpr hlt).trans_le (hstand i p)
   let : RiemannianBundle (fun x : X i => TangentSpace I x) := ⟨(g i).toRiemannianMetric⟩
   have : IsContinuousRiemannianBundle E (fun x : X i => TangentSpace I x) :=
     isContinuousRiemannianBundle_of_smoothRiemannianMetric (g i)
@@ -201,7 +207,7 @@ theorem eventually_circle_packet_family (hdim : Module.finrank ℝ E = 3) {Λ : 
     rw [← DifferentialGeometry.Geometry.Metric.riemannianBallOf_eq_ball_of_isMetricNorm (g i)
       hEnorm] at hy
     have h := sectionalBoundedBelowAt_of_lt_curvatureRadius (g i)
-      (hcurv p β⁻¹ (inv_pos.mpr hβ) (by linarith)) hy
+      (hcurv p β⁻¹ (inv_pos.mpr hβ) (by linarith only [hiβ])) hy
     have he : -((β⁻¹ * ρ p) ^ 2)⁻¹ = -(β ^ 2 * (ρ p)⁻¹ ^ 2) := by
       rw [mul_pow, mul_inv, inv_pow, inv_inv, ← inv_pow]
     rwa [he] at h
@@ -211,7 +217,8 @@ theorem eventually_circle_packet_family (hdim : Module.finrank ℝ E = 3) {Λ : 
     rw [← DifferentialGeometry.Geometry.Metric.riemannianBallOf_eq_ball_of_isMetricNorm (g i)
       hEnorm] at hy
     have h := sectionalBoundedBelowAt_of_lt_curvatureRadius (g i)
-      (hcurv p (3 * 2000000 + 2 / 3) (by norm_num) (by linarith [inv_pos.mpr hβ])) hy
+      (hcurv p (3 * 2000000 + 2 / 3) (by norm_num)
+        (by linarith only [hiβ, inv_pos.mpr hβ])) hy
     refine h.mono ?_
     have hρp := hρpos p
     rw [neg_le_neg_iff]

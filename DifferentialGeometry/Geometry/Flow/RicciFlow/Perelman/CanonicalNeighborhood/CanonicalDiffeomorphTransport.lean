@@ -35,7 +35,8 @@ theorem StrongNeck.eventually_transport_of_diffeomorph_tendsto
     inv_strictAnti₀ nk.eps_pos (heps.trans_le (neckModelTolerance_le alpha))
   have hBsource : B ⊆ nk.map.source := by
     intro y hy
-    exact nk.domain ⟨hy.1, by linarith [hy.2.1], by linarith [hy.2.2]⟩
+    exact nk.domain ⟨hy.1, (neg_lt_neg hrad).trans_le hy.2.1,
+      hy.2.2.trans_lt hrad⟩
   let K := nk.map '' B
   have hK : IsCompact K := hB.image_of_continuousOn
     (nk.map.contMDiffOn_toFun.continuousOn.mono hBsource)
@@ -45,7 +46,8 @@ theorem StrongNeck.eventually_transport_of_diffeomorph_tendsto
     exists_open_between_and_isCompact_closure hK isOpen_univ (subset_univ K)
   let U' : TopologicalSpace.Opens M := ⟨U, hUopen⟩
   let nk0 := nk.mono heps.le
-    ((neckModelTolerance_le alpha).trans_lt (by linarith : alpha < 1 / 11))
+    ((neckModelTolerance_le alpha).trans_lt
+      (by linarith only [ha, hsmall] : alpha < 1 / 11))
   have houter : ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, nk0.map y ∈ K := by
     intro y hy
     exact ⟨y, ⟨hy.1, hy.2.1.le, hy.2.2.le⟩, rfl⟩
@@ -55,13 +57,13 @@ theorem StrongNeck.eventually_transport_of_diffeomorph_tendsto
   · intro A _hA
     exact Eventually.of_forall (fun _ => ⟨fun _ ht => ht.2, fun _ ht => ht.2⟩)
   · intro A hA order delta hdelta
-    let D := RealTimeInterval.closed (-A - 1) 0 (by linarith)
+    let D := RealTimeInterval.closed (-A - 1) 0 (by linarith only [hA])
     have hwin : IsSolutionOn (S.timeRestrict D) :=
       isSolutionOn_timeRestrict hS (fun _ ht => ht.2) (fun _ ht => ht.2)
     have hc := eventually_metricComparisonOn_of_diffeomorph_tendsto
       (S.timeRestrict D) hwin (a := -A - 1) (c := -A) (b := 0)
-      (by linarith) (by linarith) rfl (Subset.rfl) Y hY hY₀ τ hτ
-      (uniqueDiffOn_Icc (by linarith : -A < 0)) (Subset.rfl) hUcompact order hdelta
+      (by linarith only []) (neg_neg_of_pos hA) rfl (Subset.rfl) Y hY hY₀ τ hτ
+      (uniqueDiffOn_Icc (neg_neg_of_pos hA)) (Subset.rfl) hUcompact order hdelta
     filter_upwards [hc] with n hn
     obtain ⟨C⟩ := hn
     exact ⟨C.mono subset_closure le_rfl le_rfl⟩

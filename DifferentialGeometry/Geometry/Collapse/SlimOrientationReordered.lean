@@ -590,9 +590,10 @@ theorem eventually_simultaneous_slim_packets_with_orientation_reordered
                 ∀ y ∈ ball x (100 * (ρ x / ρ p)), Function.Surjective (mvfderiv (I := 𝓘(ℝ, E3))
                   (edgeReferenceCoordinates ![f, fun z => F z / ρ p / (ρ z / ρ p)]) y)) := by
   have hdim : Module.finrank ℝ E3 = 3 := finrank_euclideanSpace_fin
-  have H := eventually_simultaneous_local_cover_with_regular_edge_slabs_reordered.{0, 0, u}
-    (E := E3) (H := E3) (I := 𝓡 3) hdim hσs hσs1 K A hA
-  refine Exists.elim H fun a₂ H => ⟨a₂, H.1, ?_⟩
+  refine Exists.elim
+    (eventually_simultaneous_local_cover_with_regular_edge_slabs_reordered.{0, 0, u}
+      (E := E3) (H := E3) (I := 𝓡 3) hdim hσs hσs1 K A hA) fun a₂ H =>
+    ⟨a₂, H.1, ?_⟩
   intro γ hγ hγ1
   refine Exists.elim (H.2 γ hγ hγ1) fun β₀ H => ⟨β₀, H.1, H.2.1, ?_⟩
   intro βc γc hβc hβγ hγc hγc1
@@ -611,8 +612,9 @@ theorem eventually_simultaneous_slim_packets_with_orientation_reordered
     ⟨w₀, H.1, ?_⟩
   intro w hw hww hwc b hb hbs hbc hbb₁ hsource εm Rm hεm
   have hΔ1 : 1 ≤ Δ := by
-    have h100 : 100 < 100 / β₂ := (lt_div_iff₀ hβ₂).mpr (by linarith)
-    linarith
+    have h100 : 100 < 100 / β₂ :=
+      (lt_div_iff₀ hβ₂).mpr (by linarith only [hβ₂small])
+    linarith only [h100, hΔ]
   have hI : 0 < ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2 := by
     refine intervalIntegral.intervalIntegral_pos_of_pos_on
       ((Real.continuous_sinh.pow 2).intervalIntegrable _ _) (fun x hx => ?_) zero_lt_one

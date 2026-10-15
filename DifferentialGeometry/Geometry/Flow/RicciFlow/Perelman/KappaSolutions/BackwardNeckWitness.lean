@@ -62,10 +62,9 @@ theorem backwardComparison_strongNeckWitness
     (hclose : StrongNeckJetControl epsilon
       (backwardForwardErrorJet epsilon (tau * F.S.scalar (-tau) q) J)) :
     ∃ W : StrongNeckWitness F.S yStar q (-tau) epsilon, W.embedding = f := by
-  have hQ : 0 < F.S.scalar (-tau) q := by
-    by_contra hnonpos
-    have hn := mul_nonpos_of_nonneg_of_nonpos htau.le (le_of_not_gt hnonpos)
-    linarith
+  have hQ : 0 < F.S.scalar (-tau) q :=
+    (mul_pos_iff_of_pos_left htau).mp
+      ((half_pos (zero_lt_one : (0 : ℝ) < 1)).trans_le hfactor)
   let G (theta : ℝ) := immersionInducedMetric (backwardScaledMetric F.S tau htau theta)
     hf.isImmersion
   have hG : ∀ theta ∈ Icc (1 : ℝ) 3, ∀ x v,

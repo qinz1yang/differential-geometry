@@ -169,9 +169,8 @@ theorem TransportedCarrier.exists_smooth_sectional_nonneg (hdim : Module.finrank
     (hsec : ∀ (x : N) (v w : TangentSpace I x), 0 ≤ g.sectionalCurvature x v w) :
     ∃ h : SmoothRiemannianMetric IX (TransportedCarrier F.toHomeomorph),
       Riemannian.SectionalBoundedBelow h 0 := by
-  have hmr : (2 : WithTop ℕ∞) + 1 ≤ (r : WithTop ℕ∞) := by
-    have h3 : ((3 : ℕ∞) : WithTop ℕ∞) ≤ (r : WithTop ℕ∞) := WithTop.coe_le_coe.mpr hr
-    exact le_of_eq_of_le (by norm_num) h3
+  have hmr : (2 : WithTop ℕ∞) + 1 ≤ (r : WithTop ℕ∞) :=
+    WithTop.coe_le_coe.mpr hr
   exact MetricSmoothing.exists_smooth_sectional_nonneg_of_finite_metric_of_boundarylessManifold
     hdim le_rfl (TransportedCarrier.metric F g hn hmr)
     (TransportedCarrier.metric_sectionalCurvature_nonneg F g hn hmr hr le_rfl hn hsec)

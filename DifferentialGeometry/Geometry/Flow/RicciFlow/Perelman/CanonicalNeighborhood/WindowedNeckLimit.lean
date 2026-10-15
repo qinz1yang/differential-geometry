@@ -59,7 +59,7 @@ theorem StrongNeck.eventually_transport_of_windowed_models
     inv_strictAnti₀ nk.eps_pos (heps.trans_le (neckModelTolerance_le alpha))
   have hBsource : B ⊆ nk.map.source := by
     intro y hy
-    exact nk.domain ⟨hy.1, by linarith [hy.2.1], by linarith [hy.2.2]⟩
+    exact nk.domain ⟨hy.1, (neg_lt_neg hrad).trans_le hy.2.1, hy.2.2.trans_lt hrad⟩
   let K := nk.map '' B
   have hK : IsCompact K := hB.image_of_continuousOn
     (nk.map.contMDiffOn_toFun.continuousOn.mono hBsource)
@@ -69,7 +69,8 @@ theorem StrongNeck.eventually_transport_of_windowed_models
     exists_open_between_and_isCompact_closure hK isOpen_univ (subset_univ K)
   let U' : TopologicalSpace.Opens L.M := ⟨U, hUopen⟩
   let nk0 := nk.mono heps.le
-    ((neckModelTolerance_le alpha).trans_lt (by linarith : alpha < 1 / 11))
+    ((neckModelTolerance_le alpha).trans_lt
+      ((lt_add_of_pos_left alpha ha).trans (by simpa only [two_mul] using hsmall)))
   have houter : ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, nk0.map y ∈ K := by
     intro y hy
     exact ⟨y, ⟨hy.1, hy.2.1.le, hy.2.2.le⟩, rfl⟩
@@ -91,7 +92,7 @@ theorem StrongNeck.eventually_transport_of_windowed_models
       Ioo (-A) 0 ⊆ (parabolicInterval (D (phi i)) (t (phi i))
         ((S (phi i)).scalar (t (phi i)) (x (phi i))) (W (phi i)).time_mem).regular := by
     intro A _hA
-    filter_upwards [hdinv.eventually_ge_atTop A] with i hi
+    refine (hdinv.eventually_ge_atTop A).mono fun i hi => ?_
     obtain ⟨hcarrier, hregular⟩ := (W (phi i)).normalized_window (hreg (phi i))
     exact ⟨(Icc_subset_Icc (neg_le_neg hi) le_rfl).trans hcarrier,
       (Ioo_subset_Ioo (neg_le_neg hi) le_rfl).trans hregular⟩
@@ -99,12 +100,12 @@ theorem StrongNeck.eventually_transport_of_windowed_models
       Nonempty (MetricComparisonOn L.S.base.metric (T i).base.metric
         (Psi i) U' (Icc (-A) 0) order eta) := by
     intro A hA order eta heta
-    filter_upwards [hcomp A hA order eta heta] with i hi
+    refine (hcomp A hA order eta heta).mono fun i hi => ?_
     obtain ⟨C⟩ := hi.2
     exact ⟨C.mono subset_closure le_rfl le_rfl⟩
   have hnecks := nk0.eventually_transport_of_comparisons L.isSolution ha hsmall U' hUcompact
     hK hKU houter T hT Psi hsource htimes hcompare
-  filter_upwards [hnecks] with i hi
+  refine hnecks.mono fun i hi => ?_
   obtain ⟨nk', hmap⟩ := hi
   have hh : ∃ out : StrongNeck (S (phi i)) (2 * alpha) (Psi i p)
       (parabolicTime (t (phi i)) ((S (phi i)).scalar (t (phi i)) (x (phi i))) 0),

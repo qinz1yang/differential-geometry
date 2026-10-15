@@ -412,14 +412,16 @@ theorem hgapJ_loc_of_producers_D_P6HA {P : OrientedThreeStage.{u}} {g : P.Metric
     fun n i hi b => hJ8 n i ((hwin_le n).trans hi) b
   have hJ12 : ∃ Tδ : ℝ, ∀ (n : ℕ) (τ : ℝ), Tδ ≤ τ →
       (p n).recenterConstant * (p n).delta τ ≤ 1 / 2 := by
-    have hrc : 0 < q.recenterConstant := by linarith [q.recenterConstant_ge_four]
+    have hrc : 0 < q.recenterConstant :=
+      lt_of_lt_of_le (by norm_num : (0 : ℝ) < 4) q.recenterConstant_ge_four
+    have h2rc : 0 < 2 * q.recenterConstant := mul_pos (by norm_num) hrc
     obtain ⟨Tδ, hTδ⟩ := Filter.eventually_atTop.mp
-      (hδq.eventually (ge_mem_nhds (show (0 : ℝ) < 1 / (2 * q.recenterConstant) by positivity)))
+      (hδq.eventually (ge_mem_nhds (one_div_pos.mpr h2rc)))
     refine ⟨Tδ, fun n τ hτ => ?_⟩
     rw [hprc n, hpδ n]
     have h := hTδ τ hτ
-    rw [le_div_iff₀ (by positivity)] at h
-    nlinarith
+    rw [le_div_iff₀ h2rc] at h
+    nlinarith only [h]
   obtain ⟨hJ6, hJ7, hJ13⟩ := hK p (fun n i hi => recordsK0 n i ((hwin_le n).trans hi)) hcanW
     hδW hacc hrad hord hJ7bW hJ8W
   have hJ11' := hJ11 A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate

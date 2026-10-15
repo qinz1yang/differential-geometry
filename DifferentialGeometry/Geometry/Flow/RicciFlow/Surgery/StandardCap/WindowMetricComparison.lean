@@ -35,9 +35,11 @@ theorem exists_uniform_window_flow_inner_bounds_of_local_curvature (K : ℝ) :
   have hden : 0 < 18*Real.sqrt K+1 := by positivity
   have hτ : 0 < τ := div_pos hlog hden
   have he : 18*Real.sqrt K*τ ≤ Real.log 2 := by
-    have h := (le_div_iff₀ hden).mp (le_refl τ)
-    change τ*(18*Real.sqrt K+1) ≤ Real.log 2 at h
-    nlinarith
+    calc
+      18*Real.sqrt K*τ ≤ (18*Real.sqrt K+1)*τ :=
+        mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) hτ.le
+      _ = τ*(18*Real.sqrt K+1) := mul_comm _ _
+      _ = Real.log 2 := div_mul_cancel₀ _ hden.ne'
   have hexp : Real.exp (18*Real.sqrt K*τ) ≤ 2 := by
     rw [← Real.exp_log (by norm_num : (0:ℝ)<2)]
     exact Real.exp_le_exp.mpr he
@@ -68,8 +70,15 @@ theorem exists_uniform_window_flow_inner_bounds_of_local_curvature (K : ℝ) :
   constructor
   · have hmul := mul_le_mul hminus hinit.1 (by positivity : 0 ≤ (1/2:ℝ)*metric.inner x.val v v)
       (Real.exp_nonneg _)
-    nlinarith [hmul.trans hb.1]
+    calc
+      (1/4:ℝ)*metric.inner x.val v v =
+          (1/2:ℝ)*((1/2:ℝ)*metric.inner x.val v v) := by ring
+      _ ≤ (S.base.metric t).inner x v v := hmul.trans hb.1
   · have hmul := mul_le_mul hplus hinit.2 (metric_inner_self_nonneg w.windowMetric x v) (by norm_num)
-    nlinarith [hb.2.trans hmul]
+    calc
+      (S.base.metric t).inner x v v ≤ 2*((3/2:ℝ)*metric.inner x.val v v) := hb.2.trans hmul
+      _ = (3:ℝ)*metric.inner x.val v v := by ring
+      _ ≤ 4*metric.inner x.val v v :=
+        mul_le_mul_of_nonneg_right (by norm_num : (3:ℝ) ≤ 4) hn
 
 end DifferentialGeometry.PDE.RicciFlow.StandardCap

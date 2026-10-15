@@ -107,18 +107,18 @@ theorem doubleCuspRealMetric_inner_scaleChart_INST (a : ℝ) (ha : 0 < a) (q : �
         Real.exp (doubleCuspLogProfile q.1) ^ 2 * (v.2.1 * w.2.1 + v.2.2 * w.2.2) := by
   have hc : MDifferentiable 𝓘(ℝ, ℝ) (𝓡 1) (circleScale_INST a) :=
     (isLocalDiffeomorph_circleScale_INST ha.ne').contMDiff.mdifferentiable (by simp)
-  have hd : mfderiv scaleChartModel_INST (𝓘(ℝ, ℝ).prod torusModel)
-      (doubleCuspScaleChart_INST a) q =
-      (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) id q.1).prodMap
-        ((mfderiv 𝓘(ℝ, ℝ) (𝓡 1) (circleScale_INST a) q.2.1).prodMap
-          (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) (circleScale_INST a) q.2.2)) := by
+  have hd (z : ℝ × (ℝ × ℝ)) :
+      mfderiv scaleChartModel_INST (𝓘(ℝ, ℝ).prod torusModel)
+        (doubleCuspScaleChart_INST a) q z =
+      (z.1, ((mfderiv 𝓘(ℝ, ℝ) (𝓡 1) (circleScale_INST a) q.2.1) z.2.1,
+        (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) (circleScale_INST a) q.2.2) z.2.2)) := by
     rw [doubleCuspScaleChart_INST, mfderiv_prodMap mdifferentiableAt_id
-      ((hc q.2.1).prodMap (hc q.2.2)), mfderiv_prodMap (hc q.2.1) (hc q.2.2)]
+      ((hc q.2.1).prodMap (hc q.2.2)), mfderiv_prodMap (hc q.2.1) (hc q.2.2),
+      mfderiv_id]
     rfl
-  rw [hd]
+  rw [hd v, hd w]
   erw [doubleCuspRealMetric, SmoothRiemannianMetric.warpedProduct_inner]
   erw [SmoothRiemannianMetric.prod_inner]
-  simp only [mfderiv_id]
   change (DifferentialGeometry.euclideanMetric (E := ℝ)).inner q.1 v.1 w.1 +
       doubleCuspWarp a q.1 ^ 2 *
         (standardCuspCircleMetric.inner (circleScale_INST a q.2.1)
@@ -127,13 +127,16 @@ theorem doubleCuspRealMetric_inner_scaleChart_INST (a : ℝ) (ha : 0 < a) (q : �
           standardCuspCircleMetric.inner (circleScale_INST a q.2.2)
             (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) (circleScale_INST a) q.2.2 v.2.2)
             (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) (circleScale_INST a) q.2.2 w.2.2)) = _
-  simp only [mfderiv_circleScale_INST]
-  simp only [circleScale_INST]
-  erw [standardCuspCircleMetric_inner_cexp_INST (a⁻¹ * q.2.1) (a⁻¹ * v.2.1) (a⁻¹ * w.2.1),
-    standardCuspCircleMetric_inner_cexp_INST (a⁻¹ * q.2.2) (a⁻¹ * v.2.2) (a⁻¹ * w.2.2)]
-  rw [doubleCuspWarp]
+  have hcircle (s x y : ℝ) :
+      standardCuspCircleMetric.inner (circleScale_INST a s)
+        (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) (circleScale_INST a) s x)
+        (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) (circleScale_INST a) s y) =
+      (a⁻¹ * x) * (a⁻¹ * y) := by
+    rw [mfderiv_circleScale_INST, mfderiv_circleScale_INST]
+    exact standardCuspCircleMetric_inner_cexp_INST (a⁻¹ * s) (a⁻¹ * x) (a⁻¹ * y)
+  rw [hcircle, hcircle, doubleCuspWarp]
   congr 1
-  field_simp
+  field_simp [ha.ne']
 
 /-- The pullback of `doubleCuspRealMetric a` by `Φ_a` does not depend on the torus scale `a`. -/
 theorem doubleCuspScaleChart_pullback_INST (a : ℝ) (ha : 0 < a) :

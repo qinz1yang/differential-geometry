@@ -35,7 +35,7 @@ theorem metricSourceCapture_of_convergesOn
     MetricSourceCapture F := by
   intro r hr
   set R : ℝ := 2 * r + 1 with hRdef
-  have hR : 0 < R := by positivity
+  have hR : 0 < R := add_pos (mul_pos two_pos hr) zero_lt_one
   have hK : IsCompact (riemannianClosedBallOf (I := I3) (L.S.base.metric 0) L.basepoint R) :=
     RiemannianMetricComplete.closedEBall_isCompact (I := I3) hcomplete L.basepoint R
   have hIcc : Icc (0 : ℝ) 0 ⊆ ancientTimeInterval.carrier := by
@@ -60,7 +60,7 @@ theorem metricSourceCapture_of_convergesOn
           (mfderiv I3 I3 (F.partialDiffeomorph i) y v)
           (mfderiv I3 I3 (F.partialDiffeomorph i) y v) := hh
     rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
-    linarith
+    linarith only [hh']
   have hcap := ball_subset_image_of_metric_lower_crossModel (L.S.base.metric 0)
     ((X (f i)).S.base.metric 0) (F.partialDiffeomorph i) L.basepoint hR hsqrt hK hsrc hlower
   have hbase : F.partialDiffeomorph i L.basepoint = (X (f i)).basepoint := F.basepoint_map i
@@ -69,7 +69,7 @@ theorem metricSourceCapture_of_convergesOn
     have h2 : Real.sqrt 2 ≤ 2 := by
       rw [Real.sqrt_le_left (by norm_num)]
       norm_num
-    nlinarith [hr.le, h2]
+    linarith only [mul_le_mul_of_nonneg_left h2 hr.le]
   change riemannianBallOf (I := I3) ((X (f i)).S.base.metric 0) (X (f i)).basepoint r ⊆
     F.partialDiffeomorph i '' (F.partialDiffeomorph i).source
   intro y hy

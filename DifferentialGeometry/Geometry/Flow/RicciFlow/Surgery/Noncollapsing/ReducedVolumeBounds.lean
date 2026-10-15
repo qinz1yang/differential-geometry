@@ -84,12 +84,20 @@ def TerminalReducedVolumeBoundedBelowBefore
 theorem noncollapsedBefore_min_of_noncollapsedAboveBefore {κ₁ κ₂ r₀ ρ t₀ : ℝ}
     (habove : H.NoncollapsedAboveBefore κ₁ r₀ ρ t₀) (hbelow : H.NoncollapsedBefore κ₂ r₀ t₀) :
     H.NoncollapsedBefore (min κ₁ κ₂) ρ t₀ := by
+  have hκ₁ : ENNReal.ofReal (min κ₁ κ₂) ≤ ENNReal.ofReal κ₁ :=
+    ENNReal.ofReal_le_ofReal (min_le_left κ₁ κ₂)
+  have hκ₂ : ENNReal.ofReal (min κ₁ κ₂) ≤ ENNReal.ofReal κ₂ :=
+    ENNReal.ofReal_le_ofReal (min_le_right κ₁ κ₂)
   intro t p r ht hr hball
   rcases le_or_gt r r₀ with hsmall | hlarge
-  · exact (mul_le_mul_left (ENNReal.ofReal_le_ofReal (min_le_right κ₁ κ₂)) _).trans
-      (hbelow t p r ht hsmall hball)
-  · exact (mul_le_mul_left (ENNReal.ofReal_le_ofReal (min_le_left κ₁ κ₂)) _).trans
-      (habove t p r ht hlarge.le hr hball)
+  · have hscale : ENNReal.ofReal (min κ₁ κ₂) * ENNReal.ofReal r ^ 3 ≤
+        ENNReal.ofReal κ₂ * ENNReal.ofReal r ^ 3 :=
+      mul_le_mul_left hκ₂ (ENNReal.ofReal r ^ 3)
+    exact hscale.trans (hbelow t p r ht hsmall hball)
+  · have hscale : ENNReal.ofReal (min κ₁ κ₂) * ENNReal.ofReal r ^ 3 ≤
+        ENNReal.ofReal κ₁ * ENNReal.ofReal r ^ 3 :=
+      mul_le_mul_left hκ₁ (ENNReal.ofReal r ^ 3)
+    exact hscale.trans (habove t p r ht hlarge.le hr hball)
 
 end RetainedCoreHistory
 

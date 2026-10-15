@@ -291,6 +291,27 @@ theorem hUp_single_O81 (hs : 0 < s) (hsm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ 
 
 end Single
 
+private theorem singleTime_metric_factor_four_O81 {ε a b : ℝ} (ha : 0 ≤ a)
+    (hε : ε ≤ 1 / 2) (h : (1 - ε) * a ≤ b) : a ≤ (2 : ℝ) ^ 2 * b := by
+  have hhalf : (1 / 2 : ℝ) * a ≤ b :=
+    (mul_le_mul_of_nonneg_right (by linarith only [hε]) ha).trans h
+  linarith only [hhalf, ha]
+
+private theorem singleTime_radius_bounds_O81 {C : ℝ} (hC : 1 ≤ C) :
+    0 < min 1 (1 / C) ∧ C ≤ ((min 1 (1 / C)) ^ 2)⁻¹ := by
+  have hCp : 0 < C := lt_of_lt_of_le zero_lt_one hC
+  have hc0 : 0 < min 1 (1 / C) := lt_min one_pos (one_div_pos.mpr hCp)
+  refine ⟨hc0, ?_⟩
+  have hsq : (min 1 (1 / C)) ^ 2 ≤ 1 / C := by
+    calc
+      (min 1 (1 / C)) ^ 2 = min 1 (1 / C) * min 1 (1 / C) := sq _
+      _ ≤ min 1 (1 / C) * 1 :=
+        mul_le_mul_of_nonneg_left (min_le_left _ _) hc0.le
+      _ = min 1 (1 / C) := mul_one _
+      _ ≤ 1 / C := min_le_right _ _
+  rw [le_inv_comm₀ hCp (pow_pos hc0 2)]
+  simpa only [one_div] using hsq
+
 /-- Single-time `hLow` (universal `c₀`, depends on the model only). -/
 theorem hLow_single_O81 (Hm : FiniteVolumeHyperbolicModel.{u}) :
     ∃ c₀ : ℝ, 0 < c₀ ∧ ∀ {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -314,7 +335,8 @@ theorem hLow_single_O81 (Hm : FiniteVolumeHyperbolicModel.{u}) :
   set Cs : ℝ := 1 + C0 with hCs
   have hCs1 : 1 ≤ Cs := by linarith only [hCpos0, hCs]
   have hCle : C0 ≤ Cs := by linarith only [hCs]
-  refine ⟨min 1 (1 / Cs), lt_min one_pos (by positivity),
+  have hradius := singleTime_radius_bounds_O81 hCs1
+  refine ⟨min 1 (1 / Cs), hradius.1,
     fun F s hs δ U φ hsm hf hU hck hδ hacc1 y hy q hq => ?_⟩
   have hnpos : 0 < δ⁻¹ := inv_pos.mpr hδ
   have hn : (10000 : ℝ) ≤ δ⁻¹ := by
@@ -334,7 +356,7 @@ theorem hLow_single_O81 (Hm : FiniteVolumeHyperbolicModel.{u}) :
     have hlo := metric_lower_single_O81 hs hck x
       (closedBall_subset_buffer_single_O81 hδ y hy hfour hx) v
     have hnn := metric_inner_self_nonneg Hm.metric x v
-    nlinarith only [hlo, hnn, hacc]
+    exact singleTime_metric_factor_four_O81 hnn hacc hlo
   have hcap := ambient_ball_subset_image_single_O81 hsm hf
     (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s))
     y hyd (R := 4) (L := 2) (by norm_num) (by norm_num) hsource hlow4
@@ -378,14 +400,6 @@ theorem hLow_single_O81 (Hm : FiniteVolumeHyperbolicModel.{u}) :
   rw [Real.sqrt_sq hCpos0.le] at hsecq
   refine ((hiff _).mp hsecq).mono ?_
   -- `Cs ≤ (c₀²)⁻¹`
-  have hc0 : 0 < min 1 (1 / Cs) := lt_min one_pos (by positivity)
-  have hc1' : min 1 (1 / Cs) ≤ 1 := min_le_left _ _
-  have hc2 : min 1 (1 / Cs) ≤ 1 / Cs := min_le_right _ _
-  have hsq : (min 1 (1 / Cs)) ^ 2 ≤ 1 / Cs := by
-    nlinarith only [hc0, hc1', hc2]
-  have hinv : Cs ≤ ((min 1 (1 / Cs)) ^ 2)⁻¹ := by
-    rw [le_inv_comm₀ (by linarith only [hCs1]) (pow_pos hc0 2)]
-    simpa [one_div] using hsq
-  exact neg_le_neg (hCle.trans hinv)
+  exact neg_le_neg (hCle.trans hradius.2)
 
 end GC.LongTime.Ch12

@@ -127,9 +127,8 @@ theorem abs_deriv_scalar_le_of_universal {C₀ C₂ : ℝ}
   have hlap : |laplacianAt (I := I3) (flowG (I := I3) F.S) t (F.S.scalar t) x| ≤
       729 * (C₂ * F.S.scalar t x ^ 2) :=
     hlap0.trans (by
-      have := mul_le_mul_of_nonneg_left hm2 (by norm_num : (0 : ℝ) ≤ (3 : ℝ) ^ 6)
-      norm_num at this ⊢
-      linarith)
+      simpa only [show (3 : ℝ) ^ 6 = 729 by norm_num] using
+        mul_le_mul_of_nonneg_left hm2 (by norm_num : (0 : ℝ) ≤ (3 : ℝ) ^ 6))
   have hric : normSq0S (I := I3) (F.S.family.metric t) x 2 (F.S.ricci t x) ≤
       (Module.finrank ℝ ThreeSpace : ℝ) ^ 4 *
         nablaKRm04NormSqIntrinsic (I := I3) F.S 0 t x :=
@@ -148,24 +147,25 @@ theorem abs_deriv_scalar_le_of_universal {C₀ C₂ : ℝ}
   have hm0nn : (0 : ℝ) ≤ mixedCurvatureNorm F.S 0 0 t x := Real.sqrt_nonneg _
   have hricsq : nablaKRm04NormSqIntrinsic (I := I3) F.S 0 t x ≤
       C₀ ^ 2 * F.S.scalar t x ^ 2 := by
-    rw [hsq0]
-    nlinarith [hm0, hm0nn]
+    rw [hsq0, ← mul_pow]
+    exact pow_le_pow_left₀ hm0nn hm0 2
   have hricnn : (0 : ℝ) ≤ normSq0S (I := I3) (F.S.family.metric t) x 2 (F.S.ricci t x) :=
     normSq0S_nonneg (I := I3) _ _ _ _
   have hric' : normSq0S (I := I3) (F.S.family.metric t) x 2 (F.S.ricci t x) ≤
       81 * (C₀ ^ 2 * F.S.scalar t x ^ 2) := by
-    have := mul_le_mul_of_nonneg_left hricsq (by norm_num : (0 : ℝ) ≤ (3 : ℝ) ^ 4)
-    norm_num at this hric ⊢
-    linarith
+    simpa only [show (3 : ℝ) ^ 4 = 81 by norm_num] using
+      hric.trans (mul_le_mul_of_nonneg_left hricsq
+        (by norm_num : (0 : ℝ) ≤ (3 : ℝ) ^ 4))
   rw [hderiv]
   calc |laplacianAt (I := I3) (flowG (I := I3) F.S) t (F.S.scalar t) x +
           2 * normSq0S (I := I3) (F.S.family.metric t) x 2 (F.S.ricci t x)|
       ≤ |laplacianAt (I := I3) (flowG (I := I3) F.S) t (F.S.scalar t) x| +
           |2 * normSq0S (I := I3) (F.S.family.metric t) x 2 (F.S.ricci t x)| := abs_add_le _ _
-    _ ≤ (729 * C₂ + 162 * C₀ ^ 2) * F.S.scalar t x ^ 2 := by
-        rw [abs_of_nonneg (by linarith : (0 : ℝ) ≤
-          2 * normSq0S (I := I3) (F.S.family.metric t) x 2 (F.S.ricci t x))]
-        nlinarith [hlap, hric']
+    _ ≤ 729 * (C₂ * F.S.scalar t x ^ 2) +
+        2 * (81 * (C₀ ^ 2 * F.S.scalar t x ^ 2)) := by
+      rw [abs_of_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hricnn)]
+      exact add_le_add hlap (mul_le_mul_of_nonneg_left hric' (by norm_num))
+    _ = (729 * C₂ + 162 * C₀ ^ 2) * F.S.scalar t x ^ 2 := by ring
 
 
 theorem abs_derivWithin_scalar_Iic_le_of_universal {C₀ C₂ B : ℝ}

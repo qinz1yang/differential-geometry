@@ -112,51 +112,53 @@ theorem exists_compact_eventual_poleEndpoint_minimizer_capture_on_time_interval
   refine ⟨J ∪ K0, hJ.union hK0, subset_union_left, ?_⟩
   filter_upwards [hcost, hdist, eventually_ge_atTop k0] with k hcostk hdistk hk
   intro tau htau y hy alpha halpha hgeo hstart hend haction
+  let i : ℕ := phi (co.φ k)
+  let G : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval := (U).term i
+  have hG : IsAncientKappaSolution (kappa i) G := hF i
   have htaupos : 0 < tau := (zero_lt_one.trans hδ).trans_le htau.1
-  have haction' : lRegularizedAction ((U).term (phi (co.φ k))).S 0 alpha 0 (Real.sqrt tau) =
-      lCost ((U).term (phi (co.φ k))).S 0 (alpha 0)
+  have haction' : lRegularizedAction G.S 0 alpha 0 (Real.sqrt tau) =
+      lCost G.S 0 (alpha 0)
         (alpha (Real.sqrt tau)) tau := by
     simpa only [hstart, hend] using haction
-  have hcost' : redLength ((U).term (phi (co.φ k))).S 0
+  have hcost' : redLength G.S 0
       (alpha 0) (alpha (Real.sqrt tau)) tau ≤ A := by
     simpa only [hstart, hend] using hcostk tau htau y hy
-  have hdist' : riemannianEDistOf (((Y).term (phi (co.φ k))).S.base.metric 0)
-      (q (phi (co.φ k))) (alpha (Real.sqrt tau)) ≤ ENNReal.ofReal D := by
-    simpa only [hend] using hdistk y hy
+  have hdist' : riemannianEDistOf (((Y).term i).S.base.metric 0)
+      (q i) (alpha (Real.sqrt tau)) ≤ ENNReal.ofReal D := by
+    simpa only [i, hend] using hdistk y hy
   rintro z ⟨s, hs, rfl⟩
   have hsHalf : s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau) :=
     ⟨(le_max_right _ _).trans hs.1, hs.2⟩
-  have htail := (hF (phi (co.φ k))).riemannianEDist_endpoint_le_exp_redLength_on_half_tail
+  have htail := hG.riemannianEDist_endpoint_le_exp_redLength_on_half_tail
     alpha halpha
     (alpha 0) htaupos hsHalf
     (fun r hr ↦ hgeo r ⟨hr.1, hr.2.le⟩) haction' hcost'
-  have htail0 : riemannianEDistOf (((Y).term (phi (co.φ k))).S.base.metric 0)
+  have htail0 : riemannianEDistOf (((Y).term i).S.base.metric 0)
       (alpha s) (alpha (Real.sqrt tau)) ≤ ENNReal.ofReal L := by
     calc
-      _ ≤ riemannianEDistOf (((U).term (phi (co.φ k))).S.base.metric (-tau))
+      _ ≤ riemannianEDistOf (G.S.base.metric (-tau))
           (alpha s) (alpha (Real.sqrt tau)) := by
           rw [poleEndpointRescaledFlowSeq_metric_eq_shift, zero_sub]
           exact edistOf_mono _ _
-            (metric_inner_at_later_time_le_of_ancient
-              ((U).term (phi (co.φ k))) (hF (phi (co.φ k)))
-              (by linarith [htau.1]) (by norm_num)) _ _
+            (metric_inner_at_later_time_le_of_ancient G hG
+              (neg_le_neg ((le_of_lt hδ).trans htau.1)) (by norm_num)) _ _
       _ ≤ ENNReal.ofReal
           (Real.sqrt tau * Real.sqrt (2 * Real.exp (24 * A) * A)) := htail
       _ ≤ ENNReal.ofReal L := ENNReal.ofReal_le_ofReal
         (mul_le_mul_of_nonneg_right (Real.sqrt_le_sqrt htau.2) (Real.sqrt_nonneg _))
   have hball : alpha s ∈ riemannianClosedBallOf
-      (((Y).term (phi (co.φ k))).S.base.metric 0) (q (phi (co.φ k)))
+      (((Y).term i).S.base.metric 0) (q i)
       (D + L) := by
     change riemannianEDistOf _ _ _ ≤ _
     calc
-      _ ≤ riemannianEDistOf (((Y).term (phi (co.φ k))).S.base.metric 0)
-          (q (phi (co.φ k))) (alpha (Real.sqrt tau)) +
-          riemannianEDistOf (((Y).term (phi (co.φ k))).S.base.metric 0)
+      _ ≤ riemannianEDistOf (((Y).term i).S.base.metric 0)
+          (q i) (alpha (Real.sqrt tau)) +
+          riemannianEDistOf (((Y).term i).S.base.metric 0)
             (alpha (Real.sqrt tau)) (alpha s) := riemannianEDistOf_triangle _ _ _ _
       _ ≤ ENNReal.ofReal D + ENNReal.ofReal L := by
         apply add_le_add hdist'
         exact (riemannianEDistOf_comm
-          (((Y).term (phi (co.φ k))).S.base.metric 0)
+          (((Y).term i).S.base.metric 0)
           (alpha (Real.sqrt tau)) (alpha s)).trans_le htail0
       _ = ENNReal.ofReal (D + L) := (ENNReal.ofReal_add hD hL).symm
   obtain ⟨htarget, hinverse⟩ := (hcapture k hk).1 (alpha s) hball

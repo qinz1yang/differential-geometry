@@ -591,11 +591,12 @@ private theorem hasPrefixFamily_step {Z₀ : ThreeSpace} {c c' : ℝ}
   obtain ⟨V, hV, hZ₀V, A, hA, lo, hi, hlo, hhi, W, γ, hcW, hγ, href, k, hk, η, hη, hηW, hηk, β,
     hβ, hgeo, hβγ, hAβ⟩ := hP
   have hcpos : 0 < c := W'.nonneg.trans_lt hc
-  have hkc := hηk c ⟨by linarith, by linarith⟩
+  have hkc := hηk c ⟨by linarith only [hη], by linarith only [hη]⟩
   have hk' : lo' ≤ k ∧ k ≤ hi' :=
     LWindow.mem_range_of_mem_Icc W' ⟨hc, hcc'.trans hc'b⟩ ⟨hkc.1.le, hkc.2.le⟩
   set η₀ := min η (min (c - W'.a) (min (W'.b - c) (v - c))) with hη₀
-  have hη₀pos : 0 < η₀ := lt_min hη (lt_min (by linarith) (lt_min (by linarith) (by linarith)))
+  have hη₀pos : 0 < η₀ := lt_min hη (lt_min (sub_pos.2 hc)
+    (lt_min (sub_pos.2 (hcc'.trans hc'b)) (sub_pos.2 (hcc'.trans_le hc'v))))
   have hη₀le : η₀ ≤ η := min_le_left _ _
   have hη₀a : η₀ ≤ c - W'.a := (min_le_right _ _).trans (min_le_left _ _)
   have hη₀b : η₀ ≤ W'.b - c :=
@@ -603,23 +604,26 @@ private theorem hasPrefixFamily_step {Z₀ : ThreeSpace} {c c' : ℝ}
   have hη₀v : η₀ ≤ v - c :=
     (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
   have hsubη : Ioo (c - η₀) (c + η₀) ⊆ Ioo (c - η) (c + η) := fun s hs =>
-    ⟨by linarith [hs.1], by linarith [hs.2]⟩
+    ⟨by linarith only [hs.1, hη₀le], by linarith only [hs.2, hη₀le]⟩
   have hagree : ∀ s ∈ Ioo (c - η₀) (c + η₀),
       W.f ⟨k, hk⟩ (β (Z₀, s)) = W'.f ⟨k, hk'⟩ (γ' s) := by
     intro s hs
     have hs' := hsubη hs
     have hks := hηk s hs'
-    rw [hβγ s hs', href ⟨k, hk⟩ s (hηW hs') (by linarith [hs.2]) ⟨hks.1.le, hks.2.le⟩,
-      href' ⟨k, hk'⟩ s ⟨by linarith [hs.1], by linarith [hs.2]⟩ (by linarith [hs.2])
+    rw [hβγ s hs', href ⟨k, hk⟩ s (hηW hs') (by linarith only [hs.2, hη₀v])
+        ⟨hks.1.le, hks.2.le⟩,
+      href' ⟨k, hk'⟩ s ⟨by linarith only [hs.1, hη₀a], by linarith only [hs.2, hη₀b]⟩
+        (by linarith only [hs.2, hη₀v])
         ⟨hks.1.le, hks.2.le⟩]
   obtain ⟨V₁, hV₁, hZ₀V₁, hV₁V, η₁, hη₁, hη₁le, hη₁W', β₁, hβ₁, hgeo₁, hβ₁γ', hβ₁f⟩ :=
     exists_transfer_family W W' hk hk' hη₀pos (fun s hs => hηW (hsubη hs))
       ⟨hc, hcc'.trans hc'b⟩ (fun r hr => hηk r (hsubη hr)) hV hZ₀V
       (hβ.mono (prod_mono subset_rfl hsubη)) (fun Z hZ s hs => hgeo Z hZ s (hsubη hs)) hagree
-  have hcK₀ : c ∈ Ioo (c - η₁) (c + η₁) := ⟨by linarith, by linarith⟩
+  have hcK₀ : c ∈ Ioo (c - η₁) (c + η₁) :=
+    ⟨by linarith only [hη₁], by linarith only [hη₁]⟩
   have hcb : uIcc c c' ⊆ Ioo W'.a W'.b := by
     rw [uIcc_of_le hcc'.le]
-    exact fun s hs => ⟨by linarith [hs.1], by linarith [hs.2]⟩
+    exact fun s hs => ⟨by linarith only [hs.1, hc], by linarith only [hs.2, hc'b]⟩
   obtain ⟨V₂, hV₂, hZ₀V₂, hV₂V₁, K, hK, hKc, hK₀K, hc'K, hKJ, β₂, hβ₂, hgeo₂, hβ₂γ', hβ₂β₁⟩ :=
     exists_lRegularizedGeodesicFamily_along W'.S W'.solution T isOpen_Ioo hγ' hV₁ hZ₀V₁
       isOpen_Ioo isPreconnected_Ioo hη₁W' hβ₁ hgeo₁ hβ₁γ' hcK₀ hcb
@@ -627,33 +631,33 @@ private theorem hasPrefixFamily_step {Z₀ : ThreeSpace} {c c' : ℝ}
   have hc'0 : 0 ≤ T - c' ^ 2 := by
     have h1 := H.time_le_of_mem_stageDomain W'.lower
     have h2 : c' ^ 2 < W'.b ^ 2 := pow_lt_pow_left₀ hc'b hc'pos.le two_ne_zero
-    linarith [H.time_nonneg lo']
+    linarith only [h1, h2, H.time_nonneg lo']
   have hc'h : T - c' ^ 2 < H.horizon := by
     have h1 := (H.le_stageEndTime_of_mem_stageDomain W'.upper).trans
       (H.stageEndTime_le_horizon hi')
     have h2 : W'.a ^ 2 < c' ^ 2 := pow_lt_pow_left₀ (hc.trans hcc') W'.nonneg two_ne_zero
-    linarith
+    linarith only [h1, h2]
   obtain ⟨k', η₂, hη₂, -, hη₂k'⟩ := exists_stage_nhds hc'pos hc'0 hc'h hne
-  have hkc' := hη₂k' c' ⟨by linarith, by linarith⟩
+  have hkc' := hη₂k' c' ⟨by linarith only [hη₂], by linarith only [hη₂]⟩
   have hk'' : lo' ≤ k' ∧ k' ≤ hi' :=
     LWindow.mem_range_of_mem_Icc W' ⟨hc.trans hcc', hc'b⟩ ⟨hkc'.1.le, hkc'.2.le⟩
   have hk'k : k' ≤ k := by
     by_contra h
     have h1 := stageEndTime_le_time_of_lt (not_le.1 h)
     have h2 : c ^ 2 < c' ^ 2 := pow_lt_pow_left₀ hcc' hcpos.le two_ne_zero
-    linarith [hkc.2, hkc'.1]
+    linarith only [h1, h2, hkc.2, hkc'.1]
   obtain ⟨η₃, hη₃, hball⟩ := Metric.isOpen_iff.1 hK c' hc'K
   set η' := min (min η₂ η₃) (c' - c) with hη'def
-  have hη'pos : 0 < η' := lt_min (lt_min hη₂ hη₃) (by linarith)
+  have hη'pos : 0 < η' := lt_min (lt_min hη₂ hη₃) (sub_pos.2 hcc')
   have hη'₂ : η' ≤ η₂ := (min_le_left _ _).trans (min_le_left _ _)
   have hη'₃ : η' ≤ η₃ := (min_le_left _ _).trans (min_le_right _ _)
   have hη'c : η' ≤ c' - c := min_le_right _ _
   have hη'K : Ioo (c' - η') (c' + η') ⊆ K := fun s hs => hball (by
     rw [Metric.mem_ball, Real.dist_eq, abs_sub_lt_iff]
-    constructor <;> linarith [hs.1, hs.2])
+    constructor <;> linarith only [hs.1, hs.2, hη'₃])
   have hη'k' : ∀ r ∈ Ioo (c' - η') (c' + η'),
       T - r ^ 2 ∈ Ioo (H.time k') (H.stageEndTime k') :=
-    fun r hr => hη₂k' r ⟨by linarith [hr.1], by linarith [hr.2]⟩
+    fun r hr => hη₂k' r ⟨by linarith only [hr.1, hη'₂], by linarith only [hr.2, hη'₂]⟩
   let A' : ThreeSpace → (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier :=
     fun Z j r => if r ≤ c then A Z j r else
       if h : lo' ≤ j.val ∧ j.val ≤ hi' then W'.f ⟨j.val, h⟩ (β₂ (Z, r)) else A Z j r
@@ -666,13 +670,14 @@ private theorem hasPrefixFamily_step {Z₀ : ThreeSpace} {c c' : ℝ}
   have hcore : ∀ Z ∈ V₂, ∀ r ∈ Ioc (c - η₁) c,
       A Z ⟨k, hlo.trans hk.1, hk.2.trans hhi⟩ r = W'.f ⟨k, hk'⟩ (β₂ (Z, r)) := by
     intro Z hZ r hr
-    have hr₁ : r ∈ Ioo (c - η₁) (c + η₁) := ⟨hr.1, by linarith [hr.2]⟩
-    have hrη : r ∈ Ioc (c - η) c := ⟨by linarith [hr.1], hr.2⟩
+    have hr₁ : r ∈ Ioo (c - η₁) (c + η₁) := ⟨hr.1, by linarith only [hr.2, hη₁]⟩
+    have hrη : r ∈ Ioc (c - η) c := ⟨by linarith only [hr.1, hη₁le, hη₀le], hr.2⟩
     rw [hAβ Z (hV₁V (hV₂V₁ hZ)) r hrη, hβ₂β₁ Z hZ r hr₁, hβ₁f Z (hV₂V₁ hZ) r hr₁]
   refine ⟨V₂, hV₂, hZ₀V₂, A', fun Z hZ => ?_, lo', hi', hlo', hhi', W', γ',
     ⟨hc.trans hcc', hc'b⟩, hγ', href', k', hk'', η', hη'pos, fun s hs => hKJ (hη'K hs), hη'k',
     β₂, hβ₂.mono (prod_mono subset_rfl hη'K), fun Z hZ s hs => hgeo₂ Z hZ s (hη'K hs),
-    fun s hs => hβ₂γ' s (hη'K hs), fun Z hZ r hr => hA'gt Z _ r hk'' (by linarith [hr.1])⟩
+    fun s hs => hβ₂γ' s (hη'K hs),
+    fun Z hZ r hr => hA'gt Z _ r hk'' (by linarith only [hr.1, hη'c])⟩
   have hZV : Z ∈ V := hV₁V (hV₂V₁ hZ)
   refine isHistoryLGeodesicPrefix_congr hcc'.le (hA Z hZV) (fun i hf hl h1 h2 => ?_)
     (fun s hs => ?_) (fun j r hr => hA'le Z j r hr)
@@ -700,15 +705,17 @@ private theorem hasPrefixFamily_step {Z₀ : ThreeSpace} {c c' : ℝ}
         exact ⟨le_rfl, H.time_le_stageEndTime _⟩)
       rw [hA'gt Z _ _ hold h, hA'gt Z _ _ hnew h]
       exact W'.crossing i hold.1 hnew.2 _
-  · have hlow : c - η₁ / 2 ∈ Ioo (c - η₁) (c + η₁) := ⟨by linarith, by linarith⟩
+  · have hlow : c - η₁ / 2 ∈ Ioo (c - η₁) (c + η₁) :=
+      ⟨by linarith only [hη₁], by linarith only [hη₁]⟩
     have hlowη : c - η₁ / 2 ∈ Ioo (c - η) (c + η) :=
-      ⟨by linarith [hη₁le, hη₀le], by linarith⟩
+      ⟨by linarith only [hη₁, hη₁le, hη₀le], by linarith only [hη₁, hη]⟩
     have hup : T - (c - η₁ / 2) ^ 2 ∈ H.stageDomain k :=
       H.mem_stageDomain_of_mem_Ioo (hηk _ hlowη)
     have hdown : T - c' ^ 2 ∈ H.stageDomain k' := H.mem_stageDomain_of_mem_Ioo hkc'
     refine ⟨k', k, hlo'.trans hk''.1, hk'.2.trans hhi',
-      W'.restrict hk''.1 hk'.2 hk'k (hη₁W' hlow).1.le (show c - η₁ / 2 < c' by linarith)
-        hc'b.le hup hdown, ⟨show c - η₁ / 2 < s by linarith [hs.1], hs.2⟩, le_rfl,
+      W'.restrict hk''.1 hk'.2 hk'k (hη₁W' hlow).1.le
+        (show c - η₁ / 2 < c' by linarith only [hη₁, hcc']) hc'b.le hup hdown,
+      ⟨show c - η₁ / 2 < s by linarith only [hs.1, hη₁], hs.2⟩, le_rfl,
       fun r => β₂ (Z, r),
       fun r hr => hgeo₂ Z hZ r (hKc.Icc_subset (hK₀K hlow) hc'K (Ioo_subset_Icc_self hr)),
       fun j r hr => ?_⟩
@@ -719,12 +726,13 @@ private theorem hasPrefixFamily_step {Z₀ : ThreeSpace} {c c' : ℝ}
       ⟨hk''.1.trans j.property.1, j.property.2.trans hk'.2⟩
     change W'.f ⟨j.val, hj'⟩ (β₂ (Z, r)) = _
     rcases le_or_gt r c with hrc | hrc
-    · have hrη : r ∈ Ioo (c - η) (c + η) := ⟨by linarith [hrI.1, hη₁le, hη₀le], by linarith⟩
+    · have hrη : r ∈ Ioo (c - η) (c + η) :=
+        ⟨by linarith only [hrI.1, hη₁, hη₁le, hη₀le], by linarith only [hrc, hη]⟩
       obtain ⟨jv, hj1, hj2⟩ := j
       have hjk : jv = k := eq_of_mem_Ioo_of_mem_Icc (hηk r hrη) hrt
       subst hjk
       rw [hA'le Z _ r hrc]
-      exact (hcore Z hZ r ⟨by linarith [hrI.1], hrc⟩).symm
+      exact (hcore Z hZ r ⟨by linarith only [hrI.1, hη₁], hrc⟩).symm
     · rw [hA'gt Z _ r hj' hrc]
 
 end StepFamily

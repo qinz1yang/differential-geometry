@@ -316,7 +316,7 @@ theorem edgeRank_two_STR (x : edgeParent_STR) (hx : edgeHeight_STR x = edgeLevel
     rw [hx, edgeLevel_STR] at h
     change 1 / 16 = (1 / 16 : ℝ) * rho2_STR x₀ at h
     rw [rho2_STR] at h
-    linarith
+    linarith only [h]
   intro p
   let a : EuclideanSpace ℝ (Fin 1) := p.1
   let b : ℝ := p.2
@@ -325,15 +325,15 @@ theorem edgeRank_two_STR (x : edgeParent_STR) (hx : edgeHeight_STR x = edgeLevel
   · refine (mfderiv_edgeProj_apply_STR x v).trans ((congrArg projLin_STR hv).trans ?_)
     ext i
     fin_cases i
-    simp [projLin_zero_STR, a]
+    exact (projLin_zero_STR _).trans (ofCoords_two_STI _ _ _)
   · refine (mfderiv_edgeHeight_apply_STR x v).trans
       ((congrArg (fderiv ℝ (fun z => (1 / 16 : ℝ) * rho2_STR z) (edgeInv_STR x.val.val)) hv).trans
         ((fderiv_rho2_div_apply_STR _ _).trans ?_))
     simp only [ofCoords_zero_STI, ofCoords_one_STI]
-    have h8 : 2 * x₀ 0 * (8 * b * x₀ 0) + 2 * x₀ 1 * (8 * b * x₀ 1) =
-        16 * b * (x₀ 0 ^ 2 + x₀ 1 ^ 2) := by ring
-    rw [h8, hρ]
-    change (1 / 16 : ℝ) * (16 * b * 1) = b
-    ring
+    change (1 / 16 : ℝ) *
+      (2 * x₀ 0 * (8 * b * x₀ 0) + 2 * x₀ 1 * (8 * b * x₀ 1)) = b
+    calc
+      _ = b * (x₀ 0 ^ 2 + x₀ 1 ^ 2) := by ring
+      _ = b := by rw [hρ, mul_one]
 
 end GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR

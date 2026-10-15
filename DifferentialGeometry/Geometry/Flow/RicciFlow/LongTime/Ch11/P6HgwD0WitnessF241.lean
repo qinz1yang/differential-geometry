@@ -406,9 +406,11 @@ theorem hgapJ8Q_sameWitness_Qsρ_F241 {P : OrientedThreeStage.{u}} {g : P.Metric
   intro A _h0 ind Ho Tno pTo r hr _h1 _h2 _h3 _h4 c hc K Kh Tn pT aSeed haT _h5 _h6 _h7 _h8
     seedTrace σ y R hsT has L _h9 hRpos _h10 _h11 _h12 _h13 _h14 _h15 _h16 _h17 _h18 _h19 _h20 _h21
     _h22 _h23 _h24
-  obtain ⟨p, -, Qs, recordsK, -, -, -, -, -, -, -, -, -, hJ6, -, -, -, -, -, -, -, -, -, hQs⟩ :=
+  obtain ⟨p, pF, Qs, recordsK, a₀, hprops⟩ :=
     h A _h0 ind Tno pTo r hr _h1 _h2 _h3 _h4 aSeed haT _h5 _h6 _h7 _h8 seedTrace σ y R hsT has L _h9
       hRpos _h10 _h11 _h12 _h13 _h14 _h15 _h16 _h17 _h18 _h19 _h20 _h21 _h22 _h23 _h24
+  have hJ6 := hprops.2.2.2.2.2.2.2.2.1
+  have hQs := hprops.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
   exact ⟨p, Qs, recordsK, hJ6, hQs, fun n i hi b =>
     le_trans (mul_le_mul_of_nonneg_left ((hQs n).trans (le_max_right _ _))
       (Nat.cast_add_one_pos n).le) (hJ6 n i hi b)⟩

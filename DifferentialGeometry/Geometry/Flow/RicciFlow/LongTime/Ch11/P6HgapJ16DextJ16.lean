@@ -252,40 +252,7 @@ theorem ObservedHistory.j16_of_depthExt_HI_J16 (Kh : ℕ → ObservedHistory.{u}
   have hρ : 0 < Dw + 2 * (Dd + max Rad 0) + 2 * 1 := by
     have := le_max_right Rad 0
     linarith
-  refine exists_const_eventually_of_subseq_P6AN (P := fun n C =>
-        ∀ (j' : Fin (Kh n).eventCount) (v : ℝ), (Kh n).time j'.castSucc < v →
-          v < (Kh n).time j'.succ → (σ n : ℝ) + σ₁ / R n ≤ v → v ≤ σ n + σ₂ / R n →
-        ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
-            (Dw / Real.sqrt (R n)),
-        ∀ (hjσ : j'.castSucc ≤ (Kh n).activeStage (σ n))
-          (tr : BackwardPointTrace (Kh n) j'.castSucc ((Kh n).activeStage (σ n)) hjσ x₁),
-        ∀ (h1 : (Kh n).activeStage (aSeed n) ≤ j'.castSucc)
-          (h2 : j'.castSucc ≤ (Kh n).activeStage (Tn n)) (w : ((Kh n).stage j'.castSucc).Carrier),
-          riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
-              ((seedTrace n).point j'.castSucc h1 h2) w ≤
-            riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
-                ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
-                  ((Kh n).activeStage_mono (hsT n))) (y n) +
-              ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
-          riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
-              (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
-          R n ≤ ((Kh n).event j').incoming.flow.scalar v w →
-          ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
-              (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)),
-          ∀ s : ℝ, v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ s → s ≤ v →
-            (Kh n).time j'.castSucc < s →
-            riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric s)
-                ((seedTrace n).point j'.castSucc h1 h2) x ≤
-              riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
-                  ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
-                    ((Kh n).activeStage_mono (hsT n))) (y n) +
-                ENNReal.ofReal (L n / Real.sqrt (R n)) →
-            ∀ z : ((Kh n).stage j'.castSucc).Carrier,
-              riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric s) x z <
-                  ENNReal.ofReal
-                    (1 / Real.sqrt (C * ((Kh n).event j').incoming.flow.scalar v w)) →
-                ((Kh n).event j').incoming.flow.scalar s z ≤
-                  C * ((Kh n).event j').incoming.flow.scalar v w) ?_
+  refine exists_const_eventually_of_subseq_P6AN ?_
   intro φ hφ
   obtain ⟨ψ, hψ, hdx⟩ := hDext φ hφ
   obtain ⟨K, hK, htr⟩ := hdx _ hθ _ hρ

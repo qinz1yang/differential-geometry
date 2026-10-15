@@ -436,19 +436,19 @@ theorem eventually_abs_mvfderiv_sub_inner_vertical_le [∀ i, CompleteSpace (M i
     have hchain : a Y = mvfderiv I (η i) (j i x) (mfderiv I I (j i : N → M i) x Y) :=
       mvfderiv_comp_apply x (hsmi x hx) hjd Y
     have hlip := abs_mvfderiv_le_of_lipschitzWith_riemannianEDistOf (g i) (hmetric i)
-      (by linarith : (0 : ℝ) ≤ 1 + σ) (hηlip i) (hsmi x hx) (mfderiv I I (j i : N → M i) x Y)
+      (by linarith only [hσ] : (0 : ℝ) ≤ 1 + σ) (hηlip i) (hsmi x hx) (mfderiv I I (j i : N → M i) x Y)
     have hc := hcmpi x hx Y
     have hsq : Real.sqrt ((g i).inner (j i x) (mfderiv I I (j i : N → M i) x Y)
         (mfderiv I I (j i : N → M i) x Y)) ≤ (1 + ρ) * Real.sqrt (G.inner x Y Y) := by
       rw [show (1 + ρ) * Real.sqrt (G.inner x Y Y) = Real.sqrt ((1 + ρ) ^ 2 * G.inner x Y Y) by
         rw [Real.sqrt_mul (by positivity), Real.sqrt_sq (by positivity)]]
       refine Real.sqrt_le_sqrt (hc.trans ?_)
-      exact mul_le_mul_of_nonneg_right (by nlinarith) (hGnn Y)
+      exact mul_le_mul_of_nonneg_right (by nlinarith only [hρ0]) (hGnn Y)
     rw [hchain, hnorm]
     calc _ ≤ (1 + σ) * Real.sqrt ((g i).inner (j i x) (mfderiv I I (j i : N → M i) x Y)
           (mfderiv I I (j i : N → M i) x Y)) := hlip
       _ ≤ (1 + σ) * ((1 + ρ) * Real.sqrt (G.inner x Y Y)) :=
-          mul_le_mul_of_nonneg_left hsq (by linarith)
+          mul_le_mul_of_nonneg_left hsq (by linarith only [hσ])
       _ = (1 + σ + δ) * Real.sqrt (G.inner x Y Y) := by
           rw [hρ]
           field_simp
@@ -465,15 +465,15 @@ theorem eventually_abs_mvfderiv_sub_inner_vertical_le [∀ i, CompleteSpace (M i
     InnerProductSpace.toDual_symm_apply
   have hAnorm : ‖A‖ ≤ 1 + σ + δ := by
     rw [hA, LinearIsometryEquiv.norm_map]
-    exact ContinuousLinearMap.opNorm_le_bound _ (by linarith) fun Y => by
+    exact ContinuousLinearMap.opNorm_le_bound _ (by linarith only [hσ, hδ0]) fun Y => by
       rw [Real.norm_eq_abs]
       exact hbound Y
   have hV1 : ‖V x‖ = 1 := by rw [hnorm, hVunit, Real.sqrt_one]
   have hAV : 1 - (σ + δ) ≤ inner ℝ A (V x) := by
     rw [hAapp]
-    linarith [hbri x hx]
+    linarith only [hbri x hx]
   have hsq := DifferentialGeometry.Geometry.Collapse.norm_sub_sq_le_of_inner_ge
-    (by linarith : ‖A‖ ≤ 1 + (σ + δ)) hV1 hAV
+    (by simpa only [add_assoc] using hAnorm : ‖A‖ ≤ 1 + (σ + δ)) hV1 hAV
   have hdiff : a X - G.inner x (V x) X = inner ℝ (A - V x) X := by
     rw [inner_sub_left, hAapp, hinner]
   have hsqrt : ‖A - V x‖ ≤ Real.sqrt (4 * σ + σ ^ 2) + ε := by
@@ -481,13 +481,12 @@ theorem eventually_abs_mvfderiv_sub_inner_vertical_le [∀ i, CompleteSpace (M i
       Real.le_sqrt_of_sq_le hsq
     have h2 : 4 * (σ + δ) + (σ + δ) ^ 2 ≤ (4 * σ + σ ^ 2) + ε ^ 2 := by
       have h3 : δ * (6 + 2 * σ) ≤ ε ^ 2 := by
-        rw [le_div_iff₀ (by positivity)] at hδε
-        linarith
-      nlinarith
+        exact (le_div_iff₀ (by positivity)).mp hδε
+      nlinarith only [hδ0, hδ1, h3]
     have h4 : Real.sqrt ((4 * σ + σ ^ 2) + ε ^ 2) ≤ Real.sqrt (4 * σ + σ ^ 2) + ε := by
       refine Real.sqrt_le_iff.mpr ⟨by positivity, ?_⟩
       have h5 := Real.sq_sqrt (by positivity : (0 : ℝ) ≤ 4 * σ + σ ^ 2)
-      nlinarith [Real.sqrt_nonneg (4 * σ + σ ^ 2)]
+      nlinarith only [h5, hε, Real.sqrt_nonneg (4 * σ + σ ^ 2)]
     exact h1.trans ((Real.sqrt_le_sqrt h2).trans h4)
   rw [hdiff, ← hnorm]
   calc |inner ℝ (A - V x) X| ≤ ‖A - V x‖ * ‖X‖ := abs_real_inner_le_norm _ _

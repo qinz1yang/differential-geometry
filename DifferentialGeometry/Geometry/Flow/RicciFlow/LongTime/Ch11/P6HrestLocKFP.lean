@@ -355,13 +355,20 @@ theorem false_of_jointPrefix_finalRerun8_KFP
             (∀ k, (Kh k).time (Fin.last (Kh k).eventCount) < (σ k : ℝ) ∧
               (σ k : ℝ) < (Kh k).horizon) →
             (∀ k : ℕ, (k : ℝ) + 1 < R k) →
-          False :=
-  false_of_jointPrefixV_finalRerun8_KFP (η₁ := p6FineEta_C11GT6 ε)
+          False := by
+  intro A hA ind Ho Tno pTo r hr hclock hroom hcurv hvol c hc K Kh Tn pT
+    aSeed haT hseed hseed1 hcurv1 hT₀ seedTrace σ y R hsT has L hR hRpos hRclock hQt
+    hL hbad hlocal hseedTime hhalfTime hRtime hRroot hQρ hLroom hball hdist hfinal hRstrict
+  exact false_of_jointPrefixV_finalRerun8_KFP (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
+    (P := P) (g := g) (F := F) (q := q) (η₁ := p6FineEta_C11GT6 ε)
     (C1₁ := p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε))
     (C2₁ := p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε))
     (Ctime₁ := (p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε)).toNNReal)
     ⟨p6FineEta_pos_C11GT6 hε, (p6FineEta_le_C11GT6 ε).trans_lt ((half_lt_self hε).trans hsmall)⟩
     hε hεW hεX hεN hεcone le_rfl le_rfl le_rfl hC2' T₀ Qt hgapJF8
+    A hA ind Tno pTo r hr hclock hroom hcurv hvol aSeed haT hseed hseed1 hcurv1 hT₀
+    seedTrace σ y R hsT has L hR hRpos hRclock hQt hL hbad hlocal hseedTime hhalfTime
+    hRtime hRroot hQρ hLroom hball hdist hfinal hRstrict
 
 theorem hrerunF8'_of_hgapJF8_KFP
     {ε : ℝ} (hε : 0 < ε) (hsmall : ε < 1 / 11)

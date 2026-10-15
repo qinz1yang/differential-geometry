@@ -64,29 +64,31 @@ theorem ancient_kappa_three_exists_escaping_strong_neck_centers_of_positive_sect
           Tendsto (fun i => (riemannianEDistOf (F.S.base.metric 0) p (centers i)).toReal) atTop atTop ∧
           Tendsto (fun i => Real.sqrt (F.S.scalar 0 (centers i)) *
             (riemannianEDistOf (F.S.base.metric 0) p (centers i)).toReal) atTop atTop := by
-  let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  let _ : ConnectedSpace F.M := hF.connected
-  let _ : NoncompactSpace F.M := hnoncompact
-  let g := F.S.base.metric 0
-  have hcomplete : RiemannianMetricComplete (I := I3) g := ⟨hF.complete 0 (by simp)⟩
-  let _ : TopologicalSpace.MetrizableSpace F.M := Manifold.metrizableSpace I3 F.M
-  let _ : T3Space F.M := inferInstance
-  let _ : Bundle.RiemannianBundle (fun z : F.M => TangentSpace I3 z) := ⟨g.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle ThreeSpace (fun z : F.M => TangentSpace I3 z) :=
-    ⟨⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
-  let _ : EMetricSpace F.M := EMetricSpace.ofRiemannianMetric I3 F.M
-  let _ : CompleteSpace F.M := hcomplete.complete
-  have hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g :=
-    fun z v => DifferentialGeometry.Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm g z v
-  let _ : MetricSpace F.M := DifferentialGeometry.Geometry.Riemannian.HopfRinow.riemMetricSpace (I := I3) (M := F.M)
-  let _ : IsRiemannianManifold I3 F.M := ⟨fun z w => by
-    rw [edist_dist, DifferentialGeometry.Geometry.Riemannian.HopfRinow.riemMetric_dist_eq (I := I3)]
-    exact ENNReal.ofReal_toReal (DifferentialGeometry.Geometry.Riemannian.Exponential.riemannianEDist_ne_top z w)⟩
-  obtain ⟨_soul, e, _hsoul⟩ :=
-    DifferentialGeometry.Geometry.Topology.exists_diffeomorph_euclidean_three_of_positiveSectionalCurvature
-      g hEnorm hsec (by simp [ThreeSpace])
+  have he : Nonempty (F.M ≃ₘ⟮I3, 𝓡 3⟯ ThreeSpace) := by
+    let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
+    let _ : ConnectedSpace F.M := hF.connected
+    let _ : NoncompactSpace F.M := hnoncompact
+    let g := F.S.base.metric 0
+    have hcomplete : RiemannianMetricComplete (I := I3) g := ⟨hF.complete 0 (by simp)⟩
+    let _ : TopologicalSpace.MetrizableSpace F.M := Manifold.metrizableSpace I3 F.M
+    let _ : T3Space F.M := inferInstance
+    let _ : Bundle.RiemannianBundle (fun z : F.M => TangentSpace I3 z) := ⟨g.toRiemannianMetric⟩
+    let _ : IsContinuousRiemannianBundle ThreeSpace (fun z : F.M => TangentSpace I3 z) :=
+      ⟨⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
+    let _ : EMetricSpace F.M := EMetricSpace.ofRiemannianMetric I3 F.M
+    let _ : CompleteSpace F.M := hcomplete.complete
+    have hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g :=
+      fun z v => DifferentialGeometry.Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm g z v
+    let _ : MetricSpace F.M := DifferentialGeometry.Geometry.Riemannian.HopfRinow.riemMetricSpace (I := I3) (M := F.M)
+    let _ : IsRiemannianManifold I3 F.M := ⟨fun z w => by
+      rw [edist_dist, DifferentialGeometry.Geometry.Riemannian.HopfRinow.riemMetric_dist_eq (I := I3)]
+      exact ENNReal.ofReal_toReal (DifferentialGeometry.Geometry.Riemannian.Exponential.riemannianEDist_ne_top z w)⟩
+    obtain ⟨_soul, e, _hsoul⟩ :=
+      DifferentialGeometry.Geometry.Topology.exists_diffeomorph_euclidean_three_of_positiveSectionalCurvature
+        g hEnorm hsec (by simp [ThreeSpace])
+    exact ⟨e⟩
   exact ancient_kappa_three_exists_escaping_strong_neck_centers_of_diffeomorph_euclidean
-    F hF ⟨e⟩ p hepsilon hepsilon1 heta
+    F hF he p hepsilon hepsilon1 heta
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
 

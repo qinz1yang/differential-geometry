@@ -303,6 +303,46 @@ theorem exists_backwardPointTrace_or_cap (H : ObservedHistory.{u})
             exact Or.inl ⟨A.prepend p.val hp⟩
         · exact Or.inr ⟨k, j.castSucc_lt_succ.le.trans hf, hk, A, b, z, hz⟩
 
+private theorem scalar_lt_two_of_inv_max_time_window_bound
+    {q Q θ dt R Rlast : ℝ} {C : ℝ≥0}
+    (hq : 0 < q) (hqQ : q ≤ Q) (hbudget : 6 * C * θ ≤ 1)
+    (hdtle : dt < θ / Q) (hscalar : Rlast ≤ (3 / 2 : ℝ) * Q)
+    (hrec : |(max q R)⁻¹ - (max q Rlast)⁻¹| ≤ C * dt) : R < 2 * Q := by
+  have hQ : 0 < Q := hq.trans_le hqQ
+  have hgap : ((3 / 2 : ℝ) * Q)⁻¹ - (2 * Q)⁻¹ = (6 * Q)⁻¹ := by
+    simp only [mul_inv_rev]
+    norm_num
+    ring
+  have hsmall : C * dt < ((3 / 2 : ℝ) * Q)⁻¹ - (2 * Q)⁻¹ := by
+    rw [hgap, inv_eq_one_div]
+    apply (lt_div_iff₀ (by positivity : 0 < 6 * Q)).mpr
+    by_cases hC : (C : ℝ) = 0
+    · simp only [hC, zero_mul]
+      norm_num
+    · have hCpos : 0 < (C : ℝ) := lt_of_le_of_ne C.coe_nonneg (Ne.symm hC)
+      have hdtQ : dt * Q < θ := (lt_div_iff₀ hQ).mp hdtle
+      calc
+        (C : ℝ) * dt * (6 * Q) = (6 * (C : ℝ)) * (dt * Q) := by ring
+        _ < (6 * (C : ℝ)) * θ :=
+          mul_lt_mul_of_pos_left hdtQ (mul_pos (by norm_num) hCpos)
+        _ ≤ 1 := hbudget
+  exact scalar_lt_of_inv_max_bound hq (by linarith only [hqQ, hQ])
+    (by linarith only [hQ]) hscalar hrec hsmall
+
+private theorem cap_scale_age_bounds_of_scalar_lt_two
+    {Q θ dt scale R : ℝ} (hQ : 0 < Q) (hθsmall : θ ≤ 1 / 4)
+    (hdt : 0 < dt) (hdtle : dt < θ / Q) (hscalePos : 0 < scale)
+    (hcapBound : scale / 2 ≤ R) (hlow : R < 2 * Q) :
+    scale < 4 * Q ∧ 0 < scale * dt ∧ scale * dt < 4 * θ ∧ scale * dt < 1 := by
+  have hscale : scale < 4 * Q := by linarith only [hcapBound, hlow]
+  have hdtQ : dt * Q < θ := (lt_div_iff₀ hQ).mp hdtle
+  have hage : scale * dt < 4 * θ := by
+    calc
+      scale * dt < (4 * Q) * dt := mul_lt_mul_of_pos_right hscale hdt
+      _ = 4 * (dt * Q) := by ring
+      _ < 4 * θ := mul_lt_mul_of_pos_left hdtQ (by norm_num)
+  exact ⟨hscale, mul_pos hscalePos hdt, hage, hage.trans_le (by linarith only [hθsmall])⟩
+
 theorem exists_backwardPointTrace_or_recent_presented_cap_on_time_window
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
@@ -351,50 +391,24 @@ theorem exists_backwardPointTrace_or_recent_presented_cap_on_time_window
   have hbirth : s - θ / Q < H.time j.succ := hcrossTime j hf hl
   have hdt : 0 < s - H.time j.succ :=
     sub_pos.mpr ((H.time_strictMono.monotone hl).trans_lt G.lt)
-  have hdtle : s - H.time j.succ < θ / Q := by linarith
+  have hdtle : s - H.time j.succ < θ / Q := by linarith only [hbirth]
   have hrec := A.inv_max_scalar_initial_sub_incoming_terminal_le G L hinit x hq
     (fun k hk hkl t ht => hderiv k
       ((hf.trans_lt j.castSucc_lt_succ).trans_le hk) hkl
       (A.point k.castSucc hk (k.castSucc_lt_succ.le.trans hkl)) t ht
       ((hbirth.le.trans (H.time_strictMono.monotone hk)).trans ht.1.le))
     (fun t ht => hfinal t ht ((hbirth.le.trans (H.time_strictMono.monotone hl)).trans ht.1.le))
-  have hgap : ((3 / 2 : ℝ) * Q)⁻¹ - (2 * Q)⁻¹ = (6 * Q)⁻¹ := by
-    field_simp
-    ring
-  have hsmall : C * (s - H.time j.succ) <
-      ((3 / 2 : ℝ) * Q)⁻¹ - (2 * Q)⁻¹ := by
-    rw [hgap, inv_eq_one_div]
-    apply (lt_div_iff₀ (by positivity : 0 < 6 * Q)).mpr
-    by_cases hC : (C : ℝ) = 0
-    · simp only [hC, zero_mul]
-      norm_num
-    · have hCpos : 0 < (C : ℝ) := lt_of_le_of_ne C.coe_nonneg (Ne.symm hC)
-      have hdtQ : (s - H.time j.succ) * Q < θ := (lt_div_iff₀ hQ).mp hdtle
-      nlinarith
-  have hlow : metricScalarAt (H.initialMetric j.succ) (A.point j.succ le_rfl hl) < 2 * Q := by
-    have hlast : max q (metricScalarAt L.metric x) ≤ (3 / 2 : ℝ) * Q :=
-      max_le (by linarith) hscalar
-    have hpos : 0 < max q (metricScalarAt L.metric x) := hq.trans_le (le_max_left _ _)
-    have hinv : ((3 / 2 : ℝ) * Q)⁻¹ ≤ (max q (metricScalarAt L.metric x))⁻¹ :=
-      inv_anti₀ hpos hlast
-    have hlo : (2 * Q)⁻¹ <
-        (max q (metricScalarAt (H.initialMetric j.succ) (A.point j.succ le_rfl hl)))⁻¹ := by
-      linarith [(abs_le.mp hrec).1]
-    exact (le_max_right _ _).trans_lt
-      ((inv_lt_inv₀ (by positivity : 0 < 2 * Q)
-        (hq.trans_le (le_max_left _ _))).mp hlo)
+  have hlow : metricScalarAt (H.initialMetric j.succ) (A.point j.succ le_rfl hl) < 2 * Q :=
+    scalar_lt_two_of_inv_max_time_window_bound hq hqQ hbudget hdtle hscalar hrec
   rw [← H.event_output j] at hlow
   have hpoint : A.point j.succ le_rfl hl =
       (S j hf hl b).inclusion ((S j hf hl b).witness.cap z) :=
     Sum.inl_injective (hz.symm.trans ((S j hf hl b).cap_eq z))
   have hcapBound := hcap j hf hl b z
   rw [(S j hf hl b).scalar_eq (H.event j), ← hpoint] at hcapBound
-  have hscale : (S j hf hl b).neck.scale < 4 * Q := by linarith
-  have hage : (S j hf hl b).neck.scale * (s - H.time j.succ) < 4 * θ := by
-    have hdtQ : (s - H.time j.succ) * Q < θ := (lt_div_iff₀ hQ).mp hdtle
-    nlinarith [mul_lt_mul_of_pos_right hscale hdt]
-  exact Or.inr ⟨j, hf, hl, A, b, z, hz, hpoint, hlow, hscale,
-    mul_pos (S j hf hl b).neck.scale_pos hdt, hage, hage.trans_le (by linarith)⟩
+  have hbounds := cap_scale_age_bounds_of_scalar_lt_two hQ hθsmall hdt hdtle
+    (S j hf hl b).neck.scale_pos hcapBound hlow
+  exact Or.inr ⟨j, hf, hl, A, b, z, hz, hpoint, hlow, hbounds⟩
 
 theorem exists_backwardPointTrace_or_recent_presented_cap_of_incoming_slab
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)

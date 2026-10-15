@@ -155,12 +155,17 @@ theorem exists_finite_model_compact_surface_factor
   let := mN
   let := cN
   let := m
-  have hsurf := surfaceFactor_of_finite_limit K hK G hRiem hsecG hdiam e
-  let _ : RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x) := ⟨G.toRiemannianMetric⟩
-  let _ : IsRiemannianManifold 𝓘(ℝ, E3) N := hRiem
-  have hor2 := surfaceFactor_oriented_smoothCarrier (k := K - 2) (finiteMetricReindex K hK G)
-    (two_le_reindex K hK) (finiteMetricReindex_enorm K hK G) oN e
-  exact ⟨φ, hφ, N, mN, cN, hMN, G, q, j, oN, hprop, hRiem, hconn, hGH, hpt, hexh, hconv, hdist,
-    hcov, hor, hsecG, W, m, w, hcpt, hdiam, hzW, e, he, hcoord, hsurf, hor2⟩
+  refine ⟨φ, hφ, N, mN, cN, ?_⟩
+  refine ⟨hMN, G, q, j, oN, hprop, hRiem, ?_⟩
+  refine ⟨hconn, hGH, hpt, hexh, hconv, hdist, hcov, hor, hsecG, ?_⟩
+  refine ⟨W, m, ?_⟩
+  refine ⟨w, hcpt, hdiam, hzW, e, he, hcoord, ?_⟩
+  constructor
+  · exact surfaceFactor_of_finite_limit K hK G hRiem hsecG hdiam e
+  · let _ : RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x) :=
+      ⟨G.toRiemannianMetric⟩
+    let _ : IsRiemannianManifold 𝓘(ℝ, E3) N := hRiem
+    exact surfaceFactor_oriented_smoothCarrier (k := K - 2) (finiteMetricReindex K hK G)
+      (two_le_reindex K hK) (finiteMetricReindex_enorm K hK G) oN e
 
 end DifferentialGeometry.Geometry.Collapse

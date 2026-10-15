@@ -36,16 +36,18 @@ private theorem WindowedModelWitness.comparison_jet_zero_contDiffWithinAt
   let c : ℝ := (a + s) / 2
   let Q : ℝ := S.scalar t x
   have hQ : 0 < Q := W.scalar_pos
-  have hac : a < c := by dsimp [a, c]; linarith [hs.1]
-  have hcs : c < s := by dsimp [a, c]; linarith [hs.1]
+  have hac : a < c := by dsimp [a, c]; linarith only [hs.1]
+  have hcs : c < s := by dsimp [a, c]; linarith only [hs.1]
   have hc : c < 0 := lt_of_lt_of_le hcs hs.2
   have htac : parabolicTime t Q a < parabolicTime t Q c := by
     dsimp only [parabolicTime]
-    linarith [div_lt_div_of_pos_right hac hQ]
+    simpa only [add_comm] using add_lt_add_left (div_lt_div_of_pos_right hac hQ) t
   have hct : parabolicTime t Q c < t := by
     dsimp only [parabolicTime]
-    have hh := div_neg_of_neg_of_pos hc hQ
-    linarith
+    calc
+      t + c / Q < t + 0 := by
+        simpa only [add_comm] using add_lt_add_left (div_neg_of_neg_of_pos hc hQ) t
+      _ = t := add_zero t
   have hstart : parabolicTime t Q a = t - (delta * S.scalar t x)⁻¹ := by
     simp only [parabolicTime, a, Q, modelDepth, mul_inv, div_eq_mul_inv, neg_mul,
       sub_eq_add_neg]
@@ -57,7 +59,7 @@ private theorem WindowedModelWitness.comparison_jet_zero_contDiffWithinAt
     have hleft : a < (r - t) * Q := by
       apply (div_lt_iff₀ hQ).mp
       have hr1 : t + a / Q < r := hr.1
-      linarith
+      linarith only [hr1]
     have hright : (r - t) * Q < 0 := mul_neg_of_neg_of_pos (sub_neg.mpr hr.2) hQ
     have hh := hreg ((r - t) * Q) ⟨hleft, hright⟩
     have heq : parabolicTime t (S.scalar t x) ((r - t) * Q) = r := by
@@ -75,7 +77,7 @@ private theorem WindowedModelWitness.comparison_jet_zero_contDiffWithinAt
     intro r hr
     constructor
     · dsimp only [parabolicTime]
-      linarith [div_le_div_of_nonneg_right hr.1 hQ.le]
+      simpa only [add_comm] using add_le_add_left (div_le_div_of_nonneg_right hr.1 hQ.le) t
     · change t + r / Q ≤ t
       exact add_le_of_nonpos_right (div_nonpos_of_nonpos_of_nonneg hr.2 hQ.le)
   have hsource : ContDiffOn ℝ ∞

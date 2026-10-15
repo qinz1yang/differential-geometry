@@ -100,10 +100,10 @@ theorem exists_torusFibre_of_primitiveDeckCoordinate
       ContMDiff (𝓡 3) (𝓡 1) ∞ F ∧ (∀ z, Surjective (mfderiv (𝓡 3) (𝓡 1) F z)) ∧
       IsSmoothEmbedding torusModel (𝓡 3) ∞ f ∧ range f = F ⁻¹' {1} ∧
       ∀ x, F (p x) = AddCircle.diffeomorphCircle (ell x : A1) := by
-  let K := ell.toLinearMap.ker
-  let q := planePeriod c
-  have hq := planePeriod_local c
-  have hqs := planePeriod_surjective c
+  let K : Submodule ℝ E3 := ell.toLinearMap.ker
+  let q : K → Torus := planePeriod c
+  have hq : IsLocalDiffeomorph 𝓘(ℝ, K) torusModel ∞ q := planePeriod_local c
+  have hqs : Surjective q := planePeriod_surjective c
   have hcoord (γ : G) (x : E3) : ell (γ.val x) = ell x + ell (γ.val 0) := by
     rw [Geometry.FlatSurface.affineIsometry_apply, map_add, hlin]
   have hr (v w : K) : p v.val = p w.val ↔ q v = q w := by
@@ -118,23 +118,25 @@ theorem exists_torusFibre_of_primitiveDeckCoordinate
         rw [hcoord] at he
         have hv : ell v.val = 0 := v.property
         have hw : ell w.val = 0 := w.property
-        simpa [hv, hw] using he
+        simpa only [hv, hw, zero_add] using he
       have he := hkernel γ hz v.val
       rw [hγ] at he
-      have hd : w.val - v.val = γ.val 0 := by rw [he]; abel
+      have hd : w.val - v.val = γ.val 0 := by
+        rw [he, add_sub_cancel_left]
       rw [hd]
       change AffineIsometryEquiv.constVAdd ℝ E3 (γ.val 0) ∈ G
       have hmap : AffineIsometryEquiv.constVAdd ℝ E3 (γ.val 0) = γ.val := by
         apply AffineIsometryEquiv.ext
         intro x
-        simpa [vadd_eq_add, add_comm] using (hkernel γ hz x).symm
+        change γ.val 0 + x = γ.val x
+        exact (add_comm _ _).trans (hkernel γ hz x).symm
       rw [hmap]
       exact γ.property
     · intro hvw
       apply (hrel _ _).mpr
       refine ⟨⟨AffineIsometryEquiv.constVAdd ℝ E3 (w.val - v.val), hvw⟩, ?_⟩
       change (w.val - v.val) + v.val = w.val
-      abel
+      exact sub_add_cancel _ _
   let r : K → Q.Carrier := fun v => p v.val
   let f : Torus → Q.Carrier := r ∘ surjInv hqs
   have hfq (v : K) : f (q v) = r v :=
@@ -206,7 +208,7 @@ theorem exists_torusFibre_of_primitiveDeckCoordinate
     have hy0 : ell y = 0 := by
       have he := congrArg ell hy
       rw [hcoord, hγ, hm'] at he
-      linarith
+      exact add_right_cancel (he.trans (zero_add (m : ℝ)).symm)
     let v : K := ⟨y, hy0⟩
     refine ⟨q v, ?_⟩
     rw [hfq]

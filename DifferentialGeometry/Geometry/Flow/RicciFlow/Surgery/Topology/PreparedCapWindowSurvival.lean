@@ -259,8 +259,8 @@ theorem exists_uniform_prepared_incoming_cap_window_survival_time
   have hD : 0 < D := by
     have hi := inv_pos.mpr heps
     have ht := StandardCap.transitionEnd_pos
-    linarith
-  have hDD : D ≤ Dbig := by linarith
+    linarith only [hi, ht, hr, hfit]
+  have hDD : D ≤ Dbig := by linarith only [hmargin]
   let hs : standardCapWindow D ≤ standardCapWindow Dbig := by
     intro x hx
     change ‖x‖ < Dbig + 1
@@ -293,7 +293,8 @@ theorem exists_uniform_prepared_incoming_cap_window_survival_time
     rw [hd]
     exact hz
   have hscalar (x : standardCapWindow D) : metricScalarAt (H.initialMetric first) (J x) ≤ C₀*q := by
-    exact le_abs_self _ |>.trans (hscalar_bound w (hζ.trans hεhalf) (by omega)
+    exact le_abs_self _ |>.trans (hscalar_bound w (hζ.trans hεhalf)
+      ((Nat.le_add_left 2 ⌈eps⁻¹⌉₊).trans hm)
       (H.initialMetric first) Jbig hJbig q hq hzero (inc x) (hpoint x))
   exact hsurvive wsmall hm hζ hupper H first last hle s G hinit J hJ q q₀ a₀ hq hq₀ hq₀Q haq
     hmetric hscalar parameters records hfixed hlower hδ hderiv hfinal htime z endpoint Atrace hanchor

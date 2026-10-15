@@ -117,7 +117,8 @@ theorem elementarySubCollar_pieceRefinement :
 theorem elementaryTrivialPieceRefinement_zero (m : Fin E.toTorus.externalCount) (t : Torus) :
     (elementaryTrivialPresentation E).toTorus.external.collar m (t, halfZero) =
       E.toTorus.external.collar m (t, halfZero) :=
-  elementaryTrivialPieceRefinement_collar E m (zero_mem_halfCollarSource t)
+  @elementaryTrivialPieceRefinement_collar W E m (t, halfZero)
+    (zero_mem_halfCollarSource t)
 
 namespace ElementarizeSelfSeam
 

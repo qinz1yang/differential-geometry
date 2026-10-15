@@ -356,15 +356,16 @@ theorem hlocH_history_P6LH (H : ObservedHistory.{u}) {ε C1 C2 : ℝ} {Ctime : �
     max_lt (hlast.trans_eq hσ.symm) haσ'
   obtain ⟨t, z, ht1, ht2, hb, hr, hd⟩ :=
     hK (min δ (σ - max (H.time (Fin.last H.eventCount)) (aSeed : ℝ)))
-      (lt_min hδ (by linarith)) ε' hε'
+      (lt_min hδ (sub_pos.mpr hmσ)) ε' hε'
   beta_reduce at ht1 ht2 hr hd
   rw [← eR] at hr hd
   rw [← eD] at hd
   have ht1' : (σ : ℝ) - min δ ((σ : ℝ) - max (H.time (Fin.last H.eventCount)) (aSeed : ℝ)) < t :=
-    by linarith
-  have ht2' : t < σ := by linarith
+    by simpa only [hσ] using ht1
+  have ht2' : t < σ := by simpa only [hσ] using ht2
   have htm : max (H.time (Fin.last H.eventCount)) (aSeed : ℝ) < t := by
-    linarith [min_le_right δ ((σ : ℝ) - max (H.time (Fin.last H.eventCount)) (aSeed : ℝ))]
+    exact (le_sub_comm.mp (min_le_right δ
+      ((σ : ℝ) - max (H.time (Fin.last H.eventCount)) (aSeed : ℝ)))).trans_lt ht1'
   have htl : H.time (Fin.last H.eventCount) < t := (le_max_left _ _).trans_lt htm
   have hta : (aSeed : ℝ) < t := (le_max_right _ _).trans_lt htm
   have ht0 : 0 ≤ t := (H.time_nonneg _).trans htl.le
@@ -383,7 +384,8 @@ theorem hlocH_history_P6LH (H : ObservedHistory.{u}) {ε C1 C2 : ℝ} {Ctime : �
   have hRt := final_scalar_eq_P6LH hlast httj (tt : ℝ) hz
   have hDt := final_edist_eq_P6LH hlast httj (tt : ℝ) hpt hz
   refine ⟨tt, z', ?_, ht2', fun hW => hb (hWiff.mp hW), ?_, ?_⟩
-  · linarith [min_le_left δ ((σ : ℝ) - max (H.time (Fin.last H.eventCount)) (aSeed : ℝ))]
+  · exact (sub_le_sub_left (min_le_left δ
+      ((σ : ℝ) - max (H.time (Fin.last H.eventCount)) (aSeed : ℝ))) _).trans_lt ht1'
   · beta_reduce
     rw [hRt, hReq]
     exact hr

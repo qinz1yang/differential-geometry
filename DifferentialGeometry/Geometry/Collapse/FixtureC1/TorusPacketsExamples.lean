@@ -49,7 +49,9 @@ variable (oM : ManifoldOrientation 𝓘(ℝ, E3) (Tor_FXC1 torPeriodsC1_FXC1) 3)
 
 /-- **The circle family of the packet is non-empty**: the origin node is a centre. -/
 theorem torC1_packets_circle_nonempty_FXC1 : (torC1_packets_FXC1 oM).circle.centres.Nonempty :=
-  ⟨torPi_FXC1 torPeriodsC1_FXC1 (torNode_FXC1 1 0 0), ⟨(0, 0), ⟨by simp, by simp⟩, rfl⟩⟩
+  by
+    apply Set.Nonempty.image
+    exact ⟨(0, 0), ⟨by simp, by simp⟩⟩
 
 /-- The slim, edge and zero centre sets of the packet are empty. -/
 theorem torC1_packets_others_empty_FXC1 :

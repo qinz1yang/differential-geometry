@@ -207,14 +207,15 @@ theorem exists_finite_model_exact_splitting_oriented
                          (ψ s).val) := by
   have hne : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) :=
     ⟨by rw [finrank_euclideanSpace_fin]; omega⟩
-  obtain ⟨φ, hφ, N, mN, cN, hMN, G, q, j, oN, hprop, hconn, hRiem, hGH, hpt, hexh, hconv, hdist,
-      hcov, hor, hsecG, W, m, w, hWp, hWc, hzW, e, he, hcoord⟩ :=
+  obtain ⟨φ, hφ, N, mN, cN, hMN, G, q, j, oN, hprop, hconn, hRiem, hlimit⟩ :=
     exists_finite_cheeger_gromov_limit_oriented_with_nonneg_splitting n K hn (by omega) hr hv A
       hA g hmetric p o hvol hcurv hη hL hsec Φ hδ
+  obtain ⟨W, m, w, hWp, hWc, hzW, e, he, hcoord⟩ := hlimit.2.2.2.2.2.2.2.2
+  have hsecG := hlimit.2.2.2.2.2.2.2.1
   let := mN
   let := cN
   let := m
-  obtain ⟨hT, hZ, hRZ, hcZ, hsecZ, hΨ, hΨs, hΨe, hΨm⟩ :=
+  have hsplit :=
     exactSplitting_of_finite_limit K hK G hRiem e
   let _ : RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x) :=
     ⟨G.toRiemannianMetric⟩
@@ -232,8 +233,12 @@ theorem exists_finite_model_exact_splitting_oriented
         (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)) - Module.finrank ℝ F) → ℝ)) bF σ
       (smoothOrientationOfManifoldOrientation 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
         (manifoldOrientationCast (finrank_euclideanSpace_fin).symm oN))
-  exact ⟨φ, hφ, N, mN, cN, hMN, G, q, j, oN, hprop, hRiem, hconn, hGH, hpt, hexh, hconv, hdist,
-    hcov, hor, hsecG, W, m, w, hWp, hWc, hzW, e, he, hcoord, hT, hZ, hRZ, hcZ, hsecZ hsecG, hΨ,
-    hΨs, hΨe, hΨm, hcar⟩
+  exact ⟨φ, hφ, N, mN, cN, hMN, G, q, j, oN, hprop, hRiem, hconn,
+    hlimit.1, hlimit.2.1, hlimit.2.2.1, hlimit.2.2.2.1, hlimit.2.2.2.2.1,
+    hlimit.2.2.2.2.2.1, hlimit.2.2.2.2.2.2.1, hsecG,
+    W, m, w, hWp, hWc, hzW, e, he, hcoord,
+    hsplit.1, hsplit.2.1, hsplit.2.2.1, hsplit.2.2.2.1, hsplit.2.2.2.2.1 hsecG,
+    hsplit.2.2.2.2.2.1, hsplit.2.2.2.2.2.2.1, hsplit.2.2.2.2.2.2.2.1,
+    hsplit.2.2.2.2.2.2.2.2, hcar⟩
 
 end DifferentialGeometry.Geometry.Collapse.FiniteCategory

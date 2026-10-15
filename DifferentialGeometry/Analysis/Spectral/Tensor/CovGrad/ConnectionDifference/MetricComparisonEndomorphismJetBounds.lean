@@ -180,6 +180,14 @@ private lemma riemannianFiberNormSq_iteratedCovGrad_operatorFieldApplicationLeib
         (4 : ℝ) ^ i * (Module.finrank ℝ E : ℝ) ^ k *
           riemannianFiberNormSq (I := I) (M := M) g b (c + (p + d)) x
             ((iteratedCovGrad (I := I) g b c (p + d) Φ).toSection x) := by
+  have hmul (i j : ℕ) (n v : ℝ) :
+      n * ((4 : ℝ) ^ i * n ^ j * v) = (4 : ℝ) ^ i * n ^ (j + 1) * v := by
+    rw [pow_succ]
+    ring
+  have hfour (i : ℕ) (n v : ℝ) :
+      (4 : ℝ) ^ (i + 1) * n * v = 4 * ((4 : ℝ) ^ i * n * v) := by
+    rw [pow_succ]
+    ring
   intro i
   induction i with
   | zero =>
@@ -199,16 +207,9 @@ private lemma riemannianFiberNormSq_iteratedCovGrad_operatorFieldApplicationLeib
           covGrad (I := I) (M := M) g (b + 0) (c + i)
             (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i 0) := rfl
       rw [h0]
-      have hcomm : riemannianFiberNormSq (I := I) (M := M) g (b + 0) ((c + (i + 1)) + p) x
-            ((iteratedCovGrad (I := I) g (b + 0) (c + (i + 1)) p
-              (covGrad (I := I) (M := M) g (b + 0) (c + i)
-                (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i 0))).toSection x) =
-          riemannianFiberNormSq (I := I) (M := M) g (b + 0) ((c + i) + (p + 1)) x
-            ((iteratedCovGrad (I := I) g (b + 0) (c + i) (p + 1)
-              (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i 0)).toSection x) :=
-        riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs (I := I) (M := M) g (b + 0) (c + i) p
-          (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i 0) x
-      rw [hcomm]
+      erw [riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs (I := I) (M := M)
+        g (b + 0) (c + i) p
+        (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i 0) x]
       have hih := ih 0 (p + 1) i (by omega)
       rw [riemannianFiberNormSq_iteratedCovGrad_exp_congr (I := I) (M := M) g b c Φ x
         (show (p + 1) + i = p + (i + 1) by omega)] at hih
@@ -225,52 +226,14 @@ private lemma riemannianFiberNormSq_iteratedCovGrad_operatorFieldApplicationLeib
                 (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i (j + 1))
             else 0) +
             slotExtend (I := I) (M := M) g (b + j) (c + i)
-              (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j) := by
-        rw [show operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ (i + 1) (j + 1) =
-            (if j + 1 < i + 1 then
-                covGrad (I := I) (M := M) g (b + (j + 1)) (c + i)
-                  (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i (j + 1))
-              else 0) +
-              castCcTensorSourceRank g (c + (i + 1)) (by omega : (b + j) + 1 = b + (j + 1))
-                (castCcTensorRank g ((b + j) + 1) (by omega : (c + i) + 1 = c + (i + 1))
-                  (slotExtend (I := I) (M := M) g (b + j) (c + i)
-                    (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j))) from rfl]
-        rw [show castCcTensorSourceRank g (c + (i + 1)) (by omega : (b + j) + 1 = b + (j + 1))
-              (castCcTensorRank g ((b + j) + 1) (by omega : (c + i) + 1 = c + (i + 1))
-                (slotExtend (I := I) (M := M) g (b + j) (c + i)
-                  (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j))) =
-            slotExtend (I := I) (M := M) g (b + j) (c + i)
-              (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j) from by
-          rw [castCcTensorRank, castCcTensorSourceRank]]
+              (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j) := rfl
       rw [hrec]
       by_cases hji : j < i
       · rw [ite_eq_left (by omega : j + 1 < i + 1)]
-        rw [iteratedCovGrad_add]
-        rw [show ((iteratedCovGrad (I := I) g (b + (j + 1)) (c + (i + 1)) p
-              (covGrad (I := I) (M := M) g (b + (j + 1)) (c + i)
-                (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i (j + 1))) +
-            iteratedCovGrad (I := I) g (b + (j + 1)) (c + (i + 1)) p
-              (slotExtend (I := I) (M := M) g (b + j) (c + i)
-                (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j))).toSection x) =
-            (iteratedCovGrad (I := I) g (b + (j + 1)) (c + (i + 1)) p
-              (covGrad (I := I) (M := M) g (b + (j + 1)) (c + i)
-                (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i (j + 1)))).toSection x +
-              (iteratedCovGrad (I := I) g (b + (j + 1)) (c + (i + 1)) p
-                (slotExtend (I := I) (M := M) g (b + j) (c + i)
-                  (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j))).toSection x from by
-          rw [SmoothCcTensor.toSection_add]; rfl]
+        rw [iteratedCovGrad_add, SmoothCcTensor.toSection_add]
         refine le_trans (riemannianFiberNormSq_add_le (I := I) (M := M) g (b + (j + 1))
           ((c + (i + 1)) + p) x _ _) ?_
         obtain ⟨e, he⟩ : ∃ e, (j + 1) + e = i := ⟨i - (j + 1), by omega⟩
-        have hcommA : riemannianFiberNormSq (I := I) (M := M) g (b + (j + 1)) ((c + (i + 1)) + p) x
-              ((iteratedCovGrad (I := I) g (b + (j + 1)) (c + (i + 1)) p
-                (covGrad (I := I) (M := M) g (b + (j + 1)) (c + i)
-                  (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i (j + 1)))).toSection x) =
-            riemannianFiberNormSq (I := I) (M := M) g (b + (j + 1)) ((c + i) + (p + 1)) x
-              ((iteratedCovGrad (I := I) g (b + (j + 1)) (c + i) (p + 1)
-                (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i (j + 1))).toSection x) :=
-          riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs (I := I) (M := M) g (b + (j + 1)) (c + i) p
-            (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i (j + 1)) x
         have bA : riemannianFiberNormSq (I := I) (M := M) g (b + (j + 1)) ((c + (i + 1)) + p) x
               ((iteratedCovGrad (I := I) g (b + (j + 1)) (c + (i + 1)) p
                 (covGrad (I := I) (M := M) g (b + (j + 1)) (c + i)
@@ -278,21 +241,13 @@ private lemma riemannianFiberNormSq_iteratedCovGrad_operatorFieldApplicationLeib
             (4 : ℝ) ^ i * (Module.finrank ℝ E : ℝ) ^ (j + 1) *
               riemannianFiberNormSq (I := I) (M := M) g b (c + (p + d)) x
                 ((iteratedCovGrad (I := I) g b c (p + d) Φ).toSection x) := by
-          rw [hcommA]
+          erw [riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs (I := I) (M := M)
+            g (b + (j + 1)) (c + i) p
+            (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i (j + 1)) x]
           have hihA := ih (j + 1) (p + 1) e he
           rw [riemannianFiberNormSq_iteratedCovGrad_exp_congr (I := I) (M := M) g b c Φ x
             (show (p + 1) + e = p + d by omega)] at hihA
           exact hihA
-        have hsl : riemannianFiberNormSq (I := I) (M := M) g (b + (j + 1)) ((c + (i + 1)) + p) x
-              ((iteratedCovGrad (I := I) g (b + (j + 1)) (c + (i + 1)) p
-                (slotExtend (I := I) (M := M) g (b + j) (c + i)
-                  (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j))).toSection x) ≤
-            (Module.finrank ℝ E : ℝ) *
-              riemannianFiberNormSq (I := I) (M := M) g (b + j) ((c + i) + p) x
-                ((iteratedCovGrad (I := I) g (b + j) (c + i) p
-                  (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j)).toSection x) :=
-          riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g (b + j) (c + i)
-            (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j) p x
         have bB : riemannianFiberNormSq (I := I) (M := M) g (b + (j + 1)) ((c + (i + 1)) + p) x
               ((iteratedCovGrad (I := I) g (b + (j + 1)) (c + (i + 1)) p
                 (slotExtend (I := I) (M := M) g (b + j) (c + i)
@@ -300,40 +255,21 @@ private lemma riemannianFiberNormSq_iteratedCovGrad_operatorFieldApplicationLeib
             (4 : ℝ) ^ i * (Module.finrank ℝ E : ℝ) ^ (j + 1) *
               riemannianFiberNormSq (I := I) (M := M) g b (c + (p + d)) x
                 ((iteratedCovGrad (I := I) g b c (p + d) Φ).toSection x) := by
-          refine le_trans hsl ?_
+          refine le_trans (riemannianFiberNormSq_iteratedCovGrad_slotExtend_le
+            (I := I) (M := M) g (b + j) (c + i)
+            (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j) p x) ?_
           refine le_trans (mul_le_mul_of_nonneg_left (ih j p d hjd) (by positivity))
             (le_of_eq ?_)
-          rw [pow_succ]; ring
-        rw [show (4 : ℝ) ^ (i + 1) * (Module.finrank ℝ E : ℝ) ^ (j + 1) *
-              riemannianFiberNormSq (I := I) (M := M) g b (c + (p + d)) x
-                ((iteratedCovGrad (I := I) g b c (p + d) Φ).toSection x) =
-            4 * ((4 : ℝ) ^ i * (Module.finrank ℝ E : ℝ) ^ (j + 1) *
-              riemannianFiberNormSq (I := I) (M := M) g b (c + (p + d)) x
-                ((iteratedCovGrad (I := I) g b c (p + d) Φ).toSection x)) from by
-          rw [pow_succ]; ring]
-        linarith [bA, bB]
+          exact hmul i j _ _
+        rw [hfour]
+        linarith only [bA, bB]
       · have hji' : ¬ (j + 1 < i + 1) := by omega
         rw [ite_eq_right hji', zero_add]
-        have hsl : riemannianFiberNormSq (I := I) (M := M) g (b + (j + 1)) ((c + (i + 1)) + p) x
-              ((iteratedCovGrad (I := I) g (b + (j + 1)) (c + (i + 1)) p
-                (slotExtend (I := I) (M := M) g (b + j) (c + i)
-                  (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j))).toSection x) ≤
-            (Module.finrank ℝ E : ℝ) *
-              riemannianFiberNormSq (I := I) (M := M) g (b + j) ((c + i) + p) x
-                ((iteratedCovGrad (I := I) g (b + j) (c + i) p
-                  (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j)).toSection x) :=
-          riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g (b + j) (c + i)
-            (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j) p x
-        refine le_trans hsl ?_
+        refine le_trans (riemannianFiberNormSq_iteratedCovGrad_slotExtend_le
+          (I := I) (M := M) g (b + j) (c + i)
+          (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j) p x) ?_
         refine le_trans (mul_le_mul_of_nonneg_left (ih j p d hjd) (by positivity)) ?_
-        rw [show (Module.finrank ℝ E : ℝ) *
-              ((4 : ℝ) ^ i * (Module.finrank ℝ E : ℝ) ^ j *
-                riemannianFiberNormSq (I := I) (M := M) g b (c + (p + d)) x
-                  ((iteratedCovGrad (I := I) g b c (p + d) Φ).toSection x)) =
-            (4 : ℝ) ^ i * (Module.finrank ℝ E : ℝ) ^ (j + 1) *
-              riemannianFiberNormSq (I := I) (M := M) g b (c + (p + d)) x
-                ((iteratedCovGrad (I := I) g b c (p + d) Φ).toSection x) from by
-          rw [pow_succ]; ring]
+        rw [hmul]
         refine mul_le_mul_of_nonneg_right ?_
           (riemannianFiberNormSq_nonneg (I := I) (M := M) g b (c + (p + d)) x _)
         exact mul_le_mul_of_nonneg_right

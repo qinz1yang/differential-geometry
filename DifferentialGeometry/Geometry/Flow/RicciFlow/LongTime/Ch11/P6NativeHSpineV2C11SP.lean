@@ -626,9 +626,10 @@ theorem a12EnhancedFull_of_SL1_v2_C11SP (P : OrientedThreeStage.{u}) (g : P.Metr
                   ((F.tower.history (idx (f i))).toHistory.activeStage (t (f i))) (t (f i)))
                 (Phi.map i (ray (times m)))))
     (hp : HP6bTwoLevelTime_C11G7B.{u} P g) :
-    A12EnhancedFullConclusion_C11F P g :=
-  a12EnhancedFull_of_hnreg_C11SP P g
-    (native_hnreg_of_hnzero_C11SP P g (native_hnzero_of_SL1_v2_C11SP P g hSL1 hBorn hneckRay)) hp
+    A12EnhancedFullConclusion_C11F P g := by
+  apply a12EnhancedFull_of_hnreg_C11SP P g _ hp
+  apply native_hnreg_of_hnzero_C11SP P g
+  exact native_hnzero_of_SL1_v2_C11SP P g hSL1 hBorn hneckRay
 
 /-- consumer：G5 的 hspine（`HSpineTwoLevelTime_C11G7B`）直接喂 v7 两合同装配。 -/
 example (P : OrientedThreeStage.{u}) (g : P.Metric)

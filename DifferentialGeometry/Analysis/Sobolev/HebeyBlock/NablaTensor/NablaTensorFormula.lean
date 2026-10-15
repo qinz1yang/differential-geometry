@@ -358,302 +358,88 @@ private lemma per_alpha_j_basis_integral_bound
           ∂(volume :
             Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))) := by
   classical
+  let L : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) ≃L[ℝ] E :=
+    (toEuclidean (E := E)).symm
+  let f : E → ℝ :=
+    tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
+      ∘ (extChartAt I α).symm
+  let ρ : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
+    fun y => (chartAtlasPOU I M α : M → ℝ) ((extChartAt I α).symm (L y))
+  let Bsq : (Fin j → Fin (Module.finrank ℝ E)) →
+      EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
+    fun basisIdx y => |(iteratedFDeriv ℝ j (f ∘ L) y)
+      (fun i => EuclideanSpace.basisFun
+        (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2
+  let Asq : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
+    fun y => ‖iteratedFDeriv ℝ j f (L y)‖ ^ 2
+  let μ : Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
+    volume.restrict (chartTargetEuclid (I := I) (M := M) α)
+  change (∑ basisIdx, ∫⁻ y, ENNReal.ofReal (ρ y * Bsq basisIdx y) ∂μ) ≤
+    ENNReal.ofReal CE * ∫⁻ y, ENNReal.ofReal (ρ y * Asq y) ∂μ
+  have hρ_nn : ∀ y, 0 ≤ ρ y := fun y => (chartAtlasPOU I M).nonneg α _
+  have hBsq_nn : ∀ basisIdx y, 0 ≤ Bsq basisIdx y := fun _ _ => sq_nonneg _
+  have hAsq_nn : ∀ y, 0 ≤ Asq y := fun _ => sq_nonneg _
   have h_pt : ∀ y ∈ chartTargetEuclid (I := I) (M := M) α,
-      ∑ basisIdx : Fin j → Fin (Module.finrank ℝ E),
-        ENNReal.ofReal
-          (((chartAtlasPOU I M α : M → ℝ)
-              ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-            |(iteratedFDeriv ℝ j
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T α
-                      Idx Jdx
-                    ∘ (extChartAt I α).symm
-                    ∘ (toEuclidean (E := E)).symm)
-                  y)
-                (fun i => EuclideanSpace.basisFun
-                  (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2) ≤
-        ENNReal.ofReal CE *
-          ENNReal.ofReal
-            (((chartAtlasPOU I M α : M → ℝ)
-                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-              ‖iteratedFDeriv ℝ j
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-                    ∘ (extChartAt I α).symm)
-                  ((toEuclidean (E := E)).symm y)‖ ^ 2) := by
+      ∑ basisIdx, ENNReal.ofReal (ρ y * Bsq basisIdx y) ≤
+        ENNReal.ofReal CE * ENNReal.ofReal (ρ y * Asq y) := by
     intro y hy
-    set ρ : ℝ := (chartAtlasPOU I M α : M → ℝ)
-        ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) with hρ_def
-    have hρ_nn : 0 ≤ ρ := (chartAtlasPOU I M).nonneg α _
-    set Asq : ℝ := ‖iteratedFDeriv ℝ j
-        (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-          ∘ (extChartAt I α).symm)
-        ((toEuclidean (E := E)).symm y)‖ ^ 2 with hAsq_def
-    have hAsq_nn : 0 ≤ Asq := sq_nonneg _
-    have h_per_term_nn : ∀ basisIdx : Fin j → Fin (Module.finrank ℝ E),
-        0 ≤ ρ *
-          |(iteratedFDeriv ℝ j
-                (tensorChartComponentRaw (I := I) (M := M) g r s T α
-                    Idx Jdx
-                  ∘ (extChartAt I α).symm
-                  ∘ (toEuclidean (E := E)).symm) y)
-              (fun i => EuclideanSpace.basisFun
-                (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2 :=
-      fun _ => mul_nonneg hρ_nn (sq_nonneg _)
-    have h_sum_ofReal :
-        ∑ basisIdx : Fin j → Fin (Module.finrank ℝ E),
-          ENNReal.ofReal
-            (ρ *
-              |(iteratedFDeriv ℝ j
-                    (tensorChartComponentRaw (I := I) (M := M) g r s T α
-                        Idx Jdx
-                      ∘ (extChartAt I α).symm
-                      ∘ (toEuclidean (E := E)).symm)
-                    y)
-                  (fun i => EuclideanSpace.basisFun
-                    (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2) =
-        ENNReal.ofReal
-          (∑ basisIdx : Fin j → Fin (Module.finrank ℝ E),
-            ρ *
-              |(iteratedFDeriv ℝ j
-                    (tensorChartComponentRaw (I := I) (M := M) g r s T α
-                        Idx Jdx
-                      ∘ (extChartAt I α).symm
-                      ∘ (toEuclidean (E := E)).symm)
-                    y)
-                  (fun i => EuclideanSpace.basisFun
-                    (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2) :=
-      (ENNReal.ofReal_sum_of_nonneg (fun b _ => h_per_term_nn b)).symm
-    have h_factor_rho :
-        ∑ basisIdx : Fin j → Fin (Module.finrank ℝ E),
-          ρ *
-            |(iteratedFDeriv ℝ j
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T α
-                      Idx Jdx
-                    ∘ (extChartAt I α).symm
-                    ∘ (toEuclidean (E := E)).symm)
-                  y)
-                (fun i => EuclideanSpace.basisFun
-                  (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2 =
-        ρ * ∑ basisIdx : Fin j → Fin (Module.finrank ℝ E),
-              |(iteratedFDeriv ℝ j
-                    (tensorChartComponentRaw (I := I) (M := M) g r s T α
-                        Idx Jdx
-                      ∘ (extChartAt I α).symm
-                      ∘ (toEuclidean (E := E)).symm)
-                    y)
-                  (fun i => EuclideanSpace.basisFun
-                    (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2 :=
-      (Finset.mul_sum _ _ _).symm
-    have h_basis_bound := basis_sum_sq_le_opNorm_sq_E
-      (I := I) (M := M) g r s T α Idx Jdx j hy
-    have h_inner_le : ∑ basisIdx : Fin j → Fin (Module.finrank ℝ E),
-        |(iteratedFDeriv ℝ j
-              (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-                ∘ (extChartAt I α).symm
-                ∘ (toEuclidean (E := E)).symm) y)
-            (fun i => EuclideanSpace.basisFun
-              (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2 ≤
-        CE * Asq := by
-      calc ∑ basisIdx : Fin j → Fin (Module.finrank ℝ E),
-            |(iteratedFDeriv ℝ j
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-                    ∘ (extChartAt I α).symm
-                    ∘ (toEuclidean (E := E)).symm) y)
-                (fun i => EuclideanSpace.basisFun
-                  (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2
-          ≤ ((Module.finrank ℝ E : ℝ) ^ j) *
-              (‖((toEuclidean (E := E)).symm :
-                  EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) →L[ℝ] E)‖ ^
-                  (2 * j)) * Asq := h_basis_bound
-        _ ≤ CE * Asq :=
-            mul_le_mul_of_nonneg_right hCE hAsq_nn
-    have h_rho_le : ρ * ∑ basisIdx : Fin j → Fin (Module.finrank ℝ E),
-          |(iteratedFDeriv ℝ j
-                (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-                  ∘ (extChartAt I α).symm
-                  ∘ (toEuclidean (E := E)).symm) y)
-              (fun i => EuclideanSpace.basisFun
-                (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2 ≤
-        ρ * (CE * Asq) :=
-      mul_le_mul_of_nonneg_left h_inner_le hρ_nn
-    have h_rearr : ρ * (CE * Asq) = CE * (ρ * Asq) := by ring
-    have hρAsq_nn : 0 ≤ ρ * Asq := mul_nonneg hρ_nn hAsq_nn
-    rw [h_sum_ofReal, h_factor_rho]
-    have h_ofReal_le : ENNReal.ofReal (ρ * (CE * Asq)) =
-        ENNReal.ofReal CE * ENNReal.ofReal (ρ * Asq) := by
-      rw [h_rearr, ENNReal.ofReal_mul hCE_nn]
-    calc ENNReal.ofReal (ρ * _)
-        ≤ ENNReal.ofReal (ρ * (CE * Asq)) := ENNReal.ofReal_le_ofReal h_rho_le
-      _ = ENNReal.ofReal CE * ENNReal.ofReal (ρ * Asq) := h_ofReal_le
+    have h_basis_bound : ∑ basisIdx, Bsq basisIdx y ≤
+        ((Module.finrank ℝ E : ℝ) ^ j) *
+          (‖(L : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) →L[ℝ] E)‖ ^
+            (2 * j)) * Asq y :=
+      basis_sum_sq_le_opNorm_sq_E (I := I) (M := M) g r s T α Idx Jdx j hy
+    have h_inner_le : ∑ basisIdx, Bsq basisIdx y ≤ CE * Asq y :=
+      h_basis_bound.trans (mul_le_mul_of_nonneg_right hCE (hAsq_nn y))
+    rw [← ENNReal.ofReal_sum_of_nonneg
+      (fun basisIdx _ => mul_nonneg (hρ_nn y) (hBsq_nn basisIdx y)),
+      ← Finset.mul_sum]
+    calc ENNReal.ofReal (ρ y * ∑ basisIdx, Bsq basisIdx y)
+        ≤ ENNReal.ofReal (ρ y * (CE * Asq y)) :=
+          ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left h_inner_le (hρ_nn y))
+      _ = ENNReal.ofReal CE * ENNReal.ofReal (ρ y * Asq y) := by
+          rw [mul_left_comm (ρ y) CE (Asq y), ENNReal.ofReal_mul hCE_nn]
+  have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
+    chartTargetEuclid_isOpen (I := I) (M := M) α
   have h_meas_set : MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
-    (chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet
-  have h_basis_aem : ∀ basisIdx : Fin j → Fin (Module.finrank ℝ E),
-      AEMeasurable
-        (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-          ENNReal.ofReal
-            (((chartAtlasPOU I M α : M → ℝ)
-                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-              |(iteratedFDeriv ℝ j
-                    (tensorChartComponentRaw (I := I) (M := M) g r s T α
-                        Idx Jdx
-                      ∘ (extChartAt I α).symm
-                      ∘ (toEuclidean (E := E)).symm)
-                    y)
-                  (fun i => EuclideanSpace.basisFun
-                    (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2))
-        ((volume :
-          Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).restrict
-            (chartTargetEuclid (I := I) (M := M) α)) := by
+    h_open.measurableSet
+  have h_pou : ContinuousOn ρ (chartTargetEuclid (I := I) (M := M) α) :=
+    nabla_tensor_pouPull_contOn (I := I) (M := M) α
+  have h_cdOn : ContDiffOn ℝ ∞ (f ∘ L)
+      (chartTargetEuclid (I := I) (M := M) α) :=
+    nabla_tensor_raw_pull_contDiffOn (I := I) (M := M) g r s T α Idx Jdx
+  have h_iter_contOn : ContinuousOn (iteratedFDeriv ℝ j (f ∘ L))
+      (chartTargetEuclid (I := I) (M := M) α) := by
+    intro y hy
+    have h_cd : ContDiffAt ℝ ∞ (f ∘ L) y :=
+      h_cdOn.contDiffAt (h_open.mem_nhds hy)
+    exact (h_cd.continuousAt_iteratedFDeriv (k := j)
+      (by exact_mod_cast le_top)).continuousWithinAt
+  have h_basis_aem : ∀ basisIdx,
+      AEMeasurable (fun y => ENNReal.ofReal (ρ y * Bsq basisIdx y)) μ := by
     intro basisIdx
-    have h_pou := nabla_tensor_pouPull_contOn (I := I) (M := M) α
-    have h_cdOn := nabla_tensor_raw_pull_contDiffOn
-      (I := I) (M := M) g r s T α Idx Jdx
-    have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-      chartTargetEuclid_isOpen (I := I) (M := M) α
-    have h_iter_contOn : ContinuousOn
-        (iteratedFDeriv ℝ j
-          (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-            ∘ (extChartAt I α).symm
-            ∘ (toEuclidean (E := E)).symm))
-        (chartTargetEuclid (I := I) (M := M) α) := by
-      intro y hy
-      have h_cd : ContDiffAt ℝ ∞
-          (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-            ∘ (extChartAt I α).symm
-            ∘ (toEuclidean (E := E)).symm) y :=
-        h_cdOn.contDiffAt (h_open.mem_nhds hy)
-      exact (h_cd.continuousAt_iteratedFDeriv (k := j)
-        (by exact_mod_cast le_top)).continuousWithinAt
     have h_apply : Continuous
         (fun A : ContinuousMultilinearMap ℝ
             (fun _ : Fin j => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) ℝ =>
           A (fun i => EuclideanSpace.basisFun
             (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))) :=
       continuous_eval_const _
-    have h_eval_contOn := h_apply.comp_continuousOn h_iter_contOn
-    have h_full_cont : ContinuousOn
-        (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-          ((chartAtlasPOU I M α : M → ℝ)
-              ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-            |(iteratedFDeriv ℝ j
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T α
-                      Idx Jdx
-                    ∘ (extChartAt I α).symm
-                    ∘ (toEuclidean (E := E)).symm)
-                  y)
-                (fun i => EuclideanSpace.basisFun
-                  (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2)
+    have h_full_cont : ContinuousOn (fun y => ρ y * Bsq basisIdx y)
         (chartTargetEuclid (I := I) (M := M) α) :=
-      h_pou.mul (h_eval_contOn.abs.pow 2)
-    have h_aesm : AEStronglyMeasurable
-        (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-          ((chartAtlasPOU I M α : M → ℝ)
-              ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-            |(iteratedFDeriv ℝ j
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T α
-                      Idx Jdx
-                    ∘ (extChartAt I α).symm
-                    ∘ (toEuclidean (E := E)).symm)
-                  y)
-                (fun i => EuclideanSpace.basisFun
-                  (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2)
-        ((volume :
-          Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).restrict
-            (chartTargetEuclid (I := I) (M := M) α)) :=
-      h_full_cont.aestronglyMeasurable h_meas_set
-    exact ENNReal.measurable_ofReal.comp_aemeasurable h_aesm.aemeasurable
-  have h_swap_sum :
-      (∑ basisIdx : Fin j → Fin (Module.finrank ℝ E),
-        ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-          ENNReal.ofReal
-            (((chartAtlasPOU I M α : M → ℝ)
-                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-              |(iteratedFDeriv ℝ j
-                    (tensorChartComponentRaw (I := I) (M := M) g r s T α
-                        Idx Jdx
-                      ∘ (extChartAt I α).symm
-                      ∘ (toEuclidean (E := E)).symm)
-                    y)
-                  (fun i => EuclideanSpace.basisFun
-                    (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2)
-          ∂(volume :
-            Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))) =
-      ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-        ∑ basisIdx : Fin j → Fin (Module.finrank ℝ E),
-          ENNReal.ofReal
-            (((chartAtlasPOU I M α : M → ℝ)
-                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-              |(iteratedFDeriv ℝ j
-                    (tensorChartComponentRaw (I := I) (M := M) g r s T α
-                        Idx Jdx
-                      ∘ (extChartAt I α).symm
-                      ∘ (toEuclidean (E := E)).symm)
-                    y)
-                (fun i => EuclideanSpace.basisFun
-                  (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2)
-          ∂(volume :
-            Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))) := by
+      h_pou.mul ((h_apply.comp_continuousOn h_iter_contOn).abs.pow 2)
+    exact ENNReal.measurable_ofReal.comp_aemeasurable
+      (h_full_cont.aestronglyMeasurable h_meas_set).aemeasurable
+  have h_swap_sum : (∑ basisIdx, ∫⁻ y, ENNReal.ofReal (ρ y * Bsq basisIdx y) ∂μ) =
+      ∫⁻ y, ∑ basisIdx, ENNReal.ofReal (ρ y * Bsq basisIdx y) ∂μ := by
     rw [MeasureTheory.lintegral_finsetSum' _ (fun basisIdx _ => h_basis_aem basisIdx)]
-  have h_pt_le :
-      (∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-        ∑ basisIdx : Fin j → Fin (Module.finrank ℝ E),
-          ENNReal.ofReal
-            (((chartAtlasPOU I M α : M → ℝ)
-                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-              |(iteratedFDeriv ℝ j
-                    (tensorChartComponentRaw (I := I) (M := M) g r s T α
-                        Idx Jdx
-                      ∘ (extChartAt I α).symm
-                      ∘ (toEuclidean (E := E)).symm)
-                    y)
-                (fun i => EuclideanSpace.basisFun
-                  (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2)
-          ∂(volume :
-            Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))) ≤
-      ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-        ENNReal.ofReal CE *
-          ENNReal.ofReal
-            (((chartAtlasPOU I M α : M → ℝ)
-                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-              ‖iteratedFDeriv ℝ j
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-                    ∘ (extChartAt I α).symm)
-                  ((toEuclidean (E := E)).symm y)‖ ^ 2)
-        ∂(volume :
-          Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))) := by
+  have h_pt_le : (∫⁻ y, ∑ basisIdx, ENNReal.ofReal (ρ y * Bsq basisIdx y) ∂μ) ≤
+      ∫⁻ y, ENNReal.ofReal CE * ENNReal.ofReal (ρ y * Asq y) ∂μ := by
     refine MeasureTheory.setLIntegral_mono_ae' h_meas_set ?_
-    refine ae_of_all _ ?_
-    intro y
-    by_cases hy : y ∈ chartTargetEuclid (I := I) (M := M) α
-    · exact fun _ => h_pt y hy
-    · intro hy'; exact absurd hy' hy
+    exact ae_of_all _ (fun y hy => h_pt y hy)
   have h_pull_const :
-      (∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-        ENNReal.ofReal CE *
-          ENNReal.ofReal
-            (((chartAtlasPOU I M α : M → ℝ)
-                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-              ‖iteratedFDeriv ℝ j
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-                    ∘ (extChartAt I α).symm)
-                  ((toEuclidean (E := E)).symm y)‖ ^ 2)
-        ∂(volume :
-          Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))) =
-      ENNReal.ofReal CE *
-        ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-          ENNReal.ofReal
-            (((chartAtlasPOU I M α : M → ℝ)
-                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-              ‖iteratedFDeriv ℝ j
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-                    ∘ (extChartAt I α).symm)
-                  ((toEuclidean (E := E)).symm y)‖ ^ 2)
-          ∂(volume :
-            Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))) :=
+      (∫⁻ y, ENNReal.ofReal CE * ENNReal.ofReal (ρ y * Asq y) ∂μ) =
+        ENNReal.ofReal CE * ∫⁻ y, ENNReal.ofReal (ρ y * Asq y) ∂μ :=
     MeasureTheory.lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
-  calc _
-      = _ := h_swap_sum
-    _ ≤ _ := h_pt_le
-    _ = _ := h_pull_const
+  exact h_swap_sum.trans_le (h_pt_le.trans_eq h_pull_const)
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in

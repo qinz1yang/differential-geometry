@@ -106,8 +106,8 @@ theorem RetainedCoreHistory.exists_parabolic_terminal_ball_flow
                 (4 * Real.sqrt 3 * (Q + Phi (4*Q) + Phi 0) / Q) / Real.sqrt (θ/4)^m := by
   have hQ : 0 < Q := hq.trans_le hqQ
   have htime' : 6*C*(H.time i.succ-(H.time i.succ-θ/Q))*Q ≤ 1 := by
-    have heq : 6*C*(H.time i.succ-(H.time i.succ-θ/Q))*Q = 6*C*θ := by field_simp; ring
-    rwa [heq]
+    rw [sub_sub_cancel, mul_assoc, div_mul_cancel₀ θ hQ.ne']
+    exact htime
   obtain ⟨hcpt,p,hp,hrange,G,hslabs,hlast,hterminal,hsol,hRm,hball⟩ :=
     H.exists_terminal_ball_flow first i hle x hr hcompact hq hqQ hPhi hbound hpinch hscalar
       hc hcap htime'
@@ -127,11 +127,13 @@ theorem RetainedCoreHistory.exists_parabolic_terminal_ball_flow
     dsimp only [B]
     positivity
   have hradius : 0 < Real.sqrt Q * (r/2) := mul_pos (Real.sqrt_pos.mpr hQ) (half_pos hr)
-  have heq : (Real.sqrt Q * (r/2))/Real.sqrt Q = r/2 := by field_simp
+  have heq : (Real.sqrt Q * (r/2))/Real.sqrt Q = r/2 := by
+    rw [mul_comm (Real.sqrt Q), mul_div_assoc,
+      div_self (Real.sqrt_pos.mpr hQ).ne', mul_one]
   have hcpt' : IsCompact (riemannianClosedBallOf (T.base.metric (H.time i.succ)) p
       ((Real.sqrt Q * (r/2))/Real.sqrt Q)) := by
     rw [heq]
-    exact hball (r/2) (by linarith)
+    exact hball (r/2) (half_lt_self hr)
   have hcurv : ∀ t ∈ Icc c (H.time i.succ),
       ∀ z ∈ riemannianClosedBallOf (T.base.metric (H.time i.succ)) p
         ((Real.sqrt Q*(r/2))/Real.sqrt Q),
@@ -163,12 +165,16 @@ theorem RetainedCoreHistory.exists_parabolic_terminal_ball_flow
       have hhi := div_le_div_of_nonneg_right hs.2 hQ.le
       simp only [neg_div,zero_div] at hlo hhi
       dsimp only [c]
-      constructor <;> linarith
+      constructor
+      · simpa only [sub_eq_add_neg] using add_le_add (le_refl (H.time i.succ)) hlo
+      · simpa only [add_zero] using add_le_add (le_refl (H.time i.succ)) hhi
     calc
       Q⁻¹^(0+2) * CheegerGromovCompactness.curvDerivNormSq 0
         (G (H.time i.succ+s/Q)) z ≤ Q⁻¹^(0+2)*B^2 :=
-          mul_le_mul_of_nonneg_left (hRm _ ht z) (by positivity)
-      _ = (B/Q)^2 := by simp only [Nat.zero_add,div_pow,inv_pow]; ring
+          mul_le_mul_of_nonneg_left (hRm _ ht z) (pow_nonneg (inv_nonneg.mpr hQ.le) _)
+      _ = (B/Q)^2 := by
+        rw [Nat.zero_add, div_pow, inv_pow, div_eq_mul_inv]
+        exact mul_comm _ _
   · have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
     simpa only [hdim,Nat.cast_ofNat,show (3 : ℝ)^2=9 by norm_num] using hh.2.2.2
 

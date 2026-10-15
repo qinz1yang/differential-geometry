@@ -100,6 +100,23 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space 
   with_unfolding_all
     rfl
 
+private theorem bilin_apply_sum_smul
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {n : ℕ}
+    (B : V →L[ℝ] V →L[ℝ] ℝ) (e : Fin n → V) (a b : Fin n → ℝ) :
+    B (∑ i : Fin n, a i • e i) (∑ j : Fin n, b j • e j) =
+      ∑ p : Fin n × Fin n, (a p.1 * b p.2) * B (e p.1) (e p.2) := by
+  classical
+  have hBsum : B (∑ i : Fin n, a i • e i) =
+      ∑ i : Fin n, a i • B (e i) := by
+    rw [map_sum]
+    refine Finset.sum_congr rfl (fun i _ => ?_)
+    rw [map_smul]
+  rw [hBsum, sum_apply, Fintype.sum_prod_type]
+  refine Finset.sum_congr rfl (fun i _ => ?_)
+  rw [smul_apply, map_sum, Finset.smul_sum]
+  refine Finset.sum_congr rfl (fun j _ => ?_)
+  rw [map_smul, smul_smul, smul_eq_mul]
+
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
@@ -127,36 +144,13 @@ theorem ccTensorBilin_abs_le_fibreNorm_mul_sqrt
   have hexpV : v = ∑ i : Fin n, g₀.inner x (e i) v • e i := hexpand v
   have hexpW : w = ∑ j : Fin n, g₀.inner x (e j) w • e j := hexpand w
   have hvalue : B v w = ∑ p : Fin n × Fin n, coef p * comp p := by
-    have hBv : B v = ∑ i : Fin n, g₀.inner x (e i) v • B (e i) := by
-      conv_lhs => rw [hexpV]
-      rw [map_sum]
-      refine Finset.sum_congr rfl (fun i _ => ?_)
-      rw [map_smul]
-    have hBvw : B v w =
-        ∑ i : Fin n, g₀.inner x (e i) v • (B (e i) w) := by
-      rw [hBv, sum_apply]
-      refine Finset.sum_congr rfl (fun i _ => ?_)
-      rw [smul_apply]
-    have hBeiw : ∀ i : Fin n, B (e i) w =
-        ∑ j : Fin n, g₀.inner x (e j) w • B (e i) (e j) := by
-      intro i
-      conv_lhs => rw [hexpW]
-      rw [map_sum]
-      refine Finset.sum_congr rfl (fun j _ => ?_)
-      rw [map_smul]
-    rw [hBvw]
-    have hdouble : (∑ i : Fin n, g₀.inner x (e i) v • (B (e i) w)) =
-        ∑ i : Fin n, ∑ j : Fin n,
-          (g₀.inner x (e i) v * g₀.inner x (e j) w) • B (e i) (e j) := by
-      refine Finset.sum_congr rfl (fun i _ => ?_)
-      rw [hBeiw i, Finset.smul_sum]
-      refine Finset.sum_congr rfl (fun j _ => ?_)
-      rw [smul_smul]
-    rw [hdouble, ← Fintype.sum_prod_type'
-      (f := fun (i j : Fin n) =>
-        (g₀.inner x (e i) v * g₀.inner x (e j) w) • B (e i) (e j))]
-    refine Finset.sum_congr rfl (fun p _ => ?_)
-    rw [hcoef_def, hcomp_def, smul_eq_mul]
+    calc B v w =
+        B (∑ i : Fin n, g₀.inner x (e i) v • e i)
+          (∑ j : Fin n, g₀.inner x (e j) w • e j) :=
+        congrArg₂ (fun v' w' => B v' w') hexpV hexpW
+      _ = ∑ p : Fin n × Fin n, coef p * comp p :=
+        bilin_apply_sum_smul B e
+          (fun i => g₀.inner x (e i) v) (fun j => g₀.inner x (e j) w)
   have hCS : (∑ p : Fin n × Fin n, coef p * comp p) ^ 2 ≤
       (∑ p : Fin n × Fin n, coef p ^ 2) * ∑ p : Fin n × Fin n, comp p ^ 2 :=
     Finset.sum_mul_sq_le_sq_mul_sq Finset.univ coef comp
@@ -232,8 +226,6 @@ theorem ccTensorBilin_abs_le_fibreNorm_mul_sqrt
   have hnorm_nn : 0 ≤ ‖(T.toSection x : Tensor0SBundle.TensorRSSpace 0 2 I x)‖ := norm_nonneg _
   have hvv_nn : 0 ≤ g₀.inner x v v :=
     DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g₀ x v
-  have hww_nn : 0 ≤ g₀.inner x w w :=
-    DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g₀ x w
   have habs_sq : |B v w| ^ 2 ≤
       ‖(T.toSection x : Tensor0SBundle.TensorRSSpace 0 2 I x)‖ ^ 2 *
         (g₀.inner x v v * g₀.inner x w w) := by
@@ -245,9 +237,6 @@ theorem ccTensorBilin_abs_le_fibreNorm_mul_sqrt
             rw [hcoefsq, hcompsq]
       _ = ‖(T.toSection x : Tensor0SBundle.TensorRSSpace 0 2 I x)‖ ^ 2 *
             (g₀.inner x v v * g₀.inner x w w) := by ring
-  have hrhs_nn : 0 ≤ ‖(T.toSection x : Tensor0SBundle.TensorRSSpace 0 2 I x)‖ *
-      Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) :=
-    mul_nonneg (mul_nonneg hnorm_nn (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _)
   rw [← Real.sqrt_sq (abs_nonneg (B v w))]
   rw [show ‖(T.toSection x : Tensor0SBundle.TensorRSSpace 0 2 I x)‖ *
         Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) =

@@ -67,14 +67,19 @@ theorem exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_on_compact
   obtain ⟨n, hn⟩ := exists_nat_gt c
   have hsub : Icc (1 - c) (1 - a) ⊆ Icc (-(n : ℝ)) 0 := by
     intro s hs
-    constructor <;> linarith [hs.1, hs.2]
+    constructor
+    · exact (calc
+        -(n : ℝ) ≤ -c := neg_le_neg hn.le
+        _ = 0 - c := (zero_sub c).symm
+        _ ≤ 1 - c := sub_le_sub_right zero_le_one c).trans hs.1
+    · exact hs.2.trans (sub_nonpos.mpr ha)
   let coW : FlowMetricConvergenceData Phi R bf hsrc htgt (1 - c) (1 - a) :=
     FlowMetricConvergenceData.restrict Phi
       (HalfLineMetricConvergenceData.atWindow Phi co n) hsub
   have hcarrier : Icc (1 - c) (1 - a) ⊆ (Y).D.carrier := by
     intro s hs
     change s ≤ 0
-    linarith [hs.2]
+    exact hs.2.trans (sub_nonpos.mpr ha)
   have hG := FlowMetricConvergenceData.metric_cont (Φ := Phi) hcarrier coW
   obtain ⟨B, hB, hdist⟩ :=
     FlowMetricConvergenceData.exists_eventually_local_edist_map_map_le_on_compact
@@ -83,11 +88,13 @@ theorem exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_on_compact
     exists_eventually_poleEndpoint_redLength_le_on_compact_time_interval
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ
       (c := c) hapos hbase
-  refine ⟨(Real.sqrt 3 / Real.sqrt a * Real.sqrt V) * B, by positivity, ?_⟩
+  refine ⟨(Real.sqrt 3 / Real.sqrt a * Real.sqrt V) * B,
+    mul_nonneg (mul_nonneg (div_nonneg (Real.sqrt_nonneg 3) (Real.sqrt_nonneg a))
+      (Real.sqrt_nonneg V)) hB, ?_⟩
   filter_upwards [hdist, hcost] with k hdistk hcostk
   intro x hx y hy t ht hxy
-  have htime : 1 - t ∈ Icc (1 - c) (1 - a) := by
-    constructor <;> linarith [ht.1, ht.2]
+  have htime : 1 - t ∈ Icc (1 - c) (1 - a) :=
+    ⟨sub_le_sub_left ht.2 1, sub_le_sub_left ht.1 1⟩
   have hmapY : riemannianEDistOf
       (((Y).term (phi (co.φ k))).S.base.metric (1 - t))
       (Phi.map (co.φ k) x) (Phi.map (co.φ k) y) ≤
@@ -98,12 +105,12 @@ theorem exists_eventually_abs_poleEndpoint_redLength_sub_le_distance_on_compact
     have heq := poleEndpointRescaledFlowSeq_metric_eq_shift
       F hcar hreg b hbmem tau q hsigma (phi (co.φ k)) (1 - t)
     have htimeEq : 1 - t - 1 = -t := by ring
-    simpa only [htimeEq] using heq
+    exact heq.trans
+      (congrArg (((U).term (phi (co.φ k))).S.base.metric) htimeEq)
   have hmap : riemannianEDistOf (((U).term (phi (co.φ k))).S.base.metric (-t))
       (Phi.map (co.φ k) x) (Phi.map (co.φ k) y) ≤
         ENNReal.ofReal B * riemannianEDistOf R x y := by
-    rw [hshift] at hmapY
-    exact hmapY
+    exact hshift ▸ hmapY
   have hfinite : riemannianEDistOf R x y ≠ ⊤ :=
     ne_top_of_le_ne_top ENNReal.ofReal_ne_top hxy.le
   have hreal := ENNReal.toReal_mono

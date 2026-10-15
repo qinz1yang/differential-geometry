@@ -217,7 +217,7 @@ theorem localPullMetric_congr_fun {E E' H H' M M' : Type*} [NormedAddCommGroup E
     [ChartedSpace H' M'] [IsManifold J ∞ M'] (g : SmoothRiemannianMetric J M') {f f' : M → M'}
     (hf : IsLocalDiffeomorph I J ∞ f) (hf' : IsLocalDiffeomorph I J ∞ f') (h : f = f') :
     localPullMetric g f hf = localPullMetric g f' hf' := by
-  subst h
+  cases h
   rfl
 
 def unfilledCoreInteriorGeometryOfCharts : W.InteriorGeometry ⊤ := by

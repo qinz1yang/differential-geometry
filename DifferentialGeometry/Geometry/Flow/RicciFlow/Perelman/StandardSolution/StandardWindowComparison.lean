@@ -42,6 +42,30 @@ private theorem mfderiv_subtypeVal_symm_apply {D : ℝ} (hne : Nonempty (standar
   rw [hloc.mfderiv_eq, mfderiv_id] at h1
   exact h1.symm
 
+private theorem window_metricComparison_sum_bound (order : ℕ) (f : ℕ → ℝ) (e : ℝ)
+    (h : ∀ k ≤ order, f k < e) :
+    ∑ k ∈ Finset.range (order + 1), f k ≤ ((order : ℝ) + 1) * e := by
+  calc ∑ k ∈ Finset.range (order + 1), f k
+      ≤ ∑ _k ∈ Finset.range (order + 1), e :=
+        Finset.sum_le_sum fun k hk =>
+          (h k (Nat.lt_succ_iff.mp (Finset.mem_range.mp hk))).le
+    _ = ((order : ℝ) + 1) * e := by
+        rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+        push_cast
+        ring
+
+private theorem window_metricComparison_scalar_bound (Dr η : ℝ) (order : ℕ)
+    (hDr : 0 ≤ Dr) (hη : 0 < η) :
+    Dr * (((order : ℝ) + 1) * (η / ((Dr + 1) * ((order : ℝ) + 1)))) ≤ η := by
+  calc Dr * (((order : ℝ) + 1) * (η / ((Dr + 1) * ((order : ℝ) + 1))))
+      = η * (Dr / (Dr + 1)) := by
+        field_simp
+    _ ≤ η * 1 := by
+        apply mul_le_mul_of_nonneg_left _ hη.le
+        rw [div_le_one (by linarith)]
+        linarith
+    _ = η := mul_one η
+
 theorem StandardSolution.exists_window_metricComparisonOn {Θ : ℝ} (hΘ0 : 0 ≤ Θ) (hΘ : Θ < 1)
     (order : ℕ) {η : ℝ} (hη : 0 < η) (hη1 : η < 1) :
     ∃ e : ℝ, 0 < e ∧ ∀ (D : ℝ) (hne : Nonempty (standardCapWindow D)) (Q : StandardSolution)
@@ -95,17 +119,11 @@ theorem StandardSolution.exists_window_metricComparisonOn {Θ : ℝ} (hΘ0 : 0 �
     have hsum : ∑ k ∈ Finset.range (order + 1),
         metricDerivNorm k g ((Q.val.metric T).restrictOpen W)
           (StandardCap.metric.restrictOpen W) xw ≤
-        ((order : ℝ) + 1) * (η / ((Dr + 1) * ((order : ℝ) + 1))) := by
-      calc ∑ k ∈ Finset.range (order + 1),
-            metricDerivNorm k g ((Q.val.metric T).restrictOpen W)
-              (StandardCap.metric.restrictOpen W) xw
-          ≤ ∑ _k ∈ Finset.range (order + 1), η / ((Dr + 1) * ((order : ℝ) + 1)) :=
-            Finset.sum_le_sum fun k hk =>
-              (hclose k (Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)) xw).le
-        _ = ((order : ℝ) + 1) * (η / ((Dr + 1) * ((order : ℝ) + 1))) := by
-            rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
-            push_cast
-            ring
+        ((order : ℝ) + 1) * (η / ((Dr + 1) * ((order : ℝ) + 1))) :=
+      window_metricComparison_sum_bound order
+        (fun k => metricDerivNorm k g ((Q.val.metric T).restrictOpen W)
+          (StandardCap.metric.restrictOpen W) xw)
+        (η / ((Dr + 1) * ((order : ℝ) + 1))) (fun k hk => hclose k hk xw)
     rw [hloc]
     calc metricDerivNorm a g ((Q.val.metric T).restrictOpen W)
           ((Q.val.metric T).restrictOpen W) xw
@@ -115,13 +133,7 @@ theorem StandardSolution.exists_window_metricComparisonOn {Θ : ℝ} (hΘ0 : 0 �
           href W Q T hT g ((Q.val.metric T).restrictOpen W) a ha xw
       _ ≤ Dr * (((order : ℝ) + 1) * (η / ((Dr + 1) * ((order : ℝ) + 1)))) :=
           mul_le_mul_of_nonneg_left hsum hDr
-      _ = η * (Dr / (Dr + 1)) := by
-          field_simp
-      _ ≤ η * 1 := by
-          apply mul_le_mul_of_nonneg_left _ hη.le
-          rw [div_le_one (by linarith)]
-          linarith
-      _ = η := mul_one η
+      _ ≤ η := window_metricComparison_scalar_bound Dr η order hDr hη
 
 theorem StandardSolution.exists_window_metricComparisonOn_of_lt {Θ : ℝ} (hΘ0 : 0 ≤ Θ)
     (hΘ : Θ < 1) (order : ℕ) {η : ℝ} (hη : 0 < η) (hη1 : η < 1) :

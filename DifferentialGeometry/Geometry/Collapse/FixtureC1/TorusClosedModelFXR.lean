@@ -86,17 +86,18 @@ theorem torClosedModel_psi_FXR (Λ : TorusPeriods_FXC1) (x : Tor_FXC1 Λ) :
 (`ψ = refl`, `W.orientation = torOrientation_OFC`). -/
 theorem torClosedModel_orientation_FXR (Λ : TorusPeriods_FXC1) :
     (torClosedModel_FXR Λ).orientation_RGC = torOrientation_OFC Λ := by
-  refine ManifoldOrientation.ext fun x => ?_
+  refine ManifoldOrientation.ext fun (x : Tor_FXC1 Λ) => ?_
   have h := (torClosedModel_FXR Λ).orientation_RGC_spec x
   have hrefl : (DifferentialGeometry.Topology.Manifold.differentialEquivOfBijective (𝓡 3)
-      (torCarrier_FXR Λ).model (torClosedModel_FXR Λ).ψ
-      (fun x => ((torClosedModel_FXR Λ).ψ.mfderivToContinuousLinearEquiv (by simp) x).bijective)
+      (𝓡 3) (Diffeomorph.refl 𝓘(ℝ, E3) (Tor_FXC1 Λ) ∞)
+      (fun x => ((Diffeomorph.refl 𝓘(ℝ, E3) (Tor_FXC1 Λ) ∞).mfderivToContinuousLinearEquiv
+        (by simp) x).bijective)
       x).toLinearEquiv = LinearEquiv.refl ℝ E3 := by
     refine LinearEquiv.ext fun v => ?_
-    change mfderiv (𝓡 3) (𝓡 3) (id : (torClosedModel_FXR Λ).X → (torClosedModel_FXR Λ).X) x v = v
+    change mfderiv (𝓡 3) (𝓡 3) (id : Tor_FXC1 Λ → Tor_FXC1 Λ) x v = v
     rw [mfderiv_id]
     rfl
-  rw [hrefl, Orientation.map_refl] at h
+  erw [hrefl, Orientation.map_refl] at h
   exact h
 
 section Register

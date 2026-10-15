@@ -430,14 +430,14 @@ theorem hTR_of_driver_gate_R4B :
   let K : ℕ → RetainedCoreHistory.{u} := fun n =>
     (F.tower.history (ind n)).rescale_P6N (c n) (hc n)
   have hRlim : Tendsto R atTop atTop :=
-    tendsto_atTop_mono (fun n => by linarith [hRr n]) tendsto_natCast_atTop_atTop
+    tendsto_atTop_mono (fun n => by linarith only [hRr n]) tendsto_natCast_atTop_atTop
   -- hanchor0 ⇐ SLICE-BCBD2 G5 (C = 2), kernel frame (K, i, t, pm)
   have hact : ∀ n, (Kh n).activeStage (t n) = (i n).castSucc := fun n =>
     RetainedCoreHistory.activeStage_eq_castSucc_of_mem_P6FF (H := K n) (i n) (t n) (hslab n)
   have hRc : ∀ n, 0 < ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n) := fun n => by
     have h := (K n).scalar_of_incoming_P6X (i n) (hact n).symm (t n) (pm n) (y' n) (hy' n)
     rw [← h]
-    linarith [hcmpL n, hRpos n]
+    linarith only [hcmpL n, hRpos n]
   have hhK := hK_R4center_of_env_HCT F records hεcone hC20 q hanti recQ hfine hTD hTrec hTδ hpinK
     hphi hA hκA hsupK ind c hc Tn pT hTc aSeed haT hclock hone hsm hvol hTn2 hnrS seedTrace σ y
     R hsT has L hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii hgateP hceil i hi pm t y' hat
@@ -450,17 +450,17 @@ theorem hTR_of_driver_gate_R4B :
   -- window / half-depth / seed-clock data at the R4 center (r := 1)
   have hwin' : ∀ T' : ℝ, 0 < T' → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ t n - T' / R n := by
     intro T' hT'
-    filter_upwards [haS (T' + 1) (by linarith)] with n hn
+    filter_upwards [haS (T' + 1) (by linarith only [hT'])] with n hn
     have h1 := hclose n
     have h2 : (T' + 1) / R n = T' / R n + 1 / R n := add_div _ _ _
-    linarith
+    linarith only [hn, h1, h2]
   have hhalf : ∀ᶠ n in atTop, (Tn n : ℝ) - (1 : ℝ) ^ 2 / 2 ≤ (t n : ℝ) := by
     filter_upwards [haS 1 one_pos, hTnS 1 one_pos] with n _ hn
-    linarith [hclose n]
+    linarith only [hn, hclose n]
   have htime : ∀ᶠ n in atTop, 2 * (1 : ℝ) ^ 2 ≤ (Tn n : ℝ) :=
-    Filter.Eventually.of_forall fun n => by linarith [hclock n, hone n]
+    Filter.Eventually.of_forall fun n => by linarith only [hclock n, hone n]
   have hL2 : Tendsto (fun n => L n - 2) atTop atTop :=
-    (tendsto_atTop_add_const_right atTop (-2) hL).congr fun n => by ring
+    by simpa only [sub_eq_add_neg] using tendsto_atTop_add_const_right atTop (-2) hL
   have hRr1 : Tendsto (fun n => R n * (1 : ℝ) ^ 2) atTop atTop := by simpa using hRlim
   obtain ⟨hwC, hdC⟩ := hW (eps := ε) (C1' := C1) (C2' := C2) (Ctime' := Ctime) K t y' R
     (fun _ => 1) (fun n => L n - 2) Tn aSeed haT (fun n => (hts n).trans (hsT n)) hat pT seedTrace
@@ -474,25 +474,25 @@ theorem hTR_of_driver_gate_R4B :
     (Filter.Eventually.of_forall fun _ => hacc.trans (min_le_right _ _))
     (Filter.Eventually.of_forall fun _ => hord) (Filter.Eventually.of_forall fun _ => hrad)
     (fun T' hT' C hC => by
-      filter_upwards [hsepWK' (T' + 1) (by linarith) C hC] with n hn e _ b he
+      filter_upwards [hsepWK' (T' + 1) (by linarith only [hT']) C hC] with n hn e _ b he
       refine hn e b ?_
       have h1 := hclose n
       have h2 : (T' + 1) / R n = T' / R n + 1 / R n := add_div _ _ _
-      linarith)
+      linarith only [he, h1, h2])
     (fun T' hT' => by
       filter_upwards [hwin' T' hT'] with n hn
-      linarith [hone n])
+      linarith only [hn, hone n])
     hgood' hwin'
   -- hseed ⇐ hsurvive（A = 2·1，小 T）+ hanchor0 + hkappaC（DRV-HI 法，R4 中心 (t, y′)）
   obtain ⟨Qa, hQa2, hQaev⟩ := hanchor0 (2 * 1) (by norm_num)
   have hCst0 : (0 : ℝ) ≤ (Cst : ℝ) := NNReal.coe_nonneg Cst
   have hden : 0 < 4 * (Cst : ℝ) * Qa + 1 := by
-    have := mul_nonneg hCst0 (by linarith : (0 : ℝ) ≤ Qa)
-    linarith
+    have := mul_nonneg hCst0 (by linarith only [hQa2] : (0 : ℝ) ≤ Qa)
+    linarith only [this]
   have hT0pos : 0 < 1 / (4 * (Cst : ℝ) * Qa + 1) := by positivity
   have hT04 : 4 * (Cst : ℝ) * Qa * (1 / (4 * (Cst : ℝ) * Qa + 1)) ≤ 1 := by
     rw [mul_one_div, div_le_one hden]
-    linarith
+    linarith only
   obtain ⟨K1, hK1, hev1⟩ := hhsurvive (2 * 1) (1 / (4 * (Cst : ℝ) * Qa + 1)) Qa (by norm_num)
     hT0pos hQa2 hT04
   have hTR1 : ∀ᶠ n in atTop, (Kh n).isTracedRegion (t n) (y' n) (2 * 1 / Real.sqrt (R n))
@@ -509,7 +509,7 @@ theorem hTR_of_driver_gate_R4B :
       1 / (4 * (Cst : ℝ) * Qa + 1) := (min_le_left _ _).trans (min_le_right _ _)
   have hr₀K : min (min 1 (1 / (4 * (Cst : ℝ) * Qa + 1))) (1 / (K1 + 1)) * (K1 + 1) ≤ 1 := by
     have h := min_le_right (min 1 (1 / (4 * (Cst : ℝ) * Qa + 1))) (1 / (K1 + 1))
-    have hK1' : 0 < K1 + 1 := by linarith
+    have hK1' : 0 < K1 + 1 := by linarith only [hK1]
     calc _ ≤ 1 / (K1 + 1) * (K1 + 1) := mul_le_mul_of_nonneg_right h hK1'.le
       _ = 1 := by field_simp
   have hctrl := hTR1.mono fun n hn => ObservedHistory.controlled_of_traced_DH (Kh n) (t n) (y' n)
@@ -531,7 +531,7 @@ theorem hTR_of_driver_gate_R4B :
             (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)))) := by
     intro D T' _ hT'
     filter_upwards [hwin' T' hT'] with n hn x _ v hvt hv tr
-    have hvw : (1 / 2 : ℝ) ≤ v := by linarith [hone n]
+    have hvw : (1 / 2 : ℝ) ≤ v := by linarith only [hone n, hn, hv]
     have hvj : (v : ℝ) < (K n).time (i n).succ := lt_of_le_of_lt hvt (hslab n).2
     exact ObservedHistory.curvatureLB_stage_of_eventPinched_HTP (K n) (hpinK ind c hc n) v hvw
       (i n) hvj _

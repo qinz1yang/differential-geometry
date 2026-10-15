@@ -64,10 +64,11 @@ theorem boundary_standing_normalized_data {K : ℕ} {A : ℝ → ℝ} {n δ w' �
             (2 : ℝ) ^ (K + 2) * boundaryDerivativeConstant A K (2 * R + 2) w' := by
   have hstand := ofReal_two_mul_firstVolumeScale_lt_curvatureRadius_of_boundary_data W g hn hδ
     hδn hcoll hnear p
-  have hδn' : δ * n ^ 4 ≤ 1 := by nlinarith [pow_nonneg (show (0 : ℝ) ≤ n by linarith) 4]
+  have hδn' : δ * n ^ 4 ≤ 1 := by linarith only [hδn]
   exact ⟨hstand,
-    normalizedCenterMetric_sectional_of_standing g p (by linarith) hstand hwn hρ hρu,
-    normalizedCenterMetric_derivative_bounds_of_standing g p hderiv hA (by linarith) hδn'
+    normalizedCenterMetric_sectional_of_standing g p (by linarith only [hn]) hstand hwn hρ hρu,
+    normalizedCenterMetric_derivative_bounds_of_standing g p hderiv hA
+      (by linarith only [hn]) hδn'
       hstand hwn hwc hρ hρu⟩
 
 /-- BSA01.c through a negative plane, then BSA06.a: at a center with `d(p, ∂W) = D > 10` and a

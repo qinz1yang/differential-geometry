@@ -248,7 +248,8 @@ private theorem redLength_hamilton_jacobi_chart_limit
   obtain ⟨hH, hHconv⟩ := quadratic_hamiltonian_convergence
     (fun z hz => (hVdomain hz).1.ne') (chartModelBasis E') hA hR ha hr
   have hcont : ∀ᶠ n in atTop, ContinuousOn (f n) V := by
-    filter_upwards [hG] with n hn
+    apply hG.mono
+    intro n hn
     obtain ⟨U, himage, hsource, _⟩ := hn
     intro z hz
     have hxU : (extChartAt J a).symm z.2 ∈ U := himage ⟨z.2, ⟨z, hz, rfl⟩, rfl⟩
@@ -266,7 +267,8 @@ private theorem redLength_hamilton_jacobi_chart_limit
   have htests : ∀ᶠ n in atTop, ∀ z ∈ V, ∀ phi : ℝ × E' → ℝ, ContDiffAt ℝ 1 phi z →
       (IsLocalMax (fun y => f n y - phi y) z → H (G n) z (f n z) (fderiv ℝ phi z) ≤ 0) ∧
       (IsLocalMin (fun y => f n y - phi y) z → 0 ≤ H (G n) z (f n z) (fderiv ℝ phi z)) := by
-    filter_upwards [hG] with n hn
+    apply hG.mono
+    intro n hn
     obtain ⟨U, himage, hsource, hinner⟩ := hn
     intro z hz phi hphi
     have hxU : (extChartAt J a).symm z.2 ∈ U := himage ⟨z.2, ⟨z, hz, rfl⟩, rfl⟩
@@ -274,28 +276,24 @@ private theorem redLength_hamilton_jacobi_chart_limit
       simpa only [extChartAt_source] using (extChartAt J a).map_target (hVdomain hz).2
     have hright : extChartAt J a ((extChartAt J a).symm z.2) = z.2 :=
       (extChartAt J a).right_inv (hVdomain hz).2
-    have hpd : DifferentiableAt ℝ phi (z.1, extChartAt J a ((extChartAt J a).symm z.2)) := by
-      rw [hright, Prod.eta]
-      exact hphi.differentiableAt (by norm_num)
-    constructor
-    · intro hmax
-      have hm : IsLocalMax (fun y : ℝ × E' => f n y - phi y)
-          (z.1, extChartAt J a ((extChartAt J a).symm z.2)) := by simpa only [hright, Prod.eta] using hmax
-      have hh := redLength_upper_test_in_chart F hF p (Phi n) U hsource hxU
-        (hc n) (hVdomain hz).1 (G n z.1) (hinner z.1) a hxs phi hpd hm
-      simpa only [hright, Prod.eta] using hh
-    · intro hmin
-      have hm : IsLocalMin (fun y : ℝ × E' => f n y - phi y)
-          (z.1, extChartAt J a ((extChartAt J a).symm z.2)) := by simpa only [hright, Prod.eta] using hmin
-      have hh := redLength_lower_test_in_chart F hF p (Phi n) U hsource hxU
-        (hc n) (hVdomain hz).1 (G n z.1) (hinner z.1) a hxs phi hpd hm
-      simpa only [hright, Prod.eta] using hh
+    have hpd : DifferentiableAt ℝ phi z := hphi.differentiableAt (by norm_num)
+    have hupper := redLength_upper_test_in_chart F hF p (Phi n) U hsource hxU
+      (hc n) (hVdomain hz).1 (G n z.1) (hinner z.1) a hxs phi
+    have hlower := redLength_lower_test_in_chart F hF p (Phi n) U hsource hxU
+      (hc n) (hVdomain hz).1 (G n z.1) (hinner z.1) a hxs phi
+    simp only [hright, Prod.eta] at hupper hlower
+    exact ⟨hupper hpd, hlower hpd⟩
   dsimp only
   intro z hz phi hphi
-  exact ⟨fun hmax => DifferentialGeometry.Analysis.HamiltonJacobi.upper_test_le_of_tendstoLocallyUniformlyOn
-      (H := H g) (Hn := fun n => H (G n)) hV hcont hell hH hHconv (htests.mono fun n hn z hz phi hp => (hn z hz phi hp).1) hz phi hphi hmax,
-    fun hmin => DifferentialGeometry.Analysis.HamiltonJacobi.lower_test_ge_of_tendstoLocallyUniformlyOn
-      (H := H g) (Hn := fun n => H (G n)) hV hcont hell hH hHconv (htests.mono fun n hn z hz phi hp => (hn z hz phi hp).2) hz phi hphi hmin⟩
+  constructor
+  · intro hmax
+    exact DifferentialGeometry.Analysis.HamiltonJacobi.upper_test_le_of_tendstoLocallyUniformlyOn
+      (H := H g) (Hn := fun n => H (G n)) hV hcont hell hH hHconv
+      (htests.mono fun n hn z hz phi hp => (hn z hz phi hp).1) hz phi hphi hmax
+  · intro hmin
+    exact DifferentialGeometry.Analysis.HamiltonJacobi.lower_test_ge_of_tendstoLocallyUniformlyOn
+      (H := H g) (Hn := fun n => H (G n)) hV hcont hell hH hHconv
+      (htests.mono fun n hn z hz phi hp => (hn z hz phi hp).2) hz phi hphi hmin
 
 
 end Pullback

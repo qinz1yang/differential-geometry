@@ -230,6 +230,107 @@ private theorem lpFiberJet_logConvex_iteratedCovGrad_rs
         apply mul_le_mul_of_nonneg_right hKf_le hJinn
       exact le_trans (le_of_eq (by rfl)) hbase
 
+private theorem gn_rs_power_bound
+    (c : ℕ → ℝ) (K Λ₀ V : ℝ) (j k : ℕ)
+    (hc_nn : ∀ i, 0 ≤ c i) (hK1 : 1 ≤ K) (hΛ₀ : 0 ≤ Λ₀) (hVnn : 0 ≤ V)
+    (hj0 : 0 < j) (hjk : j < k) (hc0_eq : c 0 = Λ₀ * V)
+    (hpow : (c j) ^ k ≤ K ^ (k ^ 3) * (c 0) ^ (k - j) * (c k) ^ j) :
+    (c j) ^ 2 ≤ (K ^ (2 * k ^ 2) * (max 1 V) ^ 2) *
+      Λ₀ ^ (2 * (1 - (j : ℝ) / k)) * (c k) ^ (2 * (j : ℝ) / k) := by
+  have hk0 : k ≠ 0 := by omega
+  have hkR : (k : ℝ) ≠ 0 := by exact_mod_cast hk0
+  have hkRpos : (0 : ℝ) < (k : ℝ) := by positivity
+  have hKnn : 0 ≤ K := le_trans zero_le_one hK1
+  have hmax1 : (1 : ℝ) ≤ max 1 V := le_max_left _ _
+  have hmaxV : V ≤ max 1 V := le_max_right _ _
+  have hmax_nn : 0 ≤ max 1 V := le_trans zero_le_one hmax1
+  have hc0_nn : 0 ≤ c 0 := hc_nn 0
+  have hck_nn : 0 ≤ c k := hc_nn k
+  have hcj_nn : 0 ≤ c j := hc_nn j
+  have hpow_sq : ((c j) ^ 2) ^ k ≤
+      (K ^ (k ^ 3)) ^ 2 * ((c 0) ^ 2) ^ (k - j) * ((c k) ^ 2) ^ j := by
+    have hrw : ((c j) ^ 2) ^ k = ((c j) ^ k) ^ 2 := by rw [← pow_mul, ← pow_mul, Nat.mul_comm]
+    rw [hrw]
+    have hbase_nn : 0 ≤ K ^ (k ^ 3) * (c 0) ^ (k - j) * (c k) ^ j := by positivity
+    calc ((c j) ^ k) ^ 2 ≤ (K ^ (k ^ 3) * (c 0) ^ (k - j) * (c k) ^ j) ^ 2 :=
+          pow_le_pow_left₀ (by positivity) hpow 2
+      _ = (K ^ (k ^ 3)) ^ 2 * ((c 0) ^ 2) ^ (k - j) * ((c k) ^ 2) ^ j := by
+          rw [mul_pow, mul_pow, ← pow_mul, ← pow_mul, ← pow_mul, ← pow_mul]
+          ring_nf
+  have hcj2_nn : 0 ≤ (c j) ^ 2 := by positivity
+  have hmono : (((c j) ^ 2) ^ k) ^ ((k : ℝ)⁻¹) ≤
+      ((K ^ (k ^ 3)) ^ 2 * ((c 0) ^ 2) ^ (k - j) * ((c k) ^ 2) ^ j) ^ ((k : ℝ)⁻¹) :=
+    Real.rpow_le_rpow (by positivity) hpow_sq (by positivity)
+  rw [Real.pow_rpow_inv_natCast hcj2_nn hk0] at hmono
+  have hcast_sub : ((k - j : ℕ) : ℝ) = (k : ℝ) - (j : ℝ) := by rw [Nat.cast_sub (le_of_lt hjk)]
+  have hrhs : ((K ^ (k ^ 3)) ^ 2 * ((c 0) ^ 2) ^ (k - j) * ((c k) ^ 2) ^ j) ^ ((k : ℝ)⁻¹) =
+      (K ^ (2 * k ^ 2)) * ((c 0) ^ 2) ^ ((1 : ℝ) - (j : ℝ) / k) * ((c k) ^ 2) ^ ((j : ℝ) / k) := by
+    have hKpow_nn : 0 ≤ (K ^ (k ^ 3)) ^ 2 := by positivity
+    have hc02_nn : 0 ≤ ((c 0) ^ 2) ^ (k - j) := by positivity
+    have hck2_nn : 0 ≤ ((c k) ^ 2) ^ j := by positivity
+    rw [Real.mul_rpow (by positivity) hck2_nn, Real.mul_rpow hKpow_nn hc02_nn]
+    congr 1
+    · congr 1
+      · have hexpK : ((k ^ 3 * 2 : ℕ) : ℝ) * (k : ℝ)⁻¹ = ((2 * k ^ 2 : ℕ) : ℝ) := by
+          push_cast
+          field_simp
+        rw [← pow_mul, ← Real.rpow_natCast K (k ^ 3 * 2), ← Real.rpow_mul hKnn, hexpK,
+          Real.rpow_natCast K (2 * k ^ 2)]
+      · have hexp0 : ((k - j : ℕ) : ℝ) * (k : ℝ)⁻¹ = (1 : ℝ) - (j : ℝ) / k := by
+          rw [hcast_sub]
+          field_simp
+        rw [← Real.rpow_natCast ((c 0) ^ 2) (k - j), ← Real.rpow_mul (by positivity), hexp0]
+    · rw [← Real.rpow_natCast ((c k) ^ 2) j, ← Real.rpow_mul (by positivity), div_eq_mul_inv]
+  rw [hrhs] at hmono
+  rw [hc0_eq] at hmono
+  set ak : ℝ := c k with hak_def
+  have hak_nn : 0 ≤ ak := hc_nn k
+  have hak_pow : (ak ^ 2) ^ ((j : ℝ) / k) = ak ^ (2 * (j : ℝ) / k) := by
+    rw [← Real.rpow_natCast ak 2, ← Real.rpow_mul hak_nn]
+    congr 1
+    push_cast; ring
+  have hweight_nn : 0 ≤ (1 : ℝ) - (j : ℝ) / k := by
+    have : (j : ℝ) / k ≤ 1 := by
+      rw [div_le_one hkRpos]; exact_mod_cast le_of_lt hjk
+    exact sub_nonneg.mpr this
+  have hweight_le1 : (1 : ℝ) - (j : ℝ) / k ≤ 1 := by
+    have : 0 ≤ (j : ℝ) / k := by positivity
+    exact sub_le_self _ this
+  have hLV_pow : ((Λ₀ * V) ^ 2) ^ ((1 : ℝ) - (j : ℝ) / k) =
+      Λ₀ ^ (2 * ((1 : ℝ) - (j : ℝ) / k)) * (V ^ 2) ^ ((1 : ℝ) - (j : ℝ) / k) := by
+    rw [mul_pow, Real.mul_rpow (by positivity) (by positivity)]
+    congr 1
+    rw [← Real.rpow_natCast Λ₀ 2, ← Real.rpow_mul hΛ₀]
+    norm_num
+  have hV2_le : (V ^ 2) ^ ((1 : ℝ) - (j : ℝ) / k) ≤ (max 1 V) ^ 2 := by
+    have hV2_nn : 0 ≤ V ^ 2 := by positivity
+    have h2max : (1 : ℝ) ≤ (max 1 V) ^ 2 := by
+      have := pow_le_pow_left₀ (zero_le_one) hmax1 2
+      rwa [one_pow] at this
+    rcases le_total (V ^ 2) 1 with hle | hge
+    · have h1 : (V ^ 2) ^ ((1 : ℝ) - (j : ℝ) / k) ≤ 1 :=
+        Real.rpow_le_one hV2_nn hle hweight_nn
+      exact le_trans h1 h2max
+    · have h1 : (V ^ 2) ^ ((1 : ℝ) - (j : ℝ) / k) ≤ (V ^ 2) ^ (1 : ℝ) :=
+        Real.rpow_le_rpow_of_exponent_le hge hweight_le1
+      rw [Real.rpow_one] at h1
+      have hV2_le_max : V ^ 2 ≤ (max 1 V) ^ 2 := pow_le_pow_left₀ hVnn hmaxV 2
+      exact le_trans h1 hV2_le_max
+  calc (c j) ^ 2
+      ≤ K ^ (2 * k ^ 2) * ((Λ₀ * V) ^ 2) ^ ((1 : ℝ) - (j : ℝ) / k) * (ak ^ 2) ^ ((j : ℝ) / k) :=
+        hmono
+    _ = K ^ (2 * k ^ 2) *
+          (Λ₀ ^ (2 * ((1 : ℝ) - (j : ℝ) / k)) * (V ^ 2) ^ ((1 : ℝ) - (j : ℝ) / k)) *
+          ak ^ (2 * (j : ℝ) / k) := by rw [hLV_pow, hak_pow]
+    _ ≤ K ^ (2 * k ^ 2) *
+          (Λ₀ ^ (2 * ((1 : ℝ) - (j : ℝ) / k)) * (max 1 V) ^ 2) *
+          ak ^ (2 * (j : ℝ) / k) := by
+        apply mul_le_mul_of_nonneg_right _ (by positivity)
+        apply mul_le_mul_of_nonneg_left _ (by positivity)
+        apply mul_le_mul_of_nonneg_left hV2_le (by positivity)
+    _ = (K ^ (2 * k ^ 2) * (max 1 V) ^ 2) * Λ₀ ^ (2 * (1 - (j : ℝ) / k)) *
+          ak ^ (2 * (j : ℝ) / k) := by ring
+
 theorem gn_rs_bound
     (g : SmoothRiemannianMetric I M) (r s k : ℕ) (_hk : 1 ≤ k) :
     0 ≤ gnRsConst (Module.finrank ℝ E) k
@@ -303,97 +404,8 @@ theorem gn_rs_bound
       rw [mul_comm, ← mul_div_assoc, mul_div_mul_left _ _ (by norm_num : (2 : ℝ) ≠ 0)]
     rw [← Real.rpow_natCast (Iint ^ ((j : ℝ) / (2 * k))) 2,
         ← Real.rpow_mul hIint_nn, hexp]
-  have hc0_nn : 0 ≤ c 0 := hc_nn 0
-  have hck_nn : 0 ≤ c k := hc_nn k
-  have hcj_nn : 0 ≤ c j := hc_nn j
-  have hpow_sq : ((c j) ^ 2) ^ k ≤
-      (K ^ (k ^ 3)) ^ 2 * ((c 0) ^ 2) ^ (k - j) * ((c k) ^ 2) ^ j := by
-    have hrw : ((c j) ^ 2) ^ k = ((c j) ^ k) ^ 2 := by rw [← pow_mul, ← pow_mul, Nat.mul_comm]
-    rw [hrw]
-    have hbase_nn : 0 ≤ K ^ (k ^ 3) * (c 0) ^ (k - j) * (c k) ^ j := by positivity
-    calc ((c j) ^ k) ^ 2 ≤ (K ^ (k ^ 3) * (c 0) ^ (k - j) * (c k) ^ j) ^ 2 :=
-          pow_le_pow_left₀ (by positivity) hpow 2
-      _ = (K ^ (k ^ 3)) ^ 2 * ((c 0) ^ 2) ^ (k - j) * ((c k) ^ 2) ^ j := by
-          rw [mul_pow, mul_pow, ← pow_mul, ← pow_mul, ← pow_mul, ← pow_mul]
-          ring_nf
-  have hcj2_nn : 0 ≤ (c j) ^ 2 := by positivity
-  have hmono : (((c j) ^ 2) ^ k) ^ ((k : ℝ)⁻¹) ≤
-      ((K ^ (k ^ 3)) ^ 2 * ((c 0) ^ 2) ^ (k - j) * ((c k) ^ 2) ^ j) ^ ((k : ℝ)⁻¹) :=
-    Real.rpow_le_rpow (by positivity) hpow_sq (by positivity)
-  rw [Real.pow_rpow_inv_natCast hcj2_nn hk0] at hmono
-  have hcast_sub : ((k - j : ℕ) : ℝ) = (k : ℝ) - (j : ℝ) := by rw [Nat.cast_sub (le_of_lt hjk)]
-  have hrhs : ((K ^ (k ^ 3)) ^ 2 * ((c 0) ^ 2) ^ (k - j) * ((c k) ^ 2) ^ j) ^ ((k : ℝ)⁻¹) =
-      (K ^ (2 * k ^ 2)) * ((c 0) ^ 2) ^ ((1 : ℝ) - (j : ℝ) / k) * ((c k) ^ 2) ^ ((j : ℝ) / k) := by
-    have hKpow_nn : 0 ≤ (K ^ (k ^ 3)) ^ 2 := by positivity
-    have hc02_nn : 0 ≤ ((c 0) ^ 2) ^ (k - j) := by positivity
-    have hck2_nn : 0 ≤ ((c k) ^ 2) ^ j := by positivity
-    rw [Real.mul_rpow (by positivity) hck2_nn, Real.mul_rpow hKpow_nn hc02_nn]
-    congr 1
-    · congr 1
-      · have hexpK : ((k ^ 3 * 2 : ℕ) : ℝ) * (k : ℝ)⁻¹ = ((2 * k ^ 2 : ℕ) : ℝ) := by
-          push_cast
-          field_simp
-        rw [← pow_mul, ← Real.rpow_natCast K (k ^ 3 * 2), ← Real.rpow_mul hKnn, hexpK,
-          Real.rpow_natCast K (2 * k ^ 2)]
-      · have hexp0 : ((k - j : ℕ) : ℝ) * (k : ℝ)⁻¹ = (1 : ℝ) - (j : ℝ) / k := by
-          rw [hcast_sub]
-          field_simp
-        rw [← Real.rpow_natCast ((c 0) ^ 2) (k - j), ← Real.rpow_mul (by positivity), hexp0]
-    · rw [← Real.rpow_natCast ((c k) ^ 2) j, ← Real.rpow_mul (by positivity), div_eq_mul_inv]
-  rw [hrhs] at hmono
-  rw [hcj_sq] at hmono
-  rw [hc0_eq, hck_eq] at hmono
-  set ak : ℝ := Integral.L2.tensorL2Norm (I := I) g r (s + k)
-    (DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad (I := I) g r s k u).toFun with hak_def
-  have hak_nn : 0 ≤ ak := Integral.L2.tensorL2Norm_nonneg (I := I) (M := M) g r (s + k) _
-  have hak_pow : (ak ^ 2) ^ ((j : ℝ) / k) = ak ^ (2 * (j : ℝ) / k) := by
-    rw [← Real.rpow_natCast ak 2, ← Real.rpow_mul hak_nn]
-    congr 1
-    push_cast; ring
-  have hweight_nn : 0 ≤ (1 : ℝ) - (j : ℝ) / k := by
-    have : (j : ℝ) / k ≤ 1 := by
-      rw [div_le_one hkRpos]; exact_mod_cast le_of_lt hjk
-    linarith
-  have hweight_le1 : (1 : ℝ) - (j : ℝ) / k ≤ 1 := by
-    have : 0 ≤ (j : ℝ) / k := by positivity
-    linarith
-  have hLV_pow : ((Λ₀ * V) ^ 2) ^ ((1 : ℝ) - (j : ℝ) / k) =
-      Λ₀ ^ (2 * ((1 : ℝ) - (j : ℝ) / k)) * (V ^ 2) ^ ((1 : ℝ) - (j : ℝ) / k) := by
-    rw [mul_pow, Real.mul_rpow (by positivity) (by positivity)]
-    congr 1
-    rw [← Real.rpow_natCast Λ₀ 2, ← Real.rpow_mul hΛ₀]
-    norm_num
-  have hV2_le : (V ^ 2) ^ ((1 : ℝ) - (j : ℝ) / k) ≤ (max 1 V) ^ 2 := by
-    have hV2_nn : 0 ≤ V ^ 2 := by positivity
-    have h2max : (1 : ℝ) ≤ (max 1 V) ^ 2 := by
-      have := pow_le_pow_left₀ (zero_le_one) hmax1 2
-      rwa [one_pow] at this
-    rcases le_total (V ^ 2) 1 with hle | hge
-    · have h1 : (V ^ 2) ^ ((1 : ℝ) - (j : ℝ) / k) ≤ 1 :=
-        Real.rpow_le_one hV2_nn hle hweight_nn
-      linarith
-    · have h1 : (V ^ 2) ^ ((1 : ℝ) - (j : ℝ) / k) ≤ (V ^ 2) ^ (1 : ℝ) :=
-        Real.rpow_le_rpow_of_exponent_le hge hweight_le1
-      rw [Real.rpow_one] at h1
-      have hV2_le_max : V ^ 2 ≤ (max 1 V) ^ 2 := pow_le_pow_left₀ hVnn hmaxV 2
-      linarith
-  calc (∫ x, (riemannianFiberNormSq (I := I) (M := M) g r (s + j) x
-              ((DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad (I := I) g r s j u).toSection x)) ^ ((k : ℝ) / j)
-          ∂(Integral.Measure.riemannianVolumeMeasure I M g)) ^ ((j : ℝ) / k)
-      ≤ K ^ (2 * k ^ 2) * ((Λ₀ * V) ^ 2) ^ ((1 : ℝ) - (j : ℝ) / k) * (ak ^ 2) ^ ((j : ℝ) / k) :=
-        hmono
-    _ = K ^ (2 * k ^ 2) *
-          (Λ₀ ^ (2 * ((1 : ℝ) - (j : ℝ) / k)) * (V ^ 2) ^ ((1 : ℝ) - (j : ℝ) / k)) *
-          ak ^ (2 * (j : ℝ) / k) := by rw [hLV_pow, hak_pow]
-    _ ≤ K ^ (2 * k ^ 2) *
-          (Λ₀ ^ (2 * ((1 : ℝ) - (j : ℝ) / k)) * (max 1 V) ^ 2) *
-          ak ^ (2 * (j : ℝ) / k) := by
-        apply mul_le_mul_of_nonneg_right _ (by positivity)
-        apply mul_le_mul_of_nonneg_left _ (by positivity)
-        apply mul_le_mul_of_nonneg_left hV2_le (by positivity)
-    _ = (K ^ (2 * k ^ 2) * (max 1 V) ^ 2) * Λ₀ ^ (2 * (1 - (j : ℝ) / k)) *
-          ak ^ (2 * (j : ℝ) / k) := by ring
-    _ = C * Λ₀ ^ (2 * (1 - (j : ℝ) / k)) * ak ^ (2 * (j : ℝ) / k) := by rw [hC]
+  rw [← hcj_sq, ← hck_eq, hC]
+  exact gn_rs_power_bound c K Λ₀ V j k hc_nn hK1 hΛ₀ hVnn hj0 hjk hc0_eq hpow
 
 theorem exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs
     (g : SmoothRiemannianMetric I M) (r s k : ℕ) (hk : 1 ≤ k) :

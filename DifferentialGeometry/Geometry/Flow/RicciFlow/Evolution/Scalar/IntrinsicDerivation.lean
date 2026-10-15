@@ -116,12 +116,13 @@ theorem coordNab2Ric_eq_nabla2RicField
   let V : Fin 3 -> (p : M) -> TangentSpace I p :=
     fun q p => frame (slot q) p
   have hVq : ∀ q : Fin 3, V q = frame (slot q) := fun q => rfl
-  have hVslots :
-      (fun q : Fin 3 => V q x₀) =
+  have hVslots : ∀ p : M,
+      (fun q : Fin 3 => V q p) =
         DifferentialGeometry.Geometry.Curvature.vec3 (I := I)
-          (frame a x₀) (frame i x₀) (frame j x₀) := by
+          (frame a p) (frame i p) (frame j p) := by
+    intro p
     funext q
-    fin_cases q <;> simp [V, slot, DifferentialGeometry.Geometry.Curvature.vec3]
+    fin_cases q <;> rfl
   have hV_at : ∀ q : Fin 3,
       ContMDiffAt I (I.prod 𝓘(Real, E)) (∞ : WithTop ℕ∞)
         (fun p : M => (⟨p, V q p⟩ : TotalSpace E (TangentSpace I : M -> Type _))) x₀ := by
@@ -132,7 +133,7 @@ theorem coordNab2Ric_eq_nabla2RicField
       intro k
       exact (coordinateFrameAt_isLocalFrame (I := I) x₀).contMDiffAt
         (coordinateFrameSet_open (I := I) x₀) (coordinateFrameAt_mem (I := I) x₀) k
-    fin_cases q <;> simpa [V] using hgen _
+    exact hgen (slot q)
   have hV : ∀ q : Fin 3, MDiffAt (T% (V q)) x₀ :=
     fun q => (hV_at q).mdifferentiableAt (by simp)
   have hVmodel : ∀ q : Fin 3,
@@ -158,19 +159,14 @@ theorem coordNab2Ric_eq_nabla2RicField
         nablaRicComp (I := I) S frame t p a i j := by
     intro p
     rfl
+  have hpair_fun :
+      (fun p : M => nablaA p (fun q : Fin 3 => V q p)) =
+        fun p : M => nablaRicComp (I := I) S frame t p a i j := by
+    funext p
+    rw [hVslots p, hnablaA_eval p]
   have hpair : MDifferentiableAt I 𝓘(Real, Real)
       (fun p : M => nablaA p (fun q : Fin 3 => V q p)) x₀ := by
-    have heq :
-        (fun p : M => nablaA p (fun q : Fin 3 => V q p)) =
-          fun p : M => nablaRicComp (I := I) S frame t p a i j := by
-      funext p
-      have : (fun q : Fin 3 => V q p) =
-          DifferentialGeometry.Geometry.Curvature.vec3 (I := I)
-            (frame a p) (frame i p) (frame j p) := by
-        funext q
-        fin_cases q <;> simp [V, slot, DifferentialGeometry.Geometry.Curvature.vec3]
-      rw [this, hnablaA_eval p]
-    rw [heq]
+    rw [hpair_fun]
     exact coordNablaRegularity (I := I) S x₀ t a i j
   have hraw := Tensor0SBundle.nabla0SFun_eval_coordFrame_moving
     (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -181,7 +177,7 @@ theorem coordNab2Ric_eq_nabla2RicField
             (frame d x₀) (frame a x₀) (frame i x₀) (frame j x₀)) =
         nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           3 cov Dsec nablaA x₀ (fun q : Fin 3 => V q x₀) := by
-    rw [hVslots]
+    rw [hVslots x₀]
     have hcons :
         DifferentialGeometry.Geometry.Curvature.vec4 (I := I)
             (frame d x₀) (frame a x₀) (frame i x₀) (frame j x₀) =
@@ -198,16 +194,6 @@ theorem coordNab2Ric_eq_nabla2RicField
         (frame a x₀) (frame i x₀) (frame j x₀))
   rw [coordNab2At (I := I) S x₀ t d a i j]
   rw [hLHS, hraw]
-  have hpair_fun :
-      (fun p : M => nablaA p (fun q : Fin 3 => V q p)) =
-        fun p : M => nablaRicComp (I := I) S frame t p a i j := by
-    funext p
-    have hVp : (fun q : Fin 3 => V q p) =
-        DifferentialGeometry.Geometry.Curvature.vec3 (I := I)
-          (frame a p) (frame i p) (frame j p) := by
-      funext q
-      fin_cases q <;> simp [V, slot, DifferentialGeometry.Geometry.Curvature.vec3]
-    rw [hVp, hnablaA_eval p]
   have hcorr :
       (∑ q : Fin 3,
           nablaA x₀
@@ -296,7 +282,7 @@ theorem coordNab2Ric_eq_nabla2RicField
       show ((2 : Fin 3) = 1) = False by simp]
   rw [hpair_fun, hcorr, hDsec]
   unfold DifferentialGeometry.PDE.RicciFlow.ricciSecondCovDerivCompInFrame
-  ring
+  simp only [sub_add_eq_sub_sub, hcov_def, hframe_def]
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem scalarLaplacianTraceInFrame_coord_eq_laplacianAt

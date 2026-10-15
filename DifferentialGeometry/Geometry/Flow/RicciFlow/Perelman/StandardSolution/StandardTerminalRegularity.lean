@@ -34,6 +34,16 @@ private theorem pi_jet_continuous {E F A : Type*}
   exact iteratedFDeriv_pi (fun i => (hs i p.1 hp.1 p.2 hp.2).contDiffAt (hV.mem_nhds hp.2))
     (by exact_mod_cast le_top)
 
+private theorem jetRicciFlow_regular_domain {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] (n : ℕ) (b : Fin n → E) :
+    IsOpen {p : MatJet E n | (Matrix.of p.1).det ≠ 0} ∧
+      ContDiffOn ℝ ∞ (jetRicciFlow b) {p : MatJet E n | (Matrix.of p.1).det ≠ 0} := by
+  constructor
+  · exact isOpen_ne_fun
+      ((contDiff_det_of_entries (fun p : MatJet E n => Matrix.of p.1)
+        (fun a b => contDiff_jetVal a b)).continuous) continuous_const
+  · exact fun p hp => (contDiffAt_jetRicciFlow b hp).contDiffWithinAt
+
 private theorem closed_metric_gram (g : ℝ → SmoothRiemannianMetric (𝓡 3) E3)
     (T : ℝ) (hT : 0 < T)
     (hjets : ∀ (r : ℕ) (x₀ : E3) (i j : Fin (Module.finrank ℝ E3)),
@@ -62,11 +72,8 @@ private theorem closed_metric_gram (g : ℝ → SmoothRiemannianMetric (𝓡 3) 
       exact pi_jet_continuous (fun b t => chartGramOnE (g t) x₀ a b) (Icc 0 T) V
         isOpen_interior (hs a) (fun b k => hjets k x₀ a b) k
   let Ω : Set (MatJet E3 (Module.finrank ℝ E3)) := {p | (Matrix.of p.1).det ≠ 0}
-  have hΩ : IsOpen Ω := isOpen_ne_fun
-    ((contDiff_det_of_entries (fun p : MatJet E3 (Module.finrank ℝ E3) => Matrix.of p.1)
-      (fun a b => contDiff_jetVal a b)).continuous) continuous_const
-  have hΦ : ContDiffOn ℝ ∞ (jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E3)) Ω :=
-    fun p hp => (contDiffAt_jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E3) hp).contDiffWithinAt
+  obtain ⟨hΩ, hΦ⟩ := jetRicciFlow_regular_domain (Module.finrank ℝ E3)
+    (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E3)
   have hmap : MapsTo (Function.uncurry (fun t y => jet2 (G t) y)) (Icc 0 T ×ˢ V) Ω := by
     intro p _
     change (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ ((extChartAt (𝓡 3) x₀).symm p.2)).det ≠ 0
@@ -83,19 +90,23 @@ private theorem closed_metric_gram (g : ℝ → SmoothRiemannianMetric (𝓡 3) 
     have hgs : (extChartAt (𝓡 3) x₀).symm y ∈ chartLeviCivitaGoodSet (I := 𝓡 3) x₀ := by
       rw [chartLeviCivitaGoodSet_eq_extChartAt_source]
       exact (extChartAt (𝓡 3) x₀).map_target hyT
+    have hflow := jetRicciFlow_chartGram (g t) x₀ hy
+      (hAt.differentiableAt (by simp)) hG1 hG2
     apply hasDerivAt_pi.mpr
     intro a
     apply hasDerivAt_pi.mpr
     intro b
     change HasDerivAt (fun s => chartGramOnE (g s) x₀ a b y)
       (jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E3) (jet2 (G t) y) a b) t
-    rw [jetRicciFlow_chartGram (g t) x₀ hy (hAt.differentiableAt (by simp)) hG1 hG2]
     have hmetric := (hpde t ⟨ht.1.le, ht.2⟩ ((extChartAt (𝓡 3) x₀).symm y)
       (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := 𝓡 3) x₀ a ((extChartAt (𝓡 3) x₀).symm y))
       (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := 𝓡 3) x₀ b ((extChartAt (𝓡 3) x₀).symm y))).hasDerivAt
         (Ici_mem_nhds ht.1)
-    exact (chartGramEntryPDE_of_metricPDE g x₀ (sL := univ) hgs
+    have hentry := (chartGramEntryPDE_of_metricPDE g x₀ (sL := univ) hgs
       ((extChartAt (𝓡 3) x₀).right_inv hyT) a b hmetric.hasDerivWithinAt).hasDerivAt univ_mem
+    exact (congrArg
+      (fun d : ℝ => HasDerivAt (fun s => chartGramOnE (g s) x₀ a b y) d t)
+      (hflow a b)).mpr hentry
   have hSmooth := (contDiffOn_and_equation_Icc_of_spatial_jets G 0 T hT V isOpen_interior
     (jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E3)) Ω hΩ hΦ hmap hGs hGjets hGPDE).1
   have hentry := (contDiffOn_pi.mp (contDiffOn_pi.mp hSmooth i)) j

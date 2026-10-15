@@ -334,7 +334,9 @@ private theorem doubleCusp_nabla_zero_on_open
     have hslot : slots = Fin.cons (slots 0) (fun j => slots j.succ) := by
       exact (Fin.cons_self_tail slots).symm
     rw [hslot, totalCovDeriv_tensor0SModelAt_apply_cons]
-    simp [covariantDerivTensor0SModelAt, lieDerivCorrection, substituteArg]
+    simp only [covariantDerivTensor0SModelAt, zero_apply, lieDerivCorrection, substituteArg,
+      zero_sub, neg_apply, sum_apply, ContinuousMultilinearMap.compContinuousLinearMap_apply,
+      Finset.sum_const_zero, neg_zero]
   unfold metricCovariantDerivative
   rw [hd, h0, hz]
   let e := trivializationAt (Tensor0SModel (s + 1) ℝ
@@ -346,7 +348,7 @@ private theorem doubleCusp_nabla_zero_on_open
       ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1)))
     (fun q : CuspHalfSpace => Tensor0SSpace (s + 1) halfCollarModel q) p
   rw [← e.symmL_apply (R := ℝ) hb]
-  exact map_zero _
+  exact map_zero (e.symmL ℝ p)
 
 private theorem doubleCusp_iterated_zero_on_open
     (g : SmoothRiemannianMetric halfCollarModel CuspHalfSpace) (s : ℕ)

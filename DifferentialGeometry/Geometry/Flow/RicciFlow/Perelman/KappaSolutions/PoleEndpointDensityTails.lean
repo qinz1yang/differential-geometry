@@ -49,7 +49,7 @@ theorem exists_uniform_poleEndpoint_redDensity_ball_tail
         ENNReal.ofReal (redDensity ((U).term i).S 0 p y (1 - t))
           ∂riemannianVolumeMeasure (I := I) (M := F.M)
             (((Y).term i).S.base.metric t)) < ε := by
-  have hlag : 0 < 1 - t := by linarith
+  have hlag : 0 < 1 - t := sub_pos.mpr (ht.trans_lt zero_lt_one)
   let C : ℝ := max ((1 - t) ^ 2) ((1 / (1 - t)) ^ 2)
   have hC : 0 ≤ C := (sq_nonneg (1 - t)).trans (le_max_left _ _)
   have hcost (i : ℕ) : redLength ((U).term i).S 0 p (q i) (1 - t) ≤ C * A := by
@@ -62,9 +62,17 @@ theorem exists_uniform_poleEndpoint_redDensity_ball_tail
   refine ⟨(N : ℝ), Nat.cast_nonneg N, ?_⟩
   intro i
   have htail := hN ((U).term i) (hancient i) p (q i) ⟨le_rfl, le_rfl⟩ (hcost i)
-  have htime : -(1 - t) = t - 1 := by ring
-  rw [poleEndpointRescaledFlowSeq_metric_eq_shift, ← htime]
-  exact htail
+  have htime : t - 1 = -(1 - t) := by ring
+  have hmetric : (((Y).term i).S.base.metric t) =
+      (((U).term i).S.base.metric (-(1 - t))) :=
+    (poleEndpointRescaledFlowSeq_metric_eq_shift
+      F hcar hreg b hbmem tau q hsigma i t).trans
+      (congrArg (((U).term i).S.base.metric) htime)
+  let tail (g : SmoothRiemannianMetric I F.M) : ℝ≥0∞ :=
+    ∫⁻ y in (riemannianClosedBallOf (I := I) (M := F.M) g (q i) (N : ℝ))ᶜ,
+      ENNReal.ofReal (redDensity ((U).term i).S 0 p y (1 - t))
+        ∂riemannianVolumeMeasure (I := I) (M := F.M) g
+  exact (congrArg tail hmetric).trans_lt htail
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
 

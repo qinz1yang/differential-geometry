@@ -18,6 +18,23 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistor
 
 universe u
 
+private theorem terminalHornSlice_radius_le {A B R Rl : ℝ}
+    (hAB : A ≤ B) (hB : 0 ≤ B) (hRl : 0 < Rl) (hR : 0 < R) (hRlow : Rl / 2 ≤ R) :
+    A / Real.sqrt R ≤ 16 * (3 * B / Real.sqrt Rl) / 17 := by
+  have hsRl : 0 < Real.sqrt Rl := Real.sqrt_pos.mpr hRl
+  have hsR : 0 < Real.sqrt R := Real.sqrt_pos.mpr hR
+  have h4 : Rl / 4 ≤ R := by linarith only [hRlow, hRl]
+  have hsq : Real.sqrt Rl / 2 ≤ Real.sqrt R := by
+    calc Real.sqrt Rl / 2 = Real.sqrt (Rl / 4) := by
+            rw [Real.sqrt_div hRl.le, show (4 : ℝ) = 2 ^ 2 by norm_num,
+              Real.sqrt_sq (by norm_num)]
+      _ ≤ _ := Real.sqrt_le_sqrt h4
+  have hABmul := mul_le_mul_of_nonneg_right hAB hsRl.le
+  have hBmul := mul_le_mul_of_nonneg_left hsq hB
+  have hBR := mul_nonneg hB hsR.le
+  rw [← mul_div_assoc, div_div, div_le_div_iff₀ hsR (mul_pos hsRl (by norm_num))]
+  nlinarith only [hABmul, hBmul, hBR]
+
 theorem exists_tolerance_false_of_deep_horn_slices :
     ∃ epsW : ℝ, 0 < epsW ∧
     ∀ {κ ε ε₁ C1 C2 qcan a : ℝ} {Ctime Cgrad : ℝ≥0} {phi : ℝ → ℝ},
@@ -134,34 +151,9 @@ theorem exists_tolerance_false_of_deep_horn_slices :
       (x n).val (y n) (y n) (hy n) (hy n)).2
   have hradA : ∀ A : ℝ, 0 < A → ∀ n, A / Real.sqrt ((G n).flow.scalar (τ n) (x n).val) ≤
       16 * (3 * ((⌊A⌋₊ : ℝ) + 1) / Real.sqrt (metricScalarAt (L n).metric (x n))) / 17 := by
-    intro A hA n
-    have hArad : A < (⌊A⌋₊ : ℝ) + 1 := Nat.lt_floor_add_one A
-    have hsRl : 0 < Real.sqrt (metricScalarAt (L n).metric (x n)) := Real.sqrt_pos.mpr (hRlpos n)
-    have hsR : 0 < Real.sqrt ((G n).flow.scalar (τ n) (x n).val) := Real.sqrt_pos.mpr (hRpos n)
-    have hsq : Real.sqrt (metricScalarAt (L n).metric (x n)) / 2 ≤
-        Real.sqrt ((G n).flow.scalar (τ n) (x n).val) := by
-      have h4 : metricScalarAt (L n).metric (x n) / 4 ≤ (G n).flow.scalar (τ n) (x n).val := by
-        linarith only [hRlow n, hRlpos n]
-      calc Real.sqrt (metricScalarAt (L n).metric (x n)) / 2
-          = Real.sqrt (metricScalarAt (L n).metric (x n) / 4) := by
-            rw [Real.sqrt_div (hRlpos n).le, show (4 : ℝ) = 2 ^ 2 by norm_num,
-              Real.sqrt_sq (by norm_num)]
-        _ ≤ _ := Real.sqrt_le_sqrt h4
-    have hX : (0 : ℝ) ≤ 16 * (3 * ((⌊A⌋₊ : ℝ) + 1) /
-        Real.sqrt (metricScalarAt (L n).metric (x n))) / 17 := by positivity
-    rw [div_le_iff₀ hsR]
-    calc A ≤ (⌊A⌋₊ : ℝ) + 1 := hArad.le
-      _ = 16 * (3 * ((⌊A⌋₊ : ℝ) + 1) / Real.sqrt (metricScalarAt (L n).metric (x n))) / 17 *
-          (Real.sqrt (metricScalarAt (L n).metric (x n)) / 2) * (17 / 24) := by
-          field_simp
-          ring
-      _ ≤ 16 * (3 * ((⌊A⌋₊ : ℝ) + 1) / Real.sqrt (metricScalarAt (L n).metric (x n))) / 17 *
-          (Real.sqrt (metricScalarAt (L n).metric (x n)) / 2) * 1 :=
-          mul_le_mul_of_nonneg_left (by norm_num) (by positivity)
-      _ = 16 * (3 * ((⌊A⌋₊ : ℝ) + 1) / Real.sqrt (metricScalarAt (L n).metric (x n))) / 17 *
-          (Real.sqrt (metricScalarAt (L n).metric (x n)) / 2) := mul_one _
-      _ ≤ 16 * (3 * ((⌊A⌋₊ : ℝ) + 1) / Real.sqrt (metricScalarAt (L n).metric (x n))) / 17 *
-          Real.sqrt ((G n).flow.scalar (τ n) (x n).val) := mul_le_mul_of_nonneg_left hsq hX
+    intro A _ n
+    exact terminalHornSlice_radius_le (Nat.lt_floor_add_one A).le
+      (add_nonneg (Nat.cast_nonneg _) zero_le_one) (hRlpos n) (hRpos n) (hRlow n)
   have hballLow : ∀ A : ℝ, 0 < A → ∃ Qlow : ℝ, 0 < Qlow ∧ ∀ᶠ n in atTop,
       ∀ z ∈ riemannianBallOf
           (((H n).extendAt (hend n) (G n) (hG n) (hat n) (hτs n)).toHistory.stageMetric

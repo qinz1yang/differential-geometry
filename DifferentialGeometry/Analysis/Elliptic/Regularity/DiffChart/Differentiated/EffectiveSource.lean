@@ -468,8 +468,7 @@ private lemma diffChartForcingNumerator_memLp_vol_K
   have h_step3 := h_step2.add h_IV
   have h_step4 := h_step3.add h_V
   unfold diffChartForcingNumerator
-  exact MemLp.ae_eq (Filter.Eventually.of_forall fun y => by
-    simp only [Pi.add_apply, Pi.sub_apply]) h_step4
+  exact h_step4
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in

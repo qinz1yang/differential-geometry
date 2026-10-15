@@ -191,7 +191,7 @@ theorem native_scalarEscape_anchor_of_NJ_SupFn_P6XS
   have hAAwork : A ≤ Awork := by dsimp only [Awork]; linarith only [hA]
   obtain ⟨Haux, _m0, Kb, _Tb, hHaux, _hm0, _hKb, _hTb, hrun⟩ :=
     hescape S F q hTower hdiag hSUP hacc hrad hord hPB hb Awork hAwork
-  have hHauxPos : 0 < Haux := by linarith only [hHaux]
+  have hHauxPos : 0 < Haux := (by norm_num : (0 : ℝ) < 4).trans_le hHaux
   let chi : ℝ := max 1 (max Kb (4 * max C2 1) / Haux)
   have hchi : 1 ≤ chi := le_max_left _ _
   have hscale : max Kb (4 * max C2 1) ≤ chi * Haux :=
@@ -200,7 +200,7 @@ theorem native_scalarEscape_anchor_of_NJ_SupFn_P6XS
   have hHbase : 4 ≤ Hbase := hHaux.trans (by
     dsimp only [Hbase]
     simpa only [one_mul] using mul_le_mul_of_nonneg_right hchi hHauxPos.le)
-  have hHbasePos : 0 < Hbase := by linarith only [hHbase]
+  have hHbasePos : 0 < Hbase := (by norm_num : (0 : ℝ) < 4).trans_le hHbase
   let Rad : ℝ := A * Real.sqrt Hbase + 3
   have hsqrt : 2 ≤ Real.sqrt Hbase := by
     nlinarith only [Real.sq_sqrt hHbasePos.le, Real.sqrt_nonneg Hbase, hHbase]
@@ -244,16 +244,14 @@ theorem native_scalarEscape_anchor_of_NJ_SupFn_P6XS
       riemannianEDistOf (Xall.obj i).metric (anchor i) (x (φ i)) <
         ENNReal.ofReal (A * Real.sqrt Hbase) := by
     change riemannianEDistOf (scaleMetric (Q i) (hQ i) (metric i)) _ _ < _
-    rw [hmetricSeed i]
-    exact hnorm i
+    exact (hmetricSeed i).symm ▸ hnorm i
   have hbadPrimary : Tendsto (fun i => metricScalarAt (metric i) (x (φ i)) / Q i)
       atTop atTop := by
     have heq : (fun i => metricScalarAt (metric i) (x (φ i)) / Q i) =
-        fun i => metricScalarAt (metric i) (x (φ i)) / Qseed i := by
-      funext i
-      rw [hscaleSeed i]
-    rw [heq]
-    exact hbadQ
+        fun i => metricScalarAt (metric i) (x (φ i)) / Qseed i :=
+      funext fun i => congrArg (fun q => metricScalarAt (metric i) (x (φ i)) / q)
+        (hscaleSeed i)
+    exact heq.symm ▸ hbadQ
   refine ⟨hanchorPrimary, hanchorDist, ?_, hnormPrimary, hbadPrimary, ?_⟩
   · intro i
     obtain ⟨L, γ, s, hL, hlen, hstart, hend, hsmooth, _hcomp, hdist, hs, hbase,
@@ -261,9 +259,7 @@ theorem native_scalarEscape_anchor_of_NJ_SupFn_P6XS
     refine ⟨L, γ, s, hL, hlen, hstart, hend, hsmooth, hdist, hs, hbase, ?_⟩
     intro v hv
     obtain ⟨hfoot, hscalar⟩ := hclosed v hv
-    refine ⟨hfoot, ?_⟩
-    rw [hscaleSeed i]
-    exact hscalar
+    exact ⟨hfoot, (hscaleSeed i).symm ▸ hscalar⟩
   · have hvolWork (i : ℕ) : ENNReal.ofReal (Awork⁻¹ * r i ^ 3) ≤
         ballVolume ((H i).stageMetric ((H i).activeStage (t i)) (t i)) (p i) (r i) :=
       seed_volume_of_parameter_le_CXSP (hsmall i) hA hAAwork (hvol i)
@@ -280,12 +276,11 @@ theorem native_scalarEscape_anchor_of_NJ_SupFn_P6XS
       have hzPrimary : riemannianEDistOf (Xall.obj i).metric (anchor i) z <
           ENNReal.ofReal R := by
         change riemannianEDistOf (scaleMetric (Q i) (hQ i) (metric i)) _ _ < _
-        rwa [hmetricSeed i]
-      simpa only [hscaleSeed i] using hi z hzPrimary
-    have hout := hrunFixed (idx ∘ φ) (fun i => t (φ i)) (fun i => p (φ i)) anchor
+        exact (hmetricSeed i).symm ▸ hz
+      exact hscaleSeed i ▸ hi z hzPrimary
+    exact hrunFixed (idx ∘ φ) (fun i => t (φ i)) (fun i => p (φ i)) anchor
       (r ∘ φ) (fun i => htime (φ i)) (fun i => hsmall (φ i))
       (fun i => hvolWork (φ i)) (fun i => hnat (φ i))
       (htlim.comp hφ.tendsto_atTop) hanchorPrimary hanchorDist hfailurePrimary
-    exact hout
 
 end GC.LongTime.Ch11

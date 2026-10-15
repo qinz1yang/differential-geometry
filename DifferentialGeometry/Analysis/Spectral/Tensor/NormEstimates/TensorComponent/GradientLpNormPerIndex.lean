@@ -390,6 +390,105 @@ private theorem tchr_model_triv_sum_le_const_mul_tensorInnerPointwise_on_pouTsup
           tensorInnerPointwise (I := I) (M := M) g r s b (T.toFun b) (T.toFun b) := by
         rw [h_sec_iso]
 
+private lemma lintegral_ofReal_mul_sq_le_of_eLpNorm_le
+    {X : Type*} [MeasurableSpace X] (μ : Measure X) (f : X → ℝ)
+    (A D N : ℝ) (hA : 0 ≤ A) (hD : 0 ≤ D) (hN : 0 ≤ N)
+    (hle : eLpNorm f 2 μ ≤ ENNReal.ofReal D * ENNReal.ofReal N) :
+    ∫⁻ x, ENNReal.ofReal (A * (f x) ^ 2) ∂μ ≤
+      ENNReal.ofReal (A * D ^ 2 * N ^ 2) := by
+  have hf : AEStronglyMeasurable f μ :=
+    aestronglyMeasurable_of_eLpNorm_ne_top (hle.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top ENNReal.ofReal_lt_top)).ne
+  have h_lint : ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ 2 ∂μ ≤
+      ENNReal.ofReal (D ^ 2 * N ^ 2) := by
+    rw [← DifferentialGeometry.Analysis.Integration.eLpNorm_two_sq_eq_lintegral_enorm_sq
+      f hf]
+    have hpow := pow_le_pow_left' hle 2
+    rwa [mul_pow, ← ENNReal.ofReal_pow hD, ← ENNReal.ofReal_pow hN,
+      ← ENNReal.ofReal_mul (sq_nonneg D)] at hpow
+  have h_fun : (fun x => ENNReal.ofReal (A * (f x) ^ 2)) =
+      (fun x => ENNReal.ofReal A * (‖f x‖ₑ : ℝ≥0∞) ^ 2) := by
+    funext x
+    rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _),
+      sq_abs, ENNReal.ofReal_mul hA]
+  rw [h_fun, lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+  calc ENNReal.ofReal A * (∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ 2 ∂μ)
+      ≤ ENNReal.ofReal A * ENNReal.ofReal (D ^ 2 * N ^ 2) :=
+        mul_le_mul_of_nonneg_left h_lint zero_le
+    _ = ENNReal.ofReal (A * (D ^ 2 * N ^ 2)) := (ENNReal.ofReal_mul hA).symm
+    _ = ENNReal.ofReal (A * D ^ 2 * N ^ 2) := by congr 1; ring
+
+private lemma eLpNorm_sqrt_sq_le_of_three_atoms
+    {X : Type*} [MeasurableSpace X] (μ : Measure X) (t f h q : X → ℝ)
+    (A B C D F N : ℝ)
+    (hA : 0 ≤ A) (hB : 0 ≤ B) (hC : 0 ≤ C)
+    (hD : 0 ≤ D) (hF : 0 ≤ F) (hN : 0 ≤ N)
+    (ht : ∀ x, 0 ≤ t x)
+    (htae : AEStronglyMeasurable (fun x => Real.sqrt (t x)) μ)
+    (hfbound : eLpNorm f 2 μ ≤ ENNReal.ofReal D * ENNReal.ofReal N)
+    (hhbound : eLpNorm h 2 μ ≤ ENNReal.ofReal F * ENNReal.ofReal N)
+    (hqint : Integrable q μ) (hqnn : ∀ x, 0 ≤ q x)
+    (hqle : ∫ x, q x ∂μ ≤ N ^ 2)
+    (hpt : ∀ x, t x ≤ A * (f x) ^ 2 + B * (h x) ^ 2 + C * q x) :
+    (eLpNorm (fun x => Real.sqrt (t x)) 2 μ) ^ 2 ≤
+      ENNReal.ofReal ((A * D ^ 2 + B * F ^ 2 + C) * N ^ 2) := by
+  have hf : AEStronglyMeasurable f μ :=
+    aestronglyMeasurable_of_eLpNorm_ne_top (hfbound.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top ENNReal.ofReal_lt_top)).ne
+  have hh : AEStronglyMeasurable h μ :=
+    aestronglyMeasurable_of_eLpNorm_ne_top (hhbound.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top ENNReal.ofReal_lt_top)).ne
+  let f1 : X → ℝ≥0∞ := fun x => ENNReal.ofReal (A * (f x) ^ 2)
+  let f2 : X → ℝ≥0∞ := fun x => ENNReal.ofReal (B * (h x) ^ 2)
+  let f3 : X → ℝ≥0∞ := fun x => ENNReal.ofReal (C * q x)
+  have hf1 : AEMeasurable f1 μ :=
+    (ENNReal.continuous_ofReal.comp_aestronglyMeasurable
+      (((continuous_pow 2).comp_aestronglyMeasurable hf).const_mul A)).aemeasurable
+  have hf2 : AEMeasurable f2 μ :=
+    (ENNReal.continuous_ofReal.comp_aestronglyMeasurable
+      (((continuous_pow 2).comp_aestronglyMeasurable hh).const_mul B)).aemeasurable
+  have hptenn : ∀ x, (‖Real.sqrt (t x)‖ₑ : ℝ≥0∞) ^ 2 ≤
+      f1 x + f2 x + f3 x := by
+    intro x
+    rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _),
+      sq_abs, Real.sq_sqrt (ht x)]
+    have h1 : 0 ≤ A * (f x) ^ 2 := mul_nonneg hA (sq_nonneg _)
+    have h2 : 0 ≤ B * (h x) ^ 2 := mul_nonneg hB (sq_nonneg _)
+    have h3 : 0 ≤ C * q x := mul_nonneg hC (hqnn x)
+    change ENNReal.ofReal (t x) ≤ ENNReal.ofReal (A * (f x) ^ 2) +
+      ENNReal.ofReal (B * (h x) ^ 2) + ENNReal.ofReal (C * q x)
+    rw [← ENNReal.ofReal_add h1 h2,
+      ← ENNReal.ofReal_add (add_nonneg h1 h2) h3]
+    exact ENNReal.ofReal_le_ofReal (hpt x)
+  have h1int : ∫⁻ x, f1 x ∂μ ≤ ENNReal.ofReal (A * D ^ 2 * N ^ 2) :=
+    lintegral_ofReal_mul_sq_le_of_eLpNorm_le μ f A D N hA hD hN hfbound
+  have h2int : ∫⁻ x, f2 x ∂μ ≤ ENNReal.ofReal (B * F ^ 2 * N ^ 2) :=
+    lintegral_ofReal_mul_sq_le_of_eLpNorm_le μ h B F N hB hF hN hhbound
+  have h3int : ∫⁻ x, f3 x ∂μ ≤ ENNReal.ofReal (C * N ^ 2) := by
+    have hCqint : Integrable (fun x => C * q x) μ := hqint.const_mul C
+    have hCqnn : 0 ≤ᵐ[μ] (fun x => C * q x) :=
+      Filter.Eventually.of_forall (fun x => mul_nonneg hC (hqnn x))
+    change (∫⁻ x, ENNReal.ofReal (C * q x) ∂μ) ≤ _
+    rw [← MeasureTheory.ofReal_integral_eq_lintegral_ofReal hCqint hCqnn,
+      integral_const_mul]
+    exact ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left hqle hC)
+  rw [DifferentialGeometry.Analysis.Integration.eLpNorm_two_sq_eq_lintegral_enorm_sq
+    _ htae]
+  calc (∫⁻ x, (‖Real.sqrt (t x)‖ₑ : ℝ≥0∞) ^ 2 ∂μ)
+      ≤ ∫⁻ x, f1 x + f2 x + f3 x ∂μ := lintegral_mono hptenn
+    _ = (∫⁻ x, f1 x ∂μ) + (∫⁻ x, f2 x ∂μ) + ∫⁻ x, f3 x ∂μ := by
+      simp_rw [add_assoc]
+      rw [lintegral_add_left' hf1 _, lintegral_add_left' hf2 _]
+    _ ≤ ENNReal.ofReal (A * D ^ 2 * N ^ 2) + ENNReal.ofReal (B * F ^ 2 * N ^ 2) +
+        ENNReal.ofReal (C * N ^ 2) := add_le_add (add_le_add h1int h2int) h3int
+    _ = ENNReal.ofReal ((A * D ^ 2 + B * F ^ 2 + C) * N ^ 2) := by
+      have h1 : 0 ≤ A * D ^ 2 * N ^ 2 :=
+        mul_nonneg (mul_nonneg hA (sq_nonneg _)) (sq_nonneg _)
+      have h2 : 0 ≤ B * F ^ 2 * N ^ 2 :=
+        mul_nonneg (mul_nonneg hB (sq_nonneg _)) (sq_nonneg _)
+      have h3 : 0 ≤ C * N ^ 2 := mul_nonneg hC (sq_nonneg _)
+      rw [← ENNReal.ofReal_add h1 h2,
+        ← ENNReal.ofReal_add (add_nonneg h1 h2) h3]
+      congr 1
+      ring
+
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace
   Bundle.continuousMultilinearMap.instNormedAddCommGroup
@@ -428,43 +527,40 @@ theorem exists_eLpNorm_sqrt_g_inner_gradFun_tensorChartComponentScalar_le_const_
   obtain ⟨Cchr, hCchr_nn, h_Tchr_TIP⟩ :=
     tchr_model_triv_sum_le_const_mul_tensorInnerPointwise_on_pouTsupport
       (I := I) (M := M) g r s α
-  set C₃ : ℝ := B * Cchr with hC₃_def
-  have hC₃_nn : 0 ≤ C₃ := by rw [hC₃_def]; positivity
-  set C_sq : ℝ := A * C₄ ^ 2 + B * C₂ ^ 2 + C₃ with hC_sq_def
-  have hC_sq_nn : 0 ≤ C_sq := by rw [hC_sq_def]; positivity
-  set C : ℝ := Real.sqrt C_sq with hC_def
+  let C₃ : ℝ := B * Cchr
+  have hC₃_nn : 0 ≤ C₃ := mul_nonneg hB_nn hCchr_nn
+  let C_sq : ℝ := A * C₄ ^ 2 + B * C₂ ^ 2 + C₃
+  have hC_sq_nn : 0 ≤ C_sq :=
+    add_nonneg (add_nonneg (mul_nonneg hA_nn (sq_nonneg C₄))
+      (mul_nonneg hB_nn (sq_nonneg C₂))) hC₃_nn
+  let C : ℝ := Real.sqrt C_sq
   have hC_nn : 0 ≤ C := Real.sqrt_nonneg _
   refine ⟨C, hC_nn, ?_⟩
   intro S Idx Jdx
-  set μ : MeasureTheory.Measure M := riemannianVolumeMeasure (I := I) (M := M) g
-    with hμ_def
-  set u : M → ℝ := tensorChartComponentScalar (I := I) (M := M)
-      g r s S.toCcTensor α Idx Jdx with hu_def
-  set ρ : M → ℝ := fun x : M =>
-      ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x with hρ_def
-  set Tinner : M → ℝ := fun b : M =>
+  let μ : MeasureTheory.Measure M := riemannianVolumeMeasure (I := I) (M := M) g
+  let u : M → ℝ := tensorChartComponentScalar (I := I) (M := M)
+      g r s S.toCcTensor α Idx Jdx
+  let ρ : M → ℝ := fun x : M =>
+      ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x
+  let Tinner : M → ℝ := fun b : M =>
       g.inner b (gradFun (I := I) g u b) (gradFun (I := I) g u b)
-    with hTinner_def
-  set TinnerSqrt : M → ℝ := fun b : M => Real.sqrt (Tinner b) with hTinnerSqrt_def
-  have hTinner_nn : ∀ b, 0 ≤ Tinner b := fun b => by
-    rw [hTinner_def]
-    exact DifferentialGeometry.metric_inner_self_nonneg
-      (I := I) (M := M) g b _
+  let TinnerSqrt : M → ℝ := fun b : M => Real.sqrt (Tinner b)
+  have hTinner_nn : ∀ b, 0 ≤ Tinner b := fun b =>
+    DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g b _
   change eLpNorm TinnerSqrt 2 μ ≤ ENNReal.ofReal C * (‖S‖₊ : ℝ≥0∞)
-  set rawZ : M → ℝ := fun b : M =>
+  let rawZ : M → ℝ := fun b : M =>
       scalarOnE (I := I) α
         (tensorChartComponentRaw (I := I) (M := M)
-          g r s S.toCcTensor α Idx Jdx) (extChartAt I α b) with hrawZ_def
-  set rawInd : M → ℝ := fun b : M =>
-      (tsupport ρ).indicator rawZ b with hrawInd_def
-  set Tcov : M → ℝ := fun b : M => ∑ k : Fin (Module.finrank ℝ E),
+          g r s S.toCcTensor α Idx Jdx) (extChartAt I α b)
+  let rawInd : M → ℝ := fun b : M =>
+      (tsupport ρ).indicator rawZ b
+  let Tcov : M → ℝ := fun b : M => ∑ k : Fin (Module.finrank ℝ E),
       ‖(trivializationAt (TensorRSModel r s ℝ E)
           (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
         (chartTensorRSCovariantDerivative (I := I) r s g α
           (fun b' => S.toCcTensor.toSection b')
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b)‖ ^ 2
-    with hTcov_def
-  set Tchr : M → ℝ := fun b : M => ∑ k : Fin (Module.finrank ℝ E),
+  let Tchr : M → ℝ := fun b : M => ∑ k : Fin (Module.finrank ℝ E),
       ‖(trivializationAt (TensorRSModel r s ℝ E)
           (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
         (- (∑ i : Fin r,
@@ -475,13 +571,11 @@ theorem exists_eLpNorm_sqrt_g_inner_gradFun_tensorChartComponentScalar_le_const_
               chartTensorRSOutputSlotCorrection (I := I) r s g α
                 (fun b' => S.toCcTensor.toSection b')
                 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b l))‖ ^ 2
-    with hTchr_def
-  have hρ_nn : ∀ b, 0 ≤ ρ b := fun b => by
-    rw [hρ_def]; exact (chartAtlasPOU I M).nonneg α b
-  have hTcov_nn : ∀ b, 0 ≤ Tcov b := fun b => by
-    rw [hTcov_def]; exact Finset.sum_nonneg (fun _ _ => sq_nonneg _)
-  have hTchr_nn : ∀ b, 0 ≤ Tchr b := fun b => by
-    rw [hTchr_def]; exact Finset.sum_nonneg (fun _ _ => sq_nonneg _)
+  have hρ_nn : ∀ b, 0 ≤ ρ b := fun b => (chartAtlasPOU I M).nonneg α b
+  have hTcov_nn : ∀ b, 0 ≤ Tcov b := fun b =>
+    Finset.sum_nonneg (fun _ _ => sq_nonneg _)
+  have hTchr_nn : ∀ b, 0 ≤ Tchr b := fun b =>
+    Finset.sum_nonneg (fun _ _ => sq_nonneg _)
   have h_ptbound : ∀ b : M, Tinner b ≤
       A * (rawInd b) ^ 2 + B * (ρ b) ^ 2 * Tcov b + B * (ρ b) ^ 2 * Tchr b := by
     intro b
@@ -495,7 +589,7 @@ theorem exists_eLpNorm_sqrt_g_inner_gradFun_tensorChartComponentScalar_le_const_
       calc Tinner b
           ≤ A * rawZ b ^ 2 + B * (ρ b) ^ 2 * (Tcov b + Tchr b) := h_G1'
         _ = A * rawInd b ^ 2 + B * (ρ b) ^ 2 * Tcov b + B * (ρ b) ^ 2 * Tchr b := by
-            rw [h_rawInd_eq]; ring
+            rw [h_rawInd_eq, mul_add, add_assoc]
     · have h_sqrt_zero :
           Real.sqrt (g.inner b
             (gradFun (I := I) g
@@ -506,11 +600,8 @@ theorem exists_eLpNorm_sqrt_g_inner_gradFun_tensorChartComponentScalar_le_const_
                 g r s S.toCcTensor α Idx Jdx) b)) = 0 :=
         sqrt_g_inner_gradFun_tensorChartComponentScalar_eq_zero_outside_pouTsupport
           (I := I) (M := M) g r s S.toCcTensor α Idx Jdx hb
-      have h_Tinner_zero : Tinner b = 0 := by
-        rw [hTinner_def, hu_def]
-        have h_nn := hTinner_nn b
-        rw [hTinner_def, hu_def] at h_nn
-        exact (Real.sqrt_eq_zero h_nn).mp h_sqrt_zero
+      have h_Tinner_zero : Tinner b = 0 :=
+        (Real.sqrt_eq_zero (hTinner_nn b)).mp h_sqrt_zero
       rw [h_Tinner_zero]
       have h_rawInd_zero : rawInd b = 0 := by
         change (tsupport ρ).indicator rawZ b = 0
@@ -518,414 +609,79 @@ theorem exists_eLpNorm_sqrt_g_inner_gradFun_tensorChartComponentScalar_le_const_
       have h_ρ_zero : ρ b = 0 := by
         by_contra hne; exact hb (subset_tsupport _ hne)
       rw [h_rawInd_zero, h_ρ_zero]; simp
-  have h_TinnerSqrt_sq : ∀ b, (TinnerSqrt b) ^ 2 = Tinner b := fun b => by
-    rw [hTinnerSqrt_def, Real.sq_sqrt (hTinner_nn b)]
-  have h_pt_enn : ∀ b, (‖TinnerSqrt b‖ₑ : ℝ≥0∞) ^ 2 ≤
-      ENNReal.ofReal (A * (rawInd b) ^ 2) +
-        ENNReal.ofReal (B * (ρ b) ^ 2 * Tcov b) +
-        ENNReal.ofReal (B * (ρ b) ^ 2 * Tchr b) := by
+  let h2 : M → ℝ := fun b => ρ b * Real.sqrt (Tcov b)
+  have hh2_sq : ∀ b, (ρ b) ^ 2 * Tcov b = (h2 b) ^ 2 := by
     intro b
-    have h_lhs : (‖TinnerSqrt b‖ₑ : ℝ≥0∞) ^ 2 = ENNReal.ofReal (Tinner b) := by
-      rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _),
-        sq_abs, h_TinnerSqrt_sq]
-    rw [h_lhs]
-    have h_t1_nn : 0 ≤ A * (rawInd b) ^ 2 := mul_nonneg hA_nn (sq_nonneg _)
-    have h_t2_nn : 0 ≤ B * (ρ b) ^ 2 * Tcov b :=
-      mul_nonneg (mul_nonneg hB_nn (sq_nonneg _)) (hTcov_nn b)
-    have h_t3_nn : 0 ≤ B * (ρ b) ^ 2 * Tchr b :=
-      mul_nonneg (mul_nonneg hB_nn (sq_nonneg _)) (hTchr_nn b)
-    have h_add :
-        ENNReal.ofReal (A * (rawInd b) ^ 2 + B * (ρ b) ^ 2 * Tcov b +
-            B * (ρ b) ^ 2 * Tchr b) =
-          ENNReal.ofReal (A * (rawInd b) ^ 2) +
-            ENNReal.ofReal (B * (ρ b) ^ 2 * Tcov b) +
-            ENNReal.ofReal (B * (ρ b) ^ 2 * Tchr b) := by
-      rw [ENNReal.ofReal_add (add_nonneg h_t1_nn h_t2_nn) h_t3_nn,
-          ENNReal.ofReal_add h_t1_nn h_t2_nn]
-    rw [← h_add]
-    exact ENNReal.ofReal_le_ofReal (h_ptbound b)
-  have h_sq_to_lint : (eLpNorm TinnerSqrt 2 μ) ^ 2 =
-      ∫⁻ b, (‖TinnerSqrt b‖ₑ : ℝ≥0∞) ^ 2 ∂μ :=
-    DifferentialGeometry.Analysis.Integration.eLpNorm_two_sq_eq_lintegral_enorm_sq TinnerSqrt
-      (Sobolev.EquivalenceReverse.continuous_sqrt_g_inner_gradFun_self g
-        (tensorChartComponentScalar_contMDiff g r s S.toCcTensor α Idx Jdx)).aestronglyMeasurable
+    change (ρ b) ^ 2 * Tcov b = (ρ b * Real.sqrt (Tcov b)) ^ 2
+    rw [mul_pow, Real.sq_sqrt (hTcov_nn b)]
+  let TIP : M → ℝ := fun b =>
+    tensorInnerPointwise (I := I) (M := M) g r s b
+      (S.toCcTensor.toFun b) (S.toCcTensor.toFun b)
+  have hTIP_nn : ∀ b, 0 ≤ TIP b := fun b =>
+    tensorInnerPointwise_nonneg (I := I) (M := M) g r s b _
+  have h_Tchr_part : ∀ b, B * (ρ b) ^ 2 * Tchr b ≤ C₃ * TIP b := by
+    intro b
+    by_cases hb : b ∈ tsupport ρ
+    · have h_rho_le_one : ρ b ≤ 1 := (chartAtlasPOU I M).le_one α b
+      have h_rho_sq_le_one : (ρ b) ^ 2 ≤ 1 := by
+        rw [sq]
+        simpa only [one_mul] using
+          mul_le_mul h_rho_le_one h_rho_le_one (hρ_nn b) zero_le_one
+      have h_Tchr_TIP_b : Tchr b ≤ Cchr * TIP b := h_Tchr_TIP S.toCcTensor hb
+      have h_B_rho_sq_le : B * (ρ b) ^ 2 ≤ B := by
+        simpa only [mul_one] using mul_le_mul_of_nonneg_left h_rho_sq_le_one hB_nn
+      calc B * (ρ b) ^ 2 * Tchr b
+          ≤ B * Tchr b := mul_le_mul_of_nonneg_right h_B_rho_sq_le (hTchr_nn b)
+        _ ≤ B * (Cchr * TIP b) := mul_le_mul_of_nonneg_left h_Tchr_TIP_b hB_nn
+        _ = C₃ * TIP b := (mul_assoc B Cchr (TIP b)).symm
+    · have h_ρ_zero : ρ b = 0 := by
+        by_contra hne
+        exact hb (subset_tsupport _ hne)
+      rw [h_ρ_zero]
+      simpa only [zero_pow (by decide : 2 ≠ 0), mul_zero, zero_mul] using
+        mul_nonneg hC₃_nn (hTIP_nn b)
+  have h_pt3 : ∀ b, Tinner b ≤
+      A * (rawInd b) ^ 2 + B * (h2 b) ^ 2 + C₃ * TIP b := by
+    intro b
+    calc Tinner b
+        ≤ A * (rawInd b) ^ 2 + B * (ρ b) ^ 2 * Tcov b + B * (ρ b) ^ 2 * Tchr b :=
+          h_ptbound b
+      _ ≤ A * (rawInd b) ^ 2 + B * (ρ b) ^ 2 * Tcov b + C₃ * TIP b :=
+          add_le_add le_rfl (h_Tchr_part b)
+      _ = A * (rawInd b) ^ 2 + B * (h2 b) ^ 2 + C₃ * TIP b := by
+          rw [← hh2_sq]
+          simp only [mul_assoc]
+  have h_TIP_int : Integrable TIP μ :=
+    SmoothCcTensor.integrable_inner_cross (I := I) (M := M) S.toCcTensor S.toCcTensor
+  have h_int_TIP_le : ∫ b, TIP b ∂μ ≤ ‖S‖ ^ 2 := by
+    have h_l2_eq : ∫ b, TIP b ∂μ = ‖S.toCcTensor‖ ^ 2 := by
+      change tensorL2Inner (I := I) (M := M) g r s
+        S.toCcTensor.toFun S.toCcTensor.toFun = _
+      exact (SmoothCcTensor.norm_sq_eq_inner_self
+        (I := I) (M := M) S.toCcTensor).symm
+    rw [h_l2_eq]
+    exact SmoothCcTensorH1.l2NormSq_le_h1NormSq S
+  have h_G4_S : eLpNorm rawInd 2 μ ≤ ENNReal.ofReal C₄ * ENNReal.ofReal ‖S‖ := by
+    rw [← coe_nnnorm_eq_ofReal_norm S]
+    exact h_G4 S Idx Jdx
+  have h_G2_S : eLpNorm h2 2 μ ≤ ENNReal.ofReal C₂ * ENNReal.ofReal ‖S‖ := by
+    rw [← coe_nnnorm_eq_ofReal_norm S]
+    exact h_G2 S
   have h_sq_bound : (eLpNorm TinnerSqrt 2 μ) ^ 2 ≤
       ENNReal.ofReal (C_sq * ‖S‖ ^ 2) := by
-    rw [h_sq_to_lint]
-    set f1 : M → ℝ≥0∞ := fun b => ENNReal.ofReal (A * (rawInd b) ^ 2) with hf1_def
-    set f2 : M → ℝ≥0∞ :=
-      fun b => ENNReal.ofReal (B * (ρ b) ^ 2 * Tcov b) with hf2_def
-    set f3 : M → ℝ≥0∞ :=
-      fun b => ENNReal.ofReal (B * (ρ b) ^ 2 * Tchr b) with hf3_def
-    have h_lint_mono :
-        ∫⁻ b, (‖TinnerSqrt b‖ₑ : ℝ≥0∞) ^ 2 ∂μ ≤ ∫⁻ b, f1 b + f2 b + f3 b ∂μ := by
-      refine lintegral_mono_ae ?_
-      filter_upwards with b using h_pt_enn b
-    refine h_lint_mono.trans ?_
-    have h_atom3 :
-        AEStronglyMeasurable
-          (fun b : M =>
-            (tsupport (fun x : M =>
-                ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)).indicator
-              (fun b' : M => |scalarOnE (I := I) α
-                (tensorChartComponentRaw (I := I) (M := M)
-                  g r s S.toCcTensor α Idx Jdx)
-                (extChartAt I α b')|) b)
-          μ :=
-      aestronglyMeasurable_tsupport_indicator_abs_scalarOnE_raw
-        (I := I) (M := M) g r s α S Idx Jdx
-    have h_rawInd_sq_eq :
-        ∀ b, (rawInd b) ^ 2 =
-          ((tsupport (fun x : M =>
-              ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)).indicator
-            (fun b' : M => |scalarOnE (I := I) α
-              (tensorChartComponentRaw (I := I) (M := M)
-                g r s S.toCcTensor α Idx Jdx)
-              (extChartAt I α b')|) b) ^ 2 := by
-      intro b
-      by_cases hb : b ∈ tsupport (fun x : M =>
-          ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)
-      · have h1 : rawInd b = rawZ b := by
-          change (tsupport _).indicator rawZ b = rawZ b
-          exact Set.indicator_of_mem hb _
-        have h2 :
-            (tsupport (fun x : M =>
-                ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)).indicator
-              (fun b' : M => |scalarOnE (I := I) α
-                (tensorChartComponentRaw (I := I) (M := M)
-                  g r s S.toCcTensor α Idx Jdx)
-                (extChartAt I α b')|) b = |rawZ b| :=
-          Set.indicator_of_mem hb _
-        rw [h1, h2, sq_abs]
-      · have h1 : rawInd b = 0 := by
-          change (tsupport _).indicator rawZ b = 0
-          exact Set.indicator_of_notMem hb _
-        have h2 :
-            (tsupport (fun x : M =>
-                ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)).indicator
-              (fun b' : M => |scalarOnE (I := I) α
-                (tensorChartComponentRaw (I := I) (M := M)
-                  g r s S.toCcTensor α Idx Jdx)
-                (extChartAt I α b')|) b = 0 :=
-          Set.indicator_of_notMem hb _
-        rw [h1, h2]
-    have h_f1_ae_str : AEStronglyMeasurable f1 μ := by
-      have h_sq : AEStronglyMeasurable (fun b : M => (rawInd b) ^ 2) μ := by
-        have : (fun b : M => (rawInd b) ^ 2) =
-            (fun b : M =>
-              ((tsupport (fun x : M =>
-                  ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)).indicator
-                (fun b' : M => |scalarOnE (I := I) α
-                  (tensorChartComponentRaw (I := I) (M := M)
-                    g r s S.toCcTensor α Idx Jdx)
-                  (extChartAt I α b')|) b) ^ 2) := by
-          funext b; exact h_rawInd_sq_eq b
-        rw [this]
-        exact (continuous_pow 2).comp_aestronglyMeasurable h_atom3
-      have h_A_sq : AEStronglyMeasurable (fun b : M => A * (rawInd b) ^ 2) μ :=
-        h_sq.const_mul A
-      exact (ENNReal.continuous_ofReal.comp_aestronglyMeasurable h_A_sq :
-        AEStronglyMeasurable (fun b : M => ENNReal.ofReal (A * (rawInd b) ^ 2)) μ)
-    have h_f1_aemeas : AEMeasurable f1 μ := h_f1_ae_str.aemeasurable
-    have h_atom1 :
-        AEStronglyMeasurable
-          (fun b : M =>
-            ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) b *
-              Real.sqrt
-                (∑ k : Fin (Module.finrank ℝ E),
-                  ‖(trivializationAt (TensorRSModel r s ℝ E)
-                      (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt
-                        ℝ b
-                    (chartTensorRSCovariantDerivative (I := I) r s g α
-                      (fun b' => S.toCcTensor.toSection b')
-                      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b)‖ ^ 2))
-          μ :=
-      aestronglyMeasurable_pou_mul_sqrt_sum_triv_chart_cov
-        (I := I) (M := M) g r s α S
-    have h_rho_Tcov_sq_eq : ∀ b,
-        (ρ b) ^ 2 * Tcov b =
-          (((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) b *
-            Real.sqrt
-              (∑ k : Fin (Module.finrank ℝ E),
-                ‖(trivializationAt (TensorRSModel r s ℝ E)
-                    (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt
-                      ℝ b
-                  (chartTensorRSCovariantDerivative (I := I) r s g α
-                    (fun b' => S.toCcTensor.toSection b')
-                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b)‖ ^ 2)) ^ 2 := by
-      intro b
-      have h_sum_eq :
-          (∑ k : Fin (Module.finrank ℝ E),
-              ‖(trivializationAt (TensorRSModel r s ℝ E)
-                  (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt
-                    ℝ b
-                (chartTensorRSCovariantDerivative (I := I) r s g α
-                  (fun b' => S.toCcTensor.toSection b')
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b)‖ ^ 2) = Tcov b := by
-        rw [hTcov_def]
-      have h_eq_inside :
-          Real.sqrt
-              (∑ k : Fin (Module.finrank ℝ E),
-                ‖(trivializationAt (TensorRSModel r s ℝ E)
-                    (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt
-                      ℝ b
-                  (chartTensorRSCovariantDerivative (I := I) r s g α
-                    (fun b' => S.toCcTensor.toSection b')
-                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b)‖ ^ 2) =
-            Real.sqrt (Tcov b) := by
-        rw [h_sum_eq]
-      rw [hρ_def, h_eq_inside, mul_pow,
-        show Real.sqrt (Tcov b) ^ 2 = Tcov b from Real.sq_sqrt (hTcov_nn b)]
-    have h_f2_ae_str : AEStronglyMeasurable f2 μ := by
-      have h_sq : AEStronglyMeasurable (fun b : M => (ρ b) ^ 2 * Tcov b) μ := by
-        have hfun_eq :
-            (fun b : M => (ρ b) ^ 2 * Tcov b) =
-              (fun b : M =>
-                (((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) b *
-                  Real.sqrt
-                    (∑ k : Fin (Module.finrank ℝ E),
-                      ‖(trivializationAt (TensorRSModel r s ℝ E)
-                          (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt
-                            ℝ b
-                        (chartTensorRSCovariantDerivative (I := I) r s g α
-                          (fun b' => S.toCcTensor.toSection b')
-                          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b)‖ ^ 2)) ^ 2) := by
-          funext b; exact h_rho_Tcov_sq_eq b
-        rw [hfun_eq]
-        exact (continuous_pow 2).comp_aestronglyMeasurable h_atom1
-      have h_B_sq : AEStronglyMeasurable
-          (fun b : M => B * ((ρ b) ^ 2 * Tcov b)) μ := h_sq.const_mul B
-      have hrearr : (fun b : M => B * ((ρ b) ^ 2 * Tcov b)) =
-          (fun b : M => B * (ρ b) ^ 2 * Tcov b) := by
-        funext b; ring
-      rw [hrearr] at h_B_sq
-      exact ENNReal.continuous_ofReal.comp_aestronglyMeasurable h_B_sq
-    have h_f2_aemeas : AEMeasurable f2 μ := h_f2_ae_str.aemeasurable
-    have h_split12 :
-        ∫⁻ b, f1 b + f2 b + f3 b ∂μ =
-          ∫⁻ b, f1 b ∂μ + ∫⁻ b, f2 b + f3 b ∂μ := by
-      have hg_eq :
-          (fun b : M => f1 b + f2 b + f3 b) =
-            (fun b : M => f1 b + (f2 b + f3 b)) := by
-        funext b; rw [add_assoc]
-      rw [show (∫⁻ b, f1 b + f2 b + f3 b ∂μ) =
-          ∫⁻ b, f1 b + (f2 b + f3 b) ∂μ from by rw [hg_eq]]
-      exact lintegral_add_left' h_f1_aemeas _
-    have h_split23 :
-        ∫⁻ b, f2 b + f3 b ∂μ = ∫⁻ b, f2 b ∂μ + ∫⁻ b, f3 b ∂μ :=
-      lintegral_add_left' h_f2_aemeas _
-    rw [h_split12, h_split23]
-    have h_G4_S : eLpNorm rawInd 2 μ ≤ ENNReal.ofReal C₄ * (‖S‖₊ : ℝ≥0∞) := by
-      have := h_G4 S Idx Jdx
-      have h_fun_eq :
-          (fun b : M =>
-            (tsupport (fun x : M =>
-                ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)).indicator
-              (fun b' : M =>
-                scalarOnE (I := I) α
-                  (tensorChartComponentRaw (I := I) (M := M)
-                    g r s S.toCcTensor α Idx Jdx)
-                  (extChartAt I α b')) b) = rawInd := by
-        funext b; rfl
-      rw [h_fun_eq] at this
-      exact this
-    have h_f1_int : ∫⁻ b, f1 b ∂μ ≤ ENNReal.ofReal (A * C₄ ^ 2 * ‖S‖ ^ 2) := by
-      have h_f1_eq :
-          ∀ b, f1 b = ENNReal.ofReal A * (‖rawInd b‖ₑ : ℝ≥0∞) ^ 2 := by
-        intro b
-        have h_enn_sq : (‖rawInd b‖ₑ : ℝ≥0∞) ^ 2 =
-            ENNReal.ofReal ((rawInd b) ^ 2) := by
-          rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _), sq_abs]
-        change ENNReal.ofReal (A * (rawInd b) ^ 2) =
-          ENNReal.ofReal A * (‖rawInd b‖ₑ : ℝ≥0∞) ^ 2
-        rw [h_enn_sq, ENNReal.ofReal_mul hA_nn]
-      have h_int_eq :
-          ∫⁻ b, f1 b ∂μ =
-            ENNReal.ofReal A * ∫⁻ b, (‖rawInd b‖ₑ : ℝ≥0∞) ^ 2 ∂μ := by
-        rw [show (∫⁻ b, f1 b ∂μ) =
-            ∫⁻ b, ENNReal.ofReal A * (‖rawInd b‖ₑ : ℝ≥0∞) ^ 2 ∂μ from by
-          refine lintegral_congr ?_; intro b; exact h_f1_eq b]
-        exact lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
-      have h_G4_sq : (eLpNorm rawInd 2 μ) ^ 2 ≤
-          ENNReal.ofReal (C₄ ^ 2 * ‖S‖ ^ 2) := by
-        have h_pow_mono := pow_le_pow_left' h_G4_S 2
-        have h_pow_rhs :
-            (ENNReal.ofReal C₄ * (‖S‖₊ : ℝ≥0∞)) ^ 2 =
-              ENNReal.ofReal (C₄ ^ 2 * ‖S‖ ^ 2) := by
-          rw [mul_pow, ← ENNReal.ofReal_pow hC₄_nn,
-            show ((‖S‖₊ : ℝ≥0∞)) ^ 2 = ENNReal.ofReal (‖S‖ ^ 2) from by
-              rw [show ((‖S‖₊ : ℝ≥0∞)) = ENNReal.ofReal ‖S‖ from
-                  coe_nnnorm_eq_ofReal_norm S,
-                ← ENNReal.ofReal_pow (norm_nonneg _)],
-            ← ENNReal.ofReal_mul (by positivity)]
-        rw [h_pow_rhs] at h_pow_mono
-        exact h_pow_mono
-      have h_G4_sq_lint :
-          ∫⁻ b, (‖rawInd b‖ₑ : ℝ≥0∞) ^ 2 ∂μ ≤
-            ENNReal.ofReal (C₄ ^ 2 * ‖S‖ ^ 2) := by
-        rw [← DifferentialGeometry.Analysis.Integration.eLpNorm_two_sq_eq_lintegral_enorm_sq
-          rawInd (aestronglyMeasurable_of_eLpNorm_ne_top
-            (h_G4_S.trans_lt (by finiteness)).ne)]
-        exact h_G4_sq
-      calc ∫⁻ b, f1 b ∂μ
-          = ENNReal.ofReal A * ∫⁻ b, (‖rawInd b‖ₑ : ℝ≥0∞) ^ 2 ∂μ := h_int_eq
-        _ ≤ ENNReal.ofReal A * ENNReal.ofReal (C₄ ^ 2 * ‖S‖ ^ 2) :=
-            mul_le_mul_of_nonneg_left h_G4_sq_lint (zero_le)
-        _ = ENNReal.ofReal (A * (C₄ ^ 2 * ‖S‖ ^ 2)) :=
-            (ENNReal.ofReal_mul hA_nn).symm
-        _ = ENNReal.ofReal (A * C₄ ^ 2 * ‖S‖ ^ 2) := by congr 1; ring
-    have h_G2_S := h_G2 S
-    have h_f2_int : ∫⁻ b, f2 b ∂μ ≤ ENNReal.ofReal (B * C₂ ^ 2 * ‖S‖ ^ 2) := by
-      set h2 : M → ℝ := fun b : M =>
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) b *
-          Real.sqrt
-            (∑ k : Fin (Module.finrank ℝ E),
-              ‖(trivializationAt (TensorRSModel r s ℝ E)
-                  (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt
-                    ℝ b
-                (chartTensorRSCovariantDerivative (I := I) r s g α
-                  (fun b' => S.toCcTensor.toSection b')
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b)‖ ^ 2)
-        with hh2_def
-      have h_f2_eq :
-          ∀ b, f2 b = ENNReal.ofReal B * (‖h2 b‖ₑ : ℝ≥0∞) ^ 2 := by
-        intro b
-        have h_rho_Tcov : (ρ b) ^ 2 * Tcov b = (h2 b) ^ 2 := h_rho_Tcov_sq_eq b
-        have h_enn_sq : (‖h2 b‖ₑ : ℝ≥0∞) ^ 2 =
-            ENNReal.ofReal ((h2 b) ^ 2) := by
-          rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _), sq_abs]
-        change ENNReal.ofReal (B * (ρ b) ^ 2 * Tcov b) =
-          ENNReal.ofReal B * (‖h2 b‖ₑ : ℝ≥0∞) ^ 2
-        rw [h_enn_sq, show B * (ρ b) ^ 2 * Tcov b = B * ((ρ b) ^ 2 * Tcov b)
-          from by ring, h_rho_Tcov, ENNReal.ofReal_mul hB_nn]
-      have h_int_eq :
-          ∫⁻ b, f2 b ∂μ =
-            ENNReal.ofReal B * ∫⁻ b, (‖h2 b‖ₑ : ℝ≥0∞) ^ 2 ∂μ := by
-        rw [show (∫⁻ b, f2 b ∂μ) =
-            ∫⁻ b, ENNReal.ofReal B * (‖h2 b‖ₑ : ℝ≥0∞) ^ 2 ∂μ from by
-          refine lintegral_congr ?_; intro b; exact h_f2_eq b]
-        exact lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
-      have h_G2_sq : (eLpNorm h2 2 μ) ^ 2 ≤
-          ENNReal.ofReal (C₂ ^ 2 * ‖S‖ ^ 2) := by
-        have h_pow_mono := pow_le_pow_left' h_G2_S 2
-        have h_pow_rhs :
-            (ENNReal.ofReal C₂ * (‖S‖₊ : ℝ≥0∞)) ^ 2 =
-              ENNReal.ofReal (C₂ ^ 2 * ‖S‖ ^ 2) := by
-          rw [mul_pow, ← ENNReal.ofReal_pow hC₂_nn,
-            show ((‖S‖₊ : ℝ≥0∞)) ^ 2 = ENNReal.ofReal (‖S‖ ^ 2) from by
-              rw [show ((‖S‖₊ : ℝ≥0∞)) = ENNReal.ofReal ‖S‖ from
-                  coe_nnnorm_eq_ofReal_norm S,
-                ← ENNReal.ofReal_pow (norm_nonneg _)],
-            ← ENNReal.ofReal_mul (by positivity)]
-        rw [h_pow_rhs] at h_pow_mono
-        exact h_pow_mono
-      have h_G2_sq_lint :
-          ∫⁻ b, (‖h2 b‖ₑ : ℝ≥0∞) ^ 2 ∂μ ≤
-            ENNReal.ofReal (C₂ ^ 2 * ‖S‖ ^ 2) := by
-        rw [← DifferentialGeometry.Analysis.Integration.eLpNorm_two_sq_eq_lintegral_enorm_sq
-          h2 h_atom1]
-        exact h_G2_sq
-      calc ∫⁻ b, f2 b ∂μ
-          = ENNReal.ofReal B * ∫⁻ b, (‖h2 b‖ₑ : ℝ≥0∞) ^ 2 ∂μ := h_int_eq
-        _ ≤ ENNReal.ofReal B * ENNReal.ofReal (C₂ ^ 2 * ‖S‖ ^ 2) :=
-            mul_le_mul_of_nonneg_left h_G2_sq_lint (zero_le)
-        _ = ENNReal.ofReal (B * (C₂ ^ 2 * ‖S‖ ^ 2)) :=
-            (ENNReal.ofReal_mul hB_nn).symm
-        _ = ENNReal.ofReal (B * C₂ ^ 2 * ‖S‖ ^ 2) := by congr 1; ring
-    have h_f3_int : ∫⁻ b, f3 b ∂μ ≤ ENNReal.ofReal (C₃ * ‖S‖ ^ 2) := by
-      set TIP : M → ℝ := fun b : M =>
-        tensorInnerPointwise (I := I) (M := M) g r s b
-          (S.toCcTensor.toFun b) (S.toCcTensor.toFun b) with hTIP_def
-      have hTIP_nn : ∀ b, 0 ≤ TIP b := fun b =>
-        tensorInnerPointwise_nonneg (I := I) (M := M) g r s b _
-      have h_pt_f3 : ∀ b, B * (ρ b) ^ 2 * Tchr b ≤ C₃ * TIP b := by
-        intro b
-        by_cases hb : b ∈ tsupport (fun x : M =>
-            ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)
-        · have h_rho_le_one : ρ b ≤ 1 := by
-            rw [hρ_def]; exact (chartAtlasPOU I M).le_one α b
-          have h_rho_nn_b : 0 ≤ ρ b := hρ_nn b
-          have h_rho_sq_le_one : (ρ b) ^ 2 ≤ 1 := by
-            rw [sq]
-            calc ρ b * ρ b ≤ 1 * 1 :=
-                  mul_le_mul h_rho_le_one h_rho_le_one h_rho_nn_b zero_le_one
-              _ = 1 := by ring
-          have h_Tchr_TIP_b : Tchr b ≤ Cchr * TIP b := by
-            rw [hTchr_def, hTIP_def]; exact h_Tchr_TIP S.toCcTensor hb
-          have h_Tchr_nn_b : 0 ≤ Tchr b := hTchr_nn b
-          have h_B_rho_sq_le : B * (ρ b) ^ 2 ≤ B := by
-            have : B * (ρ b) ^ 2 ≤ B * 1 :=
-              mul_le_mul_of_nonneg_left h_rho_sq_le_one hB_nn
-            linarith
-          calc B * (ρ b) ^ 2 * Tchr b
-              ≤ B * Tchr b := mul_le_mul_of_nonneg_right h_B_rho_sq_le h_Tchr_nn_b
-            _ ≤ B * (Cchr * TIP b) := mul_le_mul_of_nonneg_left h_Tchr_TIP_b hB_nn
-            _ = C₃ * TIP b := by rw [hC₃_def]; ring
-        · have h_ρ_zero : ρ b = 0 := by
-            by_contra hne; exact hb (subset_tsupport _ hne)
-          have hRHS_nn : 0 ≤ C₃ * TIP b := mul_nonneg hC₃_nn (hTIP_nn b)
-          rw [h_ρ_zero]; simpa using hRHS_nn
-      have h_pt_enn3 : ∀ b, f3 b ≤ ENNReal.ofReal (C₃ * TIP b) := by
-        intro b
-        rw [hf3_def]
-        exact ENNReal.ofReal_le_ofReal (h_pt_f3 b)
-      have h_mono : ∫⁻ b, f3 b ∂μ ≤ ∫⁻ b, ENNReal.ofReal (C₃ * TIP b) ∂μ :=
-        lintegral_mono h_pt_enn3
-      have h_TIP_int : Integrable TIP μ := by
-        rw [hμ_def, hTIP_def]
-        exact SmoothCcTensor.integrable_inner_cross (I := I) (M := M)
-          S.toCcTensor S.toCcTensor
-      have h_CTIP_int : Integrable (fun b => C₃ * TIP b) μ := h_TIP_int.const_mul C₃
-      have h_CTIP_ae_nn : 0 ≤ᵐ[μ] (fun b => C₃ * TIP b) :=
-        Filter.Eventually.of_forall (fun b => mul_nonneg hC₃_nn (hTIP_nn b))
-      have h_lint_to_int :
-          ∫⁻ b, ENNReal.ofReal (C₃ * TIP b) ∂μ =
-            ENNReal.ofReal (∫ b, C₃ * TIP b ∂μ) :=
-        (MeasureTheory.ofReal_integral_eq_lintegral_ofReal h_CTIP_int h_CTIP_ae_nn).symm
-      have h_int_TIP_le : ∫ b, TIP b ∂μ ≤ ‖S‖ ^ 2 := by
-        have h_l2_eq : ∫ b, TIP b ∂μ = ‖S.toCcTensor‖ ^ 2 := by
-          rw [hTIP_def, hμ_def]
-          have h_eq : ∫ b,
-              tensorInnerPointwise (I := I) (M := M) g r s b
-                (S.toCcTensor.toFun b) (S.toCcTensor.toFun b)
-              ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-            tensorL2Inner (I := I) (M := M) g r s
-              S.toCcTensor.toFun S.toCcTensor.toFun := rfl
-          rw [h_eq, ← SmoothCcTensor.norm_sq_eq_inner_self
-            (I := I) (M := M) S.toCcTensor]
-        rw [h_l2_eq]
-        exact SmoothCcTensorH1.l2NormSq_le_h1NormSq S
-      have h_int_CTIP_le : ∫ b, C₃ * TIP b ∂μ ≤ C₃ * ‖S‖ ^ 2 := by
-        rw [integral_const_mul]
-        exact mul_le_mul_of_nonneg_left h_int_TIP_le hC₃_nn
-      calc ∫⁻ b, f3 b ∂μ
-          ≤ ∫⁻ b, ENNReal.ofReal (C₃ * TIP b) ∂μ := h_mono
-        _ = ENNReal.ofReal (∫ b, C₃ * TIP b ∂μ) := h_lint_to_int
-        _ ≤ ENNReal.ofReal (C₃ * ‖S‖ ^ 2) :=
-            ENNReal.ofReal_le_ofReal h_int_CTIP_le
-    have h_sum_le :
-        ∫⁻ b, f1 b ∂μ + (∫⁻ b, f2 b ∂μ + ∫⁻ b, f3 b ∂μ) ≤
-          ENNReal.ofReal (A * C₄ ^ 2 * ‖S‖ ^ 2) +
-            (ENNReal.ofReal (B * C₂ ^ 2 * ‖S‖ ^ 2) +
-              ENNReal.ofReal (C₃ * ‖S‖ ^ 2)) :=
-      add_le_add h_f1_int (add_le_add h_f2_int h_f3_int)
-    refine h_sum_le.trans ?_
-    have hA_sq_nn : 0 ≤ A * C₄ ^ 2 * ‖S‖ ^ 2 :=
-      mul_nonneg (mul_nonneg hA_nn (sq_nonneg _)) (sq_nonneg _)
-    have hB_sq_nn : 0 ≤ B * C₂ ^ 2 * ‖S‖ ^ 2 :=
-      mul_nonneg (mul_nonneg hB_nn (sq_nonneg _)) (sq_nonneg _)
-    have hC3_sq_nn : 0 ≤ C₃ * ‖S‖ ^ 2 := mul_nonneg hC₃_nn (sq_nonneg _)
-    rw [← ENNReal.ofReal_add hB_sq_nn hC3_sq_nn,
-      ← ENNReal.ofReal_add hA_sq_nn (add_nonneg hB_sq_nn hC3_sq_nn)]
-    refine ENNReal.ofReal_le_ofReal ?_
-    rw [hC_sq_def]; exact le_of_eq (by ring)
+    exact eLpNorm_sqrt_sq_le_of_three_atoms μ Tinner rawInd h2 TIP
+      A B C₃ C₄ C₂ ‖S‖ hA_nn hB_nn hC₃_nn hC₄_nn hC₂_nn (norm_nonneg S)
+      hTinner_nn
+      (Sobolev.EquivalenceReverse.continuous_sqrt_g_inner_gradFun_self g
+        (tensorChartComponentScalar_contMDiff g r s S.toCcTensor α Idx Jdx)).aestronglyMeasurable
+      h_G4_S h_G2_S h_TIP_int hTIP_nn h_int_TIP_le h_pt3
   have h_eLpNorm_le := eLpNorm_two_le_ofReal_sqrt
     (μ := μ) (f := TinnerSqrt) (mul_nonneg hC_sq_nn (sq_nonneg _)) h_sq_bound
   refine h_eLpNorm_le.trans ?_
   have hS_nn : 0 ≤ ‖S‖ := norm_nonneg _
   have h_sqrt_fact : Real.sqrt (C_sq * ‖S‖ ^ 2) = C * ‖S‖ := by
-    rw [hC_def, Real.sqrt_mul hC_sq_nn,
-      show ‖S‖ ^ 2 = ‖S‖ * ‖S‖ from by ring, Real.sqrt_mul_self hS_nn]
+    change Real.sqrt (C_sq * ‖S‖ ^ 2) = Real.sqrt C_sq * ‖S‖
+    rw [Real.sqrt_mul hC_sq_nn, pow_two, Real.sqrt_mul_self hS_nn]
   rw [h_sqrt_fact, ENNReal.ofReal_mul hC_nn,
     show ENNReal.ofReal ‖S‖ = (‖S‖₊ : ℝ≥0∞) from
       (coe_nnnorm_eq_ofReal_norm S).symm]

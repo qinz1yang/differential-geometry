@@ -950,16 +950,18 @@ theorem hgapJF8_locCR_of_producers_J16_J6W_CH2 {P : OrientedThreeStage.{u}} {g :
   intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
     hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
     hQρ hroom hball hdistσ hfin hlt
-  obtain ⟨hK, hDx⟩ :=
+  have hOpen :=
     hOpenF8J A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm
     hT₀l    seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ
     hroom hball hdistσ hfin hlt
+  rcases hOpen with ⟨hK, hDx⟩
   -- D-7：records / J4 / J5 / J8 取 KNOM 的一次 `choose_spec`（固定档 ζ = δ₀ = 1/(n+1)、Rn = n+1、m₀ = n+2）
-  obtain ⟨p, recordsK0, hcan0, hδ, hacc, hrad, hord, -, hJ80, -, -, hnom⟩ :=
+  have hcutoff :=
     Classical.choose_spec (diagonalPack_nom_CXKN (H := F.tower.history) records
       (fun n => 1 / ((n : ℝ) + 1) ^ 2) (fun n => (n : ℝ) + 1) (fun n => 1 / ((n : ℝ) + 1))
       (fun n => 1 / ((n : ℝ) + 1)) (fun n => n + 2) (fun n => ⟨by positivity, le_rfl⟩)
       (fun n => by positivity) (fun n => by positivity) ha₀ (fun _ => 0) hP5L hδq hanti) T₀ hT₀' ind
+  rcases hcutoff with ⟨p, recordsK0, hcan0, hδ, hacc, hrad, hord, -, hJ80, -, -, hnom⟩
   let recordsK : ∀ n (i : Fin (Ho n).eventCount), c n * (aSeed n : ℝ) ≤ (Ho n).time i.succ →
       GeometricCutoffRecord (Ho n).toHistory i (p n) :=
     fun n i hi => recordsK0 n i ((hT₀l n).trans hi)
@@ -967,9 +969,8 @@ theorem hgapJF8_locCR_of_producers_J16_J6W_CH2 {P : OrientedThreeStage.{u}} {g :
     fun n i hi b => hcan0 n i _ b
   have hJ8 : ∀ n i hi b, 1 ≤ a₀ * ((recordsK n i hi).static b).neck.scale :=
     fun n i hi b => hJ80 n i _ b
-  have hTnoEq : ∀ n, (Tno n : ℝ) = c n * (Tn n : ℝ) := fun n => by
-    have : (Tn n : ℝ) = (Tno n : ℝ) / c n := rfl
-    rw [this]; field_simp [(hc n).ne']
+  have hTnoEq : ∀ n, (Tno n : ℝ) = c n * (Tn n : ℝ) :=
+    fun n => ((Ho n).mul_rescaleTime_P6X (hc n) (Tno n)).symm
   -- D-25-3：J6 欠账落在实际调用处——在 SCRS⁺ 解包的实际 `records` 上同时绑定三项，再喂 J6
   have hwit : ∀ n i hi b, ((recordsK n i hi).static b).neck.scale =
       ((records (ind n) i).static b).neck.scale :=
@@ -987,16 +988,18 @@ theorem hgapJF8_locCR_of_producers_J16_J6W_CH2 {P : OrientedThreeStage.{u}} {g :
         rw [div_eq_mul_inv] at this
         exact this)
   have hCWS := hK p recordsK hcan hδ hacc hrad hord hJ8 hwit hJ6
-  obtain ⟨κd, hκd, hvolO⟩ :=
+  have hvolume :=
     hJ11F8 A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm
     hT₀l    seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ
     hroom hball hdistσ hfin hlt
     p recordsK0 hcan hδ hacc hrad hord hJ8 hwit hJ6
-  obtain ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩ :=
+  rcases hvolume with ⟨κd, hκd, hvolO⟩
+  have hregionalVolume :=
     hJ15F8 A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm
     hT₀l    seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ
     hroom hball hdistσ hfin hlt
     p recordsK0 hcan hδ hacc hrad hord hJ8 hwit hJ6
+  rcases hregionalVolume with ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩
   -- 重标度窗口 HI（年龄 `0 + τ`）⇐ 原尺度 records + 初始 HI（同 jointD 映射）
   have hpin : ∀ n (τ' : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt τ').Carrier),
       InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage τ') τ') (0 + τ') x :=
@@ -1010,11 +1013,10 @@ theorem hgapJF8_locCR_of_producers_J16_J6W_CH2 {P : OrientedThreeStage.{u}} {g :
     intro T hT
     filter_upwards [hwin T hT] with n hn
     intro v _ hv x
-    exact ⟨0 + (v : ℝ), by linarith [h1 n], hpin n v x⟩
-  have hR1 : ∀ n, 1 ≤ R n := fun n => by
-    have := hRr n
-    have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-    linarith
+    exact ⟨0 + (v : ℝ), by
+      simpa only [zero_add] using (h1 n).trans (hn.trans hv), hpin n v x⟩
+  have hR1 : ∀ n, 1 ≤ R n :=
+    fun n => (le_add_of_nonneg_left (Nat.cast_nonneg n)).trans (hRr n)
   have hRr1 : Tendsto (fun n => R n * (fun _ : ℕ => (1 : ℝ)) n ^ 2) atTop atTop := by
     simp only [one_pow, mul_one]
     exact tendsto_atTop_mono hRr (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
@@ -1022,8 +1024,8 @@ theorem hgapJF8_locCR_of_producers_J16_J6W_CH2 {P : OrientedThreeStage.{u}} {g :
     intro T hT
     filter_upwards [hwin T hT] with n hn
     have ha1 : (1 : ℝ) ≤ (σ n : ℝ) - T / R n := (h1 n).trans hn
-    calc (1 : ℝ) ≤ R n * 1 := by linarith [hR1 n]
-      _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (by linarith [hR1 n])
+    calc (1 : ℝ) ≤ R n * 1 := by simpa only [mul_one] using hR1 n
+      _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (hRpos n).le
   -- event `hclosG` ⇐ J16 `hscalU` + first exit（同 jointD）
   have hclosG := hclosG_of_firstExit_P6M4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
     (fun _ => 1) hL hsm hclock hRr1 hwin hlateR le_rfl hpin hJ16
@@ -1032,20 +1034,13 @@ theorem hgapJF8_locCR_of_producers_J16_J6W_CH2 {P : OrientedThreeStage.{u}} {g :
     intro n
     refine (hQρ n).trans ?_
     rw [RetainedCoreHistory.neckRadius_rescale_inv_sq_P6X (hc n) q]
-    have hcT : c n * (Tn n : ℝ) = (Tno n : ℝ) := by
-      change c n * ((Tno n : ℝ) / c n) = (Tno n : ℝ)
-      have hcne : c n ≠ 0 := (hc n).ne'
-      field_simp
-    rw [hcT]
+    rw [(Ho n).mul_rescaleTime_P6X (hc n) (Tno n)]
     exact mul_le_mul_of_nonneg_left (le_max_right _ _) (hc n).le
   have htimeT : ∀ n, 2 * (1 : ℝ) ^ 2 < (Tn n : ℝ) := by
     intro n
-    have h2 := htime n
-    have hcn := hc n
     change 2 * (1 : ℝ) ^ 2 < (Tno n : ℝ) / c n
-    rw [lt_div_iff₀ hcn]
-    change 2 * (1 : ℝ) ^ 2 * (r n ^ 2) < (Tno n : ℝ)
-    linarith
+    rw [one_pow, mul_one, lt_div_iff₀ (hc n)]
+    exact htime n
   have hdistC := hdistC_final_of_scaleK_P6FQ (K := K) σ y R hfin hRpos (fun n => (hlt n).le) Tn
     aSeed haT hsT has pT seedTrace L hL hroom htimeT hsm hclock hwin
     (fun n i => (records (ind n) i).rescale_P6M (c n) (hc n)) (fun n => div_pos ha₀ (hc n))
@@ -1053,7 +1048,9 @@ theorem hgapJF8_locCR_of_producers_J16_J6W_CH2 {P : OrientedThreeStage.{u}} {g :
     (fun n => (Ho n).recordsKRescale_P6X3 (hc n) (recordsK n))
     (fun n => (Ho n).hcanK_rescale_P6X3 (hc n) (recordsK n) (hcan n)) hacc hrad hord
     (fun n => (Ho n).hscaleK_rescale_P6X3 (hc n) (recordsK n) (hJ6 n)) hRQ
-    (fun n => max_le (h1 n) (by rw [div_le_iff₀ (hc n)]; linarith [hT₀l n]))
+    (fun n => max_le (h1 n) (by
+      rw [div_le_iff₀ (hc n)]
+      exact le_of_eq (mul_comm _ _)))
   have hclosGF := ObservedHistory.hclosGF_C_of_depthExt_HI_J16 Kh Tn aSeed σ haT hsT has pT
     seedTrace y R L hRpos hL hwin hdistC hRr h1 (fun _ => 0) (fun _ => le_rfl) hpin hDx
   have hQρF : ∀ n, ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ (2 : ℕ))⁻¹ ≤
@@ -1085,7 +1082,9 @@ theorem hgapJF8_locCR_of_producers_J16_J6W_CH2 {P : OrientedThreeStage.{u}} {g :
       (fun hK' => GC.LongTime.Ch11.finalSlabDerivT_of_supply_P6KT hTD le_rfl (ind n)
         (fun _ ht0 htK => GC.LongTime.Ch11.ceil_of_antitone_P6KT2 hanti
           (fun t ht => q.neckRadius_pos t ht) (le_max_right _ _) ht0 htK.le) hK') hK,
-    fun n => max_le (h1 n) (by rw [div_le_iff₀ (hc n)]; linarith [hT₀l n]),
+    fun n => max_le (h1 n) (by
+      rw [div_le_iff₀ (hc n)]
+      exact le_of_eq (mul_comm _ _)),
     hCWS, ⟨κd, hκd, hvolK_of_orig_P6CK (Ho := Ho) (c := c) hc σ y R hRpos hvolO⟩,
     ⟨1, one_pos, hpinL⟩, hdistC, ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩, hclosG, hclosGF⟩
 

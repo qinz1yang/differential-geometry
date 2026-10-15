@@ -196,7 +196,8 @@ theorem exists_local_flow_endComparison_of_unit_windows_C11SP
           (metricScalarAt ((S n).base.metric s) x)) := by
     intro s hs
     refine Eventually.of_forall fun n x => ?_
-    have hsFull : s ∈ Icc (-θ) 0 := ⟨by linarith [hs.1], hs.2⟩
+    have hsFull : s ∈ Icc (-θ) 0 :=
+      ⟨(neg_le_neg (half_le_self hθ.le)).trans hs.1, hs.2⟩
     change curvatureOperatorLowerBoundAt
       (localPullMetric ((B (f (shift n))).base.metric s) (Ψ n) (hΨ n)) x
       (metricAlgebraicCurvatureTensorAt
@@ -215,9 +216,9 @@ theorem exists_local_flow_endComparison_of_unit_windows_C11SP
       hdist⟩ :=
     exists_nonnegative_local_flow_with_end_comparison
       maps' M' hcanonical' V hp hsource S hS
-      (a := -(θ / 2)) (b := 0) (by linarith)
-      (fun s hs => ⟨by linarith [hs.1], hs.2⟩)
-      (fun s hs => ⟨by linarith [hs.1], hs.2⟩)
+      (a := -(θ / 2)) (b := 0) (neg_lt_zero.mpr (half_pos hθ))
+      (fun s hs => ⟨(neg_le_neg (half_le_self hθ.le)).trans hs.1, hs.2⟩)
+      (fun s hs => ⟨(neg_lt_neg (half_lt_self hθ)).trans_le hs.1, hs.2⟩)
       hterminal hcurv hPhi (fun n => Lambda (f (shift n)))
       (fun n => hLambdaPos (f (shift n))) hLambdaSub hpinching
       (fun n => Hc (n + N)) (fun n => xc (n + N)) (fun n => Bc (n + N)) hR₀

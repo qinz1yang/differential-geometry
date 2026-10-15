@@ -63,6 +63,22 @@ private theorem continuousWithinAt_terminal_of_uniform
   exact (dist_triangle (F q.1 q.2) (F b q.2) (F b y)).trans_lt
     ((add_lt_add (hq.1 q.2 hq.2.2) hq.2.1).trans_eq (add_halves ε))
 
+private theorem terminal_chartJet_error_lt {C ε : ℝ} (hC : 0 ≤ C) (hε : 0 < ε)
+    (r : ℕ) :
+    C * (((r : ℝ) + 1) * (ε / (2 * (C + 1) * ((r : ℝ) + 1)))) < ε := by
+  have hr : 0 < (r : ℝ) + 1 := by positivity
+  have hden : 0 < 2 * (C + 1) * ((r : ℝ) + 1) := by positivity
+  have hprod : C * (((r : ℝ) + 1) * (ε / (2 * (C + 1) * ((r : ℝ) + 1)))) ≤
+      ε / 2 := by
+    rw [← mul_div_assoc, ← mul_div_assoc]
+    apply (div_le_iff₀ hden).mpr
+    calc
+      _ ≤ ((C + 1) * ((r : ℝ) + 1)) * ε := by
+        simpa only [mul_assoc] using mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) hr.le) hε.le
+      _ = ε / 2 * (2 * (C + 1) * ((r : ℝ) + 1)) := by ring
+  exact hprod.trans_lt (half_lt_self hε)
+
 
 theorem TerminalLimitMetric.chartGram_jets_tendsto_terminal
     (L : G.TerminalLimitMetric) (p x : G.terminalRegularOpen)
@@ -115,15 +131,9 @@ theorem TerminalLimitMetric.chartGram_jets_tendsto_terminal
     calc
       _ ≤ ∑ _q ∈ Finset.range (r + 1), δ := Finset.sum_le_sum fun q hq =>
         (ht ⟨q, Finset.mem_range.mp hq⟩ z hzK).le
-      _ = _ := by simp
-  have hsmall : C * (((r : ℝ) + 1) * δ) < ε := by
-    have hden : 0 < 2 * (C + 1) * ((r : ℝ) + 1) := by positivity
-    have hprod : C * (((r : ℝ) + 1) * δ) ≤ ε / 2 := by
-      dsimp [δ]
-      rw [← mul_div_assoc, ← mul_div_assoc]
-      apply (div_le_iff₀ hden).mpr
-      nlinarith [mul_nonneg (show 0 ≤ (r : ℝ) by positivity) hε.le]
-    linarith
+      _ = _ := by simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul,
+        Nat.cast_add, Nat.cast_one]
+  have hsmall : C * (((r : ℝ) + 1) * δ) < ε := terminal_chartJet_error_lt hC hε r
   rw [L.extendedMetric_before hts, dist_comm, dist_eq_norm]
   have h := (hbound ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen)
     L.metric z hzK i j).trans (mul_le_mul_of_nonneg_left hsum hC)

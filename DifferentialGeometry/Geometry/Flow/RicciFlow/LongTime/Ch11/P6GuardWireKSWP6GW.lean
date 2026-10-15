@@ -424,7 +424,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_short_guarded_P6GW
                     (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   intro A Dd hA hDd
   obtain ⟨Cbirth, hCbirth, hP⟩ := hK hεle κ C1
-    C2 hκ Ctime Cgrad Cg (by linarith) hphi hη₃ hLc
+    C2 hκ Ctime Cgrad Cg (zero_lt_one.trans_le hCg) hphi hη₃ hLc
   obtain ⟨QB, Dcap, D₂, hQB, hD₂, Λ, Rad, Rmin, ζmin, δ₀, m₀, hΛ, hζ, hδ₀, hmain⟩ :=
     hP A Dd hA hDd
   refine ⟨QB, Dcap, D₂, Rad, hQB, hD₂, fun l hl σ₁ σ₂ h12 hσ₂ Dw hDw hdl hUl => ?_⟩
@@ -451,21 +451,22 @@ theorem ObservedHistory.hsliceR_lateHI_core_short_guarded_P6GW
     have hq : (n : ℝ) + 1 ≤ max ((n : ℝ) + 1) (Q n) := le_max_left _ _
     have hn0 : (0 : ℝ) ≤ n := n.cast_nonneg
     refine ⟨?_, hbA i hi b⟩
-    calc max ((n : ℝ) + 1) (Q n) = max ((n : ℝ) + 1) (Q n) * 1 := by ring
+    calc max ((n : ℝ) + 1) (Q n) = max ((n : ℝ) + 1) (Q n) * 1 := by rw [mul_one]
       _ ≤ max ((n : ℝ) + 1) (Q n) * (((n : ℝ) + 1) * Cbirth) :=
-        mul_le_mul_of_nonneg_left hC1 (by linarith)
-      _ = ((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n) * Cbirth := by ring
+        mul_le_mul_of_nonneg_left hC1 ((add_nonneg hn0 zero_le_one).trans hq)
+      _ = ((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n) * Cbirth := by ac_rfl
       _ ≤ ((recordsK n i hi).static b).neck.scale * Cbirth :=
         mul_le_mul_of_nonneg_right hs hCbirth.le
-      _ = Cbirth * ((recordsK n i hi).static b).neck.scale := by ring
-  have hT1 : 0 < -σ₁ := by linarith
+      _ = Cbirth * ((recordsK n i hi).static b).neck.scale := mul_comm _ _
+  have hT1 : 0 < -σ₁ := neg_pos.mpr (h12.trans_lt hσ₂)
   have hRσ : ∀ᶠ n in atTop, Λ - σ₁ ≤ R n * σ n := by
     filter_upwards [hwin (max (Λ - σ₁) 1) (lt_max_of_lt_right one_pos)] with n hn
     have ha0 : (0 : ℝ) ≤ aSeed n := (aSeed n).2.1
     have hRn := hRpos n
-    have h1 : max (Λ - σ₁) 1 / R n ≤ σ n := by linarith
+    have h1 : max (Λ - σ₁) 1 / R n ≤ σ n :=
+      (le_add_of_nonneg_left ha0).trans (le_sub_iff_add_le.mp hn)
     rw [div_le_iff₀ hRn] at h1
-    nlinarith [le_max_left (Λ - σ₁) 1]
+    exact (le_max_left (Λ - σ₁) 1).trans (by simpa only [mul_comm] using h1)
   filter_upwards [Filter.Eventually.filter_mono hl hδ, Filter.Eventually.filter_mono hl hrad',
     Filter.Eventually.filter_mono hl hord', Filter.Eventually.filter_mono hl hacc',
     Filter.Eventually.filter_mono hl hbirth,
@@ -484,7 +485,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_short_guarded_P6GW
   have hT₀v : T₀ n ≤ v - θ₀ / R n := by
     have : (θ₀ - σ₁) / R n = θ₀ / R n - σ₁ / R n := sub_div _ _ _
     rw [this] at e11
-    linarith
+    linarith only [e11, hv1]
   have hlast : (K n).toHistory.activeStage v ≠ Fin.last (K n).eventCount := by
     intro h
     have h1 := ObservedHistory.activeStage_time_le (K n).toHistory v
@@ -494,7 +495,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_short_guarded_P6GW
     have h3 : (v : ℝ) ≤ t n := by rw [← hσ n]; exact hvt
     have h4 := htj n
     change (K n).time (Fin.last (K n).eventCount) ≤ (v : ℝ) at h1
-    linarith
+    exact (not_lt_of_ge (h2.trans (h1.trans h3))) h4
   obtain ⟨j', hj'⟩ := Fin.exists_castSucc_eq.mpr hlast
   have ht1 : (K n).time j'.castSucc < v := by
     change (K n).toHistory.time j'.castSucc < v
@@ -528,15 +529,15 @@ theorem ObservedHistory.hsliceR_lateHI_core_short_guarded_P6GW
       mul_le_mul_of_nonneg_left hv1 (hRpos n).le
     have hRne := (hRpos n).ne'
     have heq : R n * ((σ n : ℝ) + σ₁ / R n) = R n * σ n + σ₁ := by
-      field_simp
-    linarith
+      rw [mul_add, mul_comm (R n) (σ₁ / R n), div_mul_cancel₀ _ hRne]
+    exact (sub_le_iff_le_add.mp e7).trans (heq ▸ hRv)
   have hL0 : 0 ≤ L n / 4 / Real.sqrt (R n) := by
-    have : 0 < Dd := hDd
-    have : 0 ≤ L n := by linarith
-    positivity
+    have hLn : 0 ≤ L n := (mul_nonneg (by norm_num) hDd.le).trans e9
+    exact div_nonneg (div_nonneg hLn (by norm_num)) (Real.sqrt_nonneg _)
   refine hmain (K n) (T₀ n) (recordsK n) (hcanK n) e2 e3 e4 (hpinchK0 n) (recordsF n)
     (1 / ((n : ℝ) + 1)) (hδF n) e1 (max ((n : ℝ) + 1) (Q n)) (a₀ n)
-    (lt_of_lt_of_le (by positivity) (le_max_left _ _)) (fun x => (hHI n x).1)
+    (lt_of_lt_of_le (add_pos_of_nonneg_of_pos n.cast_nonneg zero_lt_one)
+      (le_max_left _ _)) (fun x => (hHI n x).1)
     (fun x => (hHI n x).2) e5 j'
     (fun i _ y' t' ht hR' => hslabK n i (Fin.castSucc_lt_last i) y' t' ht
       ((le_max_right _ _).trans_lt hR')) v ht1 ht2
@@ -551,11 +552,11 @@ theorem ObservedHistory.hsliceR_lateHI_core_short_guarded_P6GW
     hRw
   rw [add_assoc]
   refine add_le_add le_rfl ?_
-  rw [← ENNReal.ofReal_add hL0 (by positivity)]
+  rw [← ENNReal.ofReal_add hL0 (div_nonneg hDd.le (Real.sqrt_nonneg _))]
   refine ENNReal.ofReal_le_ofReal ?_
   have hsq : 0 < Real.sqrt (R n) := Real.sqrt_pos.2 (hRpos n)
   rw [← add_div]
-  exact div_le_div_of_nonneg_right (by linarith) hsq.le
+  exact div_le_div_of_nonneg_right (by linarith only [e9]) hsq.le
 
 /-- consumer（G3a，`_P6GW`）：guarded K-SW 无 binder，直接喂 guarded T1 壳的 `hK`。 -/
 example {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2) : KSWGuarded_P6GW.{u} θ₀ :=

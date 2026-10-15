@@ -102,7 +102,7 @@ theorem standard_uniform_terminal_compact_flows :
     hs S T hT hTα hTS
   refine ⟨G, hEq, hzero, hc, he, hCov, hLip, hj, hpde, hgram, hclosed, htrunc, hjets, ?_⟩
   intro north R hR hlarge
-  have hRtwo : 2 < R := by linarith [le_max_right transitionEnd 2]
+  have hRtwo : 2 < R := by linarith only [hR, le_max_right transitionEnd 2]
   have hcurv : ∀ k : ℕ, ∀ x : S3,
       Real.sqrt (normSq0S (compactDoubleTruncationMetric north R hR (G T)) x (4 + k)
         (iterCov (compactDoubleTruncationMetric north R hR (G T)) 4

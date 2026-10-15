@@ -53,11 +53,13 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
 private lemma chooseSmoothCcTensorAt_eq
     (g : SmoothRiemannianMetric I M) (r a : ℕ) (x : M) (v : TensorRSSpace r a I x) :
-    (chooseSmoothCcTensorAt (I := I) (M := M) g r a x v).toSection x = v :=
-  letI : NormedAddCommGroup (TensorRSModel r a ℝ E) :=
+    (chooseSmoothCcTensorAt (I := I) (M := M) g r a x v).toSection x = v := by
+  let : NormedAddCommGroup (TensorRSModel r a ℝ E) :=
     Tensor0SBundle.tensorRSModelNormedAddCommGroup r a
-  letI : NormedSpace ℝ (TensorRSModel r a ℝ E) := Tensor0SBundle.tensorRSModelNormedSpace r a
-  Classical.choose_spec (ContMDiffSection.exists_eq_at (I := I) (F := TensorRSModel r a ℝ E)
+  let : NormedSpace ℝ (TensorRSModel r a ℝ E) := Tensor0SBundle.tensorRSModelNormedSpace r a
+  change (Classical.choose (ContMDiffSection.exists_eq_at (I := I) (F := TensorRSModel r a ℝ E)
+    (V := fun z : M => TensorRSSpace r a I z) (n := (⊤ : ℕ∞)) x v)) x = v
+  exact Classical.choose_spec (ContMDiffSection.exists_eq_at (I := I) (F := TensorRSModel r a ℝ E)
     (V := fun z : M => TensorRSSpace r a I z) (n := (⊤ : ℕ∞)) x v)
 
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup

@@ -195,14 +195,13 @@ theorem torEta_enclosure_FXC1 (j x : Tor_FXC1 Λ) {a : ℝ}
     (h : ‖torEta_FXC1 Λ R j x‖ < a) :
     @dist _ ((torMS_FXC1 Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist x j < a + 1 / 10 ^ 7 := by
   have hb := (torEta_dist_bounds_FXC1 Λ hR hβ2 hβ2s hLp j x j
-    (by simpa using torRescaledBall_FXC1 Λ hR hx)
+    (torRescaledBall_FXC1 Λ hR hx)
     (by
       rw [@dist_self _ (torMS_FXC1 Λ).toPseudoMetricSpace j]
-      positivity)).2
+      exact mul_pos (by norm_num) hR)).2
   rw [torEta_center_FXC1, sub_zero] at hb
-  have hε := torEps_le_FXC1 Λ hR hβ2s hL2
   change R⁻¹ * dist x j < a + 1 / 10 ^ 7
-  linarith
+  exact hb.trans_lt (add_lt_add_of_lt_of_le h (torEps_le_FXC1 Λ hR hβ2s hL2))
 
 include hR hβ2 hβ2s hL2 hLp in
 /-- **The LC83 circle chart of the flat torus at `j`** (normalized scale `R⁻¹ d`): the LC83

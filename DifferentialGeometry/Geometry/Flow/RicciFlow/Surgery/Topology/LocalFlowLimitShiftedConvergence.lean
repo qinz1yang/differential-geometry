@@ -119,7 +119,9 @@ theorem tendsto_metricDerivNormSupOn_localPull_shifted_to_zero_of_time_lipschitz
     have h1 := himg ⟨y, hmemV y, rfl⟩
     have hb : F.map (ψ i) P.basepoint = (X.obj (f (ψ i))).basepoint := F.basepoint_map (ψ i)
     rw [hb] at h1
-    exact riemannianClosedBallOf_mono _ _ (by push_cast; linarith) h1
+    exact riemannianClosedBallOf_mono _ _ (by
+      push_cast
+      linarith only [(Nat.cast_nonneg k : (0 : ℝ) ≤ k)]) h1
   have hZ : ∀ x ∈ u, ∀ q : ℕ, q ≤ p → metricDerivNorm q (P.metric.restrictOpen (V k))
       (localPullMetric (h k (f (ψ i)) 0) (φ k (ψ i) hi) (hφ k (ψ i) hi))
       (localPullMetric (h k (f (ψ i)) 0) (φ k (ψ i) hi) (hφ k (ψ i) hi)) x ≤ 1 / 2 := by
@@ -146,12 +148,12 @@ theorem tendsto_metricDerivNormSupOn_localPull_shifted_to_zero_of_time_lipschitz
       · simp [hv]
       · exact (Z.pos x v hv).le
     norm_num
-    constructor <;> linarith [hb.1, hb.2]
+    constructor <;> linarith only [hnn, hb.1, hb.2]
   have hcov : ∀ x ∈ u, ∀ q : ℕ, 1 ≤ q → q ≤ p → metricCovDerivNorm q g₁ Z x ≤ 1 := by
     intro x hx q hq1 hqp
     obtain ⟨q', rfl⟩ := Nat.exists_eq_add_of_le' hq1
     rw [← metricDerivNorm_succ_self_reference]
-    linarith [hZ x hx _ hqp]
+    linarith only [hZ x hx _ hqp]
   have hlipK : ∀ r : ℕ, r ≤ p → metricDerivNormSupOn K r A Z Z ≤ L' * |σi - 0| := by
     intro r hr
     refine metricDerivNormSupOn_le_of_forall K r _ _ _ _ (by positivity) fun a ha x _ => ?_
@@ -170,10 +172,10 @@ theorem tendsto_metricDerivNormSupOn_localPull_shifted_to_zero_of_time_lipschitz
     rw [lt_div_iff₀ hpos] at hlt
     have h1 := mul_le_mul_of_nonneg_right
       (le_add_of_nonneg_right zero_le_one : Λ * L' ≤ Λ * L' + 1) (abs_nonneg (σi - 0))
-    nlinarith
+    nlinarith only [h1, hlt]
   refine lt_of_le_of_lt (metricDerivNormSupOn_le_of_forall K p _ _ _
     (Λ * (L' * |σi - 0|) + metricDerivNormSupOn K p Z g₁ g₁)
-    (by positivity) fun a ha x hx => ?_) (by linarith)
+    (by positivity) fun a ha x hx => ?_) (by linarith only [hsmall, hS2])
   exact (metricDerivNorm_triangle a A Z _ g₁ x).trans (add_le_add
     ((derivNorm_le_sup hK ha A Z g₁ hx).trans hswapK) (derivNorm_le_sup hK ha Z _ g₁ hx))
 

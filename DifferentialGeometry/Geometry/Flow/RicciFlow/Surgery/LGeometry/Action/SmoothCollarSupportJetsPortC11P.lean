@@ -413,11 +413,8 @@ theorem exists_smooth_collar_cost_support_with_jets
   refine ⟨Jclock, U, psi, F, hsupport, hAction, ?_⟩
   rcases hsupport with ⟨_hJ, _hvJ, hJKT, _hJdomain, _hActionC2,
     hU, hqU, hpsi, hF, hpsi0, _hcontact, _hcostContact, hdata⟩
-  have hS0 (k : Tag) : IsSolutionOn (S0 k) := by
-    have key : ∀ k' : Tag, k' = k → IsSolutionOn (S0 k') → IsSolutionOn (S0 k) := by
-      rintro k' rfl h
-      exact h
-    exact key (Q.symm (Q k)) (Q.symm_apply_apply k) (hS (Q k))
+  have hS0 (k : Tag) : IsSolutionOn (S0 k) :=
+    (Q.symm_apply_apply k) ▸ hS (Q k)
   have hgeoTag (k : Tag) : IsLRegularizedGeodesicOn (S0 k) T (alpha0 k)
       (Icc (s (Q k).castSucc) (s (Q k).succ)) := by
     rcases k with k | (k | k)
@@ -532,8 +529,7 @@ theorem exists_smooth_collar_cost_support_with_jets
     (Filter.Eventually.of_forall hfirst) (H.stageRegularizedAction last T (gamma jl) 0 (lo jl))
     K hK hKconn ha hb hreg (gamma jf v) Bframe hexp' basis hON'
     hU hqU' hpsi hF hpsi0' hdata'
-  rw [hbLast] at hjets
-  exact hjets
+  exact hbLast ▸ hjets
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

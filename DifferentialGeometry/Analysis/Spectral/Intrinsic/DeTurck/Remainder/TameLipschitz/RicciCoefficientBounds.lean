@@ -305,6 +305,34 @@ private lemma combine_three_component_bounds
       6 * (cBound₁ + cBound₂) := by
   linarith
 
+private lemma norm_sq_le_two_of_norm_sub_sq_le_tame
+    {V : Type*} [SeminormedAddCommGroup V] {v w : V} {k : ℝ}
+    (hsub : ‖v - w‖ ^ 2 ≤ k) :
+    ‖v‖ ^ 2 ≤ 2 * k + 2 * ‖w‖ ^ 2 := by
+  have hnorm : ‖v‖ ≤ ‖v - w‖ + ‖w‖ := by
+    calc
+      ‖v‖ = ‖v - w + w‖ := congrArg norm (sub_add_cancel v w).symm
+      _ ≤ ‖v - w‖ + ‖w‖ := norm_add_le _ _
+  exact sq_le_two_of_sq_le_add_sq (pow_le_pow_left₀ (norm_nonneg _) hnorm 2) hsub
+
+private lemma norm_sq_le_weighted_correction_tame
+    {V : Type*} [SeminormedAddCommGroup V] [NormedSpace ℝ V] (z r c : V) :
+    ‖z‖ ^ 2 ≤ 3 * ‖z + (3 / 2 : ℝ) • r - c‖ ^ 2 +
+      27 / 4 * ‖r‖ ^ 2 + 3 * ‖c‖ ^ 2 := by
+  have hsplit : z = z + (3 / 2 : ℝ) • r - c - (3 / 2 : ℝ) • r + c := by abel
+  have hnorm : ‖z‖ ≤ ‖z + (3 / 2 : ℝ) • r - c‖ +
+      (3 / 2 : ℝ) * ‖r‖ + ‖c‖ := by
+    calc
+      ‖z‖ = ‖z + (3 / 2 : ℝ) • r - c - (3 / 2 : ℝ) • r + c‖ :=
+        congrArg norm hsplit
+      _ ≤ ‖z + (3 / 2 : ℝ) • r - c - (3 / 2 : ℝ) • r‖ + ‖c‖ := norm_add_le _ _
+      _ ≤ (‖z + (3 / 2 : ℝ) • r - c‖ + ‖(3 / 2 : ℝ) • r‖) + ‖c‖ :=
+        add_le_add (norm_sub_le _ _) le_rfl
+      _ = ‖z + (3 / 2 : ℝ) • r - c‖ + (3 / 2 : ℝ) * ‖r‖ + ‖c‖ := by
+        rw [norm_smul, Real.norm_eq_abs,
+          abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 3 / 2)]
+  exact sq_le_weighted_three_of_sq_le (pow_le_pow_left₀ (norm_nonneg _) hnorm 2)
+
 private theorem linearizedRicciOrderZeroCorrectionField_perOrder_riemannianFiberNormSq_ballUniform
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
@@ -354,11 +382,14 @@ private theorem linearizedRicciOrderZeroCorrectionField_perOrder_riemannianFiber
           (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroCurvCoeff
             (I := I) (M := M) g₀ g₀)‖ ^ 2 := sq_nonneg _
     have h7 := mul_nonneg h1 h2
-    linarith
+    exact add_nonneg
+      (add_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 3) h7)
+        (mul_nonneg (by norm_num : (0 : ℝ) ≤ 27 / 2) (add_nonneg h3 h5)))
+      (mul_nonneg (by norm_num : (0 : ℝ) ≤ 6) (add_nonneg h4 h6))
   · intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball i hi s hs
     have hs0 : (0 : ℝ) ≤ s := hs.1
     have hs1 : s ≤ 1 := hs.2
-    have h1ms : (0 : ℝ) ≤ 1 - s := by linarith
+    have h1ms : (0 : ℝ) ≤ 1 - s := sub_nonneg.mpr hs1
     have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le hδ₀
     have hδ'_lt : δ' < 1 := lt_of_le_of_lt hδ'_le hδ₀
     have hiteratedCovGrad_smul : ∀ (r s' j : ℕ) (c : ℝ) (w : SmoothCcTensor g₀ r s'),
@@ -380,7 +411,9 @@ private theorem linearizedRicciOrderZeroCorrectionField_perOrder_riemannianFiber
     have hδP_le : (1 - s) * δ' + s * δ ≤ δ₀ := by
       have e1 : (1 - s) * δ' ≤ (1 - s) * δ₀ := mul_le_mul_of_nonneg_left hδ'_le h1ms
       have e2 : s * δ ≤ s * δ₀ := mul_le_mul_of_nonneg_left hδ_le hs0
-      nlinarith [e1, e2]
+      calc
+        (1 - s) * δ' + s * δ ≤ (1 - s) * δ₀ + s * δ₀ := add_le_add e1 e2
+        _ = δ₀ := by ring
     have htie : ∀ (y : M) (v w : TangentSpace I y),
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s).inner y v w =
           g₀.inner y v w +
@@ -440,13 +473,14 @@ private theorem linearizedRicciOrderZeroCorrectionField_perOrder_riemannianFiber
           pow_le_pow_left₀ (norm_nonneg _) (hTball j hj_le) 2
         have h2 : ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2 ≤ R ^ 2 :=
           pow_le_pow_left₀ (norm_nonneg _) (hT'ball j hj_le) 2
-        linarith
+        calc
+          _ ≤ R ^ 2 + R ^ 2 := add_le_add h1 h2
+          _ = 2 * R ^ 2 := (two_mul _).symm
       have hsum := Finset.sum_le_card_nsmul (Finset.range (i + 2)) _ (2 * R ^ 2) hterm
       rw [Finset.card_range, nsmul_eq_mul] at hsum
       have hcast : ((i + 2 : ℕ) : ℝ) ≤ (a : ℝ) + 2 := by
-        have hia : (i : ℝ) ≤ (a : ℝ) := Nat.cast_le.mpr hi
-        push_cast
-        linarith
+        simpa only [Nat.cast_add, Nat.cast_ofNat] using
+          (Nat.cast_le (α := ℝ)).mpr (Nat.add_le_add_right hi 2)
       have h2R : (0 : ℝ) ≤ 2 * R ^ 2 := by positivity
       calc ∑ j ∈ Finset.range (i + 2),
             (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
@@ -457,86 +491,49 @@ private theorem linearizedRicciOrderZeroCorrectionField_perOrder_riemannianFiber
     have hone : (1 : ℝ) + ∑ j ∈ Finset.range (i + 2),
         (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
           ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2) ≤
-        1 + 2 * ((a : ℝ) + 2) * R ^ 2 := by linarith
+        1 + 2 * ((a : ℝ) + 2) * R ^ 2 := add_le_add (le_refl (1 : ℝ)) hwin
     have hK_nn :=
       DifferentialGeometry.Analysis.Parabolic.TensorSpectral.correctionFieldTameJetBound_nonneg
         (I := I) (M := M) g₀ a R δ₀ i
     have hZraw := le_trans hjet (mul_le_mul_of_nonneg_left hone hK_nn)
-    rw [show linearizedRicciOrderZeroCorrectionField (I := I) g₀ T T' hδ hδ' =
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.exists_orderZero_firstOrder_correctionFields
-          (I := I) g₀ T T' hδ hδ').choose from rfl]
-    set Cf :=
+    let Cf : SmoothCcTensor g₀ 2 2 :=
       (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.exists_orderZero_firstOrder_correctionFields
-        (I := I) g₀ T T' hδ hδ').choose s with hCf_def
-    set Rmf := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroRiemannCoeff
-        (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) with hRmf_def
-    set Cvf := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroCurvCoeff
-        (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) with hCvf_def
-    set Rm0 := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroRiemannCoeff
-        (I := I) (M := M) g₀ g₀ with hRm0_def
-    set Cv0 := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroCurvCoeff
-        (I := I) (M := M) g₀ g₀ with hCv0_def
-    have hRm_split : iteratedCovGrad (I := I) g₀ 2 2 i Rmf =
-        iteratedCovGrad (I := I) g₀ 2 2 i (Rmf - Rm0) +
-          iteratedCovGrad (I := I) g₀ 2 2 i Rm0 := by
-      rw [iteratedCovGrad_sub]
-      abel
-    have hRm_norm : ‖iteratedCovGrad (I := I) g₀ 2 2 i Rmf‖ ≤
-        ‖iteratedCovGrad (I := I) g₀ 2 2 i (Rmf - Rm0)‖ +
-          ‖iteratedCovGrad (I := I) g₀ 2 2 i Rm0‖ := by
-      rw [hRm_split]
-      exact norm_add_le _ _
+        (I := I) g₀ T T' hδ hδ').choose s
+    let Rmf : SmoothCcTensor g₀ 2 2 := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroRiemannCoeff
+        (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
+    let Cvf : SmoothCcTensor g₀ 2 2 := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroCurvCoeff
+        (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
+    let Rm0 : SmoothCcTensor g₀ 2 2 := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroRiemannCoeff
+        (I := I) (M := M) g₀ g₀
+    let Cv0 : SmoothCcTensor g₀ 2 2 := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroCurvCoeff
+        (I := I) (M := M) g₀ g₀
+    change ‖iteratedCovGrad (I := I) g₀ 2 2 i Cf‖ ^ 2 ≤ _
     have hRm_sq : ‖iteratedCovGrad (I := I) g₀ 2 2 i Rmf‖ ^ 2 ≤
         2 * KR i + 2 * ‖iteratedCovGrad (I := I) g₀ 2 2 i Rm0‖ ^ 2 := by
-      have hx := pow_le_pow_left₀ (norm_nonneg _) hRm_norm 2
-      exact sq_le_two_of_sq_le_add_sq hx hRmDiff
-    have hCv_split : iteratedCovGrad (I := I) g₀ 2 2 i Cvf =
-        iteratedCovGrad (I := I) g₀ 2 2 i (Cvf - Cv0) +
-          iteratedCovGrad (I := I) g₀ 2 2 i Cv0 := by
-      rw [iteratedCovGrad_sub]
-      abel
-    have hCv_norm : ‖iteratedCovGrad (I := I) g₀ 2 2 i Cvf‖ ≤
-        ‖iteratedCovGrad (I := I) g₀ 2 2 i (Cvf - Cv0)‖ +
-          ‖iteratedCovGrad (I := I) g₀ 2 2 i Cv0‖ := by
-      rw [hCv_split]
-      exact norm_add_le _ _
+      apply norm_sq_le_two_of_norm_sub_sq_le_tame
+        (v := iteratedCovGrad (I := I) g₀ 2 2 i Rmf)
+        (w := iteratedCovGrad (I := I) g₀ 2 2 i Rm0)
+      simpa only [iteratedCovGrad_sub] using hRmDiff
     have hCv_sq : ‖iteratedCovGrad (I := I) g₀ 2 2 i Cvf‖ ^ 2 ≤
         2 * KC i + 2 * ‖iteratedCovGrad (I := I) g₀ 2 2 i Cv0‖ ^ 2 := by
-      have hx := pow_le_pow_left₀ (norm_nonneg _) hCv_norm 2
-      exact sq_le_two_of_sq_le_add_sq hx hCvDiff
-    have hsm : iteratedCovGrad (I := I) g₀ 2 2 i ((3 / 2 : ℝ) • Rmf) =
-        (3 / 2 : ℝ) • iteratedCovGrad (I := I) g₀ 2 2 i Rmf :=
-      hiteratedCovGrad_smul 2 2 i (3 / 2 : ℝ) Rmf
-    have hCf_split : Cf = Cf + (3 / 2 : ℝ) • Rmf - Cvf - (3 / 2 : ℝ) • Rmf + Cvf := by
-      abel
-    have hiteratedCovGrad_split : iteratedCovGrad (I := I) g₀ 2 2 i Cf =
-        iteratedCovGrad (I := I) g₀ 2 2 i (Cf + (3 / 2 : ℝ) • Rmf - Cvf) -
-          (3 / 2 : ℝ) • iteratedCovGrad (I := I) g₀ 2 2 i Rmf +
+      apply norm_sq_le_two_of_norm_sub_sq_le_tame
+        (v := iteratedCovGrad (I := I) g₀ 2 2 i Cvf)
+        (w := iteratedCovGrad (I := I) g₀ 2 2 i Cv0)
+      simpa only [iteratedCovGrad_sub] using hCvDiff
+    have hZjet : iteratedCovGrad (I := I) g₀ 2 2 i (Cf + (3 / 2 : ℝ) • Rmf - Cvf) =
+        iteratedCovGrad (I := I) g₀ 2 2 i Cf +
+          (3 / 2 : ℝ) • iteratedCovGrad (I := I) g₀ 2 2 i Rmf -
           iteratedCovGrad (I := I) g₀ 2 2 i Cvf := by
-      conv_lhs => rw [hCf_split]
-      rw [iteratedCovGrad_add, iteratedCovGrad_sub, hsm]
-    have ht3 : ‖(3 / 2 : ℝ) • iteratedCovGrad (I := I) g₀ 2 2 i Rmf‖ =
-        (3 / 2 : ℝ) * ‖iteratedCovGrad (I := I) g₀ 2 2 i Rmf‖ := by
-      rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 3 / 2)]
-    have htri : ‖iteratedCovGrad (I := I) g₀ 2 2 i Cf‖ ≤
-        ‖iteratedCovGrad (I := I) g₀ 2 2 i (Cf + (3 / 2 : ℝ) • Rmf - Cvf)‖ +
-          (3 / 2 : ℝ) * ‖iteratedCovGrad (I := I) g₀ 2 2 i Rmf‖ +
-          ‖iteratedCovGrad (I := I) g₀ 2 2 i Cvf‖ := by
-      rw [hiteratedCovGrad_split]
-      have ht1 := norm_add_le
-        (iteratedCovGrad (I := I) g₀ 2 2 i (Cf + (3 / 2 : ℝ) • Rmf - Cvf) -
-          (3 / 2 : ℝ) • iteratedCovGrad (I := I) g₀ 2 2 i Rmf)
-        (iteratedCovGrad (I := I) g₀ 2 2 i Cvf)
-      have ht2 := norm_sub_le
-        (iteratedCovGrad (I := I) g₀ 2 2 i (Cf + (3 / 2 : ℝ) • Rmf - Cvf))
-        ((3 / 2 : ℝ) • iteratedCovGrad (I := I) g₀ 2 2 i Rmf)
-      linarith [ht1, ht2, ht3.le, ht3.ge]
-    have hx2 := pow_le_pow_left₀ (norm_nonneg _) htri 2
+      rw [iteratedCovGrad_sub, iteratedCovGrad_add, hiteratedCovGrad_smul]
     have hxsq : ‖iteratedCovGrad (I := I) g₀ 2 2 i Cf‖ ^ 2 ≤
         3 * ‖iteratedCovGrad (I := I) g₀ 2 2 i (Cf + (3 / 2 : ℝ) • Rmf - Cvf)‖ ^ 2 +
           27 / 4 * ‖iteratedCovGrad (I := I) g₀ 2 2 i Rmf‖ ^ 2 +
           3 * ‖iteratedCovGrad (I := I) g₀ 2 2 i Cvf‖ ^ 2 := by
-      exact sq_le_weighted_three_of_sq_le hx2
+      rw [hZjet]
+      exact norm_sq_le_weighted_correction_tame
+        (iteratedCovGrad (I := I) g₀ 2 2 i Cf)
+        (iteratedCovGrad (I := I) g₀ 2 2 i Rmf)
+        (iteratedCovGrad (I := I) g₀ 2 2 i Cvf)
     exact combine_three_component_bounds hxsq hZraw hRm_sq hCv_sq
 
 private theorem linearizedRicciFirstOrderBaseCoeff_perOrder_riemannianFiberNormSq_ballUniform

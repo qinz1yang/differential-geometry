@@ -120,8 +120,8 @@ theorem exists_null_plane_of_universal_cover_product
       (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)) Phi p
       (v, 0) (0, 1) (0, 1) (v, 0)
     have hlift := UniversalCover.metricRm_lifted (I := I) (F.S.family.metric t) (Phi p) a b b a
-    simpa only [metricRm04StandardAt_apply, SolutionOn.family, SolutionFamily.rm04,
-      metricRm04_apply] using hlift.symm.trans (hpull.symm.trans hzero)
+    change metricRm04StandardAt (I := I) (F.S.family.metric t) x a b b a = 0
+    exact hlift.symm.trans (hpull.symm.trans hzero)
 
 theorem not_hasPositiveSectionalCurvature_of_universal_cover_product
     (G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) ancientTimeInterval)

@@ -246,10 +246,14 @@ theorem hNoEscPos_of_ABC_v3_O53 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
       False := by
   intro A hA s y z ρ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11
   have a1 := hA1 A hA s y z ρ h1 h2 h3 h5 h6 h8 h9 h10 h11
+  clear hA1
   have a2 := hA2 A hA s y ρ h1 h2 h3 h5 h6 h9 h11 a1
-  obtain ⟨x, hQ, hqQ, hqlim, rho, hrho, f, hf, r, hr, hrlim, Pl, Fc, Mc, hcan, hradial, hcompact,
-    hcapture, hlower, zz, hfinite, hdist, hhigh, hQlim, κ, σ, hκ, hσlim, hloc, htrace⟩ :=
-    hE A hA s y z ρ h1 h2 h3 h4 h5 h6 h8 h9 h10 h11 a1 a2
+  clear hA2
+  have hescape := hE A hA s y z ρ h1 h2 h3 h4 h5 h6 h8 h9 h10 h11 a1 a2
+  clear hE a1 a2 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 hA y z ρ A capPt
+  rcases hescape with
+    ⟨x, hQ, hqQ, hqlim, rho, hrho, f, hf, r, hr, hrlim, Pl, Fc, Mc, hcan, hradial, hcompact,
+      hcapture, hlower, zz, hfinite, hdist, hhigh, hQlim, κ, σ, hκ, hσlim, hloc, htrace⟩
   exact hC2_O53 Hp Ctime hP2 s x hQ hqQ hqlim (alpha := 1 / 4000000) (by norm_num) (by norm_num)
     heps hrho f hf r hr hrlim Pl Fc Mc hcan hradial hcompact hcapture hlower zz hfinite hdist hhigh
     hQlim σ hκ hσlim hloc htrace

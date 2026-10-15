@@ -83,9 +83,31 @@ theorem dihedralRechartedMetric_invariant (ε L : ℝ) (hε : 0 < ε) (hL : 0 < 
         (sphereCylinderRechartDiffeomorph.symm x))) =
       cylinderActDiffeo γ (sphereCylinderRechartDiffeomorph.symm x)
     exact sphereCylinderRechartDiffeomorph.symm_apply_apply _
-  rw [← Diffeomorph.pullbackMetricCross_eq_pullbackMetric, dihedralRechartedMetric,
-    Diffeomorph.pullbackMetricCross_trans, heq, ← Diffeomorph.pullbackMetricCross_trans,
-    Diffeomorph.pullbackMetricCross_eq_pullbackMetric, dihedralThinCylinderMetric_invariant]
+  have hγ : Diffeomorph.pullbackMetricCross (dihedralThinCylinderMetric ε L hε hL)
+      (cylinderActDiffeo γ) = dihedralThinCylinderMetric ε L hε hL := by
+    rw [Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
+    exact dihedralThinCylinderMetric_invariant ε L hε hL γ
+  calc
+    Diffeomorph.pullbackMetric (dihedralRechartedMetric ε L hε hL)
+        (dihedralRechartedAction γ) =
+        Diffeomorph.pullbackMetricCross (dihedralRechartedMetric ε L hε hL)
+          (dihedralRechartedAction γ) := by
+      symm
+      apply Diffeomorph.pullbackMetricCross_eq_pullbackMetric
+    _ = Diffeomorph.pullbackMetricCross (dihedralThinCylinderMetric ε L hε hL)
+        ((dihedralRechartedAction γ).trans sphereCylinderRechartDiffeomorph.symm) := by
+      apply Diffeomorph.pullbackMetricCross_trans
+    _ = Diffeomorph.pullbackMetricCross (dihedralThinCylinderMetric ε L hε hL)
+        (sphereCylinderRechartDiffeomorph.symm.trans (cylinderActDiffeo γ)) :=
+      congrArg (Diffeomorph.pullbackMetricCross (dihedralThinCylinderMetric ε L hε hL)) heq
+    _ = Diffeomorph.pullbackMetricCross
+        (Diffeomorph.pullbackMetricCross (dihedralThinCylinderMetric ε L hε hL)
+          (cylinderActDiffeo γ)) sphereCylinderRechartDiffeomorph.symm := by
+      symm
+      apply Diffeomorph.pullbackMetricCross_trans
+    _ = dihedralRechartedMetric ε L hε hL :=
+      congrArg (fun g => Diffeomorph.pullbackMetricCross g
+        sphereCylinderRechartDiffeomorph.symm) hγ
 
 def dihedralStandardPresentation :
     CylinderQuotientPresentation (dihedralGroup 0 (1 / 2))

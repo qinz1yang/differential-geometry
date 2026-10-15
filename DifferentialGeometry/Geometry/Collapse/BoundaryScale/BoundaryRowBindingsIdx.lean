@@ -191,11 +191,12 @@ theorem bsa06_row_eventually_IDX :
   obtain ⟨ρ, hev, hcol⟩ := hH hδ₀ (hδ₀S.trans (min_le_left _ _)) K hK W g B hcoll hΛ hw hwc
   refine ⟨ρ, ?_, hcol⟩
   have hS : 1 < 2 * (1 + 2 / Λ) ^ 3 := by
-    have h1 : 1 ≤ 1 + 2 / Λ := le_add_of_nonneg_right (by positivity)
-    nlinarith [one_le_pow₀ (n := 3) h1]
-  have hw'c : w / (2 * (1 + 2 / Λ) ^ 3) < euclideanThreeUnitBallVolume := by
-    have hlt : w / (2 * (1 + 2 / Λ) ^ 3) < w := div_lt_self hw hS
-    linarith [euclideanThreeUnitBallVolume_pos]
+    have h1 : 1 ≤ 1 + 2 / Λ := le_add_of_nonneg_right (div_nonneg (by norm_num) hΛ.le)
+    exact lt_of_lt_of_le (by norm_num : (1 : ℝ) < 2)
+      (le_mul_of_one_le_right (by norm_num : (0 : ℝ) ≤ 2) (one_le_pow₀ (n := 3) h1))
+  have hw'c : w / (2 * (1 + 2 / Λ) ^ 3) < euclideanThreeUnitBallVolume :=
+    (div_lt_self hw hS).trans (hwc.trans_le
+      (div_le_self euclideanThreeUnitBallVolume_pos.le (by norm_num : (1 : ℝ) ≤ 4)))
   filter_upwards [hev, eventually_boundaryCounterexampleRatio_tail_succ_IDX hδ₀ hΛ hw]
     with n hn htail
   obtain ⟨hsm, hpos, hbd, hlip⟩ := hn

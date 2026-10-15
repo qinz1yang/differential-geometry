@@ -122,8 +122,9 @@ theorem exists_uniform_prepared_incoming_cap_closedBall_curvature_derivative_bou
         (hΞ.isImmersion.isImmersionAt p))
   have hinj : Injective Φ :=
     (H.backwardSurvivorIncomingMap_injective first last hle G).comp hΞ.isEmbedding.injective
-  have hrpos : 0 < r := by linarith [StandardCap.transitionEnd_pos, inv_pos.mpr heps]
-  have hrD : r < D := by linarith [inv_pos.mpr heps]
+  have hrpos : 0 < r := by
+    linarith only [hr, StandardCap.transitionEnd_pos, inv_pos.mpr heps]
+  have hrD : r < D := by linarith only [hfit, hrpos, inv_pos.mpr heps]
   let gap := r / 2 - (2 * ‖z.val‖ + (d + ρ) * Real.sqrt Cscale)
   have hgap : 0 < gap := sub_pos.mpr hreserve
   have hsqrt : 0 < Real.sqrt Cscale := Real.sqrt_pos.mpr hCscale
@@ -131,17 +132,18 @@ theorem exists_uniform_prepared_incoming_cap_closedBall_curvature_derivative_bou
   have hρcapture : ρ < ρcapture := by
     exact lt_add_of_pos_right _ (div_pos hgap (mul_pos (by norm_num) hsqrt))
   have hquot : gap / (2 * Real.sqrt Cscale) * Real.sqrt Cscale = gap / 2 := by
-    field_simp
+    field_simp [hsqrt.ne']
   have houter : 2 * ‖z.val‖ + (d + ρcapture) * Real.sqrt Cscale ≤ r / 2 := by
     dsimp only [ρcapture]
     dsimp only [gap] at hquot
-    nlinarith [hquot]
+    nlinarith only [hquot, hreserve]
   have hinner : 2 * ‖z.val‖ + d * Real.sqrt Cscale < r / 2 := by
-    nlinarith [mul_nonneg hρ hsqrt.le]
+    nlinarith only [hreserve, mul_nonneg hρ hsqrt.le]
   have hanchorRadius : ‖z.val‖ < r := by
-    nlinarith [mul_nonneg hd hsqrt.le, norm_nonneg z.val]
+    nlinarith only [hinner, mul_nonneg hd hsqrt.le, norm_nonneg z.val]
   obtain ⟨_,hball⟩ := StandardCap.curvature_derivative_bound_near_window_anchor L.metric
-    hrpos (le_refl r) (by linarith) hq hQ hCscale (by linarith only [hB]) hscale hd
+    hrpos (le_refl r) (by linarith only [hrpos, hrD]) hq hQ hCscale
+    (by linarith only [hB]) hscale hd
     (hρ.trans hρcapture.le) Φ hlocal hinj
     (fun p hp => hmetric p (hp.trans_lt hrD)) N hjets z (le_refl _) hanchorRadius y
     (by simpa only [Φ, Function.comp_apply, hpoint] using hnear) hinner houter

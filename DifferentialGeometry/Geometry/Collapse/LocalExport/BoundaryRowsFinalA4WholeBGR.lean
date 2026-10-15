@@ -146,14 +146,14 @@ theorem bcg07_row_whole_final_BGR (Kj : ℕ) {cadj ν : ℝ} (hcadj : 0 < cadj)
     c27 c28 c29 c30 c31 c32 c33 c34 c35 c36
     d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15
     f1 f2 f3 f4 f5 f6 hθ0 h1 hsep
-  have hεr : εr < 1 / 2 := by linarith
+  have hεr : εr < 1 / 2 := by linarith only [c28, hθt1]
   have hθt2 : θt ^ 2 < 1 := pow_lt_one₀ hθt.le hθt1 two_ne_zero
-  have hσc : σc ≤ 1 / 1000 := by linarith
+  have hσc : σc ≤ 1 / 1000 := by linarith only [c11, hθt2]
   have hc : c 2 < 1 / 100000 := hval.c_two_lt_E4
-  have hA4 := C.exists_boundaryGaf02BasesV2b_OWF hβ2 hγ hd hK hn hμ hτ hσc hb hc hC (by linarith)
-    hε (by linarith) hγc1 hβc1
-  have hβ2' : β 2 < 1 := by linarith
-  have hγ34 : γ ≤ 3 / 4 := by linarith
+  have hA4 := C.exists_boundaryGaf02BasesV2b_OWF hβ2 hγ hd hK hn hμ hτ hσc hb hc hC c8
+    hε c18 hγc1 hβc1
+  have hβ2' : β 2 < 1 := by linarith only [hβ2]
+  have hγ34 : γ ≤ 3 / 4 := by linarith only [hγ]
   exact ⟨DP, C, hact, hA4.choose, hA4.choose_spec,
     C.bcg07_row_BGR h3βc hβ2' hγ0 hγ34 hc hC hεr he hrd hrd4 hrdc hprem hθ hA4.choose_spec⟩
 

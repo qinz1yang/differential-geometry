@@ -32,6 +32,27 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [∀ i, IsManifold I ∞ (M i)]
   [ProperSpace N] [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
 
+private theorem pairwise_inner_le_of_norm_bounds {V : Type*} [NormedAddCommGroup V]
+    (B : V → V → ℝ) (hnorm : ∀ a : V, ‖a‖ = Real.sqrt (B a a))
+    (hnonneg : ∀ a : V, 0 ≤ B a a) {u u' v : V} {c : ℝ} (hc0 : 0 ≤ c)
+    (h1 : B (u - v) (u - v) ≤ c ^ 2) (h2 : B (u' - v) (u' - v) ≤ c ^ 2) :
+    B (u - u') (u - u') ≤ (2 * c) ^ 2 := by
+  have hb1 : ‖u - v‖ ≤ c := by
+    rw [hnorm]
+    exact Real.sqrt_le_iff.mpr ⟨hc0, h1⟩
+  have hb2 : ‖u' - v‖ ≤ c := by
+    rw [hnorm]
+    exact Real.sqrt_le_iff.mpr ⟨hc0, h2⟩
+  have htri : ‖u - u'‖ ≤ 2 * c := by
+    calc ‖u - u'‖ = ‖(u - v) - (u' - v)‖ := by rw [sub_sub_sub_cancel_right]
+      _ ≤ ‖u - v‖ + ‖u' - v‖ := norm_sub_le _ _
+      _ ≤ c + c := add_le_add hb1 hb2
+      _ = 2 * c := (two_mul c).symm
+  rw [hnorm] at htri
+  calc B (u - u') (u - u') = Real.sqrt (B (u - u') (u - u')) ^ 2 :=
+        (Real.sq_sqrt (hnonneg (u - u'))).symm
+    _ ≤ (2 * c) ^ 2 := pow_le_pow_left₀ (Real.sqrt_nonneg _) htri 2
+
 /-- **LFR26, pairwise form.** Under the hypotheses of LFR26, for every `c > 40 √(h + τ)`,
 eventually any two pulled-back source nearest-set directions at a collar point are within `2c`
 in the `G`-norm. -/
@@ -97,20 +118,7 @@ theorem eventually_inverse_nearest_directions_pairwise_close [∀ i, CompleteSpa
     rw [← ofReal_norm] at h
     exact (ENNReal.ofReal_eq_ofReal_iff (norm_nonneg _) (Real.sqrt_nonneg _)).mp h
   have hc0 : 0 ≤ c := le_trans (by positivity) hc.le
-  have hb1 : ‖u - v‖ ≤ c := by
-    rw [hnorm]
-    exact Real.sqrt_le_iff.mpr ⟨hc0, h1⟩
-  have hb2 : ‖u' - v‖ ≤ c := by
-    rw [hnorm]
-    exact Real.sqrt_le_iff.mpr ⟨hc0, h2⟩
-  have htri : ‖u - u'‖ ≤ 2 * c := by
-    calc ‖u - u'‖ = ‖(u - v) - (u' - v)‖ := by congr 1; abel
-      _ ≤ ‖u - v‖ + ‖u' - v‖ := norm_sub_le _ _
-      _ ≤ 2 * c := by linarith
-  rw [hnorm] at htri
-  have hnn := DifferentialGeometry.Geometry.Collapse.finite_inner_self_nonneg G x (u - u')
-  calc G.inner x (u - u') (u - u') = Real.sqrt (G.inner x (u - u') (u - u')) ^ 2 :=
-        (Real.sq_sqrt hnn).symm
-    _ ≤ (2 * c) ^ 2 := pow_le_pow_left₀ (Real.sqrt_nonneg _) htri 2
+  exact pairwise_inner_le_of_norm_bounds (fun a b => G.inner x a b) hnorm
+    (fun a => DifferentialGeometry.Geometry.Collapse.finite_inner_self_nonneg G x a) hc0 h1 h2
 
 end DifferentialGeometry.Geometry.Riemannian.Geodesic

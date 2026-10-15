@@ -74,10 +74,10 @@ private theorem eventually_orientedWitness_of_strict_standard_witness
     ⟨_, rfl⟩
   have hw0 : 0 < (δ * (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos hT₀mem).scalar 0
       z₀.val)⁻¹ := inv_pos.mpr (mul_pos hδ hR)
-  have hbT : b < T₀ := by linarith
+  have hbT : b < T₀ := by linarith only [hw0, hbdef, hmargin]
   have hwb : (δ * (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos hT₀mem).scalar 0
-      z₀.val)⁻¹ < b := by linarith
-  have hbμ : -b ≤ μ := by linarith
+      z₀.val)⁻¹ < b := by linarith only [hw0, hbdef]
+  have hbμ : -b ≤ μ := by linarith only [hw0, hbdef, hμ]
   have hcarP : (RealTimeInterval.closed (-b) μ hbμ).carrier ⊆
       (parabolicInterval (lifetimeInterval Q'.val.lifetime Q'.val.lifetime_pos) T₀ 1
         hT₀mem).carrier := by
@@ -86,8 +86,9 @@ private theorem eventually_orientedWitness_of_strict_standard_witness
     change parabolicTime T₀ 1 s ∈ (lifetimeInterval Q'.val.lifetime Q'.val.lifetime_pos).carrier
     rw [mem_lifetimeInterval_carrier]
     simp only [parabolicTime, div_one]
-    exact ⟨by linarith [hs'.1],
-      (ENNReal.ofReal_lt_one.mpr (by linarith [hs'.2])).trans_eq Q'.lifetime_eq_one.symm⟩
+    exact ⟨by linarith only [hbT, hs'.1],
+      (ENNReal.ofReal_lt_one.mpr
+        (by linarith only [hT₀μ, hΘ, hs'.2])).trans_eq Q'.lifetime_eq_one.symm⟩
   have hregP : (RealTimeInterval.closed (-b) μ hbμ).regular ⊆
       (parabolicInterval (lifetimeInterval Q'.val.lifetime Q'.val.lifetime_pos) T₀ 1
         hT₀mem).regular := by
@@ -96,8 +97,9 @@ private theorem eventually_orientedWitness_of_strict_standard_witness
     change parabolicTime T₀ 1 s ∈ (lifetimeInterval Q'.val.lifetime Q'.val.lifetime_pos).regular
     rw [mem_lifetimeInterval_regular]
     simp only [parabolicTime, div_one]
-    exact ⟨by linarith [hs'.1],
-      (ENNReal.ofReal_lt_one.mpr (by linarith [hs'.2])).trans_eq Q'.lifetime_eq_one.symm⟩
+    exact ⟨by linarith only [hbT, hs'.1],
+      (ENNReal.ofReal_lt_one.mpr
+        (by linarith only [hT₀μ, hΘ, hs'.2])).trans_eq Q'.lifetime_eq_one.symm⟩
   have hP : IsSolutionOn (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos hT₀mem) :=
     parabolicSolution_isSolutionOn _ Q'.val.isSolutionOn T₀ 1 one_pos hT₀mem
   have hS₀ : IsSolutionOn ((solutionOnRestrictOpen
@@ -109,23 +111,23 @@ private theorem eventually_orientedWitness_of_strict_standard_witness
       (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos hT₀mem).scalar 0 z₀.val :=
     scalar_restrictOpen _ _ 0 z₀
   have htime : (0 : ℝ) ∈ (RealTimeInterval.closed (-b) μ hbμ).carrier :=
-    show (0 : ℝ) ∈ Icc (-b) μ from ⟨by linarith, hμ.le⟩
+    show (0 : ℝ) ∈ Icc (-b) μ from ⟨by linarith only [hw0, hbdef], hμ.le⟩
   have hwinR : Icc (0 - (δ * (solutionOnRestrictOpen
       (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos hT₀mem)
       (standardCapWindow D)).scalar 0 z₀)⁻¹) 0 ⊆
         (RealTimeInterval.closed (-b) μ hbμ).carrier := by
     rw [hRs]
     intro u hu
-    exact ⟨by linarith [hu.1], hu.2.trans hμ.le⟩
+    exact ⟨by linarith only [hu.1, hwb], hu.2.trans hμ.le⟩
   have hwindow : Icc (0 - (δ * ((solutionOnRestrictOpen
       (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos hT₀mem)
       (standardCapWindow D)).timeRestrict (RealTimeInterval.closed (-b) μ hbμ)).scalar 0 z₀)⁻¹)
       0 ⊆ (RealTimeInterval.closed (-b) μ hbμ).regular := by
     rw [scalar_timeRestrict, hRs]
     intro u hu
-    exact ⟨by linarith [hu.1], hu.2.trans_lt hμ⟩
+    exact ⟨by linarith only [hu.1, hwb], hu.2.trans_lt hμ⟩
   have hTn : ∀ n, T n ∈ (RealTimeInterval.closed 0 (T' n) (hT' n)).carrier :=
-    fun n => show T n ∈ Icc 0 (T' n) from ⟨hT0 n, by linarith [hTμ n]⟩
+    fun n => show T n ∈ Icc 0 (T' n) from ⟨hT0 n, by linarith only [hTμ n, hμ]⟩
   have hcarS : ∀ n, b ≤ T n → (RealTimeInterval.closed (-b) μ hbμ).carrier ⊆
       (parabolicInterval (RealTimeInterval.closed 0 (T' n) (hT' n)) (T n) 1
         (hTn n)).carrier := by
@@ -133,7 +135,7 @@ private theorem eventually_orientedWitness_of_strict_standard_witness
     have hs' : s ∈ Icc (-b) μ := hs
     change parabolicTime (T n) 1 s ∈ Icc 0 (T' n)
     simp only [parabolicTime, div_one]
-    exact ⟨by linarith [hs'.1], by linarith [hs'.2, hTμ n]⟩
+    exact ⟨by linarith only [hbn, hs'.1], by linarith only [hs'.2, hTμ n]⟩
   have hregS : ∀ n, b ≤ T n → (RealTimeInterval.closed (-b) μ hbμ).regular ⊆
       (parabolicInterval (RealTimeInterval.closed 0 (T' n) (hT' n)) (T n) 1
         (hTn n)).regular := by
@@ -141,7 +143,7 @@ private theorem eventually_orientedWitness_of_strict_standard_witness
     have hs' : s ∈ Ioo (-b) μ := hs
     change parabolicTime (T n) 1 s ∈ Ioo 0 (T' n)
     simp only [parabolicTime, div_one]
-    exact ⟨by linarith [hs'.1], by linarith [hs'.2, hTμ n]⟩
+    exact ⟨by linarith only [hbn, hs'.1], by linarith only [hs'.2, hTμ n]⟩
   let S' : ℕ → SolutionOn (I := I3) (M := standardCapWindow D)
       (RealTimeInterval.closed (-b) μ hbμ) := fun n =>
     if h : b ≤ T n then
@@ -169,7 +171,7 @@ private theorem eventually_orientedWitness_of_strict_standard_witness
         (StandardCap.metric.restrictOpen (standardCapWindow D)) v < e :=
     fun p e he => (hclose p e he).mono fun n hn τ hτ => hn τ ⟨hτ.1, hτ.2.trans (hTμ n)⟩
   have hL5 := StandardSolution.eventually_shifted_window_metricDerivNormSupOn_lt
-    (T₀ := T₀ + μ) hΘ (show 0 < T₀ - b by linarith) hQ
+    (T₀ := T₀ + μ) hΘ (show 0 < T₀ - b by linarith only [hbT]) hQ
     (T := fun n => T n + μ) (fun n => (hTμ n).trans (hT'Θ n)) (hT.add_const μ)
     (g := fun n τ => (S n).base.metric τ) hclose' (J := Icc (T₀ - b) (T₀ + μ)) subset_rfl
   have hconv : ∀ K : Set (standardCapWindow D), IsCompact K → ∀ p : ℕ, ∀ e : ℝ, 0 < e →
@@ -199,7 +201,7 @@ private theorem eventually_orientedWitness_of_strict_standard_witness
       simp only [parabolicTime, div_one]
       rfl
     rw [e1, e2]
-    exact hn (T₀ + τ) ⟨by linarith [hτ'.1], by linarith [hτ'.2]⟩
+    exact hn (T₀ + τ) ⟨by linarith only [hτ'.1], by linarith only [hτ'.2]⟩
   have hscalar := SolutionOn.tendsto_scalar_of_metricDerivNormSupOn
     (StandardCap.metric.restrictOpen (standardCapWindow D)) hconv htime hz
   have hL4 := ((W.toRestrictOpen hU).timeRestrict (RealTimeInterval.closed (-b) μ hbμ) htime

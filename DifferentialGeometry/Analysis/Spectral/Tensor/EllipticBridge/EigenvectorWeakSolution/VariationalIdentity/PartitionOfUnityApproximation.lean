@@ -614,50 +614,9 @@ private lemma bilin_eigenvectorPouApprox_eq_sum
   set Bform := tensorPrincipalForm (I := I) (M := M) g α
     (chartPouKernel_isCompact (I := I) (M := M) α)
     (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α) with hBform_def
-  have hcTE_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
-      (I := I) (M := M) α
   have hcTE_meas : MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
-    hcTE_open.measurableSet
-  have huₙ_cd : ContDiff ℝ ∞ uₙ :=
-    eigenvectorPouApprox_component_contDiff (I := I) (M := M)
-      g r s i α P₀ n
-  have hP_principal : ContDiff ℝ ∞ (Bform.principalIntegrand uₙ ψ) := by
-    have huₙ_dpartial : ∀ a : Fin (Module.finrank ℝ E),
-        ContDiff ℝ ∞ (fun x => (fderiv ℝ uₙ x) (EuclideanSpace.single a 1)) :=
-      fun a => euclidPartial_contDiff (E := E) huₙ_cd a
-    have hψ_dpartial : ∀ b : Fin (Module.finrank ℝ E),
-        ContDiff ℝ ∞ (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single b 1)) :=
-      fun b => euclidPartial_contDiff (E := E) hψ b
-    have hbody : ContDiff ℝ ∞
-        (fun x => ∑ a : Fin (Module.finrank ℝ E),
-          ∑ b : Fin (Module.finrank ℝ E),
-            Bform.a x a b *
-              ((fderiv ℝ uₙ x) (EuclideanSpace.single a 1)) *
-              ((fderiv ℝ ψ x) (EuclideanSpace.single b 1))) :=
-      ContDiff.sum (fun a _ => ContDiff.sum (fun b _ =>
-        ((Bform.smooth_a a b).mul (huₙ_dpartial a)).mul (hψ_dpartial b)))
-    exact hbody
-  have huₙ_partial_zero : ∀ k : Fin (Module.finrank ℝ E), ∀ y,
-      y ∉ tsupport uₙ → euclidPartial (E := E) k uₙ y = 0 :=
-    fun k y hy => euclidPartial_zero_off_tsupport (E := E) k hy
-  have huₙ_tsupport_compact : IsCompact (tsupport uₙ) :=
-    IsCompact.of_isClosed_subset (chartPouKernel_isCompact (I := I) (M := M) α)
-      (isClosed_tsupport _)
-      (eigenvectorPouApprox_component_tsupport_subset (I := I) (M := M)
-        g r s i α P₀ n)
-  have hcs_principal : HasCompactSupport (Bform.principalIntegrand uₙ ψ) := by
-    refine HasCompactSupport.of_support_subset_isCompact
-      huₙ_tsupport_compact ?_
-    intro y hy
-    rw [Function.mem_support] at hy
-    by_contra hyu
-    refine hy ?_
-    rw [SmoothEllipticBilinearForm.principalIntegrand]
-    refine Finset.sum_eq_zero (fun a _ => Finset.sum_eq_zero (fun b _ => ?_))
-    have hk := huₙ_partial_zero a y hyu
-    rw [euclidPartial_def] at hk
-    rw [hk]; ring
+    (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
+      (I := I) (M := M) α).measurableSet
   have hbilin_eq : Bform.bilin uₙ ψ =
       ∫ y, Bform.principalIntegrand uₙ ψ y ∂(volume : Measure EuclN) := by
     rw [SmoothEllipticBilinearForm.bilin, MeasureTheory.setIntegral_univ]
@@ -668,7 +627,7 @@ private lemma bilin_eigenvectorPouApprox_eq_sum
     rw [hBform_def, tensorPrincipalForm_c_apply (I := I) (M := M) g α
       (chartPouKernel_isCompact (I := I) (M := M) α)
       (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α) y]
-    ring
+    simp only [zero_mul, add_zero]
   have hPI_zero : ∀ y, y ∉ chartTargetEuclid (I := I) (M := M) α →
       Bform.principalIntegrand uₙ ψ y = 0 := by
     intro y hy
@@ -678,7 +637,7 @@ private lemma bilin_eigenvectorPouApprox_eq_sum
     rw [show (fderiv ℝ ψ y) (EuclideanSpace.single b 1) =
         euclidPartial (E := E) b ψ y from (euclidPartial_def _ _ _).symm,
       euclidPartial_zero_off_tsupport (E := E) b hyψ]
-    ring
+    exact mul_zero _
   have hPI_volume_to_target :
       ∫ y, Bform.principalIntegrand uₙ ψ y ∂(volume : Measure EuclN) =
         ∫ y in chartTargetEuclid (I := I) (M := M) α,
@@ -709,158 +668,31 @@ private lemma bilin_eigenvectorPouApprox_eq_sum
           ∫ y, (principalSymbolTest (I := I) (M := M) g α ψ i' y) *
             euclidPartial (E := E) i' uₙ y
             ∂(chartLebesgueMeasure (I := I) (M := M) α) := by
-    have hcoeff : ∀ i' : Fin (Module.finrank ℝ E),
-        ∫ y, (principalSymbolTest (I := I) (M := M) g α ψ i' y) *
-            euclidPartial (E := E) i' uₙ y
-            ∂(chartLebesgueMeasure (I := I) (M := M) α) =
-          ∫ y in chartTargetEuclid (I := I) (M := M) α,
-            (∑ l : Fin (Module.finrank ℝ E),
-              weightedInvGramOnEuclid (I := I) g α i' l y *
-                euclidPartial (E := E) i' uₙ y *
-                euclidPartial (E := E) l ψ y) ∂(volume : Measure EuclN) := by
-      intro i'
-      rw [chartLebesgueMeasure]
-      refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall ?_)
-      intro y
-      simp only [principalSymbolTest]
-      rw [Finset.sum_mul]
-      refine Finset.sum_congr rfl (fun l _ => ?_)
-      rw [show (fderiv ℝ ψ y) (EuclideanSpace.single l 1) =
-          euclidPartial (E := E) l ψ y from (euclidPartial_def _ _ _).symm]
-      ring
-    rw [show (fun i' : Fin (Module.finrank ℝ E) =>
-          ∫ y, (principalSymbolTest (I := I) (M := M) g α ψ i' y) *
-            euclidPartial (E := E) i' uₙ y
-            ∂(chartLebesgueMeasure (I := I) (M := M) α)) =
-        (fun i' : Fin (Module.finrank ℝ E) =>
-          ∫ y in chartTargetEuclid (I := I) (M := M) α,
-            (∑ l : Fin (Module.finrank ℝ E),
-              weightedInvGramOnEuclid (I := I) g α i' l y *
-                euclidPartial (E := E) i' uₙ y *
-                euclidPartial (E := E) l ψ y) ∂(volume : Measure EuclN))
-        from funext hcoeff]
-    have huₙ_partial_cd : ∀ k : Fin (Module.finrank ℝ E),
-        ContDiff ℝ ∞ (euclidPartial (E := E) k uₙ) :=
-      fun k => euclidPartial_eigenvectorPouApprox_component_contDiff
-        (I := I) (M := M) g r s i α P₀ k n
-    have huₙ_partial_cs : ∀ k : Fin (Module.finrank ℝ E),
-        HasCompactSupport (euclidPartial (E := E) k uₙ) :=
-      fun k => euclidPartial_eigenvectorPouApprox_component_hasCompactSupport
-        (I := I) (M := M) g r s i α P₀ k n
-    have huₙ_partial_support : ∀ k : Fin (Module.finrank ℝ E),
-        tsupport (euclidPartial (E := E) k uₙ) ⊆
-          chartTargetEuclid (I := I) (M := M) α := by
+    have hprod_int : ∀ k : Fin (Module.finrank ℝ E),
+        Integrable (fun y => principalSymbolTest (I := I) (M := M) g α ψ k y *
+          euclidPartial (E := E) k uₙ y)
+          (chartLebesgueMeasure (I := I) (M := M) α) := by
       intro k
-      refine (closure_minimal ?_
-        (chartPouKernel_isCompact (I := I) (M := M) α).isClosed).trans
-        (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)
-      intro y hy
-      rw [Function.mem_support] at hy
-      by_contra hyK
-      refine hy ?_
-      have hopen_c : IsOpen (chartPouKernel (I := I) (M := M) α)ᶜ :=
-        (chartPouKernel_isCompact (I := I) (M := M) α).isClosed.isOpen_compl
-      have hu_evt : uₙ =ᶠ[𝓝 y] (fun _ => (0 : ℝ)) :=
-        Filter.eventually_of_mem (hopen_c.mem_nhds hyK)
-          (fun z hz => image_eq_zero_of_notMem_tsupport
-            (fun h => hz ((eigenvectorPouApprox_component_tsupport_subset
-              (I := I) (M := M) g r s i α P₀ n) h)))
-      rw [euclidPartial_def, Filter.EventuallyEq.fderiv_eq hu_evt,
-        fderiv_const_apply, zero_apply]
-    have hgram_cd : ∀ k l : Fin (Module.finrank ℝ E),
-        ContDiffOn ℝ ∞ (fun y => weightedInvGramOnEuclid (I := I) g α k l y)
-          (chartTargetEuclid (I := I) (M := M) α) := by
-      intro k l
-      refine (weightedInvGramEuclid_contDiffOn (I := I) (M := M) g α k l).congr ?_
-      intro y _
-      rw [weightedInvGramEuclid_eq_weightedInvGramOnEuclid (I := I) (M := M) g α k l]
-    have hdψ_cd : ∀ l : Fin (Module.finrank ℝ E),
-        ContDiff ℝ ∞ (euclidPartial (E := E) l ψ) :=
-      fun l => euclidPartial_contDiff (E := E) hψ l
-    have hsummand_cd : ∀ k l : Fin (Module.finrank ℝ E),
-        ContDiff ℝ ∞ (fun y => weightedInvGramOnEuclid (I := I) g α k l y *
-          euclidPartial (E := E) k uₙ y *
-          euclidPartial (E := E) l ψ y) := by
-      intro k l
-      have h1 : ContDiff ℝ ∞ (fun y =>
+      exact memLp_one_iff_integrable.mp
+        ((principalSymbolTest_memLp (I := I) (M := M) g α hψ _hψ_cs hψ_support k).fun_mul
+          (r := 1) (euclidPartial_eigenvectorPouApprox_component_memLp
+            (I := I) (M := M) g r s i α P₀ k n))
+    change ∫ y, (∑ k : Fin (Module.finrank ℝ E),
+        ∑ l : Fin (Module.finrank ℝ E),
           weightedInvGramOnEuclid (I := I) g α k l y *
-            euclidPartial (E := E) k uₙ y) :=
-        contDiff_mul_chartTest (I := I) (M := M) α (hgram_cd k l)
-          (huₙ_partial_cd k) (huₙ_partial_support k)
-      exact h1.mul (hdψ_cd l)
-    have hsummand_cs : ∀ k l : Fin (Module.finrank ℝ E),
-        HasCompactSupport (fun y => weightedInvGramOnEuclid (I := I) g α k l y *
-          euclidPartial (E := E) k uₙ y *
-          euclidPartial (E := E) l ψ y) := by
-      intro k l
-      refine HasCompactSupport.of_support_subset_isCompact
-        (huₙ_partial_cs k) ?_
-      intro y hy
-      rw [Function.mem_support] at hy
-      by_contra hyu
-      refine hy ?_
-      rw [show euclidPartial (E := E) k uₙ y = 0 from
-        image_eq_zero_of_notMem_tsupport hyu]
-      ring
-    have hsummand_int : ∀ k l : Fin (Module.finrank ℝ E),
-        Integrable (fun y => weightedInvGramOnEuclid (I := I) g α k l y *
-          euclidPartial (E := E) k uₙ y *
-          euclidPartial (E := E) l ψ y) (volume : Measure EuclN) :=
-      fun k l => (hsummand_cd k l).continuous.integrable_of_hasCompactSupport
-        (hsummand_cs k l)
-    have hsplit : ∀ i' : Fin (Module.finrank ℝ E),
-        ∫ y in chartTargetEuclid (I := I) (M := M) α,
-            (∑ l : Fin (Module.finrank ℝ E),
-              weightedInvGramOnEuclid (I := I) g α i' l y *
-                euclidPartial (E := E) i' uₙ y *
-                euclidPartial (E := E) l ψ y) ∂(volume : Measure EuclN) =
-          ∫ y, (∑ l : Fin (Module.finrank ℝ E),
-            weightedInvGramOnEuclid (I := I) g α i' l y *
-              euclidPartial (E := E) i' uₙ y *
-              euclidPartial (E := E) l ψ y) ∂(volume : Measure EuclN) := by
-      intro i'
-      refine MeasureTheory.setIntegral_eq_integral_of_forall_compl_eq_zero ?_
-      intro y hy
-      refine Finset.sum_eq_zero (fun l _ => ?_)
-      rw [show euclidPartial (E := E) i' uₙ y = 0 from
-        image_eq_zero_of_notMem_tsupport
-          (fun h => hy (huₙ_partial_support i' h))]
-      ring
-    rw [show (fun i' : Fin (Module.finrank ℝ E) =>
-          ∫ y in chartTargetEuclid (I := I) (M := M) α,
-            (∑ l : Fin (Module.finrank ℝ E),
-              weightedInvGramOnEuclid (I := I) g α i' l y *
-                euclidPartial (E := E) i' uₙ y *
-                euclidPartial (E := E) l ψ y) ∂(volume : Measure EuclN)) =
-        (fun i' : Fin (Module.finrank ℝ E) =>
-          ∫ y, (∑ l : Fin (Module.finrank ℝ E),
-            weightedInvGramOnEuclid (I := I) g α i' l y *
-              euclidPartial (E := E) i' uₙ y *
-              euclidPartial (E := E) l ψ y) ∂(volume : Measure EuclN))
-        from funext hsplit]
-    rw [← MeasureTheory.integral_finsetSum _
-      (fun i' _ => MeasureTheory.integrable_finsetSum _
-        (fun l _ => hsummand_int i' l))]
-    have hdouble_split :
-        ∫ y in chartTargetEuclid (I := I) (M := M) α,
-            (∑ k : Fin (Module.finrank ℝ E),
-              ∑ l : Fin (Module.finrank ℝ E),
-                weightedInvGramOnEuclid (I := I) g α k l y *
-                  euclidPartial (E := E) k uₙ y *
-                  euclidPartial (E := E) l ψ y) ∂(volume : Measure EuclN) =
-          ∫ y, (∑ i' : Fin (Module.finrank ℝ E),
-            ∑ l : Fin (Module.finrank ℝ E),
-              weightedInvGramOnEuclid (I := I) g α i' l y *
-                euclidPartial (E := E) i' uₙ y *
-                euclidPartial (E := E) l ψ y) ∂(volume : Measure EuclN) := by
-      refine MeasureTheory.setIntegral_eq_integral_of_forall_compl_eq_zero ?_
-      intro y hy
-      refine Finset.sum_eq_zero (fun k _ => Finset.sum_eq_zero (fun l _ => ?_))
-      rw [show euclidPartial (E := E) k uₙ y = 0 from
-        image_eq_zero_of_notMem_tsupport
-          (fun h => hy (huₙ_partial_support k h))]
-      ring
-    rw [hdouble_split]
+            euclidPartial (E := E) k uₙ y *
+            euclidPartial (E := E) l ψ y)
+        ∂(chartLebesgueMeasure (I := I) (M := M) α) = _
+    rw [← MeasureTheory.integral_finsetSum _ (fun k _ => hprod_int k)]
+    refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall ?_)
+    intro y
+    refine Finset.sum_congr rfl (fun k _ => ?_)
+    simp only [principalSymbolTest]
+    rw [Finset.sum_mul]
+    refine Finset.sum_congr rfl (fun l _ => ?_)
+    rw [show (fderiv ℝ ψ y) (EuclideanSpace.single l 1) =
+        euclidPartial (E := E) l ψ y from (euclidPartial_def _ _ _).symm]
+    exact mul_right_comm _ _ _
   rw [hbilin_eq, hPI_volume_to_target, hPI_target_eq, hreorg]
 
 

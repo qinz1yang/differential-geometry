@@ -98,7 +98,7 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_and_spatialNecks
   have htol : 0 < neckModelTolerance alpha / 2 := half_pos (neckModelTolerance_pos ha)
   have htolSmall : neckModelTolerance alpha / 2 < 1 / 32 := by
     have hh := neckModelTolerance_le alpha
-    linarith
+    linarith only [hh, hsmall]
   obtain ⟨B, epsNeck, hB, hepsNeck, hneck⟩ :=
     exists_eventually_strongNeck_at_pointed_images_near_scalar_blowup_endpoint.{u}
       kappa htol htolSmall
@@ -159,7 +159,7 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_and_spatialNecks
   · intro tau hR
     exact (pow_le_pow_left₀ hA (le_max_left A (max B (4 * D))) 2).trans (hquant tau hR)
   · filter_upwards [hblow.eventually (eventually_gt_atTop 2), hnecks] with tau hQ hn
-    have hQpos : 0 < metricScalarAt L.metric (g tau) := by linarith
+    have hQpos : 0 < metricScalarAt L.metric (g tau) := lt_trans zero_lt_two hQ
     let R : ℝ := (F.radius - tau) / 2
     have hgap : 0 < F.radius - tau := sub_pos.mpr tau.property.2
     have hR : 0 < R := half_pos hgap
@@ -173,8 +173,8 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_and_spatialNecks
       change IsClosed {y | edist (g tau) y ≤ ENNReal.ofReal R}
       exact isClosed_le (continuous_const.edist continuous_id) continuous_const
     have hKR : IsCompact (riemannianClosedBallOf L.metric (g tau) R) := by
-      apply (hcompact (tau + R) (by linarith [tau.property.1])
-        (by dsimp only [R]; linarith)).of_isClosed_subset hclosed
+      apply (hcompact (tau + R) (add_nonneg tau.property.1 hR.le)
+        (by dsimp only [R]; linarith only [tau.property.2])).of_isClosed_subset hclosed
       intro y hy
       change riemannianEDistOf L.metric L.basepoint y ≤ ENNReal.ofReal (tau + R)
       calc
@@ -196,7 +196,7 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_and_spatialNecks
       exact hDquant
     have hfit : D < Real.sqrt (metricScalarAt L.metric (g tau)) * R := by
       dsimp only [R]
-      nlinarith
+      nlinarith only [hmul, hD]
     apply htransport X.toFlowSequence (f ∘ phi) L Θ (C.metrics.compSubseq phi hphi)
       hcanonical' (g tau) hQpos R hR hKR hfit
     have heq : 2 * (neckModelTolerance alpha / 2) = neckModelTolerance alpha := by ring

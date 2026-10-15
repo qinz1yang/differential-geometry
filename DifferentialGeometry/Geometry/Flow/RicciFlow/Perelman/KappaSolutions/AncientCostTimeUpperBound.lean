@@ -101,7 +101,7 @@ private theorem ancient_lCost_mul_cube_le_of_le_of_innerProductSpace
   rw [hend] at hspeed
   have hscalar : 2 * a ^ 3 * F.S.scalar (-(a ^ 2)) q ≤
       3 * lCost F.S 0 p q (a ^ 2) := by
-    nlinarith [mul_nonneg ha.le hspeed]
+    nlinarith only [henergy, mul_nonneg ha.le hspeed]
   obtain ⟨K, hK⟩ := ancientKappa_rmNormSqBounded_finrank F hF
   have hback : ∀ r ∈ Icc (0 : ℝ) b, 0 - r ^ 2 ∈ ancientTimeInterval.carrier := by
     intro r _
@@ -154,7 +154,7 @@ private theorem ancient_lCost_mul_cube_le_of_le_of_innerProductSpace
   have hscalar' := mul_le_mul_of_nonneg_right hscalar hcube
   have hjoin' := mul_le_mul_of_nonneg_left (hjoin.trans (add_le_add_right htail _))
     (pow_nonneg ha.le 3)
-  nlinarith
+  nlinarith only [hscalar', hjoin']
 
 end InnerProduct
 

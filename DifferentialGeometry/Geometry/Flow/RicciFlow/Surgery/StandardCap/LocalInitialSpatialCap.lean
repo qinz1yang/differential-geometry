@@ -239,18 +239,27 @@ theorem exists_uniform_spatial_cap_frontier_of_local_curvature
                   K.carrier ⊆ riemannianBallOf h
                     (Φ z) (2*(r+s)) := by
   have hi : 0 < eps⁻¹ := inv_pos.mpr heps
-  have hr0 : 0 < r := by linarith [transitionEnd_pos]
+  have hr0 : 0 < r := (add_pos (add_pos transitionEnd_pos hi) zero_lt_one).trans hr
+  have hfit' : r + eps⁻¹ + 1 ≤ D := by
+    have h1r : 1 < r := (lt_add_of_pos_left 1 (add_pos transitionEnd_pos hi)).trans hr
+    have hsum : 1 ≤ r + eps⁻¹ := (h1r.trans (lt_add_of_pos_right r hi)).le
+    calc
+      r + eps⁻¹ + 1 ≤ (r + eps⁻¹) + (r + eps⁻¹) := add_le_add_right hsum _
+      _ = 2 * (r + eps⁻¹) := (two_mul _).symm
+      _ ≤ 64 * (r + eps⁻¹) :=
+        mul_le_mul_of_nonneg_right (by norm_num) (add_pos hr0 hi).le
+      _ ≤ D := hfit.le
   obtain ⟨δ,C,hδ,hC,hrecognize⟩ :=
-    spatial_cap_frontier_parameters D r eps heps hsmall hr (by linarith [transitionEnd_pos])
+    spatial_cap_frontier_parameters D r eps heps hsmall hr hfit'
   obtain ⟨η,ε₀,hη,hηT,hε₀,hε₀half,hclose⟩ :=
     exists_uniform_initial_metric_closeness_of_local_curvature D (r + eps⁻¹) T K δ
-      (by positivity) hfit hT hδ ⌈eps⁻¹⌉₊
+      (add_pos hr0 hi) hfit hT hδ ⌈eps⁻¹⌉₊
   refine ⟨η,ε₀,C,hη,hηT,hε₀,hε₀half,hC,?_⟩
   intro E H M _ _ _ _ _ I _ _ _ _ _ g x₀ δ₀ k d A hA m ζ w hm hζ
     J θ hθ hθT hcarrier hregular L hL hzero hgram hlocal t ht M' _ _ _ _ h Φ hΦ hinj hmetric
   apply hrecognize (L.base.metric t) h Φ hΦ hinj hmetric
-  simpa only [standardCapMetric_eq_metric] using
-    hclose w hm hζ J θ hθ hθT hcarrier hregular L hL hzero hgram hlocal t ht
+  rw [← standardCapMetric_eq_metric]
+  exact hclose w hm hζ J θ hθ hθT hcarrier hregular L hL hzero hgram hlocal t ht
 
 
 end DifferentialGeometry.PDE.RicciFlow.StandardCap

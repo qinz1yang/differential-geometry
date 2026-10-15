@@ -851,7 +851,7 @@ private theorem ricciFirstOrderKoszulCoeff_topTerm_pointwise_le
     _ = 10 * ΛB ^ 2 *
         riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 1)) x
           ((iteratedCovGrad (I := I) g₀ 0 2 (i + 1) P).toSection x) := by
-      ring
+      exact mul_right_comm _ _ _
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem ricciFirstOrderKoszulCoeff_topTerm_normSq_le
@@ -951,12 +951,8 @@ private theorem ricciFirstOrderKoszulCoeff_lowerTerms_pointwise_le
               (2 + (i - (k + 1))) x
               ((iteratedCovGrad (I := I) g₀ 1 2
                 (i - (k + 1)) K1).toSection x) := by
-      have hw := riemannianFiberNormSq_iteratedCovGrad_operatorFieldApplicationLeibnizPsi_window_le
+      exact riemannianFiberNormSq_iteratedCovGrad_operatorFieldApplicationLeibnizPsi_window_le
         (I := I) (M := M) g₀ 1 2 K1 i (k + 1) 0 (by omega) x
-      rw [iteratedCovGrad_zero] at hw
-      rw [tsmRiemannianFiberNormSq_order_congr (I := I) (M := M) g₀ 1 2
-        (show (i - (k + 1)) + 0 = i - (k + 1) from by omega) K1 x] at hw
-      exact hw
     have hprod :
         riemannianFiberNormSq (I := I) (M := M) g₀ 1
             (2 + (i - (k + 1))) x
@@ -986,7 +982,7 @@ private theorem ricciFirstOrderKoszulCoeff_lowerTerms_pointwise_le
           refine mul_le_mul_of_nonneg_right (hKsup x) ?_
           exact riemannianFiberNormSq_nonneg
             (I := I) (M := M) g₀ 3 (1 + i) x _
-        linarith [hgrid_nn x]
+        exact hle1.trans (le_add_of_nonneg_right (hgrid_nn x))
       · have hk2 : k + 2 ≤ i := by omega
         have hcomm :
             riemannianFiberNormSq (I := I) (M := M) g₀ 1
@@ -1058,7 +1054,7 @@ private theorem ricciFirstOrderKoszulCoeff_lowerTerms_pointwise_le
           mul_nonneg (sq_nonneg ΛA)
             (riemannianFiberNormSq_nonneg
               (I := I) (M := M) g₀ 3 (1 + i) x _)
-        linarith
+        exact hsingle.trans (le_add_of_nonneg_left hA_nn)
     calc
       riemannianFiberNormSq (I := I) (M := M) g₀
             (1 + (k + 1)) (2 + i) x
@@ -1088,7 +1084,7 @@ private theorem ricciFirstOrderKoszulCoeff_lowerTerms_pointwise_le
               (1 + (k + 1)) x
               ((iteratedCovGrad (I := I) g₀ 3 1
                 (k + 1) W1).toSection x)) := by
-        ring
+        exact mul_assoc _ _ _
     _ ≤ diagonalGridGrowthFactor (E := E) i *
           (ΛA ^ 2 * riemannianFiberNormSq
               (I := I) (M := M) g₀ 3 (1 + i) x
@@ -1116,7 +1112,7 @@ private theorem ricciFirstOrderKoszulCoeff_lowerTerms_pointwise_le
             ((iteratedCovGrad (I := I) g₀ 3 1 i W1).toSection x) +
           grid x) := by
       rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
-      ring
+      simp only [pow_two, mul_assoc]
 
 theorem ricciFirstOrderKoszulCoeff_perOrder_l2_topOrderSeparated_up_to_order
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
@@ -1162,14 +1158,17 @@ theorem ricciFirstOrderKoszulCoeff_perOrder_l2_topOrderSeparated_up_to_order
   have hCta_nn : ∀ i, 0 ≤ Cta i := fun i =>
     (exists_integrated_iteratedCovGrad_diagonalProductGrid_twoTerm_rs_le
       (I := I) (M := M) g₀ 1 3 3 1 (i - 1)).choose_spec.1
-  refine ⟨10 * ΛB ^ 2, by positivity, ?_⟩
-  refine ⟨fun i => (i : ℝ) ^ 2 * diagonalGridGrowthFactor (E := E) i *
-      (ΛA ^ 2 * FB i + Cta i * (ΛB ^ 2 * FA i + ΛS ^ 2 * FB i)),
-    fun i => mul_nonneg (mul_nonneg (sq_nonneg _) (operatorFieldApplicationGdiag_nonneg (E := E) i))
+  have hKc_nn : ∀ i : ℕ, 0 ≤ (i : ℝ) ^ 2 * diagonalGridGrowthFactor (E := E) i *
+      (ΛA ^ 2 * FB i + Cta i * (ΛB ^ 2 * FA i + ΛS ^ 2 * FB i)) := fun i =>
+    mul_nonneg (mul_nonneg (sq_nonneg _) (operatorFieldApplicationGdiag_nonneg (E := E) i))
       (add_nonneg (mul_nonneg (sq_nonneg ΛA) (hFB_nn i))
         (mul_nonneg (hCta_nn i)
           (add_nonneg (mul_nonneg (sq_nonneg ΛB) (hFA_nn i))
-            (mul_nonneg (sq_nonneg ΛS) (hFB_nn i))))), ?_⟩
+            (mul_nonneg (sq_nonneg ΛS) (hFB_nn i)))))
+  refine ⟨10 * ΛB ^ 2, by positivity, ?_⟩
+  refine ⟨fun i => (i : ℝ) ^ 2 * diagonalGridGrowthFactor (E := E) i *
+      (ΛA ^ 2 * FB i + Cta i * (ΛB ^ 2 * FA i + ΛS ^ 2 * FB i)),
+    hKc_nn, ?_⟩
   intro g₁ P δ hδ_le hδ htie hPball i hia
   obtain ⟨hAsup, hAsum⟩ := hAfeed g₁ P hδ_le hδ htie hPball
   obtain ⟨hBsup, hBsum⟩ := hBfeed g₁ P hδ_le hδ htie hPball
@@ -1210,7 +1209,7 @@ theorem ricciFirstOrderKoszulCoeff_perOrder_l2_topOrderSeparated_up_to_order
             ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 := h1
       _ ≤ Cemb ^ 2 * (((a + 1 + 1 : ℕ) : ℝ) * R ^ 2) :=
           mul_le_mul_of_nonneg_left h3 (by positivity)
-      _ = Cemb ^ 2 * ((a + 1 + 1 : ℕ) : ℝ) * R ^ 2 := by ring
+      _ = Cemb ^ 2 * ((a + 1 + 1 : ℕ) : ℝ) * R ^ 2 := (mul_assoc _ _ _).symm
   have hSsup : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g₀ 1 3 x
         ((covGrad (I := I) (M := M) g₀ 1 2 K1).toSection x) ≤ ΛS ^ 2 := by
@@ -1226,9 +1225,7 @@ theorem ricciFirstOrderKoszulCoeff_perOrder_l2_topOrderSeparated_up_to_order
             ((iteratedCovGrad (I := I) g₀ 1 2 (0 + 1) K1).toSection x) := hcomm
       _ ≤ 10 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (1 + 1)) x
             ((iteratedCovGrad (I := I) g₀ 0 2 (1 + 1) P).toSection x) := by
-          have h := hK1jet
-          rw [hK1_def]
-          exact h
+          exact hK1jet
       _ ≤ 10 * (Cemb ^ 2 * ((a + 1 + 1 : ℕ) : ℝ) * R ^ 2) := by
           refine mul_le_mul_of_nonneg_left ?_ (by norm_num)
           exact hP2sup x
@@ -1241,21 +1238,17 @@ theorem ricciFirstOrderKoszulCoeff_perOrder_l2_topOrderSeparated_up_to_order
         ccOperatorFieldComp (I := I) (M := M) g₀ 3 (1 + (k + 1)) (2 + i)
           (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 2 K1 i (k + 1))
           (iteratedCovGrad (I := I) g₀ 3 1 (k + 1) W1) := by
-    rw [show (ricciFirstOrderKoszulCoeff (I := I) (M := M) g₀ g₁) =
-        ccOperatorFieldComp (I := I) (M := M) g₀ 3 1 2 K1 W1 from by
-      rw [hK1_def, hW1_def]
-      exact ricciFirstOrderKoszulCoeff_eq_raisedKoszul_contract_cometricDoubleTraceCastG0 (I := I)
-        (M := M) g₀ g₁]
-    rw [tsmOperatorFieldComposition_coeffCorner_split (I := I) (M := M) g₀ 3 1 2 K1 W1 i]
-    rw [hHd_def]
-    exact add_sub_cancel_left _ _
+    apply sub_eq_iff_eq_add.mpr
+    exact (congrArg (fun C : SmoothCcTensor g₀ 3 2 => iteratedCovGrad (I := I) g₀ 3 2 i C)
+      (ricciFirstOrderKoszulCoeff_eq_raisedKoszul_contract_cometricDoubleTraceCastG0
+        (I := I) (M := M) g₀ g₁)).trans
+      ((tsmOperatorFieldComposition_coeffCorner_split (I := I) (M := M) g₀ 3 1 2 K1 W1 i).trans
+        (add_comm _ _))
   refine ⟨Hd, ?_, ?_, ?_⟩
   · intro x
-    rw [hHd_def, hK1_def, hW1_def]
     exact ricciFirstOrderKoszulCoeff_topTerm_pointwise_le
       (I := I) (M := M) g₀ g₁ P htie i ΛB hBsup x
-  · rw [hHd_def, hK1_def, hW1_def]
-    exact ricciFirstOrderKoszulCoeff_topTerm_normSq_le
+  · exact ricciFirstOrderKoszulCoeff_topTerm_normSq_le
       (I := I) (M := M) g₀ g₁ P htie i ΛB hBsup
   · by_cases hi0 : i = 0
     · subst hi0
@@ -1271,16 +1264,7 @@ theorem ricciFirstOrderKoszulCoeff_perOrder_l2_topOrderSeparated_up_to_order
           exact riemannianFiberNormSq_zero (I := I) (M := M) g₀ 3 (2 + 0) x)]
         simp
       rw [hz0]
-      have hsum_nn : (0 : ℝ) ≤ ∑ j ∈ Finset.range (0 + 1),
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 :=
-        Finset.sum_nonneg fun j _ => sq_nonneg _
-      have hKcC_nn : (0 : ℝ) ≤ ((0 : ℕ) : ℝ) ^ 2 * diagonalGridGrowthFactor (E := E) 0 *
-          (ΛA ^ 2 * FB 0 + Cta 0 * (ΛB ^ 2 * FA 0 + ΛS ^ 2 * FB 0)) :=
-        mul_nonneg (mul_nonneg (sq_nonneg _) (operatorFieldApplicationGdiag_nonneg (E := E) 0))
-          (add_nonneg (mul_nonneg (sq_nonneg ΛA) (hFB_nn 0))
-            (mul_nonneg (hCta_nn 0) (add_nonneg (mul_nonneg (sq_nonneg ΛB) (hFA_nn 0))
-              (mul_nonneg (sq_nonneg ΛS) (hFB_nn 0)))))
-      exact mul_nonneg hKcC_nn (add_nonneg zero_le_one hsum_nn)
+      simp only [Nat.cast_zero, zero_pow (by decide : 2 ≠ 0), zero_mul, le_refl]
     · have hipos : 1 ≤ i := Nat.pos_of_ne_zero hi0
       set grid : M → ℝ := fun x =>
         ∑ n ∈ Finset.range ((i - 1) + 1),
@@ -1294,10 +1278,7 @@ theorem ricciFirstOrderKoszulCoeff_perOrder_l2_topOrderSeparated_up_to_order
         (exists_integrated_iteratedCovGrad_diagonalProductGrid_twoTerm_rs_le
           (I := I) (M := M) g₀ 1 3 3 1 (i - 1)).choose_spec.2
           (covGrad (I := I) (M := M) g₀ 1 2 K1) W1 ΛS ΛB hΛS_nn hΛB_nn hSsup
-          (fun x => by
-            have h := hBsup x
-            rw [hW1_def]
-            exact h)
+          hBsup
       have hgrid_nn : ∀ x : M, 0 ≤ grid x := by
         intro x
         refine Finset.sum_nonneg (fun n _ => ?_)
@@ -1307,9 +1288,7 @@ theorem ricciFirstOrderKoszulCoeff_perOrder_l2_topOrderSeparated_up_to_order
       have hKsup : ∀ x : M,
           riemannianFiberNormSq (I := I) (M := M) g₀ 1 2 x
             (K1.toSection x) ≤ ΛA ^ 2 := by
-        intro x
-        rw [hK1_def]
-        exact hAsup x
+        exact hAsup
       have hpt := ricciFirstOrderKoszulCoeff_lowerTerms_pointwise_le
         (I := I) (M := M) g₀ g₁ i hipos K1 W1 Hd hsplit ΛA hKsup
         grid hgrid_def hgrid_nn
@@ -1345,9 +1324,7 @@ theorem ricciFirstOrderKoszulCoeff_perOrder_l2_topOrderSeparated_up_to_order
             (f := fun l => ‖iteratedCovGrad (I := I) g₀ 3 1 l W1‖ ^ 2)
             (fun l _ => sq_nonneg _) (Finset.mem_range.mpr (by omega))
         refine le_trans h1 ?_
-        have h := hBsum i hia
-        rw [hW1_def]
-        exact h
+        exact hBsum i hia
       have hgridI : (∫ x, grid x
             ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ≤
           Cta i * (ΛB ^ 2 * FA i + ΛS ^ 2 * FB i) := by
@@ -1365,25 +1342,14 @@ theorem ricciFirstOrderKoszulCoeff_perOrder_l2_topOrderSeparated_up_to_order
             Finset.sum_congr rfl (fun n _ =>
               tsmNormSq_covGrad_shift (I := I) (M := M) g₀ 1 2 n K1)
           rw [hshift]
-          have hsub : (∑ n ∈ Finset.range ((i - 1) + 1),
+          rw [Nat.sub_add_cancel hipos]
+          have hsub : (∑ n ∈ Finset.range i,
               ‖iteratedCovGrad (I := I) g₀ 1 2 (n + 1) K1‖ ^ 2) ≤
               ∑ m ∈ Finset.range (i + 1), ‖iteratedCovGrad (I := I) g₀ 1 2 m K1‖ ^ 2 := by
-            have himg : (∑ n ∈ Finset.range ((i - 1) + 1),
-                ‖iteratedCovGrad (I := I) g₀ 1 2 (n + 1) K1‖ ^ 2) =
-                ∑ m ∈ (Finset.range ((i - 1) + 1)).image (fun n => n + 1),
-                  ‖iteratedCovGrad (I := I) g₀ 1 2 m K1‖ ^ 2 := by
-              rw [Finset.sum_image (fun n₁ _ n₂ _ h => by omega)]
-            rw [himg]
-            refine Finset.sum_le_sum_of_subset_of_nonneg ?_ (fun m _ _ => sq_nonneg _)
-            intro m hm
-            rw [Finset.mem_image] at hm
-            obtain ⟨n, hn, rfl⟩ := hm
-            rw [Finset.mem_range] at hn ⊢
-            omega
+            rw [Finset.sum_range_succ']
+            exact le_add_of_nonneg_right (sq_nonneg _)
           refine le_trans hsub ?_
-          have h := hAsum i hia
-          rw [hK1_def]
-          exact h
+          exact hAsum i hia
         have hWsum : (∑ l ∈ Finset.range ((i - 1) + 1),
             ‖iteratedCovGrad (I := I) g₀ 3 1 l W1‖ ^ 2) ≤ FB i := by
           have hsub : (∑ l ∈ Finset.range ((i - 1) + 1),
@@ -1392,9 +1358,7 @@ theorem ricciFirstOrderKoszulCoeff_perOrder_l2_topOrderSeparated_up_to_order
             refine Finset.sum_le_sum_of_subset_of_nonneg
               (Finset.range_subset_range.mpr (by omega)) (fun l _ _ => sq_nonneg _)
           refine le_trans hsub ?_
-          have h := hBsum i hia
-          rw [hW1_def]
-          exact h
+          exact hBsum i hia
         exact add_le_add (mul_le_mul_of_nonneg_left hKsum (sq_nonneg ΛB))
           (mul_le_mul_of_nonneg_left hWsum (sq_nonneg ΛS))
       have hsum_nn : (0 : ℝ) ≤ ∑ j ∈ Finset.range (i + 1),
@@ -1411,16 +1375,11 @@ theorem ricciFirstOrderKoszulCoeff_perOrder_l2_topOrderSeparated_up_to_order
           (mul_nonneg (sq_nonneg _) (operatorFieldApplicationGdiag_nonneg (E := E) i))
         exact add_le_add (mul_le_mul_of_nonneg_left hW1i (sq_nonneg ΛA)) hgridI
       refine le_trans hfin ?_
-      have hKcC_nn : (0 : ℝ) ≤ (i : ℝ) ^ 2 * diagonalGridGrowthFactor (E := E) i *
-          (ΛA ^ 2 * FB i + Cta i * (ΛB ^ 2 * FA i + ΛS ^ 2 * FB i)) :=
-        mul_nonneg (mul_nonneg (sq_nonneg _) (operatorFieldApplicationGdiag_nonneg (E := E) i))
-          (add_nonneg (mul_nonneg (sq_nonneg ΛA) (hFB_nn i))
-            (mul_nonneg (hCta_nn i) (add_nonneg (mul_nonneg (sq_nonneg ΛB) (hFA_nn i))
-              (mul_nonneg (sq_nonneg ΛS) (hFB_nn i)))))
-      rw [← mul_one ((i : ℝ) ^ 2 * diagonalGridGrowthFactor (E := E) i *
-        (ΛA ^ 2 * FB i + Cta i * (ΛB ^ 2 * FA i + ΛS ^ 2 * FB i)))]
-      exact mul_le_mul_of_nonneg_left
-        (le_add_of_nonneg_right hsum_nn) hKcC_nn
+      have hone : (1 : ℝ) ≤ 1 + ∑ j ∈ Finset.range (i + 1),
+          ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 :=
+        le_add_of_nonneg_right hsum_nn
+      simpa only [mul_one] using mul_le_mul_of_nonneg_left
+        hone (hKc_nn i)
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in

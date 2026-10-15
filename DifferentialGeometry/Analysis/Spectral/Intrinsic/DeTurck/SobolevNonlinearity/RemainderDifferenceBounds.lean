@@ -344,6 +344,193 @@ private theorem deTurckRemainderDiff_lowTerm_bound
     (Real.sqrt_sq (norm_nonneg _)).symm]
   exact Real.sqrt_le_sqrt hsq
 
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+private lemma iteratedCovGrad_comp_norm_sq
+    (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2) (m l : ℕ) :
+    ‖iteratedCovGrad (I := I) g₀ 0 (2 + m) l
+        (iteratedCovGrad (I := I) g₀ 0 2 m T)‖ ^ 2 =
+      ‖iteratedCovGrad (I := I) g₀ 0 2 (m + l) T‖ ^ 2 := by
+  have hbridgeL : ‖iteratedCovGrad (I := I) g₀ 0 (2 + m) l
+        (iteratedCovGrad (I := I) g₀ 0 2 m T)‖ ^ 2 =
+      ∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ 0 ((2 + m) + l) x
+        ((iteratedCovGrad (I := I) g₀ 0 (2 + m) l
+          (iteratedCovGrad (I := I) g₀ 0 2 m T)).toSection x)
+        ∂(riemannianVolumeMeasure (I := I) (M := M) g₀) := by
+    rw [SmoothCcTensor.norm_def]
+    exact tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq (I := I) (M := M) g₀
+      ((2 + m) + l)
+      (iteratedCovGrad (I := I) g₀ 0 (2 + m) l (iteratedCovGrad (I := I) g₀ 0 2 m T))
+  have hbridgeR : ‖iteratedCovGrad (I := I) g₀ 0 2 (m + l) T‖ ^ 2 =
+      ∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (m + l)) x
+        ((iteratedCovGrad (I := I) g₀ 0 2 (m + l) T).toSection x)
+        ∂(riemannianVolumeMeasure (I := I) (M := M) g₀) := by
+    rw [SmoothCcTensor.norm_def]
+    exact tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq (I := I) (M := M) g₀
+      (2 + (m + l)) (iteratedCovGrad (I := I) g₀ 0 2 (m + l) T)
+  rw [hbridgeL, hbridgeR]
+  refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall (fun x => ?_))
+  simpa only [Nat.add_assoc] using
+    riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g₀ 0 2 m l T x
+
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+private lemma iteratedCovGrad_comp_sum_sq_le
+    (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
+    (a q m : ℕ) (hq : q ≤ a) :
+    (∑ l ∈ Finset.range (q + 1),
+      ‖iteratedCovGrad (I := I) g₀ 0 (2 + m) l
+        (iteratedCovGrad (I := I) g₀ 0 2 m T)‖ ^ 2) ≤
+      ∑ i ∈ Finset.range (a + m + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 i T‖ ^ 2 := by
+  classical
+  rw [show (∑ l ∈ Finset.range (q + 1),
+        ‖iteratedCovGrad (I := I) g₀ 0 (2 + m) l
+          (iteratedCovGrad (I := I) g₀ 0 2 m T)‖ ^ 2) =
+      ∑ l ∈ Finset.range (q + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 (m + l) T‖ ^ 2 from
+    Finset.sum_congr rfl (fun l _ => iteratedCovGrad_comp_norm_sq g₀ T m l)]
+  set f : ℕ → ℝ := fun i => ‖iteratedCovGrad (I := I) g₀ 0 2 i T‖ ^ 2
+  have himg : (Finset.range (q + 1)).image (fun l => m + l) ⊆ Finset.range (a + m + 1) := by
+    intro i hi
+    rw [Finset.mem_image] at hi
+    obtain ⟨l, hl, rfl⟩ := hi
+    rw [Finset.mem_range] at hl ⊢
+    omega
+  have hinj : ∀ l₁ ∈ Finset.range (q + 1), ∀ l₂ ∈ Finset.range (q + 1),
+      m + l₁ = m + l₂ → l₁ = l₂ := fun l₁ _ l₂ _ h => Nat.add_left_cancel h
+  calc (∑ l ∈ Finset.range (q + 1), f (m + l))
+      = ∑ i ∈ (Finset.range (q + 1)).image (fun l => m + l), f i :=
+        (Finset.sum_image hinj).symm
+    _ ≤ ∑ i ∈ Finset.range (a + m + 1), f i :=
+        Finset.sum_le_sum_of_subset_of_nonneg himg (fun i _ _ => sq_nonneg _)
+
+private lemma sqrt_weighted_sq_sum_le {b s t d : ℝ}
+    (hb : 0 ≤ b) (hs : 0 ≤ s) (ht : 0 ≤ t) (hd : 0 ≤ d) :
+    Real.sqrt (b * (s + d ^ 2 * t)) ≤
+      Real.sqrt b * (Real.sqrt s + d * Real.sqrt t) := by
+  have hrhs_nn : 0 ≤ Real.sqrt b * (Real.sqrt s + d * Real.sqrt t) :=
+    mul_nonneg (Real.sqrt_nonneg _)
+      (add_nonneg (Real.sqrt_nonneg _) (mul_nonneg hd (Real.sqrt_nonneg _)))
+  have hsq_rhs : (Real.sqrt b * (Real.sqrt s + d * Real.sqrt t)) ^ 2 =
+      b * (s + d ^ 2 * t + 2 * d * (Real.sqrt s * Real.sqrt t)) := by
+    rw [mul_pow, Real.sq_sqrt hb, add_sq, mul_pow, Real.sq_sqrt hs, Real.sq_sqrt ht]
+    ring
+  have hcross_nn : 0 ≤ 2 * d * (Real.sqrt s * Real.sqrt t) :=
+    mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hd)
+      (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
+  have hle_sq : b * (s + d ^ 2 * t) ≤
+      (Real.sqrt b * (Real.sqrt s + d * Real.sqrt t)) ^ 2 := by
+    rw [hsq_rhs]
+    exact mul_le_mul_of_nonneg_left (le_add_of_nonneg_right hcross_nn) hb
+  calc Real.sqrt (b * (s + d ^ 2 * t))
+      ≤ Real.sqrt ((Real.sqrt b * (Real.sqrt s + d * Real.sqrt t)) ^ 2) :=
+        Real.sqrt_le_sqrt hle_sq
+    _ = Real.sqrt b * (Real.sqrt s + d * Real.sqrt t) := Real.sqrt_sq hrhs_nn
+
+private lemma augmented_coeff_two_weights_le (c gamma lam d s t : ℝ)
+    (hs : 0 ≤ s) (ht : 0 ≤ t) :
+    (c ^ 2 * s) * gamma ^ 2 + (lam * d) ^ 2 * t ≤
+      (c ^ 2 + 1) * (gamma ^ 2 + lam ^ 2 + 1) * (s + d ^ 2 * t) := by
+  set B : ℝ := (c ^ 2 + 1) * (gamma ^ 2 + lam ^ 2 + 1) with hB_def
+  have hcoeff_le : c ^ 2 * gamma ^ 2 ≤ B := by
+    rw [hB_def]
+    exact (le_add_of_nonneg_right (sq_nonneg lam)).trans
+      (sq_mul_sq_add_sq_le_augmented c gamma lam)
+  have hlam_le : lam ^ 2 ≤ B := by
+    rw [hB_def]
+    exact (le_add_of_nonneg_left (mul_nonneg (sq_nonneg c) (sq_nonneg gamma))).trans
+      (sq_mul_sq_add_sq_le_augmented c gamma lam)
+  have hterm1 : (c ^ 2 * s) * gamma ^ 2 ≤ B * s := by
+    rw [show (c ^ 2 * s) * gamma ^ 2 = (c ^ 2 * gamma ^ 2) * s from
+      mul_right_comm _ _ _]
+    exact mul_le_mul_of_nonneg_right hcoeff_le hs
+  have hterm2 : (lam * d) ^ 2 * t ≤ B * (d ^ 2 * t) := by
+    rw [mul_pow, mul_assoc]
+    exact mul_le_mul_of_nonneg_right hlam_le (mul_nonneg (sq_nonneg d) ht)
+  calc (c ^ 2 * s) * gamma ^ 2 + (lam * d) ^ 2 * t
+      ≤ B * s + B * (d ^ 2 * t) := add_le_add hterm1 hterm2
+    _ = B * (s + d ^ 2 * t) := by rw [mul_add]
+
+private lemma mixed_two_term_norm_bound
+    (x v w Km Kmax c gamma lam d base s t : ℝ)
+    (hx_nn : 0 ≤ x) (hv_nn : 0 ≤ v) (hw_nn : 0 ≤ w)
+    (hKm_le : Km ≤ Kmax) (hKmax_nn : 0 ≤ Kmax)
+    (hd_nn : 0 ≤ d) (hs_nn : 0 ≤ s) (ht_nn : 0 ≤ t)
+    (hbase_def : base = Kmax * ((c ^ 2 + 1) * (gamma ^ 2 + lam ^ 2 + 1)))
+    (htame : x ^ 2 ≤ Km * ((c ^ 2 * s) * v + (lam * d) ^ 2 * w))
+    (hv : v ≤ gamma ^ 2) (hw : w ≤ t) :
+    x ≤ Real.sqrt base * (Real.sqrt s + d * Real.sqrt t) := by
+  have hinner : (c ^ 2 * s) * v + (lam * d) ^ 2 * w ≤
+      (c ^ 2 + 1) * (gamma ^ 2 + lam ^ 2 + 1) * (s + d ^ 2 * t) :=
+    (add_le_add (mul_le_mul_of_nonneg_left hv (mul_nonneg (sq_nonneg c) hs_nn))
+      (mul_le_mul_of_nonneg_left hw (sq_nonneg (lam * d)))).trans
+        (augmented_coeff_two_weights_le c gamma lam d s t hs_nn ht_nn)
+  have hinner_nn : 0 ≤ (c ^ 2 * s) * v + (lam * d) ^ 2 * w :=
+    add_nonneg (mul_nonneg (mul_nonneg (sq_nonneg c) hs_nn) hv_nn)
+      (mul_nonneg (sq_nonneg (lam * d)) hw_nn)
+  have hsq : x ^ 2 ≤ base * (s + d ^ 2 * t) := by
+    refine htame.trans ?_
+    calc Km * ((c ^ 2 * s) * v + (lam * d) ^ 2 * w)
+        ≤ Kmax * ((c ^ 2 + 1) * (gamma ^ 2 + lam ^ 2 + 1) * (s + d ^ 2 * t)) :=
+          mul_le_mul hKm_le hinner hinner_nn hKmax_nn
+      _ = base * (s + d ^ 2 * t) := by
+        rw [hbase_def]
+        exact (mul_assoc _ _ _).symm
+  have hbase_nn : 0 ≤ base := by
+    rw [hbase_def]
+    exact mul_nonneg hKmax_nn (mul_nonneg (add_nonneg (sq_nonneg _) zero_le_one)
+      (add_nonneg (add_nonneg (sq_nonneg _) (sq_nonneg _)) zero_le_one))
+  calc x = Real.sqrt (x ^ 2) := (Real.sqrt_sq hx_nn).symm
+    _ ≤ Real.sqrt (base * (s + d ^ 2 * t)) := Real.sqrt_le_sqrt hsq
+    _ ≤ Real.sqrt base * (Real.sqrt s + d * Real.sqrt t) :=
+        sqrt_weighted_sq_sum_le hbase_nn hs_nn ht_nn hd_nn
+
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+private theorem deTurckRemainderDiff_topTerm_bound
+    (g₀ : SmoothRiemannianMetric I M) (q : ℕ)
+    (T : SmoothCcTensor g₀ 0 2) (C₂ : SmoothCcTensor g₀ 4 2)
+    (K₂ Kmax Cemb1 Γ ΛC base Dm S₁ S₂ : ℝ)
+    (hK₂_le : K₂ ≤ Kmax) (hKmax_nn : 0 ≤ Kmax)
+    (hΛC_nn : 0 ≤ ΛC) (hDm_nn : 0 ≤ Dm) (hS₁_nn : 0 ≤ S₁) (hS₂_nn : 0 ≤ S₂)
+    (hbase_def : base = Kmax * ((Cemb1 ^ 2 + 1) * (Γ ^ 2 + ΛC ^ 2 + 1)))
+    (hK₂ : ∀ (Φ : SmoothCcTensor g₀ 4 2) (W : SmoothCcTensor g₀ 0 4) (ΛΦ ΛW : ℝ),
+      0 ≤ ΛΦ → 0 ≤ ΛW →
+      (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x (Φ.toSection x) ≤ ΛΦ ^ 2) →
+      (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 0 4 x (W.toSection x) ≤ ΛW ^ 2) →
+      ‖iteratedCovGrad (I := I) g₀ 0 2 q
+          (operatorFieldApply (I := I) (M := M) g₀ 4 2 Φ W)‖ ^ 2 ≤
+        K₂ * (ΛW ^ 2 * ∑ i ∈ Finset.range (q + 1),
+              ‖iteratedCovGrad (I := I) g₀ 4 2 i Φ‖ ^ 2
+            + ΛΦ ^ 2 * ∑ l ∈ Finset.range (q + 1),
+              ‖iteratedCovGrad (I := I) g₀ 0 4 l W‖ ^ 2))
+    (hC₂sup : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
+      (C₂.toSection x) ≤ (ΛC * Dm) ^ 2)
+    (hC₂jet : ∑ i ∈ Finset.range (q + 1),
+      ‖iteratedCovGrad (I := I) g₀ 4 2 i C₂‖ ^ 2 ≤ Γ ^ 2)
+    (hWsup : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 0 4 x
+      ((iteratedCovGrad (I := I) g₀ 0 2 2 T).toSection x) ≤
+        (Real.sqrt (Cemb1 ^ 2 * S₁)) ^ 2)
+    (hWjet : ∑ l ∈ Finset.range (q + 1),
+      ‖iteratedCovGrad (I := I) g₀ 0 4 l (iteratedCovGrad (I := I) g₀ 0 2 2 T)‖ ^ 2 ≤ S₂) :
+    ‖iteratedCovGrad (I := I) g₀ 0 2 q
+        (operatorFieldApply (I := I) (M := M) g₀ 4 2 C₂
+          (iteratedCovGrad (I := I) g₀ 0 2 2 T))‖ ≤
+      Real.sqrt base * (Real.sqrt S₁ + Dm * Real.sqrt S₂) := by
+  have htame := hK₂ C₂ (iteratedCovGrad (I := I) g₀ 0 2 2 T)
+    (ΛC * Dm) (Real.sqrt (Cemb1 ^ 2 * S₁)) (mul_nonneg hΛC_nn hDm_nn)
+    (Real.sqrt_nonneg _) hC₂sup hWsup
+  have hΛWsq : (Real.sqrt (Cemb1 ^ 2 * S₁)) ^ 2 = Cemb1 ^ 2 * S₁ :=
+    Real.sq_sqrt (mul_nonneg (sq_nonneg Cemb1) hS₁_nn)
+  rw [hΛWsq] at htame
+  exact mixed_two_term_norm_bound
+    ‖iteratedCovGrad (I := I) g₀ 0 2 q
+      (operatorFieldApply (I := I) (M := M) g₀ 4 2 C₂
+        (iteratedCovGrad (I := I) g₀ 0 2 2 T))‖
+    (∑ i ∈ Finset.range (q + 1), ‖iteratedCovGrad (I := I) g₀ 4 2 i C₂‖ ^ 2)
+    (∑ l ∈ Finset.range (q + 1),
+      ‖iteratedCovGrad (I := I) g₀ 0 4 l (iteratedCovGrad (I := I) g₀ 0 2 2 T)‖ ^ 2)
+    K₂ Kmax Cemb1 Γ ΛC Dm base S₁ S₂
+    (norm_nonneg _) (Finset.sum_nonneg fun i _ => sq_nonneg _)
+    (Finset.sum_nonneg fun l _ => sq_nonneg _)
+    hK₂_le hKmax_nn hDm_nn hS₁_nn hS₂_nn hbase_def htame hC₂jet hWjet
+
 theorem deTurckSmoothRemainderDiff_iteratedCovGrad_l2_dataWeighted_ballUniform_of_symm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
@@ -435,55 +622,7 @@ theorem deTurckSmoothRemainderDiff_iteratedCovGrad_l2_dataWeighted_ballUniform_o
           ∑ i ∈ Finset.range (a + m + 1),
             ‖iteratedCovGrad (I := I) g₀ 0 2 i (T - T')‖ ^ 2 := by
       intro m hm
-      have hcomp : ∀ l : ℕ,
-          ‖iteratedCovGrad (I := I) g₀ 0 (2 + m) l
-              (iteratedCovGrad (I := I) g₀ 0 2 m (T - T'))‖ ^ 2 =
-            ‖iteratedCovGrad (I := I) g₀ 0 2 (m + l) (T - T')‖ ^ 2 := by
-        intro l
-        have hbridgeL : ‖iteratedCovGrad (I := I) g₀ 0 (2 + m) l
-              (iteratedCovGrad (I := I) g₀ 0 2 m (T - T'))‖ ^ 2 =
-            ∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ 0 ((2 + m) + l) x
-              ((iteratedCovGrad (I := I) g₀ 0 (2 + m) l
-                (iteratedCovGrad (I := I) g₀ 0 2 m (T - T'))).toSection x)
-              ∂(riemannianVolumeMeasure (I := I) (M := M) g₀) := by
-          rw [SmoothCcTensor.norm_def]
-          exact tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq (I := I) (M := M) g₀
-            ((2 + m) + l)
-            (iteratedCovGrad (I := I) g₀ 0 (2 + m) l (iteratedCovGrad (I := I) g₀ 0 2 m (T - T')))
-        have hbridgeR : ‖iteratedCovGrad (I := I) g₀ 0 2 (m + l) (T - T')‖ ^ 2 =
-            ∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (m + l)) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 (m + l) (T - T')).toSection x)
-              ∂(riemannianVolumeMeasure (I := I) (M := M) g₀) := by
-          rw [SmoothCcTensor.norm_def]
-          exact tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq (I := I) (M := M) g₀
-            (2 + (m + l))
-            (iteratedCovGrad (I := I) g₀ 0 2 (m + l) (T - T'))
-        rw [hbridgeL, hbridgeR]
-        refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall (fun x => ?_))
-        have hrw := riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g₀ 0 2 m l (T - T')
-          x
-        simpa only [Nat.add_assoc] using hrw
-      rw [show (∑ l ∈ Finset.range (q + 1),
-            ‖iteratedCovGrad (I := I) g₀ 0 (2 + m) l
-              (iteratedCovGrad (I := I) g₀ 0 2 m (T - T'))‖ ^ 2) =
-          ∑ l ∈ Finset.range (q + 1),
-            ‖iteratedCovGrad (I := I) g₀ 0 2 (m + l) (T - T')‖ ^ 2 from
-        Finset.sum_congr rfl (fun l _ => hcomp l)]
-      set f : ℕ → ℝ := fun i => ‖iteratedCovGrad (I := I) g₀ 0 2 i (T - T')‖ ^ 2 with hf_def
-      have hf_nn : ∀ i, 0 ≤ f i := fun i => sq_nonneg _
-      have himg : (Finset.range (q + 1)).image (fun l => m + l) ⊆ Finset.range (a + m + 1) := by
-        intro i hi
-        rw [Finset.mem_image] at hi
-        obtain ⟨l, hl, rfl⟩ := hi
-        rw [Finset.mem_range] at hl ⊢
-        omega
-      have hinj : ∀ l₁ ∈ Finset.range (q + 1), ∀ l₂ ∈ Finset.range (q + 1),
-          m + l₁ = m + l₂ → l₁ = l₂ := fun l₁ _ l₂ _ h => by omega
-      calc (∑ l ∈ Finset.range (q + 1), f (m + l))
-          = ∑ i ∈ (Finset.range (q + 1)).image (fun l => m + l), f i :=
-            (Finset.sum_image hinj).symm
-        _ ≤ ∑ i ∈ Finset.range (a + m + 1), f i :=
-            Finset.sum_le_sum_of_subset_of_nonneg himg (fun i _ _ => hf_nn i)
+      exact iteratedCovGrad_comp_sum_sq_le (I := I) (M := M) g₀ (T - T') a q m hq
     have hcoeffjet_le : ∀ (m : ℕ) (Cm : SmoothCcTensor g₀ (2 + m) 2) (bnd : ℝ),
         0 ≤ bnd →
         (∑ i ∈ Finset.range (a + 1), ‖iteratedCovGrad (I := I) g₀ (2 + m) 2 i Cm‖ ^ 2) ≤ bnd →
@@ -494,115 +633,13 @@ theorem deTurckSmoothRemainderDiff_iteratedCovGrad_l2_dataWeighted_ballUniform_o
       exact Finset.range_mono (by omega)
     have harmTop : ‖iteratedCovGrad (I := I) g₀ 0 2 q A₂‖ ≤
         Real.sqrt base * (Real.sqrt S₁ + Dm * Real.sqrt S₂) := by
-      have htame := hK₂ q hq C₂ (iteratedCovGrad (I := I) g₀ 0 2 2 (T - T'))
-        (ΛC * Dm) (Real.sqrt (Cemb1 ^ 2 * S₁)) (mul_nonneg hΛC_nn hDm_nn) (Real.sqrt_nonneg _)
-        hC₂sup (hWsup1 2 (by norm_num))
-      have hΛWsq : (Real.sqrt (Cemb1 ^ 2 * S₁)) ^ 2 = Cemb1 ^ 2 * S₁ :=
-        Real.sq_sqrt (mul_nonneg (sq_nonneg Cemb1) hS₁_nn)
-      have hcjet : (∑ i ∈ Finset.range (q + 1), ‖iteratedCovGrad (I := I) g₀ 4 2 i C₂‖ ^ 2) ≤
-          Γ ^ 2 :=
-        hcoeffjet_le 2 C₂ (Γ ^ 2) (sq_nonneg _) hC₂jet
-      have hwjet : (∑ l ∈ Finset.range (q + 1),
-            ‖iteratedCovGrad (I := I) g₀ 0 4 l (iteratedCovGrad (I := I) g₀ 0 2 2 (T - T'))‖ ^ 2) ≤
-          S₂ := by
-        have h := hWjet 2 (by norm_num)
-        rw [hS₂_def]
-        exact h
-      have hsq : ‖iteratedCovGrad (I := I) g₀ 0 2 q A₂‖ ^ 2 ≤ base * (S₁ + Dm ^ 2 * S₂) := by
-        rw [hA₂]
-        refine le_trans htame ?_
-        rw [hΛWsq]
-        have ha1 : (Cemb1 ^ 2 * S₁) * ∑ i ∈ Finset.range (q + 1),
-              ‖iteratedCovGrad (I := I) g₀ 4 2 i C₂‖ ^ 2 ≤ (Cemb1 ^ 2 * S₁) * Γ ^ 2 :=
-          mul_le_mul_of_nonneg_left hcjet (mul_nonneg (sq_nonneg Cemb1) hS₁_nn)
-        have ha2 : (ΛC * Dm) ^ 2 * ∑ l ∈ Finset.range (q + 1),
-              ‖iteratedCovGrad (I := I) g₀ 0 4 l
-                (iteratedCovGrad (I := I) g₀ 0 2 2 (T - T'))‖ ^ 2 ≤ (ΛC * Dm) ^ 2 * S₂ :=
-          mul_le_mul_of_nonneg_left hwjet (sq_nonneg _)
-        have hinner :
-            (Cemb1 ^ 2 * S₁) * ∑ i ∈ Finset.range (q + 1),
-                ‖iteratedCovGrad (I := I) g₀ 4 2 i C₂‖ ^ 2
-              + (ΛC * Dm) ^ 2 * ∑ l ∈ Finset.range (q + 1),
-                ‖iteratedCovGrad (I := I) g₀ 0 4 l
-                  (iteratedCovGrad (I := I) g₀ 0 2 2 (T - T'))‖ ^ 2
-            ≤ (Cemb1 ^ 2 + 1) * (Γ ^ 2 + ΛC ^ 2 + 1) * (S₁ + Dm ^ 2 * S₂) := by
-          set B : ℝ := (Cemb1 ^ 2 + 1) * (Γ ^ 2 + ΛC ^ 2 + 1) with hB_def
-          have hB_nn : 0 ≤ B := by
-            rw [hB_def]
-            exact mul_nonneg (add_nonneg (sq_nonneg _) zero_le_one)
-              (add_nonneg (add_nonneg (sq_nonneg _) (sq_nonneg _)) zero_le_one)
-          have hcoeff_le : Cemb1 ^ 2 * Γ ^ 2 ≤ B := by
-            rw [hB_def]
-            exact (le_add_of_nonneg_right (sq_nonneg ΛC)).trans
-              (sq_mul_sq_add_sq_le_augmented Cemb1 Γ ΛC)
-          have hΛC_le : ΛC ^ 2 ≤ B := by
-            rw [hB_def]
-            exact (le_add_of_nonneg_left
-              (mul_nonneg (sq_nonneg Cemb1) (sq_nonneg Γ))).trans
-              (sq_mul_sq_add_sq_le_augmented Cemb1 Γ ΛC)
-          have hterm1 : (Cemb1 ^ 2 * S₁) * Γ ^ 2 ≤ B * S₁ := by
-            rw [show (Cemb1 ^ 2 * S₁) * Γ ^ 2 = (Cemb1 ^ 2 * Γ ^ 2) * S₁ by ring]
-            exact mul_le_mul_of_nonneg_right hcoeff_le hS₁_nn
-          have hterm2 : (ΛC * Dm) ^ 2 * S₂ ≤ B * (Dm ^ 2 * S₂) := by
-            rw [show (ΛC * Dm) ^ 2 * S₂ = ΛC ^ 2 * (Dm ^ 2 * S₂) by ring]
-            exact mul_le_mul_of_nonneg_right hΛC_le (by positivity)
-          have hsum_le : (Cemb1 ^ 2 * S₁) * Γ ^ 2 + (ΛC * Dm) ^ 2 * S₂ ≤
-              B * (S₁ + Dm ^ 2 * S₂) := by
-            calc (Cemb1 ^ 2 * S₁) * Γ ^ 2 + (ΛC * Dm) ^ 2 * S₂
-                ≤ B * S₁ + B * (Dm ^ 2 * S₂) := add_le_add hterm1 hterm2
-              _ = B * (S₁ + Dm ^ 2 * S₂) := by ring
-          exact (add_le_add ha1 ha2).trans hsum_le
-        have hinner_nn : 0 ≤ (Cemb1 ^ 2 * S₁) * ∑ i ∈ Finset.range (q + 1),
-                ‖iteratedCovGrad (I := I) g₀ 4 2 i C₂‖ ^ 2
-              + (ΛC * Dm) ^ 2 * ∑ l ∈ Finset.range (q + 1),
-                ‖iteratedCovGrad (I := I) g₀ 0 4 l
-                  (iteratedCovGrad (I := I) g₀ 0 2 2 (T - T'))‖ ^ 2 :=
-          add_nonneg
-            (mul_nonneg (mul_nonneg (sq_nonneg Cemb1) hS₁_nn)
-              (Finset.sum_nonneg fun i _ => sq_nonneg _))
-            (mul_nonneg (sq_nonneg (ΛC * Dm))
-              (Finset.sum_nonneg fun l _ => sq_nonneg _))
-        calc K₂ * ((Cemb1 ^ 2 * S₁) * ∑ i ∈ Finset.range (q + 1),
-                  ‖iteratedCovGrad (I := I) g₀ 4 2 i C₂‖ ^ 2
-                + (ΛC * Dm) ^ 2 * ∑ l ∈ Finset.range (q + 1),
-                  ‖iteratedCovGrad (I := I) g₀ 0 4 l
-                    (iteratedCovGrad (I := I) g₀ 0 2 2 (T - T'))‖ ^ 2)
-            ≤ Kmax * ((Cemb1 ^ 2 + 1) * (Γ ^ 2 + ΛC ^ 2 + 1) * (S₁ + Dm ^ 2 * S₂)) :=
-              mul_le_mul hK₂_le hinner hinner_nn hKmax_nn
-          _ = base * (S₁ + Dm ^ 2 * S₂) := by rw [hbase_def]; ring
-      have hfinal : ‖iteratedCovGrad (I := I) g₀ 0 2 q A₂‖ ≤
-          Real.sqrt base * (Real.sqrt S₁ + Dm * Real.sqrt S₂) := by
-        have hsqrt_le : ‖iteratedCovGrad (I := I) g₀ 0 2 q A₂‖ ≤
-            Real.sqrt (base * (S₁ + Dm ^ 2 * S₂)) := by
-          rw [show ‖iteratedCovGrad (I := I) g₀ 0 2 q A₂‖ =
-              Real.sqrt (‖iteratedCovGrad (I := I) g₀ 0 2 q A₂‖ ^ 2) from
-            (Real.sqrt_sq (norm_nonneg _)).symm]
-          exact Real.sqrt_le_sqrt hsq
-        refine hsqrt_le.trans ?_
-        have hrhs_nn : 0 ≤ Real.sqrt base * (Real.sqrt S₁ + Dm * Real.sqrt S₂) := by
-          have : 0 ≤ Real.sqrt S₁ + Dm * Real.sqrt S₂ := by
-            have := mul_nonneg hDm_nn (Real.sqrt_nonneg S₂)
-            have := Real.sqrt_nonneg S₁
-            linarith
-          exact mul_nonneg (Real.sqrt_nonneg _) this
-        have hsq_rhs : (Real.sqrt base * (Real.sqrt S₁ + Dm * Real.sqrt S₂)) ^ 2 =
-            base * (S₁ + Dm ^ 2 * S₂ + 2 * Dm * (Real.sqrt S₁ * Real.sqrt S₂)) := by
-          rw [mul_pow, Real.sq_sqrt hbase_nn, add_sq, mul_pow,
-            Real.sq_sqrt hS₁_nn, Real.sq_sqrt hS₂_nn]
-          ring
-        have hle_sq : base * (S₁ + Dm ^ 2 * S₂) ≤
-            (Real.sqrt base * (Real.sqrt S₁ + Dm * Real.sqrt S₂)) ^ 2 := by
-          rw [hsq_rhs]
-          have hcross_nn : 0 ≤ 2 * Dm * (Real.sqrt S₁ * Real.sqrt S₂) := by
-            have := mul_nonneg (Real.sqrt_nonneg S₁) (Real.sqrt_nonneg S₂)
-            linarith [mul_nonneg (mul_nonneg (by norm_num : (0:ℝ) ≤ 2) hDm_nn)
-              (mul_nonneg (Real.sqrt_nonneg S₁) (Real.sqrt_nonneg S₂))]
-          exact mul_le_mul_of_nonneg_left (le_add_of_nonneg_right hcross_nn) hbase_nn
-        calc Real.sqrt (base * (S₁ + Dm ^ 2 * S₂))
-            ≤ Real.sqrt ((Real.sqrt base * (Real.sqrt S₁ + Dm * Real.sqrt S₂)) ^ 2) :=
-              Real.sqrt_le_sqrt hle_sq
-          _ = Real.sqrt base * (Real.sqrt S₁ + Dm * Real.sqrt S₂) := Real.sqrt_sq hrhs_nn
-      exact hfinal
+      rw [hA₂]
+      refine deTurckRemainderDiff_topTerm_bound
+        (I := I) (M := M) g₀ q (T - T') C₂ K₂ Kmax Cemb1 Γ ΛC base Dm S₁ S₂
+        hK₂_le hKmax_nn hΛC_nn hDm_nn hS₁_nn hS₂_nn hbase_def (hK₂ q hq) hC₂sup
+        (hcoeffjet_le 2 C₂ (Γ ^ 2) (sq_nonneg _) hC₂jet) (hWsup1 2 (by norm_num)) ?_
+      rw [hS₂_def]
+      exact hWjet 2 (by norm_num)
     have harmLow : ∀ (m : ℕ) (hm : m ≤ 1) (Cm : SmoothCcTensor g₀ (2 + m) 2) (Km : ℝ)
         (hKm_le : Km ≤ Kmax)
         (hKm : ∀ (Φ : SmoothCcTensor g₀ (2 + m) 2) (W : SmoothCcTensor g₀ 0 (2 + m)) (ΛΦ ΛW : ℝ),
@@ -682,15 +719,9 @@ theorem deTurckSmoothRemainderDiff_iteratedCovGrad_l2_dataWeighted_ballUniform_o
       have hbound := hδ x₀ v v
       have hsqrt_pos : 0 < Real.sqrt (g₀.inner x₀ v v) := Real.sqrt_pos.mpr hpos
       have habs_nn : 0 ≤ |ccTensorBilinSymm (I := I) g₀ T x₀ v v| := abs_nonneg _
-      have hδ_nonneg : 0 ≤ δ := by
-        by_contra hδc
-        have hδc' : δ < 0 := lt_of_not_ge hδc
-        have hrhs_neg : δ * Real.sqrt (g₀.inner x₀ v v) * Real.sqrt (g₀.inner x₀ v v) < 0 := by
-          have h1 : δ * Real.sqrt (g₀.inner x₀ v v) < 0 :=
-            mul_neg_of_neg_of_pos hδc' hsqrt_pos
-          exact mul_neg_of_neg_of_pos h1 hsqrt_pos
-        linarith [le_trans habs_nn hbound]
-      linarith
+      have hrhs_neg : δ * Real.sqrt (g₀.inner x₀ v v) * Real.sqrt (g₀.inner x₀ v v) < 0 :=
+        mul_neg_of_neg_of_pos (mul_neg_of_neg_of_pos hδ_neg hsqrt_pos) hsqrt_pos
+      exact (not_lt_of_ge (habs_nn.trans hbound) hrhs_neg).elim
     · rw [not_nonempty_iff] at hM
       have hzero : ∀ (r s : ℕ) (P : SmoothCcTensor g₀ r s), ‖P‖ = 0 := by
         intro r s P

@@ -515,6 +515,89 @@ private theorem redLength_rescaled_time_le
   (redLength_le_mul_on_rescaled_time_interval F hF p q htau ht).trans
     (mul_le_mul_of_nonneg_left (hbase.trans (le_max_left A 0)) (by positivity))
 
+private theorem abs_sub_le_of_rescaled_time_comparisons
+    {T L X Y a b d : ℝ} (hT : 1 ≤ T) (ha : 0 < a) (hb : 0 < b)
+    (hab : a ≤ b) (hd : 0 ≤ d) (hL : 0 ≤ L) (hX0 : 0 ≤ X) (hY0 : 0 ≤ Y)
+    (hXL : X ≤ L) (hYL : Y ≤ L)
+    (hr : 1 ≤ b / a ∧ b / a ≤ T ∧ b / a - 1 ≤ d)
+    (hf : Y ≤ (a / b + 3 * b * (b - a) / a ^ 2) * X)
+    (hback : Real.sqrt X ≤ b / a * Real.sqrt Y +
+      Real.sqrt 3 / (2 * a) * ((b - a) * Real.sqrt (12 * b * Y / a))) :
+    |Y - X| ≤ (2 + 6 * T) * L * d := by
+  have hT0 : 0 ≤ T := zero_le_one.trans hT
+  have hgap0 : 0 ≤ b / a - 1 := sub_nonneg.mpr hr.1
+  have hforward : Y - X ≤ (2 + 6 * T) * L * d := by
+    have hfirst : a / b ≤ 1 := (div_le_iff₀ hb).mpr (by simpa using hab)
+    have heq : 3 * b * (b - a) / a ^ 2 = 3 * (b / a) * (b / a - 1) := by
+      field_simp
+    have hprod := mul_le_mul hr.2.1 hr.2.2 hgap0 hT0
+    have hcoef : a / b + 3 * b * (b - a) / a ^ 2 ≤ 1 + 3 * T * d := by
+      rw [heq]
+      nlinarith only [hfirst, hprod]
+    have hf' := hf.trans (mul_le_mul_of_nonneg_right hcoef hX0)
+    have hmul := mul_le_mul_of_nonneg_left hXL
+      (show 0 ≤ 3 * T * d by positivity)
+    have hcoeff : 3 * T * L ≤ (2 + 6 * T) * L :=
+      mul_le_mul_of_nonneg_right (by linarith only [hT0]) hL
+    have hlast := mul_le_mul_of_nonneg_right hcoeff hd
+    calc
+      Y - X ≤ (1 + 3 * T * d) * X - X := sub_le_sub_right hf' X
+      _ = (3 * T * d) * X := by ring
+      _ ≤ (3 * T * d) * L := hmul
+      _ = (3 * T * L) * d := by ring
+      _ ≤ _ := hlast
+  have hsqrtL : Real.sqrt L ^ 2 = L := Real.sq_sqrt hL
+  have hsqrt3 : Real.sqrt (3 : ℝ) ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have hspeed : Real.sqrt (12 * b * Y / a) ≤ 2 * Real.sqrt 3 * T * Real.sqrt L := by
+    apply Real.sqrt_le_iff.mpr
+    refine ⟨by positivity, ?_⟩
+    have hprod := mul_le_mul hr.2.1 hYL hY0 hT0
+    have hT2 : T ≤ T ^ 2 := by nlinarith only [hT]
+    have hmul := mul_le_mul_of_nonneg_right hT2 hL
+    have heq : 12 * b * Y / a = 12 * (b / a * Y) := by ring
+    rw [heq, mul_pow, mul_pow, mul_pow, hsqrt3, hsqrtL]
+    calc
+      12 * (b / a * Y) ≤ 12 * (T * L) :=
+        mul_le_mul_of_nonneg_left hprod (by norm_num)
+      _ ≤ 12 * (T ^ 2 * L) := mul_le_mul_of_nonneg_left hmul (by norm_num)
+      _ = _ := by ring
+  have hterm : Real.sqrt 3 / (2 * a) * ((b - a) * Real.sqrt (12 * b * Y / a)) ≤
+      3 * T * Real.sqrt L * (b / a - 1) := by
+    calc
+      _ ≤ Real.sqrt 3 / (2 * a) * ((b - a) * (2 * Real.sqrt 3 * T * Real.sqrt L)) :=
+        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hspeed (sub_nonneg.mpr hab))
+          (by positivity)
+      _ = (Real.sqrt 3 * Real.sqrt 3) * T * Real.sqrt L * (b / a - 1) := by
+        field_simp
+      _ = _ := by rw [Real.mul_self_sqrt (by norm_num : (0 : ℝ) ≤ 3)]
+  have hroot : Real.sqrt X - Real.sqrt Y ≤ (1 + 3 * T) * Real.sqrt L * d := by
+    have hback' := hback.trans (add_le_add le_rfl hterm)
+    have hYs := mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hYL) hgap0
+    have hlast := mul_le_mul_of_nonneg_left hr.2.2
+      (show 0 ≤ (1 + 3 * T) * Real.sqrt L by positivity)
+    calc
+      Real.sqrt X - Real.sqrt Y ≤
+          (b / a * Real.sqrt Y + 3 * T * Real.sqrt L * (b / a - 1)) - Real.sqrt Y :=
+        sub_le_sub_right hback' (Real.sqrt Y)
+      _ = (b / a - 1) * Real.sqrt Y + 3 * T * Real.sqrt L * (b / a - 1) := by ring
+      _ ≤ (b / a - 1) * Real.sqrt L + 3 * T * Real.sqrt L * (b / a - 1) :=
+        add_le_add hYs le_rfl
+      _ = (1 + 3 * T) * Real.sqrt L * (b / a - 1) := by ring
+      _ ≤ _ := hlast
+  have hsum : Real.sqrt X + Real.sqrt Y ≤ 2 * Real.sqrt L := by
+    simpa only [two_mul] using add_le_add (Real.sqrt_le_sqrt hXL) (Real.sqrt_le_sqrt hYL)
+  have hreverse : X - Y ≤ (2 + 6 * T) * L * d := by
+    calc
+      X - Y = (Real.sqrt X - Real.sqrt Y) * (Real.sqrt X + Real.sqrt Y) := by
+        nlinarith only [Real.sq_sqrt hX0, Real.sq_sqrt hY0]
+      _ ≤ ((1 + 3 * T) * Real.sqrt L * d) * (Real.sqrt X + Real.sqrt Y) :=
+        mul_le_mul_of_nonneg_right hroot (by positivity)
+      _ ≤ ((1 + 3 * T) * Real.sqrt L * d) * (2 * Real.sqrt L) :=
+        mul_le_mul_of_nonneg_left hsum (by positivity)
+      _ = (2 + 6 * T) * (Real.sqrt L ^ 2) * d := by ring
+      _ = _ := by rw [hsqrtL]
+  exact abs_le.mpr ⟨by linarith only [hreverse], hforward⟩
+
 private theorem abs_redLength_sub_le_on_rescaled_time_interval
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (p q : F.M) {tau T A s t : ℝ} (htau : 0 < tau)
@@ -528,7 +611,6 @@ private theorem abs_redLength_sub_le_on_rescaled_time_interval
   let a := Real.sqrt (tau * s)
   let b := Real.sqrt (tau * t)
   have hT : 1 ≤ T := hs.1.trans hs.2
-  have hT0 : 0 ≤ T := zero_le_one.trans hT
   have hs0 : 0 < tau * s := mul_pos htau (lt_of_lt_of_le zero_lt_one hs.1)
   have ht0 : 0 < tau * t := mul_pos htau (lt_of_lt_of_le zero_lt_one ht.1)
   have ha : 0 < a := Real.sqrt_pos.mpr hs0
@@ -543,70 +625,15 @@ private theorem abs_redLength_sub_le_on_rescaled_time_interval
   have hYL : Y ≤ L := redLength_rescaled_time_le F hF p q htau ht hbase
   have hr := sqrt_ratio_bounds htau hs.1 hst ht.2
   change 1 ≤ b / a ∧ b / a ≤ T ∧ b / a - 1 ≤ t - s at hr
-  have hr0 : 0 ≤ b / a := zero_le_one.trans hr.1
-  have hgap0 : 0 ≤ b / a - 1 := sub_nonneg.mpr hr.1
-  have hforward : Y - X ≤ (2 + 6 * T) * L * (t - s) := by
-    have hf := redLength_le_of_backward_time_ge F hF p q hs0
-      (mul_le_mul_of_nonneg_left hst htau.le)
-    change Y ≤ (a / b + 3 * b * (b - a) / (tau * s)) * X at hf
-    have hfirst : a / b ≤ 1 := (div_le_iff₀ hb).mpr (by simpa using hab)
-    have heq : 3 * b * (b - a) / (tau * s) = 3 * (b / a) * (b / a - 1) := by
-      rw [← ha2]
-      field_simp
-    have hprod := mul_le_mul hr.2.1 hr.2.2 hgap0 hT0
-    have hcoef : a / b + 3 * b * (b - a) / (tau * s) ≤ 1 + 3 * T * (t - s) := by
-      rw [heq]
-      nlinarith only [hfirst, hprod]
-    have hf' := hf.trans (mul_le_mul_of_nonneg_right hcoef hX0)
-    have hmul := mul_le_mul_of_nonneg_left hXL
-      (show 0 ≤ 3 * T * (t - s) by positivity)
-    have hcoeff : 3 * T * L ≤ (2 + 6 * T) * L :=
-      mul_le_mul_of_nonneg_right (by linarith) hL
-    have hlast := mul_le_mul_of_nonneg_right hcoeff hdelta
-    nlinarith only [hf', hmul, hlast]
-  have hsqrtL : Real.sqrt L ^ 2 = L := Real.sq_sqrt hL
-  have hsqrt3 : Real.sqrt (3 : ℝ) ^ 2 = 3 := Real.sq_sqrt (by norm_num)
-  have hspeed : Real.sqrt (12 * b * Y / a) ≤ 2 * Real.sqrt 3 * T * Real.sqrt L := by
-    apply Real.sqrt_le_iff.mpr
-    refine ⟨by positivity, ?_⟩
-    have hprod := mul_le_mul hr.2.1 hYL hY0 hT0
-    have hT2 : T ≤ T ^ 2 := by nlinarith only [hT]
-    have hmul := mul_le_mul_of_nonneg_right hT2 hL
-    have heq : 12 * b * Y / a = 12 * (b / a * Y) := by ring
-    rw [heq, mul_pow, mul_pow, mul_pow, hsqrt3, hsqrtL]
-    nlinarith only [hprod, hmul]
+  have hf := redLength_le_of_backward_time_ge F hF p q hs0
+    (mul_le_mul_of_nonneg_left hst htau.le)
+  change Y ≤ (a / b + 3 * b * (b - a) / (tau * s)) * X at hf
+  rw [← ha2] at hf
   have hback := sqrt_redLength_le_of_backward_time_le F hF p q hs0
     (mul_le_mul_of_nonneg_left hst htau.le) (A := Y) le_rfl
   change Real.sqrt X ≤ b / a * Real.sqrt Y +
     Real.sqrt 3 / (2 * a) * ((b - a) * Real.sqrt (12 * b * Y / a)) at hback
-  have hterm : Real.sqrt 3 / (2 * a) * ((b - a) * Real.sqrt (12 * b * Y / a)) ≤
-      3 * T * Real.sqrt L * (b / a - 1) := by
-    calc
-      _ ≤ Real.sqrt 3 / (2 * a) * ((b - a) * (2 * Real.sqrt 3 * T * Real.sqrt L)) :=
-        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hspeed (sub_nonneg.mpr hab))
-          (by positivity)
-      _ = (Real.sqrt 3 * Real.sqrt 3) * T * Real.sqrt L * (b / a - 1) := by
-        field_simp
-      _ = _ := by rw [Real.mul_self_sqrt (by norm_num : (0 : ℝ) ≤ 3)]
-  have hroot : Real.sqrt X - Real.sqrt Y ≤ (1 + 3 * T) * Real.sqrt L * (t - s) := by
-    have hback' := hback.trans (add_le_add le_rfl hterm)
-    have hYs := mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hYL) hgap0
-    have hlast := mul_le_mul_of_nonneg_left hr.2.2
-      (show 0 ≤ (1 + 3 * T) * Real.sqrt L by positivity)
-    nlinarith only [hback', hYs, hlast]
-  have hsum : Real.sqrt X + Real.sqrt Y ≤ 2 * Real.sqrt L := by
-    linarith only [Real.sqrt_le_sqrt hXL, Real.sqrt_le_sqrt hYL]
-  have hreverse : X - Y ≤ (2 + 6 * T) * L * (t - s) := by
-    calc
-      X - Y = (Real.sqrt X - Real.sqrt Y) * (Real.sqrt X + Real.sqrt Y) := by
-        nlinarith only [Real.sq_sqrt hX0, Real.sq_sqrt hY0]
-      _ ≤ ((1 + 3 * T) * Real.sqrt L * (t - s)) * (Real.sqrt X + Real.sqrt Y) :=
-        mul_le_mul_of_nonneg_right hroot (by positivity)
-      _ ≤ ((1 + 3 * T) * Real.sqrt L * (t - s)) * (2 * Real.sqrt L) :=
-        mul_le_mul_of_nonneg_left hsum (by positivity)
-      _ = (2 + 6 * T) * (Real.sqrt L ^ 2) * (t - s) := by ring
-      _ = _ := by rw [hsqrtL]
-  exact abs_le.mpr ⟨by linarith only [hreverse], hforward⟩
+  exact abs_sub_le_of_rescaled_time_comparisons hT ha hb hab hdelta hL hX0 hY0 hXL hYL hr hf hback
 
 theorem exists_lipschitzOnWith_redLength_rescaled_time
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)

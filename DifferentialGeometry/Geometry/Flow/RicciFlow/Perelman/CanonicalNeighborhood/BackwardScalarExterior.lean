@@ -105,7 +105,7 @@ theorem exists_uniform_scalar_bound_outside_terminal_ball (kappa : ℝ) :
   have htol : 2 * alpha ≤ eta0 := by
     have h := min_le_left (eta0 / 4) (1 / 64 : ℝ)
     change alpha ≤ eta0 / 4 at h
-    linarith
+    linarith only [h, heta0]
   obtain ⟨epsStar, hepsStar, hneck⟩ := exists_far_spatialNeck_of_backwardExtension.{u}
     kappa halpha hsmall
   refine ⟨epsStar, hepsStar, ?_⟩
@@ -124,14 +124,16 @@ theorem exists_uniform_scalar_bound_outside_terminal_ball (kappa : ℝ) :
   obtain ⟨Cd, hCd, hdiam⟩ := exists_uniform_spatial_neck_core_diameter (M := L.space.M)
   let R := max Rn (max Rs r) + 1
   let C := max 4 (max Cs ((Cd / r) ^ 2)) + 1
-  have hR : 0 < R := by dsimp [R]; linarith [le_max_left Rn (max Rs r)]
+  have hR : 0 < R := by
+    dsimp [R]
+    exact hRn.trans ((le_max_left Rn (max Rs r)).trans_lt (lt_add_one _))
   have hC : 0 < C := by dsimp [C]; positivity
   refine ⟨R, C, hR, hC, ?_⟩
   intro J B s hs herror y hy
   by_contra hnot
   have hqbig : max 4 (max Cs ((Cd / r) ^ 2)) < B.solution.scalar s y := by
     dsimp [C] at hnot
-    linarith
+    linarith only [hnot]
   have hq4 : 4 < B.solution.scalar s y := (le_max_left _ _).trans_lt hqbig
   have hqCs : Cs < B.solution.scalar s y :=
     ((le_max_left _ _).trans (le_max_right _ _)).trans_lt hqbig
@@ -139,28 +141,28 @@ theorem exists_uniform_scalar_bound_outside_terminal_ball (kappa : ℝ) :
     ((le_max_right _ _).trans (le_max_right _ _)).trans_lt hqbig
   have hyrn : Rn < metricDistance L.space.metric p y := by
     dsimp [R] at hy
-    linarith [le_max_left Rn (max Rs r)]
+    linarith only [hy, le_max_left Rn (max Rs r)]
   have hyrs : Rs < metricDistance L.space.metric p y := by
     dsimp [R] at hy
-    linarith [(le_max_left Rs r).trans (le_max_right Rn (max Rs r))]
+    linarith only [hy, (le_max_left Rs r).trans (le_max_right Rn (max Rs r))]
   have hyr : r < metricDistance L.space.metric p y := by
     dsimp [R] at hy
-    linarith [(le_max_right Rs r).trans (le_max_right Rn (max Rs r))]
+    linarith only [hy, (le_max_right Rs r).trans (le_max_right Rn (max Rs r))]
   have habs : ∀ x z : L.space.M,
       |metricDistance (B.solution.base.metric s) x z - metricDistance L.space.metric x z| ≤ A := by
     intro x z
     rw [abs_of_nonneg (sub_nonneg.mpr (herror x z).1)]
-    linarith [(herror x z).2]
+    linarith only [(herror x z).2]
   obtain ⟨nk⟩ := hcenter J B s hs habs y hyrn hq4
   have hdiamr : Cd / Real.sqrt (B.solution.scalar s y) < r := by
-    have hq : 0 < B.solution.scalar s y := by linarith
+    have hq : 0 < B.solution.scalar s y := (by norm_num : (0 : ℝ) < 4).trans hq4
     have hroot := Real.sq_sqrt hq.le
     have hdiv : 0 ≤ Cd / r := div_nonneg hCd.le hr.le
     have hlt : Cd / r < Real.sqrt (B.solution.scalar s y) := by
-      nlinarith [Real.sqrt_nonneg (B.solution.scalar s y)]
+      nlinarith only [hdiv, hqscale, hroot, Real.sqrt_nonneg (B.solution.scalar s y)]
     have hcross := (div_lt_iff₀ hr).mp hlt
     apply (div_lt_iff₀ (Real.sqrt_pos.mpr hq)).mpr
-    nlinarith
+    simpa only [mul_comm] using hcross
   let S := nk.map '' (univ ×ˢ ({0} : Set ℝ))
   have hcentral : S ⊆ riemannianBallOf L.space.metric y r := by
     intro w hw
@@ -180,7 +182,7 @@ theorem exists_uniform_scalar_bound_outside_terminal_ball (kappa : ℝ) :
     change metricDistance L.space.metric y p < r at hsmall
     rw [show metricDistance L.space.metric y p = metricDistance L.space.metric p y from
       by simp only [metricDistance, riemannianEDistOf_comm]] at hsmall
-    linarith
+    exact lt_asymm hyr hsmall
   have hcomplete : RiemannianMetricComplete (B.solution.base.metric s) := ⟨(B.complete s hs).complete⟩
   have hsec := sectional_nonnegative_of_secLower_zero (B.solution.base.metric s) (B.nonnegative s hs)
   obtain ⟨z, hzfar, hzcomp⟩ := hseparate (B.solution.base.metric s) hcomplete hsec
@@ -191,7 +193,7 @@ theorem exists_uniform_scalar_bound_outside_terminal_ball (kappa : ℝ) :
     change metricDistance L.space.metric y z < r at hsmall
     have htri := dist_triangle p y z
     rw [hdist, hdist, hdist] at htri
-    linarith
+    linarith only [hsmall, htri, hzfar]
   have hcomponent : (riemannianBallOf L.space.metric y r)ᶜ ⊆ connectedComponentIn Sᶜ p :=
     (hball y).isConnected.isPreconnected.subset_connectedComponentIn hp
       (compl_subset_compl.mpr hcentral)

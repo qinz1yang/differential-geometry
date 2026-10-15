@@ -243,6 +243,7 @@ theorem lpa02_uniform_joint_zero_witnesses_smallSources
             ∀ ρ' ∈ Icc (1 / 5 : ℝ) 2, ∃ Ψ : PartialDiffeomorph I3 I3 (X i) Ns ∞,
               Ψ.source = Metric.ball p (ρ' * (s * r)) ∧ Ψ.target = univ := by
   let S := fun i => smallCompactThreeModel (X i)
+  clear_value S
   let Y := fun i => (S i).Carrier
   let mY := fun i => (S i).metricSpace
   let smallMetrics := mY
@@ -273,8 +274,8 @@ theorem lpa02_uniform_joint_zero_witnesses_smallSources
     lpa02_uniform_joint_zero_witnesses (T := T) gY hm hα hs K hK A hA hd hΛ hw hwc
       hε hε1 hδ' he he1
   refine ⟨V, hTV, δ, hδ, hδδ', ?_⟩
-  filter_upwards [hpackets] with i hi
-  intro p r hr hbound
+  refine hpackets.mono ?_
+  intro i hi p r hr hbound
   have hboundY : r ≤ 2 * firstVolumeScale (gY i) ((S i).diffeo.symm p)
       (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)) := by
     rw [smallModel_firstVolumeScale, Diffeomorph.apply_symm_apply]
@@ -296,44 +297,31 @@ theorem lpa02_uniform_joint_zero_witnesses_smallSources
   · intro y hy
     have hyS : (S i).diffeo.symm y ∈ Metric.ball ((S i).diffeo.symm p)
         (400 * (scale * r)) := by
-      have hd := (S i).isometryEquiv.symm.dist_eq y p
-      change dist ((S i).diffeo.symm y) ((S i).diffeo.symm p) = dist y p at hd
-      simpa only [Metric.mem_ball, hd] using hy
+      exact ((S i).isometryEquiv.symm.dist_eq y p).le.trans_lt hy
     have hb := hcurvature ((S i).diffeo.symm y) hyS
     have hmetricBack :
         Diffeomorph.pullbackMetricCross (gY i) (S i).diffeo.symm = g i := by
       dsimp only [gY]
       rw [SmallManifoldModel.metric, Diffeomorph.pullbackMetricCross_trans,
         Diffeomorph.symm_trans_self, Diffeomorph.pullbackMetricCross_refl]
-    simpa only [hmetricBack] using
+    exact hmetricBack ▸
       sectionalBoundedBelowAt_pullbackMetricCross (gY i) (S i).diffeo.symm y hb
   · rcases happrox with ⟨approx⟩
     have transported := smallModel_backCone (mM := mX i) (S i)
       ((S i).diffeo.symm p) (scale * r)⁻¹ (inv_pos.mpr (mul_pos hscalePos hr)) approx
-    simpa only [Diffeomorph.apply_symm_apply] using Nonempty.intro transported
+    exact (S i).diffeo.apply_symm_apply p ▸ Nonempty.intro transported
   · rcases hradial with ⟨F, hF⟩
     refine ⟨smallModel_backFunction (mM := mX i) (S i) F, ?_⟩
     have ht := smallModel_radial_spec_back (mM := mX i) (S i) (g i)
       (scale * r) (mul_pos hscalePos hr) ((S i).diffeo.symm p) F ε e
       (3 / 40) 11 (by norm_num) (by norm_num) hF
-    simpa only [Diffeomorph.apply_symm_apply, mem_ofPred_eq] using ht
+    exact (S i).diffeo.apply_symm_apply p ▸ ht
   · intro level hlevel
     obtain ⟨chart, hsource, htarget⟩ := hcharts level hlevel
     refine ⟨smallModel_backPartial (mM := mX i) (S i) chart, ?_, ?_⟩
-    · rw [smallModel_backPartial_source, hsource]
-      ext x
-      simp only [mem_image, Metric.mem_ball]
-      constructor
-      · rintro ⟨y, hy, rfl⟩
-        have ht := (S i).isometryEquiv.dist_eq y ((S i).diffeo.symm p)
-        change dist ((S i).diffeo y) ((S i).diffeo ((S i).diffeo.symm p)) =
-          dist y ((S i).diffeo.symm p) at ht
-        rw [(S i).diffeo.apply_symm_apply] at ht
-        rwa [ht]
-      · intro hx
-        refine ⟨(S i).diffeo.symm x, ?_, (S i).diffeo.apply_symm_apply x⟩
-        have ht := (S i).isometryEquiv.symm.dist_eq x p
-        exact ht.le.trans_lt hx
+    · have ht := smallModel_backPartial_ball_source (mM := mX i) (S i)
+        chart ((S i).diffeo.symm p) (level * (scale * r)) hsource
+      exact (S i).diffeo.apply_symm_apply p ▸ ht
     · rw [smallModel_backPartial_target, htarget]
 theorem lpa05_selected_sublevel_types_withCarrier_smallSources
     {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) {ζ : ℝ} (hβζ : β 1 < ζ) (hζone : ζ < 1) :

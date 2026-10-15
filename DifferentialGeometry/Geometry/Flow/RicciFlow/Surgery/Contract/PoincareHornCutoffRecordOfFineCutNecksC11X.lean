@@ -525,6 +525,10 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
 
 open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
+private theorem horn_cutoff_record_map_right {p q r : Prop}
+    (h : q → r) (hpq : p ∧ q) : p ∧ r :=
+  ⟨hpq.1, h hpq.2⟩
+
 open OneStepIncoming in
 theorem exists_horn_cutoff_record_with_uniform_volume_debit_of_spatiallyCanonical_of_fineCutNecks_with_radial_coordinates
     (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
@@ -678,8 +682,8 @@ theorem exists_horn_cutoff_record_with_uniform_volume_debit_of_spatiallyCanonica
     exists_neckRadius_terminalCorePresentation_with_radius_lower_bound_of_spatiallyCanonical.{u}
       hεP
   have hεbarTop : εbar ≤ eta := by
-    have hPeta : min εcoarse eta ≤ eta := min_le_right _ _
-    linarith
+    exact (le_mul_of_one_le_left hεbar.le (by norm_num : (1 : ℝ) ≤ 104000)).trans
+      (hεbarP.trans (min_le_right _ _))
   refine ⟨fixed, c, hc, min εcoarse eta, εbar, hεP, hεbar, hεbarSmall, ?_⟩
   intro Dtrace Dbig r tol Ctime hmargin htol htolsmall hr hfit
   obtain ⟨εold, δold, hεold, hδold, hfactory⟩ :=
@@ -727,43 +731,67 @@ theorem exists_horn_cutoff_record_with_uniform_volume_debit_of_spatiallyCanonica
   refine ⟨ρ, hρ, hρle, hmono, hmonoOn, hrecenter, hprotect, P, hradius,
     hqcore, hupper, hlow, hbase, ?_⟩
   obtain ⟨Qout, E, hOld, K, initialK, i, parameters, n, δOriginal, kOriginal, NOriginal,
-    hδOriginal, rotation, hmark, side, horder, hδ1', Nrecord, eOriginal,
-    hQpos, hG, hL, hBoundary, hprefix, hhor, hcount, hlasttime, hlaststage, hlastmetric,
-    hi, hsrc, hsrcTime, hout, houtTime, hEvent, happend, hpδ, hpR, hpρ, hpFixed, hpC,
-    hpM, hpDnew, hpAcc, hprotectedNew, hretained, hNscale, hsource, hNrecord, hTube,
-    hrecord, hvol, hcap⟩ :=
+    hδOriginal, rotation, hmark, side, horder, hδ1', Nrecord, eOriginal, hdata⟩ :=
     hmake p₀ hpD hpm hpε H initial htime ρold hInv s G L hsing
       (stepParameters.withNeckRadius ρ hρ) hinit hderiv hfinal P (min_le_left _ _) hεcut
       (min_le_left _ _) (min_le_right _ _) (hfine ρ hρ P hfineP) le_rfl hfloor
+  have hG := hdata.2.1
+  have hBoundary := hdata.2.2.2.1
+  have hi := hdata.2.2.2.2.2.2.2.2.2.2.1
+  have hsrc := hdata.2.2.2.2.2.2.2.2.2.2.2.1
+  have hsrcTime := hdata.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hout := hdata.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have houtTime := hdata.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hEvent := hdata.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have happend := hdata.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpδ := hdata.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpR := hdata.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpρ := hdata.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpFixed := hdata.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpC := hdata.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpM := hdata.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpDnew := hdata.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpAcc := hdata.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hrecord := hdata.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
   obtain ⟨Record, hRecordDelta, hRecordOrder, hRecordNeck, hRecordScale, hRecordWindows, hRecordCoordinates⟩ :=
     hrecord
-  have hcanE : E.incoming.SpatiallyCanonicalBefore εbar C1 C2 qcan D.endTime := by
-    rw [hG]
-    exact hcanonical
-  have hderivE : E.incoming.DerivativeBoundBefore Ctime qcan D.endTime := by
-    rw [hG]
-    exact hfinal
+  have hcanE : E.incoming.SpatiallyCanonicalBefore εbar C1 C2 qcan D.endTime :=
+    spatiallyCanonicalBefore_of_incoming_heq rfl rfl rfl (heq_of_eq hG) hcanonical
+  have hderivE : E.incoming.DerivativeBoundBefore Ctime qcan D.endTime :=
+    derivativeBoundBefore_of_incoming_heq rfl rfl rfl (heq_of_eq hG) hfinal
   obtain ⟨hstdE, hstdK⟩ := htopology εbar hεbarTop E
     hsrc hout hsrcTime houtTime hOld hEvent hBoundary parameters Record C1 C2 qcan
     (P.coreRadius ^ 2)⁻¹ Q hC2 hqcan hqcore hQtop
-    (by rw [hpR]) (by intro j; rw [hRecordDelta]; exact hδbar) hRecordScale hcanE Ctime hderivE
-  refine ⟨Qout, E, hOld, K, initialK, i, parameters, n, δOriginal, kOriginal, NOriginal,
+    (congrArg (fun r : ℝ => (r ^ 2)⁻¹) (congrFun hpR _))
+    (fun j => (congrFun hRecordDelta j).trans_le hδbar) hRecordScale hcanE Ctime hderivE
+  have hInvK (hfixed : p₀.fixed = fixed) (hrecenter : p₀.recenterConstant = c)
+      (hmodelOrder : p₀.modelOrder = m) (hmodelAccuracy : p₀.modelAccuracy = accuracy)
+      (hηold : ηrecord ≤ δold) (hρold : D.parameters.neckRadius D.endTime ≤ ρold) :
+      K.hasCanonicalCutoffRecords p₀ δold ρold := by
+    obtain ⟨Eappend, hOldAppend, hInitial, _, hK⟩ := happend
+    exact RetainedCoreHistory.hasCanonicalCutoffRecords_of_appendEvent_eq H K Eappend hOldAppend
+      hInitial hK i hi hInv Record (hpFixed.trans hfixed.symm) (hpDnew.trans hpD.symm)
+      (hpM.trans hmodelOrder.symm) (hpAcc.trans hmodelAccuracy.symm)
+      (hpC.trans hrecenter.symm) hRecordWindows
+      ((congrFun hpδ _).trans_le (hδrecord.trans hηold))
+      ((congrFun hpρ _).trans_le
+        ((hρle D.endTime (D.startTime_nonneg.trans D.startTime_lt_endTime.le)).trans hρold))
+  have hrecordNew : ∃ R : GeometricCutoffRecord K.toHistory i parameters,
+      R.delta = (fun _ => δ) ∧
+      R.order = (fun _ => max (m + 6) (2 * ⌊δ⁻¹⌋₊ + 4)) ∧
+      HEq R.neck Nrecord ∧ (∀ j, (R.neck j).scale = Q) ∧
+      (∀ b, (R.static b).hasCanonicalWindow) ∧
+      (∀ b, (R.static b).witness.HasRadialCoordinates) ∧
+      E.poincareStandardDiscarded ∧ (K.toHistory.event i).poincareStandardDiscarded ∧
+      (p₀.fixed = fixed → p₀.recenterConstant = c →
+        p₀.modelOrder = m → p₀.modelAccuracy = accuracy → ηrecord ≤ δold →
+        D.parameters.neckRadius D.endTime ≤ ρold →
+          K.hasCanonicalCutoffRecords p₀ δold ρold) :=
+    ⟨Record, hRecordDelta, hRecordOrder, hRecordNeck, hRecordScale, hRecordWindows,
+      hRecordCoordinates, hstdE, hstdK, hInvK⟩
+  exact ⟨Qout, E, hOld, K, initialK, i, parameters, n, δOriginal, kOriginal, NOriginal,
     hδOriginal, rotation, hmark, side, horder, hδ1', Nrecord, eOriginal,
-    hQpos, hG, hL, hBoundary, hprefix, hhor, hcount, hlasttime, hlaststage, hlastmetric,
-    hi, hsrc, hsrcTime, hout, houtTime, hEvent, happend, hpδ, hpR, hpρ, hpFixed, hpC,
-    hpM, hpDnew, hpAcc, hprotectedNew, hretained, hNscale, hsource, hNrecord, hTube,
-    ⟨Record, hRecordDelta, hRecordOrder, hRecordNeck, hRecordScale, hRecordWindows, hRecordCoordinates,
-      hstdE, hstdK, ?_⟩, hvol, hcap⟩
-  intro hfixed hrecenter hmodelOrder hmodelAccuracy hηold hρold
-  obtain ⟨Eappend, hOldAppend, hInitial, _, hK⟩ := happend
-  apply RetainedCoreHistory.hasCanonicalCutoffRecords_of_appendEvent_eq H K Eappend hOldAppend
-    hInitial hK i hi hInv Record (hpFixed.trans hfixed.symm) (hpDnew.trans hpD.symm)
-    (hpM.trans hmodelOrder.symm) (hpAcc.trans hmodelAccuracy.symm)
-    (hpC.trans hrecenter.symm) hRecordWindows
-  · rw [hpδ]
-    exact hδrecord.trans hηold
-  · rw [hpρ]
-    exact (hρle D.endTime (D.startTime_nonneg.trans D.startTime_lt_endTime.le)).trans hρold
+    (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (horn_cutoff_record_map_right (fun htail => ⟨hrecordNew, htail.2⟩)))))))))))))))))))))))))))))))) hdata⟩
 
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

@@ -66,8 +66,11 @@ theorem eventually_circle_cutoff_family_two_stratum (hdim : Module.finrank ℝ E
       tsupport ζ ⊆ ball j (200 * ρ j)) := by
     intro j
     by_cases hj : j ∈ J
-    · obtain ⟨C, mC, c, -, -, -, -, -, Y, mY, a, F, η, hη, hrank, -, -, -, -, -, -, -, -, ζ,
-          hζ, hsupp, hζ01, -, -, -, -, hball, hphys⟩ := hpt j (hJS hj)
+    · obtain ⟨C, mC, c, hC⟩ := hpt j (hJS hj)
+      obtain ⟨Y, mY, a, F, η, hη, hrank, hηdata⟩ := hC.2.2.2.2.2
+      obtain ⟨ζ, hζ, hsupp, hζ01, hζdata⟩ := hηdata.2.2.2.2.2.2.2.2
+      have hball := hζdata.2.2.2.2.1
+      have hphys := hζdata.2.2.2.2.2
       exact ⟨ζ, fun _ => ⟨hζ, hsupp, hζ01, fun x hx => (hball hx).2, hphys⟩⟩
     · exact ⟨0, fun hj' => (hj hj').elim⟩
   choose ζ hζ using hcut
@@ -76,7 +79,7 @@ theorem eventually_circle_cutoff_family_two_stratum (hdim : Module.finrank ℝ E
   have hsub : J ∩ {j | x ∈ tsupport (ζ j)} ⊆ J ∩ {j | x ∈ ball j (2000000 * ρ j)} := by
     rintro j ⟨hj, hx⟩
     refine ⟨hj, ball_subset_ball ?_ ((hζ j hj).2.2.2.2 hx)⟩
-    linarith [hρpos j]
-  exact_mod_cast Set.ncard_le_ncard hsub (hfin.subset inter_subset_left)
+    linarith only [hρpos j]
+  exact Nat.cast_le.mpr (Set.ncard_le_ncard hsub (hfin.subset inter_subset_left))
 
 end DifferentialGeometry.Geometry.Collapse

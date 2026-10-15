@@ -106,14 +106,16 @@ theorem hpkt_of_tight_window_IM6 (M : PrescribedCuspMeridianTop_CPQ cores)
     hC τ₀ hτ₀' ((le_max_left _ _).trans hT) hE N Fs Ls hFL J hJh hst hJo hτJ hleft hright
   obtain ⟨η, hη, hmet⟩ := hKD KD hKDc ε hε
   refine ⟨min (min η η₀) (τ₀ - a), lt_min (lt_min hη hη₀) (by linarith), fun s hs _ hlo hhi => ?_⟩
-  have h1 : s - τ₀ > -η := by linarith [min_le_left (min η η₀) (τ₀ - a), min_le_left η η₀]
+  have h1 : s - τ₀ > -η := by
+    linarith only [hlo, min_le_left (min η η₀) (τ₀ - a), min_le_left η η₀]
   have h2 : τ₀ - η₀ < s := by
-    linarith [min_le_left (min η η₀) (τ₀ - a), min_le_right η η₀]
-  have h3 : a < s := by linarith [min_le_right (min η η₀) (τ₀ - a)]
+    linarith only [hlo, min_le_left (min η η₀) (τ₀ - a), min_le_right η η₀]
+  have h3 : a < s := by
+    linarith only [hlo, min_le_right (min η η₀) (τ₀ - a)]
   have hsab : s ∈ Icc a b := ⟨h3.le, (hhi.trans_le hτab.2).le⟩
   have habs : |s - τ₀| < η := by
     rw [abs_lt]
-    constructor <;> linarith
+    exact ⟨h1, (sub_neg.mpr hhi).trans hη⟩
   obtain ⟨hopen, hsmooth, hmaps, htrans, hmetric⟩ := hmet s hsab hhi habs w₀
   refine ⟨_, _, hopen, hsmooth, hmaps, htrans, fun p hp w => hmetric p
     (image_mono interior_subset hp) w, ?_⟩

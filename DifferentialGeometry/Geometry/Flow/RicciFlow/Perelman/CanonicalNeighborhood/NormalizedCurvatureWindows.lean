@@ -39,7 +39,7 @@ theorem exists_parabolic_curvature_bound_at_terminal_scalar_scale {kappa : ℝ}
   have hQpos : 0 < Q := zero_lt_one.trans_le hQ
   have hzero : (0 : ℝ) ∈ (X.interval i).carrier := by
     rw [X.carrier_eq i]
-    exact ⟨by linarith [X.depth_pos i], le_rfl⟩
+    exact ⟨by linarith only [X.depth_pos i], le_rfl⟩
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   have hlow := neg_six_mul_phi_zero_le_scalar (hPhi.rescale (X.scale_pos i))
     (X.pinching i) hdim hzero p
@@ -49,19 +49,22 @@ theorem exists_parabolic_curvature_bound_at_terminal_scalar_scale {kappa : ℝ}
     dsimp only [rescalePinchingFunction] at hlow
     simp only [mul_zero] at hlow
     rw [div_eq_mul_inv] at hratio
-    nlinarith
+    linarith only [hlow, hratio]
   let L : ℝ := 1 + |(X.term i).S.scalar 0 p|
-  have hL1 : 1 ≤ L := by dsimp only [L]; linarith [abs_nonneg ((X.term i).S.scalar 0 p)]
+  have hL1 : 1 ≤ L := by
+    dsimp only [L]
+    exact le_add_of_nonneg_right (abs_nonneg ((X.term i).S.scalar 0 p))
   have hL : 0 < L := zero_lt_one.trans_le hL1
   have hLQ : L ≤ 3 * Q := by
-    have habs : |(X.term i).S.scalar 0 p| ≤ Q := abs_le.mpr ⟨by linarith, hp⟩
+    have habs : |(X.term i).S.scalar 0 p| ≤ Q :=
+      abs_le.mpr ⟨by linarith only [hlow', hQ], hp⟩
     dsimp only [L]
-    linarith
+    linarith only [habs, hQ]
   have hscaleQ : S0 ≤ X.scale i * Q :=
     ((le_max_left _ _).trans hscale).trans (le_mul_of_one_le_right (X.scale_pos i).le hQ)
   have harg : 4 * L / Q ∈ Icc (0 : ℝ) 12 := by
     refine ⟨by positivity, (div_le_iff₀ hQpos).mpr ?_⟩
-    linarith
+    linarith only [hLQ]
   have hsmallL := hsmall (X.scale i * Q) hscaleQ (4 * L / Q) harg
   have hsmall0 := hsmall (X.scale i * Q) hscaleQ 0 (by norm_num)
   have herror : (Phi (4 * X.scale i * L) + Phi 0) / X.scale i ≤ Q := by
@@ -69,30 +72,30 @@ theorem exists_parabolic_curvature_bound_at_terminal_scalar_scale {kappa : ℝ}
     simp only [rescalePinchingFunction, heq, mul_zero] at hsmallL hsmall0
     have hh : (Phi (4 * X.scale i * L) + Phi 0) / (X.scale i * Q) ≤ 1 := by
       rw [add_div, div_eq_mul_inv, div_eq_mul_inv]
-      nlinarith
+      linarith only [hsmallL, hsmall0]
     have hm := (div_le_one (mul_pos (X.scale_pos i) hQpos)).mp hh
-    exact (div_le_iff₀ (X.scale_pos i)).mpr (by nlinarith)
+    exact (div_le_iff₀ (X.scale_pos i)).mpr (by linarith only [hm])
   have htime : c / 3 / Q ≤ c / L := by
     apply (div_le_div_iff₀ hQpos hL).mpr
-    nlinarith [mul_le_mul_of_nonneg_left hLQ hc.le]
+    linarith only [mul_le_mul_of_nonneg_left hLQ hc.le]
   have hrad : c / 3 / Real.sqrt Q ≤ c / Real.sqrt L := by
     have hsqrt : Real.sqrt L ≤ 3 * Real.sqrt Q := by
       apply (Real.sqrt_le_iff).mpr
-      exact ⟨by positivity, by nlinarith [Real.sq_sqrt hQpos.le]⟩
+      exact ⟨by positivity, by nlinarith only [Real.sq_sqrt hQpos.le, hLQ, hQpos]⟩
     apply (div_le_div_iff₀ (Real.sqrt_pos.mpr hQpos) (Real.sqrt_pos.mpr hL)).mpr
-    nlinarith [mul_le_mul_of_nonneg_left hsqrt hc.le]
+    linarith only [mul_le_mul_of_nonneg_left hsqrt hc.le]
   have hwin : Icc (-(c / 3) / Q) 0 ⊆ Icc (0 - c / L) 0 := by
     intro t ht
     have hleft : -(c / L) ≤ -(c / 3) / Q := by
       simpa only [neg_div] using neg_le_neg htime
     exact ⟨by simpa only [zero_sub] using hleft.trans ht.1, ht.2⟩
-  have hprop' := hlocal 0 ⟨by linarith [X.depth_pos i], le_rfl⟩ p
+  have hprop' := hlocal 0 ⟨by linarith only [X.depth_pos i], le_rfl⟩ p
   refine ⟨hwin.trans hprop'.1, ?_⟩
   intro t ht y hy
   have hmem : (y, t) ∈ frozenBackwardCylinder (X.term i).S p 0 c c L :=
     ⟨hy.trans (ENNReal.ofReal_le_ofReal hrad), hwin ht⟩
   have hb := (hprop'.2 y t hmem).2.2
-  exact hb.trans (by nlinarith [mul_le_mul_of_nonneg_left hLQ hC.le,
+  exact hb.trans (by linarith only [mul_le_mul_of_nonneg_left hLQ hC.le,
     mul_le_mul_of_nonneg_left herror hC.le])
 
 theorem exists_curvDerivNorm_bound_at_terminal_scalar_scale {kappa : ℝ}

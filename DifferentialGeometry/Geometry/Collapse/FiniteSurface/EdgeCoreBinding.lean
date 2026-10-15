@@ -120,13 +120,13 @@ theorem exists_disk_sublevel_of_smoothing (o : ManifoldOrientation (𝓡 2) Z 2)
   have hC₀W : ∀ x, η x ∈ Icc (1 : ℝ) 9 → x ∈ W ∩ ({z₀} : Set Z)ᶜ := by
     intro x hx
     have hxd : dist x z₀ ∈ Icc (1 : ℝ) 9 := by rw [← hηd]; exact hx
-    refine ⟨⟨hCOF x (by linarith [hxd.1]) (by linarith [hxd.2]), hAO ⟨by linarith [hx.1],
-      by linarith [hx.2]⟩⟩, fun hxz => ?_⟩
+    refine ⟨⟨hCOF x (by linarith only [hxd.1]) (by linarith only [hxd.2]), hAO ⟨by linarith only [hx.1],
+      by linarith only [hx.2]⟩⟩, fun hxz => ?_⟩
     rw [mem_singleton_iff] at hxz
     rw [hxz, dist_self] at hxd
-    linarith [hxd.1]
+    linarith only [hxd.1]
   have hIcc : ∀ t : ℝ, t ∈ Icc (1 : ℝ) 9 → t ∈ Icc (1 / 2 : ℝ) (37 / 4) := fun t ht =>
-    ⟨by linarith [ht.1], by linarith [ht.2]⟩
+    ⟨by linarith only [ht.1], by linarith only [ht.2]⟩
   set P := {x : Z // infDist x ({z₀} : Set Z) = 5}
   have hPc : CompactSpace P := by
     have hK' : IsCompact {x : Z | infDist x ({z₀} : Set Z) = 5} := by
@@ -181,18 +181,18 @@ theorem exists_disk_sublevel_of_smoothing (o : ManifoldOrientation (𝓡 2) Z 2)
     have h1 := hkey p ⟨1, left_mem_Icc.2 (by norm_num)⟩
     have h2 := abs_lt.1 (hFr' (e₁ (p, ⟨1, left_mem_Icc.2 (by norm_num)⟩)))
     rw [h1] at h2
-    linarith [h2.2, hs.1]
+    linarith only [h2.2, hs.1, hμ]
   have hhigh : ∀ p : P, s < F (e₁ (p, ⟨9, right_mem_Icc.2 (by norm_num)⟩)) := fun p => by
     have h1 := hkey p ⟨9, right_mem_Icc.2 (by norm_num)⟩
     have h2 := abs_lt.1 (hFr' (e₁ (p, ⟨9, right_mem_Icc.2 (by norm_num)⟩)))
     rw [h1] at h2
-    linarith [h2.1, hs.2]
+    linarith only [h2.1, hs.2, hμ]
   obtain ⟨c₀, hc₀c, hc₀i, hc₀r⟩ := exists_embedding_level_of_band_product (by norm_num)
     he₁c he₁i hFc hmono hlow hhigh
   have hlev19 : ∀ x, F x = s → η x ∈ Icc (1 : ℝ) 9 := fun x hx => by
     have h2 := abs_lt.1 (hFr' x)
     rw [hx] at h2
-    exact ⟨by linarith [h2.2, hs.1], by linarith [h2.1, hs.2]⟩
+    exact ⟨by linarith only [h2.2, hs.1, hμ], by linarith only [h2.1, hs.2, hμ]⟩
   have hrange0 : range c₀ = {x | F x = s} := by
     rw [hc₀r]
     ext x
@@ -225,13 +225,13 @@ theorem exists_disk_sublevel_of_smoothing (o : ManifoldOrientation (𝓡 2) Z 2)
     rw [hηd] at h2
     change F x ≤ s at hx
     change dist x z₀ ≤ 7
-    linarith [h2.1, hs.2]
+    linarith only [h2.1, hs.2, hμ, hx]
   have hint : (interior {x | F x ≤ s}).Nonempty := by
     have hsub : {x | F x < s} ⊆ interior {x | F x ≤ s} :=
       interior_maximal (fun x (hx : F x < s) => hx.le) (isOpen_lt hFc continuous_const)
     have h2 := abs_lt.1 (hFr' z₀)
     rw [hηd, dist_self] at h2
-    exact ⟨z₀, hsub (show F z₀ < s by linarith [h2.2, hs.1])⟩
+    exact ⟨z₀, hsub (show F z₀ < s by linarith only [h2.2, hs.1, hμ])⟩
   rw [← hc₁r]
   rcases finiteSurface_types o k hr hnorm hK with ⟨-, hS | ⟨hT, -⟩⟩ | ⟨-, hP | hC⟩
   · obtain ⟨Φ'⟩ := hS
@@ -240,12 +240,12 @@ theorem exists_disk_sublevel_of_smoothing (o : ManifoldOrientation (𝓡 2) Z 2)
         exists_disk_of_jordan_frontier_sphereTwo hD' hint' hc' hinj' hfr'') hD hint hc₁c hc₁i hfr
   · exfalso
     obtain ⟨Φ'⟩ := hT
-    obtain ⟨u, -, hiso, hz⟩ := exists_endpoint_far_segment k hr2 hnorm (by linarith) hq0 hqnn hdist
-      hdense
+    obtain ⟨u, -, hiso, hz⟩ := exists_endpoint_far_segment k hr2 hnorm
+      (by linarith only [hδ']) hq0 hqnn hdist hdense
     exact Bundle.ContMDiffRiemannianMetric.false_of_nonneg_torus_of_endpoint_interval hdim k
-      (two_le_coe_add_one_of_three_le hr) hnorm Φ'.symm hK hq0 hqnn hdist (by linarith)
+      (two_le_coe_add_one_of_three_le hr) hnorm Φ'.symm hK hq0 hqnn hdist (by linarith only [hδ'])
       (γ := fun t => k.expMap (⟨z₀, t • u⟩ : TangentBundle (𝓡 2) Z)) hz
-      (fun t ht t' ht' => hiso t ⟨ht.1, by linarith [ht.2]⟩ t' ⟨ht'.1, by linarith [ht'.2]⟩)
+      (fun t ht t' ht' => hiso t ⟨ht.1, by linarith only [ht.2]⟩ t' ⟨ht'.1, by linarith only [ht'.2]⟩)
   · obtain ⟨φ⟩ := hP
     exact exists_disk_of_homeomorph_recognition φ
       (fun D' hD' hint' c' hc' hinj' hfr'' =>

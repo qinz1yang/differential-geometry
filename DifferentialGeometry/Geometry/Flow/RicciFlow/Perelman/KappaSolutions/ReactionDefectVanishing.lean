@@ -215,10 +215,13 @@ theorem terminalCurvatureKernelAt_parallel_of_sliceConstantRank_of_mem
     (hrank : ∀ r ∈ Set.Ioo a b, ∀ x : F.M,
       terminalSliceCurvatureRankAt (I := I) F r x = q) :
     IsParallelContinuousAlternatingSubmoduleFamily (F.S.base.metric 0)
-      (fun x => terminalCurvatureKernelAt (I := I) F x) :=
-  DifferentialGeometry.PDE.RicciFlow.curvatureOperatorKernelAt_parallel_of_constant_rank
-    (I := I) (M := F.M) F.S F.isSolution hdim (t := 0) h0 hreg hR q
-    (fun r hr x => hrank r hr x)
+      (fun x => terminalCurvatureKernelAt (I := I) F x) := by
+  have h : IsParallelContinuousAlternatingSubmoduleFamily (F.S.family.metric 0)
+      (fun x => terminalSliceCurvatureKernelAt (I := I) F 0 x) :=
+    DifferentialGeometry.PDE.RicciFlow.curvatureOperatorKernelAt_parallel_of_constant_rank
+      (I := I) (M := F.M) F.S F.isSolution hdim (t := 0) h0 hreg hR q
+      (fun r hr x => hrank r hr x)
+  simpa only [terminalSliceCurvatureKernelAt_zero, SolutionOn.family_metric] using h
 
 end SliceKernel
 

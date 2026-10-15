@@ -65,7 +65,7 @@ theorem RealizedFiniteHorn.exists_original_source_rescaled_ball_capture
     rw [edistOf_scale, H.horn.edist_eq_ofReal_dist,
       ← ENNReal.ofReal_mul hroot.le, ENNReal.ofReal_le_ofReal_iff hR.le,
       Metric.mem_closedBall, dist_comm w (ray.point (d i)), le_div_iff₀ hroot]
-    constructor <;> intro h <;> nlinarith
+    simp only [mul_comm]
   have hK : IsCompact K := by
     apply hi.1.of_isClosed_subset
     · rw [hKmetric]
@@ -77,10 +77,10 @@ theorem RealizedFiniteHorn.exists_original_source_rescaled_ball_capture
       have hhalf : metricDistance g (ray.point (d i)) w < (1 / 2) * Real.sqrt c := by
         have hs : 0 < Real.sqrt c := Real.sqrt_pos.mpr hc
         dsimp only [R] at hdist
-        linarith
+        linarith only [hdist, hs]
       have hrad := radial_ratio_mem_Ioo_of_rescaled_distance_lt H.horn ray hQ
         (hd i) (by norm_num : (0 : ℝ) < 1 / 2) hci w hhalf
-      exact ⟨by linarith [hrad.1], by linarith [hrad.2]⟩
+      exact ⟨by linarith only [hrad.1], by linarith only [hrad.2]⟩
   refine ⟨hQ, hK, ?_⟩
   intro order eps heps hepshalf
   filter_upwards [H.convergence K hK order eps heps] with j hj
@@ -99,7 +99,10 @@ theorem RealizedFiniteHorn.exists_original_source_rescaled_ball_capture
     rw [scaled.pullback_eq 0 w hw (fun _ => v)] at hlo
     have hpos := metric_inner_self_nonneg g w v
     change (1 - eps) * g.inner w v v ≤ _ at hlo
-    nlinarith
+    have hcoef : (1 / 4 : ℝ) ≤ 1 - eps := by linarith only [hepshalf]
+    have hbound := (mul_le_mul_of_nonneg_right hcoef hpos).trans hlo
+    norm_num at hbound ⊢
+    linarith only [hbound]
   · intro w hw
     have hup : ∀ y ∈ K, ∀ v : TangentSpace I3 y,
         (scaleMetric (metricScalarAt H.metric (ray.point (d i))) hQ
@@ -111,7 +114,8 @@ theorem RealizedFiniteHorn.exists_original_source_rescaled_ball_capture
       rw [scaled.pullback_eq 0 y hy (fun _ => v)] at h
       have hpos := metric_inner_self_nonneg g y v
       change _ ≤ (1 + eps) * g.inner y v v at h
-      nlinarith
+      have hcoef : 1 + eps ≤ (2 : ℝ) ^ 2 := by linarith only [hepshalf]
+      exact h.trans (mul_le_mul_of_nonneg_right hcoef hpos)
     have hp : ray.point (d i) ∈ riemannianClosedBallOf g (ray.point (d i)) (R / 8) := by
       change riemannianEDistOf g (ray.point (d i)) (ray.point (d i)) ≤ _
       rw [riemannianEDistOf_self]

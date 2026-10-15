@@ -374,14 +374,16 @@ theorem hbd_stage_late_P6HB4 {P : OrientedThreeStage.{u}} {g : P.Metric}
     refine tendsto_atTop_mono (fun k => ?_)
       ((tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop).atTop_div_const
         two_pos)
-    have hck := hc k
-    have has' : (aSeed k : ℝ) ≤ σ k := Subtype.coe_le_coe.mpr (has k)
-    have hcl := hclock k
-    have h1k := h1 k
-    have hT := hTc k
-    rw [← hi k]
-    nlinarith [mul_le_mul_of_nonneg_left has' hck.le,
-      mul_nonneg hck.le (by nlinarith : (0 : ℝ) ≤ (Tn k : ℝ) - 2)]
+    have hhalf : (Tn k : ℝ) / 2 ≤ (aSeed k : ℝ) := by
+      nlinarith only [hclock k, h1 k]
+    calc
+      ((k : ℝ) + 1) / 2 ≤ c k * (Tn k : ℝ) / 2 :=
+        div_le_div_of_nonneg_right (hTc k) (by norm_num)
+      _ = c k * ((Tn k : ℝ) / 2) := by ring
+      _ ≤ c k * (aSeed k : ℝ) := mul_le_mul_of_nonneg_left hhalf (hc k).le
+      _ ≤ c k * (σ k : ℝ) :=
+        mul_le_mul_of_nonneg_left (Subtype.coe_le_coe.mpr (has k)) (hc k).le
+      _ = c k * (Kh k).time (i k).succ := congrArg (c k * ·) (hi k)
   have hloc : ∀ᶠ k in atTop, aSeed k < σ k → 0 < L k →
       LeftLocalizedBadAt_CXST (fun t : Icc (0 : ℝ) (Kh k).horizon => (t : ℝ))
         (fun t z => ¬ ∃ W : SpatialCanonicalWitness ((Kh k).stageMetric ((Kh k).activeStage t) t)
@@ -404,7 +406,7 @@ theorem hbd_stage_late_P6HB4 {P : OrientedThreeStage.{u}} {g : P.Metric}
       hL hsel hgood hwin hwin' hroom hradii i hi]
       with k hW hE hF hT
     intro hak _
-    choose pp Rc hW using hW
+    rcases hW with ⟨pp, Rc, hW⟩
     rw [hRdef k] at hE ⊢
     exact Rc.stage_localizedBad_trans_P6HB4 hW (haT k) (seedTrace k) (hsT k) (has k) (y k)
       (hi k) hak hE hF hT (hsel k)
@@ -414,12 +416,11 @@ theorem hbd_stage_late_P6HB4 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hdat := rerun_data_of_localized_ev_P6HB (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
     Tn aSeed haT pT seedTrace σ y R L hsT has hRpos hRr hL hgood hwin hwin' hroom
     (fun k => (Kh k).time (i k).castSucc) hlo hloc
-  choose φ hφ hφk t z R' hsT' has' hR'def hlt hbad hR'pos hR'r hgood' hwin2 hwin3 hroom' hradii'
-    using hdat
+  rcases hdat with ⟨φ, hφ, hφk, t, z, R', hsT', has', hR'def, hlt, hbad, hR'pos, hR'r,
+    hgood', hwin2, hwin3, hroom', hradii'⟩
   have hTc' : ∀ k : ℕ, (k : ℝ) + 1 ≤ c (φ k) * (Tn (φ k) : ℝ) := fun k => by
-    have h := hTc (φ k)
-    have hk : (k : ℝ) ≤ (φ k : ℝ) := by exact_mod_cast hφk k
-    linarith
+    have hk : (k : ℝ) ≤ (φ k : ℝ) := Nat.cast_le.mpr (hφk k)
+    exact (_root_.add_le_add hk (le_refl (1 : ℝ))).trans (hTc (φ k))
   exact hrerunE8 (fun k => ind (φ k)) (fun k => c (φ k)) (fun k => hc (φ k))
     (fun k => Tn (φ k)) (fun k => pT (φ k)) hTc' (fun k => aSeed (φ k)) (fun k => haT (φ k))
     (fun k => hclock (φ k)) (fun k => h1 (φ k)) (fun k => hsm (φ k)) (fun k => seedTrace (φ k))

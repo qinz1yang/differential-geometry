@@ -107,7 +107,7 @@ private theorem least_upperRicci_nonneg_closed (S : PartialStandardSolution)
       rw [hmin]
       change metricScalarAt (S.metric t) x / 2 - r1 =
         (1 / 2 : ℝ) * metricScalarAt (S.metric t) x - r1
-      ring
+      rw [div_eq_mul_one_div, mul_comm]
     have hleft' : ∀ z : TangentSpace (𝓡 3) x,
         ricciUpperBoundSec Q t x (vec2 (I := 𝓡 3) (basis 0) z) =
           ((1 / 2 : ℝ) * Q.scalar t x - r1) *
@@ -144,17 +144,29 @@ private theorem least_upperRicci_nonneg_closed (S : PartialStandardSolution)
     have hVne : (V x : E3) ≠ 0 := by
       rw [hV]
       exact basis.ne_zero 0
+    let φ := fun s y => ell +
+      (upperRicciTensorAt (S.metric s) y (vec2 (I := 𝓡 3) (V y) (V y)) -
+        ell * (S.metric s).inner y (V y) (V y)) /
+          (S.metric s).inner y (V y) (V y)
+    have hφψ : φ = ψ := by
+      funext s y
+      dsimp only [φ, ψ]
+      rw [S.upperRicciTensorAt_eq_sec]
     have hψcont : ContinuousWithinAt (fun p : ℝ × E3 => ψ p.1 p.2)
         (spacetimeSlab (M := E3) T) (t, x) := by
       have hh := shifted_upperRicci_support_continuousWithinAt S T hslab
         t ht x (fun y => V y) hVcont.continuousAt hVne ell
-      simpa only [S.upperRicciTensorAt_eq_sec] using hh
+      exact (congrArg (fun f : ℝ → E3 → ℝ =>
+        ContinuousWithinAt (fun p : ℝ × E3 => f p.1 p.2)
+          (spacetimeSlab (M := E3) T) (t, x)) hφψ).mp hh
     have hcompare : ∀ᶠ p in 𝓝[spacetimeSlab (M := E3) T] (t, x),
         -ψ p.1 p.2 ≤ q p.1 p.2 := by
       have hh := S.eventually_shifted_upperRicci_lower_support t x
         (fun y => V y) hVcont.continuousAt hVne ell
         (spacetimeSlab (M := E3) T)
-      simpa only [S.upperRicciTensorAt_eq_sec] using hh
+      filter_upwards [hh] with p hp
+      exact (congrArg (fun f : ℝ → E3 → ℝ =>
+        -f p.1 p.2 ≤ q p.1 p.2) hφψ).mp hp
     have hneggrad :
         MDifferentiableAt (𝓡 3) ((𝓡 3).prod 𝓘(ℝ, E3))
           (T% (gradientFun (I := 𝓡 3) (G.metric t)
@@ -178,10 +190,9 @@ private theorem least_upperRicci_nonneg_closed (S : PartialStandardSolution)
     have hellneg : ell < 0 := by
       change 0 < -leastUpperRicciAt (S.metric t) x at hpos
       rw [hell] at hpos
-      linarith only [hpos]
+      exact neg_pos.mp hpos
     have hr1 : metricRicciAt (S.metric t) x
-        (vec2 (I := 𝓡 3) (basis 0) (basis 0)) = r1 := by
-      simpa only [ricciDiag3, ite_true] using hdiag 0 0
+        (vec2 (I := 𝓡 3) (basis 0) (basis 0)) = r1 := hdiag 0 0
     have hr1K : r1 ≤ 3 * K := hframebound t ht x basis horth r1 hr1
     refine ⟨fun s y => -ψ s y, ?_, hcompare, hψcont.neg,
       hψtime.neg, hψspace.mono (fun y hy => hy.neg), hneggrad, ?_⟩

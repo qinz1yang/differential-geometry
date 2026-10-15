@@ -91,6 +91,21 @@ private theorem timeL2_transport_norm_le
     _ ≤ 1 * ‖u‖ := mul_le_mul_of_nonneg_right hnorm (norm_nonneg u)
     _ = ‖u‖ := one_mul _
 
+private theorem timeL2_transport_apply_symm_apply
+    {X Y : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] {Tt : ℝ}
+    (ψ : X ≃ₗᵢ[ℝ] Y) (f : timeL2 Y Tt) :
+    ψ.toLinearIsometry.toContinuousLinearMap.compLpL 2 (timeMeasure Tt)
+      (ψ.symm.toLinearIsometry.toContinuousLinearMap.compLpL 2 (timeMeasure Tt) f) = f := by
+  refine Lp.ext ?_
+  have h1 := ψ.toLinearIsometry.toContinuousLinearMap.coeFn_compLpL
+    (p := 2) (μ := timeMeasure Tt)
+    (ψ.symm.toLinearIsometry.toContinuousLinearMap.compLpL 2 (timeMeasure Tt) f)
+  have h2 := ψ.symm.toLinearIsometry.toContinuousLinearMap.coeFn_compLpL
+    (p := 2) (μ := timeMeasure Tt) f
+  filter_upwards [h1, h2] with t ht1 ht2
+  exact ht1.trans ((congrArg ψ ht2).trans (ψ.apply_symm_apply (f t)))
+
 private theorem timeH1blockTransport_norm_le
     {X Y : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
     [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] {Tt : ℝ}
@@ -107,6 +122,73 @@ private theorem timeH1blockTransport_norm_le
       hInitial u.initial, hDeriv u.deriv]
   have h := Real.sqrt_le_sqrt hsq
   rwa [Real.sqrt_sq (norm_nonneg _), Real.sqrt_sq (norm_nonneg _)] at h
+
+private theorem maximalRegularity_transport
+    {X Y V W : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] {T : ℝ}
+    (Φ : timeL2 X T →L[ℝ] timeL2 Y T)
+    (Φsymm : timeL2 Y T →L[ℝ] timeL2 X T)
+    (Aop : timeL2 X T →L[ℝ] timeH1 X T)
+    (H1t : timeH1 X T →L[ℝ] timeH1 Y T) (Li : X →L[ℝ] Y)
+    (c22 : V ≃ₗᵢ[ℝ] W) (SolutionFn : timeL2 X T → V)
+    (ScaleLaplacian : V →L[ℝ] timeL2 X T) (hT : 0 ≤ T)
+    (hΦsymm_apply : ∀ f, ‖Φsymm f‖ ≤ ‖f‖)
+    (hΦΦsymm : ∀ f, Φ (Φsymm f) = f)
+    (hAop_norm : ∀ w, ‖Aop w‖ ≤ 2 * ‖w‖)
+    (hAop_initial : ∀ w, (Aop w).initial = 0)
+    (hH1t_norm : ∀ u, ‖H1t u‖ ≤ ‖u‖)
+    (hH1t_initial : ∀ u, (H1t u).initial = Li u.initial)
+    (hH1t_deriv : ∀ u, (H1t u).deriv = Φ u.deriv)
+    (hSolutionFn_add : ∀ u v, SolutionFn (u + v) = SolutionFn u + SolutionFn v)
+    (hSolutionFn_smul : ∀ (c : ℝ) u, SolutionFn (c • u) = c • SolutionFn u)
+    (hSolutionFn_norm : ∀ w, ‖SolutionFn w‖ ≤ (1 + T) * ‖w‖)
+    (hsolves : ∀ w, (Aop w).deriv = ScaleLaplacian (SolutionFn w) + w) :
+    ∃ SolutionOp : timeL2 Y T →L[ℝ] timeH1 Y T,
+      ‖SolutionOp‖ ≤ 2 ∧ (∀ f, (SolutionOp f).initial = 0) ∧
+      ∃ SolutionField : timeL2 Y T →L[ℝ] W,
+        ‖SolutionField‖ ≤ 1 + T ∧
+        ∃ LapField : W →L[ℝ] timeL2 Y T,
+          ∀ f, (SolutionOp f).deriv = LapField (SolutionField f) + f := by
+  refine ⟨H1t ∘L Aop ∘L Φsymm, ?_, ?_, ?_⟩
+  · refine ContinuousLinearMap.opNorm_le_bound _ zero_le_two (fun f => ?_)
+    change ‖H1t (Aop (Φsymm f))‖ ≤ 2 * ‖f‖
+    exact (hH1t_norm _).trans
+      ((hAop_norm _).trans
+        (mul_le_mul_of_nonneg_left (hΦsymm_apply f) zero_le_two))
+  · intro f
+    change (H1t (Aop (Φsymm f))).initial = 0
+    rw [hH1t_initial, hAop_initial, Li.map_zero]
+  · have hSolutionBound : ∀ f : timeL2 Y T,
+        ‖SolutionFn (Φsymm f)‖ ≤ (1 + T) * ‖f‖ := fun f =>
+      (hSolutionFn_norm _).trans
+        (mul_le_mul_of_nonneg_left (hΦsymm_apply f) (add_nonneg zero_le_one hT))
+    let SolutionField : timeL2 Y T →L[ℝ] W :=
+      c22.toLinearIsometry.toContinuousLinearMap ∘L
+        (LinearMap.mkContinuous
+          { toFun := fun f => SolutionFn (Φsymm f)
+            map_add' := fun f f' => by
+              rw [Φsymm.map_add, hSolutionFn_add]
+            map_smul' := fun c f => by
+              rw [Φsymm.map_smul, hSolutionFn_smul, RingHom.id_apply] }
+          (1 + T) hSolutionBound)
+    have hSolutionField_apply : ∀ f, SolutionField f = c22 (SolutionFn (Φsymm f)) :=
+      fun f => rfl
+    refine ⟨SolutionField, ?_, ?_⟩
+    · refine ContinuousLinearMap.opNorm_le_bound _ (add_nonneg zero_le_one hT) (fun f => ?_)
+      rw [hSolutionField_apply, c22.norm_map]
+      exact hSolutionBound f
+    · let LapField : W →L[ℝ] timeL2 Y T :=
+        Φ ∘L ScaleLaplacian ∘L c22.symm.toLinearIsometry.toContinuousLinearMap
+      refine ⟨LapField, fun f => ?_⟩
+      change (H1t (Aop (Φsymm f))).deriv = _
+      rw [hH1t_deriv]
+      change Φ ((Aop (Φsymm f)).deriv) =
+        Φ (ScaleLaplacian (c22.symm (c22 (SolutionFn (Φsymm f))))) + f
+      rw [c22.symm_apply_apply]
+      exact apply_eq_apply_add_of_eq Φ (hsolves (Φsymm f))
+        (Φ.map_add _ _) (hΦΦsymm f)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -144,19 +226,8 @@ theorem connection_laplacian_l2_maximal_regularity
   have hΦsymm_apply : ∀ f, ‖Φsymm f‖ ≤ ‖f‖ :=
     timeL2_transport_norm_le (ψ.symm.toLinearIsometry.toContinuousLinearMap)
       (fun x => (ψ.symm.norm_map x).le)
-  have hΦΦsymm : ∀ f, Φ (Φsymm f) = f := by
-    intro f
-    refine Lp.ext ?_
-    have h1 := (ψ.toLinearIsometry.toContinuousLinearMap).coeFn_compLpL
-      (p := 2) (μ := timeMeasure T) (Φsymm f)
-    have h2 := (ψ.symm.toLinearIsometry.toContinuousLinearMap).coeFn_compLpL
-      (p := 2) (μ := timeMeasure T) f
-    have h1' : (Φ (Φsymm f) : ℝ → TensorL2 r s g) =ᵐ[timeMeasure T]
-        fun t => ψ ((Φsymm f) t) := by rw [hΦ]; exact h1
-    have h2' : (Φsymm f : ℝ → TensorHs (I := I) (M := M) g r s 0) =ᵐ[timeMeasure T]
-        fun t => ψ.symm (f t) := by rw [hΦsymm]; exact h2
-    filter_upwards [h1', h2'] with t ht1 ht2
-    rw [ht1, ht2, ψ.apply_symm_apply]
+  have hΦΦsymm : ∀ f, Φ (Φsymm f) = f :=
+    timeL2_transport_apply_symm_apply ψ
   let c22 : timeL2 (TensorHs (I := I) (M := M) g r s (0 + 2)) T ≃ₗᵢ[ℝ]
       timeL2 (TensorHs (I := I) (M := M) g r s 2) T :=
     (by rw [show (0:ℝ) + 2 = 2 from by norm_num];
@@ -171,7 +242,7 @@ theorem connection_laplacian_l2_maximal_regularity
           maximalRegularityOp_add (I := I) (M := M) (h_compact := h_compact)
             (a := 0) _hT w w'
         map_smul' := fun c w => by
-          simpa using maximalRegularityOp_smul (I := I) (M := M)
+          exact maximalRegularityOp_smul (I := I) (M := M)
             (h_compact := h_compact) (a := 0) _hT c w }
       2 (fun w => maximalRegularityOp_norm_le (I := I) (M := M)
         (h_compact := h_compact) (a := 0) _hT w)
@@ -182,86 +253,38 @@ theorem connection_laplacian_l2_maximal_regularity
     (fun x => (ψ.norm_map x).le) hΦ_apply
   have hH1t_initial : ∀ u, (H1t u).initial = ψ u.initial := fun u => rfl
   have hH1t_deriv : ∀ u, (H1t u).deriv = Φ u.deriv := fun u => rfl
-  refine ⟨H1t ∘L Aop ∘L Φsymm, ?_, ?_, ?_⟩
-  · refine ContinuousLinearMap.opNorm_le_bound _ (by norm_num) (fun f => ?_)
-    have e1 : (H1t ∘L Aop ∘L Φsymm) f = H1t (Aop (Φsymm f)) := rfl
-    rw [e1]
-    calc ‖H1t (Aop (Φsymm f))‖ ≤ ‖Aop (Φsymm f)‖ :=
-          timeH1blockTransport_norm_le _ _ _ _ _
-      _ ≤ 2 * ‖Φsymm f‖ := by
-          rw [hAop_apply]
-          exact maximalRegularityOp_norm_le (I := I) (M := M) (h_compact := h_compact)
-            (a := 0) _hT _
-      _ ≤ 2 * ‖f‖ := mul_le_mul_of_nonneg_left (hΦsymm_apply f) (by norm_num)
-  · intro f
-    have e1 : (H1t ∘L Aop ∘L Φsymm) f = H1t (Aop (Φsymm f)) := rfl
-    rw [e1, hH1t_initial, hAop_apply]
-    change ψ (timeH1.mk (0 : TensorHs (I := I) (M := M) g r s 0) _).initial = 0
-    rw [timeH1.initial_mk, map_zero]
-  · have hcoeff : ∀ (u : timeL2 (TensorHs (I := I) (M := M) g r s 0) T)
-        (i : TensorEigenIdx (I := I) (M := M) g r s),
-        timeModeCoeff (I := I) (M := M)
-            (maximalRegularitySolutionField (I := I) (M := M) 0 _hT.le u) i =
-          solutionModeCoeff (I := I) (M := M) (a := 0) _hT.le u i := fun u i =>
-      maximalRegularitySolutionField_timeModeCoeff (I := I) (M := M)
-        (h_compact := h_compact) (a := 0) _hT.le u i
-    have hSolutionBound : ∀ f : timeL2 (TensorL2 r s g) T,
-        ‖maximalRegularitySolutionField (I := I) (M := M) 0 _hT.le (Φsymm f)‖ ≤ (1 + T) * ‖f‖ :=
-      fun f => le_trans (maximalRegularityOp_norm_Ha2_le (I := I) (M := M)
-        (h_compact := h_compact) _hT (Φsymm f))
-        (mul_le_mul_of_nonneg_left (hΦsymm_apply f) (by linarith [_hT.le]))
-    let SolutionField : timeL2 (TensorL2 r s g) T →L[ℝ]
-        timeL2 (TensorHs (I := I) (M := M) g r s 2) T :=
-      (c22.toLinearIsometry.toContinuousLinearMap) ∘L
-        (LinearMap.mkContinuous
-          { toFun := fun f => maximalRegularitySolutionField (I := I) (M := M) 0 _hT.le (Φsymm f)
-            map_add' := fun f f' => by
-              rw [ContinuousLinearMap.map_add]
-              refine timeModeCoeff_injective (I := I) (M := M) h_compact (fun i => ?_)
-              rw [hcoeff (Φsymm f + Φsymm f') i,
-                timeModeCoeff_add (I := I) (M := M),
-                hcoeff (Φsymm f) i, hcoeff (Φsymm f') i,
-                solutionModeCoeff, solutionModeCoeff, solutionModeCoeff,
-                timeModeCoeff_add (I := I) (M := M), ContinuousLinearMap.map_add]
-            map_smul' := fun c f => by
-              rw [ContinuousLinearMap.map_smul, RingHom.id_apply]
-              refine timeModeCoeff_injective (I := I) (M := M) h_compact (fun i => ?_)
-              rw [hcoeff (c • Φsymm f) i,
-                timeModeCoeff_smul (I := I) (M := M),
-                hcoeff (Φsymm f) i,
-                solutionModeCoeff, solutionModeCoeff, timeModeCoeff_smul (I := I) (M := M),
-                ContinuousLinearMap.map_smul] }
-          (1 + T) hSolutionBound)
-    have hSolutionField_apply : ∀ f, SolutionField f =
-        c22 (maximalRegularitySolutionField (I := I) (M := M) 0 _hT.le (Φsymm f)) := fun f => rfl
-    refine ⟨SolutionField, ?_, ?_⟩
-    · refine ContinuousLinearMap.opNorm_le_bound _ (by linarith [_hT.le]) (fun f => ?_)
-      rw [hSolutionField_apply, c22.norm_map]
-      exact hSolutionBound f
-    · let LapField : timeL2 (TensorHs (I := I) (M := M) g r s 2) T →L[ℝ]
-          timeL2 (TensorL2 r s g) T :=
-        Φ ∘L (timeScaleLaplacian (I := I) (M := M) 0) ∘L
-          (c22.symm.toLinearIsometry.toContinuousLinearMap)
-      have hLapField : LapField = Φ ∘L (timeScaleLaplacian (I := I) (M := M) 0) ∘L
-          (c22.symm.toLinearIsometry.toContinuousLinearMap) := rfl
-      refine ⟨LapField, fun f => ?_⟩
-      have hderiv : ((H1t ∘L Aop ∘L Φsymm) f).deriv
-          = Φ (maximalRegularityDerivField (I := I) (M := M) 0 _hT.le (Φsymm f)) := by
-        change (H1t (Aop (Φsymm f))).deriv = _
-        rw [hH1t_deriv, hAop_apply]
-        rfl
-      rw [hderiv]
-      have hLap : LapField (SolutionField f)
-          = Φ (timeScaleLaplacian (I := I) (M := M) 0
-              (maximalRegularitySolutionField (I := I) (M := M) 0 _hT.le (Φsymm f))) := by
-        rw [hLapField]
-        change Φ (timeScaleLaplacian (I := I) (M := M) 0 (c22.symm (SolutionField f))) = _
-        rw [hSolutionField_apply, c22.symm_apply_apply]
-      rw [hLap]
-      have hsolves := maximalRegularityOp_solves (I := I) (M := M)
-        (h_compact := h_compact) (a := 0) _hT (Φsymm f)
-      rw [maximalRegularityOp_timeDeriv (I := I) (M := M) (a := 0) _hT (Φsymm f)] at hsolves
-      exact apply_eq_apply_add_of_eq Φ hsolves
-        (ContinuousLinearMap.map_add Φ _ _) (hΦΦsymm f)
+  have hcoeff : ∀ (u : timeL2 (TensorHs (I := I) (M := M) g r s 0) T)
+      (i : TensorEigenIdx (I := I) (M := M) g r s),
+      timeModeCoeff (I := I) (M := M)
+          (maximalRegularitySolutionField (I := I) (M := M) 0 _hT.le u) i =
+        solutionModeCoeff (I := I) (M := M) (a := 0) _hT.le u i := fun u i =>
+    maximalRegularitySolutionField_timeModeCoeff (I := I) (M := M)
+      (h_compact := h_compact) (a := 0) _hT.le u i
+  refine maximalRegularity_transport Φ Φsymm Aop H1t
+    ψ.toLinearIsometry.toContinuousLinearMap c22
+    (maximalRegularitySolutionField (I := I) (M := M) 0 _hT.le)
+    (timeScaleLaplacian (I := I) (M := M) 0) _hT.le
+    hΦsymm_apply hΦΦsymm ?_ ?_ ?_ hH1t_initial hH1t_deriv ?_ ?_ ?_ ?_
+  · exact fun w => maximalRegularityOp_norm_le (I := I) (M := M)
+      (h_compact := h_compact) (a := 0) _hT w
+  · exact fun w => rfl
+  · exact fun u => timeH1blockTransport_norm_le _ _ _ _ u
+  · intro u v
+    refine timeModeCoeff_injective (I := I) (M := M) h_compact (fun i => ?_)
+    rw [hcoeff (u + v) i, timeModeCoeff_add (I := I) (M := M),
+      hcoeff u i, hcoeff v i, solutionModeCoeff, solutionModeCoeff, solutionModeCoeff,
+      timeModeCoeff_add (I := I) (M := M), ContinuousLinearMap.map_add]
+  · intro c u
+    refine timeModeCoeff_injective (I := I) (M := M) h_compact (fun i => ?_)
+    rw [hcoeff (c • u) i, timeModeCoeff_smul (I := I) (M := M), hcoeff u i,
+      solutionModeCoeff, solutionModeCoeff, timeModeCoeff_smul (I := I) (M := M),
+      ContinuousLinearMap.map_smul]
+  · exact fun w => maximalRegularityOp_norm_Ha2_le (I := I) (M := M)
+      (h_compact := h_compact) _hT w
+  · intro w
+    have hsolves := maximalRegularityOp_solves (I := I) (M := M)
+      (h_compact := h_compact) (a := 0) _hT w
+    rw [maximalRegularityOp_timeDeriv (I := I) (M := M) (a := 0) _hT w] at hsolves
+    exact hsolves
 
 end DifferentialGeometry.Analysis.Spectral

@@ -1509,23 +1509,23 @@ private theorem lapRm04Kn_apply
         ((metricTensorField (I := I) (S.family.metric t)) x) _ = _
     rw [hHess, metricTraceFirstTwoField_apply, metricTraceFirstTwo0STensor_apply,
       metricTensorField_apply, metricTensorField_apply, SolutionOn.family_metric]
-    simp
+    rfl
   have hE1 : (fun i : Fin (2 + 2) => v (knE1 i)) =
       vec4 (I := I) (v 0) (v 2) (v 1) (v 3) := by
     funext i
-    fin_cases i <;> simp [knE1, vec4, Equiv.swap_apply_def]
+    fin_cases i <;> rfl
   have hE2 : (fun i : Fin (2 + 2) => v (knE2 i)) =
       vec4 (I := I) (v 1) (v 2) (v 0) (v 3) := by
     funext i
-    fin_cases i <;> simp [knE2, vec4, Equiv.swap_apply_def]
+    fin_cases i <;> rfl
   have hE3 : (fun i : Fin (2 + 2) => v (knE3 i)) =
       vec4 (I := I) (v 0) (v 3) (v 1) (v 2) := by
     funext i
-    fin_cases i <;> simp [knE3, vec4, Equiv.swap_apply_def]
+    fin_cases i <;> rfl
   have hE4 : (fun i : Fin (2 + 2) => v (knE4 i)) =
       vec4 (I := I) (v 1) (v 3) (v 0) (v 2) := by
     funext i
-    fin_cases i <;> simp [knE4, vec4, Equiv.swap_apply_def]
+    fin_cases i <;> rfl
   have hT1 : vec4 (I := I) (v 0) (v 2) (v 1) (v 3) ∘ Fin.castAdd 2 =
       vec2 (I := I) (v 0) (v 2) := by
     funext i
@@ -1549,8 +1549,12 @@ private theorem lapRm04Kn_apply
     hscalT knE1, hscalT knE2]
   rw [hE1, hE2, hE3, hE4]
   rw [hT1, hT2, hT3, hT4]
-  simp [vec2, vec4]
-  ring
+  have halgebra (A B C D a b c d h : Real) :
+      ((-1) * (A * b) + B * d) + (C * c + (-1) * (D * a)) +
+          ((1 / 2) * (h * a * b) + (-(1 / 2)) * (h * c * d)) =
+        -A * b + B * d + C * c - D * a + h / 2 * (a * b - c * d) := by
+    ring
+  exact halgebra _ _ _ _ _ _ _ _ _
 
 omit [IsManifold I 1 M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in

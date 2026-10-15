@@ -240,38 +240,6 @@ private lemma chartPushedRaw_S_k_packed_eqOn
     rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy_target]
     rw [tensorChartComponentRaw_def]
     rw [covDerivComponentEuclid_def]
-    have htriv_eq :
-        (trivializationAt (TensorRSModel r s ℝ E)
-            (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
-          ((packageAsCcG (I := I) (M := M) g r s S_k_ext).toSection b) =
-        (trivializationAt (TensorRSModel r s ℝ E)
-            (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
-          (chartTensorRSCovariantDerivative (I := I) r s g α T₀.toSection
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b) := by
-      congr 1
-      rw [packageAsCcG_toSection]
-      have hStep_BTCi :
-          (S_k_ext : Π b' : M, TensorRSSpace r s I b') b =
-          covApply
-            (TensorRSNabla.tensorRSCovariantDerivative I M r s
-              (LeviCivita (I := I) g))
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) T₀.toSection b := hU_eq b hb_U
-      change (S_k_ext : Π b' : M, TensorRSSpace r s I b') b =
-        chartTensorRSCovariantDerivative (I := I) r s g α T₀.toSection
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b
-      rw [hStep_BTCi, covApply_apply]
-      have hCovDerivAt :
-          (TensorRSNabla.tensorRSCovariantDerivative I M r s
-            (LeviCivita (I := I) g)).toFun T₀.toSection b
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b) =
-          tensorCovDerivAt (I := I) (M := M) g r s T₀ b
-            (tangentSpaceModelContinuousLinearEquiv (I := I) b
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b)) := by
-        rw [tensorCovDerivAt_def]
-        simp only [ContinuousLinearEquiv.symm_apply_apply]
-      rw [hCovDerivAt]
-      exact tensorCovDerivAt_eq_chartTensorRSCovariantDerivative
-        (I := I) (M := M) g r s T₀ α k (b := b) hb_good
     change tensorChartComponentProjection (E := E) r s Idx Jdx
         (tensorTrivProj (I := I) (M := M) g r s
           (packageAsCcG (I := I) (M := M) g r s S_k_ext) α b) =
@@ -289,7 +257,33 @@ private lemma chartPushedRaw_S_k_packed_eqOn
             (fun z : M => TensorRSSpace r s I z) α).continuousLinearMapAt ℝ b
           (chartTensorRSCovariantDerivative (I := I) r s g α T₀.toSection
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b))
-    rw [htriv_eq]
+    apply congrArg (tensorChartComponentProjection (E := E) r s Idx Jdx)
+    apply congrArg
+      ((trivializationAt (TensorRSModel r s ℝ E)
+        (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b)
+    rw [packageAsCcG_toSection]
+    have hStep_BTCi :
+        (S_k_ext : Π b' : M, TensorRSSpace r s I b') b =
+        covApply
+          (TensorRSNabla.tensorRSCovariantDerivative I M r s
+            (LeviCivita (I := I) g))
+          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) T₀.toSection b := hU_eq b hb_U
+    change (S_k_ext : Π b' : M, TensorRSSpace r s I b') b =
+      chartTensorRSCovariantDerivative (I := I) r s g α T₀.toSection
+        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b
+    rw [hStep_BTCi, covApply_apply]
+    have hCovDerivAt :
+        (TensorRSNabla.tensorRSCovariantDerivative I M r s
+          (LeviCivita (I := I) g)).toFun T₀.toSection b
+          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b) =
+        tensorCovDerivAt (I := I) (M := M) g r s T₀ b
+          (tangentSpaceModelContinuousLinearEquiv (I := I) b
+            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b)) := by
+      rw [tensorCovDerivAt_def]
+      simp only [ContinuousLinearEquiv.symm_apply_apply]
+    rw [hCovDerivAt]
+    exact tensorCovDerivAt_eq_chartTensorRSCovariantDerivative
+      (I := I) (M := M) g r s T₀ α k (b := b) hb_good
   · set cov := TensorRSNabla.tensorRSCovariantDerivative I M r s
       (LeviCivita (I := I) g) with hcov_def
     set σ : Π y : M, TensorRSSpace r s I y :=
@@ -320,12 +314,9 @@ private lemma chartPushedRaw_S_k_packed_eqOn
             (E := fun z : M => TensorRSSpace r s I z) y (σ y)) =ᶠ[𝓝 b₀]
           (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
             (E := fun z : M => TensorRSSpace r s I z) y (σ' y)) := by
-      refine hagree.mono (fun y hy => ?_)
-      change TotalSpace.mk' (TensorRSModel r s ℝ E)
-          (E := fun z : M => TensorRSSpace r s I z) y (σ y) =
-        TotalSpace.mk' (TensorRSModel r s ℝ E)
-          (E := fun z : M => TensorRSSpace r s I z) y (σ' y)
-      rw [hy]
+      exact hagree.mono (fun y hy =>
+        congrArg (TotalSpace.mk' (TensorRSModel r s ℝ E)
+          (E := fun z : M => TensorRSSpace r s I z) y) hy)
     have hσ_total_mdiff :
         MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
           (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
@@ -337,9 +328,7 @@ private lemma chartPushedRaw_S_k_packed_eqOn
         (I := I) (M := M) g r s
         (σ := σ) (σ' := σ') (x := b₀) hagree hσ_total_mdiff hσ'_total_mdiff
     have hσ'_eq_packed :
-        σ' = (fun y : M => (packageAsCcG (I := I) (M := M) g r s S_k_ext).toSection y) := by
-      funext y
-      simp [hσ'_def, packageAsCcG_toSection]
+        σ' = (fun y : M => (packageAsCcG (I := I) (M := M) g r s S_k_ext).toSection y) := rfl
     rw [hσ'_eq_packed] at hcov_local
     exact hcov_local
 
@@ -517,65 +506,15 @@ theorem secondCovDeriv_chartα_proj_eq_iteratedFDeriv_T₀_eqOn
     set S_k_packed : SmoothCcTensor g r s :=
       packageAsCcG (I := I) (M := M) g r s S_k_ext with hS_k_packed_def
     have hy_V : y ∈ V := hb_V
-    have hStep2 :
-        tensorChartComponentProjection (E := E) r s Idx Jdx
-            ((trivializationAt (TensorRSModel r s ℝ E)
-                (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
-              ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-                  (LeviCivita (I := I) g)).toFun
-                (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-                  (LeviCivita (I := I) g))
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) T₀.toSection) b
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b))) =
-          covDerivComponentEuclid (I := I) (M := M) g r s α S_k_packed l Idx Jdx y :=
-      LHS_eq_covDerivComponentEuclid_S_k_packed
-        (I := I) (M := M) g r s α T₀ k l Idx Jdx S_k_ext hb_good hcov_agree
-    rw [hStep2]
-    have hStep3 :
-        covDerivComponentEuclid (I := I) (M := M) g r s α S_k_packed l Idx Jdx y =
-          euclidPartial (E := E) l
-              (chartPushedRaw I α
-                (tensorChartComponentRaw (I := I) (M := M) g r s S_k_packed α Idx Jdx)) y +
-            covDerivLowerOrderTerm (I := I) (M := M) g r s S_k_packed α l Idx Jdx y :=
-      covDerivComponentEuclid_eqOn (I := I) (M := M) g r s α S_k_packed l Idx Jdx
-        hy_target
-    rw [hStep3]
-    have hChart_S_k_packed_eq :
-        Set.EqOn
-          (chartPushedRaw I α
-            (tensorChartComponentRaw (I := I) (M := M) g r s S_k_packed α Idx Jdx))
-          (covDerivComponentEuclid (I := I) (M := M) g r s α T₀ k Idx Jdx) V :=
-      hVeqOn Idx Jdx
-    have hPartial_S_k_packed_eq :
-        euclidPartial (E := E) l
-            (chartPushedRaw I α
-              (tensorChartComponentRaw (I := I) (M := M) g r s S_k_packed α Idx Jdx)) y =
-          euclidPartial (E := E) l
-            (covDerivComponentEuclid (I := I) (M := M) g r s α T₀ k Idx Jdx) y :=
-      euclidPartial_eqOn_of_eqOn_openG (E := E) V hV_open _ _
-        hChart_S_k_packed_eq l hy_V
-    rw [hPartial_S_k_packed_eq]
-    have hStep5 :
-        euclidPartial (E := E) l
-            (covDerivComponentEuclid (I := I) (M := M) g r s α T₀ k Idx Jdx) y =
-          euclidPartial (E := E) l
-              (euclidPartial (E := E) k
-                (chartPushedRaw I α
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx))) y
-            + (∑ p : (Fin r → Fin (Module.finrank ℝ E)) ×
-                    (Fin s → Fin (Module.finrank ℝ E)),
-                secondCovDerivLOValueCoeff (I := I) (M := M) g r s α k l
-                    Idx p.1 Jdx p.2 y *
-                  rawComponentEuclid (I := I) (M := M) g r s α T₀ p.1 p.2 y)
-            + (∑ p : (Fin r → Fin (Module.finrank ℝ E)) ×
-                    (Fin s → Fin (Module.finrank ℝ E)),
-                secondCovDerivLOGradCoeff (I := I) (M := M) g r s α k
-                    Idx p.1 Jdx p.2 y *
-                  euclidPartial (E := E) l
-                    (rawComponentEuclid (I := I) (M := M) g r s α T₀ p.1 p.2) y) :=
-      covDerivComponent_second_eq_iteratedFDeriv_add_lowerOrder
-        (I := I) (M := M) g r s α T₀ k l Idx Jdx hy_target
-    rw [hStep5]
+    rw [LHS_eq_covDerivComponentEuclid_S_k_packed
+      (I := I) (M := M) g r s α T₀ k l Idx Jdx S_k_ext hb_good hcov_agree]
+    rw [covDerivComponentEuclid_eqOn (I := I) (M := M) g r s α S_k_packed l Idx Jdx
+      hy_target]
+    dsimp only
+    rw [euclidPartial_eqOn_of_eqOn_openG (E := E) V hV_open _ _
+      (hVeqOn Idx Jdx) l hy_V]
+    rw [covDerivComponent_second_eq_iteratedFDeriv_add_lowerOrder
+      (I := I) (M := M) g r s α T₀ k l Idx Jdx hy_target]
     have hLOterm_expand :
         covDerivLowerOrderTerm (I := I) (M := M) g r s S_k_packed α l Idx Jdx y =
           ∑ p : (Fin r → Fin (Module.finrank ℝ E)) ×
@@ -587,15 +526,8 @@ theorem secondCovDeriv_chartα_proj_eq_iteratedFDeriv_T₀_eqOn
                 + covDerivLowerOrderTerm (I := I) (M := M) g r s T₀ α k p.1 p.2 y) := by
       rw [covDerivLowerOrderTerm_def]
       refine Finset.sum_congr rfl (fun p _ => ?_)
-      have hpush_S :
-          tensorChartComponentRaw (I := I) (M := M) g r s S_k_packed α p.1 p.2
-              ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) =
-            chartPushedRaw I α
-              (tensorChartComponentRaw (I := I) (M := M) g r s S_k_packed α p.1 p.2) y :=
-        (chartPushedRaw_apply_of_mem (I := I) (M := M) α
-          (tensorChartComponentRaw (I := I) (M := M) g r s S_k_packed α p.1 p.2)
-          hy_target).symm
-      rw [hpush_S]
+      rw [← chartPushedRaw_apply_of_mem (I := I) (M := M) α
+        (tensorChartComponentRaw (I := I) (M := M) g r s S_k_packed α p.1 p.2) hy_target]
       have hS_eq_T₀ := hVeqOn p.1 p.2 hy_V
       rw [hS_eq_T₀]
       rw [covDerivComponentEuclid_eqOn (I := I) (M := M) g r s α T₀ k p.1 p.2 hy_target]
@@ -620,7 +552,7 @@ theorem secondCovDeriv_chartα_proj_eq_iteratedFDeriv_T₀_eqOn
                 covDerivLowerOrderTerm (I := I) (M := M) g r s T₀ α k p.1 p.2 y) := by
       rw [← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl (fun p _ => ?_)
-      ring
+      exact mul_add _ _ _
     rw [hExpand]
     have hInnerLO :
         ∑ p : (Fin r → Fin (Module.finrank ℝ E)) ×
@@ -638,15 +570,8 @@ theorem secondCovDeriv_chartα_proj_eq_iteratedFDeriv_T₀_eqOn
       refine Finset.sum_congr rfl (fun p _ => ?_)
       rw [covDerivLowerOrderTerm_def, Finset.mul_sum]
       refine Finset.sum_congr rfl (fun q _ => ?_)
-      have hpush_T :
-          tensorChartComponentRaw (I := I) (M := M) g r s T₀ α q.1 q.2
-              ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) =
-            chartPushedRaw I α
-              (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α q.1 q.2) y :=
-        (chartPushedRaw_apply_of_mem (I := I) (M := M) α
-          (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α q.1 q.2)
-          hy_target).symm
-      rw [hpush_T]
+      rw [← chartPushedRaw_apply_of_mem (I := I) (M := M) α
+        (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α q.1 q.2) hy_target]
     rw [hInnerLO]
     have hraw_eq : ∀ (p : (Fin r → Fin (Module.finrank ℝ E)) ×
                           (Fin s → Fin (Module.finrank ℝ E))),
@@ -734,7 +659,7 @@ theorem secondCovDeriv_chartα_proj_eq_iteratedFDeriv_T₀_eqOn
                 (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J')) y := by
         intro m
         unfold secondCovDerivChartGlobalGradCorrectionCoeff
-        ring
+        exact add_mul _ _ _
       rw [Finset.sum_congr rfl (fun m _ => hunfold m)]
       rw [Finset.sum_add_distrib]
       have hFirstSum :
@@ -750,9 +675,9 @@ theorem secondCovDeriv_chartα_proj_eq_iteratedFDeriv_T₀_eqOn
               (chartPushedRaw I α
                 (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J')) y := by
         rw [Finset.sum_eq_single (l : Fin (Module.finrank ℝ E))]
-        · simp
+        · rw [ite_eq_left rfl]
         · intro m _ hml
-          simp [hml]
+          rw [ite_eq_right hml, zero_mul]
         · intro h
           exact absurd (Finset.mem_univ l) h
       have hSecondSum :
@@ -768,9 +693,9 @@ theorem secondCovDeriv_chartα_proj_eq_iteratedFDeriv_T₀_eqOn
               (chartPushedRaw I α
                 (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J')) y := by
         rw [Finset.sum_eq_single (k : Fin (Module.finrank ℝ E))]
-        · simp
+        · rw [ite_eq_left rfl]
         · intro m _ hmk
-          simp [hmk]
+          rw [ite_eq_right hmk, zero_mul]
         · intro h
           exact absurd (Finset.mem_univ k) h
       rw [hFirstSum, hSecondSum]
@@ -868,7 +793,7 @@ theorem secondCovDeriv_chartα_proj_eq_iteratedFDeriv_T₀_eqOn
               (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α q.1 q.2) y := by
       rw [← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl (fun q _ => ?_)
-      ring
+      exact add_mul _ _ _
     rw [hGC0_split]
     have hInnerLO_reindex :
         ∑ q : (Fin r → Fin (Module.finrank ℝ E)) ×
@@ -891,9 +816,11 @@ theorem secondCovDeriv_chartα_proj_eq_iteratedFDeriv_T₀_eqOn
       refine Finset.sum_congr rfl (fun p _ => ?_)
       rw [Finset.sum_mul]
       refine Finset.sum_congr rfl (fun q _ => ?_)
-      ring
+      exact mul_assoc _ _ _
     rw [hInnerLO_reindex]
-    ring
+    have hReassoc (d v g c w : ℝ) :
+        d + v + g + (c + w) = d + (g + c) + (v + w) := by ring
+    exact hReassoc _ _ _ _ _
 
 end TensorRegularity
 end Laplacian

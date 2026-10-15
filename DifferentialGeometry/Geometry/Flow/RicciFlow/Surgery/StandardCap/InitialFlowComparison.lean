@@ -58,7 +58,7 @@ theorem exists_uniform_initial_standard_cap_comparison
       refine ⟨⟨x, ?_⟩, rfl⟩
       change ‖x‖ < D+1
       change ‖x‖ ≤ R at hx
-      linarith)
+      linarith only [hx, hRD])
   have hKU : K ⊆ U := fun _ hx => hx.trans_lt hRR₁
   obtain ⟨KRic, hKRic, hRic⟩ := exists_movingShiBoundOn_constant_of_curvature_derivative_bounds
     (I := ThreeModel) (M := standardCapWindow D) N C
@@ -85,16 +85,17 @@ theorem exists_uniform_initial_standard_cap_comparison
   have hζhalf : ζ ≤ 1/2 := hζ.trans (min_le_left _ _)
   have hζtarget : ζ ≤ ε/4 := hζ.trans (min_le_right _ _)
   have hpoint : ∀ j ≤ N, ∀ x ∈ U, metricDerivNorm j w.windowMetric gRef gRef x < ζ := by
-    intro j hj x hx
-    have he := w.properties.window_close
-    change metricDerivENormSupOn
-      {x : standardCapWindow D | (riemannianEDistOf metric 0 x.val).toReal < D} m
-      w.windowMetric (metric.restrictOpen (standardCapWindow D))
-        (metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ζ at he
-    simp only [distance_zero] at he
-    dsimp only [gRef]
-    rw [standardCapMetric_eq_metric]
-    exact metricDerivNorm_lt_of_sup_lt _ _ _ _ _ he (hj.trans hNm) (hx.trans_le hR₁D)
+    as_aux_lemma =>
+      intro j hj x hx
+      have he := w.properties.window_close
+      change metricDerivENormSupOn
+        {x : standardCapWindow D | (riemannianEDistOf metric 0 x.val).toReal < D} m
+        w.windowMetric (metric.restrictOpen (standardCapWindow D))
+          (metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ζ at he
+      simp only [distance_zero] at he
+      dsimp only [gRef]
+      rw [standardCapMetric_eq_metric]
+      exact metricDerivNorm_lt_of_sup_lt _ _ _ _ _ he (hj.trans hNm) (hx.trans_le hR₁D)
   have hequiv : MetricUniformEquivalentOn U gRef (L.base.metric 0) 2 := by
     rw [hzero]
     refine ⟨by norm_num, ?_⟩
@@ -105,13 +106,13 @@ theorem exists_uniform_initial_standard_cap_comparison
     constructor
     · simpa only [show (2:ℝ)⁻¹=1/2 by norm_num,show (1:ℝ)-1/2=1/2 by norm_num] using hb.1
     · have hh := hb.2
-      linarith
+      linarith only [hh, hn]
   have hjets : ∀ j, 1 ≤ j → j ≤ N → ∀ x ∈ U,
       metricCovDerivNorm j (L.base.metric 0) gRef x ≤ 1/2 := by
     intro j hj hjN x hx
     rw [hzero]
     have hh := w.window_metricCovDerivNorm_le (hjN.trans hNm) (hx.trans_le hR₁D)
-    have hne : j ≠ 0 := by omega
+    have hne : j ≠ 0 := Nat.ne_of_gt hj
     simp only [ite_eq_right hne, zero_add] at hh
     exact hh.trans hζhalf
   have hRicL := hRic (fun _ s => L.base.metric s) U 0 θ
@@ -126,28 +127,32 @@ theorem exists_uniform_initial_standard_cap_comparison
   have hstdsmall : Lsum*t < ε/4 := by
     have htle := htη.2.trans hηrate
     have hp : t*(4*(Lsum+1)) ≤ ε := (le_div_iff₀ (by positivity)).mp htle
-    nlinarith
+    rcases eq_or_lt_of_le ht.1 with ht0 | htpos
+    · rw [← ht0, mul_zero]
+      exact div_pos hε (by norm_num)
+    · nlinarith only [hp, htpos]
   have hbound : metricDerivNormSupOn K N (L.base.metric t)
       ((S.val.metric t).restrictOpen (standardCapWindow D)) gRef ≤ 3*ε/4 := by
-    apply metricDerivNormSupOn_le_of_forall K N _ _ _ _ (by positivity)
-    intro j hj x hx
-    have h1 := (derivNorm_le_sup hK hj (L.base.metric t) (L.base.metric 0) gRef hx).trans_lt hvar
-    have h2 := (hpoint j hj x (hKU hx)).trans_le hζtarget
-    have h3 := hstdrate j 0 ⟨le_rfl,hη.le⟩ t htη x.val
-    rw [S.val.initial, zero_sub, abs_neg, abs_of_nonneg ht.1] at h3
-    have hLj : Lstd j ≤ Lsum := Finset.single_le_sum
-      (fun a _ => hLstd a) (Finset.mem_range.mpr (by omega))
-    have h3' : metricDerivNorm j gRef
-        ((S.val.metric t).restrictOpen (standardCapWindow D)) gRef x < ε/4 := by
-      dsimp only [gRef]
-      rw [metricDerivNorm_restrictOpen,standardCapMetric_eq_metric]
-      exact (h3.trans (mul_le_mul_of_nonneg_right hLj ht.1)).trans_lt hstdsmall
-    have htri1 := metricDerivNorm_triangle j (L.base.metric t) (L.base.metric 0)
-      ((S.val.metric t).restrictOpen (standardCapWindow D)) gRef x
-    have htri2 := metricDerivNorm_triangle j (L.base.metric 0) gRef
-      ((S.val.metric t).restrictOpen (standardCapWindow D)) gRef x
-    rw [hzero] at htri1 h1 htri2
-    linarith
-  exact hbound.trans_lt (by linarith)
+    as_aux_lemma =>
+      apply metricDerivNormSupOn_le_of_forall K N _ _ _ _ (by positivity)
+      intro j hj x hx
+      have h1 := (derivNorm_le_sup hK hj (L.base.metric t) (L.base.metric 0) gRef hx).trans_lt hvar
+      have h2 := (hpoint j hj x (hKU hx)).trans_le hζtarget
+      have h3 := hstdrate j 0 ⟨le_rfl,hη.le⟩ t htη x.val
+      rw [S.val.initial, zero_sub, abs_neg, abs_of_nonneg ht.1] at h3
+      have hLj : Lstd j ≤ Lsum := Finset.single_le_sum
+        (fun a _ => hLstd a) (Finset.mem_range.mpr (Nat.lt_succ_of_le hj))
+      have h3' : metricDerivNorm j gRef
+          ((S.val.metric t).restrictOpen (standardCapWindow D)) gRef x < ε/4 := by
+        dsimp only [gRef]
+        rw [metricDerivNorm_restrictOpen,standardCapMetric_eq_metric]
+        exact (h3.trans (mul_le_mul_of_nonneg_right hLj ht.1)).trans_lt hstdsmall
+      have htri1 := metricDerivNorm_triangle j (L.base.metric t) (L.base.metric 0)
+        ((S.val.metric t).restrictOpen (standardCapWindow D)) gRef x
+      have htri2 := metricDerivNorm_triangle j (L.base.metric 0) gRef
+        ((S.val.metric t).restrictOpen (standardCapWindow D)) gRef x
+      rw [hzero] at htri1 h1 htri2
+      linarith only [h1, h2, h3', htri1, htri2]
+  exact hbound.trans_lt (by linarith only [hε])
 
 end DifferentialGeometry.PDE.RicciFlow.StandardCap

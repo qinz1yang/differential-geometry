@@ -174,14 +174,14 @@ theorem hkappaC_R4frame_Rc_of_fresh_MTR :
   obtain ⟨β, hβdef⟩ : ∃ β : ℝ, β = 1 / (2 * (Ctime : ℝ) * Qb + 1) := ⟨_, rfl⟩
   have hβ : 0 < β := by rw [hβdef]; positivity
   have hβs : 2 * (Ctime : ℝ) * Qb * β ≤ 1 := by
-    rw [hβdef, mul_one_div, div_le_one (by linarith)]
-    linarith
+    rw [hβdef, mul_one_div, div_le_one (by linarith only [hX])]
+    linarith only []
   obtain ⟨cn, hcn, hnumF⟩ := crossSlab_numerics_P6JW (C2' := C2) (r := 1) hC2 hQ1 one_pos
   have hTf : ∀ᶠ k in atTop, Tf ≤ c k * (Tn k : ℝ) := by
     filter_upwards [eventually_ge_atTop ⌈Tf⌉₊] with k hk
     have h1 := hTc k
     have h2 : (⌈Tf⌉₊ : ℝ) ≤ k := by exact_mod_cast hk
-    linarith [Nat.le_ceil Tf]
+    linarith only [h1, h2, Nat.le_ceil Tf]
   have hmain : ∀ᶠ k in atTop,
       (Kh k).isTracedRegion (t k) (y' k) (2 * D / Real.sqrt (Rc k)) (T / Rc k) (K * Rc k) →
       ∀ x ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (t k)) (t k)) (y' k)
@@ -195,8 +195,10 @@ theorem hkappaC_R4frame_Rc_of_fresh_MTR :
         ENNReal.ofReal (κ * r'' ^ 3) ≤
           Geometry.Collapse.ballVolume ((Kh k).stageMetric ((Kh k).activeStage v) v)
             (tr.point ((Kh k).activeStage v) le_rfl ((Kh k).activeStage_mono hvt)) r'' := by
-    filter_upwards [hsepWK (2 * T + 1) (by linarith) (4 * Qb) (by linarith),
-      haS (2 * T + 1) (by linarith), hTnS (2 * T + 1) (by linarith),
+    filter_upwards [hsepWK (2 * T + 1) (by linarith only [hT]) (4 * Qb)
+        (by linarith only [hQ1]),
+      haS (2 * T + 1) (by linarith only [hT]),
+      hTnS (2 * T + 1) (by linarith only [hT]),
       hL.eventually_ge_atTop (8 * (2 * D + 8 * T / cn) + 1),
       hL.eventually_ge_atTop (16 * (localPropagationRadius C2 / Real.sqrt (2 * Qb))),
       hL.eventually_ge_atTop (4 * T + 4), hL.eventually_ge_atTop 8, hTf]
@@ -205,33 +207,37 @@ theorem hkappaC_R4frame_Rc_of_fresh_MTR :
     have hRk := hRpos k
     have hlo := hRcLo k
     have hhi := hRcHi k
-    have hRck : 0 < Rc k := by linarith
+    have hRck : 0 < Rc k := by linarith only [hRk, hlo]
     have hR1 : (1 : ℝ) ≤ Rc k := by
       have h := hRcr k
       have h0 : (0 : ℝ) ≤ k := Nat.cast_nonneg k
-      linarith
+      linarith only [h, h0]
     have hsR := Real.sqrt_pos.2 hRk
     have hsRc := Real.sqrt_pos.2 hRck
     obtain ⟨ℓ, K', hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hnum⟩ :=
-      hnumF (R := Rc k) (L := L k / 2 / 2) (D := 2 * D) (T := T) hR1 (by linarith) (by linarith)
-    have hh : T + 1 ≤ L k / 2 / 2 := by linarith
+      hnumF (R := Rc k) (L := L k / 2 / 2) (D := 2 * D) (T := T) hR1
+        (by linarith only [hL1]) (by linarith only [hL2])
+    have hh : T + 1 ≤ L k / 2 / 2 := by linarith only [hL3]
     have hTL : T ≤ (L k / 2 / 2) ^ 2 := by
-      have h1 := mul_le_mul hh hh (by linarith) (by linarith)
-      have h2 : T + 1 ≤ (T + 1) * (T + 1) := le_mul_of_one_le_right (by linarith) (by linarith)
+      have h1 := mul_le_mul hh hh (by linarith only [hT, hh]) (by linarith only [hT, hh])
+      have h2 : T + 1 ≤ (T + 1) * (T + 1) :=
+        le_mul_of_one_le_right (by linarith only [hT]) (by linarith only [hT])
       rw [sq]
-      linarith
-    have hL0 : 0 ≤ L k / 2 := by linarith
+      linarith only [h1, h2]
+    have hL0 : 0 ≤ L k / 2 := by linarith only [hL8]
     have h2T1 : (2 * T + 1) / R k = 2 * T / R k + 1 / R k := add_div _ _ _
-    have h2TR : 0 < 2 * T / R k := div_pos (by linarith) hRk
+    have h2TR : 0 < 2 * T / R k := div_pos (by linarith only [hT]) hRk
     have h1R : 0 < 1 / R k := one_div_pos.mpr hRk
-    have haσ : (aSeed k : ℝ) < σ k := by linarith
+    have haσ : (aSeed k : ℝ) < σ k := by linarith only [haSk, h2T1, h2TR, h1R]
     have hRa : 1 ≤ Rc k * aSeed k := one_le_mul_of_one_le_of_one_le hR1 (hone k)
     have ht1 := (hslab k).1
     have ht2 := (hslab k).2
     have hclk := hclose k
     obtain ⟨hTRc, h3, hdiv, hhalf, hwin⟩ := rc_factor_two_MTR hRk hlo hhi hL8 hT
-    have hTlo : (σ k : ℝ) - (2 * T + 1) / R k ≤ (t k : ℝ) - T / Rc k := by linarith
-    have ht3 : (σ k : ℝ) - 3 / 4 * ((L k / 2) ^ 2 / Rc k) < t k := by linarith
+    have hTlo : (σ k : ℝ) - (2 * T + 1) / R k ≤ (t k : ℝ) - T / Rc k := by
+      linarith only [h2T1, hTRc, hclk]
+    have ht3 : (σ k : ℝ) - 3 / 4 * ((L k / 2) ^ 2 / Rc k) < t k := by
+      linarith only [h3, hclk]
     have hfin : riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
         ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
           ((Kh k).activeStage_mono (hsT k))) (y k) ≠ ⊤ :=
@@ -250,8 +256,9 @@ theorem hkappaC_R4frame_Rc_of_fresh_MTR :
       (seedTrace k) le_rfl
       (fun τ x => ObservedHistory.hpin_rescaled_of_records_P6HI F records ind c hc k τ x)
       (hsT k) (has k) (y k) (L k / 2) hRck
-      (fun v hav hvs hvw z hz hsc => hgood k v hav hvs (by linarith) z
-        (hz.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal hhalf))) (by linarith))
+      (fun v hav hvs hvw z hz hsc => hgood k v hav hvs (by linarith only [hwin, hvw]) z
+        (hz.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal hhalf)))
+        (by linarith only [hlo, hsc]))
       hQb hβ hβs hT hTL hL0 hRa haσ hℓ hKℓ hℓr hKr hKC
       hℓρ hρL hnum (T₀ := 0) (aSeed k).2.1
       (fun e _ => (records (ind k) e).rescale_P6M (c k) (hc k))
@@ -261,11 +268,12 @@ theorem hkappaC_R4frame_Rc_of_fresh_MTR :
       hrad hacc hord hTlo
       (fun e _ b hlt => by
         have h := hsepk e b hlt
-        have hQR := mul_le_mul_of_nonneg_left hhi.le (by linarith : (0 : ℝ) ≤ Qb)
+        have hQR := mul_le_mul_of_nonneg_left hhi.le
+          (by linarith only [hQ1] : (0 : ℝ) ≤ Qb)
         have hm : max (3 / (1 : ℝ) ^ 2) (2 * (Qb * Rc k)) ≤
             max (3 / ((1 : ℝ) / 100) ^ 2) (4 * Qb * R k) :=
-          max_le_max (by norm_num) (by linarith)
-        linarith)
+          max_le_max (by norm_num) (by linarith only [hQR])
+        linarith only [hm, h])
       hfin (i k) (hi k) (pm k) ht1 ht2 ht3
       (fun tt htt _ _ y'' hy'' => by
         obtain rfl : tt = t k := Subtype.ext htt
@@ -279,7 +287,7 @@ theorem hkappaC_R4frame_Rc_of_fresh_MTR :
       (Kh k).activeStage_eq_of_mem_slab_P6F3 (i k) (t k) ht1.le ht2
     have hx2 : x ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (t k)) (t k)) (y' k)
         (2 * D / Real.sqrt (Rc k)) :=
-      riemannianBallOf_mono _ _ (div_le_div_of_nonneg_right (by linarith) hsRc.le) hx
+      riemannianBallOf_mono _ _ (div_le_div_of_nonneg_right (by linarith only [hD]) hsRc.le) hx
     have hP : ∀ z : ((Kh k).stage (i k).castSucc).Carrier, HEq x z →
         z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric (t k)) (pm k)
           (2 * D / Real.sqrt (Rc k)) := by
@@ -288,20 +296,20 @@ theorem hkappaC_R4frame_Rc_of_fresh_MTR :
       rwa [ObservedHistory.stageMetric_castSucc_apply] at h1
     have haSv : aSeed k ≤ v := by
       change (aSeed k : ℝ) ≤ v
-      linarith
+      linarith only [haSk, hTlo, hvT]
     have hd := hst (t k) rfl (hts k) v haSv hvt hvT x hP tr v le_rfl hvt
     have hvTn : v ≤ Tn k := (hvt.trans (hts k)).trans (hsT k)
-    have hτw : (Tn k : ℝ) - 1 ^ 2 / 2 ≤ v := by linarith
+    have hτw : (Tn k : ℝ) - 1 ^ 2 / 2 ≤ v := by linarith only [hTnSk, hTlo, hvT]
     have hTn' : Tf / c k ≤ (Tn k : ℝ) := by
       rw [div_le_iff₀ (hc k)]
-      linarith [mul_comm (c k) (Tn k : ℝ)]
+      linarith only [hTfk]
     have hvolA : ENNReal.ofReal ((Aseed + 7)⁻¹ * 1 ^ 3) ≤
         ballVolume ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k)) (pT k) 1 := by
       refine le_trans (ENNReal.ofReal_le_ofReal ?_) (hvol k)
-      have : (Aseed + 7)⁻¹ ≤ Aseed⁻¹ := inv_anti₀ hAs (by linarith)
+      have : (Aseed + 7)⁻¹ ≤ Aseed⁻¹ := inv_anti₀ hAs (by linarith only [])
       simpa using this
     have hL1' : L k / 2 / Real.sqrt (Rc k) ≤ (L k + 1) / Real.sqrt (R k) :=
-      hhalf.trans (div_le_div_of_nonneg_right (by linarith) hsR.le)
+      hhalf.trans (div_le_div_of_nonneg_right (by linarith only []) hsR.le)
     have hmem : riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage v) v)
         ((seedTrace k).point ((Kh k).activeStage v) ((Kh k).activeStage_mono haSv)
           ((Kh k).activeStage_mono hvTn))
@@ -309,11 +317,11 @@ theorem hkappaC_R4frame_Rc_of_fresh_MTR :
         ENNReal.ofReal ((Aseed + 7) * 1) := by
       refine lt_of_le_of_lt
         (hd.trans ((add_le_add le_rfl (ENNReal.ofReal_le_ofReal hL1')).trans (hgateP k))) ?_
-      exact (ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr (by linarith)
-    exact hsupK k (Tn k) (pT k) 1 hTn' (by linarith [hTn2 k]) (hsm k) hvolA (hnrS k)
+      exact (ENNReal.ofReal_lt_ofReal_iff (by linarith only [hAs])).mpr (by linarith only [])
+    exact hsupK k (Tn k) (pT k) 1 hTn' (by linarith only [hTn2 k]) (hsm k) hvolA (hnrS k)
       (aSeed k) (haT k) (hclock k) (seedTrace k) v haSv hvTn hτw
       (tr.point ((Kh k).activeStage v) le_rfl ((Kh k).activeStage_mono hvt)) hmem b hb0.le
-      (by linarith) hctrl
+      (by linarith only [hbρ]) hctrl
   exact (hTRev.and (hφ.tendsto_atTop hmain)).mono fun n hn => hn.2 hn.1
 
 /-- consumer。 -/

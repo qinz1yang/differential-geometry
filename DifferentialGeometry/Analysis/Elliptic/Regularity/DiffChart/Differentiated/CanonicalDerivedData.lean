@@ -108,7 +108,7 @@ private lemma weakPartial_ae_zero_on_open_of_ae_zero_on_open
       refine (ae_restrict_iff' hΩ_meas).mpr ?_
       filter_upwards [hf_ae_zero_vol] with y hy _hyΩ
       by_cases hy_U : y ∈ U
-      · rw [hy hy_U]; ring
+      · rw [hy hy_U, zero_mul]
       · have h_compl_open : IsOpen ((tsupport ψ)ᶜ) :=
           (isClosed_tsupport _).isOpen_compl
         have h_y_not_support : y ∉ tsupport ψ := fun h => hy_U (hψ_support h)
@@ -125,7 +125,7 @@ private lemma weakPartial_ae_zero_on_open_of_ae_zero_on_open
       rw [MeasureTheory.integral_congr_ae h_f_support_ae]; simp
     rw [h_zero_lhs] at h_weak
     have h_rhs_zero :
-        ∫ y in Ω, w y * ψ y ∂(volume : Measure EuclN) = 0 := by linarith
+        ∫ y in Ω, w y * ψ y ∂(volume : Measure EuclN) = 0 := neg_eq_zero.mp h_weak.symm
     have h_vanish_off_Ω : ∀ x ∉ Ω, ψ x • w x = 0 := fun x hx => by
       have hx_support : x ∉ tsupport ψ := fun h => hx (hψ_support_Ω h)
       have hψ_x : ψ x = 0 := image_eq_zero_of_notMem_tsupport hx_support
@@ -699,7 +699,7 @@ private lemma fChartEffectiveNumerator_ae_zero_off_K_α
                 g 1 hu_h)).weakPartial i y) = 0 := by
     refine Finset.sum_eq_zero ?_; intro i _
     refine Finset.sum_eq_zero ?_; intro j _
-    rw [hy_wp i]; ring
+    rw [hy_wp i, mul_zero]
   have h_sum_cspu_zero :
       (∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
@@ -708,8 +708,9 @@ private lemma fChartEffectiveNumerator_ae_zero_off_K_α
               (I := I) (M := M) g α u_h i j y) = 0 := by
     refine Finset.sum_eq_zero ?_; intro i _
     refine Finset.sum_eq_zero ?_; intro j _
-    rw [hy_cspu i j]; ring
-  rw [hy_fcd, hy_uc, hy_fc, h_sum_wp_zero, h_sum_cspu_zero]; ring
+    rw [hy_cspu i j, mul_zero]
+  rw [hy_fcd, hy_uc, hy_fc, h_sum_wp_zero, h_sum_cspu_zero]
+  simp only [mul_zero, zero_sub, sub_zero, zero_add, add_zero]
 
 private lemma integral_fChartEffectiveNumerator_eq_integral_density_fChartEffective
     (g : SmoothRiemannianMetric I M) (α : M)

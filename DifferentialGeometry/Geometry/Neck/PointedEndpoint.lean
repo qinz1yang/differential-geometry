@@ -19,6 +19,23 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 variable {X : PointedRiemannianSeq.{u, 0, 0} I3} {L : PointedRiemannianManifold.{u, 0, 0} I3}
   {f : ℕ → ℕ} {F : PointedRiemannianConvergenceMaps X L f}
 
+private theorem endpoint_midpoint_bounds {r rho : ℝ} (hr : 0 < r) (hrho : r < rho) :
+    let R := (r + rho) / 2
+    let factor := (r + R) / (2 * r)
+    1 < factor ∧ factor * r < R ∧ 0 ≤ R ∧ R < rho := by
+  dsimp only
+  have hR : r < (r + rho) / 2 := by linarith only [hrho]
+  have hfactor : 1 < (r + (r + rho) / 2) / (2 * r) := by
+    apply (lt_div_iff₀ (mul_pos (by norm_num) hr)).mpr
+    linarith only [hR]
+  have heq : (r + (r + rho) / 2) / (2 * r) * r = (r + (r + rho) / 2) / 2 := by
+    field_simp [ne_of_gt hr]
+  refine ⟨hfactor, ?_, ?_, ?_⟩
+  · rw [heq]
+    linarith only [hR]
+  · linarith only [hr, hrho]
+  · linarith only [hrho]
+
 theorem nonempty_spatial_neck_at_limit_of_endpoint_blowup
     (C : MetricConvergenceData F)
     (hcanonical : ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
@@ -41,26 +58,22 @@ theorem nonempty_spatial_neck_at_limit_of_endpoint_blowup
   let beta := alpha / 26000
   let eps := min (neckModelTolerance beta) (beta / 64)
   have hbeta : 0 < beta := div_pos halpha (by norm_num)
-  have hbetaSmall : 2 * beta < 1 / 11 := by dsimp only [beta]; linarith
+  have hbetaSmall : 2 * beta < 1 / 11 := by dsimp only [beta]; linarith only [halphaSmall]
   have heps : 0 < eps := lt_min (neckModelTolerance_pos hbeta) (by dsimp only [beta]; positivity)
   have hsmall : 64 * eps ≤ beta := by
     have hh : eps ≤ beta / 64 := min_le_right _ _
-    linarith
+    linarith only [hh]
   have hstay : ∀ᶠ n in atTop, x n ∈ F.target n := by
     let r₀ := (t + rho) / 2
     let R₀ := (r₀ + rho) / 2
     let factor₀ := (r₀ + R₀) / (2 * r₀)
-    have hr₀ : 0 < r₀ := by dsimp only [r₀]; linarith
-    have hR₀ : r₀ < R₀ := by dsimp only [R₀, r₀]; linarith
-    have hR₀rho : R₀ < rho := by dsimp only [R₀, r₀]; linarith
-    have hf₀ : 1 < factor₀ := by
-      dsimp only [factor₀]
-      apply (lt_div_iff₀ (by positivity)).mpr
-      linarith
-    have hbuf₀ : factor₀ * r₀ < R₀ := by
-      have heq : factor₀ * r₀ = (r₀ + R₀) / 2 := by dsimp only [factor₀]; field_simp
-      rw [heq]
-      linarith
+    have hr₀ : 0 < r₀ := by dsimp only [r₀]; linarith only [ht, htrho]
+    have hbounds₀ := endpoint_midpoint_bounds hr₀
+      (show r₀ < rho by dsimp only [r₀]; linarith only [htrho])
+    have hR₀ : r₀ < R₀ := by dsimp only [R₀, r₀]; linarith only [htrho]
+    have hR₀rho : R₀ < rho := hbounds₀.2.2.2
+    have hf₀ : 1 < factor₀ := hbounds₀.1
+    have hbuf₀ : factor₀ * r₀ < R₀ := hbounds₀.2.1
     have hc₀ := hcompact R₀ (hr₀.trans hR₀).le hR₀rho
     have hmetric : metricSourceConvergesOn F (CanonicalMetricCompactness.canonicalSourceData F)
         (riemannianClosedBallOf L.metric L.basepoint R₀) 0 := by
@@ -72,27 +85,24 @@ theorem nonempty_spatial_neck_at_limit_of_endpoint_blowup
     have hball : x n ∈ riemannianClosedBallOf (X.obj (f n)).metric (F.map n L.basepoint) r₀ := by
       change x n ∈ riemannianClosedBallOf (X.obj (f n)).metric ((F.partialDiffeomorph n) L.basepoint) r₀
       rw [F.basepoint_map]
-      exact hb.trans (ENNReal.ofReal_le_ofReal (by dsimp only [r₀]; linarith))
+      exact hb.trans (ENNReal.ofReal_le_ofReal (by dsimp only [r₀]; linarith only [htrho]))
     exact (hn.2 (x n) hball).1
   have hscalarLimit := pointedScalar_tendsto_of_inverse_tendsto C hcanonical x hstay hconv
   obtain ⟨r, htr, hrho, hwindow⟩ :=
     eventually_spatial_neck_window_subset_inner_ball_of_endpoint_blowup
       (fun n => (X.obj (f n)).M) (fun n => (X.obj (f n)).metric)
       (fun n => (X.obj (f n)).basepoint) x y
-      (show beta ≤ 1 by dsimp only [beta]; linarith) hsmall
-      (show 0 < metricScalarAt L.metric z by linarith) ht htrho hnecks hscalarLimit
+      (show beta ≤ 1 by dsimp only [beta]; linarith only [halphaSmall]) hsmall
+      (show 0 < metricScalarAt L.metric z by linarith only [hscalar]) ht htrho hnecks hscalarLimit
       hy ell hell hdist hbase
   have hr : 0 < r := ht.trans_lt htr
   let R := (r + rho) / 2
   let factor := (r + R) / (2 * r)
-  have hfactor : 1 < factor := by dsimp only [factor, R]; apply (lt_div_iff₀ (by positivity)).mpr; linarith
-  have hbuffer : factor * r < R := by
-    have heq : factor * r = (r + R) / 2 := by dsimp only [factor]; field_simp
-    rw [heq]
-    dsimp only [R]
-    linarith
-  have hR : 0 ≤ R := by dsimp only [R]; linarith
-  have hRrho : R < rho := by dsimp only [R]; linarith
+  have hbounds := endpoint_midpoint_bounds hr hrho
+  have hfactor : 1 < factor := hbounds.1
+  have hbuffer : factor * r < R := hbounds.2.1
+  have hR : 0 ≤ R := hbounds.2.2.1
+  have hRrho : R < rho := hbounds.2.2.2
   have htransfer := eventually_spatialNeck_inverse_transport_of_window_subset_ball C hcanonical
     hbeta hbetaSmall hr.le hfactor hbuffer (hcompact R hR hRrho)
   have hscalarAt : ∀ᶠ n in atTop,
@@ -104,7 +114,7 @@ theorem nonempty_spatial_neck_at_limit_of_endpoint_blowup
     filter_upwards [htransfer, hwindow, hnecks, hscalarAt] with n hn hw hnk hRz
     obtain ⟨nk⟩ := hnk
     let nk' := nk.mono (min_le_left (neckModelTolerance beta) (beta / 64))
-      ((neckModelTolerance_le beta).trans_lt (by dsimp only [beta]; linarith))
+      ((neckModelTolerance_le beta).trans_lt (by dsimp only [beta]; linarith only [halphaSmall]))
     obtain ⟨_, out, _⟩ := hn (x n) hRz nk' (by
       intro w hw'
       have hm := hw nk ⟨w, hw', rfl⟩
@@ -113,6 +123,6 @@ theorem nonempty_spatial_neck_at_limit_of_endpoint_blowup
     exact ⟨out⟩
   apply exists_spatial_neck_at_limit_of_tendsto_centers L.metric hconv halphaSmall ?_ hfixed
   dsimp only [beta]
-  linarith
+  linarith only [halpha, halphaSmall]
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

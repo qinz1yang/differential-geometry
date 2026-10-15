@@ -397,7 +397,7 @@ private theorem exists_lCost_time_upper_support_exponential_of_ancient_of_innerP
   rw [hgammaL, hgammaS]
   dsimp only [lRegularizedLagrangian, lRegularizedSpeedSq] at hlag ⊢
   rw [zero_sub] at hlag ⊢
-  nlinarith [mul_nonneg (pow_nonneg hb.le 3) hscalar]
+  nlinarith only [hlag, mul_nonneg (pow_nonneg hb.le 3) hscalar]
 
 end InnerProduct
 

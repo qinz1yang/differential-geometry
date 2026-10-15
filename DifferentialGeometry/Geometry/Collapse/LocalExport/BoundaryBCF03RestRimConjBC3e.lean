@@ -270,8 +270,10 @@ theorem exists_boundaryGeometricExports74V32_A4_rim_BC3e
       BoundaryGeometricExports74V32 C.toChain dec :=
   C.exists_boundaryGeometricExports74V32_A4_rest_BC3d hβ2 hγ hd hK hn hμ hτ hσc hbA hC hε0 hε hγc
     hγc1 hβc1 hεr he hrd hrd4 hrdc hprem hθ hΔ hΛ hT hσs hσs1 hb hs hσL hbη h3b hbH hLΛ hμΔ h3βc
-    hγ0 hG4 (rim_conj_iff_BC3e.1 hrim).1 (rim_conj_iff_BC3e.1 hrim).2.1
-    (rim_conj_iff_BC3e.1 hrim).2.2.1 (rim_conj_iff_BC3e.1 hrim).2.2.2
+    hγ0 hG4 (fun Bs WF Z Kc => (hrim Bs WF Z Kc).1)
+    (fun Bs WF Z Kc => (hrim Bs WF Z Kc).2.1)
+    (fun Bs WF Z Kc => (hrim Bs WF Z Kc).2.2.1)
+    (fun Bs WF Z Kc => (hrim Bs WF Z Kc).2.2.2)
 
 /-- **The V32 exports with A4 produced, from `hG4` and ONE conjunction of the three inclusions
 `hV`, `hF`, `hsat`** (`hX1` by `remainder_subset_source_BC2`; consumer of

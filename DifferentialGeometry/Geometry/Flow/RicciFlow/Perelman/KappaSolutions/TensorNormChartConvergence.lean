@@ -133,9 +133,9 @@ theorem tensor02_covariant_norm_tendsto_zero_of_smooth_chart_convergence
         (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
       have hh := metricInverseInBasis_of_orthonormal (I := I) (g n) basis hON
       intro i j
-      simpa [identityInvMetric, diagonalInvMetric] using hh i j
+      simpa only [identityInvMetric, diagonalInvMetric] using hh i j
     rw [tensor02CovDerivNormWith, tensor02_cov_deriv_eq_cov_deriv_of_field, covDerivOfField_eq_iterCov,
       Tensor0SField.domDomCongr_apply, normSq0S_domDomCongr (g n) x basis hinv]
-  simpa only [heq] using hv
+  exact hv.congr' (Filter.Eventually.of_forall fun n => (heq n _).symm)
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions

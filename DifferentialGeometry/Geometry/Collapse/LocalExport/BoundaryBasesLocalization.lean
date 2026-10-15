@@ -112,7 +112,8 @@ theorem piece_of_orig_BBP {κ : H →L[ℝ] F} {v : H →L[ℝ] ℝ} {R ℓ a : 
     y ∈ ratioPiece_BBP κ v R ℓ := by
   have hv : |v y - R * 1| ≤ R / 400 := by
     rw [← hzv, ← map_sub]
-    exact (v.le_opNorm _).trans (by nlinarith [norm_nonneg (y - z)])
+    exact (v.le_opNorm _).trans
+      ((mul_le_mul_of_nonneg_right hv1 (norm_nonneg _)).trans (by simpa using hyz))
   have hk : |‖κ y‖ - ‖κ z‖| ≤ R⁻¹ * (R / 400) := by
     have h1 : |‖κ y‖ - ‖κ z‖| ≤ ‖κ (y - z)‖ := by
       rw [map_sub]
@@ -124,13 +125,14 @@ theorem piece_of_orig_BBP {κ : H →L[ℝ] F} {v : H →L[ℝ] ℝ} {R ℓ a : 
   obtain ⟨hv1', hv2'⟩ := abs_le.mp hv
   obtain ⟨hk1, hk2⟩ := abs_le.mp hk
   rw [hzk] at hk1 hk2
-  refine ⟨by linarith, ?_⟩
-  have h3 : R * ‖κ y‖ ≤ R * (1 * a + 1 / 400) := mul_le_mul_of_nonneg_left (by linarith) hR.le
+  refine ⟨by linarith only [hv1', hR], ?_⟩
+  have h3 : R * ‖κ y‖ ≤ R * (1 * a + 1 / 400) :=
+    mul_le_mul_of_nonneg_left (by linarith only [hk2]) hR.le
   have h4 : ℓ * (R * 399 / 400) ≤ ℓ * v y :=
-    mul_le_mul_of_nonneg_left (by linarith) (by linarith)
+    mul_le_mul_of_nonneg_left (by linarith only [hv1']) (by linarith only [hℓ])
   have h6 : R * a ≤ R * (7 / 2 * ℓ) := mul_le_mul_of_nonneg_left ha hR.le
   have h7 : R * 1 ≤ R * ℓ := mul_le_mul_of_nonneg_left hℓ hR.le
-  nlinarith
+  nlinarith only [h3, h4, h6, h7, hR]
 
 end Generic
 

@@ -104,12 +104,7 @@ theorem exactSplitting_regularity
   let _ : IsManifold I ((r : ℕ∞ω) + 2) M := IsManifold.of_le (n := ∞) (by
     simpa only [← WithTop.coe_ofNat, ← WithTop.coe_add, WithTop.coe_le_coe] using
       (show r + 2 ≤ (⊤ : ℕ∞) from le_top))
-  have hfun : (splittingProductDiffeomorph g hr hnorm e : F × {x : M // (e x).fst = 0} → M) =
-      splittingProductMap e := by
-    funext p
-    change (splittingProductDiffeomorph g hr hnorm e).toEquiv p = _
-    rw [splittingProductDiffeomorph_toEquiv]
-    rfl
+  have hregularZero := splitting_regularZero_input g hr hnorm e
   refine ⟨contMDiff_splitting_fst g hr hnorm e, splittingFactor_isManifold g hr hnorm e,
     contMDiff_splittingFactor_val g hr hnorm e, fun z => ?_, fun z => ?_,
     inducedMetric_inner g hr hnorm e, isRiemannianManifold_inducedMetric g hr hnorm e,
@@ -119,10 +114,11 @@ theorem exactSplitting_regularity
     splittingProductDiffeomorph_metric g hr hnorm e, inducedMetric_sectionalCurvature_eq g hr hnorm e,
     inducedMetric_sectionalCurvature_nonneg g hr hnorm e⟩
   · exact Manifold.RegularZero.injective_mfderiv_manifold_val (by simp) (fun x => (e x).fst)
-      (splitting_regularZero_input g hr hnorm e).1 (splitting_regularZero_input g hr hnorm e).2 z
+      hregularZero.1 hregularZero.2 z
   · exact Manifold.RegularZero.range_mfderiv_manifold_val (by simp) (fun x => (e x).fst)
-      (splitting_regularZero_input g hr hnorm e).1 (splitting_regularZero_input g hr hnorm e).2 z
-  · rw [hfun]
+      hregularZero.1 hregularZero.2 z
+  · change (splittingProductDiffeomorph g hr hnorm e).toEquiv p = _
+    rw [splittingProductDiffeomorph_toEquiv]
     rfl
 
 end DifferentialGeometry.Geometry.ExactSplitting

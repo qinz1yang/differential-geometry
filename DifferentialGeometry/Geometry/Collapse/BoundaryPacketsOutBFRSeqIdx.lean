@@ -116,41 +116,49 @@ theorem lc88_boundary_packets_BFR_out_BQ_IDX4
   obtain ⟨δ3, hδ3, a₂, ha₂, hT3⟩ := lc88_boundary_packets_BFR_BCG5_IDX2 K hK A hA
   obtain ⟨δP, hδP, hpair⟩ := bsa06_pair_BDRY2.{0}
   refine ⟨min δ3 δP, lt_min hδ3 hδP, a₂, ha₂, fun γ hγ hγ1 => ?_⟩
-  obtain ⟨β₀, hβ₀, hβ₀a, hT3⟩ := hT3 γ hγ hγ1
+  specialize hT3 γ hγ hγ1
+  obtain ⟨β₀, hβ₀, hβ₀a, hT3⟩ := hT3
   refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
-  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hT3⟩ := hT3 βc γc hβc hβγ hγc hγc1
+  specialize hT3 βc γc hβc hβγ hγc hγc1
+  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hT3⟩ := hT3
   refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
-  obtain ⟨τ₀, hτ₀, bc₀, hbc₀, hT3⟩ := hT3 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
+  specialize hT3 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
+  obtain ⟨τ₀, hτ₀, bc₀, hbc₀, hT3⟩ := hT3
   refine ⟨τ₀, hτ₀, bc₀, hbc₀, fun σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 s b' s' i1 i2 i3
     i4 i5 i6 i7 i8 => ?_⟩
-  obtain ⟨a₀, b₁, ha₀, hb₁, hT3⟩ := hT3 σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 s b' s' i1
-    i2 i3 i4 i5 i6 i7 i8
+  specialize hT3 σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 s b' s' i1 i2 i3 i4 i5 i6 i7 i8
+  obtain ⟨a₀, b₁, ha₀, hb₁, hT3⟩ := hT3
   refine ⟨a₀, b₁, ha₀, hb₁, fun σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6 => ?_⟩
-  obtain ⟨w₀, hw₀, hT3⟩ := hT3 σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6
+  specialize hT3 σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6
+  obtain ⟨w₀, hw₀, hT3⟩ := hT3
   refine ⟨w₀, hw₀, fun w hw hww hwc => ?_⟩
-  obtain ⟨bd₀, hbd₀, hT3⟩ := hT3 w hw hww hwc
+  specialize hT3 w hw hww hwc
+  obtain ⟨bd₀, hbd₀, hT3⟩ := hT3
   refine ⟨bd₀, hbd₀, fun b hb l1 l2 l3 l4 l5 σs vs m1 m2 m3 => ?_⟩
-  obtain ⟨b₀, hb₀, hT3⟩ := hT3 b hb l1 l2 l3 l4 l5 σs vs m1 m2 m3
+  specialize hT3 b hb l1 l2 l3 l4 l5 σs vs m1 m2 m3
+  obtain ⟨b₀, hb₀, hT3⟩ := hT3
   refine ⟨b₀, hb₀, fun β hβ2 hβ1 hβ1b hβ11 hβ3 ζ cap hζ1 hζ2 hcap => ?_⟩
-  obtain ⟨εr, δ', Λ', hεr, hεr1, hεrcap, hδ', hΛ', hT3⟩ :=
-    hT3 β hβ2 hβ1 hβ1b hβ11 hβ3 ζ cap hζ1 hζ2 hcap
+  specialize hT3 β hβ2 hβ1 hβ1b hβ11 hβ3 ζ cap hζ1 hζ2 hcap
+  obtain ⟨εr, δ', Λ', hεr, hεr1, hεrcap, hδ', hΛ', hT3⟩ := hT3
   refine ⟨εr, δ', Λ', hεr, hεr1, hεrcap, hδ', hΛ', fun T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S W _ g B
     hcoll hder => ?_⟩
-  obtain ⟨V, hTV, δ, hδ, hδδ', hev⟩ :=
-    hT3 T hT hTΛ e he he1 δ₀ hδ₀ (hδ₀S.trans (min_le_left _ _)) W g B hcoll hder
+  specialize hT3 T hT hTΛ e he he1 δ₀ hδ₀ (hδ₀S.trans (min_le_left _ _)) W g B hcoll hder
+  obtain ⟨V, hTV, δ, hδ, hδδ', hev⟩ := hT3
   refine ⟨V, hTV, δ, hδ, hδδ', fun Lmax hLmax βd εN hβd hεN => ?_⟩
   obtain ⟨hw', hw'c⟩ := lpa01_volume_bounds_BDRY5 hΛ hw hwc
-  have hK2 : 2 ≤ K := le_trans (by norm_num) hK
+  have hK2 : 2 ≤ K := le_trans (by decide : 2 ≤ 10) hK
   have hnR : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
   refine ((hev Lmax hLmax βd εN hβd hεN).and ((hnR.eventually_ge_atTop 3).and
     (hnR.eventually_ge_atTop (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))⁻¹))).mono fun n hn => ?_
-  have hcast : ((n + 1 : ℕ) : ℝ) = (n : ℝ) + 1 := by push_cast; ring
-  have hn3 : (3 : ℝ) ≤ ((n + 1 : ℕ) : ℝ) := by rw [hcast]; linarith only [hn.2.1]
-  have hn0 : (0 : ℝ) < ((n + 1 : ℕ) : ℝ) := by linarith only [hn3]
+  have hcast : ((n + 1 : ℕ) : ℝ) = (n : ℝ) + 1 := by rw [Nat.cast_add, Nat.cast_one]
+  have hn3 : (3 : ℝ) ≤ ((n + 1 : ℕ) : ℝ) := by
+    rw [hcast]
+    exact hn.2.1.trans (le_add_of_nonneg_right zero_le_one)
+  have hn0 : (0 : ℝ) < ((n + 1 : ℕ) : ℝ) := Nat.cast_pos.mpr (Nat.zero_lt_succ n)
   have hinv : ((n + 1 : ℕ) : ℝ)⁻¹ ≤ w / (2 * (1 + 2 * Λ⁻¹) ^ 3) := by
     refine (inv_le_comm₀ hn0 hw').mpr ?_
     rw [hcast]
-    linarith only [hn.2.2]
+    exact hn.2.2.trans (le_add_of_nonneg_right zero_le_one)
   -- BCP04.a at the member's counterexample index `n + 1` (BSA06 pair kernel, one member)
   exact BoundaryPacketsOutBFR_BQ.mono_index_IDX4 (idx := (n : ℝ))
     (fun ρ hρ hρw p hp => (hpair (W n) (g n) K _ hK2

@@ -391,26 +391,43 @@ theorem hgapP_of_producers_P6WR {P : OrientedThreeStage.{u}} {g : P.Metric}
                     (1 / Real.sqrt (C * ((Kh n).event j').incoming.flow.scalar v w)) →
                 ((Kh n).event j').incoming.flow.scalar s z ≤
                   C * ((Kh n).event j').incoming.flow.scalar v w) := by
-  subst hC₀
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  obtain ⟨hQc, hcS, hcw, hd, hdQ, hκ, hU⟩ := hOpen A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed
+  let hO := hOpen A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed
     haT hclock h1 hsm hlate seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin'
     hRt hradii hRρ hroom hball hdistσ hev hlt
-  obtain ⟨a₀, ha₀, hHI⟩ := exists_initialHI_P6WR F
-  obtain ⟨p, recordsK, hcan, hacc, hrad, hord, hsc, hδ⟩ :=
+  let hQc := hO.1
+  let hcS := hO.2.1
+  let hcw := hO.2.2.1
+  let hd := hO.2.2.2.1
+  let hdQ := hO.2.2.2.2.1
+  let hκ := hO.2.2.2.2.2.1
+  let hU := hO.2.2.2.2.2.2
+  let a₀ := Classical.choose (exists_initialHI_P6WR F)
+  let ha₀ := (Classical.choose_spec (exists_initialHI_P6WR F)).1
+  let hHI := (Classical.choose_spec (exists_initialHI_P6WR F)).2
+  let hK :=
     Classical.choose_spec (exists_lateThr_free_P6WR Sc (fun n => one_le_of_sq_le_P6WR n (hSc n))
       hP5L hδq hanti) T₀ hT₀ ind
-  refine ⟨p, fun _ => q, recordsK, fun _ => a₀, ⟨fun n i => records (ind n) i⟩, fun _ => ha₀,
+  let p := Classical.choose hK
+  let recordsK := Classical.choose (Classical.choose_spec hK)
+  let hKspec := Classical.choose_spec (Classical.choose_spec hK)
+  let hcan := hKspec.1
+  let hacc := hKspec.2.1
+  let hrad := hKspec.2.2.1
+  let hord := hKspec.2.2.2.1
+  let hsc := hKspec.2.2.2.2.1
+  let hδ := hKspec.2.2.2.2.2
+  exact ⟨p, fun _ => q, recordsK, fun _ => a₀, ⟨fun n i => records (ind n) i⟩, fun _ => ha₀,
     fun n x => hHI (ind n) x, hcan, hδ, hacc, hrad, hord,
-    fun n i hi b => (hcS n).trans (hsc n i hi b), ?_, fun n => ?_,
-    hcw p recordsK hcan hacc hrad hord hsc hδ, hd, hdQ, hκ, hU⟩
-  · filter_upwards [eventually_birth_P6WR ha₀] with n hn i hi b
-    exact hn.trans (mul_le_mul_of_nonneg_left ((hSc n).trans (hsc n i hi b)) ha₀.le)
-  · exact RetainedCoreHistory.eventSlabsDerivative_mono_P6D
+    fun n i hi b => (hcS n).trans (hsc n i hi b),
+    (eventually_birth_P6WR ha₀).mono (fun n hn i hi b =>
+      hn.trans (mul_le_mul_of_nonneg_left ((hSc n).trans (hsc n i hi b)) ha₀.le)),
+    fun n => hC₀.symm ▸ RetainedCoreHistory.eventSlabsDerivative_mono_P6D
       (GC.LongTime.Ch11.eventSlabsDerivative_qcanSup_P6WR S εcut Dcut mcut W hshift hoffset F
-        hTower (ind n)) (hQc n)
+        hTower (ind n)) (hQc n),
+    hcw p recordsK hcan hacc hrad hord hsc hδ, hd, hdQ, hκ, hU⟩
 
 /-- **consumer**：`canonicalLateCore_of_normalizedS_hclos_prefix_P6X3` 的 `hgapP` 位由
 `hgapP_of_producers_P6WR` 供给；余下 binder = `hOpen` + `hrestP`。 -/

@@ -905,23 +905,27 @@ theorem hrestP_of_jointPrefix_bad_coarse_noHtransE_seedVol_P6F4 :
           (∀ k, ¬ ∃ W : SpatialCanonicalWitness
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False := by
-  obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hpos, hB⟩ :=
+  obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hprefix⟩ :=
     hrestP_of_jointPrefix_bad_coarse_seedVol_P6F4.{u}
-  refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hpos, ?_⟩
-  intro ε hε hsmall hεW hεA hεX hεN hεcone
-  have hB₁ := hB ε hε hsmall hεW hεA hεX hεN hεcone
-  refine ⟨hB₁.1, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩
-  intro P g F q C1f C2f m kk Ctime₀ T₀ Qt ηf Cf cb hcb hL1 hL2 hanti hT₀m hQm hgapJ8 hgapJF hgapJF8
-    hcapWL hcenE hfootE hP5L hδq hC1f hC2f hm hm' hC1d hC2d hcan₁ hCt₁
-  have hcb1 : 1 ≤ cb := (GC.LongTime.Ch11.one_le_p6CoarseC_C11GT6.{u} ηf).trans hcb
-  have hE := htransE_of_P5L_P6HD (F := F) (qc := q) (ε := ε) (C1 := C1) (C2 := C2)
-    (Ctime := Ctime) (C1f := C1f) (C2f := C2f) (m := m) (η₁ := ηf) (C1₁ := cb) (C2₁ := cb)
-    (kk := kk) hP5L hδq hε (p6FineEta_pos_C11GT6 hε)
-    (GC.LongTime.Ch11.thirteenK_mul_fineEta_le_C11CL3 ε) (GC.LongTime.Ch11.fineEta_le_bJS_C11CL3 ε)
-    hcb1 hcb1 hC1f hC2f hm hm' hC1d hC2d
-  exact hB₁.2 hC1 hC2 hCt (P := P) (g := g) (F := F) (q := q) (C1f := C1f) (C2f := C2f) (m := m)
-    (kk := kk) Ctime₀ T₀ Qt (cb := cb) hcb hL1 hL2 hanti hT₀m hQm hgapJ8 hgapJF hgapJF8 hcapWL
-    hcenE hfootE hE hcan₁ hCt₁
+  have hB := hprefix.2.2.2.2.2.2
+  exact ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hprefix.1, hprefix.2.1, hprefix.2.2.1,
+    hprefix.2.2.2.1, hprefix.2.2.2.2.1, hprefix.2.2.2.2.2.1,
+    fun ε hε hsmall hεW hεA hεX hεN hεcone =>
+      ⟨(hB ε hε hsmall hεW hεA hεX hεN hεcone).1,
+        fun {C1 C2 Ctime} hC1 hC2 hCt {P} {g} {F} {q} {C1f C2f m} {kk} Ctime₀ T₀ Qt
+          {cb} hcb hL1 hL2 hanti hT₀m hQm hgapJ8 hgapJF hgapJF8 hcapWL hcenE hfootE hP5L
+          hδq hC1f hC2f hm hm' hC1d hC2d hcan₁ hCt₁ => by
+          have hcb1 : 1 ≤ cb :=
+            (GC.LongTime.Ch11.one_le_p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε)).trans hcb
+          have hE := htransE_of_P5L_P6HD (F := F) (qc := q) (ε := ε) (C1 := C1) (C2 := C2)
+            (Ctime := Ctime) (C1f := C1f) (C2f := C2f) (m := m) (η₁ := p6FineEta_C11GT6 ε)
+            (C1₁ := cb) (C2₁ := cb) (kk := kk) hP5L hδq hε (p6FineEta_pos_C11GT6 hε)
+            (GC.LongTime.Ch11.thirteenK_mul_fineEta_le_C11CL3 ε)
+            (GC.LongTime.Ch11.fineEta_le_bJS_C11CL3 ε) hcb1 hcb1 hC1f hC2f hm hm' hC1d hC2d
+          exact (hB ε hε hsmall hεW hεA hεX hεN hεcone).2 hC1 hC2 hCt (P := P) (g := g)
+            (F := F) (q := q) (C1f := C1f) (C2f := C2f) (m := m) (kk := kk) Ctime₀ T₀ Qt
+            (cb := cb) hcb hL1 hL2 hanti hT₀m hQm hgapJ8 hgapJF hgapJF8 hcapWL hcenE hfootE hE
+            hcan₁ hCt₁⟩⟩
 
 /-- **consumer（G1，`_P6F4`）**：G1 ∀Aseed 形 `hfootEA_of_localSupplies_seedVol_P6F4` 的输出填 HTUBERET
 seedVol 孪生的 `hfootE′` 槽（类型对齐）；`hεle := hεcone`、`0 < ε < 1/11` 取外层，其余 binder 由 `fun` 的

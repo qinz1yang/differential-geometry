@@ -193,15 +193,14 @@ theorem exists_uniform_backward_flow_of_terminal_scalar_upper_bound
     hcrossTime hscalar (fun j hf hl => hderiv j hf.le hl) hfinal p records hpc hδ hrad hcap
   have hcs : s - θ / Q ≤ s := sub_le_self _ (div_nonneg hθpos.le hQ.le)
   have hbudget' : 6 * (C : ℝ) * (s - (s - θ / Q)) * Q ≤ 1 := by
-    have heq : 6 * (C : ℝ) * (s - (s - θ / Q)) * Q = 6 * C * θ := by
-      field_simp
-      ring
-    rw [heq]
+    rw [sub_sub_cancel, mul_assoc, div_mul_cancel₀ θ hQ.ne']
     exact hbudget
   obtain ⟨hrange, gflow, hslabs, hlast, hterminal, hsol, hbound⟩ :=
     H.exists_backwardSurvivorIncomingFootprint_curvature_bound first last hle G L hinit K
       hq hqQ hPhi hderiv hfinal hpinch hpinchFinal
-      (fun x hx => (hscalar x hx).trans (by linarith)) hall hroom hcs hbudget'
+      (fun x hx => (hscalar x hx).trans
+        (mul_le_mul_of_nonneg_right (by norm_num : (3 / 2 : ℝ) ≤ 2) hQ.le))
+      hall hroom hcs hbudget'
   exact ⟨hrange, gflow, hcs, hslabs, hlast, hterminal, hsol, hbound⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory

@@ -527,9 +527,7 @@ theorem conjPair_tubeTwo_reflect {x : ModelCoordinates} (hd : planeOf x ∈ disc
         field_simp
         linear_combination hb
       rw [this, Circle.exp_add, Circle.exp_int_mul_two_pi, mul_one]
-    have := congrArg (fun w : Circle => (w : ℂ) * K.σ.rotTwo z) key
-    simp only [Circle.coe_mul] at this
-    linear_combination this
+    rw [mul_right_comm, ← Circle.coe_mul, key, mul_comm]
   · change (eC (K.σ.p₂ * (-K.sTwo x + K.k₂)))⁻¹ = eC (K.σ.p₂ * K.sTwo x)
     rw [← eC_neg]
     have : -(K.σ.p₂ * (-K.sTwo x + K.k₂)) = K.σ.p₂ * K.sTwo x + ((-K.q₂ : ℤ) : ℝ) := by

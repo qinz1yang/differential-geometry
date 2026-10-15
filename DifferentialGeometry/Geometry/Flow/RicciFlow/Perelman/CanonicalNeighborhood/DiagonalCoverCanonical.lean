@@ -74,14 +74,16 @@ theorem exists_canonicalWitness_with_neck_tube_of_diagonal_cylinder_cover
     simp only [add_zero, zero_add]
   have hdata : v ∈ capK.tube ∧ neck.map '' (univ ×ˢ ({0} : Set ℝ)) ⊆ capK.tube ∧
       ∀ y ∈ capK.tube, H < metricDistance (P.S.base.metric 0) (d (cylinderDiagonalQuotientMap p)) y := by
-    rw [cap_tube_eq_of_heq hKU hcapK]
-    exact ⟨hv, hcentral, fun y hy => (le_max_right _ _).trans_lt (hfar y hy)⟩
+    have htubes : capK.tube = cap.tube := cap_tube_eq_of_heq hKU hcapK
+    exact ⟨htubes.symm ▸ hv, htubes.symm ▸ hcentral,
+      fun y hy => (le_max_right _ _).trans_lt (hfar y (htubes ▸ hy))⟩
   have hmaps : ∀ z : Cylinder, capK.tubeMap z = neck.map z := by
     intro z
-    rw [cap_tube_map_eq_of_heq hKU hcapK]
     have hneck := (hchain j).2.1 z
     change neck.map z = _ at hneck
-    rw [hmap, hneck, add_comm L z.2]
+    calc
+      capK.tubeMap z = cap.tubeMap z := by rw [cap_tube_map_eq_of_heq hKU hcapK]
+      _ = neck.map z := by rw [hmap, hneck, add_comm L z.2]
   have hresult : ∃ A C : ℝ, ∃ K : CanonicalWitness P.S eps A C (d (cylinderDiagonalQuotientMap p)) 0,
       ∃ cap : LocalCap P.S eps (d (cylinderDiagonalQuotientMap p)) 0 K.domain.carrier,
         (∃ depth, K.alternative = CanonicalAlternative.cap cap depth) ∧
@@ -90,7 +92,7 @@ theorem exists_canonicalWitness_with_neck_tube_of_diagonal_cylinder_cover
           neck.map '' (univ ×ˢ ({0} : Set ℝ)) ⊆ cap.tube ∧
           ∀ y ∈ cap.tube, H < metricDistance (P.S.base.metric 0) (d (cylinderDiagonalQuotientMap p)) y :=
     ⟨r, C, K, capK, ⟨depthK, hKalt⟩, v, neck, hmaps, hdata⟩
-  rwa [hpbase] at hresult
+  exact hpbase ▸ hresult
 
 theorem exists_canonicalWitness_of_diagonal_cylinder_cover
     (P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval)

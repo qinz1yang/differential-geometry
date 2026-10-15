@@ -250,14 +250,14 @@ theorem exists_ricciFlow_of_prod_real_initial_localPullMetric
   let _ : ConnectedSpace M := hsurjM.connectedSpace
     (continuous_fst.comp F.symm.toHomeomorph.continuous)
   let _ : SigmaCompactSpace U := F.symm.toHomeomorph.isClosedEmbedding.sigmaCompactSpace
-  apply exists_ricciFlow_of_metricFiberCompatible
+  exact exists_ricciFlow_of_metricFiberCompatible
     (fun t => Diffeomorph.pullbackMetricCross ((g t).prod (euclideanMetric (E := ℝ))) F.symm)
     hab
     (metricCLMSection_jointContMDiffOn_prod_real_pullback g (Ico a b) hjoint F)
     (fun t ht => hasDerivWithinAt_ricciFlow_prod_real_pullback g (hpde t ht) F)
     h₀ f hf hsurj hinit
-  exact metricFiberCompatible_prod_real_flow_of_initial_localPullMetric
-    g hab hdim hscalar hjoint hpde F h₀ f hf hcover hinit
+    (metricFiberCompatible_prod_real_flow_of_initial_localPullMetric
+      g hab hdim hscalar hjoint hpde F h₀ f hf hcover hinit)
 end
 
 section CompactComparison

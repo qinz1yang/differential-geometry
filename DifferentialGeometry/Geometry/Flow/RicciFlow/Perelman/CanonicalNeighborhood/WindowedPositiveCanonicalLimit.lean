@@ -69,11 +69,13 @@ theorem CanonicalWitness.eventually_positive_image_of_windowed_models
   have hCgrad : 2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2) ≤ C :=
     (le_max_right _ _).trans (le_max_right _ _)
   have hCtime : windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2) ≤ C := by
-    linarith [windowedGoodPointConstant_pos (18 * sourceCurvatureBound 3 C2)]
+    linarith only [hCgrad, windowedGoodPointConstant_pos (18 * sourceCurvatureBound 3 C2)]
   have hC2 : 0 < C2 := zero_lt_one.trans_le K.one_le_comparison_constant
+  have hCdouble : 2 * C2 ≤ C :=
+    (mul_le_mul_of_nonneg_right (by norm_num : (2 : ℝ) ≤ 4) hC2.le).trans hC4
   have hCinv2 : C⁻¹ ≤ (2 * C2)⁻¹ := by
     simpa only [one_div] using one_div_le_one_div_of_le (by positivity : 0 < 2 * C2)
-      (by linarith : 2 * C2 ≤ C)
+      hCdouble
   have hCinv4 : C⁻¹ ≤ (4 * C2)⁻¹ := by
     simpa only [one_div] using one_div_le_one_div_of_le (by positivity : 0 < 4 * C2) hC4
   obtain ⟨whole, data, sec, hpositive⟩ := hpositive
@@ -93,14 +95,9 @@ theorem CanonicalWitness.eventually_positive_image_of_windowed_models
     rw [heq]
     dsimp only [B] at hm
     change eta * (8 * (c + 360 + C2)) ≤ c at hm
-    linarith
+    linarith only [hm]
   let Psi (i : ℕ) : PartialDiffeomorph I3 I3 L.M (M (phi i)) ∞ :=
     partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding
-  have hsource : ∀ᶠ i in atTop, K.domain.carrier ⊆ (Psi i).source := by
-    have hh := WindowedModelWitness.eventually_composed_comparison hS W hdelta
-      (fun i s hs => ((W i).normalized_window (hreg i)).2 hs) L hcomplete hphi F hcmp
-      K.domain.compact zero_lt_one 0 zero_lt_one
-    exact hh.mono fun _ hi => hi.1
   have hballs := K.eventually_image_ball_sandwich_of_windowed_models hS W hdelta hreg
     L hcomplete hphi F hcmp hscalar
   have hscalars := K.eventually_scalar_bounds_of_windowed_models hS W hdelta hreg
@@ -114,11 +111,11 @@ theorem CanonicalWitness.eventually_positive_image_of_windowed_models
   have hsectionalCompare := WindowedModelWitness.eventually_composed_comparison hS W hdelta
     (fun i s hs => ((W i).normalized_window (hreg i)).2 hs) L hcomplete hphi F hcmp
     K.domain.compact zero_lt_one 2 heta
-  filter_upwards [hsource, hballs, hscalars, hcurvature, hvolume, hderivatives, hsectionalCompare]
-    with i hsrc hball hscal hrm hvol hderiv hcomparison
+  filter_upwards [hballs, hscalars, hcurvature, hvolume, hderivatives, hsectionalCompare]
+    with i hball hscal hrm hvol hderiv hcomparison
   intro tolerance htol htol1
   obtain ⟨r, hrlo, hrhi, hrin, hrout⟩ := hball
-  obtain ⟨_hsource', ⟨cmp⟩⟩ := hcomparison
+  obtain ⟨hsrc, ⟨cmp⟩⟩ := hcomparison
   let U := K.domain.map (Psi i) hsrc
   have hbase : Psi i L.basepoint = x (phi i) := by
     change (W (phi i)).embedding (F.map i L.basepoint) = x (phi i)
@@ -128,11 +125,12 @@ theorem CanonicalWitness.eventually_positive_image_of_windowed_models
     change x (phi i) ∈ interior (Psi i '' K.domain.carrier)
     rw [← K.domain.image_interior (Psi i) hsrc]
     exact ⟨L.basepoint, K.center_inside, hbase⟩
-  have hopen : IsOpen K.domain.carrier := by rw [hKuniv]; exact isOpen_univ
-  have himgopen : IsOpen U.carrier := (Psi i).toOpenPartialHomeomorph.isOpen_image_of_subset_source hopen hsrc
-  have hwhole : U.carrier = connectedComponent (x (phi i)) :=
-    U.connected.subset_connectedComponent (interior_subset hcenter) |>.antisymm
-      ((show IsClopen U.carrier from ⟨U.compact.isClosed, himgopen⟩).connectedComponent_subset (interior_subset hcenter))
+  have hwhole : U.carrier = connectedComponent (x (phi i)) := by
+    have hh := (Psi i).toOpenPartialHomeomorph.image_eq_connectedComponent_of_isCompact
+      K.domain.compact K.domain.connected.isPreconnected
+      (by rw [hKuniv]; exact isOpen_univ) hsrc (interior_subset K.center_inside)
+    change Psi i '' K.domain.carrier = connectedComponent (Psi i L.basepoint) at hh
+    rwa [hbase] at hh
   obtain ⟨data'⟩ := positiveComponent_transport_of_partialDiffeomorph data (Psi i) hsrc
   let V : TopologicalSpace.Opens L.M := ⊤
   have hVsrc : (V : Set L.M) ⊆ (Psi i).source := by rw [show (V : Set L.M) = univ from rfl, ← hKuniv]; exact hsrc
@@ -147,7 +145,7 @@ theorem CanonicalWitness.eventually_positive_image_of_windowed_models
     rw [hscalar, mul_one] at hh
     exact le_sq_of_sqrt_le (normSq0S_nonneg _ _ _ _) hh
   have hsecimage := cmp.secLower_image V hVsrc hVK
-    (by norm_num : (0 : ℝ) ∈ Icc (-1 : ℝ) 0) (by linarith) le_rfl hc.le hC2.le hsecmodel hrmmodel
+    (by norm_num : (0 : ℝ) ∈ Icc (-1 : ℝ) 0) (by linarith only [heta4]) le_rfl hc.le hC2.le hsecmodel hrmmodel
   have hsecsource : SecLower ((S (phi i)).base.metric (t (phi i)))
       (C⁻¹ * (S (phi i)).scalar (t (phi i)) (x (phi i))) U.carrier := by
     have hh := hsecimage.mono (hCinv2.trans hmargin)
@@ -173,7 +171,7 @@ theorem CanonicalWitness.eventually_positive_image_of_windowed_models
       rintro y ⟨z, hz, rfl⟩
       have hb := hscal z hz
       exact ⟨(mul_le_mul_of_nonneg_right hCinv2 (W (phi i)).scalar_pos.le).trans hb.1,
-        hb.2.trans (mul_le_mul_of_nonneg_right (by linarith : 2 * C2 ≤ C) (W (phi i)).scalar_pos.le)⟩
+        hb.2.trans (mul_le_mul_of_nonneg_right hCdouble (W (phi i)).scalar_pos.le)⟩
     rm_bound := by
       rintro y ⟨z, hz, rfl⟩
       exact (hrm z hz).trans (mul_le_mul_of_nonneg_right hCcurv (W (phi i)).scalar_pos.le)

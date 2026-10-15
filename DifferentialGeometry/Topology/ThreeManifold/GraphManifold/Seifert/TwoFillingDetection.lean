@@ -1839,9 +1839,11 @@ theorem exists_inner_hom (B : SeifertBlock W d) {m m' : Fin d.fillingCount} (hmm
       B.presentation.rightRegion (B.seam m'))) :=
     ⟨fun z => ⟨z.1.1, z.1.2, z.2⟩,
       (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _⟩
-  let yV := eV (interToRight U' V' (τ' torusBase))
+  let yV : ↥(B.presentation.rightRegion (B.seam m) ∩
+      B.presentation.rightRegion (B.seam m')) := eV (interToRight U' V' (τ' torusBase))
+  let βV : Path b₀ (B.product.baseMap (f yV)) := PathConnectedSpace.somePath b₀ _
   let fR' : FundamentalGroup V' (interToRight U' V' (τ' torusBase)) →* H :=
-    ((ι.comp (B.product.productHom κ (f yV) (PathConnectedSpace.somePath b₀ _))).comp
+    ((ι.comp (B.product.productHom κ (f yV) βV)).comp
       (FundamentalGroup.map f yV)).comp
         (FundamentalGroup.map eV (interToRight U' V' (τ' torusBase)))
   let p' : C(Torus, ↥(B.presentation.rightRegion (B.seam m) ∩
@@ -1853,12 +1855,19 @@ theorem exists_inner_hom (B : SeifertBlock W d) {m m' : Fin d.fillingCount} (hmm
   have hp' : f.comp p' =
       (B.product.portMap (B.port (.inr m'))).comp (B.presentation.matchingMap (B.seam m')) :=
     ContinuousMap.ext fun t => B.middle_seam f hf m' t _
-  have hR' := forall_conj_pull eV
-    ((ι.comp (B.product.productHom κ (f yV) (PathConnectedSpace.somePath b₀ _))).comp
-      (FundamentalGroup.map f yV)) ((interToRight U' V').comp τ') torusBase _
-    (forall_conj_congr _ (show eV.comp ((interToRight U' V').comp τ') = p' from
-      ContinuousMap.ext fun t => rfl) torusBase _
-      (B.forall_conj_product ι κ f yV (PathConnectedSpace.somePath b₀ _) p' _ _ hp' w' hκ'))
+  have hR' : ∀ δ : Path (interToRight U' V' (τ' torusBase))
+      (((interToRight U' V').comp τ') torusBase), ∃ k : H, ∀ g,
+      fR' (GC.Topology.markedMap ((interToRight U' V').comp τ') torusBase δ g) =
+        k * ι (w' ^ toAdd (GC.Topology.torusFundamentalGroup
+          (torusAut (B.presentation.matchingMap (B.seam m')) g)).1,
+          (GC.Topology.torusFundamentalGroup
+            (torusAut (B.presentation.matchingMap (B.seam m')) g)).2) * k⁻¹ := by
+    refine forall_conj_pull eV
+      ((ι.comp (B.product.productHom κ (f yV) βV)).comp
+        (FundamentalGroup.map f yV)) ((interToRight U' V').comp τ') torusBase _ ?_
+    refine forall_conj_congr _ (show eV.comp ((interToRight U' V').comp τ') = p' from
+      ContinuousMap.ext fun t => rfl) torusBase _ ?_
+    exact B.forall_conj_product ι κ f yV βV p' _ _ hp' w' hκ'
   obtain ⟨k₁, hk₁⟩ := hR' (Path.refl _)
   have hfR' : ∀ g, fR' (FundamentalGroup.map ((interToRight U' V').comp τ') torusBase g) =
       (k₁ * ι (w' ^ torusMapMatrix (B.presentation.matchingMap (B.seam m')) 0 1,
@@ -1880,7 +1889,7 @@ theorem exists_inner_hom (B : SeifertBlock W d) {m m' : Fin d.fillingCount} (hmm
   refine forall_conj_pull eV _ p'' torusBase _ ?_
   refine forall_conj_congr _ (show eV.comp p'' = p from ContinuousMap.ext fun t => rfl)
     torusBase _ ?_
-  exact B.forall_conj_product ι κ f yV (PathConnectedSpace.somePath b₀ _) p c M hp w hκc
+  exact B.forall_conj_product ι κ f yV βV p c M hp w hκc
 
 end SeifertBlock
 

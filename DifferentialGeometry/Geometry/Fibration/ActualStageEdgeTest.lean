@@ -153,7 +153,7 @@ theorem fc27_edge_test_GAF3 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ :
     hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hσs0 hσs hvs he hT hTz hζ0 hζθ hζL hεr
   have hrowP := hrow X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     hb hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hσs0 hσs hvs he hT hTz hζ0 hζθ hζL hεr
-  have hΔ0 : 0 ≤ Δ := by linarith
+  have hΔ0 : 0 ≤ Δ := (zero_le_one : (0 : ℝ) ≤ 1).trans hΔ
   have hpt : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 1,
       ∃ W : Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
         (Module.finrank ℝ W = gafStageDim 1 ∧ W ≤ gafStageQ P.toLocalChartFamily P.zero 1) ∧
@@ -194,10 +194,10 @@ theorem fc27_edge_test_GAF3 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ :
     have hj : j.1 ∈ P.edge.centres := (Set.Finite.mem_toFinset _).mp j.2
     have hrowj := hrowP j.1 hj
     obtain ⟨sgn, c, -, -, -, hlow, hQ2, -, hrk, hcov⟩ := hrowj
-    have hη8 : |P.edge.coord j.1 p| ≤ 8 * Δ := by linarith
+    have hη8 : |P.edge.coord j.1 p| ≤ 8 * Δ := by
+      linarith only [hηp, hΔ0]
     have ht8 : cgpHeight P.toLocalChartFamily p ≤ 8 * Δ := by
-      have h := htp
-      linarith
+      linarith only [htp, hΔ0]
     refine ⟨LinearMap.range (fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero j.1 sgn c)
         (P.edge.coord j.1 p) : ℝ →ₗ[ℝ]
           BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)), ⟨?_, ?_⟩, ?_,

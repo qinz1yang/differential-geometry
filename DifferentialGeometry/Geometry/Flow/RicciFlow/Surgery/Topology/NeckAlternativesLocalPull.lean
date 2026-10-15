@@ -80,37 +80,41 @@ theorem exists_neckAlternatives_localPull_of_metric_lower :
   have hsC : 1 ≤ Real.sqrt C := Real.one_le_sqrt.mpr hC
   have hρ : (C + (D + 2 * eps⁻¹) * Real.sqrt C) / Real.sqrt Q < r / L := by
     rw [div_lt_div_iff₀ hsQ hL]
-    linarith
+    simpa only [mul_comm] using hsmall
   have hrL : 0 < r / L := div_pos hr hL
   rcases halt with hnk | ⟨w, ⟨nk⟩, hQw, hwQ, hd⟩ | hall
   · obtain ⟨nk⟩ := hnk
     have he : 0 < eps := nk.eps_pos
-    have hA : 0 < D + 2 * eps⁻¹ := by positivity
+    have hA : 0 < D + 2 * eps⁻¹ :=
+      add_pos hD (mul_pos (by norm_num) (inv_pos.mpr he))
     have hin : ∀ y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, nk.map y ∈ range f := by
       intro y hy
       apply hcap
       refine lt_of_le_of_lt (hwin g nk y hy) ((ENNReal.ofReal_lt_ofReal_iff hrL).mpr ?_)
       refine lt_of_le_of_lt (div_le_div_of_nonneg_right ?_ hsQ.le) hρ
-      nlinarith
+      exact le_trans (le_mul_of_one_le_right hA.le hsC)
+        (le_add_of_nonneg_left (le_trans zero_le_one hC))
     have hn := hpull nk hin
     rw [hleft z] at hn
     exact Or.inl hn
   · have he : 0 < eps := nk.eps_pos
-    have hA : 0 < D + 2 * eps⁻¹ := by positivity
+    have hA : 0 < D + 2 * eps⁻¹ :=
+      add_pos hD (mul_pos (by norm_num) (inv_pos.mpr he))
     have hRw : 0 < metricScalarAt g w := nk.Q_pos
     have hsRw : 0 < Real.sqrt (metricScalarAt g w) := Real.sqrt_pos.mpr hRw
     have hsq : Real.sqrt Q ≤ Real.sqrt C * Real.sqrt (metricScalarAt g w) := by
-      rw [← Real.sqrt_mul (by linarith)]
+      rw [← Real.sqrt_mul (le_trans zero_le_one hC)]
       exact Real.sqrt_le_sqrt hQw
     have hwb : (D + 2 * eps⁻¹) / Real.sqrt (metricScalarAt g w) ≤
         (D + 2 * eps⁻¹) * Real.sqrt C / Real.sqrt Q := by
       rw [div_le_div_iff₀ hsRw hsQ]
-      nlinarith
-    have hC0 : 0 ≤ C / Real.sqrt Q := div_nonneg (by linarith) hsQ.le
+      simpa only [mul_assoc] using mul_le_mul_of_nonneg_left hsq hA.le
+    have hC0 : 0 ≤ C / Real.sqrt Q :=
+      div_nonneg (le_trans zero_le_one hC) hsQ.le
     have hsum : C / Real.sqrt Q + (D + 2 * eps⁻¹) / Real.sqrt (metricScalarAt g w) ≤
         (C + (D + 2 * eps⁻¹) * Real.sqrt C) / Real.sqrt Q := by
       rw [add_div C]
-      linarith
+      linarith only [hwb]
     have hin : ∀ y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, nk.map y ∈ range f := by
       intro y hy
       apply hcap
@@ -130,7 +134,8 @@ theorem exists_neckAlternatives_localPull_of_metric_lower :
     have hwball : riemannianEDistOf g (f z) w < ENNReal.ofReal (r / L) := by
       refine lt_of_lt_of_le hd (ENNReal.ofReal_le_ofReal ?_)
       refine le_trans ?_ hρ.le
-      exact div_le_div_of_nonneg_right (by nlinarith) hsQ.le
+      exact div_le_div_of_nonneg_right
+        (le_add_of_nonneg_right (mul_nonneg hA.le (le_trans zero_le_one hsC))) hsQ.le
     obtain ⟨w', hw', hdist⟩ :=
       exists_riemannianEDistOf_localPullMetric_eq_of_ball_subset_range g hf hinj z hcap hwball
     have hn := hpull nk hin

@@ -134,8 +134,10 @@ theorem loopSlimRows5_sgp_FXC2 {β₂ θ' Lc' η' Γ₆ sg eg₆ : ℝ}
               1 / 2 * Real.sqrt (R⁻¹ ^ 2 * (loopMetric3_FXC2 ℓ).inner q v v) ≤ ‖Pq v‖) ∧
             ∀ v, ‖Pq v‖ ≤ 3 * sgpGraphBound *
               Real.sqrt (R⁻¹ ^ 2 * (loopMetric3_FXC2 ℓ).inner q v v) := by
-  subst hP
-  exact hS _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (C14of PZ) hβ hη hL le_rfl
-    (by norm_num) (by norm_num) le_rfl (by norm_num) hσs hσ hv hζ hζ1 hζ2 (by positivity)
+  exact hS (LoopC_FXC2 ℓ) (loopMetric3_FXC2 ℓ) (loopMS3_hmetric_FXC2 ℓ)
+    (fun _ => R) (fun _ => hR) 0 β σs 5
+    0 0 0 0 0 0 0 γc 0 Lmax 0 0 0 0 0 (1600 * (1000000 * 1200)) 0 vs ζ 0 P
+    hβ hη hL le_rfl (by norm_num) (by norm_num) le_rfl (by norm_num)
+    hσs hσ hv hζ hζ1 hζ2 (by positivity)
 
 end DifferentialGeometry.Geometry.Collapse

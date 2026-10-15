@@ -128,8 +128,7 @@ theorem exists_poleEndpoint_shrinker_limit
       obtain ⟨i0, hi0⟩ := C.converges K hK order eps heps
       refine ⟨i0, fun i hi => ?_⟩
       have hh := (hi0 i hi).2
-      rw [hC i] at hh
-      exact hh)
+      exact (congrArg (fun D => D.derivNormSupOn K order < eps) (hC i)).mp hh)
   have hback : ∀ K : Set P.M, IsCompact K → ∀ order : ℕ, ∀ eps : ℝ, 0 < eps → ∀ᶠ i in atTop,
       Nonempty (MetricComparisonOn (fun theta => co.gInf (1 - theta))
         (backwardScaledMetric F.S (tau (phi (co.φ i) + N)) (htau (phi (co.φ i) + N)))
@@ -138,7 +137,8 @@ theorem exists_poleEndpoint_shrinker_limit
     exact co.eventually_backwardScaledMetric_comparison F b hbmem tauN (fun i => htau (i + N))
       htauTop qN hsigma hphi Phi K hK order eps heps
   refine ⟨b, hb, hbmem, q, N, hsigma, P, phi, Phi, R, bf, hsrc, htgt, co,
-    hphi, hRP, hR, hconn, hcomplete, co.isSolutionOn Phi rfl Subset.rfl,
+    ?_⟩
+  refine ⟨hphi, hRP, hR, hconn, hcomplete, co.isSolutionOn Phi rfl Subset.rfl,
     ⟨f, hsol, hpotential, hmass, hmasslt⟩, hscalar, ?_,
     hback, PsiOriginal, hPsi, COriginal, hCOriginal, hrefOriginal⟩
   intro a c hac hc K hK order eps heps
@@ -153,8 +153,7 @@ theorem exists_poleEndpoint_shrinker_limit
     funext s
     exact poleEndpointRescaledFlowSeq_metric F hF.carrier_eq hF.regular_eq
       b hbmem tauN qN hsigma (phi (co.φ i)) s
-  rw [heq] at hi
-  exact hi
+  exact heq ▸ hi
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
 

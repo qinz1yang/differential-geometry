@@ -52,10 +52,13 @@ theorem exists_finite_soul_diffeomorph_dim_three [NoncompactSpace M] [ConnectedS
   have instNZ_LFR49 : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; norm_num⟩
   obtain ⟨S, ε, ψ, EB, i1, i2, i3, B, i4, i5, i6, i7, F, i8, i9, i10, V, i11, i12, i13, i14, i15,
       i16, i17, b, ι, hdimP, hSc, hSne, hout, hε, hψs, hψ, hψexp, hdS, hbinj, hbS, hbinv, hι, hιb,
-      hιlin, hιnorm, hιν, hιonto⟩ := exists_finite_soul_tube_bundle_data_dim_three hdim hr g hnorm hsec
-  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, e, -⟩ :=
-    exists_finite_normalFlowMap_tube g hr hnorm hsec hSc hSne hout hε ψ hψs hψ hψexp hdS b hbinj hbS
-      hbinv ι hι hιb hιlin hιnorm hιν hιonto hSne.some
+      hιlin, hιnorm, hιν, hιonto⟩ := exists_finite_soul_tube_bundle_data_dim_three
+        (E := E) (I := I) (M := M) hdim hr g hnorm hsec
+  obtain ⟨X, φ, ℓ, A₂, δ, prof, hflow⟩ :=
+    exists_finite_normalFlowMap_tube (E := E) (I := I) (M := M) (EB := EB) (B := B) (F := F)
+      (V := V) g hr hnorm hsec hSc hSne hout hε ψ hψs hψ hψexp hdS b hbinj hbS hbinv ι hι hιb
+      hιlin hιnorm hιν hιonto hSne.some
+  obtain ⟨e, -⟩ := hflow.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
   exact ⟨EB, i1, i2, i3, B, i4, i5, i6, i7, F, i8, i9, i10, V, i11, i12, i13, i14, i15, i16, i17,
     hdimP, ⟨e⟩⟩
 

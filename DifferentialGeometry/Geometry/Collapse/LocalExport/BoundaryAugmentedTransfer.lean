@@ -202,10 +202,8 @@ theorem range_augDeriv_le_ker_block_BAUGC (Tint : E →L[ℝ] BlockSpace (fun _ 
         BlockSpace (fun _ : ι ⊕ κ => ℝ²) →L[ℝ] WithLp 2 (ℝ² × ℝ)) :
           BlockSpace (fun _ : ι ⊕ κ => ℝ²) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ)) := by
   rintro _ ⟨v, rfl⟩
-  rw [LinearMap.mem_ker]
-  change blockProjCLM_PLN (V := fun _ : ι ⊕ κ => ℝ²) (Sum.inl t) (augDeriv_BAUGC Tint Tb v) = 0
-  rw [blockProjCLM_inl_augDeriv_BAUGC]
-  exact h v
+  exact LinearMap.mem_ker.mpr
+    ((blockProjCLM_inl_augDeriv_BAUGC Tint Tb t v).trans (h v))
 
 end Functionals
 

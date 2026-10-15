@@ -79,8 +79,8 @@ theorem CuspEmbedding.exists_kleinerLott_product_of_contract_BCUSP1 [ConnectedSp
         (f.toFun x).snd = (invFunOn e.toFun cuspDomain x).1 := by
   have hb := fun p (hp : p ∈ cuspDomain) (h2 : 2 ≤ p.2.val 0) (h98 : p.2.val 0 ≤ 98) =>
     e.bcp01_band_of_contract hK hδ0 hδ hε hε1 hη hZ hp h2 h98
-  have hβγ : β < (β + 1) / 2 := by linarith
-  have hγ1 : (β + 1) / 2 < 1 := by linarith
+  have hβγ : β < (β + 1) / 2 := by linarith only [hβ1]
+  have hγ1 : (β + 1) / 2 < 1 := by linarith only [hβ1]
   have hrβ' : r ≤ β ^ 3 / (2000 * (1 + 0)) := by rw [add_zero, mul_one]; exact hrβ
   obtain ⟨hρ, hε'0, hε'b, -, -, -, -, hδ34, hinvβ⟩ :=
     bcp02_parameters hβ hβγ hγ1 le_rfl hδβ hε hεβ hr hrβ'

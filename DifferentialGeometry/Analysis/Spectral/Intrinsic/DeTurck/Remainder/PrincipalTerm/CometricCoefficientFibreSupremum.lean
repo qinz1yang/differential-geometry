@@ -828,10 +828,13 @@ private theorem deTurckPhiTotPath_integrand_fibreSupremum_le
   intro t ht
   have ht0 : (0 : ℝ) ≤ t := ht.1
   have ht1 : t ≤ 1 := ht.2
-  set g_t : SmoothRiemannianMetric I M :=
-    metricPerturbationPath (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2) hδT hδZ t with hg_t_def
-  set Δt : SmoothCcTensor g₀ 4 2 :=
-    deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ g_t with hΔt_def
+  let g_t : SmoothRiemannianMetric I M :=
+    metricPerturbationPath (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2) hδT hδZ t
+  have hg_t_def : g_t =
+      metricPerturbationPath (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2) hδT hδZ t := rfl
+  let Δt : SmoothCcTensor g₀ 4 2 :=
+    deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ g_t
+  have hΔt_def : Δt = deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ g_t := rfl
   clear_value Δt
   have htδ_nn : (0 : ℝ) ≤ t * δ := mul_nonneg ht0 hδ0
   have htδ_le : t * δ ≤ δ := by
@@ -922,19 +925,28 @@ private theorem deTurckPhiTotPath_integrand_fibreSupremum_le
       (le_of_lt (mul_pos h1tδ h1δ)))]
   have hdec_t := deTurckMetricPrincipalDefectTotal_eq_reindex (I := I) (M := M) g₀ g_t
   have hdec_0 := deTurckMetricPrincipalDefectTotal_eq_reindex (I := I) (M := M) g₀ g₀
-  set ρA : Equiv.Perm (Fin 4) := traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA
-    with hρA_def
-  set ρAT : Equiv.Perm (Fin 4) := traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT
-    with hρAT_def
-  set A1 : SmoothCcTensor g₀ 4 2 := reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
-    (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 Δt traceHessianSlotPerm) ρA with hA1_def
-  set A2 : SmoothCcTensor g₀ 4 2 := reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
-    (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 Δt traceHessianSlotPerm) ρAT with hA2_def
-  set R1 : SmoothCcTensor g₀ 4 2 := reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 Δt
-    koszulDoubleTraceSlotPerm with hR1_def
-  set R2 : SmoothCcTensor g₀ 4 2 := reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
+  let ρA : Equiv.Perm (Fin 4) := traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA
+  have hρA_def : ρA = traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA := rfl
+  let ρAT : Equiv.Perm (Fin 4) := traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT
+  have hρAT_def : ρAT = traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT := rfl
+  let A1 : SmoothCcTensor g₀ 4 2 := reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
+    (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 Δt traceHessianSlotPerm) ρA
+  have hA1_def : A1 = reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
+      (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 Δt traceHessianSlotPerm) ρA := rfl
+  let A2 : SmoothCcTensor g₀ 4 2 := reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
+    (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 Δt traceHessianSlotPerm) ρAT
+  have hA2_def : A2 = reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
+      (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 Δt traceHessianSlotPerm) ρAT := rfl
+  let R1 : SmoothCcTensor g₀ 4 2 := reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 Δt
+    koszulDoubleTraceSlotPerm
+  have hR1_def : R1 = reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 Δt
+      koszulDoubleTraceSlotPerm := rfl
+  let R2 : SmoothCcTensor g₀ 4 2 := reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
     (rsDomDomCongrSection (I := I) (M := M) g₀ 4 2 (Equiv.swap (0 : Fin 2) 1) Δt)
-    koszulDoubleTraceSlotPerm with hR2_def
+    koszulDoubleTraceSlotPerm
+  have hR2_def : R2 = reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
+      (rsDomDomCongrSection (I := I) (M := M) g₀ 4 2 (Equiv.swap (0 : Fin 2) 1) Δt)
+      koszulDoubleTraceSlotPerm := rfl
   clear_value A1 A2 R1 R2
   have hXX : (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g_t
         + ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g_t)
@@ -990,31 +1002,14 @@ private theorem deTurckPhiTotPath_integrand_fibreSupremum_le
       A1.toSection x + A2.toSection x - R1.toSection x - R2.toSection x
         + (Δt - Δ1).toSection x := by
     rw [hΨ]
-    rw [show ((A1 + A2 - R1 - R2 + (Δt - Δ1)).toSection x :
-        Tensor0SBundle.TensorRSSpace 4 2 I x) =
-        (A1 + A2 - R1 - R2).toSection x + (Δt - Δ1).toSection x from by
-      rw [SmoothCcTensor.toSection_add]; rfl]
-    rw [show ((A1 + A2 - R1 - R2).toSection x :
-        Tensor0SBundle.TensorRSSpace 4 2 I x) =
-        (A1 + A2 - R1).toSection x - R2.toSection x from by
-      rw [SmoothCcTensor.toSection_sub]; rfl]
-    rw [show ((A1 + A2 - R1).toSection x : Tensor0SBundle.TensorRSSpace 4 2 I x) =
-        (A1 + A2).toSection x - R1.toSection x from by
-      rw [SmoothCcTensor.toSection_sub]; rfl]
-    rw [show ((A1 + A2).toSection x : Tensor0SBundle.TensorRSSpace 4 2 I x) =
-        A1.toSection x + A2.toSection x from by
-      rw [SmoothCcTensor.toSection_add]; rfl]
+    rfl
   have hΨmodel : Tensor0SBundle.TensorRSSpace.toModel ((Φ t).toSection x) - Cx =
       Tensor0SBundle.TensorRSSpace.toModel ((Φ t - C1 - Δ1).toSection x) := by
-    rw [show ((Φ t - C1 - Δ1).toSection x : Tensor0SBundle.TensorRSSpace 4 2 I x) =
-        (Φ t - C1).toSection x - Δ1.toSection x from by
-      rw [SmoothCcTensor.toSection_sub]; rfl]
-    rw [show ((Φ t - C1).toSection x : Tensor0SBundle.TensorRSSpace 4 2 I x) =
-        (Φ t).toSection x - C1.toSection x from by
-      rw [SmoothCcTensor.toSection_sub]; rfl]
+    change Tensor0SBundle.TensorRSSpace.toModel ((Φ t).toSection x) - Cx =
+      Tensor0SBundle.TensorRSSpace.toModel
+        ((Φ t).toSection x - C1.toSection x - Δ1.toSection x)
     rw [Tensor0SBundle.TensorRSSpace.toModel_sub,
-      Tensor0SBundle.TensorRSSpace.toModel_sub, hCx_def]
-    abel
+      Tensor0SBundle.TensorRSSpace.toModel_sub, hCx_def, sub_sub]
   have hexA1 : riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x (A1.toSection x) =
       riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x (Δt.toSection x) := by
     rw [hA1_def]
@@ -1048,7 +1043,7 @@ private theorem deTurckPhiTotPath_integrand_fibreSupremum_le
     have h20 := riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongr_both_eq (I := I) (M := M) g₀ 4 2
       koszulDoubleTraceSlotPerm (Equiv.swap (0 : Fin 2) 1) Δt 0 x
     rw [hR2_def]
-    simpa [iteratedCovGrad_zero] using h20
+    simpa only [iteratedCovGrad_zero] using h20
   have htpn_piece : ∀ (W : SmoothCcTensor g₀ 4 2),
       riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x (W.toSection x) =
         riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x (Δt.toSection x) →

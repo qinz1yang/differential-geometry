@@ -105,11 +105,11 @@ theorem lfr07_exists_circle_packet_of_residual {γ : ℝ} (hγ : 0 < γ) (hγone
   have hβsmall : β ≤ 1 / 200 := hβ.trans (hβ₀small.trans (by norm_num))
   have hclose' : ∀ x ∈ ball q 200, ‖η x - (F.toFun x).fst‖ < 1 / 10 :=
     fun x hx => (hclose x hx).trans hγone
-  obtain ⟨h102, h2, hbundle, ζ, hζ, hc, hζ01, hζ1, hsupp⟩ :=
+  obtain ⟨h102, h2, hbundle, hcutoff⟩ :=
     circlePacket_of_rank_two_coordinates g hEnorm F hβsmall hres hη hrank hlip hq hclose'
-  refine ⟨η, hη, hrank, hq, hlip, hclose, h102, h2, hbundle, ?_,
-    ζ, hζ, hc, hζ01, hζ1, hsupp⟩
-  intro hdim3 z
-  exact circleFiber_local_model_circle g hEnorm hdim3 hη hrank hlip hq h102 h2 z
+  exact ⟨η, hη, hrank, hq, hlip, hclose, h102, h2, hbundle,
+    fun hdim3 z =>
+      circleFiber_local_model_circle g hEnorm hdim3 hη hrank hlip hq h102 h2 z,
+    hcutoff⟩
 
 end DifferentialGeometry.Geometry.Collapse

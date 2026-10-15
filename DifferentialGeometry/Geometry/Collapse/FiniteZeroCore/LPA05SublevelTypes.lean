@@ -110,9 +110,17 @@ theorem exists_puncturedRP3_embedding_discCore_of_antipodal_unit_map
       hνneg hνloc
   let Φ := unitDiscCoreDiffeomorph e hd T hT
   refine ⟨c, f ∘ Φ.symm, hf.comp_diffeomorph Φ.symm, ?_, fun x => ?_⟩
-  · rw [range_comp, EquivLike.range_eq_univ, image_univ, hrange]
-  · rw [Function.comp_apply, hbd]
-    exact norm_unitDiscCore_symm_eq_one_iff hd hT
+  · calc
+      range (f ∘ Φ.symm) = range f := by
+        apply Set.ext
+        intro y
+        constructor
+        · rintro ⟨x, hx⟩
+          exact ⟨Φ.symm x, hx⟩
+        · rintro ⟨z, hz⟩
+          exact ⟨Φ z, (congrArg f (Φ.symm_apply_apply z)).trans hz⟩
+      _ = _ := hrange
+  · exact (hbd (Φ.symm x)).trans (norm_unitDiscCore_symm_eq_one_iff hd hT)
 
 /-- **LFR54, Klein soul, on the actual disc core.** A Klein unit map of the unit sphere bundle
 (Q0's second case) makes every disc core `D_T` of the carrier diffeomorphic to the twisted

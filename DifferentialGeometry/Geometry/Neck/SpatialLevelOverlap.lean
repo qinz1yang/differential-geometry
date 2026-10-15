@@ -34,7 +34,7 @@ private theorem abs_height_lt_of_scaled_difference
     apply hh.trans
     rw [← mul_div_assoc]
     apply (div_le_iff₀ hr₀).mpr
-    nlinarith [mul_le_mul_of_nonneg_right hsqrt hE]
+    nlinarith only [mul_le_mul_of_nonneg_right hsqrt hE]
   have hratio_pos : 0 ≤ r₁ / r₀ := (div_pos hr₁ hr₀).le
   have hratio_le : r₁ / r₀ ≤ 2 := (div_le_iff₀ hr₀).mpr hsqrt
   have hlo := mul_le_mul_of_nonneg_left (abs_le.mp hs₀).1 hratio_pos
@@ -43,7 +43,8 @@ private theorem abs_height_lt_of_scaled_difference
     have hl := (abs_le.mp hscaled).1
     have hu := (abs_le.mp hscaled).2
     rcases hσ with rfl | rfl <;> rw [abs_lt] <;>
-      constructor <;> nlinarith [(abs_le.mp hs₁).1, (abs_le.mp hs₁).2]
+      constructor <;> linarith only [hlo, hhi, hratio_le, hCeps, hl, hu,
+        (abs_le.mp hs₁).1, (abs_le.mp hs₁).2]
   exact hvabs
 
 theorem exists_spatial_neck_level_slab_tolerance :
@@ -71,11 +72,11 @@ theorem exists_spatial_neck_level_slab_tolerance :
   have halpha₀ : alpha ≤ eta₀ := by
     have h := heps.trans (min_le_left _ _)
     dsimp only [alpha]
-    linarith
+    linarith only [h]
   have halpha₁ : alpha ≤ eta₁ := by
     have h := heps.trans ((min_le_right _ _).trans (min_le_left _ _))
     dsimp only [alpha]
-    linarith
+    linarith only [h]
   have hepssmall : eps ≤ 1 / 156000 :=
     heps.trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))
   have hCeps : C * alpha ≤ 1 / 64 := by
@@ -83,8 +84,8 @@ theorem exists_spatial_neck_level_slab_tolerance :
       ((min_le_right _ _).trans (min_le_right _ _)))
     have hh := (le_div_iff₀ (show 0 < 832000 * C by positivity)).mp h
     dsimp only [alpha]
-    nlinarith
-  have hasmall : alpha < 1 / 11 := by dsimp only [alpha]; linarith
+    nlinarith only [hh]
+  have hasmall : alpha < 1 / 11 := by dsimp only [alpha]; linarith only [hepssmall]
   obtain ⟨out₀, _, hm₀⟩ := nk₀.exists_at_coordinate hasmall le_rfl u₀
     (ha.trans (by norm_num))
   obtain ⟨out₁, _, hm₁⟩ := nk₁.exists_at_coordinate hasmall le_rfl u₁
@@ -96,10 +97,10 @@ theorem exists_spatial_neck_level_slab_tolerance :
     exact hmeet
   let z : M := out₀.map (u₀, s₀)
   have hz₀ : z ∈ out₀.map '' (univ ×ˢ Icc (-1 : ℝ) 1) :=
-    ⟨(u₀, s₀), ⟨mem_univ _, by constructor <;> linarith [(abs_le.mp hs₀).1,
+    ⟨(u₀, s₀), ⟨mem_univ _, by constructor <;> linarith only [(abs_le.mp hs₀).1,
       (abs_le.mp hs₀).2]⟩, rfl⟩
   have hz₁ : z ∈ out₁.map '' (univ ×ˢ Icc (-1 : ℝ) 1) :=
-    ⟨(u₁, s₁), ⟨mem_univ _, by constructor <;> linarith [(abs_le.mp hs₁).1,
+    ⟨(u₁, s₁), ⟨mem_univ _, by constructor <;> linarith only [(abs_le.mp hs₁).1,
       (abs_le.mp hs₁).2]⟩, hmeet'.symm⟩
   have hlen : (1 : ℝ) < alpha⁻¹ :=
     (one_lt_inv₀ out₀.eps_pos).mpr (out₀.eps_small.trans (by norm_num))
@@ -123,7 +124,7 @@ theorem exists_spatial_neck_level_slab_tolerance :
   have hr₁ : 0 < r₁ := Real.sqrt_pos.mpr out₁.Q_pos
   have hsqrt : r₁ ≤ 2 * r₀ := by
     dsimp only [r₀, r₁]
-    nlinarith [Real.sq_sqrt out₀.Q_pos.le, Real.sq_sqrt out₁.Q_pos.le,
+    nlinarith only [hQ, Real.sq_sqrt out₀.Q_pos.le, Real.sq_sqrt out₁.Q_pos.le,
       Real.sqrt_nonneg (metricScalarAt g (nk₀.map (u₀, a))),
       Real.sqrt_nonneg (metricScalarAt g (nk₁.map (u₁, b)))]
   have hax₀ (v : Cylinder) (hv : v ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹) :
@@ -133,12 +134,12 @@ theorem exists_spatial_neck_level_slab_tolerance :
       out₁.cylindricalChart.axial (out₁.map v) = r₁⁻¹ * v.2 :=
     out₁.cylindricalChart.axial_chart ⟨v, hv⟩
   have hzax₀ : out₀.cylindricalChart.axial z = r₀⁻¹ * s₀ :=
-    hax₀ _ (hunit ⟨mem_univ _, by constructor <;> linarith [(abs_le.mp hs₀).1,
+    hax₀ _ (hunit ⟨mem_univ _, by constructor <;> linarith only [(abs_le.mp hs₀).1,
       (abs_le.mp hs₀).2]⟩)
   have hzax₁ : out₁.cylindricalChart.axial z = r₁⁻¹ * s₁ := by
     change out₁.cylindricalChart.axial (out₀.map (u₀, s₀)) = _
     rw [hmeet']
-    exact hax₁ _ (hunit ⟨mem_univ _, by constructor <;> linarith [(abs_le.mp hs₁).1,
+    exact hax₁ _ (hunit ⟨mem_univ _, by constructor <;> linarith only [(abs_le.mp hs₁).1,
       (abs_le.mp hs₁).2]⟩)
   have hfit : 4 + alpha⁻¹ < eps⁻¹ := by
     have hap : 0 < alpha := out₀.eps_pos
@@ -149,18 +150,18 @@ theorem exists_spatial_neck_level_slab_tolerance :
     have hc : eps * alpha⁻¹ = 1 / 13000 := by
       dsimp only [alpha]
       field_simp [nk₀.eps_pos.ne']
-    nlinarith
+    nlinarith only [hc, hepssmall]
   have htranslate (v : Cylinder) (hv : v ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹) :
       (v.1, b + v.2) ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ := by
-    exact ⟨mem_univ _, by linarith [(abs_le.mp hb).1, hv.2.1],
-      by linarith [(abs_le.mp hb).2, hv.2.2]⟩
+    exact ⟨mem_univ _, by linarith only [hfit, (abs_le.mp hb).1, hv.2.1],
+      by linarith only [hfit, (abs_le.mp hb).2, hv.2.2]⟩
   constructor
   · rintro x ⟨v, hv, rfl⟩
     have ht : (v.1, v.2 - a) ∈ univ ×ˢ Icc (-1 : ℝ) 1 :=
-      ⟨mem_univ _, by constructor <;> linarith [hv.2.1, hv.2.2]⟩
+      ⟨mem_univ _, by constructor <;> linarith only [hv.2.1, hv.2.2]⟩
     obtain ⟨w, hw, heq⟩ := hsub (Or.inl ⟨(v.1, v.2 - a), ht, rfl⟩)
     have hwfull : w ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹ :=
-      ⟨hw.1, by constructor <;> linarith [hw.2.1, hw.2.2]⟩
+      ⟨hw.1, by constructor <;> linarith only [hw.2.1, hw.2.2, hlen]⟩
     refine ⟨(w.1, b + w.2), htranslate w hwfull, ?_⟩
     rw [← hmap₁, heq, hmap₀, add_sub_cancel]
   intro q
@@ -168,7 +169,7 @@ theorem exists_spatial_neck_level_slab_tolerance :
     ⟨(q, 0), ⟨mem_univ _, by norm_num⟩, rfl⟩
   obtain ⟨v, hv, heq⟩ := hsub (Or.inl hq)
   have hvfull : v ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹ :=
-    ⟨hv.1, by constructor <;> linarith [hv.2.1, hv.2.2]⟩
+    ⟨hv.1, by constructor <;> linarith only [hv.2.1, hv.2.2, hlen]⟩
   have hestq := (hest (out₀.map (q, 0)) (Or.inl hq)).1
   rw [hax₀ _ (hunit ⟨mem_univ _, by norm_num⟩), mul_zero,
     hzax₀, hzax₁, ← heq, hax₁ _ hvfull] at hestq

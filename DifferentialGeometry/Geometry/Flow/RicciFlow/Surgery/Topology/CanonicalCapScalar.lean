@@ -67,6 +67,14 @@ theorem exists_presented_cap_scalar_lower_bound_of_canonical_window
   rw [hnormalized, hpoint, ← S.scalar_eq E] at hlower
   simpa only [div_eq_mul_inv, one_mul] using hlower
 
+private theorem scale_half_le_of_scalar_eq {r a b : ℝ}
+    (hr : 0 < r) (ha : (1 : ℝ) / 2 ≤ a) (hab : a = r⁻¹ * b) : r / 2 ≤ b := by
+  have hnormalized : r * a = b := by
+    rw [hab, ← mul_assoc, mul_inv_cancel₀ hr.ne', one_mul]
+  have hlower := mul_le_mul_of_nonneg_left ha hr.le
+  rw [hnormalized] at hlower
+  simpa only [div_eq_mul_inv, one_mul] using hlower
+
 theorem exists_presented_cap_scalar_lower_bound_of_canonical_window_core
     (Dstar : ℝ) (hD : StandardCap.transitionEnd < Dstar) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
@@ -102,45 +110,45 @@ theorem exists_presented_cap_scalar_lower_bound_of_canonical_window_core
       {y : standardCapWindow Dstar | ‖y.val‖ < Dstar} from fun y hy => hy.trans_lt hD)
     hm ws.windowMetric (StandardCap.metric.restrictOpen (standardCapWindow Dstar))
       (StandardCap.metric.restrictOpen (standardCapWindow Dstar))
-  have hscalar := (hbound ws.windowMetric
+  have hscalar : (1 : ℝ) / 2 < metricScalarAt ws.windowMetric x' := (hbound ws.windowMetric
     (hrestrict.trans_lt (hsmall.trans_le (ENNReal.ofReal_le_ofReal hε))) x' hx).1
   have hinc : ContMDiff ThreeModel ThreeModel ∞ inc := contMDiff_inclusion hs
   have hJ : ContMDiff ThreeModel ThreeModel ∞ (S.window ∘ inc) :=
     S.window_smooth.contMDiff.comp hinc
+  have hderiv (p : standardCapWindow Dstar) :
+      mfderiv ThreeModel ThreeModel (S.window ∘ inc) p =
+        mfderiv ThreeModel ThreeModel S.window (inc p) := by
+    have hd := mfderiv_comp p (S.window_smooth.contMDiff.mdifferentiableAt (by simp))
+      (hinc.mdifferentiableAt (by simp))
+    simp only [inc, mfderiv_opens_incl] at hd
+    dsimp only [TangentSpace] at hd ⊢
+    apply ContinuousLinearMap.ext
+    intro v
+    exact congrArg (fun f : ThreeSpace →L[ℝ] ThreeSpace => f v) hd
   have hlocal : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (S.window ∘ inc) :=
     DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv
       (S.window ∘ inc) hJ
       (fun p => by
-        have hd := mfderiv_comp p (S.window_smooth.contMDiff.mdifferentiableAt (by simp))
-          (hinc.mdifferentiableAt (by simp))
-        simp only [inc, mfderiv_opens_incl] at hd
-        dsimp only [TangentSpace] at hd ⊢
-        rw [hd]
+        rw [hderiv]
         exact (S.window_smooth.isImmersion.isImmersionAt (inc p)).mfderiv_injective (by simp))
       rfl
   have hinj : Function.Injective (S.window ∘ inc) := fun p q h => by
     have h' := S.window_smooth.isEmbedding.injective h
     exact Subtype.ext (congrArg (fun y : standardCapWindow D => y.val) h')
-  have heq := (curvature_of_injective_local_isometry ws.windowMetric
+  have heq : metricScalarAt ws.windowMetric x' =
+      metricScalarAt (scaleMetric S.neck.scale S.neck.scale_pos E.outputMetric)
+        ((S.window ∘ inc) x') := (curvature_of_injective_local_isometry ws.windowMetric
     (scaleMetric S.neck.scale S.neck.scale_pos E.outputMetric) (S.window ∘ inc) hlocal hinj
     (fun y v v' => by
       rw [scaleMetric_inner,
         StandardCap.CanonicalStaticInsertionWitness.restrictWindow_windowMetric]
       change w.windowMetric.inner (inc y) v v' = _
-      have hd := mfderiv_comp y (S.window_smooth.contMDiff.mdifferentiableAt (by simp))
-        (hinc.mdifferentiableAt (by simp))
-      simp only [inc, mfderiv_opens_incl] at hd
-      dsimp only [TangentSpace] at hd ⊢
-      rw [hd]
+      rw [hderiv]
       exact hinner (inc y) v v') x').1
   rw [metricScalarAt_scaleMetric] at heq
   have hx'eq : (S.window ∘ inc) x' = S.window x := rfl
-  have hnormalized : S.neck.scale * metricScalarAt ws.windowMetric x' =
-      metricScalarAt E.outputMetric (S.window x) := by
-    rw [heq, hx'eq, ← mul_assoc, mul_inv_cancel₀ S.neck.scale_pos.ne', one_mul]
-  have hlower := mul_le_mul_of_nonneg_left hscalar.le S.neck.scale_pos.le
-  rw [hnormalized, hpoint, ← S.scalar_eq E] at hlower
-  simpa only [div_eq_mul_inv, one_mul] using hlower
+  have hlower := scale_half_le_of_scalar_eq S.neck.scale_pos hscalar.le heq
+  simpa only [hx'eq, hpoint, ← S.scalar_eq E] using hlower
 
 theorem exists_uniform_presented_cap_scalar_abs_bound_of_canonical_window :
     ∃ C : ℝ, 0 < C ∧

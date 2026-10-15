@@ -70,8 +70,8 @@ theorem BoundaryGaf02ChainE.stage_ranks_BBP
       (letI := inducedMetricSpace S.completion.metric;
         dist q j.1 < 1000000 * Δ * S.rho j.1) →
       |S.slimEta_BIF j.1 q| < 6 * (10 ^ 5 * Δ) → stageRankAt_BBP C 2 q.val = 1) :=
-  ⟨fun j _ hq hη => C.stage_rank_eq_circle_BBP hβ2 hγ j hq hη,
-    fun j _ hq hη hh => C.stage_rank_eq_edge_BBP hσ hb j hq hη hh,
-    fun j _ hq hη => C.stage_rank_eq_slim_BBP j hq hη⟩
+  ⟨fun j q hq hη => C.stage_rank_eq_circle_BBP hβ2 hγ j (q := q) hq hη,
+    fun j q hq hη hh => C.stage_rank_eq_edge_BBP hσ hb j (q := q) hq hη hh,
+    fun j q hq hη => C.stage_rank_eq_slim_BBP j (q := q) hq hη⟩
 
 end DifferentialGeometry.Geometry.Collapse

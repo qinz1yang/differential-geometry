@@ -436,8 +436,8 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : E.IsAbsorbSeam j b)
     intro t u hu1 hu2
     rw [hΛn t u hu1 hu2, E.toTorus.pieceCollar_apply _ _
       (show (Manifold.halfSpaceOneLift (10 - u)).val 0 < 1 by
-        rw [liftVal_of_nonneg (by linarith)]
-        linarith), hnn]
+        rw [liftVal_of_nonneg (sub_nonneg.mpr hu2.le)]
+        linarith only [hu1, hδ1]), hnn]
   have hΛint : ∀ p : Torus × EuclideanHalfSpace 1, 0 < p.2.val 0 → p.2.val 0 < 10 →
       E.toTorus.cutCarrier.model.IsInteriorPoint (Λ p : E.toTorus.cutCarrier.Carrier) := by
     intro p hp0 hp
@@ -510,7 +510,8 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : E.IsAbsorbSeam j b)
   have hV2 : ∀ q : Torus × EuclideanHalfSpace 1, 10 ≤ q.2.val 0 → q.2.val 0 < 11 →
       (ℓ q).val = E.toTorus.seam j (ν q.1, seamSign b * (q.2.val 0 - 10)) := by
     intro q h1 h2
-    rw [hℓ2 q (not_lt.mpr h1), hseamR _ (seamSign_mem_signedCollarSource b _ (by linarith) h2)]
+    rw [hℓ2 q (not_lt.mpr h1),
+      hseamR _ (seamSign_mem_signedCollarSource b _ (by linarith only [h1]) h2)]
   have hV3 : ∀ q : Torus × EuclideanHalfSpace 1, 10 - δ < q.2.val 0 → q.2.val 0 < 10 →
       (ℓ q).val = E.toTorus.seam j (ν q.1, seamSign b * (q.2.val 0 - 10)) := by
     rintro ⟨t, w⟩ h1 h2
@@ -519,10 +520,10 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : E.IsAbsorbSeam j b)
     have hΛw := hΛn' (μ t) (w.val 0) h1 h2
     rw [halfSpaceOneLift_coord] at hΛw
     have hsrc : (Manifold.halfSpaceOneLift (10 - w.val 0)).val 0 < 1 := by
-      rw [liftVal_of_nonneg (by linarith)]
-      linarith
+      rw [liftVal_of_nonneg (sub_nonneg.mpr h2.le)]
+      linarith only [h1, hδ1]
     rw [hΛw, E.toTorus.cutMap_sideCollar_pairSide_eq j (!b) hsrc, hμ,
-      liftVal_of_nonneg (by linarith), seamSign_not]
+      liftVal_of_nonneg (sub_nonneg.mpr h2.le), seamSign_not]
     change E.toTorus.seam j (ν' (ν'.symm (ν t)), _) = _
     rw [Diffeomorph.apply_symm_apply,
       show -seamSign b * (10 - w.val 0) = seamSign b * (w.val 0 - 10) by ring]
@@ -530,7 +531,8 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : E.IsAbsorbSeam j b)
       ℓ q = E.toTorus.seamRegion _ hext hk j' (seamCoordinate ν b q) := by
     intro q h1 h2
     apply Subtype.ext
-    rw [seamCoordinate_apply, hseamR _ (seamSign_mem_signedCollarSource b _ (by linarith) h2)]
+    rw [seamCoordinate_apply,
+      hseamR _ (seamSign_mem_signedCollarSource b _ (by linarith only [h1, hδ1]) h2)]
     by_cases h3 : q.2.val 0 < 10
     · exact hV3 q h1 h3
     · exact hV2 q (not_lt.mp h3) h2
@@ -538,7 +540,8 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : E.IsAbsorbSeam j b)
       ℓ q = E.toTorus.crossRegion _ hext hk a (μ q.1, q.2) := by
     intro q hq
     apply Subtype.ext
-    rw [hℓ1 q (by linarith), E.toTorus.crossRegion_val _ hext hk a (p := (μ q.1, q.2))
+    rw [hℓ1 q (by linarith only [hq, hδ1]),
+      E.toTorus.crossRegion_val _ hext hk a (p := (μ q.1, q.2))
       (show q.2.val 0 < 1 from hq.trans_le hδ1)]
     change E.toTorus.cutMap (Λ (μ q.1, q.2) : E.toTorus.cutCarrier.Carrier) = _
     rw [hΛf' (μ q.1, q.2) hq]
@@ -546,16 +549,17 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : E.IsAbsorbSeam j b)
       ℓ q = F (c (q.1, Manifold.halfSpaceOneLift (q.2.val 0 - 10))) := by
     intro q h1 h2
     have hl : (Manifold.halfSpaceOneLift (q.2.val 0 - 10)).val 0 = q.2.val 0 - 10 :=
-      liftVal_of_nonneg (by linarith)
+      liftVal_of_nonneg (sub_nonneg.mpr h1)
     apply Subtype.ext
-    rw [hV2 q h1 h2, hV1 _ (by rw [hl]; linarith), hl]
+    rw [hV2 q h1 h2, hV1 _ (by rw [hl]; linarith only [h2]), hl]
   have hFc : ∀ p : Torus × EuclideanHalfSpace 1, p.2.val 0 < 1 →
       F (c p) = ℓ (p.1, Manifold.halfSpaceOneLift (p.2.val 0 + 10)) := by
     intro p hp
     have hl : (Manifold.halfSpaceOneLift (p.2.val 0 + 10)).val 0 = p.2.val 0 + 10 :=
-      liftVal_of_nonneg (by linarith [p.2.2])
+      liftVal_of_nonneg (by linarith only [p.2.2])
     apply Subtype.ext
-    rw [hV1 p hp, hV2 _ (by rw [hl]; linarith [p.2.2]) (by rw [hl]; linarith), hl,
+    rw [hV1 p hp, hV2 _ (by rw [hl]; linarith only [p.2.2])
+      (by rw [hl]; linarith only [hp]), hl,
       add_sub_cancel_right]
   have hFinj : Injective F := fun x y hxy =>
     Subtype.ext (h.injOn_cutMap hV x.property y.property (congrArg Subtype.val hxy))
@@ -597,10 +601,11 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : E.IsAbsorbSeam j b)
         have hsrc : q ∈ ((seamCoordinate ν b).trans
             (E.toTorus.seamRegion _ hext hk j')).source := by
           rw [PartialDiffeomorph.trans_source]
-          refine ⟨mem_seamCoordinate_source ν b (by linarith), ?_⟩
+          refine ⟨mem_seamCoordinate_source ν b (by linarith only [h10]), ?_⟩
           change seamCoordinate ν b q ∈ (E.toTorus.seamRegion _ hext hk j').source
           rw [E.toTorus.seamRegion_source, seamCoordinate_apply]
-          exact seamSign_mem_signedCollarSource b _ (by linarith) (by linarith)
+          exact seamSign_mem_signedCollarSource b _ (by linarith only [h10])
+            (by linarith only [hq])
         refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_
           (((seamCoordinate ν b).trans (E.toTorus.seamRegion _ hext hk j')).isLocalDiffeomorphAt
             _ _ ∞ hsrc)
@@ -608,7 +613,8 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : E.IsAbsorbSeam j b)
             10 - δ < q'.2.val 0 ∧ q'.2.val 0 < 11} :=
           (isOpen_lt continuous_const continuous_collarCoord).inter
             (isOpen_lt continuous_collarCoord continuous_const)
-        filter_upwards [hO.mem_nhds ⟨by linarith, by linarith⟩] with q' hq'
+        filter_upwards [hO.mem_nhds ⟨by linarith only [h10, hδ0],
+          by linarith only [hq]⟩] with q' hq'
         exact hℓseam q' hq'.1 hq'.2
   have hFloc : ∀ x, x ∉ c.target →
       IsLocalDiffeomorphAt E.toTorus.cutCarrier.model E.toTorus.cutCarrier.model ∞ F x := by
@@ -620,11 +626,11 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : E.IsAbsorbSeam j b)
     have hq11 : q.2.val 0 < 11 := by
       have := hq
       simp only [mem_ofPred_eq] at this
-      linarith
+      linarith only [this]
     have hq11' : q'.2.val 0 < 11 := by
       have := hq'
       simp only [mem_ofPred_eq] at this
-      linarith
+      linarith only [this]
     by_cases h1 : q.2.val 0 < 10 <;> by_cases h2 : q'.2.val 0 < 10
     · rw [hℓ1 q h1, hℓ1 q' h2] at he
       have h4 := Λ.toPartialEquiv.injOn ((hΛs (μ q.1, q.2)).mpr h1)
@@ -640,14 +646,14 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : E.IsAbsorbSeam j b)
       exact (hΛnot (μ q'.1, q'.2) h2 τ hτ).elim
     · rw [hℓV q (not_lt.mp h1) hq11, hℓV q' (not_lt.mp h2) hq11'] at he
       have hl : (Manifold.halfSpaceOneLift (q.2.val 0 - 10)).val 0 = q.2.val 0 - 10 :=
-        liftVal_of_nonneg (by linarith)
+        liftVal_of_nonneg (sub_nonneg.mpr (not_lt.mp h1))
       have hl' : (Manifold.halfSpaceOneLift (q'.2.val 0 - 10)).val 0 = q'.2.val 0 - 10 :=
-        liftVal_of_nonneg (by linarith)
-      have h3 := c.toPartialEquiv.injOn (hcsrc _ (by rw [hl]; linarith))
-        (hcsrc _ (by rw [hl']; linarith)) (hFinj he)
+        liftVal_of_nonneg (sub_nonneg.mpr (not_lt.mp h2))
+      have h3 := c.toPartialEquiv.injOn (hcsrc _ (by rw [hl]; linarith only [hq11]))
+        (hcsrc _ (by rw [hl']; linarith only [hq11'])) (hFinj he)
       have h4 := congrArg (fun p : Torus × EuclideanHalfSpace 1 => p.2.val 0) h3
       simp only [hl, hl'] at h4
-      exact Prod.ext (Prod.mk.inj h3).1 (halfSpace_ext (by linarith))
+      exact Prod.ext (Prod.mk.inj h3).1 (halfSpace_ext (by linarith only [h4]))
   have hdisj : ∀ x, x ∉ c.target → ∀ q : Torus × EuclideanHalfSpace 1,
       q.2.val 0 < 1 + 10 → F x ≠ ℓ q := by
     intro x hx q hq he
@@ -657,11 +663,11 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : E.IsAbsorbSeam j b)
         (congrArg Subtype.val he)
       exact hΛnot (μ q.1, q.2) h1 τ hτ
     · have hl : (Manifold.halfSpaceOneLift (q.2.val 0 - 10)).val 0 = q.2.val 0 - 10 :=
-        liftVal_of_nonneg (by linarith)
-      rw [hℓV q (not_lt.mp h1) (by linarith)] at he
+        liftVal_of_nonneg (sub_nonneg.mpr (not_lt.mp h1))
+      rw [hℓV q (not_lt.mp h1) (by linarith only [hq])] at he
       apply hx
       rw [hFinj he]
-      exact c.map_source' (hcsrc _ (by rw [hl]; linarith))
+      exact c.map_source' (hcsrc _ (by rw [hl]; linarith only [hq]))
   have hcover : ∀ y, (∃ x, x ∉ c.target ∧ F x = y) ∨
       ∃ q : Torus × EuclideanHalfSpace 1, q.2.val 0 < 1 + 10 ∧ ℓ q = y := by
     intro y
@@ -679,8 +685,8 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : E.IsAbsorbSeam j b)
         refine ⟨((c.symm ⟨z, hzi⟩).1,
           Manifold.halfSpaceOneLift ((c.symm ⟨z, hzi⟩).2.val 0 + 10)), ?_, ?_⟩
         · change (Manifold.halfSpaceOneLift _).val 0 < 1 + 10
-          rw [liftVal_of_nonneg (by linarith [(c.symm ⟨z, hzi⟩).2.2])]
-          linarith
+          rw [liftVal_of_nonneg (by linarith only [(c.symm ⟨z, hzi⟩).2.2])]
+          linarith only [hp1]
         · rw [← hFc _ hp1, PartialDiffeomorph.apply_symm_apply c hxc]
           exact Subtype.ext hz
       · exact Or.inl ⟨⟨z, hzi⟩, hxc, Subtype.ext hz⟩
@@ -690,7 +696,7 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : E.IsAbsorbSeam j b)
         have hp10 := (hΛs _).mp hp
         refine ⟨(μ.symm (Λ.symm ⟨z, hzi⟩).1, (Λ.symm ⟨z, hzi⟩).2), by
           change (Λ.symm ⟨z, hzi⟩).2.val 0 < 1 + 10
-          linarith, ?_⟩
+          linarith only [hp10], ?_⟩
         rw [hℓ1 (μ.symm (Λ.symm ⟨z, hzi⟩).1, (Λ.symm ⟨z, hzi⟩).2) hp10]
         change F' (Λ (μ (μ.symm (Λ.symm ⟨z, hzi⟩).1), (Λ.symm ⟨z, hzi⟩).2)) = y
         rw [Diffeomorph.apply_symm_apply, Prod.mk.eta, PartialDiffeomorph.apply_symm_apply Λ hy']

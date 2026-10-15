@@ -221,6 +221,54 @@ theorem ricciContractionKernelBilin_homSection_contMDiff (g₀ : SmoothRiemannia
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+private theorem ricciContractionSummandFib_apply_section_contMDiff
+    (g₀ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2)
+    {p q : Π b : M, TangentSpace I b}
+    (hp : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% p))
+    (hq : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% q))
+    (Y : Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun x : M => Tensor0SSpace 2 I x⟯) :
+    ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
+      (fun x : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
+        (E := fun z : M => Tensor0SSpace 2 I z) x
+        (ricciContractionSummandFib (I := I) g₀ S x (p x) (q x) (Y x))) := by
+  classical
+  have hscalar : ContMDiff I 𝓘(ℝ, ℝ) ∞
+      (fun x : M => Tensor0SSpace.toModel (Y x) ![(p x : E), (q x : E)]) := by
+    have h := TensorMultilinear.contMDiff_section_apply (n := 2)
+      (fun b' => Y b') Y.contMDiff
+      (![fun z => p z, fun z => q z])
+      (by
+        intro i
+        fin_cases i
+        · exact hp
+        · exact hq)
+    refine h.congr ?_
+    intro x
+    congr 1
+    funext i
+    fin_cases i <;> rfl
+  have hbilin : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
+      (fun x : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
+        (E := fun z : M => Tensor0SSpace 2 I z) x
+        (Tensor0SSpace.ofModel (I := I) (x := x)
+          (DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel E
+            (ricciContractionKernelBilin (I := I) g₀ S x (p x) (q x))))) :=
+    contMDiff_bilinSection_of_homSection (I := I)
+      (fun x => ricciContractionKernelBilin (I := I) g₀ S x (p x) (q x))
+      (ricciContractionKernelBilin_homSection_contMDiff (I := I) g₀ S hp hq)
+  have hsmul : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
+      (fun x : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
+        (E := fun z : M => Tensor0SSpace 2 I z) x
+        ((Tensor0SSpace.toModel (Y x) ![(p x : E), (q x : E)]) •
+          Tensor0SSpace.ofModel (I := I) (x := x)
+            (DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel E
+              (ricciContractionKernelBilin (I := I) g₀ S x (p x) (q x))))) :=
+    ContMDiff.smul_section hscalar hbilin
+  exact hsmul
+
+omit [CompactSpace M] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] in
+omit [SigmaCompactSpace M] in
 theorem ricciContractionBiContrFibFixedFrame_apply_section_contMDiff
     (g₀ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2)
     (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b)
@@ -231,83 +279,20 @@ theorem ricciContractionBiContrFibFixedFrame_apply_section_contMDiff
         (E := fun z : M => Tensor0SSpace 2 I z) x
         (ricciContractionBiContrFibFixedFrame (I := I) g₀ S B x (Y x))) := by
   classical
-  have hsummand : ∀ a b : Fin (Module.finrank ℝ E),
-      ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
-        (fun x : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
-          (E := fun z : M => Tensor0SSpace 2 I z) x
-          (ricciContractionSummandFib (I := I) g₀ S x (B a x) (B b x) (Y x))) := by
-    intro a b
-    have hscalar : ContMDiff I 𝓘(ℝ, ℝ) ∞
-        (fun x : M => Tensor0SSpace.toModel (Y x) ![(B a x : E), (B b x : E)]) := by
-      have h := TensorMultilinear.contMDiff_section_apply (n := 2)
-        (fun b' => Y b') Y.contMDiff
-        (![fun z => B a z, fun z => B b z])
-        (by
-          intro i
-          fin_cases i
-          · exact hB a
-          · exact hB b)
-      refine h.congr ?_
-      intro x
-      congr 1
-      funext i
-      fin_cases i <;> rfl
-    have hbilin := contMDiff_bilinSection_of_homSection (I := I)
-      (fun x => ricciContractionKernelBilin (I := I) g₀ S x (B a x) (B b x))
-      (ricciContractionKernelBilin_homSection_contMDiff (I := I) g₀ S (hB a) (hB b))
-    have hsmul := ContMDiff.smul_section (f := fun x : M =>
-        Tensor0SSpace.toModel (Y x) ![(B a x : E), (B b x : E)]) hscalar hbilin
-    refine hsmul.congr ?_
-    intro x
-    rfl
-  set T2 : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) →
-      Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯ :=
-    fun a b =>
-      { toFun := fun x : M => ricciContractionSummandFib (I := I) g₀ S x (B a x) (B b x) (Y x)
-        contMDiff_toFun := hsummand a b } with hT2_def
-  have hcoe1 : ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), T2 a b :
-      Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯) :
-        Π z : M, Tensor0SSpace 2 I z) =
-      ∑ a : Fin (Module.finrank ℝ E),
-        ((∑ b : Fin (Module.finrank ℝ E), T2 a b :
-          Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯) :
-            Π z : M, Tensor0SSpace 2 I z) :=
-    map_sum (ContMDiffSection.coeAddHom I (Tensor0SModel 2 ℝ E) ∞
-      (fun z : M => Tensor0SSpace 2 I z))
-      (fun a => ∑ b : Fin (Module.finrank ℝ E), T2 a b) Finset.univ
-  have hcoe2 : ∀ a : Fin (Module.finrank ℝ E),
-      ((∑ b : Fin (Module.finrank ℝ E), T2 a b :
-        Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯) :
-          Π z : M, Tensor0SSpace 2 I z) =
-      ∑ b : Fin (Module.finrank ℝ E), ((T2 a b : Π z : M, Tensor0SSpace 2 I z)) :=
-    fun a => map_sum (ContMDiffSection.coeAddHom I (Tensor0SModel 2 ℝ E) ∞
-      (fun z : M => Tensor0SSpace 2 I z)) (fun b => T2 a b) Finset.univ
-  have hStot := (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-    T2 a b).contMDiff
-  refine hStot.congr ?_
+  have hsum : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
+      (fun x : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
+        (E := fun z : M => Tensor0SSpace 2 I z) x
+        (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
+          ricciContractionSummandFib (I := I) g₀ S x (B a x) (B b x) (Y x))) := by
+    refine ContMDiff.sum_section (s := Finset.univ) (fun a _ => ?_)
+    refine ContMDiff.sum_section (s := Finset.univ) (fun b _ => ?_)
+    exact ricciContractionSummandFib_apply_section_contMDiff (I := I) g₀ S
+      (p := B a) (q := B b) (hB a) (hB b) Y
+  refine hsum.congr ?_
   intro x
   refine congrArg (TotalSpace.mk' (Tensor0SModel 2 ℝ E)
     (E := fun z : M => Tensor0SSpace 2 I z) x) ?_
-  have hval : (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), T2 a b :
-      Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯) x =
-      ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        ricciContractionSummandFib (I := I) g₀ S x (B a x) (B b x) (Y x) := by
-    have h1 : (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), T2 a b :
-        Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯) x =
-        ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-          T2 a b : Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯) :
-            Π z : M, Tensor0SSpace 2 I z) x := rfl
-    rw [h1, hcoe1, Finset.sum_apply]
-    refine Finset.sum_congr rfl (fun a _ => ?_)
-    rw [hcoe2 a, Finset.sum_apply]
-    rfl
-  rw [ricciContractionBiContrFibFixedFrame, sum_apply]
-  rw [show ∑ a : Fin (Module.finrank ℝ E), (∑ b : Fin (Module.finrank ℝ E),
-      ricciContractionSummandFib (I := I) g₀ S x (B a x) (B b x)) (Y x) =
-      ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        ricciContractionSummandFib (I := I) g₀ S x (B a x) (B b x) (Y x) from
-    Finset.sum_congr rfl (fun a _ => sum_apply _ _ _)]
-  rw [← hval]
+  simp only [ricciContractionBiContrFibFixedFrame, sum_apply]
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in

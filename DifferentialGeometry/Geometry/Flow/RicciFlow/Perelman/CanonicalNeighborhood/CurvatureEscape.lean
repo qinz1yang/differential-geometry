@@ -217,11 +217,19 @@ private theorem abs_sub_lt_div_of_escapeRadii {R d : ℝ} {k : ℕ} (hR : 0 < R)
   rw [abs_lt]
   constructor <;> linarith
 
-theorem subsequenceCurvatureEscape_of_positiveDistanceCurvatureEscape
-    {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (X : NormalizedSequence.{u} eps kappa sigma Phi) (h : PositiveDistanceCurvatureEscape X) :
-    SubsequenceCurvatureEscape X := by
-  obtain ⟨R, hR, hinner, houter⟩ := h
+private theorem exists_subsequence_escape_points {M : ℕ → Type u}
+    (distance curvature : ∀ i : ℕ, M i → ℝ) {R : ℝ} (hR : 0 < R)
+    (hinner : ∀ r : ℝ, 0 < r → r < R → ∃ C : ℝ, ∀ i : ℕ, ∀ y : M i,
+      distance i y < r → curvature i y ≤ C)
+    (houter : ∀ r : ℝ, R < r → ∀ C : ℝ, ∃ i : ℕ, ∃ y : M i,
+      distance i y < r ∧ C < curvature i y)
+    (hprefix : ∀ N : ℕ, ∃ C : ℝ, ∀ i : ℕ, i < N → ∀ y : M i,
+      curvature i y ≤ C) :
+    ∃ (subseq : ℕ → ℕ), StrictMono subseq ∧ ∃ points : ∀ k : ℕ, M (subseq k),
+      Filter.Tendsto (fun k : ℕ => distance (subseq k) (points k))
+        Filter.atTop (nhds R) ∧
+      Filter.Tendsto (fun k : ℕ => curvature (subseq k) (points k))
+        Filter.atTop Filter.atTop := by
   have hRin_pos : ∀ k : ℕ, 0 < R * (((k : ℝ) + 1) / ((k : ℝ) + 2)) := by
     intro k
     have hk : 0 < ((k : ℝ) + 1) / ((k : ℝ) + 2) := by positivity
@@ -238,47 +246,47 @@ theorem subsequenceCurvatureEscape_of_positiveDistanceCurvatureEscape
       rw [lt_div_iff₀ (by positivity)]
       linarith
     nlinarith
-  have hbound : ∀ k : ℕ, ∃ C : ℝ, ∀ i : ℕ, ∀ y : (X.term i).M,
-      metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y <
+  have hbound : ∀ k : ℕ, ∃ C : ℝ, ∀ i : ℕ, ∀ y : M i,
+      distance i y <
         R * (((k : ℝ) + 1) / ((k : ℝ) + 2)) →
-      (X.term i).S.scalar 0 y ≤ C :=
+      curvature i y ≤ C :=
     fun k => hinner _ (hRin_pos k) (hRin_lt k)
   let Cb : ℕ → ℝ := fun k => Classical.choose (hbound k)
-  have hCb : ∀ (k : ℕ) (i : ℕ) (y : (X.term i).M),
-      metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y <
+  have hCb : ∀ (k : ℕ) (i : ℕ) (y : M i),
+      distance i y <
         R * (((k : ℝ) + 1) / ((k : ℝ) + 2)) →
-      (X.term i).S.scalar 0 y ≤ Cb k :=
+      curvature i y ≤ Cb k :=
     fun k => Classical.choose_spec (hbound k)
   let T : ℕ → ℝ := fun k => max ((k : ℝ) + 1) (Cb k)
-  have hgood : ∀ k N : ℕ, ∃ i : ℕ, N ≤ i ∧ ∃ y : (X.term i).M,
+  have hgood : ∀ k N : ℕ, ∃ i : ℕ, N ≤ i ∧ ∃ y : M i,
       R * (((k : ℝ) + 1) / ((k : ℝ) + 2)) ≤
-          metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y ∧
-      metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y <
+          distance i y ∧
+      distance i y <
           R * (((k : ℝ) + 2) / ((k : ℝ) + 1)) ∧
-      (k : ℝ) < (X.term i).S.scalar 0 y := by
+      (k : ℝ) < curvature i y := by
     intro k N
     by_contra hcon
-    have hcon' : ∀ i : ℕ, N ≤ i → ∀ y : (X.term i).M,
-        metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y <
+    have hcon' : ∀ i : ℕ, N ≤ i → ∀ y : M i,
+        distance i y <
           R * (((k : ℝ) + 2) / ((k : ℝ) + 1)) →
-        (X.term i).S.scalar 0 y ≤ T k := by
+        curvature i y ≤ T k := by
       intro i hi y hy
       by_cases hlo : R * (((k : ℝ) + 1) / ((k : ℝ) + 2)) ≤
-          metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y
+          distance i y
       · by_contra hge
-        have hgt : (k : ℝ) < (X.term i).S.scalar 0 y := by
+        have hgt : (k : ℝ) < curvature i y := by
           have hk : (k : ℝ) ≤ T k :=
             le_trans (by linarith) (le_max_left ((k : ℝ) + 1) (Cb k))
           linarith [lt_of_not_ge hge]
         exact hcon ⟨i, hi, ⟨y, hlo, hy, hgt⟩⟩
-      · have hlt : metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y <
+      · have hlt : distance i y <
             R * (((k : ℝ) + 1) / ((k : ℝ) + 2)) := lt_of_not_ge hlo
         exact le_trans (hCb k i y hlt) (le_max_right ((k : ℝ) + 1) (Cb k))
-    obtain ⟨B, hB⟩ := exists_scalar_le_prefix X N
-    have hbdd : ∀ (i : ℕ) (y : (X.term i).M),
-        metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y <
+    obtain ⟨B, hB⟩ := hprefix N
+    have hbdd : ∀ (i : ℕ) (y : M i),
+        distance i y <
           R * (((k : ℝ) + 2) / ((k : ℝ) + 1)) →
-        (X.term i).S.scalar 0 y ≤ max B (T k) := by
+        curvature i y ≤ max B (T k) := by
       intro i y hy
       by_cases hi : i < N
       · exact le_trans (hB i hi y) (le_max_left B (T k))
@@ -293,41 +301,51 @@ theorem subsequenceCurvatureEscape_of_positiveDistanceCurvatureEscape
     intro k
     have h := (Classical.choose_spec (hgood (k + 1) (I k + 1))).1
     exact Nat.lt_of_succ_le h
-  have hpoint : ∀ k : ℕ, ∃ y : (X.term (I k)).M,
+  have hpoint : ∀ k : ℕ, ∃ y : M (I k),
       R * (((k : ℝ) + 1) / ((k : ℝ) + 2)) ≤
-          metricDistance ((X.term (I k)).S.base.metric 0) (X.term (I k)).basepoint y ∧
-      metricDistance ((X.term (I k)).S.base.metric 0) (X.term (I k)).basepoint y <
+          distance (I k) y ∧
+      distance (I k) y <
           R * (((k : ℝ) + 2) / ((k : ℝ) + 1)) ∧
-      (k : ℝ) < (X.term (I k)).S.scalar 0 y := by
+      (k : ℝ) < curvature (I k) y := by
     intro k
     cases k with
     | zero => exact (Classical.choose_spec (hgood 0 0)).2
     | succ k => exact (Classical.choose_spec (hgood (k + 1) (I k + 1))).2
-  let pts : ∀ k : ℕ, (X.term (I k)).M := fun k => Classical.choose (hpoint k)
+  let pts : ∀ k : ℕ, M (I k) := fun k => Classical.choose (hpoint k)
   have hpts : ∀ k : ℕ,
       R * (((k : ℝ) + 1) / ((k : ℝ) + 2)) ≤
-          metricDistance ((X.term (I k)).S.base.metric 0) (X.term (I k)).basepoint (pts k) ∧
-      metricDistance ((X.term (I k)).S.base.metric 0) (X.term (I k)).basepoint (pts k) <
+          distance (I k) (pts k) ∧
+      distance (I k) (pts k) <
           R * (((k : ℝ) + 2) / ((k : ℝ) + 1)) ∧
-      (k : ℝ) < (X.term (I k)).S.scalar 0 (pts k) :=
+      (k : ℝ) < curvature (I k) (pts k) :=
     fun k => Classical.choose_spec (hpoint k)
   have hpts_abs : ∀ k : ℕ,
-      |metricDistance ((X.term (I k)).S.base.metric 0) (X.term (I k)).basepoint (pts k) - R| <
+      |distance (I k) (pts k) - R| <
         R / ((k : ℝ) + 1) :=
     fun k => abs_sub_lt_div_of_escapeRadii hR (hpts k).1 (hpts k).2.1
   have hlim : Filter.Tendsto (fun k : ℕ => R / ((k : ℝ) + 1)) Filter.atTop (nhds 0) := by
     simpa [div_eq_mul_inv, one_div, mul_zero] using
       (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul R
   have habs : Filter.Tendsto (fun k : ℕ =>
-      |metricDistance ((X.term (I k)).S.base.metric 0) (X.term (I k)).basepoint (pts k) - R|)
+      |distance (I k) (pts k) - R|)
       Filter.atTop (nhds 0) :=
     squeeze_zero (fun k => abs_nonneg _) (fun k => (hpts_abs k).le) hlim
-  refine ⟨R, I, hR, strictMono_nat_of_lt_succ hI_lt, hinner, pts, ?_, ?_⟩
+  refine ⟨I, strictMono_nat_of_lt_succ hI_lt, pts, ?_, ?_⟩
   · refine Metric.tendsto_nhds.mpr (fun eps heps => ?_)
     filter_upwards [habs.eventually (eventually_lt_nhds heps)] with k hk
     rwa [Real.dist_eq]
   · refine Filter.tendsto_atTop_atTop.mpr (fun b => ⟨Nat.ceil b, fun k hk => ?_⟩)
     exact le_trans (Nat.le_ceil b) (le_trans (by exact_mod_cast hk) (le_of_lt (hpts k).2.2))
+
+theorem subsequenceCurvatureEscape_of_positiveDistanceCurvatureEscape
+    {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
+    (X : NormalizedSequence.{u} eps kappa sigma Phi) (h : PositiveDistanceCurvatureEscape X) :
+    SubsequenceCurvatureEscape X := by
+  obtain ⟨R, hR, hinner, houter⟩ := h
+  obtain ⟨I, hI, pts, hdist, hcurv⟩ := exists_subsequence_escape_points
+    (fun i y => metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y)
+    (fun i y => (X.term i).S.scalar 0 y) hR hinner houter (exists_scalar_le_prefix X)
+  exact ⟨R, I, hR, hI, hinner, pts, hdist, hcurv⟩
 
 theorem not_boundedAtDistance_of_subsequenceCurvatureEscape
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} {X : NormalizedSequence.{u} eps kappa sigma Phi}

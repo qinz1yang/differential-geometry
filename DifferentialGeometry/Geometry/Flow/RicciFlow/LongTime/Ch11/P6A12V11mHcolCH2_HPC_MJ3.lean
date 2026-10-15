@@ -645,21 +645,23 @@ theorem a12EnhancedFull_v11m_hpc_hcol_V11_CH2_HPC_MJ3
     lt_min (lt_min (lt_min (εSel_pos_W9S.{u} Γ Γf) hε₀G) hε₁)
       (lt_min GC.LongTime.Ch11.εProf_pos_C11E.{u} (GC.LongTime.Ch11.epsilon0_pos_C11FR.{u} _ _ _ _))
   obtain ⟨Rn, mn, hslot⟩ := GC.LongTime.Ch11.hspineTwoLevelTime_of_recent_PB_CXW_CH2.{u} P g
-  refine GC.LongTime.Ch11.a12EnhancedFull_of_v8_collar_actual_hcap_CH2_HPC P g Rn mn hslot
+  exact GC.LongTime.Ch11.a12EnhancedFull_of_v8_collar_actual_hcap_CH2_HPC P g Rn mn hslot
     (hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11m_hcap_hcol_V11_CH2_HPC_MJ3 P g e' hpos
       (fun _ _ => 4) (fun _ _ => le_rfl)
-      ?_ ?_ (hinit_slot_P6HI P g e') (hrecT_slot_P6HI P g e')
+      (fun {pB Γ Γf} hfine he1 he2 Cdist εR T hbud hS F q hFT hq hacc =>
+        @hresJF pB Γ Γf hfine he1 he2 Cdist εR T hbud hS F q hFT hq
+          (hacc.trans (hm Γ Γf)))
+      (fun {pB Γ Γf} hfine he1 he2 Cdist εR T hbud hS F q hFT hq hacc =>
+        @hresJF8 pB Γ Γf hfine he1 he2 Cdist εR T hbud hS F q hFT hq
+          (hacc.trans (hm Γ Γf)))
+      (hinit_slot_P6HI P g e') (hrecT_slot_P6HI P g e')
       (hDL P g e' (fun _ _ => (min_le_left _ _).trans (min_le_right _ _))
         (hGate P g e'
           (fun _ _ => (min_le_left _ _).trans ((min_le_left _ _).trans (min_le_right _ _)))
-          (fun _ _ => min_le_right _ _) ?_)))
-  · intro pB Γ Γf hfine he1 he2 Cdist εR T hbud hS F q hFT hq hacc
-    exact hresJF hfine he1 he2 Cdist εR T hbud hS F q hFT hq (hacc.trans (hm Γ Γf))
-  · intro pB Γ Γf hfine he1 he2 Cdist εR T hbud hS F q hFT hq hacc
-    exact hresJF8 hfine he1 he2 Cdist εR T hbud hS F q hFT hq (hacc.trans (hm Γ Γf))
-  · intro pB Γ Γf hfine he1 he2 Cdist εR T hbud hS F q hFT hq hacc
-    exact hTRs hfine he1 he2 Cdist εR T hbud hS F q hFT hq
-      (hacc.trans (min_le_min (min_le_left _ _) le_rfl))
+          (fun _ _ => min_le_right _ _)
+          (fun {pB Γ Γf} hfine he1 he2 Cdist εR T hbud hS F q hFT hq hacc =>
+            @hTRs pB Γ Γf hfine he1 he2 Cdist εR T hbud hS F q hFT hq
+              (hacc.trans (min_le_min (min_le_left _ _) le_rfl))))))
 
 /-- consumer：任意 9 binder 实参 ⇒ A12′ 结论（`_hTRs ⇒ _hdistLA`：`hdistLA_win_of_TRs_DLW_CH2`）。 -/
 theorem a12_v11m_hpc_hcol_apply_V11_CH2_HPC_MJ3 (P : OrientedThreeStage.{u}) (g : P.Metric) :

@@ -289,7 +289,8 @@ theorem lc88_boundary_packets_BFR_out_BQ
         (∀ n, curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ n)) →
       ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ Lmax : ℝ, 0 < Lmax → ∀ᶠ n in atTop,
         BoundaryPacketsOutBFR_BQ (W n) (g n) K A (boundaryCounterexampleRatio δ₀ n) (B n) (n : ℝ)
-          Λ w β Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λ' βd εN :=
-  lc88_boundary_packets_BFR_BCG5 K hK A hA
+          Λ w β Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λ' βd εN := by
+  delta BoundaryPacketsOutBFR_BQ
+  exact lc88_boundary_packets_BFR_BCG5 K hK A hA
 
 end DifferentialGeometry.Geometry.Collapse

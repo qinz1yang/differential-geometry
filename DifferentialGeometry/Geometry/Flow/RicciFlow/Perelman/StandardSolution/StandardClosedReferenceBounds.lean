@@ -115,15 +115,18 @@ private theorem standard_closed_transport_bounds
       SourceMetricCovariantLipschitzBounds Φ P.metric hsrc htgt 0 τ := by
   have hcov (N j : ℕ) (t : ℝ) (ht : t ∈ Icc 0 τ) (y : SourceDomain Φ j) :
       metricCovDerivNorm N (sourceMetric Φ hsrc htgt j t) (sourceMetricRestriction Φ P.metric j) y ≤ C N := by
-    rw [← hinit j, standard_closed_canonical_metric, standard_closed_canonical_metric,
+    rw [← hinit j, standard_closed_canonical_metric Φ hsrc htgt j t,
+      standard_closed_canonical_metric Φ hsrc htgt j 0,
       metricCovDerivNorm_pullback, covNorm_restrictOpen]
     exact hc j N t ht _
   have hlip (N j : ℕ) (s : ℝ) (hs : s ∈ Icc 0 τ)
       (t : ℝ) (ht : t ∈ Icc 0 τ) (y : SourceDomain Φ j) :
       metricDerivNorm N (sourceMetric Φ hsrc htgt j s) (sourceMetric Φ hsrc htgt j t)
         (sourceMetricRestriction Φ P.metric j) y ≤ L N * |s - t| := by
-    rw [← hinit j, standard_closed_canonical_metric, standard_closed_canonical_metric,
-      standard_closed_canonical_metric, metricDerivNorm_pullback, metricDerivNorm_restrictOpen]
+    rw [← hinit j, standard_closed_canonical_metric Φ hsrc htgt j s,
+      standard_closed_canonical_metric Φ hsrc htgt j t,
+      standard_closed_canonical_metric Φ hsrc htgt j 0,
+      metricDerivNorm_pullback, metricDerivNorm_restrictOpen]
     exact hl j N s hs t ht _
   constructor
   · intro j
@@ -134,8 +137,8 @@ private theorem standard_closed_transport_bounds
       (targetOpen Φ j) (V := univ) (fun _ _ => mem_univ _)
     have hp := metricUniformEquivalentOn_pullback univ _ _ Λ hr
       (sourceTargetDiff Φ j) (V := univ) (fun _ _ => mem_univ _)
-    rw [← standard_closed_canonical_metric Φ hsrc htgt,
-      ← standard_closed_canonical_metric Φ hsrc htgt, hinit j] at hp
+    rw [← standard_closed_canonical_metric Φ hsrc htgt j 0,
+      ← standard_closed_canonical_metric Φ hsrc htgt j t, hinit j] at hp
     exact hp
   · constructor
     · intro N

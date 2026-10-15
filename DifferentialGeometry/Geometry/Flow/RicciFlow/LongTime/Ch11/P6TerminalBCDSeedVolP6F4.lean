@@ -716,10 +716,31 @@ theorem hfootE_of_localSupplies_seedVol_P6F4 {P : OrientedThreeStage.{u}} {g : P
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
           Nonempty (((Kh k).event (i k)).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk) := by
-  exact hfootE_of_terminalBCD_seedVol_P6F4 hε0 hε hC1f hC2f hm0 hm1 hkk
-    (hBCDE_of_localBCD_seedVol_P6F4
-      (hlocBCD_of_localSupplies_P6F3 hεle hκ hphi hmargin hrecords hpinch hderivL hgradL hkappaL)
-      hscaleSep)
+  obtain ⟨QA, hQA, hloc⟩ := hlocBCD_of_localSupplies_P6F3
+    (P := P) (g := g) (F := F) (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
+    (Aseed := Aseed) (κ := κ) (Cg := Cg) (Cder := Cder) (Cgrad := Cgrad) (phi := phi)
+    hεle hκ hphi hmargin hrecords hpinch hderivL hgradL hkappaL
+    (|17 / 16 * (8 * C1f + 3 * ((ε / 2)⁻¹ + 7) * Real.sqrt C2f)| + 1) (by positivity)
+  intro ind c hc Kh Tn pT hTc aSeed haT hclock h1 hsm hvol seedTrace σ y R hsT has L hRdef hRpos hRr
+    hL hsel hgood hwin hwin' hroom hradii i hi
+  have hB := hloc ind c hc Tn pT hTc aSeed haT hclock h1 hsm hvol seedTrace σ y R hsT has L
+    hRdef hRpos hRr hL hsel hgood hwin hwin' hroom hradii i hi
+  have hS := hscaleSep QA hQA ind c hc Tn pT hTc aSeed haT hclock h1 hsm seedTrace σ y R hsT has L
+    hRdef hRpos hRr hL hsel hgood hwin hwin' hroom hradii i hi
+  filter_upwards [hB, hS] with k hb hs
+  intro p' q hq hcross
+  obtain ⟨pp, Rc, hδ, hsc⟩ := hs
+  have hsq : 0 < Real.sqrt (R k) := Real.sqrt_pos.mpr (hRpos k)
+  have hRq : R k = metricScalarAt ((Kh k).event (i k)).outputMetric q :=
+    (hRdef k).trans ((Kh k).scalar_eq_of_heq_P6PF (i k) (hi k) hq)
+  refine (Kh k).footprintData_of_terminalBCD_P6PF (i k) hε0 hε hC1f hC2f hm0 hm1 hkk hcross
+    (lt_of_lt_of_eq (hRpos k) hRq)
+    ⟨pp, Rc, QA * R k,
+      (|17 / 16 * (8 * C1f + 3 * ((ε / 2)⁻¹ + 7) * Real.sqrt C2f)| + 1) / Real.sqrt (R k),
+      hδ, hsc, ?_, hb p' q hq hcross⟩
+  rw [← hRq, ← mul_div_assoc]
+  exact (div_lt_div_iff_of_pos_right hsq).mpr
+    (lt_of_le_of_lt (le_abs_self _) (lt_add_one _))
 
 /-- **G1 ∀Aseed 形（`_P6F4`，PROVISIONAL）**：槽 `hfootE′ := ∀ Aseed, 1 < Aseed → hfootE′(Aseed)`
 （HP3 stage 孪生及其透传链消费的形）。κ 依赖 Aseed（FRESH 的 κ = κ(A)）⇒ binder `hkappaLA : ∀ Aseed > 1, ∃ κ > 0,

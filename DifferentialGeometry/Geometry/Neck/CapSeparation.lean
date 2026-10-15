@@ -30,15 +30,15 @@ theorem SpatialNeck.set_subset_image_slab_of_intersects_unit_slab
   have hwindow : x ∈ nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) := by
     apply image_mono _ hx
     intro z hz
-    exact ⟨hz.1, by constructor <;> linarith [hz.2.1, hz.2.2]⟩
+    exact ⟨hz.1, by constructor <;> linarith only [hunit, hz.2.1, hz.2.2]⟩
   have hlow := (nk.scalar_bounds_on_image_window hwindow).1
   have hupper := hscalar x hxK
   have hQ : metricScalarAt g p ≤ 2 * C * q := by
-    nlinarith [nk.Q_pos]
+    nlinarith only [heps, hlow, hupper, nk.Q_pos]
   refine ⟨hQ, ?_⟩
   have hratio : 0 < metricScalarAt g p / q := div_pos nk.Q_pos hq
   have hratioC : metricScalarAt g p / q ≤ 2 * C := by
-    exact (div_le_iff₀ hq).mpr (by nlinarith [hQ])
+    exact (div_le_iff₀ hq).mpr hQ
   let gq := DifferentialGeometry.scaleMetric q hq g
   let gQ := DifferentialGeometry.scaleMetric (metricScalarAt g p) nk.Q_pos g
   have hg : gQ = DifferentialGeometry.scaleMetric (metricScalarAt g p / q) hratio gq := by
@@ -52,11 +52,11 @@ theorem SpatialNeck.set_subset_image_slab_of_intersects_unit_slab
       apply (Real.sqrt_le_iff).mpr
       constructor
       · norm_num
-      · linarith [nk.eps_small]
+      · linarith only [nk.eps_small]
     have hball : x ∈ riemannianClosedBallOf g p (14 / Real.sqrt (metricScalarAt g p)) :=
       hb.trans (ENNReal.ofReal_le_ofReal (by
         apply div_le_div_of_nonneg_right _ (Real.sqrt_nonneg _)
-        nlinarith))
+        nlinarith only [hsqrt]))
     have hscale := riemannianClosedBallOf_scaleMetric (metricScalarAt g p) nk.Q_pos g p
       (14 / Real.sqrt (metricScalarAt g p))
     rw [mul_div_cancel₀ _ (Real.sqrt_pos.mpr nk.Q_pos).ne'] at hscale
@@ -80,7 +80,7 @@ theorem SpatialNeck.set_subset_image_slab_of_intersects_unit_slab
   change riemannianEDistOf gQ p y < ENNReal.ofReal (2 * (15 + Real.sqrt (2 * C) * D) / 2)
   apply hbound.trans_lt
   apply (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr
-  linarith
+  linarith only
 
 private local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 private local instance : ConnectedSpace (Sphere 2) :=

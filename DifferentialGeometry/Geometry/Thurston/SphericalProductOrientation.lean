@@ -91,6 +91,31 @@ private instance puncturedSpaceConnected : ConnectedSpace U3 := by
     simp) 0
   exact isConnected_iff_connectedSpace.mp h
 
+private theorem det_pos_of_orientation_agreement
+    (a c : Orientation ℝ E3 (Fin 3)) (L R D : E3 ≃ₗ[ℝ] E3)
+    (hchain : L = D.trans R)
+    (hconst : (Orientation.map (Fin 3) L a = c) =
+      (Orientation.map (Fin 3) R a = c)) :
+    0 < LinearMap.det (D : E3 →ₗ[ℝ] E3) := by
+  have hcard : Fintype.card (Fin 3) = Module.finrank ℝ E3 := by simp
+  rcases Orientation.eq_or_eq_neg (Orientation.map (Fin 3) D a) a hcard with hpos | hneg
+  · exact (Orientation.map_eq_iff_det_pos _ D hcard).mp hpos
+  exfalso
+  have hmap : Orientation.map (Fin 3) L a = -Orientation.map (Fin 3) R a := by
+    rw [hchain, orientation_map_trans_fin, hneg, Orientation.map_neg]
+  generalize Orientation.map (Fin 3) L a = b at hmap hconst
+  generalize Orientation.map (Fin 3) R a = d at hmap hconst
+  rcases Orientation.eq_or_eq_neg b c hcard with h1 | h1
+  · have h2 : d = c := hconst ▸ h1
+    rw [hmap, h2] at h1
+    exact Module.Ray.ne_neg_self c h1.symm
+  · rcases Orientation.eq_or_eq_neg d c hcard with h2 | h2
+    · have h3 : b = c := hconst.symm ▸ h2
+      rw [h3] at h1
+      exact Module.Ray.ne_neg_self c h1
+    · rw [hmap, h2] at h1
+      exact Module.Ray.ne_neg_self (-c) h1.symm
+
 section Orientation
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold (𝓡 3) ∞ M]
@@ -143,28 +168,9 @@ theorem det_mfderiv_puncturedCylinderAct_pos (o : ManifoldOrientation (𝓡 3) M
   have hFu : ori (ψ u) = ori u := by
     change oM (F (ψ u)) = oM (F u)
     rw [show F (ψ u) = F u from congrFun hFψ u]
-  have hcard : Fintype.card (Fin 3) = Module.finrank ℝ E3 := by simp
-  rcases Orientation.eq_or_eq_neg (Orientation.map (Fin 3) D standardOrientation)
-    standardOrientation hcard with hpos | hneg
-  · exact (Orientation.map_eq_iff_det_pos _ D hcard).mp hpos
-  exfalso
-  have hmapu : Orientation.map (Fin 3) (ℓ u) standardOrientation =
-      -Orientation.map (Fin 3) (ℓ (ψ u)) standardOrientation := by
-    rw [hchain, orientation_map_trans_fin, hneg, Orientation.map_neg]
   rw [hFu] at hconst
-  generalize Orientation.map (Fin 3) (ℓ u) standardOrientation = a at hmapu hconst
-  generalize Orientation.map (Fin 3) (ℓ (ψ u)) standardOrientation = b at hmapu hconst
-  generalize ori u = c at hconst
-  rcases Orientation.eq_or_eq_neg a c hcard with h1 | h1
-  · have h2 : b = c := hconst ▸ h1
-    rw [hmapu, h2] at h1
-    exact Module.Ray.ne_neg_self c h1.symm
-  · rcases Orientation.eq_or_eq_neg b c hcard with h2 | h2
-    · have h3 : a = c := hconst.symm ▸ h2
-      rw [h3] at h1
-      exact Module.Ray.ne_neg_self c h1
-    · rw [hmapu, h2] at h1
-      exact Module.Ray.ne_neg_self (-c) h1.symm
+  exact det_pos_of_orientation_agreement standardOrientation (ori u)
+    (ℓ u) (ℓ (ψ u)) D hchain hconst
 
 private def unitPoint : U3 :=
   ⟨EuclideanSpace.single (0 : Fin 3) (1 : ℝ), by

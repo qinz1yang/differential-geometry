@@ -266,21 +266,23 @@ theorem exists_horn_first_scalar_level_inner_scalar_bound_tolerance :
   have hεeta : ε ≤ eta := hε.trans (min_le_left _ _)
   have hbase : 0 < Λ * (P.coreRadius ^ 2)⁻¹ :=
     mul_pos (zero_lt_one.trans_le P.Lambda_ge_one) (inv_pos.mpr (sq_pos_of_pos P.coreRadius_pos))
-  have hQpos : 0 < Q := by linarith
-  have hε1 : 1 ≤ ε⁻¹ := ((one_lt_inv₀ P.epsilon_pos).mpr (by linarith : ε < 1)).le
+  have hQpos : 0 < Q := by linarith only [hbase, hQ]
+  have hε1 : 1 ≤ ε⁻¹ :=
+    ((one_lt_inv₀ P.epsilon_pos).mpr (by linarith only [hεsmall] : ε < 1)).le
   have hfloor : 1 ≤ ⌊ε⁻¹⌋₊ := Nat.le_floor (by exact_mod_cast hε1)
   obtain ⟨t,ht,y,δ,k,N,hcenter,hscale,hδ,hk,hbefore,hlevel⟩ :=
-    P.exists_neck_at_horn_first_scalar_level c e (Q := Q) (by linarith)
-  have hk2 : 2 ≤ k := by omega
+    P.exists_neck_at_horn_first_scalar_level c e (Q := Q)
+      (by linarith only [hbase, hQ])
+  have hk2 : 2 ≤ k := (Nat.add_le_add_right hfloor 1).trans hk
   have hδsmall : δ ≤ 1 / 8646 := hδ.trans hεsmall
   have hNscale : Λ * (P.coreRadius ^ 2)⁻¹ < (1 - 4323 * δ) * N.scale := by
     rw [hscale]
-    nlinarith [mul_le_mul_of_nonneg_right hδsmall hQpos.le]
+    nlinarith only [hQ, mul_le_mul_of_nonneg_right hδsmall hQpos.le]
   have hNpos : N.center ∈ P.horn c e '' (univ ×ˢ Ioi (0 : ℝ)) := by
     rw [hcenter]
     exact ⟨(y,t),⟨mem_univ _,ht⟩,rfl⟩
   obtain ⟨Θ,hΘ,hmap⟩ := P.exists_neck_coordinates_in_horn_of_base_scalar_bound c e N
-    hk2 (by linarith) hNpos hNscale
+    hk2 (by linarith only [hδsmall]) hNpos hNscale
   obtain ⟨p,R,hR,hfrontl,hfrontr,hcll,hclr,hfullcompact,hcompact,hlo,hhi,hband⟩ :=
     hseparate P hεeta c e N hδ ((Nat.ceil_le_floor_add_one ε⁻¹).trans hk) Θ hΘ hmap
   have hprefix : ∀ s ∈ Icc 0 t, ∀ z : Sphere 2,
@@ -297,7 +299,10 @@ theorem exists_horn_first_scalar_level_inner_scalar_bound_tolerance :
     have hb := (normalized_neck_scalar_bounds_of_small N hk2 hδsmall
       (TopologicalSpace.Opens.inclusion (neckCentralOpen_le_buffer δ)
         ⟨(z,0),mem_univ _,neg_lt_zero.mpr (inv_pos.mpr N.delta_pos),inv_pos.mpr N.delta_pos⟩)
-      (by change -δ⁻¹ ≤ 0 ∧ 0 ≤ δ⁻¹; constructor <;> linarith [inv_pos.mpr N.delta_pos])).2
+      (by
+        change -δ⁻¹ ≤ 0 ∧ 0 ≤ δ⁻¹
+        exact ⟨neg_nonpos.mpr (inv_pos.mpr N.delta_pos).le,
+          (inv_pos.mpr N.delta_pos).le⟩)).2
     simpa only [hscale] using hb
   refine ⟨t,ht,y,δ,k,N,hcenter,hscale,hδ,hk,hbefore,hprefix,Θ,hΘ,hmap,
     p,R,hR,hcll,hclr,hfullcompact,hlo,hhi,?_⟩
@@ -315,14 +320,14 @@ theorem exists_horn_first_scalar_level_inner_scalar_bound_tolerance :
     obtain ⟨δx,kx,Nx,hNxcenter,hδx,hkx⟩ := P.horn_spatial_neck c e _ hxin
     have hNxscale : Nx.scale = metricScalarAt D.terminal.metric (P.horn c e x.val) := by
       rw [Nx.scale_scalar,hNxcenter]
-    have hkx2 : 2 ≤ kx := by omega
+    have hkx2 : 2 ≤ kx := (Nat.add_le_add_right hfloor 1).trans hkx
     have hδxsmall : δx ≤ 1 / 8646 := hδx.trans hεsmall
     have hNxscalegap : Λ * (P.coreRadius ^ 2)⁻¹ < (1 - 4323 * δx) * Nx.scale := by
       have hb := mul_le_mul_of_nonneg_right hδxsmall Nx.scale_pos.le
-      rw [hNxscale] at *
-      nlinarith
+      rw [hNxscale] at hb ⊢
+      nlinarith only [hQ, hQpos, hxhigh, hb]
     obtain ⟨Θx,hΘx,hmapx⟩ := P.exists_neck_coordinates_in_horn_of_base_scalar_bound c e Nx
-      hkx2 (by linarith) (hNxcenter.symm ▸ hxpos) hNxscalegap
+      hkx2 (by linarith only [hδxsmall]) (hNxcenter.symm ▸ hxpos) hNxscalegap
     obtain ⟨px,Rx,hRx,hxfrontl,hxfrontr,hxcll,hxclr,hxfullcompact,hxcompact,hxlo,hxhi,hxband⟩ :=
       hseparate P hεeta c e Nx hδx ((Nat.ceil_le_floor_add_one ε⁻¹).trans hkx) Θx hΘx hmapx
     let T := range (fun q : Sphere 2 => Θx ⟨(q,0),mem_univ _,
@@ -333,9 +338,12 @@ theorem exists_horn_first_scalar_level_inner_scalar_bound_tolerance :
       have hb := (normalized_neck_scalar_bounds_of_small Nx hkx2 hδxsmall
         (TopologicalSpace.Opens.inclusion (neckCentralOpen_le_buffer δx)
           ⟨(w,0),mem_univ _,neg_lt_zero.mpr (inv_pos.mpr Nx.delta_pos),inv_pos.mpr Nx.delta_pos⟩)
-        (by change -δx⁻¹ ≤ 0 ∧ 0 ≤ δx⁻¹; constructor <;> linarith [inv_pos.mpr Nx.delta_pos])).1
+        (by
+          change -δx⁻¹ ≤ 0 ∧ 0 ≤ δx⁻¹
+          exact ⟨neg_nonpos.mpr (inv_pos.mpr Nx.delta_pos).le,
+            (inv_pos.mpr Nx.delta_pos).le⟩)).1
       rw [hNxscale] at hb
-      linarith
+      linarith only [hxhigh, hb]
     have hTx : x ∈ T := by
       refine ⟨Nx.sphereMark,?_⟩
       apply (P.horn_interior_embedding c e).isEmbedding.injective
@@ -354,8 +362,8 @@ theorem exists_horn_first_scalar_level_inner_scalar_bound_tolerance :
       let r := max (Real.exp R) (Real.exp Rx) + 1
       have hr : 0 < r := by dsimp [r]; positivity
       refine ⟨⟨(y,r),mem_univ _,hr⟩,hhi _ ?_,hxhi _ ?_⟩
-      · dsimp only [r]; linarith [le_max_left (Real.exp R) (Real.exp Rx)]
-      · dsimp only [r]; linarith [le_max_right (Real.exp R) (Real.exp Rx)]
+      · dsimp only [r]; linarith only [le_max_left (Real.exp R) (Real.exp Rx)]
+      · dsimp only [r]; linarith only [le_max_right (Real.exp R) (Real.exp Rx)]
     have hSright : S ⊆ px.right :=
       p.sphere_subset_right_of_sphere_subset_left px
         (by rw [hclr]; exact subset_union_right) hTleft hrightmeet
@@ -364,7 +372,7 @@ theorem exists_horn_first_scalar_level_inner_scalar_bound_tolerance :
       by_contra hn
       have hb := hprefix z.val.2 ⟨z.property.2.le,le_of_not_gt hn⟩ z.val.1
       have hb' := hTbound z hz
-      linarith
+      linarith only [hb, hb', hQpos]
     have hprefixleft := px.lower_band_subset_left_of_separator_above
       (Real.exp_pos (-Rx)) hxlo hTafter
     have hyS : (⟨(y,t),mem_univ _,ht⟩ : positiveHornDomain) ∈ S := by
@@ -373,7 +381,7 @@ theorem exists_horn_first_scalar_level_inner_scalar_bound_tolerance :
       exact (hmap _).trans (N.marked.trans hcenter)
     exact px.disjoint.le_bot ⟨hprefixleft _ le_rfl,hSright hyS⟩
   · have hb := hSbound x hx
-    linarith
+    linarith only [hb, hQpos]
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 

@@ -868,6 +868,134 @@ private lemma gaussClamp_contMDiff (δ : ℝ) :
   exact contDiff_const.mul (Real.contDiff_arctan.comp (contDiff_id.div_const δ))
 
 omit [NeZero (Module.finrank ℝ E)] in
+private lemma gauss_phi_hasDerivAt_of_variation
+    (g : SmoothRiemannianMetric I M) (F : ℝ → ℝ → M) (t₀ c : ℝ)
+    (hFjoint : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I 2
+      (fun q : ℝ × ℝ => F q.1 q.2) (0, t₀))
+    (hslice_u_all : ∀ s : ℝ, ContMDiffAt 𝓘(ℝ, ℝ) I 2 (fun u : ℝ => F s u) t₀)
+    (hslice_v_ev : ∀ᶠ v' in nhds t₀,
+      ContMDiffAt 𝓘(ℝ, ℝ) I 2 (fun u : ℝ => F u v') 0)
+    (hcentral_geo : HasGeodesicEquationAt (I := I) g (fun t : ℝ => F 0 t) t₀)
+    (hspeed : HasDerivAt
+      (fun s : ℝ => g.inner (F s t₀)
+        (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => F s u) t₀ (1 : ℝ))
+        (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => F s u) t₀ (1 : ℝ))) (2 * c) 0) :
+    HasDerivAt
+      (fun t : ℝ => g.inner (F 0 t)
+        (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => F 0 u) t (1 : ℝ))
+        (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => F u t) 0 (1 : ℝ))) c t₀ := by
+  have : T2Space M := gauss_t2Space_base (I := I)
+  classical
+  have hF2 : ContDiffAt ℝ 2 (fun q : ℝ × ℝ => extChartAt I (F 0 t₀) (F q.1 q.2)) (0, t₀) := by
+    have hext : ContMDiffAt I 𝓘(ℝ, E) 2 (extChartAt I (F 0 t₀)) (F 0 t₀) :=
+      contMDiffAt_extChartAt (I := I) (x := F 0 t₀)
+    have hcomp : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E) 2
+        (fun q : ℝ × ℝ => extChartAt I (F 0 t₀) (F q.1 q.2)) (0, t₀) :=
+      hext.comp (0, t₀) hFjoint
+    rw [← contMDiffAt_iff_contDiffAt, modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
+    exact hcomp
+  have htransverse_cont : ContinuousAt (fun s : ℝ => F s t₀) 0 := by
+    have hincl : ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 2 (fun s : ℝ => (s, t₀)) 0 :=
+      (contMDiff_id.prodMk contMDiff_const).contMDiffAt
+    exact (hFjoint.comp 0 hincl).continuousAt
+  have hcentral_cont : ContinuousAt (fun u : ℝ => F 0 u) t₀ := by
+    have hincl : ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 2 (fun u : ℝ => ((0 : ℝ), u)) t₀ :=
+      (contMDiff_const.prodMk contMDiff_id).contMDiffAt
+    exact (hFjoint.comp t₀ hincl).continuousAt
+  have hslice_u_ev : ∀ᶠ s in nhds (0 : ℝ),
+      ContMDiffAt 𝓘(ℝ, ℝ) I 2 (fun u : ℝ => F s u) t₀ :=
+    Filter.Eventually.of_forall hslice_u_all
+  have hcommute :
+      covDerivAlong (I := I) g (fun s : ℝ => F s t₀)
+          (fun s : ℝ => mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => F s u) t₀ (1 : ℝ)) 0
+        = covDerivAlong (I := I) g (fun u : ℝ => F 0 u)
+          (fun u : ℝ => mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => F s u) 0 (1 : ℝ)) t₀ :=
+    covDerivAlong_commute_transverse_longitudinal_of_variation (I := I) g F t₀ hF2 hslice_u_ev
+      hslice_v_ev
+      htransverse_cont hcentral_cont
+  set γ : ℝ → M := fun t : ℝ => F 0 t with hγ
+  set V : ∀ t, TangentSpace I (γ t) :=
+    fun t : ℝ => mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => F 0 u) t (1 : ℝ) with hVdef
+  set W : ∀ t, TangentSpace I (γ t) :=
+    fun t : ℝ => mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => F u t) 0 (1 : ℝ) with hWdef
+  have hγC2 : ContMDiffAt 𝓘(ℝ, ℝ) I 2 γ t₀ := hslice_u_all 0
+  have hγgeo : HasGeodesicEquationAt (I := I) g γ t₀ := hcentral_geo
+  have hVdiff : DifferentiableAt ℝ (chartRepAt (I := I) γ V t₀) t₀ :=
+    velocityChartRep_differentiableAt_of_contMDiffAt2 (I := I) γ t₀ hγC2
+  have hWdiff : DifferentiableAt ℝ (chartRepAt (I := I) γ W t₀) t₀ := by
+    have hslice_v_md : ∀ᶠ v' in nhds t₀,
+        MDifferentiableAt 𝓘(ℝ, ℝ) I (fun u : ℝ => F u v') 0 := by
+      filter_upwards [hslice_v_ev] with v' hv' using hv'.mdifferentiableAt (by decide)
+    exact variationFieldChartRep_differentiableAt_of_contDiffAt2 (I := I) F t₀ hF2
+      hcentral_cont hslice_v_md
+  have hchartDeriv : DifferentiableAt ℝ (chartCurve (I := I) (γ t₀) γ) t₀ := by
+    have hmdiff : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 2 ((extChartAt I (γ t₀)) ∘ γ) t₀ :=
+      (contMDiffAt_extChartAt (I := I) (x := γ t₀) (n := 2)).comp t₀ hγC2
+    exact (contMDiffAt_iff_contDiffAt.mp hmdiff).differentiableAt (by norm_num)
+  have hφ_mc := metric_compat_hasDerivAt_inner_of_chartCurveDeriv (I := I) g γ V W t₀
+    hγC2.continuousAt hchartDeriv hVdiff hWdiff
+  have hVcov0 : covDerivAlong (I := I) g γ V t₀ = 0 :=
+    covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 (I := I) g γ t₀ hγC2 hγgeo
+  have hWcov_eq : covDerivAlong (I := I) g γ W t₀
+      = covDerivAlong (I := I) g (fun s : ℝ => F s t₀)
+          (fun s : ℝ => mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => F s u) t₀ (1 : ℝ)) 0 :=
+    hcommute.symm
+  set σ : ℝ → M := fun s : ℝ => F s t₀ with hσ
+  set U : ∀ s, TangentSpace I (σ s) :=
+    fun s : ℝ => mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => F s u) t₀ (1 : ℝ) with hUdef
+  have hU0_eq_Vt₀ : U 0 = V t₀ := rfl
+  have hσC2 : ContMDiffAt 𝓘(ℝ, ℝ) I 2 σ 0 := by
+    have hincl : ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 2 (fun s : ℝ => (s, t₀)) 0 :=
+      (contMDiff_id.prodMk contMDiff_const).contMDiffAt
+    exact hFjoint.comp 0 hincl
+  have hσchartDeriv : DifferentiableAt ℝ (chartCurve (I := I) (σ 0) σ) 0 := by
+    have hmdiff : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 2 ((extChartAt I (σ 0)) ∘ σ) 0 :=
+      (contMDiffAt_extChartAt (I := I) (x := σ 0) (n := 2)).comp 0 hσC2
+    exact (contMDiffAt_iff_contDiffAt.mp hmdiff).differentiableAt (by norm_num)
+  have hslice_u_md : ∀ᶠ s in nhds (0 : ℝ),
+      MDifferentiableAt 𝓘(ℝ, ℝ) I (fun u : ℝ => F s u) t₀ := by
+    filter_upwards [hslice_u_ev] with s hs using hs.mdifferentiableAt (by decide)
+  have hUdiff : DifferentiableAt ℝ (chartRepAt (I := I) σ U 0) 0 :=
+    longitVelocityChartRep_differentiableAt_of_contDiffAt2 (I := I) F t₀ hF2
+      htransverse_cont hslice_u_md
+  have hσ_mc := metric_compat_hasDerivAt_inner_of_chartCurveDeriv (I := I) g σ U U 0
+    hσC2.continuousAt hσchartDeriv hUdiff hUdiff
+  have hspeed_hasDerivAt :
+      HasDerivAt (fun s : ℝ => g.inner (σ s) (U s) (U s)) (2 * c) 0 := hspeed
+  have hcov_val :
+      g.inner (σ 0) (covDerivAlong (I := I) g σ U 0) (U 0)
+        + g.inner (σ 0) (U 0) (covDerivAlong (I := I) g σ U 0)
+      = 2 * c :=
+    hσ_mc.unique hspeed_hasDerivAt
+  have hσ0 : σ 0 = γ t₀ := rfl
+  have hcov_symm :
+      g.inner (σ 0) (U 0) (covDerivAlong (I := I) g σ U 0)
+        = g.inner (σ 0) (covDerivAlong (I := I) g σ U 0) (U 0) :=
+    g.symm (σ 0) (U 0) (covDerivAlong (I := I) g σ U 0)
+  have hcov_single :
+      g.inner (σ 0) (U 0) (covDerivAlong (I := I) g σ U 0) = c := by
+    have h2 : 2 * g.inner (σ 0) (U 0) (covDerivAlong (I := I) g σ U 0)
+        = 2 * c :=
+      (two_mul _).trans
+        ((congrArg (fun z : ℝ => z + g.inner (σ 0) (U 0)
+          (covDerivAlong (I := I) g σ U 0)) hcov_symm).trans hcov_val)
+    exact mul_left_cancel₀ (two_ne_zero : (2 : ℝ) ≠ 0) h2
+  have hsecond_term :
+      g.inner (γ t₀) (V t₀) (covDerivAlong (I := I) g γ W t₀) = c :=
+    (congrArg (fun z : E => g.inner (γ t₀) (V t₀) z) hWcov_eq).trans hcov_single
+  have hfirst_term :
+      g.inner (γ t₀) (covDerivAlong (I := I) g γ V t₀) (W t₀) = 0 := by
+    rw [hVcov0]
+    simp only [map_zero, ContinuousLinearMap.zero_apply]
+  have hφ_value :
+      g.inner (γ t₀) (covDerivAlong (I := I) g γ V t₀) (W t₀)
+        + g.inner (γ t₀) (V t₀) (covDerivAlong (I := I) g γ W t₀)
+      = c := by
+    rw [hfirst_term, hsecond_term, zero_add]
+  change HasDerivAt (fun t : ℝ => g.inner (γ t) (V t) (W t)) c t₀
+  exact hφ_value ▸ hφ_mc
+
+omit [NeZero (Module.finrank ℝ E)] in
 private lemma gauss_phi_hasDerivAt
     (g : SmoothRiemannianMetric I M) (p : M) (v w : E) (δ : ℝ) (hδ : 0 < δ)
     (hTube : ∀ s : ℝ, ∀ t ∈ Set.Icc (0 : ℝ) 1,
@@ -918,24 +1046,6 @@ private lemma gauss_phi_hasDerivAt
       exact (contMDiffAt_expMap (I := I) g p
         (hTube 0 t₀ ⟨ht₀.1.le, ht₀.2.le⟩)).of_le (by decide)
     exact hexp.comp (0, t₀) hbase
-  have hF2 : ContDiffAt ℝ 2 (fun q : ℝ × ℝ => extChartAt I (F 0 t₀) (F q.1 q.2)) (0, t₀) := by
-    have hext : ContMDiffAt I 𝓘(ℝ, E) 2 (extChartAt I (F 0 t₀)) (F 0 t₀) :=
-      contMDiffAt_extChartAt (I := I) (x := F 0 t₀)
-    have hcomp : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E) 2
-        (fun q : ℝ × ℝ => extChartAt I (F 0 t₀) (F q.1 q.2)) (0, t₀) :=
-      hext.comp (0, t₀) hFjoint
-    rw [← contMDiffAt_iff_contDiffAt, modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
-    exact hcomp
-  have htransverse_cont : ContinuousAt (fun s : ℝ => F s t₀) 0 := by
-    have hincl : ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 2 (fun s : ℝ => (s, t₀)) 0 :=
-      (contMDiff_id.prodMk contMDiff_const).contMDiffAt
-    exact (hFjoint.comp 0 hincl).continuousAt
-  have hcentral_cont : ContinuousAt (fun u : ℝ => F 0 u) t₀ := by
-    have hincl : ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 2 (fun u : ℝ => ((0 : ℝ), u)) t₀ :=
-      (contMDiff_const.prodMk contMDiff_id).contMDiffAt
-    exact (hFjoint.comp t₀ hincl).continuousAt
-  have hslice_u_ev : ∀ᶠ s in nhds (0 : ℝ), ContMDiffAt 𝓘(ℝ, ℝ) I 2 (fun u : ℝ => F s u) t₀ :=
-    Filter.Eventually.of_forall hslice_u_all
   have hslice_v_ev : ∀ᶠ v' in nhds t₀, ContMDiffAt 𝓘(ℝ, ℝ) I 2 (fun u : ℝ => F u v') 0 := by
     have ht₀dom : (show TangentSpace I p from t₀ • v) ∈
         expDomain (I := I) g p := by
@@ -965,53 +1075,15 @@ private lemma gauss_phi_hasDerivAt
       rw [hval]
       exact (contMDiffAt_expMap (I := I) g p hv').of_le (by decide)
     exact hexp.comp 0 hbase
-  have hcommute :
-      covDerivAlong (I := I) g (fun s : ℝ => F s t₀)
-          (fun s : ℝ => mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => F s u) t₀ (1 : ℝ)) 0
-        = covDerivAlong (I := I) g (fun u : ℝ => F 0 u)
-          (fun u : ℝ => mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => F s u) 0 (1 : ℝ)) t₀ :=
-    covDerivAlong_commute_transverse_longitudinal_of_variation (I := I) g F t₀ hF2 hslice_u_ev
-      hslice_v_ev
-      htransverse_cont hcentral_cont
-  set γ : ℝ → M := fun t : ℝ => F 0 t with hγ
-  set V : ∀ t, TangentSpace I (γ t) :=
-    fun t : ℝ => mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => F 0 u) t (1 : ℝ) with hVdef
-  set W : ∀ t, TangentSpace I (γ t) :=
-    fun t : ℝ => mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => F u t) 0 (1 : ℝ) with hWdef
-  have hγC2 : ContMDiffAt 𝓘(ℝ, ℝ) I 2 γ t₀ := hslice_u_all 0
-  have hγgeo : HasGeodesicEquationAt (I := I) g γ t₀ := by
-    rw [show γ = (fun t : ℝ => (expMap (I := I) g p
+  have hγgeo : HasGeodesicEquationAt (I := I) g (fun t : ℝ => F 0 t) t₀ := by
+    rw [show (fun t : ℝ => F 0 t) = (fun t : ℝ => (expMap (I := I) g p
       (show TangentSpace I p from (t • v)) : M)) from hcentral_eq]
     exact hasGeodesicEquationAt_expMap_smul (I := I) g p (show TangentSpace I p from v)
       (by simpa only [hclamp0, zero_smul, add_zero] using!
         hTube 0 t₀ ⟨ht₀.1.le, ht₀.2.le⟩)
-  have hVdiff : DifferentiableAt ℝ (chartRepAt (I := I) γ V t₀) t₀ :=
-    velocityChartRep_differentiableAt_of_contMDiffAt2 (I := I) γ t₀ hγC2
-  have hWdiff : DifferentiableAt ℝ (chartRepAt (I := I) γ W t₀) t₀ := by
-    have hslice_v_md : ∀ᶠ v' in nhds t₀,
-        MDifferentiableAt 𝓘(ℝ, ℝ) I (fun u : ℝ => F u v') 0 := by
-      filter_upwards [hslice_v_ev] with v' hv' using hv'.mdifferentiableAt (by decide)
-    exact variationFieldChartRep_differentiableAt_of_contDiffAt2 (I := I) F t₀ hF2
-      hcentral_cont hslice_v_md
-  have hchartDeriv : DifferentiableAt ℝ (chartCurve (I := I) (γ t₀) γ) t₀ := by
-    have hmdiff : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 2 ((extChartAt I (γ t₀)) ∘ γ) t₀ :=
-      (contMDiffAt_extChartAt (I := I) (x := γ t₀) (n := 2)).comp t₀ hγC2
-    exact (contMDiffAt_iff_contDiffAt.mp hmdiff).differentiableAt (by norm_num)
-  have hφ_mc := metric_compat_hasDerivAt_inner_of_chartCurveDeriv (I := I) g γ V W t₀
-    hγC2.continuousAt hchartDeriv hVdiff hWdiff
-  have hV_velocity : V = fun t : ℝ => (mfderiv 𝓘(ℝ, ℝ) I γ t : ℝ →L[ℝ] _) (1 : ℝ) := rfl
-  have hVcov0 : covDerivAlong (I := I) g γ V t₀ = 0 := by
-    rw [hV_velocity]
-    exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 (I := I) g γ t₀ hγC2 hγgeo
-  have hWcov_eq : covDerivAlong (I := I) g γ W t₀
-      = covDerivAlong (I := I) g (fun s : ℝ => F s t₀)
-          (fun s : ℝ => mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => F s u) t₀ (1 : ℝ)) 0 := by
-    rw [hγ, hWdef]; exact hcommute.symm
-  set σ : ℝ → M := fun s : ℝ => F s t₀ with hσ
-  set U : ∀ s, TangentSpace I (σ s) :=
-    fun s : ℝ => mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => F s u) t₀ (1 : ℝ) with hUdef
-  have hU0_eq_Vt₀ : U 0 = V t₀ := rfl
-  have hspeed_eq : (fun s : ℝ => g.inner (σ s) (U s) (U s))
+  have hspeed_eq : (fun s : ℝ => g.inner (F s t₀)
+      (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => F s u) t₀ (1 : ℝ))
+      (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => F s u) t₀ (1 : ℝ)))
       =ᶠ[nhds (0 : ℝ)] (fun s : ℝ => g.inner p (v + (gaussClamp δ s) • w)
         (v + (gaussClamp δ s) • w)) := by
     filter_upwards with s
@@ -1030,70 +1102,16 @@ private lemma gauss_phi_hasDerivAt
     have hbase : HasDerivAt (fun r : ℝ => g.inner p (v + r • w) (v + r • w))
         (2 * g.inner p v w) (gaussClamp δ 0) := by
       rw [gaussClamp_zero δ]; exact launchSpeedSq_s_hasDerivAt (I := I) g p v w
-    have hchain := hbase.scomp 0 hclamp_deriv
-    simpa using hchain
-  have hσC2 : ContMDiffAt 𝓘(ℝ, ℝ) I 2 σ 0 := by
-    have hincl : ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 2 (fun s : ℝ => (s, t₀)) 0 :=
-      (contMDiff_id.prodMk contMDiff_const).contMDiffAt
-    exact hFjoint.comp 0 hincl
-  have hσchartDeriv : DifferentiableAt ℝ (chartCurve (I := I) (σ 0) σ) 0 := by
-    have hmdiff : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 2 ((extChartAt I (σ 0)) ∘ σ) 0 :=
-      (contMDiffAt_extChartAt (I := I) (x := σ 0) (n := 2)).comp 0 hσC2
-    exact (contMDiffAt_iff_contDiffAt.mp hmdiff).differentiableAt (by norm_num)
-  have hslice_u_md : ∀ᶠ s in nhds (0 : ℝ),
-      MDifferentiableAt 𝓘(ℝ, ℝ) I (fun u : ℝ => F s u) t₀ := by
-    filter_upwards [hslice_u_ev] with s hs using hs.mdifferentiableAt (by decide)
-  have hUdiff : DifferentiableAt ℝ (chartRepAt (I := I) σ U 0) 0 :=
-    longitVelocityChartRep_differentiableAt_of_contDiffAt2 (I := I) F t₀ hF2
-      htransverse_cont hslice_u_md
-  have hσ_mc := metric_compat_hasDerivAt_inner_of_chartCurveDeriv (I := I) g σ U U 0
-    hσC2.continuousAt hσchartDeriv hUdiff hUdiff
-  have hspeed_hasDerivAt :
-      HasDerivAt (fun s : ℝ => g.inner (σ s) (U s) (U s)) (2 * g.inner p v w) 0 :=
+    have hchain := hbase.comp 0 hclamp_deriv
+    simpa only [mul_one] using hchain
+  have hspeed_hasDerivAt : HasDerivAt
+      (fun s : ℝ => g.inner (F s t₀)
+        (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => F s u) t₀ (1 : ℝ))
+        (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => F s u) t₀ (1 : ℝ)))
+      (2 * g.inner p v w) 0 :=
     hlaunch_sq_deriv.congr_of_eventuallyEq hspeed_eq
-  have hcov_val :
-      g.inner (σ 0) (covDerivAlong (I := I) g σ U 0) (U 0)
-        + g.inner (σ 0) (U 0) (covDerivAlong (I := I) g σ U 0)
-      = 2 * g.inner p v w :=
-    hσ_mc.unique hspeed_hasDerivAt
-  have hσ0 : σ 0 = γ t₀ := rfl
-  have hcov_symm :
-      g.inner (σ 0) (U 0) (covDerivAlong (I := I) g σ U 0)
-        = g.inner (σ 0) (covDerivAlong (I := I) g σ U 0) (U 0) :=
-    g.symm (σ 0) (U 0) (covDerivAlong (I := I) g σ U 0)
-  have hcov_single :
-      g.inner (σ 0) (U 0) (covDerivAlong (I := I) g σ U 0) = g.inner p v w := by
-    have h2 : 2 * g.inner (σ 0) (U 0) (covDerivAlong (I := I) g σ U 0)
-        = 2 * g.inner p v w := by
-      rw [two_mul]
-      nth_rewrite 1 [hcov_symm]
-      exact hcov_val
-    linarith [h2]
-  have hsecond_term :
-      g.inner (γ t₀) (V t₀) (covDerivAlong (I := I) g γ W t₀) = g.inner p v w := by
-    rw [hWcov_eq]
-    rw [show V t₀ = U 0 from hU0_eq_Vt₀.symm, ← hσ0]
-    exact hcov_single
-  have hfirst_term :
-      g.inner (γ t₀) (covDerivAlong (I := I) g γ V t₀) (W t₀) = 0 := by
-    rw [hVcov0]; simp
-  have hφ_value :
-      g.inner (γ t₀) (covDerivAlong (I := I) g γ V t₀) (W t₀)
-        + g.inner (γ t₀) (V t₀) (covDerivAlong (I := I) g γ W t₀)
-      = g.inner p v w := by
-    rw [hfirst_term, hsecond_term, zero_add]
-  have hφ_fun : (fun t : ℝ => g.inner (γ t) (V t) (W t))
-      = (fun t : ℝ => g.inner
-          (expMap (I := I) g p (show TangentSpace I p from (t • (v + (gaussClamp δ 0) • w))))
-          (mfderiv 𝓘(ℝ, ℝ) I
-            (fun u : ℝ => (expMap (I := I) g p
-              (show TangentSpace I p from (u • (v + (gaussClamp δ 0) • w))) : M)) t (1 : ℝ))
-          (mfderiv 𝓘(ℝ, ℝ) I
-            (fun u : ℝ => (expMap (I := I) g p
-              (show TangentSpace I p from (t • (v + (gaussClamp δ u) • w))) : M)) 0 (1 : ℝ))) :=
-    rfl
-  rw [← hφ_fun, ← hφ_value]
-  exact hφ_mc
+  exact gauss_phi_hasDerivAt_of_variation (I := I) g F t₀ (g.inner p v w)
+    hFjoint hslice_u_all hslice_v_ev hγgeo hspeed_hasDerivAt
 
 end GaussVariation
 

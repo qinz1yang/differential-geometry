@@ -1148,19 +1148,16 @@ theorem hP6bTwoLevelTime_of_slots_noJ10_P6HPB3 (P : OrientedThreeStage.{u}) (g :
     (C1 := C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ) (C2 := C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ)
     (Ctime := p6Ctime_C11G7B.{u} Γ) le_rfl le_rfl le_rfl
   have hdom := GC.LongTime.Ch11.hdomL_bad_C11G7B.{u} Γ
-  have hE := htransE_of_P5L_P6HD (F := F) (qc := q₀) (ε := Γ.epsilon)
-    (C1 := C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ) (C2 := C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ)
-    (Ctime := p6Ctime_C11G7B.{u} Γ)
-    (C1f := max (p6BadC_C11G2.{u} Γ) 9 + Real.sqrt (p6BadC_C11G2.{u} Γ))
-    (C2f := 1200 * p6BadC_C11G2.{u} Γ) (m := htransMBad_C11G7B.{u} Γ)
-    (η₁ := p6FineEta_C11GT6 Γ.epsilon) (C1₁ := p6BadC_C11G2.{u} Γ) (C2₁ := p6BadC_C11G2.{u} Γ)
-    (kk := kk) hP5L₀ hδ₀ Γ.epsilon_pos (p6FineEta_pos_C11GT6 Γ.epsilon_pos)
-    (GC.LongTime.Ch11.thirteenK_mul_fineEta_le_C11CL3 Γ.epsilon)
-    (GC.LongTime.Ch11.fineEta_le_bJS_C11CL3 Γ.epsilon)
-    (GC.LongTime.Ch11.one_le_p6BadC_C11G7B.{u} Γ) (GC.LongTime.Ch11.one_le_p6BadC_C11G7B.{u} Γ)
-    le_rfl le_rfl (min_le_left _ _) (min_le_right _ _) hdom.1 (by linarith [hdom.2])
   have hmo := hmono hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
-  have hrest := (hB Γ.epsilon Γ.epsilon_pos hε11 hW hW hεX hεN hεc).2
+  refine hWr Γ.epsilon T hS hfine rfl hs hW (F := F) (q := q) hF hq
+    (Ctime := p6Ctime_C11G7B.{u} Γ) rfl rfl
+    (GC.LongTime.Ch11.p6Ctime_bounds_C11G7B.{u} Γ).1
+    (GC.LongTime.Ch11.p6Ctime_bounds_C11G7B.{u} Γ).2
+    (Csel Γ T F q) (T₀sel Γ T F q) (Qtsel Γ T F q) hmo.1 hmo.2
+    (hgapJ Cbw Rnw ζw δ₀w m₀w hCbw hζw hδ₀w hRnw hm₀w hfine hs hW Cdist εReserve T hcert hS F q
+      hF hq hacc hrad hord rfl rfl rfl rfl rfl rfl rfl)
+    ?_
+  refine (hB Γ.epsilon Γ.epsilon_pos hε11 hW hW hεX hεN hεc).2
     (C1 := C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ) (C2 := C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ)
     (Ctime := p6Ctime_C11G7B.{u} Γ)
     (GC.LongTime.Ch11.coarse_le_C1P6std_C11GT6.{u} Γ)
@@ -1182,15 +1179,18 @@ theorem hP6bTwoLevelTime_of_slots_noJ10_P6HPB3 (P : OrientedThreeStage.{u}) (g :
       rfl rfl rfl rfl rfl rfl rfl)
     (hfootE hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
       rfl rfl rfl rfl rfl rfl rfl)
-    hE hcan₁ (GC.LongTime.Ch11.hdomF_twoLevel_C11G7B.{u} Γ).2.2
-  exact hWr Γ.epsilon T hS hfine rfl hs hW (F := F) (q := q) hF hq
-    (Ctime := p6Ctime_C11G7B.{u} Γ) rfl rfl
-    (GC.LongTime.Ch11.p6Ctime_bounds_C11G7B.{u} Γ).1
-    (GC.LongTime.Ch11.p6Ctime_bounds_C11G7B.{u} Γ).2
-    (Csel Γ T F q) (T₀sel Γ T F q) (Qtsel Γ T F q) hmo.1 hmo.2
-    (hgapJ Cbw Rnw ζw δ₀w m₀w hCbw hζw hδ₀w hRnw hm₀w hfine hs hW Cdist εReserve T hcert hS F q
-      hF hq hacc hrad hord rfl rfl rfl rfl rfl rfl rfl)
-    hrest
+    ?_ hcan₁ (GC.LongTime.Ch11.hdomF_twoLevel_C11G7B.{u} Γ).2.2
+  exact htransE_of_P5L_P6HD (F := F) (qc := q₀) (ε := Γ.epsilon)
+    (C1 := C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ) (C2 := C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ)
+    (Ctime := p6Ctime_C11G7B.{u} Γ)
+    (C1f := max (p6BadC_C11G2.{u} Γ) 9 + Real.sqrt (p6BadC_C11G2.{u} Γ))
+    (C2f := 1200 * p6BadC_C11G2.{u} Γ) (m := htransMBad_C11G7B.{u} Γ)
+    (η₁ := p6FineEta_C11GT6 Γ.epsilon) (C1₁ := p6BadC_C11G2.{u} Γ) (C2₁ := p6BadC_C11G2.{u} Γ)
+    (kk := kk) hP5L₀ hδ₀ Γ.epsilon_pos (p6FineEta_pos_C11GT6 Γ.epsilon_pos)
+    (GC.LongTime.Ch11.thirteenK_mul_fineEta_le_C11CL3 Γ.epsilon)
+    (GC.LongTime.Ch11.fineEta_le_bJS_C11CL3 Γ.epsilon)
+    (GC.LongTime.Ch11.one_le_p6BadC_C11G7B.{u} Γ) (GC.LongTime.Ch11.one_le_p6BadC_C11G7B.{u} Γ)
+    le_rfl le_rfl (min_le_left _ _) (min_le_right _ _) hdom.1 (by linarith only [hdom.2])
 /-- consumer：L6 孪生 ⇒ 旧空间两级 hP6b‴（GAPTOP7B 方向引理 `hP6bTwoLevel_of_time_C11G7B`，投影）。 -/
 example (P : OrientedThreeStage.{u}) (g : P.Metric) : True := by
   have _h := fun hkerJx hkerJ hkerFx hkerF8 kk εP6 hεP6 Csel T₀sel Qtsel hmono hgapJ hgapJ8 hgapJF

@@ -72,8 +72,10 @@ theorem metricScalarAt_basepoint_eq_of_local_flow_limit
       dite_eq_left hNi
     rw [hg]
     exact hbound 0 ⟨by norm_num, le_rfl⟩
-  have hlim := tendsto_metricScalarAt_of_metricDerivNormSupOn hconv'
-    (tendsto_const_nhds (x := x₀))
+  have hlim : Tendsto (fun i => metricScalarAt (g i) x₀) atTop
+      (𝓝 (metricScalarAt ((G 0).restrictOpen (V 0)) x₀)) :=
+    tendsto_metricScalarAt_of_metricDerivNormSupOn hconv'
+      (tendsto_const_nhds (x := x₀))
   have hG0' : metricScalarAt ((G 0).restrictOpen (V 0)) x₀ =
       metricScalarAt P.metric P.basepoint := by
     rw [metricScalarAt_restrictOpen, hG0]
@@ -86,8 +88,18 @@ theorem metricScalarAt_basepoint_eq_of_local_flow_limit
     have hW' : ∀ z : W 0 (f (ψ i)),
         metricScalarAt (h 0 (f (ψ i)) 0) z = metricScalarAt (X.obj (f (ψ i))).metric z := hW
     have hb : F.map (ψ i) (x₀ : P.M) = (X.obj (f (ψ i))).basepoint := F.basepoint_map (ψ i)
-    rw [hg, metricScalarAt_localPull, hW', hφF, hb]
-    exact hbase _
+    calc
+      metricScalarAt (g i) x₀ =
+          metricScalarAt
+            (localPullMetric (h 0 (f (ψ i)) 0) (φ 0 (ψ i) hNi) (hφ 0 (ψ i) hNi)) x₀ :=
+        congrArg (fun q : SmoothRiemannianMetric ThreeModel (V 0) => metricScalarAt q x₀) hg
+      _ = metricScalarAt (h 0 (f (ψ i)) 0) (φ 0 (ψ i) hNi x₀) := by
+        apply metricScalarAt_localPull
+      _ = metricScalarAt (X.obj (f (ψ i))).metric
+          ((φ 0 (ψ i) hNi x₀ : W 0 (f (ψ i))) : (X.obj (f (ψ i))).M) := hW' _
+      _ = metricScalarAt (X.obj (f (ψ i))).metric (F.map (ψ i) (x₀ : P.M)) :=
+        congrArg (metricScalarAt (X.obj (f (ψ i))).metric) (hφF 0 (ψ i) hNi x₀)
+      _ = c := (congrArg (metricScalarAt (X.obj (f (ψ i))).metric) hb).trans (hbase _)
   exact tendsto_nhds_unique hlim (tendsto_const_nhds.congr' (hev.mono fun _ h => h.symm))
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

@@ -210,8 +210,57 @@ theorem lpa05_selected_zero_packets_with_witnesses
       fun c => (hX.false c).elim⟩
   have instConn_LPA02 : ConnectedSpace (X i) :=
     connectedSpace_of_aligned_metric (g i) (hmetric i) p₀
-  choose s hsI hs N mN cN hMN G q hprop hconn hRiem hsecG hfour hseg C mC o hRCD hCp hcone Ns tNs
-    cNs hNs hhom hbuf hKL hη hball using fun p => hi p (ρ p) (hρ p) (hρw p)
+  have hpoint := fun p => hi p (ρ p) (hρ p) (hρw p)
+  obtain ⟨s, hsSpec⟩ := Classical.axiomOfChoice hpoint
+  have hsI := fun p => (hsSpec p).1
+  have hhsIRest := fun p => (hsSpec p).2
+  obtain ⟨hs, hhsSpec⟩ := Classical.axiomOfChoice hhsIRest
+  obtain ⟨N, hNSpec⟩ := Classical.axiomOfChoice hhsSpec
+  obtain ⟨mN, hmNSpec⟩ := Classical.axiomOfChoice hNSpec
+  letI := mN
+  obtain ⟨cN, hcNSpec⟩ := Classical.axiomOfChoice hmNSpec
+  letI := cN
+  obtain ⟨hMN, hhMNSpec⟩ := Classical.axiomOfChoice hcNSpec
+  letI := hMN
+  obtain ⟨G, hGSpec⟩ := Classical.axiomOfChoice hhMNSpec
+  obtain ⟨q, hqSpec⟩ := Classical.axiomOfChoice hGSpec
+  have hprop := fun p => (hqSpec p).1
+  have hhpropRest := fun p => (hqSpec p).2
+  have hconn := fun p => (hhpropRest p).1
+  have hhconnRest := fun p => (hhpropRest p).2
+  have hRiem := fun p => (hhconnRest p).1
+  have hhRiemRest := fun p => (hhconnRest p).2
+  have hsecG := fun p => (hhRiemRest p).1
+  have hhsecGRest := fun p => (hhRiemRest p).2
+  have hfour := fun p => (hhsecGRest p).1
+  have hhfourRest := fun p => (hhsecGRest p).2
+  have hseg := fun p => (hhfourRest p).1
+  have hhsegRest := fun p => (hhfourRest p).2
+  obtain ⟨C, hCSpec⟩ := Classical.axiomOfChoice hhsegRest
+  obtain ⟨mC, hmCSpec⟩ := Classical.axiomOfChoice hCSpec
+  letI := mC
+  obtain ⟨o, hoSpec⟩ := Classical.axiomOfChoice hmCSpec
+  have hRCD := fun p => (hoSpec p).1
+  have hhRCDRest := fun p => (hoSpec p).2
+  have hCp := fun p => (hhRCDRest p).1
+  have hhCpRest := fun p => (hhRCDRest p).2
+  have hcone := fun p => (hhCpRest p).1
+  have hhconeRest := fun p => (hhCpRest p).2
+  obtain ⟨Ns, hNsSpec⟩ := Classical.axiomOfChoice hhconeRest
+  obtain ⟨tNs, htNsSpec⟩ := Classical.axiomOfChoice hNsSpec
+  letI := tNs
+  obtain ⟨cNs, hcNsSpec⟩ := Classical.axiomOfChoice htNsSpec
+  letI := cNs
+  obtain ⟨hNs, hhNsSpec⟩ := Classical.axiomOfChoice hcNsSpec
+  letI := hNs
+  obtain ⟨hhom, hhhomSpec⟩ := Classical.axiomOfChoice hhNsSpec
+  have hbuf := fun p => (hhhomSpec p).1
+  have hhbufRest := fun p => (hhhomSpec p).2
+  have hKL := fun p => (hhbufRest p).1
+  have hhKLRest := fun p => (hhbufRest p).2
+  have hη := fun p => (hhKLRest p).1
+  have hhηRest := fun p => (hhKLRest p).2
+  have hball := hhηRest
   -- the radial functions and their smooth open sets, fixed once at every point
   let r : X i → ℝ := fun p => s p * ρ p
   have hr : ∀ p, 0 < r p := fun p => mul_pos (hs p) (hρ p)

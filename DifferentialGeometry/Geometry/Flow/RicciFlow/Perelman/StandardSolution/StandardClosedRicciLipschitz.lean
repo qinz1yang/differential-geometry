@@ -42,14 +42,16 @@ theorem uniformStandardLifetime_ricci_lipschitz_closed
   have hjet : ∀ r ∈ Ioo 0 τ, ∀ k ≤ 2,
       Real.sqrt (nablaKRm04NormSqIntrinsic S.val.toSolutionOn k r x) ≤ C := by
     intro r hr k hk
-    exact hcurv S k 0 (by omega) r (Ioo_subset_Icc_self hr) x
+    exact hcurv S k 0 hk r (Ioo_subset_Icc_self hr) x
   have hm : ∀ r ∈ Ioo 0 τ, ∀ v : TangentSpace (𝓡 3) x,
       (S.val.metric r).inner x v v ≤ Λ * (S.val.metric 0).inner x v v := by
     intro r hr z
-    simpa only [S.val.initial] using ((hmet S r (Ioo_subset_Icc_self hr)).2 x z).2
+    rw [S.val.initial]
+    exact ((hmet S r (Ioo_subset_Icc_self hr)).2 x z).2
   have hh := S.val.isSolutionOn.ricciTensor_lipschitz_of_curvature_derivative_bound
     (S.val.metric 0) x hΛ0 hC hslab hregular hm hjet hs ht v w
-  simpa only [PartialStandardSolution.toSolutionOn_metric, finrank_euclideanSpace_fin] using hh
+  rw [finrank_euclideanSpace_fin] at hh
+  exact hh
 
 
 section Maps

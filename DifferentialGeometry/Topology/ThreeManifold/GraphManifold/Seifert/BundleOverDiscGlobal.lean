@@ -131,9 +131,11 @@ theorem CircleCocycleTrivialOn.union (hcov : ∀ y, ∃ i, y ∈ V i) {S T : Set
     have h1 : uS y = uT y * φ y := by
       change Circle.exp (ρ y * F y) = Circle.exp ((ρ y - 1) * F y) * φ y
       rw [← hF y ⟨hyS, hyT⟩, ← Circle.exp_add]
-      ring_nf
-    rw [h1, hφ i y hi hyS hyT, mul_inv, mul_inv, inv_inv, mul_left_comm, mul_inv_cancel_left,
-      mul_comm]
+      exact congrArg Circle.exp (by ring)
+    apply (circle_div_comm (a := hs i y) (b := ht i y) (c := uS y) (d := uT y) ?_).symm
+    rw [h1, mul_comm (uT y), mul_inv_cancel_right, hφ i y hi hyS hyT]
+  have hcancel (a b u : Circle) : (a * u⁻¹) * (b * u⁻¹)⁻¹ = a * b⁻¹ := by
+    rw [mul_inv_rev, inv_inv, mul_assoc, inv_mul_cancel_left]
   refine ⟨fun i y => if y ∈ S then hs i y * (uS y)⁻¹ else ht i y * (uT y)⁻¹, fun i => ?_, ?_⟩
   · intro y hy
     obtain ⟨hi, hyST⟩ := hy
@@ -166,12 +168,12 @@ theorem CircleCocycleTrivialOn.union (hcov : ∀ y, ∃ i, y ∈ V i) {S T : Set
   · intro i j y hi hj hy
     by_cases hyS : y ∈ S
     · change g i j y = (if y ∈ S then _ else _) * (if y ∈ S then _ else _)⁻¹
-      rw [ite_eq_left hyS, ite_eq_left hyS, hsc i j y hi hj hyS, mul_inv_rev, inv_inv, mul_assoc,
-        inv_mul_cancel_left]
+      rw [ite_eq_left hyS, ite_eq_left hyS, hcancel]
+      exact hsc i j y hi hj hyS
     · have hyT : y ∈ T := hy.resolve_left hyS
       change g i j y = (if y ∈ S then _ else _) * (if y ∈ S then _ else _)⁻¹
-      rw [ite_eq_right hyS, ite_eq_right hyS, htc i j y hi hj hyT, mul_inv_rev, inv_inv, mul_assoc,
-        inv_mul_cancel_left]
+      rw [ite_eq_right hyS, ite_eq_right hyS, hcancel]
+      exact htc i j y hi hj hyT
 
 end Cocycle
 

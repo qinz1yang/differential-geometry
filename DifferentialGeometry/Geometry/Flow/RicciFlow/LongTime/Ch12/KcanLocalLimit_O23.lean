@@ -512,6 +512,26 @@ theorem exists_pointed_convergence_at_scalar_escape_of_traced_buffer_kcan_O23
     hcapture, hmetric, fun n => hfinite (f n), hdist.comp hf.tendsto_atTop,
     hscalarEscape.comp hf.tendsto_atTop⟩
 
+private theorem pointed_metric_upper_of_canonical_convergence_O23
+    {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel} {f : ℕ → ℕ}
+    {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
+    (F : PointedRiemannianConvergenceMaps X P f) (M : MetricConvergenceData F)
+    (hcanonical : ∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
+    (K : Set P.M) (hK : IsCompact K) (C : ℝ) (hC : 1 < C) :
+    ∀ᶠ i in atTop, ∀ z ∈ K, ∀ v : TangentSpace ThreeModel z,
+      (X.obj (f i)).metric.inner (F.map i z)
+        (mfderiv ThreeModel ThreeModel (F.map i) z v)
+        (mfderiv ThreeModel ThreeModel (F.map i) z v) ≤ C ^ 2 * P.metric.inner z v v := by
+  have hconv : metricSourceConvergesOn F
+      (CanonicalMetricCompactness.canonicalSourceData F) K 0 := by
+    have heq : M.domain = CanonicalMetricCompactness.canonicalSourceData F := funext hcanonical
+    rw [← heq]
+    exact M.converges K hK 0
+  filter_upwards [pointed_metric_eventually_quadratic_bounds hK hconv
+    (by nlinarith only [hC] : 0 < C ^ 2 - 1)] with i hi
+  intro z hz v
+  simpa only [add_sub_cancel] using (hi.2 z hz v).2
+
 /-- K-can form of `exists_nonnegative_local_flow_with_comparison_local_O3` (centre volume `hvx`). -/
 theorem exists_nonnegative_local_flow_with_comparison_kcan_O23
     (H : ℕ → RetainedCoreHistory.{u}) (s : ℕ → ℝ)
@@ -643,16 +663,7 @@ theorem exists_nonnegative_local_flow_with_comparison_kcan_O23
           (L (f₂ i)).metric).inner (F.map i z)
           (mfderiv ThreeModel ThreeModel (F.map i) z v)
           (mfderiv ThreeModel ThreeModel (F.map i) z v) ≤ C ^ 2 * P₂.metric.inner z v v := by
-    intro K hK C hC
-    have hconv : metricSourceConvergesOn F
-        (CanonicalMetricCompactness.canonicalSourceData F) K 0 := by
-      have heq : M.domain = CanonicalMetricCompactness.canonicalSourceData F := funext hcanonical
-      rw [← heq]
-      exact M.converges K hK 0
-    filter_upwards [pointed_metric_eventually_quadratic_bounds hK hconv
-      (by nlinarith : 0 < C ^ 2 - 1)] with i hi
-    intro z hz v
-    simpa only [add_sub_cancel] using (hi.2 z hz v).2
+    exact pointed_metric_upper_of_canonical_convergence_O23 F M hcanonical
   have hbuffer' : ∀ R : ℝ, 0 < R → R < 1 → ∃ r Amax θ : ℝ,
       0 < r ∧ R + r < 1 ∧ 1 ≤ Amax ∧ 0 < θ ∧ 6 * Ctime * (Amax * θ) ≤ 1 ∧ ∀ᶠ i in atTop,
         IsCompact (riemannianClosedBallOf
@@ -682,8 +693,16 @@ theorem exists_nonnegative_local_flow_with_comparison_kcan_O23
       one_pos hradial hcompact hupper Phi hPhi (fun n j _ => hderiv n j) hfinal
       (fun n j _ => hpinch n j) hpinchFinal hbuffer' V hVc
   obtain ⟨N, hN⟩ := eventually_atTop.mp hev
-  choose first hle Ψ hΨ hFv gflow S hsource _ _ _ hstart _ _ hS hzero hmetric hslabs hlast _
-    hcurv using fun j : ℕ => hN (j + N) (Nat.le_add_left N j)
+  choose first hle Ψ hΨ hFv gflow S hdata using
+    fun j : ℕ => hN (j + N) (Nat.le_add_left N j)
+  let hsource := fun j => (hdata j).1
+  let hstart := fun j => (hdata j).2.2.2.2.1
+  let hS := fun j => (hdata j).2.2.2.2.2.2.2.1
+  let hzero := fun j => (hdata j).2.2.2.2.2.2.2.2.1
+  let hmetric := fun j => (hdata j).2.2.2.2.2.2.2.2.2.1
+  let hslabs := fun j => (hdata j).2.2.2.2.2.2.2.2.2.2.1
+  let hlast := fun j => (hdata j).2.2.2.2.2.2.2.2.2.2.2.1
+  let hcurv := fun j => (hdata j).2.2.2.2.2.2.2.2.2.2.2.2.2
   have hsh : StrictMono (fun j : ℕ => j + N) := fun a b h => Nat.add_lt_add_right h N
   let F₃ := F.compSubseq (fun j => j + N) hsh
   let M₃ := M.compSubseq (fun j => j + N) hsh
@@ -721,7 +740,7 @@ theorem exists_nonnegative_local_flow_with_comparison_kcan_O23
         (Perelman.rescalePinchingFunction (Q (f₂ (j + N))) Phi
           (metricScalarAt ((S j).base.metric t) z)) := by
     intro t ht
-    exact Eventually.of_forall fun j z => hpa j t ⟨by linarith [ht.1], ht.2⟩ z
+    exact Eventually.of_forall fun j z => hpa j t ⟨by linarith only [ht.1, hθ], ht.2⟩ z
   have hBconv' : ∀ eta : ℝ, 0 < eta → ∀ᶠ j in atTop,
       ∀ y ∈ riemannianClosedBallOf (Hn (f₂ (j + N))) (xN (f₂ (j + N))) R,
       ∀ v : TangentSpace ThreeModel y,
@@ -738,8 +757,10 @@ theorem exists_nonnegative_local_flow_with_comparison_kcan_O23
     fun eta heta => (hf₂.comp hsh).tendsto_atTop.eventually (hBconv eta heta)
   obtain ⟨_, _, g, hgb, hsol, hnonneg, _, r, hr, hcpt, hcenter, hcap, hdist⟩ :=
     DifferentialGeometry.PDE.RicciFlow.exists_nonnegative_local_flow_with_end_comparison
-      F₃ M₃ hcan₃ V hp (fun j => hsource j) S hS (a := -(θ / 2)) (b := 0) (by linarith)
-      (fun t ht => ⟨by linarith [ht.1], ht.2⟩) (fun t ht => ⟨by linarith [ht.1], ht.2⟩)
+      F₃ M₃ hcan₃ V hp (fun j => hsource j) S hS (a := -(θ / 2)) (b := 0)
+      (by linarith only [hθ])
+      (fun t ht => ⟨by linarith only [ht.1, hθ], ht.2⟩)
+      (fun t ht => ⟨by linarith only [ht.1, hθ], ht.2⟩)
       hterm hcurv' hPhi (fun j => Q (f₂ (j + N))) (fun j => zero_lt_one.trans_le (hQ _))
       (hQlim.comp (hf₂.comp hsh).tendsto_atTop) hpinching
       (fun j => Hn (f₂ (j + N))) (fun j => xN (f₂ (j + N))) (fun j => B (f₂ (j + N))) hR

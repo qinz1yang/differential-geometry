@@ -668,7 +668,7 @@ theorem contMDiffOn_stage_of_regularizedExtendedAction_eq_regularizedCost
     have hB : H.time j.val ≤ T - (H.regularizedStageEnd T v j.val) ^ 2 := by
       rw [hclocks.2]
       exact le_max_right _ _
-    constructor <;> linarith only [hsqA, hsqB, hA, hB]
+    exact ⟨hB.trans (sub_le_sub_left hsqB T), (sub_le_sub_left hsqA T).trans hA⟩
   have hminimum {D : RealTimeInterval}
       (S : SolutionOn (I := ThreeModel) (M := (H.stage j.val).Carrier) D)
       (hlag : ∀ beta : ℝ → (H.stage j.val).Carrier,
@@ -772,7 +772,7 @@ theorem contMDiffOn_stage_of_regularizedExtendedAction_eq_regularizedCost
       have hstartPhys : T - (H.regularizedStageStart T u i.castSucc) ^ 2 = T - u ^ 2 := by
         rw [hclocks.1, H.stageEndTime_castSucc, min_eq_left (not_le.mp hreach).le]
       have hbefore : T - r ^ 2 < H.time i.succ := by
-        linarith only [hsq, hstartPhys, not_le.mp hreach]
+        exact (sub_le_sub_left hsq T).trans_lt (hstartPhys.trans_lt (not_le.mp hreach))
       exact ⟨(hclock r hr).1, hbefore⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory

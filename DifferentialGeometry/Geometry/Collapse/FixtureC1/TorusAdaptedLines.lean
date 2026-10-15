@@ -85,27 +85,16 @@ theorem mfderiv_torEta_FXC1 (j : Tor_FXC1 Λ) (xt : E3) (hx : ‖xt - torLift_FX
     rw [hev.mfderiv_eq, mfderiv_eq_fderiv]
     exact ((planeL_FXC1.hasFDerivAt.comp xt
       ((hasFDerivAt_id xt).sub_const (torLift_FXC1 Λ j)))).fderiv
-  have hdiff : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (ell_FXC1 Λ (torLift_FXC1 Λ j))
-      (torPi_FXC1 Λ xt) := hell
-  have hL : MDifferentiableAt 𝓘(ℝ, ℝ²) 𝓘(ℝ, ℝ²) (fun v : ℝ² => R⁻¹ • v)
-      (ell_FXC1 Λ (torLift_FXC1 Λ j) (torPi_FXC1 Λ xt)) :=
-    ((contDiff_const_smul R⁻¹ : ContDiff ℝ ∞ fun v : ℝ² => R⁻¹ • v).contMDiff.mdifferentiableAt
-      (by simp))
-  have hcomp2 := mfderiv_comp (torPi_FXC1 Λ xt) hL hdiff
-  have hLd : mfderiv 𝓘(ℝ, ℝ²) 𝓘(ℝ, ℝ²) (fun v : ℝ² => R⁻¹ • v)
-      (ell_FXC1 Λ (torLift_FXC1 Λ j) (torPi_FXC1 Λ xt)) =
-      (R⁻¹ • ContinuousLinearMap.id ℝ ℝ² : ℝ² →L[ℝ] ℝ²) := by
-    rw [mfderiv_eq_fderiv]
-    exact ((hasFDerivAt_id (ell_FXC1 Λ (torLift_FXC1 Λ j) (torPi_FXC1 Λ xt))).const_smul
-      R⁻¹).fderiv
-  have hη : torEta_FXC1 Λ R j =
-      (fun v : ℝ² => R⁻¹ • v) ∘ ell_FXC1 Λ (torLift_FXC1 Λ j) := rfl
   have h1 := DFunLike.congr_fun hcomp u
   rw [hD] at h1
-  rw [hη, hcomp2, hLd]
-  change R⁻¹ • mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (ell_FXC1 Λ (torLift_FXC1 Λ j)) (torPi_FXC1 Λ xt)
-    (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi_FXC1 Λ) xt u) = R⁻¹ • planeL_FXC1 u
-  exact (congrArg (fun a : ℝ² => R⁻¹ • a) h1).symm
+  have hscalar :
+      mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (torEta_FXC1 Λ R j) (torPi_FXC1 Λ xt) =
+        R⁻¹ • mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²)
+          (ell_FXC1 Λ (torLift_FXC1 Λ j)) (torPi_FXC1 Λ xt) :=
+    const_smul_mfderiv hell R⁻¹
+  exact (DFunLike.congr_fun hscalar
+    (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi_FXC1 Λ) xt u)).trans
+    (congrArg (fun a : ℝ² => R⁻¹ • a) h1).symm
 
 end Lines
 

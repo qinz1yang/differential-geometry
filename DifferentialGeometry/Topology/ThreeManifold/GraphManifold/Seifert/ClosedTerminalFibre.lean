@@ -206,24 +206,12 @@ theorem exists_bijective_middleRetraction₃ {m₀ m₁ m₂ : Fin d.fillingCoun
       (h2B 1 u (G.pieceImage_subset_pieceComplImage (B.piece_some_ne_none m₁) hu))).trans
       (h1B 1 u (G.pieceImage_subset_pieceComplImage (B.piece_some_ne_none m₂) hu))
 
-theorem exists_fibreClass_commute_of_fillingCount_eq_three (h3 : d.fillingCount = 3) :
+private theorem exists_fibreClass_commute_of_three_fillings
+    {m₀ m₁ m₂ : Fin d.fillingCount} (h01 : m₀ ≠ m₁) (h02 : m₀ ≠ m₂)
+    (h12 : m₁ ≠ m₂) (hcov : ∀ n, n = m₀ ∨ n = m₁ ∨ n = m₂) :
     ∃ p, ∀ g : FundamentalGroup W.Carrier (B.productToCarrier p),
       g * B.fibreClass p = B.fibreClass p * g := by
   have hW := B.connectedSpace
-  let m₀ : Fin d.fillingCount := ⟨0, by omega⟩
-  let m₁ : Fin d.fillingCount := ⟨1, by omega⟩
-  let m₂ : Fin d.fillingCount := ⟨2, by omega⟩
-  have h01 : m₀ ≠ m₁ := Fin.ne_of_val_ne (show (0 : ℕ) ≠ 1 by norm_num)
-  have h02 : m₀ ≠ m₂ := Fin.ne_of_val_ne (show (0 : ℕ) ≠ 2 by norm_num)
-  have h12 : m₁ ≠ m₂ := Fin.ne_of_val_ne (show (1 : ℕ) ≠ 2 by norm_num)
-  have hcov : ∀ n : Fin d.fillingCount, n = m₀ ∨ n = m₁ ∨ n = m₂ := by
-    intro n
-    rcases n with ⟨n, hn⟩
-    have hn3 : n < 3 := h3 ▸ hn
-    rcases (by omega : n = 0 ∨ n = 1 ∨ n = 2) with rfl | rfl | rfl
-    · exact Or.inl rfl
-    · exact Or.inr (Or.inl rfl)
-    · exact Or.inr (Or.inr rfl)
   obtain ⟨hc₀M, -, -⟩ := B.seamCollar_subset_middle₃ h01 h02 h12
   have hpcM := B.isPathConnected_middle₃ h01 h02 h12 hcov
   set G := B.presentation with hG
@@ -409,6 +397,25 @@ theorem exists_fibreClass_commute_of_fillingCount_eq_three (h3 : d.fillingCount 
   exact commute_of_cover _ _ (G.isOpen_leftRegion _) (G.isOpen_rightRegion _)
     (G.leftRegion_union_rightRegion _) B.product.turn ((subsetToAmbient _).comp ιV₁) p₂
     (B.commute_leftRegion m₂) hcen₁ (fun θ => Or.inr (hloop m₂ _ θ)) g
+
+theorem exists_fibreClass_commute_of_fillingCount_eq_three (h3 : d.fillingCount = 3) :
+    ∃ p, ∀ g : FundamentalGroup W.Carrier (B.productToCarrier p),
+      g * B.fibreClass p = B.fibreClass p * g := by
+  let m₀ : Fin d.fillingCount := ⟨0, by omega⟩
+  let m₁ : Fin d.fillingCount := ⟨1, by omega⟩
+  let m₂ : Fin d.fillingCount := ⟨2, by omega⟩
+  have h01 : m₀ ≠ m₁ := Fin.ne_of_val_ne (show (0 : ℕ) ≠ 1 by norm_num)
+  have h02 : m₀ ≠ m₂ := Fin.ne_of_val_ne (show (0 : ℕ) ≠ 2 by norm_num)
+  have h12 : m₁ ≠ m₂ := Fin.ne_of_val_ne (show (1 : ℕ) ≠ 2 by norm_num)
+  have hcov : ∀ n : Fin d.fillingCount, n = m₀ ∨ n = m₁ ∨ n = m₂ := by
+    intro n
+    rcases n with ⟨n, hn⟩
+    have hn3 : n < 3 := h3 ▸ hn
+    rcases (by omega : n = 0 ∨ n = 1 ∨ n = 2) with rfl | rfl | rfl
+    · exact Or.inl rfl
+    · exact Or.inr (Or.inl rfl)
+    · exact Or.inr (Or.inr rfl)
+  exact B.exists_fibreClass_commute_of_three_fillings h01 h02 h12 hcov
 
 end SeifertBlock
 

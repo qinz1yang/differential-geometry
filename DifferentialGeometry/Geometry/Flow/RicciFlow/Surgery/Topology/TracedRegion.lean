@@ -284,15 +284,9 @@ private theorem exists_common_flow_of_isTracedRegion_of_time_gt
       have hc := isLocalDiffeomorph_comp hv (isLocalDiffeomorph_comp hk hΨ)
       rw [localPullMetric_comp _ k Ψ hk hΨ (isLocalDiffeomorph_comp hk hΨ),
         localPullMetric_comp _ Subtype.val (k ∘ Ψ) hv (isLocalDiffeomorph_comp hk hΨ) hc]
-      apply SmoothRiemannianMetric.ext_inner
-      intro x v w
-      rw [localPullMetric_inner, localPullMetric_inner]
-      have hfend : f ⟨last, hle, le_rfl⟩ = Subtype.val ∘ (k ∘ Ψ) := by
-        funext y
-        exact H.backwardSurvivorMap_last first last hle (Ψ y).val
-      exact congrArg (fun F : U → (H.stage last).Carrier =>
-        (H.stageMetric last t.val).inner (F x)
-          (mfderiv ThreeModel ThreeModel F x v) (mfderiv ThreeModel ThreeModel F x w)) hfend.symm
+      congr 1
+      funext y
+      exact (H.backwardSurvivorMap_last first last hle (Ψ y).val).symm
   refine ⟨a, hat, ha, U, rfl, f, hf, ?_, ?_, hflast, S, hS, hmetric, ?_⟩
   · intro j
     exact (H.backwardSurvivorMap_injective first last hle j.val j.property.1 j.property.2).comp

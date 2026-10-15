@@ -59,7 +59,9 @@ theorem loopChain_slimStandard_FXC2 {ℓ : LoopLen_FXC2} {R : ℝ} {hR : 0 < R} 
         range f = {p | p ∈ gaf07SlimY_GAFC PZ.toLocalChartPackets
             ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩ ∧
           C.toChain.gaf07SlimCoord_GAFC ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩ p = a}) :=
-  gaf07_slim_level_standard_C14Z_GAFC C hK ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩ ha
+  by
+    exact gaf07_slim_level_standard_C14Z_GAFC (P := PZ) C hK
+      ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩ ha
 
 /-- The level `a = 0` (the fibre through the centre) for `Δ > 0`. -/
 theorem loopChain_slimStandard_zero_FXC2 {ℓ : LoopLen_FXC2} {R : ℝ} {hR : 0 < R} {Lam : ℝ}

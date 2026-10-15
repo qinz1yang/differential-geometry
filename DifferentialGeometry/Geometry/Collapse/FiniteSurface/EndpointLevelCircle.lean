@@ -116,23 +116,23 @@ theorem exists_circle_sphere_of_endpoint
     rw [mem_singleton_iff] at hxz
     have := hx.1
     rw [hxz, dist_self] at this
-    linarith
+    linarith only [this]
   have hCc : IsCompact C := (isCompact_closedBall z₀ (91 / 10)).of_isClosed_subset
     ((isClosed_le continuous_const (continuous_id.dist continuous_const)).inter
       (isClosed_le (continuous_id.dist continuous_const) continuous_const)) fun x hx => hx.2
-  have hCU : C ⊆ U := fun x hx => ⟨by linarith [hx.1], by linarith [hx.2]⟩
+  have hCU : C ⊆ U := fun x hx => ⟨by linarith only [hx.1], by linarith only [hx.2]⟩
   have hsqrt : 2 * Real.sqrt (600 * δ) ≤ min 1 1 / 100 := by
     have h1 : Real.sqrt (600 * δ) ≤ 1 / 200 := by
       rw [show (1 / 200 : ℝ) = Real.sqrt ((1 / 200) ^ 2) by rw [Real.sqrt_sq (by norm_num)]]
-      exact Real.sqrt_le_sqrt (by nlinarith)
+      exact Real.sqrt_le_sqrt (by nlinarith only [hδ'])
     rw [min_self]
-    linarith
+    linarith only [h1]
   obtain ⟨F, OF, hOF, hCOF, hFs, hFr, -, -, hFlip, -, -, hgrad⟩ :=
     exists_localized_distance_smoothing_lfr02 g hr hnorm one_pos isClosed_singleton
       (singleton_nonempty z₀) hUo hUY (fun x hx v hv v' hv' => by
         have hx₁ : 1 / 2 ≤ dist z₀ x := by rw [dist_comm]; exact hx.1.le
         have hx₂ : dist z₀ x ≤ 37 / 4 := by rw [dist_comm]; exact hx.2.le
-        exact (sqrt_inner_sub_lt_of_endpoint_band g hr hnorm hsec hδ (by linarith) hq0 hqnn hdist
+        exact (sqrt_inner_sub_lt_of_endpoint_band g hr hnorm hsec hδ (by linarith only [hδ']) hq0 hqnn hdist
           hdense hx₁ hx₂ hv hv').trans_le hsqrt) hCc hCU (e := 1 / 100) (by norm_num)
   have hFr' : ∀ x, |F x - η x| < 1 / 100 := hFr
   ---------------------------------------------------------------- `dF(V) > 1/2`
@@ -150,19 +150,19 @@ theorem exists_circle_sphere_of_endpoint
       exact Real.sqrt_lt_sqrt (g.inner_self_nonneg' y (V y)) (hVR y)
     have h5 := abs_le.1 h1
     rw [h3] at h5
-    nlinarith [h5.1, Real.sqrt_nonneg (g.inner y (V y) (V y))]
+    nlinarith only [h5.1, h2, h4, Real.sqrt_nonneg (g.inner y (V y) (V y))]
   have hFrate := add_mul_le_comp_flow_of_mvfderiv hWo (hFs.mono inter_subset_left) hΦ0 hder hdFV
   ---------------------------------------------------------------- the band `1 ≤ r ≤ 9`
   have hC₀W : ∀ x, η x ∈ Icc (1 : ℝ) 9 → x ∈ W ∩ ({z₀} : Set M)ᶜ := by
     intro x hx
     have hxd : dist x z₀ ∈ Icc (1 : ℝ) 9 := by rw [← hηd]; exact hx
-    refine ⟨⟨hCOF ⟨by linarith [hxd.1], by linarith [hxd.2]⟩, hAO ⟨by linarith [hx.1],
-      by linarith [hx.2]⟩⟩, fun hxz => ?_⟩
+    refine ⟨⟨hCOF ⟨by linarith only [hxd.1], by linarith only [hxd.2]⟩, hAO ⟨by linarith only [hx.1],
+      by linarith only [hx.2]⟩⟩, fun hxz => ?_⟩
     rw [mem_singleton_iff] at hxz
     rw [hxz, dist_self] at hxd
-    linarith [hxd.1]
+    linarith only [hxd.1]
   have hIcc : ∀ s : ℝ, s ∈ Icc (1 : ℝ) 9 → s ∈ Icc (1 / 2 : ℝ) (37 / 4) := fun s hs =>
-    ⟨by linarith [hs.1], by linarith [hs.2]⟩
+    ⟨by linarith only [hs.1], by linarith only [hs.2]⟩
   set P := {x : M // infDist x ({z₀} : Set M) = 5}
   have hPc : CompactSpace P := by
     have hK : IsCompact {x : M | infDist x ({z₀} : Set M) = 5} := by
@@ -221,13 +221,13 @@ theorem exists_circle_sphere_of_endpoint
       · have := hseg u h
         rw [p.2] at this
         rcases mem_uIcc.1 this with h' | h'
-        · exact ⟨by linarith [h'.1], by linarith [h'.2, s.2.2]⟩
-        · exact ⟨by linarith [h'.1, s.2.1], by linarith [h'.2]⟩
+        · exact ⟨by linarith only [h'.1], by linarith only [h'.2, s.2.2]⟩
+        · exact ⟨by linarith only [h'.1, s.2.1], by linarith only [h'.2]⟩
       · have := hseg' u h
         rw [p.2] at this
         rcases mem_uIcc.1 this with h' | h'
-        · exact ⟨by linarith [h'.1], by linarith [h'.2, s'.2.2]⟩
-        · exact ⟨by linarith [h'.1, s'.2.1], by linarith [h'.2]⟩
+        · exact ⟨by linarith only [h'.1], by linarith only [h'.2, s'.2.2]⟩
+        · exact ⟨by linarith only [h'.1, s'.2.1], by linarith only [h'.2]⟩
     have htt : t < t' := by
       by_contra hcon
       rcases (le_of_not_gt hcon).eq_or_lt with heq | hlt
@@ -252,18 +252,18 @@ theorem exists_circle_sphere_of_endpoint
     have h1 := hkey p ⟨1, left_mem_Icc.2 (by norm_num)⟩
     have h2 := abs_lt.1 (hFr' (e₁ (p, ⟨1, left_mem_Icc.2 (by norm_num)⟩)))
     rw [h1] at h2
-    linarith [h2.2]
+    linarith only [h2.2]
   have hhigh : ∀ p : P, 5 < F (e₁ (p, ⟨9, right_mem_Icc.2 (by norm_num)⟩)) := fun p => by
     have h1 := hkey p ⟨9, right_mem_Icc.2 (by norm_num)⟩
     have h2 := abs_lt.1 (hFr' (e₁ (p, ⟨9, right_mem_Icc.2 (by norm_num)⟩)))
     rw [h1] at h2
-    linarith [h2.1]
+    linarith only [h2.1]
   obtain ⟨c₀, hc₀c, hc₀i, hc₀r⟩ := exists_embedding_level_of_band_product (by norm_num)
     he₁c he₁i hFc hmono hlow hhigh
   have hlev19 : ∀ x, F x = 5 → η x ∈ Icc (1 : ℝ) 9 := fun x hx => by
     have h2 := abs_lt.1 (hFr' x)
     rw [hx] at h2
-    exact ⟨by linarith [h2.2], by linarith [h2.1]⟩
+    exact ⟨by linarith only [h2.2], by linarith only [h2.1]⟩
   have hrange0 : range c₀ = {x | F x = 5} := by
     rw [hc₀r]
     ext x

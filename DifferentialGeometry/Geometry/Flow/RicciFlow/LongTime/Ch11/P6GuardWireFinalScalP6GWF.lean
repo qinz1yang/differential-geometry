@@ -206,11 +206,11 @@ theorem windowScal_of_pickedTop_local_final_P6GWF {eps C1' C2' : ℝ} {Ctime' : 
   have hρ0 : 0 < ρ := localPropagationRadius_pos hC2
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.2 hR
   have hΛq : 0 < Λ * q := mul_pos hΛ hq
-  have hQ0 : 0 < 2 * (Λ * q) := by linarith
-  have hs2Λ : 0 < Real.sqrt (2 * Λ) := Real.sqrt_pos.2 (by linarith)
+  have hQ0 : 0 < 2 * (Λ * q) := mul_pos (by norm_num) hΛq
+  have hs2Λ : 0 < Real.sqrt (2 * Λ) := Real.sqrt_pos.2 (mul_pos (by norm_num) hΛ)
   -- 半径：`2ρ/√(2Λq) ≤ 2ρ/(√(2Λ)√R)`
   have hsplit : Real.sqrt (2 * (Λ * q)) = Real.sqrt (2 * Λ) * Real.sqrt q := by
-    rw [← mul_assoc, Real.sqrt_mul (by linarith : (0 : ℝ) ≤ 2 * Λ)]
+    rw [← mul_assoc, Real.sqrt_mul (mul_nonneg (by norm_num) hΛ.le)]
   have hradR : 2 * (ρ / Real.sqrt (2 * (Λ * q))) ≤
       2 * (ρ / Real.sqrt (2 * Λ)) / Real.sqrt R := by
     rw [hsplit]
@@ -218,18 +218,18 @@ theorem windowScal_of_pickedTop_local_final_P6GWF {eps C1' C2' : ℝ} {Ctime' : 
       (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hRq) hs2Λ.le)
     have he : 2 * (ρ / (Real.sqrt (2 * Λ) * Real.sqrt R)) =
         2 * (ρ / Real.sqrt (2 * Λ)) / Real.sqrt R := by
-      field_simp
-    linarith
+      simp only [div_mul_eq_div_div, mul_div_assoc]
+    exact (mul_le_mul_of_nonneg_left h' (by norm_num)).trans_eq he
   have hLcL' : Lc / Real.sqrt R + 2 * (ρ / Real.sqrt (2 * (Λ * q))) ≤ L / Real.sqrt R := by
     have h' := div_le_div_of_nonneg_right hρL hsR.le
     rw [add_div] at h'
-    linarith
+    exact (add_le_add (le_refl (Lc / Real.sqrt R)) hradR).trans h'
   have hLcL : Lc / Real.sqrt R ≤ L / Real.sqrt R := by
     have : 0 ≤ 2 * (ρ / Real.sqrt (2 * (Λ * q))) := by positivity
-    linarith
+    exact (le_add_of_nonneg_right this).trans hLcL'
   -- (1) worldline ceiling：`[s, v]` 上 `R(·, x) ≤ 2Λq`
   have hqvs : q * (v - s) ≤ β := by
-    have hvs : v - s ≤ β / q := by linarith
+    have hvs : v - s ≤ β / q := by linarith only [hs1]
     have h' := mul_le_mul_of_nonneg_left hvs hq.le
     rwa [mul_div_cancel₀ _ hq.ne'] at h'
   have hwl : ∀ r ∈ Icc s v,
@@ -277,12 +277,12 @@ theorem windowScal_of_pickedTop_local_final_P6GWF {eps C1' C2' : ℝ} {Ctime' : 
       ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow hC2 hQ0 U hU
     (fun w hwU hw ξ => by
       have hRw : Cg * R ≤ ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar s w := by
-        linarith
+        linarith only [hCgΛ, hw, hΛq]
       have hg := RetainedCoreHistory.gradient_of_hgood_final_P6HF (Ctime' := Ctime') hC2 K h haT
         hsT has seedTrace y R L hgood s hs0 haS (hsv.trans hvσ) hσL h1 h2 w hwU hRw ξ
       rw [Real.coe_toNNReal _ hC2] at hg
       have hpos : 0 ≤ ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar s w := by
-        linarith
+        linarith only [hw, hQ0]
       have hterm : 0 ≤ C2' * ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar s w *
           Real.sqrt (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar s w) *
           Real.sqrt ((((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric
@@ -295,11 +295,11 @@ theorem windowScal_of_pickedTop_local_final_P6GWF {eps C1' C2' : ℝ} {Ctime' : 
           2 * (C2' * ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar s w *
           Real.sqrt (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar s w) *
           Real.sqrt ((((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric
-            s).inner w ξ ξ)) := by ring
+            s).inner w ξ ξ)) := by simp only [mul_assoc]
       rw [hring]
-      linarith) hxs hw0
+      linarith only [hg, hterm]) hxs hw0
   -- (3) `1/√(Cq) ≤ ρ/√(2Λq)` 且 `6Λq ≤ Cq`
-  have hC0 : 0 < C := by linarith
+  have hC0 : 0 < C := by linarith only [hΛ, hΛC]
   have hCq : 0 < C * q := mul_pos hC0 hq
   have hℓ : 1 / Real.sqrt (C * q) ≤ ρ / Real.sqrt (2 * (Λ * q)) := by
     have hkey : Real.sqrt (2 * (Λ * q)) ≤ Real.sqrt (C * q) * ρ := by
@@ -310,13 +310,13 @@ theorem windowScal_of_pickedTop_local_final_P6GWF {eps C1' C2' : ℝ} {Ctime' : 
           _ = ρ ^ 2 * (C * q) := by ring
       have h1' : Real.sqrt (2 * (Λ * q)) ≤ Real.sqrt (ρ ^ 2 * (C * q)) := Real.sqrt_le_sqrt hle
       rw [Real.sqrt_mul (sq_nonneg ρ), Real.sqrt_sq hρ0.le] at h1'
-      linarith
+      exact h1'.trans_eq (mul_comm _ _)
     have h2' : Real.sqrt (2 * (Λ * q)) / ρ ≤ Real.sqrt (C * q) := (div_le_iff₀ hρ0).2 hkey
     have h3 := one_div_le_one_div_of_le (div_pos (Real.sqrt_pos.2 hQ0) hρ0) h2'
     rwa [one_div_div] at h3
   have hzb := hball z (hz.le.trans (ENNReal.ofReal_le_ofReal hℓ))
   have h6 := mul_le_mul_of_nonneg_right hΛC hq.le
-  linarith
+  linarith only [hzb, h6]
 
 end WindowScalLocalFinal
 

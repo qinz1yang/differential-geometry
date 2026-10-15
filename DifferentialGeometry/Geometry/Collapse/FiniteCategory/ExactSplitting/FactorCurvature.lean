@@ -169,14 +169,10 @@ theorem sectionalCurvature_prod_snd_of_inner
   let χ := DifferentialGeometry.PartialDiffeomorph.extChartAt (𝓘(ℝ, F).prod 𝓘(ℝ, P)) 3 (u, z)
   have hκz : z ∈ κ.source := mem_extChartAt_source z
   have hχz : (u, z) ∈ χ.source := mem_extChartAt_source (u, z)
-  refine (ContMDiffRiemannianMetric.sectionalCurvature_eq_coefficientSectional G hm χ hχz
-    _ _).trans ((ContMDiffRiemannianMetric.sectionalCurvature_eq_coefficientSectional h hn κ hκz
-    _ _).trans ?_).symm
   have hχd : mfderiv (𝓘(ℝ, F).prod 𝓘(ℝ, P)) 𝓘(ℝ, F × P) χ (u, z) =
       ContinuousLinearMap.id ℝ _ := mfderiv_extChartAt_self
   have hκd : mfderiv 𝓘(ℝ, P) 𝓘(ℝ, P) κ z = ContinuousLinearMap.id ℝ _ :=
     mfderiv_extChartAt_self
-  rw [hχd, hκd]
   have hχsymm : (χ.symm : F × P → F × Z) = fun y => (y.1, κ.symm y.2) := by
     funext y
     change (extChartAt (𝓘(ℝ, F).prod 𝓘(ℝ, P)) (u, z)).symm y =
@@ -223,8 +219,15 @@ theorem sectionalCurvature_prod_snd_of_inner
     rw [hy2]
     rfl
   have hzt : (u, κ z).2 ∈ κ.symm.source := κ.map_source hκz
-  rw [hχpt]
-  exact (Analysis.coefficientSectional_prod_snd κ.symm.open_source hc hcsymm hcco hb hzt v w).symm
+  have hprod := Analysis.coefficientSectional_prod_snd κ.symm.open_source hc hcsymm hcco
+    hb hzt v w
+  have hleft := ContMDiffRiemannianMetric.sectionalCurvature_eq_coefficientSectional G hm χ
+    hχz (((0 : F), v) : F × P) (((0 : F), w) : F × P)
+  have hright := ContMDiffRiemannianMetric.sectionalCurvature_eq_coefficientSectional h hn κ
+    hκz v w
+  rw [hχd, hχpt] at hleft
+  rw [hκd] at hright
+  exact hleft.trans (hprod.trans hright.symm)
 
 end ProductChart
 

@@ -216,30 +216,16 @@ theorem orientation_map_of_eventuallyEq_coreFold [ConnectedSpace W.Carrier]
   let G : β.interior → (boundaryEmptyClosedModel W hW).Carrier :=
     ⇑bW ∘ X.coreFold ∘ (Subtype.val : DQ.piece p → X.Q.Carrier) ∘ ⇑bQ ∘
       (Subtype.val : β.interior → (componentModel X.Q DQ hQ p).Carrier)
-  have hG : G = fun x' => X.coreFold (Subtype.val x'.val) := by
-    funext x'
-    rfl
-  have hGeq : g =ᶠ[𝓝 x] G := by
-    rw [hG]
-    exact heq
-  have hpt : ((Subtype.val : DQ.piece p → X.Q.Carrier) ∘ ⇑bQ ∘
-      (Subtype.val : β.interior → (componentModel X.Q DQ hQ p).Carrier)) x =
-      (Subtype.val x.val : X.Q.Carrier) := rfl
-  have hx' : ∃ y, X.capping.core y = ((Subtype.val : DQ.piece p → X.Q.Carrier) ∘ ⇑bQ ∘
-      (Subtype.val : β.interior → (componentModel X.Q DQ hQ p).Carrier)) x ∧
-      X.C.model.IsInteriorPoint y := by
-    rw [hpt]
-    exact hx
+  have hGeq : g =ᶠ[𝓝 x] G := heq
   have h1 := exists_orientation_map_subtype_val (I := 𝓡 3) β.interior x
     ((componentModel X.Q DQ hQ p).orientation.orientation x.val)
   have h2 := exists_orientation_map_of_preservesOrientation bQ hbQ x.val
   have h3 := exists_orientation_map_subtype_val (I := X.Q.model) (DQ.piece p) (bQ x.val)
     (X.Q.orientation.orientation (Subtype.val (bQ x.val)))
-  have h4 := X.coreFold_oriented' hx'
+  have h4 := X.coreFold_oriented' hx
   have h5 := exists_orientation_map_of_preservesOrientation bW
     (boundaryEmptyClosedDiffeomorph_preservesOrientation W hW)
-    (X.coreFold (((Subtype.val : DQ.piece p → X.Q.Carrier) ∘ ⇑bQ ∘
-      (Subtype.val : β.interior → (componentModel X.Q DQ hQ p).Carrier)) x))
+    (X.coreFold (Subtype.val x.val))
   have hd1 : MDifferentiableAt (𝓡 3) (𝓡 3)
       (Subtype.val : β.interior → (componentModel X.Q DQ hQ p).Carrier) x :=
     (DifferentialGeometry.hasMFDerivAt_subtype_val β.interior x).mdifferentiableAt
@@ -247,10 +233,8 @@ theorem orientation_map_of_eventuallyEq_coreFold [ConnectedSpace W.Carrier]
   have hd3 : MDifferentiableAt X.Q.model X.Q.model (Subtype.val : DQ.piece p → X.Q.Carrier)
       (bQ x.val) :=
     (DifferentialGeometry.hasMFDerivAt_subtype_val (DQ.piece p) (bQ x.val)).mdifferentiableAt
-  have hd4 := X.mdifferentiableAt_coreFold hx'
-  have hd5 : MDifferentiableAt W.model (𝓡 3) bW (X.coreFold
-      (((Subtype.val : DQ.piece p → X.Q.Carrier) ∘ ⇑bQ ∘
-        (Subtype.val : β.interior → (componentModel X.Q DQ hQ p).Carrier)) x)) :=
+  have hd4 := X.mdifferentiableAt_coreFold hx
+  have hd5 : MDifferentiableAt W.model (𝓡 3) bW (X.coreFold (Subtype.val x.val)) :=
     bW.mdifferentiable (by simp) _
   have k12 := exists_orientation_map_comp hd1 hd2 h1 h2
   have k123 := exists_orientation_map_comp (hd2.comp x hd1) hd3 k12 h3

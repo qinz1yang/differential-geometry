@@ -272,35 +272,32 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_short_P6TF
     filter_upwards [hnat.eventually_ge_atTop (1 / Cbirth), hbirthA] with n hn1 hbA i hi b
     have hs := hscaleK n i hi b
     have hC1 : 1 ≤ ((n : ℝ) + 1) * Cbirth := (div_le_iff₀ hCbirth).1 hn1
-    have hq : (n : ℝ) + 1 ≤ max ((n : ℝ) + 1) (Q n) := le_max_left _ _
-    have hn0 : (0 : ℝ) ≤ n := n.cast_nonneg
+    have hq0 : 0 ≤ max ((n : ℝ) + 1) (Q n) :=
+      (add_nonneg (Nat.cast_nonneg n) zero_le_one).trans (le_max_left _ _)
     refine ⟨?_, hbA i hi b⟩
-    calc max ((n : ℝ) + 1) (Q n) = max ((n : ℝ) + 1) (Q n) * 1 := by ring
+    calc max ((n : ℝ) + 1) (Q n) = max ((n : ℝ) + 1) (Q n) * 1 := (mul_one _).symm
       _ ≤ max ((n : ℝ) + 1) (Q n) * (((n : ℝ) + 1) * Cbirth) :=
-        mul_le_mul_of_nonneg_left hC1 (by linarith only [hq, hn0])
-      _ = ((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n) * Cbirth := by ring
+        mul_le_mul_of_nonneg_left hC1 hq0
+      _ = ((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n) * Cbirth :=
+        (mul_assoc _ _ _).symm.trans (congrArg (· * Cbirth) (mul_comm _ _))
       _ ≤ ((recordsK n i hi).static b).neck.scale * Cbirth :=
         mul_le_mul_of_nonneg_right hs hCbirth.le
-      _ = Cbirth * ((recordsK n i hi).static b).neck.scale := by ring
+      _ = Cbirth * ((recordsK n i hi).static b).neck.scale := mul_comm _ _
   have hT1 : 0 < -σ₁ := neg_pos.mpr (h12.trans_lt hσ₂)
   have hRσ : ∀ᶠ n in atTop, Λ - σ₁ ≤ R n * σ n := by
     filter_upwards [hwin (max (Λ - σ₁) 1) (lt_max_of_lt_right one_pos)] with n hn
     have ha0 : (0 : ℝ) ≤ aSeed n := (aSeed n).2.1
     have hRn := hRpos n
-    have h1 : max (Λ - σ₁) 1 / R n ≤ σ n := by linarith only [hn, ha0]
+    have h1 : max (Λ - σ₁) 1 / R n ≤ σ n :=
+      (le_add_of_nonneg_left ha0).trans (le_sub_iff_add_le.mp hn)
     rw [div_le_iff₀ hRn, mul_comm] at h1
     exact (le_max_left (Λ - σ₁) 1).trans h1
-  filter_upwards [Filter.Eventually.filter_mono hl hδ, Filter.Eventually.filter_mono hl hrad',
-    Filter.Eventually.filter_mono hl hord', Filter.Eventually.filter_mono hl hacc',
-    Filter.Eventually.filter_mono hl hbirth,
-    Filter.Eventually.filter_mono hl (hR.eventually_ge_atTop Λ),
-    Filter.Eventually.filter_mono hl hRσ,
-    Filter.Eventually.filter_mono hl (hρV.eventually_ge_atTop Λ),
-    Filter.Eventually.filter_mono hl (hL.eventually_ge_atTop (4 * Dd)),
-    Filter.Eventually.filter_mono hl (hwin (-σ₁) hT1),
-    Filter.Eventually.filter_mono hl (hT₀ (θ₀ - σ₁)), hdl, hUl,
-    hUFl]
-    with n e1 e2 e3 e4 e5 e6 e7 e8 e9 e10 e11 e12 e13 e14
+  have hconditions := hδ.and (hrad'.and (hord'.and (hacc'.and (hbirth.and
+    ((hR.eventually_ge_atTop Λ).and (hRσ.and ((hρV.eventually_ge_atTop Λ).and
+    ((hL.eventually_ge_atTop (4 * Dd)).and ((hwin (-σ₁) hT1).and
+    (hT₀ (θ₀ - σ₁)))))))))))
+  refine ((hconditions.filter_mono hl).and (hdl.and (hUl.and hUFl))).mono ?_
+  rintro n ⟨⟨e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11⟩, e12, e13, e14⟩
   intro x₁ hx₁ v hvt hv1 hv2 hage tr₁ _
   have hvwin : (σ n : ℝ) - -σ₁ / R n ≤ v := by
     rw [neg_div, sub_neg_eq_add]
@@ -313,10 +310,10 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_short_P6TF
   have hΛv : Λ ≤ R n * v := by
     have hRv : R n * ((σ n : ℝ) + σ₁ / R n) ≤ R n * v :=
       mul_le_mul_of_nonneg_left hv1 (hRpos n).le
-    have hRne := (hRpos n).ne'
     have heq : R n * ((σ n : ℝ) + σ₁ / R n) = R n * σ n + σ₁ := by
-      field_simp
-    linarith only [e7, hRv, heq]
+      rw [mul_add, mul_div_cancel₀ _ (hRpos n).ne']
+    rw [heq] at hRv
+    exact (sub_le_iff_le_add.mp e7).trans hRv
   have hL0 : 0 ≤ L n / 4 / Real.sqrt (R n) := by
     have hLn : 0 ≤ L n := by linarith only [e9, hDd]
     exact div_nonneg (div_nonneg hLn (by norm_num)) (Real.sqrt_nonneg _)
@@ -350,7 +347,8 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_short_P6TF
       (hfn.trans le_rfl) hjσ
     refine hmainF (K n) (T₀ n) (recordsK n) (hcanK n) e2 e3 e4 (hpinchK0 n) (recordsF n)
       (1 / ((n : ℝ) + 1)) (hδF n) e1 (max ((n : ℝ) + 1) (Q n)) (a₀ n)
-      (lt_of_lt_of_le (by positivity) (le_max_left _ _)) (fun x => (hHI n x).1)
+      (lt_of_lt_of_le (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one)
+        (le_max_left _ _)) (fun x => (hHI n x).1)
       (fun x => (hHI n x).2) e5 (hfin n) (G n) (hG n) (hpinchF n)
       (fun i _ y' t' ht hR' => hslabK n i (Fin.castSucc_lt_last i) y' t' ht
         ((le_max_right _ _).trans_lt hR')) v ht1 ht2
@@ -395,7 +393,8 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_short_P6TF
     (hfn.trans le_rfl) hjσ
   refine hmain (K n) (T₀ n) (recordsK n) (hcanK n) e2 e3 e4 (hpinchK0 n) (recordsF n)
     (1 / ((n : ℝ) + 1)) (hδF n) e1 (max ((n : ℝ) + 1) (Q n)) (a₀ n)
-    (lt_of_lt_of_le (by positivity) (le_max_left _ _)) (fun x => (hHI n x).1)
+    (lt_of_lt_of_le (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one)
+      (le_max_left _ _)) (fun x => (hHI n x).1)
     (fun x => (hHI n x).2) e5 j'
     (fun i _ y' t' ht hR' => hslabK n i (Fin.castSucc_lt_last i) y' t' ht
       ((le_max_right _ _).trans_lt hR')) v ht1 ht2

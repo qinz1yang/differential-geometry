@@ -185,25 +185,30 @@ theorem lfr49_finite_joint_zero_packet_compact_tier
   obtain ⟨R₁, hR₁, h12⟩ := exists_scale_eventually_cone_radial_witnesses
     (M := fun i => X (φ i)) (fun i => g (φ i)) (fun i => hmetric (φ i)) hGH Hc hcone Hb hHb
     hsecM hδ hδ1 hε hε1 he he1
-  by_cases hc : CompactSpace N
-  · -- LC57 (3), compact branch: LFR48 + T2
-    obtain ⟨R₂, -, h3⟩ := exists_scale_eventually_compact_model_type_of_finite_limit
-      (X := fun i => X (φ i)) (by omega : 1 ≤ K) (fun i => g (φ i)) (fun i => hmetric (φ i))
-      (fun i => p (φ i)) G q j hpt hexh hconv hdist
-    set R : ℝ := max (max R₁ R₂) T with hRdef
-    have hR1 : R₁ ≤ R := (le_max_left _ _).trans (le_max_left _ _)
-    have hR2 : R₂ ≤ R := (le_max_right _ _).trans (le_max_left _ _)
-    have hR : 0 < R := hR₁.trans_le hR1
-    refine ⟨φ, hφ, R, le_max_right _ _, hR, N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG,
-      hGH, C, mC, o, ⟨Hc⟩, hcone, ?_⟩
-    filter_upwards [h12 R hR hR1, h3 R hR2] with i h12i h3i
-    exact ⟨h12i.1, h12i.2, fun _ => h3i⟩
-  · set R : ℝ := max R₁ T with hRdef
-    have hR1 : R₁ ≤ R := le_max_left _ _
-    have hR : 0 < R := hR₁.trans_le hR1
-    refine ⟨φ, hφ, R, le_max_right _ _, hR, N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG,
-      hGH, C, mC, o, ⟨Hc⟩, hcone, ?_⟩
-    filter_upwards [h12 R hR hR1] with i h12i
-    exact ⟨h12i.1, h12i.2, fun h => absurd h hc⟩
+  obtain ⟨R, hTR, hR, hR1, h3⟩ :
+      ∃ R : ℝ, T ≤ R ∧ 0 < R ∧ R₁ ≤ R ∧
+        ∀ᶠ i in atTop, CompactSpace N → ∀ ρ' ∈ Icc (1 / 5 : ℝ) 2,
+          ∃ Ψ : PartialDiffeomorph I3 I3 (X (φ i)) N ∞,
+            Ψ.source = Metric.ball (p (φ i)) (ρ' * R) ∧ Ψ.target = univ := by
+    by_cases hc : CompactSpace N
+    · -- LC57 (3), compact branch: LFR48 + T2
+      obtain ⟨R₂, -, h3⟩ := exists_scale_eventually_compact_model_type_of_finite_limit
+        (X := fun i => X (φ i)) (by omega : 1 ≤ K) (fun i => g (φ i)) (fun i => hmetric (φ i))
+        (fun i => p (φ i)) G q j hpt hexh hconv hdist
+      set R : ℝ := max (max R₁ R₂) T with hRdef
+      have hR1 : R₁ ≤ R := (le_max_left _ _).trans (le_max_left _ _)
+      have hR2 : R₂ ≤ R := (le_max_right _ _).trans (le_max_left _ _)
+      have hR : 0 < R := hR₁.trans_le hR1
+      refine ⟨R, le_max_right _ _, hR, hR1, ?_⟩
+      exact (h3 R hR2).mono fun _ hi _ => hi
+    · set R : ℝ := max R₁ T with hRdef
+      have hR1 : R₁ ≤ R := le_max_left _ _
+      have hR : 0 < R := hR₁.trans_le hR1
+      refine ⟨R, le_max_right _ _, hR, hR1, ?_⟩
+      exact Filter.Eventually.of_forall fun _ h => absurd h hc
+  refine ⟨φ, hφ, R, hTR, hR, N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG,
+    hGH, C, mC, o, ⟨Hc⟩, hcone, ?_⟩
+  filter_upwards [h12 R hR hR1, h3] with i h12i h3i
+  exact ⟨h12i.1, h12i.2, h3i⟩
 
 end DifferentialGeometry.Geometry.Collapse

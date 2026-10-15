@@ -110,6 +110,32 @@ theorem ancient_lCost_hamilton_jacobi_eq_of_mdifferentiableAt
     2 * b ^ 2 * F.S.scalar (-(b ^ 2)) q = 0
   linarith
 
+private theorem ancient_redLength_time_derivative_algebra
+    (tau b value timeDeriv : ℝ) (hb2 : b ^ 2 = tau) :
+    2 * value + 2 * b * (timeDeriv * (2 * b)) =
+      2 * value + 4 * tau * timeDeriv := by
+  calc
+    _ = 2 * value + 4 * b ^ 2 * timeDeriv := by ring
+    _ = _ := by rw [hb2]
+
+private theorem ancient_redLength_hamilton_jacobi_scalar
+    (tau b value timeDeriv inner scalar : ℝ) (htau : 0 < tau) (hb2 : b ^ 2 = tau)
+    (h : 2 * value + 4 * tau * timeDeriv +
+      (1 / 2 : ℝ) * (2 * b) ^ 2 * inner - 2 * tau * scalar = 0) :
+    timeDeriv + (1 / 2 : ℝ) * inner - (1 / 2 : ℝ) * scalar +
+      value / (2 * tau) = 0 := by
+  have hs : (2 * b) ^ 2 = 4 * tau := by nlinarith only [hb2]
+  have halgebra : 4 * tau *
+      (timeDeriv + (1 / 2 : ℝ) * inner - (1 / 2 : ℝ) * scalar +
+        value / (2 * tau)) =
+      2 * value + 4 * tau * timeDeriv +
+        (1 / 2 : ℝ) * (2 * b) ^ 2 * inner - 2 * tau * scalar := by
+    rw [hs]
+    field_simp
+    ring
+  have hzero := halgebra.trans h
+  exact (mul_eq_zero.mp hzero).resolve_left (by positivity)
+
 theorem ancient_redLength_hamilton_jacobi_eq_of_mdifferentiableAt
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     {tau : ℝ} (htau : 0 < tau) (p q : F.M)
@@ -138,7 +164,10 @@ theorem ancient_redLength_hamilton_jacobi_eq_of_mdifferentiableAt
       lCost F.S 0 p y (a ^ 2) = psi a y := by
     change lCost F.S 0 p y (a ^ 2) = 2 * a * redLength F.S 0 p y (a ^ 2)
     simp only [redLength, Real.sqrt_sq ha.le]
-    field_simp
+    calc
+      lCost F.S 0 p y (a ^ 2) = (lCost F.S 0 p y (a ^ 2) / (2 * a)) * (2 * a) :=
+        (div_mul_cancel₀ _ (mul_ne_zero (by norm_num) ha.ne')).symm
+      _ = _ := mul_comm _ _
   have hcostPsi : (fun z : ℝ × F.M ↦ lCost F.S 0 p z.2 (z.1 ^ 2))
       =ᶠ[𝓝 (b, q)] (fun z ↦ psi z.1 z.2) := by
     have hpos : ∀ᶠ z : ℝ × F.M in 𝓝 (b, q), 0 < z.1 :=
@@ -160,10 +189,8 @@ theorem ancient_redLength_hamilton_jacobi_eq_of_mdifferentiableAt
     have h := ((hasDerivAt_id b).const_mul 2).mul (htimeb.comp b (h := fun a : ℝ ↦ a ^ 2) hsq)
     apply h.congr_deriv
     simp only [id_eq, Function.comp_apply, hb2, mul_one]
-    calc
-      2 * phi tau q + 2 * b * (deriv (fun a ↦ phi a q) tau * (2 * b)) =
-          2 * phi tau q + 4 * b ^ 2 * deriv (fun a ↦ phi a q) tau := by ring
-      _ = _ := by rw [hb2]
+    exact ancient_redLength_time_derivative_algebra tau b (phi tau q)
+      (deriv (fun a ↦ phi a q) tau) hb2
   have hcostTime : HasDerivAt (fun a ↦ lCost F.S 0 p q (a ^ 2))
       (2 * phi tau q + 4 * tau * deriv (fun a ↦ phi a q) tau) b :=
     hpsitime.congr_of_eventuallyEq
@@ -180,22 +207,11 @@ theorem ancient_redLength_hamilton_jacobi_eq_of_mdifferentiableAt
     rw [hb2, gradientFun_const_smul _ _ hspace]
   rw [hcostTime.deriv, hgrad, hb2,
     DifferentialGeometry.SmoothRiemannianMetric.metric_inner_smul_self] at hHJ
-  have halgebra : 4 * tau *
-      (deriv (fun a ↦ phi a q) tau +
-        (1 / 2 : ℝ) * (F.S.base.metric (-tau)).inner q
-          (gradientFun (F.S.base.metric (-tau)) (phi tau) q)
-          (gradientFun (F.S.base.metric (-tau)) (phi tau) q) -
-        (1 / 2 : ℝ) * F.S.scalar (-tau) q + phi tau q / (2 * tau)) =
-      2 * phi tau q + 4 * tau * deriv (fun a ↦ phi a q) tau +
-        (1 / 2 : ℝ) * (2 * b) ^ 2 * (F.S.base.metric (-tau)).inner q
-          (gradientFun (F.S.base.metric (-tau)) (phi tau) q)
-          (gradientFun (F.S.base.metric (-tau)) (phi tau) q) -
-        2 * tau * F.S.scalar (-tau) q := by
-    have hs : (2 * b) ^ 2 = 4 * tau := by nlinarith [hb2]
-    rw [hs]
-    field_simp
-    ring
-  have hzero := halgebra.trans (by simpa only [mul_assoc] using hHJ)
-  exact (mul_eq_zero.mp hzero).resolve_left (by positivity)
+  exact ancient_redLength_hamilton_jacobi_scalar tau b (phi tau q)
+    (deriv (fun a ↦ phi a q) tau)
+    ((F.S.base.metric (-tau)).inner q
+      (gradientFun (F.S.base.metric (-tau)) (phi tau) q)
+      (gradientFun (F.S.base.metric (-tau)) (phi tau) q))
+    (F.S.scalar (-tau) q) htau hb2 (by simpa only [mul_assoc] using hHJ)
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions

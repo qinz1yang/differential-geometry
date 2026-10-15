@@ -84,12 +84,14 @@ theorem lfr16_lcons_merge (K : ℕ) (hK : 4 ≤ K) {r v : ℝ} (hr : 0 < r) (hv 
               ∀ C : Set N, Bornology.IsBounded C →
                 TendstoUniformlyOn (fun i x => ((Φ (φ i)).toFun (j i x)).fst)
                   (fun x => (e x).fst) atTop C := by
-  obtain ⟨φ, hφ, N, mN, cN, hMN, G, q, j, hprop, hconn, hRiem, hGH, hpt, hexh, hconv, hdist,
-      -, hsecG, W, m, w, -, hcpt, hdiam, -, e, he, hcoord⟩ :=
+  obtain ⟨φ, hφ, N, mN, cN, hMN, G, q, j, hlimit⟩ :=
     exists_finite_cheeger_gromov_limit_with_compact_splitting 3 K (by norm_num) (by omega) hr hv
       A g hmetric p hvol hcurv hη hL hsec Φ hδ hD
-  exact ⟨φ, hφ, N, mN, cN, hMN, G, q, j, hprop, hconn, hRiem, hGH, hpt, hexh, hconv, hdist,
-    hsecG, W, m, w, hcpt, hdiam, e, he, hcoord⟩
+  refine ⟨φ, hφ, N, mN, cN, hMN, G, q, j, ?_⟩
+  obtain ⟨hprop, hconn, hRiem, hGH, hpt, hexh, hconv, hdist, -, hsecG, hsplit⟩ := hlimit
+  refine ⟨hprop, hconn, hRiem, hGH, hpt, hexh, hconv, hdist, hsecG, ?_⟩
+  obtain ⟨W, m, w, -, hcpt, hdiam, -, e, he, hcoord⟩ := hsplit
+  exact ⟨W, m, w, hcpt, hdiam, e, he, hcoord⟩
 
 /-- **LFR15 for a line factor.** The factor `Z` of the exact line splitting of the LFR15 limit is
 complete and nonnegatively curved for its induced metric, and the actual product map

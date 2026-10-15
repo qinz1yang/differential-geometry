@@ -406,22 +406,19 @@ theorem cuspTruncationUpperCollar_polar (p : CuspHalfSpace) (hp : p ∈ cuspDoma
   have hm : p.2.val 0 / 200 ∈ Icc (0 : ℝ) 1 := by
     change p.2.val 0 < 100 at hp
     exact ⟨div_nonneg p.2.property (by norm_num), by linarith⟩
-  change (torusMonodromyPolarDiffeomorph.{u}
-    (cuspBoundaryReflection.{u} (cuspTruncationCollar.{u} p))).1 = p.1 ∧
-    (torusMonodromyPolarDiffeomorph.{u}
-      (cuspBoundaryReflection.{u} (cuspTruncationCollar.{u} p))).2.val = 1 - p.2.val 0 / 200
-  simp only [reflection_polar]
-  change (torusMonodromyCylinderReflection
-    (torusMonodromyPolarDiffeomorph.{u} (torusMonodromyPolarDiffeomorph.{u}.symm
-      (p.1, Set.projIcc 0 1 (by norm_num) (p.2.val 0 / 200))))).1 = p.1 ∧
-    (torusMonodromyCylinderReflection
-      (torusMonodromyPolarDiffeomorph.{u} (torusMonodromyPolarDiffeomorph.{u}.symm
-        (p.1, Set.projIcc 0 1 (by norm_num) (p.2.val 0 / 200))))).2.val = 1 - p.2.val 0 / 200
-  rw [Diffeomorph.apply_symm_apply]
-  change p.1 = p.1 ∧ 1 - (Set.projIcc 0 1 (by norm_num) (p.2.val 0 / 200)).val =
-    1 - p.2.val 0 / 200
-  rw [Set.projIcc_of_mem (by norm_num) hm]
-  exact ⟨rfl, rfl⟩
+  let q : Torus × unitInterval :=
+    (p.1, Set.projIcc 0 1 (by norm_num) (p.2.val 0 / 200))
+  have hL : torusMonodromyPolarDiffeomorph.{u} (cuspTruncationCollar.{u} p) = q :=
+    torusMonodromyPolarDiffeomorph.{u}.apply_symm_apply q
+  have hU : torusMonodromyPolarDiffeomorph.{u} (cuspTruncationUpperCollar.{u} p) =
+      torusMonodromyCylinderReflection q :=
+    (reflection_polar.{u} (cuspTruncationCollar.{u} p)).trans
+      (congrArg torusMonodromyCylinderReflection hL)
+  have hq : q.2.val = p.2.val 0 / 200 :=
+    congrArg Subtype.val (Set.projIcc_of_mem (by norm_num) hm)
+  exact ⟨congrArg Prod.fst hU,
+    (congrArg (fun x : Torus × unitInterval => x.2.val) hU).trans
+      (congrArg (fun r : ℝ => 1 - r) hq)⟩
 
 end DifferentialGeometry.Geometry.Collapse
 

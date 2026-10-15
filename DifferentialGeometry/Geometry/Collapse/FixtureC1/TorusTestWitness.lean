@@ -170,7 +170,7 @@ theorem torTest_witness_OFC (j : Tor_FXC1 Λ) (hLp : 404 * R ≤ planePeriod_FXC
   intro hMc gR hnR
   obtain ⟨xt, hxj⟩ := torPi_surjective_FXC1 Λ j
   have hgeo := torIntrinsic_line_OFC Λ hR xt (R • torE0_OFC)
-  have hd := torPi_line_dist_OFC Λ hR xt (D := 202) (by norm_num) (by linarith)
+  have hd := torPi_line_dist_OFC Λ hR xt (D := 202) (by norm_num) (by linarith only [hLp])
   have hv : ‖R • torE0_OFC‖ = R := by
     rw [norm_smul, norm_torE0_OFC, Real.norm_of_nonneg hR.le, mul_one]
   have hinner : gR.inner (torPi_FXC1 Λ xt)
@@ -191,7 +191,7 @@ theorem torTest_witness_OFC (j : Tor_FXC1 Λ) (hLp : 404 * R ≤ planePeriod_FXC
           (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi_FXC1 Λ) xt (R • torE0_OFC))
           (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi_FXC1 Λ) xt (R • torE0_OFC)) := h1
     rw [h2, ← h1', real_inner_self_eq_norm_sq, hv]
-    field_simp
+    rw [inv_pow, inv_mul_cancel₀ (pow_ne_zero 2 hR.ne')]
   let _ := (torMS_FXC1 Λ).rescale R⁻¹ (inv_pos.mpr hR)
   let _ := radialScaledBundle (torMetric_FXC1 Λ) R⁻¹ (inv_pos.mpr hR)
   let _ : IsContinuousRiemannianBundle E3 (fun x : Tor_FXC1 Λ => TangentSpace 𝓘(ℝ, E3) x) :=
@@ -204,8 +204,7 @@ theorem torTest_witness_OFC (j : Tor_FXC1 Λ) (hLp : 404 * R ≤ planePeriod_FXC
   have hdR : @dist _ ((torMS_FXC1 Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist
       (torPi_FXC1 Λ xt) (torPi_FXC1 Λ (xt + (202 : ℝ) • (R • torE0_OFC))) = 202 := by
     change R⁻¹ * @dist _ (torMS_FXC1 Λ).toDist _ _ = 202
-    rw [hd]
-    field_simp
+    rw [hd, mul_left_comm, inv_mul_cancel₀ hR.ne', mul_one]
   have hgeo2 : (fun t : ℝ => torPi_FXC1 Λ (xt + t • (R • torE0_OFC))) =
       intrinsicGeodesic gR hnR (torPi_FXC1 Λ xt)
         (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi_FXC1 Λ) xt (R • torE0_OFC)) := hgeo
@@ -216,8 +215,8 @@ theorem torTest_witness_OFC (j : Tor_FXC1 Λ) (hLp : 404 * R ≤ planePeriod_FXC
     norm_num
   · change R⁻¹ * @dist _ (torMS_FXC1 Λ).toDist
       (torPi_FXC1 Λ (xt + (202 : ℝ) • (R • torE0_OFC))) j < 201 * 10000
-    rw [← hxj, @dist_comm _ (torMS_FXC1 Λ).toPseudoMetricSpace, hd]
-    field_simp
+    rw [← hxj, @dist_comm _ (torMS_FXC1 Λ).toPseudoMetricSpace, hd, mul_left_comm,
+      inv_mul_cancel₀ hR.ne', mul_one]
     norm_num
   · rw [hdR]
     norm_num

@@ -290,6 +290,32 @@ theorem bcg02_edge_differential_of_split_on_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ)
   have ha2 : 2 * (H + 1) ≤ τ'⁻¹ := by
     rw [le_inv_comm₀ (by linarith) hτ]
     rwa [one_div] at hτH
+  have hθ2 : θ ^ 2 < θ := by nlinarith only [hθ, hθ1]
+  have h20_100 : 20 * Δ ≤ 100 * Δ := by linarith only [hΔ]
+  have h20_H : 20 * Δ ≤ H := by rw [hH]; linarith only [hΔ]
+  have h420_H : 400 * Δ + 20 * Δ + 1 ≤ H := by rw [hH]; linarith only [hΔ]
+  have h2L : 2 ≤ 400 * Δ := by linarith only [hΔ]
+  have hfar : 400 * Δ + 20 * Δ + 1 ≤ 1000 * Δ := by linarith only [hΔ]
+  have hsep : 100 * Δ + 1 ≤ 400 * Δ := by linarith only [hΔ]
+  have h421pos : 0 < 2 * (421 * Δ + 1) := by linarith only [hΔ]
+  have h50_100 : 50 * τ' < 100 * τ' := by linarith only [hτ]
+  have hvalue : ∀ μ : ℝ, μ * Δ ≤ θ / 4 → 50 * τ' + μ * Δ ≤ θ := by
+    intro μ hμ
+    linarith only [hτθ, hμ, hθ2, hθ]
+  have hquality : ∀ b : ℝ, b < 1 / 1000000 → b ≤ 1 / 10000 := by
+    intro b hb
+    linarith only [hb]
+  have hlength : ∀ b : ℝ, 2 * (421 * Δ + 1) ≤ b⁻¹ →
+      400 * Δ + 20 * Δ + 1 ≤ b⁻¹ / 2 := by
+    intro b hb
+    linarith only [hb, hΔ]
+  have hbudget : ∀ σc δN R b : ℝ,
+      δN ≤ θ ^ 2 / 10000000 → σc ≤ θ ^ 2 / 10000000 →
+      R * (400 * Δ + 1) ≤ θ ^ 2 / 10000000 → b ≤ θ ^ 2 / 10000000 →
+      δN + σc + R * (400 * Δ + 1) + σc + 2 * (100 * τ') + 5 * b ≤
+        θ ^ 2 / 100000 := by
+    intro σc δN R b hδN hσc hR hb
+    linarith only [hδN, hσc, hR, hτθ, hb, sq_nonneg θ]
   obtain ⟨σ, hσ, hσ1, hk⟩ := exists_sign_raw_alignment_real_complete_BCG1 hτ hτ1 hν
     (by linarith) ha ha2
   obtain ⟨η, hη, hk⟩ := hk 0 le_rfl
@@ -319,62 +345,61 @@ theorem bcg02_edge_differential_of_split_on_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ)
     rw [hr1, hφj, one_mul, mul_zero, sub_zero, hU y] at hmain
     exact hmain
   have ha1 : |a| = 1 := by rcases ha with rfl | rfl <;> norm_num
-  have hθ2 : θ ^ 2 < θ := by nlinarith only [hθ, hθ1]
   refine ⟨a, ha, fun y hy => ?_, fun x hx => ?_⟩
   · -- the value clause with the same sign
-    have hv := hval y (by
-      have : 20 * Δ * ρ j ≤ 100 * Δ * ρ j := by nlinarith only [hΔ, hρj]
-      linarith only [hy, this])
+    have hv := hval y (lt_of_lt_of_le hy
+      (mul_le_mul_of_nonneg_right h20_100 hρj.le))
     rw [hc0, sub_zero]
     set fy := (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) _ _ _ _
       f y).fst
     set cy := E.coord_BCG1 j hj y
-    have hr := hraw y (by
-      have : 20 * Δ * ρ j ≤ H * ρ j := by rw [hH]; nlinarith only [hΔ, hρj]
-      linarith only [hy, this])
+    have hr := hraw y (lt_of_lt_of_le hy
+      (mul_le_mul_of_nonneg_right h20_H hρj.le))
     have h2 : |a * (fy - cy)| < μ * Δ := by
       rw [abs_mul, ha1, one_mul, abs_sub_comm]
       exact hv
-    have hsplit : U y - a * cy = (U y - a * fy) + a * (fy - cy) := by ring
+    have hsplit : U y - a * cy = (U y - a * fy) + a * (fy - cy) := by
+      rw [mul_sub, sub_add_sub_cancel]
     calc |U y - a * cy| = |(U y - a * fy) + a * (fy - cy)| := by rw [hsplit]
       _ ≤ |U y - a * fy| + |a * (fy - cy)| := abs_add_le _ _
-      _ < 50 * τ' + μ * Δ := by linarith only [hr, h2]
-      _ ≤ θ := by linarith only [hτθ, hμ, hθ2, hθ]
+      _ < 50 * τ' + μ * Δ := add_lt_add_of_le_of_lt hr h2
+      _ ≤ θ := hvalue μ hμ
   · -- the differential clause, at the normalized metric
     have hbpos : 0 < b :=
       @KleinerLottApprox.error_pos X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) _ _ _ _ f
     have hxR : x ∈ @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)).toPseudoMetricSpace j
         (20 * Δ) := by
       change (ρ j)⁻¹ * dist x j < 20 * Δ
-      rw [inv_mul_lt_iff₀ hρj]
-      linarith only [hx]
+      rw [inv_mul_lt_iff₀ hρj, mul_comm]
+      exact hx
     have hraw' : ∀ y, @dist X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)).toDist y j <
         400 * Δ + 20 * Δ + 1 →
         |U y - a * (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) _ _ _ _
           f y).fst| < 100 * τ' := by
       intro y hy
       change (ρ j)⁻¹ * dist y j < 400 * Δ + 20 * Δ + 1 at hy
-      rw [inv_mul_lt_iff₀ hρj] at hy
-      have h1 := hraw y (by
-        have : ρ j * (400 * Δ + 20 * Δ + 1) ≤ H * ρ j := by rw [hH]; nlinarith only [hΔ, hρj]
-        linarith only [hy, this])
-      linarith only [h1, hτ]
+      rw [inv_mul_lt_iff₀ hρj, mul_comm] at hy
+      have h1 := hraw y (lt_of_lt_of_le hy
+        (mul_le_mul_of_nonneg_right h420_H hρj.le))
+      exact lt_of_le_of_lt h1 h50_100
     have hdiff' : ∀ y ∈ @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)).toPseudoMetricSpace j
         (100 * Δ), MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (E.coord_BCG1 j hj) y := by
       intro y hy
       change (ρ j)⁻¹ * dist y j < 100 * Δ at hy
-      rw [inv_mul_lt_iff₀ hρj] at hy
-      exact hdiffc y (by linarith only [hy])
+      rw [inv_mul_lt_iff₀ hρj, mul_comm] at hy
+      exact hdiffc y hy
     have hnc' : ∀ y ∈ @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)).toPseudoMetricSpace j
         (20 * Δ), ∀ u : TangentSpace 𝓘(ℝ, E3) y, |mvfderiv 𝓘(ℝ, E3) (E.coord_BCG1 j hj) y u| ≤
           (1 + σc) * Real.sqrt
             ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hρj) 2) g).inner y u u) := by
       intro y hy u
       change (ρ j)⁻¹ * dist y j < 20 * Δ at hy
-      rw [inv_mul_lt_iff₀ hρj] at hy
-      have hyb : y ∈ ball j (100 * Δ * ρ j) := mem_ball.mpr (by nlinarith only [hy, hΔ, hρj])
+      rw [inv_mul_lt_iff₀ hρj, mul_comm] at hy
+      have hyb : y ∈ ball j (100 * Δ * ρ j) := mem_ball.mpr
+        (lt_of_lt_of_le hy (mul_le_mul_of_nonneg_right h20_100 hρj.le))
       have h := norm_mvfderiv_le_of_lipschitz_rescale_BCG7 g hmetric isOpen_ball hyb
-        (hdiffc y (mem_ball.mp hyb)) (L := 1 + σc) (by linarith only [hσc0]) hρj
+        (hdiffc y (mem_ball.mp hyb)) (L := 1 + σc)
+        (add_nonneg (by norm_num) hσc0) hρj
         (fun y' _ z' _ => by rw [Real.norm_eq_abs]; exact hlipc y' z') u
       rwa [Real.norm_eq_abs] at h
     have hnU' : ∀ y ∈ @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)).toPseudoMetricSpace j
@@ -382,11 +407,11 @@ theorem bcg02_edge_differential_of_split_on_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ)
           ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hρj) 2) g).inner y u u) := by
       intro y hy u
       change (ρ j)⁻¹ * dist y j < 20 * Δ at hy
-      rw [inv_mul_lt_iff₀ hρj] at hy
-      exact hnorm y (by linarith only [hy]) u
+      rw [inv_mul_lt_iff₀ hρj, mul_comm] at hy
+      exact hnorm y hy u
     have hbinv : 2 * (421 * Δ + 1) ≤ b⁻¹ := by
-      rw [le_inv_comm₀ (by positivity) hbpos, ← one_div, le_div_iff₀ (by positivity)]
-      linarith only [hbH]
+      rw [le_inv_comm₀ h421pos hbpos, ← one_div, le_div_iff₀ h421pos]
+      exact hbH
     let _ := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr hρj)
     let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) X :=
       scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hρj) 2) g
@@ -398,10 +423,10 @@ theorem bcg02_edge_differential_of_split_on_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ)
       ((mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr hρj)).mpr hXc)
       (radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr hρj))
       gR hnR Y mY j q b f a ha (E.coord_BCG1 j hj) U θ (400 * Δ) (20 * Δ) (100 * Δ) (1000 * Δ)
-      (100 * Δ) σc (100 * τ') δN (ρ j) hθ hθ1 (by linarith only [hb6])
-      (by linarith only [hΔ]) (by linarith only [hbinv, hΔ]) (by linarith only [hΔ])
-      (by linarith only [hΔ]) (by linarith only [hΔ]) hσc0 (by linarith only [hτ]) hδN0 hρj.le
-      (by linarith only [hδN, hσcθ, hρθ, hτθ, hbθ, sq_nonneg θ]) hraw' hdiff' htestc hnc' hnU'
+      (100 * Δ) σc (100 * τ') δN (ρ j) hθ hθ1 (hquality b hb6)
+      h2L (hlength b hbinv) h20_100 hfar hsep hσc0
+      (mul_nonneg (by norm_num) hτ.le) hδN0 hρj.le
+      (hbudget σc δN (ρ j) b hδN hσcθ hρθ hbθ) hraw' hdiff' htestc hnc' hnU'
       htay x hxR
 
 /-- **Consumer: the inherited edge family.** The abstract step at `E = F.edge` (the inherited family

@@ -314,63 +314,51 @@ theorem hbd_stage_jointPrefix_gate_HCT {P : OrientedThreeStage.{u}} {g : P.Metri
     tn_gt_two_of_orig_P6F4 (Ho k) (hc k) (htime k)
   have hnrK : ∀ k (w : ℝ), (Tn k : ℝ) - 1 ^ 2 / 2 ≤ w → w ≤ (Tn k : ℝ) →
       q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k) ≤ 1 := fun k =>
-    nrGate_of_rescale_P6F4 hanti (hc k) (hTn2K k).le (by linarith [hRr k]) (hQρ k)
+    nrGate_of_rescale_P6F4 hanti (hc k) (hTn2K k).le
+      (by linarith only [hRr k, Nat.cast_nonneg (α := ℝ) k]) (hQρ k)
   have hTc : ∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ) := fun k => by
     have e : c k * (Tn k : ℝ) = Tno k := by
       change r k ^ 2 * ((Tno k : ℝ) / r k ^ 2) = Tno k
-      field_simp [(hr k).ne']
+      simpa only [mul_comm] using
+        (div_mul_cancel₀ (Tno k : ℝ) (pow_ne_zero 2 (hr k).ne'))
     rw [e]
     exact hlate k
   have hlate' : Tendsto (fun k => c k * (Kh k).time (i k).succ) atTop atTop := by
     refine tendsto_atTop_mono (fun k => ?_)
       ((tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop).atTop_div_const
         two_pos)
-    have hck := hc k
     have has' : (aSeed k : ℝ) ≤ σ k := Subtype.coe_le_coe.mpr (has k)
-    have hcl := hclock k
-    have h1k := h1 k
-    have hT := hTc k
+    have hσ : (Tn k : ℝ) / 2 ≤ (σ k : ℝ) := by
+      linarith only [has', hclock k, hTn2K k]
     rw [← hi k]
-    nlinarith [mul_le_mul_of_nonneg_left has' hck.le,
-      mul_nonneg hck.le (by nlinarith : (0 : ℝ) ≤ (Tn k : ℝ) - 2)]
-  have hloc : ∀ᶠ k in atTop, aSeed k < σ k → 0 < L k →
-      LeftLocalizedBadAt_CXST (fun t : Icc (0 : ℝ) (Kh k).horizon => (t : ℝ))
-        (fun t z => ¬ ∃ W : SpatialCanonicalWitness
-          ((Kh k).stageMetric ((Kh k).activeStage t) t) η₁ C1₁ C2₁ z,
-          W.capTubeHasNeckChart η₁)
-        (fun t z => metricScalarAt ((Kh k).stageMetric ((Kh k).activeStage t) t) z)
-        (fun t z => if h : aSeed k ≤ t ∧ t ≤ Tn k then
-          riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage t) t)
-            ((seedTrace k).point ((Kh k).activeStage t) ((Kh k).activeStage_mono h.1)
-              ((Kh k).activeStage_mono h.2)) z
-          else 0)
-        (σ k) (R k) (L k)
-        (riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
-          ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
-            ((Kh k).activeStage_mono (hsT k))) (y k)) := by
-    filter_upwards [hcapWL ind c hc i hlate', hcenE ind c hc Tn pT hTc aSeed haT hclock h1 hsm
-      seedTrace σ y R hsT has L hRdef hRpos hRr hL hsel hgood hwin hwin' hroomT hradii i hi,
-      hfootE A hA ind c hc Tn pT hTc aSeed haT hclock h1 hsm hvolK hTn2K hnrK seedTrace σ y R hsT
-          has L hRdef hRpos hRr
-      hL hsel hgood hwin hwin' hroomT hradii hdistσ hQρ i hi,
-      htransE ind c hc Tn pT hTc aSeed haT hclock h1 hsm seedTrace σ y R hsT has L hRdef hRpos hRr
-      hL hsel hgood hwin hwin' hroomT hradii i hi]
-      with k hW hE hF hT
-    intro hak _
-    choose pp Rc hW using hW
-    rw [hRdef k] at hE ⊢
-    exact Rc.stage_localizedBad_trans_P6HB4 hW (haT k) (seedTrace k) (hsT k) (has k) (y k)
-      (hi k) hak hE hF hT (hsel k)
+    calc
+      ((k : ℝ) + 1) / 2 ≤ c k * (Tn k : ℝ) / 2 :=
+        div_le_div_of_nonneg_right (hTc k) two_pos.le
+      _ = c k * ((Tn k : ℝ) / 2) := mul_div_assoc _ _ _
+      _ ≤ c k * (σ k : ℝ) := mul_le_mul_of_nonneg_left hσ (hc k).le
   have hlo : ∀ k, (Kh k).time (i k).castSucc < σ k := fun k => by
     rw [hi k]
     exact (Kh k).time_strictMono (Fin.castSucc_lt_succ (i := i k))
-  exact false_of_rerun_jointPrefix_P6HP
+  refine false_of_rerun_jointPrefix_P6HP
     (fun H s => ∃ j : Fin H.eventCount, H.time j.castSucc < (s : ℝ) ∧ (s : ℝ) < H.time j.succ)
     hrerunE8' hcan₁ hanti hT₀m A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock
     h1 hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT
     hradii hQρ hroom hball hdistσ
     (fun k => (Kh k).time (i k).castSucc) hlo
-    (fun k s hs1 hs2 => ⟨i k, hs1, hs2.trans_eq (hi k)⟩) hloc
+    (fun k s hs1 hs2 => ⟨i k, hs1, hs2.trans_eq (hi k)⟩) ?_
+  filter_upwards [hcapWL ind c hc i hlate', hcenE ind c hc Tn pT hTc aSeed haT hclock h1 hsm
+    seedTrace σ y R hsT has L hRdef hRpos hRr hL hsel hgood hwin hwin' hroomT hradii i hi,
+    hfootE A hA ind c hc Tn pT hTc aSeed haT hclock h1 hsm hvolK hTn2K hnrK seedTrace σ y R hsT
+        has L hRdef hRpos hRr
+    hL hsel hgood hwin hwin' hroomT hradii hdistσ hQρ i hi,
+    htransE ind c hc Tn pT hTc aSeed haT hclock h1 hsm seedTrace σ y R hsT has L hRdef hRpos hRr
+    hL hsel hgood hwin hwin' hroomT hradii i hi]
+    with k hW hE hF hT
+  intro hak _
+  choose pp Rc hW using hW
+  rw [hRdef k] at hE ⊢
+  exact Rc.stage_localizedBad_trans_P6HB4 hW (haT k) (seedTrace k) (hsT k) (has k) (y k)
+    (hi k) hak hE hF hT (hsel k)
 
 end ObservedHistory
 

@@ -87,7 +87,7 @@ theorem slimSurfaceFactor_zeroFibre_diffeomorph {g : SmoothRiemannianMetric 𝓘
       Nonempty ({x // f x = z₀} ≃ₘ⟮𝓘(ℝ, P2), 𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)⟯
         (AddCircle (1 : ℝ) × AddCircle (1 : ℝ)))) := by
   intro f z₀ instF
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
   have hcoordU : ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ c.coord (ball p (10 ^ 6 * Δ)) :=
     c.contMDiffOn_coord.mono (ball_subset_closedBall.trans c.closedBall_subset_domain)
   have hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ f := contMDiff_realSlabMap isOpen_ball hcoordU _
@@ -115,7 +115,7 @@ theorem slimSurfaceFactor_zeroFibre_diffeomorph {g : SmoothRiemannianMetric 𝓘
   let G : F → Q.S := fun y => Q.ψ.symm (P.e (P.j.symm (ι y))).snd
   have hG : ContMDiff 𝓘(ℝ, P2) (𝓡 2) K G := by
     intro y
-    have h1 : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, E3) K P.j.symm (ι y) :=
+    have h1 :=
       P.j.symm.contMDiffOn.contMDiffAt (P.j.symm.open_source.mem_nhds (hιtarget y))
     exact (Q.contMDiff_proj _).comp y (h1.comp y ((hι y).of_le hKinf))
   have hGinj : Injective G := fun y₁ y₂ h => Subtype.ext (Subtype.ext
@@ -131,19 +131,19 @@ theorem slimSurfaceFactor_zeroFibre_diffeomorph {g : SmoothRiemannianMetric 𝓘
   have hDG : ∀ y : F, Bijective (mfderiv 𝓘(ℝ, P2) (𝓡 2) G y) := by
     intro y
     have hιd : MDifferentiableAt 𝓘(ℝ, P2) 𝓘(ℝ, E3) ι y := (hι y).mdifferentiableAt (by simp)
-    have hjsd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, E3) P.j.symm (ι y) :=
-      P.j.symm.mdifferentiableAt hK0 (hιtarget y)
-    have hprd : MDifferentiableAt 𝓘(ℝ, E3) (𝓡 2) (fun x : P.N => Q.ψ.symm (P.e x).snd)
-        (P.j.symm (ι y)) := (Q.contMDiff_proj _).mdifferentiableAt hK0
+    have hjsd := P.j.symm.mdifferentiableAt hK0 (hιtarget y)
+    have hprd := (Q.contMDiff_proj (P.j.symm (ι y))).mdifferentiableAt hK0
     have hGd : ∀ u, mfderiv 𝓘(ℝ, P2) (𝓡 2) G y u =
         mfderiv 𝓘(ℝ, E3) (𝓡 2) (fun x : P.N => Q.ψ.symm (P.e x).snd) (P.j.symm (ι y))
           (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) P.j.symm (ι y) (mfderiv 𝓘(ℝ, P2) 𝓘(ℝ, E3) ι y u)) := by
       intro u
       have h1 := mfderiv_comp y hjsd hιd
       have h2 := mfderiv_comp y hprd (hjsd.comp y hιd)
-      have h3 : G = (fun x : P.N => Q.ψ.symm (P.e x).snd) ∘ (P.j.symm ∘ ι) := rfl
-      rw [h3, h2, h1]
-      rfl
+      exact (congrArg (fun L => L u) h2).trans
+        (congrArg
+          (fun v => mfderiv 𝓘(ℝ, E3) (𝓡 2) (fun x : P.N => Q.ψ.symm (P.e x).snd)
+            (P.j.symm (ι y)) v)
+          (congrArg (fun L => L u) h1))
     have hιinj : Injective (mfderiv 𝓘(ℝ, P2) 𝓘(ℝ, E3) ι y) := by
       have hv1 : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, E3)
           (Subtype.val : realSlabOpens (ball p (10 ^ 6 * Δ)) isOpen_ball c.coord
@@ -152,10 +152,9 @@ theorem slimSurfaceFactor_zeroFibre_diffeomorph {g : SmoothRiemannianMetric 𝓘
       have hv2 : MDifferentiableAt 𝓘(ℝ, P2) 𝓘(ℝ, E3) (Subtype.val : F → _) y :=
         ((contMDiff_regularFiberInclusion f z₀ hf hreg) y).mdifferentiableAt (by simp)
       have h := mfderiv_comp y hv1 hv2
-      have hι' : ι = Subtype.val ∘ (Subtype.val : F → _) := rfl
       intro u v huv
-      have huv' := huv
-      rw [hι', h] at huv'
+      have huv' := (congrArg (fun L => L u) h).symm.trans
+        (huv.trans (congrArg (fun L => L v) h))
       simp only [ContinuousLinearMap.comp_apply, DifferentialGeometry.mfderiv_subtype_val_apply]
         at huv'
       exact mfderiv_regularFiberInclusion_injective f z₀ hf hreg y huv'
@@ -171,7 +170,7 @@ theorem slimSurfaceFactor_zeroFibre_diffeomorph {g : SmoothRiemannianMetric 𝓘
       rw [hGd] at hu
       have ha := Q.eq_zero_of_mfderiv_coord_proj (by omega) hΔ0 (hιmem y).1 (hιmem y).2 _
         (hηι u) hu
-      exact hιinj (ha.trans (map_zero _).symm)
+      exact hιinj (ha.trans (mfderiv 𝓘(ℝ, P2) 𝓘(ℝ, E3) ι y).toLinearMap.map_zero.symm)
     have hinj : Injective (mfderiv 𝓘(ℝ, P2) (𝓡 2) G y) := by
       rw [← ContinuousLinearMap.coe_coe, ← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
       exact hker

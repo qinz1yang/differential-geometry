@@ -365,6 +365,33 @@ theorem exists_unweighted_action_lower_bound_of_rescaled_standard_metric_approxi
     (alpha b).val (alpha s).val hstart hfar)
 
 
+private theorem exists_uniform_standard_scaled_pullback_scalar_nonneg
+    (T : ℝ) (hT : 0 ≤ T) (hT1 : T < 1) :
+    ∃ eta : ℝ, 0 < eta ∧
+      ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
+        [IsManifold (𝓡 3) ∞ N] [T2Space N],
+      ∀ (Q : StandardSolution) (U : TopologicalSpace.Opens E3)
+        (g : SmoothRiemannianMetric (𝓡 3) N) (Ξ : U → N)
+        (hΞ : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ Ξ) (q : ℝ) (hq : 0 < q),
+      ∀ z ∈ Icc 0 T, ∀ x : U,
+        (∀ j : ℕ, j ≤ 2 →
+          metricDerivNorm j (localPullMetric (scaleMetric q hq g) Ξ hΞ)
+            ((Q.val.metric z).restrictOpen U) (StandardCap.metric.restrictOpen U) x ≤ eta) →
+        0 ≤ metricScalarAt g (Ξ x) := by
+  obtain ⟨eta, heta, hcompare⟩ :=
+    exists_uniform_standard_metric_scalar_lower_comparison T hT hT1
+  obtain ⟨c, hc, hstandard⟩ := exists_standard_scalar_lower_bound
+  refine ⟨eta, heta, ?_⟩
+  intro N _ _ _ _ Q U g Ξ hΞ q hq z hz x hjets
+  have hsc := (hcompare Q U (localPullMetric (scaleMetric q hq g) Ξ hΞ) z hz x hjets).2
+  have hstd : 0 ≤ metricScalarAt ((Q.val.metric z).restrictOpen U) x := by
+    rw [metricScalarAt_restrictOpen]
+    exact (div_nonneg hc.le (sub_nonneg.mpr (hz.2.trans hT1.le))).trans
+      (hstandard Q x.val z ⟨hz.1, hz.2.trans_lt hT1⟩)
+  have hscaled := (mul_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2) hstd).trans hsc
+  rw [metricScalarAt_localPull, metricScalarAt_scaleMetric] at hscaled
+  exact nonneg_of_mul_nonneg_right hscaled (inv_pos.mpr hq)
+
 theorem exists_lRegularizedAction_lower_bound_of_rescaled_standard_metric_approximation
     (Lambda : ℝ) (hLambda : 0 < Lambda) :
     ∃ theta r eta : ℝ, theta ∈ Ioo (0 : ℝ) 1 ∧ 0 < r ∧ 0 < eta ∧
@@ -392,7 +419,7 @@ theorem exists_lRegularizedAction_lower_bound_of_rescaled_standard_metric_approx
   obtain ⟨theta, r, eta₁, htheta, hr, heta₁, haction⟩ :=
     exists_unweighted_action_lower_bound_of_rescaled_standard_metric_approximation Lambda hLambda
   obtain ⟨eta₂, heta₂, hcompare⟩ :=
-    exists_uniform_standard_metric_scalar_lower_comparison theta htheta.1.le htheta.2
+    exists_uniform_standard_scaled_pullback_scalar_nonneg theta htheta.1.le htheta.2
   refine ⟨theta, r, min eta₁ eta₂, htheta, hr, lt_min heta₁ heta₂, ?_⟩
   intro N _ _ _ _ D S Q U Ξ hΞ alpha T b s q hq hbs hsT horizon halpha hint hclose halt
   let beta := fun t => alpha (Real.sqrt (T - t))
@@ -417,7 +444,10 @@ theorem exists_lRegularizedAction_lower_bound_of_rescaled_standard_metric_approx
       ⟨mul_nonneg hq.le (sub_nonneg.mpr ht.1.le),
         mul_le_mul_of_nonneg_left (sub_le_sub_right ht.2.le b) hq.le⟩
     have hztheta : z ∈ Icc 0 theta := ⟨hzage.1, hzage.2.trans horizon⟩
-    have hclockeq : b + z / q = t := by dsimp only [z]; field_simp; ring
+    have hclockeq : b + z / q = t := by
+      dsimp only [z]
+      rw [mul_div_cancel_left₀ _ (ne_of_gt hq)]
+      abel
     have hjets : ∀ j : ℕ, j ≤ 2 →
         metricDerivNorm j (localPullMetric (scaleMetric q hq (S.base.metric t)) Ξ hΞ)
           ((Q.val.metric z).restrictOpen U) (StandardCap.metric.restrictOpen U)
@@ -425,19 +455,8 @@ theorem exists_lRegularizedAction_lower_bound_of_rescaled_standard_metric_approx
       intro j hj
       have hh := (hclose z hzage j hj).trans (min_le_right _ _)
       rwa [hclockeq] at hh
-    have hsc := (hcompare Q U (localPullMetric (scaleMetric q hq (S.base.metric t)) Ξ hΞ)
-      z hztheta (alpha (Real.sqrt (T - t))) hjets).2
-    obtain ⟨c, hc, hstandard⟩ := exists_standard_scalar_lower_bound
-    have hstd : 0 ≤ metricScalarAt ((Q.val.metric z).restrictOpen U)
-        (alpha (Real.sqrt (T - t))) := by
-      rw [metricScalarAt_restrictOpen]
-      exact (div_nonneg hc.le (sub_nonneg.mpr (hztheta.2.trans htheta.2.le))).trans
-        (hstandard Q (alpha (Real.sqrt (T - t))).val z
-          ⟨hztheta.1, hztheta.2.trans_lt htheta.2⟩)
-    have hscaled := (mul_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2) hstd).trans hsc
-    rw [metricScalarAt_localPull, metricScalarAt_scaleMetric] at hscaled
-    have hnonneg := nonneg_of_mul_nonneg_right hscaled (inv_pos.mpr hq)
-    exact hnonneg
+    exact hcompare N Q U (S.base.metric t) Ξ hΞ q hq z hztheta
+      (alpha (Real.sqrt (T - t))) hjets
   have hweighted := sqrt_mul_unweighted_action_le_lRegularizedAction S T b s hbs.le hsT.le
     (Ξ ∘ alpha) hint hscalar
   have hsqrt : 0 < Real.sqrt (T - s) := Real.sqrt_pos.mpr (sub_pos.mpr hsT)

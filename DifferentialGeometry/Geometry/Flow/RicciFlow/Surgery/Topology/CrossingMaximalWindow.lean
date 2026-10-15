@@ -430,23 +430,26 @@ theorem exists_uniform_scalar_bound_of_local_flow_limit_on_window
   have hcompl0 : RiemannianMetricComplete (G 0) := by
     rw [hG0]
     exact ⟨CheegerGromovCompactness.MetricComplete.complete P hPc⟩
-  have hcomplete : ∀ t ∈ Ioc (-T) 0, RiemannianMetricComplete (G t) := fun t ht =>
-    complete_at_earlier_time_of_ricci_nonnegative
-      ({ base.metric := G } : SolutionOn (I := I3) (M := P.M)
-        (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩)) hGsol
-      (a := t) (b := 0) (fun r hr => ⟨ht.1.trans_le hr.1, hr.2⟩)
-      (fun r hr => ⟨ht.1.trans hr.1, hr.2⟩)
-      (fun r hr x v => metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
-        (G r) x (hcone r ⟨ht.1.trans hr.1, hr.2.le⟩ x) v) hcompl0 ⟨le_rfl, ht.2⟩
+  have hcomplete : ∀ t ∈ Ioc (-T) 0, RiemannianMetricComplete (G t) := by
+    as_aux_lemma =>
+      exact fun t ht =>
+        complete_at_earlier_time_of_ricci_nonnegative
+          ({ base.metric := G } : SolutionOn (I := I3) (M := P.M)
+            (RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩)) hGsol
+          (a := t) (b := 0) (fun r hr => ⟨ht.1.trans_le hr.1, hr.2⟩)
+          (fun r hr => ⟨ht.1.trans hr.1, hr.2⟩)
+          (fun r hr x v => metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
+            (G r) x (hcone r ⟨ht.1.trans hr.1, hr.2.le⟩ x) v) hcompl0 ⟨le_rfl, ht.2⟩
   have hder := abs_derivWithin_scalar_le_of_local_flow_limit_of_shrinking_sliver_on_window hf
     hVmono hVcover hT hτ hcτ hcmono hcT hGsol hψ hconv hsol hζ hE hderiv
   obtain ⟨κ', hκ', hnc⟩ := exists_metricNoncollapsed_of_parabolic_of_curvatureOperator_nonnegative
     hT hGsol hG0 hcone hκ hder (hpar hcomplete)
   have hinj : ∀ k j (hj : N k ≤ j), Function.Injective (φ k j hj) := by
-    intro k j hj z z' hzz
-    have h1 : F.map j z = F.map j z' := by
-      rw [← hφF k j hj z, ← hφF k j hj z', hzz]
-    exact Subtype.ext ((F.partialDiffeomorph j).injOn (hVF k j hj z.2) (hVF k j hj z'.2) h1)
+    as_aux_lemma =>
+      intro k j hj z z' hzz
+      have h1 : F.map j z = F.map j z' := by
+        rw [← hφF k j hj z, ← hφF k j hj z', hzz]
+      exact Subtype.ext ((F.partialDiffeomorph j).injOn (hVF k j hj z.2) (hVF k j hj z'.2) h1)
   have hRP := scalar_le_at_distance_of_local_flow_limit_on_window hf hVmono hVcover hinj hcmono
     hcT hcomplete hψ hconv happrox
   have hsel : ∀ s : ℝ, ∃ σ : ℕ → ℝ, s ≤ 0 →
@@ -477,14 +480,15 @@ theorem exists_uniform_scalar_bound_of_local_flow_limit_on_window
           riemannianEDistOf (h k n s) z w <
             ENNReal.ofReal (C2 / Real.sqrt (metricScalarAt (h k n s) z))) ∨
         IsCompact (connectedComponent z) := by
-    intro k
-    filter_upwards [hW k] with n hn s hs hsE z hz hq
-    rcases hn s hs hsE z hz hq with hnk | ⟨w, hnk, h1⟩ | h3
-    · obtain ⟨nk⟩ := hnk
-      exact Or.inl ⟨nk.mono heps hnmt⟩
-    · obtain ⟨nk⟩ := hnk
-      exact Or.inr (Or.inl ⟨w, ⟨nk.mono heps hnmt⟩, h1⟩)
-    · exact Or.inr (Or.inr h3)
+    as_aux_lemma =>
+      intro k
+      filter_upwards [hW k] with n hn s hs hsE z hz hq
+      rcases hn s hs hsE z hz hq with hnk | ⟨w, hnk, h1⟩ | h3
+      · obtain ⟨nk⟩ := hnk
+        exact Or.inl ⟨nk.mono heps hnmt⟩
+      · obtain ⟨nk⟩ := hnk
+        exact Or.inr (Or.inl ⟨w, ⟨nk.mono heps hnmt⟩, h1⟩)
+      · exact Or.inr (Or.inr h3)
   have halt := neck_alternatives_of_local_flow_limit_on_window halpha hsmall hf F Cd hcan hPc hconn
     hV hVF hφF hWF hcmono hcT hψ hconvσ hcomplete hσE hC2 hW'
   set C4 := 4 * max C2 1 with hC4def
@@ -498,17 +502,18 @@ theorem exists_uniform_scalar_bound_of_local_flow_limit_on_window
         metricScalarAt (G t) x ≤ C4 * metricScalarAt (G t) w ∧
         riemannianEDistOf (G t) x w < ENNReal.ofReal 2) ∨
       CompactSpace P.M := by
-    intro t ht x hx
-    rcases halt t ht x (hqW.trans_lt hx) with h1 | ⟨w, hw, hxw, hd⟩ | h3
-    · exact Or.inl h1
-    · refine Or.inr (Or.inl ⟨w, hw, hxw, hd.trans_le (ENNReal.ofReal_le_ofReal ?_)⟩)
-      have hC1 : 0 < max C2 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
-      have hsq : 2 * max C2 1 < Real.sqrt (metricScalarAt (G t) x) :=
-        (Real.lt_sqrt (by positivity)).mpr (hqC.trans_lt hx)
-      have hs0 : 0 < Real.sqrt (metricScalarAt (G t) x) := by linarith only [hC1, hsq]
-      rw [div_le_iff₀ hs0, hC4def]
-      linarith only [hsq]
-    · exact Or.inr (Or.inr h3)
+    as_aux_lemma =>
+      intro t ht x hx
+      rcases halt t ht x (hqW.trans_lt hx) with h1 | ⟨w, hw, hxw, hd⟩ | h3
+      · exact Or.inl h1
+      · refine Or.inr (Or.inl ⟨w, hw, hxw, hd.trans_le (ENNReal.ofReal_le_ofReal ?_)⟩)
+        have hC1 : 0 < max C2 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
+        have hsq : 2 * max C2 1 < Real.sqrt (metricScalarAt (G t) x) :=
+          (Real.lt_sqrt (by positivity)).mpr (hqC.trans_lt hx)
+        have hs0 : 0 < Real.sqrt (metricScalarAt (G t) x) := by linarith only [hC1, hsq]
+        rw [div_le_iff₀ hs0, hC4def]
+        linarith only [hsq]
+      · exact Or.inr (Or.inr h3)
   have hC0 : 0 ≤ 16 * max Ctime 0 := by positivity
   have hder4 : ∀ t ∈ Ioo (-T) 0, ∀ x : P.M, qA < metricScalarAt (G t) x →
       |derivWithin (fun v => metricScalarAt (G v) x) (Iic t) t| ≤

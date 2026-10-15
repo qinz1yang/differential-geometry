@@ -63,14 +63,19 @@ theorem isGeodesic_torPi_line_FXC1 (Λ : TorusPeriods_FXC1) {c : ℝ} (hc : 0 < 
           (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi_FXC1 Λ) y a)
           (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi_FXC1 Λ) y b) := by
     intro y a b
-    rw [scaleMetric_inner, scaleMetric_inner]
-    congr 1
+    change c * (euclideanMetric (E := E3)).inner y a b =
+      c * (torMetric_FXC1 Λ).inner (torPi_FXC1 Λ y)
+        (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi_FXC1 Λ) y a)
+        (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi_FXC1 Λ) y b)
+    apply congrArg (fun r : ℝ => c * r)
     rw [← localPullMetric_inner (torMetric_FXC1 Λ) (torPi_FXC1 Λ)
       (torPi_isLocalDiffeomorph_FXC1 Λ), torMetric_localPull_FXC1]
   have h := geoOn_map_localIso (I := 𝓘(ℝ, E3)) (J := 𝓘(ℝ, E3))
     (scaleMetric c hc (euclideanMetric (E := E3))) (scaleMetric c hc (torMetric_FXC1 Λ))
     (torPi_isLocalDiffeomorph_FXC1 Λ) hpres (γ := fun t : ℝ => x + t • v) (s := univ)
-    isOpen_univ (by fun_prop) (hE.isGeodesicOn univ)
+    isOpen_univ
+    (continuous_const.add (continuous_id.smul continuous_const)).continuousOn
+    (hE.isGeodesicOn univ)
   exact fun t => h t (mem_univ t)
 
 end DifferentialGeometry.Geometry.Collapse

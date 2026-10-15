@@ -60,7 +60,7 @@ theorem torRegModelF_rhoBounds_FXR :
     ∀ p : (torRegModelF_FXR R).X,
       firstVolumeScale (torRegModelF_FXR R).gX p R.later.scale.w / 2 < (1 : ℝ) ∧
         (1 : ℝ) < 2 * firstVolumeScale (torRegModelF_FXR R).gX p (closedWPrime R.later.scale) :=
-  fun p => R.later.torWindowF_RHB p
+  ClosedLaterV4.torWindowF_RHB R.later
 
 /-- **The final family on the corrected register torus** (`o_M` a parameter; the zero family is
 empty): `torRegPacketsF_RHB` with the empty zero family and vacuous weak edge density. -/

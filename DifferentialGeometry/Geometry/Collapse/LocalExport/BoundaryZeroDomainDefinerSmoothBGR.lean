@@ -169,6 +169,23 @@ theorem contMDiff_zspDefiner_E_BGR (k : S.ZeroIdx_BAUGC) :
     (contMDiff_zspK_ZSP35_BGR S.family.toLocalPacketsOnB S.family.zero k
       C.toChain.zeroBindMap_BGR C.contMDiff_zeroBindMap_E_BGR)
 
+private theorem tsupport_sub_half_subset_closedBall_of_radial_BGR
+    {X : Type*} [MetricSpace X] (f η : X → ℝ) (c : X) (R e : ℝ)
+    (hR : 0 < R) (hη : Continuous η)
+    (hcl : ∀ x, |η x - R⁻¹ * dist x c| < e)
+    (hhigh : ∀ x, 1 / 2 < η x → f x = 1 / 2) :
+    tsupport (fun x => f x - 1 / 2) ⊆ closedBall c ((1 / 2 + e) * R) := by
+  refine (closure_minimal (fun x hx => ?_) (isClosed_le hη continuous_const)).trans
+    (fun x (hx : η x ≤ 1 / 2) => ?_)
+  · by_contra hlt
+    apply hx
+    exact sub_eq_zero.mpr (hhigh x (lt_of_not_ge hlt))
+  · rw [mem_closedBall]
+    have h1 := (abs_lt.mp (hcl x)).1
+    have h3 : R⁻¹ * dist x c < 1 / 2 + e := by linarith only [h1, hx]
+    rw [inv_mul_lt_iff₀ hR] at h3
+    simpa only [mul_comm] using h3.le
+
 /-- **The support of `H_k − 1/2` lies in the closed `ĝ`-ball `B̄(c_k, (1/2 + e)R_k)`** (`H_k = 1/2`
 where `η_k ≥ 1/2`, LC30's `|η_k − d(·, c_k)/R_k| < e`). -/
 theorem tsupport_zspDefiner_sub_BGR (k : S.ZeroIdx_BAUGC) :
@@ -186,26 +203,17 @@ theorem tsupport_zspDefiner_sub_BGR (k : S.ZeroIdx_BAUGC) :
   let _ := S.family.instMetricN
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
+  let Z := S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)
   obtain ⟨hηc, hcl, -⟩ := zsp_radial_facts_ZSP35_BGR S.family.zero k
-  have hR := (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
-  refine (closure_minimal (fun x hx => ?_) (isClosed_le hηc continuous_const)).trans
-    (fun x (hx : (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x ≤ 1 / 2)
-      => ?_)
-  · by_contra hlt
-    have hlt' : 1 / 2 < (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x :=
-      lt_of_not_ge hlt
-    apply hx
-    change zspDefiner_ZSP35_BGR S.family.toLocalPacketsOnB S.family.zero k
-      C.toChain.zeroBindMap_BGR x - 1 / 2 = 0
-    rw [zspDefiner_ZSP35_BGR, zspPsi_eq_high_ZSP35 hlt'.le,
-      zspChi_eq_zero_ZSP35 (Or.inr (by linarith)), zero_mul, add_zero, sub_self]
-  · rw [mem_closedBall]
-    have h1 := (abs_lt.mp (hcl x)).1
-    have h3 : ((S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ *
-        dist x (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).center <
-        1 / 2 + e := by linarith
-    rw [inv_mul_lt_iff₀ hR] at h3
-    linarith
+  apply tsupport_sub_half_subset_closedBall_of_radial_BGR _ Z.radial Z.center Z.radius e
+    Z.radius_pos hηc hcl
+  intro x hx
+  change zspPsi_ZSP35 (Z.radial x) +
+    zspChi_ZSP35 (Z.radial x) *
+      (zspQCLM_ZSP35_BGR S.family.toLocalPacketsOnB S.family.zero k
+        (C.toChain.zeroBindMap_BGR x) + 2 / 5 - Z.radial x) = 1 / 2
+  rw [zspPsi_eq_high_ZSP35 hx.le,
+    zspChi_eq_zero_ZSP35 (Or.inr (by linarith only [hx])), zero_mul, add_zero]
 
 /-- **The linearized defining function is smooth on `W`** (zero extension of `H_k − 1/2` from the
 compact `val '' B̄_ĝ(c_k, (1/2 + e)R_k)`; `(W°, ĝ)` is proper). -/

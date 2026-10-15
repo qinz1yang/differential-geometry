@@ -1162,8 +1162,11 @@ theorem hgapJF8_loc_of_producers_fresh_P6HA {P : OrientedThreeStage.{u}} {g : P.
     hgapJF8_loc_P6KT2 F q (p6FineEta_C11GT6 ε) (p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε))
       (p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε))
       (p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε)).toNNReal ε C1 C2 Ctime T₀ Qt :=
-  hgapJF8_loc_of_producers_P6KT2c hanti hδq records hP5L hTD ha₀ hHI hT₀ hJ11F8
-    (ObservedHistory.hJ15F8_loc_of_fresh_P6HA hanti hfresh) hOpenF8J
+  hgapJF8_loc_of_producers_P6KT2c (P := P) (g := g) (F := F) (q := q)
+    (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
+    (Ctime₀ := Ctime₀) (a₀ := a₀) (T₀ := T₀) (Qt := Qt)
+    hanti hδq records hP5L hTD ha₀ hHI hT₀ hJ11F8
+    (ObservedHistory.hJ15F8_loc_of_fresh_P6HA (F := F) (q := q) hanti hfresh) hOpenF8J
 
 end ObservedHistory
 

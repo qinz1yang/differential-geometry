@@ -726,7 +726,7 @@ theorem injOn_historyLExp_of_lt (hkl : k ≤ last)
       have hw : Real.sqrt (T - H.time i.succ) ≤ v₁ := by
         have h1 := lt_stageEndTime_of_lt' hk hks
         have h2 := stageEndTime_le_time_of_lt hks
-        exact ((Real.sqrt_lt' hv₁).2 (by linarith)).le
+        exact ((Real.sqrt_lt' hv₁).2 (by linarith only [h1, h2])).le
       rw [hγle ⟨i.castSucc, hf, i.castSucc_lt_succ.le.trans hl⟩ _ hki hw,
         hγle ⟨i.succ, hf.trans i.castSucc_lt_succ.le, hl⟩ _ hks.le hw]
       exact hβg.2.1 i hf hl
@@ -734,7 +734,7 @@ theorem injOn_historyLExp_of_lt (hkl : k ≤ last)
       have hw : v₁ ≤ Real.sqrt (T - H.time i.succ) := by
         apply Real.le_sqrt_of_sq_le
         have := (H.time_strictMono.monotone hsk).trans (H.time_le_of_mem_stageDomain hk)
-        linarith
+        linarith only [this]
       rw [hγge ⟨i.castSucc, hf, i.castSucc_lt_succ.le.trans hl⟩ _ hik.le hw,
         hγge ⟨i.succ, hf.trans i.castSucc_lt_succ.le, hl⟩ _ hsk hw]
       exact hαg.2.1 i hf hl
@@ -781,13 +781,12 @@ theorem injOn_historyLExp_of_lt (hkl : k ≤ last)
         have hb := (H.regularizedStage_bounds le_rfl hv₁.le hupper hk
           ⟨j.val, hkj.le, j.property.2⟩).2.2
         dsimp only at hb
-        linarith [hr.2]
+        exact (not_lt_of_ge (hr.2.trans (he.ge.trans hb)) hvr).elim
   have hstart : H.regularizedStageStart T 0 last = 0 :=
     H.regularizedStageStart_eq_of_mem_Icc le_rfl hupper
   have hη : 0 < min v₁ (H.regularizedStageEnd T v₂ last) := by
-    refine lt_min hv₁ (Real.sqrt_pos.2 ?_)
-    have := max_lt (show T - v₂ ^ 2 < T by nlinarith) hT
-    linarith
+    exact lt_min hv₁ (Real.sqrt_pos.2
+      (sub_pos.2 (max_lt (sub_lt_self T (pow_pos hv₂ 2)) hT)))
   refine HasHistoryLInitialVector.eq_of_eqOn hle hT hαi hβi hη fun r hr => ?_
   have hrP : r ∈ Icc (H.regularizedStageStart T 0 last) (H.regularizedStageEnd T v₂ last) :=
     ⟨hstart.le.trans hr.1, hr.2.trans (min_le_right _ _)⟩

@@ -57,20 +57,27 @@ theorem metric_compare_sharp_S117 (H : FiniteVolumeHyperbolicModel.{u}) (K : Obs
     ∀ p ∈ B, ckErr_S45 H (K.stageMetric last s) s⁻¹ (fun q => (φ q).val) 0 p < ε := by
   intro p hp
   have hs0 : 0 < s := ht0.trans_le hts
-  have hη1 : η ≤ 1 / 10 := by linarith
-  have hδ1 : δ ≤ 1 / 10 := by linarith
+  have hη1 : η ≤ 1 / 10 := by linarith only [hη, hε1]
+  have hδ1 : δ ≤ 1 / 10 := by linarith only [hδ, hε1]
+  have hupper : (1 + η) * (1 + δ) ≤ 1 + 3 * ε / 10 := by
+    have hηδ : η * δ ≤ η / 10 := by nlinarith only [hδ1, hη0]
+    nlinarith only [hη, hδ, hηδ, hε.le]
+  have hlower : δ + η * (1 + 3 * ε / 10) ≤ 3 * ε / 10 := by
+    have hηε : η * ε ≤ η := mul_le_of_le_one_right hη0 hε1
+    nlinarith only [hη, hδ, hηε, hε.le]
   have hν : (s / t) ^ η ≤ 1 + η := by
-    have h2 : s / t ≤ 2 := by rw [div_le_iff₀ ht0]; linarith
+    have h2 : s / t ≤ 2 := by rw [div_le_iff₀ ht0]; exact hs2
     have h0 : 0 ≤ s / t := (div_pos hs0 ht0).le
     calc (s / t) ^ η ≤ (2 : ℝ) ^ η := Real.rpow_le_rpow h0 h2 hη0
       _ = (1 + 1) ^ η := by norm_num
-      _ ≤ 1 + η * 1 := rpow_one_add_le_one_add_mul_self (by norm_num) hη0 (by linarith)
-      _ = 1 + η := by ring
+      _ ≤ 1 + η * 1 := rpow_one_add_le_one_add_mul_self (by norm_num) hη0
+        (by linarith only [hη1])
+      _ = 1 + η := by rw [mul_one]
   have hνpos : 0 < (s / t) ^ η := Real.rpow_pos_of_pos (div_pos hs0 ht0) _
   have hch := fun w => metric_chain_S107 K j0 J B ht0 hts hs hj0 hW hlast hle p hp (φ p)
     (hφJ p hp) w
   refine lt_of_le_of_lt (ckErr_zero_le_of_quad_S70 H (K.stageMetric last s) s⁻¹ (fun q => (φ q).val) p
-    (e := 3 * ε / 10) (by linarith) (fun w => ?_)) (by linarith)
+    (e := 3 * ε / 10) (by linarith only [hε]) (fun w => ?_)) (by linarith only [hε])
   rw [mfderiv_val_lift_S117 K j0 last hle φ hB hφ hp w]
   have hch' := hch (mfderiv ThreeModel ThreeModel φ p w)
   rw [pushInner_eq_pullback_S107 H K j0 last hle J hB φ hφ hφJ t hp w] at hch'
@@ -93,22 +100,20 @@ theorem metric_compare_sharp_S117 (H : FiniteVolumeHyperbolicModel.{u}) (K : Obs
   have hbup : b ≤ (1 + 3 * ε / 10) * H.metric.inner p w w := by
     have h1 : b ≤ (1 + η) * a := hch2.trans (mul_le_mul_of_nonneg_right hν ha0)
     have h2 : (1 + η) * a ≤ (1 + η) * ((1 + δ) * H.metric.inner p w w) :=
-      mul_le_mul_of_nonneg_left hup (by linarith)
-    have hηδ : 0 ≤ η * δ := mul_nonneg hη0 hδ0
-    have h3 : (1 + η) * (1 + δ) ≤ 1 + 3 * ε / 10 := by nlinarith [hηδ]
+      mul_le_mul_of_nonneg_left hup (by linarith only [hη0])
     calc b ≤ (1 + η) * ((1 + δ) * H.metric.inner p w w) := h1.trans h2
-      _ = ((1 + η) * (1 + δ)) * H.metric.inner p w w := by ring
-      _ ≤ (1 + 3 * ε / 10) * H.metric.inner p w w := mul_le_mul_of_nonneg_right h3 hhh
+      _ = ((1 + η) * (1 + δ)) * H.metric.inner p w w := (mul_assoc _ _ _).symm
+      _ ≤ (1 + 3 * ε / 10) * H.metric.inner p w w := mul_le_mul_of_nonneg_right hupper hhh
   -- lower: `(1 - δ) h ≤ a ≤ (1 + η) b`
   have hblo : H.metric.inner p w w - b ≤ (3 * ε / 10) * H.metric.inner p w w := by
     have h1 : (1 - δ) * H.metric.inner p w w ≤ (1 + η) * b :=
       hlo.trans (hch1.trans (mul_le_mul_of_nonneg_right hν hb0))
     have h2 : η * b ≤ η * ((1 + 3 * ε / 10) * H.metric.inner p w w) :=
       mul_le_mul_of_nonneg_left hbup hη0
-    have h3 : δ + η * (1 + 3 * ε / 10) ≤ 3 * ε / 10 := by nlinarith
-    nlinarith [mul_le_mul_of_nonneg_right h3 hhh]
+    linarith only [h1, h2, mul_le_mul_of_nonneg_right hlower hhh]
+  change |b - H.metric.inner p w w| ≤ (3 * ε / 10) * H.metric.inner p w w
   rw [abs_le]
-  constructor <;> nlinarith
+  constructor <;> linarith only [hbup, hblo]
 
 /-- `hevS` at the F level: closed step at an event time for the tower history `n` (cutoff records of `Hp`). -/
 theorem hevS_S117 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}

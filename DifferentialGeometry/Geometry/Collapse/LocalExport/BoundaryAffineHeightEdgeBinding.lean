@@ -115,17 +115,18 @@ theorem bcg02_edge_differential_on_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : 
   have hη2 : η ≤ 1 / 2 := min_le_right _ _
   have hηη₀ : η ≤ η₀ := min_le_left _ _
   have hρj : 0 < ρ j := hρ j
-  have hβ14 : β 1 ≤ 1 / 4 := by linarith
+  have hβ14 : β 1 ≤ 1 / 4 := by linarith only [hβη, hη2]
   have hβ3pos : 0 < β 1 ^ 3 := pow_pos hβ1 3
   have hb2 : β 1 ^ 2 ≤ 1 / 16 := by nlinarith only [hβ1, hβ14]
   have hεB4 : εB ≤ 1 / 4 := by linarith only [hεβ, hb2]
   -- BCG01.b: the reference centre is a band point of the `bb`th collar, `ρ(j) < 2 r_∂`
   have hsmall : ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
       ρ ((P.cusp.collar i).toFun q) < β 1 ^ 3 / 1000 := fun i q hq => by
-    have := hcol i q hq
-    linarith
+    have hcol_bound := hcol i q hq
+    linarith only [hcol_bound, hβ3pos]
   obtain ⟨hρ2, hband⟩ := P.bcg01_reference_domain hεB4 hρ hΛ hlip hsmall (L := 22 * Δ)
-    (C := 20 * Δ) (by linarith) (by linarith) (by linarith only [hΛ20] : Λ * (20 * Δ) ≤ 1 / 2)
+    (C := 20 * Δ) (by linarith only [hΔ]) (by linarith only [hΔ])
+    (by linarith only [hΛ20] : Λ * (20 * Δ) ≤ 1 / 2)
     (by linarith only [hβΔ] : β 1 ^ 3 / 1000 * (1000 * (22 * Δ)) < 1) hmeet
   have hjD : riemannianEDistOf g j.val j.val < ENNReal.ofReal (20 * Δ * ρ j) := by
     rw [riemannianEDistOf_self]
@@ -142,10 +143,15 @@ theorem bcg02_edge_differential_on_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : 
     have h4 : (2 * β 1) ^ 2 ≤ η ^ 2 := pow_le_pow_left₀ (by positivity) hβη 2
     linarith only [hεβ, h4, (by ring : (2 * β 1) ^ 2 = 4 * β 1 ^ 2), sq_nonneg (β 1)]
   have hε1000 : εB ≤ 1 / 1000 := by linarith only [hεβ, hb2]
-  have hηj5 : 5 ≤ P.height bb ((P.cusp.collar bb).toFun q₀) := by rw [hq₀j]; linarith
-  have hηj95 : P.height bb ((P.cusp.collar bb).toFun q₀) ≤ 95 := by rw [hq₀j]; linarith
-  have hKL := P.exists_kleinerLott_height_BCG1 hK hε1000 bb q₀ hρj hη (by linarith) hwη hεη hρη
-    (by linarith) (by linarith) hηj5 hηj95
+  have hηj5 : 5 ≤ P.height bb ((P.cusp.collar bb).toFun q₀) := by
+    rw [hq₀j]
+    linarith only [hη19]
+  have hηj95 : P.height bb ((P.cusp.collar bb).toFun q₀) ≤ 95 := by
+    rw [hq₀j]
+    linarith only [hη91]
+  have hKL := P.exists_kleinerLott_height_BCG1 hK hε1000 bb q₀ hρj hη
+    (by linarith only [hη2]) hwη hεη hρη
+    (by linarith only [hz19]) (by linarith only [hz91]) hηj5 hηj95
   let mT : MetricSpace Torus := (inducedMetricSpace (P.cusp.collar bb).cusp.torusMetric).rescale
     ((ρ j)⁻¹ * Real.exp (-(q₀.2.val 0) / 2)) (mul_pos (inv_pos.mpr hρj) (Real.exp_pos _))
   obtain ⟨t₀, f, hf⟩ := hKL
@@ -154,7 +160,7 @@ theorem bcg02_edge_differential_on_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : 
   have hη0 : 0 ≤ η⁻¹ := (inv_pos.mpr hη).le
   obtain ⟨-, hdistC⟩ := consumer_domain_completion_BDRY5 W g ĝ heq ρ hρ hη0 hbcp hn j hj5
   obtain ⟨himgC, -⟩ := consumer_domain_completion_BDRY5 W g ĝ heq ρ hρ (C := η⁻¹ / 4)
-    (by positivity) hbcp (by linarith) j hj5
+    (by positivity) hbcp (by linarith only [hn, hη0]) j hj5
   have h4 : 4 * (η⁻¹ / 4) * ρ j = η⁻¹ * ρ j := by ring
   rw [h4] at himgC
   have hballN : @ball (W.pieceInterior ⊤)

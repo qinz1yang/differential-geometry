@@ -491,11 +491,13 @@ theorem finalBodyNoJ10_of_T_P6KT {ε C : ℝ} (h : FinalBodyT_P6KT.{u} ε C) :
   intro C1' C2' Ctime' h1 h2 h3 Ctime phi hphi K t htl htK G hG Q T₀ p pF recordsK recordsF yG a₀
     hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hpinchF hD1 hD2 hqR hnotK Kh hKh σ y R
     hσ hyG hRn hRpos κd hκd hvolK aP haP hpinL hT₀ Tn aSeed haT hsT has
-  exact h h1 h2 h3 hphi htl htK hG (tK := fun n => (Tn n : ℝ)) recordsF hHI hcanK hδF hacc hrad
+  exact @h C1' C2' Ctime' h1 h2 h3 Ctime phi hphi K t htl htK G hG Q T₀
+    (fun n => (Tn n : ℝ)) p pF recordsK recordsF yG a₀ hHI hcanK hδF hacc hrad
     hord hscaleK hbirthA hpinchK0 hpinchF
     (fun n => (K n).eventSlabsDerivT_of_full_P6KT (hD1 n) (Tn n))
-    (fun n => (G n).derivativeBoundBefore_mono (min_le_left _ _) (hD2 n)) hqR hnotK Kh hKh σ y R
-    hσ hyG hRn hRpos hκd hvolK haP hpinL hT₀ Tn aSeed haT hsT has (fun _ => le_rfl)
+    (fun n => (G n).derivativeBoundBefore_mono
+      (min_le_left ((K n).horizon) (Tn n : ℝ)) (hD2 n)) hqR hnotK Kh hKh σ y R
+    hσ hyG hRn hRpos κd hκd hvolK aP haP hpinL hT₀ Tn aSeed haT hsT has (fun _ => le_rfl)
 
 /-- **桥 T ⇒ 原（exp 形，PROVED，`_P6KT`）**。 -/
 theorem notKKernelExp_of_T_P6KT (h : NotKKernelExpT_P6KT.{u}) : NotKKernelExpNoJ10_P6HPB3.{u} :=

@@ -22,6 +22,55 @@ open scoped Manifold ContDiff ENNReal
 universe u
 namespace GC.LongTime.Ch12
 
+private theorem pairwise_uniform_cutoff_S114 {n : ℕ}
+    (Q : Fin n → Fin n → ℝ → Prop)
+    (hQ : ∀ i j, i ≠ j → ∃ T : ℝ, ∀ t, T ≤ t → Q i j t) :
+    ∃ T : ℝ, ∀ t, T ≤ t → ∀ i j, i ≠ j → Q i j t := by
+  classical
+  have hex : ∀ i j : Fin n, ∃ T : ℝ, i ≠ j → ∀ t, T ≤ t → Q i j t := by
+    intro i j
+    by_cases hij : i = j
+    · exact ⟨0, fun h => absurd hij h⟩
+    · obtain ⟨T, hT⟩ := hQ i j hij
+      exact ⟨T, fun _ => hT⟩
+  choose T hT using hex
+  refine ⟨∑ i, ∑ j, |T i j|, fun t ht i j hij => hT i j hij t ?_⟩
+  calc T i j ≤ |T i j| := le_abs_self _
+    _ ≤ ∑ j', |T i j'| := Finset.single_le_sum (f := fun j' => |T i j'|)
+        (fun _ _ => abs_nonneg _) (Finset.mem_univ j)
+    _ ≤ ∑ i', ∑ j', |T i' j'| := Finset.single_le_sum (f := fun i' => ∑ j', |T i' j'|)
+        (fun _ _ => Finset.sum_nonneg fun _ _ => abs_nonneg _) (Finset.mem_univ i)
+    _ ≤ t := ht
+
+private theorem family_snoc_good_S114 {Y : Type*} {n : ℕ}
+    (Single : Y → Prop) (PD : Y → Y → Prop) (fam : Fin n → Y) (y : Y)
+    (hSingle : ∀ i, Single (fam i)) (hPD : ∀ i j, i ≠ j → PD (fam i) (fam j))
+    (hy : Single y) (hOldNew : ∀ i, PD (fam i) y) (hNewOld : ∀ i, PD y (fam i)) :
+    (∀ i, Single (Fin.snoc (α := fun _ => Y) fam y i)) ∧
+      ∀ i j, i ≠ j → PD (Fin.snoc (α := fun _ => Y) fam y i)
+        (Fin.snoc (α := fun _ => Y) fam y j) := by
+  constructor
+  · intro i
+    induction i using Fin.lastCases with
+    | last => rw [Fin.snoc_last]; exact hy
+    | cast j => rw [Fin.snoc_castSucc]; exact hSingle j
+  · intro i j hij
+    induction i using Fin.lastCases with
+    | last =>
+      induction j using Fin.lastCases with
+      | last => exact absurd rfl hij
+      | cast j =>
+        rw [Fin.snoc_last, Fin.snoc_castSucc]
+        exact hNewOld j
+    | cast i =>
+      induction j using Fin.lastCases with
+      | last =>
+        rw [Fin.snoc_last, Fin.snoc_castSucc]
+        exact hOldNew i
+      | cast j =>
+        rw [Fin.snoc_castSucc, Fin.snoc_castSucc]
+        exact hPD i j (fun h => hij (congrArg Fin.castSucc h))
+
 /-- R3 from hone-fin' (v3, a := 1, HDd v4 premise), hDold (HDd v4), hstep v2 (INV2) and hvolw. -/
 theorem exists_disjoint_family_of_steps_S114 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : GC.Interface.RawSurgery P g) (K : ℕ)
@@ -396,22 +445,14 @@ theorem exists_disjoint_family_of_steps_S114 {P : OrientedThreeStage.{u}} {g : P
       Disjoint ((fam i).2.2.2.2 t hi '' (sourceSlice_CX5 (fam i).2.2.2.1 t : Set (fam i).1.Carrier))
         ((fam j).2.2.2.2 t hj '' (sourceSlice_CX5 (fam j).2.2.2.1 t : Set (fam j).1.Carrier)) := by
     intro n fam hg
-    have hex : ∀ i j : Fin n, ∃ T : ℝ, i ≠ j → ∀ t (hi : (fam i).2.1 ≤ t) (hj : (fam j).2.1 ≤ t), T ≤ t →
+    obtain ⟨Td, hTd⟩ := pairwise_uniform_cutoff_S114
+      (fun i j t => ∀ (hi : (fam i).2.1 ≤ t) (hj : (fam j).2.1 ≤ t),
         Disjoint ((fam i).2.2.2.2 t hi '' (sourceSlice_CX5 (fam i).2.2.2.1 t : Set (fam i).1.Carrier))
-          ((fam j).2.2.2.2 t hj '' (sourceSlice_CX5 (fam j).2.2.2.1 t : Set (fam j).1.Carrier)) := by
-      intro i j
-      by_cases hij : i = j
-      · exact ⟨0, fun h => absurd hij h⟩
-      · obtain ⟨T, hT⟩ := hg.2 i j hij
-        exact ⟨T, fun _ => hT⟩
-    choose T hT using hex
-    refine ⟨∑ i, ∑ j, |T i j|, fun t i j hi hj ht hij => hT i j hij t hi hj ?_⟩
-    calc T i j ≤ |T i j| := le_abs_self _
-      _ ≤ ∑ j', |T i j'| := Finset.single_le_sum (f := fun j' => |T i j'|)
-          (fun _ _ => abs_nonneg _) (Finset.mem_univ j)
-      _ ≤ ∑ i', ∑ j', |T i' j'| := Finset.single_le_sum (f := fun i' => ∑ j', |T i' j'|)
-          (fun _ _ => Finset.sum_nonneg fun _ _ => abs_nonneg _) (Finset.mem_univ i)
-      _ ≤ t := ht
+          ((fam j).2.2.2.2 t hj '' (sourceSlice_CX5 (fam j).2.2.2.1 t : Set (fam j).1.Carrier)))
+      (fun i j hij => by
+        obtain ⟨T, hT⟩ := hg.2 i j hij
+        exact ⟨T, fun t ht hi hj => hT t hi hj ht⟩)
+    exact ⟨Td, fun t i j hi hj ht hij => hTd t ht i j hij hi hj⟩
   have hstep' : ∀ n (fam : Fin n → Y), good n fam →
       Done n fam ∨ ∃ y : Y, good (n + 1) (Fin.snoc (α := fun _ => Y) fam y) := by
     intro n fam hg
@@ -445,25 +486,11 @@ theorem exists_disjoint_family_of_steps_S114 {P : OrientedThreeStage.{u}} {g : P
         obtain ⟨T', hT'⟩ := cesc i
         exact ⟨T', fun t hn hi hT hmem => hT' t hn hi hT
           (Set.image_mono (riemannianBallOf_mono _ _ (le_max_left _ _)) hmem)⟩)
-    refine ⟨⟨H, sH, αn, Ωn, mapH⟩, fun i => ?_, fun i j hij => ?_⟩
-    · induction i using Fin.lastCases with
-      | last => rw [Fin.snoc_last]; exact ⟨hsH, n1, n2, n3, n4, n5, n6, n7, n8, n9⟩
-      | cast j => rw [Fin.snoc_castSucc]; exact hg.1 j
-    · induction i using Fin.lastCases with
-      | last =>
-        induction j using Fin.lastCases with
-        | last => exact absurd rfl hij
-        | cast j =>
-          rw [Fin.snoc_last, Fin.snoc_castSucc]
-          exact ⟨Td, fun t h h' hT => (hTd t j h' h hT).symm⟩
-      | cast i =>
-        induction j using Fin.lastCases with
-        | last =>
-          rw [Fin.snoc_last, Fin.snoc_castSucc]
-          exact ⟨Td, fun t h h' hT => hTd t i h h' hT⟩
-        | cast j =>
-          rw [Fin.snoc_castSucc, Fin.snoc_castSucc]
-          exact hg.2 i j (fun h => hij (congrArg Fin.castSucc h))
+    refine ⟨⟨H, sH, αn, Ωn, mapH⟩, ?_⟩
+    exact family_snoc_good_S114 Single PD fam ⟨H, sH, αn, Ωn, mapH⟩ hg.1 hg.2
+      ⟨hsH, n1, n2, n3, n4, n5, n6, n7, n8, n9⟩
+      (fun i => ⟨Td, fun t h h' hT => hTd t i h h' hT⟩)
+      (fun i => ⟨Td, fun t h h' hT => (hTd t i h' h hT).symm⟩)
   obtain ⟨n, fam, hg, hDn, -⟩ := hpi05_select_O21 good Done hv0 hV0
     (fun n fam hg => hvol n (fun i => (fam i).1) (fun i => (fam i).2.1) (fun i => (fam i).2.2.1)
       (fun i => (fam i).2.2.2.1) (fun i => (fam i).2.2.2.2) ⟨fun i => (hg.1 i).1, fun i => (hg.1 i).2.1, fun i => (hg.1 i).2.2.1, fun i => (hg.1 i).2.2.2.1, fun i => (hg.1 i).2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.2.1⟩ (disj n fam hg))

@@ -82,9 +82,9 @@ theorem exists_terminal_rescaled_local_backward_limit_of_pos_depth_scale_lower_b
   have hqInf : Tendsto q atTop atTop := by
     apply tendsto_atTop_mono' atTop _ (hQlim.atTop_div_const (by norm_num : (0 : ℝ) < 2))
     filter_upwards [hratio'.eventually (eventually_gt_nhds (by norm_num : (1 / 2 : ℝ) < 1))] with n hn
-    have hp : 0 < metricScalarAt L.metric (x n : L.M) := by linarith [hQ n]
+    have hp : 0 < metricScalarAt L.metric (x n : L.M) := zero_lt_two.trans_le (hQ n)
     have hh := (lt_div_iff₀ hp).mp hn
-    linarith
+    linarith only [hh]
   let X' := X.reindex (f ∘ k)
   let centers : ∀ n, (X'.term n).M := fun n => maps.partialDiffeomorph (k n) (x n : L.M)
   obtain ⟨ell, hell, hpos, hzero, Y, hY, _, _⟩ :=
@@ -108,15 +108,15 @@ theorem exists_terminal_rescaled_local_backward_limit_of_pos_depth_scale_lower_b
   have hZmetric (n) : (Z.term n).S.base.metric 0 =
       scaleMetric (q (ell n)) (zero_lt_one.trans_le (hq1 (ell n)))
         ((X.term (f (k (ell n)))).S.base.metric 0) := by
-    simp only [Z, FlowSequence.terminalCurvatureRescale, parabolicSolution, parabolicFamily,
-      parabolicTime, zero_div, add_zero]
-    rfl
+    change scaleMetric (q (ell n)) (zero_lt_one.trans_le (hq1 (ell n)))
+      ((X.term (f (k (ell n)))).S.base.metric (parabolicTime 0 (q (ell n)) 0)) = _
+    simp only [parabolicTime, zero_div, add_zero]
   have hBbase (n) : B n (x (ell n)) = (Z.term n).basepoint := rfl
   have hBsource (n) : riemannianClosedBallOf (H n) (x (ell n)) R ⊆ (B n).source :=
     (hcmp (ell n)).2.1
   have hBcapture (n) : riemannianClosedBallOf ((Z.term n).S.base.metric 0)
       (Z.term n).basepoint (R / 4) ⊆ (B n) '' riemannianClosedBallOf (H n) (x (ell n)) R := by
-    rw [hZmetric, ← hBbase]
+    rw [hZmetric]
     exact (hcmp (ell n)).2.2.2.1
   have hBconv : ∀ eta : ℝ, 0 < eta → ∀ᶠ n in atTop,
       ∀ y ∈ riemannianClosedBallOf (H n) (x (ell n)) R, ∀ v : TangentSpace I3 y,
@@ -134,13 +134,12 @@ theorem exists_terminal_rescaled_local_backward_limit_of_pos_depth_scale_lower_b
     rw [hZmetric]
     have hh := (hcmp (ell n)).2.2.1 y hy v
     have hg := metric_inner_self_nonneg (H n) y v
-    exact ⟨(mul_le_mul_of_nonneg_right (by linarith : 1 - eta ≤ 1 - 1 / ((ell n : ℝ) + 2)) hg).trans hh.1,
-      hh.2.trans (mul_le_mul_of_nonneg_right (by linarith : 1 + 1 / ((ell n : ℝ) + 2) ≤ 1 + eta) hg)⟩
+    exact ⟨(mul_le_mul_of_nonneg_right (by linarith only [hn] : 1 - eta ≤ 1 - 1 / ((ell n : ℝ) + 2)) hg).trans hh.1,
+      hh.2.trans (mul_le_mul_of_nonneg_right (by linarith only [hn] : 1 + 1 / ((ell n : ℝ) + 2) ≤ 1 + eta) hg)⟩
   obtain ⟨j, hj, P, hpath, tau, htau, S, C, hS, hterminal, hsec, hscalar, hbase, r, hr,
     hK, hcapture, hdist⟩ := hflowY W H (fun n => x (ell n)) B R hR hBsource hBbase hBcapture hBconv
   refine ⟨ell ∘ j, k ∘ ell ∘ j, hell.comp hj, hk.comp (hell.comp hj),
     fun n => hq1 (ell (j n)), ?_⟩
-  dsimp only
   exact ⟨hratio'.comp (hell.comp hj).tendsto_atTop, P, hpath, tau, htau, S, C, hS, hterminal,
     hsec, hscalar, hbase, r, hr, hK, hcapture, hdist⟩
 

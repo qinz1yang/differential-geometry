@@ -2822,10 +2822,19 @@ theorem a12EnhancedFull_of_slots_v6_records_P6NC (P : OrientedThreeStage.{u}) (g
         ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp),
           (∀ j, Rc.delta j ≤ 1 / 2) ∧
           ∀ j, QA * R k < (1 - 4323 * Rc.delta j) * (Rc.neck j).scale) :
-    GC.LongTime.Ch11.A12EnhancedFullConclusion_C11F P g :=
-  a12EnhancedFull_of_slots_v6_P6HPC P g hnzero hkerJx hkerJ hkerFx hkerF8 εP6 hεP6 Csel T₀sel Qtsel
-    hmono Cgsel hgapJ hgapJ8 hgapJF hgapJF8 hmargin (hrecords_slot_P6NC P g εP6) hpinch hderivL
-    hgradL hdistLA hscaleSep
+    GC.LongTime.Ch11.A12EnhancedFullConclusion_C11F P g := by
+  run_tac Lean.Elab.Tactic.withMainContext do
+    let ctx ← Lean.getLCtx
+    let arg := fun n => (ctx.getFromUserName! n).toExpr
+    let level := Lean.Level.param `u
+    let records := Lean.mkAppN (Lean.mkConst ``hrecords_slot_P6NC [level])
+      #[arg `P, arg `g, arg `εP6]
+    let proof := Lean.mkAppN (Lean.mkConst ``a12EnhancedFull_of_slots_v6_P6HPC [level])
+      #[arg `P, arg `g, arg `hnzero, arg `hkerJx, arg `hkerJ, arg `hkerFx, arg `hkerF8,
+        arg `εP6, arg `hεP6, arg `Csel, arg `T₀sel, arg `Qtsel, arg `hmono, arg `Cgsel,
+        arg `hgapJ, arg `hgapJ8, arg `hgapJF, arg `hgapJF8, arg `hmargin, records,
+        arg `hpinch, arg `hderivL, arg `hgradL, arg `hdistLA, arg `hscaleSep]
+    Lean.Elab.Tactic.closeMainGoal `a12EnhancedFull_of_slots_v6_records_P6NC proof
 
 end ObservedHistory
 

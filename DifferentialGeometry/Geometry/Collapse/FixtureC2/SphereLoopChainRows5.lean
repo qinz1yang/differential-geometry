@@ -114,52 +114,54 @@ theorem loopSlimRows5_FXC2 :
           ∀ x₀ : LoopC_FXC2 ℓ,
             ∃ C : Gaf02ChainEJA (C14of PZ) 5 (fun j => Ξ j (Γ j)) Γ S eg c cw 1,
             C.x₀ = x₀ ∧ ∃ j ∈ PZ.slim.centres, ∃ O, C.toChain.slot 2 = Gaf02StageSlot.active O := by
-  have h0 := gaf02_chainEJA_row_GAFC 5 (ν := 1 / 100) (cadj := 1) (by norm_num) (by norm_num)
+  have h0 := gaf02_chainEJA_row_GAFC 5 (ν := 1 / 100) (cadj := 1) (by norm_num1) (by norm_num1)
     one_pos
   obtain ⟨θ, Ξ, c, Γ, S, eg, cw, hj, hc01, hc12, hc2, h1⟩ := h0
   obtain ⟨σ, η₂, γ₀, ηc, θt, hσ, hσ1, hη₂, hγ₀, hγ₀1, hηc, hθt, hθt1, hrow⟩ := h1
   have hbeta := loopBeta2s_FXC2 hσ hη₂
   obtain ⟨β₂, hβ₂pos, hβ₂7, hβ₂σ, hβ₂η⟩ := hbeta
-  have hβ₂6 : β₂ < 1 / 1000000 := hβ₂7.trans_lt (by norm_num)
-  have hr1 := hrow β₂ hβ₂pos hβ₂6 1200 (by norm_num)
+  have hβ₂6 : β₂ < 1 / 1000000 := hβ₂7.trans_lt (by norm_num1)
+  have hr1 := hrow β₂ hβ₂pos hβ₂6 1200 (by norm_num1)
   obtain ⟨η₁, Lc₁, η₀₁, θs, Lc₂, η₀₂, k1, k2, k3, k4, k5, k6, k7, hrow'⟩ := hr1
   have hpar := loopSgp06Params_FXC2
   obtain ⟨Γ₆, sg, eg₆, hΓ6, hΓ61, hsg, hsgΓ, hsgC, heg6, heg61, hegΓ⟩ := hpar
-  have hsg46 := loopSgp456_FXC2 (Δ := 1200) (β₂ := β₂) (eg := 1 / 200) (by norm_num) hβ₂pos
-    (hβ₂6.trans (by norm_num)) (by norm_num) (by norm_num) hΓ6 hΓ61 hsg hsgΓ hsgC heg6 heg61 hegΓ
+  have hsg46 := loopSgp456_FXC2 (Δ := 1200) (β₂ := β₂) (eg := 1 / 200) (by norm_num1) hβ₂pos
+    (hβ₂6.trans (by norm_num1)) (by norm_num1) (by norm_num1) hΓ6 hΓ61 hsg hsgΓ hsgC heg6 heg61 hegΓ
   obtain ⟨θ', Lc', η', hθ', hLc', hη', hS⟩ := hsg46
   have heg1 : 0 < eg 1 := (hj 1).2.2.2.2.2.2.2.1
   have heg0 : 0 < eg 0 := (hj 0).2.2.2.2.2.2.2.1
   have hegp := egpGraphConst_pos_KC4
   have hθm : 0 < min θs θ' := lt_min k4 hθ'
-  have hsm := loopSmall_FXC2 hθt hθm (by positivity : 0 < eg 1 / (20 * egpGraphConst))
-    (by norm_num : (0 : ℝ) < 1200)
+  have hsm := loopSmall_FXC2 hθt hθm
+    (div_pos heg1 (mul_pos (by norm_num1 : (0 : ℝ) < 20) hegp))
+    (by norm_num1 : (0 : ℝ) < 1200)
   obtain ⟨m, hm0, hm1, hm2, hm3, hm4, hm5, hm6, hm7, hm8, hm9⟩ := hsm
   have hcs := loopCapMono_FXC2 (θ := θs) hθm (min_le_left _ _) hm4 hm7
   have hc' := loopCapMono_FXC2 (θ := θ') hθm (min_le_right _ _) hm4 hm7
-  have hlm := loopLsum_FXC2 hσ k2 k6 hLc' hLc' hLc' (by norm_num : (0 : ℝ) < 1200)
+  have hlm := loopLsum_FXC2 hσ k2 k6 hLc' hLc' hLc' (by norm_num1 : (0 : ℝ) < 1200)
   obtain ⟨L, hL1, hL2, hL3, hL4, hL5, hL6, hL7⟩ := hlm
   have hηm := loopEta6_FXC2 k1 k3 k7 hη' hη' hη'
   obtain ⟨η, hη, hηa, hηb, hηc', hηd, hηe, hηf⟩ := hηm
   have hpk := loopPacketZ_register_FXC2 (σs := m) (vs := m) hm0 hm1 hm0 (β₂ := β₂)
-    (hβ₂7.trans_lt (by norm_num)) hη hη hη (Lam := 0) (σc := 0) (μ := 0) (b := 0) (s := 0)
+    (hβ₂7.trans_lt (by norm_num1)) hη hη hη (Lam := 0) (σc := 0) (μ := 0) (b := 0) (s := 0)
     (b' := 0) (s' := 0) (ε := 0) (γc := γ₀) (βc := 0) (Lmax := L) (τ := 0) (γ := 0)
     (δ := 0) (εr := 0) (e := 0) (T := 1600 * (1000000 * 1200)) (V := 0) (ζ := m) (Λz := 0)
-    (by norm_num)
+    (by norm_num1)
   obtain ⟨R, hR, ℓ, β, ⟨hb1, hb2, hb3, hβ2e, hβ3e⟩, hZ⟩ := hpk
   have hβ7 : β 2 ≤ 1 / 10000000 := by rw [hβ2e]; exact hβ₂7
   have hd : (0 : ℝ) + β 2 < 1 / 10 := by rw [hβ2e]; exact loopGaf07Nums_FXC2 hβ₂7
-  refine ⟨β₂, θ', Lc', η', Γ₆, sg, eg₆, hθ', hLc', hη', hS, Ξ, Γ, S, eg, c, cw, R, hR, ℓ, β, m, m,
+  refine ⟨β₂, θ', Lc', η', Γ₆, sg, eg₆, hθ', hLc', hη', hS, ?_⟩
+  refine ⟨Ξ, Γ, S, eg, c, cw, R, hR, ℓ, β, m, m,
     γ₀, L, m, ⟨hβ7, hd⟩, ⟨hβ2e, hb1.trans hηd, hL5, hm0, hc'.1, hc'.2, hm0, hc'.1, hm9⟩,
     loopOrientation_FXC2 ℓ, fun oM => ?_⟩
   have hz := hZ oM
   obtain ⟨PZ, hz0, j, hjc, hjcore⟩ := hz
   refine ⟨PZ, hz0, ⟨j, hjc, hjcore⟩, fun x₀ => ?_⟩
-  have hC := hrow' (C14of PZ) le_rfl (by norm_num) (by norm_num) (by norm_num) hL1 (by norm_num)
-    le_rfl le_rfl (by norm_num) le_rfl (by positivity) (by rw [zero_mul]; positivity)
-    (by rw [hβ3e]; norm_num) (by rw [hβ3e]; norm_num) (by rw [hβ2e]; exact hβ₂σ)
+  have hC := hrow' (C14of PZ) le_rfl (by norm_num1) (by norm_num1) (by norm_num1) hL1 (by norm_num1)
+    le_rfl le_rfl (by norm_num1) le_rfl (by positivity) (by rw [zero_mul]; positivity)
+    (by rw [hβ3e]; norm_num1) (by rw [hβ3e]; norm_num1) (by rw [hβ2e]; exact hβ₂σ)
     (by rw [hβ2e]; exact hβ₂η) hγ₀.le hγ₀ le_rfl hηc.le k1.le (hb1.trans hηa) hm0 hm2 hm5 hm0 hm2
-    (by positivity) (by norm_num) hL2 (by rw [mul_zero]; exact heg0) k3.le (by norm_num)
+    (by positivity) (by norm_num1) hL2 (by rw [mul_zero]; exact heg0) k3.le (by norm_num1)
     (hb1.trans hηb) hL3 (by positivity) (by rw [zero_mul]; positivity) hm3 hm6 hm3 hm8
     (by positivity) hβ2e (hb1.trans hηc') hL4 hcs.1 hcs.2 hcs.1 hm9 (by positivity) le_rfl x₀
   obtain ⟨C, hCx⟩ := hC

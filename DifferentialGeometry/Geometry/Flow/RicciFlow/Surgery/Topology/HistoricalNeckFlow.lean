@@ -79,7 +79,7 @@ theorem NormalizedNeck.exists_historical_footprint_isSolutionOn_curvature_bound
     exact htrace x (hK ▸ hx)
   obtain ⟨hrange,G,hslabs,hlast,hterminal,hsol,hRm⟩ :=
     H.exists_backwardSurvivorFootprint_curvature_bound first i hle K hq hqQ hPhi hbound hpinch
-      (fun x hx => (hscalar x hx).trans (by nlinarith [N.scale_pos])) htraceK hc hcs htime
+      (fun x hx => (hscalar x hx).trans (by linarith only [N.scale_pos])) htraceK hc hcs htime
   exact ⟨K,hK,hcompact,hconn,hcenter,hchart,hball,hballsub,hrange,G,hslabs,hlast,hterminal,hsol,hRm⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

@@ -41,7 +41,7 @@ theorem exists_window_spatialNeck_of_metric_close
   have hmem (z : bufferedCylinder eps) : old.map z ∈ standardCapWindow D := by
     change ‖endNeckMap r eps z‖ < D+1
     rw [endNeckMap_norm hr]
-    linarith [z.property.2]
+    linarith only [hfit, z.property.2]
   let Φ : bufferedCylinder eps → standardCapWindow D := fun z => ⟨old.map z,hmem z⟩
   let hold := isLocalDiffeomorph_of_injective_mfderiv old.map old.smooth old.immersion (by simp)
   have hΦ : IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ)) (𝓡 3) ∞ Φ :=
@@ -78,7 +78,7 @@ theorem exists_window_spatialNeck_of_metric_close
     rintro x ⟨z,hz,rfl⟩
     change ‖endNeckMap r eps z‖ ≤ r+eps⁻¹
     rw [endNeckMap_norm hr]
-    linarith [hz.2]
+    linarith only [hz.2]
   have hraw : metricDerivENormSupOn (controlledCylinder eps) ⌈eps⁻¹⌉₊
       (pullbackMetricOfInjectiveLocalDiffeomorph g Φ hΦ hinj)
       (referenceMetric eps) (referenceMetric eps) < ENNReal.ofReal η := by
@@ -90,7 +90,7 @@ theorem exists_window_spatialNeck_of_metric_close
     have hi : (2:ℝ) ≤ eps⁻¹ := by
       rw [inv_eq_one_div]
       apply (le_div_iff₀ heps).mpr
-      linarith
+      linarith only [hsmall]
     exact_mod_cast hi.trans (Nat.le_ceil _)
   obtain ⟨d,hd,_,hscalar⟩ := exists_normalizedDatum_of_cylinder_pullback_close g
     heps (hsmall.trans (by norm_num)) hη hηsmall hηeps zero_lt_one hk Φ hΦ hinj

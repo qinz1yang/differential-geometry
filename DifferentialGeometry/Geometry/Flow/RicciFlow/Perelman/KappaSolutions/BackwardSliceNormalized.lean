@@ -53,10 +53,11 @@ private theorem exists_backward_slice_normalized_shrinker_of_euclidean_model
   have hsigma (i : ℕ) : 0 < sigma i := half_pos (htau i)
   have hsbase (i : ℕ) : redLength F.S 0 p (q i) (sigma i) ≤
       2 * (1 + Real.sqrt 3) ^ 2 * A := by
-    have h := redLength_le_of_backward_time_le F hF p (q i)
-      (s := tau i / 2) (hsigma i) (by linarith [htau i]) (hbase i)
-    have heq : tau i / (tau i / 2) = 2 := by field_simp [(htau i).ne']
-    simpa only [sigma, heq, mul_comm ((1 + Real.sqrt 3) ^ 2) 2] using h
+    as_aux_lemma =>
+      have h := redLength_le_of_backward_time_le F hF p (q i)
+        (s := tau i / 2) (hsigma i) (by linarith [htau i]) (hbase i)
+      have heq : tau i / (tau i / 2) = 2 := by field_simp [(htau i).ne']
+      simpa only [sigma, heq, mul_comm ((1 + Real.sqrt 3) ^ 2) 2] using h
   have hses : Tendsto sigma atTop atTop := hescape.atTop_div_const (by norm_num : (0 : ℝ) < 2)
   obtain ⟨L, phi, hphi, Phi, hconn, hcomp, hconv, R, G, hG, hmetric,
     ell, _hnonneg, _hellbase, hLip, hell⟩ :=
@@ -82,9 +83,10 @@ private theorem exists_backward_slice_normalized_shrinker_of_euclidean_model
     basepoint_map := Phi.basepoint_map }
   have hmetric' : MetricCInfConvergenceOnCompacts (fun i => G i (-1))
       (L.S.base.metric (-1)) R := by
-    intro K hK r epsilon hepsilon
-    obtain ⟨N, hN⟩ := hmetric (-1) (-1) (fun _ ht => ht.2.trans (by norm_num)) K hK r epsilon hepsilon
-    exact ⟨N, fun i hi => hN i hi (-1) ⟨le_rfl, le_rfl⟩⟩
+    as_aux_lemma =>
+      intro K hK r epsilon hepsilon
+      obtain ⟨N, hN⟩ := hmetric (-1) (-1) (fun _ ht => ht.2.trans (by norm_num)) K hK r epsilon hepsilon
+      exact ⟨N, fun i hi => hN i hi (-1) ⟨le_rfl, le_rfl⟩⟩
   let GS := fun i => scaleMetric (2 : ℝ)⁻¹ (by norm_num) (G i (-1))
   have hscaled : MetricCInfConvergenceOnCompacts GS P.metric P.metric :=
     (metricCInfConvOnCompacts_scale_all (2 : ℝ)⁻¹ (by norm_num)
@@ -94,43 +96,49 @@ private theorem exists_backward_slice_normalized_shrinker_of_euclidean_model
         ∀ x ∈ U, ∀ v w : TangentSpace I x,
           (GS i).inner x v w = ((backwardSliceSequence F tau htau q).obj (phi i)).metric.inner
             (Psi.map i x) (mfderiv I I (Psi.map i) x v) (mfderiv I I (Psi.map i) x w) := by
-    intro K hK
-    filter_upwards [hG K hK] with i hi
-    obtain ⟨U, hU, hKU, hUsrc, hGi⟩ := hi
-    refine ⟨U, hU, hKU, hUsrc, ?_⟩
-    intro x hx v w
-    change (2 : ℝ)⁻¹ * (G i (-1)).inner x v w = _
-    rw [hGi (-1) x hx v w, backwardFlowSequence_metric]
-    have htime : sigma (phi i) * ((-1 : ℝ) - 1) = -tau (phi i) := by dsimp [sigma]; ring
-    rw [htime]
-    change (2 : ℝ)⁻¹ * ((sigma (phi i))⁻¹ *
-      (F.S.base.metric (-tau (phi i))).inner (Phi.map i x)
-        (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x w)) =
-      (tau (phi i))⁻¹ * (F.S.base.metric (-tau (phi i))).inner (Phi.map i x)
-        (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x w)
-    dsimp only [sigma]
-    field_simp
+    as_aux_lemma =>
+      intro K hK
+      filter_upwards [hG K hK] with i hi
+      obtain ⟨U, hU, hKU, hUsrc, hGi⟩ := hi
+      refine ⟨U, hU, hKU, hUsrc, ?_⟩
+      intro x hx v w
+      change (2 : ℝ)⁻¹ * (G i (-1)).inner x v w = _
+      rw [hGi (-1) x hx v w, backwardFlowSequence_metric]
+      have htime : sigma (phi i) * ((-1 : ℝ) - 1) = -tau (phi i) := by dsimp [sigma]; ring
+      rw [htime]
+      change (2 : ℝ)⁻¹ * ((sigma (phi i))⁻¹ *
+        (F.S.base.metric (-tau (phi i))).inner (Phi.map i x)
+          (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x w)) =
+        (tau (phi i))⁻¹ * (F.S.base.metric (-tau (phi i))).inner (Phi.map i x)
+          (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x w)
+      dsimp only [sigma]
+      have hscale (s : ℝ) : (2 : ℝ)⁻¹ * (s / 2)⁻¹ = s⁻¹ := by
+        simp only [div_eq_mul_inv, mul_inv_rev, inv_inv, ← mul_assoc,
+          inv_mul_cancel₀ (by norm_num : (2 : ℝ) ≠ 0), one_mul]
+      rw [← mul_assoc, hscale]
   obtain ⟨C, hcanonical, href⟩ :=
     exists_canonicalMetricConvergenceData_of_metric_extension Psi GS hscaled hscaledG
   have hcone : ∀ x : P.M, metricAlgebraicCurvatureTensorAt P.metric x ∈
       algebraicCurvatureOperatorNonnegativeCone := by
-    apply curvatureOperator_nonnegative_of_canonical_metricCGConvergence C hcanonical
-    intro K _hK
-    filter_upwards [] with i
-    intro y _hy _hysrc
-    change metricAlgebraicCurvatureTensorAt
-      (scaleMetric (tau (phi i))⁻¹ (inv_pos.mpr (htau _))
-        (F.S.base.metric (-tau (phi i)))) (Psi.map i y) ∈ _
-    rw [metricAlgebraicCurvatureTensorAt_scaleMetric]
-    apply algebraicCurvatureOperatorNonnegativeCone.smul_mem ?_ (inv_pos.mpr (htau _)).le
-    apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff _ _).mpr
-    intro m c v w
-    simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
-      hF.nonnegativeCurvatureOperator (-tau (phi i)) (neg_nonpos.mpr (htau _).le)
-        (Psi.map i y) m c v w
+    as_aux_lemma =>
+      apply curvatureOperator_nonnegative_of_canonical_metricCGConvergence C hcanonical
+      intro K _hK
+      filter_upwards [] with i
+      intro y _hy _hysrc
+      change metricAlgebraicCurvatureTensorAt
+        (scaleMetric (tau (phi i))⁻¹ (inv_pos.mpr (htau _))
+          (F.S.base.metric (-tau (phi i)))) (Psi.map i y) ∈ _
+      rw [metricAlgebraicCurvatureTensorAt_scaleMetric]
+      apply algebraicCurvatureOperatorNonnegativeCone.smul_mem ?_ (inv_pos.mpr (htau _)).le
+      apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff _ _).mpr
+      intro m c v w
+      simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
+        hF.nonnegativeCurvatureOperator (-tau (phi i)) (neg_nonpos.mpr (htau _).le)
+          (Psi.map i y) m c v w
   have hcomplete : MetricComplete P := by
-    have hc : RiemannianMetricComplete (L.S.base.metric (-1)) := ⟨hcomp (-1) (by norm_num)⟩
-    exact (hc.of_lower (by norm_num : (0 : ℝ) < 2⁻¹) (fun _ _ => le_rfl)).complete
+    as_aux_lemma =>
+      have hc : RiemannianMetricComplete (L.S.base.metric (-1)) := ⟨hcomp (-1) (by norm_num)⟩
+      exact (hc.of_lower (by norm_num : (0 : ℝ) < 2⁻¹) (fun _ _ => le_rfl)).complete
   refine ⟨P, phi, hphi, Psi, C, hcanonical, href, hcomplete, hconn, ?_, hcone,
     ⟨fun x => ell (x, projIcc 1 3 (by norm_num) 2), hf⟩, ?_, ?_, ?_⟩
   · intro x
@@ -141,13 +149,11 @@ private theorem exists_backward_slice_normalized_shrinker_of_euclidean_model
   · change Geometry.normalizedGradientRicciSoliton
       (scaleMetric (2 : ℝ)⁻¹ (by norm_num) (L.S.base.metric (-1)))
       ⟨fun x => ell (x, projIcc 1 3 (by norm_num) 2), hf⟩
-    convert hsol using 1
-    norm_num
+    simpa only [show (1 : ℝ) - 2 = -1 by norm_num] using hsol
   · change normalizedShrinkerMass
       (scaleMetric (2 : ℝ)⁻¹ (by norm_num) (L.S.base.metric (-1)))
       (fun x => ell (x, projIcc 1 3 (by norm_num) 2)) = _
-    convert hmass using 1
-    norm_num
+    simpa only [show (1 : ℝ) - 2 = -1 by norm_num] using hmass
   · intro K hK
     let theta : Icc (1 : ℝ) 3 := ⟨2, by norm_num, by norm_num⟩
     have hc : Continuous (fun x : P.M => (x, theta)) := continuous_id.prodMk continuous_const

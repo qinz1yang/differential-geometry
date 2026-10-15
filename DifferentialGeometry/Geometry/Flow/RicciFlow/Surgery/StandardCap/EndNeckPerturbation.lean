@@ -136,13 +136,10 @@ theorem exists_spatial_cap_frontier_of_metric_close
     hr g hη hηsmall hηeps hclose
   have hmap (q : Sphere 2) (t : ℝ) (ht : t ∈ Ioo (-eps⁻¹) eps⁻¹) :
       nk.map (q,t) = old.map (q,t) := by
-    let z : neckBuffer eps := ⟨(q,t),by constructor <;> linarith [ht.1,ht.2]⟩
+    let z : neckBuffer eps := ⟨(q,t),by constructor <;> linarith only [ht.1,ht.2]⟩
     exact (hnk z).trans (hold z).symm
   refine ⟨nk,hnk,K,hK,hmodel,hzero,?_,?_,?_,hcenter⟩
-  · rw [hfront]
-    congr 1
-    funext q
-    exact (hmap q s hs).symm
+  · exact hfront.trans (congrArg range (funext (fun q => (hmap q s hs).symm)))
   · exact nk.isSmoothEmbedding_level (abs_lt.mpr hs)
   · intro q t ht
     rw [hmap q (s+t) ht]

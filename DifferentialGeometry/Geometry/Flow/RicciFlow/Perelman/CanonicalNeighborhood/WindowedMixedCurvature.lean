@@ -288,6 +288,22 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
 
+private theorem scalar_weighted_bound_of_normalized_scalar_lower_bound
+    (C a b v w : ℝ) (hC : 0 ≤ C) (ha : 0 < a)
+    (hs : (1 / 2 : ℝ) ≤ a⁻¹ * b) (hw : 0 ≤ w) (hv : v ≤ C * a ^ w) :
+    0 < b ∧ v ≤ (C * 2 ^ w) * b ^ w := by
+  have hhalf : a / 2 ≤ b := by
+    have hh := mul_le_mul_of_nonneg_left hs ha.le
+    rw [← mul_assoc, mul_inv_cancel₀ ha.ne', one_mul] at hh
+    simpa only [div_eq_mul_inv, one_mul] using hh
+  have hb : 0 < b := (half_pos ha).trans_le hhalf
+  have htwice : a ≤ 2 * b := by
+    simpa only [mul_comm] using (div_le_iff₀ (zero_lt_two : (0 : ℝ) < 2)).mp hhalf
+  have hpow : a ^ w ≤ 2 ^ w * b ^ w := by
+    calc a ^ w ≤ (2 * b) ^ w := Real.rpow_le_rpow ha.le htwice hw
+      _ = 2 ^ w * b ^ w := Real.mul_rpow zero_le_two hb.le
+  exact ⟨hb, hv.trans ((mul_le_mul_of_nonneg_left hpow hC).trans_eq (mul_assoc _ _ _).symm)⟩
+
 theorem exists_windowedModelWitness_scalar_weighted_mixedCurvatureNorm_bound
     (K : ℝ) (hK : 0 ≤ K) (p q : ℕ) :
     ∃ C rho : ℝ, 0 < C ∧ 0 < rho ∧
@@ -305,11 +321,11 @@ theorem exists_windowedModelWitness_scalar_weighted_mixedCurvatureNorm_bound
           0 < S.scalar t y ∧
             mixedCurvatureNorm S p q t y ≤ C * (S.scalar t y) ^ (1 + (p : ℝ) / 2 + q) := by
   obtain ⟨C, hC, hbound⟩ :=
-    exists_windowedModelWitness_mixedCurvatureNorm_bound_on_terminal_ball K hK p q
+    exists_windowedModelWitness_mixedCurvatureNorm_bound_on_terminal_ball.{u} K hK p q
   obtain ⟨rho, hrho, hrhole, hscalar⟩ :=
-    exists_windowedModelWitness_normalized_terminal_scalar_lower_bound K hK
+    exists_windowedModelWitness_normalized_terminal_scalar_lower_bound.{u} K hK
   let w : ℝ := 1 + (p : ℝ) / 2 + q
-  refine ⟨C * 2 ^ w, rho, mul_pos hC (Real.rpow_pos_of_pos (by norm_num) _), hrho, ?_⟩
+  refine ⟨C * 2 ^ w, rho, mul_pos hC (Real.rpow_pos_of_pos zero_lt_two _), hrho, ?_⟩
   intro M _ _ _ _ _ D S hS eps kappa x t W heps hregular ht hmodel y hy
   have hprod : Real.sqrt (S.scalar t x) * (rho / Real.sqrt (S.scalar t x)) = rho := by
     rw [mul_comm, div_mul_cancel₀ _ (Real.sqrt_pos.mpr W.scalar_pos).ne']
@@ -323,24 +339,17 @@ theorem exists_windowedModelWitness_scalar_weighted_mixedCurvatureNorm_bound
   have hs := hscalar hS W heps hregular hmodel y hynorm
   rw [rescaledMetric, parabolicTime_zero, metricScalarAt_scaleMetric] at hs
   change (1 / 2 : ℝ) ≤ (S.scalar t x)⁻¹ * S.scalar t y at hs
-  have hhalf : S.scalar t x / 2 ≤ S.scalar t y := by
-    have hh := mul_le_mul_of_nonneg_left hs W.scalar_pos.le
-    rw [← mul_assoc, mul_inv_cancel₀ W.scalar_pos.ne', one_mul] at hh
-    linarith
-  have hypos : 0 < S.scalar t y := (half_pos W.scalar_pos).trans_le hhalf
-  refine ⟨hypos, ?_⟩
   have hybig : y ∈ riemannianClosedBallOf (S.base.metric t) x
       ((1 / (4 * Real.exp (9 * sourceCurvatureBound 3 K))) /
         Real.sqrt (S.scalar t x)) :=
     riemannianClosedBallOf_mono (S.base.metric t) x
       (div_le_div_of_nonneg_right hrhole (Real.sqrt_nonneg _)) hy
   have hb := hbound hS W heps hregular ht hmodel y hybig
-  have hw : 0 ≤ w := by dsimp only [w]; positivity
-  have hpow : (S.scalar t x) ^ w ≤ 2 ^ w * (S.scalar t y) ^ w := by
-    calc (S.scalar t x) ^ w ≤ (2 * S.scalar t y) ^ w :=
-          Real.rpow_le_rpow W.scalar_pos.le (by linarith) hw
-      _ = 2 ^ w * (S.scalar t y) ^ w := Real.mul_rpow (by norm_num) hypos.le
-  exact hb.trans ((mul_le_mul_of_nonneg_left hpow hC.le).trans_eq (mul_assoc _ _ _).symm)
+  have hw : 0 ≤ w :=
+    add_nonneg (add_nonneg zero_le_one (div_nonneg (Nat.cast_nonneg p) zero_le_two))
+      (Nat.cast_nonneg q)
+  exact scalar_weighted_bound_of_normalized_scalar_lower_bound C (S.scalar t x)
+    (S.scalar t y) (mixedCurvatureNorm S p q t y) w hC.le W.scalar_pos hs hw hb
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 

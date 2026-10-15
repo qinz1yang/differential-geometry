@@ -289,6 +289,8 @@ private theorem false_of_terminal_counterexamples_window_P6WB {ε : ℝ}
       (A / Real.sqrt ((G n).flow.scalar (t n) (y n))))
     (hbad : ∀ n : ℕ, ((n : ℝ) + K + 1) * (G n).flow.scalar (t n) (y n) <
       (G n).flow.scalar (t n) (z n)) : False := by
+  letI (n : ℕ) : IsManifold ThreeModel 1
+      ((H n).stage (Fin.last (H n).eventCount)).Carrier := inferInstance
   have hK1 : 1 ≤ K := hK ▸ le_max_right _ _
   have hn0 (n : ℕ) : (0 : ℝ) ≤ n := n.cast_nonneg
   have hRpos (n : ℕ) : 0 < (G n).flow.scalar (t n) (y n) := by linarith only [hΛ n, hn0 n, hK1]
@@ -300,6 +302,8 @@ private theorem false_of_terminal_counterexamples_window_P6WB {ε : ℝ}
   let Asl : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).ClosedSlab
       ((H n).time (Fin.last (H n).eventCount)) (t n) := fun n =>
     (G n).closedPrefix (t n) (ht n) (hts n)
+  letI (n : ℕ) : IsManifold ThreeModel 1
+      ((Asl n).restrictIncoming le_rfl (Asl n).lt le_rfl).terminalRegularOpen := inferInstance
   have hzmax (n : ℕ) : max (q n) ((G n).flow.scalar (t n) (y n)) ≤
       (G n).flow.scalar (t n) (z n) := by
     have hbase : K * (G n).flow.scalar (t n) (y n) ≤
@@ -309,13 +313,6 @@ private theorem false_of_terminal_counterexamples_window_P6WB {ε : ℝ}
       ((le_mul_of_one_le_left (hRpos n).le hK1).trans (hbase.trans (hbad n).le))
   have hlpr := localPropagationRadius_pos Cgrad.coe_nonneg
   have hlpr' := localPropagationRadius_le Cgrad.coe_nonneg
-  have hsR (n : ℕ) : 0 < Real.sqrt ((G n).flow.scalar (t n) (y n)) := Real.sqrt_pos.mpr (hRpos n)
-  have hsRm (n : ℕ) : Real.sqrt ((G n).flow.scalar (t n) (y n)) ≤
-      Real.sqrt (2 * max (q n) ((G n).flow.scalar (t n) (y n))) :=
-    Real.sqrt_le_sqrt (by linarith [le_max_right (q n) ((G n).flow.scalar (t n) (y n)), hRpos n])
-  have hsRm' (n : ℕ) : Real.sqrt ((G n).flow.scalar (t n) (y n)) ≤
-      Real.sqrt (max (q n) ((G n).flow.scalar (t n) (y n))) :=
-    Real.sqrt_le_sqrt (le_max_right _ _)
   have hRadA : A + 1 ≤ Rad := by
     have : 0 ≤ 2 * A * Real.sqrt K := by positivity
     linarith only [hRad, hA, this]

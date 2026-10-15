@@ -335,58 +335,56 @@ theorem StandardSolution.exists_strict_oriented_witness
                   (W.toRestrictOpen (x := x) hU).embedding y hf) ∧
         4 * (δ * (parabolicSolution Q.val.toSolutionOn T₀ 1 one_pos hT₀mem).scalar 0 x.val)⁻¹ ≤
           T₀ := by
+  let P := parabolicSolution Q.val.toSolutionOn T₀ 1 one_pos hT₀mem
+  let R := Q.val.toSolutionOn.scalar T₀ x.val
   have hT₀1 : T₀ < 1 := by
     have ht := ((mem_lifetimeInterval_carrier Q.val.lifetime Q.val.lifetime_pos T₀).mp hT₀mem).2
     rw [Q.lifetime_eq_one] at ht
     exact ENNReal.ofReal_lt_one.mp ht
   obtain ⟨oE⟩ := nonempty_euclidean_tangentOrientation
-  have hP : IsSolutionOn (parabolicSolution Q.val.toSolutionOn T₀ 1 one_pos hT₀mem) :=
+  have hP : IsSolutionOn P :=
     parabolicSolution_isSolutionOn _ Q.val.isSolutionOn T₀ 1 one_pos hT₀mem
-  have hwP : OrientedWitness (parabolicSolution Q.val.toSolutionOn T₀ 1 one_pos hT₀mem) oE
+  have hwP : OrientedWitness P oE
       (δ / 4) standardModelKappa x.val 0 := by
     refine (orientedWitness_paraSolution_iff Q.val.toSolutionOn oE one_pos hT₀mem 0 x.val
       (δ / 4) standardModelKappa).mpr ?_
     rw [parabolicTime_zero]
     exact hwit oE
   obtain ⟨W₄, oN, hO⟩ := hwP
-  have hPs : (parabolicSolution Q.val.toSolutionOn T₀ 1 one_pos hT₀mem).scalar 0 x.val =
-      Q.val.toSolutionOn.scalar T₀ x.val := by
+  have hPs : P.scalar 0 x.val = R := by
+    change P.scalar 0 x.val = Q.val.toSolutionOn.scalar T₀ x.val
     rw [parabolicSolution_scalar]
     simp [parabolicTime]
-  have hR0 : 0 < Q.val.toSolutionOn.scalar T₀ x.val := by linarith
-  have hwin4 : ((δ / 4) * Q.val.toSolutionOn.scalar T₀ x.val)⁻¹ ≤ T₀ := by
-    have hl := W₄.window_mem ⟨le_rfl, by
-      have := inv_pos.mpr (mul_pos (by positivity : (0 : ℝ) < δ / 4) W₄.scalar_pos)
-      linarith⟩
+  have hR0 : 0 < R := zero_lt_one.trans_le hR1
+  have hwin4 : ((δ / 4) * R)⁻¹ ≤ T₀ := by
+    have hl := W₄.window_mem ⟨le_rfl,
+      sub_nonpos.mpr (inv_nonneg.mpr (mul_nonneg
+        (div_pos hδ (by norm_num : (0 : ℝ) < 4)).le W₄.scalar_pos.le))⟩
     rw [hPs] at hl
-    change parabolicTime T₀ 1 (0 - ((δ / 4) * Q.val.toSolutionOn.scalar T₀ x.val)⁻¹) ∈
+    change parabolicTime T₀ 1 (0 - ((δ / 4) * R)⁻¹) ∈
       (lifetimeInterval Q.val.lifetime Q.val.lifetime_pos).carrier at hl
     rw [mem_lifetimeInterval_carrier] at hl
     simp only [parabolicTime, div_one] at hl
-    linarith [hl.1]
+    exact sub_nonneg.mp (by simpa only [zero_sub, sub_eq_add_neg, zero_add] using hl.1)
   have hreg4 : ∀ s ∈ Ioo (-modelDepth (δ / 4)) 0, parabolicTime 0
-      ((parabolicSolution Q.val.toSolutionOn T₀ 1 one_pos hT₀mem).scalar 0 x.val) s ∈
+      (P.scalar 0 x.val) s ∈
       (parabolicInterval (lifetimeInterval Q.val.lifetime Q.val.lifetime_pos) T₀ 1
         hT₀mem).regular := by
     intro s hs
     rw [hPs]
-    change parabolicTime T₀ 1 (parabolicTime 0 (Q.val.toSolutionOn.scalar T₀ x.val) s) ∈
+    change parabolicTime T₀ 1 (parabolicTime 0 R s) ∈
       (lifetimeInterval Q.val.lifetime Q.val.lifetime_pos).regular
     rw [mem_lifetimeInterval_regular]
-    have hkey : -((δ / 4) * Q.val.toSolutionOn.scalar T₀ x.val)⁻¹ <
-        s / Q.val.toSolutionOn.scalar T₀ x.val := by
+    have hkey : -((δ / 4) * R)⁻¹ < s / R := by
       have h1 : -(δ / 4)⁻¹ < s := hs.1
-      rw [lt_div_iff₀ hR0]
-      have heq : -((δ / 4) * Q.val.toSolutionOn.scalar T₀ x.val)⁻¹ *
-          Q.val.toSolutionOn.scalar T₀ x.val = -(δ / 4)⁻¹ := by
-        field_simp
-      rw [heq]
-      exact h1
-    have hneg : s / Q.val.toSolutionOn.scalar T₀ x.val < 0 := div_neg_of_neg_of_pos hs.2 hR0
+      simpa only [div_eq_mul_inv, neg_mul, mul_inv] using
+        (div_lt_div_of_pos_right h1 hR0)
+    have hneg : s / R < 0 := div_neg_of_neg_of_pos hs.2 hR0
     simp only [parabolicTime, div_one, zero_add]
-    exact ⟨by linarith,
-      (ENNReal.ofReal_lt_one.mpr (by linarith)).trans_eq Q.lifetime_eq_one.symm⟩
-  have hlt : δ / 4 < δ := by linarith
+    refine ⟨?_, (ENNReal.ofReal_lt_one.mpr ?_).trans_eq Q.lifetime_eq_one.symm⟩
+    · simpa only [add_neg_cancel] using (add_lt_add_of_le_of_lt hwin4 hkey)
+    · simpa only [add_zero] using (add_lt_add_of_lt_of_le hT₀1 hneg.le)
+  have hlt : δ / 4 < δ := div_lt_self hδ (by norm_num)
   let W := W₄.monoOfRegular hP hlt.le hδ1 hreg4
   have hU : W.embedding '' riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
       (modelRadius δ + 1) ⊆ (standardCapWindow D : Set ThreeSpace) :=
@@ -397,9 +395,8 @@ theorem StandardSolution.exists_strict_oriented_witness
     intro o
     exact W.exists_toRestrictOpen_orientation (x := x) hU oE oN hO o
   · rw [hPs]
-    have heq : 4 * (δ * Q.val.toSolutionOn.scalar T₀ x.val)⁻¹ =
-        ((δ / 4) * Q.val.toSolutionOn.scalar T₀ x.val)⁻¹ := by
-      field_simp
+    have heq : 4 * (δ * R)⁻¹ = ((δ / 4) * R)⁻¹ := by
+      simp only [mul_inv, div_eq_mul_inv, inv_inv, mul_assoc, mul_left_comm]
     rw [heq]
     exact hwin4
 

@@ -579,10 +579,7 @@ theorem TerminalLimitMetric.exists_spherical_barrier_at_level_of_canonical
     (C1 := C1) (C2 := C2) hscalar
   obtain ⟨τ, _, _, hτ, W, hW, hcases⟩ :=
     exists_canonical_neck_or_cap_sequence_of_eventually
-      (fun t ht hxq => by
-        obtain ⟨w, hw⟩ := hcanonical t ht hxq
-        exact ⟨w, by simpa [eps] using hw⟩)
-      hhigh hbranch
+      hcanonical hhigh hbranch
   rcases hcases with ⟨neck, hneck⟩ | ⟨cap, depth, hcap⟩
   · obtain ⟨n, nk, K, _, hK, hxK, hfront, hdisj, hemb, hband, hfull, hmetric, hdom, hcollar⟩ :=
       L.exists_neck_spherical_barrier_of_incoming_strongNecks hτ x hδ
@@ -593,8 +590,10 @@ theorem TerminalLimitMetric.exists_spherical_barrier_at_level_of_canonical
   · obtain ⟨n, v, nk, K, hK, hxK, hKU, hband, hfull, hfront, hemb, hmetric, hdom, hcollar⟩ :=
       (L.eventually_cap_spherical_barrier hτ x hx hδ hδsmall hepsδ hfit W hW cap depth hcap).exists
     have hlow : metricScalarAt L.metric x / (2 * C2) = 2 * A := by
+      apply (div_eq_iff (mul_ne_zero (by norm_num : (2 : ℝ) ≠ 0)
+        (ne_of_gt (zero_lt_one.trans_le hC2)))).mpr
       rw [hscale]
-      field_simp [ne_of_gt (zero_lt_one.trans_le hC2)] <;> ring
+      ring
     have hhigh' : 2 * C2 * metricScalarAt L.metric x = 8 * C2 ^ 2 * A := by
       rw [hscale]
       ring

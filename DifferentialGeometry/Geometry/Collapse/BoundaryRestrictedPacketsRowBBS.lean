@@ -61,6 +61,12 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 
 attribute [local instance] BoundaryStandingSequence_BSTD1.conn
 
+private theorem disjoint_image_eq_BBS {α β : Type*} (f : α → β)
+    (hf : Function.Injective f) {s t : Set α} {s' t' : Set β}
+    (hs : f '' s = s') (ht : f '' t = t') (h : Disjoint s t) : Disjoint s' t' := by
+  rw [← hs, ← ht]
+  exact Set.disjoint_image_of_injective hf h
+
 /-- **BCP04 and BCP05 on the standing tail** (B:8443–8676): ONE zero scale, ONE register and ONE
 tail for every early choice and every standing sequence; on each late member, BCP04.a, the
 restricted interior family `F : LocalPacketsOnBFRZ` on `{d > 10}`, `{d ≥ 20}` (ranks on `{d > 5}`,
@@ -145,17 +151,18 @@ theorem bcp04_bcp05_row_BBS {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
   obtain ⟨⟨P, hPB, -, ρ, hρpos, -, -, -, -, -, -, -, -, -, ha, hconn, ĝ, O, hO, hOsub, hOeq, hle,
     hcomp, hF⟩, -⟩ := hR n hn
   refine ⟨P, hPB, ρ, hρpos, ha, hconn, ĝ, O, hO, hOsub, hOeq, hle, hcomp, fun oM => ?_⟩
-  obtain ⟨F, hrank, hdom, hzb, -, -, -, hT3⟩ := hF oM
-  refine ⟨F, hrank, hdom, hzb, ?_⟩
-  rcases hT3 with hprod | ⟨hcoll, hzc, -⟩
+  obtain ⟨F, hFout⟩ := hF oM
+  have hzb := hFout.2.2.1
+  refine ⟨F, hFout.1, hFout.2.1, hzb, ?_⟩
+  rcases hFout.2.2.2.2.2.2 with hprod | hdisj
   · exact Or.inl hprod
-  · refine Or.inr ⟨fun i j hij => (hcoll i j hij).1, fun z hz z' hz' hne => ?_, hzc⟩
-    rw [← hzb z hz, ← hzb z' hz']
+  · refine Or.inr ⟨fun i j hij => (hdisj.1 i j hij).1,
+      fun z hz z' hz' hne => ?_, hdisj.2.1⟩
     let instM : MetricSpace ((S.W n).pieceInterior ⊤) := inducedMetricSpace ĝ
     let instN := F.instMetricN
     let instCh := F.instChartedN
     let instC := F.instMetricC
-    exact Set.disjoint_image_of_injective Subtype.val_injective
-      (F.zero.disjoint z hz z' hz' hne)
+    exact disjoint_image_eq_BBS Subtype.val Subtype.val_injective
+      (hzb z hz) (hzb z' hz') (F.zero.disjoint z hz z' hz' hne)
 
 end DifferentialGeometry.Geometry.Collapse

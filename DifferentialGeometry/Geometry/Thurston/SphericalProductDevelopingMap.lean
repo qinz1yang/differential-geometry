@@ -125,7 +125,8 @@ theorem exists_developing_of_parallelLine (g : SmoothRiemannianMetric (𝓡 3) M
     have h6 := hscal (proj (F (y, 0)))
     change metricScalarAt (h.prod (euclideanMetric (E := ℝ))) (y, (0 : ℝ)) =
       metricScalarAt h y + metricScalarAt (euclideanMetric (E := ℝ)) (0 : ℝ) at h1
-    linarith
+    rw [h2, add_zero] at h1
+    exact h1.symm.trans (h3.trans (h4.trans (h5.trans h6)))
   have hsecN : ∀ (x : N) (X Y : TangentSpace 𝓘(ℝ, MM2) x),
       metricRm04StandardAt h x X Y Y X =
         1 * (h.inner x X X * h.inner x Y Y - h.inner x X Y * h.inner x X Y) := by

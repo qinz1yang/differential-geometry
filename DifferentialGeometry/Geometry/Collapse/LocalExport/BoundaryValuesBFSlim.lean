@@ -321,64 +321,67 @@ theorem lc88_boundary_values_slim_BF_BCG4
                     |(P.height bb y - P.height bb j) / ρ j -
                       a * ((F.slim.centre j hj).coord_BCG2 y -
                         (F.slim.centre j hj).coord_BCG2 j)| < θ := by
-  -- G1 is destructured by `Exists.elim` and projections (no `obtain`/`rintro`/`filter_upwards`
-  -- on the large goal)
-  refine (lc88_boundary_values_BF_BCG4 K hK A hA hθ hν hν1).elim fun σC c1 => ?_
-  refine c1.2.elim fun ηC c2 => ?_
-  refine c2.2.elim fun δStar t0 => ?_
-  refine t0.2.elim fun a₂ t2 => ?_
-  refine ⟨σC, c1.1, ηC, c2.1, δStar, t0.1, a₂, t2.1, fun γ hγ hγ1 hγθ => ?_⟩
-  refine (t2.2 γ hγ hγ1 hγθ).elim fun β₀ t3 => ?_
-  refine ⟨β₀, t3.1, t3.2.1, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
-  refine (t3.2.2 βc γc hβc hβγ hγc hγc1).elim fun σ₀ t4 => ?_
-  refine t4.2.elim fun Δ₀ t5 => ?_
-  refine ⟨σ₀, t4.1, Δ₀, t5.1, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ hβ₂σ => ?_⟩
+  refine Exists.imp (fun σC => And.imp_right fun c1 => ?_)
+    (lc88_boundary_values_BF_BCG4 K hK A hA hθ hν hν1)
+  refine Exists.imp (fun ηC => And.imp_right fun c2 => ?_) c1
+  refine Exists.imp (fun δStar => And.imp_right fun t0 => ?_) c2
+  refine Exists.imp (fun a₂ => And.imp_right fun t2 => ?_) t0
+  intro γ hγ hγ1 hγθ
+  refine Exists.imp (fun β₀ => And.imp_right (And.imp_right fun t3 => ?_))
+    (t2 γ hγ hγ1 hγθ)
+  intro βc γc hβc hβγ hγc hγc1
+  refine Exists.imp (fun σ₀ => And.imp_right fun t4 => ?_)
+    (t3 βc γc hβc hβγ hγc hγc1)
+  refine Exists.imp (fun Δ₀ => And.imp_right fun t5 => ?_) t4
+  intro β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ hβ₂σ
   have hΔ1 : 1 ≤ Δ := by
     have h100 : 1 < 100 / β₂ := by
       rw [lt_div_iff₀ hβ₂]
-      linarith
-    linarith
-  refine (t5.2 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ hβ₂σ).elim fun σE e1 => ?_
-  refine e1.2.elim fun ηE e2 => ?_
-  refine (bcg02_slim_value_BCG4 hθ (by positivity : 0 < β₂ / 3) (by linarith : β₂ / 3 < 1)
-    hΔ1).elim fun σS s1 => ?_
+      linarith only [hβ₂small]
+    exact (lt_trans h100 hΔ).le
+  refine Exists.imp (fun σE => And.imp_right fun e1 => ?_)
+    (t5 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ hβ₂σ)
+  refine Exists.imp (fun ηE => And.imp_right fun e2 => ?_) e1
+  refine (bcg02_slim_value_BCG4 hθ (by positivity : 0 < β₂ / 3)
+    (by linarith only [hβ₂small] : β₂ / 3 < 1) hΔ1).elim fun σS s1 => ?_
   refine s1.2.2.elim fun ηS s2 => ?_
-  refine e2.2.elim fun τ₀ t6 => ?_
-  refine t6.2.elim fun bc₀ t7 => ?_
-  refine ⟨σE, e1.1, ηE, e2.1, σS, s1.1, ηS, s2.1, τ₀, t6.1, bc₀, t7.1, fun σc ε μ τ h1 h2 h3 h4
-    h5 h6 h7 h8 h9 h10 h11 h12 hμθ s b' s' i1 i2 i3 i4 i5 i6 i7 i8 => ?_⟩
-  refine (t7.2 σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 hμθ s b' s' i1 i2 i3 i4 i5 i6 i7
-    i8).elim fun a₀ t8 => ?_
-  refine t8.elim fun b₁ t9 => ?_
-  refine ⟨a₀, b₁, t9.1, t9.2.1, fun σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6 => ?_⟩
-  refine (t9.2.2 σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6).elim fun w₀ t10 => ?_
-  refine ⟨w₀, t10.1, fun w hw hww hwc => ?_⟩
-  refine (t10.2 w hw hww hwc).elim fun bd₀ t11 => ?_
-  refine ⟨bd₀, t11.1, fun b hb l1 l2 l3 l4 l5 l6 σs vs m1 m2 m3 hvs => ?_⟩
-  refine (t11.2 b hb l1 l2 l3 l4 l5 l6 σs vs m1 m2 m3).elim fun b₀ t12 => ?_
-  refine ⟨b₀, t12.1, fun β hβ2 hβ1 hβ1b hβ11 hβ3 hνβ hβηC hβηE hβηS hβL h3βS hβH ζ cap hζ1 hζ2
-    hcap βd εN hβd hεN => ?_⟩
+  refine ⟨σS, s1.1, ηS, s2.1, ?_⟩
+  refine Exists.imp (fun τ₀ => And.imp_right fun t6 => ?_) e2
+  refine Exists.imp (fun bc₀ => And.imp_right fun t7 => ?_) t6
+  intro σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 hμθ s b' s' i1 i2 i3 i4 i5 i6 i7 i8
+  refine Exists.imp (fun a₀ t8 => ?_)
+    (t7 σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 hμθ s b' s' i1 i2 i3 i4 i5 i6 i7 i8)
+  refine Exists.imp (fun b₁ => And.imp_right (And.imp_right fun t9 => ?_)) t8
+  intro σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6
+  refine Exists.imp (fun w₀ => And.imp_right fun t10 => ?_)
+    (t9 σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6)
+  intro w hw hww hwc
+  refine Exists.imp (fun bd₀ => And.imp_right fun t11 => ?_) (t10 w hw hww hwc)
+  intro b hb l1 l2 l3 l4 l5 l6 σs vs m1 m2 m3 hvs
+  refine Exists.imp (fun b₀ => And.imp_right fun t12 => ?_) (t11 b hb l1 l2 l3 l4 l5 l6 σs vs m1 m2 m3)
+  intro β hβ2 hβ1 hβ1b hβ11 hβ3 hνβ hβηC hβηE hβηS hβL h3βS hβH ζ cap hζ1 hζ2 hcap βd εN hβd hεN
   have hβΔ : 22 * Δ * β 1 ^ 3 < 1 := by
     have : 0 ≤ Δ * β 1 ^ 3 := by positivity
-    linarith
-  refine (t12.2 β hβ2 hβ1 hβ1b hβ11 hβ3 hνβ hβηC hβηE hβΔ ζ cap hζ1 hζ2 hcap βd εN hβd
-    hεN).elim fun εr t13 => ?_
-  refine t13.elim fun δ' t14 => ?_
-  refine t14.elim fun Λ' t15 => ?_
-  refine ⟨εr, δ', Λ', t15.1, t15.2.1, t15.2.2.1, t15.2.2.2.1, t15.2.2.2.2.1,
-    fun T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S W _ g B hcoll hder => ?_⟩
-  refine (t15.2.2.2.2.2 T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S W g B hcoll hder).elim fun V t16 => ?_
-  refine t16.2.elim fun δ t17 => ?_
-  refine ⟨V, t16.1, δ, t17.1, t17.2.1, fun Lmax hLmax hσCL hσEL hσSL => ?_⟩
+    linarith only [hβL, this]
+  refine Exists.imp (fun εr t13 => ?_)
+    (t12 β hβ2 hβ1 hβ1b hβ11 hβ3 hνβ hβηC hβηE hβΔ ζ cap hζ1 hζ2 hcap βd εN hβd hεN)
+  refine Exists.imp (fun δ' t14 => ?_) t13
+  refine Exists.imp (fun Λ' => And.imp_right (And.imp_right (And.imp_right
+    (And.imp_right (And.imp_right fun t15 => ?_))))) t14
+  intro T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S W hConn g B hcoll hder
+  refine Exists.imp (fun V => And.imp_right fun t16 => ?_)
+    (t15 T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S W g B hcoll hder)
+  refine Exists.imp (fun δ => And.imp_right (And.imp_right fun t17 => ?_)) t16
+  intro Lmax hLmax hσCL hσEL hσSL
   -- the parameter facts of the slim clause
   have hK1 : 1 ≤ K := le_trans (by norm_num) hK
   have hβsq : 0 < β 1 ^ 2 / 1000 := by positivity
-  have hΛC : 950000 * Δ * Λ ≤ 1 / 2 := by linarith
-  have hν2 : 3 * (β₂ / 3) ≤ β 2 := by rw [hβ2]; linarith
-  have hβ2' : β 2 < 1 := by rw [hβ2]; linarith
+  have hΛC : 950000 * Δ * Λ ≤ 1 / 2 := by linarith only [k1]
+  have hν2 : 3 * (β₂ / 3) ≤ β 2 := by rw [hβ2]; linarith only
+  have hβ2' : β 2 < 1 := by rw [hβ2]; linarith only [hβ₂small]
   have hεB := cuspTolerance_le_beta_BCUSP1 (β 1) βd εN
   have hnR : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
-  have hev := (t17.2.2 Lmax hLmax hσCL hσEL).and ((hnR.eventually_ge_atTop (32 * ηS⁻¹)).and
+  have hev := (t17 Lmax hLmax hσCL hσEL).and ((hnR.eventually_ge_atTop (32 * ηS⁻¹)).and
     ((hnR.eventually_ge_atTop 1).and
     (hnR.eventually_ge_atTop (1 / (16 * (β 1 ^ 2 / 1000))))))
   refine hev.mono fun n hn => ?_

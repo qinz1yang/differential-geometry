@@ -274,7 +274,7 @@ theorem exists_bdry_staged_assignment_BSTG (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
     c14_stage_excl_STG p2 ((Rq.toSTG.withBdryCaps_BSTG ϑ₃ hϑ₃).β₂_pos p2.toGc_STG) h
   have h3βc : 3 * p3.βc ≤ p3.β₂ := by
     rw [h3v]
-    linarith
+    linarith only [h2]
   obtain ⟨p4, rfl, h4Δ, h⟩ :=
     c14_stage_scale_FAM2b p3 ((Rq.toSTG.withBdryCaps_BSTG ϑ₃ hϑ₃).Δ p3) h
   obtain ⟨p5, rfl, h5σc, h5ε, h5μ, h5τ, h5s, h5b', h5s', h⟩ := c14_stage_edge_FAM2b p4
@@ -303,7 +303,8 @@ theorem exists_bdry_staged_assignment_BSTG (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
       h6Λ, h7w, h8b, h9σs, h9vs, h10ζ, h10β, h11cap, h12T, h12e⟩
   obtain ⟨hMR, hw2, hvs8⟩ := C14StagedRequestsSTG.meets_of_withBdryCaps_BSTG hM
   have hcap := boundaryVolumeCap_pos
-  refine ⟨P, rfl, hMR, by rw [P.β_two]; exact h3βc, by linarith, by linarith, ?_⟩
+  refine ⟨P, rfl, hMR, by rw [P.β_two]; exact h3βc,
+    by linarith only [hw2, hcap], by linarith only [hvs8, hϑ₃], ?_⟩
   intro δ₀ hδ₀ hδ₀S W _ g B hcoll hder
   obtain ⟨V, hTV, δ, hδ, hδδ', hV⟩ := h δ₀ hδ₀ hδ₀S W g B hcoll hder
   have hw' : 0 < P.w / (2 * (1 + 2 * P.Λ⁻¹) ^ 3) := by

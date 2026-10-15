@@ -33,20 +33,22 @@ theorem SpatialNeck.image_slab_subset_of_center_mem_slab
       nk₀.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) := by
   have hi : (1000000 : ℝ) < eps⁻¹ := (lt_inv_comm₀ (by norm_num) nk₀.eps_pos).mpr
     (by simpa only [one_div] using hsmall)
-  have hr₀' : r₀ < eps⁻¹ := by linarith
-  have hr₁' : r₁ < eps⁻¹ := by linarith
+  have hr₀' : r₀ < eps⁻¹ := by linarith only [hfit₀, hi]
+  have hr₁' : r₁ < eps⁻¹ := by linarith only [hfit₁, hi]
   have hratio : |metricScalarAt g y / metricScalarAt g x - 1| ≤ 4323 * eps := by
     obtain ⟨z, hz, rfl⟩ := hy
     exact nk₀.abs_scalar_ratio_sub_one_le (neck_slab_subset_window hr₀' hz)
   have hQ : metricScalarAt g x ≤ 4 * metricScalarAt g y := by
     have hl := (abs_le.mp hratio).1
-    have hr : (1 : ℝ) / 2 ≤ metricScalarAt g y / metricScalarAt g x := by linarith
+    have hr : (1 : ℝ) / 2 ≤ metricScalarAt g y / metricScalarAt g x := by
+      linarith only [hl, hsmall]
     have hh := (le_div_iff₀ nk₀.Q_pos).mp hr
-    linarith [nk₁.Q_pos]
+    linarith only [hh, nk₁.Q_pos]
   have hsQ : Real.sqrt (metricScalarAt g x) ≤ 2 * Real.sqrt (metricScalarAt g y) := by
     have hx := Real.sq_sqrt nk₀.Q_pos.le
     have hy' := Real.sq_sqrt nk₁.Q_pos.le
-    nlinarith [Real.sqrt_nonneg (metricScalarAt g x), Real.sqrt_nonneg (metricScalarAt g y)]
+    nlinarith only [hQ, hx, hy', Real.sqrt_nonneg (metricScalarAt g x),
+      Real.sqrt_nonneg (metricScalarAt g y)]
   let d₀ := (r₀ + 6) * Real.sqrt (1 + eps)
   let d₁ := (r₁ + 6) * Real.sqrt (1 + eps)
   have hd₀ : 0 ≤ d₀ := by dsimp only [d₀]; positivity
@@ -54,21 +56,23 @@ theorem SpatialNeck.image_slab_subset_of_center_mem_slab
   have hdiv : d₁ / Real.sqrt (metricScalarAt g y) ≤
       2 * d₁ / Real.sqrt (metricScalarAt g x) := by
     apply (div_le_div_iff₀ (Real.sqrt_pos.mpr nk₁.Q_pos) (Real.sqrt_pos.mpr nk₀.Q_pos)).mpr
-    nlinarith [mul_le_mul_of_nonneg_left hsQ hd₁]
+    nlinarith only [mul_le_mul_of_nonneg_left hsQ hd₁]
   have hroot : d₀ + 2 * d₁ < (eps⁻¹ / 2) * Real.sqrt (1 - eps) := by
     have hp : Real.sqrt (1 + eps) ≤ 11 / 10 := by
-      have hh := Real.sq_sqrt (by linarith [nk₀.eps_pos] : 0 ≤ 1 + eps)
-      nlinarith [Real.sqrt_nonneg (1 + eps)]
+      have hh := Real.sq_sqrt (by linarith only [nk₀.eps_pos] : 0 ≤ 1 + eps)
+      nlinarith only [hh, hsmall, Real.sqrt_nonneg (1 + eps)]
     have hm : 9 / 10 ≤ Real.sqrt (1 - eps) := by
-      have hh := Real.sq_sqrt (by linarith : 0 ≤ 1 - eps)
-      nlinarith [Real.sqrt_nonneg (1 - eps)]
-    have hu := mul_le_mul_of_nonneg_left hp (by linarith : 0 ≤ r₀ + 2 * r₁ + 18)
-    have hl := mul_le_mul_of_nonneg_left hm (by linarith : 0 ≤ eps⁻¹ / 2)
+      have hh := Real.sq_sqrt (by linarith only [hsmall] : 0 ≤ 1 - eps)
+      nlinarith only [hh, hsmall, Real.sqrt_nonneg (1 - eps)]
+    have hu := mul_le_mul_of_nonneg_left hp
+      (by linarith only [hr₀, hr₁] : 0 ≤ r₀ + 2 * r₁ + 18)
+    have hl := mul_le_mul_of_nonneg_left hm (by linarith only [hi] : 0 ≤ eps⁻¹ / 2)
     dsimp only [d₀, d₁]
-    nlinarith
+    nlinarith only [hu, hl, hfit₀, hfit₁, hi]
   intro z hz
-  apply image_mono (neck_slab_subset_window (by linarith : eps⁻¹ / 2 < eps⁻¹))
-  apply nk₀.ball_subset_image_slab (by linarith : 0 < eps⁻¹ / 2) (by linarith)
+  apply image_mono (neck_slab_subset_window (by linarith only [hi] : eps⁻¹ / 2 < eps⁻¹))
+  apply nk₀.ball_subset_image_slab (by linarith only [hi] : 0 < eps⁻¹ / 2)
+    (by linarith only [hi])
   have hcenter := nk₀.image_slab_subset_closedBall hr₀ hr₀' hy
   have hpoint := nk₁.image_slab_subset_closedBall hr₁ hr₁' hz
   have hdist := (riemannianEDistOf_triangle g x y z).trans

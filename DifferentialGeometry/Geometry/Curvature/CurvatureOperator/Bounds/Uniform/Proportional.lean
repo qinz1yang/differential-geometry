@@ -120,14 +120,14 @@ theorem riemannianFiberNormSq_riemannOp_covGrad_uniform_proportional_bound
           hCcurv_bound x v w ((covGrad (I := I) (M := M) g 0 s S).toSection x)
     _ = Ccurv x * (g.inner x v v * g.inner x w w *
             riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1) x
-              ((covGrad (I := I) (M := M) g 0 s S).toSection x)) := by ring
+              ((covGrad (I := I) (M := M) g 0 s S).toSection x)) := by simp only [mul_assoc]
     _ ≤ max C₀ 0 * (g.inner x v v * g.inner x w w *
             riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1) x
               ((covGrad (I := I) (M := M) g 0 s S).toSection x)) :=
           mul_le_mul_of_nonneg_right hCcurv_le hfactor_nonneg
     _ = max C₀ 0 * g.inner x v v * g.inner x w w *
             riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1) x
-              ((covGrad (I := I) (M := M) g 0 s S).toSection x) := by ring
+              ((covGrad (I := I) (M := M) g 0 s S).toSection x) := by simp only [mul_assoc]
 
 end Elliptic
 end Analysis

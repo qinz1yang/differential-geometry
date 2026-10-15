@@ -121,31 +121,37 @@ theorem exists_poleEndpoint_strongNecks_or_quotient_tube_chains_of_not_round
         ∃ C : MetricConvergenceData Psi,
           (∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData Psi i) ∧
           (∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric) := by
-  obtain ⟨b, hb, hbmem, q, N, hsigma, P, phi, Phi, R, bf, hsrc, htgt, co,
-      hphi, hRP, hR, hconn, hcomplete, hsolution, hf, hscalar, hG, hflow, hcomparison, hback,
-      Psi, hPsi, C, hC, href⟩ :=
+  obtain ⟨b, hb, hbmem, hdata⟩ :=
     exists_poleEndpoint_strongNecks_or_quotient_models_of_not_round F hF hnotround p tau htau hescape
+  refine ⟨b, hb, hbmem, ?_⟩
+  obtain ⟨q, N, hsigma, hdata⟩ := hdata
+  refine ⟨q, N, hsigma, ?_⟩
+  obtain ⟨P, phi, Phi, hdata⟩ := hdata
+  refine ⟨P, phi, Phi, ?_⟩
+  obtain ⟨R, bf, hsrc, htgt, co, hdata⟩ := hdata
+  refine ⟨R, bf, hsrc, htgt, co, ?_⟩
+  obtain ⟨hphi, hRP, hR, hconn, hcomplete, hsolution, hf, hrest⟩ := hdata
+  refine ⟨hphi, hRP, hR, hconn, hcomplete, hsolution, ?_, hrest⟩
   obtain ⟨f, hsol, hnormal, hmass, hmasslt, hnoncompact, hmodels, hcases⟩ := hf
-  have hmapeq (i : ℕ) : Psi.map i = Phi.map (co.φ i) := by
-    funext y
-    exact congrArg (fun e => e y) (hPsi i)
-  have hcompPsi : ∀ K : Set P.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
-      ∀ delta : ℝ, 0 < delta → ∀ᶠ i in atTop,
-        Nonempty (MetricComparisonOn co.gInf
-          (fun s => scaleMetric (tau (phi (co.φ i) + N) + b)⁻¹
-            (inv_pos.mpr (hsigma (phi (co.φ i))))
-            (F.S.base.metric (-tau (phi (co.φ i) + N) + (tau (phi (co.φ i) + N) + b) * s)))
-          (Psi.map i) K (Icc (-A) 0) order delta) := by
-    intro K hK A hA order delta hdelta
-    simpa only [hmapeq] using hcomparison (-A) 0 (by linarith) le_rfl K hK order delta hdelta
-  refine ⟨b, hb, hbmem, q, N, hsigma, P, phi, Phi, R, bf, hsrc, htgt, co,
-    hphi, hRP, hR, hconn, hcomplete, hsolution,
-    ⟨f, hsol, hnormal, hmass, hmasslt, hnoncompact, hmodels, ?_⟩,
-    hscalar, hG, hflow, hcomparison, hback, Psi, hPsi, C, hC, href⟩
+  refine ⟨f, hsol, hnormal, hmass, hmasslt, hnoncompact, hmodels, ?_⟩
   rcases hcases with hunquotiented | hantipodal | ⟨d, hd, hf⟩
   · exact Or.inl hunquotiented
   · exact Or.inr (Or.inl hantipodal)
   · refine Or.inr (Or.inr ⟨d, hd, hf, ?_⟩)
+    obtain ⟨hscalar, hG, hflow, hcomparison, hback, Psi, hPsi, C, hC, href⟩ := hrest
+    have hmapeq (i : ℕ) : Psi.map i = Phi.map (co.φ i) := by
+      funext y
+      exact congrArg (fun e => e y) (hPsi i)
+    have hcompPsi : ∀ K : Set P.M, IsCompact K → ∀ A : ℝ, 0 < A → ∀ order : ℕ,
+        ∀ delta : ℝ, 0 < delta → ∀ᶠ i in atTop,
+          Nonempty (MetricComparisonOn co.gInf
+            (fun s => scaleMetric (tau (phi (co.φ i) + N) + b)⁻¹
+              (inv_pos.mpr (hsigma (phi (co.φ i))))
+              (F.S.base.metric (-tau (phi (co.φ i) + N) + (tau (phi (co.φ i) + N) + b) * s)))
+            (Psi.map i) K (Icc (-A) 0) order delta) := by
+      intro K hK A hA order delta hdelta
+      simpa only [hmapeq] using
+        hcomparison (-A) 0 (neg_nonpos.mpr hA.le) le_rfl K hK order delta hdelta
     intro alpha ha hsmall y L R hL hLR hwidth
     have hh := exists_diagonal_tube_chain_of_backward_comparisons F tau htau q Psi
       (co.pointedFlow Phi rfl Subset.rfl).S hsolution d hd b

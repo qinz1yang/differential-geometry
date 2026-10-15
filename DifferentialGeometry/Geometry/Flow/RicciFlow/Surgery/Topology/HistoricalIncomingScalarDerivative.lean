@@ -50,10 +50,75 @@ private theorem exists_old_event_of_mem_Ioo_not_mem_range
   · exact lt_of_le_of_ne (H.activeStage_time_le tH) (fun he => hne ⟨j.castSucc, he⟩)
   · exact H.activeStage_before_next tH (show k.val < H.eventCount from j.isLt)
 
+private theorem metricScalarAt_backwardSurvivorIncomingFootprint_old_slab
+    (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
+    {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s)
+    (K : Set G.terminalRegularOpen)
+    [hDomain : IsManifold ThreeModel 1 (H.backwardSurvivorDomain first last hle)]
+    [hIncoming : IsManifold ThreeModel 1 (H.backwardSurvivorIncomingDomain first last hle G)]
+    [hFootprint : IsManifold ThreeModel 1
+      (H.backwardSurvivorIncomingFootprint first last hle G K)]
+    (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last)
+    [hOld : IsManifold ThreeModel 1 (H.stage j.castSucc).Carrier]
+    {t : ℝ} (ht : t < H.time j.succ)
+    (z : H.backwardSurvivorIncomingFootprint first last hle G K) :
+    metricScalarAt
+        (((H.backwardSurvivorSlabMetric first last hle j hf hl t).restrictOpen
+          (H.backwardSurvivorIncomingDomain first last hle G)).restrictOpen
+            (H.backwardSurvivorIncomingFootprint first last hle G K)) z =
+      (H.event j).incoming.flow.scalar t
+        (H.backwardSurvivorMap first last hle j.castSucc hf
+          (j.castSucc_lt_succ.le.trans hl) z.val.val) := by
+  rw [CheegerGromovCompactness.metricScalarAt_restrictOpen,
+    CheegerGromovCompactness.metricScalarAt_restrictOpen,
+    backwardSurvivorSlabMetric, metricScalarAt_localPull,
+    (H.event j).terminal.extendedMetric_before ht,
+    CheegerGromovCompactness.metricScalarAt_restrictOpen]
+  rfl
+
+private theorem metricScalarAt_backwardSurvivorIncomingFootprint_incoming_slab
+    (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
+    {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
+    (K : Set G.terminalRegularOpen)
+    [hIncoming : IsManifold ThreeModel 1 (H.backwardSurvivorIncomingDomain first last hle G)]
+    [hFootprint : IsManifold ThreeModel 1
+      (H.backwardSurvivorIncomingFootprint first last hle G K)]
+    [hLast : IsManifold ThreeModel 1 (H.stage last).Carrier]
+    {t : ℝ} (ht : t < s)
+    (z : H.backwardSurvivorIncomingFootprint first last hle G K) :
+    metricScalarAt
+        ((H.backwardSurvivorIncomingMetric first last hle G L t).restrictOpen
+          (H.backwardSurvivorIncomingFootprint first last hle G K)) z =
+      G.flow.scalar t
+        (H.backwardSurvivorIncomingFootprintMap first last hle G K z).val := by
+  rw [CheegerGromovCompactness.metricScalarAt_restrictOpen,
+    backwardSurvivorIncomingMetric, metricScalarAt_localPull,
+    L.extendedMetric_before ht, CheegerGromovCompactness.metricScalarAt_restrictOpen]
+  rfl
+
 variable {E J M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace J] {I : ModelWithCorners ℝ E J}
   [I.Boundaryless] [TopologicalSpace M] [ChartedSpace J M]
   [IsManifold I ∞ M] [T2Space M]
+
+private theorem scalar_eq_of_parabolic_backwardSurvivorIncomingFootprint_metric
+    (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
+    {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s)
+    (K : Set G.terminalRegularOpen)
+    [hFootprint : IsManifold ThreeModel 1
+      (H.backwardSurvivorIncomingFootprint first last hle G K)]
+    (gflow : ℝ → SmoothRiemannianMetric ThreeModel
+      (H.backwardSurvivorIncomingFootprint first last hle G K))
+    (Phi : M → H.backwardSurvivorIncomingFootprint first last hle G K)
+    (hPhi : IsLocalDiffeomorph I ThreeModel ∞ Phi)
+    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    {Q a : ℝ} (hQ : 0 < Q)
+    (hmetric : S.base.metric a =
+      localPullMetric (scaleMetric Q hQ (gflow (s + a / Q))) Phi hPhi)
+    (x : M) :
+    S.scalar a x = Q⁻¹ * metricScalarAt (gflow (s + a / Q)) (Phi x) := by
+  change metricScalarAt (S.base.metric a) x = _
+  rw [hmetric, metricScalarAt_localPull, metricScalarAt_scaleMetric]
 
 theorem abs_derivWithin_scalar_parabolic_backwardSurvivorIncomingFootprint_le
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -87,6 +152,14 @@ theorem abs_derivWithin_scalar_parabolic_backwardSurvivorIncomingFootprint_le
       |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ C * G.flow.scalar t x ^ 2)
     {v : ℝ} (hv : v ∈ Ioo (-θ) 0) (x : M) (hhigh : q / Q < S.scalar v x) :
     |derivWithin (fun w => S.scalar w x) (Iic v) v| ≤ C * S.scalar v x ^ 2 := by
+  have hDomainManifold : IsManifold ThreeModel 1 (H.backwardSurvivorDomain first last hle) :=
+    inferInstance
+  have hIncomingManifold :
+      IsManifold ThreeModel 1 (H.backwardSurvivorIncomingDomain first last hle G) :=
+    inferInstance
+  have hFootprintManifold :
+      IsManifold ThreeModel 1 (H.backwardSurvivorIncomingFootprint first last hle G K) :=
+    inferInstance
   let A : Set ℝ := (fun t => Q * (t - s)) '' Set.range H.time
   have hA : A.Finite := (Set.finite_range H.time).image _
   have hdiff (w : ℝ) (hw : w ∈ Ioo (-θ) 0) :
@@ -103,34 +176,37 @@ theorem abs_derivWithin_scalar_parabolic_backwardSurvivorIncomingFootprint_le
     have hlo := div_lt_div_of_pos_right hw.1 hQ
     have hhi := div_neg_of_neg_of_pos hw.2 hQ
     simp only [neg_div] at hlo
-    constructor <;> linarith
+    exact ⟨hstart.trans_lt (by
+      simpa only [sub_eq_add_neg] using add_lt_add_of_le_of_lt (le_refl s) hlo),
+      by simpa only [add_zero] using add_lt_add_of_le_of_lt (le_refl s) hhi⟩
   have hnot : s + w / Q ∉ Set.range H.time := by
     intro ht
     apply hwA
     refine ⟨s + w / Q, ht, ?_⟩
     dsimp only
-    field_simp
-    ring
+    rw [add_sub_cancel_left, mul_comm, div_mul_cancel₀ _ hQ.ne']
+  have hscalar (a : ℝ) (ha : a ∈ Ioo (-θ) 0) :=
+    scalar_eq_of_parabolic_backwardSurvivorIncomingFootprint_metric
+      (hFootprint := hFootprintManifold)
+      H first last hle G K gflow Phi hPhi S hQ (hmetric a ⟨ha.1.le, ha.2.le⟩) x
+  have htime : ContinuousAt (fun a : ℝ => s + a / Q) w :=
+    continuousAt_const.add (continuousAt_id.div_const Q)
   rw [← hderiv w hw]
   by_cases hlt : s + w / Q < H.time last
   · obtain ⟨j, hf, hl, ht⟩ := exists_old_event_of_mem_Ioo_not_mem_range H first last
       ⟨hphysical.1, hlt⟩ hnot
-    let y := H.backwardSurvivorMap first last hle j.castSucc hf
+    let y : (H.stage j.castSucc).Carrier := H.backwardSurvivorMap first last hle j.castSucc hf
       (j.castSucc_lt_succ.le.trans hl) (Phi x).val.val
-    let r := fun t => (H.event j).incoming.flow.scalar t y
+    let r : ℝ → ℝ := fun t => (H.event j).incoming.flow.scalar t y
     have heq : (fun a => S.scalar a x) =ᶠ[𝓝 w] (fun a => Q⁻¹ * r (s + a / Q)) := by
-      have htime : ContinuousAt (fun a : ℝ => s + a / Q) w := by fun_prop
       filter_upwards [Ioo_mem_nhds hw.1 hw.2,
         htime.eventually (Ioo_mem_nhds ht.1 ht.2)] with a ha hta
-      change metricScalarAt (S.base.metric a) x = _
-      rw [hmetric a ⟨ha.1.le, ha.2.le⟩, metricScalarAt_localPull, metricScalarAt_scaleMetric,
-        hslabs j hf hl _ ⟨hta.1.le, hta.2.le⟩,
-        CheegerGromovCompactness.metricScalarAt_restrictOpen,
-        CheegerGromovCompactness.metricScalarAt_restrictOpen,
-        backwardSurvivorSlabMetric, metricScalarAt_localPull,
-        (H.event j).terminal.extendedMetric_before hta.2,
-        CheegerGromovCompactness.metricScalarAt_restrictOpen]
-      rfl
+      rw [hscalar a ha, hslabs j hf hl _ ⟨hta.1.le, hta.2.le⟩]
+      exact congrArg (fun z : ℝ => Q⁻¹ * z)
+        (metricScalarAt_backwardSurvivorIncomingFootprint_old_slab
+          (hDomain := hDomainManifold) (hIncoming := hIncomingManifold)
+          (hFootprint := hFootprintManifold)
+          H first last hle G K j hf hl hta.2 (Phi x))
     have hdr : DifferentiableWithinAt ℝ r (Iic (s + w / Q)) (s + w / Q) :=
       ((H.event j).incoming.equation.scalarTime ht Ioo_subset_Ico_self y).differentiableAt
         (Ioo_mem_nhds ht.1 ht.2) |>.differentiableWithinAt
@@ -142,19 +218,17 @@ theorem abs_derivWithin_scalar_parabolic_backwardSurvivorIncomingFootprint_le
       refine ⟨lt_of_le_of_ne (not_lt.mp hlt) ?_, hphysical.2⟩
       intro he
       exact hnot ⟨last, he⟩
-    let y := (H.backwardSurvivorIncomingFootprintMap first last hle G K (Phi x)).val
-    let r := fun t => G.flow.scalar t y
+    let y : (H.stage last).Carrier :=
+      (H.backwardSurvivorIncomingFootprintMap first last hle G K (Phi x)).val
+    let r : ℝ → ℝ := fun t => G.flow.scalar t y
     have heq : (fun a => S.scalar a x) =ᶠ[𝓝 w] (fun a => Q⁻¹ * r (s + a / Q)) := by
-      have htime : ContinuousAt (fun a : ℝ => s + a / Q) w := by fun_prop
       filter_upwards [Ioo_mem_nhds hw.1 hw.2,
         htime.eventually (Ioo_mem_nhds ht.1 ht.2)] with a ha hta
-      change metricScalarAt (S.base.metric a) x = _
-      rw [hmetric a ⟨ha.1.le, ha.2.le⟩, metricScalarAt_localPull, metricScalarAt_scaleMetric,
-        hlast _ ⟨hta.1.le, hta.2.le⟩,
-        CheegerGromovCompactness.metricScalarAt_restrictOpen,
-        backwardSurvivorIncomingMetric, metricScalarAt_localPull,
-        L.extendedMetric_before hta.2, CheegerGromovCompactness.metricScalarAt_restrictOpen]
-      rfl
+      rw [hscalar a ha, hlast _ ⟨hta.1.le, hta.2.le⟩]
+      exact congrArg (fun z : ℝ => Q⁻¹ * z)
+        (metricScalarAt_backwardSurvivorIncomingFootprint_incoming_slab
+          (hIncoming := hIncomingManifold) (hFootprint := hFootprintManifold)
+          H first last hle G L K hta.2 (Phi x))
     have hdr : DifferentiableWithinAt ℝ r (Iic (s + w / Q)) (s + w / Q) :=
       (G.equation.scalarTime ht Ioo_subset_Ico_self y).differentiableAt
         (Ioo_mem_nhds ht.1 ht.2) |>.differentiableWithinAt

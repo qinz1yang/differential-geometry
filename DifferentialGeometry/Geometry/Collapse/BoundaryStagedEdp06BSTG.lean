@@ -121,7 +121,7 @@ theorem exists_bdry_staged_edp06_BSTG (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
   have hβ2 : P.β 2 < 1 := by
     rw [P.β_two]
     exact P.β₂_lt.trans (by norm_num)
-  have hΔ : 1 ≤ P.Δ := by linarith [P.Δ_gt6]
+  have hΔ : 1 ≤ P.Δ := (by norm_num : (1 : ℝ) ≤ 1000000).trans P.Δ_gt6.le
   refine ⟨V, hTV, δ, hδ, hδδ', hev.mono fun n hn => ⟨hn.1, ?_⟩⟩
   intro ρ hρpos ĝ hXc F h hh j hj x hx hη ht
   let instM_BSTG : MetricSpace ((W n).pieceInterior ⊤) := inducedMetricSpace ĝ

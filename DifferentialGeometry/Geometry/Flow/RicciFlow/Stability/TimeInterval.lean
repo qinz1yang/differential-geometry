@@ -560,27 +560,13 @@ theorem localStabilityCauchyConclusion_of_staticJetLimit
               ((γ.restrictOpen (ModelBall r)))
               ((γ.restrictOpen (ModelBall r))) x ≤ ε) :
     localStabilityCauchyConclusion L v hv γ ℓ := by
+  apply localStabilityCauchyConclusion_of_limitFlowConclusion
+  refine ⟨fun _ => γ, rfl, ?_⟩
   intro A hA m hm ε hε
-  obtain ⟨N, hN⟩ := h A hA m hm (ε / 2) (half_pos hε)
-  refine ⟨N, fun i j hi hj r hr u hu => ?_⟩
-  have hri : r ≤ L i := le_trans hr (min_le_left (L i) (L j))
-  have hrj : r ≤ L j := le_trans hr (min_le_right (L i) (L j))
-  have hui : u ∈ Set.Icc (0 : ℝ) (v i) := ⟨hu.1, hu.2.trans (min_le_left (v i) (v j))⟩
-  have huj : u ∈ Set.Icc (0 : ℝ) (v j) := ⟨hu.1, hu.2.trans (min_le_right (v i) (v j))⟩
-  refine metricDerivNormSupOn_le_of_forall (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall r))
-    (Subtype.val ⁻¹' A) m _ _ _ ε hε.le (fun a ha x hx => ?_)
-  have h1 := hN i hi r hri u hui a ha x hx
-  have h2 := hN j hj r hrj u huj a ha x hx
-  have hsymm := metricDerivNorm_symm (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall r)) a
-    (((ℓ j).base.metric u).restrictOpenOfSubset (modelBall_mono hrj))
-    ((γ.restrictOpen (ModelBall r))) ((γ.restrictOpen (ModelBall r))) x
-  have htri := metricDerivNorm_triangle (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall r)) a
-    (((ℓ i).base.metric u).restrictOpenOfSubset (modelBall_mono hri))
-    ((γ.restrictOpen (ModelBall r)))
-    (((ℓ j).base.metric u).restrictOpenOfSubset (modelBall_mono hrj))
-    ((γ.restrictOpen (ModelBall r))) x
-  rw [hsymm] at h2
-  linarith
+  obtain ⟨N, hN⟩ := h A hA m hm ε hε
+  refine ⟨N, fun i j hi _hj r hr u hu a ha x hx => ?_⟩
+  exact hN i hi r (le_trans hr (min_le_left (L i) (L j))) u
+    ⟨hu.1, hu.2.trans (min_le_left (v i) (v j))⟩ a ha x hx
 
 abbrev IsLocalStabilityCauchyInput : Prop := isLocalStabilityInput
 

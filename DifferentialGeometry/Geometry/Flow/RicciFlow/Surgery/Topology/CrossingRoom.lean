@@ -137,6 +137,36 @@ private theorem trace_normSq_eq_of_stage_eq {K : ObservedHistory.{u}}
   subst hjk
   rfl
 
+private theorem isRmControlled_of_pointwise_normSq_le
+    {u t : Icc (0 : ℝ) H.toHistory.horizon} (hut : u ≤ t)
+    {p : (H.toHistory.stage (H.toHistory.activeStage t)).Carrier}
+    (A : BackwardPointTrace H.toHistory (H.toHistory.activeStage u)
+      (H.toHistory.activeStage t) (H.toHistory.activeStage_mono hut) p)
+    {r : ℝ}
+    (hall : ∀ (v : Icc (0 : ℝ) H.toHistory.horizon) (huv : u ≤ v) (hvt : v ≤ t),
+      r ^ 4 * normSq0S (H.toHistory.stageMetric (H.toHistory.activeStage v) v)
+        (A.point (H.toHistory.activeStage v) (H.toHistory.activeStage_mono huv)
+          (H.toHistory.activeStage_mono hvt)) 4
+        (metricRm04At (H.toHistory.stageMetric (H.toHistory.activeStage v) v)
+          (A.point (H.toHistory.activeStage v) (H.toHistory.activeStage_mono huv)
+            (H.toHistory.activeStage_mono hvt))) ≤ 1) :
+    A.isRmControlled (hat := hut) r := by
+  refine ⟨hall, ?_⟩
+  intro i hf hl x
+  have hIoc := (H.toHistory.crossed_event_iff_mem_Ioc u t i).mp ⟨hf, hl⟩
+  let v : Icc (0 : ℝ) H.toHistory.horizon :=
+    ⟨H.time i.succ, H.toHistory.time_nonneg _, H.toHistory.time_le_horizon_at _⟩
+  have hav : H.toHistory.activeStage v = i.succ := H.toHistory.activeStage_at_time i.succ
+  have huv : u ≤ v := hIoc.1.le
+  have hvt : v ≤ t := hIoc.2
+  have hb := hall v huv hvt
+  rw [trace_normSq_eq_of_stage_eq A hav (H.toHistory.activeStage_mono huv)
+    (H.toHistory.activeStage_mono hvt) (hf.trans (Fin.castSucc_lt_succ (i := i)).le) hl] at hb
+  have hx := MetricCutCapEvent.RegularCrossing.rmNormSq_eq (H.toHistory.event i) (p := x)
+    (A.crossing i hf hl)
+  rw [hx, H.toHistory.event_output i, ← H.toHistory.stageMetric_initial]
+  exact hb
+
 theorem isRmControlled_of_backwardPointTrace_of_derivative_bounds
     {Ctime : ℝ≥0} {qcan M r : ℝ} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
@@ -186,21 +216,7 @@ theorem isRmControlled_of_backwardPointTrace_of_derivative_bounds
           mul_le_mul_of_nonneg_left hN (by positivity)
       _ = r ^ 4 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) ^ 2 := by ring
       _ ≤ 1 := hrM
-  refine ⟨hall, ?_⟩
-  intro i hf hl x
-  have hIoc := (H.toHistory.crossed_event_iff_mem_Ioc u t i).mp ⟨hf, hl⟩
-  let v : Icc (0 : ℝ) H.toHistory.horizon :=
-    ⟨H.time i.succ, H.toHistory.time_nonneg _, H.toHistory.time_le_horizon_at _⟩
-  have hav : H.toHistory.activeStage v = i.succ := H.toHistory.activeStage_at_time i.succ
-  have huv : u ≤ v := hIoc.1.le
-  have hvt : v ≤ t := hIoc.2
-  have hb := hall v huv hvt
-  rw [trace_normSq_eq_of_stage_eq A hav (H.toHistory.activeStage_mono huv)
-    (H.toHistory.activeStage_mono hvt) (hf.trans (Fin.castSucc_lt_succ (i := i)).le) hl] at hb
-  have hx := MetricCutCapEvent.RegularCrossing.rmNormSq_eq (H.toHistory.event i) (p := x)
-    (A.crossing i hf hl)
-  rw [hx, H.toHistory.event_output i, ← H.toHistory.stageMetric_initial]
-  exact hb
+  exact H.isRmControlled_of_pointwise_normSq_le hut A hall
 
 theorem capWindowPoint_of_isEmpty_backwardPointTrace {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)

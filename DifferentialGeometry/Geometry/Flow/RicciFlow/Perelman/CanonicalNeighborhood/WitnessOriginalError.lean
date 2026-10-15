@@ -68,10 +68,12 @@ theorem WindowedModelWitness.strict_original_error_of_time_towers
       (v : Fin 2 → TangentSpace I3 y) :
       W.comparison.pullback s y v - (W.model.S.base.metric s).inner y (v 0) (v 1) =
         A' 0 s y v - B 0 s y v := by
-    rw [W.comparison.pullback_eq s y hy v]
-    simp only [A', rescaledTensorTimeTower, pow_zero, mul_one, ContMDiffSection.coe_smul,
-      Pi.smul_apply, Tensor0SSpace.smul_apply, smul_eq_mul, hA₀ _ y (hball hy) v,
-      hB₀, metricTensorField_apply, rescaledMetric, scaleMetric_inner]
+    refine congrArg₂ (fun p q : ℝ => p - q) ?_ ?_
+    · rw [W.comparison.pullback_eq s y hy v]
+      simp only [A', rescaledTensorTimeTower, pow_zero, mul_one, ContMDiffSection.coe_smul,
+        Pi.smul_apply, Tensor0SSpace.smul_apply, smul_eq_mul, hA₀ _ y (hball hy) v,
+        rescaledMetric, scaleMetric_inner]
+    · rw [hB₀, metricTensorField_apply]
   have hjet := W.comparison.jet_eq_of_genuine_towers hJ A' B
     (fun q s hs y _hy => hA' q s hs y) (fun q s hs y _hy => hB' q s hs y) hzero
   have hcomplete : RiemannianMetricComplete (I := I3) (W.model.S.base.metric 0) := by

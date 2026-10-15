@@ -491,8 +491,7 @@ theorem exists_intrMean
     let V : Fin d → ∀ t, TangentSpace I (γ t) := fun i =>
       intrinsicJacobi (I := I) g hEnorm p u (v i)
     let ell : Real := Real.sqrt (g.inner p u u)
-    have hell : 0 < ell := by
-      simpa only [ell] using Real.sqrt_pos.2 hu
+    have hell : 0 < ell := Real.sqrt_pos.2 hu
     have hγInf : ContMDiff 𝓘(Real, Real) I (8 : Nat) γ :=
       intrinsicGeodesic_smooth (I := I) g hEnorm p u
     have hγ : ∀ t ∈ Set.Ioo (0 : Real) b,
@@ -516,44 +515,35 @@ theorem exists_intrMean
     have hVdiff : ∀ t ∈ Set.Ioo (0 : Real) b, ∀ i,
         DifferentiableAt Real (chartRepAt (I := I) γ (V i) t) t := by
       intro t ht i
-      simpa only [γ, V] using
-        (intrinsicJacobi_diff (I := I) g hEnorm p u (v i) t).1
+      exact (intrinsicJacobi_diff (I := I) g hEnorm p u (v i) t).1
     have hDVdiff : ∀ t ∈ Set.Ioo (0 : Real) b, ∀ i,
         DifferentiableAt Real
           (chartRepAt (I := I) γ
             (fun s => covDerivAlong (I := I) g γ (V i) s) t) t := by
       intro t ht i
-      simpa only [γ, V] using
-        (intrinsicJacobi_diff (I := I) g hEnorm p u (v i) t).2
+      exact (intrinsicJacobi_diff (I := I) g hEnorm p u (v i) t).2
     have hVperp : ∀ t ∈ Set.Ioo (0 : Real) b, ∀ i,
         g.inner (γ t) (curveVelocity (I := I) γ t) (V i t) = 0 := by
       intro t ht i
-      simpa only [γ, V] using
-        intrinsicJacobi_perp_ne (I := I) g hEnorm p u (v i) ht.1.ne' (hperp i)
+      exact intrinsicJacobi_perp_ne (I := I) g hEnorm p u (v i) ht.1.ne' (hperp i)
     have hDVperp : ∀ t ∈ Set.Ioo (0 : Real) b, ∀ i,
         g.inner (γ t) (curveVelocity (I := I) γ t)
           (covDerivAlong (I := I) g γ (V i) t) = 0 := by
       intro t ht i
-      simpa only [γ, V] using
-        intrinsicJacobi_dperp (I := I) g hEnorm p u (v i) ht.1.ne'
-          (hperp i) (hVdiff t ht i)
+      exact intrinsicJacobi_dperp (I := I) g hEnorm p u (v i) ht.1.ne'
+        (hperp i) (hVdiff t ht i)
     have hLI : ∀ t ∈ Set.Ioo (0 : Real) b,
         LinearIndependent Real fun i => V i t := by
       intro t ht
-      simpa only [γ, V] using
-        intrinsicJacobi_li (I := I) g hEnorm p u v hv ht.1.ne' (hno t ht)
+      exact intrinsicJacobi_li (I := I) g hEnorm p u v hv ht.1.ne' (hno t ht)
     have hW : ∀ t ∈ Set.Ioo (0 : Real) b, ∀ i j,
         jacobiWronskian (I := I) g γ (V i) (V j) t = 0 := by
       intro t ht i j
-      simpa only [γ, V] using
-        intrinsicWronsk_zero (I := I) g hEnorm p u (v i) (v j) b t
-          ⟨ht.1.le, ht.2.le⟩
+      exact intrinsicWronsk_zero (I := I) g hEnorm p u (v i) (v j) b t
+        ⟨ht.1.le, ht.2.le⟩
     have hJ : ∀ t ∈ Set.Ioo (0 : Real) b, ∀ i,
         IsJacobiAt (I := I) g γ (V i) t := by
       intro t ht i
-      change IsJacobiAt (I := I) g
-        (intrinsicGeodesic (I := I) g hEnorm p u)
-        (intrinsicJacobi (I := I) g hEnorm p u (v i)) t
       exact intrinsic_jacobi (I := I) g hEnorm p (u : E) (v i : E) t
     have hRatio : ∃ C : Real, 0 < C ∧
         ∀ᶠ t in 𝓝[>] (0 : Real),
@@ -567,7 +557,7 @@ theorem exists_intrMean
             γ t = radialCurve (I := I) g p (u : E) t := by
         filter_upwards [intrinsic_geodesic_and_jacobi_eventually_eq_radial (I := I) g hEnorm p (u : E) (0 : E)]
           with t ht
-        simpa only [γ] using ht.1
+        exact ht.1
       have hfield_i : ∀ i,
           ∀ᶠ t in 𝓝[>] (0 : Real),
             (V i t : E) =
@@ -575,7 +565,7 @@ theorem exists_intrMean
         intro i
         filter_upwards [
           intrinsic_geodesic_and_jacobi_eventually_eq_radial (I := I) g hEnorm p (u : E) (v i : E)] with t ht
-        simpa only [V] using ht.2
+        exact ht.2
       have hfields :
           ∀ᶠ t in 𝓝[>] (0 : Real), ∀ i,
             (V i t : E) =

@@ -201,12 +201,9 @@ theorem edgeRowModelSurface {N W S : Type} [MetricSpace N] [ChartedSpace E3 N]
               εm / 25 * Real.sqrt (G.inner x X X)) ∧
       ∀ x : N, |Δ * FS (Θ.symm x).2 - dist (e x).snd w₀| < μ * Δ := by
   have hΔi : 0 < Δ⁻¹ := inv_pos.mpr hΔ
-  have hk' : (3 : ℕ∞) ≤ (k : ℕ∞) := by exact_mod_cast hk
+  have hk' : (3 : ℕ∞) ≤ (k : ℕ∞) := ENat.coe_le_coe.mpr hk
   have hk2 : (2 : ℕ∞) ≤ (k : ℕ∞) := le_trans (by norm_num) hk'
-  have hm0 : m ≠ 0 := by
-    intro h0
-    rw [h0] at hm
-    exact absurd hm (by norm_num)
+  have hm0 : m ≠ 0 := ne_of_gt (lt_of_lt_of_le (by norm_num) hm)
   obtain ⟨κΔ, hκΔ, hsecΔ, htrans, -, hpkg⟩ := exists_rescaled_carrier_metric κ hκnorm hκsec hΔ
   obtain ⟨hRiemR, hcR, hnR⟩ := hpkg
   have hψw : ψ (ψ.symm w₀) = w₀ := ψ.apply_symm_apply w₀
@@ -246,12 +243,9 @@ theorem edgeRowModelSurface {N W S : Type} [MetricSpace N] [ChartedSpace E3 N]
     haveI := hRiemR
     haveI := hcR
     edgeRowModelSurface_of_rescaled o hk' κΔ hnR hsecΔ κ hΔ hκΔ hm0 Θ hεm hεm1 s₀ q hδ hδε hq0
-      (fun y hy => hqnn y hy) (fun y hy y' hy' => hqdist y hy y' hy')
-      (fun t ht => by
-        obtain ⟨y, hy, hyt⟩ := hqdense t ht
-        exact ⟨y, hy, hyt⟩) hμ hμ1
+      hqnn hqdist hqdense hμ hμ1
   have hB7 := edgeModel_gradient_clause_of_rescaled_carrier G hk2 hGnorm κ κΔ hk2 hκnorm e ψ hm Θ he
-    hpull hΔ hκΔ htrans s₀ (by positivity : (0 : ℝ) ≤ εm / 25) hOFo hOF hFs hgrad
+    hpull hΔ hκΔ htrans s₀ (div_nonneg hεm.le (by norm_num)) hOFo hOF hFs hgrad
   rw [hψw] at hB7
   refine ⟨s₀, FS, h, Wh, b, hψw, hhdef, ⟨hWo, hW9, hWs, h4, hb, hbr, hQ, hGN, hdir⟩, hB7, fun x => ?_⟩
   set p : ℝ × S := Θ.symm x with hp
@@ -263,7 +257,8 @@ theorem edgeRowModelSurface {N W S : Type} [MetricSpace N] [ChartedSpace E3 N]
   rw [hdR0] at hFp
   rw [hsnd]
   have hrw : Δ * FS p.2 - dist (ψ p.2) w₀ = Δ * (FS p.2 - dist (ψ p.2) w₀ / Δ) := by
-    field_simp
+    rw [mul_sub, ← mul_div_assoc, mul_comm Δ (dist (ψ p.2) w₀),
+      mul_div_cancel_right₀ _ hΔ.ne']
   rw [hrw, abs_mul, abs_of_pos hΔ, mul_comm μ Δ]
   exact mul_lt_mul_of_pos_left hFp hΔ
 

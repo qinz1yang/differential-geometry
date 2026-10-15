@@ -223,26 +223,23 @@ theorem exists_eventually_poleEndpoint_redLength_upper_support_on_time_interval_
     have hh := hconnection (1 - s ^ 2) (hclock s hs) y hy u w
     rw [hshift s] at hh
     exact hh
-  have hfinal := hsupport tau htau ((U).term (phi (co.φ k))) (hF (phi (co.φ k)))
+  have hindex (s : ℝ)
+      (hs : s ∈ Icc (max (Real.sqrt ((1 + δ) / 2)) (Real.sqrt tau / 2))
+        (Real.sqrt tau)) (x : F.M) (hx : x ∈ Φ.map (co.φ k) '' K) :=
+    source_index_bounds_of_metric_eq
+      (((Y).term (phi (co.φ k))).S) (((U).term (phi (co.φ k))).S)
+      (1 - s ^ 2) (0 - s ^ 2) (hshift s) x
+      (hcoeff k hk₂ (1 - s ^ 2) (hclock s hs) x hx)
+  exact hsupport tau htau ((U).term (phi (co.φ k))) (hF (phi (co.φ k)))
     h p (Φ.map (co.φ k) '' J) (Φ.map (co.φ k) '' K)
     hcaptureMap hcostMap
     hreference
     hupper
     hconnectionMap
-    (fun s hs x hx ↦ (source_index_bounds_of_metric_eq
-      (((Y).term (phi (co.φ k))).S) (((U).term (phi (co.φ k))).S)
-      (1 - s ^ 2) (0 - s ^ 2) (hshift s) x
-      (hcoeff k hk₂ (1 - s ^ 2) (hclock s hs) x hx)).1)
-    (fun s hs x hx ↦ (source_index_bounds_of_metric_eq
-      (((Y).term (phi (co.φ k))).S) (((U).term (phi (co.φ k))).S)
-      (1 - s ^ 2) (0 - s ^ 2) (hshift s) x
-      (hcoeff k hk₂ (1 - s ^ 2) (hclock s hs) x hx)).2.1)
-    (fun s hs x hx ↦ (source_index_bounds_of_metric_eq
-      (((Y).term (phi (co.φ k))).S) (((U).term (phi (co.φ k))).S)
-      (1 - s ^ 2) (0 - s ^ 2) (hshift s) x
-      (hcoeff k hk₂ (1 - s ^ 2) (hclock s hs) x hx)).2.2)
+    (fun s hs x hx ↦ (hindex s hs x hx).1)
+    (fun s hs x hx ↦ (hindex s hs x hx).2.1)
+    (fun s hs x hx ↦ (hindex s hs x hx).2.2)
     (fun r ↦ Φ.map (co.φ k) (beta r)) hmapGeo ⟨beta 0, hbetaJ, rfl⟩ hmapSpeed
-  exact hfinal
 
 
 end FlowMetricConvergenceData

@@ -72,9 +72,9 @@ theorem edge_final_loc_BBP (j : S.EdgeIdx_BAUGD) {p : W.Carrier}
     change S.rho j.1 * ‖S.edgeKappa_BBP j ((actualSlotsV2_BAUGD S).stageProj 1 (C.toChain.E p))‖ <
       39 / 10 * Δ * S.edgeMarker_BAUGD j
         ((actualSlotsV2_BAUGD S).stageProj 1 (C.toChain.E p)) at h2
-    rw [hm] at h1 h2
-    rw [hk] at h2
-    exact ⟨h1, h2⟩
+    constructor
+    · simpa only [hm] using h1
+    · simpa only [hm, hk] using h2
   have hζ : 0 < S.markerCutoffW_BAUGD (Sum.inr (Sum.inr j)) p :=
     C.final_marker_pos_BBP (Sum.inr (Sum.inr j)) hy.1
   have herr := C.final_err_le_BBP (Sum.inr (Sum.inr j)) hζ
@@ -91,7 +91,8 @@ theorem edge_final_loc_BBP (j : S.EdgeIdx_BAUGD) {p : W.Carrier}
       BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] ℝ)‖ ≤ 1 :=
     norm_blockMarkerCLM_le _
   obtain ⟨hζ97, ha⟩ := loc_of_piece_BBP hR hΔ1 (S.norm_edgeKappa_le_BBP j) hv1 herr hzv hzk hy
-  have hη8 : |S.edgeEta_BIF j.1 q| < 8 * Δ := by linarith only [ha, hΔ]
+  have hη8 : |S.edgeEta_BIF j.1 q| < 8 * Δ :=
+    ha.trans_le (mul_le_mul_of_nonneg_right (by norm_num : (401 / 100 : ℝ) ≤ 8) hΔ.le)
   have hd : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 100 * Δ * S.rho j.1 := by
     let _ := inducedMetricSpace S.completion.metric
     let _ := S.completion.complete
@@ -99,7 +100,7 @@ theorem edge_final_loc_BBP (j : S.EdgeIdx_BAUGD) {p : W.Carrier}
       rw [← S.edgeCutoffW_val_BAUGP2]; exact hζ'
     obtain ⟨-, hball, -, -⟩ := S.family.edgeB.mem_of_cutoff_ne_zero_BAUGA hΔ hpos.ne'
     have hh := (inv_mul_lt_iff₀ hR).mp hball
-    linarith only [hh]
+    simpa only [mul_comm] using hh
   exact ⟨q, rfl, hd, ha, C.edge_height_loc_BBP j hd hη8 hζ97 hT⟩
 
 include C in

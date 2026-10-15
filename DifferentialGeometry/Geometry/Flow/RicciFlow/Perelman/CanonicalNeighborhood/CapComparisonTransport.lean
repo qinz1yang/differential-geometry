@@ -130,11 +130,13 @@ theorem exists_tolerance_depth_image_of_metricComparisonOn
   set X := A₀ + margin / 2
   have hsQ : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
   have hA₀ : 0 < A₀ := div_pos (by norm_num) hsQ
-  have hX : 0 < X := by positivity
+  have hX : 0 < X := by
+    change 0 < A₀ + margin / 2
+    exact add_pos hA₀ (div_pos hmargin (by norm_num))
   have hAX : A₀ < X := by
     change A₀ < A₀ + margin / 2
-    linarith
-  have hRpos : 0 < R := by linarith
+    exact lt_add_of_pos_right A₀ (div_pos hmargin (by norm_num))
+  have hRpos : 0 < R := (mul_nonneg (by norm_num : (0 : ℝ) ≤ 3) hrho).trans_lt hroom
   set Rlow := (10000 / X) ^ 2
   have hsqrtQ : Real.sqrt Q = 10000 / A₀ := by
     rw [div_div_cancel₀ (by norm_num : (10000 : ℝ) ≠ 0)]
@@ -154,11 +156,11 @@ theorem exists_tolerance_depth_image_of_metricComparisonOn
   have h₁ : ∀ᶠ e in 𝓝 (0 : ℝ), 0 < Real.sqrt (1 - e) * R - Real.sqrt (1 + e) * (3 * rho) := by
     apply (hc₁.tendsto 0).eventually (lt_mem_nhds _)
     simp only [sub_zero, add_zero, Real.sqrt_one, one_mul]
-    linarith
+    exact sub_pos.mpr hroom
   have h₂ : ∀ᶠ e in 𝓝 (0 : ℝ), 0 < Real.sqrt (1 - e) * (A₀ + margin) - X := by
     apply (hc₂.tendsto 0).eventually (lt_mem_nhds _)
     simp only [sub_zero, Real.sqrt_one, one_mul, X]
-    linarith
+    linarith only [hmargin]
   have h0 : ∀ᶠ e in 𝓝[>] (0 : ℝ), 0 < e := self_mem_nhdsWithin
   have h3 : ∀ᶠ e in 𝓝[>] (0 : ℝ), e < 1 := nhdsWithin_le_nhds (Iio_mem_nhds zero_lt_one)
   have h₁' : ∀ᶠ e in 𝓝[>] (0 : ℝ),
@@ -180,8 +182,9 @@ theorem exists_tolerance_depth_image_of_metricComparisonOn
   have hclose := hscalar N (C.mono (subset_refl _) le_rfl (min_le_left _ _)) U hsource
     (subset_refl _) hs horder (hball hxball)
   have hRlow : Rlow < metricScalarAt (g s) (F x) := by
-    have := (abs_lt.mp hclose).1
-    linarith
+    have hh := (abs_lt.mp hclose).1
+    rw [neg_sub] at hh
+    exact (sub_lt_sub_iff_right Q).mp hh
   have hRlow0 : 0 < Rlow := by positivity
   have hsqrt : 10000 / X < Real.sqrt (metricScalarAt (g s) (F x)) := by
     have hh := Real.sqrt_lt_sqrt hRlow0.le hRlow
@@ -189,13 +192,15 @@ theorem exists_tolerance_depth_image_of_metricComparisonOn
   have hleft : 10000 / Real.sqrt (metricScalarAt (g s) (F x)) < X := by
     have hh := div_lt_div_of_pos_left (by norm_num : (0 : ℝ) < 10000) (by positivity) hsqrt
     rwa [div_div_cancel₀ (by norm_num : (10000 : ℝ) ≠ 0)] at hh
-  have hsqrt_le : Real.sqrt (1 - e) ≤ Real.sqrt (1 - d) := Real.sqrt_le_sqrt (by linarith)
-  have hsqrt_le' : Real.sqrt (1 + d) ≤ Real.sqrt (1 + e) := Real.sqrt_le_sqrt (by linarith)
+  have hsqrt_le : Real.sqrt (1 - e) ≤ Real.sqrt (1 - d) :=
+    Real.sqrt_le_sqrt (sub_le_sub_left hde 1)
+  have hsqrt_le' : Real.sqrt (1 + d) ≤ Real.sqrt (1 + e) :=
+    Real.sqrt_le_sqrt (add_le_add (le_refl 1) hde)
   have hroom' : Real.sqrt (1 + d) * (3 * rho) < Real.sqrt (1 - d) * R := by
-    have h3r : 0 ≤ 3 * rho := by linarith
+    have h3r : 0 ≤ 3 * rho := mul_nonneg (by norm_num) hrho
     calc Real.sqrt (1 + d) * (3 * rho) ≤ Real.sqrt (1 + e) * (3 * rho) :=
           mul_le_mul_of_nonneg_right hsqrt_le' h3r
-      _ < Real.sqrt (1 - e) * R := by linarith
+      _ < Real.sqrt (1 - e) * R := sub_pos.mp he₁
       _ ≤ Real.sqrt (1 - d) * R := mul_le_mul_of_nonneg_right hsqrt_le hRpos.le
   have hequiv : ∀ w ∈ riemannianClosedBallOf (I := I3) (h s) x R, ∀ v : TangentSpace I3 w,
       (1 - d) * (h s).inner w v v ≤
@@ -205,7 +210,8 @@ theorem exists_tolerance_depth_image_of_metricComparisonOn
     intro w hw v
     have hmem := hball hw
     have hh := C.equivalence s hs w hmem v
-    rwa [C.pullback_eq s w hmem (fun _ => v)] at hh
+    have hp := C.pullback_eq s w hmem (fun _ => v)
+    exact ⟨hh.1.trans_eq hp, hp.symm.trans_le hh.2⟩
   have hxrho : x ∈ riemannianClosedBallOf (I := I3) (h s) x rho := by
     change riemannianEDistOf (I := I3) (h s) x x ≤ ENNReal.ofReal rho
     rw [riemannianEDistOf_self]
@@ -213,12 +219,12 @@ theorem exists_tolerance_depth_image_of_metricComparisonOn
   have htransfer := (crossModel_metricDistance_transfer (h s) (g s) F x hRpos hd0 hd1 hrho hcpt
     (hball.trans hsource) hequiv hroom' x hxrho z (hA hz)).1
   have hmid : X ≤ Real.sqrt (1 - d) * (A₀ + margin) := by
-    have hh : X ≤ Real.sqrt (1 - e) * (A₀ + margin) := by linarith
-    exact hh.trans (mul_le_mul_of_nonneg_right hsqrt_le (by linarith))
+    have hh : X ≤ Real.sqrt (1 - e) * (A₀ + margin) := (sub_pos.mp he₂).le
+    exact hh.trans (mul_le_mul_of_nonneg_right hsqrt_le (add_nonneg hA₀.le hmargin.le))
   have hdz := hdeep z hz
   have hfin : Real.sqrt (1 - d) * (A₀ + margin) ≤ Real.sqrt (1 - d) * metricDistance (h s) x z :=
     mul_le_mul_of_nonneg_left hdz (Real.sqrt_nonneg _)
-  linarith
+  exact hleft.le.trans (hmid.trans (hfin.trans htransfer))
 
 theorem LocalCap.exists_deep_transport_tolerance_of_metricComparisonOn
     {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := P) D} (hS : IsSolutionOn S)

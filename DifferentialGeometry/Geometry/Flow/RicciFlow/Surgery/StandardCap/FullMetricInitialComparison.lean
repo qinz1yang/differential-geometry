@@ -153,9 +153,10 @@ theorem exists_uniform_finiteFullPreparedMetric_initial_standard_cap_comparison
               (standardCapMetric.restrictOpen (standardCapWindow D)) < εtarget := by
   obtain ⟨σ, C, hσ, hC, hproduce⟩ :=
     exists_uniform_finiteFullPreparedMetric_window_flow_curvature_derivative_bound
-      N (64 * r) P B (by positivity) hP
+      N (64 * r) P B (mul_pos (by norm_num) hr) hP
   obtain ⟨τ, ε₀, hτ, hτσ, hτ1, hτlife, hε₀, hε₀half, hcompare⟩ :=
-    initial_standard_cap_comparison_parameters N r D σ C εtarget hr (by linarith) hσ hεtarget
+    initial_standard_cap_comparison_parameters N r D σ C εtarget hr
+      (by linarith only [hr, hD]) hσ hεtarget
   refine ⟨τ, ε₀, hτ, hτ1, hτlife, hε₀, hε₀half, ?_⟩
   intro E H M _ _ _ _ _ I _ _ _ _ _ ι _ precision hδ f hf hdisj hs U g R hRet
     c hc x₀ order d₀ hOriginal k' hrec d hmap hside A ε hA m w _ b heps hm
@@ -176,7 +177,7 @@ theorem exists_uniform_finiteFullPreparedMetric_initial_standard_cap_comparison
     hrec d hmap hside w
   let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
   let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
-  dsimp only
+  change ∀ [CompactSpace (finiteCapRetained transitionEnd_pos hδ f hf hdisj R)], _
   intro hcompact a ha hfixed hscalar
   obtain ⟨T, hσT, H, L, hL, hLstart, hmetric, hgram, hamb, hcurv⟩ :=
     hproduce (E := E) (H := H) (M := M) (ι := ι) (precision := precision)
@@ -191,8 +192,9 @@ theorem exists_uniform_finiteFullPreparedMetric_initial_standard_cap_comparison
       fun s hs => ⟨hs.1, hs.2.trans_lt hσT⟩
     have hregular : Ioo 0 σ ⊆ (RealTimeInterval.closedOpen 0 T H.time_pos).regular :=
       fun s hs => ⟨hs.1, hs.2.trans hσT⟩
-    exact hcompare (w b) (by omega) heps _ hcarrier hregular L hL hLstart hgram
-      (fun j hj s hs x hx => hcurv j hj s hs x (by nlinarith)) S t ht
+    exact hcompare (w b) ((Nat.le_add_right N 2).trans hm) heps _ hcarrier hregular L hL
+      hLstart hgram
+      (fun j hj s hs x hx => hcurv j hj s hs x (by nlinarith only [hr, hx])) S t ht
 
 
 end DifferentialGeometry.PDE.RicciFlow.StandardCap

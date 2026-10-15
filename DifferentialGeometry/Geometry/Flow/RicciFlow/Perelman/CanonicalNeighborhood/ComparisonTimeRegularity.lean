@@ -44,15 +44,20 @@ theorem MetricComparisonOn.jet_contDiffOn_of_solutions
   · let : Nontrivial E := hE
     let : NeZero (Module.finrank ℝ E) := ⟨ne_of_gt (Module.finrank_pos (R := ℝ) (M := E))⟩
     let w : Fin 2 → TangentSpace I3 (F y) := fun j => mfderiv I I3 F y (v j)
-    have htarget := (tensor0SEvalCLM (I := I3) (x := F y) w).contDiff.comp_contDiffOn
-      (metricTensor_contDiffOn_time T hT ha₂ hcb hTdomain hTregular (F y))
-    have hsource := (tensor0SEvalCLM (I := I) (x := y) v).contDiff.comp_contDiffOn
-      (metricTensor_contDiffOn_time S hS ha₁ hcb hSdomain hSregular y)
+    have htarget : ContDiffOn ℝ ∞
+        (fun s => metricTensorField (I := I3) (T.base.metric s) (F y) w) (Icc c b) :=
+      (tensor0SEvalCLM (I := I3) (x := F y) w).contDiff.comp_contDiffOn
+        (metricTensor_contDiffOn_time T hT ha₂ hcb hTdomain hTregular (F y))
+    have hsource : ContDiffOn ℝ ∞
+        (fun s => metricTensorField (I := I) (S.base.metric s) y v) (Icc c b) :=
+      (tensor0SEvalCLM (I := I) (x := y) v).contDiff.comp_contDiffOn
+        (metricTensor_contDiffOn_time S hS ha₁ hcb hSdomain hSregular y)
     have hzero : ContDiffOn ℝ ∞ (fun s => C.jet 0 s y v) (Icc c b) := by
       apply (htarget.sub hsource).congr
       intro s _hs
-      rw [C.jet_zero s y v, C.pullback_eq s y hy v]
-      rfl
+      exact (C.jet_zero s y v).trans
+        (congrArg (fun z : ℝ => z - (S.base.metric s).inner y (v 0) (v 1))
+          (C.pullback_eq s y hy v))
     intro s hs
     exact DifferentialGeometry.Analysis.contDiffWithinAt_derivWithin_tower
       (f := fun b r => C.jet b r y v) (uniqueDiffOn_Icc hcb) hs

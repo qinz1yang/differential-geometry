@@ -327,28 +327,23 @@ lemma exists_uniform_bound (hT : 0 < T) :
   rw [hsum_ftc]
   have hterm0 : ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (a + 1) * (u.coeffFun i t₀) ^ 2 ≤
     R := by
-    rw [hR_def]
-    have heq : ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (a + 1) * (u.coeffFun i t₀) ^ 2 =
-        ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (a + 1) * ((u.highRegularity t₀).coeff i) ^ 2 :=
-      Finset.sum_congr rfl (fun i _ => by rw [ht₀coeff i])
-    rw [heq]
-    refine le_trans (Summable.sum_le_tsum S
-      (fun i _ => mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i (a + 1)) (sq_nonneg _))
-      ((tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
-        (show a + 1 ≤ a + 2 by linarith) (u.highRegularity t₀)).weighted_summable.congr
-        (fun i => by rw [tensorHsInclusion_coeff_apply]))) ?_
-    have hnormSq : (∑' i, tensorSobolevWeight (I := I) (M := M) i (a + 1) *
-          ((u.highRegularity t₀).coeff i) ^ 2) =
-        ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
-          (show a + 1 ≤ a + 2 by linarith) (u.highRegularity t₀)‖ ^ 2 := by
-      rw [TensorHs.norm_sq_eq_tsum]
-      exact (tsum_congr (fun i => by rw [tensorHsInclusion_coeff_apply])).symm
-    rw [hnormSq]
-    have hle := tensorHsInclusion_norm_le (I := I) (M := M)
-      (show a + 1 ≤ a + 2 by linarith) (u.highRegularity t₀)
-    nlinarith [hle, norm_nonneg (u.highRegularity t₀),
-      norm_nonneg (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
-        (show a + 1 ≤ a + 2 by linarith) (u.highRegularity t₀))]
+    have hlevel : a + 1 ≤ a + 2 := by linarith only
+    have hweight (i : TensorEigenIdx (I := I) (M := M) g r s) :
+        tensorSobolevWeight (I := I) (M := M) i (a + 1) ≤
+          tensorSobolevWeight (I := I) (M := M) i (a + 2) :=
+      Real.rpow_le_rpow_of_exponent_le (one_le_one_add_lambda (I := I) (M := M) i) hlevel
+    calc
+      _ = ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (a + 1) *
+          ((u.highRegularity t₀).coeff i) ^ 2 :=
+        Finset.sum_congr rfl (fun i _ => by rw [ht₀coeff i])
+      _ ≤ ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (a + 2) *
+          ((u.highRegularity t₀).coeff i) ^ 2 :=
+        Finset.sum_le_sum (fun i _ => mul_le_mul_of_nonneg_right (hweight i) (sq_nonneg _))
+      _ ≤ R := by
+        rw [hR_def, TensorHs.norm_sq_eq_tsum]
+        exact Summable.sum_le_tsum S
+          (fun i _ => mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i (a + 2))
+            (sq_nonneg _)) (u.highRegularity t₀).weighted_summable
   have hterm1 : ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (a + 1) *
         ∫ s in t₀..t, 2 * (u.coeffFun i s) * (u.lowRegularity.deriv s).coeff i ≤ C := by
     have hintegrable : ∀ i, IntervalIntegrable
@@ -371,7 +366,9 @@ lemma exists_uniform_bound (hT : 0 < T) :
     have hsub : Set.uIoc t₀ t ⊆ Set.Icc (0 : ℝ) T :=
       (Set.uIoc_subset_uIcc).trans (uIcc_subset_Icc ht₀mem ht)
     set dom : ℝ → ℝ := fun τ => 2 * (‖u.highRegularity τ‖ * ‖u.lowRegularity.deriv τ‖) with hdom_def
-    have hdom_nonneg : ∀ τ, 0 ≤ dom τ := fun τ => by rw [hdom_def]; positivity
+    have hdom_nonneg : ∀ τ, 0 ≤ dom τ := fun τ =>
+      mul_nonneg (by norm_num : (0 : ℝ) ≤ 2)
+        (mul_nonneg (norm_nonneg (u.highRegularity τ)) (norm_nonneg (u.lowRegularity.deriv τ)))
     have hGbound : ∀ᵐ τ ∂(volume.restrict (Set.uIoc t₀ t)), ‖G τ‖ ≤ dom τ := by
       have hfull := u.ae_abs_finset_crossPairing_le
       have hae := ae_restrict_of_ae_restrict_of_subset hsub hfull
@@ -380,11 +377,9 @@ lemma exists_uniform_bound (hT : 0 < T) :
       have hGeq : G τ = 2 * ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (a + 1) *
           (u.coeffFun i τ * (u.lowRegularity.deriv τ).coeff i) := by
         rw [hG_def, Finset.mul_sum]
-        refine Finset.sum_congr rfl (fun i _ => by ring)
+        refine Finset.sum_congr rfl (fun i _ => by rw [mul_assoc]; exact mul_left_comm _ _ _)
       rw [Real.norm_eq_abs, hGeq, hdom_def, abs_mul, show |(2 : ℝ)| = 2 from by norm_num]
-      nlinarith [hbnd, abs_nonneg (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (a + 1) *
-        (u.coeffFun i τ * (u.lowRegularity.deriv τ).coeff i)),
-        mul_nonneg (norm_nonneg (u.highRegularity τ)) (norm_nonneg (u.lowRegularity.deriv τ))]
+      exact mul_le_mul_of_nonneg_left hbnd (by norm_num)
     have hdom_int : IntervalIntegrable dom volume t₀ t := by
       rw [intervalIntegrable_iff, hdom_def]
       exact (u.integrableOn_normMul.mono_set (Set.uIoc_subset_uIcc.trans
@@ -404,7 +399,7 @@ lemma exists_uniform_bound (hT : 0 < T) :
           setIntegral_mono_set hdom_set_int (ae_of_all _ hdom_nonneg)
             (LE.le.eventuallyLE hsub)
       _ = C := by rw [hC_def, hdom_def, ← MeasureTheory.integral_const_mul]
-  linarith [hterm0, hterm1]
+  exact add_le_add hterm0 hterm1
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma summable_coeffFun_sq (hT : 0 < T) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T) :

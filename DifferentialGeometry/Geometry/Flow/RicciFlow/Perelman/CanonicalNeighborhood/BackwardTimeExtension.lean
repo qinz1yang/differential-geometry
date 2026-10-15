@@ -501,7 +501,7 @@ theorem exists_complete_nonnegative_backward_metric_limit_before_time_of_scalar_
       (B.solution.base.metric s) L.space.basepoint x).toReal
     refine mem_iUnion.mpr ⟨n, ?_⟩
     exact (ENNReal.lt_ofReal_iff_toReal_lt
-      (riemannianEDistOf_ne_top (B.solution.base.metric s) _ _)).mpr (by linarith)
+      (riemannianEDistOf_ne_top (B.solution.base.metric s) _ _)).mpr (by linarith only [hn])
   have hexhausts : ExhaustsByOpen (fun n => (U n : Set L.space.M)) := by
     refine ⟨fun n => (U n).isOpen, fun n => hmono (Nat.le_succ n), ?_⟩
     intro K hK
@@ -529,23 +529,23 @@ theorem exists_complete_nonnegative_backward_metric_limit_before_time_of_scalar_
       (subsequenceMaps L.maps B.subseq B.strictMono) B.solution.base.metric (0 + s)
     convergence := { metrics := conv } }
   have hslab : Icc (-delta / 2) 0 ⊆
-      (RealTimeInterval.closed (-delta) 0 (by linarith)).carrier := by
+      (RealTimeInterval.closed (-delta) 0 (by linarith only [hd])).carrier := by
     intro t ht
-    exact ⟨by linarith [ht.1], ht.2⟩
+    exact ⟨by linarith only [hd, ht.1], ht.2⟩
   have hreg : Ico (-delta / 2) 0 ⊆
-      (RealTimeInterval.closed (-delta) 0 (by linarith)).regular := by
+      (RealTimeInterval.closed (-delta) 0 (by linarith only [hd])).regular := by
     intro t ht
-    exact ⟨by linarith [ht.1], ht.2⟩
+    exact ⟨by linarith only [hd, ht.1], ht.2⟩
   obtain ⟨rho, hrho, g, hg0, hgsol, hconv, hoverlap⟩ :=
     exists_common_solution_subsequence_on_terminal_maps_of_terminal_convergence
       (X.toFlowSequence.timeShift s) P U hbase
-      (fun _ => RealTimeInterval.closed (-delta) 0 (by linarith))
+      (fun _ => RealTimeInterval.closed (-delta) 0 (by linarith only [hd]))
       S hS (fun n => (B.solution.base.metric s).restrictOpen (U n))
-      (fun _ => -delta / 2) (fun _ => 0) (fun _ => by linarith)
+      (fun _ => -delta / 2) (fun _ => 0) (fun _ => by linarith only [hd])
       (fun _ => hslab) (fun _ => hreg) hterminal (by
         intro n K _hK q
         exact ⟨C n q, hC n q, Eventually.of_forall fun i t ht x _ =>
-          hjet n i q t ⟨by linarith [ht.1], ht.2⟩ x⟩)
+          hjet n i q t ⟨by linarith only [hd, ht.1], ht.2⟩ x⟩)
       N hsource (fun n i t x v w _ht _hx => hmetric n i t x v w)
   obtain ⟨G, hGsol, hG⟩ := exists_solution_of_compatible_open_cover U hUcover g hgsol
     (fun n m t ht => hoverlap n m (U n ⊓ U m) inf_le_left inf_le_right t ht ht)
@@ -553,7 +553,7 @@ theorem exists_complete_nonnegative_backward_metric_limit_before_time_of_scalar_
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
     obtain ⟨n, hxn⟩ := hUcover x
-    have heq := (hG n 0 ⟨by linarith, le_rfl⟩).trans (hg0 n)
+    have heq := (hG n 0 ⟨by linarith only [hd], le_rfl⟩).trans (hg0 n)
     exact congrArg (fun k : SmoothRiemannianMetric I3 (U n) => k.inner ⟨x, hxn⟩ v w) heq
   have hs0 : s ≤ 0 := by
     obtain ⟨i, hi⟩ := (eventually_mem_backwardWindow B hs).exists
@@ -582,11 +582,13 @@ theorem exists_complete_nonnegative_backward_metric_limit_before_time_of_scalar_
       exact (L.strictMono.tendsto_atTop.comp
         (B.strictMono.tendsto_atTop.comp hrho.tendsto_atTop)).congr' heq.symm
     have hn := X.secLower_zero_of_slice_convergence hPhi
-      (show t + s ≤ 0 by linarith [ht.2]) hf Ct hcanonicalt
+      (show t + s ≤ 0 by linarith only [hs0, ht.2]) hf Ct hcanonicalt
     have hn' := hn (⟨x, hxn⟩ : U n) (mem_univ _) v w
     have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := I3) v w w v := by
       funext i
-      fin_cases i <;> simp [vec4]
+      exact Fin.cases rfl (fun i =>
+        Fin.cases rfl (fun i =>
+          Fin.cases rfl (fun i => Fin.cases rfl (fun i => Fin.elim0 i) i) i) i) i
     have hcurv : 0 ≤ metricRm04StandardAt ((G t).restrictOpen (U n))
         (⟨x, hxn⟩ : U n) v w w v := by
       simp only [zero_mul] at hn'
@@ -604,7 +606,7 @@ theorem exists_complete_nonnegative_backward_metric_limit_before_time_of_scalar_
     intro t ht
     apply complete_at_earlier_time_of_ricci_nonnegative
       ({ base.metric := G } : SolutionOn (I := I3) (M := L.space.M)
-        (RealTimeInterval.closed (-delta / 2) 0 (by linarith))) hGsol
+        (RealTimeInterval.closed (-delta / 2) 0 (by linarith only [hd]))) hGsol
       (a := -delta / 2) (b := 0) (fun _ h => h) (fun _ h => h)
     · intro r hr y v
       change 0 ≤ metricRicciAt (G r) y (vec2 v v)
@@ -616,7 +618,9 @@ theorem exists_complete_nonnegative_backward_metric_limit_before_time_of_scalar_
       have hh := hsec r ⟨hr.1.le, hr.2.le⟩ y (mem_univ _) a b
       have hvec : (fun i => ![a, b, b, a] i) = vec4 (I := I3) a b b a := by
         funext i
-        fin_cases i <;> simp [vec4]
+        exact Fin.cases rfl (fun i =>
+          Fin.cases rfl (fun i =>
+            Fin.cases rfl (fun i => Fin.cases rfl (fun i => Fin.elim0 i) i) i) i) i
       simpa only [zero_mul, metricRm04StandardAt_apply, hvec] using hh
     · change RiemannianMetricComplete (G 0)
       rw [hG0]
@@ -643,16 +647,10 @@ theorem exists_complete_nonnegative_backward_metric_limit_before_time_of_scalar_
     have hnew := metricCInf_inner (fun i => (S n (rho i - N n)).base.metric t) (g n t)
       ((B.solution.base.metric s).restrictOpen (U n)) hconvT (⟨x, hxn⟩ : U n) v w
     have hold := (B.convergence.tendsto_metric_inner hts x v w).comp hrho.tendsto_atTop
-    have heq : (fun i => ((S n (rho i - N n)).base.metric t).inner (⟨x, hxn⟩ : U n) v w)
-        =ᶠ[atTop] (fun i =>
-          ((X.term (L.subseq (B.subseq (rho i)))).S.base.metric (t + s)).inner
-            (L.maps.partialDiffeomorph (B.subseq (rho i)) x)
-            (mfderiv I3 I3 (L.maps.partialDiffeomorph (B.subseq (rho i))) x v)
-            (mfderiv I3 I3 (L.maps.partialDiffeomorph (B.subseq (rho i))) x w)) := by
-      filter_upwards [eventually_ge_atTop (N n)] with i hi
+    have heq := (eventually_ge_atTop (N n)).mono (fun i hi => by
       have hh := hmetric n (rho i - N n) t (⟨x, hxn⟩ : U n) v w
       rw [Nat.sub_add_cancel (hi.trans (hrho.id_le i))] at hh
-      exact hh
+      exact hh)
     have hinner := tendsto_nhds_unique (hnew.congr' heq) hold
     have hrestrict := congrArg
       (fun k : SmoothRiemannianMetric I3 (U n) => k.inner (⟨x, hxn⟩ : U n) v w)

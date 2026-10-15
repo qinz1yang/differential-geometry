@@ -97,15 +97,22 @@ theorem bsa01_clauses_except_II :
           metricRm04StandardAt g ((B.collar i).toFun q) u w w u ≤
             -(1 / 8) * (g.inner _ u u * g.inner _ w w - g.inner _ u w ^ 2) :=
     fun i q hq hq98 u w => hpin W g K δ _ (B.collar i) hK hδ0 hδ₁' q hq hq98 u w
-  refine ⟨hpinB,
-    fun i q hq => (B.collar i).height_invFunOn_differential_bounds_of_le_hundredth hδc hq,
-    fun i p hp => ⟨fun r hr => (B.collar i).riemannianBallOf_subset_image_height_lt hδc hp hr,
-      fun r hr => B.ballVolume_le_thousand hδc i hp hr,
-      (B.collar i).curvatureRadius_mem_Ico hδc (hpinB i) hp⟩,
-    fun p hp => B.exists_collar_height_lt_eleven hδc hp,
-    (hG W g K δ hK hδ0 hδG' B).2,
-    fun i x y => B.torus_riemannianEDistOf_le_two_mul hδc i x y,
-    fun i => B.torus_area_le_four_pi_mul_sq hδc i⟩
+  refine ⟨hpinB, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro i q hq
+    exact (B.collar i).height_invFunOn_differential_bounds_of_le_hundredth hδc hq
+  · intro i p hp
+    refine ⟨?_, ?_, (B.collar i).curvatureRadius_mem_Ico hδc (hpinB i) hp⟩
+    · intro r hr
+      exact (B.collar i).riemannianBallOf_subset_image_height_lt hδc hp hr
+    · intro r hr
+      exact B.ballVolume_le_thousand hδc i hp hr
+  · intro p hp
+    exact B.exists_collar_height_lt_eleven hδc hp
+  · exact (hG W g K δ hK hδ0 hδG' B).2
+  · intro i x y
+    exact B.torus_riemannianEDistOf_le_two_mul hδc i x y
+  · intro i
+    exact B.torus_area_le_four_pi_mul_sq hδc i
 
 /-! ### BSA04 -/
 

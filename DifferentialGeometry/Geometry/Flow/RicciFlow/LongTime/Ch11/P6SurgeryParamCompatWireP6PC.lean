@@ -1031,9 +1031,11 @@ theorem hgapJ8_of_paramCompat_P6PC {P : OrientedThreeStage.{u}} {g : P.Metric}
                     (1 / Real.sqrt (C * ((Kh n).event j').incoming.flow.scalar v w)) →
                 ((Kh n).event j').incoming.flow.scalar s z ≤
                   C * ((Kh n).event j').incoming.flow.scalar v w) :=
-  hgapJ8_of_capBirthBudget_P6J7 Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hanti hδq records hP5L hrcs S εcut Dcut
-    mcut W hshift hoffset hTower hC₀ ha₀ hHI hT₀ hJ11 hJ15
-    (hOpen8B_of_paramCompat_P6PC Cb Rn ζ δ₀ m₀ S hOpen8C)
+  @hgapJ8_of_capBirthBudget_P6J7.{u} P g F q ε C1 C2 Ctime Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hanti hδq
+    records hP5L hrcs pBase Cc S εcut Dcut mcut W hshift hoffset hTower Ctime₀ hC₀ a₀ ha₀ hHI T₀ Qt
+    hT₀ hJ11 hJ15
+    (@hOpen8B_of_paramCompat_P6PC.{u} P g F q ε C1 C2 Ctime Cb Rn ζ δ₀ m₀ pBase Cc S Ctime₀ a₀
+      T₀ Qt hOpen8C)
 
 end ObservedHistory
 

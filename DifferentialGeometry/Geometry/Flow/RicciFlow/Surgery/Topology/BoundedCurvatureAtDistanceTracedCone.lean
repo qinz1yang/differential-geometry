@@ -574,6 +574,7 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_cha
   let _ : PathConnectedSpace W := instPath
   let _ : PseudoMetricSpace W := instPseudo
   let _ : MetricSpace W := instMetric
+  let _ : IsManifold ThreeModel 1 Pl.M := inferInstance
   intro qW delta hdelta hK hcover hcone xW hx hQW θ₂ hθ₂ htrace c hc hlower hupper
   obtain ⟨B, hB⟩ := hupper
   have hd0 : Tendsto (fun n => dist (xW n : UniformSpace.Completion W) qW) atTop (𝓝 0) :=
@@ -638,10 +639,11 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_cha
       hθ₂ (fun m => htrace (m + N))
   let _ : PseudoMetricSpace V := (P₂.metric.restrictOpen V).toPseudoMetricSpace
   let _ : MetricSpace V := MetricSpace.ofT0PseudoMetricSpace V
+  let _ : IsManifold ThreeModel 1 V := inferInstance
   let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
   let S : SolutionOn (I := ThreeModel) (M := V)
-      (RealTimeInterval.closed (-tau) 0 (by linarith)) := { base.metric := g }
+      (RealTimeInterval.closed (-tau) 0 (by linarith only [htau])) := { base.metric := g }
   have hsec : ∀ t ∈ Icc (-tau) 0, SecLower (S.base.metric t) 0 univ := by
     intro t ht z _ v w
     have h := (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
@@ -711,7 +713,7 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_cha
     (Real.sqrt_pos.mpr (half_pos hc)) (hballP ▸ hcpt)
   · filter_upwards [hcmp] with n hn
     obtain ⟨_, h2, h3, _⟩ := hN' (j n)
-    set d := dist ((xW' (j n) : W) : UniformSpace.Completion W) qW
+    let d := dist ((xW' (j n) : W) : UniformSpace.Completion W) qW
     have hd0 : 0 ≤ d := dist_nonneg
     have hdiv : d / rho n = Real.sqrt (A₂ n) * d := by
       dsimp only [rho]

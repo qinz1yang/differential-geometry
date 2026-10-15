@@ -65,7 +65,7 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_of_standard_m
     simpa using (ENNReal.ofReal_lt_ofReal_iff (by norm_num : (0 : ℝ) < 1)).mpr hθ1
   obtain ⟨Λ, hΛ, heq⟩ := uniformStandardLifetime_metricComparison θ hθ hlt
   let L := Λ + 1
-  have hL : 0 < L := by dsimp only [L]; linarith
+  have hL : 0 < L := by dsimp only [L]; linarith only [hΛ]
   let ε := min εrad (min εscalar 1)
   have hε : 0 < ε := lt_min hεrad (lt_min hεscalar zero_lt_one)
   refine ⟨R, ε, hR, hε, ?_⟩
@@ -84,7 +84,7 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_of_standard_m
     intro x hx
     have hn : ‖x‖ ≤ a := by simpa only [Metric.mem_closedBall, dist_zero_right] using hx
     change ‖x‖ < D + 1
-    linarith
+    exact (hn.trans ha).trans_lt (hbD.trans (lt_add_one D))
   obtain ⟨f, hf, _, hΨf, hfront, hsec⟩ := hboundary S t ht r hr U (hball r hrb)
     g Ψ hΨ hinj q hq (by
       intro x hx j hj
@@ -116,7 +116,9 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_of_standard_m
     rw [he] at hc
     exact hc.image Ψ hΨ.contMDiff.continuous.continuousOn
   have hinterior : (interior A).Nonempty := by
-    let x : U := ⟨0, by change ‖(0 : E3)‖ < D + 1; simp only [norm_zero]; linarith⟩
+    let x : U := ⟨0, by
+      change ‖(0 : E3)‖ < D + 1
+      simpa only [norm_zero] using (hbpos.trans hbD).trans (lt_add_one D)⟩
     refine ⟨Ψ x, mem_interior.mpr ?_⟩
     refine ⟨Ψ '' {y : U | ‖y.val‖ < r}, image_mono (fun _ hy => le_of_lt (show ‖_‖ < r from hy)), ?_, ?_⟩
     · exact hΨ.isOpenMap _ (isOpen_lt (continuous_norm.comp continuous_subtype_val) continuous_const)
@@ -143,7 +145,7 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_of_standard_m
       ((hclose x hx 0 (by norm_num)).trans ((min_le_right _ _).trans (min_le_right _ _)))
       (metric_inner_self_nonneg _ _ _))
     have hs := (heq S t ht).2 x.val v |>.2
-    have hLsq : Λ + 1 ≤ L ^ 2 := by dsimp only [L]; nlinarith
+    have hLsq : Λ + 1 ≤ L ^ 2 := by dsimp only [L]; nlinarith only [hΛ]
     have hnn := metric_inner_self_nonneg StandardCap.metric x.val v
     have hh := mul_le_mul_of_nonneg_right hLsq hnn
     change (scaleMetric q hq g).inner (Ψ x) (mfderiv ThreeModel ThreeModel Ψ x v)
@@ -151,7 +153,7 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_of_standard_m
     have hpoint : P.inner x v v ≤ (Λ + 1) * StandardCap.metric.inner x.val v v := by
       change |P.inner x v v - (S.val.metric t).inner x.val v v| ≤
         1 * StandardCap.metric.inner x.val v v at hm'
-      linarith [(abs_le.mp hm').2]
+      linarith only [hs, (abs_le.mp hm').2]
     exact hpoint.trans hh
   have hdiam : ∀ x ∈ K, ∀ y ∈ K,
       riemannianEDistOf (scaleMetric q hq g) x y ≤ ENNReal.ofReal (2 * L * b) := by
@@ -162,8 +164,9 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_of_standard_m
     have hn : ‖x.val‖ + ‖y.val‖ ≤ 2 * b := by
       change ‖x.val‖ ≤ b at hx
       change ‖y.val‖ ≤ b at hy
-      linarith
-    exact hh.trans (ENNReal.ofReal_le_ofReal (by nlinarith [mul_le_mul_of_nonneg_left hn hL.le]))
+      simpa only [two_mul] using add_le_add hx hy
+    exact hh.trans (ENNReal.ofReal_le_ofReal (by
+      nlinarith only [mul_le_mul_of_nonneg_left hn hL.le]))
   apply hcut H i parameters record hold hdelta (Ψ ∘ f) hΨf A K hAK hcompact hconnected
     hinterior hfront' q hq hscalar' hdiam
   intro z u v

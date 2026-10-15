@@ -317,9 +317,6 @@ theorem notKBodyT_producer_noJ10_exp_A6K :
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False := by
   intro epsW ε hε h11 hεW hεX hεN hεcone C hC hB0
-  have hB' :=
-    @false_of_selection_eventSlab_lateHI_closed_rings_noJ10_exp_A6K.{u} epsW ε hε h11 hεW hεX
-      hεN C hC hB0
   refine fun {C1' C2' Ctime'} hC1 hC2 hCt => ?_
   intro Ctime phi hphi K Q T₀ tK p pF recordsK recordsF a₀ hHI hcanK hδF hacc hrad hord hscaleK
     hbirthA hpinchK0 hslabK hCtt Kh hKh σ y hpos R hRdef hRpos hRlt hnotKs κd hκd hvolK aP haP
@@ -329,13 +326,13 @@ theorem notKBodyT_producer_noJ10_exp_A6K :
   obtain ⟨j, yG, hjt, htj, hyG, hsc⟩ := RetainedCoreHistory.eventInterior_data_P6X σ y hpos
   have hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) :=
     fun n => (hRdef n).trans (hsc n)
-  have hC20 : 0 ≤ C2' := by linarith
+  have hC20 : 0 ≤ C2' := (zero_le_one.trans hC).trans hC2
   have hanchor0 := hanchor0_body_A6K (t := fun n => (σ n : ℝ)) hεcone hC20 hCtt hphi hjt htj
     recordsF hHI hcanK hacc hrad hord hscaleK hpinchK0 hslabK _ rfl σ (fun _ => rfl) y hyG R hRpos
     hRn hRlt hT₀ Tn aSeed haT hsT has hTnK pT seedTrace L hL hCg hgood hwin hκd hvolK r hdistσ
     hclock hsmall ha₀ hRa hRQ
   have hbcadC := ObservedHistory.hbcadC_of_guarded_A6K (hεle := hεcone) (hκ := hκ) (hphi := hphi)
-    (hCg := by linarith) (t := fun n => (σ n : ℝ)) (htj := htj) (recordsF := recordsF)
+    (hCg := one_le_two.trans hCg) (t := fun n => (σ n : ℝ)) (htj := htj) (recordsF := recordsF)
     (hHI := hHI) (hcanK := hcanK) (hδF := hδF) (hacc := hacc) (hrad := hrad) (hord := hord)
     (hscaleK := hscaleK) (hbirthA := hbirthA) (hpinchK0 := hpinchK0)
     (hslabK := fun n e => derivativeBoundBefore_const_mono_A6K hCtt (hslabK n e))
@@ -348,7 +345,8 @@ theorem notKBodyT_producer_noJ10_exp_A6K :
     (aP := a₀) (haP := fun n => (ha₀ n).le) (hpin := hpin_kernel_A6K K recordsF ha₀ hHI)
     (hRa := hRa_kernel_A6K aSeed R hRlt hRa) (T₀X := fun _ => 0)
     (hT₀X := hT₀X_zero_A6K aSeed) (hOldX := hOldX_kernel_A6K K _)
-  exact hB' hC1 hC2 hCt hphi (K := K) (t := fun n => (σ n : ℝ)) hjt htj (recordsK := recordsK)
+  exact false_of_selection_eventSlab_lateHI_closed_rings_noJ10_exp_A6K.{u} epsW ε hε h11 hεW hεX
+    hεN C hC hB0 hC1 hC2 hCt hphi (K := K) (t := fun n => (σ n : ℝ)) hjt htj (recordsK := recordsK)
     recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK
     (fun n => hnotKs n (j n) (yG n) (hyG n) (hjt n) (htj n)) _ rfl σ y R (fun _ => rfl) hyG hRn
     hRpos hRlt hκd hvolK haP hpinL hT₀ Tn aSeed haT hsT has hTnK pT seedTrace L hL Cg hgood hwin

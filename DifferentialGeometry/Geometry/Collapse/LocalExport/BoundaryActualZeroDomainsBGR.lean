@@ -84,45 +84,41 @@ theorem zeroFace_eq_slimFibre_direct_V2b_BGR {Bs : BoundaryGaf02BasesV2 C.toChai
   obtain ⟨Zd⟩ := C.exists_boundaryZeroDefining_BGR hεr
   rintro k ⟨p, hp, hpX⟩
   have hface := Zd.face_eq k
-  have hF0 : Zd.defFn k p = 0 := by
-    have h : p ∈ {q | Zd.defFn k q = 0} := hface ▸ hp
-    exact h
+  have hface_iff (q : W.Carrier) :
+      q ∈ C.toChain.actualZeroFace_BIFc k ↔ Zd.defFn k q = 0 :=
+    Set.ext_iff.mp hface q
+  have hsat : ∀ {q q' : W.Carrier}, q ∈ C.toChain.actualZeroFace_BIFc k →
+      C.toChain.stageMap 2 q' = C.toChain.stageMap 2 q →
+      q' ∈ C.toChain.actualZeroFace_BIFc k :=
+    fun hq hqq' =>
+      C.toChain.zeroFace_saturated_BGR (zeroTag_mem_stageTagsV2_BGR S 2 k) hq hqq'
+  have hF0 : Zd.defFn k p = 0 := (hface_iff p).mp hp
   have hSX : C.toChain.actualZeroFace_BIFc k ∩ Bs.source 2 = Bs.source 2 ∩
       C.toChain.stageMap 2 ⁻¹' (C.toChain.stageMap 2 '' (C.toChain.actualZeroFace_BIFc k ∩
-        Bs.source 2)) := by
-    ext q
-    constructor
-    · rintro ⟨hq, hqX⟩
-      exact ⟨hqX, q, ⟨hq, hqX⟩, rfl⟩
-    · rintro ⟨hqX, p', ⟨hp', hpX'⟩, hpq⟩
-      exact ⟨C.toChain.zeroFace_saturated_BGR (zeroTag_mem_stageTagsV2_BGR S 2 k) hp' hpq.symm,
-        hqX⟩
+        Bs.source 2)) :=
+    Set.Subset.antisymm
+      (fun q hq => ⟨hq.2, q, hq, rfl⟩)
+      (fun _ hq => by
+        obtain ⟨hqX, p', ⟨hp', _⟩, hpq⟩ := hq
+        exact ⟨hsat hp' hpq.symm, hqX⟩)
   have hfibsub : Bs.fibre 2 (C.toChain.stageMap 2 p) ⊆ C.toChain.actualZeroFace_BIFc k :=
-    fun q hq => C.toChain.zeroFace_saturated_BGR (zeroTag_mem_stageTagsV2_BGR S 2 k) hp hq.2
+    fun _ hq => hsat hp hq.2
   obtain ⟨O, hO, hOD⟩ := C.slim_isolation_V2b_BGR WF (Zd.defFn_smooth k) hpX (cc := 0)
-    (fun q hq hqp => by
-      have h : q ∈ C.toChain.actualZeroFace_BIFc k := hfibsub ⟨hq, hqp⟩
-      rw [hface] at h
-      exact h)
-    (fun q hq q' hq' hqq' hq0 => by
-      have hqf : q ∈ C.toChain.actualZeroFace_BIFc k ∩ Bs.source 2 :=
-        ⟨by rw [hface]; exact hq0, hq⟩
-      have h : q' ∈ C.toChain.actualZeroFace_BIFc k ∩ Bs.source 2 := by
-        rw [hSX]
-        exact ⟨hq', q, hqf, hqq'⟩
-      have h' : q' ∈ C.toChain.actualZeroFace_BIFc k := h.1
-      rw [hface] at h'
-      exact h')
+    (fun q hq hqp => (hface_iff q).mp (hfibsub ⟨hq, hqp⟩))
+    (fun q _ q' _ hqq' hq0 =>
+      (hface_iff q').mp (hsat ((hface_iff q).mpr hq0) hqq'.symm))
     (Zd.defFn_regular k p hF0)
-  rw [← hface] at hOD
-  refine ⟨C.toChain.stageMap 2 p, Bs.image_eq 2 ▸ mem_image_of_mem _ hpX, ?_⟩
+  have hbase : C.toChain.stageMap 2 p ∈ Bs.base 2 :=
+    Bs.image_eq 2 ▸ mem_image_of_mem _ hpX
+  refine ⟨C.toChain.stageMap 2 p, hbase, ?_⟩
   exact DifferentialGeometry.Topology.eq_fiber_of_isPreconnected_of_isolated
     (C.toChain.stageMap 2) (Bs.source 2) (C.toChain.actualZeroFace_BIFc k)
     (C.toChain.stageMap 2 '' (C.toChain.actualZeroFace_BIFc k ∩ Bs.source 2))
     (Bs.isOpen_source 2 (by decide)) (Bs.continuousOn_stageMap_BCF 2)
-    (C.actualZeroFace_isConnected_OCX hεr k).isPreconnected hSX ⟨O, hO, hOD⟩
+    (C.actualZeroFace_isConnected_OCX hεr k).isPreconnected hSX
+    ⟨O, hO, hface.symm ▸ hOD⟩
     (Bs.proper 2 {C.toChain.stageMap 2 p}
-      (singleton_subset_iff.mpr (Bs.image_eq 2 ▸ mem_image_of_mem _ hpX)) isCompact_singleton)
+      (singleton_subset_iff.mpr hbase) isCompact_singleton)
     ⟨p, hpX, rfl⟩
 
 /-- **`f₃(∂M₁ ∩ X₃)` is finite** (F4c + F5 + F5z; BCF01 G1a input (a)): inputs `hεr`, the v2b layer

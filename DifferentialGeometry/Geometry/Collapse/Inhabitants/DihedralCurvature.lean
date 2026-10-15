@@ -41,9 +41,9 @@ private theorem dihedralThinCylinderMetric_sectional_nonneg
   let Φ := (Diffeomorph.refl ((𝓡 2))
     (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞).prodCongr
     (LinearEquiv.smulOfNeZero ℝ ℝ c hc.ne').toContinuousLinearEquiv.toDiffeomorph
+  have hcancel : c * ε = 2 * L := div_mul_cancel₀ _ hε.ne'
   have hscale : ε ^ 2 * c ^ 2 = (2 * L) ^ 2 := by
-    dsimp [c]
-    field_simp
+    rw [← mul_pow, mul_comm ε c, hcancel]
   have hmetric : Diffeomorph.pullbackMetricCross
       (scaleMetric (ε ^ 2) (pow_pos hε 2) slimSphereMetric) Φ =
       dihedralThinCylinderMetric ε L hε hL := by
@@ -67,10 +67,12 @@ private theorem dihedralThinCylinderMetric_sectional_nonneg
       ε ^ 2 * (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner y.1 v.1 w.1 +
         (2 * L) ^ 2 * (DifferentialGeometry.euclideanMetric (E := ℝ)).inner y.2 v.2 w.2
     rw [mul_add, ← mul_assoc, hscale]
-  rw [← hmetric]
-  apply Geometry.Riemannian.sectionalBoundedBelowAt_pullbackMetricCross
-  apply (sectionalBoundedBelowAt_scaleMetric_iff (pow_pos hε 2)).mpr
-  simpa only [zero_mul] using slimSphereMetric_sectional_nonneg (Φ x)
+  have hnonneg : SectionalBoundedBelowAt (Diffeomorph.pullbackMetricCross
+      (scaleMetric (ε ^ 2) (pow_pos hε 2) slimSphereMetric) Φ) x 0 :=
+    Geometry.Riemannian.sectionalBoundedBelowAt_pullbackMetricCross _ Φ x
+      ((sectionalBoundedBelowAt_scaleMetric_iff (pow_pos hε 2)).mpr
+        (by simpa only [zero_mul] using slimSphereMetric_sectional_nonneg (Φ x)))
+  exact hmetric ▸ hnonneg
 
 theorem dihedralMetric_sectional_nonneg (ε L : ℝ) (hε : 0 < ε) (hL : 0 < L)
     (x : (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier) :

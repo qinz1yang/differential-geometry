@@ -271,46 +271,50 @@ theorem hone_v2_O80 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interfac
     obtain ⟨N, hN⟩ := eventually_atTop.1
       (S.times_tendsto.eventually_gt_atTop (max (max (max Tth 1) Trc) Tβ))
     exact ⟨max (max I J0) N, le_max_left _ _, hN _ (le_max_right _ _)⟩
-  have hTpos : 0 < (S.slices i).time :=
+  let T : ℝ := (S.slices i).time
+  have hTpos : 0 < T :=
     lt_of_lt_of_le one_pos ((le_max_right _ _).trans ((le_max_left _ _).trans ((le_max_left _ _).trans hiT.le)))
-  have hTth : Tth ≤ (S.slices i).time :=
+  have hTth : Tth ≤ T :=
     (le_max_left _ _).trans ((le_max_left _ _).trans ((le_max_left _ _).trans hiT.le))
-  have hTrcle : Trc ≤ (S.slices i).time := (le_max_right _ _).trans ((le_max_left _ _).trans hiT.le)
-  have hTβle : Tβ ≤ (S.slices i).time := (le_max_right _ _).trans hiT.le
-  have hbase : ∃ g₁ : H.Carrier → (postStage F.observation (2 ^ 0 * (S.slices i).time)).Carrier,
+  have hTrcle : Trc ≤ T := (le_max_right _ _).trans ((le_max_left _ _).trans hiT.le)
+  have hTβle : Tβ ≤ T := (le_max_right _ _).trans hiT.le
+  have hbase : ∃ g₁ : H.Carrier → (postStage F.observation (2 ^ 0 * T)).Carrier,
       (∃ U : TopologicalSpace.Opens H.Carrier,
-        riemannianBallOf H.metric H.basepoint (2 * (β (2 ^ 0 * (S.slices i).time))⁻¹) ⊆ U ∧
+        riemannianBallOf H.metric H.basepoint (2 * (β (2 ^ 0 * T))⁻¹) ⊆ U ∧
         ContMDiffOn (𝓡 3) (𝓡 3) ∞ g₁ U ∧
         IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => g₁ x) ∧
-        ∀ k : ℕ, k ≤ ⌈(β (2 ^ 0 * (S.slices i).time))⁻¹⌉₊ →
-          ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (β (2 ^ 0 * (S.slices i).time))⁻¹),
-          ckErr_S45 H (postMetric F.observation (2 ^ 0 * (S.slices i).time))
-            (2 ^ 0 * (S.slices i).time)⁻¹ g₁ k p < β (2 ^ 0 * (S.slices i).time)) ∧
+        ∀ k : ℕ, k ≤ ⌈(β (2 ^ 0 * T))⁻¹⌉₊ →
+          ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (β (2 ^ 0 * T))⁻¹),
+          ckErr_S45 H (postMetric F.observation (2 ^ 0 * T))
+            (2 ^ 0 * T)⁻¹ g₁ k p < β (2 ^ 0 * T)) ∧
       ∀ p, HEq (g₁ p) (sliceApprox_O32 S H Φ i p) := by
-    rw [pow_zero, one_mul]
-    exact ⟨_, hI i ((le_max_left _ _).trans hiI), fun p => HEq.rfl⟩
+    rw [show (2 : ℝ) ^ 0 * T = T by
+      simp only [pow_zero, one_mul]]
+    exact ⟨sliceApprox_O32 S H Φ i, hI i ((le_max_left _ _).trans hiI), fun p => HEq.rfl⟩
   obtain ⟨g₁, hg₁, hheq⟩ := hbase
   obtain ⟨f, E, η, ρ, ν, hsup, hνb, hconj, hstart⟩ :=
-    hbeta (S.slices i).time hTpos hTth g₁ hg₁
-  have hanchor : ∀ (h0 : 2 ^ 0 * (S.slices i).time ∈ Icc (2 ^ 0 * (S.slices i).time) (2 ^ (0 + 1) * (S.slices i).time)),
+    hbeta T hTpos hTth g₁ hg₁
+  have hanchor : ∀ (h0 : 2 ^ 0 * T ∈ Icc (2 ^ 0 * T) (2 ^ (0 + 1) * T)),
       ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ 0), HEq (f 0 _ h0 p) (sliceApprox_O32 S H Φ i p) :=
     fun h0 p hp => (heq_of_eq (hstart h0 p hp)).trans (hheq p)
-  have hsmall : βη (S.slices i).time < min ε₀ (min ε₁ (1 / 3)) := hTβ _ hTβle
+  have hsmall : βη T < min ε₀ (min ε₁ (1 / 3)) := hTβ _ hTβle
   have hηε₀ : ∀ j, η j ≤ ε₀ := fun j => (hsup j).trans (hsmall.le.trans (min_le_left _ _))
   have hηε₁ : ∀ j, η j ≤ ε₁ := fun j =>
     (hsup j).trans (hsmall.le.trans ((min_le_right _ _).trans (min_le_left _ _)))
   have hν2 : ∀ j, 2 ≤ ν j := by
     intro j
-    have hlt : βη (S.slices i).time < 1 / 3 :=
+    have hlt : βη T < 1 / 3 :=
       hsmall.trans_le ((min_le_right _ _).trans (min_le_right _ _))
-    have h3 : (3 : ℝ) ≤ (βη (S.slices i).time)⁻¹ := by
+    have h3 : (3 : ℝ) ≤ (βη T)⁻¹ := by
       rw [le_inv_comm₀ (by norm_num) (hβη _)]
       simpa using hlt.le
-    have h4 : (2 : ℝ) ≤ ν j := by linarith [h3.trans (hνb j)]
+    have h4 : (2 : ℝ) ≤ ν j := by
+      simpa only [show (3 : ℝ) - 1 = 2 by norm_num] using
+        (sub_le_iff_le_add.mpr (h3.trans (hνb j)) : (3 : ℝ) - 1 ≤ (ν j : ℝ))
     exact_mod_cast h4
   obtain ⟨hη, hηt, hρm, hρ, hρpos, hνm, hν, hE, hEb, hE0, hsupp, hispeed, hEclose, hend, hacc, hlift0,
     hthick⟩ := hconj
-  have hnegAll := hnegε H (S.slices i).time ρ η ν f hηε₁ hν2 hacc
+  have hnegAll := hnegε H T ρ η ν f hηε₁ hν2 hacc
   have hlift0I := hlift0_of_Ico_v2_S97 Hp H hTpos ρ hρpos f hscale
     (fun n i' hle => hTrc n i' (hTrcle.trans hle)) hnegAll hlift0
   obtain ⟨θ, start, hTs, α, Ω, map, hmap, hθr, hθ0, hθ1, h1, h2, h3, h4, h5, h6, h7, h8, h9⟩ :=
@@ -321,6 +325,7 @@ theorem hone_v2_O80 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interfac
       hthick⟩ hanchor
   refine ⟨start, hTpos.trans_le hTs, α, Ω, map, h1, h2, h3, h4, h5, h6, h7, h8, h9, fun i' => ?_⟩
   obtain ⟨T', hT'⟩ := hEPc i'
-  exact ⟨T', fun t hn hi ht => by rw [hmap t hn]; exact hT' t (hTs.trans hn) hi ht⟩
+  exact ⟨T', fun t hn hi ht => by
+    simpa only [hmap t hn] using hT' t (hTs.trans hn) hi ht⟩
 
 end GC.LongTime.Ch12

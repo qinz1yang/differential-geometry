@@ -246,6 +246,13 @@ theorem lc88_boundary_collapse_packet_cusp_doubleCusp_INST2
   exact ⟨W, hW, g, B, hc, hprod, hvol, hder,
     hR T hT hTΛ e he he1 Lmax hLmax δ₀ hδ₀ hδ₀S W g B hvol hder⟩
 
+private theorem exists_and_map_right {α : Sort _} {p q r : α → Prop}
+    (h : ∃ a, p a ∧ q a) (f : ∀ a, q a → r a) : ∃ a, p a ∧ r a :=
+  h.elim fun a ha => ⟨a, ha.1, f a ha.2⟩
+
+private theorem and_map_right {p q r : Prop} (h : p ∧ q) (f : q → r) : p ∧ r :=
+  ⟨h.1, f h.2⟩
+
 /-- **T3B_IDX2 (chapter 14) on an actual standing sequence, in the product branch** (review 54
 §4, no counterfactual): as `lc88_boundary_packets_BFR_doubleCusp_INST2`, with the product
 alternative for each `B n` (labels `0 ≠ 1`, `W n ≅ T² × [0, 1]`); the conclusion contains
@@ -492,36 +499,40 @@ theorem lc88_boundary_packets_BFR_doubleCusp_product_INST2
                 (⋃ i, tsupport (P.toBoundaryCollarPacket.block i)))) := by
   obtain ⟨A, hApos, hseq⟩ := exists_doubleCusp_standing_sequence_product_INST2 K
   refine ⟨A, hApos, ?_⟩
-  refine (lc88_boundary_packets_BFR_BCG5_IDX2 K hK A (fun w _ _ => hApos w)).elim
-    fun δ2 t1 => ?_
-  refine t1.2.elim fun a₂ t2 => ?_
-  refine ⟨δ2, t1.1, a₂, t2.1, fun γ hγ hγ1 => ?_⟩
-  refine (t2.2 γ hγ hγ1).elim fun β₀ t3 => ?_
-  refine ⟨β₀, t3.1, t3.2.1, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
-  refine (t3.2.2 βc γc hβc hβγ hγc hγc1).elim fun σ₀ t4 => ?_
-  refine t4.2.elim fun Δ₀ t5 => ?_
-  refine ⟨σ₀, t4.1, Δ₀, t5.1, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
-  refine (t5.2 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ).elim fun τ₀ t6 => ?_
-  refine t6.2.elim fun bc₀ t7 => ?_
-  refine ⟨τ₀, t6.1, bc₀, t7.1, fun σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 s b' s' i1 i2 i3
-    i4 i5 i6 i7 i8 => ?_⟩
-  refine (t7.2 σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 s b' s' i1 i2 i3 i4 i5 i6 i7
-    i8).elim fun a₀ t8 => ?_
-  refine t8.elim fun b₁ t9 => ?_
-  refine ⟨a₀, b₁, t9.1, t9.2.1, fun σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6 => ?_⟩
-  refine (t9.2.2 σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6).elim fun w₀ t10 => ?_
-  refine ⟨w₀, t10.1, fun w hw hww hwc => ?_⟩
-  refine (t10.2 w hw hww hwc).elim fun bd₀ t11 => ?_
-  refine ⟨bd₀, t11.1, fun b hb l1 l2 l3 l4 l5 σs vs m1 m2 m3 => ?_⟩
-  refine (t11.2 b hb l1 l2 l3 l4 l5 σs vs m1 m2 m3).elim fun b₀ t12 => ?_
-  refine ⟨b₀, t12.1, fun β hβ2 hβ1 hβ1b hβ11 hβ3 ζ cap hζ1 hζ2 hcap => ?_⟩
-  refine (t12.2 β hβ2 hβ1 hβ1b hβ11 hβ3 ζ cap hζ1 hζ2 hcap).elim fun εr t13 => ?_
-  refine t13.elim fun δ' t14 => ?_
-  refine t14.elim fun Λ' t15 => ?_
-  refine ⟨εr, δ', Λ', t15.1, t15.2.1, t15.2.2.1, t15.2.2.2.1, t15.2.2.2.2.1,
-    fun T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S => ?_⟩
+  refine exists_and_map_right
+    (lc88_boundary_packets_BFR_BCG5_IDX2 K hK A (fun w _ _ => hApos w)) fun δStar hR => ?_
+  refine exists_and_map_right hR fun a₂ hR => ?_
+  intro γ hγ hγ1
+  refine exists_and_map_right (hR γ hγ hγ1) fun β₀ hR => ?_
+  refine and_map_right hR fun hR => ?_
+  intro βc γc hβc hβγ hγc hγc1
+  refine exists_and_map_right (hR βc γc hβc hβγ hγc hγc1) fun σ₀ hR => ?_
+  refine exists_and_map_right hR fun Δ₀ hR => ?_
+  intro β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
+  refine exists_and_map_right (hR β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ) fun τ₀ hR => ?_
+  refine exists_and_map_right hR fun bc₀ hR => ?_
+  intro σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 s b' s' i1 i2 i3 i4 i5 i6 i7 i8
+  refine Exists.imp (fun a₀ hR => ?_)
+    (hR σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 s b' s' i1 i2 i3 i4 i5 i6 i7 i8)
+  refine exists_and_map_right hR fun b₁ hR => ?_
+  refine and_map_right hR fun hR => ?_
+  intro σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6
+  refine exists_and_map_right (hR σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6) fun w₀ hR => ?_
+  intro w hw hww hwc
+  refine exists_and_map_right (hR w hw hww hwc) fun bd₀ hR => ?_
+  intro b hb l1 l2 l3 l4 l5 σs vs m1 m2 m3
+  refine exists_and_map_right (hR b hb l1 l2 l3 l4 l5 σs vs m1 m2 m3) fun b₀ hR => ?_
+  intro β hβ2 hβ1 hβ1b hβ11 hβ3 ζ cap hζ1 hζ2 hcap
+  refine Exists.imp (fun εr hR => ?_) (hR β hβ2 hβ1 hβ1b hβ11 hβ3 ζ cap hζ1 hζ2 hcap)
+  refine Exists.imp (fun δ' hR => ?_) hR
+  refine exists_and_map_right hR fun Λ' hR => ?_
+  refine and_map_right hR fun hR => ?_
+  refine and_map_right hR fun hR => ?_
+  refine and_map_right hR fun hR => ?_
+  refine and_map_right hR fun hR => ?_
+  intro T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S
   obtain ⟨W, hW, g, B, hc, hprod, hvol, hder⟩ := hseq δ₀ hδ₀
   exact ⟨W, hW, g, B, hc, hprod, hvol, hder,
-    t15.2.2.2.2.2 T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S W g B hvol hder⟩
+    hR T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S W g B hvol hder⟩
 
 end DifferentialGeometry.Geometry.Collapse

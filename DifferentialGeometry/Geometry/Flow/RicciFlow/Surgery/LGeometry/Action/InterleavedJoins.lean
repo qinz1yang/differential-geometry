@@ -294,14 +294,11 @@ theorem exists_interleaved_actual_joins
       lRegularizedLagrangian (S0 kl) T (alpha0 kl) r = lRegularizedLagrangian (S0 kr) T (alpha0 kr) r) := by
       subst kl
       subst kr
-      have hi := h0 (z.symm i)
-      simp only [rho, z.apply_symm_apply] at hi
-      refine ⟨F0 (z.symm i), HEq.rfl, hi.1, hi.2.1.self_of_nhds,
-        hi.2.1, hi.2.2.1, ?_, hi.2.2.2.2⟩
-      have hv := (h0 (z.symm i)).2.2.2.1
       have hc : rho (z.symm i) = s i.castSucc.succ := by
         simp only [rho, z.apply_symm_apply]
-      exact hc ▸ hv
+      have hi := hc ▸ h0 (z.symm i)
+      exact ⟨F0 (z.symm i), HEq.rfl, hi.1, hi.2.1.self_of_nhds,
+        hi.2.1, hi.2.2.1, hi.2.2.2.1, hi.2.2.2.2⟩
     exact htransport _ _ (hleft i) (hright i)
   choose F hFeq hF using hex
   refine ⟨F, hF, ?_, ?_, ⟨FT, hFTsource, hFTid, ?_⟩, ?_⟩

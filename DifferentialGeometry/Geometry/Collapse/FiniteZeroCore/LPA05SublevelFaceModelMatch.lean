@@ -65,6 +65,7 @@ theorem regularLevel_diffeomorph_of_param_ZSP35 (f : M → ℝ) (c : ℝ)
         {x : M // f x = c} ∞, ∀ s, (Θ s).val = e s := by
   let := regularFiberChartedSpace f c hf hreg
   let := regularFiberIsManifold f c hf hreg
+  have horder : (∞ : ℕ∞ω) ≠ 0 := by simp
   have hmem : ∀ s, f (e s) = c := fun s => by
     have : e s ∈ range e := mem_range_self s
     rw [hr] at this
@@ -75,8 +76,8 @@ theorem regularLevel_diffeomorph_of_param_ZSP35 (f : M → ℝ) (c : ℝ)
   have hval := contMDiff_regularFiberInclusion f c hf hreg
   have hdê : ∀ s, Injective (mfderiv IS 𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ)
       ê s) := fun s =>
-    mfderiv_injective_of_comp_ZSP35 (g := Subtype.val) (hê.mdifferentiableAt (by simp))
-      (hval.mdifferentiableAt (by simp)) (he.isImmersion.mfderiv_injective (by simp) s)
+    mfderiv_injective_of_comp_ZSP35 (f := ê) (g := Subtype.val) (hê.mdifferentiableAt horder)
+      (hval.mdifferentiableAt horder) (he.isImmersion.mfderiv_injective horder s)
   have hloc := isLocalDiffeomorph_of_injective_mfderiv ê hê hdê hdim
   have hbij : Bijective ê := by
     refine ⟨fun s t h => he.isEmbedding.injective (congrArg Subtype.val h), fun y => ?_⟩

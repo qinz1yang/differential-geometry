@@ -170,6 +170,7 @@ theorem hflowNRay_of_NJseg_PB_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
                           (C n a) (C n b)).toReal -
                         (riemannianEDistOf (g 0) a b).toReal| < eta := by
   obtain ⟨ε₀, hε₀, hguardEscape⟩ := native_scalarEscape_anchor_of_NJ_PB_C11SP P g Rmod mmod hNJ
+  clear hNJ
   obtain ⟨ε₂, hε₂, hG4⟩ := hneckRaySeg_C11SP P g
   refine ⟨min ε₀ ε₂, lt_min hε₀ hε₂, ?_⟩
   intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hacc hradM hord hPB hb hε _hC1 _hC2 A hA
@@ -177,6 +178,7 @@ theorem hflowNRay_of_NJseg_PB_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
   have hacc₂ : pBase.modelAccuracy ≤ ε₂ := hacc.trans (min_le_right _ _)
   obtain ⟨Hbase, hHbase, hproduce⟩ :=
     hguardEscape S F q hTower hdiag hacc₀ hradM hord hPB hb A hA
+  clear hguardEscape _hC1 _hC2
   have hHb : 0 < Hbase := by linarith only [hHbase]
   intro idx H t s hs p x r htime hsmall hvol hx htlim hbad hnat _hzero hratio
   obtain ⟨N, hrest⟩ := hproduce idx t p x r htime hsmall hvol hx htlim hbad hnat
@@ -185,8 +187,10 @@ theorem hflowNRay_of_NJseg_PB_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
     _hOldDistance, _hOldBlow, rho, hrho, hrhoBound, ind, hind, z,
     f, hf, rad, hrad, hradlim, Pl, maps, M, hbaseR, hcanonical,
     hradial, hcompact, htarget, hmetric, hfinite, hdist, hhigh⟩ := hrest
-  let stage := fun i => (H (φ (ind i))).stageAt (t (φ (ind i)))
-  let metric := fun i => (H (φ (ind i))).stageMetric
+  clear hproduce _hOldSegments _hOldDistance _hOldBlow
+  let stage : ℕ → OrientedThreeStage.{u} :=
+    fun i => (H (φ (ind i))).stageAt (t (φ (ind i)))
+  let metric : ∀ i, (stage i).Metric := fun i => (H (φ (ind i))).stageMetric
     ((H (φ (ind i))).activeStage (t (φ (ind i)))) (t (φ (ind i)))
   let idx' : ℕ → ℕ := fun i => idx (φ (ind i))
   let t' : ∀ i, Icc (0 : ℝ) (F.tower.history (idx' i)).horizon :=
@@ -234,14 +238,8 @@ theorem hflowNRay_of_NJseg_PB_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
   have hfit : A + (rho + 1) / Real.sqrt Hbase < Awork := by
     dsimp only [Awork]
     linarith only [hrhoDiv, hA]
-  have hlower (eta : ℝ) (heta : 0 < eta) : ∀ᶠ n in atTop, ∀ y ∈ maps0.source n,
-      ∀ v : TangentSpace ThreeModel y,
-        (1 - eta) * Pl.metric.inner y v v ≤
-          (scaleMetric (Q' (f n)) (hQ' (f n)) (metric (f n))).inner (maps0.map n y)
-            (mfderiv ThreeModel ThreeModel (maps0.map n) y v)
-            (mfderiv ThreeModel ThreeModel (maps0.map n) y v) := by
-    filter_upwards [hmetric eta heta] with n hn y hy v
-    exact (hn y hy v).1
+  have hlower (eta : ℝ) (heta : 0 < eta) :=
+    (hmetric eta heta).mono (fun n hn y hy v => (hn y hy v).1)
   let _ : EMetricSpace Pl.M := Pl.emetricSpace
   obtain ⟨ell, γ, _hellEq, helllim, hends, hmin, hsegment,
     ψ, ray, hψ, hray, hrayBase, hconv, _hstay, hscalar, hrayEscape, hmissing, hblow⟩ :=
@@ -252,10 +250,8 @@ theorem hflowNRay_of_NJseg_PB_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
       (fun n => z (f n)) hfinite hdist hhigh
   let maps1 := maps0.compSubseq ψ hψ
   have hcanonical1 (n : ℕ) : (M.compSubseq ψ hψ).domain n =
-      CanonicalMetricCompactness.canonicalSourceData maps1 n := by
-    change (M.domain (ψ n)).compSubseq ψ hψ n = _
-    rw [hcanonical (ψ n)]
-    rfl
+      CanonicalMetricCompactness.canonicalSourceData maps1 n :=
+    congrArg (fun D => D.compSubseq ψ hψ n) (hcanonical (ψ n))
   have hhighSegment : Tendsto (fun n =>
       metricScalarAt (metric (f n)) (γ n (ell n)) / Q' (f n)) atTop atTop := by
     convert hhigh using 1
@@ -271,22 +267,23 @@ theorem hflowNRay_of_NJseg_PB_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
     (fun v => (hconv {v} isCompact_singleton).tendsto_at (mem_singleton v)) hscalar hblow
   refine ⟨rho, hrho, Pl, ray, ⟨hbaseR, hnonnegative, hradial, hcompact,
     hray, hrayBase, hrayEscape, hmissing, hblow, hnecks.2⟩, ?_⟩
-  intro W xW hadm R₀ hR₀ hQW hQWlim hcompactW
-  obtain ⟨times, hxt, htimes⟩ := hadm
-  refine native_coneFlow_of_neckTraced_C11SP S F hTower hb A hA Hbase hHbase rho hrhoBound idx'
-    t' p' anchor' r' (fun i => (hsmall' i).1) htlim' htime' hsmall' (fun i => hvol (φ (ind i)))
-    (fun i => hanchorDist (ind i)) Q' hQ' (fun i => hscale (ind i)) (f ∘ ψ) (hf.comp hψ) Pl maps1
-    (M.compSubseq ψ hψ) hcanonical1 hradial W xW R₀ hR₀ hQW hQWlim hcompactW ?_
-  filter_upwards [hG4 S F q hTower hdiag hacc₂ hradM hord hb A hA Hbase hHbase rho hrho
-    hrhoBound idx' t' (fun i => s (φ (ind i))) p' anchor' r' (fun i => hs (φ (ind i)))
-    (fun i => (hsmall' i).1) htlim' htime' hsmall'
-    (fun i => hvol (φ (ind i))) (fun i => hnat (φ (ind i))) (fun i => hanchorDist (ind i))
-    Q' hQ' (fun i => hscale (ind i)) (f ∘ ψ) (hf.comp hψ) Pl maps1 (M.compSubseq ψ hψ)
-    hcanonical1 hradial ray hray hblow (ell ∘ ψ) (fun n => γ (ψ n))
-    (helllim.comp hψ.tendsto_atTop) (fun n => hmin (ψ n)) _hstay
-    (fun v => (hconv {v} isCompact_singleton).tendsto_at (mem_singleton v))
-    (hhighSegment.comp hψ.tendsto_atTop) times htimes] with m hm
-  rw [hxt m]
-  exact hm
+  as_aux_lemma =>
+    intro W xW hadm R₀ hR₀ hQW hQWlim hcompactW
+    obtain ⟨times, hxt, htimes⟩ := hadm
+    refine native_coneFlow_of_neckTraced_C11SP S F hTower hb A hA Hbase hHbase rho hrhoBound idx'
+      t' p' anchor' r' (fun i => (hsmall' i).1) htlim' htime' hsmall' (fun i => hvol (φ (ind i)))
+      (fun i => hanchorDist (ind i)) Q' hQ' (fun i => hscale (ind i)) (f ∘ ψ) (hf.comp hψ) Pl maps1
+      (M.compSubseq ψ hψ) hcanonical1 hradial W xW R₀ hR₀ hQW hQWlim hcompactW ?_
+    filter_upwards [hG4 S F q hTower hdiag hacc₂ hradM hord hb A hA Hbase hHbase rho hrho
+      hrhoBound idx' t' (fun i => s (φ (ind i))) p' anchor' r' (fun i => hs (φ (ind i)))
+      (fun i => (hsmall' i).1) htlim' htime' hsmall'
+      (fun i => hvol (φ (ind i))) (fun i => hnat (φ (ind i))) (fun i => hanchorDist (ind i))
+      Q' hQ' (fun i => hscale (ind i)) (f ∘ ψ) (hf.comp hψ) Pl maps1 (M.compSubseq ψ hψ)
+      hcanonical1 hradial ray hray hblow (ell ∘ ψ) (fun n => γ (ψ n))
+      (helllim.comp hψ.tendsto_atTop) (fun n => hmin (ψ n)) _hstay
+      (fun v => (hconv {v} isCompact_singleton).tendsto_at (mem_singleton v))
+      (hhighSegment.comp hψ.tendsto_atTop) times htimes] with m hm
+    rw [hxt m]
+    exact hm
 
 end GC.LongTime.Ch11

@@ -58,6 +58,19 @@ theorem seedVol_of_orig_P6F4 (H : RetainedCoreHistory.{u}) {r : ℝ} (hr : 0 < r
   rw [hs] at h
   exact h
 
+private theorem scaled_seedTime_lower_P6F4 {c t a s n : ℝ} (hc : 0 < c)
+    (hclock : a = t - 1 ^ (2 : ℕ)) (h1 : 1 ≤ a) (has : a ≤ s)
+    (hT : n + 1 ≤ c * t) : (n + 1) / 2 ≤ c * s := by
+  have ht : t ≤ 2 * a := by
+    linarith only [hclock, h1]
+  have hscaled : c * t ≤ 2 * (c * s) := by
+    calc
+      c * t ≤ c * (2 * a) := mul_le_mul_of_nonneg_left ht hc.le
+      _ ≤ c * (2 * s) :=
+        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left has (by norm_num)) hc.le
+      _ = 2 * (c * s) := mul_left_comm _ _ _
+  linarith only [hT, hscaled]
+
 /-- **HP3 stage seedVol 孪生（`_P6F4`，PROVISIONAL：binder 同 `hbd_stage_jointPrefix_P6HP3`）**：结论逐字
 （hrestP joint prefix + hstage 槽类前提）；唯一槽形变化 `hfootE` → `hfootE′`
 （`∀ Aseed : ℝ, 1 < Aseed →` + 前缀 `hseedVol(Aseed)`，与 FOOT3 / G1 逐字同一行）。**实付**：此处 family
@@ -338,21 +351,16 @@ theorem hbd_stage_jointPrefix_seedVol_P6F4 {P : OrientedThreeStage.{u}} {g : P.M
   have hTc : ∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ) := fun k => by
     have e : c k * (Tn k : ℝ) = Tno k := by
       change r k ^ 2 * ((Tno k : ℝ) / r k ^ 2) = Tno k
-      field_simp [(hr k).ne']
+      exact mul_div_cancel₀ _ (hc k).ne'
     rw [e]
     exact hlate k
   have hlate' : Tendsto (fun k => c k * (Kh k).time (i k).succ) atTop atTop := by
     refine tendsto_atTop_mono (fun k => ?_)
       ((tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop).atTop_div_const
         two_pos)
-    have hck := hc k
-    have has' : (aSeed k : ℝ) ≤ σ k := Subtype.coe_le_coe.mpr (has k)
-    have hcl := hclock k
-    have h1k := h1 k
-    have hT := hTc k
     rw [← hi k]
-    nlinarith [mul_le_mul_of_nonneg_left has' hck.le,
-      mul_nonneg hck.le (by nlinarith : (0 : ℝ) ≤ (Tn k : ℝ) - 2)]
+    exact scaled_seedTime_lower_P6F4 (hc k) (hclock k) (h1 k)
+      (Subtype.coe_le_coe.mpr (has k)) (hTc k)
   have hloc : ∀ᶠ k in atTop, aSeed k < σ k → 0 < L k →
       LeftLocalizedBadAt_CXST (fun t : Icc (0 : ℝ) (Kh k).horizon => (t : ℝ))
         (fun t z => ¬ ∃ W : SpatialCanonicalWitness

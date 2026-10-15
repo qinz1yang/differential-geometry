@@ -203,8 +203,14 @@ theorem exists_spatial_neck_frontier_on_connectedComponent
     change _ ⊆ connectedComponent c
     rw [← heq]
     exact (neck i.val).controlled_range_subset_connectedComponent
-  choose hp nk hcenter hmap hinv htarget hscalar using
+  choose hp nk hspec using
     fun i : {i // i ∈ b} => (neck i.val).exists_restrict_target U (hcapture i)
+  have hcenter (i : {i // i ∈ b}) : (nk i).center = (neck i.val).center :=
+    (hspec i).1
+  have hmap (i : {i // i ∈ b}) (z : Cylinder)
+      (hz : z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) :
+      ((nk i).map z : M) = (neck i.val).map z :=
+    (hspec i).2.1 z hz
   let point' (i : {i // i ∈ b}) : U := ⟨point i.val, hp i⟩
   have hinterior : interior W' = (Subtype.val : U → M) ⁻¹' interior W :=
     (U.isOpenEmbedding'.isOpenMap.preimage_interior_eq_interior_preimage

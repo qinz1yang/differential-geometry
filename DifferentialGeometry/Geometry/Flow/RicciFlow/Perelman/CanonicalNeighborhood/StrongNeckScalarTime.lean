@@ -95,11 +95,13 @@ private theorem StrongNeck.scalar_derivWithin_normalized_ge
     rwa [heq] at hh
   have hT : IsSolutionOn T := isSolutionOn_parabolicClosedWindow S hS hQ (by norm_num)
     hcarrier hregular
-  let P := T.localPullback nk.domainMap nk.domainMap_isLocalDiffeomorph
-  have hP : IsSolutionOn P := hT.localPullback nk.domainMap nk.domainMap_isLocalDiffeomorph
+  generalize hPdef : T.localPullback nk.domainMap nk.domainMap_isLocalDiffeomorph = P
+  have hP : IsSolutionOn P := by
+    rw [← hPdef]
+    exact hT.localPullback nk.domainMap nk.domainMap_isLocalDiffeomorph
   have hscalar (r : ℝ) (z : cylinderDomain eps) : P.scalar r z =
       Q⁻¹ * S.scalar (t + r / Q) (nk.map z.val) := by
-    rw [SolutionOn.localPullback_scalar]
+    rw [← hPdef, SolutionOn.localPullback_scalar]
     change metricScalarAt (scaleMetric Q hQ (S.base.metric (t + r / Q))) (nk.map z.val) = _
     rw [metricScalarAt_scaleMetric]
     rfl
@@ -108,6 +110,7 @@ private theorem StrongNeck.scalar_derivWithin_normalized_ge
   have hinner (r : ℝ) (v : Fin 2 → TangentSpace IC z) :
       (P.base.metric r).inner z (v 0) (v 1) = nk.comparison.pullback r z.val v := by
     rw [nk.comparison.pullback_eq r z.val z.property v]
+    rw [← hPdef]
     change (localPullMetric (T.base.metric r) nk.domainMap
       nk.domainMap_isLocalDiffeomorph).inner z (v 0) (v 1) = _
     rw [localPullMetric_inner, nk.domainMap_mfderiv, nk.domainMap_mfderiv]
@@ -117,7 +120,8 @@ private theorem StrongNeck.scalar_derivWithin_normalized_ge
         (-2 * P.ricciAt r z (vec2 v w)) (Icc (-1) 0) r :=
     metric_inner_hasDerivWithinAt_on_closed_interval P hP (by norm_num)
       Subset.rfl Subset.rfl hr z v w
-  let B : Tensor0SSpace (I := IC) 2 z := nk.comparison.jet 2 0 z.val
+  let B0 : Tensor0SSpace (I := IC) 2 z := nk.comparison.jet 2 0 z.val
+  generalize hBdef : B0 = B
   have hRic (v : Fin 2 → TangentSpace IC z) :
       HasDerivWithinAt (fun r => P.ricciAt r z v) (- (1 / 2 : ℝ) * B v)
         (Icc (-1 : ℝ) 0) 0 := by
@@ -136,15 +140,20 @@ private theorem StrongNeck.scalar_derivWithin_normalized_ge
       ring
     · intro r hr
       exact nk.comparison.jet_succ 0 r hr z.val z.property v
-    · exact nk.hasDerivWithinAt_comparison_jet hS hreg 1 (by norm_num) z.val z.property v
-  have htrace : |metricTracePair0SAt (P.base.metric 0) B| ≤ 4 * eps := by
+    · rw [← hBdef]
+      exact nk.hasDerivWithinAt_comparison_jet hS hreg 1 (by norm_num) z.val z.property v
+  have htrace : |metricTracePair0SAt (x := z) (P.base.metric 0) B| ≤ 4 * eps := by
+    generalize hCdef : ((nk.cylinder.metric 0).restrictOpen (cylinderDomain eps)) = C
     have hcmp := nk.comparison.equivalence 0 (by norm_num) z.val z.property
     have hlo (v : TangentSpace IC z) :
-        (1 - eps) * ((nk.cylinder.metric 0).restrictOpen (cylinderDomain eps)).inner z v v ≤
+        (1 - eps) * C.inner z v v ≤
           (P.base.metric 0).inner z v v := by
-      rw [hinner 0 (fun _ => v)]
+      rw [← hCdef, SmoothRiemannianMetric.restrictOpen_inner, hinner 0 (fun _ => v)]
       exact (hcmp v).1
-    have hb : Real.sqrt (normSq0S ((nk.cylinder.metric 0).restrictOpen (cylinderDomain eps)) z 2 B) ≤ eps := by
+    have hb : Real.sqrt (normSq0S C z 2 B) ≤ eps := by
+      rw [← hCdef]
+      erw [normSq0S_restrictOpen_apply (I := IC) (nk.cylinder.metric 0)
+        (cylinderDomain eps) 2 z B, ← hBdef]
       exact nk.comparison.close 0 2 (by
         have hh : (4 : ℝ) ≤ eps⁻¹ := by
           rw [inv_eq_one_div]
@@ -153,7 +162,7 @@ private theorem StrongNeck.scalar_derivWithin_normalized_ge
         exact_mod_cast hh.trans (Nat.le_ceil eps⁻¹)) 0 (by norm_num) z.val z.property
     have hden : 0 < 1 - eps := by linarith [nk.eps_small]
     have hn := abs_metricTracePair0SAt_le_of_metric_lower_bound (P.base.metric 0)
-      ((nk.cylinder.metric 0).restrictOpen (cylinderDomain eps)) z hden hlo B
+      C z hden hlo B
     have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3 := by
       simp [Module.finrank_prod]
     rw [hdim, Nat.cast_ofNat] at hn

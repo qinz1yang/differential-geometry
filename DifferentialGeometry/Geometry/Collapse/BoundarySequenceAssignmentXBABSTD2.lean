@@ -120,7 +120,8 @@ theorem exists_boundarySequenceAssignmentXBA_req_BSTD2 {K : ℕ} {hK : 10 ≤ K}
         (max ((bdryThresholdsBA_BSTD2 K hK A hA θ ν).SE E.toBdryParamsScale_BSTD1)⁻¹
           ((bdryThresholdsBA_BSTD2 K hK A hA θ ν).SS E.toBdryParamsScale_BSTD1)⁻¹)) :=
     ⟨_, rfl⟩
-  have hθ2 : 0 < θ ^ 2 / 40000000 := by positivity
+  have hθ2 : 0 < θ ^ 2 / 40000000 :=
+    div_pos (sq_pos_of_pos hθ) (by norm_num)
   let Rq' : BoundaryLateRequests_BSTD1 :=
     { Rq with
       Lmax := fun V δ => max (Rq.Lmax V δ) Lb
@@ -148,13 +149,14 @@ theorem exists_boundarySequenceAssignmentXBA_req_BSTD2 {K : ℕ} {hK : 10 ≤ K}
       Lmax_ge_σE := hσE
       Lmax_ge_σS := hσS
       εN_le_θ := hεN }
-  have hw' : 0 < E.w / (2 * (1 + 2 * E.Λ⁻¹) ^ 3) := by
-    have := E.w_pos
-    have := E.Λ_pos
-    positivity
+  have hw' : 0 < E.w / (2 * (1 + 2 * E.Λ⁻¹) ^ 3) :=
+    div_pos E.w_pos
+      (mul_pos (by norm_num)
+        (pow_pos (add_pos zero_lt_one (mul_pos (by norm_num) (inv_pos.mpr E.Λ_pos))) 3))
   have hX : 0 < E.w / (2 * (1 + 2 * E.Λ⁻¹) ^ 3) * min (1 / 2) (R.rd / 4) ^ 2 := by
-    have : 0 < min (1 / 2 : ℝ) (R.rd / 4) := lt_min (by norm_num) (by linarith [R.rd_pos])
-    positivity
+    have : 0 < min (1 / 2 : ℝ) (R.rd / 4) :=
+      lt_min (by norm_num) (div_pos R.rd_pos (by norm_num))
+    exact mul_pos hw' (sq_pos_of_pos this)
   obtain ⟨n₀, hn₀⟩ := eventually_atTop.mp ((hev R.Lmax R.Lmax_pos hσC hσE hσS R.βd R.εN
     R.βd_pos R.εN_pos hεN).and (eventually_bdry_ratio_sq_lt_BSTG S.δ₀_pos hX))
   refine ⟨V, hTV, RB, (le_max_left _ _).trans h1', h2, h3'.trans_le (min_le_left _ _), h4, h5,
@@ -164,9 +166,10 @@ theorem exists_boundarySequenceAssignmentXBA_req_BSTD2 {K : ℕ} {hK : 10 ≤ K}
     have h1'' : 1140 * E.Δ / 35 ≤ (n : ℝ) :=
       (Nat.le_ceil _).trans (by exact_mod_cast (le_max_right _ _).trans hn)
     have h2'' : (n : ℝ) ≤ ((n + 1 : ℕ) : ℝ) := by
-      push_cast
-      linarith
-    linarith
+      exact_mod_cast Nat.le_succ n
+    have hbound : 1140 * E.Δ ≤ ((n + 1 : ℕ) : ℝ) * 35 :=
+      (div_le_iff₀ (by norm_num : (0 : ℝ) < 35)).mp (h1''.trans h2'')
+    simpa only [mul_comm] using hbound
   exact ⟨⟨⟨hBA.toBFRZ_BSTD2, hprem⟩, hidx⟩, hBA⟩
 
 /-- **ONE per-sequence boundary assignment on the combined register** (G2): for `0 < θ < 1`,

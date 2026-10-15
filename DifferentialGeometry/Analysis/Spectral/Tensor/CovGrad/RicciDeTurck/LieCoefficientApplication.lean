@@ -1191,6 +1191,33 @@ theorem deTurckLieCovariantDerivativeW_chartBasis_eq (g₁ g_bg : SmoothRiemanni
     (fun b hb => PDE.DeTurck.deTurckVF_apply_eq_chartDeTurckVFComp_sum (I := I) g₁ g_bg x hb)
     i
 
+private lemma linear_sum_chart_expansion_local
+    {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W]
+    {α β : Type*} [Fintype α] [Fintype β]
+    (F : V →L[ℝ] W) (c : α → ℝ) (b : α → V)
+    (d : α → β → ℝ) (w : β → W)
+    (h : ∀ m, F (b m) = ∑ p, d m p • w p) :
+    F (∑ m, c m • b m) = ∑ p, (∑ m, c m * d m p) • w p := by
+  classical
+  calc
+    F (∑ m, c m • b m) = ∑ m, c m • F (b m) := by
+      simp only [map_sum, map_smul]
+    _ = ∑ m, ∑ p, (c m * d m p) • w p := by
+      simp only [h, Finset.smul_sum, smul_smul]
+    _ = ∑ p, ∑ m, (c m * d m p) • w p := Finset.sum_comm
+    _ = ∑ p, (∑ m, c m * d m p) • w p := by
+      simp only [Finset.sum_smul]
+
+private lemma sum_sub_coefficients_local
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {α : Type*} [Fintype α]
+    (a b c : α → ℝ) (v : α → V) :
+    (∑ p, a p • v p) - (∑ p, b p • v p) - (∑ p, c p • v p) =
+      ∑ p, (a p - b p - c p) • v p := by
+  classical
+  simp only [← Finset.sum_sub_distrib, sub_smul]
+
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -1218,176 +1245,158 @@ theorem deTurckLieCovariantDerivativeA_chartBasis_eq (g₁ g_bg : SmoothRiemanni
                 chartChristoffel (I := I) g_bg x m j p (extChartAt I x x))) •
           DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x p x := by
   classical
+  let y0 : E := extChartAt I x x
+  let basisAt (a : Fin (Module.finrank ℝ E)) : TangentSpace I x :=
+    DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x a
+  let basisField (a : Fin (Module.finrank ℝ E)) (b : M) : TangentSpace I b :=
+    DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x a b
+  let Γ (a b p : Fin (Module.finrank ℝ E)) : ℝ :=
+    chartChristoffel (I := I) g₁ x a b p y0
+  let Δ (a b p : Fin (Module.finrank ℝ E)) (y : E) : ℝ :=
+    chartChristoffel (I := I) g₁ x a b p y - chartChristoffel (I := I) g_bg x a b p y
+  let A : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x :=
+    PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x
   have hx_good : x ∈ chartLeviCivitaGoodSet (I := I) x :=
     self_mem_chartLeviCivitaGoodSet (I := I) (α := x)
   have hx_base : x ∈ (trivializationAt E (TangentSpace I) x).baseSet :=
     chartLeviCivitaGoodSet_mem_baseSet (I := I) hx_good
-  have hy0_int : extChartAt I x x ∈ interior ((extChartAt I x).target : Set E) :=
+  have hy0_int : y0 ∈ interior ((extChartAt I x).target : Set E) :=
     chartLeviCivitaGoodSet_extChartAt_mem_interior (I := I) hx_good
   have hΓ : ∀ (g : SmoothRiemannianMetric I M) (a b d : Fin (Module.finrank ℝ E)),
-      DifferentiableAt ℝ (chartChristoffel (I := I) g x a b d) (extChartAt I x x) := by
+      DifferentiableAt ℝ (chartChristoffel (I := I) g x a b d) y0 := by
     intro g a b d
     exact ((chartChristoffel_contDiffOn_interior (I := I) g x a b d).contDiffAt
       (isOpen_interior.mem_nhds hy0_int)).differentiableAt (by simp)
   have hYm : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
       (fun b => TotalSpace.mk' E (E := TangentSpace I) b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b)) x :=
+        (basisField j b)) x :=
     PDE.DeTurck.chartBasisVecFiber_mdifferentiableAt (I := I) x j hx_base
   have hZm : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
       (fun b => TotalSpace.mk' E (E := TangentSpace I) b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x k b)) x :=
+        (basisField k b)) x :=
     PDE.DeTurck.chartBasisVecFiber_mdifferentiableAt (I := I) x k hx_base
   have hσA : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
       (fun b => TotalSpace.mk' E (E := TangentSpace I) b
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x k b))) x :=
+        (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg b (basisField j b)
+          (basisField k b))) x :=
     connectionDifference_pairing_mdiffAt (I := I) g₁ g_bg hYm hZm
   have hswap : deTurckConnectionDifferenceCovDeriv (I := I) g₁ g_bg
-      (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
-      (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j))
-      (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k)) x =
+      (smoothExtensionTangent (I := I) x (basisAt i))
+      (smoothExtensionTangent (I := I) x (basisAt j))
+      (smoothExtensionTangent (I := I) x (basisAt k)) x =
       deTurckConnectionDifferenceCovDeriv (I := I) g₁ g_bg
-        (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
-        (fun b => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b)
-        (fun b => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x k b) x := by
+        (smoothExtensionTangent (I := I) x (basisAt i))
+        (fun b => basisField j b)
+        (fun b => basisField k b) x := by
     have h1 := deTurckLieConnectionDifferenceDerivativeCovKernel_apply_extend (I := I) g₁ g_bg x
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j)
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k)
+      (basisAt i) (basisAt j)
+      (basisAt k)
     have h2 := deTurckLieConnectionDifferenceDerivativeCovKernel_apply_field (I := I) g₁ g_bg x
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
-      (fun b => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b)
-      (fun b => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x k b) hYm hZm
-    rw [← h1, ← h2]
-    rw [chartBasisVecFiber_self (I := I) x j, chartBasisVecFiber_self (I := I) x k]
+      (basisAt i)
+      (fun b => basisField j b)
+      (fun b => basisField k b) hYm hZm
+    exact h1.symm.trans (by simpa only [basisField, chartBasisVecFiber_self] using h2)
   have hterm1 : (LeviCivita (I := I) g₁).toFun
       (fun b : M => PDE.DeTurck.connectionDifference (I := I) g₁ g_bg b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x k b)) x
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) =
+        (basisField j b) (basisField k b)) x
+      (basisAt i) =
       ∑ p : Fin (Module.finrank ℝ E),
         (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-            (fun y => chartChristoffel (I := I) g₁ x k j p y -
-              chartChristoffel (I := I) g_bg x k j p y) (extChartAt I x x) +
+            (fun y => Δ k j p y) y0 +
           ∑ m : Fin (Module.finrank ℝ E),
-            chartChristoffel (I := I) g₁ x i m p (extChartAt I x x) *
-              (chartChristoffel (I := I) g₁ x k j m (extChartAt I x x) -
-                chartChristoffel (I := I) g_bg x k j m (extChartAt I x x))) •
-          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x p x :=
+            Γ i m p *
+              (Δ k j m y0)) •
+          basisField p x :=
     leviCivita_toFun_chartBasis_eval_of_localComponents (I := I) g₁ x
       (fun b : M => PDE.DeTurck.connectionDifference (I := I) g₁ g_bg b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x k b))
-      (fun p y => chartChristoffel (I := I) g₁ x k j p y -
-        chartChristoffel (I := I) g_bg x k j p y)
+        (basisField j b) (basisField k b))
+      (fun p y => Δ k j p y)
       hσA
       (fun p => (hΓ g₁ k j p).fun_sub (hΓ g_bg k j p))
       (fun b hb => PDE.DeTurck.connectionDifference_chartBasis_pair_eq_sum (I := I) g₁ g_bg x hb j k)
       i
-  have hLCj : (LeviCivita (I := I) g₁).toFun
-      (fun b => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b) x
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) =
+  have hLC : ∀ a : Fin (Module.finrank ℝ E), (LeviCivita (I := I) g₁).toFun
+      (fun b => basisField a b) x
+        (basisAt i) =
       ∑ m : Fin (Module.finrank ℝ E),
-        chartChristoffel (I := I) g₁ x i j m (extChartAt I x x) •
-          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x m x := by
-    rw [PDE.DeTurck.LeviCivita_chartBasisVecFiber_eq (I := I) g₁ x hx_good j
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)]
-    rw [christoffelCorrection_chartModelBasis_pair_self (I := I) g₁ x i j, map_sum]
+        Γ i a m •
+          basisField m x := by
+    intro a
+    rw [PDE.DeTurck.LeviCivita_chartBasisVecFiber_eq (I := I) g₁ x hx_good a
+      (basisAt i)]
+    rw [christoffelCorrection_chartModelBasis_pair_self (I := I) g₁ x i a, map_sum]
     refine Finset.sum_congr rfl (fun m _ => ?_)
+    dsimp only [basisField, Γ, y0]
     rw [chartBasisVecFiber_self (I := I) x m, ContinuousLinearMap.map_smul,
       trivFromE_self_apply (I := I) x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m),
       DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply]
-  have hLCk : (LeviCivita (I := I) g₁).toFun
-      (fun b => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x k b) x
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) =
-      ∑ m : Fin (Module.finrank ℝ E),
-        chartChristoffel (I := I) g₁ x i k m (extChartAt I x x) •
-          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x m x := by
-    rw [PDE.DeTurck.LeviCivita_chartBasisVecFiber_eq (I := I) g₁ x hx_good k
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)]
-    rw [christoffelCorrection_chartModelBasis_pair_self (I := I) g₁ x i k, map_sum]
-    refine Finset.sum_congr rfl (fun m _ => ?_)
-    rw [chartBasisVecFiber_self (I := I) x m, ContinuousLinearMap.map_smul,
-      trivFromE_self_apply (I := I) x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m),
-      DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply]
-  have hterm2 : PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x
+  have hterm2 : A
       ((LeviCivita (I := I) g₁).toFun
-        (fun b => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b) x
-          (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i))
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x k x) =
+        (fun b => basisField j b) x
+          (basisAt i))
+      (basisField k x) =
       ∑ p : Fin (Module.finrank ℝ E),
         (∑ m : Fin (Module.finrank ℝ E),
-          chartChristoffel (I := I) g₁ x i j m (extChartAt I x x) *
-            (chartChristoffel (I := I) g₁ x k m p (extChartAt I x x) -
-              chartChristoffel (I := I) g_bg x k m p (extChartAt I x x))) •
-        DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x p x := by
-    rw [hLCj, map_sum, sum_apply]
-    have hstep : ∀ m : Fin (Module.finrank ℝ E),
-        PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x
-          (chartChristoffel (I := I) g₁ x i j m (extChartAt I x x) •
-            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x m x)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x k x) =
-        ∑ p : Fin (Module.finrank ℝ E),
-          (chartChristoffel (I := I) g₁ x i j m (extChartAt I x x) *
-            (chartChristoffel (I := I) g₁ x k m p (extChartAt I x x) -
-              chartChristoffel (I := I) g_bg x k m p (extChartAt I x x))) •
-          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x p x := by
-      intro m
-      rw [ContinuousLinearMap.map_smul, smul_apply]
-      rw [PDE.DeTurck.connectionDifference_chartBasis_pair_eq_sum (I := I) g₁ g_bg x hx_good m k]
-      rw [Finset.smul_sum]
-      refine Finset.sum_congr rfl (fun p _ => ?_)
-      rw [smul_smul]
-    rw [Finset.sum_congr rfl (fun m _ => hstep m), Finset.sum_comm]
-    refine Finset.sum_congr rfl (fun p _ => ?_)
-    rw [← Finset.sum_smul]
-  have hterm3 : PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x)
+          Γ i j m *
+            (Δ k m p y0)) •
+        basisField p x := by
+    refine (congrArg (fun v : TangentSpace I x =>
+      A v
+        (basisField k x))
+      (hLC j)).trans ?_
+    exact linear_sum_chart_expansion_local
+      (A.flip
+        (basisField k x))
+      (fun m => Γ i j m)
+      (fun m => basisField m x)
+      (fun m p => Δ k m p y0)
+      (fun p => basisField p x)
+      (fun m => PDE.DeTurck.connectionDifference_chartBasis_pair_eq_sum
+        (I := I) g₁ g_bg x hx_good m k)
+  have hterm3 : A
+      (basisField j x)
       ((LeviCivita (I := I) g₁).toFun
-        (fun b => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x k b) x
-          (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)) =
+        (fun b => basisField k b) x
+          (basisAt i)) =
       ∑ p : Fin (Module.finrank ℝ E),
         (∑ m : Fin (Module.finrank ℝ E),
-          chartChristoffel (I := I) g₁ x i k m (extChartAt I x x) *
-            (chartChristoffel (I := I) g₁ x m j p (extChartAt I x x) -
-              chartChristoffel (I := I) g_bg x m j p (extChartAt I x x))) •
-        DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x p x := by
-    rw [hLCk, map_sum]
-    have hstep : ∀ m : Fin (Module.finrank ℝ E),
-        PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x)
-          (chartChristoffel (I := I) g₁ x i k m (extChartAt I x x) •
-            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x m x) =
-        ∑ p : Fin (Module.finrank ℝ E),
-          (chartChristoffel (I := I) g₁ x i k m (extChartAt I x x) *
-            (chartChristoffel (I := I) g₁ x m j p (extChartAt I x x) -
-              chartChristoffel (I := I) g_bg x m j p (extChartAt I x x))) •
-          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x p x := by
-      intro m
-      rw [ContinuousLinearMap.map_smul]
-      rw [PDE.DeTurck.connectionDifference_chartBasis_pair_eq_sum (I := I) g₁ g_bg x hx_good j m]
-      rw [Finset.smul_sum]
-      refine Finset.sum_congr rfl (fun p _ => ?_)
-      rw [smul_smul]
-    rw [Finset.sum_congr rfl (fun m _ => hstep m), Finset.sum_comm]
-    refine Finset.sum_congr rfl (fun p _ => ?_)
-    rw [← Finset.sum_smul]
-  rw [hswap]
+          Γ i k m *
+            (Δ m j p y0)) •
+        basisField p x := by
+    refine (congrArg (fun v : TangentSpace I x =>
+      A
+        (basisField j x) v)
+      (hLC k)).trans ?_
+    exact linear_sum_chart_expansion_local
+      (A
+        (basisField j x))
+      (fun m => Γ i k m)
+      (fun m => basisField m x)
+      (fun m p => Δ m j p y0)
+      (fun p => basisField p x)
+      (fun m => PDE.DeTurck.connectionDifference_chartBasis_pair_eq_sum
+        (I := I) g₁ g_bg x hx_good j m)
+  refine hswap.trans ?_
   have hXeq : smoothExtensionTangent (I := I) x
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x = DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i :=
-    smoothExtensionTangent_eq (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
+      (basisAt i) x = basisAt i :=
+    smoothExtensionTangent_eq (I := I) x (basisAt i)
   change (LeviCivita (I := I) g₁).toFun
       (fun b : M => PDE.DeTurck.connectionDifference (I := I) g₁ g_bg b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x k b)) x
-      (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x)
-    - PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x
+        (basisField j b) (basisField k b)) x
+      (smoothExtensionTangent (I := I) x (basisAt i) x)
+    - A
         ((LeviCivita (I := I) g₁).toFun
-          (fun b => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b) x
-          (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x))
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x k x)
-    - PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x)
+          (fun b => basisField j b) x
+          (smoothExtensionTangent (I := I) x (basisAt i) x))
+        (basisField k x)
+    - A (basisField j x)
         ((LeviCivita (I := I) g₁).toFun
-          (fun b => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x k b) x
-          (smoothExtensionTangent (I := I) x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) x)) = _
-  rw [hXeq, hterm1, hterm2, hterm3, ← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
-  refine Finset.sum_congr rfl (fun p _ => ?_)
-  rw [← sub_smul, ← sub_smul]
+          (fun b => basisField k b) x
+          (smoothExtensionTangent (I := I) x (basisAt i) x)) = _
+  rw [hXeq]
+  refine (congrArg₂ (fun u v : TangentSpace I x => u - v)
+    (congrArg₂ (fun u v : TangentSpace I x => u - v) hterm1 hterm2) hterm3).trans ?_
+  exact sum_sub_coefficients_local _ _ _ _
 
 end TensorSpectral
 end Parabolic

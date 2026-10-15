@@ -234,6 +234,37 @@ theorem sgp06_parameters_SGP5 {Γ sg eg C rh : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 
   · rw [sub_sub_cancel]
     exact hslack.le
 
+private theorem finrank_range_eq_one_of_norm_le_SGP5 (T : ℝ →L[ℝ] H)
+    (hT : ∀ v, ‖v‖ ≤ ‖T v‖) : Module.finrank ℝ T.range = 1 := by
+  have hinj : Function.Injective T := by
+    intro z w hzw
+    have h := hT (z - w)
+    rw [map_sub, hzw, sub_self, norm_zero] at h
+    exact sub_eq_zero.mp (norm_le_zero_iff.mp h)
+  have h := LinearMap.finrank_range_of_inj (f := T.toLinearMap) hinj
+  rw [Module.finrank_self] at h
+  exact h
+
+private theorem hausdorffEDist_ball_le_of_uniform_scaled_coverage_SGP5
+    (S Sh : Set H) (x : H) (hx : x ∈ S) {ri rs Γ sg eg C : ℝ} (hri : 0 < ri)
+    (hSh : Sh = (fun y => ri⁻¹ • y) '' S) (T : E →L[ℝ] H)
+    (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200) (hC : 0 < C)
+    (hsgC : sg < Γ ^ 3 / (100 * C)) (hegΓ : eg < Γ * sg / 100)
+    (hAS1 : 3 * ri / 4 ≤ rs) (hAS2 : rs ≤ 5 * ri / 4)
+    (hcoverage : ∀ {R : ℝ}, 0 < R → R < 1 / 100 →
+      hausdorffDist (Sh ∩ closedBall (ri⁻¹ • x) R)
+        ((fun v => ri⁻¹ • x + T v) '' (univ : Set E) ∩ closedBall (ri⁻¹ • x) R) ≤
+        3 * (2 * eg + C * R ^ 2 / 2)) :
+    hausdorffEDist (S ∩ ball x (sg * rs / Γ))
+      ((AffineSubspace.mk' x T.range : Set H) ∩ ball x (sg * rs / Γ)) ≤
+      ENNReal.ofReal (Γ * (sg * rs)) := by
+  obtain ⟨hrlo, hrhi, hr, hd⟩ := sgp06_radius_SGP5 hsg.le hri hΓ hAS1 hAS2
+  obtain ⟨hRh0, hRh, ht0, ht1, htR0, htR, hbud, hbudt, hslack⟩ :=
+    sgp06_parameters_SGP5 hΓ hΓ1 hsg hsgΓ hC hsgC hegΓ hrlo hrhi
+  exact hausdorffEDist_ball_le_of_scaled_coverage_SGP5 S Sh x hx hri hSh T
+    hRh0 ht0 ht1 ((hcoverage hRh0 hRh).trans_lt hbud)
+    ((hcoverage htR0 htR).trans_lt hbudt) hslack hr hd
+
 end Generic
 
 section Pointwise
@@ -415,57 +446,52 @@ theorem sgp06_point_SGP5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ 
               (sg * ρ (select (cgpProjMap L Z (cgpQ3Tags L Z) p)) / Γ)) ≤
           ENNReal.ofReal (Γ * (sg * ρ (select (cgpProjMap L Z (cgpQ3Tags L Z) p)))) := by
   have hi := (Set.Finite.mem_toFinset _).mp i.2
+  let F : X → BlockSpace (fun _ : CGPTag L Z => ℝ²) := cgpProjMap L Z (cgpQ3Tags L Z)
+  let Φ : ℝ → BlockSpace (fun _ : CGPTag L Z => ℝ²) := sgpFullGraph L Z i sgn c zsgn zc
+  let η : X → ℝ := (L.slim.centre i.1 hi).coord
+  let Tp : ℝ →L[ℝ] BlockSpace (fun _ : CGPTag L Z => ℝ²) := fderiv ℝ Φ (η p)
   have hri := hρ i.1
-  have hΔ0 : 0 < Δ := by linarith only [hΔ]
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le (by norm_num : (0 : ℝ) < 1) hΔ
   have hG := four_le_sgpGraphBound_SGP4
   obtain ⟨hTlow, -⟩ := sgp05_model_reference L Z hΔ hΛ hLΛ i sgn c zsgn zc hsgn hzsgn hs0 huniq
-    ((L.slim.centre i.1 hi).coord p)
+    (η p)
   refine ⟨?_, fun select hselect => ?_⟩
-  · have hinj : Function.Injective (fderiv ℝ (sgpFullGraph L Z i sgn c zsgn zc)
-        ((L.slim.centre i.1 hi).coord p)) := by
-      intro z w hzw
-      have h := hTlow (z - w)
-      rw [map_sub, hzw, sub_self, norm_zero] at h
-      exact sub_eq_zero.mp (norm_le_zero_iff.mp h)
-    have hinj' : Function.Injective (fderiv ℝ (sgpFullGraph L Z i sgn c zsgn zc)
-        ((L.slim.centre i.1 hi).coord p) : ℝ →ₗ[ℝ] BlockSpace (fun _ : CGPTag L Z => ℝ²)) := hinj
-    have h := LinearMap.finrank_range_of_inj hinj'
-    rw [Module.finrank_self] at h
-    exact h
-  have h78 : 7 * (10 ^ 5 * Δ) ≤ 8 * 10 ^ 5 * Δ := by nlinarith only [hΔ0]
-  have hη8 : |(L.slim.centre i.1 hi).coord p| ≤ 8 * 10 ^ 5 * Δ := hη.trans h78
+  · exact finrank_range_eq_one_of_norm_le_SGP5 Tp hTlow
+  have h78 : 7 * (10 ^ 5 * Δ) ≤ 8 * 10 ^ 5 * Δ := by
+    simpa only [mul_assoc] using
+      mul_le_mul_of_nonneg_right (by norm_num : (7 : ℝ) * 10 ^ 5 ≤ 8 * 10 ^ 5) hΔ0.le
+  have hη8 : |η p| ≤ 8 * 10 ^ 5 * Δ := hη.trans h78
   have hcutp : L.slim.cutoff i.1 p = 1 := by
     rw [slimFamily_cutoff_eq_KA2 L hi]
     exact SlimCentre.cutoff_eq_one_of_abs_coord_le _ hp hη8
   have hp8 : p ∈ fc27SlimSet L 8 := ⟨i, hp, hη8⟩
-  have hsel := hselect _ ⟨p, hp8, rfl⟩
+  have hsel : F (select (F p)) = F p := hselect (F p) ⟨p, hp8, rfl⟩
   have hmark : 0 < cgpMarker L Z (.inr (.inl i))
-      (cgpProjMap L Z (cgpQ3Tags L Z) (select (cgpProjMap L Z (cgpQ3Tags L Z) p))) := by
+      (F (select (F p))) := by
     rw [hsel]
-    have h1 : cgpProjMap L Z (cgpQ3Tags L Z) p (.inr (.inl i)) =
+    have h1 : F p (.inr (.inl i)) =
         cgpGlobalMap L Z p (.inr (.inl i)) :=
       cgpProjMap_apply_of_mem L Z (slim_mem_cgpQ3Tags L Z i) p
-    change 0 < (cgpProjMap L Z (cgpQ3Tags L Z) p (.inr (.inl i))).snd
+    change 0 < (F p (.inr (.inl i))).snd
     rw [h1]
     change 0 < ρ i.1 * L.slim.cutoff i.1 p
     rw [hcutp, mul_one]
     exact hri
-  have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith only [hLΛ]
+  have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by
+    calc Λ * (1000000 * Δ) = 1000000 * Δ * Λ := by ring
+      _ ≤ 1 / 4 := hLΛ.le.trans (by norm_num)
   obtain ⟨hAS1, hAS2⟩ := (fc27_slim_cloud_scale L Z hΔ hΛ hsmall).1 i _ hmark
-  have hrad := sgp06_radius_SGP5 hsg.le hri hΓ hAS1 hAS2
-  obtain ⟨hrlo, hrhi, hr, hd⟩ := hrad
-  have hpar := sgp06_parameters_SGP5 hΓ hΓ1 hsg hsgΓ (by linarith only [hG]) hsgC hegΓ hrlo hrhi
-  obtain ⟨hRh0, hRh, ht0, ht1, htR0, htR, hbud, hbudt, hslack⟩ := hpar
-  have hcovR := sgp06_scaled_coverage_SGP5 L Z hΔ hΛ hLΛ i sgn c zsgn zc hsgn hzsgn hs0 huniq
-    heg.le hSG hp hη hRh0 hRh
-  have hcovt := sgp06_scaled_coverage_SGP5 L Z hΔ hΛ hLΛ i sgn c zsgn zc hsgn hzsgn hs0 huniq
-    heg.le hSG hp hη htR0 htR
-  exact hausdorffEDist_ball_le_of_scaled_coverage_SGP5
-    (cgpProjMap L Z (cgpQ3Tags L Z) '' fc27SlimSet L 8)
-    ((fun q => (ρ i.1)⁻¹ • cgpProjMap L Z (cgpQ3Tags L Z) q) '' fc27SlimSet L 8)
-    (cgpProjMap L Z (cgpQ3Tags L Z) p) ⟨p, hp8, rfl⟩ hri (Set.image_image _ _ _).symm
-    (fderiv ℝ (sgpFullGraph L Z i sgn c zsgn zc) ((L.slim.centre i.1 hi).coord p))
-    hRh0 ht0 ht1 (lt_of_le_of_lt hcovR hbud) (lt_of_le_of_lt hcovt hbudt) hslack hr hd
+  have hcoverage := fun {R : ℝ} (hR0 : 0 < R) (hR1 : R < 1 / 100) =>
+    sgp06_scaled_coverage_SGP5 L Z hΔ hΛ hLΛ i sgn c zsgn zc hsgn hzsgn hs0 huniq
+      heg.le hSG hp hη hR0 hR1
+  exact hausdorffEDist_ball_le_of_uniform_scaled_coverage_SGP5
+    (F '' fc27SlimSet L 8)
+    ((fun q => (ρ i.1)⁻¹ • F q) '' fc27SlimSet L 8)
+    (F p) ⟨p, hp8, rfl⟩ hri
+    (Set.image_image (fun y : BlockSpace (fun _ : CGPTag L Z => ℝ²) => (ρ i.1)⁻¹ • y)
+      F (fc27SlimSet L 8)).symm
+    Tp hΓ hΓ1 hsg hsgΓ (lt_of_lt_of_le (by norm_num : (0 : ℝ) < 4000) hG)
+    hsgC hegΓ hAS1 hAS2 hcoverage
 
 end Pointwise
 

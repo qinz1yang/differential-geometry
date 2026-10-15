@@ -159,22 +159,30 @@ theorem exists_uniform_compact_or_spatial_neck_of_oriented_ancient_kappa
           p ∈ riemannianClosedBallOf (F.S.base.metric 0) F.basepoint r ∧
           C⁻¹ ≤ F.S.scalar 0 p ∧ F.S.scalar 0 p ≤ C ∧
           Nonempty (SpatialNeck (F.S.base.metric 0) (2 * alpha) p) := by
+  let Good (r C : ℝ) (F : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval) : Prop :=
+    (CompactSpace F.M ∧ ∀ p : F.M,
+      p ∈ riemannianClosedBallOf (F.S.base.metric 0) F.basepoint r ∧
+      C⁻¹ ≤ F.S.scalar 0 p ∧ F.S.scalar 0 p ≤ C) ∨
+    ∃ p : F.M,
+      p ∈ riemannianClosedBallOf (F.S.base.metric 0) F.basepoint r ∧
+      C⁻¹ ≤ F.S.scalar 0 p ∧ F.S.scalar 0 p ≤ C ∧
+      Nonempty (SpatialNeck (F.S.base.metric 0) (2 * alpha) p)
+  change ∃ r C : ℝ, 0 < r ∧ 0 < C ∧
+    ∀ F : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval,
+      IsAncientKappaSolution kappa F → PointedFlowScalarAtBase F 1 →
+      TangentOrientationSection F.M → Good r C F
   classical
   by_contra hnone
   have hbad (n : ℕ) : ∃ F : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval,
       ∃ o : TangentOrientationSection F.M,
       IsAncientKappaSolution kappa F ∧ PointedFlowScalarAtBase F 1 ∧
-      ¬ ((CompactSpace F.M ∧ ∀ p : F.M,
-          p ∈ riemannianClosedBallOf (F.S.base.metric 0) F.basepoint ((n : ℝ) + 1) ∧
-          ((n : ℝ) + 1)⁻¹ ≤ F.S.scalar 0 p ∧ F.S.scalar 0 p ≤ (n : ℝ) + 1) ∨
-        ∃ p : F.M,
-          p ∈ riemannianClosedBallOf (F.S.base.metric 0) F.basepoint ((n : ℝ) + 1) ∧
-          ((n : ℝ) + 1)⁻¹ ≤ F.S.scalar 0 p ∧ F.S.scalar 0 p ≤ (n : ℝ) + 1 ∧
-          Nonempty (SpatialNeck (F.S.base.metric 0) (2 * alpha) p)) := by
+      ¬ Good ((n : ℝ) + 1) ((n : ℝ) + 1) F := by
     by_contra hno
-    push Not at hno
-    exact hnone ⟨(n : ℝ) + 1, (n : ℝ) + 1, by positivity, by positivity,
-      fun F hF hbase o => hno F o hF hbase⟩
+    apply hnone
+    refine ⟨(n : ℝ) + 1, (n : ℝ) + 1, by positivity, by positivity, ?_⟩
+    intro F hF hbase o
+    by_contra hfailure
+    exact hno ⟨F, o, hF, hbase, hfailure⟩
   choose X orient hX hbase hbad using hbad
   obtain ⟨L, phi, hphi, Phi, hL, hLbase, hKL, hconv, hcmp⟩ :=
     exists_ancientKappa_fixed_kappa_compactness X hX hbase

@@ -49,18 +49,22 @@ theorem exists_uniform_injectivity_of_metricNoncollapsed_curvature_bound
         ∀ p : P.M, HasInjRadiusAt P p eta := by
   obtain ⟨iota, hiota, hinj⟩ := exists_uniform_injectivity_of_metricNoncollapsed.{u} hkappa
   let r : ℝ := min 1 (1 / (K + 1))
-  have hr : 0 < r := lt_min one_pos (one_div_pos.mpr (by linarith))
+  have hK1 : 0 < K + 1 := add_pos_of_nonneg_of_pos hK one_pos
+  have hr : 0 < r := lt_min one_pos (one_div_pos.mpr hK1)
   have hr1 : r ≤ 1 := min_le_left _ _
   have hrK : r * (K + 1) ≤ 1 :=
-    (le_div_iff₀ (by linarith : 0 < K + 1)).mp (min_le_right _ _)
+    (le_div_iff₀ hK1).mp (min_le_right _ _)
   have hrpow : r ^ 4 ≤ r := by
-    have hr2 : r ^ 2 ≤ r := by nlinarith
-    have hr4 : (r ^ 2) ^ 2 ≤ r ^ 2 := by nlinarith [sq_nonneg r]
-    nlinarith [sq_nonneg r]
+    have hr2 : r * r ≤ r := by
+      simpa only [mul_one] using mul_le_mul_of_nonneg_left hr1 hr.le
+    calc
+      r ^ 4 = (r * r) * (r * r) := by ring
+      _ ≤ r * r := mul_le_mul hr2 hr2 (mul_nonneg hr.le hr.le) hr.le
+      _ ≤ r := hr2
   have hscale : r ^ 4 * K ≤ 1 := by
     calc
       r ^ 4 * K ≤ r * K := mul_le_mul_of_nonneg_right hrpow hK
-      _ ≤ r * (K + 1) := mul_le_mul_of_nonneg_left (by linarith) hr.le
+      _ ≤ r * (K + 1) := mul_le_mul_of_nonneg_left (le_add_of_nonneg_right zero_le_one) hr.le
       _ ≤ 1 := hrK
   refine ⟨iota * r, mul_pos hiota hr, ?_⟩
   intro P hcomplete hnc hbound p

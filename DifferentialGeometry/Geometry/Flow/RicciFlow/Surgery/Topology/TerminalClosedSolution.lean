@@ -95,12 +95,9 @@ theorem TerminalLimitMetric.extendedMetric_restrictOpen_hasDerivWithinAt
     (x : W) (v w : TangentSpace ThreeModel x) :
     HasDerivWithinAt (fun u => ((L.extendedMetric u).restrictOpen W).inner x v w)
       (-2 * ricciTensor ((L.extendedMetric t).restrictOpen W) x v w) (Icc c s) t := by
-  have hd := metric_inner_hasDerivWithinAt_on_closed_interval (L.closedSolution W hcs.le)
+  rw [← metricRicciAt_apply_eq_ricciTensor]
+  exact metric_inner_hasDerivWithinAt_on_closed_interval (L.closedSolution W hcs.le)
     (L.closedSolution_isSolutionOn W hac hcs) hcs Subset.rfl Subset.rfl ht x v w
-  have hr := metricRicciAt_apply_eq_ricciTensor ((L.extendedMetric t).restrictOpen W) x v w
-  dsimp only [SolutionOn.ricciAt, SolutionFamily.ricciAt, closedSolution] at hd
-  erw [hr] at hd
-  exact hd
 
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

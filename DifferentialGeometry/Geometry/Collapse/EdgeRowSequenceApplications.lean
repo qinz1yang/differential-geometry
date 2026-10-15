@@ -142,13 +142,14 @@ theorem eventually_edgeSourceSlab_fibre_homeomorph_closedCell
         edgeRowHeight Δ (F i) (ρ i) y ≤ 4 * Δ} ∧
       ConnectedSpace {y : M i // y ∈ ball (j i q) (100 * Δ) ∧ f i y = 0 ∧
         edgeRowHeight Δ (F i) (ρ i) y ≤ 4 * Δ} := by
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
   filter_upwards [eventually_edgeSourceSlab_disk_bundle hk G hGnorm hGsec oN g hEnorm hmetric q j
     hexh hconv hdist hcover hcov e heq hΔ hσ hσ1 hε hε1 hμ hμ1 hτ hτ1 hΛ hκs hκsΔ Q A U F f ρ hU
     hQU hQp hQdist hheight hQcover hAc hpA hborder hbordercover hsec hF OF hOF hCO hFs hFgrad
     hquot hHs hρ hρp hρs Of hOf hOfb hfs hflip hfval hftest] with i hi
   obtain ⟨O, hOsub, hslab, hrow⟩ := hi
-  have hr := hrow (-(2 * Δ)) (2 * Δ) (by linarith) ⟨by linarith, by linarith⟩ (by linarith)
+  have hr := hrow (-(2 * Δ)) (2 * Δ) (by linarith only [hΔ0])
+    ⟨by linarith only [hΔ0], by linarith only [hΔ0]⟩ (by linarith only [hΔ0])
   obtain ⟨hΨ, hB, hreg, hregb, hrest⟩ := hr
   let _ := chartedSpaceTransHomeomorph (M := O) euclideanThreeProdHomeomorph
   have _ : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ O := edgeSource_isManifold
@@ -157,7 +158,7 @@ theorem eventually_edgeSourceSlab_fibre_homeomorph_closedCell
   obtain ⟨φ⟩ := hφ
   let T := slabFibreHomeomorph O (B := ball (j i q) (100 * Δ)) (f := f i)
     (H := edgeRowHeight Δ (F i) (ρ i)) (c := 4 * Δ)
-    (fun y hy => ball_subset_ball (by linarith) (hOsub hy))
+    (fun y hy => ball_subset_ball (by linarith only [hΔ0]) (hOsub hy))
     (fun y hy hf hH => hslab y hy (by rw [hf, abs_zero]; positivity) hH)
   exact ⟨⟨((Diffeomorph.toHomeomorph φ).trans T).symm⟩, T.compactSpace,
     T.connectedSpace_iff.mp hconn⟩

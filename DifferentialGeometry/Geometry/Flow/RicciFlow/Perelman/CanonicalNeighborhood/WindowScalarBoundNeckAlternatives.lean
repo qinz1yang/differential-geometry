@@ -183,10 +183,10 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_neck_alternatives :
   obtain ⟨εF, hεF, hfar⟩ := exists_scalar_bound_far_of_neck_alternatives.{u}
   refine ⟨min eps₀ εF, lt_min heps₀ hεF, ?_⟩
   intro P _ Tstar hT G hS hG0 hcomplete hcone hnc ε C q Ctime heps hW hderiv hRP
-  let D := RealTimeInterval.openClosed (-Tstar) 0 0 ⟨by linarith, le_rfl⟩
+  let D := RealTimeInterval.openClosed (-Tstar) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩
   let S : SolutionOn (I := I3) (M := P.M) D := { base.metric := G }
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  have h0mem : (0 : ℝ) ∈ Ioc (-Tstar) 0 := ⟨by linarith, le_rfl⟩
+  have h0mem : (0 : ℝ) ∈ Ioc (-Tstar) 0 := ⟨neg_lt_zero.mpr hT, le_rfl⟩
   obtain ⟨Q₀, hQ₀⟩ : ∃ Q₀ : ℝ, ∀ x : P.M, metricScalarAt (G 0) x ≤ Q₀ := by
     by_cases hcpt0 : CompactSpace P.M
     · obtain ⟨C0, hC0⟩ := (isCompact_univ.image (metricScalar_smooth (G 0)).continuous).bddAbove
@@ -244,14 +244,17 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_neck_alternatives :
           show (3 : ℝ) - 1 = 2 by norm_num, metricDistance] using hd
       have hcoeff : (20 / 3 : ℝ) * Real.sqrt (2 * (0 - s) * Q) ≤
           (20 / 3 : ℝ) * Real.sqrt (2 * Tstar * Q) :=
-        mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (by nlinarith [hs.1])) (by norm_num)
+        mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (by nlinarith only [hs.1, hQ]))
+          (by norm_num)
       have hroot : Real.sqrt (0 - s) ≤ Real.sqrt Tstar :=
-        Real.sqrt_le_sqrt (by linarith [hs.1])
+        Real.sqrt_le_sqrt (by linarith only [hs.1])
       have hfinal : (20 / 3 : ℝ) * Real.sqrt (2 * (0 - s) * Q) *
           (Real.sqrt (0 - s) - Real.sqrt (s - s)) ≤ c₀ := by
         rw [sub_self, Real.sqrt_zero, sub_zero]
         exact mul_le_mul hcoeff hroot (Real.sqrt_nonneg _) (by positivity)
-      constructor <;> linarith [hd'.1, hd'.2]
+      constructor
+      · linarith only [hd'.1]
+      · linarith only [hd'.2, hfinal]
   let _ : EMetricSpace P.M := P.emetricSpace
   have hfinite (x y : P.M) : edist x y ≠ ⊤ := riemannianEDistOf_ne_top P.metric x y
   let _ : MetricSpace P.M := EMetricSpace.toMetricSpace hfinite
@@ -275,7 +278,7 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_neck_alternatives :
         have htri := dist_triangle x P.basepoint y
         rw [dist_comm P.basepoint y] at htri
         rw [← hdist]
-        linarith
+        linarith only [hx, hy, htri]
       obtain ⟨C', hC'⟩ := hRP Q (2 * R + c₀ + 1)
       refine ⟨max Q C', le_max_left _ _, ?_⟩
       intro s hs hKs x
@@ -287,7 +290,7 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_neck_alternatives :
           P.basepoint
         have hzQ : metricScalarAt (G s) z ≤ Q := hz.trans (hterminal _)
         have hd := (hdistance s hs hKs z x).2
-        have hlt := hedist s (2 * R + c₀ + 1) z x (by linarith [hdiam z x])
+        have hlt := hedist s (2 * R + c₀ + 1) z x (by linarith only [hd, hdiam z x])
         exact (hC' s ⟨hs.1, h⟩ z x hzQ hlt).trans (le_max_right _ _)
     · let _ : NoncompactSpace P.M := ⟨fun h => hcpt (isCompact_univ_iff.mp h)⟩
       obtain ⟨κ, hκ, hncκ⟩ := hnc
@@ -335,7 +338,7 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_neck_alternatives :
             rw [hdist, hdist, hdist] at htri
             have hd := (herror z x).2
             rw [hDd]
-            linarith
+            linarith only [htri, hd, hRx]
           exact (hC' s ⟨hs.1, h⟩ z x (hfs z hzf) (hedist s Dd z x hzx)).trans
             ((le_max_right _ _).trans (le_max_right _ _))
   obtain ⟨Cs, hQCs, hCs⟩ := hanchor
@@ -347,11 +350,11 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_neck_alternatives :
   have hδ : 0 < δ := by positivity
   have hKδ : (Ctime : ℝ) * δ ≤ 1 / (2 * B) := by
     have h1 : (Ctime : ℝ) * δ ≤ ((Ctime : ℝ) + 1) * δ :=
-      mul_le_mul_of_nonneg_right (by linarith) hδ.le
+      mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) hδ.le
     have h2 : ((Ctime : ℝ) + 1) * δ = 1 / (2 * B) := by
       rw [hδdef]
       field_simp
-    linarith
+    exact h1.trans_eq h2
   have hdiffAt : ∀ v ∈ Ioo (-Tstar) 0, ∀ x : P.M,
       DifferentiableAt ℝ (fun w => metricScalarAt (G w) x) v := by
     intro v hv x
@@ -384,9 +387,9 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_neck_alternatives :
         push_cast at h2
         rcases le_total s₀ (-((n : ℝ) * δ)) with h | h
         · rw [hadef, max_eq_right h]
-          linarith
+          linarith only [h2]
         · rw [hadef, max_eq_left h]
-          linarith
+          linarith only [h1, hδ]
       have ha'mem : -Tstar < a' := hs₀.1.trans_le (le_max_left _ _)
       have ha0 : a ≤ 0 := max_le hs₀.2 (neg_nonpos.mpr (by positivity))
       have hwin : ∀ τ ∈ Icc a' 0, ∀ x : P.M, metricScalarAt (G τ) x ≤ 2 * B := by
@@ -402,7 +405,7 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_neck_alternatives :
           have hvmem : v ∈ Ioo (-Tstar) 0 := ⟨ha'mem.trans hv.1, hv.2.trans_le ha0⟩
           have h := hderiv v hvmem x (hqB.trans_lt hBv)
           rwa [(hdiffAt v hvmem x).derivWithin (uniqueDiffWithinAt_Iic v)] at h
-        · exact (ih τ ⟨hτa, hτ.2⟩ x).trans (by linarith)
+        · exact (ih τ ⟨hτa, hτ.2⟩ x).trans (by linarith only [hCsB, hB])
       intro τ hτ x
       exact hCs τ ⟨ha'mem.trans_le hτ.1, hτ.2⟩
         ⟨2 * B, fun w hw => hwin w ⟨hτ.1.trans hw.1, hw.2⟩⟩ x
@@ -411,7 +414,7 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_neck_alternatives :
   have hmax : max τ (-((n : ℝ) * δ)) = τ := by
     apply max_eq_left
     have h1 := (div_le_iff₀ hδ).mp hn
-    linarith
+    linarith only [h1]
   exact hstep τ hτ n τ (by rw [hmax]; exact ⟨le_rfl, hτ.2⟩) x
 
 def windowNeckAccuracy : ℝ :=

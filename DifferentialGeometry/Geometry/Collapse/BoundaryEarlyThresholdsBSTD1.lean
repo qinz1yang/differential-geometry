@@ -318,14 +318,25 @@ theorem exists_bdryThresholds_BSTD1 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
   -- `β₀ (γ)`
   let C1 : ℝ → Prop := fun γ => 0 < γ ∧ γ < 1 / 10
   have hP1 : ∀ (γ : ℝ) (hc : C1 γ), _ := fun γ hc => hP γ hc.1 hc.2
-  choose β₀ hβ₀ hβ₀a hP using hP1
+  let β₀ (γ : ℝ) (hc : C1 γ) := Classical.choose (hP1 γ hc)
+  have hβ₀ := fun (γ : ℝ) (hc : C1 γ) => (Classical.choose_spec (hP1 γ hc)).1
+  have hβ₀a := fun (γ : ℝ) (hc : C1 γ) => (Classical.choose_spec (hP1 γ hc)).2.1
+  have hP := fun (γ : ℝ) (hc : C1 γ) => (Classical.choose_spec (hP1 γ hc)).2.2
   let B0 : ℝ → ℝ := fun γ => if hc : C1 γ then β₀ γ hc else a₂
   -- `σ₀, Δ₀ (γ βc γc)`
   let C2 : BdryParamsCollar_BSTD1 → Prop := fun p =>
     C1 p.γ ∧ (0 < p.βc ∧ p.βc < p.γc / 1000 ∧ 0 < p.γc ∧ p.γc < 1 / 100)
   have hP2 : ∀ (p : BdryParamsCollar_BSTD1) (hc : C2 p), _ := fun p hc =>
     hP p.γ hc.1 p.βc p.γc hc.2.1 hc.2.2.1 hc.2.2.2.1 hc.2.2.2.2
-  choose σ₀ hσ₀ Δ₀ hΔ₀ hP using hP2
+  let σ₀ (p : BdryParamsCollar_BSTD1) (hc : C2 p) := Classical.choose (hP2 p hc)
+  have hσ₀ := fun (p : BdryParamsCollar_BSTD1) (hc : C2 p) =>
+    (Classical.choose_spec (hP2 p hc)).1
+  let Δ₀ (p : BdryParamsCollar_BSTD1) (hc : C2 p) :=
+    Classical.choose (Classical.choose_spec (hP2 p hc)).2
+  have hΔ₀ := fun (p : BdryParamsCollar_BSTD1) (hc : C2 p) =>
+    (Classical.choose_spec (Classical.choose_spec (hP2 p hc)).2).1
+  have hP := fun (p : BdryParamsCollar_BSTD1) (hc : C2 p) =>
+    (Classical.choose_spec (Classical.choose_spec (hP2 p hc)).2).2
   let S0 : BdryParamsCollar_BSTD1 → ℝ := fun p => if hc : C2 p then σ₀ p hc else 1
   let D0 : BdryParamsCollar_BSTD1 → ℝ := fun p => if hc : C2 p then Δ₀ p hc else 1
   -- `τ₀, bc₀ (… β₂ Δ)`
@@ -336,7 +347,15 @@ theorem exists_bdryThresholds_BSTD1 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     hP p.toBdryParamsCollar_BSTD1 hc.1 p.β₂ p.Δ hc.2.1
       ((hc.2.2.1).trans_eq (dite_eq_left hc.1.1)) hc.2.2.2.1 hc.2.2.2.2.1
       ((dite_eq_left hc.1).symm.trans_le hc.2.2.2.2.2)
-  choose τ₀ hτ₀ bc₀ hbc₀ hP using hP3
+  let τ₀ (p : BdryParamsScale_BSTD1) (hc : C3 p) := Classical.choose (hP3 p hc)
+  have hτ₀ := fun (p : BdryParamsScale_BSTD1) (hc : C3 p) =>
+    (Classical.choose_spec (hP3 p hc)).1
+  let bc₀ (p : BdryParamsScale_BSTD1) (hc : C3 p) :=
+    Classical.choose (Classical.choose_spec (hP3 p hc)).2
+  have hbc₀ := fun (p : BdryParamsScale_BSTD1) (hc : C3 p) =>
+    (Classical.choose_spec (Classical.choose_spec (hP3 p hc)).2).1
+  have hP := fun (p : BdryParamsScale_BSTD1) (hc : C3 p) =>
+    (Classical.choose_spec (Classical.choose_spec (hP3 p hc)).2).2
   let T0 : BdryParamsScale_BSTD1 → ℝ := fun p => if hc : C3 p then τ₀ p hc else 1
   let BC : BdryParamsScale_BSTD1 → ℝ := fun p => if hc : C3 p then bc₀ p hc else 1
   -- `a₀, b₁ (… σc ε μ τ s b' s')`
@@ -356,7 +375,15 @@ theorem exists_bdryThresholds_BSTD1 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
       hc.2.1.2.2.2.2.2.2.2.2.2.1 hc.2.1.2.2.2.2.2.2.2.2.2.2.1 hc.2.1.2.2.2.2.2.2.2.2.2.2.2
       p.s p.b' p.s' hc.2.2.1 hc.2.2.2.1 hc.2.2.2.2.1 hc.2.2.2.2.2.1 hc.2.2.2.2.2.2.1
       hc.2.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.2.2
-  choose a₀ b₁ ha₀ hb₁ hP using hP4
+  let a₀ (p : BdryParamsEdge_BSTD1) (hc : C4 p) := Classical.choose (hP4 p hc)
+  let b₁ (p : BdryParamsEdge_BSTD1) (hc : C4 p) :=
+    Classical.choose (Classical.choose_spec (hP4 p hc))
+  have ha₀ := fun (p : BdryParamsEdge_BSTD1) (hc : C4 p) =>
+    (Classical.choose_spec (Classical.choose_spec (hP4 p hc))).1
+  have hb₁ := fun (p : BdryParamsEdge_BSTD1) (hc : C4 p) =>
+    (Classical.choose_spec (Classical.choose_spec (hP4 p hc))).2.1
+  have hP := fun (p : BdryParamsEdge_BSTD1) (hc : C4 p) =>
+    (Classical.choose_spec (Classical.choose_spec (hP4 p hc))).2.2
   let A0 : BdryParamsEdge_BSTD1 → ℝ := fun p => if hc : C4 p then a₀ p hc else 1
   let B1 : BdryParamsEdge_BSTD1 → ℝ := fun p => if hc : C4 p then b₁ p hc else 1
   -- `w₀ (… σ Λ)`
@@ -372,7 +399,11 @@ theorem exists_bdryThresholds_BSTD1 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     hP p.toBdryParamsEdge_BSTD1 hc.1 p.σ hc.2.1.1 hc.2.1.2.1 hc.2.1.2.2.1
       ((hc.2.1.2.2.2).trans_eq (dite_eq_left hc.1)) p.Λ hc.2.2.1 hc.2.2.2.1 hc.2.2.2.2.1
       hc.2.2.2.2.2.1 hc.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.2
-  choose w₀ hw₀ hP using hP5
+  let w₀ (p : BdryParamsLip_BSTD1) (hc : C5 p) := Classical.choose (hP5 p hc)
+  have hw₀ := fun (p : BdryParamsLip_BSTD1) (hc : C5 p) =>
+    (Classical.choose_spec (hP5 p hc)).1
+  have hP := fun (p : BdryParamsLip_BSTD1) (hc : C5 p) =>
+    (Classical.choose_spec (hP5 p hc)).2
   let W0 : BdryParamsLip_BSTD1 → ℝ := fun p => if hc : C5 p then w₀ p hc else 1
   -- `bd₀ (… w)`
   let C6 : BdryParamsVol_BSTD1 → Prop := fun p =>
@@ -381,7 +412,11 @@ theorem exists_bdryThresholds_BSTD1 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
   have hP6 : ∀ (p : BdryParamsVol_BSTD1) (hc : C6 p), _ := fun p hc =>
     hP p.toBdryParamsLip_BSTD1 hc.1 p.w hc.2.1 ((hc.2.2.1).trans_eq (dite_eq_left hc.1))
       hc.2.2.2
-  choose bd₀ hbd₀ hP using hP6
+  let bd₀ (p : BdryParamsVol_BSTD1) (hc : C6 p) := Classical.choose (hP6 p hc)
+  have hbd₀ := fun (p : BdryParamsVol_BSTD1) (hc : C6 p) =>
+    (Classical.choose_spec (hP6 p hc)).1
+  have hP := fun (p : BdryParamsVol_BSTD1) (hc : C6 p) =>
+    (Classical.choose_spec (hP6 p hc)).2
   let BD : BdryParamsVol_BSTD1 → ℝ := fun p => if hc : C6 p then bd₀ p hc else 1
   -- `b₀ (… b σs vs)`
   let C7 : BdryParamsSlim_BSTD1 → Prop := fun p =>
@@ -395,7 +430,11 @@ theorem exists_bdryThresholds_BSTD1 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
       ((hc.2.1.2.2.2.1).trans_eq (dite_eq_left hc.1.1.1)) hc.2.1.2.2.2.2.1
       ((hc.2.1.2.2.2.2.2).trans_eq (dite_eq_left hc.1)) p.σs p.vs hc.2.2.1 hc.2.2.2.1
       hc.2.2.2.2
-  choose b₀ hb₀ hP using hP7
+  let b₀ (p : BdryParamsSlim_BSTD1) (hc : C7 p) := Classical.choose (hP7 p hc)
+  have hb₀ := fun (p : BdryParamsSlim_BSTD1) (hc : C7 p) =>
+    (Classical.choose_spec (hP7 p hc)).1
+  have hP := fun (p : BdryParamsSlim_BSTD1) (hc : C7 p) =>
+    (Classical.choose_spec (hP7 p hc)).2
   let BZ : BdryParamsSlim_BSTD1 → ℝ := fun p => if hc : C7 p then b₀ p hc else 1
   -- `εr, δ', Λz (… β ζ cap)`
   let C8 : BdryParamsZero_BSTD1 → Prop := fun p =>
@@ -407,7 +446,23 @@ theorem exists_bdryThresholds_BSTD1 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     hP p.toBdryParamsSlim_BSTD1 hc.1 p.β hc.2.1.1 hc.2.1.2.1
       ((hc.2.1.2.2.1).trans_eq (dite_eq_left hc.1)) hc.2.1.2.2.2.1 hc.2.1.2.2.2.2 p.ζ p.cap
       hc.2.2.1 hc.2.2.2.1 hc.2.2.2.2
-  choose εr δ' Λ' hεr hεr4 hεrcap hδ' hΛ' hP using hP8
+  let εr (p : BdryParamsZero_BSTD1) (hc : C8 p) := Classical.choose (hP8 p hc)
+  let δ' (p : BdryParamsZero_BSTD1) (hc : C8 p) :=
+    Classical.choose (Classical.choose_spec (hP8 p hc))
+  let Λ' (p : BdryParamsZero_BSTD1) (hc : C8 p) :=
+    Classical.choose (Classical.choose_spec (Classical.choose_spec (hP8 p hc)))
+  have hεr := fun (p : BdryParamsZero_BSTD1) (hc : C8 p) =>
+    (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec (hP8 p hc)))).1
+  have hεr4 := fun (p : BdryParamsZero_BSTD1) (hc : C8 p) =>
+    (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec (hP8 p hc)))).2.1
+  have hεrcap := fun (p : BdryParamsZero_BSTD1) (hc : C8 p) =>
+    (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec (hP8 p hc)))).2.2.1
+  have hδ' := fun (p : BdryParamsZero_BSTD1) (hc : C8 p) =>
+    (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec (hP8 p hc)))).2.2.2.1
+  have hΛ' := fun (p : BdryParamsZero_BSTD1) (hc : C8 p) =>
+    (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec (hP8 p hc)))).2.2.2.2.1
+  have hP := fun (p : BdryParamsZero_BSTD1) (hc : C8 p) =>
+    (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec (hP8 p hc)))).2.2.2.2.2
   let ER : BdryParamsZero_BSTD1 → ℝ := fun p =>
     if hc : C8 p then εr p hc else if 0 < p.cap then min (1 / 8) (p.cap / 2) else 1 / 8
   let DP : BdryParamsZero_BSTD1 → ℝ := fun p => if hc : C8 p then δ' p hc else 1

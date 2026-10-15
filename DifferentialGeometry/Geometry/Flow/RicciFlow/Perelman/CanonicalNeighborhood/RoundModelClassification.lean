@@ -184,7 +184,7 @@ theorem roundComponent_of_shrinkingSphericalSpaceFormFlow
     have hcEq : c = F.S.scalar t x * (4 * (T - t)) / 6 := by
       rw [hQa]; ring
     rw [hcEq]
-    field_simp
+    ring
   case metric_bounds =>
     intro z v
     have hmap : ((↑(PartialDiffeomorph.refl (I := I3) F.M).toPartialEquiv) : F.M → F.M) = id := by

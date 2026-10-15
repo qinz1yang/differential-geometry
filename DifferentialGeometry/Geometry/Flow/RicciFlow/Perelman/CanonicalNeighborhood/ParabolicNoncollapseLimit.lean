@@ -138,22 +138,22 @@ theorem ConvergesOn.isKappaNoncollapsed_of_isParabolicallyRmControlled
   have hepsK : 40 * eps ≤ 1 / r ^ 2 := by
     have h1 : eps ≤ 1 / (40 * r ^ 2) := min_le_right _ _
     have h2 : 40 * (1 / (40 * r ^ 2)) = 1 / r ^ 2 := by field_simp
-    linarith
+    linarith only [h1, h2]
   have hev := hconv (riemannianClosedBallOf (S.base.metric t) p r) (hcpt r) (t - r ^ 2) t
-    (by linarith) hB.1 2 eps heps
+    (by linarith only [hr2]) hB.1 2 eps heps
   obtain ⟨i, ⟨hwin, hsrc, ⟨C⟩⟩, hk⟩ := (hev.and hseq).exists
-  have httimes : t ∈ Icc (t - r ^ 2) t := ⟨by linarith, le_rfl⟩
+  have httimes : t ∈ Icc (t - r ^ 2) t := ⟨by linarith only [hr2], le_rfl⟩
   have hti : t ∈ (X.interval (f i)).carrier := hwin httimes
   let G := F.partialDiffeomorph i
   let τ : (X.interval (f i)).FlowTime := ⟨t, hti⟩
   let Bi : FlowMetricBall (X.term (f i)).S τ := ⟨G p, r / 5, by positivity⟩
   have hsmall : riemannianClosedBallOf (S.base.metric t) p (r / 4) ⊆
       riemannianClosedBallOf (S.base.metric t) p r :=
-    riemannianClosedBallOf_mono _ _ (by linarith)
+    riemannianClosedBallOf_mono _ _ (by linarith only [hr])
   have hsmallB : riemannianClosedBallOf (S.base.metric t) p (r / 4) ⊆ B.set := by
     intro y hy
     change riemannianEDistOf (S.base.metric t) p y < ENNReal.ofReal r
-    exact lt_of_le_of_lt hy ((ENNReal.ofReal_lt_ofReal_iff hr).mpr (by linarith))
+    exact lt_of_le_of_lt hy ((ENNReal.ofReal_lt_ofReal_iff hr).mpr (by linarith only [hr]))
   have hcap : riemannianBallOf ((X.term (f i)).S.base.metric t) (G p) (r / 5) ⊆
       (G : P.M → (X.term (f i)).M) '' riemannianClosedBallOf (S.base.metric t) p (r / 4) := by
     have hcap := ball_subset_image_of_metric_lower_crossModel (S.base.metric t)
@@ -165,12 +165,12 @@ theorem ConvergesOn.isKappaNoncollapsed_of_isParabolicallyRmControlled
         rw [C.pullback_eq t y hy' (fun _ => v)] at he
         have h0 := inner_self_nonneg (S.base.metric t) y v
         change (1 - eps) * (S.base.metric t).inner y v v ≤ _ at he
-        nlinarith)
+        nlinarith only [he, h0, heps10])
     have hrad : r / 4 / (5 / 4) = r / 5 := by ring
     rwa [hrad] at hcap
   have hsub : Icc (t - (r / 5) ^ 2) t ⊆ Icc (t - r ^ 2) t := by
     intro s hs
-    exact ⟨by nlinarith [hs.1], hs.2⟩
+    exact ⟨by nlinarith only [hs.1, sq_nonneg r], hs.2⟩
   have hBi : Bi.IsParabolicallyRmControlled := by
     refine ⟨fun s hs => hwin (hsub hs), fun s hs z hz => ?_⟩
     obtain ⟨y, hy, rfl⟩ := hcap hz
@@ -183,7 +183,7 @@ theorem ConvergesOn.isKappaNoncollapsed_of_isParabolicallyRmControlled
       rw [hval, le_div_iff₀ hr4]
       change r ^ 4 * normSq0S (S.base.metric s) y 4 (metricRm04At (S.base.metric s) y) ≤ 1
         at hlim
-      linarith
+      linarith only [hlim]
     have htr := C.rmNormSq_image_le_of_rmNormSq_le (S.base.metric t) hcomplete p hr heps.le
       heps10 hepsK le_rfl (hsub hs) (hsrc hyr) hyr hrm
     change (r / 5) ^ 4 * normSq0S ((X.term (f i)).S.base.metric s) (G y) 4
@@ -194,7 +194,7 @@ theorem ConvergesOn.isKappaNoncollapsed_of_isParabolicallyRmControlled
       field_simp
       ring
     have hmul := mul_le_mul_of_nonneg_left htr (by positivity : (0 : ℝ) ≤ (r / 5) ^ 4)
-    linarith
+    linarith only [hmul, hval]
   obtain ⟨hkpos, hvol⟩ := hk.2 τ Bi le_rfl hBi
   refine ⟨by positivity, ?_⟩
   have hV : IsOpen (riemannianBallOf (S.base.metric t) p r) :=
@@ -205,14 +205,16 @@ theorem ConvergesOn.isKappaNoncollapsed_of_isParabolicallyRmControlled
     show riemannianEDistOf (S.base.metric t) p y ≤ ENNReal.ofReal r from le_of_lt hy
   have hKV : riemannianClosedBallOf (S.base.metric t) p (r / 4) ⊆
       riemannianBallOf (S.base.metric t) p r := hsmallB
-  have himg := MetricComparisonOn.volume_image_le G C httimes heps.le (by linarith) hV hballsub
+  have himg := MetricComparisonOn.volume_image_le G C httimes heps.le
+    (by linarith only [heps10]) hV hballsub
     (hballsub.trans hsrc) (hcpt _) hKV
   have hsqrt : Real.sqrt ((1 + eps) ^ Module.finrank ℝ ThreeSpace) ≤ 2 := by
     rw [hdim, Real.sqrt_le_iff]
     refine ⟨by norm_num, ?_⟩
-    have h1 : 1 + eps ≤ 11 / 10 := by linarith
-    have h2 : (1 + eps) ^ 3 ≤ (11 / 10) ^ 3 := pow_le_pow_left₀ (by linarith) h1 3
-    nlinarith
+    have h1 : 1 + eps ≤ 11 / 10 := by linarith only [heps10]
+    have h2 : (1 + eps) ^ 3 ≤ (11 / 10) ^ 3 :=
+      pow_le_pow_left₀ (by linarith only [heps]) h1 3
+    linarith only [h2]
   have hBvol : B.volume = riemannianVolumeMeasure I3 P.M (S.base.metric t)
       (riemannianBallOf (S.base.metric t) p r) := rfl
   have hBivol : Bi.volume = riemannianVolumeMeasure I3 (X.term (f i)).M

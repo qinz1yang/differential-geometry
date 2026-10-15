@@ -220,8 +220,10 @@ def sphereGlobalFaceLinkW :
 
 theorem sphereRim_target_in_tubeW (h : Fin 2) (b : Bool) :
     (circRim (finTwoEquiv h) b).target ⊆
-      Subtype.val '' (sphereCircleProj ⁻¹' circTubeBaseW (sphereEdgeEndEquiv (h, b))) :=
-  (sphereRim_target_in_tube h b).trans (image_mono (preimage_mono (circTubeBase_subset_W _)))
+      Subtype.val '' (sphereCircleProj ⁻¹' circTubeBaseW (sphereEdgeEndEquiv (h, b))) := by
+  intro x hx
+  rcases sphereRim_target_in_tube h b hx with ⟨y, hy, rfl⟩
+  exact ⟨y, circTubeBase_subset_W (sphereEdgeEndEquiv (h, b)) hy, rfl⟩
 
 /-- **The S³ labelled corner compatibility for the wide rows.** -/
 def sphereLabelledCompatibilityW :

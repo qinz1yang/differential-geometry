@@ -296,9 +296,9 @@ theorem hTrace_S150
       B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧
         ‖x.val‖ < Dcap - 1 + 1 ∧
         s.time - (sliceHistoryR_O3 F s).time j.succ ≤
-          θ * (((records j hj).static b).neck.scale)⁻¹ :=
-    fun ⟨j, hj, hl, B, b, x, he, hx, hag⟩ =>
-      hnc ⟨j, hj, hl, B, b, x, he, by linarith only [hx], hag⟩
+          θ * (((records j hj).static b).neck.scale)⁻¹ := by
+    rintro ⟨j, hj, hl, B, b, x, he, hx, hag⟩
+    exact hnc ⟨j, hj, hl, B, b, x, he, by linarith only [hx], hag⟩
   obtain ⟨a, ha, hau, XT, hXT⟩ := centreTrace_S138 Hp hP2 s (Dc := Dcap - 1) (T₀ := T₀) (θ := θ)
     (c₀ := c₀) (ρ := ρ) (L := L) (C0 := C0') pp records hc₀ hC0'1 hρ hρN hL0 hLs hLy hLb hLc hcap
     hscale _ hx0 hnc'

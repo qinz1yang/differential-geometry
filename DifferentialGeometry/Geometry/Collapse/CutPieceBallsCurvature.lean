@@ -182,11 +182,9 @@ theorem metricRm04StandardAt_cutPieceMap_interior
     (isLocalDiffeomorph_subtype_val _) z X Y Z T
   have h2 := metricRm04StandardAt_localPullMetric g
     (cutPieceInteriorMap D i) (isLocalDiffeomorph_cutPieceInteriorMap D i) z X Y Z T
-  rw [localPullMetric_subtype_val_eq_cutPiece g D i h hind] at h1
-  rw [mfderiv_subtype_val_apply, mfderiv_subtype_val_apply, mfderiv_subtype_val_apply,
+  simp only [localPullMetric_subtype_val_eq_cutPiece g D i h hind,
     mfderiv_subtype_val_apply] at h1
-  rw [mfderiv_cutPieceInteriorMap_apply, mfderiv_cutPieceInteriorMap_apply,
-    mfderiv_cutPieceInteriorMap_apply, mfderiv_cutPieceInteriorMap_apply] at h2
+  simp only [mfderiv_cutPieceInteriorMap_apply] at h2
   exact h1.symm.trans h2
 
 /-- At an interior point of the piece the curvature tensor of `h` is the pull-back of that of

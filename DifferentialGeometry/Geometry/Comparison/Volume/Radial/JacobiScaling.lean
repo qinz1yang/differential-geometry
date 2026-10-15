@@ -808,19 +808,18 @@ theorem radialJacobi_dir_ge_of_scaled_radius_at
         (radialJacobiField (I := I) g p x
           (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1) := by
   intro v hv
-  set w : E := ∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i with hw
+  let w : E := ∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i
   have hsqrt :
       B ≤ Real.sqrt (g.inner (expMap (I := I) g p (show TangentSpace I p from x))
         (radialJacobiField (I := I) g p x w 1)
         (radialJacobiField (I := I) g p x w 1)) := by
     exact radialJacobi_one_ge_of_scaled_radius_at (I := I) g p x w ha hK hb h1b hγ
       hcard F hpar hON hFdiff (hJdiff v hv) (hDJdiff v hv) (hODE v hv)
-      hderivRadius hx (by simpa [hw] using hscaledSmall v hv)
-      (by simpa [hw] using hmodel v hv) hxrad
-  set q := expMap (I := I) g p (show TangentSpace I p from x) with hq
-  set J : TangentSpace I q := radialJacobiField (I := I) g p x w 1 with hJdef
+      hderivRadius hx (hscaledSmall v hv) (hmodel v hv) hxrad
+  let q := expMap (I := I) g p (show TangentSpace I p from x)
+  let J : TangentSpace I q := radialJacobiField (I := I) g p x w 1
   have hsq : B ^ 2 ≤ (Real.sqrt (g.inner q J J)) ^ 2 := by
-    exact (sq_le_sq₀ hB_nonneg (Real.sqrt_nonneg _)).2 (by simpa [q, J] using hsqrt)
+    exact (sq_le_sq₀ hB_nonneg (Real.sqrt_nonneg _)).2 hsqrt
   have hJ_nonneg : 0 ≤ g.inner q J J := by
     rcases eq_or_ne J 0 with hJ | hJ
     · rw [hJ]
@@ -830,7 +829,7 @@ theorem radialJacobi_dir_ge_of_scaled_radius_at
       rw [hzero]
       rfl
     · exact (g.pos q J hJ).le
-  simpa [q, J, hw] using hsq.trans_eq (Real.sq_sqrt hJ_nonneg)
+  exact hsq.trans_eq (Real.sq_sqrt hJ_nonneg)
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [T2Space M] [SigmaCompactSpace M] in

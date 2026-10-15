@@ -191,7 +191,6 @@ theorem eigenvectorChartRHS_memLp_weighted
               (tensorResolventL2_isCompactOperator (I := I) (M := M)
                 g r s) i) α P₀ :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) 2 μw := by
-    rw [hμw_def]
     exact tensorL2ChartComponent_memLp_weighted (I := I) (M := M) g r s
       (tensorResolventEigenbasisVec (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M)
@@ -204,7 +203,6 @@ theorem eigenvectorChartRHS_memLp_weighted
             g r s i α P :
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) 2 μw := by
     intro P Q
-    rw [hμw_def]
     have h_aezero :
         ∀ᵐ y ∂((chartPulledWeightedMeasure (I := I) g α).restrict
             (chartTargetEuclid (I := I) (M := M) α)),
@@ -234,7 +232,6 @@ theorem eigenvectorChartRHS_memLp_weighted
             g r s i α P :
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) 2 μw := by
     intro P Q
-    rw [hμw_def]
     have h_aezero :
         ∀ᵐ y ∂((chartPulledWeightedMeasure (I := I) g α).restrict
             (chartTargetEuclid (I := I) (M := M) α)),
@@ -258,12 +255,10 @@ theorem eigenvectorChartRHS_memLp_weighted
       h_aezero
   have h_prc : MemLp (covPrincipalRotationCoeffLimit (I := I) (M := M)
       g r s i α P₀) 2 μw := by
-    rw [hμw_def]
     exact covPrincipalRotationCoeffLimit_memLp_weighted
       (I := I) (M := M) g r s i α P₀
   have h_lov : MemLp (covLowerOrderRotationValueCoeffLimit
       (I := I) (M := M) g r s i α P₀) 2 μw := by
-    rw [hμw_def]
     exact covLowerOrderRotationValueCoeffLimit_memLp_weighted
       (I := I) (M := M) g r s i α P₀
   have h_gradDiv : MemLp
@@ -271,7 +266,6 @@ theorem eigenvectorChartRHS_memLp_weighted
         (∑ l : Fin (Module.finrank ℝ E),
           weightedGradCoeffDivLimit (I := I) (M := M)
             g r s i α P₀ l y)) 2 μw := by
-    rw [hμw_def]
     have h_div_sum : MemLp
         (fun y => ∑ l : Fin (Module.finrank ℝ E),
           weightedGradCoeffDivLimit (I := I) (M := M)
@@ -304,7 +298,6 @@ theorem eigenvectorChartRHS_memLp_weighted
       (fun y => (1 / densityOnEuclid (I := I) g α y) *
         crossRightGradCoeffDivLimit (I := I) (M := M)
           g r s i α P₀ y) 2 μw := by
-    rw [hμw_def]
     have h_aezero :
         ∀ᵐ y ∂((chartPulledWeightedMeasure (I := I) g α).restrict
             (chartTargetEuclid (I := I) (M := M) α)),
@@ -350,21 +343,10 @@ theorem eigenvectorChartRHS_memLp_weighted
       (fun P _ => memLp_finsetSum (μ := μw)
         (Finset.univ : Finset (TensorCompIdx (E := E) r s))
         (fun Q _ => h_crossRight P Q))
-  have h_total :
-      MemLp (eigenvectorChartRHS (I := I) (M := M) g r s i α P₀) 2
-        μw := by
-    have h_bracket :=
-      ((((((h_uchart.sub h_crossLeft_sum).add h_crossRight_sum).sub h_prc).sub
-        h_lov).add h_gradDiv).sub h_crossRightDiv)
-    have h_assembled := h_bracket.const_mul (i.fst.val)⁻¹
-    refine h_assembled.ae_eq ?_
-    refine Filter.Eventually.of_forall (fun y => ?_)
-    simp only [eigenvectorChartRHS, eigenvectorChartRHSNumerator,
-      eigenvectorChartComponentFun, eigenvectorChartCrossLeftContraction,
-      eigenvectorChartCrossRightContraction, eigenvectorChartWeightedDivergence,
-      eigenvectorChartCrossRightDivergence, Pi.add_apply, Pi.sub_apply]
-  rw [hμw_def] at h_total
-  exact h_total
+  have h_bracket :=
+    ((((((h_uchart.sub h_crossLeft_sum).add h_crossRight_sum).sub h_prc).sub
+      h_lov).add h_gradDiv).sub h_crossRightDiv)
+  exact h_bracket.const_mul (i.fst.val)⁻¹
 
 end TensorSpectral
 end Parabolic

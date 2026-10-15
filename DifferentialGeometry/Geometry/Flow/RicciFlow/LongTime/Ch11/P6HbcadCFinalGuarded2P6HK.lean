@@ -222,18 +222,18 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_guarded2_P6HK {eps C1' C2' : ℝ} 
   have hRt : Tendsto R atTop atTop := tendsto_atTop_mono hRn1 hnat
   have hm1 : (1 : ℝ) ≤ max (Ctime' : ℝ) 1 := le_max_right _ _
   have hc1 : 1 / (2 * max (Ctime' : ℝ) 1) ≤ 1 := by
-    rw [div_le_one (by linarith)]
-    linarith
+    rw [div_le_one (by linarith only [hm1])]
+    linarith only [hm1]
   have hφt : Tendsto φ atTop atTop := hφ.tendsto_atTop
   have hX1 : (1 : ℝ) ≤ max B 0 - σ₁ + 1 := by
-    have := le_max_right B 0
-    linarith
+    linarith only [le_max_right B 0, h12, hσ₂]
   filter_upwards [Filter.Eventually.filter_mono hφt (hRt.eventually_ge_atTop (2500 * MC / rX ^ 2)),
     Filter.Eventually.filter_mono hφt (hL.eventually_ge_atTop
       (4 * (Dd + max Rad 0 + ρg) + 4 * (2 + 16 * Real.sqrt MC) + 4)),
     Filter.Eventually.filter_mono hφt
       (hL.eventually_ge_atTop (max (2 * max Rad 0) (max B 0 - σ₁ + 1))),
-    Filter.Eventually.filter_mono hφt (hwin (max B 0 - σ₁ + 1) (by linarith)),
+    Filter.Eventually.filter_mono hφt
+      (hwin (max B 0 - σ₁ + 1) (zero_lt_one.trans_le hX1)),
     Filter.Eventually.filter_mono hφt hκRF, Filter.Eventually.filter_mono hφt hdistσ,
     Filter.Eventually.filter_mono hφt (hT₀ (max B 0 - σ₁ + 1)),
     Filter.Eventually.filter_mono hφt (hnat.eventually_ge_atTop 9),
@@ -251,11 +251,11 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_guarded2_P6HK {eps C1' C2' : ℝ} 
   rw [hG n] at hwseed hwnear hRw ⊢
   have hRn := hR n
   have hLX : max B 0 - σ₁ + 1 ≤ L n := (le_max_right _ _).trans hLn
-  have hL0 : 0 ≤ L n := by linarith
+  have hL0 : 0 ≤ L n := zero_le_one.trans (hX1.trans hLX)
   have hRad : 2 * max Rad 0 ≤ L n := (le_max_left _ _).trans hLn
   have hvσ : v ≤ (σ n : ℝ) := by
     have : σ₂ / R n < 0 := div_neg_of_neg_of_pos hσ₂ hRn
-    linarith
+    linarith only [hvσ2, this]
   have hwinB : ∀ τ : ℝ, v - B / (((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n)
     le_rfl).flow.scalar v w ≤ τ →
       (aSeed n : ℝ) ≤ τ ∧ (σ n : ℝ) - L n ^ 2 / R n ≤ τ := fun τ hτ => by
@@ -264,7 +264,7 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_guarded2_P6HK {eps C1' C2' : ℝ} 
   have hwin0 : (aSeed n : ℝ) ≤ v ∧ (σ n : ℝ) - L n ^ 2 / R n ≤ v := by
     have hX0 : max 0 0 - σ₁ + 1 ≤ max B 0 - σ₁ + 1 := by
       rw [max_self]
-      linarith [le_max_right B 0]
+      linarith only [le_max_right B 0]
     obtain ⟨e1, e2⟩ := window_P6L3 (B := 0) (τ := v) hRn hRw hvσ1 (by simp) hX0 hX1 hLX
     exact ⟨hwn.trans e1, e2⟩
   have hCg0 : 0 < Cg := lt_of_lt_of_le one_pos hCg

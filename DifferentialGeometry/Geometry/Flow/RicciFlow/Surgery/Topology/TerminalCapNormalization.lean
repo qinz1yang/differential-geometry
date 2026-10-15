@@ -104,7 +104,7 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_canonical_caps
   have hC2 : 0 < C2 := zero_lt_one.trans_le (W 0).one_le_comparison_constant
   let qmin := metricScalarAt L.metric x / (2 * C2)
   let qmax := C2 * (metricScalarAt L.metric x + 1)
-  have hqmin : 0 < qmin := by dsimp only [qmin]; positivity
+  have hqmin : 0 < qmin := div_pos hx (mul_pos (by norm_num) hC2)
   have hrange : ∀ᶠ n in atTop, qmin ≤ G.flow.scalar (τ n) (v n) ∧
       G.flow.scalar (τ n) (v n) ≤ qmax := by
     filter_upwards [hτ.eventually (L.eventually_scalar_range_on_canonical_domains
@@ -112,7 +112,8 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_canonical_caps
     exact hn (W n) (v n) (hvW n)
   have hclose := hτ.eventually (L.eventually_scalar_close_on_compact hK (half_pos hqmin))
   obtain ⟨n₀, hn₀⟩ := eventually_atTop.mp (hcapture.and (hrange.and hclose))
-  have hsub (n : ℕ) := (hn₀ (n + n₀) (by omega)).1
+  have htail (n : ℕ) := hn₀ (n + n₀) (Nat.le_add_left n₀ n)
+  have hsub (n : ℕ) := (htail n).1
   have hregv (n : ℕ) : v (n + n₀) ∈ G.terminalRegularRegion := by
     obtain ⟨y, hy, he⟩ := hsub n (Or.inl (hvW (n + n₀)))
     exact he ▸ y.property
@@ -122,10 +123,10 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_canonical_caps
     have he' : y = v' n := Subtype.ext he
     exact he' ▸ hy
   have hpositive (n : ℕ) : 0 < metricScalarAt L.metric (v' n) := by
-    have hr := (hn₀ (n + n₀) (by omega)).2.1.1
-    have he := abs_lt.mp ((hn₀ (n + n₀) (by omega)).2.2 (v' n) (hvK n))
+    have hr := (htail n).2.1.1
+    have he := abs_lt.mp ((htail n).2.2 (v' n) (hvK n))
     change qmin ≤ metricScalarAt (G.flow.base.metric (τ (n + n₀))) (v' n).val at hr
-    linarith [he.2]
+    linarith only [hqmin, hr, he.2]
   have hwindow (n : ℕ) (z : neckBuffer δ) :
       (neck (n + n₀)).map z.val ∈ Subtype.val '' K := by
     apply hsub n
@@ -133,10 +134,10 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_canonical_caps
     refine ⟨z.val, ⟨mem_univ _, ?_, ?_⟩, rfl⟩
     · have hz := z.property.1
       change -δ⁻¹ - 1 < z.val.2 at hz
-      linarith
+      linarith only [hz, hfit]
     · have hz := z.property.2
       change z.val.2 < δ⁻¹ + 1 at hz
-      linarith
+      linarith only [hz, hfit]
   have hregular (n : ℕ) (z : neckBuffer δ) :
       (neck (n + n₀)).map z.val ∈ G.terminalRegularRegion := by
     obtain ⟨y, hy, he⟩ := hwindow n z
@@ -145,7 +146,7 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_canonical_caps
     (hτ.comp (tendsto_add_atTop_nat n₀)) v' hpositive hδ hδ1 hepsδ hfit k hk
     (fun n => neck (n + n₀)) hregular hK
     (Eventually.of_forall fun n z _ => hwindow n z) hqmin
-    (Eventually.of_forall fun n => (hn₀ (n + n₀) (by omega)).2.1)
+    (Eventually.of_forall fun n => (htail n).2.1)
   obtain ⟨n₁, hn₁⟩ := eventually_atTop.mp hout
   apply eventually_atTop.mpr
   refine ⟨n₀ + n₁, ?_⟩

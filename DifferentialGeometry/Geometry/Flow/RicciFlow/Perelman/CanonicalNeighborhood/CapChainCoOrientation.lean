@@ -48,17 +48,28 @@ def CylinderAxiallyIncreasing (Ψ : PartialDiffeomorph IC IC Cylinder Cylinder �
 def CylinderCoOriented (Ψ : PartialDiffeomorph IC IC Cylinder Cylinder ∞) : Prop :=
   CylinderFiberPreserving Ψ ∧ CylinderFiberPreserving Ψ.symm ∧ CylinderAxiallyIncreasing Ψ
 
+private theorem cylinder_axial_differentiableAt
+    (Ψ : PartialDiffeomorph IC IC Cylinder Cylinder ∞) {y : Cylinder} (hy : y ∈ Ψ.source) :
+    DifferentiableAt ℝ (fun a : ℝ => (Ψ (y.1, a)).2) y.2 := by
+  have hcurve : ContMDiffAt 𝓘(ℝ, ℝ) IC ∞ (fun a : ℝ => (y.1, a)) y.2 :=
+    (contMDiffAt_const (c := y.1)).prodMk contMDiffAt_id
+  have hmap : ContMDiffAt IC IC ∞ (Ψ : Cylinder → Cylinder) y :=
+    Ψ.contMDiffOn_toFun.contMDiffAt (Ψ.open_source.mem_nhds hy)
+  exact (((hmap.comp y.2 hcurve).snd).mdifferentiableAt (by simp)).differentiableAt
+
 theorem CylinderCoOriented.axial_fderiv_symm_pos {Ψ : PartialDiffeomorph IC IC Cylinder Cylinder ∞}
     (h : CylinderCoOriented Ψ) {z : Cylinder} (hz : z ∈ Ψ.target) :
     0 < fderiv ℝ (fun a : ℝ => (Ψ.symm (z.1, a)).2) z.2 1 := by
   have hmem : Ψ.symm z ∈ Ψ.source := Ψ.map_target' hz
-  have hG : 0 < fderiv ℝ (fun b : ℝ => (Ψ ((Ψ.symm z).1, b)).2) (Ψ.symm z).2 1 :=
+  let η : ℝ → ℝ := fun a => (Ψ.symm (z.1, a)).2
+  let G : ℝ → ℝ := fun b => (Ψ ((Ψ.symm z).1, b)).2
+  have hG : 0 < fderiv ℝ G (η z.2) 1 :=
     h.2.2 (Ψ.symm z) hmem
   have hcont : ∀ᶠ a : ℝ in 𝓝 z.2, (z.1, a) ∈ Ψ.target := by
     have hpre : {a : ℝ | (z.1, a) ∈ Ψ.target} ∈ 𝓝 z.2 :=
       (Ψ.open_target.preimage (Continuous.prodMk_right z.1)).mem_nhds (by simpa using hz)
     exact Filter.eventually_of_mem hpre fun _ ha => ha
-  have hev : (fun a : ℝ => (Ψ ((Ψ.symm z).1, (Ψ.symm (z.1, a)).2)).2) =ᶠ[𝓝 z.2]
+  have hev : (G ∘ η) =ᶠ[𝓝 z.2]
       fun a : ℝ => a := by
     refine Filter.eventually_of_mem hcont fun a ha => ?_
     change (Ψ ((Ψ.symm z).1, (Ψ.symm (z.1, a)).2)).2 = a
@@ -66,38 +77,21 @@ theorem CylinderCoOriented.axial_fderiv_symm_pos {Ψ : PartialDiffeomorph IC IC 
       Prod.ext (h.2.1 z a) rfl
     rw [← h1]
     exact congrArg Prod.snd (Ψ.right_inv' ha)
-  have hηdiff : DifferentiableAt ℝ (fun a : ℝ => (Ψ.symm (z.1, a)).2) z.2 := by
-    have hcurve : ContMDiffAt 𝓘(ℝ, ℝ) IC ∞ (fun a : ℝ => (z.1, a)) z.2 :=
-      (contMDiffAt_const (c := z.1)).prodMk contMDiffAt_id
-    have hsymm : ContMDiffAt IC IC ∞ (Ψ.symm : Cylinder → Cylinder) (z.1, z.2) :=
-      Ψ.symm.contMDiffOn_toFun.contMDiffAt (Ψ.open_target.mem_nhds hz)
-    exact (((hsymm.comp z.2 hcurve).snd).mdifferentiableAt (by simp)).differentiableAt
-  have hGdiff : DifferentiableAt ℝ (fun b : ℝ => (Ψ ((Ψ.symm z).1, b)).2) (Ψ.symm z).2 := by
-    have hcurve : ContMDiffAt 𝓘(ℝ, ℝ) IC ∞ (fun b : ℝ => ((Ψ.symm z).1, b)) (Ψ.symm z).2 :=
-      (contMDiffAt_const (c := (Ψ.symm z).1)).prodMk contMDiffAt_id
-    have hΨ : ContMDiffAt IC IC ∞ (Ψ : Cylinder → Cylinder) (Ψ.symm z) :=
-      Ψ.contMDiffOn_toFun.contMDiffAt (Ψ.open_source.mem_nhds hmem)
-    exact (((hΨ.comp (Ψ.symm z).2 hcurve).snd).mdifferentiableAt (by simp)).differentiableAt
-  have hchain := fderiv_comp z.2 hGdiff hηdiff
+  have hηdiff : DifferentiableAt ℝ η z.2 := cylinder_axial_differentiableAt Ψ.symm hz
+  have hGdiff : DifferentiableAt ℝ G (η z.2) := cylinder_axial_differentiableAt Ψ hmem
+  have hchain : fderiv ℝ (G ∘ η) z.2 =
+      (fderiv ℝ G (η z.2)).comp (fderiv ℝ η z.2) := fderiv_comp z.2 hGdiff hηdiff
   have hmul (L : ℝ →L[ℝ] ℝ) (c : ℝ) : L c = c * L 1 := by
     have hc : c = c • (1 : ℝ) := by simp
     conv_lhs => rw [hc]
     rw [map_smul, smul_eq_mul]
-  have hid : (fderiv ℝ ((fun b : ℝ => (Ψ ((Ψ.symm z).1, b)).2) ∘
-      (fun a : ℝ => (Ψ.symm (z.1, a)).2)) z.2) 1 = 1 := by
-    have hfun : ((fun b : ℝ => (Ψ ((Ψ.symm z).1, b)).2) ∘
-        (fun a : ℝ => (Ψ.symm (z.1, a)).2)) =
-        (fun a : ℝ => (Ψ ((Ψ.symm z).1, (Ψ.symm (z.1, a)).2)).2) := rfl
-    rw [hfun, hev.fderiv_eq]
+  have hid : fderiv ℝ (G ∘ η) z.2 1 = 1 := by
+    rw [hev.fderiv_eq]
     simp
-  have hfinal : (fderiv ℝ (fun a : ℝ => (Ψ.symm (z.1, a)).2) z.2 1) *
-      (fderiv ℝ (fun b : ℝ => (Ψ ((Ψ.symm z).1, b)).2) (Ψ.symm z).2 1) = 1 := by
-    have h4 := hid
-    rw [hchain, ContinuousLinearMap.comp_apply] at h4
-    rw [hmul (fderiv ℝ (fun b : ℝ => (Ψ ((Ψ.symm z).1, b)).2) (Ψ.symm z).2)
-      ((fderiv ℝ (fun a : ℝ => (Ψ.symm (z.1, a)).2) z.2) 1)] at h4
-    exact h4
-  exact pos_of_mul_pos_left (by rw [hfinal]; norm_num) (le_of_lt hG)
+  have hfinal : fderiv ℝ η z.2 1 * fderiv ℝ G (η z.2) 1 = 1 := by
+    rw [hchain, ContinuousLinearMap.comp_apply, hmul] at hid
+    exact hid
+  exact pos_of_mul_pos_left (by rw [hfinal]; exact zero_lt_one) (le_of_lt hG)
 
 end CylinderCoOrientation
 

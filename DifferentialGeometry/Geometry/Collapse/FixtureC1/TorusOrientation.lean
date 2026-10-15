@@ -127,10 +127,11 @@ theorem torOrientationVal_chart_OFC (p : Tor_FXC1 Λ) (z : E3)
       Orientation.map (Fin (Module.finrank ℝ E3)) (torChartDeriv_OFC Λ p z).toLinearEquiv
         e3Orientation_OFC := by
   obtain ⟨m, hm⟩ := torPi_eq_iff_FXC1.mp (torPi_torLift_FXC1 Λ (torPi_FXC1 Λ z)).symm
-  rw [torOrientationVal_OFC, hm, torPiDeriv_add_OFC,
+  have hderiv : torPiDeriv_OFC Λ (torLift_FXC1 Λ (torPi_FXC1 Λ z)) =
+      torPiDeriv_OFC Λ z :=
+    (congrArg (torPiDeriv_OFC Λ) hm).trans (torPiDeriv_add_OFC Λ z m)
+  rw [torOrientationVal_OFC, hderiv,
     DifferentialGeometry.VectorBundle.map_orientation_trans]
-  congr 1
-  ext v
   simp only [torChartDeriv_OFC, hz, ↓reduceDIte]
   rfl
 

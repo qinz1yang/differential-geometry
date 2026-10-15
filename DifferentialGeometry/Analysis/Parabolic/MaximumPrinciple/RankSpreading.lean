@@ -1076,7 +1076,9 @@ theorem exists_pos_le_lowerKyFanSum_on_time_interval
   obtain ⟨R, hR⟩ := hA_bound hs hst ht hUcompact
   obtain ⟨Klip, hKlip⟩ := hreactionLip hs hst ht hUcompact R
   let c : ℝ := (Klip : ℝ) + 1
-  have hc : (Klip : ℝ) < c := by dsimp only [c]; linarith
+  have hc : (Klip : ℝ) < c := by
+    dsimp only [c]
+    exact lt_add_of_pos_right _ zero_lt_one
   let f : ℝ → M → ℝ := fun q z => Real.exp (-(c + C) * (q - s)) * b z
   have hfSmooth : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => f p.1 p.2) := by
@@ -1139,7 +1141,7 @@ theorem exists_pos_le_lowerKyFanSum_on_time_interval
     have hbound := mul_le_mul_of_nonneg_left (hbheat q hqT z hbz)
       (Real.exp_pos (-(c + C) * (q - s))).le
     dsimp only [f] at hbound ⊢
-    nlinarith
+    nlinarith only [hbound]
   have hKsetInterior : interior Kset ⊆ I.interior M := by
     rw [I.interior_eq_univ]
     exact subset_univ _
@@ -1151,7 +1153,9 @@ theorem exists_pos_le_lowerKyFanSum_on_time_interval
     hR X reaction hreactionNull
     (fun q hq z hz => hKlip q ⟨hq.1, hq.2.le⟩ z (interior_subset hz))
     f hfSmooth.continuous.continuousOn hfInitial hfBoundary
-    (fun q _ z _ => by dsimp only [f]; fun_prop)
+    (fun q _ z _ =>
+      ((((hasDerivAt_id q).sub_const s).const_mul (-(c + C))).exp.mul_const
+        (b z)).differentiableAt)
     (fun q _ z _ => (hfSlice q).mdifferentiable (by simp) z)
     (fun q _ z _ => gradientFun_mdiffAt (I := I) (G.metric q) (hfSlice q) z)
     hc hfSubsolution
@@ -1164,8 +1168,8 @@ theorem exists_pos_le_lowerKyFanSum_on_time_interval
   have hcc : 0 ≤ c + C := by dsimp only [c]; positivity
   have hexp : Real.exp (-(c + C) * (t - s)) ≤
       Real.exp (-(c + C) * (q - s)) := by
-    apply Real.exp_le_exp.mpr
-    nlinarith [hq.2]
+    exact Real.exp_le_exp.mpr
+      (mul_le_mul_of_nonpos_left (sub_le_sub_right hq.2 s) (neg_nonpos.mpr hcc))
   have hle : η ≤ (k : ℝ) * f q x := by
     dsimp only [η, f]
     exact mul_le_mul_of_nonneg_left

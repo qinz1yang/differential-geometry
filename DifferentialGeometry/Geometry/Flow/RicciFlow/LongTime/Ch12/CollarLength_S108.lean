@@ -127,7 +127,7 @@ theorem collar_length_le_S108 {M : Type*} [TopologicalSpace M] [ChartedSpace Thr
       have h1 : 0 ≤ max 0 (min t z) := le_max_left _ _
       have h2 : max 0 (min t z) ≤ δ⁻¹ := max_le h0.le ((min_le_right _ _).trans hzδ.le)
       change -δ⁻¹ ≤ max 0 (min t z) ∧ max 0 (min t z) ≤ δ⁻¹
-      exact ⟨by linarith, h2⟩
+      exact ⟨(neg_nonpos.mpr h0.le).trans h1, h2⟩
     have hsmall : metricDerivNorm 0 N.normalizedMetric
         (roundCylinderMetric.restrictOpen (neckBuffer δ))
         (roundCylinderMetric.restrictOpen (neckBuffer δ)) (γ t).1 ≤ δ :=
@@ -147,10 +147,11 @@ theorem collar_length_le_S108 {M : Type*} [TopologicalSpace M] [ChartedSpace Thr
       have h3 : h.inner (N.chart (γ t).1) (mfderiv NeckCylinderModel ThreeModel N.chart (γ t).1 V)
           (mfderiv NeckCylinderModel ThreeModel N.chart (γ t).1 V) =
           N.scale⁻¹ * N.normalizedMetric.inner (γ t).1 V V := by
-        rw [hN]; field_simp
-      rw [h3, hone, mul_one] at *
-      rw [div_eq_inv_mul]
-      exact mul_le_mul_of_nonneg_left (by linarith) (inv_nonneg.mpr hq.le)
+        rw [hN, ← mul_assoc, inv_mul_cancel₀ (ne_of_gt hq), one_mul]
+      rw [hone, mul_one] at hb
+      rw [h3, div_eq_inv_mul]
+      exact mul_le_mul_of_nonneg_left
+        (hb.trans (by linarith only [hδ1])) (inv_nonneg.mpr hq.le)
     rw [hD, hV]
     rw [← ofReal_norm, norm_eq_sqrt_real_inner]
     exact ENNReal.ofReal_le_ofReal (Real.sqrt_le_sqrt hin)

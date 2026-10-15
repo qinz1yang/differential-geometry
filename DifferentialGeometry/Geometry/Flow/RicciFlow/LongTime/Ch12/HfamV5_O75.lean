@@ -297,7 +297,15 @@ theorem hfam_v5_O75 {P : OrientedThreeStage.{u}} {g : P.Metric}
               ballVolume (scaleMetric t⁻¹ (inv_pos.mpr ht0) (postMetric F.observation t)) p r →
             ∃ (i : Fin count) (hi : start i ≤ t),
               p ∈ map i t hi '' riemannianBallOf (model i).metric (model i).basepoint w'⁻¹) :=
-  hfam_O33 F K hHG03 (fun hneg => exists_disjoint_family_of_steps_v5_O75 F K Kth hKth Hp hdec hneg hHG03 (hone hneg) hDold
-    (hextract hneg) (hstep_O44 F K hHG03 HLOW) hvolw) (cover_event_O33 F K)
+  by
+    refine hfam_O33 F K hHG03 ?_ ?_
+    · intro hneg
+      refine exists_disjoint_family_of_steps_v5_O75 F K Kth hKth Hp hdec hneg hHG03 ?_ ?_ ?_ ?_ ?_
+      · exact hone hneg
+      · exact hDold
+      · exact hextract hneg
+      · exact hstep_O44 F K hHG03 HLOW
+      · exact hvolw
+    · exact cover_event_O33 F K
 
 end GC.LongTime.Ch12

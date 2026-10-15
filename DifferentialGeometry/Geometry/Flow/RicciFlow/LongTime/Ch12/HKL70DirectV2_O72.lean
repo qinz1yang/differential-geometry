@@ -151,7 +151,7 @@ theorem sliceBound_kcan_O72 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   have hspec := (hKcap A hA).choose_spec.choose_spec.choose_spec
   have hθ : 0 < (hKcap A hA).choose_spec.choose_spec.choose := hspec.2.1
   obtain ⟨ε₀, hε₀, hsc⟩ := exists_presented_cap_scalar_lower_bound_of_canonical_window_core.{u}
-    (StandardCap.transitionEnd + 1) (by linarith)
+    (StandardCap.transitionEnd + 1) (by linarith only [hTE])
   have hζ : 0 < min (1 / 2 : ℝ) ε₀ := lt_min (by norm_num) hε₀
   choose T5 hT5 using fun m : ℕ =>
     hP5 (32 * (StandardCap.transitionEnd + 1 + m + 1 + 4 * A) + 2) (min (1 / 2) ε₀) 2 hζ
@@ -174,7 +174,7 @@ theorem sliceBound_kcan_O72 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     have hle : M ≤ mn n := Nat.le_findGreatest hnM hPM
     have hle' : (M : ℝ) ≤ (mn n : ℝ) := by exact_mod_cast hle
     simp only [D, h0, ↓reduceIte]
-    linarith
+    linarith only [hTE, hM, hle']
   have hq : ∀ i, (Hp.parameters.neckRadius (s i).time ^ 2)⁻¹ ≤
       (sliceSlabR_O3 F (s i)).flow.scalar (s i).time (y i) := fun i => by
     rw [slice_flow_scalar_O51]; exact h2 i
@@ -193,7 +193,7 @@ theorem sliceBound_kcan_O72 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   refine exists_normalized_scalar_bound_of_chain_traces_kcan_O67
     (fun i => sliceHistoryR_O3 F (s i)) (fun i => (s i).time) (fun i => sliceSlabR_O3 F (s i))
     (fun i => sliceSlabR_initial_O3 F (s i)) (fun i => slice_precedingR_O3 F (s i)) Ctime
-    ⟨Hp.C2, by linarith [Hp.C2_ge_one]⟩ (fun i => (Hp.parameters.neckRadius (s i).time ^ 2)⁻¹)
+    ⟨Hp.C2, zero_le_one.trans Hp.C2_ge_one⟩ (fun i => (Hp.parameters.neckRadius (s i).time ^ 2)⁻¹)
     (fun i => inv_pos.mpr (pow_pos (Hp.parameters.neckRadius_pos _ (s i).positive.le) 2))
     (fun i j w t ht hw => sliceHistory_eventSlabsDerivative_O3 Hp (s i) Ctime _ hP2 le_rfl j
       (Fin.castSucc_lt_last j) w t ht hw)
@@ -221,8 +221,8 @@ theorem sliceBound_kcan_O72 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
         ∑ k ∈ Finset.range (N + 1), δ' k := by
     have hsum : 0 ≤ ∑ k ∈ Finset.range (N + 1), δ' k :=
       Finset.sum_nonneg fun k hk => (hδ k (Nat.lt_succ_iff.mp (Finset.mem_range.mp hk))).le
-    positivity
-  have hDn : 0 < D i := by linarith
+    exact mul_nonneg (mul_nonneg (Real.sqrt_nonneg _) (Real.exp_pos _).le) hsum
+  have hDn : 0 < D i := by linarith only [hTE, hX, hDi]
   have h0 : Pn i 0 := by
     by_contra h0
     simp only [D, h0, ↓reduceIte] at hDn
@@ -242,20 +242,23 @@ theorem sliceBound_kcan_O72 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
       GeometricCutoffRecord (sliceHistoryR_O3 F (s i)).toHistory j p := fun j hj =>
     H₀.geometricCutoffRecordOfPrefix k₀
       (recs (Fin.castLE (Nat.le_of_lt_succ k₀.isLt) j) (by
-        have h' : T5 (mn i) ≤ (sliceHistoryR_O3 F (s i)).time j.succ := by linarith
+        have h' : T5 (mn i) ≤ (sliceHistoryR_O3 F (s i)).time j.succ := by
+          linarith only [hT5le, hj]
         exact h'))
   have hcan : ∀ j hj b, ((records j hj).static b).hasCanonicalWindow := fun j hj b =>
     linkedCanonicalWindow_hasCanonicalWindow_O2 _ (hlink _ _ b)
   have hm0 : (0 : ℝ) ≤ (mn i : ℝ) := Nat.cast_nonneg _
-  have hmodel : StandardCap.transitionEnd + 1 ≤ p.modelRadius := by linarith
-  have hDm : D i ≤ p.modelRadius := by rw [hDeq]; linarith
+  have hmodel : StandardCap.transitionEnd + 1 ≤ p.modelRadius := by
+    linarith only [hRp, hm0, hA, hTE]
+  have hDm : D i ≤ p.modelRadius := by
+    rw [hDeq]
+    linarith only [hRp, hm0, hA, hTE]
   obtain ⟨hpin1, hpin2, -⟩ := hphi (s i)
-  have hqM : (Hp.parameters.neckRadius (s i).time ^ 2)⁻¹ ≤ M := by
-    have := hq i
-    linarith
+  have hqM : (Hp.parameters.neckRadius (s i).time ^ 2)⁻¹ ≤ M :=
+    (hq i).trans (by simpa only [one_mul] using hKc)
   refine chain_traces_of_not_capWindowPoint_of_closedSlab_O3L (sliceHistoryR_O3 F (s i)) rfl
     (sliceSlabR_O3 F (s i)) (sliceSlabR_initial_O3 F (s i))
-    ((s i).time - (hKcap A hA).choose_spec.choose_spec.choose) (by linarith)
+    ((s i).time - (hKcap A hA).choose_spec.choose_spec.choose) (by linarith only [hθ])
     records hcan (fun j hj b z => hsc _ hmodel (hζp.trans (min_le_right _ _)) hmp _
       (hcan j hj b) z) (hζp.trans (min_le_left _ _)) hadm hpin1 hpin2
     (sliceHistory_eventSlabsDerivative_O3 Hp (s i) Ctime _ hP2 le_rfl)
@@ -263,7 +266,7 @@ theorem sliceBound_kcan_O72 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     (Nc := 0) (fun _ => y i) (fun _ => 1) rfl (fun k hk => absurd hk (Nat.not_lt_zero k))
     (fun k hk => absurd hk (Nat.not_lt_zero k)) (Mc := 0) (lamc := 0)
     (fun k hk => absurd hk (Nat.not_lt_zero k)) (by simp)
-    N pp δ' M τ hp0 hδ hch hb (by linarith) hqM hM1 hτ0 hτt hC h4' ?_ k hk w hw
+    N pp δ' M τ hp0 hδ hch hb (by linarith only [hKc, hM1]) hqM hM1 hτ0 hτt hC h4' ?_ k hk w hw
   · rw [hDeq]
     intro hw'
     refine h4 i ⟨mn i, ?_⟩

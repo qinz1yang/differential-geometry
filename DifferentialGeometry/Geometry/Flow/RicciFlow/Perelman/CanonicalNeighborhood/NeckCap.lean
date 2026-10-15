@@ -127,14 +127,14 @@ def compactSideDomain (nk : StrongNeck S eps v t)
 
 theorem bicollar_slice (nk : StrongNeck S eps v t) (a : AxialInterval eps⁻¹) :
     sliceImage nk.bicollar a = nk.map '' (Set.univ ×ˢ ({(a : ℝ)} : Set ℝ)) := by
-  ext y
-  constructor
-  · rintro ⟨p, hp, rfl⟩
-    exact ⟨(p.1, (p.2 : ℝ)), ⟨mem_univ _, congrArg Subtype.val hp.2⟩, rfl⟩
-  · rintro ⟨p, hp, rfl⟩
+  refine Set.ext fun y => ⟨?_, ?_⟩
+  · rintro ⟨p, hp, hpy⟩
+    exact ⟨(p.1, (p.2 : ℝ)), ⟨mem_univ _, congrArg Subtype.val hp.2⟩, hpy⟩
+  · rintro ⟨p, hp, hpy⟩
     refine ⟨(p.1, a), ⟨mem_univ _, rfl⟩, ?_⟩
-    change nk.map (p.1, (a : ℝ)) = nk.map p
-    exact congrArg nk.map (Prod.ext rfl hp.2.symm)
+    change nk.map (p.1, (a : ℝ)) = y
+    have hcoord : (p.1, (a : ℝ)) = p := Prod.ext rfl hp.2.symm
+    exact (congrArg nk.map hcoord).trans hpy
 
 def localCapOfCompactSide (nk : StrongNeck S eps v t)
     (ψ : Diffeomorph I3 I3 M ThreeSpace ∞)

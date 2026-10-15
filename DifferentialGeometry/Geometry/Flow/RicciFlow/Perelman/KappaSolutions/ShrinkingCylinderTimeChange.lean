@@ -51,7 +51,7 @@ theorem shrinkingCylinder_backward_forward_reference_equivalent
   have hlo' := mul_le_mul_of_nonneg_right hlo hround
   have hhi' := mul_le_mul_of_nonneg_right hhi hround
   erw [scalarOneShrinkingCylinderMetric_inner, scalarOneShrinkingCylinderMetric_inner]
-  constructor <;> nlinarith [sq_nonneg r]
+  constructor <;> linarith only [hlo', hhi', sq_nonneg r]
 
 
 theorem shrinkingCylinder_backward_forward_tensor_norm_le

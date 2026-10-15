@@ -855,30 +855,9 @@ theorem radialCurvTermFlat_normSq_le_card
         (fun _ : Fin 1 => basis (slots 0)) := by
     funext a
     exact congrArg basis (congrArg slots (Subsingleton.elim a (0 : Fin 1)))
-  have happly := abs_flat_apply_le_rm04
-    (I := I) g p x w t basis hON (basis (slots 0))
-  calc
-    |Tensor0SBundle.component0S (I := I) basis
-        (radialCurvTermFlat (I := I) g p x w t) slots|
-        = |radialCurvTermFlat (I := I) g p x w t
-            (fun _ : Fin 1 => basis (slots 0))| := by
-          rw [Tensor0SBundle.component0S_apply, hslots]
-    _ ≤ Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
-          (radialCurve (I := I) g p x t) 4
-          (DifferentialGeometry.Geometry.Curvature.metricRm04At
-            (I := I) (M := M) g (radialCurve (I := I) g p x t))) *
-        ∏ a : Fin 4, Real.sqrt (g.inner (radialCurve (I := I) g p x t)
-          ((DifferentialGeometry.Geometry.Curvature.vec4 (I := I)
-            (radialJacobiField (I := I) g p x w t)
-            (curveVelocity (I := I) (radialCurve (I := I) g p x) t)
-            (curveVelocity (I := I) (radialCurve (I := I) g p x) t)
-            (basis (slots 0))) a)
-          ((DifferentialGeometry.Geometry.Curvature.vec4 (I := I)
-            (radialJacobiField (I := I) g p x w t)
-            (curveVelocity (I := I) (radialCurve (I := I) g p x) t)
-            (curveVelocity (I := I) (radialCurve (I := I) g p x) t)
-            (basis (slots 0))) a)) := happly
-    _ ≤ B := hB (slots 0)
+  rw [Tensor0SBundle.component0S_apply, hslots]
+  exact (abs_flat_apply_le_rm04
+    (I := I) g p x w t basis hON (basis (slots 0))).trans (hB (slots 0))
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in

@@ -187,7 +187,7 @@ theorem bcg07_complete_BGR (Kj : ℕ) {cadj ν : ℝ} (hcadj : 0 < cadj)
     c11 c12 c13 c14 c15 c16 c17 c18 c19 c20 c21 c22 c23 c24 c25 c26 c27 c28 c29 c30 c31 c32 c33
     c34 c35 c36 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 f1 f2 f3 f4 f5 f6 hθ0 h1 hsep
     h3βc hγ0 hγ hd hβ2 hK hn hμ hτ hb hC hε hγc1 hβc1 he hrd hrd4 hrdc hprem hθ
-  have hεr : εr < 1 / 2 := by linarith
+  have hεr : εr < 1 / 2 := by linarith only [c28, hθt1]
   exact ⟨DP, C, hact, Bs, WF, hrow.1, C.bcg07_row_extras_BGR hεr hrd hrd4 hrdc hprem hθ WF,
     C.M₁_isManifold_BGR hεr hrd hrd4 hrdc hprem hθ,
     C.M₁_manifold_boundary_eq_frontier_BGR hεr hrd hrd4 hrdc hprem hθ, hrow.2⟩

@@ -152,6 +152,20 @@ theorem MetricComparisonOn.volume_ball_ge_of_image_parabolic_volume_bound
 
 end Transfer
 
+private theorem localPullMetric_inner_eq_partialDiffeomorph
+    {L M : Type u} [TopologicalSpace L] [ChartedSpace ThreeSpace L] [IsManifold I3 ∞ L]
+    [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+    [T2Space L] [T2Space M]
+    (g : SmoothRiemannianMetric I3 M) (V : Opens L)
+    (E : PartialDiffeomorph I3 I3 L M ∞) (φ : V → M)
+    (hφ : IsLocalDiffeomorph I3 I3 ∞ φ) (hsrc : (V : Set L) ⊆ E.source)
+    (heq : ∀ z : V, E z = φ z) (x : V) (v w : TangentSpace I3 x) :
+    (localPullMetric g φ hφ).inner x v w =
+      g.inner (E x) (mfderiv I3 I3 E (x : L) v) (mfderiv I3 I3 E (x : L) w) := by
+  have hfun : φ = fun z : V => E z := funext fun z => (heq z).symm
+  rw [localPullMetric_inner, hfun, mfderiv_restrict_open_apply _ _ hsrc,
+    mfderiv_restrict_open_apply _ _ hsrc]
+
 theorem isKappaNoncollapsed_of_local_flow_limit
     {X : PointedRiemannianSeq.{u, 0, 0} I3} {P : PointedRiemannianManifold.{u, 0, 0} I3}
     {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M}
@@ -219,7 +233,7 @@ theorem isKappaNoncollapsed_of_local_flow_limit
   have hepsK : 40 * eps ≤ 1 / r ^ 2 := by
     have h1 : eps ≤ 1 / (40 * r ^ 2) := min_le_right _ _
     have h2 : 40 * (1 / (40 * r ^ 2)) = 1 / r ^ 2 := by field_simp
-    linarith
+    linarith only [h1, h2]
   have hfψ : Tendsto (fun i => f (ψ i)) atTop atTop := (hf.comp hψ).tendsto_atTop
   have hev : ∀ᶠ i in atTop, N k ≤ ψ i ∧
       IsSolutionOn ({ base.metric := h k (f (ψ i)) } :
@@ -280,11 +294,10 @@ theorem isKappaNoncollapsed_of_local_flow_limit
         (h k (f (m i)) s).inner (E i x) (mfderiv I3 I3 (E i) (x : P.M) v)
           (mfderiv I3 I3 (E i) (x : P.M) w) := by
     intro i s x v w
-    have hfun : φ k (m i) (hNk i) = fun z : V k => E i z := funext fun z => (hEφ i z).symm
     change (localPullMetric (h k (f (m i)) s) (φ k (m i) (hNk i)) (hφ k (m i) (hNk i))).inner
       x v w = _
-    rw [localPullMetric_inner, hfun, mfderiv_restrict_open_apply _ _ (hsrcE i),
-      mfderiv_restrict_open_apply _ _ (hsrcE i)]
+    exact localPullMetric_inner_eq_partialDiffeomorph (h k (f (m i)) s) (V k)
+      (E i) (φ k (m i) (hNk i)) (hφ k (m i) (hNk i)) (hsrcE i) (hEφ i) x v w
   have hconvW : ∀ K : Set (V k), IsCompact K → ∀ q : ℕ, ∀ e : ℝ, 0 < e →
       ∃ N' : ℕ, ∀ i ≥ N', ∀ s ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
         metricDerivNormSupOn K q ((Sw i).base.metric s)
@@ -292,22 +305,25 @@ theorem isKappaNoncollapsed_of_local_flow_limit
     intro K hK q e he
     obtain ⟨j₀, hj⟩ := hconv k K hK q e he
     refine ⟨j₀, fun i hi s hs => ?_⟩
-    obtain ⟨_, hb⟩ := hj (i + i₀) (by omega)
+    obtain ⟨_, hb⟩ := hj (i + i₀) (hi.trans (Nat.le_add_right i i₀))
     exact hb s hs
   have hJ : Icc (t - r ^ 2) t ⊆ Icc (-((k + 1 : ℕ) : ℝ)) 0 := by
     intro s hs
     refine ⟨?_, hs.2.trans ht0⟩
     rw [hk1]
-    linarith [hs.1]
+    linarith only [hk, hs.1]
   have hcmp := eventually_metricComparisonOn_of_local_flow_convergence (V k) Sw hSw Glim hGlim
     (a := -((k + 2 : ℕ) : ℝ)) (c := -((k + 1 : ℕ) : ℝ)) (b := 0)
-    (by rw [hk1, hk2]; linarith) (by rw [hk1]; linarith) rfl (fun _ hx => hx)
+    (by rw [hk1, hk2]; linarith only [])
+    (by rw [hk1]; linarith only [(Nat.cast_nonneg k : (0 : ℝ) ≤ (k : ℝ))])
+    rfl (fun _ hx => hx)
     (P.metric.restrictOpen (V k)) hconvW (fun i => h k (f (m i)))
     (fun i => (E i : P.M → W k (f (m i)))) hpair
-    (uniqueDiffOn_Icc (show t - r ^ 2 < t by linarith)) hJ (hcpt r) hKV 2 heps
+    (uniqueDiffOn_Icc (sub_lt_self t hr2)) hJ (hcpt r) hKV 2 heps
   obtain ⟨i, ⟨C⟩⟩ := hcmp.exists
   have hti := hi₀ _ (hm i)
-  have htk : t ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0 := ⟨by rw [hk1]; linarith, ht0⟩
+  have htk : t ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0 :=
+    ⟨by rw [hk1]; linarith only [hk, hr2], ht0⟩
   have hwin5 : Icc (t - (r / 5) ^ 2) t ⊆ Icc (-((k + 2 : ℕ) : ℝ)) 0 := by
     intro s hs
     refine ⟨?_, hs.2.trans ht0⟩
@@ -317,11 +333,11 @@ theorem isKappaNoncollapsed_of_local_flow_limit
     intro s hs y hy
     simpa only [FlowMetricBall.rmNormSq, SolutionFamily.rm04, metricRm04_apply] using
       hB.2 s hs y hy
-  refine ⟨by positivity, ?_⟩
+  refine ⟨div_pos hκ (by norm_num), ?_⟩
   rw [hdim]
   exact C.volume_ball_ge_of_image_parabolic_volume_bound hr (hcomplete t ht0)
     (hKV.trans (hsrcE i)) heps heps10 hepsK hκ.le hcurvG
-    (hti.2.2.2 t htk (E i p) (r / 5) (by positivity) hti.2.2.1 hwin5)
+    (hti.2.2.2 t htk (E i p) (r / 5) (div_pos hr (by norm_num)) hti.2.2.1 hwin5)
 
 theorem parabolicallyKappaNoncollapsedBelowScale_of_local_flow_limit
     {X : PointedRiemannianSeq.{u, 0, 0} I3} {P : PointedRiemannianManifold.{u, 0, 0} I3}

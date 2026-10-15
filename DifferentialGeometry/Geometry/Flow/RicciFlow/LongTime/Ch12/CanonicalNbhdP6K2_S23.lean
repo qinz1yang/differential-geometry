@@ -61,7 +61,7 @@ theorem hK2_of_P6_S23 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hqC' : 3 * q * C ≤ 1 := by
     have := mul_le_mul_of_nonneg_right hqC (by positivity : (0 : ℝ) ≤ 3 * C)
     rw [one_div, inv_mul_cancel₀ (by positivity)] at this
-    nlinarith
+    nlinarith only [this]
   set c3 : ℝ := Real.sqrt q with hc3
   have hc3pos : 0 < c3 := Real.sqrt_pos.mpr hqpos
   have hc3sq : c3 ^ 2 = q := Real.sq_sqrt hqpos.le
@@ -72,7 +72,7 @@ theorem hK2_of_P6_S23 {P : OrientedThreeStage.{u}} {g : P.Metric}
   set N0 : ℝ := Hp.parameters.neckRadius 0 with hN0
   have hN0pos : 0 < N0 := Hp.parameters.neckRadius_pos 0 le_rfl
   set ε : ℝ := b1 / (Λ * N0) with hε
-  have hΛ0 : 0 < Λ := by linarith
+  have hΛ0 : 0 < Λ := lt_of_lt_of_le zero_lt_one hΛ
   have hεpos : 0 < ε := by positivity
   obtain ⟨T2, hT2, hrecent⟩ := Hp.recent_cutoff_smallness ε hεpos
   -- the enlargement
@@ -91,7 +91,7 @@ theorem hK2_of_P6_S23 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have h1s : 1 ≤ s.time := ((le_max_right _ _).trans (le_max_right _ _)).trans hsT
   have hst : 1 ≤ Real.sqrt s.time := by
     rw [show (1 : ℝ) = Real.sqrt 1 from Real.sqrt_one.symm]; exact Real.sqrt_le_sqrt h1s
-  have hstpos : 0 < Real.sqrt s.time := by linarith
+  have hstpos : 0 < Real.sqrt s.time := lt_of_lt_of_le zero_lt_one hst
   have hsq : Real.sqrt s.time ^ 2 = s.time := Real.sq_sqrt ht.le
   obtain ⟨hsec0, hvol0⟩ := physSeed_S23 s p ha hseed
   set ρ : ℝ := a * Real.sqrt s.time with hρ
@@ -144,10 +144,11 @@ theorem hK2_of_P6_S23 {P : OrientedThreeStage.{u}} {g : P.Metric}
         rw [mul_pow, Real.sq_sqrt (by norm_num), hr0sq']; ring
       have hCq : C ≤ (3 * q)⁻¹ := by
         rw [← one_div, le_div_iff₀ (by positivity)]
-        nlinarith
+        nlinarith only [hqC']
       rw [e, mul_inv, div_eq_mul_inv]
       exact mul_le_mul_of_nonneg_right hCq (by positivity)
-    have hsmall := hasSmall_of_traced_S23 htr hr0pos (hr0r.trans (by linarith))
+    have hsmall := hasSmall_of_traced_S23 htr hr0pos
+      (hr0r.trans (by linarith only [hrpos]))
       (by rw [hr0sq']; exact mul_le_mul_of_nonneg_right hqτ (by positivity)) (div_nonneg hC.le (by positivity)) hKinv
     have hlt : 2 * r0 ^ 2 < s.time := by
       rw [hr0sq]
@@ -155,7 +156,7 @@ theorem hK2_of_P6_S23 {P : OrientedThreeStage.{u}} {g : P.Metric}
         (by positivity) hτ.le
       have h2 : q * b1 ^ 2 < 1 / 2 := lt_of_le_of_lt this hτb
       calc 2 * (q * b1 ^ 2 * s.time) = (2 * (q * b1 ^ 2)) * s.time := by ring
-        _ < 1 * s.time := mul_lt_mul_of_pos_right (by linarith) ht
+        _ < 1 * s.time := mul_lt_mul_of_pos_right (by linarith only [h2]) ht
         _ = s.time := one_mul _
     have hAinv : A⁻¹ ≤ csd * (csd * v) := by
       have h1 : 1 / (csd * (csd * v)) ≤ A := le_max_left _ _

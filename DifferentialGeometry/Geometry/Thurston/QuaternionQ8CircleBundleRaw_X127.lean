@@ -317,231 +317,102 @@ theorem quaternionEightProjectedHopf_fiber_connected_X127
       _ = projectedHopf_X127 x₀ :=
         quaternionEightProjectedHopf_projection_X127 x₀
       _ = realProjectivePlaneQuotientMap b.down := rfl
+  have hrepresentative (z : quaternionEightSpaceForm.Orbit)
+      (hz : quaternionEightProjectedHopf_X127 z =
+        quaternionEightProjectedHopf_X127 y) :
+      ∃ x : Metric.sphere (0 : E4) 1,
+        quaternionEightSpaceForm.projection x = z ∧ hopfMap (d x) = b := by
+    obtain ⟨x, hx⟩ := quaternionEightSpaceForm.projection_surjective z
+    have hproj : realProjectivePlaneQuotientMap
+        (hopfMap (d x)).down = realProjectivePlaneQuotientMap b.down := by
+      calc
+        realProjectivePlaneQuotientMap (hopfMap (d x)).down =
+            quaternionEightProjectedHopf_X127
+              (quaternionEightSpaceForm.projection x) := by
+                rw [quaternionEightProjectedHopf_projection_X127]
+                rfl
+        _ = quaternionEightProjectedHopf_X127 y := by rw [hx]; exact hz
+        _ = realProjectivePlaneQuotientMap b.down := hY
+    rcases realProjectivePlaneQuotientMap_eq_iff.mp hproj with hplus | hminus
+    · refine ⟨x, hx, ?_⟩
+      apply ULift.ext
+      apply Subtype.ext
+      exact congrArg Subtype.val hplus
+    · let q₁ : QuaternionGroup 2 := .a 1
+      let γ := quaternionEightSpaceFormEquiv q₁
+      let x₁ := DifferentialGeometry.Geometry.sphereDiffeo (n := 3) γ.val x
+      refine ⟨x₁, ?_, ?_⟩
+      · calc
+          quaternionEightSpaceForm.projection x₁ =
+              quaternionEightSpaceForm.projection x :=
+                quaternionEightSpaceForm.projection_invariant γ x
+          _ = z := hx
+      · apply ULift.ext
+        apply Subtype.ext
+        calc
+          ((hopfMap (d x₁)).down : E3) =
+              -((hopfMap (d x)).down : E3) :=
+                quaternionEightHopfMap_a1_flips_X127 x
+          _ = -(-(b.down : E3)) := by rw [hminus]
+          _ = b.down := neg_neg (b.down : E3)
+  have hconnected (s : Circle → SphereCarrier.{0}) (hs : Continuous s)
+      (hsec : ∀ w, hopfMap (s w) = b)
+      (hsurj : ∀ x : SphereCarrier.{0}, hopfMap x = b → ∃ w, s w = x) :
+      IsConnected {z | quaternionEightProjectedHopf_X127 z =
+        quaternionEightProjectedHopf_X127 y} := by
+    let c : Circle → quaternionEightSpaceForm.Orbit := fun w =>
+      quaternionEightSpaceForm.projection (d.symm (s w))
+    have hc : Continuous c :=
+      quaternionEightSpaceForm.projection_continuous.comp (d.symm.continuous.comp hs)
+    have hcurve (w : Circle) : quaternionEightProjectedHopf_X127 (c w) =
+        realProjectivePlaneQuotientMap b.down := by
+      change quaternionEightProjectedHopf_X127
+        (quaternionEightSpaceForm.projection (d.symm (s w))) = _
+      rw [quaternionEightProjectedHopf_projection_X127]
+      change realProjectivePlaneQuotientMap
+        (hopfMap (d (d.symm (s w)))).down = _
+      rw [d.apply_symm_apply, hsec w]
+    have hrange : Set.range c =
+        {z | quaternionEightProjectedHopf_X127 z =
+          quaternionEightProjectedHopf_X127 y} := by
+      ext z
+      constructor
+      · rintro ⟨w, rfl⟩
+        exact (hcurve w).trans hY.symm
+      · intro hz
+        obtain ⟨x, hx, hbase⟩ := hrepresentative z hz
+        obtain ⟨w, hw⟩ := hsurj (d x) hbase
+        refine ⟨w, ?_⟩
+        change quaternionEightSpaceForm.projection (d.symm (s w)) = z
+        rw [hw, d.symm_apply_apply]
+        exact hx
+    have hconn : IsConnected (Set.range c) := by
+      simpa only [Set.image_univ] using
+        (isConnected_univ : IsConnected (Set.univ : Set Circle)).image c
+          hc.continuousOn
+    rw [← hrange]
+    exact hconn
   by_cases hb : sphereTwoHeight b = -1
   · have hb' : sphereTwoHeight b ≠ 1 := by rw [hb]; norm_num
     let q : hopfLower.{0} := ⟨b, hb'⟩
-    let c : Circle → quaternionEightSpaceForm.Orbit := fun w =>
-      quaternionEightSpaceForm.projection
-        (d.symm (hopfLowerSection (q, w)))
-    have hc : Continuous c := by
-      dsimp [c]
-      exact quaternionEightSpaceForm.projection_continuous.comp
-        (d.symm.continuous.comp
-          (contMDiff_hopfLowerSection.continuous.comp
-            (continuous_const.prodMk continuous_id)))
-    have hcurve : ∀ w, quaternionEightProjectedHopf_X127 (c w) =
-        realProjectivePlaneQuotientMap b.down := by
-      intro w
-      change quaternionEightProjectedHopf_X127
-        (quaternionEightSpaceForm.projection
-          (d.symm (hopfLowerSection (q, w)))) = _
-      rw [quaternionEightProjectedHopf_projection_X127]
-      change realProjectivePlaneQuotientMap
-        (hopfMap (d (d.symm (hopfLowerSection (q, w))))).down = _
-      rw [d.apply_symm_apply]
-      have hsecw : hopfMap (hopfLowerSection (q, w)) = b := by
-        simpa [q] using hopfMap_hopfLowerSection (q, w)
-      rw [hsecw]
-    have hrange : Set.range c =
-        {z | quaternionEightProjectedHopf_X127 z =
-          quaternionEightProjectedHopf_X127 y} := by
-      ext z
-      constructor
-      · rintro ⟨w, rfl⟩
-        calc
-          quaternionEightProjectedHopf_X127 (c w) =
-              realProjectivePlaneQuotientMap b.down := hcurve w
-          _ = quaternionEightProjectedHopf_X127 y := hY.symm
-      · intro hz
-        obtain ⟨x, hx⟩ := quaternionEightSpaceForm.projection_surjective z
-        have hproj : realProjectivePlaneQuotientMap
-            (hopfMap (d x)).down = realProjectivePlaneQuotientMap b.down := by
-          calc
-            realProjectivePlaneQuotientMap (hopfMap (d x)).down =
-                quaternionEightProjectedHopf_X127
-                  (quaternionEightSpaceForm.projection x) := by
-                    rw [quaternionEightProjectedHopf_projection_X127]
-                    rfl
-            _ = quaternionEightProjectedHopf_X127 y := by rw [hx]; exact hz
-            _ = realProjectivePlaneQuotientMap b.down := hY
-        rcases realProjectivePlaneQuotientMap_eq_iff.mp hproj with
-          hplus | hminus
-        · have hbase : hopfMap (d x) = b := by
-            apply ULift.ext
-            apply Subtype.ext
-            exact congrArg Subtype.val hplus
-          let w : Circle := unitOf (sphereSecond (d x))
-          have hpoint := eq_hopfLowerPoint hb' hbase
-          have hraw : x = d.symm (hopfLowerSection (q, w)) := by
-            calc
-              x = d.symm (d x) := (d.symm_apply_apply x).symm
-              _ = d.symm (hopfLowerSection (q, w)) := by
-                have hpoint' : d x = hopfLowerSection (q, w) := by
-                  simpa [q, w, hopfLowerSection] using hpoint
-                exact congrArg d.symm hpoint'
-          refine ⟨w, ?_⟩
-          dsimp [c]
-          calc
-            quaternionEightSpaceForm.projection
-                (d.symm (hopfLowerSection (q, w))) =
-                quaternionEightSpaceForm.projection x :=
-                  (congrArg quaternionEightSpaceForm.projection hraw).symm
-            _ = z := hx
-        · let q₁ : QuaternionGroup 2 := .a 1
-          let γ := quaternionEightSpaceFormEquiv q₁
-          let x₁ := DifferentialGeometry.Geometry.sphereDiffeo
-            (n := 3) γ.val x
-          have hπ : quaternionEightSpaceForm.projection x₁ = z := by
-            calc
-              quaternionEightSpaceForm.projection x₁ =
-                  quaternionEightSpaceForm.projection x :=
-                    quaternionEightSpaceForm.projection_invariant γ x
-              _ = z := hx
-          have hbase : hopfMap (d x₁) = b := by
-            apply ULift.ext
-            apply Subtype.ext
-            calc
-              ((hopfMap (d x₁)).down : E3) =
-                  -((hopfMap (d x)).down : E3) := by
-                    simpa [x₁, γ, d, q8HopfSourceDiffeomorph_X127] using
-                      quaternionEightHopfMap_a1_flips_X127 x
-              _ = -(-(b.down : E3)) := by rw [hminus]
-              _ = b.down := by simp
-          let w : Circle := unitOf (sphereSecond (d x₁))
-          have hpoint := eq_hopfLowerPoint hb' hbase
-          have hraw : x₁ = d.symm (hopfLowerSection (q, w)) := by
-            calc
-              x₁ = d.symm (d x₁) := (d.symm_apply_apply x₁).symm
-              _ = d.symm (hopfLowerSection (q, w)) := by
-                have hpoint' : d x₁ = hopfLowerSection (q, w) := by
-                  simpa [q, w, hopfLowerSection] using hpoint
-                exact congrArg d.symm hpoint'
-          refine ⟨w, ?_⟩
-          dsimp [c]
-          calc
-            quaternionEightSpaceForm.projection
-                (d.symm (hopfLowerSection (q, w))) =
-                quaternionEightSpaceForm.projection x₁ :=
-                  (congrArg quaternionEightSpaceForm.projection hraw).symm
-            _ = z := hπ
-    have hconn : IsConnected (Set.range c) := by
-      simpa only [Set.image_univ] using
-        (isConnected_univ : IsConnected (Set.univ : Set Circle)).image c
-          hc.continuousOn
-    rw [← hrange]
-    exact hconn
+    refine hconnected (fun w => hopfLowerSection (q, w)) ?_ ?_ ?_
+    · exact contMDiff_hopfLowerSection.continuous.comp
+        (continuous_const.prodMk continuous_id)
+    · intro w
+      simpa only [q] using hopfMap_hopfLowerSection (q, w)
+    · intro x hbase
+      refine ⟨unitOf (sphereSecond x), ?_⟩
+      simpa only [q, hopfLowerSection] using (eq_hopfLowerPoint hb' hbase).symm
   · have hb' : sphereTwoHeight b ≠ -1 := hb
     let q : hopfUpper.{0} := ⟨b, hb'⟩
-    let c : Circle → quaternionEightSpaceForm.Orbit := fun w =>
-      quaternionEightSpaceForm.projection
-        (d.symm (hopfUpperSection (q, w)))
-    have hc : Continuous c := by
-      dsimp [c]
-      exact quaternionEightSpaceForm.projection_continuous.comp
-        (d.symm.continuous.comp
-          (contMDiff_hopfUpperSection.continuous.comp
-            (continuous_const.prodMk continuous_id)))
-    have hcurve : ∀ w, quaternionEightProjectedHopf_X127 (c w) =
-        realProjectivePlaneQuotientMap b.down := by
-      intro w
-      change quaternionEightProjectedHopf_X127
-        (quaternionEightSpaceForm.projection
-          (d.symm (hopfUpperSection (q, w)))) = _
-      rw [quaternionEightProjectedHopf_projection_X127]
-      change realProjectivePlaneQuotientMap
-        (hopfMap (d (d.symm (hopfUpperSection (q, w))))).down = _
-      rw [d.apply_symm_apply]
-      have hsecw : hopfMap (hopfUpperSection (q, w)) = b := by
-        simpa [q] using hopfMap_hopfUpperSection (q, w)
-      rw [hsecw]
-    have hrange : Set.range c =
-        {z | quaternionEightProjectedHopf_X127 z =
-          quaternionEightProjectedHopf_X127 y} := by
-      ext z
-      constructor
-      · rintro ⟨w, rfl⟩
-        calc
-          quaternionEightProjectedHopf_X127 (c w) =
-              realProjectivePlaneQuotientMap b.down := hcurve w
-          _ = quaternionEightProjectedHopf_X127 y := hY.symm
-      · intro hz
-        obtain ⟨x, hx⟩ := quaternionEightSpaceForm.projection_surjective z
-        have hproj : realProjectivePlaneQuotientMap
-            (hopfMap (d x)).down = realProjectivePlaneQuotientMap b.down := by
-          calc
-            realProjectivePlaneQuotientMap (hopfMap (d x)).down =
-                quaternionEightProjectedHopf_X127
-                  (quaternionEightSpaceForm.projection x) := by
-                    rw [quaternionEightProjectedHopf_projection_X127]
-                    rfl
-            _ = quaternionEightProjectedHopf_X127 y := by rw [hx]; exact hz
-            _ = realProjectivePlaneQuotientMap b.down := hY
-        rcases realProjectivePlaneQuotientMap_eq_iff.mp hproj with
-          hplus | hminus
-        · have hbase : hopfMap (d x) = b := by
-            apply ULift.ext
-            apply Subtype.ext
-            exact congrArg Subtype.val hplus
-          let w : Circle := unitOf (sphereFirst (d x))
-          have hpoint := eq_hopfUpperPoint hb' hbase
-          have hraw : x = d.symm (hopfUpperSection (q, w)) := by
-            calc
-              x = d.symm (d x) := (d.symm_apply_apply x).symm
-              _ = d.symm (hopfUpperSection (q, w)) := by
-                have hpoint' : d x = hopfUpperSection (q, w) := by
-                  simpa [q, w, hopfUpperSection] using hpoint
-                exact congrArg d.symm hpoint'
-          refine ⟨w, ?_⟩
-          dsimp [c]
-          calc
-            quaternionEightSpaceForm.projection
-                (d.symm (hopfUpperSection (q, w))) =
-                quaternionEightSpaceForm.projection x :=
-                  (congrArg quaternionEightSpaceForm.projection hraw).symm
-            _ = z := hx
-        · let q₁ : QuaternionGroup 2 := .a 1
-          let γ := quaternionEightSpaceFormEquiv q₁
-          let x₁ := DifferentialGeometry.Geometry.sphereDiffeo
-            (n := 3) γ.val x
-          have hπ : quaternionEightSpaceForm.projection x₁ = z := by
-            calc
-              quaternionEightSpaceForm.projection x₁ =
-                  quaternionEightSpaceForm.projection x :=
-                    quaternionEightSpaceForm.projection_invariant γ x
-              _ = z := hx
-          have hbase : hopfMap (d x₁) = b := by
-            apply ULift.ext
-            apply Subtype.ext
-            calc
-              ((hopfMap (d x₁)).down : E3) =
-                  -((hopfMap (d x)).down : E3) := by
-                    simpa [x₁, γ, d, q8HopfSourceDiffeomorph_X127] using
-                      quaternionEightHopfMap_a1_flips_X127 x
-              _ = -(-(b.down : E3)) := by rw [hminus]
-              _ = b.down := by simp
-          let w : Circle := unitOf (sphereFirst (d x₁))
-          have hpoint := eq_hopfUpperPoint hb' hbase
-          have hraw : x₁ = d.symm (hopfUpperSection (q, w)) := by
-            calc
-              x₁ = d.symm (d x₁) := (d.symm_apply_apply x₁).symm
-              _ = d.symm (hopfUpperSection (q, w)) := by
-                have hpoint' : d x₁ = hopfUpperSection (q, w) := by
-                  simpa [q, w, hopfUpperSection] using hpoint
-                exact congrArg d.symm hpoint'
-          refine ⟨w, ?_⟩
-          dsimp [c]
-          calc
-            quaternionEightSpaceForm.projection
-                (d.symm (hopfUpperSection (q, w))) =
-                quaternionEightSpaceForm.projection x₁ :=
-                  (congrArg quaternionEightSpaceForm.projection hraw).symm
-            _ = z := hπ
-    have hconn : IsConnected (Set.range c) := by
-      simpa only [Set.image_univ] using
-        (isConnected_univ : IsConnected (Set.univ : Set Circle)).image c
-          hc.continuousOn
-    rw [← hrange]
-    exact hconn
+    refine hconnected (fun w => hopfUpperSection (q, w)) ?_ ?_ ?_
+    · exact contMDiff_hopfUpperSection.continuous.comp
+        (continuous_const.prodMk continuous_id)
+    · intro w
+      simpa only [q] using hopfMap_hopfUpperSection (q, w)
+    · intro x hbase
+      refine ⟨unitOf (sphereFirst x), ?_⟩
+      simpa only [q, hopfUpperSection] using (eq_hopfUpperPoint hb' hbase).symm
 
 
 theorem quaternionEightProjectedHopf_mfderiv_surjective_all_X127

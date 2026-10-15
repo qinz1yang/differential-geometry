@@ -146,25 +146,30 @@ theorem FlowSequence.exists_normalized_terminalCurvatureRescale_of_pos_lower_bou
   have hpos (i) : 0 < (X.term (k i)).S.scalar 0 (x (k i)) := zero_lt_one.trans_le (hQ1 i)
   have hzero (i) : (0 : ℝ) ∈ (X.interval (k i)).carrier := by
     rw [hcarrier]
-    exact ⟨by linarith [hdepth (k i)], le_rfl⟩
+    exact ⟨neg_nonpos.mpr (mul_nonneg zero_le_two
+      (hH0.trans_le (hdepth (k i))).le), le_rfl⟩
   have hdepthlim : Tendsto (fun i => (X.term (k i)).S.scalar 0 (x (k i)) * depth (k i))
-      atTop atTop := by
-    apply tendsto_atTop_mono _ ((hQ.comp hk.tendsto_atTop).atTop_mul_const hH0)
-    intro i
-    exact mul_le_mul_of_nonneg_left (hdepth (k i)) (hpos i).le
+      atTop atTop :=
+    tendsto_atTop_mono
+      (fun i => mul_le_mul_of_nonneg_left (hdepth (k i)) (hpos i).le)
+      ((hQ.comp hk.tendsto_atTop).atTop_mul_const hH0)
   have hscalelim : Tendsto (fun i => (X.term (k i)).S.scalar 0 (x (k i)) * scale (k i))
-      atTop atTop := by
-    apply tendsto_atTop_mono _ ((hQ.comp hk.tendsto_atTop).atTop_mul_const hS0)
-    intro i
-    exact mul_le_mul_of_nonneg_left (hscale (k i)) (hpos i).le
-  let Y := normalizedTerminalCurvatureRescale (X.reindex k)
+      atTop atTop :=
+    tendsto_atTop_mono
+      (fun i => mul_le_mul_of_nonneg_left (hscale (k i)) (hpos i).le)
+      ((hQ.comp hk.tendsto_atTop).atTop_mul_const hS0)
+  let Y : NormalizedSequence.{u} eps kappa sigma Phi :=
+    normalizedTerminalCurvatureRescale (X.reindex k)
     (depth ∘ k) (scale ∘ k) (fun i => hH0.trans_le (hdepth (k i)))
     (fun i => hS0.trans_le (hscale (k i))) (fun i => hcarrier (k i))
     (fun i => hregular (k i)) (fun i => hconnected (k i)) (fun i => orientation (k i))
     (fun i => hcomplete (k i)) (fun i => hsource (k i)) (fun i => hnoncollapse (k i))
     (fun i => hpinching (k i)) (fun i => hgood (k i)) (fun i => x (k i)) hQ1
     (fun i => (hN (k i) (hkN i)).2) hdepthlim hscalelim
-  exact ⟨k, hk, hpos, hzero, Y, rfl, fun _ => rfl, fun _ => rfl⟩
+  refine ⟨k, hk, hpos, hzero, Y, ?_, ?_, ?_⟩
+  · rfl
+  · intro i; rfl
+  · intro i; rfl
 
 namespace NormalizedSequence
 variable {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}

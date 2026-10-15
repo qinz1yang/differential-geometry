@@ -342,6 +342,23 @@ private theorem ae_integrable_and_integral_time_gradient_residual_eq_chartDensit
         (measurableSet_extChartAt_target (I := I) α) hWt hzero)
     _ = _ := integral_congr_ae hEq
 
+private theorem integrable_and_integral_nonneg_of_ae_spatial_integral_eq
+    {T X Y : Type*} [MeasurableSpace T] [mX : MeasurableSpace X] [MeasurableSpace Y]
+    (μ : Measure T) (ν : Measure Y) [SFinite μ] [SFinite ν]
+    (σ : T → Measure X) (Q : T × Y → ℝ) (F : T → X → ℝ)
+    (hQ : Integrable Q (μ.prod ν)) (hQnonneg : 0 ≤ ∫ z, Q z ∂μ.prod ν)
+    (hF : ∀ᵐ t ∂μ, Integrable (F t) (σ t) ∧
+      (∫ x, F t x ∂σ t) = ∫ y, Q (t, y) ∂ν) :
+    (∀ᵐ t ∂μ, Integrable (F t) (σ t)) ∧
+      Integrable (fun t => ∫ x, F t x ∂σ t) μ ∧
+      0 ≤ ∫ t, ∫ x, F t x ∂σ t ∂μ := by
+  have hspatial : ∀ᵐ t ∂μ, Integrable (F t) (σ t) := hF.mono fun _ h => h.1
+  have hintegral : (fun t => ∫ x, F t x ∂σ t) =ᵐ[μ]
+      (fun t => ∫ y, Q (t, y) ∂ν) := hF.mono fun _ h => h.2
+  refine ⟨hspatial, hQ.integral_prod_left.congr hintegral.symm, ?_⟩
+  rw [integral_congr_ae hintegral, ← integral_prod Q hQ]
+  exact hQnonneg
+
 end DifferentialGeometry.Integral.Measure
 namespace DifferentialGeometry.CheegerGromovCompactness
 
@@ -588,22 +605,11 @@ private theorem integrable_and_integral_density_subsolution_of_chart_support
         (∫ y, intrinsic t y ∂Integral.Measure.riemannianVolumeMeasure (I := I) (M := P.M) (g t)) =
           ∫ y, Q (t, y) ∂ν :=
     (ae_restrict_iff' measurableSet_Ioo).mpr htransport
-  have hspatial : ∀ᵐ t ∂μ, Integrable (intrinsic t)
-      (Integral.Measure.riemannianVolumeMeasure (I := I) (M := P.M) (g t)) :=
-    htransportOpen.mono fun _ h => h.1
-  have hintegral : (fun t => ∫ y, intrinsic t y
-      ∂Integral.Measure.riemannianVolumeMeasure (I := I) (M := P.M) (g t)) =ᵐ[μ]
-      (fun t => ∫ y, Q (t, y) ∂ν) := htransportOpen.mono fun _ h => h.2
-  have houter : Integrable
-      (fun t => ∫ y, intrinsic t y
-        ∂Integral.Measure.riemannianVolumeMeasure (I := I) (M := P.M) (g t)) μ :=
-    hQIntOpen.integral_prod_left.congr hintegral.symm
-  have hnonnegative : 0 ≤ ∫ t, ∫ y, intrinsic t y
-      ∂Integral.Measure.riemannianVolumeMeasure (I := I) (M := P.M) (g t) ∂μ := by
-    rw [integral_congr_ae hintegral, ← integral_prod Q hQIntOpen]
-    exact hQNonnegativeOpen
-  simpa only [μ, restrict_Ioo_eq_restrict_Ioc] using
-    And.intro hspatial (And.intro houter hnonnegative)
+  have hout := Integral.Measure.integrable_and_integral_nonneg_of_ae_spatial_integral_eq
+    (mX := borel P.M)
+    μ ν (fun t => Integral.Measure.riemannianVolumeMeasure (I := I) (M := P.M) (g t))
+    Q intrinsic hQIntOpen hQNonnegativeOpen htransportOpen
+  simpa only [μ, restrict_Ioo_eq_restrict_Ioc] using hout
 
 theorem integral_poleEndpoint_redDensity_limit_subsolution_of_chart_logarithmic_inequality
     [ConnectedSpace P.M]

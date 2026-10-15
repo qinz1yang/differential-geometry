@@ -946,15 +946,12 @@ noncomputable def capProductEmbedding :
 
 theorem capProductSurface_distance_zero (z : E2) :
     dist z (0 : E2) = capExampleEpsilon * ‖z‖ := by
-  have he : edist (0 : E2) z = ENNReal.ofReal (capExampleEpsilon * ‖z‖) := by
-    change riemannianEDistOf
-      (scaledCapMetric capExampleEpsilon capExampleEpsilon_pos) 0 z = _
-    exact scaledCap_edist_zero capExampleEpsilon capExampleEpsilon_pos z
-  have hr := congrArg ENNReal.toReal he
-  rw [edist_dist, ENNReal.toReal_ofReal dist_nonneg] at hr
+  rw [dist_comm]
+  change (riemannianEDistOf
+    (scaledCapMetric capExampleEpsilon capExampleEpsilon_pos) 0 z).toReal = _
+  rw [scaledCap_edist_zero]
   rw [ENNReal.toReal_ofReal
-    (mul_nonneg capExampleEpsilon_pos.le (norm_nonneg z))] at hr
-  simpa only [dist_comm] using hr
+    (mul_nonneg capExampleEpsilon_pos.le (norm_nonneg z))]
 
 /-- Concrete finite order EdgeProductModel for the capped collar. -/
 noncomputable def capExampleEdgeProductModel :

@@ -133,7 +133,8 @@ theorem hA2_of_sliceShi_O59 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   have hpos : ∀ n, 0 < metricScalarAt (s n).metric (y n) := fun n =>
     lt_of_lt_of_le (inv_pos.mpr (pow_pos
       (Hp.parameters.neckRadius_pos _ (s n).positive.le) 2)) (h2 n)
-  have hRb : 0 < ρ - (Real.sqrt 2)⁻¹ / 4 := by linarith [inv_sqrt_two_div_four_lt_O59]
+  have hRb : 0 < ρ - (Real.sqrt 2)⁻¹ / 4 := by
+    linarith only [h11, inv_sqrt_two_div_four_lt_O59]
   have hs2 : 0 < (Real.sqrt 2)⁻¹ / 4 := by positivity
   have hcompact : ∀ R : ℝ, 0 < R → R < ρ - (Real.sqrt 2)⁻¹ / 4 → ∀ᶠ n in atTop,
       IsCompact (riemannianClosedBallOf
@@ -150,33 +151,38 @@ theorem hA2_of_sliceShi_O59 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
             (riemannianBallOf (scaleMetric (metricScalarAt (s n).metric (y n)) (hpos n)
               (s n).metric) x a) := by
     intro r R hr hrR hRRb C hC
-    obtain ⟨v, hv, hvℓ⟩ := a1 ((r + R) / 2) (by linarith) (by linarith)
+    obtain ⟨v, hv, hvℓ⟩ := a1 ((r + R) / 2)
+      (by linarith only [hr, hrR]) (by linarith only [hrR, hRRb])
     set a := min (min 1 ((R - r) / 2)) (1 / (C + 1)) with ha_def
     have ha1 : a ≤ 1 := (min_le_left _ _).trans (min_le_left _ _)
     have ha2 : a ≤ (R - r) / 2 := (min_le_left _ _).trans (min_le_right _ _)
     have ha3 : a ≤ 1 / (C + 1) := min_le_right _ _
-    have hapos : 0 < a := lt_min (lt_min one_pos (by linarith)) (by positivity)
-    refine ⟨a, v, hapos, hv, by linarith, ?_, ?_⟩
+    have hapos : 0 < a := lt_min (lt_min one_pos (by linarith only [hrR]))
+      (one_div_pos.mpr (by linarith only [hC]))
+    refine ⟨a, v, hapos, hv, by linarith only [ha2, hrR], ?_, ?_⟩
     · have haC : a * C ≤ 1 := by
-        rw [le_div_iff₀ (by linarith)] at ha3
-        nlinarith
+        rw [le_div_iff₀ (by linarith only [hC])] at ha3
+        nlinarith only [ha3, hapos]
       have hac0 : 0 ≤ a * C := mul_nonneg hapos.le hC
       have h4 : a ^ 4 * C ^ 2 = a ^ 2 * (a * C) ^ 2 := by ring
       rw [h4]
-      have hA : a ^ 2 ≤ 1 := by nlinarith
-      have hB : (a * C) ^ 2 ≤ 1 := by nlinarith
+      have hA : a ^ 2 ≤ 1 := by nlinarith only [ha1, hapos]
+      have hB : (a * C) ^ 2 ≤ 1 := by nlinarith only [haC, hac0]
       calc a ^ 2 * (a * C) ^ 2 ≤ 1 * 1 :=
             mul_le_mul hA hB (sq_nonneg _) zero_le_one
         _ = 1 := one_mul 1
-    · filter_upwards [hvℓ a hapos (le_min ha1 (by linarith))] with n hn x hx
+    · filter_upwards [hvℓ a hapos (le_min ha1 (by linarith only [ha2, hRRb]))] with n hn x hx
       set Q := metricScalarAt (s n).metric (y n) with hQ_def
       have hsQ : 0 < Real.sqrt Q := Real.sqrt_pos.mpr (hpos n)
-      have e1 : Real.sqrt Q * ((r + R) / 2 / Real.sqrt Q) = (r + R) / 2 := by field_simp
-      have e2 : Real.sqrt Q * (a / Real.sqrt Q) = a := by field_simp
+      have e1 : Real.sqrt Q * ((r + R) / 2 / Real.sqrt Q) = (r + R) / 2 := by
+        rw [mul_comm, div_mul_cancel₀ _ hsQ.ne']
+      have e2 : Real.sqrt Q * (a / Real.sqrt Q) = a := by
+        rw [mul_comm, div_mul_cancel₀ _ hsQ.ne']
       have hx' : x ∈ riemannianBallOf (s n).metric (y n) ((r + R) / 2 / Real.sqrt Q) := by
         rw [← riemannianBallOf_scaleMetric Q (hpos n) (s n).metric (y n), e1]
         change riemannianEDistOf _ (y n) x < _
-        exact lt_of_le_of_lt hx ((ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr (by linarith))
+        exact lt_of_le_of_lt hx ((ENNReal.ofReal_lt_ofReal_iff
+          (by linarith only [hr, hrR])).mpr (by linarith only [hrR]))
       have h := hn x hx'
       have h' : ENNReal.ofReal v * ENNReal.ofReal (a / Real.sqrt Q) ^ 3 ≤
           riemannianVolumeMeasure ThreeModel (s n).stage.Carrier (s n).metric
@@ -195,11 +201,13 @@ theorem hA2_of_sliceShi_O59 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
           SectionalBoundedBelowAt
             (scaleMetric (metricScalarAt (s n).metric (y n)) (hpos n) (s n).metric) w (-ε) := by
     intro r hr ε hε
-    filter_upwards [sectional_almost_nonneg_on_ball_O45 Hp s y ρ h3 h9 r (by linarith) ε hε]
+    filter_upwards [sectional_almost_nonneg_on_ball_O45 Hp s y ρ h3 h9 r
+      (by linarith only [hr, hs2]) ε hε]
       with n hn w hw
     have hsQ : 0 < Real.sqrt (metricScalarAt (s n).metric (y n)) := Real.sqrt_pos.mpr (hpos n)
     have e1 : Real.sqrt (metricScalarAt (s n).metric (y n)) *
-        (r / Real.sqrt (metricScalarAt (s n).metric (y n))) = r := by field_simp
+        (r / Real.sqrt (metricScalarAt (s n).metric (y n))) = r := by
+      rw [mul_comm, div_mul_cancel₀ _ hsQ.ne']
     have hw' : w ∈ riemannianBallOf (s n).metric (y n)
         (r / Real.sqrt (metricScalarAt (s n).metric (y n))) := by
       rw [← riemannianBallOf_scaleMetric _ (hpos n) (s n).metric (y n), e1]

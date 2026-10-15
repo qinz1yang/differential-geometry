@@ -88,6 +88,29 @@ end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 universe u
 
+private theorem trace_constant_action_integral_bound_core
+    {f : ℝ → ℝ} {l b r : ℝ} (hlb : l ≤ b)
+    (hcont : ContinuousOn f (Ioo l b))
+    (hbound : ∀ s ∈ Ioo l b, ‖f s‖ ≤ (18 / r ^ 2) * s ^ 2) :
+    IntervalIntegrable f volume l b ∧
+      (∫ s in l..b, f s) ≤ (6 / r ^ 2) * (b ^ 3 - l ^ 3) := by
+  have hpoly : IntervalIntegrable (fun s : ℝ => (18 / r ^ 2) * s ^ 2) volume l b :=
+    (continuous_const.mul (continuous_id.pow 2)).intervalIntegrable _ _
+  have hfint : IntervalIntegrable f volume l b := by
+    rw [intervalIntegrable_iff_integrableOn_Ioo_of_le hlb]
+    exact ((intervalIntegrable_iff_integrableOn_Ioo_of_le hlb).mp hpoly).mono'
+      (hcont.aestronglyMeasurable measurableSet_Ioo)
+      (by filter_upwards [ae_restrict_mem measurableSet_Ioo] with s hs; exact hbound s hs)
+  refine ⟨hfint, ?_⟩
+  have hle := intervalIntegral.integral_mono_on_of_le_Ioo hlb hfint hpoly
+    (fun s hs => (le_abs_self (f s)).trans (by simpa only [Real.norm_eq_abs] using hbound s hs))
+  have hpolyval : (∫ s in l..b, (18 / r ^ 2) * s ^ 2) =
+      (6 / r ^ 2) * (b ^ 3 - l ^ 3) := by
+    rw [intervalIntegral.integral_const_mul, integral_pow]
+    norm_num
+    ring
+  rwa [hpolyval] at hle
+
 private theorem trace_constant_action_integrable_bound
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}
     {p : (H.stageAt t).Carrier}
@@ -121,7 +144,11 @@ private theorem trace_constant_action_integrable_bound
     have hsv : s ≤ v := hs.2.le.trans hbv
     have hs2 : s^2 ≤ v^2 := (sq_le_sq₀ hs0 hv).mpr hsv
     exact trace_scalar_abs_le A hr hA j ((t : ℝ)-s^2)
-      (H.mapsTo_regularizedStage_Ioo t 0 v j.val hs) (by linarith [hclock])
+      (H.mapsTo_regularizedStage_Ioo t 0 v j.val hs)
+      (by
+        calc
+          (a : ℝ) = (t : ℝ) - v ^ 2 := hclock.symm
+          _ ≤ (t : ℝ) - s ^ 2 := sub_le_sub_left hs2 _)
       (sub_le_self _ (sq_nonneg s))
   have hcont : ContinuousOn f (Ioo l b) := by
     have hc := (stage_scalar_continuousOn H j.val z).comp
@@ -129,8 +156,6 @@ private theorem trace_constant_action_integrable_bound
       (H.mapsTo_regularizedStage_Ioo t 0 v j.val)
     have hp := ((continuousOn_const (c := (2 : ℝ))).mul (continuousOn_id.pow 2)).mul hc
     exact hp.congr (fun s _ => stage_const_lagrangian_eq H j.val t z s)
-  have hpoly : IntervalIntegrable (fun s : ℝ => (18/r^2)*s^2) volume l b :=
-    (by fun_prop : Continuous (fun s : ℝ => (18/r^2)*s^2)).intervalIntegrable _ _
   have hbound : ∀ s ∈ Ioo l b, ‖f s‖ ≤ (18/r^2)*s^2 := by
     intro s hs
     rw [Real.norm_eq_abs,show f s = _ from stage_const_lagrangian_eq H j.val t z s,abs_mul,
@@ -138,20 +163,9 @@ private theorem trace_constant_action_integrable_bound
     calc
       _ ≤ 2*s^2*(9/r^2) := mul_le_mul_of_nonneg_left (hscalar s hs) (by positivity)
       _ = _ := by ring
-  have hfint : IntervalIntegrable f volume l b := by
-    rw [intervalIntegrable_iff_integrableOn_Ioo_of_le hlb]
-    exact ((intervalIntegrable_iff_integrableOn_Ioo_of_le hlb).mp hpoly).mono'
-      (hcont.aestronglyMeasurable measurableSet_Ioo)
-      (by filter_upwards [ae_restrict_mem measurableSet_Ioo] with s hs; exact hbound s hs)
-  refine ⟨hfint,?_⟩
-  have hle := intervalIntegral.integral_mono_on_of_le_Ioo hlb hfint hpoly
-    (fun s hs => (le_abs_self (f s)).trans (by simpa only [Real.norm_eq_abs] using hbound s hs))
-  have hpolyval : (∫ s in l..b, (18/r^2)*s^2) = (6/r^2)*(b^3-l^3) := by
-    rw [intervalIntegral.integral_const_mul,integral_pow]
-    norm_num
-    ring
-  change (∫ s in l..b, f s) ≤ (6/r^2)*(b^3-l^3)
-  rwa [hpolyval] at hle
+  change IntervalIntegrable f volume l b ∧
+    (∫ s in l..b, f s) ≤ (6 / r ^ 2) * (b ^ 3 - l ^ 3)
+  exact trace_constant_action_integral_bound_core hlb hcont hbound
 
 
 theorem BackwardPointTrace.exists_regularizedC1ActionValues_le_of_isRmControlled

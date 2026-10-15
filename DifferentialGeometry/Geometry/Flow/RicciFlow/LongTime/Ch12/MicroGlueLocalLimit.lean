@@ -157,7 +157,7 @@ theorem exists_pointed_convergence_at_scalar_escape_local_O3
     intro R hR hRrho
     let r := (rho - R) / 2
     have hr : 0 < r := half_pos (sub_pos.mpr hRrho)
-    have hRr : R + r < rho := by dsimp [r]; linarith
+    have hRr : R + r < rho := by dsimp [r]; linarith only [hRrho]
     obtain ⟨B, hB⟩ := hinner (R + r) (by positivity) hRr
     let Amax := max 1 B
     have hAmax : 1 ≤ Amax := le_max_left _ _
@@ -168,21 +168,33 @@ theorem exists_pointed_convergence_at_scalar_escape_local_O3
     have hθbudget : θ * (6 * ((Ctime : ℝ) + 1) * Amax) ≤ 1 :=
       (le_div_iff₀ (by positivity)).mp (min_le_right _ _)
     have hbudget : 6 * (Ctime : ℝ) * (Amax * θ) ≤ 1 := by
-      have hC : (0 : ℝ) ≤ Ctime := Ctime.coe_nonneg
-      nlinarith [mul_nonneg (zero_le_one.trans hAmax) hθ.le]
+      calc
+        6 * (Ctime : ℝ) * (Amax * θ) ≤
+            6 * ((Ctime : ℝ) + 1) * (Amax * θ) :=
+          mul_le_mul_of_nonneg_right
+            (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right zero_le_one) (by norm_num))
+            (mul_nonneg (zero_le_one.trans hAmax) hθ.le)
+        _ = θ * (6 * ((Ctime : ℝ) + 1) * Amax) := by ring
+        _ ≤ 1 := hθbudget
     refine ⟨r, Amax, θ, hr, hRr, hAmax, hθ, hbudget, ?_⟩
     filter_upwards [hB] with i hi
     refine ⟨hi.1, ?_, Fin.last (H i).eventCount, ?_, ?_⟩
     · intro y hy
       have hb := (div_le_iff₀ (hQpos i)).mp (hi.2 y hy)
-      have hQi := hQpos i
-      nlinarith [mul_le_mul_of_nonneg_right hBA hQi.le]
+      calc
+        metricScalarAt (L i).metric y ≤ B * (A i).flow.scalar (time i) (x i).val := hb
+        _ ≤ Amax * (A i).flow.scalar (time i) (x i).val :=
+          mul_le_mul_of_nonneg_right hBA (hQpos i).le
+        _ ≤ 2 * (Amax * (A i).flow.scalar (time i) (x i).val) := by
+          simpa only [one_mul] using
+            mul_le_mul_of_nonneg_right (show (1 : ℝ) ≤ 2 by norm_num)
+              (mul_nonneg (zero_le_one.trans hAmax) (hQpos i).le)
     · intro y _
       exact ⟨BackwardPointTrace.singleton (H i).toHistory (Fin.last (H i).eventCount) y.val⟩
     · have hdiv : θ / (A i).flow.scalar (time i) (x i).val ≤
           θ₀ / (A i).flow.scalar (time i) (x i).val :=
         div_le_div_of_nonneg_right hθθ₀ (hQpos i).le
-      linarith [hwindow i]
+      exact le_trans (hwindow i) (sub_le_sub_left hdiv (time i))
   have hbufR : ∀ R : ℝ, 0 < R → R < rho → ∃ r Amax θ : ℝ,
       0 < r ∧ R + r < rho ∧ 1 ≤ Amax ∧ 0 < θ ∧ 6 * Ctime * (Amax * θ) ≤ 1 ∧
       ∀ᶠ i in atTop,

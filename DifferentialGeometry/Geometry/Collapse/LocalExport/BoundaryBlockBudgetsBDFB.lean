@@ -532,14 +532,17 @@ theorem edgeMarker_block_budget_KA2_BDFB
         have h1 := (abs_le.mp hlip).2
         have h2 : Λ * dist x i.1 ≤ Λ * (100 * Δ * ρ i.1) :=
           mul_le_mul_of_nonneg_left hdi.le hΛ
-        nlinarith
+        calc
+          ρ x = (ρ x - ρ i.1) + ρ i.1 := (sub_add_cancel _ _).symm
+          _ ≤ Λ * (100 * Δ * ρ i.1) + ρ i.1 := add_le_add (h1.trans h2) le_rfl
+          _ = (1 + 100 * Δ * Λ) * ρ i.1 := by ring
       calc ρ x * |mvfderiv 𝓘(ℝ, E3) (L.edgeB.cutoff_BAUGA i) x v|
           ≤ (1 + 100 * Δ * Λ) * ρ i.1 * |mvfderiv 𝓘(ℝ, E3) (L.edgeB.cutoff_BAUGA i) x v| :=
             mul_le_mul_of_nonneg_right hratio (abs_nonneg _)
-        _ = (1 + 100 * Δ * Λ) * (ρ i.1 * |mvfderiv 𝓘(ℝ, E3) (L.edgeB.cutoff_BAUGA i) x v|) := by ring
+        _ = (1 + 100 * Δ * Λ) * (ρ i.1 * |mvfderiv 𝓘(ℝ, E3) (L.edgeB.cutoff_BAUGA i) x v|) := mul_assoc _ _ _
         _ ≤ (1 + 100 * Δ * Λ) * (Kb * ν) :=
             mul_le_mul_of_nonneg_left hbi (by positivity)
-        _ = (1 + 100 * Δ * Λ) * Kb * ν := by ring
+        _ = (1 + 100 * Δ * Λ) * Kb * ν := (mul_assoc _ _ _).symm
     · have h0 := notMem_tsupport_iff_eventuallyEq.mp hi
       rw [mvfderiv_apply_congr_KA2 h0 v, mvfderiv_zero]
       simp
@@ -580,6 +583,10 @@ theorem edgeMarker_block_budget_KA2_BDFB
   have hRx := cfsRamp_mem_Icc lc87EdgeTransition_mem_Icc (1 / 2) 1 (cgpEdgeSum_BAUGP L x)
   have hzd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (cgpEdgeMarker_BAUGP L) x :=
     (contMDiff_cgpEdgeMarker_BAUGP L hΔ hmargin x).mdifferentiableAt (by simp)
+  have hρt : ρ x * |mvfderiv 𝓘(ℝ, E3) (cgpHeight_BAUGP L) x v| ≤ (1 + γc) * ν := by
+    calc ρ x * |mvfderiv 𝓘(ℝ, E3) (cgpHeight_BAUGP L) x v| ≤ ρ x * ((1 + γc) / ρ x * ν) :=
+          mul_le_mul_of_nonneg_left ht hrx.le
+      _ = (1 + γc) * ν := by field_simp [hrx.ne']
   have hb : ρ x * |mvfderiv 𝓘(ℝ, E3) (cgpEdgeMarker_BAUGP L) x v| ≤
       (cgpProfileBound * (1 + γc) / Δ + cgpProfileBound * n * ((1 + 100 * Δ * Λ) * Kb)) * ν := by
     rw [hzv]
@@ -602,11 +609,7 @@ theorem edgeMarker_block_budget_KA2_BDFB
             mul_le_mul hRx.2 hA (abs_nonneg _) zero_le_one
         _ = cgpProfileBound / Δ * |mvfderiv 𝓘(ℝ, E3) (cgpHeight_BAUGP L) x v| := one_mul _
     have hsum := (abs_add_le _ _).trans (add_le_add hT1 hT2)
-    have hρt : ρ x * |mvfderiv 𝓘(ℝ, E3) (cgpHeight_BAUGP L) x v| ≤ (1 + γc) * ν := by
-      calc ρ x * |mvfderiv 𝓘(ℝ, E3) (cgpHeight_BAUGP L) x v| ≤ ρ x * ((1 + γc) / ρ x * ν) :=
-            mul_le_mul_of_nonneg_left ht hrx.le
-        _ = (1 + γc) * ν := by field_simp [hrx.ne'] <;> ring
-    have hP0 : 0 ≤ cgpProfileBound := by linarith
+    have hP0 : 0 ≤ cgpProfileBound := le_trans zero_le_one hP1
     calc ρ x * |cgpEdgeH (cgpHeight_BAUGP L x / Δ) *
             mvfderiv 𝓘(ℝ, E3) (fun y => cfsRamp lc87EdgeTransition (1 / 2) 1 (cgpEdgeSum_BAUGP L y))
               x v +
@@ -616,10 +619,13 @@ theorem edgeMarker_block_budget_KA2_BDFB
             cgpProfileBound / Δ * |mvfderiv 𝓘(ℝ, E3) (cgpHeight_BAUGP L) x v|) :=
           mul_le_mul_of_nonneg_left hsum hrx.le
       _ = cgpProfileBound * (ρ x * |mvfderiv 𝓘(ℝ, E3) (cgpEdgeSum_BAUGP L) x v|) +
-            cgpProfileBound / Δ * (ρ x * |mvfderiv 𝓘(ℝ, E3) (cgpHeight_BAUGP L) x v|) := by ring
+            cgpProfileBound / Δ * (ρ x * |mvfderiv 𝓘(ℝ, E3) (cgpHeight_BAUGP L) x v|) := by
+          rw [mul_add, mul_left_comm (ρ x) cgpProfileBound,
+            mul_left_comm (ρ x) (cgpProfileBound / Δ)]
       _ ≤ cgpProfileBound * (n * ((1 + 100 * Δ * Λ) * Kb * ν)) +
             cgpProfileBound / Δ * ((1 + γc) * ν) := by
-          gcongr
+          exact add_le_add (mul_le_mul_of_nonneg_left hS hP0)
+            (mul_le_mul_of_nonneg_left hρt (div_nonneg hP0 hΔ.le))
       _ = (cgpProfileBound * (1 + γc) / Δ + cgpProfileBound * n * ((1 + 100 * Δ * Λ) * Kb)) *
             ν := by ring
   -- the block
@@ -628,9 +634,7 @@ theorem edgeMarker_block_budget_KA2_BDFB
   have ha : ρ x * ‖mvfderiv 𝓘(ℝ, E3) (fun y => planeAxis (cgpHeight_BAUGP L y)) x v‖ ≤
       (1 + γc) * ν := by
     rw [mvfderiv_clm_comp htd planeAxis v, norm_planeAxis]
-    calc ρ x * |mvfderiv 𝓘(ℝ, E3) (cgpHeight_BAUGP L) x v| ≤ ρ x * ((1 + γc) / ρ x * ν) :=
-          mul_le_mul_of_nonneg_left ht hrx.le
-      _ = (1 + γc) * ν := by field_simp [hrx.ne'] <;> ring
+    exact hρt
   have hC : ‖planeAxis (cgpHeight_BAUGP L x)‖ ≤ 10 * Δ := by
     rw [norm_planeAxis, abs_of_nonneg (cgpHeight_nonneg_BAUGP L x)]
     exact hk2.le

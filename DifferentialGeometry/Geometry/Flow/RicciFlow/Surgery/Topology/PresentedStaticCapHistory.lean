@@ -317,10 +317,8 @@ theorem RetainedCoreHistory.exists_static_cap_families_at_appendEvent
   refine ⟨S', ?_, ?_⟩
   · intro i
     refine ⟨eOld i, ?_⟩
-    rw [hOldFamily]
-    exact hold i
+    exact (hOldFamily i).symm ▸ hold i
   · refine ⟨eNew, ?_⟩
-    rw [hNewFamily]
-    exact hnew
+    exact hNewFamily.symm ▸ hnew
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

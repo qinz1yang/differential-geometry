@@ -181,16 +181,18 @@ theorem exists_side_mobius :
     rw [hc]
     have h0 : 0 ≤ h.val 0 := h.2
     cases b
-    · exact ⟨by simp; linarith, by simp; linarith⟩
-    · exact ⟨by simp; linarith, by simp; linarith⟩
+    · exact ⟨neg_lt_neg hp1, lt_of_le_of_lt (neg_nonpos.mpr h0) one_pos⟩
+    · exact ⟨lt_of_lt_of_le (neg_lt_zero.mpr one_pos) h0, hp1⟩
   have h2 := congrArg Prod.snd (c.toOpenPartialHomeomorph.injOn hθs.1 hsrc h1)
   change s = if b then h.val 0 else -h.val 0 at h2
   have h0 : 0 ≤ h.val 0 := h.2
   cases b
   · simp only [Bool.false_eq_true, ↓reduceIte] at h2 ⊢
-    linarith
+    rw [h2, neg_neg]
+    exact h0
   · simp only [↓reduceIte] at h2 ⊢
-    linarith
+    rw [h2]
+    exact h0
 
 include hι hcol in
 theorem mem_zero_mobius_iff (q : M.surface.Carrier) :

@@ -519,6 +519,9 @@ private theorem exists_tip_spatialCanonicalWitness
       chain := chain
       coreBoundaryMap := fun z => nk.map (z, 0)
       core_boundary_eq := fun _ => rfl }
+  have hcapTube : cap.tube = T := rfl
+  have hcapTubeMap : ∀ z, cap.tubeMap z = nk.map z := fun _ => rfl
+  clear_value cap
   set α := Real.sqrt (1 - 1 / 100) with hαdef
   set β := Real.sqrt (1 + 1 / 100) with hβdef
   have hα9 : 9 / 10 ≤ α := Real.le_sqrt_of_sq_le (by norm_num)
@@ -542,6 +545,7 @@ private theorem exists_tip_spatialCanonicalWitness
     linarith only [h, hρdef]
   have hdepth : ∀ y ∈ cap.tube, 10000 / Real.sqrt Q ≤ metricDistance g x y := by
     intro y hy
+    rw [hcapTube] at hy
     have hy' := (hTmem y).mp hy
     have h1 := (hL y).2
     have h3 : 10000 / Real.sqrt Q ≤ 10000 := div_le_self (by norm_num) hroot1
@@ -629,7 +633,7 @@ private theorem exists_tip_spatialCanonicalWitness
   intro cap2 depth2 heq
   change SpatialCanonicalAlternative.cap cap hdepth = _ at heq
   cases heq
-  exact ⟨_, nk, fun _ => rfl⟩
+  exact ⟨_, nk, hcapTubeMap⟩
 
 private theorem exists_uniform_spatialCanonicalWitness_of_radial_far_region
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) (B K G Λ D : ℝ) (hΛ : 1 ≤ Λ)

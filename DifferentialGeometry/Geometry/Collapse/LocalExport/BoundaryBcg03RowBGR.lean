@@ -283,7 +283,10 @@ theorem bcg03_row_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
             Bs.fibre 1 y ∩ {p | C.toChain.heightRatio p = 4 * Δ})) ∧
       -- all sources, hence all compact fibre traces, lie in `{D > 5} ⊆ int M`
       (∀ st : Fin 3, Bs.source st ⊆ {p | ENNReal.ofReal 5 < distanceToBoundary W g p}) ) :=
-  ⟨C.bcg03_chain_row_BGR, C.bcg03_bases_row_BGR WF⟩
+  by
+    constructor
+    · exact C.bcg03_chain_row_BGR
+    · exact C.bcg03_bases_row_BGR WF
 
 end BoundaryGaf02ChainE
 

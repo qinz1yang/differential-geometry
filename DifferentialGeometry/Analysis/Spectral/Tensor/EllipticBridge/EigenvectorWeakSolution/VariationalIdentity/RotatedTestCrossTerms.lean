@@ -427,6 +427,14 @@ lemma crossLeftLimitPairing_integrable
   refine Filter.Eventually.of_forall (fun y => ?_)
   ring
 
+private lemma crossLeft_pairing_reassociate (d g k ψ u : ℝ) :
+    (d * (g * k) * ψ) * u = d * (g * u * (k * ψ)) := by
+  ring
+
+private lemma crossLeft_limit_pairing_reassociate (d g k ψ u : ℝ) :
+    (d * (g * k) * ψ) * u = d * (g * k * u) * ψ := by
+  ring
+
 omit [CompleteSpace E] in
 lemma eigenvectorCrossLeft_tendsto
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -575,50 +583,8 @@ lemma eigenvectorCrossLeft_tendsto
               (I := I) (M := M) g r s α P₀ hψ hψ_cs hψ_support Q hy))]
         with y hy_m hy_decouple
       rw [hy_m, hy_decouple]
-      ring
-    rw [show (fun y => densityOnEuclid (I := I) g α y *
-          (∑ P : TensorCompIdx (E := E) r (s + 1),
-            ∑ Q : TensorCompIdx (E := E) r (s + 1),
-              covChartMetricGram (I := I) (M := M) g r (s + 1) α P Q y *
-                ((tensorL2ChartComponentCutoff (I := I) (M := M) g r (s + 1)
-                  (tensorCovGradL2 (I := I) (M := M) g r s
-                    (eigenvectorSmoothApprox (I := I) (M := M)
-                      g r s i n))
-                  α P :
-                  Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-                  EuclN → ℝ) y *
-                tensorComponentEuclid (I := I) (M := M) g r (s + 1)
-                  (prependCovGradSlot (I := I) (M := M) g r s
-                    (chartAtlasPOU I M α)
-                    (rotatedTestSection (I := I) (M := M) g r s α P₀
-                      (chartTestPullback (I := I) (M := M) α ψ)
-                      (chartTestPullback_contMDiffOn (I := I) (M := M) α hψ)
-                      (chartTestPullback_tsupport_subset_source
-                        (I := I) (M := M) α hψ_cs hψ_support)))
-                  α Q y)) =
-        fun y => ∑ P : TensorCompIdx (E := E) r (s + 1),
-          ∑ Q : TensorCompIdx (E := E) r (s + 1),
-            densityOnEuclid (I := I) g α y *
-              (covChartMetricGram (I := I) (M := M) g r (s + 1) α P Q y *
-                ((tensorL2ChartComponentCutoff (I := I) (M := M) g r (s + 1)
-                  (tensorCovGradL2 (I := I) (M := M) g r s
-                    (eigenvectorSmoothApprox (I := I) (M := M)
-                      g r s i n))
-                  α P :
-                  Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-                  EuclN → ℝ) y *
-                tensorComponentEuclid (I := I) (M := M) g r (s + 1)
-                  (prependCovGradSlot (I := I) (M := M) g r s
-                    (chartAtlasPOU I M α)
-                    (rotatedTestSection (I := I) (M := M) g r s α P₀
-                      (chartTestPullback (I := I) (M := M) α ψ)
-                      (chartTestPullback_contMDiffOn (I := I) (M := M) α hψ)
-                      (chartTestPullback_tsupport_subset_source
-                        (I := I) (M := M) α hψ_cs hψ_support)))
-                  α Q y)
-        from funext (fun y => by
-          rw [Finset.mul_sum]
-          exact Finset.sum_congr rfl (fun P _ => Finset.mul_sum _ _ _))]
+      exact crossLeft_pairing_reassociate _ _ _ _ _
+    simp_rw [Finset.mul_sum]
     rw [MeasureTheory.integral_finsetSum _ (fun P _ =>
         MeasureTheory.integrable_finsetSum _ (fun Q _ =>
           crossLeftPairing_integrable (I := I) (M := M) g r s i
@@ -670,7 +636,8 @@ lemma eigenvectorCrossLeft_tendsto
         rw [hmtest_def]; exact MemLp.coeFn_toLp _
       refine MeasureTheory.integral_congr_ae ?_
       filter_upwards [h_m_ae] with y hy_m
-      rw [hy_m]; ring
+      rw [hy_m]
+      exact crossLeft_limit_pairing_reassociate _ _ _ _ _
     rw [Finset.sum_congr rfl (fun P _ => Finset.sum_congr rfl
       (fun Q _ => h_summand P Q))]
     rw [Finset.sum_congr rfl (fun P _ =>

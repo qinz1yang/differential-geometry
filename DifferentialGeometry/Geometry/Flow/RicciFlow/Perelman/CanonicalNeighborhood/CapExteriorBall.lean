@@ -59,20 +59,21 @@ theorem LocalCap.exists_exterior_ball_of_compact_ancientKappa_of_projective_slic
   obtain ⟨G, hG, hGs⟩ := DifferentialGeometry.Topology.exists_ball_chart_of_spherical_cover
     hp honto hlocal (fun z : Sphere 2 => cap.tubeMap (z, 1)) cap.outer_boundary_isSmoothEmbedding hxout
   rw [cap.range_outer_boundary_eq] at hGs
-  let B := G '' Metric.ball (0 : ThreeSpace) 1
+  let B : Set F.M := G '' Metric.ball (0 : ThreeSpace) 1
   have hbs : Metric.ball (0 : ThreeSpace) 1 ⊆ G.source := Metric.ball_subset_closedBall.trans hG
+  have hGcont : ContinuousOn G G.source := G.contMDiffOn_toFun.continuousOn
   have hBo : IsOpen B := DifferentialGeometry.image_opens_isOpen G (U := ⟨_, Metric.isOpen_ball⟩) hbs
   have hBc : IsConnected B := ((convex_ball (0 : ThreeSpace) (1 : ℝ)).isConnected
-    ⟨0, Metric.mem_ball_self zero_lt_one⟩).image G (G.contMDiffOn_toFun.continuousOn.mono hbs)
+    ⟨0, Metric.mem_ball_self zero_lt_one⟩).image G (hGcont.mono hbs)
   have hKc : IsCompact (G '' Metric.closedBall (0 : ThreeSpace) 1) :=
     (isCompact_closedBall (0 : ThreeSpace) 1).image_of_continuousOn
-      (G.contMDiffOn_toFun.continuousOn.mono hG)
+      (hGcont.mono hG)
   have hBcl : closure B = G '' Metric.closedBall (0 : ThreeSpace) 1 := by
     apply subset_antisymm
     · exact closure_minimal (image_mono Metric.ball_subset_closedBall) hKc.isClosed
     · have hc : ContinuousOn G (closure (Metric.ball (0 : ThreeSpace) 1)) := by
         rw [closure_ball _ one_ne_zero]
-        exact G.contMDiffOn_toFun.continuousOn.mono hG
+        exact hGcont.mono hG
       simpa only [closure_ball _ one_ne_zero] using hc.image_closure
   have hBfr : frontier B = frontier U := by
     rw [frontier, hBcl, hBo.interior_eq, ← hGs]
@@ -91,9 +92,10 @@ theorem LocalCap.exists_exterior_ball_of_compact_ancientKappa_of_projective_slic
       exact (ne_of_lt hw) hz
   have hc : IsClosed U := cap.isCompact_carrier.isClosed
   have hUi := cap.isConnected_interior_and_compl
-  have hfrontUi : frontier (interior U) = frontier U := by
+  have hreg : closure (interior U) = U := by
     obtain ⟨K, hK, _hx⟩ := cap.exists_compactDomain
-    have hreg : closure (interior U) = U := by simpa only [hK] using K.regular_closed
+    simpa only [hK] using K.regular_closed
+  have hfrontUi : frontier (interior U) = frontier U := by
     rw [frontier, hreg, interior_interior, hc.frontier_eq]
   have hBside : B = interior U ∨ B = Uᶜ := by
     obtain ⟨y, hy⟩ := hBc.nonempty
@@ -111,8 +113,6 @@ theorem LocalCap.exists_exterior_ball_of_compact_ancientKappa_of_projective_slic
   have hBext : B = Uᶜ := by
     rcases hBside with hinside | hout
     · have hUimage : U = G '' Metric.closedBall (0 : ThreeSpace) 1 := by
-        obtain ⟨K, hK, _hx⟩ := cap.exists_compactDomain
-        have hreg : closure (interior U) = U := by simpa only [hK] using K.regular_closed
         rw [← hBcl, hinside, hreg]
       apply False.elim
       apply SphereAntipodalQuotient.not_range_subset_partialDiffeomorph_target rp hrp G

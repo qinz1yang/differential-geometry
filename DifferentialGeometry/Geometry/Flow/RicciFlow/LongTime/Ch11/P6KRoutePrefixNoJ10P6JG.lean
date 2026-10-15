@@ -329,7 +329,8 @@ theorem false_of_selection_eventSlab_lateHI_prefix_noJ10_P6JG :
   have hHs' : ∀ n, Hs n = ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory :=
     fun _ => rfl
   -- 1. P6D2 G3 在 E 上给 htraced（E 层 trace-local 前提由 G3 桥从 K 层拉回）
-  obtain ⟨ψ, hψ, hall⟩ := kRouteHICond_noJ10_P6JG
+  have hroute : ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
+      ∀ T : ℝ, 0 < T → DepthExtendable Hs ts ys R ψ T := kRouteHICond_noJ10_P6JG
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming)
     (s := fun n => (K n).time (j n).succ) (y := yG) hphi recordsF hHI
@@ -342,11 +343,13 @@ theorem false_of_selection_eventSlab_lateHI_prefix_noJ10_P6JG :
     (hwitC_seq_of_eventPrefix_P6CD hHs' hσ' hysK hwitC)
     (hbcadC_seq_of_eventPrefix_P6CD hHs' hσ' hysK hbcadC)
     hR hRlim Tn aSeed haT hsT has pT seedTrace L hL hgood hwin hdistC hceilQ hextend
+  obtain ⟨ψ, hψ, hall⟩ := hroute
   -- 2. htraced 回 K
   have hallK : ∀ T : ℝ, 0 < T → DepthExtendable (fun n => (K n).toHistory) σ y R ψ T :=
     fun T hT => depthExtendable_of_eventPrefix_P6M hHs' hσ' hysK (hall T hT)
   -- 3. P6D G2 直接在 K 上
-  have hscalE := scal_of_extendAt_P6D2 (H := fun n => (K n).prefixAt (j n).castSucc)
+  have hscalE : ∀ n, metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n))
+      (ys n) = R n := scal_of_extendAt_P6D2 (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
     (y := yG) (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj
     Hs ts ys R rfl HEq.rfl hys hRn
@@ -362,10 +365,10 @@ theorem false_of_selection_eventSlab_lateHI_prefix_noJ10_P6JG :
     (fun D T hD hT => hψ.tendsto_atTop.eventually (hpinchK D T hD hT)) (fun m => hqs (ψ m))
     (fun m => hqd (ψ m))
     (fun D T hD hT => by
-      obtain ⟨Kc, hKc, hev⟩ := hallK T hT (2 * D) (by positivity)
+      obtain ⟨Kc, hKc, hev⟩ := hallK T hT (2 * D) (mul_pos zero_lt_two hD)
       exact Filter.eventually_map.mp (hwitC ψ hψ D T Kc hD hT hKc (Filter.eventually_map.mpr hev)))
     (fun D T hD hT => by
-      obtain ⟨Kc, hKc, hev⟩ := hallK T hT (2 * D) (by positivity)
+      obtain ⟨Kc, hKc, hev⟩ := hallK T hT (2 * D) (mul_pos zero_lt_two hD)
       exact Filter.eventually_map.mp
         (hderivKC ψ hψ D T Kc hD hT hKc (Filter.eventually_map.mpr hev)))
   -- 4. AD-good

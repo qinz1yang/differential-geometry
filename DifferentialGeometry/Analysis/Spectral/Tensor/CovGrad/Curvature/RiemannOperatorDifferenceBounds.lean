@@ -94,6 +94,51 @@ private lemma gNorm_self_sub_triangle
   rw [show a - b = a + (-b) from by abel]
   exact h
 
+private lemma riemann_difference_composition_scalar_bound
+    (C N B a b c s q : ℝ) (hC : 0 ≤ C) (hN : 0 ≤ N) (hNB : N ≤ B)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)
+    (hs : s ≤ C * N * c * b) (hq : q ≤ C * N * s * a) :
+    q ≤ (C ^ 2 * B ^ 2) * a * b * c := by
+  have hCN : 0 ≤ C * N := mul_nonneg hC hN
+  have hN2 : N ^ 2 ≤ B ^ 2 := pow_le_pow_left₀ hN hNB 2
+  have hfac : C ^ 2 * N ^ 2 ≤ C ^ 2 * B ^ 2 :=
+    mul_le_mul_of_nonneg_left hN2 (sq_nonneg C)
+  have habc : 0 ≤ a * b * c := mul_nonneg (mul_nonneg ha hb) hc
+  calc q ≤ C * N * s * a := hq
+    _ ≤ C * N * (C * N * c * b) * a :=
+      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hs hCN) ha
+    _ = (C ^ 2 * N ^ 2) * (a * b * c) := by ring
+    _ ≤ (C ^ 2 * B ^ 2) * (a * b * c) :=
+      mul_le_mul_of_nonneg_right hfac habc
+    _ = (C ^ 2 * B ^ 2) * a * b * c := by ring
+
+private lemma riemann_difference_four_scalar_bound
+    (C D a b c r a1 a2 q1 q2 : ℝ)
+    (hA1 : a1 ≤ C * a * b * c) (hA2 : a2 ≤ C * b * a * c)
+    (hQ1 : q1 ≤ D * a * b * c) (hQ2 : q2 ≤ D * a * b * c)
+    (hr : r ≤ (a1 + a2) + (q1 + q2)) :
+    r ≤ (2 * C + 2 * D) * a * b * c := by
+  calc r ≤ (a1 + a2) + (q1 + q2) := hr
+    _ ≤ (C * a * b * c + C * b * a * c) +
+        (D * a * b * c + D * a * b * c) :=
+      add_le_add (add_le_add hA1 hA2) (add_le_add hQ1 hQ2)
+    _ = (2 * C + 2 * D) * a * b * c := by ring
+
+private lemma riemann_difference_square_scalar_bound
+    (r vv ww uu C : ℝ) (hr : 0 ≤ r) (hv : 0 ≤ vv) (hw : 0 ≤ ww) (hu : 0 ≤ uu)
+    (hC : 0 ≤ C)
+    (hbd : Real.sqrt r ≤ C * Real.sqrt vv * Real.sqrt ww * Real.sqrt uu) :
+    r ≤ C ^ 2 * vv * ww * uu := by
+  have hnonneg : 0 ≤ C * Real.sqrt vv * Real.sqrt ww * Real.sqrt uu :=
+    mul_nonneg (mul_nonneg (mul_nonneg hC (Real.sqrt_nonneg _))
+      (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _)
+  have hmul := mul_le_mul hbd hbd (Real.sqrt_nonneg _) hnonneg
+  rw [Real.mul_self_sqrt hr] at hmul
+  calc r ≤ (C * Real.sqrt vv * Real.sqrt ww * Real.sqrt uu) ^ 2 := by rw [sq]; exact hmul
+    _ = C ^ 2 * (Real.sqrt vv) ^ 2 * (Real.sqrt ww) ^ 2 * (Real.sqrt uu) ^ 2 := by ring
+    _ = C ^ 2 * vv * ww * uu := by
+      rw [Real.sq_sqrt hv, Real.sq_sqrt hw, Real.sq_sqrt hu]
+
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
 omit [SigmaCompactSpace M] in
@@ -205,9 +250,7 @@ theorem exists_riemannOp_LeviCivita_difference_gQuadratic_le_of_jetEnvelope
           (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x a b)) ≤
         C0 * Np * Real.sqrt (g₀.inner x a a) * Real.sqrt (g₀.inner x b b) := by
     intro a b
-    have h := hC0 g₁ P htie hδ'_le hδ'_nn hδ' x a b
-    rw [← hNp_def] at h
-    exact h
+    exact hC0 g₁ P htie hδ'_le hδ'_nn hδ' x a b
   have hg0vv_nn : 0 ≤ g₀.inner x v v := metric_inner_self_nonneg (I := I) (M := M) g₀ x v
   have hg0ww_nn : 0 ≤ g₀.inner x w w := metric_inner_self_nonneg (I := I) (M := M) g₀ x w
   have hg0uu_nn : 0 ≤ g₀.inner x u u := metric_inner_self_nonneg (I := I) (M := M) g₀ x u
@@ -218,15 +261,9 @@ theorem exists_riemannOp_LeviCivita_difference_gQuadratic_le_of_jetEnvelope
   have hSw_nn : 0 ≤ Sw := Real.sqrt_nonneg _
   have hSu_nn : 0 ≤ Su := Real.sqrt_nonneg _
   have hA1_bd : Real.sqrt (g₀.inner x A1 A1) ≤ CA * Sv * Sw * Su := by
-    have h := hCA g₁ P hδ_le hδ htie x henv v w u
-    rw [← hX_def, ← hY_def, ← hZ_def, ← hSv_def, ← hSw_def, ← hSu_def] at h
-    rw [hA1_def]
-    exact h
+    exact hCA g₁ P hδ_le hδ htie x henv v w u
   have hA2_bd : Real.sqrt (g₀.inner x A2 A2) ≤ CA * Sw * Sv * Su := by
-    have h := hCA g₁ P hδ_le hδ htie x henv w v u
-    rw [← hX_def, ← hY_def, ← hZ_def, ← hSv_def, ← hSw_def, ← hSu_def] at h
-    rw [hA2_def]
-    exact h
+    exact hCA g₁ P hδ_le hδ htie x henv w v u
   have hS1_eq : S1 = PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x u w := by
     rw [hS1_def]
     change CovariantDerivative.difference (LeviCivita (I := I) g₁) (LeviCivita (I := I) g₀) x
@@ -245,104 +282,33 @@ theorem exists_riemannOp_LeviCivita_difference_gQuadratic_le_of_jetEnvelope
     rw [hQ1_eq]
     have hS1_bd : Real.sqrt (g₀.inner x S1 S1) ≤ C0 * Np * Su * Sw := by
       rw [hS1_eq]
-      have := hconn0 u w
-      rw [← hSu_def, ← hSw_def] at this
-      exact this
-    have hQ1' := hconn0 S1 v
-    rw [← hSv_def] at hQ1'
-    have hS1_norm_nn : 0 ≤ Real.sqrt (g₀.inner x S1 S1) := Real.sqrt_nonneg _
-    have hC0Np_nn : 0 ≤ C0 * Np := mul_nonneg hC0_nn hNp_nn
-    calc Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x S1 v)
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x S1 v))
-        ≤ C0 * Np * Real.sqrt (g₀.inner x S1 S1) * Sv := hQ1'
-      _ ≤ C0 * Np * (C0 * Np * Su * Sw) * Sv := by
-          have hmono : C0 * Np * Real.sqrt (g₀.inner x S1 S1) ≤ C0 * Np * (C0 * Np * Su * Sw) :=
-            mul_le_mul_of_nonneg_left hS1_bd hC0Np_nn
-          exact mul_le_mul_of_nonneg_right hmono hSv_nn
-      _ = (C0 ^ 2 * Np ^ 2) * Sv * Sw * Su := by ring
-      _ ≤ (C0 ^ 2 * B ^ 2) * Sv * Sw * Su := by
-          have hNpB : Np ^ 2 ≤ B ^ 2 := by
-            exact pow_le_pow_left₀ hNp_nn hNp_le_B 2
-          have hfac : C0 ^ 2 * Np ^ 2 ≤ C0 ^ 2 * B ^ 2 :=
-            mul_le_mul_of_nonneg_left hNpB (sq_nonneg _)
-          have hprod_nn : 0 ≤ Sv * Sw * Su :=
-            mul_nonneg (mul_nonneg hSv_nn hSw_nn) hSu_nn
-          have hstep : (C0 ^ 2 * Np ^ 2) * (Sv * Sw * Su) ≤
-              (C0 ^ 2 * B ^ 2) * (Sv * Sw * Su) :=
-            mul_le_mul_of_nonneg_right hfac hprod_nn
-          calc (C0 ^ 2 * Np ^ 2) * Sv * Sw * Su
-              = (C0 ^ 2 * Np ^ 2) * (Sv * Sw * Su) := by ring
-            _ ≤ (C0 ^ 2 * B ^ 2) * (Sv * Sw * Su) := hstep
-            _ = (C0 ^ 2 * B ^ 2) * Sv * Sw * Su := by ring
+      exact hconn0 u w
+    exact riemann_difference_composition_scalar_bound C0 Np B Sv Sw Su _ _
+      hC0_nn hNp_nn hNp_le_B hSv_nn hSw_nn hSu_nn hS1_bd (hconn0 S1 v)
   have hQ2_bd : Real.sqrt (g₀.inner x Q2 Q2) ≤ (C0 ^ 2 * B ^ 2) * Sv * Sw * Su := by
     rw [hQ2_eq]
     have hS2_bd : Real.sqrt (g₀.inner x S2 S2) ≤ C0 * Np * Su * Sv := by
       rw [hS2_eq]
-      have := hconn0 u v
-      rw [← hSu_def, ← hSv_def] at this
-      exact this
-    have hQ2' := hconn0 S2 w
-    rw [← hSw_def] at hQ2'
-    have hC0Np_nn : 0 ≤ C0 * Np := mul_nonneg hC0_nn hNp_nn
+      exact hconn0 u v
     calc Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x S2 w)
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x S2 w))
-        ≤ C0 * Np * Real.sqrt (g₀.inner x S2 S2) * Sw := hQ2'
-      _ ≤ C0 * Np * (C0 * Np * Su * Sv) * Sw := by
-          have hmono : C0 * Np * Real.sqrt (g₀.inner x S2 S2) ≤ C0 * Np * (C0 * Np * Su * Sv) :=
-            mul_le_mul_of_nonneg_left hS2_bd hC0Np_nn
-          exact mul_le_mul_of_nonneg_right hmono hSw_nn
-      _ = (C0 ^ 2 * Np ^ 2) * Sv * Sw * Su := by ring
-      _ ≤ (C0 ^ 2 * B ^ 2) * Sv * Sw * Su := by
-          have hNpB : Np ^ 2 ≤ B ^ 2 := by
-            exact pow_le_pow_left₀ hNp_nn hNp_le_B 2
-          have hfac : C0 ^ 2 * Np ^ 2 ≤ C0 ^ 2 * B ^ 2 :=
-            mul_le_mul_of_nonneg_left hNpB (sq_nonneg _)
-          have hprod_nn : 0 ≤ Sv * Sw * Su :=
-            mul_nonneg (mul_nonneg hSv_nn hSw_nn) hSu_nn
-          have hstep : (C0 ^ 2 * Np ^ 2) * (Sv * Sw * Su) ≤
-              (C0 ^ 2 * B ^ 2) * (Sv * Sw * Su) :=
-            mul_le_mul_of_nonneg_right hfac hprod_nn
-          calc (C0 ^ 2 * Np ^ 2) * Sv * Sw * Su
-              = (C0 ^ 2 * Np ^ 2) * (Sv * Sw * Su) := by ring
-            _ ≤ (C0 ^ 2 * B ^ 2) * (Sv * Sw * Su) := hstep
-            _ = (C0 ^ 2 * B ^ 2) * Sv * Sw * Su := by ring
+          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x S2 w))
+        ≤ (C0 ^ 2 * B ^ 2) * Sw * Sv * Su := by
+          exact riemann_difference_composition_scalar_bound C0 Np B Sw Sv Su _ _
+            hC0_nn hNp_nn hNp_le_B hSw_nn hSv_nn hSu_nn hS2_bd (hconn0 S2 w)
+      _ = (C0 ^ 2 * B ^ 2) * Sv * Sw * Su := by ring
   set Kc : ℝ := 2 * CA + 2 * (C0 ^ 2 * B ^ 2) with hKc_def
   have hKc_nn : 0 ≤ Kc := by rw [hKc_def]; positivity
   have hRsub_bd : Real.sqrt (g₀.inner x (R1 - R0) (R1 - R0)) ≤ Kc * Sv * Sw * Su := by
     rw [hRsub]
-    have hA1_norm := hA1_bd
-    have hA2_norm : Real.sqrt (g₀.inner x A2 A2) ≤ CA * Sv * Sw * Su := by
-      calc Real.sqrt (g₀.inner x A2 A2) ≤ CA * Sw * Sv * Su := hA2_bd
-        _ = CA * Sv * Sw * Su := by ring
-    have htri1 : Real.sqrt (g₀.inner x (A1 - A2) (A1 - A2)) ≤
-        CA * Sv * Sw * Su + CA * Sv * Sw * Su :=
-      le_trans (gNorm_self_sub_triangle (I := I) (M := M) g₀ x A1 A2)
-        (add_le_add hA1_norm hA2_norm)
-    have htri2 : Real.sqrt (g₀.inner x (Q1 - Q2) (Q1 - Q2)) ≤
-        (C0 ^ 2 * B ^ 2) * Sv * Sw * Su + (C0 ^ 2 * B ^ 2) * Sv * Sw * Su :=
-      le_trans (gNorm_self_sub_triangle (I := I) (M := M) g₀ x Q1 Q2)
-        (add_le_add hQ1_bd hQ2_bd)
-    have htri := gNorm_self_triangle (I := I) (M := M) g₀ x (A1 - A2) (Q1 - Q2)
-    calc Real.sqrt (g₀.inner x ((A1 - A2) + (Q1 - Q2)) ((A1 - A2) + (Q1 - Q2)))
-        ≤ Real.sqrt (g₀.inner x (A1 - A2) (A1 - A2)) +
-            Real.sqrt (g₀.inner x (Q1 - Q2) (Q1 - Q2)) := htri
-      _ ≤ (CA * Sv * Sw * Su + CA * Sv * Sw * Su) +
-            ((C0 ^ 2 * B ^ 2) * Sv * Sw * Su + (C0 ^ 2 * B ^ 2) * Sv * Sw * Su) :=
-          add_le_add htri1 htri2
-      _ = Kc * Sv * Sw * Su := by rw [hKc_def]; ring
-  have hRsub_nn : 0 ≤ g₀.inner x (R1 - R0) (R1 - R0) :=
-    metric_inner_self_nonneg (I := I) (M := M) g₀ x (R1 - R0)
-  have hrhs_nn : 0 ≤ Kc * Sv * Sw * Su :=
-    mul_nonneg (mul_nonneg (mul_nonneg hKc_nn hSv_nn) hSw_nn) hSu_nn
-  have hsq : g₀.inner x (R1 - R0) (R1 - R0) ≤ (Kc * Sv * Sw * Su) ^ 2 := by
-    have hmul := mul_le_mul hRsub_bd hRsub_bd (Real.sqrt_nonneg _) hrhs_nn
-    rw [Real.mul_self_sqrt hRsub_nn] at hmul
-    rw [sq]; exact hmul
-  calc g₀.inner x (R1 - R0) (R1 - R0) ≤ (Kc * Sv * Sw * Su) ^ 2 := hsq
-    _ = Kc ^ 2 * (Sv ^ 2) * (Sw ^ 2) * (Su ^ 2) := by ring
-    _ = Kc ^ 2 * g₀.inner x v v * g₀.inner x w w * g₀.inner x u u := by
-        rw [hSv_def, hSw_def, hSu_def, Real.sq_sqrt hg0vv_nn, Real.sq_sqrt hg0ww_nn,
-          Real.sq_sqrt hg0uu_nn]
+    apply riemann_difference_four_scalar_bound CA (C0 ^ 2 * B ^ 2) Sv Sw Su
+      _ _ _ _ _ hA1_bd hA2_bd hQ1_bd hQ2_bd
+    exact le_trans (gNorm_self_triangle (I := I) (M := M) g₀ x (A1 - A2) (Q1 - Q2))
+      (add_le_add (gNorm_self_sub_triangle (I := I) (M := M) g₀ x A1 A2)
+        (gNorm_self_sub_triangle (I := I) (M := M) g₀ x Q1 Q2))
+  exact riemann_difference_square_scalar_bound
+    (g₀.inner x (R1 - R0) (R1 - R0)) (g₀.inner x v v) (g₀.inner x w w) (g₀.inner x u u)
+    Kc (metric_inner_self_nonneg (I := I) (M := M) g₀ x (R1 - R0))
+    hg0vv_nn hg0ww_nn hg0uu_nn hKc_nn hRsub_bd
 
 end Curvature
 end Geometry

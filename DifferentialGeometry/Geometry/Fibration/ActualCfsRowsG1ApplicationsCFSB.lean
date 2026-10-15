@@ -104,10 +104,18 @@ theorem cfs24_stage_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3)
       ball x (S st * ρ (C.sel st x))) (hTz : blockRestrict Tg z = 0) :
     blockRestrict Tg (![C.Ψ₁, C.Ψ₂, C.Ψ₃] st z) = 0 := by
   have h := (cfs24_row_CFSB C st O hO Tg hx hZL).2.2.2
-  fin_cases st
-  · exact h _ z hz hTz
-  · exact h _ z hz hTz
-  · exact h _ z hz hTz
+  have hstage : ∀ j : Fin 3, (![C.Ψ₁, C.Ψ₂, C.Ψ₃] j) =
+      adjustmentMap (gafStageQ P.toLocalChartFamily P.zero j)
+        (fun y => (gafStageQ P.toLocalChartFamily P.zero j).starProjection
+          ((C.slot j).map y))
+        (![markerLocalitySourceCutoff lc87EdgeTransition (fun i => ρ i.1)
+          (gafCircleVector P) (gafCircleMarker P),
+          gafStageTwoCutoff P.toLocalChartFamily P.zero,
+          gafStageThreeCutoff P.toLocalChartFamily P.zero] j) := by
+    intro j
+    fin_cases j <;> rfl
+  rw [hstage]
+  exact h _ z hz hTz
 
 end Gaf02Chain
 

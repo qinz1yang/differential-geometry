@@ -134,12 +134,11 @@ theorem hC2_O53 {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
     (fun i => (sliceHistoryR_O3 Fs (sl i)).stage (Fin.last (sliceHistoryR_O3 Fs (sl i)).eventCount))
     (fun i => (sliceHistoryR_O3 Fs (sl i)).time (Fin.last (sliceHistoryR_O3 Fs (sl i)).eventCount))
     (fun i => (sl i).time) (fun i => sliceSlabR_O3 Fs (sl i)) Ctime
-    ⟨Hp.C2, by linarith [Hp.C2_ge_one]⟩ (fun i => (Hp.parameters.neckRadius (sl i).time ^ 2)⁻¹)
+    ⟨Hp.C2, by linarith only [Hp.C2_ge_one]⟩ (fun i => (Hp.parameters.neckRadius (sl i).time ^ 2)⁻¹)
     (fun i y t ht hq => sliceSlab_derivative_O3 Hp (sl i) Ctime _ hP2 le_rfl y t ht hq)
     (fun i y t ht hq v => sliceSlab_gradient_O3 Hp (sl i) _ le_rfl y t ht hq v)
-    x hQ hqQ hqlim halpha (by linarith) heps (fun i y hy => sliceSlab_canonical_O3 Hp (sl i) y hy)
+    x hQ hqQ hqlim halpha (by linarith only [halpha1]) heps (fun i y hy => sliceSlab_canonical_O3 Hp (sl i) y hy)
     hrho f hf r hr hrlim Pl F M hcanonical hradial hcompact hcapture hlower z hfinite hdist hhigh
-  dsimp only at h1
   obtain ⟨hfin, γ, -, hiso, hblow, t₀, -, ht₀ρ, hnk⟩ := h1
   have hsec := escape_sec_nonneg_O47
     (fun i => (sliceHistoryR_O3 Fs (sl i)).stage (Fin.last (sliceHistoryR_O3 Fs (sl i)).eventCount))
@@ -162,7 +161,6 @@ theorem hC2_O53 {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
     x hQ hqQ hadm (fun i j => (hphi (sl i)).1 j) (fun i => (hphi (sl i)).2.2) σ hκ hσlim hloc
     (fun i y hy => sliceSlab_canonical_O3 Hp (sl i) y hy) hf Pl F M hcanonical hradial hcompact
     W hW
-  dsimp only at hrest key
   obtain ⟨qW, delta, hdelta, _, _, hK, hcover, xW, times, _, _, hx, _, hQW, hclow,
     ⟨B, _, hB⟩, hcone, _⟩ := hrest
   obtain ⟨θ₂, hθ₂, htr⟩ := htrace (fun n => (xW n : Pl.M))

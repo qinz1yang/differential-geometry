@@ -704,6 +704,35 @@ private lemma triMDiffAt_curried
     (v := fun y : M => Y y) hCurried hY
 
 omit [CompactSpace M] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+private lemma curriedSectionEval_eq_consEval
+    (s : ℕ) (W : Π b : M, Tensor0SSpace (s + 1) I b)
+    (x : M) (v : TangentSpace I x) (m : Fin s → TangentSpace I x) :
+    Tensor0SSpace.eval (Tensor0SNabla.curriedSection I M W x v) m =
+      Tensor0SSpace.eval (W x) (Fin.cons v m) := by
+  rw [Tensor0SNabla.curriedSection_apply (s := s) (T := W)]
+  exact TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
+    (T := W x) (v0 := v) (vs := m)
+
+omit [CompactSpace M] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+private lemma trilinearScalarFn_eq_evalFn
+    (V : Π b : M, Tensor0SSpace 3 I b)
+    (A B C : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
+    Tensor0SNabla.scalarFn I M
+      (fun b : M => Tensor0SNabla.curriedSection I M
+        (fun y : M => Tensor0SNabla.curriedSection I M
+          (fun z : M => Tensor0SNabla.curriedSection I M V z (A z)) y (B y)) b (C b)) =
+      trilinearSectionEvalFn (I := I) (M := M) V A B C := by
+  funext b
+  rw [scalarFn_eq_eval_elim0 (I := I) (M := M),
+      curriedSectionEval_eq_consEval, curriedSectionEval_eq_consEval,
+      curriedSectionEval_eq_consEval, trilinearSectionEvalFn]
+  apply congrArg
+  funext k
+  fin_cases k <;> rfl
+
+omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem tensor0SCovariantDerivative03_consEval_leibnizDefect
     (g₀ : SmoothRiemannianMetric I M) (V : Π b : M, Tensor0SSpace 3 I b) {x : M}
@@ -745,50 +774,13 @@ private theorem tensor0SCovariantDerivative03_consEval_leibnizDefect
     have hscalar : Tensor0SNabla.scalarFn I M
         (fun b : M => Tensor0SNabla.curriedSection I M W₁ b (C b)) =
         trilinearSectionEvalFn (I := I) (M := M) V A B C := by
-      funext b
-      rw [scalarFn_eq_eval_elim0 (I := I) (M := M)]
-      rw [Tensor0SNabla.curriedSection_apply (s := 0)
-            (T := W₁)]
-      rw [TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
-            (T := W₁ b) (v0 := C b) (vs := (fun i => Fin.elim0 i))]
-      change Tensor0SSpace.eval (W₁ b) (Fin.cons (C b) (fun i => Fin.elim0 i)) = _
-      rw [hW₁]
-      change Tensor0SSpace.eval (Tensor0SNabla.curriedSection I M W₂ b (B b))
-        (Fin.cons (C b) (fun i => Fin.elim0 i)) = _
-      rw [Tensor0SNabla.curriedSection_apply (s := 1) (T := W₂)]
-      rw [TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
-            (T := W₂ b) (v0 := B b) (vs := Fin.cons (C b) (fun i => Fin.elim0 i))]
-      rw [hW₂]
-      change Tensor0SSpace.eval (Tensor0SNabla.curriedSection I M V b (A b))
-        (Fin.cons (B b) (Fin.cons (C b) (fun i => Fin.elim0 i))) = _
-      rw [Tensor0SNabla.curriedSection_apply (s := 2) (T := V)]
-      rw [TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
-            (T := V b) (v0 := A b) (vs := Fin.cons (B b) (Fin.cons (C b) (fun i => Fin.elim0 i)))]
-      rw [trilinearSectionEvalFn]
-      apply congrArg
-      funext k
-      fin_cases k <;> rfl
+      exact trilinearScalarFn_eq_evalFn (I := I) (M := M) V A B C
     rw [hscalar]
   have hcorrC : Tensor0SSpace.eval (W₁ x)
         (Fin.cons ((LeviCivita (I := I) g₀).toFun (fun b => C b) x v) (fun i => Fin.elim0 i)) =
       Tensor0SSpace.eval (V x)
         (Fin.cons (A x) (Fin.cons (B x) ![(LeviCivita (I := I) g₀).toFun (fun b => C b) x v])) := by
-    rw [hW₁]
-    change Tensor0SSpace.eval (Tensor0SNabla.curriedSection I M W₂ x (B x))
-      (Fin.cons ((LeviCivita (I := I) g₀).toFun (fun b => C b) x v) (fun i => Fin.elim0 i)) = _
-    rw [Tensor0SNabla.curriedSection_apply (s := 1) (T := W₂)]
-    rw [TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
-      (T := W₂ x) (v0 := B x)
-      (vs := Fin.cons ((LeviCivita (I := I) g₀).toFun (fun b => C b) x v) (fun i => Fin.elim0 i))]
-    rw [hW₂]
-    change Tensor0SSpace.eval (Tensor0SNabla.curriedSection I M V x (A x))
-      (Fin.cons (B x) (Fin.cons ((LeviCivita (I := I) g₀).toFun (fun b => C b) x v)
-        (fun i => Fin.elim0 i))) = _
-    rw [Tensor0SNabla.curriedSection_apply (s := 2) (T := V)]
-    rw [TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
-      (T := V x) (v0 := A x)
-      (vs := Fin.cons (B x) (Fin.cons ((LeviCivita (I := I) g₀).toFun (fun b => C b) x v)
-        (fun i => Fin.elim0 i)))]
+    rw [hW₁, curriedSectionEval_eq_consEval, hW₂, curriedSectionEval_eq_consEval]
     apply congrArg
     funext k
     fin_cases k <;> rfl
@@ -797,15 +789,7 @@ private theorem tensor0SCovariantDerivative03_consEval_leibnizDefect
           (Fin.cons (C x) (fun i => Fin.elim0 i))) =
       Tensor0SSpace.eval (V x)
         (Fin.cons (A x) (Fin.cons ((LeviCivita (I := I) g₀).toFun (fun b => B b) x v) ![C x])) := by
-    rw [hW₂]
-    change Tensor0SSpace.eval (Tensor0SNabla.curriedSection I M V x (A x))
-      (Fin.cons ((LeviCivita (I := I) g₀).toFun (fun b => B b) x v)
-        (Fin.cons (C x) (fun i => Fin.elim0 i))) = _
-    rw [Tensor0SNabla.curriedSection_apply (s := 2) (T := V)]
-    rw [TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
-      (T := V x) (v0 := A x)
-      (vs := Fin.cons ((LeviCivita (I := I) g₀).toFun (fun b => B b) x v)
-        (Fin.cons (C x) (fun i => Fin.elim0 i)))]
+    rw [hW₂, curriedSectionEval_eq_consEval]
     apply congrArg
     funext k
     fin_cases k <;> rfl
@@ -947,32 +931,9 @@ private lemma covGradEval_mdifferentiableAt
           (fun w : M => Tensor0SNabla.curriedSection I M
             (covGradUnitEvalSection (I := I) (M := M) g₀ S) w (A w)) z (B z)) y (C y)) =
       (fun b : M => covGradEval (I := I) (M := M) g₀ S A B C b) := by
-    funext b
-    set V₃ : Π y : M, Tensor0SSpace 3 I y := covGradUnitEvalSection (I := I) (M := M) g₀ S with hV₃
-    set W₂ : Π y : M, Tensor0SSpace 2 I y :=
-      fun z : M => Tensor0SNabla.curriedSection I M V₃ z (A z) with hW₂
-    set W₁ : Π y : M, Tensor0SSpace 1 I y :=
-      fun z : M => Tensor0SNabla.curriedSection I M W₂ z (B z) with hW₁
-    rw [scalarFn_eq_eval_elim0 (I := I) (M := M)]
-    rw [Tensor0SNabla.curriedSection_apply (s := 0) (T := W₁)]
-    rw [TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
-      (T := W₁ b) (v0 := C b) (vs := (fun i => Fin.elim0 i))]
-    rw [hW₁]
-    change Tensor0SSpace.eval (Tensor0SNabla.curriedSection I M W₂ b (B b))
-      (Fin.cons (C b) (fun i => Fin.elim0 i)) = _
-    rw [Tensor0SNabla.curriedSection_apply (s := 1) (T := W₂)]
-    rw [TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
-      (T := W₂ b) (v0 := B b) (vs := Fin.cons (C b) (fun i => Fin.elim0 i))]
-    rw [hW₂]
-    change Tensor0SSpace.eval (Tensor0SNabla.curriedSection I M V₃ b (A b))
-      (Fin.cons (B b) (Fin.cons (C b) (fun i => Fin.elim0 i))) = _
-    rw [Tensor0SNabla.curriedSection_apply (s := 2) (T := V₃)]
-    rw [TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
-      (T := V₃ b) (v0 := A b) (vs := Fin.cons (B b) (Fin.cons (C b) (fun i => Fin.elim0 i)))]
-    rw [hV₃, covGradEval, covGradUnitEvalSection, unitEvalSection]
-    apply congrArg
-    funext k
-    fin_cases k <;> rfl
+    exact (trilinearScalarFn_eq_evalFn (I := I) (M := M)
+      (covGradUnitEvalSection (I := I) (M := M) g₀ S) A B C).trans
+      (covGradEval_eq_triEvalFn (I := I) (M := M) g₀ S A B C).symm
   rw [hfun] at hscalar
   exact hscalar
 
@@ -1024,115 +985,100 @@ theorem koszulCovGradCovec_covDeriv_eq_secondCovGrad
                 (covGrad (I := I) (M := M) g₀ 0 2 S) x)
                 ![ζ, Z x, (LeviCivita (I := I) g₀).toFun (fun b => Y b) x (X x)]) := by
   classical
-  rw [cotangentToDual_apply, dualToCotangent_apply]
+  let θ : Π b : M, TangentSpace I b →L[ℝ] ℝ := fun b =>
+    cotangentToCLM (I := I) (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y b)
+  let T₃ : Tensor0SSpace 3 I x :=
+    unitEvalSection (I := I) (M := M) g₀ 3 (covGrad (I := I) (M := M) g₀ 0 2 S) x
+  let T₄ : Tensor0SSpace 4 I x :=
+    unitEvalSection (I := I) (M := M) g₀ 4 (iteratedCovGrad (I := I) g₀ 0 2 2 S) x
+  let DX := fun A : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ =>
+    (LeviCivita (I := I) g₀).toFun (fun b => A b) x (X x)
+  rw [cotangentToDual_apply, dualToCotangent_apply, ContinuousLinearMap.coe_coe]
+  change ((cotangentCov (LeviCivita (I := I) g₀)).toFun θ x (X x)) ζ =
+    (1 / 2 : ℝ) *
+      (Tensor0SSpace.eval T₄ ![X x, Z x, Y x, ζ]
+        + Tensor0SSpace.eval T₄ ![X x, Y x, Z x, ζ]
+        - Tensor0SSpace.eval T₄ ![X x, ζ, Z x, Y x])
+      + (1 / 2 : ℝ) *
+        (Tensor0SSpace.eval T₃ ![DX Z, Y x, ζ]
+          + Tensor0SSpace.eval T₃ ![Z x, DX Y, ζ]
+          + Tensor0SSpace.eval T₃ ![DX Y, Z x, ζ]
+          + Tensor0SSpace.eval T₃ ![Y x, DX Z, ζ]
+          - Tensor0SSpace.eval T₃ ![ζ, DX Z, Y x]
+          - Tensor0SSpace.eval T₃ ![ζ, Z x, DX Y])
   have hθ := koszulCovGradCovecCLM_mdiffAtCotangent (I := I) (M := M) g₀ g₁ Z Y x
   let ζf : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     ⟨smoothExtensionTangent (I := I) x ζ, smoothExtensionTangent_contMDiff (I := I) x ζ⟩
-  let Xf : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    ⟨smoothExtensionTangent (I := I) x (X x), smoothExtensionTangent_contMDiff (I := I) x (X x)⟩
   have hζfx : ζf x = ζ := smoothExtensionTangent_eq (I := I) x ζ
-  have hXfx : Xf x = X x := smoothExtensionTangent_eq (I := I) x (X x)
-  have hXfmd := smoothExtensionTangent_mdiff (I := I) x (X x) x
-  have hζfmd := smoothExtensionTangent_mdiff (I := I) x ζ x
-  have hcov : ((cotangentCov (LeviCivita (I := I) g₀)).toFun
-        (fun b => cotangentToCLM (I := I)
-          (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y b)) x (X x)) ζ =
-      cotangentScalar ((LeviCivita (I := I) g₀).toFun)
-        (fun b => cotangentToCLM (I := I)
-          (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y b)) x (fun b => Xf b)
-            (fun b => ζf b) := by
-    rw [cotangentCov_toFun, cotangentCovFun_apply, ← hXfx, ← hζfx]
-    exact cotangentCovAt_apply_of_diff (LeviCivita (I := I) g₀) hθ hXfmd hζfmd
-  rw [ContinuousLinearMap.coe_coe, hcov, cotangentScalar_def]
-  have hpairfun : (fun b : M => (cotangentToCLM (I := I)
-        (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y b)) (ζf b)) =
+  have hcov : ((cotangentCov (LeviCivita (I := I) g₀)).toFun θ x (X x)) ζ =
+      cotangentScalar ((LeviCivita (I := I) g₀).toFun) θ x (fun b => X b)
+        (fun b => ζf b) := by
+    rw [cotangentCov_toFun, cotangentCovFun_apply, ← hζfx]
+    exact cotangentCovAt_apply_of_diff (LeviCivita (I := I) g₀) hθ
+      X.mdifferentiableAt ζf.mdifferentiableAt
+  have hpairfun : (fun b : M => θ b (ζf b)) =
       (fun b : M => (1 / 2 : ℝ) *
         (covGradEval (I := I) (M := M) g₀ S Z Y ζf b
           + covGradEval (I := I) (M := M) g₀ S Y Z ζf b
           - covGradEval (I := I) (M := M) g₀ S ζf Z Y b)) := by
     funext b
-    have h := koszulCovGradCovec_dual_apply_covGrad (I := I) (M := M) g₀ g₁ S hbil Z Y ζf b
-    rw [show (cotangentToCLM (I := I) (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y b)) (ζf b) =
-        cotangentToDual (I := I) (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y b) (ζf b) from rfl]
-    rw [h]
-  have hext : mvfderiv (I := I)
-        (fun b : M => (cotangentToCLM (I := I)
-          (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y b)) (ζf b)) x (Xf x) =
+    exact koszulCovGradCovec_dual_apply_covGrad (I := I) (M := M) g₀ g₁ S hbil Z Y ζf b
+  have hext : mvfderiv (I := I) (fun b : M => θ b (ζf b)) x (X x) =
       (1 / 2 : ℝ) *
-        (directionalDeriv (I := I) (fun b : M => covGradEval (I := I) (M := M) g₀ S Z Y ζf b) x
-          (Xf x)
-          + directionalDeriv (I := I) (fun b : M => covGradEval (I := I) (M := M) g₀ S Y Z ζf b) x
-            (Xf x)
-          - directionalDeriv (I := I) (fun b : M => covGradEval (I := I) (M := M) g₀ S ζf Z Y b) x
-            (Xf x)) := by
+        (directionalDeriv (I := I) (fun b : M => covGradEval (I := I) (M := M) g₀ S Z Y ζf b)
+            x (X x)
+          + directionalDeriv (I := I) (fun b : M => covGradEval (I := I) (M := M) g₀ S Y Z ζf b)
+            x (X x)
+          - directionalDeriv (I := I) (fun b : M => covGradEval (I := I) (M := M) g₀ S ζf Z Y b)
+            x (X x)) := by
     have hf := covGradEval_mdifferentiableAt (I := I) (M := M) g₀ S Z Y ζf x
     have hg := covGradEval_mdifferentiableAt (I := I) (M := M) g₀ S Y Z ζf x
     have hh := covGradEval_mdifferentiableAt (I := I) (M := M) g₀ S ζf Z Y x
-    have hmf0 := (((hf.hasMFDerivAt.add hg.hasMFDerivAt).sub hh.hasMFDerivAt).const_smul
+    have hmf := (((hf.hasMFDerivAt.add hg.hasMFDerivAt).sub hh.hasMFDerivAt).const_smul
       (1 / 2 : ℝ))
-    have heq : (fun b : M => (cotangentToCLM (I := I)
-          (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y b)) (ζf b)) =ᶠ[nhds x]
+    have heq : (fun b : M => θ b (ζf b)) =ᶠ[nhds x]
         ((1 / 2 : ℝ) • (fun b : M =>
           covGradEval (I := I) (M := M) g₀ S Z Y ζf b
             + covGradEval (I := I) (M := M) g₀ S Y Z ζf b
             - covGradEval (I := I) (M := M) g₀ S ζf Z Y b)) := by
-      filter_upwards [Filter.univ_mem] with b _
+      apply Filter.Eventually.of_forall
+      intro b
       rw [Pi.smul_apply, smul_eq_mul]
       exact congrFun hpairfun b
-    have hmf := hmf0.congr_of_eventuallyEq heq
-    change mfderiv I 𝓘(ℝ, ℝ)
-        (fun b : M => (cotangentToCLM (I := I)
-          (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y b)) (ζf b)) x (Xf x) = _
-    rw [hmf.mfderiv]
+    have hmfθ := hmf.congr_of_eventuallyEq heq
+    change mfderiv I 𝓘(ℝ, ℝ) (fun b : M => θ b (ζf b)) x (X x) = _
+    rw [hmfθ.mfderiv]
     rfl
-  rw [hext, hXfx]
-  have hθext : (cotangentToCLM (I := I) (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y x))
-        ((LeviCivita (I := I) g₀).toFun (fun b => ζf b) x (X x)) =
-      (1 / 2 : ℝ) *
-        (Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 3
-            (covGrad (I := I) (M := M) g₀ 0 2 S) x)
-            ![Z x, Y x, (LeviCivita (I := I) g₀).toFun (fun b => ζf b) x (X x)]
-          + Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 3
-              (covGrad (I := I) (M := M) g₀ 0 2 S) x)
-              ![Y x, Z x, (LeviCivita (I := I) g₀).toFun (fun b => ζf b) x (X x)]
-          - Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 3
-              (covGrad (I := I) (M := M) g₀ 0 2 S) x)
-              ![(LeviCivita (I := I) g₀).toFun (fun b => ζf b) x (X x), Z x, Y x]) := by
-    set w : TangentSpace I x := (LeviCivita (I := I) g₀).toFun (fun b => ζf b) x (X x) with hw
+  have hθext : θ x (DX ζf) = (1 / 2 : ℝ) *
+      (Tensor0SSpace.eval T₃ ![Z x, Y x, DX ζf]
+        + Tensor0SSpace.eval T₃ ![Y x, Z x, DX ζf]
+        - Tensor0SSpace.eval T₃ ![DX ζf, Z x, Y x]) := by
     let wf : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-      ⟨smoothExtensionTangent (I := I) x w, smoothExtensionTangent_contMDiff (I := I) x w⟩
-    have hwfx : wf x = w := smoothExtensionTangent_eq (I := I) x w
+      ⟨smoothExtensionTangent (I := I) x (DX ζf),
+        smoothExtensionTangent_contMDiff (I := I) x (DX ζf)⟩
+    have hwfx : wf x = DX ζf := smoothExtensionTangent_eq (I := I) x (DX ζf)
     have h := koszulCovGradCovec_dual_apply_covGrad (I := I) (M := M) g₀ g₁ S hbil Z Y wf x
-    rw [show (cotangentToCLM (I := I) (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y x)) w =
+    rw [show θ x (DX ζf) =
         cotangentToDual (I := I) (koszulCovGradCovec (I := I) (M := M) g₀ g₁ Z Y x) (wf x) from by
       rw [hwfx]; rfl]
     rw [h]
     have hcg : ∀ (A B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯),
         covGradEval (I := I) (M := M) g₀ S A B wf x =
-          Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 3
-            (covGrad (I := I) (M := M) g₀ 0 2 S) x)
-            ![A x, B x, w] := by
+          Tensor0SSpace.eval T₃ ![A x, B x, DX ζf] := by
       intro A B
+      dsimp only [T₃]
       rw [covGradEval, unitEvalSection_apply, hwfx]
       congr 1
     have hcg2 : covGradEval (I := I) (M := M) g₀ S wf Z Y x =
-        Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 3
-          (covGrad (I := I) (M := M) g₀ 0 2 S) x) ![w, Z x, Y x] := by
+        Tensor0SSpace.eval T₃ ![DX ζf, Z x, Y x] := by
+      dsimp only [T₃]
       rw [covGradEval, unitEvalSection_apply, hwfx]
       congr 1
     rw [hcg Z Y, hcg Y Z, hcg2]
-  rw [hθext]
+  rw [hcov, cotangentScalar_def, hext, hθext]
   rw [covGradEval_directionalDeriv (I := I) (M := M) g₀ S Z Y ζf x (X x),
       covGradEval_directionalDeriv (I := I) (M := M) g₀ S Y Z ζf x (X x),
-      covGradEval_directionalDeriv (I := I) (M := M) g₀ S ζf Z Y x (X x)]
-  rw [hζfx]
-  have ht1 : (Fin.cons (X x) (Fin.cons (Z x) (Fin.cons (Y x) ![ζ])) : Fin 4 → TangentSpace I x) =
-      ![X x, Z x, Y x, ζ] := by funext k; fin_cases k <;> rfl
-  have ht2 : (Fin.cons (X x) (Fin.cons (Y x) (Fin.cons (Z x) ![ζ])) : Fin 4 → TangentSpace I x) =
-      ![X x, Y x, Z x, ζ] := by funext k; fin_cases k <;> rfl
-  have ht3 : (Fin.cons (X x) (Fin.cons ζ (Fin.cons (Z x) ![Y x])) : Fin 4 → TangentSpace I x) =
-      ![X x, ζ, Z x, Y x] := by funext k; fin_cases k <;> rfl
-  rw [ht1, ht2, ht3]
+      covGradEval_directionalDeriv (I := I) (M := M) g₀ S ζf Z Y x (X x), hζfx]
   exact koszulSecondCovGrad_algebra _ _ _ _ _ _ _ _ _ _ _ _
 
 end TensorSpectral

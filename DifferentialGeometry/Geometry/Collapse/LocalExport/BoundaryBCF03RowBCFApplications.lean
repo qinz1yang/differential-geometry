@@ -83,10 +83,10 @@ theorem bcf03_counts_of_rows_BCF {Bs : BoundaryGaf02BasesV2 C.toChain}
           (Nonempty (connectedComponentIn (frontier Kc.M₂) x ≃ₜ Circle × Circle) →
             Q.diskCount = 0) := by
   intro x hx
-  obtain ⟨P, hdisk, hpiece⟩ :=
+  have hpartition :=
     (C.bcf03_face_partition_of_rows_BCF WF Z hrd hrd4 hrdc hprem hθ Kc er hΔ hΛ hμ hτ hσc hn hT
       hσs hσs1 hb hs hβ2 hσL hbη h3b hbH hLΛ hμΔ h3βc hγ hγ34 hC hG6 hG6c).1 x hx
-  exact ⟨P, hdisk, hpiece, Kc.bcf03_counts_BCF03 x hx⟩
+  exact hpartition.imp fun P hP => ⟨hP.1, hP.2, Kc.bcf03_counts_BCF03 x hx⟩
 
 /-- **The V32 exports of a v2b decomposition from the rows**: `hG7` (partition) and `hdisk`
 (cusp branch) of `boundaryGeometricExports74b_of_rows_OBD` are produced by the BCF03 row; the corner

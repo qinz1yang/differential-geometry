@@ -265,16 +265,17 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces
     refine eventually_riemannianEDistOf_map_lt_of_metric_convergence M href _ _ ?_
     rw [hg]
     exact ray_chain_step hN0 hT0 hNT sk hsk k (Finset.mem_range.mp hk)
-  filter_upwards [eventually_ge_atTop k0, hE2,
-    (hD.comp hf.tendsto_atTop).eventually_gt_atTop
+  have hD' := (hD.comp hf.tendsto_atTop).eventually_gt_atTop
       (2 * StandardCap.transitionEnd + Real.sqrt (8 * (secondLevelTraceConstant K C2 Kc *
         metricScalarAt Pl.metric (g (times m)))) *
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + Phi 1 + Phi 0)) *
           (3 / 2 * secondLevelTraceConstant K C2 Kc * secondLevelTraceDepth K C2 Kc θ Ctime)) *
         (lam + (N * (localPropagationRadius Cgrad /
-          (2 * Real.sqrt (2 * ((K + 1) * metricScalarAt Pl.metric (g (times m)))))) + 1))),
-    (htime.comp hf.tendsto_atTop).eventually_ge_atTop (secondLevelTraceDepth K C2 Kc θ Ctime)]
-    with n hn hE hDn hTn
+          (2 * Real.sqrt (2 * ((K + 1) * metricScalarAt Pl.metric (g (times m)))))) + 1)))
+  have htime' := (htime.comp hf.tendsto_atTop).eventually_ge_atTop
+    (secondLevelTraceDepth K C2 Kc θ Ctime)
+  refine ((eventually_ge_atTop k0).and (hE2.and (hD'.and htime'))).mono ?_
+  rintro n ⟨hn, hE, hDn, hTn⟩
   obtain ⟨-, hscal⟩ := hk0 n hn
   have hmem (k : ℕ) : g (sk k) ∈ g '' {s : Ico 0 rho | (s : ℝ) ≤ times m} :=
     ⟨sk k, hskle k, rfl⟩
@@ -296,7 +297,7 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces
         (zero_lt_one.trans_le (hQ (f n))) ((A (f n)).endpointTerminalLimitMetric
           ((H (f n)).stage (Fin.last (H (f n)).eventCount))).metric) (F.map n (g (sk k))) -
           metricScalarAt Pl.metric (g (sk k)) < 1 at h3
-      linarith)
+      linarith only [h3, h2])
     (fun k hk => hE k (Finset.mem_range.mpr hk))
     (by
       have h1 := hscal _ (hmem N)
@@ -305,14 +306,6 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces
       rw [hL] at h1
       exact h1)
     hTn hDn
-  have hpN : F.map n (g (sk N)) = F.map n (xs m) := by rw [hskN, hxs m]
-  obtain ⟨first, hfirst, hball⟩ := key
-  refine ⟨first, ?_, fun z hz => hball z ?_⟩
-  · change (H (f n)).time first ≤ time (f n) - secondLevelTraceDepth K C2 Kc θ Ctime /
-      (A (f n)).flow.scalar (time (f n)) (F.map n (g (sk N))).val at hfirst
-    rw [hpN] at hfirst
-    exact hfirst
-  · rw [hpN]
-    exact hz
+  simpa only [hskN, ← hxs m] using key
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

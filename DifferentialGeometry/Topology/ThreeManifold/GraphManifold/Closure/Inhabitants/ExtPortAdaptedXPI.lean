@@ -222,8 +222,9 @@ theorem extportCirc_cornerBase_XPI :
   cornerSet_eq_XPI GF
 
 theorem extportCirc_rounding_XPI :
-    {b | (extportCirc_XPI GF).rounding b ≤ 0} = (extportCirc_XPI GF).cornerBase :=
-  roundingSet_eq_XPI GF
+    {b | (extportCirc_XPI GF).rounding b ≤ 0} = (extportCirc_XPI GF).cornerBase := by
+  haveI : IsEmpty (Fin (extportCirc_XPI GF).cornerCount) := ⟨fun k => k.elim0⟩
+  simpa only [Set.iUnion_of_empty, Set.sdiff_empty] using (extportCirc_XPI GF).rounding_agree
 
 /-- **The restriction link** (`ι = val`). -/
 def extportCircLink_XPI : CircleRestrictionLink extportRowsW_XPI.circle (extportCirc_XPI GF) where

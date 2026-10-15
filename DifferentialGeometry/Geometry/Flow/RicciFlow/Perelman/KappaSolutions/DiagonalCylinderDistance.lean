@@ -108,28 +108,32 @@ theorem ShrinkingCylinderCover.abs_height_eq_of_projection_eq_diagonal
   · rw [hw]
     exact (abs_neg z.2).symm
 
+private theorem shrinkingCylinderCover_localPullMetric_eq_of_scalar_at_base_one
+    (C : ShrinkingCylinderCover P) (hbase : PointedFlowScalarAtBase P 1) :
+    localPullMetric (P.S.base.metric 0) C.projection C.projection_local =
+      cylinderReference.metric 0 := by
+  apply SmoothRiemannianMetric.ext_inner
+  rintro ⟨y, s⟩ ⟨v, a⟩ ⟨u, b⟩
+  apply (localPullMetric_inner (P.S.base.metric 0) C.projection C.projection_local
+    (y, s) (v, a) (u, b)).trans
+  have hh := C.projection_metric 0 le_rfl y s v u a b
+  rw [C.extinctionTime_eq_one_of_scalar_at_base_one hbase] at hh
+  have hcanon : (cylinderReference.metric 0).inner (y, s) (v, a) (u, b) =
+      2 * (roundMetric (E := ThreeSpace) (n := 2)).inner y v u + a * b := by
+    change (cylinderMetric (scaleMetric (max (2 * (1 - 0)) 1) _
+      (roundMetric (E := ThreeSpace) (n := 2)))).inner (y, s) (v, a) (u, b) = _
+    erw [cylinderMetric_inner, scaleMetric_inner]
+    norm_num
+  rw [hcanon]
+  simp only [sub_zero, mul_one] at hh
+  exact hh
+
 theorem ShrinkingCylinderCover.abs_height_sub_le_projection_distance
     (C : ShrinkingCylinderCover P) (hdiag : C.DiagonalModel)
     (hbase : PointedFlowScalarAtBase P 1) (z w : Cylinder) :
     abs (|z.2| - |w.2|) ≤
       (riemannianEDistOf (P.S.base.metric 0) (C.projection z) (C.projection w)).toReal := by
-  have hpull : localPullMetric (P.S.base.metric 0) C.projection C.projection_local =
-      cylinderReference.metric 0 := by
-    apply SmoothRiemannianMetric.ext_inner
-    rintro ⟨y, s⟩ ⟨v, a⟩ ⟨u, b⟩
-    apply (localPullMetric_inner (P.S.base.metric 0) C.projection C.projection_local
-      (y, s) (v, a) (u, b)).trans
-    have hh := C.projection_metric 0 le_rfl y s v u a b
-    rw [C.extinctionTime_eq_one_of_scalar_at_base_one hbase] at hh
-    have hcanon : (cylinderReference.metric 0).inner (y, s) (v, a) (u, b) =
-        2 * (roundMetric (E := ThreeSpace) (n := 2)).inner y v u + a * b := by
-      change (cylinderMetric (scaleMetric (max (2 * (1 - 0)) 1) _
-        (roundMetric (E := ThreeSpace) (n := 2)))).inner (y, s) (v, a) (u, b) = _
-      erw [cylinderMetric_inner, scaleMetric_inner]
-      norm_num
-    rw [hcanon]
-    simp only [sub_zero, mul_one] at hh
-    with_unfolding_all exact hh
+  have hpull := shrinkingCylinderCover_localPullMetric_eq_of_scalar_at_base_one C hbase
   have hlower : ENNReal.ofReal (abs (|z.2| - |w.2|)) ≤
       riemannianEDistOf (P.S.base.metric 0) (C.projection z) (C.projection w) := by
     apply le_edistOf_of_coveringMap_localPullMetric (cylinderReference.metric 0)

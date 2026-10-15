@@ -126,11 +126,13 @@ theorem loopSlimRows_FXC2 :
     ⟨hβ7, hd, le_rfl, by norm_num⟩, loopOrientation_FXC2 ℓ, fun oM => ?_⟩
   have hz := hZ oM
   obtain ⟨PZ, hz0, j, hjc, hjcore⟩ := hz
-  have hSS := hS _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (C14of PZ) hβ2e
+  have hSS : Sgp04OutV2 (C14of PZ).toLocalChartPacketsRVZ (1 / 200) ∧
+      Sgp06OutV2 (C14of PZ) Γ₆ sg eg₆ := hS _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (C14of PZ) hβ2e
     (hb1.trans hηd) hL5 le_rfl (by norm_num) (by norm_num) le_rfl (by norm_num) hm0 hc'.1 hc'.2
     hm0 hc'.1 hm9 (by positivity)
   refine ⟨PZ, hSS.1, hSS.2, hz0, ⟨j, hjc, hjcore⟩, fun x₀ => ?_⟩
-  have hC := hrow' (C14of PZ) le_rfl (by norm_num) (by norm_num) (by norm_num) hL1 (by norm_num)
+  have hC : ∃ C : Gaf02ChainEJA (C14of PZ) 5 (fun j => Ξ j (Γ j)) Γ S eg c cw 1,
+      C.x₀ = x₀ := hrow' (C14of PZ) le_rfl (by norm_num) (by norm_num) (by norm_num) hL1 (by norm_num)
     le_rfl le_rfl (by norm_num) le_rfl (by positivity) (by rw [zero_mul]; positivity)
     (by rw [hβ3e]; norm_num) (by rw [hβ3e]; norm_num) (by rw [hβ2e]; exact hβ₂σ)
     (by rw [hβ2e]; exact hβ₂η) hγ₀.le hγ₀ le_rfl hηc.le k1.le (hb1.trans hηa) hm0 hm2 hm5 hm0 hm2

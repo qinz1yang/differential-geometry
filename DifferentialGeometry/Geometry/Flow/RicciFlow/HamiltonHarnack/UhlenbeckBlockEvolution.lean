@@ -1107,8 +1107,10 @@ theorem hamilton_perturbed_harnack_block_evolution_within_pullback
     have hUnorm := DifferentialGeometry.Tensor0SBundle.inner0S_tensor0SPullbackCLE
       gSource (S.base.metric r) y y 2 (φ r y).toLinearEquiv
       (hiso r hr y) (U r y) (U r y)
-    dsimp only [qFixed, qOriginal, normSq0S]
-    rw [hBase, hWnorm, hUnorm]
+    exact congrArg₂ (fun a b : ℝ => a + b)
+      (congrArg₂ (fun a b : ℝ => a + b) hBase
+        (congrArg (fun z : ℝ => (phi r y / (r - clock.origin)) * z) hWnorm))
+      (congrArg (fun z : ℝ => psi r * z) hUnorm)
   have hspace : qFixed clock.time = qOriginal clock.time := funext (heq clock.time htJ)
   have htime : (fun r => qFixed r x) =ᶠ[nhds clock.time] (fun r => qOriginal r x) := by
     filter_upwards [hJ] with r hr
@@ -1116,10 +1118,9 @@ theorem hamilton_perturbed_harnack_block_evolution_within_pullback
   have hqdFixed := hqd.congr_of_eventuallyEq
     (htime.filter_mono nhdsWithin_le_nhds) (heq clock.time htJ x)
   refine ⟨hqdFixed.congr_deriv (hqdFixed.derivWithin hT).symm, ?_⟩
-  change derivWithin (fun r => qFixed r x) T clock.time -
-    laplacianAt (flowG S) clock.time (qFixed clock.time) x = _
-  rw [hqdFixed.derivWithin hT, hspace]
-  exact hqheat
+  exact (congrArg₂ (fun a b : ℝ => a - b) (hqdFixed.derivWithin hT)
+    (congrArg (fun f : M → ℝ => laplacianAt (flowG S) clock.time f x) hspace)).trans
+      hqheat
 
 theorem exists_hamilton_perturbed_harnack_block_evolution_lower_bound_within_pullback
     [I.Boundaryless] [T2Space M] (K S0 : Real) :

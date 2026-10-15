@@ -194,11 +194,11 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
     hradiiC hclose hcompR hgood'
   let K : ℕ → RetainedCoreHistory.{u} := fun n =>
     (F.tower.history (ind n)).rescale_P6N (c n) (hc n)
-  have hRcpos : ∀ n, 0 < Rc n := fun n => by linarith [hRc1 n, hRpos n]
+  have hRcpos : ∀ n, 0 < Rc n := fun n => by linarith only [hRc1 n, hRpos n]
   have hR1 : ∀ n, (1 : ℝ) ≤ Rc n := fun n => by
-    have := hRcr n
-    have : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
-    linarith
+    have hbound := hRcr n
+    have hnat : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
+    linarith only [hbound, hnat]
   have hRlim : Tendsto Rc atTop atTop :=
     tendsto_atTop_mono hRcr (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
   have hdivRc : ∀ n (x : ℝ), 0 ≤ x → x / Rc n ≤ 2 * x / R n := fun n x hx =>
@@ -206,26 +206,26 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hsT' : ∀ n, t n ≤ Tn n := fun n => (hts n).trans (hsT n)
   have hwinR : ∀ T' : ℝ, 0 < T' → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ t n - T' / R n := by
     intro T' hT'
-    filter_upwards [haS (T' + Cc) (by linarith)] with n hn
+    filter_upwards [haS (T' + Cc) (add_pos_of_pos_of_nonneg hT' hCc)] with n hn
     have h1 := hclose n
     have h2 : (T' + Cc) / R n = T' / R n + Cc / R n := add_div _ _ _
-    linarith
+    linarith only [hn, h1, h2]
   have hwin' : ∀ T' : ℝ, 0 < T' → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ t n - T' / Rc n := by
     intro T' hT'
-    filter_upwards [hwinR (2 * T') (by linarith)] with n hn
-    have := hdivRc n T' hT'.le
-    linarith
+    filter_upwards [hwinR (2 * T') (mul_pos two_pos hT')] with n hn
+    have hd := hdivRc n T' hT'.le
+    linarith only [hn, hd]
   -- (2) 重选 L′ 与逐 n 半径 rr
   have hX : Tendsto (fun n => R n * ((t n : ℝ) - ((Tn n : ℝ) - 1 / 2))) atTop atTop := by
     refine tendsto_atTop_mono (fun n => ?_) (tendsto_atTop_add_const_right atTop (-Cc) hroomT)
     have h1 : R n * ((σ n : ℝ) - t n) ≤ Cc := by
       have := hclose n
       rw [le_div_iff₀ (hRpos n)] at this
-      linarith
+      linarith only [this]
     have e : R n * ((t n : ℝ) - ((Tn n : ℝ) - 1 / 2)) =
         R n * ((σ n : ℝ) - ((Tn n : ℝ) - 1 ^ (2 : ℕ) / 2)) - R n * ((σ n : ℝ) - t n) := by ring
     rw [e]
-    linarith
+    linarith only [h1]
   obtain ⟨L', hL'def⟩ : ∃ L' : ℕ → ℝ, ∀ n, L' n =
       max 0 (min ((L n - 2 - B) / 2)
         (Real.sqrt (max 0 (R n * ((t n : ℝ) - ((Tn n : ℝ) - 1 / 2))) / 2))) :=
@@ -239,22 +239,22 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
       exact max_le (Real.sqrt_nonneg _) (min_le_right _ _)
     have h2 := pow_le_pow_left₀ (hL'0 n) h1 2
     rw [Real.sq_sqrt (div_nonneg (le_max_left _ _) zero_le_two)] at h2
-    linarith
+    linarith only [h2]
   have hL'lim : Tendsto L' atTop atTop := by
     refine tendsto_atTop.2 fun b => ?_
     have hs := (Real.tendsto_sqrt_atTop.comp ((tendsto_atTop_mono (fun n => le_max_right 0 _)
       hX).atTop_div_const two_pos)).eventually_ge_atTop b
     filter_upwards [hL.eventually_ge_atTop (2 * b + 2 + B), hs] with n h1 h2
     rw [hL'def]
-    exact le_max_of_le_right (le_min (by linarith) h2)
+    exact le_max_of_le_right (le_min (by linarith only [h1]) h2)
   have hroomEv : ∀ᶠ n in atTop, (Tn n : ℝ) - 1 / 2 + 2 * L' n ^ 2 / R n ≤ t n := by
     filter_upwards [hX.eventually_ge_atTop 0] with n hn
     have h1 := hL'X n
     rw [max_eq_right hn] at h1
     have h2 : 2 * L' n ^ 2 / R n ≤ (t n : ℝ) - ((Tn n : ℝ) - 1 / 2) := by
       rw [div_le_iff₀ (hRpos n)]
-      linarith
-    linarith
+      linarith only [h1]
+    linarith only [h2]
   obtain ⟨rr, hrrdef⟩ : ∃ rr : ℕ → ℝ, ∀ n,
       rr n = max 1 (Real.sqrt (2 * ((Tn n : ℝ) - t n + L' n ^ 2 / Rc n))) := ⟨_, fun _ => rfl⟩
   have hrr1 : ∀ᶠ n in atTop, rr n = 1 := by
@@ -262,7 +262,8 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [hrrdef]
     refine max_eq_left ?_
     have h3 := hdivRc n (L' n ^ 2) (sq_nonneg _)
-    have h : 2 * ((Tn n : ℝ) - t n + L' n ^ 2 / Rc n) ≤ 1 := by linarith
+    have h : 2 * ((Tn n : ℝ) - t n + L' n ^ 2 / Rc n) ≤ 1 := by
+      linarith only [hn, h3]
     exact (Real.sqrt_le_sqrt h).trans_eq Real.sqrt_one
   have hroomAll : ∀ n, (Tn n : ℝ) - rr n ^ 2 / 2 ≤ t n - L' n ^ 2 / Rc n := by
     intro n
@@ -271,52 +272,53 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
         rw [hrrdef]; exact le_max_right _ _
       have h2 := pow_le_pow_left₀ (Real.sqrt_nonneg _) h1 2
       rw [Real.sq_sqrt h] at h2
-      linarith
+      linarith only [h2]
     · push Not at h
       have : 0 ≤ rr n ^ 2 := sq_nonneg _
-      linarith
+      linarith only [h, this]
   obtain ⟨sh, hshdef⟩ : ∃ sh : ℕ → ℝ, ∀ n,
       sh n = max (t n : ℝ) ((Tn n : ℝ) - 1 ^ 2 / 2 + L' n ^ 2 / R n) := ⟨_, fun _ => rfl⟩
   have hshEv : ∀ᶠ n in atTop, sh n = t n := by
     filter_upwards [hroomEv] with n hn
     rw [hshdef]
-    have := div_nonneg (sq_nonneg (L' n)) (hRpos n).le
+    have hdiv := div_nonneg (sq_nonneg (L' n)) (hRpos n).le
     have e : 2 * L' n ^ 2 / R n = 2 * (L' n ^ 2 / R n) := by ring
-    exact max_eq_left (by norm_num; linarith)
+    exact max_eq_left (by norm_num; linarith only [hn, hdiv, e])
   -- (3) 细 records（HNRSUP，同元组；σ̂ := sh）
   have hρK : ∀ n, R n ≤ c n * (q.neckRadius (c n * (Tn n : ℝ)) ^ 2)⁻¹ := fun n => by
     rw [← RetainedCoreHistory.neckRadius_rescale_inv_sq_P6X (hc n) q (Tn n : ℝ)]
     exact hceil n
   have hTΘ : ∀ n, max 0 (ΘH n) ≤ c n * (Tn n : ℝ) / 2 := fun n => by
     have := hΘ n
-    linarith
+    linarith only [this]
   have hT₀a : ∀ n, max 0 (ΘH n) ≤ c n * (aSeed n : ℝ) := fun n => by
     have h1 := hTΘ n
     have h2 : c n * (Tn n : ℝ) / 2 ≤ c n * (aSeed n : ℝ) := by
       rw [hclock n]
-      have := hTn2 n
-      have := hc n
-      nlinarith
-    linarith
+      have htime := hTn2 n
+      have hcpos := hc n
+      nlinarith only [htime, hcpos]
+    linarith only [h1, h2]
   obtain ⟨pp, recKHo, hpacc, hpD, hpord, hcanHo, hδK, hscK, hbK, hHIK⟩ :=
     hΘH (fun n => max 0 (ΘH n)) (fun n => le_max_right _ _) ind c sh L' R
       (fun n => (Tn n : ℝ)) (fun n => c n * (Tn n : ℝ)) hc (fun _ => rfl)
-      (fun n => (mul_pos (hc n) (by linarith [hTn2 n])).le)
+      (fun n => (mul_pos (hc n) (by linarith only [hTn2 n])).le)
       (fun n => by
-        have := hTn2 n
-        have := hc n
+        have htime := hTn2 n
+        have hcpos := hc n
         change 2 * c n < c n * (Tn n : ℝ)
-        nlinarith)
+        nlinarith only [htime, hcpos])
       (fun n => by
-        have := hTΘ n
-        have : 0 ≤ c n * (Tn n : ℝ) := (mul_pos (hc n) (by linarith [hTn2 n])).le
+        have hbound := hTΘ n
+        have hnonneg : 0 ≤ c n * (Tn n : ℝ) :=
+          (mul_pos (hc n) (by linarith only [hTn2 n])).le
         change max 0 (ΘH n) ≤ c n * (Tn n : ℝ)
-        linarith)
+        linarith only [hbound, hnonneg])
       (fun n => by
         show (Tn n : ℝ) - 1 ^ 2 / 2 ≤ sh n - L' n ^ 2 / R n
         have := le_max_right (t n : ℝ) ((Tn n : ℝ) - 1 ^ 2 / 2 + L' n ^ 2 / R n)
         rw [← hshdef] at this
-        linarith)
+        linarith only [this])
       hRr hρK
   let T₀K : ℕ → ℝ := fun n =>
     max 1 (max (max 0 (ΘH n)) (c n * (sh n - L' n / R n)) / c n)
@@ -337,19 +339,19 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
       (hwinR T hT).mono fun n hn => by
         have := le_max_left (t n : ℝ) ((Tn n : ℝ) - 1 ^ 2 / 2 + L' n ^ 2 / R n)
         rw [← hshdef] at this
-        linarith
+        linarith only [hn, this]
     filter_upwards [t0K_tail_HNS (T₀ := fun n => max 0 (ΘH n)) (a := fun n => (aSeed n : ℝ))
-      hc hRpos hT₀a hone hw hL'lim (2 * T) (by linarith), hshEv] with n h1 h2
+      hc hRpos hT₀a hone hw hL'lim (2 * T) (mul_pos two_pos hT), hshEv] with n h1 h2
     have h3 := hdivRc n T hT.le
     calc T₀K n ≤ sh n - 2 * T / R n := h1
       _ = (t n : ℝ) - 2 * T / R n := by rw [h2]
-      _ ≤ (t n : ℝ) - T / Rc n := by linarith
+      _ ≤ (t n : ℝ) - T / Rc n := by linarith only [h3]
   have hT₀B : ∀ B' : ℝ, ∀ᶠ n in atTop, T₀K n ≤ (t n : ℝ) - B' / Rc n := by
     intro B'
     filter_upwards [hT₀K (max B' 1) (lt_of_lt_of_le one_pos (le_max_right B' 1))] with n hn
     have hBR : B' / Rc n ≤ max B' 1 / Rc n :=
       div_le_div_of_nonneg_right (le_max_left B' 1) (hRcpos n).le
-    linarith
+    linarith only [hn, hBR]
   have hsep : ∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ n in atTop,
       ∀ (i : Fin (K n).eventCount) (hi : T₀K n ≤ (K n).time i.succ) b,
         (t n : ℝ) - T / Rc n < (K n).time i.succ →
@@ -372,20 +374,21 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [mul_max_of_nonneg _ _ (by norm_num : (0 : ℝ) ≤ 2)]
     refine max_lt ?_ ?_
     · norm_num
-      nlinarith
+      nlinarith only [hN, hn', hC, h3, h4]
     · have hRp := hRpos n
       have h5 : C * Rc n ≤ C * (2 * R n) := mul_le_mul_of_nonneg_left (hRc2 n).le hC
-      have h6 : 0 < ((n : ℝ) + 1 - 4 * C) * R n := mul_pos (by linarith) hRp
-      nlinarith [h6, h5, h3]
+      have h6 : 0 < ((n : ℝ) + 1 - 4 * C) * R n :=
+        mul_pos (by linarith only [hN, hn']) hRp
+      nlinarith only [h6, h5, h3]
   -- hdistQC 于 (t, y′)
   have hRrr : Tendsto (fun n => Rc n * rr n ^ 2) atTop atTop :=
     hRlim.congr' (hrr1.mono fun n hn => by simp [hn])
   have hdistQC := hQC K t y' Rc rr (fun n => L' n / 4) Tn aSeed haT hsT' hat pT seedTrace
     (Filter.Eventually.of_forall fun n => by
-      have := hroomAll n
-      have := div_nonneg (sq_nonneg (L' n)) (hRcpos n).le
-      linarith)
-    (hrr1.mono fun n hn => by rw [hn]; linarith [hTn2 n])
+      have hroom := hroomAll n
+      have hdiv := div_nonneg (sq_nonneg (L' n)) (hRcpos n).le
+      linarith only [hroom, hdiv])
+    (hrr1.mono fun n hn => by rw [hn]; linarith only [hTn2 n])
     (Filter.Eventually.of_forall hRcpos) (hL'lim.atTop_div_const (by norm_num))
     (hrr1.mono fun n hn => by rw [hn]; exact hsm n)
     (hrr1.mono fun n hn => by rw [hn]; exact hclock n) hRrr le_rfl
@@ -401,7 +404,7 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
         one_div_le_one_div_of_le (by positivity) hNn
       have h2 : (pp n).modelAccuracy ≤ 1 / ((n : ℝ) + 1) := hpacc n
       change (pp n).modelAccuracy ≤ ε₁
-      linarith)
+      linarith only [hN, h1, h2])
     (Filter.Eventually.of_forall fun n => le_trans (Nat.le_add_left 2 n) (hpord n))
     (by
       obtain ⟨N, hN⟩ := exists_nat_gt (StandardCap.transitionEnd + 10)
@@ -409,29 +412,29 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
       have hNn : (N : ℝ) ≤ n := by exact_mod_cast hn
       have h2 : (n : ℝ) + 1 ≤ (pp n).modelRadius := hpD n
       change StandardCap.transitionEnd + 10 < (pp n).modelRadius
-      linarith)
+      linarith only [hN, hNn, h2])
     hsep hT₀K
   -- κ 族（FRESH，Aseed + 3 窗）
-  obtain ⟨κ, hκ, Tf, hsupK⟩ := hsupA (Aseed + 3) (by linarith)
+  obtain ⟨κ, hκ, Tf, hsupK⟩ := hsupA (Aseed + 3) (by linarith only [hA])
   have hTf : ∀ᶠ k in atTop, Tf / c k ≤ (Tn k : ℝ) := by
     obtain ⟨N, hN⟩ := exists_nat_ge Tf
     filter_upwards [eventually_ge_atTop N] with k hk
     have h1 : (N : ℝ) ≤ k := by exact_mod_cast hk
     rw [div_le_iff₀ (hc k), mul_comm]
-    linarith [hTc k]
+    linarith only [hN, h1, hTc k]
   have hvolW : ∀ k, ENNReal.ofReal ((Aseed + 3 + 7)⁻¹ * (1 : ℝ) ^ 3) ≤
       ballVolume ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k)) (pT k) 1 :=
     fun k => le_trans (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right
-      (inv_anti₀ (by linarith) (by linarith)) (by norm_num))) (hvol k)
-  have hκR1 := ObservedHistory.hκR_K_DH Kh hκ.le (by linarith : Aseed + 3 ≤ Aseed + 3 + 7)
+      (inv_anti₀ (by linarith only [hA]) (by linarith only)) (by norm_num))) (hvol k)
+  have hκR1 := ObservedHistory.hκR_K_DH Kh hκ.le (by linarith only : Aseed + 3 ≤ Aseed + 3 + 7)
     (nr := fun k w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k))
     (Tf := fun k => Tf / c k) (fun k => hsupK ind c hc k) Tn aSeed haT pT seedTrace
-    (fun _ => 1) (fun _ => 1 / 200) hTf (fun k => by norm_num; linarith [hTn2 k]) hsm hvolW
+    (fun _ => 1) (fun _ => 1 / 200) hTf (fun k => by norm_num; linarith only [hTn2 k]) hsm hvolW
     hclock (fun _ => by norm_num) (fun k w h1 h2 => hnrS k w h1 h2)
-  have hκRF1 := ObservedHistory.hκRF_K_DH Kh hκ.le (by linarith : Aseed + 3 ≤ Aseed + 3 + 7)
+  have hκRF1 := ObservedHistory.hκRF_K_DH Kh hκ.le (by linarith only : Aseed + 3 ≤ Aseed + 3 + 7)
     (nr := fun k w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k))
     (Tf := fun k => Tf / c k) (fun k => hsupK ind c hc k) Tn aSeed haT pT seedTrace
-    (fun _ => 1) (fun _ => 1 / 200) hTf (fun k => by norm_num; linarith [hTn2 k]) hsm hvolW
+    (fun _ => 1) (fun _ => 1 / 200) hTf (fun k => by norm_num; linarith only [hTn2 k]) hsm hvolW
     hclock (fun _ => by norm_num) (fun k w h1 h2 => hnrS k w h1 h2)
   -- hslabK / hderF ⇐ TDS（Q := ρ̃(Tn)⁻²）
   obtain ⟨G, hG⟩ : ∃ G : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon →
@@ -467,7 +470,7 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hT₀K1 : ∀ n, (1 : ℝ) ≤ a₀ / c n + T₀K n := fun n => by
     have h1 : (1 : ℝ) ≤ T₀K n := le_max_left _ _
     have h2 := (ha₀K n).le
-    linarith
+    linarith only [h1, h2]
   have hrecF : ∀ n i, GeometricCutoffRecord (K n).toHistory i (q.rescale_P6N (c n) (hc n)) :=
     fun n i => (recQ (ind n) i).rescale_P6M (c n) (hc n)
   have hpinchK0 := (hP K (fun n => q.rescale_P6N (c n) (hc n)) hrecF (fun n => a₀ / c n) T₀K
@@ -486,15 +489,15 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
     have h1 := hL'L n
     rcases le_or_gt 0 ((L n - 2 - B) / 2) with h | h
     · rw [max_eq_right h] at h1
-      exact le_max_of_le_right (by linarith)
+      exact le_max_of_le_right (by linarith only [h1, hB])
     · rw [max_eq_left h.le] at h1
-      exact le_max_of_le_left (by linarith)
+      exact le_max_of_le_left (by linarith only [h1])
   have hLsq : ∀ n, 2 * L' n ^ 2 ≤ (L n - 2) ^ 2 := fun n => by
     have h4 : (2 * L' n) ^ 2 ≤ (L n - 2) ^ 2 := by
       refine sq_le_sq.mpr ?_
-      rw [abs_of_nonneg (by linarith [hL'0 n])]
+      rw [abs_of_nonneg (by linarith only [hL'0 n])]
       exact (h2L n).trans (max_le (abs_nonneg _) (le_abs_self _))
-    nlinarith [sq_nonneg (L' n)]
+    nlinarith only [h4, sq_nonneg (L' n)]
   have hLd : ∀ n, ENNReal.ofReal (L' n / Real.sqrt (Rc n)) ≤
       ENNReal.ofReal ((L n - 2) / Real.sqrt (R n)) := fun n => by
     refine (ofReal_div_sqrt_Rc_le_R4B (hRpos n) (hRc1 n) (hL'0 n)).trans ?_
@@ -522,11 +525,12 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
         8 * Rc n ≤ metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v) z →
         (Kh n).HasSpatialCanonicalTimeControl ε C1 C2 Ctime v z := by
     intro n v hav hvs hwv z hd hz
-    refine hgood' n v hav hvs ?_ z (hd.trans (add_le_add le_rfl (hLd n))) (by linarith [hRc1 n])
+    refine hgood' n v hav hvs ?_ z (hd.trans (add_le_add le_rfl (hLd n)))
+      (by linarith only [hRc1 n, hz])
     have h1 := hdivRc n (L' n ^ 2) (sq_nonneg _)
     have h2 : 2 * L' n ^ 2 / R n ≤ (L n - 2) ^ 2 / R n :=
       div_le_div_of_nonneg_right (hLsq n) (hRpos n).le
-    linarith
+    linarith only [h1, h2, hwv]
   -- (1) hdistσ@t ⇐ hcompR + σ 处 gate（Rc 归一化）
   have hdistσ : ∀ᶠ n in atTop,
       riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (t n)) (t n))
@@ -538,8 +542,8 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [hr]
     have hL'2 : 2 * L' n ≤ L n - 2 - B := by
       have := hL'L n
-      rw [max_eq_right (by linarith)] at this
-      linarith
+      rw [max_eq_right (by linarith only [hL2])] at this
+      linarith only [this]
     have hs := Real.sqrt_nonneg (R n)
     have hsum : B / Real.sqrt (R n) + 2 * (L' n + 1) / Real.sqrt (R n) =
         (B + 2 * (L' n + 1)) / Real.sqrt (R n) := by ring
@@ -548,7 +552,7 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
                 ((Kh n).activeStage_mono (hsT' n))) (y' n) +
           ENNReal.ofReal (2 * (L' n + 1) / Real.sqrt (R n)) :=
           add_le_add le_rfl (ofReal_div_sqrt_Rc_le_R4B (hRpos n) (hRc1 n)
-            (by linarith [hL'0 n]))
+            (by linarith only [hL'0 n]))
       _ ≤ (riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
               ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
@@ -559,13 +563,13 @@ theorem hbcadC_R4center_Rc_R4B {P : OrientedThreeStage.{u}} {g : P.Metric}
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal ((B + 2 * (L' n + 1)) / Real.sqrt (R n)) := by
           rw [add_assoc, ← ENNReal.ofReal_add (div_nonneg hB hs)
-            (div_nonneg (by linarith [hL'0 n]) hs), hsum]
+            (div_nonneg (by linarith only [hL'0 n]) hs), hsum]
       _ ≤ riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
               ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal ((L n + 1) / Real.sqrt (R n)) :=
           add_le_add le_rfl (ENNReal.ofReal_le_ofReal
-            (div_le_div_of_nonneg_right (by linarith) hs))
+            (div_le_div_of_nonneg_right (by linarith only [hL'2]) hs))
       _ ≤ _ := hgate n
   have hRa : ∀ n, 1 ≤ Rc n * aSeed n := fun n =>
     one_le_mul_of_one_le_of_one_le (hR1 n) (hone n)

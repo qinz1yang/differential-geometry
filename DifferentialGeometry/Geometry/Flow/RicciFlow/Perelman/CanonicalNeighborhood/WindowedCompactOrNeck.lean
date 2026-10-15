@@ -39,17 +39,19 @@ theorem exists_windowed_scalar_comparison_or_spatial_neck
     (neckModelTolerance_le_smallness alpha).trans_lt
       (backgroundJetSmallness_ceil_lt_self _ ha hsmall)
   have hb : 0 < beta := half_pos (neckModelTolerance_pos ha)
-  have hbsmall : beta < 1 / 32 := by dsimp only [beta]; linarith
+  have hbsmall : beta < 1 / 32 := by dsimp only [beta]; linarith only [htol, hsmall]
   obtain ⟨rho, C0, hrho, hC0, hmodel⟩ :=
     exists_uniform_compact_or_spatial_neck_of_oriented_ancient_kappa.{u} kappa hb hbsmall
   let K := 2 * max C0 1
-  have hK : 1 ≤ K := by dsimp only [K]; linarith [le_max_right C0 1]
+  have hK : 1 ≤ K := by dsimp only [K]; linarith only [le_max_right C0 1]
   have hKpos : 0 < K := zero_lt_one.trans_le hK
-  have hC0K : C0 ≤ K := by dsimp only [K]; linarith [le_max_left C0 1, le_max_right C0 1]
+  have hC0K : C0 ≤ K := by
+    dsimp only [K]
+    linarith only [le_max_left C0 1, le_max_right C0 1]
   obtain ⟨d, hd, htransfer⟩ :=
     exists_windowed_spatial_neck_center_transfer_threshold.{u} ha hsmall hrho.le hK
   let A := 486 * K * (1 + 3 * K)
-  have hA : 0 < A := by dsimp [A]; positivity
+  have hA : 0 < A := by dsimp only [A]; positivity
   let delta0 := min d (min ((rho + 1)⁻¹ ^ 2) A⁻¹)
   refine ⟨delta0, 2 * rho, 2 * K,
     lt_min hd (lt_min (by positivity) (inv_pos.mpr hA)), by positivity, by positivity, ?_⟩
@@ -66,7 +68,7 @@ theorem exists_windowed_scalar_comparison_or_spatial_neck
     have heq : modelRadius ((rho + 1)⁻¹ ^ 2) = rho + 1 := by
       rw [modelRadius, Real.sqrt_sq (by positivity), inv_inv]
     rw [heq] at hh
-    linarith
+    exact (le_add_of_nonneg_right (show (0 : ℝ) ≤ 1 from zero_le_one)).trans hh
   have hqlo (y : W.model.M) (hy : C0⁻¹ ≤ W.model.S.scalar 0 y) :
       K⁻¹ ≤ W.model.S.scalar 0 y := (inv_anti₀ hC0 hC0K).trans hy
   have hrm (y : W.model.M) (hy : W.model.S.scalar 0 y ≤ C0) :
@@ -79,9 +81,9 @@ theorem exists_windowed_scalar_comparison_or_spatial_neck
     have hnonneg := ancientKappa_scalar_nonneg W.model W.model_ancient le_rfl y
     have hupper : Real.sqrt (W.model.rmNormSq 0 y) ≤ K := by
       have hmul := mul_le_mul hsqrt3 hy hnonneg (by norm_num : (0 : ℝ) ≤ 2)
-      exact hnorm.trans (hmul.trans (by dsimp [K]; nlinarith [le_max_left C0 1]))
+      exact hnorm.trans (hmul.trans (by dsimp only [K]; linarith only [le_max_left C0 1]))
     have heq := Real.sq_sqrt (pointedFlow_rmNormSq_nonneg W.model 0 y)
-    nlinarith [Real.sqrt_nonneg (W.model.rmNormSq 0 y)]
+    exact (Real.sqrt_le_iff.mp hupper).2
   rcases hmodel W.model W.model_ancient W.model_scalar_base orient with hcompact | hneck
   · left
     intro z
@@ -89,7 +91,7 @@ theorem exists_windowed_scalar_comparison_or_spatial_neck
       ⟨(hcompact.2 y).1, hqlo y (hcompact.2 y).2.1,
         (hcompact.2 y).2.2.trans hC0K, hrm y (hcompact.2 y).2.2⟩)
   · obtain ⟨y, hy, hlo, hhi, ⟨neck⟩⟩ := hneck
-    have hnktol : 2 * beta = neckModelTolerance alpha := by dsimp [beta]; ring
+    have hnktol : 2 * beta = neckModelTolerance alpha := by dsimp only [beta]; ring
     rw [hnktol] at neck
     obtain ⟨nk, hmap, hlow, hhigh, hdist⟩ :=
       htransfer M D S delta kappa x t W hdd y hy (hqlo y hlo) (hhi.trans hC0K) (hrm y hhi) neck

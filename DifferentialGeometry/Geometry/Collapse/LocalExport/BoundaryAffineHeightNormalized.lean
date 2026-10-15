@@ -97,21 +97,22 @@ theorem bcg02_differential_normalized_BCG7 (g : SmoothRiemannianMetric I M)
     ∃ θ' < θ, ∀ u : TangentSpace I x,
       |mvfderiv I U x u - A (mvfderiv I φc x u) 0| ≤ θ' * Real.sqrt (g.inner x u u) := by
   have hβpos := ψ.error_pos
-  obtain ⟨y, hy, hxy, hAy, hΔ⟩ := exists_axis_witness_raw_BCG7 ψ hβ A hA (by linarith) hLr U hraw x
+  obtain ⟨y, hy, hxy, hAy, hΔ⟩ := exists_axis_witness_raw_BCG7 ψ hβ A hA
+    (by linarith only [hL]) hLr U hraw x
     (mem_ball.mp hx)
   have hℓ := abs_le.mp hxy
-  have hℓ1 : 1 ≤ dist x y := by linarith
-  have hℓpos : 0 < dist x y := by linarith
+  have hℓ1 : 1 ≤ dist x y := by linarith only [hℓ.1, hL, hβ]
+  have hℓpos : 0 < dist x y := lt_of_lt_of_le zero_lt_one hℓ1
   have hxy' : x ≠ y := fun h => by rw [h, dist_self] at hℓpos; exact lt_irrefl 0 hℓpos
   obtain ⟨w, hw, hgeo⟩ := exists_unit_geodesic_eq_BCG7 g hEnorm x y hxy'
   have hrxx : x ∈ ball p rx := mem_ball.mpr (lt_of_lt_of_le (mem_ball.mp hx) hrx)
-  have hyfar : y ∈ ball p rfar := mem_ball.mpr (by linarith)
-  have hsepxy : sep < dist x y := by linarith
+  have hyfar : y ∈ ball p rfar := mem_ball.mpr (by linarith only [hy, hfar, hβ])
+  have hsepxy : sep < dist x y := by linarith only [hsep, hℓ.1, hβ]
   have ht := htest x hrxx y hyfar hsepxy w hw hgeo
   have hAn := ContinuousLinearMap.norm_le_one_of_comp_adjoint_BCG1 A hA
   have hrow := abs_row_sub_div_le_BCG7 A hAn (mvfderiv I φc x w) (ψ.toFun x).fst (ψ.toFun y).fst
     (dist x y)
-  have htay' := htay x hx w hw (dist x y) hℓpos (by linarith)
+  have htay' := htay x hx w hw (dist x y) hℓpos (by linarith only [hℓ.2, hβ])
   rw [hgeo] at htay'
   let h : TangentSpace I x →L[ℝ] ℝ :=
     (EuclideanSpace.proj (0 : Fin 1)).comp (A.comp (mvfderiv I φc x))
@@ -120,16 +121,17 @@ theorem bcg02_differential_normalized_BCG7 (g : SmoothRiemannianMetric I M)
       A (ψ.toFun y).fst 0 - A (ψ.toFun x).fst 0 := by
     simp only [map_sub, PiLp.sub_apply]
   obtain ⟨θ', hθ', hle⟩ := bcg02_differential_of_witness_BCG7 g x (mvfderiv I U x) h
-    (δ₀ := δN + γ) (δ₁ := R * dist x y) (β := β) (L := L) hθ hθ1 (by positivity)
-    (by positivity) hγ hE hβpos.le (by
-      have : R * dist x y ≤ R * (L + 1) := mul_le_mul_of_nonneg_left (by linarith) hR
-      linarith)
-    (fun u => (hnU x hx u).trans (mul_le_mul_of_nonneg_right (by linarith)
+    (δ₀ := δN + γ) (δ₁ := R * dist x y) (β := β) (L := L) hθ hθ1 (add_nonneg hδN hγ)
+    (mul_nonneg hR hℓpos.le) hγ hE hβpos.le (by
+      have : R * dist x y ≤ R * (L + 1) :=
+        mul_le_mul_of_nonneg_left (by linarith only [hℓ.2, hβ]) hR
+      linarith only [hbud, this])
+    (fun u => (hnU x hx u).trans (mul_le_mul_of_nonneg_right (by linarith only [hγ])
       (Real.sqrt_nonneg _)))
     (fun u => by
       rw [hh]
       exact (abs_row_apply_le_BCG7 A hAn _).trans ((hnc x hx u).trans
-        (mul_le_mul_of_nonneg_right (by linarith) (Real.sqrt_nonneg _))))
+        (mul_le_mul_of_nonneg_right (by linarith only [hδN]) (Real.sqrt_nonneg _))))
     w hw hℓ1 hxy htay' (by rw [hh, hΔa]; exact le_of_lt (lt_of_le_of_lt hrow ht)) hΔ hAy.le
   exact ⟨θ', hθ', fun u => by rw [← hh]; exact hle u⟩
 

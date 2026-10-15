@@ -100,11 +100,13 @@ include hL0 hL1 in
 /-- Distinct centres are at least `R` apart. -/
 theorem torCentres_dist_ge_FXC1 (hR : 0 < R) {j j' : Tor_FXC1 Λ} (hj : j ∈ torCentres_FXC1 Λ R N)
     (hj' : j' ∈ torCentres_FXC1 Λ R N) (hne : j ≠ j') : R ≤ dist j j' := by
-  obtain ⟨⟨a, b⟩, ⟨ha, hb⟩, rfl⟩ := hj
-  obtain ⟨⟨a', b'⟩, ⟨ha', hb'⟩, rfl⟩ := hj'
-  refine torCentres_sep_FXC1 Λ N hL0 hL1 hR ha hb ha' hb' ?_
-  rintro ⟨rfl, rfl⟩
-  exact hne rfl
+  rcases hj with ⟨⟨a, b⟩, ⟨ha, hb⟩, hj⟩
+  rcases hj' with ⟨⟨a', b'⟩, ⟨ha', hb'⟩, hj'⟩
+  have hab : ¬ (a = a' ∧ b = b') := by
+    rintro ⟨rfl, rfl⟩
+    exact hne (hj.symm.trans hj')
+  rw [← hj, ← hj']
+  exact torCentres_sep_FXC1 Λ N hL0 hL1 hR ha hb ha' hb' hab
 
 include hR hβ2 hβ2s hL2 hLp hL0 hL1 in
 /-- **The circle family of the flat torus** at the constant scale `ρ ≡ R`. -/

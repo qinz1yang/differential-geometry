@@ -138,11 +138,9 @@ theorem exists_foldFactor_orientation :
           (X.foldFactor DQ hQ β a (β.interiorToPunctured x)) := by
   obtain ⟨q, hq, hq32, hqy⟩ := X.exists_coreFold_point j DQ
   let x₀ : (componentModel X.Q DQ hQ (X.spherePiece DQ (Fin.cast X.h2.symm j))).Carrier := ⟨q, hq⟩
-  have hx₀ : x₀ ∈ β.interior := by
-    intro h
-    exact hq32 (image_mono (Metric.closedBall_subset_closedBall (by norm_num))
+  have hx₀ : x₀ ∈ β.interior := fun h =>
+    hq32 (image_mono (Metric.closedBall_subset_closedBall (by norm_num))
       ((mem_chart_image_closedBall_iff_of_isometry hβ (by norm_num)).mp h))
-  refine ⟨⟨x₀, hx₀⟩, fun hs => ?_⟩
   have hcpt : IsCompact (X.shellChart j '' Metric.closedBall 0 (3 / 2)) :=
     (isCompact_closedBall (0 : EuclideanSpace ℝ (Fin 3)) (3 / 2)).image_of_continuousOn
       ((X.shellChart j).contMDiffOn.continuousOn.mono
@@ -155,7 +153,8 @@ theorem exists_foldFactor_orientation :
     filter_upwards [hcont.continuousAt.preimage_mem_nhds
       (hcpt.isClosed.isOpen_compl.mem_nhds hq32)] with x' hx'
     exact X.foldMap_eq_coreFold j hx'
-  exact X.orientation_map_of_eventuallyEq_coreFold X.boundary_eq_empty DQ hQ β _ _ hs heq hqy
+  exact ⟨⟨x₀, hx₀⟩, fun hs =>
+    X.orientation_map_of_eventuallyEq_coreFold X.boundary_eq_empty DQ hQ β _ _ hs heq hqy⟩
 
 end Side
 

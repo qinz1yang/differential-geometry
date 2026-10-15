@@ -255,7 +255,7 @@ theorem prismProjectedHopf_fiber_connected_X127 (n : ℕ) [NeZero n]
         (hopfMap (d (d.symm (hopfLowerSection (q, w))))).down = _
       rw [d.apply_symm_apply]
       have hsecw : hopfMap (hopfLowerSection (q, w)) = b := by
-        simpa [q] using hopfMap_hopfLowerSection (q, w)
+        exact hopfMap_hopfLowerSection (q, w)
       rw [hsecw]
     have hrange : Set.range c =
         {z | prismProjectedHopf_X127 n z =
@@ -292,7 +292,7 @@ theorem prismProjectedHopf_fiber_connected_X127 (n : ℕ) [NeZero n]
               x = d.symm (d x) := (d.symm_apply_apply x).symm
               _ = d.symm (hopfLowerSection (q, w)) := by
                 have hpoint' : d x = hopfLowerSection (q, w) := by
-                  simpa [q, w, hopfLowerSection] using hpoint
+                  exact hpoint
                 exact congrArg d.symm hpoint'
           refine ⟨w, ?_⟩
           dsimp [c]
@@ -318,8 +318,7 @@ theorem prismProjectedHopf_fiber_connected_X127 (n : ℕ) [NeZero n]
             calc
               ((hopfMap (d x₁)).down : E3) =
                   -((hopfMap (d x)).down : E3) := by
-                    simpa [x₁, γ, d, prismHopfSourceDiffeomorph_X127] using
-                      prismHopfMap_flip_X127 n x
+                    exact prismHopfMap_flip_X127 n x
               _ = -(-(b.down : E3)) := by rw [hminus]
               _ = b.down := by simp
           let w : Circle := unitOf (sphereSecond (d x₁))
@@ -329,7 +328,7 @@ theorem prismProjectedHopf_fiber_connected_X127 (n : ℕ) [NeZero n]
               x₁ = d.symm (d x₁) := (d.symm_apply_apply x₁).symm
               _ = d.symm (hopfLowerSection (q, w)) := by
                 have hpoint' : d x₁ = hopfLowerSection (q, w) := by
-                  simpa [q, w, hopfLowerSection] using hpoint
+                  exact hpoint
                 exact congrArg d.symm hpoint'
           refine ⟨w, ?_⟩
           dsimp [c]
@@ -367,7 +366,7 @@ theorem prismProjectedHopf_fiber_connected_X127 (n : ℕ) [NeZero n]
         (hopfMap (d (d.symm (hopfUpperSection (q, w))))).down = _
       rw [d.apply_symm_apply]
       have hsecw : hopfMap (hopfUpperSection (q, w)) = b := by
-        simpa [q] using hopfMap_hopfUpperSection (q, w)
+        exact hopfMap_hopfUpperSection (q, w)
       rw [hsecw]
     have hrange : Set.range c =
         {z | prismProjectedHopf_X127 n z =
@@ -404,7 +403,7 @@ theorem prismProjectedHopf_fiber_connected_X127 (n : ℕ) [NeZero n]
               x = d.symm (d x) := (d.symm_apply_apply x).symm
               _ = d.symm (hopfUpperSection (q, w)) := by
                 have hpoint' : d x = hopfUpperSection (q, w) := by
-                  simpa [q, w, hopfUpperSection] using hpoint
+                  exact hpoint
                 exact congrArg d.symm hpoint'
           refine ⟨w, ?_⟩
           dsimp [c]
@@ -430,8 +429,7 @@ theorem prismProjectedHopf_fiber_connected_X127 (n : ℕ) [NeZero n]
             calc
               ((hopfMap (d x₁)).down : E3) =
                   -((hopfMap (d x)).down : E3) := by
-                    simpa [x₁, γ, d, prismHopfSourceDiffeomorph_X127] using
-                      prismHopfMap_flip_X127 n x
+                    exact prismHopfMap_flip_X127 n x
               _ = -(-(b.down : E3)) := by rw [hminus]
               _ = b.down := by simp
           let w : Circle := unitOf (sphereFirst (d x₁))
@@ -441,7 +439,7 @@ theorem prismProjectedHopf_fiber_connected_X127 (n : ℕ) [NeZero n]
               x₁ = d.symm (d x₁) := (d.symm_apply_apply x₁).symm
               _ = d.symm (hopfUpperSection (q, w)) := by
                 have hpoint' : d x₁ = hopfUpperSection (q, w) := by
-                  simpa [q, w, hopfUpperSection] using hpoint
+                  exact hpoint
                 exact congrArg d.symm hpoint'
           refine ⟨w, ?_⟩
           dsimp [c]

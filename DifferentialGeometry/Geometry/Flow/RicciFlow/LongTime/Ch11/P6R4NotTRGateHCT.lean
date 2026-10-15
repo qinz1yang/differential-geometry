@@ -233,10 +233,46 @@ theorem exists_R4_center_family_of_notTR_gate_HCT :
   refine ⟨ε₀, hε₀, ?_⟩
   intro P g F ε C1 C2 Ctime pF records hcanF hacc hord hrad q Aseed Θ hsepWK T r hT hr hneg
     hcont
-  have h0 := hneg
-  simp only [not_forall, Filter.not_eventually, exists_prop] at h0
-  choose ind c hc Tn pT hTc aSeed haT hclock hone hsm hvol hTn2 hnrS seedTrace σ y R hsT has L
-    hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii hgate hceil i hi hbad using h0
+  choose ind h0 using (fun m : ℕ => not_forall.mp (hneg m))
+  choose c h0 using (fun m : ℕ => not_forall.mp (h0 m))
+  choose hc h0 using (fun m : ℕ => not_forall.mp (h0 m))
+  let Kh' : ∀ m k, ObservedHistory.{u} := fun m k =>
+    ((F.tower.history (ind m k)).rescale_P6N (c m k) (hc m k)).toHistory
+  change ∀ m, ¬ (let Kh : ℕ → ObservedHistory.{u} := Kh' m; _) at h0
+  choose Tn h0 using (fun m : ℕ => not_forall.mp (h0 m))
+  choose pT h0 using (fun m : ℕ => not_forall.mp (h0 m))
+  choose hTc h0 using (fun m : ℕ => not_forall.mp (h0 m))
+  choose aSeed h0 using (fun m : ℕ => not_forall.mp (h0 m))
+  choose haT h0 using (fun m : ℕ => not_forall.mp (h0 m))
+  choose hclock h0 using (fun m : ℕ => not_forall.mp (h0 m))
+  choose hone h0 using (fun m : ℕ => not_forall.mp (h0 m))
+  choose hsm h0 using (fun m : ℕ => not_forall.mp (h0 m))
+  choose hvol h0 using (fun m : ℕ => not_forall.mp (h0 m))
+  choose hTn2 h0 using (fun m : ℕ => not_forall.mp (h0 m))
+  choose hnrS h0 using (fun m : ℕ => not_forall.mp (h0 m))
+  choose seedTrace h0 using (fun m : ℕ => not_forall.mp (h0 m))
+  choose σ h0 using (fun m : ℕ => not_forall.mp (h0 m))
+  choose y h0 using (fun m : ℕ => not_forall.mp (h0 m))
+  choose R h0 using (fun m : ℕ => not_forall.mp (h0 m))
+  choose hsT h0 using (fun m : ℕ => not_forall.mp (h0 m))
+  choose has h0 using (fun m : ℕ => not_forall.mp (h0 m))
+  choose L h0 using (fun m : ℕ => not_forall.mp (h0 m))
+  choose hRdef h0 using (fun m : ℕ => not_forall.mp (h0 m))
+  choose hRpos h0 using (fun m : ℕ => not_forall.mp (h0 m))
+  choose hRr h0 using (fun m : ℕ => not_forall.mp (h0 m))
+  choose hL h0 using (fun m : ℕ => not_forall.mp (h0 m))
+  choose hsel h0 using (fun m : ℕ => not_forall.mp (h0 m))
+  choose hgood h0 using (fun m : ℕ => not_forall.mp (h0 m))
+  choose haS h0 using (fun m : ℕ => not_forall.mp (h0 m))
+  choose hTnS h0 using (fun m : ℕ => not_forall.mp (h0 m))
+  choose hroom h0 using (fun m : ℕ => not_forall.mp (h0 m))
+  choose hradii h0 using (fun m : ℕ => not_forall.mp (h0 m))
+  choose hgate h0 using (fun m : ℕ => not_forall.mp (h0 m))
+  choose hceil h0 using (fun m : ℕ => not_forall.mp (h0 m))
+  choose i h0 using (fun m : ℕ => not_forall.mp (h0 m))
+  choose hi h0 using (fun m : ℕ => not_forall.mp (h0 m))
+  simp -zetaDelta only [not_forall, Filter.not_eventually, exists_prop] at h0
+  have hbad := h0
   -- tower-frame hsepWK at the selection event, `C = 1`, threshold `T = 1`
   have hsep1 : ∀ m, ∀ᶠ k in atTop, ∀ b, 2 * max (3 / ((1 : ℝ) / 100) ^ 2) (1 * R m k) <
       (((records (ind m k) (i m k)).rescale_P6M (c m k) (hc m k)).static b).neck.scale := by
@@ -246,16 +282,12 @@ theorem exists_R4_center_family_of_notTR_gate_HCT :
       (hRdef m) (hRpos m) (hRr m) (hL m) (hsel m) (hgood m) (haS m) (hTnS m) (hroom m)
       (hradii m) (i m) (hi m) 1 one_pos 1 zero_le_one] with k hk b
     refine hk (i m k) b ?_
-    rw [← hi m k]
-    have : 0 < 1 / R m k := one_div_pos.mpr (hRpos m k)
-    linarith
+    exact (sub_lt_self _ (one_div_pos.mpr (hRpos m k))).trans_eq (hi m k)
   have hΘk : ∀ m, ∀ᶠ k in atTop, Θ m ≤ c m k * (Tn m k : ℝ) := fun m => by
     obtain ⟨N, hN⟩ := exists_nat_ge (Θ m)
     filter_upwards [eventually_ge_atTop N] with k hk
     have h1 : (N : ℝ) ≤ k := by exact_mod_cast hk
-    linarith [hTc m k]
-  let Kh' : ∀ m k, ObservedHistory.{u} := fun m k =>
-    ((F.tower.history (ind m k)).rescale_P6N (c m k) (hc m k)).toHistory
+    linarith only [hN, h1, hTc m k]
   -- diagonal pick
   obtain ⟨κ, hκ⟩ := GC.LongTime.Ch11.exists_diag_pick_P6DP4E2 hbad
     (E := fun m T k => (aSeed m k : ℝ) ≤ σ m k - T / R m k ∧
@@ -279,11 +311,11 @@ theorem exists_R4_center_family_of_notTR_gate_HCT :
   have hmk : ∀ m : ℕ, (m : ℝ) ≤ (κ m : ℝ) := fun m => by exact_mod_cast (hκ m).2.2.2
   have hRpos' : ∀ m, 0 < R m (κ m) := fun m => hRpos m (κ m)
   have hTc' : ∀ m : ℕ, (m : ℝ) + 1 ≤ c m (κ m) * (Tn m (κ m) : ℝ) := fun m =>
-    le_trans (by linarith [hmk m]) (hTc m (κ m))
+    le_trans (by linarith only [hmk m]) (hTc m (κ m))
   have hRr' : ∀ m : ℕ, (m : ℝ) + 1 ≤ R m (κ m) := fun m =>
-    le_trans (by linarith [hmk m]) (hRr m (κ m))
+    le_trans (by linarith only [hmk m]) (hRr m (κ m))
   have hL' : Tendsto (fun m => L m (κ m)) atTop atTop :=
-    GC.LongTime.Ch11.tendsto_of_diag_P6DP4E2 fun m => by linarith [(hκ m).2.2.1.1]
+    GC.LongTime.Ch11.tendsto_of_diag_P6DP4E2 fun m => by linarith only [(hκ m).2.2.1.1]
   have hroom' : Tendsto (fun m => R m (κ m) * ((σ m (κ m) : ℝ) -
       ((Tn m (κ m) : ℝ) - 1 ^ (2 : ℕ) / 2))) atTop atTop :=
     GC.LongTime.Ch11.tendsto_of_diag_P6DP4E2
@@ -298,21 +330,21 @@ theorem exists_R4_center_family_of_notTR_gate_HCT :
       (E := fun m T k => (aSeed m k : ℝ) ≤ σ m k - T / R m k)
       (fun m T T' k hTT' h => le_trans h (by
         have := div_le_div_of_nonneg_right hTT' (hRpos m k).le
-        linarith)) fun m => (hκ m).2.1.1
+        linarith only [this])) fun m => (hκ m).2.1.1
   have hTnS' : ∀ T : ℝ, 0 < T → ∀ᶠ m in atTop,
       (Tn m (κ m) : ℝ) - 1 ^ (2 : ℕ) / 2 ≤ (σ m (κ m) : ℝ) - T / R m (κ m) :=
     GC.LongTime.Ch11.eventually_of_diag_P6DP4E2
       (E := fun m T k => (Tn m k : ℝ) - 1 ^ (2 : ℕ) / 2 ≤ (σ m k : ℝ) - T / R m k)
       (fun m T T' k hTT' h => le_trans h (by
         have := div_le_div_of_nonneg_right hTT' (hRpos m k).le
-        linarith)) fun m => (hκ m).2.1.2
+        linarith only [this])) fun m => (hκ m).2.1.2
   -- E1 environment on the diagonal family
   let K : ℕ → RetainedCoreHistory.{u} := fun m =>
     (F.tower.history (ind m (κ m))).rescale_P6N (c m (κ m)) (hc m (κ m))
   have hasl : ∀ m, (aSeed m (κ m) : ℝ) < σ m (κ m) := fun m => by
     have h1 := (hκ m).2.1.1
     have h2 : 0 < ((m : ℝ) + 1) / R m (κ m) := div_pos (by positivity) (hRpos m (κ m))
-    linarith
+    linarith only [h1, h2]
   have hf : ∀ m, (K m).toHistory.activeStage (aSeed m (κ m)) ≤ (i m (κ m)).castSucc := fun m =>
     ObservedHistory.activeStage_le_castSucc_of_lt_P6ST (K m).toHistory (i m (κ m))
       ((hasl m).trans_eq (hi m (κ m)))
@@ -327,7 +359,7 @@ theorem exists_R4_center_family_of_notTR_gate_HCT :
     (fun m => haT m (κ m)) (fun m => hsT m (κ m)) (fun m => has m (κ m))
     (fun m => pT m (κ m)) (fun m => seedTrace m (κ m)) (fun m => y m (κ m))
     (fun m => R m (κ m)) (fun m => L m (κ m)) hRpos'
-    (fun m => by linarith [(hκ m).2.2.1.1, hmk m, (by positivity : (0 : ℝ) ≤ m)])
+    (fun m => by linarith only [(hκ m).2.2.1.1, hmk m, (by positivity : (0 : ℝ) ≤ m)])
     hasl (fun m => hi m (κ m)) hf hl
     (fun m => ((records (ind m (κ m)) (i m (κ m))).rescale_P6M (c m (κ m))
       (hc m (κ m))).old_eq_retained)
@@ -349,7 +381,7 @@ theorem exists_R4_center_family_of_notTR_gate_HCT :
         (σ m (κ m)) (hi m (κ m)) (y m (κ m)) wp hwp
       rw [← hRdef m (κ m)] at h
       rw [← h]
-      linarith)
+      linarith only)
     (fun m => hgood m (κ m))
     (fun m pm' t' =>
       (∃ wp : ((K m).toHistory.stage (i m (κ m)).succ).Carrier, HEq (y m (κ m)) wp ∧
@@ -376,7 +408,7 @@ theorem exists_R4_center_family_of_notTR_gate_HCT :
           (σ m (κ m)) (hi m (κ m)) (y m (κ m)) q hq
         rw [← hRdef m (κ m)] at h
         rw [← h]
-        linarith [hRpos m (κ m)]
+        linarith only [hRpos m (κ m)]
       have hcmp := ObservedHistory.eventually_centerScalar_lt_of_regularCrossing_P6SB2
         (K m).toHistory (i m (κ m)) hcr hR2
       have hR3 : R m (κ m) / 2 <
@@ -385,7 +417,7 @@ theorem exists_R4_center_family_of_notTR_gate_HCT :
           (σ m (κ m)) (hi m (κ m)) (y m (κ m)) q hq
         rw [← hRdef m (κ m)] at h
         rw [← h]
-        linarith [hRpos m (κ m)]
+        linarith only [hRpos m (κ m)]
       have hcmpL := eventually_centerScalar_gt_of_regularCrossing_P6DP4E2
         (K m).toHistory (i m (κ m)) hcr hR3
       have hslab : ∀ᶠ t' in 𝓝[<] (K m).time (i m (κ m)).succ,
@@ -417,6 +449,6 @@ theorem exists_R4_center_family_of_notTR_gate_HCT :
     (fun m => (hκ m).2.2.1.2.2.2.2.2.1) (fun m => by
       have h1 : (2 * m + 1 : ℕ) ≤ κ m := (hκ m).2.2.1.2.2.2.2.2.2
       have h2 : (2 : ℝ) * m + 1 ≤ (κ m : ℝ) := by exact_mod_cast h1
-      linarith [hRr m (κ m)])
+      linarith only [h2, hRr m (κ m)])
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

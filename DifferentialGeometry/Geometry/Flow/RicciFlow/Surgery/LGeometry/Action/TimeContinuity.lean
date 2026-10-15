@@ -209,9 +209,17 @@ theorem exists_lipschitz_spatial_cost_minimum_on_stage
     exact H.regularizedCost_le_of_competitor first last hle T B u v p q₀
       (H.coe_mem_regularizedActionValues_of_mem_regularizedC1ActionValues
         first last hle (hfloor v hv) p q₀ hc)
-  have hminV (v : ℝ) (hv : v ∈ Icc a b) :=
-    H.exists_regularizedCost_spatial_minimizer first last hle T B u v hupper (hfloor v hv) p (hfiniteV v hv)
-  choose q m γ hAC hInt hstart hend hnodes haction hmember hcost hmin using hminV
+  have hminV (v : ℝ) (hv : v ∈ Icc a b) :
+      ∃ (q : (H.stage first).Carrier) (m : ℝ),
+        (m : WithTop ℝ) ∈ H.regularizedActionValues first last hle T B u v p q ∧
+        H.regularizedCost first last hle T B u v p q = (m : WithTop ℝ) ∧
+        ∀ y : (H.stage first).Carrier,
+          (m : WithTop ℝ) ≤ H.regularizedCost first last hle T B u v p y := by
+    obtain ⟨q, m, γ, hAC, hInt, hstart, hend, hnodes, haction, hmember, hcost, hmin⟩ :=
+      H.exists_regularizedCost_spatial_minimizer first last hle T B u v hupper
+        (hfloor v hv) p (hfiniteV v hv)
+    exact ⟨q, m, hmember, hcost, hmin⟩
+  choose q m hmember hcost hmin using hminV
   let value : ℝ → ℝ := fun v => if hv : v ∈ Icc a b then m v hv else 0
   have hvalue (v : ℝ) (hv : v ∈ Icc a b) : value v = m v hv := dite_eq_left hv
   have hforward {w v : ℝ} (hw : w ∈ Icc a b) (hv : v ∈ Icc a b) (hwv : w ≤ v) :
@@ -234,7 +242,7 @@ theorem exists_lipschitz_spatial_cost_minimum_on_stage
       ⟨hua.trans hw.1, hwv⟩ (hclock w hw) (hmin w hw)
     rw [hcost v hv] at hh
     have hh' := WithTop.coe_le_coe.mp hh
-    linarith only [hh']
+    exact sub_le_iff_le_add.mp hh'
   let L : ℝ := max K (2 * |B| * b ^ 2)
   have hL : 0 ≤ L := hK.trans (le_max_left _ _)
   have hcubic {w v : ℝ} (hw : w ∈ Icc a b) (hv : v ∈ Icc a b) (hwv : w ≤ v) :
@@ -243,8 +251,12 @@ theorem exists_lipschitz_spatial_cost_minimum_on_stage
     have hv0 := ha.trans hv.1
     have hww := (sq_le_sq₀ hw0 hb).mpr hw.2
     have hvv := (sq_le_sq₀ hv0 hb).mpr hv.2
-    have hwv' : w * v ≤ b ^ 2 := by nlinarith [mul_le_mul hw.2 hv.2 hv0 hb]
-    have hquad : v ^ 2 + v * w + w ^ 2 ≤ 3 * b ^ 2 := by nlinarith
+    have hwv' : v * w ≤ b ^ 2 := by
+      simpa only [pow_two] using mul_le_mul hv.2 hw.2 hw0 hb
+    have hquad : v ^ 2 + v * w + w ^ 2 ≤ 3 * b ^ 2 := by
+      calc
+        _ ≤ b ^ 2 + b ^ 2 + b ^ 2 := add_le_add (add_le_add hvv hwv') hww
+        _ = 3 * b ^ 2 := by ring
     have hdiff : v ^ 3 - w ^ 3 = (v - w) * (v ^ 2 + v * w + w ^ 2) := by ring
     have hdiff0 : 0 ≤ v ^ 3 - w ^ 3 := sub_nonneg.mpr (pow_le_pow_left₀ hw0 hwv 3)
     calc
@@ -253,7 +265,7 @@ theorem exists_lipschitz_spatial_cost_minimum_on_stage
         rw [hdiff]
         have hh := mul_le_mul_of_nonneg_left hquad
           (mul_nonneg (by positivity : 0 ≤ 2 * |B| / 3) (sub_nonneg.mpr hwv))
-        nlinarith only [hh]
+        convert hh using 1 <;> ring
       _ ≤ L * (v - w) := mul_le_mul_of_nonneg_right (le_max_right _ _) (sub_nonneg.mpr hwv)
   have hdist {w v : ℝ} (hw : w ∈ Icc a b) (hv : v ∈ Icc a b) (hwv : w ≤ v) :
       dist (value w) (value v) ≤ L * dist w v := by

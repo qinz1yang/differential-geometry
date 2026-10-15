@@ -191,7 +191,7 @@ theorem exists_canonicalWitness_of_constantCurvature
     exact hscalar x
   have hQ : 0 < (SolutionOn.const g (RealTimeInterval.univ 0)).scalar 0 x := by
     rw [hsx]
-    norm_num
+    exact zero_lt_one
   have hsall : ∀ y : M, (SolutionOn.const g (RealTimeInterval.univ 0)).scalar 0 y = 1 := by
     intro y
     change metricScalarAt g y = 1
@@ -229,23 +229,26 @@ theorem exists_canonicalWitness_of_constantCurvature
     gradient := ?_
     time_derivative := ?_ }⟩
   · rw [hsx]
-    simp
+    simpa only [Real.sqrt_one, inv_one] using
+      (le_max_right R 1)
   · rw [hsx]
-    simp
+    simp only [Real.sqrt_one, div_one, le_refl]
   · intro y hy
     exact Set.mem_univ y
   · intro y hy
     exact riemannianBallOf_mono (I := I3) g x
       (by
         have h1 : 0 ≤ max R 1 := le_trans zero_le_one (le_max_right _ _)
-        have h2 : max R 1 ≤ 2 * max R 1 := by linarith
+        have h2 : max R 1 ≤ 2 * max R 1 := by
+          simpa only [two_mul] using
+            (le_add_of_nonneg_right h1 : max R 1 ≤ max R 1 + max R 1)
         exact (le_max_left R 1).trans h2)
       (hRball hy)
   · intro y hy
     rw [hsx, hsall y]
     constructor
-    · simpa using inv_le_one_of_one_le₀ one_le_sqrt_three
-    · nlinarith [one_le_sqrt_three]
+    · simpa only [mul_one, one_mul] using inv_le_one_of_one_le₀ one_le_sqrt_three
+    · simpa only [mul_one, one_mul] using one_le_sqrt_three
   · intro y hy
     have hnn : curvatureOperatorLowerBoundAt (I := I3)
         ((SolutionOn.const g (RealTimeInterval.univ 0)).base.metric 0) y

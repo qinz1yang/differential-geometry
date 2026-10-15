@@ -85,6 +85,17 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
+private theorem slim_ratioPiece_transfer_BBP {H : Type*} [NormedAddCommGroup H]
+    [NormedSpace ℝ H] (kappa marker : H →L[ℝ] ℝ) {y z : H} {rho ell : ℝ}
+    (hm : marker y = marker z) (hk : kappa y = kappa z)
+    (hy : y ∈ ratioPiece_BBP kappa marker rho ell) :
+    z ∈ ratioPiece_BBP kappa marker rho ell := by
+  change 9 / 10 * rho < marker y ∧
+    rho * ‖kappa y‖ < 39 / 10 * ell * marker y at hy
+  change 9 / 10 * rho < marker z ∧
+    rho * ‖kappa z‖ < 39 / 10 * ell * marker z
+  simpa only [hm, hk] using hy
+
 include C in
 /-- **Slim: whole-preimage localization** of the final map: `f₂(p)` in the ratio piece of chart
 `j` puts `p` in the chart domain `B(j, 10⁶Δρ_j)` with `|η_j| < 4.01 · 10⁵Δ`. -/
@@ -98,21 +109,15 @@ theorem slim_final_loc_BBP (j : S.SlimIdx_BAUGD) {p : W.Carrier}
   obtain ⟨-, hΔ, -, -, -, -, -, -, -, hΔ1, -⟩ := C.std
   have hℓ : 1 ≤ 10 ^ 5 * Δ := by nlinarith only [hΔ1]
   have hm : S.slimMarker_BAUGD j ((actualSlotsV2_BAUGD S).stageProj 2 (C.toChain.E p)) =
-      S.slimMarker_BAUGD j (C.toChain.E p) :=
-    marker_stageProj_own_BBP (Sum.inr (Sum.inl j)) (C.toChain.E p)
+      S.slimMarker_BAUGD j (C.toChain.E p) := by
+    simpa only [BoundarySupplyCore.markerCLM_BAUGC, BoundarySupplyCore.markerTag_BAUGC,
+      BoundarySupplyCore.markerStage_BAUGC, BoundarySupplyCore.slimMarker_BAUGD] using
+      marker_stageProj_own_BBP (S := S) (Sum.inr (Sum.inl j)) (C.toChain.E p)
   have hk : S.slimKappa_BBP j ((actualSlotsV2_BAUGD S).stageProj 2 (C.toChain.E p)) =
       S.slimKappa_BBP j (C.toChain.E p) := slimKappa_stageProj_BBP j _
   have hy : C.toChain.E p ∈ ratioPiece_BBP (S.slimKappa_BBP j) (S.slimMarker_BAUGD j)
-      (S.rho j.1) (10 ^ 5 * Δ) := by
-    obtain ⟨h1, h2⟩ := hp
-    change 9 / 10 * S.rho j.1 < S.slimMarker_BAUGD j
-      ((actualSlotsV2_BAUGD S).stageProj 2 (C.toChain.E p)) at h1
-    change S.rho j.1 * ‖S.slimKappa_BBP j ((actualSlotsV2_BAUGD S).stageProj 2 (C.toChain.E p))‖ <
-      39 / 10 * (10 ^ 5 * Δ) * S.slimMarker_BAUGD j
-        ((actualSlotsV2_BAUGD S).stageProj 2 (C.toChain.E p)) at h2
-    rw [hm] at h1 h2
-    rw [hk] at h2
-    exact ⟨h1, h2⟩
+      (S.rho j.1) (10 ^ 5 * Δ) :=
+    slim_ratioPiece_transfer_BBP (S.slimKappa_BBP j) (S.slimMarker_BAUGD j) hm hk hp
   have hζ : 0 < S.markerCutoffW_BAUGD (Sum.inr (Sum.inl j)) p :=
     C.final_marker_pos_BBP (Sum.inr (Sum.inl j)) hy.1
   have herr := C.final_err_le_BBP (Sum.inr (Sum.inl j)) hζ

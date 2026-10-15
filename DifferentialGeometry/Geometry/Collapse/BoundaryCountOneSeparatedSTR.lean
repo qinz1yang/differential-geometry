@@ -37,6 +37,10 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
+private theorem fin_eq_of_count_one_STR {k : ℕ} (h : k = 1) (i j : Fin k) : i = j := by
+  subst k
+  exact Subsingleton.elim i j
+
 /-- **One boundary component ⟹ the separated branch** of the stored supply. -/
 theorem separated_of_count_one_STR {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
     {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
@@ -49,11 +53,9 @@ theorem separated_of_count_one_STR {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ
     (hc : B.count = 1) : S.SeparatedCollarZero_BIF := by
   rcases S.geometric_cases_BIF with ⟨i, j, hij, -⟩ | h
   · exfalso
-    have hcount : S.packet.cusp.count = 1 := by rw [S.cusp_eq]; exact hc
-    have hsub : Subsingleton (Fin S.packet.cusp.count) := by
-      rw [hcount]
-      infer_instance
-    exact hij (Subsingleton.elim i j)
+    have hcount : S.packet.cusp.count = 1 :=
+      (congrArg (fun c => c.count) S.cusp_eq).trans hc
+    exact hij (fin_eq_of_count_one_STR hcount i j)
   · exact h
 
 /-- The same for the supply `BoundarySupply` (extends the core). -/

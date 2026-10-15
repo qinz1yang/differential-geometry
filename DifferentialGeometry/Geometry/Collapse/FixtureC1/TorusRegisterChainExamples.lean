@@ -48,9 +48,10 @@ theorem torC1_register_chain_OFC (K : ℕ) :
   have R : ClosedRegisterV4 (earlyDataSharedV4 K) T :=
     Classical.choice (exists_closedRegisterV4 (earlyDataSharedV4 K) T)
   refine ⟨T, hT, hlc, R, ?_⟩
+  have h20 (x : ℝ) : 20 * (x / 20) ≤ x := le_of_eq (by ring)
   have hΛz : 20 * (T.T₀Low R.stage R.later.circle R.later.excl R.later.err R.later.scale
       R.later.split.b R.later.split.β₁ / 20) ≤ T.T₀Low R.stage R.later.circle R.later.excl
-      R.later.err R.later.scale R.later.split.b R.later.split.β₁ := le_of_eq (by ring)
+      R.later.err R.later.scale R.later.split.b R.later.split.β₁ := h20 _
   have hR := h R 5 R.later.circle.γ 0 _ le_rfl R.later.ε₀_pos hΛz (torRegOrigin_OFC R)
   obtain ⟨C, hC, hrest⟩ := hR
   exact ⟨C, hC, hrest.2.2.2⟩

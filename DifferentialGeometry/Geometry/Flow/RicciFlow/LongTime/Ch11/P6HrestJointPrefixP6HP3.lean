@@ -34,6 +34,20 @@ open Perelman.CanonicalNeighborhood.FiniteHorn
 
 namespace ObservedHistory
 
+private theorem hbd_stage_jointPrefix_P6HP3_rescale_time (t r : ℝ) (hr : 0 < r) :
+    r ^ 2 * (t / r ^ 2) = t := by
+  field_simp [hr.ne']
+
+private theorem hbd_stage_jointPrefix_P6HP3_scaled_half {a t s c n : ℝ}
+    (hc : 0 ≤ c) (hclock : a = t - 1 ^ (2 : ℕ)) (h1 : 1 ≤ a) (has : a ≤ s)
+    (hTc : n ≤ c * t) : n / 2 ≤ c * s := by
+  have hhalf : t / 2 ≤ s := by
+    linarith only [hclock, h1, has]
+  calc
+    n / 2 ≤ (c * t) / 2 := div_le_div_of_nonneg_right hTc (by norm_num)
+    _ = c * (t / 2) := by ring
+    _ ≤ c * s := mul_le_mul_of_nonneg_left hhalf hc
+
 /-- **G1″：hrestP 的 stage 支（joint-prefix 形 hbd，HbdLate rev4）**：同 `hbd_stage_jointPrefix_P6HP2`，
 结论逐字（hrestP prefix + hstage 槽类前提）；binder `hcapWL hcenE hfootE htransE` + 槽 `hrerunE8'` +
 `hcan₁ hanti hT₀m`，只把 `htrans` 换成 **`htransE`**（`htransE.txt` 逐字），其余逐字。局部化逐 `k` 交
@@ -307,21 +321,16 @@ theorem hbd_stage_jointPrefix_P6HP3 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hTc : ∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ) := fun k => by
     have e : c k * (Tn k : ℝ) = Tno k := by
       change r k ^ 2 * ((Tno k : ℝ) / r k ^ 2) = Tno k
-      field_simp [(hr k).ne']
+      exact hbd_stage_jointPrefix_P6HP3_rescale_time (Tno k : ℝ) (r k) (hr k)
     rw [e]
     exact hlate k
   have hlate' : Tendsto (fun k => c k * (Kh k).time (i k).succ) atTop atTop := by
     refine tendsto_atTop_mono (fun k => ?_)
       ((tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop).atTop_div_const
         two_pos)
-    have hck := hc k
-    have has' : (aSeed k : ℝ) ≤ σ k := Subtype.coe_le_coe.mpr (has k)
-    have hcl := hclock k
-    have h1k := h1 k
-    have hT := hTc k
     rw [← hi k]
-    nlinarith [mul_le_mul_of_nonneg_left has' hck.le,
-      mul_nonneg hck.le (by nlinarith : (0 : ℝ) ≤ (Tn k : ℝ) - 2)]
+    exact hbd_stage_jointPrefix_P6HP3_scaled_half (hc k).le (hclock k) (h1 k)
+      (Subtype.coe_le_coe.mpr (has k)) (hTc k)
   have hloc : ∀ᶠ k in atTop, aSeed k < σ k → 0 < L k →
       LeftLocalizedBadAt_CXST (fun t : Icc (0 : ℝ) (Kh k).horizon => (t : ℝ))
         (fun t z => ¬ ∃ W : SpatialCanonicalWitness
@@ -345,7 +354,7 @@ theorem hbd_stage_jointPrefix_P6HP3 {P : OrientedThreeStage.{u}} {g : P.Metric}
       hL hsel hgood hwin hwin' hroomT hradii i hi]
       with k hW hE hF hT
     intro hak _
-    choose pp Rc hW using hW
+    rcases hW with ⟨pp, Rc, hW⟩
     rw [hRdef k] at hE ⊢
     exact Rc.stage_localizedBad_trans_P6HB4 hW (haT k) (seedTrace k) (hsT k) (has k) (y k)
       (hi k) hak hE hF hT (hsel k)
@@ -353,6 +362,9 @@ theorem hbd_stage_jointPrefix_P6HP3 {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [hi k]
     exact (Kh k).time_strictMono (Fin.castSucc_lt_succ (i := i k))
   exact false_of_rerun_jointPrefix_P6HP
+    (P := P) (g := g) (F := F) (q := q) (T₀ := T₀) (Qt := Qt)
+    (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
+    (η₁ := η₁) (C1₁ := C1₁) (C2₁ := C2₁) (Ctime₁ := Ctime₁)
     (fun H s => ∃ j : Fin H.eventCount, H.time j.castSucc < (s : ℝ) ∧ (s : ℝ) < H.time j.succ)
     hrerunE8' hcan₁ hanti hT₀m A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock
     h1 hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT

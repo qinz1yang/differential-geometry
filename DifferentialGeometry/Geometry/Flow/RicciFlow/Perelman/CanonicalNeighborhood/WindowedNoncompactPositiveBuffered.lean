@@ -76,8 +76,9 @@ theorem exists_buffered_image_with_cap_neck_charts_of_windowed_models_of_noncomp
                     B.witness.capTubeHasNeckChart alpha := by
   let _ : ConnectedSpace L.M := hL.connected
   let alpha0 := neckModelTolerance (alpha / 4)
-  have halpha0 : 0 < alpha0 := neckModelTolerance_pos (by positivity)
-  have halpha0small : alpha0 < 1 / 11 := (neckModelTolerance_le (alpha / 4)).trans_lt (by linarith)
+  have halpha0 : 0 < alpha0 := neckModelTolerance_pos (div_pos ha (by norm_num))
+  have halpha0small : alpha0 < 1 / 11 :=
+    (neckModelTolerance_le (alpha / 4)).trans_lt ((div_lt_self ha (by norm_num)).trans hasmall)
   let Hmodel := max 40000 (2 * max H 0)
   obtain ⟨eps, heps, hepstol, _mark, v, _strong, _nk, _hsrc, _htgt, _hcenter, _hmap,
       neck, U, cap, r, _hneck, _hr, _hinner, _houter, hdepth, hcapmap, _hcount, _hchain, hv,

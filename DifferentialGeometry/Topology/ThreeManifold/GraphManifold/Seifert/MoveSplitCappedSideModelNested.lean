@@ -288,21 +288,24 @@ theorem isLocalDiffeomorphAt_circleFamily {c : ℝ → ℂ} {r : ℝ → ℝ} {O
     have h1 : HasFDerivAt (fun p : ℝ × ℝ => c p.2)
         ((ContinuousLinearMap.snd ℝ ℝ ℝ).smulRight c') (t, ρ) := by
       exact (hc'.hasFDerivAt.comp (f := (Prod.snd : ℝ × ℝ → ℝ)) (t, ρ)
-        hasFDerivAt_snd).congr_fderiv (by ext <;> simp)
+        hasFDerivAt_snd).congr_fderiv (ContinuousLinearMap.ext fun p => rfl)
     have h2 : HasFDerivAt (fun p : ℝ × ℝ => (r p.2 : ℂ))
         ((ContinuousLinearMap.snd ℝ ℝ ℝ).smulRight (r' : ℂ)) (t, ρ) := by
       exact ((hr'.ofReal_comp).hasFDerivAt.comp (f := (Prod.snd : ℝ × ℝ → ℝ)) (t, ρ)
-        hasFDerivAt_snd).congr_fderiv (by ext <;> simp)
+        hasFDerivAt_snd).congr_fderiv (ContinuousLinearMap.ext fun p => rfl)
     have h3 : HasFDerivAt (fun p : ℝ × ℝ => (cexp p.1 : ℂ))
         ((ContinuousLinearMap.fst ℝ ℝ ℝ).smulRight (2 * Real.pi * Complex.I * (cexp t : ℂ)))
         (t, ρ) := by
       exact ((hasDerivAt_coe_cexp t).hasFDerivAt.comp (f := (Prod.fst : ℝ × ℝ → ℝ)) (t, ρ)
-        hasFDerivAt_fst).congr_fderiv (by ext <;> simp)
+        hasFDerivAt_fst).congr_fderiv (ContinuousLinearMap.ext fun p => rfl)
     have h4 := h1.add (h2.mul h3)
-    convert h4 using 1
-    ext
-    all_goals simp [hA, hB]
-    all_goals ring
+    refine h4.congr_fderiv ?_
+    apply ContinuousLinearMap.ext
+    intro p
+    simp only [add_apply, smul_apply,
+      ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.coe_fst',
+      ContinuousLinearMap.coe_snd', smul_eq_mul, Complex.real_smul, hA, hB, mul_add]
+    ac_rfl
   have hsmooth : ContDiffOn ℝ ∞ F (univ ×ˢ O) := by
     have hcexp : ContDiff ℝ ∞ (fun s : ℝ => (cexp s : ℂ)) :=
       contMDiff_iff_contDiff.mp (contMDiff_circle_coe.comp contMDiff_cexp)
@@ -328,15 +331,18 @@ theorem isLocalDiffeomorphAt_circleFamily {c : ℝ → ℂ} {r : ℝ → ℝ} {O
       have hre : (starRingEnd ℂ (cexp t : ℂ) * c').re ≤ ‖c'‖ := by
         refine (Complex.re_le_norm _).trans ?_
         rw [norm_mul, Complex.norm_conj, Circle.norm_coe, one_mul]
-      have hpi := Real.pi_pos
-      have : (starRingEnd ℂ (cexp t : ℂ) * c').re + r' < 0 := by linarith
-      have h2 : 0 < 2 * Real.pi * r ρ := by positivity
-      nlinarith
+      have : (starRingEnd ℂ (cexp t : ℂ) * c').re + r' < 0 := by
+        calc
+          _ = r' + (starRingEnd ℂ (cexp t : ℂ) * c').re := add_comm _ _
+          _ < r' + -r' := add_lt_add_right (hre.trans_lt hd) r'
+          _ = 0 := add_neg_cancel r'
+      have h2 : 0 < 2 * Real.pi * r ρ := mul_pos (mul_pos zero_lt_two Real.pi_pos) hr0
+      exact mul_ne_zero (neg_ne_zero.mpr h2.ne') this.ne
   have hcomp : (fun q : Circle × ℝ => c q.2 + (r q.2 : ℂ) * (q.1 : ℂ)) ∘ Prod.map cexp id = F := by
     funext p
     rfl
   have := isLocalDiffeomorphAt_of_comp_left hE (hcomp ▸ hFl)
-  simpa using this
+  exact this
 
 theorem contDiffAt_blaschkeVal {a : ℝ} {z : ℂ} (h : 1 + (a : ℂ) * z ≠ 0) :
     ContDiffAt ℝ ∞ (fun q : ℝ × ℂ => blaschkeVal q.1 q.2) (a, z) := by

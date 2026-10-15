@@ -253,77 +253,78 @@ theorem spatialCrossingContinuation_holds (P₀ : OrientedThreeStage.{u}) (g₀ 
           (1 - 1 / ((n : ℝ) + 2))) ∧
       ¬ ∃ W : SpatialCanonicalWitness (G.flow.base.metric t) ε C C y,
         W.capTubeHasNeckChart ε := by
-    intro n
-    have hsq : (0 : ℝ) < 1 / (2 * (((n : ℝ) + 1) * qcan n)) :=
-      div_pos one_pos (mul_pos two_pos (mul_pos (by positivity) (hq0 n)))
-    obtain ⟨qs, hqs1, hqs2, p₀, δb, ρb, hacc, hrad, hord, hδb, hρb, H, hH, p, records, hrec,
-        hpinch, hfail⟩ :=
-      hneg n (1 / ((n : ℝ) + 1)) (Real.sqrt (1 / (2 * (((n : ℝ) + 1) * qcan n))))
-        (1 / ((n : ℝ) + 1)) (by positivity) (Real.sqrt_pos.mpr hsq) (by positivity)
-    have hqn : (n : ℝ) + 1 ≤ qcan n ∧ qcan n ≤ qs ∧ qs ≤ Cs * qcan n := ⟨hqcan n, hqs1, hqs2⟩
-    have hparn : p₀.modelAccuracy ≤ 1 / ((n : ℝ) + 1) ∧ (n : ℝ) + 1 ≤ (n : ℝ) + 1 ∧
-        (n : ℝ) + 1 ≤ p₀.modelRadius ∧ n + 2 ≤ p₀.modelOrder ∧ δb ≤ 1 / ((n : ℝ) + 1) :=
-      ⟨hacc, le_rfl, hrad, hord, hδb⟩
-    rcases imp_iff_not_or.mp hfail with hev | hterm
-    · push Not at hev
-      obtain ⟨j, hcan, hder, hgrad, hspat, t₀, ht₀, hcb, hdb, hgb, hsb, hnc, η₃, hη₃, hdOn, hgOn,
-        hcOn, hfail⟩ := hev
-      obtain ⟨η, hη, hηs, hder2, hsl, ⟨S, -, hSle, hSη⟩, y, t, hat, ht₀t, htη, hts, hqR, hθ',
-          hcwp, hcl⟩ :=
-        RetainedCoreHistory.exists_spatial_crossing_bad_point (H.prefixAt j.castSucc)
-          (H.toHistory.event j).incoming (H.prefixRecords j.castSucc records)
-          (fun y t => (H.toHistory.event j).incoming.flow.scalar t y * (t - H.time j.castSucc) < θ ∧
-            ¬ H.CapWindowPoint records j.castSucc y t ((n : ℝ) + 1) (1 - 1 / ((n : ℝ) + 2)) ∧
-            ∀ W : SpatialCanonicalWitness ((H.toHistory.event j).incoming.flow.base.metric t)
-              ε C C y, ¬ W.capTubeHasNeckChart ε)
-          (ζ := 1 / ((n : ℝ) + 1)) (ζ' := qcan n / 4) (ς := 1 / ((n : ℝ) + 2)) (by positivity)
-          (div_pos (hq0 n) (by norm_num)) (by positivity) hη₃ (hq0 n).le ht₀ hdb hdOn
-          (fun η hη hηη₃ hηs => (hfail η hη hηη₃ hηs).imp fun y hy => hy.imp fun t ht =>
-            ⟨ht.1, ht.2.1, ht.2.2.1, ht.2.2.2.1, ht.2.2.2.2.1, ht.2.2.2.2.2.1, ht.2.2.2.2.2.2.1,
-              ht.2.2.2.2.2.2.2⟩)
-      exact ⟨H.prefixAt j.castSucc, H.time j.succ, (H.toHistory.event j).incoming, p, p₀,
-        H.prefixRecords j.castSucc records, δb, ρb, qs, t₀, η, t, y,
-        H.inCutoffClass_prefixAt hH j.castSucc,
-        ⟨(H.isContinuationSlab_event hH.2.2.1 j).1, H.event_initial j⟩,
-        H.isCanonicalCutoffRecordFamily_prefixAt j.castSucc hrec, hqn, hparn,
-        fun i b => RetainedCoreHistory.le_static_scale_of_neckRadius_le
-          (H.isCanonicalCutoffRecordFamily_prefixAt j.castSucc hrec) hH.2.2.2.2
-          (mul_pos (by positivity) (hq0 n)) hρb i b,
-        ⟨H.eventSlabsPinched_prefixAt j.castSucc hpinch, hpinch j⟩,
-        ⟨H.eventSlabsCanonical_prefixAt j.castSucc hcan,
-          H.eventSlabsDerivative_prefixAt j.castSucc hder,
-          H.eventSlabsGradient_prefixAt j.castSucc hgrad,
-          H.eventSlabsSpatiallyCanonical_prefixAt j.castSucc hspat,
-          H.noncollapsedBefore_prefixAt j.castSucc hnc ht₀.1⟩,
-        ⟨ht₀, hcb, hdb, hgb, hsb, H.terminalNoncollapsedBefore_prefixAt j hnc⟩,
-        ⟨hη, hηs, hder2, hsl, fun i b =>
-          (mul_le_mul_of_nonneg_right (hSle i b) hη.le).trans hSη⟩,
-        ⟨hat, ht₀t, htη, hqs1.trans_lt hqR, hθ',
-          fun h' => hcwp (H.capWindowPoint_of_prefixAt j records h')⟩,
-        fun ⟨W, hW⟩ => hcl W hW⟩
-    · obtain ⟨s, G, hG, hpG, hcan, hder, hgrad, hspat, hncL, t₀, ht₀, hcb, hdb, hgb, hsb, hnc,
-        η₃, hη₃, hdOn, hgOn, hcOn, hfail⟩ := hterm
-      obtain ⟨η, hη, hηs, hder2, hsl, ⟨S, -, hSle, hSη⟩, y, t, hat, ht₀t, htη, hts, hqR, hθ',
-          hcwp, hcl⟩ :=
-        RetainedCoreHistory.exists_spatial_crossing_bad_point H G records
-          (fun y t => G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ ∧
-            ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t ((n : ℝ) + 1)
-              (1 - 1 / ((n : ℝ) + 2)) ∧
-            ∀ W : SpatialCanonicalWitness (G.flow.base.metric t) ε C C y,
-              ¬ W.capTubeHasNeckChart ε)
-          (ζ := 1 / ((n : ℝ) + 1)) (ζ' := qcan n / 4) (ς := 1 / ((n : ℝ) + 2)) (by positivity)
-          (div_pos (hq0 n) (by norm_num)) (by positivity) hη₃ (hq0 n).le ht₀ hdb hdOn
-          (fun η hη hηη₃ hηs => (hfail η hη hηη₃ hηs).imp fun y hy => hy.imp fun t ht =>
-            ⟨ht.1, ht.2.1, ht.2.2.1, ht.2.2.2.1, ht.2.2.2.2.1, ht.2.2.2.2.2.1, ht.2.2.2.2.2.2.1,
-              ht.2.2.2.2.2.2.2⟩)
-      exact ⟨H, s, G, p, p₀, records, δb, ρb, qs, t₀, η, t, y, hH, hG, hrec, hqn, hparn,
-        fun i b => RetainedCoreHistory.le_static_scale_of_neckRadius_le hrec hH.2.2.2.2
-          (mul_pos (by positivity) (hq0 n)) hρb i b,
-        ⟨hpinch, hpG⟩, ⟨hcan, hder, hgrad, hspat, hncL⟩, ⟨ht₀, hcb, hdb, hgb, hsb, hnc⟩,
-        ⟨hη, hηs, hder2, hsl, fun i b =>
-          (mul_le_mul_of_nonneg_right (hSle i b) hη.le).trans hSη⟩,
-        ⟨hat, ht₀t, htη, hqs1.trans_lt hqR, hθ', hcwp⟩,
-        fun ⟨W, hW⟩ => hcl W hW⟩
+    as_aux_lemma =>
+      intro n
+      have hsq : (0 : ℝ) < 1 / (2 * (((n : ℝ) + 1) * qcan n)) :=
+        div_pos one_pos (mul_pos two_pos (mul_pos (by positivity) (hq0 n)))
+      obtain ⟨qs, hqs1, hqs2, p₀, δb, ρb, hacc, hrad, hord, hδb, hρb, H, hH, p, records, hrec,
+          hpinch, hfail⟩ :=
+        hneg n (1 / ((n : ℝ) + 1)) (Real.sqrt (1 / (2 * (((n : ℝ) + 1) * qcan n))))
+          (1 / ((n : ℝ) + 1)) (by positivity) (Real.sqrt_pos.mpr hsq) (by positivity)
+      have hqn : (n : ℝ) + 1 ≤ qcan n ∧ qcan n ≤ qs ∧ qs ≤ Cs * qcan n := ⟨hqcan n, hqs1, hqs2⟩
+      have hparn : p₀.modelAccuracy ≤ 1 / ((n : ℝ) + 1) ∧ (n : ℝ) + 1 ≤ (n : ℝ) + 1 ∧
+          (n : ℝ) + 1 ≤ p₀.modelRadius ∧ n + 2 ≤ p₀.modelOrder ∧ δb ≤ 1 / ((n : ℝ) + 1) :=
+        ⟨hacc, le_rfl, hrad, hord, hδb⟩
+      rcases imp_iff_not_or.mp hfail with hev | hterm
+      · push Not at hev
+        obtain ⟨j, hcan, hder, hgrad, hspat, t₀, ht₀, hcb, hdb, hgb, hsb, hnc, η₃, hη₃, hdOn, hgOn,
+          hcOn, hfail⟩ := hev
+        obtain ⟨η, hη, hηs, hder2, hsl, ⟨S, -, hSle, hSη⟩, y, t, hat, ht₀t, htη, hts, hqR, hθ',
+            hcwp, hcl⟩ :=
+          RetainedCoreHistory.exists_spatial_crossing_bad_point (H.prefixAt j.castSucc)
+            (H.toHistory.event j).incoming (H.prefixRecords j.castSucc records)
+            (fun y t => (H.toHistory.event j).incoming.flow.scalar t y * (t - H.time j.castSucc) < θ ∧
+              ¬ H.CapWindowPoint records j.castSucc y t ((n : ℝ) + 1) (1 - 1 / ((n : ℝ) + 2)) ∧
+              ∀ W : SpatialCanonicalWitness ((H.toHistory.event j).incoming.flow.base.metric t)
+                ε C C y, ¬ W.capTubeHasNeckChart ε)
+            (ζ := 1 / ((n : ℝ) + 1)) (ζ' := qcan n / 4) (ς := 1 / ((n : ℝ) + 2)) (by positivity)
+            (div_pos (hq0 n) (by norm_num)) (by positivity) hη₃ (hq0 n).le ht₀ hdb hdOn
+            (fun η hη hηη₃ hηs => (hfail η hη hηη₃ hηs).imp fun y hy => hy.imp fun t ht =>
+              ⟨ht.1, ht.2.1, ht.2.2.1, ht.2.2.2.1, ht.2.2.2.2.1, ht.2.2.2.2.2.1, ht.2.2.2.2.2.2.1,
+                ht.2.2.2.2.2.2.2⟩)
+        exact ⟨H.prefixAt j.castSucc, H.time j.succ, (H.toHistory.event j).incoming, p, p₀,
+          H.prefixRecords j.castSucc records, δb, ρb, qs, t₀, η, t, y,
+          H.inCutoffClass_prefixAt hH j.castSucc,
+          ⟨(H.isContinuationSlab_event hH.2.2.1 j).1, H.event_initial j⟩,
+          H.isCanonicalCutoffRecordFamily_prefixAt j.castSucc hrec, hqn, hparn,
+          fun i b => RetainedCoreHistory.le_static_scale_of_neckRadius_le
+            (H.isCanonicalCutoffRecordFamily_prefixAt j.castSucc hrec) hH.2.2.2.2
+            (mul_pos (by positivity) (hq0 n)) hρb i b,
+          ⟨H.eventSlabsPinched_prefixAt j.castSucc hpinch, hpinch j⟩,
+          ⟨H.eventSlabsCanonical_prefixAt j.castSucc hcan,
+            H.eventSlabsDerivative_prefixAt j.castSucc hder,
+            H.eventSlabsGradient_prefixAt j.castSucc hgrad,
+            H.eventSlabsSpatiallyCanonical_prefixAt j.castSucc hspat,
+            H.noncollapsedBefore_prefixAt j.castSucc hnc ht₀.1⟩,
+          ⟨ht₀, hcb, hdb, hgb, hsb, H.terminalNoncollapsedBefore_prefixAt j hnc⟩,
+          ⟨hη, hηs, hder2, hsl, fun i b =>
+            (mul_le_mul_of_nonneg_right (hSle i b) hη.le).trans hSη⟩,
+          ⟨hat, ht₀t, htη, hqs1.trans_lt hqR, hθ',
+            fun h' => hcwp (H.capWindowPoint_of_prefixAt j records h')⟩,
+          fun ⟨W, hW⟩ => hcl W hW⟩
+      · obtain ⟨s, G, hG, hpG, hcan, hder, hgrad, hspat, hncL, t₀, ht₀, hcb, hdb, hgb, hsb, hnc,
+          η₃, hη₃, hdOn, hgOn, hcOn, hfail⟩ := hterm
+        obtain ⟨η, hη, hηs, hder2, hsl, ⟨S, -, hSle, hSη⟩, y, t, hat, ht₀t, htη, hts, hqR, hθ',
+            hcwp, hcl⟩ :=
+          RetainedCoreHistory.exists_spatial_crossing_bad_point H G records
+            (fun y t => G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ ∧
+              ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t ((n : ℝ) + 1)
+                (1 - 1 / ((n : ℝ) + 2)) ∧
+              ∀ W : SpatialCanonicalWitness (G.flow.base.metric t) ε C C y,
+                ¬ W.capTubeHasNeckChart ε)
+            (ζ := 1 / ((n : ℝ) + 1)) (ζ' := qcan n / 4) (ς := 1 / ((n : ℝ) + 2)) (by positivity)
+            (div_pos (hq0 n) (by norm_num)) (by positivity) hη₃ (hq0 n).le ht₀ hdb hdOn
+            (fun η hη hηη₃ hηs => (hfail η hη hηη₃ hηs).imp fun y hy => hy.imp fun t ht =>
+              ⟨ht.1, ht.2.1, ht.2.2.1, ht.2.2.2.1, ht.2.2.2.2.1, ht.2.2.2.2.2.1, ht.2.2.2.2.2.2.1,
+                ht.2.2.2.2.2.2.2⟩)
+        exact ⟨H, s, G, p, p₀, records, δb, ρb, qs, t₀, η, t, y, hH, hG, hrec, hqn, hparn,
+          fun i b => RetainedCoreHistory.le_static_scale_of_neckRadius_le hrec hH.2.2.2.2
+            (mul_pos (by positivity) (hq0 n)) hρb i b,
+          ⟨hpinch, hpG⟩, ⟨hcan, hder, hgrad, hspat, hncL⟩, ⟨ht₀, hcb, hdb, hgb, hsb, hnc⟩,
+          ⟨hη, hηs, hder2, hsl, fun i b =>
+            (mul_le_mul_of_nonneg_right (hSle i b) hη.le).trans hSη⟩,
+          ⟨hat, ht₀t, htη, hqs1.trans_lt hqR, hθ', hcwp⟩,
+          fun ⟨W, hW⟩ => hcl W hW⟩
   choose H s G p p₀ records δb ρb qs t₀ η t y hH hG hrec hq hpar hscale hpinch hslabs hbefore
     hsliver hbad hclause using hpack
   have hts : ∀ n, t n < s n := fun n => (hbad n).2.2.1.trans (hsliver n).2.1

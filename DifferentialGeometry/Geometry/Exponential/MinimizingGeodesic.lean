@@ -1587,6 +1587,34 @@ private lemma exists_broken_bump
     refine ⟨extChartAt I c (ξ t), ⟨ξ t, ⟨t, ht, rfl⟩, rfl⟩, ?_⟩
     rw [dist_eq_norm]; exact hz
 
+private lemma broken_minimizer_ofReal_length_bound
+    {d d₁ d₂ : ENNReal} {L a b : ℝ}
+    (hmin : d = ENNReal.ofReal L) (htri : d ≤ d₁ + d₂)
+    (hd₁ : d₁ ≤ ENNReal.ofReal a) (hd₂ : d₂ ≤ ENNReal.ofReal b)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) : L ≤ a + b := by
+  have hchain : ENNReal.ofReal L ≤ ENNReal.ofReal (a + b) := by
+    rw [← hmin, ENNReal.ofReal_add ha hb]
+    exact htri.trans (add_le_add hd₁ hd₂)
+  exact (ENNReal.ofReal_le_ofReal_iff (add_nonneg ha hb)).mp hchain
+
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
+    [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
+    [RiemannianBundle (fun x : M => TangentSpace I x)] in
+private lemma chartGlue_eq_of_notMem_tsupport
+    (c : M) (ξ : ℝ → M) (ηf βf : ℝ → ℝ) (w : E) (W : Set ℝ)
+    (hWsub : ∀ t ∈ W, ξ t ∈ (chartAt H c).source) (Fξ : ℝ → ℝ → M)
+    (hF_in : ∀ s t, t ∈ W → Fξ s t =
+      (extChartAt I c).symm (extChartAt I c (ξ t) + ηf s • (βf t • w)))
+    (hF_else : ∀ s t, t ∉ W → Fξ s t = ξ t)
+    (s t : ℝ) (ht : t ∉ tsupport βf) : Fξ s t = ξ t := by
+  have hβ0 : βf t = 0 := image_eq_zero_of_notMem_tsupport ht
+  by_cases htW : t ∈ W
+  · rw [hF_in s t htW, hβ0, zero_smul, smul_zero, add_zero]
+    apply PartialEquiv.left_inv
+    rw [extChartAt_source]
+    exact hWsub t htW
+  · exact hF_else s t htW
+
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [T2Space (TangentBundle I M)]
@@ -1630,34 +1658,36 @@ theorem broken_minimizer_velocity_match
       exists_broken_bump (I := I) c (ξ := σ) (jt := 0) (fe := ℓ₂)
         (ne_of_lt hℓ₂) hσ0c hσsmooth
     set ρ : ℝ := min (rγ / (‖w‖ + 1)) (rσ / (‖w‖ + 1)) with hρ_def
-    have hwpos : 0 < ‖w‖ + 1 := by positivity
+    have hwpos : 0 < ‖w‖ + 1 :=
+      add_pos_of_nonneg_of_pos (norm_nonneg w) zero_lt_one
     have hρ_pos : 0 < ρ := lt_min (div_pos hrγ hwpos) (div_pos hrσ hwpos)
     have hρrγ : ρ * ‖w‖ < rγ := by
       have h1 : ρ ≤ rγ / (‖w‖ + 1) := min_le_left _ _
       calc ρ * ‖w‖ ≤ (rγ / (‖w‖ + 1)) * ‖w‖ :=
             mul_le_mul_of_nonneg_right h1 (norm_nonneg _)
         _ < rγ := by
-            rw [div_mul_eq_mul_div, div_lt_iff₀ hwpos]
-            nlinarith [norm_nonneg w, hrγ]
+            rw [div_mul_eq_mul_div, div_lt_iff₀ hwpos, mul_add, mul_one]
+            exact lt_add_of_pos_right _ hrγ
     have hρrσ : ρ * ‖w‖ < rσ := by
       have h1 : ρ ≤ rσ / (‖w‖ + 1) := min_le_right _ _
       calc ρ * ‖w‖ ≤ (rσ / (‖w‖ + 1)) * ‖w‖ :=
             mul_le_mul_of_nonneg_right h1 (norm_nonneg _)
         _ < rσ := by
-            rw [div_mul_eq_mul_div, div_lt_iff₀ hwpos]
-            nlinarith [norm_nonneg w, hrσ]
+            rw [div_mul_eq_mul_div, div_lt_iff₀ hwpos, mul_add, mul_one]
+            exact lt_add_of_pos_right _ hrσ
     set ηf : ℝ → ℝ := fun s : ℝ => ρ * Real.sin (s / ρ) with hηf_def
     have hη_smooth : ContDiff ℝ ∞ ηf :=
       contDiff_const.mul (Real.contDiff_sin.comp (contDiff_id.div_const ρ))
-    have hη0 : ηf 0 = 0 := by simp [hηf_def]
+    have hη0 : ηf 0 = 0 := by
+      simp only [hηf_def, zero_div, Real.sin_zero, mul_zero]
     have hη'0 : HasDerivAt ηf 1 0 := by
       have h1 : HasDerivAt (fun s : ℝ => s / ρ) (1 / ρ) 0 := by
-        simpa using (hasDerivAt_id (0 : ℝ)).div_const ρ
+        exact (hasDerivAt_id (0 : ℝ)).div_const ρ
       have h2 : HasDerivAt Real.sin (Real.cos (0 / ρ)) (0 / ρ) := Real.hasDerivAt_sin _
       have h4 := ((h2.comp 0 h1).const_mul ρ)
       simp only [Real.cos_zero, zero_div, one_mul] at h4
       have hρinv : ρ * (1 / ρ) = 1 := by
-        field_simp
+        rw [one_div, mul_inv_cancel₀ hρ_pos.ne']
       rw [hρinv] at h4
       simpa only [hηf_def, Function.comp_apply] using h4
     have hηbd : ∀ s, |ηf s| ≤ ρ := by
@@ -1674,9 +1704,9 @@ theorem broken_minimizer_velocity_match
       have h2 : |βf t| ≤ 1 := by
         rw [abs_of_nonneg (hβIcc t).1]; exact (hβIcc t).2
       calc |ηf s| * (|βf t| * ‖w‖) ≤ ρ * (1 * ‖w‖) := by
-            apply mul_le_mul h1 _ (by positivity) hρ_pos.le
+            apply mul_le_mul h1 _ (mul_nonneg (abs_nonneg _) (norm_nonneg _)) hρ_pos.le
             exact mul_le_mul_of_nonneg_right h2 (norm_nonneg _)
-        _ = ρ * ‖w‖ := by ring
+        _ = ρ * ‖w‖ := by rw [one_mul]
     have hmemγ : ∀ s t, γ t ∈ (chartAt H c).source →
         extChartAt I c (γ t) + ηf s • (βγ t • w) ∈ (extChartAt I c).target := by
       intro s t hsrc
@@ -1712,25 +1742,15 @@ theorem broken_minimizer_velocity_match
       intro s t ht; simp only [hFγ_def]; exact ite_eq_left ht
     have hFγ_out : ∀ s t, t ∉ tsupport βγ → Fγ s t = γ t := by
       intro s t ht
-      have hβ0 : βγ t = 0 := image_eq_zero_of_notMem_tsupport ht
-      simp only [hFγ_def]
-      by_cases htW : t ∈ Wγ
-      · rw [ite_eq_left htW, hβ0, zero_smul, smul_zero, add_zero]
-        apply PartialEquiv.left_inv
-        rw [extChartAt_source]; exact hWγsub t htW
-      · rw [ite_eq_right htW]
+      exact chartGlue_eq_of_notMem_tsupport (I := I) c γ ηf βγ w Wγ hWγsub
+        Fγ hFγ_in (fun s t htW => ite_eq_right htW) s t ht
     have hFσ_in : ∀ s t, t ∈ Wσ → Fσ s t
         = (extChartAt I c).symm (extChartAt I c (σ t) + ηf s • (βσ t • w)) := by
       intro s t ht; simp only [hFσ_def]; exact ite_eq_left ht
     have hFσ_out : ∀ s t, t ∉ tsupport βσ → Fσ s t = σ t := by
       intro s t ht
-      have hβ0 : βσ t = 0 := image_eq_zero_of_notMem_tsupport ht
-      simp only [hFσ_def]
-      by_cases htW : t ∈ Wσ
-      · rw [ite_eq_left htW, hβ0, zero_smul, smul_zero, add_zero]
-        apply PartialEquiv.left_inv
-        rw [extChartAt_source]; exact hWσsub t htW
-      · rw [ite_eq_right htW]
+      exact chartGlue_eq_of_notMem_tsupport (I := I) c σ ηf βσ w Wσ hWσsub
+        Fσ hFσ_in (fun s t htW => ite_eq_right htW) s t ht
     obtain ⟨hbdryγ, harcγ, hedistγ⟩ :=
       broken_piece_firstVariation (I := I) g hEnorm c w hℓ₁ hγsmooth hγgeo hγunit
         ηf βγ hη_smooth hη0 hη'0 hβγsmooth Wγ hWγopen hWγsub hβγsupport
@@ -1778,9 +1798,9 @@ theorem broken_minimizer_velocity_match
     have hLval : g.inner c δ Tminus + - g.inner c δ Tplus = - g.inner c δ δ := by
       have hbil : g.inner c δ Tminus - g.inner c δ Tplus = g.inner c δ (Tminus - Tplus) :=
         (ContinuousLinearMap.map_sub (g.inner c δ) Tminus Tplus).symm
-      have hsub : Tminus - Tplus = -δ := by rw [hδ_def]; abel
+      have hsub : Tminus - Tplus = -δ := by rw [hδ_def, neg_sub]
       rw [show g.inner c δ Tminus + - g.inner c δ Tplus
-          = g.inner c δ Tminus - g.inner c δ Tplus from by ring, hbil, hsub]
+          = g.inner c δ Tminus - g.inner c δ Tplus from rfl, hbil, hsub]
       exact ContinuousLinearMap.map_neg _ _
     have hLderiv : HasDerivAt Lfun (- g.inner c δ δ) 0 := hLval ▸ hLderiv0
     have hFγ0 : ∀ t, Fγ 0 t = γ t := by
@@ -1831,22 +1851,14 @@ theorem broken_minimizer_velocity_match
       have harc2_nn : 0 ≤ arcLength (I := I) g (fun t : ℝ => Fσ s t) 0 ℓ₂ := by
         rw [arcLength, intervalIntegral.integral_of_le hℓ₂.le]
         exact MeasureTheory.setIntegral_nonneg measurableSet_Ioc (fun t _ => Real.sqrt_nonneg _)
-      have hchain : ENNReal.ofReal (ℓ₁ + ℓ₂) ≤ ENNReal.ofReal (Lfun s) := by
-        rw [← hmin]
-        refine htri.trans ?_
-        rw [hLfun_def]
-        simp only
-        rw [ENNReal.ofReal_add harc1_nn harc2_nn]
-        exact add_le_add hd1 hd2
-      have hLs_nn : 0 ≤ Lfun s := by rw [hLfun_def]; simp only; exact add_nonneg harc1_nn harc2_nn
-      exact (ENNReal.ofReal_le_ofReal_iff hLs_nn).mp hchain
+      exact broken_minimizer_ofReal_length_bound hmin htri hd1 hd2 harc1_nn harc2_nn
     have hisMin : IsMinOn Lfun Set.univ 0 := by
       intro s _
       rw [hL0]; exact hLmin s
     have hLocalMin : IsLocalMin Lfun 0 :=
       hisMin.isLocalMin (Filter.univ_mem)
     have hLderiv_zero : - g.inner c δ δ = 0 := hLocalMin.hasDerivAt_eq_zero hLderiv
-    linarith [hLderiv_zero]
+    exact neg_eq_zero.mp hLderiv_zero
   have hδ0 : δ = 0 := by
     by_contra hδ_ne
     exact absurd hjump (ne_of_gt (g.pos c δ hδ_ne))

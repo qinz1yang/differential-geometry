@@ -133,31 +133,34 @@ theorem ancientExtension_of_halfLine {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {J : RealTimeInterval} (B : BackwardExtension L J)
     (h : HalfLineAnalyticInputs B) :
     Nonempty (AncientExtension B) := by
-  obtain ⟨⟨g, hg0, hagree, diagonal, hdiag, hconv⟩, hgeom, hrm, hanc⟩ := h
-  have hlim : IsHalfLineExtension B g := ⟨hg0, hagree, diagonal, hdiag, hconv⟩
+  obtain ⟨⟨g, hlim⟩, hgeom, hrm, hanc⟩ := h
   obtain ⟨hsol, hanc1⟩ := hanc g hlim
+  obtain ⟨hcomplete, hnonnegative⟩ := hgeom g hlim
   have hanc2 : PointedFlowScalarAtBase
       (flowOfMetric ancientTimeInterval L.space g hsol) 1 :=
     pointedFlowScalarAtBase_flowOfMetric hlim.1 hsol
   obtain ⟨Cr, hCr⟩ := hrm g hlim
-  refine ⟨{ extension :=
-              { solution := ({ base := { metric := g } } :
-                  SolutionOn (I := I3) (M := L.space.M) ancientTimeInterval)
-                isSolution := hsol
-                terminal := hg0
-                subseq := B.subseq ∘ diagonal
-                strictMono := B.strictMono.comp hdiag
-                convergence := hconv
-                complete := fun t ht => (hgeom g hlim).1 t ht
-                nonnegative := fun t ht => (hgeom g hlim).2 t ht
-                compact_time_bound := fun a b hab hsub =>
-                  ⟨Cr, fun t ht x => hCr t (hsub ht) x⟩ }
-            agrees := hagree
-            diagonal := diagonal
-            strictMono := hdiag
-            maps_agree := rfl
-            ancient := hanc1
-            normalized := hanc2
-            global_rm := ⟨Cr, fun t ht x => hCr t ht x⟩ }⟩
+  obtain ⟨hg0, hagree, diagonal, hdiag, hconv⟩ := hlim
+  let extension : BackwardExtension L ancientTimeInterval :=
+    { solution := ({ base := { metric := g } } :
+        SolutionOn (I := I3) (M := L.space.M) ancientTimeInterval)
+      isSolution := hsol
+      terminal := hg0
+      subseq := B.subseq ∘ diagonal
+      strictMono := B.strictMono.comp hdiag
+      convergence := hconv
+      complete := hcomplete
+      nonnegative := hnonnegative
+      compact_time_bound := fun a b hab hsub =>
+        ⟨Cr, fun t ht x => hCr t (hsub ht) x⟩ }
+  exact ⟨
+    { extension := extension
+      agrees := hagree
+      diagonal := diagonal
+      strictMono := hdiag
+      maps_agree := rfl
+      ancient := hanc1
+      normalized := hanc2
+      global_rm := ⟨Cr, fun t ht x => hCr t ht x⟩ }⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

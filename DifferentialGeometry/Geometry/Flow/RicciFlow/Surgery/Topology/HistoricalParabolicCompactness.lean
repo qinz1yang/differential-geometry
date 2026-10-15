@@ -152,18 +152,11 @@ theorem exists_parabolic_historical_footprint_flow_limit
   apply exists_historical_footprint_flow_limit A i first hle δ₀ eps k N hprecision hk
     a ha hfit hθ htrace p
   · exact fun n => (hstat n).1
+  · exact fun n => (hstat n).2.2.2.2.2.2.2.2.2.1
+  · exact fun n => (hstat n).2.2.2.2.2.2.2.2.1
+  · exact fun n => (hstat n).2.2.2.2.2.2.2.2.2.2.1
   · intro n
-    rcases hstat n with ⟨_,_,_,_,_,_,_,_,_,hS,_,_⟩
-    exact hS
-  · intro n
-    rcases hstat n with ⟨_,_,_,_,_,_,_,_,hzero,_,_,_⟩
-    exact hzero
-  · intro n
-    rcases hstat n with ⟨_,_,_,_,_,_,_,_,_,_,hcpt,_⟩
-    exact hcpt
-  · intro n
-    rcases hstat n with ⟨_,_,_,_,_,_,_,_,_,_,_,hcurv⟩
-    exact hcurv 0 ⟨by linarith,le_rfl⟩
+    exact (hstat n).2.2.2.2.2.2.2.2.2.2.2 0 ⟨neg_nonpos.mpr hθ.le,le_rfl⟩
   · intro m
     exact ⟨B m,hB m,fun n => hjets n m⟩
 

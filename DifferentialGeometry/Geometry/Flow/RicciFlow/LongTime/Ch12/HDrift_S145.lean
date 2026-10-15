@@ -125,7 +125,7 @@ theorem hdrift_one_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Inte
       simpa [one_div] using hαR
     have := le_abs_self Rold
     have hpos : 0 < (α s)⁻¹ := inv_pos.mpr hα0
-    linarith
+    linarith only [h1, this, hpos]
   have hck0 : ∀ t (ht : start ≤ t), ∀ q ∈ riemannianBallOf Hold.metric Hold.basepoint (2 * (α t)⁻¹),
       ckErr_S45 Hold (postMetric F.observation t) t⁻¹ (mold t ht) 0 q < α t :=
     fun t ht q hq => hck t ht 0 (Nat.zero_le _) q hq
@@ -135,7 +135,11 @@ theorem hdrift_one_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Inte
   have hlog2 : Real.log 2 < 1 := lt_trans Real.log_two_lt_d9 (by norm_num)
   have hlog2pos : 0 < Real.log 2 := Real.log_pos (by norm_num)
   set ρ : ℝ := 2 * α r * Real.log 2 with hρdef
-  have hρ12 : ρ < 1 / 2 := by nlinarith
+  have hρ12 : ρ < 1 / 2 := by
+    calc
+      ρ = 2 * α r * Real.log 2 := hρdef
+      _ < 2 * α r * 1 := mul_lt_mul_of_pos_left hlog2 (mul_pos (by norm_num) hαr0)
+      _ < 1 / 2 := by linarith only [hαr14]
   have hρ0 : 0 ≤ ρ := by positivity
   have hρR := ball_add_S145 Hold Rold hq' hρ12.le
   -- the continuity-method predicate
@@ -144,7 +148,7 @@ theorem hdrift_one_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Inte
     riemannianEDistOf Hold.metric q' x ≤ ENNReal.ofReal (2 * α r * Real.log (t / s))}
   have hlogle : ∀ s ∈ Icc r t, Real.log (t / s) ≤ Real.log 2 := fun s hs =>
     Real.log_le_log (div_pos (hrpos.trans_le (hs.1.trans hs.2)) (hrpos.trans_le hs.1))
-      ((div_le_iff₀ (hrpos.trans_le hs.1)).2 (by linarith [hs.1]))
+      ((div_le_iff₀ (hrpos.trans_le hs.1)).2 (by linarith only [htr, hs.1]))
   have hlog0 : ∀ s ∈ Icc r t, 0 ≤ Real.log (t / s) := fun s hs =>
     Real.log_nonneg ((one_le_div (hrpos.trans_le hs.1)).2 hs.2)
   have hrIcc : r ∈ Icc r t := ⟨le_rfl, hrt⟩
@@ -157,7 +161,7 @@ theorem hdrift_one_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Inte
       hxd.trans (ENNReal.ofReal_le_ofReal (by
         have := hlogle s hsI
         have h2 : 0 ≤ 2 * α r := by positivity
-        nlinarith))
+        exact mul_le_mul_of_nonneg_left this h2))
     obtain ⟨δ, hδ, hδS⟩ := open_step_S145 F Hold start hstart mold α Ω hαpos hanti hck0 hball hpatch
       (Rold + 1 / 2) r hri hα12 hRα t W w hW hlift (σ2 := s) ⟨hrs, hst⟩ (x2 := x) (hρR hxd') hxm
     refine ⟨δ, hδ, fun σ hσ hrσ => ?_⟩
@@ -180,14 +184,15 @@ theorem hdrift_one_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Inte
       _ ≤ ENNReal.ofReal (2 * α r * Real.log (t / σ)) := by
           apply ENNReal.ofReal_le_ofReal
           have hlog : Real.log (t / σ) = Real.log (t / s) + Real.log (s / σ) := by
-            rw [Real.log_div (by linarith) hσ0.ne', Real.log_div (by linarith) hs0.ne',
+            rw [Real.log_div (hrpos.trans_le hrt).ne' hσ0.ne',
+              Real.log_div (hrpos.trans_le hrt).ne' hs0.ne',
               Real.log_div hs0.ne' hσ0.ne']
             ring
-          rw [hlog]
+          rw [hlog, mul_add]
           have : Real.sqrt 2 * α r * Real.log (s / σ) ≤ 2 * α r * Real.log (s / σ) := by
-            have := mul_le_mul_of_nonneg_right hsq (mul_nonneg hαr0.le hlsσ)
-            nlinarith
-          nlinarith
+            simpa only [mul_assoc] using
+              mul_le_mul_of_nonneg_right hsq (mul_nonneg hαr0.le hlsσ)
+          exact add_le_add le_rfl this
   have hclosed : ∀ s ∈ Icc r t, (∀ σ ∈ Ioc s t, σ ∈ S) → s ∈ S := by
     intro s hsI hall
     rcases eq_or_lt_of_le hsI.2 with hst | hst
@@ -197,10 +202,10 @@ theorem hdrift_one_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Inte
     have hσk : ∀ k, σ k ∈ Ioc s t := fun k => by
       have hk1 : 0 < 1 / ((k : ℝ) + 1) := by positivity
       have hk2 : 1 / ((k : ℝ) + 1) ≤ 1 := by
-        rw [div_le_one (by positivity)]; linarith [(Nat.cast_nonneg k : (0 : ℝ) ≤ k)]
+        rw [div_le_one (by positivity)]; linarith only [(Nat.cast_nonneg k : (0 : ℝ) ≤ k)]
       constructor
-      · have := mul_pos (sub_pos.2 hst) hk1; simp only [σ]; linarith
-      · have := mul_le_mul_of_nonneg_left hk2 (sub_pos.2 hst).le; simp only [σ]; linarith
+      · have := mul_pos (sub_pos.2 hst) hk1; simp only [σ]; linarith only [this]
+      · have := mul_le_mul_of_nonneg_left hk2 (sub_pos.2 hst).le; simp only [σ]; linarith only [this]
     have hσlim : Tendsto σ atTop (nhds s) := by
       have := (tendsto_const_nhds (x := s)).add
         ((tendsto_const_nhds (x := t - s)).mul tendsto_one_div_add_atTop_nhds_zero_nat)
@@ -221,14 +226,14 @@ theorem hdrift_one_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Inte
     · have hkI : σ k ∈ Icc r t := ⟨hsI.1.trans (hσk k).1.le, (hσk k).2⟩
       have := hlogle (σ k) hkI
       have h2 : 0 ≤ 2 * α r := by positivity
-      nlinarith
+      exact mul_le_mul_of_nonneg_left this h2
   have hr_all := backward_induction_S145 r t hrt S htS hopen hclosed r hrIcc
   obtain ⟨_, x, hxm, hxd⟩ := hr_all
   have hxd' : riemannianEDistOf Hold.metric q' x ≤ ENNReal.ofReal ρ :=
     hxd.trans (ENNReal.ofReal_le_ofReal (by
       have := hlogle r hrIcc
       have h2 : 0 ≤ 2 * α r := by positivity
-      nlinarith))
+      exact mul_le_mul_of_nonneg_left this h2))
   have hxL : riemannianEDistOf Hold.metric q' x < ENNReal.ofReal (1 / 2) :=
     lt_of_le_of_lt hxd' ((ENNReal.ofReal_lt_ofReal_iff (by norm_num)).2 hρ12)
   obtain ⟨-, -, hup⟩ := hT1 r hri hT1r
@@ -242,12 +247,17 @@ theorem hdrift_one_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Inte
     _ = ENNReal.ofReal (Real.sqrt (1 + α r) * ρ) := (ENNReal.ofReal_mul (Real.sqrt_nonneg _)).symm
     _ < ENNReal.ofReal ε := by
         rw [ENNReal.ofReal_lt_ofReal_iff hε]
-        have hsq : Real.sqrt (1 + α r) ≤ 2 := Real.sqrt_le_iff.2 ⟨by norm_num, by nlinarith⟩
+        have hsq : Real.sqrt (1 + α r) ≤ 2 := Real.sqrt_le_iff.2 ⟨by norm_num, by nlinarith only [hαr14]⟩
         have hεα : α r < ε / 4 := (hαs r le_rfl).trans_le
           ((min_le_left _ _).trans (min_le_right _ _))
-        have hρle : ρ ≤ 2 * α r := by nlinarith
+        have hρle : ρ ≤ 2 * α r := by
+          calc
+            ρ = 2 * α r * Real.log 2 := hρdef
+            _ ≤ 2 * α r * 1 :=
+              mul_le_mul_of_nonneg_left hlog2.le (mul_nonneg (by norm_num) hαr0.le)
+            _ = 2 * α r := mul_one _
         have := mul_le_mul hsq hρle hρ0 (by norm_num)
-        nlinarith
+        linarith only [this, hεα]
 
 theorem hdrift_S145 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)

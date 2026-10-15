@@ -113,15 +113,14 @@ theorem exists_chainThresholds_chainE_BSTD2 (Kj : ℕ) {cadj : ℝ} (hcadj : 0 <
   obtain ⟨f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19,
     f20, f21, f22, f23, f24, f25, f26, f27, f28, f29, f30, f31, d1, d2, d3, d4, d5, d6, d7, d8,
     d9, d10, d11, m1, m2, m3, m4, m5, m6, m7, m8, m9⟩ := R.chi_block_BSTD2
-  rw [e1] at f21 f22
-  rw [e3] at d1 d3
-  rw [e2] at d4
-  rw [e6] at m2
-  rw [e5] at m3
-  rw [e4] at m4 m5 m6 m8
   exact hP E.β₂ E.Δ hC P f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18 f19 f20
-    f21 f22 f23 f24 f25 f26 f27 f28 f29 f30 f31 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 m1 m2 m3 m4 m5
-    m6 m7 m8 m9 x₀
+    (le_of_le_of_eq f21 e1) (le_of_le_of_eq f22 e1) f23 f24 f25 f26 f27 f28 f29 f30 f31
+    (le_of_le_of_eq d1 e3) d2 (le_of_le_of_eq d3 e3) (le_of_eq_of_le e2.symm d4)
+    d5 d6 d7 d8 d9 d10 d11 m1 (le_of_le_of_eq m2 e6) (le_of_eq_of_le e5.symm m3)
+    (lt_of_lt_of_eq m4 (congrArg (fun t : ℝ => t ^ 2 / 10 ^ 6) e4))
+    (lt_of_lt_of_eq m5 (congrArg (fun t : ℝ => t / 100) e4))
+    (lt_of_lt_of_eq m6 (congrArg (fun t : ℝ => t ^ 2 / 10 ^ 6) e4)) m7
+    (lt_of_lt_of_eq m8 (congrArg (fun t : ℝ => t / (100 * (1000000 * E.Δ))) e4)) m9 x₀
 
 /-! ### BCF02's compact pieces -/
 

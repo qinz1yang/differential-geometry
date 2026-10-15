@@ -74,6 +74,27 @@ theorem CanonicalWitness.closedBall_two_subset_of_scalar_one
   (riemannianClosedBallOf_mono _ _ (by norm_num : (2 : ℝ) ≤ 9)).trans
     (K.closedBall_nine_subset_of_scalar_one hscalar)
 
+private theorem normalized_radial_reserve_parameters
+    (r b : ℝ) (hr : (3 / 2 : ℝ) ≤ r) (hbr : b < 2 * r) :
+    ∃ a margin : ℝ, 5 / 4 < a ∧ a < r ∧ 0 < margin ∧ b < (2 - margin) * a := by
+  have hsmall : max (5 / 4 : ℝ) (b / 2) < r := by
+    apply max_lt_iff.mpr
+    exact ⟨(by norm_num : (5 / 4 : ℝ) < 3 / 2).trans_le hr,
+      by linarith only [hbr]⟩
+  obtain ⟨a, hamin, har⟩ := exists_between hsmall
+  have haquarter : (5 / 4 : ℝ) < a := (le_max_left _ _).trans_lt hamin
+  have hba : b / 2 < a := (le_max_right _ _).trans_lt hamin
+  have ha : 0 < a := (by norm_num : (0 : ℝ) < 5 / 4).trans haquarter
+  let margin := (2 * a - b) / (2 * a)
+  have hm : 0 < margin :=
+    div_pos (by linarith only [hba]) (mul_pos (by norm_num) ha)
+  have hmargin : b < (2 - margin) * a := by
+    have hmul : margin * a = (2 * a - b) / 2 := by
+      dsimp only [margin]
+      field_simp [ha.ne']
+    nlinarith only [hmul, hba]
+  exact ⟨a, margin, haquarter, har, hm, hmargin⟩
+
 theorem CanonicalWitness.exists_normalized_radial_reserve
     {eps C1 C2 : ℝ} {x : M} {t : ℝ}
     (K : CanonicalWitness S eps C1 C2 x t) (hscalar : S.scalar t x = 1) :
@@ -95,7 +116,8 @@ theorem CanonicalWitness.exists_normalized_radial_reserve
   have hzfinite : riemannianEDistOf (S.base.metric t) x z ≠ ⊤ := ne_top_of_lt hzball
   have hzlt : (riemannianEDistOf (S.base.metric t) x z).toReal < 2 * r := by
     have hh := (ENNReal.toReal_lt_toReal hzfinite ENNReal.ofReal_ne_top).mpr hzball
-    simpa only [ENNReal.toReal_ofReal (by positivity : 0 ≤ 2 * r)] using hh
+    have hnonneg : 0 ≤ 2 * r := mul_nonneg (by norm_num) hr.le
+    simpa only [ENNReal.toReal_ofReal hnonneg] using hh
   obtain ⟨b, hzb, hbr⟩ := exists_between hzlt
   have hb : 0 < b := ENNReal.toReal_nonneg.trans_lt hzb
   have houter : K.domain.carrier ⊆ riemannianBallOf (I := I3) (S.base.metric t) x b := by
@@ -104,12 +126,8 @@ theorem CanonicalWitness.exists_normalized_radial_reserve
       rw [← ENNReal.ofReal_toReal hzfinite]
       exact (ENNReal.ofReal_lt_ofReal_iff hb).mpr hzb
     exact (hmax hy).trans_lt hzbound
-  have hsmall : max (5 / 4 : ℝ) (b / 2) < r := by
-    apply max_lt_iff.mpr
-    exact ⟨(by norm_num : (5 / 4 : ℝ) < 3 / 2).trans_le (le_max_right _ _), by linarith⟩
-  obtain ⟨a, hamin, har⟩ := exists_between hsmall
-  have haquarter : (5 / 4 : ℝ) < a := (le_max_left _ _).trans_lt hamin
-  have hba : b / 2 < a := (le_max_right _ _).trans_lt hamin
+  obtain ⟨a, margin, haquarter, har, hm, hmargin⟩ :=
+    normalized_radial_reserve_parameters r b (le_max_right _ _) hbr
   have ha : 0 < a := (by norm_num : (0 : ℝ) < 5 / 4).trans haquarter
   have hinner : riemannianClosedBallOf (I := I3) (S.base.metric t) x a ⊆ K.domain.carrier := by
     by_cases hrr : (3 / 2 : ℝ) ≤ K.radius
@@ -120,16 +138,9 @@ theorem CanonicalWitness.exists_normalized_radial_reserve
     · have hatwo : a ≤ (2 : ℝ) := by
         have hh : a < 3 / 2 := by
           simpa only [r, max_eq_right (not_le.mp hrr).le] using har
-        linarith
+        exact hh.le.trans (by norm_num : (3 / 2 : ℝ) ≤ 2)
       exact (riemannianClosedBallOf_mono (S.base.metric t) x hatwo).trans
         (K.closedBall_two_subset_of_scalar_one hscalar)
-  let margin := (2 * a - b) / (2 * a)
-  have hm : 0 < margin := div_pos (by linarith) (by positivity)
-  have hmargin : b < (2 - margin) * a := by
-    have hmul : margin * a = (2 * a - b) / 2 := by
-      dsimp only [margin]
-      field_simp [ha.ne']
-    nlinarith
   exact ⟨a, b, margin, haquarter, har.trans_le hrC, hm, hmargin, hinner, houter⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

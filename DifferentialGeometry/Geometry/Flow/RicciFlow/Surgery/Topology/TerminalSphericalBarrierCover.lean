@@ -103,7 +103,12 @@ theorem TerminalLimitMetric.exists_finite_spherical_barrier_cover_of_canonical
           exact mem_connectedComponent
         exact continuous_subtype_val.image_connectedComponent_subset p.val ⟨y, hycomp, rfl⟩)
       hyA (hcanonical p.val.val)
-  choose K v neck hcenter hband hfull hmetric hdomain hgeometry using hpacket
+  choose K hK using hpacket
+  have hcenter (p : {z : G.terminalRegularOpen //
+      z ∈ connectedComponent y ∧ metricScalarAt L.metric z = 4 * C2 * A}) :
+      p.val ∈ interior (K p).carrier := by
+    obtain ⟨v, nk, hp, _⟩ := hK p
+    exact hp
   have hcover : {z : G.terminalRegularOpen |
       z ∈ connectedComponent y ∧ metricScalarAt L.metric z = 4 * C2 * A} ⊆
         ⋃ p, interior (K p).carrier := fun z hz => mem_iUnion.mpr ⟨⟨z, hz⟩, hcenter ⟨z, hz⟩⟩
@@ -115,7 +120,8 @@ theorem TerminalLimitMetric.exists_finite_spherical_barrier_cover_of_canonical
     exact ⟨p, hp⟩
   refine ⟨s, K, hsne, hs, ?_, ?_, ?_⟩
   · intro p _
-    refine ⟨hcenter p, ?_, hband p, v p, neck p, hfull p, hmetric p, hdomain p, hgeometry p⟩
+    obtain ⟨v, nk, hp, hband, hrest⟩ := hK p
+    refine ⟨hp, ?_, hband, v, nk, hrest⟩
     rw [connectedComponent_eq p.property.1]
     exact (K p).connected.subset_connectedComponent (interior_subset (hcenter p))
   · apply s.finite_toSet.isCompact_biUnion
@@ -124,7 +130,8 @@ theorem TerminalLimitMetric.exists_finite_spherical_barrier_cover_of_canonical
   · apply disjoint_left.mpr
     intro z hz hfront
     obtain ⟨p, _, hp⟩ := mem_iUnion₂.mp hfront
-    have hscalar := (hband p z ((K p).compact.isClosed.frontier_subset hp)).1
+    obtain ⟨v, nk, hcenter, hband, _⟩ := hK p
+    have hscalar := (hband z ((K p).compact.isClosed.frontier_subset hp)).1
     have hlo : metricScalarAt L.metric z ≤ A := hz
     linarith
 

@@ -108,7 +108,7 @@ theorem eventually_nonempty_incomingBackwardNeck
     ((N n).scale * (N n).scale⁻¹ ^ q) •
       (N n).tensorPullback (B q (H.time i.succ + v.1 / (N n).scale)) - cylinderJet δ q v.1
   refine ⟨{ radius_pos := hr
-            left_nonneg := (H.time_nonneg i.castSucc).trans (by linarith [hleft n, hrsq])
+            left_nonneg := (H.time_nonneg i.castSucc).trans (by linarith only [hleft n, hrsq])
             stageChart := chart
             stageChart_smooth := ?_
             terminal_chart := ?_
@@ -130,7 +130,7 @@ theorem eventually_nonempty_incomingBackwardNeck
   · intro j hj next ha
     have ht := H.time_strictMono.monotone (show j.succ ≤ i.castSucc from by
       change j.val + 1 ≤ i.val; omega)
-    have hcontr : False := by linarith [hleft n, hrsq]
+    have hcontr : False := by linarith only [hleft n, hrsq, ht, ha]
     exact hcontr.elim
   · intro j hj ha v hv htlo hthi z V W
     have hji := stage_index_eq_of_backward_window (N n) (hleft n) j hj (by rwa [← hrsq])
@@ -174,7 +174,7 @@ theorem eventually_nonempty_incomingBackwardNeck
         (neckBuffer δ)) z ≤ η
     have hs := hscale n
     rw [← hbg']
-    dsimp [jets]
+    dsimp only [jets]
     rw [hs]
     exact hh
 

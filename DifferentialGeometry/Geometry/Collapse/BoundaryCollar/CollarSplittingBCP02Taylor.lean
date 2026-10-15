@@ -146,24 +146,24 @@ theorem cusp_norm_hessian_BCUSP1 (P : BoundaryCollarPacket W g K A w₀ ε) (hK 
   have hw : w₀ ≤ 1 / 6408 := P.threshold
   have hδ0 : 0 ≤ w₀ := e.delta_nonneg
   have hεpos : 0 < ε := P.tolerance_pos
-  obtain ⟨-, hdiff, -, -, -, hH, -⟩ := e.bcp01_band_of_contract hK hδ0 (by linarith) hεpos hε
+  obtain ⟨-, hdiff, -, -, -, hH, -⟩ := e.bcp01_band_of_contract hK hδ0 (by linarith only [hw]) hεpos hε
     (P.contMDiff_height i) (P.height_contract i) hp h2 h98
   have hs : (1 : ℝ) - w₀ ≤ Real.sqrt (1 - w₀) := by
-    have h0 : 0 ≤ 1 - w₀ := by linarith
-    have h1 : 1 - w₀ ≤ 1 := by linarith
+    have h0 : 0 ≤ 1 - w₀ := by linarith only [hw]
+    have h1 : 1 - w₀ ≤ 1 := by linarith only [hδ0]
     calc 1 - w₀ = Real.sqrt ((1 - w₀) ^ 2) := (Real.sqrt_sq h0).symm
-      _ ≤ Real.sqrt (1 - w₀) := Real.sqrt_le_sqrt (by nlinarith)
-  have hs0 : 0 < Real.sqrt (1 - w₀) := lt_of_lt_of_le (by linarith) hs
+      _ ≤ Real.sqrt (1 - w₀) := Real.sqrt_le_sqrt (by nlinarith only [h0, h1])
+  have hs0 : 0 < Real.sqrt (1 - w₀) := lt_of_lt_of_le (by linarith only [hw]) hs
   refine ⟨fun u => ?_, fun u => ?_, fun R hR u w => ?_⟩
   · have h := hdiff u
     have hg := Real.sqrt_nonneg (g.inner (e.toFun p) u u)
     have hinv : (1 - w₀)⁻¹ ≤ 2 := by
-      rw [inv_le_comm₀ (by linarith) (by norm_num)]
-      linarith
+      rw [inv_le_comm₀ (by linarith only [hw]) (by norm_num)]
+      linarith only [hw]
     calc _ ≤ ε * (1 - w₀)⁻¹ * Real.sqrt (g.inner (e.toFun p) u u) := h
       _ ≤ 2 * ε * Real.sqrt (g.inner (e.toFun p) u u) := by
           refine mul_le_mul_of_nonneg_right ?_ hg
-          nlinarith
+          simpa only [mul_comm ε] using mul_le_mul_of_nonneg_left hinv hεpos.le
   · have hηd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) (P.height i) (e.toFun p) :=
       ((P.contMDiff_height i) _).mdifferentiableAt (by simp)
     have hζd : MDifferentiableAt W.model 𝓘(ℝ, ℝ)
@@ -177,9 +177,9 @@ theorem cusp_norm_hessian_BCUSP1 (P : BoundaryCollarPacket W g K A w₀ ε) (hK 
         mvfderiv W.model (fun y => (invFunOn e.toFun cuspDomain y).2.val 0) (e.toFun p) u := by
       rw [mvfderiv_fun_sub hηd hζd, sub_apply]
       ring
-    have h1 := e.abs_mvfderiv_sub_height_le (by linarith) (P.contMDiff_height i) hεpos.le hp
+    have h1 := e.abs_mvfderiv_sub_height_le (by linarith only [hw]) (P.contMDiff_height i) hεpos.le hp
       (fun v => (P.height_contract i p hp h2 h98).2.1 v) u
-    have h2' := e.abs_mfderiv_height_invFunOn_le (by linarith) hp u
+    have h2' := e.abs_mfderiv_height_invFunOn_le (by linarith only [hw]) hp u
     change |mvfderiv W.model (fun y => (invFunOn e.toFun cuspDomain y).2.val 0) (e.toFun p) u| ≤
       _ at h2'
     have hg := Real.sqrt_nonneg (g.inner (e.toFun p) u u)
@@ -187,14 +187,18 @@ theorem cusp_norm_hessian_BCUSP1 (P : BoundaryCollarPacket W g K A w₀ ε) (hK 
     have hkey : (ε + 1) * (Real.sqrt (1 - w₀))⁻¹ ≤ 1 + 2 * (ε + w₀) := by
       rw [← div_eq_mul_inv, div_le_iff₀ hs0]
       have hmul : (1 + 2 * (ε + w₀)) * (1 - w₀) ≤ (1 + 2 * (ε + w₀)) * Real.sqrt (1 - w₀) :=
-        mul_le_mul_of_nonneg_left hs (by positivity)
-      nlinarith
+        mul_le_mul_of_nonneg_left hs (by linarith only [hεpos, hδ0])
+      have hsmall : 0 ≤ 1 - 2 * w₀ := by linarith only [hw]
+      have hextra := mul_nonneg (add_nonneg hεpos.le hδ0) hsmall
+      nlinarith only [hmul, hextra]
     rw [hsplit]
     calc _ ≤ |mvfderiv W.model (fun y => P.height i y - (invFunOn e.toFun cuspDomain y).2.val 0)
           (e.toFun p) u| +
           |mvfderiv W.model (fun y => (invFunOn e.toFun cuspDomain y).2.val 0) (e.toFun p) u| :=
           abs_add_le _ _
-      _ ≤ (ε + 1) * (Real.sqrt (1 - w₀))⁻¹ * Real.sqrt (g.inner (e.toFun p) u u) := by nlinarith
+      _ ≤ ε * (Real.sqrt (1 - w₀))⁻¹ * Real.sqrt (g.inner (e.toFun p) u u) +
+          (Real.sqrt (1 - w₀))⁻¹ * Real.sqrt (g.inner (e.toFun p) u u) := add_le_add h1 h2'
+      _ = (ε + 1) * (Real.sqrt (1 - w₀))⁻¹ * Real.sqrt (g.inner (e.toFun p) u u) := by ring
       _ ≤ (1 + 2 * (ε + w₀)) * Real.sqrt (g.inner (e.toFun p) u u) :=
           mul_le_mul_of_nonneg_right hkey hg
   · have h := hH u w
@@ -207,8 +211,8 @@ theorem cusp_norm_hessian_BCUSP1 (P : BoundaryCollarPacket W g K A w₀ ε) (hK 
       field_simp
     rw [heq]
     refine mul_le_mul_of_nonneg_left (h.trans ?_) hRi.le
-    have := mul_nonneg hu hw'
-    nlinarith
+    exact mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (by norm_num : (3 / 2 : ℝ) ≤ 2) hu) hw'
 
 /-- **B4, BCG02.b on the packet's own height.** For a geodesic segment `c` of `g` with `g`-speed
 `≤ R` and parameter length `ℓ > 0`, starting at the collar point `e_i p` of height in

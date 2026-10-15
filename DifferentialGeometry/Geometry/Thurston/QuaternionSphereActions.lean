@@ -49,17 +49,17 @@ theorem quaternionLeftHom_injective : Function.Injective quaternionLeftHom := by
 private theorem quaternionLeft_fixed (q : unitary (Quaternion ℝ))
     (x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
     (hx : Geometry.sphereDiffeo (n := 3) (quaternionLeftHom q) x = x) : q = 1 := by
-  have hval := congrArg (fun y => s3Quat y.val) hx
-  change s3Quat (quaternionLeftHom q x) = s3Quat x at hval
-  rw [quaternionLeftHom_apply] at hval
+  have hval : s3Quat (quaternionLeftHom q x) = s3Quat x :=
+    congrArg (fun y => s3Quat y.val) hx
   have hn : s3Quat x ≠ 0 := by
     intro h
-    have hx0 : (x : EuclideanSpace ℝ (Fin 4)) = 0 := s3Quat.injective (h.trans (map_zero _).symm)
-    have hm := mem_sphere_zero_iff_norm.mp x.property
-    rw [hx0, norm_zero] at hm
-    norm_num at hm
+    have hm : norm (s3Quat x) = (1 : ℝ) :=
+      (s3Quat.norm_map x).trans (mem_sphere_zero_iff_norm.mp x.property)
+    have hm0 : norm (s3Quat x) = 0 := (congrArg norm h).trans norm_zero
+    exact zero_ne_one (hm0.symm.trans hm)
   apply Subtype.ext
-  exact mul_right_cancel₀ hn (hval.trans (one_mul _).symm)
+  exact mul_right_cancel₀ hn ((quaternionLeftHom_apply q x).symm.trans
+    (hval.trans (one_mul _).symm))
 
 def quaternionLeftSpaceForm (H : Subgroup (unitary (Quaternion ℝ))) [instH : Finite H] :
     SphericalSpaceFormGroup where

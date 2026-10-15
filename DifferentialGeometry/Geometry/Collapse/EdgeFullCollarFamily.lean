@@ -376,21 +376,22 @@ theorem exists_edge_full_collar_family {β γ : ℝ} (hβ : 0 < β) (hβγ : β 
   have hΔpos : 0 < Δ := hΔ₀.trans_le hΔ
   obtain ⟨τ₀, hτ₀, κ₀, hκ₀, b₀, hb₀, hΔcollar⟩ := hcollar Δ hΔ
   refine ⟨min τ₀ (1 / 20000), lt_min hτ₀ (by norm_num), min κ₀ (1 / (100 * Δ)),
-    lt_min hκ₀ (by positivity), b₀, hb₀, ?_⟩
+    lt_min hκ₀ (one_div_pos.mpr (mul_pos (by norm_num) hΔpos)), b₀, hb₀, ?_⟩
   intro σ ε μ τ κ b Λ hσ hσσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ hκ hκκ₀ hb hbb₀ hlam hbudget
     E _ _ _ _ H _ I _ M m _ _ _ hM _ _ _ g hEnorm A P Q ρ hρpos hP hA hQp hdist hheight hcover
     hpA hborder hbordercover hsec hρ hρs
   have hκΔ : κ * Δ ≤ 1 / 100 := by
     have h : κ ≤ 1 / (100 * Δ) := hκκ₀.trans (min_le_right _ _)
-    rw [le_div_iff₀ (by positivity)] at h
-    linarith
+    rw [le_div_iff₀ (mul_pos (by norm_num) hΔpos)] at h
+    linarith only [h]
   have hτsmall : τ < 1 / 10000 :=
     (hττ₀.trans (min_le_right _ _)).trans_lt (by norm_num)
   obtain ⟨F, O, hO, hFO, hF0, hFL, -, hcent⟩ :=
     exists_shared_low_collar_smoothing g hEnorm hA hP hρpos hΔpos hτ hτsmall hQp hdist hheight
       hcover hpA hborder hbordercover hκ hκΔ
-      (fun p hp z hz => hsec p hp z (ball_subset_ball (by nlinarith [hρpos p]) hz))
-      hε hε1 hμ (by linarith) hθ hρ hρs (by linarith)
+      (fun p hp z hz => hsec p hp z
+        (ball_subset_ball (by nlinarith only [hΔpos, hρpos p]) hz))
+      hε hε1 hμ (by linarith only [hμ1]) hθ hρ hρs (by linarith only [hlam])
   refine ⟨F, hF0, hFL, fun p hp => ⟨(hcent p hp).1, ?_⟩⟩
   obtain ⟨-, hCO, hgrad, -⟩ := hcent p hp
   have hr : 0 < ρ p := hρpos p
@@ -422,7 +423,7 @@ theorem exists_edge_full_collar_family {β γ : ℝ} (hβ : 0 < β) (hβγ : β 
     rw [hQα z hz, ← mul_assoc, inv_mul_cancel₀ hr.ne', one_mul]
   have hfval' : ∀ x ∈ ball p (100 * Δ), |f x - ((fun z => (ρ p)⁻¹ • Q p z) x).fst| ≤ μ * Δ := by
     intro z hz
-    rw [hQα' z (ball_subset_ball (by linarith) hz)]
+    rw [hQα' z (ball_subset_ball (by linarith only [hΔpos]) hz)]
     exact hfval z hz
   exact hΔcollar σ ε μ τ κ b Λ hσ hσσ₀ hε.le hε1 hμ1 (hττ₀.trans (min_le_left _ _)) hκ
     (hκκ₀.trans (min_le_left _ _)) hb hbb₀ hlam hbudget E H I M gR hnR Y p y₀ α

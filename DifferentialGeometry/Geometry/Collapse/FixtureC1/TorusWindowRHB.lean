@@ -252,13 +252,17 @@ theorem ClosedLaterV4.torWindowOld_fails_RHB (hw3 : L.scale.w ≤ 3 / 10 * L.exc
   have hN : (2 : ℝ) ≤ (torRegSide_OFC L.excl.β₂ : ℝ) := by
     have h8 : 8 / L.excl.β₂ ≤ (torRegSide_OFC L.excl.β₂ : ℝ) := Nat.le_ceil _
     have : 2 ≤ 8 / L.excl.β₂ := by
-      rw [le_div_iff₀ hβ]; linarith
-    linarith
-  refine torWindow_left_fails_RHB _ L.w_pos L.w_lt_unitBall_RHB (by linarith) ?_ ?_ ?_ p
-  · simpa [torRegPeriods_OFC] using hN
-  · simpa [torRegPeriods_OFC] using hN
+      rw [le_div_iff₀ hβ]
+      linarith only [hβ6]
+    exact this.trans h8
+  refine torWindow_left_fails_RHB _ L.w_pos L.w_lt_unitBall_RHB
+    (by linarith only [hw3, hβ6]) ?_ ?_ ?_ p
+  · change (2 : ℝ) ≤ (torRegSide_OFC L.excl.β₂ : ℝ)
+    exact hN
+  · change (2 : ℝ) ≤ (torRegSide_OFC L.excl.β₂ : ℝ)
+    exact hN
   · simp only [torRegPeriods_OFC, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
-    linarith
+    linarith only [hw3, hβ]
 
 end Register
 

@@ -222,28 +222,12 @@ theorem ricSlotOpFib_contMDiff (g : SmoothRiemannianMetric I M) (s : ℕ) :
       (fun x : M => TotalSpace.mk' (E →L[ℝ] Tensor0SModel s ℝ E)
         (E := fun z : M => TangentSpace I z →L[ℝ] Tensor0SSpace s I z) x
         (((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x) (Y x)).comp
-          (ricEndoRaisedFib (I := I) g x))) := by
-    apply contMDiff_clm_section_of_pointwise (I := I) (M := M)
+          (ricEndoRaisedFib (I := I) g x))) :=
+    ContMDiff.clm_bundle_comp (b := id)
       (F₁ := E) (V₁ := fun x : M => TangentSpace I x)
-      (F₂ := Tensor0SModel s ℝ E) (V₂ := fun x : M => Tensor0SSpace s I x)
-      (φ := fun x => ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x) (Y x)).comp
-        (ricEndoRaisedFib (I := I) g x))
-    intro Z
-    have heqZ : (fun x : M => TotalSpace.mk' (Tensor0SModel s ℝ E)
-        (E := fun z : M => Tensor0SSpace s I z) x
-        ((((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x) (Y x)).comp
-          (ricEndoRaisedFib (I := I) g x)) (Z x))) =
-        (fun x : M => TotalSpace.mk' (Tensor0SModel s ℝ E)
-        (E := fun z : M => Tensor0SSpace s I z) x
-        ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x) (Y x)
-          (ricEndoRaisedFib (I := I) g x (Z x)))) := by
-      funext x; rfl
-    rw [heqZ]
-    have hinner : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-        (fun x : M => TotalSpace.mk' E
-          (E := fun z : M => TangentSpace I z) x (ricEndoRaisedFib (I := I) g x (Z x))) :=
-      ContMDiff.clm_bundle_apply (b := id) (ricEndoRaisedFib_contMDiff (I := I) g) Z.contMDiff
-    exact ContMDiff.clm_bundle_apply (b := id) hcurriedY hinner
+      (F₂ := E) (V₂ := fun x : M => TangentSpace I x)
+      (F₃ := Tensor0SModel s ℝ E) (V₃ := fun x : M => Tensor0SSpace s I x)
+      hcurriedY (ricEndoRaisedFib_contMDiff (I := I) g)
   exact contMDiff_uncurriedSection_of_contMDiff_homSection (I := I) (M := M)
     (fun x : M => ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x) (Y x)).comp
       (ricEndoRaisedFib (I := I) g x)) hG

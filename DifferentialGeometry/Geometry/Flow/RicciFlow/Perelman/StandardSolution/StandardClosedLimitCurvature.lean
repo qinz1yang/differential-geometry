@@ -11,6 +11,19 @@ namespace DifferentialGeometry.PDE.RicciFlow
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
+private theorem standard_closed_source_ricci_bound (s : StandardSolution)
+    (t : ℝ) (y : E3) (K : ℝ)
+    (hcurv : normSq0S (s.val.metric t) y 4 (metricRm04 (s.val.metric t) y) ≤ K ^ 2) :
+    ricciNorm s.val.toSolutionOn t y ≤ (9 * K) ^ 2 := by
+  have h := ricTower_normSq_le s.val.toSolutionOn t 0 y
+  change ricciNorm s.val.toSolutionOn t y ≤ (Module.finrank ℝ E3 : ℝ) ^ 4 *
+    normSq0S (s.val.metric t) y 4 (metricRm04 (s.val.metric t) y) at h
+  norm_num only [finrank_euclideanSpace, Fintype.card_fin, Nat.cast_ofNat] at h
+  have hscaled := mul_le_mul_of_nonneg_left hcurv (by norm_num : (0 : ℝ) ≤ 81)
+  calc
+    _ ≤ 81 * K ^ 2 := h.trans hscaled
+    _ = (9 * K) ^ 2 := by ring
+
 section Maps
 
 variable {τ : ℝ} {hτ : 0 < τ} {hlt : ENNReal.ofReal τ < uniformStandardLifetime}
@@ -43,9 +56,8 @@ theorem standard_closed_limit_curvature_bound
   have hcLow : 0 < Λ⁻¹ := inv_pos.mpr (zero_lt_one.trans_le hΛ)
   have hbound : ∀ j t, t ∈ Icc 0 τ → ∀ (y : SourceDomain Φ j)
       (v : TangentSpace (𝓡 3) y),
-      Λ⁻¹ * P.metric.inner y.val v v ≤ (sourceMetric Φ hsrc htgt j t).inner y v v := by
-    intro j t ht y v
-    exact (((hbounds.1 j).1 t ht).2 y (mem_univ y) v).1
+      Λ⁻¹ * P.metric.inner y.val v v ≤ (sourceMetric Φ hsrc htgt j t).inner y v v :=
+    fun j t ht y v => (((hbounds.1 j).1 t ht).2 y (mem_univ y) v).1
   have hcovTail := covTail_of_bounds Φ P.metric bf hsrc htgt 0 τ (by
     intro a
     obtain ⟨Ca, hCa, hcov⟩ := hbounds.2.cov a
@@ -53,29 +65,31 @@ theorem standard_closed_limit_curvature_bound
   obtain ⟨hlife, K, hK, hRm⟩ := uniformStandardLifetime_slab τ hτ.le hlt
   refine ⟨(567 * K) ^ 2, sq_nonneg _, ?_⟩
   intro t ht q
-  have hconv := FlowMetricConvergenceData.ricNorm_convergence_at Φ P.metric bf hsrc htgt
-    0 τ Λ⁻¹ hcLow hbound hcovTail co ht q
+  have hRicSource : ∀ k : ℕ,
+      ricciNorm (S ((φ ∘ co.φ) k)).val.toSolutionOn t (Φ.map (co.φ k) q) ≤
+        (9 * K) ^ 2 := by
+    intro k
+    exact standard_closed_source_ricci_bound (S ((φ ∘ co.φ) k)) t
+      (Φ.map (co.φ k) q) K
+      (Real.sqrt_le_iff.mp (hRm (S ((φ ∘ co.φ) k)) t ht (Φ.map (co.φ k) q))).2
+  have hconv : Tendsto
+      (fun k : ℕ =>
+        ricciNorm (S ((φ ∘ co.φ) k)).val.toSolutionOn t (Φ.map (co.φ k) q))
+      atTop (𝓝 (normSq0S (co.gInf t) q 2 (metricRicci (co.gInf t) q))) :=
+    FlowMetricConvergenceData.ricNorm_convergence_at Φ P.metric bf hsrc htgt
+      0 τ Λ⁻¹ hcLow hbound hcovTail co ht q
   have hRic : normSq0S (co.gInf t) q 2 (metricRicci (co.gInf t) q) ≤ (9 * K) ^ 2 := by
-    apply le_of_tendsto hconv
-    filter_upwards with k
-    have h := ricTower_normSq_le (S ((φ ∘ co.φ) k)).val.toSolutionOn t 0
-      (Φ.map (co.φ k) q)
-    have hcurv := (Real.sqrt_le_iff.mp
-      (hRm (S ((φ ∘ co.φ) k)) t ht (Φ.map (co.φ k) q))).2
-    change ricciNorm (S ((φ ∘ co.φ) k)).val.toSolutionOn t (Φ.map (co.φ k) q) ≤
-      (Module.finrank ℝ E3 : ℝ) ^ 4 *
-        normSq0S ((S ((φ ∘ co.φ) k)).val.metric t) (Φ.map (co.φ k) q) 4
-          (metricRm04 ((S ((φ ∘ co.φ) k)).val.metric t) (Φ.map (co.φ k) q)) at h
-    norm_num only [finrank_euclideanSpace, Fintype.card_fin, Nat.cast_ofNat] at h
-    change ricciNorm (S ((φ ∘ co.φ) k)).val.toSolutionOn t (Φ.map (co.φ k) q) ≤ _
-    nlinarith
+    exact le_of_tendsto hconv (Filter.Eventually.of_forall hRicSource)
   have hRicRoot : Real.sqrt (normSq0S (co.gInf t) q 2 (metricRicci (co.gInf t) q)) ≤ 9 * K :=
     Real.sqrt_le_iff.mpr ⟨by positivity, hRic⟩
   have hR := sqrt_normSq_metricRm04_le_ricci_three (co.gInf t) q (by
     change Module.finrank ℝ E3 = 3
     simp)
   have hRRoot : Real.sqrt (normSq0S (co.gInf t) q 4 (metricRm04 (co.gInf t) q)) ≤ 567 * K := by
-    nlinarith
+    calc
+      _ ≤ 63 * (9 * K) :=
+        hR.trans (mul_le_mul_of_nonneg_left hRicRoot (by norm_num))
+      _ = 567 * K := by ring
   exact (Real.sqrt_le_iff.mp hRRoot).2
 
 end Maps

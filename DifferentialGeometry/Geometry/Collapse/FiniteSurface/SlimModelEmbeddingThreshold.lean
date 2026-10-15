@@ -68,9 +68,35 @@ theorem slimChart_model_embedding_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ 
         ∀ c : SlimChart g hEnorm Δ σ α, Nonempty (SlimProductModel c K) := by
   by_contra hcon
   have hK4 : 4 ≤ K := by omega
-  push Not at hcon
+  have hcounter (n : ℕ) :
+      ∃ β : ℝ, 0 < β ∧ β < 1 / ((n : ℝ) + 1) ∧
+        ∃ (M : Type u), Exists fun [MetricSpace M] =>
+        Exists fun [ChartedSpace E3 M] => Exists fun [IsManifold 𝓘(ℝ, E3) ∞ M] =>
+        Exists fun [SigmaCompactSpace M] =>
+        Exists fun [T2Space (TangentBundle 𝓘(ℝ, E3) M)] =>
+        Exists fun [CompleteSpace M] => Exists fun [ConnectedSpace M] =>
+        Exists fun [RiemannianBundle (fun x : M => TangentSpace 𝓘(ℝ, E3) x)] =>
+        Exists fun [IsRiemannianManifold 𝓘(ℝ, E3) M] =>
+        Exists fun [IsContinuousRiemannianBundle E3 (fun x : M => TangentSpace 𝓘(ℝ, E3) x)] =>
+        ∃ (g : SmoothRiemannianMetric 𝓘(ℝ, E3) M) (hEnorm : IsMetricNorm g)
+          (o : ManifoldOrientation (𝓡 3) M 3) (p : M),
+        ENNReal.ofReal v ≤ riemannianVolumeMeasure 𝓘(ℝ, E3) M g (ball p r) ∧
+        (∀ R, 0 < R → R < β⁻¹ → ∀ k ≤ K, ∀ y ∈ ball p R, curvDerivNorm k g y ≤ A R) ∧
+        (∀ y ∈ ball p β⁻¹, SectionalBoundedBelowAt g y (-β ^ 2)) ∧
+        ∃ (Y : Type w), Exists fun [MetricSpace Y] => ∃ (y₀ : Y)
+          (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β),
+        (∀ y z : Y, dist y z ≤ 10 ^ 3 * Δ) ∧
+        ∃ c : SlimChart g hEnorm Δ σ α, ¬ Nonempty (SlimProductModel c K) := by
+    by_contra hbad
+    apply hcon
+    refine ⟨1 / ((n : ℝ) + 1), by positivity, ?_⟩
+    intro β hβ0 hβlt M iMet iCh iMan iSig iT2 iCo iCon iRB iRM iCRB g hEnorm o p hvol hcurv
+      hsec Y iY y₀ α hD c
+    by_contra hmodel
+    exact hbad ⟨β, hβ0, hβlt, M, iMet, iCh, iMan, iSig, iT2, iCo, iCon, iRB, iRM, iCRB,
+      g, hEnorm, o, p, hvol, hcurv, hsec, Y, iY, y₀, α, hD, c, hmodel⟩
   choose β hβ0 hβlt M iMet iCh iMan iSig iT2 iCo iCon iRB iRM iCRB g hEnorm o p hvol hcurv hsec
-    Y iY y₀ α hD c hneg using fun n : ℕ => hcon (1 / ((n : ℝ) + 1)) (by positivity)
+    Y iY y₀ α hD c hneg using hcounter
   have hβ : Tendsto β atTop (𝓝 0) :=
     squeeze_zero' (Eventually.of_forall fun n => (hβ0 n).le)
       (Eventually.of_forall fun n => (hβlt n).le) tendsto_one_div_add_atTop_nhds_zero_nat
@@ -126,7 +152,7 @@ theorem slimChart_model_embedding_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ 
     (fun i => α (φ i)) (fun i => c (φ i)) hpt hU'
   obtain ⟨i, ⟨hcl, hfib⟩, hsrc⟩ :=
     (hev.and (hexh _ (isCompact_splitting_cylinder e (95 / 100 * (10 ^ 6 * Δ))))).exists
-  exact (hneg (φ i)).false
+  exact hneg (φ i) ⟨
     { N := N
       instMetricN := mN
       instChartedN := cN
@@ -153,6 +179,6 @@ theorem slimChart_model_embedding_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ 
       t_q := he0
       cylinder_subset := hsrc
       cylinder := hcl
-      fibres := hfib }
+      fibres := hfib }⟩
 
 end DifferentialGeometry.Geometry.Collapse

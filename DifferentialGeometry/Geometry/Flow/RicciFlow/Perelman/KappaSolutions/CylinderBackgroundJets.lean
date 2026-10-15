@@ -49,9 +49,13 @@ theorem strongNeckBackground_backward_forward_covNorm_le
     simpa only [strongNeckBackgroundMetric_of_nonpos epsilon s hs.2,
       strongNeckBackgroundMetric_of_nonpos epsilon (1 - theta) htheta',
       SmoothRiemannianMetric.restrictOpen_inner] using hpoint v
-  rw [tensor02CovDerivNormWith, tensor02CovDerivNormWith,
-    strongNeckBackground_tensor02CovDeriv_eq epsilon s (1 - theta)]
-  exact sqrt_normSq0S_le_of_metric_equiv _ _ x (a + 2) (by norm_num) hpoint' _
+  simp only [tensor02CovDerivNormWith,
+    strongNeckBackground_tensor02CovDeriv_eq epsilon s (1 - theta) A a]
+  exact sqrt_normSq0S_le_of_metric_equiv
+    (strongNeckBackgroundMetric epsilon (1 - theta))
+    (strongNeckBackgroundMetric epsilon s) x (a + 2)
+    (show (1 : ℝ) ≤ 3 by norm_num) hpoint'
+    (tensor02CovDeriv A (strongNeckBackgroundMetric epsilon (1 - theta)) a x)
 
 
 theorem strongNeckBackground_metric_tensor_parallel

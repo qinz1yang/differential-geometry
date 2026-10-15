@@ -318,6 +318,26 @@ theorem PartialStandardSolution.terminalRegularRegion_eq_bot_or_top
 
 end
 
+private theorem standard_scalar_lower_bound_of_inverse_max_bound
+    {C Q R t : ℝ} (hC : 0 < C) (hQ1 : 1 ≤ Q) (hR : 1 ≤ R) (ht : t < 1)
+    (hcross : (max Q R)⁻¹ ≤ C * (1 - t)) :
+    (C * Q)⁻¹ ≤ R * (1 - t) := by
+  have hQ : 0 < Q := zero_lt_one.trans_le hQ1
+  have hA : 0 < max Q R := hQ.trans_le (le_max_left _ _)
+  have hAR : max Q R ≤ Q * R := by
+    apply max_le
+    · simpa only [mul_one] using mul_le_mul_of_nonneg_left hR hQ.le
+    · simpa only [one_mul] using mul_le_mul_of_nonneg_right hQ1 (zero_lt_one.trans_le hR).le
+  have hone : 1 ≤ C * (1 - t) * (Q * R) := by
+    have hh := mul_le_mul_of_nonneg_right hcross hA.le
+    rw [inv_mul_cancel₀ hA.ne'] at hh
+    exact hh.trans (mul_le_mul_of_nonneg_left hAR (mul_nonneg hC.le (sub_pos.mpr ht).le))
+  rw [inv_eq_one_div]
+  apply (div_le_iff₀ (mul_pos hC hQ)).mpr
+  calc
+    1 ≤ C * (1 - t) * (Q * R) := hone
+    _ = R * (1 - t) * (C * Q) := by ac_rfl
+
 theorem exists_standard_scalar_lower_bound_at_nonregular_point :
     ∃ c : ℝ, 0 < c ∧ ∀ (S : PartialStandardSolution), 1 ≤ S.lifetime →
       ∀ (x : E3), x ∉ terminalRegularRegion S.metric 0 1 →
@@ -346,11 +366,13 @@ theorem exists_standard_scalar_lower_bound_at_nonregular_point :
       dsimp only [time]
       have hden : 0 < (n : ℝ) + 2 := by positivity
       have hratio : (1 - t) / ((n : ℝ) + 2) ≤ 1 - t := by
-        exact div_le_self (sub_pos.mpr ht.2).le (by linarith [Nat.cast_nonneg (α := ℝ) n])
-      exact ⟨by linarith, sub_lt_self _ (div_pos (sub_pos.mpr ht.2) hden)⟩
+        exact div_le_self (sub_pos.mpr ht.2).le
+          (by linarith only [Nat.cast_nonneg (α := ℝ) n])
+      exact ⟨le_sub_comm.mpr hratio, sub_lt_self _ (div_pos (sub_pos.mpr ht.2) hden)⟩
     have htimeLimit : Tendsto time atTop (𝓝 1) := by
       have hnat : Tendsto (fun n : ℕ => (n : ℝ) + 2) atTop atTop :=
-        tendsto_atTop_mono (fun n => by linarith : ∀ n : ℕ, (n : ℝ) ≤ (n : ℝ) + 2)
+        tendsto_atTop_mono
+          (fun n => le_add_of_nonneg_right (by norm_num) : ∀ n : ℕ, (n : ℝ) ≤ (n : ℝ) + 2)
           tendsto_natCast_atTop_atTop
       have hzero : Tendsto (fun n : ℕ => (1 - t) / ((n : ℝ) + 2)) atTop (𝓝 0) :=
         tendsto_const_nhds.div_atTop hnat
@@ -369,27 +391,20 @@ theorem exists_standard_scalar_lower_bound_at_nonregular_point :
       have hsdom := hdomain s ⟨ht.1.trans hs.1.le, hs.2⟩
       have hsreg : s ∈ (lifetimeInterval S.lifetime S.lifetime_pos).regular := by
         apply (mem_lifetimeInterval_regular S.lifetime S.lifetime_pos s).mpr
-        exact ⟨(by linarith [hs.1]), ((mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos s).mp hsdom).2⟩
+        exact ⟨lt_of_lt_of_le (by norm_num : (0 : ℝ) < 1 / 2) (htlate.trans hs.1.le),
+          ((mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos s).mp hsdom).2⟩
       have hd : DifferentiableAt ℝ (fun r => metricScalarAt (S.metric r) x) s :=
         (S.scalarTime (K := S.domain) hsdom (fun _ hr => hr) x).differentiableAt
           ((lifetimeInterval S.lifetime S.lifetime_pos).regular_mem_nhds hsreg)
       refine ⟨hd, (le_abs_self _).trans (hderiv S x s hsdom (htlate.trans hs.1.le) hs.2 ?_)⟩
       exact (le_max_left _ _).trans ((le_max_left Q R).trans hAs.le)
-    have hAR : A ≤ Q * R := by
-      apply max_le
-      · simpa only [mul_one] using mul_le_mul_of_nonneg_left hR hQ.le
-      · simpa only [one_mul] using mul_le_mul_of_nonneg_right hQ1 (zero_lt_one.trans_le hR).le
-    have hone : 1 ≤ C * (1 - t) * (Q * R) := by
-      have hh := mul_le_mul_of_nonneg_right hcross hA.le
-      rw [inv_mul_cancel₀ hA.ne'] at hh
-      exact hh.trans (mul_le_mul_of_nonneg_left hAR (mul_nonneg hC.le (sub_pos.mpr ht.2).le))
-    have hlower : (C * Q)⁻¹ ≤ R * (1 - t) := by
-      rw [inv_eq_one_div]
-      apply (div_le_iff₀ (mul_pos hC hQ)).mpr
-      nlinarith only [hone]
+    have hlower : (C * Q)⁻¹ ≤ R * (1 - t) :=
+      standard_scalar_lower_bound_of_inverse_max_bound hC hQ1 hR ht.2 hcross
     exact (min_le_right _ _).trans hlower
-  · have hhalf : (1 : ℝ) / 2 ≤ 1 - t := by linarith
-    exact (min_le_left _ _).trans (hhalf.trans (by nlinarith [ht.2]))
+  · have hhalf : (1 : ℝ) / 2 ≤ 1 - t := by linarith only [htlate]
+    exact (min_le_left _ _).trans (hhalf.trans (by
+      simpa only [one_mul] using
+        mul_le_mul_of_nonneg_right hR (sub_pos.mpr ht.2).le))
 
 theorem exists_standard_scalar_bound_on_ball_of_scalar_le
     {tau : ℝ} (htau : 0 < tau) (A : ℝ) :

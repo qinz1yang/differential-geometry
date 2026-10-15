@@ -131,20 +131,20 @@ theorem hRicC_scalC_CXJP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
   have hQ1 : 1 ≤ Qb := (le_max_right _ _).trans hQb
   have hCgQ : Cg ≤ Qb := (le_max_left _ _).trans hQb
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.2 hR
-  have hQb0 : 0 < Qb := by linarith
+  have hQb0 : 0 < Qb := by linarith only [hQ1]
   have hQR : 0 < Qb * R := mul_pos hQb0 hR
-  have hQ0 : 0 < 2 * (Qb * R) := by linarith
+  have hQ0 : 0 < 2 * (Qb * R) := by linarith only [hQR]
   have hCgR : Cg * R ≤ Qb * R := mul_le_mul_of_nonneg_right hCgQ hR.le
   have hρ0 : 0 < localPropagationRadius C2' / Real.sqrt (2 * (Qb * R)) :=
     div_pos (localPropagationRadius_pos hC2) (Real.sqrt_pos.2 hQ0)
   have hL0 : 0 ≤ L := by
-    have h := hρ0.trans_le (le_of_lt (lt_of_lt_of_le (by linarith) hρL))
-    have : 0 < L / 2 / Real.sqrt R := by linarith
+    have h := hρ0.trans_le (le_of_lt (lt_of_lt_of_le (by linarith only [hρ0]) hρL))
+    have : 0 < L / 2 / Real.sqrt R := h
     have h2 : 0 < L / 2 := by
       by_contra hn
       have : L / 2 / Real.sqrt R ≤ 0 := div_nonpos_of_nonpos_of_nonneg (not_lt.mp hn) hsR.le
-      linarith
-    linarith
+      linarith only [h, this]
+    linarith only [h2]
   have ht0 : 0 ≤ t := a.2.1.trans hat.le
   let tI : Icc (0 : ℝ) KH.toHistory.horizon := ⟨t, ht0, htσ.le.trans σ.2.2⟩
   have hatI : a ≤ tI := hat.le
@@ -195,7 +195,7 @@ theorem hRicC_scalC_CXJP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     intro C s g hs hg hC d hd
     subst hC
     have hterm : 0 ≤ C * s * Real.sqrt s * Real.sqrt g := by positivity
-    nlinarith
+    nlinarith only [hterm, hd]
   rcases Fin.eq_castSucc_or_eq_last k with ⟨e, rfl⟩ | rfl
   · -- event slab `e`
     have hte := hnext e rfl
@@ -225,11 +225,12 @@ theorem hRicC_scalC_CXJP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
         (KH.toHistory.event e).incoming.flow.scalar t w ≤ 3 * (2 * (Qb * R)) := fun w0 hw0 =>
       scalar_le_on_ball_of_gradient_bound_P6L (KH.toHistory.event e).incoming.flow hC2 hQ0 U hU
       (fun w hwU hw v => by
-        have hRw : Cg * R ≤ (KH.toHistory.event e).incoming.flow.scalar t w := by linarith
+        have hRw : Cg * R ≤ (KH.toHistory.event e).incoming.flow.scalar t w := by
+          linarith only [hCgR, hw, hQR]
         have hg := gradient_of_hgood_slab_Cg_P6LS3 (Ctime' := Ctime') hC2 KH.toHistory haT hσT has
           seedTrace y R L hgood e t hkt hte (show (aSeed : ℝ) ≤ t from (haS.trans hatI)) htσ.le
           hσL h1 h2 w hwU hRw v
-        exact hgradle _ _ _ (by linarith) (metric_inner_self_nonneg _ w v)
+        exact hgradle _ _ _ (by linarith only [hQ0, hw]) (metric_inner_self_nonneg _ w v)
           (Real.coe_toNNReal _ hC2) _ hg) hxR hw0
     have hscal : ∀ w : (KH.toHistory.stage e.castSucc).Carrier,
         riemannianEDistOf ((KH.toHistory.event e).incoming.flow.base.metric t)
@@ -237,9 +238,10 @@ theorem hRicC_scalC_CXJP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
         (KH.toHistory.event e).incoming.flow.scalar t w ≤ 6 * Qb * R := by
       intro w hw'
       have h := hball w (hw'.le.trans (ENNReal.ofReal_le_ofReal hℓρ))
-      linarith
+      linarith only [h]
     have hric := KH.toHistory.ricci_seed_or_scal_P6L4 haT hsmall hclock seedTrace ha₀ hpin e h1 h2
-      (A.point e.castSucc hka hkσ) (Q := R) (C := 6 * Qb) hR hℓ hKℓ hℓr hKr (by linarith) hKC
+      (A.point e.castSucc hka hkσ) (Q := R) (C := 6 * Qb) hR hℓ hKℓ hℓr hKr
+      (by linarith only [hQ1]) hKC
       hkt hte (show (aSeed : ℝ) ≤ t from haS.trans hatI) (htσ.le.trans hσT) hRt hscal
     rw [stageMetric_castSucc_apply] at hw ⊢
     exact hric w ξ hw
@@ -286,12 +288,12 @@ theorem hRicC_scalC_CXJP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
       (fun w hwU hw v => by
         have hRw : Cg * R ≤
             ((KH.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar t w := by
-          linarith
+          linarith only [hCgR, hw, hQR]
         have hg := RetainedCoreHistory.gradient_of_hgood_final_P6HF (Ctime' := Ctime') hC2 KH hfin
           haT hσT has
           seedTrace y R L hgood t hkt (show (aSeed : ℝ) ≤ t from (haS.trans hatI)) htσ.le
           hσL h1 h2 w hwU hRw v
-        exact hgradle _ _ _ (by linarith) (metric_inner_self_nonneg _ w v)
+        exact hgradle _ _ _ (by linarith only [hQ0, hw]) (metric_inner_self_nonneg _ w v)
           (Real.coe_toNNReal _ hC2) _ hg) hxR hw0
     have hscal : ∀ w : (KH.toHistory.stage (Fin.last KH.toHistory.eventCount)).Carrier,
         riemannianEDistOf (KH.toHistory.stageMetric (Fin.last KH.toHistory.eventCount) t)
@@ -302,10 +304,10 @@ theorem hRicC_scalC_CXJP {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
       rw [hmet] at hw' ⊢
       have h := hball w (hw'.le.trans (ENNReal.ofReal_le_ofReal hℓρ))
       change ((KH.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar t w ≤ _
-      linarith
+      linarith only [h]
     exact KH.toHistory.ricci_seed_or_scal_final_P6M6 haT hsmall hclock seedTrace ha₀ hpin h1 h2
       (A.point (Fin.last KH.toHistory.eventCount) hka hkσ) (Q := R) (C := 6 * Qb) hR hℓ hKℓ hℓr hKr
-      (by linarith) hKC hkt (show (aSeed : ℝ) ≤ t from haS.trans hatI) (htσ.le.trans hσT) hRt
+      (by linarith only [hQ1]) hKC hkt (show (aSeed : ℝ) ≤ t from haS.trans hatI) (htσ.le.trans hσT) hRt
       hscal w ξ hw
 
 /-- **条件保护 `hprotC` 的生产（`_CXJF`）**：`[time e⁺, σ]` 上 Good ⇒ CXJT0 stopped ceiling 在 `time e⁺`

@@ -163,6 +163,7 @@ theorem hypBijOn_of_local {U : Set ℂ} {F : ℂ → ℂ} (hU : IsOpen U) (hTU :
     (hv1 : F σ.vertexOne = 3 / 2) (hv2 : F σ.vertexTwo = -(3 / 2)) {ρ₀ : ℝ} (hρ₀ : 0 < ρ₀)
     (hgerm : ∀ z ∈ σ.triangle, 0 < ‖z‖ → ‖z‖ < ρ₀ → F z = compactOuterGerm σ.p₃ z) :
     BijOn F (σ.triangle \ {0}) basePlusSeven := by
+  have hp3pos : 0 < σ.p₃ := lt_of_lt_of_le (by decide : (0 : ℕ) < 2) σ.two_le_p₃
   have hTi : ∀ z ∈ σ.openTriangle, z ∈ σ.triangle \ {0} := fun z hz =>
     ⟨σ.openTriangle_subset hz, (σ.ne_of_mem_openTriangle hz).1⟩
   have hcont : ∀ z ∈ σ.triangle \ {0}, ContinuousAt F z := fun z hz =>
@@ -182,26 +183,26 @@ theorem hypBijOn_of_local {U : Set ℂ} {F : ℂ → ℂ} (hU : IsOpen U) (hTU :
     have hmem : F z - ((r / 2 : ℝ) : ℂ) * I ∈ Metric.ball (F z) r := by
       rw [Metric.mem_ball, dist_eq_norm, sub_sub_cancel_left, norm_neg, norm_mul, Complex.norm_I,
         mul_one, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by positivity)]
-      linarith
+      linarith only [hr]
     obtain ⟨w, hw, hfw⟩ := hball hmem
-    have := (hmaps (hTi w hw)).2
-    rw [hfw] at this
+    have hnonneg := (hmaps (hTi w hw)).2
+    rw [hfw] at hnonneg
     simp only [Complex.sub_im, Complex.mul_im, Complex.ofReal_re, Complex.I_im, mul_one,
-      Complex.ofReal_im, Complex.I_re, mul_zero, add_zero] at this
-    linarith
+      Complex.ofReal_im, Complex.I_re, mul_zero, add_zero] at hnonneg
+    linarith only [hnonneg, h0, hr]
   have hclosed : closure (F '' σ.openTriangle) ∩ openHalfSeven ⊆ F '' σ.openTriangle := by
     rintro v ⟨hvc, hv7, hvim⟩
     set m := (‖v‖ + 7 / 2) / 2 with hm
     set δ := min (ρ₀ / 2) (7 / 2 - ‖v‖) with hδ
-    have hδ0 : 0 < δ := lt_min (by linarith) (by linarith)
-    have hδρ : δ < ρ₀ := lt_of_le_of_lt (min_le_left _ _) (by linarith)
+    have hδ0 : 0 < δ := lt_min (by linarith only [hρ₀]) (by linarith only [hv7])
+    have hδρ : δ < ρ₀ := lt_of_le_of_lt (min_le_left _ _) (by linarith only [hρ₀])
     have hδv : δ ≤ 7 / 2 - ‖v‖ := min_le_right _ _
     set N := {w : ℂ | ‖w‖ < m} with hN
     have hNo : IsOpen N := isOpen_lt continuous_norm continuous_const
     have hvN : v ∈ N := by
       change ‖v‖ < m
       rw [hm]
-      linarith
+      linarith only [hv7]
     set K := {z | z ∈ σ.triangle ∧ δ ≤ ‖z‖} with hK
     have hKmem : ∀ z ∈ σ.triangle \ {0}, F z ∈ N → z ∈ K := by
       intro z hz hfN
@@ -211,17 +212,17 @@ theorem hypBijOn_of_local {U : Set ℂ} {F : ℂ → ℂ} (hU : IsOpen U) (hTU :
       have hz0 : 0 < ‖z‖ := norm_pos_iff.2 hz.2
       have hz1 := norm_lt_one_of_mem h hz.1
       have hpow : ‖z‖ ^ σ.p₃ ≤ ‖z‖ := pow_le_of_le_one (norm_nonneg _) hz1.le
-        (by have := σ.two_le_p₃; omega)
-      have e := norm_compactOuterGerm hz.2 (p := σ.p₃) (by linarith)
-      rw [← hgerm z hz.1 hz0 (by linarith)] at e
+        (by simpa only [Nat.pos_iff_ne_zero, Nat.one_le_iff_ne_zero] using hp3pos)
+      have e := norm_compactOuterGerm hz.2 (p := σ.p₃) (by linarith only [hpow, hz1])
+      rw [← hgerm z hz.1 hz0 (by linarith only [hlt, hδρ])] at e
       have h1 : ‖F z‖ < m := hfN
       rw [e, hm] at h1
-      linarith
+      linarith only [h1, hpow, hlt, hδv]
     have hKsub : K ⊆ σ.triangle \ {0} := fun z hz => ⟨hz.1, fun h0 => by
       rw [mem_singleton_iff] at h0
-      have := hz.2
-      rw [h0, norm_zero] at this
-      linarith⟩
+      have hδz := hz.2
+      rw [h0, norm_zero] at hδz
+      linarith only [hδ0, hδz]⟩
     have hKc : IsCompact K :=
       (isCompact_triangle h).inter_right (isClosed_le continuous_const continuous_norm)
     have hcomp : IsCompact (F '' K) :=
@@ -240,11 +241,11 @@ theorem hypBijOn_of_local {U : Set ℂ} {F : ℂ → ℂ} (hU : IsOpen U) (hTU :
         push Not at hne
         exact hzI ⟨hzK.1.1, fun i => lt_of_le_of_ne (hzK.1.2 i) (hne i).symm⟩
       obtain ⟨i, hi⟩ := this
-      have := hreal i z hzK.1 (hKsub hzK).2 hi
-      linarith
+      have hzi := hreal i z hzK.1 (hKsub hzK).2 hi
+      linarith only [hzi, hvim]
   have hsub : openHalfSeven ⊆ F '' σ.openTriangle := by
     have hc := mem_openTriangle_of_core h (norm_hypCoreCenter_lt_one h)
-      (by rw [mob_self, norm_zero]; linarith [hypCore_params h (σ := σ)])
+      (by rw [mob_self, norm_zero]; linarith only [hypCore_params h (σ := σ)])
     have hcI : hypCoreCenter σ ∈ σ.openTriangle := ⟨hc.1.1, hc.2⟩
     exact isPreconnected_openHalfSeven.subset_of_closure_inter_subset hopen
       ⟨_, hint _ hcI, _, hcI, rfl⟩ hclosed
@@ -273,14 +274,18 @@ theorem hypBijOn_of_local {U : Set ℂ} {F : ℂ → ℂ} (hU : IsOpen U) (hTU :
   · have hT1 := σ.sideTanOne_pos
     have hT1' : σ.sideTanOne < 1 := sideOneThree_lt_one h
     set a := min (min (ρ₀ / 2) (σ.sideTanOne / 2)) ((7 - 2 * u.re) / 2) with ha
-    have ha0 : 0 < a := lt_min (lt_min (by linarith) (by linarith)) (by linarith)
+    have ha0 : 0 < a := lt_min (lt_min (by linarith only [hρ₀])
+      (by linarith only [hT1])) (by linarith only [a2])
     have haρ : a < ρ₀ := lt_of_le_of_lt (le_trans (min_le_left _ _) (min_le_left _ _))
-      (by linarith)
+      (by linarith only [hρ₀])
     have haT : a ≤ σ.sideTanOne / 2 := le_trans (min_le_left _ _) (min_le_right _ _)
     have hau : a ≤ (7 - 2 * u.re) / 2 := min_le_right _ _
-    have hpow : a ^ σ.p₃ ≤ a := pow_le_of_le_one ha0.le (by linarith) (by omega)
+    have hpow : a ^ σ.p₃ ≤ a := pow_le_of_le_one ha0.le
+      (by linarith only [haT, hT1'])
+      (by simpa only [Nat.pos_iff_ne_zero, Nat.one_le_iff_ne_zero] using hp3pos)
     set g : ℝ → ℂ := fun s => (s : ℂ) * exp ((σ.θ₃ : ℂ) * I) with hg
-    have hgc : ContinuousOn g (Icc a σ.sideTanOne) := by fun_prop
+    have hgc : ContinuousOn g (Icc a σ.sideTanOne) :=
+      (continuous_ofReal.mul continuous_const).continuousOn
     have hgm : ∀ s ∈ Icc a σ.sideTanOne, g s ∈ σ.triangle \ {0} ∧ σ.wallSide 1 (g s) = 0 := by
       intro s hs
       have hs0 : 0 < s := lt_of_lt_of_le ha0 hs.1
@@ -289,22 +294,23 @@ theorem hypBijOn_of_local {U : Set ℂ} {F : ℂ → ℂ} (hU : IsOpen U) (hTU :
         have := σ.norm_ray hs0.le
         change ‖g s‖ = s at this
         rw [h0, norm_zero] at this
-        linarith
+        linarith only [this, hs0]
       · rw [σ.wallSide_one_eq, hg, σ.ray_re, σ.ray_im]
         ring
     have hnt : ‖g a‖ = a := σ.norm_ray ha0.le
     have hFt : (F (g a)).re = 7 / 2 - a ^ σ.p₃ / 2 := by
-      rw [hgerm _ (hgm a ⟨le_rfl, by linarith⟩).1.1 (by rw [hnt]; exact ha0)
+      rw [hgerm _ (hgm a ⟨le_rfl, by linarith only [haT, hT1]⟩).1.1 (by rw [hnt]; exact ha0)
         (by rw [hnt]; exact haρ), hg, hypGerm_wallOne σ ha0, ofReal_re]
     have hF1 : (F (g σ.sideTanOne)).re = 3 / 2 := by
       rw [hg]
       dsimp only
       rw [← σ.vertexOne_eq_ray, hv1]
       norm_num
-    obtain ⟨s, hs, hsu⟩ := intermediate_value_Icc' (by linarith : a ≤ σ.sideTanOne)
+    obtain ⟨s, hs, hsu⟩ := intermediate_value_Icc'
+      (by linarith only [haT, hT1] : a ≤ σ.sideTanOne)
       (hcomp hgc fun s hs => (hgm s hs).1)
       (show u.re ∈ Icc (F (g σ.sideTanOne)).re (F (g a)).re from
-        ⟨by rw [hF1]; exact h1, by rw [hFt]; linarith⟩)
+        ⟨by rw [hF1]; exact h1, by rw [hFt]; linarith only [hpow, hau, a2]⟩)
     refine ⟨g s, (hgm s hs).1, ?_⟩
     have hsu' : (F (g s)).re = u.re := hsu
     rw [hreal' 1 _ (hgm s hs).1 (hgm s hs).2, hsu', ← hue]
@@ -312,14 +318,17 @@ theorem hypBijOn_of_local {U : Set ℂ} {F : ℂ → ℂ} (hU : IsOpen U) (hTU :
   · have hT2 := σ.sideTanTwo_pos
     have hT2' : σ.sideTanTwo < 1 := sideTwoThree_lt_one h
     set a := min (min (ρ₀ / 2) (σ.sideTanTwo / 2)) ((7 + 2 * u.re) / 2) with ha
-    have ha0 : 0 < a := lt_min (lt_min (by linarith) (by linarith)) (by linarith)
+    have ha0 : 0 < a := lt_min (lt_min (by linarith only [hρ₀])
+      (by linarith only [hT2])) (by linarith only [a1])
     have haρ : a < ρ₀ := lt_of_le_of_lt (le_trans (min_le_left _ _) (min_le_left _ _))
-      (by linarith)
+      (by linarith only [hρ₀])
     have haT : a ≤ σ.sideTanTwo / 2 := le_trans (min_le_left _ _) (min_le_right _ _)
     have hau : a ≤ (7 + 2 * u.re) / 2 := min_le_right _ _
-    have hpow : a ^ σ.p₃ ≤ a := pow_le_of_le_one ha0.le (by linarith) (by omega)
+    have hpow : a ^ σ.p₃ ≤ a := pow_le_of_le_one ha0.le
+      (by linarith only [haT, hT2'])
+      (by simpa only [Nat.pos_iff_ne_zero, Nat.one_le_iff_ne_zero] using hp3pos)
     set g : ℝ → ℂ := fun s => (s : ℂ) with hg
-    have hgc : ContinuousOn g (Icc a σ.sideTanTwo) := by fun_prop
+    have hgc : ContinuousOn g (Icc a σ.sideTanTwo) := continuous_ofReal.continuousOn
     have hgm : ∀ s ∈ Icc a σ.sideTanTwo, g s ∈ σ.triangle \ {0} ∧ σ.wallSide 0 (g s) = 0 := by
       intro s hs
       have hs0 : 0 < s := lt_of_lt_of_le ha0 hs.1
@@ -332,17 +341,18 @@ theorem hypBijOn_of_local {U : Set ℂ} {F : ℂ → ℂ} (hU : IsOpen U) (hTU :
       dsimp only
       rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos ha0]
     have hFt : (F (g a)).re = -(7 / 2 - a ^ σ.p₃ / 2) := by
-      rw [hgerm _ (hgm a ⟨le_rfl, by linarith⟩).1.1 (by rw [hnt]; exact ha0)
+      rw [hgerm _ (hgm a ⟨le_rfl, by linarith only [haT, hT2]⟩).1.1 (by rw [hnt]; exact ha0)
         (by rw [hnt]; exact haρ), hg, hypGerm_wallZero σ.p₃ ha0, ofReal_re]
     have hF1 : (F (g σ.sideTanTwo)).re = -(3 / 2) := by
       rw [hg]
       dsimp only
       rw [← σ.vertexTwo_eq_real, hv2]
       norm_num
-    obtain ⟨s, hs, hsu⟩ := intermediate_value_Icc (by linarith : a ≤ σ.sideTanTwo)
+    obtain ⟨s, hs, hsu⟩ := intermediate_value_Icc
+      (by linarith only [haT, hT2] : a ≤ σ.sideTanTwo)
       (hcomp hgc fun s hs => (hgm s hs).1)
       (show u.re ∈ Icc (F (g a)).re (F (g σ.sideTanTwo)).re from
-        ⟨by rw [hFt]; linarith, by rw [hF1]; exact h2⟩)
+        ⟨by rw [hFt]; linarith only [hpow, hau, a1], by rw [hF1]; exact h2⟩)
     refine ⟨g s, (hgm s hs).1, ?_⟩
     have hsu' : (F (g s)).re = u.re := hsu
     rw [hreal' 0 _ (hgm s hs).1 (hgm s hs).2, hsu', ← hue]

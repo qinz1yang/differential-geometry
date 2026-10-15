@@ -250,27 +250,24 @@ private theorem core_slotInsert_curry_reading (g : SmoothRiemannianMetric I M) (
     SIΛ.toSection w x ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v)
   have hEndo := endoCovariantDerivative_apply (I := I) (M := M) g Λ Y x
     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v)
+  have hslot (y : M) (T : Tensor0SSpace (s + 1) I y) :
+      tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s y
+          ((show Tensor0SSpace (s + 1) I y →L[ℝ] Tensor0SSpace (s + 1) I y from
+            SIΛ.toSection y) T) =
+        (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s y T).comp (Λ y) := by
+    simpa only [hSIΛ, slotInsertEndoCc_toSection] using
+      curry_slotInsertEndoFib_zero (I := I) (M := M) s y (Λ y) T
   have hfun : (fun y : M => Tensor0SNabla.curriedSection I M
         (fun z : M => (show Tensor0SSpace (s + 1) I z →L[ℝ] Tensor0SSpace (s + 1) I z from
           SIΛ.toSection z) (w z)) y (Y y)) =
       (fun y : M => Tensor0SNabla.curriedSection I M (fun z : M => w z) y (lamY y)) := by
     funext y
-    change tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s y
-        ((show Tensor0SSpace (s + 1) I y →L[ℝ] Tensor0SSpace (s + 1) I y from SIΛ.toSection y)
-          (w y)) (Y y) =
-      tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s y (w y) (lamY y)
-    rw [hSIΛ, slotInsertEndoCc_toSection, curry_slotInsertEndoFib_zero,
-      ContinuousLinearMap.comp_apply]
-    rfl
+    exact congrArg (fun A : TangentSpace I y →L[ℝ] Tensor0SSpace s I y => A (Y y))
+      (hslot y (w y))
   have hcurU_op : Tensor0SNabla.curriedSection I M
         (fun z : M => (show Tensor0SSpace (s + 1) I z →L[ℝ] Tensor0SSpace (s + 1) I z from
           SIΛ.toSection z) (w z)) x =
-      (Tensor0SNabla.curriedSection I M (fun z : M => w z) x).comp (Λ x) := by
-    change tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
-        ((show Tensor0SSpace (s + 1) I x →L[ℝ] Tensor0SSpace (s + 1) I x from SIΛ.toSection x)
-          (w x)) = _
-    rw [hSIΛ, slotInsertEndoCc_toSection, curry_slotInsertEndoFib_zero]
-    rfl
+      (Tensor0SNabla.curriedSection I M (fun z : M => w z) x).comp (Λ x) := hslot x (w x)
   rw [← hw, ← hY,
     tensorCovDerivAt_def (I := I) (M := M) g (s + 1) (s + 1) SIΛ x v]
   rw [hHL_SI, map_sub, sub_apply]
@@ -281,9 +278,7 @@ private theorem core_slotInsert_curry_reading (g : SmoothRiemannianMetric I M) (
         (fun z : M => (show Tensor0SSpace (s + 1) I z →L[ℝ] Tensor0SSpace (s + 1) I z from
           SIΛ.toSection z) (w z)) x =
       (Tensor0SNabla.curriedSection I M (fun z : M => w z) x).comp (Λ x) from hcurU_op]
-  rw [hSIΛ]
-  simp only [slotInsertEndoCc_toSection]
-  rw [curry_slotInsertEndoFib_zero, ContinuousLinearMap.comp_apply]
+  rw [hslot, ContinuousLinearMap.comp_apply]
   have hlamY_eq : ∀ y : M, lamY y = (Λ y) (Y y) := fun _ => rfl
   simp only [hlamY_eq]
   rw [ContinuousLinearMap.comp_apply]
@@ -291,7 +286,7 @@ private theorem core_slotInsert_curry_reading (g : SmoothRiemannianMetric I M) (
   rw [map_add]
   rw [show Tensor0SNabla.curriedSection I M (fun y : M => w y) x =
       tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x (w x) from rfl]
-  abel
+  rw [← add_assoc, add_sub_cancel_right, add_sub_cancel_left]
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in

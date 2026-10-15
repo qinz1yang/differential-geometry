@@ -136,22 +136,20 @@ theorem exists_slimCentre_loop_FXC2 {Δ σs vs : ℝ} {K : ℕ} (hΔ : 1 ≤ Δ)
           @KleinerLottApprox.toFun (LoopC_FXC2 ℓ) (WithLp 2 (ℝ × S.Z))
             ((loopMS3_FXC2 ℓ).rescale R⁻¹ (inv_pos.mpr hR)) _
             j _ (β 1) S.split x).fst| < vs := by
-  subst hja
   have hspec := (Classical.choose_spec (exists_slimCentre_with_formula_threshold_vs hΔ hσs hσs1
     hvs K hK (slimVol_pos_FXC2 hR z₀) (slimA_FXC2 K R))).2
   obtain ⟨o⟩ := loopOrientation_FXC2 ℓ
   refine hspec (β 1) hβ1 hβ0 (LoopC_FXC2 ℓ) (loopMetric3_FXC2 ℓ) (loopMS3_hmetric_FXC2 ℓ) o
-    (fun _ => R) (fun _ => hR) (loopDiffeo_FXC2 ℓ (loopCoverS_FXC2 ℓ.1 a (z₀, 0)))
-    (4 * (β 1)⁻¹ + 5) (by linarith) hJ ?_ ?_
+    (fun _ => R) (fun _ => hR) j
+    (4 * (β 1)⁻¹ + 5) (by linarith only) hJ ?_ ?_
   · intro x _
     refine (loopMetric3_sectional_FXC2 ℓ x).mono ?_
-    have : 0 ≤ (β 1 / R) ^ 2 := sq_nonneg _
-    linarith
+    exact neg_nonpos.mpr (sq_nonneg _)
   · refine ⟨slimVol_pos_FXC2 hR z₀, ?_, ?_, ?_⟩
     · change slimVol_FXC2 hR z₀ ≤ (ballVolume (normalizedCenterMetric (loopMetric3_FXC2 ℓ) R hR)
-        (loopDiffeo_FXC2 ℓ (loopCoverS_FXC2 ℓ.1 a (z₀, 0))) 1).toReal
+        j 1).toReal
       have hfin : ballVolume (normalizedCenterMetric (loopMetric3_FXC2 ℓ) R hR)
-          (loopDiffeo_FXC2 ℓ (loopCoverS_FXC2 ℓ.1 a (z₀, 0))) 1 ≠ ⊤ := by
+          j 1 ≠ ⊤ := by
         rw [ballVolume_nCM_FXC2]
         exact ENNReal.mul_ne_top (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
           (loopVolume_lt_top_FXC2 ℓ _).ne
@@ -159,12 +157,12 @@ theorem exists_slimCentre_loop_FXC2 {Δ σs vs : ℝ} {K : ℕ} (hΔ : 1 ≤ Δ)
       have hw := (Classical.choose_spec (exists_loopMetric3_volume_FXC2 hR z₀)).2 ℓ a hℓ2
       have h1 : ENNReal.ofReal (slimVol_FXC2 hR z₀) = ENNReal.ofReal R⁻¹ ^ 3 *
           ENNReal.ofReal (Classical.choose (exists_loopMetric3_volume_FXC2 hR z₀)) := by
-        rw [← ENNReal.ofReal_pow (inv_nonneg.mpr hR.le), ← ENNReal.ofReal_mul (by positivity)]
+        rw [← ENNReal.ofReal_pow (inv_nonneg.mpr hR.le), ← ENNReal.ofReal_mul (pow_nonneg (inv_nonneg.mpr hR.le) 3)]
         congr 1
         unfold slimVol_FXC2
-        field_simp
-      rw [h1]
-      gcongr
+        rw [div_eq_mul_inv, ← inv_pow, mul_comm]
+      rw [h1, hja]
+      exact mul_le_mul_of_nonneg_left hw zero_le
     · intro y _
       change SectionalBoundedBelowAt (normalizedCenterMetric (loopMetric3_FXC2 ℓ) R hR) y _
       unfold normalizedCenterMetric
@@ -181,8 +179,8 @@ theorem exists_slimCentre_loop_FXC2 {Δ σs vs : ℝ} {K : ℕ} (hΔ : 1 ≤ Δ)
         hA.trans (le_max_right _ _)
       have hA0 : 0 ≤ slimCurvA_FXC2 K := le_max_left _ _
       calc R ^ (k + 2) * curvDerivNorm k (loopMetric3_FXC2 ℓ) y ≤ R ^ (k + 2) * slimCurvA_FXC2 K :=
-            mul_le_mul_of_nonneg_left hA' (by positivity)
+            mul_le_mul_of_nonneg_left hA' (pow_nonneg hR.le _)
         _ ≤ R ^ (K + 2) * slimCurvA_FXC2 K :=
-            mul_le_mul_of_nonneg_right (pow_le_pow_right₀ hR1 (by omega)) hA0
+            mul_le_mul_of_nonneg_right (pow_le_pow_right₀ hR1 (Nat.add_le_add_right hk 2)) hA0
 
 end DifferentialGeometry.Geometry.Collapse

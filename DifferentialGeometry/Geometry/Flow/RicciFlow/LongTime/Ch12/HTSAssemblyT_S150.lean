@@ -214,6 +214,46 @@ theorem hbar_tower_S150
 
 variable {δ : ℝ → ℝ}
 
+private theorem hTS_S150_time_window_bounds
+    {K₀ K₁ c₀ θ R ρ θ' τ : ℝ}
+    (hK₀ : 0 < K₀) (hc₀ : 0 < c₀) (hθ : 0 < θ) (hR : 0 < R)
+    (hρ : 0 < ρ) (hθ' : 0 < θ') (hτ : 0 < τ)
+    (hK₁ : K₁ = K₀ + K₀ / (c₀ * θ)) (hK₀K₁ : K₀ ≤ K₁)
+    (hρR : ρ ≤ R) (hθ'1 : θ' ≤ 1) (hθ'9 : θ' ≤ 9 * K₁ * θ / R ^ 2)
+    (hexp : Real.exp (9 * K₁ * τ) < 2) :
+    9 * K₀ * τ ≤ c₀ * θ ∧ 9 * K₀ * τ ≤ 1 ∧
+      Real.exp (9 * K₀ * τ) < 2 ∧ τ * (θ' * ρ) ^ 2 ≤ θ := by
+  have hτ1 : 9 * K₁ * τ < 1 := by
+    have := Real.add_one_le_exp (9 * K₁ * τ)
+    linarith only [this, hexp]
+  have hτK : 9 * K₀ * τ ≤ c₀ * θ := by
+    have hu : 0 ≤ 9 * K₀ * τ := by positivity
+    have hv : 0 < c₀ * θ := mul_pos hc₀ hθ
+    have h9 : 9 * K₁ * τ = 9 * K₀ * τ + 9 * K₀ * τ / (c₀ * θ) := by
+      rw [hK₁]; ring
+    have h10 : 9 * K₀ * τ / (c₀ * θ) < 1 := by linarith only [h9, hτ1, hu]
+    exact ((div_lt_one hv).mp h10).le
+  have hτ9 : 9 * K₀ * τ ≤ 1 := by
+    have : 9 * K₀ * τ ≤ 9 * K₁ * τ := by gcongr
+    linarith only [this, hτ1]
+  have hexp0 : Real.exp (9 * K₀ * τ) < 2 :=
+    lt_of_le_of_lt (Real.exp_le_exp.mpr (by gcongr)) hexp
+  have hτr : τ * (θ' * ρ) ^ 2 ≤ θ := by
+    have hRR : ρ ^ 2 ≤ R ^ 2 := by gcongr
+    have hθ'sq : θ' ^ 2 ≤ θ' := by nlinarith only [hθ', hθ'1]
+    have hA : θ' ^ 2 * R ^ 2 ≤ 9 * K₁ * θ := by
+      have h1' : θ' * R ^ 2 ≤ 9 * K₁ * θ := (le_div_iff₀ (by positivity)).mp hθ'9
+      nlinarith only [h1', hθ'sq, sq_nonneg R]
+    have hB : (θ' * ρ) ^ 2 ≤ 9 * K₁ * θ := by
+      calc (θ' * ρ) ^ 2 = θ' ^ 2 * ρ ^ 2 := by ring
+        _ ≤ θ' ^ 2 * R ^ 2 := by gcongr
+        _ ≤ 9 * K₁ * θ := hA
+    calc τ * (θ' * ρ) ^ 2 ≤ τ * (9 * K₁ * θ) := by gcongr
+      _ = (9 * K₁ * τ) * θ := by ring
+      _ ≤ 1 * θ := by gcongr
+      _ = θ := one_mul θ
+  exact ⟨hτK, hτ9, hexp0, hτr⟩
+
 theorem hTS_S150 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
     (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     (hFront : ∀ (θ Dcap : ℝ), StandardCap.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
@@ -354,16 +394,16 @@ theorem hTS_S150 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.R
   obtain ⟨T₀S, ρ₀S, K₀S, hT₀S, hρ₀S, hK₀S, hSeed⟩ := traced_of_seeds_ball_S150 Hp ha₀ hc₁
   obtain ⟨ε₀', c₀, hε₀', hc₀, hscaleR⟩ := hscale_of_record_S105.{u}
   obtain ⟨Tf, εFr, hεFr, hFr⟩ := hFront θ Dcap hDcap
-  obtain ⟨T₁, hT₁, hmic⟩ := micro_scale_le_neckRadius_O13 Hp Λ 1 (by linarith) one_pos
+  obtain ⟨T₁, hT₁, hmic⟩ := micro_scale_le_neckRadius_O13 Hp Λ 1 (by linarith only [hΛ]) one_pos
   obtain ⟨bH, TH, θH, εH, hbH, hθH, hεH, hHs⟩ :=
     hshift hε₀' hc₀ hscaleR w hw Λ hΛ θ Dcap C0 hθ hC0 hDcap K₀S hK₀S
   have hte := StandardCap.transitionEnd_pos
-  have hD3 : 3 < Dcap := by linarith
+  have hD3 : 3 < Dcap := by linarith only [hte, hDcap]
   set K₁ : ℝ := K₀S + K₀S / (c₀ * θ) with hK₁
   have hK₁pos : 0 < K₁ := by positivity
   have hK₀K₁ : K₀S ≤ K₁ := by
     have : 0 ≤ K₀S / (c₀ * θ) := by positivity
-    linarith
+    exact le_add_of_nonneg_right this
   set R : ℝ := max (Hp.parameters.neckRadius 0) 1 with hR
   have hRpos : 0 < R := lt_max_of_lt_right one_pos
   set θ₂ : ℝ := min θH (min 1 (9 * K₁ * θ / R ^ 2)) with hθ₂
@@ -392,39 +432,10 @@ theorem hTS_S150 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.R
     have h3 : Hp.parameters.neckRadius 0 ≤ R := le_max_left _ _
     linarith only [h0, h2, h3]
   -- constants: τ small, so every window event is young; 9 K₀ τ ≤ c₀ θ
-  have hτ1 : 9 * K₁ * τ < 1 := by
-    have := Real.add_one_le_exp (9 * K₁ * τ)
-    linarith only [this, hexp]
-  have hτK : 9 * K₀S * τ ≤ c₀ * θ := by
-    have hu : 0 ≤ 9 * K₀S * τ := by positivity
-    have hv : 0 < c₀ * θ := by positivity
-    have h9 : 9 * K₁ * τ = 9 * K₀S * τ + 9 * K₀S * τ / (c₀ * θ) := by
-      rw [hK₁]; field_simp
-    have h10 : 9 * K₀S * τ / (c₀ * θ) < 1 := by linarith only [h9, hτ1, hu]
-    have := (div_lt_one hv).mp h10
-    exact this.le
-  have hτ9 : 9 * K₀S * τ ≤ 1 := by
-    have : 9 * K₀S * τ ≤ 9 * K₁ * τ := by gcongr
-    linarith only [this, hτ1]
-  have hexp0 : Real.exp (9 * K₀S * τ) < 2 :=
-    lt_of_le_of_lt (Real.exp_le_exp.mpr (by gcongr)) hexp
-  have hτr : τ * (θ' * ρ) ^ 2 ≤ θ := by
-    have hθ'1 : θ' ≤ 1 := hθ'₂.trans ((min_le_right _ _).trans (min_le_left _ _))
-    have hθ'9 : θ' ≤ 9 * K₁ * θ / R ^ 2 :=
-      hθ'₂.trans ((min_le_right _ _).trans (min_le_right _ _))
-    have hRR : ρ ^ 2 ≤ R ^ 2 := by gcongr
-    have hθ'sq : θ' ^ 2 ≤ θ' := by nlinarith only [hθ', hθ'1]
-    have hA : θ' ^ 2 * R ^ 2 ≤ 9 * K₁ * θ := by
-      have h1' : θ' * R ^ 2 ≤ 9 * K₁ * θ := (le_div_iff₀ (by positivity)).mp hθ'9
-      nlinarith only [h1', hθ'sq, sq_nonneg R]
-    have hB : (θ' * ρ) ^ 2 ≤ 9 * K₁ * θ := by
-      calc (θ' * ρ) ^ 2 = θ' ^ 2 * ρ ^ 2 := by ring
-        _ ≤ θ' ^ 2 * R ^ 2 := by gcongr
-        _ ≤ 9 * K₁ * θ := hA
-    calc τ * (θ' * ρ) ^ 2 ≤ τ * (9 * K₁ * θ) := by gcongr
-      _ = (9 * K₁ * τ) * θ := by ring
-      _ ≤ 1 * θ := by gcongr
-      _ = θ := one_mul θ
+  obtain ⟨hτK, hτ9, hexp0, hτr⟩ :=
+    hTS_S150_time_window_bounds hK₀S hc₀ hθ hRpos hρ hθ' hτ hK₁ hK₀K₁ hρR
+      (hθ'₂.trans ((min_le_right _ _).trans (min_le_left _ _)))
+      (hθ'₂.trans ((min_le_right _ _).trans (min_le_right _ _))) hexp
   -- endpoint identification: the tower-restricted endpoint is `q`
   have hqe : restrictPoint_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (sliceTop_S8 s) q' = q :=
     eq_of_heq ((restrictPoint_heq_CX2 _ _ _ q').trans hq')

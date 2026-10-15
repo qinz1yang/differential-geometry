@@ -299,6 +299,9 @@ theorem bcg03_actual_augmented_count_BFRZ (W : CompactCarrier.{0}) [ConnectedSpa
   intro _ oM F hzball hsep
   let instM_BCNT : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
   have hΔ0 : 0 < Δ := lt_of_lt_of_le one_pos hΔ
+  have h10Δ : (10 : ℝ) ≤ 950000 * Δ := by linarith only [hΔ]
+  have h20Δ : 20 * Δ ≤ 950000 * Δ := by linarith only [hΔ]
+  have h95Δ : 950000 * Δ = 95 / 100 * (1000000 * Δ) := by ring
   have heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x := fun x hx => hOeq x (hO4 hx)
   -- consumer-domain transport: `val '' B_ĝ(j, Cρ(j)) = B_g(j, Cρ(j))` for `C ≤ 950000Δ`, `j ∈ U₁`
@@ -309,7 +312,7 @@ theorem bcg03_actual_augmented_count_BFRZ (W : CompactCarrier.{0}) [ConnectedSpa
     have hj5 : ENNReal.ofReal 5 < distanceToBoundary W g j :=
       lt_of_le_of_lt (ENNReal.ofReal_le_ofReal (by norm_num)) hj
     have h := (consumer_domain_completion_BDRY5 W g ĝ heq ρ hρ (C := Ca / 4) (by positivity) hbcp
-      (by linarith) j hj5).1
+      (by linarith only [hCaΔ, hn]) j hj5).1
     rwa [show 4 * (Ca / 4) * ρ j = Ca * ρ j by ring] at h
   -- the zero list is emptied by an occupied boundary slot
   have hzero : ∀ (Ca : ℝ), Ca ≤ 95 / 100 * (1000000 * Δ) → ∀ j : W.pieceInterior ⊤,
@@ -344,12 +347,12 @@ theorem bcg03_actual_augmented_count_BFRZ (W : CompactCarrier.{0}) [ConnectedSpa
   refine ⟨fun j hj => ?_, fun j hj => ?_, fun j hj => ?_⟩
   · have hjU : j ∈ {x : W.pieceInterior ⊤ | ENNReal.ofReal 10 < distanceToBoundary W g x} :=
       (F.circle.centres_subset hj).1
-    have hD := hball 10 (by norm_num) (by linarith) j hjU
+    have hD := hball 10 (by norm_num) h10Δ j hjU
     have hS := F.toLocalPacketsOnB.ncard_tcp01AugInteriorList_BCNT Subtype.val_injective hD
     have hcount := (tcp01_support_count_BFRZ F hΛ.le hΔ hLΛ hLmax he hT j).1
-    obtain ⟨hZ1, hZf⟩ := hzone 10 (by norm_num) (by linarith) j hjU
+    obtain ⟨hZ1, hZf⟩ := hzone 10 (by norm_num) h10Δ j hjU
     refine ncard_augmented_zero_slot_le_BCNT ?_ (hS.symm ▸ hcount) hZf hZ1
-      (hsub 10 (by linarith) j) (hzero 10 (by linarith) j)
+      (hsub 10 (h10Δ.trans h95Δ.le) j) (hzero 10 (h10Δ.trans h95Δ.le) j)
     exact augmentedSupportList_finite_BCNT
       (imageMeetingList_finite_BCNT _ F.circle.finite_centres _ _)
       (augmentedSupportList_finite_BCNT (imageMeetingList_finite_BCNT _ F.edgeB.finite_centres _ _)
@@ -357,12 +360,12 @@ theorem bcg03_actual_augmented_count_BFRZ (W : CompactCarrier.{0}) [ConnectedSpa
   · have hjU : j ∈ {x : W.pieceInterior ⊤ | ENNReal.ofReal 10 < distanceToBoundary W g x} := by
       have h20 := F.edgeB.centres_subset hj
       exact lt_of_le_of_lt (ENNReal.ofReal_le_ofReal (by norm_num)) h20
-    have hD := hball (20 * Δ) (by positivity) (by linarith) j hjU
+    have hD := hball (20 * Δ) (by positivity) h20Δ j hjU
     have hS := F.toLocalPacketsOnB.ncard_egp02AugInteriorList_BCNT Subtype.val_injective hD
     have hcount := (egp02_whole_count_BFRZ F hΛ.le hΔ hLΛ hLmax he hT j).1
-    obtain ⟨hZ1, hZf⟩ := hzone (20 * Δ) (by positivity) (by linarith) j hjU
+    obtain ⟨hZ1, hZf⟩ := hzone (20 * Δ) (by positivity) h20Δ j hjU
     refine ncard_augmented_zero_slot_le_BCNT ?_ (hS.symm ▸ hcount) hZf hZ1
-      (hsub (20 * Δ) (by linarith) j) (hzero (20 * Δ) (by linarith) j)
+      (hsub (20 * Δ) (h20Δ.trans h95Δ.le) j) (hzero (20 * Δ) (h20Δ.trans h95Δ.le) j)
     exact augmentedSupportList_finite_BCNT
       (imageMeetingList_finite_BCNT _ F.edgeB.finite_centres _ _)
       (imageMeetingList_finite_BCNT _ F.slim.finite_centres _ _)
@@ -373,7 +376,7 @@ theorem bcg03_actual_augmented_count_BFRZ (W : CompactCarrier.{0}) [ConnectedSpa
     have hcount := (sgp01_whole_count_BFRZ F hΛ.le hΔ hLΛ hLmax he hT j).1
     obtain ⟨hZ1, hZf⟩ := hzone (950000 * Δ) (by positivity) le_rfl j hjU
     refine ncard_augmented_zero_slot_le_BCNT ?_ (hS.symm ▸ hcount) hZf hZ1
-      (hsub (950000 * Δ) (by linarith) j) (hzero (950000 * Δ) (by linarith) j)
+      (hsub (950000 * Δ) h95Δ.le j) (hzero (950000 * Δ) h95Δ.le j)
     exact imageMeetingList_finite_BCNT _ F.slim.finite_centres _ _
 
 /-- **Consumer: the register's early `N` bounds the ACTUAL augmented lists.** Under the boundary

@@ -69,11 +69,17 @@ private theorem WindowedModelWitness.round_component_of_round_model
     rw [R.center_eq, hbase, Real.sqrt_one, div_one] at hd
     have hsqrt : Real.sqrt (1 + epsR) ≤ 2 := by
       apply (Real.sqrt_le_iff).mpr
-      constructor <;> nlinarith
-    have hDia : 0 ≤ Real.pi / Real.sqrt (1 / 6) := by positivity
+      constructor
+      · norm_num
+      · calc
+          1 + epsR ≤ 1 + 1 := add_le_add le_rfl hepsR1.le
+          _ ≤ (2 : ℝ) ^ 2 := by norm_num
+    have hDia : 0 ≤ Real.pi / Real.sqrt (1 / 6) :=
+      div_nonneg Real.pi_pos.le (Real.sqrt_nonneg _)
     have hdist : metricDistance (W.model.S.base.metric 0) W.model.basepoint (Phi z) ≤
         modelRadius delta := by
-      exact (hd.trans (mul_le_mul_of_nonneg_right hsqrt hDia)).trans (by linarith)
+      exact (hd.trans (mul_le_mul_of_nonneg_right hsqrt hDia)).trans
+        ((le_add_of_nonneg_right zero_le_one).trans hbuffer)
     change riemannianEDistOf (W.model.S.base.metric 0) W.model.basepoint (Phi z) ≤ _
     rw [← ENNReal.ofReal_toReal (riemannianEDistOf_ne_top
       (W.model.S.base.metric 0) W.model.basepoint (Phi z))]

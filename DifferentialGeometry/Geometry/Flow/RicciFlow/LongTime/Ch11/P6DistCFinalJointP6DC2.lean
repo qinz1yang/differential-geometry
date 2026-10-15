@@ -421,12 +421,57 @@ theorem false_of_jointPrefix_final_condCW_P6DC2 :
   intro P g F q T₀ Qt hgapJF_condCW A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn
     pT aSeed haT hclock h1 hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin
     hwin' hroomT hradii hQρ hroom hball hdistσ hfin hlt
-  obtain ⟨Ctime₀, phi, Q, T₀K, p, pF, recordsK, a₀, ⟨recordsF⟩, hphi, hHI, hcanK, hδF, hacc, hrad,
-    hord, hscaleK, hbirthA, hpinchK0, hpinchF, hslabK, hderF, hT₀a, hQR', hnotK, ⟨κd, hκd, hvolK⟩,
-    ⟨aP, haP, hpinL⟩, hsepF, ha₀pos, hscalW, ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩, hclosG, hclosGF⟩ :=
+  obtain ⟨Ctime₀, phi, Q, T₀K, p, pF, recordsK, a₀, hdata⟩ :=
     hgapJF_condCW A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm hT₀l
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ
       hroom hball hdistσ hfin hlt
+  obtain ⟨recordsF⟩ := hdata.1
+  have hdata := hdata.2
+  have hphi := hdata.1
+  have hdata := hdata.2
+  have hHI := hdata.1
+  have hdata := hdata.2
+  have hcanK := hdata.1
+  have hdata := hdata.2
+  have hδF := hdata.1
+  have hdata := hdata.2
+  have hacc := hdata.1
+  have hdata := hdata.2
+  have hrad := hdata.1
+  have hdata := hdata.2
+  have hord := hdata.1
+  have hdata := hdata.2
+  have hscaleK := hdata.1
+  have hdata := hdata.2
+  have hbirthA := hdata.1
+  have hdata := hdata.2
+  have hpinchK0 := hdata.1
+  have hdata := hdata.2
+  have hpinchF := hdata.1
+  have hdata := hdata.2
+  have hslabK := hdata.1
+  have hdata := hdata.2
+  have hderF := hdata.1
+  have hdata := hdata.2
+  have hT₀a := hdata.1
+  have hdata := hdata.2
+  have hQR' := hdata.1
+  have hdata := hdata.2
+  have hnotK := hdata.1
+  have hdata := hdata.2
+  obtain ⟨κd, hκd, hvolK⟩ := hdata.1
+  have hdata := hdata.2
+  obtain ⟨aP, haP, hpinL⟩ := hdata.1
+  have hdata := hdata.2
+  have hsepF := hdata.1
+  have hdata := hdata.2
+  have ha₀pos := hdata.1
+  have hdata := hdata.2
+  have hscalW := hdata.1
+  have hdata := hdata.2
+  obtain ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩ := hdata.1
+  have hclosG := hdata.2.1
+  have hclosGF := hdata.2.2
   have hdistW := ObservedHistory.hdistW_final_of_scalW_P6FC Kh Tn aSeed σ haT hsT has pT seedTrace
     y R L hRpos hL hsm hclock hRr hwin recordsF ha₀pos hHI hfin hscalW
   have htime' : ∀ n, 2 * (1 : ℝ) ^ 2 < (Tn n : ℝ) := fun n => by

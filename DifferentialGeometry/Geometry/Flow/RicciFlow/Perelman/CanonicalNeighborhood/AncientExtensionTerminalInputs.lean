@@ -92,15 +92,23 @@ theorem exists_scalar_le_of_mem_recenteredBall_of_localPropagation {kappa : ℝ}
   obtain ⟨epsStar, hepsStar, hprop⟩ := hlocal
   refine ⟨epsStar, hepsStar, fun eps heps hle sigma hsigma Phi hPhi A hA => ?_⟩
   have hPhi0 : 0 < Phi 0 := hPhi.pos 0
-  have hLam : 0 < 1 + max A (6 * Phi 0) := by linarith [le_max_right A (6 * Phi 0)]
-  refine ⟨4 * (1 + max A (6 * Phi 0)), by linarith, fun X => ?_⟩
+  have hLam : 0 < 1 + max A (6 * Phi 0) :=
+    add_pos zero_lt_one (lt_of_lt_of_le hA (le_max_left A (6 * Phi 0)))
+  refine ⟨4 * (1 + max A (6 * Phi 0)), mul_pos (by norm_num) hLam, fun X => ?_⟩
   filter_upwards [hprop eps heps hle sigma hsigma Phi hPhi X,
     X.scale_tendsto.eventually (Filter.eventually_ge_atTop (1 : ℝ))] with i hcyl hscale
   intro s hs z y hz hd
   have hdim3 : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   have hcarrier : s ∈ (X.interval i).carrier := by
     rw [X.carrier_eq i]
-    exact ⟨by linarith [X.depth_pos i, hs.1], hs.2⟩
+    have hdepth : 0 ≤ X.depth i := (X.depth_pos i).le
+    have hhalf : X.depth i / 2 ≤ X.depth i := div_le_self hdepth (by norm_num)
+    have hdouble : X.depth i ≤ 2 * X.depth i := by
+      simpa only [add_zero, two_mul] using
+        (add_le_add le_rfl hdepth : X.depth i + 0 ≤ X.depth i + X.depth i)
+    have hstart : -(2 * X.depth i) ≤ s :=
+      le_trans (neg_le_neg (le_trans hhalf hdouble)) hs.1
+    exact ⟨by simpa only [neg_mul] using hstart, hs.2⟩
   have hlow : -6 * Phi 0 ≤ (X.term i).S.scalar s z := by
     have h := neg_six_mul_phi_zero_le_scalar (hPhi.rescale (X.scale_pos i))
       (X.pinching i) hdim3 hcarrier z
@@ -109,14 +117,17 @@ theorem exists_scalar_le_of_mem_recenteredBall_of_localPropagation {kappa : ℝ}
     rw [hres] at h
     have hinv : (X.scale i)⁻¹ * Phi 0 ≤ Phi 0 := by
       have h1 : (X.scale i)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hscale
-      nlinarith [hPhi0]
-    linarith
+      simpa only [one_mul] using mul_le_mul_of_nonneg_right h1 hPhi0.le
+    exact le_trans (mul_le_mul_of_nonpos_left hinv (by norm_num : (-6 : ℝ) ≤ 0))
+      (by simpa only [neg_mul] using h)
   have hL : 1 + |(X.term i).S.scalar s z| ≤ 1 + max A (6 * Phi 0) := by
     have habs : |(X.term i).S.scalar s z| ≤ max A (6 * Phi 0) :=
-      abs_le.mpr ⟨by linarith [le_max_right A (6 * Phi 0), hlow],
+      abs_le.mpr ⟨le_trans (neg_le_neg (le_max_right A (6 * Phi 0)))
+          (by simpa only [neg_mul] using hlow),
         le_trans hz (le_max_left A (6 * Phi 0))⟩
-    linarith
-  have hLpos : 0 < 1 + |(X.term i).S.scalar s z| := by positivity
+    exact add_le_add le_rfl habs
+  have hLpos : 0 < 1 + |(X.term i).S.scalar s z| :=
+    add_pos_of_pos_of_nonneg zero_lt_one (abs_nonneg _)
   have hrad : c / Real.sqrt (1 + max A (6 * Phi 0)) ≤
       c / Real.sqrt (1 + |(X.term i).S.scalar s z|) :=
     div_le_div_of_nonneg_left hc.le (Real.sqrt_pos.mpr hLpos) (Real.sqrt_le_sqrt hL)
@@ -132,9 +143,9 @@ theorem exists_scalar_le_of_mem_recenteredBall_of_localPropagation {kappa : ℝ}
         (by simpa only [metricDistance] using hd)
     · refine ⟨?_, le_rfl⟩
       have hcL : 0 < c / (1 + |(X.term i).S.scalar s z|) := div_pos hc hLpos
-      linarith
+      exact sub_le_self s hcL.le
   obtain ⟨-, hbound⟩ := hcyl s hs z
-  exact le_trans (hbound y s hmem) (by linarith)
+  exact le_trans (hbound y s hmem) (mul_le_mul_of_nonneg_left hL (by norm_num))
 
 def RecenteredScalarBoundBeyondRadius (kappa sigma : ℝ) (Phi : ℝ → ℝ) (c : ℝ) : Prop :=
   ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →

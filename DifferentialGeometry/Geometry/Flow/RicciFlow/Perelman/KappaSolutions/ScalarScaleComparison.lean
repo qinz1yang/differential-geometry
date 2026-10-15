@@ -167,12 +167,12 @@ theorem scalar_spatial_scale_comparison {η : ℝ} (hη : 0 < η)
       2 * (Real.sqrt (metricScalarAt (I := I) g y))⁻¹ := by
     have hm := mul_le_mul_of_nonneg_left hhigh hη.le
     rw [hcancel1, hcancel2] at hm
-    linarith
+    linarith only [hm]
   have h2 : 2 * (Real.sqrt (metricScalarAt (I := I) g y))⁻¹ ≤
       3 * (Real.sqrt (metricScalarAt (I := I) g x))⁻¹ := by
     have hm := mul_le_mul_of_nonneg_left hlow hη.le
     rw [hcancel1, mul_neg, hcancel2] at hm
-    linarith
+    linarith only [hm]
   have hprod : 0 < Real.sqrt (metricScalarAt (I := I) g x) *
       Real.sqrt (metricScalarAt (I := I) g y) := mul_pos hax hby
   have hyle : Real.sqrt (metricScalarAt (I := I) g y) ≤
@@ -204,8 +204,8 @@ theorem scalar_spatial_scale_comparison {η : ℝ} (hη : 0 < η)
       Real.sqrt (metricScalarAt (I := I) g y) = metricScalarAt (I := I) g y :=
     Real.mul_self_sqrt (hpos y).le
   constructor
-  · nlinarith [hyge, hax, hby, hxsq, hysq]
-  · nlinarith [hyle, hax, hby, hxsq, hysq]
+  · nlinarith only [hyge, hax, hby, hxsq, hysq]
+  · nlinarith only [hyle, hax, hby, hxsq, hysq]
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem scalarDifferential_eq_mfderiv_metricScalarAt

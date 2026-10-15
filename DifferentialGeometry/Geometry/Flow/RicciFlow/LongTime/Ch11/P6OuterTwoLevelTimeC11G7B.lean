@@ -300,9 +300,13 @@ theorem outerTwoLevelTime_C11G7B :
   obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, -, hB⟩ :=
     canonicalLateTimeCore_of_jointD_coarse_C11G7B.{u}
   refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, ?_⟩
-  intro ε P g pB Γ Γf Cdist cMax Dstar εReserve Tw hS hfine hΓ hs hW F q hF hq C1 C2 Ctime hC1e
-    hC2e hCt hCco Ctime₀ T₀ Qt hT₀m hQm hgap hrest
-  subst hΓ hC1e hC2e
+  intro ε P g pB Γ Γf Cdist cMax Dstar εReserve Tw hS hfine hΓ
+  subst hΓ
+  intro hs hW F q hF hq C1 C2 Ctime hC1e
+  subst hC1e
+  intro hC2e
+  subst hC2e
+  intro hCt hCco Ctime₀ T₀ Qt hT₀m hQm hgap hrest
   obtain ⟨-, hε1, hεW, hw, hn, hc⟩ := GC.LongTime.Ch11.joint_gates_of_closedBirth_CXOU2.{u} hs hW
   obtain ⟨-, hB'⟩ := hB Γ.epsilon Γ.epsilon_pos hε1 hεW hw hn hc
   obtain ⟨hanti, hcan, -, hder⟩ := GC.LongTime.Ch11.outerSupply_twoLevel_C11G2 hS hfine F q hF hq

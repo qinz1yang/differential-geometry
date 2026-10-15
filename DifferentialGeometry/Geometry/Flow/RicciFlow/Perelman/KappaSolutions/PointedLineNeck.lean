@@ -59,8 +59,7 @@ theorem pointedAncientKappaLimit_normalized_cylinder_of_intrinsic_line
           (2 * (A.extinctionTime - t)) *
             (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner y v w + a * b := by
       have heq : (d : SpatialNeckCylinder → F.M) = A.projection := funext hd
-      rw [heq]
-      exact A.projection_metric
+      exact heq.symm ▸ A.projection_metric
     have hbase : metricScalarAt (F.S.family.metric 0) F.basepoint = 1 :=
       pointedScalar_base_eq_of_metricCG_canonical_domains C hcanonical
         (fun k => hscalar (subseq k))

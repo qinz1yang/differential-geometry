@@ -482,29 +482,8 @@ private lemma exists_eLpNorm_transportFun_bound
             (chartLebesgueMeasure (I := I) (M := M) α) := by
     have h_transport_meas : AEStronglyMeasurable
         (transportFun (I := I) (M := M) r s β α P₀ Q f)
-        (chartLebesgueMeasure (I := I) (M := M) α) := by
-      rw [transportFun_eq_indicator (I := I) (M := M) r s β α P₀ Q D f]
-      rw [aestronglyMeasurable_indicator_iff
-        (Ωαβ_measurableSet (I := I) (M := M) r s β α P₀ Q D),
-        chartLebesgueMeasure_restrict_Ωαβ (I := I) (M := M) r s β α P₀ Q D]
-      have h_coeff : AEStronglyMeasurable
-          (transportCoeffPushed (I := I) (M := M) r s β α P₀ Q)
-          ((volume : Measure EuclN).restrict D.Ωαβ) := by
-        have h := aestronglyMeasurable_transportCoeffPushed
-          (I := I) (M := M) r s β α P₀ Q
-        rw [← chartLebesgueMeasure_restrict_Ωαβ
-          (I := I) (M := M) r s β α P₀ Q D]
-        exact h.restrict
-      have h_f_meas : AEStronglyMeasurable (f : EuclN → ℝ)
-          ((volume : Measure EuclN).restrict D.Ωβα) :=
-        (Lp.aestronglyMeasurable f).mono_measure
-          (by rw [chartLebesgueMeasure]
-              exact Measure.restrict_mono D.hΩβα_subset_target le_rfl)
-      have h_comp : AEStronglyMeasurable
-          (fun y => (f : EuclN → ℝ) (D.Φ.toFun y))
-          ((volume : Measure EuclN).restrict D.Ωαβ) :=
-        h_f_meas.comp_quasiMeasurePreserving D.Φ.toFun_quasiMeasurePreserving
-      exact h_coeff.mul h_comp
+        (chartLebesgueMeasure (I := I) (M := M) α) :=
+      aestronglyMeasurable_transportFun (I := I) (M := M) r s β α P₀ Q D f
     refine (eLpNorm_mono_ae
       h_transport_meas
       (Filter.Eventually.of_forall h_pointwise)).trans ?_

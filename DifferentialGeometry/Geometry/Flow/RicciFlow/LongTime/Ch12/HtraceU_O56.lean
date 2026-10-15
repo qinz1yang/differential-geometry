@@ -328,7 +328,7 @@ theorem htrace_U_O56 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   rw [hDeq]
   intro hw
   refine h4 n ⟨mn n, ?_⟩
-  simp only [kcapPt_O29, hA, ↓reduceDIte]
+  rw [kcapPt_O29, dif_pos hA]
   exact ⟨(s n).time, hT'le, le_rfl, p, records,
     ⟨hpd, hpn, hpf, hpc, hRp, fun i hi b => hlink _ _ b⟩, hw⟩
 

@@ -285,31 +285,23 @@ theorem exists_uniform_finiteFullPreparedMetric_window_flow_curvature_derivative
               ENNReal.ofReal (ρ / 8) → nablaKRm04NormSqIntrinsic H.S k t x ≤ C) ∧
           ∀ k ≤ N, ∀ t ∈ Icc 0 τ, ∀ x : standardCapWindow D, ‖x.val‖ ≤ ρ / 32 →
             nablaKRm04NormSqIntrinsic L k t x ≤ C := by
-  obtain ⟨τ, C, hτ, hC, hproduce⟩ :=
-    exists_uniform_finiteFullPreparedMetric_flow_curvature_derivative_bound N ρ P B hρ hP
-  refine ⟨τ, C, hτ, hC, ?_⟩
+  refine (exists_uniform_finiteFullPreparedMetric_flow_curvature_derivative_bound
+    N ρ P B hρ hP).elim fun τ hτC => hτC.elim fun C hbounds => ?_
+  refine ⟨τ, C, hbounds.1, hbounds.2.1, ?_⟩
   intro E H M _ _ _ _ _ I _ _ _ _ _ ι _ precision hδ f hf hdisj hs U g R hRet
     c hc x₀ order d₀ hOriginal k' hrec d hmap hside A D ε hA m w _ b heps hm hρD
-  let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace ModelGE3 (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
-  let : IsManifold (𝓡 3) ∞ (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
-  let : T2Space (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
-  let : SigmaCompactSpace (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
-  let : SigmaCompactSpace (finiteCapRetained transitionEnd_pos hδ f hf hdisj R) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) ((finiteCapRetained transitionEnd_pos hδ f hf hdisj R)).isOpen)
-  let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
-  let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
-  let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
-  dsimp only
-  intro hcompact a ha hfixed hscalar
-  obtain ⟨T, htime, H, hamb⟩ := hproduce I hδ f hf hdisj hs U g R hRet
-    c hc x₀ order d₀ hOriginal hrec d hmap hside w b heps hm hρD a ha hfixed hscalar
-  have hstart : H.S.base.metric 0 = scaleMetric Q (d b).scalar_pos gRet := H.start
-  obtain ⟨L, hL, hLstart, hmetric, hgram⟩ :=
-    finiteFullPreparedMetric_exists_window_pullback_solution I hδ f hf hdisj hs U g R hRet
-      c hc x₀ order d₀ hOriginal hrec d hmap hside w b _ H.S H.isSolution H.start
-  refine ⟨T, htime, H, L, hL, hLstart, hmetric, ?_, hamb, ?_⟩
-  · exact hgram (Icc 0 τ) (fun p i j => (H.joint p i j).mono
+    _ _ _ _ _ _ gRet F Q hcompact a ha hfixed hscalar
+  refine (hbounds.2.2 I hδ f hf hdisj hs U g R hRet
+    c hc x₀ order d₀ hOriginal hrec d hmap hside w b heps hm hρD a ha hfixed hscalar).elim
+    fun T hflow => hflow.2.elim fun H hamb => ?_
+  have htime := hflow.1
+  have hstart := H.start
+  change H.S.base.metric 0 = _ at hstart
+  refine (finiteFullPreparedMetric_exists_window_pullback_solution
+    I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w b
+    _ H.S H.isSolution H.start).elim fun L hwindow => ?_
+  refine ⟨T, htime, H, L, hwindow.1, hwindow.2.1, hwindow.2.2.1, ?_, hamb, ?_⟩
+  · exact hwindow.2.2.2 (Icc 0 τ) (fun p i j => (H.joint p i j).mono
       (fun q hq => ⟨⟨hq.1.1, hq.1.2.trans_lt htime⟩, hq.2⟩))
   · intro k hk t ht x hx
     let Φ := F ∘ (w b).window
@@ -318,13 +310,13 @@ theorem exists_uniform_finiteFullPreparedMetric_window_flow_curvature_derivative
     have hΦ : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ Φ :=
       fun q => ((w b).properties.window_local q).comp (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R) (hF ((w b).window q))
     rw [nablaKRm04NormSqIntrinsic_eq_of_pullback_inner H.S L Φ hΦ t k x
-      (hmetric t)]
+      (hwindow.2.2.1 t)]
     apply hamb k hk t ht (Φ x)
     rw [hstart]
-    have hρsmall : ρ / 8 < D := (by linarith : ρ / 8 < ρ).trans hρD
+    have hρsmall : ρ / 8 < D := (div_lt_self hρ (by norm_num : (1 : ℝ) < 8)).trans hρD
     have himage := finiteFullPreparedMetric_window_image_subset_normalized_tip_ball
       I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w b
-      heps (by positivity : 0 < ρ / 8) hρsmall
+      heps (div_pos hρ (by norm_num : (0 : ℝ) < 8)) hρsmall
       (show Φ x ∈ Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ (ρ / 8) / 4} from
         ⟨x, by change ‖x.val‖ ≤ (ρ / 8) / 4; simpa only [show (ρ / 8) / 4 = ρ / 32 by ring] using hx, rfl⟩)
     exact himage.le

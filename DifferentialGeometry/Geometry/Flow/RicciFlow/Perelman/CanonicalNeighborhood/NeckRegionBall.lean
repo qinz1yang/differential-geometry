@@ -231,9 +231,9 @@ theorem StrongNeck.region_subset_ball {D : RealTimeInterval}
     nk.region ⊆ riemannianBallOf (S.base.metric t) x (17 / Real.sqrt (S.scalar t x)) := by
   have hslab : (univ : Set (Sphere 2)) ×ˢ Icc (-10 : ℝ) 10 ⊆ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ := by
     have hi : (10 : ℝ) < eps⁻¹ := (lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr
-      (by linarith [nk.eps_small])
+      (by linarith only [nk.eps_small])
     intro y hy
-    exact ⟨hy.1, by constructor <;> linarith [hy.2.1, hy.2.2]⟩
+    exact ⟨hy.1, by constructor <;> linarith only [hi, hy.2.1, hy.2.2]⟩
   have hQ := Real.sqrt_pos.mpr nk.Q_pos
   have heq := riemannianBallOf_scaleMetric (S.scalar t x) nk.Q_pos (S.base.metric t) x
     (17 / Real.sqrt (S.scalar t x))
@@ -252,14 +252,14 @@ theorem StrongNeck.region_subset_ball {D : RealTimeInterval}
       rw [neck_outer_edist_comm]
       exact haxis.trans (ENNReal.ofReal_le_ofReal (by
         have habs : |z| ≤ 10 := abs_le.mpr hz.2
-        nlinarith [Real.sqrt_nonneg (1 + eps)]))
+        nlinarith only [habs, Real.sqrt_nonneg (1 + eps)]))
     apply (htri.trans (add_le_add htrans hax)).trans_eq
     rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
     congr 1
     ring
   have hbound : 16 * Real.sqrt (1 + eps) < 17 := by
-    have hs := Real.sq_sqrt (by linarith [nk.eps_pos] : 0 ≤ 1 + eps)
-    nlinarith [nk.eps_small, Real.sqrt_nonneg (1 + eps)]
+    have hs := Real.sq_sqrt (by linarith only [nk.eps_pos] : 0 ≤ 1 + eps)
+    nlinarith only [hs, nk.eps_small, Real.sqrt_nonneg (1 + eps)]
   have hfinal := hb.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr hbound)
   change nk.map (p, z) ∈ riemannianBallOf (S.base.metric t) x _
   rw [← heq]

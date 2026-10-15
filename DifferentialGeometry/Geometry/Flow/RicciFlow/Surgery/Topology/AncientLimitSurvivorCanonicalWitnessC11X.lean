@@ -98,21 +98,29 @@ theorem eventually_exists_canonicalWitness_survivor_of_normalized_local_flow_lim
   set rad : ℝ := modelRadius δ
   have hT : 0 < T := inv_pos.mpr hδ
   have hrad : 0 < rad := inv_pos.mpr (Real.sqrt_pos.mpr hδ)
-  have hθ : (0 : ℝ) ≤ T + 1 := by positivity
+  have hθ : (0 : ℝ) ≤ T + 1 := hT.le.trans (le_add_of_nonneg_right zero_le_one)
   obtain ⟨k, hk⟩ := exists_nat_gt (2 * (rad + 1) + T + 1 + 2 * C)
   have hk1 : ((k + 1 : ℕ) : ℝ) = (k : ℝ) + 1 := by push_cast; ring
   have hk2 : ((k + 2 : ℕ) : ℝ) = (k : ℝ) + 2 := by push_cast; ring
   have hk3 : ((k + 3 : ℕ) : ℝ) = (k : ℝ) + 3 := by push_cast; ring
-  refine ⟨k, by rw [hk3]; linarith, ?_⟩
+  have hTk1 : T < ((k + 1 : ℕ) : ℝ) := by
+    rw [hk1]
+    linarith only [hk, hrad, hC]
+  have hTk2 : T + 1 < ((k + 2 : ℕ) : ℝ) := by
+    rw [hk2]
+    linarith only [hTk1, hk1]
+  have hTk2' : T < ((k + 2 : ℕ) : ℝ) :=
+    (lt_add_of_pos_right T zero_lt_one).trans hTk2
+  refine ⟨k, by rw [hk3]; linarith only [hk, hT, hrad], ?_⟩
   have hKV : riemannianClosedBallOf P.metric P.basepoint (rad + 1) ⊆ (V k : Set P.M) := by
     rw [hV k]
     intro y hy
     refine lt_of_le_of_lt hy ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).2 ?_)
     rw [hk1]
-    linarith
+    linarith only [hk, hT, hC]
   have hKsub : riemannianClosedBallOf P.metric P.basepoint rad ⊆
       riemannianClosedBallOf P.metric P.basepoint (rad + 1) :=
-    riemannianClosedBallOf_mono _ _ (by linarith)
+    riemannianClosedBallOf_mono _ _ (le_add_of_nonneg_right zero_le_one)
   have hcomplete : DifferentialGeometry.RiemannianMetricComplete (I := I3) P.metric :=
     ⟨MetricComplete.complete P hPc⟩
   have hKc : IsCompact (riemannianClosedBallOf P.metric P.basepoint rad) :=
@@ -170,9 +178,11 @@ theorem eventually_exists_canonicalWitness_survivor_of_normalized_local_flow_lim
   have hSw : ∀ i, IsSolutionOn (Sw i) := fun i =>
     (isSolutionOn_timeRestrict
       (D' := RealTimeInterval.closed (-(T + 1)) 0 (neg_nonpos.mpr hθ)) (hi₀ _ (hm i)).2.1
-      (fun s (hs : s ∈ Icc (-(T + 1)) 0) => (⟨by rw [hk2]; linarith [hs.1], hs.2⟩ :
+      (fun s (hs : s ∈ Icc (-(T + 1)) 0) =>
+        (⟨(neg_lt_neg hTk2).le.trans hs.1, hs.2⟩ :
         s ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0))
-      (fun s (hs : s ∈ Ioo (-(T + 1)) 0) => (⟨by rw [hk2]; linarith [hs.1], hs.2⟩ :
+      (fun s (hs : s ∈ Ioo (-(T + 1)) 0) =>
+        (⟨(neg_lt_neg hTk2).trans hs.1, hs.2⟩ :
         s ∈ Ioo (-((k + 2 : ℕ) : ℝ)) 0))).localPullback _ _
   let Glim : SolutionOn (I := I3) (M := P.M)
       (RealTimeInterval.closed (-(T + 1)) 0 (neg_nonpos.mpr hθ)) :=
@@ -197,13 +207,14 @@ theorem eventually_exists_canonicalWitness_survivor_of_normalized_local_flow_lim
     intro K hK r e he
     obtain ⟨j₀, hj⟩ := hconv k K hK r e he
     refine ⟨j₀, fun i hi s hs => ?_⟩
-    obtain ⟨_, hb⟩ := hj (i + i₀) (by omega)
-    exact hb s ⟨by rw [hk1]; linarith [hs.1], hs.2⟩
+    obtain ⟨_, hb⟩ := hj (i + i₀) (hi.trans (Nat.le_add_right i i₀))
+    exact hb s ⟨(neg_lt_neg hTk1).le.trans hs.1, hs.2⟩
   have hcmp := eventually_metricComparisonOn_of_local_flow_convergence (V k) Sw hSw Glim hGlim
-    (a := -(T + 1)) (c := -T) (b := 0) (by linarith) (by linarith) rfl (fun _ hx => hx)
+    (a := -(T + 1)) (c := -T) (b := 0) (by linarith only) (by linarith only [hT])
+    rfl (fun _ hx => hx)
     (P.metric.restrictOpen (V k)) hconvW (fun i => h k (f (m i)))
     (fun i => (E i : P.M → W k (f (m i)))) hpair
-    (uniqueDiffOn_Icc (show -T < 0 by linarith)) subset_rfl hKc (hKsub.trans hKV)
+    (uniqueDiffOn_Icc (neg_neg_of_pos hT)) subset_rfl hKc (hKsub.trans hKV)
     (modelOrder δ) hδ
   have hwit : ∀ i, Nonempty (MetricComparisonOn Glim.base.metric (h k (f (m i)))
       (E i : P.M → W k (f (m i)))
@@ -232,7 +243,8 @@ theorem eventually_exists_canonicalWitness_survivor_of_normalized_local_flow_lim
       intro w hw
       have hamb := lt_of_le_of_lt (riemannianEDistOf_le_restrictOpen _ _ ⟨_, hyW i⟩ w) hw
       have hwT : (w : (X.obj (f (m i))).M) ∈ (F.partialDiffeomorph (m i)).target :=
-        (hi₀ _ (hm i)).2.2.2 (le_trans hamb.le (ENNReal.ofReal_le_ofReal (by linarith)))
+        (hi₀ _ (hm i)).2.2.2
+          (le_trans hamb.le (ENNReal.ofReal_le_ofReal (sub_le_self _ zero_le_one)))
       have hzw := (F.partialDiffeomorph (m i)).toPartialEquiv.right_inv hwT
       have hmem : (F.partialDiffeomorph (m i))
           ((F.partialDiffeomorph (m i)).toPartialEquiv.symm w) ∈ W k (f (m i)) := by
@@ -245,7 +257,8 @@ theorem eventually_exists_canonicalWitness_survivor_of_normalized_local_flow_lim
       rw [opensInclusion_symm_apply _ _ hmem]
       exact Subtype.ext hzw
     let Wit := windowedModelWitnessOfLimitComparison hL (h k (f (m i)))
-      ⟨_, hyW i⟩ hQ1 (κ := κ) hδ hδ1 (by rw [hk2]; linarith) P G hG hG0 hanc hbase (E i)
+      ⟨_, hyW i⟩ hQ1 (κ := κ) hδ hδ1
+      (by linarith only [hTk2']) P G hG hG0 hanc hbase (E i)
       (hKV.trans (hsrcE i))
       ((hEφ i ⟨_, hbV⟩).trans
         (Subtype.ext ((hφF k (m i) (hNk i) ⟨_, hbV⟩).trans (F.basepoint_map (m i))))) cmp hcapW
@@ -255,12 +268,13 @@ theorem eventually_exists_canonicalWitness_survivor_of_normalized_local_flow_lim
         (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 hL).regular := by
       rw [hQ1, mul_one]
       intro s hs
-      exact ⟨by rw [hk2]; linarith [hs.1], hs.2⟩
+      exact ⟨by linarith only [hTk2', hs.1], hs.2⟩
     exact ⟨hyW i, htr κ (W k (f (m i))) _ _ (hi₀ _ (hm i)).2.1 δ _ 0 Wit le_rfl hregh o⟩
   obtain ⟨i₁, hi₁⟩ := eventually_atTop.1 (hcmp.mono fun i hi => hwit i hi)
   refine eventually_atTop.2 ⟨i₁ + i₀, fun i hi => ?_⟩
-  obtain ⟨l, rfl⟩ : ∃ l, i = l + i₀ := ⟨i - i₀, by omega⟩
-  exact hi₁ l (by omega)
+  obtain ⟨l, rfl⟩ : ∃ l, i = l + i₀ :=
+    ⟨i - i₀, (Nat.sub_add_cancel ((Nat.le_add_left i₀ i₁).trans hi)).symm⟩
+  exact hi₁ l (Nat.le_of_add_le_add_right hi)
 
 end Limit
 

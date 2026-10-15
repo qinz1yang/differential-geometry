@@ -34,20 +34,23 @@ theorem SpatialNeck.disjoint_central_spheres_of_edist_gt
   apply Set.disjoint_left.mpr
   intro z hz₀ hz₁
   have hratio := nk₀.cylindricalChart.scale_ratio_of_metricCloseOn nk₁.cylindricalChart g
-    eps (by linarith) nk₀.cylindricalChart_metricCloseOn nk₁.cylindricalChart_metricCloseOn z
+    eps (by linarith only [hsmall]) nk₀.cylindricalChart_metricCloseOn nk₁.cylindricalChart_metricCloseOn z
     (central_sphere_mem_region nk₀ hz₀) (central_sphere_mem_region nk₁ hz₁)
   change |metricScalarAt g x / metricScalarAt g y - 1| ≤ 17292 * eps at hratio
   have hQ : metricScalarAt g x ≤ 4 * metricScalarAt g y := by
     have hh : metricScalarAt g x / metricScalarAt g y ≤ 4 := by
-      linarith [(abs_le.mp hratio).2]
+      linarith only [hsmall, (abs_le.mp hratio).2]
     exact (div_le_iff₀ nk₁.Q_pos).mp hh
   have hsQ : Real.sqrt (metricScalarAt g x) ≤ 2 * Real.sqrt (metricScalarAt g y) := by
-    have hx := Real.sq_sqrt nk₀.Q_pos.le
-    have hy := Real.sq_sqrt nk₁.Q_pos.le
-    nlinarith [Real.sqrt_nonneg (metricScalarAt g x), Real.sqrt_nonneg (metricScalarAt g y)]
+    calc
+      Real.sqrt (metricScalarAt g x) ≤ Real.sqrt (4 * metricScalarAt g y) :=
+        Real.sqrt_le_sqrt hQ
+      _ = 2 * Real.sqrt (metricScalarAt g y) := by
+        rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 4)]
+        norm_num
   have hdiv : 7 / Real.sqrt (metricScalarAt g y) ≤ 14 / Real.sqrt (metricScalarAt g x) := by
     apply (div_le_div_iff₀ (Real.sqrt_pos.mpr nk₁.Q_pos) (Real.sqrt_pos.mpr nk₀.Q_pos)).mpr
-    linarith
+    linarith only [hsQ]
   have hother := (nk₁.central_sphere_subset_closedBall hz₁).trans (ENNReal.ofReal_le_ofReal hdiv)
   rw [riemannianEDistOf_comm g y z] at hother
   have hh := (riemannianEDistOf_triangle g x z y).trans

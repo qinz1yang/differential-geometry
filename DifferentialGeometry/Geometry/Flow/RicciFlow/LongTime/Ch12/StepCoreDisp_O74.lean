@@ -99,6 +99,9 @@ theorem step_core_disp_O74
           (∀ μ ∈ Icc (0 : ℝ) 1, ∀ p : H.Carrier,
             riemannianEDistOf H.metric p (E (μ, p)) ≤ ENNReal.ofReal ε) := by
   classical
+  have hWid : withS99% H as hE', ∀ (X : ∀ p : H.Carrier, TangentSpace (𝓡 3) p) (t : ℝ)
+      (y : H.Carrier), X y = 0 → scaledExp_S15 H.metric hE' X t y = y :=
+    withS99% H as hE', fun X t y hy => scaledExp_zero_field_S102 H.metric hE' X t hy
   have hcb : ∀ r : ℝ, IsCompact (riemannianClosedBallOf H.metric H.basepoint r) :=
     fun r => isCompact_closedBall_S98 H r
   have hbo : ∀ r : ℝ, IsOpen (riemannianBallOf H.metric H.basepoint r) :=
@@ -112,23 +115,25 @@ theorem step_core_disp_O74
   obtain ⟨A, hA⟩ := exists_ckAtlas_cover_O54 (I := 𝓡 3) (hcb (4 * R))
   have hDD1 : riemannianClosedBallOf H.metric H.basepoint (5 / 2 * R) ⊆
       riemannianClosedBallOf H.metric H.basepoint (3 * R) :=
-    riemannianClosedBallOf_mono _ _ (by linarith)
+    riemannianClosedBallOf_mono _ _ (by linarith only [hR])
   have hD12 : riemannianClosedBallOf H.metric H.basepoint (3 * R) ⊆
       interior (riemannianClosedBallOf H.metric H.basepoint (7 / 2 * R)) :=
-    (hsub _ (13 / 4 * R) (by positivity) (by linarith)).trans
-      (interior_maximal ((hbc (13 / 4 * R)).trans (riemannianClosedBallOf_mono _ _ (by linarith)))
+    (hsub _ (13 / 4 * R) (by positivity) (by linarith only [hR])).trans
+      (interior_maximal ((hbc (13 / 4 * R)).trans
+        (riemannianClosedBallOf_mono _ _ (by linarith only [hR])))
         (hbo _))
   have hD2D' : riemannianClosedBallOf H.metric H.basepoint (7 / 2 * R) ⊆
       riemannianClosedBallOf H.metric H.basepoint (4 * R) :=
-    riemannianClosedBallOf_mono _ _ (by linarith)
+    riemannianClosedBallOf_mono _ _ (by linarith only [hR])
   have hD2V : riemannianClosedBallOf H.metric H.basepoint (7 / 2 * R) ⊆
-      riemannianBallOf H.metric H.basepoint (4 * R) := hsub _ _ (by positivity) (by linarith)
+      riemannianBallOf H.metric H.basepoint (4 * R) :=
+    hsub _ _ (by positivity) (by linarith only [hR])
   let Bop : Opens H.Carrier := ⟨riemannianBallOf H.metric H.basepoint (4 * R), hbo _⟩
   obtain ⟨ε₀, hε₀, hGA⟩ := step_isotopy_O50 H (hchart_S112 H) A
     (riemannianClosedBallOf H.metric H.basepoint (4 * R)) Bop (hcb _) (hbc _) hA k hε
   obtain ⟨O, hO, hD2O, hOV, ρx, hρx, hmain⟩ := hCX3ext_v4_S120 H A (hcb (5 / 2 * R)) (hcb (3 * R))
     (hcb (7 / 2 * R)) hDD1 hD12 (hD2D'.trans hA) (hbo (4 * R)) hD2V (k + 1) (by omega)
-  have hεx : 0 < min ε₀ (min ε (R / 2)) := lt_min hε₀ (lt_min hε (by linarith))
+  have hεx : 0 < min ε₀ (min ε (R / 2)) := lt_min hε₀ (lt_min hε (by linarith only [hR]))
   have hεx₀ : min ε₀ (min ε (R / 2)) ≤ ε₀ := min_le_left _ _
   have hεxε : min ε₀ (min ε (R / 2)) ≤ ε := (min_le_right _ _).trans (min_le_left _ _)
   have hεxR : min ε₀ (min ε (R / 2)) ≤ R / 2 := (min_le_right _ _).trans (min_le_right _ _)
@@ -146,10 +151,8 @@ theorem step_core_disp_O74
       (fun p hp => hΦd p (hOOc hp)) (fun i x hx hxD => hΦck i x hx (hD2D' hxD))
   have hDOc : riemannianClosedBallOf H.metric H.basepoint (5 / 2 * R) ⊆
       riemannianBallOf H.metric H.basepoint R₂ :=
-    (riemannianClosedBallOf_mono _ _ (by linarith : 5 / 2 * R ≤ 4 * R)).trans (hD'Oc.trans hOcB)
-  have hWid : withS99% H as hE', ∀ (X : ∀ p : H.Carrier, TangentSpace (𝓡 3) p) (t : ℝ)
-      (y : H.Carrier), X y = 0 → scaledExp_S15 H.metric hE' X t y = y :=
-    withS99% H as hE', fun X t y hy => scaledExp_zero_field_S102 H.metric hE' X t hy
+    (riemannianClosedBallOf_mono _ _ (by linarith only [hR] : 5 / 2 * R ≤ 4 * R)).trans
+      (hD'Oc.trans hOcB)
   obtain ⟨hEsm, hslice, h00, hsuppB, hck, hend⟩ := hGA Ψ _ C
     (riemannianClosedBallOf H.metric H.basepoint (7 / 2 * R))
     (riemannianClosedBallOf H.metric H.basepoint (5 / 2 * R)) f φ U' e hΨ hid hgrp hCc.isClosed
@@ -171,7 +174,7 @@ theorem step_core_disp_O74
           rw [← ENNReal.ofReal_add (by positivity) (by positivity)]; congr 1; ring
   have hy0U' : y₀ ∈ (U' : Set H.Carrier) := hU' (by
     change riemannianEDistOf H.metric y₀ y₀ < ENNReal.ofReal (8 * R₂ + 8)
-    rw [riemannianEDistOf_self]; exact ENNReal.ofReal_pos.2 (by linarith))
+    rw [riemannianEDistOf_self]; exact ENNReal.ofReal_pos.2 (by linarith only [hR₂]))
   have hinj : Set.InjOn φ U' := fun a ha b hb hab =>
     congrArg Subtype.val (hφemb.isEmbedding.injective (a₁ := ⟨a, ha⟩) (a₂ := ⟨b, hb⟩) hab)
   have hbpOc : H.basepoint ∈ Oc := hD'Oc (by

@@ -79,7 +79,8 @@ theorem slimChart_zeroLevel_sphere_or_torus_threshold {Δ σ : ℝ} (hΔ : 1 ≤
             Nonempty ({x // x ∈ ball p (10 ^ 6 * Δ) ∧ c.coord x = 0} ≃ₜ
               (AddCircle (1 : ℝ) × AddCircle (1 : ℝ)))) := by
   by_contra hcon
-  push Not at hcon
+  simp only [not_exists, not_and, not_forall, Classical.not_imp, not_or,
+    not_nonempty_iff] at hcon
   have hK4 : 4 ≤ K := by omega
   choose β hβ0 hβlt M iMet iCh iMan iSig iT2 iCo iCon iRB iRM iCRB g hEnorm o p hvol hcurv hsec
     Y iY y₀ α hD c hneg using fun n : ℕ => hcon (1 / ((n : ℝ) + 1)) (by positivity)

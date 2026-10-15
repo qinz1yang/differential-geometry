@@ -128,36 +128,44 @@ private theorem cylinder_limit_eq_shrinking_of_closed_solution
   have htpos : 0 < t := lt_of_le_of_ne ht.1 (Ne.symm ht0)
   obtain ⟨R₂, hR₂, hRm₂⟩ := shrinkingCylinder_curvature_bound ht1
   have hcomplete₂ : RiemannianMetricComplete (S₂.base.metric (-1)) :=
-    RiemannianMetricComplete.pullbackCross _ cylinderReferenceCopy.equiv.symm
+    RiemannianMetricComplete.pullbackCross (shrinkingCylinderMetric (E := E3) (-1))
+      cylinderReferenceCopy.equiv.symm
       (shrinkingCylinderMetric_complete (E := E3) (-1))
-  have heq := forward_unique_on_closed_slab_of_complete_bounded_curvature_of_buffered_reference
-    S₁ S₂ hS₁ hS₂ (a₀ := -1) (a := 0) (b := t) (by norm_num) htpos
-    (fun s hs => ⟨hs.1, hs.2.trans ht.2⟩)
-    (fun s hs => ⟨hs.1, hs.2.trans_lt ht1⟩)
-    (fun s hs => ⟨hs.1, hs.2.trans_le ht.2⟩)
-    (fun s hs => ⟨hs.1, hs.2.trans ht1⟩)
-    hcomplete₂ hR₁ hR₂
-    (fun s hs q => hRm₁ s ⟨hs.1, hs.2.trans ht.2⟩ q)
-    (by
+  have heq : ∀ s ∈ Icc 0 t, S₁.base.metric s = S₂.base.metric s := by
+    refine forward_unique_on_closed_slab_of_complete_bounded_curvature_of_buffered_reference
+      S₁ S₂ hS₁ hS₂ (a₀ := -1) (a := 0) (b := t) (by norm_num) htpos
+      ?_ ?_ ?_ ?_ hcomplete₂ hR₁ hR₂ ?_ ?_ ?_
+    · intro s hs
+      exact ⟨hs.1, hs.2.trans ht.2⟩
+    · intro s hs
+      exact ⟨hs.1, hs.2.trans_lt ht1⟩
+    · intro s hs
+      exact ⟨hs.1, hs.2.trans_le ht.2⟩
+    · intro s hs
+      exact ⟨hs.1, hs.2.trans ht1⟩
+    · intro s hs q
+      exact hRm₁ s ⟨hs.1, hs.2.trans ht.2⟩ q
+    ·
       intro s hs q
       change normSq0S (Diffeomorph.pullbackMetricCross
         (shrinkingCylinderMetric (E := E3) s) cylinderReferenceCopy.equiv.symm) q 4
         (metricRm04At (Diffeomorph.pullbackMetricCross
           (shrinkingCylinderMetric (E := E3) s) cylinderReferenceCopy.equiv.symm) q) ≤ R₂
       rw [riemannNormSq_cross]
-      exact hRm₂ s hs.2 _)
-    (by change g 0 = Diffeomorph.pullbackMetricCross (shrinkingCylinderMetric (E := E3) 0)
+      exact hRm₂ s hs.2 _
+    · change g 0 = Diffeomorph.pullbackMetricCross (shrinkingCylinderMetric (E := E3) 0)
           cylinderReferenceCopy.equiv.symm
-        rw [hzero, shrinkingCylinderMetric_zero]
-        rfl)
+      rw [hzero, shrinkingCylinderMetric_zero]
+      rfl
   have h := congrArg (fun G => Diffeomorph.pullbackMetricCross G cylinderReferenceCopy.equiv)
     (heq t ⟨htpos.le, le_rfl⟩)
   change Diffeomorph.pullbackMetricCross (g t) cylinderReferenceCopy.equiv =
     Diffeomorph.pullbackMetricCross (Diffeomorph.pullbackMetricCross
       (shrinkingCylinderMetric (E := E3) t) cylinderReferenceCopy.equiv.symm)
       cylinderReferenceCopy.equiv at h
-  simpa only [Diffeomorph.pullbackMetricCross_trans, Diffeomorph.self_trans_symm,
-    Diffeomorph.pullbackMetricCross_refl] using h
+  rw [Diffeomorph.pullbackMetricCross_trans, Diffeomorph.self_trans_symm,
+    Diffeomorph.pullbackMetricCross_refl] at h
+  exact h
 
 private local instance : TopologicalSpace cylinderPointedReference.M := cylinderPointedReference.topology
 private local instance : ChartedSpace E3 cylinderPointedReference.M := cylinderPointedReference.charted

@@ -124,7 +124,8 @@ theorem secLower_image_of_openPullbackMetric
     exact he.trans (PartialDiffeomorph.mfderiv_toOpensDiffeo F (sourceOpen_subset F) y' a)
   obtain ⟨a, ha⟩ := (Φ.mfderivToContinuousLinearEquiv (by simp) y').surjective v
   obtain ⟨b, hb⟩ := (Φ.mfderivToContinuousLinearEquiv (by simp) y').surjective w
-  rw [hderiv] at ha hb
+  have ha : mfderiv I3 I3 F y a = v := (hderiv a).symm.trans ha
+  have hb : mfderiv I3 I3 F y b = w := (hderiv b).symm.trans hb
   have hab := h y' hy a b
   rw [openPullbackMetric_inner, openPullbackMetric_inner, openPullbackMetric_inner,
     ha, hb] at hab

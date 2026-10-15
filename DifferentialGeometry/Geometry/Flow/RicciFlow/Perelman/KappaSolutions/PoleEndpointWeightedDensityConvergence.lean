@@ -86,7 +86,10 @@ theorem HalfLineMetricConvergenceData.tendsto_lintegral_poleEndpoint_sqrt_redLen
   let f : ℝ → ℝ := fun r => Real.sqrt r * Real.exp (-r -
     ((Module.finrank ℝ E : ℝ) / 2) * Real.log (1 - t) -
     ((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi))
-  have hf : Continuous f := by dsimp only [f]; fun_prop
+  have hf : Continuous f :=
+    Real.continuous_sqrt.mul
+      (Real.continuous_exp.comp
+        ((continuous_id.neg.sub continuous_const).sub continuous_const))
   let density (k : ℕ) (y : F.M) :=
     Real.sqrt (redLength ((U).term (phi (co.φ k))).S 0 p y (1 - t)) *
       redDensity ((U).term (phi (co.φ k))).S 0 p y (1 - t)
@@ -119,8 +122,7 @@ theorem HalfLineMetricConvergenceData.tendsto_lintegral_poleEndpoint_sqrt_redLen
       hleft.congr_uniformity (hconv x)
     have hpair := (hf.continuousAt.tendsto.comp hleft).prodMk_nhds
       (hf.continuousAt.tendsto.comp hright)
-    simpa only [f, density, redDensity, Function.comp_def] using
-      hpair.mono_right (nhds_le_uniformity (f (ell x)))
+    exact hpair.mono_right (nhds_le_uniformity (f (ell x)))
   let K : ℝ := max ((1 - t) ^ 2) ((1 / (1 - t)) ^ 2)
   have hK : 0 ≤ K := (sq_nonneg (1 - t)).trans (le_max_left _ _)
   have hcost (i : ℕ) : redLength ((U).term i).S 0 p (q i) (1 - t) ≤ K * A := by
@@ -166,7 +168,7 @@ theorem HalfLineMetricConvergenceData.tendsto_lintegral_poleEndpoint_sqrt_redLen
     apply (hasFiniteIntegral_iff_ofReal (Eventually.of_forall
       (fun y => mul_nonneg (Real.sqrt_nonneg _) (Real.exp_nonneg _)))).2
     exact hmain.1.trans_lt hC
-  · simpa only [hmass, f, density] using hmain.2
+  · exact hmain.2.congr' (Eventually.of_forall hmass)
 
 end DifferentialGeometry.CheegerGromovCompactness
 

@@ -349,23 +349,23 @@ lemma raisedKoszul_eq_cometricRaiseSlot0Field_koszulCovecCc
       ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
         raisedKoszulFib (I := I) g₀ g₁ x) om) YZ =
       g₁.inner x Δ u := by
-    rw [raisedKoszulFib_apply, Tensor0SSpace.eval_eq, raisedKoszulPairing_apply]
-    set P : TangentSpace I x := raisedKoszulVec (I := I) g₀ g₁ x (YZ 0) (YZ 1) with hP
-    have hLom : om (fun _ : Fin 1 => P) = g₀.inner x u P := by
-      rw [← cotangentToDual_apply (I := I) (x := x) om P]
-      rw [show cotangentToDual (I := I) (x := x) om P =
-          cotangentToDualLinear (I := I) (x := x) om P from rfl]
-      rw [← inverseMetricSharpFib_inner (I := I) g₀ x om P, hu]
-    rw [hLom, g₀.symm x u P]
-    have hPval : P = inverseMetricSharpFib (I := I) g₀ x (g0FlatCLM (I := I) g₁ x Δ) := by
-      rw [hP, raisedKoszulVec_apply, hΔ]
-    rw [hPval]
-    rw [show g₀.inner x (inverseMetricSharpFib (I := I) g₀ x (g0FlatCLM (I := I) g₁ x Δ)) u =
-        cotangentToDualLinear (I := I) (x := x) (g0FlatCLM (I := I) g₁ x Δ) u from
-      inverseMetricSharpFib_inner (I := I) g₀ x (g0FlatCLM (I := I) g₁ x Δ) u]
-    rw [show cotangentToDualLinear (I := I) (x := x) (g0FlatCLM (I := I) g₁ x Δ) u =
-        cotangentToDual (I := I) (x := x) (g0FlatCLM (I := I) g₁ x Δ) u from rfl]
-    rw [cotangentToDual_g0FlatCLM (I := I) g₁ x Δ u]
+    change om (fun _ : Fin 1 => raisedKoszulVec (I := I) g₀ g₁ x (YZ 0) (YZ 1)) =
+      g₁.inner x Δ u
+    calc
+      _ = cotangentToDual (I := I) (x := x) om
+          (raisedKoszulVec (I := I) g₀ g₁ x (YZ 0) (YZ 1)) :=
+        (cotangentToDual_apply (I := I) (x := x) om _).symm
+      _ = g₀.inner x u (raisedKoszulVec (I := I) g₀ g₁ x (YZ 0) (YZ 1)) :=
+        (inverseMetricSharpFib_inner (I := I) g₀ x om _).symm
+      _ = g₀.inner x (raisedKoszulVec (I := I) g₀ g₁ x (YZ 0) (YZ 1)) u :=
+        g₀.symm x u _
+      _ = g₀.inner x (inverseMetricSharpFib (I := I) g₀ x
+          (g0FlatCLM (I := I) g₁ x Δ)) u :=
+        congrArg (fun v => g₀.inner x v u)
+          (raisedKoszulVec_apply (I := I) g₀ g₁ x (YZ 0) (YZ 1))
+      _ = cotangentToDualLinear (I := I) (x := x) (g0FlatCLM (I := I) g₁ x Δ) u :=
+        inverseMetricSharpFib_inner (I := I) g₀ x (g0FlatCLM (I := I) g₁ x Δ) u
+      _ = g₁.inner x Δ u := cotangentToDual_g0FlatCLM (I := I) g₁ x Δ u
   have hRHS : Tensor0SSpace.eval
       ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
         cometricRaiseSlot0Fib (I := I) g₀ 1 x D) om) YZ =
@@ -377,36 +377,37 @@ lemma raisedKoszul_eq_cometricRaiseSlot0Field_koszulCovecCc
     rw [interior_product_toModel_eval (I := I) (M := M) (1 + 1) x
       (inverseMetricSharpFib (I := I) g₀ x om) D
         (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ k)), ← hu]
-  rw [hLHS, hRHS]
-  have hum : unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ T) x =
-      Tensor0SSpace.toModel D := rfl
+  refine hLHS.trans (Eq.trans ?_ hRHS.symm)
   have hunitModelEval (W : SmoothCcTensor g₀ 0 3) (a b c : TangentSpace I x) :
       unitModel (I := I) (M := M) g₀ 3 W x
           ![tangentSpaceModelContinuousLinearEquiv (I := I) x a,
             tangentSpaceModelContinuousLinearEquiv (I := I) x b,
             tangentSpaceModelContinuousLinearEquiv (I := I) x c] =
         Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 3 W x) ![a, b, c] := by
-    rw [unitModel, unitEvalSection_apply]
-    rw [show unitTensor (I := I) (M := M) x =
-      unitZeroSec (I := I) (M := M) x from rfl]
-    rw [show ![tangentSpaceModelContinuousLinearEquiv (I := I) x a,
+    have hvec : ![tangentSpaceModelContinuousLinearEquiv (I := I) x a,
           tangentSpaceModelContinuousLinearEquiv (I := I) x b,
           tangentSpaceModelContinuousLinearEquiv (I := I) x c] =
-        (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (![a, b, c] i)) from by
+        (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (![a, b, c] i)) := by
       funext i
-      fin_cases i <;> rfl]
-    rw [Tensor0SSpace.toModel_apply_tangent]
-  rw [show Tensor0SSpace.toModel D
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x u)
-          (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ k))) =
-      unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ T) x
-        ![tangentSpaceModelContinuousLinearEquiv (I := I) x u,
-          tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ 0),
-          tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ 1)] from by
-    rw [hum]
-    congr 1
-    funext k
-    fin_cases k <;> rfl]
+      exact Fin.cases rfl (fun j =>
+        Fin.cases rfl (fun k => Fin.cases rfl (fun e => Fin.elim0 e) k) j) i
+    exact (congrArg (Tensor0SSpace.toModel
+      (unitEvalSection (I := I) (M := M) g₀ 3 W x)) hvec).trans
+        (Tensor0SSpace.toModel_apply_tangent _ _)
+  have hvec : Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x u)
+        (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ k)) =
+      ![tangentSpaceModelContinuousLinearEquiv (I := I) x u,
+        tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ 0),
+        tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ 1)] := by
+    funext i
+    exact Fin.cases rfl (fun j =>
+      Fin.cases rfl (fun k => Fin.cases rfl (fun e => Fin.elim0 e) k) j) i
+  refine Eq.trans ?_ (congrArg (Tensor0SSpace.toModel D) hvec).symm
+  change g₁.inner x Δ u =
+    unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ T) x
+      ![tangentSpaceModelContinuousLinearEquiv (I := I) x u,
+        tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ 0),
+        tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ 1)]
   rw [koszulCovecCc_unitModel (I := I) g₀ T x (YZ 0) (YZ 1) u]
   rw [connectionDifferenceInner_g1_eq_half_covGrad_ccTensor02Symm (I := I) g₀ g₁ T htie x (YZ 0) (YZ 1) u]
   rw [ccTensor02SymmCovGrad3]

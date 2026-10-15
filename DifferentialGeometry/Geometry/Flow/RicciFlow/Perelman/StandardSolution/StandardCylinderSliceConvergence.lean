@@ -75,17 +75,22 @@ theorem exists_standard_cylinder_metric_subsequence_at_tendsto_time
       K p g (co.gInf t) cylinderReferenceMetric e hc
     have hR : Diffeomorph.pullbackMetricCross cylinderReferenceMetric e =
         roundCylinderMetric (E := E3) (n := 2) := pullback_cylinderReferenceMetric
-    erw [hid, hR] at hp
-    exact hp
+    exact (congrArg₂ (MetricCPConvergenceOn K p G) hid hR).mp hp
   · intro n z
     obtain ⟨hfit, heq⟩ := hcharts (co.φ n)
     have hh : Φ.map (co.φ n) = cylinderReferenceInitialMap
         (pointedInitialRotation (x (ψ n))) ‖x (ψ n)‖ ((co.φ n : ℝ) + 1) hfit :=
       congrArg (fun P : PartialDiffeomorph (𝓡 3) (𝓡 3) cylinderPointedReference.M E3 ∞ =>
         (P : cylinderPointedReference.M → E3)) heq
-    erw [hF, hh, cylinderReferenceInitialMap_apply]
-    dsimp only [e]
-    erw [cylinderReferenceCopy.equiv.symm_apply_apply, initialPolarDiffeomorph_apply]
+    calc
+      F n z = Φ.map (co.φ n) (e z) := hF n z
+      _ = cylinderReferenceInitialMap
+          (pointedInitialRotation (x (ψ n))) ‖x (ψ n)‖ ((co.φ n : ℝ) + 1) hfit (e z) :=
+        congrFun hh (e z)
+      _ = _ := by
+        erw [cylinderReferenceInitialMap_apply]
+        dsimp only [e]
+        erw [cylinderReferenceCopy.equiv.symm_apply_apply, initialPolarDiffeomorph_apply]
   · intro K hK
     have hl := co.strictMono.tendsto_atTop.eventually
       (Perelman.KappaSolutions.eventually_gSeqExt_eq_pullback
@@ -104,9 +109,18 @@ theorem exists_standard_cylinder_metric_subsequence_at_tendsto_time
         exact mfderiv_comp_apply z
           ((Φ.partialDiffeomorph (co.φ n)).mdifferentiableAt (by simp) (hUs hz))
           (e.contMDiff.mdifferentiableAt (by simp)) a
-      change (Diffeomorph.pullbackMetricCross (g n) e).inner z v w = _
-      erw [Diffeomorph.pullbackMetricCross_inner, hF, hd, hd]
-      exact hmet (time (ψ n)) (e z) hz
-        (mfderiv IC (𝓡 3) e z v) (mfderiv IC (𝓡 3) e z w)
+      change (g n).inner (e z)
+        (mfderiv IC (𝓡 3) e z v) (mfderiv IC (𝓡 3) e z w) = _
+      calc
+        _ = ((S (ψ n)).val.metric (time (ψ n))).inner (F n z)
+            (mfderiv (𝓡 3) (𝓡 3) (Φ.map (co.φ n)) (e z)
+              (mfderiv IC (𝓡 3) e z v))
+            (mfderiv (𝓡 3) (𝓡 3) (Φ.map (co.φ n)) (e z)
+              (mfderiv IC (𝓡 3) e z w)) :=
+          hmet (time (ψ n)) (e z) hz
+            (mfderiv IC (𝓡 3) e z v) (mfderiv IC (𝓡 3) e z w)
+        _ = _ := congrArg₂ (fun a b : TangentSpace (𝓡 3) (F n z) =>
+          ((S (ψ n)).val.metric (time (ψ n))).inner (F n z) a b)
+            (hd v).symm (hd w).symm
 
 end DifferentialGeometry.PDE.RicciFlow

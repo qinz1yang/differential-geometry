@@ -98,14 +98,22 @@ theorem zero_smooth_JN74
   have hev := S.contMDiff_edgeVal_JN74 B hT hεr A zero F
   refine ⟨⟨{c | S.edgeVal_JN74 B hT hεr A zero F c ∈ Nset}, hNo.preimage hev.continuous⟩, ?_, ?_⟩
   · change (S.edgeVal_JN74 B hT hεr A zero F c₀ marker).snd ≠ 0
-    rw [← hzc, S.edgeVal_proj_JN74 B hT hεr A zero F z]
-    have h2 := gafStageQ_starProjection_zeroTag_GAF8 S.F.family.toLocalChartPacketsC14 1 k
-      (S.chain.toChain.E (M.ψ.symm z.1))
-    change ((gafStageQ S.F.family.toLocalChartPacketsC14.toLocalChartFamily
-      S.F.family.toLocalChartPacketsC14.zero 1).starProjection
-        (S.chain.toChain.E (M.ψ.symm z.1)) marker).snd ≠ 0
-    rw [h2]
-    exact hv.ne'
+    have hmarker : (S.edgeVal_JN74 B hT hεr A zero F c₀ marker).snd =
+        (S.chain.toChain.E (M.ψ.symm z.1) marker).snd := by
+      calc
+        (S.edgeVal_JN74 B hT hεr A zero F c₀ marker).snd =
+            (S.edgeVal_JN74 B hT hεr A zero F
+              ((edgeBundle74 (S.closedStagesAt_OCL B hT hεr A zero).A
+                (S.closedStagesAt_OCL B hT hεr A zero).cut F).proj z) marker).snd :=
+          congrArg (fun c => (S.edgeVal_JN74 B hT hεr A zero F c marker).snd) hzc.symm
+        _ = (S.chain.toGaf02ChainE.edgeBlockProj_EFE (M.ψ.symm z.1) marker).snd :=
+          congrArg (fun w : S.blockSpace_R74 => (w marker).snd)
+            (S.edgeVal_proj_JN74 B hT hεr A zero F z)
+        _ = (S.chain.toChain.E (M.ψ.symm z.1) marker).snd :=
+          congrArg (fun w : WithLp 2 (EuclideanSpace ℝ (Fin 2) × ℝ) => w.snd)
+            (gafStageQ_starProjection_zeroTag_GAF8 S.F.family.toLocalChartPacketsC14 1 k
+              (S.chain.toChain.E (M.ψ.symm z.1)))
+    exact hmarker.symm ▸ hv.ne'
   · have hg : ContDiffOn ℝ ∞ (zspBaseFun_ZSP35 S.F.family.toLocalChartPacketsC14 k) Nset :=
       fun w hw => (zero_base_function_smooth_ZSP35 marker w hw).contDiffWithinAt
     exact hg.contMDiffOn.comp hev.contMDiffOn (fun c hc => hc)

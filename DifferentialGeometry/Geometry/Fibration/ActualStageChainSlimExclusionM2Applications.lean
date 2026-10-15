@@ -215,7 +215,8 @@ theorem eventually_fdc02_M2_C14Z_EFC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
   obtain ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, htail⟩ := eventually_fdc02_M1_C14Z_EFC hΔ hβ₂ hβ₂1 hΛ₀
   refine ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, ?_⟩
   intro w hw hww hwc Y _ _ _ _ gY hmY α hα hstand
-  filter_upwards [htail w hw hww hwc Y gY hmY α hα hstand] with n hn
+  refine (htail w hw hww hwc Y gY hmY α hα hstand).mono ?_
+  intro n hn
   intro ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM hβ3 hβ2 hb
     hbη hs hβ1 hLmax hμ hτ hσc hμΔ hεr he P Kj Ξ Γ S eg c cw cadj Ĉ
   obtain ⟨K₃, hSK, -, hS⟩ := exists_slimPiece_hS_C14Z_EFC Ĉ hεr

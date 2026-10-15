@@ -185,7 +185,7 @@ theorem ProjectiveSoulCoreSublevel.frontier_sphere_ZSP35 (hA : IsClosed A)
     cb.closedBall_subset_source (by
       rw [mem_closedBall, dist_zero_right]
       rw [mem_sphere_zero_iff_norm] at hx
-      linarith)
+      exact hx.le.trans (by norm_num))
   have himg : f '' {z : {y : Nc // ‖(D.symm y).2‖ ≤ T₀} | ‖(D.symm z.val).2‖ = T₀} =
       cb.chart '' Metric.sphere (0 : E3) 1 := by
     ext w
@@ -200,7 +200,7 @@ theorem ProjectiveSoulCoreSublevel.frontier_sphere_ZSP35 (hA : IsClosed A)
         rw [mem_ball_zero_iff] at hy
         rw [mem_sphere_zero_iff_norm] at hx
         rw [hyx'] at hy
-        linarith
+        exact (ne_of_lt hy) hx
       rw [← hrange] at hnot
       obtain ⟨z, hz⟩ := hnot
       exact ⟨z, (hiff z).mp (hz ▸ ⟨x, hx, rfl⟩), hz⟩

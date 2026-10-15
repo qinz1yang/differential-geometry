@@ -185,6 +185,8 @@ theorem ancient_sqrt_lCost_le_mul_of_le
   have hroot : 0 < Real.sqrt (2 * a) := Real.sqrt_pos.mpr (by positivity)
   have hmul := (div_le_iff₀ hroot).mp hbound
   refine hmul.trans_eq ?_
-  field_simp [hroot.ne', ha.ne']
+  rw [add_mul, div_mul_cancel₀ _ hroot.ne']
+  simp only [div_eq_mul_inv]
+  ring
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions

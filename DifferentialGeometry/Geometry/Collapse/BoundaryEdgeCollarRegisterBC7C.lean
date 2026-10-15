@@ -181,10 +181,17 @@ theorem exists_boundaryRegisterV4_edgeB_collar_BC7C (D : BoundaryEarlyData)
             x ∈ scaledSplittingStratum.{0, 0} ρ hρ β 2 ∧
               ∃ a ∈ F.circle.centres, dist x a < 2 * ρ a ∧ F.circle.cutoff a x = 1) := by
   obtain ⟨R⟩ := exists_boundaryRegisterV4 D Tb
-  refine ⟨R, fun X _ _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc Lmax τ δ εr e T V vs ζ
-    Λz U₁ U₂ Ue₁ Ue₂ oM F hβ j hj => ⟨(F.edgeB_collar_eligible_BC7C hj).1, fun x hx =>
-      ⟨((F.edgeB_collar_eligible_BC7C hj).2 x hx).1, fun hη hF1 hF2 => ?_⟩⟩⟩
-  obtain ⟨-, a, ha, -, hxa, -, hcut⟩ := F.edgeB_collar_coveredByCircle_V4_BC7C R hβ hj hx hη hF1 hF2
-  exact ⟨F.edgeB_collar_twoStratum_V4_BC7C R hβ hj hx hη hF1 hF2, a, ha, hxa, hcut⟩
+  refine ⟨R, ?_⟩
+  intro X mX _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc Lmax τ δ εr e T V vs ζ
+    Λz U₁ U₂ Ue₁ Ue₂ oM F hβ j hj
+  have hEligible := F.edgeB_collar_eligible_BC7C hj
+  refine ⟨hEligible.1, ?_⟩
+  intro x hx
+  refine ⟨(hEligible.2 x hx).1, ?_⟩
+  intro hη hF1 hF2
+  have hTwo := F.edgeB_collar_twoStratum_V4_BC7C R hβ hj hx hη hF1 hF2
+  have hCircle := F.edgeB_collar_coveredByCircle_V4_BC7C R hβ hj hx hη hF1 hF2
+  obtain ⟨a, ha, hCover⟩ := hCircle.2
+  exact ⟨hTwo, a, ha, hCover.2.1, hCover.2.2.2⟩
 
 end DifferentialGeometry.Geometry.Collapse

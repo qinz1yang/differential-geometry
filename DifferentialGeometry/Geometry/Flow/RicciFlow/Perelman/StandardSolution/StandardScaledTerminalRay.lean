@@ -162,8 +162,8 @@ theorem exists_standard_parabolic_isometric_segment_of_scalar_escape
       (fun n => metricScalarAt ((Z.scaleMetric B hB).obj ((f ∘ phi) n)).metric
         (gammaB n (ellB n))) atTop atTop := by
     have hh := (hblowup.comp (hf.comp hphi).tendsto_atTop).const_mul_atTop (inv_pos.mpr hB)
-    convert hh using 1
-    funext n
+    refine hh.congr' (Filter.Eventually.of_forall fun n => ?_)
+    symm
     change metricScalarAt (scaleMetric B hB ((S (f (phi n))).metric (time (f (phi n)))))
       (gammaB n (ellB n)) = B⁻¹ * metricScalarAt ((S (f (phi n))).metric (time (f (phi n))))
         (y (f (phi n)))
@@ -191,9 +191,8 @@ theorem exists_standard_parabolic_isometric_segment_of_scalar_escape
     exact hn
   have hconvR (t : Ico 0 (Real.sqrt B * rho)) :
       Tendsto (fun n => (mapsR.partialDiffeomorph n).symm (gammaB n t)) atTop (𝓝 (gB t)) := by
-    convert hconvB t using 1
-    funext n
-    rw [hmaps n]
+    refine (hconvB t).congr' (Filter.Eventually.of_forall fun n => ?_)
+    simp only [hmaps]
     rfl
   refine ⟨f ∘ phi, hf.comp hphi, LB, hL, mapsR, CR, hcanR, hcompactB, hradialB, hsecB,
     gammaB, ellB, gB, hellB, ?_, ?_, hgB, hgBbase, hstayR, hconvR, ?_,
@@ -204,14 +203,14 @@ theorem exists_standard_parabolic_isometric_segment_of_scalar_escape
     change riemannianEDistOf (raw.obj ((f ∘ phi) n)).metric (gammaB n s) (gammaB n t) = _
     rw [hmet]
     exact (hgammaB n).2.2.2.2 s hs t ht
-  · convert hpointblow using 1
-    funext n
+  · refine hpointblow.congr' (Filter.Eventually.of_forall fun n => ?_)
+    symm
     change metricScalarAt (raw.obj ((f ∘ phi) n)).metric _ = _
     rw [hmet]
     rfl
   · intro t
-    convert hlimitB t using 1
-    funext n
+    refine (hlimitB t).congr' (Filter.Eventually.of_forall fun n => ?_)
+    symm
     change metricScalarAt (raw.obj ((f ∘ phi) n)).metric _ = _
     rw [hmet]
     rfl

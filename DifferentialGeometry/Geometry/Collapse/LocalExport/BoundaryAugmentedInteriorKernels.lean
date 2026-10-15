@@ -163,7 +163,7 @@ theorem contMDiff_extend_zero_of_tsupport_subset_transportBall_BAUGA
     tsupport f ⊆ Metric.ball j r →
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, V) ∞ f →
     ContMDiff W.model 𝓘(ℝ, V) ∞ (Subtype.val.extend f 0) := by
-  let _ := inducedMetricSpace ĝ
+  letI : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
   intro hball hdist hsupp hf
   have hKc : IsClosed (riemannianClosedBallOf g j.val r) :=
     Geometry.Metric.isClosed_riemannianClosedBallOf g j.val r
@@ -171,18 +171,20 @@ theorem contMDiff_extend_zero_of_tsupport_subset_transportBall_BAUGA
     intro y hy
     have hy' : y ∈ riemannianBallOf g j.val R :=
       lt_of_le_of_lt hy ((ENNReal.ofReal_lt_ofReal_iff (hr.trans hrR)).mpr hrR)
-    rw [← hball] at hy'
-    obtain ⟨x, -, rfl⟩ := hy'
+    have hyball : y ∈ Subtype.val '' Metric.ball j R := hball.symm ▸ hy'
+    obtain ⟨x, -, rfl⟩ := hyball
     exact x.2
   have hsupp' : tsupport f ⊆ Subtype.val ⁻¹' riemannianClosedBallOf g j.val r := by
     intro x hx
     have hxr : dist x j < r := hsupp hx
     have hx' : x ∈ Metric.ball j R' := lt_of_lt_of_le hxr hrR'
     have hj' : j ∈ Metric.ball j R' := mem_ball_self (lt_of_lt_of_le hr hrR')
-    have hd := hdist j hj' x hx'
     change riemannianEDistOf g j.val x.val ≤ ENNReal.ofReal r
-    rw [hd, edist_dist, dist_comm]
-    exact ENNReal.ofReal_le_ofReal hxr.le
+    calc
+      riemannianEDistOf g j.val x.val = edist j x := hdist j hj' x hx'
+      _ = ENNReal.ofReal (dist j x) := edist_dist j x
+      _ = ENNReal.ofReal (dist x j) := congrArg ENNReal.ofReal (dist_comm j x)
+      _ ≤ ENNReal.ofReal r := ENNReal.ofReal_le_ofReal hxr.le
   exact Manifold.contMDiff_extend_zero_pieceInterior_BAUGA W hKc.isCompact
     (W.pieceInterior ⊤).isOpen hKsub subset_rfl hsupp' hf.contMDiffOn
 

@@ -136,7 +136,9 @@ theorem contMDiff_splittingFrame_section
   have hd := contMDiffAt_frameLocalDifferential g hr hnorm e a
   let L : (E →L[ℝ] F) →L[ℝ] E →L[ℝ] ℝ :=
     ContinuousLinearMap.compL ℝ E F ℝ (innerSL ℝ u)
-  have hcov := L.contDiff.contMDiff.contMDiffAt.comp a hd
+  have hcov : ContMDiffAt I 𝓘(ℝ, E →L[ℝ] ℝ) ((r : ℕ∞ω) + 1)
+      (fun x => L (frameLocalDifferential (I := I) e a x)) a :=
+    contMDiffAt_const.clm_comp hd
   have h := hi.clm_apply hcov
   apply h.congr_of_eventuallyEq
   let tau := trivializationAt E (TangentSpace I) a

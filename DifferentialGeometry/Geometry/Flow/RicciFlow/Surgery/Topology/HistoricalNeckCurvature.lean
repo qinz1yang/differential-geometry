@@ -136,17 +136,19 @@ theorem NormalizedNeck.exists_compact_footprint_historical_curvature_bound
     have hi : (2 : ℝ) ≤ eps⁻¹ := by
       rw [inv_eq_one_div]
       apply (le_div_iff₀ heps).mpr
-      linarith
+      linarith only [hsmall]
     have hh : (2 : ℝ) ≤ ⌈eps⁻¹⌉₊ := hi.trans (Nat.le_ceil _)
     exact (by exact_mod_cast hh : 2 ≤ ⌈eps⁻¹⌉₊).trans hk
   have hsc (x : (H.event i).incoming.terminalRegularOpen) (hx : x ∈ K) :
       metricScalarAt (H.event i).terminal.metric x ≤ (3 / 2 : ℝ) * N.scale := by
     rw [hK] at hx
     obtain ⟨z,hz,rfl⟩ := hx
-    have hztest : z ∈ neckClosedTest δ₀ := by constructor <;> linarith [hz.1,hz.2]
-    have hratio := (abs_le.mp (N.abs_scalar_ratio_sub_one_le hk2 (by linarith) z hztest)).2
+    have hztest : z ∈ neckClosedTest δ₀ := by
+      constructor <;> linarith only [hz.1, hz.2, hfit, hinv, ha]
+    have hratio := (abs_le.mp (N.abs_scalar_ratio_sub_one_le hk2
+      (by linarith only [hprecision, hsmall]) z hztest)).2
     have hratio' : metricScalarAt (H.event i).terminal.metric (N.chart z) / N.scale ≤ 3 / 2 := by
-      linarith
+      linarith only [hratio, hprecision, hsmall]
     exact (div_le_iff₀ N.scale_pos).mp hratio'
   refine ⟨K,hK,hcompact,hconnected,hcenter,hchart,hball,hballsub,hsc,?_,?_⟩
   · intro x hx A j hf hl t ht htime
@@ -155,13 +157,14 @@ theorem NormalizedNeck.exists_compact_footprint_historical_curvature_bound
       have htimeji : H.time j.succ ≤ H.time i.succ := H.time_strictMono.monotone (by
         change j.val + 1 ≤ i.val + 1
         omega)
-      linarith [ht.2]
+      linarith only [ht.2, htimeji]
     have hA := fun j hf hl => hbound j hf hl (A.point j.castSucc hf hl)
     have hscalar := A.scalar_le_two_mul_of_terminal_scalar_le_three_halves x hq hqQ
       hA (hsc x hx) j hf hl ht htime
     have hrm := A.riemannNorm_le_of_terminal_scalar_le x hq hqQ hA
-      ((hsc x hx).trans (by nlinarith [N.scale_pos])) hPhi hpinch j hf hl ht
-      (by nlinarith [C.coe_nonneg, N.scale_pos])
+      ((hsc x hx).trans (mul_le_mul_of_nonneg_right
+        (by norm_num : (3 / 2 : ℝ) ≤ 2) N.scale_pos.le)) hPhi hpinch j hf hl ht
+      (by nlinarith only [htime])
     refine ⟨hscalar, hrm, ?_⟩
     intro v htlo
     have hd := abs_metric_deriv_le_riemannNorm j ⟨htlo, ht.2⟩
@@ -169,7 +172,7 @@ theorem NormalizedNeck.exists_compact_footprint_historical_curvature_bound
     apply hd.trans
     have hv := inner_self_nonneg ((H.event j).incoming.flow.base.metric t)
       (A.point j.castSucc hf hl) v
-    nlinarith
+    nlinarith only [hrm, hv]
   · intro x hx A j hf hl y hy t ht htime
     have hA := fun j hf hl => hbound j hf hl (A.point j.castSucc hf hl)
     have hboth : metricScalarAt ((H.event j).terminal.extendedMetric t) y ≤ 2 * N.scale ∧
@@ -181,8 +184,9 @@ theorem NormalizedNeck.exists_compact_footprint_historical_curvature_bound
           A.scalar_le_two_mul_of_terminal_scalar_le_three_halves x hq hqQ hA (hsc x hx)
             j hf hl ⟨ht.1, hts⟩ htime
         have hrm := A.riemannNorm_le_of_terminal_scalar_le x hq hqQ hA
-          ((hsc x hx).trans (by nlinarith [N.scale_pos])) hPhi hpinch j hf hl ⟨ht.1,hts⟩
-          (by nlinarith [C.coe_nonneg, N.scale_pos])
+          ((hsc x hx).trans (mul_le_mul_of_nonneg_right
+            (by norm_num : (3 / 2 : ℝ) ≤ 2) N.scale_pos.le)) hPhi hpinch j hf hl ⟨ht.1,hts⟩
+          (by nlinarith only [htime])
         rw [(H.event j).terminal.extendedMetric_before hts,
           DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_restrictOpen, rmNormSq_restrictOpen, hy]
         exact ⟨hstage, hrm⟩
@@ -190,11 +194,12 @@ theorem NormalizedNeck.exists_compact_footprint_historical_curvature_bound
         exact ⟨A.terminal_scalar_le_two_mul_of_time_sub_le x hq hqQ hA (hsc x hx)
           j hf hl y hy htime,
           A.riemannNorm_terminal_le_of_terminal_scalar_le x hq hqQ hA
-            ((hsc x hx).trans (by nlinarith [N.scale_pos])) hPhi hpinch j hf hl y hy htime⟩
+            ((hsc x hx).trans (mul_le_mul_of_nonneg_right
+              (by norm_num : (3 / 2 : ℝ) ≤ 2) N.scale_pos.le)) hPhi hpinch j hf hl y hy htime⟩
     refine ⟨hboth.1,hboth.2,?_⟩
     intro v
     apply (abs_extendedMetric_derivWithin_le_riemannNorm j ht y v).trans
     have hv := inner_self_nonneg ((H.event j).terminal.extendedMetric t) y v
-    nlinarith [hboth.2]
+    nlinarith only [hboth.2, hv]
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

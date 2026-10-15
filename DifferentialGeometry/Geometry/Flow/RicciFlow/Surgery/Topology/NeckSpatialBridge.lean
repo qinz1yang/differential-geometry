@@ -63,30 +63,35 @@ theorem NormalizedNeck.exists_spatialNeck
       ∀ z : neckBuffer δ, nk.map z.val = N.chart z := by
   obtain ⟨F,hsource,htarget,hF⟩ := N.exists_partialDiffeomorph
   have hepspos : 0 < eps := N.delta_pos.trans_le heps
+  have hQpos : 0 < metricScalarAt g N.center := N.scale_scalar ▸ N.scale_pos
   let K : Set NeckCylinder := univ ×ˢ Icc (-eps⁻¹) eps⁻¹
   have hK : IsCompact K := isCompact_univ.prod isCompact_Icc
+  have hrad : eps⁻¹ ≤ δ⁻¹ := inv_anti₀ N.delta_pos heps
   have hKU : K ⊆ neckBuffer δ := by
     intro z hz
-    have hrad := inv_anti₀ N.delta_pos heps
     change -δ⁻¹-1 < z.2 ∧ z.2 < δ⁻¹+1
-    constructor <;> linarith [hz.2.1,hz.2.2]
+    exact ⟨(sub_lt_self _ zero_lt_one).trans_le ((neg_le_neg hrad).trans hz.2.1),
+      (hz.2.2.trans hrad).trans_lt (lt_add_one _)⟩
   have hKd (z : neckBuffer δ) (hz : z.val ∈ K) : z ∈ neckClosedTest δ := by
-    have hrad := inv_anti₀ N.delta_pos heps
     change -δ⁻¹ ≤ z.val.2 ∧ z.val.2 ≤ δ⁻¹
-    constructor <;> linarith [hz.2.1,hz.2.2]
+    exact ⟨(neg_le_neg hrad).trans hz.2.1, hz.2.2.trans hrad⟩
+  have hmap : (fun z : neckBuffer δ => F z.val) = N.chart := funext hF
   have hder (z : neckBuffer δ) (v : TangentSpace NeckCylinderModel z) :
       mfderiv NeckCylinderModel ThreeModel F z.val v =
         mfderiv NeckCylinderModel ThreeModel N.chart z v := by
-    have hmap : (fun z : neckBuffer δ => F z.val) = N.chart := funext hF
-    have hchain := mfderiv_comp_apply z (F.mdifferentiableAt (by simp) (hsource.symm ▸ z.property))
-      (hasMFDerivAt_subtype_val (I := NeckCylinderModel) (neckBuffer δ) z).mdifferentiableAt v
+    have hchain :
+        mfderiv NeckCylinderModel ThreeModel (fun z : neckBuffer δ => F z.val) z v =
+          mfderiv NeckCylinderModel ThreeModel F z.val
+            (mfderiv NeckCylinderModel NeckCylinderModel Subtype.val z v) :=
+      mfderiv_comp_apply z (F.mdifferentiableAt (by decide) (hsource.symm ▸ z.property))
+        (hasMFDerivAt_subtype_val (I := NeckCylinderModel) (neckBuffer δ) z).mdifferentiableAt v
     rw [mfderiv_subtype_val_apply] at hchain
     change mfderiv NeckCylinderModel ThreeModel (fun z : neckBuffer δ => F z.val) z v = _ at hchain
     rw [hmap] at hchain
     exact hchain.symm
   have hlocal (z : neckBuffer δ) (v w : TangentSpace NeckCylinderModel z) :
       N.normalizedMetric.inner z v w =
-        (scaleMetric (metricScalarAt g N.center) (N.scale_scalar ▸ N.scale_pos) g).inner (F z.val)
+        (scaleMetric (metricScalarAt g N.center) hQpos g).inner (F z.val)
           (mfderiv NeckCylinderModel ThreeModel F z.val v)
           (mfderiv NeckCylinderModel ThreeModel F z.val w) := by
     rw [scaleMetric_inner]
@@ -115,13 +120,13 @@ theorem NormalizedNeck.exists_spatialNeck
       N.normalizedMetric _ _ N.closeness (hKd z hz)).le.trans heps
   obtain ⟨cmp⟩ := exists_static_metricComparisonOn_of_local_metric
     (cylinderReferenceMetric 0)
-    (scaleMetric (metricScalarAt g N.center) (N.scale_scalar ▸ N.scale_pos) g)
+    (scaleMetric (metricScalarAt g N.center) hQpos g)
     F (neckBuffer δ) N.normalizedMetric hlocal K hK hKU ⌈eps⁻¹⌉₊ hepspos.le hb {0}
   have hUK : (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ : Set NeckCylinder) ⊆ K :=
     fun _ hz => ⟨hz.1,hz.2.1.le,hz.2.2.le⟩
   refine ⟨{ eps_pos := hepspos
             eps_small := hsmall
-            Q_pos := N.scale_scalar ▸ N.scale_pos
+            Q_pos := hQpos
             cylinder := cylinderReference
             map := F
             center := N.sphereMark
@@ -130,7 +135,7 @@ theorem NormalizedNeck.exists_spatialNeck
             comparison := cmp.mono hUK le_rfl le_rfl },rfl,hF⟩
   have hm : (N.sphereMark,(0:ℝ)) ∈ neckBuffer δ := by
     have hp := inv_pos.mpr N.delta_pos
-    constructor <;> linarith
+    exact ⟨(sub_lt_self _ zero_lt_one).trans (neg_lt_zero.mpr hp), hp.trans (lt_add_one _)⟩
   exact (hF ⟨(N.sphereMark,0),hm⟩).trans N.marked
 
 private theorem compactSide_cast

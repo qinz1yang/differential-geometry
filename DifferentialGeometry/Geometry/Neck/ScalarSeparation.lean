@@ -125,7 +125,7 @@ theorem eventually_spatial_neck_window_subset_inner_ball_of_endpoint_blowup
   obtain ⟨nk⟩ := hn
   have heps := nk.eps_pos
   have halpha : 0 < alpha := (by positivity : 0 < 64 * eps).trans_le hsmall
-  have hepsalpha : eps < alpha := by linarith
+  have hepsalpha : eps < alpha := by linarith only [heps, hsmall]
   have hdepth := endpoint_distance_lower_bound_of_spatial_necks_of_scalar_tendsto_atTop
     M g x y hR hnecks hx hy (fun n => ell n - t) (hell.sub_const t) hdist
   let W : ℝ := (alpha⁻¹ + 6) * Real.sqrt (1 + eps)
@@ -135,11 +135,13 @@ theorem eventually_spatial_neck_window_subset_inner_ball_of_endpoint_blowup
     have hh := (div_lt_div_of_pos_right hnum (Real.sqrt_pos.mpr hR)).trans_le hdepth
     rw [mul_div_assoc] at hh
     dsimp only [W]
-    linarith
+    linarith only [hh]
   let r : ℝ := t + 3 * (rho - t) / 4
-  have htr : t < r := by dsimp only [r]; linarith
-  have hrrho : r < rho := by dsimp only [r]; linarith
-  have hspace : t + W / Real.sqrt R < r := by dsimp only [r]; linarith
+  have htr : t < r := by dsimp only [r]; linarith only [htrho]
+  have hrrho : r < rho := by dsimp only [r]; linarith only [htrho]
+  have hspace : t + W / Real.sqrt R < r := by
+    dsimp only [r]
+    linarith only [hhalf, htrho]
   have hwidth : Tendsto (fun n => t + W / Real.sqrt (metricScalarAt (g n) (x n))) atTop
       (𝓝 (t + W / Real.sqrt R)) :=
     tendsto_const_nhds.add (tendsto_const_nhds.div

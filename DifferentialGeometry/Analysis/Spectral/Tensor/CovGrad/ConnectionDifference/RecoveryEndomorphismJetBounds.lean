@@ -406,105 +406,61 @@ private lemma omRecoverEndoCc_eq_idEndo_add_raise
     omRecoverEndoCc (I := I) g₀ g₁ =
       sharpFlatEndoCc (I := I) g₀ g₀ +
         cometricRaiseSlot0Field (I := I) (M := M) g₀ 0 (ccTensor02Symm (I := I) (M := M) g₀ T) := by
+  let S : SmoothCcTensor g₀ 0 2 := ccTensor02Symm (I := I) (M := M) g₀ T
+  change omRecoverEndoCc (I := I) g₀ g₁ =
+    sharpFlatEndoCc (I := I) g₀ g₀ + cometricRaiseSlot0Field (I := I) (M := M) g₀ 0 S
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
   apply tensorRSSpace_ext 1 1 x
   intro om
-  rw [show (sharpFlatEndoCc (I := I) g₀ g₀ +
-        cometricRaiseSlot0Field (I := I) (M := M) g₀ 0
-          (ccTensor02Symm (I := I) (M := M) g₀ T)).toSection x =
-      (sharpFlatEndoCc (I := I) g₀ g₀).toSection x +
-        (cometricRaiseSlot0Field (I := I) (M := M) g₀ 0
-          (ccTensor02Symm (I := I) (M := M) g₀ T)).toSection x from by
-    rw [SmoothCcTensor.toSection_add]; rfl]
-  rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
-        ((sharpFlatEndoCc (I := I) g₀ g₀).toSection x +
-          (cometricRaiseSlot0Field (I := I) (M := M) g₀ 0
-            (ccTensor02Symm (I := I) (M := M) g₀ T)).toSection x)) om =
-      (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
-          (sharpFlatEndoCc (I := I) g₀ g₀).toSection x) om +
-        (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
-          (cometricRaiseSlot0Field (I := I) (M := M) g₀ 0
-            (ccTensor02Symm (I := I) (M := M) g₀ T)).toSection x) om from rfl]
-  have hL : (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
-        (omRecoverEndoCc (I := I) g₀ g₁).toSection x) om =
-      g0FlatCLM (I := I) g₁ x (inverseMetricSharpFib (I := I) g₀ x om) := by
-    rw [omRecoverEndoCc_toSection]; rfl
-  have hS : (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
-        (sharpFlatEndoCc (I := I) g₀ g₀).toSection x) om =
-      g0FlatCLM (I := I) g₀ x (inverseMetricSharpFib (I := I) g₀ x om) := by
-    rw [sharpFlatEndoCc_toSection]; rfl
+  rw [SmoothCcTensor.toSection_add]
+  change g0FlatCLM (I := I) g₁ x (inverseMetricSharpFib (I := I) g₀ x om) =
+    g0FlatCLM (I := I) g₀ x (inverseMetricSharpFib (I := I) g₀ x om) +
+    (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
+      (cometricRaiseSlot0Field (I := I) (M := M) g₀ 0 S).toSection x) om
+  have hraise (w : TangentSpace I x) : cotangentToDual (I := I)
+      ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
+        (cometricRaiseSlot0Field (I := I) (M := M) g₀ 0 S).toSection x) om) w =
+      ccTensorBilinSymm (I := I) g₀ T x (inverseMetricSharpFib (I := I) g₀ x om) w := by
+    let v : TangentSpace I x := inverseMetricSharpFib (I := I) g₀ x om
+    let D : Tensor0SSpace 2 I x :=
+      (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from S.toSection x)
+        (unitTensor (I := I) (M := M) x)
+    have hargs : Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x v)
+        (fun _ : Fin 1 => tangentSpaceModelContinuousLinearEquiv (I := I) x w) =
+        ![tangentSpaceModelContinuousLinearEquiv (I := I) x v,
+          tangentSpaceModelContinuousLinearEquiv (I := I) x w] := by
+      funext k
+      fin_cases k <;> rfl
+    rw [cotangentToDual_apply, cometricRaiseSlot0Field_toSection,
+      cometricRaiseSlot0Fib_clm_apply (I := I) g₀ 0 x _ om]
+    calc
+      (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 x v D
+          (fun _ : Fin 1 => w) : ℝ) =
+          Tensor0SSpace.toModel
+            (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 x v D)
+            (fun _ : Fin 1 => tangentSpaceModelContinuousLinearEquiv (I := I) x w) :=
+        (Tensor0SSpace.toModel_apply_tangent _ _).symm
+      _ = Tensor0SSpace.toModel D
+          (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x v)
+            (fun _ : Fin 1 => tangentSpaceModelContinuousLinearEquiv (I := I) x w)) :=
+        interior_product_toModel_eval (I := I) (M := M) 1 x v D _
+      _ = Tensor0SSpace.toModel D
+          ![tangentSpaceModelContinuousLinearEquiv (I := I) x v,
+            tangentSpaceModelContinuousLinearEquiv (I := I) x w] :=
+        congrArg (Tensor0SSpace.toModel D) hargs
+      _ = ccTensorBilinSymm (I := I) g₀ T x v w := by
+        change unitModel (I := I) (M := M) g₀ 2 S x
+          ![tangentSpaceModelContinuousLinearEquiv (I := I) x v,
+            tangentSpaceModelContinuousLinearEquiv (I := I) x w] = _
+        rw [unitModel_eq_ccTensorBilin_local, smoothCcTensorBilinForm_ccTensor02Symm]
   apply cotangentToDualLinear_injective (I := I) (x := x)
   apply LinearMap.ext
   intro w
-  rw [cotangentToDualLinear_apply, cotangentToDualLinear_apply]
-  rw [show cotangentToDual (I := I)
-        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
-            (sharpFlatEndoCc (I := I) g₀ g₀).toSection x) om +
-          (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
-            (cometricRaiseSlot0Field (I := I) (M := M) g₀ 0
-              (ccTensor02Symm (I := I) (M := M) g₀ T)).toSection x) om) w =
-      cotangentToDual (I := I)
-          ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
-            (sharpFlatEndoCc (I := I) g₀ g₀).toSection x) om) w +
-        cotangentToDual (I := I)
-          ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
-            (cometricRaiseSlot0Field (I := I) (M := M) g₀ 0
-              (ccTensor02Symm (I := I) (M := M) g₀ T)).toSection x) om) w from by
-    rw [← cotangentToDualLinear_apply, ← cotangentToDualLinear_apply,
-      ← cotangentToDualLinear_apply, map_add, LinearMap.add_apply]]
-  rw [hL, cotangentToDual_g0FlatCLM]
-  rw [hS, cotangentToDual_g0FlatCLM]
-  rw [show cotangentToDual (I := I)
-        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
-          (cometricRaiseSlot0Field (I := I) (M := M) g₀ 0
-            (ccTensor02Symm (I := I) (M := M) g₀ T)).toSection x) om) w =
-      ccTensorBilinSymm (I := I) g₀ T x (inverseMetricSharpFib (I := I) g₀ x om) w from by
-    rw [cotangentToDual_apply]
-    rw [cometricRaiseSlot0Field_toSection]
-    rw [cometricRaiseSlot0Fib_clm_apply (I := I) g₀ 0 x _ om]
-    rw [show (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) (0 + 1) x
-            (inverseMetricSharpFib (I := I) g₀ x om)
-            ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (0 + 2) I x from
-                (ccTensor02Symm (I := I) (M := M) g₀ T).toSection x)
-              (unitTensor (I := I) (M := M) x)) (fun _ : Fin 1 => w) : ℝ) =
-        Tensor0SSpace.toModel
-          (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) (0 + 1) x
-            (inverseMetricSharpFib (I := I) g₀ x om)
-            ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (0 + 2) I x from
-                (ccTensor02Symm (I := I) (M := M) g₀ T).toSection x)
-              (unitTensor (I := I) (M := M) x)))
-          (fun _ : Fin 1 => tangentSpaceModelContinuousLinearEquiv (I := I) x w) from
-      (Tensor0SSpace.toModel_apply_tangent _ _).symm]
-    rw [interior_product_toModel_eval (I := I) (M := M) (0 + 1) x
-      (inverseMetricSharpFib (I := I) g₀ x om)
-      ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (0 + 2) I x from
-          (ccTensor02Symm (I := I) (M := M) g₀ T).toSection x)
-        (unitTensor (I := I) (M := M) x))
-          (fun _ : Fin 1 => tangentSpaceModelContinuousLinearEquiv (I := I) x w)]
-    rw [show Tensor0SSpace.toModel
-          ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (0 + 2) I x from
-              (ccTensor02Symm (I := I) (M := M) g₀ T).toSection x)
-            (unitTensor (I := I) (M := M) x))
-          (Fin.cons
-            (tangentSpaceModelContinuousLinearEquiv (I := I) x
-              (inverseMetricSharpFib (I := I) g₀ x om))
-            (fun _ : Fin 1 => tangentSpaceModelContinuousLinearEquiv (I := I) x w)) =
-        unitModel (I := I) (M := M) g₀ 2 (ccTensor02Symm (I := I) (M := M) g₀ T) x
-          ![tangentSpaceModelContinuousLinearEquiv (I := I) x
-              (inverseMetricSharpFib (I := I) g₀ x om),
-            tangentSpaceModelContinuousLinearEquiv (I := I) x w] from by
-      rw [unitModel]
-      congr 1
-      funext k
-      refine Fin.cases ?_ (fun j => ?_) k
-      · simp only [Fin.cons_zero, Matrix.cons_val_zero]
-      · simp only [Fin.cons_succ]
-        fin_cases j
-        rfl]
-    rw [unitModel_eq_ccTensorBilin_local, smoothCcTensorBilinForm_ccTensor02Symm]]
-  rw [htie]
+  rw [map_add, LinearMap.add_apply]
+  rw [cotangentToDualLinear_apply, cotangentToDualLinear_apply, cotangentToDualLinear_apply]
+  rw [cotangentToDual_g0FlatCLM, cotangentToDual_g0FlatCLM, hraise, htie]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in

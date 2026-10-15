@@ -26,6 +26,10 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
   [T2Space (TangentBundle I3 M)]
 
+private theorem terminal_metric_lower_of_quadratic_control
+    (a b : ℝ) (h : -(1 / 2 * a) ≤ b - a) (hnn : 0 ≤ a) : a ≤ 2 ^ 2 * b := by
+  linarith only [h, hnn]
+
 theorem exists_highCurvatureFlowSequence_terminal_metric_limit
     {T theta : ℝ} (hT : 0 < T)
     (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
@@ -97,7 +101,7 @@ theorem exists_highCurvatureFlowSequence_terminal_metric_limit
       ((X.atTime 0).obj (P.subseq i)).metric.inner
         (P.maps.map i y) (mfderiv I3 I3 (P.maps.map i) y v)
         (mfderiv I3 I3 (P.maps.map i) y v)
-    nlinarith
+    exact terminal_metric_lower_of_quadratic_control _ _ h hnn
   obtain ⟨Phi, hPhi, hpinching⟩ :=
     exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
       (I := I3) hT S hS (by simp [ThreeSpace])
