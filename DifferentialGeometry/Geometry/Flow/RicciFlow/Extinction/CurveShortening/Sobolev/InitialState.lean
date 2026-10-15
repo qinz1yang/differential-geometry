@@ -521,8 +521,6 @@ private theorem initial_diffusion_H1
     a = ccTensorToHs (c₀.pullbackMetric (g 0)) 0 1
       (scalarCc (c₀.pullbackMetric (g 0))
         (AddCircle.laplacianPrincipalCoefficient (c₀.pullbackMetric (g 0)))) := by
-  run_tac do
-    Lean.logInfo m!"PTR_INITIAL_DIFFUSION_H1_BEGIN_MS: {(← IO.monoMsNow)}"
   have h_original : a = ccTensorToHs (c₀.pullbackMetric (g 0)) 0 1
       (scalarCc (c₀.pullbackMetric (g 0))
         (AddCircle.laplacianPrincipalCoefficient (c₀.pullbackMetric (g 0)))) := by
@@ -531,8 +529,6 @@ private theorem initial_diffusion_H1
     intro z
     rw [ha, initial_diffusion_eval c₀ g he hr hEU hleft β z,
       scalarH1ToContinuous_apply_ccTensorToHs, scalar0_scalarCc]
-  run_tac do
-    Lean.logInfo m!"PTR_INITIAL_DIFFUSION_H1_END_MS: {(← IO.monoMsNow)}"
   exact h_original
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion

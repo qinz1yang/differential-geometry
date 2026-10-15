@@ -23,12 +23,6 @@ TCP01's Gram margin `γ + β₂ ≤ 1/10` holds (a choice before `Δ`, as in the
 * `tcp06_row`.
 -/
 
-set_option trace.profiler true
-set_option trace.profiler.threshold 1000000
-set_option trace.Elab.command true
-set_option trace.Elab.definition.header true
-set_option trace.Elab.definition.value true
-set_option trace.Kernel true
 
 set_option autoImplicit false
 
