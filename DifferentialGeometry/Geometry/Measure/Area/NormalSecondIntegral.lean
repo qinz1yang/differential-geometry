@@ -160,9 +160,8 @@ theorem SmoothDiskExtension.hasDerivAt_deriv_diskArea_normal_compactSupportFlow
     deriv (deriv (fun t => riemannianAreaDensity g (Φ t ∘ U) z)) 0
   change Integrable J μ ∧ HasDerivAt L 0 0 ∧
     HasDerivAt (deriv L) (∫ q : D, J q ∂μ) 0
-  obtain ⟨_, _, henergy⟩ :=
-    original_disk_normal_second_density_with_mean_and_acceleration
-      g u U hExt hImm ν hν hunit hnormal
+  have henergy := (original_disk_normal_second_density_with_mean_and_acceleration
+    g u U hExt hImm ν hν hunit hnormal).2.2
   have hpoint (q : D) : d₂ q = J₀ q * (J q + T q) := by
     let B : EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ :=
       g.inner (U q)
@@ -186,10 +185,9 @@ theorem SmoothDiskExtension.hasDerivAt_deriv_diskArea_normal_compactSupportFlow
     have hcoefficient : C + S =
         (metricScalarAt g (U q) + S) / 2 - metricScalarAt gD q / 2 :=
       normal_jacobi_coefficient_eq_scalar_gauss_of_zero_mean_curvature_complex
-        D g (by simp) U hUD hiD q (ν q) (hunit q) (hnormal q) (b q) (hb q)
-        (hmean q (b q) (hb q))
-    have hd := henergy φ hφ hφc X hX hXc hvelocity q (b q) (hb q)
-    have hd₂ := hd.deriv
+        (E := EuclideanSpace ℝ (Fin 3)) D g (by simp) U hUD hiD q (ν q) (hunit q)
+        (hnormal q) (b q) (hb q) (hmean q (b q) (hb q))
+    have hd₂ := (henergy φ hφ hφc X hX hXc hvelocity q (b q) (hb q)).deriv
     change d₂ q = riemannianAreaDensity g U q *
       (gD.inner q (gradFun gD φ q) (gradFun gD φ q) - φ q ^ 2 * (C + S) +
         φ q ^ 2 * (∑ i : Fin 2, B (ν q) (II (b q i) (b q i))) ^ 2 + T q) at hd₂
@@ -199,8 +197,8 @@ theorem SmoothDiskExtension.hasDerivAt_deriv_diskArea_normal_compactSupportFlow
         (metricScalarAt g (U q)) (metricScalarAt gD q) (T q)
         (∑ i : Fin 2, B (ν q) (II (b q i) (b q i))) hnormalMean hcoefficient))
   have hXsource (q : D) : (X (U q) : EuclideanSpace ℝ (Fin 3)) = φ q • ν q := by
-    have hd := (Diffeomorph.isMIntegralCurve_compactSupportFlow X hX hXc (U q) 0).mfderiv
-    have hv := congrArg (fun K : ℝ →L[ℝ] EuclideanSpace ℝ (Fin 3) => K (1 : ℝ)) hd
+    have hv := congrArg (fun K : ℝ →L[ℝ] EuclideanSpace ℝ (Fin 3) => K (1 : ℝ))
+      (Diffeomorph.isMIntegralCurve_compactSupportFlow X hX hXc (U q) 0).mfderiv
     change (mfderiv 𝓘(ℝ, ℝ) (𝓡 3)
       (fun t => Diffeomorph.compactSupportFlow X hX hXc t (U q)) 0 (1 : ℝ) :
         EuclideanSpace ℝ (Fin 3)) = (1 : ℝ) •
@@ -217,14 +215,11 @@ theorem SmoothDiskExtension.hasDerivAt_deriv_diskArea_normal_compactSupportFlow
     apply hq
     change (LeviCivita g).toFun X (U q) (X (U q)) = 0
     rw [hXq, map_zero]
-  have hA : ContMDiff (𝓡 3) ((𝓡 3).prod (𝓡 3)) ∞
-      (fun x => (⟨x, A x⟩ : TangentBundle (𝓡 3) M)) :=
-    contMDiff_leviCivita_self g X hX
-  have hacc : Integrable T μ ∧ (∫ q : D, T q ∂μ) = 0 :=
-    integral_tangential_trace_eq_zero_of_zero_mean_curvature
-      D g U hUD hiD hmean A hA hAc b hb
+  have hacc := integral_tangential_trace_eq_zero_of_zero_mean_curvature
+    (E := EuclideanSpace ℝ (Fin 3)) D g U hUD hiD hmean A
+    (contMDiff_leviCivita_self g X hX) hAc b hb
   have hparent := hasDerivAt_deriv_diskArea_compactSupportFlow_integral
-    g hExt hImm X hX hXc (0 : ℝ)
+    (u := u) (U := U) g hExt hImm X hX hXc (0 : ℝ)
   change IntegrableOn d₂ (Metric.closedBall (0 : ℂ) 1) ∧
     HasDerivAt (deriv L) (∫ z in Metric.closedBall (0 : ℂ) 1, d₂ z) 0 at hparent
   have hUon : ContMDiffOn 𝓘(ℝ, ℂ) (𝓡 3) ∞ U (D : Set ℂ) := by
@@ -234,9 +229,9 @@ theorem SmoothDiskExtension.hasDerivAt_deriv_diskArea_normal_compactSupportFlow
   have hJ₀c : Continuous J₀ :=
     (continuousOn_riemannianAreaDensity g (D : TopologicalSpace.Opens ℂ).isOpen
       (hUon.of_le (by simp))).domRestrict
-  have hvol := riemannianVolumeMeasure_induced_complex_open D g U hUD hiD
   obtain ⟨hJint, hintegral⟩ := normalSecondIntegral_integral μ J T J₀ d₂ hparent.1 hacc
-    hpoint hJ₀c (fun q => riemannianAreaDensity_nonneg g U q) hvol
+    hpoint hJ₀c (fun q => riemannianAreaDensity_nonneg g U q)
+    (riemannianVolumeMeasure_induced_complex_open D g U hUD hiD)
   let H : D → ℝ := fun q =>
     let II := secondFundamentalFormAmbientAt gD g (fun p : D => U p) q
     let a := g.inner (U q) (diskMapPartial U q 1) (diskMapPartial U q 1)
@@ -245,17 +240,21 @@ theorem SmoothDiskExtension.hasDerivAt_deriv_diskArea_normal_compactSupportFlow
     (c * g.inner (U q) (ν q) (II (1 : ℂ) (1 : ℂ)) +
         a * g.inner (U q) (ν q) (II Complex.I Complex.I) -
         2 * d * g.inner (U q) (ν q) (II (1 : ℂ) Complex.I)) / (a * c - d ^ 2)
-  have hHzero (q : D) : H q = 0 := by
-    have htrace := (normal_scalar_secondFundamentalForm_disk_trace_eq_sum_orthonormal
-      D g U hUD hiD q (ν q) (b q) (hb q)).2
-    change H q = ∑ i : Fin 2, g.inner (U q) (ν q)
-      (secondFundamentalFormAmbientAt gD g (fun p : D => U p) q (b q i) (b q i)) at htrace
-    rw [htrace, ← map_sum, hmean q (b q) (hb q), map_zero]
-  have hfirst : HasDerivAt L (-(∫ q : D, φ q * H q ∂μ)) 0 :=
-    (SmoothDiskExtension.hasDerivAt_diskArea_normal_compactSupportFlow
-      g u U hExt hImm hUD hiD ν hν.continuous hnormal φ hφ hφc).2
-      X hX hXc hvelocity
   have hfirstZero : HasDerivAt L 0 0 := by
+    have hHzero (q : D) : H q = 0 := by
+      have htrace := (normal_scalar_secondFundamentalForm_disk_trace_eq_sum_orthonormal
+        (E := EuclideanSpace ℝ (Fin 3)) D g U hUD hiD q (ν q) (b q) (hb q)).2
+      change H q = ∑ i : Fin 2, g.inner (U q) (ν q)
+        (secondFundamentalFormAmbientAt gD g (fun p : D => U p) q (b q i) (b q i)) at htrace
+      rw [htrace, ← map_sum ((g.inner (U q)) (ν q))
+          (fun i : Fin 2 =>
+            secondFundamentalFormAmbientAt gD g (fun p : D => U p) q (b q i) (b q i))
+          Finset.univ,
+        hmean q (b q) (hb q), map_zero]
+    have hfirst : HasDerivAt L (-(∫ q : D, φ q * H q ∂μ)) 0 :=
+      (SmoothDiskExtension.hasDerivAt_diskArea_normal_compactSupportFlow
+        g u U hExt hImm hUD hiD ν hν.continuous hnormal φ hφ hφc).2
+        X hX hXc hvelocity
     simpa only [hHzero, mul_zero, integral_zero, neg_zero] using hfirst
   refine ⟨hJint, hfirstZero, ?_⟩
   exact hintegral ▸ hparent.2

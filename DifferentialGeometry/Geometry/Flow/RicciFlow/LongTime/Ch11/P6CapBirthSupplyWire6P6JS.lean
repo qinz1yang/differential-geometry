@@ -439,40 +439,56 @@ theorem hgapJ8_noJ10_of_supplyBand6_P6JS {P : OrientedThreeStage.{u}} {g : P.Met
       (p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε))
       (p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε)).toNNReal ε C1 C2 Ctime
       Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ := by
-  subst hC₀
-  have hpos : (∀ n : ℕ, 0 < Cb Cc.Ctime n ∧ Cb Cc.Ctime n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
-      (∀ n, 0 < ζ Cc.Ctime n) ∧ (∀ n, 0 < δ₀ Cc.Ctime n) ∧ 0 < a₀ :=
+  have hpos : (∀ n : ℕ, 0 < Cb Ctime₀ n ∧ Cb Ctime₀ n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
+      (∀ n, 0 < ζ Ctime₀ n) ∧ (∀ n, 0 < δ₀ Ctime₀ n) ∧ 0 < a₀ :=
     ⟨fun n => hCb _ n, fun n => hζ _ n, fun n => hδ₀ _ n, ha₀⟩
-  have hT₀' : ∀ n, Classical.choose (diagonalPack_nom_CXKN (H := F.tower.history) records
-      (fun n => Cb Cc.Ctime n) (fun n => Rn Cc.Ctime n) (fun n => ζ Cc.Ctime n)
-      (fun n => δ₀ Cc.Ctime n) (fun n => m₀ Cc.Ctime n) hpos.1 hpos.2.1 hpos.2.2.1 hpos.2.2.2
-      (fun _ => 0) hP5L hδq hanti) n ≤ T₀ n := fun n => by
+  have hpack := diagonalPack_nom_CXKN (H := F.tower.history) records
+    (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n) (fun n => ζ Ctime₀ n)
+    (fun n => δ₀ Ctime₀ n) (fun n => m₀ Ctime₀ n) hpos.1 hpos.2.1 hpos.2.2.1 hpos.2.2.2
+    (fun _ => 0) hP5L hδq hanti
+  have hT₀' : ∀ n, Classical.choose hpack n ≤ T₀ n := fun n => by
     have h := hT₀ n
-    unfold lateThrJ8_P6WR2 at h
-    simp only [eq_true hpos, dite_true] at h
+    rw [lateThrJ8_P6WR2, dite_eq_left hpos] at h
     exact h
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  obtain ⟨hK, hWJ7, hJ14, hJ16⟩ := hOpen8JS A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock
+  have hOpen := hOpen8JS A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock
     h1 hsm hlate seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii
     hRρ hroom hball hdistσ hev hlt
-  obtain ⟨p, recordsK0, hcan, hδ, hacc, hrad, hord, hJ7b, hJ8, hpδ, hprc, hnom⟩ :=
-    Classical.choose_spec (diagonalPack_nom_CXKN (H := F.tower.history) records
-      (fun n => Cb Cc.Ctime n) (fun n => Rn Cc.Ctime n) (fun n => ζ Cc.Ctime n)
-      (fun n => δ₀ Cc.Ctime n) (fun n => m₀ Cc.Ctime n) hpos.1 hpos.2.1 hpos.2.2.1 hpos.2.2.2
-      (fun _ => 0) hP5L hδq hanti) T₀ hT₀' ind
+  have hK := hOpen.1
+  have hWJ7 := hOpen.2.1
+  have hJ14 := hOpen.2.2.1
+  have hJ16 := hOpen.2.2.2
+  have hproducer := Classical.choose_spec hpack T₀ hT₀' ind
+  let p := Classical.choose hproducer
+  let recordsK0 := Classical.choose (Classical.choose_spec hproducer)
+  have hrecords := Classical.choose_spec (Classical.choose_spec hproducer)
+  have hcan := hrecords.1
+  have hδ := hrecords.2.1
+  have hacc := hrecords.2.2.1
+  have hrad := hrecords.2.2.2.1
+  have hord := hrecords.2.2.2.2.1
+  have hJ7b := hrecords.2.2.2.2.2.1
+  have hJ8 := hrecords.2.2.2.2.2.2.1
+  have hpδ := hrecords.2.2.2.2.2.2.2.1
+  have hprc := hrecords.2.2.2.2.2.2.2.2.1
+  have hnom := hrecords.2.2.2.2.2.2.2.2.2
   have hwin_le : ∀ n, T₀ n ≤ max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) := fun n => le_max_left _ _
+  let recordsK : ∀ n (i : Fin (Ho n).eventCount),
+      max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ →
+        GeometricCutoffRecord (Ho n).toHistory i (p n) :=
+    fun n i hi => recordsK0 n i ((hwin_le n).trans hi)
   have hcanW : ∀ n i (hi : max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ) b,
       ((recordsK0 n i ((hwin_le n).trans hi)).static b).hasCanonicalWindow :=
     fun n i hi b => hcan n i ((hwin_le n).trans hi) b
   have hδW : ∀ n (i : Fin (Ho n).eventCount),
       max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ →
-      q.delta ((Ho n).time i.succ) ≤ δ₀ Cc.Ctime n :=
+      q.delta ((Ho n).time i.succ) ≤ δ₀ Ctime₀ n :=
     fun n i hi => hδ n i ((hwin_le n).trans hi)
   have hJ7bW : ∀ n i (hi : max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ) b,
       max (0 : ℝ) 1 ≤
-        Cb Cc.Ctime n * ((recordsK0 n i ((hwin_le n).trans hi)).static b).neck.scale :=
+        Cb Ctime₀ n * ((recordsK0 n i ((hwin_le n).trans hi)).static b).neck.scale :=
     fun n i hi b => hJ7b n i ((hwin_le n).trans hi) b
   have hJ8W : ∀ n i (hi : max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ) b,
       1 ≤ a₀ * ((recordsK0 n i ((hwin_le n).trans hi)).static b).neck.scale :=
@@ -490,29 +506,29 @@ theorem hgapJ8_noJ10_of_supplyBand6_P6JS {P : OrientedThreeStage.{u}} {g : P.Met
         mul_le_mul_of_nonneg_left (hTδ τ hτ) hrc.le
       _ = 1 / 2 := by
         rw [mul_one_div, mul_comm (2 : ℝ) q.recenterConstant, ← div_div, div_self hrc.ne']
-  have hJ6c := hK p (fun n i hi => recordsK0 n i ((hwin_le n).trans hi)) hcanW
+  have hJ6c := hK p recordsK hcanW
     hδW hacc hrad hord hJ7bW hJ8W
   -- J7 band 形：参考族 `records (ind n)`（参数 `q`）上的 band 合同 ⇐ PARAMCOMPAT + link + 窗口 + late δ，
   -- 再经 KNOM `hnom` 的 scale 识别搬到同一 witness `recordsK0`；`1` 的半边 = J7b。
-  have hbud := capBirthBudget_band_of_supply_P6JS (Cb := fun n => Cb Cc.Ctime n) S
+  have hbud := capBirthBudget_band_of_supply_P6JS (Cb := fun n => Cb Ctime₀ n) S
     (recordsK := fun n i (_ : max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ) =>
       records (ind n) i)
     (capBirthSupply_band_of_paramCompat_P6JS S (p := fun _ => q) (fun _ => hpc)
       (fun n => hlink (ind n)) hWJ7
-      (fun n i hi => lateDelta_of_thr_P6JS q hδq (fun n => (hCb Cc.Ctime n).1)
+      (fun n i hi => lateDelta_of_thr_P6JS q hδq (fun n => (hCb Ctime₀ n).1)
         ((hTl n).trans ((hwin_le n).trans hi))))
   have hJ7B : ∀ n i (hi : max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ) b,
       max (GC.LongTime.Ch11.qcanBand_P6JS S (Ho n).horizon) 1 ≤
-        Cb Cc.Ctime n * ((recordsK0 n i ((hwin_le n).trans hi)).static b).neck.scale := by
+        Cb Ctime₀ n * ((recordsK0 n i ((hwin_le n).trans hi)).static b).neck.scale := by
     intro n i hi b
     have hsc := (hnom n i ((hwin_le n).trans hi)).2.2.2.2.1 b
-    exact max_le ((hbud n i hi b).trans_eq (congrArg (fun x => Cb Cc.Ctime n * x) hsc.symm))
+    exact max_le ((hbud n i hi b).trans_eq (congrArg (fun x => Cb Ctime₀ n * x) hsc.symm))
       ((le_max_right (0 : ℝ) 1).trans (hJ7bW n i hi b))
   -- J6 band 形 = selection 半边 J6c ∧ Qs 半边（⇐ J7 band，`Cb ≤ 1/(n+1)²`）
   have hJ6B : ∀ (n : ℕ) i (hi : max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ) b,
       ((n : ℝ) + 1) * max (((n : ℝ) + 1) / c n) (GC.LongTime.Ch11.qcanBand_P6JS S (Ho n).horizon) ≤
         ((recordsK0 n i ((hwin_le n).trans hi)).static b).neck.scale := fun n i hi b =>
-    j6_of_j6c_j7_P6JS (hCb Cc.Ctime n).2
+    j6_of_j6c_j7_P6JS (hCb Ctime₀ n).2
       ((recordsK0 n i ((hwin_le n).trans hi)).static b).neck.scale_pos
       (hJ6c n i hi b) (hJ7B n i hi b)
   -- J13 `hsmO`：KNOM 同一 witness 的 nominal 识别（`hnom`）+ S9 `hrcs`（参考族 = `records`）
@@ -527,17 +543,19 @@ theorem hgapJ8_noJ10_of_supplyBand6_P6JS {P : OrientedThreeStage.{u}} {g : P.Met
     exact hsm τ hτ (ind n) i hit h
   have hJ11' := hJ11 A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
-    hball hdistσ hev hlt p (fun n i hi => recordsK0 n i ((hwin_le n).trans hi)) hcanW hδW hacc
+    hball hdistσ hev hlt p recordsK hcanW hδW hacc
     hrad hord hJ7bW hJ8W hJ6B hJ12 hJ13
   have hJ15' := hJ15 A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
-    hball hdistσ hev hlt p (fun n i hi => recordsK0 n i ((hwin_le n).trans hi)) hcanW hδW hacc
+    hball hdistσ hev hlt p recordsK hcanW hδW hacc
     hrad hord hJ7bW hJ8W hJ6B hJ12 hJ13
   refine ⟨p, fun _ => q, fun n => GC.LongTime.Ch11.qcanBand_P6JS S (Ho n).horizon,
-    fun n i hi => recordsK0 n i ((hwin_le n).trans hi), a₀, ⟨fun n i => records (ind n) i⟩, ha₀,
+    recordsK, a₀, ⟨fun n i => records (ind n) i⟩, ha₀,
     fun n x => hHI (ind n) x, hcanW, hδW, hacc, hrad, hord, hJ6B, hJ7B, hJ8W,
-    fun n => GC.LongTime.Ch11.eventSlabsDerivative_qcanBand_P6JS S εcut Dcut mcut W hshift hoffset F
-      hTower (ind n), hJ11', hJ12, hJ13, hJ14, hJ15', hJ16⟩
+    fun n => by
+      rw [hC₀]
+      exact GC.LongTime.Ch11.eventSlabsDerivative_qcanBand_P6JS S εcut Dcut mcut W hshift hoffset F
+        hTower (ind n), hJ11', hJ12, hJ13, hJ14, hJ15', hJ16⟩
 
 /-- consumer：G3 孪生的输出就是无 J10 合同 `hgapJ8_noJ10_P6JK`（J10GEN2B G2 18 处消费孪生的输入类型），
 J7 已不在 binder 里。 -/

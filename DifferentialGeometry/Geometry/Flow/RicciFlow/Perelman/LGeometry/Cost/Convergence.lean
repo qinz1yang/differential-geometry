@@ -259,6 +259,11 @@ theorem FlowMetricConvergenceData.tendsto_lCost_of_timeH1
         (Phi.map (co.φ k) x) (Phi.map (co.φ k) y) tau)
       atTop (nhds (lCost L.S T x y tau)) := by
   classical
+  let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
+  let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
+  let : T2Space (L.atTime 0).M := (L.atTime 0).t2
+  let : IsManifold I ∞ (L.atTime 0).M := (L.atTime 0).smooth
+  let : SigmaCompactSpace (L.atTime 0).M := (L.atTime 0).sigmaCompact
   let : TopologicalSpace L.M := L.topology
   let : ChartedSpace H L.M := L.charted
   let : T2Space L.M := L.t2
@@ -320,11 +325,10 @@ theorem FlowMetricConvergenceData.tendsto_lCost_of_timeH1
     Phi R bf hSrc hTgt beta psi cLow hcLow hBound hCovTail co hReg hLMetric
     hLimPreconnected T 0 (Real.sqrt tau) K0 (le_refl 0) hb x y
     ΩLim Ω hTermPreconnected hScalarSlice hScalarLimSlice
+  rw [sub_zero] at hv
   simp only [zero_add, zero_pow (by decide : 2 ≠ 0), Real.sq_sqrt htau] at hv
-  have hCurves := hv delta hDeltaC1 hDeltaAttSlice hDeltaMapSlice alpha alphaLim hTermAttSlice
-    hLimSegSlice hLimA hLimB
-  rw [sub_zero] at hCurves
-  have hValue := hCurves u uLim z0 hChart hRep hLimChart hLimRep
+  have hValue := hv delta hDeltaC1 hDeltaAttSlice hDeltaMapSlice alpha alphaLim hTermAttSlice
+    hLimSegSlice hLimA hLimB u uLim z0 hChart hRep hLimChart hLimRep
     Kc hKc hKChart huK hu hdu hBackSq
   have hLimEq : lSegmentValue L.S T ΩLim 0 tau x y = lSegmentValue L.S T univ 0 tau x y :=
     (lSegmentValue_congr_region L.S T x y (hslice L.M)).symm
@@ -335,7 +339,7 @@ theorem FlowMetricConvergenceData.tendsto_lCost_of_timeH1
         (Phi.map (co.φ k) x) (Phi.map (co.φ k) y) :=
     (lSegmentValue_congr_region (X.term (subseq (co.φ k))).S T _ _
       (hslice (X.term (subseq (co.φ k))).M)).symm
-  have hValue := hLimEq ▸ hValue
+  rw [hLimEq] at hValue
   have hValueUniv := hValue.congr' (Eventually.of_forall hTermEq)
   let C : Nat → Real := fun k ↦
     let : TopologicalSpace (X.term (subseq (co.φ k))).M :=
@@ -384,8 +388,9 @@ theorem FlowMetricConvergenceData.tendsto_lCost_of_timeH1
       (Phi.map (co.φ k) x) (Phi.map (co.φ k) y)
       (squareRootReparametrization (fun s ↦ Phi.map (co.φ k) (alpha k s))) hAttK
   have hCoe : Tendsto (fun k ↦ (C k : WithTop Real)) atTop
-      (nhds (C0 : WithTop Real)) :=
-    hEqLim ▸ (hValueUniv.congr' hEqTerm)
+      (nhds (C0 : WithTop Real)) := by
+    rw [← hEqLim]
+    exact hValueUniv.congr' hEqTerm
   have hCost : Tendsto C atTop (nhds C0) := by
     have h :=
       (WithTop.tendsto_untopD (0 : Real)

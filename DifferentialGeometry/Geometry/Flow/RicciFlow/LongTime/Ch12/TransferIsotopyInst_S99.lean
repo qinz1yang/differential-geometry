@@ -49,6 +49,19 @@ macro "withS99% " Hm:ident " as " hE:ident ", " b:term : term =>
       fun x v ↦ tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := 𝓡 3) ($Hm).metric x v
     $b)
 
+/-- The `withS99%` chain's `IsContinuousRiemannianBundle` value at `⟨Hm.metric⟩`, built once so the
+four wrappers below do not each re-elaborate the metavariable-guided
+`Hm.metric.contMDiff.continuous` instance search.  The `letI` in the type is the same device as in
+`isContinuousRiemannianBundle_of_smoothRiemannianMetric`, so no chain is needed to state it.
+Private: no public API is added. -/
+private def s99ContinuousRiemannianBundle (Hm : FiniteVolumeHyperbolicModel.{u}) :
+    letI : RiemannianBundle (fun x : Hm.Carrier ↦ TangentSpace (𝓡 3) x) :=
+      ⟨Hm.metric.toRiemannianMetric⟩
+    IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 3))
+      (fun x : Hm.Carrier ↦ TangentSpace (𝓡 3) x) :=
+  withS99% Hm as hE,
+    ⟨⟨Hm.metric.inner, Hm.metric.contMDiff.continuous, by intro x v w; rfl⟩⟩
+
 section Generic
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -167,8 +180,23 @@ theorem transfer_isotopy_of_Ck_close_S99 (Hm : FiniteVolumeHyperbolicModel.{u})
               ∀ x ∈ Metric.closedBall (extChartAt (𝓡 3) (A.ctr i) (A.ctr i)) (A.rad i), ∀ j ≤ k,
                 ‖iteratedFDeriv ℝ j (chartDisplacement_CX3 (I := 𝓡 3) (A.ctr i)
                   (scaledExp_S15 Hm.metric hE X t)) x‖ < ε) :=
-  withS99% Hm as hE,
-    transfer_isotopy_of_Ck_close_edistOf_S99 Hm.metric hE A hD hD1 hD2 hDD1 hD12 hD2A k hk
+  letI : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) := ⟨by simp⟩
+  letI : IsManifold (𝓡 3) 1 Hm.Carrier :=
+    IsManifold.of_le (I := 𝓡 3) (n := (∞ : ℕ∞ω)) (by decide : (1 : ℕ∞ω) ≤ (∞ : ℕ∞ω))
+  letI : TopologicalSpace.MetrizableSpace Hm.Carrier := Manifold.metrizableSpace (𝓡 3) Hm.Carrier
+  letI : T3Space Hm.Carrier := inferInstance
+  letI : RiemannianBundle (fun x : Hm.Carrier ↦ TangentSpace (𝓡 3) x) :=
+    ⟨Hm.metric.toRiemannianMetric⟩
+  letI : IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 3))
+      (fun x : Hm.Carrier ↦ TangentSpace (𝓡 3) x) := s99ContinuousRiemannianBundle Hm
+  letI : PseudoEMetricSpace Hm.Carrier :=
+    (EMetricSpace.ofRiemannianMetric (𝓡 3) Hm.Carrier).toPseudoEMetricSpace
+  letI : CompleteSpace Hm.Carrier := Hm.complete.complete
+  letI : LocallyCompactSpace Hm.Carrier :=
+    ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin 3)) Hm.Carrier
+  letI hE : IsMetricNorm (I := 𝓡 3) (M := Hm.Carrier) Hm.metric :=
+    fun x v ↦ tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := 𝓡 3) Hm.metric x v
+  transfer_isotopy_of_Ck_close_edistOf_S99 Hm.metric hE A hD hD1 hD2 hDD1 hD12 hD2A k hk
 
 /-- `transfer_isotopy_of_field_S15` at `⟨H.metric⟩` (edist clauses `riemannianEDistOf H.metric`). -/
 theorem transfer_isotopy_of_field_S99 (Hm : FiniteVolumeHyperbolicModel.{u})
@@ -188,7 +216,23 @@ theorem transfer_isotopy_of_field_S99 (Hm : FiniteVolumeHyperbolicModel.{u})
         (∀ s t : ℝ, 0 ≤ s → s ≤ t → t ≤ 1 → ∀ x ∈ D,
           riemannianEDistOf Hm.metric (Ψ 0 s x) (Ψ 0 t x) ≤
             ENNReal.ofReal (tanLen_S15 Hm.metric (secBundle_S15 X x) * (t - s)))  :=
-  withS99% Hm as hE, transfer_isotopy_of_field_edistOf_S99 Hm.metric hE A hD hDA
+  letI : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) := ⟨by simp⟩
+  letI : IsManifold (𝓡 3) 1 Hm.Carrier :=
+    IsManifold.of_le (I := 𝓡 3) (n := (∞ : ℕ∞ω)) (by decide : (1 : ℕ∞ω) ≤ (∞ : ℕ∞ω))
+  letI : TopologicalSpace.MetrizableSpace Hm.Carrier := Manifold.metrizableSpace (𝓡 3) Hm.Carrier
+  letI : T3Space Hm.Carrier := inferInstance
+  letI : RiemannianBundle (fun x : Hm.Carrier ↦ TangentSpace (𝓡 3) x) :=
+    ⟨Hm.metric.toRiemannianMetric⟩
+  letI : IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 3))
+      (fun x : Hm.Carrier ↦ TangentSpace (𝓡 3) x) := s99ContinuousRiemannianBundle Hm
+  letI : PseudoEMetricSpace Hm.Carrier :=
+    (EMetricSpace.ofRiemannianMetric (𝓡 3) Hm.Carrier).toPseudoEMetricSpace
+  letI : CompleteSpace Hm.Carrier := Hm.complete.complete
+  letI : LocallyCompactSpace Hm.Carrier :=
+    ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin 3)) Hm.Carrier
+  letI hE : IsMetricNorm (I := 𝓡 3) (M := Hm.Carrier) Hm.metric :=
+    fun x v ↦ tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := 𝓡 3) Hm.metric x v
+  transfer_isotopy_of_field_edistOf_S99 Hm.metric hE A hD hDA
 
 /-- `transfer_isotopy_Ck_bound_CX3` at `⟨H.metric⟩` (no edist clause; instances only). -/
 theorem transfer_isotopy_Ck_bound_S99 (Hm : FiniteVolumeHyperbolicModel.{u})
@@ -205,7 +249,23 @@ theorem transfer_isotopy_Ck_bound_S99 (Hm : FiniteVolumeHyperbolicModel.{u})
               ∀ j ≤ k, ‖iteratedFDeriv ℝ j
                 (chartDisplacement_CX3 (I := 𝓡 3) (A.ctr i) (scaledExp_S15 Hm.metric hE X t)) x‖ ≤
                   C * ε :=
-  withS99% Hm as hE, transfer_isotopy_Ck_bound_CX3 Hm.metric hE A k
+  letI : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) := ⟨by simp⟩
+  letI : IsManifold (𝓡 3) 1 Hm.Carrier :=
+    IsManifold.of_le (I := 𝓡 3) (n := (∞ : ℕ∞ω)) (by decide : (1 : ℕ∞ω) ≤ (∞ : ℕ∞ω))
+  letI : TopologicalSpace.MetrizableSpace Hm.Carrier := Manifold.metrizableSpace (𝓡 3) Hm.Carrier
+  letI : T3Space Hm.Carrier := inferInstance
+  letI : RiemannianBundle (fun x : Hm.Carrier ↦ TangentSpace (𝓡 3) x) :=
+    ⟨Hm.metric.toRiemannianMetric⟩
+  letI : IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 3))
+      (fun x : Hm.Carrier ↦ TangentSpace (𝓡 3) x) := s99ContinuousRiemannianBundle Hm
+  letI : PseudoEMetricSpace Hm.Carrier :=
+    (EMetricSpace.ofRiemannianMetric (𝓡 3) Hm.Carrier).toPseudoEMetricSpace
+  letI : CompleteSpace Hm.Carrier := Hm.complete.complete
+  letI : LocallyCompactSpace Hm.Carrier :=
+    ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin 3)) Hm.Carrier
+  letI hE : IsMetricNorm (I := 𝓡 3) (M := Hm.Carrier) Hm.metric :=
+    fun x v ↦ tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := 𝓡 3) Hm.metric x v
+  transfer_isotopy_Ck_bound_CX3 Hm.metric hE A k
 
 /-- `exists_CkSmall_transfer_field_CX3` at `⟨H.metric⟩` (edist clauses `riemannianEDistOf H.metric`). -/
 theorem exists_CkSmall_transfer_field_S99 (Hm : FiniteVolumeHyperbolicModel.{u})
@@ -226,7 +286,23 @@ theorem exists_CkSmall_transfer_field_S99 (Hm : FiniteVolumeHyperbolicModel.{u})
             (∀ p ∈ D1, expMapIntrinsic Hm.metric hE p (χ p • secOf_S15 v p) = Φ p) ∧
             (∀ p, p ∉ D2 → χ p • secOf_S15 v p = 0) ∧
             CkSmall_S15 Hm.metric A (fun p => χ p • secOf_S15 v p) k ε  :=
-  withS99% Hm as hE, exists_CkSmall_transfer_field_edistOf_S99 Hm.metric hE A hD1 hD2 hD12 k
+  letI : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) := ⟨by simp⟩
+  letI : IsManifold (𝓡 3) 1 Hm.Carrier :=
+    IsManifold.of_le (I := 𝓡 3) (n := (∞ : ℕ∞ω)) (by decide : (1 : ℕ∞ω) ≤ (∞ : ℕ∞ω))
+  letI : TopologicalSpace.MetrizableSpace Hm.Carrier := Manifold.metrizableSpace (𝓡 3) Hm.Carrier
+  letI : T3Space Hm.Carrier := inferInstance
+  letI : RiemannianBundle (fun x : Hm.Carrier ↦ TangentSpace (𝓡 3) x) :=
+    ⟨Hm.metric.toRiemannianMetric⟩
+  letI : IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 3))
+      (fun x : Hm.Carrier ↦ TangentSpace (𝓡 3) x) := s99ContinuousRiemannianBundle Hm
+  letI : PseudoEMetricSpace Hm.Carrier :=
+    (EMetricSpace.ofRiemannianMetric (𝓡 3) Hm.Carrier).toPseudoEMetricSpace
+  letI : CompleteSpace Hm.Carrier := Hm.complete.complete
+  letI : LocallyCompactSpace Hm.Carrier :=
+    ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin 3)) Hm.Carrier
+  letI hE : IsMetricNorm (I := 𝓡 3) (M := Hm.Carrier) Hm.metric :=
+    fun x v ↦ tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := 𝓡 3) Hm.metric x v
+  exists_CkSmall_transfer_field_edistOf_S99 Hm.metric hE A hD1 hD2 hD12 k
 
 end S99
 end GC.LongTime.Ch12

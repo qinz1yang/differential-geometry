@@ -59,12 +59,12 @@ private theorem exists_ae_hasWeakPartialDeriv_family_norm_le_of_diffQuot
   refine ⟨L, hL, ?_⟩
   intro u δ C hδ hroom hbound
   have huμ : MemLp u 2 μ := (Lp.memLp u).mono_measure Measure.restrict_le_self
-  let uμ : Lp X 2 μ := huμ.toLp u
+  let uμ := huμ.toLp u
   have huμeq : uμ =ᵐ[μ] u := huμ.coeFn_toLp
   intro i k
   let A := As i
   let w := W i uμ
-  have hw : MemLp w 2 (μ.prod (volume.restrict Ω)) := Lp.memLp w
+  have hw := Lp.memLp w
   have hnorm : ∀ h : ℝ, 0 < |h| → |h| ≤ δ →
       (∫ t, (∫ z, (η z * DifferentialGeometry.Analysis.Sobolev.diffQuot k h
         (fun y => w (t, y)) z) ^ 2) ∂μ) ≤ C * ∫ t, ‖u t‖ ^ 2 ∂timeMeasure T := by
@@ -73,20 +73,16 @@ private theorem exists_ae_hasWeakPartialDeriv_family_norm_le_of_diffQuot
       (Metric.cthickening_mono hh _).trans hroom
     have heq := DifferentialGeometry.Analysis.Sobolev.integral_sq_cutoff_diffQuot_uncurry_compLpL
       hΩ.measurableSet A uμ η k h hroomh
-    have hwdef : w = Lp.uncurry ℝ (by norm_num : (2 : ℝ≥0∞) ≠ ⊤)
-        (A.compLpL 2 μ uμ) := hWdef i uμ
-    rw [← hwdef] at heq
+    have hwdef : w = W i uμ := rfl
     have hcoe : (∫ t, (∫ z, (η z * DifferentialGeometry.Analysis.Sobolev.diffQuot k h
         (A (uμ t)) z) ^ 2) ∂μ) =
         ∫ t, (∫ z, (η z * DifferentialGeometry.Analysis.Sobolev.diffQuot k h
         (A (u t)) z) ^ 2) ∂μ := by
       exact integral_congr_ae (huμeq.fun_comp (fun x =>
         ∫ z, (η z * DifferentialGeometry.Analysis.Sobolev.diffQuot k h (A x) z) ^ 2))
-    have hηLp : MemLp η ∞ volume := hη.continuous.memLp_of_hasCompactSupport hηc
-    have hI (j) : Integrable (fun t => ∫ z, (η z * DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-      (As j (u t)) z) ^ 2) μ :=
+    have hI := fun j : Fin m =>
       DifferentialGeometry.Analysis.Sobolev.integrable_integral_sq_cutoff_diffQuot_comp
-        hΩ.measurableSet hηLp k h hroomh
+        hΩ.measurableSet (hη.continuous.memLp_of_hasCompactSupport hηc) k h hroomh
         (As j) huμ
     have hmono : (∫ t, (∫ z, (η z * DifferentialGeometry.Analysis.Sobolev.diffQuot k h
         (A (u t)) z) ^ 2) ∂μ) ≤ ∫ t, (∑ j, ∫ z,
@@ -99,6 +95,7 @@ private theorem exists_ae_hasWeakPartialDeriv_family_norm_le_of_diffQuot
         (As j (u t)) z) ^ 2
       have hf : ∀ j ∈ Finset.univ, 0 ≤ f j := fun _ _ => integral_nonneg fun z => sq_nonneg _
       exact Finset.single_le_sum (s := Finset.univ) hf (Finset.mem_univ i)
+    rw [hwdef, hWdef i uμ]
     exact heq.le.trans (hcoe.le.trans (hmono.trans (hbound k h hh)))
   obtain ⟨v, hv, hvweak⟩ := hinverse hΩ.measurableSet hΩ₀ hηone hw k
     hδ hroom hnorm
@@ -106,11 +103,10 @@ private theorem exists_ae_hasWeakPartialDeriv_family_norm_le_of_diffQuot
     rw [Lp.norm_toLp, Lp.norm_def]
     exact ENNReal.toReal_mono (Lp.eLpNorm_ne_top _) (eLpNorm_mono_measure _ Measure.restrict_le_self)
   have hwnorm' : ‖w‖ ≤ ‖A‖ * ‖uμ‖ := by
-    change ‖W i uμ‖ ≤ _
-    rw [hWdef]
+    have hw0 : w = W i uμ := rfl
+    rw [hw0, hWdef i uμ]
     exact norm_uncurry_compLpL_le A uμ
-  have hwnorm : ‖w‖ ≤ ‖A‖ * ‖u‖ :=
-    hwnorm'.trans (mul_le_mul_of_nonneg_left hunorm (norm_nonneg A))
+  have hwnorm := hwnorm'.trans (mul_le_mul_of_nonneg_left hunorm (norm_nonneg A))
   refine ⟨v, ?_, ?_⟩
   · apply hv.trans
     change Real.sqrt _ + L * ‖w‖ ≤ _
@@ -121,10 +117,8 @@ private theorem exists_ae_hasWeakPartialDeriv_family_norm_le_of_diffQuot
     intro z hz
     apply hroom
     exact Metric.self_subset_cthickening _ (subset_tsupport η (by change η z ≠ 0; rw [hηone z hz]; norm_num))
-  have hsource : (fun z => w (t, z)) =ᵐ[volume.restrict Ω₀]
-      (As i (u t) : _ → ℝ) := by
-    have hm := hwt.filter_mono (ae_mono (Measure.restrict_mono hΩ₀Ω le_rfl))
-    simpa only [hut] using hm
+  have hsource := (hwt.filter_mono (ae_mono (Measure.restrict_mono hΩ₀Ω le_rfl))).trans
+    (by rw [hut])
   intro ψ hψ hψc hψs
   have he := ht ψ hψ hψc hψs
   have heq : (∫ z in Ω₀, w (t, z) * fderiv ℝ ψ z (EuclideanSpace.single k 1)) =

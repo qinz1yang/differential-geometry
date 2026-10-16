@@ -319,19 +319,20 @@ theorem exists_saddle_minimum_common_coordinates {f : M → ℝ}
   have hcritinv : (χ' i).symm (critical i) = 0 :=
     (congrArg (χ' i).symm (hχ'0 i)).symm.trans
       ((χ' i).left_inv ((hΦsource i).symm ▸ hχ0s i))
-  refine ⟨Φ i, E i, V i, hΦ i, hΦi i, hΦ0 i, hΦf i, hΦfix i,
-    hΦsource i, hzinv, hV i, hcritV i, hVs i, hVc i,
-    (hVc i _ (hcritV i)).trans (congrArg (E i) hcritinv), ?_,
-    fun t ht => hRV i ⟨t, ht, rfl⟩, hθrow i, ?_, ?_, L i, hL i, hLs i, hfix i⟩
-  · rw [image_image]
-    exact image_congr (hVc i)
-  · intro u hu huV
-    have hu' : u ∈ (χ' i).source := (hΦsource i).symm ▸ hu
-    have he : Ξ (χ' i u) = E i u :=
-      (hVc i _ huV).trans (congrArg (E i) ((χ' i).left_inv hu'))
-    exact ⟨he, (congrArg Ξ.symm he).symm.trans (Ξ.left_inv (hVs i huV).1)⟩
-  · intro u hu
-    have hn := hnormal i u ((hΦsource i).symm ▸ hu)
-    cases i <;> exact hn
+  refine ⟨Φ i, E i, V i, hΦ i, hΦi i, hΦ0 i, hΦf i, hΦfix i, ?_⟩
+  · refine ⟨hΦsource i, hzinv, hV i, hcritV i, hVs i, hVc i,
+      (hVc i _ (hcritV i)).trans (congrArg (E i) hcritinv), ?_⟩
+    · refine ⟨?_, fun t ht => hRV i ⟨t, ht, rfl⟩, hθrow i, ?_, ?_,
+        L i, hL i, hLs i, hfix i⟩
+      · rw [image_image]
+        exact image_congr (hVc i)
+      · intro u hu huV
+        have hu' : u ∈ (χ' i).source := (hΦsource i).symm ▸ hu
+        have he : Ξ (χ' i u) = E i u :=
+          (hVc i _ huV).trans (congrArg (E i) ((χ' i).left_inv hu'))
+        exact ⟨he, (congrArg Ξ.symm he).symm.trans (Ξ.left_inv (hVs i huV).1)⟩
+      · intro u hu
+        have hn := hnormal i u ((hΦsource i).symm ▸ hu)
+        cases i <;> exact hn
 
 end DifferentialGeometry.Morse

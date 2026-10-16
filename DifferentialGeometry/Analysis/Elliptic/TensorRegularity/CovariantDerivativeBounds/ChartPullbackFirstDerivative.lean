@@ -38,62 +38,11 @@ private lemma reprT_contDiffOn_goodSet
       (tensorRSChartESectionRepr (I := I) r s α
           (fun y : M => T.toSection y) ∘ (extChartAt I α).symm)
       ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) := by
-  classical
-  have hsmooth_total :
-      ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-        (fun x : M =>
-          TotalSpace.mk' (TensorRSModel r s ℝ E) x (T.toSection x)) :=
-    T.toSection.contMDiff
-  have hbase :
-      (trivializationAt (TensorRSModel r s ℝ E)
-          (fun x : M => TensorRSSpace r s I x) α).baseSet =
-        (chartAt H α).source := by
-    change ((trivializationAt (Tensor0SModel r ℝ E)
-        (fun x : M => Tensor0SSpace r I x) α).baseSet) ∩
-        ((trivializationAt (Tensor0SModel s ℝ E)
-          (fun x : M => Tensor0SSpace s I x) α).baseSet) =
-          (chartAt H α).source
-    change (trivializationAt E (TangentSpace I) α).baseSet ∩
-          (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source
-    rw [Set.inter_self]
-    rfl
-  have hrewrite := (Bundle.Trivialization.contMDiffOn_section_baseSet_iff
-    (e := trivializationAt (TensorRSModel r s ℝ E)
-      (fun x : M => TensorRSSpace r s I x) α)).mp hsmooth_total.contMDiffOn
-  rw [hbase] at hrewrite
-  have hcenter_of_mass_on_source :
-      ContMDiffOn I (𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-        (fun b : M => tensorRSChartESectionRepr (I := I) r s α
-          (fun y : M => T.toSection y) b)
-        ((chartAt H α).source) := by
-    refine ContMDiffOn.congr hrewrite ?_
-    intro x hx
-    have hx_base : x ∈ (trivializationAt (TensorRSModel r s ℝ E)
-        (fun y : M => TensorRSSpace r s I y) α).baseSet := by
-      rw [hbase]; exact hx
-    change (trivializationAt (TensorRSModel r s ℝ E)
-        (fun y : M => TensorRSSpace r s I y) α).linearMapAt ℝ x
-        (T.toSection x) = _
-    rw [Bundle.Trivialization.linearMapAt_apply, ite_eq_left hx_base]
-  have hcomp :
-      ContMDiffOn 𝓘(ℝ, E) (𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-        (tensorRSChartESectionRepr (I := I) r s α
-          (fun y : M => T.toSection y) ∘ (extChartAt I α).symm)
-        (extChartAt I α).target := by
-    refine hcenter_of_mass_on_source.comp
-      (contMDiffOn_extChartAt_symm (I := I) (n := ∞) (x := α)) ?_
-    intro y hy
-    rw [← extChartAt_source (I := I) (x := α)]
-    exact (extChartAt I α).map_target hy
-  have hsubset :
-      (extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α ⊆
-        (extChartAt I α).target := by
-    rintro y ⟨x, hx, rfl⟩
-    exact interior_subset
-      (chartLeviCivitaGoodSet_extChartAt_mem_interior (I := I) hx)
-  intro y hy
-  exact (contMDiffWithinAt_iff_contDiffWithinAt.mp
-    (hcomp y (hsubset hy))).mono hsubset
+  -- This proposition is already proved, verbatim, by the public lemma
+  -- `R_contDiffOn_goodSet` in the imported module SlotCorrection/FirstDerivative.lean
+  -- (same binders, same statement, same proof argument). Reuse that compiled proof
+  -- instead of re-elaborating the identical argument here.
+  exact R_contDiffOn_goodSet (I := I) (M := M) g r s α T
 
 omit [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in

@@ -621,7 +621,8 @@ theorem eventually_simultaneous_slim_packets_with_orientation_reordered
     exact pow_pos (Real.sinh_pos_iff.mpr hx.1) 2
   have hv : 0 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) /
       (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) :=
-    div_pos (div_pos hw (by positivity)) (by positivity)
+    div_pos (div_pos hw (mul_pos two_pos (pow_pos (add_pos zero_lt_one
+      (mul_pos two_pos (inv_pos.mpr hΛ))) 3))) (mul_pos (by norm_num) hI)
   let βm := slimOrientationTailBound.{u} hΔ1 hσs hσs1 K hK hv
     (fun R => 2 ^ (K + 2) * A (2 * R + 2) (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) hεm Rm
   have hβm : 0 < βm := slimOrientationTailBound_pos.{u} hΔ1 hσs hσs1 K hK hv

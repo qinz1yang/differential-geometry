@@ -56,6 +56,7 @@ private lemma exists_smooth_tensorRS_section_eq (r s : ℕ) (x : M) (T₀ : Tens
       ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
         (fun b => TotalSpace.mk' (TensorRSModel r s ℝ E)
           (E := fun z : M => TensorRSSpace r s I z) b (A b)) := by
+  haveI : IsManifold I 1 M := inferInstance
   let : TopologicalSpace (TotalSpace (TensorRSModel r s ℝ E)
       (fun y : M => TensorRSSpace r s I y)) := tensorRSBundleTopology r s
   let : FiberBundle (TensorRSModel r s ℝ E) (fun y : M => TensorRSSpace r s I y) :=
@@ -78,6 +79,7 @@ private lemma exists_smooth_tensor0S_section_eq2 (r : ℕ) (x : M) (Y₀ : Tenso
       ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel r ℝ E)) ∞
         (fun b => TotalSpace.mk' (Tensor0SModel r ℝ E)
           (E := fun z : M => Tensor0SSpace r I z) b (A b)) := by
+  haveI : IsManifold I 1 M := inferInstance
   let : TopologicalSpace (TotalSpace (Tensor0SModel r ℝ E) (fun y : M => Tensor0SSpace r I y)) :=
     tensor0SBundleTopology r
   let : FiberBundle (Tensor0SModel r ℝ E) (fun y : M => Tensor0SSpace r I y) :=
@@ -109,6 +111,7 @@ theorem riemannOp_tensorCovRS_apply_eval
             (riemannOp (tensor0SCovariantDerivative I M r (LeviCivita (I := I) g)) x v w Y₀))
               u := by
   classical
+  haveI : IsManifold I 1 M := inferInstance
   let : TopologicalSpace (TotalSpace (Tensor0SModel r ℝ E)
       (fun y : M => Tensor0SSpace r I y)) := tensor0SBundleTopology r
   let : FiberBundle (Tensor0SModel r ℝ E) (fun y : M => Tensor0SSpace r I y) :=
@@ -135,20 +138,20 @@ theorem riemannOp_tensorCovRS_apply_eval
       (fun y : M => TensorRSSpace r s I y) I := tensorRSBundle_smooth ∞ r s
   set X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     ContMDiffSection.mk (smoothExtensionTangent (I := I) x v)
-      (smoothExtensionTangent_contMDiff (I := I) x v) with hX_def
+      (smoothExtensionTangent_contMDiff (I := I) x v)
   set W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     ContMDiffSection.mk (smoothExtensionTangent (I := I) x w)
-      (smoothExtensionTangent_contMDiff (I := I) x w) with hW_def
+      (smoothExtensionTangent_contMDiff (I := I) x w)
   have hXx : (X : Π b : M, TangentSpace I b) x = v := smoothExtensionTangent_eq (I := I) x v
   have hWx : (W : Π b : M, TangentSpace I b) x = w := smoothExtensionTangent_eq (I := I) x w
   have hX_smooth := smoothExtensionTangent_contMDiff (I := I) x v
   have hW_smooth := smoothExtensionTangent_contMDiff (I := I) x w
   obtain ⟨A, hAx, hA_smooth⟩ := exists_smooth_tensorRS_section_eq (I := I) (M := M) r s x T
   set τ : Cₛ^∞⟮I; TensorRSModel r s ℝ E, (fun x : M => TensorRSSpace r s I x)⟯ :=
-    ContMDiffSection.mk A hA_smooth with hτ_def
+    ContMDiffSection.mk A hA_smooth
   obtain ⟨B, hBx, hB_smooth⟩ := exists_smooth_tensor0S_section_eq2 (I := I) (M := M) r x Y₀
   set Y : Cₛ^∞⟮I; Tensor0SModel r ℝ E, (fun x : M => Tensor0SSpace r I x)⟯ :=
-    ContMDiffSection.mk B hB_smooth with hY_def
+    ContMDiffSection.mk B hB_smooth
   have hτx : (τ : Π b : M, TensorRSSpace r s I b) x = T := hAx
   have hYx : (Y : Π b : M, Tensor0SSpace r I b) x = Y₀ := hBx
   have hpaired_smooth : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel s ℝ E)) ∞

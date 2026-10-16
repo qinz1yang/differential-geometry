@@ -81,8 +81,13 @@ private lemma contDiff_chartPullback_zeroExtension (α : M) (f : M → ℝ)
         f ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
       else 0) := by
   classical
-  set K : Set EuclN :=
-    (toEuclidean (E := E)) '' ((extChartAt I α) '' (tsupport f)) with hK_def
+  let eucl : E → EuclN := toEuclidean (E := E)
+  let unchart : EuclN → E := (toEuclidean (E := E)).symm
+  have hcancel : ∀ w : E, unchart (eucl w) = w := fun w =>
+    (toEuclidean (E := E)).symm_apply_apply w
+  have hcont_eucl : Continuous eucl := (toEuclidean (E := E)).continuous
+  let K : Set EuclN :=
+    eucl '' ((extChartAt I α) '' (tsupport f))
   have hf_compact : IsCompact (tsupport f) := (isClosed_tsupport _).isCompact
   have hsub_target : tsupport f ⊆ (extChartAt I α).source := by
     intro x hx
@@ -92,8 +97,7 @@ private lemma contDiff_chartPullback_zeroExtension (α : M) (f : M → ℝ)
     (continuousOn_extChartAt α).mono hsub_target
   have hK_compact_M : IsCompact ((extChartAt I α) '' (tsupport f)) :=
     hf_compact.image_of_continuousOn hcont_chart
-  have hK_compact : IsCompact K :=
-    hK_compact_M.image (toEuclidean (E := E)).continuous
+  have hK_compact : IsCompact K := hK_compact_M.image hcont_eucl
   have hK_closed : IsClosed K := hK_compact.isClosed
   rw [contDiff_iff_contDiffAt]
   intro y
@@ -101,37 +105,31 @@ private lemma contDiff_chartPullback_zeroExtension (α : M) (f : M → ℝ)
       y ∈ chartTargetEuclid (I := I) (M := M) α
   · have hOpen : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
       chartTargetEuclid_isOpen (I := I) (M := M) α
+    have hmem : chartTargetEuclid (I := I) (M := M) α ∈ 𝓝 y :=
+      hOpen.mem_nhds hy_target
     have hformula_smooth :
         ContDiffOn ℝ ∞
-          (fun z : EuclN =>
-            f ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)))
+          (fun z : EuclN => f ((extChartAt I α).symm (unchart z)))
           (chartTargetEuclid (I := I) (M := M) α) := by
       have hscalar : ContDiffOn ℝ ∞
           (fun z : E => f ((extChartAt I α).symm z))
           (extChartAt I α).target :=
         DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE_contDiffOn
           (I := I) α hf_smooth
-      have htoEuc_symm_smooth : ContDiff ℝ ∞ ((toEuclidean (E := E)).symm) :=
-        ContinuousLinearEquiv.contDiff _
-      have hmaps : Set.MapsTo ((toEuclidean (E := E)).symm)
+      have hunchart_smooth : ContDiff ℝ ∞ unchart :=
+        ContinuousLinearEquiv.contDiff (toEuclidean (E := E)).symm
+      have hmaps : Set.MapsTo unchart
           (chartTargetEuclid (I := I) (M := M) α)
           (extChartAt I α).target := by
         intro z hz
         rcases hz with ⟨w, hw_target, hwz⟩
-        have h_eq : (toEuclidean (E := E)).symm z = w := by
-          rw [← hwz]; exact (toEuclidean (E := E)).symm_apply_apply w
+        have h_eq : unchart z = w := by
+          rw [← hwz]; exact hcancel w
         rw [h_eq]; exact hw_target
-      exact hscalar.comp htoEuc_symm_smooth.contDiffOn hmaps
-    have hwithin : ContDiffWithinAt ℝ ∞
-        (fun z : EuclN =>
-          f ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)))
-        (chartTargetEuclid (I := I) (M := M) α) y := hformula_smooth y hy_target
-    have hformula_at : ContDiffAt ℝ ∞
-        (fun z : EuclN =>
-          f ((extChartAt I α).symm ((toEuclidean (E := E)).symm z))) y :=
-      hwithin.contDiffAt (hOpen.mem_nhds hy_target)
+      exact hscalar.comp hunchart_smooth.contDiffOn hmaps
+    have hformula_at := (hformula_smooth y hy_target).contDiffAt hmem
     refine hformula_at.congr_of_eventuallyEq ?_
-    filter_upwards [hOpen.mem_nhds hy_target] with z hz
+    filter_upwards [hmem] with z hz
     exact ite_eq_left hz
   · have hcarrier_subset_target :
         K ⊆ chartTargetEuclid (I := I) (M := M) α := by
@@ -149,20 +147,18 @@ private lemma contDiff_chartPullback_zeroExtension (α : M) (f : M → ℝ)
     filter_upwards [hK_compl_open.mem_nhds hy_off] with z hz
     by_cases hz_target :
         z ∈ chartTargetEuclid (I := I) (M := M) α
-    · obtain ⟨w, hw_target, hwz⟩ := hz_target
-      have hz_target' :
-          z ∈ chartTargetEuclid (I := I) (M := M) α := ⟨w, hw_target, hwz⟩
-      have h_eq : (toEuclidean (E := E)).symm z = w := by
-        rw [← hwz]; exact (toEuclidean (E := E)).symm_apply_apply w
-      rw [ite_eq_left hz_target']
+    · rw [ite_eq_left hz_target]
+      obtain ⟨w, hw_target, hwz⟩ := hz_target
+      show f ((extChartAt I α).symm (unchart z)) = 0
+      have h_eq : unchart z = w := by
+        rw [← hwz]; exact hcancel w
       by_contra hne_f
       apply hz
-      have hin_support : (extChartAt I α).symm ((toEuclidean (E := E)).symm z) ∈
-          tsupport f := subset_tsupport _ hne_f
+      have hin_support : (extChartAt I α).symm (unchart z) ∈ tsupport f :=
+        subset_tsupport _ hne_f
       rw [h_eq] at hin_support
-      have hext_right : (extChartAt I α) ((extChartAt I α).symm w) = w :=
-        (extChartAt I α).right_inv hw_target
-      refine ⟨w, ⟨(extChartAt I α).symm w, hin_support, hext_right⟩, hwz⟩
+      exact ⟨w, ⟨(extChartAt I α).symm w, hin_support,
+        (extChartAt I α).right_inv hw_target⟩, hwz⟩
     · exact ite_eq_right hz_target
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in

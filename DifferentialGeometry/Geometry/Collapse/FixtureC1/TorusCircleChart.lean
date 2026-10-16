@@ -62,7 +62,7 @@ theorem torLp_ge_FXC1 : 8 * 10 ^ 7 * R ≤ planePeriod_FXC1 Λ := by
   refine le_trans ?_ hLp
   rw [le_div_iff₀ hβ2]
   have : 8 * 10 ^ 7 * R * β 2 ≤ 8 * 10 ^ 7 * R * (1 / 10 ^ 7) :=
-    mul_le_mul_of_nonneg_left hβ2s (by positivity)
+    mul_le_mul_of_nonneg_left hβ2s (mul_nonneg (by norm_num) hR.le)
   linarith
 
 /-- Points of the torus within `r ≤ Lp/2` of `j = π pt` lie in the image of the slab. -/
@@ -100,7 +100,7 @@ theorem torEta_dist_bounds_FXC1 (j q q' : Tor_FXC1 Λ) (hq : dist q j < 200 * R)
     ‖torEta_FXC1 Λ R j q - torEta_FXC1 Λ R j q'‖ ≤ R⁻¹ * dist q q' ∧
       R⁻¹ * dist q q' ≤ ‖torEta_FXC1 Λ R j q - torEta_FXC1 Λ R j q'‖ + R⁻¹ * (Λ.L 2 / 2) := by
   have hLp' := torLp_ge_FXC1 Λ hR hβ2 hβ2s hLp
-  obtain ⟨h1, h2⟩ := ell_dist_bounds_FXC1 Λ (torLift_FXC1 Λ j) q q' (r := 200 * R) (by nlinarith)
+  obtain ⟨h1, h2⟩ := ell_dist_bounds_FXC1 Λ (torLift_FXC1 Λ j) q q' (r := 200 * R) (by linarith)
     (by rw [torPi_torLift_FXC1, dist_comm]; exact hq)
     (by rw [torPi_torLift_FXC1, dist_comm]; exact hq')
   have hRi := inv_pos.mpr hR
@@ -108,7 +108,12 @@ theorem torEta_dist_bounds_FXC1 (j q q' : Tor_FXC1 Λ) (hq : dist q j < 200 * R)
       R⁻¹ * ‖ell_FXC1 Λ (torLift_FXC1 Λ j) q - ell_FXC1 Λ (torLift_FXC1 Λ j) q'‖ := by
     rw [torEta_FXC1, torEta_FXC1, ← smul_sub, norm_smul, Real.norm_eq_abs, abs_of_pos hRi]
   rw [hn]
-  exact ⟨mul_le_mul_of_nonneg_left h1 hRi.le, by nlinarith⟩
+  refine ⟨mul_le_mul_of_nonneg_left h1 hRi.le, ?_⟩
+  calc R⁻¹ * dist q q'
+      ≤ R⁻¹ * (‖ell_FXC1 Λ (torLift_FXC1 Λ j) q - ell_FXC1 Λ (torLift_FXC1 Λ j) q'‖ + Λ.L 2 / 2) :=
+        mul_le_mul_of_nonneg_left h2 hRi.le
+    _ = R⁻¹ * ‖ell_FXC1 Λ (torLift_FXC1 Λ j) q - ell_FXC1 Λ (torLift_FXC1 Λ j) q'‖ + R⁻¹ * (Λ.L 2 / 2) :=
+        mul_add R⁻¹ _ _
 
 include hR hβ2 hβ2s hLp in
 /-- The normalized coordinate is a submersion on `B(j, 200 R)`. -/
@@ -174,9 +179,8 @@ include hR in
 theorem torRescaledBall_FXC1 {x j : Tor_FXC1 Λ} {r : ℝ}
     (h : @dist _ ((torMS_FXC1 Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist x j < r) :
     dist x j < r * R := by
-  have h2 : R⁻¹ * dist x j < r := h
-  rw [inv_mul_lt_iff₀ hR] at h2
-  linarith
+  rw [mul_comm r R]
+  exact (inv_mul_lt_iff₀ hR).mp h
 
 include hR hβ2 hβ2s hLp in
 theorem torEta_lipschitz_FXC1 (j x y : Tor_FXC1 Λ)

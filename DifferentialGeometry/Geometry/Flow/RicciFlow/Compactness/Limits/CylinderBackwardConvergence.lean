@@ -16,6 +16,64 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 
+-- Cached local instances for the neck buffer, its binary intersections and the
+-- model space: the statements below mention these types many times, and each
+-- occurrence otherwise re-runs the (expensive) generic instance search.  The
+-- priority is raised above the default so that these cached instances are
+-- selected before the generic (search-intensive) ones.
+local instance (priority := high) instNeckBufferManifold (δ : ℝ) :
+    IsManifold NeckCylinderModel ∞ (neckBuffer δ) :=
+  inferInstance
+
+local instance (priority := high) instNeckBufferT2 (δ : ℝ) : T2Space (neckBuffer δ) :=
+  inferInstance
+local instance (priority := high) instNeckBufferManifoldOne (δ : ℝ) :
+    IsManifold NeckCylinderModel 1 (neckBuffer δ) :=
+  inferInstance
+
+local instance (priority := high) instNeckBufferManifoldTwo (δ : ℝ) :
+    IsManifold NeckCylinderModel 2 (neckBuffer δ) :=
+  inferInstance
+
+local instance (priority := high) instNeckBufferManifoldThree (δ : ℝ) :
+    IsManifold NeckCylinderModel 3 (neckBuffer δ) :=
+  inferInstance
+
+
+local instance (priority := high) instNeckBufferInfT2 (δ₁ δ₂ : ℝ) :
+    T2Space ↥(neckBuffer δ₁ ⊓ neckBuffer δ₂ : TopologicalSpace.Opens NeckCylinder) :=
+  inferInstance
+
+local instance (priority := high) instNeckBufferSigmaCompact (δ : ℝ) : SigmaCompactSpace (neckBuffer δ) :=
+  isSigmaCompact_iff_sigmaCompactSpace.mp
+    (Geometry.isSigmaCompact_of_isOpen NeckCylinderModel (neckBuffer δ).isOpen)
+
+local instance (priority := high) instNeckCylinderManifold : IsManifold NeckCylinderModel ∞ NeckCylinder :=
+  inferInstance
+
+local instance (priority := high) instNeckCylinderT2 : T2Space NeckCylinder := inferInstance
+
+local instance (priority := high) instNeckSphereManifold : IsManifold (𝓡 2) ∞ (Sphere 2) :=
+  inferInstance
+
+local instance (priority := high) instNeckSphereT2 : T2Space (Sphere 2) := inferInstance
+
+local instance (priority := high) instNeckModelNormedAddCommGroup :
+    NormedAddCommGroup (EuclideanSpace ℝ (Fin 2) × ℝ) :=
+  inferInstance
+
+local instance (priority := high) instNeckModelNormedSpace :
+    NormedSpace ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) :=
+  inferInstance
+
+local instance (priority := high) instNeckModelFiniteDimensional :
+    FiniteDimensional ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) :=
+  inferInstance
+
+local instance (priority := high) instNeckModelCompleteSpace :
+    CompleteSpace (EuclideanSpace ℝ (Fin 2) × ℝ) :=
+  inferInstance
+
 private theorem exists_nat_mul_bounds_of_pos {h a b : ℝ}
     (hh : 0 < h) (ha : 0 < a) (hab : a + 2 * h ≤ b) :
     ∃ N : ℕ, 0 < N ∧ a ≤ (N : ℝ) * h ∧ ((N : ℝ) + 1) * h < b := by

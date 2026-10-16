@@ -47,14 +47,14 @@ theorem le_of_klein_le {r M : ℝ} (hr : 0 ≤ r) (hr1 : r < 1) (hM1 : M < 1)
   rw [div_le_div_iff₀ (by positivity) (by positivity)] at h
   by_contra hc
   push Not at hc
-  have : 0 < (r - M) * (1 - r * M) := mul_pos (by linarith) (by nlinarith)
-  nlinarith
+  have : 0 < (r - M) * (1 - r * M) := mul_pos (by linarith) (by nlinarith only [hr, hr1, hM1, hc])
+  nlinarith only [h, this]
 
 theorem frac_mono {t M : ℝ} (ht : 0 ≤ t) (htM : t ≤ M) (hM1 : M ≤ 1) :
     2 * t / (1 + t ^ 2) ≤ 2 * M / (1 + M ^ 2) := by
   rw [div_le_div_iff₀ (by positivity) (by positivity)]
-  have : 0 ≤ (M - t) * (1 - t * M) := mul_nonneg (by linarith) (by nlinarith)
-  nlinarith
+  have : 0 ≤ (M - t) * (1 - t * M) := mul_nonneg (by linarith) (by nlinarith only [ht, htM, hM1])
+  nlinarith only [this]
 
 theorem bary_bound_aux {X Y s c t₂ s₂ c₂ m₁ m₂ : ℝ} (hs : 0 < s) (hc1 : c ≤ 1)
     (hcs : s ^ 2 + c ^ 2 = 1) (hm₁ : 0 < m₁) (hm₂ : 0 < m₂) (ht₂ : 0 < t₂) (hs₂ : 0 < s₂)
@@ -94,15 +94,19 @@ theorem bary_bound_aux {X Y s c t₂ s₂ c₂ m₁ m₂ : ℝ} (hs : 0 < s) (hc
     have h1 : a / m₁ * m₁ ≤ a / m₁ * M := mul_le_mul_of_nonneg_left hM1 (by positivity)
     have h2 : b / m₂ * m₂ ≤ b / m₂ * M := mul_le_mul_of_nonneg_left hM2 (by positivity)
     have hM0 : 0 ≤ M := le_trans hm₁.le hM1
-    nlinarith
+    have h3 : (a / m₁ + b / m₂) * M ≤ 1 * M := mul_le_mul_of_nonneg_right hl hM0
+    have h4 : (a / m₁ + b / m₂) * M = a / m₁ * M + b / m₂ * M := by ring
+    linarith [e, h1, h2, h3, h4]
   rw [hX, hY]
   have : (a * c + b) ^ 2 + (a * s) ^ 2 ≤ (a + b) ^ 2 := by
     have e : (a * c + b) ^ 2 + (a * s) ^ 2 = a ^ 2 * (s ^ 2 + c ^ 2) + 2 * a * b * c + b ^ 2 := by
       ring
     rw [e, hcs]
-    nlinarith [mul_nonneg (mul_nonneg ha0 hb0) (sub_nonneg.2 hc1)]
+    have hab' : 0 ≤ a * b * (1 - c) :=
+      mul_nonneg (mul_nonneg ha0 hb0) (sub_nonneg.2 hc1)
+    nlinarith only [hab']
   have hab0 : 0 ≤ a + b := by positivity
-  nlinarith
+  nlinarith only [this, hab, hab0, hm₁, hM1]
 
 variable {σ : CompactShape}
 

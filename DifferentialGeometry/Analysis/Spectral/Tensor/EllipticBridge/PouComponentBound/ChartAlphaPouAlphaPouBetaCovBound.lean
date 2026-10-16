@@ -107,7 +107,6 @@ theorem chart_α_pou_α_pou_β_raw_β_sq_le_chart_β_wkpNorm
   set K_M : Set M :=
     tsupport (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
       tsupport (fun x : M => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)
-    with hKM_def
   have hKM_compact : IsCompact K_M := pouInter_isCompact (I := I) (M := M) α β
   have hKM_subset_α : K_M ⊆ (chartAt H α).source :=
     pouInter_subset_chartSourceα (I := I) (M := M) α β
@@ -118,9 +117,7 @@ theorem chart_α_pou_α_pou_β_raw_β_sq_le_chart_β_wkpNorm
       hΦ_eq, _hΦ_inv_eq⟩ :=
     chartTransition_smoothDiffeoBoundedAtOrder_strict (I := I) (M := M)
       α β hKM_compact hKM_subset_α hKM_subset_β 0
-  have h_image_subset' :
-      ((toEuclidean : E ≃L[ℝ] EuclN) ∘ extChartAt I α) '' K_M ⊆ Ω_αβ :=
-    h_image_subset
+  have h_image_subset' := h_image_subset
   set EuclTargetα : Set EuclN := chartTargetEuclid (I := I) (M := M) α
     with hEα_def
   set EuclTargetβ : Set EuclN := chartTargetEuclid (I := I) (M := M) β
@@ -131,66 +128,49 @@ theorem chart_α_pou_α_pou_β_raw_β_sq_le_chart_β_wkpNorm
   have hjLB_pos : 0 < Φ.jacobianLowerBound := Φ.jacobian_lower_bound_pos
   have hjLB_inv_pos : 0 < 1 / Φ.jacobianLowerBound := by positivity
   set Kchg : ℝ := (1 / Φ.jacobianLowerBound) ^ (1 / (2 : ℝ≥0∞).toReal)
-    with hKchg_def
   have hKchg_nn : 0 ≤ Kchg := Real.rpow_nonneg hjLB_inv_pos.le _
   refine ⟨Kchg ^ 2, sq_nonneg _, ?_⟩
   intro T
+  set euclInvα : EuclN → M := fun y =>
+    (extChartAt I α).symm ((toEuclidean (E := E)).symm y)
+    with heuclInvα_def
   set F : M → ℝ := fun x =>
     ((chartAtlasPOU I M α : M → ℝ) x) *
       (tensorChartComponentPou (I := I) (M := M) g r s T β Idx Jdx x) ^ 2
     with hF_def
   set Fe : EuclN → ℝ≥0∞ := fun y =>
-    ENNReal.ofReal
-      (F ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
-    with hFe_def
+    ENNReal.ofReal (F (euclInvα y))
   have h_Fe_vanish_on_EuclTargetα_minus_Ωαβ :
       ∀ y ∈ EuclTargetα, y ∉ Ω_αβ → Fe y = 0 := by
     intro y hy_target hy_off
-    set x : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hx_def
+    set x : M := euclInvα y with hx_def
     have hsymm_target_α : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
       have := hy_target
       rw [hEα_def, chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at this
       exact this
     have hy_eq_φα_x : (toEuclidean (E := E)) (extChartAt I α x) = y := by
-      rw [hx_def, (extChartAt I α).right_inv hsymm_target_α]
+      rw [hx_def]
+      simp only [heuclInvα_def]
+      rw [(extChartAt I α).right_inv hsymm_target_α]
       exact (toEuclidean (E := E)).apply_symm_apply y
     have hx_notin_K : x ∉ K_M := by
       intro hxK
-      have hy_in_image :
-          y ∈ ((toEuclidean : E ≃L[ℝ] EuclN) ∘ extChartAt I α) '' K_M :=
-        ⟨x, hxK, hy_eq_φα_x⟩
-      exact hy_off (h_image_subset' hy_in_image)
+      exact hy_off (h_image_subset' ⟨x, hxK, hy_eq_φα_x⟩)
     have h_cases :
         x ∉ tsupport (fun z : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) z) ∨
-        x ∉ tsupport (fun z : M => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) z) := by
-      by_contra h_both
-      rw [not_or, not_not, not_not] at h_both
-      exact hx_notin_K ⟨h_both.1, h_both.2⟩
+        x ∉ tsupport (fun z : M => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) z) :=
+      not_and_or.mp hx_notin_K
     rcases h_cases with hxα | hxβ
     · have hPOUα_zero : (chartAtlasPOU I M α : M → ℝ) x = 0 := by
-        have hsupp_sub : Function.support
-            ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) ⊆
-          tsupport ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) :=
-          subset_tsupport _
         by_contra hne
-        have hne' : ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x ≠ 0 := hne
-        have hin : x ∈ Function.support
-            ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) := hne'
-        exact hxα (hsupp_sub hin)
+        exact hxα (subset_tsupport _ (by simpa [Function.support] using hne))
       have hFx : F x = 0 := by
         simp only [hF_def, hPOUα_zero, zero_mul]
       change ENNReal.ofReal (F x) = 0
       rw [hFx, ENNReal.ofReal_zero]
     · have hPOUβ_zero : (chartAtlasPOU I M β : M → ℝ) x = 0 := by
-        have hsupp_sub : Function.support
-            ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) ⊆
-          tsupport ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) :=
-          subset_tsupport _
         by_contra hne
-        have hne' : ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x ≠ 0 := hne
-        have hin : x ∈ Function.support
-            ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) := hne'
-        exact hxβ (hsupp_sub hin)
+        exact hxβ (subset_tsupport _ (by simpa [Function.support] using hne))
       have hcomp_zero :
           tensorChartComponentPou (I := I) (M := M) g r s T β Idx Jdx x = 0 := by
         unfold tensorChartComponentPou
@@ -220,11 +200,10 @@ theorem chart_α_pou_α_pou_β_raw_β_sq_le_chart_β_wkpNorm
   have h_integrand_eq_on_Ωαβ : ∀ y ∈ Ω_αβ,
       Fe y =
         ENNReal.ofReal
-          ((chartAtlasPOU I M α : M → ℝ)
-              ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
+          ((chartAtlasPOU I M α : M → ℝ) (euclInvα y) *
             (tensorChartComp (I := I) (M := M) g r s T β Idx Jdx (Φ.toFun y)) ^ 2) := by
     intro y hy
-    set x : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hx_def
+    set x : M := euclInvα y with hx_def
     have hy_overlap : y ∈ chartOverlapEuclid (I := I) (M := M) α β :=
       hΩαβ_overlap hy
     rcases hy_overlap with ⟨w, ⟨z, hz_in, hzw⟩, hwy⟩
@@ -233,8 +212,9 @@ theorem chart_α_pou_α_pou_β_raw_β_sq_le_chart_β_wkpNorm
     have hy_eq2 : y = (toEuclidean (E := E)) (extChartAt I α z) := by
       rw [← hwy, ← hzw]
     have hz_eq_x : z = x := by
-      have hx_def' : x = (extChartAt I α).symm ((toEuclidean (E := E)).symm y) := hx_def
-      rw [hx_def', hy_eq2, (toEuclidean (E := E)).symm_apply_apply,
+      rw [hx_def]
+      simp only [heuclInvα_def]
+      rw [hy_eq2, (toEuclidean (E := E)).symm_apply_apply,
         (extChartAt I α).left_inv hz_extchart]
     have hx_source_α : x ∈ (chartAt H α).source := hz_eq_x ▸ hz_in.1
     have hx_source_β : x ∈ (chartAt H β).source := hz_eq_x ▸ hz_in.2
@@ -269,12 +249,10 @@ theorem chart_α_pou_α_pou_β_raw_β_sq_le_chart_β_wkpNorm
   have hPOUα_nn : ∀ x : M, 0 ≤ (chartAtlasPOU I M α : M → ℝ) x :=
     fun x => (chartAtlasPOU I M).nonneg α x
   set g_β : EuclN → ℝ := tensorChartComp (I := I) (M := M) g r s T β Idx Jdx
-    with hgβ_def
   have h_pou_bound :
       (∫⁻ y in Ω_αβ,
           ENNReal.ofReal
-            ((chartAtlasPOU I M α : M → ℝ)
-                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
+            ((chartAtlasPOU I M α : M → ℝ) (euclInvα y) *
               (g_β (Φ.toFun y)) ^ 2)
           ∂(volume : Measure EuclN)) ≤
         ∫⁻ y in Ω_αβ,
@@ -283,7 +261,7 @@ theorem chart_α_pou_α_pou_β_raw_β_sq_le_chart_β_wkpNorm
     refine lintegral_mono_ae ?_
     refine Filter.Eventually.of_forall ?_
     intro y
-    set x : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y)
+    set x : M := euclInvα y
     have hpouα_le : (chartAtlasPOU I M α : M → ℝ) x ≤ 1 := hPOUα_le_one x
     have hsq_nn : 0 ≤ (g_β (Φ.toFun y)) ^ 2 := sq_nonneg _
     refine ENNReal.ofReal_le_ofReal ?_
@@ -328,8 +306,7 @@ theorem chart_α_pou_α_pou_β_raw_β_sq_le_chart_β_wkpNorm
     wkpNorm_zero (d := Module.finrank ℝ E) 2 g_β EuclTargetβ
   calc (∫⁻ y in Ω_αβ,
           ENNReal.ofReal
-            ((chartAtlasPOU I M α : M → ℝ)
-                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
+            ((chartAtlasPOU I M α : M → ℝ) (euclInvα y) *
               (g_β (Φ.toFun y)) ^ 2)
           ∂(volume : Measure EuclN))
       ≤ ∫⁻ y in Ω_αβ,
@@ -346,12 +323,9 @@ theorem chart_α_pou_α_pou_β_raw_β_sq_le_chart_β_wkpNorm
     _ ≤ (ENNReal.ofReal Kchg) ^ 2 *
             (eLpNorm g_β 2 ((volume : Measure EuclN).restrict EuclTargetβ)) ^ 2 := by
           exact mul_le_mul_of_nonneg_left (pow_le_pow_left' h_eLpNorm_mono 2) zero_le
-    _ = (ENNReal.ofReal Kchg) ^ 2 *
-            (iteratedWeakSobolevNorm (d := Module.finrank ℝ E) 0 2 g_β EuclTargetβ) ^ 2 := by
-          rw [h_wkp]
     _ = ENNReal.ofReal (Kchg ^ 2) *
             (iteratedWeakSobolevNorm (d := Module.finrank ℝ E) 0 2 g_β EuclTargetβ) ^ 2 := by
-          rw [← ENNReal.ofReal_pow hKchg_nn]
+          rw [h_wkp, ← ENNReal.ofReal_pow hKchg_nn]
 
 end TensorSpectral
 end Parabolic

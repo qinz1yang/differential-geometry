@@ -77,12 +77,8 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  rw [contractCcTensor_toSection_apply]
-  rw [show ((0 : SmoothCcTensor g (1 + r) (s + 1)).toSection x) = 0 from by
-    rw [SmoothCcTensor.toSection_zero, ContMDiffSection.coe_zero]; rfl]
-  rw [ContinuousLinearMap.map_zero]
-  rw [show ((0 : SmoothCcTensor g r s).toSection x) = 0 from by
-    rw [SmoothCcTensor.toSection_zero, ContMDiffSection.coe_zero]; rfl]
+  simp only [contractCcTensor_toSection_apply, SmoothCcTensor.toSection_zero,
+    ContMDiffSection.coe_zero, Pi.zero_apply, ContinuousLinearMap.map_zero]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [SigmaCompactSpace M] [CompleteSpace E] in
@@ -95,16 +91,8 @@ theorem contractCcTensor_add (g : SmoothRiemannianMetric I M) (r s : ℕ)
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  rw [contractCcTensor_toSection_apply]
-  rw [show ((contractCcTensor (I := I) (M := M) g r s T₁ +
-        contractCcTensor (I := I) (M := M) g r s T₂).toSection x) =
-      (contractCcTensor (I := I) (M := M) g r s T₁).toSection x +
-        (contractCcTensor (I := I) (M := M) g r s T₂).toSection x from by
-    rw [SmoothCcTensor.toSection_add, ContMDiffSection.coe_add]; rfl]
-  rw [contractCcTensor_toSection_apply, contractCcTensor_toSection_apply]
-  rw [show ((T₁ + T₂).toSection x) = T₁.toSection x + T₂.toSection x from by
-    rw [SmoothCcTensor.toSection_add, ContMDiffSection.coe_add]; rfl]
-  rw [ContinuousLinearMap.map_add]
+  simp only [contractCcTensor_toSection_apply, SmoothCcTensor.toSection_add,
+    ContMDiffSection.coe_add, Pi.add_apply, ContinuousLinearMap.map_add]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [SigmaCompactSpace M] [CompleteSpace E] in
@@ -116,14 +104,8 @@ theorem contractCcTensor_smul (g : SmoothRiemannianMetric I M) (r s : ℕ)
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  rw [contractCcTensor_toSection_apply]
-  rw [show ((c • contractCcTensor (I := I) (M := M) g r s T).toSection x) =
-      c • (contractCcTensor (I := I) (M := M) g r s T).toSection x from by
-    rw [SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul]; rfl]
-  rw [contractCcTensor_toSection_apply]
-  rw [show ((c • T).toSection x) = c • T.toSection x from by
-    rw [SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul]; rfl]
-  rw [ContinuousLinearMap.map_smul]
+  simp only [contractCcTensor_toSection_apply, SmoothCcTensor.toSection_smul,
+    ContMDiffSection.coe_smul, Pi.smul_apply, ContinuousLinearMap.map_smul]
 
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in

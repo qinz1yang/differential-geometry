@@ -152,7 +152,7 @@ theorem sliceBound_kcan_O72 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   have hθ : 0 < (hKcap A hA).choose_spec.choose_spec.choose := hspec.2.1
   obtain ⟨ε₀, hε₀, hsc⟩ := exists_presented_cap_scalar_lower_bound_of_canonical_window_core.{u}
     (StandardCap.transitionEnd + 1) (by linarith only [hTE])
-  have hζ : 0 < min (1 / 2 : ℝ) ε₀ := lt_min (by norm_num) hε₀
+  have hζ : 0 < min (1 / 2 : ℝ) ε₀ := lt_min one_half_pos hε₀
   choose T5 hT5 using fun m : ℕ =>
     hP5 (32 * (StandardCap.transitionEnd + 1 + m + 1 + 4 * A) + 2) (min (1 / 2) ε₀) 2 hζ
   let T' : ℕ → ℝ := fun m =>
@@ -172,7 +172,7 @@ theorem sliceBound_kcan_O72 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     have hPM : Pn n M := fun m' hm' => hn m' hm'
     have h0 : Pn n 0 := fun m' hm' => hn m' (hm'.trans (Nat.zero_le M))
     have hle : M ≤ mn n := Nat.le_findGreatest hnM hPM
-    have hle' : (M : ℝ) ≤ (mn n : ℝ) := by exact_mod_cast hle
+    have hle' : (M : ℝ) ≤ (mn n : ℝ) := by exact Nat.cast_le.mpr hle
     simp only [D, h0, ↓reduceIte]
     linarith only [hTE, hM, hle']
   have hq : ∀ i, (Hp.parameters.neckRadius (s i).time ^ 2)⁻¹ ≤
@@ -270,7 +270,8 @@ theorem sliceBound_kcan_O72 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   · rw [hDeq]
     intro hw'
     refine h4 i ⟨mn i, ?_⟩
-    simp only [kcapPt_O29, hA, ↓reduceDIte]
+    unfold kcapPt_O29
+    rw [dite_eq_left hA]
     exact ⟨(s i).time, hT'le, le_rfl, p, records,
       ⟨hpd, hpn, hpf, hpc, hRp, fun j hj b => hlink _ _ b⟩, hw'⟩
   · rw [zero_add]

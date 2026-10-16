@@ -421,10 +421,12 @@ private theorem graph_jet_linearization_on
     hh₁.prodMk (hh₁.fderiv_of_isOpen (m := ∞) hO (by simp))
   have hJ₂ : ContDiffOn ℝ ∞ J₂ O :=
     hh₂.prodMk (hh₂.fderiv_of_isOpen (m := ∞) hO (by simp))
-  have hbeta (i : Fin 2) : ContDiffOn ℝ ∞ (fun y => beta y i) O :=
-    graph_jet_integral_smooth hO hD hR hJ₁ hJ₂ hsegment (0, ![Complex.reCLM, Complex.imCLM] i)
-  have hc : ContDiffOn ℝ ∞ c O :=
-    graph_jet_integral_smooth hO hD hR hJ₁ hJ₂ hsegment (1, 0)
+  have hbeta (i : Fin 2) : ContDiffOn ℝ ∞ (fun y => beta y i) O := by
+    with_reducible
+      exact graph_jet_integral_smooth hO hD hR hJ₁ hJ₂ hsegment (0, ![Complex.reCLM, Complex.imCLM] i)
+  have hc : ContDiffOn ℝ ∞ c O := by
+    with_reducible
+      exact graph_jet_integral_smooth hO hD hR hJ₁ hJ₂ hsegment (1, 0)
   refine ⟨hbeta, hc, ?_⟩
   intro y hy
   have hDw (q : ℂ) (hq : q ∈ O) :
@@ -716,9 +718,10 @@ private theorem graph_two_sheet_jet_linearization
     hsplit hprojN e₁ he₁source he₁ he₁inverse hy₀
   let D : Set (ℂ × GraphJet) :=
     (O ×ˢ univ) ∩ graphJetPosition L N (X a) (F a) ⁻¹' (extChartAt 𝓘(ℝ, E) p).target
-  have hresidual : IsOpen D ∧ ContDiffOn ℝ ∞ (fun t : ℂ × GraphJet => R t.1 t.2) D :=
-    graph_jet_residual_transport_smooth g p L proj eta N (X a) (F a)
-      lift hL hprojL hprojN hO hh₂
+  have hresidual : IsOpen D ∧ ContDiffOn ℝ ∞ (fun t : ℂ × GraphJet => R t.1 t.2) D := by
+    with_reducible
+      exact graph_jet_residual_transport_smooth g p L proj eta N (X a) (F a)
+        lift hL hprojL hprojN hO hh₂
   obtain ⟨hD, hR⟩ := hresidual
   have hJs (y : ℂ) (hy : y ∈ O) (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
       (y, (1 - t) • J₂ y + t • J₁ y) ∈ D := by
@@ -732,8 +735,9 @@ private theorem graph_two_sheet_jet_linearization
         A y q i j * (K₁ (dirs i) (dirs j) - K₂ (dirs i) (dirs j)) := by
     exact graph_sum_affine_hessian (A y q)
       (fun i j => theta q.2 (chartChristoffelContraction g p (V q.2 i) (V q.2 j) (Y y q))) K₁ K₂
-  obtain ⟨hbeta, hc, hlinear⟩ := graph_jet_linearization_on hO hh₁ hh₂ P A hAffine
-    hD hR hJs hEq₁ hEq₂
+  obtain ⟨hbeta, hc, hlinear⟩ := by
+    with_reducible
+      exact graph_jet_linearization_on hO hh₁ hh₂ P A hAffine hD hR hJs hEq₁ hEq₂
   exact ⟨hYsegment, hbeta, hc, hlinear⟩
 
 end DifferentialGeometry.Geometry

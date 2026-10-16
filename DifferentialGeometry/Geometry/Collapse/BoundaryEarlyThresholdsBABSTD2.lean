@@ -233,25 +233,32 @@ theorem exists_bdryThresholdsBA_of_BSTD2 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → 
     show (if 0 < p.cap then min (1 / 8) (p.cap / 2) else 1 / 8) < p.cap
     rw [ite_eq_left hcap]
     exact (min_le_right _ _).trans_lt (half_lt_self hcap)
-  refine ⟨⟨⟨δStar, a₂, B0, S0, D0, T0, BC, A0, B1, W0, BD, BZ, ER, DP, LZ, hδStar, ha₂,
-    fun γ => dite_mem_BSTD1 (fun x => 0 < x) (hβ₀ γ) ha₂,
-    fun γ => dite_mem_BSTD1 (fun x => x ≤ a₂) (hβ₀a γ) le_rfl,
-    fun p => dite_mem_BSTD1 (fun x => 0 < x) (hσ₀ p) one_pos,
-    fun p => dite_mem_BSTD1 (fun x => 0 < x) (hΔ₀ p) one_pos,
-    fun p => dite_mem_BSTD1 (fun x => 0 < x) (hτ₀ p) one_pos,
-    fun p => dite_mem_BSTD1 (fun x => 0 < x) (hbc₀ p) one_pos,
-    fun p => dite_mem_BSTD1 (fun x => 0 < x) (ha₀ p) one_pos,
-    fun p => dite_mem_BSTD1 (fun x => 0 < x) (hb₁ p) one_pos,
-    fun p => dite_mem_BSTD1 (fun x => 0 < x) (hw₀ p) one_pos,
-    fun p => dite_mem_BSTD1 (fun x => 0 < x) (hbd₀ p) one_pos,
-    fun p => dite_mem_BSTD1 (fun x => 0 < x) (hb₀ p) one_pos,
-    hERpos, hERlt, hERcap,
-    fun p => dite_mem_BSTD1 (fun x => 0 < x) (hδ' p) one_pos,
-    fun p => dite_mem_BSTD1 (fun x => 0 < x) (hΛ' p) one_pos⟩, σC, ηC, SE, HE, SS, HS, hσC, hηC,
-    fun p => dite_mem_BSTD1 (fun x => 0 < x) (hσE p) one_pos,
-    fun p => dite_mem_BSTD1 (fun x => 0 < x) (hηE p) one_pos,
-    fun p => dite_mem_BSTD1 (fun x => 0 < x) (hσS p) one_pos,
-    fun p => dite_mem_BSTD1 (fun x => 0 < x) (hηS p) one_pos⟩, fun E S => ?_⟩
+  -- the threshold outputs' facts, named before the record so that the exported record is
+  -- assembled from closed terms instead of re-elaborating the guarded-choice proofs in place
+  have hB0pos : ∀ γ, 0 < B0 γ := fun γ => dite_mem_BSTD1 (fun x => 0 < x) (hβ₀ γ) ha₂
+  have hB0le : ∀ γ, B0 γ ≤ a₂ := fun γ => dite_mem_BSTD1 (fun x => x ≤ a₂) (hβ₀a γ) le_rfl
+  have hS0pos : ∀ p, 0 < S0 p := fun p => dite_mem_BSTD1 (fun x => 0 < x) (hσ₀ p) one_pos
+  have hD0pos : ∀ p, 0 < D0 p := fun p => dite_mem_BSTD1 (fun x => 0 < x) (hΔ₀ p) one_pos
+  have hT0pos : ∀ p, 0 < T0 p := fun p => dite_mem_BSTD1 (fun x => 0 < x) (hτ₀ p) one_pos
+  have hBCpos : ∀ p, 0 < BC p := fun p => dite_mem_BSTD1 (fun x => 0 < x) (hbc₀ p) one_pos
+  have hA0pos : ∀ p, 0 < A0 p := fun p => dite_mem_BSTD1 (fun x => 0 < x) (ha₀ p) one_pos
+  have hB1pos : ∀ p, 0 < B1 p := fun p => dite_mem_BSTD1 (fun x => 0 < x) (hb₁ p) one_pos
+  have hW0pos : ∀ p, 0 < W0 p := fun p => dite_mem_BSTD1 (fun x => 0 < x) (hw₀ p) one_pos
+  have hBDpos : ∀ p, 0 < BD p := fun p => dite_mem_BSTD1 (fun x => 0 < x) (hbd₀ p) one_pos
+  have hBZpos : ∀ p, 0 < BZ p := fun p => dite_mem_BSTD1 (fun x => 0 < x) (hb₀ p) one_pos
+  have hDPpos : ∀ p, 0 < DP p := fun p => dite_mem_BSTD1 (fun x => 0 < x) (hδ' p) one_pos
+  have hLZpos : ∀ p, 0 < LZ p := fun p => dite_mem_BSTD1 (fun x => 0 < x) (hΛ' p) one_pos
+  have hSEpos : ∀ p, 0 < SE p := fun p => dite_mem_BSTD1 (fun x => 0 < x) (hσE p) one_pos
+  have hHEpos : ∀ p, 0 < HE p := fun p => dite_mem_BSTD1 (fun x => 0 < x) (hηE p) one_pos
+  have hSSpos : ∀ p, 0 < SS p := fun p => dite_mem_BSTD1 (fun x => 0 < x) (hσS p) one_pos
+  have hHSpos : ∀ p, 0 < HS p := fun p => dite_mem_BSTD1 (fun x => 0 < x) (hηS p) one_pos
+  let Θ : BoundaryProducerThresholdsBA_BSTD2 :=
+    ⟨⟨δStar, a₂, B0, S0, D0, T0, BC, A0, B1, W0, BD, BZ, ER, DP, LZ, hδStar, ha₂,
+      hB0pos, hB0le, hS0pos, hD0pos, hT0pos, hBCpos, hA0pos, hB1pos, hW0pos, hBDpos, hBZpos,
+      hERpos, hERlt, hERcap, hDPpos, hLZpos⟩,
+      σC, ηC, SE, HE, SS, HS, hσC, hηC, hSEpos, hHEpos, hSSpos, hHSpos⟩
+  refine ⟨Θ, ?_⟩
+  intro E S
   -- the producer's conditions at `E`, stage by stage
   have hc1 : C1 E.γ := ⟨E.γ_pos, E.γ_lt, E.γ_le_θ⟩
   have hc2 : C2 E.toBdryParamsCollar_BSTD1 := ⟨hc1, E.βc_pos, E.βc_lt, E.γc_pos, E.γc_lt⟩
@@ -310,9 +317,11 @@ theorem exists_bdryThresholdsBA_BSTD2 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
   by_cases h : 0 < θ ∧ θ < 1 ∧ 0 < ν ∧ ν < 1 / 1000000
   · obtain ⟨Θ, hΘ⟩ := exists_bdryThresholdsBA_of_BSTD2 K hK A hA h.1 h.2.1 h.2.2.1 h.2.2.2
     exact ⟨Θ, fun _ _ _ _ => hΘ⟩
-  · refine ⟨⟨bdryThresholds_BSTD1 K hK A hA, 1, 1, fun _ => 1, fun _ => 1, fun _ => 1,
-      fun _ => 1, one_pos, one_pos, fun _ => one_pos, fun _ => one_pos, fun _ => one_pos,
-      fun _ => one_pos⟩, fun hθ hθ1 hν hν1 => absurd ⟨hθ, hθ1, hν, hν1⟩ h⟩
+  · let Θ : BoundaryProducerThresholdsBA_BSTD2 :=
+      ⟨bdryThresholds_BSTD1 K hK A hA, 1, 1, fun _ => 1, fun _ => 1, fun _ => 1,
+        fun _ => 1, one_pos, one_pos, fun _ => one_pos, fun _ => one_pos, fun _ => one_pos,
+        fun _ => one_pos⟩
+    exact ⟨Θ, fun hθ hθ1 hν hν1 => absurd ⟨hθ, hθ1, hν, hν1⟩ h⟩
 
 /-- **The exported joint (BA) thresholds** (top-level Skolem data at `(K, A, θ, ν)`, total in
 `(θ, ν)`). -/

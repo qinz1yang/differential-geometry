@@ -108,23 +108,12 @@ theorem exists_metricCutCapEvent_boundaryFrameReversing_of_metricCutCapEventOn :
               (fun b => (B b).toHomeomorph) (fun b => (a b).toHomeomorph) hboundary) ∧
           E.incoming = G ∧ HEq E.terminal.metric gBar ∧ E.outputMetric = gRet ∧
           E.old = E.transition.trace.retainedCore ∧ E.transition.boundaryFrameReversing := by
-  let : ChartedSpace ThreeSpace Q := finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three hL hδ f hf hdisj
-  let : IsManifold ThreeModel ∞ Q := finiteCapQuotient_isManifold finrank_threeSpace_eq_three hL hδ f hf hdisj hs
-  let : T2Space Q := (finiteCapQuotient_topological_properties ThreeModel finrank_threeSpace_eq_three hL hδ f hf hdisj).2.1
-  let : CompactSpace Q := finiteCapQuotient_compactSpace hL hδ f hf hdisj
-  have hSelected := finiteCapSelected_isManifold ThreeModel finrank_threeSpace_eq_three hL hδ f hf hdisj hs R
-  let : IsManifold ThreeModel ∞ Ret := hSelected.1
-  let : IsManifold ThreeModel ∞ Disc := hSelected.2
-  have hSelectedCompact := finiteCapRetained_discarded_compactSpace hL hδ f hf hdisj R
-  let : CompactSpace Ret := hSelectedCompact.1
-  let : CompactSpace Disc := hSelectedCompact.2
   let : ChartedSpace EuclideanHalfSpaceProdModel (retainedCore f R) := retainedCoreChartedSpace ThreeModel finrank_threeSpace_eq_three hδ f hf hdisj R
   intro gBar gRet hEvent
   have hTerminal := hEvent.2.1
-  have hGeometry := hEvent.2.2.1
   have hTensor := hEvent.2.2.2.2.1
   let : Nonempty M := by
-    obtain ⟨_, _, _, _, _, _, hFinite, _⟩ := hGeometry
+    obtain ⟨_, _, _, _, _, _, hFinite, _⟩ := hEvent.2.2.1
     exact hFinite.1
   let L := G.terminalLimitMetricOfIsTerminalLimitMetric gBar hTerminal
   have hMetric : HEq L.metric gBar :=

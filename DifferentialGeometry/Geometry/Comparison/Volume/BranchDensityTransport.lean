@@ -133,6 +133,22 @@ theorem hasDerivAt_paramDensity_ratio_radial_one
   exact hd.congr_deriv (by rw [mul_div_assoc])
 
 
+private lemma paramDensityInvSqrt_algebra_left {A N S P : ℝ} (hS : S ^ 2 = P)
+    (hS0 : S ≠ 0) :
+    -(((1 / (2 * S)) * ((A - N) * P)) / P) = (N - A) / 2 * S⁻¹ := by
+  rw [← hS]
+  rw [mul_div_assoc, mul_div_assoc, div_self (pow_ne_zero 2 hS0)]
+  rw [mul_one, div_mul_eq_mul_div, one_mul, div_eq_mul_inv, mul_inv_rev]
+  ring
+
+private lemma paramDensityInvSqrt_algebra_right {A N S P : ℝ} (hS : S ^ 2 = P)
+    (hS0 : S ≠ 0) :
+    (-((1 / (2 * S)) * ((A - N) * P))) / P = (N - A) / 2 * S⁻¹ := by
+  rw [← hS, neg_div]
+  rw [mul_div_assoc, mul_div_assoc, div_self (pow_ne_zero 2 hS0)]
+  rw [mul_one, div_mul_eq_mul_div, one_mul, div_eq_mul_inv, mul_inv_rev]
+  ring
+
 theorem hasDerivAt_paramDensity_inv_sqrt_radial_one
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) {x : E} (hx : x ∈ B.hom.source) :
@@ -154,8 +170,10 @@ theorem hasDerivAt_paramDensity_inv_sqrt_radial_one
   have hs : (Real.sqrt (paramDensity g B.hom x)) ^ 2 = paramDensity g B.hom x :=
     Real.sq_sqrt hpos.le
   rw [hs]
-  field_simp
-  ring
+  first
+    | exact paramDensityInvSqrt_algebra_left hs hr'
+    | exact paramDensityInvSqrt_algebra_right hs hr'
+    | (field_simp; ring)
 
 
 theorem hasDerivAt_paramDensity_ratio_inv_sqrt_radial_one
@@ -186,7 +204,9 @@ theorem hasDerivAt_paramDensity_ratio_inv_sqrt_radial_one
       paramDensity g B.hom x / paramDensity g B.hom 0 := Real.sq_sqrt hpos.le
   rw [hs]
   have hxne : paramDensity g B.hom x ≠ 0 := ne_of_gt (paramDensity_pos_branch B hx)
-  field_simp [hxne, ne_of_gt hdenpos]
-  ring
+  first
+    | exact paramDensityInvSqrt_algebra_left hs hr'
+    | exact paramDensityInvSqrt_algebra_right hs hr'
+    | (field_simp [hxne, ne_of_gt hdenpos]; ring)
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

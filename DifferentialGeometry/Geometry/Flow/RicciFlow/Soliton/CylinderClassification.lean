@@ -81,8 +81,7 @@ theorem normalizedGradientRicciSoliton_exists_roundThreeCylinder_solitonModelCov
       ((∃ Ω : DifferentialForm I M 3, ∀ x, Ω x ≠ 0) ↔
         coveringDeckGroup cover ≠ cylinderAntipodalGroup) := by
   obtain ⟨cover, hcover⟩ := exists_roundThreeCylinder_solitonModelCovering_of_rank_one (I := I) (g := g) (f := f) h hdim hrank
-  refine ⟨cover, hcover, ?_⟩
-  exact solitonModelCovering_roundThreeCylinder_exists_nonvanishing_top_form_iff (I := I) hcover
+  exact ⟨cover, hcover, solitonModelCovering_roundThreeCylinder_exists_nonvanishing_top_form_iff (I := I) hcover⟩
 
 theorem gradientRicciSoliton_isometry_dichotomy_of_rank_one_of_exists_nonvanishing_top_form
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯} {sigma : Real}
@@ -117,10 +116,9 @@ theorem gradientRicciSoliton_isometry_dichotomy_of_rank_one_of_exists_nonvanishi
   have hn : normalizedGradientRicciSoliton (I := I) gnorm fnorm := hnormalized
   have hrank' : metricCurvatureOperatorRankAt gnorm x₀ hdim = 1 :=
     (metricCurvatureOperatorRankAt_scaleMetric (I := I) sigma hsigma g x₀ hdim).trans hrank
-  refine ⟨C, ⟨hC, hn, ?_⟩, ?_⟩
-  · exact normalizedGradientRicciSoliton_isometry_dichotomy_of_rank_one_of_exists_nonvanishing_top_form
+  have hclassification :=
+    normalizedGradientRicciSoliton_isometry_dichotomy_of_rank_one_of_exists_nonvanishing_top_form
       (I := I) (g := gnorm) (f := fnorm) (x₀ := x₀) hn hdim hrank' hΩ
-  · intro D hD
-    exact hunique D ⟨hD.1, hD.2.1⟩
+  exact ⟨C, ⟨hC, hn, hclassification⟩, fun D hD => hunique D ⟨hD.1, hD.2.1⟩⟩
 
 end DifferentialGeometry.Geometry

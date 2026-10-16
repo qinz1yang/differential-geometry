@@ -488,15 +488,13 @@ theorem hcloseF_rings_noJ10_P6KT :
   -- 截断点（KTRUNC1 G0）：使用点都在 `t n = σ n ≤ Tn n ≤ tK n` 之前
   have htTK : ∀ n, t n ≤ tK n := fun n => by
     have h1 : (σ n : ℝ) ≤ (Tn n : ℝ) := hsT n
-    rw [← hσ n]
-    exact h1.trans (hTnK n)
+    exact (hσ n).symm.le.trans (h1.trans (hTnK n))
   have hpreF : ∀ n (i : Fin (K n).eventCount), (K n).time i.succ ≤ tK n := fun n i => by
     have h2 := (K n).time_strictMono.monotone (Fin.le_last i.succ)
     exact h2.trans ((htl n).le.trans (htTK n))
   have hq0 (n : ℕ) : 0 < qcan n := by
-    have hq := hqcan n
     have hn : (0 : ℝ) ≤ n := n.cast_nonneg
-    linarith only [hq, hn]
+    linarith only [hqcan n, hn]
   have hctime : ((2 * Ctime : ℝ≥0) : ℝ) = 2 * (Ctime : ℝ) := by push_cast; ring
   have hderG : ∀ n, (G n).DerivativeBoundBefore (2 * Ctime) (2 * qcan n) (t n) :=
     fun n x v hv hR => by
@@ -524,9 +522,11 @@ theorem hcloseF_rings_noJ10_P6KT :
         t n - ((K n).prefixAt (Fin.last (K n).eventCount)).time i.succ ≤ θcap n *
           ((((K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n) i hi).static b
             ).neck.scale)⁻¹ :=
-    fun n => by
-      rw [hD n, hθ n]
-      exact hnot n
+    fun n hbad => by
+      obtain ⟨i, hi, hl, A, b, x, hpoint, hnorm, htime⟩ := hbad
+      exact hnot n ⟨i, hi, hl, A, b, x, hpoint,
+        by simpa only [hD n] using hnorm,
+        by simpa only [hθ n] using htime⟩
   have hT₀' : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ t n - B / (G n).flow.scalar (t n) (yG n) :=
     fun B => (hT₀ B).mono fun n hn => by
       rw [← hRn n, ← hσ n]
@@ -569,8 +569,6 @@ theorem hcloseF_rings_noJ10_P6KT :
     (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
   obtain ⟨hwit, hderivK⟩ := hwit_hderiv_of_selection_Cg_P6M3 (fun n => (K n).toHistory) Tn aSeed σ
     haT hsT has pT seedTrace y R L hRpos hL hgood hwin hdist
-  obtain rfl : G = fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
-      ((htl n).trans (htK n)) le_rfl := funext hG
   -- E 帧（final 截断 history；J10GEN2A final prefix_full 原式）
   let Hs : ℕ → ObservedHistory.{u} := fun n =>
     (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt ((K n).prefixAt_time_last _)
@@ -641,7 +639,7 @@ theorem hcloseF_rings_noJ10_P6KT :
   -- hctrl 环：G2a `exists_hctrl_lateHI_final_noJ10_P6JK2`
   obtain ⟨r₀, hr₀, hctrl⟩ := exists_hctrl_lateHI_final_noJ10_P6JK2
     (records := fun n => (K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n))
-    hphi htl htK (fun _ => rfl) (fun n => (K n).prefixRecords (Fin.last (K n).eventCount)
+    hphi htl htK hG (fun n => (K n).prefixRecords (Fin.last (K n).eventCount)
     (recordsF n)) hHI' hcan hδF' hqcan hpar hscale hbirthA' hθcap hpinch hslab hderG hnot' hT₀'
     hRt hanchor0 (fun n => (K n).toHistory) rfl σ y R hσ hyG hRn hRpos hRlim Hs rfl ts HEq.rfl ys
     hys Tn aSeed haT hsT has pT seedTrace L hL hgood ts aE haTE (fun n => le_refl (ts n)) haTE pTE
@@ -649,7 +647,7 @@ theorem hcloseF_rings_noJ10_P6KT :
     recordsX (fun _ _ _ => rfl) hcanX hDmX hacc hmX hsepE hfinE
   have hctrl' := hctrl r₀ hr₀ le_rfl
   -- prefix 环：J10GEN2A `false_of_selection_finalSlab_lateHI_prefix_full_P6JA`
-  exact hB' hC1 hC2 hCt hphi htl htK (fun _ => rfl)
+  exact hB' hC1 hC2 hCt hphi htl htK hG
     (records := fun n => (K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n))
     (fun n => (K n).prefixRecords (Fin.last (K n).eventCount) (recordsF n)) hHI' hcan hδF' hqcan
     hpar hscale hbirthA' hθcap hpinch hslab hderG hnot' hT₀' hRt hanchor0

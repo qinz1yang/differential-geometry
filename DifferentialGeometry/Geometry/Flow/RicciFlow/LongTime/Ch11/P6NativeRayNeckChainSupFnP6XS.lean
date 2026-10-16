@@ -190,6 +190,7 @@ theorem hflowNRay_of_NJseg_SupFn_P6XS (P : OrientedThreeStage.{u}) (g : P.Metric
                           (C n a) (C n b)).toReal -
                         (riemannianEDistOf (g 0) a b).toReal| < eta := by
   obtain ⟨ε₀, hε₀, hguardEscape⟩ := native_scalarEscape_anchor_of_NJ_SupFn_P6XS P g Rn mn hNJ
+  clear hNJ
   obtain ⟨ε₂, hε₂, hG4⟩ := hneckRaySeg_C11SP P g
   refine ⟨fun Γf => min (ε₀ Γf) ε₂, fun Γf => lt_min (hε₀ Γf) hε₂, ?_⟩
   intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hSUP hacc hradM hord hPB hb hε _hC1 _hC2 A hA
@@ -197,7 +198,8 @@ theorem hflowNRay_of_NJseg_SupFn_P6XS (P : OrientedThreeStage.{u}) (g : P.Metric
   have hacc₂ : pBase.modelAccuracy ≤ ε₂ := hacc.trans (min_le_right _ _)
   obtain ⟨Hbase, hHbase, hproduce⟩ :=
     hguardEscape S F q hTower hdiag hSUP hacc₀ hradM hord hPB hb A hA
-  have hHb : 0 < Hbase := (by norm_num : (0 : ℝ) < 4).trans_le hHbase
+  clear hguardEscape _hC1 _hC2
+  have hHb : 0 < Hbase := by linarith only [hHbase]
   intro idx H t s hs p x r htime hsmall hvol hx htlim hbad hnat _hzero hratio
   obtain ⟨N, hrest⟩ := hproduce idx t p x r htime hsmall hvol hx htlim hbad hnat
   let φ : ℕ → ℕ := fun i => i + N
@@ -205,9 +207,10 @@ theorem hflowNRay_of_NJseg_SupFn_P6XS (P : OrientedThreeStage.{u}) (g : P.Metric
     _hOldDistance, _hOldBlow, rho, hrho, hrhoBound, ind, hind, z,
     f, hf, rad, hrad, hradlim, Pl, maps, M, hbaseR, hcanonical,
     hradial, hcompact, htarget, hmetric, hfinite, hdist, hhigh⟩ := hrest
-  clear hNJ hguardEscape hproduce _hOldSegments _hOldDistance _hOldBlow
-  let stage := fun i => (H (φ (ind i))).stageAt (t (φ (ind i)))
-  let metric := fun i => (H (φ (ind i))).stageMetric
+  clear hproduce _hOldSegments _hOldDistance _hOldBlow
+  let stage : ℕ → OrientedThreeStage.{u} :=
+    fun i => (H (φ (ind i))).stageAt (t (φ (ind i)))
+  let metric : ∀ i, (stage i).Metric := fun i => (H (φ (ind i))).stageMetric
     ((H (φ (ind i))).activeStage (t (φ (ind i)))) (t (φ (ind i)))
   let idx' : ℕ → ℕ := fun i => idx (φ (ind i))
   let t' : ∀ i, Icc (0 : ℝ) (F.tower.history (idx' i)).horizon :=
@@ -222,6 +225,10 @@ theorem hflowNRay_of_NJseg_SupFn_P6XS (P : OrientedThreeStage.{u}) (g : P.Metric
   let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
     { obj := fun i =>
         { M := (stage i).Carrier
+          topology := (stage i).topology
+          charted := (stage i).charts
+          smooth := (stage i).smooth
+          t2 := (stage i).hausdorff
           basepoint := anchor' i
           metric := scaleMetric (Q' i) (hQ' i) (metric i) } }
   let maps0 := maps.liftTargetOpen (S := X) U hp
@@ -247,14 +254,8 @@ theorem hflowNRay_of_NJseg_SupFn_P6XS (P : OrientedThreeStage.{u}) (g : P.Metric
   have hvol' (i : ℕ) : ENNReal.ofReal (Awork⁻¹ * r' i ^ 3) ≤
       ballVolume (metric i) (p' i) (r' i) :=
     seed_volume_of_parameter_le_CXSP (hsmall' i) hA hAAwork (hvol (φ (ind i)))
-  have hlower (eta : ℝ) (heta : 0 < eta) : ∀ᶠ n in atTop, ∀ y ∈ maps0.source n,
-      ∀ v : TangentSpace ThreeModel y,
-        (1 - eta) * Pl.metric.inner y v v ≤
-          (scaleMetric (Q' (f n)) (hQ' (f n)) (metric (f n))).inner (maps0.map n y)
-            (mfderiv ThreeModel ThreeModel (maps0.map n) y v)
-            (mfderiv ThreeModel ThreeModel (maps0.map n) y v) := by
-    filter_upwards [hmetric eta heta] with n hn y hy v
-    exact (hn y hy v).1
+  have hlower (eta : ℝ) (heta : 0 < eta) :=
+    (hmetric eta heta).mono (fun n hn y hy v => (hn y hy v).1)
   let _ : EMetricSpace Pl.M := Pl.emetricSpace
   obtain ⟨ell, γ, _hellEq, helllim, hends, hmin, hsegment,
     ψ, ray, hψ, hray, hrayBase, hconv, _hstay, hscalar, hrayEscape, hmissing, hblow⟩ :=
@@ -265,14 +266,13 @@ theorem hflowNRay_of_NJseg_SupFn_P6XS (P : OrientedThreeStage.{u}) (g : P.Metric
       (fun n => z (f n)) hfinite hdist hhigh
   let maps1 := maps0.compSubseq ψ hψ
   have hcanonical1 (n : ℕ) : (M.compSubseq ψ hψ).domain n =
-      CanonicalMetricCompactness.canonicalSourceData maps1 n := by
-    change (M.domain (ψ n)).compSubseq ψ hψ n = _
-    rw [hcanonical (ψ n)]
-    rfl
+      CanonicalMetricCompactness.canonicalSourceData maps1 n :=
+    congrArg (fun D => D.compSubseq ψ hψ n) (hcanonical (ψ n))
   have hhighSegment : Tendsto (fun n =>
-      metricScalarAt (metric (f n)) (γ n (ell n)) / Q' (f n)) atTop atTop :=
-    hhigh.congr' (Eventually.of_forall (fun n =>
-      congrArg (fun y => metricScalarAt (metric (f n)) y / Q' (f n)) (hends n).2.1.symm))
+      metricScalarAt (metric (f n)) (γ n (ell n)) / Q' (f n)) atTop atTop := by
+    convert hhigh using 1
+    funext n
+    rw [(hends n).2.1]
   have hnecks := eventually_stage_ray_necks_of_timeCore_CXSP hb hε
     Awork hAwork idx' t' p' anchor' r' htime' hsmall' hvol' htlim'
     Hbase hHb Q' hQ' hscaleMul (fun i => hanchorR (ind i)) rho hrho

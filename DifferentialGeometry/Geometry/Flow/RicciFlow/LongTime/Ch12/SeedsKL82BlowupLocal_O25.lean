@@ -114,6 +114,12 @@ theorem blowup_core_local_O25
       exact ⟨Wk, g, fun _ => hg⟩
     · exact ⟨⊤, fun _ => (X.obj n).metric.restrictOpen ⊤, fun hh => absurd hh htr⟩
   choose W h hWh using hex
+  -- performance only: the C¹-manifold instances of the chosen opens and of the ambient
+  -- carriers are re-synthesized for each metric/curvature operation below; bind them once
+  haveI hinstW : ∀ (k n : ℕ), IsManifold ThreeModel 1 (W k n) := fun k n => inferInstance
+  haveI hinstX : ∀ n : ℕ, IsManifold ThreeModel 1 (X.obj n).M := fun n => inferInstance
+  haveI hinstStage : ∀ n : ℕ, IsManifold ThreeModel 1 ((H n).stageAt (t n)).Carrier :=
+    fun n => inferInstance
   have hsurv (k : ℕ) : ∀ᶠ n in atTop,
       ObservedHistory.isScaledSurvivor (H n) (t n) (y n) (R n) (((k + 3 : ℕ) : ℝ) / Real.sqrt (R n))
         (2 * ((k + 2 : ℕ) : ℝ)) K (hR n) (W k n) (h k n) :=
@@ -244,6 +250,7 @@ theorem blowup_core_local_O25
       hconv⟩ :=
     exists_ancient_pointed_flow_limit_of_local_solutions X hcompact hvolX W h hball hsol hzero
       hjets hcompat
+  haveI hinstP : IsManifold ThreeModel 1 P.M := inferInstance
   -- curvature operator `≥ 0` and completeness of the limit (Hamilton–Ivey pinching, `R n → ∞`)
   have hPhi1 : Perelman.AdmissiblePinchingFunction (fun _ : ℝ => (1 : ℝ)) :=
     Perelman.admissiblePinchingFunction_const one_pos

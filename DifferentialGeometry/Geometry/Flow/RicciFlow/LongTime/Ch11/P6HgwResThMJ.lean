@@ -228,13 +228,18 @@ theorem hgwResJ8H_of_J8H8_Th_MJ {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hT : ∀ n, thetaJ_MJ.{u} records hrcs hanti hδq hfine ha₀ hHI0 hη hη' Ctime n ≤ T₀ n)
     (h : HgwResJ8H8_Th_MJ F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀) :
     HgwResJ8H_V11_CH2 F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ := by
-  have hE4 := drvResE4_DT_Cg_of_Th_MJ hη hη' hC1 hC1 hCt hC2 hanti hder hrcs hδq hfine ha₀ hHI0 hT
-    (h.2 records hfine ha₀ hHI0 hT₀δ)
+  have hE4 : DrvResE4_DT_Cg_V11 F q records 8 ε C1 C2 Ctime (p6FineEta_C11GT6 ε)
+      (p6CoarseCH2_CH2.{u} (p6FineEta_C11GT6 ε)) (p6CoarseCH2_CH2.{u} (p6FineEta_C11GT6 ε))
+      (p6CoarseCH2_CH2.{u} (p6FineEta_C11GT6 ε)).toNNReal T₀ Qt a₀ :=
+    drvResE4_DT_Cg_of_Th_MJ hη hη' hC1 hC1 hCt hC2 hanti hder hrcs hδq hfine ha₀ hHI0 hT
+      (h.2 records hfine ha₀ hHI0 hT₀δ)
   have hE3 := drvResE3_DT_Cg_HFT_of_E4_V11 hE4
-  exact ⟨h.1, hDrvJ_of_drvRes3_DT_Cg_HFT (Cg := 8) (by norm_num) hε hεX hεN hεle hC2 hanti hder
-      hfresh records hfine ha₀ hHI0 hT₀δ hE3,
-    hDext_of_drvRes3_DT_Cg_HFT (Cg := 8) (by norm_num) hε hεX hεN hεle hC2 hanti hder
-      hfresh records hfine ha₀ hHI0 hT₀δ hE3⟩
+  have hCg8 : (4 : ℝ) ≤ 8 := by norm_num
+  have hDrvJ := hDrvJ_of_drvRes3_DT_Cg_HFT (Cg := 8) hCg8 hε hεX hεN hεle hC2 hanti hder
+    hfresh records hfine ha₀ hHI0 hT₀δ hE3
+  have hDext := hDext_of_drvRes3_DT_Cg_HFT (Cg := 8) hCg8 hε hεX hεN hεle hC2 hanti hder
+    hfresh records hfine ha₀ hHI0 hT₀δ hE3
+  exact ⟨h.1, hDrvJ, hDext⟩
 
 end ObservedHistory
 

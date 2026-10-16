@@ -105,9 +105,8 @@ theorem original_disk_normal_second_density_with_mean_and_acceleration
       g.inner (U q) (ν q) (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) U q v) = 0 := by
     have hd := DifferentialGeometry.mfderiv_restrict_open
       (I := 𝓘(ℝ, ℂ)) (J := 𝓡 3) U D q
-    exact (congrArg
-      (fun L : ℂ →L[ℝ] EuclideanSpace ℝ (Fin 3) => g.inner (U q) (ν q) (L v)) hd).symm.trans
-      (hnormal q v)
+    rw [← hd]
+    exact hnormal q v
   refine ⟨hf, hi, ?_⟩
   dsimp only
   intro φ hφ _hφc X hX hXc hvelocity z b hb
@@ -166,7 +165,7 @@ theorem original_disk_normal_second_density_with_mean_and_acceleration
       | some j => exact hnormal z (b j)
     | some i =>
       cases j with
-      | none => exact (g.symm (U z) _ _).trans (hnormal z (b i))
+      | none => exact (g.symm (U z) (P (b i)) (ν z)).trans (hnormal z (b i))
       | some j =>
         have h : B (P (b i)) (P (b j)) = if i = j then 1 else 0 := hb i j
         simpa only [frame, Option.elim_some, Option.some.injEq] using h
@@ -181,9 +180,12 @@ theorem original_disk_normal_second_density_with_mean_and_acceleration
     have h : B (Q a c) (Q a c) =
         ∑ i : Option (Fin 2), (B (frame i) (Q a c)) ^ 2 :=
       inner_self_eq_sum_sq g (U z) hcard frame hframe (Q a c)
-    exact h.trans (normalJacobiSecondVariation_normal_sum_identity
-      (fun i => B (frame i) (Q a c))
-      (fun i => (g.symm (U z) _ _).trans (hIInormal a c (b i))))
+    change B (Q a c) (Q a c) = (ℓ (Q a c)) ^ 2
+    rw [h]
+    simp only [Fintype.sum_option, frame, Option.elim_none, Option.elim_some]
+    have hz (i : Fin 2) : B (P (b i)) (Q a c) = 0 :=
+      (g.symm (U z) (P (b i)) (Q a c)).trans (hIInormal a c (b i))
+    simp only [ℓ, hz, zero_pow (by decide : 2 ≠ 0), Finset.sum_const_zero, add_zero]
   have hsym : Q (b 1) (b 0) = Q (b 0) (b 1) :=
     secondFundamentalFormAmbientAt_symmetric gD g (hf.contMDiffAt.of_le (by simp)) (b 1) (b 0)
   have hshape : (ℓ (Q (b 0) (b 0)) - ℓ (Q (b 1) (b 1))) ^ 2 +
@@ -192,10 +194,13 @@ theorem original_disk_normal_second_density_with_mean_and_acceleration
           (∑ i : Fin 2, ℓ (Q (b i) (b i))) ^ 2 := by
     let β : Fin 2 → ℂ := fun i => b i
     have hsymModel : Q (β 1) (β 0) = Q (β 0) (β 1) := hsym
-    exact normalJacobiSecondVariation_shape_sum_identity
-      (fun i j => ℓ (Q (β i) (β j)))
-      (fun i j => B (Q (β i) (β j)) (Q (β i) (β j)))
-      (fun i j => hIInorm (β i) (β j)) (congrArg ℓ hsymModel)
+    change (ℓ (Q (β 0) (β 0)) - ℓ (Q (β 1) (β 1))) ^ 2 +
+        4 * (ℓ (Q (β 0) (β 1))) ^ 2 =
+          2 * (∑ i : Fin 2, ∑ j : Fin 2, B (Q (β i) (β j)) (Q (β i) (β j))) -
+            (∑ i : Fin 2, ℓ (Q (β i) (β i))) ^ 2
+    simp_rw [hIInorm]
+    simp only [Fin.sum_univ_two, hsymModel]
+    exact normalJacobiSecondVariation_shape_identity _ _ _
   have hsecond := hasDerivAt_deriv_compactSupportFlow_areaDensity_of_normal_velocity
     D g U hf hi ν hnormalU φ X hX hXc hvelocity z b hb
   apply hsecond.congr_deriv

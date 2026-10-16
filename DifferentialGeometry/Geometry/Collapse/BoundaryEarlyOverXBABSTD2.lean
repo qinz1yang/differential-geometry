@@ -84,39 +84,33 @@ def baRequests_BSTD2 (Θ : BoundaryProducerThresholdsBA_BSTD2) (θ : ℝ) (hθ :
   T _ := 0
   e _ := 1
   Lmax _ _ := 0
-  γ_pos _ := by positivity
+  γ_pos _ := div_pos (pow_pos hθ 2) (by norm_num)
   γc_pos _ := one_pos
   βc_pos _ := one_pos
-  β₂_pos _ := lt_min (by linarith [Θ.σC_pos]) (by positivity)
-  σc_pos _ := by positivity
+  β₂_pos _ := lt_min (div_pos Θ.σC_pos (by norm_num)) (div_pos (pow_pos hθ 2) (by norm_num))
+  σc_pos _ := div_pos (pow_pos hθ 2) (by norm_num)
   ε_pos _ := one_pos
-  μ_pos p := by
-    have := p.Δ_gt6
-    have hΔ : 0 < p.Δ := by linarith
-    positivity
+  μ_pos p := div_pos hθ (mul_pos (by norm_num) ((by norm_num : (0 : ℝ) < 1000000).trans p.Δ_gt6))
   τ_pos _ := one_pos
   s_pos _ := one_pos
   b'_pos _ := one_pos
   s'_pos _ := one_pos
   Λ_pos _ := one_pos
   w_pos _ := one_pos
-  b_pos p := by
-    have := p.Δ_gt6
-    have hΔ : 0 < p.Δ := by linarith
-    have := Θ.SE_pos (C14PreScale.toBdryParamsScale_BSTD2 p.toC14PreScale)
-    exact lt_min (by positivity) (lt_min (by positivity) (by positivity))
-  σs_pos _ := by positivity
-  vs_pos _ := by positivity
+  b_pos p := lt_min (div_pos (Θ.SE_pos (C14PreScale.toBdryParamsScale_BSTD2 p.toC14PreScale)) (by norm_num))
+    (lt_min (div_pos (by norm_num) (mul_pos (by norm_num) (add_pos_of_pos_of_nonneg
+        (mul_pos (by norm_num) ((by norm_num : (0 : ℝ) < 1000000).trans p.Δ_gt6)) (by norm_num))))
+      (div_pos (pow_pos hθ 2) (by norm_num)))
+  σs_pos _ := div_pos (pow_pos hθ 2) (by norm_num)
+  vs_pos _ := div_pos hθ (by norm_num)
   ζ_pos _ := one_pos
-  β₁_pos p := by
-    have := p.Δ_gt6
-    have hΔ : 0 < p.Δ := by linarith
-    have := Θ.ηC_pos
-    have := Θ.HE_pos (C14PreScale.toBdryParamsScale_BSTD2 p.toC14PreScale)
-    have := Θ.HS_pos (C14PreScale.toBdryParamsScale_BSTD2 p.toC14PreScale)
-    have := Θ.SS_pos (C14PreScale.toBdryParamsScale_BSTD2 p.toC14PreScale)
-    exact lt_min (by positivity) (lt_min (by positivity) (lt_min (by positivity)
-      (lt_min (by positivity) (lt_min (by positivity) (by positivity)))))
+  β₁_pos p := lt_min (div_pos Θ.ηC_pos (by norm_num))
+    (lt_min (div_pos (Θ.HE_pos (C14PreScale.toBdryParamsScale_BSTD2 p.toC14PreScale)) (by norm_num))
+      (lt_min (div_pos (Θ.HS_pos (C14PreScale.toBdryParamsScale_BSTD2 p.toC14PreScale)) (by norm_num))
+        (lt_min (div_pos (Θ.SS_pos (C14PreScale.toBdryParamsScale_BSTD2 p.toC14PreScale)) (by norm_num))
+          (lt_min (div_pos (by norm_num) (mul_pos (by norm_num) (add_pos_of_pos_of_nonneg
+              (mul_pos (by norm_num) ((by norm_num : (0 : ℝ) < 1000000).trans p.Δ_gt6)) (by norm_num))))
+            (div_pos (pow_pos hθ 2) (by norm_num))))))
   cap_pos _ := one_pos
   e_pos _ := one_pos
 
@@ -149,7 +143,7 @@ theorem exists_boundaryEarlyOverXBA_staged_BSTD2 (Θ : BoundaryProducerThreshold
   have esc : E.toBdryParamsScale_BSTD1 =
       C14PreScale.toBdryParamsScale_BSTD2 P.toC14PreScale :=
     congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.toBdryParamsScale_BSTD1) hEP
-  have hΔ : 0 < P.Δ := by linarith only [P.Δ_gt6]
+  have hΔ : 0 < P.Δ := (by norm_num : (0 : ℝ) < 1000000).trans P.Δ_gt6
   -- the requests met by `P`, unfolded
   have hγ : P.γ ≤ θ ^ 2 / 10000000 := hM.γ_le
   have hβ₂ : P.β₂ ≤ min (Θ.σC / 3) (θ ^ 2 / 10000000) := hM.β₂_le
@@ -219,6 +213,6 @@ theorem exists_boundaryEarlyOverXBA_staged_BSTD2 (Θ : BoundaryProducerThreshold
     P, hMR, hEP⟩
   change min (E.ϑ 0) (min (E.ϑ 1) (E.ϑ 2)) = θ
   rw [hEϑ]
-  simp
+  simp only [min_self]
 
 end DifferentialGeometry.Geometry.Collapse

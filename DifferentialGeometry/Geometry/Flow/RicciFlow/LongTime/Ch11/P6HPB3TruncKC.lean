@@ -437,20 +437,22 @@ theorem canonicalLateCore_of_jointD_gap_KC :
                 ((Kh n).event j').incoming.flow.scalar s z ≤
                   C * ((Kh n).event j').incoming.flow.scalar v w) ∧
           (∀ n, (q.neckRadius (Tno n : ℝ) ^ 2)⁻¹ ≤ Qs n) := by
-  obtain ⟨c₀, hc₀, hall⟩ := hnotK_of_diagonal_cws_T_P6KT2.{u}
+  have hnotK := hnotK_of_diagonal_cws_T_P6KT2.{u}
+  choose c₀ hc₀ hall using hnotK
   choose Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hRn hm₀ hdiag using hall
   refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, ?_⟩
   intro ε C1 C2 Ctime P g F q Ctime₀ T₀ Qt hgap
     A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
     hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
     hQρ hroom hball hdistσ hev hlt
-  obtain ⟨p, pF, Qs, recordsK, a₀, ⟨recordsF⟩, ha₀, hHI, hcanK, hδF, hacc, hrad, hord, hscaleK,
-    hbirth, hbirthA, hslabK, ⟨κd, hκd, hO⟩, hδK, hsmO, hscalW, hκg, hscalU, hQsρ⟩ :=
-    hgap A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm hT₀l seedTrace
-      σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ hroom hball
-      hdistσ hev hlt
-  obtain ⟨jc, yGc, hjtc, htjc, hyGc, hscc⟩ :=
-    RetainedCoreHistory.eventInterior_data_P6X (K := K) σ y hev
+  have hg := hgap A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm hT₀l
+    seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ hroom
+    hball hdistσ hev hlt
+  choose p pF Qs recordsK a₀ hconj using hg
+  obtain ⟨⟨recordsF⟩, ha₀, hHI, hcanK, hδF, hacc, hrad, hord, hscaleK,
+    hbirth, hbirthA, hslabK, ⟨κd, hκd, hO⟩, hδK, hsmO, hscalW, hκg, hscalU, hQsρ⟩ := hconj
+  have hdata := RetainedCoreHistory.eventInterior_data_P6X (K := K) σ y hev
+  choose jc yGc hjtc htjc hyGc hscc using hdata
   have hcr : ∀ n, c n = r n ^ 2 := fun _ => rfl
   have hcTn : ∀ n, c n * (Tn n : ℝ) = Tno n := fun n => (Ho n).mul_rescaleTime_P6X (hc n) (Tno n)
   have hTnoT : Tendsto (fun n => (Tno n : ℝ)) atTop atTop :=
@@ -515,7 +517,8 @@ theorem canonicalLateCore_of_jointD_gap_KC :
     (fun n i hi b => hscaleK_of_diag_P6SN (hCb Ctime₀ n).2
       ((recordsK n i hi).static b).neck.scale_pos (hbirth n i hi b))
     hδO hsmO' hc₀
-  obtain ⟨N, hN⟩ := eventually_atTop.1 hsepEv
+  have hNev := eventually_atTop.1 hsepEv
+  choose N hN using hNev
   set T₀g : ℕ → ℝ := fun n => if n < N then max (max (T₀ n) (c n * ((σ n : ℝ) - L n / R n))) (c n *
     σ n + 1) else
     max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) with hT₀gdef
@@ -879,8 +882,8 @@ theorem canonicalLateTimeCore_of_jointD_coarse_KC :
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False) →
       GC.LongTime.Ch11.CanonicalLateTimeCore_P6X F ε C1 C2 Ctime := by
-  obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hmap⟩ :=
-    canonicalLateCore_of_jointD_gap_KC.{u}
+  have h0 := canonicalLateCore_of_jointD_gap_KC.{u}
+  choose c₀ hc₀ Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hRn hm₀ hmap using h0
   refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, epsW_CXOU2_pos.{u},
     fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
   have hC := GC.LongTime.Ch11.one_le_p6CoarseC_C11GT6.{u} ε
@@ -1163,8 +1166,8 @@ theorem outerTwoLevelTime_KC :
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False) →
       GC.LongTime.Ch11.CanonicalLateTimeCore_P6X F ε C1 C2 Ctime := by
-  obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, -, hB⟩ :=
-    canonicalLateTimeCore_of_jointD_coarse_KC.{u}
+  have h0 := canonicalLateTimeCore_of_jointD_coarse_KC.{u}
+  choose c₀ hc₀ Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hRn hm₀ hNeps hB using h0
   refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, ?_⟩
   intro ε P g pB Γ Γf Cdist cMax Dstar εReserve Tw hS hfine hΓ hs hW F q hF hq C1 C2 Ctime hC1e
     hC2e hCt hCco Ctime₀ T₀ Qt hT₀m hQm hCtt hgap hrest

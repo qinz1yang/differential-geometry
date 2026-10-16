@@ -91,9 +91,8 @@ theorem scalar_hopf_boundary_point_of_defining_function_on_compact_annulus
       (G.metric T) rho (hrho.mdifferentiable (by simp) p)
       hrR hp_outer hgrad_ne
   exact scalar_hopf_boundary_point_of_defining_function (I := I)
-    G hT X hK hKne rho hrho hr heta (by
-      intro x hx
-      exact hx) (frontier_levelSet_annulus_subset hrho.continuous)
+    G hT X hK hKne rho hrho hr heta (fun x hx => hx)
+      (frontier_levelSet_annulus_subset hrho.continuous)
       hkappa hinit halpha hdom hgrad_lower
       hheat_upper u hu_cont hu_nonneg hu_inner hu_time hu_mdiff hu_grad
       hu_super hp hp_outer hgrad_boundary gamma ha hgamma0 hgamma
@@ -162,33 +161,32 @@ theorem scalar_hopf_boundary_point_of_defining_function_on_compact_annulus_of_co
   have hSne : S.Nonempty :=
     ⟨(0, p), ⟨⟨le_rfl, hT.le⟩, hpK⟩⟩
   have hScompact : IsCompact S := isCompact_Icc.prod hK
-  have hq_cont : ContinuousOn q S := by
-    simpa only [S, K, q] using hgrad_cont
-  have hell_cont : ContinuousOn ell S := by
-    simpa only [S, K, ell] using hheat_cont.abs
+  have hq_cont : ContinuousOn q S := hgrad_cont
+  have hell_cont : ContinuousOn ell S := hheat_cont.abs
   obtain ⟨pm, hpm, hpmin⟩ := hScompact.exists_isMinOn hSne hq_cont
   obtain ⟨pB, _hpB, hpBmax⟩ := hScompact.exists_isMaxOn hSne hell_cont
   let m : Real := q pm
   let B : Real := ell pB
-  have hm : 0 < m := by
-    exact (G.metric pm.1).pos pm.2 _
+  have hm : 0 < m :=
+    (G.metric pm.1).pos pm.2 _
       (hgrad_ne pm.1 hpm.1 pm.2 hpm.2)
-  have hB : 0 ≤ B := by
-    exact abs_nonneg _
+  have hB : 0 ≤ B := abs_nonneg _
   have hgrad_lower : ∀ t ∈ Set.Icc 0 T, 0 < t →
-      ∀ x ∈ interior K,
+      ∀ x ∈ interior {x | r ≤ rho x ∧ rho x ≤ R},
         m ≤ (G.metric t).inner x
           (gradientFun (I := I) (G.metric t) rho x)
           (gradientFun (I := I) (G.metric t) rho x) := by
     intro t ht _htpos x hx
+    have hxK : x ∈ interior K := by simpa only [K] using hx
     change q pm ≤ q (t, x)
-    exact hpmin (show (t, x) ∈ S from ⟨ht, interior_subset hx⟩)
+    exact hpmin (show (t, x) ∈ S from ⟨ht, interior_subset hxK⟩)
   have hheat_upper : ∀ t ∈ Set.Icc 0 T, 0 < t →
-      ∀ x ∈ interior K,
+      ∀ x ∈ interior {x | r ≤ rho x ∧ rho x ≤ R},
         heatOperatorWithDrift (I := I) G t (X t) rho x ≤ B := by
     intro t ht _htpos x hx
+    have hxK : x ∈ interior K := by simpa only [K] using hx
     have habs : ell (t, x) ≤ ell pB :=
-      hpBmax (show (t, x) ∈ S from ⟨ht, interior_subset hx⟩)
+      hpBmax (show (t, x) ∈ S from ⟨ht, interior_subset hxK⟩)
     change |heatOperatorWithDrift (I := I) G t (X t) rho x| ≤ B at habs
     exact (le_abs_self _).trans habs
   let kappa : Real := (R - r) / T ^ 2 + 1
@@ -196,22 +194,23 @@ theorem scalar_hopf_boundary_point_of_defining_function_on_compact_annulus_of_co
   have hgap : 0 < R - r := sub_pos.mpr hrR
   have hkappa : 0 < kappa := by
     dsimp only [kappa]
-    linarith [div_pos hgap hT_sq]
+    exact add_pos_of_pos_of_nonneg (div_pos hgap hT_sq) zero_le_one
   have hinit : R ≤ r + kappa * T ^ 2 := by
     have hratio : (R - r) / T ^ 2 < kappa := by
       dsimp only [kappa]
-      linarith
+      exact lt_add_one _
     have hmul := (div_lt_iff₀ hT_sq).mp hratio
-    linarith
+    exact (sub_lt_iff_lt_add'.mp hmul).le
   let alpha : Real := (2 * kappa * T + B) / m + 1
-  have hnum : 0 ≤ 2 * kappa * T + B := by positivity
+  have hnum : 0 ≤ 2 * kappa * T + B :=
+    add_nonneg (mul_nonneg (mul_nonneg zero_le_two hkappa.le) hT.le) hB
   have halpha : 0 < alpha := by
     dsimp only [alpha]
-    linarith [div_nonneg hnum hm.le]
+    exact add_pos_of_nonneg_of_pos (div_nonneg hnum hm.le) zero_lt_one
   have hdom : 2 * kappa * T + B ≤ alpha * m := by
     apply le_of_lt ((div_lt_iff₀ hm).mp ?_)
     dsimp only [alpha]
-    linarith
+    exact lt_add_one _
   have hgrad_boundary : 0 < (G.metric T).inner p
       (gradientFun (I := I) (G.metric T) rho p)
       (gradientFun (I := I) (G.metric T) rho p) := by
@@ -219,8 +218,7 @@ theorem scalar_hopf_boundary_point_of_defining_function_on_compact_annulus_of_co
       (hgrad_ne T ⟨hT.le, le_rfl⟩ p hpK)
   exact scalar_hopf_boundary_point_of_defining_function_on_compact_annulus
     (I := I) G hT X rho hrho hr hrR heta hK hkappa hinit halpha hdom
-      (by simpa only [K] using hgrad_lower)
-      (by simpa only [K] using hheat_upper) u hu_cont hu_nonneg hu_inner
+      hgrad_lower hheat_upper u hu_cont hu_nonneg hu_inner
       hu_time hu_mdiff hu_grad hu_super hp hp_outer hgrad_boundary hu_zero
 
 theorem scalar_hopf_boundary_point_of_defining_function_on_compact_annulus_of_metricFamilySmoothOn
@@ -327,7 +325,7 @@ private theorem exp_neg_abs_mul_mul_le
       _ ≤ |L| * T := mul_le_mul_of_nonneg_left ht.2 (abs_nonneg L)
   have hscale : Real.exp (-|L| * T) ≤ Real.exp (-L * t) := by
     apply Real.exp_le_exp.mpr
-    linarith
+    simpa only [neg_mul] using neg_le_neg hLt
   calc
     Real.exp (-|L| * T) * eta ≤ Real.exp (-L * t) * eta :=
       mul_le_mul_of_nonneg_right hscale heta
@@ -414,8 +412,8 @@ theorem scalar_hopf_boundary_point_with_potential_on_compact_annulus
   have heta' : 0 < eta' := mul_pos (Real.exp_pos _) heta
   have hz_cont : ContinuousOn (fun p : Real × M => z p.1 p.2)
       (Set.Icc 0 T ×ˢ {x | r ≤ rho x ∧ rho x ≤ R}) := by
-    have hscale : Continuous (fun p : Real × M => Real.exp (-L * p.1)) := by
-      fun_prop
+    have hscale : Continuous (fun p : Real × M => Real.exp (-L * p.1)) :=
+      Real.continuous_exp.comp (continuous_const.mul continuous_fst)
     rw [show (fun p : Real × M => z p.1 p.2) =
       (fun p => Real.exp (-L * p.1)) * fun p => u p.1 p.2 by
         funext p
@@ -439,25 +437,25 @@ theorem scalar_hopf_boundary_point_with_potential_on_compact_annulus
   have hz_mdiff : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
       MDifferentiableAt I (modelWithCornersSelf Real Real) (z t) x := by
     intro t ht htpos x
-    simpa only [z] using exp_mul_mdiffAt (I := I) L t (u t) x
+    exact exp_mul_mdiffAt (I := I) L t (u t) x
       (hu_mdiff t ht htpos x)
   have hz_grad : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
       MDiffAt (T% fun y : M =>
         gradientFun (I := I) (G.metric t) (z t) y) x := by
     intro t ht htpos x
-    simpa only [z] using gradientFun_exp_mul_mdiffAt (I := I) (G.metric t)
+    exact gradientFun_exp_mul_mdiffAt (I := I) (G.metric t)
       L t (u t) x (hu_mdiff t ht htpos) (hu_grad t ht htpos x)
   have hz_super : ∀ t ∈ Set.Icc 0 T, 0 < t →
       ∀ x ∈ interior {x | r ≤ rho x ∧ rho x ≤ R},
         0 ≤ parabolicOperatorWithDrift (I := I) G T X z t x := by
     intro t ht htpos x hx
-    simpa only [z] using parabolic_exp_rescale_nonneg_of_potential (I := I)
+    exact parabolic_exp_rescale_nonneg_of_potential (I := I)
       G T hT L X V u t ht (hu_mdiff t ht htpos) x
       (hu_grad t ht htpos x) (hu_time t ht htpos x)
       (hu_nonneg t ht x (interior_subset hx)) (hV_lower t ht x hx)
       (hu_super t ht htpos x hx)
   have hz_zero : z T p = 0 := by
-    simp [z, hu_zero]
+    simp only [z, hu_zero, mul_zero]
   have hhopf :=
     scalar_hopf_boundary_point_of_defining_function_on_compact_annulus
       (I := I) G hT X rho hrho hr hrR heta' hK hkappa hinit halpha hdom
@@ -467,7 +465,7 @@ theorem scalar_hopf_boundary_point_with_potential_on_compact_annulus
       gradientFun (I := I) (G.metric T) (z T) p =
         Real.exp (-L * T) •
           gradientFun (I := I) (G.metric T) (u T) p := by
-    simpa only [z] using gradientFun_exp_mul (I := I) (G.metric T) L T
+    exact gradientFun_exp_mul (I := I) (G.metric T) L T
       (u T) p (hu_mdiff T ⟨hT.le, le_rfl⟩ hT p)
   rw [hgradient, map_smul] at hhopf
   change Real.exp (-L * T) *
@@ -544,8 +542,7 @@ theorem scalar_hopf_boundary_point_of_subsolution_on_compact_annulus
       ∀ x ∈ frontier {x | r ≤ rho x ∧ rho x ≤ R},
         rho x = r → eta ≤ w t x := by
     intro t ht x hx hrho_x
-    dsimp [w]
-    linarith [hu_inner t ht x hx hrho_x]
+    simpa only [w, neg_neg] using neg_le_neg (hu_inner t ht x hx hrho_x)
   have hw_time : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
       DifferentiableWithinAt Real (fun s => w s x) (Set.Icc 0 T) t := by
     intro t ht htpos x
@@ -584,7 +581,7 @@ theorem scalar_hopf_boundary_point_of_subsolution_on_compact_annulus
     rw [hneg]
     exact neg_nonneg.mpr (hu_sub t ht htpos x hx)
   have hw_zero : w T p = 0 := by
-    simp [w, hu_zero]
+    simp only [w, hu_zero, neg_zero]
   have hhopf :=
     scalar_hopf_boundary_point_of_defining_function_on_compact_annulus
       (I := I) G hT X rho hrho hr hrR heta hK hkappa hinit halpha hdom
@@ -592,14 +589,14 @@ theorem scalar_hopf_boundary_point_of_subsolution_on_compact_annulus
       hw_mdiff hw_grad hw_super hp hp_outer hgrad_boundary hw_zero
   have hgradient :
       gradientFun (I := I) (G.metric T) (w T) p =
-        -gradientFun (I := I) (G.metric T) (u T) p := by
-    exact gradientFun_neg (I := I) (G.metric T)
+        -gradientFun (I := I) (G.metric T) (u T) p :=
+    gradientFun_neg (I := I) (G.metric T)
       (hu_mdiff T ⟨hT.le, le_rfl⟩ hT p)
   rw [hgradient, map_neg] at hhopf
   change -((G.metric T).inner p
     (gradientFun (I := I) (G.metric T) (u T) p)
     (levelSetOutwardNormal (I := I) (G.metric T) rho p)) < 0 at hhopf
-  linarith
+  exact neg_lt_zero.mp hhopf
 
 theorem scalar_hopf_boundary_comparison_on_compact_annulus
     [I.Boundaryless]

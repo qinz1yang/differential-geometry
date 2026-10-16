@@ -147,7 +147,11 @@ private theorem exists_convergent_annular_representatives
     · obtain ⟨y, w, hyw, hnear⟩ := hi
       exact ⟨y, w, fun _ => ⟨hyw, hnear⟩⟩
     · exact ⟨xB, ray.point (d i), fun h => (hi h).elim⟩
-  choose y w hy using hchoose
+  let y : ℕ → B := fun i => Classical.choose (hchoose i)
+  let w : ℕ → W := fun i => Classical.choose (Classical.choose_spec (hchoose i))
+  have hy : ∀ i, good i → (P (y i), w i) ∈ C.relation a b i ∧
+      Metric.coneDistance x (P (y i)) < C.error a b i :=
+    fun i => Classical.choose_spec (Classical.choose_spec (hchoose i))
   have hrel : ∀ᶠ i in atTop,
       (P (y i), w i) ∈ C.relation a b i ∧ Metric.coneDistance x (P (y i)) < C.error a b i := by
     filter_upwards [hgood] with i hi
@@ -199,13 +203,20 @@ theorem AnnularConvergence.exists_curvature_rescaled_marked_representatives
           (ray.point (d i)) (w i) < A := by
   classical
   have hab : a < b := ha1.trans h1b
-  obtain ⟨y, w, hyx, hrel⟩ := exists_convergent_annular_representatives C ha hab x hx
+  have hrep : ∃ (y : ℕ → ℝ × UniformSpace.Completion angles.quotient) (w : ℕ → W),
+      Tendsto y atTop (𝓝 x) ∧
+      (∀ᶠ i in atTop, (y i, w i) ∈ C.relation a b i ∧
+        Metric.coneDistance x (y i) < C.error a b i) :=
+    exists_convergent_annular_representatives C ha hab x hx
+  obtain ⟨y, w, hyx, hrel⟩ := hrep
   let o : ℝ × UniformSpace.Completion angles.quotient :=
     (1, (angles.classOf ray : UniformSpace.Completion angles.quotient))
+  have hcone' :=
+    ((Metric.continuous_coneDistance (Y := UniformSpace.Completion angles.quotient)).continuousAt
+      (x := (o, x))).tendsto.comp (tendsto_const_nhds.prodMk_nhds hyx)
   have hcone : Tendsto (fun i => Metric.coneDistance o (y i)) atTop
       (𝓝 (Metric.coneDistance o x)) :=
-    Metric.continuous_coneDistance.continuousAt.tendsto.comp
-      (tendsto_const_nhds.prodMk_nhds hyx)
+    hcone'
   have hdist : Tendsto (fun i => dist (ray.point (d i)) (w i) / d i) atTop
       (𝓝 (Metric.coneDistance o x)) := by
     have hdiff : Tendsto (fun i => Metric.coneDistance o (y i) -
@@ -368,13 +379,17 @@ theorem eventually_radial_mem_of_rescaled_distance_le
     lt_trans (by positivity : 0 < lambda / 2) hi
   have hr := radial_ratio_sub_one_le_rescaled_distance H ray (hQ i) (hd i) w
   have hb := ((le_div_iff₀ hs).mp hr).trans hw
-  have hlo := neg_abs_le (dist (w : UniformSpace.Completion W) H.endpoint / d i - 1)
-  have hhi := le_abs_self (dist (w : UniformSpace.Completion W) H.endpoint / d i - 1)
   have hda' : delta < Real.sqrt (metricScalarAt g (ray.point (d i)) * d i ^ 2) * (1 - a) :=
     hda.trans (mul_lt_mul_of_pos_right hi (by linarith))
   have hdb' : delta < Real.sqrt (metricScalarAt g (ray.point (d i)) * d i ^ 2) * (b - 1) :=
     hdb.trans (mul_lt_mul_of_pos_right hi (by linarith))
-  constructor <;> nlinarith
+  have h1 : |dist (w : UniformSpace.Completion W) H.endpoint / d i - 1| < 1 - a :=
+    lt_of_mul_lt_mul_right (by rw [mul_comm (1 - a)]; exact lt_of_le_of_lt hb hda') hs.le
+  have h2 : |dist (w : UniformSpace.Completion W) H.endpoint / d i - 1| < b - 1 :=
+    lt_of_mul_lt_mul_right (by rw [mul_comm (b - 1)]; exact lt_of_le_of_lt hb hdb') hs.le
+  obtain ⟨hlo1, hhi1⟩ := abs_lt.mp h1
+  obtain ⟨hlo2, hhi2⟩ := abs_lt.mp h2
+  exact ⟨by linarith, by linarith⟩
 
 theorem AnnularConvergence.rescaled_cone_distance_le_of_captured_limit
     (C : AnnularConvergence H angles ray d) {a b lambda delta : ℝ}

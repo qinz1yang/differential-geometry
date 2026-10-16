@@ -246,11 +246,14 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_short_P6TF
                     ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
                     (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   intro A Dd hA hDd
-  obtain ⟨Cbirth, hCbirth, hP⟩ := RetainedCoreHistory.slice_dichotomy_short_both_P6TF hθ₀ hθ₀2 hεle
-    κ C1
+  have hseed := RetainedCoreHistory.slice_dichotomy_short_both_P6TF hθ₀ hθ₀2 hεle κ C1
     C2 hκ Ctime Cgrad Cg (lt_of_lt_of_le zero_lt_one hCg) hphi hη₃ hLc
-  obtain ⟨QB, Dcap, D₂, hQB, hD₂, Λ, Rad, Rmin, ζmin, δ₀, m₀, hΛ, hζ, hδ₀, hmain, hmainF⟩ :=
-    hP A Dd hA hDd
+  choose Cbirth hCbirth hP using hseed
+  have hseedA := hP A Dd hA hDd
+  choose QB Dcap D₂ hconj₁ using hseedA
+  obtain ⟨hQB, hD₂, hconj₂⟩ := hconj₁
+  choose Λ Rad Rmin ζmin δ₀ m₀ hconj₃ using hconj₂
+  obtain ⟨hΛ, hζ, hδ₀, hmain, hmainF⟩ := hconj₃
   refine ⟨QB, Dcap, D₂, Rad, hQB, hD₂, fun l hl σ₁ σ₂ h12 hσ₂ Dw hDw hdl hUl hUFl => ?_⟩
   have hnat : Tendsto (fun n : ℕ => (n : ℝ) + 1) atTop atTop :=
     tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop
@@ -363,7 +366,8 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_short_P6TF
     rw [add_assoc]
     exact add_le_add le_rfl hLdistance
   have hlast : (K n).toHistory.activeStage v ≠ Fin.last (K n).eventCount := hlastF
-  obtain ⟨j', hj'⟩ := Fin.exists_castSucc_eq.mpr hlast
+  have hj'ev := Fin.exists_castSucc_eq.mpr hlast
+  choose j' hj' using hj'ev
   have ht1 : (K n).time j'.castSucc < v := by
     change (K n).toHistory.time j'.castSucc < v
     rw [hj']
@@ -373,7 +377,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_short_P6TF
       rw [← hj']
       exact j'.isLt
     have h := (K n).toHistory.activeStage_before_next v hlt
-    have heq : (⟨((K n).toHistory.activeStage v : ℕ) + 1, by omega⟩ :
+    have heq : (⟨((K n).toHistory.activeStage v : ℕ) + 1, Nat.succ_lt_succ hlt⟩ :
         Fin ((K n).toHistory.eventCount + 1)) = j'.succ := by
       apply Fin.ext
       simp only [← hj', Fin.val_castSucc, Fin.val_succ]

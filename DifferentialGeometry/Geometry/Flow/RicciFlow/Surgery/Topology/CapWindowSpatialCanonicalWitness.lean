@@ -95,10 +95,23 @@ theorem exists_capWindowPoint_spatialCanonicalWitness (P₀ : OrientedThreeStage
   have hba : H.time j.succ ≤ H.time k := H.time_strictMono.monotone hl
   have hθΘ : θcap ≤ Θ := le_max_left _ _
   have hxD' : ‖x.val‖ < D + 1 := by linarith only [hxD, hrD, hΛL]
-  obtain ⟨G, L', hG, _, hL, _, _, _, _, _, _, _, z, hzx, hy, Ξ, hΞs, _, hΞmark, hΞ, gflow, S,
-      _, hS2, hS3, _, hS5, _, _, Q, _, hclose⟩ :=
+  obtain ⟨G, L', hcomparison⟩ :=
     hbr H p₀ δbound ρbound records hrec hδb hrad hord hacc qcan a₀ θcap hqcan hθΘ hHI1 hHI2 k s
       Gk hGk hderiv t hkt hts hcur j hl y A b x hanchor hage hxD' hbirth1 haq
+  have hG := hcomparison.1
+  have hL := hcomparison.2.2.1
+  obtain ⟨_, _, _, _, _, hwindow⟩ := hcomparison.2.2.2
+  obtain ⟨_, z, hpoint⟩ := hwindow.2
+  have hzx := hpoint.1
+  obtain ⟨_, Ξ, hchart⟩ := hpoint.2
+  have hΞs := hchart.1
+  have hΞmark := hchart.2.2.1
+  obtain ⟨hΞ, gflow, S, hsolution⟩ := hchart.2.2.2
+  have hS2 := hsolution.2.1
+  have hS3 := hsolution.2.2.1
+  have hS5 := hsolution.2.2.2.2.1
+  obtain ⟨Q, hstandard⟩ := hsolution.2.2.2.2.2.2.2
+  have hclose := hstandard.2
   have hyz : (Ξ z).val.val = y := congrArg Subtype.val hΞmark
   set T := q * (t - H.time j.succ) with hTdef
   have hT0 : 0 ≤ T := mul_nonneg hq.le (sub_nonneg.mpr (hba.trans hkt.le))
@@ -115,7 +128,7 @@ theorem exists_capWindowPoint_spatialCanonicalWitness (P₀ : OrientedThreeStage
   have hΦ := H.toHistory.isLocalDiffeomorph_backwardSurvivorIncomingDomain_val_val j.succ k hl G hΞ
   have hinj := H.toHistory.injective_backwardSurvivorIncomingDomain_val_val j.succ k hl G
     hΞs.isEmbedding.injective
-  subst hyz
+  rw [← hyz] at hgrad hRy ⊢
   set C2 := max Cw (Cgrad : ℝ) with hC2def
   have hgradY : ∀ w : TangentSpace I3 (Ξ z).val.val,
       |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt (Gk.flow.base.metric t))

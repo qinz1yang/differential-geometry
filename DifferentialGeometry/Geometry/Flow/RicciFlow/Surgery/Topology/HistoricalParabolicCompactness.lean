@@ -133,30 +133,36 @@ theorem exists_parabolic_historical_footprint_flow_limit
                 ∃ N0 : ℕ, ∀ n ≥ N0, ∀ t ∈ Icc (-(θ/4)) 0,
                   metricDerivNormSupOn B m ((L (rho n)).base.metric t) (g t)
                     (gQ.restrictOpen V) < ε := by
-  let Q0 : ℝ := (exists_parabolic_historical_footprint_sequence.{u} hPhi).choose
-  have hQ0 : 0 < Q0 := (exists_parabolic_historical_footprint_sequence.{u} hPhi).choose_spec.1
-  have hsequence := @(exists_parabolic_historical_footprint_sequence.{u} hPhi).choose_spec.2
+  have hparabolic := exists_parabolic_historical_footprint_sequence.{u} hPhi
+  let Q0 : ℝ := hparabolic.choose
+  have hQ0 : 0 < Q0 := hparabolic.choose_spec.1
+  have hsequence := hparabolic.choose_spec.2
   refine ⟨Q0,hQ0,?_⟩
   intro A i first hle δ₀ δ eps k N hQlarge hδ hδ1 hprecision hsmall hk a ha hpublic hfit
     q C hq hqQ hbound hpinch htrace θ hθ hc htime
   have hex := hsequence A i first hle δ₀ δ eps k N hQlarge hδ hδ1
     hprecision hsmall hk a ha hpublic hfit q C hq hqQ hbound hpinch htrace θ hθ hc htime
+  let hex1 := hex.choose_spec
   let p := hex.choose
-  let G := hex.choose_spec.choose
-  let S := hex.choose_spec.choose_spec.choose
-  have hstat := hex.choose_spec.choose_spec.choose_spec.1
-  let B := hex.choose_spec.choose_spec.choose_spec.2.choose
-  have hB := hex.choose_spec.choose_spec.choose_spec.2.choose_spec.1
-  have hjets := hex.choose_spec.choose_spec.choose_spec.2.choose_spec.2
+  let G := hex1.choose
+  let hex2 := hex1.choose_spec
+  let S := hex2.choose
+  let hex3 := hex2.choose_spec
+  have hstat := hex3.1
+  let hex4 := hex3.2
+  let B := hex4.choose
+  have hB := hex4.choose_spec.1
+  have hjets := hex4.choose_spec.2
+  have htail := fun n => (hstat n).2.2.2.2.2.2.2.2
   refine ⟨p,G,S,hstat,B,hB,hjets,?_⟩
   apply exists_historical_footprint_flow_limit A i first hle δ₀ eps k N hprecision hk
     a ha hfit hθ htrace p
   · exact fun n => (hstat n).1
-  · exact fun n => (hstat n).2.2.2.2.2.2.2.2.2.1
-  · exact fun n => (hstat n).2.2.2.2.2.2.2.2.1
-  · exact fun n => (hstat n).2.2.2.2.2.2.2.2.2.2.1
+  · exact fun n => (htail n).2.1
+  · exact fun n => (htail n).1
+  · exact fun n => (htail n).2.2.1
   · intro n
-    exact (hstat n).2.2.2.2.2.2.2.2.2.2.2 0 ⟨neg_nonpos.mpr hθ.le,le_rfl⟩
+    exact (htail n).2.2.2 0 ⟨neg_nonpos.mpr hθ.le,le_rfl⟩
   · intro m
     exact ⟨B m,hB m,fun n => hjets n m⟩
 

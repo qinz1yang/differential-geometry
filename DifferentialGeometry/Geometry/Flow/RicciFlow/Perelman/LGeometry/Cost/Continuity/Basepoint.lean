@@ -126,6 +126,11 @@ private theorem eventually_mem_buf
   exact Metric.mem_thickening_iff.mpr
     ⟨f r, mem_range_self r, by simpa only [dist_comm] using hn r⟩
 
+private theorem monotone_pair {a c : Real} (hac : a < c) {f : Fin 2 → Real}
+    (h0 : f 0 = a) (h1 : f 1 = c) : Monotone f := by
+  intro i j hij
+  fin_cases i <;> fin_cases j <;> simp_all [hac.le]
+
 omit [NeZero (Module.finrank Real E)] [T2Space M] in
 omit [CompactSpace M] in
 theorem chart_head_act_lim
@@ -229,9 +234,7 @@ theorem chart_head_act_lim
     Fin.cases vt fun k ↦ Fin.elim0 k
   let u₀Fin : (i : Fin 1) → timeH1 E (partitionIntervalLength t i) :=
     Fin.cases u₀t fun k ↦ Fin.elim0 k
-  have htmono : Monotone t := by
-    intro i j hij
-    fin_cases i <;> fin_cases j <;> simp_all [t, hac.le]
+  have htmono : Monotone t := monotone_pair hac ht0 ht1
   have hlim := lAction_h1_lim (I := I) S hMet hSc T a c t htmono
     ht0 ht1 (fun _ ↦ p) beta beta₀ vtFin u₀Fin
     (fun i n ↦ by

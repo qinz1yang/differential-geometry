@@ -129,111 +129,19 @@ theorem exists_pointed_convergence_at_scalar_escape_local_O3
               atTop atTop := by
   intro G L hinit hs Ctime Cgrad q hq hderiv hfinal hgradient x hQ hqQ θ₀ hθ₀ hwindow hfailure
     Phi hPhi hpinch hpinchFinal κ σ hκ hσlim hloc
-  have hQpos : ∀ i, 0 < (A i).flow.scalar (time i) (x i).val :=
-    fun i => zero_lt_one.trans_le (hQ i)
+  let Q := fun i => (A i).flow.scalar (time i) (x i).val
+  have hQpos : ∀ i, 0 < Q i := fun i => zero_lt_one.trans_le (hQ i)
   obtain ⟨rho, ind, hrho, hind, hinner, z, hfinite, hdist, hscalarEscape⟩ :=
     exists_terminal_scalar_escape_radius_of_derivative_bounds
       (fun i => (H i).stage (Fin.last (H i).eventCount))
       (fun i => (H i).time (Fin.last (H i).eventCount)) time G L x
-      (fun i => (A i).flow.scalar (time i) (x i).val) hQpos Cgrad q hqQ hgradient
+      Q hQpos Cgrad q hqQ hgradient
       (fun _ => Ctime) hfinal (fun i => (endpoint_scalar_eq' (A i) (x i)).le) hfailure
-  have hbuf : ∀ R : ℝ, 0 < R → R < rho → ∃ r Amax θ : ℝ,
-      0 < r ∧ R + r < rho ∧ 1 ≤ Amax ∧ 0 < θ ∧ 6 * Ctime * (Amax * θ) ≤ 1 ∧
-      ∀ᶠ i in atTop,
-        IsCompact (riemannianClosedBallOf
-          (scaleMetric ((A i).flow.scalar (time i) (x i).val) (hQpos i) (L i).metric)
-            (x i) (R + r)) ∧
-        (∀ y ∈ riemannianClosedBallOf
-          (scaleMetric ((A i).flow.scalar (time i) (x i).val) (hQpos i) (L i).metric)
-            (x i) (R + r),
-          metricScalarAt (L i).metric y ≤ 2 * (Amax * (A i).flow.scalar (time i) (x i).val)) ∧
-        ∃ first : Fin ((H i).eventCount + 1),
-          (∀ y ∈ riemannianClosedBallOf
-            (scaleMetric ((A i).flow.scalar (time i) (x i).val) (hQpos i) (L i).metric)
-              (x i) (R + r),
-            Nonempty (BackwardPointTrace (H i).toHistory first (Fin.last (H i).eventCount)
-              (Fin.le_last first) y.val)) ∧
-          (H i).time first ≤ time i - θ / (A i).flow.scalar (time i) (x i).val := by
-    intro R hR hRrho
-    let r := (rho - R) / 2
-    have hr : 0 < r := half_pos (sub_pos.mpr hRrho)
-    have hRr : R + r < rho := by dsimp [r]; linarith only [hRrho]
-    obtain ⟨B, hB⟩ := hinner (R + r) (by positivity) hRr
-    let Amax := max 1 B
-    have hAmax : 1 ≤ Amax := le_max_left _ _
-    have hBA : B ≤ Amax := le_max_right _ _
-    let θ := min θ₀ (1 / (6 * ((Ctime : ℝ) + 1) * Amax))
-    have hθ : 0 < θ := lt_min hθ₀ (by positivity)
-    have hθθ₀ : θ ≤ θ₀ := min_le_left _ _
-    have hθbudget : θ * (6 * ((Ctime : ℝ) + 1) * Amax) ≤ 1 :=
-      (le_div_iff₀ (by positivity)).mp (min_le_right _ _)
-    have hbudget : 6 * (Ctime : ℝ) * (Amax * θ) ≤ 1 := by
-      calc
-        6 * (Ctime : ℝ) * (Amax * θ) ≤
-            6 * ((Ctime : ℝ) + 1) * (Amax * θ) :=
-          mul_le_mul_of_nonneg_right
-            (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right zero_le_one) (by norm_num))
-            (mul_nonneg (zero_le_one.trans hAmax) hθ.le)
-        _ = θ * (6 * ((Ctime : ℝ) + 1) * Amax) := by ring
-        _ ≤ 1 := hθbudget
-    refine ⟨r, Amax, θ, hr, hRr, hAmax, hθ, hbudget, ?_⟩
-    filter_upwards [hB] with i hi
-    refine ⟨hi.1, ?_, Fin.last (H i).eventCount, ?_, ?_⟩
-    · intro y hy
-      have hb := (div_le_iff₀ (hQpos i)).mp (hi.2 y hy)
-      calc
-        metricScalarAt (L i).metric y ≤ B * (A i).flow.scalar (time i) (x i).val := hb
-        _ ≤ Amax * (A i).flow.scalar (time i) (x i).val :=
-          mul_le_mul_of_nonneg_right hBA (hQpos i).le
-        _ ≤ 2 * (Amax * (A i).flow.scalar (time i) (x i).val) := by
-          simpa only [one_mul] using
-            mul_le_mul_of_nonneg_right (show (1 : ℝ) ≤ 2 by norm_num)
-              (mul_nonneg (zero_le_one.trans hAmax) (hQpos i).le)
-    · intro y _
-      exact ⟨BackwardPointTrace.singleton (H i).toHistory (Fin.last (H i).eventCount) y.val⟩
-    · have hdiv : θ / (A i).flow.scalar (time i) (x i).val ≤
-          θ₀ / (A i).flow.scalar (time i) (x i).val :=
-        div_le_div_of_nonneg_right hθθ₀ (hQpos i).le
-      exact le_trans (hwindow i) (sub_le_sub_left hdiv (time i))
-  have hbufR : ∀ R : ℝ, 0 < R → R < rho → ∃ r Amax θ : ℝ,
-      0 < r ∧ R + r < rho ∧ 1 ≤ Amax ∧ 0 < θ ∧ 6 * Ctime * (Amax * θ) ≤ 1 ∧
-      ∀ᶠ i in atTop,
-        IsCompact (riemannianClosedBallOf
-          (scaleMetric ((A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val)
-            (hQpos (ind i)) (L (ind i)).metric) (x (ind i)) (R + r)) ∧
-        (∀ y ∈ riemannianClosedBallOf
-          (scaleMetric ((A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val)
-            (hQpos (ind i)) (L (ind i)).metric) (x (ind i)) (R + r),
-          metricScalarAt (L (ind i)).metric y ≤
-            2 * (Amax * (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val)) ∧
-        ∃ first : Fin ((H (ind i)).eventCount + 1),
-          (∀ y ∈ riemannianClosedBallOf
-            (scaleMetric ((A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val)
-              (hQpos (ind i)) (L (ind i)).metric) (x (ind i)) (R + r),
-            Nonempty (BackwardPointTrace (H (ind i)).toHistory first
-              (Fin.last (H (ind i)).eventCount) (Fin.le_last first) y.val)) ∧
-          (H (ind i)).time first ≤
-            time (ind i) - θ / (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val := by
-    intro R hR hRrho
-    obtain ⟨r, Amax, θ, hrr, hrrho, hAmax, hθ, hbudget, hb⟩ := hbuf R hR hRrho
-    exact ⟨r, Amax, θ, hrr, hrrho, hAmax, hθ, hbudget, hind.tendsto_atTop.eventually hb⟩
   have hvolLoc := normalized_inner_ball_volume_local_O3
     (M := fun i => (G (ind i)).terminalRegularOpen) (fun i => (L (ind i)).metric)
-    (fun i => x (ind i)) (fun i => (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val)
+    (fun i => x (ind i)) (fun i => Q (ind i))
     (fun i => hQ (ind i)) hκ (fun i => σ (ind i)) (hσlim.comp hind.tendsto_atTop)
     (Eventually.of_forall fun i => hloc (ind i))
-  have hvol : ∀ r R : ℝ, 0 < r → r < R → R < rho → ∀ J : ℝ, 0 ≤ J →
-      ∃ a κ' : ℝ, 0 < a ∧ 0 < κ' ∧ r + a ≤ R ∧ a ^ 4 * J ^ 2 ≤ 1 ∧
-      ∀ᶠ n in atTop, ∀ y ∈ riemannianClosedBallOf
-        (scaleMetric ((A (ind n)).flow.scalar (time (ind n)) (x (ind n)).val)
-          (zero_lt_one.trans_le (hQ (ind n))) (L (ind n)).metric) (x (ind n)) r,
-        ENNReal.ofReal (κ' * a ^ 3) ≤ riemannianVolumeMeasure ThreeModel
-          (G (ind n)).terminalRegularOpen
-          (scaleMetric ((A (ind n)).flow.scalar (time (ind n)) (x (ind n)).val)
-            (zero_lt_one.trans_le (hQ (ind n))) (L (ind n)).metric)
-          (riemannianBallOf (scaleMetric ((A (ind n)).flow.scalar (time (ind n)) (x (ind n)).val)
-            (zero_lt_one.trans_le (hQ (ind n))) (L (ind n)).metric) y a) :=
-    fun r R hr hrR _ J hJ => hvolLoc r R hr hrR J hJ
   refine ⟨rho, hrho, ind, hind, z, ?_⟩
   dsimp only
   have hconv :=
@@ -241,20 +149,52 @@ theorem exists_pointed_convergence_at_scalar_escape_local_O3
       Phi hPhi (fun i => (H (ind i)).toHistory) (fun i => Fin.last (H (ind i)).eventCount)
       (fun i => time (ind i)) (fun i => G (ind i)) (fun i => L (ind i))
       (fun i => hinit (ind i)) (fun i => x (ind i)) (fun i => q (ind i))
-      (fun i => (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val) (fun i => hq (ind i))
+      (fun i => Q (ind i)) (fun i => hq (ind i))
       (fun i => hqQ (ind i)) (fun i => hQ (ind i))
       (fun i j _ => hderiv (ind i) j) (fun i => hfinal (ind i))
       (fun i j _ => hpinch (ind i) j) (fun i => hpinchFinal (ind i)) hrho (by
         intro R hR hRrho
-        obtain ⟨r, Amax, θ, hrr, hrrho, hAmax, hθ, hbudget, hb⟩ := hbufR R hR hRrho
-        refine ⟨r, Amax, θ, hrr, hrrho, hAmax, hθ, hbudget, ?_⟩
-        filter_upwards [hb] with i hi
-        obtain ⟨first, htrace, hstart⟩ := hi.2.2
-        exact ⟨hi.1, hi.2.1, first, Fin.le_last first, htrace, hstart⟩) hvol
+        let r := (rho - R) / 2
+        have hr : 0 < r := half_pos (sub_pos.mpr hRrho)
+        have hRr : R + r < rho := by dsimp [r]; linarith only [hRrho]
+        obtain ⟨B, hB⟩ := hinner (R + r) (by positivity) hRr
+        let Amax := max 1 B
+        have hAmax : 1 ≤ Amax := le_max_left _ _
+        have hBA : B ≤ Amax := le_max_right _ _
+        let θ := min θ₀ (1 / (6 * ((Ctime : ℝ) + 1) * Amax))
+        have hθ : 0 < θ := lt_min hθ₀ (by positivity)
+        have hθθ₀ : θ ≤ θ₀ := min_le_left _ _
+        have hθbudget : θ * (6 * ((Ctime : ℝ) + 1) * Amax) ≤ 1 :=
+          (le_div_iff₀ (by positivity)).mp (min_le_right _ _)
+        have hbudget : 6 * (Ctime : ℝ) * (Amax * θ) ≤ 1 := by
+          calc
+            6 * (Ctime : ℝ) * (Amax * θ) ≤
+                6 * ((Ctime : ℝ) + 1) * (Amax * θ) :=
+              mul_le_mul_of_nonneg_right
+                (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right zero_le_one) (by norm_num))
+                (mul_nonneg (zero_le_one.trans hAmax) hθ.le)
+            _ = θ * (6 * ((Ctime : ℝ) + 1) * Amax) := by ring
+            _ ≤ 1 := hθbudget
+        refine ⟨r, Amax, θ, hr, hRr, hAmax, hθ, hbudget, ?_⟩
+        filter_upwards [hind.tendsto_atTop.eventually hB] with i hi
+        refine ⟨hi.1, ?_, Fin.last (H (ind i)).eventCount, Fin.le_last (Fin.last (H (ind i)).eventCount), ?_, ?_⟩
+        · intro y hy
+          have hb := (div_le_iff₀ (hQpos (ind i))).mp (hi.2 y hy)
+          exact hb.trans
+            ((mul_le_mul_of_nonneg_right hBA (hQpos (ind i)).le).trans
+              (le_mul_of_one_le_left
+                (mul_nonneg (zero_le_one.trans hAmax) (hQpos (ind i)).le) (by norm_num)))
+        · intro y _
+          exact ⟨BackwardPointTrace.singleton (H (ind i)).toHistory (Fin.last (H (ind i)).eventCount) y.val⟩
+        · have hdiv : θ / Q (ind i) ≤ θ₀ / Q (ind i) :=
+            div_le_div_of_nonneg_right hθθ₀ (hQpos (ind i)).le
+          exact le_trans (hwindow (ind i)) (sub_le_sub_left hdiv (time (ind i)))
+        )
+      (fun r R hr hrR _ J hJ => hvolLoc r R hr hrR J hJ)
   dsimp only at hconv
   obtain ⟨f, hf, r, hr, hrlim, P, F, M, hcanonicalDomain, hradial, hcompact, hcapture,
       hmetric⟩ := hconv
-  have hscalarOne : metricScalarAt P.metric P.basepoint = 1 :=
+  have hscalarOne :=
     Perelman.KappaSolutions.pointedScalar_base_eq_of_metricCG_canonical_domains M
       hcanonicalDomain (by
         intro n

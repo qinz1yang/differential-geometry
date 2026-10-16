@@ -138,12 +138,8 @@ theorem chartGraphArea_firstJet_contDiffOn
   let V : ℂ → E := fun y => L 1 + slope y 1 • N
   let W : ℂ → E := fun y => L Complex.I + slope y Complex.I • N
   let B : ℂ → E →L[ℝ] E →L[ℝ] ℝ := fun y => chartMetricBilin g a (Y y)
-  let VV : ℂ → ℝ := fun y => B y (V y) (V y)
-  let WW : ℂ → ℝ := fun y => B y (W y) (W y)
-  let VW : ℂ → ℝ := fun y => B y (V y) (W y)
-  let NV : ℂ → ℝ := fun y => B y N (V y)
-  let NW : ℂ → ℝ := fun y => B y N (W y)
-  let J : ℂ → ℝ := fun y => Real.sqrt (VV y * WW y - (VW y) ^ 2)
+  let J : ℂ → ℝ := fun y => Real.sqrt
+    (B y (V y) (V y) * B y (W y) (W y) - (B y (V y) (W y)) ^ 2)
   have hY : ContDiffOn ℝ n Y s :=
     (contDiffOn_const.add
       (L.contDiff.comp_contDiffOn (contDiffOn_id.sub contDiffOn_const))).add
@@ -156,41 +152,30 @@ theorem chartGraphArea_firstJet_contDiffOn
       (hQ : ContDiffOn ℝ n Q s) :
       ContDiffOn ℝ n (fun y => B y (P y) (Q y)) s :=
     chartMetricBilin_contDiffOn g a hn hY hP hQ hchart
-  have hVV : ContDiffOn ℝ n VV s := hpair hV hV
-  have hWW : ContDiffOn ℝ n WW s := hpair hW hW
-  have hVW : ContDiffOn ℝ n VW s := hpair hV hW
-  have hNV : ContDiffOn ℝ n NV s := hpair contDiffOn_const hV
-  have hNW : ContDiffOn ℝ n NW s := hpair contDiffOn_const hW
-  have hdet (y : ℂ) (hy : y ∈ s) : 0 < VV y * WW y - (VW y) ^ 2 :=
+  have hVV := hpair hV hV
+  have hWW := hpair hW hW
+  have hVW := hpair hV hW
+  have hNV := hpair (P := fun _ => N) contDiffOn_const hV
+  have hNW := hpair (P := fun _ => N) contDiffOn_const hW
+  have hdet (y : ℂ) (hy : y ∈ s) :
+      0 < B y (V y) (V y) * B y (W y) (W y) - (B y (V y) (W y)) ^ 2 :=
     chartGraphArea_determinant_pos g a (Y y) (hchart y hy)
       proj L N hL hN (slope y)
   have hJ : ContDiffOn ℝ n J s :=
     ((hVV.mul hWW).sub (hVW.pow 2)).sqrt (fun y hy => (hdet y hy).ne')
   have hJne (y : ℂ) (hy : y ∈ s) : J y ≠ 0 :=
     (Real.sqrt_pos.mpr (hdet y hy)).ne'
-  have hflux : ContDiffOn ℝ n (fun y =>
-      ((WW y * NV y - VW y * NW y) / J y,
-        (VV y * NW y - VW y * NV y) / J y)) s :=
-    (((hWW.mul hNV).sub (hVW.mul hNW)).div hJ hJne).prodMk
-      (((hVV.mul hNW).sub (hVW.mul hNV)).div hJ hJne)
-  let CV : ℂ → E := fun y => chartChristoffelContraction g a N (V y) (Y y)
-  let CW : ℂ → E := fun y => chartChristoffelContraction g a N (W y) (Y y)
-  have hCV : ContDiffOn ℝ n CV s :=
+  have hflux := (((hWW.mul hNV).sub (hVW.mul hNW)).div hJ hJne).prodMk
+    (((hVV.mul hNW).sub (hVW.mul hNV)).div hJ hJne)
+  have hCV : ContDiffOn ℝ n
+      (fun y => chartChristoffelContraction g a N (V y) (Y y)) s :=
     chartChristoffelContraction_contDiffOn g a hn hY contDiffOn_const hV hchart
-  have hCW : ContDiffOn ℝ n CW s :=
+  have hCW : ContDiffOn ℝ n
+      (fun y => chartChristoffelContraction g a N (W y) (Y y)) s :=
     chartChristoffelContraction_contDiffOn g a hn hY contDiffOn_const hW hchart
-  let CVV : ℂ → ℝ := fun y => B y (CV y) (V y)
-  let CWW : ℂ → ℝ := fun y => B y (CW y) (W y)
-  let CVW : ℂ → ℝ := fun y => B y (CV y) (W y)
-  let CWV : ℂ → ℝ := fun y => B y (CW y) (V y)
-  have hCVV : ContDiffOn ℝ n CVV s := hpair hCV hV
-  have hCWW : ContDiffOn ℝ n CWW s := hpair hCW hW
-  have hCVW : ContDiffOn ℝ n CVW s := hpair hCV hW
-  have hCWV : ContDiffOn ℝ n CWV s := hpair hCW hV
-  have hsource : ContDiffOn ℝ n (fun y =>
-      (WW y * CVV y + VV y * CWW y - VW y * (CVW y + CWV y)) / J y) s :=
-    (((hWW.mul hCVV).add (hVV.mul hCWW)).sub
-      (hVW.mul (hCVW.add hCWV))).div hJ hJne
+  have hsource :=
+    (((hWW.mul (hpair hCV hV)).add (hVV.mul (hpair hCW hW))).sub
+      (hVW.mul ((hpair hCV hW).add (hpair hCW hV)))).div hJ hJne
   exact ⟨hflux, hsource⟩
 
 /-- The original graph area integrand is smooth on the complete Euclidean first-jet
@@ -223,12 +208,14 @@ theorem chartGraphAreaLagrangian_euclideanJet_regular
     ((hpair hV hV).mul (hpair hW hW)).sub ((hpair hV hW).pow 2)
   apply hd.sqrt
   intro j hj
-  have hp := chartGraphArea_determinant_pos g a (Y j) hj proj L N hL hN
-    ((j.2.2 0) • Complex.reCLM + (j.2.2 1) • Complex.imCLM)
+  let slope : ℂ →L[ℝ] ℝ := (j.2.2 0) • Complex.reCLM + (j.2.2 1) • Complex.imCLM
+  have hp := chartGraphArea_determinant_pos g a (Y j) hj proj L N hL hN slope
+  have h1 : slope 1 = j.2.2 0 := by simp [slope]
+  have hI : slope Complex.I = j.2.2 1 := by simp [slope]
   have he : 0 < chartMetricBilin g a (Y j) (V j) (V j) *
       chartMetricBilin g a (Y j) (W j) (W j) -
         (chartMetricBilin g a (Y j) (V j) (W j)) ^ 2 := by
-    simpa [V, W] using hp
+    simpa only [V, W, h1, hI] using hp
   exact he.ne'
 
 end DifferentialGeometry.Geometry

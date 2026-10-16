@@ -141,12 +141,50 @@ theorem capWindow_trace_spatialWitness_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε
       hanchor hyng hxD hbirth2 haq C1 C2 ((le_max_right _ _).trans hC1)
       ((le_max_right _ _).trans hC2)
   have hxW : ‖x.val‖ < DW + 1 := by linarith only [hxD, hrD, hΛL]
-  obtain ⟨G, L', hG, -, hL, -, -, -, -, -, -, -, z, hzx, hy, Ξ, hΞs, -, hΞmark, hΞ, gflow, S,
-      -, hS2, hS3, -, hS5, -, -, Q, -, hclose⟩ :=
+  have hbrH :=
     hbr H records hcan ((le_max_left _ _).trans hrad) ((le_max_left _ _).trans hord)
       (hacc.trans (min_le_left _ _)) recordsF δbound hdelta (hδb.trans (min_le_left _ _))
       qcan a₀ θcap hqcan hθ hHI hlow k s Gk hGk hderiv t hkt hts hcur
       j hj hl y A b x hanchor hage hxW hbirth1 haq
+  -- The 32-field dependent existential returned above is peeled one level at a
+  -- time, keeping only the fields that are used below.  A single `obtain ⟨…⟩`
+  -- pattern for it re-processes the whole telescope at every field and dominated
+  -- the elaboration time of this declaration.
+  refine Exists.elim hbrH fun G hbr1 => ?_
+  clear hbrH
+  refine Exists.elim hbr1 fun _ hbr2 => ?_
+  clear hbr1
+  have hG := hbr2.1
+  have hL := hbr2.2.2.1
+  refine Exists.elim hbr2.2.2.2 fun _ hbr3 => ?_
+  refine Exists.elim hbr3 fun _ hbr4 => ?_
+  clear hbr3
+  refine Exists.elim hbr4 fun _ hbr5 => ?_
+  clear hbr4
+  refine Exists.elim hbr5 fun _ hbr6 => ?_
+  clear hbr5
+  refine Exists.elim hbr6 fun _ hbr7 => ?_
+  clear hbr6
+  refine Exists.elim hbr7.2 fun _ hbr8 => ?_
+  clear hbr7
+  refine Exists.elim hbr8 fun z hbr9 => ?_
+  clear hbr8
+  have hzx := hbr9.1
+  refine Exists.elim hbr9.2 fun _ hbr10 => ?_
+  refine Exists.elim hbr10 fun Ξ hbr11 => ?_
+  clear hbr10
+  have hΞs := hbr11.1
+  have hΞmark := hbr11.2.2.1
+  refine Exists.elim hbr11.2.2.2 fun hΞ hbr12 => ?_
+  refine Exists.elim hbr12 fun _ hbr13 => ?_
+  clear hbr12
+  refine Exists.elim hbr13 fun S hbr14 => ?_
+  clear hbr13
+  have hS2 := hbr14.2.1
+  have hS3 := hbr14.2.2.1
+  have hS5 := hbr14.2.2.2.2.1
+  refine Exists.elim hbr14.2.2.2.2.2.2.2 fun Q hbr15 => ?_
+  have hclose := hbr15.2
   have hyz : (Ξ z).val.val = y := congrArg Subtype.val hΞmark
   have hba : H.time j.succ ≤ H.time k := H.time_strictMono.monotone hl
   set T := q * (t - H.time j.succ) with hTdef

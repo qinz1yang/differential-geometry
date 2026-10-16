@@ -659,7 +659,7 @@ theorem c14_tau_sqrt_FAM2b {ε τ : ℝ} (hε : 0 < ε) (hτ0 : 0 ≤ τ) (hτ :
 theorem c14_tau_delta_FAM2b {τ Δ β₂ : ℝ} (hΔ : 0 < Δ) (hβ₂ : 0 < β₂)
     (hτ : τ ≤ β₂ / (8 * Δ)) : 4 * τ * Δ < β₂ := by
   have h := (le_div_iff₀ (by positivity)).mp hτ
-  nlinarith
+  nlinarith only [h, hβ₂]
 
 /-- `x ≤ c / 2` with `0 < c` gives `x < c`. -/
 theorem c14_half_FAM2b {x c : ℝ} (hc : 0 < c) (h : x ≤ c / 2) : x < c := by linarith
@@ -856,17 +856,17 @@ theorem c14_staged_budget_FAM2b {γc ε Δ Λ τ : ℝ} (hγc : 0 < γc) (hε : 
   have hK2 : 0 < (γc / 4000) ^ 2 := by positivity
   have he : (4000 / γc) ^ 2 = 1 / (γc / 4000) ^ 2 := by rw [div_pow, div_pow, one_div_div]
   rw [he, mul_one_div, div_lt_iff₀ hK2] at hΔ
-  have hΔpos : 0 < Δ := by nlinarith
+  have hΔpos : 0 < Δ := by nlinarith only [hΔ, hK2, hK]
   have h1 : 504000 / Δ < (γc / 4000) ^ 2 := by
-    rw [div_lt_iff₀ hΔpos]; linarith
+    rw [div_lt_iff₀ hΔpos]; nlinarith only [hΔ]
   have h2 : 0 ≤ 504000 / Δ + 3780 * τ := by positivity
   have h3 : Real.sqrt (504000 / Δ + 3780 * τ) < 3 / 2 * (γc / 4000) := by
     rw [Real.sqrt_lt' (by positivity)]
-    nlinarith
+    nlinarith only [h1, hτ, hK, hK2]
   have h4 : 300 * Δ * Λ < γc / 4000 := by
-    have := (lt_div_iff₀ (by positivity)).mp hΛ
-    nlinarith
-  linarith
+    have hdiv := (lt_div_iff₀ (by positivity)).mp hΛ
+    nlinarith only [hdiv]
+  nlinarith only [hε, h4, h3, hγc]
 
 /-- **Stage 6**: `Λ ≤ r` with the producer's six conditions, the root budget part
 `Λ < γc/(1200000Δ)` and each (RegScale) budget; the producer's `w₀`. -/
@@ -877,9 +877,9 @@ theorem c14_stage_lip_FAM2b (p : C14PreEdge) {r : ℝ} (hr : 0 < r) {Q : ℝ →
         Λ < p.s' / (100000000 * p.Δ ^ 2) → 100 * p.Δ * Λ ≤ 1 / 10 ^ 8 →
       ∃ w₀ : ℝ, 0 < w₀ ∧ Q Λ w₀) :
     ∃ q : C14PreLip, q.toC14PreEdge = p ∧ q.Λ ≤ r ∧ Q q.Λ q.w₀ := by
-  have hΔ : 0 < p.Δ := by linarith [p.Δ_gt6]
+  have hΔ : 0 < p.Δ := by nlinarith only [p.Δ_gt6]
   have hγc := p.γc_pos
-  have hs'p : 0 < p.s' := by have := p.s_pos; have := p.s_lt_s'; linarith
+  have hs'p : 0 < p.s' := by nlinarith only [p.s_pos, p.s_lt_s']
   have hCρ := p.Cρ_pos
   have he₁ := p.e₁_pos
   have hC₁ := p.C₁_pos
@@ -905,24 +905,24 @@ theorem c14_stage_lip_FAM2b (p : C14PreEdge) {r : ℝ} (hr : 0 < r) {Q : ℝ →
     exact (min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
       ((min_le_right _ _).trans (min_le_right _ _))))
   have hΔΛ : Λ * (10 ^ 12 * p.Δ) ≤ 1 := (le_div_iff₀ (by positivity)).mp hΛ12
-  have hc1 : p.Δ * Λ * 2000000 ≤ 1 / 100 := by nlinarith
+  have hc1 : p.Δ * Λ * 2000000 ≤ 1 / 100 := by nlinarith only [hΔΛ]
   have hc2 : Λ < 1 / (1000000 * p.Δ) :=
-    hΛ12.trans_lt (div_lt_div_of_pos_left one_pos (by positivity) (by nlinarith))
-  have hc3 : 100 * p.Δ * Λ ≤ 1 / 1000000 := by nlinarith
+    hΛ12.trans_lt (div_lt_div_of_pos_left one_pos (by positivity) (by nlinarith only [hΔ]))
+  have hc3 : 100 * p.Δ * Λ ≤ 1 / 1000000 := by nlinarith only [hΔΛ]
   have hroot : Λ < p.γc / (1200000 * p.Δ) := c14_half_lt_FAM hγc (by positivity) hΛγ
   have hbudget := c14_staged_budget_FAM2b hγc p.ε_root p.Δ_root hroot p.τ_pos.le p.τ_root
   have hc5 : Λ < p.s' / (100000000 * p.Δ ^ 2) := c14_half_lt_FAM hs'p (by positivity) hΛs
-  have hc6 : 100 * p.Δ * Λ ≤ 1 / 10 ^ 8 := by nlinarith
-  have hL : 1000000 * p.Δ * Λ < 1 / 100000 := by nlinarith
-  have h8 : 100 * p.Δ * Λ < 1 / 10 ^ 8 := by nlinarith
+  have hc6 : 100 * p.Δ * Λ ≤ 1 / 10 ^ 8 := by nlinarith only [hΔΛ]
+  have hL : 1000000 * p.Δ * Λ < 1 / 100000 := by nlinarith only [hΔΛ]
+  have h8 : 100 * p.Δ * Λ < 1 / 10 ^ 8 := by nlinarith only [hΔΛ]
   have hCρΔΛ : p.Cρ * p.Δ * Λ < 1 / 1000000 := by
-    have := (le_div_iff₀ (by positivity)).mp hΛC
-    nlinarith
+    have hdiv := (le_div_iff₀ (by positivity)).mp hΛC
+    nlinarith only [hdiv]
   have he₁ΔΛ : p.Δ * Λ < p.e₁ / (1000 * p.C₁) := by
-    have := (le_div_iff₀ (by positivity)).mp hΛe
+    have hdiv := (le_div_iff₀ (by positivity)).mp hΛe
     rw [lt_div_iff₀ (by positivity)]
-    nlinarith
-  have hone : 200000000 * p.Δ * Λ < 1 := by nlinarith
+    nlinarith only [hdiv, he₁]
+  have hone : 200000000 * p.Δ * Λ < 1 := by nlinarith only [hΔΛ]
   obtain ⟨w₀, hw₀, hQ⟩ := h Λ hΛ hc1 hc2 hc3 hbudget hc5 hc6
   exact ⟨{
     toC14PreEdge := p

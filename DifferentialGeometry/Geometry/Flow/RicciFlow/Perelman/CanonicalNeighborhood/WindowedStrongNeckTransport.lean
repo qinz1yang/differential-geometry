@@ -40,6 +40,8 @@ theorem StrongNeck.exists_windowed_transport_tolerance_on_compact
         ∀ hmodel : W.model = P,
           ∃ nk' : StrongNeck S (2 * alpha) (W.embedding (hmodel.symm ▸ y)) t,
             nk'.map = (hmodel.symm ▸ nk.map).trans W.embedding := by
+  haveI : IsManifold I3 1 P.M := IsManifold.of_le (n := ∞) (by decide)
+  haveI : IsManifold I3 2 P.M := IsManifold.of_le (n := ∞) (by decide)
   obtain ⟨eta, beta, heta, hbeta, htransport⟩ :=
     nk.exists_rescaled_transport_tolerances_of_ancient P.isSolution ha hsmall U hUc hK hKU houter
   let n := ⌈(2 * alpha)⁻¹⌉₊
@@ -47,21 +49,29 @@ theorem StrongNeck.exists_windowed_transport_tolerance_on_compact
   let B := 243 * (1 + 3 * H)
   let F := (max 1 (Real.sqrt (2 / P.S.scalar 0 y))) ^ n
   let radius := R + 1
-  have hH : 0 < H := by dsimp only [H]; positivity
-  have hB : 0 < B := by dsimp only [B]; positivity
+  have hH : 0 < H := by
+    dsimp only [H]
+    exact add_pos_of_nonneg_of_pos (Real.sqrt_nonneg _) zero_lt_one
+  have hB : 0 < B := by
+    dsimp only [B]
+    exact mul_pos (by norm_num) (add_pos_of_nonneg_of_pos zero_le_one (mul_pos (by norm_num) hH))
   have hF : 0 < F := pow_pos (lt_of_lt_of_le zero_lt_one (le_max_left _ _)) _
   have hradius : 0 < radius := by dsimp only [radius]; linarith only [hR]
   let delta₀ := min (1 / 4) (min (2 * alpha)
     (min (radius⁻¹ ^ 2) (min (beta / F)
       (min (min eta (P.S.scalar 0 y / 4) / (2 * B)) (P.S.scalar 0 y / 4)))))
   have hd0 : 0 < delta₀ := lt_min (by norm_num)
-    (lt_min (by positivity)
+    (lt_min (mul_pos two_pos ha)
       (lt_min (sq_pos_of_pos (inv_pos.mpr hradius)) (lt_min (div_pos hbeta hF)
-        (lt_min (div_pos (lt_min heta (div_pos nk.Q_pos (by norm_num))) (by positivity))
+        (lt_min (div_pos (lt_min heta (div_pos nk.Q_pos (by norm_num))) (mul_pos two_pos hB))
           (div_pos nk.Q_pos (by norm_num))))))
   refine ⟨delta₀, hd0, ?_⟩
   intro M _ _ _ _ _ D S delta kappa x t W hd hS hreg hmodel
   subst P
+  haveI : IsManifold I3 1 M := IsManifold.of_le (n := ∞) (by decide)
+  haveI : IsManifold I3 2 M := IsManifold.of_le (n := ∞) (by decide)
+  haveI : IsManifold I3 1 W.model.M := IsManifold.of_le (n := ∞) (by decide)
+  haveI : IsManifold I3 2 W.model.M := IsManifold.of_le (n := ∞) (by decide)
   have hd4 : delta ≤ 1 / 4 := hd.trans (min_le_left _ _)
   have hdrest := hd.trans (min_le_right _ _)
   have hdalpha : delta ≤ 2 * alpha := hdrest.trans (min_le_left _ _)
@@ -91,7 +101,9 @@ theorem StrongNeck.exists_windowed_transport_tolerance_on_compact
   have hrm : W.model.rmNormSq 0 y ≤ H ^ 2 := by
     have hh := Real.sq_sqrt (pointedFlow_rmNormSq_nonneg W.model 0 y)
     dsimp only [H]
-    nlinarith only [hh, Real.sqrt_nonneg (W.model.rmNormSq 0 y)]
+    calc W.model.rmNormSq 0 y = (Real.sqrt (W.model.rmNormSq 0 y)) ^ 2 := hh.symm
+      _ ≤ (Real.sqrt (W.model.rmNormSq 0 y) + 1) ^ 2 :=
+        pow_le_pow_left₀ (Real.sqrt_nonneg _) (le_add_of_nonneg_right zero_le_one) 2
   have hcomp := W.scalar_sub_le_of_model_curvature_bound hH.le
     (show (0 : ℝ) ∈ Icc (-modelDepth delta) 0 from
       ⟨neg_nonpos.mpr (inv_nonneg.mpr W.eps_pos.le), le_rfl⟩) (hUball hyU) hrm
@@ -111,9 +123,9 @@ theorem StrongNeck.exists_windowed_transport_tolerance_on_compact
     rw [hh]
     apply hcomp.trans
     dsimp only [B]
-    nlinarith only [hconstant, W.eps_pos]
+    exact hconstant.trans (le_of_eq (by ring))
   have hnear : |c - W.model.S.scalar 0 y| < min eta (W.model.S.scalar 0 y / 4) := by
-    have hh := (le_div_iff₀ (by positivity : 0 < 2 * B)).mp hdB
+    have hh := (le_div_iff₀ (mul_pos two_pos hB)).mp hdB
     have hm : 0 < min eta (W.model.S.scalar 0 y / 4) :=
       lt_min heta (div_pos nk.Q_pos (by norm_num))
     nlinarith only [hh, hm, hnear_bound]
@@ -160,7 +172,7 @@ theorem StrongNeck.exists_windowed_transport_tolerance_on_compact
     linarith only [hh]
   have hscale : (delta * S.scalar t x)⁻¹ * S.scalar t (W.embedding y) = c / delta := by
     dsimp only [c]
-    field_simp [W.eps_pos.ne', W.scalar_pos.ne']
+    rw [inv_mul_eq_div, div_div, mul_comm]
   have hdomain : MapsTo (parabolicTime t (S.scalar t (W.embedding y)))
       (Icc (-(c / delta)) 0) D.carrier := by
     intro s hs

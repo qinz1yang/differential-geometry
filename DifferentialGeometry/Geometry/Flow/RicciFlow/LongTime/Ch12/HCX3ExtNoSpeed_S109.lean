@@ -49,7 +49,8 @@ theorem contMDiff_psi_S109 (X : ∀ y : M, TangentSpace I y)
     ContMDiff ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod I) I ∞
       (fun q : (ℝ × ℝ) × M => psi_S109 g hEnorm X G q.1.1 q.1.2 q.2) :=
   contMDiff_scaledExp_S15 (J := (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod I) g hEnorm
-    (fun q : (ℝ × ℝ) × M => secBundle_S15 X (G q.1.1 q.2)) (fun q => clamp_S102 q.1.2)
+    (fun q : (ℝ × ℝ) × M => secBundle_S15 X (G q.1.1 q.2))
+    (fun q : (ℝ × ℝ) × M => clamp_S102 q.1.2)
     (hX.comp (hG.comp ((contMDiff_fst.comp contMDiff_fst).prodMk contMDiff_snd)))
     (contMDiff_clamp_S102.comp (contMDiff_snd.comp contMDiff_fst))
 
@@ -85,7 +86,9 @@ theorem psi_zero_left_S109 (X : ∀ y : M, TangentSpace I y) (G : ℝ → M → 
   have h0 : G 0 x = x := by
     have := hG1 0 x
     rwa [clamp_zero_S102, scaledExp_zero_S109 g hEnorm] at this
-  have ht' : t ∈ Ioo (-1 / 2 : ℝ) (3 / 2) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  have ht' : t ∈ Ioo (-1 / 2 : ℝ) (3 / 2) :=
+    ⟨(show (-1 / 2 : ℝ) < 0 by norm_num).trans_le ht.1,
+      ht.2.trans_lt (show (1 : ℝ) < 3 / 2 by norm_num)⟩
   simp only [psi_S109, h0, clamp_eq_self_S102 ht']
 
 omit [LocallyCompactSpace M] in
@@ -98,16 +101,20 @@ theorem psi_displacement_S109 (X : ∀ y : M, TangentSpace I y) (G : ℝ → M �
     (htan : ∀ p, tanLen_S15 g (secBundle_S15 X p) < ε) {μ : ℝ} (hμ : μ ∈ Icc (0 : ℝ) 1) (p : M) :
     riemannianEDistOf g p (psi_S109 g hEnorm X G μ 0 p) ≤ ENNReal.ofReal ε := by
   rw [psi_zero_right_S109 g hEnorm]
-  have hμ' : μ ∈ Ioo (-1 / 2 : ℝ) (3 / 2) := ⟨by linarith [hμ.1], by linarith [hμ.2]⟩
+  have hμ' : μ ∈ Ioo (-1 / 2 : ℝ) (3 / 2) :=
+    ⟨(show (-1 / 2 : ℝ) < 0 by norm_num).trans_le hμ.1,
+      hμ.2.trans_lt (show (1 : ℝ) < 3 / 2 by norm_num)⟩
   have hq : scaledExp_S15 g hEnorm X μ (G μ p) = p := by
     have := hG2 μ p
     rwa [clamp_eq_self_S102 hμ'] at this
-  rw [riemannianEDistOf_eq_riemannianEDist g hEnorm, Manifold.riemannianEDist_comm]
+  have hcomm := (riemannianEDistOf_eq_riemannianEDist g hEnorm p (G μ p)).trans
+    (Manifold.riemannianEDist_comm (I := I) (x := p) (y := G μ p))
+  rw [hcomm]
   have h := edist_scaledExp_le_S15 g hEnorm X μ (G μ p)
   rw [hq] at h
   refine h.trans (ENNReal.ofReal_le_ofReal ?_)
   have h0 : 0 ≤ tanLen_S15 g (secBundle_S15 X (G μ p)) := Real.sqrt_nonneg _
-  have hμa : |μ| ≤ 1 := abs_le.mpr ⟨by linarith [hμ.1], hμ.2⟩
+  have hμa : |μ| ≤ 1 := abs_le.mpr ⟨(show (-1 : ℝ) ≤ 0 by norm_num).trans hμ.1, hμ.2⟩
   calc |μ| * tanLen_S15 g (secBundle_S15 X (G μ p))
       ≤ 1 * tanLen_S15 g (secBundle_S15 X (G μ p)) := mul_le_mul_of_nonneg_right hμa h0
     _ ≤ ε := by rw [one_mul]; exact (htan _).le
@@ -161,9 +168,9 @@ theorem hCX3ext_core_S109 [ConnectedSpace M] (A : CkAtlas_S15 I M)
   obtain ⟨G, hGs, hG1, hG2⟩ := hinv X hXs hX0 (CkSmall_mono_CX3 g hsmall hk hσ₀)
   refine ⟨X, G, hXs, CkSmall_mono_CX3 g hsmall le_rfl hσε, CkSmall_mono_CX3 g hsmall hk hσ₁, hX0,
     hXΦ, hGs, hG1, hG2, fun t ht i x hx _ => ?_⟩
-  have hb := hbound X hXs σ hσ.le hσδ hsmall t
-    (abs_le.mpr ⟨(neg_nonpos.mpr (zero_le_two : (0 : ℝ) ≤ 2)).trans ht.1,
-      ht.2.trans (one_le_two : (1 : ℝ) ≤ 2)⟩) i x hx
+  have ht2 : |t| ≤ 2 := abs_le.mpr ⟨(neg_nonpos.mpr (zero_le_two : (0 : ℝ) ≤ 2)).trans ht.1,
+    ht.2.trans (one_le_two : (1 : ℝ) ≤ 2)⟩
+  have hb := hbound X hXs σ hσ.le hσδ hsmall t ht2 i x hx
   exact ⟨hb.1, fun j hj => lt_of_le_of_lt (hb.2 j hj) hBσε⟩
 
 /-- **`hCX3ext` without the speed clause** (`[FROZEN v3] CH12-O40 hCX3ext` minus the speed conjunct),
@@ -200,6 +207,8 @@ theorem hCX3ext_noSpeed_edistOf_S109 [ConnectedSpace M] (A : CkAtlas_S15 I M)
   have heq : ∀ t ∈ Icc (0 : ℝ) 1, ∀ x : M,
       psi_S109 g hEnorm X G 0 t x = scaledExp_S15 g hEnorm X t x :=
     fun t ht x => psi_zero_left_S109 g hEnorm X G hG1 ht x
+  have htan : ∀ q, tanLen_S15 g (secBundle_S15 X q) < ε :=
+    fun q => tanLen_lt_of_CkSmall_S102 g A hD2A X hX0 hε hsmall q
   refine ⟨X, psi_S109 g hEnorm X G, D2, hXs, hsmall, hX0, hXΦ, hD2,
     contMDiff_psi_S109 g hEnorm X hXs G hGs, psi_self_S109 g hEnorm X G hG2,
     psi_cocycle_S109 g hEnorm X G hG1, fun s t y hy => psi_fixed_S109 g hEnorm X G hX0 hG1 s t hy,
@@ -209,8 +218,7 @@ theorem hCX3ext_noSpeed_edistOf_S109 [ConnectedSpace M] (A : CkAtlas_S15 I M)
     simp only [scaledExp_S15, one_smul]
     exact hXΦ x (hDD1 hx)
   · intro μ hμ p
-    exact psi_displacement_S109 g hEnorm X G hG2
-      (fun q => tanLen_lt_of_CkSmall_S102 g A hD2A X hX0 hε hsmall q) hμ p
+    exact psi_displacement_S109 g hEnorm X G hG2 htan hμ p
 
 end Generic
 

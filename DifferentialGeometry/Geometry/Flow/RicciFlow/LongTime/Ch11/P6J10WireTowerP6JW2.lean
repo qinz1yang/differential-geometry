@@ -245,10 +245,10 @@ theorem hstopE_short_tower_P6JW2 :
     have h3 := hone k
     have h4 := hc k
     norm_num at h2
-    have h5 : (Tn k : ℝ) ≤ 2 * (aSeed k : ℝ) := by linarith
+    have h5 : (Tn k : ℝ) ≤ 2 * (aSeed k : ℝ) := by linarith only [h2, h3]
     have h6 := mul_le_mul_of_nonneg_left h5 h4.le
     rw [div_le_iff₀ two_pos]
-    nlinarith
+    linarith only [h1, h6]
   have hsc := hscale_eventually_rescale_P6HS Kh hc (a := fun k => (aSeed k : ℝ))
     (Qb := max (max (Cball r) 4) 1) hQ1 records hδlim hca hRlim hW
   obtain ⟨cn, hcn, hnumF⟩ := crossSlab_numerics_P6JW (C2' := C2) hC2 hQ1 one_pos
@@ -261,16 +261,25 @@ theorem hstopE_short_tower_P6JW2 :
   have hR1 : (1 : ℝ) ≤ R k := by
     have h := hRr k
     have h0 : (0 : ℝ) ≤ k := Nat.cast_nonneg k
-    linarith
+    linarith only [h, h0]
   obtain ⟨ℓ, K, hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hnum⟩ :=
-    hnumF (R := R k) (L := L k / 2) (D := r) (T := T) hR1 (by linarith) (by linarith)
-  have hh : T + 1 ≤ L k / 2 := by linarith
-  have hTL : T ≤ (L k / 2) ^ 2 := by nlinarith [mul_le_mul hh hh (by linarith) (by linarith)]
-  have hL0 : 0 ≤ L k := by linarith
+    hnumF (R := R k) (L := L k / 2) (D := r) (T := T) hR1 (by linarith only [hL1])
+      (by linarith only [hL2])
+  have hh : T + 1 ≤ L k / 2 := by linarith only [hL3]
+  have hTL : T ≤ (L k / 2) ^ 2 := by
+    have h0 : (0 : ℝ) ≤ T := hT.le
+    have h1 : (1 : ℝ) ≤ L k / 2 := by linarith only [hh, h0]
+    have h2 : L k / 2 ≤ (L k / 2) * (L k / 2) := by
+      simpa using mul_le_mul_of_nonneg_left (a := L k / 2) h1 (by linarith only [h1])
+    have h3 : T ≤ (L k / 2) * (L k / 2) := by linarith only [hh, h2]
+    calc T ≤ (L k / 2) * (L k / 2) := h3
+      _ = (L k / 2) ^ 2 := by ring
+  have hL0 : 0 ≤ L k := by linarith only [hh, hT]
   have haσ : (aSeed k : ℝ) < σ k := by
     have h := div_pos hT hRk
-    linarith
-  have hRa : 1 ≤ R k * aSeed k := by nlinarith [hone k]
+    linarith only [haSk, h]
+  have hRa : 1 ≤ R k * aSeed k := by
+    simpa using mul_le_mul hR1 (hone k) (by norm_num) (by linarith only [hR1])
   exact hG4 (Cg := 4) (Cball := Cball r) (Qb := max (max (Cball r) 4) 1) (ρb := r) hC2 (Kh k)
     (haT k) (hsm k) (hclock k) (seedTrace k) (ha₀ k) (hpin k) (hsT k) (has k) (y k) (L k) hRk
     (hgood k) le_rfl hstep hT hTL hL0 hRa haσ (hRdef k) hℓ hKℓ hℓr hKr hKC hℓρ hρL hnum (hT₀ k)
@@ -924,16 +933,26 @@ theorem hderivL_short_tower_P6JW2 :
   have hTR : 0 < T / R k := div_pos hT hRk
   have hL2 : 2 * T / R k ≤ L k ^ (2 : ℕ) / R k := by
     refine div_le_div_of_nonneg_right ?_ hRk.le
-    nlinarith [mul_le_mul hLk hLk (by linarith) (by linarith)]
+    have h0 : (0 : ℝ) ≤ T := hT.le
+    have h1 : (1 : ℝ) ≤ L k := by linarith only [hLk, h0]
+    have h2 : L k ≤ L k * L k := by
+      simpa using mul_le_mul_of_nonneg_left (a := L k) h1 (by linarith only [h1])
+    have h3 : 2 * T ≤ L k * L k := by linarith only [hLk, h2]
+    calc 2 * T ≤ L k * L k := h3
+      _ = L k ^ (2 : ℕ) := by ring
   have h2TR : 2 * T / R k = T / R k + T / R k := by ring
   filter_upwards [hsk p' q hq hcross, Ioo_mem_nhdsLT (show max ((Kh k).time (i k).castSucc)
-      ((Kh k).time (i k).succ - T / R k) < (Kh k).time (i k).succ from max_lt hcs (by linarith))]
+      ((Kh k).time (i k).succ - T / R k) < (Kh k).time (i k).succ from max_lt hcs (by linarith only [hTR]))]
     with t hstt ht
   have ht1 : (Kh k).time (i k).castSucc < t := lt_of_le_of_lt (le_max_left _ _) ht.1
   have ht2 : (Kh k).time (i k).succ - T / R k < t := lt_of_le_of_lt (le_max_right _ _) ht.1
-  have haA : (aSeed k : ℝ) ≤ t - T / R k := by linarith
-  have hbσ : t ≤ (σ k : ℝ) := by linarith [ht.2]
-  have haL : (σ k : ℝ) - L k ^ (2 : ℕ) / R k ≤ t - T / R k := by linarith
+  have haA : (aSeed k : ℝ) ≤ t - T / R k := by
+    rw [h2TR] at haSk
+    linarith only [haSk, hσs, ht2]
+  have hbσ : t ≤ (σ k : ℝ) := by linarith only [ht.2, hσs]
+  have haL : (σ k : ℝ) - L k ^ (2 : ℕ) / R k ≤ t - T / R k := by
+    rw [h2TR] at hL2
+    linarith only [hL2, hσs, ht2]
   have ht0 : 0 ≤ t := ((Kh k).time_nonneg _).trans ht1.le
   let tt : Icc (0 : ℝ) (Kh k).horizon := ⟨t, ht0, hbσ.trans (σ k).2.2⟩
   have htσ : tt ≤ σ k := hbσ

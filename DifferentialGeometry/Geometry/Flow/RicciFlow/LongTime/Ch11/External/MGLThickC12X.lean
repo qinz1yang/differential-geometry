@@ -90,8 +90,9 @@ theorem exists_thick_uniformization_C12X :
               (mfderiv (𝓡 3) (𝓡 3) (Hyperboloid.hUpperDiffeomorph 3) p v)
               (mfderiv (𝓡 3) (𝓡 3) (Hyperboloid.hUpperDiffeomorph 3) p w)) ∧
         ∃ x : HUpper 3, x ∈ thickPart (Nat.le_add_left 1 2) Γ ε := by
-  obtain ⟨ε₀, hε₀, hgeom⟩ :=
+  have hmargulis :=
     BoundaryStabilizer.exists_margulis_geometry_constant (Nat.le_add_left 1 2)
+  obtain ⟨ε₀, hε₀, hgeom⟩ := hmargulis
   refine ⟨ε₀ / 2, half_pos hε₀, fun H => ?_⟩
   classical
   have hκ : (-1 / 4 : ℝ) < 0 := by norm_num
@@ -173,8 +174,9 @@ theorem exists_thick_uniformization_C12X :
   have htf : ∀ a : σ.range, IsOfFinOrder a → a = 1 := fun a ha =>
     (projective_range_normalizedUniversalCoverDeckRepresentation_isOfFinOrder_iff_eq_one
       g H.complete (-1 / 4) hκ o hsec i a).mp ha
-  obtain ⟨x, hx⟩ := OrbifoldThinRegions.finiteLocus_nonempty (Nat.le_add_left 1 2)
+  have hfinitelocus := OrbifoldThinRegions.finiteLocus_nonempty (Nat.le_add_left 1 2)
     (by norm_num) σ.range hΓ (half_pos hε₀).le (half_lt_self hε₀) (hgeom σ.range hΓ)
+  obtain ⟨x, hx⟩ := hfinitelocus
   exact ⟨σ.range, inferInstance, inferInstance, e, he, hmetric, x,
     mglA_mem_thickPart_of_mem_finiteLocus σ.range htf hx⟩
 
@@ -184,9 +186,11 @@ example : ∃ ε : ℝ, 0 < ε ∧ ∀ H : FiniteVolumeHyperbolicModel.{u},
     ∃ (Γ : Subgroup (PO 3 1)) (e : Q[Γ] ≃ₜ H.Carrier) (x : HUpper 3),
       DiscreteTopology Γ ∧ IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (e ∘ π[Γ]) ∧
       ∀ γ : Γ, γ ≠ 1 → ε ≤ dist x (γ • x) := by
-  obtain ⟨ε, hε, h⟩ := exists_thick_uniformization_C12X.{u}
+  have huniformization := exists_thick_uniformization_C12X.{u}
+  obtain ⟨ε, hε, h⟩ := huniformization
   refine ⟨ε, hε, fun H => ?_⟩
-  obtain ⟨Γ, hd, _, e, he, _, x, hx⟩ := h H
+  have hH := h H
+  obtain ⟨Γ, hd, _, e, he, _, x, hx⟩ := hH
   exact ⟨Γ, e, x, hd, he, hx⟩
 
 end GC.LongTime.Ch11.External

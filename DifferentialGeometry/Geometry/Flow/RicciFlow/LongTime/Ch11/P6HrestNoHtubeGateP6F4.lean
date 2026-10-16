@@ -911,8 +911,7 @@ theorem hrestP_of_jointPrefix_bad_coarse_noHtransE_gate_P6F4 :
           (∀ k, ¬ ∃ W : SpatialCanonicalWitness
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False := by
-  refine Exists.imp (fun c₀ => ?_) hrestP_of_jointPrefix_bad_coarse_gate_P6F4.{u}
-  refine And.imp_right ?_
+  refine Exists.imp (fun c₀ => And.imp_right ?_) hrestP_of_jointPrefix_bad_coarse_gate_P6F4.{u}
   refine Exists.imp (fun Cb => ?_)
   refine Exists.imp (fun Rn => ?_)
   refine Exists.imp (fun ζ => ?_)

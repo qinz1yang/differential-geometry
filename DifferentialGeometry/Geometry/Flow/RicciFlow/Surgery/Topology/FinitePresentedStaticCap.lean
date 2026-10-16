@@ -117,16 +117,6 @@ theorem exists_presentedStaticCap_neck_heq_window_eq_of_finiteMetricEvent (hD : 
                 S.inclusion (S.witness.window u) =
                   finiteFullWitnessMap ThreeModel (by simp) transitionEnd_pos
                     hδ f hf hdisj hs R c hc (e b) ((w (e b)).window u) := by
-  let : ChartedSpace ThreeSpace Q :=
-    finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
-  let : IsManifold ThreeModel ∞ Q :=
-    finiteCapQuotient_isManifold finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj hs
-  let : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
-  let : CompactSpace Q := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
-  let : CompactSpace Ret :=
-    (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).1
-  let : CompactSpace Disc :=
-    (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).2
   intro oQ oRet oDisc E A B a hboundary hB hDisc hCap htrace
   rcases E with @⟨discarded, capped, X, G, gLimit, gRet, old, holdc, holdr, oldcharts,
     oldsmooth, oldinduced, oldTerminal, oldTerminaleq, oldOutput, oldOutputeq,
@@ -225,16 +215,6 @@ theorem exists_presentedStaticCap_neck_heq_of_finiteMetricEvent (hD : 0 < D) :
             ∃ S : E.PresentedStaticCap fixed D m ε b,
               S.delta = c * precision (e b).val.1 ∧ S.order = k' (e b) ∧
               HEq S.neck (d (e b)).oriented.toNormalizedNeck := by
-  let : ChartedSpace ThreeSpace Q :=
-    finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
-  let : IsManifold ThreeModel ∞ Q :=
-    finiteCapQuotient_isManifold finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj hs
-  let : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
-  let : CompactSpace Q := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
-  let : CompactSpace Ret :=
-    (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).1
-  let : CompactSpace Disc :=
-    (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).2
   intro oQ oRet oDisc E A B a hboundary hB hDisc hCap htrace
     hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w hOutput
   apply Exists.imp _ (exists_presentedStaticCap_neck_heq_window_eq_of_finiteMetricEvent hδ hδ1 f hf hdisj hs R o
@@ -297,16 +277,6 @@ theorem exists_presentedStaticCap_neck_heq_window_eq_of_finiteMetricEvent_termin
                 S.inclusion (S.witness.window u) =
                   finiteFullWitnessMap ThreeModel (by simp) transitionEnd_pos
                     hδ f hf hdisj hs R c hc (e b) ((w (e b)).window u) := by
-  let : ChartedSpace ThreeSpace Q :=
-    finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
-  let : IsManifold ThreeModel ∞ Q :=
-    finiteCapQuotient_isManifold finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj hs
-  let : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
-  let : CompactSpace Q := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
-  let : CompactSpace Ret :=
-    (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).1
-  let : CompactSpace Disc :=
-    (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).2
   intro oQ oRet oDisc G L E A B a hboundary hB hDisc hCap htrace hG hL
   apply terminal_data_transport E G L hG hL
   exact exists_presentedStaticCap_neck_heq_window_eq_of_finiteMetricEvent hδ hδ1 f hf hdisj hs R o
@@ -423,16 +393,6 @@ def finitePresentedStaticCaps (hD : 0 < D) :
                 (S b).inclusion ((S b).witness.window u) =
                   finiteFullWitnessMap ThreeModel (by simp) transitionEnd_pos
                     hδ f hf hdisj hs R c hc (e b) ((w (e b)).window u)} := by
-  let : ChartedSpace ThreeSpace Q :=
-    finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
-  let : IsManifold ThreeModel ∞ Q :=
-    finiteCapQuotient_isManifold finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj hs
-  let : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
-  let : CompactSpace Q := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
-  let : CompactSpace Ret :=
-    (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).1
-  let : CompactSpace Disc :=
-    (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).2
   intro oQ oRet oDisc E A B a hboundary hB hDisc hCap htrace
     hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w hOutput
   classical
@@ -497,16 +457,6 @@ def finitePresentedStaticCapsOfTerminal (hD : 0 < D) :
                 (S b).inclusion ((S b).witness.window u) =
                   finiteFullWitnessMap ThreeModel (by simp) transitionEnd_pos
                     hδ f hf hdisj hs R c hc (e b) ((w (e b)).window u)} := by
-  let : ChartedSpace ThreeSpace Q :=
-    finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
-  let : IsManifold ThreeModel ∞ Q :=
-    finiteCapQuotient_isManifold finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj hs
-  let : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
-  let : CompactSpace Q := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
-  let : CompactSpace Ret :=
-    (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).1
-  let : CompactSpace Disc :=
-    (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).2
   intro oQ oRet oDisc G L E A B a hboundary hB hDisc hCap htrace hG hL
     hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w hOutput
   classical
@@ -566,16 +516,6 @@ theorem finite_presented_static_cap_inclusion_cap (hD : 0 < D) :
             S.inclusion (S.witness.cap z) =
               finiteFullWitnessMap ThreeModel (by simp) transitionEnd_pos hδ f hf hdisj hs
                 R c hc (e b) ((w (e b)).cap (B (e b).val z)) := by
-  let : ChartedSpace ThreeSpace Q :=
-    finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
-  let : IsManifold ThreeModel ∞ Q :=
-    finiteCapQuotient_isManifold finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj hs
-  let : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
-  let : CompactSpace Q := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
-  let : CompactSpace Ret :=
-    (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).1
-  let : CompactSpace Disc :=
-    (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).2
   intro oQ oRet oDisc E B a hboundary hDisc hCap htrace c hc x₀ order d₀ k' d w e he b S z
   have hp := (cap_output_of_trace_heq
     hDisc hCap htrace (he b) z
@@ -628,16 +568,6 @@ theorem finite_presented_static_cap_inclusion_cap_terminal (hD : 0 < D) :
             S.inclusion (S.witness.cap z) =
               finiteFullWitnessMap ThreeModel (by simp) transitionEnd_pos hδ f hf hdisj hs
                 R c hc (e b) ((w (e b)).cap (B (e b).val z)) := by
-  let : ChartedSpace ThreeSpace Q :=
-    finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
-  let : IsManifold ThreeModel ∞ Q :=
-    finiteCapQuotient_isManifold finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj hs
-  let : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
-  let : CompactSpace Q := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
-  let : CompactSpace Ret :=
-    (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).1
-  let : CompactSpace Disc :=
-    (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).2
   intro oQ oRet oDisc G L E B a hboundary hDisc hCap htrace hG hL
   apply terminal_data_transport E G L hG hL
   exact finite_presented_static_cap_inclusion_cap (fixed := fixed) (D := D) (m := m) (ε := ε)
@@ -716,10 +646,11 @@ theorem exists_metricCutCapEvent_presentedStaticCap_neck_heq (hD : 0 < D) :
     G.terminalRegularOpen L.metric R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
   have hTensor := finiteFullPreparedMetric_retainedCore_inner ThreeModel hδ f hf hdisj hs
     G.terminalRegularOpen L.metric R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
-  obtain ⟨oQ, oRet, oDisc, A, B, a, hboundary, hchoice, hB, E, hDisc, hCap,
-    htrace, hG, hL, hOutput, hOld, hBoundary⟩ :=
+  have hBoundaryEvent :=
     exists_metricCutCapEvent_boundaryFrameReversing_of_buffered_finite_caps transitionEnd_pos hδ hδ1 f hf hdisj
       hs R o hnontrivial G L hRet gRet (fun p v z => (hTensor p v z).symm)
+  obtain ⟨oQ, oRet, oDisc, A, B, a, hboundary, hchoice, hB, E, hDisc, hCap,
+    htrace, hG, hL, hOutput, hOld, hBoundary⟩ := hBoundaryEvent
   refine ⟨oQ, oRet, oDisc, A, B, a, hboundary, hchoice, hB, E, hDisc, hCap,
     htrace, hG, hL, hOutput, hOld, hBoundary, ?_⟩
   exact exists_presentedStaticCap_neck_heq_of_finiteMetricEvent_terminal hδ hδ1 f hf hdisj hs R o
@@ -769,16 +700,6 @@ theorem exists_presentedStaticCap_of_finiteMetricEvent (hD : 0 < D) :
           hOriginal hrec d hmap hside w →
         ∀ b : E.RetainedBoundaryIndex,
           Nonempty (E.PresentedStaticCap fixed D m ε b) := by
-  let : ChartedSpace ThreeSpace Q :=
-    finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
-  let : IsManifold ThreeModel ∞ Q :=
-    finiteCapQuotient_isManifold finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj hs
-  let : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
-  let : CompactSpace Q := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
-  let : CompactSpace Ret :=
-    (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).1
-  let : CompactSpace Disc :=
-    (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).2
   intro oQ oRet oDisc E A B a hboundary hB hDisc hCap htrace hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w hOutput b
   obtain ⟨e, he, hcap⟩ := exists_presentedStaticCap_neck_heq_of_finiteMetricEvent
     hδ hδ1 f hf hdisj hs R o hnontrivial hD oQ oRet oDisc E A B a hboundary
@@ -832,16 +753,6 @@ theorem exists_presentedStaticCap_of_finiteMetricEvent_terminal (hD : 0 < D) :
           hOriginal hrec d hmap hside w →
         ∀ b : E.RetainedBoundaryIndex,
           Nonempty (E.PresentedStaticCap fixed D m ε b) := by
-  let : ChartedSpace ThreeSpace Q :=
-    finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
-  let : IsManifold ThreeModel ∞ Q :=
-    finiteCapQuotient_isManifold finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj hs
-  let : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
-  let : CompactSpace Q := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
-  let : CompactSpace Ret :=
-    (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).1
-  let : CompactSpace Disc :=
-    (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).2
   intro oQ oRet oDisc G L E A B a hboundary hB hDisc hCap htrace hG hL hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w hOutput b
   obtain ⟨e, he, hcap⟩ := exists_presentedStaticCap_neck_heq_of_finiteMetricEvent_terminal
     hδ hδ1 f hf hdisj hs R o hnontrivial hD oQ oRet oDisc G L E A B a hboundary
@@ -898,21 +809,11 @@ theorem exists_metricCutCapEvent_presentedStaticCap (hD : 0 < D) :
         E.old = E.transition.trace.retainedCore ∧
         E.transition.boundaryFrameReversing ∧
         ∀ b : E.RetainedBoundaryIndex, Nonempty (E.PresentedStaticCap fixed D m ε b) := by
-  let : ChartedSpace ThreeSpace Q :=
-    finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
-  let : IsManifold ThreeModel ∞ Q :=
-    finiteCapQuotient_isManifold finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj hs
-  let : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
-  let : CompactSpace Q := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
-  let : CompactSpace Ret :=
-    (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).1
-  let : CompactSpace Disc :=
-    (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).2
   intro G L hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w
-  obtain ⟨oQ, oRet, oDisc, A, B, a, hboundary, hchoice, hB, E, hDisc, hCap,
-    htrace, hG, hL, hOutput, hOld, hBoundary, e, he, hcap⟩ :=
-    exists_metricCutCapEvent_presentedStaticCap_neck_heq hδ hδ1 f hf hdisj hs R o
+  have hPresented := exists_metricCutCapEvent_presentedStaticCap_neck_heq hδ hδ1 f hf hdisj hs R o
       hnontrivial hD G L hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w
+  obtain ⟨oQ, oRet, oDisc, A, B, a, hboundary, hchoice, hB, E, hDisc, hCap,
+    htrace, hG, hL, hOutput, hOld, hBoundary, e, he, hcap⟩ := hPresented
   refine ⟨oQ, oRet, oDisc, A, B, a, hboundary, hchoice, hB, E, hDisc, hCap,
     htrace, hG, hL, hOutput, hOld, hBoundary, ?_⟩
   intro b

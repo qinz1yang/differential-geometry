@@ -205,7 +205,14 @@ theorem exists_pointed_finite_metric_subsequence_of_curvature_bounds
   have hfinite :=
     exists_finite_metric_limit_of_approximations.{u, 0}
       n K hn hK hr hv A hA
-  obtain ⟨a, C, ha, hC, hmain⟩ := hfinite
+  -- Peel the existential telescopes with `Exists.elim` instead of `obtain`:
+  -- `obtain`/`rcases` re-traverses the very large remaining hypothesis type at
+  -- every pattern step, which dominated the tactic elaboration time here.
+  refine Exists.elim hfinite (fun a hfinite₁ => ?_)
+  refine Exists.elim hfinite₁ (fun C hfinite₂ => ?_)
+  refine Exists.elim hfinite₂ (fun ha hfinite₃ => ?_)
+  have hC := hfinite₃.1
+  have hmain := hfinite₃.2
   refine ⟨a, C, ha, hC, ?_⟩
   intro P hcomplete hconn
   let _ : ∀ i, TopologicalSpace (P i).M := fun i => (P i).topology
@@ -237,9 +244,23 @@ theorem exists_pointed_finite_metric_subsequence_of_curvature_bounds
     exists_pointed_limit_of_original_finite_curvature_bounds (I := 𝓘(ℝ, E))
       (X := fun i => (P i).M) K (fun i => (P i).metric) hmetric (fun i => (P i).basepoint) A
       hcurv
-  obtain ⟨Y, m, q₀, φ, hφ, hYp, hGH, hlen, hseg⟩ := hlimit
+  refine Exists.elim hlimit (fun Y hlimit₁ => ?_)
+  refine Exists.elim hlimit₁ (fun m hlimit₂ => ?_)
+  refine Exists.elim hlimit₂ (fun q₀ hlimit₃ => ?_)
+  refine Exists.elim hlimit₃ (fun φ hlimit₄ => ?_)
+  have hφ := hlimit₄.1
+  have hYp := hlimit₄.2.1
+  have hGH := hlimit₄.2.2.1
+  have hlen := hlimit₄.2.2.2.1
+  have hseg := hlimit₄.2.2.2.2
   have happrox := hGH.exists_approximation_sequence
-  obtain ⟨ν, R, ε, hν, hR, hε, ⟨F⟩⟩ := happrox
+  refine Exists.elim happrox (fun ν happrox₁ => ?_)
+  refine Exists.elim happrox₁ (fun R happrox₂ => ?_)
+  refine Exists.elim happrox₂ (fun ε happrox₃ => ?_)
+  have hν := happrox₃.1
+  have hR := happrox₃.2.1
+  have hε := happrox₃.2.2.1
+  refine Nonempty.elim happrox₃.2.2.2 (fun F => ?_)
   have hpc : PathConnectedSpace Y := pathConnectedSpace_of_segments q₀ hseg
   refine ⟨φ, Y, m, hφ, hYp, hGH.complete_space, hpc, @PathConnectedSpace.connectedSpace Y _ hpc,
     q₀, hGH, hlen, hseg, ν, R, ε, F, hν, hR, hε, ?_⟩

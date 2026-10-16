@@ -19,6 +19,36 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 universe u
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
+private local instance instNeckSphereManifold : IsManifold (𝓡 2) ∞ (Sphere 2) :=
+  inferInstance
+private local instance instNeckSphereT2 : T2Space (Sphere 2) := inferInstance
+private local instance instNeckCylinderManifold : IsManifold NeckCylinderModel ∞ NeckCylinder :=
+  inferInstance
+private local instance instNeckCylinderManifoldOne : IsManifold NeckCylinderModel 1 NeckCylinder :=
+  IsManifold.of_le (n := ∞) (by decide)
+private local instance instNeckCylinderT2 : T2Space NeckCylinder := inferInstance
+private local instance instNeckBufferManifold (δ : ℝ) :
+    IsManifold NeckCylinderModel ∞ (neckBuffer δ) := inferInstance
+private local instance instNeckBufferManifoldOne (δ : ℝ) :
+    IsManifold NeckCylinderModel 1 (neckBuffer δ) := IsManifold.of_le (n := ∞) (by decide)
+private local instance instNeckBufferT2 (δ : ℝ) : T2Space (neckBuffer δ) := inferInstance
+private local instance instNeckModelNormedAddCommGroup :
+    NormedAddCommGroup (EuclideanSpace ℝ (Fin 2) × ℝ) := inferInstance
+private local instance instNeckModelNormedSpace :
+    NormedSpace ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) := inferInstance
+private local instance instNeckModelFiniteDimensional :
+    FiniteDimensional ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) := inferInstance
+private local instance instNeckModelCompleteSpace :
+    CompleteSpace (EuclideanSpace ℝ (Fin 2) × ℝ) := inferInstance
+private local instance instNeckThreeSpaceNormedSpace : NormedSpace ℝ ThreeSpace := inferInstance
+private local instance instNeckCylinderTangentTopologicalSpace (b : NeckCylinder) :
+    TopologicalSpace (TangentSpace NeckCylinderModel b) := inferInstance
+private local instance instNeckCylinderTangentModule (b : NeckCylinder) :
+    Module ℝ (TangentSpace NeckCylinderModel b) := inferInstance
+private local instance instNeckBufferTangentTopologicalSpace {δ : ℝ} (b : neckBuffer δ) :
+    TopologicalSpace (TangentSpace NeckCylinderModel b) := inferInstance
+private local instance instNeckBufferTangentModule {δ : ℝ} (b : neckBuffer δ) :
+    Module ℝ (TangentSpace NeckCylinderModel b) := inferInstance
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]
