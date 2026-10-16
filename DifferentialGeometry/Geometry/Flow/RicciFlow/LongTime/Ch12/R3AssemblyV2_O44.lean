@@ -387,6 +387,28 @@ theorem exists_disjoint_family_of_steps_O44 {P : OrientedThreeStage.{u}} {g : P.
       ¬ ∀ (i : Fin n) (R : ℝ), ∃ J : ℕ, ∀ j, J ≤ j → ∀ hj : (fam i).2.1 ≤ (S.slices j).time,
         S.point j ∉ sliceCast_CX4 (S.slices j) ''
           ((fam i).2.2.2.2 _ hj '' riemannianBallOf (fam i).1.metric (fam i).1.basepoint R)
+  have family_properties (n : ℕ) (fam : Fin n → Y) (hg : good n fam) :
+      (∀ i, 0 < (fam i).2.1) ∧
+      (∀ i t, (fam i).2.1 ≤ t → 0 < (fam i).2.2.1 t) ∧
+      (∀ i, AntitoneOn (fam i).2.2.1 (Ici (fam i).2.1)) ∧
+      (∀ i (ε : ℝ), 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → (fam i).2.2.1 t < ε) ∧
+      (∀ i t (ht : (fam i).2.1 ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞
+        ((fam i).2.2.2.2 t ht) (sourceSlice_CX5 (fam i).2.2.2.1 t)) ∧
+      (∀ i t (ht : (fam i).2.1 ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞
+        (fun x : sourceSlice_CX5 (fam i).2.2.2.1 t => (fam i).2.2.2.2 t ht x)) ∧
+      (∀ i t, (fam i).2.1 ≤ t → riemannianBallOf (fam i).1.metric (fam i).1.basepoint
+        (2 * ((fam i).2.2.1 t)⁻¹) ⊆ sourceSlice_CX5 (fam i).2.2.2.1 t) ∧
+      (∀ i t (ht : (fam i).2.1 ≤ t), ∀ k : ℕ, k ≤ max K ⌈((fam i).2.2.1 t)⁻¹⌉₊ →
+        ∀ p ∈ riemannianBallOf (fam i).1.metric (fam i).1.basepoint (2 * ((fam i).2.2.1 t)⁻¹),
+          ckErr_O21 (fam i).1 (postMetric F.observation t) t⁻¹ ((fam i).2.2.2.2 t ht) k p <
+            (fam i).2.2.1 t) ∧
+      (∀ i t (_ht : (fam i).2.1 ≤ t), ∀ x ∈ sourceSlice_CX5 (fam i).2.2.2.1 t,
+        Nonempty (PersistentModelPatch F (fam i).1 (fam i).2.1 (fam i).2.2.1
+          (sourceSlice_CX5 (fam i).2.2.2.1) (fam i).2.2.2.2 t x)) :=
+    ⟨fun i => (hg.1 i).1, fun i => (hg.1 i).2.1, fun i => (hg.1 i).2.2.1,
+      fun i => (hg.1 i).2.2.2.1, fun i => (hg.1 i).2.2.2.2.1,
+      fun i => (hg.1 i).2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.1,
+      fun i => (hg.1 i).2.2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.2.1⟩
   have disj : ∀ n (fam : Fin n → Y), good n fam → ∃ Td : ℝ, ∀ t (i j : Fin n)
       (hi : (fam i).2.1 ≤ t) (hj : (fam j).2.1 ≤ t), Td ≤ t → i ≠ j →
       Disjoint ((fam i).2.2.2.2 t hi '' (sourceSlice_CX5 (fam i).2.2.2.1 t : Set (fam i).1.Carrier))
@@ -414,18 +436,19 @@ theorem exists_disjoint_family_of_steps_O44 {P : OrientedThreeStage.{u}} {g : P.
     by_cases hD : Done n fam
     · exact Or.inl hD
     right
-    obtain ⟨w, hw, S, hS, hesc⟩ : ∃ w : ℝ, 0 < w ∧ ∃ S : LatePointSequence_S13 F,
-        IsWThickSequence_S13 S w ∧
-        ∀ (i : Fin n) (R : ℝ), ∃ J : ℕ, ∀ j, J ≤ j → ∀ hj : (fam i).2.1 ≤ (S.slices j).time,
-          S.point j ∉ sliceCast_CX4 (S.slices j) ''
-            ((fam i).2.2.2.2 _ hj '' riemannianBallOf (fam i).1.metric (fam i).1.basepoint R) := by
-      by_contra hc
-      exact hD fun w hw S hS he => hc ⟨w, hw, S, hS, he⟩
+    have hD' := hD
+    simp only [Done] at hD'
+    obtain ⟨w, hwA⟩ := Classical.not_forall.mp hD'
+    obtain ⟨hw, hwB⟩ := Classical.not_imp.mp hwA
+    obtain ⟨S, hSA⟩ := Classical.not_forall.mp hwB
+    obtain ⟨hS, hSB⟩ := Classical.not_imp.mp hSA
+    have hesc := Classical.not_not.mp hSB
+    have h9 := family_properties n fam hg
     obtain ⟨R0, hR0⟩ := hstep w hw n (fun i => (fam i).1) (fun i => (fam i).2.1) (fun i => (fam i).2.2.1)
-      (fun i => (fam i).2.2.2.1) (fun i => (fam i).2.2.2.2) ⟨fun i => (hg.1 i).1, fun i => (hg.1 i).2.1, fun i => (hg.1 i).2.2.1, fun i => (hg.1 i).2.2.2.1, fun i => (hg.1 i).2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.2.1⟩
+      (fun i => (fam i).2.2.2.1) (fun i => (fam i).2.2.2.2) h9
       (fun i => (hg.1 i).2.2.2.2.2.2.2.2.2) (disj n fam hg)
     obtain ⟨Rth, hRth⟩ := old_thin_O41 F K hHG03 w hw n (fun i => (fam i).1) (fun i => (fam i).2.1)
-      (fun i => (fam i).2.2.1) (fun i => (fam i).2.2.2.1) (fun i => (fam i).2.2.2.2) ⟨fun i => (hg.1 i).1, fun i => (hg.1 i).2.1, fun i => (hg.1 i).2.2.1, fun i => (hg.1 i).2.2.2.1, fun i => (hg.1 i).2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.2.1⟩
+      (fun i => (fam i).2.2.1) (fun i => (fam i).2.2.2.1) (fun i => (fam i).2.2.2.2) h9
     have hthin := hRth (fun i => max (R0 i) (Rth i)) (fun i => le_max_right _ _)
     obtain ⟨H, sH, hsH, αH, ΩH, mapH, c1, c2, c3, c4, c5, c6, c7, c8, c9, cesc⟩ :=
       exists_new_model_inst_O41 F K Hp hdec hneg hHG03 hextract w hw n (fun i => (fam i).1)
@@ -433,7 +456,7 @@ theorem exists_disjoint_family_of_steps_O44 {P : OrientedThreeStage.{u}} {g : P.
         (fun H S hW hPSC hESC hMIN => hone w hw n (fun i => (fam i).1) (fun i => (fam i).2.1)
           (fun i => (fam i).2.2.2.2) (fun i => max (R0 i) (Rth i)) H S hW hPSC hESC hMIN hthin
           (hDold w hw n (fun i => (fam i).1) (fun i => (fam i).2.1) (fun i => (fam i).2.2.1)
-            (fun i => (fam i).2.2.2.1) (fun i => (fam i).2.2.2.2) ⟨fun i => (hg.1 i).1, fun i => (hg.1 i).2.1, fun i => (hg.1 i).2.2.1, fun i => (hg.1 i).2.2.2.1, fun i => (hg.1 i).2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.2.1⟩
+            (fun i => (fam i).2.2.2.1) (fun i => (fam i).2.2.2.2) h9
             (fun i => max (R0 i) (Rth i)) H S hW))
         ⟨S, hS, hesc⟩
     obtain ⟨αn, Ωn, n1, n2, n3, n4, n5, n6, n7, n8, n9, Td, hTd⟩ :=
@@ -469,12 +492,12 @@ theorem exists_disjoint_family_of_steps_O44 {P : OrientedThreeStage.{u}} {g : P.
             (hg.2 i j (fun h => hij (congrArg Fin.castSucc h)))
   obtain ⟨n, fam, hg, hDn, -⟩ := hpi05_select_O21 good Done hv0 hV0
     (fun n fam hg => hvol n (fun i => (fam i).1) (fun i => (fam i).2.1) (fun i => (fam i).2.2.1)
-      (fun i => (fam i).2.2.2.1) (fun i => (fam i).2.2.2.2) ⟨fun i => (hg.1 i).1, fun i => (hg.1 i).2.1, fun i => (hg.1 i).2.2.1, fun i => (hg.1 i).2.2.2.1, fun i => (hg.1 i).2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.2.1⟩ (disj n fam hg))
+      (fun i => (fam i).2.2.2.1) (fun i => (fam i).2.2.2.2) (family_properties n fam hg) (disj n fam hg))
     ⟨fun i => i.elim0, fun i => i.elim0⟩ hstep'
+  have h9 := family_properties n fam hg
   exact ⟨n, fun i => (fam i).1, fun i => (fam i).2.1, fun i => (fam i).2.2.1, fun i => (fam i).2.2.2.1,
-    fun i => (fam i).2.2.2.2, fun i => (hg.1 i).1, fun i => (hg.1 i).2.1, fun i => (hg.1 i).2.2.1,
-    fun i => (hg.1 i).2.2.2.1, fun i => (hg.1 i).2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.1,
-    fun i => (hg.1 i).2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.2.1,
+    fun i => (fam i).2.2.2.2, h9.1, h9.2.1, h9.2.2.1, h9.2.2.2.1, h9.2.2.2.2.1,
+    h9.2.2.2.2.2.1, h9.2.2.2.2.2.2.1, h9.2.2.2.2.2.2.2.1, h9.2.2.2.2.2.2.2.2,
     disj n fam hg, hDn⟩
 
 /-- `hfam_O44`: `hfam_O41` with `hstep` discharged by `hstep_O44` (inputs hHG03, HLOW). -/

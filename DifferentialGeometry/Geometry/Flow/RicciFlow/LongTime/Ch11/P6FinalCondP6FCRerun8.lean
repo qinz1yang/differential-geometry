@@ -234,15 +234,15 @@ theorem false_of_selection_finalSlab_lateHI_prefix_cond_dec_P6FC {η₁ : ℝ}
               (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤ C * R n) →
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl η₁ C1₁ C2₁ Ctime₁ (σ n) (y n)) →
       False := by
-  obtain ⟨-, hB⟩ := Classical.choose_spec
-    ((Classical.choose_spec ancientWitness_decoupled_P6P.{u}).2 η₁ hη.1 hη.2)
+  have hB := (Classical.choose_spec
+    ((Classical.choose_spec ancientWitness_decoupled_P6P.{u}).2 η₁ hη.1 hη.2)).2
   have hB' := hB ε hε hεW
   rw [p6CoarseC_eq_C11GT6 hη] at hC1 hC2 hCt
   intro Ctime phi hphi K t htl htK G hG D θcap qcan T₀ p pF δb records recordsF yG a₀ hHI hcan hδF
-    hqcan hpar hscale hbirthA hθcap hpinch hslab hderG hqR hnot hT₀ hRt hanchor0 Kh hKh σ y R hσ
-    hyG hRn r₀ w hr₀ hw hseed κ hκ ρnc hradii hkappa Phi hPhi hpinchK C1s C2s Cs Cq Ctr qs qd hqs
-    hqd hwitC hderivKC hbcadC hsel
+    hqcan hpar hscale hbirthA hθcap hpinch hslab hderG hqR hnot hT₀ hRt hanchor0 Kh hKh
   subst hKh
+  intro σ y R hσ hyG hRn r₀ w hr₀ hw hseed κ hκ ρnc hradii hkappa Phi hPhi hpinchK C1s C2s Cs Cq
+    Ctr qs qd hqs hqd hwitC hderivKC hbcadC hsel
   obtain rfl : G = fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl := funext hG
   -- E 层（`Hs n` = final 截断 history）的基点对象
@@ -285,11 +285,11 @@ theorem false_of_selection_finalSlab_lateHI_prefix_cond_dec_P6FC {η₁ : ℝ}
   -- 3. P6D G2 直接在 K 上
   have hR : ∀ n, 0 < R n := fun n => by
     rw [hRn n]
-    exact (lt_of_lt_of_le (by positivity) (hqcan n)).trans (hqR n)
+    exact (lt_of_lt_of_le (Nat.cast_add_one_pos n) (hqcan n)).trans (hqR n)
   have hRlim : Tendsto R atTop atTop := by
     refine tendsto_atTop_mono (fun n => ?_) tendsto_natCast_atTop_atTop
     rw [hRn n]
-    linarith only [hqcan n, hqR n]
+    exact (le_add_of_nonneg_right zero_le_one).trans ((hqcan n).trans_lt (hqR n)).le
   have hscalE := scal_of_extendAt_P6D2
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
@@ -300,7 +300,7 @@ theorem false_of_selection_finalSlab_lateHI_prefix_cond_dec_P6FC {η₁ : ℝ}
       ((K n).toHistory.activeStage (σ n)) (σ n)) (y n) = R n := fun n =>
     (scalar_eq_final_P6FCD (K n) ((htl n).trans (htK n)) (htl n) (htK n) (ts n) (σ n) (hσ' n)
       (ys n) (y n) (hysK n)).symm.trans (hscalE n)
-  obtain ⟨-, ψ', hψ', hev⟩ := hB' (fun m => (K (ψ m)).toHistory) (fun m => σ (ψ m))
+  have hgood' := hB' (fun m => (K (ψ m)).toHistory) (fun m => σ (ψ m))
     (fun m => y (ψ m)) (fun m => R (ψ m)) (fun m => hR (ψ m)) (fun m => hscal (ψ m))
     (hRlim.comp hψ.tendsto_atTop) (fun A T hA hT => hallK T hT A hA) hr₀ hw
     (hψ.tendsto_atTop.eventually hseed) hκ (fun m => ρnc (ψ m)) (hradii.comp hψ.tendsto_atTop)
@@ -308,12 +308,13 @@ theorem false_of_selection_finalSlab_lateHI_prefix_cond_dec_P6FC {η₁ : ℝ}
     (fun D T hD hT => hψ.tendsto_atTop.eventually (hpinchK D T hD hT)) (fun m => hqs (ψ m))
     (fun m => hqd (ψ m))
     (fun D T hD hT => by
-      obtain ⟨Kc, hKc, hev⟩ := hallK T hT (2 * D) (by positivity)
+      obtain ⟨Kc, hKc, hev⟩ := hallK T hT (2 * D) (mul_pos two_pos hD)
       exact Filter.eventually_map.mp (hwitC ψ hψ D T Kc hD hT hKc (Filter.eventually_map.mpr hev)))
     (fun D T hD hT => by
-      obtain ⟨Kc, hKc, hev⟩ := hallK T hT (2 * D) (by positivity)
+      obtain ⟨Kc, hKc, hev⟩ := hallK T hT (2 * D) (mul_pos two_pos hD)
       exact Filter.eventually_map.mp
         (hderivKC ψ hψ D T Kc hD hT hKc (Filter.eventually_map.mpr hev)))
+  obtain ⟨ψ', hψ', hev⟩ := hgood'.2
   -- 4. AD-good
   exact false_of_not_good_of_eventually_good_decoupled_P6P le_rfl hη.2 hC1 hC2 hCt
     (fun m => (K (ψ m)).toHistory) (fun m => σ (ψ m)) (fun m => y (ψ m)) (fun m => hsel (ψ m))
@@ -1061,12 +1062,57 @@ theorem false_of_jointPrefixV_finalRerun8_cond_P6FC {η₁ : ℝ}
   intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
     hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
     hQρ hroom hball hdistσ hfin hlt
-  obtain ⟨Ctime₀, phi, Q, T₀K, p, pF, recordsK, a₀, ⟨recordsF⟩, hphi, hHI, hcanK, hδF, hacc, hrad,
-    hord, hscaleK, hbirthA, hpinchK0, hpinchF, hslabK, hderF, hT₀a, hQR', hnotK, ⟨κd, hκd, hvolK⟩,
-    ⟨aP, haP, hpinL⟩, hdistC, hdistW, ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩, hclosG, hclosGF⟩ :=
-    hgapJF8_cond A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm hT₀l
-      seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ
-      hroom hball hdistσ hfin hlt
+  have hgap := hgapJF8_cond A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1
+      hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
+      hQρ hroom hball hdistσ hfin hlt
+  obtain ⟨Ctime₀, phi, Q, T₀K, p, pF, recordsK, a₀, hrest⟩ := hgap
+  obtain ⟨recordsF⟩ := hrest.1
+  have hrest := hrest.2
+  have hphi := hrest.1
+  have hrest := hrest.2
+  have hHI := hrest.1
+  have hrest := hrest.2
+  have hcanK := hrest.1
+  have hrest := hrest.2
+  have hδF := hrest.1
+  have hrest := hrest.2
+  have hacc := hrest.1
+  have hrest := hrest.2
+  have hrad := hrest.1
+  have hrest := hrest.2
+  have hord := hrest.1
+  have hrest := hrest.2
+  have hscaleK := hrest.1
+  have hrest := hrest.2
+  have hbirthA := hrest.1
+  have hrest := hrest.2
+  have hpinchK0 := hrest.1
+  have hrest := hrest.2
+  have hpinchF := hrest.1
+  have hrest := hrest.2
+  have hslabK := hrest.1
+  have hrest := hrest.2
+  have hderF := hrest.1
+  have hrest := hrest.2
+  have hT₀a := hrest.1
+  have hrest := hrest.2
+  have hQR' := hrest.1
+  have hrest := hrest.2
+  have hnotK := hrest.1
+  have hrest := hrest.2
+  obtain ⟨κd, hκd, hvolK⟩ := hrest.1
+  have hrest := hrest.2
+  obtain ⟨aP, haP, hpinL⟩ := hrest.1
+  have hrest := hrest.2
+  have hdistC := hrest.1
+  have hrest := hrest.2
+  have hdistW := hrest.1
+  have hrest := hrest.2
+  obtain ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩ := hrest.1
+  have hrest := hrest.2
+  have hclosG := hrest.1
+  have hrest := hrest.2
+  have hclosGF := hrest
   obtain ⟨yG, hyG, hsc⟩ := RetainedCoreHistory.finalInterior_data_P6HR (K := K) σ y hfin
   have hRn := fun n => (hRdef n).trans (hsc n)
   have hqR : ∀ n : ℕ, max ((n : ℝ) + 1) (Q n) < R n := fun n => max_lt (hlt n) (hQR' n)

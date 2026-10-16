@@ -264,6 +264,7 @@ private theorem radial_pairing_le
             (curveMean (I := I) g γ V t * curveDensity (I := I) g γ V t)) t ∧
         deriv J t ≤ ((d : Nat) : Real) / t * J t ∧
         D (t • u.1) * t ^ d = J t := by
+    dsimp only [D, J, γ, V, d]
     exact radialDensity_deriv_le_of_segmentInt (I := I) g hEnorm p
       (u.1 : TangentSpace I p) b hu v hON hperp
       (fun t ht ↦ hseg ht) hRic
@@ -281,19 +282,20 @@ private theorem radial_pairing_le
         (u.1 : TangentSpace I p))
   have hφγ1 : ContDiff Real 1 (fun t : Real ↦ φ (γ t)) :=
     hφγ.of_le (by norm_num)
-  have hψsmooth : ContDiff Real 1 ψ :=
-    contDiff_const.mul hφγ1
+  have hψsmooth : ContDiff Real 1 ψ := by
+    simpa only [ψ] using contDiff_const.mul hφγ1
   have hψderiv (t : Real) :
       deriv ψ t = L⁻¹ * deriv (fun s : Real ↦ φ (γ s)) t := by
-    exact deriv_const_mul L⁻¹
-      (hφγ1.differentiable one_ne_zero).differentiableAt
+    simpa only [ψ] using
+      deriv_const_mul L⁻¹ (hφγ1.differentiable one_ne_zero).differentiableAt
   have hJ_ac : ∀ c ∈ Ioo a₀ b, AbsolutelyContinuousOnInterval J a₀ c := by
     intro c hc
     have hsegc : ∀ t ∈ Icc a₀ c,
         (t • (u.1 : TangentSpace I p)) ∈ SegmentInt (I := I) g hEnorm p := by
       intro t ht
       exact hseg ⟨ha₀.trans_le ht.1, ht.2.trans_lt hc.2⟩
-    exact radialDensity_absolutelyContinuousOnInterval_of_segmentInt
+    simpa only [γ, V, J] using
+      radialDensity_absolutelyContinuousOnInterval_of_segmentInt
         (I := I) g hEnorm p (u.1 : TangentSpace I p)
         ha₀ hc.1.le hu v hON hsegc
   have hψ_ac : ∀ c ∈ Ioo a₀ b, AbsolutelyContinuousOnInterval ψ a₀ c := by
@@ -484,10 +486,11 @@ theorem dist_gradient_pairing_le
   dsimp only at hsupp
   have hA : Integrable (tangentSectionAction (I := I) X ρ)
       (riemannianVolumeMeasure (I := I) (M := M) g) := by
-    exact (dist_green_identity (I := I) g hEnorm p φ hφ).1
+    simpa only [X, ρ] using (dist_green_identity (I := I) g hEnorm p φ hφ).1
   have hB : Integrable (fun y : M ↦ ((d : Nat) : Real) / ρ y * φ y)
       (riemannianVolumeMeasure (I := I) (M := M) g) := by
-    exact dist_rhs_int (I := I) g p φ hφ hφp ((d : Nat) : Real)
+    simpa only [d, ρ] using
+      dist_rhs_int (I := I) g p φ hφ hφp ((d : Nat) : Real)
   let K : Set E :=
     SegmentInt (I := I) g
       (show ∀ (y : M) (w : TangentSpace I y),
@@ -506,11 +509,13 @@ theorem dist_gradient_pairing_le
   have hinj : Set.InjOn F K :=
     (exp_inj_segmentInt (I := I) g hEnorm p).mono inter_subset_left
   have hAon : IntegrableOn A K (modelHaar (E := E)) := by
-    exact (integrableOn_image_expMapIntrinsic_iff (I := I) g hEnorm p hK hinj
+    simpa only [A, D, F, smul_eq_mul] using
+      (integrableOn_image_expMapIntrinsic_iff (I := I) g hEnorm p hK hinj
         (tangentSectionAction (I := I) X ρ) hA.integrableOn.aestronglyMeasurable).mp
           hA.integrableOn
   have hBon : IntegrableOn B K (modelHaar (E := E)) := by
-    exact (integrableOn_image_expMapIntrinsic_iff (I := I) g hEnorm p hK hinj
+    simpa only [B, D, F, smul_eq_mul] using
+      (integrableOn_image_expMapIntrinsic_iff (I := I) g hEnorm p hK hinj
         (fun y : M ↦ ((d : Nat) : Real) / ρ y * φ y)
         hB.integrableOn.aestronglyMeasurable).mp hB.integrableOn
   have hAI : Integrable (K.indicator A) (modelHaar (E := E)) :=
@@ -530,10 +535,13 @@ theorem dist_gradient_pairing_le
     calc
       _ = ∫ y in F '' K, tangentSectionAction (I := I) X ρ y
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-        exact integral_eq_segmentBall_image (I := I) g hEnorm p hS
+        simpa only [K, A, D, F, d] using
+          integral_eq_segmentBall_image (I := I) g hEnorm p hS
             (tangentSectionAction (I := I) X ρ) hsupp.1
       _ = _ := by
-        exact integral_image_segmentInt_inter_gBall_eq_polar (I := I) g hEnorm p S
+        dsimp only [K, A, D, F, d]
+        simpa only [d, smul_eq_mul] using!
+          integral_image_segmentInt_inter_gBall_eq_polar (I := I) g hEnorm p S
             (tangentSectionAction (I := I) X ρ) hA.integrableOn
   have hpolarB :
       (∫ y, ((d : Nat) : Real) / ρ y * φ y
@@ -544,10 +552,13 @@ theorem dist_gradient_pairing_le
     calc
       _ = ∫ y in F '' K, ((d : Nat) : Real) / ρ y * φ y
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-        exact integral_eq_segmentBall_image (I := I) g hEnorm p hS
+        simpa only [K, B, D, F, d] using
+          integral_eq_segmentBall_image (I := I) g hEnorm p hS
             (fun y : M ↦ ((d : Nat) : Real) / ρ y * φ y) hsupp.2
       _ = _ := by
-        exact integral_image_segmentInt_inter_gBall_eq_polar (I := I) g hEnorm p S
+        dsimp only [K, B, D, F, d]
+        simpa only [d, smul_eq_mul] using!
+          integral_image_segmentInt_inter_gBall_eq_polar (I := I) g hEnorm p S
             (fun y : M ↦ ((d : Nat) : Real) / ρ y * φ y) hB.integrableOn
   have hslices : ∀ᵐ u ∂(modelHaar (E := E)).toSphere,
       -(∫ r : Ioi (0 : Real), K.indicator A (r.1 • u.1)
@@ -555,8 +566,10 @@ theorem dist_gradient_pairing_le
         ∫ r : Ioi (0 : Real), K.indicator B (r.1 • u.1)
           ∂(Measure.volumeIoiPow d) := by
     filter_upwards [hPA.prod_right_ae, hPB.prod_right_ae] with u huA huB
-    exact radial_pairing_le (I := I) g hEnorm p φ hRic ha hS
-      hφa hφ0 u huA huB
+    have hr := radial_pairing_le (I := I) g hEnorm p φ hRic ha hS
+      hφa hφ0 u
+    dsimp only at hr
+    exact hr huA huB
   rw [hpolarA, hpolarB]
   rw [← integral_neg]
   exact integral_mono_ae hPA.integral_prod_left.neg hPB.integral_prod_left hslices

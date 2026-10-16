@@ -305,15 +305,14 @@ theorem outerTwoLevelTime_KC_CH2 :
     canonicalLateTimeCore_of_jointD_coarse_KC.{u}
   refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, ?_⟩
   intro ε P g pB Γ Γf Cdist cMax Dstar εReserve Tw hS hfine hΓ
-  subst hΓ
   intro hs hW F q hF hq C1 C2 Ctime hC1e hC2e hCt hCco Ctime₀ T₀ Qt hT₀m hQm hCtt hgap hrest
   obtain ⟨-, hε1, hεW, hw, hn, hc⟩ := GC.LongTime.Ch11.joint_gates_of_closedBirth_CXOU2.{u} hs hW
-  obtain ⟨-, hB'⟩ := hB Γ.epsilon Γ.epsilon_pos hε1 hεW hw hn hc
+  obtain ⟨-, hB'⟩ := hB ε (hΓ ▸ Γ.epsilon_pos) (hΓ ▸ hε1) (hΓ ▸ hεW) (hΓ ▸ hw) (hΓ ▸ hn) (hΓ ▸ hc)
   obtain ⟨hanti, hcan, -, hder⟩ := GC.LongTime.Ch11.outerSupply_twoLevel_C11G2 hS hfine F q hF hq
     (hC1e.symm ▸ GC.LongTime.Ch11.C1ceil_le_C1P6_C11GT6 GC.LongTime.Ch11.p6X1HN_CH2.{u} Γ)
     (hC2e.symm ▸ GC.LongTime.Ch11.C2ceil_le_C2P6_C11GT6 GC.LongTime.Ch11.p6X2HN_CH2.{u} Γ) hCt
-  exact hB' (hC1e.symm ▸ GC.LongTime.Ch11.coarse_le_C1P6HN_CH2.{u} Γ)
-    (hC2e.symm ▸ GC.LongTime.Ch11.coarse_le_C2P6HN_CH2.{u} Γ) hCco hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm
-    hCtt hgap hrest
+  exact hB' (hΓ ▸ (hC1e.symm ▸ GC.LongTime.Ch11.coarse_le_C1P6HN_CH2.{u} Γ))
+    (hΓ ▸ (hC2e.symm ▸ GC.LongTime.Ch11.coarse_le_C2P6HN_CH2.{u} Γ)) hCco hanti (hΓ ▸ hcan) hder
+    Ctime₀ T₀ Qt hT₀m hQm hCtt hgap hrest
 end ObservedHistory
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

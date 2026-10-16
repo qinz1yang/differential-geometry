@@ -309,7 +309,7 @@ theorem lt_distanceToBoundary_of_consumer_BCG7 [ConnectedSpace W.Carrier]
       4 * C * ρ j ≤ 1 → ∀ y : W.pieceInterior ⊤, dist y j < 4 * C * ρ j →
         ENNReal.ofReal 4 < distanceToBoundary W g y := by
   intro j hj hCρ y hy
-  obtain ⟨himg, -⟩ := consumer_domain_completion_BDRY5 W g ĝ heq ρ hρ hC hbcp hn j hj
+  have himg := (consumer_domain_completion_BDRY5 W g ĝ heq ρ hρ hC hbcp hn j hj).1
   have hyb : y.val ∈ riemannianBallOf g j.val (4 * C * ρ j) := by
     rw [← himg]
     exact ⟨y, hy, rfl⟩

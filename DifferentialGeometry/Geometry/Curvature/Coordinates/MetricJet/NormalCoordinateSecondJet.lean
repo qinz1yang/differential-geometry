@@ -89,42 +89,44 @@ private theorem second_jet_apply_swap_last
     (a c d : E) :
     iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0 ![a, a] c d =
       iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0 ![a, a] d c := by
-  have hG : ContDiff ℝ ∞ (intrinsicFrameMetric (I := I) g hEnorm p) :=
+  set F := intrinsicFrameMetric (I := I) g hEnorm p with hF
+  have hG : ContDiff ℝ ∞ F :=
     intrinsicFrameMetric_contDiff (I := I) g hEnorm p
-  have hGc : ContDiff ℝ ∞ (fun z : E => intrinsicFrameMetric (I := I) g hEnorm p z c) :=
+  have hGc : ContDiff ℝ ∞ (fun z : E => F z c) :=
     hG.clm_apply (contDiff_const : ContDiff ℝ ∞ (fun _ : E => c))
   have h₁ := iteratedFDeriv_clm_apply_const_apply hGc (i := 2) (x := (0 : E))
     (u := d) (m := ![a, a]) (by norm_cast)
   have h₂ := iteratedFDeriv_clm_apply_const_apply hG (i := 2) (x := (0 : E))
     (u := c) (m := ![a, a]) (by norm_cast)
   have hcd : iteratedFDeriv ℝ 2
-      (fun z : E => intrinsicFrameMetric (I := I) g hEnorm p z c d) 0 ![a, a] =
-      (iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0 ![a, a]) c d :=
+      (fun z : E => F z c d) 0 ![a, a] =
+      (iteratedFDeriv ℝ 2 F 0 ![a, a]) c d :=
     h₁.trans (congrArg (fun A : E →L[ℝ] ℝ => A d) h₂)
   have hdc : iteratedFDeriv ℝ 2
-      (fun z : E => intrinsicFrameMetric (I := I) g hEnorm p z d c) 0 ![a, a] =
-      (iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0 ![a, a]) d c :=
+      (fun z : E => F z d c) 0 ![a, a] =
+      (iteratedFDeriv ℝ 2 F 0 ![a, a]) d c :=
     (iteratedFDeriv_clm_apply_const_apply
         (hG.clm_apply (contDiff_const : ContDiff ℝ ∞ (fun _ : E => d)))
         (i := 2) (x := (0 : E)) (u := c) (m := ![a, a]) (by norm_cast)).trans
       (congrArg (fun A : E →L[ℝ] ℝ => A c)
         (iteratedFDeriv_clm_apply_const_apply hG (i := 2) (x := (0 : E))
           (u := d) (m := ![a, a]) (by norm_cast)))
-  have hfun : (fun z : E => intrinsicFrameMetric (I := I) g hEnorm p z c d) =
-      (fun z : E => intrinsicFrameMetric (I := I) g hEnorm p z d c) := by
+  have hfun : (fun z : E => F z c d) = (fun z : E => F z d c) := by
     funext z
+    show intrinsicFrameMetric (I := I) g hEnorm p z c d =
+      intrinsicFrameMetric (I := I) g hEnorm p z d c
     rw [intrinsicFrameMetric_apply (I := I) g hEnorm p z c d,
       intrinsicFrameMetric_apply (I := I) g hEnorm p z d c]
     exact g.symm _ _ _
   calc
-    iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0 ![a, a] c d =
+    iteratedFDeriv ℝ 2 F 0 ![a, a] c d =
         iteratedFDeriv ℝ 2
-          (fun z : E => intrinsicFrameMetric (I := I) g hEnorm p z c d) 0 ![a, a] :=
+          (fun z : E => F z c d) 0 ![a, a] :=
       hcd.symm
     _ = iteratedFDeriv ℝ 2
-          (fun z : E => intrinsicFrameMetric (I := I) g hEnorm p z d c) 0 ![a, a] := by
+          (fun z : E => F z d c) 0 ![a, a] := by
       rw [hfun]
-    _ = iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0 ![a, a] d c :=
+    _ = iteratedFDeriv ℝ 2 F 0 ![a, a] d c :=
       hdc
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
@@ -196,8 +198,9 @@ private theorem second_jet_diag_last
           (normalFrame (I := I) g p c) (normalFrame (I := I) g p a)
           (normalFrame (I := I) g p a))
         (normalFrame (I := I) g p d) := by
+  set F := intrinsicFrameMetric (I := I) g hEnorm p with hF
   refine eq_of_diag_of_symm
-    (b₁ := fun x y => iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0
+    (b₁ := fun x y => iteratedFDeriv ℝ 2 F 0
       ![a, a] x y)
     (b₂ := fun x y => -(2 / 3 : ℝ) * g.inner p
       (riemannOp (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) p
@@ -241,8 +244,9 @@ theorem iteratedFDeriv_two_intrinsicFrameMetric_eq_riemannOp
               (normalFrame (I := I) g p x) (normalFrame (I := I) g p v)
               (normalFrame (I := I) g p u))
             (normalFrame (I := I) g p y)) := by
+  set F := intrinsicFrameMetric (I := I) g hEnorm p with hF
   refine eq_of_diag_of_symm
-    (b₁ := fun a b => iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0
+    (b₁ := fun a b => iteratedFDeriv ℝ 2 F 0
       ![a, b] x y)
     (b₂ := fun a b => -(1 / 3 : ℝ) *
       (g.inner p
@@ -332,40 +336,42 @@ theorem abs_metricRm04StandardAt_normalFrame_self_le_of_second_jet_bound
         (normalFrame (I := I) g p u) (normalFrame (I := I) g p x)|
       ≤ (3 / 2 : ℝ) * C * ‖u‖ ^ 2 * ‖x‖ ^ 2 := by
   rw [metricRm04StandardAt_normalFrame_self_eq_second_jet (I := I) g hEnorm p u x]
-  have hm : ‖iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0 ![u, u]‖
+  set F := intrinsicFrameMetric (I := I) g hEnorm p with hF
+  have hC' : ‖iteratedFDeriv ℝ 2 F 0‖ ≤ C := hC
+  have hm : ‖iteratedFDeriv ℝ 2 F 0 ![u, u]‖
       ≤ C * (‖u‖ * ‖u‖) := by
     calc
-      ‖iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0 ![u, u]‖
-          ≤ ‖iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0‖ *
+      ‖iteratedFDeriv ℝ 2 F 0 ![u, u]‖
+          ≤ ‖iteratedFDeriv ℝ 2 F 0‖ *
               ∏ j : Fin 2, ‖(![u, u] : Fin 2 → E) j‖ :=
         ContinuousMultilinearMap.le_opNorm _ _
-      _ = ‖iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0‖ *
+      _ = ‖iteratedFDeriv ℝ 2 F 0‖ *
             (‖u‖ * ‖u‖) := by
         rw [Fin.prod_univ_two]
         simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
-      _ ≤ C * (‖u‖ * ‖u‖) := mul_le_mul_of_nonneg_right hC (by positivity)
-  have hx : |(iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0
+      _ ≤ C * (‖u‖ * ‖u‖) := mul_le_mul_of_nonneg_right hC' (by positivity)
+  have hx : |(iteratedFDeriv ℝ 2 F 0
         ![u, u]) x x| ≤ (C * (‖u‖ * ‖u‖)) * ‖x‖ * ‖x‖ := by
     calc
-      |(iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0 ![u, u]) x x|
-          = ‖(iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0
+      |(iteratedFDeriv ℝ 2 F 0 ![u, u]) x x|
+          = ‖(iteratedFDeriv ℝ 2 F 0
               ![u, u]) x x‖ := Real.norm_eq_abs _
-      _ ≤ ‖(iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0
+      _ ≤ ‖(iteratedFDeriv ℝ 2 F 0
               ![u, u]) x‖ * ‖x‖ := ContinuousLinearMap.le_opNorm _ _
       _ ≤ (C * (‖u‖ * ‖u‖)) * ‖x‖ * ‖x‖ := by
         gcongr
         calc
-          ‖(iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0
+          ‖(iteratedFDeriv ℝ 2 F 0
                 ![u, u]) x‖
-              ≤ ‖iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0
+              ≤ ‖iteratedFDeriv ℝ 2 F 0
                   ![u, u]‖ * ‖x‖ := ContinuousLinearMap.le_opNorm _ _
           _ ≤ (C * (‖u‖ * ‖u‖)) * ‖x‖ :=
             mul_le_mul_of_nonneg_right hm (norm_nonneg x)
   have hsq : ‖u‖ * ‖u‖ = ‖u‖ ^ 2 := (sq ‖u‖).symm
   calc
-    |-(3 / 2 : ℝ) * (iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0
+    |-(3 / 2 : ℝ) * (iteratedFDeriv ℝ 2 F 0
         ![u, u]) x x| = (3 / 2 : ℝ) * |(iteratedFDeriv ℝ 2
-            (intrinsicFrameMetric (I := I) g hEnorm p) 0 ![u, u]) x x| := by
+            F 0 ![u, u]) x x| := by
       rw [abs_mul]
       norm_num
     _ ≤ (3 / 2 : ℝ) * ((C * (‖u‖ * ‖u‖)) * ‖x‖ * ‖x‖) := by
@@ -578,47 +584,49 @@ theorem abs_metricRm04StandardAt_normalFrame_le_of_second_jet_bound
         (normalFrame (I := I) g p c) (normalFrame (I := I) g p d)|
       ≤ 2 * C * ‖a‖ * ‖b‖ * ‖c‖ * ‖d‖ := by
   rw [metricRm04StandardAt_normalFrame_eq_second_jet (I := I) g hEnorm p a b c d]
+  set F := intrinsicFrameMetric (I := I) g hEnorm p with hF
+  have hC' : ‖iteratedFDeriv ℝ 2 F 0‖ ≤ C := hC
   have hb : ∀ u v x y : E,
-      |iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0 ![u, v] x y|
+      |iteratedFDeriv ℝ 2 F 0 ![u, v] x y|
         ≤ C * ‖u‖ * ‖v‖ * ‖x‖ * ‖y‖ := by
     intro u v x y
-    have hm : ‖iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0 ![u, v]‖
+    have hm : ‖iteratedFDeriv ℝ 2 F 0 ![u, v]‖
         ≤ C * (‖u‖ * ‖v‖) := by
       calc
-        ‖iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0 ![u, v]‖
-            ≤ ‖iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0‖ *
+        ‖iteratedFDeriv ℝ 2 F 0 ![u, v]‖
+            ≤ ‖iteratedFDeriv ℝ 2 F 0‖ *
                 ∏ j : Fin 2, ‖(![u, v] : Fin 2 → E) j‖ :=
           ContinuousMultilinearMap.le_opNorm _ _
-        _ = ‖iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0‖ *
+        _ = ‖iteratedFDeriv ℝ 2 F 0‖ *
               (‖u‖ * ‖v‖) := by
           rw [Fin.prod_univ_two]
           simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
-        _ ≤ C * (‖u‖ * ‖v‖) := mul_le_mul_of_nonneg_right hC (by positivity)
+        _ ≤ C * (‖u‖ * ‖v‖) := mul_le_mul_of_nonneg_right hC' (by positivity)
     calc
-      |iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0 ![u, v] x y|
-          = ‖iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0
+      |iteratedFDeriv ℝ 2 F 0 ![u, v] x y|
+          = ‖iteratedFDeriv ℝ 2 F 0
               ![u, v] x y‖ := Real.norm_eq_abs _
-      _ ≤ ‖iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0
+      _ ≤ ‖iteratedFDeriv ℝ 2 F 0
               ![u, v] x‖ * ‖y‖ := ContinuousLinearMap.le_opNorm _ _
       _ ≤ (C * (‖u‖ * ‖v‖)) * ‖x‖ * ‖y‖ := by
         gcongr
         calc
-          ‖iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0
+          ‖iteratedFDeriv ℝ 2 F 0
                 ![u, v] x‖
-              ≤ ‖iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0
+              ≤ ‖iteratedFDeriv ℝ 2 F 0
                   ![u, v]‖ * ‖x‖ := ContinuousLinearMap.le_opNorm _ _
           _ ≤ (C * (‖u‖ * ‖v‖)) * ‖x‖ := mul_le_mul_of_nonneg_right hm (norm_nonneg x)
       _ = C * ‖u‖ * ‖v‖ * ‖x‖ * ‖y‖ := by ring
-  have hsplit : |iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0 ![b, d] a c
-      - iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0 ![b, c] a d|
-      ≤ |iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0 ![b, d] a c|
-        + |iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0 ![b, c] a d| := by
+  have hsplit : |iteratedFDeriv ℝ 2 F 0 ![b, d] a c
+      - iteratedFDeriv ℝ 2 F 0 ![b, c] a d|
+      ≤ |iteratedFDeriv ℝ 2 F 0 ![b, d] a c|
+        + |iteratedFDeriv ℝ 2 F 0 ![b, c] a d| := by
     simpa only [sub_eq_add_neg, abs_neg] using
-      (abs_add_le (iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0 ![b, d] a c)
-        (-(iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0 ![b, c] a d)))
+      (abs_add_le (iteratedFDeriv ℝ 2 F 0 ![b, d] a c)
+        (-(iteratedFDeriv ℝ 2 F 0 ![b, c] a d)))
   calc
-    |iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0 ![b, d] a c
-        - iteratedFDeriv ℝ 2 (intrinsicFrameMetric (I := I) g hEnorm p) 0 ![b, c] a d|
+    |iteratedFDeriv ℝ 2 F 0 ![b, d] a c
+        - iteratedFDeriv ℝ 2 F 0 ![b, c] a d|
         ≤ (C * ‖b‖ * ‖d‖ * ‖a‖ * ‖c‖) +
           (C * ‖b‖ * ‖c‖ * ‖a‖ * ‖d‖) :=
       hsplit.trans (add_le_add (hb b d a c) (hb b c a d))

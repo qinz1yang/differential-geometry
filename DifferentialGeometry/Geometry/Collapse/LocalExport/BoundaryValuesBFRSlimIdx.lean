@@ -410,6 +410,11 @@ theorem lc88_boundary_values_slim_BFR_IDX2
   -- BCG02 value at the slim references
   exact fun j hj bb hmeet => s2.2.2 (W n) (g n) P.toBoundaryCollarPacket ρ hρpos ĝ hK1 hΛ.le
     v3.2.1 v3.2.2.2.1 heq v3.2.2.2.2.2.2.2.2.2.1 hn.2.1 hβ1 hβηS hw hεB hΛC hβL hν2 hβ2' hσSL
-    h3βS hβH hvs hcN _ _ _ _ hU₁ F.toLocalPacketsOnB j hj bb hmeet
+    h3βS hβH hvs hcN
+    {x : (W n).pieceInterior ⊤ | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
+    {x : (W n).pieceInterior ⊤ | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x}
+    {x : (W n).pieceInterior ⊤ | ENNReal.ofReal 20 < distanceToBoundary (W n) (g n) x}
+    {x : (W n).pieceInterior ⊤ | ENNReal.ofReal 35 ≤ distanceToBoundary (W n) (g n) x}
+    hU₁ F.toLocalPacketsOnB j hj bb hmeet
 
 end DifferentialGeometry.Geometry.Collapse

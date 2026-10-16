@@ -901,12 +901,13 @@ theorem ObservedHistory.hUVC_of_selection_Cg_sepRho_T_P6SD {eps C1' C2' : ℝ} {
       (min 1 (1 / (2 * Real.sqrt 3 * (9 + 2 * Real.exp 4)))) := ⟨_, rfl⟩
   have hρ : 0 < localPropagationRadius C2' := localPropagationRadius_pos hC2
   have hm1 : (1 : ℝ) ≤ max (Ctime' : ℝ) 1 := le_max_right _ _
-  have hc0 : (0 : ℝ) ≤ 1 / (2 * max (Ctime' : ℝ) 1) := by positivity
+  have hc0 : (0 : ℝ) ≤ 1 / (2 * max (Ctime' : ℝ) 1) :=
+    div_nonneg zero_le_one (by linarith only [hm1])
   have hc1 : 1 / (2 * max (Ctime' : ℝ) 1) ≤ 1 := by
     rw [div_le_one (by linarith only [hm1])]
     linarith only [hm1]
   have hCc : (Ctime' : ℝ) * (1 / (2 * max (Ctime' : ℝ) 1)) ≤ 1 / 2 := by
-    rw [mul_one_div, div_le_div_iff₀ (by positivity) (by norm_num)]
+    rw [mul_one_div, div_le_iff₀ (by linarith only [hm1])]
     linarith only [le_max_left (Ctime' : ℝ) 1]
   have hnat : Tendsto (fun n : ℕ => (n : ℝ) + 1) atTop atTop :=
     tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop
@@ -932,6 +933,8 @@ theorem ObservedHistory.hUVC_of_selection_Cg_sepRho_T_P6SD {eps C1' C2' : ℝ} {
   intro j' v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hwseed hwnear hRw
   letI : IsManifold ThreeModel ∞ ((Kh n).stage j'.castSucc).Carrier := inferInstance
   letI : IsManifold ThreeModel ∞ ((Kh n).stageAt (σ n)).Carrier := inferInstance
+  letI : IsManifold ThreeModel ∞ ((Kh n).stageAt (Tn n)).Carrier := inferInstance
+  letI : IsManifold ThreeModel ∞ ((Kh n).stageAt (aSeed n)).Carrier := inferInstance
   have hcl' := hcl j' v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hwseed hwnear hRw
   have hRn := hR n
   have hLX : max B 0 - σ₁ + 1 ≤ L n := (le_max_right _ _).trans hLn
@@ -1069,10 +1072,8 @@ theorem ObservedHistory.hUVC_of_selection_Cg_sepRho_T_P6SD {eps C1' C2' : ℝ} {
         change (Ctime' : ℝ) * ((K n).toHistory.event j').incoming.flow.scalar v z * (v - v') ≤
           1 / 2
         have h1' := mul_le_mul_of_nonneg_left hRz Ctime'.coe_nonneg
-        calc (Ctime' : ℝ) * ((K n).toHistory.event j').incoming.flow.scalar v z * (v - v')
-            = (Ctime' : ℝ) * ((v - v') *
-              ((K n).toHistory.event j').incoming.flow.scalar v z) := by ring
-          _ ≤ 1 / 2 := h1'.trans hCc
+        rw [mul_assoc, mul_comm (((K n).toHistory.event j').incoming.flow.scalar v z) (v - v')]
+        exact h1'.trans hCc
       have hgt := (K n).scalar_gt_of_slabs_prefix_T_P6SD hQ0 hslabQ j' vJ hactJ hvK ip fp hfp z Btrp
         vI
         hv'.1 hv'.2 hvIJ hB htime
@@ -1095,10 +1096,8 @@ theorem ObservedHistory.hUVC_of_selection_Cg_sepRho_T_P6SD {eps C1' C2' : ℝ} {
           exact le_max_left _ _
         · rw [le_div_iff₀ hRn, one_mul]
           exact hCgR.trans (le_max_left _ _)
-      calc Qb * R n ≤ max (Cg * R n)
-            (((K n).toHistory.event j').incoming.flow.scalar v z) / R n * R n :=
-          mul_le_mul_of_nonneg_right hle hRn.le
-        _ = _ := div_mul_cancel₀ _ hRn.ne'
+      exact (mul_le_mul_of_nonneg_right hle hRn.le).trans
+        (le_of_eq (div_mul_cancel₀ _ hRn.ne'))
     have hQbQ : Qb * R n ≤ 2 * max ((n : ℝ) + 1) (Q n) :=
       hQbM.trans (max_le (by linarith only [hRx, hA, hQ0]) hB)
     have hacc1 : (p n).modelAccuracy ≤ min ε₀ (1 / 2) := (hacc n).trans hacn
@@ -1148,7 +1147,7 @@ theorem ObservedHistory.hUVC_of_selection_Cg_sepRho_T_P6SD {eps C1' C2' : ℝ} {
         ((K n).toHistory.activeStage_mono hvJT) h1 h2
       exact (edist_stage_eq_P6L2 j' hactJ v _ w' _ w hs hww).trans_le hwseed
     have hc' : 0 ≤ L n / 2 / Real.sqrt (R n) :=
-      div_nonneg (div_nonneg hL0 (by norm_num)) (Real.sqrt_nonneg _)
+      div_nonneg (div_nonneg hL0 (by norm_num1)) (Real.sqrt_nonneg _)
     have hbud : riemannianEDistOf
           ((K n).toHistory.stageMetric ((K n).toHistory.activeStage vJ) vJ)
           ((seedTrace n).point ((K n).toHistory.activeStage vJ)

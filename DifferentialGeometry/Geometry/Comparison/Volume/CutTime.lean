@@ -227,13 +227,14 @@ theorem exists_isOpen_subset_segDom_of_mem_segInt [ConnectedSpace M]
   let φ : E → E := fun w => L (show TangentSpace I x from w)
   let F : E → M := fun w =>
     expMapIntrinsic (I := I) g hEnorm x (show TangentSpace I x from w)
+  have hcoec : Continuous (fun w : E => (show TangentSpace I x from w)) := by
+    with_unfolding_all exact continuous_id
   have hφ_cont : Continuous φ := by
     dsimp only [φ]
-    exact L.continuous.comp (by with_unfolding_all exact continuous_id)
+    exact L.continuous.comp hcoec
   have hF_cont : Continuous F := by
     dsimp only [F]
-    exact (expMapIntrinsic_continuous (I := I) g hEnorm x).comp
-      (by with_unfolding_all exact continuous_id)
+    exact (expMapIntrinsic_continuous (I := I) g hEnorm x).comp hcoec
   have hv_no_conj : ¬ IsConjVec (I := I) g hEnorm x (L v) := by
     simpa only [L, tangentSpaceModelContinuousLinearEquiv_apply] using
       segmentInt_no_conj (I := I) g hEnorm hv
@@ -251,8 +252,7 @@ theorem exists_isOpen_subset_segDom_of_mem_segInt [ConnectedSpace M]
       closedGBall (I := I) g x R) ∩ sourceᶜ
   have hseg_closed : IsClosed
       {w : E | (show TangentSpace I x from w) ∈ SegmentDom (I := I) g hEnorm x} :=
-    (isClosed_segmentDom (I := I) g hEnorm x).preimage
-      (by with_unfolding_all exact continuous_id)
+    (isClosed_segmentDom (I := I) g hEnorm x).preimage hcoec
   have hK_compact : IsCompact K := by
     refine (isCompact_closedGBall (I := I) g x R).of_isClosed_subset
       ((hseg_closed.inter (isClosed_closedGBall (I := I) g x R)).inter
@@ -297,7 +297,7 @@ theorem exists_isOpen_subset_segDom_of_mem_segInt [ConnectedSpace M]
         (riemannianEDist I x (F (v : E))).toReal =
             Real.sqrt (g.inner x v v) := by
           simpa only [F] using ((mem_segmentDom (I := I)).mp hvD).symm
-        _ < R := by simp only [R]; linarith
+        _ < R := by simp only [R]; exact lt_add_one _
   let U : Set E := source ∩ F ⁻¹' target
   have hU_open : IsOpen U := hsource_open.inter (htarget_open.preimage hF_cont)
   have hvU : (v : E) ∈ U := ⟨hv_source', hFv_target⟩
@@ -380,7 +380,7 @@ theorem smul_mem_segmentDom_of_le
   by_cases hr0 : r = 0
   · have hs0 : s = 0 := le_antisymm (hr0 ▸ hsr) hs
     subst s
-    simpa using segmentDom_zero (I := I) g hEnorm x
+    simpa only [zero_smul] using segmentDom_zero (I := I) g hEnorm x
   · have hrnonneg : 0 ≤ r := hs.trans hsr
     have hrpos : 0 < r := lt_of_le_of_ne hrnonneg (Ne.symm hr0)
     have hratio0 : 0 ≤ s / r := div_nonneg hs hrpos.le
@@ -454,8 +454,8 @@ theorem exists_uniform_pos_le_cutTime [PseudoEMetricSpace M]
       ENNReal.ofReal ρ ≤ cutTime (I := I) g hEnorm x u := by
   obtain ⟨ρ0, hρ0, hsmall⟩ :=
     radial_riemannianEDist_eq_of_small (I := I) g hEnorm x
-  refine ⟨ρ0 / 2, by positivity, fun u => ?_⟩
-  have hρ : 0 < ρ0 / 2 := by positivity
+  refine ⟨ρ0 / 2, half_pos hρ0, fun u => ?_⟩
+  have hρ : 0 < ρ0 / 2 := half_pos hρ0
   have hseg : (ρ0 / 2) • (u : TangentSpace I x) ∈
       SegmentDom (I := I) g hEnorm x := by
     rw [mem_segmentDom,
@@ -491,8 +491,8 @@ theorem isOpen_segInt [ConnectedSpace M] [PseudoEMetricSpace M]
   intro v hv
   obtain ⟨c, hc, hcv⟩ := hv
   let d : ℝ := (1 + c) / 2
-  have hd : 1 < d := by dsimp only [d]; linarith
-  have hdc : d < c := by dsimp only [d]; linarith
+  have hd : 1 < d := by dsimp only [d]; linarith only [hc]
+  have hdc : d < c := by dsimp only [d]; linarith only [hc]
   have hd0 : 0 < d := one_pos.trans hd
   have hdv : d • v ∈ SegmentInt (I := I) g hEnorm x := by
     refine ⟨c / d, (one_lt_div hd0).2 hdc, ?_⟩

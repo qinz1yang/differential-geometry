@@ -226,18 +226,69 @@ private theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCu
     simpa only [inv_inv] using inv_anti₀ hεc hh
   have hmFloor : mstar ≤ ⌊εc⁻¹⌋₊ + 1 :=
     (Nat.le_floor (by linarith only [hεm] : (mstar : ℝ) ≤ εc⁻¹)).trans (Nat.le_succ _)
-  obtain ⟨Qout, E, hOld, K, initialK, i, parameters, n, δOriginal, kOriginal, NOriginal,
-    hδOriginal, rotation, hmarkN, side, horderN, hδ1', Nrecord, eOriginal,
-    hQ, hG, hL, hBoundary, hprefix, hhor, hcount, hlasttime, hlaststage, hlastmetric,
-    hi, hsrc, hsrcTime, hout, houtTime, hEvent, happend, hpδ, hpR, hpρ, hpFixed, hpC, hpM, hpD,
-    hpAcc,
-    hprotected, hretained, hscale, hsource, hNrecord, hTube, hrecord, hvol, hcapNew, hDistance⟩ :=
-    hmake H initial htime D rfl rfl (heq_of_eq hinit) P hε hεc hεcε hεfactory' hfine Q hQscale
-      hQnominal hQc
+  refine Exists.elim
+    (hmake H initial htime D rfl rfl (heq_of_eq hinit) P hε hεc hεcε hεfactory' hfine Q hQscale
+      hQnominal hQc) (fun Qout h1 => ?_)
+  refine Exists.elim h1 (fun E h2 => ?_)
+  refine Exists.elim h2 (fun hOld h3 => ?_)
+  refine Exists.elim h3 (fun K h4 => ?_)
+  refine Exists.elim h4 (fun initialK h5 => ?_)
+  refine Exists.elim h5 (fun i h6 => ?_)
+  refine Exists.elim h6 (fun parameters h7 => ?_)
+  refine Exists.elim h7 (fun n h8 => ?_)
+  refine Exists.elim h8 (fun δOriginal h9 => ?_)
+  refine Exists.elim h9 (fun kOriginal h10 => ?_)
+  refine Exists.elim h10 (fun NOriginal h11 => ?_)
+  refine Exists.elim h11 (fun hδOriginal h12 => ?_)
+  refine Exists.elim h12 (fun rotation h13 => ?_)
+  refine Exists.elim h13 (fun hmarkN h14 => ?_)
+  refine Exists.elim h14 (fun side h15 => ?_)
+  refine Exists.elim h15 (fun horderN h16 => ?_)
+  refine Exists.elim h16 (fun hδ1' h17 => ?_)
+  refine Exists.elim h17 (fun Nrecord h18 => ?_)
+  refine Exists.elim h18 (fun eOriginal htail => ?_)
+  clear h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18
+  refine ⟨Qout, E, hOld, K, initialK, i, parameters, n, δOriginal, kOriginal, NOriginal,
+    hδOriginal, rotation, hmarkN, side, horderN, hδ1', Nrecord, eOriginal, ?_⟩
+  have hQ := htail.1
+  have hG := htail.2.1
+  have hL := htail.2.2.1
+  have hBoundary := htail.2.2.2.1
+  have hprefix := htail.2.2.2.2.1
+  have hhor := htail.2.2.2.2.2.1
+  have hcount := htail.2.2.2.2.2.2.1
+  have hlasttime := htail.2.2.2.2.2.2.2.1
+  have hlaststage := htail.2.2.2.2.2.2.2.2.1
+  have hlastmetric := htail.2.2.2.2.2.2.2.2.2.1
+  have hi := htail.2.2.2.2.2.2.2.2.2.2.1
+  have hsrc := htail.2.2.2.2.2.2.2.2.2.2.2.1
+  have hsrcTime := htail.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hout := htail.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have houtTime := htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hEvent := htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have happend := htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpδ := htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpR := htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpρ := htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpFixed := htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpC := htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpM := htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpD := htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpAcc := htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hprotected := htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hretained := htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hscale := htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hsource := htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hNrecord := htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hTube := htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hrecord := htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hvol := htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hcapNew := htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hDistance := htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
   have hBdeep : ∀ j, Nonempty (IncomingBackwardNeckDeep_C12X K.toHistory i
       (((NOriginal j).monoDelta (hδOriginal j) hδ1').lowerOrder (horderN j)) (Real.sqrt Q⁻¹)
       (5 / 4)) := by
-    clear hfactory hmake hthreshold hrecord hvol hcapNew hDistance
+    clear hfactory hmake hthreshold hrecord hvol hcapNew hDistance htail
       hprotected hretained hNrecord hTube hpδ hpR hpρ hpFixed hpC hpM hpD hpAcc
       hprefix hhor hcount hlasttime hlaststage hlastmetric hsrc hsrcTime hout houtTime hEvent
       hQ hQscale hQnominal hQc hL hBoundary
@@ -282,9 +333,7 @@ private theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCu
     GeometricCutoffRecord.deepNecks_of_selected_restrictions_C12X NOriginal hδOriginal hδ1' horderN
       rotation hmarkN side Nrecord eOriginal hNrecord hBdeep Record hRecordDelta hRecordOrder
       hRecordNeck hRecordScale
-  refine ⟨Qout, E, hOld, K, initialK, i, parameters, n, δOriginal, kOriginal, NOriginal,
-    hδOriginal, rotation, hmarkN, side, horderN, hδ1', Nrecord, eOriginal,
-    hQ, hG, hL, hBoundary, hprefix, hhor, hcount, hlasttime, hlaststage, hlastmetric,
+  refine ⟨hQ, hG, hL, hBoundary, hprefix, hhor, hcount, hlasttime, hlaststage, hlastmetric,
     hi, hsrc, hsrcTime, hout, houtTime, hEvent, happend, hpδ, hpR, hpρ, hpFixed, hpC, hpM, hpD,
     hpAcc,
     hprotected, hretained, hscale, hsource, hNrecord, hTube,

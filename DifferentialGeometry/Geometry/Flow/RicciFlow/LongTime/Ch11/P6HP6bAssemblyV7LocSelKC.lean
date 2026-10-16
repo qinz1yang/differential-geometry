@@ -1221,19 +1221,23 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_sel_KC (P : OrientedThreeStage.{u
   have hderivL := @hderivL_slot_of_hgood_stay_P6F5 P g εP6 Cgsel hCg4 hstaySlot
   have hgradL := @hgradL_slot_of_hgood_stay_P6F5 P g εP6 Cgsel hCg4 hstaySlot
   have hscaleSep := @hscaleSep_slot_of_actualLate_S14CXW P g εP6
+  clear hstaySlot hCg4
   obtain ⟨_c₀w, -, Cbw, Rnw, ζw, δ₀w, m₀w, hCbw, hζw, hδ₀w, hRnw, hm₀w, hWr⟩ :=
     outerTwoLevelTime_KC.{u}
   obtain ⟨_c₀r, -, Cbr, Rnr, ζr, δ₀r, m₀r, hCbr, hζr, hδ₀r, hRnr, hm₀r, -, hB⟩ :=
     hrestP_of_jointPrefix_bad_coarse_gate_loc_KC.{u} hkerFx hkerF8
+  clear hkerFx hkerF8
   refine ⟨fun Γ Γf => min (εP6 Γ Γf) (min GC.LongTime.Ch11.εProf_C11E.{u}
         (GC.LongTime.Ch11.epsilon0_C11FR Γf.epsilon (GC.LongTime.Ch11.chainC1_C11KD Γf)
           (GC.LongTime.Ch11.chainC2_C11KD Γf) P)),
     fun Γ Γf => lt_min (hεP6 Γ Γf) (lt_min GC.LongTime.Ch11.εProf_pos_C11E.{u}
       (GC.LongTime.Ch11.epsilon0_pos_C11FR.{u} _ _ _ _)), ?_⟩
+  clear hεP6
   intro pB Γ Γf hfine hs hW Cdist εReserve T hcert hS F q hF hq hLate hacc₂ hrad hord hcol
   have hacc' : pB.modelAccuracy ≤ min (εP6 Γ Γf) (min GC.LongTime.Ch11.εProf_C11E.{u}
       (GC.LongTime.Ch11.epsilon0_C11FR Γf.epsilon (GC.LongTime.Ch11.chainC1_C11KD Γf)
         (GC.LongTime.Ch11.chainC2_C11KD Γf) P)) := hacc₂
+  clear hacc₂
   have hacc : pB.modelAccuracy ≤ εP6 Γ Γf := hacc'.trans (min_le_left _ _)
   obtain ⟨-, hε11, -, hεX, hεN, hεc⟩ := GC.LongTime.Ch11.joint_gates_of_closedBirth_CXOU2.{u} hs hW
   obtain ⟨F₀, q₀, -, -, ⟨hF₀, -, -⟩, -, -, ⟨-, -, hδ₀⟩, ⟨-, -, -, hP5L₀⟩, -⟩ := id hS
@@ -1250,7 +1254,7 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_sel_KC (P : OrientedThreeStage.{u
   have hc1 := GC.LongTime.Ch11.one_le_p6BadC_C11G7B.{u} Γ
   have hC1f : 1 ≤ max (p6BadC_C11G2.{u} Γ) 9 + Real.sqrt (p6BadC_C11G2.{u} Γ) :=
     le_add_of_le_of_nonneg (le_trans (by norm_num) (le_max_right _ _)) (Real.sqrt_nonneg _)
-  have hC2f : 1 ≤ 1200 * p6BadC_C11G2.{u} Γ := by linarith
+  have hC2f : 1 ≤ 1200 * p6BadC_C11G2.{u} Γ := by linarith only [hc1]
   have hm1 : htransMBad_C11G7B.{u} Γ ≤ 1 / 2 := (min_le_left _ _).trans (by norm_num)
   have hE := htransE_of_P5L_P6HD (F := F) (qc := q₀) (ε := Γ.epsilon)
     (C1 := C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ) (C2 := C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ)
@@ -1261,17 +1265,9 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_sel_KC (P : OrientedThreeStage.{u
     (kk := max 2 ⌈Γ.epsilon⁻¹⌉₊) hP5L₀ hδ₀ Γ.epsilon_pos (p6FineEta_pos_C11GT6 Γ.epsilon_pos)
     (GC.LongTime.Ch11.thirteenK_mul_fineEta_le_C11CL3 Γ.epsilon)
     (GC.LongTime.Ch11.fineEta_le_bJS_C11CL3 Γ.epsilon)
-    hc1 hc1 le_rfl le_rfl (min_le_left _ _) (min_le_right _ _) hdom.1 (by linarith [hdom.2])
+    hc1 hc1 le_rfl le_rfl (min_le_left _ _) (min_le_right _ _) hdom.1 (by linarith only [hdom.2])
   have hCtt : Csel Γ T F q ≤ p6Ctime_C11G7B.{u} Γ := hCselLe T F q hfine
-  obtain ⟨Θw, hΘw⟩ := hgapJ Cbw Rnw ζw δ₀w m₀w hCbw hζw hδ₀w hRnw hm₀w hfine hs hW Cdist εReserve
-    T hcert hS F q hF hq hacc hrad hord
-  obtain ⟨Θr, hΘr⟩ := hgapJ8 Cbr Rnr ζr δ₀r m₀r hCbr hζr hδ₀r hRnr hm₀r hfine hs hW Cdist εReserve
-    T hcert hS F q hF hq hacc hrad hord
-  obtain ⟨ΘF, hΘF⟩ := hgapJF hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
-  obtain ⟨ΘF8, hΘF8⟩ := hgapJF8 hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
-  obtain ⟨T₀, hT₀m, hbw, hbr, hbF, hbF8⟩ : ∃ T₀ : ℕ → ℝ, Monotone T₀ ∧ (∀ n, Θw n ≤ T₀ n) ∧
-      (∀ n, Θr n ≤ T₀ n) ∧ (∀ n, ΘF n ≤ T₀ n) ∧ ∀ n, ΘF8 n ≤ T₀ n :=
-    ⟨_, common_T₀_W9S Θw Θr ΘF ΘF8⟩
+  clear hCselLe
   obtain ⟨Cder, hder⟩ := hderivL hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord rfl
       rfl rfl rfl rfl
   obtain ⟨Cgrad, hgrad⟩ := hgradL hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
@@ -1291,6 +1287,18 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_sel_KC (P : OrientedThreeStage.{u
     (hdistLA hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord rfl rfl rfl rfl)
     (hscaleSep hfine hs hW Cdist εReserve T hcert hS F q hF hq hLate hacc hrad hord rfl rfl rfl rfl)
     Γ.epsilon_pos hε11 hC1f hC2f (GC.LongTime.Ch11.htransMBad_pos_C11G7B.{u} Γ) hm1 le_rfl
+  clear hmargin hrecords hderivL hgradL hscaleSep hinit hrecT hdistLA hLate hcol
+  obtain ⟨Θw, hΘw⟩ := hgapJ Cbw Rnw ζw δ₀w m₀w hCbw hζw hδ₀w hRnw hm₀w hfine hs hW Cdist εReserve
+    T hcert hS F q hF hq hacc hrad hord
+  obtain ⟨Θr, hΘr⟩ := hgapJ8 Cbr Rnr ζr δ₀r m₀r hCbr hζr hδ₀r hRnr hm₀r hfine hs hW Cdist εReserve
+    T hcert hS F q hF hq hacc hrad hord
+  obtain ⟨ΘF, hΘF⟩ := hgapJF hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
+  obtain ⟨ΘF8, hΘF8⟩ := hgapJF8 hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
+  clear hgapJ hgapJ8 hgapJF hgapJF8
+  obtain ⟨T₀, hT₀m, hbw, hbr, hbF, hbF8⟩ : ∃ T₀ : ℕ → ℝ, Monotone T₀ ∧ (∀ n, Θw n ≤ T₀ n) ∧
+      (∀ n, Θr n ≤ T₀ n) ∧ (∀ n, ΘF n ≤ T₀ n) ∧ ∀ n, ΘF8 n ≤ T₀ n :=
+    ⟨_, common_T₀_W9S Θw Θr ΘF ΘF8⟩
+  have hbnd := GC.LongTime.Ch11.p6Ctime_bounds_C11G7B.{u} Γ
   have hrest := (hB Γ.epsilon Γ.epsilon_pos hε11 hW hW hεX hεN hεc).2
     (C1 := C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ) (C2 := C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ)
     (Ctime := p6Ctime_C11G7B.{u} Γ)
@@ -1310,10 +1318,11 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_sel_KC (P : OrientedThreeStage.{u
         hacc hrad hord
       rfl rfl rfl rfl rfl rfl rfl)
     hfoot hE hcan₁ (GC.LongTime.Ch11.hdomF_twoLevel_C11G7B.{u} Γ).2.2
+  clear hB hOS hcan₁ hE hfoot hΘr hΘF hΘF8 hacc hacc' hcert hbr hbF hbF8
   exact hWr Γ.epsilon T hS hfine rfl hs hW (F := F) (q := q) hF hq
     (Ctime := p6Ctime_C11G7B.{u} Γ) rfl rfl
-    (GC.LongTime.Ch11.p6Ctime_bounds_C11G7B.{u} Γ).1
-    (GC.LongTime.Ch11.p6Ctime_bounds_C11G7B.{u} Γ).2
+    hbnd.1
+    hbnd.2
     (Csel Γ T F q) T₀ (fun _ => (0 : ℝ)) hT₀m monotone_const hCtt
     (hΘw rfl rfl rfl rfl rfl hbw rfl)
     hrest

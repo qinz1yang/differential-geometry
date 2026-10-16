@@ -452,10 +452,10 @@ theorem false_of_selection_finalSlab_lateHI_prefix_full_exp_P6JK2 :
     (fun D T hD hT => hψ.tendsto_atTop.eventually (hpinchK D T hD hT)) (fun m => hqs (ψ m))
     (fun m => hqd (ψ m))
     (fun D T hD hT => by
-      obtain ⟨Kc, hKc, hev⟩ := hallK T hT (2 * D) (by positivity)
+      obtain ⟨Kc, hKc, hev⟩ := hallK T hT (2 * D) (mul_pos two_pos hD)
       exact Filter.eventually_map.mp (hwitC ψ hψ D T Kc hD hT hKc (Filter.eventually_map.mpr hev)))
     (fun D T hD hT => by
-      obtain ⟨Kc, hKc, hev⟩ := hallK T hT (2 * D) (by positivity)
+      obtain ⟨Kc, hKc, hev⟩ := hallK T hT (2 * D) (mul_pos two_pos hD)
       exact Filter.eventually_map.mp
         (hderivKC ψ hψ D T Kc hD hT hKc (Filter.eventually_map.mpr hev)))
   -- 4. AD-good

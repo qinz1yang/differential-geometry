@@ -441,6 +441,10 @@ theorem eventually_exists_rebased_incomingFootprint_strongNeckWitness
           (F ⟨last, hle, le_rfl⟩ x)
           (mfderiv NeckCylinderModel ThreeModel (F ⟨last, hle, le_rfl⟩) x u)
           (mfderiv NeckCylinderModel ThreeModel (F ⟨last, hle, le_rfl⟩) x w)) := by
+  haveI : IsManifold NeckCylinderModel ∞ (neckBuffer δ) := inferInstance
+  haveI : IsManifold NeckCylinderModel ∞ (neckBuffer ε) := inferInstance
+  haveI : IsManifold ThreeModel ∞
+    (H.backwardSurvivorIncomingFootprint first last hle G K) := inferInstance
   have hsource := eventually_exists_strongNeckWitness_of_reserved_time_jets hδ hδε hε1 S hS x haxial hscalar Z hZ hbound
   have hfilter : 𝓝[univ ×ˢ Iio (0 : ℝ)] (x, 0) ≤ 𝓝[univ ×ˢ Iic (0 : ℝ)] (x, 0) :=
     nhdsWithin_mono _ (prod_mono Subset.rfl Iio_subset_Iic_self)
@@ -450,7 +454,7 @@ theorem eventually_exists_rebased_incomingFootprint_strongNeckWitness
     have hbase : H.time last < s + (0 : ℝ) / Q := by simpa only [zero_div, add_zero] using G.lt
     exact (hc.eventually (Ioi_mem_nhds hbase)).filter_mono nhdsWithin_le_nhds
   filter_upwards [hsource.filter_mono hfilter, htime, self_mem_nhdsWithin] with z hz hzt hmem
-  obtain ⟨hq, f, hf, hemb, hval, hcapture, hwindow, T, hT, hTmetric, hbase, W, hembed, hjet⟩ := hz
+  obtain ⟨hq, f, hf, hemb, hval, hcapture, hwindow, T, hT, hTmetric, _, W, hembed, hjet⟩ := hz
   have hphys : s + z.2 / Q ∈ Ioo (H.time last) s :=
     ⟨hzt, add_lt_of_neg_right s (div_neg_of_neg_of_pos hmem.2 hQ)⟩
   refine ⟨hphys, hq, f, hf, hemb, hval, hcapture, hwindow, T, hT, hTmetric, W, hembed, hjet, ?_⟩

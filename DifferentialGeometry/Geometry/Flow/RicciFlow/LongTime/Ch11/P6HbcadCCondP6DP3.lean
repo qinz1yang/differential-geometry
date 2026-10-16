@@ -221,16 +221,18 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_P6DP3 {eps C1' C2' : ℝ} {Ctime' 
   filter_upwards [hclosCF Rad B σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd T Kc hDw hDd hT hKc htr,
     Filter.Eventually.filter_mono hφt
       (hL.eventually_ge_atTop (max (2 * max Rad 0) (max B 0 - σ₁ + 1))),
-    Filter.Eventually.filter_mono hφt (hwin (max B 0 - σ₁ + 1) (by linarith)),
+    Filter.Eventually.filter_mono hφt (hwin (max B 0 - σ₁ + 1)
+      (lt_of_lt_of_le zero_lt_one hX1)),
     Filter.Eventually.filter_mono hφt hκRF, Filter.Eventually.filter_mono hφt hdistσ]
     with n hcl hLn hwn hκn hdσ
   intro v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hwseed hwnear hRw
   rw [hG n] at hwseed hwnear hRw ⊢
+  have hsm := (K n).stageMetric_last_restrict_P6HF (hfin n)
   have hcl' := hcl v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w
-    (by rw [(K n).stageMetric_last_restrict_P6HF (hfin n)]; exact hwseed)
-    (by rw [(K n).stageMetric_last_restrict_P6HF (hfin n)]; exact hwnear)
-    (by rw [(K n).stageMetric_last_restrict_P6HF (hfin n)]; exact hRw)
-  simp only [(K n).stageMetric_last_restrict_P6HF (hfin n)] at hcl'
+    (by rw [hsm]; exact hwseed)
+    (by rw [hsm]; exact hwnear)
+    (by rw [hsm]; exact hRw)
+  simp only [hsm] at hcl'
   have hRn := hR n
   have hLX : max B 0 - σ₁ + 1 ≤ L n := (le_max_right _ _).trans hLn
   have hL0 : 0 ≤ L n := by linarith
@@ -259,9 +261,7 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_P6DP3 {eps C1' C2' : ℝ} {Ctime' 
     exact (K n).gradient_of_hgood_final_P6HF hC2 (hfin n) (haT n) (hsT n) (has n) (seedTrace n)
       (y n) (R n) (L n) (hgood n) v' hv'.1 ha (hv'.2.le.trans hvσ) hLτ h1 h2 x
       (hcl' x hx v' hBv' hv'.2.le hv'.1) hRx.le ξ
-  · have ha : (Tn n : ℝ) - r n ^ 2 / 2 ≤ v - B / (((K n).finalSlab (hfin n)).restrictIncoming le_rfl
-      (hfin n) le_rfl).flow.scalar v w :=
-      (hroom n).trans (hwinB _ le_rfl).2
+  · have ha := (hroom n).trans (hwinB _ le_rfl).2
     exact (K n).regionalKappa_of_closure_final_P6HF (hfin n) (haT n) (hsT n) (has n) (seedTrace n)
       (y n) hRn hL0 hκn hdσ _ _ v ha (hvσ.trans (hsT n)) h1 h2
       (fun τ haτ hτv hτ1 _ x hx => hcl' x hx τ haτ hτv hτ1)
@@ -492,7 +492,8 @@ theorem ObservedHistory.hbcadC_lateHI_of_slice_data_final_cond_P6DP3
   refine hcore (map φ atTop) hφ.tendsto_atTop σ₁ σ₂ h12 hσ₂ Dw hDw ?_
     (hUVC Rad Bw σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd T Kc hDw hDd hT hKc htr)
     (hUVCF Rad Bw σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd T Kc hDw hDd hT hKc htr)
-  filter_upwards [hdistQC φ hφ Dw T Kc hDw (by linarith) hKc htr] with n hn
+  filter_upwards [hdistQC φ hφ Dw T Kc hDw ((neg_pos.mpr (h12.trans_lt hσ₂)).trans hT) hKc htr]
+    with n hn
   intro x hx v hav hvs hv tr
   refine hn x hx v hav hvs ?_ tr
   have h1 : -T / R n ≤ σ₁ / R n := div_le_div_of_nonneg_right (by linarith) (hRpos n).le
@@ -1055,8 +1056,10 @@ theorem ObservedHistory.hclosG_of_hclosC_depthExt_P6DP3 (Kh : ℕ → ObservedHi
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n)) := by
   intro Rad B σ₁ σ₂ h12 hσ₂ Dw Dd hDw hDd
-  obtain ⟨Kc, hKc, hev⟩ := hext (-σ₁ + 1) (by linarith) (2 * Dw) (by positivity)
-  exact hclosC Rad B σ₁ σ₂ h12 hσ₂ ψ hψ Dw Dd (-σ₁ + 1) Kc hDw hDd (by linarith) hKc hev
+  have hT : -σ₁ < -σ₁ + 1 := lt_add_one _
+  obtain ⟨Kc, hKc, hev⟩ := hext (-σ₁ + 1)
+    ((neg_pos.mpr (h12.trans_lt hσ₂)).trans hT) (2 * Dw) (mul_pos zero_lt_two hDw)
+  exact hclosC Rad B σ₁ σ₂ h12 hσ₂ ψ hψ Dw Dd (-σ₁ + 1) Kc hDw hDd hT hKc hev
 
 /-- **§5 (d′) final 对应**：条件形 `hclosCF` + driver 输出 ⇒ 子列上的无条件 `hclosGF`
 （FinalBody:421 体逐字，`atTop` → `map ψ atTop`）。取法同 (d)：`T := −σ₁ + 1`、`A := 2·Dw`。 -/

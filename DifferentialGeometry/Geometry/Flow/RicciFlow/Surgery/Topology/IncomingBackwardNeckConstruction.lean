@@ -135,10 +135,8 @@ theorem eventually_nonempty_incomingBackwardNeck
   · intro j hj ha v hv htlo hthi z V W
     have hji := stage_index_eq_of_backward_window (N n) (hleft n) j hj (by rwa [← hrsq])
     subst j
-    rw [hQ]
     have htime : H.time i.succ + r ^ 2 * v = H.time i.succ + v / (N n).scale := by
       rw [hrsq, div_eq_mul_inv, mul_comm]
-    rw [htime]
     have hh := L.neckMetric_inner_before (N n) hv.2 z V W
     have hd := DifferentialGeometry.mfderiv_subtypeVal_comp (I := NeckCylinderModel)
       (J := ThreeModel) (N n).chart z
@@ -146,10 +144,9 @@ theorem eventually_nonempty_incomingBackwardNeck
         fun z => ((N n).chart z).1 := rfl
     have hde : mfderiv NeckCylinderModel ThreeModel (chart i hj ha) z =
         mfderiv NeckCylinderModel ThreeModel (N n).chart z := by rw [hchart]; exact hd
-    exact hh.trans (congrArg₂ (fun (V W : ThreeSpace) => (N n).scale *
-      ((H.event i).incoming.flow.base.metric (H.time i.succ + v / (N n).scale)).inner
-        ((N n).chart z).1 V W) (DFunLike.congr_fun hde.symm V)
-          (DFunLike.congr_fun hde.symm W))
+    rw [← htime, ← hQ] at hh
+    rw [← hde] at hh
+    exact hh
   · intro q v z
     exact L.neckMetric_timeJets (N n) (hleft n) B hzero
       (fun q t ht y => (hB q t ht y).2) q v z

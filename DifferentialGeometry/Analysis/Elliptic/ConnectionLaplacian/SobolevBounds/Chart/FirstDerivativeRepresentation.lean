@@ -273,6 +273,56 @@ private lemma fderiv_pou_raw_symm_leibniz
     raw_symm_differentiableAt (I := I) (M := M) g r s T α Idx Jdx he
   exact fderiv_fun_mul hP_diff hR_diff
 
+private lemma sq_le_card_mul_sq_mul_sum_sq_of_le_sum_mul
+    {ι κ : Type*} [Fintype ι] [Fintype κ]
+    (x B : ℝ) (a b : ι → κ → ℝ) (hx : 0 ≤ x) (hB : 0 ≤ B)
+    (hb : ∀ i j, b i j ≤ B) (ha : ∀ i j, 0 ≤ a i j)
+    (h : x ≤ ∑ i, ∑ j, a i j * b i j) :
+    x ^ 2 ≤ ((Finset.univ : Finset (ι × κ)).card : ℝ) * B ^ 2 *
+      ∑ i, ∑ j, (a i j) ^ 2 := by
+  classical
+  set V : Finset (ι × κ) := Finset.univ with hV_def
+  have h_rhs_le : (∑ i, ∑ j, a i j * b i j) ≤ (∑ i, ∑ j, a i j) * B := by
+    rw [Finset.sum_mul]
+    refine Finset.sum_le_sum (fun i _ => ?_)
+    rw [Finset.sum_mul]
+    refine Finset.sum_le_sum (fun j _ => ?_)
+    exact mul_le_mul_of_nonneg_left (hb i j) (ha i j)
+  have h_norm_le : x ≤ (∑ i, ∑ j, a i j) * B := h.trans h_rhs_le
+  have hprod : V = (Finset.univ : Finset ι) ×ˢ (Finset.univ : Finset κ) :=
+    Finset.univ_product_univ.symm
+  have h_sum_pair_eq : (∑ p ∈ V, a p.1 p.2) = ∑ i, ∑ j, a i j := by
+    rw [hprod, Finset.sum_product (f := fun p : ι × κ => a p.1 p.2)]
+  have h_sum_nn : 0 ≤ (∑ p ∈ V, a p.1 p.2) :=
+    Finset.sum_nonneg (fun p _ => ha p.1 p.2)
+  have h_rhs_nn : 0 ≤ (∑ p ∈ V, a p.1 p.2) * B := mul_nonneg h_sum_nn hB
+  have h_norm_le' : x ≤ (∑ p ∈ V, a p.1 p.2) * B := by
+    rw [← h_sum_pair_eq] at h_norm_le; exact h_norm_le
+  have h_norm_sq : x ^ 2 ≤ ((∑ p ∈ V, a p.1 p.2) * B) ^ 2 := by
+    have := mul_le_mul h_norm_le' h_norm_le' hx h_rhs_nn
+    simpa only [sq] using this
+  have hCS :
+      (∑ p ∈ V, a p.1 p.2) ^ 2 ≤ (V.card : ℝ) * ∑ p ∈ V, (a p.1 p.2) ^ 2 := by
+    have hbase := Finset.sum_mul_sq_le_sq_mul_sq V (fun _ : ι × κ => (1 : ℝ))
+      (fun p => a p.1 p.2)
+    simp only [one_mul, one_pow] at hbase
+    have h_sum_one : (∑ _p ∈ V, (1 : ℝ)) = (V.card : ℝ) := by simp
+    rw [h_sum_one] at hbase
+    exact hbase
+  have h_combined : x ^ 2 ≤ (V.card : ℝ) * B ^ 2 * ∑ p ∈ V, (a p.1 p.2) ^ 2 := by
+    have h_sq_eq : ((∑ p ∈ V, a p.1 p.2) * B) ^ 2 =
+        (∑ p ∈ V, a p.1 p.2) ^ 2 * B ^ 2 := by ring
+    rw [h_sq_eq] at h_norm_sq
+    have h_mul := mul_le_mul_of_nonneg_right hCS (sq_nonneg B)
+    calc x ^ 2 ≤ (∑ p ∈ V, a p.1 p.2) ^ 2 * B ^ 2 := h_norm_sq
+      _ ≤ (V.card : ℝ) * (∑ p ∈ V, (a p.1 p.2) ^ 2) * B ^ 2 := h_mul
+      _ = (V.card : ℝ) * B ^ 2 * ∑ p ∈ V, (a p.1 p.2) ^ 2 := by ring
+  have h_pair_to_nest :
+      (∑ p ∈ V, (a p.1 p.2) ^ 2) = ∑ i, ∑ j, (a i j) ^ 2 := by
+    rw [hprod, Finset.sum_product (f := fun p : ι × κ => (a p.1 p.2) ^ 2)]
+  rw [h_pair_to_nest] at h_combined
+  simpa only [hV_def] using h_combined
+
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
 lemma fderiv_repr_opNormSq_le_sum_fderiv_components_sq
@@ -295,142 +345,85 @@ lemma fderiv_repr_opNormSq_le_sum_fderiv_components_sq
   classical
   set Bnorm : ℝ := tensorChartBasisNormConstant (E := E) r s with hBnorm_def
   have hBnorm_nn : 0 ≤ Bnorm := tensorChartBasisNormConstant_nonneg (E := E) r s
-  set V : Finset ((Fin r → Fin (Module.finrank ℝ E)) ×
-      (Fin s → Fin (Module.finrank ℝ E))) := Finset.univ with hV_def
   set b : M := (extChartAt I α).symm e with hb_def
   have hb_source : b ∈ (extChartAt I α).source := (extChartAt I α).map_target he
   have hb_chart : b ∈ (chartAt H α).source := by
     rwa [← extChartAt_source_eq_chartAt_source (I := I)]
   have he_eq : extChartAt I α b = e := (extChartAt I α).right_inv he
-  have hbasis_le : ∀ Idx Jdx, ‖tensorChartBasisElement (E := E) r s Idx Jdx‖ ≤ Bnorm := by
-    intro Idx Jdx
-    exact tensorChartBasisElement_norm_le (E := E) r s Idx Jdx
   have h_lin :=
     fderiv_repr_opNorm_le_sum_fderiv_components
       (I := I) (M := M) g r s T α (b := b) hb_chart
   rw [he_eq] at h_lin
-  have h_rhs_le :
-      (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-          ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-            ‖fderiv ℝ (tensorChartComponentRaw (I := I) (M := M) g r s T α
-                Idx Jdx ∘ (extChartAt I α).symm) e‖ *
-              ‖tensorChartBasisElement (E := E) r s Idx Jdx‖) ≤
-        (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-          ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-            ‖fderiv ℝ (tensorChartComponentRaw (I := I) (M := M) g r s T α
-                Idx Jdx ∘ (extChartAt I α).symm) e‖) * Bnorm := by
-    rw [Finset.sum_mul]
-    refine Finset.sum_le_sum (fun Idx _ => ?_)
-    rw [Finset.sum_mul]
-    refine Finset.sum_le_sum (fun Jdx _ => ?_)
-    exact mul_le_mul_of_nonneg_left (hbasis_le Idx Jdx) (norm_nonneg _)
-  have h_norm_le : ‖fderiv ℝ
+  exact sq_le_card_mul_sq_mul_sum_sq_of_le_sum_mul
+    ‖fderiv ℝ
         (tensorRSChartESectionRepr (I := I) r s α
-            (fun y : M => T.toSection y) ∘ (extChartAt I α).symm) e‖ ≤
-      (∑ Idx, ∑ Jdx,
-        ‖fderiv ℝ (tensorChartComponentRaw (I := I) (M := M) g r s T α
-            Idx Jdx ∘ (extChartAt I α).symm) e‖) * Bnorm := h_lin.trans h_rhs_le
-  have hprod : V = (Finset.univ : Finset (Fin r → Fin (Module.finrank ℝ E))) ×ˢ
-      (Finset.univ : Finset (Fin s → Fin (Module.finrank ℝ E))) :=
-    Finset.univ_product_univ.symm
-  have h_sum_pair_eq :
-      (∑ p ∈ V,
-          ‖fderiv ℝ (tensorChartComponentRaw (I := I) (M := M) g r s T α
-              p.1 p.2 ∘ (extChartAt I α).symm) e‖) =
-        ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-          ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-            ‖fderiv ℝ (tensorChartComponentRaw (I := I) (M := M) g r s T α
-                Idx Jdx ∘ (extChartAt I α).symm) e‖ := by
-    rw [hprod, Finset.sum_product
-      (f := fun p : (Fin r → Fin (Module.finrank ℝ E)) ×
-        (Fin s → Fin (Module.finrank ℝ E)) =>
-        ‖fderiv ℝ (tensorChartComponentRaw (I := I) (M := M) g r s T α
-            p.1 p.2 ∘ (extChartAt I α).symm) e‖)]
-  have h_sum_nn :
-      0 ≤ (∑ p ∈ V,
-          ‖fderiv ℝ (tensorChartComponentRaw (I := I) (M := M) g r s T α
-              p.1 p.2 ∘ (extChartAt I α).symm) e‖) :=
-    Finset.sum_nonneg (fun _ _ => norm_nonneg _)
-  have h_rhs_nn : 0 ≤ (∑ p ∈ V,
-      ‖fderiv ℝ (tensorChartComponentRaw (I := I) (M := M) g r s T α
-          p.1 p.2 ∘ (extChartAt I α).symm) e‖) * Bnorm :=
-    mul_nonneg h_sum_nn hBnorm_nn
-  have h_norm_le' : ‖fderiv ℝ
-        (tensorRSChartESectionRepr (I := I) r s α
-            (fun y : M => T.toSection y) ∘ (extChartAt I α).symm) e‖ ≤
-      (∑ p ∈ V,
-          ‖fderiv ℝ (tensorChartComponentRaw (I := I) (M := M) g r s T α
-              p.1 p.2 ∘ (extChartAt I α).symm) e‖) * Bnorm := by
-    rw [← h_sum_pair_eq] at h_norm_le; exact h_norm_le
-  have h_norm_sq : ‖fderiv ℝ
-        (tensorRSChartESectionRepr (I := I) r s α
-            (fun y : M => T.toSection y) ∘ (extChartAt I α).symm) e‖ ^ 2 ≤
-      ((∑ p ∈ V,
-          ‖fderiv ℝ (tensorChartComponentRaw (I := I) (M := M) g r s T α
-              p.1 p.2 ∘ (extChartAt I α).symm) e‖) * Bnorm) ^ 2 := by
-    have := mul_le_mul h_norm_le' h_norm_le' (norm_nonneg _) h_rhs_nn
-    simpa [sq] using this
-  have hCS :
-      (∑ p ∈ V,
-          ‖fderiv ℝ (tensorChartComponentRaw (I := I) (M := M) g r s T α
-              p.1 p.2 ∘ (extChartAt I α).symm) e‖) ^ 2 ≤
-      (V.card : ℝ) *
-        ∑ p ∈ V,
-          ‖fderiv ℝ (tensorChartComponentRaw (I := I) (M := M) g r s T α
-              p.1 p.2 ∘ (extChartAt I α).symm) e‖ ^ 2 := by
-    have hbase := Finset.sum_mul_sq_le_sq_mul_sq V
-      (fun _ : _ × _ => (1 : ℝ))
-      (fun p =>
-        ‖fderiv ℝ (tensorChartComponentRaw (I := I) (M := M) g r s T α
-            p.1 p.2 ∘ (extChartAt I α).symm) e‖)
-    simp only [one_mul, one_pow] at hbase
-    have h_sum_one : (∑ _p ∈ V, (1 : ℝ)) = (V.card : ℝ) := by simp
-    rw [h_sum_one] at hbase
-    exact hbase
-  have h_combined : ‖fderiv ℝ
-        (tensorRSChartESectionRepr (I := I) r s α
-            (fun y : M => T.toSection y) ∘ (extChartAt I α).symm) e‖ ^ 2 ≤
-      (V.card : ℝ) * Bnorm ^ 2 *
-        ∑ p ∈ V,
-          ‖fderiv ℝ (tensorChartComponentRaw (I := I) (M := M) g r s T α
-              p.1 p.2 ∘ (extChartAt I α).symm) e‖ ^ 2 := by
-    have h_sq_eq : ((∑ p ∈ V,
-        ‖fderiv ℝ (tensorChartComponentRaw (I := I) (M := M) g r s T α
-            p.1 p.2 ∘ (extChartAt I α).symm) e‖) * Bnorm) ^ 2 = (∑ p ∈ V,
-          ‖fderiv ℝ (tensorChartComponentRaw (I := I) (M := M) g r s T α
-              p.1 p.2 ∘ (extChartAt I α).symm) e‖) ^ 2 *
-        Bnorm ^ 2 := by ring
-    rw [h_sq_eq] at h_norm_sq
-    have h_mul := mul_le_mul_of_nonneg_right hCS (sq_nonneg Bnorm)
-    calc ‖fderiv ℝ
-            (tensorRSChartESectionRepr (I := I) r s α
-                (fun y : M => T.toSection y) ∘ (extChartAt I α).symm) e‖ ^ 2
-        ≤ (∑ p ∈ V,
-            ‖fderiv ℝ (tensorChartComponentRaw (I := I) (M := M) g r s T α
-                p.1 p.2 ∘ (extChartAt I α).symm) e‖) ^ 2 *
-            Bnorm ^ 2 := h_norm_sq
-      _ ≤ (V.card : ℝ) * (∑ p ∈ V,
-              ‖fderiv ℝ (tensorChartComponentRaw (I := I) (M := M) g r s T α
-                  p.1 p.2 ∘ (extChartAt I α).symm) e‖ ^ 2) * Bnorm ^ 2 := h_mul
-      _ = (V.card : ℝ) * Bnorm ^ 2 *
-            ∑ p ∈ V,
-              ‖fderiv ℝ (tensorChartComponentRaw (I := I) (M := M) g r s T α
-                  p.1 p.2 ∘ (extChartAt I α).symm) e‖ ^ 2 := by ring
-  have h_pair_to_nest :
-      (∑ p ∈ V,
-          ‖fderiv ℝ (tensorChartComponentRaw (I := I) (M := M) g r s T α
-              p.1 p.2 ∘ (extChartAt I α).symm) e‖ ^ 2) =
-        ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-          ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-            ‖fderiv ℝ (tensorChartComponentRaw (I := I) (M := M) g r s T α
-                Idx Jdx ∘ (extChartAt I α).symm) e‖ ^ 2 := by
-    rw [hprod, Finset.sum_product
-      (f := fun p : (Fin r → Fin (Module.finrank ℝ E)) ×
-        (Fin s → Fin (Module.finrank ℝ E)) =>
-        ‖fderiv ℝ (tensorChartComponentRaw (I := I) (M := M) g r s T α
-            p.1 p.2 ∘ (extChartAt I α).symm) e‖ ^ 2)]
-  rw [h_pair_to_nest] at h_combined
-  exact h_combined
+            (fun y : M => T.toSection y) ∘ (extChartAt I α).symm) e‖
+    Bnorm
+    (fun (Idx : Fin r → Fin (Module.finrank ℝ E))
+        (Jdx : Fin s → Fin (Module.finrank ℝ E)) => ‖fderiv ℝ
+      (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx ∘
+        (extChartAt I α).symm) e‖)
+    (fun (Idx : Fin r → Fin (Module.finrank ℝ E))
+        (Jdx : Fin s → Fin (Module.finrank ℝ E)) =>
+      ‖tensorChartBasisElement (E := E) r s Idx Jdx‖)
+    (norm_nonneg _) hBnorm_nn
+    (fun Idx Jdx => tensorChartBasisElement_norm_le (E := E) r s Idx Jdx)
+    (fun _ _ => norm_nonneg _) h_lin
+
+private lemma pou_sq_sum_amalgamation
+    {ι κ : Type*} [Fintype ι] [Fintype κ]
+    (ρ N B NtoE K : ℝ) (a c v : ι → κ → ℝ) (hN : 0 ≤ N)
+    (h : ∀ i j, ρ ^ 2 * (a i j) ^ 2 ≤
+      2 * (c i j) ^ 2 * NtoE ^ 2 + 2 * (v i j) ^ 2 * K ^ 2) :
+    ρ ^ 2 * (N * B ^ 2 * ∑ i, ∑ j, (a i j) ^ 2) ≤
+      (2 * N * B ^ 2 * NtoE ^ 2) * (∑ i, ∑ j, (c i j) ^ 2) +
+        (2 * N * B ^ 2 * K ^ 2) * (∑ i, ∑ j, (v i j) ^ 2) := by
+  classical
+  have hρ_split : ρ ^ 2 * (N * B ^ 2 * ∑ i, ∑ j, (a i j) ^ 2) =
+      (N * B ^ 2) * ∑ i, ∑ j, ρ ^ 2 * (a i j) ^ 2 := by
+    rw [show (∑ i, ∑ j, ρ ^ 2 * (a i j) ^ 2) = ρ ^ 2 * ∑ i, ∑ j, (a i j) ^ 2 from by
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl (fun i _ => ?_)
+      rw [Finset.mul_sum]]
+    ring
+  rw [hρ_split]
+  have hNBsq_nn : 0 ≤ N * B ^ 2 := mul_nonneg hN (sq_nonneg B)
+  calc (N * B ^ 2) * ∑ i, ∑ j, ρ ^ 2 * (a i j) ^ 2
+      ≤ (N * B ^ 2) *
+          (∑ i, ∑ j, (2 * (c i j) ^ 2 * NtoE ^ 2 + 2 * (v i j) ^ 2 * K ^ 2)) := by
+        refine mul_le_mul_of_nonneg_left ?_ hNBsq_nn
+        refine Finset.sum_le_sum (fun i _ => ?_)
+        refine Finset.sum_le_sum (fun j _ => ?_)
+        exact h i j
+    _ = (2 * N * B ^ 2 * NtoE ^ 2) * (∑ i, ∑ j, (c i j) ^ 2) +
+        (2 * N * B ^ 2 * K ^ 2) * (∑ i, ∑ j, (v i j) ^ 2) := by
+        have h_inner_sum : ∀ i,
+            (∑ j, (2 * (c i j) ^ 2 * NtoE ^ 2 + 2 * (v i j) ^ 2 * K ^ 2)) =
+              (∑ j, 2 * (c i j) ^ 2 * NtoE ^ 2) +
+                (∑ j, 2 * (v i j) ^ 2 * K ^ 2) := fun i => by
+          rw [Finset.sum_add_distrib]
+        have h_outer_sum :
+            (∑ i, ∑ j, (2 * (c i j) ^ 2 * NtoE ^ 2 + 2 * (v i j) ^ 2 * K ^ 2)) =
+              (∑ i, ∑ j, 2 * (c i j) ^ 2 * NtoE ^ 2) +
+                (∑ i, ∑ j, 2 * (v i j) ^ 2 * K ^ 2) := by
+          rw [Finset.sum_congr rfl (fun i _ => h_inner_sum i)]
+          rw [Finset.sum_add_distrib]
+        rw [h_outer_sum]
+        rw [show (∑ i, ∑ j, 2 * (c i j) ^ 2 * NtoE ^ 2) =
+            2 * NtoE ^ 2 * ∑ i, ∑ j, (c i j) ^ 2 from by
+          rw [Finset.mul_sum]
+          refine Finset.sum_congr rfl (fun i _ => ?_)
+          rw [Finset.mul_sum]
+          refine Finset.sum_congr rfl (fun j _ => ?_)
+          ring]
+        rw [show (∑ i, ∑ j, 2 * (v i j) ^ 2 * K ^ 2) =
+            2 * K ^ 2 * ∑ i, ∑ j, (v i j) ^ 2 from by
+          rw [Finset.mul_sum]
+          refine Finset.sum_congr rfl (fun i _ => ?_)
+          rw [Finset.mul_sum]
+          refine Finset.sum_congr rfl (fun j _ => ?_)
+          ring]
+        ring
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -566,7 +559,7 @@ lemma pou_sq_fderiv_repr_sq_pointwise
     have h_raw_fp_sq_le : (|raw_val| * ‖FP‖) ^ 2 ≤ (|raw_val| * K_pou) ^ 2 :=
       pow_le_pow_left₀ h_raw_fp_nn h_raw_fp_le 2
     have h_raw_K_sq : (|raw_val| * K_pou) ^ 2 = raw_val ^ 2 * K_pou ^ 2 := by
-      rw [mul_pow]; rw [sq_abs]
+      rw [mul_pow, sq_abs]
     have hL_NtoE_sq : (‖fderiv ℝ (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
           ((toEuclidean (E := E)) e)‖ * NtoE) ^ 2 =
         ‖fderiv ℝ (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
@@ -591,115 +584,19 @@ lemma pou_sq_fderiv_repr_sq_pointwise
                   exact mul_le_mul_of_nonneg_left h_raw_fp_sq_le (by norm_num)
             _ = 2 * raw_val ^ 2 * K_pou ^ 2 := by
               rw [h_raw_K_sq]; ring
-      linarith
+      exact add_le_add h1 h2
     exact h_total
-  have h_sum_per :
-      ρ ^ 2 * (N * Bnorm ^ 2 *
-        ∑ Idx, ∑ Jdx,
-          ‖fderiv ℝ (tensorChartComponentRaw (I := I) (M := M) g r s T α
-              Idx Jdx ∘ (extChartAt I α).symm) e‖ ^ 2) ≤
-      (2 * N * Bnorm ^ 2 * NtoE ^ 2) *
-          ∑ Idx, ∑ Jdx,
-            ‖fderiv ℝ (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
-              ((toEuclidean (E := E)) e)‖ ^ 2 +
-        (2 * N * Bnorm ^ 2 * K_pou ^ 2) *
-          ∑ Idx, ∑ Jdx,
-            (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-              ((extChartAt I α).symm e)) ^ 2 := by
-    rw [show ρ ^ 2 * (N * Bnorm ^ 2 *
-        ∑ Idx, ∑ Jdx,
-          ‖fderiv ℝ (tensorChartComponentRaw (I := I) (M := M) g r s T α
-              Idx Jdx ∘ (extChartAt I α).symm) e‖ ^ 2) = (N * Bnorm ^ 2) *
-        ∑ Idx, ∑ Jdx,
-          ρ ^ 2 * ‖fderiv ℝ (tensorChartComponentRaw (I := I) (M := M) g r s T α
-              Idx Jdx ∘ (extChartAt I α).symm) e‖ ^ 2 from by
-      rw [show (∑ Idx, ∑ Jdx,
-          ρ ^ 2 * ‖fderiv ℝ (tensorChartComponentRaw (I := I) (M := M) g r s T α
-              Idx Jdx ∘ (extChartAt I α).symm) e‖ ^ 2) =
-            ρ ^ 2 * ∑ Idx, ∑ Jdx,
-              ‖fderiv ℝ (tensorChartComponentRaw (I := I) (M := M) g r s T α
-                  Idx Jdx ∘ (extChartAt I α).symm) e‖ ^ 2 from by
-        rw [Finset.mul_sum]
-        refine Finset.sum_congr rfl (fun Idx _ => ?_)
-        rw [Finset.mul_sum]]
-      ring]
-    have hNBsq_nn : 0 ≤ N * Bnorm ^ 2 :=
-      mul_nonneg hN_nn (sq_nonneg _)
-    calc N * Bnorm ^ 2 *
-        ∑ Idx, ∑ Jdx,
-          ρ ^ 2 * ‖fderiv ℝ (tensorChartComponentRaw (I := I) (M := M) g r s T α
-              Idx Jdx ∘ (extChartAt I α).symm) e‖ ^ 2
-        ≤ N * Bnorm ^ 2 *
-            (∑ Idx, ∑ Jdx,
-              (2 * ‖fderiv ℝ (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
-                  ((toEuclidean (E := E)) e)‖ ^ 2 * NtoE ^ 2 +
-              2 * (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-                  ((extChartAt I α).symm e)) ^ 2 * K_pou ^ 2)) := by
-          refine mul_le_mul_of_nonneg_left ?_ hNBsq_nn
-          refine Finset.sum_le_sum (fun Idx _ => ?_)
-          refine Finset.sum_le_sum (fun Jdx _ => ?_)
-          exact h_per_IJ Idx Jdx
-      _ = (2 * N * Bnorm ^ 2 * NtoE ^ 2) *
-            ∑ Idx, ∑ Jdx,
-              ‖fderiv ℝ (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
-                ((toEuclidean (E := E)) e)‖ ^ 2 +
-          (2 * N * Bnorm ^ 2 * K_pou ^ 2) *
-            ∑ Idx, ∑ Jdx,
-              (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-                ((extChartAt I α).symm e)) ^ 2 := by
-          have h_inner_sum : ∀ Idx,
-              (∑ Jdx,
-                (2 * ‖fderiv ℝ (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
-                    ((toEuclidean (E := E)) e)‖ ^ 2 * NtoE ^ 2 +
-                2 * (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-                    ((extChartAt I α).symm e)) ^ 2 * K_pou ^ 2)) =
-              (∑ Jdx,
-                2 * ‖fderiv ℝ (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
-                    ((toEuclidean (E := E)) e)‖ ^ 2 * NtoE ^ 2) +
-              (∑ Jdx,
-                2 * (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-                    ((extChartAt I α).symm e)) ^ 2 * K_pou ^ 2) := fun Idx => by
-            rw [Finset.sum_add_distrib]
-          have h_outer_sum :
-              (∑ Idx, ∑ Jdx,
-                (2 * ‖fderiv ℝ (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
-                    ((toEuclidean (E := E)) e)‖ ^ 2 * NtoE ^ 2 +
-                2 * (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-                    ((extChartAt I α).symm e)) ^ 2 * K_pou ^ 2)) =
-              (∑ Idx, ∑ Jdx,
-                2 * ‖fderiv ℝ (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
-                    ((toEuclidean (E := E)) e)‖ ^ 2 * NtoE ^ 2) +
-              (∑ Idx, ∑ Jdx,
-                2 * (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-                    ((extChartAt I α).symm e)) ^ 2 * K_pou ^ 2) := by
-            rw [Finset.sum_congr rfl (fun Idx _ => h_inner_sum Idx)]
-            rw [Finset.sum_add_distrib]
-          rw [h_outer_sum]
-          rw [show (∑ Idx, ∑ Jdx,
-                2 * ‖fderiv ℝ (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
-                    ((toEuclidean (E := E)) e)‖ ^ 2 * NtoE ^ 2) =
-            2 * NtoE ^ 2 *
-              ∑ Idx, ∑ Jdx,
-                ‖fderiv ℝ (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
-                  ((toEuclidean (E := E)) e)‖ ^ 2 from by
-            rw [Finset.mul_sum]
-            refine Finset.sum_congr rfl (fun Idx _ => ?_)
-            rw [Finset.mul_sum]
-            refine Finset.sum_congr rfl (fun Jdx _ => ?_)
-            ring]
-          rw [show (∑ Idx, ∑ Jdx,
-                2 * (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-                    ((extChartAt I α).symm e)) ^ 2 * K_pou ^ 2) =
-            2 * K_pou ^ 2 *
-              ∑ Idx, ∑ Jdx,
-                (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-                  ((extChartAt I α).symm e)) ^ 2 from by
-            rw [Finset.mul_sum]
-            refine Finset.sum_congr rfl (fun Idx _ => ?_)
-            rw [Finset.mul_sum]
-            refine Finset.sum_congr rfl (fun Jdx _ => ?_)
-            ring]
-          ring
+  have h_sum_per := pou_sq_sum_amalgamation ρ N Bnorm NtoE K_pou
+    (fun (Idx : Fin r → Fin (Module.finrank ℝ E)) (Jdx : Fin s → Fin (Module.finrank ℝ E)) =>
+        ‖fderiv ℝ (tensorChartComponentRaw (I := I) (M := M) g r s T α
+          Idx Jdx ∘ (extChartAt I α).symm) e‖)
+    (fun (Idx : Fin r → Fin (Module.finrank ℝ E)) (Jdx : Fin s → Fin (Module.finrank ℝ E)) =>
+        ‖fderiv ℝ (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
+          ((toEuclidean (E := E)) e)‖)
+    (fun (Idx : Fin r → Fin (Module.finrank ℝ E)) (Jdx : Fin s → Fin (Module.finrank ℝ E)) =>
+        tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
+          ((extChartAt I α).symm e))
+    hN_nn (fun Idx Jdx => h_per_IJ Idx Jdx)
   exact le_trans h_scaled h_sum_per
 
 omit [BoundarylessManifold I M] in

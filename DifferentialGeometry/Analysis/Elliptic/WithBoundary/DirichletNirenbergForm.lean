@@ -175,8 +175,19 @@ private theorem dirichletWeakFormCompl_smoothMul_chartPullback_eq_chart_partial
   have hi := dirichletWeakFormCompl_apply_h1ComplDirichletChartPullback_eq_integral_chart
     h α hΩ hΩc hΩs X a Bx hX hCg hequiv Cv hCv0 hCvtop hvol u hPf hPfs
   dsimp only at hi
-  rw [← heq] at hi
-  exact hi
+  let C : ℝ := ∑ i, ∫ z in Ω, D i u z * (B i z * ρ z) * (P z * f z)
+  let R : ℝ := ∫ z in Ω, ρ z * U z * (a * (P z * f z))
+  refine (congrArg (fun x => dirichletWeakFormCompl h X a Bx hX hCg hequiv Cv hCv0 hCvtop hvol u x)
+    heq).trans ?_
+  refine hi.trans ?_
+  apply congrArg (fun t : ℝ => -t + C - R)
+  apply Finset.sum_congr rfl
+  intro i _
+  apply Finset.sum_congr rfl
+  intro j _
+  apply integral_congr_ae
+  filter_upwards with z
+  exact congrArg (fun x => D i u z * (ρ z * A i j z) * D j x z) heq.symm
 
 theorem dirichletWeakFormCompl_smoothMul_h1ComplDirichletChartPullback_eq_integral_chart
     {q : SmoothRiemannianMetric I_hs M}
@@ -208,13 +219,11 @@ theorem dirichletWeakFormCompl_smoothMul_h1ComplDirichletChartPullback_eq_integr
         (∑ i, ∫ z in Ω, D i u z * (B i z * ρ z) * (P z * f z)) -
           (∫ z in Ω, ρ z * U z * (a * (P z * f z))) := by
   intro e ρ A B U P D w
-  have hi := dirichletWeakFormCompl_smoothMul_chartPullback_eq_chart_partial
-    h α hΩ hΩc hΩs X a Bx hX hCg hequiv Cv hCv0 hCvtop hvol φ u hf hfs
-  dsimp only at hi
-  rw [hi]
-  apply congrArg (fun t : ℝ => -t +
-    (∑ i, ∫ z in Ω, D i u z * (B i z * ρ z) * (P z * f z)) -
-      (∫ z in Ω, ρ z * U z * (a * (P z * f z))))
+  let C : ℝ := ∑ i, ∫ z in Ω, D i u z * (B i z * ρ z) * (P z * f z)
+  let R : ℝ := ∫ z in Ω, ρ z * U z * (a * (P z * f z))
+  refine (dirichletWeakFormCompl_smoothMul_chartPullback_eq_chart_partial
+    h α hΩ hΩc hΩs X a Bx hX hCg hequiv Cv hCv0 hCvtop hvol φ u hf hfs).trans ?_
+  apply congrArg (fun t : ℝ => -t + C - R)
   apply Finset.sum_congr rfl
   intro i _
   apply Finset.sum_congr rfl
@@ -281,23 +290,24 @@ theorem dirichletWeakFormCompl_smoothMul_dirichletNirenbergTest_eq_integral_char
     (memWkp_nirenbergTestFunction_of_memWkp_local hΩ hV hη hηc k s hηs).mono_set
       (by norm_num) hΩ (subset_univ _)
   have hNs : tsupport N ⊆ Ω := (nirenbergTestFunction_tsupport_subset_cthickening k s η V).trans hηs
-  have htest : dirichletNirenbergTest q α hΩ hΩc hΩs hη hηc k s hηs v =
-      h1ComplDirichletChartPullback q α hΩ hΩc hΩs hN hNs :=
-    eq_h1ComplDirichletChartPullback_of_coeFn q α hΩ hΩc hΩs hN hNs
-      (dirichletNirenbergTest_coeFn q α hΩ hΩc hΩs hη hηc k s hηs v)
-  have hi := dirichletWeakFormCompl_smoothMul_h1ComplDirichletChartPullback_eq_integral_chart
-    h α hΩ hΩc hΩs X a Bx hX hCg hequiv Cv hCv0 hCvtop hvol φ u hN hNs
-  dsimp only at hi
-  rw [← htest] at hi
-  rw [hi]
-  apply congrArg (fun t : ℝ => -t +
-    (∑ i, ∫ z in Ω, D i u z * (B i z * ρ z) * (P z * N z)) -
-      (∫ z in Ω, ρ z * U z * (a * (P z * N z))))
+  have htest := eq_h1ComplDirichletChartPullback_of_coeFn q α hΩ hΩc hΩs hN hNs
+    (dirichletNirenbergTest_coeFn q α hΩ hΩc hΩs hη hηc k s hηs v)
+  let C : ℝ := ∑ i, ∫ z in Ω, D i u z * (B i z * ρ z) * (P z * N z)
+  let R : ℝ := ∫ z in Ω, ρ z * U z * (a * (P z * N z))
+  refine (congrArg (fun x => dirichletWeakFormCompl h X a Bx hX hCg hequiv Cv hCv0 hCvtop hvol u
+    (smoothMulH1ComplDirichlet q φ x)) htest).trans ?_
+  refine (dirichletWeakFormCompl_smoothMul_h1ComplDirichletChartPullback_eq_integral_chart
+    h α hΩ hΩc hΩs X a Bx hX hCg hequiv Cv hCv0 hCvtop hvol φ u hN hNs).trans ?_
+  apply congrArg (fun t : ℝ => -t + C - R)
   apply Finset.sum_congr rfl
   intro i _
   apply Finset.sum_congr rfl
   intro j _
-  exact integral_mul_weight_dirichletNirenbergTest_partial q α hΩ hΩc hΩs hη hηc k j s hηs v _ P _
+  refine (integral_congr_ae ?_).trans
+    (integral_mul_weight_dirichletNirenbergTest_partial q α hΩ hΩc hΩs hη hηc k j s hηs v _ P _)
+  filter_upwards with z
+  exact congrArg (fun x => D i u z * (ρ z * A i j z) *
+    (P z * D j x z + fderiv ℝ P z (EuclideanSpace.single j 1) * N z)) htest.symm
 
 open DifferentialGeometry.Analysis.Laplacian.MetricExtension
 

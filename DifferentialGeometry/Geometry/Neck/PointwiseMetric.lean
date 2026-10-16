@@ -65,11 +65,7 @@ theorem metricDerivNorm_pointwiseMetric (e : E3 ≃ₗᵢ[ℝ] E3) (z₀ : ℝ) 
       (roundCylinderImage_bufferedCylinder_le e z₀ hfit hBL))
     (roundCylinderRestrict (n := 2) e z₀ (bufferedCylinder d)) j x
   rw [metricDerivNorm_flat] at h
-  change metricDerivNorm j (pointwiseMetric e z₀ hfit hBL H)
-    (pointwiseMetric e z₀ hfit hBL HInf)
-    (pointwiseMetric e z₀ hfit hBL
-      ((roundCylinderMetric (E := E3) (n := 2)).restrictOpen (openCylinder L))) x = _ at h
-  rw [pointwiseMetric_reference] at h
+  rw [← pointwiseMetric_reference (e := e) (z₀ := z₀) hfit hBL]
   exact h
 
 theorem metricDerivENormSupOn_pointwiseMetric (e : E3 ≃ₗᵢ[ℝ] E3) (z₀ : ℝ) {d B L : ℝ}

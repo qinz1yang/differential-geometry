@@ -403,7 +403,8 @@ theorem hTR_of_driver_gate_R4K :
     hT hr
   -- recent 阈值（η_k = 1/(2(k+1))）、late recenter、HI、FRESH
   choose Trec hTrec0 hTrec using fun k : ℕ =>
-    hrecent (1 / (2 * ((k : ℝ) + 1))) (by positivity)
+    hrecent (1 / (2 * ((k : ℝ) + 1)))
+      (one_div_pos.mpr (mul_pos two_pos (add_pos_of_nonneg_of_pos (Nat.cast_nonneg k) one_pos)))
   obtain ⟨Tδ, hTδ0, hTδ⟩ := exists_late_recenter_CXW hδq
   obtain ⟨phi, hphi, hpinK, -⟩ := hpinch_core_of_HIProp_P6HP2 F
     (fun n => by
@@ -438,14 +439,13 @@ theorem hTR_of_driver_gate_R4K :
   let K : ℕ → RetainedCoreHistory.{u} := fun n =>
     (F.tower.history (ind n)).rescale_P6N (c n) (hc n)
   have hRlim : Tendsto R atTop atTop :=
-    tendsto_atTop_mono (fun n => by linarith only [hRr n]) tendsto_natCast_atTop_atTop
+    tendsto_atTop_mono (fun n => le_trans (le_add_of_nonneg_right zero_le_one) (hRr n)) tendsto_natCast_atTop_atTop
   -- hanchor0 ⇐ SLICE-BCBD2 G5 (C = 2), kernel frame (K, i, t, pm)
   have hact : ∀ n, (Kh n).activeStage (t n) = (i n).castSucc := fun n =>
     RetainedCoreHistory.activeStage_eq_castSucc_of_mem_P6FF (H := K n) (i n) (t n) (hslab n)
   have hRc : ∀ n, 0 < ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n) := fun n => by
     have h := (K n).scalar_of_incoming_P6X (i n) (hact n).symm (t n) (pm n) (y' n) (hy' n)
-    rw [← h]
-    linarith only [hcmpL n, hRpos n]
+    linarith only [h, hcmpL n, hRpos n]
   have hhK := hK_R4center_of_env_HCT F records hεcone hC20 q hanti recQ hfine hTD hTrec hTδ hpinK
     hphi hA hκA hsupK ind c hc Tn pT hTc aSeed haT hclock hone hsm hvol hTn2 hnrS seedTrace σ y
     R hsT has L hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii hgateP hceil i hi pm t y' hat
@@ -468,8 +468,8 @@ theorem hTR_of_driver_gate_R4K :
     Filter.Eventually.of_forall fun n => by linarith only [hclock n, hone n]
   have hL2 : Tendsto (fun n => L n - 2) atTop atTop :=
     (tendsto_atTop_add_const_right atTop (-2) hL).congr fun n => by ring
-  have hRr1 : Tendsto (fun n => R n * (1 : ℝ) ^ 2) atTop atTop := by
-    simpa only [one_pow, mul_one] using hRlim
+  have hRr1 : Tendsto (fun n => R n * (1 : ℝ) ^ 2) atTop atTop :=
+    tendsto_atTop_mono (fun n => le_of_eq ((congrArg (fun x => R n * x) (one_pow 2)).trans (mul_one (R n))).symm) hRlim
   obtain ⟨hwC, hdC⟩ := hW (eps := ε) (C1' := C1) (C2' := C2) (Ctime' := Ctime) K t y' R
     (fun _ => 1) (fun n => L n - 2) Tn aSeed haT (fun n => (hts n).trans (hsT n)) hat pT seedTrace
     hhalf htime hRpos hL2 (Filter.Eventually.of_forall hsm) (Filter.Eventually.of_forall hclock)
@@ -492,12 +492,12 @@ theorem hTR_of_driver_gate_R4K :
       linarith only [hn, hone n])
     hgood' hwin'
   -- hseed ⇐ hsurvive（A = 2·1，小 T）+ hanchor0 + hkappaC（DRV-HI 法，R4 中心 (t, y′)）
-  obtain ⟨Qa, hQa2, hQaev⟩ := hanchor0 (2 * 1) (by norm_num)
+  obtain ⟨Qa, hQa2, hQaev⟩ := hanchor0 (2 * 1) (mul_pos two_pos one_pos)
   have hCst0 : (0 : ℝ) ≤ (Cst : ℝ) := NNReal.coe_nonneg Cst
   have hden : 0 < 4 * (Cst : ℝ) * Qa + 1 := by
     have hmul := mul_nonneg hCst0 (by linarith only [hQa2] : (0 : ℝ) ≤ Qa)
     linarith only [hmul]
-  have hT0pos : 0 < 1 / (4 * (Cst : ℝ) * Qa + 1) := by positivity
+  have hT0pos : 0 < 1 / (4 * (Cst : ℝ) * Qa + 1) := one_div_pos.mpr hden
   have hT04 : 4 * (Cst : ℝ) * Qa * (1 / (4 * (Cst : ℝ) * Qa + 1)) ≤ 1 := by
     rw [mul_one_div, div_le_one hden]
     linarith only
@@ -510,7 +510,7 @@ theorem hTR_of_driver_gate_R4K :
     (by rw [Filter.map_id]; exact hTR1)
   rw [Filter.map_id] at hkap1
   have hr₀pos : 0 < min (min 1 (1 / (4 * (Cst : ℝ) * Qa + 1))) (1 / (K1 + 1)) :=
-    lt_min (lt_min one_pos hT0pos) (by positivity)
+    lt_min (lt_min one_pos hT0pos) (one_div_pos.mpr (by linarith only [hK1]))
   have hr₀1 : min (min 1 (1 / (4 * (Cst : ℝ) * Qa + 1))) (1 / (K1 + 1)) ≤ 1 :=
     (min_le_left _ _).trans (min_le_left _ _)
   have hr₀T : min (min 1 (1 / (4 * (Cst : ℝ) * Qa + 1))) (1 / (K1 + 1)) ≤
@@ -525,28 +525,15 @@ theorem hTR_of_driver_gate_R4K :
   have hhseed := ObservedHistory.hseed_of_tracedKappa_smallT_DH hRpos (fun _ : ℕ => (1 : ℝ) / 200)
     hradii hT0pos hkap1 hr₀pos hctrl
   -- hpinch ⇐ HI（同一 phi；v ∈ [t − T/R, t] ⊂ event slab ∩ Ici ½）
-  have hhpinch : ∀ D T' : ℝ, 0 < D → 0 < T' → ∀ᶠ n in atTop,
-      ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (t n)) (t n)) (y' n)
-          (D / Real.sqrt (R n)),
-      ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hvt : v ≤ t n), (t n : ℝ) - T' / R n ≤ v →
-      ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (t n))
-        ((Kh n).activeStage_mono hvt) x,
-        curvatureOperatorLowerBoundAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
-          (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt))
-          (metricAlgebraicCurvatureTensorAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
-            (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)))
-          (phi (metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
-            (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)))) := by
-    intro D T' _ hT'
-    filter_upwards [hwin' T' hT'] with n hn x _ v hvt hv tr
-    have hvw : (1 / 2 : ℝ) ≤ v := by linarith only [hone n, hn, hv]
-    have hvj : (v : ℝ) < (K n).time (i n).succ := lt_of_le_of_lt hvt (hslab n).2
-    exact ObservedHistory.curvatureLB_stage_of_eventPinched_HTP (K n) (hpinK ind c hc n) v hvw
-      (i n) hvj _
   obtain ⟨σd, hσd, hDE⟩ := ObservedHistory.exists_subseq_forall_depthExtendable_kappaC_P6KA Kh t y'
     R hRpos hRlim hhsurvive hanchor0 hhextend hr₀pos hκA hhseed hκA (fun _ => 1 / 200) hradii
     hhkappaC
-    hphi hhpinch hε hεX hεN (Cs := 4) (qs := fun n => 4 * R n) (fun _ => le_rfl) hwC (Cq := 4)
+    hphi (fun D T' _ hT' => by
+        filter_upwards [hwin' T' hT'] with n hn x _ v hvt hv tr
+        have hvw : (1 / 2 : ℝ) ≤ v := by linarith only [hone n, hn, hv]
+        have hvj : (v : ℝ) < (K n).time (i n).succ := lt_of_le_of_lt hvt (hslab n).2
+        exact ObservedHistory.curvatureLB_stage_of_eventPinched_HTP (K n) (hpinK ind c hc n) v hvw
+          (i n) hvj _) hε hεX hεN (Cs := 4) (qs := fun n => 4 * R n) (fun _ => le_rfl) hwC (Cq := 4)
     (qcan := fun n => 4 * R n) (fun _ => le_rfl) hdC hhbcadC
   exact false_of_depthExtendable_of_bad_P6DP4E2 hσd hr hRpos (hDE T hT) hbadTR
 

@@ -932,10 +932,16 @@ theorem hrestP_of_jointPrefix_bad_coarse_P6FK :
           (∀ k, ¬ ∃ W : SpatialCanonicalWitness
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False := by
-  obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hseed⟩ := hrerunE8'_of_hgapJ8_P6HP.{u}
+  refine Exists.elim hrerunE8'_of_hgapJ8_P6HP.{u} fun c₀ hh0 => ?_
+  have hc₀ := hh0.1
+  refine Exists.elim hh0.2 fun Cb hh1 => ?_
+  refine Exists.elim hh1 fun Rn hh2 => ?_
+  refine Exists.elim hh2 fun ζ hh3 => ?_
+  refine Exists.elim hh3 fun δ₀ hh4 => ?_
+  refine Exists.elim hh4 fun m₀ hh5 => ?_
   have hepsW := false_of_jointPrefix_final_coarse_P6FK.{u}.1
-  refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hseed.1, hseed.2.1, hseed.2.2.1,
-    hseed.2.2.2.1, hseed.2.2.2.2.1, hepsW, ?_⟩
+  refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hh5.1, hh5.2.1, hh5.2.2.1, hh5.2.2.2.1,
+    hh5.2.2.2.2.1, hepsW, ?_⟩
   intro ε hε hsmall hεW hεA hεX hεN hεcone
   have hfinal := false_of_jointPrefix_final_coarse_P6FK.{u}.2 ε hε hsmall hεW hεX hεN hεcone
   have hC := hfinal.1
@@ -958,7 +964,7 @@ theorem hrestP_of_jointPrefix_bad_coarse_P6FK :
       H.HasSpatialCanonicalTimeControl ηf Cf Cf Cf.toNNReal v z →
       H.HasSpatialCanonicalTimeControl ηf cb cb Cf.toNNReal v z := fun hg =>
     hasSpatialCanonicalTimeControl_mono_all_P6P le_rfl hηs hcb hcb le_rfl hg
-  have hE8 := hseed.2.2.2.2.2 (C1 := C1) (C2 := C2) (Ctime := Ctime)
+  have hE8 := hh5.2.2.2.2.2 (C1 := C1) (C2 := C2) (Ctime := Ctime)
     (P := P) (g := g) (F := F) (q := q) ε hε hsmall hεA hεX hεN hεcone hC2' Ctime₀ T₀ Qt hgapJ8
   have hF8 := hrerunF8'_of_hgapJF8_P6HP (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
     (P := P) (g := g) (F := F) (q := q) hε hsmall hεA hεX hεN hεcone hC2' T₀ Qt hgapJF8
@@ -979,10 +985,17 @@ theorem hrestP_of_jointPrefix_bad_coarse_P6FK :
 
 /-- consumer (i)：粗常数形 ⇒ GAPTOP7B G4b″(c) 逐字（`∃ epsW`、`∃ C` 取 `epsW_CXOU2`、`p6CoarseC ε`）。 -/
 example : type_of% @hrestP_of_jointPrefix_bad_C11G7B.{u} := by
-  obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hpos, hB⟩ :=
-    hrestP_of_jointPrefix_bad_coarse_P6FK.{u}
-  exact ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, epsW_CXOU2.{u}, hpos,
-    fun ε hε hs hW hA hX hN hc => ⟨p6CoarseC_C11GT6.{u} ε, hB ε hε hs hW hA hX hN hc⟩⟩
+  refine Exists.elim hrestP_of_jointPrefix_bad_coarse_P6FK.{u} fun c₀ hh0 => ?_
+  have hc₀ := hh0.1
+  refine Exists.elim hh0.2 fun Cb hh1 => ?_
+  refine Exists.elim hh1 fun Rn hh2 => ?_
+  refine Exists.elim hh2 fun ζ hh3 => ?_
+  refine Exists.elim hh3 fun δ₀ hh4 => ?_
+  refine Exists.elim hh4 fun m₀ hh5 => ?_
+  exact ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hh5.1, hh5.2.1, hh5.2.2.1, hh5.2.2.2.1, hh5.2.2.2.2.1,
+    epsW_CXOU2.{u}, hh5.2.2.2.2.2.1,
+    fun ε hε hs hW hA hX hN hc => ⟨p6CoarseC_C11GT6.{u} ε,
+      hh5.2.2.2.2.2.2 ε hε hs hW hA hX hN hc⟩⟩
 
 /-- consumer (ii)：G4b″(c) 在 Γ 处、outer 常数**恰为** `C1 = C1P6 std Γ`、`C2 = C2P6 std Γ`、
 `Ctime = C_t*(Γ)`（无 `max`）：final 核门槛 `p6CoarseC Γ.ε ≤ C1 / C2 / Ctime` 由 GT6
@@ -994,8 +1007,13 @@ example (Γ : GC.GeneralFlow.ClosedBirthConstants) (hεW : Γ.epsilon ≤ epsW_C
     (hεN : Γ.epsilon ≤ crossingNeckAccuracy.{u}) (hεcone : Γ.epsilon ≤ coneAccuracy)
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
     {q : CutoffParameters} (Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ) : True := by
-  obtain ⟨_c₀, -, _Cb, _Rn, _ζ, _δ₀, _m₀, -, -, -, -, -, -, hB⟩ :=
-    hrestP_of_jointPrefix_bad_coarse_P6FK.{u}
+  refine Exists.elim hrestP_of_jointPrefix_bad_coarse_P6FK.{u} fun _ hh0 => ?_
+  refine Exists.elim hh0.2 fun _ hh1 => ?_
+  refine Exists.elim hh1 fun _ hh2 => ?_
+  refine Exists.elim hh2 fun _ hh3 => ?_
+  refine Exists.elim hh3 fun _ hh4 => ?_
+  refine Exists.elim hh4 fun _ hh5 => ?_
+  have hB := hh5.2.2.2.2.2.2
   obtain ⟨hcb, hL1, hL2, -⟩ := hrestP_bad_numerics_C11G7B.{u} Γ
     (C1 := GC.LongTime.Ch11.C1P6_C11GT6.{u} GC.LongTime.Ch11.p6X1std_C11GT6.{u} Γ)
     (C2 := GC.LongTime.Ch11.C2P6_C11GT6.{u} GC.LongTime.Ch11.p6X2std_C11GT6.{u} Γ)

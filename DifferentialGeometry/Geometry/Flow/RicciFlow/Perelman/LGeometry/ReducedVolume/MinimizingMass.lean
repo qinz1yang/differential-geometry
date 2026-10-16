@@ -98,7 +98,7 @@ theorem lintegral_redDensity_image_lExp_le_one_at_minimizing_time_of_bdd [SigmaC
       have hh := mul_le_mul_of_nonneg_right
         (lReducedJacobian_le_gaussian_at_minimizing_time_of_bdd S hS T x (hmin Z (hAU hZ))
           (hnconj Z (hAU hZ)) (hbdd Z (hAU hZ))) (lSourceDensity_pos S T x).le
-      simpa only [mul_assoc, mul_left_comm, mul_comm] using hh
+      simpa only [mul_assoc, mul_comm (lSourceDensity S T x)] using hh
     _ ≤ ∫⁻ Z, ENNReal.ofReal (lSourceGaussian S T x Z) ∂modelHaar (E := E) := setLIntegral_le_lintegral _ _
     _ = 1 := lSourceGaussian_mass S T x
 
@@ -231,7 +231,7 @@ theorem exists_lExpPartial_on_open_minimizing_family
     (by
       intro t ht
       have hnonneg : 0 ≤ T - t := sub_nonneg.mpr ht.2
-      have hback : T - t ≤ σ := by linarith [ht.1, Real.sq_sqrt (hτ.trans hτσ).le]
+      have hback : T - t ≤ σ := by linarith only [ht.1, Real.sq_sqrt (hτ.trans hτσ).le]
       have hh := lExpPosDom_regularity S T x Z hdom ⟨Real.sqrt_nonneg _, Real.sqrt_le_sqrt hback⟩
       simpa only [Real.sq_sqrt hnonneg, sub_sub_cancel] using hh)
     (by simpa only [Real.sq_sqrt (hτ.trans hτσ).le] using hRm) x (lExp S T x Z σ)
@@ -260,7 +260,7 @@ theorem lintegral_lReducedJacobian_eq_on_minimizing_family
     (by
       intro t ht
       have hnonneg : 0 ≤ T - t := sub_nonneg.mpr ht.2
-      have hback : T - t ≤ σ := by linarith [ht.1, Real.sq_sqrt (hτ.trans hτσ).le]
+      have hback : T - t ≤ σ := by linarith only [ht.1, Real.sq_sqrt (hτ.trans hτσ).le]
       have hh := lExpPosDom_regularity S T x Z hdom ⟨Real.sqrt_nonneg _, Real.sqrt_le_sqrt hback⟩
       simpa only [Real.sq_sqrt hnonneg, sub_sub_cancel] using hh)
     (by simpa only [Real.sq_sqrt (hτ.trans hτσ).le] using hRm) x (lExp S T x Z σ)
@@ -288,7 +288,7 @@ theorem lintegral_redDensity_image_lExp_anti_on_minimizing_family
     (by
       intro t ht
       have hnonneg : 0 ≤ T - t := sub_nonneg.mpr ht.2
-      have hback : T - t ≤ σ := by linarith [ht.1, Real.sq_sqrt hσ.le]
+      have hback : T - t ≤ σ := by linarith only [ht.1, Real.sq_sqrt hσ.le]
       have hh := lExpPosDom_regularity S T x Z hdom ⟨Real.sqrt_nonneg _, Real.sqrt_le_sqrt hback⟩
       simpa only [Real.sq_sqrt hnonneg, sub_sub_cancel] using hh)
     (by simpa only [Real.sq_sqrt hσ.le] using hRm) x (lExp S T x Z σ)
@@ -353,7 +353,7 @@ theorem measure_mul_exp_le_redDensity_image_of_minimizing_action_bound
     have hh := hlen Z hZ
     change -L / (2 * Real.sqrt τ₂) - _ - _ ≤ -redLength S T x (lExp S T x Z τ₂) τ₂ - _ - _
     rw [neg_div]
-    linarith
+    linarith only [hh]
   exact hmass.trans (lintegral_redDensity_image_lExp_anti_on_minimizing_family
     S hS T x hτ₁ hτ hτ₂σ hRm hU hmin hA hAU)
 
@@ -427,7 +427,7 @@ theorem exists_open_low_action_lExp_patch [CompactSpace M]
   have hreg : Icc (T - σ) T ⊆ D.regular := by
     intro t ht
     have hnonneg : 0 ≤ T - t := sub_nonneg.mpr ht.2
-    have hback : T - t ≤ σ := by linarith [ht.1]
+    have hback : T - t ≤ σ := by linarith only [ht.1]
     have hclock := lExpPosDom_regularity S T x Z₀ hdom
       (show Real.sqrt (T - t) ∈ Icc 0 (Real.sqrt σ) from
         ⟨Real.sqrt_nonneg _, Real.sqrt_le_sqrt hback⟩)
@@ -546,8 +546,9 @@ theorem exists_low_action_lExp_patch_at_regular_pole [CompactSpace M]
     (eventually_lt_nhds (Real.sqrt_pos.mpr hσ)).filter_mono nhdsWithin_le_nhds
   obtain ⟨b, hbact, hbsmall, hbpos⟩ := (hsmall.and (hbound.and (show ∀ᶠ b : ℝ in 𝓝[>] 0, 0 < b from self_mem_nhdsWithin))).exists
   have hbsq : b ^ 2 < σ := by
-    have hs := Real.sq_sqrt hσ.le
-    nlinarith
+    have hs : (Real.sqrt σ) ^ 2 = σ := Real.sq_sqrt hσ.le
+    have h2 : b ^ 2 < (Real.sqrt σ) ^ 2 := pow_lt_pow_left₀ hbsmall hbpos.le (by norm_num)
+    rwa [hs] at h2
   refine ⟨σ, b ^ 2, sq_pos_of_pos hbpos, hbsq, ?_⟩
   apply exists_open_low_action_lExp_patch S hS T x (sq_pos_of_pos hbpos) hbsq hσinj
   rw [Real.sqrt_sq hbpos.le]
@@ -597,7 +598,7 @@ theorem lintegral_redDensity_image_lExp_anti_of_scalar_lower
     exact D.regular_subset (lExpPosDom_regularity S T x Z hdom ht)
   · intro t ht z
     have ht2 : t ^ 2 ≤ σ := (Real.le_sqrt ht.1.le hσ.le).mp ht.2.le
-    exact hscalar (T - t ^ 2) ⟨by linarith, sub_le_self _ (sq_nonneg t)⟩ z
+    exact hscalar (T - t ^ 2) ⟨by linarith only [ht2], sub_le_self _ (sq_nonneg t)⟩ z
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman
 
@@ -806,7 +807,7 @@ theorem lintegral_redDensity_image_lExp_le_volume_add_gaussian_tail
         have hh := mul_le_mul_of_nonneg_right
           (lReducedJacobian_le_gaussian_at_minimizing_time_of_bdd S hS T x (hmin Z (hAU hZ.1))
             (hnconj Z (hAU hZ.1)) (hbdd Z (hAU hZ.1))) (lSourceDensity_pos S T x).le
-        simpa only [J, mul_assoc, mul_left_comm, mul_comm] using hh
+        simpa only [J, mul_assoc, mul_comm (lSourceDensity S T x)] using hh
       _ ≤ _ := lintegral_mono_set (fun Z hZ => by
         exact lt_of_not_ge (show ¬ Real.sqrt ((S.base.metric T).inner x Z Z) ≤ R from hZ.2))
   rw [← lintegral_lReducedJacobian_eq_on_nonconjugate_family S hS T x hU

@@ -815,15 +815,17 @@ theorem distinct_pole_initializer_receives_half_clock_bootstrap_support
     rw [hmv] at hbootstrapReal
     have hh := (div_lt_iff₀ hv.1).mp hbootstrapReal
     linarith only [hh]
-  obtain ⟨_Lsupport, _hcostSupport, _hLbound, _hLact, _hinside,
-      gamma, _hgamma, _hgammaAC, _hgammaInt, _hstart, hEnd,
-      _hnodes, _hattain, _hcross, U, F, _hU, _hqU, _hFC2, _hFcontact,
-      _hupper, _hgradient, _hclockJet, _hlap, _hfiniteSupport, _hlocalMin,
-      W, _hWcontact, _hWspace, _hWtime, _hWmin, _hWdiff, _hWlap, _hWheat,
-      _hStage, _hMv, _hmv, _hNear, psi, d, hpsiContact, hpsiUpper, hpsiDeriv, hd⟩ :=
+  obtain ⟨_Lsupport, _hcostSupport, _hLbound, _hLact, _hinside, hsupportTail1⟩ :=
     hSupport H parameters hm hR hε hrecent hδ hneck records identification t hderiv
       p x r A hr hA hT hseedAgain htest aSeed hSeedTime hSeedClock seedTrace hfit
       a has hat v hv.1 hvE.le hhalf hclock hpole hpast hwindow q hminimum hbootstrap
+  obtain ⟨gamma, _hgamma, _hgammaAC, _hgammaInt, _hstart, hEnd, hsupportTail2⟩ := hsupportTail1
+  obtain ⟨_hnodes, _hattain, _hcross, U, F, hsupportTail3⟩ := hsupportTail2
+  obtain ⟨_hU, _hqU, _hFC2, _hFcontact, _hupper, _hgradient, hsupportTail4⟩ := hsupportTail3
+  obtain ⟨_hclockJet, _hlap, _hfiniteSupport, _hlocalMin, W, hsupportTail5⟩ := hsupportTail4
+  obtain ⟨_hWcontact, _hWspace, _hWtime, _hWmin, _hWdiff, _hWlap, hsupportTail6⟩ := hsupportTail5
+  obtain ⟨_hWheat, _hStage, _hMv, _hmv, _hNear, hsupportTail7⟩ := hsupportTail6
+  obtain ⟨psi, d, hpsiContact, hpsiUpper, hpsiDeriv, hd⟩ := hsupportTail7
   exact ⟨hv.1, hvE.le, hhalf, hvFinite,
     a, has, hat, hclock, hstage, hpast, q, L, hcost, hminimum, hbootstrap,
     psi, d, hpsiContact, hpsiUpper, hpsiDeriv, hd⟩

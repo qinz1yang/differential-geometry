@@ -407,7 +407,7 @@ private theorem inner_mfderiv_busemannProdDiffeomorph_inl_eq
     have hv := mfderiv_busemannProdDiffeomorph (I := I) g hEnorm hγ hd hRic e z t v 0
     have hw := mfderiv_busemannProdDiffeomorph (I := I) g hEnorm hγ hd hRic e z t w 0
     simp only [zero_smul, sub_zero] at hv hw
-    rw [hv, hw]
+    refine (congrArg₂ (fun a b ↦ g.inner (Φ (z, t)) a b) hv hw).trans ?_
     change g.inner
         (busemannFlow (I := I) g hEnorm hγ hd hRic (-t) z.1) _ _ =
       (busemannLevelMetric (I := I) g hEnorm hγ hd hRic e).inner z v w
@@ -520,7 +520,7 @@ private theorem inner_mfderiv_busemannProdDiffeomorph_inr_eq
           (-r) • gradFun (I := I) g b
             (busemannFlow (I := I) g hEnorm hγ hd hRic (-t) z.1) := by
       rw [hr, hι0, hF0, zero_sub, neg_smul]
-    rw [hs', hr']
+    refine (congrArg₂ (fun a b ↦ g.inner (Φ (z, t)) a b) hs' hr').trans ?_
     change g.inner
         (busemannFlow (I := I) g hEnorm hγ hd hRic (-t) z.1)
         ((-s) • gradFun (I := I) g b
@@ -700,7 +700,7 @@ private theorem inner_mfderiv_busemannProdDiffeomorph_inl_inr_eq
         (hlevelI.contMDiffAt.mdifferentiableAt (by simp)) v
       rw [hlevelValue, mfderiv_const] at hchain
       exact hchain.symm
-    rw [hv, hs']
+    refine (congrArg₂ (fun a b ↦ g.inner (Φ (z, t)) a b) hv hs').trans ?_
     change g.inner (F z.1) (mfderiv I I F z.1 u)
         ((-s) • gradFun (I := I) g b (F z.1)) = 0
     rw [(g.inner _ _).map_smul, smul_eq_mul,

@@ -274,12 +274,12 @@ theorem linearizedRicciConnectionDifferenceOrderOneKernel_fiberNormSq_le
   have hsum : riemannianFiberNormSq (I := I) (M := M) g 3 4 x
       (A0 + A1 + A2 + A3 + A4) ≤ 46 * Q := by
     have h01' : riemannianFiberNormSq (I := I) (M := M) g 3 4 x
-        (A0 + A1) ≤ 4 * Q := by linarith
+        (A0 + A1) ≤ 4 * Q := by linarith only [h01, h0, h1]
     have h012' : riemannianFiberNormSq (I := I) (M := M) g 3 4 x
-        (A0 + A1 + A2) ≤ 10 * Q := by linarith
+        (A0 + A1 + A2) ≤ 10 * Q := by linarith only [h012, h01', h2]
     have h0123' : riemannianFiberNormSq (I := I) (M := M) g 3 4 x
-        (A0 + A1 + A2 + A3) ≤ 22 * Q := by linarith
-    linarith
+        (A0 + A1 + A2 + A3) ≤ 22 * Q := by linarith only [h0123, h012', h3]
+    linarith only [h01234, h0123', h4]
   rw [oneKer_split (I := I) (M := M) g gm,
     SmoothCcTensor.toSection_neg]
   change riemannianFiberNormSq (I := I) (M := M) g 3 4 x
@@ -323,7 +323,7 @@ private theorem one_insert_riemannianFiberNormSq
         ((Module.finrank Real E : Real) *
           riemannianFiberNormSq (I := I) (M := M) g 1 2 x
             (A.toSection x)) :=
-      mul_le_mul_of_nonneg_left hinner (by positivity)
+      mul_le_mul_of_nonneg_left hinner (Nat.cast_nonneg (Module.finrank Real E))
     _ = (Module.finrank Real E : Real) ^ 2 *
         riemannianFiberNormSq (I := I) (M := M) g 1 2 x
           ((connectionDifferenceSection (I := I) gm g).toSection x) := by
@@ -359,7 +359,9 @@ theorem linearizedRicciConnectionDifferenceOrderOneCoefficient_fiberNormSq_le (g
   let K : Real := Ct 0 * (46 * d ^ 2 * Ca ^ 2)
   have hK0 : 0 ≤ K := by
     dsimp only [K, d]
-    exact mul_nonneg (hCt0 0) (by positivity)
+    exact mul_nonneg (hCt0 0)
+      (mul_nonneg (mul_nonneg (show (0 : Real) ≤ 46 by norm_num) (sq_nonneg _))
+        (sq_nonneg _))
   refine ⟨Real.sqrt K, Real.sqrt_nonneg _, ?_⟩
   intro gm P htie delta hdelta hdelta0 hPbound x
   let instTens : Bundle.RiemannianBundle
@@ -397,6 +399,8 @@ theorem linearizedRicciConnectionDifferenceOrderOneCoefficient_fiberNormSq_le (g
     simpa only [Tr, iteratedCovGrad_zero, Nat.zero_add, Nat.add_zero,
       Finset.sum_range_one, Combinatorics.antidiagonalTupleGrid_zero,
       mul_one] using hraw
+  have hTr0 : 0 ≤ Tr :=
+    riemannianFiberNormSq_nonneg (I := I) (M := M) g 4 2 x _
   have hcomp := riemannianFiberNormSq_compRS_le_mul
     (I := I) (M := M) g 3 4 2 x
     ((ricciCometricFourTraceCastG0 (I := I) g gm).toSection x)
@@ -406,12 +410,10 @@ theorem linearizedRicciConnectionDifferenceOrderOneCoefficient_fiberNormSq_le (g
   calc
     _ ≤ Tr * Kr := by simpa only [Tr, Kr] using hcomp
     _ ≤ Tr * (46 * Ai) :=
-      mul_le_mul_of_nonneg_left hKr
-        (riemannianFiberNormSq_nonneg (I := I) (M := M) g 4 2 x _)
-    _ ≤ Tr * (46 * (d ^ 2 * Ac)) := by
-      refine mul_le_mul_of_nonneg_left
-        (mul_le_mul_of_nonneg_left hAi (by norm_num)) ?_
-      exact riemannianFiberNormSq_nonneg (I := I) (M := M) g 4 2 x _
+      mul_le_mul_of_nonneg_left hKr hTr0
+    _ ≤ Tr * (46 * (d ^ 2 * Ac)) :=
+      mul_le_mul_of_nonneg_left
+        (mul_le_mul_of_nonneg_left hAi (by norm_num)) hTr0
     _ ≤ (Ct 0) * (46 * (d ^ 2 * Ac)) := by
       exact mul_le_mul_of_nonneg_right hTr
         (mul_nonneg (by norm_num)
@@ -493,17 +495,25 @@ private theorem onePair_point
       _ ≤ (d ^ 2 * delta ^ 2) * (C ^ 2 * q ^ 2) :=
         mul_le_mul hS0 hU0
           (riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 2 x U)
-          (by positivity)
+          (mul_nonneg (sq_nonneg d) (sq_nonneg delta))
       _ = (d * C * delta * q) ^ 2 := by ring
   have hsq := hcs'.trans hprod
-  have hrhs0 : 0 ≤ d * C * delta * q := by positivity
+  have hrhs0 : 0 ≤ d * C * delta * q :=
+    mul_nonneg
+      (mul_nonneg (mul_nonneg (Nat.cast_nonneg (Module.finrank Real E)) hC0) hdelta0)
+      hq0
   change |tensorInnerPointwise (I := I) (M := M) g 0 2 x
       (TensorRSSpace.toModel S) (TensorRSSpace.toModel U)| ≤
     d * C * delta * q
-  nlinarith [sq_abs (tensorInnerPointwise (I := I) (M := M) g 0 2 x
-    (TensorRSSpace.toModel S) (TensorRSSpace.toModel U)),
-    abs_nonneg (tensorInnerPointwise (I := I) (M := M) g 0 2 x
-      (TensorRSSpace.toModel S) (TensorRSSpace.toModel U))]
+  have hsqabs : |tensorInnerPointwise (I := I) (M := M) g 0 2 x
+      (TensorRSSpace.toModel S) (TensorRSSpace.toModel U)| ^ 2 ≤
+      (d * C * delta * q) ^ 2 := by
+    simpa only [sq_abs] using hsq
+  have hle : |tensorInnerPointwise (I := I) (M := M) g 0 2 x
+      (TensorRSSpace.toModel S) (TensorRSSpace.toModel U)| ≤
+      |d * C * delta * q| := by
+    simpa only [abs_abs] using sq_le_sq.mp hsqabs
+  simpa only [abs_of_nonneg hrhs0] using hle
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M] in
@@ -542,8 +552,8 @@ theorem linearizedRicciConnectionDifferenceOrderOne_path_pairing_le (g : SmoothR
   let d : Real := Module.finrank Real E
   let C : Real := d * C0
   let delta0 : Real := 1 / (16 * (1 + C))
-  have hC : 0 ≤ C := mul_nonneg (by positivity) hC00
-  have hden : 0 < 16 * (1 + C) := by positivity
+  have hC : 0 ≤ C := mul_nonneg (Nat.cast_nonneg (Module.finrank Real E)) hC00
+  have hden : 0 < 16 * (1 + C) := by linarith only [hC]
   have hdelta0 : 0 < delta0 := by
     dsimp only [delta0]
     exact one_div_pos.mpr hden

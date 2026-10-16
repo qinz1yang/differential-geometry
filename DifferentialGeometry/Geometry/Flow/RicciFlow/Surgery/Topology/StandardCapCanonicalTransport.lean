@@ -73,10 +73,10 @@ theorem PartialStandardSolution.isEmpty_canonicalWitness_of_time_mul_scalar_lt
   refine ⟨fun K => ?_⟩
   rcases K.exists_backward_window_or_isCompact_connectedComponent with ⟨y, hy, hmem⟩ | hc
   · have h0 := ((mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos _).mp hmem).1
-    have hinv : (S.toSolutionOn.scalar t y)⁻¹ ≤ t := by linarith
+    have hinv : (S.toSolutionOn.scalar t y)⁻¹ ≤ t := by linarith only [h0]
     have hmul := mul_le_mul_of_nonneg_right hinv hy.le
     rw [inv_mul_cancel₀ hy.ne'] at hmul
-    linarith [h y]
+    linarith only [h y, hmul]
   · have hsub : (univ : Set (EuclideanSpace ℝ (Fin 3))) ⊆ connectedComponent x :=
       isPreconnected_univ.subset_connectedComponent (mem_univ x)
     exact noncompact_univ (EuclideanSpace ℝ (Fin 3))
@@ -93,7 +93,7 @@ theorem PartialStandardSolution.exists_pos_time_isEmpty_canonicalWitness
       IsEmpty (CanonicalWitness S.toSolutionOn eps C1 C2 x t) := by
   obtain ⟨b, hb, hbT⟩ := exists_finite_lifetime_window S.lifetime S.lifetime_pos
   obtain ⟨K, hK, hcurv⟩ := S.curvature_bound b hb.le hbT
-  refine ⟨min b (1 / (9 * K + 1)), lt_min hb (by positivity), ?_⟩
+  refine ⟨min b (1 / (9 * K + 1)), lt_min hb (div_pos one_pos (by linarith)), ?_⟩
   intro t ht x eps C1 C2
   apply S.isEmpty_canonicalWitness_of_time_mul_scalar_lt x
   intro y
@@ -111,12 +111,12 @@ theorem PartialStandardSolution.exists_pos_time_isEmpty_canonicalWitness
     change metricScalarAt (S.metric t) y ≤ 9 * K
     have hle : (3 : ℝ) ^ 2 *
         Real.sqrt (normSq0S (S.metric t) y 4 (metricRm04At (S.metric t) y)) ≤ 9 * K := by
-      nlinarith
+      nlinarith only [hrm, hK]
     exact (le_abs_self _).trans (habs.trans hle)
   have htθ : t * (9 * K + 1) ≤ 1 := by
     have h1 := ht.2.trans (min_le_right _ _)
-    rwa [le_div_iff₀ (by positivity)] at h1
+    rwa [le_div_iff₀ (show (0 : ℝ) < 9 * K + 1 by linarith)] at h1
   have htR := mul_le_mul_of_nonneg_left hR hpos.le
-  nlinarith
+  nlinarith only [htR, htθ, hpos]
 
 end DifferentialGeometry.PDE.RicciFlow

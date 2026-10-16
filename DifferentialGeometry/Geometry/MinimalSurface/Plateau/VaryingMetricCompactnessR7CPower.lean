@@ -38,17 +38,22 @@ theorem interior_decay_of_hole_filling_generic_R7C {ε K Λ : ℝ} (hε : 0 < ε
         (∫ z in closedBall b (R / 2 ^ (N + k)), f z) ≤ (K / (1 + K)) ^ k * (ε / 2) := by
   obtain ⟨N, hN⟩ := dyadic_decay_of_hole_filling_R7C (half_pos hε) hK hΛ
   refine ⟨N, fun f hf0 hint hΛf hhole b R hR hbR k => ?_⟩
-  set e : ℕ → ℝ := fun j => ∫ z in closedBall b (R / 2 ^ j), f z with hedef
-  have hrad : ∀ j : ℕ, 0 < R / 2 ^ j := fun j => by positivity
+  let e : ℕ → ℝ := fun j => ∫ z in closedBall b (R / 2 ^ j), f z
+  have hrad : ∀ j : ℕ, 0 < R / 2 ^ j := fun j => div_pos hR (pow_pos (by norm_num) j)
   have hradanti : Antitone fun j : ℕ => R / 2 ^ j := fun i j hij =>
-    div_le_div_of_nonneg_left hR.le (by positivity) (pow_le_pow_right₀ (by norm_num) hij)
+    div_le_div_of_nonneg_left hR.le (pow_pos (by norm_num) i) (pow_le_pow_right₀ (by norm_num) hij)
   have hball : ∀ j : ℕ, closedBall b (R / 2 ^ j) ⊆ closedBall (0 : ℂ) 1 := by
     intro j z hz
     have h1 := mem_closedBall.mp hz
-    have h2 : R / 2 ^ j ≤ R := by simpa using hradanti (Nat.zero_le j)
+    have h2 : R / 2 ^ j ≤ R := by simpa only [pow_zero, div_one] using hradanti (Nat.zero_le j)
     have h3 : ‖z‖ ≤ dist z b + ‖b‖ := by
       simpa only [dist_eq_norm, sub_add_cancel] using norm_add_le (z - b) b
-    exact mem_closedBall.mpr (by rw [dist_zero_right]; linarith)
+    refine mem_closedBall.mpr ?_
+    rw [dist_zero_right]
+    calc ‖z‖ ≤ dist z b + ‖b‖ := h3
+      _ ≤ R + ‖b‖ := add_le_add_left (h1.trans h2) ‖b‖
+      _ = ‖b‖ + R := add_comm R ‖b‖
+      _ ≤ 1 := hbR.le
   have he0 : ∀ j, 0 ≤ e j := fun j => integral_nonneg hf0
   have heanti : Antitone e := fun i j hij =>
     setIntegral_mono_set (hint.mono_set (hball i)) (Eventually.of_forall hf0)
@@ -61,14 +66,14 @@ theorem interior_decay_of_hole_filling_generic_R7C {ε K Λ : ℝ} (hε : 0 < ε
       rw [pow_succ]
       field_simp
     have hann := integral_annulus_eq_sub_closedBall_R7C (b := b)
-      (r := R / 2 ^ (j + 1)) (R := 2 * (R / 2 ^ (j + 1))) (by linarith [hrad (j + 1)])
+      (r := R / 2 ^ (j + 1)) (R := 2 * (R / 2 ^ (j + 1))) (le_mul_of_one_le_left (hrad (j + 1)).le (by norm_num))
       (by rw [← hstep]; exact hint.mono_set (hball j))
     rw [← hstep] at hann
     have hbr : ‖b‖ + 2 * (R / 2 ^ (j + 1)) < 1 := by
       rw [← hstep]
-      linarith [hradanti (Nat.zero_le j), show R / 2 ^ 0 = R by simp]
+      exact lt_of_le_of_lt (add_le_add_right (by simpa only [pow_zero, div_one] using hradanti (Nat.zero_le j)) ‖b‖) hbR
     have h := hhole b (R / 2 ^ (j + 1)) (hrad _) hbr
-      (by rw [← hstep, hann]; linarith)
+      (by rw [← hstep, hann]; exact lt_of_lt_of_le hj (half_le_self hε.le))
     rw [← hstep, hann] at h
     exact h
   exact hN e heanti he0 heΛ hdrop k
@@ -102,13 +107,19 @@ private theorem exists_uniform_energy_power_bound_R7C
   set D : Set ℂ := closedBall (0 : ℂ) 1 with hDdef
   -- 选 `δi`
   set q : ℝ := 2 * α with hqdef
-  have hq : 0 < q := by positivity
+  have hCb1 : (0 : ℝ) < 2 * (Cb + 1) := mul_pos (by norm_num) (add_pos_of_nonneg_of_pos hCb zero_lt_one)
+  have hq : 0 < q := by rw [hqdef]; exact mul_pos (by norm_num) hα
   set t₁ : ℝ := (εh / (2 * (Cb + 1))) ^ q⁻¹ with ht₁def
-  have ht₁ : 0 < t₁ := Real.rpow_pos_of_pos (by positivity) _
+  have ht₁ : 0 < t₁ := Real.rpow_pos_of_pos (div_pos hεh hCb1) _
   have ht₁q : Cb * t₁ ^ q < εh := by
-    rw [ht₁def, Real.rpow_inv_rpow (by positivity) hq.ne']
-    rw [mul_div_assoc', div_lt_iff₀ (by positivity)]
-    nlinarith only [hεh, mul_nonneg hεh.le hCb]
+    rw [ht₁def, Real.rpow_inv_rpow (div_pos hεh hCb1).le hq.ne']
+    rw [mul_div_assoc', div_lt_iff₀ hCb1]
+    have hCb2 : Cb < 2 * (Cb + 1) := by
+      have h : 2 * (Cb + 1) = (Cb + 2) + Cb := by ring
+      rw [h]
+      exact lt_of_lt_of_le (lt_add_of_pos_right Cb (by norm_num)) (le_add_of_nonneg_right hCb)
+    calc Cb * εh = εh * Cb := by ring
+      _ < εh * (2 * (Cb + 1)) := mul_lt_mul_of_pos_left hCb2 hεh
   set A2 : ℝ := 2 ^ Ni + 1 with hA2
   have hA2pos : 1 ≤ A2 := by
     rw [hA2]
@@ -120,27 +131,32 @@ private theorem exists_uniform_energy_power_bound_R7C
     rw [hδidef, le_div_iff₀ (zero_lt_one.trans_le hA2pos)] at hs
     simpa only [mul_comm] using hs
   -- 小能量
+  have hK1 : (0 : ℝ) < 1 + Kh := add_pos zero_lt_one hKh
   have hsmall : ∀ n, N₀ ≤ n → ∀ (x : ℂ) (s : ℝ), 0 < s → s ≤ δi → ‖x‖ + s < 1 →
       (∫ z in closedBall x s, f n z) < εh := by
     intro n hn x s hs hsδ hxs
     by_cases hdeep : ‖x‖ + 2 ^ Ni * s < 1
-    · have h := hdecn n hn x (2 ^ Ni * s) (by positivity) hdeep 0
-      rw [add_zero, mul_div_cancel_left₀ _ (by positivity), pow_zero, one_mul] at h
-      linarith only [h, hεh]
+    · have h := hdecn n hn x (2 ^ Ni * s) (mul_pos (pow_pos (by norm_num) Ni) hs) hdeep 0
+      rw [add_zero, mul_div_cancel_left₀ _ (pow_ne_zero Ni (by norm_num)), pow_zero, one_mul] at h
+      exact lt_of_le_of_lt h (half_lt_self hεh)
     · push Not at hdeep
       have hAs := hδiA s hsδ
       have hAsb : A2 * s ≤ δb := hAs.trans (min_le_left _ _)
       have hAst : A2 * s ≤ t₁ := hAs.trans (min_le_right _ _)
+      have h2N : (2 : ℝ) ^ Ni ≤ A2 := by
+        rw [hA2]
+        exact le_add_of_nonneg_right (by norm_num)
       have h2s : 2 ^ Ni * s < 1 := by
-        have : δb ≤ 1 / 8 := hδb8
-        rw [hA2] at hAsb
-        nlinarith only [hAsb, this, hs]
+        calc 2 ^ Ni * s ≤ A2 * s := mul_le_mul_of_nonneg_right h2N hs.le
+          _ ≤ δb := hAsb
+          _ ≤ 1 / 8 := hδb8
+          _ < 1 := by norm_num
       have hx0 : x ≠ 0 := by
         intro h0
-        rw [h0, norm_zero] at hdeep
-        linarith only [hdeep, h2s]
-      have hx1 : ‖x‖ ≤ 1 := by linarith only [hxs, hs]
-      set c := NormedSpace.normalize x with hc
+        rw [h0, norm_zero, zero_add] at hdeep
+        exact absurd h2s (not_lt_of_ge hdeep)
+      have hx1 : ‖x‖ ≤ 1 := (lt_of_lt_of_le (lt_add_of_pos_right ‖x‖ hs) hxs.le).le
+      let c : ℂ := NormedSpace.normalize x
       have hcs : c ∈ sphere (0 : ℂ) 1 := by
         rw [mem_sphere, dist_zero_right]
         exact NormedSpace.norm_normalize hx0
@@ -150,18 +166,25 @@ private theorem exists_uniform_energy_power_bound_R7C
         refine ⟨?_, ?_⟩
         · have h1 := dist_triangle z x c
           have h2 : dist z x ≤ s := hz
+          have h4 : 1 - ‖x‖ ≤ 2 ^ Ni * s := (sub_le_iff_le_add').mpr hdeep
           rw [mem_closedBall, hA2]
-          nlinarith only [h1, h2, hxc, hdeep]
+          calc dist z c ≤ dist z x + dist x c := h1
+            _ = dist z x + (1 - ‖x‖) := by rw [hxc]
+            _ ≤ s + 2 ^ Ni * s := add_le_add h2 h4
+            _ = (2 ^ Ni + 1) * s := by ring
         · have h3 : ‖z‖ ≤ dist z x + ‖x‖ := by
             simpa only [dist_eq_norm, sub_add_cancel] using norm_add_le (z - x) x
           have h2 : dist z x ≤ s := hz
           rw [hDdef, mem_closedBall, dist_zero_right]
-          linarith only [h3, h2, hxs]
+          calc ‖z‖ ≤ dist z x + ‖x‖ := h3
+            _ ≤ s + ‖x‖ := add_le_add_left h2 ‖x‖
+            _ = ‖x‖ + s := add_comm s ‖x‖
+            _ ≤ 1 := hxs.le
       have hle := setIntegral_mono_set ((hint n).mono_set inter_subset_right)
         (Eventually.of_forall (hf0 n)) (Eventually.of_forall hsub)
-      have hbp := hbpow (⟨n, hn⟩, ⟨c, hcs⟩) (A2 * s) ⟨by positivity, hAsb⟩
+      have hbp := hbpow (⟨n, hn⟩, ⟨c, hcs⟩) (A2 * s) ⟨mul_pos (zero_lt_one.trans_le hA2pos) hs, hAsb⟩
       have hmono : Cb * (A2 * s) ^ q ≤ Cb * t₁ ^ q :=
-        mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (by positivity) hAst hq.le) hCb
+        mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (le_of_lt (mul_pos (zero_lt_one.trans_le hA2pos) hs)) hAst hq.le) hCb
       simp only at hbp
       exact hle.trans_lt (hbp.trans_lt (hmono.trans_lt ht₁q))
   -- half contraction
@@ -175,19 +198,24 @@ private theorem exists_uniform_energy_power_bound_R7C
       have h2 : dist z x ≤ s := hz
       rw [hDdef, mem_closedBall, dist_zero_right]
       linarith only [h3, h2, hxs]
+    have h2half : 2 * (s / 2) = s := by ring
     have hann := integral_annulus_eq_sub_closedBall_R7C (b := x) (r := s / 2) (R := 2 * (s / 2))
-      (by linarith only [hs]) (by rw [show 2 * (s / 2) = s by ring]; exact (hint n).mono_set hxD)
-    rw [show 2 * (s / 2) = s by ring] at hann
+      (le_mul_of_one_le_left (half_pos hs).le (by norm_num)) (by rw [h2half]; exact (hint n).mono_set hxD)
+    rw [h2half] at hann
     have hsm := hsmall n hn x s hs hsδ hxs
     have hnn : 0 ≤ ∫ z in closedBall x (s / 2), f n z :=
       setIntegral_nonneg measurableSet_closedBall (fun z _ => hf0 n z)
-    have hhs := hholen n hn x (s / 2) (by positivity) (by linarith only [hxs])
-      (by rw [show 2 * (s / 2) = s by ring, hann]; linarith only [hsm, hnn])
-    rw [show 2 * (s / 2) = s by ring, hann] at hhs
-    rw [div_mul_eq_mul_div, le_div_iff₀ (by linarith only [hKh])]
-    nlinarith only [hhs]
+    have hhs := hholen n hn x (s / 2) (half_pos hs) (by rw [h2half]; exact hxs)
+      (by rw [h2half, hann]; exact lt_of_le_of_lt (sub_le_self _ hnn) hsm)
+    rw [h2half, hann] at hhs
+    have hmul : (∫ z in closedBall x (s / 2), f n z) * (1 + Kh) ≤ Kh * ∫ z in closedBall x s, f n z := by
+      calc (∫ z in closedBall x (s / 2), f n z) * (1 + Kh)
+          = (∫ z in closedBall x (s / 2), f n z) + Kh * ∫ z in closedBall x (s / 2), f n z := by ring
+        _ ≤ Kh * ∫ z in closedBall x s, f n z := (le_sub_iff_add_le).mp (by rwa [mul_sub] at hhs)
+    rw [div_mul_eq_mul_div, le_div_iff₀ hK1]
+    exact hmul
   -- sup trick
-  set ν : Set ℂ → ℝ := fun S => ⨆ k : ℕ, ∫ z in S ∩ D, f (N₀ + k) z with hνdef
+  let ν : Set ℂ → ℝ := fun S => ⨆ k : ℕ, ∫ z in S ∩ D, f (N₀ + k) z
   have hbdd : ∀ S : Set ℂ, BddAbove (range fun k : ℕ => ∫ z in S ∩ D, f (N₀ + k) z) := by
     intro S
     refine ⟨2 * Λ, ?_⟩
@@ -202,7 +230,7 @@ private theorem exists_uniform_energy_power_bound_R7C
         (Eventually.of_forall (inter_subset_inter_left _ hST)))
       (le_ciSup_of_le (hbdd _) 0 (integral_nonneg (hf0 _)))
       (β := q) (Kb := Cb) (δb := δb) (δi := δi) (θ := Kh / (1 + Kh)) hq hCb hδb hδi
-      (by positivity) (by rw [div_lt_one (by linarith only [hKh])]; linarith only [hKh])
+      (div_nonneg hKh.le (add_nonneg zero_le_one hKh.le)) (by rw [div_lt_one hK1, add_comm]; exact lt_add_of_pos_right Kh zero_lt_one)
       (fun c hc s hs hsb' => ciSup_le fun k => by
         have h := hbpow (⟨N₀ + k, Nat.le_add_right _ _⟩, ⟨c, hc⟩) s ⟨hs, hsb'⟩
         simp only at h
@@ -218,10 +246,14 @@ private theorem exists_uniform_energy_power_bound_R7C
             simpa only [dist_eq_norm, sub_add_cancel] using norm_add_le (z - x) x
           have h2 : dist z x ≤ t := hz
           rw [hDdef, mem_closedBall, dist_zero_right]
-          linarith only [h3, h2, ht, hxs]
-        rw [hxD (s / 2) (by linarith only [hs])]
+          calc ‖z‖ ≤ dist z x + ‖x‖ := h3
+            _ ≤ t + ‖x‖ := add_le_add_left h2 ‖x‖
+            _ ≤ s + ‖x‖ := add_le_add_left ht ‖x‖
+            _ = ‖x‖ + s := add_comm s ‖x‖
+            _ ≤ 1 := hxs.le
+        rw [hxD (s / 2) (half_le_self hs.le)]
         refine (hhalf (N₀ + k) (Nat.le_add_right _ _) x s hs hsδ hxs).trans ?_
-        apply mul_le_mul_of_nonneg_left _ (by positivity)
+        apply mul_le_mul_of_nonneg_left _ (div_nonneg hKh.le (add_nonneg zero_le_one hKh.le))
         calc (∫ z in closedBall x s, f (N₀ + k) z)
             = ∫ z in closedBall x s ∩ D, f (N₀ + k) z := by rw [hxD s le_rfl]
           _ ≤ ν (closedBall x s) := le_ciSup (hbdd _) k)
@@ -276,7 +308,7 @@ theorem eventually_truncated_ball_power_bound_R7C [T3Space M] [SecondCountableTo
   have hWB' : (W : Set M) ⊆ B := subset_closure.trans (hWB.trans interior_subset)
   obtain ⟨εh, Kh, hεh, hKh, hhole⟩ := interior_hole_filling_R7C W Ghat hHR hOW hagree
   obtain ⟨Ni, hNi⟩ := interior_decay_of_hole_filling_generic_R7C hεh hKh
-    (by positivity : (0 : ℝ) ≤ 2 * Λ)
+    (show (0 : ℝ) ≤ 2 * Λ from mul_nonneg (by norm_num) hΛ0)
   obtain ⟨N₀, hN₀⟩ := eventually_atTop.mp (hbev.and (hrel (1 / 2) (by norm_num)))
   -- 每个 `n`：可积性
   have hint : ∀ n, IntegrableOn (f n) D := by
@@ -339,7 +371,7 @@ theorem eventually_truncated_ball_power_bound_R7C [T3Space M] [SecondCountableTo
     fun n hn => hNi (f n) (hf0 n) (hint n) (htot n hn) (hholen n hn)
   -- 边界 power（对 `(n, c)` 一致）
   set δb : ℝ := sb / 2 ^ Kb with hδbdef
-  have hδb : 0 < δb := by positivity
+  have hδb : 0 < δb := div_pos hsb (pow_pos (by norm_num) Kb)
   obtain ⟨α, Cb, hα, _, hCb, hbpow⟩ := exists_radius_power_bound_of_dyadic_decay
     (ι := {n : ℕ // N₀ ≤ n} × sphere (0 : ℂ) 1)
     (fun nc r => ∫ z in closedBall (nc.2 : ℂ) r ∩ D, f nc.1 z) hδb hθb0 hθb1 hεb.le

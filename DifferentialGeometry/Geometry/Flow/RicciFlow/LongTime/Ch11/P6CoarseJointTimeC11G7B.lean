@@ -304,18 +304,25 @@ theorem canonicalLateTimeCore_of_jointD_coarse_C11G7B :
     fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
   obtain ⟨hC, hdec⟩ := Classical.choose_spec
     ((Classical.choose_spec ancientWitness_decoupled_P6P.{u}).2 ε hε hsmall)
-  rw [p6CoarseC_eq_C11GT6.{u} ⟨hε, hsmall⟩]
-  refine ⟨hC, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩
+  have hgoal : 1 ≤ p6CoarseC_C11GT6.{u} ε := by
+    rw [p6CoarseC_eq_C11GT6.{u} ⟨hε, hsmall⟩]
+    exact hC
+  refine ⟨hgoal, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩
+  rw [p6CoarseC_eq_C11GT6.{u} ⟨hε, hsmall⟩] at hC1 hC2 hCt
   intro P g F q hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm hgap hrest
-  exact canonicalLateTimeCore_of_jointWN_exp_C11G7B.{u} epsW_CXOU2.{u} ε hε hsmall hεW hεX hεN
-    hεcone _ hC
+  exact canonicalLateTimeCore_of_jointWN_exp_C11G7B.{u} (C1 := C1) (C2 := C2) (Ctime := Ctime)
+    (P := P) (g := g) (F := F) (q := q)
+    epsW_CXOU2.{u} ε hε hsmall hεW hεX hεN hεcone _ hC
     (false_of_selected_eventInterior_lateHI_cond_kappaOnly_notK_exp_CXOU2.{u} epsW_CXOU2.{u} ε
       hε hsmall hεW hεX hεN hεcone _ hC
       (false_of_selection_eventSlab_lateHI_closed_cond_kappaOnly_exp_CXOU2.{u} epsW_CXOU2.{u} ε
         hε hsmall hεW hεX hεN hεcone _ hC
         (false_of_selection_eventSlab_lateHI_prefix_cond_exp_CXOU2.{u} epsW_CXOU2.{u} ε hε hsmall
           hεW hεX hεN _ hC (hdec ε hε hεW))))
-    hC1 hC2 hCt hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm (hmap ε Ctime₀ T₀ Qt hgap) hrest
+    hC1 hC2 hCt hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm
+    (hmap (C1 := C1) (C2 := C2) (Ctime := Ctime) (P := P) (g := g) (F := F) (q := q)
+      ε Ctime₀ T₀ Qt hgap)
+    hrest
 
 /-- consumer：时间版粗常数形 ⇒ P6TIME 的时间版冻结 joint 逐字（`∃ epsW`、`∃ C` 取闭项）。 -/
 example : type_of% @canonicalLateTimeCore_of_jointD_P6CK.{u} := by

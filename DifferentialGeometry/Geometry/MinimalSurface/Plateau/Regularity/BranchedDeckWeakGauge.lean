@@ -225,7 +225,7 @@ theorem exists_branch_deck_analytic_inverse_gauge
     (closedBall_subset_closedBall (min_le_left _ _)).trans hrΩ
   have hsmall : R * (16 * (C + 1)) ≤ 1 :=
     (le_div_iff₀ (by positivity : 0 < 16 * (C + 1))).mp (min_le_right _ _)
-  have hk : 4 * R * C < 1 / 2 := by nlinarith
+  have hk : 4 * R * C < 1 / 2 := by nlinarith only [hsmall, hR, hC]
   have hAR : AEStronglyMeasurable (fun z : closedBall (0 : ℂ) R => A z)
       (volume.comap ((↑) : closedBall (0 : ℂ) R → ℂ)) :=
     (hAmeas.comp measurable_subtype_coe).aestronglyMeasurable
@@ -237,9 +237,9 @@ theorem exists_branch_deck_analytic_inverse_gauge
     1 + diskCauchyIntegral (fun w : closedBall (0 : ℂ) R => A w * P w) z
   let S : ℂ → ℝ := fun z => fderiv ℝ v z (B z) + q z * v z
   let δ : ℝ := (4 * R * C) / (1 - 4 * R * C)
-  have hden : 0 < 1 - 4 * R * C := by linarith
+  have hden : 0 < 1 - 4 * R * C := by linarith only [hk]
   have hδ0 : 0 ≤ δ := div_nonneg (by positivity) hden.le
-  have hδ : δ < 1 := (div_lt_one hden).mpr (by linarith)
+  have hδ : δ < 1 := (div_lt_one hden).mpr (by linarith only [hk])
   have hnear₀ : ∀ z ∈ closedBall (0 : ℂ) R, ‖P₀ z - 1‖ ≤ δ := by
     intro z hz
     rw [show P₀ z = P ⟨z, hz⟩ from hPrep ⟨z, hz⟩]

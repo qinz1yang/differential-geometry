@@ -228,9 +228,14 @@ private theorem derivative_expression
           r x * mvfderiv I (c : M → Real) x v)) / 2 := by
   have hd (f : C^∞⟮I, M; Real⟯) : MDifferentiableAt I 𝓘(Real) f x :=
     f.contMDiff.mdifferentiableAt (by simp)
-  change mvfderiv I ((κ : M → Real) * ((a : M → Real) * (b : M → Real) - (c : M → Real) * (d : M → Real)) +
-    (((p : M → Real) * (e : M → Real) + (q : M → Real) * (b : M → Real) - (r : M → Real) * (c : M → Real)) *
-      fun _ => (2 : Real)⁻¹)) x v = _
+  have hfun : (fun y => κ y * (a y * b y - c y * d y) +
+      (p y * e y + q y * b y - r y * c y) / 2) =
+      (κ : M → Real) * ((a : M → Real) * (b : M → Real) - (c : M → Real) * (d : M → Real)) +
+        (((p : M → Real) * (e : M → Real) + (q : M → Real) * (b : M → Real) -
+          (r : M → Real) * (c : M → Real)) * fun _ => (2 : Real)⁻¹) := by
+    funext y
+    simp only [Pi.mul_apply, Pi.add_apply, Pi.sub_apply, div_eq_mul_inv]
+  rw [hfun]
   rw [mvfderiv_add ((hd κ).mul (((hd a).mul (hd b)).sub ((hd c).mul (hd d))))
     (((((hd p).mul (hd e)).add ((hd q).mul (hd b))).sub ((hd r).mul (hd c))).mul
       mdifferentiableAt_const), add_apply]
@@ -455,7 +460,11 @@ theorem IsConformalVectorField.laplacian_divergence_add_scalarCurv_mul_divergenc
       rfl) x
   have hd : mvfderiv I (κ : M → Real) x (X x) =
       mvfderiv I (scalarCurv g) x (X x) / 2 := by
-    change mvfderiv I ((scalarCurv g) * fun _ => (2 : Real)⁻¹) x (X x) = _
+    have hκ : (κ : M → Real) = (scalarCurv g) * fun _ => (2 : Real)⁻¹ := by
+      funext y
+      change scalarCurv g y / 2 = scalarCurv g y * (2 : Real)⁻¹
+      rw [div_eq_mul_inv]
+    rw [hκ]
     rw [_root_.mvfderiv_mul ((scalarCurv_contMDiff g).mdifferentiableAt (by simp))
       mdifferentiableAt_const, add_apply, smul_apply, smul_apply, mvfderiv_const]
     simp only [zero_apply, smul_eq_mul, mul_zero, zero_add, div_eq_mul_inv]

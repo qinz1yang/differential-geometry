@@ -96,32 +96,33 @@ theorem hsurvive_of_extendAt_P6D2
   obtain ⟨K₀, hK₀, hev⟩ :=
     RetainedCoreHistory.exists_eventually_isTracedRegion_extendAt_of_scalar_le_along_traces hphi
       hinit hend hGi hrec hqcan hpar hscale hθcap hpinch hslab hat hts hderG hqR hnot
-      (A := A) (T := T) (Q := Q) hA hT (by linarith)
+      (A := A) (T := T) (Q := Q) hA hT (by linarith only [hQ2])
   refine ⟨K₀, hK₀, ?_⟩
   filter_upwards [hev, hRt.eventually_ge_atTop T] with n hn hRtn hball
   rw [hRn n] at hball ⊢
-  have hq0 : 0 < qcan n := lt_of_lt_of_le (by positivity) (hqcan n)
+  have hq0 : 0 < qcan n := lt_of_lt_of_le (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one) (hqcan n)
   have hR0 : 0 < (G n).flow.scalar (t n) (y n) := hq0.trans (hqR n)
   have hTR : T / (G n).flow.scalar (t n) (y n) ≤ t n := by
     rw [div_le_iff₀ hR0]
-    linarith
+    exact hRtn.trans (mul_comm _ _).le
   let uu : Icc (0 : ℝ) ((H n).extendAt (hend n) (G n) (hGi n) (hat n) (hts n)).toHistory.horizon :=
-    ⟨t n - T / (G n).flow.scalar (t n) (y n), by linarith,
+    ⟨t n - T / (G n).flow.scalar (t n) (y n), sub_nonneg.mpr hTR,
       (sub_le_self _ (div_pos hT hR0).le).trans
         ((H n).extendAtTime (hend n) (G n) (hGi n) (hat n) (hts n)).2.2⟩
   have hut : uu ≤ (H n).extendAtTime (hend n) (G n) (hGi n) (hat n) (hts n) := by
     change t n - T / (G n).flow.scalar (t n) (y n) ≤ t n
-    linarith [div_pos hT hR0]
+    exact sub_le_self _ (div_pos hT hR0).le
   have hdin := (H n).derivativeBound_inputs_extendAt (hend n) (G n) (hGi n) (hat n) (hts n)
     hq0.le (hslab n) (hderG n)
   refine hn (ys n) (hys n) uu rfl ?_
   refine RetainedCoreHistory.scalar_le_two_mul_along_backward_traces_of_scalar_le_on_ball
     ((H n).extendAt (hend n) (G n) (hGi n) (hat n) (hts n)) (Ctime := 2 * Ctime)
     (qcan := 2 * qcan n)
-    (T := T) hR0 (by linarith) ?_ rfl hut hdin.1 hdin.2.1 hdin.2.2 ?_ (ys n) hball
+    (T := T) hR0 (by linarith only [hQ2]) ?_ rfl hut hdin.1 hdin.2.1 hdin.2.2 ?_ (ys n) hball
   · push_cast
-    linarith
-  · nlinarith [hqR n]
+    linarith only [hstep]
+  · exact (mul_le_mul_of_nonneg_left (hqR n).le zero_le_two).trans
+      (mul_le_mul_of_nonneg_right hQ2 hR0.le)
 
 /-- **深度延伸（`hextend`）的 `extendAt` 实例** = `depthExtendable_add_of_windowAnchorBound`。 -/
 theorem hextend_of_extendAt_P6D2
@@ -288,7 +289,7 @@ theorem hderiv_of_extendAt_P6D2
   obtain rfl := eq_of_heq hts'
   intro D T _ _
   refine Eventually.of_forall fun n x _ v hvt _ hvlt hreg tr hq => ?_
-  have hq0 : 0 ≤ qcan n := (lt_of_lt_of_le (by positivity) (hqcan n)).le
+  have hq0 : 0 ≤ qcan n := (lt_of_lt_of_le (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one) (hqcan n)).le
   have hdin := (H n).derivativeBound_inputs_extendAt (hend n) (G n) (hGi n) (hat n) (hts n)
     hq0 (hslab n) (hderG n)
   exact ((H n).extendAt (hend n) (G n) (hGi n) (hat n)
@@ -419,14 +420,14 @@ theorem exists_subseq_htraced_extendAt_P6D2
     ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∀ T : ℝ, 0 < T → DepthExtendable Hs ts ys R σ T := by
   have hR : ∀ n, 0 < R n := fun n => by
     rw [hRn n]
-    exact (lt_of_lt_of_le (by positivity) (hqcan n)).trans (hqR n)
+    exact (lt_of_lt_of_le (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one) (hqcan n)).trans (hqR n)
   have hRlim : Tendsto R atTop atTop := by
     refine tendsto_atTop_mono (fun n => ?_) tendsto_natCast_atTop_atTop
     rw [hRn n]
-    linarith [hqcan n, hqR n]
+    exact (le_add_of_nonneg_right zero_le_one).trans ((hqcan n).trans (hqR n).le)
   have hqcan2 : ∀ n, 2 * qcan n ≤ 2 * R n := fun n => by
     rw [hRn n]
-    linarith [hqR n]
+    exact mul_le_mul_of_nonneg_left (hqR n).le zero_le_two
   exact exists_subseq_forall_depthExtendable_P6L Hs ts ys R hR hRlim
     (hsurvive_of_extendAt_P6D2 hphi hinit hend hGi hrec hqcan hpar hscale hθcap hpinch hslab hat
       hts hderG hqR hnot hRt Hs ts ys R hHs hts' hys hRn)

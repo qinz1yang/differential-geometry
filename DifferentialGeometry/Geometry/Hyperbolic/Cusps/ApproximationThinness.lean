@@ -77,28 +77,7 @@ theorem normalizedUniversalCoverCuspCylinderMap_image_tail :
         (ξ : D.centers) (R : ℝ), 0 ≤ R →
         (normalizedUniversalCoverCuspCylinderMap g hg κ hκ x₀ hsec i D ξ) '' {z | R ≤ z.2.val} =
           (normalizedUniversalCoverProjection g hg κ hκ x₀ hsec i) '' Busemann.horoball ξ.val (D.level ξ - R) := by
-  let _ : Inhabited M := ⟨x₀⟩
-  let _ : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  let _ : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace H M
-  let _ : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
-  let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
-  let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-  let gN := scaleMetric (-κ) (neg_pos.mpr hκ) g
-  let ĝ := UniversalCover.liftedMetric (I := I) gN
-  let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
-  let _ : IsManifold I 1 (UniversalCover M) :=
-    IsManifold.of_le (I := I) (M := UniversalCover M) (n := ∞) (by decide)
-  let _ : TopologicalSpace.MetrizableSpace (UniversalCover M) := Manifold.metrizableSpace I (UniversalCover M)
-  let _ : T3Space (UniversalCover M) := inferInstance
-  let _ : Bundle.RiemannianBundle (TangentSpace I : UniversalCover M → Type _) := ⟨ĝ.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle E₃ (TangentSpace I : UniversalCover M → Type _) :=
-    ⟨⟨ĝ.inner, ĝ.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  let _ : EMetricSpace (UniversalCover M) := EMetricSpace.ofRiemannianMetric I (UniversalCover M)
-  let _ : PseudoEMetricSpace (UniversalCover M) :=
-    (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
-  let _ : CompleteSpace (UniversalCover M) := hĝ.complete
-  dsimp only
-  intro i r D ξ R hR
+  intro gN ĝ hĝ i _ _ r D ξ R hR
   let ρ := normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
   let _ : DiscreteTopology ρ.range :=
     discreteTopology_range_normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
@@ -157,28 +136,7 @@ theorem riemannianClosedBallOf_normalizedUniversalCoverCuspCylinderMap_subset_ta
           riemannianClosedBallOf g
             (normalizedUniversalCoverCuspCylinderMap g hg κ hκ x₀ hsec i D ξ (c, t)) (4 * δ) ⊆
             (normalizedUniversalCoverCuspCylinderMap g hg κ hκ x₀ hsec i D ξ) '' {z | R ≤ z.2.val} := by
-  let _ : Inhabited M := ⟨x₀⟩
-  let _ : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  let _ : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace H M
-  let _ : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
-  let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
-  let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-  let gN := scaleMetric (-κ) (neg_pos.mpr hκ) g
-  let ĝ := UniversalCover.liftedMetric (I := I) gN
-  let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
-  let _ : IsManifold I 1 (UniversalCover M) :=
-    IsManifold.of_le (I := I) (M := UniversalCover M) (n := ∞) (by decide)
-  let _ : TopologicalSpace.MetrizableSpace (UniversalCover M) := Manifold.metrizableSpace I (UniversalCover M)
-  let _ : T3Space (UniversalCover M) := inferInstance
-  let _ : Bundle.RiemannianBundle (TangentSpace I : UniversalCover M → Type _) := ⟨ĝ.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle E₃ (TangentSpace I : UniversalCover M → Type _) :=
-    ⟨⟨ĝ.inner, ĝ.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  let _ : EMetricSpace (UniversalCover M) := EMetricSpace.ofRiemannianMetric I (UniversalCover M)
-  let _ : PseudoEMetricSpace (UniversalCover M) :=
-    (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
-  let _ : CompleteSpace (UniversalCover M) := hĝ.complete
-  dsimp only
-  intro i r D ξ c t R δ hR hδ ht
+  intro gN ĝ hĝ i _ _ r D ξ _ _ c t R δ hR hδ ht
   obtain ⟨q, u, hu, rfl⟩ := c
   have hp := normalizedUniversalCoverCuspCylinderMap_apply_mk g hg κ hκ x₀ hsec i D ξ u hu t
   have htimage := normalizedUniversalCoverCuspCylinderMap_image_tail g hg κ hκ x₀ hsec i D ξ R hR
@@ -238,28 +196,7 @@ private theorem exists_depth_volume_closedBall_lt :
         let C := (Quotient.mk (MulAction.orbitRel P H₃)) '' Busemann.horosphere ξ.val (D.level ξ)
         ∀ (c : C) (t : Set.Ici (0 : ℝ)), T ≤ t.val →
           riemannianVolumeMeasure I M g (riemannianClosedBallOf g (e ξ (c, t)) (4 * δ)) < η := by
-  let _ : Inhabited M := ⟨x₀⟩
-  let _ : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  let _ : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace H M
-  let _ : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
-  let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
-  let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-  let gN := scaleMetric (-κ) (neg_pos.mpr hκ) g
-  let ĝ := UniversalCover.liftedMetric (I := I) gN
-  let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
-  let _ : IsManifold I 1 (UniversalCover M) :=
-    IsManifold.of_le (I := I) (M := UniversalCover M) (n := ∞) (by decide)
-  let _ : TopologicalSpace.MetrizableSpace (UniversalCover M) := Manifold.metrizableSpace I (UniversalCover M)
-  let _ : T3Space (UniversalCover M) := inferInstance
-  let _ : Bundle.RiemannianBundle (TangentSpace I : UniversalCover M → Type _) := ⟨ĝ.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle E₃ (TangentSpace I : UniversalCover M → Type _) :=
-    ⟨⟨ĝ.inner, ĝ.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  let _ : EMetricSpace (UniversalCover M) := EMetricSpace.ofRiemannianMetric I (UniversalCover M)
-  let _ : PseudoEMetricSpace (UniversalCover M) :=
-    (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
-  let _ : CompleteSpace (UniversalCover M) := hĝ.complete
-  dsimp only
-  intro i r D hfinite δ hδ η hη
+  intro gN ĝ hĝ i _ _ r D _ hfinite δ hδ η hη
   let ρ := normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
   let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
     (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
@@ -277,7 +214,7 @@ private theorem exists_depth_volume_closedBall_lt :
   obtain ⟨R, hR, hmass⟩ := hall
   refine ⟨R + Real.sqrt (-κ) * (5 * δ),
     add_nonneg hR (mul_nonneg (Real.sqrt_nonneg _) (mul_nonneg (by norm_num) hδ.le)), ?_⟩
-  intro ξ c t ht
+  intro ξ _ _ c t ht
   exact (MeasureTheory.measure_mono
     (riemannianClosedBallOf_normalizedUniversalCoverCuspCylinderMap_subset_tail g hg κ hκ x₀ hsec i D ξ c t R δ hR hδ ht)).trans_lt
       (hmass ξ)

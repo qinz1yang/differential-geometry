@@ -109,9 +109,10 @@ theorem exists_pointed_smooth_carrier_limit_of_almost_nonnegative_sectional_curv
   let _ : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
     ContinuousLinearMap.toNormedAddCommGroup
   let _ : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
-  obtain ⟨a, C, ha, hC, hmain⟩ :=
+  have hseq :=
     exists_pointed_finite_metric_subsequence_of_almost_nonnegative_sectional_curvature.{u}
       n K hn hK hr hv A hA
+  obtain ⟨a, C, ha, hC, hmain⟩ := hseq
   intro P hcomplete hconn
   let _ : ∀ i, TopologicalSpace (P i).M := fun i => (P i).topology
   let _ : ∀ i, ChartedSpace E (P i).M := fun i => (P i).charted
@@ -135,24 +136,29 @@ theorem exists_pointed_smooth_carrier_limit_of_almost_nonnegative_sectional_curv
   let _ : ∀ i, MetricSpace (P i).M := fun i =>
     HopfRinow.riemMetricSpace (I := 𝓙) (M := (P i).M)
   intro hvol hcurv η L hη hL hsec
-  obtain ⟨φ, X, m, hlimit⟩ :=
+  have hlim :=
     hmain P hcomplete hconn (fun _ _ => LinearIsometryEquiv.refl ℝ E)
       hvol hcurv η L hη hL hsec
+  obtain ⟨φ, X, m, hlimit⟩ := hlim
   let _ : MetricSpace X := m
   have hφ := hlimit.1
   have hXp := hlimit.2.1
   have hXc := hlimit.2.2.1
   have hpc := hlimit.2.2.2.1
   have hcc := hlimit.2.2.2.2.1
-  obtain ⟨p, hlayout⟩ := hlimit.2.2.2.2.2
+  have hlayoutPkg := hlimit.2.2.2.2.2
+  obtain ⟨p, hlayout⟩ := hlayoutPkg
   have hGH := hlayout.1
-  obtain ⟨ν, R, ε, F, happrox⟩ := hlayout.2.2.2
-  obtain ⟨q, z, Φ, τ, g, ψ, hcover, b, hcoeff⟩ := happrox.2.2.2
+  have hstructPkg := hlayout.2.2.2
+  obtain ⟨ν, R, ε, F, happrox⟩ := hstructPkg
+  have hdataPkg := happrox.2.2.2
+  obtain ⟨q, z, Φ, τ, g, ψ, hcover, b, hcoeff⟩ := hdataPkg
   have hsign := hcoeff.1
   have h5 := hcoeff.2.2.2.2.2.1
   have h6 := hcoeff.2.2.2.2.2.2.1
   have h7 := hcoeff.2.2.2.2.2.2.2.1
-  obtain ⟨hM, G, hmetric⟩ := hcoeff.2.2.2.2.2.2.2.2.2.2
+  have hmetricPkg := hcoeff.2.2.2.2.2.2.2.2.2.2
+  obtain ⟨hM, G, hmetric⟩ := hmetricPkg
   have hGb := hmetric.1.1
   have hRiem := hmetric.1.2
   let c : ChartedSpace E X :=
@@ -162,15 +168,17 @@ theorem exists_pointed_smooth_carrier_limit_of_almost_nonnegative_sectional_curv
   let _ : IsManifold 𝓙 K X := hM
   let _ : IsManifold 𝓙 1 X :=
     IsManifold.of_le (n := (K : ℕ∞ω)) (by exact_mod_cast (show 1 ≤ K by omega))
-  obtain ⟨𝒜, κ, hatlas⟩ :=
+  have hatlasPkg :=
     Topology.Manifold.SmoothCarrier.exists_of_contDiff_atlas (by omega : 1 ≤ K)
       ψ hcover (fun j d => (h7 j d).1) hM G hRiem
+  obtain ⟨𝒜, κ, hatlas⟩ := hatlasPkg
   have hchart := hatlas.1
   have hst := hatlas.2.1
   have hκ := hatlas.2.2.1
   have hcomp := hatlas.2.2.2.2.2.1
   have hdiff := hatlas.2.2.2.2.2.2.1
-  obtain ⟨G', hcarrier⟩ := hatlas.2.2.2.2.2.2.2.2.2
+  have htailPkg := hatlas.2.2.2.2.2.2.2.2.2
+  obtain ⟨G', hcarrier⟩ := htailPkg
   have hG' := hcarrier.1
   have hRiemdist := hcarrier.2.2.2.2.2.1
   have hdist := hcarrier.2.2.2.2.2.2.1

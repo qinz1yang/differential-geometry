@@ -104,11 +104,11 @@ theorem exists_subseq_windowAnchorBound_at_birth_of_depthExtendable
     (lt_of_lt_of_le (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one)
       (hq n).1).trans (hq n).2
   obtain ⟨hτs0, hτsT, hc0, hcτ, hcmono, hcex⟩ := depth_schedule_facts hT
-  have hcT' : ∀ k : ℕ, ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) *
-      (Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ)) < Tstar := fun k => (hcτ k).trans (hτsT k)
+  have hcT' := fun k => (hcτ k).trans (hτsT k)
   have hcT : ∀ s ∈ Ioc (-Tstar) 0, ∃ k : ℕ, -(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) *
       (Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ))) < s := fun s hs =>
-    (hcex (-s) (by linarith only [hs.1])).imp fun _ hk => by linarith only [hk]
+    (hcex (-s) (by simpa only [neg_neg] using neg_lt_neg hs.1)).imp fun _ hk =>
+      by simpa only [neg_neg] using neg_lt_neg hk
   have hRlim : Tendsto R atTop atTop := tendsto_atTop_mono
     (fun n => ((hq n).1.trans_lt (hq n).2).le)
     (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
@@ -123,7 +123,7 @@ theorem exists_subseq_windowAnchorBound_at_birth_of_depthExtendable
       (fun m => (H (σ m)).toHistory) (fun m => t (σ m)) (fun m => y (σ m))
       (fun m => R (σ m)) (fun m => hRpos (σ m)) hRσ
       (fun k => Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ)) hτs0
-      (fun k => hext _ (hτs0 k) (hτsT k) _ (by positivity))
+      (fun k => hext _ (hτs0 k) (hτsT k) _ (Nat.cast_pos.mpr (Nat.succ_pos (k + 2))))
       hκ hρ (t₀ := fun m => (t (σ m) : ℝ)) hgapσ
       (fun m v z r hv hr hb => hnc (σ m) v z r hv.le hr hb) hphi
       (fun m v hv z => RetainedCoreHistory.curvatureOperatorLowerBoundAt_before_of_eventSlabsPinched
@@ -133,42 +133,23 @@ theorem exists_subseq_windowAnchorBound_at_birth_of_depthExtendable
   obtain ⟨Gl, hGlsol, hGlres⟩ :=
     exists_openClosed_solution_of_compatible_open_cover_of_depth_schedule hT V hVmono hVcover
       Gloc hGsol hGcompat
-  have hGl0 : Gl 0 = P.metric := by
-    apply SmoothRiemannianMetric.ext_inner
-    intro x v w
-    obtain ⟨k, hk⟩ := hVcover x
-    have heq := (hGlres k 0 ⟨neg_nonpos.mpr (hc0 k).le, le_rfl⟩).trans (hG0 k)
-    exact congrArg (fun q : SmoothRiemannianMetric ThreeModel (V k) => q.inner ⟨x, hk⟩ v w) heq
-  have hconvG : ∀ k (K' : Set (V k)), IsCompact K' → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
-      ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ₁ i,
-        ∀ s ∈ Icc (-(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) *
-          (Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ)))) 0,
-        metricDerivNormSupOn K' p
-          (localPullMetric (h k (f (ψ₁ i)) s) (φ k (ψ₁ i) hi) (hφ k (ψ₁ i) hi))
-          ((Gl s).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η := by
-    intro k K' hK' p η hη
-    obtain ⟨j₀, hj₀⟩ := hconv k K' hK' p η hη
-    refine ⟨j₀, fun i hi => ?_⟩
-    obtain ⟨hi', hb⟩ := hj₀ i hi
-    refine ⟨hi', fun s hs => ?_⟩
-    exact (hGlres k s hs).symm ▸ hb s hs
-  have hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ base.metric := h k n } :
-      SolutionOn (I := ThreeModel) (M := W k n)
-        (RealTimeInterval.closed (-(Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ))) 0
-          (neg_nonpos.mpr (hτs0 k).le))) := fun k => (hblock k).mono fun _ hn => hn.2.1
+  have hGl0 : Gl 0 = P.metric :=
+    SmoothRiemannianMetric.ext_inner fun x v w => by
+      obtain ⟨k, hk⟩ := hVcover x
+      exact congrArg (fun q : SmoothRiemannianMetric ThreeModel (V k) => q.inner ⟨x, hk⟩ v w)
+        ((hGlres k 0 ⟨neg_nonpos.mpr (hc0 k).le, le_rfl⟩).trans (hG0 k))
+  have hconvG := fun k (K' : Set (V k)) (hK' : IsCompact K') p (η : ℝ) (hη : 0 < η) =>
+    (hconv k K' hK' p η hη).imp fun j₀ hj₀ i hi =>
+      (hj₀ i hi).imp fun hi' hb s hs => (hGlres k s hs).symm ▸ hb s hs
+  have hsol := fun k => (hblock k).mono fun _ hn => hn.2.1
   let E' : ℕ → Set ℝ := fun m => Iic 0 ∩
     ({s | (t (σ m) : ℝ) ≤ (t (σ m) : ℝ) + s / R (σ m)} ∪
       {s | ∃ i, (t (σ m) : ℝ) + s / R (σ m) =
         (H (σ m)).toHistory.time i})
-  have hEs : ∀ m s, s ≤ 0 → s ∉ E' m →
-      (t (σ m) : ℝ) + s / R (σ m) < (t (σ m) : ℝ) ∧
-        ∀ i, (t (σ m) : ℝ) + s / R (σ m) ≠
-          (H (σ m)).toHistory.time i := by
-    intro m s hs hsE
+  have hEs := fun m s (hs : s ≤ 0) (hsE : s ∉ E' m) => by
     simp only [E', mem_inter_iff, mem_Iic, mem_union, mem_ofPred_eq, not_and, not_or,
       not_exists] at hsE
-    obtain ⟨h1, h2⟩ := hsE hs
-    exact ⟨not_le.mp h1, h2⟩
+    exact And.intro (not_le.mp (hsE hs).1) (hsE hs).2
   have hE' : ∀ m, (E' m \ Icc (-(R (σ m) *
       ((t (σ m) : ℝ) - (t (σ m) : ℝ)))) 0).Finite := by
     intro m
@@ -176,7 +157,6 @@ theorem exists_subseq_windowAnchorBound_at_birth_of_depthExtendable
       R (σ m) *
         ((H (σ m)).toHistory.time i - t (σ m))).subset ?_
     rintro s ⟨⟨hs0, hs⟩, hsI⟩
-    have hs0 : s ≤ 0 := hs0
     have hRm := hRpos (σ m)
     rcases hs with hs | ⟨i, hi⟩
     · refine absurd ⟨?_, hs0⟩ hsI
@@ -184,23 +164,19 @@ theorem exists_subseq_windowAnchorBound_at_birth_of_depthExtendable
       simpa only [sub_self, mul_zero, neg_zero, zero_mul] using
         (le_div_iff₀ hRm).mp hs'
     · refine ⟨i, ?_⟩
-      have : s / R (σ m) =
-          (H (σ m)).toHistory.time i - t (σ m) :=
-        (eq_sub_iff_add_eq).mpr ((add_comm _ _).trans hi)
       change R (σ m) *
         ((H (σ m)).toHistory.time i - t (σ m)) = s
-      rw [← this, mul_div_assoc']
+      rw [← (eq_sub_iff_add_eq).mpr ((add_comm _ _).trans hi), mul_div_assoc']
       exact mul_div_cancel_left₀ s hRm.ne'
   obtain ⟨Dneck, -, hL1⟩ :=
     ObservedHistory.exists_eventually_neckAlternatives_or_isCompact_of_survivor_blocks.{u}
-  obtain ⟨C, hC⟩ : ∃ C : ℝ, C = max 1 (max (2 * |C1|) C2) := ⟨_, rfl⟩
-  have hC1 : 1 ≤ C := hC ▸ le_max_left _ _
-  have hC0 : max (2 * |C1|) C2 ≤ C := hC ▸ le_max_right _ _
-  obtain ⟨qW, hqW⟩ : ∃ qW : ℝ,
-      qW = max 1 ((Real.exp 1 * (C + (Dneck + 2 * ε⁻¹) * Real.sqrt C)) ^ 2) := ⟨_, rfl⟩
+  let C : ℝ := max 1 (max (2 * |C1|) C2)
+  have hC1 : 1 ≤ C := le_max_left _ _
+  have hC0 : max (2 * |C1|) C2 ≤ C := le_max_right _ _
+  let qW : ℝ := max 1 ((Real.exp 1 * (C + (Dneck + 2 * ε⁻¹) * Real.sqrt C)) ^ 2)
   have hqWsq : (Real.exp 1 * (C + (Dneck + 2 * ε⁻¹) * Real.sqrt C)) ^ 2 ≤ qW :=
-    hqW ▸ le_max_right _ _
-  have hqWs : 1 ≤ qW := hqW ▸ le_max_left _ _
+    le_max_right _ _
+  have hqWs : 1 ≤ qW := le_max_left _ _
   have hqs' : ∀ m, q (σ m) ≤ R (σ m) * qW := fun m =>
     (hq (σ m)).2.le.trans (le_mul_of_one_le_right (hRpos (σ m)).le hqWs)
   have hW := hL1 (Hs := fun m => (H (σ m)).toHistory) (ts := fun m => t (σ m))
@@ -222,7 +198,7 @@ theorem exists_subseq_windowAnchorBound_at_birth_of_depthExtendable
       obtain ⟨a, hat, ha, fs, hfs, -, -, -, hp⟩ := hn.2.2.2.1
       exact ⟨a, hat, ha, fs, hfs, hp⟩) (E := E')
     (Ct := (Ctime : ℝ)) (qD := 1) Ctime.coe_nonneg
-    (qst := fun m => q (σ m)) (fun m => by simpa only [mul_one] using (hq (σ m)).2.le)
+    (qst := fun m => q (σ m)) (fun m => (hq (σ m)).2.le.trans (le_of_eq (mul_one (R (σ m))).symm))
     (fun m v hv hvk p hpq =>
       let inputs := (H (σ m)).derivativeBound_inputs_at_birth
         (hbirth (σ m)) Ctime (q (σ m))
@@ -249,7 +225,7 @@ theorem exists_subseq_windowAnchorBound_at_birth_of_depthExtendable
     hconn hV hVF hφF
     (fun k => by
       filter_upwards [hf.tendsto_atTop.eventually (hblock k),
-        hballF ((k + 3 : ℕ) : ℝ) (by positivity)] with j hj hb x hx
+        hballF ((k + 3 : ℕ) : ℝ) (Nat.cast_pos.mpr (Nat.succ_pos (k + 2)))] with j hj hb x hx
       have hx' : x ∈ (W k (f j) : Set _) := hx
       rw [hj.1] at hx'
       exact hb (show riemannianEDistOf _ _ _ ≤ _ from le_of_lt hx'))
@@ -315,7 +291,7 @@ theorem exists_subseq_all_depth_or_maximal_window_at_birth
   let E : (ℕ → ℕ) → ℝ → Prop :=
     ObservedHistory.DepthExtendable (fun n => (H n).toHistory) t y R
   have hRpos : ∀ n, 0 < R n := fun n =>
-    (lt_of_lt_of_le (by positivity) (hq n).1).trans (hq n).2
+    (lt_of_lt_of_le (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one) (hq n).1).trans (hq n).2
   have hbase := exists_subseq_depthExtendable_pos_at_birth_of_initialIdentification
     hεcone hκ hρ hphi hinit hrec hq hRscalar hbirth hne hpar hscale hθcap hpinch
     hlast hslabs hnc hnot hε hεX σ₀ hσ₀

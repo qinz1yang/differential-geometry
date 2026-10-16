@@ -36,10 +36,8 @@ private theorem graph_slope_inclusion
   have h := AddCircle.deriv_scalarH1PiToContinuous g (n := 1) (by omega) (J w)
   have hinc : ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorHsInclusion (g := g) (r := 0) (s := 0)
-        (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ) + 1)) (J w) = K w := by
-    apply PiLp.ext
-    intro i
-    exact tensorHsInclusion_trans_apply (by norm_num) (by norm_num) (w i)
+        (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ) + 1)) (J w) = K w :=
+    PiLp.ext fun i => tensorHsInclusion_trans_apply (by norm_num) (by norm_num) (w i)
   rw [hinc] at h
   rw [h]
   funext x i
@@ -89,10 +87,8 @@ private theorem graph_coefficient_eval_eq_slope
   let K₁ := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
     tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ) + 2))
-  have hfval : C (K (f₀ + v)) = K₁ (f₀ + v) := by
-    apply PiLp.ext
-    intro i
-    exact tensorHsInclusion_trans_apply (by norm_num) (by norm_num) ((f₀ + v) i)
+  have hfval : C (K (f₀ + v)) = K₁ (f₀ + v) :=
+    PiLp.ext fun i => tensorHsInclusion_trans_apply (by norm_num) (by norm_num) ((f₀ + v) i)
   rw [hfval, graph_slope_inclusion g (f₀ + v)]
   have hmem : J v ∈ Metric.closedBall (0 : PiLp 2
       (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R := by
@@ -170,8 +166,8 @@ theorem exists_graphical_curve_shortening_sobolev_solution_of_metric_coefficient
   let B := fun (_ : ℝ) (_ : Metric.closedBall
       (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R) =>
     (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ)))
-  have hA : LipschitzWith Ca (Function.uncurry A) := by
-    clear hg hαeval f₀ J K C
+  have hA : LipschitzWith Ca (fun p : ℝ × Metric.closedBall
+      (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R => A p.1 p.2) := by
     apply LipschitzWith.of_dist_le_mul
     intro p q
     change dist (tensorHsCongrL g 0 0 _ _) (tensorHsCongrL g 0 0 _ _) ≤ _
@@ -181,13 +177,13 @@ theorem exists_graphical_curve_shortening_sobolev_solution_of_metric_coefficient
       exact le_max_right _ _
     simpa only [dist_eq_norm] using ((hα.dist_le_mul p.2 q.2).trans
       (mul_le_mul_of_nonneg_left hd Ca.coe_nonneg))
-  have hB : LipschitzWith 0 (Function.uncurry B) := by
-    clear hA hαeval hg hα A alpha Ca f₀ J K C
+  have hB : LipschitzWith 0 (fun p : ℝ × Metric.closedBall
+      (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R => B p.1 p.2) := by
+    apply LipschitzWith.of_dist_le_mul
     intro p q
-    simp only [Function.uncurry, B, edist_self, ENNReal.coe_zero, zero_mul, le_refl]
+    simp only [B, dist_self, NNReal.coe_zero, zero_mul, le_refl]
   have hA0 : A 0 ⟨0, Metric.mem_closedBall_self hR.le⟩ =
       ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (AddCircle.laplacianPrincipalCoefficient g)) := by
-    clear hA hB hα Ca B K C
     apply graph_coefficient_eq_principal g (alpha ⟨0, Metric.mem_closedBall_self hR.le⟩)
       (fun x => WithLp.toLp 2 (fun i : ι => scalarH1ToContinuous g
         (tensorHsCongrL g 0 0 (by norm_num : ((1 : ℕ) : ℝ) = 1)
@@ -195,11 +191,10 @@ theorem exists_graphical_curve_shortening_sobolev_solution_of_metric_coefficient
     · intro x
       simpa only [add_zero] using hαeval ⟨0, Metric.mem_closedBall_self hR.le⟩ x
     · exact hg
-  obtain ⟨r, hr, hrR, -, -, T, hT, -, u, force,
-      -, hstate, -, hlink, htrace, hderiv, -, hpde⟩ :=
+  obtain ⟨r, hr, hrR, hr1, _, T, hT, hTr, u, force,
+      hu, hstate, hforce, hlink, htrace, hderiv, hnorm, hpde⟩ :=
     circle_shifted_solution_with_radius_le_of_lipschitz_coefficients
       g 1 (by norm_num) f₀ hR hR A B Ca 0 hA hB hA0
-  clear hA hB hA0 hα hg hr
   let field := maximalRegularityDuhamelVectorField (I := 𝓘(ℝ, ℝ))
     (M := AddCircle (1 : ℝ)) (g := g) (r := 0) (s := 0) (a := ((1 : ℕ) : ℝ)) hT 0 force
   let aa := fun t => extendClosedBall hR.le A t (J (field t))
@@ -212,7 +207,7 @@ theorem exists_graphical_curve_shortening_sobolev_solution_of_metric_coefficient
     (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorScaleLaplacian (g := g) (r := 0) (s := 0) ((1 : ℕ) : ℝ)))
     aa bb hlink hderiv hpde
-  clear hpde hderiv
+  clear hu hforce hnorm hpde hr1 hTr hderiv hA hB hA0 hα hg hr
   refine ⟨T, hT, u, htrace, ?_, ?_, ?_⟩
   · intro x
     dsimp only
@@ -224,26 +219,28 @@ theorem exists_graphical_curve_shortening_sobolev_solution_of_metric_coefficient
         (x : AddCircle (1 : ℝ))
     have hcoe := K.coeFn_compLpL (p := 2) (μ := timeMeasure T) field
     have hufun := coeFn_ofContinuousOn u.continuousOn_toFun
-    refine (hpoint.and (hstate.and (hcoe.and hufun))).mono ?_
-    clear hpoint hstate hcoe hufun htrace
-    rintro t ⟨ht, hst, hkt, hut⟩
+    filter_upwards [hpoint, hstate, hcoe, hufun] with t ht hst hkt hut
     have hval : u.toFun t = K (field t) := by
       change u.toFunL2 t = u.toFun t at hut
-      exact hut.symm.trans
-        ((congrArg
-          (fun v : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ))) T => v t)
-          hlink).trans hkt)
-    clear hlink hkt hut
+      rw [hlink] at hut
+      exact hut.symm.trans hkt
     have halpha : ∀ x : ℝ,
         scalarH1ToContinuous g
           (tensorHsInclusion (g := g) (r := 0) (s := 0)
             (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ)) (aa t))
           (x : AddCircle (1 : ℝ)) =
         graphDiffusionCoefficient (WithLp.toLp 2 (deriv (f t) x)) := by
-      simpa only [f, hval, map_add] using
-        graph_coefficient_eval_eq_slope g f₀ (field t) hR.le alpha
-          hαeval (hst.trans hrR) t
+      have he := graph_coefficient_eval_eq_slope g f₀ (field t) hR.le alpha
+        hαeval (hst.trans hrR) t
+      have hf : f t = fun y : ℝ => scalarH1PiToContinuous g
+          (C (K (f₀ + field t))) (y : AddCircle (1 : ℝ)) := by
+        funext y
+        simp only [f, hval, map_add]
+      rw [hf]
+      exact he
     refine ⟨ht.1, fun x => ?_⟩
-    simpa only [halpha x, hbb t, map_zero, ContinuousMap.zero_apply, add_zero] using ht.2 x
+    have hd := ht.2 x
+    rw [halpha x, hbb t, map_zero, map_zero] at hd
+    simpa only [ContinuousMap.zero_apply, add_zero] using hd
 
 end DifferentialGeometry.Analysis.Parabolic

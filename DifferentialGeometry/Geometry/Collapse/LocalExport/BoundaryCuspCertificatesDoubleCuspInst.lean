@@ -253,6 +253,17 @@ private theorem exists_and_map_right {α : Sort _} {p q r : α → Prop}
 private theorem and_map_right {p q r : Prop} (h : p ∧ q) (f : q → r) : p ∧ r :=
   ⟨h.1, f h.2⟩
 
+private theorem exists_exists_and_map_right {α β : Sort _} {p : α → Prop} {q : β → Prop}
+    {r r' : α → β → Prop}
+    (h : ∃ a, p a ∧ ∃ b, q b ∧ r a b) (f : ∀ a b, r a b → r' a b) :
+    ∃ a, p a ∧ ∃ b, q b ∧ r' a b :=
+  h.elim fun a ha => ⟨a, ha.1, ha.2.elim fun b hb => ⟨b, hb.1, f a b hb.2⟩⟩
+
+private theorem exists_and_five_map_right {α : Sort _} {p q s t u r r' : α → Prop}
+    (h : ∃ a, p a ∧ q a ∧ s a ∧ t a ∧ u a ∧ r a) (f : ∀ a, r a → r' a) :
+    ∃ a, p a ∧ q a ∧ s a ∧ t a ∧ u a ∧ r' a :=
+  h.elim fun a ha => ⟨a, ha.1, ha.2.1, ha.2.2.1, ha.2.2.2.1, ha.2.2.2.2.1, f a ha.2.2.2.2.2⟩
+
 /-- **T3B_IDX2 (chapter 14) on an actual standing sequence, in the product branch** (review 54
 §4, no counterfactual): as `lc88_boundary_packets_BFR_doubleCusp_INST2`, with the product
 alternative for each `B n` (labels `0 ≠ 1`, `W n ≅ T² × [0, 1]`); the conclusion contains
@@ -499,18 +510,15 @@ theorem lc88_boundary_packets_BFR_doubleCusp_product_INST2
                 (⋃ i, tsupport (P.toBoundaryCollarPacket.block i)))) := by
   obtain ⟨A, hApos, hseq⟩ := exists_doubleCusp_standing_sequence_product_INST2 K
   refine ⟨A, hApos, ?_⟩
-  refine exists_and_map_right
-    (lc88_boundary_packets_BFR_BCG5_IDX2 K hK A (fun w _ _ => hApos w)) fun δStar hR => ?_
-  refine exists_and_map_right hR fun a₂ hR => ?_
+  refine exists_exists_and_map_right
+    (lc88_boundary_packets_BFR_BCG5_IDX2 K hK A (fun w _ _ => hApos w)) fun δStar a₂ hR => ?_
   intro γ hγ hγ1
   refine exists_and_map_right (hR γ hγ hγ1) fun β₀ hR => ?_
   refine and_map_right hR fun hR => ?_
   intro βc γc hβc hβγ hγc hγc1
-  refine exists_and_map_right (hR βc γc hβc hβγ hγc hγc1) fun σ₀ hR => ?_
-  refine exists_and_map_right hR fun Δ₀ hR => ?_
+  refine exists_exists_and_map_right (hR βc γc hβc hβγ hγc hγc1) fun σ₀ Δ₀ hR => ?_
   intro β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
-  refine exists_and_map_right (hR β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ) fun τ₀ hR => ?_
-  refine exists_and_map_right hR fun bc₀ hR => ?_
+  refine exists_exists_and_map_right (hR β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ) fun τ₀ bc₀ hR => ?_
   intro σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 s b' s' i1 i2 i3 i4 i5 i6 i7 i8
   refine Exists.imp (fun a₀ hR => ?_)
     (hR σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 s b' s' i1 i2 i3 i4 i5 i6 i7 i8)
@@ -525,11 +533,7 @@ theorem lc88_boundary_packets_BFR_doubleCusp_product_INST2
   intro β hβ2 hβ1 hβ1b hβ11 hβ3 ζ cap hζ1 hζ2 hcap
   refine Exists.imp (fun εr hR => ?_) (hR β hβ2 hβ1 hβ1b hβ11 hβ3 ζ cap hζ1 hζ2 hcap)
   refine Exists.imp (fun δ' hR => ?_) hR
-  refine exists_and_map_right hR fun Λ' hR => ?_
-  refine and_map_right hR fun hR => ?_
-  refine and_map_right hR fun hR => ?_
-  refine and_map_right hR fun hR => ?_
-  refine and_map_right hR fun hR => ?_
+  refine exists_and_five_map_right hR fun Λ' hR => ?_
   intro T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S
   obtain ⟨W, hW, g, B, hc, hprod, hvol, hder⟩ := hseq δ₀ hδ₀
   exact ⟨W, hW, g, B, hc, hprod, hvol, hder,

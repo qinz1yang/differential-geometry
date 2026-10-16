@@ -260,6 +260,29 @@ theorem exists_scalar_bound_at_distance_local_O3
   choose H hend t S hS y q ρ hq hqy hΛ hwin hW hderiv hfinal hgrad hpinch hpinchF hnc hρ z hz
     hbad using fun n : ℕ => hcon ((n : ℝ) + K + 1) ((n : ℝ) + K + 1)
       (by linarith only [hn0 n, hK]) (by linarith only [hn0 n, hK])
+  -- The chosen counterexample data are local variables, so the carrier
+  -- `((H n).stage (Fin.last (H n).eventCount)).Carrier` and the open terminal region
+  -- `((S n).restrictIncoming le_rfl (S n).lt le_rfl).terminalRegularOpen` are syntactically
+  -- stuck.  Every `IsManifold ThreeModel _ _` goal produced by the `SolutionFamily` /
+  -- `SmoothRiemannianMetric`/`riemannianEDistOf` API therefore had to be rediscovered through the
+  -- global `OrientedThreeStage.smooth` projection chain at every use site.  Installing the
+  -- recurrent instances once, locally and at both levels the API asks for, lets those goals match a
+  -- local candidate directly.  `IsManifold` is a `Prop`, so this changes elaboration only and
+  -- never the mathematical content.
+  letI stageManifold (n : ℕ) : IsManifold ThreeModel ∞
+      (((H n).stage (Fin.last (H n).eventCount)).Carrier) :=
+    OrientedThreeStage.smooth ((H n).stage (Fin.last (H n).eventCount))
+  letI stageManifoldOne (n : ℕ) : IsManifold ThreeModel 1
+      (((H n).stage (Fin.last (H n).eventCount)).Carrier) :=
+    IsManifold.of_le (I := ThreeModel)
+      (M := (((H n).stage (Fin.last (H n).eventCount)).Carrier)) (n := ∞) (by decide)
+  letI regularManifold (n : ℕ) : IsManifold ThreeModel ∞
+      (((S n).restrictIncoming le_rfl (S n).lt le_rfl).terminalRegularOpen) := inferInstance
+  letI regularManifoldOne (n : ℕ) : IsManifold ThreeModel 1
+      (((S n).restrictIncoming le_rfl (S n).lt le_rfl).terminalRegularOpen) :=
+    IsManifold.of_le (I := ThreeModel)
+      (M := (((S n).restrictIncoming le_rfl (S n).lt le_rfl).terminalRegularOpen))
+      (n := ∞) (by decide)
   have hRy (n : ℕ) : (n : ℝ) + K + 1 ≤ (S n).flow.scalar (t n) (y n) := hΛ n
   have hRpos (n : ℕ) : 0 < (S n).flow.scalar (t n) (y n) := by
     linarith only [hRy n, hn0 n, hK]

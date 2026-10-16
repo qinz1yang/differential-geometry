@@ -107,14 +107,14 @@ theorem egp02_zero_lc73_inputs_ZERO_BAUGP
       ((P.zero.zero k hk).radial y)) ∩ ball i (20 * Δ * ρ i)).Nonempty) :
     ∀ x ∈ ball i (20 * Δ * ρ i), (P.zero.zero k hk).radius / 10 ≤ dist k x ∧
       dist k x ≤ 10 * (P.zero.zero k hk).radius ∧ Λz' ≤ (P.zero.zero k hk).radius / ρ x := by
-  have hΔ0 : 0 < Δ := by linarith
-  have hT0 : 0 < T := by nlinarith
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
+  have hT0 : 0 < T := by linarith only [hΔ, hT]
   have hsmall : 2 * (20 * Δ / T) + 2 * (20 * Δ * Λ) ≤ 1 / 40 := by
     have hq : 20 * Δ / T ≤ 1 / 80000000 := by
       rw [div_le_iff₀ hT0]
-      nlinarith
-    have hΛ1 : 20 * Δ * Λ ≤ 1 / 5000000000 := by nlinarith
-    linarith
+      linarith only [hT]
+    have hΛ1 : 20 * Δ * Λ ≤ 1 / 5000000000 := by linarith only [hLΛ]
+    linarith only [hq, hΛ1]
   exact zero_lc73_inputs_ZERO_BAUGP P hΛ he hT0 i (by positivity) hsmall hΛz hk hmeet
 
 
@@ -144,9 +144,9 @@ theorem egp03_zero_supplier_ZERO_BAUGP {Δ ν E : ℝ} (hΔ : 1 ≤ Δ) (hν : 0
   set H : ℝ := 600 * Δ with hH
   set τz : ℝ := min (E / 100) (1 / (2 * (H + 1))) with hτz
   obtain ⟨hτ0, hτ1, ha0, ha, ha2, hτE, hHτ⟩ :=
-    zero_alignment_parameters_ZERO (by rw [hH]; linarith) hE hτz
+    zero_alignment_parameters_ZERO (by rw [hH]; linarith only [hΔ]) hE hτz
   obtain ⟨σ, η, hσ, hσ1, hη, hsupp⟩ :=
-    zero_raw_alignment_ZERO_BAUGP (k := 1) le_rfl (by norm_num) hτ0 hτ1 hν (by linarith) ha0 ha ha2
+    zero_raw_alignment_ZERO_BAUGP (k := 1) le_rfl (by norm_num) hτ0 hτ1 hν (by linarith only [hν1]) ha0 ha ha2
   have hH1 : 0 < 1 / (2 * (H + 1)) := by positivity
   refine ⟨σ⁻¹, min η (min (σ / 3) (min (1 / (2 * (H + 1))) (1 / 10000000))), inv_pos.mpr hσ,
     lt_min hη (lt_min (by positivity) (lt_min hH1 (by norm_num))), ?_⟩
@@ -155,20 +155,20 @@ theorem egp03_zero_supplier_ZERO_BAUGP {Δ ν E : ℝ} (hΔ : 1 ≤ Δ) (hν : 0
   have hri := hρ i
   have hbσ : 3 * b ≤ σ := by
     have := hb.trans ((min_le_right _ _).trans (min_le_left _ _))
-    linarith
+    linarith only [this]
   have hbH0 : b ≤ 1 / (2 * (H + 1)) :=
     hb.trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))
   have hbH : b * (2 * (H + 1)) ≤ 1 := by
-    rw [le_div_iff₀ (by linarith)] at hbH0
-    linarith
+    rw [le_div_iff₀ (by linarith only [hH, hΔ])] at hbH0
+    exact hbH0
   have hb6 : b < 1 / 1000000 := by
     have := hb.trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _)))
-    linarith
+    linarith only [this]
   have hβη : β 1 ≤ η := hβ1.trans (min_le_left _ _)
   -- the zero shell at `i` (EGP02's reference ball)
   have hii : i ∈ ball i (20 * Δ * ρ i) := mem_ball_self (by have := hρ i; positivity)
   obtain ⟨h1, h2, -⟩ := egp02_zero_lc73_inputs_ZERO_BAUGP P hΛ hΔ hLΛ he hT
-    (Λz' := 0) (by linarith) i hk hmeet i hii
+    (Λz' := 0) (by linarith only [hΔ, hT]) i hk hmeet i hii
   -- EGP01: no normalized `(2, ν)`-splitting at the edge centre
   have hno : ¬ @HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) i 2 ν :=
     @not_hasEuclideanSplitting_two_of_isEdgePoint.{0, 0, 0} X
@@ -179,15 +179,15 @@ theorem egp03_zero_supplier_ZERO_BAUGP {Δ ν E : ℝ} (hΔ : 1 ≤ Δ) (hν : 0
     (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ _ i (WithLp.toLp 2 ((0 : ℝ), q)) b f
     (realProdIso_SGP Y) (WithLp.toLp 2 ((0 : E1), q)) (realProdIso_SGP_zero q)
   obtain ⟨A₀, hA₀, hal⟩ := hsupp X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ P hLc hβη i k
-    (P.toLocalPacketsOnB.edgeB_centre_mem_U₁_BCNT (by linarith) hi) hk h1 h2 hno Y q hbσ ψ
+    (P.toLocalPacketsOnB.edgeB_centre_mem_U₁_BCNT (by linarith only [hΔ]) hi) hk h1 h2 hno Y q hbσ ψ
   obtain ⟨a₀, ha₀, hlin⟩ := coisometry_fin_one_SGP A₀ hA₀
   refine ⟨a₀, ha₀, fun x hx => ?_⟩
   have hxR : (ρ i)⁻¹ * dist x i < H := by
     rw [inv_mul_lt_iff₀ hri]
     have : dist x i < 600 * Δ * ρ i := hx
     rw [hH]
-    linarith
-  have hui := abs_fst_le_of_kla_ZERO hri f (by rw [hH]; linarith) hbH hxR
+    linarith only [this]
+  have hui := abs_fst_le_of_kla_ZERO hri f (by rw [hH]; linarith only [hΔ]) hbH hxR
   rw [hf x] at hui
   have hψx : (@KleinerLottApprox.toFun X _ (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ b
       ψ x).fst = realFinOneIso_SGP (edgeRaw_KA3_BAUGP P.toLocalPacketsOnB i x) := by
@@ -274,6 +274,23 @@ private theorem radial_alignment_increment (c a dx dy di ux uy : ℝ) :
       (c * (dy - di) - a * uy) - (c * (dx - di) - a * ux) := by
   ring
 
+private theorem rescale_unit_product (r d : ℝ) (hr : r ≠ 0) (hd : d ≠ 0) :
+    r / d * (r⁻¹ * d) = 1 := by
+  field_simp [hr, hd] <;> ring
+
+private theorem rescale_radius_cancel (R r c z : ℝ) (hR : R ≠ 0) (hr : r ≠ 0) :
+    R / r * (c * R⁻¹ * z) = c * (r⁻¹ * z) := by
+  field_simp [hR, hr] <;> ring
+
+private theorem rescale_radial_increment (R r dy dx uy ux : ℝ) (hR : R ≠ 0) (hr : r ≠ 0) :
+    R / r * (dy - dx) - r⁻¹ * (uy - ux) =
+      R / r * ((dy - R⁻¹ * uy) - (dx - R⁻¹ * ux)) := by
+  field_simp [hR, hr] <;> ring
+
+private theorem rescale_error_factor (R r c z : ℝ) (hR : R ≠ 0) (hr : r ≠ 0) :
+    c * (r⁻¹ * z) = R / r * (c * (R⁻¹ * z)) := by
+  field_simp [hR, hr] <;> ring
+
 /-- **The original edge test in physical form.** For `x ∈ B(j, 100Δρ(j))`, `y ∈ B(j, 1000Δρ(j))`
 with `d(x, y) > 100Δρ(j)` and a minimizing initial velocity `v` from `x` to `y` (as produced by
 `exists_rescaled_minimizing_SGP2_BAUGP`): `|dη_j(v) − (u_j(y) − u_j(x))| < σ ρ(j)⁻¹ d(x, y)`. -/
@@ -303,12 +320,14 @@ theorem EdgeFamilyOn.test_phys_KC3_BAUGP (F : EdgeFamilyOn X g hmetric ρ hρ β
   have hy' : (ρ j)⁻¹ * dist y j < 1000 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 hr hy
   have hxy' : 100 * Δ < (ρ j)⁻¹ * dist x y := by
     rw [lt_inv_mul_iff₀ hr]
-    linarith
+    linarith only [hxy]
   have hd : 0 < dist x y := hL.trans hxy
   set d := dist x y with hddef
   set r := (ρ j)⁻¹ * d with hrdef
-  have hrpos : 0 < r := by positivity
-  have hct : ρ j / d * r = 1 := by rw [hrdef]; field_simp
+  have hrpos : 0 < r := mul_pos (inv_pos.mpr hr) hd
+  have hct : ρ j / d * r = 1 := by
+    rw [hrdef]
+    exact rescale_unit_product _ _ hr.ne' hd.ne'
   have hcr : ρ j / d = r⁻¹ := by
     rw [hrdef]
     exact rescale_length_inverse _ _ hr.ne' hd.ne'
@@ -388,7 +407,7 @@ theorem egp04_zero_saturation_KC3_BAUGP
         a₀ * mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord_BAUGA i) x v := by
   let D₀ := mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x
   let Dᵢ := mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord_BAUGA i) x
-  have hΔ0 : 0 < Δ := by linarith only [hΔ]
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
   have hri := hρ i
   have hrx := hρ x
   have hE0 : 0 ≤ E := (abs_nonneg _).trans (hal i (mem_ball_self (by positivity))).le
@@ -401,7 +420,8 @@ theorem egp04_zero_saturation_KC3_BAUGP
     rw [le_inv_comm₀ (by positivity) hb0]
     simpa only [one_div] using hbL
   have hbΔ : b * (1000 * (1000000 * Δ)) ≤ 1 := by
-    rw [le_div_iff₀ (by positivity)] at hbL
+    rw [le_div_iff₀ (mul_pos (by norm_num : (0 : ℝ) < 1000)
+      (mul_pos (by norm_num : (0 : ℝ) < 1000000) hΔ0))] at hbL
     exact hbL
   have hbb : b ≤ b * Δ := le_mul_of_one_le_right hb0.le hΔ
   have hb1 : 5 * b ≤ Δ := by linarith only [hbΔ, hbb, hΔ]
@@ -531,18 +551,19 @@ theorem egp04_zero_derivative_KC3_BAUGP
     egp04_zero_saturation_KC3_BAUGP P hΔ hζ0 hζL hbL hi hk ha₀ hal hx h1 h2 hΛz hdiff hρx1 hρx2
   have hri := hρ i
   have hrx := hρ x
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
   have hbΔ : b * (1000 * (1000000 * Δ)) ≤ 1 := by
-    rw [le_div_iff₀ (by positivity)] at hbL
-    linarith
+    rw [le_div_iff₀ (mul_pos (by norm_num : (0 : ℝ) < 1000)
+      (mul_pos (by norm_num : (0 : ℝ) < 1000000) hΔ0))] at hbL
+    exact hbL
   have hb5 : 5 * b ≤ Δ := by
     have hbb : b ≤ b * Δ := le_mul_of_one_le_right hb0.le hΔ
-    linarith
+    linarith only [hbΔ, hbb, hΔ]
   obtain ⟨F, hFdef⟩ : ∃ F : ℝ, F = (3 * (7 * b / 4) + 2 * E) / (400 * Δ - 4 * b) := ⟨_, rfl⟩
   rw [← hFdef] at hf hh
   have hF0 : 0 ≤ F := by
     rw [hFdef]
-    exact div_nonneg (by linarith) (by linarith)
+    exact div_nonneg (by linarith only [hb0, hE0]) (by linarith only [hΔ, hb5])
   have hFθ : F ≤ 9 * (θ ^ 2 / 10 ^ 8) := by
     rw [hFdef]
     exact zero_frac_budget_KC3 hΔ hb5 hb0.le hbθ hE
@@ -571,16 +592,17 @@ theorem egp04_zero_derivative_KC3_BAUGP
     rw [smul_apply, smul_eq_mul, abs_mul, abs_of_pos hs0, sqrt_inv_sq_mul_KC2 hri]
     have hk' : (P.zero.zero k hk).radius / ρ i *
         ((1 + ζ) * (P.zero.zero k hk).radius⁻¹ * Real.sqrt (g.inner x z z)) =
-        (1 + ζ) * ((ρ i)⁻¹ * Real.sqrt (g.inner x z z)) := by field_simp
+        (1 + ζ) * ((ρ i)⁻¹ * Real.sqrt (g.inner x z z)) :=
+      rescale_radius_cancel _ _ _ _ hR0.ne' hri.ne'
     calc (P.zero.zero k hk).radius / ρ i *
           |mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x z|
         ≤ (P.zero.zero k hk).radius / ρ i *
           ((1 + ζ) * (P.zero.zero k hk).radius⁻¹ * Real.sqrt (g.inner x z z)) :=
           mul_le_mul_of_nonneg_left hb hs0.le
       _ = (1 + ζ) * ((ρ i)⁻¹ * Real.sqrt (g.inner x z z)) := hk'
-      _ ≤ (1 + εs) * ((ρ i)⁻¹ * Real.sqrt (g.inner x z z)) := by
-          gcongr
-          linarith only [hεs, hσc0, hF0]
+      _ ≤ (1 + εs) * ((ρ i)⁻¹ * Real.sqrt (g.inner x z z)) :=
+          mul_le_mul_of_nonneg_right (by linarith only [hεs, hσc0, hF0])
+            (mul_nonneg (inv_pos.mpr hri).le (Real.sqrt_nonneg _))
   have hDi : ∀ z : TangentSpace 𝓘(ℝ, E3) x,
       |(a₀ • mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord_BAUGA i) x) z| ≤
         (1 + εs) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x z z) := by
@@ -589,9 +611,8 @@ theorem egp04_zero_derivative_KC3_BAUGP
     rw [smul_apply, smul_eq_mul, abs_mul, habs, one_mul]
     have h := P.edgeB.abs_deriv_le_KC2_BAUGP (i := i) (by linarith only [hσc0]) hi hx100 z
     rw [div_self hri.ne', one_mul] at h
-    refine h.trans ?_
-    gcongr
-    linarith only [hεs, hζ0, hF0]
+    exact h.trans (mul_le_mul_of_nonneg_right (by linarith only [hεs, hζ0, hF0])
+      (Real.sqrt_nonneg _))
   have hsat := abs_sub_le_of_common_unit_KC2 g x (c := (ρ i)⁻¹ ^ 2)
     (pow_pos (inv_pos.mpr hri) 2)
     (((P.zero.zero k hk).radius / ρ i) • mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x)
@@ -643,10 +664,10 @@ theorem egp04_zero_value_KC3_BAUGP
   have hA : |R / ρ i * (η x - η i) - (ρ i)⁻¹ * (dist k x - dist k i)| ≤
       εr * ((ρ i)⁻¹ * dist x i) := by
     have he : R / ρ i * (η x - η i) - (ρ i)⁻¹ * (dist k x - dist k i) =
-        R / ρ i * ((η x - R⁻¹ * dist k x) - (η i - R⁻¹ * dist k i)) := by
-      field_simp
-      ring
-    have he2 : εr * ((ρ i)⁻¹ * dist x i) = R / ρ i * (εr * (R⁻¹ * dist x i)) := by field_simp
+        R / ρ i * ((η x - R⁻¹ * dist k x) - (η i - R⁻¹ * dist k i)) :=
+      rescale_radial_increment _ _ _ _ _ _ hR.ne' hri.ne'
+    have he2 : εr * ((ρ i)⁻¹ * dist x i) = R / ρ i * (εr * (R⁻¹ * dist x i)) :=
+      rescale_error_factor _ _ _ _ hR.ne' hri.ne'
     rw [he, he2, abs_mul, abs_of_pos (div_pos hR hri)]
     exact mul_le_mul_of_nonneg_left hd2 (div_pos hR hri).le
   have hC : |a₀ * egpRaw_BAUGP P.edgeB i x - a₀ * P.edgeB.coord_BAUGA i x| < μ * Δ := by
@@ -662,7 +683,7 @@ theorem egp04_zero_value_KC3_BAUGP
         |a₀ * egpRaw_BAUGP P.edgeB i x - a₀ * P.edgeB.coord_BAUGA i x| := abs_add_three _ _ _
     _ < εr * ((ρ i)⁻¹ * dist x i) + E + μ * Δ := by
         have := add_lt_add_of_le_of_lt hA h2
-        linarith
+        linarith only [this, hC]
 
 section Row
 
@@ -701,7 +722,7 @@ theorem egp04_zero_row_BAUGP {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < 
                   a₀ * mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord_BAUGA i) x w| < θ := by
   have hE : (0 : ℝ) < θ ^ 2 / 10 ^ 8 := by positivity
   obtain ⟨Lc, η₃, hLc, hη₃, h3⟩ := egp03_zero_supplier_egpRaw_ZERO_BAUGP hΔ hβ₂ hβ₂1 hE
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
   refine ⟨Lc, min η₃ (min (θ ^ 2 / 10 ^ 8) (1 / (1000 * (1000000 * Δ)))), hLc,
     lt_min hη₃ (lt_min hE (by positivity)), ?_⟩
   intro X mX _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ P hb hs
@@ -712,17 +733,17 @@ theorem egp04_zero_row_BAUGP {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < 
   have hbL : b ≤ 1 / (1000 * (1000000 * Δ)) :=
     hb.trans ((min_le_right _ _).trans (min_le_right _ _))
   have hri := hρ i
-  have hT0 : 0 < T := by
-    have : (0 : ℝ) < 1600 * (1000000 * Δ) := by positivity
-    linarith
+  have hT0 : 0 < T :=
+    lt_of_lt_of_le (show (0 : ℝ) < 1600 * (1000000 * Δ) by positivity) hT
   have hsmall : 2 * (20 * Δ / T) + 2 * (20 * Δ * Λ) ≤ 1 / 40 := by
     have h1 : 20 * Δ / T ≤ 1 / 80000 := by
       rw [div_le_iff₀ hT0]
-      linarith
-    have h2 : 20 * Δ * Λ ≤ 1 / 5000000 := by nlinarith
-    linarith
+      linarith only [hT, hΔ]
+    have h2 : 20 * Δ * Λ ≤ 1 / 5000000 := by linarith only [hLΛ]
+    exact (add_le_add (mul_le_mul_of_nonneg_left h1 (by norm_num : (0 : ℝ) ≤ 2))
+      (mul_le_mul_of_nonneg_left h2 (by norm_num : (0 : ℝ) ≤ 2))).trans (by norm_num)
   obtain ⟨-, hcl⟩ := zero_meeting_clauses_ZERO_BAUGP P hΛ he hT0 i
-    (by positivity : (0 : ℝ) < 20 * Δ) hsmall
+    (mul_pos (by norm_num : (0 : ℝ) < 20) hΔ0) hsmall
   obtain ⟨hball, O, hO, hDO, hsmooth⟩ := hcl k hk hmeet
   have hρL : LipschitzWith (Real.toNNReal Λ) ρ := P.lipschitz_scale
   have hc : ((Real.toNNReal Λ : NNReal) : ℝ) = Λ := Real.coe_toNNReal _ hΛ
@@ -730,17 +751,22 @@ theorem egp04_zero_row_BAUGP {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < 
   · -- the value clause
     have hv := egp04_zero_value_KC3_BAUGP P hi hk ha₀ hal hΔ0 hx
     have hxi : dist x i < 20 * Δ * ρ i := hx
-    have ht0 : 0 ≤ (ρ i)⁻¹ * dist x i := by positivity
-    have ht : (ρ i)⁻¹ * dist x i < 1000000 * Δ := by
-      have h := inv_mul_dist_lt_of_mem_ball_LC87 hri hx
-      linarith
+    have ht0 : 0 ≤ (ρ i)⁻¹ * dist x i := mul_nonneg (inv_pos.mpr hri).le dist_nonneg
+    have ht : (ρ i)⁻¹ * dist x i < 1000000 * Δ :=
+      (inv_mul_dist_lt_of_mem_ball_LC87 hri hx).trans
+        (mul_lt_mul_of_pos_right (by norm_num : (20 : ℝ) < 1000000) hΔ0)
     have hEθ : θ ^ 2 / 10 ^ 8 < θ / 100 := by
-      have : θ ^ 2 < θ := by nlinarith
-      linarith
+      have hsq : θ ^ 2 < θ := by
+        have h := mul_lt_mul_of_pos_left hθ1 hθ
+        rw [mul_one] at h
+        rw [pow_two]
+        exact h
+      linarith only [hsq, hθ]
     exact hv.trans (sgp03_zero_budget_SGP3 hθ (by positivity) ht0 ht hεr hEθ hμΔ)
   · -- the derivative clause
     obtain ⟨h31, h32, h33, h34, h35⟩ := hball x hx
-    have hΛz : Λz ≤ (P.zero.zero k hk).radius / ρ x := by linarith
+    have hΛz : Λz ≤ (P.zero.zero k hk).radius / ρ x :=
+      (show Λz ≤ T / 20 by linarith only [hTz]).trans h35
     have hdiff : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (P.zero.zero k hk).radial x :=
       ((hsmooth.contMDiffAt (hO.mem_nhds (hDO hx))).mdifferentiableAt (by simp))
     have hlip : |ρ x - ρ i| ≤ Λ * dist x i := by
@@ -750,7 +776,7 @@ theorem egp04_zero_row_BAUGP {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < 
     have hxi : dist x i < 95 / 100 * (1000000 * Δ) * ρ i := by
       have : dist x i < 20 * Δ * ρ i := hx
       have hΔρi : 0 < Δ * ρ i := mul_pos hΔ0 hri
-      linarith
+      linarith only [this, hΔρi]
     obtain ⟨hρx1, hρx2⟩ := sgp03_rho_ratio_SGP3 hri hΛ hlip hxi hLΛ
     exact egp04_zero_derivative_KC3_BAUGP P hΔ hθ hθ1 le_rfl hσc hζ0 hζθ hζL hbθ hbL hi hk ha₀ hal hx
       h33 h34 hΛz hdiff hρx1 hρx2

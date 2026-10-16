@@ -103,10 +103,19 @@ private theorem selfAdjoint_reaction_heat_conjugate_iff
   have hQ : (curvatureOperatorReactionSelfAdjoint3 (B x) : V₁ x →L[ℝ] V₁ x) =
       L (curvatureOperatorReactionSelfAdjoint3 (R t x) : V₂ x →L[ℝ] V₂ x) :=
     reaction_conjugate e (R t x) (B x) hB
-  have hsum := (congrArg₂ (fun a b : V₁ x →L[ℝ] V₁ x => a + b) hLap hQ).trans
-    (L.map_add _ _).symm
-  rw [hsum]
-  exact L.toContinuousLinearMap.hasDerivWithinAt_comp_iff_of_injective L.injective
+  have hsum : (rawBundleConnLap g (D.selfAdjoint hD) B x : V₁ x →L[ℝ] V₁ x) +
+        (curvatureOperatorReactionSelfAdjoint3 (B x) : V₁ x →L[ℝ] V₁ x) =
+      L ((rawBundleConnLap g (C.selfAdjoint hC) A x : V₂ x →L[ℝ] V₂ x) +
+        (curvatureOperatorReactionSelfAdjoint3 (R t x) : V₂ x →L[ℝ] V₂ x)) :=
+    (congrArg₂ (fun a b : V₁ x →L[ℝ] V₁ x => a + b) hLap hQ).trans
+      (L.map_add _ _).symm
+  have hcomp := L.toContinuousLinearMap.hasDerivWithinAt_comp_iff_of_injective L.injective
+    (f := fun s => (R s x : V₂ x →L[ℝ] V₂ x))
+    (f' := (rawBundleConnLap g (C.selfAdjoint hC) A x : V₂ x →L[ℝ] V₂ x) +
+      (curvatureOperatorReactionSelfAdjoint3 (R t x) : V₂ x →L[ℝ] V₂ x))
+    (s := J) (x := t)
+  exact Iff.intro (fun h => hcomp.mp (h.congr_deriv hsum))
+    (fun h => (hcomp.mpr h).congr_deriv hsum.symm)
 
 theorem selfAdjoint_reaction_heat_eqOn_conjugate_iff
     (φ : ∀ x, V₁ x ≃ₗᵢ[ℝ] V₂ x)
@@ -158,13 +167,19 @@ theorem selfAdjoint_reaction_heat_eqOn_conjugate_iff
     exact Subtype.ext (hconj t ht y).symm
   have hiff := selfAdjoint_reaction_heat_conjugate_iff φ hφ
     D hD C hC hparallel g R J t hR x
-  rw [← hB]
+  have hderiv : (rawBundleConnLap g (D.selfAdjoint hD) B x : V₁ x →L[ℝ] V₁ x) +
+        (curvatureOperatorReactionSelfAdjoint3 (B x) : V₁ x →L[ℝ] V₁ x) =
+      (rawBundleConnLap g (D.selfAdjoint hD) (Rhat t) x : V₁ x →L[ℝ] V₁ x) +
+        (curvatureOperatorReactionSelfAdjoint3 (Rhat t x) : V₁ x →L[ℝ] V₁ x) :=
+    congrArg (fun f : ∀ y, S₁.fiber y =>
+      (rawBundleConnLap g (D.selfAdjoint hD) f x : V₁ x →L[ℝ] V₁ x) +
+        (curvatureOperatorReactionSelfAdjoint3 (f x) : V₁ x →L[ℝ] V₁ x)) hB
   constructor
   · intro h
     apply hiff.mp
-    exact h.congr (fun s hs => (hconj s hs x).symm) (hconj t ht x).symm
+    exact (h.congr (fun s hs => (hconj s hs x).symm) (hconj t ht x).symm).congr_deriv hderiv.symm
   · intro h
-    exact (hiff.mpr h).congr (fun s hs => hconj s hs x) (hconj t ht x)
+    exact ((hiff.mpr h).congr (fun s hs => hconj s hs x) (hconj t ht x)).congr_deriv hderiv
 
 
 theorem hasDerivWithinAt_selfAdjoint_reaction_heat_conjugate_iff

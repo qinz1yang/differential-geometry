@@ -189,28 +189,16 @@ theorem hbar_tower_S150
     (hat := hlt) A
   let B := prefixTrace_S106 (F.tower.history (sliceIndexR_O3 F s)) (sliceStageR_O3 F s) Y' j
     (hf.trans i.castSucc_lt_succ.le)
-  have htube : ∀ (v : Icc (0 : ℝ) (sliceTowerHistory_CX2 s).horizon)
-        (hav : towerIdx_S137 s j.succ ≤ (sliceTowerHistory_CX2 s).activeStage v)
-        (hvt : (sliceTowerHistory_CX2 s).activeStage v ≤
-          towerIdx_S137 s (Fin.last (sliceHistoryR_O3 F s).eventCount)),
-        v.val ≤ s.time →
-        ∀ q ∈ riemannianBallOf
-          ((sliceTowerHistory_CX2 s).stageMetric ((sliceTowerHistory_CX2 s).activeStage v) v)
-          ((towerTrace_S137 s B).point ((sliceTowerHistory_CX2 s).activeStage v) hav hvt) (60 * r),
-        Real.sqrt (normSq0S
-          ((sliceTowerHistory_CX2 s).stageMetric ((sliceTowerHistory_CX2 s).activeStage v) v) q 4
-          (metricRm04At
-            ((sliceTowerHistory_CX2 s).stageMetric ((sliceTowerHistory_CX2 s).activeStage v) v) q)) ≤ K / r ^ 2 := by
-    intro v hav hvt hvs q hq
-    have hv1 : (sliceTowerHistory_CX2 s).time i.succ ≤ v.val :=
-      ((sliceTowerHistory_CX2 s).time_strictMono.monotone hav).trans
-        ((sliceTowerHistory_CX2 s).activeStage_time_le v)
-    have hlv : restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) l ≤ v := by
-      change l.val ≤ v.val
-      linarith only [hl, ht.1, hv1]
-    exact seed_trace_ball_bound_of_restriction_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s)
-      (hat := hlt) A hbd v hlv hvs q hq
-  exact hbarP j B htube ht U hUb hU hs x z hz hc
+  refine hbarP j B ?_ ht U hUb hU hs x z hz hc
+  intro v hav hvt hvs q hq
+  have hv1 : (sliceTowerHistory_CX2 s).time i.succ ≤ v.val :=
+    ((sliceTowerHistory_CX2 s).time_strictMono.monotone hav).trans
+      ((sliceTowerHistory_CX2 s).activeStage_time_le v)
+  have hlv : restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) l ≤ v := by
+    change l.val ≤ v.val
+    linarith only [hl, ht.1, hv1]
+  exact seed_trace_ball_bound_of_restriction_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s)
+    (hat := hlt) A hbd v hlv hvs q hq
 
 variable {δ : ℝ → ℝ}
 
@@ -401,9 +389,8 @@ theorem hTS_S150 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.R
   have hD3 : 3 < Dcap := by linarith only [hte, hDcap]
   set K₁ : ℝ := K₀S + K₀S / (c₀ * θ) with hK₁
   have hK₁pos : 0 < K₁ := by positivity
-  have hK₀K₁ : K₀S ≤ K₁ := by
-    have : 0 ≤ K₀S / (c₀ * θ) := by positivity
-    exact le_add_of_nonneg_right this
+  have hK₀K₁ : K₀S ≤ K₁ :=
+    le_add_of_nonneg_right (div_nonneg hK₀S.le (mul_pos hc₀ hθ).le)
   set R : ℝ := max (Hp.parameters.neckRadius 0) 1 with hR
   have hRpos : 0 < R := lt_max_of_lt_right one_pos
   set θ₂ : ℝ := min θH (min 1 (9 * K₁ * θ / R ^ 2)) with hθ₂
@@ -452,40 +439,23 @@ theorem hTS_S150 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.R
   let l : Icc (0 : ℝ) s.history.horizon :=
     ⟨s.time - τ * (θ' * ρ) ^ 2, hl0,
       (sub_le_self _ (by positivity)).trans (sliceTop_S8 s).property.2⟩
-  have hlt : l ≤ sliceTop_S8 s := by
-    have h0 : 0 ≤ τ * (θ' * ρ) ^ 2 := by positivity
-    change s.time - τ * (θ' * ρ) ^ 2 ≤ s.time
-    linarith only [h0]
+  have hlt : l ≤ sliceTop_S8 s := sub_le_self _ (mul_nonneg hτ.le (sq_nonneg _))
   have hDc : (Dcap - 1) + 2 ≤ pp.modelRadius := by linarith only [hmr, hD3]
   have hFr' := hFr s hsTf T₀ hTf₀ hT₀b pp records h1 h2 h3 h4 hmr hacc₃ hord hlink
-  have hno' : ¬ ∃ (j : Fin (sliceHistoryR_O3 F s).eventCount)
-      (hj : T₀ - θ ≤ (sliceHistoryR_O3 F s).time j.succ)
-      (hl : j.succ ≤ Fin.last (sliceHistoryR_O3 F s).eventCount)
-      (B : BackwardPointTrace (sliceHistoryR_O3 F s).toHistory j.succ
-        (Fin.last (sliceHistoryR_O3 F s).eventCount) hl
-        (restrictPoint_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (sliceTop_S8 s) q'))
-      (b : ((sliceHistoryR_O3 F s).toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow pp.modelRadius),
-      B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧
-        ‖x.val‖ < (Dcap - 1) + 2 ∧
-        s.time - (sliceHistoryR_O3 F s).time j.succ ≤
-          θ * (((records j hj).static b).neck.scale)⁻¹ :=
-    fun ⟨j, hj, hl, B, b, x, he, hx, hag⟩ =>
-      hnc ⟨j, hj, hl, B, b, x, he, by linarith only [hx], hag⟩
   have hbarP := hbarP_S150 s (Dc := Dcap - 1) (K := K₀S) (c₀ := c₀) records
     (restrictPoint_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (sliceTop_S8 s) q')
     hT₀b hτr hr hτ hc₀ hτK hDc hacc₁ hFr'
     (fun j hj b x hx => hscaleR hacc₂ hord (records j hj) b x
       (by linarith only [hx, hmr, hD3]))
-    (fun j hj B htube b x hx hmem hsc hage' =>
-      hHs s hsTH T₀ hTH₀ hT₀b pp records h1 h2 h3 h4 hmr hacc₄ hord hlink p ρ hρ hρb hev hnn hsec
-        hvol hRb _ hq hnc θ' hθ' (hθ'₂.trans (min_le_left _ _)) τ hτ hτ9 hτK j hj B htube b x hx hmem hsc
-        hage')
-    hno'
+    (hHs s hsTH T₀ hTH₀ hT₀b pp records h1 h2 h3 h4 hmr hacc₄ hord hlink p ρ hρ hρb hev hnn hsec
+      hvol hRb _ hq hnc θ' hθ' (hθ'₂.trans (min_le_left _ _)) τ hτ hτ9 hτK)
+    (fun ⟨j, hj, hl, B, b, x, he, hx, hag⟩ =>
+      hnc ⟨j, hj, hl, B, b, x, he, by linarith only [hx], hag⟩)
   have htr := hSeed s l hlt q' (θ' * ρ) τ hr hτ hexp0 rfl
     (fun v hv => hwin v hv)
     (fun v hv => hseed v hv)
     (fun A _ hbd60 => hbar_tower_S150 s hlt le_rfl A hbd60 hbarP)
-  exact htr.mono_bound (by positivity) (by gcongr)
+  exact htr.mono_bound (div_nonneg hK₀S.le (sq_nonneg _))
+    (div_le_div_of_nonneg_right hK₀K₁ (sq_nonneg _))
 
 end GC.LongTime.Ch12

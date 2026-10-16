@@ -188,6 +188,8 @@ private theorem exists_same_chart_historical_rows_from_survivor_footprints :
       (∀ n, ∀ᶠ i in atTop, Perelman.PhiAlmostNonnegative (S n i)
         (Icc (-2 : ℝ) 0) (Perelman.rescalePinchingFunction (N (i + offset n)).scale phi)) := by
   classical
+  haveI : ∀ (n : ℕ), IsManifold NeckCylinderModel ∞ (neckBuffer (δ n)) := fun n => inferInstance
+  haveI : ∀ (n : ℕ), T2Space (neckBuffer (δ n)) := fun n => inferInstance
   obtain ⟨tail, rfl⟩ : ∃ tail : ℕ → ℕ, offset = fun n => Nat.casesOn n 0 tail := by
     refine ⟨fun n => offset (n + 1), funext ?_⟩
     intro n
@@ -260,7 +262,9 @@ private theorem exists_same_chart_historical_rows_from_survivor_footprints :
       have hhi : t / (O j).scale ≤ 0 := div_nonpos_of_nonpos_of_nonneg ht.2 (O j).scale_pos.le
       have hstart := hstart2 j
       rw [neg_div] at hlo
-      constructor <;> linarith
+      constructor
+      · linarith only [hstart, hlo]
+      · linarith only [hhi]
     have hrowsame : ∀ (an am : ℕ) (hpn : eps an ≤ δ n) (hpm : eps am ≤ δ m),
         an = j → am = j →
         ∀ (Kn : Set ((H an).event (event an)).incoming.terminalRegularOpen)

@@ -165,16 +165,24 @@ def circleCutFactsAt2_OCL (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr))
     A.circleChartedSpace
   have htriv := S.chain.circleProj_trivial_EFE A (R.gaf07_numerics_OCL hT).1
     (R.gaf07_numerics_OCL hT).2
-  let β := Diffeomorph.opensTop_OCL (I := 𝓡 2)
-    (N := (S.closedStagesAt_OCL B hT hεr A zero).A.circle.Base)
   exact S.circleCutFactsAt_OCL B hT hεr A zero Htail
-    (fun c => Opens.comap ⟨β, β.continuous⟩ (Classical.choose (htriv (β c))))
-    (fun c => (Classical.choose_spec (htriv (β c))).1)
-    (fun c => trivPullback_OCL _ S.chain.circleProjC_EFE (S.circleTotal_OCL B hT hεr A zero) β
-      (S.circleTotal_comm_OCL B hT hεr A zero) _
-      (Classical.choose (Classical.choose_spec (htriv (β c))).2))
-    (fun c x => trivPullback_OCL_proj _ _ _ _ _ _ _
-      (Classical.choose_spec (Classical.choose_spec (htriv (β c))).2) x)
+    (fun c => Opens.comap ⟨Diffeomorph.opensTop_OCL (I := 𝓡 2) (N := (S.closedStagesAt_OCL B hT hεr A zero).A.circle.Base), (Diffeomorph.opensTop_OCL (I := 𝓡 2) (N := (S.closedStagesAt_OCL B hT hεr A zero).A.circle.Base)).continuous⟩ (Classical.choose (htriv (Diffeomorph.opensTop_OCL (I := 𝓡 2) (N := (S.closedStagesAt_OCL B hT hεr A zero).A.circle.Base) c))))
+    (fun c => (Classical.choose_spec (htriv (Diffeomorph.opensTop_OCL (I := 𝓡 2) (N := (S.closedStagesAt_OCL B hT hεr A zero).A.circle.Base) c))).1)
+    (fun c => trivPullback_OCL
+      ((S.closedStagesAt_OCL B hT hεr A zero).A.circle.restrictProj
+        (S.closedStagesAt_OCL B hT hεr A zero).cut.circleBaseOpen)
+      S.chain.circleProjC_EFE (S.circleTotal_OCL B hT hεr A zero) (Diffeomorph.opensTop_OCL (I := 𝓡 2) (N := (S.closedStagesAt_OCL B hT hεr A zero).A.circle.Base))
+      (S.circleTotal_comm_OCL B hT hεr A zero)
+      (Classical.choose (htriv (Diffeomorph.opensTop_OCL (I := 𝓡 2) (N := (S.closedStagesAt_OCL B hT hεr A zero).A.circle.Base) c)))
+      (Classical.choose (Classical.choose_spec (htriv (Diffeomorph.opensTop_OCL (I := 𝓡 2) (N := (S.closedStagesAt_OCL B hT hεr A zero).A.circle.Base) c))).2))
+    (fun c x => trivPullback_OCL_proj
+      ((S.closedStagesAt_OCL B hT hεr A zero).A.circle.restrictProj
+        (S.closedStagesAt_OCL B hT hεr A zero).cut.circleBaseOpen)
+      S.chain.circleProjC_EFE (S.circleTotal_OCL B hT hεr A zero) (Diffeomorph.opensTop_OCL (I := 𝓡 2) (N := (S.closedStagesAt_OCL B hT hεr A zero).A.circle.Base))
+      (S.circleTotal_comm_OCL B hT hεr A zero)
+      (Classical.choose (htriv (Diffeomorph.opensTop_OCL (I := 𝓡 2) (N := (S.closedStagesAt_OCL B hT hεr A zero).A.circle.Base) c)))
+      (Classical.choose (Classical.choose_spec (htriv (Diffeomorph.opensTop_OCL (I := 𝓡 2) (N := (S.closedStagesAt_OCL B hT hεr A zero).A.circle.Base) c))).2)
+      (Classical.choose_spec (Classical.choose_spec (htriv (Diffeomorph.opensTop_OCL (I := 𝓡 2) (N := (S.closedStagesAt_OCL B hT hεr A zero).A.circle.Base) c))).2) x)
     hsat
 
 end At

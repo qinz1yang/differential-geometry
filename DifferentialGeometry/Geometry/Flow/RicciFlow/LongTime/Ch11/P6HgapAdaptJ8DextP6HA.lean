@@ -407,11 +407,10 @@ theorem hgapJ8_loc_of_producers_q0kD_P6HA {P : OrientedThreeStage.{u}} {g : P.Me
       (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n) (fun n => ζ Ctime₀ n)
       (fun n => δ₀ Ctime₀ n) (fun n => m₀ Ctime₀ n) hpos.1 hpos.2.1 hpos.2.2.1 hpos.2.2.2
       (fun _ => 0) hP5L hδq hanti
-  have hthr : lateThrJ8_P6WR2 (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n)
-      (fun n => ζ Ctime₀ n) (fun n => δ₀ Ctime₀ n) (fun n => m₀ Ctime₀ n) a₀ records hP5L hδq
-      hanti = Classical.choose hpack := dite_eq_left hpos
-  have hT₀' : ∀ n, Classical.choose hpack n ≤ T₀ n :=
-    fun n => (congrFun hthr n).ge.trans (hT₀ n)
+  have hT₀' : ∀ n, Classical.choose hpack n ≤ T₀ n := fun n => by
+    have h := hT₀ n
+    simp only [lateThrJ8_P6WR2, dif_pos hpos] at h
+    exact h
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
@@ -470,12 +469,11 @@ theorem hgapJ8_loc_of_producers_q0kD_P6HA {P : OrientedThreeStage.{u}} {g : P.Me
   have hJ6 := hK p (fun n i hi => recordsK0 n i ((hwin_le n).trans hi)) hcanW
     hδW hacc hrad hord hJ7bW hJ8W hscW
   have hRρ' : ∀ n, R n ≤ c n * (q.neckRadius (Tno n) ^ 2)⁻¹ := fun n => by
-    have h := hRρ n
-    rw [RetainedCoreHistory.neckRadius_rescale_inv_sq_P6X (hc n) q] at h
-    have hcT : c n * ((Tn n : Icc (0 : ℝ) (Kh n).horizon) : ℝ) = (Tno n : ℝ) := by
-      change c n * ((Tno n : ℝ) / c n) = _
-      exact mul_div_cancel₀ _ (hc n).ne'
-    rwa [hcT] at h
+    have hcT : c n * ((Tn n : Icc (0 : ℝ) (Kh n).horizon) : ℝ) = (Tno n : ℝ) :=
+      mul_div_cancel₀ _ (hc n).ne'
+    exact (hRρ n).trans_eq
+      ((RetainedCoreHistory.neckRadius_rescale_inv_sq_P6X (hc n) q (Tn n : ℝ)).trans
+        (congrArg (fun t : ℝ => c n * (q.neckRadius t ^ 2)⁻¹) hcT))
   have hJ7 := hJ7_loc_of_kernelDelta_P6HA records (fun n => hδ₀K Ctime₀ n) hpc ind hδW
     (σ := fun n => (σ n : ℝ)) (L := L) (R := R) (Tn := fun n => (Tn n : ℝ))
     (Tno := fun n => (Tno n : ℝ)) hc

@@ -105,30 +105,38 @@ theorem j10ResE_of_2_R4J {K : ℕ → RetainedCoreHistory.{u}}
     fun _ => rfl
   have hσ' : ∀ n, (ts n : ℝ) = σ n := fun _ => rfl
   have hysK : ∀ n, HEq (ys n) (yK n) := fun n => (hys n).trans (hyG n).symm
+  have h100 : (0 : ℝ) < 1 / 100 := by norm_num
   -- E seed
   obtain ⟨aE, haTE, pTE, seedE, haa, hseedE, hsmE, hclockE⟩ :=
-    ObservedHistory.exists_seedSeq_hsmall_eventPrefix_P6JA hHs' hσ' Tn aSeed haT hsT has pT
-      seedTrace hclock hsm hhalf
-  have hgoodE := ObservedHistory.hgood_seq_of_eventPrefix_P6JA (haTK := haT) (hsTK := hsT) (hasK :=
-    has) (haTE := haTE)
-    (hsTE := fun _ => le_rfl) (hasE := haTE)
-    hHs' hσ' hysK haa hseedE hgoodK
-  have hwinE := ObservedHistory.hwinE_of_clock_P6JA (TnE := ts) (aE := aE)
-    (fun _ => le_rfl) (fun _ => rfl) (by norm_num : (0 : ℝ) < 1 / 100) hclockE hRlim
+    ObservedHistory.exists_seedSeq_hsmall_eventPrefix_P6JA
+      (K := K) (j := j) (t := t) (hjt := hjt) (htj := htj) (Hs := Hs) (hHs := hHs')
+      (ts := ts) (σ := σ) (hσ := hσ') (TnK := Tn) (aK := aSeed) (haTK := haT)
+      (hsTK := hsT) (hasK := has) (pTK := pT) (seedK := seedTrace) (r := 1)
+      (hclockK := hclock) (hsmallK := hsm) (hhalf := hhalf)
+  have hgoodE := ObservedHistory.hgood_seq_of_eventPrefix_P6JA
+    (K := K) (j := j) (t := t) (hjt := hjt) (htj := htj) (σ := σ) (y := yK)
+    (Hs := Hs) (ts := ts) (ys := ys) (R := R)
+    (TnK := Tn) (aK := aSeed) (haTK := haT) (hsTK := hsT) (hasK := has)
+    (pTK := pT) (seedK := seedTrace) (TnE := ts) (aE := aE) (haTE := haTE)
+    (hsTE := fun _ => le_rfl) (hasE := haTE) (pTE := pTE) (seedE := seedE)
+    (eps := ε) (C1 := C1) (C2 := C2) (Cg := Cg) (Ct := Ctime) (L := L)
+    (hHs := hHs') (hσ := hσ') (hys := hysK) (haa := haa) (hseed := hseedE) (hK := hgoodK)
+  have hwinE := ObservedHistory.hwinE_of_clock_P6JA (Hs := Hs) (ts := ts) (TnE := ts)
+    (aE := aE) (R := R) (rX := 1 / 100) (hsTE := fun _ => le_rfl) (htop := fun _ => rfl)
+    (hrX := h100) (hclock := hclockE) (hRlim := hRlim)
   -- base-point scalar
   have hscalE := ObservedHistory.scal_of_extendAt_P6D2
-    (H := fun n => (K n).prefixAt (j n).castSucc)
-    (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
-    (y := yG) (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj
-    Hs ts ys (fun n => ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n)) rfl
-    HEq.rfl hys (fun _ => rfl)
-  have hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) :=
+    (H := H) (G := G) (s := s) (t := t) (y := yy)
+    (hend := hend) (hGi := hGi) (hat := hat) (hts := hts) (Hs := Hs) (ts := ts) (ys := ys)
+    (R := fun n => (G n).flow.scalar (t n) (yy n)) (hHs := rfl) (hts' := HEq.rfl) (hys := hys)
+    (hRn := fun _ => rfl)
+  have hRn : ∀ n, R n = (G n).flow.scalar (t n) (yy n) :=
     fun n => (hRdef n).trans ((ObservedHistory.scalar_eq_of_eventPrefix_P6JGH (K n) (j n) (hjt n)
       (htj n) (ts n) (σ n) (hσ' n) (ys n) (yK n) (hysK n)).symm.trans (hscalE n))
   have hσ1 : ∀ n, 1 ≤ (σ n : ℝ) := fun n => by
-    have := hhalf n; have := h1 n; have := hclock n; linarith
+    linarith only [hhalf n, h1 n, hclock n]
   have hq0 : ∀ n : ℕ, 0 ≤ max ((n : ℝ) + 1) (Q n) := fun n =>
-    (by positivity : (0 : ℝ) ≤ (n : ℝ) + 1).trans (le_max_left _ _)
+    (add_nonneg (Nat.cast_nonneg n) zero_le_one).trans (le_max_left _ _)
   refine ⟨Ctime, phi, hphi, fun n => (n : ℝ) + 1, fun n => 1 - 1 / ((n : ℝ) + 2),
     fun n => max ((n : ℝ) + 1) (Q n), T₀K, qK, pF, fun n => 1 / ((n : ℝ) + 1),
     fun n => (K n).prefixLateRecords_P6N (j n).castSucc (recordsK n),
@@ -149,26 +157,20 @@ theorem j10ResE_of_2_R4J {K : ℕ → RetainedCoreHistory.{u}}
     fun n => (K n).slabJ_derivativeBound_JP (j n) (le_max_right _ _) (hq0 n) (htj n).le (hsT n)
       (hslabT n),
     hnotK, ?_, ?_, ε, C1, C2, Cg, Ctime, ts, aE, haTE, fun _ => le_rfl, haTE, pTE, seedE, L, hL,
-    hgoodE, hwinE, 1 / 100, hC2, by norm_num, hsmE, hclockE, a₀K, fun n => (ha₀pos n).le, ?_, ?_,
+    hgoodE, hwinE, 1 / 100, hC2, h100, hsmE, hclockE, a₀K, fun n => (ha₀pos n).le, ?_, ?_,
     ?_, fun n e _ => rfl, hDmK, ?_, trivial⟩
   · -- hT₀
     intro B
     filter_upwards [hT₀K (max B 1) (lt_of_lt_of_le one_pos (le_max_right _ _))] with n hn
-    change T₀K n ≤ (σ n : ℝ) -
-      B / ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n)
-    rw [← hRn n]
-    have : B / R n ≤ max B 1 / R n :=
+    have hB : B / R n ≤ max B 1 / R n :=
       div_le_div_of_nonneg_right (le_max_left _ _) (hRpos n).le
-    linarith
+    rw [← hRn n]
+    exact hn.trans (sub_le_sub_left hB (t n))
   · -- hRt
-    change Tendsto (fun n => ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) *
-      (σ n : ℝ)) atTop atTop
-    have hfun : (fun n => ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) *
-        (σ n : ℝ)) = fun n => R n * (σ n : ℝ) := funext fun n => by rw [← hRn n]
+    have hfun : (fun n => (G n).flow.scalar (t n) (yy n) * t n) = fun n => R n * t n :=
+      funext fun n => by rw [hRn n]
     rw [hfun]
-    refine tendsto_atTop_mono (fun n => ?_) hRlim
-    have := hRpos n; have := hσ1 n
-    nlinarith
+    exact tendsto_atTop_mono (fun n => le_mul_of_one_le_right (hRpos n).le (hσ1 n)) hRlim
   · -- hpinX
     intro n τ x
     exact (K n).inFixedHI_eventPrefix_C11G2 (j n) (hjt n) (htj n)

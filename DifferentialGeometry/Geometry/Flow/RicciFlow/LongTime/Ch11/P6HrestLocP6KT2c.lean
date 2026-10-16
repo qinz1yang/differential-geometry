@@ -579,10 +579,7 @@ theorem hrerunE8'_of_hgapJ8_loc_P6KT2c :
       (∀ k, ∃ j : Fin (Kh k).eventCount, (Kh k).time j.castSucc < (σ k : ℝ) ∧
       (σ k : ℝ) < (Kh k).time j.succ) →
       (∀ k : ℕ, (k : ℝ) + 1 < R k) →
-    False := by
-  intro hkerJ
-  exact
-  false_of_jointPrefix_eventRerun8_loc_P6KT2c.{u} hkerJ
+    False := false_of_jointPrefix_eventRerun8_loc_P6KT2c.{u}
 
 /-- **`false_of_jointPrefix_finalRerun8_noJ10_P6JB` 的截断孪生**
 （`_P6KT2c`，PROVISIONAL[截断 kernel

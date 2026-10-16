@@ -211,13 +211,14 @@ theorem final_slab_punctured_cone_end_exclusion_of_trace_chains_kcan_O67
   let _ : PseudoMetricSpace W := instPseudo
   let _ : MetricSpace W := instMetric
   intro qW delta hdelta hK hcover hcone xW hx hQW θ₂ hθ₂ htrace c hc hlower hupper
+  haveI : IsManifold ThreeModel 1 Pl.M := IsManifold.of_le (n := ∞) (by decide)
   let scalarP : Pl.M → ℝ := metricScalarAt Pl.metric
   obtain ⟨B, hB⟩ := hupper
   have hd0 : Tendsto (fun n => dist (xW n : UniformSpace.Completion W) qW) atTop (𝓝 0) :=
     (tendsto_iff_dist_tendsto_zero).mp hx
   let R₀ := min 1 (Real.sqrt c / 8)
   have hsc : 0 < Real.sqrt c := Real.sqrt_pos.mpr hc
-  have hR₀ : 0 < R₀ := lt_min one_pos (by positivity)
+  have hR₀ : 0 < R₀ := lt_min one_pos (div_pos hsc (by norm_num))
   have hev : ∀ᶠ n in atTop, 2 ≤ scalarP (xW n : Pl.M) ∧
       c ≤ scalarP (xW n : Pl.M) * dist (xW n : UniformSpace.Completion W) qW ^ 2 ∧
       scalarP (xW n : Pl.M) * dist (xW n : UniformSpace.Completion W) qW ^ 2 ≤ B ∧
@@ -241,7 +242,9 @@ theorem final_slab_punctured_cone_end_exclusion_of_trace_chains_kcan_O67
             (4 * R₀ / Real.sqrt (scalarP (xW' n : Pl.M))) := by
       ext z
       change edist (xW' n) z ≤ ENNReal.ofReal _ ↔ dist z (xW' n) ≤ _
-      rw [edist_dist, ENNReal.ofReal_le_ofReal_iff (by positivity), dist_comm]
+      rw [edist_dist, ENNReal.ofReal_le_ofReal_iff
+        (le_of_lt (div_pos (mul_pos (by norm_num : (0 : ℝ) < 4) hR₀)
+          (Real.sqrt_pos.mpr hRn))), dist_comm]
     rw [hball]
     exact isCompact_closedBall_of_lt_dist_puncture_O67 hK hcover (xW' n) hbounds.1 hbounds.2
   have hQW' : Tendsto (fun n => scalarP (xW' n : Pl.M)) atTop atTop :=
@@ -255,9 +258,12 @@ theorem final_slab_punctured_cone_end_exclusion_of_trace_chains_kcan_O67
     exists_local_backward_limit_at_final_slab_end_of_eventual_traces_kcan_O67
       H time A
       hinit hs Ctime q hq hderiv hfinal x hQ hqQ hPhi hpinch hpinchFinal hκ ha₀
-      hKv hvw hW hf Pl F M hcanonical W xW' hR₀ (fun n => (hN' n).1) hQW' hcompactW
-      hθ₂ (fun m => htrace (m + N)) (by positivity : (0 : ℝ) ≤ 2 * rhoP)
+      hKv hvw hW (eps := eps) (C1 := C1) (C2 := C2) hf Pl F M hcanonical W xW' hR₀
+      (fun n => (hN' n).1) hQW' hcompactW
+      hθ₂ (fun m => htrace (m + N)) (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hrhoP)
       (fun m => eventually_atTop.mpr ⟨φ m, fun n hn => hφnear m n hn⟩)
+  haveI : IsManifold ThreeModel 1 P₂.M := IsManifold.of_le (n := ∞) (by decide)
+  haveI : IsManifold ThreeModel 1 ↥V := IsManifold.of_le (n := ∞) (by decide)
   let _ : PseudoMetricSpace V := (P₂.metric.restrictOpen V).toPseudoMetricSpace
   let _ : MetricSpace V := MetricSpace.ofT0PseudoMetricSpace V
   let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -315,7 +321,8 @@ theorem final_slab_punctured_cone_end_exclusion_of_trace_chains_kcan_O67
     rw [riemannianClosedBallOf_scaleMetric]
     ext z
     change edist (xW' (j n)) z ≤ ENNReal.ofReal (r / 4 * rho n) ↔ dist z (xW' (j n)) ≤ _
-    rw [edist_dist, ENNReal.ofReal_le_ofReal_iff (by have := hrho n; positivity), dist_comm]
+    rw [edist_dist, ENNReal.ofReal_le_ofReal_iff
+      (le_of_lt (mul_pos (div_pos hr (by norm_num : (0 : ℝ) < 4)) (hrho n))), dist_comm]
   have hdistH (n : ℕ) (a b : W) : (riemannianEDistOf
       (scaleMetric (A₂ n) (hA₂ n) (Pl.metric.restrictOpen W)) a b).toReal = dist a b / rho n := by
     rw [edistOf_scale, ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.sqrt_nonneg _)]
@@ -333,7 +340,7 @@ theorem final_slab_punctured_cone_end_exclusion_of_trace_chains_kcan_O67
     (Real.sqrt_pos.mpr (half_pos hc)) (hballP ▸ hcpt)
   · filter_upwards [hcmp] with n hn
     obtain ⟨_, h2, h3, _⟩ := hN' (j n)
-    set d := dist ((xW' (j n) : W) : UniformSpace.Completion W) qW
+    let d := dist ((xW' (j n) : W) : UniformSpace.Completion W) qW
     have hd0 : 0 ≤ d := dist_nonneg
     have hdiv : d / rho n = Real.sqrt (A₂ n) * d := by
       dsimp only [rho]

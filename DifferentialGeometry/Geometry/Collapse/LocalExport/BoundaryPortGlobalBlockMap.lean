@@ -185,7 +185,7 @@ theorem continuous_cgpEdgeSum_BAUGP (hΔ : 0 < Δ)
 /-- Where the edge sum is at least `1/2`, some actual edge cutoff is nonzero. -/
 theorem exists_edge_cutoff_ne_zero_of_half_le_BAUGP {x : X} (hx : 1 / 2 ≤ cgpEdgeSum_BAUGP L x) :
     ∃ j ∈ L.edgeB.centres, L.edgeB.cutoff_BAUGA j x ≠ 0 := by
-  have hne : cgpEdgeSum_BAUGP L x ≠ 0 := by linarith
+  have hne : cgpEdgeSum_BAUGP L x ≠ 0 := by linarith only [hx]
   obtain ⟨j, -, hj⟩ := Finset.exists_ne_zero_of_sum_ne_zero hne
   exact ⟨j.1, (Set.Finite.mem_toFinset _).mp j.2, hj⟩
 
@@ -205,7 +205,8 @@ domain. -/
 theorem contMDiff_cgpEdgeMarker_BAUGP (hΔ : 0 < Δ)
     (hmargin : ∀ j ∈ L.edgeB.centres, tsupport (L.edgeB.cutoff_BAUGA j) ⊆ ball j (100 * Δ * ρ j)) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (cgpEdgeMarker_BAUGP L) := by
-  have hsum := continuous_cgpEdgeSum_BAUGP L hΔ hmargin
+  have hsum : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (cgpEdgeSum_BAUGP L) :=
+    continuous_cgpEdgeSum_BAUGP L hΔ hmargin
   have hht := continuous_cgpHeight_BAUGP L
   intro x
   by_cases hx : cgpEdgeSum_BAUGP L x < 1 / 2
@@ -247,7 +248,8 @@ theorem contMDiff_cgpEdgeMarker_BAUGP (hΔ : 0 < Δ)
 theorem tsupport_cgpEdgeMarker_subset_BAUGP (hΔ : 0 < Δ)
     (hmargin : ∀ j ∈ L.edgeB.centres, tsupport (L.edgeB.cutoff_BAUGA j) ⊆ ball j (100 * Δ * ρ j)) :
     tsupport (cgpEdgeMarker_BAUGP L) ⊆ cgpEdgeDomain_BAUGP L := by
-  have hsum := (continuous_cgpEdgeSum_BAUGP L hΔ hmargin).continuous
+  have hsum : Continuous (cgpEdgeSum_BAUGP L) :=
+    (continuous_cgpEdgeSum_BAUGP L hΔ hmargin).continuous
   have hht := continuous_cgpHeight_BAUGP L
   let S : Set X := {x | Δ / 5 ≤ cgpHeight_BAUGP L x ∧ cgpHeight_BAUGP L x ≤ 9 * Δ ∧ 1 / 2 ≤ cgpEdgeSum_BAUGP L x}
   have hS : IsClosed S :=
@@ -313,9 +315,15 @@ private theorem cgpBlockConditions_BAUGP
     refine ⟨isOpen_ball,
       hplane.comp_contMDiffOn (L.slim.centre j.1 hj).contMDiffOn_coord_BAUGA,
       L.slim.contMDiff_cutoff_BCNT j.1, contMDiff_const, ?_⟩
-    have hpos := mul_pos hΔ (hρ j.1)
     exact (L.slim.tsupport_cutoff_subset_BCNT j.1).trans
-      (closedBall_subset_ball (by nlinarith only [hpos]))
+      (closedBall_subset_ball (by
+        have h10 : (0 : ℝ) < 10 ^ 6 := by norm_num
+        have hΔ6 : (0 : ℝ) < 10 ^ 6 * Δ := mul_pos h10 hΔ
+        have hX : (0 : ℝ) < 10 ^ 6 * Δ * ρ j.1 := mul_pos hΔ6 (hρ j.1)
+        calc 91 / 100 * (10 ^ 6 * Δ) * ρ j.1
+            = 91 / 100 * (10 ^ 6 * Δ * ρ j.1) := by ring
+          _ < 1 * (10 ^ 6 * Δ * ρ j.1) := mul_lt_mul_of_pos_right (by norm_num) hX
+          _ = 10 ^ 6 * Δ * ρ j.1 := one_mul _))
   · have hj := (Set.Finite.mem_toFinset _).mp j.2
     exact ⟨isOpen_ball, hplane.comp_contMDiffOn (L.edgeB.contMDiffOn_coord_BAUGA hj),
       L.edgeB.contMDiff_cutoff_of_margin_BAUGA hΔ L.contMDiff_scale.continuous (hmargin j.1 hj),

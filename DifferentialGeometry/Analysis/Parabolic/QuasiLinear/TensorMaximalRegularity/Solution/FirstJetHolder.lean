@@ -23,11 +23,15 @@ private def spatialDerivative
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
     PiLp 2 (fun _ : ι => TensorHs g 0 0 2) →L[ℝ]
       PiLp 2 (fun _ : ι => TensorHs g 0 0 1) :=
-  (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-    tensorHsInclusion (show (1 : ℝ) ≤ ((1 : ℕ) : ℝ) by norm_num))).comp
+  ((ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+    tensorHsInclusion (show (1 : ℝ) ≤ ((1 : ℕ) : ℝ) by norm_num))) :
+      PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ)) →L[ℝ]
+        PiLp 2 (fun _ : ι => TensorHs g 0 0 1)).comp
       ((AddCircle.parameterDerivativeHsPi g 1).comp
-        (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-          tensorHsInclusion (show ((1 : ℕ) : ℝ) + 1 ≤ 2 by norm_num))))
+        ((ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+          tensorHsInclusion (show ((1 : ℕ) : ℝ) + 1 ≤ 2 by norm_num))) :
+          PiLp 2 (fun _ : ι => TensorHs g 0 0 2) →L[ℝ]
+            PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))))
 
 private theorem hasDerivAt_realization
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}
@@ -39,13 +43,17 @@ private theorem hasDerivAt_realization
     HasDerivAt (fun y : ℝ => scalarH1PiToContinuous g (u.toFun t)
       (y : AddCircle (1 : ℝ)))
       (scalarH1PiToContinuous g (spatialDerivative g (w t)) (x : AddCircle (1 : ℝ))) x := by
-  let L := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-    tensorHsInclusion (g := g) (r := 0) (s := 0)
-      (show ((1 : ℕ) : ℝ) + 1 ≤ 2 by norm_num))
-  have h := AddCircle.hasDerivAt_scalarH1PiToContinuous g (L (w t)) x
-  have hlo : ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+  let L : PiLp 2 (fun _ : ι => TensorHs g 0 0 2) →L[ℝ]
+      PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorHsInclusion (g := g) (r := 0) (s := 0)
-        (show (1 : ℝ) ≤ ((1 : ℕ) : ℝ) + 1 by norm_num)) (L (w t)) = u.toFun t := by
+        (show ((1 : ℕ) : ℝ) + 1 ≤ 2 by norm_num))
+  have h := AddCircle.hasDerivAt_scalarH1PiToContinuous g (L (w t)) x
+  have hlo : (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+      tensorHsInclusion (g := g) (r := 0) (s := 0)
+        (show (1 : ℝ) ≤ ((1 : ℕ) : ℝ) + 1 by norm_num)) :
+        PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) →L[ℝ]
+          PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) (L (w t)) = u.toFun t := by
     rw [← hproducer t ht]
     apply PiLp.ext
     intro i

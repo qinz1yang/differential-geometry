@@ -58,7 +58,7 @@ theorem wbN_S121 (H : FiniteVolumeHyperbolicModel.{u}) {R ε : ℝ} (k : ℕ) (h
   let U : Opens H.Carrier := ballU_S98 H R
   have hU : ∀ y : H.Carrier, y ∈ riemannianBallOf H.metric H.basepoint (2 * R) → y ∈ U := fun y hy => hy
   let ℓ : ℝ := R / (((k + 1 : ℕ) : ℝ) + 1)
-  have hℓ : 0 < ℓ := by positivity
+  have hℓ : 0 < ℓ := div_pos hR (Nat.cast_add_one_pos (k + 1))
   let Kc : Set U := {x | riemannianEDistOf H.metric H.basepoint (x : H.Carrier) ≤
     ENNReal.ofReal (2 * R - ℓ)}
   have hℓR : ℓ ≤ R := by
@@ -67,14 +67,17 @@ theorem wbN_S121 (H : FiniteVolumeHyperbolicModel.{u}) {R ε : ℝ} (k : ℕ) (h
     exact div_le_self hR.le this
   have hKc : IsCompact Kc := by
     rw [Topology.IsEmbedding.subtypeVal.isCompact_iff]
-    convert isCompact_closedBall_S98 H (2 * R - ℓ) using 1
-    ext y
-    constructor
-    · rintro ⟨x, hx, rfl⟩; exact hx
-    · intro hy
-      refine ⟨⟨y, ?_⟩, hy, rfl⟩
-      exact lt_of_le_of_lt hy (ENNReal.ofReal_lt_ofReal_iff
-        (by linarith only [hℓR, hR]) |>.2 (by linarith only [hℓ]))
+    have himg : (Subtype.val '' Kc : Set H.Carrier) =
+        {y : H.Carrier | riemannianEDistOf H.metric H.basepoint y ≤ ENNReal.ofReal (2 * R - ℓ)} := by
+      ext y
+      constructor
+      · rintro ⟨x, hx, rfl⟩; exact hx
+      · intro hy
+        refine ⟨⟨y, ?_⟩, hy, rfl⟩
+        exact lt_of_le_of_lt hy (ENNReal.ofReal_lt_ofReal_iff
+          (by linarith only [hℓR, hR]) |>.2 (by linarith only [hℓ]))
+    rw [himg]
+    exact isCompact_closedBall_S98 H (2 * R - ℓ)
   let V : Set U := {x | (x : H.Carrier) ∈ riemannianBallOf H.metric H.basepoint (2 * R - ℓ / 2)}
   have hV : IsOpen V := (isOpen_ball_S98 H (2 * R - ℓ / 2)).preimage continuous_subtype_val
   have hKV : Kc ⊆ V := by
@@ -88,17 +91,16 @@ theorem wbN_S121 (H : FiniteVolumeHyperbolicModel.{u}) {R ε : ℝ} (k : ℕ) (h
   have hB1 : 1 ≤ B := le_max_right _ _
   let ε' : ℝ := wbEta_S82 k ℓ B ε
   have hε' : 0 < ε' := wbEta_pos_S82 k hℓ hε
-  refine ⟨min 1 (ε / 2), min (1 / 2) (ε' / 6), lt_min one_pos (half_pos hε), min_le_left _ _,
-    lt_min (by norm_num) (by positivity), min_le_left _ _, ?_⟩
+  let η₀ : ℝ := min (1 / 2 : ℝ) (ε' / 6)
+  have hη_le_half : η₀ ≤ 1 / 2 := min_le_left _ _
+  have hη_le_sixth : η₀ ≤ ε' / 6 := min_le_right _ _
+  have hη_positive : 0 < η₀ := by
+    change (0 : ℝ) < min (1 / 2 : ℝ) (ε' / 6)
+    exact lt_min (by norm_num) (div_pos hε' (by norm_num))
+  refine ⟨min 1 (ε / 2), η₀, lt_min one_pos (half_pos hε), min_le_left _ _,
+    hη_positive, hη_le_half, ?_⟩
   intro N _ _ _ _ _ g f t ht hF hinj hLF hShi h0 hC0 hdef
   obtain ⟨D, S', hS, hreg, hgram, hmet⟩ := hLF
-  have hη1 : min (1 / 2 : ℝ) (ε' / 6) ≤ 1 / 2 := min_le_left _ _
-  have hη2 : min (1 / 2 : ℝ) (ε' / 6) ≤ ε' / 6 := min_le_right _ _
-  have hη0 : 0 < min (1 / 2 : ℝ) (ε' / 6) := lt_min (by norm_num) (by positivity)
-  set η₀ := min (1 / 2 : ℝ) (ε' / 6) with hη₀
-  have hη_le_half : η₀ ≤ 1 / 2 := hη1
-  have hη_le_sixth : η₀ ≤ ε' / 6 := hη2
-  have hη_positive : 0 < η₀ := hη0
   -- two-sided metric bound on `↥U`
   have hbd : ∀ r ∈ Icc t (2 * t), ∀ x : U, ∀ v : TangentSpace (𝓡 3) x,
       (1 / 2) * (r * H.metric.inner x v v) ≤ (pullbackRestrict_S57 H (g r) f U hF hinj).inner x v v ∧
@@ -111,7 +113,7 @@ theorem wbN_S121 (H : FiniteVolumeHyperbolicModel.{u}) {R ε : ℝ} (k : ℕ) (h
     have hv0 : 0 ≤ H.metric.inner x v v := metric_inner_self_nonneg _ _ _
     obtain ⟨hlo, hhi⟩ := abs_le.1 h1
     set P := (g r).inner (f x) (mfderiv (𝓡 3) (𝓡 3) f x v) (mfderiv (𝓡 3) (𝓡 3) f x v)
-    have e : P = r * (r⁻¹ * P) := by field_simp
+    have e : P = r * (r⁻¹ * P) := by rw [← mul_assoc, mul_inv_cancel₀ hr0.ne', one_mul]
     constructor
     · rw [e]
       have hηv : η₀ * H.metric.inner x v v ≤ (1 / 2) * H.metric.inner x v v :=
@@ -153,13 +155,9 @@ theorem wbN_S121 (H : FiniteVolumeHyperbolicModel.{u}) {R ε : ℝ} (k : ℕ) (h
     rw [ckErr_S45_eq_metricDerivNorm_S57 H (g t) t⁻¹ (inv_pos.2 ht) f U hF hinj q x,
       pullbackRestrict_scale_S57 H (g t) t⁻¹ (inv_pos.2 ht) f U hF hinj] at hlt
     obtain ⟨a, rfl⟩ : ∃ a, q = a + 1 := ⟨q - 1, (Nat.sub_add_cancel hq1).symm⟩
-    have e : metricDerivNorm (a + 1)
-        (scaleMetric t⁻¹ (inv_pos.2 ht) (pullbackRestrict_S57 H (g t) f U hF hinj))
-        (H.metric.restrictOpen U) (H.metric.restrictOpen U) x =
-        metricCovDerivNorm (a + 1)
-          (scaleMetric t⁻¹ (inv_pos.2 ht) (pullbackRestrict_S57 H (g t) f U hF hinj))
-          (H.metric.restrictOpen U) x := by
-      simp [metricDerivNorm, metricDiffCovDerivAt, metricCovDerivNorm, covDeriv_self_succ]
+    have e := metricDerivNorm_succ_self_reference (I := 𝓡 3)
+      (scaleMetric t⁻¹ (inv_pos.2 ht) (pullbackRestrict_S57 H (g t) f U hF hinj))
+      (H.metric.restrictOpen U) a x
     rw [e, metricCovDerivNorm_scaleMetric_left] at hlt
     have h2 : Real.sqrt (normSq0S (H.metric.restrictOpen U) x (a + 1 + 2)
         (metricCovDeriv (pullbackRestrict_S57 H (g t) f U hF hinj) (H.metric.restrictOpen U)
@@ -167,10 +165,10 @@ theorem wbN_S121 (H : FiniteVolumeHyperbolicModel.{u}) {R ε : ℝ} (k : ℕ) (h
       set s0 := Real.sqrt (normSq0S (H.metric.restrictOpen U) x (a + 1 + 2)
         (metricCovDeriv (pullbackRestrict_S57 H (g t) f U hF hinj) (H.metric.restrictOpen U)
           (a + 1) x)) with hs0
-      calc s0 = t * (t⁻¹ * s0) := by field_simp
+      calc s0 = t * (t⁻¹ * s0) := by rw [← mul_assoc, mul_inv_cancel₀ ht.ne', one_mul]
         _ < t * 1 := mul_lt_mul_of_pos_left hlt ht
         _ = t := mul_one t
-    simpa using h2.le
+    simpa only [one_mul] using h2.le
   have hdef0 : ∀ r ∈ Ioo t (2 * t), ∀ x ∈ ballLevel_S82 H U R (k + 1) (0 + 1),
       Real.sqrt (normSq0S (H.metric.restrictOpen U) x (0 + 2)
         (defectJet_S57 S' (H.metric.restrictOpen U) 0 r x)) ≤ wbEta_S82 k ℓ B ε * r := by
@@ -195,7 +193,7 @@ theorem wbN_S121 (H : FiniteVolumeHyperbolicModel.{u}) {R ε : ℝ} (k : ℕ) (h
           mul_le_mul_of_nonneg_left hb hη_positive.le
         _ = (η₀ * (1 + η₀) * r) * H.metric.inner x w w := by ring
     have := sqrt_normSq0S_defect0_le_S98 S' (H.metric.restrictOpen U) r x
-      (by positivity) hq
+      (mul_nonneg (mul_nonneg hη_positive.le (by linarith only [hη_positive])) hr0.le) hq
     refine this.trans ?_
     have hη_double : 1 + η₀ ≤ 2 := by linarith only [hη_le_half]
     have hcoef : 3 * (η₀ * (1 + η₀)) ≤ ε' := by
@@ -217,19 +215,20 @@ theorem wbN_S121 (H : FiniteVolumeHyperbolicModel.{u}) {R ε : ℝ} (k : ℕ) (h
         simp [ℓ]
       rw [e] at hx'
       exact hx'.le
-    have := hB g f hF hinj t (2 * t) ht le_rfl hequiv (fun s hs r hr x hxV => hShi s hs r hr x hxV) hinit
+    have := hB g f hF hinj t (2 * t) ht le_rfl hequiv hShi hinit
       D S' hS hreg hmet' j hj r hr x hxK
     exact this.trans (mul_le_mul_of_nonneg_right (le_max_left _ _)
       (hr0' r (Ioo_subset_Icc_self hr)).le)
-  have hgeo := fun (j : ℕ) (hj : j < k) => hgeo_S92 H U hR hU (k + 1) (j + 1) (by omega)
+  have hgeo := fun (j : ℕ) (hj : j < k) => hgeo_S92 H U hR hU (k + 1) (j + 1) (Nat.succ_lt_succ hj)
   intro j hj s hs p hp
   have hpU : p ∈ (U : Set H.Carrier) :=
     riemannianBallOf_mono H.metric H.basepoint (by linarith only [hR]) hp
   exact wbCore_S82 H g f U hF hinj k (fun j => ballLevel_S82 H U R (k + 1) (j + 1))
     (fun j => ballLevel_succ_subset_S82 H U hR (k + 1) (j + 1)) hℓ hB1 hε ht S' hS hreg hgram hmet'
     hRef hgeo hdef0
-    (fun i hi y hy => lt_of_lt_of_le (h0 i (by omega) y (ballLevel_zero_subset_S82 H U R (k + 1)
-      (ballLevel_succ_subset_S82_trans H U hR (k + 1) hy))) (min_le_right _ _))
+    (fun i hi y hy => lt_of_lt_of_le (h0 i (Nat.le_trans hi (Nat.le_add_right k 3)) y
+      (ballLevel_zero_subset_S82 H U R (k + 1)
+        (ballLevel_succ_subset_S82_trans H U hR (k + 1) hy))) (min_le_right _ _))
     j hj s hs ⟨p, hpU⟩ (ball_subset_ballLevel_S82 H U hR (k + 1) (x := ⟨p, hpU⟩) hp)
 
 /-- `wbN_S121` with the Shi premise discharged by the frozen binder `[FROZEN v2] CH12-S121 hShi` (producer: S122). -/

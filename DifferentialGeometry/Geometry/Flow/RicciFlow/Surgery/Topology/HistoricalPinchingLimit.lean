@@ -157,10 +157,11 @@ theorem exists_nonnegative_parabolic_historical_footprint_flow_limit
   have hspin (n : ℕ) : Perelman.PhiAlmostNonnegative (S n) (Icc (-θ) 0)
       (Perelman.rescalePinchingFunction (N n).scale Phi) := by
     as_aux_lemma =>
-      rcases hstat n with ⟨_, hslabs, hlast, _, _, _, _, hscale, _, _, _, _⟩
+      let hn := hstat n
       exact (A n).phiAlmostNonnegative_parabolic_backwardSurvivorFootprint
-        (first n) (i n) (hle n) _ (G n) hslabs hlast hPhi.contDiff.continuous
-        (hpinch n) (N n).scale_pos (hc n) (S n) (fun s _ => hscale s)
+        (first n) (i n) (hle n) _ (G n) hn.2.1 hn.2.2.1 hPhi.contDiff.continuous
+        (hpinch n) (N n).scale_pos (hc n) (S n)
+        (fun s _ => hn.2.2.2.2.2.2.2.1 s)
   refine ⟨p, G, S, hstat, hspin, ?_⟩
   obtain ⟨B, hB, hjets, phi, hphi, Q, top, charts, hman, hT2, hSecond,
     gQ, V, q0, Φ, G0, hVcompact, hqV, hsource, hbase, hcapture, himage,

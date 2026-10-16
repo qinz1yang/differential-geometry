@@ -49,7 +49,8 @@ theorem exists_smooth_scale_of_envelope_strict_BDRY4 (W : CompactCarrier.{u})
       ∀ p, l p ≤ f p ∧ f p ≤ u p := by
     let := inducedMetricSpace g
     obtain ⟨f, hflip, hlf⟩ :=
-      exists_lipschitz_between_of_envelope (by positivity : (0 : ℝ) ≤ Λ / 2) henv
+      exists_lipschitz_between_of_envelope
+        (div_nonneg hΛ.le (by norm_num : (0 : ℝ) ≤ 2)) henv
     refine ⟨f, hflip.continuous, fun x y => ?_, hlf⟩
     have h := hflip.edist_le_mul x y
     rw [edist_dist, Real.dist_eq] at h
@@ -61,7 +62,7 @@ theorem exists_smooth_scale_of_envelope_strict_BDRY4 (W : CompactCarrier.{u})
   have hm : 0 < f x₀ := (hl x₀).trans_le (hlf x₀).1
   have hmf : ∀ p, f x₀ ≤ f p := fun p => hmin (mem_univ p)
   set ε : ℝ := min (f x₀ / 2) (Λ / 2) with hε
-  have hε0 : 0 < ε := lt_min (by positivity) (by positivity)
+  have hε0 : 0 < ε := lt_min (half_pos hm) (half_pos hΛ)
   obtain ⟨ρ, hρ, hclose, L, hL, hlip⟩ :=
     CompactCarrier.exists_smooth_scalar_approx W g hf hε0
   have hεm : ε ≤ f x₀ / 2 := min_le_left _ _
@@ -71,15 +72,15 @@ theorem exists_smooth_scale_of_envelope_strict_BDRY4 (W : CompactCarrier.{u})
     have h1 := (abs_lt.mp (hclose p)).1
     have h2 := hmf p
     have h3 := (hlf p).1
-    linarith
+    linarith only [h1, h2, h3, hεm]
   refine ⟨ρ, hρ, fun p => (half_pos (hl p)).trans (hlow p), fun p => ⟨hlow p, ?_⟩,
     fun x y => (hlip x y).trans ?_⟩
   · have h1 := (abs_lt.mp (hclose p)).2
     have h2 := hmf p
     have h3 := (hlf p).2
-    linarith
-  · gcongr
-    linarith
+    linarith only [h1, h2, h3, hm, hεm]
+  · exact mul_le_mul_of_nonneg_right
+      (ENNReal.ofReal_le_ofReal (by linarith only [hL, hεΛ])) zero_le
 
 /-- **BSA05.a with strict bounds.** On the uniform tail of `H_envelope`, a smooth positive
 `Λ`-Lipschitz `ρ` on all of `W` with `r_p(w)/2 < ρ(p) < 2 r_p(w')`. -/
@@ -124,7 +125,10 @@ theorem H_bsa05_eventually_strict_BDRY4 :
   obtain ⟨δStar, hδStar, hS⟩ := H_smooth_scale_strict_BDRY4.{u}
   refine ⟨min δStar (1 / 100), lt_min hδStar (by norm_num), ?_⟩
   intro δ₀ hδ₀ hδ₀S K hK W _ g B hcoll Λ w hΛ hw hwc
-  have hw' : 0 < w / (2 * (1 + 2 / Λ) ^ 3) := by positivity
+  have h2Λ : 0 < 2 / Λ := div_pos two_pos hΛ
+  have h1S : 0 < 1 + 2 / Λ := add_pos_of_nonneg_of_pos zero_le_one h2Λ
+  have hw' : 0 < w / (2 * (1 + 2 / Λ) ^ 3) :=
+    div_pos hw (mul_pos two_pos (pow_pos h1S 3))
   have hδle (n : ℕ) : boundaryCounterexampleRatio δ₀ n ≤ min δStar (1 / 100) :=
     (boundaryCounterexampleRatio_le δ₀ n).trans hδ₀S
   have hex : ∀ n : ℕ, ∃ ρ : (W n).Carrier → ℝ,
@@ -153,7 +157,7 @@ theorem H_bsa05_eventually_strict_BDRY4 :
   · filter_upwards [eventually_boundaryCounterexampleRatio_tail hδ₀ hΛ hw] with n hn
     exact hρ n hn
   · have hc : 0 < w / (2 * (1 + 2 / Λ) ^ 3) * min (1 / 2) (ε / 4) ^ 2 :=
-      mul_pos hw' (pow_pos (lt_min (by norm_num) (by positivity)) 2)
+      mul_pos hw' (pow_pos (lt_min (one_div_pos.mpr two_pos) (div_pos hε (by norm_num : (0 : ℝ) < 4))) 2)
     filter_upwards [eventually_boundaryCounterexampleRatio_tail hδ₀ hΛ hw,
       eventually_thousand_mul_boundaryCounterexampleRatio_sq_lt hδ₀ hc] with n hn hsmall
     intro i p hp
@@ -208,20 +212,20 @@ theorem bsa06_row_eventually_strict_BDRY4 :
   obtain ⟨ρ, hev, hcol⟩ := hH hδ₀ (hδ₀S.trans (min_le_left _ _)) K hK W g B hcoll hΛ hw hwc
   refine ⟨ρ, ?_, hcol⟩
   have hS : 1 < 2 * (1 + 2 / Λ) ^ 3 := by
-    have h1 : 1 ≤ 1 + 2 / Λ := le_add_of_nonneg_right (by positivity)
-    exact lt_of_lt_of_le (by norm_num : (1 : ℝ) < 2)
+    have h1 : 1 ≤ 1 + 2 / Λ :=
+      le_add_of_nonneg_right (div_nonneg (by norm_num : (0 : ℝ) ≤ 2) hΛ.le)
+    exact lt_of_lt_of_le one_lt_two
       (by simpa only [mul_one] using
-        mul_le_mul_of_nonneg_left (one_le_pow₀ (n := 3) h1) (by norm_num : (0 : ℝ) ≤ 2))
+        mul_le_mul_of_nonneg_left (one_le_pow₀ (n := 3) h1) zero_le_two)
   have hw'c : w / (2 * (1 + 2 / Λ) ^ 3) < euclideanThreeUnitBallVolume :=
     (div_lt_self hw hS).trans
       (hwc.trans (div_lt_self euclideanThreeUnitBallVolume_pos (by norm_num : (1 : ℝ) < 4)))
   filter_upwards [hev, eventually_boundaryCounterexampleRatio_tail hδ₀ hΛ hw] with n hn htail
   obtain ⟨hsm, hpos, hbd, hlip⟩ := hn
   obtain ⟨h3, -, hnw, hδ0, hδn, -⟩ := htail
-  refine ⟨hpos, hsm, hbd, hlip, ?_⟩
-  exact hC (W n) (g n) K (boundaryCounterexampleRatio δ₀ n) hK hδ0
+  exact ⟨hpos, hsm, hbd, hlip, hC (W n) (g n) K (boundaryCounterexampleRatio δ₀ n) hK hδ0
     ((boundaryCounterexampleRatio_le δ₀ n).trans (hδ₀S.trans (min_le_right _ _))) (B n)
-    (hcoll n) (hder n) hA h3 hδn hnw hw'c (ρ n) hpos (fun p => (hbd p).2.le)
+    (hcoll n) (hder n) hA h3 hδn hnw hw'c (ρ n) hpos (fun p => (hbd p).2.le)⟩
 
 /-- **Consumer: T2 clause (i) verbatim.** Along the counterexample ratios, one scale `ρ_n` with,
 on one tail, smoothness, positivity, the `Λ`-Lipschitz bound for `g_n`, the STRICT LC02 bounds

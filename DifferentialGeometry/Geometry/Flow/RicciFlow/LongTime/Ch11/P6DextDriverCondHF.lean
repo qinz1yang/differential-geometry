@@ -209,11 +209,11 @@ theorem drvRes3_of_drvRes2_HF {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, Q, hscaleK,
-    hbirthA, hslabK, ⟨hfin, G, hG, hderF⟩, θ₀, hθ₀, hsepρ⟩ :=
-    h A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
+  have hE2 := h A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
       hball hdistσ hev hlt
+  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, Q, hscaleK,
+    hbirthA, hslabK, ⟨hfin, G, hG, hderF⟩, θ₀, hθ₀, hsepρ⟩ := hE2
   refine ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, Q, hscaleK,
     hbirthA, hslabK, fun n _ => ?_, θ₀, hθ₀, hsepρ⟩
   have h' := hderF n
@@ -350,15 +350,16 @@ theorem hDrvJ_of_drvRes3_HF {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ n : ℕ, n + 2 ≤ (qK n).modelOrder) ∧
           ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T := by
-  obtain ⟨Phi, hPhi, hP⟩ := hpinch_of_initial_P6HP.{u} (A := (1 : ℝ)) one_pos
+  have hPhiData := hpinch_of_initial_P6HP.{u} (A := (1 : ℝ)) one_pos
+  obtain ⟨Phi, hPhi, hP⟩ := hPhiData
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, Q, hscaleK,
-    hbirthA, hslabK, hderF0, θ₀, hθ₀, hsepρ⟩ :=
-    hres A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
+  have hE3 := hres A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
       hball hdistσ hev hlt
+  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, Q, hscaleK,
+    hbirthA, hslabK, hderF0, θ₀, hθ₀, hsepρ⟩ := hE3
   -- final 数据条件形：G := finalSlab（只在 time last < horizon 时有定义）
   obtain ⟨G, hG⟩ : ∃ G : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon →
       ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab
@@ -416,11 +417,8 @@ theorem hDrvJ_of_drvRes3_HF {P : OrientedThreeStage.{u}} {g : P.Metric}
       (by linarith [hk k]) (h2r k) (hvolo k) (hR1 k) (hRρ k)).1
   -- 同一个 Phi：HI、pinching（event / final）
   have ha₀K : ∀ n, 0 < a₀ / c n := fun n => div_pos ha₀ (hc n)
-  have hHIK : ∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ / c n) x ∧
-      -3 / (a₀ / c n) ≤ metricScalarAt ((K n).initialMetric 0) x :=
-    fun n => (F.tower.history (ind n)).hHI_rescale_P6X3 (hc n) (hHI0 (ind n))
-  have hrecF : ∀ n i, GeometricCutoffRecord (K n).toHistory i (q.rescale_P6N (c n) (hc n)) :=
-    fun n i => (records (ind n) i).rescale_P6M (c n) (hc n)
+  have hHIK := fun n => (F.tower.history (ind n)).hHI_rescale_P6X3 (hc n) (hHI0 (ind n))
+  have hrecF := fun n i => (records (ind n) i).rescale_P6M (c n) (hc n)
   have hP1 := hP K (fun n => q.rescale_P6N (c n) (hc n)) hrecF (fun n => a₀ / c n) T₁ ha₀K
     (fun n => by have := hT₁a n; have := (ha₀K n).le; linarith) hHIK
   have hpinchK0 := hP1.1
@@ -434,11 +432,7 @@ theorem hDrvJ_of_drvRes3_HF {P : OrientedThreeStage.{u}} {g : P.Metric}
     fun n h => finalSlab_pinched_of_uniform_HF Phi hP (K n)
       (q.rescale_P6N (c n) (hc n)) (hrecF n) (a₀ / c n) (T₁ n) (ha₀K n)
       ((hT₁a n).trans (le_add_of_nonneg_left (ha₀K n).le)) (hHIK n) (G n h) (hGinit n h)
-  have hpinchK0' : ∀ n (i : Fin (K n).eventCount), Perelman.PhiAlmostNonnegative
-      ((K n).toHistory.event i).incoming.flow
-      (Ico ((K n).time i.castSucc) ((K n).time i.succ) ∩
-        Ici ((Tn n : ℝ) - (1 : ℝ) ^ (2 : ℕ) / 2)) Phi :=
-    (hP K (fun n => q.rescale_P6N (c n) (hc n)) hrecF (fun n => a₀ / c n)
+  have hpinchK0' := (hP K (fun n => q.rescale_P6N (c n) (hc n)) hrecF (fun n => a₀ / c n)
       (fun n => (Tn n : ℝ) - (1 : ℝ) ^ (2 : ℕ) / 2) ha₀K
       (fun n => by
         have h2 := (hprep0 n).2.1
@@ -460,7 +454,8 @@ theorem hDrvJ_of_drvRes3_HF {P : OrientedThreeStage.{u}} {g : P.Metric}
     intro D T _ hT
     filter_upwards [hT₁ev T hT] with n hn x _ v hvt hv tr
     have hvh : (v : ℝ) < (K n).horizon := lt_of_le_of_lt hvt (hσH n)
-    exact ObservedHistory.curvatureOperatorLowerBoundAt_stage_of_pinched_HF (K n) (hpinchK0 n)
+    exact ObservedHistory.curvatureOperatorLowerBoundAt_stage_of_pinched_HF (K := K n)
+      (phi := Phi) (w := T₁ n) (hpinchK0 n)
       (fun h => by rw [← hG n h]; exact hpinchF n h) v (hn.trans hv) hvh _
   -- hanchor0 ⇐ RECUP（FRESH 经 rescale adapter）
   have hsupA : ∀ Aseed : ℝ, 1 < Aseed → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ,
@@ -495,7 +490,7 @@ theorem hDrvJ_of_drvRes3_HF {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hden : 0 < 4 * (Cst : ℝ) * Qa + 1 := by
     have := mul_nonneg hCst0 (by linarith : (0 : ℝ) ≤ Qa)
     linarith
-  have hT0pos : 0 < 1 / (4 * (Cst : ℝ) * Qa + 1) := by positivity
+  have hT0pos := one_div_pos.mpr hden
   have hT04 : 4 * (Cst : ℝ) * Qa * (1 / (4 * (Cst : ℝ) * Qa + 1)) ≤ 1 := by
     rw [mul_one_div, div_le_one hden]
     linarith
@@ -508,7 +503,7 @@ theorem hDrvJ_of_drvRes3_HF {P : OrientedThreeStage.{u}} {g : P.Metric}
     (by rw [Filter.map_id]; exact hTR1)
   rw [Filter.map_id] at hkap1
   have hr₀pos : 0 < min (min 1 (1 / (4 * (Cst : ℝ) * Qa + 1))) (1 / (K1 + 1)) :=
-    lt_min (lt_min one_pos hT0pos) (by positivity)
+    lt_min (lt_min one_pos hT0pos) (one_div_pos.mpr (by linarith : (0 : ℝ) < K1 + 1))
   have hr₀1 : min (min 1 (1 / (4 * (Cst : ℝ) * Qa + 1))) (1 / (K1 + 1)) ≤ 1 :=
     (min_le_left _ _).trans (min_le_left _ _)
   have hr₀T : min (min 1 (1 / (4 * (Cst : ℝ) * Qa + 1))) (1 / (K1 + 1)) ≤
@@ -543,13 +538,12 @@ theorem hDrvJ_of_drvRes3_HF {P : OrientedThreeStage.{u}} {g : P.Metric}
     simpa using hRlim
   have hhalf : ∀ᶠ n in atTop, (Tn n : ℝ) - (fun _ : ℕ => (1 : ℝ)) n ^ 2 / 2 ≤ (σ n : ℝ) :=
     (hwin' 1 one_pos).mono fun n hn => by
-      have := div_pos one_pos (hRpos n)
+      have hpos : 0 < (1 : ℝ) / R n := div_pos one_pos (hRpos n)
       change (Tn n : ℝ) - 1 ^ 2 / 2 ≤ (σ n : ℝ)
-      linarith
+      exact le_trans hn (sub_le_self _ hpos.le)
   have htime : ∀ᶠ n in atTop, 2 * (fun _ : ℕ => (1 : ℝ)) n ^ 2 < (Tn n : ℝ) :=
     Filter.Eventually.of_forall fun n => (hprep0 n).2.1
-  have hRa : ∀ n, 1 ≤ R n * aSeed n := fun n =>
-    one_le_mul_of_one_le_of_one_le (hR1 n) (h1 n)
+  have hRa := fun n => one_le_mul_of_one_le_of_one_le (hR1 n) (h1 n)
   have hdfin : ∀ n, riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
       ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
         ((Kh n).activeStage_mono (hsT n))) (y n) ≠ ⊤ := fun n => ne_top_of_lt (hball n)
@@ -657,11 +651,12 @@ theorem hDext_of_drvRes3_HF {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  obtain ⟨-, -, -, -, -, -, -, -, -, h⟩ := hDrvJ_of_drvRes3_HF hε hεX hεN hεle hC2 hanti hder
+  have hDrvJR := hDrvJ_of_drvRes3_HF hε hεX hεN hεle hC2 hanti hder
     hfresh records hfine ha₀ hHI0 hT₀δ hres A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT
     hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
       hball hdistσ hev hlt
+  obtain ⟨-, -, -, -, -, -, -, -, -, h⟩ := hDrvJR
   exact h
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

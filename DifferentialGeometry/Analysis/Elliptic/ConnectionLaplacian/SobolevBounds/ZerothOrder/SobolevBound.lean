@@ -60,8 +60,7 @@ private lemma ennreal_sq_finset_sum_le_card_mul_sq_finset_sum
     · rw [Finset.card_eq_zero] at hs
       subst hs
       simp at hj
-    · have hs_pos : 0 < s.card := Nat.pos_of_ne_zero hs
-      have h_card_ne : ((s.card : ℝ≥0∞)) ≠ 0 := by
+    · have h_card_ne : ((s.card : ℝ≥0∞)) ≠ 0 := by
         rw [Ne, Nat.cast_eq_zero]; exact hs
       have h_sum_sq_top : ∑ i ∈ s, (f i) ^ 2 = ⊤ := by
         rw [ENNReal.sum_eq_top]
@@ -73,20 +72,6 @@ private lemma ennreal_sq_finset_sum_le_card_mul_sq_finset_sum
   · have hf_ne_top : ∀ i ∈ s, f i ≠ ⊤ := by
       intro i hi h_eq_top
       exact h_top ⟨i, hi, h_eq_top⟩
-    have h_sum_ne_top : ∑ i ∈ s, f i ≠ ⊤ := by
-      intro h_sum_top
-      rw [ENNReal.sum_eq_top] at h_sum_top
-      obtain ⟨i, hi, h_eq_top⟩ := h_sum_top
-      exact hf_ne_top i hi h_eq_top
-    have hf_sq_ne_top : ∀ i ∈ s, (f i) ^ 2 ≠ ⊤ := by
-      intro i hi
-      rw [sq]
-      exact ENNReal.mul_ne_top (hf_ne_top i hi) (hf_ne_top i hi)
-    have h_sum_sq_ne_top : ∑ i ∈ s, (f i) ^ 2 ≠ ⊤ := by
-      intro h_eq_top
-      rw [ENNReal.sum_eq_top] at h_eq_top
-      obtain ⟨i, hi, h_top⟩ := h_eq_top
-      exact hf_sq_ne_top i hi h_top
     set a : ι → ℝ := fun i => (f i).toReal with ha_def
     have ha_nn : ∀ i, 0 ≤ a i := fun i => ENNReal.toReal_nonneg
     have hfi_eq : ∀ i ∈ s, f i = ENNReal.ofReal (a i) := by
@@ -491,7 +476,8 @@ theorem tensorChartComp_rawConnLap_sq_le_pou_pouSobolev_summand
       (Finset.mem_univ (⟨idx, jdx⟩ : (Fin r → Fin n) × (Fin s → Fin n)))
   set Lmax : ℝ := chainLmax (E := E) with hLmax_def
   have hLmax_nn : 0 ≤ Lmax := chainLmax_nonneg
-  refine ⟨K_max * Lmax * 3, by positivity, ?_⟩
+  refine ⟨K_max * Lmax * 3,
+    mul_nonneg (mul_nonneg hK_max_nn hLmax_nn) (by norm_num : (0 : ℝ) ≤ 3), ?_⟩
   intro T Idx Jdx y
   set b : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hb_def
   set ρ : ℝ := (chartAtlasPOU I M α : M → ℝ) b with hρ_def
@@ -520,7 +506,7 @@ theorem tensorChartComp_rawConnLap_sq_le_pou_pouSobolev_summand
     rw [h_zero]
     simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow]
     refine mul_nonneg ?_ (mul_nonneg hρ_nn hRHS_nn)
-    positivity
+    exact mul_nonneg (mul_nonneg hK_max_nn hLmax_nn) (by norm_num : (0 : ℝ) ≤ 3)
   have hb_chart_source : b ∈ (chartAt H α).source := by
     rw [hb_def]
     have h_in_target : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
@@ -548,7 +534,7 @@ theorem tensorChartComp_rawConnLap_sq_le_pou_pouSobolev_summand
   swap
   · have hρ_zero : ρ = 0 := image_eq_zero_of_notMem_tsupport hb_support
     rw [h_lhs_eq, hρ_zero, zero_mul, zero_pow (by decide : 2 ≠ 0)]
-    positivity
+    nlinarith [hK_max_nn, hLmax_nn]
   have hb_inter : b ∈ tsupport
         (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
         chartLeviCivitaGoodSet (I := I) α := ⟨hb_support, hb_good⟩
@@ -813,34 +799,6 @@ private lemma sq_eLpNorm_tensorChartComp_le_pou_summand
       0 ≤ (chartAtlasPOU I M α : M → ℝ)
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := fun y =>
     (chartAtlasPOU I M).nonneg α _
-  have h_summand_nn : ∀ y : EuclN, ∀ IJ' : (Fin r → Fin (Module.finrank ℝ E)) ×
-      (Fin s → Fin (Module.finrank ℝ E)), ∀ j ∈ Finset.range 3,
-      0 ≤ ‖iteratedFDeriv ℝ j
-          ((tensorChartComponentRaw (I := I) (M := M) g r s T α IJ'.1 IJ'.2)
-            ∘ (extChartAt I α).symm)
-          ((toEuclidean (E := E)).symm y)‖ ^ 2 := fun _ _ _ _ => sq_nonneg _
-  have h_inner_sum_nn : ∀ y : EuclN,
-      0 ≤ ∑ IJ' : (Fin r → Fin (Module.finrank ℝ E)) ×
-          (Fin s → Fin (Module.finrank ℝ E)),
-        ∑ j ∈ Finset.range 3,
-          ‖iteratedFDeriv ℝ j
-              ((tensorChartComponentRaw (I := I) (M := M) g r s T α IJ'.1 IJ'.2)
-                ∘ (extChartAt I α).symm)
-              ((toEuclidean (E := E)).symm y)‖ ^ 2 := fun y => by
-    refine Finset.sum_nonneg (fun IJ' _ => ?_)
-    refine Finset.sum_nonneg (fun j hj => ?_)
-    exact h_summand_nn y IJ' j hj
-  have h_prod_inner_nn : ∀ y : EuclN,
-      0 ≤ ((chartAtlasPOU I M α : M → ℝ)
-              ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-            ∑ IJ' : (Fin r → Fin (Module.finrank ℝ E)) ×
-                (Fin s → Fin (Module.finrank ℝ E)),
-              ∑ j ∈ Finset.range 3,
-                ‖iteratedFDeriv ℝ j
-                    ((tensorChartComponentRaw (I := I) (M := M) g r s T α IJ'.1 IJ'.2)
-                      ∘ (extChartAt I α).symm)
-                    ((toEuclidean (E := E)).symm y)‖ ^ 2 := fun y =>
-    mul_nonneg (h_pou_nn y) (h_inner_sum_nn y)
   have h_ofReal_mul : ∀ y : EuclN,
       ENNReal.ofReal
         (K *
@@ -1074,7 +1032,6 @@ theorem wtwokTwoNorm_zero_rawTensorConnLap_le_tensorPouSobolevNorm_one
     · exact Nat.cast_nonneg _
     · exact Nat.cast_nonneg _
   set C : ℝ := Real.sqrt C_sq with hC_def
-  have hC_nn : 0 ≤ C := Real.sqrt_nonneg _
   refine ⟨ENNReal.ofReal C, ENNReal.ofReal_ne_top, ?_⟩
   intro T
   set LHS : ℝ≥0∞ := wtwokTwoNorm (I := I) (M := M) g 0

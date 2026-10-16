@@ -368,9 +368,7 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_hgw5_P6HGW (P : OrientedThreeStag
     fun Γ Γf => lt_min (hεP6 Γ Γf) (lt_min GC.LongTime.Ch11.εProf_pos_C11E.{u}
       (GC.LongTime.Ch11.epsilon0_pos_C11FR.{u} _ _ _ _)), ?_⟩
   intro pB Γ Γf hfine hs hW Cdist εReserve T hcert hS F _q hF _hq _hLate hacc₂ hrad hord hcol
-  have hacc' : pB.modelAccuracy ≤ min (εP6 Γ Γf) (min GC.LongTime.Ch11.εProf_C11E.{u}
-      (GC.LongTime.Ch11.epsilon0_C11FR Γf.epsilon (GC.LongTime.Ch11.chainC1_C11KD Γf)
-        (GC.LongTime.Ch11.chainC2_C11KD Γf) P)) := hacc₂
+  have hacc' := hacc₂
   have hacc : pB.modelAccuracy ≤ εP6 Γ Γf := hacc'.trans (min_le_left _ _)
   obtain ⟨-, hε11, -, hεX, hεN, hεc⟩ := GC.LongTime.Ch11.joint_gates_of_closedBirth_CXOU2.{u} hs hW
   obtain ⟨F₀, q, -, records, ⟨hF₀, hq, -⟩, -, -, ⟨-, -, hδ₀⟩, ⟨-, hrcs, -, hP5L₀⟩, -, hTD, -, -,
@@ -388,7 +386,7 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_hgw5_P6HGW (P : OrientedThreeStag
   have hdom := GC.LongTime.Ch11.hdomL_bad_C11G7B.{u} Γ
   have hc1 := GC.LongTime.Ch11.one_le_p6BadC_C11G7B.{u} Γ
   have hC1f : 1 ≤ max (p6BadC_C11G2.{u} Γ) 9 + Real.sqrt (p6BadC_C11G2.{u} Γ) :=
-    le_add_of_le_of_nonneg (le_trans (by norm_num) (le_max_right _ _)) (Real.sqrt_nonneg _)
+    le_add_of_le_of_nonneg (hc1.trans (le_max_left _ _)) (Real.sqrt_nonneg _)
   have hC2f : 1 ≤ 1200 * p6BadC_C11G2.{u} Γ := by linarith only [hc1]
   have hm1 : htransMBad_C11G7B.{u} Γ ≤ 1 / 2 := (min_le_left _ _).trans (by norm_num)
   have hE := htransE_of_P5L_P6HD (F := F) (qc := q) (ε := Γ.epsilon)
@@ -420,26 +418,29 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_hgw5_P6HGW (P : OrientedThreeStag
   obtain ⟨ΘF8, hΘF8⟩ := hresJF8 hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
     ha₀ hHI
   have hanti := hOS.1
+  let fw : ℕ → ℝ := fun n => lateThrJ8_P6WR2 (fun n => Cbw Γf.Ctime n) (fun n => Rnw Γf.Ctime n)
+    (fun n => ζw Γf.Ctime n) (fun n => δ₀w Γf.Ctime n) (fun n => m₀w Γf.Ctime n) a₀ records hnom
+    hδ₀ hanti n
+  let fr : ℕ → ℝ := fun n => lateThrJ8_P6WR2 (fun n => Cbr Γf.Ctime n) (fun n => Rnr Γf.Ctime n)
+    (fun n => ζr Γf.Ctime n) (fun n => δ₀r Γf.Ctime n) (fun n => m₀r Γf.Ctime n) a₀ records hnom
+    hδ₀ hanti n
+  let fF : ℕ → ℝ := fun n => lateThrJF_P6WR2 a₀ records hnom hδ₀ hanti n
+  let fΛ : ℕ → ℝ := fun n => lateLambdaThr_P6HA q hδ₀
+  let fR : ℕ → ℝ := fun n => recentThr_P6HGW hrcs n
+  let Jw : ℕ → ℝ := fun n => max (Θw n) (max (fw n) (max (fΛ n) (fR n)))
+  let Jr : ℕ → ℝ := fun n => max (Θr n) (max (fr n) (max (fΛ n) (fR n)))
+  let JF : ℕ → ℝ := fun n => max (ΘF n) (fF n)
+  let Jf8 : ℕ → ℝ := fun n => max (ΘF8 n) (fF n)
   obtain ⟨T₀, hT₀m, hbw, hbr, hbF, hbF8⟩ : ∃ T₀ : ℕ → ℝ, Monotone T₀ ∧
-      (∀ n, max (Θw n) (max (lateThrJ8_P6WR2 (fun n => Cbw Γf.Ctime n)
-        (fun n => Rnw Γf.Ctime n) (fun n => ζw Γf.Ctime n) (fun n => δ₀w Γf.Ctime n)
-        (fun n => m₀w Γf.Ctime n) a₀ records hnom hδ₀ hanti n)
-        (max (lateLambdaThr_P6HA q hδ₀) (recentThr_P6HGW hrcs n))) ≤ T₀ n) ∧
-      (∀ n, max (Θr n) (max (lateThrJ8_P6WR2 (fun n => Cbr Γf.Ctime n)
-        (fun n => Rnr Γf.Ctime n) (fun n => ζr Γf.Ctime n) (fun n => δ₀r Γf.Ctime n)
-        (fun n => m₀r Γf.Ctime n) a₀ records hnom hδ₀ hanti n)
-        (max (lateLambdaThr_P6HA q hδ₀) (recentThr_P6HGW hrcs n))) ≤ T₀ n) ∧
-      (∀ n, max (ΘF n) (lateThrJF_P6WR2 a₀ records hnom hδ₀ hanti n) ≤ T₀ n) ∧
-      ∀ n, max (ΘF8 n) (lateThrJF_P6WR2 a₀ records hnom hδ₀ hanti n) ≤ T₀ n :=
-    ⟨_, common_T₀_W9S _ _ _ _⟩
+      (∀ n, Jw n ≤ T₀ n) ∧ (∀ n, Jr n ≤ T₀ n) ∧ (∀ n, JF n ≤ T₀ n) ∧
+      ∀ n, Jf8 n ≤ T₀ n :=
+    ⟨_, common_T₀_W9S Jw Jr JF Jf8⟩
   have hbwΘ : ∀ n, Θw n ≤ T₀ n := fun n => (le_max_left _ _).trans (hbw n)
-  have hbwThr : ∀ n, lateThrJ8_P6WR2 (fun n => Cbw Γf.Ctime n) (fun n => Rnw Γf.Ctime n)
-      (fun n => ζw Γf.Ctime n) (fun n => δ₀w Γf.Ctime n) (fun n => m₀w Γf.Ctime n) a₀ records
-      hnom hδ₀ hanti n ≤ T₀ n :=
+  have hbwThr : ∀ n, fw n ≤ T₀ n :=
     fun n => (le_max_left _ _).trans ((le_max_right _ _).trans (hbw n))
-  have hbwLam : ∀ n, lateLambdaThr_P6HA q hδ₀ ≤ T₀ n :=
+  have hbwLam : ∀ n, fΛ n ≤ T₀ n :=
     fun n => (le_max_left _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans (hbw n)))
-  have hbwRec : ∀ n, recentThr_P6HGW hrcs n ≤ T₀ n :=
+  have hbwRec : ∀ n, fR n ≤ T₀ n :=
     fun n => (le_max_right _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans (hbw n)))
   have hresw := hΘw rfl rfl rfl rfl rfl hbwΘ
   have sJ := hgapJ_loc_of_producers_q0kTD_fresh_J16 Cbw Rnw ζw δ₀w m₀w hCbw
@@ -475,13 +476,11 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_hgw5_P6HGW (P : OrientedThreeStag
           exact this)
         recordsK hwit n i hi b)
   have hbrΘ : ∀ n, Θr n ≤ T₀ n := fun n => (le_max_left _ _).trans (hbr n)
-  have hbrThr : ∀ n, lateThrJ8_P6WR2 (fun n => Cbr Γf.Ctime n) (fun n => Rnr Γf.Ctime n)
-      (fun n => ζr Γf.Ctime n) (fun n => δ₀r Γf.Ctime n) (fun n => m₀r Γf.Ctime n) a₀ records
-      hnom hδ₀ hanti n ≤ T₀ n :=
+  have hbrThr : ∀ n, fr n ≤ T₀ n :=
     fun n => (le_max_left _ _).trans ((le_max_right _ _).trans (hbr n))
-  have hbrLam : ∀ n, lateLambdaThr_P6HA q hδ₀ ≤ T₀ n :=
+  have hbrLam : ∀ n, fΛ n ≤ T₀ n :=
     fun n => (le_max_left _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans (hbr n)))
-  have hbrRec : ∀ n, recentThr_P6HGW hrcs n ≤ T₀ n :=
+  have hbrRec : ∀ n, fR n ≤ T₀ n :=
     fun n => (le_max_right _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans (hbr n)))
   have hresr := hΘr rfl rfl rfl rfl rfl hbrΘ
   have sJ8 := hgapJ8_loc_of_producers_q0kTD_fresh_J16 Cbr Rnr ζr δ₀r m₀r hCbr

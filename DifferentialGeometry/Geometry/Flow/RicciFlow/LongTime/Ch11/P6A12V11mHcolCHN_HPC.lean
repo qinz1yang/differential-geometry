@@ -677,8 +677,9 @@ theorem a12EnhancedFull_v11m_hpc_hcol_V11_CHN_HPC
     GC.LongTime.Ch11.A12EnhancedFullConclusion_C11F P g := by
   intro hresJ hresJ8 hresJF hresJF8 hTRs
   obtain ⟨ε₁, hε₁, hDL⟩ := hdistLA_win_of_TRs_gate_hcol_HCTD_CHN_HPC.{u}
-  have hε₀G := (Classical.choose_spec hTRs_of_driver_gate_hcol_HCTD_CHN_HPC.{u}).1
-  have hGate := (Classical.choose_spec hTRs_of_driver_gate_hcol_HCTD_CHN_HPC.{u}).2
+  have hspec := Classical.choose_spec hTRs_of_driver_gate_hcol_HCTD_CHN_HPC.{u}
+  have hε₀G := hspec.1
+  have hGate := hspec.2
   let e' : ClosedBirthConstants → ClosedBirthConstants → ℝ := fun Γ Γf =>
     min (min (min (εSel_W9S.{u} Γ Γf)
       (Classical.choose hTRs_of_driver_gate_hcol_HCTD_CHN_HPC.{u})) ε₁)

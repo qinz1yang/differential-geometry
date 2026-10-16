@@ -1090,13 +1090,12 @@ theorem false_of_selected_eventInterior_lateHI_cond_kappaOnly_notK_noJ10_P6KT
     Tn aSeed haT hsT has hTnK hT₀ pT seedTrace L hL Cg hCg hgood hwin hdistC hdistW _κ _Aκ hκ _r _ρV
     hρV hroom hdistσ hκR hclosG hslabsLoc hbcadC hclock hsmall hhalf ha₀ hDmX hT₀X
     hRa hsepX hfinX hsel
-  have hev := RetainedCoreHistory.eventInterior_data_P6X σ y hpos
-  obtain ⟨j, yG, hjt, htj, hyG, hsc⟩ := hev
-  have hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) :=
-    fun n => (hRdef n).trans (hsc n)
+  obtain ⟨j, yG, hjt, htj, hyG, hsc⟩ := RetainedCoreHistory.eventInterior_data_P6X σ y hpos
+  have hRn (n : ℕ) : R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) :=
+    (hRdef n).trans (hsc n)
   exact hB' hC1 hC2 hCt hphi (K := K) (t := fun n => (σ n : ℝ)) hjt htj (recordsK := recordsK)
     recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK
-    (fun n => hnotKs n (j n) (yG n) (hyG n) (hjt n) (htj n)) _ rfl σ y R (fun _ => rfl) hyG hRn
+    (fun n => hnotKs n (j n) (yG n) (hyG n) (hjt n) (htj n)) (fun n => (K n).toHistory) rfl σ y R (fun _ => rfl) hyG hRn
     hRpos hRlt hκd hvolK haP hpinL hT₀ Tn aSeed haT hsT has hTnK pT seedTrace L hL Cg hCg hgood hwin
     hdistC hdistW (hslabsLoc j yG hjt htj hyG) (hbcadC hκ hρV hroom hdistσ hκR hclosG)
     hclock hsmall hhalf ha₀ hDmX hT₀X hRa hsepX hfinX hsel

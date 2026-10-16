@@ -423,10 +423,10 @@ theorem ObservedHistory.hsliceR_lateHI_core_short_guarded_P6GW
                     ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
                     (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   intro A Dd hA hDd
-  obtain ⟨Cbirth, hCbirth, hP⟩ := hK hεle κ C1
-    C2 hκ Ctime Cgrad Cg (zero_lt_one.trans_le hCg) hphi hη₃ hLc
-  obtain ⟨QB, Dcap, D₂, hQB, hD₂, Λ, Rad, Rmin, ζmin, δ₀, m₀, hΛ, hζ, hδ₀, hmain⟩ :=
-    hP A Dd hA hDd
+  have hKC := hK hεle κ C1 C2 hκ Ctime Cgrad Cg (zero_lt_one.trans_le hCg) hphi hη₃ hLc
+  obtain ⟨Cbirth, hCbirth, hP⟩ := hKC
+  have hPA := hP A Dd hA hDd
+  obtain ⟨QB, Dcap, D₂, hQB, hD₂, Λ, Rad, Rmin, ζmin, δ₀, m₀, hΛ, hζ, hδ₀, hmain⟩ := hPA
   refine ⟨QB, Dcap, D₂, Rad, hQB, hD₂, fun l hl σ₁ σ₂ h12 hσ₂ Dw hDw hdl hUl => ?_⟩
   subst hKh
   have hnat : Tendsto (fun n : ℕ => (n : ℝ) + 1) atTop atTop :=
@@ -441,20 +441,23 @@ theorem ObservedHistory.hsliceR_lateHI_core_short_guarded_P6GW
   have hrad' : ∀ᶠ n in atTop, Rmin ≤ (p n).modelRadius :=
     (hnat.eventually_ge_atTop Rmin).mono fun n hn => hn.trans (hrad n)
   have hord' : ∀ᶠ n in atTop, m₀ ≤ (p n).modelOrder :=
-    (eventually_ge_atTop m₀).mono fun n hn => le_trans (by omega) (hord n)
+    (eventually_ge_atTop m₀).mono fun n hn => le_trans (le_trans hn (Nat.le_add_right n 2)) (hord n)
   have hbirth : ∀ᶠ n : ℕ in atTop, ∀ i hi b,
       max ((n : ℝ) + 1) (Q n) ≤ Cbirth * ((recordsK n i hi).static b).neck.scale ∧
       1 ≤ a₀ n * ((recordsK n i hi).static b).neck.scale := by
-    filter_upwards [hnat.eventually_ge_atTop (1 / Cbirth), hbirthA] with n hn1 hbA i hi b
+    refine ((hnat.eventually_ge_atTop (1 / Cbirth)).and hbirthA).mono ?_
+    rintro n ⟨hn1, hbA⟩
+    intro i hi b
     have hs := hscaleK n i hi b
     have hC1 : 1 ≤ ((n : ℝ) + 1) * Cbirth := (div_le_iff₀ hCbirth).1 hn1
     have hq : (n : ℝ) + 1 ≤ max ((n : ℝ) + 1) (Q n) := le_max_left _ _
     have hn0 : (0 : ℝ) ≤ n := n.cast_nonneg
     refine ⟨?_, hbA i hi b⟩
-    calc max ((n : ℝ) + 1) (Q n) = max ((n : ℝ) + 1) (Q n) * 1 := by rw [mul_one]
+    calc max ((n : ℝ) + 1) (Q n) = max ((n : ℝ) + 1) (Q n) * 1 := (mul_one _).symm
       _ ≤ max ((n : ℝ) + 1) (Q n) * (((n : ℝ) + 1) * Cbirth) :=
         mul_le_mul_of_nonneg_left hC1 ((add_nonneg hn0 zero_le_one).trans hq)
-      _ = ((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n) * Cbirth := by ac_rfl
+      _ = ((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n) * Cbirth := by
+        rw [← mul_assoc, mul_comm (max ((n : ℝ) + 1) (Q n)) ((n : ℝ) + 1)]
       _ ≤ ((recordsK n i hi).static b).neck.scale * Cbirth :=
         mul_le_mul_of_nonneg_right hs hCbirth.le
       _ = Cbirth * ((recordsK n i hi).static b).neck.scale := mul_comm _ _
@@ -467,16 +470,20 @@ theorem ObservedHistory.hsliceR_lateHI_core_short_guarded_P6GW
       (le_add_of_nonneg_left ha0).trans (le_sub_iff_add_le.mp hn)
     rw [div_le_iff₀ hRn] at h1
     exact (le_max_left (Λ - σ₁) 1).trans (by simpa only [mul_comm] using h1)
-  filter_upwards [Filter.Eventually.filter_mono hl hδ, Filter.Eventually.filter_mono hl hrad',
-    Filter.Eventually.filter_mono hl hord', Filter.Eventually.filter_mono hl hacc',
-    Filter.Eventually.filter_mono hl hbirth,
-    Filter.Eventually.filter_mono hl (hR.eventually_ge_atTop Λ),
-    Filter.Eventually.filter_mono hl hRσ,
-    Filter.Eventually.filter_mono hl (hρV.eventually_ge_atTop Λ),
-    Filter.Eventually.filter_mono hl (hL.eventually_ge_atTop (4 * Dd)),
-    Filter.Eventually.filter_mono hl (hwin (-σ₁) hT1),
-    Filter.Eventually.filter_mono hl (hT₀ (θ₀ - σ₁)), hdl, hUl]
-    with n e1 e2 e3 e4 e5 e6 e7 e8 e9 e10 e11 e12 e13
+  refine ((Filter.Eventually.filter_mono hl hδ).and (
+    (Filter.Eventually.filter_mono hl hrad').and (
+     (Filter.Eventually.filter_mono hl hord').and (
+      (Filter.Eventually.filter_mono hl hacc').and (
+       (Filter.Eventually.filter_mono hl hbirth).and (
+        (Filter.Eventually.filter_mono hl (hR.eventually_ge_atTop Λ)).and (
+         (Filter.Eventually.filter_mono hl hRσ).and (
+          (Filter.Eventually.filter_mono hl (hρV.eventually_ge_atTop Λ)).and (
+           (Filter.Eventually.filter_mono hl (hL.eventually_ge_atTop (4 * Dd))).and (
+            (Filter.Eventually.filter_mono hl (hwin (-σ₁) hT1)).and (
+             (Filter.Eventually.filter_mono hl (hT₀ (θ₀ - σ₁))).and (
+              (hdl).and (
+               hUl))))))))))))).mono ?_
+  rintro n ⟨e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13⟩
   intro x₁ hx₁ v hvt hv1 hv2 hage tr₁ _
   have hvwin : (σ n : ℝ) - -σ₁ / R n ≤ v := by
     rw [neg_div, sub_neg_eq_add]

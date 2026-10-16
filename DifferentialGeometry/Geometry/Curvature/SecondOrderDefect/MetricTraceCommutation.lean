@@ -75,7 +75,7 @@ theorem tensorSecondCovDeriv_add
       cov.toFun S x) hcovApply_add).trans
       (congrFun (hadd (covApplyRS_contMDiff (I := I) g r s hT hY)
         (covApplyRS_contMDiff (I := I) g r s hT' hY)) x)
-  simp only [tensorSecondCovDeriv_def]
+  rw [tensorSecondCovDeriv_def, tensorSecondCovDeriv_def, tensorSecondCovDeriv_def]
   refine (congrArg₂
     (fun A B : TangentSpace I x →L[ℝ] TensorRSSpace r s I x =>
       A (X x) - B _)

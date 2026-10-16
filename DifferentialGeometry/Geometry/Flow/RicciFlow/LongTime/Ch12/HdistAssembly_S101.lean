@@ -27,9 +27,9 @@ private theorem hdist_epsilon_bounds_S101 {old : ℕ} (L : Fin old → ℝ)
   dsimp only
   have hsum : 0 ≤ ∑ i', 1 / L i' :=
     Finset.sum_nonneg fun i' _ => (one_div_pos.mpr (hL i')).le
-  have hden : 0 < 1 + ∑ i', 1 / L i' := by linarith only [hsum]
+  have hden : 0 < 1 + ∑ i', 1 / L i' := add_pos_of_pos_of_nonneg zero_lt_one hsum
   refine ⟨one_div_pos.mpr hden, (div_le_one hden).mpr ?_, ?_⟩
-  · linarith only [hsum]
+  · exact le_add_of_nonneg_right hsum
   · intro i'
     have h1 : 1 / L i' ≤ ∑ i', 1 / L i' :=
       Finset.single_le_sum (f := fun i' => 1 / L i')
@@ -37,20 +37,28 @@ private theorem hdist_epsilon_bounds_S101 {old : ℕ} (L : Fin old → ℝ)
     apply (div_le_iff₀ hden).mpr
     have hc : L i' * (1 / L i') = 1 := by
       rw [one_div, mul_inv_cancel₀ (ne_of_gt (hL i'))]
-    nlinarith only [h1, hL i', hc]
+    calc (1 : ℝ) = L i' * (1 / L i') := hc.symm
+      _ ≤ L i' * (1 + ∑ i', 1 / L i') :=
+        mul_le_mul_of_nonneg_left (h1.trans (le_add_of_nonneg_left zero_le_one)) (hL i').le
 
 private theorem hdist_old_radius_bounds_S101 (R α : ℝ) (hap : 0 < α)
     (hαr : α < 1 / (|R| + 1)) : α ≤ 1 ∧ R ≤ 2 * α⁻¹ := by
   have hden : 0 < |R| + 1 := by positivity
   have hbound : 1 / (|R| + 1) ≤ 1 := by
     rw [div_le_one hden]
-    linarith only [abs_nonneg R]
+    exact le_add_of_nonneg_left (abs_nonneg R)
   refine ⟨(le_of_lt hαr).trans hbound, ?_⟩
   have hmul : α * (|R| + 1) < 1 := by
     have := mul_lt_mul_of_pos_right hαr hden
     rwa [one_div, inv_mul_cancel₀ (ne_of_gt hden)] at this
   rw [le_mul_inv_iff₀ hap]
-  nlinarith only [hmul, hap, le_abs_self R, abs_nonneg R]
+  have h3 : R * α ≤ |R| * α := mul_le_mul_of_nonneg_right (le_abs_self R) hap.le
+  have h4 : |R| * α < 1 := by
+    have h5 : |R| * α ≤ (|R| + 1) * α :=
+      mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) hap.le
+    have h6 : (|R| + 1) * α = α * (|R| + 1) := mul_comm _ _
+    linarith only [hmul, h5, h6]
+  linarith only [h3, h4]
 
 private theorem hdist_four_path_budget_S101 (L ε η₁ η₂ : ℝ) (hL : 0 < L)
     (hεL : ε ≤ L) (hη₁ : η₁ ≤ ε / 100) (hη₂ : η₂ ≤ ε / 100)
@@ -62,8 +70,35 @@ private theorem hdist_four_path_budget_S101 (L ε η₁ η₂ : ℝ) (hL : 0 < L
     ← ENNReal.ofReal_add (by positivity) (by positivity),
     ← ENNReal.ofReal_add (by positivity) (by positivity)]
   apply (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr
-  have hη : η₁ + η₂ ≤ 2 * (ε / 100) := by linarith only [hη₁, hη₂]
+  have hη : η₁ + η₂ ≤ 2 * (ε / 100) := by
+    calc η₁ + η₂ ≤ ε / 100 + ε / 100 := add_le_add hη₁ hη₂
+      _ = 2 * (ε / 100) := by ring
   linarith only [hη, hεL, hL]
+
+private theorem hdist_glue_S101 {M : Type u} [TopologicalSpace M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
+    (g : SmoothRiemannianMetric (𝓡 3) M) (a b c d e : M) {A B L : ℝ}
+    (h1 : riemannianEDistOf g a b ≤ ENNReal.ofReal (2 * A))
+    (h2 : riemannianEDistOf g b d ≤ ENNReal.ofReal (2 * A))
+    (h3 : riemannianEDistOf g d e ≤ ENNReal.ofReal (2 * B))
+    (h4 : riemannianEDistOf g e c ≤ ENNReal.ofReal (2 * B))
+    (hbudget : ENNReal.ofReal (2 * A) + ENNReal.ofReal (2 * A) +
+      ENNReal.ofReal (2 * B) + ENNReal.ofReal (2 * B) < ENNReal.ofReal (L / 2)) :
+    riemannianEDistOf g a c < ENNReal.ofReal (L / 2) := by
+  have t1 := riemannianEDistOf_triangle g a b c
+  have t2 := riemannianEDistOf_triangle g b d c
+  have t3 := riemannianEDistOf_triangle g d e c
+  calc riemannianEDistOf g a c
+      ≤ riemannianEDistOf g a b + riemannianEDistOf g b c := t1
+    _ ≤ riemannianEDistOf g a b + (riemannianEDistOf g b d + riemannianEDistOf g d c) :=
+        add_le_add le_rfl t2
+    _ ≤ riemannianEDistOf g a b +
+          (riemannianEDistOf g b d + (riemannianEDistOf g d e + riemannianEDistOf g e c)) :=
+        add_le_add le_rfl (add_le_add le_rfl t3)
+    _ ≤ ENNReal.ofReal (2 * A) +
+          (ENNReal.ofReal (2 * A) + (ENNReal.ofReal (2 * B) + ENNReal.ofReal (2 * B))) :=
+        add_le_add h1 (add_le_add h2 (add_le_add h3 h4))
+    _ < ENNReal.ofReal (L / 2) := by simpa only [add_assoc] using hbudget
 
 theorem hdist_S101 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : GC.Interface.RawSurgery P g) (wstar a : ℝ)
@@ -228,8 +263,7 @@ theorem hdist_S101 {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨J1, hJ1⟩ := hflow L hL
   obtain ⟨J2, hJ2⟩ := Filter.eventually_atTop.mp
     (S.times_tendsto.eventually_ge_atTop (∑ i', |T0 i'|))
-  refine ⟨(1 / (1 + ∑ i', 1 / L i')) / 100, by
-    exact div_pos hεbounds.1 (by norm_num), max J1 J2, ?_⟩
+  refine ⟨(1 / (1 + ∑ i', 1 / L i')) / 100, div_pos hεbounds.1 (by norm_num), max J1 J2, ?_⟩
   intro i hi T hTi hT θ hθ1 hθ2 hθ3 f E η ρ ν hS8 hanchor i' r t hr ht hri hti hrt htr q hq hxq
   obtain ⟨hεη, hS8'⟩ := hS8
   obtain ⟨w, ⟨j, hmem, γ₁, γ₂, hγ₁, hγ₂, hγ₁0, hγ₁1, hγ₂1, hγB, hγs⟩, ⟨γ'₁, γ'₂, hγ'₁, hγ'₂, hγ'₁0, hγ'₁γ₂, hγ'₂1, hγ'B, hγ's⟩⟩ :=
@@ -294,26 +328,9 @@ theorem hdist_S101 {P : OrientedThreeStage.{u}} {g : P.Metric}
       ENNReal.ofReal (L i' / 2) :=
     hdist_four_path_budget_S101 (L i') ε (η j) (η (j + 1)) hLi hεL hηj hηj1
       (hη0 j) (hη0 (j + 1))
-  set d := riemannianEDistOf (scaleMetric r⁻¹ (inv_pos.mpr hr0) (postMetric F.observation r)) with hd
-  have t1 := riemannianEDistOf_triangle (scaleMetric r⁻¹ (inv_pos.mpr hr0) (postMetric F.observation r))
-    (mold i' r hri q) (mold i' r hri (γ'₂ 0)) (smoothedPhysicalMap_CX5 H T hT θ f E r hr H.basepoint)
-  have t2 := riemannianEDistOf_triangle (scaleMetric r⁻¹ (inv_pos.mpr hr0) (postMetric F.observation r))
-    (mold i' r hri (γ'₂ 0)) w (smoothedPhysicalMap_CX5 H T hT θ f E r hr H.basepoint)
-  have t3 := riemannianEDistOf_triangle (scaleMetric r⁻¹ (inv_pos.mpr hr0) (postMetric F.observation r))
-    w (f j r hmem (γ₂ 0)) (smoothedPhysicalMap_CX5 H T hT θ f E r hr H.basepoint)
-  calc d (mold i' r hri q) (smoothedPhysicalMap_CX5 H T hT θ f E r hr H.basepoint)
-      ≤ d (mold i' r hri q) (mold i' r hri (γ'₂ 0)) + d (mold i' r hri (γ'₂ 0)) (smoothedPhysicalMap_CX5 H T hT θ f E r hr H.basepoint) := t1
-    _ ≤ d (mold i' r hri q) (mold i' r hri (γ'₂ 0)) + (d (mold i' r hri (γ'₂ 0)) w +
-          d w (smoothedPhysicalMap_CX5 H T hT θ f E r hr H.basepoint)) := add_le_add le_rfl t2
-    _ ≤ d (mold i' r hri q) (mold i' r hri (γ'₂ 0)) + (d (mold i' r hri (γ'₂ 0)) w +
-          (d w (f j r hmem (γ₂ 0)) + d (f j r hmem (γ₂ 0)) (smoothedPhysicalMap_CX5 H T hT θ f E r hr H.basepoint))) :=
-        add_le_add le_rfl (add_le_add le_rfl t3)
-    _ ≤ ENNReal.ofReal (2 * (L i' / 20)) + (ENNReal.ofReal (2 * (L i' / 20)) +
-          (ENNReal.ofReal (2 * (3 * (η j + η (j + 1)))) + ENNReal.ofReal (2 * (3 * (η j + η (j + 1)))))) := by
-        exact add_le_add ho1 (add_le_add ho2 (add_le_add hn2 hn1))
-    _ = ENNReal.ofReal (2 * (L i' / 20)) + ENNReal.ofReal (2 * (L i' / 20)) +
-          ENNReal.ofReal (2 * (3 * (η j + η (j + 1)))) + ENNReal.ofReal (2 * (3 * (η j + η (j + 1)))) := by
-        simp only [add_assoc]
-    _ < _ := hsum2
+  exact hdist_glue_S101 (scaleMetric r⁻¹ (inv_pos.mpr hr0) (postMetric F.observation r))
+    (mold i' r hri q) (mold i' r hri (γ'₂ 0))
+    (smoothedPhysicalMap_CX5 H T hT θ f E r hr H.basepoint) w (f j r hmem (γ₂ 0))
+    ho1 ho2 hn2 hn1 hsum2
 
 end GC.LongTime.Ch12

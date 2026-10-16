@@ -10,8 +10,8 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 universe u
-private instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp [ThreeSpace]⟩
-private instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
+private instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨finrank_euclideanSpace_fin⟩
+private instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨finrank_euclideanSpace_fin⟩
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]
   {g : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ}
@@ -21,6 +21,10 @@ namespace NormalizedNeck
 def rotatedDatum (N : NormalizedNeck g δ k) (e : ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace)
     (he : sphereDiffeo (n := 2) e spherePoint = N.sphereMark) (side : Bool) :
     normalizedDatum g N.center δ k := by
+  haveI : IsManifold ((𝓡 2).prod 𝓘(ℝ)) ∞ (bufferedCylinder δ) := inferInstance
+  haveI : T2Space (bufferedCylinder δ) := inferInstance
+  haveI : IsManifold NeckCylinderModel ∞ (neckBuffer δ) := inferInstance
+  haveI : T2Space (neckBuffer δ) := inferInstance
   let ρ := bufferedCylinderRotation δ e
   let H : SmoothRiemannianMetric ((𝓡 2).prod 𝓘(ℝ)) (bufferedCylinder δ) := N.normalizedMetric
   have hH (q : bufferedCylinder δ) (v w : TangentSpace ((𝓡 2).prod 𝓘(ℝ)) q) :
@@ -93,8 +97,9 @@ theorem exists_rotatedDatum (N : NormalizedNeck g δ k) (side : Bool) :
       sphereDiffeo (n := 2) e spherePoint = N.sphereMark ∧
       ∃ d : normalizedDatum g N.center δ k,
         d.map = N.chart ∘ bufferedCylinderRotation δ e ∧ d.retainedSide = side := by
-  obtain ⟨e, hdet, he⟩ := exists_sphereDiffeo_det_one (n := 2) (by norm_num) spherePoint N.sphereMark
-  exact ⟨e, hdet, he, N.rotatedDatum e he side, rfl, rfl⟩
+  obtain ⟨e, hdet, he⟩ := exists_sphereDiffeo_det_one (n := 2) (by decide) spherePoint N.sphereMark
+  exact ⟨e, hdet, he, N.rotatedDatum e he side, rotatedDatum_map N e he side,
+    rotatedDatum_retainedSide N e he side⟩
 
 theorem rotatedDatum_range (N : NormalizedNeck g δ k)
     (e : ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace) (he : sphereDiffeo (n := 2) e spherePoint = N.sphereMark)
@@ -109,7 +114,8 @@ theorem rotatedDatum_image_height (N : NormalizedNeck g δ k)
       N.chart '' {q : neckBuffer δ | q.val.2 ∈ S} := by
   let F : bufferedCylinder δ → M := N.chart
   change (N.rotatedDatum e he side).map '' _ = F '' {q : bufferedCylinder δ | q.val.2 ∈ S}
-  have hmap : (N.rotatedDatum e he side).map = F ∘ bufferedCylinderRotation δ e := rfl
+  have hmap : (N.rotatedDatum e he side).map = F ∘ bufferedCylinderRotation δ e :=
+    rotatedDatum_map N e he side
   rw [hmap, image_comp, image_bufferedCylinderRotation_height]
 
 theorem rotatedDatum_normalizedMetric (N : NormalizedNeck g δ k)
@@ -117,6 +123,10 @@ theorem rotatedDatum_normalizedMetric (N : NormalizedNeck g δ k)
     (side : Bool) :
     let H : SmoothRiemannianMetric ((𝓡 2).prod 𝓘(ℝ)) (bufferedCylinder δ) := N.normalizedMetric
     (N.rotatedDatum e he side).normalizedMetric = Diffeomorph.pullbackMetric H (bufferedCylinderRotation δ e) := by
+  haveI : IsManifold ((𝓡 2).prod 𝓘(ℝ)) ∞ (bufferedCylinder δ) := inferInstance
+  haveI : T2Space (bufferedCylinder δ) := inferInstance
+  haveI : IsManifold NeckCylinderModel ∞ (neckBuffer δ) := inferInstance
+  haveI : T2Space (neckBuffer δ) := inferInstance
   let H : SmoothRiemannianMetric ((𝓡 2).prod 𝓘(ℝ)) (bufferedCylinder δ) := N.normalizedMetric
   have hH (q : bufferedCylinder δ) (v w : TangentSpace ((𝓡 2).prod 𝓘(ℝ)) q) :
       H.inner q v w = N.scale * g.inner (N.chart q)
@@ -129,8 +139,8 @@ theorem rotatedDatum_normalizedMetric (N : NormalizedNeck g δ k)
       d.normalizedMetric = Diffeomorph.pullbackMetric H (bufferedCylinderRotation δ e) := by
     apply SmoothRiemannianMetric.ext_inner
     intro q v w
-    rw [normalizedDatum.normalizedMetric_inner, hd]
-    rw [Diffeomorph.pullbackMetric_inner, hH, N.scale_scalar]
+    rw [normalizedDatum.normalizedMetric_inner, hd, Diffeomorph.pullbackMetric_inner, hH,
+      N.scale_scalar]
     rw [mfderiv_comp q (hF.mdifferentiable (by simp) _)
       ((bufferedCylinderRotation δ e).contMDiff.mdifferentiable (by simp) _)]
     rfl
@@ -141,8 +151,9 @@ theorem rotatedDatum_offsetPoint (N : NormalizedNeck g δ k)
     (side : Bool) {σ : ℝ} (hσ : σ ^ 2 = 1) :
     (N.rotatedDatum e he side).offsetPoint hσ =
       N.chart ⟨(N.sphereMark, σ), offset_mem_bufferedCylinder N.delta_pos hσ N.sphereMark⟩ := by
-  change N.chart (bufferedCylinderRotation δ e
-    ⟨(spherePoint, σ), offset_mem_bufferedCylinder N.delta_pos hσ spherePoint⟩) = _
+  change (N.rotatedDatum e he side).map
+    ⟨(spherePoint, σ), offset_mem_bufferedCylinder N.delta_pos hσ spherePoint⟩ = _
+  rw [rotatedDatum_map]
   apply congrArg N.chart
   apply Subtype.ext
   rw [bufferedCylinderRotation_apply]
@@ -158,17 +169,17 @@ theorem rotatedDatum_offset_scalar_bounds (N : NormalizedNeck g δ k)
       neckClosedTest δ := by
     change -δ⁻¹ ≤ σ ∧ σ ≤ δ⁻¹
     have hi := (one_le_inv₀ N.delta_pos).mpr N.delta_lt_one.le
-    rcases sq_eq_one_iff.mp hσ with rfl | rfl <;> constructor <;> linarith
-  have hr := N.abs_scalar_ratio_sub_one_le hk (by linarith) _ hfit
+    rcases sq_eq_one_iff.mp hσ with rfl | rfl <;> constructor <;> linarith only [hi]
+  have hr := N.abs_scalar_ratio_sub_one_le hk (by linarith only [hδ]) _ hfit
   have hlo : (1 / 2 : ℝ) ≤ metricScalarAt g (N.chart
       ⟨(N.sphereMark, σ), offset_mem_bufferedCylinder N.delta_pos hσ N.sphereMark⟩) / N.scale := by
     have h := (abs_le.mp hr).1
-    linarith
+    linarith only [h, hδ]
   have hhi : metricScalarAt g (N.chart
       ⟨(N.sphereMark, σ), offset_mem_bufferedCylinder N.delta_pos hσ N.sphereMark⟩) / N.scale ≤ (3 / 2 : ℝ) := by
     have h := (abs_le.mp hr).2
-    linarith
-  exact ⟨by linarith [(le_div_iff₀ N.scale_pos).mp hlo],
+    linarith only [h, hδ]
+  exact ⟨by linarith only [(le_div_iff₀ N.scale_pos).mp hlo],
     (div_le_iff₀ N.scale_pos).mp hhi⟩
 
 end NormalizedNeck

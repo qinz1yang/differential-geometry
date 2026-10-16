@@ -205,7 +205,7 @@ theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_canonical_base_CXSP
     have hρ : 0 < 2 * (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
         Real.sqrt (2 * (A i).flow.scalar (time i) (x i).val)) := by
       have : 0 < Real.sqrt (2 * (A i).flow.scalar (time i) (x i).val) := hsQ.trans_le hs2
-      positivity
+      exact mul_pos two_pos (div_pos hlpr this)
     exact (A i).eventually_moving_ball_subset_of_terminal_ball_P6L (U i) (x i).val hρ
       (canonical_endpoint_ball_subset_CXSP (A i) (hQpos i) (x i) (U i) hrad (hU i))
   obtain ⟨rho, ind, hrho, hind, hinner, z, hfinite, hdist, hscalarEscape⟩ :=
@@ -248,18 +248,22 @@ theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_canonical_base_CXSP
     let r := (rho - R) / 2
     have hr : 0 < r := half_pos (sub_pos.mpr hRrho)
     have hRr : R + r < rho := by dsimp [r]; linarith only [hRrho]
-    obtain ⟨B, hB⟩ := hinner (R + r) (by positivity) hRr
+    obtain ⟨B, hB⟩ := hinner (R + r) (by linarith only [hR, hr]) hRr
     let Amax := max 1 B
     have hAmax : 1 ≤ Amax := le_max_left _ _
     have hBA : B ≤ Amax := le_max_right _ _
     obtain ⟨B', hB'⟩ :=
-      hinner (R + r + r / 2) (by positivity) (by dsimp only [r]; linarith only [hRrho])
-    obtain ⟨θ₀, hθ₀, htr⟩ := htrace (R + r) (r / 2) (max 1 B') (by positivity) (by positivity)
+      hinner (R + r + r / 2) (by linarith only [hR, hr]) (by dsimp only [r]; linarith only [hRrho])
+    obtain ⟨θ₀, hθ₀, htr⟩ := htrace (R + r) (r / 2) (max 1 B') (by linarith only [hR, hr])
+      (by linarith only [hr])
       (hB'.mono fun i hi y hy => by
         have hb := (div_le_iff₀ (hQpos i)).mp (hi.2 y hy)
         exact hb.trans (mul_le_mul_of_nonneg_right (le_max_right 1 B') (hQpos i).le))
     let θ := min θ₀ (1 / (6 * ((Ctime : ℝ) + 1) * Amax))
-    have hθ : 0 < θ := lt_min hθ₀ (by positivity)
+    have hθ : 0 < θ :=
+      lt_min hθ₀
+        (one_div_pos.mpr (mul_pos (mul_pos (by norm_num) (by linarith only [Ctime.coe_nonneg]))
+          (by linarith only [hAmax])))
     have hθθ₀ : θ ≤ θ₀ := min_le_left _ _
     have hθbudget : θ * (6 * ((Ctime : ℝ) + 1) * Amax) ≤ 1 :=
       (le_div_iff₀ (by positivity)).mp (min_le_right _ _)
@@ -272,8 +276,15 @@ theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_canonical_base_CXSP
     · intro y hy
       have hb := (div_le_iff₀ (hQpos i)).mp (hi.2 y hy)
       have hQi := hQpos i
-      nlinarith only [hb, mul_le_mul_of_nonneg_right hBA hQi.le,
-        mul_nonneg (zero_le_one.trans hAmax) hQi.le]
+      have hBQ : B * (A i).flow.scalar (time i) (x i).val ≤
+          Amax * (A i).flow.scalar (time i) (x i).val :=
+        mul_le_mul_of_nonneg_right hBA hQi.le
+      have hAmaxQ : (0 : ℝ) ≤ Amax * (A i).flow.scalar (time i) (x i).val :=
+        mul_nonneg (zero_le_one.trans hAmax) hQi.le
+      have hdouble : Amax * (A i).flow.scalar (time i) (x i).val ≤
+          2 * (Amax * (A i).flow.scalar (time i) (x i).val) := by
+        linarith only [hAmaxQ]
+      linarith only [hb, hBQ, hdouble]
     · have hdiv : θ / (A i).flow.scalar (time i) (x i).val ≤
           θ₀ / (A i).flow.scalar (time i) (x i).val :=
         div_le_div_of_nonneg_right hθθ₀ (hQpos i).le
@@ -304,37 +315,44 @@ theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_canonical_base_CXSP
     filter_upwards [hind.tendsto_atTop.eventually hb] with i hi
     obtain ⟨first, htrace, hstart⟩ := hi.2.2
     exact ⟨hi.1, hi.2.1, first, Fin.le_last first, htrace, hstart⟩
+  let HH := fun i => (H (ind i)).toHistory
+  let EE := fun i => Fin.last (H (ind i)).eventCount
+  let TT := fun i => time (ind i)
+  let GG := fun i => G (ind i)
+  let LL := fun i => L (ind i)
+  let NN := fun i => hinit (ind i)
+  let XX := fun i => x (ind i)
+  let QQ := fun i => q (ind i)
+  let SS := fun i => (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val
+  let hqI := fun i => hq (ind i)
+  let hqQI := fun i => hqQ (ind i)
+  let hQI := fun i => hQ (ind i)
+  let UI := fun i => U (ind i)
+  let aI := fun i => a (ind i)
+  let hsI := fun i => (H (ind i)).stage (Fin.last (H (ind i)).eventCount)
+  let htI := fun i => (H (ind i)).time (Fin.last (H (ind i)).eventCount)
+  let AI := fun i => A (ind i)
+  let hfI := fun i => hfinal (ind i)
+  let hpFI := fun i => hpinchFinal (ind i)
+  let hsQ := fun i => hQpos (ind i)
+  let hrI := fun i => hUrho (ind i)
   have hjets :=
     ObservedHistory.exists_terminal_derivative_bounds_of_fixed_depth_CXSP
-      Phi hPhi (fun i => (H (ind i)).toHistory) (fun i => Fin.last (H (ind i)).eventCount)
-      (fun i => time (ind i)) (fun i => G (ind i)) (fun i => L (ind i))
-      (fun i => hinit (ind i)) (fun i => x (ind i)) (fun i => q (ind i))
-      (fun i => (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val) (fun i => hq (ind i))
-      (fun i => hqQ (ind i)) (fun i => hQ (ind i)) (fun i => U (ind i)) (fun i => a (ind i))
+      Phi hPhi HH EE TT GG LL NN XX QQ SS hqI hqQI hQI UI aI
       hβ (hind.tendsto_atTop.eventually hdepth)
-      (fun i j first _ hf _ => hderiv (ind i) j first hf) (fun i => hfinal (ind i))
-      (fun i j _ => hpinch (ind i) j) (fun i => hpinchFinal (ind i))
-      (fun i => hUrho (ind i)) hbufR
+      (fun i j first _ hf _ => hderiv (ind i) j first hf) hfI
+      (fun i j _ => hpinch (ind i) j) hpFI hrI hbufR
   have hvol := GC.LongTime.Ch11.closed_slab_volume_window_of_jets_CXSP
-    (fun i => (H (ind i)).stage (Fin.last (H (ind i)).eventCount))
-    (fun i => (H (ind i)).time (Fin.last (H (ind i)).eventCount))
-    (fun i => time (ind i)) (fun i => A (ind i))
-    (fun i => (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val)
-    (fun i => hQpos (ind i)) (fun i => x (ind i)) ε C1 C2
+    hsI htI TT AI SS hsQ XX ε C1 C2
     (hind.tendsto_atTop.eventually hcan) hjets
   refine ⟨rho, hrho, by linarith only [hrhoR, hR₀Rad], ind, hind, z, ?_⟩
   dsimp only
   have hconv :=
     ObservedHistory.exists_terminal_pointed_convergence_of_fixed_depth_CXSP
-      Phi hPhi (fun i => (H (ind i)).toHistory) (fun i => Fin.last (H (ind i)).eventCount)
-      (fun i => time (ind i)) (fun i => G (ind i)) (fun i => L (ind i))
-      (fun i => hinit (ind i)) (fun i => x (ind i)) (fun i => q (ind i))
-      (fun i => (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val) (fun i => hq (ind i))
-      (fun i => hqQ (ind i)) (fun i => hQ (ind i)) (fun i => U (ind i)) (fun i => a (ind i))
+      Phi hPhi HH EE TT GG LL NN XX QQ SS hqI hqQI hQI UI aI
       hβ (hind.tendsto_atTop.eventually hdepth)
-      (fun i j first _ hf _ => hderiv (ind i) j first hf) (fun i => hfinal (ind i))
-      (fun i j _ => hpinch (ind i) j) (fun i => hpinchFinal (ind i)) hrho
-      (fun i => hUrho (ind i)) hbufR hvol
+      (fun i j first _ hf _ => hderiv (ind i) j first hf) hfI
+      (fun i j _ => hpinch (ind i) j) hpFI hrho hrI hbufR hvol
   dsimp only at hconv
   obtain ⟨f, hf, r, hr, hrlim, P, F, M, hcanonicalDomain, hradial, hcompact, hcapture,
       hmetric⟩ := hconv

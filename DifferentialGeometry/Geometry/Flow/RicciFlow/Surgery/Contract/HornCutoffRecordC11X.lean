@@ -183,14 +183,25 @@ private def finitePresentedStaticCapsOfStage_C11X
   dsimp only
   intro oQ oRet oDisc G L E A B a hboundary hB hDisc hCap htrace hG hL
     hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w hOutput
-  let caps := finitePresentedStaticCapsOfTerminal_C11X
-    hδ hδ1 f hf hdisj hs R P.smoothOrientation hnontrivial hD
-    oQ oRet oDisc G L E A B a hboundary hB hDisc hCap htrace hG hL
-    hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w hOutput
-  have hcoordinates := finitePresentedStaticCapsOfTerminal_hasRadialCoordinates
-    hδ hδ1 f hf hdisj hs R P.smoothOrientation hnontrivial hD
-    oQ oRet oDisc G L E A B a hboundary hB hDisc hCap htrace hG hL
-    hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w hOutput
+  let caps : Σ e : E.RetainedBoundaryIndex ≃ {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R},
+      {S : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m ε b //
+        (∀ b, HEq b.val (e b).val) ∧
+        ∀ b, (S b).delta = c * precision (e b).val.1 ∧
+          (S b).order = k' (e b) ∧
+          HEq (S b).neck (d (e b)).oriented.toNormalizedNeck ∧
+          ∀ u : standardCapWindow D,
+            (S b).inclusion ((S b).witness.window u) =
+              finiteFullWitnessMap ThreeModel (by simp) transitionEnd_pos
+                hδ f hf hdisj hs R c hc (e b) ((w (e b)).window u)} :=
+    finitePresentedStaticCapsOfTerminal_C11X
+      hδ hδ1 f hf hdisj hs R P.smoothOrientation hnontrivial hD
+      oQ oRet oDisc G L E A B a hboundary hB hDisc hCap htrace hG hL
+      hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w hOutput
+  have hcoordinates : ∀ b, (caps.2.1 b).witness.HasRadialCoordinates :=
+    finitePresentedStaticCapsOfTerminal_hasRadialCoordinates
+      hδ hδ1 f hf hdisj hs R P.smoothOrientation hnontrivial hD
+      oQ oRet oDisc G L E A B a hboundary hB hDisc hCap htrace hG hL
+      hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w hOutput
   exact ⟨caps.1, ⟨caps.2.1, caps.2.2.1, fun b =>
     ⟨(caps.2.2.2 b).1, (caps.2.2.2 b).2.1, (caps.2.2.2 b).2.2.1, hcoordinates b,
       (caps.2.2.2 b).2.2.2⟩⟩⟩

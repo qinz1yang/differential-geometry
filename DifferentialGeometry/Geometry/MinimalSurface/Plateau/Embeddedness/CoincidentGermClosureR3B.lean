@@ -272,54 +272,45 @@ theorem confHarm_image_germs_eq_of_regular_interior_collision_limit_R3B
   let F : ℂ → ℂ := fun z => proj (X z)
   let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
     (fun i => (2 : ℝ) * (w * ξ i).re)
-  have hdata : ∃ (N : E) (e₁ e₂ e : OpenPartialHomeomorph ℂ ℂ),
-      (∀ t : E, t = lift (proj t) + Q N t • N) ∧
-      a ∈ e₁.source ∧ b ∈ e₂.source ∧
-      e₁.source ⊆ s ∧ e₂.source ⊆ s ∧
-      (e₁ : ℂ → ℂ) = F ∧ (e₂ : ℂ → ℂ) = F ∧
-      F a ∈ e.source ∧ e (F a) = 0 ∧
-      let height : E → ℝ := fun t => Q N (t - X a)
-      let w : ℂ → ℝ := fun y => height (X (e₁.symm y)) - height (X (e₂.symm y))
-      let v : ℂ → ℝ := w ∘ e.symm
-      (∀ y ∈ e.source, v (e y) = w y) ∧
-      ((∀ᶠ z in 𝓝 (0 : ℂ), v z = 0) ∨
-        ∃ ρ : ℝ, 0 < ρ ∧ ∀ z ∈ Metric.ball (0 : ℂ) ρ,
-          z ≠ 0 → fderiv ℝ v z ≠ 0) := by
-    with_reducible
-      obtain ⟨N, e₁, e₂, O, hpacket⟩ :=
-        confHarm_zero_germ_or_smooth_nodal_arcs_R3B hsmI hconfI hharmI hd3 ha hb hab hvalue
-          hDa hDb hnot
-    have hsplit := hpacket.2.2.1
-    have hae₁ := hpacket.2.2.2.1
-    have hbe₂ := hpacket.2.2.2.2.1
-    have he₁s := hpacket.2.2.2.2.2.1
-    have he₂s := hpacket.2.2.2.2.2.2.1
-    have he₁ := hpacket.2.2.2.2.2.2.2.2.1
-    have he₂ := hpacket.2.2.2.2.2.2.2.2.2.1
-    with_reducible
-      obtain ⟨A, beta, c, e, lam, hisothermal⟩ := hpacket.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
-    have hep := hisothermal.2.1
-    have he0 := hisothermal.2.2.2.1
-    have hmap := hisothermal.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-    with_reducible
-      obtain ⟨T, Cbound, hbound⟩ := hisothermal.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
-    with_reducible
-      obtain ⟨R, hradius⟩ := hbound.2.2.2.2.2
-    with_reducible
-      obtain ⟨K, hgauge⟩ := hradius.2.2.2
-    with_reducible
-      obtain ⟨P, hsection⟩ := hgauge.2.2.2.2
-    have halt := hsection.2.2.2.2.2.2.2.2.2
-    refine ⟨N, e₁, e₂, e, hsplit, hae₁, hbe₂, he₁s, he₂s, he₁, he₂, hep, he0,
-      hmap, ?_⟩
-    rcases halt with hz | ⟨ρ, hρ, hnodal⟩
-    · exact Or.inl hz
-    · exact Or.inr ⟨ρ, hρ, hnodal.2.1⟩
-  obtain ⟨N, e₁, e₂, e, hsplit, hae₁, hbe₂, he₁s, he₂s, he₁, he₂, hep, he0,
-    hmap, halt'⟩ := hdata
+  with_reducible
+    obtain ⟨N, e₁, e₂, O, hpacket⟩ :=
+      confHarm_zero_germ_or_smooth_nodal_arcs_R3B hsmI hconfI hharmI hd3 ha hb hab hvalue
+        hDa hDb hnot
+  have hsplit := hpacket.2.2.1
+  have hae₁ := hpacket.2.2.2.1
+  have hbe₂ := hpacket.2.2.2.2.1
+  have he₁s := hpacket.2.2.2.2.2.1
+  have he₂s := hpacket.2.2.2.2.2.2.1
+  have he₁ := hpacket.2.2.2.2.2.2.2.2.1
+  have he₂ := hpacket.2.2.2.2.2.2.2.2.2.1
+  with_reducible
+    obtain ⟨A, beta, c, e, lam, hisothermal⟩ := hpacket.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  have hep := hisothermal.2.1
+  have he0 := hisothermal.2.2.2.1
+  have hmap := hisothermal.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  with_reducible
+    obtain ⟨T, Cbound, hbound⟩ := hisothermal.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  with_reducible
+    obtain ⟨R, hradius⟩ := hbound.2.2.2.2.2
+  with_reducible
+    obtain ⟨K, hgauge⟩ := hradius.2.2.2
+  with_reducible
+    obtain ⟨P, hsection⟩ := hgauge.2.2.2.2
+  have halt := hsection.2.2.2.2.2.2.2.2.2
+  clear hpacket hisothermal hbound hradius hgauge hsection A beta c lam T Cbound K P O
+  change (e₁ : ℂ → ℂ) = F at he₁
+  change (e₂ : ℂ → ℂ) = F at he₂
+  clear hsmI hconfI hharmI hd3 hab hDa hDb hgerm hUc hbs hUs hUV C Da Db hC hDX hDXa hDXb hXDb hrangeX hrange hnot ha hb
   let height : E → ℝ := fun v => Q N (v - X a)
   let w : ℂ → ℝ := fun y => height (X (e₁.symm y)) - height (X (e₂.symm y))
   let v : ℂ → ℝ := w ∘ e.symm
+  have halt' : (∀ᶠ z in 𝓝 (0 : ℂ), v z = 0) ∨
+      ∃ ρ : ℝ, 0 < ρ ∧ ∀ z ∈ Metric.ball (0 : ℂ) ρ,
+        z ≠ 0 → fderiv ℝ v z ≠ 0 := by
+    rcases halt with hz | ⟨ρ, hρ, _hsub, hreg, _harcs⟩
+    · exact Or.inl hz
+    · exact Or.inr ⟨ρ, hρ, hreg⟩
+  clear halt R
   have hvzero : ∀ᶠ z in 𝓝 (0 : ℂ), v z = 0 :=
     fixed_isothermal_zero_germ_of_coincident_pair_limit proj height e₁ e₂ e
       he₁ he₂ hae₁ hbe₂ hep he0 (hX.continuousOn.continuousAt (hs.mem_nhds has))

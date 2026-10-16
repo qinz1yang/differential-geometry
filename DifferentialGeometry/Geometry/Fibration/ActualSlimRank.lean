@@ -58,6 +58,7 @@ theorem sgp05_rank_form_SGP5 {V H : Type*} [AddCommGroup V] [Module ℝ V] [Topo
       (∀ v, (∀ k, P k = 0 → B v k = 0) → 1 / 2 * Real.sqrt (B v v) ≤ ‖P v‖) ∧
       ∀ v, ‖P v‖ ≤ 3 * C * Real.sqrt (B v v) := by
   intro P
+  haveI : T.range.HasOrthogonalProjection := inferInstance
   obtain ⟨w, hw1, hw⟩ := hlow
   have hνw : Real.sqrt (B w w) = 1 := by rw [hw1, Real.sqrt_one]
   have hPv : ∀ v, (P v : H) = T.range.starProjection (D v) := fun v => rfl
@@ -376,9 +377,10 @@ private theorem sgp05_rank_at_preimage_SGP5 {Δ eg : ℝ} (hΔ : 1 ≤ Δ)
   have h78 : 7 * (10 ^ 5 * Δ) ≤ 8 * 10 ^ 5 * Δ := by
     rw [mul_assoc 8]
     exact mul_le_mul_of_nonneg_right (by norm_num) (mul_nonneg (by norm_num) hΔ0.le)
-  intro p hp hηp q hpq
+  intro p hp hηp q hpq Tx Pq
   have hi := (Set.Finite.mem_toFinset _).mp i.2
-  have hηp8 : |(P.slim.centre i.1 hi).coord p| ≤ 8 * 10 ^ 5 * Δ := hηp.trans h78
+  have hηp8 : |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| ≤
+      8 * 10 ^ 5 * Δ := hηp.trans h78
   have hfm := sgp05_full_marker P.toLocalChartFamily P.zero i hp hηp8 hpq
   obtain ⟨hcut, hηq⟩ := hfm
   have hqts : q ∈ tsupport (P.slim.cutoff i.1) := by
@@ -391,7 +393,8 @@ private theorem sgp05_rank_at_preimage_SGP5 {Δ eg : ℝ} (hΔ : 1 ≤ Δ)
   have hqD : q ∈ ball i.1 (95 / 100 * (1000000 * Δ) * ρ i.1) := by
     rw [sgp05_row_radius_eq]
     exact h2 (h1 hqts)
-  have hηq8 : |(P.slim.centre i.1 hi).coord q| ≤ 8 * 10 ^ 5 * Δ := by rw [hηq]; exact hηp8
+  have hηq8 : |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord q| ≤
+      8 * 10 ^ 5 * Δ := by rw [hηq]; exact hηp8
   have hSGq := (hSG q hqL hηq8).2
   have hrb := sgp05_reference_bounds P.slim hΔ hσs hσ1 hβref hi hqD
   obtain ⟨hlow, hup⟩ := hrb
@@ -407,15 +410,17 @@ private theorem sgp05_rank_at_preimage_SGP5 {Δ eg : ℝ} (hΔ : 1 ≤ Δ)
       ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
         (cgpQ3Tags P.toLocalChartFamily P.zero)) q v -
       fderiv ℝ (sgpFullGraph P.toLocalChartFamily P.zero i sgn c zsgn zc)
-        ((P.slim.centre i.1 hi).coord p) (mvfderiv 𝓘(ℝ, E3) (P.slim.centre i.1 hi).coord q v)‖ ≤
+        ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p)
+        (mvfderiv 𝓘(ℝ, E3)
+          (P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord q v)‖ ≤
       eg * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) := by
     intro v
     rw [← hηq]
     exact hSGq v
-  have hrk := sgp05_rank_metric_SGP5 g q (ρ i.1)⁻¹ (P.slim.centre i.1 hi).coord
+  have hrk := sgp05_rank_metric_SGP5 g q (ρ i.1)⁻¹
+    (P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord
     (cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero))
-    (fderiv ℝ (sgpFullGraph P.toLocalChartFamily P.zero i sgn c zsgn zc)
-      ((P.slim.centre i.1 hi).coord p)) hTlow hTC hlow hup hD he25 heC
+    Tx hTlow hTC hlow hup hD he25 heC
   exact hrk
 
 

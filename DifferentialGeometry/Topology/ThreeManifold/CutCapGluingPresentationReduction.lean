@@ -124,8 +124,8 @@ private theorem mem_trivializationAt_sumInl_aux (p y : M) :
         (TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n))) (Sum.inl p)).baseSet ↔
       y ∈ (trivializationAt (EuclideanSpace ℝ (Fin n))
         (TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n))) p).baseSet := by
-  rw [TangentBundle.trivializationAt_baseSet, ChartedSpace.sum_chartAt_inl,
-    OpenPartialHomeomorph.lift_openEmbedding_source, TangentBundle.trivializationAt_baseSet]
+  simp only [TangentBundle.trivializationAt_baseSet, ChartedSpace.sum_chartAt_inl,
+    OpenPartialHomeomorph.lift_openEmbedding_source]
   exact ⟨fun ⟨z, hz, hzy⟩ => by rw [Sum.inl_injective hzy] at hz; exact hz,
     fun hy => ⟨y, hy, rfl⟩⟩
 
@@ -134,15 +134,15 @@ private theorem mem_trivializationAt_sumInr_aux (p y : M') :
         (TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n))) (Sum.inr p)).baseSet ↔
       y ∈ (trivializationAt (EuclideanSpace ℝ (Fin n))
         (TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n))) p).baseSet := by
-  rw [TangentBundle.trivializationAt_baseSet, ChartedSpace.sum_chartAt_inr,
-    OpenPartialHomeomorph.lift_openEmbedding_source, TangentBundle.trivializationAt_baseSet]
+  simp only [TangentBundle.trivializationAt_baseSet, ChartedSpace.sum_chartAt_inr,
+    OpenPartialHomeomorph.lift_openEmbedding_source]
   exact ⟨fun ⟨z, hz, hzy⟩ => by rw [Sum.inr_injective hzy] at hz; exact hz,
     fun hy => ⟨y, hy, rfl⟩⟩
 
 private theorem not_mem_trivializationAt_sumInl_inr_aux (p : M) (y : M') :
     (Sum.inr y : M ⊕ M') ∉ (trivializationAt (EuclideanSpace ℝ (Fin n))
       (TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n))) (Sum.inl p)).baseSet := by
-  rw [TangentBundle.trivializationAt_baseSet, ChartedSpace.sum_chartAt_inl,
+  simp only [TangentBundle.trivializationAt_baseSet, ChartedSpace.sum_chartAt_inl,
     OpenPartialHomeomorph.lift_openEmbedding_source]
   rintro ⟨z, -, hz⟩
   exact Sum.inl_ne_inr hz
@@ -167,33 +167,29 @@ def manifoldOrientationSum (o : ManifoldOrientation 𝓘(ℝ, EuclideanSpace ℝ
     · rcases x with x | x
       · obtain ⟨U, hUopen, hxU, hUsub, hUc⟩ :=
           o.locally_constant p x ((mem_trivializationAt_sumInl_aux p x).mp hx)
-        have hU' : Sum.inl '' U ⊆ (trivializationAt (EuclideanSpace ℝ (Fin n))
-            (TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)))
-            (Sum.inl p : M ⊕ M')).baseSet := by
-          rintro _ ⟨y, hy, rfl⟩
+        refine ⟨Sum.inl '' U, isOpenMap_inl U hUopen, ⟨x, hxU, rfl⟩, ?_, ?_⟩
+        · rintro _ ⟨y, hy, rfl⟩
           exact (mem_trivializationAt_sumInl_aux p y).mpr (hUsub hy)
-        refine ⟨Sum.inl '' U, isOpenMap_inl U hUopen, ⟨x, hxU, rfl⟩, hU', ?_⟩
-        rintro _ ⟨y, hy, rfl⟩
-        rw [tangentChartEquiv_sumInl_aux (M' := M') p y (hUsub hy) (hU' ⟨y, hy, rfl⟩),
-          tangentChartEquiv_sumInl_aux (M' := M') p x
-            ((mem_trivializationAt_sumInl_aux p x).mp hx) hx]
-        exact hUc y hy
+        · rintro _ ⟨y, hy, rfl⟩
+          rw [tangentChartEquiv_sumInl_aux (M' := M') p y (hUsub hy)
+                ((mem_trivializationAt_sumInl_aux p y).mpr (hUsub hy)),
+            tangentChartEquiv_sumInl_aux (M' := M') p x
+              ((mem_trivializationAt_sumInl_aux p x).mp hx) hx]
+          exact hUc y hy
       · exact absurd hx (not_mem_trivializationAt_sumInl_inr_aux p x)
     · rcases x with x | x
       · exact absurd hx (not_mem_trivializationAt_sumInr_inl_aux p x)
       · obtain ⟨U, hUopen, hxU, hUsub, hUc⟩ :=
           o'.locally_constant p x ((mem_trivializationAt_sumInr_aux p x).mp hx)
-        have hU' : Sum.inr '' U ⊆ (trivializationAt (EuclideanSpace ℝ (Fin n))
-            (TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)))
-            (Sum.inr p : M ⊕ M')).baseSet := by
-          rintro _ ⟨y, hy, rfl⟩
+        refine ⟨Sum.inr '' U, isOpenMap_inr U hUopen, ⟨x, hxU, rfl⟩, ?_, ?_⟩
+        · rintro _ ⟨y, hy, rfl⟩
           exact (mem_trivializationAt_sumInr_aux p y).mpr (hUsub hy)
-        refine ⟨Sum.inr '' U, isOpenMap_inr U hUopen, ⟨x, hxU, rfl⟩, hU', ?_⟩
-        rintro _ ⟨y, hy, rfl⟩
-        rw [tangentChartEquiv_sumInr_aux (M := M) p y (hUsub hy) (hU' ⟨y, hy, rfl⟩),
-          tangentChartEquiv_sumInr_aux (M := M) p x
-            ((mem_trivializationAt_sumInr_aux p x).mp hx) hx]
-        exact hUc y hy
+        · rintro _ ⟨y, hy, rfl⟩
+          rw [tangentChartEquiv_sumInr_aux (M := M) p y (hUsub hy)
+                ((mem_trivializationAt_sumInr_aux p y).mpr (hUsub hy)),
+            tangentChartEquiv_sumInr_aux (M := M) p x
+              ((mem_trivializationAt_sumInr_aux p x).mp hx) hx]
+          exact hUc y hy
 
 @[simp]
 theorem manifoldOrientationSum_orientation_inl

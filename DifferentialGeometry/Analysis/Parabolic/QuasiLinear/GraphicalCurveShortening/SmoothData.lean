@@ -162,19 +162,14 @@ private theorem continuousOn_iteratedDeriv_of_circle_h3_representative
           linarith : (n : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2))
   have hhigh : ContinuousOn (fun t => P (f₀ + W t)) s :=
     P.continuous.comp_continuousOn (continuousOn_const.add hW)
-  have hlow : ∀ t ∈ s,
-      ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-        tensorHsInclusion (g := g) (r := 0) (s := 0)
-          (by norm_num : (1 : ℝ) ≤ (n : ℝ) + 1)) (P (f₀ + W t)) =
-        C (K f₀ + u t) := by
-    intro t ht
-    rw [← hWu t ht, ← map_add]
-    apply PiLp.ext
-    intro i
-    apply TensorHs.ext
-    rfl
-  exact (AddCircle.contDiff_and_continuousOn_iteratedDeriv_scalarH1PiToContinuous
-    g n (fun t => C (K f₀ + u t)) (fun t => P (f₀ + W t)) hhigh hlow).2
+  refine (AddCircle.contDiff_and_continuousOn_iteratedDeriv_scalarH1PiToContinuous
+    g n (fun t => C (K f₀ + u t)) (fun t => P (f₀ + W t)) hhigh ?_).2
+  intro t ht
+  rw [← hWu t ht, ← map_add]
+  apply PiLp.ext
+  intro i
+  apply TensorHs.ext
+  rfl
 
 private theorem graphical_rhs_continuousOn_of_circle_h3_representative
     {ι X : Type*} [Fintype ι] [TopologicalSpace X]
@@ -286,58 +281,38 @@ private theorem exists_graphical_curve_shortening_coordinates
     intro i
     exact (graph_initial_derivative_eval g φ i x).trans
       (by rw [hφ]; exact mfderiv_coordinate_apply F₀ i x _)
-  have hg (x : AddCircle (1 : ℝ)) : AddCircle.metricCoefficient g x =
-      1 + ‖WithLp.toLp 2 (fun i : ι => scalarH1ToContinuous g
-        (tensorHsCongrL g 0 0 (by norm_num : ((1 : ℕ) : ℝ) = 1)
-          (AddCircle.parameterDerivativeHsPi g 1 (J f₀) i)) x)‖ ^ 2 := by
-    rw [hslope, hgraphMetric]
-    exact congrArg (fun a => a x) (AddCircle.metricCoefficient_graphMetric F₀)
   have hg₄ (x : AddCircle (1 : ℝ)) : AddCircle.metricCoefficient g x =
       1 + ‖WithLp.toLp 2 (fun i : ι => scalarH1ToContinuous g
         (tensorHsCongrL g 0 0 (by norm_num : ((1 : ℕ) : ℝ) = 1)
           (AddCircle.parameterDerivativeHsPi g 1 (J (P f₄)) i)) x)‖ ^ 2 := by
-    rw [hP]
-    exact hg x
+    rw [hP, hslope, hgraphMetric]
+    exact congrArg (fun a => a x) (AddCircle.metricCoefficient_graphMetric F₀)
   obtain ⟨T, hT, u, force, FH, W, hu, htrace, hFH, hW, hWlow, hWfield,
       hinit, hperiod, hC2, hpdeTime⟩ :=
     exists_graphical_curve_shortening_with_continuous_h3_representative_of_metric_coefficient
       g f₄ hg₄
-  change (∀ x : ℝ, scalarH1PiToContinuous g (C (K (P f₄) + u.toFun 0))
-      (x : AddCircle (1 : ℝ)) = scalarH1PiToContinuous g (C (K (P f₄)))
-        (x : AddCircle (1 : ℝ))) at hinit
-  change (∀ t, Function.Periodic (fun x : ℝ => scalarH1PiToContinuous g
-    (C (K (P f₄) + u.toFun t)) (x : AddCircle (1 : ℝ))) 1) at hperiod
-  change (∀ t ∈ Icc 0 T, ContDiff ℝ 2 (fun x : ℝ =>
-    scalarH1PiToContinuous g (C (K (P f₄) + u.toFun t))
-      (x : AddCircle (1 : ℝ)))) at hC2
-  change (∀ᵐ t ∂timeMeasure T, ∀ x : ℝ,
-    HasDerivAt (fun s => scalarH1PiToContinuous g (C (K (P f₄) + u.toFun s))
-      (x : AddCircle (1 : ℝ)))
-      (graphDiffusionCoefficient (WithLp.toLp 2 (deriv (fun y : ℝ =>
-        scalarH1PiToContinuous g (C (K (P f₄) + u.toFun t))
-          (y : AddCircle (1 : ℝ))) x)) •
-        deriv (deriv (fun y : ℝ => scalarH1PiToContinuous g
-          (C (K (P f₄) + u.toFun t)) (y : AddCircle (1 : ℝ)))) x) t) at hpdeTime
-  simp only [hP] at hinit hperiod hC2 hpdeTime
-  have hpde : ∀ᵐ t ∂timeMeasure T,
-      ContDiff ℝ 2 (fun x : ℝ => scalarH1PiToContinuous g
-        (C (K f₀ + u.toFun t)) (x : AddCircle (1 : ℝ))) ∧ ∀ x : ℝ,
-      HasDerivAt (fun s => scalarH1PiToContinuous g (C (K f₀ + u.toFun s))
-        (x : AddCircle (1 : ℝ)))
-        (graphDiffusionCoefficient (WithLp.toLp 2 (deriv (fun x : ℝ =>
-          scalarH1PiToContinuous g (C (K f₀ + u.toFun t)) (x : AddCircle (1 : ℝ))) x)) •
-          deriv (deriv (fun x : ℝ => scalarH1PiToContinuous g
-            (C (K f₀ + u.toFun t)) (x : AddCircle (1 : ℝ)))) x) t := by
+  let f := fun t (x : ℝ) => scalarH1PiToContinuous g (C (K (P f₄) + u.toFun t))
+    (x : AddCircle (1 : ℝ))
+  change (∀ x : ℝ, f 0 x = scalarH1PiToContinuous g (C (K (P f₄)))
+      (x : AddCircle (1 : ℝ))) at hinit
+  change (∀ t, Function.Periodic (f t) 1) at hperiod
+  change (∀ t ∈ Icc 0 T, ContDiff ℝ 2 (f t)) at hC2
+  change (∀ᵐ t ∂timeMeasure T, ∀ x : ℝ, HasDerivAt (fun s => f s x)
+      (graphDiffusionCoefficient (WithLp.toLp 2 (deriv (f t) x)) •
+        deriv (deriv (f t)) x) t) at hpdeTime
+  have hpde : ∀ᵐ t ∂timeMeasure T, ContDiff ℝ 2 (f t) ∧ ∀ x,
+      HasDerivAt (fun s => f s x)
+        (graphDiffusionCoefficient (WithLp.toLp 2 (deriv (f t) x)) •
+          deriv (deriv (f t)) x) t := by
     filter_upwards [hpdeTime, ae_restrict_mem (μ := volume) measurableSet_Icc] with t ht htmem
     exact ⟨hC2 t htmem, ht⟩
-  let f := fun t (x : ℝ) => scalarH1PiToContinuous g (C (K f₀ + u.toFun t))
-    (x : AddCircle (1 : ℝ))
   have hjets := graphical_rhs_continuousOn_of_circle_h3_representative
-    g f₀ u.toFun W hW hWlow
+    g (P f₄) u.toFun W hW hWlow
   refine ⟨T, hT, f, ?_, hperiod, ?_, ?_, hC2, hjets, hpde⟩
   · intro x
-    have hi : f 0 x = scalarH1PiToContinuous g (C (K f₀)) (x : AddCircle (1 : ℝ)) := hinit x
-    rw [hi, hf₀]
+    have hi : f 0 x = scalarH1PiToContinuous g (C (K (P f₄))) (x : AddCircle (1 : ℝ)) :=
+      hinit x
+    rw [hi, hP, hf₀]
     funext i
     change scalarH1ToContinuous g
       (tensorHsInclusion (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ))
@@ -347,16 +322,16 @@ private theorem exists_graphical_curve_shortening_coordinates
       scalarH1ToContinuous_apply_ccTensorToHs, scalar0_scalarCc]
     exact congrFun (hφ i) _
   · have hstate : ContinuousOn
-        (fun t : ℝ => scalarH1PiToContinuous g (C (K f₀ + u.toFun t))) (Icc 0 T) :=
+        (fun t : ℝ => scalarH1PiToContinuous g (C (K (P f₄) + u.toFun t))) (Icc 0 T) :=
       ((scalarH1PiToContinuous g).comp C).continuous.comp_continuousOn
-      ((continuousOn_const (c := K f₀)).add u.continuousOn_toFun)
+      ((continuousOn_const (c := K (P f₄))).add u.continuousOn_toFun)
     exact (hstate.comp continuousOn_fst (fun _ h => h.1)).eval
       ((AddCircle.continuous_mk' (1 : ℝ)).comp continuous_snd).continuousOn
   · intro x
     let L : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ)) →L[ℝ] (ι → ℝ) :=
       (ContinuousMap.evalCLM ℝ (x : AddCircle (1 : ℝ))).comp
       ((scalarH1PiToContinuous g).comp C)
-    exact integral_eq_of_timeH1_ae_derivative hT u L (K f₀) _
+    exact integral_eq_of_timeH1_ae_derivative hT u L (K (P f₄)) _
       (hpde.mono fun t ht => ht.2 x)
 
 private theorem deriv_toLp
@@ -420,6 +395,12 @@ private theorem exists_graphical_curve_shortening_integral_with_continuous_deriv
   obtain ⟨T, hT, f, hinit, hperiod, hcont, hint, hC2, hjets, hpde⟩ :=
     exists_graphical_curve_shortening_coordinates F₀
   let F : ℝ → ℝ → EuclideanSpace ℝ ι := fun t x => WithLp.toLp 2 (f t x)
+  have hfirst (t : ℝ) : deriv (F t) = fun x => WithLp.toLp 2 (deriv (f t) x) :=
+    deriv_toLp (f t)
+  have hsecond (t : ℝ) : deriv (deriv (F t)) =
+      fun x => WithLp.toLp 2 (deriv (deriv (f t)) x) := by
+    rw [hfirst]
+    exact deriv_toLp (deriv (f t))
   refine ⟨T, hT, F, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro x
     change WithLp.toLp 2 (f 0 x) = F₀ (x : AddCircle (1 : ℝ))
@@ -435,12 +416,6 @@ private theorem exists_graphical_curve_shortening_integral_with_continuous_deriv
     have hrhs : (fun s => graphDiffusionCoefficient (deriv (F s) x) •
         deriv (deriv (F s)) x) = fun s => L (q s) := by
       funext s
-      have hfirst : deriv (F s) = fun y => WithLp.toLp 2 (deriv (f s) y) :=
-        deriv_toLp (f s)
-      have hsecond : deriv (deriv (F s)) =
-          fun y => WithLp.toLp 2 (deriv (deriv (f s)) y) := by
-        rw [hfirst]
-        exact deriv_toLp (deriv (f s))
       rw [hsecond, hfirst]
       rfl
     obtain ⟨hi, heq⟩ := hint x t ht
@@ -453,12 +428,6 @@ private theorem exists_graphical_curve_shortening_integral_with_continuous_deriv
   · intro t ht
     exact (PiLp.continuousLinearEquiv 2 ℝ (fun _ : ι => ℝ)).symm.contDiff.comp (hC2 t ht)
   · let e := (PiLp.continuousLinearEquiv 2 ℝ (fun _ : ι => ℝ)).symm
-    have hfirst (t : ℝ) : deriv (F t) = fun x => WithLp.toLp 2 (deriv (f t) x) :=
-      deriv_toLp (f t)
-    have hsecond (t : ℝ) : deriv (deriv (F t)) =
-        fun x => WithLp.toLp 2 (deriv (deriv (f t)) x) := by
-      rw [hfirst]
-      exact deriv_toLp (deriv (f t))
     refine ⟨?_, ?_, ?_⟩
     · apply (e.continuous.comp_continuousOn hjets.1).congr
       intro p hp
@@ -499,8 +468,7 @@ theorem exists_graphical_curve_shortening_classical_of_smooth
         (graphDiffusionCoefficient (deriv (F t) x) • deriv (deriv (F t)) x) t := by
   obtain ⟨T, hT, F, hinit, hperiod, hcont, hint, hC2, hjets, _⟩ :=
     exists_graphical_curve_shortening_integral_with_continuous_derivatives F₀
-  have hwithin : ∀ t ∈ Icc 0 T, ∀ x, HasDerivWithinAt (fun s => F s x)
-      (graphDiffusionCoefficient (deriv (F t) x) • deriv (deriv (F t)) x) (Icc 0 T) t :=
+  have hwithin :=
     hasDerivWithinAt_of_joint_integral_equation F
       (fun t x => graphDiffusionCoefficient (deriv (F t) x) • deriv (deriv (F t)) x)
       (fun x => F₀ (x : AddCircle (1 : ℝ))) hinit hjets.2.2 hint

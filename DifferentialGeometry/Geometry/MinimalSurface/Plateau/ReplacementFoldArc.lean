@@ -162,13 +162,7 @@ private theorem linearConormal_smul_pos (g : SmoothRiemannianMetric 𝓘(ℝ, E)
     (q : M) (L : ℂ →L[ℝ] E) {c : ℝ} (hc : 0 < c) :
     linearConormal g q (c • L) = linearConormal g q L := by
   let B : E →L[ℝ] E →L[ℝ] ℝ := g.inner q
-  let J (v w : E) : ℝ := Real.sqrt (B v v * B w w - B v w ^ 2)
-  change (Real.sqrt (B ((c • L) 1) ((c • L) 1)) *
-      J ((c • L) 1) ((c • L) Complex.I))⁻¹ •
-      (B ((c • L) 1) ((c • L) 1) • (c • L) Complex.I -
-        B ((c • L) 1) ((c • L) Complex.I) • (c • L) 1) =
-    (Real.sqrt (B (L 1) (L 1)) * J (L 1) (L Complex.I))⁻¹ •
-      (B (L 1) (L 1) • L Complex.I - B (L 1) (L Complex.I) • L 1)
+  dsimp only [linearConormal]
   simp only [smul_apply]
   exact bilinearConormal_smul_pos (E := E) B (L 1) (L Complex.I) hc
 

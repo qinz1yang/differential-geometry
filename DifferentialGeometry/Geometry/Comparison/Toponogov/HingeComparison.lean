@@ -122,52 +122,52 @@ private theorem exists_smoothArmRepresentative
   have hrevSmooth : ContMDiffOn 𝓘(ℝ, ℝ) I 1 sigmaRev (Ioo (-a) 0) := by
     exact hsmooth.comp contDiff_neg.contMDiff.contMDiffOn (by
       intro t ht
-      exact ⟨by linarith [ht.2], by linarith [ht.1]⟩)
+      exact ⟨by linarith only [ht.2], by linarith only [ht.1]⟩)
   have hrevUnit : ∀ t ∈ Ioo (-a) 0,
       g.inner (sigmaRev t) (mfderiv 𝓘(ℝ, ℝ) I sigmaRev t 1)
         (mfderiv 𝓘(ℝ, ℝ) I sigmaRev t 1) = 1 := by
     intro t ht
     apply unitSpeed_comp_neg g hsmooth
       (fun s hs ↦ hsigma.unitSpeed s ⟨hs.1.le, hs.2.le⟩)
-    exact ⟨by linarith [ht.2], by linarith [ht.1]⟩
+    exact ⟨by linarith only [ht.2], by linarith only [ht.1]⟩
   have hrevGeo : IsGeodesicOn (I := I) g sigmaRev (Ioo (-a) 0) := by
     have h := isGeodesicOn_comp_neg (I := I) hgeo
     exact h.mono (by
       intro t ht
-      exact ⟨by linarith [ht.2], by linarith [ht.1]⟩)
+      exact ⟨by linarith only [ht.2], by linarith only [ht.1]⟩)
   have hrevContClosed : ContinuousOn sigmaRev (Icc (-a) 0) := by
     exact hsigma.continuousOn.comp continuous_neg.continuousOn (by
       intro t ht
-      constructor <;> linarith [ht.1, ht.2])
+      constructor <;> linarith only [ht.1, ht.2])
   have hrevLim : Tendsto sigmaRev (nhdsWithin 0 (Iio 0)) (nhds (sigmaRev 0)) := by
-    have hc := hrevContClosed 0 ⟨by linarith, le_rfl⟩
+    have hc := hrevContClosed 0 ⟨by linarith only [ha], le_rfl⟩
     apply hc.mono_left
     intro s hs
     rw [mem_nhdsWithin_iff_exists_mem_nhds_inter] at hs ⊢
     obtain ⟨u, hu, hus⟩ := hs
-    refine ⟨u ∩ Ioi (-a), inter_mem hu (Ioi_mem_nhds (by linarith)), ?_⟩
+    refine ⟨u ∩ Ioi (-a), inter_mem hu (Ioi_mem_nhds (by linarith only [ha])), ?_⟩
     intro t ht
     exact hus ⟨ht.1.1, ⟨ht.1.2.le, ht.2.le⟩⟩
   have hleftEndpoint : HasEndpointContinuation (I := I) g sigmaRev 0 :=
-    hasEndpointContinuation_of_unitSpeed g (sigmaRev 0) (by linarith)
+    hasEndpointContinuation_of_unitSpeed g (sigmaRev 0) (by linarith only [ha])
       hrevSmooth hrevUnit hrevGeo hrevLim
   obtain ⟨sigmaRevExt, bLeft, hbLeft, hrevExtGeo, hrevExtCont,
       hrevExtAgree⟩ :=
-    isGeodesicOn_Ioo_extend (I := I) g (by linarith : -a < (0 : ℝ))
+    isGeodesicOn_Ioo_extend (I := I) g (by linarith only [ha] : -a < (0 : ℝ))
       hrevGeo hrevSmooth.continuousOn hleftEndpoint
   let sigmaLeft : ℝ → M := fun t ↦ sigmaRevExt (-t)
   have hleftGeo : IsGeodesicOn (I := I) g sigmaLeft (Ioo (-bLeft) a) := by
     have h := isGeodesicOn_comp_neg (I := I) hrevExtGeo
     exact h.mono (by
       intro t ht
-      exact ⟨by linarith [ht.2], by linarith [ht.1]⟩)
+      exact ⟨by linarith only [ht.2], by linarith only [ht.1]⟩)
   have hleftCont : ContinuousOn sigmaLeft (Ioo (-bLeft) a) := by
     exact hrevExtCont.comp continuous_neg.continuousOn (by
       intro t ht
-      exact ⟨by linarith [ht.2], by linarith [ht.1]⟩)
+      exact ⟨by linarith only [ht.2], by linarith only [ht.1]⟩)
   have hleftAgree : Set.EqOn sigmaLeft sigma (Ioo 0 a) := by
     intro t ht
-    have hagree := hrevExtAgree (-t) (by linarith [ht.1])
+    have hagree := hrevExtAgree (-t) (by linarith only [ht.1])
     simpa only [sigmaLeft, sigmaRev, neg_neg] using hagree
   have hrightLim : Tendsto sigma (nhdsWithin a (Iio a)) (nhds (sigma a)) := by
     have hc := hsigma.continuousOn a ⟨ha.le, le_rfl⟩
@@ -190,14 +190,14 @@ private theorem exists_smoothArmRepresentative
     hasEndpointContinuation_congr_left g hrightEndpoint hleftEventually
   obtain ⟨sigmaFinal, bRight, hbRight, hfinalGeo, hfinalCont,
       hfinalAgreeLeft⟩ :=
-    isGeodesicOn_Ioo_extend (I := I) g (by linarith : -bLeft < a)
+    isGeodesicOn_Ioo_extend (I := I) g (by linarith only [hbLeft, ha] : -bLeft < a)
       hleftGeo hleftCont hrightForLeft
   have hfinalAgreeOpen : Set.EqOn sigmaFinal sigma (Ioo 0 a) := by
     intro t ht
     exact (hfinalAgreeLeft t ht.2).trans (hleftAgree ht)
   have hIccSubset : Icc (0 : ℝ) a ⊆ Ioo (-bLeft) bRight := by
     intro t ht
-    constructor <;> linarith [ht.1, ht.2, hbLeft, hbRight]
+    constructor <;> linarith only [ht.1, ht.2, hbLeft, hbRight]
   have hfinalAgreeClosed : Set.EqOn sigmaFinal sigma (Icc 0 a) := by
     apply hfinalAgreeOpen.of_subset_closure
       (hfinalCont.mono hIccSubset) hsigma.continuousOn
@@ -215,10 +215,10 @@ private theorem exists_smoothArmRepresentative
   let epsilon : ℝ := margin / 4
   have hAD : A < D := by
     dsimp only [A, D]
-    linarith [ha, hmargin]
+    linarith only [ha, hmargin]
   have hepsilon : 0 < epsilon := by
     dsimp only [epsilon]
-    linarith [hmargin]
+    linarith only [hmargin]
   obtain ⟨rho, hrhoSmooth, hrhoId, _hrhoDeriv, hrhoRange⟩ :=
     DifferentialGeometry.exists_smooth_time_clamp A D epsilon hAD hepsilon
   have hrhoRange' : ∀ t : ℝ, rho t ∈ Ioo (-bLeft) bRight := by
@@ -226,8 +226,8 @@ private theorem exists_smoothArmRepresentative
     have ht := hrhoRange t
     dsimp only [A, D, epsilon, margin] at ht
     constructor
-    · linarith [ht.1, hmargin, min_le_left bLeft (bRight - a)]
-    · linarith [ht.2, hmargin, min_le_right bLeft (bRight - a)]
+    · linarith only [ht.1, hmargin, min_le_left bLeft (bRight - a)]
+    · linarith only [ht.2, hmargin, min_le_right bLeft (bRight - a)]
   let gamma : ℝ → M := sigmaFinal ∘ rho
   have hgammaSmooth : ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma :=
     hfinalSmooth.comp_contMDiff hrhoSmooth.contMDiff hrhoRange'
@@ -235,7 +235,7 @@ private theorem exists_smoothArmRepresentative
     intro t ht
     have htAD : t ∈ Icc A D := by
       dsimp only [A, D]
-      constructor <;> linarith [ht.1, ht.2, hmargin]
+      constructor <;> linarith only [ht.1, ht.2, hmargin]
     change sigmaFinal (rho t) = sigma t
     rw [hrhoId t htAD]
     exact hfinalAgreeClosed ht
@@ -243,7 +243,7 @@ private theorem exists_smoothArmRepresentative
     intro t ht
     have htAD : t ∈ Ioo A D := by
       dsimp only [A, D]
-      constructor <;> linarith [ht.1, ht.2, hmargin]
+      constructor <;> linarith only [ht.1, ht.2, hmargin]
     have heq : gamma =ᶠ[nhds t] sigmaFinal := by
       filter_upwards [isOpen_Ioo.mem_nhds htAD] with s hs
       change sigmaFinal (rho s) = sigmaFinal s
@@ -293,8 +293,8 @@ private theorem mfderiv_comp_reverse_apply_one
     (hgamma : MDifferentiableAt 𝓘(ℝ, ℝ) I gamma (L - t)) :
     mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ ↦ gamma (L - s)) t (1 : ℝ) =
       -(mfderiv 𝓘(ℝ, ℝ) I gamma (L - t) (1 : ℝ)) := by
-  have haff : HasDerivAt (fun s : ℝ ↦ L - s) (-1) t := by
-    exact (hasDerivAt_id t).const_sub L
+  have haff : HasDerivAt (fun s : ℝ ↦ L - s) (-1) t :=
+    (hasDerivAt_id t).const_sub L
   have hcomp := hgamma.hasMFDerivAt.comp t haff.hasFDerivAt.hasMFDerivAt
   have happly := congrArg (fun D ↦ D (1 : ℝ)) hcomp.mfderiv
   change mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ ↦ gamma (L - s)) t (1 : ℝ) =
@@ -371,9 +371,7 @@ theorem hingeComparison_of_realizedConnectors
     have hderiv := mfderiv_comp_reverse_apply_one (I := I)
       (gamma := rep.curve) (L := a) (t := t)
       (rep.smooth.mdifferentiableAt (by norm_num))
-    change g.inner (rep.curve (a - t))
-      (mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ ↦ rep.curve (a - s)) t 1)
-      (mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ ↦ rep.curve (a - s)) t 1) = 1
+    dsimp only [gamma]
     calc
       g.inner (rep.curve (a - t))
           (mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ ↦ rep.curve (a - s)) t 1)
@@ -387,10 +385,10 @@ theorem hingeComparison_of_realizedConnectors
         simpa only [map_neg, neg_apply, neg_neg] using
           rep.unitSpeed g ha hsigma htime
   have hgamma0 : gamma 0 = sigma a := by
-    change rep.curve (a - 0) = sigma a
+    dsimp only [gamma]
     simpa only [sub_zero] using rep.agrees ⟨ha.le, le_rfl⟩
   have hgammaa : gamma a = tau 0 := by
-    change rep.curve (a - a) = tau 0
+    dsimp only [gamma]
     rw [sub_self, rep.agrees ⟨le_rfl, ha.le⟩, hsigma0, htau0]
   have hdist : riemannianDistance (I := I) g (sigma a) (tau 0) = a := by
     rw [htau0, riemannianDistance_comm (I := I), hfirst]
@@ -448,17 +446,9 @@ theorem hingeComparison_of_realizedConnectors
       _ = 2 * a * g.inner (sigma 0)
           (mfderiv 𝓘(ℝ, ℝ) I sigma 0 (1 : ℝ))
           (mfderiv 𝓘(ℝ, ℝ) I tau 0 (1 : ℝ)) := by
-        have hbase : gamma a = sigma 0 := by
-          rw [hgammaa, htau0, hsigma0]
+        have hbase : gamma a = sigma 0 := hgammaa.trans (htau0.trans hsigma0.symm)
         rw [hgammaDerivA, hbase]
         dsimp only [w]
-        change
-          2 * 0 - 2 * a * g.inner (sigma 0)
-            (-(mfderiv 𝓘(ℝ, ℝ) I sigma 0 (1 : ℝ)))
-            (mfderiv 𝓘(ℝ, ℝ) I tau 0 (1 : ℝ)) =
-          2 * a * g.inner (sigma 0)
-            (mfderiv 𝓘(ℝ, ℝ) I sigma 0 (1 : ℝ))
-            (mfderiv 𝓘(ℝ, ℝ) I tau 0 (1 : ℝ))
         have hinnerNeg (x : M) (u v : TangentSpace I x) :
             g.inner x (-u) v = -g.inner x u v := by
           calc
@@ -474,7 +464,7 @@ theorem hingeComparison_of_realizedConnectors
   let epsilon : ℝ := min delta b / 2
   have hepsilon : 0 < epsilon := by
     dsimp only [epsilon]
-    positivity
+    exact half_pos (lt_min hdelta hb)
   have hepsilonB : epsilon ≤ b := by
     dsimp only [epsilon]
     linarith only [min_le_right delta b, hb]

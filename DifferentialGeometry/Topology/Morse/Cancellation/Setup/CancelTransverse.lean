@@ -78,11 +78,13 @@ theorem contMDiffAt_velocity {G : ℝ × M → M} {U : Set (ℝ × M)} (hU : IsO
   have hÛo : IsOpen Û := by
     have hGc : ContinuousOn (fun q => G (σ q)) {q | q.2 ∈ e.target ∧ σ q ∈ U} :=
       hG.continuousOn.comp (hσc.mono fun q hq => hq.1) fun q hq => hq.2
-    have := hGc.isOpen_inter_preimage hU1 (isOpen_extChartAt_source (I := I) x₀)
-    convert this using 1
-    ext q
-    simp only [hÛdef, mem_ofPred_eq, mem_inter_iff, mem_preimage, hσdef]
-    tauto
+    have hpre := hGc.isOpen_inter_preimage hU1 (isOpen_extChartAt_source (I := I) x₀)
+    have hset : {q | q.2 ∈ e.target ∧ σ q ∈ U} ∩
+        (fun q => G (σ q)) ⁻¹' e.source = Û := by
+      ext q
+      simp only [hÛdef, mem_ofPred_eq, mem_inter_iff, mem_preimage, hσdef]
+      tauto
+    rwa [hset] at hpre
   have hσs : ContMDiffOn 𝓘(ℝ, ℝ × (Fin n → ℝ)) (𝓘(ℝ, ℝ).prod I) ∞ σ {q | q.2 ∈ e.target} := by
     refine ContMDiffOn.prodMk ?_ ?_
     · exact (ContinuousLinearMap.fst ℝ ℝ (Fin n → ℝ)).contMDiffOn
@@ -120,7 +122,7 @@ theorem contMDiffAt_velocity {G : ℝ × M → M} {U : Set (ℝ × M)} (hU : IsO
     inter_mem (extChartAt_source_mem_nhds x₀) (hS.mem_nhds hx₀)
   filter_upwards [hnhds] with x hx
   have hxs : x ∈ (chartAt H x₀).source := by rw [← extChartAt_source I]; exact hx.1
-  rw [DifferentialGeometry.Topology.Morse.tangentTrivializationAt_apply I x₀ x hx.1 _,
+  rw [DifferentialGeometry.Topology.Morse.tangentTrivializationAt_apply I x₀ x hx.1 (Z x),
     tangentSpaceModelContinuousLinearEquiv_apply]
   have hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I (fun r => G (r, x)) 0 := by
     have h1 : ContMDiffAt (𝓘(ℝ, ℝ).prod I) I ∞ G (0, x) :=
@@ -131,10 +133,11 @@ theorem contMDiffAt_velocity {G : ℝ × M → M} {U : Set (ℝ × M)} (hU : IsO
   have hext : MDifferentiableAt I 𝓘(ℝ, Fin n → ℝ) e (G (0, x)) := by
     rw [hG0 x hx.2]; exact mdifferentiableAt_extChartAt hxs
   have hcomp := mfderiv_comp_of_eq hext hγ rfl
+  rw [hG0 x hx.2] at hcomp
   have hfder : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, Fin n → ℝ) (e ∘ fun r => G (r, x)) 0 =
       fderiv ℝ (fun r => e (G (r, x))) 0 := mfderiv_eq_fderiv
-  have hkey : (mfderiv I 𝓘(ℝ, Fin n → ℝ) e (G (0, x)))
-      (mfderiv 𝓘(ℝ, ℝ) I (fun r => G (r, x)) 0 (unitTangent 0)) =
+  have hkey : (mfderiv I 𝓘(ℝ, Fin n → ℝ) e x)
+      ((mfderiv 𝓘(ℝ, ℝ) I (fun r => G (r, x)) 0) (unitTangent 0)) =
         fderiv ℝ (fun r => e (G (r, x))) 0 1 :=
     DFunLike.congr_fun (hcomp.symm.trans hfder) (unitTangent 0)
   have hcurve : (fun r => e (G (r, x))) = fun r => Ĝ (r, e x) := by
@@ -159,11 +162,7 @@ theorem contMDiffAt_velocity {G : ℝ × M → M} {U : Set (ℝ × M)} (hU : IsO
     change fderiv ℝ (Ĝ ∘ fun r : ℝ => (r, e x)) 0 1 = _
     rw [hchain.fderiv]
     rfl
-  have hcong : ∀ z, z = G (0, x) → (mfderiv I 𝓘(ℝ, Fin n → ℝ) e z)
-      (mfderiv 𝓘(ℝ, ℝ) I (fun r => G (r, x)) 0 (unitTangent 0)) = fderiv ℝ Ĝ (0, e x) (1, 0) := by
-    rintro z rfl
-    exact hkey.trans hfin
-  exact (congrArg (mfderiv I 𝓘(ℝ, Fin n → ℝ) e x) (hZ x hx.2)).trans (hcong x (hG0 x hx.2).symm)
+  exact (congrArg (mfderiv I 𝓘(ℝ, Fin n → ℝ) e x) (hZ x hx.2)).trans (hkey.trans hfin)
 
 end Velocity
 

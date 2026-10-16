@@ -408,10 +408,11 @@ theorem hgapJ8_loc_of_producers_P6KT2c_CHN {P : OrientedThreeStage.{u}} {g : P.M
   have hpos : (∀ n : ℕ, 0 < Cb Ctime₀ n ∧ Cb Ctime₀ n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
       (∀ n, 0 < ζ Ctime₀ n) ∧ (∀ n, 0 < δ₀ Ctime₀ n) ∧ 0 < a₀ :=
     ⟨fun n => hCb _ n, fun n => hζ _ n, fun n => hδ₀ _ n, ha₀⟩
-  have hT₀' : ∀ n, Classical.choose (diagonalPack_nom_CXKN (H := F.tower.history) records
+  have hpack := diagonalPack_nom_CXKN (H := F.tower.history) records
       (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n) (fun n => ζ Ctime₀ n)
       (fun n => δ₀ Ctime₀ n) (fun n => m₀ Ctime₀ n) hpos.1 hpos.2.1 hpos.2.2.1 hpos.2.2.2
-      (fun _ => 0) hP5L hδq hanti) n ≤ T₀ n := fun n => by
+      (fun _ => 0) hP5L hδq hanti
+  have hT₀' : ∀ n, Classical.choose hpack n ≤ T₀ n := fun n => by
     have h := hT₀ n
     unfold lateThrJ8_P6WR2 at h
     rw [dif_pos hpos] at h
@@ -425,11 +426,7 @@ theorem hgapJ8_loc_of_producers_P6KT2c_CHN {P : OrientedThreeStage.{u}} {g : P.M
   have hK := hOpen.1
   have hJ14 := hOpen.2.1
   have hJ16 := hOpen.2.2
-  have hproducer :=
-    Classical.choose_spec (diagonalPack_nom_CXKN (H := F.tower.history) records
-      (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n) (fun n => ζ Ctime₀ n)
-      (fun n => δ₀ Ctime₀ n) (fun n => m₀ Ctime₀ n) hpos.1 hpos.2.1 hpos.2.2.1 hpos.2.2.2
-      (fun _ => 0) hP5L hδq hanti) T₀ hT₀' ind
+  have hproducer := Classical.choose_spec hpack T₀ hT₀' ind
   let p := Classical.choose hproducer
   let recordsK0 := Classical.choose (Classical.choose_spec hproducer)
   have hrecords := Classical.choose_spec (Classical.choose_spec hproducer)

@@ -600,7 +600,8 @@ theorem exists_level_pushOff (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
     rw [ModelField.morseNorm_smul, abs_of_pos ht2.1]
     have hr₀ := (D.chart p hp).hr₀
     calc t * morseNorm n y ≤ t * (D.chart p hp).r₀ := mul_le_mul_of_nonneg_left hy' ht2.1.le
-      _ < (D.chart p hp).r₀ := by nlinarith [ht2.2]
+      _ < (D.chart p hp).r₀ := by
+        simpa only [one_mul] using mul_lt_mul_of_pos_right ht2.2 hr₀
   set U : Set M := D.regularFlowDomain c ∩ D.π c ⁻¹' G ∩ f ⁻¹' Ioo (c - κ / 2) (c + κ / 2) with hUdef
   have hUo : IsOpen U :=
     ((D.isOpen_regularFlowDomain hfc c).inter (hG.preimage (D.continuous_π hf c))).inter
@@ -621,7 +622,7 @@ theorem exists_level_pushOff (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
     have h1 := (hεr x hx).2
     have h2 := (D.hrm x hx).2
     have h3 := D.rm_pos x hx
-    nlinarith
+    nlinarith only [h1, h2, h3, hε]
   have gen : ∀ (x : M) (hx : x ∈ crit) (d : ℕ) (ι : EuclideanSpace ℝ (Fin d) →L[ℝ] (Fin n → ℝ))
       (S : Set (Fin n → ℝ)) (T : ℝ), S ⊆ Metric.ball 0 (D.chart x hx).R' →
       (∀ y ∈ S, ∃ u, ‖u‖ ^ 2 = 2 * ε ∧ ι u = y) → (∀ u, ‖u‖ ^ 2 = 2 * ε → ι u ∈ S) →
@@ -704,7 +705,7 @@ theorem exists_level_pushOff (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
       have h1 := hw1.1
       have h2 := hw1.2
       rw [abs_le]
-      constructor <;> nlinarith
+      constructor <;> nlinarith only [h1, h2, hκ]
     · rintro s ⟨_, ⟨y, hy, rfl⟩, rfl⟩ hs σ hσ
       obtain ⟨u, hu, rfl⟩ := hS1 y hy
       have hun : ‖u‖ = Real.sqrt (2 * ε) := by rw [← hu, Real.sqrt_sq (norm_nonneg u)]
@@ -2107,7 +2108,8 @@ theorem CollarChart.exists_boxInverse (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     have hcι := mfderiv_comp y₀ hmd hιm
     have hbι : box ∘ ι = D.flow s₀ ∘ Ch.φ := rfl
     rw [hbι, mfderiv_comp y₀ (hfl s₀ (Ch.φ y₀)) hφd, mfderiv_eq_fderiv, hιd.fderiv] at hcι
-    refine (injective_iff_map_eq_zero _).2 ?_
+    refine (injective_iff_map_eq_zero
+      (mfderiv 𝓘(ℝ, (Fin (n - 1) → ℝ) × ℝ) I box (y₀, s₀))).2 ?_
     rintro ⟨v, t⟩ hw
     have ht : t = 0 := by
       have e1 : mfderiv 𝓘(ℝ, (Fin (n - 1) → ℝ) × ℝ) 𝓘(ℝ, ℝ) (f ∘ box) (y₀, s₀) (v, t) =
@@ -3911,7 +3913,7 @@ theorem mem_leftSphere_iff_coord (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gr
       (D.hrm q hq).2)
     rw [hyw, hTlev, DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split,
       hpos, norm_zero] at hn
-    nlinarith [hn]
+    linarith only [hn]
 
 end GradientLikeStrip
 

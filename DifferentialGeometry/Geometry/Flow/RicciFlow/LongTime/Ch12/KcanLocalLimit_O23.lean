@@ -532,6 +532,33 @@ private theorem pointed_metric_upper_of_canonical_convergence_O23
   intro z hz v
   simpa only [add_sub_cancel] using (hi.2 z hz v).2
 
+/-- Smoothness helpers for `exists_nonnegative_local_flow_with_comparison_kcan_O23`.
+
+`IsManifold.of_le` derives a lower smoothness level from `∞` in one step, but every use site of
+the (frozen) headline statement and of its proof body asks for `IsManifold ThreeModel 1 _` (and,
+for `SolutionOn`/curvature slots, level `2` or `3`).  Without these instances such a goal is only
+reached through the `minSmoothness` instance chain, which at each site searches hundreds of
+candidate instances (measured with `trace.Meta.synthInstance`: 500-1150 candidate applications per
+site, repeated for each nested smoothness level) before falling back to the `∞` instance.  The
+instances below supply the same `IsManifold` structure directly; this is the local-instance
+pattern the library already uses for this purpose (e.g. `TerminalScalarDerivativeBounds`).  They
+are `Prop`-valued, derive nothing new, and change no statement, producer or other declaration of
+this module. -/
+private local instance manifoldOne_of_infty_O23 {X : Type*} [TopologicalSpace X]
+    [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] :
+    IsManifold ThreeModel 1 X :=
+  IsManifold.of_le (n := ∞) (by decide)
+
+private local instance manifoldTwo_of_infty_O23 {X : Type*} [TopologicalSpace X]
+    [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] :
+    IsManifold ThreeModel 2 X :=
+  IsManifold.of_le (n := ∞) (by decide)
+
+private local instance manifoldThree_of_infty_O23 {X : Type*} [TopologicalSpace X]
+    [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] :
+    IsManifold ThreeModel 3 X :=
+  IsManifold.of_le (n := ∞) (by decide)
+
 /-- K-can form of `exists_nonnegative_local_flow_with_comparison_local_O3` (centre volume `hvx`). -/
 theorem exists_nonnegative_local_flow_with_comparison_kcan_O23
     (H : ℕ → RetainedCoreHistory.{u}) (s : ℕ → ℝ)
@@ -645,6 +672,9 @@ theorem exists_nonnegative_local_flow_with_comparison_kcan_O23
     (fun i => (mem_connectedComponent : x i ∈ connectedComponentOpen (I := ThreeModel) (x i))) F₂
   let V : TopologicalSpace.Opens P₂.M := ⟨riemannianBallOf P₂.metric P₂.basepoint (1 / 2),
     isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist _ _) continuous_const⟩
+  haveI : IsManifold ThreeModel 1 N := IsManifold.of_le (n := ∞) (by decide)
+  haveI : IsManifold ThreeModel 1 P₂.M := inferInstance
+  haveI : IsManifold ThreeModel 1 ↥V := inferInstance
   have hp : P₂.basepoint ∈ V := by
     change riemannianEDistOf P₂.metric P₂.basepoint P₂.basepoint < ENNReal.ofReal (1 / 2)
     rw [riemannianEDistOf_self]

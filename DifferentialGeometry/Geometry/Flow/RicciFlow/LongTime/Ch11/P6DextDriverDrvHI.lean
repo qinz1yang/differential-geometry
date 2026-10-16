@@ -265,12 +265,35 @@ theorem hDrvJ_of_drvRes2_DH {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  obtain ⟨Phi, hPhi, hP⟩ := hpinch_of_initial_P6HP.{u} (A := (1 : ℝ)) one_pos
-  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, Q, hscaleK,
-    hbirthA, hslabK, ⟨hfin, G, hG, hderF⟩, θ₀, hθ₀, hsepρ⟩ :=
-    hres A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
+  obtain ⟨Phi, hPhiAnd⟩ := hpinch_of_initial_P6HP.{u} (A := (1 : ℝ)) one_pos
+  have hPhi := hPhiAnd.1
+  have hP := hPhiAnd.2
+  have hResAll := hres A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
       hball hdistσ hev hlt
+  obtain ⟨qK, hRes1⟩ := hResAll
+  obtain ⟨T₀K, hRes2⟩ := hRes1
+  obtain ⟨recK, hBody⟩ := hRes2
+  have hsep := hBody.1
+  have hT₀K := hBody.2.1
+  have hcanK := hBody.2.2.1
+  have hacc := hBody.2.2.2.1
+  have hrad := hBody.2.2.2.2.1
+  have hord := hBody.2.2.2.2.2.1
+  obtain ⟨Cst, hS12⟩ := hBody.2.2.2.2.2.2
+  have hsurv := hS12.1
+  have hext := hS12.2.1
+  obtain ⟨Q, hQBody⟩ := hS12.2.2
+  have hscaleK := hQBody.1
+  have hbirthA := hQBody.2.1
+  have hslabK := hQBody.2.2.1
+  obtain ⟨hfin, hFinRest⟩ := hQBody.2.2.2.1
+  obtain ⟨G, hGBody⟩ := hFinRest
+  have hG := hGBody.1
+  have hderF := hGBody.2
+  obtain ⟨θ₀, hθBody⟩ := hQBody.2.2.2.2
+  have hθ₀ := hθBody.1
+  have hsepρ := hθBody.2
   -- T₁ := max (max 1 (T₀/c)) T₀K：records 定义域限制，使 1 ≤ T₁ 且 δ 阈值过
   let T₁ : ℕ → ℝ := fun n => max (max 1 (T₀ n / c n)) (T₀K n)
   have hT₁a : ∀ n, 1 ≤ T₁ n :=
@@ -306,7 +329,9 @@ theorem hDrvJ_of_drvRes2_DH {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hA0 : (0 : ℝ) < A := lt_trans zero_lt_one hA
   have hR1 : ∀ k, (1 : ℝ) ≤ R k :=
     fun k => (le_add_of_nonneg_left (Nat.cast_nonneg k)).trans (hRr k)
-  obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3 + 7) (by linarith only [hA])
+  obtain ⟨κ, hκT⟩ := hfresh (A + 3 + 7) (by linarith only [hA])
+  have hκ := hκT.1
+  obtain ⟨Tf, hsup⟩ := hκT.2
   have hsupK := GC.LongTime.Ch11.fresh_rescale_adapter_P6JA hsup ind c hc
   have hprep0 := fun k => ObservedHistory.freshK_prep_J11S hanti (Ho k) (Tno k) (pTo k) (hr k)
     hA0 (Tno k).2.1 (h2r k) (hvolo k) (hR1 k) (hRρ k)
@@ -314,24 +339,23 @@ theorem hDrvJ_of_drvRes2_DH {P : OrientedThreeStage.{u}} {g : P.Metric}
     obtain ⟨N, hN⟩ := exists_nat_ge Tf
     filter_upwards [eventually_ge_atTop N] with k hkN
     have h1' : (N : ℝ) ≤ k := by exact_mod_cast hkN
-    exact (ObservedHistory.freshK_prep_J11S hanti (Ho k) (Tno k) (pTo k) (hr k) hA0
-      (by linarith only [hN, h1', hk k]) (h2r k) (hvolo k) (hR1 k) (hRρ k)).1
+    have hNk : Tf ≤ (Tno k : ℝ) := by linarith only [hN, h1', hk k]
+    exact div_le_div_of_nonneg_right hNk (hc k).le
   -- 同一个 Phi：HI、pinching（event / final）
   have ha₀K : ∀ n, 0 < a₀ / c n := fun n => div_pos ha₀ (hc n)
   have hHIK := fun (n : ℕ) =>
     (F.tower.history (ind n)).hHI_rescale_P6X3 (hc n) (hHI0 (ind n))
   have hrecF := fun (n : ℕ) (i : Fin (K n).eventCount) =>
     (records (ind n) i).rescale_P6M (c n) (hc n)
-  have hP1 := hP K (fun n => q.rescale_P6N (c n) (hc n)) hrecF (fun n => a₀ / c n) T₁ ha₀K
-    (fun n => by linarith only [hT₁a n, (ha₀K n).le]) hHIK
+  have hPK := hP K (fun n => q.rescale_P6N (c n) (hc n)) hrecF (fun n => a₀ / c n)
+  have hP1 := hPK T₁ ha₀K (fun n => by linarith only [hT₁a n, (ha₀K n).le]) hHIK
   have hpinchK0 := hP1.1
   have hGinit : ∀ n, (G n).flow.base.metric ((K n).time (Fin.last (K n).eventCount)) =
       (K n).initialMetric (Fin.last (K n).eventCount) := fun n => by
     rw [hG n]
     exact (K n).toHistory.final_initial (hfin n)
   have hpinchF := hP1.2 (fun n => (K n).horizon) G hGinit
-  have hpinchK0' := (hP K (fun n => q.rescale_P6N (c n) (hc n)) hrecF (fun n => a₀ / c n)
-      (fun n => (Tn n : ℝ) - (1 : ℝ) ^ (2 : ℕ) / 2) ha₀K
+  have hpinchK0' := (hPK (fun n => (Tn n : ℝ) - (1 : ℝ) ^ (2 : ℕ) / 2) ha₀K
       (fun n => by
         have h2 := (hprep0 n).2.1
         have h3 := (ha₀K n).le
@@ -357,7 +381,9 @@ theorem hDrvJ_of_drvRes2_DH {P : OrientedThreeStage.{u}} {g : P.Metric}
           (fun w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (Aseed + 7) κ
           (Tf / c k) ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory := by
     intro Aseed hAs
-    obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (Aseed + 7) (by linarith only [hAs])
+    obtain ⟨κ, hκT⟩ := hfresh (Aseed + 7) (by linarith only [hAs])
+    have hκ := hκT.1
+    obtain ⟨Tf, hsup⟩ := hκT.2
     exact ⟨κ, hκ, Tf, GC.LongTime.Ch11.fresh_rescale_adapter_P6JA hsup⟩
   have hanc := hanchor0_hPN_frame_RU hεle hC2 hanti hder T₀ hsupA hPhi hθ₀ records hfine hA ind
     Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate seedTrace σ y R hsT has L hRdef
@@ -379,7 +405,9 @@ theorem hDrvJ_of_drvRes2_DH {P : OrientedThreeStage.{u}} {g : P.Metric}
     (fun k => (hprep0 k).2.2.2)
     hwin hwin' hdσ'
   -- hseed ⇐ hsurvive（A = 2·1，小 T）+ hanchor0 + hkappaC
-  obtain ⟨Qa, hQa2, hQaev⟩ := hanc (2 * 1) (by norm_num)
+  obtain ⟨Qa, hQaBody⟩ := hanc (2 * 1) (by norm_num)
+  have hQa2 := hQaBody.1
+  have hQaev := hQaBody.2
   have hCst0 : (0 : ℝ) ≤ (Cst : ℝ) := NNReal.coe_nonneg Cst
   have hden : 0 < 4 * (Cst : ℝ) * Qa + 1 := by
     exact add_pos_of_nonneg_of_pos
@@ -388,8 +416,10 @@ theorem hDrvJ_of_drvRes2_DH {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hT04 : 4 * (Cst : ℝ) * Qa * (1 / (4 * (Cst : ℝ) * Qa + 1)) ≤ 1 := by
     rw [mul_one_div, div_le_one hden]
     exact le_add_of_nonneg_right zero_le_one
-  obtain ⟨K1, hK1, hev1⟩ := hsurv (2 * 1) (1 / (4 * (Cst : ℝ) * Qa + 1)) Qa (by norm_num) hT0pos
+  obtain ⟨K1, hK1Body⟩ := hsurv (2 * 1) (1 / (4 * (Cst : ℝ) * Qa + 1)) Qa (by norm_num) hT0pos
     hQa2 hT04
+  have hK1 := hK1Body.1
+  have hev1 := hK1Body.2
   have hTR1 : ∀ᶠ n in atTop, (Kh n).isTracedRegion (σ n) (y n) (2 * 1 / Real.sqrt (R n))
       ((1 / (4 * (Cst : ℝ) * Qa + 1)) / R n) (K1 * R n) :=
     (hev1.and hQaev).mono fun n hn => hn.1 hn.2
@@ -545,11 +575,14 @@ theorem hDext_of_drvRes2_DH {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  obtain ⟨-, -, -, -, -, -, -, -, -, h⟩ := hDrvJ_of_drvRes2_DH hε hεX hεN hεle hC2 hanti hder
+  have hJ := hDrvJ_of_drvRes2_DH hε hεX hεN hεle hC2 hanti hder
     hfresh records hfine ha₀ hHI0 hT₀δ hres A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT
     hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
       hball hdistσ hev hlt
-  exact h
+  obtain ⟨_, hJ1⟩ := hJ
+  obtain ⟨_, hJ2⟩ := hJ1
+  obtain ⟨_, hBody⟩ := hJ2
+  exact hBody.2.2.2.2.2.2
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

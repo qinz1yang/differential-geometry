@@ -74,13 +74,14 @@ theorem old_thin_O41 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hRpos : ∀ i, 0 < Rold i := fun i => by
     have := inv_pos.mpr (hw'0 i); linarith [hRi i]
   choose Ta hTa using fun i => hdecay i (Rold i)⁻¹ (inv_pos.mpr (hRpos i))
-  refine ⟨fun _ => 1, fun _ => one_pos, ∑ i, (|T i| + |Ta i|), ?_⟩
+  refine ⟨fun _ => 1, fun _ => one_pos, ∑ i, max (|T i|) (|Ta i|), ?_⟩
   intro i t ht0 hi hTb q hq r hr hcr
-  have hle : |T i| + |Ta i| ≤ t :=
-    (Finset.single_le_sum (f := fun j => |T j| + |Ta j|) (fun j _ => by positivity)
+  have hle : max (|T i|) (|Ta i|) ≤ t :=
+    (Finset.single_le_sum (f := fun j => max (|T j|) (|Ta j|))
+      (fun j _ => (abs_nonneg (T j)).trans (le_max_left _ _))
       (Finset.mem_univ i)).trans hTb
-  have hTi : T i ≤ t := (le_abs_self _).trans (by linarith [abs_nonneg (Ta i)])
-  have hTai : Ta i ≤ t := (le_abs_self _).trans (by linarith [abs_nonneg (T i)])
+  have hTi : T i ≤ t := ((le_abs_self _).trans (le_max_left _ _)).trans hle
+  have hTai : Ta i ≤ t := ((le_abs_self _).trans (le_max_right _ _)).trans hle
   have hRα : Rold i < (α i t)⁻¹ := (lt_inv_comm₀ (hpos i t hi) (hRpos i)).mp (hTa i t hTai)
   have hq1 : q ∈ riemannianBallOf (model i).metric (model i).basepoint (α i t)⁻¹ :=
     riemannianBallOf_mono _ _ hRα.le hq.1

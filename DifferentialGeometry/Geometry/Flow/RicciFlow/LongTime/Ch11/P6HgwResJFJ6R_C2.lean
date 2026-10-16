@@ -773,9 +773,9 @@ theorem hgwResJFD_J6R_of_JFE_DT_C2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime) (T₀ := T₀) (Qt := Qt)
     hε hεX hεN hεle hC2 hanti hder hfresh records hfine (hdriver records hfine)
   refine ⟨hb, ?_⟩
-  intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
+  refine fun A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
-    hball hdistσ hevF hlt Qs
+    hball hdistσ hevF hlt => ?_
   exact ⟨hcross A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
       hball hdistσ hevF hlt,

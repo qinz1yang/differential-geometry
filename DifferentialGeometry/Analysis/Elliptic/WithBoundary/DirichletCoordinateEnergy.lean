@@ -113,10 +113,7 @@ theorem inner_sub_inner_eq_integral_dirichlet_chart
     q α hΩ hΩc hΩs hX (le_refl (1 : ℝ)) hequiv 1 (by simp) (by simp) hvol u hψ hψs
   dsimp only at he
   rw [dirichletWeakFormCompl_self_zero_apply] at he
-  change ⟪H1ComplDirichletToLp q u, H1ComplDirichletToLp q v⟫_ℝ - ⟪u, v⟫_ℝ =
-    -(∑ i, ∑ j, ∫ z in Ω, D i u z *
-      (densityOnEuclid q α z * invGramOnEuclid q α i j z) * D j v z) at he
-  linarith
+  simpa only [neg_sub, neg_neg] using congrArg Neg.neg he
 
 theorem dirichletLaplacian_inner_chartPullback_eq_neg_integral
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
@@ -134,11 +131,7 @@ theorem dirichletLaplacian_inner_chartPullback_eq_neg_integral
   have he := inner_sub_inner_eq_integral_dirichlet_chart
     q α hΩ hΩc hΩs (u : H1ComplDirichlet q) hψ hψs
   dsimp only at he
-  change ⟪(u : H1ComplDirichlet q), v⟫_ℝ -
-    ⟪H1ComplDirichletToLp q (u : H1ComplDirichlet q), H1ComplDirichletToLp q v⟫_ℝ =
-    ∑ i, ∑ j, ∫ z in Ω, D i (u : H1ComplDirichlet q) z *
-      (densityOnEuclid q α z * invGramOnEuclid q α i j z) * D j v z at he
-  linarith
+  simpa only [neg_sub] using congrArg Neg.neg he
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
@@ -248,7 +241,7 @@ theorem integral_dirichlet_chart_gradient_mul_fderiv
     -(∑ i, ∑ j, ∫ z in Ω, D i (u : H1ComplDirichlet q) z *
       (densityOnEuclid q α z * invGramOnEuclid q α i j z) * D j v z) at he
   rw [heq] at he
-  linarith
+  simpa only [neg_neg] using (congrArg Neg.neg he).symm
 
 theorem hasWeakDiv_dirichlet_chart_gradient
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}

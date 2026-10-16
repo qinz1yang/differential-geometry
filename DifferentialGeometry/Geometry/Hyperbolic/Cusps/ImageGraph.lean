@@ -102,9 +102,7 @@ private theorem native_slice_geometry
   let _ : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
   let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
   let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-  let gN := scaleMetric (-κ) (neg_pos.mpr hκ) g
-  let ĝ := UniversalCover.liftedMetric (I := I) gN
-  let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
+  intro gN ĝ hĝ
   let _ : IsManifold I 1 (UniversalCover M) :=
     IsManifold.of_le (I := I) (M := UniversalCover M) (n := ∞) (by decide)
   let _ : TopologicalSpace.MetrizableSpace (UniversalCover M) := Manifold.metrizableSpace I (UniversalCover M)
@@ -116,14 +114,7 @@ private theorem native_slice_geometry
   let _ : PseudoEMetricSpace (UniversalCover M) :=
     (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
   let _ : CompleteSpace (UniversalCover M) := hĝ.complete
-  dsimp only
-  intro i r D ξ
-  let ρ := normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
-  let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-    (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* PO 3 1).comp ρ
-  let hΓ : IsDiscrete (SetLike.coe σ.range) :=
-    (exists_normalizedUniversalCoverThinRegionCharts g hg κ hκ x₀ hsec i).choose
-  let P := CuspCrossSections.endStabilizer (Nat.le_add_left 1 2) σ.range (Set.singleton ξ.val)
+  intro i ρ σ r D ξ hΓ P
   let := EquivariantMap.subAction (Nat.le_add_left 1 2) σ.range
   let := EquivariantMap.subAction (Nat.le_add_left 1 2) P
   let : DiscreteTopology σ.range := isDiscrete_iff_discreteTopology.mp hΓ
@@ -137,7 +128,7 @@ private theorem native_slice_geometry
     ⟨fun a => HyperbolicAction.contMDiff_po_smul 2 ∞ (a : PO 3 1)⟩
   let : ProperlyDiscontinuousSMul σ.range H₃ :=
     OrbifoldCompactness.properlyDiscontinuous_subAction (Nat.le_add_left 1 2) σ.range hΓ
-  let S := (Quotient.mk (MulAction.orbitRel P H₃)) '' Busemann.horosphere ξ.val (D.level ξ)
+  intro S
   let : ChartedSpace (Fin 2 → ℝ) S := D.horosphereQuotientChartedSpace hΓ ξ
   intro d
   let e := normalizedUniversalCoverProjectiveQuotientHomeomorph g hg κ hκ x₀ hsec i
@@ -239,9 +230,7 @@ private theorem radial_endpoint_separated
   let _ : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
   let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
   let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-  let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr (by norm_num)) g
-  let ĝ := UniversalCover.liftedMetric (I := I) gN
-  let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
+  intro gN ĝ hĝ
   let _ : IsManifold I 1 (UniversalCover M) :=
     IsManifold.of_le (I := I) (M := UniversalCover M) (n := ∞) (by decide)
   let _ : TopologicalSpace.MetrizableSpace (UniversalCover M) := Manifold.metrizableSpace I (UniversalCover M)
@@ -253,12 +242,7 @@ private theorem radial_endpoint_separated
   let _ : PseudoEMetricSpace (UniversalCover M) :=
     (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
   let _ : CompleteSpace (UniversalCover M) := hĝ.complete
-  dsimp only
-  intro i r S y z hy hdist hball b hLip hinv hscalar
-  let ρ := normalizedUniversalCoverDeckRepresentation g hg (-1 / 4) (by norm_num) x₀ hsec i
-  let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-    (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
-  let pH := normalizedUniversalCoverProjection g hg (-1 / 4) (by norm_num) x₀ hsec i
+  intro i ρ σ pH r S y z hy hdist hball b hLip hinv hscalar
   let _ := EquivariantMap.subAction (by decide : 1 ≤ 3) σ.range
   let πG := Quotient.mk (MulAction.orbitRel σ.range H₃)
   let e := normalizedUniversalCoverProjectiveQuotientHomeomorph g hg (-1 / 4) (by norm_num) x₀ hsec i
@@ -424,9 +408,7 @@ private theorem axial_radial_endpoint_separated
   let _ : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
   let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
   let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-  let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr (by norm_num)) g
-  let ĝ := UniversalCover.liftedMetric (I := I) gN
-  let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
+  intro gN ĝ hĝ
   let _ : IsManifold I 1 (UniversalCover M) :=
     IsManifold.of_le (I := I) (M := UniversalCover M) (n := ∞) (by decide)
   let _ : TopologicalSpace.MetrizableSpace (UniversalCover M) := Manifold.metrizableSpace I (UniversalCover M)
@@ -438,11 +420,7 @@ private theorem axial_radial_endpoint_separated
   let _ : PseudoEMetricSpace (UniversalCover M) :=
     (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
   let _ : CompleteSpace (UniversalCover M) := hĝ.complete
-  dsimp only
-  intro i r ξ η hne y hoff hy hball
-  let ρ := normalizedUniversalCoverDeckRepresentation g hg (-1 / 4) (by norm_num) x₀ hsec i
-  let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-    (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
+  intro i ρ σ pH r ξ η hne y hoff hy hball
   let c := HyperbolicConvexity.geodFromTo (AxisGeometry.axisFoot ξ η hne y) y hoff
   let r₀ := dist (AxisGeometry.axisFoot ξ η hne y) y
   have hc0 : c r₀ = y := HyperbolicConvexity.geodFromTo_dist hoff
@@ -639,7 +617,7 @@ private theorem axial_chart_radial_velocity (hm : 1 ≤ m) (r : ℝ) (p : HUpper
     mfderiv 𝓘(ℝ, ℝ) J (fun t : ℝ => (A).symm (π
       (HyperbolicConvexity.geodFromTo (AxisGeometry.axisFoot ξ η hne p) p hp (r₀ + t / 2))))
       0 (1 : ℝ) = (0, Real.cosh r₀ / (2 * Real.sinh r₀)) := by
-  let r₀ := dist (AxisGeometry.axisFoot ξ η hne p) p
+  intro r₀
   have hr : 0 < r₀ := dist_pos.mpr hp
   have hd : HasDerivAt (fun t : ℝ => Real.log (Real.sinh (r₀ + t / 2)))
       (Real.cosh r₀ / (2 * Real.sinh r₀)) 0 := by
@@ -860,9 +838,7 @@ private theorem native_graph_of_radial_curves
   let _ : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
   let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
   let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-  let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr (by norm_num)) g
-  let ĝ := UniversalCover.liftedMetric (I := I) gN
-  let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
+  intro gN ĝ hĝ
   let _ : IsManifold I 1 (UniversalCover M) :=
     IsManifold.of_le (I := I) (M := UniversalCover M) (n := ∞) (by decide)
   let _ : TopologicalSpace.MetrizableSpace (UniversalCover M) := Manifold.metrizableSpace I (UniversalCover M)
@@ -874,18 +850,11 @@ private theorem native_graph_of_radial_curves
   let _ : PseudoEMetricSpace (UniversalCover M) :=
     (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
   let _ : CompleteSpace (UniversalCover M) := hĝ.complete
-  dsimp only
   intro i
   let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
   let _ : T3Space M := inferInstance
   let _ : PseudoMetricSpace M := g.toPseudoMetricSpace
-  intro r D ξ
-  let ρ := normalizedUniversalCoverDeckRepresentation g hg (-1 / 4) (by norm_num) x₀ hsec i
-  let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-    (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* PO 3 1).comp ρ
-  let hΓ : IsDiscrete (SetLike.coe σ.range) :=
-    (exists_normalizedUniversalCoverThinRegionCharts g hg (-1 / 4) (by norm_num) x₀ hsec i).choose
-  let P := CuspCrossSections.endStabilizer (Nat.le_add_left 1 2) σ.range (Set.singleton ξ.val)
+  intro pH ρ σ r D ξ hΓ P
   let := EquivariantMap.subAction (Nat.le_add_left 1 2) σ.range
   let := EquivariantMap.subAction (Nat.le_add_left 1 2) P
   let : DiscreteTopology σ.range := isDiscrete_iff_discreteTopology.mp hΓ
@@ -899,13 +868,9 @@ private theorem native_graph_of_radial_curves
     ⟨fun a => HyperbolicAction.contMDiff_po_smul 2 ∞ (a : PO 3 1)⟩
   let : ProperlyDiscontinuousSMul σ.range H₃ :=
     OrbifoldCompactness.properlyDiscontinuous_subAction (Nat.le_add_left 1 2) σ.range hΓ
-  let S := (Quotient.mk (MulAction.orbitRel P H₃)) '' Busemann.horosphere ξ.val (D.level ξ)
+  intro S
   let : ChartedSpace (Fin 2 → ℝ) S := D.horosphereQuotientChartedSpace hΓ ξ
-  intro d hd
-  let β : S → M := fun s => normalizedUniversalCoverCuspCylinderMap
-    g hg (-1 / 4) (by norm_num) x₀ hsec i D ξ (s, ⟨d, hd.le⟩)
-  let pH := normalizedUniversalCoverProjection g hg (-1 / 4) (by norm_num) x₀ hsec i
-  intro B htie hΦ hcollar hdiam htarget hcurves
+  intro d hd β B htie hΦ hcollar hdiam htarget hcurves
   have hgeom := native_slice_geometry g hg (-1 / 4) (by norm_num) x₀ hsec i D ξ ⟨d, hd.le⟩
   let _ : CompactSpace S := hgeom.1
   let _ : PathConnectedSpace S := hgeom.2.1
@@ -1228,9 +1193,7 @@ private theorem native_axial_chart_radial_curves
   let _ : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
   let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
   let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-  let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr (by norm_num)) g
-  let ĝ := UniversalCover.liftedMetric (I := I) gN
-  let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
+  intro gN ĝ hĝ
   let _ : IsManifold I 1 (UniversalCover M) :=
     IsManifold.of_le (I := I) (M := UniversalCover M) (n := ∞) (by decide)
   let _ : TopologicalSpace.MetrizableSpace (UniversalCover M) := Manifold.metrizableSpace I (UniversalCover M)
@@ -1242,14 +1205,7 @@ private theorem native_axial_chart_radial_curves
   let _ : PseudoEMetricSpace (UniversalCover M) :=
     (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
   let _ : CompleteSpace (UniversalCover M) := hĝ.complete
-  dsimp only
-  intro i ξ η hne r
-  let ρ := normalizedUniversalCoverDeckRepresentation g hg (-1 / 4) (by norm_num) x₀ hsec i
-  let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-    (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* PO 3 1).comp ρ
-  let hΓ : IsDiscrete (SetLike.coe σ.range) :=
-    (exists_normalizedUniversalCoverThinRegionCharts g hg (-1 / 4) (by norm_num) x₀ hsec i).choose
-  let P := CuspCrossSections.endStabilizer (Nat.le_add_left 1 2) σ.range ({ξ, η})
+  intro i ρ σ ξ η hne r hΓ P
   let := EquivariantMap.subAction (Nat.le_add_left 1 2) σ.range
   let := EquivariantMap.subAction (Nat.le_add_left 1 2) P
   let : DiscreteTopology σ.range := isDiscrete_iff_discreteTopology.mp hΓ
@@ -1265,12 +1221,9 @@ private theorem native_axial_chart_radial_curves
     OrbifoldCompactness.properlyDiscontinuous_subAction (Nat.le_add_left 1 2) σ.range hΓ
   let : DiscreteTopology P := isDiscrete_iff_discreteTopology.mp
     (hΓ.mono (show P ≤ σ.range from inf_le_left))
-  let hpair := OrbifoldThinRegions.end_stabilizer_preserves_pair 2 σ.range ξ η
-  let S := {q : MulAction.orbitRel.Quotient P H₃ //
-    AxisGeometry.quotientAxisDistance 2 P ξ η hne hpair q = Real.arsinh 1}
+  intro hpair S
   let : ChartedSpace (Fin 2 → ℝ) S := AxisGeometry.axisSectionChartedSpace 2 P ξ η hne hpair
-  let pH := normalizedUniversalCoverProjection g hg (-1 / 4) (by norm_num) x₀ hsec i
-  let e := normalizedUniversalCoverProjectiveQuotientHomeomorph g hg (-1 / 4) (by norm_num) x₀ hsec i
+  intro pH e
   let πG := Quotient.mk (MulAction.orbitRel σ.range H₃)
   have hrep (y : H₃) : e (πG y) = pH y :=
     normalizedUniversalCoverProjectiveQuotientHomeomorph_apply_mk g hg (-1 / 4) (by norm_num) x₀ hsec i y

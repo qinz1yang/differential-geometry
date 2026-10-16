@@ -560,13 +560,12 @@ theorem localStabilityCauchyConclusion_of_staticJetLimit
               ((γ.restrictOpen (ModelBall r)))
               ((γ.restrictOpen (ModelBall r))) x ≤ ε) :
     localStabilityCauchyConclusion L v hv γ ℓ := by
-  apply localStabilityCauchyConclusion_of_limitFlowConclusion
-  refine ⟨fun _ => γ, rfl, ?_⟩
+  refine localStabilityCauchyConclusion_of_limitFlowConclusion ⟨fun _ => γ, rfl, ?_⟩
   intro A hA m hm ε hε
   obtain ⟨N, hN⟩ := h A hA m hm ε hε
-  refine ⟨N, fun i j hi _hj r hr u hu a ha x hx => ?_⟩
-  exact hN i hi r (le_trans hr (min_le_left (L i) (L j))) u
-    ⟨hu.1, hu.2.trans (min_le_left (v i) (v j))⟩ a ha x hx
+  exact ⟨N, fun i j hi _hj r hr u hu a ha x hx =>
+    hN i hi r (le_trans hr (min_le_left (L i) (L j))) u
+      ⟨hu.1, hu.2.trans (min_le_left (v i) (v j))⟩ a ha x hx⟩
 
 abbrev IsLocalStabilityCauchyInput : Prop := isLocalStabilityInput
 

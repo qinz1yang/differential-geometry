@@ -314,8 +314,9 @@ theorem hone_v5_O75 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interfac
       simp only [pow_zero, one_mul]]
     exact ⟨_, hI i ((le_max_left _ _).trans hiI), fun p => HEq.rfl⟩
   obtain ⟨g₁, hg₁, hheq⟩ := hbase
-  obtain ⟨f, E, η, ρ, ν, hsup, hνb, hconj, hstart⟩ :=
+  obtain ⟨f, E, η, ρ, hbetaTail⟩ :=
     hbeta (S.slices i).time hTpos hTth g₁ hg₁
+  obtain ⟨ν, hsup, hνb, hconj, hstart⟩ := hbetaTail
   have hanchor : ∀ (h0 : 2 ^ 0 * (S.slices i).time ∈ Icc (2 ^ 0 * (S.slices i).time) (2 ^ (0 + 1) * (S.slices i).time)),
       ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ 0), HEq (f 0 _ h0 p) (sliceApprox_O32 S H Φ i p) :=
     fun h0 p hp => (heq_of_eq (hstart h0 p hp)).trans (hheq p)
@@ -334,14 +335,20 @@ theorem hone_v5_O75 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interfac
       (add_le_add_iff_right (1 : ℝ)).mp
         (by norm_num only; exact h3.trans (hνb j))
     exact_mod_cast h4
-  obtain ⟨hη, hηt, hρm, hρ, hρpos, hνm, hν, hE, hEb, hE0, hsupp, hispeed, hEclose, hend, hacc, hlift0,
-    hthick⟩ := hconj
+  obtain ⟨hη, hηt, hρm, hρ, hconjTail1⟩ := hconj
+  obtain ⟨hρpos, hνm, hν, hE, hconjTail2⟩ := hconjTail1
+  obtain ⟨hEb, hE0, hsupp, hispeed, hconjTail3⟩ := hconjTail2
+  obtain ⟨hEclose, hend, hacc, hlift0, hthick⟩ := hconjTail3
   have hnegAll := hnegε H (S.slices i).time ρ η ν f hηε₁ hν2 hacc
   have hlift0I := hlift0_of_Ico_v2_S97 Hp H hTpos ρ hρpos f hscale
     (fun n i' hle => hTrc n i' (hTrcle.trans hle)) hnegAll hlift0
-  obtain ⟨θ, start, hTs, α, Ω, map, hmap, hθr, hθ0, hθ1, h1, h2, h3, h4, h5, h6, h7, h8, h9⟩ :=
+  obtain ⟨θ, start, hTs, α, singleModelTail1⟩ :=
     singleModelExplicit_S72 F K H wstar 1 hTpos f E η ρ ν hη hηt hρm hρ hρpos hν hE hEb hE0 hsupp hispeed
       hEclose hend hacc 0 (fun j _ => hlift0I j) hthick
+  obtain ⟨Ω, map, hmap, hθr, singleModelTail2⟩ := singleModelTail1
+  obtain ⟨hθ0, hθ1, h1, h2, singleModelTail3⟩ := singleModelTail2
+  obtain ⟨h3, h4, h5, h6, singleModelTail4⟩ := singleModelTail3
+  obtain ⟨h7, h8, h9⟩ := singleModelTail4
   have hEPc := hJ0 i ((le_max_right _ _).trans hiI) _ rfl hTpos θ hθr hθ0 hθ1 f E η ρ ν
     ⟨hηε₀, hη, hηt, hρm, hρ, hρpos, hνm, hν, hE, hEb, hE0, hsupp, hispeed, hEclose, hend, hacc, hlift0I,
       hthick⟩ hanchor

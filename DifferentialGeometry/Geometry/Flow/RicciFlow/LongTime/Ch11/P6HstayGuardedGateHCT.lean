@@ -460,11 +460,6 @@ theorem hlocBCD_of_localSupplies_gate_late_guarded_HCT {P : OrientedThreeStage.{
   have h2 : (i k).castSucc ≤ (Kh k).activeStage (Tn k) :=
     (Kh k).le_activeStage (Tn k) (i k).castSucc
       (by rw [← hσs] at hcs; exact hcs.le.trans hσT)
-  have hRx : metricScalarAt ((Kh k).event (i k)).terminal.metric
-      ⟨p', hcross.mem_terminalRegularRegion ((Kh k).event (i k))⟩ = R k := by
-    rw [MetricCutCapEvent.RegularCrossing.scalar_eq ((Kh k).event (i k))
-        (p := ⟨p', hcross.mem_terminalRegularRegion ((Kh k).event (i k))⟩) hcross, hRdef k,
-      (Kh k).scalar_eq_of_heq_P6BT (i k) (hi k) hq]
   have hq4 : 4 * R k ≤ max 4 Cg * R k :=
     mul_le_mul_of_nonneg_right (le_max_left _ _) hRk.le
   have hCgq : Cg * R k ≤ max 4 Cg * R k :=
@@ -501,7 +496,11 @@ theorem hlocBCD_of_localSupplies_gate_late_guarded_HCT {P : OrientedThreeStage.{
     (fun i' hT b => hcan i' ((le_max_left T₀ (1 / 2)).trans hT) b) hRr' hord hacc
     (hpinch_slot_threshold_P6HP2 (Kh := Kh k) hpk T₀)
     ⟨p', hcross.mem_terminalRegularRegion ((Kh k).event (i k))⟩ (R k)
-    (max 4 Cg * R k) (ρ k) hRx hRk hqpos le_rfl (by linarith only [hΛ, hR4]) hΛt hρk
+    (max 4 Cg * R k) (ρ k)
+    (by rw [MetricCutCapEvent.RegularCrossing.scalar_eq ((Kh k).event (i k))
+        (p := ⟨p', hcross.mem_terminalRegularRegion ((Kh k).event (i k))⟩) hcross, hRdef k,
+      (Kh k).scalar_eq_of_heq_P6BT (i k) (hi k) hq])
+    hRk hqpos le_rfl (by linarith only [hΛ, hR4]) hΛt hρk
     (by rw [hσs] at hT₀ haSk3; exact max_le hT₀ (by linarith only [haSk3, hone k]))
     (hdk'.mono fun t ht first hfl z' hz' B i' hf hij v' hv' hwin hqv hg =>
       ht.1 first hfl z' (hball t z' hz') B i' hf hij v' hv' hwin (lt_of_le_of_lt hCgq hqv) hg)

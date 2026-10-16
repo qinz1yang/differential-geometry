@@ -148,8 +148,8 @@ theorem bcp04_bcp05_row_BBS {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
               ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})))) := by
   obtain ⟨V, R, n₀, hR⟩ := exists_boundarySequenceAssignment_BSTD1 E S
   refine ⟨V, R, n₀, fun n hn => ?_⟩
-  obtain ⟨⟨P, hPB, -, ρ, hρpos, -, -, -, -, -, -, -, -, -, ha, hconn, ĝ, O, hO, hOsub, hOeq, hle,
-    hcomp, hF⟩, -⟩ := hR n hn
+  obtain ⟨⟨P, hPB, -, ρ, hρpos, rest1⟩, -⟩ := hR n hn
+  obtain ⟨-, -, -, -, -, -, -, -, -, ha, hconn, ĝ, O, hO, hOsub, hOeq, hle, hcomp, hF⟩ := rest1
   refine ⟨P, hPB, ρ, hρpos, ha, hconn, ĝ, O, hO, hOsub, hOeq, hle, hcomp, fun oM => ?_⟩
   obtain ⟨F, hFout⟩ := hF oM
   have hzb := hFout.2.2.1

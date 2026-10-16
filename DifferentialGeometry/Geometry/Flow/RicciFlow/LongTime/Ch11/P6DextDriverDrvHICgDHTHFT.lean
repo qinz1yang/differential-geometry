@@ -282,12 +282,11 @@ theorem hDrvJ_of_drvRes3_Cg_HFT {Cg : ℝ} (hCg : 4 ≤ Cg)
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  have hresData :=
+  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, Q, hscaleK,
+    hbirthA, hslabK, hderF0, θ₀, hθ₀, hsepρ⟩ :=
     hres A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
       hball hdistσ hev hlt
-  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, Q, hscaleK,
-    hbirthA, hslabK, hderF0, θ₀, hθ₀, hsepρ⟩ := hresData
   -- final 数据条件形：G := finalSlab（只在 time last < horizon 时有定义）
   obtain ⟨G, hG⟩ : ∃ G : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon →
       ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab
@@ -336,20 +335,26 @@ theorem hDrvJ_of_drvRes3_Cg_HFT {Cg : ℝ} (hCg : 4 ≤ Cg)
   have hsupK := GC.LongTime.Ch11.fresh_rescale_adapter_P6JA hsup ind c hc
   have hprep0 := fun k => ObservedHistory.freshK_prep_J11S hanti (Ho k) (Tno k) (pTo k) (hr k)
     hA0 (Tno k).2.1 (h2r k) (hvolo k) (hR1 k) (hRρ k)
+  have hprep1 : ∀ k, 2 * (1 : ℝ) ^ 2 < (Tn k : ℝ) := fun k => (hprep0 k).2.1
+  have hprep2 := fun k => (hprep0 k).2.2.1
+  have hprep3 := fun k => (hprep0 k).2.2.2
   have hTf : ∀ᶠ k in atTop, Tf / c k ≤ (Tn k : ℝ) := by
     obtain ⟨N, hN⟩ := exists_nat_ge Tf
     filter_upwards [eventually_ge_atTop N] with k hkN
     have h1' : (N : ℝ) ≤ k := by exact_mod_cast hkN
-    exact (ObservedHistory.freshK_prep_J11S hanti (Ho k) (Tno k) (pTo k) (hr k) hA0
-      (by linarith only [hN, h1', hk k]) (h2r k) (hvolo k) (hR1 k) (hRρ k)).1
+    have hTno : Tf ≤ (Tno k : ℝ) := by linarith only [hN, h1', hk k]
+    have hTnv : (Tn k : ℝ) = (Tno k : ℝ) / c k := rfl
+    rw [hTnv]
+    exact div_le_div_of_nonneg_right hTno (hc k).le
   -- 同一个 Phi：HI、pinching（event / final）
   have ha₀K : ∀ n, 0 < a₀ / c n := fun n => div_pos ha₀ (hc n)
   have hHIK :=
     fun n => (F.tower.history (ind n)).hHI_rescale_P6X3 (hc n) (hHI0 (ind n))
   have hrecF : ∀ n i, GeometricCutoffRecord (K n).toHistory i (q.rescale_P6N (c n) (hc n)) :=
     fun n i => (records (ind n) i).rescale_P6M (c n) (hc n)
-  have hP1 := hP K (fun n => q.rescale_P6N (c n) (hc n)) hrecF (fun n => a₀ / c n) T₁ ha₀K
-    (fun n => by linarith only [hT₁a n, (ha₀K n).le]) hHIK
+  have hPK := fun T₀ hle =>
+    hP K (fun n => q.rescale_P6N (c n) (hc n)) hrecF (fun n => a₀ / c n) T₀ ha₀K hle hHIK
+  have hP1 := hPK T₁ (fun n => by linarith only [hT₁a n, (ha₀K n).le])
   have hpinchK0 := hP1.1
   have hGinit : ∀ n h, (G n h).flow.base.metric ((K n).time (Fin.last (K n).eventCount)) =
       (K n).initialMetric (Fin.last (K n).eventCount) := fun n h => by
@@ -361,14 +366,16 @@ theorem hDrvJ_of_drvRes3_Cg_HFT {Cg : ℝ} (hCg : 4 ≤ Cg)
       (fun _ => a₀ / c n) (fun _ => T₁ n) (fun _ => ha₀K n)
       (fun _ => by linarith only [hT₁a n, (ha₀K n).le]) (fun _ => hHIK n)).2
       (fun _ => (K n).horizon) (fun _ => G n h) (fun _ => hGinit n h) 0
-  have hpinchK0' :=
-    (hP K (fun n => q.rescale_P6N (c n) (hc n)) hrecF (fun n => a₀ / c n)
-      (fun n => (Tn n : ℝ) - (1 : ℝ) ^ (2 : ℕ) / 2) ha₀K
+  have hpinchK0' : ∀ n (i : Fin (K n).eventCount), Perelman.PhiAlmostNonnegative
+      ((K n).toHistory.event i).incoming.flow
+      (Ico ((K n).time i.castSucc) ((K n).time i.succ) ∩
+        Ici ((Tn n : ℝ) - (1 : ℝ) ^ (2 : ℕ) / 2)) Phi :=
+    (hPK (fun n => (Tn n : ℝ) - (1 : ℝ) ^ (2 : ℕ) / 2)
       (fun n => by
-        have h2 := (hprep0 n).2.1
+        have h2 := hprep1 n
         have h3 := (ha₀K n).le
         norm_num at h2 ⊢
-        linarith only [h2, h3]) hHIK).1
+        linarith only [h2, h3])).1
   have hpinch := fun (D T : ℝ) (_ : 0 < D) (hT : 0 < T) =>
     (hT₁ev T hT).mono fun n hn
       (x : ((Kh n).stageAt (σ n)).Carrier)
@@ -407,8 +414,8 @@ theorem hDrvJ_of_drvRes3_Cg_HFT {Cg : ℝ} (hCg : 4 ≤ Cg)
     (fun k τ x => ObservedHistory.hpin_rescaled_of_records_P6HI F records ind c hc k τ x)
     qK T₁ recK' hsep' hT₁ev hcanK' hacc hrad hord (by linarith only [hA] : (0 : ℝ) < A + 3)
     (fun k w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (fun k => Tf / c k)
-    hsupK hTf (fun k => by simpa only [one_pow, mul_one] using (hprep0 k).2.1) (fun k => (hprep0 k).2.2.1)
-    (fun k => (hprep0 k).2.2.2)
+    hsupK hTf (fun k => by simpa only [one_pow, mul_one] using hprep1 k) hprep2
+    hprep3
     hwin hwin' hdσ'
   -- hseed ⇐ hsurvive（A = 2·1，小 T）+ hanchor0 + hkappaC
   obtain ⟨Qa, hQa2, hQaev⟩ := hanc (2 * 1) (by norm_num)
@@ -428,15 +435,15 @@ theorem hDrvJ_of_drvRes3_Cg_HFT {Cg : ℝ} (hCg : 4 ≤ Cg)
   have hkap1 := hkap id strictMono_id 1 (1 / (4 * (Cst : ℝ) * Qa + 1)) K1 one_pos hT0pos hK1
     (by rw [Filter.map_id]; exact hTR1)
   rw [Filter.map_id] at hkap1
+  have hK1' : 0 < K1 + 1 := by linarith only [hK1]
   have hr₀pos : 0 < min (min 1 (1 / (4 * (Cst : ℝ) * Qa + 1))) (1 / (K1 + 1)) :=
-    lt_min (lt_min one_pos hT0pos) (div_pos one_pos (by linarith only [hK1]))
+    lt_min (lt_min one_pos hT0pos) (div_pos one_pos hK1')
   have hr₀1 : min (min 1 (1 / (4 * (Cst : ℝ) * Qa + 1))) (1 / (K1 + 1)) ≤ 1 :=
     (min_le_left _ _).trans (min_le_left _ _)
   have hr₀T : min (min 1 (1 / (4 * (Cst : ℝ) * Qa + 1))) (1 / (K1 + 1)) ≤
       1 / (4 * (Cst : ℝ) * Qa + 1) := (min_le_left _ _).trans (min_le_right _ _)
   have hr₀K : min (min 1 (1 / (4 * (Cst : ℝ) * Qa + 1))) (1 / (K1 + 1)) * (K1 + 1) ≤ 1 := by
     have h := min_le_right (min 1 (1 / (4 * (Cst : ℝ) * Qa + 1))) (1 / (K1 + 1))
-    have hK1' : 0 < K1 + 1 := by linarith only [hK1]
     calc _ ≤ 1 / (K1 + 1) * (K1 + 1) := mul_le_mul_of_nonneg_right h hK1'.le
       _ = 1 := one_div_mul_cancel hK1'.ne'
   have hctrl := hTR1.mono fun n hn => ObservedHistory.controlled_of_traced_DH (Kh n) (σ n) (y n)
@@ -447,15 +454,17 @@ theorem hDrvJ_of_drvRes3_Cg_HFT {Cg : ℝ} (hCg : 4 ≤ Cg)
   have hvolW : ∀ k, ENNReal.ofReal ((A + 3 + 7)⁻¹ * (1 : ℝ) ^ 3) ≤
       ballVolume ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k)) (pT k) 1 :=
     fun k => le_trans (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right
-      (inv_anti₀ (by linarith only [hA]) (by linarith only)) (by norm_num))) (hprep0 k).2.2.1
-  have hκR := ObservedHistory.hκR_K_DH Kh hκ.le (by linarith only : A + 3 ≤ A + 3 + 7)
+      (inv_anti₀ (by linarith only [hA]) (by linarith only)) (by norm_num))) (hprep2 k)
+  have hAwκ : A + 3 ≤ A + 3 + 7 := by linarith only
+  have hρV1 : (1 : ℝ) / 200 ≤ (1 : ℝ) / 200 := le_rfl
+  have hκR := ObservedHistory.hκR_K_DH Kh hκ.le hAwκ
     (nr := fun k w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) hsupK Tn aSeed haT pT
-    seedTrace (fun _ => 1) (fun _ => 1 / 200) hTf (fun k => by simpa only [one_pow, mul_one] using (hprep0 k).2.1) hsm
-    hvolW hclock (fun _ => by norm_num) (fun k w h1 h2 => (hprep0 k).2.2.2 w h1 h2)
-  have hκRF := ObservedHistory.hκRF_K_DH Kh hκ.le (by linarith only : A + 3 ≤ A + 3 + 7)
+    seedTrace (fun _ => 1) (fun _ => 1 / 200) hTf hprep1 hsm
+    hvolW hclock (fun _ => hρV1) hprep3
+  have hκRF := ObservedHistory.hκRF_K_DH Kh hκ.le hAwκ
     (nr := fun k w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) hsupK Tn aSeed haT pT
-    seedTrace (fun _ => 1) (fun _ => 1 / 200) hTf (fun k => by simpa only [one_pow, mul_one] using (hprep0 k).2.1) hsm
-    hvolW hclock (fun _ => by norm_num) (fun k w h1 h2 => (hprep0 k).2.2.2 w h1 h2)
+    seedTrace (fun _ => 1) (fun _ => 1 / 200) hTf hprep1 hsm
+    hvolW hclock (fun _ => hρV1) hprep3
   refine ⟨qK, T₁, recK', hsep', hT₁ev, hcanK', hacc, hrad, hord, ?_⟩
   -- 前缀直接付的 driver 输入
   have hRlim : Tendsto R atTop atTop :=
@@ -467,7 +476,7 @@ theorem hDrvJ_of_drvRes3_Cg_HFT {Cg : ℝ} (hCg : 4 ≤ Cg)
       change (Tn n : ℝ) - 1 ^ 2 / 2 ≤ (σ n : ℝ)
       exact hn.trans (sub_le_self _ (div_pos one_pos (hRpos n)).le)
   have htime : ∀ᶠ n in atTop, 2 * (fun _ : ℕ => (1 : ℝ)) n ^ 2 < (Tn n : ℝ) :=
-    Filter.Eventually.of_forall fun n => (hprep0 n).2.1
+    Filter.Eventually.of_forall hprep1
   have hRa : ∀ n, 1 ≤ R n * aSeed n := fun n =>
     one_le_mul_of_one_le_of_one_le (hR1 n) (h1 n)
   have hdfin : ∀ n, riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))

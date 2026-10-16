@@ -117,17 +117,15 @@ theorem exists_splicePost_C12X {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η 
             (((cylFam_C12X τ).restrictOpen
               (neckBuffer ((records d.j).delta d.b.1.1))).restrictOpen Sv.U)
             ⟨w, hw⟩ < η := by
-  set Θ := max θ₀ 0 with hΘdef
+  let Θ : ℝ := max θ₀ 0
   have hΘ0 : 0 ≤ Θ := le_max_right _ _
   have hΘ1 : Θ < 1 := max_lt hθ₀ one_pos
   obtain ⟨εc, hεc, D₁, hD₁, hcore⟩ :=
     exists_far_window_cylinder_close_C12X hΘ0 hΘ1 r (half_pos hη) hL
-  have hTE := StandardCap.transitionEnd_pos
-  have hLcap : standardCapL = StandardCap.transitionEnd := standardCapL_eq_transitionEnd
   refine ⟨max D₁ (standardCapL + L + 2), lt_of_lt_of_le hD₁ (le_max_left _ _), ?_⟩
   intro P₀ g₀ Ctime Dw θw hDw hθw
   obtain ⟨a₀, ha₀, hHI⟩ := exists_pos_fixedHamiltonIveyRegion_for_identified_histories P₀ g₀
-  set Θc := max θw (1 / 2) with hΘcdef
+  let Θc : ℝ := max θw (1 / 2)
   have hΘc1 : Θc < 1 := max_lt hθw (by norm_num)
   have hΘc0 : 0 < Θc := lt_of_lt_of_le (by norm_num) (le_max_right _ _)
   obtain ⟨Pb, Creset, Cb, -, -, hCb, hbridge⟩ :=
@@ -136,7 +134,7 @@ theorem exists_splicePost_C12X {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η 
   obtain ⟨R, hR, m, -, ζ, δ₀, hζ, -, hδ₀, hbr⟩ :=
     hbridge (Dw + L + 3) εc 1 hDc hεc one_pos (max r 2)
   refine ⟨R, m, by linarith only [hR, hL], fun qcan hqcan => ?_⟩
-  set ρmax := min (Real.sqrt (Cb / (4 * qcan))) (Real.sqrt (a₀ / 2)) with hρdef
+  let ρmax : ℝ := min (Real.sqrt (Cb / (4 * qcan))) (Real.sqrt (a₀ / 2))
   obtain ⟨hρmax, hρ₁, hρ₂⟩ := splicePost_radius_bounds_C12X hCb hqcan ha₀
   refine ⟨δ₀, ρmax, ζ, hδ₀, hρmax, hζ, ?_⟩
   intro p₀ δbound ρbound hacc hrad hord hδb hρb H hId hΛδ p records hrec hradial k s Gk hGk
@@ -151,13 +149,13 @@ theorem exists_splicePost_C12X {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η 
     linarith only [hbirth, hqcan]
   have hθΘ : θw ≤ Θc := le_max_left _ _
   obtain ⟨hxD', hfit⟩ := splicePost_window_bounds_C12X d.hnorm hL
-  obtain ⟨G, L', hG, _, hL', _, _, _, _, _, _, hDD, z, hzx, hy, Ξ, _, hΞwin, hΞmark, hΞ, gflow,
+  obtain ⟨G, L', hG, _, hL', _, _, _, _, _, _, _, z, hzx, _, Ξ, _, hΞwin, hΞmark, hΞ, _,
       S, hS1, hS2, _, _, hS5, _, _, Q, _, hclose⟩ :=
     hbr H p₀ δbound ρbound records hrec hδb hrad hord hacc qcan a₀ θw hqcan hθΘ hHI1 hHI2 k s
       Gk hGk hderiv t hkt hts hcur d.j d.hl y d.A d.b d.x d.hx d.htime hxD' hbirth1 haq
-  set q := d.scale with hqdef
+  let q : ℝ := d.scale
   have hjk : H.time d.j.succ ≤ H.time k := H.time_strictMono.monotone d.hl
-  set T := q * (t - H.time d.j.succ) with hTdef
+  let T : ℝ := q * (t - H.time d.j.succ)
   have hT0 : 0 ≤ T := mul_nonneg hq.le (sub_nonneg.mpr (hjk.trans hkt.le))
   have hTθ : T ≤ θ₀ := by
     have h1 := mul_le_mul_of_nonneg_left hT hq.le

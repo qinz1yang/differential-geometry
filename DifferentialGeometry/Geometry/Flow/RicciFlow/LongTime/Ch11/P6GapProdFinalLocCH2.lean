@@ -460,14 +460,14 @@ theorem hgapJF8_loc_of_producers_P6KT2c_CH2 {P : OrientedThreeStage.{u}} {g : P.
   obtain ⟨Phi, hPhi, hphi⟩ :=
     Perelman.exists_admissiblePinchingFunction_phiAlmostNonnegative_of_fixedHamiltonIveyRegion.{u}
       (a₀ := 1) one_pos
-  have hT₀' : ∀ n, Classical.choose (diagonalPack_nom_CXKN (H := F.tower.history) records
+  let pack := diagonalPack_nom_CXKN (H := F.tower.history) records
       (fun n => 1 / ((n : ℝ) + 1) ^ 2) (fun n => (n : ℝ) + 1) (fun n => 1 / ((n : ℝ) + 1))
       (fun n => 1 / ((n : ℝ) + 1)) (fun n => n + 2) (fun n => ⟨by positivity, le_rfl⟩)
-      (fun n => by positivity) (fun n => by positivity) ha₀ (fun _ => 0) hP5L hδq hanti) n ≤
+      (fun n => by positivity) (fun n => by positivity) ha₀ (fun _ => 0) hP5L hδq hanti
+  have hT₀' : ∀ n, Classical.choose pack n ≤
       T₀ n := fun n => by
     have h := hT₀ n
-    unfold lateThrJF_P6WR2 at h
-    simp only [eq_true ha₀, dite_true] at h
+    rw [lateThrJF_P6WR2, dif_pos ha₀] at h
     exact h
   intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
     hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
@@ -478,10 +478,7 @@ theorem hgapJF8_loc_of_producers_P6KT2c_CH2 {P : OrientedThreeStage.{u}} {g : P.
     hroom hball hdistσ hfin hlt
   -- D-7：records / J4 / J5 / J8 取 KNOM 的一次 `choose_spec`（固定档 ζ = δ₀ = 1/(n+1)、Rn = n+1、m₀ = n+2）
   obtain ⟨p, recordsK, hcan, hδ, hacc, hrad, hord, -, hJ8, -, -, -⟩ :=
-    Classical.choose_spec (diagonalPack_nom_CXKN (H := F.tower.history) records
-      (fun n => 1 / ((n : ℝ) + 1) ^ 2) (fun n => (n : ℝ) + 1) (fun n => 1 / ((n : ℝ) + 1))
-      (fun n => 1 / ((n : ℝ) + 1)) (fun n => n + 2) (fun n => ⟨by positivity, le_rfl⟩)
-      (fun n => by positivity) (fun n => by positivity) ha₀ (fun _ => 0) hP5L hδq hanti) T₀ hT₀' ind
+    Classical.choose_spec pack T₀ hT₀' ind
   obtain ⟨hJ6, hCWS⟩ := hK p recordsK hcan hδ hacc hrad hord hJ8
   obtain ⟨κd, hκd, hvolO⟩ :=
     hJ11F8 A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm

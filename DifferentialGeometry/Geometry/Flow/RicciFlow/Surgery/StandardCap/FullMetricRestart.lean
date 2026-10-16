@@ -89,6 +89,10 @@ theorem finiteFullPreparedMetric_exists_flow_tip_ball_volume_ge [SigmaCompactSpa
   let : SigmaCompactSpace CurvGRet := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (CurvGRet).isOpen)
   let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
+  let : IsManifold I 1 ↥U := IsManifold.of_le (I := I) (M := ↥U) (n := (∞ : WithTop ℕ∞))
+    (by decide)
+  let : IsManifold (𝓡 3) 1 CurvGRet :=
+    IsManifold.of_le (I := 𝓡 3) (M := CurvGRet) (n := (∞ : WithTop ℕ∞)) (by decide)
   let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
   let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
   dsimp only

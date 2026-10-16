@@ -235,15 +235,13 @@ theorem tensorHeatMildSolutionHsHolderDeriv_continuousOn
       (tensorHeatMildSolutionHsHolderDeriv (I := I) (M := M)
         g r s σ T₀ F)
       (Set.Ioi 0) := by
+  let b := tensorHsHilbertBasis (I := I) (M := M)
+    (g := g) (r := r) (s := s) σ
   change ContinuousOn
-    (abstractSpectralDuhamelHolderDeriv
-      (tensorHsHilbertBasis (I := I) (M := M)
-        (g := g) (r := r) (s := s) σ)
+    (abstractSpectralDuhamelHolderDeriv b
       (fun i => tensor_lambda_nonneg (I := I) (M := M) i) T₀ F)
     (Set.Ioi 0)
-  exact abstractSpectralDuhamelHolderDeriv_continuousOn
-    (tensorHsHilbertBasis (I := I) (M := M)
-      (g := g) (r := r) (s := s) σ)
+  exact abstractSpectralDuhamelHolderDeriv_continuousOn b
     (fun i => tensor_lambda_nonneg (I := I) (M := M) i)
     T₀ hα hF
 
@@ -256,17 +254,13 @@ theorem tensorHeatMildSolutionHs_contDiffOn_one_of_holder
     ContDiffOn ℝ 1
       (tensorHeatMildSolutionHs (I := I) (M := M) g r s σ T₀ F)
       (Set.Ioi 0) := by
-  rw [show (1 : WithTop ℕ∞) = (0 : WithTop ℕ∞) + 1 by rfl,
-    contDiffOn_succ_iff_deriv_of_isOpen isOpen_Ioi]
-  refine ⟨tensorHeatMildSolutionHs_differentiableOn_of_holder
-    (I := I) (M := M) g r s σ T₀ hα hF, ?_, ?_⟩
-  · simp only [WithTop.zero_ne_top, false_implies]
-  · rw [contDiffOn_zero]
-    refine (tensorHeatMildSolutionHsHolderDeriv_continuousOn
-      (I := I) (M := M) g r s σ T₀ hα hF).congr ?_
-    intro t ht
-    exact (tensorHeatMildSolutionHs_hasDerivAt_holder
-      (I := I) (M := M) g r s σ T₀ hα hF ht).deriv
+  let b := tensorHsHilbertBasis (I := I) (M := M)
+    (g := g) (r := r) (s := s) σ
+  refine ContDiffOn.congr (abstractSpectralDuhamel_contDiffOn_one_of_holder b
+    (fun i => tensor_lambda_nonneg (I := I) (M := M) i) T₀ hα hF) ?_
+  intro t ht
+  exact tensorHeatMildSolutionHs_eq_abstractSpectralDuhamel
+    (I := I) (M := M) g r s σ T₀ F ht.le
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorHeatMildSolutionHsHolderDeriv_coeff_of_holderOn
@@ -283,30 +277,19 @@ theorem tensorHeatMildSolutionHsHolderDeriv_coeff_of_holderOn
           (tensorHeatMildSolutionHs (I := I) (M := M)
             g r s σ T₀ F t).coeff i +
         (F t).coeff i := by
-  have hrepr := abstractSpectralDuhamelHolderDeriv_repr_apply_of_holderOn
-    (tensorHsHilbertBasis (I := I) (M := M)
-      (g := g) (r := r) (s := s) σ)
+  let b := tensorHsHilbertBasis (I := I) (M := M)
+    (g := g) (r := r) (s := s) σ
+  have hrepr := abstractSpectralDuhamelHolderDeriv_repr_apply_of_holderOn b
     (fun j => tensor_lambda_nonneg (I := I) (M := M) j) T₀ hα hF ht i
-  simp only [tensorHsHilbertBasis_repr_apply_apply] at hrepr
+  rw [← tensorHeatMildSolutionHs_eq_abstractSpectralDuhamel
+    (I := I) (M := M) g r s σ T₀ F ht.1.le] at hrepr
+  simp only [b, tensorHsHilbertBasis_repr_apply_apply] at hrepr
   have hsqrt_ne : Real.sqrt
       (tensorSobolevWeight (I := I) (M := M) i σ) ≠ 0 :=
     (Real.sqrt_pos.mpr
       (tensorSobolevWeight_pos (I := I) (M := M) i σ)).ne'
   apply mul_left_cancel₀ hsqrt_ne
-  refine hrepr.trans ?_
-  rw [← tensorHeatMildSolutionHs_eq_abstractSpectralDuhamel
-    (I := I) (M := M) g r s σ T₀ F ht.1.le]
-  exact (congrArg
-      (fun x : ℝ => x +
-        Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) * (F t).coeff i)
-      (mul_left_comm (-(TensorEigenIdx.lambda (I := I) (M := M) i))
-        (Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ))
-        ((tensorHeatMildSolutionHs (I := I) (M := M)
-          g r s σ T₀ F t).coeff i))).trans
-      (mul_add (Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ))
-        (-(TensorEigenIdx.lambda (I := I) (M := M) i) *
-          (tensorHeatMildSolutionHs (I := I) (M := M) g r s σ T₀ F t).coeff i)
-        ((F t).coeff i)).symm
+  simpa only [tensorHeatMildSolutionHsHolderDeriv, mul_add, mul_left_comm] using hrepr
 
 def tensorHeatMildSolutionHsLiftOfHolderOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (σ : ℝ)
@@ -472,15 +455,13 @@ theorem tensorHeatMildSolutionHsHolderDeriv_continuousOn_of_holderOn
       (tensorHeatMildSolutionHsHolderDeriv (I := I) (M := M)
         g r s σ T₀ F)
       (Set.Ioo 0 T) := by
+  let b := tensorHsHilbertBasis (I := I) (M := M)
+    (g := g) (r := r) (s := s) σ
   change ContinuousOn
-    (abstractSpectralDuhamelHolderDeriv
-      (tensorHsHilbertBasis (I := I) (M := M)
-        (g := g) (r := r) (s := s) σ)
+    (abstractSpectralDuhamelHolderDeriv b
       (fun i => tensor_lambda_nonneg (I := I) (M := M) i) T₀ F)
     (Set.Ioo 0 T)
-  exact abstractSpectralDuhamelHolderDeriv_continuousOn_of_holderOn
-    (tensorHsHilbertBasis (I := I) (M := M)
-      (g := g) (r := r) (s := s) σ)
+  exact abstractSpectralDuhamelHolderDeriv_continuousOn_of_holderOn b
     (fun i => tensor_lambda_nonneg (I := I) (M := M) i)
     T₀ hα hF
 
@@ -494,17 +475,13 @@ theorem tensorHeatMildSolutionHs_contDiffOn_one_of_holderOn
     ContDiffOn ℝ 1
       (tensorHeatMildSolutionHs (I := I) (M := M) g r s σ T₀ F)
       (Set.Ioo 0 T) := by
-  rw [show (1 : WithTop ℕ∞) = (0 : WithTop ℕ∞) + 1 by rfl,
-    contDiffOn_succ_iff_deriv_of_isOpen isOpen_Ioo]
-  refine ⟨tensorHeatMildSolutionHs_differentiableOn_of_holderOn
-    (I := I) (M := M) g r s σ T₀ hα hF, ?_, ?_⟩
-  · simp only [WithTop.zero_ne_top, false_implies]
-  · rw [contDiffOn_zero]
-    refine (tensorHeatMildSolutionHsHolderDeriv_continuousOn_of_holderOn
-      (I := I) (M := M) g r s σ T₀ hα hF).congr ?_
-    intro t ht
-    exact (tensorHeatMildSolutionHs_hasDerivAt_holderOn
-      (I := I) (M := M) g r s σ T₀ hα hF ht).deriv
+  let b := tensorHsHilbertBasis (I := I) (M := M)
+    (g := g) (r := r) (s := s) σ
+  refine ContDiffOn.congr (abstractSpectralDuhamel_contDiffOn_one_of_holderOn b
+    (fun i => tensor_lambda_nonneg (I := I) (M := M) i) T₀ hα hF) ?_
+  intro t ht
+  exact tensorHeatMildSolutionHs_eq_abstractSpectralDuhamel
+    (I := I) (M := M) g r s σ T₀ F ht.1.le
 
 end TensorHeatEquation
 

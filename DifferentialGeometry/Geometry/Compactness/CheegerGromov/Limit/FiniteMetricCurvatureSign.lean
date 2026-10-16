@@ -255,9 +255,14 @@ theorem exists_pointed_finite_metric_subsequence_of_almost_nonnegative_sectional
   let _ : NeZero (Module.finrank ℝ E) := ⟨by simpa [E] using (show n ≠ 0 by omega)⟩
   let _ : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
   let _ : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
-  obtain ⟨a, C, ha, hC, hmain⟩ :=
+  have hm0 :=
     exists_pointed_finite_metric_subsequence_of_curvature_bounds.{u}
       n K hn (by omega) hr hv A hA
+  refine Exists.elim hm0 (fun a hm1 => ?_)
+  refine Exists.elim hm1 (fun C hm2 => ?_)
+  refine Exists.elim hm2 (fun ha hm3 => ?_)
+  have hC : ∀ t, 0 < C t ∧ 2 * a t < 1 := hm3.1
+  have hmain := hm3.2
   refine ⟨a, C, ha, hC, ?_⟩
   intro P hcomplete hconn
   let _ : ∀ i, TopologicalSpace (P i).M := fun i => (P i).topology
@@ -282,22 +287,38 @@ theorem exists_pointed_finite_metric_subsequence_of_almost_nonnegative_sectional
   let _ : ∀ i, MetricSpace (P i).M := fun i =>
     HopfRinow.riemMetricSpace (I := 𝓘(ℝ, E)) (M := (P i).M)
   intro hEnorm Q hvol hcurv η L hη hL hsec
-  obtain ⟨φ, X, m, hlimit⟩ := hmain P hcomplete hconn Q hvol hcurv
+  have hl0 := hmain P hcomplete hconn Q hvol hcurv
+  refine Exists.elim hl0 (fun φ hl1 => ?_)
+  refine Exists.elim hl1 (fun X hl2 => ?_)
+  refine Exists.elim hl2 (fun m hlimit => ?_)
   letI : MetricSpace X := m
   have hφ := hlimit.1
   have hXp := hlimit.2.1
   have hXc := hlimit.2.2.1
   have hpc := hlimit.2.2.2.1
   have hcc := hlimit.2.2.2.2.1
-  obtain ⟨p, hpointed⟩ := hlimit.2.2.2.2.2
+  have hp0 := hlimit.2.2.2.2.2
+  refine Exists.elim hp0 (fun p hpointed => ?_)
   have hGH := hpointed.1
   have hlen := hpointed.2.1
   have hseg := hpointed.2.2.1
-  obtain ⟨ν, R, ε, F, happrox⟩ := hpointed.2.2.2
+  have ha0 := hpointed.2.2.2
+  refine Exists.elim ha0 (fun ν ha1 => ?_)
+  refine Exists.elim ha1 (fun R ha2 => ?_)
+  refine Exists.elim ha2 (fun ε ha3 => ?_)
+  refine Exists.elim ha3 (fun F happrox => ?_)
   have hν := happrox.1
   have hR := happrox.2.1
   have hε := happrox.2.2.1
-  obtain ⟨q, z, Φ, τ, g, ψ, hcover, b, hrest⟩ := happrox.2.2.2
+  have hq0 := happrox.2.2.2
+  refine Exists.elim hq0 (fun q hq1 => ?_)
+  refine Exists.elim hq1 (fun z hq2 => ?_)
+  refine Exists.elim hq2 (fun Φ hq3 => ?_)
+  refine Exists.elim hq3 (fun τ hq4 => ?_)
+  refine Exists.elim hq4 (fun g hq5 => ?_)
+  refine Exists.elim hq5 (fun ψ hq6 => ?_)
+  refine Exists.elim hq6 (fun hcover hq7 => ?_)
+  refine Exists.elim hq7 (fun b hrest => ?_)
   have hτ : StrictMono τ := hrest.2.2.1
   have hψ : StrictMono (fun i => φ (ν (τ i))) := hφ.comp (hν.comp hτ)
   refine ⟨φ, X, m, hφ, hXp, hXc, hpc, hcc, p, hGH, hlen, hseg, ν, R, ε, F, hν, hR, hε, q, z, Φ,

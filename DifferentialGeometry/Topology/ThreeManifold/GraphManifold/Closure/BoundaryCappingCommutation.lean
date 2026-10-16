@@ -125,11 +125,12 @@ private theorem cappingSumMap_relation (x y : C1.Carrier ⊕ C2.Carrier) :
     f hrev0 x y
   have h1 := boundaryPort_relation hC1 hQ2 E1 (boundaryCappingRetained C2 Q2 B ht K)
     f hrev1 (cappingSumMap C1 C2 Q2 B K x) (cappingSumMap C1 C2 Q2 B K y)
-  exact h0.trans ((sumMap_boundary_relation K.core
+  have h2 := sumMap_boundary_relation K.core
     K.core_embedding.isEmbedding.injective (E1.torusMap 0)
     (fun t => (boundaryCappingTori C2 B ht).torusMap 0 (f t))
     (fun t => (boundaryCappingRetained C2 Q2 B ht K).torusMap 0 (f t))
-    (fun t => cappingRetained_zero C2 Q2 B ht K (f t)) x y).trans h1.symm)
+    (fun t => cappingRetained_zero C2 Q2 B ht K (f t)) x y
+  exact h0.trans (h2.trans h1.symm)
 
 def boundaryCappingCore : C((P0).QuotientSpace, (P1).QuotientSpace) where
   toFun := Quotient.map (cappingSumMap C1 C2 Q2 B K)

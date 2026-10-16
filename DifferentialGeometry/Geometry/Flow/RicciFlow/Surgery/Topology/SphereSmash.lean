@@ -82,7 +82,7 @@ theorem sphereThreeCubeVector_norm (z : I^(Fin 3)) : ‖sphereThreeCubeVector z�
   let v : ℝ := (2 * (z 1 : ℝ) - 1) / ((z 1 : ℝ) * (1 - (z 1 : ℝ)))
   let w : ℝ := (2 * (z 2 : ℝ) - 1) / ((z 2 : ℝ) * (1 - (z 2 : ℝ)))
   have hd : 1 + u^2 + v^2 + w^2 ≠ 0 := by
-    nlinarith [sq_nonneg u, sq_nonneg v, sq_nonneg w]
+    nlinarith only [sq_nonneg u, sq_nonneg v, sq_nonneg w]
   have hsq : ‖sphereThreeCubeVector z‖^2 = 1 := by
     simp only [sphereThreeCubeVector, ite_eq_right hb]
     change ‖(WithLp.toLp 2 ![2*u / (1+u^2+v^2+w^2), 2*v / (1+u^2+v^2+w^2),
@@ -92,7 +92,7 @@ theorem sphereThreeCubeVector_norm (z : I^(Fin 3)) : ‖sphereThreeCubeVector z�
     norm_num [Fin.sum_univ_succ]
     field_simp [hd]
     ring
-  nlinarith [norm_nonneg (sphereThreeCubeVector z)]
+  nlinarith only [hsq, norm_nonneg (sphereThreeCubeVector z)]
 
 
 private def sphereTwoInteriorParam (p : ℝ × ℝ) : ThreeSpace :=
@@ -208,25 +208,25 @@ private lemma continuous_sphereThreeInteriorParam : Continuous sphereThreeInteri
 
 private lemma one_div_two_mul_le_abs_openCubeCoordinate_left (t : ℝ) (h0 : 0 < t)
     (h1 : t ≤ 1 / 4) : 1 / (2 * t) ≤ |(2 * t - 1) / (t * (1 - t))| := by
-  have h2 : (0 : ℝ) < 1 - t := by linarith
+  have h2 : (0 : ℝ) < 1 - t := by linarith only [h1]
   have hpos : 0 < t * (1 - t) := mul_pos h0 h2
-  have hneg : 2 * t - 1 < 0 := by linarith
+  have hneg : 2 * t - 1 < 0 := by linarith only [h1]
   have hval : |(2 * t - 1) / (t * (1 - t))| = (1 - 2 * t) / (t * (1 - t)) := by
     rw [abs_div, abs_of_pos hpos, abs_of_neg hneg]
-    ring_nf
+    ring
   rw [hval, div_le_div_iff₀ (by positivity : (0 : ℝ) < 2 * t) hpos]
-  nlinarith
+  nlinarith only [h0, h1]
 
 private lemma one_div_two_mul_le_abs_openCubeCoordinate_right (t : ℝ) (h0 : t < 1)
     (h1 : 3 / 4 ≤ t) : 1 / (2 * (1 - t)) ≤ |(2 * t - 1) / (t * (1 - t))| := by
-  have h2 : (0 : ℝ) < 1 - t := by linarith
-  have ht0 : 0 < t := by linarith
+  have h2 : (0 : ℝ) < 1 - t := by linarith only [h0]
+  have ht0 : 0 < t := by linarith only [h1]
   have hpos : 0 < t * (1 - t) := mul_pos ht0 h2
-  have hpos' : 0 < 2 * t - 1 := by linarith
+  have hpos' : 0 < 2 * t - 1 := by linarith only [h1]
   have hval : |(2 * t - 1) / (t * (1 - t))| = (2 * t - 1) / (t * (1 - t)) := by
     rw [abs_div, abs_of_pos hpos, abs_of_pos hpos']
   rw [hval, div_le_div_iff₀ (by positivity) hpos]
-  nlinarith
+  nlinarith only [h0, h1]
 
 private lemma continuousAt_cubeCoords_three (z : I^(Fin 3)) (hz : z ∉ Cube.boundary (Fin 3)) :
     ContinuousAt (fun z' : I^(Fin 3) =>
@@ -319,7 +319,7 @@ private lemma tendsto_sphereThreeCubeVector_of_boundary (z : I^(Fin 3)) (i : Fin
       have h1 : 1 / (2 * δ) ≤ 1 / (2 * ((z' i : I) : ℝ)) :=
         one_div_le_one_div_of_le (by positivity) (by linarith)
       exact le_trans h1
-        (one_div_two_mul_le_abs_openCubeCoordinate_left _ hgt (by linarith [hz'i, hδ1]))
+        (one_div_two_mul_le_abs_openCubeCoordinate_left _ hgt (by linarith only [hz'i, hδ1]))
   · have hU : {z' : I^(Fin 3) | 1 - δ < ((z' i : I) : ℝ)} ∈ 𝓝 z := by
       refine IsOpen.mem_nhds ?_ ?_
       · exact isOpen_lt continuous_const (continuous_subtype_val.comp (continuous_apply i))
@@ -336,11 +336,11 @@ private lemma tendsto_sphereThreeCubeVector_of_boundary (z : I^(Fin 3)) (i : Fin
       have hne : ((z' i : I) : ℝ) ≠ 1 := fun hc => hb' ⟨i, Or.inr (Subtype.ext hc)⟩
       have hle : ((z' i : I) : ℝ) ≤ 1 := (z' i).2.2
       have hlt : ((z' i : I) : ℝ) < 1 := lt_of_le_of_ne hle hne
-      have h1m : 1 - ((z' i : I) : ℝ) < δ := by linarith
+      have h1m : 1 - ((z' i : I) : ℝ) < δ := by linarith only [hz'i]
       have h1 : 1 / (2 * δ) ≤ 1 / (2 * (1 - ((z' i : I) : ℝ))) :=
         one_div_le_one_div_of_le (by positivity) (by linarith)
       exact le_trans h1
-        (one_div_two_mul_le_abs_openCubeCoordinate_right _ hlt (by linarith [h1m, hδ1]))
+        (one_div_two_mul_le_abs_openCubeCoordinate_right _ hlt (by linarith only [h1m, hδ1]))
 
 theorem sphereThreeCubeVector_continuous : Continuous sphereThreeCubeVector := by
   rw [continuous_iff_continuousAt]
@@ -389,14 +389,15 @@ private lemma sp_oc_inj {s t : ℝ} (hs0 : 0 < s) (hs1 : s < 1) (ht0 : 0 < t) (h
   have hs0' : s ≠ 0 := ne_of_gt hs0
   have ht0' : t ≠ 0 := ne_of_gt ht0
   have hfac : 0 < 1 - s - t + 2 * s * t := by
-    nlinarith [mul_pos (by linarith : (0 : ℝ) < 1 - s) (by linarith : (0 : ℝ) < 1 - t),
-      mul_pos hs0 ht0]
+    nlinarith only [mul_pos (by linarith only [hs1] : (0 : ℝ) < 1 - s)
+        (by linarith only [ht1] : (0 : ℝ) < 1 - t), mul_pos hs0 ht0]
   have h2 : (s - t) * (1 - s - t + 2 * s * t) = 0 := by
     simp only [openCubeCoordinate] at h
-    rw [div_eq_div_iff (mul_ne_zero hs0' (by linarith)) (mul_ne_zero ht0' (by linarith))] at h
-    nlinarith [h]
+    rw [div_eq_div_iff (mul_ne_zero hs0' (by linarith only [hs1]))
+      (mul_ne_zero ht0' (by linarith only [ht1]))] at h
+    nlinarith only [h]
   rcases mul_eq_zero.mp h2 with h3 | h3
-  · linarith
+  · linarith only [h3]
   · exact absurd h3 (ne_of_gt hfac)
 
 private lemma sp_oc_surj (u : ℝ) : ∃ t : ℝ, 0 < t ∧ t < 1 ∧ openCubeCoordinate t = u := by
@@ -405,24 +406,26 @@ private lemma sp_oc_surj (u : ℝ) : ∃ t : ℝ, 0 < t ∧ t < 1 ∧ openCubeCo
   have hδpos : 0 < δ := by rw [hδ]; positivity
   have hδlt : δ < 1 := by
     rw [hδ, div_lt_one h3u]
-    linarith [abs_nonneg u]
+    linarith only [abs_nonneg u]
   have hδhalf : δ ≤ 1 / 2 := by
     rw [hδ, div_le_div_iff₀ h3u (by norm_num : (0 : ℝ) < 2)]
-    linarith [abs_nonneg u]
+    linarith only [abs_nonneg u]
   have hone : 1 / δ = 3 + |u| := by rw [hδ, one_div_one_div]
   have hleft : openCubeCoordinate δ < u := by
     have h0 : 1 / (1 - δ) ≤ 2 := by
       rw [div_le_iff₀ (by linarith : (0 : ℝ) < 1 - δ)]
       linarith
     rw [sp_oc_eq_sub δ (ne_of_gt hδpos) (by linarith)]
-    nlinarith [h0, hone, neg_le_abs u]
+    have h2 : 1 / (1 - δ) - 1 / δ ≤ -1 - |u| := by linarith only [h0, hone]
+    linarith only [h2, neg_le_abs u]
   have hright : u < openCubeCoordinate (1 - δ) := by
-    have h0 : 1 / (1 - (1 - δ)) = 1 / δ := by ring_nf
+    have h0 : 1 / (1 - (1 - δ)) = 1 / δ := by ring
     have h1 : 1 / (1 - δ) ≤ 2 := by
       rw [div_le_iff₀ (by linarith : (0 : ℝ) < 1 - δ)]
       linarith
     rw [sp_oc_eq_sub (1 - δ) (by linarith) (by linarith), h0]
-    nlinarith [h1, hone, le_abs_self u]
+    have h2 : 1 + |u| ≤ 1 / δ - 1 / (1 - δ) := by linarith only [h1, hone]
+    linarith only [h2, le_abs_self u]
   have hcont : ContinuousOn openCubeCoordinate (Icc δ (1 - δ)) := by
     refine ContinuousOn.div (by fun_prop) (by fun_prop) ?_
     intro t ht
@@ -593,10 +596,10 @@ private lemma sp_two_recover_aux (a b c S : ℝ) (hS : S ≠ 0)
     sphereTwoInteriorParam (2 * a / S, -2 * b / S) = WithLp.toLp 2 ![a, b, c] := by
   have hD : 1 + (2 * a / S) ^ 2 + (-2 * b / S) ^ 2 = 4 / S := by
     field_simp
-    nlinarith [hp, hS2]
+    linear_combination (S - 2 - 2 * c) * hS2 + 4 * hp
   have hE : (2 * a / S) ^ 2 + (-2 * b / S) ^ 2 - 1 = 4 * c / S := by
     field_simp
-    nlinarith [hp, hS2]
+    linear_combination 4 * hp - (S + 2 * c + 2) * hS2
   apply PiLp.ext
   intro i
   fin_cases i
@@ -626,7 +629,7 @@ private lemma sp_two_recover (v : ThreeSpace) (hv : ‖v‖ = 1)
   have hT : ‖v - EuclideanSpace.single 2 1‖ ^ 2 = 2 - 2 * (v 2) := by
     rw [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_three]
     simp only [PiLp.sub_apply, sp_single_two_zero, sp_single_two_one, sp_single_two_two, sub_zero]
-    nlinarith [hv2]
+    nlinarith only [hv2]
   rw [sp_two_recover_aux (v 0) (v 1) (v 2) _ hTne hv2 hT]
   apply PiLp.ext
   intro i
@@ -825,10 +828,10 @@ private lemma sp_three_recover_aux (v0 v1 v2 v3 T : ℝ) (hT : T ≠ 0)
       WithLp.toLp 2 ![v0, v1, v2, v3] := by
   have hD : 1 + (2 * v0 / T) ^ 2 + (2 * v1 / T) ^ 2 + (2 * v2 / T) ^ 2 = 4 / T := by
     field_simp
-    nlinarith [hv, hTv]
+    linear_combination (T - 2 - 2 * v3) * hTv + 4 * hv
   have hE : (2 * v0 / T) ^ 2 + (2 * v1 / T) ^ 2 + (2 * v2 / T) ^ 2 - 1 = 4 * v3 / T := by
     field_simp
-    nlinarith [hv, hTv]
+    linear_combination 4 * hv - (T + 2 * v3 + 2) * hTv
   apply PiLp.ext
   intro i
   fin_cases i
@@ -864,7 +867,7 @@ private lemma sp_three_recover (v : EuclideanSpace ℝ (Fin 4)) (hv : ‖v‖ = 
     rw [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_four]
     simp only [PiLp.sub_apply, sp_single_three_zero, sp_single_three_one, sp_single_three_two,
       sp_single_three_three, sub_zero]
-    nlinarith [hv2]
+    nlinarith only [hv2]
   rw [sp_three_recover_aux (v 0) (v 1) (v 2) (v 3) _ hTne hv2 hT]
   apply PiLp.ext
   intro i
@@ -969,7 +972,7 @@ private lemma sp_threeBoundary_cases_aux {z : I^(Fin 3)} (hz : z ∈ Cube.bounda
 private lemma sp_norm_single_three :
     ‖(EuclideanSpace.single 3 1 : EuclideanSpace ℝ (Fin 4))‖ = 1 := by
   have h := norm_single_three
-  nlinarith [norm_nonneg (EuclideanSpace.single 3 1 : EuclideanSpace ℝ (Fin 4))]
+  nlinarith only [h, norm_nonneg (EuclideanSpace.single 3 1 : EuclideanSpace ℝ (Fin 4))]
 
 private def spNorthThree : Sphere 3 :=
   ⟨EuclideanSpace.single 3 1, by
@@ -1701,12 +1704,12 @@ theorem sphereTwo_parameter_positive (x : EuclideanSpace ℝ (Fin 2))
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   have hdu : 0 < (2 * (x 0) ^ 2 - 2 * (x 0) + 1) / ((x 0) * (1 - (x 0))) ^ 2 := by
     apply div_pos
-    · nlinarith [sq_nonneg ((x 0) - 1 / 2)]
-    · exact pow_pos (mul_pos (hx 0).1 (by linarith [(hx 0).2])) 2
+    · nlinarith only [sq_nonneg ((x 0) - 1 / 2)]
+    · exact pow_pos (mul_pos (hx 0).1 (by linarith only [(hx 0).2])) 2
   have hdv : 0 < (2 * (x 1) ^ 2 - 2 * (x 1) + 1) / ((x 1) * (1 - (x 1))) ^ 2 := by
     apply div_pos
-    · nlinarith [sq_nonneg ((x 1) - 1 / 2)]
-    · exact pow_pos (mul_pos (hx 1).1 (by linarith [(hx 1).2])) 2
+    · nlinarith only [sq_nonneg ((x 1) - 1 / 2)]
+    · exact pow_pos (mul_pos (hx 1).1 (by linarith only [(hx 1).2])) 2
   have hDpos : 0 < 1 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2 := by
     positivity
   have hpos : 0 < (2 * (x 0) ^ 2 - 2 * (x 0) + 1) / ((x 0) * (1 - (x 0))) ^ 2 *
@@ -1900,23 +1903,19 @@ private lemma sp_deriv_three_10 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Io
   have hzk : (x 1 : ℝ) ≠ 0 := ne_of_gt (hx 1).1
   have hok : (x 1 : ℝ) ≠ 1 := ne_of_lt (hx 1).2
   have hfun : (fun t : ℝ => (orientedSphereThreeInterior (x + t • EuclideanSpace.single 1 1)) 0) =
-      fun t : ℝ => 2 * openCubeCoordinate (x 0) / (1 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1 + t) ^ 2 + openCubeCoordinate (x 2) ^ 2) := by
+      fun t : ℝ => 2 * openCubeCoordinate (x 0) / (1 + openCubeCoordinate (x 1 + t) ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 2) ^ 2) := by
     funext t
     rw [orientedSphereThreeInterior_eq_param]
-    simp [sphereThreeInteriorParam]
+    simp [sphereThreeInteriorParam]; ring
   rw [hfun]
-  have hmain : deriv ((fun s : ℝ => 2 * openCubeCoordinate (x 0) / (1 + openCubeCoordinate (x 0) ^ 2 + s ^ 2 + openCubeCoordinate (x 2) ^ 2)) ∘ (fun t : ℝ => openCubeCoordinate (x 1 + t))) 0 =
+  have hmain : deriv ((fun s : ℝ => 2 * openCubeCoordinate (x 0) / (1 + s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 2) ^ 2)) ∘ (fun t : ℝ => openCubeCoordinate (x 1 + t))) 0 =
       (-2 * (2 * openCubeCoordinate (x 0)) * openCubeCoordinate (x 1) / (1 + openCubeCoordinate (x 1) ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 2) ^ 2) ^ 2) * ((2 * (x 1) ^ 2 - 2 * (x 1) + 1) / ((x 1) * (1 - (x 1))) ^ 2) := by
-    have hcom : (fun s : ℝ => 2 * openCubeCoordinate (x 0) / (1 + openCubeCoordinate (x 0) ^ 2 + s ^ 2 + openCubeCoordinate (x 2) ^ 2)) = (fun s : ℝ => 2 * openCubeCoordinate (x 0) / (1 + s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 2) ^ 2)) := by
-      funext s
-      ring
     have hc : DifferentiableAt ℝ (fun s : ℝ => 2 * openCubeCoordinate (x 0) / (1 + s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 2) ^ 2))
         (openCubeCoordinate (x 1 + 0)) := by
       fun_prop (disch := positivity)
     have hg : DifferentiableAt ℝ (fun t : ℝ => openCubeCoordinate (x 1 + t)) 0 := by
       simpa only [add_zero] using differentiableAt_oc_shift (x 1) hzk hok
     have hcomp := deriv_comp 0 hc hg
-    rw [hcom]
     rw [hcomp, add_zero]
     rw [sp_deriv_const_div (2 * openCubeCoordinate (x 0)) (openCubeCoordinate (x 0)) (openCubeCoordinate (x 2)) (openCubeCoordinate (x 1)), deriv_oc_shift (x 1) hzk hok]
     try ring
@@ -1928,23 +1927,19 @@ private lemma sp_deriv_three_11 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Io
   have hzk : (x 1 : ℝ) ≠ 0 := ne_of_gt (hx 1).1
   have hok : (x 1 : ℝ) ≠ 1 := ne_of_lt (hx 1).2
   have hfun : (fun t : ℝ => (orientedSphereThreeInterior (x + t • EuclideanSpace.single 1 1)) 1) =
-      fun t : ℝ => 2 * openCubeCoordinate (x 1 + t) / (1 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1 + t) ^ 2 + openCubeCoordinate (x 2) ^ 2) := by
+      fun t : ℝ => 2 * openCubeCoordinate (x 1 + t) / (1 + openCubeCoordinate (x 1 + t) ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 2) ^ 2) := by
     funext t
     rw [orientedSphereThreeInterior_eq_param]
-    simp [sphereThreeInteriorParam]
+    simp [sphereThreeInteriorParam]; ring
   rw [hfun]
-  have hmain : deriv ((fun s : ℝ => 2 * s / (1 + openCubeCoordinate (x 0) ^ 2 + s ^ 2 + openCubeCoordinate (x 2) ^ 2)) ∘ (fun t : ℝ => openCubeCoordinate (x 1 + t))) 0 =
+  have hmain : deriv ((fun s : ℝ => 2 * s / (1 + s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 2) ^ 2)) ∘ (fun t : ℝ => openCubeCoordinate (x 1 + t))) 0 =
       (2 * (1 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 2) ^ 2 - openCubeCoordinate (x 1) ^ 2) / (1 + openCubeCoordinate (x 1) ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 2) ^ 2) ^ 2) * ((2 * (x 1) ^ 2 - 2 * (x 1) + 1) / ((x 1) * (1 - (x 1))) ^ 2) := by
-    have hcom : (fun s : ℝ => 2 * s / (1 + openCubeCoordinate (x 0) ^ 2 + s ^ 2 + openCubeCoordinate (x 2) ^ 2)) = (fun s : ℝ => 2 * s / (1 + s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 2) ^ 2)) := by
-      funext s
-      ring
     have hc : DifferentiableAt ℝ (fun s : ℝ => 2 * s / (1 + s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 2) ^ 2))
         (openCubeCoordinate (x 1 + 0)) := by
       fun_prop (disch := positivity)
     have hg : DifferentiableAt ℝ (fun t : ℝ => openCubeCoordinate (x 1 + t)) 0 := by
       simpa only [add_zero] using differentiableAt_oc_shift (x 1) hzk hok
     have hcomp := deriv_comp 0 hc hg
-    rw [hcom]
     rw [hcomp, add_zero]
     rw [sp_deriv_lin_div (openCubeCoordinate (x 0)) (openCubeCoordinate (x 2)) (openCubeCoordinate (x 1)), deriv_oc_shift (x 1) hzk hok]
     try ring
@@ -1956,23 +1951,19 @@ private lemma sp_deriv_three_12 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Io
   have hzk : (x 1 : ℝ) ≠ 0 := ne_of_gt (hx 1).1
   have hok : (x 1 : ℝ) ≠ 1 := ne_of_lt (hx 1).2
   have hfun : (fun t : ℝ => (orientedSphereThreeInterior (x + t • EuclideanSpace.single 1 1)) 2) =
-      fun t : ℝ => 2 * openCubeCoordinate (x 2) / (1 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1 + t) ^ 2 + openCubeCoordinate (x 2) ^ 2) := by
+      fun t : ℝ => 2 * openCubeCoordinate (x 2) / (1 + openCubeCoordinate (x 1 + t) ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 2) ^ 2) := by
     funext t
     rw [orientedSphereThreeInterior_eq_param]
-    simp [sphereThreeInteriorParam]
+    simp [sphereThreeInteriorParam]; ring
   rw [hfun]
-  have hmain : deriv ((fun s : ℝ => 2 * openCubeCoordinate (x 2) / (1 + openCubeCoordinate (x 0) ^ 2 + s ^ 2 + openCubeCoordinate (x 2) ^ 2)) ∘ (fun t : ℝ => openCubeCoordinate (x 1 + t))) 0 =
+  have hmain : deriv ((fun s : ℝ => 2 * openCubeCoordinate (x 2) / (1 + s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 2) ^ 2)) ∘ (fun t : ℝ => openCubeCoordinate (x 1 + t))) 0 =
       (-2 * (2 * openCubeCoordinate (x 2)) * openCubeCoordinate (x 1) / (1 + openCubeCoordinate (x 1) ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 2) ^ 2) ^ 2) * ((2 * (x 1) ^ 2 - 2 * (x 1) + 1) / ((x 1) * (1 - (x 1))) ^ 2) := by
-    have hcom : (fun s : ℝ => 2 * openCubeCoordinate (x 2) / (1 + openCubeCoordinate (x 0) ^ 2 + s ^ 2 + openCubeCoordinate (x 2) ^ 2)) = (fun s : ℝ => 2 * openCubeCoordinate (x 2) / (1 + s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 2) ^ 2)) := by
-      funext s
-      ring
     have hc : DifferentiableAt ℝ (fun s : ℝ => 2 * openCubeCoordinate (x 2) / (1 + s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 2) ^ 2))
         (openCubeCoordinate (x 1 + 0)) := by
       fun_prop (disch := positivity)
     have hg : DifferentiableAt ℝ (fun t : ℝ => openCubeCoordinate (x 1 + t)) 0 := by
       simpa only [add_zero] using differentiableAt_oc_shift (x 1) hzk hok
     have hcomp := deriv_comp 0 hc hg
-    rw [hcom]
     rw [hcomp, add_zero]
     rw [sp_deriv_const_div (2 * openCubeCoordinate (x 2)) (openCubeCoordinate (x 0)) (openCubeCoordinate (x 2)) (openCubeCoordinate (x 1)), deriv_oc_shift (x 1) hzk hok]
     try ring
@@ -1984,23 +1975,19 @@ private lemma sp_deriv_three_13 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Io
   have hzk : (x 1 : ℝ) ≠ 0 := ne_of_gt (hx 1).1
   have hok : (x 1 : ℝ) ≠ 1 := ne_of_lt (hx 1).2
   have hfun : (fun t : ℝ => (orientedSphereThreeInterior (x + t • EuclideanSpace.single 1 1)) 3) =
-      fun t : ℝ => (openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1 + t) ^ 2 + openCubeCoordinate (x 2) ^ 2 - 1) / (1 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1 + t) ^ 2 + openCubeCoordinate (x 2) ^ 2) := by
+      fun t : ℝ => (openCubeCoordinate (x 1 + t) ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 2) ^ 2 - 1) / (1 + openCubeCoordinate (x 1 + t) ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 2) ^ 2) := by
     funext t
     rw [orientedSphereThreeInterior_eq_param]
-    simp [sphereThreeInteriorParam]
+    simp [sphereThreeInteriorParam]; ring
   rw [hfun]
-  have hmain : deriv ((fun s : ℝ => (openCubeCoordinate (x 0) ^ 2 + s ^ 2 + openCubeCoordinate (x 2) ^ 2 - 1) / (1 + openCubeCoordinate (x 0) ^ 2 + s ^ 2 + openCubeCoordinate (x 2) ^ 2)) ∘ (fun t : ℝ => openCubeCoordinate (x 1 + t))) 0 =
+  have hmain : deriv ((fun s : ℝ => (s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 2) ^ 2 - 1) / (1 + s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 2) ^ 2)) ∘ (fun t : ℝ => openCubeCoordinate (x 1 + t))) 0 =
       (4 * openCubeCoordinate (x 1) / (1 + openCubeCoordinate (x 1) ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 2) ^ 2) ^ 2) * ((2 * (x 1) ^ 2 - 2 * (x 1) + 1) / ((x 1) * (1 - (x 1))) ^ 2) := by
-    have hcom : (fun s : ℝ => (openCubeCoordinate (x 0) ^ 2 + s ^ 2 + openCubeCoordinate (x 2) ^ 2 - 1) / (1 + openCubeCoordinate (x 0) ^ 2 + s ^ 2 + openCubeCoordinate (x 2) ^ 2)) = (fun s : ℝ => (s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 2) ^ 2 - 1) / (1 + s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 2) ^ 2)) := by
-      funext s
-      ring
     have hc : DifferentiableAt ℝ (fun s : ℝ => (s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 2) ^ 2 - 1) / (1 + s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 2) ^ 2))
         (openCubeCoordinate (x 1 + 0)) := by
       fun_prop (disch := positivity)
     have hg : DifferentiableAt ℝ (fun t : ℝ => openCubeCoordinate (x 1 + t)) 0 := by
       simpa only [add_zero] using differentiableAt_oc_shift (x 1) hzk hok
     have hcomp := deriv_comp 0 hc hg
-    rw [hcom]
     rw [hcomp, add_zero]
     rw [sp_deriv_quad_div (openCubeCoordinate (x 0)) (openCubeCoordinate (x 2)) (openCubeCoordinate (x 1)), deriv_oc_shift (x 1) hzk hok]
     try ring
@@ -2012,23 +1999,19 @@ private lemma sp_deriv_three_20 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Io
   have hzk : (x 2 : ℝ) ≠ 0 := ne_of_gt (hx 2).1
   have hok : (x 2 : ℝ) ≠ 1 := ne_of_lt (hx 2).2
   have hfun : (fun t : ℝ => (orientedSphereThreeInterior (x + t • EuclideanSpace.single 2 1)) 0) =
-      fun t : ℝ => 2 * openCubeCoordinate (x 0) / (1 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2 + openCubeCoordinate (x 2 + t) ^ 2) := by
+      fun t : ℝ => 2 * openCubeCoordinate (x 0) / (1 + openCubeCoordinate (x 2 + t) ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2) := by
     funext t
     rw [orientedSphereThreeInterior_eq_param]
-    simp [sphereThreeInteriorParam]
+    simp [sphereThreeInteriorParam]; ring
   rw [hfun]
-  have hmain : deriv ((fun s : ℝ => 2 * openCubeCoordinate (x 0) / (1 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2 + s ^ 2)) ∘ (fun t : ℝ => openCubeCoordinate (x 2 + t))) 0 =
+  have hmain : deriv ((fun s : ℝ => 2 * openCubeCoordinate (x 0) / (1 + s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2)) ∘ (fun t : ℝ => openCubeCoordinate (x 2 + t))) 0 =
       (-2 * (2 * openCubeCoordinate (x 0)) * openCubeCoordinate (x 2) / (1 + openCubeCoordinate (x 2) ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2) ^ 2) * ((2 * (x 2) ^ 2 - 2 * (x 2) + 1) / ((x 2) * (1 - (x 2))) ^ 2) := by
-    have hcom : (fun s : ℝ => 2 * openCubeCoordinate (x 0) / (1 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2 + s ^ 2)) = (fun s : ℝ => 2 * openCubeCoordinate (x 0) / (1 + s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2)) := by
-      funext s
-      ring
     have hc : DifferentiableAt ℝ (fun s : ℝ => 2 * openCubeCoordinate (x 0) / (1 + s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2))
         (openCubeCoordinate (x 2 + 0)) := by
       fun_prop (disch := positivity)
     have hg : DifferentiableAt ℝ (fun t : ℝ => openCubeCoordinate (x 2 + t)) 0 := by
       simpa only [add_zero] using differentiableAt_oc_shift (x 2) hzk hok
     have hcomp := deriv_comp 0 hc hg
-    rw [hcom]
     rw [hcomp, add_zero]
     rw [sp_deriv_const_div (2 * openCubeCoordinate (x 0)) (openCubeCoordinate (x 0)) (openCubeCoordinate (x 1)) (openCubeCoordinate (x 2)), deriv_oc_shift (x 2) hzk hok]
     try ring
@@ -2040,23 +2023,19 @@ private lemma sp_deriv_three_21 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Io
   have hzk : (x 2 : ℝ) ≠ 0 := ne_of_gt (hx 2).1
   have hok : (x 2 : ℝ) ≠ 1 := ne_of_lt (hx 2).2
   have hfun : (fun t : ℝ => (orientedSphereThreeInterior (x + t • EuclideanSpace.single 2 1)) 1) =
-      fun t : ℝ => 2 * openCubeCoordinate (x 1) / (1 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2 + openCubeCoordinate (x 2 + t) ^ 2) := by
+      fun t : ℝ => 2 * openCubeCoordinate (x 1) / (1 + openCubeCoordinate (x 2 + t) ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2) := by
     funext t
     rw [orientedSphereThreeInterior_eq_param]
-    simp [sphereThreeInteriorParam]
+    simp [sphereThreeInteriorParam]; ring
   rw [hfun]
-  have hmain : deriv ((fun s : ℝ => 2 * openCubeCoordinate (x 1) / (1 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2 + s ^ 2)) ∘ (fun t : ℝ => openCubeCoordinate (x 2 + t))) 0 =
+  have hmain : deriv ((fun s : ℝ => 2 * openCubeCoordinate (x 1) / (1 + s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2)) ∘ (fun t : ℝ => openCubeCoordinate (x 2 + t))) 0 =
       (-2 * (2 * openCubeCoordinate (x 1)) * openCubeCoordinate (x 2) / (1 + openCubeCoordinate (x 2) ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2) ^ 2) * ((2 * (x 2) ^ 2 - 2 * (x 2) + 1) / ((x 2) * (1 - (x 2))) ^ 2) := by
-    have hcom : (fun s : ℝ => 2 * openCubeCoordinate (x 1) / (1 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2 + s ^ 2)) = (fun s : ℝ => 2 * openCubeCoordinate (x 1) / (1 + s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2)) := by
-      funext s
-      ring
     have hc : DifferentiableAt ℝ (fun s : ℝ => 2 * openCubeCoordinate (x 1) / (1 + s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2))
         (openCubeCoordinate (x 2 + 0)) := by
       fun_prop (disch := positivity)
     have hg : DifferentiableAt ℝ (fun t : ℝ => openCubeCoordinate (x 2 + t)) 0 := by
       simpa only [add_zero] using differentiableAt_oc_shift (x 2) hzk hok
     have hcomp := deriv_comp 0 hc hg
-    rw [hcom]
     rw [hcomp, add_zero]
     rw [sp_deriv_const_div (2 * openCubeCoordinate (x 1)) (openCubeCoordinate (x 0)) (openCubeCoordinate (x 1)) (openCubeCoordinate (x 2)), deriv_oc_shift (x 2) hzk hok]
     try ring
@@ -2068,23 +2047,19 @@ private lemma sp_deriv_three_22 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Io
   have hzk : (x 2 : ℝ) ≠ 0 := ne_of_gt (hx 2).1
   have hok : (x 2 : ℝ) ≠ 1 := ne_of_lt (hx 2).2
   have hfun : (fun t : ℝ => (orientedSphereThreeInterior (x + t • EuclideanSpace.single 2 1)) 2) =
-      fun t : ℝ => 2 * openCubeCoordinate (x 2 + t) / (1 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2 + openCubeCoordinate (x 2 + t) ^ 2) := by
+      fun t : ℝ => 2 * openCubeCoordinate (x 2 + t) / (1 + openCubeCoordinate (x 2 + t) ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2) := by
     funext t
     rw [orientedSphereThreeInterior_eq_param]
-    simp [sphereThreeInteriorParam]
+    simp [sphereThreeInteriorParam]; ring
   rw [hfun]
-  have hmain : deriv ((fun s : ℝ => 2 * s / (1 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2 + s ^ 2)) ∘ (fun t : ℝ => openCubeCoordinate (x 2 + t))) 0 =
+  have hmain : deriv ((fun s : ℝ => 2 * s / (1 + s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2)) ∘ (fun t : ℝ => openCubeCoordinate (x 2 + t))) 0 =
       (2 * (1 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2 - openCubeCoordinate (x 2) ^ 2) / (1 + openCubeCoordinate (x 2) ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2) ^ 2) * ((2 * (x 2) ^ 2 - 2 * (x 2) + 1) / ((x 2) * (1 - (x 2))) ^ 2) := by
-    have hcom : (fun s : ℝ => 2 * s / (1 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2 + s ^ 2)) = (fun s : ℝ => 2 * s / (1 + s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2)) := by
-      funext s
-      ring
     have hc : DifferentiableAt ℝ (fun s : ℝ => 2 * s / (1 + s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2))
         (openCubeCoordinate (x 2 + 0)) := by
       fun_prop (disch := positivity)
     have hg : DifferentiableAt ℝ (fun t : ℝ => openCubeCoordinate (x 2 + t)) 0 := by
       simpa only [add_zero] using differentiableAt_oc_shift (x 2) hzk hok
     have hcomp := deriv_comp 0 hc hg
-    rw [hcom]
     rw [hcomp, add_zero]
     rw [sp_deriv_lin_div (openCubeCoordinate (x 0)) (openCubeCoordinate (x 1)) (openCubeCoordinate (x 2)), deriv_oc_shift (x 2) hzk hok]
     try ring
@@ -2096,23 +2071,19 @@ private lemma sp_deriv_three_23 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Io
   have hzk : (x 2 : ℝ) ≠ 0 := ne_of_gt (hx 2).1
   have hok : (x 2 : ℝ) ≠ 1 := ne_of_lt (hx 2).2
   have hfun : (fun t : ℝ => (orientedSphereThreeInterior (x + t • EuclideanSpace.single 2 1)) 3) =
-      fun t : ℝ => (openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2 + openCubeCoordinate (x 2 + t) ^ 2 - 1) / (1 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2 + openCubeCoordinate (x 2 + t) ^ 2) := by
+      fun t : ℝ => (openCubeCoordinate (x 2 + t) ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2 - 1) / (1 + openCubeCoordinate (x 2 + t) ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2) := by
     funext t
     rw [orientedSphereThreeInterior_eq_param]
-    simp [sphereThreeInteriorParam]
+    simp [sphereThreeInteriorParam]; ring
   rw [hfun]
-  have hmain : deriv ((fun s : ℝ => (openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2 + s ^ 2 - 1) / (1 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2 + s ^ 2)) ∘ (fun t : ℝ => openCubeCoordinate (x 2 + t))) 0 =
+  have hmain : deriv ((fun s : ℝ => (s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2 - 1) / (1 + s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2)) ∘ (fun t : ℝ => openCubeCoordinate (x 2 + t))) 0 =
       (4 * openCubeCoordinate (x 2) / (1 + openCubeCoordinate (x 2) ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2) ^ 2) * ((2 * (x 2) ^ 2 - 2 * (x 2) + 1) / ((x 2) * (1 - (x 2))) ^ 2) := by
-    have hcom : (fun s : ℝ => (openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2 + s ^ 2 - 1) / (1 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2 + s ^ 2)) = (fun s : ℝ => (s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2 - 1) / (1 + s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2)) := by
-      funext s
-      ring
     have hc : DifferentiableAt ℝ (fun s : ℝ => (s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2 - 1) / (1 + s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2))
         (openCubeCoordinate (x 2 + 0)) := by
       fun_prop (disch := positivity)
     have hg : DifferentiableAt ℝ (fun t : ℝ => openCubeCoordinate (x 2 + t)) 0 := by
       simpa only [add_zero] using differentiableAt_oc_shift (x 2) hzk hok
     have hcomp := deriv_comp 0 hc hg
-    rw [hcom]
     rw [hcomp, add_zero]
     rw [sp_deriv_quad_div (openCubeCoordinate (x 0)) (openCubeCoordinate (x 1)) (openCubeCoordinate (x 2)), deriv_oc_shift (x 2) hzk hok]
     try ring
@@ -2359,7 +2330,7 @@ private lemma sp_fderiv_three_10 (x : ThreeSpace)
   rw [sp_fderiv_single_eq_deriv orientedSphereThreeInterior x
       (differentiableAt_orientedSphereThreeInterior x hx) 1 0,
     sp_deriv_three_10 x hx, spGeoA_apply_02]
-  ring_nf
+  ring
 
 private lemma sp_fderiv_three_11 (x : ThreeSpace)
     (hx : ∀ i : Fin 3, x i ∈ Ioo (0 : ℝ) 1) :
@@ -2372,7 +2343,7 @@ private lemma sp_fderiv_three_11 (x : ThreeSpace)
   rw [sp_fderiv_single_eq_deriv orientedSphereThreeInterior x
       (differentiableAt_orientedSphereThreeInterior x hx) 1 1,
     sp_deriv_three_11 x hx, spGeoA_apply_12]
-  ring_nf
+  ring
 
 private lemma sp_fderiv_three_12 (x : ThreeSpace)
     (hx : ∀ i : Fin 3, x i ∈ Ioo (0 : ℝ) 1) :
@@ -2385,7 +2356,7 @@ private lemma sp_fderiv_three_12 (x : ThreeSpace)
   rw [sp_fderiv_single_eq_deriv orientedSphereThreeInterior x
       (differentiableAt_orientedSphereThreeInterior x hx) 1 2,
     sp_deriv_three_12 x hx, spGeoA_apply_22]
-  ring_nf
+  ring
 
 private lemma sp_fderiv_three_13 (x : ThreeSpace)
     (hx : ∀ i : Fin 3, x i ∈ Ioo (0 : ℝ) 1) :
@@ -2398,7 +2369,7 @@ private lemma sp_fderiv_three_13 (x : ThreeSpace)
   rw [sp_fderiv_single_eq_deriv orientedSphereThreeInterior x
       (differentiableAt_orientedSphereThreeInterior x hx) 1 3,
     sp_deriv_three_13 x hx, spGeoA_apply_32]
-  ring_nf
+  ring
 
 private lemma sp_fderiv_three_20 (x : ThreeSpace)
     (hx : ∀ i : Fin 3, x i ∈ Ioo (0 : ℝ) 1) :
@@ -2411,7 +2382,7 @@ private lemma sp_fderiv_three_20 (x : ThreeSpace)
   rw [sp_fderiv_single_eq_deriv orientedSphereThreeInterior x
       (differentiableAt_orientedSphereThreeInterior x hx) 2 0,
     sp_deriv_three_20 x hx, spGeoA_apply_03]
-  ring_nf
+  ring
 
 private lemma sp_fderiv_three_21 (x : ThreeSpace)
     (hx : ∀ i : Fin 3, x i ∈ Ioo (0 : ℝ) 1) :
@@ -2424,7 +2395,7 @@ private lemma sp_fderiv_three_21 (x : ThreeSpace)
   rw [sp_fderiv_single_eq_deriv orientedSphereThreeInterior x
       (differentiableAt_orientedSphereThreeInterior x hx) 2 1,
     sp_deriv_three_21 x hx, spGeoA_apply_13]
-  ring_nf
+  ring
 
 private lemma sp_fderiv_three_22 (x : ThreeSpace)
     (hx : ∀ i : Fin 3, x i ∈ Ioo (0 : ℝ) 1) :
@@ -2437,7 +2408,7 @@ private lemma sp_fderiv_three_22 (x : ThreeSpace)
   rw [sp_fderiv_single_eq_deriv orientedSphereThreeInterior x
       (differentiableAt_orientedSphereThreeInterior x hx) 2 2,
     sp_deriv_three_22 x hx, spGeoA_apply_23]
-  ring_nf
+  ring
 
 private lemma sp_fderiv_three_23 (x : ThreeSpace)
     (hx : ∀ i : Fin 3, x i ∈ Ioo (0 : ℝ) 1) :
@@ -2450,7 +2421,7 @@ private lemma sp_fderiv_three_23 (x : ThreeSpace)
   rw [sp_fderiv_single_eq_deriv orientedSphereThreeInterior x
       (differentiableAt_orientedSphereThreeInterior x hx) 2 3,
     sp_deriv_three_23 x hx, spGeoA_apply_33]
-  ring_nf
+  ring
 
 private lemma mul_diagonal_apply (A : Matrix (Fin 4) (Fin 4) ℝ) (d : Fin 4 → ℝ)
     (i j : Fin 4) : (A * Matrix.diagonal d) i j = A i j * d j := by
@@ -2524,21 +2495,21 @@ theorem standardSmash_parameter_positive (x : ThreeSpace)
         spGeoA_apply_33, smashScale, Matrix.cons_val_zero,
         Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three, Matrix.vecHead,
         Matrix.vecTail, Function.comp_apply, Fin.succ_zero_eq_one, Fin.succ_one_eq_two] <;>
-      ring_nf
+      ring
   rw [hframe, det_colScale, sp_geoA_det]
   simp only [smashScale, vec4_two, vec4_three, Matrix.cons_val_zero, Matrix.cons_val_one]
   have hd0 : 0 < (2 * (x 0) ^ 2 - 2 * (x 0) + 1) / ((x 0) * (1 - (x 0))) ^ 2 := by
     apply div_pos
-    · nlinarith [sq_nonneg ((x 0) - 1 / 2)]
-    · exact pow_pos (mul_pos (hx 0).1 (by linarith [(hx 0).2])) 2
+    · nlinarith only [sq_nonneg ((x 0) - 1 / 2)]
+    · exact pow_pos (mul_pos (hx 0).1 (by linarith only [(hx 0).2])) 2
   have hd1 : 0 < (2 * (x 1) ^ 2 - 2 * (x 1) + 1) / ((x 1) * (1 - (x 1))) ^ 2 := by
     apply div_pos
-    · nlinarith [sq_nonneg ((x 1) - 1 / 2)]
-    · exact pow_pos (mul_pos (hx 1).1 (by linarith [(hx 1).2])) 2
+    · nlinarith only [sq_nonneg ((x 1) - 1 / 2)]
+    · exact pow_pos (mul_pos (hx 1).1 (by linarith only [(hx 1).2])) 2
   have hd2 : 0 < (2 * (x 2) ^ 2 - 2 * (x 2) + 1) / ((x 2) * (1 - (x 2))) ^ 2 := by
     apply div_pos
-    · nlinarith [sq_nonneg ((x 2) - 1 / 2)]
-    · exact pow_pos (mul_pos (hx 2).1 (by linarith [(hx 2).2])) 2
+    · nlinarith only [sq_nonneg ((x 2) - 1 / 2)]
+    · exact pow_pos (mul_pos (hx 2).1 (by linarith only [(hx 2).2])) 2
   have hDpos : 0 < 1 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2 +
       openCubeCoordinate (x 2) ^ 2 := by positivity
   positivity

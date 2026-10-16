@@ -967,23 +967,33 @@ theorem hrestP_of_jointPrefix_bad_coarse_gate_loc_KC :
   have hηε : ηf ≤ ε := (p6FineEta_le_C11GT6 ε).trans (half_le_self hε.le)
   have hηs : ηf < 1 / 11 := hηε.trans_lt hsmall
   have hcb1 : 1 ≤ cb := (GC.LongTime.Ch11.one_le_p6CoarseC_C11GT6.{u} ηf).trans hcb
+  have hcb0 : 0 ≤ cb := (show (0 : ℝ) ≤ 1 from zero_le_one).trans hcb1
   have hcbC1 : cb ≤ C1 := by
     have hs := Real.sqrt_nonneg cb
     have hm : cb ≤ max cb 9 := le_max_left _ _
-    linarith only [hL1, hs, hm, hcb1]
-  have hcbC2 : cb ≤ C2 := by linarith only [hL2, hcb1]
+    have hsum : 0 ≤ max cb 9 + Real.sqrt cb := add_nonneg (hcb0.trans hm) hs
+    exact hm.trans ((le_add_of_nonneg_right hs).trans
+      ((le_mul_of_one_le_left hsum (by norm_num : (1 : ℝ) ≤ 2)).trans hL1))
+  have hcbC2 : cb ≤ C2 :=
+    (le_mul_of_one_le_left hcb0 (by norm_num : (1 : ℝ) ≤ 1200000)).trans hL2
   have hmono : ∀ {H : ObservedHistory.{u}} {v : Icc (0 : ℝ) H.horizon} {z : (H.stageAt v).Carrier},
       H.HasSpatialCanonicalTimeControl ηf Cf Cf Cf.toNNReal v z →
       H.HasSpatialCanonicalTimeControl ηf cb cb Cf.toNNReal v z := fun hg =>
     hasSpatialCanonicalTimeControl_mono_all_P6P le_rfl hηs hcb hcb le_rfl hg
-  have hE8 := hE ε hε hsmall hεA hεX hεN hεcone hC2' Ctime₀ T₀ Qt hCtt hgapJ8
-  have hF8 := hrerunF8'_of_hgapJF8_loc_P6KT2c hkerF8 hε hsmall hεA hεX hεN hεcone hC2' T₀ Qt hgapJF8
+  have hE8 := hE ε hε hsmall hεA hεX hεN hεcone
+    (C1 := C1) (C2 := C2) (Ctime := Ctime) hC2'
+    (P := P) (g := g) (F := F) (q := q) Ctime₀ T₀ Qt hCtt hgapJ8
+  have hF8 := hrerunF8'_of_hgapJF8_loc_P6KT2c hkerF8 (ε := ε) hε hsmall hεA hεX hεN hεcone
+    (C1 := C1) (C2 := C2) (Ctime := Ctime) hC2'
+    (P := P) (g := g) (F := F) (q := q) T₀ Qt hgapJF8
   exact hrestP_of_slots_gate_P6F4.{u} (P := P) (g := g) (F := F) (q := q)
     (T₀ := T₀) (Qt := Qt) (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
     (C1f := C1f) (C2f := C2f) (m := m) (kk := kk)
     (η₁ := ηf) (C1₁ := cb) (C2₁ := cb) (Ctime₁ := Cf.toNNReal)
     hcapWL hcenE hfootE htransE
-    (hlocH_of_transfers_P6LH F hε hsmall (GC.LongTime.Ch11.thirteenK_mul_fineEta_le_C11CL3 ε)
+    (hlocH_of_transfers_P6LH F (P := P) (g := g) (ε := ε) (C1 := C1) (C2 := C2)
+      (Ctime := Ctime) (η₁ := ηf) (C1₁ := cb) (C2₁ := cb) hε hsmall
+      (GC.LongTime.Ch11.thirteenK_mul_fineEta_le_C11CL3 ε)
       (GC.LongTime.Ch11.fineEta_le_bJS_C11CL3 ε) hL1 hL2)
     (fun A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y R hsT has L h9 h10
       h11 h12 h13 hsel => hE8 A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y
@@ -991,7 +1001,8 @@ theorem hrestP_of_jointPrefix_bad_coarse_gate_loc_KC :
     (fun A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y R hsT has L h9 h10
       h11 h12 h13 hsel => hF8 A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y
         R hsT has L h9 h10 h11 h12 h13 (fun k hg => hsel k (hmono hg)))
-    (hF' hC1 hC2 hCt T₀ Qt hgapJF) hcan₁ ⟨hcbC1, hcbC2, hCt₁⟩ hηε hsmall hanti hT₀m hQm
+    (hF' (C1 := C1) (C2 := C2) (Ctime := Ctime) (P := P) (g := g) (F := F) (q := q)
+      hC1 hC2 hCt T₀ Qt hgapJF) hcan₁ ⟨hcbC1, hcbC2, hCt₁⟩ hηε hsmall hanti hT₀m hQm
 
 end ObservedHistory
 

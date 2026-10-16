@@ -227,19 +227,29 @@ theorem contDiff_collarBump (ε : ℝ) : ContDiff ℝ ∞ (collarBump ε) :=
 
 open AnnulusStraightening in
 theorem collarBump_of_abs_le {ε s : ℝ} (hε : 0 < ε) (hs : |s| ≤ ε / 4) : collarBump ε s = 1 := by
+  have hlt : -(ε / 2) < -(ε / 4) := by
+    refine neg_lt_neg ?_
+    have h4 : (0 : ℝ) < ε / 4 := div_pos hε (by norm_num)
+    have hε2 : ε / 2 = ε / 4 + ε / 4 := by ring
+    rw [hε2]
+    exact lt_add_of_pos_right _ h4
   have h1 : cutoff (-(ε / 2)) (-(ε / 4)) s = 1 :=
-    cutoff_of_ge (by linarith) (by linarith [neg_abs_le s])
+    cutoff_of_ge hlt ((neg_le_neg hs).trans (neg_abs_le s))
   have h2 : cutoff (-(ε / 2)) (-(ε / 4)) (-s) = 1 :=
-    cutoff_of_ge (by linarith) (by linarith [le_abs_self s])
+    cutoff_of_ge hlt ((neg_le_neg hs).trans (neg_le_neg (le_abs_self s)))
   rw [collarBump, h1, h2, mul_one]
 
 open AnnulusStraightening in
 theorem collarBump_of_le_abs {ε s : ℝ} (hε : 0 < ε) (hs : ε / 2 ≤ |s|) : collarBump ε s = 0 := by
+  have hlt : -(ε / 2) < -(ε / 4) := by
+    refine neg_lt_neg ?_
+    have h4 : (0 : ℝ) < ε / 4 := div_pos hε (by norm_num)
+    have hε2 : ε / 2 = ε / 4 + ε / 4 := by ring
+    rw [hε2]
+    exact lt_add_of_pos_right _ h4
   rcases le_abs.mp hs with h | h
-  · rw [collarBump,
-      cutoff_of_le (s₁ := -(ε / 2)) (by linarith) (show -s ≤ -(ε / 2) by linarith), mul_zero]
-  · rw [collarBump, cutoff_of_le (s₁ := -(ε / 2)) (by linarith)
-      (show s ≤ -(ε / 2) by linarith), zero_mul]
+  · rw [collarBump, cutoff_of_le (s₁ := -(ε / 2)) hlt (neg_le_neg h), mul_zero]
+  · rw [collarBump, cutoff_of_le (s₁ := -(ε / 2)) hlt (by simpa using neg_le_neg h), zero_mul]
 
 def collarField (R : ℝ) (p : Circle × ℝ) : TangentSpace ((𝓡 1).prod 𝓘(ℝ, ℝ)) p :=
   ((0 : EuclideanSpace ℝ (Fin 1)), collarBump R p.2)
@@ -275,10 +285,10 @@ theorem tsupport_collarField {R : ℝ} (hR : 0 < R) :
   have h' : R / 2 ≤ |p.2| := by
     rw [mem_Icc, not_and_or, not_le, not_le] at h
     rcases h with h | h
-    · rw [abs_of_neg (by linarith)]
-      linarith
-    · rw [abs_of_pos (by linarith)]
-      linarith
+    · rw [abs_of_neg (h.trans_le (neg_nonpos.mpr (div_nonneg hR.le (by norm_num))))]
+      simpa using (neg_lt_neg h).le
+    · rw [abs_of_pos ((div_pos hR (by norm_num)).trans h)]
+      exact h.le
   exact hp (collarField_eq_zero hR h')
 
 theorem isCompact_tsupport_collarField {R : ℝ} (hR : 0 < R) :
@@ -295,21 +305,42 @@ theorem collarFlowZ_eq_self {R : ℝ} (hR : 0 < R) {p : Circle × ℝ} (hp : R /
     (t : ℝ) : collarFlowZ hR t p = p := by
   rw [collarFlowZ, DifferentialGeometry.Topology.Ehresmann.compactSupportFlowDiffeomorph_apply]
   exact DifferentialGeometry.Analysis.ODE.curveAt_eq_self_of_eq_zero _
-    ((contMDiff_collarField R).of_le (by norm_num)) _ (collarField_eq_zero hR hp) t
+    ((contMDiff_collarField R).of_le (WithTop.coe_le_coe.mpr le_top)) _ (collarField_eq_zero hR hp) t
 
 theorem collarFlowZ_apply {R : ℝ} (hR : 0 < R) {θ : Circle} {s t : ℝ} (hs : |s| < R / 8)
     (hst : |s + t| < R / 8) : collarFlowZ hR t (θ, s) = (θ, s + t) := by
+  have hRQ : R / 8 ≤ R / 4 := by
+    have h8 : (0 : ℝ) < R / 8 := div_pos hR (by norm_num)
+    have h : R / 4 = R / 8 + R / 8 := by ring
+    rw [h]
+    exact le_add_of_nonneg_right h8.le
   have hab : ∀ u ∈ Ioo (-(R / 8) - s) (R / 8 - s), |s + u| < R / 8 := fun u hu => by
     have h1 := hu.1
     have h2 := hu.2
     rw [abs_lt]
-    constructor <;> linarith
+    constructor
+    · rw [add_comm s u]
+      simpa only [sub_add_cancel] using add_lt_add_of_lt_of_le h1 (le_refl s)
+    · rw [add_comm s u]
+      simpa only [sub_add_cancel] using add_lt_add_of_lt_of_le h2 (le_refl s)
   have h0 : (0 : ℝ) ∈ Ioo (-(R / 8) - s) (R / 8 - s) := by
     have h1 := abs_lt.mp hs
-    constructor <;> linarith [h1.1, h1.2]
+    constructor
+    · have h : -(R / 8) + -s < s + -s := add_lt_add_of_lt_of_le h1.1 (le_refl (-s))
+      rw [add_neg_cancel, ← sub_eq_add_neg] at h
+      exact h
+    · have h : s + -s < R / 8 + -s := add_lt_add_of_lt_of_le h1.2 (le_refl (-s))
+      rw [add_neg_cancel, ← sub_eq_add_neg] at h
+      exact h
   have ht : t ∈ Ioo (-(R / 8) - s) (R / 8 - s) := by
     have h1 := abs_lt.mp hst
-    constructor <;> linarith [h1.1, h1.2]
+    constructor
+    · have h : -(R / 8) + -s < (s + t) + -s := add_lt_add_of_lt_of_le h1.1 (le_refl (-s))
+      rw [add_comm s t, add_assoc, add_neg_cancel, add_zero, ← sub_eq_add_neg] at h
+      exact h
+    · have h : (s + t) + -s < R / 8 + -s := add_lt_add_of_lt_of_le h1.2 (le_refl (-s))
+      rw [add_comm s t, add_assoc, add_neg_cancel, add_zero, ← sub_eq_add_neg] at h
+      exact h
   have hγ : IsMIntegralCurveOn (fun u : ℝ => ((θ, s + u) : Circle × ℝ)) (collarField R)
       (Ioo (-(R / 8) - s) (R / 8 - s)) := by
     intro u hu
@@ -319,7 +350,7 @@ theorem collarFlowZ_apply {R : ℝ} (hR : 0 < R) {θ : Circle} {s t : ℝ} (hs :
       (hasMFDerivAt_const θ u).prodMk
         (((hasDerivAt_id u).const_add s).hasFDerivAt.hasMFDerivAt)
     refine (hd.congr_mfderiv ?_).hasMFDerivWithinAt
-    have hb : collarBump R (s + u) = 1 := collarBump_of_abs_le hR (by linarith [hab u hu])
+    have hb : collarBump R (s + u) = 1 := collarBump_of_abs_le hR (((hab u hu).le).trans hRQ)
     refine ContinuousLinearMap.ext_ring ?_
     change ((0 : EuclideanSpace ℝ (Fin 1)), (1 : ℝ) • (1 : ℝ)) =
       (1 : ℝ) • (((0 : EuclideanSpace ℝ (Fin 1)), collarBump R (s + u)) :
@@ -329,7 +360,7 @@ theorem collarFlowZ_apply {R : ℝ} (hR : 0 < R) {θ : Circle} {s t : ℝ} (hs :
       (Ioo (-(R / 8) - s) (R / 8 - s)) :=
     (DifferentialGeometry.Analysis.ODE.curveAt_integralCurve _ _ _).isMIntegralCurveOn _
   have heq := isMIntegralCurveOn_Ioo_eqOn_of_contMDiff_boundaryless h0
-    ((contMDiff_collarField R).of_le (by norm_num)) hγ hγ' (by
+    ((contMDiff_collarField R).of_le (WithTop.coe_le_coe.mpr le_top)) hγ hγ' (by
       rw [add_zero, collarFlowZ,
         DifferentialGeometry.Topology.Ehresmann.compactSupportFlowDiffeomorph_zero]
       rfl)
@@ -351,8 +382,12 @@ theorem isCompact_collarMap_preimage {R : ℝ} (hsrc : ∀ θ s, |s| ≤ R → (
     rintro ⟨θ, s⟩ ⟨-, hs⟩
     refine hsrc θ s ?_
     have h := abs_le.mpr ⟨hs.1, hs.2⟩
-    have hR : 0 ≤ R := by linarith [abs_nonneg s, hs.1, hs.2]
-    linarith
+    have hR : 0 ≤ R := by
+      have h2 : (0 : ℝ) ≤ R / 2 := (abs_nonneg s).trans h
+      have h3 : R = 2 * (R / 2) := by ring
+      rw [h3]
+      exact mul_nonneg zero_le_two h2
+    exact h.trans (div_le_self hR (by norm_num))
   have hK : IsCompact (c '' (univ ×ˢ Icc (-(R / 2)) (R / 2))) :=
     (isCompact_univ.prod isCompact_Icc).image_of_continuousOn
       (c.contMDiffOn.continuousOn.mono hA)
@@ -416,8 +451,7 @@ theorem collarLift_zero (x : U) : collarLift X hX hXc 0 x = x := by
   by_cases hx : F.projection x ∈ c.target
   · rw [collarLift_of_mem hX hXc hx,
       DifferentialGeometry.Topology.Ehresmann.compactSupportFlowDiffeomorph_zero]
-    change ((collarTotalEquiv F c).symm (collarTotalEquiv F c ⟨x, hx⟩)).val = x
-    rw [Diffeomorph.symm_apply_apply]
+    exact congrArg Subtype.val (Diffeomorph.symm_apply_apply (collarTotalEquiv F c) ⟨x, hx⟩)
   · exact collarLift_of_not_mem hX hXc hx
 
 theorem collarLift_add (s t : ℝ) (x : U) :
@@ -453,7 +487,8 @@ theorem collarLift_eq_self {x : U} (hx : x ∉ collarLiftCore (F := F) (c := c) 
   by_cases hπ : F.projection x ∈ c.target
   · have hy : collarTotalEquiv F c ⟨x, hπ⟩ ∉ tsupport X := fun h =>
       hx ⟨⟨x, hπ⟩, ⟨_, h, (collarTotalEquiv F c).symm_apply_apply _⟩, rfl⟩
-    rw [collarLift_of_mem hX hXc hπ, flowX_eq_self hX hXc hy, Diffeomorph.symm_apply_apply]
+    rw [collarLift_of_mem hX hXc hπ, flowX_eq_self hX hXc hy]
+    exact congrArg Subtype.val (Diffeomorph.symm_apply_apply (collarTotalEquiv F c) ⟨x, hπ⟩)
   · exact collarLift_of_not_mem hX hXc hπ
 
 theorem contMDiff_collarLift :
@@ -502,10 +537,10 @@ theorem projection_collarLift {R : ℝ} (hR : 0 < R)
     F.projection (collarLift X hX hXc r x) = collarBase (c := c) hR r (F.projection x) := by
   by_cases hx : F.projection x ∈ c.target
   · rw [collarLift_of_mem hX hXc hx, ← collarMap_eq, hrel, collarBase, ite_eq_left hx]
-    have e : collarMap F c (collarTotalEquiv F c ⟨x, hx⟩) = c.symm (F.projection x) := by
-      change c.symm (F.projection ((collarTotalEquiv F c).symm
-        (collarTotalEquiv F c ⟨x, hx⟩)).val) = c.symm (F.projection x)
-      rw [Diffeomorph.symm_apply_apply]
+    have e : collarMap F c (collarTotalEquiv F c ⟨x, hx⟩) = c.symm (F.projection x) :=
+      congrArg (fun y : TopologicalSpace.Opens.comap F.projection (collarOpens c) =>
+          c.symm (F.projection y.val))
+        (Diffeomorph.symm_apply_apply (collarTotalEquiv F c) ⟨x, hx⟩)
     rw [e]
   · rw [collarLift_of_not_mem hX hXc hx, collarBase, ite_eq_right hx]
 
@@ -529,7 +564,7 @@ theorem CircleFibration.exists_liftFlow (F : CircleFibration C U)
       (DifferentialGeometry.Topology.Ehresmann.compactSupportFlowDiffeomorph X X.contMDiff hXc t
         y) = collarFlowZ hR t (collarMap F c y) := fun t y =>
     DifferentialGeometry.Topology.Ehresmann.compactSupportFlowDiffeomorph_map_of_mfderiv_eq
-      (collarMap F c) (contMDiff_collarMap.of_le (by norm_num)) X X.contMDiff hXc (collarField R)
+      (collarMap F c) (contMDiff_collarMap.of_le (WithTop.coe_le_coe.mpr le_top)) X X.contMDiff hXc (collarField R)
       (contMDiff_collarField R) (isCompact_tsupport_collarField hR) hrel t y
   have hsm := contMDiff_collarLift X.contMDiff hXc
   have hsm1 : ∀ r : ℝ, ContMDiff C.model C.model ∞ (collarLift X X.contMDiff hXc r) :=

@@ -40,12 +40,9 @@ theorem pouCutoffMul (α : M) (x : M) (v : ℝ) :
   classical
   by_cases hρ : ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x = 0
   · rw [hρ, zero_mul, zero_mul]
-  · have hx_support : x ∈ tsupport
-        (fun y : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) y) :=
-      subset_tsupport _ hρ
-    have hχ : ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) :
+  · have hχ : ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) :
         M → ℝ) x = 1 :=
-      chartKernelCutoff_eqOn_one (I := I) (M := M) α hx_support
+      chartKernelCutoff_eqOn_one (I := I) (M := M) α (subset_tsupport _ hρ)
     rw [hχ, one_mul]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
@@ -56,11 +53,13 @@ theorem secComp_coord
     secChartComp (I := I) (M := M) r s S α P.1 P.2
         (toEuclidean (E := E) (extChartAt I α x)) =
       secCompPou (I := I) (M := M) r s S α P.1 P.2 x := by
+  haveI : ContinuousSMul ℝ E := inferInstance
+  haveI : T2Space E := inferInstance
   rw [secComp_apply_mem (I := I) (M := M) r s S α P.1 P.2
-    (toEuclidean_extChartAt_mem_chartTargetEuclid
-      (I := I) (M := M) α hx)]
-  rw [symm_toEuclidean_symm_toEuclidean_extChartAt
-    (I := I) (M := M) α hx]
+      (toEuclidean_extChartAt_mem_chartTargetEuclid
+        (I := I) (M := M) α hx),
+    symm_toEuclidean_symm_toEuclidean_extChartAt
+      (I := I) (M := M) α hx]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem pouRawTrans
@@ -79,8 +78,7 @@ theorem pouRawTrans
   · rw [hβ, zero_mul]
     refine (Finset.sum_eq_zero (fun Q _ => ?_)).symm
     unfold secCompPou
-    rw [hβ]
-    ring
+    rw [hβ, zero_mul, mul_zero]
   · have hx_support : x ∈ tsupport
         (fun y : M => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) y) :=
       subset_tsupport _ hβ
@@ -94,8 +92,8 @@ theorem pouRawTrans
     rw [hdecomp, Finset.mul_sum]
     refine Finset.sum_congr rfl (fun Q _ => ?_)
     unfold secCompPou
-    rw [hχβ]
-    ring
+    rw [hχβ, one_mul]
+    exact mul_left_comm _ _ _
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem repCoeffEq
@@ -110,9 +108,12 @@ theorem repCoeffEq
         (transportCoeffManifold (I := I) (M := M) r s β α P Q x *
           v (toEuclidean (E := E) (extChartAt I β x))) := by
   classical
+  haveI : ContinuousSMul ℝ E := inferInstance
+  haveI : T2Space E := inferInstance
   by_cases hρα : ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x = 0
   · rw [hρα, zero_mul, zero_mul]
-  by_cases hvx : v (toEuclidean (E := E) (extChartAt I β x)) = 0
+  set p : EuclN := toEuclidean (E := E) (extChartAt I β x) with hp_def
+  by_cases hvx : v p = 0
   · simp only [hvx, mul_zero]
   have hxα_support : x ∈ tsupport
       (fun z : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) z) :=
@@ -132,19 +133,16 @@ theorem repCoeffEq
   have hx_ext : x ∈ (extChartAt I β).source := by
     rw [extChartAt_source]
     exact hxβ
-  have hcoord :
-      toEuclidean (E := E) (extChartAt I β w) =
-        toEuclidean (E := E) (extChartAt I β x) := by
+  have hcoord : toEuclidean (E := E) (extChartAt I β w) = p := by
     rw [hwz, hzy]
   have hext : extChartAt I β w = extChartAt I β x :=
-    (toEuclidean (E := E)).injective hcoord
+    (toEuclidean (E := E)).injective (hcoord.trans hp_def)
   have hwx : w = x := (extChartAt I β).injOn hw_ext hx_ext hext
   have hχβ : ((chartKernelCutoff (I := I) (M := M) β : C^∞⟮I, M; ℝ⟯) :
       M → ℝ) x = 1 := by
     rw [← hwx]
     exact chartKernelCutoff_eqOn_one (I := I) (M := M) β hw_support
-  rw [transportCoeffManifold_apply, hχα, hχβ]
-  ring
+  rw [transportCoeffManifold_apply, hχα, hχβ, one_mul, one_mul]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem secPullLimitEq
@@ -166,6 +164,8 @@ theorem secPullLimitEq
           (secCompRep (I := I) (M := M) r s k hp u
             h_cauchy β Q.1 Q.2) y) := by
   classical
+  haveI : ContinuousSMul ℝ E := inferInstance
+  haveI : T2Space E := inferInstance
   have hmem : ∀ᵐ y ∂((volume : Measure EuclN).restrict
       (chartTargetEuclid (I := I) (M := M) α)),
       y ∈ chartTargetEuclid (I := I) (M := M) α :=
@@ -200,6 +200,10 @@ theorem secPullLimitEq
               (secModelLimit (I := I) (M := M) r s k hp u h_cauchy β))
             α x = 0 := by
       unfold secTriv
+      letI : NormedAddCommGroup (TensorRSModel r s ℝ E) :=
+        tensorRSModelNormedAddCommGroup r s
+      letI : NormedSpace ℝ (TensorRSModel r s ℝ E) :=
+        tensorRSModelNormedSpace r s
       let L : TensorRSSpace r s I x →L[ℝ] TensorRSModel r s ℝ E :=
         (trivializationAt (TensorRSModel r s ℝ E)
           (fun z : M => TensorRSSpace r s I z) α).continuousLinearMapAt ℝ x
@@ -231,6 +235,8 @@ theorem secCompDecomp
           secTransTerm (I := I) (M := M) r s β α P Q
             (secChartComp (I := I) (M := M) r s S β Q.1 Q.2) y) := by
   classical
+  haveI : ContinuousSMul ℝ E := inferInstance
+  haveI : T2Space E := inferInstance
   have hmem : ∀ᵐ y ∂((volume : Measure EuclN).restrict
       (chartTargetEuclid (I := I) (M := M) α)),
       y ∈ chartTargetEuclid (I := I) (M := M) α :=

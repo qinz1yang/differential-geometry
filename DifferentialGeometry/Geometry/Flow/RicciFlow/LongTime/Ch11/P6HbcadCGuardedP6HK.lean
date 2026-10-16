@@ -244,6 +244,8 @@ theorem ObservedHistory.hUVC_of_selection_Cg_guarded_P6HK {eps C1' C2' : ℝ} {C
                 (Btr.point i.castSucc hf hij.le)) (Iic v') v'| ≤
               Ctime' * ((Kh n).event i).incoming.flow.scalar v'
                 (Btr.point i.castSucc hf hij.le) ^ 2) := by
+  let stageReg : (H : ObservedHistory.{u}) → (k : Fin (H.eventCount + 1)) →
+      IsManifold ThreeModel 1 (H.stage k).Carrier := fun H k => inferInstance
   obtain ⟨ε₀, hε₀, hnc0⟩ := exists_hnc_of_records_P6SB2.{u}
   obtain ⟨κs, hκdef⟩ : ∃ κs : ℝ, κs = min (min (rX / 50) (localPropagationRadius C2' / 2))
       (min 1 (1 / (2 * Real.sqrt 3 * (9 + 2 * Real.exp 4)))) := ⟨_, rfl⟩
@@ -462,11 +464,7 @@ theorem ObservedHistory.hUVC_of_selection_Cg_guarded_P6HK {eps C1' C2' : ℝ} {C
         rw [add_div, mul_div_assoc, div_pow]
         ring
       linarith only [hvσ1, hdiv, heq, hs]
-    have hrr : Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w) ≤
-        max Rad 0 / Real.sqrt (R n) :=
-      (div_le_div_of_nonneg_right (le_max_left _ _) (Real.sqrt_nonneg _)).trans
-        (div_le_div_of_nonneg_left (le_max_right _ _) (Real.sqrt_pos.2 hRn)
-          (Real.sqrt_le_sqrt hRw))
+    have hrr := hrrx
     have hz' := riemannianBallOf_mono _ _ hrr hz
     have hQ1 : (n : ℝ) + 1 ≤ max ((n : ℝ) + 1) (Q n) := le_max_left _ _
     have hQ0 : 0 < max ((n : ℝ) + 1) (Q n) := lt_of_lt_of_le (Nat.cast_add_one_pos n) hQ1

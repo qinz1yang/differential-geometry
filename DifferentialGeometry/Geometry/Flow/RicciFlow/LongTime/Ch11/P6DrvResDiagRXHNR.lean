@@ -437,11 +437,47 @@ theorem drvRX_of_HNR {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, hJ, r₀, w, hr0, hw, hvol, Phi, hPhi,
-    hcurv, κU, phi, hκ, hphi, Q, a₀K, hHI, hδ, hb, hbA, hrest⟩ :=
-    h' A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
-      seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
-      hball hdistσ hev hlt
+  refine Exists.elim (h' A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
+    seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
+    hball hdistσ hev hlt) ?_
+  intro qK hqA
+  refine Exists.elim hqA ?_
+  intro T₀K hqA
+  refine Exists.elim hqA ?_
+  intro recK hqA
+  have hsep := hqA.1
+  have hT₀K := hqA.2.1
+  have hcanK := hqA.2.2.1
+  have hacc := hqA.2.2.2.1
+  have hrad := hqA.2.2.2.2.1
+  have hord := hqA.2.2.2.2.2.1
+  have hJ := hqA.2.2.2.2.2.2.1
+  refine Exists.elim hqA.2.2.2.2.2.2.2 ?_
+  intro r₀ hvolExists
+  refine Exists.elim hvolExists ?_
+  intro w hvolume
+  have hr0 := hvolume.1
+  have hw := hvolume.2.1
+  have hvol := hvolume.2.2.1
+  refine Exists.elim hvolume.2.2.2 ?_
+  intro Phi hpinching
+  have hPhi := hpinching.1
+  have hcurv := hpinching.2.1
+  refine Exists.elim hpinching.2.2 ?_
+  intro κU hphiExists
+  refine Exists.elim hphiExists ?_
+  intro phi hnoncollapse
+  have hκ := hnoncollapse.1
+  have hphi := hnoncollapse.2.1
+  refine Exists.elim hnoncollapse.2.2 ?_
+  intro Q ha₀Exists
+  refine Exists.elim ha₀Exists ?_
+  intro a₀K hscales
+  have hHI := hscales.1
+  have hδ := hscales.2.1
+  have hb := hscales.2.2.1
+  have hbA := hscales.2.2.2.1
+  have hrest := hscales.2.2.2.2
   exact ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, hJ, r₀, w, hr0, hw, hvol, Phi, hPhi,
     hcurv, κU, phi, hκ, hphi, Q, a₀K, hHI, hδ,
     fun n i hi b => (le_of_eq (congrArg (fun x : ℝ => x * max ((n : ℝ) + 1) (Q n))
@@ -486,10 +522,9 @@ theorem drvRX_HNO_of_HNR {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
   have hRn0 := hparameters.2.1
   have hζ0 := hparameters.2.2.1
   refine And.elim ?_ hparameters.2.2.2
-  intro hδ0 hprod
-  intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
-    seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
-    hball hdistσ hev hlt
+  intro hδ0 hprod A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1
+    hsm hlate seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii
+    hRρ hroom hball hdistσ hev hlt
   refine Exists.elim
     (h (fun n => (Cb n)⁻¹) (fun n => min (ζ0 n) (1 / ((n : ℝ) + 1)))
     (fun n => max (Rn0 n) ((n : ℝ) + 1)) (fun n => min (δ0 n) (1 / ((n : ℝ) + 1)))

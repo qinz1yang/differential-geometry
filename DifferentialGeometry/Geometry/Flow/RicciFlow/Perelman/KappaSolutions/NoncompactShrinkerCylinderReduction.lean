@@ -230,14 +230,14 @@ theorem complete_noncompact_three_shrinker_universal_cover_fibres_of_classificat
         (∀ p q : Cylinder,
           UniversalCover.proj (Psi p) = UniversalCover.proj (Psi q) ↔
             q = p ∨ q = (-p.1, -p.2))) := by
-  have sphereManifold : IsManifold (𝓡 2) ∞ SphereTwo := inferInstance
-  have cylinderManifold : IsManifold CylinderI ∞ Cylinder := inferInstance
-  have sphereManifoldOne : IsManifold (𝓡 2) 1 SphereTwo :=
+  haveI : IsManifold (𝓡 2) ∞ SphereTwo := inferInstance
+  haveI : IsManifold CylinderI ∞ Cylinder := inferInstance
+  haveI : IsManifold (𝓡 2) 1 SphereTwo :=
     IsManifold.of_le (n := ∞) (by decide)
-  have cylinderManifoldOne : IsManifold CylinderI 1 Cylinder :=
+  haveI : IsManifold CylinderI 1 Cylinder :=
     IsManifold.of_le (n := ∞) (by decide)
-  have coverManifold : IsManifold I ∞ (UniversalCover M) := inferInstance
-  have coverManifoldOne : IsManifold I 1 (UniversalCover M) :=
+  haveI : IsManifold I ∞ (UniversalCover M) := inferInstance
+  haveI : IsManifold I 1 (UniversalCover M) :=
     IsManifold.of_le (n := ∞) (by decide)
   obtain ⟨C, Psi, hmetric, hpotential⟩ := hclass
   have hspos : 0 < Real.sqrt sigma := Real.sqrt_pos.mpr hsigma
@@ -335,9 +335,9 @@ theorem complete_noncompact_three_shrinker_universal_cover_fibres_of_classificat
         (hpotential := hcover_potential)
     · intro x v w
       rw [← hcover_pull, localPullMetric_inner]
-  have hSC : SimplyConnectedSpace Cylinder :=
+  haveI : SimplyConnectedSpace Cylinder :=
     DifferentialGeometry.Topology.simplyConnectedSpace_sphereTwo_prod_real
-  have hLPC : LocallyPathConnectedSpace Cylinder :=
+  haveI : LocallyPathConnectedSpace Cylinder :=
     DifferentialGeometry.Topology.Manifold.locallyPathConnectedSpace_of_modelWithCorners CylinderI
   have hdown_up : ∀ y : Cylinder, down (up y) = y := by
     intro y
@@ -366,8 +366,12 @@ theorem complete_noncompact_three_shrinker_universal_cover_fibres_of_classificat
       · left
         exact (up.injective h).symm
       · right
-        have hup : up p = (p.1, Real.sqrt sigma * p.2) := rfl
-        have huq : up q = (q.1, Real.sqrt sigma * q.2) := rfl
+        have hup : up p = (p.1, Real.sqrt sigma * p.2) := by
+          dsimp only [up]
+          simp only [lineScale_apply]
+        have huq : up q = (q.1, Real.sqrt sigma * q.2) := by
+          dsimp only [up]
+          simp only [lineScale_apply]
         rw [hup, huq, cylinderAntipodalDiffeomorph_apply, cylinderAntipodal_apply] at h
         have hf := congrArg Prod.fst h
         have hs := congrArg Prod.snd h
@@ -397,8 +401,12 @@ theorem complete_noncompact_three_shrinker_universal_cover_fibres_of_classificat
       · left
         exact (up.injective h).symm
       · right
-        have hup : up p = (p.1, Real.sqrt sigma * p.2) := rfl
-        have huq : up q = (q.1, Real.sqrt sigma * q.2) := rfl
+        have hup : up p = (p.1, Real.sqrt sigma * p.2) := by
+          dsimp only [up]
+          simp only [lineScale_apply]
+        have huq : up q = (q.1, Real.sqrt sigma * q.2) := by
+          dsimp only [up]
+          simp only [lineScale_apply]
         rw [hup, huq, DifferentialGeometry.Geometry.cylinderDiagonalDiffeomorph_apply,
           DifferentialGeometry.Geometry.cylinderDiagonal_apply] at h
         have hf := congrArg Prod.fst h

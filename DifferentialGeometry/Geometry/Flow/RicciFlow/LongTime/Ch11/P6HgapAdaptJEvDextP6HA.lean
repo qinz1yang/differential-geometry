@@ -373,11 +373,12 @@ theorem hgapJ_loc_of_producers_D_P6HA {P : OrientedThreeStage.{u}} {g : P.Metric
     hgapJ_loc_P6KT2 F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ := by
   have hpos : (∀ n : ℕ, 0 < Cb Ctime₀ n ∧ Cb Ctime₀ n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
       (∀ n, 0 < ζ Ctime₀ n) ∧ (∀ n, 0 < δ₀ Ctime₀ n) ∧ 0 < a₀ :=
-    ⟨fun n => hCb _ n, fun n => hζ _ n, fun n => hδ₀ _ n, ha₀⟩
-  have hT₀' : ∀ n, Classical.choose (diagonalPackDlt_P6WR (H := F.tower.history)
+    ⟨fun n => hCb Ctime₀ n, fun n => hζ Ctime₀ n, fun n => hδ₀ Ctime₀ n, ha₀⟩
+  let hpack := diagonalPackDlt_P6WR (H := F.tower.history)
       (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n) (fun n => ζ Ctime₀ n)
       (fun n => δ₀ Ctime₀ n) (fun n => m₀ Ctime₀ n) hpos.1 hpos.2.1 hpos.2.2.1 hpos.2.2.2
-      (fun _ => 0) hP5L hδq hanti) n ≤ T₀ n := fun n => by
+      (fun _ => 0) hP5L hδq hanti
+  have hT₀' : ∀ n, Classical.choose hpack n ≤ T₀ n := fun n => by
     have h := hT₀ n
     unfold lateThrJ_P6WR at h
     simp only [eq_true hpos, dite_true] at h
@@ -385,16 +386,16 @@ theorem hgapJ_loc_of_producers_D_P6HA {P : OrientedThreeStage.{u}} {g : P.Metric
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  obtain ⟨hK, hDx, hJ16⟩ := hOpenJ A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock
+  have hOpenJapp := hOpenJ A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock
     h1 hsm hlate seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii
     hRρ hroom hball hdistσ hev hlt
+  have hK := And.left hOpenJapp
+  have hDx := And.left (And.right hOpenJapp)
+  have hJ16 := And.right (And.right hOpenJapp)
   have hJ14 := ObservedHistory.j14_of_depthExt_P6HA (haT := haT) seedTrace σ y R hsT has L hRpos
     hDx
   obtain ⟨p, recordsK0, hcan, hδ, hacc, hrad, hord, hJ7b, hJ8, hpδ, hprc⟩ :=
-    Classical.choose_spec (diagonalPackDlt_P6WR (H := F.tower.history)
-      (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n) (fun n => ζ Ctime₀ n)
-      (fun n => δ₀ Ctime₀ n) (fun n => m₀ Ctime₀ n) hpos.1 hpos.2.1 hpos.2.2.1 hpos.2.2.2
-      (fun _ => 0) hP5L hδq hanti) T₀ hT₀' ind
+    Classical.choose_spec hpack T₀ hT₀' ind
   have hwin_le : ∀ n, T₀ n ≤ max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) := fun n => le_max_left _ _
   have hcanW : ∀ n i (hi : max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ) b,
       ((recordsK0 n i ((hwin_le n).trans hi)).static b).hasCanonicalWindow :=
@@ -422,8 +423,11 @@ theorem hgapJ_loc_of_producers_D_P6HA {P : OrientedThreeStage.{u}} {g : P.Metric
     have h := hTδ τ hτ
     rw [le_div_iff₀ h2rc] at h
     nlinarith only [h]
-  obtain ⟨hJ6, hJ7, hJ13⟩ := hK p (fun n i hi => recordsK0 n i ((hwin_le n).trans hi)) hcanW
+  have hJ678 := hK p (fun n i hi => recordsK0 n i ((hwin_le n).trans hi)) hcanW
     hδW hacc hrad hord hJ7bW hJ8W
+  have hJ6 := And.left hJ678
+  have hJ7 := And.left (And.right hJ678)
+  have hJ13 := And.right (And.right hJ678)
   have hJ11' := hJ11 A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt p (fun n i hi => recordsK0 n i ((hwin_le n).trans hi)) hcanW hδW hacc

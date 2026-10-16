@@ -42,7 +42,9 @@ theorem dihedralCylinderImage_contains_middle (L : ℝ) (hL : 0 < L) (s : ℝ)
   · change dihedralStandardPresentation.proj (sphereCylinderRechartDiffeomorph.symm
       (dihedralCylinderPhysicalDiffeo L hL s A z)) = q
     rw [dihedralCylinderPhysical_formula]
-    have hfrac : (s + (2 * L * p.2 - s)) / (2 * L) = p.2 := by field_simp; ring
+    have hfrac : (s + (2 * L * p.2 - s)) / (2 * L) = p.2 := by
+      rw [show s + (2 * L * p.2 - s) = 2 * L * p.2 by ring, mul_div_assoc]
+      exact mul_div_cancel₀ p.2 (ne_of_gt (by positivity))
     change dihedralStandardPresentation.proj
       ((sphereDiffeo (n := 2) A) ((sphereDiffeo (n := 2) A).symm p.1),
         (s + (2 * L * p.2 - s)) / (2 * L)) = q
@@ -61,14 +63,14 @@ theorem dihedralCylinderMap_axis (L : ℝ) (hL : 0 < L) (s : ℝ)
   have hphase : (s + z.point.2) / (2 * L) < 1 / 2 := by
     apply (div_lt_iff₀ hden).mpr
     change -s < z.point.2 ∧ z.point.2 < L - s at hz
-    nlinarith [hz.2]
+    linarith [hz.2]
   have hn : ‖((s + z.point.2) / (2 * L) : AddCircle (1 : ℝ))‖ =
       (s + z.point.2) / (2 * L) := by
     have h := (AddCircle.norm_coe_eq_abs_iff (1 : ℝ) one_ne_zero).mpr
       (by rw [abs_of_pos (div_pos hnum hden), abs_one]; exact hphase.le)
     simpa only [abs_of_pos (div_pos hnum hden)] using h
   rw [hn]
-  field_simp
+  exact mul_div_cancel₀ (s + z.point.2) (ne_of_gt hden)
 
 theorem dihedralCylinderTargetBall_image (ε L s R : ℝ) (hε : 0 < ε) (hL : 0 < L)
     (hs : 0 < s) (hsL : s < L) (hR : 0 < R) (hRs : R ≤ s) (hRLs : R ≤ L - s)
@@ -211,15 +213,11 @@ theorem dihedralCylinder_ball_image (ε L s r : ℝ) (hε : 0 < ε) (hL : 0 < L)
   let gQ := dihedralMetric.{u} ε L hε hL
   obtain ⟨jm, hjm, hsrc, htgt, hfun, hn, hmetric, hballs⟩ :=
     exists_dihedralCylinderPointedMetricChart ε L hε hL s hs hsL A
-  let _modelSigma : SigmaCompactSpace sphereCylinderRechart :=
-    sphereCylinderRechartDiffeomorph.symm.toHomeomorph.isClosedEmbedding.sigmaCompactSpace
-  let _modelMetric : MetricSpace sphereCylinderRechart := inducedMetricSpace gM
-  let _modelProper : ProperSpace sphereCylinderRechart :=
-    inducedMetricSpace_properSpace_of_riemannianMetricComplete
-      (dihedralRechartedMetric_complete ε (1 / 2) hε (by norm_num))
   have hcpt : IsCompact (riemannianClosedBallOf gM n (2 * r)) := by
-    rw [← inducedMetricSpace_closedBall gM n (by positivity)]
-    exact isCompact_closedBall (x := n) (r := 2 * r)
+    haveI : SigmaCompactSpace sphereCylinderRechart :=
+      sphereCylinderRechartDiffeomorph.symm.toHomeomorph.isClosedEmbedding.sigmaCompactSpace
+    exact isCompact_riemannianClosedBallOf
+      (dihedralRechartedMetric_complete ε (1 / 2) hε (by norm_num)) n (2 * r)
   have hsource : riemannianClosedBallOf gM n (2 * r) ⊆ jm.source := by
     intro z hz
     apply hballs (3 * r) (by positivity) hrs hrLs
@@ -290,8 +288,8 @@ theorem exists_dihedralCylinderPointedApprox (ε L s R δ : ℝ) (hε : 0 < ε) 
       exact lt_of_le_of_lt hy (by linarith)
     have he := dihedralCylinder_ball_edist_eq ε L s hε hL ⟨3 * R, by positivity⟩
       (by change 0 < 3 * R; positivity)
-      (by change 3 * (3 * R) ≤ s; nlinarith)
-      (by change 3 * (3 * R) ≤ L - s; nlinarith) A x y hxB hyB
+      (by change 3 * (3 * R) ≤ s; linarith)
+      (by change 3 * (3 * R) ≤ L - s; linarith) A x y hxB hyB
     exact congrArg ENNReal.toReal he.symm
   have himage : F '' Metric.ball n (2 * R) = Metric.ball (F n) (2 * R) := by
     rw [inducedMetricSpace_ball gM n, inducedMetricSpace_ball gQ (F n)]

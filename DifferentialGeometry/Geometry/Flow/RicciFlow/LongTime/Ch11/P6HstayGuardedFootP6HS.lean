@@ -453,7 +453,7 @@ theorem hfootE_of_fresh_late_guarded_P6HS {P : OrientedThreeStage.{u}} {g : P.Me
           ((Kh k).event (i k)).RegularCrossing p' q →
           Nonempty (((Kh k).event (i k)).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk) := by
   intro Aseed hA
-  have hAs : 0 < Aseed := by linarith
+  have hAs : 0 < Aseed := lt_trans zero_lt_one hA
   obtain ⟨κ, hκ, Tf, hsup⟩ := hsupA Aseed hA
   exact hfootE_of_terminalBCD_gate_P6F4 hε0 hε hC1f hC2f hm0 hm1 hkk
     (hBCDE_of_localBCD_gate_P6F4

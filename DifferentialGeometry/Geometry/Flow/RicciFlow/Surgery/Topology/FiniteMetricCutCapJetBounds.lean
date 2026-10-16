@@ -200,8 +200,10 @@ theorem exists_uniform_metricCutCapEvent_curvature_jet_bounds :
   let : CompactSpace Disc := (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).2
   have hconstruction := hmake o G L precision hδ hle x₀ d₀ f hf hdisj hs hOriginal R hRet hnontrivial
   clear hmake
-  obtain ⟨hrec, d, hmap, hside, w, hratio, hw, oQ, oRet, oDisc, F, B, a, hboundary,
-    hchoice, hB, event, hDisc, hCap, htrace, hG, hL, hout, hOld, hBoundary, hpin, hscalar⟩ := hconstruction
+  obtain ⟨hrec, d, hmap, hside, w, hratio, hw, htail⟩ := hconstruction
+  obtain ⟨_, oRet, _, _, _, _, _, htail⟩ := htail
+  obtain ⟨_, _, event, htail⟩ := htail
+  obtain ⟨_, _, _, hG, hL, hout, hOld, hBoundary, hpin, hscalar⟩ := htail
   have hjetBound :=
     finiteFullPreparedMetric_curvature_jets_le_of_neck_scale_bound ThreeModel hδ f hf hdisj hs
       G.terminalRegularOpen L.metric R hRet c hc x₀ (fun _ => m + 6) d₀

@@ -36,8 +36,7 @@ theorem tn_gt_two_of_orig_P6F4 (H : RetainedCoreHistory.{u}) {r : ℝ} (hc : 0 <
     {v : Icc (0 : ℝ) H.toHistory.horizon} (h : 2 * r ^ 2 < (v : ℝ)) :
     2 < (H.rescaleTime_P6X hc v : ℝ) := by
   change 2 < (v : ℝ) / r ^ 2
-  rw [lt_div_iff₀ hc]
-  linarith
+  rwa [lt_div_iff₀ hc]
 
 /-- **nr gate（`_P6F4`，PROVED）**：joint prefix `R ≤ ((q.rescale c).nr(Tn)²)⁻¹`、`R ≥ 1`、`Tn ≥
   2`、`hanti` ⇒
@@ -50,18 +49,21 @@ theorem nrGate_of_rescale_P6F4 {q : CutoffParameters} (hanti : AntitoneOn q.neck
       q.neckRadius (4 * (c * w) / 3) / Real.sqrt c ≤ 1 := by
   intro w hw1 _
   have hpos : 0 < (q.rescale_P6N c hc).neckRadius Tn :=
-    (q.rescale_P6N c hc).neckRadius_pos Tn (by linarith)
+    (q.rescale_P6N c hc).neckRadius_pos Tn (by linarith only [hTn])
   have hle1 : (q.rescale_P6N c hc).neckRadius Tn ≤ 1 := by
     have h2 : 1 ≤ ((q.rescale_P6N c hc).neckRadius Tn ^ 2)⁻¹ := le_trans hR1 hR
-    have hp2 : 0 < (q.rescale_P6N c hc).neckRadius Tn ^ 2 := by positivity
+    have hp2 : 0 < (q.rescale_P6N c hc).neckRadius Tn ^ 2 := pow_pos hpos 2
     have h3 := mul_le_mul_of_nonneg_left h2 hp2.le
     rw [mul_one, mul_inv_cancel₀ hp2.ne'] at h3
     nlinarith
-  have hw0 : 0 ≤ w := by linarith
+  have hw0 : 0 ≤ w := by linarith only [hw1, hTn]
   have hmono : q.neckRadius (4 * (c * w) / 3) ≤ q.neckRadius (c * Tn) :=
-    hanti (Set.mem_Ici.mpr (mul_nonneg hc.le (by linarith)))
+    hanti (Set.mem_Ici.mpr (mul_nonneg hc.le (by linarith only [hTn])))
       (Set.mem_Ici.mpr (by positivity))
-      (by nlinarith [mul_nonneg hc.le (show 0 ≤ 4 * w - 3 * Tn by linarith)])
+      (by
+        have h4 : 3 * Tn ≤ 4 * w := by linarith only [hw1, hTn]
+        have h5 : c * (3 * Tn) ≤ c * (4 * w) := mul_le_mul_of_nonneg_left h4 hc.le
+        nlinarith only [h5])
   have hrw : (q.rescale_P6N c hc).neckRadius Tn = q.neckRadius (c * Tn) / Real.sqrt c := rfl
   calc q.neckRadius (4 * (c * w) / 3) / Real.sqrt c ≤ q.neckRadius (c * Tn) / Real.sqrt c :=
         div_le_div_of_nonneg_right hmono (Real.sqrt_nonneg c)

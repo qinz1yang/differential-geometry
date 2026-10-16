@@ -208,12 +208,10 @@ theorem canonicalCut_joint
     wkpNorm_smul_smooth_bounded_le (d := Module.finrank ℝ E)
       k hp hp_top isOpen_univ hsmooth hC
       (fun j hj y _ => hCbound y j hj)
-  refine ⟨K, hK, ?_⟩
-  intro u hu
-  refine ⟨?_, ?_⟩
-  · exact MemWkp.smul_smooth_bounded (d := Module.finrank ℝ E)
-      k hp isOpen_univ hsmooth (fun j hj y _ => hCbound y j hj) hu
-  · exact hKbound hu
+  exact ⟨K, hK, fun {u} hu =>
+    ⟨MemWkp.smul_smooth_bounded (d := Module.finrank ℝ E)
+      k hp isOpen_univ hsmooth (fun j hj y _ => hCbound y j hj) hu,
+      hKbound hu⟩⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem modelReconstruct_mul
@@ -533,20 +531,15 @@ theorem fineCoeff_joint
   obtain ⟨C, hC, hCbound⟩ :=
     exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport
       (d := Module.finrank ℝ E) hsmooth hcpt k
+  have hopen := chartTargetEuclid_isOpen (I := I) (M := M)
+    (canonicalFlatBase (I := I) (M := M) rFine hr z)
   obtain ⟨K, hK, hKbound⟩ :=
     wkpNorm_smul_smooth_bounded_le (d := Module.finrank ℝ E)
-      k hp hp_top
-      (chartTargetEuclid_isOpen (I := I) (M := M)
-        (canonicalFlatBase (I := I) (M := M) rFine hr z))
-      hsmooth hC (fun j hj y _ => hCbound y j hj)
-  refine ⟨K, hK, ?_⟩
-  intro v hv
-  refine ⟨?_, hKbound hv⟩
-  exact MemWkp.smul_smooth_bounded (d := Module.finrank ℝ E)
-    k hp
-    (chartTargetEuclid_isOpen (I := I) (M := M)
-      (canonicalFlatBase (I := I) (M := M) rFine hr z))
-    hsmooth (fun j hj y _ => hCbound y j hj) hv
+      k hp hp_top hopen hsmooth hC (fun j hj y _ => hCbound y j hj)
+  exact ⟨K, hK, fun {v} hv =>
+    ⟨MemWkp.smul_smooth_bounded (d := Module.finrank ℝ E)
+      k hp hopen hsmooth (fun j hj y _ => hCbound y j hj) hv,
+      hKbound hv⟩⟩
 
 def fineSecTerm
     (rFine : M → ℝ) (hr : ∀ α, 0 < rFine α)
@@ -608,8 +601,7 @@ theorem fineTerm_joint
       ((mul_assoc _ _ _).symm.trans
         (congrArg (fun t : ℝ≥0∞ => t * c)
           (ENNReal.ofReal_mul hK_cross.le).symm))
-  refine ⟨K_cross * K_mul, mul_pos hK_cross hK_mul, ?_⟩
-  intro v hv hv_support
+  refine ⟨K_cross * K_mul, mul_pos hK_cross hK_mul, fun {v} hv hv_support => ?_⟩
   have hv_mul := hmul hv
   have hprod_support :=
     (tsupport_mul_subset_right
@@ -651,9 +643,10 @@ theorem fineCoeffEq
   by_cases hρ :
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x = 0
   · rw [hρ, zero_mul, zero_mul]
-  by_cases hvx : v (toEuclidean (E := E)
+  set vx : ℝ := v (toEuclidean (E := E)
       (extChartAt I
-        (canonicalFlatBase (I := I) (M := M) rFine hr z) x)) = 0
+        (canonicalFlatBase (I := I) (M := M) rFine hr z) x)) with hvx_def
+  by_cases hvx : vx = 0
   · simp only [hvx, mul_zero]
   have hxα_support : x ∈ tsupport
       (((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) :=
@@ -739,9 +732,8 @@ theorem finePullEq
       Finset.mul_sum]
     refine Finset.sum_congr rfl ?_
     intro Q _
-    rw [modelReconstruct_proj (E := E) r s u Q]
-    unfold fineSecTerm chartPushed
-    rw [chartPullback_apply_of_mem (I := I) (M := M)
+    rw [modelReconstruct_proj (E := E) r s u Q, fineSecTerm, chartPushed,
+      chartPullback_apply_of_mem (I := I) (M := M)
         (canonicalFlatBase (I := I) (M := M) rFine hr z) _ hx,
       fineCoeff_apply (I := I) (M := M)
         rFine hr r s z α P Q hx]
@@ -756,9 +748,9 @@ theorem finePullEq
     rw [hpull, ContinuousLinearMap.map_zero,
       ContinuousLinearMap.map_zero, mul_zero]
     refine (Finset.sum_eq_zero (fun Q _ => ?_)).symm
-    unfold fineSecTerm chartPushed
-    rw [chartPullback_apply_of_notMem (I := I) (M := M)
-      (canonicalFlatBase (I := I) (M := M) rFine hr z) _ hx, mul_zero]
+    rw [fineSecTerm, chartPushed,
+      chartPullback_apply_of_notMem (I := I) (M := M)
+        (canonicalFlatBase (I := I) (M := M) rFine hr z) _ hx, mul_zero]
 
 end Tensor
 end Sobolev

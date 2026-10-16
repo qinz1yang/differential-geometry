@@ -1431,7 +1431,8 @@ theorem exists_reflection_neg {μ : ℕ} (hμ : 1 ≤ μ) :
             subst ha0 hb1
             simpa using hl
           · have : 0 < a := lt_of_le_of_ne ha (Ne.symm ha0)
-            nlinarith
+            nlinarith only [hl, this, hb, hab, ha,
+              mul_nonpos_of_nonneg_of_nonpos hb hl.le]
       have hB'ne : B'.Nonempty := ⟨-el, Or.inr (by simp [el, lst])⟩
       have : ContractibleSpace B' := hstar.contractibleSpace hB'ne
       have : ContractibleSpace A' :=
@@ -1878,7 +1879,7 @@ theorem euDiscClass_isGen {μ : ℕ} (hμ : 1 ≤ μ)
     change 1 / 2 < ‖(1 - (t : ℝ)) • r ((2 : ℝ) • y.down) + (t : ℝ) • y.down‖
     rw [hval, hnorm]
     rcases ht0.lt_or_eq with htp | ht0'
-    · nlinarith [mul_lt_mul_of_pos_left hy' htp]
+    · nlinarith only [hy', htp, ht0, ht1]
     · rw [← ht0']; norm_num
   have hiso1 := isIso_relativeHomologyMap_of_pairHomotopyEquiv f gm hf1 hg1 F hF G hG μ
   have hiso2 := isIso_ptRes_of_convex integerCoefficients hμ (convex_closedBall (0 : EU.{u} μ) (1 / 2))
@@ -1993,18 +1994,19 @@ theorem euDiscClass_linearize {μ : ℕ} (hμ : 1 ≤ μ)
     rw [hdecomp] at hv
     have hn := congrArg norm (eq_neg_of_add_eq_zero_left hv)
     rw [norm_neg, norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
-      abs_of_nonneg (by nlinarith), abs_of_nonneg (by linarith)] at hn
+      abs_of_nonneg (by nlinarith only [ht0, ht1, hr.le]),
+      abs_of_nonneg (by linarith only [ht1])] at hn
     have h1 : ((1 - t) * r + t) * c ≤ ((1 - t) * r + t) * ‖L y‖ :=
-      mul_le_mul_of_nonneg_left hLy (by nlinarith)
+      mul_le_mul_of_nonneg_left hLy (by nlinarith only [ht0, ht1, hr.le])
     have h2 : (1 - t) * ‖e‖ ≤ (1 - t) * (c / 2 * r) :=
-      mul_le_mul_of_nonneg_left hen (by linarith)
+      mul_le_mul_of_nonneg_left hen (by linarith only [ht1])
     have h3 : 0 ≤ (1 - t) * r * c := by
-      have : 0 ≤ (1 - t) * r := mul_nonneg (by linarith) hr.le
+      have : 0 ≤ (1 - t) * r := mul_nonneg (by linarith only [ht1]) hr.le
       exact mul_nonneg this hcpos.le
     rcases ht0.lt_or_eq with htp | ht0'
-    · nlinarith [mul_pos htp hcpos]
+    · nlinarith only [hn, h1, h2, h3, htp, ht0, ht1, hr, hcpos, mul_pos htp hcpos]
     · subst ht0'
-      nlinarith [mul_pos hr hcpos]
+      nlinarith only [hn, h1, h2, h3, hr, hcpos, mul_pos hr hcpos]
   have hcontF : Continuous fun x : ULift.{u} (Disk μ) => F (r • (x.down : EuclideanSpace ℝ (Fin μ))) := by
     refine continuous_iff_continuousAt.2 fun x => ?_
     have hx : ‖(x.down : EuclideanSpace ℝ (Fin μ))‖ ≤ 1 := by
@@ -2212,9 +2214,9 @@ theorem bigDisc_spec (ℓ : ℕ) {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ < 1) :
           rw [Finset.mul_sum]; congr 1; ext j; ring
         rw [this, ← hy2]
         field_simp
-        nlinarith [Real.sin_sq_add_cos_sq (ρ * Real.pi * ‖y‖)]
+        nlinarith only [Real.sin_sq_add_cos_sq (ρ * Real.pi * ‖y‖), ht, hy2]
     have h0 : 0 ≤ ‖bigDisc ℓ ρ y‖ := norm_nonneg _
-    nlinarith
+    nlinarith only [h0, h2]
   have hc0 : ∀ y : EuclideanSpace ℝ (Fin ℓ), bigDisc ℓ ρ y 0 = Real.cos (ρ * Real.pi * ‖y‖) := by
     intro y; simp [bigDisc]
   have hcs : ∀ (y : EuclideanSpace ℝ (Fin ℓ)) (j : Fin ℓ),
@@ -2232,8 +2234,20 @@ theorem bigDisc_spec (ℓ : ℕ) {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ < 1) :
       rw [← hc0, ← hc0, h]
     have hθ : ρ * Real.pi * ‖y‖ = ρ * Real.pi * ‖y'‖ := by
       refine Real.injOn_cos ⟨by positivity, ?_⟩ ⟨by positivity, ?_⟩ hcos
-      · nlinarith [norm_nonneg y]
-      · nlinarith [norm_nonneg y']
+      · have hle : ρ * ‖y‖ ≤ 1 := by
+          calc ρ * ‖y‖ ≤ 1 * ‖y‖ := mul_le_mul_of_nonneg_right hρ1.le (norm_nonneg y)
+            _ = ‖y‖ := one_mul _
+            _ ≤ 1 := hy1
+        calc ρ * Real.pi * ‖y‖ = (ρ * ‖y‖) * Real.pi := by ring
+          _ ≤ 1 * Real.pi := mul_le_mul_of_nonneg_right hle Real.pi_pos.le
+          _ = Real.pi := one_mul _
+      · have hle : ρ * ‖y'‖ ≤ 1 := by
+          calc ρ * ‖y'‖ ≤ 1 * ‖y'‖ := mul_le_mul_of_nonneg_right hρ1.le (norm_nonneg y')
+            _ = ‖y'‖ := one_mul _
+            _ ≤ 1 := hy1'
+        calc ρ * Real.pi * ‖y'‖ = (ρ * ‖y'‖) * Real.pi := by ring
+          _ ≤ 1 * Real.pi := mul_le_mul_of_nonneg_right hle Real.pi_pos.le
+          _ = Real.pi := one_mul _
     have hnn : ‖y‖ = ‖y'‖ := by
       have : ρ * Real.pi ≠ 0 := by positivity
       exact mul_left_cancel₀ this hθ
@@ -2246,7 +2260,11 @@ theorem bigDisc_spec (ℓ : ℕ) {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ < 1) :
       have htp : 0 < ‖y‖ := norm_pos_iff.mpr hy0
       have hsin : Real.sin (ρ * Real.pi * ‖y‖) ≠ 0 := by
         refine (Real.sin_pos_of_pos_of_lt_pi (by positivity) ?_).ne'
-        nlinarith
+        have hlt : ρ * ‖y‖ < 1 := by
+          calc ρ * ‖y‖ < 1 * ‖y‖ := mul_lt_mul_of_pos_right hρ1 htp
+            _ = ‖y‖ := one_mul _
+            _ ≤ 1 := hy1
+        nlinarith only [hlt, Real.pi_pos]
       ext j
       have hj := congrArg (fun z : EuclideanSpace ℝ (Fin (ℓ + 1)) => z j.succ) h
       simp only [hcs] at hj
@@ -2264,9 +2282,9 @@ theorem bigDisc_spec (ℓ : ℕ) {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ < 1) :
       rw [EuclideanSpace.real_norm_sq_eq]
       simp only [hwj]
       linarith
-    have hzsq : z 0 ^ 2 ≤ 1 := by nlinarith [sq_nonneg ‖w‖]
-    have hzle : z 0 ≤ 1 := by nlinarith
-    have hzge : -1 ≤ z 0 := by nlinarith
+    have hzsq : z 0 ^ 2 ≤ 1 := by linarith only [hw2, sq_nonneg ‖w‖]
+    have hzle : z 0 ≤ 1 := by nlinarith only [hzsq, sq_nonneg (z 0 - 1)]
+    have hzge : -1 ≤ z 0 := by nlinarith only [hzsq, sq_nonneg (z 0 + 1)]
     set θ := Real.arccos (z 0) with hθdef
     have hθ0 : 0 ≤ θ := Real.arccos_nonneg _
     have hθle : θ ≤ ρ * Real.pi := by
@@ -2372,7 +2390,7 @@ theorem exists_rotation_sphereClass (ℓ : ℕ) (hℓ : 1 ≤ ℓ) (w : Euclidea
       simp only [Real.norm_eq_abs, sq_abs, mul_one, mul_zero, add_zero, one_pow] at h1
       simpa [sq_abs] using h1.symm
     have ha1 : -1 ≤ a ∧ a ≤ 1 := by
-      constructor <;> nlinarith [sq_nonneg ‖v‖, norm_nonneg v]
+      constructor <;> nlinarith only [hnorm, sq_nonneg ‖v‖, norm_nonneg v]
     have hcos : Real.cos (Real.arccos a) = a := Real.cos_arccos ha1.1 ha1.2
     have hsin : Real.sin (Real.arccos a) = ‖v‖ := by
       rw [Real.sin_arccos, show 1 - a ^ 2 = ‖v‖ ^ 2 by linarith]
@@ -2414,7 +2432,8 @@ theorem exists_rotation_sphereClass (ℓ : ℕ) (hℓ : 1 ≤ ℓ) (w : Euclidea
       linear_combination (inner ℝ e x ^ 2 + inner ℝ u x ^ 2) * hsc
     have := norm_nonneg (L θ x)
     have := norm_nonneg x
-    nlinarith [sq_nonneg (‖L θ x‖ - ‖x‖), sq_nonneg (‖L θ x‖ + ‖x‖)]
+    nlinarith only [hsq, sq_nonneg (‖L θ x‖ - ‖x‖), sq_nonneg (‖L θ x‖ + ‖x‖),
+      norm_nonneg (L θ x), norm_nonneg x]
   have hL0 : ∀ x, L 0 x = x := by
     intro x
     simp [hL]
@@ -2633,21 +2652,21 @@ theorem exists_sphere_bigDisc_sign (ℓ : ℕ) (hℓ : 1 ≤ ℓ)
     have hq1 : ρ₁ / ρ₂ ≤ 1 := (div_le_one h₂.1).2 h₁₂
     have hcf0 : ∀ t, 0 < cf t := fun t => by
       have := t.2.1; have := t.2.2
-      simp only [cf]; nlinarith
+      simp only [cf]; nlinarith only [hq, hq1, t.2.1, t.2.2]
     have hcf1 : ∀ t, cf t ≤ 1 := fun t => by
       have := t.2.1; have := t.2.2
-      simp only [cf]; nlinarith
+      simp only [cf]; nlinarith only [hq, hq1, t.2.1, t.2.2]
     have hρc : ∀ t, ρ₁ ≤ ρ₂ * cf t := fun t => by
       have := t.2.1; have := t.2.2
       have e : ρ₂ * cf t = ρ₂ * (1 - (t : ℝ)) + (t : ℝ) * ρ₁ := by
         simp only [cf]; field_simp
-      rw [e]; nlinarith
+      rw [e]; nlinarith only [h₁₂, t.2.1, t.2.2, h₂.1]
     have hmemB : ∀ (t : unitInterval) (x : ULift.{u} (Disk ℓ)),
         cf t • x.down.1 ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin ℓ)) 1 := fun t x => by
       have hx := x.down.2
       rw [mem_closedBall_zero_iff] at hx ⊢
       rw [norm_smul, Real.norm_eq_abs, abs_of_pos (hcf0 t)]
-      nlinarith [hcf0 t, hcf1 t, norm_nonneg x.down.1]
+      nlinarith only [hcf0 t, hcf1 t, hx, norm_nonneg x.down.1]
     refine relativeHomologyMap_eq_of_homotopy _ _ _ _
       { toFun := fun q => ULift.up ⟨bigDisc ℓ ρ₂ (cf q.1 • q.2.down.1),
           (bigDisc_spec ℓ h₂.1 h₂.2).1 (hmemB q.1 q.2)⟩
@@ -2706,7 +2725,7 @@ theorem exists_sphere_bigDisc_sign (ℓ : ℕ) (hℓ : 1 ≤ ℓ)
         _ = (1 - (t : ℝ)) * ‖r x.down.1‖ + (t : ℝ) * ‖x.down.1‖ := by
           rw [norm_smul (1 - (t : ℝ)), norm_smul (t : ℝ), Real.norm_eq_abs, Real.norm_eq_abs,
             abs_of_nonneg (by linarith : (0 : ℝ) ≤ 1 - (t : ℝ)), abs_of_nonneg ht0]
-        _ ≤ 1 := by nlinarith [hr1 x.down.1]
+        _ ≤ 1 := by nlinarith only [hr1 x.down.1, hx, ht0, ht1]
     have hHc : Continuous fun q : unitInterval × ULift.{u} (Disk ℓ) =>
         (ULift.up ⟨(1 - (q.1 : ℝ)) • r q.2.down.1 + (q.1 : ℝ) • q.2.down.1, hlin q.1 q.2⟩ :
           ULift.{u} (Disk ℓ)) :=
@@ -2745,7 +2764,8 @@ theorem exists_sphere_bigDisc_sign (ℓ : ℕ) (hℓ : 1 ≤ ℓ)
         simp only [r, max_eq_right hx', smul_smul, add_smul]
       rw [e, norm_smul, Real.norm_eq_abs, abs_of_nonneg (by positivity), add_mul, mul_assoc,
         inv_mul_cancel₀ hpos.ne', mul_one]
-      nlinarith
+      nlinarith only [hx', ha, ha1, hpos, ht0, ht1,
+        mul_le_mul_of_nonneg_left hx' ht0, mul_le_mul_of_nonneg_left ha1 (sub_nonneg.mpr ht1)]
   have hiso : ∀ ρ ρ' (h : ρ ∈ Ioo (0 : ℝ) 1) (h' : ρ' ∈ Ioo (0 : ℝ) 1) (hlt : ρ < ρ'),
       IsIso (relativeHomologyMap integerCoefficients (bm ρ' h') (hbmV ρ ρ' h' h.1.le hlt.le) ℓ) := by
     intro ρ ρ' h h' hlt

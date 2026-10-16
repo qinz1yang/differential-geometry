@@ -559,7 +559,7 @@ theorem hκPB_of_fresh_family_P6JA {θ₀ : ℝ} (hθ₀ : 0 < θ₀) {κ : ℝ}
         R n ≤ ((K n).toHistory.event j').incoming.flow.scalar v w →
           PickedBallKappa_C11PB θ₀ Rad (ρV n) κ (K n) j' v w := by
   intro Rad σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd T Kc hDw hDd hT hKc htr
-  have hθσ : 0 < θ₀ - σ₁ := by linarith
+  have hθσ : 0 < θ₀ - σ₁ := by linarith only [hθ₀, h12, hσ₂]
   filter_upwards [hRicPB Rad σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd T Kc hDw hDd hT hKc htr,
     hφ.tendsto_atTop hTκ, hφ.tendsto_atTop (hwinF (θ₀ - σ₁) hθσ), hφ.tendsto_atTop hρr,
     hφ.tendsto_atTop hdσ,
@@ -567,14 +567,14 @@ theorem hκPB_of_fresh_family_P6JA {θ₀ : ℝ} (hθ₀ : 0 < θ₀) {κ : ℝ}
     with n hRic hTn hwn hρn hdn hLn
   intro j' v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hw hzw hRw
   have hRn := hRpos n
-  have hθq : θ₀ / ((K n).toHistory.event j').incoming.flow.scalar v w ≤ θ₀ / R n :=
-    div_le_div_of_nonneg_left hθ₀.le hRn hRw
+  have hθq := div_le_div_of_nonneg_left hθ₀.le hRn hRw
   have hσR : (θ₀ - σ₁) / R n = θ₀ / R n - σ₁ / R n := sub_div _ _ _
   have hσ2R : σ₂ / R n < 0 := div_neg_of_neg_of_pos hσ₂ hRn
   have hσT : (σ n : ℝ) ≤ (Tn n : ℝ) := hsT n
   exact pickedBallKappa_of_fresh_distortion_C11PK (K n) (hWK n) (haT n) (hsT n) (has n) hTn
     (htimeS n) (hsmallS n) (hvolS n) (hnrS n) (hclock n) (seedTrace n) (y n) hRn hℓ₀ hdn j' v w
-    hθ₀.le hLn hRw hv2 (by linarith) (by linarith) h1 h2 hw
+    hθ₀.le hLn hRw hv2 (by linarith only [hwn, hvσ1, hθq, hσR])
+      (by linarith only [hvσ2, hσ2R, hσT]) h1 h2 hw
     (hRic j' v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hw hzw hRw) hρn hκ
 
 /-- **PBKAPPA consumer 于 HP3 joint-prefix family（`_P6JA`，PROVISIONAL：`hρr`（selection）、`hRicPB`
@@ -675,7 +675,7 @@ theorem hκPB_of_fresh_jointPrefix_P6JA {P : OrientedThreeStage.{u}} {g : P.Metr
             (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
         R n ≤ ((K n).toHistory.event j').incoming.flow.scalar v w →
           PickedBallKappa_C11PB θ₀ Rad (ρV n) κ (K n) j' v w := by
-  have hA0 : 0 < Aseed := by linarith
+  have hA0 : 0 < Aseed := by linarith only [hA]
   have hWK : ∀ n, KappaSeedWindowFwd_C11PK
       (fun w => q.neckRadius (4 * (c n * w) / 3) / Real.sqrt (c n)) (Aseed + 7) κ (Tf / c n)
       (K n).toHistory := by
@@ -686,13 +686,13 @@ theorem hκPB_of_fresh_jointPrefix_P6JA {P : OrientedThreeStage.{u}} {g : P.Metr
     filter_upwards [eventually_ge_atTop ⌈Tf⌉₊] with n hn
     have h1 : ((⌈Tf⌉₊ : ℕ) : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
     rw [div_le_iff₀ (hc n)]
-    linarith [hTc n, Nat.le_ceil Tf, mul_comm (c n) (Tn n : ℝ)]
+    linarith only [h1, hTc n, Nat.le_ceil Tf, mul_comm (c n) (Tn n : ℝ)]
   have hvolS : ∀ n, ENNReal.ofReal ((Aseed + 7)⁻¹ * (fun _ : ℕ => (1 : ℝ)) n ^ 3) ≤
       ballVolume ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (Tn n)) (Tn n)) (pT n)
         ((fun _ : ℕ => (1 : ℝ)) n) := by
     intro n
     refine le_trans (ENNReal.ofReal_le_ofReal ?_) (hseedVol n)
-    have : (Aseed + 7)⁻¹ ≤ Aseed⁻¹ := inv_anti₀ hA0 (by linarith)
+    have : (Aseed + 7)⁻¹ ≤ Aseed⁻¹ := inv_anti₀ hA0 (by linarith only [hA])
     simpa using this
   have hdσ' : ∀ᶠ n in atTop,
       riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
@@ -702,7 +702,7 @@ theorem hκPB_of_fresh_jointPrefix_P6JA {P : OrientedThreeStage.{u}} {g : P.Metr
         ENNReal.ofReal ((L n + 1) / Real.sqrt (R n)) ≤
           ENNReal.ofReal ((Aseed + 7) * (fun _ : ℕ => (1 : ℝ)) n) := by
     filter_upwards [hdσ] with n hn
-    exact hn.trans (ENNReal.ofReal_le_ofReal (by simp only [mul_one]; linarith))
+    exact hn.trans (ENNReal.ofReal_le_ofReal (by simp only [mul_one]; linarith only [hA]))
   exact hκPB_of_fresh_family_P6JA
     (nr := fun n w => q.neckRadius (4 * (c n * w) / 3) / Real.sqrt (c n))
     (Tκ := fun n => Tf / c n) (A := Aseed + 7) (r := fun _ => 1) hθ₀ hκ hℓ₀ hWK σ y R hRpos Tn

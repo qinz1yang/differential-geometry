@@ -76,6 +76,13 @@ theorem exists_local_weak_time_derivative_equation_of_metric_divergence_equation
               (∑ i, ∑ j, ∫ p, A i j p * DR i p *
                 fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν₀) -∫ p, C p * φ p ∂ν₀ := by
   intro μ ν ρ A U K F hK hF hweak μ₀ ν₀ Ft hFt
+  have hSΩ₀ : SFinite (volume.restrict Ω₀) := inferInstance
+  have aeProd {p : ℝ × EuStd → Prop} (hs : MeasurableSet {x | p x}) :
+      ((∀ᵐ x ∂ν₀, p x) ↔ ∀ᵐ a ∂μ₀, ∀ᵐ b ∂(volume.restrict Ω₀), p (a, b)) :=
+    @Measure.ae_prod_iff_ae_ae ℝ EuStd _ _ μ₀ (volume.restrict Ω₀) hSΩ₀ p hs
+  have aeAE {p : ℝ × EuStd → Prop} (h : ∀ᵐ x ∂ν₀, p x) :
+      ∀ᵐ a ∂μ₀, ∀ᵐ b ∂(volume.restrict Ω₀), p (a, b) :=
+    @Measure.ae_ae_of_ae_prod ℝ EuStd _ _ μ₀ (volume.restrict Ω₀) hSΩ₀ p h
   obtain ⟨P, Q, hP, hPweak, hQweak, hQtime⟩ :=
     exists_local_weak_partial_trees_of_metric_divergence_equation
       hG hab hreg α hΩ hΩc hΩs hΩ₀ hΩ₀Ω hac hdb hcd 1 U K F hK hF hweak
@@ -88,10 +95,10 @@ theorem exists_local_weak_time_derivative_equation_of_metric_divergence_equation
   have hmeasure : ν₀ ≤ ν :=
     Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono hsub le_rfl)
   have hV (i) : V i =ᵐ[ν₀] K i := by
-    apply (Measure.ae_prod_iff_ae_ae
+    apply (aeProd
       (measurableSet_eq_fun (Lp.stronglyMeasurable (V i)).measurable
         (Lp.stronglyMeasurable (K i)).measurable)).mpr
-    filter_upwards [hPweak 0 (by omega) e i, Measure.ae_ae_of_ae_prod hP,
+    filter_upwards [hPweak 0 (by omega) e i, aeAE hP,
       ae_restrict_of_ae (s := Icc c d) (hK i),
       (Lp.memLp (V i)).prodMk_left (by norm_num),
       ((Lp.memLp (K i)).mono_measure hmeasure).prodMk_left (by norm_num)] with t ht hu hk hm hkLp
@@ -203,7 +210,7 @@ theorem exists_local_weak_time_derivative_equation_of_metric_divergence_equation
   · intro i
     exact hQweak 0 (by omega) e i
   · intro i j
-    filter_upwards [hHV i j, Measure.ae_ae_of_ae_prod (hV i)] with t ht he
+    filter_upwards [hHV i j, aeAE (hV i)] with t ht he
     exact hasWeakPartialDeriv_congr_ae hΩ₀ j he ht
   · filter_upwards [hC, ae_all_iff.mpr hV] with p hp hv
     simpa only [Fintype.sum_prod_type, hv] using hp
@@ -301,6 +308,21 @@ theorem exists_local_weak_partial_trees_of_time_derivative_equation_of_metric_di
                 fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν₀) -
                   ∫ p, C 0 (fun i => Fin.elim0 i) p * φ p ∂ν₀ := by
   intro μ ν ρ A U K F hK hF hweak μ₀ ν₀ Ft hFtweak hFt
+  have hSΩ₀ : SFinite (volume.restrict Ω₀) := inferInstance
+  have hSIoo : SFinite (volume.restrict (Ioo c d)) := inferInstance
+  have aeProd {p : ℝ × EuStd → Prop} (hs : MeasurableSet {x | p x}) :
+      ((∀ᵐ x ∂ν₀, p x) ↔ ∀ᵐ a ∂μ₀, ∀ᵐ b ∂(volume.restrict Ω₀), p (a, b)) :=
+    @Measure.ae_prod_iff_ae_ae ℝ EuStd _ _ μ₀ (volume.restrict Ω₀) hSΩ₀ p hs
+  have aeProdIoo {p : ℝ × EuStd → Prop} (hs : MeasurableSet {x | p x}) :
+      ((∀ᵐ x ∂(volume.restrict (Ioo c d)).prod (volume.restrict Ω₀), p x) ↔
+        ∀ᵐ a ∂(volume.restrict (Ioo c d)), ∀ᵐ b ∂(volume.restrict Ω₀), p (a, b)) :=
+    @Measure.ae_prod_iff_ae_ae ℝ EuStd _ _ (volume.restrict (Ioo c d)) (volume.restrict Ω₀) hSΩ₀ p hs
+  have aeAE {p : ℝ × EuStd → Prop} (h : ∀ᵐ x ∂ν₀, p x) :
+      ∀ᵐ a ∂μ₀, ∀ᵐ b ∂(volume.restrict Ω₀), p (a, b) :=
+    @Measure.ae_ae_of_ae_prod ℝ EuStd _ _ μ₀ (volume.restrict Ω₀) hSΩ₀ p h
+  have extCurry {f g : Lp ℝ 2 ν₀}
+      (h : ∀ᵐ a ∂μ₀, (fun b => f (a, b)) =ᵐ[volume.restrict Ω₀] fun b => g (a, b)) : f = g :=
+    @Lp.ext_curry ℝ EuStd _ _ μ₀ (volume.restrict Ω₀) hSΩ₀ 2 ℝ _ f g h
   obtain ⟨P, Q, hP, hPweak, hQweak, hQtime⟩ :=
     exists_local_weak_partial_trees_of_all_orders_of_metric_divergence_equation
       hG hab hreg α hΩ hΩc hΩs hΩ₀ hΩ₀Ω hac hdb hcd U K F hK hF hweak
@@ -313,10 +335,10 @@ theorem exists_local_weak_partial_trees_of_time_derivative_equation_of_metric_di
   have hmeasure : ν₀ ≤ ν :=
     Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono hsub le_rfl)
   have hKalign (i) : P 1 (Fin.cons i e) =ᵐ[ν₀] K i := by
-    apply (Measure.ae_prod_iff_ae_ae
+    apply (aeProd
       (measurableSet_eq_fun (Lp.stronglyMeasurable (P 1 (Fin.cons i e))).measurable
         (Lp.stronglyMeasurable (K i)).measurable)).mpr
-    filter_upwards [hPweak 0 e i, Measure.ae_ae_of_ae_prod hP,
+    filter_upwards [hPweak 0 e i, aeAE hP,
       ae_restrict_of_ae (s := Icc c d) (hK i),
       (Lp.memLp (P 1 (Fin.cons i e))).prodMk_left (by norm_num),
       ((Lp.memLp (K i)).mono_measure hmeasure).prodMk_left (by norm_num)] with t ht hu hk hm hkLp
@@ -324,9 +346,9 @@ theorem exists_local_weak_partial_trees_of_time_derivative_equation_of_metric_di
       (hasWeakPartialDeriv_congr_ae hΩ₀ i hu ht) (hk.restrict hΩ₀ hsub)
       (hm.locallyIntegrable (by norm_num)) (hkLp.locallyIntegrable (by norm_num))
   have hHalign (i j) : P 2 (Fin.cons j (Fin.cons i e)) = H i j := by
-    apply Lp.ext_curry
+    apply extCurry
     filter_upwards [hPweak 1 (Fin.cons i e) j,
-      Measure.ae_ae_of_ae_prod (hKalign i), hH i j,
+      aeAE (hKalign i), hH i j,
       (Lp.memLp (P 2 (Fin.cons j (Fin.cons i e)))).prodMk_left (by norm_num),
       (Lp.memLp (H i j)).prodMk_left (by norm_num)] with t ht hk hh hm hhm
     exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ₀
@@ -340,13 +362,13 @@ theorem exists_local_weak_partial_trees_of_time_derivative_equation_of_metric_di
       exact Measure.restrict_congr_set Ioo_ae_eq_Icc.symm
     change ∀ᵐ p ∂μ₀.prod (volume.restrict Ω₀), p ∈ Ioo c d ×ˢ Ω₀
     rw [htime]
-    apply (Measure.ae_prod_iff_ae_ae (measurableSet_Ioo.prod hΩ₀.measurableSet)).mpr
+    apply (aeProdIoo (measurableSet_Ioo.prod hΩ₀.measurableSet)).mpr
     filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
     exact (ae_restrict_mem hΩ₀.measurableSet).mono fun z hz => ⟨ht, hz⟩
   have hQalign : Q 0 e = R := Sobolev.lp_eq_of_weak_deriv_integral
     (isOpen_Ioo.prod hΩ₀) hmem (by norm_num) (1, 0) hQtime hR
   have hDRalign (i) : Q 1 (Fin.cons i e) = DR i := by
-    apply Lp.ext_curry
+    apply extCurry
     filter_upwards [hQweak 0 e i, hDR i,
       (Lp.memLp (Q 1 (Fin.cons i e))).prodMk_left (by norm_num),
       (Lp.memLp (DR i)).prodMk_left (by norm_num)] with t ht hd hm hdm

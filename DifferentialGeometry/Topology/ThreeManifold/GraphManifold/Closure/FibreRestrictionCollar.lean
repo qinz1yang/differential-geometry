@@ -52,10 +52,11 @@ private theorem restrictionRadial_source {p : Torus × EuclideanHalfSpace 1}
     (hp : p ∈ halfCollarSource) : restrictionRadial.{u} p ∈ φ.source := by
   rw [hφ]
   refine ⟨hβ ?_, mem_univ _⟩
+  have h0 : (0 : ℝ) ≤ p.2.val 0 := p.2.property
   change ‖(1 + p.2.val 0 / 2) • (p.1.1 : ℂ)‖ ≤ 3
-  rw [norm_smul, Real.norm_of_nonneg (by linarith [p.2.property]), Circle.norm_coe, mul_one]
+  rw [norm_smul, Real.norm_of_nonneg (by linarith only [h0]), Circle.norm_coe, mul_one]
   change p.2.val 0 < 1 at hp
-  linarith [p.2.property]
+  linarith only [hp]
 
 private def restrictionCollarPoint (p : Torus × EuclideanHalfSpace 1)
     (hp : p ∈ halfCollarSource) : FibrePullbackTotal F B' b := by
@@ -73,8 +74,8 @@ private theorem restrictionCollarPoint_projection (p : Torus × EuclideanHalfSpa
       γ (p.1.1, p.2) := by
   apply hinj
   have hs := restrictionRadial_source F β φ hβ hφ hp
-  obtain ⟨hu, he⟩ := hprojection (restrictionRadial.{u} p).1 (restrictionRadial.{u} p).2
-    ((hφ ▸ hs).1)
+  have he := (hprojection (restrictionRadial.{u} p).1 (restrictionRadial.{u} p).2
+    ((hφ ▸ hs).1)).choose_spec
   exact (F.fibrePullbackProjection_square B' b hinj _).trans
     (he.trans (hγradial (p.1.1, p.2) hp).symm)
 
@@ -271,9 +272,7 @@ private theorem restrictionOldAmbientCoordinate_source (y : B'.Carrier) (x : U)
   let incW := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := C.model) W ⟨v⟩
   let incU := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := C.model) U ⟨v.val⟩
   have hxU : x.val ∈ incU.target := U.openPartialHomeomorphSubtypeCoe_target ⟨v.val⟩ ▸ x.property
-  have heU : incU.symm x.val = x := by
-    apply Subtype.ext
-    exact incU.right_inv hxU
+  have heU : incU.symm x.val = x := Subtype.ext (incU.right_inv hxU)
   change (x.val ∈ incU.target ∧ incU.symm x.val ∈ incW.target) ∧
     incW.symm (incU.symm x.val) ∈ univ
   rw [heU]
@@ -288,13 +287,9 @@ private theorem restrictionOldAmbientCoordinate_apply (y : B'.Carrier) (x : U)
   let incW := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := C.model) W ⟨v⟩
   let incU := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := C.model) U ⟨v.val⟩
   have hxU : x.val ∈ incU.target := U.openPartialHomeomorphSubtypeCoe_target ⟨v.val⟩ ▸ x.property
-  have heU : incU.symm x.val = x := by
-    apply Subtype.ext
-    exact incU.right_inv hxU
+  have heU : incU.symm x.val = x := Subtype.ext (incU.right_inv hxU)
   have hxW : x ∈ incW.target := W.openPartialHomeomorphSubtypeCoe_target ⟨v⟩ ▸ hx
-  have heW : incW.symm x = ⟨x, hx⟩ := by
-    apply Subtype.ext
-    exact incW.right_inv hxW
+  have heW : incW.symm x = ⟨x, hx⟩ := Subtype.ext (incW.right_inv hxW)
   change F.trivialization (b y) (incW.symm (incU.symm x.val)) = _
   rw [heU, heW]
 
@@ -318,29 +313,25 @@ private theorem restrictionLocal_apply (y : B'.Carrier) {p : Torus × EuclideanH
   let V := F.fibrePullbackNeighborhood B' b y
   let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
     (I := SurfaceModel.model B'.kind) V ⟨⟨y, F.mem_fibrePullbackNeighborhood B' b y⟩⟩
-  have hinc : γ (p.1.1, p.2) ∈ inc.target :=
-    V.openPartialHomeomorphSubtypeCoe_target _ ▸ hy
   have hb : (restrictionBaseCoordinate F B' b γ y (p.1.1, p.2)).val =
-      γ (p.1.1, p.2) := inc.right_inv hinc
+      γ (p.1.1, p.2) := inc.right_inv (V.openPartialHomeomorphSubtypeCoe_target _ ▸ hy)
+  have hxproj : F.fibrePullbackProjection B' b hinj x = γ (p.1.1, p.2) :=
+    restrictionCollarMap_projection F β φ hβ hφ hU hprojection B' b hinj γ hγradial hp
   have hx : x ∈ d.target := by
     rw [F.fibreRestrictionPatch_target]
     change F.fibrePullbackProjection B' b hinj x ∈ V
-    rw [restrictionCollarMap_projection F β φ hβ hφ hU hprojection
-      B' b hinj γ hγradial hp]
+    rw [hxproj]
     exact hy
   have ho : F.projection x.val ∈ F.neighborhood (b y) := by
-    rw [← F.fibrePullbackProjection_square B' b hinj x,
-      restrictionCollarMap_projection F β φ hβ hφ hU hprojection
-        B' b hinj γ hγradial hp]
+    rw [← F.fibrePullbackProjection_square B' b hinj x, hxproj]
     exact hy
   have he :
       (restrictionBaseCoordinate F B' b γ y (p.1.1, p.2),
         (restrictionOldAmbientCoordinate F B' b y (φ (restrictionRadial.{u} p))).2) = d.symm x := by
     apply Prod.ext
     · apply Subtype.ext
-      exact hb.trans ((restrictionCollarMap_projection F β φ hβ hφ hU hprojection
-        B' b hinj γ hγradial hp).symm.trans
-          (F.fibrePullbackPatch_symm_fst B' b hinj y x hx).symm)
+      exact hb.trans (hxproj.symm.trans
+        (F.fibrePullbackPatch_symm_fst B' b hinj y x hx).symm)
     · rw [← restrictionCollarMap_val F β φ hβ hφ hU hprojection
         B' b γ hγradial hp,
         restrictionOldAmbientCoordinate_apply F B' b y x.val ho]
@@ -387,23 +378,16 @@ private theorem restrictionCollar_smooth :
     exact restrictionOldAmbientCoordinate_source F B' b y x.val ho
   let g : Torus × EuclideanHalfSpace 1 → F.fibrePullbackNeighborhood B' b y × Circle :=
     fun q => (α (a q), (L (φ (restrictionRadial.{u} q))).2)
-  have hαa : ContMDiffAt halfCollarModel (SurfaceModel.model B'.kind) ∞
-      (fun q => α (a q)) p :=
+  have hαa :=
     (α.contMDiffOn.contMDiffAt (α.open_source.mem_nhds hα)).comp p (ha p)
-  have hφr : ContMDiffAt halfCollarModel C.model ∞
-      (fun q => φ (restrictionRadial.{u} q)) p :=
-    (φ.contMDiffOn.contMDiffAt (φ.open_source.mem_nhds hpφ)).comp p
-      (restrictionRadial_smooth p)
-  have hLφr : ContMDiffAt halfCollarModel ((SurfaceModel.model F.base.kind).prod (𝓡 1)) ∞
-      (fun q => L (φ (restrictionRadial.{u} q))) p :=
-    (L.contMDiffOn.contMDiffAt (L.open_source.mem_nhds hL)).comp p hφr
-  have hg : ContMDiffAt halfCollarModel ((SurfaceModel.model B'.kind).prod (𝓡 1)) ∞ g p :=
-    hαa.prodMk hLφr.snd
+  have hφr := (φ.contMDiffOn.contMDiffAt (φ.open_source.mem_nhds hpφ)).comp p
+    (restrictionRadial_smooth p)
+  have hLφr := (L.contMDiffOn.contMDiffAt (L.open_source.mem_nhds hL)).comp p hφr
+  have hg := hαa.prodMk hLφr.snd
   have hd : g p ∈ d.source := by
     rw [F.fibreRestrictionPatch_source]
     exact mem_univ _
-  have hs : ContMDiffAt halfCollarModel (F.fibreRestrictionCarrier B' b hinj hsm hbij).model ∞
-      (fun q => d (g q)) p := (d.contMDiffOn.contMDiffAt (d.open_source.mem_nhds hd)).comp p hg
+  have hs := (d.contMDiffOn.contMDiffAt (d.open_source.mem_nhds hd)).comp p hg
   have hn : ∀ᶠ q in 𝓝 p, q ∈ halfCollarSource ∧ a q ∈ α.source :=
     Filter.Eventually.and (restrictionHalfSource_open.mem_nhds hp)
       (ha.continuous.continuousAt.preimage_mem_nhds (α.open_source.mem_nhds hα))

@@ -140,6 +140,15 @@ theorem exists_historical_footprint_terminal_metric_limit
           MetricCInfConvergenceOnCompacts G (gQ.restrictOpen V) (gQ.restrictOpen V) := by
   intro p hp g₀ hg₀ hcpt hcurv hderiv
   classical
+  have ha_pos : (0 : ℝ) < a := by linarith only [ha]
+  have ha8_pos : (0 : ℝ) < a/8 := div_pos ha_pos (by norm_num)
+  have ha16_pos : (0 : ℝ) < a/16 := div_pos ha_pos (by norm_num)
+  have ha8_lt : a/8 < 2*a := by linarith only [ha_pos]
+  have ha16_lt_a8 : a/16 < a/8 := by linarith only [ha_pos]
+  have ha16_lt2a : a/16 < 2*a := lt_trans ha16_lt_a8 ha8_lt
+  have ha8_le : a/8 ≤ 2*a := ha8_lt.le
+  have ha16_le_a8 : a/16 ≤ a/8 := ha16_lt_a8.le
+  have ha8_le_half : a/8 ≤ a/2 := by linarith only [ha_pos]
   let K := fun n => (N n).chart ''
     {z : neckBuffer (δ₀ n) | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}
   let W := fun n => (A n).backwardSurvivorFootprintInterior (first n) (i n) (hle n) (K n)
@@ -152,40 +161,38 @@ theorem exists_historical_footprint_terminal_metric_limit
   have hcompleteX : SeqMetricComplete X := ⟨fun n => (hcomplete n).complete⟩
   have hconn : ∀ n, ConnectedSpace (X.obj n).M := by
     intro n
-    exact (N n).connectedSpace_historical_footprint (hprecision n) a (by linarith) hfit (htrace n)
+    exact (N n).connectedSpace_historical_footprint (hprecision n) a ha_pos hfit (htrace n)
   have hjetsX : ∀ m : ℕ, ∃ C : ℝ, 0 ≤ C ∧
       ∀ᶠ n in Filter.atTop, HasLocalCurvDerivBound (X.obj n) (X.obj n).basepoint (a/8) m C := by
     intro m
     obtain ⟨C,hC,hbound⟩ := hderiv m
     refine ⟨C,hC,Filter.Eventually.of_forall fun n x hx => ?_⟩
     have hx' : x ∈ riemannianClosedBallOf (g₀ n) (p n) (a/8) := by
-      rw [← hclosed n (a/8) (by linarith) (by linarith)]
+      rw [← hclosed n (a/8) ha8_pos.le ha8_lt]
       exact hx
     have hx2 : x ∈ riemannianClosedBallOf (g₀ n) (p n) (2*a) :=
-      hx'.trans (ENNReal.ofReal_le_ofReal (by linarith))
+      hx'.trans (ENNReal.ofReal_le_ofReal ha8_le)
     change curvDerivNorm m (g' n) x ≤ C
     rw [hjets n m x (hKU n hx2)]
-    exact hbound n x (hx'.trans (ENNReal.ofReal_le_ofReal (by linarith)))
+    exact hbound n x (hx'.trans (ENNReal.ofReal_le_ofReal ha8_le_half))
   have hinjX : ∀ᶠ n in Filter.atTop, ∀ x : (X.obj n).M,
       riemannianEDistOf (X.obj n).metric (X.obj n).basepoint x ≤ ENNReal.ofReal (a/16) →
         HasInjRadiusAt (X.obj n) x η := by
     refine Filter.Eventually.of_forall fun n x hx => ?_
     exact hasInjRadiusAt_of_expMap_injOn (X.obj n) x hη
-      (hinj n x (hx.trans (ENNReal.ofReal_le_ofReal (by linarith))))
-  have hagree : ∀ᶠ n in Filter.atTop, ∀ x ∈ riemannianBallOf
-      (X.obj n).metric (X.obj n).basepoint (a/8), (g₀ n).inner x = (X.obj n).metric.inner x := by
-    refine Filter.Eventually.of_forall fun n x hx => ?_
-    have hx' : x ∈ riemannianClosedBallOf (g₀ n) (p n) (a/8) := by
-      rw [← hclosed n (a/8) (by linarith) (by linarith)]
-      exact le_of_lt (show riemannianEDistOf (g' n) (p n) x < ENNReal.ofReal (a/8) from hx)
-    exact (heq n x (hKU n (hx'.trans (ENNReal.ofReal_le_ofReal (by linarith))))).symm
+      (hinj n x (hx.trans (ENNReal.ofReal_le_ofReal ha16_le_a8)))
   apply exists_local_metric_limit_on_original_balls X
     (fun n => (g₀ n : SmoothRiemannianMetric ThreeModel (X.obj n).M)) hcompleteX hconn
-    (by linarith : 0 ≤ a/16) (by linarith : a/16 < a/8) hη hjetsX hinjX hagree
+    ha16_pos.le ha16_lt_a8 hη hjetsX hinjX
+  · refine Filter.Eventually.of_forall fun n x hx => ?_
+    have hx' : x ∈ riemannianClosedBallOf (g₀ n) (p n) (a/8) := by
+      rw [← hclosed n (a/8) ha8_pos.le ha8_lt]
+      exact le_of_lt (show riemannianEDistOf (g' n) (p n) x < ENNReal.ofReal (a/8) from hx)
+    exact (heq n x (hKU n (hx'.trans (ENNReal.ofReal_le_ofReal ha8_le)))).symm
   · intro n
-    exact hclosed n (a/16) (by linarith) (by linarith)
+    exact hclosed n (a/16) ha16_pos.le ha16_lt2a
   · intro n x hx
-    rw [← hclosed n (a/8) (by linarith) (by linarith)]
+    rw [← hclosed n (a/8) ha8_pos.le ha8_lt]
     exact le_of_lt (show riemannianEDistOf (g' n) (p n) x < ENNReal.ofReal (a/8) from hx)
 
 private local instance (H : RetainedCoreHistory.{u}) {s : ℝ}

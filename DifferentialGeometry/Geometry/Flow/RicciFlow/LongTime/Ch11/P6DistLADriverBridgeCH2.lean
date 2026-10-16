@@ -728,14 +728,26 @@ theorem hTRs_of_driver_DLW_CH2 :
             ∀ (tt : Icc (0 : ℝ) (Kh k).horizon), (tt : ℝ) = t →
             ∀ y' : ((Kh k).stageAt tt).Carrier, HEq y' p' →
               (Kh k).isTracedRegion tt y' (r / Real.sqrt (R k)) (T / R k) (Kt * R k) := by
-  obtain ⟨ε₀, hε₀, hdrv⟩ := hTR_of_driver_le_v2_CXW.{u}
-  refine ⟨ε₀, hε₀, ?_⟩
+  obtain ⟨ε₀, hrest⟩ := hTR_of_driver_le_v2_CXW.{u}
+  refine ⟨ε₀, hrest.1, ?_⟩
   intro P g εP6 hle hpk
     pB Γ Γf hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord ε C1 C2 Ctime
     hε hC1 hC2 hCt pF records hprad hpord hpacc hpq hcan hlink hradl hold hδ hrec
-  obtain ⟨hsep, Cst, r₀, w, κ, Phi, hr₀, hw, hκ, hPhi, hsurv, hK, hext, hseed, hkap, hpin,
-    hbcad⟩ := hpk hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord hε hC1 hC2 hCt
-      pF records hprad hpord hpacc hpq hcan hlink hradl hold hδ hrec
+  have hpack := hpk (pB := pB) (Γ := Γ) (Γf := Γf) hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord hε hC1 hC2 hCt
+    pF records hprad hpord hpacc hpq hcan hlink hradl hold hδ hrec
+  have hsep := hpack.1
+  obtain ⟨Cst, r₀, w, κ, Phi, hdata⟩ := hpack.2
+  have hr₀ := hdata.1
+  have hw := hdata.2.1
+  have hκ := hdata.2.2.1
+  have hPhi := hdata.2.2.2.1
+  have hsurv := hdata.2.2.2.2.1
+  have hK := hdata.2.2.2.2.2.1
+  have hext := hdata.2.2.2.2.2.2.1
+  have hseed := hdata.2.2.2.2.2.2.2.1
+  have hkap := hdata.2.2.2.2.2.2.2.2.1
+  have hpin := hdata.2.2.2.2.2.2.2.2.2.1
+  have hbcad := hdata.2.2.2.2.2.2.2.2.2.2
   have hte : StandardCap.transitionEnd + 10 < capWindowRadius_C11E + 1 := by
     have := StandardCap.transitionEnd_pos
     unfold capWindowRadius_C11E
@@ -748,7 +760,9 @@ theorem hTRs_of_driver_DLW_CH2 :
     unfold εStrong_C12X
     exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
   have hε0 : 0 < ε := by rw [hε]; exact Γ.epsilon_pos
-  exact ⟨hsep, hdrv F records hcan (hpacc ▸ hacc.trans (hle Γ Γf)) (hpord ▸ hord)
+  exact ⟨hsep, hrest.2 (P := P) (g := g) (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
+    (pF := pF) (Cst := Cst) (r₀ := r₀) (w := w) (κ := κ) (Phi := Phi)
+    F records hcan (hpacc ▸ hacc.trans (hle Γ Γf)) (hpord ▸ hord)
     (hprad ▸ hte.trans_le hrad) hε0 (hεs.trans hcw) (hεs.trans hcn) hsep hr₀ hw hκ hPhi hsurv hK
     hext hseed hkap hpin hbcad⟩
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

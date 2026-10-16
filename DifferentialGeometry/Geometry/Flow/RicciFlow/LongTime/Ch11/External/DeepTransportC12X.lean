@@ -57,11 +57,11 @@ private theorem deep_pullback_metric_smooth_C12X (D : IncomingBackwardNeckDeep_C
                 (TangentSpace NeckCylinderModel) p).symmL ℝ x w) := by
   intro p t _
   have hθ : -θ < (0 : ℝ) := by linarith [D.one_le_depth]
-  have hg := metricCLMSection_jointContMDiffOn_of_local_coefficients D.metric
-    (Icc (-θ) 0) D.deep_metric_smooth
   have hg' := metricCLMSection_jointContMDiffOn_of_chartGram_on
     (fun t => Diffeomorph.pullbackMetricCross (D.metric t) Φ) (Icc (-θ) 0)
-    (chartGramMatrix_pullback_joint_contMDiffOn D.metric (Icc (-θ) 0) hg
+    (chartGramMatrix_pullback_joint_contMDiffOn D.metric (Icc (-θ) 0)
+      (metricCLMSection_jointContMDiffOn_of_local_coefficients D.metric
+        (Icc (-θ) 0) D.deep_metric_smooth)
       (fun _ => Φ) (Φ.contMDiff.comp contMDiff_snd))
   obtain ⟨U, hU, hp, hUb, A, hA, heq⟩ :=
     Geometry.Metric.exists_local_metric_coefficient_extension
@@ -81,10 +81,11 @@ private theorem deep_pullback_metric_on_slab_C12X (D : IncomingBackwardNeckDeep_
         (D.deepChart j hj ha (Φ x))
         (mfderiv NeckCylinderModel ThreeModel ((D.deepChart j hj ha) ∘ Φ) x V)
         (mfderiv NeckCylinderModel ThreeModel ((D.deepChart j hj ha) ∘ Φ) x W) := by
-  have hmd := (D.deepChart_smooth j hj ha).contMDiff.mdifferentiableAt
-    (by decide : (∞ : WithTop ℕ∞) ≠ 0) (x := Φ x)
-  have hmd' := Φ.contMDiff.mdifferentiableAt
-    (by decide : (∞ : WithTop ℕ∞) ≠ 0) (x := x)
+  have hmd : MDifferentiableAt NeckCylinderModel ThreeModel (D.deepChart j hj ha) (Φ x) :=
+    (D.deepChart_smooth j hj ha).contMDiff.mdifferentiableAt
+      (by decide : (∞ : WithTop ℕ∞) ≠ 0)
+  have hmd' : MDifferentiableAt NeckCylinderModel NeckCylinderModel Φ x :=
+    Φ.contMDiff.mdifferentiableAt (by decide : (∞ : WithTop ℕ∞) ≠ 0)
   have hV := mfderiv_comp_apply x hmd hmd' V
   have hW := mfderiv_comp_apply x hmd hmd' W
   exact (Diffeomorph.pullbackMetricCross_inner (D.metric v) Φ x V W).trans
@@ -302,10 +303,11 @@ def IncomingBackwardNeckDeep_C12X.monoDelta_C12X (D : IncomingBackwardNeckDeep_C
   · intro j hj ha v hv htlo hthi x V W
     rw [IncomingBackwardNeck.monoDelta_metric, SmoothRiemannianMetric.restrictSubset_inner,
       D.deep_metric_on_slab j hj ha v hv htlo hthi (incl x) V W]
-    have hmd := (D.deepChart_smooth j hj ha).contMDiff.mdifferentiableAt
-      (by decide : (∞ : WithTop ℕ∞) ≠ 0) (x := incl x)
-    have hmd' := hincl.contMDiff.mdifferentiableAt
-      (by decide : (∞ : WithTop ℕ∞) ≠ 0) (x := x)
+    have hmd : MDifferentiableAt NeckCylinderModel ThreeModel (D.deepChart j hj ha) (incl x) :=
+      (D.deepChart_smooth j hj ha).contMDiff.mdifferentiableAt
+        (by decide : (∞ : WithTop ℕ∞) ≠ 0)
+    have hmd' : MDifferentiableAt NeckCylinderModel NeckCylinderModel incl x :=
+      hincl.contMDiff.mdifferentiableAt (by decide : (∞ : WithTop ℕ∞) ≠ 0)
     change _ = _ * ((H.event j).incoming.flow.base.metric _).inner _
       (mfderiv NeckCylinderModel ThreeModel ((D.deepChart j hj ha) ∘ incl) x V)
       (mfderiv NeckCylinderModel ThreeModel ((D.deepChart j hj ha) ∘ incl) x W)
@@ -315,10 +317,10 @@ def IncomingBackwardNeckDeep_C12X.monoDelta_C12X (D : IncomingBackwardNeckDeep_C
         mfderiv_opens_incl (I := NeckCylinderModel) hle x]
     rfl
   · intro p t _
-    have hg := metricCLMSection_jointContMDiffOn_of_local_coefficients D.metric
-      (Icc (-θ) 0) D.deep_metric_smooth
     have hg' := metricCLMSection_jointContMDiffOn_restrictOpenOfSubset hle D.metric
-      (Icc (-θ) 0) hg
+      (Icc (-θ) 0)
+      (metricCLMSection_jointContMDiffOn_of_local_coefficients D.metric
+        (Icc (-θ) 0) D.deep_metric_smooth)
     obtain ⟨U, hU, hp, hUb, A, hA, heq⟩ :=
       Geometry.Metric.exists_local_metric_coefficient_extension
         (fun t => (D.metric t).restrictOpenOfSubset hle) hθ hg' p

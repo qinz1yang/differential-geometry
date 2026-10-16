@@ -83,18 +83,20 @@ private theorem fixedMetricCurvatureOperatorGauge_of_eq
   let vNorm : ∀ x, NormedAddCommGroup (V x) := fun x =>
     Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal x
   let : ∀ x, SeminormedAddCommGroup (V x) := fun x => (vNorm x).toSeminormedAddCommGroup
-  let : ∀ x, InnerProductSpace ℝ (V x) := fun x => Bundle.instInnerProductSpaceReal x
+  let vInner : ∀ x, InnerProductSpace ℝ (V x) := fun x => Bundle.instInnerProductSpaceReal x
   let : IsContMDiffRiemannianBundle I ∞ F V := ⟨h.inner, h.contMDiff, fun _ _ _ => rfl⟩
   let : RiemannianBundle W := ⟨k.toRiemannianMetric⟩
   let wNorm : ∀ x, NormedAddCommGroup (W x) := fun x =>
     Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal x
   let : ∀ x, SeminormedAddCommGroup (W x) := fun x => (wNorm x).toSeminormedAddCommGroup
-  let : ∀ x, InnerProductSpace ℝ (W x) := fun x => Bundle.instInnerProductSpaceReal x
+  let wInner : ∀ x, InnerProductSpace ℝ (W x) := fun x => Bundle.instInnerProductSpaceReal x
   let : IsContMDiffRiemannianBundle I ∞ G W := ⟨k.inner, k.contMDiff, fun _ _ _ => rfl⟩
-  let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
-  let : ∀ x, FiniteDimensional ℝ (W x) := fun x => VectorBundle.finiteDimensional ℝ G W x
+  let vFin : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
+  let wFin : ∀ x, FiniteDimensional ℝ (W x) := fun x => VectorBundle.finiteDimensional ℝ G W x
   intro x
-  exact exteriorPower.traceNormalizedCurvatureEndomorphism_pullback_conjugate
+  exact @exteriorPower.traceNormalizedCurvatureEndomorphism_pullback_conjugate
+    (W x) (V x) (TangentSpace I x)
+    (wNorm x) (wInner x) (wFin x) (vNorm x) (vInner x) (vFin x) _ _
     (metricRm04At g x) (mem_algebraicCurvatureTensorSubmodule.mp
       (metricRm04At_mem_algebraicCurvatureTensorSubmodule g x))
     (ι x) (κ x) (φ x) (heq x)

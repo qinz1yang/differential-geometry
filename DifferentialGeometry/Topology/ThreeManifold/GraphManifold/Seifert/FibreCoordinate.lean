@@ -936,15 +936,13 @@ theorem orientation_map_fibrewise {E H M : Type*} [NormedAddCommGroup E]
   have hcard : Fintype.card (Fin (2 + 1)) =
       Module.finrank ℝ (E × EuclideanSpace ℝ (Fin 1)) := by
     rw [Fintype.card_fin, Module.finrank_prod, finrank_euclideanSpace_fin, o.dimension_eq]
+  let Ω := (DifferentialGeometry.productOrientation I (𝓡 1) (by norm_num) le_rfl o oc).orientation
+    (b, z)
   rw [hLS]
-  have e1 := orientation_map_trans_fin S L₀
-    ((DifferentialGeometry.productOrientation I (𝓡 1) (by norm_num) le_rfl o oc).orientation
-      (b, z))
-  have e2 := orientation_map_eq_of_shear
-    ((DifferentialGeometry.productOrientation I (𝓡 1) (by norm_num) le_rfl o oc).orientation
-      (b, z)) hcard S hS
-  exact e1.trans ((congrArg (Orientation.map (Fin (2 + 1)) L₀) e2).trans
-    (orientation_map_prodCongr_right o oc oc' b z z' A hA))
+  have e1 := orientation_map_trans_fin S L₀ Ω
+  have e2 := orientation_map_eq_of_shear Ω hcard S hS
+  have e3 := orientation_map_prodCongr_right o oc oc' b z z' A hA
+  exact e1.trans ((congrArg (Orientation.map (Fin (2 + 1)) L₀) e2).trans e3)
 
 end FibreOrientation
 
@@ -1402,6 +1400,7 @@ theorem orientation_map_fibrewise_lift
         -(CircleFibration.baseProductOrientation F o).orientation
           (F.projection x, cexp (Gs t₀))) := by
   set b := F.projection x
+  let hb : Circle → Circle := fun z => h (b, z)
   have hA : MDifferentiableAt C.model ((SurfaceModel.model F.base.kind).prod (𝓡 1))
       (fun y : U => (F.projection y, τ.angle y)) x :=
     (F.smooth.mdifferentiableAt (by simp)).prodMk
@@ -1447,14 +1446,14 @@ theorem orientation_map_fibrewise_lift
   have h1 : ∀ v, (M v).1 = v.1 := fun v =>
     (congrArg Prod.fst (hΨ v)).trans (mfderiv_fibrewise_fst hh v)
   have h2 : ∀ w : EuclideanSpace ℝ (Fin 1), M (0, w) =
-      (0, mfderiv (𝓡 1) (𝓡 1) (fun z => h (b, z)) (τ.angle x) w) := fun w =>
+      (0, mfderiv (𝓡 1) (𝓡 1) hb (τ.angle x) w) := fun w =>
     (hΨ (0, w)).trans (mfderiv_fibrewise_vert hh w)
-  have hg : MDifferentiableAt (𝓡 1) (𝓡 1) (fun z => h (b, z)) (cexp t₀) := by
-    have hg0 : MDifferentiableAt (𝓡 1) (𝓡 1) (fun z => h (b, z)) (τ.angle x) :=
+  have hg : MDifferentiableAt (𝓡 1) (𝓡 1) hb (cexp t₀) := by
+    have hg0 : MDifferentiableAt (𝓡 1) (𝓡 1) hb (τ.angle x) :=
       hh.comp (τ.angle x) (mdifferentiableAt_const.prodMk mdifferentiableAt_id)
     exact hz ▸ hg0
   let D : EuclideanSpace ℝ (Fin 1) →ₗ[ℝ] EuclideanSpace ℝ (Fin 1) :=
-    { toFun := fun w => mfderiv (𝓡 1) (𝓡 1) (fun z => h (b, z)) (τ.angle x) w
+    { toFun := fun w => mfderiv (𝓡 1) (𝓡 1) hb (τ.angle x) w
       map_add' := fun w w' => map_add _ w w'
       map_smul' := fun c w => map_smul _ c w }
   have hinj : Function.Injective D := by
@@ -1464,8 +1463,8 @@ theorem orientation_map_fibrewise_lift
     exact congrArg Prod.snd (M.injective hM)
   let A : EuclideanSpace ℝ (Fin 1) ≃ₗ[ℝ] EuclideanSpace ℝ (Fin 1) :=
     LinearEquiv.ofInjectiveEndo D hinj
-  have hAdef : ∀ w, A w = mfderiv (𝓡 1) (𝓡 1) (fun z => h (b, z)) (cexp t₀) w := fun w =>
-    congrArg (fun z : Circle => mfderiv (𝓡 1) (𝓡 1) (fun z => h (b, z)) z w) hz
+  have hAdef : ∀ w, A w = mfderiv (𝓡 1) (𝓡 1) hb (cexp t₀) w := fun w =>
+    congrArg (fun z : Circle => mfderiv (𝓡 1) (𝓡 1) hb z w) hz
   have h2' : ∀ w : EuclideanSpace ℝ (Fin 1), M (0, w) = (0, A w) := h2
   have hne : G' ≠ 0 := by
     intro h0
@@ -1481,12 +1480,11 @@ theorem orientation_map_fibrewise_lift
   have htransport :
       Orientation.map (Fin 3) L ((C.orientation.restrictOpen U).orientation x) =
         Orientation.map (Fin 3) M
-          ((CircleFibration.baseProductOrientation F o).orientation (b, cexp t₀)) :=
-    (congrArg (fun e : TangentSpace C.model x ≃ₗ[ℝ]
-        (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) =>
-      Orientation.map (Fin 3) e ((C.orientation.restrictOpen U).orientation x)) hLM).trans
-      ((orientation_map_trans_fin La M ((C.orientation.restrictOpen U).orientation x)).trans
-        (congrArg (Orientation.map (Fin 3) M) hLaO))
+          ((CircleFibration.baseProductOrientation F o).orientation (b, cexp t₀)) := by
+    rw [hLM]
+    exact (orientation_map_trans_fin La M
+      ((C.orientation.restrictOpen U).orientation x)).trans
+        (congrArg (Orientation.map (Fin 3) M) hLaO)
   refine ⟨hne, fun hpos => ?_, fun hneg => ?_⟩
   · have hAo := orientation_map_of_cexp_lift circleOrientation hg hG hpos hlift A hAdef
     have hM := orientation_map_fibrewise o circleOrientation circleOrientation b (cexp t₀)
@@ -1749,23 +1747,20 @@ theorem deriv_transitionLift_pos
   have hV₁₂ : IsOpen (((V₁ ⊓ V₂ : TopologicalSpace.Opens F.base.Carrier) :
       Set F.base.Carrier)) := (V₁ ⊓ V₂).isOpen
   have hKsm := contMDiffOn_transitionLift (τ₁ := τ₁) (τ₂ := τ₂) hcov hdis hsc
-  have hθ : ∀ᶠ y in 𝓝 x, τ₂.angle y =
-      (fun q : F.base.Carrier × Circle => transitionAngle τ₁ τ₂ q.1 q.2)
-        (F.projection y, τ₁.angle y) := by
+  let TA : F.base.Carrier × Circle → Circle := fun q => transitionAngle τ₁ τ₂ q.1 q.2
+  have hθ : ∀ᶠ y in 𝓝 x, τ₂.angle y = TA (F.projection y, τ₁.angle y) := by
     filter_upwards [(isOpen_preimage V₁).mem_nhds hx₁] with y hy
     change τ₂.angle y = τ₂.angle (τ₁.symmFn (F.projection y) (τ₁.angle y))
     rw [τ₁.symmFn_angle y hy]
   have hh : MDifferentiableAt ((SurfaceModel.model F.base.kind).prod (𝓡 1)) (𝓡 1)
-      (fun q : F.base.Carrier × Circle => transitionAngle τ₁ τ₂ q.1 q.2)
-      (F.projection x, τ₁.angle x) := by
+      TA (F.projection x, τ₁.angle x) := by
     refine ((contMDiffOn_transitionAngle τ₁ τ₂).contMDiffAt
       ((hV₁₂.prod isOpen_univ).mem_nhds ⟨?_, mem_univ _⟩)).mdifferentiableAt (by simp)
     rw [hπx]
     exact hb
   have hz : τ₁.angle x = cexp t := τ₁.angle_symmFn hb.1 (cexp t)
   have hG := hasDerivAt_slice hV₁₂ hKsm hb t
-  have hlift : (fun s => (fun q : F.base.Carrier × Circle => transitionAngle τ₁ τ₂ q.1 q.2)
-      (F.projection x, cexp s)) =ᶠ[𝓝 t]
+  have hlift : (fun s => TA (F.projection x, cexp s)) =ᶠ[𝓝 t]
         fun s => cexp (transitionLift τ₁ τ₂ O (b, s)) :=
     Filter.Eventually.of_forall fun s => by
       change transitionAngle τ₁ τ₂ (F.projection x) (cexp s) =

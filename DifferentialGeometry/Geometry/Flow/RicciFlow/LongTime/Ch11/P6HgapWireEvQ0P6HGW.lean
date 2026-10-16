@@ -368,10 +368,11 @@ theorem hgapJ_loc_of_producers_q0kTD_J16 {P : OrientedThreeStage.{u}} {g : P.Met
   have hpos : (∀ n : ℕ, 0 < Cb Ctime₀ n ∧ Cb Ctime₀ n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
       (∀ n, 0 < ζ Ctime₀ n) ∧ (∀ n, 0 < δ₀ Ctime₀ n) ∧ 0 < a₀ :=
     ⟨fun n => hCb _ n, fun n => hζ _ n, fun n => hδ₀ _ n, ha₀⟩
-  have hT₀' : ∀ n, Classical.choose (diagonalPack_nom_CXKN (H := F.tower.history) records
-      (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n) (fun n => ζ Ctime₀ n)
-      (fun n => δ₀ Ctime₀ n) (fun n => m₀ Ctime₀ n) hpos.1 hpos.2.1 hpos.2.2.1 hpos.2.2.2
-      (fun _ => 0) hP5L hδq hanti) n ≤ T₀ n := fun n => by
+  have hpack := diagonalPack_nom_CXKN (H := F.tower.history) records
+    (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n) (fun n => ζ Ctime₀ n)
+    (fun n => δ₀ Ctime₀ n) (fun n => m₀ Ctime₀ n) hpos.1 hpos.2.1 hpos.2.2.1 hpos.2.2.2
+    (fun _ => 0) hP5L hδq hanti
+  have hT₀' : ∀ n, Classical.choose hpack n ≤ T₀ n := fun n => by
     have h := hT₀ n
     unfold lateThrJ8_P6WR2 at h
     simp only [eq_true hpos, dite_true] at h
@@ -387,11 +388,20 @@ theorem hgapJ_loc_of_producers_q0kTD_J16 {P : OrientedThreeStage.{u}} {g : P.Met
     (fun n s x => ObservedHistory.hpin_rescaled_of_records_P6HI F records ind c hc n s x) hDx
   have hJ14 := ObservedHistory.j14_of_depthExt_P6HA (haT := haT) seedTrace σ y R hsT has L hRpos
     hDx
-  obtain ⟨p, recordsK0, hcan, hδ, hacc, hrad, hord, hJ7b, hJ8, hpδ, hprc, hnom⟩ :=
-    Classical.choose_spec (diagonalPack_nom_CXKN (H := F.tower.history) records
-      (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n) (fun n => ζ Ctime₀ n)
-      (fun n => δ₀ Ctime₀ n) (fun n => m₀ Ctime₀ n) hpos.1 hpos.2.1 hpos.2.2.1 hpos.2.2.2
-      (fun _ => 0) hP5L hδq hanti) T₀ hT₀' ind
+  refine Exists.elim (Classical.choose_spec hpack T₀ hT₀' ind) ?_
+  intro p hspec
+  refine Exists.elim hspec ?_
+  intro recordsK0 hspec
+  have hcan := hspec.1
+  have hδ := hspec.2.1
+  have hacc := hspec.2.2.1
+  have hrad := hspec.2.2.2.1
+  have hord := hspec.2.2.2.2.1
+  have hJ7b := hspec.2.2.2.2.2.1
+  have hJ8 := hspec.2.2.2.2.2.2.1
+  have hpδ := hspec.2.2.2.2.2.2.2.1
+  have hprc := hspec.2.2.2.2.2.2.2.2.1
+  have hnom := hspec.2.2.2.2.2.2.2.2.2
   have hwin_le : ∀ n, T₀ n ≤ max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) := fun n => le_max_left _ _
   have hcanW : ∀ n i (hi : max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ) b,
       ((recordsK0 n i ((hwin_le n).trans hi)).static b).hasCanonicalWindow :=
@@ -411,7 +421,8 @@ theorem hgapJ_loc_of_producers_q0kTD_J16 {P : OrientedThreeStage.{u}} {g : P.Met
       (p n).recenterConstant * (p n).delta τ ≤ 1 / 2 := by
     have hrc : 0 < q.recenterConstant :=
       lt_of_lt_of_le (by norm_num : (0 : ℝ) < 4) q.recenterConstant_ge_four
-    obtain ⟨Tδ, hTδ⟩ := recenter_mul_delta_eventually_le_half hrc hδq
+    refine Exists.elim (recenter_mul_delta_eventually_le_half hrc hδq) ?_
+    intro Tδ hTδ
     refine ⟨Tδ, fun n τ hτ => ?_⟩
     rw [hprc n, hpδ n]
     exact hTδ τ hτ
@@ -441,8 +452,11 @@ theorem hgapJ_loc_of_producers_q0kTD_J16 {P : OrientedThreeStage.{u}} {g : P.Met
       ∀ (hi : max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ) h,
         (recordsK0 n i ((hwin_le n).trans hi)).nominalRadius h ≤ ε * q.neckRadius τ := by
     intro ε' hε'
-    obtain ⟨T, hT, hsm⟩ := hrcs ε' hε'
-    refine ⟨T, hT, fun τ hτ n i hit hi h => ?_⟩
+    refine Exists.elim (hrcs ε' hε') ?_
+    intro T hT
+    have hTpos := hT.1
+    have hsm := hT.2
+    refine ⟨T, hTpos, fun τ hτ n i hit hi h => ?_⟩
     rw [(hnom n i ((hwin_le n).trans hi)).1]
     exact hsm τ hτ (ind n) i hit h
   have hJ11' := hJ11 A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate

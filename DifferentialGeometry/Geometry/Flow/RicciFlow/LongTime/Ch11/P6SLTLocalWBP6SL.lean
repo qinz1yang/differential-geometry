@@ -79,9 +79,10 @@ theorem edist_chain_le_P6SLw {M : Type*} [TopologicalSpace M]
           riemannianEDistOf_triangle _ _ _ _
       _ ≤ ENNReal.ofReal (k * r₀) + ENNReal.ofReal r₀ := add_le_add h1 h2.le
       _ = ENNReal.ofReal (((k + 1 : ℕ) : ℝ) * r₀) := by
-          rw [← ENNReal.ofReal_add (by positivity) hr₀]
+          rw [← ENNReal.ofReal_add (mul_nonneg (Nat.cast_nonneg k) hr₀) hr₀]
+          congr 1
           push_cast
-          ring_nf
+          ring
 
 /-- rebase 链生成形成员（SliceRebase_P6L 的 `hU`）：`B(y, Rad/√R) ⊆ U`、`A + 1 ≤ Rad`、`R ≤ m`、
 `c ≤ 1/20` ⇒ `d(y, w) < A/√R` 时 `B(w, 4c/√(2m)) ⊆ U`。 -/
@@ -94,19 +95,21 @@ theorem rebase_ball_subset_P6SLw {M : Type*} [TopologicalSpace M]
       riemannianBallOf g w (2 * (2 * (c / Real.sqrt (2 * m)))) ⊆ U := by
   intro w hw v hv
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.mpr hR
-  have hs : Real.sqrt R ≤ Real.sqrt (2 * m) := Real.sqrt_le_sqrt (by linarith)
+  have hs : Real.sqrt R ≤ Real.sqrt (2 * m) :=
+    Real.sqrt_le_sqrt (by linarith only [hR, hRm])
   have hb : c / Real.sqrt (2 * m) ≤ c / Real.sqrt R := div_le_div_of_nonneg_left hc0.le hsR hs
   have hc' : c / Real.sqrt R ≤ (1 / 20) / Real.sqrt R := div_le_div_of_nonneg_right hc hsR.le
   refine mem_of_edist_le_of_lt_P6SLw g U y w v (a := A / Real.sqrt R)
     (b := 2 * (2 * (c / Real.sqrt (2 * m)))) (div_nonneg hA.le (Real.sqrt_nonneg R))
-    (by positivity) ?_ hUy hw.le hv
+    (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2)
+      (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) (div_nonneg hc0.le (Real.sqrt_nonneg _)))) ?_ hUy hw.le hv
   have hsum : A / Real.sqrt R + (1 / 20 + 1 / 20 + 1 / 20 + 1 / 20) / Real.sqrt R ≤
       Rad / Real.sqrt R := by
     rw [← add_div]
-    exact div_le_div_of_nonneg_right (by linarith) hsR.le
+    exact div_le_div_of_nonneg_right (by linarith only [hRad]) hsR.le
   have h4 : (1 / 20 + 1 / 20 + 1 / 20 + 1 / 20) / Real.sqrt R = 4 * ((1 / 20) / Real.sqrt R) := by
     ring
-  linarith
+  linarith only [hsum, h4, hb, hc']
 
 /-- rebase 链球成员（SL:73_P6L 的 `hchainUc`）：链距离 `k·r₀ ≤ N·r₀ ≤ 2A/√R + 2r₀`、
 `r₀ = c/(2√(2m)) ≤ (1/20)/√R`、`2A + 1 ≤ Rad` ⇒ `B(pc k, r₀) ⊆ B(y, Rad/√R) ⊆ U`。 -/
@@ -123,25 +126,27 @@ theorem chain_ball_subset_P6SLw {M : Type*} [TopologicalSpace M]
     ∀ k < Nc, ∀ w ∈ riemannianBallOf g (pc k) (c / (2 * Real.sqrt (2 * m))), w ∈ U := by
   intro k hk w hw
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.mpr hR
-  have hs : Real.sqrt R ≤ Real.sqrt (2 * m) := Real.sqrt_le_sqrt (by linarith)
+  have hs : Real.sqrt R ≤ Real.sqrt (2 * m) :=
+    Real.sqrt_le_sqrt (by linarith only [hR, hRm])
   have hm : 0 < Real.sqrt (2 * m) := hsR.trans_le hs
-  have hr₀ : 0 < c / (2 * Real.sqrt (2 * m)) := by positivity
+  have hr₀ : 0 < c / (2 * Real.sqrt (2 * m)) := div_pos hc0 (mul_pos two_pos hm)
   have hd := edist_chain_le_P6SLw g pc hr₀.le hchain k hk.le
   rw [hpc0] at hd
   have hkN : (k : ℝ) * (c / (2 * Real.sqrt (2 * m))) ≤
       (Nc : ℝ) * (c / (2 * Real.sqrt (2 * m))) :=
     mul_le_mul_of_nonneg_right (by exact_mod_cast hk.le) hr₀.le
   have hr₀le : c / (2 * Real.sqrt (2 * m)) ≤ (1 / 20) / Real.sqrt R := by
-    have h2 : Real.sqrt R ≤ 2 * Real.sqrt (2 * m) := by linarith
+    have h2 : Real.sqrt R ≤ 2 * Real.sqrt (2 * m) := by
+      linarith only [hsR, hs]
     calc _ ≤ c / Real.sqrt R := div_le_div_of_nonneg_left hc0.le hsR h2
       _ ≤ _ := div_le_div_of_nonneg_right hc hsR.le
   refine mem_of_edist_le_of_lt_P6SLw g U y (pc k) w (a := (k : ℝ) * (c / (2 * Real.sqrt (2 * m))))
-    (b := c / (2 * Real.sqrt (2 * m))) (by positivity) hr₀.le ?_ hUy hd hw
+    (b := c / (2 * Real.sqrt (2 * m))) (mul_nonneg (Nat.cast_nonneg k) hr₀.le) hr₀.le ?_ hUy hd hw
   have hsum : 2 * (A / Real.sqrt R) + 3 * ((1 / 20) / Real.sqrt R) ≤ Rad / Real.sqrt R := by
     rw [show 2 * (A / Real.sqrt R) + 3 * ((1 / 20) / Real.sqrt R) =
       (2 * A + 3 / 20) / Real.sqrt R by ring]
-    exact div_le_div_of_nonneg_right (by linarith) hsR.le
-  linarith
+    exact div_le_div_of_nonneg_right (by linarith only [hRad]) hsR.le
+  linarith only [hkN, hNc, hr₀le, hsum]
 
 /-- TP:97_P6L 的 `hU` 来源：`d_s(y, x) < A/√R`、`R ≤ Q`、`B_s(y, Rad/√R) ⊆ U`、`A + Rtp ≤ Rad`
 ⇒ `B_{Q·L}(x, Rtp) ⊆ U`（scaled 球换端点度量球，`riemannianBallOf_scaleMetric`）。 -/
@@ -167,11 +172,12 @@ theorem scaled_ball_subset_of_base_ball_P6SLw {P : OrientedThreeStage.{u}} {a s 
   have hle : Rtp / Real.sqrt Q ≤ Rtp / Real.sqrt R :=
     div_le_div_of_nonneg_left hRtp hsR (Real.sqrt_le_sqrt hRQ)
   refine mem_of_edist_le_of_lt_P6SLw _ U y x.val w.val (a := Ar / Real.sqrt R)
-    (b := Rtp / Real.sqrt Q) (by positivity) (by positivity) ?_ hUy hxy.le hw'
+    (b := Rtp / Real.sqrt Q) (div_nonneg hAr (Real.sqrt_nonneg R))
+      (div_nonneg hRtp (Real.sqrt_nonneg Q)) ?_ hUy hxy.le hw'
   have hsum : Ar / Real.sqrt R + Rtp / Real.sqrt R ≤ Rad / Real.sqrt R := by
     rw [← add_div]
     exact div_le_div_of_nonneg_right hRad hsR.le
-  linarith
+  linarith only [hsum, hle]
 
 theorem rebase_lam_bound_P6SLw {A K Q R r₀ L : ℝ} (hA : 0 < A) (hK : 1 ≤ K) (hR : 0 < R)
     (hRQ : R ≤ Q) (hQK : Q ≤ K * R) (hL : 0 < L) (hr₀ : r₀ = L / (2 * Real.sqrt (2 * Q)))
@@ -183,16 +189,19 @@ theorem rebase_lam_bound_P6SLw {A K Q R r₀ L : ℝ} (hA : 0 < A) (hK : 1 ≤ K
   have h1 : A / Real.sqrt R ≤ A * Real.sqrt K / Real.sqrt Q := by
     rw [div_le_div_iff₀ hsR hsQ]
     have : Real.sqrt Q ≤ Real.sqrt K * Real.sqrt R := by
-      rw [← Real.sqrt_mul (by linarith)]
+      rw [← Real.sqrt_mul (by linarith only [hK])]
       exact Real.sqrt_le_sqrt hQK
-    nlinarith
+    exact (mul_le_mul_of_nonneg_left this hA.le).trans_eq
+      (mul_assoc A (Real.sqrt K) (Real.sqrt R)).symm
   have h2 : 2 * r₀ ≤ L / Real.sqrt Q := by
     rw [hr₀]
-    have h2Q : Real.sqrt Q ≤ Real.sqrt (2 * Q) := Real.sqrt_le_sqrt (by linarith)
+    have h2Q : Real.sqrt Q ≤ Real.sqrt (2 * Q) :=
+      Real.sqrt_le_sqrt (by linarith only [hQ])
     rw [show 2 * (L / (2 * Real.sqrt (2 * Q))) = L / Real.sqrt (2 * Q) by field_simp]
     exact div_le_div_of_nonneg_left hL.le hsQ h2Q
   calc (N : ℝ) * r₀ ≤ 2 * (A / Real.sqrt R) + 2 * r₀ := hN
-    _ ≤ 2 * (A * Real.sqrt K / Real.sqrt Q) + L / Real.sqrt Q := by linarith
+    _ ≤ 2 * (A * Real.sqrt K / Real.sqrt Q) + L / Real.sqrt Q := by
+      linarith only [h1, h2]
     _ = (2 * A * Real.sqrt K + L) / Real.sqrt Q := by ring
 
 /-- **SL-late 消费的局部化（`_P6SL`，PROVED）**：`chain_traces_of_not_capWindowPoint_of_incomingSlab_late_P6N`
@@ -282,14 +291,14 @@ theorem RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_l
     have hmM : max qcan ((G.closedPrefix t ht hts).flow.scalar t z) ≤ M := max_le hq hzM
     have h1' : (t - v) * max qcan ((G.closedPrefix t ht hts).flow.scalar t z) ≤
         τ * max qcan ((G.closedPrefix t ht hts).flow.scalar t z) :=
-      mul_le_mul_of_nonneg_right (by linarith) hm0
+      mul_le_mul_of_nonneg_right (by linarith only [hv]) hm0
     have h2' : τ * max qcan ((G.closedPrefix t ht hts).flow.scalar t z) ≤ τ * M :=
       mul_le_mul_of_nonneg_left hmM hτ0
     have h3 : τ * M ≤ θ / 4 := by
       have h4' := h4
       rw [show 4 * M * τ = 4 * (τ * M) by ring] at h4'
-      linarith
-    linarith
+      linarith only [h4']
+    linarith only [h1', h2', h3, hcB]
   exact RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_late_P6N H hend G hG
     ht hts records hcan hscale hacc hphi (t - τ) (hTa.trans haτ)
     (fun j v hv w => hpinch j v ⟨hv.1, haτ.trans hv.2⟩ w)
@@ -493,8 +502,10 @@ theorem false_of_terminal_counterexamples_window_local_P6SL {ε : ℝ}
       (G n).flow.scalar (t n) (z n)) : False := by
   have hK1 : 1 ≤ K := hK ▸ le_max_right _ _
   have hn0 (n : ℕ) : (0 : ℝ) ≤ n := n.cast_nonneg
-  have hRpos (n : ℕ) : 0 < (G n).flow.scalar (t n) (y n) := by linarith [hΛ n, hn0 n]
-  have hBwpos (n : ℕ) : 0 < Bw n := by linarith [hBw1 n, hn0 n]
+  have hRpos (n : ℕ) : 0 < (G n).flow.scalar (t n) (y n) := by
+    linarith only [hΛ n, hn0 n, hK1]
+  have hBwpos (n : ℕ) : 0 < Bw n := by
+    linarith only [hBw1 n, hn0 n]
   have hBwlim : Tendsto Bw atTop atTop := tendsto_atTop_mono hBw1
     (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
   let a : ℕ → ℝ := fun n => t n - Bw n / (G n).flow.scalar (t n) (y n)
@@ -509,24 +520,27 @@ theorem false_of_terminal_counterexamples_window_local_P6SL {ε : ℝ}
     refine max_le ?_ ?_
     · have h1 : K * (G n).flow.scalar (t n) (y n) ≤
           ((n : ℝ) + K + 1) * (G n).flow.scalar (t n) (y n) :=
-        mul_le_mul_of_nonneg_right (by linarith [hn0 n]) (hRpos n).le
-      linarith [hbad n, hqK n]
+        mul_le_mul_of_nonneg_right (by linarith only [hn0 n])
+          (hRpos n).le
+      linarith only [h1, hbad n, hqK n]
     · have h2 : (G n).flow.scalar (t n) (y n) ≤
           ((n : ℝ) + K + 1) * (G n).flow.scalar (t n) (y n) :=
-        le_mul_of_one_le_left (hRpos n).le (by linarith [hn0 n])
-      linarith [hbad n]
+        le_mul_of_one_le_left (hRpos n).le (by first | linarith only [hn0 n, hK1] | linarith [hn0 n])
+      linarith only [h2, hbad n]
   have hlpr := localPropagationRadius_pos Cgrad.coe_nonneg
   have hlpr' := localPropagationRadius_le Cgrad.coe_nonneg
   have hsR (n : ℕ) : 0 < Real.sqrt ((G n).flow.scalar (t n) (y n)) := Real.sqrt_pos.mpr (hRpos n)
   have hsRm (n : ℕ) : Real.sqrt ((G n).flow.scalar (t n) (y n)) ≤
       Real.sqrt (2 * max (q n) ((G n).flow.scalar (t n) (y n))) :=
-    Real.sqrt_le_sqrt (by linarith [le_max_right (q n) ((G n).flow.scalar (t n) (y n)), hRpos n])
+    Real.sqrt_le_sqrt (by
+      linarith only [le_max_right (q n) ((G n).flow.scalar (t n) (y n)), hRpos n])
   have hsRm' (n : ℕ) : Real.sqrt ((G n).flow.scalar (t n) (y n)) ≤
       Real.sqrt (max (q n) ((G n).flow.scalar (t n) (y n))) :=
     Real.sqrt_le_sqrt (le_max_right _ _)
   have hRadA : A + 1 ≤ Rad := by
-    have : 0 ≤ 2 * A * Real.sqrt K := by positivity
-    linarith
+    have : 0 ≤ 2 * A * Real.sqrt K :=
+      mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hA.le) (Real.sqrt_nonneg K)
+    linarith only [hRad, this, hA.le]
   have hUreb (n : ℕ) := rebase_ball_subset_P6SLw ((G n).flow.base.metric (t n)) (U n) (y n) hA
     (hRpos n) (le_max_right (q n) ((G n).flow.scalar (t n) (y n))) hlpr hlpr' hRadA (hUy n)
   choose xc Nc pc hxc hxy hpc0 hpcN hchainc hMc hNc using fun n =>
@@ -549,12 +563,12 @@ theorem false_of_terminal_counterexamples_window_local_P6SL {ε : ℝ}
       max (q n) ((G n).flow.scalar (t n) (y n)) := hxc n
   have hQ1 (n : ℕ) : 1 ≤ (Asl n).flow.scalar (t n) (x n).val := by
     rw [hxQ n]
-    linarith [hQy n, hΛ n, hn0 n]
+    linarith only [hQy n, hΛ n, hn0 n, hK1]
   have hlp := localPropagationRadius_pos Cgrad.coe_nonneg
   have hr₀ (n : ℕ) : 0 < localPropagationRadius Cgrad /
       (2 * Real.sqrt (2 * max (q n) ((G n).flow.scalar (t n) (y n)))) := by
     have : 0 < max (q n) ((G n).flow.scalar (t n) (y n)) := (hq n).trans_le (le_max_left _ _)
-    positivity
+    exact div_pos hlp (mul_pos two_pos (Real.sqrt_pos.mpr (by linarith only [this])))
   have hlamc (n : ℕ) : ∑ k ∈ Finset.range (Nc n), (fun _ : ℕ => localPropagationRadius Cgrad /
       (2 * Real.sqrt (2 * max (q n) ((G n).flow.scalar (t n) (y n))))) k ≤
       (2 * A * Real.sqrt K + localPropagationRadius Cgrad) /
@@ -562,8 +576,9 @@ theorem false_of_terminal_counterexamples_window_local_P6SL {ε : ℝ}
     rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, hxQ n]
     exact rebase_lam_bound_P6SLw hA hK1 (hRpos n) (hQy n) (hQK n) hlp rfl (hNc n)
   have hRad2 : 2 * A + 1 ≤ Rad := by
-    have : 0 ≤ 2 * A * Real.sqrt K := by positivity
-    linarith
+    have : 0 ≤ 2 * A * Real.sqrt K :=
+      mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hA.le) (Real.sqrt_nonneg K)
+    linarith only [hRad, this, hA.le]
   have hchainUc (n : ℕ) := chain_ball_subset_P6SLw ((G n).flow.base.metric (t n)) (U n) (y n)
     (pc n) (hRpos n) (le_max_right (q n) ((G n).flow.scalar (t n) (y n))) hlpr hlpr' (hpc0 n)
     (hchainc n) (hNc n) hRad2 (hUy n)
@@ -577,33 +592,37 @@ theorem false_of_terminal_counterexamples_window_local_P6SL {ε : ℝ}
     (fun _ => localPropagationRadius Cgrad /
       (2 * Real.sqrt (2 * max (q n) ((G n).flow.scalar (t n) (y n))))) (hpc0 n)
     (fun _ _ => hr₀ n) (hchainc n) (hchainUc n) (hMc n) (hlamc n)
-  have hRad3 : A + (2 * A * Real.sqrt K + 3) ≤ Rad := by linarith
+  have hRad3 : A + (2 * A * Real.sqrt K + 3) ≤ Rad := by
+    linarith only [hRad, hA.le]
   have hUTP (n : ℕ) := scaled_ball_subset_of_base_ball_P6SLw (Asl n)
     (zero_lt_one.trans_le (hQ1 n)) (hRpos n)
     (by rw [hxQ n]; exact le_max_right _ _) (x n) (y n) (U n) (hxy n) hA.le
-    (by positivity : (0 : ℝ) ≤ 2 * A * Real.sqrt K + 3) hRad3 (hUy n)
-  have hlam : 0 ≤ 2 * A * Real.sqrt K + localPropagationRadius Cgrad := by positivity
+    (add_nonneg (mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hA.le)
+      (Real.sqrt_nonneg K)) (by norm_num : (0 : ℝ) ≤ 3)) hRad3 (hUy n)
+  have hlam : 0 ≤ 2 * A * Real.sqrt K + localPropagationRadius Cgrad :=
+    add_nonneg (mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hA.le)
+      (Real.sqrt_nonneg K)) hlp.le
   have hDn' : Tendsto Dn atTop atTop := hDn
   have hQlim : Tendsto (fun n => (Asl n).flow.scalar (t n) (x n).val) atTop atTop := by
     refine tendsto_atTop_mono (fun n => ?_)
       (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
     rw [hxQ n]
-    linarith [hQy n, hΛ n, hK1]
+    linarith only [hQy n, hΛ n, hK1]
   have htime : Tendsto (fun n => (Asl n).flow.scalar (t n) (x n).val * t n) atTop atTop := by
     refine tendsto_atTop_mono (fun n => ?_)
       (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
     have ht0 : 0 ≤ t n := ((H n).toHistory.time_nonneg _).trans (ht n).le
     rw [hxQ n]
     have := mul_le_mul_of_nonneg_right (hQy n) ht0
-    linarith [hΛt n, hK1]
+    linarith only [this, hΛt n, hK1]
   have hσQ (n : ℕ) : 1 ≤ ρ n * Real.sqrt ((Asl n).flow.scalar (t n) (x n).val) := by
     have h1 : 1 ≤ ρ n * Real.sqrt ((G n).flow.scalar (t n) (y n)) :=
-      le_trans (by linarith [hn0 n]) (hρ n)
+      le_trans (by linarith only [hn0 n, hK1]) (hρ n)
     have hρpos : 0 ≤ ρ n := by
       by_contra hneg
       have := mul_nonpos_of_nonpos_of_nonneg (not_le.mp hneg).le
         (Real.sqrt_nonneg ((G n).flow.scalar (t n) (y n)))
-      linarith
+      linarith only [h1, this]
     rw [hxQ n]
     exact h1.trans (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (hQy n)) hρpos)
   have hQa : Tendsto (fun n => (Asl n).flow.scalar (t n) (x n).val * (t n - a n)) atTop atTop := by
@@ -641,18 +660,23 @@ theorem false_of_terminal_counterexamples_window_local_P6SL {ε : ℝ}
         have h24 : 24 * ((G n).flow.scalar (t n) (y n) * τ) ≤ 4 * M * τ := by
           calc 24 * ((G n).flow.scalar (t n) (y n) * τ)
               = 4 * (6 * (G n).flow.scalar (t n) (y n) * τ) := by ring
-            _ ≤ 4 * (M * τ) := by linarith
+            _ ≤ 4 * (M * τ) := by linarith only [h6]
             _ = 4 * M * τ := by ring
         rw [mul_comm]
-        linarith [hBwθ n]
+        first | linarith only [h24, h4, hBwθ n, mul_nonneg (hRpos n).le hτ0] | linarith [hBwθ n]
       have haτ : a n ≤ t n - τ := by
         have : τ ≤ Bw n / (G n).flow.scalar (t n) (y n) := (le_div_iff₀ (hRpos n)).mpr hτB
         change t n - Bw n / (G n).flow.scalar (t n) (y n) ≤ t n - τ
-        linarith
+        linarith only [this]
       exact htr n N pp δ M τ (h0.trans (hpcN n).symm) hδ hUm hch hb hKc' (by
           have := le_max_left (q n) ((G n).flow.scalar (t n) (y n))
-          linarith) h1 hτ0 hτt haτ hC h4 hDD)
-    (2 * A * Real.sqrt K + 1) (by positivity) (by linarith)
+          first | linarith only [hKc', this, h1] | linarith) h1 hτ0 hτt haτ hC h4 hDD)
+    (2 * A * Real.sqrt K + 1)
+    (by
+      have h2AK : (0 : ℝ) ≤ 2 * A * Real.sqrt K :=
+        mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hA.le) (Real.sqrt_nonneg K)
+      linarith only [h2AK])
+    (by linarith only [hRad, hA.le])
   obtain ⟨n, hn, hnB⟩ := (hB.and (eventually_gt_atTop ⌈B * K⌉₊)).exists
   let z' : ((Asl n).restrictIncoming le_rfl (Asl n).lt le_rfl).terminalRegularOpen :=
     ⟨z n, hU n (z n)⟩
@@ -661,7 +685,7 @@ theorem false_of_terminal_counterexamples_window_local_P6SL {ε : ℝ}
   have hsy : 0 < Real.sqrt ((G n).flow.scalar (t n) (y n)) := Real.sqrt_pos.mpr (hRpos n)
   have hratio : Real.sqrt ((Asl n).flow.scalar (t n) (x n).val) ≤
       Real.sqrt K * Real.sqrt ((G n).flow.scalar (t n) (y n)) := by
-    rw [← Real.sqrt_mul (by linarith), hxQ n]
+    rw [← Real.sqrt_mul (by linarith only [hK1]), hxQ n]
     exact Real.sqrt_le_sqrt (hQK n)
   have hxz : riemannianEDistOf ((G n).flow.base.metric (t n)) (xc n) (z n) <
       ENNReal.ofReal (2 * (A / Real.sqrt ((G n).flow.scalar (t n) (y n)))) := by
@@ -676,7 +700,8 @@ theorem false_of_terminal_counterexamples_window_local_P6SL {ε : ℝ}
       _ = ENNReal.ofReal (2 * (A / Real.sqrt ((G n).flow.scalar (t n) (y n)))) := by
           rw [← ENNReal.ofReal_add (div_nonneg hA.le (Real.sqrt_nonneg _))
             (div_nonneg hA.le (Real.sqrt_nonneg _))]
-          ring_nf
+          congr 1
+          ring
   have hdist : riemannianEDistOf (scaleMetric ((Asl n).flow.scalar (t n) (x n).val)
       (zero_lt_one.trans_le (hQ1 n))
       ((Asl n).endpointTerminalLimitMetric _).metric) (x n) z' <
@@ -696,11 +721,15 @@ theorem false_of_terminal_counterexamples_window_local_P6SL {ε : ℝ}
             (2 * (A / Real.sqrt ((G n).flow.scalar (t n) (y n)))) =
             2 * A * (Real.sqrt ((Asl n).flow.scalar (t n) (x n).val) /
               Real.sqrt ((G n).flow.scalar (t n) (y n))) by ring]
-          apply mul_le_mul_of_nonneg_left _ (by positivity)
+          apply mul_le_mul_of_nonneg_left _
+            (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hA.le)
           rw [div_le_iff₀ hsy]
           exact hratio
       _ < ENNReal.ofReal (2 * A * Real.sqrt K + 1) :=
-          (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by linarith)
+          (ENNReal.ofReal_lt_ofReal_iff (by
+            have h2AK : (0 : ℝ) ≤ 2 * A * Real.sqrt K :=
+              mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hA.le) (Real.sqrt_nonneg K)
+            linarith only [h2AK])).mpr (lt_add_one _)
   have hle := hn z' hdist
   have hscal : metricScalarAt ((Asl n).endpointTerminalLimitMetric _).metric z' =
       (G n).flow.scalar (t n) (z n) :=
@@ -717,10 +746,15 @@ theorem false_of_terminal_counterexamples_window_local_P6SL {ε : ℝ}
         B * (K * (G n).flow.scalar (t n) (y n)) := mul_le_mul_of_nonneg_left hQKn hB0
     have h2 : B * K * (G n).flow.scalar (t n) (y n) ≤ n * (G n).flow.scalar (t n) (y n) :=
       mul_le_mul_of_nonneg_right hceil hRyn.le
-    linarith [mul_nonneg (zero_le_one.trans hK1) hRyn.le]
+    first
+      | linarith only [h1, h2, mul_nonneg (zero_le_one.trans hK1) hRyn.le]
+      | linarith [mul_nonneg (zero_le_one.trans hK1) hRyn.le]
   · have h1 : B * max (q n) ((G n).flow.scalar (t n) (y n)) ≤ 0 :=
-      mul_nonpos_of_nonpos_of_nonneg hB0.le (by linarith [hQy n])
-    linarith [mul_nonneg (zero_le_one.trans hK1) hRyn.le, mul_nonneg hn1 hRyn.le]
+      mul_nonpos_of_nonpos_of_nonneg hB0.le
+        (by linarith only [hQy n, hRyn])
+    first
+      | linarith only [h1, mul_nonneg hn1 hRyn.le]
+      | linarith [mul_nonneg (zero_le_one.trans hK1) hRyn.le, mul_nonneg hn1 hRyn.le]
 
 /-- **SLT:249 窗口形的局部孪生（`_P6SL`，PROVISIONAL[`hTPloc`]）**：P6WB:515 逐字，∃ 常数多 `c`（取 `= Bw`），
 `hslabs` 多 guard `(t − v)·max(q, R(t, z)) ≤ c`。SL-late 消费已局部化（PROVED，见 P6WB:201 孪生）；剩 TP 消费 =
@@ -893,11 +927,11 @@ theorem
       min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) := by
     unfold coneAccuracy at hεle
     have h := (le_div_iff₀ (by norm_num : (0 : ℝ) < 13000 * 13000)).mp hεle
-    linarith
+    linarith only [h]
   have hTE := StandardCap.transitionEnd_pos
   have hn0 (n : ℕ) : (0 : ℝ) ≤ n := n.cast_nonneg
   have hDn (n : ℕ) : StandardCap.transitionEnd < StandardCap.transitionEnd + 1 + n := by
-    linarith [hn0 n]
+    linarith only [hn0 n, hTE]
   have hK1 : (1 : ℝ) ≤ max Cq 1 := le_max_right _ _
   choose ε₀ hε₀ hsc using fun n : ℕ =>
     exists_presented_cap_scalar_lower_bound_of_canonical_window_core.{u}
@@ -909,12 +943,13 @@ theorem
     hcon ((n : ℝ) + max Cq 1 + 1) ((n : ℝ) + max Cq 1 + 1) (StandardCap.transitionEnd + 1 + n)
       (StandardCap.transitionEnd + 1 + n) (min (1 / 2) (ε₀ n))
       (3 * A + 2 * A * Real.sqrt (max Cq 1) + 4) ((n : ℝ) + 1 + θ) ((n : ℝ) + 1 + θ)
-      (by linarith [hn0 n]) (by linarith [hn0 n]) (hDn n) le_rfl
-      (lt_min (by norm_num) (hε₀ n)) (by linarith [hn0 n]) (by linarith [hn0 n])
-  have hradius (n : ℕ) : StandardCap.transitionEnd + 1 + n ≤ (p n).modelRadius := by
-    exact hRrad n
-  have hacc (n : ℕ) : (p n).modelAccuracy ≤ 1 / 2 := by
-    exact (hζ n).trans (min_le_left _ _)
+      (by linarith only [hn0 n, hK1])
+      (by linarith only [hn0 n, hK1]) (hDn n) le_rfl
+      (lt_min (by norm_num) (hε₀ n))
+      (by linarith only [hn0 n, hθ])
+      (by linarith only [hn0 n, hθ])
+  have hradius (n : ℕ) : StandardCap.transitionEnd + 1 + n ≤ (p n).modelRadius := hRrad n
+  have hacc (n : ℕ) : (p n).modelAccuracy ≤ 1 / 2 := (hζ n).trans (min_le_left _ _)
   have hscale (n : ℕ) (i : Fin (H n).eventCount) (hi : T₀ n ≤ (H n).time i.succ)
       (b : ((H n).toHistory.event i).RetainedBoundaryIndex) (w : ThreeBall) :
       ((records n i hi).static b).neck.scale / 2 ≤
@@ -926,7 +961,9 @@ theorem
       (G n).flow.scalar := scalar_timeRestrict _ _
   refine false_of_terminal_counterexamples_window_local_P6SL hTPloc heps hκ hphi hA hθ rfl
     (fun n => StandardCap.transitionEnd + 1 + n) ?_ (fun n => (n : ℝ) + 1 + θ)
-    (fun n => by linarith) (fun n => by linarith [hn0 n]) H hend s G hG records hcan hscale hacc
+    (fun n => by linarith only [hθ])
+    (fun n => by linarith only [hn0 n])
+    H hend s G hG records hcan hscale hacc
     hradius t ht hts y q ρ hq hqy hΛ hΛt hT0 U le_rfl hUy hW
     (fun n j first hf z hz B v hv hav hg hR => hslabs n j first hf z hz B v hv hav
       (by rw [hAG n] at hg; exact hg) hR) hder hgrad hpinch hpinchG hnc

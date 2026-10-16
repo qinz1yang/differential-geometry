@@ -985,9 +985,10 @@ theorem hgapJF8_locCR_of_producers_J16_FS_CH2 {P : OrientedThreeStage.{u}} {g : 
   obtain ⟨Phi, hPhi, hphi⟩ :=
     Perelman.exists_admissiblePinchingFunction_phiAlmostNonnegative_of_fixedHamiltonIveyRegion.{u}
       (a₀ := 1) one_pos
-  have hT₀' : ∀ n, Classical.choose (diagonalPack_nom_CXKN (H := F.tower.history) records
+  let pack := diagonalPack_nom_CXKN (H := F.tower.history) records
       (fun n => 1 / ((n : ℝ) + 1) ^ 2) Rn ζ δ₀ m₀ (fun n => ⟨by positivity, le_rfl⟩)
-      hζ hδ₀ ha₀ (fun _ => 0) hP5L hδq hanti) n ≤ T₀ n := hT₀
+      hζ hδ₀ ha₀ (fun _ => 0) hP5L hδq hanti
+  have hT₀' : ∀ n, Classical.choose pack n ≤ T₀ n := hT₀
   intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
     hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
     hQρ hroom hball hdistσ hfin hlt
@@ -998,9 +999,8 @@ theorem hgapJF8_locCR_of_producers_J16_FS_CH2 {P : OrientedThreeStage.{u}} {g : 
   clear hOpenF8J
   -- D-7：records / J4 / J5 / J8 取 KNOM 的一次 `choose_spec`（固定档 ζ = δ₀ = 1/(n+1)、Rn = n+1、m₀ = n+2）
   obtain ⟨p, recordsK0, hcan0, hδT, haccT, hradT, hordT, -, hJ80, -, -, hnom⟩ :=
-    Classical.choose_spec (diagonalPack_nom_CXKN (H := F.tower.history) records
-      (fun n => 1 / ((n : ℝ) + 1) ^ 2) Rn ζ δ₀ m₀ (fun n => ⟨by positivity, le_rfl⟩)
-      hζ hδ₀ ha₀ (fun _ => 0) hP5L hδq hanti) T₀ hT₀' ind
+    Classical.choose_spec pack T₀ hT₀' ind
+  clear hT₀ hT₀' pack hP5L
   -- 元组档 ⇒ 固定 1/(n+1) 档（供 hJ11F / hJ15F / hdistC 等下游使用）
   have hδ := fun n i hi => (hδT n i hi).trans (hδ₀le n)
   have hacc := fun n => (haccT n).trans (hζle n)
@@ -1022,7 +1022,9 @@ theorem hgapJF8_locCR_of_producers_J16_FS_CH2 {P : OrientedThreeStage.{u}} {g : 
   have hJ6N : ∀ (n : ℕ) i hi b, max ((n : ℝ) + 1) (Nf n) * max (((n : ℝ) + 1) / c n)
       (max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹) ≤
       ((recordsK n i hi).static b).neck.scale :=
-    j6N_of_recent_aSeed_FS records hrcs hanti hδq ind Nf hTrN hT₀Λ hT₀l hc hTnoEq
+    j6N_of_recent_aSeed_FS (T₀ := T₀) (c := c) (aS := fun k => (aSeed k : ℝ))
+      (Tn := fun k => (Tn k : ℝ)) (Tno := fun k => (Tno k : ℝ))
+      records hrcs hanti hδq ind Nf hTrN hT₀Λ hT₀l hc hTnoEq
       (fun k => (Tno k).2.1) (fun k => htime k) hclock hRr (R := R)
       (fun k => by
         have := sel_orig_of_rescale_P6KT2c q (hc k) (Tno := (Tno k : ℝ)) (hQρ k)
@@ -1034,7 +1036,6 @@ theorem hgapJF8_locCR_of_producers_J16_FS_CH2 {P : OrientedThreeStage.{u}} {g : 
       ((recordsK n i hi).static b).neck.scale := fun n i hi b =>
     le_trans (mul_le_mul_of_nonneg_right (le_max_left _ _)
       (le_trans (div_nonneg (Nat.cast_add_one_pos n).le (hc n).le) (le_max_left _ _))) (hJ6N n i hi b)
-  have hCWS := hK p recordsK hcan hδT haccT hradT hordT hJ8 hwit hJ6N
   obtain ⟨κd, hκd, hvolO⟩ :=
     hJ11F8 A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm
     hT₀l    seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ
@@ -1051,8 +1052,6 @@ theorem hgapJF8_locCR_of_producers_J16_FS_CH2 {P : OrientedThreeStage.{u}} {g : 
   have hpin : ∀ n (τ' : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt τ').Carrier),
       InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage τ') τ') (0 + τ') x :=
     fun n => (Ho n).toHistory.hpin_rescale_P6X3 (hc n) (records (ind n)) ha₀ (hHI (ind n))
-  have hJ16 := ObservedHistory.j16_of_depthExt_HI_J16 Kh Tn aSeed σ haT hsT has pT seedTrace
-    y R L hRpos hRr h1 hwin (fun _ => 0) (fun _ => le_rfl) hpin hDx
   have hpinL : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop,
       ∀ (v : Icc (0 : ℝ) (Kh n).horizon), v ≤ σ n → (σ n : ℝ) - T / R n ≤ v →
       ∀ x : ((Kh n).stageAt v).Carrier, ∃ a : ℝ, 1 ≤ a ∧
@@ -1075,8 +1074,10 @@ theorem hgapJF8_locCR_of_producers_J16_FS_CH2 {P : OrientedThreeStage.{u}} {g : 
       _ ≤ R n * ((σ n : ℝ) - T / R n) :=
         mul_le_mul_of_nonneg_left ha1 (hRpos n).le
   -- event `hclosG` ⇐ J16 `hscalU` + first exit（同 jointD）
-  have hclosG := hclosG_of_firstExit_P6M4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
-    (fun _ => 1) hL hsm hclock hRr1 hwin hlateR le_rfl hpin hJ16
+  have hclosG := hclosG_of_firstExit_P6M4 (a₀ := 0) Kh Tn aSeed σ haT hsT has pT seedTrace y R L
+    hRpos (fun _ => 1) hL hsm hclock hRr1 hwin hlateR le_rfl hpin
+    (ObservedHistory.j16_of_depthExt_HI_J16 Kh Tn aSeed σ haT hsT has pT seedTrace
+      y R L hRpos hRr h1 hwin (fun _ => 0) (fun _ => le_rfl) hpin hDx)
   -- 条件形 `hdistC`（FINALQ G1）：`R ≤ Q`、`2 < Tn`（原尺度 `2 r² < Tno`）、其余为 ∃ 元组自有数据
   have hRQ : ∀ n, R n ≤ c n * max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹ := by
     intro n
@@ -1089,7 +1090,12 @@ theorem hgapJF8_locCR_of_producers_J16_FS_CH2 {P : OrientedThreeStage.{u}} {g : 
     change 2 * (1 : ℝ) ^ 2 < (Tno n : ℝ) / c n
     rw [lt_div_iff₀ (hc n)]
     simpa only [one_pow, mul_one] using htime n
-  have hdistC := hdistC_final_of_scaleK_P6FQ (K := K) σ y R hfin hRpos (fun n => (hlt n).le) Tn
+  have hdistC := hdistC_final_of_scaleK_P6FQ (K := K)
+    (pF := fun n => q.rescale_P6N (c n) (hc n)) (a₀ := fun n => a₀ / c n)
+    (p := fun n => (p n).rescale_P6N (c n) (hc n))
+    (T₀ := fun n => max 1 (c n * (aSeed n : ℝ) / c n))
+    (Q := fun n => c n * max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹)
+    σ y R hfin hRpos (fun n => (hlt n).le) Tn
     aSeed haT hsT has pT seedTrace L hL hroom htimeT hsm hclock hwin
     (fun n i => (records (ind n) i).rescale_P6M (c n) (hc n)) (fun n => div_pos ha₀ (hc n))
     (fun n => (Ho n).hHI_rescale_P6X3 (hc n) (hHI (ind n)))
@@ -1129,7 +1135,8 @@ theorem hgapJF8_locCR_of_producers_J16_FS_CH2 {P : OrientedThreeStage.{u}} {g : 
         (fun _ ht0 htK => GC.LongTime.Ch11.ceil_of_antitone_P6KT2 hanti
           (fun t ht => q.neckRadius_pos t ht) (le_max_right _ _) ht0 htK.le) hK') hK,
     fun n => max_le (h1 n) (by rw [div_le_iff₀ (hc n)]; exact le_of_eq (mul_comm _ _)),
-    hCWS, ⟨κd, hκd, hvolK_of_orig_P6CK (Ho := Ho) (c := c) hc σ y R hRpos hvolO⟩,
+    hK p recordsK hcan hδT haccT hradT hordT hJ8 hwit hJ6N,
+    ⟨κd, hκd, hvolK_of_orig_P6CK (Ho := Ho) (c := c) hc σ y R hRpos hvolO⟩,
     ⟨1, one_pos, hpinL⟩, hdistC, ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩, hclosG, hclosGF⟩
 
 end ObservedHistory

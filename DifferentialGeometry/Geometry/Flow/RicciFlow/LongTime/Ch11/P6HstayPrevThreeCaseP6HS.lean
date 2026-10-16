@@ -39,6 +39,17 @@ universe u
 
 namespace ObservedHistory
 
+-- Local instance helpers (optimization only): `metricScalarAt`/`riemannianEDistOf` demand
+-- `IsManifold ThreeModel 1` and `IsManifold ThreeModel ∞` for `(H.stage k).Carrier`. Without a
+-- syntactic match the level-1 search goes through `IsManifold.of_le` with an unresolved source
+-- level and explores every `IsManifold` instance in the environment (~1-3s per occurrence).
+-- These are scoped local instances: no declaration, statement, attribute or exported API changes.
+private local instance stageSmoothInf (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
+    IsManifold ThreeModel ∞ (H.stage k).Carrier := inferInstance
+
+private local instance stageSmoothOne (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
+    IsManifold ThreeModel 1 (H.stage k).Carrier := IsManifold.of_le (n := ∞) (by decide)
+
 /-- trace 起止指标同时搬运（`_P6HS`，PROVED）。 -/
 theorem exists_trace_transport2_P6HS {H : ObservedHistory.{u}} {f f' l l' : Fin (H.eventCount + 1)}
     {hle : f ≤ l} (hle' : f' ≤ l') {x : (H.stage l).Carrier} (x' : (H.stage l').Carrier)

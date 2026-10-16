@@ -329,11 +329,11 @@ private theorem existsUnique_isometry_of_normalized_cover_data
     have hgball (x : M) (r : ℝ) : riemannianBallOf gN x r = Metric.ball x r := by
       ext y
       change riemannianEDistOf gN x y < ENNReal.ofReal r ↔ dist y x < r
-      rw [← SmoothRiemannianMetric.toPseudoMetricSpace_edist gN, edist_lt_ofReal, dist_comm]
+      simpa only [← SmoothRiemannianMetric.toPseudoMetricSpace_edist gN, edist_lt_ofReal, dist_comm]
     have hhball (x : N) (r : ℝ) : riemannianBallOf hN x r = Metric.ball x r := by
       ext y
       change riemannianEDistOf hN x y < ENNReal.ofReal r ↔ dist y x < r
-      rw [← SmoothRiemannianMetric.toPseudoMetricSpace_edist hN, edist_lt_ofReal, dist_comm]
+      simpa only [← SmoothRiemannianMetric.toPseudoMetricSpace_edist hN, edist_lt_ofReal, dist_comm]
     obtain ⟨a, _, ha⟩ := Hyperboloid.exists_isometryEquiv_homotopic_of_equivariant_isometry
       φR φR.surjective e heR p q
       (fun x r _ => by simpa only [hp, hgball] using hpball x r)
@@ -376,11 +376,11 @@ private theorem existsUnique_isometry_of_normalized_cover_data
     have hgball (x : M) (r : ℝ) : riemannianBallOf gN x r = Metric.eball x (ENNReal.ofReal r) := by
       ext y
       change riemannianEDistOf gN x y < ENNReal.ofReal r ↔ edist y x < ENNReal.ofReal r
-      rw [← SmoothRiemannianMetric.toPseudoMetricSpace_edist gN, edist_comm]
+      simpa only [← SmoothRiemannianMetric.toPseudoMetricSpace_edist gN, edist_comm]
     have hhball (x : N) (r : ℝ) : riemannianBallOf hN x r = Metric.eball x (ENNReal.ofReal r) := by
       ext y
       change riemannianEDistOf hN x y < ENNReal.ofReal r ↔ edist y x < ENNReal.ofReal r
-      rw [← SmoothRiemannianMetric.toPseudoMetricSpace_edist hN, edist_comm]
+      simpa only [← SmoothRiemannianMetric.toPseudoMetricSpace_edist hN, edist_comm]
     have hba : bNorm = aNorm :=
       Geometry.Riemannian.Topology.UniversalCover.isometry_eq_of_homotopic_of_compact_thick_part
         u x₀ eM eN
@@ -444,9 +444,9 @@ theorem mostow_prasad_rigidity
     ⟨ĝ.toRiemannianMetric⟩
   let _ : IsContinuousRiemannianBundle E₃ (TangentSpace (𝓡 3) : UniversalCover M → Type _) :=
     ⟨⟨ĝ.inner, ĝ.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  let _ : EMetricSpace (UniversalCover M) := EMetricSpace.ofRiemannianMetric (𝓡 3) (UniversalCover M)
-  let _ : PseudoEMetricSpace (UniversalCover M) :=
-    (EMetricSpace.ofRiemannianMetric (𝓡 3) (UniversalCover M)).toPseudoEMetricSpace
+  let emM : EMetricSpace (UniversalCover M) := EMetricSpace.ofRiemannianMetric (𝓡 3) (UniversalCover M)
+  let _ : EMetricSpace (UniversalCover M) := emM
+  let _ : PseudoEMetricSpace (UniversalCover M) := emM.toPseudoEMetricSpace
   let _ : CompleteSpace (UniversalCover M) := hĝ.complete
   let _ : IsManifold (𝓡 3) 1 (UniversalCover N) :=
     IsManifold.of_le (I := 𝓡 3) (M := UniversalCover N) (n := ∞) (by decide)
@@ -457,9 +457,9 @@ theorem mostow_prasad_rigidity
     ⟨ĥ.toRiemannianMetric⟩
   let _ : IsContinuousRiemannianBundle E₃ (TangentSpace (𝓡 3) : UniversalCover N → Type _) :=
     ⟨⟨ĥ.inner, ĥ.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  let _ : EMetricSpace (UniversalCover N) := EMetricSpace.ofRiemannianMetric (𝓡 3) (UniversalCover N)
-  let _ : PseudoEMetricSpace (UniversalCover N) :=
-    (EMetricSpace.ofRiemannianMetric (𝓡 3) (UniversalCover N)).toPseudoEMetricSpace
+  let emN : EMetricSpace (UniversalCover N) := EMetricSpace.ofRiemannianMetric (𝓡 3) (UniversalCover N)
+  let _ : EMetricSpace (UniversalCover N) := emN
+  let _ : PseudoEMetricSpace (UniversalCover N) := emN.toPseudoEMetricSpace
   let _ : CompleteSpace (UniversalCover N) := hĥ.complete
   let bM : OrthonormalBasis (Fin 3) ℝ
       (TangentSpace (𝓡 3) (UniversalCover.basePoint (X := M))) :=

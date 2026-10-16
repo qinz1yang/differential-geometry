@@ -80,8 +80,6 @@ private lemma normSq_section_le_card_mul_sum_pou_sq_mul_normSq
   classical
   set v : ℝ := ‖T x‖ with hv_def
   set sset : Finset M := chartAtlasPOUFinset (I := I) (M := M) with hs_def
-  have hv_nn : 0 ≤ v := norm_nonneg _
-  have hv_sq_nn : 0 ≤ v ^ 2 := sq_nonneg _
   have h_sum :=
     chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) x
   have hv_sq_eq :
@@ -98,7 +96,7 @@ private lemma normSq_section_le_card_mul_sum_pou_sq_mul_normSq
     simp only [one_mul, one_pow] at hbase
     have h_sum_one : (∑ _α ∈ sset, (1 : ℝ)) = (sset.card : ℝ) := by simp
     rw [h_sum_one] at hbase
-    convert hbase using 1
+    exact hbase
   have h_factor_eq : ∑ α ∈ sset, ((chartAtlasPOU I M α : M → ℝ) x * v) ^ 2 =
       ∑ α ∈ sset, ((chartAtlasPOU I M α : M → ℝ) x) ^ 2 * v ^ 2 :=
     Finset.sum_congr rfl (fun α _ => by ring)
@@ -135,15 +133,10 @@ private lemma manifold_lintegral_pou_sq_section_normSq_eq_chartTarget
   set F : M → ℝ≥0∞ := fun x =>
     ENNReal.ofReal (((chartAtlasPOU I M α : M → ℝ) x) ^ 2 *
       ‖T.toSection x‖ ^ 2) with hF_def
-  have hρ_cont : Continuous (fun x : M => (chartAtlasPOU I M α : M → ℝ) x) :=
-    ((chartAtlasPOU I M α)).contMDiff.continuous
-  have hρ_meas : Measurable (fun x : M => (chartAtlasPOU I M α : M → ℝ) x) :=
-    hρ_cont.measurable
-  have hρ_sq_meas : Measurable (fun x : M => ((chartAtlasPOU I M α : M → ℝ) x) ^ 2) :=
-    hρ_meas.pow_const 2
   have hF_meas : Measurable F := by
     rw [hF_def]
-    exact ENNReal.measurable_ofReal.comp (hρ_sq_meas.mul hsec_meas)
+    exact ENNReal.measurable_ofReal.comp
+      ((((chartAtlasPOU I M α)).contMDiff.continuous.measurable.pow_const 2).mul hsec_meas)
   have hF_support : ∀ x : M, x ∉ (chartAt H α).source → F x = 0 := by
     intro x hx
     have hρ_zero : (chartAtlasPOU I M α : M → ℝ) x = 0 := by
@@ -200,29 +193,22 @@ private lemma density_pou_sq_le_section
   set x : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hx_def
   set ρ : ℝ := (chartAtlasPOU I M α : M → ℝ) x with hρ_def
   set dens : ℝ := chartDensity g α x with hdens_def
-  have hy_target : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
-    exact hy
-  have hρ_nn : 0 ≤ ρ := (chartAtlasPOU I M).nonneg α x
-  have hρ_sq_nn : 0 ≤ ρ ^ 2 := sq_nonneg _
   by_cases hρ_zero : ρ = 0
   · rw [show ρ ^ 2 = 0 from by rw [hρ_zero]; ring]
     simp
-  · have hx_support : x ∈ tsupport
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) :=
-      subset_tsupport _ (Function.mem_support.mpr hρ_zero)
-    have hy_image : (toEuclidean (E := E)).symm y ∈
+  · have hy_image : (toEuclidean (E := E)).symm y ∈
         (extChartAt I α) '' (tsupport
-          ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) := by
-      refine ⟨x, hx_support, ?_⟩
-      rw [hx_def]
-      exact (extChartAt I α).right_inv hy_target
+          ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) :=
+      ⟨x, subset_tsupport _ (Function.mem_support.mpr hρ_zero), by
+        rw [hx_def]
+        exact (extChartAt I α).right_inv (by
+          rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
+          exact hy)⟩
     have hdens_le : dens ≤ chartDensitySupPou (I := I) (M := M) g α := by
       rw [hdens_def, hx_def]
       exact chartDensitySupPou_le (I := I) (M := M) g α h_support_ne hy_image
-    have hbound : dens ≤ chartDensitySupPou (I := I) (M := M) g α + 1 := by
-      linarith
-    exact mul_le_mul_of_nonneg_right hbound hρ_sq_nn
+    exact mul_le_mul_of_nonneg_right
+      (le_trans hdens_le (le_add_of_nonneg_right zero_le_one)) (sq_nonneg ρ)
 
 private lemma section_ofReal_weighted_mul_le
     {a b c d : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)
@@ -289,14 +275,12 @@ theorem tensorSection_L2NormSq_le_chartSobolevSectionNormPou
         ENNReal.ofReal (Sfin.card : ℝ) *
           ∑ α ∈ Sfin, ENNReal.ofReal (W α x) := by
     intro x
-    have hle := ENNReal.ofReal_le_ofReal
+    exact (ENNReal.ofReal_le_ofReal
       (normSq_section_le_card_mul_sum_pou_sq_mul_normSq
-        (I := I) (M := M) (r := r) (s := s) (fun b => T.toSection b) x)
-    change ENNReal.ofReal (f x) ≤
-      ENNReal.ofReal ((Sfin.card : ℝ) * ∑ α ∈ Sfin, W α x) at hle
-    exact hle.trans_eq ((ENNReal.ofReal_mul (Nat.cast_nonneg _)).trans
-      (congrArg (fun z : ℝ≥0∞ => ENNReal.ofReal (Sfin.card : ℝ) * z)
-        (ENNReal.ofReal_sum_of_nonneg (fun α _ => hW_nn α x))))
+        (I := I) (M := M) (r := r) (s := s) (fun b => T.toSection b) x)).trans_eq
+      ((ENNReal.ofReal_mul (Nat.cast_nonneg _)).trans
+        (congrArg (fun z : ℝ≥0∞ => ENNReal.ofReal (Sfin.card : ℝ) * z)
+          (ENNReal.ofReal_sum_of_nonneg (fun α _ => hW_nn α x))))
   have hman :
       ∫⁻ x, ENNReal.ofReal (f x) ∂μ ≤
         ENNReal.ofReal (Sfin.card : ℝ) *
@@ -320,13 +304,6 @@ theorem tensorSection_L2NormSq_le_chartSobolevSectionNormPou
       exact hα.mono (subset_tsupport _)
     let F : EuclN → ℝ≥0∞ := fun y =>
       ENNReal.ofReal (chartDensity g α (X α y)) * ENNReal.ofReal (W α (X α y))
-    have hchange :
-        (∫⁻ x, ENNReal.ofReal (W α x) ∂μ) =
-          (euclideanHaarFactor E : ℝ≥0∞) *
-            ∫⁻ y in chartTargetEuclid (I := I) (M := M) α, F y
-              ∂(volume : Measure EuclN) :=
-      manifold_lintegral_pou_sq_section_normSq_eq_chartTarget
-        (I := I) (M := M) g T hsec_meas α
     have hpt : ∀ y ∈ chartTargetEuclid (I := I) (M := M) α,
         F y ≤ ENNReal.ofReal (D α) * Q α y := by
       intro y hy
@@ -356,7 +333,9 @@ theorem tensorSection_L2NormSq_le_chartSobolevSectionNormPou
     calc
       _ = (euclideanHaarFactor E : ℝ≥0∞) *
           ∫⁻ y in chartTargetEuclid (I := I) (M := M) α, F y
-            ∂(volume : Measure EuclN) := hchange
+            ∂(volume : Measure EuclN) :=
+        manifold_lintegral_pou_sq_section_normSq_eq_chartTarget
+          (I := I) (M := M) g T hsec_meas α
       _ ≤ (euclideanHaarFactor E : ℝ≥0∞) *
           ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
             ENNReal.ofReal (D α) * Q α y ∂(volume : Measure EuclN) :=

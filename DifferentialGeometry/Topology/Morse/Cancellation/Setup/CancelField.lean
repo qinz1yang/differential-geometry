@@ -1646,14 +1646,14 @@ theorem cancellationField_ne_zero_p {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 
       set a := morseNorm n y with ha
       have hapos : 0 < a := morseNorm_pos hy0
       have hβp : βp k.δ k.τ c.e₁ y = 1 := by
-        rw [hyax]; exact βp_smul_self he₁ hδ (by linarith)
+        rw [hyax]; exact βp_smul_self he₁ hδ (by linarith only [hr₀y, c.e.hr₀, hδ])
       have hθa : 0 < ModelField.theta c.e.r₀ y * a := mul_pos hθ hapos
       have hθm : ModelField.theta c.e.r₀ y * a < c.m' := hm y
       have hs0 := c.ψm_nonneg (c.e.χ y)
       have hs1 := c.ψm_le_one (c.e.χ y)
       have hpos := axis_ineq_p hθa hθm hs0 hs1
-      have hψp : ψp c.ρA c.ρB y = 1 - c.ψm (c.e.χ y) := by rw [hψm]; linarith
-      rw [hYp, hβp, hmf, hZ, hβm, smul_zero, add_zero, hψp]
+      have hψp : ψp c.ρA c.ρB y = 1 - c.ψm (c.e.χ y) := by rw [hψm]; linarith only [hψ]
+      simp only [hYp, hβp, hmf, hZ, hβm, smul_zero, add_zero, hψp]
       clear_value a
       refine ne_of_eq_of_ne ?_ (smul_ne_zero hpos.ne' he₁0)
       rw [hyax]
@@ -1670,8 +1670,8 @@ theorem cancellationField_ne_zero_p {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 
       have hA0 : 0 ≤ A := mul_nonneg (βp_nonneg _) (ψp_nonneg _)
       have hBc0 : 0 ≤ Bc := mul_nonneg (k.βm'_nonneg _) (c.ψm'_nonneg _)
       have hBcC : Bc = 0 → C = 0 := fun h => k.βm_mul_ψm_eq_zero h
+      rw [hYp, hmf]
       intro h0
-      rw [hYp, hmf] at h0
       by_cases hperp : perpSq c.e₁ y = 0
       · have hyax := eq_smul_of_perpSq_eq_zero he₁ hperp
         set a := axial c.e₁ y with ha
@@ -1702,14 +1702,14 @@ theorem cancellationField_ne_zero_p {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 
                 · exact h
             · exact absurd h hZp
           have hCz : C = 0 := hBcC hBcz
-          rw [hBcz, hCz] at h0
+          simp only [hBcz, hCz] at h0
           have haxP := congrArg (axial c.e₁) h0
           simp only [axial_add, axial_smul, axial_neg, axial_smul_self he₁, axial_zero, hZe,
             mul_zero, zero_mul, add_zero] at haxP
           have : 0 < -(ModelField.theta c.e.r₀ (a • c.e₁) * a) + c.m' * A := by
             exact add_pos_of_pos_of_nonneg (neg_pos.2 (mul_neg_of_pos_of_neg hθ haneg))
               (mul_nonneg c.m'_pos.le hA0)
-          linarith
+          linarith only [haxP, this]
         · have hya' : y = a • c.e₁ := hyax
           have hnorm : morseNorm n y = a := by
             rw [hya', ModelField.morseNorm_smul, he₁, mul_one, abs_of_pos hapos]
@@ -1719,9 +1719,8 @@ theorem cancellationField_ne_zero_p {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 
           exact hζ h.2
       · have hperp' : 0 < perpSq c.e₁ y := lt_of_le_of_ne (perpSq_nonneg he₁ y) (Ne.symm hperp)
         have hL := congrArg (axialDefectDeriv c.e₁ y) h0
-        rw [map_add, map_add, map_add, map_zero, map_neg, map_smul, map_smul, map_smul, map_smul,
-          map_neg, map_neg, map_smul, axialDefectDeriv_self c.e₁ hy0] at hL
-        simp only [smul_eq_mul, mul_zero, neg_zero, zero_add] at hL
+        simp only [map_add, map_zero, map_neg, map_smul, axialDefectDeriv_self c.e₁ hy0,
+          smul_eq_mul, mul_zero, neg_zero, zero_add] at hL
         have hLe := axialDefectDeriv_e₁_neg he₁ hy0 hperp'
         have hLZ : Bc ≠ 0 → axialDefectDeriv c.e₁ y (c.pTransverseField y) < 0 := by
           intro hne
@@ -1733,21 +1732,27 @@ theorem cancellationField_ne_zero_p {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 
         have hB_ : 2 * (c.lam * Bc) * axialDefectDeriv c.e₁ y (c.pTransverseField y) ≤ 0 := by
           by_cases hne : Bc = 0
           · rw [hne]; simp
-          · exact mul_nonpos_of_nonneg_of_nonpos (by positivity) (hLZ hne).le
+          · exact mul_nonpos_of_nonneg_of_nonpos
+              (mul_nonneg (by norm_num) (mul_nonneg c.lam_pos.le hBc0)) (hLZ hne).le
         have hAz : A = 0 := by
           by_contra hne
-          have : c.m' * A * axialDefectDeriv c.e₁ y c.e₁ < 0 :=
+          have hlt : c.m' * A * axialDefectDeriv c.e₁ y c.e₁ < 0 :=
             mul_neg_of_pos_of_neg (mul_pos c.m'_pos (lt_of_le_of_ne hA0 (Ne.symm hne))) hLe
-          linarith
+          have hge : 0 ≤ c.m' * A * axialDefectDeriv c.e₁ y c.e₁ := by
+            rw [eq_neg_of_add_eq_zero_left hL]
+            exact neg_nonneg.2 hB_
+          exact absurd hlt (not_lt.2 hge)
         have hBz : Bc = 0 := by
           by_contra hne
-          have : 2 * (c.lam * Bc) * axialDefectDeriv c.e₁ y (c.pTransverseField y) < 0 :=
-            mul_neg_of_pos_of_neg (by have := lt_of_le_of_ne hBc0 (Ne.symm hne); positivity)
-              (hLZ hne)
-          linarith
+          have hBcpos : 0 < Bc := lt_of_le_of_ne hBc0 (Ne.symm hne)
+          have hlt : 2 * (c.lam * Bc) * axialDefectDeriv c.e₁ y (c.pTransverseField y) < 0 :=
+            mul_neg_of_pos_of_neg (mul_pos (by norm_num) (mul_pos c.lam_pos hBcpos)) (hLZ hne)
+          have hge : 0 ≤ 2 * (c.lam * Bc) * axialDefectDeriv c.e₁ y (c.pTransverseField y) := by
+            rw [eq_neg_of_add_eq_zero_right hL]
+            exact neg_nonneg.2 hA_
+          exact absurd hlt (not_lt.2 hge)
         have hCz : C = 0 := hBcC hBz
-        rw [hAz, hBz, hCz] at h0
-        simp only [mul_zero, zero_smul, add_zero] at h0
+        simp only [hAz, hBz, hCz, mul_zero, zero_smul, add_zero] at h0
         exact hy0 ((smul_eq_zero.1 (neg_eq_zero.1 h0)).resolve_left hθ.ne')
   · rw [ite_eq_right hT, add_zero]
     by_cases hψ : ψp c.ρA c.ρB y = 1
@@ -1756,13 +1761,13 @@ theorem cancellationField_ne_zero_p {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 
       by_contra h; push Not at h
       exact hψ (ψp_eq_one c.ρA_pos.le c.ρA_lt_ρB h)
     have hy0 : y ≠ 0 := by
-      rintro rfl; rw [morseNorm_zero] at hρA; linarith [c.ρA_pos]
+      rintro rfl; rw [morseNorm_zero] at hρA; linarith only [hρA, c.ρA_pos]
     rcases le_or_gt c.ρB (morseNorm n y) with hρB | hρB
     · have hψ0 : ψp c.ρA c.ρB y = 0 := ψp_eq_zero c.ρA_pos.le c.ρA_lt_ρB hρB
-      rw [hYp, hψ0, mul_zero, mul_zero, zero_smul, add_zero]
+      simp only [hYp, hψ0, mul_zero, zero_smul, add_zero]
       exact modelField_ne_zero (Nat.zero_le n) c.e.hr₀ hy0
-    · intro h0
-      rw [hYp, hmf] at h0
+    · rw [hYp, hmf]
+      intro h0
       have hyax : y = morseNorm n y • c.e₁ := by
         apply c.eq_norm_smul_e₁_of_eq_smul (b := (ModelField.theta c.e.r₀ y)⁻¹ *
           (c.m' * (βp k.δ k.τ c.e₁ y * ψp c.ρA c.ρB y)))
@@ -1782,9 +1787,11 @@ theorem cancellationField_ne_zero_p {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 
         have h4 : morseNorm n y ^ 2 < c.ρB ^ 2 :=
           pow_lt_pow_left₀ hρB (ModelField.morseNorm_nonneg y) two_ne_zero
         have := c.η_pos; have := c.lo₂_lt_hi₁
-        unfold lo₁ lo₂ hi₁ at *
-        constructor <;> linarith
-      have h := c.axis_p_mem_orientedChartTube hr₀y (by rw [← hyax] at *; exact hy) hlev
+        unfold lo₁ at h1
+        unfold lo₂ at h2
+        unfold lo₂ hi₁ at this
+        constructor <;> linarith only [h1, h2, h3, h4, this, c.η_pos]
+      have h := c.axis_p_mem_orientedChartTube hr₀y hy hlev
       rw [← hyax] at h
       exact hT h.1
 

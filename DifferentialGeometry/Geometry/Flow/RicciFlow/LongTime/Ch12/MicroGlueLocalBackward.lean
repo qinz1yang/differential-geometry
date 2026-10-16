@@ -73,7 +73,7 @@ theorem local_shift_O3 {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace
       exact hnear
     exact (ENNReal.mul_le_mul_iff_right (ENNReal.ofReal_pos.mpr hsq).ne'
       ENNReal.ofReal_ne_top).mp hmul
-  apply hloc z _ b hb (by linarith)
+  apply hloc z _ b hb (by linarith only [hbσ, hDQ])
   calc riemannianEDistOf g x z ≤ riemannianEDistOf g x y + riemannianEDistOf g y z :=
         riemannianEDistOf_triangle g x y z
     _ < ENNReal.ofReal (D / Real.sqrt Q) + ENNReal.ofReal (σ - D / Real.sqrt Q) :=
@@ -109,9 +109,9 @@ theorem exists_reindex_near_O3 {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
       have := (ENNReal.toReal_lt_toReal hfin ENNReal.ofReal_ne_top).mpr hd
       rwa [ENNReal.toReal_ofReal hrho.le] at this
     set R := (d + rho) / 2 with hR
-    have hRpos : 0 < R := by rw [hR]; linarith
-    have hRrho : R < rho := by rw [hR]; linarith
-    have hdR : d < R := by rw [hR]; linarith
+    have hRpos : 0 < R := by rw [hR]; linarith only [hd0, hrho]
+    have hRrho : R < rho := by rw [hR]; linarith only [hdlt]
+    have hdR : d < R := by rw [hR]; linarith only [hdlt]
     have hK := hcompact R hRpos.le hRrho
     have hconv : metricSourceConvergesOn F (CanonicalMetricCompactness.canonicalSourceData F)
         (riemannianClosedBallOf Pl.metric Pl.basepoint R) 0 := by
@@ -119,7 +119,7 @@ theorem exists_reindex_near_O3 {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
       rw [← heq]
       exact M.converges _ hK 0
     obtain ⟨N, hN⟩ := eventually_atTop.mp
-      (pointed_metric_eventually_quadratic_bounds hK hconv (by norm_num : (0 : ℝ) < 3))
+      (pointed_metric_eventually_quadratic_bounds hK hconv (three_pos : (0 : ℝ) < 3))
     refine ⟨N, fun k hk => ?_⟩
     obtain ⟨hsrc, hb⟩ := hN k hk
     have hy : riemannianEDistOf Pl.metric Pl.basepoint (w m) < ENNReal.ofReal R := by
@@ -127,7 +127,7 @@ theorem exists_reindex_near_O3 {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
       exact (ENNReal.ofReal_lt_ofReal_iff hRpos).mpr hdR
     have hmain := DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
       Pl.metric (X.obj (f k)).metric (F.partialDiffeomorph k) Pl.basepoint (w m) hRpos
-      (by norm_num : (0 : ℝ) < 2) hsrc (fun z hz v => by
+      (zero_lt_two : (0 : ℝ) < 2) hsrc (fun z hz v => by
         have h := (hb z hz v).2
         change (X.obj (f k)).metric.inner (F.partialDiffeomorph k z)
           (mfderiv ThreeModel ThreeModel (F.partialDiffeomorph k) z v)
@@ -274,7 +274,7 @@ theorem exists_local_backward_limit_local_O3
   have hqklim : Tendsto qk atTop atTop := by
     have hhalf : ∀ᶠ m in atTop, (1 / 2 : ℝ) < qk m / metricScalarAt Pl.metric (xW m : Pl.M) :=
       hratio.eventually (eventually_gt_nhds (by norm_num))
-    apply tendsto_atTop_mono' atTop _ ((hQWlim.atTop_div_const (by norm_num : (0 : ℝ) < 2)))
+    apply tendsto_atTop_mono' atTop _ ((hQWlim.atTop_div_const (zero_lt_two : (0 : ℝ) < 2)))
     filter_upwards [hhalf] with m hm
     have hR := (by linarith only [hQW m] : (0 : ℝ) < metricScalarAt Pl.metric (xW m : Pl.M))
     have := (lt_div_iff₀ hR).mp hm
@@ -308,10 +308,10 @@ theorem exists_local_backward_limit_local_O3
     have hid : σ' m * Real.sqrt (Q (f (k m))) =
         σ (f (k m)) * Real.sqrt (Q (f (k m))) - D := by
       change (σ (f (k m)) - D / Real.sqrt (Q (f (k m)))) * Real.sqrt (Q (f (k m))) = _
-      field_simp
+      rw [sub_mul, div_mul_cancel₀ _ hsq.ne']
     have hσ'0 : 0 ≤ σ' m := by
       by_contra hneg
-      push Not at hneg
+      rw [not_le] at hneg
       have := mul_neg_of_neg_of_pos hneg hsq
       linarith only [this, hid, hm]
     have hsq₂ : Real.sqrt (Q (f (k m))) ≤ Real.sqrt (Q₂ m) := Real.sqrt_le_sqrt (hQQ₂ m)
@@ -389,7 +389,7 @@ private theorem isCompact_closedBall_of_lt_dist_puncture {W : Type*} [MetricSpac
     intro z hz
     have hz' : dist z (x : UniformSpace.Completion W) ≤ r := hz
     change dist z q ≤ d
-    linarith [dist_triangle z (x : UniformSpace.Completion W) q]
+    linarith only [dist_triangle z (x : UniformSpace.Completion W) q, hz', hd]
   have hKc : IsCompact K := hK.of_isClosed_subset Metric.isClosed_closedBall hKd
   have hKr : K ⊆ range (fun z : W => (z : UniformSpace.Completion W)) := by
     intro z hz
@@ -397,7 +397,7 @@ private theorem isCompact_closedBall_of_lt_dist_puncture {W : Type*} [MetricSpac
     · exfalso
       have hz' : dist z (x : UniformSpace.Completion W) ≤ r := hz
       rw [hzq, dist_comm] at hz'
-      linarith
+      linarith only [hz', hr]
     · exact hzr
   have hpre : (fun z : W => (z : UniformSpace.Completion W)) ⁻¹' K = Metric.closedBall x r := by
     ext z
@@ -411,7 +411,7 @@ private theorem scalar_product_compact_radius_bounds_O3 {c R Q d delta : ℝ}
     (hc : 0 < c) (hR : R ≤ Real.sqrt c / 8) (hQ : 2 ≤ Q) (hd : 0 ≤ d)
     (hlower : c ≤ Q * d ^ 2) (hdelta : d < delta / 2) :
     4 * R / Real.sqrt Q < d ∧ d + 4 * R / Real.sqrt Q ≤ delta := by
-  have hQpos : 0 < Q := lt_of_lt_of_le (by norm_num : (0 : ℝ) < 2) hQ
+  have hQpos : 0 < Q := lt_of_lt_of_le (zero_lt_two : (0 : ℝ) < 2) hQ
   have hsQ : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQpos
   have hdpos : 0 < d := by
     by_contra h
@@ -565,7 +565,7 @@ theorem final_slab_punctured_cone_end_exclusion_local_O3
     intro n
     obtain ⟨h1, h2, _, h4⟩ := hN' n
     have hRn : 0 < metricScalarAt Pl.metric (xW' n : Pl.M) :=
-      lt_of_lt_of_le (by norm_num : (0 : ℝ) < 2) h1
+      lt_of_lt_of_le (zero_lt_two : (0 : ℝ) < 2) h1
     have hsR := Real.sqrt_pos.mpr hRn
     obtain ⟨hradlt, hraddelta⟩ := scalar_product_compact_radius_bounds_O3
       (R := R₀) (Q := metricScalarAt Pl.metric (xW' n : Pl.M))
@@ -608,7 +608,7 @@ theorem final_slab_punctured_cone_end_exclusion_local_O3
       H time A
       hinit hs Ctime q hq hderiv hfinal x hQ hqQ hθ₀ hwindow hPhi hpinch hpinchFinal σ hκ
       hσlim hloc hW (hf.comp hφ) Pl (F.compSubseq φ hφ) (M.compSubseq φ hφ) hcan' W xW' hR₀
-      (fun n => (hN' n).1) hQW' hcompactW (mul_nonneg (by norm_num) hrhoP) hnear
+      (fun n => (hN' n).1) hQW' hcompactW (mul_nonneg (zero_le_two : (0 : ℝ) ≤ 2) hrhoP) hnear
   let _ : PseudoMetricSpace V := (P₂.metric.restrictOpen V).toPseudoMetricSpace
   let _ : MetricSpace V := MetricSpace.ofT0PseudoMetricSpace V
   let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -627,21 +627,21 @@ theorem final_slab_punctured_cone_end_exclusion_local_O3
   have hscalar0 : metricScalarAt (S.base.metric 0) p ≠ 0 := by
     change metricScalarAt (g 0) p ≠ 0
     rw [hgb, metricScalarAt_restrictOpen, hbase₂]
-    norm_num
+    exact one_ne_zero
   have hRj : Tendsto (fun n => metricScalarAt Pl.metric (xW' (j n) : Pl.M)) atTop atTop :=
     hQW'.comp hj.tendsto_atTop
   have hcmp : ∀ᶠ n in atTop, metricScalarAt Pl.metric (xW' (j n) : Pl.M) / 2 ≤ A₂ n ∧
       A₂ n ≤ 2 * metricScalarAt Pl.metric (xW' (j n) : Pl.M) := by
     filter_upwards [hratio.eventually (Ioo_mem_nhds (by norm_num : (1 / 2 : ℝ) < 1)
-      (by norm_num : (1 : ℝ) < 2))] with n hn
+      (one_lt_two : (1 : ℝ) < 2))] with n hn
     have hRpos : 0 < metricScalarAt Pl.metric (xW' (j n) : Pl.M) :=
-      lt_of_lt_of_le (by norm_num : (0 : ℝ) < 2) (hN' (j n)).1
+      lt_of_lt_of_le (zero_lt_two : (0 : ℝ) < 2) (hN' (j n)).1
     have hl := (lt_div_iff₀ hRpos).mp hn.1
     have hu := (div_lt_iff₀ hRpos).mp hn.2
     exact ⟨by linarith only [hl], hu.le⟩
   have hAtop : Tendsto A₂ atTop atTop :=
     tendsto_atTop_mono' atTop (hcmp.mono fun _ h => h.1)
-      (hRj.atTop_div_const (by norm_num : (0 : ℝ) < 2))
+      (hRj.atTop_div_const (zero_lt_two : (0 : ℝ) < 2))
   let rho := fun n => 1 / Real.sqrt (A₂ n)
   have hrho (n : ℕ) : 0 < rho n := one_div_pos.mpr (Real.sqrt_pos.mpr (hA₂ n))
   have hrho0 : Tendsto rho atTop (𝓝 0) :=

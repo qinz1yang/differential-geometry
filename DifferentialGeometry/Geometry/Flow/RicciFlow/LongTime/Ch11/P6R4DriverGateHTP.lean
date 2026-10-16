@@ -863,7 +863,8 @@ theorem hTR_of_driver_gate_HTP :
     hT hr
   -- recent 阈值（η_k = 1/(2(k+1))）、late recenter、HI、FRESH
   choose Trec hTrec0 hTrec using fun k : ℕ =>
-    hrecent (1 / (2 * ((k : ℝ) + 1))) (by positivity)
+    hrecent (1 / (2 * ((k : ℝ) + 1)))
+      (one_div_pos.mpr (mul_pos two_pos (add_pos_of_nonneg_of_pos (Nat.cast_nonneg k) one_pos)))
   obtain ⟨Tδ, hTδ0, hTδ⟩ := exists_late_recenter_CXW hδq
   obtain ⟨phi, hphi, hpinK, -⟩ := hpinch_core_of_HIProp_P6HP2 F
     (fun n => by
@@ -895,36 +896,43 @@ theorem hTR_of_driver_gate_HTP :
   let K : ℕ → RetainedCoreHistory.{u} := fun n =>
     (F.tower.history (ind n)).rescale_P6N (c n) (hc n)
   have hRlim : Tendsto R atTop atTop :=
-    tendsto_atTop_mono (fun n => by linarith only [hRr n]) tendsto_natCast_atTop_atTop
+    tendsto_atTop_mono (fun n => le_trans (le_add_of_nonneg_right zero_le_one) (hRr n))
+      tendsto_natCast_atTop_atTop
   -- hanchor0 ⇐ SLICE-BCBD2 G5 (C = 2), kernel frame (K, i, t, pm)
   have hact : ∀ n, (Kh n).activeStage (t n) = (i n).castSucc := fun n =>
     RetainedCoreHistory.activeStage_eq_castSucc_of_mem_P6FF (H := K n) (i n) (t n) (hslab n)
-  have hRc : ∀ n, 0 < ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n) := fun n => by
+  let scal : ℕ → ℝ := fun n => ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n)
+  have hRc : ∀ n, 0 < scal n := fun n => by
+    dsimp only [scal]
     have h := (K n).scalar_of_incoming_P6X (i n) (hact n).symm (t n) (pm n) (y' n) (hy' n)
     rw [← h]
-    linarith only [hcmpL n, hRpos n]
+    exact lt_trans (div_pos (hRpos n) two_pos) (hcmpL n)
   have hhK := hK_R4center_of_env_HCT F records hεcone hC20 q hanti recQ hfine hTD hTrec hTδ hpinK
     hphi hA hκA hsupK ind c hc Tn pT hTc aSeed haT hclock hone hsm hvol hTn2 hnrS seedTrace σ y
     R hsT has L hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii hgateP hceil i hi pm t y' hat
     hts hy' hcross hslab hclose hcompR hcmp hcmpL hgood' hΘ h2R
   have hanchor0 := ObservedHistory.hanchor0_driver_of_kernel_comparable_P6SB2 Kh (K := K) rfl t y'
     (j := i) (yG := pm) (fun n => (hslab n).1) (fun n => (hslab n).2) hy'
-    (fun n => ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n)) hRc (fun _ => rfl) R hRpos
+    scal hRc (fun _ => rfl) R hRpos
     two_pos (Filter.Eventually.of_forall fun n => (hcmp n).le) hhK
   -- window / half-depth / seed-clock data at the R4 center (r := 1)
+  have hσt : ∀ n, (σ n : ℝ) - 1 / R n ≤ t n := fun n =>
+    sub_le_iff_le_add.mpr (by rw [add_comm]; exact sub_le_iff_le_add.mp (hclose n))
   have hwin' : ∀ T' : ℝ, 0 < T' → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ t n - T' / R n := by
     intro T' hT'
-    filter_upwards [haS (T' + 1) (by linarith only [hT'])] with n hn
-    have h1 := hclose n
+    filter_upwards [haS (T' + 1) (add_pos_of_pos_of_nonneg hT' zero_le_one)] with n hn
     have h2 : (T' + 1) / R n = T' / R n + 1 / R n := add_div _ _ _
-    linarith only [hn, h1, h2]
+    calc (aSeed n : ℝ) ≤ σ n - (T' + 1) / R n := hn
+      _ = σ n - (T' / R n + 1 / R n) := by rw [h2]
+      _ = σ n - 1 / R n - T' / R n := by rw [sub_add_eq_sub_sub, sub_right_comm]
+      _ ≤ t n - T' / R n := sub_le_sub_right (hσt n) _
   have hhalf : ∀ᶠ n in atTop, (Tn n : ℝ) - (1 : ℝ) ^ 2 / 2 ≤ (t n : ℝ) := by
     filter_upwards [haS 1 one_pos, hTnS 1 one_pos] with n _ hn
-    linarith only [hn, hclose n]
+    exact le_trans hn (hσt n)
   have htime : ∀ᶠ n in atTop, 2 * (1 : ℝ) ^ 2 ≤ (Tn n : ℝ) :=
     Filter.Eventually.of_forall fun n => by linarith only [hclock n, hone n]
   have hL2 : Tendsto (fun n => L n - 2) atTop atTop :=
-    (tendsto_atTop_add_const_right atTop (-2) hL).congr fun n => by ring
+    (tendsto_atTop_add_const_right atTop (-2) hL).congr fun n => by rw [sub_eq_add_neg]
   have hRr1 : Tendsto (fun n => R n * (1 : ℝ) ^ 2) atTop atTop := by simpa using hRlim
   obtain ⟨hwC, hdC⟩ := hW (eps := ε) (C1' := C1) (C2' := C2) (Ctime' := Ctime) K t y' R
     (fun _ => 1) (fun n => L n - 2) Tn aSeed haT (fun n => (hts n).trans (hsT n)) hat pT seedTrace
@@ -938,20 +946,20 @@ theorem hTR_of_driver_gate_HTP :
     (Filter.Eventually.of_forall fun _ => hacc.trans (min_le_right _ _))
     (Filter.Eventually.of_forall fun _ => hord) (Filter.Eventually.of_forall fun _ => hrad)
     (fun T' hT' C hC => by
-      filter_upwards [hsepWK' (T' + 1) (by linarith only [hT']) C hC] with n hn e _ b he
+      filter_upwards [hsepWK' (T' + 1) (add_pos_of_pos_of_nonneg hT' zero_le_one) C hC] with n hn e _ b he
       refine hn e b ?_
-      have h1 := hclose n
       have h2 : (T' + 1) / R n = T' / R n + 1 / R n := add_div _ _ _
-      linarith only [he, h1, h2])
-    (fun T' hT' => by
-      filter_upwards [hwin' T' hT'] with n hn
-      linarith only [hn, hone n])
+      refine lt_of_le_of_lt ?_ he
+      calc (σ n : ℝ) - (T' + 1) / R n = (σ n : ℝ) - (T' / R n + 1 / R n) := by rw [h2]
+        _ = (σ n : ℝ) - 1 / R n - T' / R n := by rw [sub_add_eq_sub_sub, sub_right_comm]
+        _ ≤ (t n : ℝ) - T' / R n := sub_le_sub_right (hσt n) _)
+    (fun T' hT' => (hwin' T' hT').mono fun n hn => le_trans zero_le_one (le_trans (hone n) hn))
     hgood' hwin'
   -- hseed ⇐ hsurvive（A = 2·1，小 T）+ hanchor0 + hkappaC（DRV-HI 法，R4 中心 (t, y′)）
   obtain ⟨Qa, hQa2, hQaev⟩ := hanchor0 (2 * 1) (by norm_num)
   have hCst0 : (0 : ℝ) ≤ (Cst : ℝ) := NNReal.coe_nonneg Cst
   have hden : 0 < 4 * (Cst : ℝ) * Qa + 1 := by
-    have hmul := mul_nonneg hCst0 (by linarith only [hQa2] : (0 : ℝ) ≤ Qa)
+    have hmul := mul_nonneg hCst0 (le_trans zero_le_two hQa2)
     linarith only [hmul]
   have hT0pos : 0 < 1 / (4 * (Cst : ℝ) * Qa + 1) := one_div_pos.mpr hden
   have hT04 : 4 * (Cst : ℝ) * Qa * (1 / (4 * (Cst : ℝ) * Qa + 1)) ≤ 1 := by
@@ -995,7 +1003,8 @@ theorem hTR_of_driver_gate_HTP :
             (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)))) := by
     intro D T' _ hT'
     filter_upwards [hwin' T' hT'] with n hn x _ v hvt hv tr
-    have hvw : (1 / 2 : ℝ) ≤ v := by linarith only [hone n, hn, hv]
+    have hvw : (1 / 2 : ℝ) ≤ v :=
+      le_trans (half_le_self zero_le_one) (le_trans (hone n) (le_trans hn hv))
     have hvj : (v : ℝ) < (K n).time (i n).succ := lt_of_le_of_lt hvt (hslab n).2
     exact ObservedHistory.curvatureLB_stage_of_eventPinched_HTP (K n) (hpinK ind c hc n) v hvw
       (i n) hvj _

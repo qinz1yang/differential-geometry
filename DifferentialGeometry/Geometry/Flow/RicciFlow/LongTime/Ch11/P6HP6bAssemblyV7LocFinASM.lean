@@ -358,9 +358,7 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11fin_hcap_hcol_ASM
     fun Γ Γf => lt_min (hεP6 Γ Γf) (lt_min GC.LongTime.Ch11.εProf_pos_C11E.{u}
       (GC.LongTime.Ch11.epsilon0_pos_C11FR.{u} _ _ _ _)), ?_⟩
   intro pB Γ Γf hfine hs hW Cdist εReserve T hcert hS F _q hF _hq _hLate hcap hacc₂ hrad hord hcol
-  have hacc' : pB.modelAccuracy ≤ min (εP6 Γ Γf) (min GC.LongTime.Ch11.εProf_C11E.{u}
-      (GC.LongTime.Ch11.epsilon0_C11FR Γf.epsilon (GC.LongTime.Ch11.chainC1_C11KD Γf)
-        (GC.LongTime.Ch11.chainC2_C11KD Γf) P)) := hacc₂
+  have hacc' := hacc₂
   have hacc : pB.modelAccuracy ≤ εP6 Γ Γf := hacc'.trans (min_le_left _ _)
   obtain ⟨-, hε11, -, hεX, hεN, hεc⟩ := GC.LongTime.Ch11.joint_gates_of_closedBirth_CXOU2.{u} hs hW
   obtain ⟨F₀, q, -, records, ⟨hF₀, hq, -⟩, -, -, ⟨-, -, hδ₀⟩, ⟨-, hrcs, -, hP5L₀⟩, -, hTD, -, -,
@@ -419,16 +417,6 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11fin_hcap_hcol_ASM
     εReserve T hcert hS F q hF hq hacc hrad hord ha₀ hHI
   obtain ⟨Θr, hΘr0⟩ := hresJ8 Cbr Rnr ζr δ₀r' m₀r hCbr hζr hδ₀r' hRnr hm₀r hfine hs hW Cdist
     εReserve T hcert hS F q hF hq hacc hrad hord ha₀ hHI
-  have hΘw : ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = C1P6_C11GT6.{u} p6X1HN_CH2.{u} Γ → C2 = C2P6_C11GT6.{u} p6X2HN_CH2.{u} Γ →
-      Ctime = p6CtimeHN_CH2.{u} Γ → Ctime₀ = Γf.Ctime → (∀ n, Θw n ≤ T₀ n) →
-      HgwResE8_Th_MJ F q ε C1 C2 Ctime Ctime₀ T₀ (fun _ => (0 : ℝ)) Cbw Rnw ζw δ₀w' m₀w a₀ :=
-    fun h1 h2 h3 h4 h5 h6 => hΘw0 h1 h2 h3 h4 h5 h6 hpc
-  have hΘr : ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ : ℕ → ℝ}, ε = Γ.epsilon →
-      C1 = C1P6_C11GT6.{u} p6X1HN_CH2.{u} Γ → C2 = C2P6_C11GT6.{u} p6X2HN_CH2.{u} Γ →
-      Ctime = p6CtimeHN_CH2.{u} Γ → Ctime₀ = Γf.Ctime → (∀ n, Θr n ≤ T₀ n) →
-      HgwResJ8H8_Th_MJ F q ε C1 C2 Ctime Ctime₀ T₀ (fun _ => (0 : ℝ)) Cbr Rnr ζr δ₀r' m₀r a₀ :=
-    fun h1 h2 h3 h4 h5 h6 => hΘr0 h1 h2 h3 h4 h5 h6 hpc
   obtain ⟨ΘF, hΘF⟩ := hresJF hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord ha₀ hHI
   obtain ⟨ΘF8, hΘF8⟩ := hresJF8 hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
     ha₀ hHI
@@ -478,34 +466,24 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11fin_hcap_hcol_ASM
       Filter.eventually_atTop.mp (hδ₀.eventually (ge_mem_nhds (by positivity)))
     choose Tδ h using h
     exact ⟨Tδ, h⟩
+  let Lw : ℕ → ℝ := fun n => lateThrJ8_P6WR2 (fun n => Cbw Γf.Ctime n)
+      (fun n => Rnw Γf.Ctime n) (fun n => ζw Γf.Ctime n) (fun n => δ₀w' Γf.Ctime n)
+      (fun n => m₀w Γf.Ctime n) a₀ records hnom hδ₀ hanti n
+  let Lr : ℕ → ℝ := fun n => lateThrJ8_P6WR2 (fun n => Cbr Γf.Ctime n)
+      (fun n => Rnr Γf.Ctime n) (fun n => ζr Γf.Ctime n) (fun n => δ₀r' Γf.Ctime n)
+      (fun n => m₀r Γf.Ctime n) a₀ records hnom hδ₀ hanti n
+  let LF : ℕ → ℝ := fun n => lateThrJF_P6WR2 a₀ records hnom hδ₀ hanti n
+  let LLam : ℝ := lateLambdaThr_P6HA q hδ₀
+  let LRec : ℕ → ℝ := recentThr_P6HGW hrcs
+  let fw : ℕ → ℝ := fun n => max (Θw n) (max (Lw n) (max LLam (LRec n)))
+  let fr : ℕ → ℝ := fun n => max (Θr n) (max (Lr n) (max LLam (LRec n)))
+  let fF : ℕ → ℝ := fun n => max (ΘF n) (max (LF n) (max LLam (LRec n)))
+  let fF8 : ℕ → ℝ := fun n => max (ΘF8 n) (max (LF n) (max LLam (LRec n)))
+  let fδ : ℕ → ℝ := fun n => max (Tδ n) (max (ΘJ n) (ΘJ8 n))
   obtain ⟨T₀, hT₀m, hbw, hbr, hbF, hbF8, hbδ⟩ : ∃ T₀ : ℕ → ℝ, Monotone T₀ ∧
-      (∀ n, max (Θw n) (max (lateThrJ8_P6WR2 (fun n => Cbw Γf.Ctime n)
-        (fun n => Rnw Γf.Ctime n) (fun n => ζw Γf.Ctime n) (fun n => δ₀w' Γf.Ctime n)
-        (fun n => m₀w Γf.Ctime n) a₀ records hnom hδ₀ hanti n)
-        (max (lateLambdaThr_P6HA q hδ₀) (recentThr_P6HGW hrcs n))) ≤ T₀ n) ∧
-      (∀ n, max (Θr n) (max (lateThrJ8_P6WR2 (fun n => Cbr Γf.Ctime n)
-        (fun n => Rnr Γf.Ctime n) (fun n => ζr Γf.Ctime n) (fun n => δ₀r' Γf.Ctime n)
-        (fun n => m₀r Γf.Ctime n) a₀ records hnom hδ₀ hanti n)
-        (max (lateLambdaThr_P6HA q hδ₀) (recentThr_P6HGW hrcs n))) ≤ T₀ n) ∧
-      (∀ n, max (ΘF n) (max (lateThrJF_P6WR2 a₀ records hnom hδ₀ hanti n)
-        (max (lateLambdaThr_P6HA q hδ₀) (recentThr_P6HGW hrcs n))) ≤ T₀ n) ∧
-      (∀ n, max (ΘF8 n) (max (lateThrJF_P6WR2 a₀ records hnom hδ₀ hanti n)
-        (max (lateLambdaThr_P6HA q hδ₀) (recentThr_P6HGW hrcs n))) ≤ T₀ n) ∧
-      ∀ n, max (Tδ n) (max (ΘJ n) (ΘJ8 n)) ≤ T₀ n := by
-    have key := common_T₀_W9S
-      (fun n => max (Θw n) (max (lateThrJ8_P6WR2 (fun n => Cbw Γf.Ctime n)
-        (fun n => Rnw Γf.Ctime n) (fun n => ζw Γf.Ctime n) (fun n => δ₀w' Γf.Ctime n)
-        (fun n => m₀w Γf.Ctime n) a₀ records hnom hδ₀ hanti n)
-        (max (lateLambdaThr_P6HA q hδ₀) (recentThr_P6HGW hrcs n))))
-      (fun n => max (Θr n) (max (lateThrJ8_P6WR2 (fun n => Cbr Γf.Ctime n)
-        (fun n => Rnr Γf.Ctime n) (fun n => ζr Γf.Ctime n) (fun n => δ₀r' Γf.Ctime n)
-        (fun n => m₀r Γf.Ctime n) a₀ records hnom hδ₀ hanti n)
-        (max (lateLambdaThr_P6HA q hδ₀) (recentThr_P6HGW hrcs n))))
-      (fun n => max (ΘF n) (max (lateThrJF_P6WR2 a₀ records hnom hδ₀ hanti n)
-        (max (lateLambdaThr_P6HA q hδ₀) (recentThr_P6HGW hrcs n))))
-      (fun n => max (max (ΘF8 n) (max (lateThrJF_P6WR2 a₀ records hnom hδ₀ hanti n)
-        (max (lateLambdaThr_P6HA q hδ₀) (recentThr_P6HGW hrcs n))))
-        (max (Tδ n) (max (ΘJ n) (ΘJ8 n))))
+      (∀ n, fw n ≤ T₀ n) ∧ (∀ n, fr n ≤ T₀ n) ∧ (∀ n, fF n ≤ T₀ n) ∧
+      (∀ n, fF8 n ≤ T₀ n) ∧ ∀ n, fδ n ≤ T₀ n := by
+    have key := common_T₀_W9S fw fr fF (fun n => max (fF8 n) (fδ n))
     exact ⟨_, key.1, key.2.1, key.2.2.1, key.2.2.2.1,
       fun n => (le_max_left _ _).trans (key.2.2.2.2 n),
       fun n => (le_max_right _ _).trans (key.2.2.2.2 n)⟩
@@ -516,13 +494,11 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11fin_hcap_hcol_ASM
   have hbrJ : ∀ n, ΘJ8 n ≤ T₀ n :=
     fun n => (le_max_right _ _).trans ((le_max_right _ _).trans (hbδ n))
   have hbwΘ : ∀ n, Θw n ≤ T₀ n := fun n => (le_max_left _ _).trans (hbw n)
-  have hbwThr : ∀ n, lateThrJ8_P6WR2 (fun n => Cbw Γf.Ctime n) (fun n => Rnw Γf.Ctime n)
-      (fun n => ζw Γf.Ctime n) (fun n => δ₀w' Γf.Ctime n) (fun n => m₀w Γf.Ctime n) a₀ records
-      hnom hδ₀ hanti n ≤ T₀ n :=
+  have hbwThr : ∀ n, Lw n ≤ T₀ n :=
     fun n => (le_max_left _ _).trans ((le_max_right _ _).trans (hbw n))
-  have hbwLam : ∀ n, lateLambdaThr_P6HA q hδ₀ ≤ T₀ n :=
+  have hbwLam : ∀ n, LLam ≤ T₀ n :=
     fun n => (le_max_left _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans (hbw n)))
-  have hbwRec : ∀ n, recentThr_P6HGW hrcs n ≤ T₀ n :=
+  have hbwRec : ∀ n, LRec n ≤ T₀ n :=
     fun n => (le_max_right _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans (hbw n)))
   -- R53：引擎实际元组（`T₀` 选定后打包）；其后 producer / 终端调用的 F q ε C1 C2 Ctime T₀ Qt 取自它
   let X : A12Actual_ASM P g := A12Actual_ASM.ofEngine Γ F q records T₀
@@ -531,12 +507,12 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11fin_hcap_hcol_ASM
     hgwResE4_of_E8_Th_MJ Γ.epsilon_pos hε11' hεX hεN hεc
       (csSeq_le_C1_ceiling_MJ.{u} Γ le_rfl) (csSeq_le_C2_ceiling_MJ.{u} Γ le_rfl)
       (ctSeq_le_Ctime_ceiling_MJ.{u} Γ le_rfl) hC2pos hanti hderC hfresh records hrcs hδ₀ hfineR
-      ha₀ hHI hδ' hJ (hΘw rfl rfl rfl rfl rfl h)
+      ha₀ hHI hδ' hJ (hΘw0 rfl rfl rfl rfl rfl h hpc)
   have hΘr4 := fun {T₀' : ℕ → ℝ} (h : ∀ n, Θr n ≤ T₀' n) (hJ : ∀ n, ΘJ8 n ≤ T₀' n)
       (hδ' : ∀ (n : ℕ) (s : ℝ), T₀' n ≤ s → q.delta s ≤ 1 / ((n : ℝ) + 1)) =>
     hgwResJ8H_of_J8H8_Th_MJ Γ.epsilon_pos hεX hεN hεc hηpos hη11
       (csSeq_le_fine_ceiling_MJ.{u} Γ) (ctSeq_le_fine_ceiling_MJ.{u} Γ) hC2pos hanti hderC
-      hfresh records hrcs hδ₀ hfineR ha₀ hHI hδ' hJ (hΘr rfl rfl rfl rfl rfl h)
+      hfresh records hrcs hδ₀ hfineR ha₀ hHI hδ' hJ (hΘr0 rfl rfl rfl rfl rfl h hpc)
   have hw4 := hΘw4 hbwΘ hbwJ hT₀δ
   have sJ := hgapJ_loc_of_producers_q0kTD_fresh_Q_V11 Cbw Rnw ζw δ₀w' m₀w hCbw
     (fun C n => (hζw C n).1) (fun C n => (hδ₀w' C n).1) hanti hδ₀ records hnom hrcs hTD ha₀ hHI
@@ -555,7 +531,7 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11fin_hcap_hcol_ASM
       intro p recordsK hcan hδW hacc' hrad' hord' hJ7b hJ8 hwit n i hi b
       have hTno : ∀ k, (Tno k : ℝ) = c k * (Tn k : ℝ) := fun k => by
         have : (Tn k : ℝ) = (Tno k : ℝ) / c k := rfl
-        rw [this]; field_simp [(hc k).ne']
+        exact ((eq_div_iff (hc k).ne').mp this).symm.trans (mul_comm _ _)
       exact j6_of_recent_seq_P6HGW records hrcs hanti hδ₀ ind (T₀ := T₀) (c := c)
         (σ := fun k => (σ k : ℝ)) (L := L) (R := R) (Tn := fun k => (Tn k : ℝ))
         (Tno := fun k => (Tno k : ℝ)) hbwRec (fun k => hbwLam k)
@@ -572,13 +548,11 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11fin_hcap_hcol_ASM
           exact this)
         recordsK hwit n i hi b)
   have hbrΘ : ∀ n, Θr n ≤ T₀ n := fun n => (le_max_left _ _).trans (hbr n)
-  have hbrThr : ∀ n, lateThrJ8_P6WR2 (fun n => Cbr Γf.Ctime n) (fun n => Rnr Γf.Ctime n)
-      (fun n => ζr Γf.Ctime n) (fun n => δ₀r' Γf.Ctime n) (fun n => m₀r Γf.Ctime n) a₀ records
-      hnom hδ₀ hanti n ≤ T₀ n :=
+  have hbrThr : ∀ n, Lr n ≤ T₀ n :=
     fun n => (le_max_left _ _).trans ((le_max_right _ _).trans (hbr n))
-  have hbrLam : ∀ n, lateLambdaThr_P6HA q hδ₀ ≤ T₀ n :=
+  have hbrLam : ∀ n, LLam ≤ T₀ n :=
     fun n => (le_max_left _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans (hbr n)))
-  have hbrRec : ∀ n, recentThr_P6HGW hrcs n ≤ T₀ n :=
+  have hbrRec : ∀ n, LRec n ≤ T₀ n :=
     fun n => (le_max_right _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans (hbr n)))
   have hr4 := hΘr4 hbrΘ hbrJ hT₀δ
   have sJ8 := hgapJ8_loc_of_producers_q0kTD_fresh_Q_V11_CH2 Cbr Rnr ζr δ₀r' m₀r hCbr
@@ -599,7 +573,7 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_v11fin_hcap_hcol_ASM
       intro p recordsK hcan hδW hacc' hrad' hord' hJ7b hJ8 hwit n i hi b
       have hTno : ∀ k, (Tno k : ℝ) = c k * (Tn k : ℝ) := fun k => by
         have : (Tn k : ℝ) = (Tno k : ℝ) / c k := rfl
-        rw [this]; field_simp [(hc k).ne']
+        exact ((eq_div_iff (hc k).ne').mp this).symm.trans (mul_comm _ _)
       exact j6_of_recent_seq_P6HGW records hrcs hanti hδ₀ ind (T₀ := T₀) (c := c)
         (σ := fun k => (σ k : ℝ)) (L := L) (R := R) (Tn := fun k => (Tn k : ℝ))
         (Tno := fun k => (Tno k : ℝ)) hbrRec (fun k => hbrLam k)

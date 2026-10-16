@@ -338,11 +338,11 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation_source_bound_of
         (∫ p, ρ p * V k p * fderiv ℝ φ p (1, 0) ∂ν) =
           (∑ i, ∑ j, ∫ p, A i j p * H k i p *
             fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) - ∫ p, F k p * φ p ∂ν := by
-  intro μ ν ρ A U V B τ C C₀ DA DDA DC DC₀ Dρ DDρ
-  obtain ⟨K, L, hK, hL, hbound⟩ := exists_uniform_lp_weak_gradient_equation_source_bound_of_cutoff
+  refine (exists_uniform_lp_weak_gradient_equation_source_bound_of_cutoff
     (hG := hG) (hT := hT) (hreg := hreg) (hX := hX) (htrace := htrace)
     hXcont hacont α hΩ hΩc hΩs hΩ' hΩ'' hΩ'c hΩ'Ω hΩ''c
-    hη hηc hηs hr hroom φ hφ hXsmooth hηb hlam hcoer ht₀ ht₁ hΩ₀ hηone
-  exact ⟨K, L, hK, hL, hbound f₀ u hu⟩
+    hη hηc hηs hr hroom φ hφ hXsmooth hηb hlam hcoer ht₀ ht₁ hΩ₀ hηone).elim fun K hKL => ?_
+  refine hKL.elim fun L hbound => ?_
+  exact ⟨K, L, hbound.1, hbound.2.1, hbound.2.2 f₀ u hu⟩
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

@@ -34,6 +34,39 @@ namespace DifferentialGeometry.Geometry.MinimalSurface
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MinimalSurface
 
+/-- A smooth embedding extension of a disk, with injective differential along
+the actual open disk, yields a smooth embedded normal atlas of that disk. -/
+private theorem exists_diskInterior_normalAtlas_of_embedding
+    {M : Type*} [TopologicalSpace M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
+    {u : C(closedDisk, M)} {U : ℂ → M}
+    (hemb : _root_.Topology.IsEmbedding u)
+    (hU : SmoothDiskExtension (E := EuclideanSpace ℝ (Fin 3)) u U)
+    (hinj : ∀ z : diskInterior, Function.Injective
+      (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) (fun w : diskInterior => U w) z)) :
+    ContMDiff 𝓘(ℝ, ℂ) (𝓡 3) ∞ (fun z : diskInterior => U z) ∧
+      Nonempty (SmoothEmbeddingRealNormalAtlas 𝓘(ℝ, ℂ) (𝓡 3) ∞
+        (fun z : diskInterior => U z)) := by
+  have hembK : _root_.Topology.IsEmbedding (fun z : closedDisk => U z) := by
+    rw [show (fun z : closedDisk => U z) = u from funext hU.1]
+    exact hemb
+  have hembD : _root_.Topology.IsEmbedding (fun z : diskInterior => U z) :=
+    hembK.comp (_root_.Topology.IsEmbedding.inclusion Metric.ball_subset_closedBall)
+  obtain ⟨N, _, hDN, hUs⟩ := hU.2
+  have hsm : ContMDiff 𝓘(ℝ, ℂ) (𝓡 3) ∞ (fun z : diskInterior => U z) :=
+    hUs.comp_contMDiff contMDiff_subtype_val
+      (fun z => hDN (Metric.ball_subset_closedBall z.property))
+  have hImm : _root_.Manifold.IsImmersion 𝓘(ℝ, ℂ) (𝓡 3) ∞
+      (fun z : diskInterior => U z) :=
+    DifferentialGeometry.Topology.Manifold.isImmersion_of_injective_mfderiv
+      (by simp) hsm hinj
+  let : Nonempty diskInterior := ⟨⟨0, by simp⟩⟩
+  have hcodim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) =
+      Module.finrank ℝ ℂ + 1 := by simp
+  let C := smoothEmbeddingRealNormalAtlasOfIsImmersionOfComplement hembD
+    (isImmersionOfComplement_real_of_finrank_succ hcodim hImm)
+  exact ⟨hsm, ⟨C⟩⟩
+
 /-- The original exterior disk supplies a normal atlas on its actual open
 interior. Its smooth extension is used on the same complex plane, and embedding
 is asserted only on the original closed disk. -/
@@ -53,28 +86,12 @@ private theorem exists_actual_disk_interior_normalAtlas
   have hembK : _root_.Topology.IsEmbedding (fun z : closedDisk => U z) := by
     rw [show (fun z : closedDisk => U z) = u from funext hU.1]
     exact hemb
-  have hembD : _root_.Topology.IsEmbedding (fun z : diskInterior => U z) :=
-    hembK.comp (_root_.Topology.IsEmbedding.inclusion Metric.ball_subset_closedBall)
-  obtain ⟨N, _, hDN, hUs⟩ := hU.2
-  have hsm : ContMDiff 𝓘(ℝ, ℂ) (𝓡 3) ∞ (fun z : diskInterior => U z) :=
-    hUs.comp_contMDiff contMDiff_subtype_val
-      (fun z => hDN (Metric.ball_subset_closedBall z.property))
   have hinj : ∀ z : diskInterior, Function.Injective
       (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) (fun w : diskInterior => U w) z) := by
     intro z
     rw [DifferentialGeometry.mfderiv_restrict_open]
     exact himm z (Metric.ball_subset_closedBall z.property)
-  have hImm : _root_.Manifold.IsImmersion 𝓘(ℝ, ℂ) (𝓡 3) ∞
-      (fun z : diskInterior => U z) :=
-    DifferentialGeometry.Topology.Manifold.isImmersion_of_injective_mfderiv
-      (by simp) hsm hinj
-  let : Nonempty diskInterior := ⟨⟨0, by
-    change (0 : ℂ) ∈ Metric.ball (0 : ℂ) 1
-    simp⟩⟩
-  have hcodim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) =
-      Module.finrank ℝ ℂ + 1 := by simp
-  let C := smoothEmbeddingRealNormalAtlasOfIsImmersionOfComplement hembD
-    (isImmersionOfComplement_real_of_finrank_succ hcodim hImm)
+  obtain ⟨_, ⟨C⟩⟩ := exists_diskInterior_normalAtlas_of_embedding hemb hU hinj
   refine ⟨U, hU, himm, hembK, ⟨C⟩, ?_⟩
   intro z
   let zK : closedDisk := ⟨z, Metric.ball_subset_closedBall z.property⟩
@@ -200,15 +217,6 @@ theorem isExteriorSpanningDisk.exists_unit_normal
         g.inner (U z) (ν z)
           (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) (fun w : diskInterior => U w) z v) = 0 := by
   obtain ⟨U₀, hU₀, himm₀⟩ := hu.2.2.2.2.2
-  have hembK : _root_.Topology.IsEmbedding (fun z : closedDisk => U z) := by
-    rw [show (fun z : closedDisk => U z) = u from funext hU.1]
-    exact hu.2.2.1
-  have hembD : _root_.Topology.IsEmbedding (fun z : diskInterior => U z) :=
-    hembK.comp (_root_.Topology.IsEmbedding.inclusion Metric.ball_subset_closedBall)
-  obtain ⟨N, _, hDN, hUs⟩ := hU.2
-  have hsm : ContMDiff 𝓘(ℝ, ℂ) (𝓡 3) ∞ (fun z : diskInterior => U z) :=
-    hUs.comp_contMDiff contMDiff_subtype_val
-      (fun z => hDN (Metric.ball_subset_closedBall z.property))
   have hinj : ∀ z : diskInterior, Function.Injective
       (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) (fun w : diskInterior => U w) z) := by
     intro z
@@ -217,13 +225,7 @@ theorem isExteriorSpanningDisk.exists_unit_normal
         (hU₀.eventuallyEq_diskExtension z.property).symm
     rw [DifferentialGeometry.mfderiv_restrict_open, heq.mfderiv_eq]
     exact himm₀ z (Metric.ball_subset_closedBall z.property)
-  have hImm : _root_.Manifold.IsImmersion 𝓘(ℝ, ℂ) (𝓡 3) ∞
-      (fun z : diskInterior => U z) :=
-    DifferentialGeometry.Topology.Manifold.isImmersion_of_injective_mfderiv
-      (by simp) hsm hinj
-  let : Nonempty diskInterior := ⟨⟨0, by simp⟩⟩
-  let C := smoothEmbeddingRealNormalAtlasOfIsImmersionOfComplement hembD
-    (isImmersionOfComplement_real_of_finrank_succ (by simp) hImm)
+  obtain ⟨hsm, ⟨C⟩⟩ := exists_diskInterior_normalAtlas_of_embedding hu.2.2.1 hU hinj
   obtain ⟨V, hV, htrans⟩ := exists_transverse_disk_field C
   exact exists_contMDiff_unit_normal_of_transverse g hsm hinj V hV htrans
 
@@ -299,8 +301,11 @@ theorem exists_normal_test_flows_of_attains_leastExteriorDiskArea
     have hcurve := Diffeomorph.isMIntegralCurve_compactSupportFlow X hX hXc (u zK) 0
     change HasMFDerivAt 𝓘(ℝ, ℝ) (𝓡 3) (fun t => Φ t (u zK)) 0
       ((1 : ℝ →L[ℝ] ℝ).smulRight (X (Φ 0 (u zK)))) at hcurve
-    rw [hcenter zK, hXi z] at hcurve
-    exact hcurve
+    have hspeed : ((1 : ℝ →L[ℝ] ℝ).smulRight (X (Φ 0 (u zK)))) =
+        ((1 : ℝ →L[ℝ] ℝ).smulRight (φ z • ν z)) := by
+      rw [hcenter zK, hXi z]
+      rfl
+    exact hspeed ▸ hcurve
   · intro t
     exact hu.comp_diffeomorph_of_eqOn_compl_interior (Φ t) (hfix t)
   · exact isLocalMin_area_comp_diffeomorph_of_attains_leastExteriorDiskArea
@@ -413,9 +418,9 @@ private theorem original_disk_zero_mean_curvature_and_jacobi_potential_of_all_no
     rw [map_sum]
     apply Finset.sum_eq_zero
     intro j _
-    rw [g.symm (U q) (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) f q (b i)) (II (b j) (b j))]
-    exact secondFundamentalFormAmbientAt_inner_mfderiv_eq_zero_of_inner_map
-      (gN := gD) (gM := g) (iota := f) hUD hmetric q (b j) (b j) (b i)
+    exact (g.symm (U q) (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) f q (b i)) (II (b j) (b j))).trans
+      (secondFundamentalFormAmbientAt_inner_mfderiv_eq_zero_of_inner_map
+        (gN := gD) (gM := g) (iota := f) hUD hmetric q (b j) (b j) (b i))
   let frame : Option (Fin 2) → TangentSpace (𝓡 3) (U q) :=
     fun i => i.elim (ν q) (fun j => mfderiv 𝓘(ℝ, ℂ) (𝓡 3) f q (b j))
   have hframe : ∀ i j, g.inner (U q) (frame i) (frame j) =
@@ -480,6 +485,22 @@ variable {M : Type*} [TopologicalSpace M] [T2Space M]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
 
 namespace DifferentialGeometry.Geometry.MinimalSurface
+
+/-- An orthonormal basis of the two-dimensional tangent plane of the actual disk,
+packaged once for the three induced-metric Jacobi inequalities below. -/
+private theorem exists_orthonormalBasis_finrank_two
+    (gD : SmoothRiemannianMetric 𝓘(ℝ, ℂ) D) (q : D) :
+    ∃ b : Module.Basis (Fin 2) ℝ (TangentSpace 𝓘(ℝ, ℂ) q),
+      ∀ i j, gD.inner q (b i) (b j) = if i = j then 1 else 0 := by
+  obtain ⟨b, hb⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis gD q
+  have hdim : Module.finrank ℝ (TangentSpace 𝓘(ℝ, ℂ) q) = 2 := by
+    change Module.finrank ℝ ℂ = 2
+    rw [Module.finrank_eq_card_basis Complex.basisOneI, Fintype.card_fin]
+  let e := finCongr hdim
+  refine ⟨b.reindex e, ?_⟩
+  intro i j
+  rw [Module.Basis.reindex_apply, Module.Basis.reindex_apply, hb]
+  simp only [Equiv.apply_eq_iff_eq]
 
 private theorem original_disk_jacobi_stability_of_all_normal_flow_localMin
     (g : SmoothRiemannianMetric (𝓡 3) M)
@@ -615,16 +636,8 @@ private theorem original_disk_jacobi_stability_of_all_normal_flow_localMin
       hmin (hvariation b hb).2.1.continuousAt
   have hex (q : D) :
       ∃ b : Module.Basis (Fin 2) ℝ (TangentSpace 𝓘(ℝ, ℂ) q),
-        ∀ i j, gD.inner q (b i) (b j) = if i = j then 1 else 0 := by
-    obtain ⟨b, hb⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis gD q
-    have hdim : Module.finrank ℝ (TangentSpace 𝓘(ℝ, ℂ) q) = 2 := by
-      change Module.finrank ℝ ℂ = 2
-      rw [Module.finrank_eq_card_basis Complex.basisOneI, Fintype.card_fin]
-    let e := finCongr hdim
-    refine ⟨b.reindex e, ?_⟩
-    intro i j
-    rw [Module.Basis.reindex_apply, Module.Basis.reindex_apply, hb]
-    simp only [Equiv.apply_eq_iff_eq]
+        ∀ i j, gD.inner q (b i) (b j) = if i = j then 1 else 0 :=
+    exists_orthonormalBasis_finrank_two gD q
   let b₀ : ∀ q : D, Module.Basis (Fin 2) ℝ (TangentSpace 𝓘(ℝ, ℂ) q) :=
     fun q => (hex q).choose
   have hb₀ : ∀ (q : D) (i j : Fin 2),
@@ -801,16 +814,8 @@ theorem every_area_attaining_exterior_disk_jacobi_form
   let μ := riemannianVolumeMeasure (I := 𝓘(ℝ, ℂ)) (M := D) gD
   have hex (q : D) :
       ∃ b : Module.Basis (Fin 2) ℝ (TangentSpace 𝓘(ℝ, ℂ) q),
-        ∀ i j, gD.inner q (b i) (b j) = if i = j then 1 else 0 := by
-    obtain ⟨b, hb⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis gD q
-    have hdim : Module.finrank ℝ (TangentSpace 𝓘(ℝ, ℂ) q) = 2 := by
-      change Module.finrank ℝ ℂ = 2
-      rw [Module.finrank_eq_card_basis Complex.basisOneI, Fintype.card_fin]
-    let e := finCongr hdim
-    refine ⟨b.reindex e, ?_⟩
-    intro i j
-    rw [Module.Basis.reindex_apply, Module.Basis.reindex_apply, hb]
-    simp only [Equiv.apply_eq_iff_eq]
+        ∀ i j, gD.inner q (b i) (b j) = if i = j then 1 else 0 :=
+    exists_orthonormalBasis_finrank_two gD q
   let b₀ : ∀ q : D, Module.Basis (Fin 2) ℝ (TangentSpace 𝓘(ℝ, ℂ) q) :=
     fun q => (hex q).choose
   have hb₀ : ∀ (q : D) (i j : Fin 2),
@@ -927,16 +932,8 @@ theorem every_area_attaining_exterior_disk_smooth_full_jacobi_potential
       D g (by simp) U hUD hiD ν hν hunit hnormal hmean
   have hex (q : D) :
       ∃ b : Module.Basis (Fin 2) ℝ (TangentSpace 𝓘(ℝ, ℂ) q),
-        ∀ i j, gD.inner q (b i) (b j) = if i = j then 1 else 0 := by
-    obtain ⟨b, hb⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis gD q
-    have hdim : Module.finrank ℝ (TangentSpace 𝓘(ℝ, ℂ) q) = 2 := by
-      change Module.finrank ℝ ℂ = 2
-      rw [Module.finrank_eq_card_basis Complex.basisOneI, Fintype.card_fin]
-    let e := finCongr hdim
-    refine ⟨b.reindex e, ?_⟩
-    intro i j
-    rw [Module.Basis.reindex_apply, Module.Basis.reindex_apply, hb]
-    simp only [Equiv.apply_eq_iff_eq]
+        ∀ i j, gD.inner q (b i) (b j) = if i = j then 1 else 0 :=
+    exists_orthonormalBasis_finrank_two gD q
   let b₀ : ∀ q : D, Module.Basis (Fin 2) ℝ (TangentSpace 𝓘(ℝ, ℂ) q) :=
     fun q => (hex q).choose
   have hb₀ : ∀ (q : D) (i j : Fin 2),

@@ -112,7 +112,7 @@ theorem hcap_U_O56 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   intro s _ y _ _ hc z hz
   obtain ⟨m, hc⟩ := hc
   have hT' := (hspec.2.2 (StandardCap.transitionEnd + 1 + m) (dcapU_pos_O56 m A)).choose_spec
-  simp only [kcapPt_O29, hA, ↓reduceDIte] at hc
+  rw [kcapPt_O29, dif_pos hA] at hc
   obtain ⟨T₀, hT₀, hT₀s, p, records, hrec, hcp⟩ := hc
   exact hT' s (hT₀.trans hT₀s) T₀ hT₀ hT₀s p records hrec y hcp z hz
 

@@ -118,7 +118,7 @@ theorem kernel_rigidity_on_open_interval
   classical
   by_cases hJempty : J = ∅
   · subst J
-    simp
+    refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> intro t ht <;> exact absurd ht (by simp)
   obtain ⟨t₀, ht₀⟩ := Set.nonempty_iff_ne_empty.mpr hJempty
   let cov' : ℝ → CovariantDerivative I F V :=
     fun t => if t ∈ J then cov t else cov t₀
@@ -148,15 +148,12 @@ theorem kernel_rigidity_on_open_interval
     · simpa only [reaction', ite_eq_left ht] using hreactionNull t ht x
     · intro B hB v hv
       simp only [reaction', ite_eq_right ht, zero_apply, inner_zero_left, le_refl]
-  have hevol : ∀ t ∈ J, ∀ x,
-      deriv (fun s ↦ A s x) t =
-        rawBundleEndomorphismConnLap (I := I) (g t) (cov' t)
-            (fun y ↦ A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen
-            I M F V F V (cov' t) (cov' t) (fun y ↦ A t y) x (X t x) +
-          reaction' t x (A t x) := by
-    intro t ht x
-    simpa only [reaction', ite_eq_left ht, heq t ht] using (hevolution t ht x).deriv
+  have hevol (t : ℝ) (ht : t ∈ J) (x : M) := by
+    have h := (hevolution t ht x).deriv
+    have hcov : cov t = cov' t := (heq t ht).symm
+    have hre : reaction t x = reaction' t x := (ite_eq_left ht).symm
+    simp only [hcov, hre] at h
+    exact h
   have hrig (a b : ℝ) (hsub : Ioo a b ⊆ J) :=
     kernel_rigidity_of_constant_range_rank g cov' hcov' A
       (hAspace.mono (Set.prod_mono hsub Set.Subset.rfl)) q
@@ -172,19 +169,25 @@ theorem kernel_rigidity_on_open_interval
   · intro t ht
     obtain ⟨a, b, hat, _, hsub⟩ :=
       exists_Ioo_mem_subset_of_isOpen_ordConnected hJopen hJ ht ht
-    simpa only [heq t ht] using (hrig a b hsub).2.1 t hat
+    have h := (hrig a b hsub).2.1 t hat
+    rw [heq t ht] at h
+    exact h
   · intro t ht
     obtain ⟨a, b, hat, _, hsub⟩ :=
       exists_Ioo_mem_subset_of_isOpen_ordConnected hJopen hJ ht ht
-    simpa only [reaction', ite_eq_left ht] using (hrig a b hsub).2.2.1 t hat
+    intro x v hv
+    simpa only [reaction', ite_eq_left ht] using (hrig a b hsub).2.2.1 t hat x v hv
   · intro t ht
     obtain ⟨a, b, hat, _, hsub⟩ :=
       exists_Ioo_mem_subset_of_isOpen_ordConnected hJopen hJ ht ht
-    simpa only [reaction', ite_eq_left ht] using (hrig a b hsub).2.2.2.1 t hat
+    intro x v hv
+    simpa only [reaction', ite_eq_left ht] using (hrig a b hsub).2.2.2.1 t hat x v hv
   · intro t ht
     obtain ⟨a, b, hat, _, hsub⟩ :=
       exists_Ioo_mem_subset_of_isOpen_ordConnected hJopen hJ ht ht
-    simpa only [reaction', ite_eq_left ht] using (hrig a b hsub).2.2.2.2 t hat
+    intro w U hU x hxU hw hwker
+    simpa only [reaction', ite_eq_left ht] using
+      (hrig a b hsub).2.2.2.2 t hat w (U := U) hU (x := x) hxU hw hwker
 
 theorem exists_smooth_parallel_kernel_on_open_interval
     {J : Set ℝ}
@@ -335,15 +338,12 @@ theorem kernel_time_constant_on_open_interval
     · simpa only [reaction', ite_eq_left ht] using hreactionNull t ht x
     · intro B hB v hv
       simp only [reaction', ite_eq_right ht, zero_apply, inner_zero_left, le_refl]
-  have hevol : ∀ t ∈ J, ∀ x,
-      deriv (fun s ↦ A s x) t =
-        rawBundleEndomorphismConnLap (I := I) (g t) (cov' t)
-            (fun y ↦ A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen
-            I M F V F V (cov' t) (cov' t) (fun y ↦ A t y) x (X t x) +
-          reaction' t x (A t x) := by
-    intro t ht x
-    simpa only [reaction', ite_eq_left ht, heq t ht] using (hevolution t ht x).deriv
+  have hevol (t : ℝ) (ht : t ∈ J) (x : M) := by
+    have h := (hevolution t ht x).deriv
+    have hcov : cov t = cov' t := (heq t ht).symm
+    have hre : reaction t x = reaction' t x := (ite_eq_left ht).symm
+    simp only [hcov, hre] at h
+    exact h
   have hA_time (y : M) : ContDiffOn ℝ 1 (fun t ↦ A t y) J :=
     contDiffOn_time_of_contMDiffOn_spacetimeEndomorphism hJopen A hA y
   obtain ⟨a, b, has, hbt, hsub⟩ :=
@@ -353,7 +353,8 @@ theorem kernel_time_constant_on_open_interval
     (fun y => (hA_time y).mono hsub) q (fun u hu => hrange u (hsub hu))
     (fun u hu => hAsymm u (hsub hu)) (fun u hu => hApos u (hsub hu))
     X reaction' hnull (fun u hu x v hv => by
-      simpa only [reaction', ite_eq_left (hsub hu)] using hreactionAnn u (hsub hu) x v hv)
+      rw [show reaction' u x = reaction u x from ite_eq_left (hsub hu)]
+      exact hreactionAnn u (hsub hu) x v hv)
     (fun u hu x => (hevolution u (hsub hu) x).differentiableAt) (fun u hu => hevol u (hsub hu)) has hbt
 
 end PositiveSystem

@@ -75,8 +75,18 @@ theorem collar_length_le_S108 {M : Type*} [TopologicalSpace M] [ChartedSpace Thr
       (fun t => N.chart (collarCurve_S108 δ N.delta_pos y z hzδ t).1) 0 z ≤
       ENNReal.ofReal (Real.sqrt (2 / N.scale) * z) := by
   classical
-  set γ := collarCurve_S108 δ N.delta_pos y z hzδ with hγ
+  set γ := collarCurve_S108 δ N.delta_pos y z hzδ
   have hq := N.scale_pos
+  -- Proof-local instance cache.  Every `TangentSpace`-typed expression below re-triggers the
+  -- same deep instance searches; binding the searched instances once (transparently, locally)
+  -- repeats no statement and changes no declaration, attribute or global instance priority.
+  letI : IsManifold NeckCylinderModel ∞ NeckCylinder := inferInstance
+  letI : IsManifold NeckCylinderModel ∞ (neckBuffer δ) := inferInstance
+  letI : T2Space (neckBuffer δ) := inferInstance
+  letI : VectorBundle ℝ (EuclideanSpace ℝ (Fin 2) × ℝ)
+      (TangentSpace NeckCylinderModel : NeckCylinder → Type _) := inferInstance
+  letI : TopologicalSpace (TotalSpace ThreeSpace (TangentSpace ThreeModel : M → Type _)) :=
+    inferInstance
   have hσ : ContMDiff 𝓘(ℝ, ℝ) NeckCylinderModel ∞ (fun t : ℝ => ((y, t) : NeckCylinder)) :=
     contMDiff_const.prodMk contMDiff_id
   have h1 : ContMDiffOn 𝓘(ℝ, ℝ) NeckCylinderModel 1
@@ -134,7 +144,7 @@ theorem collar_length_le_S108 {M : Type*} [TopologicalSpace M] [ChartedSpace Thr
       (derivNorm_le_sup (isCompact_neckClosedTest δ) (Nat.zero_le k) _ _ _ hxK).trans
         N.closeness.le
     set V : TangentSpace NeckCylinderModel ((γ t).1 : neckBuffer δ) :=
-      ((0 : TangentSpace (𝓡 2) y), (1 : ℝ)) with hVdef
+      ((0 : TangentSpace (𝓡 2) y), (1 : ℝ))
     have hone : (roundCylinderMetric.restrictOpen (neckBuffer δ)).inner (γ t).1 V V = 1 := by
       rw [SmoothRiemannianMetric.restrictOpen_inner]
       exact roundCylinder_vertical_S108 ((γ t).1 : NeckCylinder) V rfl rfl

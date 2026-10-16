@@ -240,9 +240,8 @@ theorem hrest_of_branches_P6HR {P : OrientedThreeStage.{u}} {g : P.Metric}
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False := by
   intro ind c hc Kh Tn pT hTc aSeed haT hclock h1 seedTrace σ y R hsT has L hRdef
     hRpos hRr hL hsel hgood hwin hwin' hroom hradii hcls
-  have hσpos : ∀ k, 0 < (σ k : ℝ) := fun k => by
-    have h' : (aSeed k : ℝ) ≤ σ k := has k
-    linarith [h1 k]
+  have hσpos : ∀ k, 0 < (σ k : ℝ) := fun k =>
+    lt_of_lt_of_le zero_lt_one ((h1 k).trans (has k))
   have key : ∀ φ : ℕ → ℕ, StrictMono φ →
       (((∀ k, ∃ j : Fin (Kh (φ k)).eventCount, (Kh (φ k)).time j.castSucc < (σ (φ k) : ℝ) ∧
           (σ (φ k) : ℝ) < (Kh (φ k)).time j.succ) ∧ ∀ k : ℕ, (k : ℝ) + 1 < R (φ k)) ∨
@@ -300,10 +299,13 @@ theorem hrest_of_branches_P6HR {P : OrientedThreeStage.{u}} {g : P.Metric}
   · have hs : StrictMono fun k : ℕ => ψ (k + 1) :=
       hψ.comp fun a b hab => Nat.add_lt_add_right hab 1
     refine key (fun k => ψ (k + 1)) hs (Or.inl ⟨fun k => h (k + 1), fun k => ?_⟩)
-    have hk1 : ((k + 1 : ℕ) : ℝ) ≤ (ψ (k + 1) : ℝ) := by exact_mod_cast hψ.id_le (k + 1)
-    have hk2 := hRr (ψ (k + 1))
-    push_cast at hk1
-    linarith
+    have hk : ((k + 1 : ℕ) : ℝ) + 1 ≤ R (ψ (k + 1)) :=
+      (GC.LongTime.Ch11.natCast_succ_le_of_strictMono_P6X hψ (k + 1)).trans
+        (hRr (ψ (k + 1)))
+    have hstep : (k : ℝ) + 1 < ((k + 1 : ℕ) : ℝ) + 1 := by
+      rw [Nat.cast_add, Nat.cast_one]
+      exact lt_add_one _
+    exact hstep.trans_le hk
   · exact key ψ hψ (Or.inr (Or.inl h))
   · refine key ψ hψ (Or.inr (Or.inr (Or.inl fun k => ?_)))
     obtain ⟨m, hm⟩ := h k

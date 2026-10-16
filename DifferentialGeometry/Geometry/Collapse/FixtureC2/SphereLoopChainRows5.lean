@@ -157,13 +157,25 @@ theorem loopSlimRows5_FXC2 :
   have hz := hZ oM
   obtain ⟨PZ, hz0, j, hjc, hjcore⟩ := hz
   refine ⟨PZ, hz0, ⟨j, hjc, hjcore⟩, fun x₀ => ?_⟩
-  have hC := hrow' (C14of PZ) le_rfl (by norm_num1) (by norm_num1) (by norm_num1) hL1 (by norm_num1)
-    le_rfl le_rfl (by norm_num1) le_rfl (by positivity) (by rw [zero_mul]; positivity)
+  have h100 : (0 : ℝ) < 100 := by norm_num1
+  have hden : (0 : ℝ) < 100 * (1000000 * 1200) := by norm_num1
+  have hθtSq : (0 : ℝ) ≤ θt ^ 2 / 1000 := div_nonneg (sq_nonneg θt) (by norm_num1)
+  have hθtDiv : (0 : ℝ) < θt / 100 := div_pos hθt h100
+  have hE : 0 < eg 1 / (20 * egpGraphConst) := div_pos heg1 (mul_pos (by norm_num1) hegp)
+  have hESq : (0 : ℝ) ≤ (eg 1 / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 :=
+    div_nonneg (sq_nonneg _) (by norm_num1)
+  have hEDiv : (0 : ℝ) < eg 1 / (20 * egpGraphConst) / 100 := div_pos hE h100
+  have hEDeltaDiv : (0 : ℝ) < eg 1 / (20 * egpGraphConst) / (100 * (1000000 * 1200)) :=
+    div_pos hE hden
+  have hθsDeltaDiv : (0 : ℝ) < θs / (100 * (1000000 * 1200)) := div_pos k4 hden
+  have hC : ∃ C : Gaf02ChainEJA (C14of PZ) 5 (fun j => Ξ j (Γ j)) Γ S eg c cw 1,
+      C.x₀ = x₀ := hrow' (C14of PZ) le_rfl (by norm_num1) (by norm_num1) (by norm_num1) hL1 (by norm_num1)
+    le_rfl le_rfl (by norm_num1) le_rfl hθtSq (by simpa only [zero_mul] using hθtDiv.le)
     (by rw [hβ3e]; norm_num1) (by rw [hβ3e]; norm_num1) (by rw [hβ2e]; exact hβ₂σ)
     (by rw [hβ2e]; exact hβ₂η) hγ₀.le hγ₀ le_rfl hηc.le k1.le (hb1.trans hηa) hm0 hm2 hm5 hm0 hm2
-    (by positivity) (by norm_num1) hL2 (by rw [mul_zero]; exact heg0) k3.le (by norm_num1)
-    (hb1.trans hηb) hL3 (by positivity) (by rw [zero_mul]; positivity) hm3 hm6 hm3 hm8
-    (by positivity) hβ2e (hb1.trans hηc') hL4 hcs.1 hcs.2 hcs.1 hm9 (by positivity) le_rfl x₀
+    hθtDiv.le (by norm_num1) hL2 (by rw [mul_zero]; exact heg0) k3.le (by norm_num1)
+    (hb1.trans hηb) hL3 hESq (by simpa only [zero_mul] using hEDiv) hm3 hm6 hm3 hm8
+    hEDeltaDiv hβ2e (hb1.trans hηc') hL4 hcs.1 hcs.2 hcs.1 hm9 hθsDeltaDiv le_rfl x₀
   obtain ⟨C, hCx⟩ := hC
   exact ⟨C, hCx, j, hjc, slot_two_active_FXC2 C.toChain hjc⟩
 

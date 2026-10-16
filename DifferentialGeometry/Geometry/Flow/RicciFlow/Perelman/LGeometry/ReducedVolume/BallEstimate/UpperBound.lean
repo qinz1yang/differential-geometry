@@ -125,17 +125,19 @@ private theorem source_norm_sublevel_measurable
     (S : SolutionOn (I := I) (M := M) D) (T : Real) (x : M) (R : Real) :
     MeasurableSet
       {Z : E | Real.sqrt ((S.base.metric T).inner x Z Z) ≤ R} := by
-  apply measurableSet_le
-  · fun_prop
-  · fun_prop
+  exact measurableSet_le
+    (Real.continuous_sqrt.comp
+      (((S.base.metric T).inner x).continuous.clm_apply continuous_id)).measurable
+    measurable_const
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [CompactSpace M] in
 private theorem source_norm_superlevel_measurable
     (S : SolutionOn (I := I) (M := M) D) (T : Real) (x : M) (R : Real) :
     MeasurableSet
       {Z : E | R < Real.sqrt ((S.base.metric T).inner x Z Z)} := by
-  apply measurableSet_lt measurable_const
-  fun_prop
+  exact measurableSet_lt measurable_const
+    (Real.continuous_sqrt.comp
+      (((S.base.metric T).inner x).continuous.clm_apply continuous_id)).measurable
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

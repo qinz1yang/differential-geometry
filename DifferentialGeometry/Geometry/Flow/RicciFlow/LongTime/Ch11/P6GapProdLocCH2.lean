@@ -416,7 +416,7 @@ theorem hgapJ8_loc_of_producers_P6KT2c_CH2 {P : OrientedThreeStage.{u}} {g : P.M
   have hT₀' : ∀ n, Classical.choose pack n ≤ T₀ n := fun n => by
     have h := hT₀ n
     unfold lateThrJ8_P6WR2 at h
-    simp only [eq_true hpos, dite_true] at h
+    rw [dite_eq_left hpos] at h
     exact h
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
@@ -447,14 +447,14 @@ theorem hgapJ8_loc_of_producers_P6KT2c_CH2 {P : OrientedThreeStage.{u}} {g : P.M
     fun n i hi b => hJ8 n i ((hwin_le n).trans hi) b
   have hJ12 : ∃ Tδ : ℝ, ∀ (n : ℕ) (τ : ℝ), Tδ ≤ τ →
       (p n).recenterConstant * (p n).delta τ ≤ 1 / 2 := by
-    have hrc : 0 < q.recenterConstant := by linarith only [q.recenterConstant_ge_four]
+    have hrc : 0 < q.recenterConstant :=
+      lt_of_lt_of_le (by norm_num : (0 : ℝ) < 4) q.recenterConstant_ge_four
     obtain ⟨Tδ, hTδ⟩ := Filter.eventually_atTop.mp
-      (hδq.eventually (ge_mem_nhds (show (0 : ℝ) < 1 / (2 * q.recenterConstant) by positivity)))
+      (hδq.eventually (ge_mem_nhds (show (0 : ℝ) < (1 / 2) / q.recenterConstant from
+        div_pos (by norm_num) hrc)))
     refine ⟨Tδ, fun n τ hτ => ?_⟩
     rw [hprc n, hpδ n]
-    have h := hTδ τ hτ
-    rw [le_div_iff₀ (by positivity)] at h
-    nlinarith only [h]
+    exact (le_div_iff₀' hrc).mp (hTδ τ hτ)
   obtain ⟨hJ6, hJ7⟩ := hK p recordsKW hcanW
     hδW hacc hrad hord hJ7bW hJ8W
   -- J13 `hsmO`：KNOM 同一 witness 的 nominal 识别（`hnom`）+ S9 `hrcs`（参考族 = `records`）

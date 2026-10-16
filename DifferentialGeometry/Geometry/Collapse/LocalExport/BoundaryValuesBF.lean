@@ -425,9 +425,7 @@ theorem lc88_boundary_values_BF_BCG4
   refine Exists.elim v6.2.2.2.2 fun hcN v7 => ?_
   refine Exists.elim v7 fun F v8 => ?_
   let instM_BCG4 : MetricSpace ((W n).pieceInterior ⊤) := inducedMetricSpace ĝ
-  have heq : ∀ x : (W n).pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary (W n) (g n) x →
-      ĝ.inner x = (pieceInteriorMetric (W n) (g n) ⊤).inner x := fun x hx =>
-    v6.2.2.1 x (v6.2.1 hx)
+  have heq := fun x hx => v6.2.2.1 x (v6.2.1 hx)
   have hU₁ : ∀ x ∈ {x : (W n).pieceInterior ⊤ |
       ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x},
       ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) x := fun _ hx =>
@@ -439,12 +437,16 @@ theorem lc88_boundary_values_BF_BCG4
   · -- BCG02 value at the circle references (BCG-1 G2)
     exact fun j hj bb hmeet => c2.2.2 (W n) (g n) P.toBoundaryCollarPacket ρ hρpos ĝ hK1 hΛ.le
       v3.2.1 v3.2.2.2.1 heq v3.2.2.2.2.2.2.2.2.2.1 hn.2.1 hβ1 hβηC hw hεB hΛ10 hνβ hβ31 hβ₂3 hσCL
-      hγθ hcN _ _ hU₁ F.toLocalPacketsOn j hj bb hmeet
+      hγθ hcN {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
+      {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x} hU₁ F.toLocalPacketsOn j hj bb hmeet
   · -- BCG02 value at the revised edge references `F.edgeB` (BCG-2 G1)
     exact fun j hj bb hmeet => e2.2.2 (W n) (g n) P.toBoundaryCollarPacket ρ hρpos ĝ hK1 hΛ.le
       v3.2.1 v3.2.2.2.1 heq v3.2.2.2.2.2.2.2.2.2.1 hn.2.2.1 hβ1 hβηE hw hεB hΛ20 hβΔ hσEL l6 hbΔ
-      hb6 hs6 hμθ hcN _ _ _ _ hU₁ F.toLocalPacketsOn F.edgeB (F.edgeB_centres_subset_BCG3 hΔ0) j
-      hj bb hmeet
+      hb6 hs6 hμθ hcN {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
+      {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x}
+      {x | ENNReal.ofReal 20 < distanceToBoundary (W n) (g n) x}
+      {x | ENNReal.ofReal 35 ≤ distanceToBoundary (W n) (g n) x} hU₁ F.toLocalPacketsOn F.edgeB
+      (F.edgeB_centres_subset_BCG3 hΔ0) j hj bb hmeet
 
 /-- **Consumer of the edge value clause** (the oscillation bound BCG03's model blocks read off):
 if `|U(y) − a(u(y) − u(j))| < θ` on `S` for a sign `a`, then `|U(y) − U(y')| < |u(y) − u(y')| + 2θ`

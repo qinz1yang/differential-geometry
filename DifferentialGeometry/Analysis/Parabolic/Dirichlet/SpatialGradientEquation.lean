@@ -52,6 +52,51 @@ private theorem weak_gradient_equation_of_scalar_identities
   rw [hcomm, hsplit, hdiv, hlower, hsource]
   ring
 
+private theorem spatial_gradient_integral_of_memLp
+    {Y ι : Type*} [MeasurableSpace Y] [Fintype ι]
+    {ν : Measure Y} [IsFiniteMeasure ν]
+    (A dA : ι → ι → Y → ℝ) (H V dφ : ι → Y → ℝ)
+    (φ corr : Y → ℝ) (Fdiv Flower : Lp ℝ 2 ν)
+    (hA : ∀ i j, MemLp (A i j) ∞ ν)
+    (hdA : ∀ i j, MemLp (dA i j) ∞ ν)
+    (hH : ∀ i, MemLp (H i) 2 ν) (hV : ∀ i, MemLp (V i) 2 ν)
+    (hdφ : ∀ j, MemLp (dφ j) ∞ ν) (hφ : MemLp φ ∞ ν)
+    (hcorr : MemLp corr 2 ν)
+    (hf : MemLp (fun p => Fdiv p + Flower p - corr p) 2 ν)
+    {l b : ℝ}
+    (hcomm : l = (∑ i, ∑ j, ∫ p, (A i j p * H i p + dA i j p * V i p) * dφ j p ∂ν) +
+      b + ∫ p, corr p * φ p ∂ν)
+    (hdiv : (∑ i, ∑ j, ∫ p, dA i j p * V i p * dφ j p ∂ν) =
+      -(∫ p, Fdiv p * φ p ∂ν))
+    (hlower : b = -(∫ p, Flower p * φ p ∂ν)) :
+    l = (∑ i, ∑ j, ∫ p, A i j p * H i p * dφ j p ∂ν) -
+      ∫ p, (hf.toLp (fun p => Fdiv p + Flower p - corr p)) p * φ p ∂ν := by
+  classical
+  have hmainI (i j) : Integrable (fun p => A i j p * H i p * dφ j p) ν :=
+    (((hA i j).fun_mul (r := 2) (hH i)).fun_mul (r := 2) (hdφ j)).integrable (by norm_num)
+  have herrorI (i j) : Integrable (fun p => dA i j p * V i p * dφ j p) ν :=
+    (((hdA i j).fun_mul (r := 2) (hV i)).fun_mul (r := 2) (hdφ j)).integrable (by norm_num)
+  have hsplit : (∑ i, ∑ j, ∫ p, (A i j p * H i p + dA i j p * V i p) * dφ j p ∂ν) =
+      (∑ i, ∑ j, ∫ p, A i j p * H i p * dφ j p ∂ν) +
+      (∑ i, ∑ j, ∫ p, dA i j p * V i p * dφ j p ∂ν) := by
+    simp_rw [add_mul, integral_add (hmainI _ _) (herrorI _ _), Finset.sum_add_distrib]
+  have hint (g : Y → ℝ) (hg : MemLp g 2 ν) : Integrable (fun p => g p * φ p) ν :=
+    (hg.fun_mul (r := 2) hφ).integrable (by norm_num)
+  have hFeq : (∫ p, (hf.toLp (fun p => Fdiv p + Flower p - corr p)) p * φ p ∂ν) =
+      (∫ p, Fdiv p * φ p ∂ν) + (∫ p, Flower p * φ p ∂ν) - ∫ p, corr p * φ p ∂ν := by
+    calc
+      _ = ∫ p, (Fdiv p + Flower p - corr p) * φ p ∂ν := by
+        apply integral_congr_ae
+        filter_upwards [hf.coeFn_toLp] with p hp
+        rw [hp]
+      _ = _ := by
+        have hsumint : Integrable (fun p => Fdiv p * φ p + Flower p * φ p) ν :=
+          (hint _ (Lp.memLp Fdiv)).add (hint _ (Lp.memLp Flower))
+        simp only [sub_mul, add_mul]
+        rw [integral_sub hsumint (hint _ hcorr),
+          integral_add (hint _ (Lp.memLp Fdiv)) (hint _ (Lp.memLp Flower))]
+  exact weak_gradient_equation_of_scalar_identities hcomm hsplit hdiv hlower hFeq
+
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]
@@ -119,7 +164,7 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation
   intro μ ν ρ A U V
   classical
   obtain ⟨R, H, hR, hH, hHsym, hcomm⟩ :=
-    hu.exists_lp_weak_gradient_commutator hXcont hacont α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω
+    hu.exists_lp_weak_gradient_commutator (q := q) (G := G) (u := u) hXcont hacont α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω
   have hsub : Ω₀ ⊆ Ω := subset_closure.trans hΩ₀Ω
   have hΩ₀c : IsCompact (closure Ω₀) :=
     hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
@@ -127,6 +172,10 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation
     refine ⟨?_⟩
     rw [Measure.restrict_apply MeasurableSet.univ, univ_inter]
     exact (measure_mono subset_closure).trans_lt hΩ₀c.measure_lt_top
+  let : IsFiniteMeasure μ := inferInstance
+  let : IsFiniteMeasure ν := inferInstance
+  let : SFinite μ := inferInstance
+  let : SFinite ν := inferInstance
   have hmeasure : ν ≤ (timeMeasure T).prod (volume.restrict Ω) :=
     Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono hsub le_rfl)
   have hU : MemLp U 2 ν := (Lp.memLp U).mono_measure hmeasure
@@ -156,9 +205,9 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation
           (∑ i, ∑ j, ∫ p, A i j p * H k i p *
             fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) - ∫ p, F p * φ p ∂ν := by
     obtain ⟨Fdiv, hFdiv⟩ := hu.exists_lp_divergence_coefficient_fderiv_localWeakPartial
-      hXcont hacont α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω k
+      (q := q) (G := G) (u := u) hXcont hacont α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω k
     obtain ⟨Flower, hFlower⟩ := hu.exists_lp_weakPartial_localLowerSource
-      hXcont hacont α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω k
+      (q := q) (G := G) (u := u) hXcont hacont α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω k
     let Dρ := fun p => fderiv ℝ ρ p (0, EuclideanSpace.single k 1)
     let DDρ := fun p => fderiv ℝ Dρ p (1, 0)
     have hDρc : ContDiffOn ℝ (⊤ : ℕ∞) Dρ (D.regular ×ˢ Ω) :=
@@ -189,64 +238,21 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation
       have hpa : p ∈ D.regular ×ˢ Ω := ⟨hreg hp.1, hsub hp.2⟩
       have hdiff : DifferentiableAt ℝ (A i j) p :=
         ((hAall i j).contDiffAt ((D.regular_isOpen.prod hΩ).mem_nhds hpa)).differentiableAt (by simp)
-      rw [← fderiv_prod_right_apply hdiff]
+      exact congrArg (fun z => z * V i p * fderiv ℝ φ p (0, EuclideanSpace.single j 1))
+        (fderiv_prod_right_apply hdiff (EuclideanSpace.single k 1)).symm
     have hDAmem (i j) : MemLp (fun p => fderiv ℝ (A i j) p (0, EuclideanSpace.single k 1)) ∞ ν :=
       hlift _ (((hAall i j).fderiv_of_isOpen (m := (⊤ : ℕ∞)) (D.regular_isOpen.prod hΩ)
         (by simp)).clm_apply contDiffOn_const).continuousOn
     have hdmem (j) : MemLp (fun p => fderiv ℝ φ p (0, EuclideanSpace.single j 1)) ∞ ν :=
       ((hφ.continuous_fderiv (by simp)).clm_apply continuous_const).memLp_top_of_hasCompactSupport
         (hφc.fderiv_apply ℝ (0, EuclideanSpace.single j 1)) ν
-    have hmainI (i j) : Integrable (fun p => A i j p * H k i p *
-        fderiv ℝ φ p (0, EuclideanSpace.single j 1)) ν :=
-      (((hAmem i j).fun_mul (r := 2) (Lp.memLp (H k i))).fun_mul (r := 2) (hdmem j)).integrable (by norm_num)
-    have herrorI (i j) : Integrable (fun p => fderiv ℝ (A i j) p (0, EuclideanSpace.single k 1) * V i p *
-        fderiv ℝ φ p (0, EuclideanSpace.single j 1)) ν :=
-      (((hDAmem i j).fun_mul (r := 2) (hV i)).fun_mul (r := 2) (hdmem j)).integrable (by norm_num)
-    have hsplit (i j) : (∫ p, (A i j p * H k i p +
-        fderiv ℝ (A i j) p (0, EuclideanSpace.single k 1) * V i p) *
-          fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) =
-        (∫ p, A i j p * H k i p * fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) +
-        ∫ p, fderiv ℝ (A i j) p (0, EuclideanSpace.single k 1) * V i p *
-          fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν := by
-      simp_rw [add_mul]
-      exact integral_add (hmainI i j) (herrorI i j)
-    have hsum' : (∑ i, ∑ j, ∫ p, (A i j p * H k i p +
-        fderiv ℝ (A i j) p (0, EuclideanSpace.single k 1) * V i p) *
-          fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) =
-        (∑ i, ∑ j, ∫ p, A i j p * H k i p *
-          fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) +
-        (∑ i, ∑ j, ∫ p, fderiv ℝ (A i j) p (0, EuclideanSpace.single k 1) * V i p *
-          fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) := by
-      calc
-        _ = ∑ i, ∑ j, ((∫ p, A i j p * H k i p *
-            fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) +
-            ∫ p, fderiv ℝ (A i j) p (0, EuclideanSpace.single k 1) * V i p *
-              fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) := by
-          apply Finset.sum_congr rfl
-          intro i hi
-          apply Finset.sum_congr rfl
-          intro j hj
-          exact hsplit i j
-        _ = _ := by
-          simp_rw [Finset.sum_add_distrib]
     have hφLp : MemLp φ ∞ ν := hφ.continuous.memLp_top_of_hasCompactSupport hφc ν
-    have hint (g : ℝ × EuStd → ℝ) (hg : MemLp g 2 ν) : Integrable (fun p => g p * φ p) ν :=
-      (hg.fun_mul (r := 2) hφLp).integrable (by norm_num)
-    have hFeq : (∫ p, (hf.toLp f) p * φ p ∂ν) =
-        (∫ p, Fdiv p * φ p ∂ν) + (∫ p, Flower p * φ p ∂ν) - ∫ p, C p * φ p ∂ν := by
-      have hc : (∫ p, (hf.toLp f) p * φ p ∂ν) = ∫ p, f p * φ p ∂ν := by
-        apply integral_congr_ae
-        filter_upwards [hf.coeFn_toLp] with p hp
-        rw [hp]
-      rw [hc]
-      have hsumint : Integrable (fun p => Fdiv p * φ p + Flower p * φ p) ν :=
-        (hint _ (Lp.memLp Fdiv)).add (hint _ (Lp.memLp Flower))
-      have hsubint : Integrable (fun p => Fdiv p * φ p + Flower p * φ p - C p * φ p) ν :=
-        hsumint.sub (hint _ hC)
-      simp only [f, sub_mul, add_mul]
-      rw [integral_sub hsumint (hint _ hC), integral_add (hint _ (Lp.memLp Fdiv)) (hint _ (Lp.memLp Flower))]
     change (∫ p, ρ p * V k p * fderiv ℝ φ p (1, 0) ∂ν) = _
-    exact weak_gradient_equation_of_scalar_identities hb hsum' hdiv' hlower hFeq
+    exact spatial_gradient_integral_of_memLp A
+      (fun i j p => fderiv ℝ (A i j) p (0, EuclideanSpace.single k 1))
+      (fun i p => H k i p) (fun i p => V i p)
+      (fun j p => fderiv ℝ φ p (0, EuclideanSpace.single j 1)) φ C Fdiv Flower
+      hAmem hDAmem (fun i => Lp.memLp (H k i)) hV hdmem hφLp hC hf hb hdiv' hlower
   choose F hF using hex
   exact ⟨R, H, F, hR, hH, hHsym, hF⟩
 
@@ -316,7 +322,7 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation_fixed_density
   intro μ ν ρ σ r A U V
   classical
   obtain ⟨R, H, F, hR, hH, hHsym, hF⟩ :=
-    hu.exists_lp_weak_gradient_equation hXcont hacont α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω
+    hu.exists_lp_weak_gradient_equation (q := q) (G := G) (u := u) hXcont hacont α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω
   refine ⟨R, H, F, hR, hH, hHsym, hF, ?_⟩
   have hsub : Ω₀ ⊆ Ω := subset_closure.trans hΩ₀Ω
   have hchart : Ω ⊆ MetricExtension.chartTargetEuclid (I := I_hs) α :=
@@ -327,6 +333,11 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation_fixed_density
     refine ⟨?_⟩
     rw [Measure.restrict_apply MeasurableSet.univ, univ_inter]
     exact (measure_mono subset_closure).trans_lt hΩ₀c.measure_lt_top
+  let : IsFiniteMeasure μ := inferInstance
+  let : IsFiniteMeasure ν := inferInstance
+  let : SFinite μ := inferInstance
+  let : SFinite ν := inferInstance
+  let : IsLocallyFiniteMeasure ν := inferInstance
   have hmeasure : ν ≤ (timeMeasure T).prod (volume.restrict Ω) :=
     Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono hsub le_rfl)
   have hV (k) : MemLp (V k) 2 ν := (Lp.memLp (V k)).mono_measure hmeasure

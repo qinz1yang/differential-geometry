@@ -437,7 +437,7 @@ theorem hTR_of_driver_gate_R4B :
   have hRc : ∀ n, 0 < ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n) := fun n => by
     have h := (K n).scalar_of_incoming_P6X (i n) (hact n).symm (t n) (pm n) (y' n) (hy' n)
     rw [← h]
-    linarith only [hcmpL n, hRpos n]
+    exact (half_pos (hRpos n)).trans (hcmpL n)
   have hhK := hK_R4center_of_env_HCT F records hεcone hC20 q hanti recQ hfine hTD hTrec hTδ hpinK
     hphi hA hκA hsupK ind c hc Tn pT hTc aSeed haT hclock hone hsm hvol hTn2 hnrS seedTrace σ y
     R hsT has L hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii hgateP hceil i hi pm t y' hat
@@ -461,7 +461,7 @@ theorem hTR_of_driver_gate_R4B :
     Filter.Eventually.of_forall fun n => by linarith only [hclock n, hone n]
   have hL2 : Tendsto (fun n => L n - 2) atTop atTop :=
     by simpa only [sub_eq_add_neg] using tendsto_atTop_add_const_right atTop (-2) hL
-  have hRr1 : Tendsto (fun n => R n * (1 : ℝ) ^ 2) atTop atTop := by simpa using hRlim
+  have hRr1 : Tendsto (fun n => R n * (1 : ℝ) ^ 2) atTop atTop := by simpa only [one_pow, mul_one] using hRlim
   obtain ⟨hwC, hdC⟩ := hW (eps := ε) (C1' := C1) (C2' := C2) (Ctime' := Ctime) K t y' R
     (fun _ => 1) (fun n => L n - 2) Tn aSeed haT (fun n => (hts n).trans (hsT n)) hat pT seedTrace
     hhalf htime hRpos hL2 (Filter.Eventually.of_forall hsm) (Filter.Eventually.of_forall hclock)
@@ -489,10 +489,10 @@ theorem hTR_of_driver_gate_R4B :
   have hden : 0 < 4 * (Cst : ℝ) * Qa + 1 := by
     have := mul_nonneg hCst0 (by linarith only [hQa2] : (0 : ℝ) ≤ Qa)
     linarith only [this]
-  have hT0pos : 0 < 1 / (4 * (Cst : ℝ) * Qa + 1) := by positivity
+  have hT0pos : 0 < 1 / (4 * (Cst : ℝ) * Qa + 1) := one_div_pos.mpr hden
   have hT04 : 4 * (Cst : ℝ) * Qa * (1 / (4 * (Cst : ℝ) * Qa + 1)) ≤ 1 := by
     rw [mul_one_div, div_le_one hden]
-    linarith only
+    exact le_add_of_nonneg_right zero_le_one
   obtain ⟨K1, hK1, hev1⟩ := hhsurvive (2 * 1) (1 / (4 * (Cst : ℝ) * Qa + 1)) Qa (by norm_num)
     hT0pos hQa2 hT04
   have hTR1 : ∀ᶠ n in atTop, (Kh n).isTracedRegion (t n) (y' n) (2 * 1 / Real.sqrt (R n))
@@ -502,16 +502,16 @@ theorem hTR_of_driver_gate_R4B :
     (by rw [Filter.map_id]; exact hTR1)
   rw [Filter.map_id] at hkap1
   have hr₀pos : 0 < min (min 1 (1 / (4 * (Cst : ℝ) * Qa + 1))) (1 / (K1 + 1)) :=
-    lt_min (lt_min one_pos hT0pos) (by positivity)
+    lt_min (lt_min one_pos hT0pos) (one_div_pos.mpr (add_pos_of_nonneg_of_pos hK1 one_pos))
   have hr₀1 : min (min 1 (1 / (4 * (Cst : ℝ) * Qa + 1))) (1 / (K1 + 1)) ≤ 1 :=
     (min_le_left _ _).trans (min_le_left _ _)
   have hr₀T : min (min 1 (1 / (4 * (Cst : ℝ) * Qa + 1))) (1 / (K1 + 1)) ≤
       1 / (4 * (Cst : ℝ) * Qa + 1) := (min_le_left _ _).trans (min_le_right _ _)
   have hr₀K : min (min 1 (1 / (4 * (Cst : ℝ) * Qa + 1))) (1 / (K1 + 1)) * (K1 + 1) ≤ 1 := by
     have h := min_le_right (min 1 (1 / (4 * (Cst : ℝ) * Qa + 1))) (1 / (K1 + 1))
-    have hK1' : 0 < K1 + 1 := by linarith only [hK1]
+    have hK1' : 0 < K1 + 1 := add_pos_of_nonneg_of_pos hK1 one_pos
     calc _ ≤ 1 / (K1 + 1) * (K1 + 1) := mul_le_mul_of_nonneg_right h hK1'.le
-      _ = 1 := by field_simp
+      _ = 1 := div_mul_cancel₀ _ hK1'.ne'
   have hctrl := hTR1.mono fun n hn => ObservedHistory.controlled_of_traced_DH (Kh n) (t n) (y' n)
     (hRpos n) hK1 hr₀pos hr₀1 hr₀T hr₀K hn
   have hhseed := ObservedHistory.hseed_of_tracedKappa_smallT_DH hRpos (fun _ : ℕ => (1 : ℝ) / 200)

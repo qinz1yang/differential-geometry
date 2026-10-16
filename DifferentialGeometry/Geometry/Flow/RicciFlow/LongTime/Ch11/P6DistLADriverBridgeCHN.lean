@@ -738,7 +738,7 @@ theorem hTRs_of_driver_DLW_CHN :
   have hte : StandardCap.transitionEnd + 10 < capWindowRadius_C11E + 1 := by
     have := StandardCap.transitionEnd_pos
     unfold capWindowRadius_C11E
-    linarith
+    linarith only [this]
   have hεs : ε ≤ εStrong_C12X.{u} := by rw [hε]; exact hs
   have hcw : εStrong_C12X.{u} ≤ crossingWindowNeckAccuracy.{u} := by
     unfold εStrong_C12X

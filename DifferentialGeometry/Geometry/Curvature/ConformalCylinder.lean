@@ -97,9 +97,7 @@ theorem sectionalCurvature_conformal_roundCylinder_radial {f : ℝ → ℝ}
   have haxis : (gC).inner q (cylinderAxis q) (cylinderAxis q) = 1 :=
     cylinderMetric_axis_unit gS2 q
   have horth : (gC).inner q (cylinderAxis q) v = 0 := (axis_inner q v).trans hvz
-  erw [sectionalCurvature_conformalMetric_of_unit_orthogonal gC
-      (fun y : S2 × ℝ => f y.2) (hf.contMDiff.comp contMDiff_snd) q
-      (cylinderAxis q) v haxis hv horth,
+  erw [sectionalCurvature_conformalMetric_of_unit_orthogonal _ _ _ _ _ _ haxis hv horth,
     sectionalCurvature_roundCylinder_radial q v hv hvz,
     hessFun_comp_height_cylinderMetric gS2 hf, hessFun_comp_height_cylinderMetric gS2 hf,
     differential_comp_height hf, differential_comp_height hf,

@@ -423,17 +423,14 @@ theorem RetainedCoreHistory.slice_dichotomy_short_both_P6TF
         B.point i.succ le_rfl hl = ((records i hT).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
           v - K.time i.succ ≤ θ₀ * (((records i hT).static b).neck.scale)⁻¹, ?_, ?_⟩
     · intro w hzw hncw hRw x hx
-      simp only [ObservedHistory.stageMetric_castSucc_apply] at hzd hzw hRw hx ⊢
+      rw [ObservedHistory.stageMetric_castSucc_apply] at hzd hzw hRw hx ⊢
       have hw : riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric v) sk w ≤
           d1 + ENNReal.ofReal (Dd / Real.sqrt Rn) :=
         (riemannianEDistOf_triangle _ _ _ _).trans (add_le_add hzd hzw.le)
       obtain ⟨h1, h4, h5⟩ := hU w hw hzw hRw
-      have hRw2 : Rn ≤ (K.toHistory.event j).incoming.flow.scalar v w := hRw
+      have hRw2 := hRw
       have hρ0 : 0 < ρ :=
-        lt_of_not_ge (fun hneg =>
-          (not_le_of_gt (zero_lt_one : (0 : ℝ) < 1))
-            (hΛ.trans (hΛρ.trans
-              (mul_nonpos_of_nonpos_of_nonneg hneg (Real.sqrt_nonneg _)))))
+        pos_of_mul_pos_left ((zero_lt_one.trans_le hΛ).trans_le hΛρ) (Real.sqrt_nonneg _)
       have hT₀w : T₀ ≤ v - θ₀ / (K.toHistory.event j).incoming.flow.scalar v w :=
         hT₀.trans (sub_le_sub_left (div_le_div_of_nonneg_left hθ₀.le hRn hRw2) v)
       exact hmain K j T₀ records hcan ((le_max_right _ _).trans hRad) ((le_max_right _ _).trans
@@ -453,7 +450,6 @@ theorem RetainedCoreHistory.slice_dichotomy_short_both_P6TF
   · intro K p T₀ records hcan hRad hord hacc hpinch pF recordsF δb hdelta hδ qcan a₀ hq0 hHI hlow
       hbirth hfin GF hGF hpinchF hslab v hv1 hv2 hder Rn ρ hRn hqR hΛRn hΛv hΛρ hT₀ k hk z sk sj hs
         d1 hzd zj hzj hU
-    subst hGF
     subst hk
     obtain rfl := eq_of_heq hs
     obtain rfl := eq_of_heq hzj
@@ -465,23 +461,19 @@ theorem RetainedCoreHistory.slice_dichotomy_short_both_P6TF
         B.point i.succ le_rfl hl = ((records i hT).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
           v - K.time i.succ ≤ θ₀ * (((records i hT).static b).neck.scale)⁻¹, ?_, ?_⟩
     · intro w hzw hncw hRw x hx
-      simp only [K.stageMetric_last_restrict_P6HF hfin] at hzd hzw hRw hx ⊢
-      have hw : riemannianEDistOf (((K.finalSlab hfin).restrictIncoming le_rfl hfin
-        le_rfl).flow.base.metric v) sk w ≤
+      have hmetric : K.toHistory.stageMetric (Fin.last K.eventCount) v = GF.flow.base.metric v := by
+        rw [hGF, K.stageMetric_last_restrict_P6HF hfin]
+      rw [hmetric] at hzd hzw hRw hx ⊢
+      have hw : riemannianEDistOf (GF.flow.base.metric v) sk w ≤
           d1 + ENNReal.ofReal (Dd / Real.sqrt Rn) :=
         (riemannianEDistOf_triangle _ _ _ _).trans (add_le_add hzd hzw.le)
       obtain ⟨h1, h4, h5⟩ := hU w hw hzw hRw
-      have hRw2 : Rn ≤ ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar v w :=
-        hRw
+      have hRw2 := hRw
       have hρ0 : 0 < ρ :=
-        lt_of_not_ge (fun hneg =>
-          (not_le_of_gt (zero_lt_one : (0 : ℝ) < 1))
-            (hΛ.trans (hΛρ.trans
-              (mul_nonpos_of_nonpos_of_nonneg hneg (Real.sqrt_nonneg _)))))
-      have hT₀w : T₀ ≤ v - θ₀ / ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar
-        v w :=
+        pos_of_mul_pos_left ((zero_lt_one.trans_le hΛ).trans_le hΛρ) (Real.sqrt_nonneg _)
+      have hT₀w : T₀ ≤ v - θ₀ / GF.flow.scalar v w :=
         hT₀.trans (sub_le_sub_left (div_le_div_of_nonneg_left hθ₀.le hRn hRw2) v)
-      exact hmainF K hfin _ rfl T₀ records hcan ((le_max_right _ _).trans hRad) ((le_max_right _
+      exact hmainF K hfin GF hGF T₀ records hcan ((le_max_right _ _).trans hRad) ((le_max_right _
         _).trans hord)
         (hacc.trans (min_le_left _ _)) hpinch hpinchF v hv1 hv2 w (Cg * Rn) ρ
         hT₀w (lt_of_lt_of_le hq0 hqR) (mul_le_mul_of_nonneg_left hRw2 hCg.le) (hΛRn.trans hRw)
@@ -492,7 +484,7 @@ theorem RetainedCoreHistory.slice_dichotomy_short_both_P6TF
       obtain ⟨i, hT, hl, B, b, x, h1, h2, h3⟩ := hcw
       exact hcapF K records hcan ((le_max_left _ _).trans hRad) ((le_max_left _ _).trans hord)
         (hacc.trans (min_le_right _ _)) recordsF δb hdelta hδ qcan a₀ hq0 hHI hlow hbirth
-        hfin _ rfl hslab v hv1 hv2 hder w ⟨i, hT, hl, B, b, x, h1, h2, h3.trans
+        hfin GF hGF hslab v hv1 hv2 hder w ⟨i, hT, hl, B, b, x, h1, h2, h3.trans
           (mul_le_mul_of_nonneg_right hθ₀2
             (inv_nonneg.mpr ((records i hT).static b).neck.scale_pos.le))⟩
 

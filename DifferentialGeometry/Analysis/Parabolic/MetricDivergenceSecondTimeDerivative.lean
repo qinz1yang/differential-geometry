@@ -262,10 +262,14 @@ theorem exists_local_weak_partial_trees_of_second_time_derivative_of_metric_dive
       (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ioo c d ×ˢ Ω₀) :
       (∫ p, Y i 0 e p * fderiv ℝ φ p (1, 0) ∂ν₀) = -∫ p, DY i 0 e p * φ p ∂ν₀ := by
     rcases i with ⟨i, j⟩ | (i | b)
-    · simpa only [Y, DY, Sum.elim_inl, hsnoc, hsnoc₂] using
-        htime 2 htwo (Fin.cons j (Fin.cons i e)) φ hφ hφc hφs
-    · simpa only [Y, DY, Sum.elim_inr, Sum.elim_inl, hsnoc] using
-        htime 1 hone' (Fin.cons i e) φ hφ hφc hφs
+    · change (∫ p, P 2 (Fin.snoc (Fin.snoc e j) i) p * fderiv ℝ φ p (1, 0) ∂ν₀) =
+        -∫ p, Q 2 (Fin.snoc (Fin.snoc e j) i) p * φ p ∂ν₀
+      rw [hsnoc j, hsnoc₂ i j]
+      exact htime 2 htwo (Fin.cons j (Fin.cons i e)) φ hφ hφc hφs
+    · change (∫ p, P 1 (Fin.snoc e i) p * fderiv ℝ φ p (1, 0) ∂ν₀) =
+        -∫ p, Q 1 (Fin.snoc e i) p * φ p ∂ν₀
+      rw [hsnoc i]
+      exact htime 1 hone' (Fin.cons i e) φ hφ hφc hφs
     · cases b
       · exact hroot φ hφ hφc hφs
       · refine (integral_congr_ae ?_).trans (hFt φ hφ hφc hφs)

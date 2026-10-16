@@ -90,13 +90,8 @@ theorem bsa01_clauses_except_II :
   have hδG' : δ ≤ δG := hδ.trans ((min_le_left _ _).trans (min_le_left _ _))
   have hδ₁' : δ ≤ δ₁ := hδ.trans ((min_le_left _ _).trans (min_le_right _ _))
   have hδc : δ ≤ 1 / 100 := hδ.trans (min_le_right _ _)
-  have hpinB : ∀ (i : Fin B.count), ∀ q ∈ cuspDomain, q.2.val 0 ≤ 98 →
-      ∀ u w : TangentSpace W.model ((B.collar i).toFun q),
-        -(1 / 2) * (g.inner _ u u * g.inner _ w w - g.inner _ u w ^ 2) ≤
-            metricRm04StandardAt g ((B.collar i).toFun q) u w w u ∧
-          metricRm04StandardAt g ((B.collar i).toFun q) u w w u ≤
-            -(1 / 8) * (g.inner _ u u * g.inner _ w w - g.inner _ u w ^ 2) :=
-    fun i q hq hq98 u w => hpin W g K δ _ (B.collar i) hK hδ0 hδ₁' q hq hq98 u w
+  have hpinB := fun i q hq hq98 u w =>
+    hpin W g K δ _ (B.collar i) hK hδ0 hδ₁' q hq hq98 u w
   refine ⟨hpinB, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i q hq
     exact (B.collar i).height_invFunOn_differential_bounds_of_le_hundredth hδc hq
@@ -136,11 +131,18 @@ theorem bsa04_row :
   intro W g K δ hK hδ0 hδ B hcoll A hderiv n hn hδn p
   have hstand := ofReal_two_mul_firstVolumeScale_lt_curvatureRadius_of_boundary_data W g hn hδ0
     hδn hcoll (hG W g K δ hK hδ0 hδ B).1 p
-  have hn4 : 0 ≤ n ^ 4 := pow_nonneg (by linarith) 4
-  have hδn' : δ * n ^ 4 ≤ 1 := by nlinarith [mul_nonneg hδ0 hn4]
-  exact ⟨hstand, fun hCn hwn hwc =>
-    curvatureDerivativeNorm_le_on_firstVolumeScale_ball g hderiv (by linarith) hδn' hstand hCn
-      hwn hwc⟩
+  have hn4 : 0 ≤ n ^ 4 := pow_nonneg (le_trans (by norm_num : (0 : ℝ) ≤ 3) hn) 4
+  have hδn' : δ * n ^ 4 ≤ 1 :=
+    (mul_le_mul_of_nonneg_left
+      (show n ^ 4 ≤ 16 * n ^ 4 by
+        calc n ^ 4 = n ^ 4 * 1 := (mul_one _).symm
+          _ ≤ n ^ 4 * 16 := mul_le_mul_of_nonneg_left (by norm_num : (1 : ℝ) ≤ 16) hn4
+          _ = 16 * n ^ 4 := mul_comm _ _)
+      hδ0).trans hδn
+  refine ⟨hstand, ?_⟩
+  intro C w hCn hwn hwc
+  exact curvatureDerivativeNorm_le_on_firstVolumeScale_ball g hderiv
+    (lt_of_lt_of_le (by norm_num : (1 : ℝ) < 3) hn) hδn' hstand hCn hwn hwc
 
 /-- **BSA04 along the counterexample ratios.** With `δStar` of `bsa04_row`, `0 < δ₀ ≤ δStar` and
 `K ≥ 2`, every sequence of carriers with nearly cuspidal boundaries, static collapse and derivative
@@ -230,34 +232,43 @@ theorem bsa06_clauses_of_scale :
   obtain ⟨δG, hδG, hG⟩ := G_consumer_clauses.{u}
   refine ⟨min δS δG, lt_min hδS hδG, ?_⟩
   intro W _ g K δ hK hδ0 hδ B hcoll A hderiv hA n w' hn hδn hwn hwc ρ hρ hρu p
-  have hnpos : 0 < n := by linarith
+  have hnpos : 0 < n := lt_of_lt_of_le (by norm_num : (0 : ℝ) < 3) hn
   have hstand := (h4 W g K δ hK hδ0 (hδ.trans (min_le_left _ _)) B hcoll hderiv hn hδn p).1
   have hn4 : 0 ≤ n ^ 4 := pow_nonneg hnpos.le 4
-  have hδn' : δ * n ^ 4 ≤ 1 := by nlinarith [mul_nonneg hδ0 hn4]
+  have hδn' : δ * n ^ 4 ≤ 1 :=
+    (mul_le_mul_of_nonneg_left
+      (show n ^ 4 ≤ 16 * n ^ 4 by
+        calc n ^ 4 = n ^ 4 * 1 := (mul_one _).symm
+          _ ≤ n ^ 4 * 16 := mul_le_mul_of_nonneg_left (by norm_num : (1 : ℝ) ≤ 16) hn4
+          _ = 16 * n ^ 4 := mul_comm _ _)
+      hδ0).trans hδn
   obtain ⟨hdtop, hR⟩ := (hG W g K δ hK hδ0 (hδ.trans (min_le_right _ _)) B).2 ‹_› p
-  set D := (distanceToBoundary W g p).toReal with hDdef
-  have hdeq : distanceToBoundary W g p = ENNReal.ofReal D :=
+  have hdeq : distanceToBoundary W g p = ENNReal.ofReal (distanceToBoundary W g p).toReal :=
     (ENNReal.ofReal_toReal hdtop.ne).symm
-  have hD0 : 0 ≤ D := ENNReal.toReal_nonneg
+  have hD0 : 0 ≤ (distanceToBoundary W g p).toReal := ENNReal.toReal_nonneg
   obtain ⟨hRtop, hRD⟩ := toReal_curvatureRadius_le_of_le_add_three W g hD0 hdeq hR
   have h2nu := two_mul_firstVolumeScale_lt_toReal_of_standing W g p hnpos hstand hwn hRtop
-  refine ⟨(volume_lower_at_modified_scale_of_standing_everywhere W g p (by linarith) hwn (hρ p)
-      (hρu p)).2,
-    normalizedCenterMetric_sectional_of_standing g p hnpos hstand hwn (hρ p) (hρu p),
-    normalizedCenterMetric_derivative_bounds_of_standing g p hderiv hA (by linarith) hδn'
-      hstand hwn hwc (hρ p) (hρu p), fun hd => ?_, fun hd => ⟨?_, fun b hb => ?_⟩⟩
-  · have hD : 0 < D := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · exact (volume_lower_at_modified_scale_of_standing_everywhere W g p (by linarith) hwn (hρ p)
+      (hρu p)).2
+  · exact normalizedCenterMetric_sectional_of_standing g p hnpos hstand hwn (hρ p) (hρu p)
+  · exact normalizedCenterMetric_derivative_bounds_of_standing g p hderiv hA (by linarith) hδn'
+      hstand hwn hwc (hρ p) (hρu p)
+  · intro hd
+    have hD : 0 < (distanceToBoundary W g p).toReal := by
       rw [hdeq] at hd
       exact ENNReal.ofReal_pos.mp hd
     exact mul_div_add_three_lt_distance_div_scale hD hRD h2nu (hρ p) (hρu p)
-  · have hD : 10 < D := by
+  · intro hd
+    have hD : 10 < (distanceToBoundary W g p).toReal := by
       rw [hdeq] at hd
       exact (ENNReal.ofReal_lt_ofReal_iff'.mp hd).1
-    exact half_lt_distance_div_scale hD hRD h2nu (hρ p) (hρu p)
-  · have hst : ENNReal.ofReal (2 * n * firstVolumeScale g p w') < curvatureRadius g p :=
-      (ENNReal.ofReal_lt_iff_lt_toReal (by
-        have := firstVolumeScale_nonneg g p w'
-        positivity) hRtop).mpr h2nu
+    refine ⟨half_lt_distance_div_scale hD hRD h2nu (hρ p) (hρu p), ?_⟩
+    intro b hb
+    have hst : ENNReal.ofReal (2 * n * firstVolumeScale g p w') < curvatureRadius g p :=
+      (ENNReal.ofReal_lt_iff_lt_toReal
+        (mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hnpos.le)
+          (firstVolumeScale_nonneg g p w')) hRtop).mpr h2nu
     exact riemannianBallOf_scaled_subset_interior W g hd hR hst (hρ p) (hρu p) hb
 
 /-- **BSA06 with the smooth scale of BSA05, and BCP04.a.** On the uniform tail of statement H
@@ -308,13 +319,15 @@ theorem bsa06_row :
   obtain ⟨ρ, hsm, hpos, hbd, hlip, hcol⟩ := hH W g K δ hK hδ0 (hδ.trans (min_le_left _ _)) B
     hcoll hΛ hw hwc hn h2S hnw hδn hδa
   have hS : 1 < 2 * (1 + 2 / Λ) ^ 3 := by
-    have h1 : 1 ≤ 1 + 2 / Λ := le_add_of_nonneg_right (by positivity)
-    nlinarith [one_le_pow₀ (n := 3) h1]
-  have hw'c : w / (2 * (1 + 2 / Λ) ^ 3) < euclideanThreeUnitBallVolume := by
-    have hlt : w / (2 * (1 + 2 / Λ) ^ 3) < w := div_lt_self hw hS
-    linarith [euclideanThreeUnitBallVolume_pos]
-  exact ⟨ρ, hpos, hsm, hbd, hlip, hcol, hC W g K δ hK hδ0 (hδ.trans (min_le_right _ _)) B hcoll
-    hderiv hA hn hδn hnw hw'c ρ hpos fun p => (hbd p).2⟩
+    have h1 : 1 ≤ 1 + 2 / Λ := le_add_of_nonneg_right (div_nonneg (by norm_num) hΛ.le)
+    exact lt_of_lt_of_le (by norm_num : (1 : ℝ) < 2)
+      (le_mul_of_one_le_right (by norm_num : (0 : ℝ) ≤ 2) (one_le_pow₀ (n := 3) h1))
+  have hw'c : w / (2 * (1 + 2 / Λ) ^ 3) < euclideanThreeUnitBallVolume :=
+    (div_lt_self hw hS).trans (hwc.trans_le
+      (div_le_self euclideanThreeUnitBallVolume_pos.le (by norm_num : (1 : ℝ) ≤ 4)))
+  refine ⟨ρ, hpos, hsm, hbd, hlip, hcol, ?_⟩
+  exact hC W g K δ hK hδ0 (hδ.trans (min_le_right _ _)) B hcoll hderiv hA hn hδn hnw hw'c
+    ρ hpos fun p => (hbd p).2
 
 /-- **BSA06 along the counterexample ratios.** For `0 < δ₀ ≤ δStar`, `K ≥ 2`, `A > 0`, `Λ > 0`,
 `0 < w < ω₃/4`, every sequence of connected carriers with nearly cuspidal boundaries, static
@@ -367,17 +380,19 @@ theorem bsa06_row_eventually :
   obtain ⟨ρ, hev, hcol⟩ := hH hδ₀ (hδ₀S.trans (min_le_left _ _)) K hK W g B hcoll hΛ hw hwc
   refine ⟨ρ, ?_, hcol⟩
   have hS : 1 < 2 * (1 + 2 / Λ) ^ 3 := by
-    have h1 : 1 ≤ 1 + 2 / Λ := le_add_of_nonneg_right (by positivity)
-    nlinarith [one_le_pow₀ (n := 3) h1]
-  have hw'c : w / (2 * (1 + 2 / Λ) ^ 3) < euclideanThreeUnitBallVolume := by
-    have hlt : w / (2 * (1 + 2 / Λ) ^ 3) < w := div_lt_self hw hS
-    linarith [euclideanThreeUnitBallVolume_pos]
+    have h1 : 1 ≤ 1 + 2 / Λ := le_add_of_nonneg_right (div_nonneg (by norm_num) hΛ.le)
+    exact lt_of_lt_of_le (by norm_num : (1 : ℝ) < 2)
+      (le_mul_of_one_le_right (by norm_num : (0 : ℝ) ≤ 2) (one_le_pow₀ (n := 3) h1))
+  have hw'c : w / (2 * (1 + 2 / Λ) ^ 3) < euclideanThreeUnitBallVolume :=
+    (div_lt_self hw hS).trans (hwc.trans_le
+      (div_le_self euclideanThreeUnitBallVolume_pos.le (by norm_num : (1 : ℝ) ≤ 4)))
   filter_upwards [hev, eventually_boundaryCounterexampleRatio_tail hδ₀ hΛ hw] with n hn htail
   obtain ⟨hsm, hpos, hbd, hlip⟩ := hn
   obtain ⟨h3, -, hnw, hδ0, hδn, -⟩ := htail
-  exact ⟨hpos, hsm, hbd, hlip, hC (W n) (g n) K _ hK hδ0
+  refine ⟨hpos, hsm, hbd, hlip, ?_⟩
+  exact hC (W n) (g n) K _ hK hδ0
     ((boundaryCounterexampleRatio_le δ₀ n).trans (hδ₀S.trans (min_le_right _ _))) (B n)
-    (hcoll n) (hder n) hA h3 hδn hnw hw'c (ρ n) hpos fun p => (hbd p).2⟩
+    (hcoll n) (hder n) hA h3 hδn hnw hw'c (ρ n) hpos fun p => (hbd p).2
 
 /-! ### BCP05.a -/
 
@@ -399,17 +414,18 @@ theorem bcp05a_zeroBall_small_of_scale :
   obtain ⟨δ₁, hδ₁, hpin⟩ := cusp_sectional_pinching.{u}
   refine ⟨min δG δ₁, lt_min hδG hδ₁, ?_⟩
   intro W g K δ hK hδ0 hδ B hcoll n w' hn hδn hwn ρ hρ hρu i q hq z R₀ V hx hR₀ hVn
-  have hnpos : 0 < n := by linarith
+  have hnpos : 0 < n := lt_of_lt_of_le (by norm_num : (0 : ℝ) < 3) hn
   have hstand := ofReal_two_mul_firstVolumeScale_lt_curvatureRadius_of_boundary_data W g hn hδ0
     hδn hcoll (hG W g K δ hK hδ0 (hδ.trans (min_le_left _ _)) B).1 z
   have hle := firstVolumeScale_anti_of_le g z (inv_pos.mpr hnpos) hwn
   have hscale : ENNReal.ofReal (n * ρ z) < curvatureRadius g z := by
     refine (ENNReal.ofReal_le_ofReal ?_).trans_lt hstand
-    nlinarith [hρu z]
-  have hqd : q ∈ cuspDomain := by
-    change q.2.val 0 < cuspDepth
-    rw [cuspDepth]
-    linarith
+    have h1 : ρ z ≤ 2 * firstVolumeScale g z n⁻¹ :=
+      (hρu z).trans (mul_le_mul_of_nonneg_left hle (by norm_num : (0 : ℝ) ≤ 2))
+    have h2 : n * (2 * firstVolumeScale g z n⁻¹) = 2 * n * firstVolumeScale g z n⁻¹ := by
+      ring
+    exact (mul_le_mul_of_nonneg_left h1 hnpos.le).trans (le_of_eq h2)
+  have hqd : q ∈ cuspDomain := lt_of_le_of_lt hq (by norm_num [cuspDepth])
   obtain ⟨v, w, hgram⟩ := exists_carrier_gram_pos W g ((B.collar i).toFun q)
   exact zeroBall_small_of_negative_plane g hx hR₀ (hρ z) hVn hscale v w hgram
     (hpin W g K δ _ (B.collar i) hK hδ0 (hδ.trans (min_le_right _ _)) q hqd hq v w).2

@@ -348,7 +348,7 @@ theorem exists_oriented_smoothCarrier_splittingFactor [SecondCountableTopology M
   let _ := splittingFactorChartedSpace g hk hnorm e
   let _ := splittingFactor_isManifold_one g hk hnorm e
   let Z := {x : M // (e x).fst = 0}
-  have hk2 : 2 ≤ k := by exact_mod_cast hk
+  have hk2 : 2 ≤ k := ENat.coe_le_coe.mp hk
   let _ : IsManifold IZ ((k + 2 : ℕ) : ℕ∞ω) Z :=
     natCast_add_two_eq k ▸ splittingFactor_isManifold g hk hnorm e
   let ZV := LinearModelChange Z L
@@ -367,15 +367,18 @@ theorem exists_oriented_smoothCarrier_splittingFactor [SecondCountableTopology M
     exists_smoothCarrier_metric_of_secondCountable (E := V) (X := ZV) (K := k + 1)
       (by omega) hV
   let Φ : Diffeomorph 𝓘(ℝ, V) IZ (SmoothCarrier A) Z ((k + 2 : ℕ) : ℕ∞ω) := f.trans φ₀
-  have h1 : (1 : ℕ∞ω) ≤ ((k + 2 : ℕ) : ℕ∞ω) := by exact_mod_cast (show 1 ≤ k + 2 by omega)
+  have h1 : (1 : ℕ∞ω) ≤ ((k + 2 : ℕ) : ℕ∞ω) := by
+    rw [← natCast_add_two_eq k]
+    exact le_add_left (by norm_num)
   have hφ : ContMDiff 𝓘(ℝ, V) IZ 1 Φ.toHomeomorph := Φ.contMDiff.of_le h1
   have hs0 : ((k + 2 : ℕ) : ℕ∞ω) ≠ 0 := by exact_mod_cast (show k + 2 ≠ 0 by omega)
   have hinj : ∀ x, Injective (mfderiv 𝓘(ℝ, V) IZ Φ.toHomeomorph x) := fun x =>
     (Φ.mfderivToContinuousLinearEquiv hs0 x).injective
-  exact ⟨SmoothCarrier A, inferInstance, inferInstance, inferInstance, Φ.toHomeomorph,
-    Φ.contMDiff, Φ.symm.contMDiff,
-    bijective_splittingFrame_carrier g hk hnorm e bF σ Φ.toHomeomorph hφ hinj,
-    splittingCarrierOrientation g hk hnorm e bF σ Φ.toHomeomorph hφ hinj oM,
-    fun _ _ => splittingCarrierOrientation_eq_iff⟩
+  refine ⟨(SmoothCarrier A : Type u), inferInstance, inferInstance, inferInstance, Φ.toHomeomorph,
+    Φ.contMDiff, Φ.symm.contMDiff, ?_, ?_, ?_⟩
+  · exact bijective_splittingFrame_carrier (IS := 𝓘(ℝ, V)) g hk hnorm e bF σ Φ.toHomeomorph hφ hinj
+  · exact splittingCarrierOrientation (IS := 𝓘(ℝ, V)) g hk hnorm e bF σ Φ.toHomeomorph hφ hinj oM
+  · intro s b
+    exact splittingCarrierOrientation_eq_iff
 
 end DifferentialGeometry.Geometry.ExactSplitting

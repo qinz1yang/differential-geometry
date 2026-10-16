@@ -76,7 +76,7 @@ theorem CuspEmbedding.abs_deriv_sub_chord_le_BCUSP1 (e : CuspEmbedding W g K δ 
     intro t ht
     obtain ⟨p, hp, h2, h98, hpt⟩ := hband t ht
     rw [norm_iteratedFDeriv_eq_norm_iteratedDeriv, Real.norm_eq_abs]
-    exact e.abs_iteratedDeriv_two_comp_geodesic_le hη (hc t ht) (hgeo t ht) hp (by linarith) hpt
+    exact e.abs_iteratedDeriv_two_comp_geodesic_le hη (hc t ht) (hgeo t ht) hp (by linarith only [h2]) hpt
       (hH p hp h2 h98) (hspeed t ht)
   have h := DifferentialGeometry.Analysis.abs_deriv_sub_chord_le hℓ hf hM
   have hderiv : deriv (fun t => (η (c t) - a) / R) x₀ = deriv (η ∘ c) x₀ / R := by
@@ -85,8 +85,7 @@ theorem CuspEmbedding.abs_deriv_sub_chord_le_BCUSP1 (e : CuspEmbedding W g K δ 
   have hchord : ((η (c (x₀ + ℓ)) - a) / R - (η (c x₀) - a) / R) / ℓ =
       ((η ∘ c) (x₀ + ℓ) - (η ∘ c) x₀) / ℓ / R := by
     simp only [Function.comp]
-    field_simp
-    ring
+    rw [div_sub_div_same, div_div, div_div, sub_sub_sub_cancel_right, mul_comm]
   rw [hderiv, hchord, ← sub_div, abs_div, abs_of_pos hR, div_le_iff₀ hR]
   calc |deriv (η ∘ c) x₀ - ((η ∘ c) (x₀ + ℓ) - (η ∘ c) x₀) / ℓ| ≤ 3 / 2 * R ^ 2 / 2 * ℓ := h
     _ = 3 / 4 * R * ℓ * R := by ring
@@ -107,17 +106,17 @@ theorem CuspEmbedding.exists_height_of_geodesic_BCUSP1 (e : CuspEmbedding W g K 
   have hsub : Icc x₀ t ⊆ Icc x₀ (x₀ + ℓ) := Icc_subset_Icc le_rfl ht.2
   have hcon : ContMDiffOn 𝓘(ℝ, ℝ) W.model 1 c (Icc x₀ t) := fun τ hτ =>
     ((hc τ (hsub hτ)).of_le (by norm_num)).contMDiffWithinAt
-  have hd := riemannianEDistOf_le_of_curve_speed_bound g ht.1 hcon (C := R) (fun τ hτ => by
-    have h := hspeed τ (hsub (Ioo_subset_Icc_self hτ))
-    calc Real.sqrt _ ≤ Real.sqrt (R ^ 2) := Real.sqrt_le_sqrt h
-      _ = R := Real.sqrt_sq hR)
-  have hℓ0 : 0 ≤ ℓ := by linarith [ht.1, ht.2]
-  have hRt : R * (t - x₀) ≤ R * ℓ := mul_le_mul_of_nonneg_left (by linarith [ht.2]) hR
+  have hd := riemannianEDistOf_le_of_curve_speed_bound g ht.1 hcon (C := R) (fun τ hτ =>
+    (Real.sqrt_le_sqrt (hspeed τ (hsub (Ioo_subset_Icc_self hτ)))).trans
+      (le_of_eq (Real.sqrt_sq hR)))
+  have hℓ0 : 0 ≤ ℓ := by linarith only [ht.1, ht.2]
+  have hRt : R * (t - x₀) ≤ R * ℓ := mul_le_mul_of_nonneg_left (by linarith only [ht.2]) hR
   refine e.exists_abs_height_sub_lt_of_edist_lt hs hps ?_
   rw [hp]
   refine hd.trans_lt ?_
   rw [← ENNReal.ofReal_mul hR]
-  exact (ENNReal.ofReal_lt_ofReal_iff (by nlinarith)).mpr (by linarith)
+  exact (ENNReal.ofReal_lt_ofReal_iff (by linarith only [mul_nonneg hR hℓ0, hRs])).mpr
+    (by linarith only [hRt, hRs])
 
 namespace BoundaryCollarPacket
 
@@ -201,14 +200,17 @@ theorem cusp_norm_hessian_BCUSP1 (P : BoundaryCollarPacket W g K A w₀ ε) (hK 
       _ = (ε + 1) * (Real.sqrt (1 - w₀))⁻¹ * Real.sqrt (g.inner (e.toFun p) u u) := by ring
       _ ≤ (1 + 2 * (ε + w₀)) * Real.sqrt (g.inner (e.toFun p) u u) :=
           mul_le_mul_of_nonneg_right hkey hg
-  · have h := hH u w
+  · set su := Real.sqrt (g.inner (e.toFun p) u u) with hsu
+    set sw := Real.sqrt (g.inner (e.toFun p) w w) with hsw
+    have h := hH u w
     have hRi : 0 < R⁻¹ := inv_pos.mpr hR
-    have hu := Real.sqrt_nonneg (g.inner (e.toFun p) u u)
-    have hw' := Real.sqrt_nonneg (g.inner (e.toFun p) w w)
-    have heq : 2 * R * (R⁻¹ * Real.sqrt (g.inner (e.toFun p) u u)) *
-        (R⁻¹ * Real.sqrt (g.inner (e.toFun p) w w)) =
-        R⁻¹ * (2 * Real.sqrt (g.inner (e.toFun p) u u) * Real.sqrt (g.inner (e.toFun p) w w)) := by
-      field_simp
+    have hu : (0 : ℝ) ≤ su := by rw [hsu]; exact Real.sqrt_nonneg _
+    have hw' : (0 : ℝ) ≤ sw := by rw [hsw]; exact Real.sqrt_nonneg _
+    have heq : 2 * R * (R⁻¹ * su) * (R⁻¹ * sw) = R⁻¹ * (2 * su * sw) := by
+      calc 2 * R * (R⁻¹ * su) * (R⁻¹ * sw)
+          = 2 * (R * R⁻¹) * su * (R⁻¹ * sw) := by ring
+        _ = 2 * 1 * su * (R⁻¹ * sw) := by rw [mul_inv_cancel₀ hR.ne']
+        _ = R⁻¹ * (2 * su * sw) := by ring
     rw [heq]
     refine mul_le_mul_of_nonneg_left (h.trans ?_) hRi.le
     exact mul_le_mul_of_nonneg_right
@@ -239,28 +241,23 @@ theorem cusp_taylor_BCUSP1 (P : BoundaryCollarPacket W g K A w₀ ε) (hK : 1 �
   have hhalf : (1 / 2 : ℝ) < Real.sqrt (1 - w₀) := by
     rw [show (1 / 2 : ℝ) = Real.sqrt (1 / 4) by
       rw [show (1 / 4 : ℝ) = (1 / 2) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]]
-    exact Real.sqrt_lt_sqrt (by norm_num) (by linarith)
+    exact Real.sqrt_lt_sqrt (by norm_num) (by linarith only [hw])
   have hseg := e.exists_height_of_geodesic_BCUSP1 hR.le c x₀ ℓ hc hspeed hp (s := 2 * R * ℓ)
-    (by positivity) (by simp only [cuspDepth]; linarith) (by nlinarith)
+    (by positivity) (by simp only [cuspDepth]; linarith only [h98]) (by nlinarith only [hhalf, hRℓ])
   have hband : ∀ t ∈ Icc x₀ (x₀ + ℓ), ∃ q ∈ cuspDomain, 2 ≤ q.2.val 0 ∧ q.2.val 0 ≤ 98 ∧
       e.toFun q = c t := by
     intro t ht
     obtain ⟨q, hq, hqt, hqz⟩ := hseg t ht
     have := abs_lt.mp hqz
-    exact ⟨q, hq, by linarith, by linarith, hqt⟩
+    exact ⟨q, hq, by linarith only [this.1, h2], by linarith only [this.2, h98], hqt⟩
   refine ⟨fun t ht => ?_, ?_⟩
   · obtain ⟨q, hq, h2q, h98q, hqt⟩ := hband t ht
     exact ⟨q, hq, hqt, h2q, h98q⟩
-  · have hH : ∀ q ∈ cuspDomain, 2 ≤ q.2.val 0 → q.2.val 0 ≤ 98 →
-        ∀ u w : TangentSpace W.model (e.toFun q),
-          |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g) (P.height i)
-              (e.toFun q) u w| ≤
-            3 / 2 * Real.sqrt (g.inner (e.toFun q) u u) * Real.sqrt (g.inner (e.toFun q) w w) :=
-      fun q hq h2q h98q => (e.bcp01_band_of_contract hK hδ0 (by linarith) P.tolerance_pos hε
-        (P.contMDiff_height i) (P.height_contract i) hq h2q h98q).2.2.2.2.2.1
-    have h := e.abs_deriv_sub_chord_le_BCUSP1 (P.contMDiff_height i) hH (a := a) hR c x₀ ℓ hℓ hc
-      hgeo hband hspeed
-    linarith
+  · have h := e.abs_deriv_sub_chord_le_BCUSP1 (P.contMDiff_height i)
+      (fun q hq h2q h98q => (e.bcp01_band_of_contract hK hδ0 (by linarith only [hw])
+        P.tolerance_pos hε (P.contMDiff_height i) (P.height_contract i) hq h2q h98q).2.2.2.2.2.1)
+      (a := a) hR c x₀ ℓ hℓ hc hgeo hband hspeed
+    linarith only [h, hRℓ]
 
 end BoundaryCollarPacket
 

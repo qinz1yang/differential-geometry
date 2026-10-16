@@ -187,9 +187,7 @@ private theorem continuousOn_dirichletDriftSubPotentialForm_smooth
   let _ : IsFiniteMeasure μ :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
       (I := I_half n) (M := M) q
-  have haction : ContinuousOn
-      (fun p : ℝ × M => tangentSectionAction (I := I_half n) (Y p.1) u.toFun p.2)
-      (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)) :=
+  have haction :=
     tangentSectionAction_family_continuousOn (n := n) (M := M)
       (K := Icc (0 : ℝ) T) (f := u.toFun) Y hY u.smooth
   have hv : ContinuousOn (fun p : ℝ × M => v.toFun p.2)
@@ -198,15 +196,13 @@ private theorem continuousOn_dirichletDriftSubPotentialForm_smooth
   have hu : ContinuousOn (fun p : ℝ × M => u.toFun p.2)
       (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)) :=
     (u.smooth.continuous.comp continuous_snd).continuousOn
-  have hdrift : ContinuousOn
-      (fun t : ℝ => ∫ x,
-        tangentSectionAction (I := I_half n) (Y t) u.toFun x * v.toFun x ∂μ)
-      (Icc (0 : ℝ) T) :=
-    integral_contOn_compact μ _ isCompact_Icc (haction.mul hv)
-  have hpotential : ContinuousOn
-      (fun t : ℝ => ∫ x, a t x * u.toFun x * v.toFun x ∂μ)
-      (Icc (0 : ℝ) T) :=
-    integral_contOn_compact μ _ isCompact_Icc ((ha.mul hu).mul hv)
+  have hdrift :=
+    integral_contOn_compact μ
+      (fun t x => tangentSectionAction (I := I_half n) (Y t) u.toFun x * v.toFun x)
+      isCompact_Icc (haction.mul hv)
+  have hpotential :=
+    integral_contOn_compact μ (fun t x => a t x * u.toFun x * v.toFun x)
+      isCompact_Icc ((ha.mul hu).mul hv)
   refine (hdrift.sub hpotential).congr ?_
   intro t _
   exact dirichletDriftSubPotentialForm_apply_smooth q (Y t) (a t) u v
@@ -320,9 +316,8 @@ private theorem exists_driftSubPotential_coefficient_bounds
       (∀ t ∈ K, ∀ x : M,
         |divergence (I := I_half n)
           (leviCivitaConnectionOfMetric (I := I_half n) q) (Y t) x + a t x| ≤ C) := by
-  let cg := q.toContinuousRiemannianMetric
   let rb : Bundle.RiemannianBundle (TangentSpace (I_half n) : M → Type _) :=
-    ⟨cg.toRiemannianMetric⟩
+    ⟨q.toContinuousRiemannianMetric.toRiemannianMetric⟩
   have hsq : ContinuousOn
       (fun p : ℝ × M => q.inner p.2 (Y p.1 p.2) (Y p.1 p.2))
       (K ×ˢ (Set.univ : Set M)) := by

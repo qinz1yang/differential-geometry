@@ -647,9 +647,10 @@ theorem scalarPremises_V2D :
     fun k => 4 * ((k : ℝ) + 1) ^ 2 + 4, fun k => (k : ℝ) + 1, ?_⟩
   have hk0 : ∀ k : ℕ, (0 : ℝ) ≤ k := fun k => Nat.cast_nonneg k
   have hRp : ∀ k : ℕ, (0 : ℝ) < 4 * ((k : ℝ) + 1) ^ 2 + 4 := fun k => by positivity
-  refine ⟨fun k => by norm_num; ring, fun k => by linarith [hk0 k], fun k => by linarith,
+  have hRk : ∀ k : ℕ, (k : ℝ) + 1 < 4 * ((k : ℝ) + 1) ^ 2 + 4 := fun k => by nlinarith [hk0 k]
+  refine ⟨fun k => by ring, fun k => by linarith [hk0 k], fun k => by linarith,
     fun k => by linarith, fun k => by linarith, fun k => by norm_num; linarith [hk0 k],
-    hRp, fun k => by nlinarith [hk0 k], fun k => by nlinarith [hk0 k], hRp,
+    hRp, fun k => (hRk k).le, hRk, hRp,
     tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop, ?_, ?_, ?_, ?_, ?_⟩
   · intro T hT
     exact (small_div_V2D T hT).mono fun k hk => by linarith
@@ -664,7 +665,7 @@ theorem scalarPremises_V2D :
       Real.le_sqrt_of_sq_le (by nlinarith)
     linarith
   · intro k
-    rw [show (k : ℝ) + 3 - 1 ^ 2 / 2 = (k : ℝ) + 11 / 4 - 1 / 4 by norm_num; ring]
+    rw [show (k : ℝ) + 3 - 1 ^ 2 / 2 = (k : ℝ) + 11 / 4 - 1 / 4 by ring]
     have : ((k : ℝ) + 1) ^ 2 / (4 * ((k : ℝ) + 1) ^ 2 + 4) ≤ 1 / 4 := by
       rw [div_le_iff₀ (hRp k)]
       nlinarith

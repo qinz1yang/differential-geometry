@@ -188,13 +188,13 @@ def emptySlimChartIntervals_BIFc {ι : Type*}
   ends_distinct := fun x => x.1.elim0
   slabs_subset := by
     rw [S.slimSlabs_eq_empty_BIF (hc 2)]
-    simp
+    simp only [image_empty, empty_subset]
   faces_subset := by
     change C.stageMap 2 '' (frontier _ ∩ ∅) ⊆ _
-    simp
+    simp only [inter_empty, image_empty, empty_subset]
   piece_regular := by
     change closure (interior ((∅ : Set W.Carrier) ∩ _)) = (∅ : Set W.Carrier) ∩ _
-    simp
+    simp only [empty_inter, interior_empty, closure_empty]
 
 /-- **Inhabitant**: the graph atlas with no chart of the (empty) slim base of the empty v2 bases. -/
 def emptySlimAtlas_BIFc : GraphAtlas1_BCF Empty ((C.emptyBasesV2_BIFc hc hF).base 2) where
@@ -207,7 +207,7 @@ def emptySlimAtlas_BIFc : GraphAtlas1_BCF Empty ((C.emptyBasesV2_BIFc hc hF).bas
   piece_relOpen := fun j => j.elim
   cover := by
     change (∅ : Set _) = _
-    simp
+    simp only [iUnion_of_empty]
 
 /-- **Consumer (G1c)**: on the empty-family chain the arc-form `K₃` of the empty decomposition and
 the chart-interval `K₃` over the empty atlas are both slim cuts, both are empty, and the arc form's
@@ -220,9 +220,11 @@ theorem emptyDecomposition_slimCut_BIFc :
       (C.emptySlimChartIntervals_BIFc hc hF (C.emptySlimAtlas_BIFc hc hF)).K₃ = ∅ ∧
       (C.emptySlimChoiceV2_BIFc hc hF).M₂ = (C.emptyBasesV2_BIFc hc hF).M₂Of_BIFc ∅ := by
   have h1 : (C.emptySlimChoiceV2_BIFc hc hF).K₃ = ∅ := by
-    simp [BoundaryCompactSlimChoiceV2.K₃, emptySlimChoiceV2_BIFc]
+    change (⋃ k : Fin 0, _) = ∅
+    exact iUnion_of_empty _
   have h2 : (C.emptySlimChartIntervals_BIFc hc hF (C.emptySlimAtlas_BIFc hc hF)).K₃ = ∅ := by
-    simp [BoundarySlimChartIntervals_BIFc.K₃, emptySlimChartIntervals_BIFc]
+    change (⋃ k : Fin 0, _) = ∅
+    exact iUnion_of_empty _
   refine ⟨(C.emptySlimChoiceV2_BIFc hc hF).slimCut_BIFc,
     (C.emptySlimChartIntervals_BIFc hc hF (C.emptySlimAtlas_BIFc hc hF)).slimCut_BIFc, h1, h2, ?_⟩
   rw [BoundaryCompactSlimChoiceV2.M₂_eq_M₂Of_BIFc, h1]

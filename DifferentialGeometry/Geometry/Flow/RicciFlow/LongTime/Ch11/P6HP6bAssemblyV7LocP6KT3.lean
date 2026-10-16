@@ -1227,91 +1227,90 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_P6KT3 (P : OrientedThreeStage.{u}
     fun Γ Γf => lt_min (hεP6 Γ Γf) (lt_min GC.LongTime.Ch11.εProf_pos_C11E.{u}
       (GC.LongTime.Ch11.epsilon0_pos_C11FR.{u} _ _ _ _)), ?_⟩
   intro pB Γ Γf hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc₂ hrad hord hcol
-  as_aux_lemma =>
-    have hacc' : pB.modelAccuracy ≤ min (εP6 Γ Γf) (min GC.LongTime.Ch11.εProf_C11E.{u}
-        (GC.LongTime.Ch11.epsilon0_C11FR Γf.epsilon (GC.LongTime.Ch11.chainC1_C11KD Γf)
-          (GC.LongTime.Ch11.chainC2_C11KD Γf) P)) := hacc₂
-    have hacc : pB.modelAccuracy ≤ εP6 Γ Γf := hacc'.trans (min_le_left _ _)
-    obtain ⟨-, hε11, -, hεX, hεN, hεc⟩ := GC.LongTime.Ch11.joint_gates_of_closedBirth_CXOU2.{u} hs hW
-    obtain ⟨F₀, q₀, -, -, ⟨hF₀, -, -⟩, -, -, ⟨-, -, hδ₀⟩, ⟨-, -, -, hP5L₀⟩, -⟩ := id hS
-    have hFF : F = F₀ := GC.LongTime.Ch11.rawSurgery_eq_of_tower_eq_C11KW (hF.trans hF₀.symm)
-    rw [← hFF] at hP5L₀
-    have hOS := GC.LongTime.Ch11.outerSupply_twoLevel_C11G2 hS hfine F q hF hq
-      (le_refl (GC.GeneralFlow.C1ceil_C11SC.{u} Γ)) (le_refl (GC.GeneralFlow.C2ceil_C11SC.{u} Γ))
-      (le_refl Γ.Ctime)
-    have hcan₁ := GC.LongTime.Ch11.hcan1_of_scrsPlus_fine_C11G2 hS hfine F q hF hq
-    obtain ⟨hcb, hL1, hL2, -⟩ := hrestP_bad_numerics_C11G7B.{u} Γ
-      (C1 := C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ) (C2 := C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ)
-      (Ctime := p6Ctime_C11G7B.{u} Γ) le_rfl le_rfl le_rfl
-    have hdom := GC.LongTime.Ch11.hdomL_bad_C11G7B.{u} Γ
-    have hc1 := GC.LongTime.Ch11.one_le_p6BadC_C11G7B.{u} Γ
-    have hC1f : 1 ≤ max (p6BadC_C11G2.{u} Γ) 9 + Real.sqrt (p6BadC_C11G2.{u} Γ) :=
-      le_add_of_le_of_nonneg (le_trans (by norm_num) (le_max_right _ _)) (Real.sqrt_nonneg _)
-    have hC2f : 1 ≤ 1200 * p6BadC_C11G2.{u} Γ := by linarith only [hc1]
-    have hm1 : htransMBad_C11G7B.{u} Γ ≤ 1 / 2 := (min_le_left _ _).trans (by norm_num)
-    have hE := htransE_of_P5L_P6HD (F := F) (qc := q₀) (ε := Γ.epsilon)
-      (C1 := C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ) (C2 := C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ)
-      (Ctime := p6Ctime_C11G7B.{u} Γ)
-      (C1f := max (p6BadC_C11G2.{u} Γ) 9 + Real.sqrt (p6BadC_C11G2.{u} Γ))
-      (C2f := 1200 * p6BadC_C11G2.{u} Γ) (m := htransMBad_C11G7B.{u} Γ)
-      (η₁ := p6FineEta_C11GT6 Γ.epsilon) (C1₁ := p6BadC_C11G2.{u} Γ) (C2₁ := p6BadC_C11G2.{u} Γ)
-      (kk := max 2 ⌈Γ.epsilon⁻¹⌉₊) hP5L₀ hδ₀ Γ.epsilon_pos (p6FineEta_pos_C11GT6 Γ.epsilon_pos)
-      (GC.LongTime.Ch11.thirteenK_mul_fineEta_le_C11CL3 Γ.epsilon)
-      (GC.LongTime.Ch11.fineEta_le_bJS_C11CL3 Γ.epsilon)
-      hc1 hc1 le_rfl le_rfl (min_le_left _ _) (min_le_right _ _) hdom.1
-      (by linarith only [hdom.2])
-    have hmo := hmono hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
-    obtain ⟨Cder, hder⟩ := hderivL hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord rfl
-        rfl rfl rfl rfl
-    obtain ⟨Cgrad, hgrad⟩ := hgradL hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
-        rfl rfl rfl rfl rfl
-    have hfoot := hfootE_of_fresh_hP6bEnv_HIProp_P6HP2 (P := P) (g := g) (F := F) (ε := Γ.epsilon)
-      (C1 := C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ) (C2 := C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ)
-      (Ctime := p6Ctime_C11G7B.{u} Γ) (q := q)
-      (C1f := max (p6BadC_C11G2.{u} Γ) 9 + Real.sqrt (p6BadC_C11G2.{u} Γ))
-      (C2f := 1200 * p6BadC_C11G2.{u} Γ) (m := htransMBad_C11G7B.{u} Γ) (kk := max 2 ⌈Γ.epsilon⁻¹⌉₊)
-      (Cg := Cgsel Γ Γf) (Cder := Cder) (Cgrad := Cgrad) hεc
-      (hinit hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord)
-      (hrecT hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord)
-      (hmargin hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord rfl rfl rfl rfl)
-      (hrecords hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord rfl rfl rfl rfl)
-      hder hgrad (min_le_right _ _) hcol
-      T hcert hF hq hacc' hrad hord
-      (hdistLA hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord rfl rfl rfl rfl)
-      (hscaleSep hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord rfl rfl rfl rfl)
-      Γ.epsilon_pos hε11 hC1f hC2f (GC.LongTime.Ch11.htransMBad_pos_C11G7B.{u} Γ) hm1 le_rfl
-    have hrest := (hB Γ.epsilon Γ.epsilon_pos hε11 hW hW hεX hεN hεc).2
-      (C1 := C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ) (C2 := C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ)
-      (Ctime := p6Ctime_C11G7B.{u} Γ)
-      (GC.LongTime.Ch11.coarse_le_C1P6std_C11GT6.{u} Γ)
-      (GC.LongTime.Ch11.coarse_le_C2P6std_C11GT6.{u} Γ)
-      (GC.LongTime.Ch11.coarseTime_le_p6Ctime_C11G7B.{u} Γ)
-      (P := P) (g := g) (F := F) (q := q)
-      (C1f := max (p6BadC_C11G2.{u} Γ) 9 + Real.sqrt (p6BadC_C11G2.{u} Γ))
-      (C2f := 1200 * p6BadC_C11G2.{u} Γ) (m := htransMBad_C11G7B.{u} Γ) (kk := max 2 ⌈Γ.epsilon⁻¹⌉₊)
-      (Csel Γ T F q) (T₀sel Γ T F q) (Qtsel Γ T F q) (cb := p6BadC_C11G2.{u} Γ) hcb hL1 hL2
-      hOS.1 hmo.1 hmo.2
-      (hgapJ8 Cbr Rnr ζr δ₀r m₀r hCbr hζr hδ₀r hRnr hm₀r hfine hs hW Cdist εReserve T hcert hS F q hF
-          hq hacc hrad hord
-        rfl rfl rfl rfl rfl rfl rfl)
-      (hgapJF hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
-        rfl rfl rfl rfl rfl rfl rfl)
-      (hgapJF8 hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
-        rfl rfl rfl rfl rfl rfl rfl)
-      (hcapWL_std_of_P5L_P6HPB Γ hP5L₀)
-      (hcenE_bad_P6HC P g (max 2 ⌈Γ.epsilon⁻¹⌉₊) εP6 hfine hs hW Cdist εReserve T hcert hS F q hF hq
-          hacc hrad hord
-        rfl rfl rfl rfl rfl rfl rfl)
-      hfoot hE hcan₁ (GC.LongTime.Ch11.hdomF_twoLevel_C11G7B.{u} Γ).2.2
-    exact hWr Γ.epsilon T hS hfine rfl hs hW (F := F) (q := q) hF hq
-      (Ctime := p6Ctime_C11G7B.{u} Γ) rfl rfl
-      (GC.LongTime.Ch11.p6Ctime_bounds_C11G7B.{u} Γ).1
-      (GC.LongTime.Ch11.p6Ctime_bounds_C11G7B.{u} Γ).2
-      (Csel Γ T F q) (T₀sel Γ T F q) (Qtsel Γ T F q) hmo.1 hmo.2
-      (hgapJ Cbw Rnw ζw δ₀w m₀w hCbw hζw hδ₀w hRnw hm₀w hfine hs hW Cdist εReserve T hcert hS F q hF
-          hq hacc hrad hord
-        rfl rfl rfl rfl rfl rfl rfl)
-      hrest
+  have hacc' : pB.modelAccuracy ≤ min (εP6 Γ Γf) (min GC.LongTime.Ch11.εProf_C11E.{u}
+      (GC.LongTime.Ch11.epsilon0_C11FR Γf.epsilon (GC.LongTime.Ch11.chainC1_C11KD Γf)
+        (GC.LongTime.Ch11.chainC2_C11KD Γf) P)) := hacc₂
+  have hacc : pB.modelAccuracy ≤ εP6 Γ Γf := hacc'.trans (min_le_left _ _)
+  obtain ⟨-, hε11, -, hεX, hεN, hεc⟩ := GC.LongTime.Ch11.joint_gates_of_closedBirth_CXOU2.{u} hs hW
+  obtain ⟨F₀, q₀, -, -, ⟨hF₀, -, -⟩, -, -, ⟨-, -, hδ₀⟩, ⟨-, -, -, hP5L₀⟩, -⟩ := id hS
+  have hFF : F = F₀ := GC.LongTime.Ch11.rawSurgery_eq_of_tower_eq_C11KW (hF.trans hF₀.symm)
+  rw [← hFF] at hP5L₀
+  have hOS := GC.LongTime.Ch11.outerSupply_twoLevel_C11G2 hS hfine F q hF hq
+    (le_refl (GC.GeneralFlow.C1ceil_C11SC.{u} Γ)) (le_refl (GC.GeneralFlow.C2ceil_C11SC.{u} Γ))
+    (le_refl Γ.Ctime)
+  have hcan₁ := GC.LongTime.Ch11.hcan1_of_scrsPlus_fine_C11G2 hS hfine F q hF hq
+  obtain ⟨hcb, hL1, hL2, -⟩ := hrestP_bad_numerics_C11G7B.{u} Γ
+    (C1 := C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ) (C2 := C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ)
+    (Ctime := p6Ctime_C11G7B.{u} Γ) le_rfl le_rfl le_rfl
+  have hdom := GC.LongTime.Ch11.hdomL_bad_C11G7B.{u} Γ
+  have hc1 := GC.LongTime.Ch11.one_le_p6BadC_C11G7B.{u} Γ
+  have hC1f : 1 ≤ max (p6BadC_C11G2.{u} Γ) 9 + Real.sqrt (p6BadC_C11G2.{u} Γ) :=
+    le_add_of_le_of_nonneg (le_trans (by norm_num) (le_max_right _ _)) (Real.sqrt_nonneg _)
+  have hC2f : 1 ≤ 1200 * p6BadC_C11G2.{u} Γ := by linarith only [hc1]
+  have hm1 : htransMBad_C11G7B.{u} Γ ≤ 1 / 2 := (min_le_left _ _).trans (by norm_num)
+  have hE := htransE_of_P5L_P6HD (F := F) (qc := q₀) (ε := Γ.epsilon)
+    (C1 := C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ) (C2 := C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ)
+    (Ctime := p6Ctime_C11G7B.{u} Γ)
+    (C1f := max (p6BadC_C11G2.{u} Γ) 9 + Real.sqrt (p6BadC_C11G2.{u} Γ))
+    (C2f := 1200 * p6BadC_C11G2.{u} Γ) (m := htransMBad_C11G7B.{u} Γ)
+    (η₁ := p6FineEta_C11GT6 Γ.epsilon) (C1₁ := p6BadC_C11G2.{u} Γ) (C2₁ := p6BadC_C11G2.{u} Γ)
+    (kk := max 2 ⌈Γ.epsilon⁻¹⌉₊) hP5L₀ hδ₀ Γ.epsilon_pos (p6FineEta_pos_C11GT6 Γ.epsilon_pos)
+    (GC.LongTime.Ch11.thirteenK_mul_fineEta_le_C11CL3 Γ.epsilon)
+    (GC.LongTime.Ch11.fineEta_le_bJS_C11CL3 Γ.epsilon)
+    hc1 hc1 le_rfl le_rfl (min_le_left _ _) (min_le_right _ _) hdom.1
+    (by linarith only [hdom.2])
+  have hmo := hmono hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
+  obtain ⟨Cder, hder⟩ := hderivL hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord rfl
+      rfl rfl rfl rfl
+  obtain ⟨Cgrad, hgrad⟩ := hgradL hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
+      rfl rfl rfl rfl rfl
+  have hfoot := hfootE_of_fresh_hP6bEnv_HIProp_P6HP2 (P := P) (g := g) (F := F) (ε := Γ.epsilon)
+    (C1 := C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ) (C2 := C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ)
+    (Ctime := p6Ctime_C11G7B.{u} Γ) (q := q)
+    (C1f := max (p6BadC_C11G2.{u} Γ) 9 + Real.sqrt (p6BadC_C11G2.{u} Γ))
+    (C2f := 1200 * p6BadC_C11G2.{u} Γ) (m := htransMBad_C11G7B.{u} Γ) (kk := max 2 ⌈Γ.epsilon⁻¹⌉₊)
+    (Cg := Cgsel Γ Γf) (Cder := Cder) (Cgrad := Cgrad) hεc
+    (hinit hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord)
+    (hrecT hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord)
+    (hmargin hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord rfl rfl rfl rfl)
+    (hrecords hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord rfl rfl rfl rfl)
+    hder hgrad (min_le_right _ _) hcol
+    T hcert hF hq hacc' hrad hord
+    (hdistLA hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord rfl rfl rfl rfl)
+    (hscaleSep hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord rfl rfl rfl rfl)
+    Γ.epsilon_pos hε11 hC1f hC2f (GC.LongTime.Ch11.htransMBad_pos_C11G7B.{u} Γ) hm1 le_rfl
+  have hrest := (hB Γ.epsilon Γ.epsilon_pos hε11 hW hW hεX hεN hεc).2
+    (C1 := C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ) (C2 := C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ)
+    (Ctime := p6Ctime_C11G7B.{u} Γ)
+    (GC.LongTime.Ch11.coarse_le_C1P6std_C11GT6.{u} Γ)
+    (GC.LongTime.Ch11.coarse_le_C2P6std_C11GT6.{u} Γ)
+    (GC.LongTime.Ch11.coarseTime_le_p6Ctime_C11G7B.{u} Γ)
+    (P := P) (g := g) (F := F) (q := q)
+    (C1f := max (p6BadC_C11G2.{u} Γ) 9 + Real.sqrt (p6BadC_C11G2.{u} Γ))
+    (C2f := 1200 * p6BadC_C11G2.{u} Γ) (m := htransMBad_C11G7B.{u} Γ) (kk := max 2 ⌈Γ.epsilon⁻¹⌉₊)
+    (Csel Γ T F q) (T₀sel Γ T F q) (Qtsel Γ T F q) (cb := p6BadC_C11G2.{u} Γ) hcb hL1 hL2
+    hOS.1 hmo.1 hmo.2
+    (hgapJ8 Cbr Rnr ζr δ₀r m₀r hCbr hζr hδ₀r hRnr hm₀r hfine hs hW Cdist εReserve T hcert hS F q hF
+        hq hacc hrad hord
+      rfl rfl rfl rfl rfl rfl rfl)
+    (hgapJF hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
+      rfl rfl rfl rfl rfl rfl rfl)
+    (hgapJF8 hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
+      rfl rfl rfl rfl rfl rfl rfl)
+    (hcapWL_std_of_P5L_P6HPB Γ hP5L₀)
+    (hcenE_bad_P6HC P g (max 2 ⌈Γ.epsilon⁻¹⌉₊) εP6 hfine hs hW Cdist εReserve T hcert hS F q hF hq
+        hacc hrad hord
+      rfl rfl rfl rfl rfl rfl rfl)
+    hfoot hE hcan₁ (GC.LongTime.Ch11.hdomF_twoLevel_C11G7B.{u} Γ).2.2
+  exact hWr Γ.epsilon T hS hfine rfl hs hW (F := F) (q := q) hF hq
+    (Ctime := p6Ctime_C11G7B.{u} Γ) rfl rfl
+    (GC.LongTime.Ch11.p6Ctime_bounds_C11G7B.{u} Γ).1
+    (GC.LongTime.Ch11.p6Ctime_bounds_C11G7B.{u} Γ).2
+    (Csel Γ T F q) (T₀sel Γ T F q) (Qtsel Γ T F q) hmo.1 hmo.2
+    (hgapJ Cbw Rnw ζw δ₀w m₀w hCbw hζw hδ₀w hRnw hm₀w hfine hs hW Cdist εReserve T hcert hS F q hF
+        hq hacc hrad hord
+      rfl rfl rfl rfl rfl rfl rfl)
+    hrest
 
 end ObservedHistory
 

@@ -194,13 +194,8 @@ theorem isParallelSet_selfAdjoint_hamiltonIveyRegion
     (cov.selfAdjoint hmetric).IsParallelSet
       {z : TotalSpace (Fin S.rank → ℝ) (fun x => S.fiber x) |
         z.snd ∈ hamiltonIveyRegion K} := by
-  let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
-  let : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.complete ℝ (V x)
-  let S := selfAdjointSubbundle (I := I) (F := F) (V := V) (n := ∞)
-  let := S.totalSpaceTopology
-  let := S.fiberBundle
-  let := S.vector_bundle
-  let := S.contMDiffVectorBundle
+  intro instFiniteDimensional instCompleteSpace S instTotalSpaceTopology instFiberBundle
+    instVectorBundle instContMDiffVectorBundle
   let D := HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V cov cov
   let hS := HomConnectionGen.homBundleCovariantDerivativeGen_isCovariantlyInvariant_selfAdjoint
     cov hmetric
@@ -213,21 +208,19 @@ theorem isParallelSet_selfAdjoint_hamiltonIveyRegion
   let A := fun s => (Z s : V (γ s) →L[ℝ] V (γ s))
   have hA : MDifferentiableOn 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, F →L[ℝ] F))
       (fun s => (⟨γ s, A s⟩ : TotalSpace (F →L[ℝ] F)
-        (fun x => V x →L[ℝ] V x))) (Icc a b) := by
-    intro s hs
-    exact (S.contMDiff_subtypeVal.mdifferentiable (by simp) _).comp_mdifferentiableWithinAt s (hZ s hs)
-  have hApar : ∀ s ∈ Icc a b, D.derivAlongWithin γ A (Icc a b) s = 0 := by
-    intro s hs
-    exact (CovariantDerivative.derivAlongWithin_clm_section_apply_of_parallel
+        (fun x => V x →L[ℝ] V x))) (Icc a b) := fun s hs =>
+    (S.contMDiff_subtypeVal.mdifferentiable (by simp) _).comp_mdifferentiableWithinAt s (hZ s hs)
+  have hApar : ∀ s ∈ Icc a b, D.derivAlongWithin γ A (Icc a b) s = 0 := fun s hs =>
+    (CovariantDerivative.derivAlongWithin_clm_section_apply_of_parallel
       (D.restrict S hS) D (fun x => (S.fiber x).subtypeL) (hinc (γ s))
       (congrFun hincpar (γ s)) (hγd s hs) (hZ s hs)).trans
         ((congrArg (S.fiber (γ s)).subtypeL (hZpar s hs)).trans
-          (map_zero (S.fiber (γ s)).subtypeL))
+          (ContinuousLinearMap.map_zero (S.fiber (γ s)).subtypeL))
   obtain ⟨e, he⟩ := CovariantDerivative.exists_linearIsometryEquiv_conj_of_parallel_endomorphism hmetric
     hcov ht₀ ht hγ hA hApar
   have hconj : (⟨e.conjStarAlgEquiv (Z t₀ : V (γ t₀) →L[ℝ] V (γ t₀)),
-      (Z t₀).property.map e.conjStarAlgEquiv⟩ : selfAdjoint (V (γ t) →L[ℝ] V (γ t))) = Z t := by
-    exact Subtype.ext (ContinuousLinearMap.ext fun v => congrArg (fun B => B v) he)
+      (Z t₀).property.map e.conjStarAlgEquiv⟩ : selfAdjoint (V (γ t) →L[ℝ] V (γ t))) = Z t :=
+    Subtype.ext (ContinuousLinearMap.ext fun v => congrArg (fun B => B v) he)
   change Z t ∈ hamiltonIveyRegion K
   rw [← hconj]
   exact (mem_hamiltonIveyRegion_conj_iff e (Z t₀) K).mpr hinit

@@ -968,11 +968,16 @@ theorem hrestP_of_jointPrefix_bad_coarse_gate_KC_KFP_V11_CH2 :
   have hηε : ηf ≤ ε := (p6FineEta_le_C11GT6 ε).trans (half_le_self hε.le)
   have hηs : ηf < 1 / 11 := hηε.trans_lt hsmall
   have hcb1 : 1 ≤ cb := (GC.LongTime.Ch11.one_le_p6CoarseCH2_CH2.{u} ηf).trans hcb
-  have hcbC1 : cb ≤ C1 := by
-    have hs := Real.sqrt_nonneg cb
-    have hm : cb ≤ max cb 9 := le_max_left _ _
-    linarith only [hL1, hs, hm, hcb1]
-  have hcbC2 : cb ≤ C2 := by linarith only [hL2, hcb1]
+  have hcbC1 : cb ≤ C1 :=
+    (le_max_left cb 9).trans
+      ((le_add_of_nonneg_right (Real.sqrt_nonneg cb)).trans
+        ((le_mul_of_one_le_left
+            (add_nonneg ((zero_le_one.trans hcb1).trans (le_max_left cb 9))
+              (Real.sqrt_nonneg cb))
+            (by norm_num : (1 : ℝ) ≤ 2)).trans hL1))
+  have hcbC2 : cb ≤ C2 :=
+    (le_mul_of_one_le_left (zero_le_one.trans hcb1)
+      (by norm_num : (1 : ℝ) ≤ 1200000)).trans hL2
   have hmono : ∀ {H : ObservedHistory.{u}} {v : Icc (0 : ℝ) H.horizon} {z : (H.stageAt v).Carrier},
       H.HasSpatialCanonicalTimeControl ηf Cf Cf Cf.toNNReal v z →
       H.HasSpatialCanonicalTimeControl ηf cb cb Cf.toNNReal v z := fun hg =>

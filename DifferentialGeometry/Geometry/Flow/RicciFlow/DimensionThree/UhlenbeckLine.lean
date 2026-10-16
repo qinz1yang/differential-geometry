@@ -169,10 +169,17 @@ private theorem unit_curvatureOperatorImageAnnihilator_section_parallel_at_time
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) :
     ∀ x ∈ U, ∀ w : TangentSpace I x,
       (LeviCivita (S.family.metric t)) X x w = 0 := by
-  have hprev : (α + t) / 2 < t := by have := ht.1; linarith
+  have hαt : α < (α + t) / 2 := by
+    rw [lt_div_iff₀ zero_lt_two, mul_two]
+    exact add_lt_add_right ht.1 α
+  have hprev : (α + t) / 2 < t := by
+    have h : α + t < t + t := by
+      have h' : t + α < t + t := add_lt_add_right ht.1 t
+      rwa [add_comm t α] at h'
+    exact (div_lt_iff₀ zero_lt_two).mpr (by rw [mul_two]; exact h)
   have hslab : Icc ((α + t) / 2) t ⊆ Ioo α β := by
     intro r hr
-    exact ⟨by have := ht.1; linarith [hr.1], lt_of_le_of_lt hr.2 ht.2⟩
+    exact ⟨lt_of_lt_of_le hαt hr.1, lt_of_le_of_lt hr.2 ht.2⟩
   obtain ⟨L, hLrank, hLfiber, hLparallel⟩ :=
     exists_smooth_parallel_curvatureOperatorImageLine (I := I) (M := M)
       hdim (S.family.metric t) (metricRm04 (S.family.metric t))
@@ -237,12 +244,7 @@ theorem uhlenbeck_unit_section_parallel_and_fixed_on_interval
     exact (VectorBundle.finrank_eq ℝ F V x).symm.trans
       ((ι t₀ x).toLinearEquiv.finrank_eq.trans hdim)
   have hJreg : J ⊆ D.regular := hsub.trans hreg
-  have hRJ : ∀ t ∈ J, ∀ x,
-      (⟨metricRm04At (S.family.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ :
-          algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
-            algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M) :=
-    fun t ht => hR t (hsub ht)
+  have hRJ := fun t ht => hR t (hsub ht)
   have hfixed (x : M) (hx : x ∈ U) :
       (∀ s ∈ J, ∀ t ∈ J, ι s x (v x) = ι t x (v x)) ∧
       (∀ s ∈ J, ∀ t ∈ J, ∀ w : TangentSpace I x,

@@ -200,40 +200,33 @@ theorem contDiff_tcpModelComponent_BAUGP
         →L[ℝ] ℝ)
     (c1 : CGPTag_BAUGP L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (t : CGPTag_BAUGP L Z) :
     ContDiff ℝ ∞ (tcpModelComponent_BAUGP L Z i S Se Ac cc A1 c1 Bτ cτ t) := by
-  have hU : ContDiff ℝ ∞ (tcpEdgeInput_BAUGP L Z Se A1 c1 Bτ cτ) := by
-    rw [tcpEdgeInput_eq_BAUGP]
-    exact (tcpEdgeRows (fun o : Option Se => Option.elim o Bτ
+  have hU : ContDiff ℝ ∞ (tcpEdgeInput_BAUGP L Z Se A1 c1 Bτ cτ) :=
+    (tcpEdgeRows (fun o : Option Se => Option.elim o Bτ
       fun j => A1 (.inr (.inr (.inl j.1))))).contDiff.add contDiff_const
   have hnet : ∀ o : Option Se, ContDiff ℝ ∞ (fun a => blockLift_KC3
       (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i) (tcpEdgeInput_BAUGP L Z Se A1 c1 Bτ cτ a)
           o)) := by
     intro o
-    have hfun : (fun a => blockLift_KC3
-        (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i) (tcpEdgeInput_BAUGP L Z Se A1 c1 Bτ cτ a) o)) =
-        blockLift_KC3 ∘ ((PiLp.proj 2 (𝕜 := ℝ) (fun _ : Option Se => WithLp 2 (ℝ × ℝ)) o) ∘
-          (tcpNetwork Δ (fun k : Se => ρ k.1.1 / ρ i) ∘ tcpEdgeInput_BAUGP L Z Se A1 c1 Bτ cτ)) :=
-              rfl
-    rw [hfun]
     exact blockLift_KC3.contDiff.comp
       ((PiLp.proj 2 (𝕜 := ℝ) (fun _ : Option Se => WithLp 2 (ℝ × ℝ)) o).contDiff.comp
         ((contDiff_tcpNetwork _ _).comp hU))
   rcases t with j | j | j | k | q
-  · simp only [tcpModelComponent_BAUGP]
+  · dsimp only [tcpModelComponent_BAUGP]
     split_ifs
     · exact tcp_own_bounds_KA6.1
     · exact (contDiff_scaledCutoffBlock circleCutoffBump_LC87.contDiff _).comp
         ((Ac _).contDiff.add contDiff_const)
     · exact contDiff_const
-  · simp only [tcpModelComponent_BAUGP]
+  · dsimp only [tcpModelComponent_BAUGP]
     split_ifs
     · exact blockLift_KC3.contDiff.comp ((contDiff_sgpModelBlock _ _).comp
         ((A1 _).contDiff.add contDiff_const))
     · exact contDiff_const
-  · simp only [tcpModelComponent_BAUGP]
+  · dsimp only [tcpModelComponent_BAUGP]
     split_ifs with hj
     · exact hnet _
     · exact contDiff_const
-  · simp only [tcpModelComponent_BAUGP]
+  · dsimp only [tcpModelComponent_BAUGP]
     split_ifs
     · exact blockLift_KC3.contDiff.comp ((contDiff_zeroModelBlock _).comp
         ((A1 _).contDiff.add contDiff_const))
@@ -251,7 +244,8 @@ theorem contDiff_tcpModelGraph_BAUGP
         →L[ℝ] ℝ)
     (c1 : CGPTag_BAUGP L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) :
     ContDiff ℝ ∞ (tcpModelGraph_BAUGP L Z i S Se Ac cc A1 c1 Bτ cτ) :=
-  contDiff_orthogonalBlocks (contDiff_tcpModelComponent_BAUGP L Z i S Se Ac cc A1 c1 Bτ cτ)
+  contDiff_orthogonalBlocks (f := tcpModelComponent_BAUGP L Z i S Se Ac cc A1 c1 Bτ cτ)
+    (contDiff_tcpModelComponent_BAUGP L Z i S Se Ac cc A1 c1 Bτ cτ)
 
 /-- The own block of the model is `(a, 1)`. -/
 theorem tcpModelGraph_own_BAUGP
@@ -265,7 +259,8 @@ theorem tcpModelGraph_own_BAUGP
     (hj : j.1 = i) (a : ℝ²) :
     tcpModelGraph_BAUGP L Z i S Se Ac cc A1 c1 Bτ cτ a (.inl j) = WithLp.toLp 2 (a, 1) := by
   change tcpModelComponent_BAUGP L Z i S Se Ac cc A1 c1 Bτ cτ (.inl j) a = _
-  simp only [tcpModelComponent_BAUGP, hj, ite_true]
+  dsimp only [tcpModelComponent_BAUGP]
+  simp only [hj, ite_true]
 
 open Classical in
 /-- The active tags of the model: the listed set `S`, the network edges `Se`, the scale and
@@ -294,12 +289,16 @@ theorem tcpModelComponent_eq_zero_BAUGP
   have hS : t ∉ S := fun h => ht (Finset.mem_union_left _ (Finset.mem_union_left _ h))
   rcases t with j | j | j | k | q
   · have hji : j.1 ≠ i := fun h => hS (hown j h)
-    simp only [tcpModelComponent_BAUGP, hji, hS, ite_false]
-  · simp only [tcpModelComponent_BAUGP, hS, ite_false]
+    dsimp only [tcpModelComponent_BAUGP]
+    simp only [hji, hS, ite_false]
+  · dsimp only [tcpModelComponent_BAUGP]
+    simp only [hS, ite_false]
   · have hj : j ∉ Se := fun h => ht (Finset.mem_union_left _ (Finset.mem_union_right _
       (Finset.mem_image_of_mem _ h)))
-    simp only [tcpModelComponent_BAUGP, hj, dite_false]
-  · simp only [tcpModelComponent_BAUGP, hS, ite_false]
+    dsimp only [tcpModelComponent_BAUGP]
+    simp only [hj, dite_false]
+  · dsimp only [tcpModelComponent_BAUGP]
+    simp only [hS, ite_false]
   · exact (ht (Finset.mem_union_right _ (by cases q <;> simp [cgpScaleTag_BAUGP,
       cgpEdgeTag_BAUGP]))).elim
 
@@ -355,21 +354,21 @@ theorem tcpModelComponent_bounds_KA6_BAUGP
   have hB1 := one_le_tcpBlockBound
   have hnet := tcp_network_component_bounds_KA6_BAUGP L Z i Se A1 c1 Bτ cτ hΔ hE hB hcountE
   rcases t with j | j | j | k | q
-  · simp only [tcpModelComponent_BAUGP]
+  · dsimp only [tcpModelComponent_BAUGP]
     split_ifs with hji hjS
     · exact ⟨(tcp_own_bounds_KA6.2 b).1.trans hB1, (tcp_own_bounds_KA6.2 b).2.trans hB1⟩
     · exact tcp_circle_block_bounds_KA6 (hC j hji hjS).2 _ (hC j hji hjS).1 _ b
     · exact zero_block_bounds_KA6 b
-  · simp only [tcpModelComponent_BAUGP]
+  · dsimp only [tcpModelComponent_BAUGP]
     split_ifs with hjS
     · exact tcp_slim_affine_block_bounds_KA6_BAUGP Δ (ρ j.1 / ρ i) hΔ (hS j hjS).2
         (A1 (.inr (.inl j))) (hS j hjS).1 (c1 (.inr (.inl j))) b
     · exact zero_block_bounds_KA6 b
-  · simp only [tcpModelComponent_BAUGP]
+  · dsimp only [tcpModelComponent_BAUGP]
     split_ifs with hj
     · exact hnet _ b
     · exact zero_block_bounds_KA6 b
-  · simp only [tcpModelComponent_BAUGP]
+  · dsimp only [tcpModelComponent_BAUGP]
     split_ifs with hkS
     · exact tcp_zero_affine_block_bounds_KA6_BAUGP
         ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i) (hZ k hkS).2
@@ -398,10 +397,11 @@ theorem tcpModelActive_card_le_KA6_BAUGP
     (Finset.card_union_le _ _).trans (Nat.add_le_add_left Finset.card_image_le _)
   have h3 : ({cgpScaleTag_BAUGP L Z, cgpEdgeTag_BAUGP L Z} : Finset (CGPTag_BAUGP L Z)).card ≤ 2 :=
     Finset.card_le_two
-  have h4 : (tcpModelActive_BAUGP L Z S Se).card ≤ S.card + Se.card + 2 := by omega
+  have h4 : (tcpModelActive_BAUGP L Z S Se).card ≤ S.card + Se.card + 2 :=
+    h1.trans (Nat.add_le_add h2 h3)
   have h5 : ((tcpModelActive_BAUGP L Z S Se).card : ℝ) ≤ (S.card : ℝ) + Se.card + 2 := by
     exact_mod_cast h4
-  linarith
+  linarith only [h5, hcount]
 
 open Classical in
 /-- **TCP05's model bounds (kernel form).** With `Δ ≥ 1`, the own tag in `S`, coisometric circle
@@ -435,14 +435,15 @@ theorem tcp05_model_bounds_BAUGP
   have hblock := tcpModelComponent_bounds_KA6_BAUGP L Z i S Se Ac cc A1 c1 Bτ cτ hΔ hC hS hZ hE hB
     hcountE
   have hmain := orthogonalBlocks_support_bounds_KA6
+    (φ := tcpModelComponent_BAUGP L Z i S Se Ac cc A1 c1 Bτ cτ)
     (fun t => (contDiff_tcpModelComponent_BAUGP L Z i S Se Ac cc A1 c1 Bτ cτ t).of_le (by simp))
     (tcpModelActive_BAUGP L Z S Se) hB0 (tcpModelComponent_eq_zero_BAUGP L Z i S Se Ac cc A1 c1 Bτ
         cτ hown)
     (fun t _ b => (hblock t b).1) (fun t _ b => (hblock t b).2) a
   have hcard := tcpModelActive_card_le_KA6_BAUGP L Z S Se hcount
   have hsq : Real.sqrt ((tcpModelActive_BAUGP L Z S Se).card : ℝ) ≤ fc07ActiveBound + 3 := by
-    rw [Real.sqrt_le_left (by linarith)]
-    nlinarith [Nat.cast_nonneg (α := ℝ) (tcpModelActive_BAUGP L Z S Se).card]
+    rw [Real.sqrt_le_left (by linarith only [hN])]
+    nlinarith only [hcard, hN]
   have hfin : Real.sqrt ((tcpModelActive_BAUGP L Z S Se).card : ℝ) * tcpBlockBound ≤
       tcpGraphConst := by
     rw [tcpGraphConst]

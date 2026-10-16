@@ -111,7 +111,7 @@ theorem exists_ricciDeTurck_pairing_coefficient_decomposition
     exact Finset.single_le_sum
       (f := fun k => ‖iteratedCovGrad (I := I) g 0 2 k W‖)
       (fun k _ => norm_nonneg _)
-      (Finset.mem_range.mpr (by omega))
+      (Finset.mem_range.mpr (Nat.lt_succ_of_le hj))
   have hhalf_lt : (1 / 2 : Real) < 1 := by norm_num
   have hdelta_lt : delta < 1 := lt_of_le_of_lt hdelta_half hhalf_lt
   let hdeltaZ : metricCauchySchwarzBound (I := I) (M := M) g
@@ -127,6 +127,7 @@ theorem exists_ricciDeTurck_pairing_coefficient_decomposition
     hRmain W hWsymm hdelta_half hdelta hdeltaZ hball
   obtain ⟨C0D, hjD, hidD, hsupD, henvD⟩ :=
     hDmain W hWsymm hdelta_half hdelta hdeltaZ hball
+  clear hjR hjD henvR henvD hKR hKD hq hLambdaR hLambdaD hRmain hDmain hball ha hR
   let C0 : Real → SmoothCcTensor g 2 2 := fun s => C0R s + C0D s
   let C2 : Real → SmoothCcTensor g 4 2 := fun s =>
     (2 : Real) •
@@ -158,13 +159,9 @@ theorem exists_ricciDeTurck_pairing_coefficient_decomposition
     simp only [iteratedCovGrad_zero] at hriem hlie
     rw [hmetric]
     simp only [metricDependentLowOrderAction, firstOrderCoefficientAction, metricDependentZeroOrderCoefficient,
-      deTurckLieCoeffField_eq_covDerivTerm_add_endoTerm,
+      deTurckLieCoeffField_eq_covDerivTerm_add_endoTerm, hlie,
+      ricciPalatiniHalfCoefficient, ricciPalatiniZeroOrderContraction, C0, C2, hriem,
       operatorFieldApplication_add_left, operatorFieldApplication_sub_left, operatorFieldApplication_smul_left]
-    rw [hlie]
-    simp only [ricciPalatiniHalfCoefficient, ricciPalatiniZeroOrderContraction, C0, C2,
-      operatorFieldApplication_add_left, operatorFieldApplication_sub_left, operatorFieldApplication_smul_left]
-    rw [hriem]
-    simp only [operatorFieldApplication_smul_left]
     module
   have htop : ∀ s : Real,
       operatorFieldApply (I := I) (M := M) g 4 2 (C2 s)
@@ -209,7 +206,9 @@ theorem exists_ricciDeTurck_pairing_coefficient_decomposition
     have hR0 := hsupR s hs x
     have hD0 := hsupD s hs x
     rw [Real.sq_sqrt hBsq]
-    linarith
+    exact le_trans (by simpa only [mul_add] using hadd)
+      (add_le_add (mul_le_mul_of_nonneg_left hR0 (by norm_num))
+        (mul_le_mul_of_nonneg_left hD0 (by norm_num)))
   · intro x v w s hs
     have hscc : s ∈ Set.Icc (0 : Real) 1 := ⟨le_of_lt hs.1, le_of_lt hs.2⟩
     have hslope := ricciDeTurckRhsSlope_decomposition (I := I) (M := M)

@@ -465,7 +465,39 @@ theorem targetErr_tendsto
           h_cauchy n β Q)
         (secCompErr_support (I := I) (M := M) r s k hp u
           h_cauchy n β Q)
-  refine tendsto_zero_of_le_sum_mul Sf Finset.univ C
+  have h_bound : ∀ n,
+      iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
+          (secChartComp (I := I) (M := M) r s
+            ((u n).1 -
+              tensorLimitSec (I := I) (M := M) r s k hp u h_cauchy)
+            α P.1 P.2)
+          (chartTargetEuclid (I := I) (M := M) α) ≤
+        ∑ β ∈ Sf, ∑ Q : TensorCompIdx (E := E) r s,
+          ENNReal.ofReal (C β Q) *
+            iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
+              (secCompErr (I := I) (M := M) r s k hp u
+                h_cauchy n β Q)
+              (chartTargetEuclid (I := I) (M := M) β) := by
+    intro n
+    rw [wkpNorm_congr_ae (d := Module.finrank ℝ E) hp
+      (chartTargetEuclid_isOpen (I := I) (M := M) α)
+      (tensorErr_comp (I := I) (M := M) r s k hp u
+        h_cauchy n α P)]
+    refine (wkpNorm_sum_le (d := Module.finrank ℝ E) hp
+      (chartTargetEuclid_isOpen (I := I) (M := M) α) Sf
+      (fun β y => ∑ Q : TensorCompIdx (E := E) r s, q n β Q y)
+      ?_).trans ?_
+    · intro β _
+      exact memWkp_sum (d := Module.finrank ℝ E) hp
+        (chartTargetEuclid_isOpen (I := I) (M := M) α) Finset.univ
+        (q n β) (fun Q _ => (hq n β Q).1)
+    · refine Finset.sum_le_sum ?_
+      intro β _
+      exact (wkpNorm_sum_le (d := Module.finrank ℝ E) hp
+        (chartTargetEuclid_isOpen (I := I) (M := M) α) Finset.univ
+        (q n β) (fun Q _ => (hq n β Q).1)).trans
+          (Finset.sum_le_sum (fun Q _ => (hq n β Q).2))
+  exact tendsto_zero_of_le_sum_mul Sf Finset.univ C
     (fun n β Q => iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
       (secCompErr (I := I) (M := M) r s k hp u h_cauchy n β Q)
       (chartTargetEuclid (I := I) (M := M) β))
@@ -476,18 +508,7 @@ theorem targetErr_tendsto
       (chartTargetEuclid (I := I) (M := M) α))
     (fun β _ Q _ => secCompErr_tendsto (I := I) (M := M) r s k hp hp_top u
       h_cauchy β Q)
-    ?_
-  intro n
-  exact (wkpNorm_congr_ae (d := Module.finrank ℝ E) hp
-    (chartTargetEuclid_isOpen (I := I) (M := M) α)
-    (tensorErr_comp (I := I) (M := M) r s k hp u h_cauchy n α P)).trans_le
-    (wkpNorm_sum_sum_le hp
-      (chartTargetEuclid_isOpen (I := I) (M := M) α) Sf Finset.univ (q n)
-      (fun β Q => ENNReal.ofReal (C β Q) *
-        iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
-          (secCompErr (I := I) (M := M) r s k hp u h_cauchy n β Q)
-          (chartTargetEuclid (I := I) (M := M) β))
-      (fun β _ Q _ => hq n β Q))
+    h_bound
 
 theorem tensorLimit_tendsto
     (r s k : ℕ)
@@ -528,7 +549,7 @@ theorem tensorLimit_tendsto
             (chartTargetEuclid (I := I) (M := M) α))
         atTop (nhds 0) := by
     intro α hα Idx
-    simpa using tendsto_finsetSum Finset.univ
+    simpa only [Finset.sum_const_zero] using tendsto_finsetSum Finset.univ
       (fun Jdx _ => hcomp α hα Idx Jdx)
   have hIdx : ∀ α ∈ Sf,
       Tendsto
@@ -541,7 +562,7 @@ theorem tensorLimit_tendsto
               (chartTargetEuclid (I := I) (M := M) α))
         atTop (nhds 0) := by
     intro α hα
-    simpa using tendsto_finsetSum Finset.univ
+    simpa only [Finset.sum_const_zero] using tendsto_finsetSum Finset.univ
       (fun Idx _ => hJ α hα Idx)
   have htotal : Tendsto
       (fun n => ∑ α ∈ Sf,
@@ -553,7 +574,7 @@ theorem tensorLimit_tendsto
                   r s k hp u h_cauchy) α Idx Jdx)
               (chartTargetEuclid (I := I) (M := M) α))
       atTop (nhds 0) := by
-    simpa using tendsto_finsetSum Sf hIdx
+    simpa only [Finset.sum_const_zero] using tendsto_finsetSum Sf hIdx
   simpa only [tensorNorm_eq_sum (I := I) (M := M) r s k hp] using htotal
 
 theorem wkpTensor_limit

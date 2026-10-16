@@ -15,6 +15,7 @@ the alternative `CapWindowPoint` (to be covered by the cap-window jets, W5).
 
 set_option autoImplicit false
 
+
 noncomputable section
 
 open Set Filter
@@ -107,6 +108,12 @@ private theorem false_of_terminal_counterexamples_local_O3 {ε : ℝ}
     (hbad : ∀ n : ℕ, ((n : ℝ) + K + 1) * (G n).flow.scalar (t n) (y n) <
       (G n).flow.scalar (t n) (z n)) : False := by
   have hK1 : 1 ≤ K := hK ▸ le_max_right _ _
+  haveI hinstStageInf : ∀ n : ℕ,
+      IsManifold ThreeModel ∞ ((H n).stage (Fin.last (H n).eventCount)).Carrier :=
+    fun n => inferInstance
+  haveI hinstStageOne : ∀ n : ℕ,
+      IsManifold ThreeModel 1 ((H n).stage (Fin.last (H n).eventCount)).Carrier :=
+    fun n => inferInstance
   have hn0 (n : ℕ) : (0 : ℝ) ≤ n := n.cast_nonneg
   have hRpos (n : ℕ) : 0 < (G n).flow.scalar (t n) (y n) := by linarith only [hΛ n, hn0 n, hK1]
   have hqK (n : ℕ) : q n ≤ K * (G n).flow.scalar (t n) (y n) :=
@@ -117,8 +124,14 @@ private theorem false_of_terminal_counterexamples_local_O3 {ε : ℝ}
   have hzmax (n : ℕ) : max (q n) ((G n).flow.scalar (t n) (y n)) ≤
       (G n).flow.scalar (t n) (z n) := by
     refine max_le ?_ ?_
-    · nlinarith only [hbad n, hqK n, hRpos n, hn0 n, hK1]
-    · nlinarith only [hbad n, hRpos n, hn0 n, hK1]
+    · have h2 : K * (G n).flow.scalar (t n) (y n) ≤
+          ((n : ℝ) + K + 1) * (G n).flow.scalar (t n) (y n) :=
+        mul_le_mul_of_nonneg_right (by linarith only [hn0 n, hK1]) (hRpos n).le
+      linarith only [hqK n, h2, hbad n]
+    · have h2 : (G n).flow.scalar (t n) (y n) ≤
+          ((n : ℝ) + K + 1) * (G n).flow.scalar (t n) (y n) :=
+        le_mul_of_one_le_left (hRpos n).le (by linarith only [hn0 n, hK1])
+      linarith only [h2, hbad n]
   choose xc Nc pc hxc hxy hpc0 hpcN hchainc hMc hNc using fun n =>
     (Asl n).exists_rebase_chain Cgrad (hq n) (fun y' t' ht' hq' v => hgrad n y' t' ht' hq' v)
       (y n) (z n) (hz n) (hzmax n)
@@ -142,8 +155,8 @@ private theorem false_of_terminal_counterexamples_local_O3 {ε : ℝ}
   have hlp := localPropagationRadius_pos Cgrad.coe_nonneg
   have hr₀ (n : ℕ) : 0 < localPropagationRadius Cgrad /
       (2 * Real.sqrt (2 * max (q n) ((G n).flow.scalar (t n) (y n)))) := by
-    have : 0 < max (q n) ((G n).flow.scalar (t n) (y n)) := (hq n).trans_le (le_max_left _ _)
-    positivity
+    have hmax : 0 < max (q n) ((G n).flow.scalar (t n) (y n)) := (hq n).trans_le (le_max_left _ _)
+    exact div_pos hlp (mul_pos (by norm_num) (Real.sqrt_pos.mpr (mul_pos (by norm_num) hmax)))
   have hlamc (n : ℕ) : ∑ k ∈ Finset.range (Nc n), (fun _ : ℕ => localPropagationRadius Cgrad /
       (2 * Real.sqrt (2 * max (q n) ((G n).flow.scalar (t n) (y n))))) k ≤
       (2 * A * Real.sqrt K + localPropagationRadius Cgrad) /
@@ -156,8 +169,8 @@ private theorem false_of_terminal_counterexamples_local_O3 {ε : ℝ}
     (fun _ => localPropagationRadius Cgrad /
       (2 * Real.sqrt (2 * max (q n) ((G n).flow.scalar (t n) (y n))))) (hpc0 n)
     (fun _ _ => hr₀ n) (hchainc n) (hMc n) (hlamc n)
-  have hlam : 0 ≤ 2 * A * Real.sqrt K + localPropagationRadius Cgrad := by positivity
-  have hDn' : Tendsto Dn atTop atTop := hDn
+  have hlam : 0 ≤ 2 * A * Real.sqrt K + localPropagationRadius Cgrad :=
+    add_nonneg (mul_nonneg (mul_nonneg (by norm_num) hA.le) (Real.sqrt_nonneg K)) hlp.le
   have hQlim : Tendsto (fun n => (Asl n).flow.scalar (t n) (x n).val) atTop atTop := by
     refine tendsto_atTop_mono (fun n => ?_)
       (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
@@ -182,8 +195,8 @@ private theorem false_of_terminal_counterexamples_local_O3 {ε : ℝ}
         ρ n * Real.sqrt ((G n).flow.scalar (t n) (y n)) - A := by
       change (ρ n - A / Real.sqrt ((G n).flow.scalar (t n) (y n))) *
         Real.sqrt ((G n).flow.scalar (t n) (y n)) = _
-      field_simp
-    have hAn : A ≤ (n : ℝ) := (Nat.le_ceil A).trans (by exact_mod_cast hn)
+      rw [sub_mul, div_mul_cancel₀ _ hsy.ne']
+    have hAn : A ≤ (n : ℝ) := (Nat.le_ceil A).trans (Nat.cast_le.mpr hn)
     have hρn := hρ n
     have hlow : (n : ℝ) + (K + 1 - A) ≤ σ n * Real.sqrt ((G n).flow.scalar (t n) (y n)) := by
       rw [hid]; linarith only [hρn]
@@ -252,14 +265,16 @@ private theorem false_of_terminal_counterexamples_local_O3 {ε : ℝ}
     (fun n y' t' ht' hq' v => hgrad n y' t' ht' hq' v) x hQ1
     (fun n => by rw [hxQ n]; exact le_max_left _ _) hQlim hphi (fun n => hpinch n)
     (fun n τ hτ w => hpinchG n τ ⟨hτ.1, hτ.2.trans (hts n)⟩ w) σ hκ hσlim hloc
-    heps (fun n => hW n) htime (Kc := 6) hlam hθ Dn hDn'
+    heps (fun n => hW n) htime (Kc := 6) hlam hθ Dn hDn
     (fun n N pp δ M τ h0 hδ hch hb hKc h1 hτ0 hτt hC h4 hDD =>
       htr n N pp δ M τ (h0.trans (hpcN n).symm) hδ hch hb
         (by rw [hxQ n] at hKc; exact hKc) (by
           rw [hxQ n] at hKc
           have hqQ := le_max_left (q n) ((G n).flow.scalar (t n) (y n))
           linarith only [hKc, hqQ, hq n]) h1 hτ0 hτt hC h4 hDD)
-    (2 * A * Real.sqrt K + 1) (by positivity)
+    (2 * A * Real.sqrt K + 1)
+      (add_pos_of_nonneg_of_pos
+        (mul_nonneg (mul_nonneg (by norm_num) hA.le) (Real.sqrt_nonneg K)) zero_lt_one)
   obtain ⟨n, hn, hnB⟩ := (hB.and (eventually_gt_atTop ⌈B * K⌉₊)).exists
   let z' : ((Asl n).restrictIncoming le_rfl (Asl n).lt le_rfl).terminalRegularOpen :=
     ⟨z n, hU n (z n)⟩
@@ -312,7 +327,7 @@ private theorem false_of_terminal_counterexamples_local_O3 {ε : ℝ}
   have hscal : metricScalarAt ((Asl n).endpointTerminalLimitMetric _).metric z' =
       (G n).flow.scalar (t n) (z n) := metricScalarAt_restrictOpen _ _ _
   rw [hscal, div_le_iff₀ (zero_lt_one.trans_le (hQ1 n)), hxQ n] at hle
-  have hceil : B * K ≤ (n : ℝ) := (Nat.le_ceil (B * K)).trans (by exact_mod_cast hnB.le)
+  have hceil : B * K ≤ (n : ℝ) := (Nat.le_ceil (B * K)).trans (Nat.cast_le.mpr hnB.le)
   have hbig := hbad n
   have hQKn := hQK n
   have hRyn := hRpos n
@@ -374,7 +389,7 @@ theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_local_O3
       min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) := by
     unfold coneAccuracy at hεle
     have h := (le_div_iff₀ (by norm_num : (0 : ℝ) < 13000 * 13000)).mp hεle
-    linarith
+    linarith only [h, hεle]
   have hTE := StandardCap.transitionEnd_pos
   have hn0 (n : ℕ) : (0 : ℝ) ≤ n := n.cast_nonneg
   have hDn (n : ℕ) : StandardCap.transitionEnd < StandardCap.transitionEnd + 1 + n := by
@@ -388,8 +403,14 @@ theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_local_O3
   choose H hend s G hG p₀ δb ρb p records hrec hRrad hord hζ t ht hts y q ρ hq hqy hΛ hΛt hW
     hslabs hder hgrad hpinch hpinchG hnc hρ hnot z hz hbad using fun n : ℕ =>
     hcon ((n : ℝ) + max Cq 1 + 1) ((n : ℝ) + max Cq 1 + 1) (StandardCap.transitionEnd + 1 + n)
-      (StandardCap.transitionEnd + 1 + n) (min (1 / 2) (ε₀ n)) (by linarith [hn0 n])
-      (by linarith [hn0 n]) (hDn n) le_rfl (lt_min (by norm_num) (hε₀ n))
+      (StandardCap.transitionEnd + 1 + n) (min (1 / 2) (ε₀ n)) (by linarith only [hn0 n, hK1])
+      (by linarith only [hn0 n, hK1]) (hDn n) le_rfl (lt_min (by norm_num) (hε₀ n))
+  haveI hinstStageInf : ∀ n : ℕ,
+      IsManifold ThreeModel ∞ ((H n).stage (Fin.last (H n).eventCount)).Carrier :=
+    fun n => inferInstance
+  haveI hinstStageOne : ∀ n : ℕ,
+      IsManifold ThreeModel 1 ((H n).stage (Fin.last (H n).eventCount)).Carrier :=
+    fun n => inferInstance
   have hcan (n : ℕ) := (hrec n).2.2.2.2.2.1
   have hradius (n : ℕ) : StandardCap.transitionEnd + 1 + n ≤ (p n).modelRadius := by
     rw [(hrec n).2.1]

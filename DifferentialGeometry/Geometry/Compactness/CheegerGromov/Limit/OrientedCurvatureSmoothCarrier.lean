@@ -298,55 +298,68 @@ theorem exists_pointed_smooth_carrier_limit_with_oriented_curvature_atlas
       n K hn hK hr hv A hA
   refine ⟨a, C, ha, hC, ?_⟩
   intro P hcomplete hconn _ o hvol hcurv η L hη hL hsec
-  exact Exists.imp (fun φ hφData =>
-    Exists.imp (fun X hXData =>
-      Exists.imp (fun m hmData =>
-        letI : MetricSpace X := m
-        ⟨hmData.1, hmData.2.1, hmData.2.2.1, hmData.2.2.2.1,
-          hmData.2.2.2.2.1,
-          Exists.imp (fun p hGHData =>
-            ⟨hGHData.1, hGHData.2.1, hGHData.2.2.1,
-              Exists.imp (fun ν hRData =>
-                Exists.imp (fun R hεData =>
-                  Exists.imp (fun ε hFData =>
-                    Exists.imp (fun F hνMonoData =>
-                      ⟨hνMonoData.1, hνMonoData.2.1, hνMonoData.2.2.1,
-                        Exists.imp (fun q hzData =>
-                          Exists.imp (fun z hΦData =>
-                            Exists.imp (fun Φ hτData =>
-                              Exists.imp (fun τ hgData =>
-                                Exists.imp (fun g hψData =>
-                                  Exists.imp (fun ψ hCoverData =>
-                                    Exists.imp (fun hcover hbData =>
-                                      letI := DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover
-                                        (fun j => (ψ j).symm) hcover
-                                      Exists.imp (fun b hSignData =>
-                                        let hPosData := hSignData.2.2
-                                        let hposψ := hPosData.1
-                                        let hτMonoData := hPosData.2.2.2
-                                        let hTransitionData := hτMonoData.2.2.2.2
-                                        let h7 := hTransitionData.1
-                                        ⟨hSignData.1, hSignData.2.1,
-                                          hPosData.1, hPosData.2.1, hPosData.2.2.1,
-                                          hτMonoData.1, hτMonoData.2.1, hτMonoData.2.2.1,
-                                          hτMonoData.2.2.2.1,
-                                          hTransitionData.1, hTransitionData.2.1,
-                                          hTransitionData.2.2.1,
-                                          Exists.imp (fun hM hUniqueMetricData =>
-                                            letI := hM
-                                            letI : IsManifold 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) 1 X :=
-                                              IsManifold.of_le (n := (K : ℕ∞ω))
-                                                (by exact_mod_cast hK1)
-                                            Exists.imp (fun G hGData =>
-                                              ⟨hGData.1.1, hGData.1.2, hGData.2,
-                                                Topology.Manifold.SmoothCarrier.exists_of_contDiff_atlas_oriented
-                                                  hK1 ψ hcover (fun j d => (h7 j d).1) hM
-                                                  finrank_euclideanSpace_fin hposψ (stdEuclideanOrientation n)
-                                                  G hGData.1.2⟩) hUniqueMetricData)
-                                            hTransitionData.2.2.2⟩) hbData) hCoverData) hψData)
-                                  hgData) hτData) hΦData) hzData) hνMonoData.2.2.2⟩)
-                      hFData) hεData) hRData) hGHData.2.2.2⟩) hmData.2.2.2.2.2⟩)
-        hXData) hφData)
-    (hmain P hcomplete hconn o hvol hcurv η L hη hL hsec)
+  have hcarrierData := hmain P hcomplete hconn o hvol hcurv η L hη hL hsec
+  refine Exists.imp ?_ hcarrierData
+  intro φ hφData
+  refine Exists.imp ?_ hφData
+  intro X hXData
+  refine Exists.imp ?_ hXData
+  intro m hmData
+  letI : MetricSpace X := m
+  refine ⟨hmData.1, hmData.2.1, hmData.2.2.1, hmData.2.2.2.1,
+    hmData.2.2.2.2.1, ?_⟩
+  refine Exists.imp ?_ hmData.2.2.2.2.2
+  intro p hGHData
+  refine ⟨hGHData.1, hGHData.2.1, hGHData.2.2.1, ?_⟩
+  refine Exists.imp ?_ hGHData.2.2.2
+  intro ν hRData
+  refine Exists.imp ?_ hRData
+  intro R hεData
+  refine Exists.imp ?_ hεData
+  intro ε hFData
+  refine Exists.imp ?_ hFData
+  intro F hνMonoData
+  refine ⟨hνMonoData.1, hνMonoData.2.1, hνMonoData.2.2.1, ?_⟩
+  refine Exists.imp ?_ hνMonoData.2.2.2
+  intro q hzData
+  refine Exists.imp ?_ hzData
+  intro z hΦData
+  refine Exists.imp ?_ hΦData
+  intro Φ hτData
+  refine Exists.imp ?_ hτData
+  intro τ hgData
+  refine Exists.imp ?_ hgData
+  intro g hψData
+  refine Exists.imp ?_ hψData
+  intro ψ hCoverData
+  refine Exists.imp ?_ hCoverData
+  intro hcover hbData
+  letI := DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover
+    (fun j => (ψ j).symm) hcover
+  refine Exists.imp ?_ hbData
+  intro b hSignData
+  let hPosData := hSignData.2.2
+  let hposψ := hPosData.1
+  let hτMonoData := hPosData.2.2.2
+  let hTransitionData := hτMonoData.2.2.2.2
+  let h7 := hTransitionData.1
+  refine ⟨hSignData.1, hSignData.2.1,
+    hPosData.1, hPosData.2.1, hPosData.2.2.1,
+    hτMonoData.1, hτMonoData.2.1, hτMonoData.2.2.1,
+    hτMonoData.2.2.2.1,
+    hTransitionData.1, hTransitionData.2.1,
+    hTransitionData.2.2.1, ?_⟩
+  refine Exists.imp ?_ hTransitionData.2.2.2
+  intro hM hUniqueMetricData
+  letI := hM
+  letI : IsManifold 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) 1 X :=
+    IsManifold.of_le (n := (K : ℕ∞ω)) (by exact_mod_cast hK1)
+  refine Exists.imp ?_ hUniqueMetricData
+  intro G hGData
+  exact ⟨hGData.1.1, hGData.1.2, hGData.2,
+    Topology.Manifold.SmoothCarrier.exists_of_contDiff_atlas_oriented
+      hK1 ψ hcover (fun j d => (h7 j d).1) hM
+      finrank_euclideanSpace_fin hposψ (stdEuclideanOrientation n)
+      G hGData.1.2⟩
 
 end DifferentialGeometry.CheegerGromovCompactness

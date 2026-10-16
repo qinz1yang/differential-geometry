@@ -28,7 +28,9 @@ universe u
 
 private theorem hFEcore_exp_bound_T_S150 {K t : ℝ} (hK : 0 < K) (ht : 0 < t)
     (hsmall : t * (28800 * K) ≤ 1 / 2) : Real.exp (9 * K * (1600 * t)) < 2 := by
-  have hx0 : 0 < 9 * K * (1600 * t) := by positivity
+  have hx0 : 0 < 9 * K * (1600 * t) :=
+    mul_pos (mul_pos (by norm_num : (0 : ℝ) < 9) hK)
+      (mul_pos (by norm_num : (0 : ℝ) < 1600) ht)
   have hx1 : 9 * K * (1600 * t) ≤ 1 / 4 := by
     have heq : 9 * K * (1600 * t) = t * (28800 * K) / 2 := by ring
     linarith only [heq, hsmall]
@@ -42,25 +44,26 @@ private theorem hFEcore_depth_bound_T_S150 {θ θ' ρ t R : ℝ}
     (ht : 0 < t) (hρ : 0 < ρ) (hθ' : 0 < θ') (hR : 0 < R)
     (hρR : ρ ≤ R) (hθ'1 : θ' ≤ 1) (hsmall : θ' ≤ θ / (2 * t) / R ^ 2) :
     (1600 * (t + t)) * (θ' * ρ / 40) ^ 2 ≤ θ := by
-  have h1 : θ' * R ^ 2 ≤ θ / (2 * t) := (le_div_iff₀ (by positivity)).mp hsmall
-  have hRR : ρ ^ 2 ≤ R ^ 2 := by gcongr
+  have h1 : θ' * R ^ 2 ≤ θ / (2 * t) := (le_div_iff₀ (sq_pos_of_pos hR)).mp hsmall
+  have hRR : ρ ^ 2 ≤ R ^ 2 := pow_le_pow_left₀ hρ.le hρR 2
   have hθ'sq : θ' ^ 2 ≤ θ' := by nlinarith only [hθ', hθ'1]
   have hB : (θ' * ρ) ^ 2 ≤ θ / (2 * t) := by
     calc (θ' * ρ) ^ 2 = θ' ^ 2 * ρ ^ 2 := by ring
       _ ≤ θ' * R ^ 2 := by
-        calc θ' ^ 2 * ρ ^ 2 ≤ θ' * ρ ^ 2 := by gcongr
-          _ ≤ θ' * R ^ 2 := by gcongr
+        calc θ' ^ 2 * ρ ^ 2 ≤ θ' * ρ ^ 2 := mul_le_mul_of_nonneg_right hθ'sq (sq_nonneg ρ)
+          _ ≤ θ' * R ^ 2 := mul_le_mul_of_nonneg_left hRR hθ'.le
       _ ≤ θ / (2 * t) := h1
   have h2 : (2 * t) * (θ' * ρ) ^ 2 ≤ θ := by
-    have := (le_div_iff₀ (by positivity : (0 : ℝ) < 2 * t)).mp hB
+    have := (le_div_iff₀ (mul_pos (by norm_num : (0 : ℝ) < 2) ht)).mp hB
     linarith only [this]
   have heq : (1600 * (t + t)) * (θ' * ρ / 40) ^ 2 = (2 * t) * (θ' * ρ) ^ 2 := by ring
   linarith only [heq, h2]
 
 private theorem hFEcore_curvature_rescale_T_S150 (K r : ℝ) :
     K / (r / 40) ^ 2 = 1600 * K * (r ^ 2)⁻¹ := by
-  field_simp
-  norm_num
+  rw [div_pow, show (40 : ℝ) ^ 2 = 1600 by norm_num]
+  simp only [div_eq_mul_inv, mul_inv_rev, inv_inv]
+  ring
 
 private theorem hFEcore_depth_rescale_T_S150 (t r : ℝ) :
     1600 * t * (r / 40) ^ 2 = t * r ^ 2 := by ring
@@ -245,7 +248,7 @@ theorem hFEcore_of_trace_T_S150
   obtain ⟨ε₀', c₀, hε₀', hc₀, hscaleR⟩ := hscale_of_record_S105.{u}
   obtain ⟨Tf, εFr, hεFr, hFr⟩ := hFront θ Dcap hDcap
   clear hFront
-  obtain ⟨T₁, hT₁, hmic⟩ := micro_scale_le_neckRadius_O13 Hp Λ 1 (by linarith only [hΛ]) one_pos
+  obtain ⟨T₁, -, hmic⟩ := micro_scale_le_neckRadius_O13 Hp Λ 1 (by linarith only [hΛ]) one_pos
   obtain ⟨K', τ₀, hK', hτ₀, hTr⟩ := hTrace w hw Λ hΛ θ Dcap C0 hθ hC0 hDcap
   clear hTrace
   obtain ⟨bH, TH, θH, εH, hbH, hθH, hεH, hHs⟩ := hshift hε₀' hc₀ hscaleR w hw Λ hΛ θ Dcap C0 hθ hC0 hDcap K' hK'
@@ -253,7 +256,7 @@ theorem hFEcore_of_trace_T_S150
   have hte := StandardCap.transitionEnd_pos
   have hD3 : 3 < Dcap := by linarith only [hte, hDcap]
   -- the common small depth τs
-  set τs : ℝ := min τ₀ (min (c₀ * θ) (1 / 2) / (28800 * K')) with hτsdef
+  set τs : ℝ := min τ₀ (min (c₀ * θ) (1 / 2) / (28800 * K'))
   have h28800K : 0 < 28800 * K' := mul_pos (by norm_num) hK'
   have hτs : 0 < τs :=
     lt_min hτ₀ (div_pos (lt_min (mul_pos hc₀ hθ) (by norm_num)) h28800K)
@@ -262,9 +265,10 @@ theorem hFEcore_of_trace_T_S150
     (le_div_iff₀ h28800K).mp (min_le_right _ _)
   have h28a : τs * (28800 * K') ≤ c₀ * θ := h28.trans (min_le_left _ _)
   have h28b : τs * (28800 * K') ≤ 1 / 2 := h28.trans (min_le_right _ _)
-  obtain ⟨bF, TFt, θ₁t, εFt, hbF, hTFt, hθ₁t, hεFt, hTr'⟩ := hTr τs τs hτs hτs₀ hτs hτs₀
-  clear hTr
-  set R : ℝ := max (Hp.parameters.neckRadius 0) 1 with hR
+  clear h28
+  obtain ⟨bF, TFt, θ₁t, εFt, hbF, -, hθ₁t, hεFt, hTr'⟩ := hTr τs τs hτs hτs₀ hτs hτs₀
+  clear hTr hτs₀
+  set R : ℝ := max (Hp.parameters.neckRadius 0) 1
   have hRpos : 0 < R := lt_max_of_lt_right one_pos
   refine ⟨min bH bF, max (max (max (max Tf TH) T₁) TFt) 1, 1600 * K', τs, τs,
     min θH (min θ₁t (min 1 (θ / (2 * τs) / R ^ 2))),
@@ -334,20 +338,6 @@ theorem hFEcore_of_trace_T_S150
   have hDc : (Dcap - 1) + 2 ≤ pp.modelRadius := by linarith only [hmr, hD3]
   have hFr' := hFr s hsTf T₀ hTf₀ hT₀b pp records h1 h2 h3 h4 hmr hacc₃ hord hlink
   clear hFr
-  have hno' : ¬ ∃ (j : Fin (sliceHistoryR_O3 F s).eventCount)
-      (hj : T₀ - θ ≤ (sliceHistoryR_O3 F s).time j.succ)
-      (hl : j.succ ≤ Fin.last (sliceHistoryR_O3 F s).eventCount)
-      (B : BackwardPointTrace (sliceHistoryR_O3 F s).toHistory j.succ
-        (Fin.last (sliceHistoryR_O3 F s).eventCount) hl
-        (restrictPoint_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (sliceTop_S8 s) q'))
-      (b : ((sliceHistoryR_O3 F s).toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow pp.modelRadius),
-      B.point j.succ le_rfl hl = ((records j hj).static b).window x ∧
-        ‖x.val‖ < (Dcap - 1) + 2 ∧
-        s.time - (sliceHistoryR_O3 F s).time j.succ ≤
-          θ * (((records j hj).static b).neck.scale)⁻¹ :=
-    fun ⟨j, hj, hl, B, b, x, he, hx, hag⟩ =>
-      hnc ⟨j, hj, hl, B, b, x, he, by linarith only [hx], hag⟩
   have hbarP := hbarP_S150 s (Dc := Dcap - 1) (K := K') (c₀ := c₀) records
     (restrictPoint_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (sliceTop_S8 s) q')
     hT₀b hτr hr hτBpos hc₀ hτK hDc hacc₁ hFr'
@@ -356,8 +346,9 @@ theorem hFEcore_of_trace_T_S150
     (fun j hj B htube b x hx hmem hsc hage' =>
       hHs s hsTH T₀ hTH₀ hT₀b pp records h1 h2 h3 h4 hmr hacc₄ hord hlink p ρ hρ hρbH hev hnn hsec
         hvol hRb _ hq hnc θ' hθ' hθ'H τB hτBpos hτB9 hτK j hj B htube b x hx hmem hsc hage')
-    hno'
-  clear hHs hscaleR hFr' hno'
+    (fun ⟨j, hj, hl, B, b, x, he, hx, hag⟩ =>
+      hnc ⟨j, hj, hl, B, b, x, he, by linarith only [hx], hag⟩)
+  clear hHs hscaleR hFr'
   have hl₀ : (a₀ : ℝ) ≤ s.time - τB * (θ' * ρ / 40) ^ 2 := by
     rw [ha₀, hτBdepth]
   have hbarT := hbar_tower_S150 s hat hl₀ X hbound hbarP
@@ -375,11 +366,10 @@ theorem hFEcore_of_trace_T_S150
     (sliceTowerTime_CX2 s) (hat := hat) X (R := 20 * (θ' * ρ / 40)) hbound20
   clear hbound hbound20
   -- restrict the trace to `[a', top]`, `a' = s.time - τs (θ'ρ)²`
-  have hhor : (0 : ℝ) ≤ s.history.horizon :=
-    (sliceTop_S8 s).property.1.trans (sliceTop_S8 s).property.2
   have ha₀0 := a₀.property.1
-  have hdepth : 0 ≤ τs * (θ' * ρ) ^ 2 := by positivity
-  have hdepth' : 0 < τs * (θ' * ρ) ^ 2 := by positivity
+  have hdepth : 0 ≤ τs * (θ' * ρ) ^ 2 := mul_nonneg hτs.le (sq_nonneg _)
+  have hdepth' : 0 < τs * (θ' * ρ) ^ 2 :=
+    mul_pos hτs (sq_pos_of_pos (mul_pos hθ' hρ))
   let a' : Icc (0 : ℝ) s.history.horizon :=
     ⟨s.time - τs * (θ' * ρ) ^ 2, by
       have : (a₀ : ℝ) ≤ s.time - τs * (θ' * ρ) ^ 2 := by

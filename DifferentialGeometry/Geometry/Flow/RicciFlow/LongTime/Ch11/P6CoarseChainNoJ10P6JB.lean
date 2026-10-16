@@ -426,7 +426,8 @@ theorem canonicalLateCore_of_jointD_gap_noJ10_P6JB :
                   C * ((Kh n).event j').incoming.flow.scalar v w) := by
   obtain ⟨c₀, hc₀, hall⟩ := hnotK_of_diagonal_cws_P6SN.{u}
   choose Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hRn hm₀ hdiag using hall
-  refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, ?_⟩
+  refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, ?_⟩
+  refine ⟨hCb, hζ, hδ₀, hRn, hm₀, ?_⟩
   intro ε C1 C2 Ctime P g F q Ctime₀ T₀ Qt hgap
     A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
     hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
@@ -436,6 +437,7 @@ theorem canonicalLateCore_of_jointD_gap_noJ10_P6JB :
     hgap A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm hT₀l seedTrace
       σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ hroom hball
       hdistσ hev hlt
+  clear hgap hsel hgood hwin' hroomT hradii hball hdistσ hsmallo hvolo hQR hlt
   obtain ⟨jc, yGc, hjtc, htjc, hyGc, hscc⟩ :=
     RetainedCoreHistory.eventInterior_data_P6X (K := K) σ y hev
   have hcr : ∀ n, c n = r n ^ 2 := fun _ => rfl
@@ -543,6 +545,7 @@ theorem canonicalLateCore_of_jointD_gap_noJ10_P6JB :
     (fun n i hi b => hcanK n i _ b) (fun n i hi => hδF n i ((hT₀g_ge n).trans hi)) hacc hrad hord
     hslabK (fun n i hi b => hbirth n i _ b) (fun n i hi b => hbirthA n i _ b) (yG := yGc)
     (R := fun n => R n / c n) hRO hsepAll
+  clear hdiag
   have hRr1 : Tendsto (fun n => R n * (fun _ : ℕ => (1 : ℝ)) n ^ 2) atTop atTop := by
     simp only [one_pow, mul_one]
     exact tendsto_atTop_mono hRr (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
@@ -1121,6 +1124,7 @@ theorem canonicalLateCore_of_jointWN_exp_noJ10_P6JB :
     have gapData := hgap A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm hT₀l seedTrace
         σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ hroom hball
         hdistσ hev hlt
+    clear hgap
     let p := gapData.choose
     have gapDataSpec := gapData.choose_spec
     let pF := gapDataSpec.choose
@@ -1163,6 +1167,7 @@ theorem canonicalLateCore_of_jointWN_exp_noJ10_P6JB :
     have rescaleData :=
       hK Ho c hc Ctime₀ Qs T₀g p pF recordsK a₀ recordsF
         ha₀ hHI hcanK hδF hscaleK hbirthA hslabK
+    clear hK
     have hHI' := rescaleData.1
     have hcanK' := rescaleData.2.1
     have hδF' := rescaleData.2.2.1
@@ -1216,6 +1221,7 @@ theorem canonicalLateCore_of_jointWN_exp_noJ10_P6JB :
         (((recordsK n i hi').static b).rescale_P6M_window (c n) (hc n)))
     · exact ht.trans_eq (congrArg (fun z => (1 - 1 / ((n : ℝ) + 2)) * z⁻¹)
         (((recordsK n i hi').static b).rescale_P6M_scale (c n) (hc n)))
+  clear hB'
   refine GC.LongTime.Ch11.canonicalLateCore_of_normalized_prefix_P6X3 hanti hcan hder T₀ Qt ?_
   intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
     hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
@@ -1721,7 +1727,10 @@ theorem canonicalLateTimeCore_of_jointWN_exp_noJ10_P6JB :
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False) →
       GC.LongTime.Ch11.CanonicalLateTimeCore_P6X F ε C1 C2 Ctime := by
   intro epsW ε hε hsmall' hεW hεX hεN hεcone C hC hB'
-  obtain ⟨Phi, hPhi, hK⟩ := KdataRescale_P6X3.{u}
+  have kdata := KdataRescale_P6X3.{u}
+  let Phi := kdata.choose
+  have hPhi := kdata.choose_spec.1
+  have hK := kdata.choose_spec.2
   refine fun {C1 C2 Ctime} hC1 hC2 hCt => ?_
   intro P g F q hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm hgap hrest
   have evb : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -1786,16 +1795,60 @@ theorem canonicalLateTimeCore_of_jointWN_exp_noJ10_P6JB :
     intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
       hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
       hQρ hroom hball hdistσ hev hlt
-    obtain ⟨p, pF, Qs, T₀g, recordsK, a₀, hT₀', ⟨recordsF⟩, ha₀, hHI, hcanK, hδF, hacc, hrad, hord,
-      hscaleK,
-      hbirthA, hslabK, hcwpL, ⟨κd, hκd, hvolK⟩, hdistC, hdistW, ⟨κ, ρV, hκ, hρV, hκR⟩,
-      hscalU⟩ :=
-      hgap A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm hT₀l seedTrace
+    have gapData := hgap A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm hT₀l seedTrace
         σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ hroom hball
         hdistσ hev hlt
-    obtain ⟨hHI', hcanK', hδF', hscaleK', hbirthA', hpinch', hslab'⟩ :=
+    clear hgap
+    let p := gapData.choose
+    have gapDataSpec := gapData.choose_spec
+    let pF := gapDataSpec.choose
+    have gapDataSpecSpec := gapDataSpec.choose_spec
+    let Qs := gapDataSpecSpec.choose
+    have gapDataSpecSpecSpec := gapDataSpecSpec.choose_spec
+    let T₀g := gapDataSpecSpecSpec.choose
+    have gapDataSpecSpecSpecSpec := gapDataSpecSpecSpec.choose_spec
+    let recordsK := gapDataSpecSpecSpecSpec.choose
+    have gapDataSpecSpecSpecSpecSpec := gapDataSpecSpecSpecSpec.choose_spec
+    let a₀ := gapDataSpecSpecSpecSpecSpec.choose
+    have gapDataSpecSpecSpecSpecSpecSpec := gapDataSpecSpecSpecSpecSpec.choose_spec
+    have hT₀' := gapDataSpecSpecSpecSpecSpecSpec.1
+    have hrecordsF := gapDataSpecSpecSpecSpecSpecSpec.2.1
+    have ha₀ := gapDataSpecSpecSpecSpecSpecSpec.2.2.1
+    have hHI := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.1
+    have hcanK := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.1
+    have hδF := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.1
+    have hacc := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.1
+    have hrad := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.2.1
+    have hord := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.2.2.1
+    have hscaleK := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.2.2.2.1
+    have hbirthA := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.2.2.2.2.1
+    have hslabK := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.2.2.2.2.2.1
+    have hcwpL := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.2.2.2.2.2.2.1
+    have hvolData := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+    have hdistC := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+    have hdistW := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+    have hκData := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+    have hscalU := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+    let recordsF := Classical.choice hrecordsF
+    let κd := hvolData.choose
+    have hκd := hvolData.choose_spec.1
+    have hvolK := hvolData.choose_spec.2
+    let κ := hκData.choose
+    let ρV := hκData.choose_spec.choose
+    have hκ := hκData.choose_spec.choose_spec.1
+    have hρV := hκData.choose_spec.choose_spec.2.1
+    have hκR := hκData.choose_spec.choose_spec.2.2
+    have rescaleData :=
       hK Ho c hc Ctime₀ Qs T₀g p pF recordsK a₀ recordsF
         ha₀ hHI hcanK hδF hscaleK hbirthA hslabK
+    clear hK
+    have hHI' := rescaleData.1
+    have hcanK' := rescaleData.2.1
+    have hδF' := rescaleData.2.2.1
+    have hscaleK' := rescaleData.2.2.2.1
+    have hbirthA' := rescaleData.2.2.2.2.1
+    have hpinch' := rescaleData.2.2.2.2.2.1
+    have hslab' := rescaleData.2.2.2.2.2.2
     -- κ-only C2：迟窗 pinching（`aP = 1`）⇐ G3 `hpin_rescale_P6X3`（年龄 `0 + v`）+ `1 ≤ aSeed ≤ σ − T/R`
     have hpinL : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop,
         ∀ (v : Icc (0 : ℝ) (Kh n).horizon), v ≤ σ n → (σ n : ℝ) - T / R n ≤ v →
@@ -1842,6 +1895,7 @@ theorem canonicalLateTimeCore_of_jointWN_exp_noJ10_P6JB :
         (((recordsK n i hi').static b).rescale_P6M_window (c n) (hc n)))
     · exact ht.trans_eq (congrArg (fun z => (1 - 1 / ((n : ℝ) + 2)) * z⁻¹)
         (((recordsK n i hi').static b).rescale_P6M_scale (c n) (hc n)))
+  clear hB'
   refine GC.LongTime.Ch11.canonicalLateTimeCore_of_normalized_prefix_P6TC hanti hcan hder T₀ Qt
     ?_
   intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1

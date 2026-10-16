@@ -40,8 +40,7 @@ theorem ae_contDiff_two_parameterDerivative_representative
                     tensorHsInclusion (g := g) (r := 0) (s := 0)
                       (by norm_num : ((2 : ℕ) : ℝ) + 1 ≤ (1 : ℝ) + 2)) (v t))))))
           (x : AddCircle (1 : ℝ))) x := by
-  refine hlink.mono ?_
-  intro t ht
+  filter_upwards [hlink] with t ht
   let V : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((2 : ℕ) : ℝ) + 1)) :=
     ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
     tensorHsInclusion (g := g) (r := 0) (s := 0)
@@ -53,9 +52,9 @@ theorem ae_contDiff_two_parameterDerivative_representative
     exact PiLp.ext fun i =>
       (tensorHsInclusion_trans_apply (g := g) (r := 0) (s := 0)
         (by norm_num) (by norm_num) (v t i)).symm
-  rw [← hlo]
-  exact ⟨AddCircle.contDiff_two_scalarH1PiToContinuous g V,
-    AddCircle.hasDerivAt_deriv_scalarH1PiToContinuous g V⟩
+  exact hlo ▸
+    ⟨AddCircle.contDiff_two_scalarH1PiToContinuous g V,
+      fun x => AddCircle.hasDerivAt_deriv_scalarH1PiToContinuous g V x⟩
 
 theorem maximalRegularityDuhamelVectorMap_ae_contDiff_two_parameterDerivative
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ} (hT : 0 < T)
@@ -86,10 +85,11 @@ theorem maximalRegularityDuhamelVectorMap_ae_contDiff_two_parameterDerivative
   apply ae_contDiff_two_parameterDerivative_representative g
     (maximalRegularityDuhamelVectorMap hT u₀ F)
     (maximalRegularityDuhamelVectorField hT u₀ F)
-  obtain ⟨w, _, hwlo, hwhi⟩ :=
-    maximalRegularityDuhamelVectorMap_exists_continuousOn_representative hT
-      (tensorResolventL2_isCompactOperator
-        (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) g 0 0) u₀ F
+  have hrep := maximalRegularityDuhamelVectorMap_exists_continuousOn_representative hT
+    (tensorResolventL2_isCompactOperator
+      (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) g 0 0) u₀ F
+  obtain ⟨w, hrepRest⟩ := hrep
+  obtain ⟨_, hwlo, hwhi⟩ := hrepRest
   filter_upwards [hwhi, ae_restrict_mem (μ := volume) measurableSet_Icc] with t ht hmem
   rw [← hwlo t hmem, ht]
   apply PiLp.ext

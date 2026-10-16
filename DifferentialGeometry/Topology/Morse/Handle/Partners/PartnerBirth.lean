@@ -276,11 +276,11 @@ theorem exists_canonical_birth_profile :
   have hφ0 : ∀ x, (x ≤ -1 ∨ 0 ≤ x) → φ x = 0 := by
     intro x hx
     apply expNegInvGlue.zero_of_nonpos
-    rcases hx with hx | hx <;> nlinarith
+    rcases hx with hx | hx <;> nlinarith only [hx]
   have hφnn : ∀ x, 0 ≤ φ x := fun x => expNegInvGlue.nonneg _
   have hφpos : ∀ x, -1 < x → x < 0 → φ x = Real.exp (-(1 - (2 * x + 1) ^ 2)⁻¹) := by
     intro x h1 h2
-    have hq : 0 < 1 - (2 * x + 1) ^ 2 := by nlinarith
+    have hq : 0 < 1 - (2 * x + 1) ^ 2 := by nlinarith only [h1, h2]
     change expNegInvGlue _ = _
     simp only [expNegInvGlue, not_le.mpr hq, ite_false]
   set Φ : ℝ → ℝ := fun x => ∫ t in (0 : ℝ)..x, φ t with hΦdef
@@ -332,17 +332,17 @@ theorem exists_canonical_birth_profile :
     · rw [hloc x hx.1 hx.2]
       constructor
       · intro h
-        have h1 : Real.exp (4 / 3 - (1 - (2 * x + 1) ^ 2)⁻¹) = 1 := by linarith
+        have h1 : Real.exp (4 / 3 - (1 - (2 * x + 1) ^ 2)⁻¹) = 1 := by linarith only [h]
         rw [Real.exp_eq_one_iff] at h1
-        have h2 : (1 - (2 * x + 1) ^ 2)⁻¹ = 4 / 3 := by linarith
+        have h2 : (1 - (2 * x + 1) ^ 2)⁻¹ = 4 / 3 := by linarith only [h1]
         have h3 : 1 - (2 * x + 1) ^ 2 = 3 / 4 := by
           rw [inv_eq_iff_eq_inv] at h2
           rw [h2]
           norm_num
-        have h4 : (x + 3 / 4) * (x + 1 / 4) = 0 := by nlinarith
+        have h4 : (x + 3 / 4) * (x + 1 / 4) = 0 := by nlinarith only [h3]
         rcases mul_eq_zero.mp h4 with h | h
-        · left; linarith
-        · right; linarith
+        · left; linarith only [h]
+        · right; linarith only [h]
       · rintro (rfl | rfl) <;> norm_num
     · have h0 : φ x = 0 := by
         apply hφ0 x
@@ -355,7 +355,7 @@ theorem exists_canonical_birth_profile :
       simp only [h0, sub_zero]
       constructor
       · intro h
-        nlinarith [hφnn (x - 1)]
+        nlinarith only [h, hφnn (x - 1), hkpos]
       · rintro (rfl | rfl) <;> norm_num at hx
   set h : ℝ → ℝ := fun x => 1 - Real.exp (4 / 3 - (1 - (2 * x + 1) ^ 2)⁻¹) with hhdef
   have hdd : ∀ t, -1 < t → t < 0 → deriv (deriv g) t = deriv h t := by
@@ -375,9 +375,9 @@ theorem exists_canonical_birth_profile :
     simp only [Set.mem_Ioo, not_and_or, not_lt] at hx
     simp only [hgdef]
     rcases hx with hx | hx
-    · rw [hΦneg x hx, hΦneg (x - 1) (by linarith)]
+    · rw [hΦneg x hx, hΦneg (x - 1) (by linarith only [hx])]
       ring
-    · rw [hΦpos x (by linarith), hΦpos (x - 1) (by linarith)]
+    · rw [hΦpos x (by linarith only [hx]), hΦpos (x - 1) (by linarith only [hx])]
       ring
   · rw [hdd _ (by norm_num) (by norm_num), (hhd _ (by norm_num)).deriv]
     norm_num
@@ -387,8 +387,8 @@ theorem exists_canonical_birth_profile :
       apply strictAntiOn_of_deriv_neg (convex_Icc _ _) hgc.continuous.continuousOn
       intro x hx
       rw [interior_Icc] at hx
-      rw [hloc x (by linarith [hx.1]) (by linarith [hx.2])]
-      have hq : 3 / 4 < 1 - (2 * x + 1) ^ 2 := by nlinarith [hx.1, hx.2]
+      rw [hloc x (by linarith only [hx.1]) (by linarith only [hx.2])]
+      have hq : 3 / 4 < 1 - (2 * x + 1) ^ 2 := by nlinarith only [hx.1, hx.2]
       have hq' : (1 - (2 * x + 1) ^ 2)⁻¹ < 4 / 3 := by
         rw [inv_lt_comm₀ (by linarith) (by norm_num)]
         norm_num
@@ -462,10 +462,10 @@ theorem exists_birth_profile {α' β' S : ℝ} (hαβ : α' < β') (hS : 0 < S) 
   · have : ContDiff ℝ ∞ (fun x : ℝ => (x - m) / lam) :=
       (contDiff_id.sub contDiff_const).div_const lam
     exact contDiff_const.add (contDiff_const.mul (hg₀.comp this))
-  · have : -lam < lam * t₁ := by nlinarith
+  · have : -lam < lam * t₁ := by nlinarith only [h1, hlam0]
     rw [hm]; rw [hh] at hlamh; linarith
-  · nlinarith
-  · have : lam * t₂ < lam := by nlinarith
+  · nlinarith only [h12, hlam0]
+  · have : lam * t₂ < lam := by nlinarith only [h2, hlam0]
     rw [hm]; rw [hh] at hlamh; linarith
   · intro x hx
     have hu : (x - m) / lam ∉ Ioo (-1 : ℝ) 1 := by
@@ -491,7 +491,7 @@ theorem exists_birth_profile {α' β' S : ℝ} (hαβ : α' < β') (hS : 0 < S) 
       _ ≤ S / (C + 1) * C := mul_le_mul_of_nonneg_right hlamS hC0
       _ < S := by
           rw [div_mul_eq_mul_div, div_lt_iff₀ (by linarith)]
-          nlinarith
+          nlinarith only [hS, hC0]
   · intro x
     rw [hderiv]
     simp only
@@ -515,7 +515,7 @@ theorem exists_birth_profile {α' β' S : ℝ} (hαβ : α' < β') (hS : 0 < S) 
     exact div_pos hmin hlam0
   · change m + lam * g₀ ((m + lam * t₂ - m) / lam) < m + lam * g₀ ((m + lam * t₁ - m) / lam)
     rw [hback, hback]
-    nlinarith
+    nlinarith only [hval, hlam0]
 
 theorem hessian_diagModel {F : (Fin n → ℝ) → ℝ} {g : ℝ → ℝ} (i₀ : Fin n) (w : Fin n → ℝ)
     (t : ℝ) (hg : ContDiff ℝ ∞ g) (hgt : deriv g t = 0) (hg2 : deriv (deriv g) t ≠ 0)
@@ -1117,7 +1117,7 @@ theorem exists_model_pair_fat {l : ℕ} (hl : l < n) (i₀ : Fin n) {α β : ℝ
     intro x t
     rw [abs_mul]
     calc |s x| * |deriv a t| ≤ S * Ca := mul_le_mul (hsS x).le (hCa t) (abs_nonneg _) hS.le
-      _ < 1 := by nlinarith
+      _ < 1 := by nlinarith only [hS2, hS, hCa0]
   have hba : ∃ U : Set ℝ, IsOpen U ∧ tsupport a ⊆ U ∧ EqOn b 1 U := by
     refine ⟨Iio T, isOpen_Iio, ?_, fun t ht => hb1 t (le_of_lt ht)⟩
     have hsub : tsupport a ⊆ Iic (T / 2) := by
@@ -1140,10 +1140,12 @@ theorem exists_model_pair_fat {l : ℕ} (hl : l < n) (i₀ : Fin n) {α β : ℝ
       by_cases h : 2 * T ≤ t
       · rw [hb0 t h, mul_zero]; positivity
       · rw [not_le] at h
-        nlinarith [hble t, hbnn t]
+        calc t * b t ≤ t * 1 := mul_le_mul_of_nonneg_left (hble t) ht
+          _ = t := mul_one t
+          _ ≤ 2 * T := h.le
     calc |deriv γ x| * (1 * t * |b t|) ≤ Cγ * (2 * T) :=
           mul_le_mul (hCγ x) htb (by positivity) hCγ0
-      _ < 1 := by nlinarith
+      _ < 1 := by nlinarith only [hT1', hCγ0, hT]
   have hcrit := fderiv_taperedModel_eq_zero_iff i₀ one_pos (w := w) (fun j _ => hwabs j) hsc hac
     hbc hγc hs' (ha1 0 (by positivity)) hsa hba hγs hγb
   rw [← hFdef] at hcrit
@@ -1804,20 +1806,25 @@ theorem exists_local_gradientLike [SigmaCompactSpace M] {f₁ : M → ℝ}
     obtain ⟨h7, h8⟩ := hmrb x
     obtain ⟨h9, h10⟩ := hVrb' x
     have h11 := hsum1 x
-    have e1 : 0 ≤ bq x * (dfV I f₁ mq x + 1) := mul_nonneg h1 (by linarith)
-    have e2 : 0 ≤ br x * (dfV I f₁ mr x + 1) := mul_nonneg h3 (by linarith)
-    have e3 : 0 ≤ (1 - bq x - br x) * (dfV I f₁ Vr x + 1) := mul_nonneg (by linarith) (by linarith)
+    have e1 : 0 ≤ bq x * (dfV I f₁ mq x + 1) := mul_nonneg h1 (by linarith only [h5])
+    have e2 : 0 ≤ br x * (dfV I f₁ mr x + 1) := mul_nonneg h3 (by linarith only [h7])
+    have e3 : 0 ≤ (1 - bq x - br x) * (dfV I f₁ Vr x + 1) :=
+      mul_nonneg (by linarith only [h11]) (by linarith only [h9])
     have e4 : bq x * dfV I f₁ mq x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos h1 h6
     have e5 : br x * dfV I f₁ mr x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos h3 h8
     have e6 : (1 - bq x - br x) * dfV I f₁ Vr x ≤ 0 :=
-      mul_nonpos_of_nonneg_of_nonpos (by linarith) h10
-    constructor <;> nlinarith
+      mul_nonpos_of_nonneg_of_nonpos (by linarith only [h11]) h10
+    constructor
+    · nlinarith only [e1, e2, e3, h11]
+    · nlinarith only [e4, e5, e6]
   have hVrate : ∀ x, -1 ≤ dfV I f₁ V x ∧ dfV I f₁ V x ≤ 0 := by
     intro x
     rw [hdfV]
     obtain ⟨h1, h2⟩ := hκ01 x
     obtain ⟨h3, h4⟩ := hV0rate x
-    constructor <;> nlinarith
+    constructor
+    · nlinarith only [h1, h2, h3, h4]
+    · nlinarith only [h1, h2, h3, h4]
   have hκKc : ∀ x ∈ Kc, κ x = 1 := fun x hx => hκ1 hx
   have hbq1 : ∀ x ∈ Bq, bq x = 1 := by
     rintro x ⟨y, hy, rfl⟩
@@ -1860,27 +1867,27 @@ theorem exists_local_gradientLike [SigmaCompactSpace M] {f₁ : M → ℝ}
     rcases (hsum1 x).lt_or_eq with hlt | heq
     · have hxq' : x ∉ Bq := fun h => by
         have := hbq1 x h
-        linarith
+        linarith only [this, hlt, h3]
       have hxr' : x ∉ Br := fun h => by
         have := hbr1 x h
-        linarith
+        linarith only [this, hlt, h1]
       rw [hVrK' x ⟨hxK, fun h => h.elim hxq' hxr'⟩]
-      nlinarith
+      nlinarith only [e4, e5, hlt]
     · rcases hbqr x with h0 | h0
-      · have hb1 : br x = 1 := by linarith
+      · have hb1 : br x = 1 := by linarith only [h0, heq]
         obtain ⟨y, hy, rfl⟩ := cr.mem_of_pushFun_bumpY_ne_zero
           (show br x ≠ 0 by rw [hb1]; exact one_ne_zero)
         have hy0 : y ≠ 0 := fun h => hxr (by rw [h]; exact cr.hχ0)
         have := cr.dfV_push_modelY_neg hf₁.smooth hy hy0
         rw [h0, hb1]
-        nlinarith
-      · have hb1 : bq x = 1 := by linarith
+        nlinarith only [this]
+      · have hb1 : bq x = 1 := by linarith only [h0, heq]
         obtain ⟨y, hy, rfl⟩ := cq.mem_of_pushFun_bumpY_ne_zero
           (show bq x ≠ 0 by rw [hb1]; exact one_ne_zero)
         have hy0 : y ≠ 0 := fun h => hxq (by rw [h]; exact cq.hχ0)
         have := cq.dfV_push_modelY_neg hf₁.smooth hy hy0
         rw [h0, hb1]
-        nlinarith
+        nlinarith only [this]
   have hmodq : ∀ y, morseNorm n y < cq.R / 2 →
       mfderiv I 𝓘(ℝ, Fin n → ℝ) cq.χ.symm (cq.χ y) (V (cq.χ y)) =
         ModelField.modelField cq.k cq.r₀ y := by
@@ -2463,7 +2470,7 @@ theorem leftLoop_mem_bottomFace {f₁ : M → ℝ} {crit₁ : Finset M} (hf₁ :
   have hfs : ContMDiff I 𝓘(ℝ, ℝ) ∞ f₁ := hf₁.smooth
   have hrmpos := D₁.rm_pos q hq
   have hrmR := (D₁.hrm q hq).2
-  have hRsq : 2 * ε ≤ (D₁.chart q hq).R ^ 2 := by nlinarith [hεq.2]
+  have hRsq : 2 * ε ≤ (D₁.chart q hq).R ^ 2 := by nlinarith only [hεq.2, hrmpos, hrmR, hε]
   have hyR := (D₁.chart q hq).morseNorm_le_R_of_mem_leftModelSphere hRsq hy
   have hyball := (D₁.chart q hq).mem_ball_of_le hyR
   have hfx : f₁ ((D₁.chart q hq).χ y) = f₁ q - ε :=
@@ -2645,7 +2652,8 @@ theorem leftLoop_mem_bottomFace {f₁ : M → ℝ} {crit₁ : Finset M} (hf₁ :
       have hw2 : morseNorm n w ^ 2 ≤ (D₁.chart x' hq).r₀ ^ 2 :=
         pow_le_pow_left₀ (ModelField.morseNorm_nonneg w) hw 2
       rw [hwx] at hnf
-      nlinarith [sq_nonneg ‖posPart (D₁.chart x' hq).hk w‖, hεq.1]
+      nlinarith only [hnf, hwx, hle, hfx, hxdef, hsq, hw2, hw, hεq.1,
+        sq_nonneg ‖posPart (D₁.chart x' hq).hk w‖]
     · have hbox : D₁.flow s x ∈ B.ψ '' boxSet B.i₀ ρ L :=
         image_mono (hW₀K₀.trans hK₀box) (hstay s hs)
       have := hothers x' hx' hx'q _ hmem hbox
@@ -2687,7 +2695,7 @@ theorem isLevelLoop_leftLoop (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     simp only [Fin.cast_cast, Fin.cast_eq_self, Pi.zero_apply] at h0 h1
     rw [hcirc0] at h0
     rw [hcirc1] at h1
-    nlinarith [Real.sin_sq_add_cos_sq (2 * Real.pi * t)]
+    nlinarith only [h0, h1, Real.sin_sq_add_cos_sq (2 * Real.pi * t)]
   have hnorm1 : ∀ t, ‖(D.chart q hq).toE (fun i => circ2 t (Fin.cast hk i))‖ = 1 := by
     intro t
     rw [EuclideanSpace.norm_eq]
@@ -2791,7 +2799,7 @@ theorem isLevelLoop_leftLoop (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       · rcases mul_eq_zero.1 h with h' | h'
         · exact h'
         · exact absurd h' hpi.ne'
-    nlinarith [Real.sin_sq_add_cos_sq (2 * Real.pi * t)]
+    nlinarith only [s0, c0, Real.sin_sq_add_cos_sq (2 * Real.pi * t)]
   · have hc0 := hback 0 t
     have hc1 := hback 1 t
     rw [htt, hback 0 t'] at hc0
@@ -2954,7 +2962,7 @@ theorem exists_birth_in_box [SigmaCompactSpace M] [DecidableEq M] (h5 : 5 ≤ n)
     have h1 := (D₁.hrm q hqmem).2
     have h2 := D₁.rm_pos q hqmem
     have h3 : D₁.rm q hqmem ^ 2 ≤ (D₁.chart q hqmem).R ^ 2 := pow_le_pow_left₀ h2.le h1 2
-    nlinarith [hεq.2]
+    nlinarith only [h2, h3, hεq.2, hε'pos]
   have hc : a ≤ c := by linarith [hab.1]
   have hcq : c ≤ f₁ q - ε' := by linarith [hqlev.1]
   refine ⟨f₁, q, r, D₁, hmod, hf₁, fun x hx => ⟨hf₁eq x hx, hVeq x hx⟩, hcrit₁, hKmid hqK,

@@ -52,17 +52,19 @@ private theorem exists_lp_h1_hessian_cutoff_of_joint_partials
   have htwo : (2 : ℝ≥0∞) ≠ ⊤ := by norm_num
   have hηc : HasCompactSupport η :=
     hΩ₀c.of_isClosed_subset (isClosed_tsupport η) (hηs.trans subset_closure)
-  have hcutoff := fun i j =>
+  have hcutoff (i j : Fin (Module.finrank ℝ EuN)) :=
     exists_lp_h1ComplDirichlet_chartPullback_mul_of_joint_weak_partials
       q α hΩ₀ hΩ₀c hΩ₀s hη hηc hηs (H₀ i j) (K i j) (hK i j)
-  let v := fun i j => Classical.choose (hcutoff i j)
-  have hv := fun i j => Classical.choose_spec (hcutoff i j)
+  let v : Fin (Module.finrank ℝ EuN) → Fin (Module.finrank ℝ EuN) →
+      Lp (H1ComplDirichlet q) 2 μ₀ := fun i j => Classical.choose (hcutoff i j)
+  have hv (i j : Fin (Module.finrank ℝ EuN)) := Classical.choose_spec (hcutoff i j)
   refine ⟨v, hv, ?_⟩
   intro i j k
   exact ((hv i j).and ((hK i j k).and
     (((Lp.memLp (H₀ i j)).prodMk_left htwo).and
       ((Lp.memLp (K i j k)).prodMk_left htwo)))).mono
     fun t ht => dirichletLocalWeakPartialLp_eq_ae_of_chartPullback_mul
+      (P := fun z => H₀ i j (t, z)) (H := fun z => K i j k (t, z)) (η := η)
       q α hΩ₀ hΩ₀c hΩ₀s (v i j t) ht.1 ht.2.2.1 ht.2.2.2 k ht.2.1 hη hηc
 
 theorem IsWeakEvolutionSolution.exists_lp_h1_hessian_chartPullback_mul
@@ -125,10 +127,14 @@ theorem IsWeakEvolutionSolution.exists_lp_h1_hessian_chartPullback_mul
               fderiv ℝ η z (EuclideanSpace.single k 1) * H₀ i j (t, z) := by
   intro μ₀ H₀ hH₀
   classical
-  exact (hu.exists_local_third_weak_derivative hXcont hacont
-    α hΩ hΩc hΩs hXsmooth ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω H₀ hH₀).elim fun K hK =>
-    ⟨K, hK, exists_lp_h1_hessian_cutoff_of_joint_partials q α hΩ₀
-      (hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure))
-      (hΩ₀Ω.trans (subset_closure.trans hΩs)) hη hηs H₀ K hK⟩
+  obtain ⟨K, hK⟩ := hu.exists_local_third_weak_derivative hXcont hacont
+    α hΩ hΩc hΩs hXsmooth ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω H₀ hH₀
+  have hΩ₀c : IsCompact (closure Ω₀) :=
+    hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
+  have hΩ₀s : closure Ω₀ ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target :=
+    hΩ₀Ω.trans (subset_closure.trans hΩs)
+  refine ⟨K, hK, ?_⟩
+  exact exists_lp_h1_hessian_cutoff_of_joint_partials (T := T) (t₀ := t₀) (t₁ := t₁)
+    (η := η) q α hΩ₀ hΩ₀c hΩ₀s hη hηs H₀ K hK
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

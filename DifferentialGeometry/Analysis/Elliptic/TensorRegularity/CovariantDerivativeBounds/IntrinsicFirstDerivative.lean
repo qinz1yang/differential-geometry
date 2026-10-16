@@ -48,7 +48,7 @@ private lemma norm_fderiv_fderiv_eq_iteratedFDeriv_two
   have h2 : ‖iteratedFDeriv ℝ 1 (fderiv ℝ F) x‖
       = ‖iteratedFDeriv ℝ 2 F x‖ :=
     norm_iteratedFDeriv_fderiv (𝕜 := ℝ) (f := F) (x := x) (n := 1)
-  rw [h1, h2]
+  exact h1.trans h2
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 private lemma fderiv_fderiv_apply_norm_le
@@ -89,12 +89,9 @@ private lemma u_contDiffOn_goodSet
       (chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm)
       ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) := by
   classical
-  have hB_total : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (fun x : M => TotalSpace.mk' E
-        (E := fun y : M => TangentSpace I y) x (B.toFun x)) := B.contMDiff
   have hB_on : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
       (T% (B.toFun : Π x : M, TangentSpace I x))
-      (chartLeviCivitaGoodSet (I := I) α) := hB_total.contMDiffOn
+      (chartLeviCivitaGoodSet (I := I) α) := B.contMDiff.contMDiffOn
   exact chartE_pullback_contDiffOn_goodSet (I := I) α hB_on
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
@@ -121,49 +118,35 @@ private lemma u_and_fderiv_u_bound
         ‖(chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm)
           (extChartAt I α b)‖ ≤ C := by
   classical
+  let u : E → E :=
+    chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm
+  let G : Set E := (extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α
   set K_set : Set M := tsupport (fun x : M =>
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) with hK_set_def
   have hK_compact : IsCompact K_set :=
     pouTsupport_isCompact (I := I) (M := M) α
-  have hU_open : IsOpen
-      ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) :=
+  have hU_open : IsOpen G :=
     chartLeviCivitaGoodSet_image_isOpen (I := I) α
-  have hu_cd : ContDiffOn ℝ ∞
-      (chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm)
-      ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) :=
+  have hu_cd : ContDiffOn ℝ ∞ u G :=
     u_contDiffOn_goodSet (I := I) α B
-  have hfd_cd : ContDiffOn ℝ ∞
-      (fderiv ℝ (chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm))
-      ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) := by
+  have hfd_cd : ContDiffOn ℝ ∞ (fderiv ℝ u) G := by
     have h_le : (∞ : WithTop ℕ∞) + 1 ≤ ∞ := by rw [ENat.coe_top_add_one]
     exact hu_cd.fderiv_of_isOpen hU_open h_le
-  have hcont_u : ContinuousOn (fun y : E =>
-      ‖(chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm) y‖)
-      ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) :=
+  have hcont_u : ContinuousOn (fun y : E => ‖u y‖) G :=
     continuous_norm.comp_continuousOn hu_cd.continuousOn
-  have hcont_fd : ContinuousOn (fun y : E =>
-      ‖fderiv ℝ (chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm) y‖)
-      ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) :=
+  have hcont_fd : ContinuousOn (fun y : E => ‖fderiv ℝ u y‖) G :=
     continuous_norm.comp_continuousOn hfd_cd.continuousOn
-  have hφ_cm : ContMDiffOn I 𝓘(ℝ, E) ∞ (extChartAt I α) (chartAt H α).source :=
-    contMDiffOn_extChartAt (I := I) (n := ∞) (x := α)
-  have hK_sub : K_set ⊆ (chartAt H α).source :=
-    (chartAtlasPOU_isSubordinate I M) α
   have hK_sub_good : K_set ⊆ chartLeviCivitaGoodSet (I := I) α :=
     pouTsupport_subset_goodSet (I := I) α
-  have hmaps : Set.MapsTo (extChartAt I α) K_set
-      ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) :=
+  have hmaps : Set.MapsTo (extChartAt I α) K_set G :=
     fun b hb => ⟨b, hK_sub_good hb, rfl⟩
   have hφ_cont : ContinuousOn (extChartAt I α) K_set :=
-    (hφ_cm.continuousOn).mono hK_sub
-  have hcont_u_M : ContinuousOn (fun b : M =>
-      ‖(chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm)
-          (extChartAt I α b)‖) K_set :=
+    ((contMDiffOn_extChartAt (I := I) (n := ∞) (x := α)).continuousOn).mono
+      ((chartAtlasPOU_isSubordinate I M) α)
+  have hcont_u_M : ContinuousOn (fun b : M => ‖u (extChartAt I α b)‖) K_set :=
     hcont_u.comp hφ_cont hmaps
   have hcont_fd_M : ContinuousOn (fun b : M =>
-      ‖fderiv ℝ
-        (chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm)
-        (extChartAt I α b)‖) K_set :=
+      ‖fderiv ℝ u (extChartAt I α b)‖) K_set :=
     hcont_fd.comp hφ_cont hmaps
   obtain ⟨Cu, hCu_mem⟩ := hK_compact.bddAbove_image hcont_u_M
   obtain ⟨Cfd, hCfd_mem⟩ := hK_compact.bddAbove_image hcont_fd_M
@@ -215,14 +198,12 @@ theorem intrinsic_piece_fderiv_bound
   let u : E → E :=
     chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm
   let x : E := extChartAt I α b
-  have hx_mem :
-      x ∈ (extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α :=
+  let G : Set E := (extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α
+  have hx_mem : x ∈ G :=
     ⟨b, hb.2, rfl⟩
-  have hU_open : IsOpen
-      ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) :=
+  have hU_open : IsOpen G :=
     chartLeviCivitaGoodSet_image_isOpen (I := I) α
-  have hu_cd : ContDiffOn ℝ ∞ u
-      ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) :=
+  have hu_cd : ContDiffOn ℝ ∞ u G :=
     u_contDiffOn_goodSet (I := I) α B
   have hu_diff : DifferentiableAt ℝ u x :=
     ((hu_cd.differentiableOn (by simp)) x hx_mem).differentiableAt

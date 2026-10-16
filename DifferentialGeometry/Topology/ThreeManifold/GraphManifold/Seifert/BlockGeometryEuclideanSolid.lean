@@ -2438,22 +2438,19 @@ theorem SeifertBlockCharts.solidRetainedTube_product_overlap
     (C : SeifertBlockCharts W d) (m : Fin d.fillingCount) {η : ℝ} (hη : η ≤ C.ε) :
     (C.solidRetainedTube m η).target ∩ (C.productRegion : Set W.Carrier) =
       C.solidRetainedTube m η '' {y : ℂ × Circle | 1 < ‖y.1‖ ∧ ‖y.1‖ < 1 + η} := by
-  change ((C.tube m).target ∩
-      {x : W.Carrier | ‖((C.tube m).symm x).1‖ < 1 + η}) ∩
-      (C.productRegion : Set W.Carrier) =
-    C.tube m '' {y : ℂ × Circle | 1 < ‖y.1‖ ∧ ‖y.1‖ < 1 + η}
   ext x
   constructor
-  · rintro ⟨⟨hx, hsmall⟩, hp⟩
+  · rintro ⟨hx, hp⟩
+    obtain ⟨hxT, hsmall⟩ := (C.solidRetainedTube_target m η x).mp hx
     have himage : x ∈ C.tube m '' C.transitionDomain :=
-      C.tube_product_overlap m ▸ ⟨hx, hp⟩
+      C.tube_product_overlap m ▸ ⟨hxT, hp⟩
     obtain ⟨y, hy, he⟩ := himage
     have hsrc : y ∈ (C.tube m).source := by
       rw [C.tube_source]
       exact (C.transitionDomain_eq ▸ hy).2
-    change ‖((C.tube m).symm x).1‖ < 1 + η at hsmall
     rw [← he, (C.tube m).symm_apply_apply hsrc] at hsmall
-    exact ⟨y, ⟨(C.transitionDomain_eq ▸ hy).1, hsmall⟩, he⟩
+    exact ⟨y, ⟨(C.transitionDomain_eq ▸ hy).1, hsmall⟩,
+      (SeifertBlockCharts.solidRetainedTube_apply C m η y).trans he⟩
   · rintro ⟨y, hy, rfl⟩
     have hbound : ‖y.1‖ < 1 + C.ε :=
       lt_of_lt_of_le hy.2 (add_le_add (le_refl (1 : ℝ)) hη)
@@ -2463,10 +2460,12 @@ theorem SeifertBlockCharts.solidRetainedTube_product_overlap
     have hmem : C.tube m y ∈ C.tube m '' C.transitionDomain := ⟨y, htrans, rfl⟩
     rw [← C.tube_product_overlap m] at hmem
     have hsrc : y ∈ (C.tube m).source := C.tube_source m ▸ hbound
-    refine ⟨⟨hmem.1, ?_⟩, hmem.2⟩
-    change ‖((C.tube m).symm (C.tube m y)).1‖ < 1 + η
-    rw [(C.tube m).symm_apply_apply hsrc]
-    exact hy.2
+    have hnorm : ‖((C.tube m).symm ((⇑(C.solidRetainedTube m η)) y)).1‖ < 1 + η := by
+      rw [SeifertBlockCharts.solidRetainedTube_apply, (C.tube m).symm_apply_apply hsrc]
+      exact hy.2
+    exact ⟨(C.solidRetainedTube_target m η _).mpr
+        ⟨(SeifertBlockCharts.solidRetainedTube_apply C m η y) ▸ hmem.1, hnorm⟩,
+      (SeifertBlockCharts.solidRetainedTube_apply C m η y) ▸ hmem.2⟩
 
 def SeifertBlockCharts.shrinkTubeWidth (C : SeifertBlockCharts W d)
     {η : ℝ} (hη0 : 0 < η) (hη : η ≤ C.ε) : SeifertBlockCharts W d where

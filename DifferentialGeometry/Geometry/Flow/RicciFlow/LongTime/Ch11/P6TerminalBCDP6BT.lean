@@ -368,8 +368,7 @@ theorem hlocBCD_of_supplies_P6BT {P : OrientedThreeStage.{u}} {g : P.Metric}
   have h2 : (i k).castSucc ≤ (Kh k).activeStage (Tn k) :=
     (Kh k).le_activeStage (Tn k) (i k).castSucc
       (hcs.trans_le (hσs.symm.trans_le hσT)).le
-  have hRx : metricScalarAt ((Kh k).event (i k)).terminal.metric
-      ⟨p', hcross.mem_terminalRegularRegion ((Kh k).event (i k))⟩ = R k :=
+  have hRx :=
     (MetricCutCapEvent.RegularCrossing.scalar_eq ((Kh k).event (i k))
       (p := ⟨p', hcross.mem_terminalRegularRegion ((Kh k).event (i k))⟩) hcross).trans
       (((Kh k).scalar_eq_of_heq_P6BT (i k) (hi k) hq).symm.trans (hRdef k).symm)
@@ -382,17 +381,18 @@ theorem hlocBCD_of_supplies_P6BT {P : OrientedThreeStage.{u}} {g : P.Metric}
     radius_div_le_of_four_mul_le_P6BT hsR ((le_max_left _ _).trans hLk)
   have hδ : 0 < L k / (2 * Real.sqrt (R k)) :=
     div_pos hLpos (mul_pos zero_lt_two hsR)
-  have hCN := RetainedCoreHistory.eventually_witness_of_hwin_P6BT
-    ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)) (i k) (haT k) (seedTrace k) (hsT k)
-    (has k) (hi k) (y k) hRk hLpos haσ (hgood k) h1 h2 p' (hmk p' q hq hcross h1 h2 _ hδ) hr hq4
+  have hCN := @RetainedCoreHistory.eventually_witness_of_hwin_P6BT
+    ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)) (i k)
+    ε C1 C2 Ctime (Tn k) (aSeed k) (σ k) (haT k) (pT k) (seedTrace k) (hsT k) (has k) (hi k)
+    (y k) (R k) (L k) hRk hLpos haσ (hgood k) h1 h2 p'
+    (hmk p' q hq hcross h1 h2 _ hδ) (2 * Rad / Real.sqrt (R k)) (max 4 Cd * R k) hr hq4
   have hσ1 : 1 ≤ (σ k : ℝ) := (hone k).trans (Subtype.coe_le_coe.mpr (has k))
-  have hΛt : 4 * Λ ≤ R k * (Kh k).time (i k).succ := by
-    rw [← hσs]
-    exact hR4.trans (le_mul_of_one_le_right hRk.le hσ1)
+  have hΛt : 4 * Λ ≤ R k * (Kh k).time (i k).succ :=
+    hR4.trans (le_mul_of_one_le_right hRk.le (hσ1.trans hσs.le))
   exact hmain ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)) (i k) T₀ records hcan hRr'
     hord hacc hpk ⟨p', hcross.mem_terminalRegularRegion ((Kh k).event (i k))⟩ (R k)
     (max 4 Cd * R k) qd (ρ k) hRx hRk hqpos le_rfl hqd'
     (by linarith only [hR4, hΛ]) hΛt hρk
-    (by rw [hσs] at hT₀; exact hT₀) hsl hdb hgb hkk hCN (hnotk p' q hq hcross)
+    (hT₀.trans (sub_le_sub_right hσs.le (3 * Bw / R k))) hsl hdb hgb hkk hCN (hnotk p' q hq hcross)
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

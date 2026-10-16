@@ -105,8 +105,8 @@ theorem exists_local_lp_third_weak_derivative_of_weighted_weak_equation
       simp only [hνzero, integral_zero_measure, neg_zero]
   have hΩ₀c : IsCompact (closure Ω₀) :=
     hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
-  obtain ⟨Ω₁, hΩ₁, hΩ₀₁, hΩ₁Ω⟩ :=
-    hΩ₀c.exists_isOpen_closure_subset (hΩ.mem_nhdsSet.mpr hΩ₀Ω)
+  have hΩ₁ex := hΩ₀c.exists_isOpen_closure_subset (hΩ.mem_nhdsSet.mpr hΩ₀Ω)
+  choose Ω₁ hΩ₁ hΩ₀₁ hΩ₁Ω using hΩ₁ex
   have hΩ₁c : IsCompact (closure Ω₁) :=
     hΩc.of_isClosed_subset isClosed_closure (hΩ₁Ω.trans subset_closure)
   have hΩ₁s := hΩ₁Ω.trans (subset_closure.trans hΩs)
@@ -132,10 +132,11 @@ theorem exists_local_lp_third_weak_derivative_of_weighted_weak_equation
     Measure.prod_mono (Measure.restrict_mono hI₁ le_rfl) (Measure.restrict_mono hsub₁ le_rfl)
   have hμ₀ : volume.restrict (Icc c d) ≤ μ₁ := Measure.restrict_mono hI₀ le_rfl
   have hν₀ : ν ≤ ν₁ := Measure.prod_mono hμ₀ (Measure.restrict_mono hsub₀ le_rfl)
-  obtain ⟨H₁, R₁, S₁, hH₁, hHcomm, hR₁, hRformula, _, hSeq⟩ :=
+  have hgrad :=
     exists_local_lp_weak_gradient_equation_of_weighted_weak_equation
       hG hab hreg α hΩ hΩc hΩs U F K hspatial hweak DF hFspatial
         hac₁ hd₁b hΩ₁ hΩ₁Ω
+  choose H₁ R₁ S₁ hH₁ hHcomm hR₁ hRformula hSformula hSeq using hgrad
   have hK₁ (i) : MemLp (K i) 2 ν₁ := (Lp.memLp (K i)).mono_measure hν₁
   let V := fun i => (hK₁ i).toLp (K i)
   have hV (i) : V i =ᵐ[ν₁] K i := (hK₁ i).coeFn_toLp

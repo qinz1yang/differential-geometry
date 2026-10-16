@@ -1215,9 +1215,9 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_actual_S14CXW (P : OrientedThreeS
   have hderivL := @hderivL_slot_of_hgood_stay_P6F5 P g εP6 Cgsel hCg4 hstaySlot
   have hgradL := @hgradL_slot_of_hgood_stay_P6F5 P g εP6 Cgsel hCg4 hstaySlot
   have hscaleSep := @hscaleSep_slot_of_actualLate_S14CXW P g εP6
-  obtain ⟨_c₀w, -, Cbw, Rnw, ζw, δ₀w, m₀w, hCbw, hζw, hδ₀w, hRnw, hm₀w, hWr⟩ :=
+  choose _c₀w _hc₀w Cbw Rnw ζw δ₀w m₀w hCbw hζw hδ₀w hRnw hm₀w hWr using
     outerTwoLevelTime_T_P6KT.{u} hkerJx
-  obtain ⟨_c₀r, -, Cbr, Rnr, ζr, δ₀r, m₀r, hCbr, hζr, hδ₀r, hRnr, hm₀r, -, hB⟩ :=
+  choose _c₀r _hc₀r Cbr Rnr ζr δ₀r m₀r hCbr hζr hδ₀r hRnr hm₀r _hεWr hB using
     hrestP_of_jointPrefix_bad_coarse_gate_loc_P6KT3.{u} hkerJ hkerFx hkerF8
   refine ⟨fun Γ Γf => min (εP6 Γ Γf) (min GC.LongTime.Ch11.εProf_C11E.{u}
         (GC.LongTime.Ch11.epsilon0_C11FR Γf.epsilon (GC.LongTime.Ch11.chainC1_C11KD Γf)
@@ -1230,9 +1230,12 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_loc_actual_S14CXW (P : OrientedThreeS
         (GC.LongTime.Ch11.chainC2_C11KD Γf) P)) := hacc₂
   have hacc : pB.modelAccuracy ≤ εP6 Γ Γf := hacc'.trans (min_le_left _ _)
   obtain ⟨-, hε11, -, hεX, hεN, hεc⟩ := GC.LongTime.Ch11.joint_gates_of_closedBirth_CXOU2.{u} hs hW
-  obtain ⟨F₀, q₀, -, -, ⟨hF₀, -, -⟩, -, -, ⟨-, -, hδ₀⟩, ⟨-, -, -, hP5L₀⟩, -⟩ := id hS
+  choose F₀ q₀ _κ₀ _records₀ hC₁ hC₂ hC₃ hC₄ hC₅ hC₆ hC₇ hC₈ hC₉ hC₁₀ using id hS
+  have hF₀ := hC₁.1
+  have hδ₀ := hC₄.2.2
+  have hP5L₀ := hC₅.2.2.2
   have hFF : F = F₀ := GC.LongTime.Ch11.rawSurgery_eq_of_tower_eq_C11KW (hF.trans hF₀.symm)
-  subst F₀
+  rw [← hFF] at hP5L₀
   have hOS := GC.LongTime.Ch11.outerSupply_twoLevel_C11G2 hS hfine F q hF hq
     (le_refl (GC.GeneralFlow.C1ceil_C11SC.{u} Γ)) (le_refl (GC.GeneralFlow.C2ceil_C11SC.{u} Γ))
     (le_refl Γ.Ctime)

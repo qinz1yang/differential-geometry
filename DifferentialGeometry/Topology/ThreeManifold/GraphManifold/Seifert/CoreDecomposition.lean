@@ -853,6 +853,8 @@ theorem isImmersionAt_pieceToCore_of_lt (hab : a < b)
     rw [h] at h1
     exact zero_ne_one h1
   obtain ⟨w, hw, hw0⟩ := exists_interior_halfSpace_ne_zero
+  haveI : SeparatingDual ℝ E2 := inferInstance
+  haveI : ContinuousSMul ℝ E2 := inferInstance
   obtain ⟨L, hL⟩ := SeparatingDual.exists_continuousLinearEquiv_apply_eq (R := ℝ) hAx hw0
   let y₀ := pieceToCore D hab hreg x₀ ha x
   let bb := ((coreChartE D N' x.val y₀ A).trans L.toDiffeomorph.toPartialDiffeomorph).trans
@@ -1743,7 +1745,7 @@ theorem eq_of_bicollar_eq {i : Fin (D.m + 1)}
     have hf₂ := hf₂ t₂ s₂ hs₂.1 hs₂.2
     rw [heq] at hf₁
     have hκ := D.κ_pos
-    have h : D.κ * s₁ = D.κ * s₂ := by linarith
+    have h : D.κ * s₁ = D.κ * s₂ := by linarith only [hf₁, hf₂]
     exact mul_left_cancel₀ hκ.ne' h
   refine ⟨hss, ?_⟩
   have hℓ : 2 * D.κ < D.level i :=
@@ -3140,14 +3142,14 @@ theorem exists_recollared_of_data (i : Fin D.m) {x₀ : Ambient B}
     rw [e', hlam' l]
     split_ifs with h
     · rw [(hbot h.2).1, (hbot h.2).2, mul_one]
-      linarith
-    · nlinarith [hlamg i]
+      linarith only [hlamb]
+    · nlinarith only [hlamg i]
   have hgapl (l : Fin sp'.k) : D.κ * lam' l < D.level i.succ - D.level i.castSucc := by
     rw [hlam' l]
     split_ifs with h
     · rw [(hbot h.2).1, (hbot h.2).2, mul_one]
-      nlinarith [mul_pos hκ hlam0]
-    · nlinarith [hlamg i]
+      nlinarith only [hlamb, mul_pos hκ hlam0]
+    · nlinarith only [hlamg i, mul_pos hκ hlam0]
   have hrange (l : Fin sp'.k) (t' : Circle) : ∃ t, pieceGamma D i sp' l t = c l (t', 0) := by
     have h : U l (t', 0) ∈ range (pieceGamma D i sp' l) := hUr l ▸ mem_range_self t'
     obtain ⟨t, ht⟩ := h
@@ -3171,10 +3173,10 @@ theorem exists_recollared_of_data (i : Fin D.m) {x₀ : Ambient B}
         split_ifs with hlev
         · simp only [hlev, ↓reduceIte] at hIl
           rw [hIl]
-          constructor <;> nlinarith [hκl l, hgapl l]
+          constructor <;> nlinarith only [hκl l, hgapl l, hs0, hs1]
         · simp only [hlev, Bool.false_eq_true, ↓reduceIte] at hIl
           rw [hIl]
-          constructor <;> nlinarith [hκl l, hgapl l]) (hzeroK l) t h0 h1
+          constructor <;> nlinarith only [hκl l, hgapl l, hs0, hs1]) (hzeroK l) t h0 h1
     rw [← opensVal_image_pieceSlab D.smooth hab (slab_regular D i) (slab_interior D i) x₀] at hmem
     obtain ⟨w, hw, hw'⟩ := hmem
     exact ⟨⟨w, hw⟩, hw'⟩
@@ -3205,11 +3207,11 @@ theorem exists_recollared_of_data (i : Fin D.m) {x₀ : Ambient B}
       have hb1 : |lam' l * ((c l).symm y).2| < 1 := by
         rw [abs_mul, abs_of_pos (hl0 l)]
         have : |((c l).symm y).2| < 1 := abs_lt.mpr hp
-        nlinarith [abs_nonneg ((c l).symm y).2, hl1 l]
+        nlinarith only [hl0 l, hl1 l, this, abs_nonneg ((c l).symm y).2]
       have hb2 : |lam' l' * ((c l').symm y).2| < 1 := by
         rw [abs_mul, abs_of_pos (hl0 l')]
         have : |((c l').symm y).2| < 1 := abs_lt.mpr hp'
-        nlinarith [abs_nonneg ((c l').symm y).2, hl1 l']
+        nlinarith only [hl0 l', hl1 l', this, abs_nonneg ((c l').symm y).2]
       have heq : U l (((c l).symm y).1, lam' l * ((c l).symm y).2) =
           U l' (((c l').symm y).1, lam' l' * ((c l').symm y).2) := hr.trans hr'.symm
       have hUf' : ∀ t s, -1 < s → s < 1 → D.f (U l' (t, s)) = D.level (I l) + D.κ * s := by

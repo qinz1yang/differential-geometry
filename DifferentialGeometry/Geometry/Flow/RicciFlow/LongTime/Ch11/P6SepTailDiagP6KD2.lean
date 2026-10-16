@@ -389,33 +389,30 @@ theorem false_of_selection_eventSlab_late_closed_residual_cond_native_diag_P6KD2
                 ENNReal.ofReal (L n / Real.sqrt (R n))) →
       (hsel : ∀ n, ¬ (K n).toHistory.HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False) := by
-  obtain ⟨c, hc, epsW, hepsW, hB⟩ :=
-    false_of_selection_eventSlab_late_closed_residual_cond_ev_diag_P6KD2.{u}
+  have hmain := false_of_selection_eventSlab_late_closed_residual_cond_ev_diag_P6KD2.{u}
+  rcases hmain with ⟨c, hc, epsW, hepsW, hB⟩
   refine ⟨epsW, hepsW, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
-  obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN hεcone
+  have hCex := hB ε hε hsmall hεW hεX hεN hεcone
+  rcases hCex with ⟨C, hC, hB'⟩
   refine ⟨C, hC, fun {C1' C2' Ctime'} hC1 hC2 hCt => ?_⟩
   intro Ctime phi hphi
-  obtain ⟨Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ, hRb, hm₀, hrest⟩ :=
-    @hB' C1' C2' Ctime' hC1 hC2 hCt Ctime phi hphi
+  have hpack := @hB' C1' C2' Ctime' hC1 hC2 hCt Ctime phi hphi
+  rcases hpack with ⟨Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ, hRb, hm₀, hrest⟩
   refine ⟨Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ, hRb, hm₀, ?_⟩
   intro K j t hjt htj Q T₀ p pF recordsK recordsF yG a₀ ha₀ hHI hcanK hδF hacc hrad hord hbirth
     hbirthA hpinchK0 hslabK hqR σ y R hσ hyG hRn hRpos d hT₀ Tn aSeed haT hsT has pT seedTrace L
     hL Cg hCg hgood hwin κ Aκ hκ r ρV hρV hroom htime hsmallS hclock hlate hsel4 hδK hnomId hdistW
     hr A hA hAκ R0 hR0 hR0R hLdef hdiv hball hκR hclosG hsel
-  have hscaleK : ∀ (n : ℕ) i hi b, ((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n) ≤
-      ((recordsK n i hi).static b).neck.scale := fun n i hi b =>
+  have hscaleK := fun n i hi b =>
     hscaleK_of_diag_P6SN (hCb n).2 ((recordsK n i hi).static b).neck.scale_pos (hbirth n i hi b)
   have hRr : Tendsto (fun n => R n * r n ^ 2) atTop atTop :=
     tendsto_atTop_mono (fun n => mul_le_mul_of_nonneg_right (hR0R n) (sq_nonneg _)) hdiv
   have hhalf : ∀ n, (Tn n : ℝ) - r n ^ 2 / 2 ≤ (σ n : ℝ) := fun n => by
     have : 0 ≤ L n ^ 2 / R n := div_nonneg (sq_nonneg _) (hRpos n).le
-    linarith [hroom n]
-  have htT : ∀ n, t n ≤ (Tn n : ℝ) := fun n => by
-    rw [← hσ n]
-    exact hsT n
-  have hhalf' : ∀ n, (Tn n : ℝ) - r n ^ 2 / 2 ≤ t n := fun n => by
-    rw [← hσ n]
-    exact hhalf n
+    linarith only [hroom n, this]
+  have htT : ∀ n, t n ≤ (Tn n : ℝ) := fun n => (hσ n).ge.trans (hsT n)
+  have hhalf' : ∀ n, (Tn n : ℝ) - r n ^ 2 / 2 ≤ t n := fun n =>
+    (hhalf n).trans (hσ n).le
   have hTn := tendsto_Tn_atTop_P6SN Tn hlate
   have hsmallK := recordsK_smallness_of_native_P6CD recordsK d.native hnomId
   have hsepWK := sepWK_of_smallness_P6CD recordsK (s := fun n => (σ n : ℝ)) hjt htT hhalf htime

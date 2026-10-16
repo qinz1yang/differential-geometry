@@ -278,11 +278,9 @@ private theorem harmonicMapFlowSlot_self_app
   rw [operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply,
     slotInsertEndoCc_toSection, slotInsertEndoFib_apply_eval,
     metricComparisonEndomorphismField_apply]
-  rw [show tangentLinearMapToModel (metricComparisonEndomorphism (I := I) q q x) (m 0) =
-      m 0 from by
-    rw [tangentLinearMapToModel_apply, metricComparisonEndomorphism_apply,
-      inverseMetricSharpFib_g0FlatCLM, ContinuousLinearEquiv.apply_symm_apply]]
-  rw [Function.update_eq_self]
+  rw [tangentLinearMapToModel_apply, metricComparisonEndomorphism_apply,
+    inverseMetricSharpFib_g0FlatCLM, ContinuousLinearEquiv.apply_symm_apply,
+    Function.update_eq_self]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem harmonicMapFlowFlux_eq_operatorFieldApply
@@ -736,7 +734,7 @@ theorem harmonicMapFlowFlux_diag_le
           ((covGrad (I := I) (M := M) q 0 1 S).toFun x) := by
   rw [harmonicMapFlowFlux, SmoothCcTensor.toFun_add, Pi.add_apply,
     tensorInnerPointwise_add_left]
-  linarith [harmonicMapFlowDiff_self_le (I := I) (M := M)
+  linarith only [harmonicMapFlowDiff_self_le (I := I) (M := M)
     q h k htie hδ_lt hδ_nn hδ S x]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -757,7 +755,7 @@ theorem harmonicMapFlowFlux_diag_ge
         ((covGrad (I := I) (M := M) q 0 1 S).toFun x) := by
   rw [harmonicMapFlowFlux, SmoothCcTensor.toFun_add, Pi.add_apply,
     tensorInnerPointwise_add_left]
-  linarith [harmonicMapFlowNegDiff_self_le (I := I) (M := M)
+  linarith only [harmonicMapFlowNegDiff_self_le (I := I) (M := M)
     q h k htie hδ_lt hδ_nn hδ S x]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompactSpace M]
@@ -782,8 +780,8 @@ theorem harmonicMapFlowWeak_nonneg
   have hδ_lt : δ < 1 := lt_trans hδ_half (by norm_num)
   have hden : 0 < 1 - δ := sub_pos.mpr hδ_lt
   have hκ : 0 ≤ 1 - δ / (1 - δ) := by
-    have hfrac : δ / (1 - δ) < 1 := (div_lt_one hden).2 (by linarith)
-    linarith
+    have hfrac : δ / (1 - δ) < 1 := (div_lt_one hden).2 (by linarith only [hδ_half])
+    linarith only [hfrac]
   unfold harmonicMapFlowWeakForm
   refine MeasureTheory.integral_nonneg (fun x => ?_)
   exact (mul_nonneg hκ
@@ -838,7 +836,7 @@ theorem harmonicMapFlowForm_self_le
   let D := covGrad (I := I) (M := M) q 0 1 S
   have hden : 0 < 1 - δ := sub_pos.mpr hδ_lt
   have hκ0 : 0 ≤ δ / (1 - δ) := div_nonneg hδ_nn hden.le
-  have hcoef : 0 ≤ 1 + δ / (1 - δ) := by linarith
+  have hcoef : 0 ≤ 1 + δ / (1 - δ) := by linarith only [hκ0]
   have hpt : harmonicMapFlowWeakForm (I := I) (M := M) q h S S ≤
       (1 + δ / (1 - δ)) *
         ∫ x, tensorInnerPointwise (I := I) (M := M) q 0 2 x
@@ -896,8 +894,8 @@ theorem harmonicMapFlowForm_self_rev
   let D := covGrad (I := I) (M := M) q 0 1 S
   have hδ_lt : δ < 1 := lt_trans hδ_half (by norm_num)
   have hden : 0 < 1 - δ := sub_pos.mpr hδ_lt
-  have hfrac : δ / (1 - δ) < 1 := (div_lt_one hden).2 (by linarith)
-  have hcoef : 0 ≤ 1 - δ / (1 - δ) := by linarith
+  have hfrac : δ / (1 - δ) < 1 := (div_lt_one hden).2 (by linarith only [hδ_half])
+  have hcoef : 0 ≤ 1 - δ / (1 - δ) := by linarith only [hfrac]
   have hpt :
       (1 - δ / (1 - δ)) *
           ∫ x, tensorInnerPointwise (I := I) (M := M) q 0 2 x
@@ -1125,7 +1123,7 @@ theorem harmonicMapFlowFormH1_diag_le
   have hden : 0 < 1 - δ := sub_pos.mpr hδ_lt
   have hcoef : 0 ≤ C.toReal * (1 + δ / (1 - δ)) := by
     exact mul_nonneg ENNReal.toReal_nonneg
-      (by have := div_nonneg hδ_nn hden.le; linarith)
+      (by have hdiv := div_nonneg hδ_nn hden.le; linarith only [hdiv])
   have hfrozen :
       harmonicMapFlowWeakForm (I := I) (M := M) q q S.toCcTensor S.toCcTensor ≤ ‖S‖ ^ 2 := by
     rw [SmoothCcTensorH1.norm_sq_eq_inner_self,
@@ -1155,9 +1153,9 @@ theorem harmonicMapFlowH1_coercive
   have hδ_lt : δ < 1 := lt_trans hδ_half (by norm_num)
   have hden : 0 < 1 - δ := sub_pos.mpr hδ_lt
   have hfrac0 : 0 ≤ δ / (1 - δ) := div_nonneg hδ_nn hden.le
-  have hfrac1 : δ / (1 - δ) < 1 := (div_lt_one hden).2 (by linarith)
-  have hα0 : 0 ≤ α := by dsimp [α]; linarith
-  have hα1 : α ≤ 1 := by dsimp [α]; linarith
+  have hfrac1 : δ / (1 - δ) < 1 := (div_lt_one hden).2 (by linarith only [hδ_half])
+  have hα0 : 0 ≤ α := by dsimp [α]; linarith only [hfrac1]
+  have hα1 : α ≤ 1 := by dsimp [α]; linarith only [hfrac0]
   have hmassq0 : 0 ≤ harmonicMapFlowMass (I := I) (M := M) q q
       S.toCcTensor S.toCcTensor :=
     harmonicMapFlowMass_nonneg (I := I) (M := M) q q S.toCcTensor
@@ -1180,7 +1178,7 @@ theorem harmonicMapFlowH1_coercive
       (harmonicMapFlowH1_self (I := I) (M := M) q S.toCcTensor S.toCcTensor).symm
   dsimp only [α] at hmasspart hformpart ⊢
   rw [hH1]
-  nlinarith [hmasspart, hformpart]
+  nlinarith only [hmasspart, hformpart]
 
 private theorem bilin_sq_le
     {V : Type*} [AddCommGroup V] [Module ℝ V]
@@ -1292,7 +1290,7 @@ noncomputable def harmonicMapFlowFormSmooth
   have hden : 0 < 1 - δ := sub_pos.mpr hδ_lt
   have hK : 0 ≤ C.toReal * (1 + δ / (1 - δ)) :=
     mul_nonneg ENNReal.toReal_nonneg
-      (by have := div_nonneg hδ_nn hden.le; linarith)
+      (by have hdiv := div_nonneg hδ_nn hden.le; linarith only [hdiv])
   refine LinearMap.mkContinuous₂
     (LinearMap.mk₂ ℝ (harmonicMapFlowFormH1 (I := I) (M := M) q h)
       (harmonicMapFlowFormH1_add_left (I := I) (M := M) q h)
@@ -1387,6 +1385,8 @@ private theorem harmonicMapFlowExtend_coe
     harmonicMapFlowExtend (I := I) (M := M) q F
         (smoothToTensorH1Compl (I := I) (M := M) q 0 1 S)
         (smoothToTensorH1Compl (I := I) (M := M) q 0 1 T) = F S T := by
+  have hd := hmf_dense (I := I) (M := M) q
+  have hi := hmf_inducing (I := I) (M := M) q
   unfold harmonicMapFlowExtend
   rw [ContinuousLinearMap.flip_apply]
   rw [ContinuousLinearMap.extend_eq
@@ -1394,11 +1394,11 @@ private theorem harmonicMapFlowExtend_coe
       (ContinuousLinearMap.extend F
         (smoothToTensorH1Compl (I := I) (M := M) q 0 1)))
     (e := smoothToTensorH1Compl (I := I) (M := M) q 0 1)
-    (hmf_dense (I := I) (M := M) q) (hmf_inducing (I := I) (M := M) q) T]
+    hd hi T]
   rw [ContinuousLinearMap.flip_apply]
   exact congrArg (fun G => G T) (ContinuousLinearMap.extend_eq F
     (e := smoothToTensorH1Compl (I := I) (M := M) q 0 1)
-    (hmf_dense (I := I) (M := M) q) (hmf_inducing (I := I) (M := M) q) S)
+    hd hi S)
 
 noncomputable def harmonicMapFlowMassCompl
     (q h : SmoothRiemannianMetric I M) (C : ℝ≥0∞)

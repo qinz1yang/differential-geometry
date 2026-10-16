@@ -34,6 +34,39 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
+-- Local instance cache (same instance terms the elaborator would synthesize,
+-- scoped to this file): `Tensor0SSpace s I x` takes `[IsManifold I 1 M]` as an
+-- instance argument, and every tensor/tangent bundle instance re-synthesizes
+-- the tangent total-space topology, so both are looked up on nearly every line.
+private local instance : IsManifold I 1 M := inferInstance
+private local instance : TopologicalSpace (TotalSpace E (TangentSpace I : M → Type _)) := inferInstance
+private local instance : Module ℝ E := inferInstance
+private local instance : AddCommMonoid E := inferInstance
+private local instance : AddCommGroup E := inferInstance
+private local instance : SeminormedAddCommGroup E := inferInstance
+private local instance : NormedSpace ℝ E := inferInstance
+
+-- Fibre instance cache: the tensor/tangent fibres and their continuous-linear-map
+-- spaces are looked up on nearly every line of this file, and each lookup would
+-- otherwise re-derive the same instance through the bundle hierarchy.
+private local instance (x : M) : TopologicalSpace (TangentSpace I x) := inferInstance
+private local instance (x : M) : AddCommGroup (TangentSpace I x) := instAddCommGroupTangentSpace I x
+private local instance (x : M) : NormedAddCommGroup (TangentSpace I x) := tangentSpaceNormedAddCommGroup x
+private local instance (x : M) : Module ℝ (TangentSpace I x) := instModuleTangentSpace I x
+private local instance (x : M) : NormedSpace ℝ (TangentSpace I x) := tangentSpaceNormedSpace x
+private local instance (s : ℕ) (x : M) : TopologicalSpace (Tensor0SSpace s I x) :=
+  tensor0SSpaceTopologicalSpace s x
+private local instance (s : ℕ) (x : M) : AddCommGroup (Tensor0SSpace s I x) :=
+  tensor0SSpaceAddCommGroup s x
+private local instance (s : ℕ) (x : M) : NormedAddCommGroup (Tensor0SSpace s I x) :=
+  tensor0SSpaceNormedAddCommGroup s x
+private local instance (s : ℕ) (x : M) : Module ℝ (Tensor0SSpace s I x) :=
+  tensor0SSpaceModule s x
+private local instance (s : ℕ) (x : M) : NormedSpace ℝ (Tensor0SSpace s I x) :=
+  tensor0SSpaceNormedSpace s x
+private local instance (s : ℕ) : NormedAddCommGroup (Tensor0SModel s ℝ E) := inferInstance
+private local instance (s : ℕ) : NormedSpace ℝ (Tensor0SModel s ℝ E) := inferInstance
+
 omit [CompactSpace M] in
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -250,28 +283,12 @@ theorem nablaRicSlotOpFib_contMDiff (g : SmoothRiemannianMetric I M)
       (fun x : M => TotalSpace.mk' (E →L[ℝ] Tensor0SModel s ℝ E)
         (E := fun z : M => TangentSpace I z →L[ℝ] Tensor0SSpace s I z) x
         (((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x) (Y x)).comp
-          (nablaRicciEndo (I := I) g X x))) := by
-    apply contMDiff_clm_section_of_pointwise (I := I) (M := M)
+          (nablaRicciEndo (I := I) g X x))) :=
+    ContMDiff.clm_bundle_comp (b := id)
       (F₁ := E) (V₁ := fun x : M => TangentSpace I x)
-      (F₂ := Tensor0SModel s ℝ E) (V₂ := fun x : M => Tensor0SSpace s I x)
-      (φ := fun x => ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x) (Y x)).comp
-        (nablaRicciEndo (I := I) g X x))
-    intro Z
-    have heqZ : (fun x : M => TotalSpace.mk' (Tensor0SModel s ℝ E)
-        (E := fun z : M => Tensor0SSpace s I z) x
-        ((((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x) (Y x)).comp
-          (nablaRicciEndo (I := I) g X x)) (Z x))) =
-        (fun x : M => TotalSpace.mk' (Tensor0SModel s ℝ E)
-        (E := fun z : M => Tensor0SSpace s I z) x
-        ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x) (Y x)
-          (nablaRicciEndo (I := I) g X x (Z x)))) := by
-      funext x; rfl
-    rw [heqZ]
-    have hinner : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-        (fun x : M => TotalSpace.mk' E
-          (E := fun z : M => TangentSpace I z) x (nablaRicciEndo (I := I) g X x (Z x))) :=
-      ContMDiff.clm_bundle_apply (b := id) (nablaRicciEndo_contMDiff (I := I) g X) Z.contMDiff
-    exact ContMDiff.clm_bundle_apply (b := id) hcurriedY hinner
+      (F₂ := E) (V₂ := fun x : M => TangentSpace I x)
+      (F₃ := Tensor0SModel s ℝ E) (V₃ := fun x : M => Tensor0SSpace s I x)
+      hcurriedY (nablaRicciEndo_contMDiff (I := I) g X)
   exact contMDiff_uncurriedSection_of_contMDiff_homSection (I := I) (M := M)
     (fun x : M => ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x) (Y x)).comp
       (nablaRicciEndo (I := I) g X x)) hG

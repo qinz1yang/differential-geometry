@@ -78,7 +78,8 @@ theorem trace_rawBundleEndomorphismConnLap_metric_pullback
       (RiemannianMetric.ofInnerProductSpace V) ι hmetric y
       ((VectorBundle.finrank_eq ℝ F V y).trans hdim)
   exact
-    (trace_rawBundleEndomorphismConnLap_eq_laplacian_of_isMetricCompatible g
+    (trace_rawBundleEndomorphismConnLap_eq_laplacian_of_isMetricCompatible
+      (F := ⋀[ℝ]^2 F) (V := fun y => ⋀[ℝ]^2 (V y)) g
       (cov.exteriorPower 2) (hc.exteriorPower 2) inferInstance R
       (hRsmooth.of_le (by norm_cast)) x).trans
       (congrArg (fun f => laplacian (LeviCivita g) g f x) htrace)

@@ -353,6 +353,7 @@ theorem false_of_jointPrefix_finalRerun8_KFP_CHN
     (C1₁ := p6CoarseCHN_CHN.{u} (p6FineEta_C11GT6 ε))
     (C2₁ := p6CoarseCHN_CHN.{u} (p6FineEta_C11GT6 ε))
     (Ctime₁ := (p6CoarseCHN_CHN.{u} (p6FineEta_C11GT6 ε)).toNNReal)
+    (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime) (P := P) (g := g) (F := F) (q := q)
     ⟨p6FineEta_pos_C11GT6 hε, (p6FineEta_le_C11GT6 ε).trans_lt ((half_lt_self hε).trans hsmall)⟩
     hε hεW hεX hεN hεcone (p6CoarseC_le_p6CoarseCHN_CHN _) (p6CoarseC_le_p6CoarseCHN_CHN _)
       (Real.toNNReal_le_toNNReal (p6CoarseC_le_p6CoarseCHN_CHN _)) hC2' T₀ Qt hgapJF8

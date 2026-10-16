@@ -57,6 +57,13 @@ private theorem exists_spatial_neck_curvature_constants_CXSP :
         curvDerivNorm 0 g x ≤ B0 * metricScalarAt g x ∧
         curvDerivNorm 2 g x ≤ B2 * metricScalarAt g x ^ 2 := by
   let U : TopologicalSpace.Opens NeckCylinder := neckBuffer (1 : ℝ)
+  let _ : TopologicalSpace U := inferInstance
+  let _ : IsManifold IC ∞ U := inferInstance
+  let _ : IsManifold IC 1 U := IsManifold.of_le (n := ∞) (by decide)
+  let _ : IsManifold IC 2 U := IsManifold.of_le (n := ∞) (by decide)
+  let _ : T2Space U := inferInstance
+  let _ : FiniteDimensional ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) := inferInstance
+  let _ : CompleteSpace (EuclideanSpace ℝ (Fin 2) × ℝ) := inferInstance
   let G : SmoothRiemannianMetric IC U :=
     DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.roundCylinderMetric.restrictOpen U
   let K : Set U := neckClosedTest (1 : ℝ)
@@ -86,6 +93,7 @@ private theorem exists_spatial_neck_curvature_constants_CXSP :
   have h4 : 4 ≤ ⌈eps⁻¹⌉₊ := by
     exact_mod_cast hinv.trans (Nat.le_ceil eps⁻¹)
   obtain ⟨V, Phi, hPhi, hjets⟩ := nk.exists_neckBuffer_pullback_bound hfit
+  let _ : T2Space V := inferInstance
   let P : SmoothRiemannianMetric IC U :=
     Diffeomorph.pullbackMetricCross (g.restrictOpen V) Phi
   let gN : SmoothRiemannianMetric IC U := scaleMetric Q hQ P

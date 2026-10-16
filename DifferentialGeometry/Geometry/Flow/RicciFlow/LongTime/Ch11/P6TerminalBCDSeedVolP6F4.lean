@@ -723,11 +723,10 @@ theorem hfootE_of_localSupplies_seedVol_P6F4 {P : OrientedThreeStage.{u}} {g : P
     (|17 / 16 * (8 * C1f + 3 * ((ε / 2)⁻¹ + 7) * Real.sqrt C2f)| + 1) (by positivity)
   intro ind c hc Kh Tn pT hTc aSeed haT hclock h1 hsm hvol seedTrace σ y R hsT has L hRdef hRpos hRr
     hL hsel hgood hwin hwin' hroom hradii i hi
-  have hB := hloc ind c hc Tn pT hTc aSeed haT hclock h1 hsm hvol seedTrace σ y R hsT has L
-    hRdef hRpos hRr hL hsel hgood hwin hwin' hroom hradii i hi
-  have hS := hscaleSep QA hQA ind c hc Tn pT hTc aSeed haT hclock h1 hsm seedTrace σ y R hsT has L
-    hRdef hRpos hRr hL hsel hgood hwin hwin' hroom hradii i hi
-  filter_upwards [hB, hS] with k hb hs
+  filter_upwards [hloc ind c hc Tn pT hTc aSeed haT hclock h1 hsm hvol seedTrace σ y R hsT has L
+      hRdef hRpos hRr hL hsel hgood hwin hwin' hroom hradii i hi,
+    hscaleSep QA hQA ind c hc Tn pT hTc aSeed haT hclock h1 hsm seedTrace σ y R hsT has L
+      hRdef hRpos hRr hL hsel hgood hwin hwin' hroom hradii i hi] with k hb hs
   intro p' q hq hcross
   obtain ⟨pp, Rc, hδ, hsc⟩ := hs
   have hsq : 0 < Real.sqrt (R k) := Real.sqrt_pos.mpr (hRpos k)

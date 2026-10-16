@@ -161,12 +161,7 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
       C.epsilon ≤ εStrong_C12X.{u} :=
     ⟨C.C1_ge_one, C.C2_ge_one, C.C1s_ge_one, C.C2s_ge_one, C.tauMin_pos,
       L.prepared.epsilon_strong⟩
-  obtain ⟨pNew, δNew, ρNew, εNew, κNewClass, κNew, qNew, qsNew,
-    QzeroNew, QbirthNew, QallNew, rSupply, κJ,
-    hDReserve, hAccuracyReserve, hOrderReserve, hRadiusReserve, hStrongNew, hfixedNew, hrcNew,
-    hδNew, hρNew, hεNew, hεNew11, hκNewClass, hκNew, hqNew, hqsNew, hqsNewC,
-    hQzeroNew, hQbirthNew, hQallNew, hQallNewPos, hrSupply, hrSupplyOld, _hQallSupply, hκJ,
-    hcapNew, hrecNew, zeroNew, newExtension, newControl, make⟩ :=
+  obtain ⟨pNew, δNew, ρNew, εNew, stepTail0⟩ :=
     exists_prepared_two_overlap_extension_with_closed_seam_with_native_certificate_with_reserve_quality
       Dstar εReserve hDstar hεReserve certificate pBase.fixed pBase.recenterConstant
       prepareClass C.epsilon C.C1 C.C2 C.C1s C.C2s C.Cs C.tauMin C.Cbirth
@@ -181,6 +176,16 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
       L.prepared.recenter_eq L.nativeEventControl hExtension L.prepared.control
       L.prepared.zero_bound L.prepared.Qall_eq c L.offset L.affine L.horizon_affine
       L.native_lt_capacity (Bnext - c) L.radius (sub_lt_sub_right hBBnext c) L.radius_pos
+  obtain ⟨κNewClass, κNew, qNew, qsNew, stepTail1⟩ := stepTail0
+  obtain ⟨QzeroNew, QbirthNew, QallNew, rSupply, stepTail2⟩ := stepTail1
+  obtain ⟨κJ, hDReserve, hAccuracyReserve, hOrderReserve, stepTail3⟩ := stepTail2
+  obtain ⟨hRadiusReserve, hStrongNew, hfixedNew, hrcNew, stepTail4⟩ := stepTail3
+  obtain ⟨hδNew, hρNew, hεNew, hεNew11, stepTail5⟩ := stepTail4
+  obtain ⟨hκNewClass, hκNew, hqNew, hqsNew, stepTail6⟩ := stepTail5
+  obtain ⟨hqsNewC, hQzeroNew, hQbirthNew, hQallNew, stepTail7⟩ := stepTail6
+  obtain ⟨hQallNewPos, hrSupply, hrSupplyOld, _hQallSupply, stepTail8⟩ := stepTail7
+  obtain ⟨hκJ, hcapNew, hrecNew, zeroNew, stepTail9⟩ := stepTail8
+  obtain ⟨newExtension, newControl, make⟩ := stepTail9
   obtain ⟨C1h, C2h, qh, hC1h, hC2h, hC1hb, hC2hb, hqh, hStrongV⟩ := hStrongNew
   let nextClass : ClosedBirthPreparedClass pBase C (K.stage (Fin.last K.eventCount))
       (K.initialMetric (Fin.last K.eventCount)) (Bnext - b) := {
@@ -267,16 +272,24 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
         Nonempty (PreparedSpatialStepRetention L R d eta εcut Dcut mcut) := by
     as_aux_lemma =>
       intro d hd hdone hdOld
-      obtain ⟨N, IN, pF, native, hwin, hrecK, hDK, hmK, haccK, hDH, hmH, haccH,
-        hDNew, hmNew, haccNew, Kplus, IKplus, AK, IoldK, joinedK,
-        J, IJ, AJ, IoldH, joinedH, hKhor, hJhor, hIN, hNB, hKplusB, hJB,
-        hIKplus, hIJ, hCertificateN, hcontrolN, hcontrolKplus, hcontrolJ, hclassNew, hclassKplus,
-        hncN, hncKplus, hncJ, hfixedFine, hrcFine, haccFine, hradFine, horderFine,
-        hfineSupply, hfinalKplus, hfinalJ, hpastK, hpastH, hwinJ,
-        hOldK, hOldH, hTailK, hTailH, hsame, hestKplus, hbirthKplus, hestN, hbirthN,
-        closed, _⟩ :=
+      obtain ⟨N, IN, pF, native, makeTail0⟩ :=
         make d (min rNext (eta * rNext)) εcut Dcut mcut
           hd (lt_min hrNext (mul_pos heta hrNext)) hεcut hDcut
+      obtain ⟨hwin, hrecK, hDK, hmK, makeTail1⟩ := makeTail0
+      obtain ⟨haccK, hDH, hmH, haccH, makeTail2⟩ := makeTail1
+      obtain ⟨hDNew, hmNew, haccNew, Kplus, makeTail3⟩ := makeTail2
+      obtain ⟨IKplus, AK, IoldK, joinedK, makeTail4⟩ := makeTail3
+      obtain ⟨J, IJ, AJ, IoldH, makeTail5⟩ := makeTail4
+      obtain ⟨joinedH, hKhor, hJhor, hIN, makeTail6⟩ := makeTail5
+      obtain ⟨hNB, hKplusB, hJB, hIKplus, makeTail7⟩ := makeTail6
+      obtain ⟨hIJ, hCertificateN, hcontrolN, hcontrolKplus, makeTail8⟩ := makeTail7
+      obtain ⟨hcontrolJ, hclassNew, hclassKplus, hncN, makeTail9⟩ := makeTail8
+      obtain ⟨hncKplus, hncJ, hfixedFine, hrcFine, makeTail10⟩ := makeTail9
+      obtain ⟨haccFine, hradFine, horderFine, hfineSupply, makeTail11⟩ := makeTail10
+      obtain ⟨hfinalKplus, hfinalJ, hpastK, hpastH, makeTail12⟩ := makeTail11
+      obtain ⟨hwinJ, hOldK, hOldH, hTailK, makeTail13⟩ := makeTail12
+      obtain ⟨hTailH, hsame, hestKplus, hbirthKplus, makeTail14⟩ := makeTail13
+      obtain ⟨hestN, hbirthN, closed, _⟩ := makeTail14
       have hfine : ∀ i : Fin N.eventCount,
           pF.delta (N.time i.succ) ≤ d ∧
             pF.neckRadius (N.time i.succ) ≤ min rNext (eta * rNext) := by

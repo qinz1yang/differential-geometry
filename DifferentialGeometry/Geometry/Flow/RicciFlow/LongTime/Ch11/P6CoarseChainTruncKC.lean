@@ -402,7 +402,10 @@ theorem canonicalLateTimeCore_of_jointWN_exp_KC :
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False) →
       GC.LongTime.Ch11.CanonicalLateTimeCore_P6X F ε C1 C2 Ctime := by
   intro epsW ε hε hsmall' hεW hεX hεN hεcone C hC hB0
-  obtain ⟨Phi, hPhi, hK⟩ := KdataRescaleT_P6KT2.{u}
+  have kdata := KdataRescaleT_P6KT2.{u}
+  let Phi := kdata.choose
+  have hPhi := kdata.choose_spec.1
+  have hK := kdata.choose_spec.2
   refine fun {C1 C2 Ctime} hC1 hC2 hCt => ?_
   intro P g F q hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm hCtt hgap hrest
   have evb : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -467,16 +470,58 @@ theorem canonicalLateTimeCore_of_jointWN_exp_KC :
     intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
       hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
       hQρ hroom hball hdistσ hev hlt
-    obtain ⟨p, pF, Qs, T₀g, recordsK, a₀, hT₀', ⟨recordsF⟩, ha₀, hHI, hcanK, hδF, hacc, hrad, hord,
-      hscaleK,
-      hbirthA, hslabK, hcwpL, ⟨κd, hκd, hvolK⟩, hdistC, hdistW, ⟨κ, ρV, hκ, hρV, hκR⟩,
-      hscalU, hQsρ⟩ :=
-      hgap A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm hT₀l seedTrace
-        σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ hroom hball
-        hdistσ hev hlt
-    obtain ⟨hHI', hcanK', hδF', hscaleK', hbirthA', hpinch', hslab'⟩ :=
-      hK Ho c hc Ctime₀ Qs T₀g (fun n => (Tno n : ℝ)) p pF recordsK a₀ recordsF
-        ha₀ hHI hcanK hδF hscaleK hbirthA hslabK
+    have gapData := hgap A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1
+      hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT
+      hradii hQρ hroom hball hdistσ hev hlt
+    let p := gapData.choose
+    have gapData2 := gapData.choose_spec
+    let pF := gapData2.choose
+    have gapData3 := gapData2.choose_spec
+    let Qs := gapData3.choose
+    have gapData4 := gapData3.choose_spec
+    let T₀g := gapData4.choose
+    have gapData5 := gapData4.choose_spec
+    let recordsK := gapData5.choose
+    have gapData6 := gapData5.choose_spec
+    let a₀ := gapData6.choose
+    have gapSpec := gapData6.choose_spec
+    have hT₀' := gapSpec.1
+    have hrecordsF := gapSpec.2.1
+    have ha₀ := gapSpec.2.2.1
+    have hHI := gapSpec.2.2.2.1
+    have hcanK := gapSpec.2.2.2.2.1
+    have hδF := gapSpec.2.2.2.2.2.1
+    have hacc := gapSpec.2.2.2.2.2.2.1
+    have hrad := gapSpec.2.2.2.2.2.2.2.1
+    have hord := gapSpec.2.2.2.2.2.2.2.2.1
+    have hscaleK := gapSpec.2.2.2.2.2.2.2.2.2.1
+    have hbirthA := gapSpec.2.2.2.2.2.2.2.2.2.2.1
+    have hslabK := gapSpec.2.2.2.2.2.2.2.2.2.2.2.1
+    have hcwpL := gapSpec.2.2.2.2.2.2.2.2.2.2.2.2.1
+    have hvolData := gapSpec.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+    have hdistC := gapSpec.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+    have hdistW := gapSpec.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+    have hκData := gapSpec.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+    have hscalU := gapSpec.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+    have hQsρ := gapSpec.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+    let recordsF := Classical.choice hrecordsF
+    let κd := hvolData.choose
+    have hκd := hvolData.choose_spec.1
+    have hvolK := hvolData.choose_spec.2
+    let κ := hκData.choose
+    let ρV := hκData.choose_spec.choose
+    have hκ := hκData.choose_spec.choose_spec.1
+    have hρV := hκData.choose_spec.choose_spec.2.1
+    have hκR := hκData.choose_spec.choose_spec.2.2
+    have rescaleData := hK Ho c hc Ctime₀ Qs T₀g (fun n => (Tno n : ℝ)) p pF recordsK a₀
+      recordsF ha₀ hHI hcanK hδF hscaleK hbirthA hslabK
+    have hHI' := rescaleData.1
+    have hcanK' := rescaleData.2.1
+    have hδF' := rescaleData.2.2.1
+    have hscaleK' := rescaleData.2.2.2.1
+    have hbirthA' := rescaleData.2.2.2.2.1
+    have hpinch' := rescaleData.2.2.2.2.2.1
+    have hslab' := rescaleData.2.2.2.2.2.2
     -- κ-only C2：迟窗 pinching（`aP = 1`）⇐ G3 `hpin_rescale_P6X3`（年龄 `0 + v`）+ `1 ≤ aSeed ≤ σ − T/R`
     have hpinL : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop,
         ∀ (v : Icc (0 : ℝ) (Kh n).horizon), v ≤ σ n → (σ n : ℝ) - T / R n ≤ v →
@@ -485,12 +530,10 @@ theorem canonicalLateTimeCore_of_jointWN_exp_KC :
       intro T hT
       filter_upwards [hwin T hT] with n hn
       intro v _ hv x
-      exact ⟨0 + (v : ℝ), by linarith [h1 n],
+      exact ⟨0 + (v : ℝ), by simpa only [zero_add] using (h1 n).trans (hn.trans hv),
         (Ho n).toHistory.hpin_rescale_P6X3 (hc n) (recordsF n) (ha₀ n) (hHI n) v x⟩
-    have hR1 : ∀ n, 1 ≤ R n := fun n => by
-      have := hRr n
-      have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-      linarith
+    have hR1 : ∀ n, 1 ≤ R n := fun n =>
+      (le_add_of_nonneg_left (Nat.cast_nonneg n)).trans (hRr n)
     have hRr1 : Tendsto (fun n => R n * (fun _ : ℕ => (1 : ℝ)) n ^ 2) atTop atTop := by
       simp only [one_pow, mul_one]
       exact tendsto_atTop_mono hRr (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
@@ -498,8 +541,9 @@ theorem canonicalLateTimeCore_of_jointWN_exp_KC :
       intro T hT
       filter_upwards [hwin T hT] with n hn
       have ha1 : (1 : ℝ) ≤ (σ n : ℝ) - T / R n := (h1 n).trans hn
-      calc (1 : ℝ) ≤ R n * 1 := by linarith [hR1 n]
-        _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (by linarith [hR1 n])
+      calc (1 : ℝ) ≤ R n * 1 := by simpa only [mul_one] using hR1 n
+        _ ≤ R n * ((σ n : ℝ) - T / R n) :=
+          mul_le_mul_of_nonneg_left ha1 (zero_le_one.trans (hR1 n))
     have hclosG := hclosG_of_firstExit_P6M4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
       (fun _ => 1) hL hsm hclock hRr1 hwin hlateR le_rfl
       (fun n => (Ho n).toHistory.hpin_rescale_P6X3 (hc n) (recordsF n) (ha₀ n) (hHI n)) hscalU
@@ -579,10 +623,10 @@ theorem canonicalLateTimeCore_of_jointWN_exp_KC :
   · have hs : StrictMono fun k : ℕ => ψ (k + 1) :=
       hψ.comp fun a b hab => Nat.add_lt_add_right hab 1
     refine key (fun k => ψ (k + 1)) hs (Or.inl ⟨fun k => hev (k + 1), fun k => ?_⟩)
-    have hk1 : ((k + 1 : ℕ) : ℝ) ≤ (ψ (k + 1) : ℝ) := by exact_mod_cast hψ.id_le (k + 1)
-    have hk2 := hRr (ψ (k + 1))
-    push_cast at hk1
-    linarith
+    have hk1 : (k : ℝ) + 1 ≤ (ψ (k + 1) : ℝ) := by
+      have hk : ((k + 1 : ℕ) : ℝ) ≤ (ψ (k + 1) : ℝ) := Nat.cast_le.mpr (hψ.id_le (k + 1))
+      simpa only [Nat.cast_add, Nat.cast_one] using hk
+    exact (hk1.trans_lt (lt_add_one _)).trans_le (hRr (ψ (k + 1)))
   · exact key ψ hψ (Or.inr (Or.inl hfin))
   · exact key ψ hψ (Or.inr (Or.inr hbd))
 

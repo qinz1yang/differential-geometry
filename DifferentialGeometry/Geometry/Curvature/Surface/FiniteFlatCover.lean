@@ -263,9 +263,13 @@ theorem exists_flatFermiMap (hr : 3 ≤ r)
       (fun t => (hξ t).1) (fun t => (hξ t).2) hflat
       (finTwoCoords b x).1 (finTwoCoords b x).2
     rw [Prod.mk.eta] at hG
-    exact flatFermiMap_bilinear_eq_inner_of_orthonormal_basis b hb
-      (shiftCoeff k p ξ b x) (h00.trans hG) h01
-      ((k.symm _ _ _).trans h01) h11 u w
+    let B : E2 →L[ℝ] E2 →L[ℝ] ℝ :=
+      (k.inner (f x)).bilinearComp (mfderiv (𝓡 2) (𝓡 2) f x)
+        (mfderiv (𝓡 2) (𝓡 2) f x)
+    have hB : shiftCoeff k p ξ b x = B := rfl
+    rw [hB] at h00 h01 h11
+    exact flatFermiMap_bilinear_eq_inner_of_orthonormal_basis b hb B
+      (h00.trans hG) h01 ((k.symm _ _ _).trans h01) h11 u w
   clear_value f
   have hinv : ∀ x, (mfderiv (𝓡 2) (𝓡 2) f x).IsInvertible := by
     intro x

@@ -298,9 +298,7 @@ private theorem modelHandleRoundMap_eq_modelHandleMap_of_flat
     (hflatδ : ‖p.2.val‖ ^ 2 < 1 - δ / r ^ 2)
     (hflatθ : ‖p.2.val‖ ^ 2 < 1 - θ / r ^ 2) :
     modelHandleRoundMap hk ε r δ θ p = modelHandleMap hk ε r p := by
-  have hnorm : ‖p.1.val‖ ^ 2 ≤ 1 := by
-    have hneg : -1 ≤ ‖p.1.val‖ := by linarith [norm_nonneg p.1.val]
-    simpa using sq_le_sq' hneg p.1.property
+  have hnorm : ‖p.1.val‖ ^ 2 ≤ 1 := pow_le_one₀ (norm_nonneg _) p.1.property
   have hq := modelRoundCapQ_eq_r2b_of_flat hε hδ hθ hr hnorm
     (sq_nonneg ‖p.2.val‖) hflatδ hflatθ
   have hpos : (Real.sqrt (modelRoundCapQ ε r δ θ (‖p.1.val‖ ^ 2) (‖p.2.val‖ ^ 2)) /
@@ -321,23 +319,30 @@ private theorem flat_collar_time_mem {ε r Δ b : ℝ}
     (2 * ε + r ^ 2 * b) * (2 * s.val - s.val ^ 2) / 2 ∈ Set.Ioo (-Δ) Δ := by
   let B := 2 * ε + r ^ 2 * b
   let C := 2 * ε + r ^ 2
-  have hB : 0 < B := by dsimp [B]; positivity
-  have hC : 0 < C := by dsimp [C]; positivity
+  have hB : 0 < B := by
+    dsimp [B]
+    exact add_pos_of_pos_of_nonneg (mul_pos two_pos hε) (mul_nonneg (sq_nonneg r) hb0)
+  have hC : 0 < C := by
+    dsimp [C]
+    exact add_pos_of_pos_of_nonneg (mul_pos two_pos hε) (sq_nonneg r)
   have hBC : B ≤ C := by
     dsimp [B, C]
-    nlinarith [mul_le_mul_of_nonneg_left hb1 (sq_nonneg r)]
+    exact add_le_add (le_refl (2 * ε)) (mul_le_of_le_one_right (sq_nonneg r) hb1)
   have hs0 : 0 ≤ s.val := s.property.1
   have hs1 : s.val < 1 := s.property.2
   have hCs : C * s.val < Δ := by
     have h := (lt_div_iff₀ hC).mp hs
     simpa only [mul_comm] using h
   have hτ0 : 0 ≤ B * (2 * s.val - s.val ^ 2) / 2 := by
-    have hprod : 0 ≤ s.val * (2 - s.val) := mul_nonneg hs0 (by linarith)
-    exact div_nonneg (mul_nonneg hB.le (by nlinarith)) (by norm_num)
+    have h2 : 0 ≤ 2 * s.val - s.val ^ 2 :=
+      sub_nonneg.mpr (by
+        rw [pow_two]
+        exact mul_le_mul_of_nonneg_right (by linarith only [hs1]) hs0)
+    exact div_nonneg (mul_nonneg hB.le h2) (by norm_num)
   have hτs : B * (2 * s.val - s.val ^ 2) / 2 ≤ B * s.val := by
-    nlinarith [mul_nonneg hB.le (sq_nonneg s.val)]
+    nlinarith only [mul_nonneg hB.le (sq_nonneg s.val)]
   have hBs : B * s.val ≤ C * s.val := mul_le_mul_of_nonneg_right hBC hs0
-  exact ⟨by change -Δ < B * (2 * s.val - s.val ^ 2) / 2; linarith,
+  exact ⟨by change -Δ < B * (2 * s.val - s.val ^ 2) / 2; linarith only [hΔ, hτ0],
     lt_of_le_of_lt (hτs.trans hBs) hCs⟩
 
 private theorem flat_collar_parameter_inverse {ε r b : ℝ}
@@ -345,13 +350,14 @@ private theorem flat_collar_parameter_inverse {ε r b : ℝ}
     1 - Real.sqrt (1 -
       2 * ((2 * ε + r ^ 2 * b) * (2 * s.val - s.val ^ 2) / 2) /
         (2 * ε + r ^ 2 * b)) = s.val := by
-  have hB : 2 * ε + r ^ 2 * b ≠ 0 := by positivity
+  have hB : 2 * ε + r ^ 2 * b ≠ 0 :=
+    (add_pos_of_pos_of_nonneg (mul_pos two_pos hε) (mul_nonneg (sq_nonneg r) hb0)).ne'
   have he : 1 -
       2 * ((2 * ε + r ^ 2 * b) * (2 * s.val - s.val ^ 2) / 2) /
         (2 * ε + r ^ 2 * b) = (1 - s.val) ^ 2 := by
     field_simp [hB]
     ring
-  rw [he, Real.sqrt_sq (by linarith [s.property.2] : 0 ≤ 1 - s.val)]
+  rw [he, Real.sqrt_sq (sub_nonneg.mpr s.property.2.le)]
   ring
 
 private theorem handleRoundEmbedding_attachingCollar_eq_cocore_collar_of_flat
@@ -385,17 +391,16 @@ private theorem handleRoundEmbedding_attachingCollar_eq_cocore_collar_of_flat
       (cellBoundaryInclusion k p.1), p.2) := Handle.attachingCollar_apply k (n - k) p s
   have hq₁ : q.1.val = (1 - s.val) • p.1.val := by rw [hq]; rfl
   have hq₂ : q.2 = p.2 := by rw [hq]
-  have hb1 : ‖p.2.val‖ ^ 2 ≤ 1 := by
-    have hneg : -1 ≤ ‖p.2.val‖ := by linarith [norm_nonneg p.2.val]
-    simpa using sq_le_sq' hneg p.2.property
+  have hb1 : ‖p.2.val‖ ^ 2 ≤ 1 := pow_le_one₀ (norm_nonneg _) p.2.property
   have hτ := flat_collar_time_mem hε hΔ (sq_nonneg ‖p.2.val‖) hb1 s hs
   have hsource := hwidth p τ hτ
-  have hB : 0 ≤ 2 * ε + r ^ 2 * ‖p.2.val‖ ^ 2 := by positivity
+  have hB : 0 ≤ 2 * ε + r ^ 2 * ‖p.2.val‖ ^ 2 :=
+    add_nonneg (mul_pos two_pos hε).le (mul_nonneg (sq_nonneg r) (sq_nonneg _))
   have hsqrt : Real.sqrt (2 * ε + r ^ 2 * ‖p.2.val‖ ^ 2 - 2 * τ) =
       Real.sqrt (2 * ε + r ^ 2 * ‖p.2.val‖ ^ 2) * (1 - s.val) := by
     have he : 2 * ε + r ^ 2 * ‖p.2.val‖ ^ 2 - 2 * τ =
         (2 * ε + r ^ 2 * ‖p.2.val‖ ^ 2) * (1 - s.val) ^ 2 := by dsimp [τ]; ring
-    rw [he, Real.sqrt_mul hB, Real.sqrt_sq (by linarith [s.property.2])]
+    rw [he, Real.sqrt_mul hB, Real.sqrt_sq (sub_nonneg.mpr s.property.2.le)]
   have hagree : handleRoundEmbedding hk c ε r δ θ data q = Φ ((p.1, p.2.val), τ) := by
     rw [handleRoundEmbedding, modelHandleRoundMap_eq_modelHandleMap_of_flat hk hε hδ hθ hr q
       (by simpa only [hq₂] using hflatδ) (by simpa only [hq₂] using hflatθ), hformula]

@@ -1213,24 +1213,12 @@ theorem deturck_vf_chartFrame_continuousOn
         (fun q : ℝ × E =>
           fderiv ℝ (fun w : E => chartDeTurckVFComp (I := I) (g_DT q.1) g_bg α k w) q.2)
         (Set.Icc (0 : ℝ) T ×ˢ interior (extChartAt I α).target)) := by
-  have h_gram_E : ∀ (α : M) (i j : Fin (Module.finrank ℝ E)),
-      ContinuousOn
-        (fun p : ℝ × E => chartGramOnE (I := I) (g_DT p.1) α i j p.2)
-        (Set.Icc (0 : ℝ) T ×ˢ interior (extChartAt I α).target) := fun α i j =>
+  have h_gram_E := fun α i j =>
     chartGramOnE_joint_continuousOn_of_manifold_Icc (I := I) g_DT α T (h_gram0 α) i j
-  have h_partial_E : ∀ (α : M) (l i j : Fin (Module.finrank ℝ E)),
-      ContinuousOn
-        (fun p : ℝ × E =>
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) (g_DT p.1) α i j) p.2)
-        (Set.Icc (0 : ℝ) T ×ˢ interior (extChartAt I α).target) := fun α l i j =>
+  have h_partial_E := fun α l i j =>
     partialDeriv_chartGramOnE_joint_continuousOn_of_manifold_Icc (I := I) g_DT α T l i j
       (hC2 α i j 1 (by norm_num))
-  have h_partial2_E : ∀ (α : M) (m l i j : Fin (Module.finrank ℝ E)),
-      ContinuousOn
-        (fun p : ℝ × E =>
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) (g_DT p.1) α i j)) p.2)
-        (Set.Icc (0 : ℝ) T ×ˢ interior (extChartAt I α).target) := fun α m l i j =>
+  have h_partial2_E := fun α m l i j =>
     partialDeriv2_chartGramOnE_joint_continuousOn_of_manifold_Icc (I := I) g_DT α T m l i j
       (hC2 α i j 2 (by norm_num))
   refine ⟨fun α k => ?_, fun α k => ?_⟩
@@ -1272,12 +1260,16 @@ theorem deturck_vf_joint_smoothness
   have hcoeff := fun p =>
     DeTurckVFSmoothnessKeystone.chartDeTurckVFComp_joint_contMDiffOn
       (I := I) g_DT g_bg α T (h_gDT α) p
-  have hsum_within : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, E) ∞
-      (fun q : ℝ × M =>
-        ∑ p : Fin (Module.finrank ℝ E),
-          chartDeTurckVFComp (I := I) (g_DT q.1) g_bg α p (extChartAt I α q.2) •
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p : E))
+  set F : ℝ × M → E := fun q : ℝ × M =>
+    ∑ p : Fin (Module.finrank ℝ E),
+      chartDeTurckVFComp (I := I) (g_DT q.1) g_bg α p (extChartAt I α q.2) •
+        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p : E) with hF
+  set G : ℝ × M → E := fun q : ℝ × M =>
+    (trivializationAt E (TangentSpace I) α
+      ⟨q.2, (deTurckVF (I := I) (g_DT q.1) g_bg) q.2⟩).2 with hG
+  have hsum_within : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, E) ∞ F
       (Set.Ioo (0 : ℝ) T ×ˢ chartLeviCivitaGoodSet (I := I) α) q₀ := by
+    rw [hF]
     refine contMDiffWithinAt_finsetSum (fun p _ => ?_)
     have hq₀_mem : q₀ ∈ Set.Ioo (0 : ℝ) T ×ˢ chartLeviCivitaGoodSet (I := I) α :=
       ⟨hq₀.1, hα ▸ hα_mem⟩
@@ -1297,39 +1289,17 @@ theorem deturck_vf_joint_smoothness
       ⟨hq₀.1, hα ▸ hα_mem⟩
     exact Filter.mem_of_superset
       (nhdsWithin_le_nhds (hopen.mem_nhds hmemq₀)) (by intro x hx; exact hx)
-  have hsum_within' : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, E) ∞
-      (fun q : ℝ × M =>
-        ∑ p : Fin (Module.finrank ℝ E),
-          chartDeTurckVFComp (I := I) (g_DT q.1) g_bg α p (extChartAt I α q.2) •
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p : E))
+  have hsum_within' : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, E) ∞ F
       (Set.Ioo (0 : ℝ) T ×ˢ Set.univ) q₀ :=
     hsum_within.mono_of_mem_nhdsWithin hnhds
-  have heqOn : Set.EqOn
-      (fun q : ℝ × M =>
-        (trivializationAt E (TangentSpace I) α
-          ⟨q.2, (deTurckVF (I := I) (g_DT q.1) g_bg) q.2⟩).2)
-      (fun q : ℝ × M =>
-        ∑ p : Fin (Module.finrank ℝ E),
-          chartDeTurckVFComp (I := I) (g_DT q.1) g_bg α p (extChartAt I α q.2) •
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p : E))
+  have heqOn : Set.EqOn G F
       (Set.Ioo (0 : ℝ) T ×ˢ chartLeviCivitaGoodSet (I := I) α) := by
     intro q hq
     exact DeTurckVFSmoothnessKeystone.deTurckVF_trivSnd_eq_chartModelBasis_sum
       (I := I) (g_DT q.1) g_bg α hq.2
-  have hev : (fun q : ℝ × M =>
-        (trivializationAt E (TangentSpace I) α
-          ⟨q.2, (deTurckVF (I := I) (g_DT q.1) g_bg) q.2⟩).2)
-      =ᶠ[nhdsWithin q₀ (Set.Ioo (0 : ℝ) T ×ˢ Set.univ)]
-      (fun q : ℝ × M =>
-        ∑ p : Fin (Module.finrank ℝ E),
-          chartDeTurckVFComp (I := I) (g_DT q.1) g_bg α p (extChartAt I α q.2) •
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p : E)) := by
+  have hev : G =ᶠ[nhdsWithin q₀ (Set.Ioo (0 : ℝ) T ×ˢ Set.univ)] F := by
     filter_upwards [hnhds] with q hq using heqOn hq
-  have hxeq : (trivializationAt E (TangentSpace I) α
-        ⟨q₀.2, (deTurckVF (I := I) (g_DT q₀.1) g_bg) q₀.2⟩).2
-      = ∑ p : Fin (Module.finrank ℝ E),
-          chartDeTurckVFComp (I := I) (g_DT q₀.1) g_bg α p (extChartAt I α q₀.2) •
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p : E) :=
+  have hxeq : G q₀ = F q₀ :=
     heqOn (by exact ⟨hq₀.1, hα ▸ hα_mem⟩)
   exact hsum_within'.congr_of_eventuallyEq hev hxeq
 
@@ -1377,11 +1347,13 @@ theorem deturck_vf_continuous_up_to_zero
       chartLeviCivitaGoodSet_isOpen (I := I) α
     have hα_mem : α ∈ chartLeviCivitaGoodSet (I := I) α :=
       self_mem_chartLeviCivitaGoodSet (I := I) α
-    have hscalar : ∀ p : Fin (Module.finrank ℝ E),
-        ContinuousOn
-          (fun q : ℝ × M =>
-            chartDeTurckVFComp (I := I) (g_DT q.1) g₀ α p (extChartAt I α q.2))
-          (Set.Icc (0 : ℝ) T ×ˢ chartLeviCivitaGoodSet (I := I) α) := fun p =>
+    set G : ℝ × M → E := fun q : ℝ × M =>
+      (deTurckVF (I := I) (g_DT q.1) g₀ q.2 : TangentSpace I q.2) with hG
+    set F : ℝ × M → E := fun q : ℝ × M =>
+      ∑ p : Fin (Module.finrank ℝ E),
+        chartDeTurckVFComp (I := I) (g_DT q.1) g₀ α p (extChartAt I α q.2) •
+          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p q.2 : E) with hF
+    have hscalar := fun p =>
       DeTurckVFSmoothnessKeystone.chartDeTurckVFComp_joint_continuousOn_M
         (I := I) g_DT g₀ α T (h_gram0 α) (h_partial α) p
     have hframe_joint : ∀ p : Fin (Module.finrank ℝ E),
@@ -1391,25 +1363,16 @@ theorem deturck_vf_continuous_up_to_zero
           (Set.Icc (0 : ℝ) T ×ˢ chartLeviCivitaGoodSet (I := I) α) := by
       intro p
       exact (h_frame α p).comp continuousOn_snd (fun q hq => hq.2)
-    have hsum : ContinuousOn
-        (fun q : ℝ × M =>
-          ∑ p : Fin (Module.finrank ℝ E),
-            chartDeTurckVFComp (I := I) (g_DT q.1) g₀ α p (extChartAt I α q.2) •
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p q.2 : E))
+    have hsum : ContinuousOn F
         (Set.Icc (0 : ℝ) T ×ˢ chartLeviCivitaGoodSet (I := I) α) := by
+      rw [hF]
       refine continuousOn_finsetSum _ (fun p _ => ?_)
       exact (hscalar p).smul (hframe_joint p)
-    have heqOn : Set.EqOn
-        (fun q : ℝ × M => (deTurckVF (I := I) (g_DT q.1) g₀ q.2 : TangentSpace I q.2))
-        (fun q : ℝ × M =>
-          ∑ p : Fin (Module.finrank ℝ E),
-            chartDeTurckVFComp (I := I) (g_DT q.1) g₀ α p (extChartAt I α q.2) •
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p q.2 : E))
+    have heqOn : Set.EqOn G F
         (Set.Icc (0 : ℝ) T ×ˢ chartLeviCivitaGoodSet (I := I) α) := by
       intro q hq
       exact deTurckVF_apply_eq_chartDeTurckVFComp_sum (I := I) (g_DT q.1) g₀ α hq.2
-    have hraw : ContinuousOn
-        (fun q : ℝ × M => (deTurckVF (I := I) (g_DT q.1) g₀ q.2 : TangentSpace I q.2))
+    have hraw : ContinuousOn G
         (Set.Icc (0 : ℝ) T ×ˢ chartLeviCivitaGoodSet (I := I) α) :=
       hsum.congr heqOn
     have hmemq₀ : q₀ ∈ Set.Icc (0 : ℝ) T ×ˢ chartLeviCivitaGoodSet (I := I) α :=

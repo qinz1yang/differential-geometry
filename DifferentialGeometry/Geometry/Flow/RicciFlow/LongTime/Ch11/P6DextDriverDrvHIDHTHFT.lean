@@ -162,13 +162,18 @@ theorem drvRes3_of_drvRes2_DT_HFT {P : OrientedThreeStage.{u}} {g : P.Metric} (F
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, hscaleK,
-    hbirthA, -, θ₀, hθ₀, hsepρ⟩ :=
-    h A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
+  have hE2 := h A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
       hball hdistσ hev hlt
-  exact ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, hscaleK,
-    hbirthA, θ₀, hθ₀, hsepρ⟩
+  have hc2 := hE2.choose_spec.choose_spec.choose_spec
+  have hd2 := hc2.right.right.right.right.right.right
+  have hdd2 := hd2.choose_spec
+  have hθ2 := hdd2.right.right.right.right.right
+  exact ⟨hE2.choose, hE2.choose_spec.choose, hE2.choose_spec.choose_spec.choose,
+    hc2.left, hc2.right.left, hc2.right.right.left, hc2.right.right.right.left,
+    hc2.right.right.right.right.left, hc2.right.right.right.right.right.left,
+    hd2.choose, hdd2.left, hdd2.right.left, hdd2.right.right.left, hdd2.right.right.right.left,
+    hθ2.choose, hθ2.choose_spec.left, hθ2.choose_spec.right⟩
 
 /-- **hDrvJ ⇐ 截断 guarded2 driver，`DrvResE3_DT_HFT` 版（`_DT_HFT`）**：结论同 `hDrvJ_of_drvRes_DT`；
 hslabK / hderF ⇐ `hkernelDtT_of_supply_P6KT`（hderF 条件形 `∀ n h`）；HI / rescale / κ 族桥内付。
@@ -269,15 +274,30 @@ theorem hDrvJ_of_drvRes3_DT_HFT {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ n : ℕ, n + 2 ≤ (qK n).modelOrder) ∧
           ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T := by
-  obtain ⟨Phi, hPhi, hP⟩ := hpinch_of_initial_P6HP.{u} (A := (1 : ℝ)) one_pos
+  obtain ⟨Phi, hPPair⟩ := hpinch_of_initial_P6HP.{u} (A := (1 : ℝ)) one_pos
+  have hPhi := hPPair.left
+  have hP := hPPair.right
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, hscaleK,
-    hbirthA, θ₀, hθ₀, hsepρ⟩ :=
+  obtain ⟨qK, T₀K, recK, hconj⟩ :=
     hres A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
       hball hdistσ hev hlt
+  obtain ⟨Cst, hd3⟩ := hconj.right.right.right.right.right.right
+  obtain ⟨θ₀, hθ₃⟩ := hd3.right.right.right.right
+  have hsep := hconj.left
+  have hT₀K := hconj.right.left
+  have hcanK := hconj.right.right.left
+  have hacc := hconj.right.right.right.left
+  have hrad := hconj.right.right.right.right.left
+  have hord := hconj.right.right.right.right.right.left
+  have hsurv := hd3.left
+  have hext := hd3.right.left
+  have hscaleK := hd3.right.right.left
+  have hbirthA := hd3.right.right.right.left
+  have hθ₀ := hθ₃.left
+  have hsepρ := hθ₃.right
   -- final 数据条件形：G := finalSlab（只在 time last < horizon 时有定义）
   obtain ⟨G, hG⟩ : ∃ G : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon →
       ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab
@@ -453,7 +473,7 @@ theorem hDrvJ_of_drvRes3_DT_HFT {P : OrientedThreeStage.{u}} {g : P.Metric}
     have h := min_le_right (min 1 (1 / (4 * (Cst : ℝ) * Qa + 1))) (1 / (K1 + 1))
     have hK1' : 0 < K1 + 1 := by linarith only [hK1]
     calc _ ≤ 1 / (K1 + 1) * (K1 + 1) := mul_le_mul_of_nonneg_right h hK1'.le
-      _ = 1 := by field_simp
+      _ = 1 := by rw [one_div, inv_mul_cancel₀ hK1'.ne']
   have hctrl := hTR1.mono fun n hn => ObservedHistory.controlled_of_traced_DH (Kh n) (σ n) (y n)
     (hRpos n) hK1 hr₀pos hr₀1 hr₀T hr₀K hn
   have hseed := ObservedHistory.hseed_of_tracedKappa_smallT_DH hRpos (fun _ : ℕ => (1 : ℝ) / 200)
@@ -591,12 +611,11 @@ theorem hDext_of_drvRes3_DT_HFT {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  obtain ⟨-, -, -, -, -, -, -, -, -, h⟩ := hDrvJ_of_drvRes3_DT_HFT hε hεX hεN hεle hC2 hanti hder
+  exact (hDrvJ_of_drvRes3_DT_HFT hε hεX hεN hεle hC2 hanti hder
     hfresh records hfine ha₀ hHI0 hT₀δ hres A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT
     hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
-      hball hdistσ hev hlt
-  exact h
+      hball hdistσ hev hlt).choose_spec.choose_spec.choose_spec.right.right.right.right.right.right
 
 /-- consumer（`_DT_HFT`）：`hDext_of_drvRes3_DT_HFT` 的结论与 `hDext_of_drvRes_DT` 逐字同型。 -/
 example {P : OrientedThreeStage.{u}} {g : P.Metric}

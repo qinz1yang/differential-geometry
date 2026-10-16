@@ -26,6 +26,13 @@ private local instance neckSigmaCompact (δ : ℝ) : SigmaCompactSpace (neckBuff
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen NeckCylinderModel
       (neckBuffer δ).isOpen)
 
+private local instance strongNeckTimeJetNeckBufferManifoldTop (δ : ℝ) :
+    IsManifold NeckCylinderModel ∞ (neckBuffer δ) := inferInstance
+private local instance strongNeckTimeJetNeckBufferManifoldOne (δ : ℝ) :
+    IsManifold NeckCylinderModel 1 (neckBuffer δ) := inferInstance
+private local instance strongNeckTimeJetSpatialNeckBufferManifoldTop (δ : ℝ) :
+    IsManifold SpatialNeckCylinderModel ∞ (spatialNeckBuffer δ) := inferInstance
+
 private theorem cylinderReference_inner_eq_background
     (C : CylinderReference) (δ v : ℝ) (hv : v ≤ 0) (z : neckBuffer δ)
     (w : Fin 2 → TangentSpace SpatialNeckCylinderModel (show spatialNeckBuffer δ from z)) :
@@ -146,6 +153,13 @@ end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.Incom
 
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
+private local instance strongNeckTimeJetNeckBufferManifoldTop (δ : ℝ) :
+    IsManifold NeckCylinderModel ∞ (neckBuffer δ) := inferInstance
+private local instance strongNeckTimeJetNeckBufferManifoldOne (δ : ℝ) :
+    IsManifold NeckCylinderModel 1 (neckBuffer δ) := inferInstance
+private local instance strongNeckTimeJetSpatialNeckBufferManifoldTop (δ : ℝ) :
+    IsManifold SpatialNeckCylinderModel ∞ (spatialNeckBuffer δ) := inferInstance
+
 private abbrev cylinderReferenceJet (δ : ℝ) (b : ℕ) (v : ℝ) :
     Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2 :=
   shrinkingCylinderTimeJet δ b v
@@ -245,6 +259,15 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
+
+private local instance strongNeckTimeJetTailNeckBufferManifoldTop (δ : ℝ) :
+    IsManifold NeckCylinderModel ∞ (neckBuffer δ) := inferInstance
+private local instance strongNeckTimeJetTailNeckBufferManifoldOne (δ : ℝ) :
+    IsManifold NeckCylinderModel 1 (neckBuffer δ) := inferInstance
+private local instance strongNeckTimeJetTerminalRegularOpenManifoldOne :
+    IsManifold ThreeModel 1 G.terminalRegularOpen := inferInstance
+private local instance strongNeckTimeJetCarrierManifoldOne :
+    IsManifold ThreeModel 1 P.Carrier := inferInstance
 
 private theorem strongNeckBackground_zero_eq_round (δ : ℝ) :
     strongNeckBackgroundMetric δ 0 = roundCylinderMetric.restrictOpen (neckBuffer δ) := by
@@ -381,7 +404,6 @@ theorem TerminalLimitMetric.exists_historical_neck_error_bound
   have hζ : 0 < ζ := by dsimp only [ζ, η]; linarith only [hbudgetF]
   have hη : η < δ := by dsimp only [η]; linarith only [hbudgetF]
   refine ⟨B, hzero, hB, η, hη, ?_⟩
-  have heps : 0 ≤ eps := (nk 0).eps_pos.le
   let E := fun n => |qn n / Q - 1| + |qn n| * |s - τ n|
   have hE : Tendsto E atTop (𝓝 0) := by
     simpa only [mul_one] using Real.tendsto_rescale_time_error_bound hlim hτ' hx.ne' 1
@@ -429,8 +451,6 @@ theorem TerminalLimitMetric.exists_historical_neck_error_bound
     have hclip : tensor02CovDerivNormWith r (T - A)
         (strongNeckBackgroundMetric δ 0) (strongNeckBackgroundMetric δ 0) z < α := by
       have hh := hn v hv r (by omega) z hz
-      have htime : parabolicTime (τ n) (qn n) u =
-          Real.clippedAffineTime s (τ n) (qn n) Q v := rfl
       have heq : T - A = -((N n).tensorPullback
           (B q (Real.clippedAffineTime s (τ n) (qn n) Q v) - B q (s + v / Q))) := by
         rw [(N n).tensorPullback_sub]

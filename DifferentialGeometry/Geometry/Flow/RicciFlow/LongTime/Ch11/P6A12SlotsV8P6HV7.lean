@@ -95,10 +95,10 @@ theorem a12EnhancedFull_of_gaps_v8Collar_gen_P6HV7 (P : OrientedThreeStage.{u}) 
         (C2P6_C11GT6.{u} X2 Γ) (Ct Γ)) :
     A12EnhancedFullConclusion_C11F P g := by
   obtain ⟨Cdist, Γ, Γf, hfine, hΓs, hΓW, -, -, hmake⟩ := hpbaseTwoLevel_v8_P6HV8.{u} P g
-  obtain ⟨εκ, hεκ, hKp⟩ := hKseed_of_producers_C11KW P g
+  obtain ⟨εκ, hεκ, hKp⟩ := hKseed_of_producers_C11KW.{u} P g
   obtain ⟨εsp, hεsp, hspinep⟩ := hspine
   obtain ⟨εP6, hεP6, hP6p⟩ := hP6b
-  obtain ⟨εfull, hεfull, hfullp⟩ := hfull_ceiling_C11SC P g
+  obtain ⟨εfull, hεfull, hfullp⟩ := hfull_ceiling_C11SC.{u} P g
   have hε₀ := epsilon0_pos_C11FR.{u} Γf.epsilon (max Γf.C1s Γf.Cbirth)
     (max Γf.C2s (max Γf.Cbirth (Γf.Cgrad : ℝ))) P
   have hεT : 0 < εK_threshold_C11GT2 (fun _ => εκ Γf) (fun _ => εsp Γ Γf) (fun _ => εP6 Γ Γf)
@@ -111,7 +111,7 @@ theorem a12EnhancedFull_of_gaps_v8Collar_gen_P6HV7 (P : OrientedThreeStage.{u}) 
         (max Γf.C2s (max Γf.Cbirth (Γf.Cgrad : ℝ))) P)) :=
     lt_min εProf_pos_C11E (lt_min hεT hε₀)
   obtain ⟨pB, prepared, hbase, hdist, hres, hPB, hcollar, hstep⟩ := hmake Rmod mmod _ hεR
-  obtain ⟨hacc, hradB, hordB⟩ := pBase_bounds_of_reserve_C11W6 hbase hres
+  obtain ⟨hacc, hradB, hordB⟩ := pBase_bounds_of_reserve_C11W6.{u} hbase hres
   have haccProf : pB.modelAccuracy ≤ εProf_C11E.{u} := hacc.trans (min_le_left _ _)
   have haccT : pB.modelAccuracy ≤ εK_threshold_C11GT2 (fun _ => εκ Γf) (fun _ => εsp Γ Γf)
       (fun _ => εP6 Γ Γf) (fun _ => εfull Γf) Γ :=
@@ -126,12 +126,12 @@ theorem a12EnhancedFull_of_gaps_v8Collar_gen_P6HV7 (P : OrientedThreeStage.{u}) 
     have hte := StandardCap.transitionEnd_pos
     unfold capWindowRadius_C11E at hradB
     linarith
-  obtain ⟨X₀, hX₀, hhist, hrad₀⟩ := exists_inv_base_C11W Cdist 1 (capWindowRadius_C11E + 1) _
+  obtain ⟨X₀, hX₀, hhist, hrad₀⟩ := exists_inv_base_C11W.{u} Cdist 1 (capWindowRadius_C11E + 1) _
     one_pos prepared hbase hdist hres
   have hΛ : 0 < pB.recenterConstant := lt_of_lt_of_le (by norm_num) pB.recenterConstant_ge_four
-  obtain ⟨T, hQ⟩ := exists_budget_tower_C11GT2 hΛ Γf.Ctime (1 / 8646) (by norm_num) hstep X₀ hX₀
+  obtain ⟨T, hQ⟩ := exists_budget_tower_C11GT2.{u} hΛ Γf.Ctime (1 / 8646) (by norm_num) hstep X₀ hX₀
     hhist hrad₀
-  obtain ⟨a₀, hctrl⟩ := exists_initialControl_C11GT P g
+  obtain ⟨a₀, hctrl⟩ := exists_initialControl_C11GT.{u} P g
   have hS : ∀ n, (T.toChain.state n).DistanceData Cdist := fun n => (T.inv n).distance
   obtain ⟨W⟩ : Nonempty (∀ m, PreparedSpatialStepRetention (T.toChain.state m)
       (T.toChain.state (m + 1)) (T.toChain.accuracy m) (1 / ((m : ℝ) + 2))
@@ -153,7 +153,7 @@ theorem a12EnhancedFull_of_gaps_v8Collar_gen_P6HV7 (P : OrientedThreeStage.{u}) 
   have hdelta : ∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal_C11A T.toChain).delta t :=
     fun t ht => (hdiag t ht).1
   have hlinkS : LinkedWindowsSupply_C11E records :=
-    (hlinkfine_of_chain_C11GT3 T.toChain).hlinkS10 F q records hTower
+    (hlinkfine_of_chain_C11GT3.{u} T.toChain).hlinkS10 F q records hTower
       ⟨hfixed, hradq, hordq, haccq, hrc⟩ (fun n i j hij => hrecHEq n i j hij)
   have hguard : ∀ (m : ℕ) (i : Fin (T.toChain.state (m + 1)).native.eventCount) (A : ℝ), 0 < A →
       q.delta ((T.toChain.state (m + 1)).native.time i.succ + (T.toChain.state (m + 1)).shift) <
@@ -162,32 +162,32 @@ theorem a12EnhancedFull_of_gaps_v8Collar_gen_P6HV7 (P : OrientedThreeStage.{u}) 
       A < 12 * (3 : ℝ) ^ m := by
     intro m i A hA hlt
     obtain ⟨-, -, -, -, hAg, -⟩ := hmi m i
-    exact lt_of_accuracyGuard_C11Q6 T.toChain q (fun t ht => (hdiag t ht).1) hA hAg hlt
+    exact lt_of_accuracyGuard_C11Q6.{u} T.toChain q (fun t ht => (hdiag t ht).1) hA hAg hlt
   have hwide : LocalKappaWideScaledSupply_C11Q4b F q.delta (diagonalAccuracy_C11S q.delta)
       q.neckRadius :=
     hKp Cdist _ T (fun j => (hQ j).1) F q hTower hdiag hguard haccκ hradB hordB
   have hwideF : LocalKappaWideFwdSupply_C11FR F q.delta (diagonalAccuracy_C11S q.delta)
       q.neckRadius :=
-    localKappaWideFwd_of_certifiedTower_C11GT6 T (fun j => (hQ j).1) F q hTower hdiag
-  have hTD := timeDerivativeSupply_of_astra_C12X T.toChain _ _ _ W hshift hoffset F hTower q
-    hρanti (diagonal_neckRadius_of_prefix_C12X T.toChain q (fun n t ht => (hpref n t ht).2.1))
+    localKappaWideFwd_of_certifiedTower_C11GT6.{u} T (fun j => (hQ j).1) F q hTower hdiag
+  have hTD := timeDerivativeSupply_of_astra_C12X.{u} T.toChain _ _ _ W hshift hoffset F hTower q
+    hρanti (diagonal_neckRadius_of_prefix_C12X.{u} T.toChain q (fun n t ht => (hpref n t ht).2.1))
   have hcof : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ k₀ : ℕ, ∀ k, k₀ ≤ k →
       D ≤ (W k).fineParameters.modelRadius ∧ (W k).fineParameters.modelAccuracy ≤ ζ ∧
         m ≤ (W k).fineParameters.modelOrder := by
     intro D ζ m hζ
     obtain ⟨k₀, hk₀⟩ := Filter.eventually_atTop.1
-      (tower_fine_request_eventually_C11W4 T (fun j => (hQ j).2.1) hζ D m)
+      (tower_fine_request_eventually_C11W4.{u} T (fun j => (hQ j).2.1) hζ D m)
     refine ⟨k₀, fun k hk => ?_⟩
     obtain ⟨h1, h2, h3⟩ := hk₀ k hk (W k)
     exact ⟨h2, h1, h3⟩
-  have hlate := lateLinkedRecordsSupply_of_outer_C12X T.toChain W F q records hfixed hrc hmi hRaw
-    hcof ((hlinkfine_of_chain_C11GT3 T.toChain).hfine_S14 W)
-  have hnom := lateLinkedRecordsSupplyNom_of_outer_P6NI T.toChain W F q records hfixed hrc hmi
-    hRaw hcof ((hlinkfine_of_chain_C11GT3 T.toChain).hfine_S14 W)
+  have hlate := lateLinkedRecordsSupply_of_outer_C12X.{u} T.toChain W F q records hfixed hrc hmi hRaw
+    hcof ((hlinkfine_of_chain_C11GT3.{u} T.toChain).hfine_S14 W)
+  have hnom := lateLinkedRecordsSupplyNom_of_outer_P6NI.{u} T.toChain W F q records hfixed hrc hmi
+    hRaw hcof ((hlinkfine_of_chain_C11GT3.{u} T.toChain).hfine_S14 W)
   have hSCRS : SameConstructionRetentionSupplyPlus_C11GT6 T :=
     ⟨F, q, κ, records, ⟨hTower, hdiag, hfixed, hradq, hordq, haccq, hrc⟩, ⟨hκ, hκanti, hnc⟩,
       hwide, ⟨hδanti, hρanti, hδlim⟩, ⟨hwin, hrecent, hlinkS, hlate⟩, hcan, hTD, hwideF,
-      fun n => eventSlabsDerivative_qcanSup_P6WR T.toChain _ _ _ W hshift hoffset F hTower n,
+      fun n => eventSlabsDerivative_qcanSup_P6WR.{u} T.toChain _ _ _ W hshift hoffset F hTower n,
       hnom⟩
   -- 两级 + 时间载荷：`hP6b‴` 在粗 `Γ` 给 history-level TimeCore；空间投影喂旧 S15（`hP6`），完整载荷喂 spine
   have hP6T : CanonicalLateTimeCore_P6X F Γ.epsilon (C1P6_C11GT6.{u} X1 Γ)
@@ -196,7 +196,7 @@ theorem a12EnhancedFull_of_gaps_v8Collar_gen_P6HV7 (P : OrientedThreeStage.{u}) 
       hcollar
   have hP6 : LargerBallCanonicalLateSupply_C11E F Γ.epsilon (C1P6_C11GT6.{u} X1 Γ)
       (C2P6_C11GT6.{u} X2 Γ) :=
-    largerBallCanonicalLateSupply_of_core_C11GT2 (canonicalLateCore_of_timeCore_P6TC hP6T)
+    largerBallCanonicalLateSupply_of_core_C11GT2.{u} (canonicalLateCore_of_timeCore_P6TC.{u} hP6T)
   have hΓ11 : Γ.epsilon < 1 / 11 := by
     have := Γ.epsilon_small
     linarith
@@ -204,7 +204,7 @@ theorem a12EnhancedFull_of_gaps_v8Collar_gen_P6HV7 (P : OrientedThreeStage.{u}) 
     hfine.2.1.trans (C1ceil_le_C1P6_C11GT6.{u} X1 Γ)
   have hC2 : C2ceil_C11SC.{u} Γf ≤ C2P6_C11GT6.{u} X2 Γ :=
     hfine.2.2.1.trans (C2ceil_le_C2P6_C11GT6.{u} X2 Γ)
-  have hcanP6 := historyCanonicalSupply_mono_all_C11G2 hcan hfine.epsilon_le hΓ11
+  have hcanP6 := historyCanonicalSupply_mono_all_C11G2.{u} hcan hfine.epsilon_le hΓ11
     ((oldC1_le_C1ceil_C11SC.{u} Γf).trans hC1) ((oldC2_le_C2ceil_C11SC.{u} Γf).trans hC2)
   have hS8 : LargerBallScalarLargeSupply_C11S F q.delta (diagonalAccuracy_C11S q.delta) :=
     s8_of_smallVolFwd_C11GT6.{u} Γf.epsilon (max Γf.C1s Γf.Cbirth)
@@ -212,18 +212,18 @@ theorem a12EnhancedFull_of_gaps_v8Collar_gen_P6HV7 (P : OrientedThreeStage.{u}) 
       records hlinkS hδanti hρanti hcan hwide hwideF
       (fun A hA hw =>
         hspinep hfine T.toChain F q hTower hdiag haccsp hradB hordB hPB A hA hw hP6T)
-  have hStrong := strongCanonicalSupplyV2_monoEps_C11G7B (strongCanonicalSupplyV2_of_towerFull_C12X
+  have hStrong := strongCanonicalSupplyV2_monoEps_C11G7B.{u} (strongCanonicalSupplyV2_of_towerFull_C12X.{u}
     (hfullp T.toChain F q hTower hdiag haccfull hradB hordB)) hfine.epsilon_le hΓ11 hC1 hC2
-  obtain ⟨hκ', hκ'anti, hnc'⟩ := noncollapsed_coarsen_a3_C11G7B hfine hκ hκanti hnc
+  obtain ⟨hκ', hκ'anti, hnc'⟩ := noncollapsed_coarsen_a3_C11G7B.{u} hfine hκ hκanti hnc
   have hacc17 : ∀ n, T.toChain.accuracy n ≤ 1 / 8646 :=
     fun n => ((T.extension n).accuracy_le_cap).trans (hQ n).2.2
-  have hS17 := compatibleCapsSupply_of_eventDelta_C12X records
-    (eventDelta_of_accuracy_C12X T.toChain (1 / 8646) hacc17 F q hdelta)
-  exact a12EnhancedFull_of_chain_cone_C11G2 hP3 hprof ⟨T.toChain, F, q,
+  have hS17 := compatibleCapsSupply_of_eventDelta_C12X.{u} records
+    (eventDelta_of_accuracy_C12X.{u} T.toChain (1 / 8646) hacc17 F q hdelta)
+  exact a12EnhancedFull_of_chain_cone_C11G2.{u} hP3 hprof ⟨T.toChain, F, q,
     fun t => κ t * (Γf.epsilon / Γ.epsilon) ^ 3, records, Γ.epsilon,
     C1P6_C11GT6.{u} X1 Γ, C2P6_C11GT6.{u} X2 Γ, hTower, Γ.epsilon_cone,
     ⟨hfixed, hradq, hordq, haccq⟩, hconst, hκ', hκ'anti, hδanti, hρanti, hcanP6, hnc', hδlim,
-    hrecent, hS8, hlinkS, hTD, hlate, hP6, hStrong, hS17, frontierCollarSupplyFull_C12X F q⟩
+    hrecent, hS8, hlinkS, hTD, hlate, hP6, hStrong, hS17, frontierCollarSupplyFull_C12X.{u} F q⟩
 
 /-- **`a12EnhancedFull_of_v8_collar_contracts_P6HV7`**（collar 版 v8 合同形）：`X1 X2 := p6X1std /
     p6X2std`、`Ct := p6Ctime_C11G7B`。 -/
@@ -262,7 +262,7 @@ theorem a12EnhancedFull_of_v8_collar_contracts_P6HV7 (P : OrientedThreeStage.{u}
         LargerBallScalarAt_C11S F q.delta (diagonalAccuracy_C11S q.delta) A)
     (hp : HP6bTwoLevelTimeCollar_C11G7B2.{u} P g) :
     A12EnhancedFullConclusion_C11F P g :=
-  a12EnhancedFull_of_gaps_v8Collar_gen_P6HV7 P g p6X1std_C11GT6.{u} p6X2std_C11GT6.{u}
+  a12EnhancedFull_of_gaps_v8Collar_gen_P6HV7.{u} P g p6X1std_C11GT6.{u} p6X2std_C11GT6.{u}
     p6Ctime_C11G7B.{u} Rmod mmod hspine hp
 
 end GC.LongTime.Ch11
@@ -1632,8 +1632,9 @@ example (P : OrientedThreeStage.{u}) (g : P.Metric)
   obtain ⟨Cbirth, hCb, hG3⟩ := GC.LongTime.Ch11.hspineTwoLevelTime_of_X_PB_CE_C11SP.{u} P g
   refine ⟨Cbirth, hCb, fun C => ?_⟩
   obtain ⟨Rmod, mmod, εX, hεX, hslot⟩ := hG3 C
-  exact ⟨Rmod, mmod, εX, hεX, fun hX hCE =>
-    GC.LongTime.Ch11.a12EnhancedFull_of_v8_collar_contracts_P6HV7 P g Rmod mmod (hslot hX hCE) hp⟩
+  refine ⟨Rmod, mmod, εX, hεX, fun hX hCE => ?_⟩
+  exact GC.LongTime.Ch11.a12EnhancedFull_of_v8_collar_contracts_P6HV7.{u} P g Rmod mmod
+    (hslot hX hCE) hp
 
 end ObservedHistory
 

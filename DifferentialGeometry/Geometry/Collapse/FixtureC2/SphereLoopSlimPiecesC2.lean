@@ -71,19 +71,21 @@ theorem loopSlimPieces_FXC2 :
               D₃.carrier = K₃.carrier ∩ C.slimC3_ZSP35 ∧ j ∈ C.slimPiece_ZSP35 K₃.carrier ∧
               C.slimMap_ZSP35 j ∈ K₃.carrier ∧ 0 < D₃.m + D₃.l := by
   have h0 := loopSlimRows5_FXC2
-  rcases h0 with ⟨β₂, θ', Lc', η', Γ₆, sg, eg₆, -, -, -, -, h1⟩
-  rcases h1 with
-    ⟨Ξ, Γ, S, eg, c, cw, R, hR, ℓ, β, σs, vs, γc, Lmax, ζ, -, -, -, hZ⟩
+  choose β₂ θ' Lc' η' Γ₆ sg eg₆ h0_facts using h0
+  obtain ⟨-, -, -, -, h1⟩ := h0_facts
+  choose Ξ Γ S eg c cw R hR ℓ β σs vs γc Lmax ζ h1_facts using h1
+  obtain ⟨-, -, -, hZ⟩ := h1_facts
   refine ⟨Ξ, Γ, S, eg, c, cw, R, hR, ℓ, β, σs, vs, γc, Lmax, ζ, ?_⟩
   intro oM
   have hz := hZ oM
-  rcases hz with ⟨PZ, hz0, -, hchain⟩
+  choose PZ hz0 hcore hchain using hz
   refine ⟨PZ, hz0, ?_⟩
   intro x₀
   have hc := hchain x₀
   rcases hc with ⟨C, hCx, j, hj, -⟩
   have hpc := C.slim_pieces_nonempty_FXC2 (P := PZ) (by norm_num) le_rfl (by norm_num) hj hz0
-  rcases hpc with ⟨K₃, D₃, hD, -, -, -, -, -, hjP, hjK, hlt⟩
+  choose K₃ D₃ hD hKs hKF hDreg hdD hpc_row using hpc
+  obtain ⟨-, hjP, hjK, hlt⟩ := hpc_row
   exact ⟨C, hCx, j, hj, K₃, D₃, hD, hjP, hjK, hlt⟩
 
 end DifferentialGeometry.Geometry.Collapse

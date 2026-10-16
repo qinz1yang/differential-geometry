@@ -398,14 +398,28 @@ private theorem birth_first_stage_of_fixed_saved_data
     exact sub_le_self _ (sq_nonneg b)
   have hPhysicalAt := hPhysical n t x r A b rhoTest hr hA hb.le hhalf hT
     hAccuracy htest hTest poleEvent.castSucc hle hpast
-  obtain ⟨hE, hrTerm, hqDeriv, hRadiusCap, hbE, hPoleTest, hdelta, hRadius,
-    _hLater, _hDerivative, _hIndividualCaps⟩ :=
+  have hPhysicalData :=
     hPhysicalAt.1 poleEvent poleEvent.castSucc_le_succ hactive.symm.le hstart
+  have hE : 0 ≤ E := hPhysicalData.1
+  have hrTerm : 0 < rTerm := hPhysicalData.2.1
+  have hqDeriv : 0 < qDeriv := hPhysicalData.2.2.1
+  have hRadiusCap : 0 < (1 : ℝ) := hPhysicalData.2.2.2.1
+  have hbE : b ≤ E := hPhysicalData.2.2.2.2.1
+  have hPoleTest : H.isParabolicallyRmControlledBall t x rTerm :=
+    hPhysicalData.2.2.2.2.2.1
+  have hdelta : q.delta (H.time poleEvent.succ) ≤ (request Aact E rTerm qDeriv 1).2.2.2 :=
+    hPhysicalData.2.2.2.2.2.2.1
+  have hRadius : q.neckRadius (H.time poleEvent.succ) ≤ 1 :=
+    hPhysicalData.2.2.2.2.2.2.2.1
   have hfit : preparedSpatialPhysicalActionFactor A * r ≤ Aact :=
     hPhysicalAt.2 poleEvent poleEvent.castSucc_le_succ hactive.symm.le hstart
-  obtain ⟨_hmn, i, _hCountLo, _hCountHi, _hIndex, hBirth, _hBirthBand,
-    _hPresentation, _hDelta, hRawRadius, hRawOrder, hRawAccuracy, hCap⟩ :=
-    hRaw n poleEvent
+  obtain ⟨_hmn, i, hRawData⟩ := hRaw n poleEvent
+  have hBirth := hRawData.2.2.2.1
+  have hRawQuality := hRawData.2.2.2.2.2.2.2
+  have hRawRadius := hRawQuality.1
+  have hRawOrder := hRawQuality.2.1
+  have hRawAccuracy := hRawQuality.2.2.1
+  have hCap := hRawQuality.2.2.2
   have hEntry := hRadiusForward m i
   dsimp only at hEntry
   rw [← hBirth] at hEntry
@@ -426,17 +440,15 @@ private theorem birth_first_stage_of_fixed_saved_data
       mcut m = (request Aact E rTerm qDeriv 1).2.2.1 :=
     ⟨congrArg Prod.fst hRequestedAt, congrArg (fun z => z.2.1) hRequestedAt,
       congrArg (fun z => z.2.2.1) hRequestedAt⟩
-  have hCaps : ∀ z : (H.event poleEvent).RetainedBoundaryIndex,
-      ∃ raw : (H.event poleEvent).PresentedStaticCap q.fixed
-          (W m).fineParameters.modelRadius (W m).fineParameters.modelOrder
-          (W m).fineParameters.modelAccuracy z,
-        raw.hasCanonicalWindow ∧ raw.neck.scale = ((records n poleEvent).static z).neck.scale := by
-    intro z
-    obtain ⟨_zNative, raw, _hLabel, hCanonical, _hDelta, _hOrder, _hNeck, _hWitness,
-      _hOutput, _hMetric, _hInclusion, _hCap, _hRetained, _hCollapse,
-      _hWindowMetric, _hWindowPoints, hScale, _hRemaining⟩ := hCap z
-    exact ⟨raw, hCanonical, hScale⟩
-  choose caps hcanonical hscale using hCaps
+  let caps (z : (H.event poleEvent).RetainedBoundaryIndex) :
+      (H.event poleEvent).PresentedStaticCap q.fixed
+        (W m).fineParameters.modelRadius (W m).fineParameters.modelOrder
+        (W m).fineParameters.modelAccuracy z :=
+    (hCap z).choose_spec.choose
+  have hcanonical : ∀ z, (caps z).hasCanonicalWindow :=
+    fun z => (hCap z).choose_spec.choose_spec.2.1
+  have hscale : ∀ z, (caps z).neck.scale = ((records n poleEvent).static z).neck.scale :=
+    fun z => (hCap z).choose_spec.choose_spec.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
   obtain ⟨_hfSeed, hStage⟩ :=
     ObservedHistory.distinct_pole_birth_minimum_receives_first_incoming_stage
       a₀ pBase.recenterConstant constants.Ctime ha₀ request hRequest hWindow hSupport

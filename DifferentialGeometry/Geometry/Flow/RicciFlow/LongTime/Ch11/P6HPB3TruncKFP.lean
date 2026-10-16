@@ -354,16 +354,16 @@ theorem false_of_jointPrefix_final_coarse_KFP :
               (σ k : ℝ) < (Kh k).horizon) →
             (∀ k : ℕ, (k : ℝ) + 1 < R k) →
           False := by
-  exact ⟨epsW_CXOU2_pos.{u}, fun ε hε hsmall hεW hεX hεN hεcone =>
-    ⟨GC.LongTime.Ch11.one_le_p6CoarseC_C11GT6.{u} ε,
-      false_of_jointPrefix_final_exp_KFP.{u} epsW_CXOU2.{u} ε hε hsmall hεW hεX
-        hεN hεcone (p6CoarseC_C11GT6.{u} ε)
-        (GC.LongTime.Ch11.one_le_p6CoarseC_C11GT6.{u} ε)
-        ((congrArg (FinalBody0Exp_P6KFT.{u} ε)
-          (p6CoarseC_eq_C11GT6.{u} ⟨hε, hsmall⟩)).mpr
-            ((Classical.choose_spec
-              ((Classical.choose_spec ancientWitness_decoupled_P6P.{u}).2 ε hε hsmall)).2
-                ε hε hεW))⟩⟩
+  refine ⟨epsW_CXOU2_pos.{u}, fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
+  have hC : 1 ≤ p6CoarseC_C11GT6.{u} ε := GC.LongTime.Ch11.one_le_p6CoarseC_C11GT6.{u} ε
+  have hker : FinalBody0Exp_P6KFT.{u} ε (p6CoarseC_C11GT6.{u} ε) :=
+    (congrArg (FinalBody0Exp_P6KFT.{u} ε)
+      (p6CoarseC_eq_C11GT6.{u} ⟨hε, hsmall⟩)).mpr
+        ((Classical.choose_spec
+          ((Classical.choose_spec ancientWitness_decoupled_P6P.{u}).2 ε hε hsmall)).2
+            ε hε hεW)
+  exact ⟨hC, false_of_jointPrefix_final_exp_KFP.{u} epsW_CXOU2.{u} ε hε hsmall hεW hεX
+      hεN hεcone (p6CoarseC_C11GT6.{u} ε) hC hker⟩
 
 /-- consumer（接线见证）。 -/
 example := @false_of_jointPrefix_final_coarse_KFP.{u}

@@ -234,22 +234,57 @@ theorem exists_pointed_finite_metric_subsequence_with_oriented_atlas_of_almost_n
   let _ : ∀ i, MetricSpace (P i).M := fun i =>
     HopfRinow.riemMetricSpace (I := 𝓘(ℝ, E)) (M := (P i).M)
   intro hEnorm o hvol hcurv η L hη hL hsec
-  obtain ⟨φ, X, m, hφ, hXp, hXc, hpc, hcc, p, hGH, hlen, hseg, ν, R, ε, F, hν, hR, hε, q, z, Φ,
-    τ, g, ψ, hcover, b, hsign, hrest⟩ := hmain P hcomplete hconn
+  have hatlas := hmain P hcomplete hconn
       (fun i => orientedEuclideanNormalRotation hn0 (P i).metric (o i)) hvol hcurv
       η L hη hL hsec
+  refine Exists.imp ?_ hatlas
+  intro φ hφData
+  refine Exists.imp ?_ hφData
+  intro X hXData
+  refine Exists.imp ?_ hXData
+  intro m hmData
+  letI : MetricSpace X := m
+  refine ⟨hmData.1, hmData.2.1, hmData.2.2.1, hmData.2.2.2.1, hmData.2.2.2.2.1, ?_⟩
+  refine Exists.imp ?_ hmData.2.2.2.2.2
+  intro p hGHData
+  refine ⟨hGHData.1, hGHData.2.1, hGHData.2.2.1, ?_⟩
+  refine Exists.imp ?_ hGHData.2.2.2
+  intro ν hRData
+  refine Exists.imp ?_ hRData
+  intro R hεData
+  refine Exists.imp ?_ hεData
+  intro ε hFData
+  refine Exists.imp ?_ hFData
+  intro F hνMonoData
+  refine ⟨hνMonoData.1, hνMonoData.2.1, hνMonoData.2.2.1, ?_⟩
+  refine Exists.imp ?_ hνMonoData.2.2.2
+  intro q hzData
+  refine Exists.imp ?_ hzData
+  intro z hΦData
+  refine Exists.imp ?_ hΦData
+  intro Φ hτData
+  refine Exists.imp ?_ hτData
+  intro τ hgData
+  refine Exists.imp ?_ hgData
+  intro g hψData
+  refine Exists.imp ?_ hψData
+  intro ψ hCoverData
+  refine Exists.imp ?_ hCoverData
+  intro hcover hbData
+  refine Exists.imp ?_ hbData
+  intro b hSignData
   have horient : ∀ (j : Option (ℕ × ℕ)) (i : ℕ),
       IsOrientedChart (o (φ (ν i))) (stdEuclideanOrientation n) (Φ j i) := by
     intro j i
-    have hchart := (hrest.2.2.2.2.1 j).2.2.2.2.1 i
+    have hchart := (hSignData.2.2.2.2.2.1 j).2.2.2.2.1 i
     exact isOrientedChart_of_eqOn_intrinsicFramedExp (P (φ (ν i))).metric _ (o (φ (ν i)))
       (stdEuclideanOrientation n) (firstCoordinateReflection hn0)
       (det_firstCoordinateReflection_neg hn0) (z j i) (Φ j i)
       (mul_pos (by norm_num) (ha (j.elim 0 Prod.fst))) hchart.1 hchart.2.1
-  refine ⟨φ, X, m, hφ, hXp, hXc, hpc, hcc, p, hGH, hlen, hseg, ν, R, ε, F, hν, hR, hε, q, z, Φ,
-    τ, g, ψ, hcover, b, hsign, horient, fun j d u hu => ?_, hrest⟩
-  have hT := hrest.2.2.2.2.2.2.1 j d
-  have hRev := hrest.2.2.2.2.2.2.1 d j
+  refine ⟨hSignData.1, horient, ?_, hSignData.2⟩
+  intro j d u hu
+  have hT := hSignData.2.2.2.2.2.2.2.1 j d
+  have hRev := hSignData.2.2.2.2.2.2.2.1 d j
   have hT1 : ContDiffOn ℝ 1 ((ψ j).trans (ψ d).symm) ((ψ j).trans (ψ d).symm).source :=
     hT.1.of_le hK1'
   have hR1 : ContDiffOn ℝ 1 ((ψ d).trans (ψ j).symm) ((ψ d).trans (ψ j).symm).source :=

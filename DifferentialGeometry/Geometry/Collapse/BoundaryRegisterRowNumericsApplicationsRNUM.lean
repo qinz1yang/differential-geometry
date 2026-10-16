@@ -162,9 +162,8 @@ theorem bcg07_row_register_RNUM
       (e_lt_milli_of_prefix_RNUM EW.early.toBoundaryEarlyOver_BSTD1 hEP).le R.rd_pos
       R.toBoundaryRegisterOver_BSTD1.rd_lt_ten_thousandth_RNUM
       (R.toBoundaryRegisterOver_BSTD1.rd_mul_lt_of_request_RNUM hrd) hmem.1.1.2 EW.θ_lt WF) :=
-  C.bcg07_row_BGR (rd := R.rd) h3βc EW.early.toBoundaryEarlyOver_BSTD1.f1_numerics_RNUM.1
-    EW.early.toBoundaryEarlyOver_BSTD1.f1_numerics_RNUM.2.1
-    EW.early.toBoundaryEarlyOver_BSTD1.f1_numerics_RNUM.2.2 hval.c_two_lt_E4
+  have hf1 := EW.early.toBoundaryEarlyOver_BSTD1.f1_numerics_RNUM
+  C.bcg07_row_BGR (rd := R.rd) h3βc hf1.1 hf1.2.1 hf1.2.2 hval.c_two_lt_E4
     (hC_of_early_request_RNUM EW.early.toBoundaryEarlyOver_BSTD1 hEP hM)
     EW.early.toBoundaryEarlyOver_BSTD1.εr_lt_half_RNUM
     (e_lt_milli_of_prefix_RNUM EW.early.toBoundaryEarlyOver_BSTD1 hEP).le R.rd_pos

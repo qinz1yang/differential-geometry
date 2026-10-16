@@ -231,9 +231,9 @@ theorem chartLeadingPlaneProjection_root_pair_height_difference
   have hbase := chartLeadingPlaneProjection_two_graphs_height_difference
     g hs hU hconformal htension hchart N hunit hprojN hsplit
     e₁ e₂ he₁source he₂source he₁ he₂ he₁inverse he₂inverse hO hO₁ hO₂ hsegment
-  simp only [← hL] at hbase
   obtain ⟨_, _, hf, _, _, _, _, _, hbase⟩ := hbase
   obtain ⟨_, _, _, _, _, _, _, _, hbase⟩ := hbase (P w) hyO
+  simp only [← hL] at hbase
   let BaseJ : ℂ → ℝ → Jet := fun y t =>
     (1 - t) • (h₂ y, fderiv ℝ h₂ y) + t • (h₁ y, fderiv ℝ h₁ y)
   let BasePhi : ℂ → Jet → ℝ := fun y j =>
@@ -242,8 +242,6 @@ theorem chartLeadingPlaneProjection_root_pair_height_difference
     ∫ t in (0 : ℝ)..1, fderiv ℝ (BasePhi y) (BaseJ y t) (0, duals i)
   let BaseC : ℂ → ℝ := fun y =>
     ∫ t in (0 : ℝ)..1, fderiv ℝ (BasePhi y) (BaseJ y t) (1, 0)
-  change Analysis.planarScalarOperator
-    (fun y => A ((y, h₁ y), fderiv ℝ h₁ y)) BaseBeta BaseC f (P w) = 0 at hbase
   have hBaseJ : BaseJ (P w) = J zeta w := by
     funext t
     simp only [BaseJ, hheight₁, hheight₂, hgrad₁, hgrad₂]
@@ -262,8 +260,15 @@ theorem chartLeadingPlaneProjection_root_pair_height_difference
     rfl
   have hbaseglobal : Analysis.planarScalarOperator (fun _ => A1 w)
       (fun _ => betaRoot zeta w) (fun _ => cRoot zeta w) f (P w) = 0 := by
-    simpa only [Analysis.planarScalarOperator, hheight₁, hgrad₁, hBaseBeta, hBaseC]
-      using hbase
+    -- The hypothesis and the goal are two spellings of the same linearized equation: unfold
+    -- both definitionally into the raw graph spelling, where they agree syntactically.
+    dsimp only [P, c, F, proj, X, A, G, Y, V, Q, BaseBeta, BaseC, BasePhi, BaseJ, f, h₁, h₂,
+      dirs, duals, theta, Phi, Jet] at hbase
+    simp only [A1, ← hheight₁, ← hgrad₁, ← hBaseBeta, ← hBaseC]
+    simp only [Analysis.planarScalarOperator]
+    dsimp only [P, c, F, proj, X, A, G, Y, V, Q, BaseBeta, BaseC, BasePhi, BaseJ, f, h₁, h₂,
+      dirs, duals, theta, Phi, Jet]
+    rw [hbase]
   let beta : ℂ := (betaRoot zeta w 0 : ℂ) + (betaRoot zeta w 1 : ℂ) * Complex.I
   have hbetavec : (![beta.re, beta.im] : Fin 2 → ℝ) = betaRoot zeta w := by
     funext i

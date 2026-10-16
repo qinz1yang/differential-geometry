@@ -112,11 +112,11 @@ private theorem integral_heat_nirenberg_energy_le
     filter_upwards [hwmass] with t ht
     ext z
     exact ht z
-  have hderiv : w.deriv =ᵐ[timeMeasure T] fun t => F t (u t) + β t := by
-    filter_upwards [hwderiv, hβ] with t ht hβt
-    ext z
-    rw [add_apply, hβt]
-    exact ht z
+  have hderiv : w.deriv =ᵐ[timeMeasure T] fun t => F t (u t) + β t :=
+    (hwderiv.and hβ).mono fun t h => by
+      ext z
+      rw [add_apply, h.2]
+      exact h.1 z
   have htest := dirichletNirenbergTest_symmetric_nonpos_of_mul_chartDensity
     q α hΩ hΩc hΩs hη hηc φ k h hroomh (fun z hz => hφ z (hroomh hz))
   have hsymm := htest.1
@@ -194,7 +194,7 @@ private theorem integral_heat_nirenberg_energy_le
   have hFI : Integrable (fun t => F t (u t) (L (u t))) (timeMeasure T) :=
     integrable_bilinear_of_apply_aestronglyMeasurable F hFm hCF (Lp.memLp u) hLE
   have hBI : Integrable (fun t => -(B (u t) (L (u t)))) (timeMeasure T) :=
-    (integrable_bilinear_of_apply_aestronglyMeasurable (fun _ => B)
+    (integrable_bilinear_of_apply_aestronglyMeasurable (fun _ : ℝ => B)
       (fun _ _ => aestronglyMeasurable_const) (Eventually.of_forall fun _ => le_rfl)
       (Lp.memLp u) hLE).neg
   have hmassI := integral_mono_ae hBI (huI.const_mul Cm)
@@ -202,10 +202,9 @@ private theorem integral_heat_nirenberg_energy_le
   rw [integral_const_mul] at hmassI
   have hcoerI := integral_mono_ae ((hEI.mul_of_top_right hχ).const_mul (lam / 2))
     ((hFI.mul_of_top_right hχ).add ((huI.mul_of_top_right hχ).const_mul C₀))
-      (by
-        filter_upwards [hcoerF, hχpos] with t ht hζt
+      ((hcoerF.and hχpos).mono fun t h => by
         simpa only [Pi.mul_apply, Pi.add_apply, mul_add, mul_assoc, mul_left_comm (ζ t)]
-          using mul_le_mul_of_nonneg_left ht hζt)
+          using mul_le_mul_of_nonneg_left h.1 h.2)
   simp only [Pi.mul_apply, Pi.add_apply] at hcoerI
   rw [integral_add (show Integrable (fun t => ζ t * F t (u t) (L (u t))) (timeMeasure T) from
     hFI.mul_of_top_right hχ)
@@ -251,9 +250,12 @@ private theorem exists_bounded_dirichlet_heat_form
   let : NormedAddCommGroup (H1ComplDirichlet q →L[ℝ] H1ComplDirichlet q) :=
     ContinuousLinearMap.toNormedAddCommGroup
   have hS : ContinuousOn S (Icc (0 : ℝ) T) :=
-    ((contDiffOn_one_smoothMulH1ComplDirichlet q _ D.regular_isOpen
+    ((contDiffOn_one_smoothMulH1ComplDirichlet q
+      (fun t => riemannianVolumeDensitySmoothMap (G.metric t) q) D.regular_isOpen
       (riemannianVolumeDensity_swap_contMDiffOn_of_metricFamilySmoothOn hG q)).mono hreg).continuousOn
-  obtain ⟨CS, hCS⟩ := isCompact_Icc.exists_bound_of_continuousOn hS
+  have hCSprod := isCompact_Icc.exists_bound_of_continuousOn hS
+  let CS := hCSprod.choose
+  have hCS := hCSprod.choose_spec
   have hzero : ContinuousOn
       (fun p : ℝ × M => (⟨p.2, (0 : TangentSpace I_hs p.2)⟩ : TangentBundle I_hs M))
       (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)) := by
@@ -265,7 +267,7 @@ private theorem exists_bounded_dirichlet_heat_form
     simpa only [max_self, Real.sqrt_zero, add_zero, one_mul] using
       norm_dirichletWeakFormComplOnIco_le G.metric (fun _ => 0) (fun _ => 0) 0 0
         le_rfl (by intro s hs; simp) hX hCg hequiv Cv hCv0 hCvtop hvol t
-  let F := fun t => (F₀ t).bilinearComp (ContinuousLinearMap.id ℝ _) (S t)
+  let F := fun t => (F₀ t).bilinearComp (ContinuousLinearMap.id ℝ (H1ComplDirichlet q)) (S t)
   refine ⟨F, Cv.toReal * Cg * max CS 0, by positivity, ?_, ?_, ?_⟩
   · intro y z
     exact AEStronglyMeasurable.clm_apply_of_apply_aestronglyMeasurable
@@ -403,11 +405,11 @@ private theorem exists_heat_nirenberg_energy_bound
     rw [← restrict_Ico_eq_restrict_Icc]
     exact ae_restrict_mem measurableSet_Ico
   have hderivF : ∀ᵐ t ∂timeMeasure T, ∀ z,
-      w.deriv t z = F t (u t) z + inner ℝ (f t) (H1ComplDirichletToLp q z) := by
-    filter_upwards [hwderiv, hmem] with t ht htm
-    intro z
-    rw [hF t htm]
-    exact ht ⟨htm.1, htm.2.le⟩ z
+      w.deriv t z = F t (u t) z + inner ℝ (f t) (H1ComplDirichletToLp q z) :=
+    (hwderiv.and hmem).mono fun t h => by
+      intro z
+      rw [hF t h.2]
+      exact h.1 ⟨h.2.1, h.2.2.le⟩ z
   let L := (smoothMulH1ComplDirichlet q φ).comp
     (dirichletNirenbergTest q α hΩ hΩc hΩs hη hηc k h hroomh)
   have htest := dirichletNirenbergTest_symmetric_nonpos_of_mul_chartDensity

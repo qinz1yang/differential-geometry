@@ -367,7 +367,7 @@ lemma iteratedFDeriv_two_repr_opNormSq_le_sum_iteratedFDeriv_components_sq
             (tensorChartComponentRaw (I := I) (M := M) g r s T α
               p.1 p.2 ∘ (extChartAt I α).symm) e‖) * Bnorm) ^ 2 := by
     have := mul_le_mul h_norm_le' h_norm_le' (norm_nonneg _) h_rhs_nn
-    simpa [sq] using this
+    simpa only [sq] using this
   have hCS :
       (∑ p ∈ V,
           ‖iteratedFDeriv ℝ 2
@@ -664,7 +664,8 @@ lemma pou_sq_iteratedFDeriv_two_repr_sq_pointwise
       set c : ℝ := 2 * ‖fderiv ℝ P e‖ * ‖fderiv ℝ R e‖
       have ha_nn : 0 ≤ a := norm_nonneg _
       have hb_nn : 0 ≤ b := mul_nonneg (abs_nonneg _) (norm_nonneg _)
-      have hc_nn : 0 ≤ c := by positivity
+      have hc_nn : 0 ≤ c :=
+        mul_nonneg (mul_nonneg (by norm_num) (norm_nonneg _)) (norm_nonneg _)
       have hρR_nn : 0 ≤ ρ * ‖iteratedFDeriv ℝ 2 R e‖ :=
         mul_nonneg hρ_nn (norm_nonneg _)
       have h_lhs_le : ρ * ‖iteratedFDeriv ℝ 2 R e‖ ≤ a + b + c := by
@@ -904,7 +905,7 @@ lemma pou_sq_iteratedFDeriv_two_repr_sq_pointwise
           g r s T α Idx Jdx ((extChartAt I α).symm e)) ^ 2 :=
         mul_nonneg (by norm_num) hsq_raw_nn
       exact mul_le_mul_of_nonneg_left hP_fderiv2_bound h3raw_nn
-    linarith [hbound]
+    linarith only [hbound]
   have h_factor3_c : (∑ Idx, ∑ Jdx,
       12 * ‖fderiv ℝ
             (fun e' : E =>
@@ -977,7 +978,7 @@ lemma pou_sq_iteratedFDeriv_two_repr_sq_pointwise
     have h_eq2 : (N * Bnorm ^ 2) * (3 * K_pou2 ^ 2 * RawSum) =
         (3 * N * Bnorm ^ 2 * K_pou2 ^ 2) * RawSum := by ring
     have h_eq3 : (N * Bnorm ^ 2) * (12 * C) = (12 * N * Bnorm ^ 2) * C := by ring
-    linarith [h_b_mul]
+    linarith only [h_b_mul, h_eq1, h_eq2, h_eq3]
   have h_final :
     (N * Bnorm ^ 2) *
       ((3 : ℝ) * (∑ Idx, ∑ Jdx,
@@ -1005,7 +1006,7 @@ lemma pou_sq_iteratedFDeriv_two_repr_sq_pointwise
       ((3 : ℝ) * N * Bnorm ^ 2) * A +
       ((3 : ℝ) * N * Bnorm ^ 2 * K_pou2 ^ 2) * RawSum +
       ((12 : ℝ) * N * Bnorm ^ 2) * C := by
-    convert hgoal using 2
+    exact hgoal
   exact h_final
 
 private lemma ofReal_fintype_sum_two

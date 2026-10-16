@@ -110,10 +110,11 @@ theorem normalizedGradientRicciSoliton_isometry_classification_of_closed_blowup_
   let : SigmaCompactSpace L.M := L.sigmaCompact
   let : T2Space L.M := L.t2
   let _ : T2Space (TangentBundle I M) := inferInstance
-  dsimp only
-  intro Phi hPhi
-  have hcone := SmoothCGHConverges.curvatureOperator_nonnegative_of_closed_blowup_limit
-    hT S hS time scale hscalePos htimeMem basepoint hconverges hscale htime hdim 0 hzero
+  refine fun Phi hPhi => ?_
+  have hcone : ∀ x : L.M, metricAlgebraicCurvatureTensorAt (L.S.family.metric 0) x ∈
+      algebraicCurvatureOperatorNonnegativeCone (I := I) (M := L.M) :=
+    SmoothCGHConverges.curvatureOperator_nonnegative_of_closed_blowup_limit
+      hT S hS time scale hscalePos htimeMem basepoint hconverges hscale htime hdim 0 hzero
   have hpull : ∀ x : N, metricAlgebraicCurvatureTensorAt h x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := J) (M := N) := by
     intro x
@@ -330,20 +331,14 @@ theorem normalizedGradientRicciSoliton_isometry_classification_of_closed_blowup_
   let : SigmaCompactSpace L.M := L.sigmaCompact
   let : T2Space L.M := L.t2
   let _ : T2Space (TangentBundle I M) := inferInstance
-  dsimp only
-  intro Phi hPhi
-  have hcone := SmoothCGHConverges.curvatureOperator_nonnegative_of_closed_blowup_limit
-    hT S hS time scale hscalePos htimeMem basepoint hconverges hscale htime hdim 0 hzero
+  refine fun Phi hPhi => ?_
+  have hcone : ∀ x : L.M, metricAlgebraicCurvatureTensorAt (L.S.family.metric 0) x ∈
+      algebraicCurvatureOperatorNonnegativeCone (I := I) (M := L.M) :=
+    SmoothCGHConverges.curvatureOperator_nonnegative_of_closed_blowup_limit
+      hT S hS time scale hscalePos htimeMem basepoint hconverges hscale htime hdim 0 hzero
   have hpull : ∀ x : N, metricAlgebraicCurvatureTensorAt h x ∈
-      algebraicCurvatureOperatorNonnegativeCone (I := J) (M := N) := by
-    intro x
-    rw [metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff]
-    intro n c v w
-    rw [← hPhi]
-    simp_rw [metricRm04Standard_pullbackCross]
-    exact (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
-      (L.S.family.metric 0) (Phi x)).mp (hcone (Phi x)) n c
-      (fun i => mfderiv J I Phi x (v i)) (fun i => mfderiv J I Phi x (w i))
+      algebraicCurvatureOperatorNonnegativeCone (I := J) (M := N) :=
+    curvatureOperatorNonnegative_of_pullbackCross (L.S.family.metric 0) h Phi hPhi hcone
   exact
     normalizedGradientRicciSoliton_isometry_classification_of_nonnegative_of_nonvanishing_top_form
       hsol hdim hpull hΩ

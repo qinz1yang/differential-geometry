@@ -199,6 +199,7 @@ theorem lpa05_selected_zero_packets_with_witnesses_withCarrierMetric
   obtain ⟨ε₄, δ₄, Λ₄, hε₄, -, hδ₄, -, h73⟩ :=
     selected_center_adapted_coordinate_of_original_buffer.{0, 0} (E := E3) (H := E3) (I := I3)
       hβ hβζ hζone
+  clear hβ hβone hβζ hζone
   have hεpos : 0 < min (min εa ε₄) (1 / 64) := lt_min (lt_min hεa hε₄) (by norm_num)
   refine ⟨min (min εa ε₄) (1 / 64), min δa δ₄, max Λa Λ₄, hεpos,
     ((min_le_left _ _).trans (min_le_left _ _)).trans_lt hεa4,
@@ -207,6 +208,7 @@ theorem lpa05_selected_zero_packets_with_witnesses_withCarrierMetric
   obtain ⟨V, hTV, δ, hδ0, hδδ', hW⟩ := lpa02_uniform_joint_zero_witnesses_withCarrierMetric g hmetric hα
     hstand K hK A hA hder hΛ hw hwc (ε := min (min εa ε₄) (1 / 64)) (δ' := min δa δ₄) (e := e)
     (T := T) hεpos (min_le_right _ _) (lt_min hδa hδ₄) he he1
+  clear hα hstand hA hder
   refine ⟨V, hTV, δ, hδ0, hδδ', ?_⟩
   filter_upwards [hW] with i hi ρ hρ hρc hρw
   rcases isEmpty_or_nonempty (X i) with hX | ⟨⟨p₀⟩⟩
@@ -228,22 +230,18 @@ theorem lpa05_selected_zero_packets_with_witnesses_withCarrierMetric
   have instConn_LPA02 : ConnectedSpace (X i) :=
     connectedSpace_of_aligned_metric (g i) (hmetric i) p₀
   choose s hsI hs N mN cN hMN G q hmodel using fun p => hi p (ρ p) (hρ p) (hρw p)
+  clear hi
   have hprop := fun p => (hmodel p).1
   have hconn := fun p => (hmodel p).2.1
   have hRiem := fun p => (hmodel p).2.2.1
-  have hsecG := fun p => (hmodel p).2.2.2.1
-  have hfour := fun p => (hmodel p).2.2.2.2.1
-  have hseg := fun p => (hmodel p).2.2.2.2.2.1
   choose C mC o hcone_model using fun p => (hmodel p).2.2.2.2.2.2
   have hRCD := fun p => (hcone_model p).1
   have hCp := fun p => (hcone_model p).2.1
-  have hcone := fun p => (hcone_model p).2.2.1
   choose Ns tNs cNs hNs hhom u hpacket using fun p => (hcone_model p).2.2.2
   have hbuf := fun p => (hpacket p).1
   have hKL := fun p => (hpacket p).2.1
   have hη := fun p => (hpacket p).2.2.1
   have hball := fun p => (hpacket p).2.2.2.1
-  have hcases := fun p => (hpacket p).2.2.2.2
   -- the radial functions and their smooth open sets, fixed once at every point
   let r : X i → ℝ := fun p => s p * ρ p
   have hr : ∀ p, 0 < r p := fun p => mul_pos (hs p) (hρ p)
@@ -251,7 +249,6 @@ theorem lpa05_selected_zero_packets_with_witnesses_withCarrierMetric
   have hupper : ∀ p, r p ≤ V * ρ p := fun p => mul_le_mul_of_nonneg_right (hsI p).2 (hρ p).le
   let η : X i → X i → ℝ := fun p => (hη p).choose
   have hηs : ∀ p, _ := fun p => (hη p).choose_spec.2
-  have hcorep : ∀ p, _ := fun p => (hη p).choose_spec.1
   choose O hO using fun p => (hηs p).2.2.2.2.2.2.2.2.2.2.1
   have hrad : ∀ p, _ := fun p => radial_original_clauses_of_rescaled (I := I3) (m := mX i) (hr p)
     (hηs p).2.1 (hηs p).2.2.2.2.1
@@ -268,17 +265,20 @@ theorem lpa05_selected_zero_packets_with_witnesses_withCarrierMetric
   -- the models: the smooth `Ns` with the pulled-back limit metric
   let mNs : ∀ p, MetricSpace (Ns p) := fun p => @homeomorphComapMetric _ _ (tNs p) (mN p) (hhom p)
   have hmod := fun p => @homeomorphComapMetric_model_clauses (Ns p) (N p) (C p) (tNs p) (mN p)
-    (hprop p) (mC p) (hhom p) (q p) (o p) (hfour p) (hseg p) (hcone p)
+    (hprop p) (mC p) (hhom p) (q p) (o p) ((hmodel p).2.2.2.2.1)
+    ((hmodel p).2.2.2.2.2.1) ((hcone_model p).2.2.1)
   have instNsP_LPA02 : ∀ p, @ProperSpace (Ns p) (mNs p).toPseudoMetricSpace := fun p => (hmod p).2.1
   -- LCP04 (aligned) on ONE selection
   obtain ⟨J, hfin, hdisj, hmeet, -, himp⟩ := hAl (X i) (g i) (mX i) (hmetric i) Ns C (mN := mNs)
     (mC := mC) (fun p => (hhom p).symm (q p)) o (fun p => (hRCD p).some) (fun _ => δ) η r ρ hρc
     hρ hT ((mul_le_mul_of_nonneg_left (le_max_left _ _) (by norm_num)).trans hTΛ) hTV hlower
     hupper
+  clear hAl
   obtain ⟨hshell, hcover, hcoord, hend⟩ := himp fun j _ => ⟨hbuf j, (hmod j).2.2.1,
     (hmod j).2.2.2.1, (hmod j).2.2.2.2, hδδ'.trans_le (min_le_left _ _), hKL j, (hrad j).1,
     fun x y => ((hrad j).2 x y).trans (mul_le_mul_of_nonneg_right ((min_le_left _ _).trans (min_le_left _ _))
       (mul_nonneg (inv_nonneg.mpr (hr j).le) dist_nonneg))⟩
+  clear himp
   -- LPA06's zero cutoffs on the same selection
   obtain ⟨L, hL0, hcut, hcutdisj⟩ := selected_zero_cutoffs (I := I3) (g i) J r hr hdisj η O
     hεpos.le he1 (fun j _ => @LipschitzWith.continuous (X i) ℝ
@@ -288,8 +288,9 @@ theorem lpa05_selected_zero_packets_with_witnesses_withCarrierMetric
     (fun j _ q' hq' => ((hηs j).2.2.2.2.2.2.2.1 q'
       ((hηs j).2.2.2.2.2.2.2.2.2.1 ⟨hq'.1, hq'.2.trans (by norm_num)⟩)).2)
   refine ⟨Ns, C, mNs, cNs, hNs, mC, o, u, fun b => ⟨(hmod b).2.1, hCp b, hRCD b,
-    ⟨(hhom b).symm (q b), (hmod b).2.2.2.2⟩, hcases b, N b, mN b, cN b, hMN b, G b, hconn b, hRiem b,
-    hsecG b, ⟨{ toEquiv := (hhom b).toEquiv, isometry_toFun := (hmod b).1 }⟩⟩, ?_⟩
+    ⟨(hhom b).symm (q b), (hmod b).2.2.2.2⟩, (hpacket b).2.2.2.2, N b, mN b, cN b, hMN b, G b,
+    hconn b, hRiem b,
+    (hmodel b).2.2.2.1, ⟨{ toEquiv := (hhom b).toEquiv, isometry_toFun := (hmod b).1 }⟩⟩, ?_⟩
   let Z : ZeroModelFamily I3 (X i) (g i) ρ hρ β Ns C o δ (min (min εa ε₄) (1 / 64)) e T V :=
     { centres := J
       finite_centres := hfin
@@ -310,7 +311,7 @@ theorem lpa05_selected_zero_packets_with_witnesses_withCarrierMetric
       meets_stratum := fun c hc => hmeet c hc
       covers_stratum := fun _ hq => hcover hq
       one_end := fun c hc => hend c hc }
-  refine ⟨Z, fun c _ ρ' hρ' => hcorep c ρ' hρ', fun c _ => hbuf c, fun c hc => hshell c hc, fun c hc => hcoord c hc, ?_, L, hL0,
+  refine ⟨Z, fun c _ ρ' hρ' => (hη c).choose_spec.1 ρ' hρ', fun c _ => hbuf c, fun c hc => hshell c hc, fun c hc => hcoord c hc, ?_, L, hL0,
     fun c hc => hcut c hc, fun c hc c' hc' hcc' => hcutdisj hc hc' hcc'⟩
   intro c hc q' hq1 hq2 lam hlam hΛ'
   exact h73 (X i) (g i) (hmetric i) c (r c) (hr c) (hbuf c) (C c) (o c) (hRCD c).some (hKL c).some

@@ -72,12 +72,12 @@ theorem sepRhoK_recent_N_HCT {K : ℕ → RetainedCoreHistory.{u}}
   have hT2 := hTn2 n
   have hlate : Tn n ≤ 2 * (K n).time i.succ := by
     rcases hbr with hwb | hyc
-    · linarith
+    · linarith only [hwb, hw, hT2]
     · have hage := youngCap_age_lt_P6SF (recordsK n i hi) b (hanti n) (hΛδ n i hi) hθ₀ hyc
       have hBR : 0 ≤ B / R n := div_nonneg hB.le (hR n).le
-      nlinarith
+      nlinarith only [hage, hBR, hw, hρn, hT2, hθ₀]
   exact sepRhoPlus'_of_recentSupply_P6SF (recordsK n i hi) b (hanti n) (hΛδ n i hi) (hη n)
-    (hηN n) (by linarith) (hTr n) hlate (hrec n i hi)
+    (hηN n) (by linarith only [hTn2 n]) (hTr n) hlate (hrec n i hi)
 
 /-- **塔 recent ⇒ K 帧 recent（`_HCT`，PROVED）**：`rescale_P6M` 的 `nominalRadius / √c`、
 `(q.rescale c).neckRadius s = ρ(c s)/√c`、时间 `/ c`；阈值 `T / c`。 -/
@@ -99,15 +99,15 @@ theorem hrecK_of_recent_HCT {P : OrientedThreeStage.{u}} {g : P.Metric}
   rw [htk] at hmem
   have hTs : T ≤ c * s := by
     rw [div_le_iff₀ hc] at hs
-    linarith
+    linarith only [hs]
   have hm1 : c * s / 2 ≤ (F.tower.history n).time i.succ := by
     have := hmem.1
     rw [le_div_iff₀ hc] at this
-    linarith
+    linarith only [this]
   have hm2 : (F.tower.history n).time i.succ ≤ c * s := by
     have := hmem.2
     rw [div_le_iff₀ hc] at this
-    linarith
+    linarith only [this]
   have key := hT (c * s) hTs n i ⟨hm1, hm2⟩ h
   have hsq : 0 < Real.sqrt c := Real.sqrt_pos.mpr hc
   change (recQ n i).nominalRadius h / Real.sqrt c ≤ ε * (q.neckRadius (c * s) / Real.sqrt c)
@@ -263,7 +263,7 @@ theorem hK_R4center_of_env_HCT {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hRc : ∀ n, 0 < ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n) := fun n => by
     have h := (K n).scalar_of_incoming_P6X (i n) (hact n).symm (t n) (pm n) (y' n) (hy' n)
     rw [← h]
-    linarith [hcmpL n, hRpos n]
+    linarith only [hcmpL n, hRpos n]
   -- ===== hK 内付：R4 中心 kernel（HCEILT） =====
   have hscal : ∀ n, metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (t n)) (t n)) (y' n) =
       ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n) := fun n =>
@@ -271,29 +271,29 @@ theorem hK_R4center_of_env_HCT {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hR1 : ∀ n, (1 : ℝ) ≤ R n := fun n => by
     have h1 := hRr n
     have h0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-    linarith
+    linarith only [h1, h0]
   have hcmpLK : ∀ n, R n / 2 < ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n) :=
     fun n => (hscal n) ▸ hcmpL n
   have hcmpK : ∀ n, ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n) < 2 * R n :=
     fun n => (hscal n) ▸ hcmp n
   have hRleK : ∀ n : ℕ, (n : ℝ) + 1 ≤ ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n) :=
-    fun n => by linarith [hcmpLK n, h2R n]
+    fun n => by linarith only [hcmpLK n, h2R n]
   have hρpos : ∀ n, 0 < (q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) := fun n =>
     (q.rescale_P6N (c n) (hc n)).neckRadius_pos _ (Tn n).2.1
   have hceilK : ∀ n, ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n) ≤
       (((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) / Real.sqrt 2) ^ 2)⁻¹ := fun n => by
     rw [inv_sq_div_sqrt_two_HCT]
-    linarith [hcmpK n, hceil n]
+    linarith only [hcmpK n, hceil n]
   have hjtK : ∀ n, (K n).time (i n).castSucc < (t n : ℝ) := fun n => (hslab n).1
   have htjK : ∀ n, (t n : ℝ) < (K n).time (i n).succ := fun n => (hslab n).2
   have htTn : ∀ n, t n ≤ Tn n := fun n => (hts n).trans (hsT n)
-  have hTn1 : ∀ n, (1 : ℝ) ≤ Tn n := fun n => by linarith [hTn2 n]
+  have hTn1 : ∀ n, (1 : ℝ) ≤ Tn n := fun n => by linarith only [hTn2 n]
   -- T₀ := Tn − 1/2；c · T₀ → ∞
   have hcT₀ : ∀ n : ℕ, ((n : ℝ) + 1) / 2 ≤ c n * ((Tn n : ℝ) - 1 / 2) := fun n => by
     have h1 := hTc n
     have h2 : 0 ≤ c n * ((Tn n : ℝ) / 2 - 1 / 2) :=
-      mul_nonneg (hc n).le (by linarith [hTn1 n])
-    nlinarith
+      mul_nonneg (hc n).le (by linarith only [hTn1 n])
+    nlinarith only [h1, h2]
   have hT₀tend : Tendsto (fun n => c n * ((Tn n : ℝ) - 1 / 2)) atTop atTop :=
     tendsto_atTop_mono hcT₀
       ((tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop).atTop_div_const two_pos)
@@ -302,7 +302,7 @@ theorem hK_R4center_of_env_HCT {P : OrientedThreeStage.{u}} {g : P.Metric}
       ((K n).toHistory.event i').incoming.flow
       (Ico ((K n).time i'.castSucc) ((K n).time i'.succ) ∩ Ici ((Tn n : ℝ) - 1 / 2)) phi :=
     fun n i' s hs => hpinK ind c hc n i' s
-      ⟨hs.1, le_trans (by linarith [hTn2 n]) (mem_Ici.mp hs.2)⟩
+      ⟨hs.1, le_trans (by linarith only [hTn2 n]) (mem_Ici.mp hs.2)⟩
   -- 窗口（R4 中心，`Rt := R`）
   have hT₀K : ∀ B : ℝ, ∀ᶠ n in atTop, (Tn n : ℝ) - 1 / 2 ≤ (t n : ℝ) - B / R n := by
     intro B
@@ -311,20 +311,20 @@ theorem hK_R4center_of_env_HCT {P : OrientedThreeStage.{u}} {g : P.Metric}
     have h2 : (|B| + 1) / R n = |B| / R n + 1 / R n := add_div _ _ _
     have h3 : B / R n ≤ |B| / R n := div_le_div_of_nonneg_right (le_abs_self B) (hRpos n).le
     norm_num at hn
-    linarith
+    linarith only [hn, h1, h2, h3, hRpos n]
   have hwinK : ∀ T' : ℝ, 0 < T' → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ t n - T' / R n := by
     intro T' hT'
-    filter_upwards [haS (T' + 1) (by linarith)] with n hn
+    filter_upwards [haS (T' + 1) (by linarith only [hT'])] with n hn
     have h1 := hclose n
     have h2 : (T' + 1) / R n = T' / R n + 1 / R n := add_div _ _ _
-    linarith
+    linarith only [hn, h1, h2]
   have hwinFK : ∀ T' : ℝ, 0 < T' → ∀ᶠ n in atTop,
       (Tn n : ℝ) - 1 ^ 2 / 2 ≤ (t n : ℝ) - T' / R n := by
     intro T' hT'
-    filter_upwards [hTnS (T' + 1) (by linarith)] with n hn
+    filter_upwards [hTnS (T' + 1) (by linarith only [hT'])] with n hn
     have h1 := hclose n
     have h2 : (T' + 1) / R n = T' / R n + 1 / R n := add_div _ _ _
-    linarith
+    linarith only [hn, h1, h2]
   -- FRESH
   have hTκ : ∀ᶠ n in atTop, Tf / c n ≤ (Tn n : ℝ) := by
     obtain ⟨N, hN⟩ := exists_nat_gt Tf
@@ -332,11 +332,11 @@ theorem hK_R4center_of_env_HCT {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [div_le_iff₀ (hc n)]
     have h1 := hTc n
     have h2 : (N : ℝ) ≤ n := by exact_mod_cast hn
-    nlinarith
+    nlinarith only [h1, h2, hN]
   have hvolS : ∀ n, ENNReal.ofReal ((Aseed + 7)⁻¹ * 1 ^ 3) ≤ ballVolume
       ((Kh n).stageMetric ((Kh n).activeStage (Tn n)) (Tn n)) (pT n) 1 := fun n => by
-    have hA0 : 0 < Aseed := by linarith
-    have h7 : (Aseed + 7)⁻¹ ≤ Aseed⁻¹ := inv_anti₀ hA0 (by linarith)
+    have hA0 : 0 < Aseed := by linarith only [hA]
+    have h7 : (Aseed + 7)⁻¹ ≤ Aseed⁻¹ := inv_anti₀ hA0 (by linarith only [hA0])
     exact le_trans (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right h7 (by positivity)))
       (hvol n)
   -- gate / 端点有限（R4 中心）
@@ -358,18 +358,18 @@ theorem hK_R4center_of_env_HCT {P : OrientedThreeStage.{u}} {g : P.Metric}
     filter_upwards [hL.eventually_ge_atTop 2] with n hLn
     set R' := ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n) with hR'
     have hsR := Real.sqrt_pos.mpr (hRpos n)
-    have hR'pos : 0 < R' := by linarith [hcmpLK n, hRpos n]
+    have hR'pos : 0 < R' := by linarith only [hcmpLK n, hRpos n]
     have hsR' := Real.sqrt_pos.mpr hR'pos
     have hsq : Real.sqrt (R n) ≤ 2 * Real.sqrt R' := by
       have h4 : Real.sqrt (4 * R') = 2 * Real.sqrt R' := by
         rw [Real.sqrt_mul (by norm_num), show (4 : ℝ) = 2 ^ 2 by norm_num,
           Real.sqrt_sq (by norm_num)]
       rw [← h4]
-      exact Real.sqrt_le_sqrt (by linarith [hcmpLK n])
+      exact Real.sqrt_le_sqrt (by linarith only [hcmpLK n, hR'pos])
     have hb : ((L n - 2) / 2 + 1) / Real.sqrt R' ≤ L n / Real.sqrt (R n) := by
       rw [div_le_div_iff₀ hsR' hsR]
-      nlinarith
-    have hb0 : 0 ≤ ((L n - 2) / 2 + 1) / Real.sqrt R' := div_nonneg (by linarith) hsR'.le
+      nlinarith only [hsq, hLn, hsR, hsR']
+    have hb0 : 0 ≤ ((L n - 2) / 2 + 1) / Real.sqrt R' := div_nonneg (by linarith only [hLn]) hsR'.le
     have ha0 : 0 ≤ 1 / Real.sqrt (R n) := by positivity
     have hsum : ENNReal.ofReal (1 / Real.sqrt (R n)) +
         ENNReal.ofReal (((L n - 2) / 2 + 1) / Real.sqrt R') ≤
@@ -377,7 +377,7 @@ theorem hK_R4center_of_env_HCT {P : OrientedThreeStage.{u}} {g : P.Metric}
       rw [← ENNReal.ofReal_add ha0 hb0]
       apply ENNReal.ofReal_le_ofReal
       have : (L n + 1) / Real.sqrt (R n) = 1 / Real.sqrt (R n) + L n / Real.sqrt (R n) := by ring
-      linarith
+      linarith only [hb, this]
     calc _ ≤ (riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
             ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
               ((Kh n).activeStage_mono (hsT n))) (y n) +
@@ -390,7 +390,7 @@ theorem hK_R4center_of_env_HCT {P : OrientedThreeStage.{u}} {g : P.Metric}
           rw [add_assoc]
           exact add_le_add le_rfl hsum
       _ ≤ ENNReal.ofReal ((Aseed + 3) * 1) := hgateP n
-      _ ≤ ENNReal.ofReal ((Aseed + 7) * 1) := ENNReal.ofReal_le_ofReal (by linarith)
+      _ ≤ ENNReal.ofReal ((Aseed + 7) * 1) := ENNReal.ofReal_le_ofReal (by linarith only [hA])
   -- (SEP-ρ⁺) ⇐ recent（N = 2(k+1)），ρs := ρ̂/√2
   have hantiK : ∀ n, AntitoneOn (q.rescale_P6N (c n) (hc n)).neckRadius (Ici 0) := fun n =>
     antitoneOn_rescale_P6N_HCT hanti (hc n)
@@ -404,8 +404,8 @@ theorem hK_R4center_of_env_HCT {P : OrientedThreeStage.{u}} {g : P.Metric}
     have h2 := hcT₀ n
     have h3 : 2 * Tδ ≤ c n * (Tn n : ℝ) := (le_max_right _ _).trans (hΘk n)
     have h4 : c n * ((Tn n : ℝ) / 2) ≤ c n * ((Tn n : ℝ) - 1 / 2) :=
-      mul_le_mul_of_nonneg_left (by linarith [hTn1 n]) (hc n).le
-    nlinarith
+      mul_le_mul_of_nonneg_left (by linarith only [hTn1 n]) (hc n).le
+    nlinarith only [h1, h2, h3, h4]
   have hρ0K : ∀ᶠ n in atTop,
       8 * 1 * (q.rescale_P6N (c n) (hc n)).neckRadius 0 ^ 2 ≤ (Tn n : ℝ) := by
     obtain ⟨N, hN⟩ := exists_nat_gt (8 * q.neckRadius 0 ^ 2)
@@ -415,17 +415,17 @@ theorem hK_R4center_of_env_HCT {P : OrientedThreeStage.{u}} {g : P.Metric}
       div_le_iff₀ (hc n)]
     have h1 := hTc n
     have h2 : (N : ℝ) ≤ n := by exact_mod_cast hn
-    nlinarith
+    nlinarith only [h1, h2, hN]
   have hwinR' : ∀ B : ℝ, 0 < B → ∀ᶠ n in atTop, (Tn n : ℝ) - 1 / 2 ≤ (t n : ℝ) -
       B / ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n) := by
     intro B hB
     filter_upwards [hT₀K (2 * B)] with n hn
     have hR'pos : 0 < ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n) := by
-      linarith [hcmpLK n, hRpos n]
+      linarith only [hcmpLK n, hRpos n]
     have : B / ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n) ≤ 2 * B / R n := by
       rw [div_le_div_iff₀ hR'pos (hRpos n)]
-      nlinarith [hcmpLK n]
-    linarith
+      nlinarith only [hcmpLK n, hB]
+    linarith only [hn, this]
   have hsepN := sepRhoK_recent_N_HCT (K := K) (j := i) (t := fun n => (t n : ℝ))
     (T₀ := fun n => (Tn n : ℝ) - 1 / 2) (p := fun n => q.rescale_P6N (c n) (hc n))
     (fun n i' _ => (recQ (ind n) i').rescale_P6M (c n) (hc n))
@@ -433,16 +433,16 @@ theorem hK_R4center_of_env_HCT {P : OrientedThreeStage.{u}} {g : P.Metric}
     (R := fun n => ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n))
     (Tr := fun n => Trec n / c n) (η := fun n => 1 / (2 * ((n : ℝ) + 1)))
     (Nn := fun n => 2 * ((n : ℝ) + 1)) (θ₀ := 1) zero_le_one
-    (fun n => by linarith [hcmpLK n, hRpos n]) (fun n => (hTn2 n).le) hwinR' hantiK hΛδK hρ0K
+    (fun n => by linarith only [hcmpLK n, hRpos n]) (fun n => (hTn2 n).le) hwinR' hantiK hΛδK hρ0K
     (fun n => by positivity)
     (fun n => by
       have hp : (0 : ℝ) < (n : ℝ) + 1 := by positivity
       field_simp
-      nlinarith)
+      nlinarith only [hp])
     (fun n => by
       rw [div_le_iff₀ (hc n)]
       have := (le_max_left _ _).trans (hΘk n)
-      linarith)
+      linarith only [this])
     (fun n i' _ s hs hmem => hrecK_of_recent_HCT recQ (hTrec n) (ind n) (hc n) i' s hs hmem)
   have hsepρK : ∀ B : ℝ, 0 < B → ∀ᶠ n in atTop,
       ∀ (i' : Fin (K n).eventCount) (hi' : (Tn n : ℝ) - 1 / 2 ≤ (K n).time i'.succ)
@@ -461,9 +461,11 @@ theorem hK_R4center_of_env_HCT {P : OrientedThreeStage.{u}} {g : P.Metric}
     have hab : (n : ℝ) + 1 ≤ ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹ := by
       have h1 := hRr n
       have h2 := hceil n
-      linarith
-    rw [inv_sq_div_sqrt_two_HCT, max_eq_right (by linarith)]
-    linarith
+      linarith only [h1, h2]
+    have hX0 : 0 ≤ ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹ :=
+      inv_nonneg.mpr (sq_nonneg _)
+    rw [inv_sq_div_sqrt_two_HCT, max_eq_right (by linarith only [hab, hX0])]
+    linarith only [h]
   -- 前缀 Dt（阈值 ≥ max (n+1) ρ̂⁻²）
   obtain ⟨hp1, hp2⟩ := hpre_Tn_G9S hTD hanti ind hc (j := i) (t := fun n => (t n : ℝ))
     hjtK htjK (fun n => (Tn n : ℝ)) (fun n => Subtype.coe_le_coe.mpr (htTn n))
@@ -473,14 +475,8 @@ theorem hK_R4center_of_env_HCT {P : OrientedThreeStage.{u}} {g : P.Metric}
         (((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) / Real.sqrt 2) ^ 2)⁻¹ := fun n => by
     rw [inv_sq_div_sqrt_two_HCT]
     have : 0 ≤ ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹ := by positivity
-    exact max_le_max le_rfl (by linarith)
-  have hhK : ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianBallOf (((Kh n).event (i n)).incoming.flow.base.metric (t n))
-          (pm n)
-          (A / Real.sqrt (((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n))),
-        ((Kh n).event (i n)).incoming.flow.scalar (t n) z ≤
-          Q * ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n) := by
-    exact ObservedHistory.sliceBCBD_kernel_R4center_fine_seq_HCT (K := K) (j := i)
+    exact max_le_max le_rfl (by linarith only [this])
+  exact ObservedHistory.sliceBCBD_kernel_R4center_fine_seq_HCT (K := K) (j := i)
       (t := fun n => (t n : ℝ)) (T₀ := fun n => (Tn n : ℝ) - 1 / 2)
       (p0 := fun n => q.rescale_P6N (c n) (hc n))
       (recordsK0 := fun n i' _ => (recQ (ind n) i').rescale_P6M (c n) (hc n)) (yG := pm)
@@ -496,18 +492,17 @@ theorem hK_R4center_of_env_HCT {P : OrientedThreeStage.{u}} {g : P.Metric}
       (ha₀ := fun _ => le_rfl)
       (hpin := fun n s x =>
         ObservedHistory.hpin_rescaled_of_records_P6HI F records ind c hc n s x)
-      (hRa := fun n => by nlinarith [hRleK n, hone n, Nat.cast_nonneg (α := ℝ) n])
+      (hRa := fun n => by nlinarith only [hRleK n, hone n, Nat.cast_nonneg (α := ℝ) n])
       (T₀X := fun _ => 0) (hT₀X := fun n => (aSeed n).2.1) (hOldX := fun _ _ _ => rfl)
       (hdσ := hdσK) (hκ := hκA)
       (nr := fun n w => q.neckRadius (4 * (c n * w) / 3) / Real.sqrt (c n))
       (Tκ := fun n => Tf / c n) (Aκ := Aseed + 7) (hWK := fun n => hsupK ind c hc n)
-      (hTκ := hTκ) (htimeS := fun n => by linarith [hTn2 n]) (hvolS := hvolS)
+      (hTκ := hTκ) (htimeS := fun n => by linarith only [hTn2 n]) (hvolS := hvolS)
       (hnrS := fun n w h1 h2 => hnrS n w h1 h2) (hwinF := hwinFK) (hgate := hgateK)
       (ρs := fun n _ => (q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) / Real.sqrt 2)
       (hceil := hceilK) (hsepρ := hsepρK)
       (hpre1 := fun n e he => derivativeBoundBefore_mono_qcan_P6SN _ (hqle n) (hp1 n e he))
       (hpre2 := fun n => derivativeBoundBefore_mono_qcan_P6SN _ (hqle n) (hp2 n))
-  exact hhK
 
 /-- **R4 driver gate + 天花板孪生（`_HCT`，PROVISIONAL[hsepWK, hbcadC, hkappaC, hseed, hsurvive,
 hextend, hpinch]；hK 退场）**：见模块文档。 -/
@@ -1162,7 +1157,8 @@ theorem hTR_of_driver_gate_HCT :
     Filter.Eventually.of_forall fun n => by linarith only [hclock n, hone n]
   have hL2 : Tendsto (fun n => L n - 2) atTop atTop :=
     (tendsto_atTop_add_const_right atTop (-2) hL).congr fun n => by ring
-  have hRr1 : Tendsto (fun n => R n * (1 : ℝ) ^ 2) atTop atTop := by simpa using hRlim
+  have hRr1 : Tendsto (fun n => R n * (1 : ℝ) ^ 2) atTop atTop := by
+    simpa only [one_pow, mul_one] using hRlim
   obtain ⟨hwC, hdC⟩ := hW (eps := ε) (C1' := C1) (C2' := C2) (Ctime' := Ctime) K t y' R
     (fun _ => 1) (fun n => L n - 2) Tn aSeed haT (fun n => (hts n).trans (hsT n)) hat pT seedTrace
     hhalf htime hRpos hL2 (Filter.Eventually.of_forall hsm) (Filter.Eventually.of_forall hclock)

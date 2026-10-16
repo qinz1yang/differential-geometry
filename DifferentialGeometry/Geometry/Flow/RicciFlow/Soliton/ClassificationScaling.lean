@@ -205,23 +205,17 @@ theorem gradientRicciSoliton_classification_with_scaling_and_orientation
     let fnorm := f + ContMDiffMap.const (I := I)
       (I' := modelWithCornersSelf ℝ ℝ) (M := M) (n := ∞) (C / sigma)
     intro gaussian sphere cylinder
-    have hgiff : (∃ cover : EuclideanSpace ℝ (Fin 3) → M,
-        solitonModelCovering (euclideanMetric (E := EuclideanSpace ℝ (Fin 3)))
-          (gaussianPotential (E := EuclideanSpace ℝ (Fin 3))) gnorm fnorm cover) ↔ gaussian :=
-      exists_solitonModelCovering_gaussian_iff
-    have hsiff : (∃ cover : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 → M,
-        solitonModelCovering roundThreeSphereShrinkerMetric roundThreeSphereShrinkerPotential
-          gnorm fnorm cover) ↔ sphere := by
-      constructor
+    refine classificationExclusiveTrichotomy_of_iff ?_ ?_ ?_
+      (normalizedGradientRicciSoliton_solitonModelCovering_classification hn hdim)
+    · exact exists_solitonModelCovering_gaussian_iff (I := I)
+        (V := EuclideanSpace ℝ (Fin 3)) (g := gnorm) (f := fnorm)
+    · constructor
       · rintro ⟨cover, hcover⟩
         exact ⟨cover, hcover, solitonModelCovering_roundThreeSphere_unscaled_metric hsigma hcover,
           (exists_solitonModelCovering_roundThreeSphere_iff hn).mp ⟨cover, hcover⟩⟩
       · rintro ⟨cover, hcover, _⟩
         exact ⟨cover, hcover⟩
-    have hciff : (∃ cover : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ → M,
-        solitonModelCovering roundThreeCylinderShrinkerMetric roundThreeCylinderShrinkerPotential
-          gnorm fnorm cover) ↔ cylinder := by
-      constructor
+    · constructor
       · rintro ⟨cover, hcover⟩
         exact ⟨cover, hcover,
           solitonModelCovering_roundThreeCylinder_exists_nonvanishing_top_form_iff hcover,
@@ -230,8 +224,6 @@ theorem gradientRicciSoliton_classification_with_scaling_and_orientation
           solitonModelCovering_roundThreeCylinder_target_isometry_trichotomy hcover⟩
       · rintro ⟨cover, hcover, _⟩
         exact ⟨cover, hcover⟩
-    exact classificationExclusiveTrichotomy_of_iff hgiff hsiff hciff
-      (normalizedGradientRicciSoliton_solitonModelCovering_classification hn hdim)
   · intro D hD
     exact hu D ⟨hD.1, hD.2.1⟩
 

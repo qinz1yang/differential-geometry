@@ -288,7 +288,7 @@ private theorem aa_outer_le
         ((Module.finrank Real E : Real) *
           riemannianFiberNormSq (I := I) (M := M) g 1 2 x
             (A.toSection x)) :=
-      mul_le_mul_of_nonneg_left hin (by positivity)
+      mul_le_mul_of_nonneg_left hin (Nat.cast_nonneg (Module.finrank Real E))
     _ = (Module.finrank Real E : Real) ^ 2 *
         riemannianFiberNormSq (I := I) (M := M) g 1 2 x
           ((connectionDifferenceSection (I := I) gm g).toSection x) := by
@@ -462,14 +462,14 @@ theorem ricciConnectionDifferenceQuadraticKernel_fiberNormSq_le
   have hsum : riemannianFiberNormSq (I := I) (M := M) g 2 4 x
       (A0 + A1 + A2 + A3 + A4 + A5) ≤ 94 * Q := by
     have h01' : riemannianFiberNormSq (I := I) (M := M) g 2 4 x
-        (A0 + A1) ≤ 4 * Q := by linarith
+        (A0 + A1) ≤ 4 * Q := by linarith only [h01, h0, h1]
     have h012' : riemannianFiberNormSq (I := I) (M := M) g 2 4 x
-        (A0 + A1 + A2) ≤ 10 * Q := by linarith
+        (A0 + A1 + A2) ≤ 10 * Q := by linarith only [h012, h01', h2]
     have h0123' : riemannianFiberNormSq (I := I) (M := M) g 2 4 x
-        (A0 + A1 + A2 + A3) ≤ 22 * Q := by linarith
+        (A0 + A1 + A2 + A3) ≤ 22 * Q := by linarith only [h0123, h012', h3]
     have h01234' : riemannianFiberNormSq (I := I) (M := M) g 2 4 x
-        (A0 + A1 + A2 + A3 + A4) ≤ 46 * Q := by linarith
-    linarith
+        (A0 + A1 + A2 + A3 + A4) ≤ 46 * Q := by linarith only [h01234, h0123', h4]
+    linarith only [h012345, h01234', h5]
   rw [aaKer_split (I := I) (M := M) g gm]
   change riemannianFiberNormSq (I := I) (M := M) g 2 4 x
       (A0 + A1 + A2 + A3 + A4 + A5) ≤ _
@@ -504,7 +504,9 @@ theorem ricciConnectionDifferenceQuadraticCoefficient_fiberNormSq_le (g : Smooth
   let K : Real := Ct 0 * (94 * d ^ 3 * Ca ^ 4)
   have hK0 : 0 ≤ K := by
     dsimp only [K, d]
-    exact mul_nonneg (hCt0 0) (by positivity)
+    exact mul_nonneg (hCt0 0)
+      (mul_nonneg (mul_nonneg (by norm_num)
+        (pow_nonneg (Nat.cast_nonneg (Module.finrank Real E)) 3)) (pow_nonneg hCa0 4))
   refine ⟨Real.sqrt K, Real.sqrt_nonneg _, ?_⟩
   intro gm P htie delta hdelta hdelta0 hPbound x
   let instTens : Bundle.RiemannianBundle
@@ -534,8 +536,8 @@ theorem ricciConnectionDifferenceQuadraticCoefficient_fiberNormSq_le (g : Smooth
           (I := I) (M := M) g 0 3 x
           ((iteratedCovGrad (I := I) g 0 2 1 P).toSection x)
         exact congrArg (fun z : Real => Ca ^ 2 * z) hn.symm
-  have hAcSq : Ac ^ 2 ≤ (Ca ^ 2 * P1) ^ 2 := by
-    nlinarith [sq_nonneg Ac, sq_nonneg (Ca ^ 2 * P1)]
+  have hAcSq : Ac ^ 2 ≤ (Ca ^ 2 * P1) ^ 2 :=
+    (sq_le_sq₀ hAc0 (mul_nonneg (sq_nonneg Ca) hP10)).2 hAc
   have hKr : Kr ≤ 94 * d ^ 3 * Ac ^ 2 := by
     simpa only [Kr, Ac, d, mul_assoc] using
       ricciConnectionDifferenceQuadraticKernel_fiberNormSq_le (I := I) (M := M) g gm x
@@ -556,11 +558,13 @@ theorem ricciConnectionDifferenceQuadraticCoefficient_fiberNormSq_le (g : Smooth
         (riemannianFiberNormSq_nonneg (I := I) (M := M) g 4 2 x _)
     _ ≤ (Ct 0) * (94 * d ^ 3 * Ac ^ 2) := by
       exact mul_le_mul_of_nonneg_right hTr
-        (mul_nonneg (mul_nonneg (by norm_num) (by positivity)) (sq_nonneg Ac))
+        (mul_nonneg (mul_nonneg (by norm_num)
+          (pow_nonneg (Nat.cast_nonneg (Module.finrank Real E)) 3)) (sq_nonneg Ac))
     _ ≤ (Ct 0) * (94 * d ^ 3 * (Ca ^ 2 * P1) ^ 2) := by
       exact mul_le_mul_of_nonneg_left
         (mul_le_mul_of_nonneg_left hAcSq
-          (mul_nonneg (by norm_num) (by positivity))) (hCt0 0)
+          (mul_nonneg (by norm_num)
+            (pow_nonneg (Nat.cast_nonneg (Module.finrank Real E)) 3))) (hCt0 0)
     _ = K * P1 ^ 2 := by
       simp only [K]
       ring
@@ -602,8 +606,8 @@ private theorem aa_pair_point
     (I := I) (M := M) g 0 2 x S
   have hq0 : 0 ≤ q := riemannianFiberNormSq_nonneg
     (I := I) (M := M) g 0 3 x _
-  have hB0 : 0 ≤ B := by dsimp only [B]; positivity
-  have hR0 : 0 ≤ R := by dsimp only [R]; positivity
+  have hB0 : 0 ≤ B := by dsimp only [B]; exact mul_nonneg (sq_nonneg d) (sq_nonneg delta)
+  have hR0 : 0 ≤ R := by dsimp only [R]; exact mul_nonneg (sq_nonneg C) (sq_nonneg q)
   have hp : p ≤ B := by simpa only [p, B, S, d] using hW x
   have hU : riemannianFiberNormSq (I := I) (M := M) g 0 2 x U ≤ R * p := by
     have happ : riemannianFiberNormSq (I := I) (M := M) g 0 2 x U ≤
@@ -638,7 +642,8 @@ private theorem aa_pair_point
         simp only [B, R]
         ring
   have hsq := hcs'.trans hprod
-  have hrhs0 : 0 ≤ d ^ 2 * C * delta ^ 2 * q := by positivity
+  have hrhs0 : 0 ≤ d ^ 2 * C * delta ^ 2 * q :=
+    mul_nonneg (mul_nonneg (mul_nonneg (sq_nonneg d) hC0) (sq_nonneg delta)) hq0
   change |tensorInnerPointwise (I := I) (M := M) g 0 2 x
       (TensorRSSpace.toModel S) (TensorRSSpace.toModel U)| ≤
     d ^ 2 * C * delta ^ 2 * q
@@ -694,7 +699,9 @@ theorem ricciConnectionDifferenceQuadratic_path_pairing_le (g : SmoothRiemannian
   have hC : 0 ≤ C := mul_nonneg (sq_nonneg d) hC00
   have hden : 0 < den := by
     dsimp only [den]
-    positivity
+    exact mul_pos (mul_pos (by norm_num)
+      (add_pos_of_pos_of_nonneg zero_lt_one (le_of_lt heta)))
+      (add_pos_of_pos_of_nonneg zero_lt_one hC)
   have hdelta0 : 0 < delta0 := by
     dsimp only [delta0]
     exact div_pos heta hden
@@ -713,7 +720,7 @@ theorem ricciConnectionDifferenceQuadratic_path_pairing_le (g : SmoothRiemannian
     calc
       2 * C * eta ≤ den * eta :=
         mul_le_mul_of_nonneg_right htwoC (le_of_lt heta)
-      _ = eta * den := by ring
+      _ = eta * den := by rw [mul_comm]
   refine ⟨delta0, hdelta0, hdelta0half, ?_⟩
   intro W hWsymm delta s hdelta0' hdeltaCap hWbound hs
   let P : SmoothCcTensor g 0 2 := s • W
@@ -749,8 +756,8 @@ theorem ricciConnectionDifferenceQuadratic_path_pairing_le (g : SmoothRiemannian
     nlinarith only [hprod]
   have hPraw := gFibreOpBound_ccTensorBilinSymm_smul
     (I := I) (M := M) g s W hWbound
-  have hrad : |s| * delta ≤ delta := by
-    nlinarith only [mul_nonneg (sub_nonneg.mpr hsabs) hdelta0']
+  have hrad : |s| * delta ≤ delta :=
+    mul_le_of_le_one_left hdelta0' hsabs
   have hPbound : metricCauchySchwarzBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g P) delta :=
     aa_bound_mono (I := I) (M := M) g P hrad

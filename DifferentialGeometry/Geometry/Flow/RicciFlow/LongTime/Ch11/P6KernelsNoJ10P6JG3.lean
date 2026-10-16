@@ -172,28 +172,31 @@ theorem hderSel_of_selection_sameSlab_Cg_P6JG3 {eps C1' C2' : ℝ} {Ctime' : ℝ
         (Ctime' : ℝ) * ((K n).toHistory.event (j n)).incoming.flow.scalar v x ^ 2 := by
   intro Rad B
   filter_upwards [eventually_window_scale_le_P6N hL (max B 1) (max Rad 1),
-    hwin (max B 1) (by positivity), hdistW (max Rad 1) (max B 1) (by positivity) (by positivity)]
+    hwin (max B 1) (lt_max_iff.mpr (Or.inr zero_lt_one)),
+    hdistW (max Rad 1) (max B 1) (lt_max_iff.mpr (Or.inr zero_lt_one))
+      (lt_max_iff.mpr (Or.inr zero_lt_one))]
     with n hsc hw hd
   intro x hx v hv hBv hq
   have hsR : 0 < Real.sqrt (R n) := Real.sqrt_pos.mpr (hR n)
   have hσact : (K n).toHistory.activeStage (σ n) = (j n).castSucc :=
-    (K n).activeStage_eq_of_mem_slab_P6JG3H (j n) (σ n) (by rw [hσ n]; exact (hjt n).le)
-      (by rw [hσ n]; exact htj n)
+    (K n).activeStage_eq_of_mem_slab_P6JG3H (j n) (σ n) ((hσ n).symm ▸ (hjt n).le)
+      ((hσ n).symm ▸ htj n)
   have hv0 : 0 ≤ v := ((K n).toHistory.time_nonneg _).trans hv.1.le
   have hvH : v ≤ (K n).horizon :=
     (hv.2.trans (htj n)).le.trans ((K n).toHistory.time_le_horizon_at (j n).succ)
   let v' : Icc (0 : ℝ) (K n).toHistory.horizon := ⟨v, hv0, hvH⟩
   have hvact : (K n).toHistory.activeStage v' = (j n).castSucc :=
     (K n).activeStage_eq_of_mem_slab_P6JG3H (j n) v' hv.1.le (hv.2.trans (htj n))
-  have hvt : v' ≤ σ n := show v ≤ (σ n : ℝ) by rw [hσ n]; exact hv.2.le
+  have hvt : v' ≤ σ n := show v ≤ (σ n : ℝ) from (hσ n).symm ▸ hv.2.le
   let x' : ((K n).toHistory.stageAt (σ n)).Carrier :=
     cast (congrArg (fun m => ((K n).stage m).Carrier) hσact.symm) x
   have hxx : HEq x' x := cast_heq _ _
   have hx' : x' ∈ riemannianBallOf ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (σ n)) (σ n)) (y n) (max Rad 1 / Real.sqrt (R n)) := by
-    refine (K n).mem_ball_of_incoming_P6JG3H (j n) hσact.symm (σ n) _ x (yG n) x' (y n) hxx
-      (hyG n) ?_
-    rw [hσ n, ← hRn n] at *
+    refine (K n).mem_ball_of_incoming_P6JG3H (j n) hσact.symm (σ n)
+      (max Rad 1 / Real.sqrt (R n)) x (yG n) x' (y n) hxx (hyG n) ?_
+    rw [← hRn n] at hx
+    rw [hσ n] at ⊢
     exact riemannianBallOf_mono _ _ (div_le_div_of_nonneg_right (le_max_left _ _) hsR.le) hx
   obtain ⟨tr, htr⟩ := RetainedCoreHistory.exists_trace_of_stage_eq_P6JG3H (K n).toHistory
     (hvact.trans hσact.symm) ((K n).toHistory.activeStage_mono hvt) x'
@@ -201,22 +204,24 @@ theorem hderSel_of_selection_sameSlab_Cg_P6JG3 {eps C1' C2' : ℝ} {Ctime' : ℝ
     change (σ n : ℝ) - max B 1 / R n ≤ v
     rw [hσ n]
     rw [← hRn n] at hBv
-    have : B / R n ≤ max B 1 / R n := div_le_div_of_nonneg_right (le_max_left _ _) (hR n).le
-    linarith
+    exact (sub_le_sub_left (div_le_div_of_nonneg_right (le_max_left _ _) (hR n).le)
+      (t n)).trans hBv
   have hav : aSeed n ≤ v' := hw.trans hBv'
   have hLθ : (σ n : ℝ) - L n ^ 2 / R n ≤ (σ n : ℝ) - max B 1 / R n :=
     sub_le_sub_left (div_le_div_of_nonneg_right hsc.1 (hR n).le) _
   have hptx : HEq (tr.point ((K n).toHistory.activeStage v') le_rfl
       ((K n).toHistory.activeStage_mono hvt)) x := htr.trans hxx
-  have hsc' := (K n).scalar_of_incoming_P6JG3H (j n) hvact.symm v x _ hptx
+  have hsc' := (K n).scalar_of_incoming_P6JG3H (j n) hvact.symm v x
+    (tr.point ((K n).toHistory.activeStage v') le_rfl ((K n).toHistory.activeStage_mono hvt)) hptx
   have hgoodv := hgood n v' hav hvt (hLθ.trans hBv') _
-    (hd x' hx' v' hav hvt hBv' (hvact.trans hσact.symm) tr) (by rw [hsc']; exact hq.le)
+    (hd x' hx' v' hav hvt hBv' (hvact.trans hσact.symm) tr) (hq.le.trans_eq hsc'.symm)
   have hvh : v < (K n).toHistory.horizon :=
     (hv.2.trans (htj n)).trans_le ((K n).toHistory.time_le_horizon_at (j n).succ)
   have htv : (K n).toHistory.time ((K n).toHistory.activeStage v') < (v' : ℝ) := by
     rw [hvact]
     exact hv.1
-  exact (K n).deriv_of_stage_P6JG3H (j n) hvact.symm v x _ hptx (hgoodv.2 htv hvh)
+  exact (K n).deriv_of_stage_P6JG3H (j n) hvact.symm v x
+    (tr.point ((K n).toHistory.activeStage v') le_rfl ((K n).toHistory.activeStage_mono hvt)) hptx (hgoodv.2 htv hvh)
 
 end ObservedHistory
 
@@ -322,21 +327,20 @@ theorem RetainedCoreHistory.hanchor0_lateW_noJ10_P6JG3
   have hradius : Tendsto (fun n => (p n).modelRadius) atTop atTop :=
     tendsto_atTop_mono (fun n => (hpar n).2.1.trans (hpar n).2.2.1) hnat
   have hDt : Tendsto D atTop atTop := tendsto_atTop_mono (fun n => (hpar n).2.1) hnat
-  have hacc : ∀ ζ : ℝ, 0 < ζ → ∀ᶠ n in atTop, (p n).modelAccuracy ≤ ζ := by
-    intro ζ hζ
-    have h0 : Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 1)) atTop (𝓝 0) :=
-      tendsto_one_div_add_atTop_nhds_zero_nat
-    filter_upwards [h0.eventually (ge_mem_nhds hζ)] with n hn
-    exact (hpar n).1.trans hn
+  have hacc : ∀ ζ : ℝ, 0 < ζ → ∀ᶠ n in atTop, (p n).modelAccuracy ≤ ζ :=
+    fun ζ hζ => (tendsto_one_div_add_atTop_nhds_zero_nat.eventually (ge_mem_nhds hζ)).mono
+      fun n hn => (hpar n).1.trans hn
   have hθ (n : ℕ) : (1 : ℝ) / 2 ≤ θcap n := by
-    refine le_trans ?_ (hθcap n)
-    have h2 : (2 : ℝ) ≤ (n : ℝ) + 2 := by linarith [n.cast_nonneg (α := ℝ)]
-    have : 1 / ((n : ℝ) + 2) ≤ 1 / 2 := one_div_le_one_div_of_le (by norm_num) h2
-    linarith
-  have hord (n : ℕ) : 2 ≤ (p n).modelOrder := le_trans (by omega) (hpar n).2.2.2.1
+    have h2 : (2 : ℝ) ≤ (n : ℝ) + 2 := by linarith only [n.cast_nonneg (α := ℝ)]
+    have hle : 1 / ((n : ℝ) + 2) ≤ 1 / 2 := one_div_le_one_div_of_le (by norm_num) h2
+    linarith only [hle, hθcap n]
+  have hord (n : ℕ) : 2 ≤ (p n).modelOrder :=
+    le_trans ((Nat.le_add_right 2 n).trans_eq (Nat.add_comm 2 n)) (hpar n).2.2.2.1
   intro A hA
   obtain ⟨Q, hQ, hev⟩ := RetainedCoreHistory.eventually_scalar_bound_at_distance_window_P6M
-    (Ctime := Ctime) (Cq := Cq) hεle hκ hphi (by norm_num : (0 : ℝ) < 1 / 2) H hend s G hGi t
+    (ε := ε) (κ := κ) (C1 := C1) (C2 := C2) (Ctime := Ctime)
+    (Cgrad := Cgrad) (phi := phi) (Cq := Cq) (θ₀ := 1 / 2) (p := p) hεle hκ hphi
+    (by norm_num : (0 : ℝ) < 1 / 2) H hend s G hGi t
     hat hts y q ρ hq hqC hR hRt T₀ hT₀
     records hcan hradius hord hacc hW hslabsSel hderSel hgrad
     (fun B => (hT₀ B).mono fun n hn j v hv w => (hpinch n).1 j v ⟨hv.1, hn.trans hv.2⟩ w)
@@ -499,16 +503,20 @@ theorem hanchor0_eventSlab_noJ10_P6JG3
   have hnat : Tendsto (fun n : ℕ => (n : ℝ) + 1) atTop atTop :=
     tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop
   obtain ⟨ρnc, hradii, hkappa⟩ := exists_tracedKappa_of_kseq_P6D2 hvolK
-  have hnc := hnc_window_of_tracedKappa_P6M hjt htj σ hσ y yG hyG R hRpos hRn hκd ρnc hkappa
+  have hnc := hnc_window_of_tracedKappa_P6M (K := K) (j := j) (t := t) (κ := κd)
+    hjt htj σ hσ y yG hyG R hRpos hRn hκd ρnc hkappa
   have hρ : Tendsto (fun n => ρnc n *
       Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))) atTop atTop :=
     hradii.congr fun n => congrArg (fun r => ρnc n * Real.sqrt r) (hRn n)
-  have hW := hW_of_selection_Cg_P6M3 hjt htj σ hσ y yG hyG R hRpos hRn Tn aSeed haT hsT has pT
-    seedTrace L hL hgood
-  have hgrad := hgrad_of_selection_sameSlab_Cg_P6CD hC20 hjt htj σ hσ y yG hyG R hRpos hRn Tn
-    aSeed haT hsT has pT seedTrace L hL hgood hwin hdistW
-  have hder := hderSel_of_selection_sameSlab_Cg_P6JG3 hjt htj σ hσ y yG hyG R hRpos hRn Tn
-    aSeed haT hsT has pT seedTrace L hL hgood hwin hdistW
+  have hW := hW_of_selection_Cg_P6M3 (K := K) (j := j) (t := t) (eps := ε) (C1' := C1')
+    (C2' := C2') (Ctime' := Ctime') (Cg := Cg) hjt htj σ hσ y yG hyG R hRpos hRn Tn aSeed
+    haT hsT has pT seedTrace L hL hgood
+  have hgrad := hgrad_of_selection_sameSlab_Cg_P6CD (K := K) (j := j) (t := t) (eps := ε)
+    (C1' := C1') (C2' := C2') (Ctime' := Ctime') (Cg := Cg) hC20 hjt htj σ hσ y yG hyG R hRpos
+    hRn Tn aSeed haT hsT has pT seedTrace L hL hgood hwin hdistW
+  have hder := hderSel_of_selection_sameSlab_Cg_P6JG3 (K := K) (j := j) (t := t) (eps := ε)
+    (C1' := C1') (C2' := C2') (Ctime' := Ctime') (Cg := Cg) hjt htj σ hσ y yG hyG R hRpos
+    hRn Tn aSeed haT hsT has pT seedTrace L hL hgood hwin hdistW
   have hRlim : Tendsto (fun n => ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))
       atTop atTop :=
     tendsto_atTop_mono (fun n => (hRlt n).le.trans_eq (hRn n)) hnat
@@ -517,15 +525,17 @@ theorem hanchor0_eventSlab_noJ10_P6JG3
   have hCg0 : ∀ n, 0 < Cg * R n :=
     fun n => mul_pos (lt_of_lt_of_le zero_lt_two hCg) (hRpos n)
   have hqC : ∀ n, Cg * R n ≤
-      Cg * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) := fun n => by
-    rw [hRn n]
+      Cg * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) :=
+    fun n => le_of_eq (congrArg (fun r => Cg * r) (hRn n))
   exact RetainedCoreHistory.hanchor0_lateW_noJ10_P6JG3
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming)
-    (s := fun n => (K n).time (j n).succ) (y := yG) (ρ := ρnc) hεcone hκd hphi
-    (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hcan hpar
-    hθcap hpinch hjt htj hnot hT₀ hRt hRlim hR0 (Cq := Cg) (fun n => Cg * R n) hCg0 hqC hslabsSel
-    hder hW hgrad hnc hρ
+    (s := fun n => (K n).time (j n).succ) (y := yG) (ρ := ρnc) (ε := ε)
+    (κ := κd) (C1 := C1') (C2 := C2') (Ctime := Ctime') (phi := phi) (D := D)
+    (θcap := θcap) (t := t) (T₀ := T₀) (p := p) (δb := δb) (records := records)
+    hεcone hκd hphi (fun n => (K n).prefixAt_time_last _)
+    (fun n => (K n).event_initial (j n)) hcan hpar hθcap hpinch hjt htj hnot hT₀ hRt hRlim hR0
+    (Cq := Cg) (fun n => Cg * R n) hCg0 hqC hslabsSel hder hW hgrad hnc hρ
 
 end ObservedHistory
 

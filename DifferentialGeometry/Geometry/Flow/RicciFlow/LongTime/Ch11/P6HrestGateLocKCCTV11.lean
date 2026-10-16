@@ -980,11 +980,17 @@ theorem hrestP_of_jointPrefix_bad_coarse_gate_locC_KC_V11 :
       H.HasSpatialCanonicalTimeControl ηf Cf Cf Cf.toNNReal v z →
       H.HasSpatialCanonicalTimeControl ηf cb cb Cf.toNNReal v z := fun hg =>
     hasSpatialCanonicalTimeControl_mono_all_P6P le_rfl hηs hcb hcb le_rfl hg
-  have hE8 := hE ε hε hsmall hεA hεX hεN hεcone hC2' Ctime₀ T₀ Qt hCtt hgapJ8
-  have hF8 := hrerunF8'_of_hgapJF8_locC_P6FC hkerF8 hε hsmall hεA hεX hεN hεcone hC2' T₀ Qt hgapJF8
-  exact hrestP_of_slots_gate_P6F4 (η₁ := ηf) (C1₁ := cb) (C2₁ := cb) (Ctime₁ := Cf.toNNReal)
+  have hE8 := hE ε hε hsmall hεA hεX hεN hεcone (C1 := C1) (C2 := C2) (Ctime := Ctime) hC2'
+    (P := P) (g := g) (F := F) (q := q) Ctime₀ T₀ Qt hCtt hgapJ8
+  have hF8 := hrerunF8'_of_hgapJF8_locC_P6FC hkerF8 (ε := ε) hε hsmall hεA hεX hεN hεcone
+    (C1 := C1) (C2 := C2) (Ctime := Ctime) hC2' (P := P) (g := g) (F := F) (q := q) T₀ Qt hgapJF8
+  exact hrestP_of_slots_gate_P6F4 (P := P) (g := g) (F := F) (q := q) (T₀ := T₀) (Qt := Qt)
+    (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime) (C1f := C1f) (C2f := C2f) (m := m) (kk := kk)
+    (η₁ := ηf) (C1₁ := cb) (C2₁ := cb) (Ctime₁ := Cf.toNNReal)
     hcapWL hcenE hfootE htransE
-    (hlocH_of_transfers_P6LH F hε hsmall (GC.LongTime.Ch11.thirteenK_mul_fineEta_le_C11CL3 ε)
+    (hlocH_of_transfers_P6LH F (P := P) (g := g) (ε := ε) (C1 := C1) (C2 := C2)
+      (Ctime := Ctime) (η₁ := ηf) (C1₁ := cb) (C2₁ := cb) hε hsmall
+      (GC.LongTime.Ch11.thirteenK_mul_fineEta_le_C11CL3 ε)
       (GC.LongTime.Ch11.fineEta_le_bJS_C11CL3 ε) hL1 hL2)
     (fun A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y R hsT has L h9 h10
       h11 h12 h13 hsel => hE8 A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y

@@ -381,9 +381,9 @@ theorem augIntProj_stageProj_mvfderiv_BAUGC (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ)
         (mfderiv 𝓘(ℝ, E3) W.model Subtype.val q w))) =
       mvfderiv 𝓘(ℝ, E3)
         (fun y => blockRestrict (Φ.stageTags st) (S.interiorMapOn_BAUGA y)) q w := by
-  rw [← mvfderiv_boundaryOriginalMap_val_BAUGC hΛ hΔ0 hμ hτ hΔΛ hV hβ1 hb he q w]
+  rw [← mvfderiv_boundaryOriginalMap_val_BAUGC (S := S) hΛ hΔ0 hμ hτ hΔΛ hV hβ1 hb he q w]
   have h := augIntProj_blockRestrict_mvfderiv_BAUGC
-    (mdifferentiableAt_boundaryOriginalMap_val_BAUGC hΛ hΔ0 hμ hτ hΔΛ hV hβ1 hb he q)
+    (mdifferentiableAt_boundaryOriginalMap_val_BAUGC (S := S) hΛ hΔ0 hμ hτ hΔΛ hV hβ1 hb he q)
     (Φ.stageTags st) w
   have hfun : (fun y : W.pieceInterior ⊤ => blockRestrict (Φ.stageTags st)
       (augIntProjCLM_BAUGC (S.boundaryOriginalMap y.val))) =
@@ -406,7 +406,7 @@ theorem normal_interior_part_BAUGC (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ) (hμ : μ �
     ‖augIntProjCLM_BAUGC (Φ.stageProj st (mvfderiv W.model S.boundaryOriginalMap q.val
         (mfderiv 𝓘(ℝ, E3) W.model Subtype.val q w))) - ρa • T‖ ≤
       e' * Real.sqrt (S.completion.metric.inner q w w) := by
-  rw [augIntProj_stageProj_mvfderiv_BAUGC hΛ hΔ0 hμ hτ hΔΛ hV hβ1 hb he Φ st q w]
+  rw [augIntProj_stageProj_mvfderiv_BAUGC (S := S) hΛ hΔ0 hμ hτ hΔΛ hV hβ1 hb he Φ st q w]
   have hsq : Real.sqrt (ρa⁻¹ ^ 2 * S.completion.metric.inner q w w) =
       ρa⁻¹ * Real.sqrt (S.completion.metric.inner q w w) := by
     rw [Real.sqrt_mul (by positivity), Real.sqrt_sq (by positivity)]
@@ -495,7 +495,7 @@ theorem normal_listed_slot_BAUGC (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ)
       (S.rho a)⁻¹ * Real.sqrt (S.completion.metric.inner q w w) := by
     rw [scaleMetric_inner, Real.sqrt_mul (by positivity), Real.sqrt_sq (by positivity)]
   rw [hsc] at err
-  rw [stageProj_mvfderiv_inr_BAUGC hΛ hΔ0 hμ hτ hΔΛ hV hβ1 hb he Φ st, ← map_smul, ← map_sub]
+  rw [stageProj_mvfderiv_inr_BAUGC (S := S) hΛ hΔ0 hμ hτ hΔΛ hV hβ1 hb he Φ st, ← map_smul, ← map_sub]
   refine (norm_planeBlockEmbed_le_BAUGC _).trans ?_
   have hsplit : ∀ D X : ℝ × ℝ, D - S.rho a • X = S.rho a • ((S.rho a)⁻¹ • D - X) := fun D X => by
     rw [smul_sub, smul_smul, mul_inv_cancel₀ hρa.ne', one_smul]
@@ -527,7 +527,7 @@ theorem normal_unlisted_slot_BAUGC (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ) (hμ : μ �
         (mfderiv 𝓘(ℝ, E3) W.model Subtype.val q w)) (Sum.inr i) -
       S.rho a • planeBlockEmbed_BAUGA
         (augmentedBlockDeriv_BAUGC (S.boundaryList_BIF st a) Db i u) = 0 := by
-  rw [stageProj_mvfderiv_inr_BAUGC hΛ hΔ0 hμ hτ hΔΛ hV hβ1 hb he Φ st,
+  rw [stageProj_mvfderiv_inr_BAUGC (S := S) hΛ hΔ0 hμ hτ hΔΛ hV hβ1 hb he Φ st,
     S.mvfderiv_block_eq_zero_of_notMem_BAUGC hi hqa, augmentedBlockDeriv_BAUGC, ite_eq_right hi]
   simp
 
@@ -564,12 +564,12 @@ theorem normal_slot_BAUGC (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ ≤ 1 / 1
   have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ1
   by_cases hi : i ∈ S.boundaryList_BIF st a
   · have hfacts := (S.boundaryList_facts_BAUGC hsep hΛ hΔ1 hβ1 hΛΔ hreq st a).2 i hi
-    have h := normal_listed_slot_BAUGC hΛ hΔ0 hμ hτ hΔΛ hV hβ1 hb he Φ st (eta a) (row a i)
+    have h := normal_listed_slot_BAUGC (S := S) hΛ hΔ0 hμ hτ hΔΛ hV hβ1 hb he Φ st (eta a) (row a i)
       (hrow a i) a q i hfacts.1 (hfacts.2 q hqa) (hBAv i hi) (hBAd i hi) hη w
     rw [hηe] at h
     rw [augmentedBlockDeriv_BAUGC, ite_eq_left hi]
     exact h
-  · rw [normal_unlisted_slot_BAUGC hΛ hΔ0 hμ hτ hΔΛ hV hβ1 hb he Φ st _ a q hqa w _ hi, norm_zero]
+  · rw [normal_unlisted_slot_BAUGC (S := S) hΛ hΔ0 hμ hτ hΔΛ hV hβ1 hb he Φ st _ a q hqa w _ hi, norm_zero]
     have := one_le_bmConst_BAUGC
     positivity
 
@@ -614,8 +614,8 @@ theorem normal_at_preimage_BAUGC (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ �
   refine norm_starProjection_le_of_augDeriv_BAUGC Tm _ K _ (S.rho a)
     (mvfderiv 𝓘(ℝ, E3) (eta a) q w) (hK _ _)
     (by have := one_le_bmConst_BAUGC; positivity)
-    (normal_interior_part_BAUGC hΛ hΔ0 hμ hτ hΔΛ hV hβ1 hb he Φ st q w (S.rho_pos a) _ hTG)
-    (normal_slot_BAUGC hΛ hΔ1 hμ hτ hΔΛ hV hβ1 hb he hΛΔ hreq hsep hθ Φ st eta row hrow a q z hηe
+    (normal_interior_part_BAUGC (S := S) hΛ hΔ0 hμ hτ hΔΛ hV hβ1 hb he Φ st q w (S.rho_pos a) _ hTG)
+    (normal_slot_BAUGC (S := S) hΛ hΔ1 hμ hτ hΔΛ hV hβ1 hb he hΛΔ hreq hsep hθ Φ st eta row hrow a q z hηe
       hqa hBAv hBAd hη w) fun i₁ i₂ h₁ h₂ => ?_
   have hsub := (S.boundaryList_facts_BAUGC hsep hΛ hΔ1 hβ1 hΛΔ hreq st a).1
   have hm : ∀ i, Φ.stageProj st (mvfderiv W.model S.boundaryOriginalMap q.val
@@ -625,7 +625,7 @@ theorem normal_at_preimage_BAUGC (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ �
           (eta a a) i) z) i (mvfderiv 𝓘(ℝ, E3) (eta a) q w)) ≠ 0 →
       i ∈ S.boundaryList_BIF st a := fun i h => by
     by_contra hi
-    exact h (normal_unlisted_slot_BAUGC hΛ hΔ0 hμ hτ hΔΛ hV hβ1 hb he Φ st _ a q hqa w _ hi)
+    exact h (normal_unlisted_slot_BAUGC (S := S) hΛ hΔ0 hμ hτ hΔΛ hV hβ1 hb he Φ st _ a q hqa w _ hi)
   exact hsub (hm i₁ h₁) (hm i₂ h₂)
 
 /-- **The normal estimate at one preimage, in the original metric** (abstract plane `K`): with
@@ -717,11 +717,16 @@ theorem portTable_mem_plane_BAUGC
           (S.rho (ref ⟨x, hx⟩)) (row (ref ⟨x, hx⟩)) (eta (ref ⟨x, hx⟩) (ref ⟨x, hx⟩)) i)
           (eta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩))) u ∈
       (portTable_BAUGC Φ st eta row Ψ Kint rpre pre ref href hrpre hpre).planes.plane x := by
-  rw [portTable_plane_BAUGC Φ st eta row Ψ Kint rpre pre ref href hrpre hpre hx]
+  rw [portTable_plane_BAUGC (S := S) Φ st eta row Ψ Kint rpre pre ref href hrpre hpre hx]
   simp only [portModel_BAUGC]
-  rw [fderiv_augmented_pruned_BAUGC (Kint (ref ⟨x, hx⟩))
-    ((hM _ (href ⟨x, hx⟩)).differentiable (by norm_num) _)
-    (portModel_blocks_differentiableAt_BAUGC st eta row _ _)]
+  rw [fderiv_augmented_pruned_BAUGC (Kint := Kint (ref ⟨x, hx⟩))
+    (Φint := Ψ (ref ⟨x, hx⟩))
+    (J := S.boundaryList_BIF st (ref ⟨x, hx⟩))
+    (Φb := bmBlocks_BAUGC (fun i => S.packet.height i (ref ⟨x, hx⟩)) (S.rho (ref ⟨x, hx⟩))
+      (row (ref ⟨x, hx⟩)) (eta (ref ⟨x, hx⟩) (ref ⟨x, hx⟩)))
+    (z := eta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩))
+    (hint := (hM _ (href ⟨x, hx⟩)).differentiable (by norm_num) _)
+    (hb := portModel_blocks_differentiableAt_BAUGC (S := S) st eta row _ _)]
   exact Submodule.smul_mem _ _ (LinearMap.mem_range_self _ _)
 
 /-- **Field `normal` of the port table** (TCP06 / EGP07 / SGP05 normal estimate, boundary
@@ -784,10 +789,10 @@ theorem portTable_normal_BAUGC (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ ≤ 
   have h4 := S.four_lt_distanceToBoundary_of_dist_lt_BAUGC hV hβ1 hb hΔ0.le (hcent _ ha) hC0 hC
     hPq.1
   have hTG := fun w => (hTGq x hx q hq w).trans_eq' (by rw [hPq.2])
-  exact normal_at_preimage_original_BAUGC hΛ hΔ1 hμ hτ hΔΛ hV hβ1 hb he hΛΔ hreq hsep hθ Φ st eta
-    row hrow _ ((portTable_BAUGC Φ st eta row Ψ Kint rpre pre ref href hrpre hpre).planes.plane x)
+  exact normal_at_preimage_original_BAUGC (S := S) hΛ hΔ1 hμ hτ hΔΛ hV hβ1 hb he hΛΔ hreq hsep hθ Φ st eta
+    row hrow _ ((portTable_BAUGC (S := S) Φ st eta row Ψ Kint rpre pre ref href hrpre hpre).planes.plane x)
     (ref ⟨x, hx⟩) q _ hPq.2
-    (portTable_mem_plane_BAUGC Φ st eta row Ψ Kint rpre pre ref href hrpre hpre hM hx)
+    (portTable_mem_plane_BAUGC (S := S) Φ st eta row Ψ Kint rpre pre ref href hrpre hpre hM hx)
     hPq.1 h4.le (fun i hi => hBAv _ ha i hi q hPq.1) (fun i hi => hBAd _ ha i hi q hPq.1)
     (hηq x hx q hq) heg hTG v
 

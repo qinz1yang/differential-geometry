@@ -138,7 +138,7 @@ theorem hpi03_discrete_of_step_v4_O24 {P : OrientedThreeStage.{u}} {g : P.Metric
           (inv_pos.mpr (lt_of_lt_of_le (by positivity) ht.1)) (postMetric F.observation t))
           (f j t ht (E j (μ, y))) r) := by
   classical
-  obtain ⟨β, -, hinit, hreq⟩ := hstep
+  let β : ℝ → ℝ := hstep.choose
   let Good : (t : ℝ) → (H.Carrier → (postStage F.observation t).Carrier) → ℝ → Prop :=
     fun t g₁ b => ∃ U : TopologicalSpace.Opens H.Carrier,
       riemannianBallOf H.metric H.basepoint (2 * b⁻¹) ⊆ U ∧
@@ -150,13 +150,54 @@ theorem hpi03_discrete_of_step_v4_O24 {P : OrientedThreeStage.{u}} {g : P.Metric
             (fun q : H.Carrier =>
               ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) q) ℝ).symm.toContinuousLinearMap.comp
                 (t⁻¹ • localPullInner (postMetric F.observation t) g₁ q - H.metric.inner q)).uncurryLeft) k p) < b
+  let Rest := fun (t t₂ : ℝ) (ht : 0 < t) (ε R : ℝ) (k : ℕ)
+      (g₁ : H.Carrier → (postStage F.observation t).Carrier)
+      (f : (s : ℝ) → s ∈ Icc t t₂ → H.Carrier → (postStage F.observation s).Carrier)
+      (E : ℝ × H.Carrier → H.Carrier)
+      (g₂ : H.Carrier → (postStage F.observation t₂).Carrier) =>
+    Good t₂ g₂ (β t₂) ∧
+          (∀ (h0 : t ∈ Icc t t₂), ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R), f t h0 p = g₁ p) ∧
+          ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞ E ∧
+          (∀ μ, ContMDiff (𝓡 3) (𝓡 3) ∞ (fun p => E (μ, p)) ∧
+            Function.Bijective (fun p => E (μ, p))) ∧
+          (∀ p, E (0, p) = p) ∧
+          (∀ μ p, p ∉ riemannianBallOf H.metric H.basepoint (R) → E (μ, p) = p) ∧
+          (∀ μ ∈ Icc (0 : ℝ) 1, ∀ p : H.Carrier,
+            let v := mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun r => E (r, p)) μ
+              ((NormedSpace.fromTangentSpace (𝕜 := ℝ) μ).symm (1 : ℝ));
+            H.metric.inner (E (μ, p)) v v ≤ ε ^ 2) ∧
+          (∀ μ ∈ Icc (0 : ℝ) 1, ∀ i : ℕ, i ≤ k → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R),
+            tensor0SFiberNorm H.metric p (2 + i)
+            (iteratedMetricCovariantDerivative H.metric 2
+              (fun q : H.Carrier =>
+                ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) q) ℝ).symm.toContinuousLinearMap.comp
+                  (localPullInner H.metric (fun x => E (μ, x)) q - H.metric.inner q)).uncurryLeft) i p) < ε) ∧
+          (∀ (h1 : t₂ ∈ Icc t t₂), ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R), f t₂ h1 (E (1, p)) = g₂ p) ∧
+          (∀ s (hs : s ∈ Icc t t₂),
+            ContMDiffOn (𝓡 3) (𝓡 3) ∞ (f s hs) (riemannianBallOf H.metric H.basepoint (4 * R)) ∧
+            Set.InjOn (f s hs) (riemannianBallOf H.metric H.basepoint (4 * R)) ∧
+            ∀ k' : ℕ, k' ≤ k → ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * R),
+              tensor0SFiberNorm H.metric p (2 + k')
+          (iteratedMetricCovariantDerivative H.metric 2
+            (fun q : H.Carrier =>
+              ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) q) ℝ).symm.toContinuousLinearMap.comp
+                (s⁻¹ • localPullInner (postMetric F.observation s) (f s hs) q - H.metric.inner q)).uncurryLeft) k' p) < ε) ∧
+          (∀ s (hs : s ∈ Icc t t₂) (μ : ℝ), ∀ y ∈ riemannianBallOf H.metric H.basepoint (a), ∃ r : ℝ, 0 < r ∧
+            curvatureRadius (scaleMetric s⁻¹ (inv_pos.mpr (lt_of_lt_of_le ht hs.1))
+              (postMetric F.observation s)) (f s hs (E (μ, y))) = ENNReal.ofReal r ∧
+            ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric s⁻¹
+              (inv_pos.mpr (lt_of_lt_of_le ht hs.1)) (postMetric F.observation s))
+              (f s hs (E (μ, y))) r)
+  have hspec : (∀ t, 0 < β t) ∧
+      (∀ T' : ℝ, ∃ t : ℝ, T' ≤ t ∧ 0 < t ∧
+        ∃ g₀ : H.Carrier → (postStage F.observation t).Carrier, Good t g₀ (β t)) ∧
+      (∀ (ε R : ℝ) (k : ℕ), 0 < ε → 0 < R → ∃ Tth : ℝ,
+        ∀ (t t₂ : ℝ) (ht : 0 < t), Tth ≤ t → t₂ = 2 * t →
+        ∀ g₁ : H.Carrier → (postStage F.observation t).Carrier, Good t g₁ (β t) →
+          ∃ f E g₂, Rest t t₂ ht ε R k g₁ f E g₂) := hstep.choose_spec
+  obtain ⟨-, hinit, hreq⟩ := hspec
   choose Th hTh using fun n : ℕ =>
     hreq (1 / ((n : ℝ) + 1)) ((n : ℝ) + 1) n (by positivity) (by positivity)
-  change ∀ (n : ℕ) (t t₂ : ℝ) (ht : 0 < t), Th n ≤ t → t₂ = 2 * t →
-    ∀ g₁ : H.Carrier → (postStage F.observation t).Carrier, Good t g₁ (β t) →
-      ∃ (f : (s : ℝ) → s ∈ Icc t t₂ → H.Carrier → (postStage F.observation s).Carrier)
-        (E : ℝ × H.Carrier → H.Carrier)
-        (g₂ : H.Carrier → (postStage F.observation t₂).Carrier), Good t₂ g₂ (β t₂) ∧ _ at hTh
   choose fS ES gS hS using hTh
   obtain ⟨T, hThT, hTpos, hinit0⟩ := hinit (Th 0)
   have htj : ∀ j : ℕ, 0 < 2 ^ j * T := fun j => by positivity

@@ -99,21 +99,24 @@ theorem exists_prepared_time_bounded_ball_bdd_C11SP
   refine ⟨max (2 * TG) TS, hTS.trans_le (le_max_right _ _), ?_⟩
   intro n H t p r Q Km ht htime hsmall hvol hguard y Rad dCenter hRad hdCenter hfit hcenter
     U hscalar
+  let g : (H.stageAt t).Metric := H.stageMetric (H.activeStage t) t
+  let rb : (H.stageAt t).Carrier → ℝ → Set (H.stageAt t).Carrier := riemannianBallOf g
+  let re : (H.stageAt t).Carrier → (H.stageAt t).Carrier → ℝ≥0∞ := riemannianEDistOf g
   have hr : 0 < r := hsmall.1
   have hQ : 0 < Q := mul_pos hHpos (inv_pos.mpr (sq_pos_of_pos hr))
   have hM : 0 < m * Q := mul_pos hmp hQ
   have hsmallCopy := hsmall
   obtain ⟨_hr, aSeed, haT, hclock, hseed⟩ := hsmallCopy
-  have hp : p ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p r := by
-    change riemannianEDistOf _ p p < ENNReal.ofReal r
+  have hp : p ∈ rb p r := by
+    change riemannianEDistOf g p p < ENNReal.ofReal r
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr hr
   obtain ⟨seedTrace, _hcontrolled⟩ := hseed p hp
   have hdist (x : (H.stageAt t).Carrier) (hx : x ∈ U) :
-      riemannianEDistOf (H.stageMetric (H.activeStage t) t) p x ≤ ENNReal.ofReal (d0 * r) := by
-    have hx' : riemannianEDistOf (H.stageMetric (H.activeStage t) t) y x <
+      re p x ≤ ENNReal.ofReal (d0 * r) := by
+    have hx' : re y x <
         ENNReal.ofReal (Rad / Real.sqrt Q) := hx
-    exact seed_closedBall_distance_CXSP (H.stageMetric (H.activeStage t) t)
+    exact seed_closedBall_distance_CXSP g
       hHpos hr hRad.le hdCenter hfit hcenter x hx'.le
   have hpointX (x : (H.stageAt t).Carrier) (hx : x ∈ U) :=
     hpointN n t p r ((le_max_right _ _).trans ht) htime hsmall hvol hguard
@@ -339,6 +342,10 @@ theorem exists_prepared_time_scalar_escape_bdd_C11SP
   intro chi hchi hscale Rad dAnchor hdAnchor hfit idx H time p anchor r htime hsmall hvol
     hguard htlim stage metric Qbase hQbase Xall hanchorR hanchorDist hfailure
   let scalarAt (i : ℕ) : (stage i).Carrier → ℝ := metricScalarAt (metric i)
+  let rbp : ∀ i, (stage i).Carrier → ℝ → Set (stage i).Carrier :=
+    fun i => riemannianBallOf (metric i)
+  let rbq : ∀ i, (stage i).Carrier → ℝ → Set (stage i).Carrier :=
+    fun i => riemannianBallOf (scaleMetric (Qbase i) (hQbase i) (metric i))
   have hchip : 0 < chi := zero_lt_one.trans_le hchi
   have hHpos : 0 < Haux := by linarith only [hHaux]
   have hHbase : 0 < chi * Haux := mul_pos hchip hHpos
@@ -349,7 +356,7 @@ theorem exists_prepared_time_scalar_escape_bdd_C11SP
     have hterm : 0 < Rad / Real.sqrt (chi * Haux) :=
       div_pos hRad (Real.sqrt_pos.mpr hHbase)
     linarith only [hfit, hbuffer, hΔ, hgamma, hterm]
-  have hanchorBall (i : ℕ) : anchor i ∈ riemannianBallOf (metric i) (p i) (Afac * r i) := by
+  have hanchorBall (i : ℕ) : anchor i ∈ rbp i (p i) (Afac * r i) := by
     apply (hanchorDist i).trans_lt
     apply (ENNReal.ofReal_lt_ofReal_iff (mul_pos (zero_lt_one.trans hA) (hr i))).mpr
     exact mul_lt_mul_of_pos_right hcenterA (hr i)
@@ -372,14 +379,14 @@ theorem exists_prepared_time_scalar_escape_bdd_C11SP
     exact ⟨W, hchart, p i, hpcomp, hgap⟩
   let distN (i : ℕ) (z : (stage i).Carrier) : ℝ≥0∞ :=
     riemannianEDistOf (Xall.obj i).metric (anchor i) z
-  let scalarN (i : ℕ) (z : (stage i).Carrier) : ℝ := metricScalarAt (metric i) z / Qbase i
+  let scalarN (i : ℕ) (z : (stage i).Carrier) : ℝ := scalarAt i z / Qbase i
   have hunit : ∃ B : ℝ, ∀ᶠ i in atTop, ∀ z : (stage i).Carrier,
       distN i z < ENNReal.ofReal (1 : ℝ) → scalarN i z ≤ B := by
     refine ⟨C2, hbase.mono ?_⟩
     intro i hi z hz
     obtain ⟨W, _hchart, _hgap⟩ := hi
-    have hzBall : z ∈ riemannianBallOf (scaleMetric (Qbase i) (hQbase i) (metric i))
-        (anchor i) 1 := hz
+    have hzBall : z ∈ rbq i (anchor i) 1 := hz
+    dsimp only [rbq] at hzBall
     rw [escape_scaled_ball_eq_bdd_C11SP (metric i) (anchor i) (hQbase i) 1] at hzBall
     have hradius : 1 / Real.sqrt (Qbase i) ≤ W.radius := by
       simpa only [hanchorR i, one_div] using W.radius_lower
@@ -436,11 +443,11 @@ theorem exists_prepared_time_scalar_escape_bdd_C11SP
     have hprimary : Qbase i = chi * Qaux := rfl
     have hradius : RadAux / Real.sqrt Qaux = Rwide / Real.sqrt (Qbase i) :=
       escape_primary_radius_bdd_C11SP hchip hQaux Rwide
-    have hterminal : ∀ w ∈ riemannianBallOf (metric i) (anchor i)
+    have hterminal : ∀ w ∈ rbp i (anchor i)
         (RadAux / Real.sqrt Qaux), scalarAt i w ≤ m * Qaux := by
       intro w hw
-      have hwN : w ∈ riemannianBallOf (scaleMetric (Qbase i) (hQbase i) (metric i))
-          (anchor i) Rwide := by
+      have hwN : w ∈ rbq i (anchor i) Rwide := by
+        dsimp only [rbq]
         rw [escape_scaled_ball_eq_bdd_C11SP (metric i) (anchor i) (hQbase i) Rwide, ← hradius]
         exact hw
       have hR : scalarAt i w ≤ B * Qbase i :=
@@ -634,6 +641,7 @@ theorem exists_guard_scalar_escape_bdd_C11SP
   obtain ⟨hφ, anchor, hanchorR, hanchorDist, hgeom, hnorm, _hratio, hbadQ, hfailure⟩ := hanchors
   refine ⟨hφ, anchor, ?_⟩
   intro stage metric
+  let sc : ∀ i, (stage i).Carrier → ℝ := fun i => metricScalarAt (metric i)
   let Q : ℕ → ℝ := fun i => chi * (Haux * (r (φ i) ^ 2)⁻¹)
   have hQ (i : ℕ) : 0 < Q i :=
     mul_pos (zero_lt_one.trans_le hchi)
@@ -645,21 +653,20 @@ theorem exists_guard_scalar_escape_bdd_C11SP
   let Qseed : ℕ → ℝ := fun i => Hbase * (r (φ i) ^ 2)⁻¹
   have hQseed (i : ℕ) : 0 < Qseed i :=
     mul_pos hHbasePos (inv_pos.mpr (sq_pos_of_pos (hsmall (φ i)).1))
-  have hmetricSeed (i : ℕ) : scaleMetric (Q i) (hQ i) (metric i) =
+  have hmetricSeed (i : ℕ) : (Xall.obj i).metric =
       scaleMetric (Qseed i) (hQseed i) (metric i) :=
     guard_scaleMetric_congr_bdd_C11SP (metric i) (hQ i) (hQseed i) (hscaleSeed i)
-  have hanchorPrimary (i : ℕ) : metricScalarAt (metric i) (anchor i) = Q i :=
+  have hanchorPrimary (i : ℕ) : sc i (anchor i) = Q i :=
     (hanchorR i).trans (hscaleSeed i).symm
   have hnormPrimary (i : ℕ) :
       riemannianEDistOf (Xall.obj i).metric (anchor i) (x (φ i)) <
         ENNReal.ofReal (A * Real.sqrt Hbase) := by
-    change riemannianEDistOf (scaleMetric (Q i) (hQ i) (metric i)) _ _ < _
     rw [hmetricSeed i]
     exact hnorm i
-  have hbadPrimary : Tendsto (fun i => metricScalarAt (metric i) (x (φ i)) / Q i)
+  have hbadPrimary : Tendsto (fun i => sc i (x (φ i)) / Q i)
       atTop atTop := by
-    have heq : (fun i => metricScalarAt (metric i) (x (φ i)) / Q i) =
-        fun i => metricScalarAt (metric i) (x (φ i)) / Qseed i := by
+    have heq : (fun i => sc i (x (φ i)) / Q i) =
+        fun i => sc i (x (φ i)) / Qseed i := by
       funext i
       rw [hscaleSeed i]
     rw [heq]
@@ -680,7 +687,7 @@ theorem exists_guard_scalar_escape_bdd_C11SP
     have hfailurePrimary : ∃ R : ℝ, 0 < R ∧ R + 2 ≤ Rad ∧
         ¬ ∃ B : ℝ, ∀ᶠ i in atTop, ∀ z : (stage i).Carrier,
           riemannianEDistOf (Xall.obj i).metric (anchor i) z < ENNReal.ofReal R →
-            metricScalarAt (metric i) z / Q i ≤ B := by
+            sc i z / Q i ≤ B := by
       obtain ⟨R, hR, hRad, hfail⟩ := hfailure
       refine ⟨R, hR, hRad, ?_⟩
       rintro ⟨B, hB⟩
@@ -689,7 +696,6 @@ theorem exists_guard_scalar_escape_bdd_C11SP
       filter_upwards [hB] with i hi z hz
       have hzPrimary : riemannianEDistOf (Xall.obj i).metric (anchor i) z <
           ENNReal.ofReal R := by
-        change riemannianEDistOf (scaleMetric (Q i) (hQ i) (metric i)) _ _ < _
         rwa [hmetricSeed i]
       simpa only [hscaleSeed i] using hi z hzPrimary
     have hout := hrunFixed (idx ∘ φ) (fun i => t (φ i)) (fun i => p (φ i)) anchor
@@ -984,12 +990,15 @@ theorem exists_prepared_time_secondary_ball_bdd_C11SP
     hTcan.trans_le ((le_max_left _ _).trans (le_max_left _ _)), ?_⟩
   intro n H t p r Q ell β ht htime hsmall hvol hguard aSeed haT hclock seedTrace
     y dCenter hdCenter hfit hcenter Rn hlower hupper U
+  let g : (H.stageAt t).Metric := H.stageMetric (H.activeStage t) t
+  let rb : (H.stageAt t).Carrier → ℝ → Set (H.stageAt t).Carrier := riemannianBallOf g
+  let re : (H.stageAt t).Carrier → (H.stageAt t).Carrier → ℝ≥0∞ := riemannianEDistOf g
   have hr : 0 < r := hsmall.1
   have hQ : 0 < Q := mul_pos hHpos (inv_pos.mpr (sq_pos_of_pos hr))
   have hM : 0 < (C * L) * Q := mul_pos (by linarith only [hm]) hQ
   have hradH : 0 < 1 / Real.sqrt H0 := one_div_pos.mpr (Real.sqrt_pos.mpr hHpos)
   have hcenterA : dCenter < Afac := by linarith only [hfit, hbuffer, hradH, hΔ, hγ]
-  have hyA : y ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (Afac * r) := by
+  have hyA : y ∈ rb p (Afac * r) := by
     apply hcenter.trans_lt
     apply (ENNReal.ofReal_lt_ofReal_iff (mul_pos (zero_lt_one.trans hA) hr)).mpr
     exact mul_lt_mul_of_pos_right hcenterA hr
@@ -1003,12 +1012,12 @@ theorem exists_prepared_time_secondary_ball_bdd_C11SP
     ((le_max_left _ _).trans ((le_max_left _ _).trans ht))
     htime hsmall hvol y hyA hR).1
   have hyU : y ∈ U := by
-    change riemannianEDistOf (H.stageMetric (H.activeStage t) t) y y < _
+    change riemannianEDistOf g y y < _
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr (inv_pos.mpr (Real.sqrt_pos.mpr W.Q_pos))
   have hscalar := (secondary_unit_ball_scalar_CXSP W hC hC2 hL3 hQ hupper).2
   have hdist := secondary_unit_ball_distance_CXSP
-    (H.stageMetric (H.activeStage t) t) hHpos hr hL3 hlower hdCenter hfit hcenter
+    g hHpos hr hL3 hlower hdCenter hfit hcenter
   have hpointX (x : (H.stageAt t).Carrier) (hx : x ∈ U) :=
     hpointN n t p r ((le_max_right _ _).trans ht) htime hsmall hvol hguard
       aSeed haT hclock seedTrace x (hscalar x hx) (hdist x hx)
@@ -1244,6 +1253,8 @@ theorem exists_secondary_jets_of_traced_region_bdd_C11SP
   let J : ℕ → ℝ := fun m => max 1 (D m * 2 ^ (m + 2))
   refine ⟨J, fun m => le_max_left _ _, ?_⟩
   intro H t y Rn hRn htraced m z hz
+  let cd : ℕ → (H.stageAt t).Carrier → ℝ :=
+    fun j => curvDerivNorm j (H.stageMetric (H.activeStage t) t)
   have hsqrt : 0 < Real.sqrt Rn := Real.sqrt_pos.mpr hRn
   let s := 1 / (2 * Real.sqrt Rn)
   have hs : 0 < s := by dsimp only [s]; positivity
@@ -1273,7 +1284,7 @@ theorem exists_secondary_jets_of_traced_region_bdd_C11SP
     rw [one_div, inv_pow, div_inv_eq_mul, mul_pow]
     ring
   rw [hrescale] at hb
-  have hphysical : curvDerivNorm m (H.stageMetric (H.activeStage t) t) z ≤
+  have hphysical : cd m z ≤
       J m * Real.sqrt Rn ^ (m + 2) :=
     hb.trans (mul_le_mul_of_nonneg_right (le_max_right _ _)
       (pow_nonneg hsqrt.le _))
@@ -1281,7 +1292,7 @@ theorem exists_secondary_jets_of_traced_region_bdd_C11SP
   rw [curvDerivNorm_scaleMetric]
   apply (div_le_iff₀ (mul_pos hRn (pow_pos hsqrt m))).mpr
   calc
-    curvDerivNorm m (H.stageMetric (H.activeStage t) t) z ≤
+    cd m z ≤
         J m * Real.sqrt Rn ^ (m + 2) := hphysical
     _ = J m * (Rn * Real.sqrt Rn ^ m) := by
       rw [pow_add, Real.sq_sqrt hRn.le]
@@ -1449,15 +1460,16 @@ theorem exists_prepared_time_mapped_jets_bdd_C11SP
   have hdCenter : 0 ≤ dAnchor + rho / Real.sqrt (χ * H0) :=
     add_nonneg hdAnchor (div_nonneg hrho.le (Real.sqrt_nonneg _))
   filter_upwards [hdist, hband, htSub.eventually_ge_atTop T₀] with n hdn hbn htn
-  change (Qbase (f n) / χ) * (L - 1) < metricScalarAt (gs (f n)) (Phi.map n z) ∧
-    metricScalarAt (gs (f n)) (Phi.map n z) < (Qbase (f n) / χ) * (L + 1) at hbn
+  let scg : (Ps (f n)).Carrier → ℝ := metricScalarAt (gs (f n))
+  change (Qbase (f n) / χ) * (L - 1) < scg (Phi.map n z) ∧
+    scg (Phi.map n z) < (Qbase (f n) / χ) * (L + 1) at hbn
   have haux : Qbase (f n) / χ = H0 * (r (f n) ^ 2)⁻¹ := by
     rw [hscale (f n)]
     field_simp [hχ.ne', (hr (f n)).ne']
   rw [haux] at hbn
   have hQ : 0 < H0 * (r (f n) ^ 2)⁻¹ :=
     mul_pos hHpos (inv_pos.mpr (sq_pos_of_pos (hr (f n))))
-  have hRn : 0 < metricScalarAt (gs (f n)) (Phi.map n z) :=
+  have hRn : 0 < scg (Phi.map n z) :=
     (mul_pos hQ (by linarith only [hL3] : 0 < L - 1)).trans hbn.1
   refine ⟨hRn, ?_⟩
   exact hmainN (idx (f n)) (t (f n)) (p (f n)) (r (f n)) htn

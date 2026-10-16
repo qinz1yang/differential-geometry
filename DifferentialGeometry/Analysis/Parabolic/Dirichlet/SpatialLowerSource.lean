@@ -45,8 +45,9 @@ private theorem exists_lp_product_source
         apply integral_congr_ae
         filter_upwards [hvt] with x hx
         rw [hx]
-  obtain ⟨F, _, hF⟩ := DifferentialGeometry.Analysis.Sobolev.Euclidean.exists_lp_product_weakPartial
-    (by norm_num) hΩ k U V hc hDc hs hweak
+  refine (DifferentialGeometry.Analysis.Sobolev.Euclidean.exists_lp_product_weakPartial
+    (by norm_num) hΩ k U V hc hDc hs hweak).elim fun F hFdata => ?_
+  obtain ⟨-, hF⟩ := hFdata
   refine ⟨F, ?_⟩
   intro φ hφ hφc hφs
   have heq := DifferentialGeometry.Analysis.Sobolev.Euclidean.integral_fderiv_prod_eq_neg_of_hasWeakPartialDeriv
@@ -70,6 +71,25 @@ private theorem memLp_restrict_time_product
     MemLp f p (((timeMeasure T).restrict (Icc t₀ t₁)).prod (volume.restrict Ω)) := by
   rw [← Measure.prod_restrict] at hf
   exact hf.mono_measure (Measure.prod_mono Measure.restrict_le_self le_rfl)
+
+private theorem contDiffOn_comp_prodMk_const
+    {d : ℕ} {J : Set ℝ} {Ω : Set (EuclideanSpace ℝ (Fin d))}
+    {f : ℝ × EuclideanSpace ℝ (Fin d) → ℝ} {t : ℝ}
+    (hf : ContDiffOn ℝ (⊤ : ℕ∞) f (J ×ˢ Ω)) (ht : t ∈ J) :
+    ContDiffOn ℝ (⊤ : ℕ∞) (fun x => f (t, x)) Ω :=
+  hf.comp (contDiffOn_const.prodMk contDiffOn_id) fun y hy => ⟨ht, hy⟩
+
+private theorem memLp_restrict_time_product_of_continuousOn
+    {d : ℕ} {T t₀ t₁ : ℝ} {Ω : Set (EuclideanSpace ℝ (Fin d))} {a : ℝ → ℝ}
+    (hacont : ContinuousOn a (Icc (0 : ℝ) T)) (hΩc : IsCompact (closure Ω))
+    (hΩm : MeasurableSet Ω) :
+    MemLp (fun p : ℝ × EuclideanSpace ℝ (Fin d) => a p.1) ∞
+      (((timeMeasure T).restrict (Icc t₀ t₁)).prod (volume.restrict Ω)) := by
+  have hc := hacont.comp continuousOn_fst (fun _ hp => hp.1 : MapsTo Prod.fst
+    (Icc (0 : ℝ) T ×ˢ closure Ω) (Icc (0 : ℝ) T))
+  exact memLp_restrict_time_product (hc.memLp_top_of_subset_isCompact
+    (isCompact_Icc.prod hΩc) (measurableSet_Icc.prod hΩm)
+    (prod_mono Subset.rfl subset_closure) (μ := (volume : Measure ℝ).prod volume))
 
 private theorem exists_lp_sum_source
     {d : ℕ} {μ : Measure ℝ} [IsLocallyFiniteMeasure μ]
@@ -242,12 +262,8 @@ theorem IsWeakEvolutionSolution.exists_lp_weakPartial_localLowerSource
     memLp_restrict_time_product (MetricExtension.traceTimeDerivMetric_comp_chartInverse_memLp_top
       hG isCompact_Icc hreg α hΩ₀.measurableSet hΩ₀c
       (hΩ₀s.trans (image_mono interior_subset)) (volume.prod volume))
-  have ha : MemLp (fun p : ℝ × EuStd => a p.1) ∞ (μ.prod (volume.restrict Ω₀)) := by
-    have hc := hacont.comp continuousOn_fst (fun _ hp => hp.1 : MapsTo Prod.fst
-      (Icc (0 : ℝ) T ×ˢ closure Ω₀) (Icc (0 : ℝ) T))
-    exact memLp_restrict_time_product (hc.memLp_top_of_subset_isCompact
-      (isCompact_Icc.prod hΩ₀c) (measurableSet_Icc.prod hΩ₀.measurableSet)
-      (prod_mono Subset.rfl subset_closure) (μ := (volume : Measure ℝ).prod volume))
+  have ha : MemLp (fun p : ℝ × EuStd => a p.1) ∞ (μ.prod (volume.restrict Ω₀)) :=
+    memLp_restrict_time_product_of_continuousOn hacont hΩ₀c hΩ₀.measurableSet
   let C := fun i (p : ℝ × EuStd) => ρ p * B i p
   let C₀ := fun p : ℝ × EuStd => ρ p * ((1 / 2 : ℝ) * τ p - a p.1)
   have hC (i) : MemLp (C i) ∞ (μ.prod (volume.restrict Ω₀)) := hρ.fun_mul (r := ∞) (hB i)
@@ -272,17 +288,17 @@ theorem IsWeakEvolutionSolution.exists_lp_weakPartial_localLowerSource
     have hBs := (MetricExtension.chartCoeffOnE_comp_toEuclidean_symm_family_contDiffOn X α hXsmooth i).mono
       (prod_mono Subset.rfl (subset_closure.trans (hΩ₀s.trans (image_mono interior_subset))))
     filter_upwards [hmem] with t ht
-    exact (hρs.mul hBs).comp (contDiffOn_const.prodMk contDiffOn_id) (fun y hy => ⟨hreg ht, hy⟩)
+    exact contDiffOn_comp_prodMk_const (hρs.mul hBs) (hreg ht)
   have hC₀s : ∀ᵐ t ∂μ, ContDiffOn ℝ (⊤ : ℕ∞) (fun x => C₀ (t, x)) Ω₀ := by
     have hτs := MetricExtension.traceTimeDerivMetric_comp_chartInverse_contDiffOn hG Subset.rfl α
       (subset_closure.trans hΩ₀s)
     filter_upwards [hmem] with t ht
-    have hr := hρs.comp (contDiffOn_const.prodMk contDiffOn_id) (fun y hy => ⟨hreg ht, hy⟩)
-    have hτt := hτs.comp (contDiffOn_const.prodMk contDiffOn_id) (fun y hy => ⟨hreg ht, hy⟩)
+    have hr := contDiffOn_comp_prodMk_const hρs (hreg ht)
+    have hτt := contDiffOn_comp_prodMk_const hτs (hreg ht)
     exact hr.mul (((contDiffOn_const (c := (1 / 2 : ℝ))).mul hτt).sub (contDiffOn_const (c := a t)))
   choose F hF using fun i => exists_lp_product_source hΩ₀ k (hC i) (hDC i) (hCs i) (hV i)
     (Lp.memLp (DV i k)) (hVweak i)
-  obtain ⟨F₀, hF₀⟩ := exists_lp_product_source hΩ₀ k hC₀ hDC₀ hC₀s hU (hV k) hUweak
+  refine (exists_lp_product_source hΩ₀ k hC₀ hDC₀ hC₀s hU (hV k) hUweak).elim fun F₀ hF₀ => ?_
   exact exists_lp_sum_source k (fun i => (hC i).fun_mul (r := 2) (hV i))
     (hC₀.fun_mul (r := 2) hU) F F₀ hF hF₀
 

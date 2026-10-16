@@ -188,9 +188,24 @@ theorem IsWeakEvolutionSolution.exists_timeH1_cutoff_gradient_scalar_source
   have hweak (j) : ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv j
       (fun x => H k j (t, x)) (fun x => W (t, x)) Ω₀ :=
     hasWeakPartialDeriv_of_spacetime_representatives hΩ₀ hsub j (hH k j) hW hc
-  have hscalar := exists_lp_scalar_source_of_cutoff_pairing
-    q hG isCompact_Icc hreg α hΩ₀ hΩ₀c hΩ₀s (μ := μ) Measure.restrict_le_self
-    hη hηs (hB k) hV (H k) hweak
+  have hscalar (β : Lp (H1ComplDirichlet q →L[ℝ] ℝ) 2 μ)
+      (hβ : ∀ (τ : Lp ℝ 2 μ) (z : H1ComplDirichlet q),
+        (∫ t, τ t * β t z ∂μ) =
+          (∫ p, τ p.1 * B k p * H1ComplDirichletToLp q z
+            ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm p.2)) ∂ν) +
+          ∑ j, ∫ p, τ p.1 * E k j p *
+            dirichletLocalWeakPartialLp q α hΩ₀ hΩ₀c hΩ₀s j z p.2 ∂ν) :
+      ∃ f : Lp ℝ 2 ν,
+        (f =ᵐ[ν] fun p => B k p - ∑ i, ∑ j,
+          (P i j p * H k j p +
+            fderiv ℝ (fun x => P i j (p.1, x)) p.2 (EuclideanSpace.single j 1) * V k p)) ∧
+        (∀ z : Lp (H1ComplDirichlet q) 2 μ,
+          (∫ t, β t (z t) ∂μ) =
+            ∫ t, (∫ x in Ω₀, f (t, x) * H1ComplDirichletToLp q (z t)
+              ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm x))) ∂μ) := by
+    exact exists_lp_scalar_source_of_cutoff_pairing
+      q hG isCompact_Icc hreg α hΩ₀ hΩ₀c hΩ₀s (μ := μ) Measure.restrict_le_self
+      hη hηs (hB k) hV (H k) hweak β hβ
   exact exists_source_of_time_packet (hpacket k) hscalar
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

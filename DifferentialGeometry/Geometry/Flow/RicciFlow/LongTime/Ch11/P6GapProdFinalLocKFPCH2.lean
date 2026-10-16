@@ -690,11 +690,11 @@ theorem hgapJF8_locCR_of_producers_KFP_CH2 {P : OrientedThreeStage.{u}} {g : P.M
   obtain ⟨Phi, hPhi, hphi⟩ :=
     Perelman.exists_admissiblePinchingFunction_phiAlmostNonnegative_of_fixedHamiltonIveyRegion.{u}
       (a₀ := 1) one_pos
-  have hT₀' : ∀ n, Classical.choose (diagonalPack_nom_CXKN (H := F.tower.history) records
-      (fun n => 1 / ((n : ℝ) + 1) ^ 2) (fun n => (n : ℝ) + 1) (fun n => 1 / ((n : ℝ) + 1))
-      (fun n => 1 / ((n : ℝ) + 1)) (fun n => n + 2) (fun n => ⟨by positivity, le_rfl⟩)
-      (fun n => by positivity) (fun n => by positivity) ha₀ (fun _ => 0) hP5L hδq hanti) n ≤
-      T₀ n := fun n => by
+  let pack := diagonalPack_nom_CXKN (H := F.tower.history) records
+    (fun n => 1 / ((n : ℝ) + 1) ^ 2) (fun n => (n : ℝ) + 1) (fun n => 1 / ((n : ℝ) + 1))
+    (fun n => 1 / ((n : ℝ) + 1)) (fun n => n + 2) (fun n => ⟨by positivity, le_rfl⟩)
+    (fun n => by positivity) (fun n => by positivity) ha₀ (fun _ => 0) hP5L hδq hanti
+  have hT₀' : ∀ n, Classical.choose pack n ≤ T₀ n := fun n => by
     have h := hT₀ n
     unfold lateThrJF_P6WR2 at h
     simp only [eq_true ha₀, dite_true] at h
@@ -710,11 +710,7 @@ theorem hgapJF8_locCR_of_producers_KFP_CH2 {P : OrientedThreeStage.{u}} {g : P.M
   have hJ16 := hOpenData.2.1
   have hclosGF := hOpenData.2.2
   -- D-7：records / J4 / J5 / J8 取 KNOM 的一次 `choose_spec`（固定档 ζ = δ₀ = 1/(n+1)、Rn = n+1、m₀ = n+2）
-  obtain ⟨p, recordsK, hRecordsData⟩ :=
-    Classical.choose_spec (diagonalPack_nom_CXKN (H := F.tower.history) records
-      (fun n => 1 / ((n : ℝ) + 1) ^ 2) (fun n => (n : ℝ) + 1) (fun n => 1 / ((n : ℝ) + 1))
-      (fun n => 1 / ((n : ℝ) + 1)) (fun n => n + 2) (fun n => ⟨by positivity, le_rfl⟩)
-      (fun n => by positivity) (fun n => by positivity) ha₀ (fun _ => 0) hP5L hδq hanti) T₀ hT₀' ind
+  obtain ⟨p, recordsK, hRecordsData⟩ := Classical.choose_spec pack T₀ hT₀' ind
   have hcan := hRecordsData.1
   have hδ := hRecordsData.2.1
   have hacc := hRecordsData.2.2.1
@@ -752,8 +748,8 @@ theorem hgapJF8_locCR_of_producers_KFP_CH2 {P : OrientedThreeStage.{u}} {g : P.M
     filter_upwards [hwin T hT] with n hn
     intro v _ hv x
     exact ⟨0 + (v : ℝ), by simpa only [zero_add] using (h1 n).trans (hn.trans hv), hpin n v x⟩
-  have hR1 : ∀ n, 1 ≤ R n := fun n => by
-    exact (le_add_of_nonneg_left (Nat.cast_nonneg n)).trans (hRr n)
+  have hR1 : ∀ n, 1 ≤ R n := fun n =>
+    (le_add_of_nonneg_left (Nat.cast_nonneg n)).trans (hRr n)
   have hRr1 : Tendsto (fun n => R n * (fun _ : ℕ => (1 : ℝ)) n ^ 2) atTop atTop := by
     simp only [one_pow, mul_one]
     exact tendsto_atTop_mono hRr (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)

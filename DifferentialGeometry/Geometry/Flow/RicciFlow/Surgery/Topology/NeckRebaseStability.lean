@@ -373,9 +373,6 @@ private theorem strict_tower_difference_bound
   have hh := hbound v x hx
   dsimp only at hh
   rw [cylinderTensorCovDeriv_eq_tensor02CovDeriv] at hh
-  change tensor02CovDerivNormWith r (Z q v)
-    ((shrinkingCylinderMetric ⟨t, ht.2.trans_lt zero_lt_one⟩).restrictOpen (neckBuffer δ))
-    ((shrinkingCylinderMetric ⟨t, ht.2.trans_lt zero_lt_one⟩).restrictOpen (neckBuffer δ)) x ≤ η at hh
   rw [hZeq q v, shrinkingCylinderMetric_eq_flow] at hh
   exact hh.trans_lt hη
 
@@ -476,8 +473,8 @@ private theorem exists_neck_metric_time_towers_with_strict_reparametrized_bounds
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen NeckCylinderModel
       (neckBuffer δ).isOpen)
   let C : type_of% S :=
-    { base.metric := fun t =>
-        (PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ) }
+    { S with base := { S.base with metric := fun t =>
+        (PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen (neckBuffer δ) } }
   have hC := shrinkingCylinderMetric_isSolutionOn_neckBuffer_closed
     δ a (by linarith)
   have hc0 : c < 0 := by linarith
@@ -489,15 +486,9 @@ private theorem exists_neck_metric_time_towers_with_strict_reparametrized_bounds
   refine ⟨A, B, hA0, hB0, hAd, hBd, hZeq, ?_⟩
   intro time scale htime hscale hsource
   obtain ⟨η, hη, hbound⟩ := hbound
-  have hpair (r q : ℕ) (hrq : r + 2 * q ≤ k) :
-      ∀ᶠ n in atTop, ∀ t ∈ Icc (-1 : ℝ) 0, ∀ x ∈ neckClosedTest δ,
-        tensor02CovDerivNormWith r
-          ((scale n * (scale n)⁻¹ ^ q) • A q (parabolicTime (time n) (scale n) t) - B q t)
-          (C.base.metric t) (C.base.metric t) x < ε := by
+  have hpair (r q : ℕ) (hrq : r + 2 * q ≤ k) := by
     have hstrict (t : ℝ) (ht : t ∈ Icc (-1 : ℝ) 0) (x : neckBuffer δ)
-        (hx : x ∈ neckClosedTest δ) :
-        tensor02CovDerivNormWith r (A q t - B q t)
-          (C.base.metric t) (C.base.metric t) x < ε :=
+        (hx : x ∈ neckClosedTest δ) :=
       strict_tower_difference_bound hc hη A B Z hZeq r q
         (hbound r q hrq) ht x hx
     exact eventually_strict_reparametrized_error_norm_on_compact C.base.metric (A q) (B q)

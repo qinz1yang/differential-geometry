@@ -68,8 +68,10 @@ theorem exists_flat_cover_metric_CPF3 {n : ℕ} (hn : Module.finrank ℝ E = n)
         ((e.symm.toDiffeomorph.contMDiff x).mdifferentiableAt (by simp))
       rw [e.symm.mfderiv_eq] at hc
       exact congrArg (fun D => D z) hc
-    exact (congrArg₂ (fun u z : TangentSpace I (p x) => g.inner (p x) u z) (hD v) (hD w)).trans
-      ((hmetricF (e.symm x) (e.symm v) (e.symm w)).trans (o.symm.inner_map_map v w))
+    change g.inner (F (e.symm x)) (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I p x v)
+      (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I p x w) = inner ℝ v w
+    rw [hD v, hD w, hmetricF]
+    exact o.symm.inner_map_map v w
   exact ⟨p, hl, hcovF.comp_homeomorph e.symm.toHomeomorph,
     hsurjF.comp e.symm.surjective, hmetric⟩
 
@@ -88,7 +90,8 @@ theorem torus_riemannOp_eq_zero_CPF3 (C : HyperbolicCusp) (x : Torus)
     riemannOp (LeviCivita (I := torusModel) C.torusMetric) x X Y Z = 0 := by
   have hsec : GC.Geometry.HasConstantSectionalCurvature C.torusMetric (0 : ℝ) := by
     intro p v w _
-    rw [sectionalCurvature_eq_metricRm04StandardAt_div, C.torus_flat p v w, zero_div]
+    exact sectionalCurvature_eq_zero_of_metricRm04StandardAt_eq_zero C.torusMetric p v w
+      (C.torus_flat p v w)
   rw [GC.Geometry.riemannOp_eq_smul_of_hasConstantSectionalCurvature hsec x X Y Z, zero_smul]
 
 /-- The torus without its product metric structure (so that a Riemannian metric structure can be

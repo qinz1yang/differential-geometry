@@ -177,7 +177,7 @@ private theorem h2_add_le
         norm (iteratedCovGrad (I := I) g r s i A +
           iteratedCovGrad (I := I) g r s i B) :=
       norm_nonneg _
-    nlinarith [sq_nonneg
+    nlinarith only [htri, hnnA, hnnB, hnnAB, sq_nonneg
       (norm (iteratedCovGrad (I := I) g r s i A) -
         norm (iteratedCovGrad (I := I) g r s i B))]
   calc
@@ -203,7 +203,7 @@ private theorem h2_smul_le
         ∑ i ∈ Finset.range 3,
           norm (iteratedCovGrad (I := I) g r s i A) ^ 2 := by
   have ha_sq : |a| ^ 2 <= 1 := by
-    nlinarith [abs_nonneg a]
+    nlinarith only [ha, abs_nonneg a]
   refine Finset.sum_le_sum ?_
   intro i _
   rw [iteratedCovGrad_smul, norm_smul, Real.norm_eq_abs]
@@ -529,10 +529,9 @@ theorem exists_deTurckLieEdgePairingFamily_secondOrder_tame_bound
     mul_nonneg (abs_nonneg s) hdelta_nonneg
   have hboundP :
       gFibreOpBound (I := I) (M := M) g
-        (ccTensorBilinSymm (I := I) g P) (|s| * delta) := by
-    simpa only [P] using
-      gFibreOpBound_ccTensorBilinSymm_smul
-        (I := I) (M := M) g s T hdelta
+        (ccTensorBilinSymm (I := I) g P) (|s| * delta) :=
+    gFibreOpBound_ccTensorBilinSymm_smul
+      (I := I) (M := M) g s T hdelta
   let mono : Equiv.Perm (Fin 4) -> SmoothCcTensor g 2 2 := fun sigma =>
     decompositionKernelContractionMonomialField (I := I) (M := M) g g1
       (iteratedCovGrad (I := I) g 0 2 2 P) sigma
@@ -549,9 +548,8 @@ theorem exists_deTurckLieEdgePairingFamily_secondOrder_tame_bound
       (∑ i ∈ Finset.range 3,
         norm (iteratedCovGrad (I := I) g 2 2 i (mono sigma)) ^ 2) <= D := by
     intro sigma
-    simpa only [mono, g1, P, head, D] using
-      hmono g1 P (delta := |s| * delta) sigma A
-        htie hPsymm hscaled_le hscaled_nonneg hboundP hA hPjet
+    exact hmono g1 P (delta := |s| * delta) sigma A
+      htie hPsymm hscaled_le hscaled_nonneg hboundP hA hPjet
   have hpair_le : ∀ i : Fin 3,
       (∑ j ∈ Finset.range 3,
         norm (iteratedCovGrad (I := I) g 2 2 j (pair i)) ^ 2) <=
@@ -566,7 +564,7 @@ theorem exists_deTurckLieEdgePairingFamily_secondOrder_tame_bound
             2 * (∑ j ∈ Finset.range 3,
               norm (iteratedCovGrad (I := I) g 2 2 j
                 (mono ((q i).trans (Equiv.swap (0 : Fin 4) 1)))) ^ 2) := by
-        simpa only [pair] using h2_add_le (I := I) g
+        exact h2_add_le (I := I) g
           (mono (q i))
           (mono ((q i).trans (Equiv.swap (0 : Fin 4) 1)))
       _ <= 2 * D + 2 * D :=
@@ -587,7 +585,7 @@ theorem exists_deTurckLieEdgePairingFamily_secondOrder_tame_bound
           <= ∑ j ∈ Finset.range 3,
             norm (iteratedCovGrad (I := I) g 2 2 j
               ((1 / 2 : Real) • pair i)) ^ 2 := by
-        simpa only [term] using h2_smul_le
+        exact h2_smul_le
           (I := I) g (epsilon i) ((1 / 2 : Real) • pair i)
           (hepsilon i)
       _ <= ∑ j ∈ Finset.range 3,
@@ -645,7 +643,7 @@ theorem exists_deTurckLieEdgePairingFamily_secondOrder_tame_bound
       ring
     _ <= 40 * head + (40 * Bmono A) ^ 2 := by
       gcongr
-      nlinarith [sq_nonneg (Bmono A)]
+      nlinarith only [sq_nonneg (Bmono A)]
     _ = (∑ i ∈ Finset.range 3,
           Ctop i * norm (iteratedCovGrad (I := I) g 0 2
             (i + 2) P) ^ 2) + (B A) ^ 2 := by
@@ -699,9 +697,8 @@ theorem exists_linearizedRicciConnectionDifferenceOrderZeroCoefficient_secondOrd
   exact hint P
     (linearizedRicciConnectionDifferenceOrder0CoeffField
       (I := I) (M := M) g g1) A hA hPjet
-    (fun i hi x => by
-      simpa only [Ctop] using
-        hpoint g1 P htie hdelta_le hdelta_nonneg hbound i x)
+    (fun i hi x =>
+      hpoint g1 P htie hdelta_le hdelta_nonneg hbound i x)
 
 theorem exists_decompositionKernelContractionField_secondOrder_tame_bound
     (hDim : Module.finrank Real E = 3)
@@ -802,7 +799,7 @@ theorem exists_ricciOrderZeroBaseCoefficient_secondOrder_tame_bound
     intro j
     have hnorm :=
       norm_iteratedCovGrad_tensorSymmetrization_le (I := I) (M := M) g P j
-    nlinarith [norm_nonneg (iteratedCovGrad (I := I) g 0 2 j
+    nlinarith only [hnorm, norm_nonneg (iteratedCovGrad (I := I) g 0 2 j
       (ccTensor02Symm (I := I) (M := M) g P)),
       norm_nonneg (iteratedCovGrad (I := I) g 0 2 j P)]
   have hlow :
@@ -821,7 +818,7 @@ theorem exists_ricciOrderZeroBaseCoefficient_secondOrder_tame_bound
   have hinner :
       0 <= Ktop * A ^ 2 + Klow * (1 + A ^ 2) := by
     exact add_nonneg (mul_nonneg hKtop (sq_nonneg A))
-      (mul_nonneg hKlow (by nlinarith [sq_nonneg A]))
+      (mul_nonneg hKlow (by nlinarith only [sq_nonneg A]))
   calc
     (∑ i ∈ Finset.range 3,
         norm (iteratedCovGrad (I := I) g 2 2 i
@@ -838,7 +835,7 @@ theorem exists_ricciOrderZeroBaseCoefficient_secondOrder_tame_bound
         Klow * (1 + A ^ 2) := by
       exact add_le_add
         (mul_le_mul_of_nonneg_left htop hKtop)
-        (mul_le_mul_of_nonneg_left (by nlinarith [hlow]) hKlow)
+        (mul_le_mul_of_nonneg_left (by nlinarith only [hlow]) hKlow)
     _ = Ktop * norm (iteratedCovGrad (I := I) g 0 2 4 P) ^ 2 +
         (B A) ^ 2 := by
       rw [show (B A) ^ 2 = Ktop * A ^ 2 + Klow * (1 + A ^ 2) by
@@ -898,16 +895,14 @@ theorem exists_deTurckLieConnectionDifferenceDerivativeCoefficient_covariantJetN
   have hboundS :
       gFibreOpBound (I := I) (M := M) g
         (ccTensorBilinSymm (I := I) g Ps) delta := by
-    simpa only [Ps] using
-      gFibreOpBound_ccTensor02Symm (I := I) (M := M) g P hbound
+    exact gFibreOpBound_ccTensor02Symm (I := I) (M := M) g P hbound
   have hsup : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g 0 2 x
           (Ps.toSection x) <=
         ((Module.finrank Real E : Real) * delta0) ^ 2 := by
     intro x
-    simpa only [Ps] using
-      riemannianFiberNormSq_ccTensor02Symm_zero_le_fibreSmall (I := I) (M := M) g
-        hdelta0_nonneg P hdelta_le hdelta_nonneg hbound x
+    exact riemannianFiberNormSq_ccTensor02Symm_zero_le_fibreSmall (I := I) (M := M) g
+      hdelta0_nonneg P hdelta_le hdelta_nonneg hbound x
   have hperS : ∀ i,
       norm (iteratedCovGrad (I := I) g 2 2 i
           (deTurckLieConnectionDifferenceDerivCoeffField
@@ -923,7 +918,7 @@ theorem exists_deTurckLieConnectionDifferenceDerivativeCoefficient_covariantJetN
     have hnorm :=
       norm_iteratedCovGrad_tensorSymmetrization_le (I := I) (M := M) g P j
     dsimp only [Ps]
-    nlinarith [norm_nonneg
+    nlinarith only [hnorm, norm_nonneg
       (iteratedCovGrad (I := I) g 0 2 j
         (ccTensor02Symm (I := I) (M := M) g P)),
       norm_nonneg (iteratedCovGrad (I := I) g 0 2 j P)]
@@ -966,7 +961,7 @@ theorem exists_deTurckLieConnectionDifferenceDerivativeCoefficient_covariantJetN
     exact (hperS i).trans (add_le_add
       (mul_le_mul_of_nonneg_left htop (hKtop i))
       (mul_le_mul_of_nonneg_left
-        (by linarith [hwindow]) (hFlow i)))
+        (by linarith only [hwindow]) (hFlow i)))
   have hsum :
       (∑ i ∈ Finset.range 3,
         norm (iteratedCovGrad (I := I) g 2 2 i
@@ -983,7 +978,7 @@ theorem exists_deTurckLieConnectionDifferenceDerivativeCoefficient_covariantJetN
   have hinner :
       0 <= Kt * A ^ 2 + Kl * (1 + A ^ 2) :=
     add_nonneg (mul_nonneg hKt (sq_nonneg A))
-      (mul_nonneg hKl (by nlinarith [sq_nonneg A]))
+      (mul_nonneg hKl (by nlinarith only [sq_nonneg A]))
   calc
     (∑ i ∈ Finset.range 3,
         norm (iteratedCovGrad (I := I) g 2 2 i
@@ -1068,16 +1063,14 @@ theorem exists_deTurckLieCovariantDerivativeInsertion_covariantJetNormSq_two_tam
   have hboundS :
       gFibreOpBound (I := I) (M := M) g
         (ccTensorBilinSymm (I := I) g Ps) delta := by
-    simpa only [Ps] using
-      gFibreOpBound_ccTensor02Symm (I := I) (M := M) g P hbound
+    exact gFibreOpBound_ccTensor02Symm (I := I) (M := M) g P hbound
   have hsup : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g 0 2 x
           (Ps.toSection x) <=
         ((Module.finrank Real E : Real) * delta0) ^ 2 := by
     intro x
-    simpa only [Ps] using
-      riemannianFiberNormSq_ccTensor02Symm_zero_le_fibreSmall (I := I) (M := M) g
-        hdelta0_nonneg P hdelta_le hdelta_nonneg hbound x
+    exact riemannianFiberNormSq_ccTensor02Symm_zero_le_fibreSmall (I := I) (M := M) g
+      hdelta0_nonneg P hdelta_le hdelta_nonneg hbound x
   have hperS : ∀ i, i < 3 ->
       norm (iteratedCovGrad (I := I) g 2 2 i
           (deTurckLieCovariantDerivativeInsertionField
@@ -1095,7 +1088,7 @@ theorem exists_deTurckLieCovariantDerivativeInsertion_covariantJetNormSq_two_tam
     have hnorm :=
       norm_iteratedCovGrad_tensorSymmetrization_le (I := I) (M := M) g P j
     dsimp only [Ps]
-    nlinarith [norm_nonneg
+    nlinarith only [hnorm, norm_nonneg
       (iteratedCovGrad (I := I) g 0 2 j
         (ccTensor02Symm (I := I) (M := M) g P)),
       norm_nonneg (iteratedCovGrad (I := I) g 0 2 j P)]
@@ -1138,7 +1131,7 @@ theorem exists_deTurckLieCovariantDerivativeInsertion_covariantJetNormSq_two_tam
     exact (hperS i hi3).trans (add_le_add
       (mul_le_mul_of_nonneg_left htop hKtop)
       (mul_le_mul_of_nonneg_left
-        (by linarith [hwindow]) (hFlow i)))
+        (by linarith only [hwindow]) (hFlow i)))
   have hsum :
       (∑ i ∈ Finset.range 3,
         norm (iteratedCovGrad (I := I) g 2 2 i
@@ -1155,7 +1148,7 @@ theorem exists_deTurckLieCovariantDerivativeInsertion_covariantJetNormSq_two_tam
   have hinner :
       0 <= Kt * A ^ 2 + Kl * (1 + A ^ 2) :=
     add_nonneg (mul_nonneg hKt (sq_nonneg A))
-      (mul_nonneg hKl (by nlinarith [sq_nonneg A]))
+      (mul_nonneg hKl (by nlinarith only [sq_nonneg A]))
   calc
     (∑ i ∈ Finset.range 3,
         norm (iteratedCovGrad (I := I) g 2 2 i
@@ -1237,9 +1230,8 @@ theorem exists_lieCorrectionZeroCoefficient_secondOrder_tame_bound
           (Ps.toSection x) <=
         ((Module.finrank Real E : Real) * delta0) ^ 2 := by
     intro x
-    simpa only [Ps] using
-      riemannianFiberNormSq_ccTensor02Symm_zero_le_fibreSmall (I := I) (M := M) g
-        hdelta0_nonneg P hdelta_le hdelta_nonneg hbound x
+    exact riemannianFiberNormSq_ccTensor02Symm_zero_le_fibreSmall (I := I) (M := M) g
+      hdelta0_nonneg P hdelta_le hdelta_nonneg hbound x
   have hperS : ∀ i, i < 3 ->
       norm (iteratedCovGrad (I := I) g 2 2 i
           (lieCorrectionZeroField (I := I) (M := M) g g1 g_bg)) ^ 2 <=
@@ -1247,9 +1239,8 @@ theorem exists_lieCorrectionZeroCoefficient_secondOrder_tame_bound
           Alow i * (1 + ∑ j ∈ Finset.range (i + 2),
             norm (iteratedCovGrad (I := I) g 0 2 j Ps) ^ 2) := by
     intro i hi
-    simpa only [Ps] using
-      hper g1 P hdelta_le hdelta_nonneg hbound htie hsup i
-        (by dsimp only [aStar]; omega)
+    exact hper g1 P hdelta_le hdelta_nonneg hbound htie hsup i
+      (by dsimp only [aStar]; omega)
   have hsymm : ∀ j,
       norm (iteratedCovGrad (I := I) g 0 2 j Ps) ^ 2 <=
         norm (iteratedCovGrad (I := I) g 0 2 j P) ^ 2 := by
@@ -1257,7 +1248,7 @@ theorem exists_lieCorrectionZeroCoefficient_secondOrder_tame_bound
     have hnorm :=
       norm_iteratedCovGrad_tensorSymmetrization_le (I := I) (M := M) g P j
     dsimp only [Ps]
-    nlinarith [norm_nonneg
+    nlinarith only [hnorm, norm_nonneg
       (iteratedCovGrad (I := I) g 0 2 j
         (ccTensor02Symm (I := I) (M := M) g P)),
       norm_nonneg (iteratedCovGrad (I := I) g 0 2 j P)]
@@ -1296,7 +1287,7 @@ theorem exists_lieCorrectionZeroCoefficient_secondOrder_tame_bound
     exact (hperS i hi3).trans (add_le_add
       (mul_le_mul_of_nonneg_left htop (hAtop i))
       (mul_le_mul_of_nonneg_left
-        (by linarith [hwindow]) (hAlow i)))
+        (by linarith only [hwindow]) (hAlow i)))
   have hsum :
       (∑ i ∈ Finset.range 3,
         norm (iteratedCovGrad (I := I) g 2 2 i
@@ -1310,7 +1301,7 @@ theorem exists_lieCorrectionZeroCoefficient_secondOrder_tame_bound
   have hinner :
       0 <= Kt * A ^ 2 + Kl * (1 + A ^ 2) :=
     add_nonneg (mul_nonneg hKt (sq_nonneg A))
-      (mul_nonneg hKl (by nlinarith [sq_nonneg A]))
+      (mul_nonneg hKl (by nlinarith only [sq_nonneg A]))
   calc
     (∑ i ∈ Finset.range 3,
         norm (iteratedCovGrad (I := I) g 2 2 i
@@ -1467,10 +1458,9 @@ theorem exists_rhsDecompositionZero_secondOrder_tame_bound
     mul_nonneg (abs_nonneg s) hdelta_nonneg
   have hboundP :
       gFibreOpBound (I := I) (M := M) g
-        (ccTensorBilinSymm (I := I) g P) (|s| * delta) := by
-    simpa only [P] using
-      gFibreOpBound_ccTensorBilinSymm_smul
-        (I := I) (M := M) g s T hdelta
+        (ccTensorBilinSymm (I := I) g P) (|s| * delta) :=
+    gFibreOpBound_ccTensorBilinSymm_smul
+      (I := I) (M := M) g s T hdelta
   let conn : SmoothCcTensor g 2 2 :=
     linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g g1
   let ker : SmoothCcTensor g 2 2 :=
@@ -1573,19 +1563,18 @@ theorem exists_rhsDecompositionZero_secondOrder_tame_bound
       g g_bg T hdelta hdeltaZ hTsymm hdelta_lt s hs]
     dsimp only [conn, ker, deTurckLieConnectionDifferenceDerivative, deTurckLieCovariantDerivativeInsertion, lc, pair, P, g1]
     simp only [sub_eq_add_neg, neg_smul, add_assoc]
+  let big : SmoothCcTensor g 2 2 :=
+    ((((-2 : Real) • conn + (-2 : Real) • ker) + (deTurckLieConnectionDifferenceDerivative + deTurckLieCovariantDerivativeInsertion)) +
+      (lc + (-pair)))
   have hsix :
-      H2 ((((-2 : Real) • conn + (-2 : Real) • ker) + (deTurckLieConnectionDifferenceDerivative + deTurckLieCovariantDerivativeInsertion)) +
-          (lc + (-pair))) <=
+      H2 big <=
         8 * (H2 ((-2 : Real) • conn) + H2 ((-2 : Real) • ker) +
           H2 deTurckLieConnectionDifferenceDerivative + H2 deTurckLieCovariantDerivativeInsertion + H2 lc + H2 (-pair)) := by
     exact h2_six_le (I := I) g
       ((-2 : Real) • conn) ((-2 : Real) • ker) deTurckLieConnectionDifferenceDerivative deTurckLieCovariantDerivativeInsertion lc (-pair)
-  rw [hrhs]
-  change H2 ((((-2 : Real) • conn + (-2 : Real) • ker) + (deTurckLieConnectionDifferenceDerivative + deTurckLieCovariantDerivativeInsertion)) +
-      (lc + (-pair))) <= _
+  rw [show rhsDecomposition0 (I := I) (M := M) g g_bg T hdelta hdeltaZ s = big from hrhs]
   calc
-    H2 ((((-2 : Real) • conn + (-2 : Real) • ker) + (deTurckLieConnectionDifferenceDerivative + deTurckLieCovariantDerivativeInsertion)) +
-        (lc + (-pair)))
+    H2 big
         <= 8 * (H2 ((-2 : Real) • conn) + H2 ((-2 : Real) • ker) +
           H2 deTurckLieConnectionDifferenceDerivative + H2 deTurckLieCovariantDerivativeInsertion + H2 lc + H2 (-pair)) := hsix
     _ <= 8 * (

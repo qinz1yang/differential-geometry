@@ -122,8 +122,10 @@ theorem torTest_FXC1 (j : Tor_FXC1 Λ) {γ : ℝ} (hγ : 0 < γ) :
     (isGeodesic_scaleMetric_iff 1 one_pos).mpr
       (isGeodesic_torPi_line_FXC1 Λ (c := R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) xt v)
   have hcont : Continuous (fun t : ℝ => torPi_FXC1 Λ (xt + t • v)) :=
-    (contMDiff_torPi_FXC1 Λ).continuous.comp (by fun_prop)
-  have h0 : torPi_FXC1 Λ (xt + (0 : ℝ) • v) = torPi_FXC1 Λ xt := by simp
+    (contMDiff_torPi_FXC1 Λ).continuous.comp
+      (continuous_const.add (continuous_id.smul continuous_const))
+  have h0 : torPi_FXC1 Λ (xt + (0 : ℝ) • v) = torPi_FXC1 Λ xt := by
+    rw [zero_smul, add_zero]
   have hder : (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E3) (fun t : ℝ => torPi_FXC1 Λ (xt + t • v)) 0 (1 : ℝ) :
       E3) = (w : E3) := by
     let γ' : ℝ → E3 := fun t => xt + t • v
@@ -132,7 +134,9 @@ theorem torTest_FXC1 (j : Tor_FXC1 Λ) {γ : ℝ} (hγ : 0 < γ) :
       rwa [one_smul] at h
     have hγm : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E3) γ' 0 :=
       hγd.differentiableAt.mdifferentiableAt
-    have hγ0 : γ' 0 = xt := by simp [γ']
+    have hγ0 : γ' 0 = xt := by
+      change xt + (0 : ℝ) • v = xt
+      rw [zero_smul, add_zero]
     have hpm : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi_FXC1 Λ) xt :=
       ((contMDiff_torPi_FXC1 Λ) xt).mdifferentiableAt (by simp)
     have hcomp := mfderiv_comp_of_eq (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, E3)) (I'' := 𝓘(ℝ, E3))

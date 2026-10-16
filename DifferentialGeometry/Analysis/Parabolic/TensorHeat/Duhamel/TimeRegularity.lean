@@ -54,32 +54,19 @@ theorem tensorHeatMildSolutionHsDeriv_coeff
           (tensorHeatMildSolutionHs (I := I) (M := M)
             g r s σ T₀ F t).coeff i +
         (F t).coeff i := by
-  let b := tensorHsHilbertBasis (I := I) (M := M)
-    (g := g) (r := r) (s := s) σ
-  have hrepr := abstractSpectralDuhamelDeriv_repr_apply b
+  have hrepr := abstractSpectralDuhamelDeriv_repr_apply
+    (tensorHsHilbertBasis (I := I) (M := M)
+      (g := g) (r := r) (s := s) σ)
     (fun j => tensor_lambda_nonneg (I := I) (M := M) j) T₀ hF hF' ht i
   rw [← tensorHeatMildSolutionHs_eq_abstractSpectralDuhamel
     (I := I) (M := M) g r s σ T₀ F ht.le] at hrepr
-  simp only [b, tensorHsHilbertBasis_repr_apply_apply] at hrepr
+  simp only [tensorHsHilbertBasis_repr_apply_apply] at hrepr
   have hsqrt_ne : Real.sqrt
       (tensorSobolevWeight (I := I) (M := M) i σ) ≠ 0 :=
     (Real.sqrt_pos.mpr
       (tensorSobolevWeight_pos (I := I) (M := M) i σ)).ne'
   apply mul_left_cancel₀ hsqrt_ne
-  calc
-    Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) *
-          (tensorHeatMildSolutionHsDeriv (I := I) (M := M)
-            g r s σ T₀ F F' t).coeff i =
-        -(TensorEigenIdx.lambda (I := I) (M := M) i) *
-            (Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) *
-              (tensorHeatMildSolutionHs (I := I) (M := M)
-                g r s σ T₀ F t).coeff i) +
-          Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) *
-            (F t).coeff i := hrepr
-    _ = Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) *
-        (-(TensorEigenIdx.lambda (I := I) (M := M) i) *
-            (tensorHeatMildSolutionHs (I := I) (M := M)
-              g r s σ T₀ F t).coeff i + (F t).coeff i) := by ring
+  exact hrepr.trans (by ring)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorHeatMildSolutionHs_hasDerivAt_tensorHeatMildSolutionHsDeriv
@@ -175,11 +162,7 @@ theorem tensorHeatMildSolutionHs_hasDerivAt_of_hasDerivAt
   funext i
   rw [tensorHeatMildSolutionHsDeriv_coeff
       (I := I) (M := M) g r s σ T₀ hF hF' ht]
-  change _ =
-    (tensorScaleLaplacian (I := I) (M := M) σ
-      (tensorHeatMildSolutionHsLiftOfHasDerivAt (I := I) (M := M)
-        g r s σ T₀ F F' hF hF' t ht)).coeff i + (F t).coeff i
-  rw [tensorScaleLaplacian_coeff,
+  simp only [TensorHs.add_coeff, tensorScaleLaplacian_coeff,
     tensorHeatMildSolutionHsLiftOfHasDerivAt_coeff]
 
 omit [NeZero (Module.finrank ℝ E)] in

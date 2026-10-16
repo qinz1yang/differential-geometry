@@ -54,7 +54,7 @@ theorem div_one_sub_mono
     {p q : ℝ} (hpq : p ≤ q) (hq : q < 1) :
     p / (1 - p) ≤ q / (1 - q) := by
   rw [div_le_div_iff₀ (sub_pos.mpr (hpq.trans_lt hq)) (sub_pos.mpr hq)]
-  nlinarith
+  nlinarith only [hpq]
 
 theorem forwardMoserStepCoefficient_le_envelope_mul_pow
     {q qbar a t₁ t₂ b T K Kbar : ℝ} (k : ℕ)
@@ -77,7 +77,7 @@ theorem forwardMoserStepCoefficient_le_envelope_mul_pow
     rw [div_le_div_iff₀
       (mul_pos (by norm_num) (sub_pos.mpr hq_one))
       (mul_pos (by norm_num) (sub_pos.mpr hqbar_one))]
-    nlinarith
+    nlinarith only [hqqbar]
   have hmax : max 1 (q / (2 * (1 - q))) ≤
       max 1 (qbar / (2 * (1 - qbar))) := max_le_max_left 1 hsmallRatio
   have hpow_nonneg : 0 ≤ (16 : ℝ) ^ k := pow_nonneg (by norm_num) k
@@ -124,11 +124,11 @@ theorem forwardMoserStepCoefficient_le_envelope_mul_pow
   have houter :
       (t₁ - a + 1) * max 1 (q / (2 * (1 - q))) ≤
         (b - a + 1) * max 1 (qbar / (2 * (1 - qbar))) := by
-    exact mul_le_mul (by linarith) hmax
-      (zero_le_one.trans (le_max_left _ _)) (by linarith)
+    exact mul_le_mul (by linarith only [ht₁b]) hmax
+      (zero_le_one.trans (le_max_left _ _)) (by linarith only [hat₁, ht₁b])
   have houter_bar_nonneg : 0 ≤
       (b - a + 1) * max 1 (qbar / (2 * (1 - qbar))) :=
-    mul_nonneg (by linarith) (zero_le_one.trans (le_max_left _ _))
+    mul_nonneg (by linarith only [hat₁, ht₁b]) (zero_le_one.trans (le_max_left _ _))
   unfold forwardMoserStepCoefficient forwardMoserStepCoefficientEnvelope
   calc
     (t₁ - a + 1) * max 1 (q / (2 * (1 - q))) *
@@ -364,7 +364,7 @@ theorem localizedSpacetimeRpowMoment_gain_le
     exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne n)
   have hcritical : 0 ≤ critical := by
     dsimp only [critical]
-    positivity
+    exact add_nonneg (by norm_num) (div_nonneg (by norm_num) hn.le)
   have hleft_joint : Continuous (fun z : ℝ × M =>
       inner.toFun z.2 ^ 2 * u z.1 z.2 ^ p) :=
     (inner.smooth.continuous.comp continuous_snd).pow 2 |>.mul
@@ -381,19 +381,21 @@ theorem localizedSpacetimeRpowMoment_gain_le
       (K := Icc a b) μ
       (fun t x => inner.toFun x ^ 2 * u t x ^ p)
       isCompact_Icc hleft_joint.continuousOn
-    simpa only [left] using h
+    exact h
   have hright_cont : ContinuousOn right (Icc a b) := by
     have h := DifferentialGeometry.Integral.Measure.integral_contOn_compact
       (K := Icc a b) μ
       (fun t x => |middle.toFun x * u t x ^ (q / 2)| ^ critical)
       isCompact_Icc hright_joint.continuousOn
-    simpa only [right] using h
+    exact h
   have hleft_int : IntervalIntegrable left volume a b := by
     apply ContinuousOn.intervalIntegrable
-    simpa [uIcc_of_le hab] using hleft_cont
+    rw [uIcc_of_le hab]
+    exact hleft_cont
   have hright_int : IntervalIntegrable right volume a b := by
     apply ContinuousOn.intervalIntegrable
-    simpa [uIcc_of_le hab] using hright_cont
+    rw [uIcc_of_le hab]
+    exact hright_cont
   have hpoint : ∀ t ∈ Icc a b, left t ≤ right t := by
     intro t _
     have hu_slice : Continuous (u t) :=
@@ -422,9 +424,9 @@ theorem localizedSpacetimeRpowMoment_gain_le
     calc
       _ ≤ middle.toFun x ^ critical * u t x ^ p :=
         mul_le_mul_of_nonneg_right (by
-          simpa only [inner, middle] using hcutoff) hu_pow
+          exact hcutoff) hu_pow
       _ = _ := by
-        simpa only [p, critical, middle] using hidentity.symm
+        exact hidentity.symm
   rw [localizedSpacetimeRpowMoment_eq_intervalIntegral_of_continuous_pos
     (I := I) (M := M) inner u hu.continuous hpos hab]
   exact intervalIntegral.integral_mono_on hab hleft_int hright_int hpoint
@@ -462,7 +464,7 @@ theorem localizedSpacetimeRpowMoment_gain_le_of_supersolution
   let n := Module.finrank ℝ E
   let : NeZero n := by
     refine ⟨Nat.ne_of_gt ?_⟩
-    exact_mod_cast (by linarith : 0 < (n : ℝ))
+    exact_mod_cast (by linarith only [hdim] : 0 < (n : ℝ))
   let outer := spatialCutoffBetween rho level₀ level₁
   let middle := spatialCutoffBetween rho level₁ level₂
   let inner := spatialCutoffBetween rho level₂ level₃
@@ -485,17 +487,17 @@ theorem localizedSpacetimeRpowMoment_gain_le_of_supersolution
       (I := I) (M := M) outer u hu.continuous hpos haOuter]
     apply intervalIntegral.integral_congr
     intro t _
-    simpa only [outer] using localizedL2Mass_rpow_half
+    exact localizedL2Mass_rpow_half
       (I := I) (M := M) g
         (spatialCutoffBetween rho level₀ level₁) u hu hpos q t
   have hreverse := positive_rpow_reverse_holder_step
     (I := I) (M := M) g hdim middle outer u hu hpos
       hq_pos hq_one haInner hinnerOuter hK hL hpde
       (fun x => by
-        simpa only [middle, outer] using
+        exact
           spatialCutoffBetween_sq_le rho hlevel₀₁ hlevel₁₂ x)
       (fun x => by
-        simpa only [middle, outer, K] using
+        exact
           spatialCutoffBetween_gradient_le (I := I) g rho
             hlevel₀₁ hlevel₁₂ hB hrho x)
       houterMass.le
@@ -512,12 +514,12 @@ theorem localizedSpacetimeRpowMoment_gain_le_of_supersolution
         ∫ t in a..innerTime, ∫ x,
           |middle.toFun x * u t x ^ (q / 2)| ^ (2 + 4 / (n : ℝ))
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-      simpa only [inner, middle] using hbridge
+      exact hbridge
     _ ≤ localizedSobolevConstant (I := I) (M := M) g hdim *
         (((innerTime - a + 1) *
             positiveRpowCommonEnergyBound q innerTime outerTime K L + K * L) ^
           parabolicMoserGain n) := by
-      simpa only [n, parabolicMoserGain] using hreverse
+      exact hreverse
     _ = localizedSobolevConstant (I := I) (M := M) g hdim *
         (forwardMoserStepCoefficient q a innerTime outerTime K * L) ^
           parabolicMoserGain n := by
@@ -540,7 +542,7 @@ theorem forwardMoserStepCoefficient_nonneg
     zero_le_one.trans (le_max_left _ _)
   exact add_nonneg
     (mul_nonneg
-      (mul_nonneg (by linarith : 0 ≤ t₁ - a + 1) hmax)
+      (mul_nonneg (by linarith only [hat₁] : 0 ≤ t₁ - a + 1) hmax)
       (add_nonneg htime (mul_nonneg hpower hK))) hK
 
 theorem nestedForwardMoserNorm_succ_le_of_supersolution
@@ -577,7 +579,7 @@ theorem nestedForwardMoserNorm_succ_le_of_supersolution
   let n := Module.finrank ℝ E
   let : NeZero n := by
     refine ⟨Nat.ne_of_gt ?_⟩
-    exact_mod_cast (by linarith : 0 < (n : ℝ))
+    exact_mod_cast (by linarith only [hdim] : 0 < (n : ℝ))
   let q := parabolicMoserExponent n p₀ k
   let K := nestedForwardMoserGradientCost B level k
   let coefficient := forwardMoserStepCoefficient q a
@@ -592,7 +594,7 @@ theorem nestedForwardMoserNorm_succ_le_of_supersolution
     exact div_nonneg (mul_nonneg (sq_nonneg _) hB) (sq_nonneg _)
   have hcoefficient : 0 ≤ coefficient :=
     forwardMoserStepCoefficient_nonneg hq_pos
-      (by simpa only [q, n] using hexponent_one) haTime htime hK
+      (by exact hexponent_one) haTime htime hK
   have hL : 0 ≤ L := by
     exact localizedSpacetimeRpowMoment_nonneg (I := I) (M := M)
       (spatialCutoffBetween rho (level (2 * k)) (level (2 * k + 1)))
@@ -606,7 +608,7 @@ theorem nestedForwardMoserNorm_succ_le_of_supersolution
       a (upperTime (k + 1))
   have hstep₀ := localizedSpacetimeRpowMoment_gain_le_of_supersolution
     (I := I) (M := M) g hdim rho u hu hpos hq_pos
-      (by simpa only [q, n] using hexponent_one) haTime htime
+      (by exact hexponent_one) haTime htime
       hlevel₀₁ hlevel₁₂ hlevel₂₃ hB hrho hpde
   have hstep : L' ≤
       localizedSobolevConstant (I := I) (M := M) g hdim *
@@ -656,7 +658,7 @@ theorem nestedForwardMoserNorm_succ_le_exp_of_supersolution
   let n := Module.finrank ℝ E
   let : NeZero n := by
     refine ⟨Nat.ne_of_gt ?_⟩
-    exact_mod_cast (by linarith : 0 < (n : ℝ))
+    exact_mod_cast (by linarith only [hdim] : 0 < (n : ℝ))
   let level := moserCutoffLevelBetween lower upper
   let upperTime := moserUpperTimeLevel τ b
   let q := parabolicMoserExponent n p₀ k
@@ -682,7 +684,7 @@ theorem nestedForwardMoserNorm_succ_le_exp_of_supersolution
   have hcoefficient : 0 ≤ coefficient :=
     forwardMoserStepCoefficient_nonneg hq_pos hq_one haTime htime hK
   have hcoefficient_bound : coefficient ≤ A * 16 ^ k := by
-    simpa only [coefficient, K, A, level, upperTime, q, n] using
+    exact
       (forwardMoserStepCoefficient_canonical_le_mul_pow k hq_pos.le
         hexponent_le hqbar_one haτ hτb hB hlowerUpper)
   have hL : 0 ≤ L := by
@@ -727,8 +729,7 @@ theorem nestedForwardMoserNorm_succ_le_exp_of_supersolution
     (show 1 ≤ C from le_max_left _ _)
     (show 1 ≤ A from le_max_left _ _)
     hL hL' k hstep_envelope
-  simpa only [nestedForwardMoserNorm, L, L', C, A, level, upperTime,
-    canonicalForwardMoserIterationCost, n] using hnormalized
+  exact hnormalized
 
 theorem nestedForwardMoserNorm_le_exp_finset_of_supersolution
     (g : SmoothRiemannianMetric I M)
@@ -764,7 +765,7 @@ theorem nestedForwardMoserNorm_le_exp_finset_of_supersolution
   let n := Module.finrank ℝ E
   let : NeZero n := by
     refine ⟨Nat.ne_of_gt ?_⟩
-    exact_mod_cast (by linarith : 0 < (n : ℝ))
+    exact_mod_cast (by linarith only [hdim] : 0 < (n : ℝ))
   let level := moserCutoffLevelBetween lower upper
   let upperTime := moserUpperTimeLevel τ b
   let X : ℕ → ℝ := fun k =>
@@ -775,10 +776,10 @@ theorem nestedForwardMoserNorm_le_exp_finset_of_supersolution
       n g hdim p₀ qbar a τ b B lower upper k
   have hstep : ∀ k < m, X (k + 1) ≤ Real.exp (cost k) * X k := by
     intro k hk
-    simpa only [X, cost, level, upperTime, n] using
+    exact
       (nestedForwardMoserNorm_succ_le_exp_of_supersolution
         (I := I) (M := M) g hdim rho u hu hpos k hp₀
-          (by simpa only [n] using hexponents k hk) hqbar_one
+          (hexponents k hk) hqbar_one
           haτ hτb hB hlowerUpper hrho hpde)
   have hfinite := finite_multiplicative_iteration m
     (fun _ _ => (Real.exp_pos _).le) hstep
@@ -821,7 +822,7 @@ theorem nestedForwardMoserNorm_le_exp_of_supersolution
   let n := Module.finrank ℝ E
   let : NeZero n := by
     refine ⟨Nat.ne_of_gt ?_⟩
-    exact_mod_cast (by linarith : 0 < (n : ℝ))
+    exact_mod_cast (by linarith only [hdim] : 0 < (n : ℝ))
   let level := moserCutoffLevelBetween lower upper
   let upperTime := moserUpperTimeLevel τ b
   let X : ℕ → ℝ := fun k =>
@@ -853,15 +854,13 @@ theorem nestedForwardMoserNorm_le_exp_of_supersolution
     intro k hk
     have h := nestedForwardMoserNorm_succ_le_exp_of_supersolution
       (I := I) (M := M) g hdim rho u hu hpos k hp₀
-        (by simpa only [n] using hexponents k hk) hqbar_one
+        (hexponents k hk) hqbar_one
         haτ hτb hB hlowerUpper hrho hpde
-    simpa only [X, level, upperTime, theta, c₀, c₁, C, A,
-      canonicalForwardMoserIterationCost, n] using h
+    exact h
   have hbound := finite_moser_iteration_bound m hX_zero
     (parabolicMoserDecay_pos n).le (parabolicMoserDecay_lt_one n)
     hc₀ hc₁ hstep
-  simpa only [X, level, upperTime, theta, c₀, c₁, C, A,
-    canonicalForwardMoserIterationCost, n] using hbound
+  exact hbound
 
 theorem nestedForwardMoserNorm_le_reverseCost_rpow_of_supersolution
     (g : SmoothRiemannianMetric I M)
@@ -898,7 +897,7 @@ theorem nestedForwardMoserNorm_le_reverseCost_rpow_of_supersolution
   let n := Module.finrank ℝ E
   let : NeZero n := by
     refine ⟨Nat.ne_of_gt ?_⟩
-    exact_mod_cast (by linarith : 0 < (n : ℝ))
+    exact_mod_cast (by linarith only [hdim] : 0 < (n : ℝ))
   let D := canonicalForwardMoserLogCost (I := I) (M := M)
     n g hdim q a τ b B lower upper
   let X₀ := nestedForwardMoserNorm (I := I) (M := M) n
@@ -911,7 +910,7 @@ theorem nestedForwardMoserNorm_le_reverseCost_rpow_of_supersolution
     q a τ b B lower upper] at hbound
   have hprefactor := exp_div_le_rpow_exponent_gap n
     (canonicalForwardMoserLogCost_nonneg n g hdim q a τ b B lower upper)
-    hp₀ hm (by simpa only [n] using htarget)
+    hp₀ hm (htarget)
   have hX₀ : 0 ≤ X₀ := by
     unfold X₀ nestedForwardMoserNorm
     exact Real.rpow_nonneg
@@ -975,7 +974,7 @@ theorem localizedSpacetimeRpowNorm_le_canonicalForwardMoserReverseCost_of_supers
   let n := Module.finrank ℝ E
   let : NeZero n := by
     refine ⟨Nat.ne_of_gt ?_⟩
-    exact_mod_cast (by linarith : 0 < (n : ℝ))
+    exact_mod_cast (by linarith only [hdim] : 0 < (n : ℝ))
   have hq : 0 < q := by
     rw [← htarget]
     exact parabolicMoserExponent_pos n hp m
@@ -1007,7 +1006,7 @@ theorem localizedSpacetimeRpowNorm_le_canonicalForwardMoserReverseCost_of_supers
         nestedForwardMoserNorm (I := I) (M := M) n rho u p a
           (moserCutoffLevelBetween lower upper)
           (moserUpperTimeLevel τ b) 0 := by
-      simpa only [n] using hiteration
+      exact hiteration
     _ = canonicalForwardMoserReverseCost (I := I) (M := M)
           n g hdim q a τ b B lower upper ^ (1 / p - 1 / q) *
         localizedSpacetimeRpowNorm (I := I) (M := M)
@@ -1080,7 +1079,7 @@ theorem nestedForwardMoserStepFactor_le_exp_canonicalForwardMoserIterationCost
   have hcoefficient : 0 ≤ coefficient :=
     forwardMoserStepCoefficient_nonneg hq hq_one haTime htime hK
   have hcoefficient_bound : coefficient ≤ A * 16 ^ k := by
-    simpa only [coefficient, K, A, level, upperTime, q] using
+    exact
       (forwardMoserStepCoefficient_canonical_le_mul_pow k hq.le
         hexponent_le hqbar_one haτ hτb hB hlowerUpper)
   have hsobolev_bound :
@@ -1170,7 +1169,7 @@ theorem nestedForwardMoserNorm_interpolation_step_of_supersolution
   let n := Module.finrank ℝ E
   let : NeZero n := by
     refine ⟨Nat.ne_of_gt ?_⟩
-    exact_mod_cast (by linarith : 0 < (n : ℝ))
+    exact_mod_cast (by linarith only [hdim] : 0 < (n : ℝ))
   let p := parabolicMoserExponent n p₀ k
   let r := parabolicMoserExponent n p₀ (k + 1)
   let inner := spatialCutoffBetween rho (level (2 * (k + 1)))
@@ -1214,7 +1213,7 @@ theorem nestedForwardMoserNorm_interpolation_step_of_supersolution
   have hgain : innerNorm r ≤ factor * outerNorm := by
     have hgain' := nestedForwardMoserNorm_succ_le_of_supersolution
       (I := I) (M := M) g hdim rho u hu hpos level upperTime k hp₀
-        (by simpa only [n] using hexponent_one) haTime
+        (hexponent_one) haTime
         (htime (Nat.lt_succ_self k))
         (hlevel (Nat.lt_succ_self (2 * k)))
         (hlevel (Nat.lt_succ_self (2 * k + 1)))
@@ -1223,15 +1222,15 @@ theorem nestedForwardMoserNorm_interpolation_step_of_supersolution
     exact hgain'
   have hinterpolation : innerNorm q ≤
       innerNorm p ^ alpha * innerNorm r ^ beta := by
-    simpa only [innerNorm, alpha, beta, p, r, inner] using
+    exact
       (localizedSpacetimeRpowNorm_le_interpolation
         (I := I) (M := M) inner u hu.continuous hpos hp hq hr
-          htheta htheta_one (by simpa only [p, r, n] using hq_eq))
+          htheta htheta_one (by exact hq_eq))
   have hfactor : 0 ≤ factor := by
-    simpa only [factor, n] using
+    exact
       (nestedForwardMoserStepFactor_nonneg
         (I := I) (M := M) n g hdim level upperTime k hp₀
-          (by simpa only [n] using hexponent_one) haTime
+          (hexponent_one) haTime
           (htime (Nat.lt_succ_self k)) hB)
   have hinnerP : 0 ≤ innerNorm p :=
     localizedSpacetimeRpowNorm_nonneg (I := I) (M := M)
@@ -1303,7 +1302,7 @@ theorem nestedForwardMoserNorm_interpolation_step_le_exp_of_supersolution
   let n := Module.finrank ℝ E
   let : NeZero n := by
     refine ⟨Nat.ne_of_gt ?_⟩
-    exact_mod_cast (by linarith : 0 < (n : ℝ))
+    exact_mod_cast (by linarith only [hdim] : 0 < (n : ℝ))
   let level := moserCutoffLevelBetween lower upper
   let upperTime := moserUpperTimeLevel τ b
   let p := parabolicMoserExponent n p₀ k
@@ -1324,10 +1323,10 @@ theorem nestedForwardMoserNorm_interpolation_step_le_exp_of_supersolution
           (spatialCutoffBetween rho (level (2 * (k + 1)))
             (level (2 * (k + 1) + 1))) u q a (upperTime (k + 1)) ≤
         factor ^ beta * X := by
-    simpa only [level, upperTime, p, r, beta, factor, X, n] using
+    exact
       (nestedForwardMoserNorm_interpolation_step_of_supersolution
         (I := I) (M := M) g hdim rho u hu hpos level upperTime k hp₀ hq
-          htheta htheta_one (by simpa only [n] using hq_eq)
+          htheta htheta_one (hq_eq)
           (hexponent_le.trans_lt hqbar_one)
           (moserCutoffLevelBetween_strictMono hlowerUpper)
           (moserUpperTimeLevel_strictAnti hτb)
@@ -1335,14 +1334,14 @@ theorem nestedForwardMoserNorm_interpolation_step_le_exp_of_supersolution
           (fun t ht x => hpde t
             ⟨ht.1, ht.2.trans (moserUpperTimeLevel_le hτb k)⟩ x))
   have hfactor : 0 ≤ factor := by
-    simpa only [factor, level, upperTime, n] using
+    exact
       (nestedForwardMoserStepFactor_nonneg
         (I := I) (M := M) n g hdim level upperTime k hp₀
           (hexponent_le.trans_lt hqbar_one)
           (haτ.trans (moserUpperTimeLevel_lt hτb (k + 1)).le)
           (moserUpperTimeLevel_succ_lt hτb k) hB)
   have hfactorBound : factor ≤ Real.exp cost := by
-    simpa only [factor, cost, level, upperTime, n] using
+    exact
       (nestedForwardMoserStepFactor_le_exp_canonicalForwardMoserIterationCost
         (I := I) (M := M) n g hdim k hp₀ hexponent_le hqbar_one
           haτ hτb hB hlowerUpper)
@@ -1625,7 +1624,7 @@ theorem exists_nested_forward_moser_reverse_holder_of_supersolution
   let n := Module.finrank ℝ E
   let : NeZero n := by
     refine ⟨Nat.ne_of_gt ?_⟩
-    exact_mod_cast (by linarith : 0 < (n : ℝ))
+    exact_mod_cast (by linarith only [hdim] : 0 < (n : ℝ))
   obtain ⟨m, hpstar_p, hp_gain⟩ :=
     exists_parabolic_moser_iteration_depth n hp hpq
   let pstar := q * parabolicMoserDecay n ^ m
@@ -1640,7 +1639,7 @@ theorem exists_nested_forward_moser_reverse_holder_of_supersolution
   let pk := parabolicMoserExponent n p k
   let rk := parabolicMoserExponent n p (k + 1)
   have hpstar_target : parabolicMoserExponent n pstar m = q := by
-    simpa only [pstar] using parabolicMoserExponent_decay_mul_self n q m
+    exact parabolicMoserExponent_decay_mul_self n q m
   have hpkq : pk ≤ q := by
     calc
       pk ≤ parabolicMoserExponent n (parabolicMoserGain n * pstar) k := by
@@ -1668,7 +1667,7 @@ theorem exists_nested_forward_moser_reverse_holder_of_supersolution
     div_nonneg (sub_nonneg.mpr hqrk.le) (sub_nonneg.mpr hpkrk.le)
   have htheta_one : theta ≤ 1 := by
     apply (div_le_one (sub_pos.mpr hpkrk)).2
-    linarith
+    linarith only [hpkq, hpkrk]
   have hq_eq : q = theta * pk + (1 - theta) * rk := by
     dsimp only [theta]
     field_simp [(sub_pos.mpr hpkrk).ne']
@@ -1677,7 +1676,7 @@ theorem exists_nested_forward_moser_reverse_holder_of_supersolution
     nestedForwardMoserNorm_interpolation_le_reverseCost_rpow_of_supersolution
       (I := I) (M := M) g hdim rho u hu hpos k hp (hp.trans hpq)
         hq_one htheta htheta_one
-        (by simpa only [pk, rk, n] using hq_eq)
+        (by exact hq_eq)
         haτ hτb hB hlowerUpper hrho hpde
   refine ⟨m, hm, ?_⟩
   simpa only [k, hkm, n] using hbound
@@ -1722,7 +1721,7 @@ theorem localizedSpacetimeRpowNorm_le_canonicalForwardMoserReverseCost_of_supers
   let n := Module.finrank ℝ E
   let : NeZero n := by
     refine ⟨Nat.ne_of_gt ?_⟩
-    exact_mod_cast (by linarith : 0 < (n : ℝ))
+    exact_mod_cast (by linarith only [hdim] : 0 < (n : ℝ))
   obtain ⟨m, hm, hiteration⟩ :=
     exists_nested_forward_moser_reverse_holder_of_supersolution
       (I := I) (M := M) g hdim rho u hu hpos hp hpq hq_one
@@ -1748,7 +1747,7 @@ theorem localizedSpacetimeRpowNorm_le_canonicalForwardMoserReverseCost_of_supers
         nestedForwardMoserNorm (I := I) (M := M) n
           rho u p a (moserCutoffLevelBetween lower upper)
             (moserUpperTimeLevel τ b) 0 := by
-      simpa only [n] using hiteration
+      exact hiteration
     _ = canonicalForwardMoserReverseCost (I := I) (M := M)
           n g hdim q a τ b B lower upper ^ (1 / p - 1 / q) *
         localizedSpacetimeRpowNorm (I := I) (M := M)
@@ -1795,7 +1794,7 @@ theorem nestedForwardMoserNorm_le_of_supersolution
   let n := Module.finrank ℝ E
   let : NeZero n := by
     refine ⟨Nat.ne_of_gt ?_⟩
-    exact_mod_cast (by linarith : 0 < (n : ℝ))
+    exact_mod_cast (by linarith only [hdim] : 0 < (n : ℝ))
   let X : ℕ → ℝ := fun k =>
     nestedForwardMoserNorm (I := I) (M := M)
       n rho u p₀ a level upperTime k
@@ -1807,7 +1806,7 @@ theorem nestedForwardMoserNorm_le_of_supersolution
     have hk1m : k + 1 ≤ m := Nat.succ_le_iff.mpr hk
     exact nestedForwardMoserStepFactor_nonneg (I := I) (M := M)
       n g hdim level upperTime k hp₀
-        (by simpa only [n] using hexponents k hk)
+        (hexponents k hk)
         (haTime.trans (htime.antitone hk1m))
         (htime (Nat.lt_succ_self k)) hB
   have hstep : ∀ k < m, X (k + 1) ≤ factor k * X k := by
@@ -1815,7 +1814,7 @@ theorem nestedForwardMoserNorm_le_of_supersolution
     have hk1m : k + 1 ≤ m := Nat.succ_le_iff.mpr hk
     exact nestedForwardMoserNorm_succ_le_of_supersolution
       (I := I) (M := M) g hdim rho u hu hpos level upperTime k hp₀
-        (by simpa only [n] using hexponents k hk)
+        (hexponents k hk)
         (haTime.trans (htime.antitone hk1m))
         (htime (Nat.lt_succ_self k))
         (hlevel (Nat.lt_succ_self (2 * k)))
@@ -1824,8 +1823,7 @@ theorem nestedForwardMoserNorm_le_of_supersolution
         hB hrho
         (fun t ht x => hpde t
           ⟨ht.1, ht.2.trans (htime.antitone (Nat.zero_le k))⟩ x)
-  simpa only [X, factor, n] using
-    (finite_multiplicative_iteration m hfactor hstep)
+  exact finite_multiplicative_iteration m hfactor hstep
 
 theorem nestedForwardMoserNorm_le_rpowNorm_of_supersolution
     (g : SmoothRiemannianMetric I M)
@@ -1863,7 +1861,7 @@ theorem nestedForwardMoserNorm_le_rpowNorm_of_supersolution
   let n := Module.finrank ℝ E
   let : NeZero n := by
     refine ⟨Nat.ne_of_gt ?_⟩
-    exact_mod_cast (by linarith : 0 < (n : ℝ))
+    exact_mod_cast (by linarith only [hdim] : 0 < (n : ℝ))
   let factor : ℕ → ℝ := fun k =>
     nestedForwardMoserStepFactor (I := I) (M := M)
       n g hdim B p₀ a level upperTime k
@@ -1876,7 +1874,7 @@ theorem nestedForwardMoserNorm_le_rpowNorm_of_supersolution
     have hk1m : k + 1 ≤ m := Nat.succ_le_iff.mpr hk
     exact nestedForwardMoserStepFactor_nonneg (I := I) (M := M)
       n g hdim level upperTime k hp₀
-        (by simpa only [n] using hexponents k hk)
+        (hexponents k hk)
         (haTime.trans (htime.antitone hk1m))
         (htime (Nat.lt_succ_self k)) hB
   have hP : 0 ≤ P := by
@@ -1908,7 +1906,7 @@ theorem nestedForwardMoserNorm_le_rpowNorm_of_supersolution
           rho u p₀ a level upperTime m ≤
         P * nestedForwardMoserNorm (I := I) (M := M) n
           rho u p₀ a level upperTime 0 := by
-      simpa only [P, factor, n] using hiteration
+      exact hiteration
     _ ≤ P * localizedSpacetimeRpowNorm (I := I) (M := M)
           (spatialCutoffBetween rho (level 0) (level 1)) u
             p a (upperTime 0) :=
@@ -1954,7 +1952,7 @@ theorem exists_nested_forward_moser_iteration_of_supersolution
   let n := Module.finrank ℝ E
   let : NeZero n := by
     refine ⟨Nat.ne_of_gt ?_⟩
-    exact_mod_cast (by linarith : 0 < (n : ℝ))
+    exact_mod_cast (by linarith only [hdim] : 0 < (n : ℝ))
   obtain ⟨m, hp₀p, hpp₀⟩ :=
     exists_parabolic_moser_iteration_depth n hp hpq
   let p₀ := q * parabolicMoserDecay n ^ m
@@ -1962,7 +1960,7 @@ theorem exists_nested_forward_moser_iteration_of_supersolution
   have hp₀ : 0 < p₀ :=
     mul_pos hq_pos (pow_pos (parabolicMoserDecay_pos n) m)
   have htarget : parabolicMoserExponent n p₀ m = q := by
-    simpa only [p₀] using parabolicMoserExponent_decay_mul_self n q m
+    exact parabolicMoserExponent_decay_mul_self n q m
   have hexponents : ∀ k < m, parabolicMoserExponent n p₀ k < 1 := by
     intro k hk
     calc
@@ -1974,7 +1972,7 @@ theorem exists_nested_forward_moser_iteration_of_supersolution
     (I := I) (M := M) g hdim rho u hu hpos level upperTime m hp₀
       hp₀p.le hlevel htime (haTime m) hB hrho hpde hexponents hmass
   refine ⟨m, ?_⟩
-  simpa only [p₀, n] using ⟨hp₀p, hpp₀, htarget, hbound⟩
+  exact ⟨hp₀p, hpp₀, htarget, hbound⟩
 
 omit [I.Boundaryless] [CompactSpace M] in
 theorem forwardMoserLocalizedMass_nonneg
@@ -2021,7 +2019,7 @@ theorem forwardMoserLocalizedMass_succ_le
     exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne n)
   have hcritical : 0 ≤ critical := by
     dsimp only [critical]
-    positivity
+    exact add_nonneg (by norm_num) (div_nonneg (by norm_num) hn.le)
   have hleft_joint : Continuous (fun z : ℝ × M =>
       (spatialMoserCutoff rho (2 * (k + 1))).toFun z.2 ^ 2 * u z.1 z.2 ^ p) :=
     ((spatialMoserCutoff rho (2 * (k + 1))).smooth.continuous.comp
@@ -2043,20 +2041,22 @@ theorem forwardMoserLocalizedMass_succ_le
       (K := Icc a upper) μ
       (fun t x => (spatialMoserCutoff rho (2 * (k + 1))).toFun x ^ 2 * u t x ^ p)
       isCompact_Icc hleft_joint.continuousOn
-    simpa only [left] using h
+    exact h
   have hright_cont : ContinuousOn right (Icc a upper) := by
     have h := DifferentialGeometry.Integral.Measure.integral_contOn_compact
       (K := Icc a upper) μ
       (fun t x => |(spatialMoserCutoff rho (2 * k + 1)).toFun x *
         u t x ^ (parabolicMoserExponent n p₀ k / 2)| ^ critical)
       isCompact_Icc hright_joint.continuousOn
-    simpa only [right] using h
+    exact h
   have hleft_int : IntervalIntegrable left volume a upper := by
     apply ContinuousOn.intervalIntegrable
-    simpa [uIcc_of_le haupper] using hleft_cont
+    rw [uIcc_of_le haupper]
+    exact hleft_cont
   have hright_int : IntervalIntegrable right volume a upper := by
     apply ContinuousOn.intervalIntegrable
-    simpa [uIcc_of_le haupper] using hright_cont
+    rw [uIcc_of_le haupper]
+    exact hright_cont
   have hpoint : ∀ t ∈ Icc a upper, left t ≤ right t := by
     intro t _
     have hu_slice : Continuous (u t) :=
@@ -2089,9 +2089,9 @@ theorem forwardMoserLocalizedMass_succ_le
     calc
       _ ≤ (spatialMoserCutoff rho (2 * k + 1)).toFun x ^ critical *
           u t x ^ p := mul_le_mul_of_nonneg_right heta hu_pow
-      _ = _ := by simpa only [p, critical] using hidentity.symm
+      _ = _ := by exact hidentity.symm
   have htime := intervalIntegral.integral_mono_on haupper hleft_int hright_int hpoint
-  simpa only [forwardMoserLocalizedMass, left, right, upper, p, critical] using htime
+  exact htime
 
 theorem forwardMoserLocalizedMass_succ_le_of_supersolution
     (g : SmoothRiemannianMetric I M)
@@ -2126,7 +2126,7 @@ theorem forwardMoserLocalizedMass_succ_le_of_supersolution
   let n := Module.finrank ℝ E
   let : NeZero n := by
     refine ⟨Nat.ne_of_gt ?_⟩
-    exact_mod_cast (by linarith : 0 < (n : ℝ))
+    exact_mod_cast (by linarith only [hdim] : 0 < (n : ℝ))
   let q := parabolicMoserExponent n p₀ k
   let inner := spatialMoserCutoff rho (2 * k + 1)
   let outer := spatialMoserCutoff rho (2 * k)
@@ -2147,14 +2147,14 @@ theorem forwardMoserLocalizedMass_succ_le_of_supersolution
     (p₀ := p₀) (a := a) (τ := τ) (b := b) haτ hτb k
   have hreverse := positive_rpow_reverse_holder_step
     (I := I) (M := M) g hdim inner outer u hu hpos
-    hq_pos (by simpa only [q, n] using hexponent_one)
+    hq_pos (by exact hexponent_one)
     hat₁ ht₁t₂ hK hL
     (fun t ht x => hpde t
       ⟨ht.1, ht.2.trans (moserUpperTimeLevel_le hτb k)⟩ x)
     (fun x => by
-      simpa only [inner, outer] using spatialMoserCutoff_succ_sq_le rho (2 * k) x)
+      exact spatialMoserCutoff_succ_sq_le rho (2 * k) x)
     (fun x => by
-      simpa only [inner, outer, K] using
+      exact
         spatialMoserCutoff_gradient_le (I := I) g rho (2 * k) x)
     (by
       have heq :
@@ -2166,7 +2166,7 @@ theorem forwardMoserLocalizedMass_succ_le_of_supersolution
         rw [forwardMoserLocalizedMass]
         apply intervalIntegral.integral_congr
         intro t _
-        simpa only [outer, q] using localizedL2Mass_rpow_half
+        exact localizedL2Mass_rpow_half
           (I := I) (M := M) g (spatialMoserCutoff rho (2 * k))
             u hu hpos (parabolicMoserExponent n p₀ k) t
       exact heq.le)
@@ -2177,11 +2177,11 @@ theorem forwardMoserLocalizedMass_succ_le_of_supersolution
           ∫ x, |inner.toFun x * u t x ^ (q / 2)| ^
             (2 + 4 / (n : ℝ))
             ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-      simpa only [n, q, inner, t₁] using hbridge
+      exact hbridge
     _ ≤ localizedSobolevConstant (I := I) (M := M) g hdim *
         (((t₁ - a + 1) * positiveRpowCommonEnergyBound q t₁ t₂ K L +
           K * L) ^ parabolicMoserGain n) := by
-      simpa only [n, parabolicMoserGain] using hreverse
+      exact hreverse
     _ = _ := by
       rfl
 
@@ -2241,7 +2241,7 @@ theorem forwardMoserNormalizedMass_succ_le_of_supersolution
   let n := Module.finrank ℝ E
   let : NeZero n := by
     refine ⟨Nat.ne_of_gt ?_⟩
-    exact_mod_cast (by linarith : 0 < (n : ℝ))
+    exact_mod_cast (by linarith only [hdim] : 0 < (n : ℝ))
   let q := parabolicMoserExponent n p₀ k
   let K := spatialMoserCutoffGradientConstant (I := I) g rho * 4 ^ (2 * k)
   let coefficient := forwardMoserStepCoefficient q a
@@ -2254,7 +2254,7 @@ theorem forwardMoserNormalizedMass_succ_le_of_supersolution
     (pow_nonneg (by norm_num) _)
   have hcoefficient : 0 ≤ coefficient :=
     forwardMoserStepCoefficient_nonneg hq_pos
-      (by simpa only [q, n] using hexponent_one)
+      (by exact hexponent_one)
       (haτ.trans (moserUpperTimeLevel_lt hτb (k + 1)).le)
       (moserUpperTimeLevel_succ_lt hτb k) hK
   have hL : 0 ≤ L := forwardMoserLocalizedMass_nonneg n rho u haτ hτb
@@ -2266,10 +2266,10 @@ theorem forwardMoserNormalizedMass_succ_le_of_supersolution
   have hnormalized := normalized_exponent_gain_step
     hL hL' (localizedSobolevConstant_nonneg (I := I) (M := M) g hdim)
     hcoefficient (parabolicMoserGain_pos n) hq_pos
-    (by simpa only [L, L', coefficient, q, K, n] using hstep)
+    (by exact hstep)
   have hexponent : parabolicMoserGain n * q =
       parabolicMoserExponent n p₀ (k + 1) := by
-    simpa only [q] using (parabolicMoserExponent_succ n p₀ k).symm
+    exact (parabolicMoserExponent_succ n p₀ k).symm
   simpa only [forwardMoserNormalizedMass, forwardMoserStepFactor,
     n, q, K, coefficient, L, L', hexponent, mul_assoc] using hnormalized
 
@@ -2316,7 +2316,7 @@ theorem forwardMoserNormalizedMass_le_of_supersolution
   let n := Module.finrank ℝ E
   let : NeZero n := by
     refine ⟨Nat.ne_of_gt ?_⟩
-    exact_mod_cast (by linarith : 0 < (n : ℝ))
+    exact_mod_cast (by linarith only [hdim] : 0 < (n : ℝ))
   let X : ℕ → ℝ := fun k =>
     forwardMoserNormalizedMass (I := I) (M := M) n rho u p₀ a τ b k
   let factor : ℕ → ℝ := fun k =>
@@ -2324,14 +2324,13 @@ theorem forwardMoserNormalizedMass_le_of_supersolution
   have hfactor : ∀ k < m, 0 ≤ factor k := by
     intro k hk
     exact forwardMoserStepFactor_nonneg (I := I) (M := M) n g hdim rho
-      hp₀ haτ hτb k (by simpa only [n] using hexponents k hk)
+      hp₀ haτ hτb k (hexponents k hk)
   have hstep : ∀ k < m, X (k + 1) ≤ factor k * X k := by
     intro k hk
     exact forwardMoserNormalizedMass_succ_le_of_supersolution
       (I := I) (M := M) g hdim rho u hu hpos hp₀ haτ hτb hpde k
-      (by simpa only [n] using hexponents k hk)
-  simpa only [X, factor, n] using
-    (finite_multiplicative_iteration m hfactor hstep)
+      (hexponents k hk)
+  exact finite_multiplicative_iteration m hfactor hstep
 
 theorem forward_moser_iteration_of_supersolution
     (g : SmoothRiemannianMetric I M)
@@ -2358,7 +2357,7 @@ theorem forward_moser_iteration_of_supersolution
   let n := Module.finrank ℝ E
   let : NeZero n := by
     refine ⟨Nat.ne_of_gt ?_⟩
-    exact_mod_cast (by linarith : 0 < (n : ℝ))
+    exact_mod_cast (by linarith only [hdim] : 0 < (n : ℝ))
   let p₀ := q * parabolicMoserDecay n ^ m
   have hp₀ : 0 < p₀ := mul_pos hq_pos (pow_pos (parabolicMoserDecay_pos n) m)
   have hexponents : ∀ k < m, parabolicMoserExponent n p₀ k < 1 := by
@@ -2367,7 +2366,7 @@ theorem forward_moser_iteration_of_supersolution
       parabolicMoserExponent n p₀ k < parabolicMoserExponent n p₀ m :=
         parabolicMoserExponent_strictMono n hp₀ hk
       _ = q := by
-        simpa only [p₀] using parabolicMoserExponent_decay_mul_self n q m
+        exact parabolicMoserExponent_decay_mul_self n q m
       _ < 1 := hq_one
   have h := forwardMoserNormalizedMass_le_of_supersolution
     (I := I) (M := M) g hdim rho u hu hpos hp₀ haτ hτb hpde m hexponents

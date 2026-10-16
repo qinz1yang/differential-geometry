@@ -691,7 +691,16 @@ theorem hrerunF8'_of_hgapJF8_KFP
         (σ k : ℝ) < (Kh k).horizon) →
       (∀ k : ℕ, (k : ℝ) + 1 < R k) →
     False :=
-  false_of_jointPrefix_finalRerun8_KFP hε hsmall hεW hεX hεN hεcone hC2' T₀ Qt hgapJF8
+  by
+    intro A hA ind Ho Tno pTo r hr hclock hroom hcurv hvol c hc K Kh Tn pT
+      aSeed haT hseed hseed1 hcurv1 hT₀ seedTrace σ y R hsT has L hR hRpos hRclock hQt
+      hL hbad hlocal hseedTime hhalfTime hRtime hRroot hQρ hLroom hball hdist hfinal hRstrict
+    exact false_of_jointPrefix_finalRerun8_KFP (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
+      (P := P) (g := g) (F := F) (q := q)
+      hε hsmall hεW hεX hεN hεcone hC2' T₀ Qt hgapJF8
+      A hA ind Tno pTo r hr hclock hroom hcurv hvol aSeed haT hseed hseed1 hcurv1 hT₀
+      seedTrace σ y R hsT has L hR hRpos hRclock hQt hL hbad hlocal hseedTime hhalfTime
+      hRtime hRroot hQρ hLroom hball hdist hfinal hRstrict
 
 /-- consumer（接线见证）。 -/
 example := @false_of_jointPrefix_finalRerun8_KFP.{u}

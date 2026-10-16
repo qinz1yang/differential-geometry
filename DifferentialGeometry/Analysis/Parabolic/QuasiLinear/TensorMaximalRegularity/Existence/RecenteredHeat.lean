@@ -14,10 +14,12 @@ private theorem mul_add_sqrt_mul_le_of_le {K D eps eta T : ℝ}
     (heta : eta ≤ eps / (2 * (K + 1)))
     (hT : T ≤ (eps / (2 * (D + 1))) ^ 2) :
     K * eta + Real.sqrt T * D ≤ eps := by
-  have hK1 : 0 < K + 1 := by linarith
-  have hD1 : 0 < D + 1 := by linarith
-  have hKratio : K / (K + 1) ≤ 1 := (div_le_iff₀ hK1).2 (by linarith)
-  have hDratio : D / (D + 1) ≤ 1 := (div_le_iff₀ hD1).2 (by linarith)
+  have hK1 : 0 < K + 1 := add_pos_of_nonneg_of_pos hK zero_lt_one
+  have hD1 : 0 < D + 1 := add_pos_of_nonneg_of_pos hD zero_lt_one
+  have hKratio : K / (K + 1) ≤ 1 :=
+    (div_le_iff₀ hK1).2 (by rw [one_mul]; exact le_add_of_nonneg_right zero_le_one)
+  have hDratio : D / (D + 1) ≤ 1 :=
+    (div_le_iff₀ hD1).2 (by rw [one_mul]; exact le_add_of_nonneg_right zero_le_one)
   have hKeta : K * eta ≤ eps / 2 := by
     calc
       K * eta ≤ K * (eps / (2 * (K + 1))) := mul_le_mul_of_nonneg_left heta hK
@@ -32,7 +34,7 @@ private theorem mul_add_sqrt_mul_le_of_le {K D eps eta T : ℝ}
       _ = (eps / 2) * (D / (D + 1)) := by field_simp
       _ ≤ (eps / 2) * 1 := mul_le_mul_of_nonneg_left hDratio (by positivity)
       _ = eps / 2 := mul_one _
-  linarith
+  exact (add_le_add hKeta hDsqrt).trans (le_of_eq (by ring))
 
 private theorem mul_add_sqrt_mul_le_of_le_min {R Kb Db Kf Df eta T : ℝ}
     (hR : 0 ≤ R) (hKb : 0 ≤ Kb) (hDb : 0 ≤ Db) (hKf : 0 ≤ Kf) (hDf : 0 ≤ Df)
@@ -117,7 +119,8 @@ theorem exists_heatDuhamelVectorEvolution_of_tame_timeL2
   dsimp only
   intro hzero htame hmeas
   let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
-    (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith))
+    (g := g) (r := r) (s := s)
+    (show a + 1 ≤ a + 2 by exact add_le_add_right (by norm_num : (1 : ℝ) ≤ 2) a))
   let L := ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorScaleLaplacian
     (g := g) (r := r) (s := s) a)
   let Q := fun t (v : {v : VectorHs g ι r s (a + 2) | ‖J v‖ ≤ R}) =>
@@ -207,11 +210,13 @@ private theorem aestronglyMeasurable_recentered_of_continuous_time_cylinder
   have hz := J.continuous.comp_aestronglyMeasurable (hh'.add (Lp.aestronglyMeasurable f))
   have hmem : ∀ᵐ t ∂timeMeasure T', J (h t + f t) ∈ Metric.closedBall u₀ (2 * R) := by
     filter_upwards [ae_mono hμ hh, hf] with t ht hft
-    rw [Metric.mem_closedBall, dist_eq_norm, map_add]
+    rw [Metric.mem_closedBall, dist_eq_norm, ContinuousLinearMap.map_add]
     calc
-      ‖J (h t) + J (f t) - u₀‖ = ‖(J (h t) - u₀) + J (f t)‖ := by congr 1; abel
+      ‖J (h t) + J (f t) - u₀‖ = ‖(J (h t) - u₀) + J (f t)‖ := by
+        congr 1
+        rw [sub_add_eq_add_sub]
       _ ≤ ‖J (h t) - u₀‖ + ‖J (f t)‖ := norm_add_le _ _
-      _ ≤ 2 * R := by linarith
+      _ ≤ 2 * R := (add_le_add ht hft).trans (le_of_eq (two_mul R).symm)
   exact aestronglyMeasurable_of_continuous_time_cylinder
     ⟨u₀, Metric.mem_closedBall_self (by positivity)⟩ hτ (hT'.trans hTτ) alpha hα hz hmem
 
@@ -274,17 +279,21 @@ theorem exists_heatDuhamelVectorEvolution_of_recentered_coefficients
   dsimp only
   intro hΔ
   let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
-    (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith))
+    (g := g) (r := r) (s := s)
+    (show a + 1 ≤ a + 2 by exact add_le_add_right (by norm_num : (1 : ℝ) ≤ 2) a))
   let Δ := ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorScaleLaplacian
     (g := g) (r := r) (s := s) a)
   let N := fun t (x : VectorHs g ι r s (a + 2)) => m (alpha t (J x)) (Q x) + reaction t (J x)
   have hΔ' : Δ = (m q).comp Q + d.comp (D.comp J) := hΔ
   have heq (t : ℝ) (h v : VectorHs g ι r s (a + 2)) :
       N t (h + v) - Δ (h + v) = recenteredRemainder m Q J D d q alpha reaction h t v := by
+    have hJ : J (h + v) = J h + J v := ContinuousLinearMap.map_add J h v
+    have hN : N t (h + v) =
+        m (alpha t (J h + J v)) (Q (h + v)) + reaction t (J h + J v) := by
+      simp only [N, hJ]
     have hi : Δ (h + v) + recenteredRemainder m Q J D d q alpha reaction h t v = N t (h + v) := by
-      rw [hΔ']
-      simpa only [N, map_add] using
-        recentered_remainder_operator_identity m Q J D d q alpha reaction h t v
+      rw [hΔ', hN]
+      exact recentered_remainder_operator_identity m Q J D d q alpha reaction h t v
     exact sub_eq_iff_eq_add.mpr ((add_comm _ _).trans hi).symm
   let Aconst : ℝ≥0 := ‖m‖₊ * K * ‖Q‖₊
   let Cconst : ℝ≥0 := ‖m‖₊ * L * ‖Q‖₊
@@ -351,9 +360,9 @@ theorem exists_heatDuhamelVectorEvolution_of_recentered_coefficients
   have hbz := aestronglyMeasurable_of_continuous_time_cylinder
     ⟨u₀, Metric.mem_closedBall_self (mul_nonneg (by norm_num) hR.le)⟩ hτ.le hTτ reaction hb
     (J.continuous.comp_aestronglyMeasurable (Lp.aestronglyMeasurable h)) hhmem
+  have hmul : Continuous (fun p : W × VectorHs g ι r s a => m p.1 p.2) :=
+    (m.continuous.comp continuous_fst).clm_apply continuous_snd
   have hFmeas : AEStronglyMeasurable (fun t => N t (h t) - Δ (h t)) (timeMeasure T) := by
-    have hmul : Continuous (fun p : W × VectorHs g ι r s a => m p.1 p.2) :=
-      (m.continuous.comp continuous_fst).clm_apply continuous_snd
     exact ((hmul.comp_aestronglyMeasurable
       (haz.prodMk (Q.continuous.comp_aestronglyMeasurable (Lp.aestronglyMeasurable h)))).add hbz).sub
       (Δ.continuous.comp_aestronglyMeasurable (Lp.aestronglyMeasurable h))
@@ -423,7 +432,7 @@ theorem exists_heatDuhamelVectorEvolution_of_recentered_coefficients
       (mul_le_mul_of_nonneg_right hcoef (norm_nonneg _))) le_rfl
   have hmeas : TimeNemyMeas
       (show (0 : VectorHs g ι r s (a + 2)) ∈ {v | ‖J v‖ ≤ R} by
-        simpa only [Set.mem_ofPred_eq, map_zero, norm_zero] using hR.le)
+        simpa only [Set.mem_ofPred_eq, ContinuousLinearMap.map_zero, norm_zero] using hR.le)
       (fun t v => N t (h t + v.val) - Δ (h t + v.val)) T := by
     intro T' hT' f hf
     have hμ : timeMeasure T' ≤ timeMeasure T :=
@@ -433,8 +442,6 @@ theorem exists_heatDuhamelVectorEvolution_of_recentered_coefficients
       J u₀ hR.le hτ.le hTτ alpha ha h (hhnear.mono fun _ ht => ht.le) hT' f hf
     have hβ := aestronglyMeasurable_recentered_of_continuous_time_cylinder
       J u₀ hR.le hτ.le hTτ reaction hb h (hhnear.mono fun _ ht => ht.le) hT' f hf
-    have hmul : Continuous (fun p : W × VectorHs g ι r s a => m p.1 p.2) :=
-      (m.continuous.comp continuous_fst).clm_apply continuous_snd
     have hm := ((hmul.comp_aestronglyMeasurable
       (hα.prodMk (Q.continuous.comp_aestronglyMeasurable hsum))).add hβ).sub
       (Δ.continuous.comp_aestronglyMeasurable hsum)
@@ -454,7 +461,7 @@ theorem exists_heatDuhamelVectorEvolution_of_recentered_coefficients
   have hsum := Lp.coeFn_add h (maximalRegularityDuhamelVectorField hT.1 0 F)
   have hsplit := heatDuhamelVectorField_eq_add hT.1 hc u₀ F
   filter_upwards [hstate, hhnear, hsum] with t hs ht hst
-  rw [hsplit, hst, Pi.add_apply, map_add]
+  rw [hsplit, hst, Pi.add_apply, ContinuousLinearMap.map_add]
   exact hmem _ ht.le _ hs
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 end

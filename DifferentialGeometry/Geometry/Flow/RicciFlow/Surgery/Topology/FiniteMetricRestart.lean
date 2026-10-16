@@ -204,15 +204,15 @@ theorem exists_uniform_metricCutCapEvent_controlled_restart :
   let : CompactSpace Ret := (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).1
   let : CompactSpace Disc := (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).2
   dsimp only
-  obtain ⟨hrec, d, hmap, hside, w, hratio, hw, oQ, oRet, oDisc, F, B, a, hboundary,
-    hchoice, hB, event, hDisc, hCap, htrace, hG, hL, hout, hOld, hBoundary, hpin, hscalar⟩ :=
-      hmake o G L precision hδ hle x₀ d₀ f hf hdisj hs hOriginal R hRet hnontrivial
-  refine ⟨hrec, d, hmap, hside, w, hratio, hw, oRet,
-    event, hG, hL, hout, hOld, hBoundary, hpin, hscalar, ?_⟩
+  obtain ⟨hrec, d, hmap, hside, w, hratio, hw, _, oRet, _, _, _, _, _, _, _, event, hbody⟩ :=
+    hmake o G L precision hδ hle x₀ d₀ f hf hdisj hs hOriginal R hRet hnontrivial
+  refine ⟨hrec, d, hmap, hside, w, hratio, hw, oRet, event,
+    hbody.2.2.2.1, hbody.2.2.2.2.1, hbody.2.2.2.2.2.1, hbody.2.2.2.2.2.2.1,
+    hbody.2.2.2.2.2.2.2.1, hbody.2.2.2.2.2.2.2.2.1, hbody.2.2.2.2.2.2.2.2.2, ?_⟩
   intro K Qmax hQmax hin hscale
-  obtain ⟨S, hS, hbound⟩ := MetricCutCapEvent.exists_controlled_restart_of_finiteFullPreparedMetric ThreeModel hδ f hf hdisj hs
+  obtain ⟨S, hSbody⟩ := MetricCutCapEvent.exists_controlled_restart_of_finiteFullPreparedMetric ThreeModel hδ f hf hdisj hs
     G.terminalRegularOpen L.metric R hRet c hc x₀ (fun _ => m + 6) d₀
-    hOriginal hrec d hmap hside w hw (fun j _ => (hC j).le) hratio K Qmax hQmax hin hscale oRet event hout
-  exact ⟨S, hS.trans hout, hbound⟩
+    hOriginal hrec d hmap hside w hw (fun j _ => (hC j).le) hratio K Qmax hQmax hin hscale oRet event hbody.2.2.2.2.2.1
+  exact ⟨S, hSbody.1.trans hbody.2.2.2.2.2.1, hSbody.2⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

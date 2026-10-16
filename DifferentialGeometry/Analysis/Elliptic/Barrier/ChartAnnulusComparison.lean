@@ -32,9 +32,10 @@ private theorem euclidean_dist_norm (z w : E) :
 private theorem norm_dist_le_euclidean (z w : E) :
     dist z w ≤ ‖(toEuclidean (E := E)).symm.toContinuousLinearMap‖ *
       Euclidean.dist z w := by
+  let e : E ≃L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) := toEuclidean
   rw [dist_eq_norm, euclidean_dist_norm]
   simpa only [ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.symm_apply_apply] using
-    (toEuclidean (E := E)).symm.toContinuousLinearMap.le_opNorm (toEuclidean (z - w))
+    e.symm.toContinuousLinearMap.le_opNorm (e (z - w))
 
 omit [IsManifold I ∞ M] [I.Boundaryless] [T2Space M] in
 private theorem coordinate_ball_in_core (a : M) (b : SmoothBumpFunction I a)
@@ -81,9 +82,7 @@ private def cutoffRadialSquare {a : M} (b : SmoothBumpFunction I a) (z : E) (x :
 omit [I.Boundaryless] in
 private theorem cutoffRadialSquare_smooth {a : M} (b : SmoothBumpFunction I a) (z : E) :
     ContMDiff I 𝓘(ℝ, ℝ) ∞ (cutoffRadialSquare (I := I) b z) := by
-  have h := b.contMDiff_smul (radialSquare_smooth (I := I) a z)
-  change ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x => b x * radialSquare (I := I) a z x) at h
-  exact h
+  exact b.contMDiff_smul (radialSquare_smooth (I := I) a z)
 
 private theorem radial_fderiv (z w : E) :
     fderiv ℝ (fun y : E => ‖toEuclidean (y - z)‖ ^ 2) w (w - z) =
@@ -104,15 +103,16 @@ private theorem cutoffRadialSquare_gradient_ne_zero
     (hcore : dist (extChartAt I a x) (extChartAt I a a) < b.rIn)
     (hpos : 0 < Euclidean.dist (extChartAt I a x) z) :
     gradientFun (I := I) g (cutoffRadialSquare (I := I) b z) x ≠ 0 := by
+  let e : E ≃L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) := toEuclidean
   let f := cutoffRadialSquare (I := I) b z
-  let q : E → ℝ := fun y => ‖toEuclidean (y - z)‖ ^ 2
+  let q : E → ℝ := fun y => ‖e (y - z)‖ ^ 2
   have heq : f =ᶠ[𝓝 x] radialSquare (I := I) a z := by
     filter_upwards [b.eventuallyEq_one_of_dist_lt hx hcore] with y hy
     change b y = 1 at hy
     change b y * radialSquare (I := I) a z y = radialSquare (I := I) a z y
     rw [hy, one_mul]
   have hq : ContDiff ℝ ∞ q :=
-    ((toEuclidean (E := E)).contDiff.comp (contDiff_id.sub contDiff_const)).norm_sq ℝ
+    ((e.contDiff.comp (contDiff_id.sub contDiff_const)).norm_sq ℝ)
   have hcomp : mfderiv I 𝓘(ℝ, ℝ) (radialSquare (I := I) a z) x =
       (fderiv ℝ q (extChartAt I a x)).comp
         (mfderiv I 𝓘(ℝ, E) (extChartAt I a) x) := by
@@ -143,7 +143,7 @@ private theorem cutoffRadialSquare_gradient_ne_zero
   rw [heval] at hrad
   rw [euclidean_dist_norm] at hpos
   have hsq : 0 < ‖toEuclidean (extChartAt I a x - z)‖ ^ 2 := sq_pos_of_pos hpos
-  linarith
+  exact (mul_ne_zero (by norm_num : (2 : ℝ) ≠ 0) (ne_of_gt hsq)) hrad.symm
 
 omit [I.Boundaryless] [T2Space M] in
 private theorem laplacian_exp_neg_mul (g : SmoothRiemannianMetric I M)
@@ -285,10 +285,12 @@ theorem exists_subharmonic_chart_annulus
     have hd := chart_annulus_data a b z r R hfit hx
     exact g.pos x _ (cutoffRadialSquare_gradient_ne_zero g b z hd.1 hd.2.1
       (hr.trans_le hd.2.2.1))
-  obtain ⟨m, hm, hm_bound⟩ := hK.exists_forall_le' hq.continuousOn hqpos
+  have hmEx := hK.exists_forall_le' hq.continuousOn hqpos
+  obtain ⟨m, hm, hm_bound⟩ := hmEx
   have hLapCont : Continuous (laplacian (LeviCivita g) g f) :=
     chart_annulus_laplacian_continuous g f hf
-  obtain ⟨B₀, hB₀⟩ := hK.exists_bound_of_continuousOn hLapCont.continuousOn
+  have hBEx := hK.exists_bound_of_continuousOn hLapCont.continuousOn
+  obtain ⟨B₀, hB₀⟩ := hBEx
   let B : ℝ := max B₀ 0
   have hB : 0 ≤ B := le_max_right _ _
   have hB_bound (x : M) (hx : x ∈ K) : laplacian (LeviCivita g) g f x ≤ B := by
@@ -361,7 +363,8 @@ theorem positive_on_chart_annulus_of_laplacian_upper_supports
   let K := (extChartAt I a).symm '' (Euclidean.closedBall z R \ Euclidean.ball z r)
   dsimp only
   intro hu hnonneg hinner hsupport
-  obtain ⟨hK, ψ, hψ, hψdata⟩ := exists_subharmonic_chart_annulus g a b z r R hr hfit
+  have hsub := exists_subharmonic_chart_annulus g a b z r R hr hfit
+  obtain ⟨hK, ψ, hψ, hψdata⟩ := hsub
   have hscaled : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x => η * ψ x) := contMDiff_const.mul hψ
   have hboundary : ∀ x ∈ K \ interior K, η * ψ x ≤ u x := by
     intro x hx

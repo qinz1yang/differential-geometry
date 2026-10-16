@@ -109,25 +109,19 @@ private theorem tendstoUniformly_initial_realization_of_compLpL
     have ha := Q.coeFn_compLpL (p := 2) (μ := timeMeasure T) v
     have hb := coeFn_ofContinuousOn u.continuousOn_toFun
     filter_upwards [ha, hb] with t hta htb
-    change (Q.compLpL 2 (timeMeasure T) v) t = _ at hta
-    change u.toFunL2 t = _ at htb
-    rw [hpin] at hta
-    exact hta.symm.trans htb
+    exact hta.symm.trans ((congrArg (fun w => w t) hpin).trans htb)
   let fbase := fun x : ℝ => scalarH1PiToContinuous g (P f₀) (x : AddCircle (1 : ℝ))
   have hfbase : Differentiable ℝ fbase := by
     exact (AddCircle.contDiff_two_scalarH1PiToContinuous g f₀).differentiable (by norm_num)
-  have h := tendstoUniformly_initial_realization_add g hT u v hlink htrace fbase hfbase
-  have hf (t : ℝ) : f t = fun x => fbase x +
+  have hfeq : f = fun t x => fbase x +
       scalarH1PiToContinuous g (u.toFun t) (x : AddCircle (1 : ℝ)) := by
-    funext x
+    funext t x
     simp only [f, fbase, map_add, ContinuousMap.add_apply]
   have hfzero : f 0 = fbase := by
-    rw [hf]
+    rw [hfeq]
     simp only [initial_realization_eq g u htrace, ContinuousMap.zero_apply, add_zero]
-  rw [hfzero]
-  have hfeq := funext hf
-  rw [hfeq]
-  exact h
+  rw [hfzero, hfeq]
+  exact tendstoUniformly_initial_realization_add g hT u v hlink htrace fbase hfbase
 
 theorem tendstoUniformly_initial_duhamel_realization
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ} (hT : 0 < T)

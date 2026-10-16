@@ -57,7 +57,7 @@ private lemma univ_sum_sq_le_card_mul_sum_sq
     {ι : Type*} [Fintype ι] (f : ι → ℝ) :
     (∑ i, f i) ^ 2 ≤ (Fintype.card ι : ℝ) * ∑ i, f i ^ 2 := by
   classical
-  simpa using
+  simpa only [Finset.card_univ] using
     (sq_sum_le_card_mul_sum_sq
       (s := (Finset.univ : Finset ι)) (f := f))
 
@@ -80,7 +80,7 @@ private lemma double_univ_sum_sq_le_cards_mul_sum_sq
     rw [← Finset.sum_product']
     rfl
   rw [hsum, hsq]
-  simpa [Fintype.card_prod] using
+  simpa only [Fintype.card_prod, Nat.cast_mul] using
     (univ_sum_sq_le_card_mul_sum_sq (fun p : ι × κ => f p.1 p.2))
 
 private lemma double_univ_sum_abs_sq_le_cards_mul_sum_sq
@@ -96,7 +96,7 @@ private lemma double_univ_sum_abs_sq_le_cards_mul_sum_sq
     rw [← Finset.sum_product']
     rfl
   rw [hsum, hsq]
-  simpa [Fintype.card_prod] using
+  simpa only [Fintype.card_prod, Nat.cast_mul] using
     (univ_sum_abs_sq_le_card_mul_sum_sq (fun p : ι × κ => f p.1 p.2))
 
 private lemma uniform_coeff_double_sum_sq_le_of_abs_le
@@ -222,21 +222,17 @@ private lemma uniform_coeff_jet_sum_sq_bound
   set Block1 : ℝ := ∑ i, ∑ j, ∑ m : Fin n,
     C_1 i j m * euclidPartial (E := E) m (f i j) y
   set Block0 : ℝ := ∑ i, ∑ j, C_0 i j * f i j y
-  set N_iter : (ι) → (κ) → ℝ :=
+  let N_iter : (ι) → (κ) → ℝ :=
     fun I' J' =>
       ‖iteratedFDeriv ℝ 2
         (f I' J') y‖
-    with hN_iter_def
-  set N_fd : (ι) → (κ) → ℝ :=
+  let N_fd : (ι) → (κ) → ℝ :=
     fun I' J' =>
       ‖fderiv ℝ (f I' J') y‖
-    with hN_fd_def
-  set R0 : (ι) → (κ) → ℝ :=
+  let R0 : (ι) → (κ) → ℝ :=
     fun I' J' => f I' J' y
-    with hR0_def
-  set H : (ι) → (κ) → ℝ :=
+  let H : (ι) → (κ) → ℝ :=
     fun I' J' => (N_iter I' J') ^ 2 + (N_fd I' J') ^ 2 + (R0 I' J') ^ 2
-    with hH_def
   have hH_nn : ∀ I' J', 0 ≤ H I' J' := by
     intro I' J'
     have h1 : 0 ≤ (N_iter I' J') ^ 2 := sq_nonneg _
@@ -245,13 +241,11 @@ private lemma uniform_coeff_jet_sum_sq_bound
     have h12 : 0 ≤ (N_iter I' J') ^ 2 + (N_fd I' J') ^ 2 :=
       add_nonneg h1 h2
     exact add_nonneg h12 h3
-  set BigSum : ℝ := ∑ I' : ι, ∑ J' : κ, H I' J'
-    with hBigSum_def
+  let BigSum : ℝ := ∑ I' : ι, ∑ J' : κ, H I' J'
   have hBigSum_nn : 0 ≤ BigSum :=
     Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg (fun _ _ => hH_nn _ _))
-  set f_ij : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
+  let f_ij : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
     f idx jdx
-    with hf_ij_def
   have h_iter_dom : ‖iteratedFDeriv ℝ 2 f_ij y‖ ^ 2 ≤ BigSum := by
     have h_le_H : (N_iter idx jdx) ^ 2 ≤ H idx jdx :=
       (le_add_of_nonneg_right (sq_nonneg (N_fd idx jdx))).trans
@@ -363,15 +357,11 @@ theorem rawTensorConnLap_chartα_coeffs_uniform_bound_on_pouTsupport_T0_uniform
                        ((toEuclidean (E := E)) ((extChartAt I α) b))) ^ 2)) := by
   classical
   let n : ℕ := Module.finrank ℝ E
-  have hn_def : n = Module.finrank ℝ E := rfl
   let cardI : ℕ := Fintype.card (Fin r → Fin (Module.finrank ℝ E))
-  have hcardI_def : cardI = Fintype.card (Fin r → Fin (Module.finrank ℝ E)) := rfl
   let cardJ : ℕ := Fintype.card (Fin s → Fin (Module.finrank ℝ E))
-  have hcardJ_def : cardJ = Fintype.card (Fin s → Fin (Module.finrank ℝ E)) := rfl
-  set K_set : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
+  let K_set : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
     (fun b : M => (toEuclidean (E := E)) ((extChartAt I α) b)) ''
       tsupport (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)
-    with hK_set_def
   have hK_compact : IsCompact K_set :=
     pouTsupport_image_isCompact (I := I) (M := M) α
   have hK_sub : K_set ⊆ chartTargetEuclid (I := I) (M := M) α :=
@@ -400,9 +390,8 @@ theorem rawTensorConnLap_chartα_coeffs_uniform_bound_on_pouTsupport_T0_uniform
     exact exists_sup_bound_of_contDiffOn_on_compact_subset hK_compact hK_sub
       (hC0_cd p.1 p.2)
   choose C0_fn hC0_fn_nn hC0_fn_bd using h_each_C0
-  set B2 : ℝ :=
+  let B2 : ℝ :=
     (Finset.univ : Finset (Fin n × Fin n)).sup' Finset.univ_nonempty C2_fn
-    with hB2_def
   have hB2_nn : 0 ≤ B2 := by
     rcases Finset.univ_nonempty (α := Fin n × Fin n) with ⟨kl₀, _⟩
     exact (hC2_fn_nn kl₀).trans
@@ -413,11 +402,10 @@ theorem rawTensorConnLap_chartα_coeffs_uniform_bound_on_pouTsupport_T0_uniform
     exact h.trans
       (Finset.le_sup'_of_le C2_fn (Finset.mem_univ (⟨k, l⟩ : Fin n × Fin n))
         (le_refl _))
-  set B1 : ℝ :=
+  let B1 : ℝ :=
     ((Finset.univ : Finset ((Fin r → Fin (Module.finrank ℝ E)) × (Fin s → Fin (Module.finrank ℝ E))
       × Fin n))).sup'
       Finset.univ_nonempty C1_fn
-    with hB1_def
   have hB1_nn : 0 ≤ B1 := by
     rcases Finset.univ_nonempty
       (α := (Fin r → Fin (Module.finrank ℝ E)) × (Fin s → Fin (Module.finrank ℝ E)) × Fin n) with
@@ -434,11 +422,10 @@ theorem rawTensorConnLap_chartα_coeffs_uniform_bound_on_pouTsupport_T0_uniform
         (Finset.mem_univ (⟨I', J', m⟩ :
           (Fin r → Fin (Module.finrank ℝ E)) × (Fin s → Fin (Module.finrank ℝ E)) × Fin n))
             (le_refl _))
-  set B0 : ℝ :=
+  let B0 : ℝ :=
     ((Finset.univ : Finset ((Fin r → Fin (Module.finrank ℝ E)) ×
       (Fin s → Fin (Module.finrank ℝ E))))).sup'
       Finset.univ_nonempty C0_fn
-    with hB0_def
   have hB0_nn : 0 ≤ B0 := by
     rcases Finset.univ_nonempty
       (α := (Fin r → Fin (Module.finrank ℝ E)) × (Fin s → Fin (Module.finrank ℝ E))) with ⟨p₀, _⟩

@@ -251,9 +251,28 @@ theorem hNoEscPos_of_ABC_v3_O53 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   clear hA2
   have hescape := hE A hA s y z ρ h1 h2 h3 h4 h5 h6 h8 h9 h10 h11 a1 a2
   clear hE a1 a2 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 hA y z ρ A capPt
-  rcases hescape with
-    ⟨x, hQ, hqQ, hqlim, rho, hrho, f, hf, r, hr, hrlim, Pl, Fc, Mc, hcan, hradial, hcompact,
-      hcapture, hlower, zz, hfinite, hdist, hhigh, hQlim, κ, σ, hκ, hσlim, hloc, htrace⟩
+  rcases hescape with ⟨x, hQ, hrest0⟩
+  have hrest1 := hrest0.2.2
+  rcases hrest1 with ⟨rho, hrho, f, hf, r, hr, hrlim, Pl, Fc, Mc, hrest2⟩
+  have hrest3 := hrest2.2.2.2.2.2
+  rcases hrest3 with ⟨zz, hrest4⟩
+  have hrest5 := hrest4.2.2.2.2
+  rcases hrest5 with ⟨κ, σ, hrest6⟩
+  have hqQ := hrest0.1
+  have hqlim := hrest0.2.1
+  have hcan := hrest2.1
+  have hradial := hrest2.2.1
+  have hcompact := hrest2.2.2.1
+  have hcapture := hrest2.2.2.2.1
+  have hlower := hrest2.2.2.2.2.1
+  have hfinite := hrest4.1
+  have hdist := hrest4.2.1
+  have hhigh := hrest4.2.2.1
+  have hQlim := hrest4.2.2.2.1
+  have hκ := hrest6.1
+  have hσlim := hrest6.2.1
+  have hloc := hrest6.2.2.1
+  have htrace := hrest6.2.2.2
   exact hC2_O53 Hp Ctime hP2 s x hQ hqQ hqlim (alpha := 1 / 4000000) (by norm_num) (by norm_num)
     heps hrho f hf r hr hrlim Pl Fc Mc hcan hradial hcompact hcapture hlower zz hfinite hdist hhigh
     hQlim σ hκ hσlim hloc htrace
