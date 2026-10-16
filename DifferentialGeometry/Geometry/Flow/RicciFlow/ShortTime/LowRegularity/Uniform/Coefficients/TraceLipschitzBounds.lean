@@ -286,7 +286,7 @@ private theorem dtJet (g : SmoothRiemannianMetric I M) (p : ℕ) :
       ‖iteratedCovGrad (I := I) g (p + 2) p 2
         (DifferentialGeometry.Analysis.Spectral.DeTurck.cometricDoubleTraceField
           (I := I) g p)‖ ^ 2 := by
-    norm_num [Finset.sum_range_succ]
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
   rw [hexp, hsucc 0, hsucc 1]
   simpa using h0
 
@@ -343,10 +343,10 @@ theorem trace24_h2_lip_uniform
   have hA₄ : 0 ≤ A₄ := Real.sqrt_nonneg _
   have hA₂sq : A₂ ^ 2 = (Module.finrank ℝ E : ℝ) ^ 8 * vol := by
     dsimp only [A₂]
-    exact Real.sq_sqrt (by positivity)
+    exact Real.sq_sqrt (mul_nonneg (pow_nonneg (Nat.cast_nonneg _) _) hvol)
   have hA₄sq : A₄ ^ 2 = (Module.finrank ℝ E : ℝ) ^ 10 * vol := by
     dsimp only [A₄]
-    exact Real.sq_sqrt (by positivity)
+    exact Real.sq_sqrt (mul_nonneg (pow_nonneg (Nat.cast_nonneg _) _) hvol)
   have hK₂ : 0 ≤ K₂ :=
     mul_nonneg (mul_nonneg hC₂ hA₂) (mul_nonneg (by norm_num) hCinv)
   have hK₄ : 0 ≤ K₄ :=
@@ -376,14 +376,12 @@ theorem trace24_h2_lip_uniform
       ‖iteratedCovGrad (I := I) g 4 2 j F₂‖ ^ 2) ≤ A₂ ^ 2 := by
     rw [hA₂sq]
     refine (dtJet (I := I) (M := M) g 2).trans ?_
-    have hfr : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) ^ (2 + 6) := by positivity
-    exact mul_le_mul_of_nonneg_left hvolg hfr
+    exact mul_le_mul_of_nonneg_left hvolg (pow_nonneg (Nat.cast_nonneg _) _)
   have hF₄ : (∑ j ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g 6 4 j F₄‖ ^ 2) ≤ A₄ ^ 2 := by
     rw [hA₄sq]
     refine (dtJet (I := I) (M := M) g 4).trans ?_
-    have hfr : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) ^ (4 + 6) := by positivity
-    exact mul_le_mul_of_nonneg_left hvolg hfr
+    exact mul_le_mul_of_nonneg_left hvolg (pow_nonneg (Nat.cast_nonneg _) _)
   have hslot1 :
       endoSlotZeroCcTensor (I := I) (M := M) g 1 dEndo =
         inverseMetricDifferenceSlotCoefficient (I := I) g gT -
@@ -400,90 +398,36 @@ theorem trace24_h2_lip_uniform
       (hinv g hEq hjet T U gT gU hTtie hUtie hT hU).2
   have hD₂ : (∑ j ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g 4 4 j D₂‖ ^ 2) ≤ (3 * Cinv * N) ^ 2 := by
-    calc
-      (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g 4 4 j D₂‖ ^ 2) ≤
-          (Module.finrank ℝ E : ℝ) ^ 2 *
-            ∑ j ∈ Finset.range 3,
-              ‖iteratedCovGrad (I := I) g 2 2 j
-                (endoSlotZeroCcTensor (I := I) (M := M) g 1 dEndo)‖ ^ 2 :=
-        ins3Jet (I := I) (M := M) g dEndo
-      _ = 9 * ∑ j ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g 2 2 j
-              (inverseMetricDifferenceSlotCoefficient (I := I) g gT -
-                inverseMetricDifferenceSlotCoefficient (I := I) g gU)‖ ^ 2 := by
-        rw [hDim, hslot1]
-        norm_num
-      _ ≤ 9 * (Cinv * N) ^ 2 :=
-        mul_le_mul_of_nonneg_left hinvJet (by norm_num)
-      _ = (3 * Cinv * N) ^ 2 := by ring
+    refine (ins3Jet (I := I) (M := M) g dEndo).trans ?_
+    rw [hDim, hslot1]
+    exact (mul_le_mul_of_nonneg_left hinvJet (by norm_num)).trans (le_of_eq (by ring))
   have hD₄ : (∑ j ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g 6 6 j D₄‖ ^ 2) ≤ (9 * Cinv * N) ^ 2 := by
-    calc
-      (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g 6 6 j D₄‖ ^ 2) ≤
-          (Module.finrank ℝ E : ℝ) ^ 4 *
-            ∑ j ∈ Finset.range 3,
-              ‖iteratedCovGrad (I := I) g 2 2 j
-                (endoSlotZeroCcTensor (I := I) (M := M) g 1 dEndo)‖ ^ 2 :=
-        ins5Jet (I := I) (M := M) g dEndo
-      _ = 81 * ∑ j ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g 2 2 j
-              (inverseMetricDifferenceSlotCoefficient (I := I) g gT -
-                inverseMetricDifferenceSlotCoefficient (I := I) g gU)‖ ^ 2 := by
-        rw [hDim, hslot1]
-        norm_num
-      _ ≤ 81 * (Cinv * N) ^ 2 :=
-        mul_le_mul_of_nonneg_left hinvJet (by norm_num)
-      _ = (9 * Cinv * N) ^ 2 := by ring
+    refine (ins5Jet (I := I) (M := M) g dEndo).trans ?_
+    rw [hDim, hslot1]
+    exact (mul_le_mul_of_nonneg_left hinvJet (by norm_num)).trans (le_of_eq (by ring))
   have htrace₂ :
       pureTrace (I := I) (M := M) g gT 2 -
           pureTrace (I := I) (M := M) g gU 2 =
         ccOperatorFieldComp (I := I) (M := M) g 4 4 2 F₂ D₂ := by
     rw [pureTrace_split (I := I) (M := M) g gT 2,
-      pureTrace_split (I := I) (M := M) g gU 2]
-    calc
-      (ccOperatorFieldComp (I := I) (M := M) g 4 4 2 F₂
-            (endoSlotZeroCcTensor (I := I) (M := M) g 3
-              (metricComparisonDifferenceEndomorphismField (I := I) g gT)) + F₂) -
-          (ccOperatorFieldComp (I := I) (M := M) g 4 4 2 F₂
-            (endoSlotZeroCcTensor (I := I) (M := M) g 3
-              (metricComparisonDifferenceEndomorphismField (I := I) g gU)) + F₂) =
-        ccOperatorFieldComp (I := I) (M := M) g 4 4 2 F₂
-            (endoSlotZeroCcTensor (I := I) (M := M) g 3
-              (metricComparisonDifferenceEndomorphismField (I := I) g gT)) -
-          ccOperatorFieldComp (I := I) (M := M) g 4 4 2 F₂
-            (endoSlotZeroCcTensor (I := I) (M := M) g 3
-              (metricComparisonDifferenceEndomorphismField (I := I) g gU)) := by abel
-      _ = ccOperatorFieldComp (I := I) (M := M) g 4 4 2 F₂ D₂ := by
-        rw [← operatorFieldComposition_sub_right]
-        congr 1
-        dsimp only [D₂, dEndo]
-        exact (endoSlotZero_sub_traceLip (I := I) (M := M) g 3 _ _).symm
+      pureTrace_split (I := I) (M := M) g gU 2,
+      add_sub_add_right_eq_sub,
+      ← operatorFieldComposition_sub_right]
+    congr 1
+    dsimp only [D₂, dEndo]
+    exact (endoSlotZero_sub_traceLip (I := I) (M := M) g 3 _ _).symm
   have htrace₄ :
       pureTrace (I := I) (M := M) g gT 4 -
           pureTrace (I := I) (M := M) g gU 4 =
         ccOperatorFieldComp (I := I) (M := M) g 6 6 4 F₄ D₄ := by
     rw [pureTrace_split (I := I) (M := M) g gT 4,
-      pureTrace_split (I := I) (M := M) g gU 4]
-    calc
-      (ccOperatorFieldComp (I := I) (M := M) g 6 6 4 F₄
-            (endoSlotZeroCcTensor (I := I) (M := M) g 5
-              (metricComparisonDifferenceEndomorphismField (I := I) g gT)) + F₄) -
-          (ccOperatorFieldComp (I := I) (M := M) g 6 6 4 F₄
-            (endoSlotZeroCcTensor (I := I) (M := M) g 5
-              (metricComparisonDifferenceEndomorphismField (I := I) g gU)) + F₄) =
-        ccOperatorFieldComp (I := I) (M := M) g 6 6 4 F₄
-            (endoSlotZeroCcTensor (I := I) (M := M) g 5
-              (metricComparisonDifferenceEndomorphismField (I := I) g gT)) -
-          ccOperatorFieldComp (I := I) (M := M) g 6 6 4 F₄
-            (endoSlotZeroCcTensor (I := I) (M := M) g 5
-              (metricComparisonDifferenceEndomorphismField (I := I) g gU)) := by abel
-      _ = ccOperatorFieldComp (I := I) (M := M) g 6 6 4 F₄ D₄ := by
-        rw [← operatorFieldComposition_sub_right]
-        congr 1
-        dsimp only [D₄, dEndo]
-        exact (endoSlotZero_sub_traceLip (I := I) (M := M) g 5 _ _).symm
+      pureTrace_split (I := I) (M := M) g gU 4,
+      add_sub_add_right_eq_sub,
+      ← operatorFieldComposition_sub_right]
+    congr 1
+    dsimp only [D₄, dEndo]
+    exact (endoSlotZero_sub_traceLip (I := I) (M := M) g 5 _ _).symm
   have hout₂ : (∑ j ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g 4 2 j
         (pureTrace (I := I) (M := M) g gT 2 -

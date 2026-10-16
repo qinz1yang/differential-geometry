@@ -71,12 +71,9 @@ theorem order2GardingFamily_of_curvatureCrossTermBound
     Order2GardingFamily (I := I) (M := M) g (2 + 2 * Ccross) := by
   obtain ⟨hCcross, hcrossS⟩ := hcross
   refine ⟨by linarith, fun s S => ?_⟩
-  rw [SmoothCcTensor.norm_def (I := I) (M := M)
-      (covGrad (I := I) (M := M) g 0 (s + 1) (covGrad (I := I) (M := M) g 0 s S)),
-    SmoothCcTensor.norm_def (I := I) (M := M) (rawTensorConnLapSmooth (I := I) g 0 s S),
-    SmoothCcTensor.norm_def (I := I) (M := M) S]
-  exact secondCovGrad_l2NormSq_le_of_cross_bound (I := I) (M := M) g s S Ccross hCcross
-    (hcrossS s S)
+  simpa only [SmoothCcTensor.norm_def] using
+    secondCovGrad_l2NormSq_le_of_cross_bound (I := I) (M := M) g s S Ccross hCcross
+      (hcrossS s S)
 
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
@@ -86,7 +83,7 @@ private lemma iteratedCovGrad_norm_eq_tensorL2Norm
     ‖iteratedCovGrad g 0 2 j U‖ =
       tensorL2Norm (I := I) (M := M) g 0 (2 + j)
         (iteratedCovGrad g 0 2 j U).toFun :=
-  SmoothCcTensor.norm_def (I := I) (M := M) (iteratedCovGrad g 0 2 j U)
+  rfl
 
 omit [CompactSpace M] [I.Boundaryless] in
 private lemma rawTensorConnLapIter_norm_eq_toL2
@@ -151,7 +148,10 @@ theorem exists_nonnegative_gardingBootstrapCoeff
     Finset.sum_nonneg (fun i _ => hB_nonneg i)
   have hinner : B m + c * (∑ i ∈ Finset.range (m + 2), B i) + B m ≤
       (2 + c) * (∑ i ∈ Finset.range (m + 2), B i) := by
-    nlinarith
+    have hexp : (2 + c) * (∑ i ∈ Finset.range (m + 2), B i) =
+        2 * (∑ i ∈ Finset.range (m + 2), B i) +
+          c * (∑ i ∈ Finset.range (m + 2), B i) := by ring
+    linarith
   calc
     a * (B m + c * (∑ i ∈ Finset.range (m + 2), B i) + B m) + 1
         ≤ a * ((2 + c) * (∑ i ∈ Finset.range (m + 2), B i)) + 1 :=
@@ -184,12 +184,9 @@ private lemma gradOrder_one_l2Norm_le
         ‖rawTensorConnLapIter (I := I) g 0 2 i U‖ := by
   rw [show iteratedCovGrad g 0 2 1 U = covGrad (I := I) (M := M) g 0 2 U by
     rw [iteratedCovGrad_succ, iteratedCovGrad_zero]]
-  rw [show ∑ i ∈ Finset.range ((1 + 1) / 2 + 1),
-      ‖rawTensorConnLapIter (I := I) g 0 2 i U‖ =
-        ‖U‖ + ‖rawTensorConnLapSmooth (I := I) g 0 2 U‖ by
-    have htwo : (1 + 1) / 2 + 1 = 2 := by norm_num
-    rw [htwo, Finset.sum_range_succ, Finset.sum_range_one,
-      rawTensorConnLapIter_zero, rawTensorConnLapIter_one]]
+  have htwo : (1 + 1) / 2 + 1 = 2 := by norm_num
+  rw [htwo, Finset.sum_range_succ, Finset.sum_range_one,
+    rawTensorConnLapIter_zero, rawTensorConnLapIter_one]
   set a : ℝ := ‖rawTensorConnLapSmooth (I := I) g 0 2 U‖
   set b : ℝ := ‖U‖
   have ha : 0 ≤ a := norm_nonneg _
@@ -277,14 +274,9 @@ private lemma gradOrder_l2Norm_le_lapIter_sum
         have hgrad2_eq :
             iteratedCovGrad g 0 2 (m + 2) U =
               covGrad (I := I) (M := M) g 0 (2 + m + 1)
-                (covGrad (I := I) (M := M) g 0 (2 + m) S) := by
-          rw [hS_def]
+                (covGrad (I := I) (M := M) g 0 (2 + m) S) :=
           rfl
-        have hgard2 :
-            ‖covGrad (I := I) (M := M) g 0 (2 + m + 1)
-                (covGrad (I := I) (M := M) g 0 (2 + m) S)‖ ^ 2 ≤
-              Cg * (‖rawTensorConnLapSmooth (I := I) g 0 (2 + m) S‖ ^ 2 + ‖S‖ ^ 2) :=
-          hgardS (2 + m) S
+        have hgard2 := hgardS (2 + m) S
         set nHess : ℝ := ‖covGrad (I := I) (M := M) g 0 (2 + m + 1)
           (covGrad (I := I) (M := M) g 0 (2 + m) S)‖ with hnHess_def
         set nLapS : ℝ := ‖rawTensorConnLapSmooth (I := I) g 0 (2 + m) S‖ with hnLapS_def
@@ -294,47 +286,35 @@ private lemma gradOrder_l2Norm_le_lapIter_sum
         have hnS_nn : 0 ≤ nS := norm_nonneg _
         have hgard_fp : nHess ≤ sg * (nLapS + nS) :=
           garding_sqrt_bound hCg hnHess_nn hnLapS_nn hnS_nn hgard2
-        have hΔS_eq : rawTensorConnLapSmooth (I := I) g 0 (2 + m) S =
-            rawTensorConnLapSmooth (I := I) g 0 (2 + m) (iteratedCovGrad g 0 2 m U) := by
-          rw [hS_def]
         have hcomm_m := hcommU U m
         have hnLapS_eq : nLapS =
-            ‖rawTensorConnLapSmooth (I := I) g 0 (2 + m) (iteratedCovGrad g 0 2 m U)‖ := by
-          rw [hnLapS_def, hΔS_eq]
+            ‖rawTensorConnLapSmooth (I := I) g 0 (2 + m) (iteratedCovGrad g 0 2 m U)‖ :=
+          rfl
         set DefM : SmoothCcTensor g 0 (2 + m) :=
           iteratedCovGrad g 0 2 m (rawTensorConnLapSmooth (I := I) g 0 2 U) with hDefM_def
-        have htri :
-            ‖rawTensorConnLapSmooth (I := I) g 0 (2 + m) (iteratedCovGrad g 0 2 m U)‖ ≤
-              ‖DefM‖ +
-                ‖rawTensorConnLapSmooth (I := I) g 0 (2 + m)
-                    (iteratedCovGrad g 0 2 m U) - DefM‖ :=
+        have htri :=
           norm_le_norm_add_norm_sub'
             (rawTensorConnLapSmooth (I := I) g 0 (2 + m) (iteratedCovGrad g 0 2 m U)) DefM
         have hdef_bound :
             ‖rawTensorConnLapSmooth (I := I) g 0 (2 + m)
                   (iteratedCovGrad g 0 2 m U) - DefM‖ ≤
-              Cc * ∑ i ∈ Finset.range (m + 2), ‖iteratedCovGrad g 0 2 i U‖ := by
-          rw [hDefM_def]; exact hcomm_m
+              Cc * ∑ i ∈ Finset.range (m + 2), ‖iteratedCovGrad g 0 2 i U‖ :=
+          hcomm_m
         have hih_base :
             ‖DefM‖ ≤ B m * ∑ i ∈ Finset.range ((m + 1) / 2 + 1),
               ‖rawTensorConnLapIter (I := I) g 0 2 i
-                (rawTensorConnLapSmooth (I := I) g 0 2 U)‖ := by
-          rw [hDefM_def]
-          exact ih m (garding_lt_add_two m) (rawTensorConnLapSmooth (I := I) g 0 2 U)
+                (rawTensorConnLapSmooth (I := I) g 0 2 U)‖ :=
+          ih m (garding_lt_add_two m) (rawTensorConnLapSmooth (I := I) g 0 2 U)
         have hlapiter_shift : ∀ i,
             rawTensorConnLapIter (I := I) g 0 2 i
                 (rawTensorConnLapSmooth (I := I) g 0 2 U) =
               rawTensorConnLapIter (I := I) g 0 2 (i + 1) U := by
           intro i
           induction i with
-          | zero => simp [rawTensorConnLapIter]
+          | zero => rfl
           | succ n ihn =>
               rw [rawTensorConnLapIter_succ, ihn, ← rawTensorConnLapIter_succ]
-        have hih_low : ∀ i, i < m + 2 →
-            ‖iteratedCovGrad g 0 2 i U‖ ≤
-              B i * ∑ j ∈ Finset.range ((i + 1) / 2 + 1),
-                ‖rawTensorConnLapIter (I := I) g 0 2 j U‖ :=
-          fun i hi => ih i hi U
+        have hih_low := fun i hi => ih i hi U
         set Rfull : ℕ := ((m + 2) + 1) / 2 + 1 with hRfull_def
         set Sfull : ℝ := ∑ i ∈ Finset.range Rfull,
           ‖rawTensorConnLapIter (I := I) g 0 2 i U‖ with hSfull_def
@@ -493,18 +473,14 @@ theorem order1Control_rank_two
     (g : SmoothRiemannianMetric I M) (S : SmoothCcTensor g 0 2) :
     ‖covGrad (I := I) (M := M) g 0 2 S‖ ^ 2 ≤
       ‖rawTensorConnLapSmooth (I := I) g 0 2 S‖ * ‖S‖ := by
-  rw [SmoothCcTensor.norm_def (I := I) (M := M) (covGrad (I := I) (M := M) g 0 2 S),
-    SmoothCcTensor.norm_def (I := I) (M := M) (rawTensorConnLapSmooth (I := I) g 0 2 S),
-    SmoothCcTensor.norm_def (I := I) (M := M) S]
-  exact covGrad_l2NormSq_le_rawConnLap_mul_self (I := I) (M := M) g S
+  simpa only [SmoothCcTensor.norm_def] using
+    covGrad_l2NormSq_le_rawConnLap_mul_self (I := I) (M := M) g S
 
 theorem order1ControlFamily_holds (g : SmoothRiemannianMetric I M) :
     Order1ControlFamily (I := I) (M := M) g := by
   intro s S
-  rw [SmoothCcTensor.norm_def (I := I) (M := M) (covGrad (I := I) (M := M) g 0 s S),
-    SmoothCcTensor.norm_def (I := I) (M := M) (rawTensorConnLapSmooth (I := I) g 0 s S),
-    SmoothCcTensor.norm_def (I := I) (M := M) S]
-  exact covGrad_l2NormSq_le_rawConnLap_mul_self_covariantTensor (I := I) (M := M) g s S
+  simpa only [SmoothCcTensor.norm_def] using
+    covGrad_l2NormSq_le_rawConnLap_mul_self_covariantTensor (I := I) (M := M) g s S
 
 theorem order2Garding_rank_two_of_pointwise_curv_bound
     (g : SmoothRiemannianMetric I M) (S : SmoothCcTensor g 0 2) (C₀ : ℝ) (hC₀ : 0 ≤ C₀)
@@ -521,12 +497,9 @@ theorem order2Garding_rank_two_of_pointwise_curv_bound
     ‖covGrad (I := I) (M := M) g 0 (2 + 1) (covGrad (I := I) (M := M) g 0 2 S)‖ ^ 2 ≤
       (2 + 3 * C₀ + 2 * C₀ ^ 2) *
         (‖rawTensorConnLapSmooth (I := I) g 0 2 S‖ ^ 2 + ‖S‖ ^ 2) := by
-  rw [SmoothCcTensor.norm_def (I := I) (M := M)
-      (covGrad (I := I) (M := M) g 0 (2 + 1) (covGrad (I := I) (M := M) g 0 2 S)),
-    SmoothCcTensor.norm_def (I := I) (M := M) (rawTensorConnLapSmooth (I := I) g 0 2 S),
-    SmoothCcTensor.norm_def (I := I) (M := M) S]
-  exact secondCovGrad_l2NormSq_le_rawConnLap_of_pointwise_curv_bound
-    (I := I) (M := M) g S C₀ hC₀ hpt
+  simpa only [SmoothCcTensor.norm_def] using
+    secondCovGrad_l2NormSq_le_rawConnLap_of_pointwise_curv_bound
+      (I := I) (M := M) g S C₀ hC₀ hpt
 
 end Spectral
 end Analysis

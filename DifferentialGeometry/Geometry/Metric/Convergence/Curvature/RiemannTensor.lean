@@ -173,24 +173,45 @@ theorem exists_abs_chartRiemannTensor_sub_le
   set nR : Real := (Module.finrank Real E : Real) with hnR
   have hnR0 : 0 ≤ nR := Nat.cast_nonneg _
   set P : Real := 3 * Q with hP
-  have hP0 : 0 ≤ P := by rw [hP]; positivity
+  have hP0 : 0 ≤ P := by rw [hP]; exact mul_nonneg (by norm_num) hQ0
   set R : Real := 3 * Q with hR
-  have hR0 : 0 ≤ R := by rw [hR]; positivity
+  have hR0 : 0 ≤ R := by rw [hR]; exact mul_nonneg (by norm_num) hQ0
   set Cinv : Real := nR ^ 2 * Mb ^ 2 with hCinv
-  have hCinv0 : 0 ≤ Cinv := by rw [hCinv]; positivity
+  have hCinv0 : 0 ≤ Cinv := by
+    rw [hCinv]
+    exact mul_nonneg (pow_nonneg hnR0 2) (pow_nonneg hMb0 2)
   set D : Real := nR ^ 2 * Mb ^ 2 * Q with hD
-  have hD0 : 0 ≤ D := by rw [hD]; positivity
+  have hD0 : 0 ≤ D := by
+    rw [hD]
+    exact mul_nonneg (mul_nonneg (pow_nonneg hnR0 2) (pow_nonneg hMb0 2)) hQ0
   set Cd : Real := nR ^ 2 * (2 * Cinv * Mb * Q + Mb ^ 2) with hCd
-  have hCd0 : 0 ≤ Cd := by rw [hCd]; positivity
+  have hCd0 : 0 ≤ Cd := by
+    rw [hCd]
+    exact mul_nonneg (pow_nonneg hnR0 2)
+      (add_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hCinv0) hMb0) hQ0)
+        (pow_nonneg hMb0 2))
   set Clip : Real := (1 / 2) * nR * (Cinv * P + 3 * Mb) with hClip
-  have hClip0 : 0 ≤ Clip := by rw [hClip]; positivity
+  have hClip0 : 0 ≤ Clip := by
+    rw [hClip]
+    exact mul_nonneg (mul_nonneg (by norm_num) hnR0)
+      (add_nonneg (mul_nonneg hCinv0 hP0) (mul_nonneg (by norm_num) hMb0))
   set Cdiff : Real := (1 / 2) * nR * (Cd * P + 3 * D + Cinv * R + 3 * Mb) with hCdiff
-  have hCdiff0 : 0 ≤ Cdiff := by rw [hCdiff]; positivity
+  have hCdiff0 : 0 ≤ Cdiff := by
+    rw [hCdiff]
+    exact mul_nonneg (mul_nonneg (by norm_num) hnR0)
+      (add_nonneg (add_nonneg (add_nonneg (mul_nonneg hCd0 hP0)
+        (mul_nonneg (by norm_num) hD0)) (mul_nonneg hCinv0 hR0))
+        (mul_nonneg (by norm_num) hMb0))
   set Mg : Real := (1 / 2) * nR * Mb * P with hMg
-  have hMg0 : 0 ≤ Mg := by rw [hMg]; positivity
+  have hMg0 : 0 ≤ Mg := by
+    rw [hMg]
+    exact mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hnR0) hMb0) hP0
   set Cr : Real := 2 * Cdiff + 4 * nR * Clip * Mg with hCr
-  have hCr0 : 0 ≤ Cr := by rw [hCr]; positivity
-  refine ⟨Cr * CJ + 1, by positivity, ?_⟩
+  have hCr0 : 0 ≤ Cr := by
+    rw [hCr]
+    exact add_nonneg (mul_nonneg (by norm_num) hCdiff0)
+      (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hnR0) hClip0) hMg0)
+  refine ⟨Cr * CJ + 1, by linarith [mul_nonneg hCr0 hCJ0], ?_⟩
   intro u u' hlowu hlowu' hcovu hcovu' y hy i j k l
   set z : E := extChartAt I α y with hz
   have hψ : (extChartAt I α).symm z = y := by
@@ -224,8 +245,7 @@ theorem exists_abs_chartRiemannTensor_sub_le
       u u' α hybase
       (fun p q => hMb y hy u (hlowu y hy) p q)
       (fun p q => hMb y hy u' (hlowu' y hy) p q) a b
-    rw [hCinv, hnR]
-    exact h
+    simpa only [hCinv, hnR] using h
   have hPu : ∀ a b c : Fin (Module.finrank Real E),
       |chartChristoffelBracket (I := I) u α a b c z| ≤ P := by
     intro a b c
@@ -245,8 +265,7 @@ theorem exists_abs_chartRiemannTensor_sub_le
       |partialDeriv (E := E) d (chartInvGramOnE (I := I) u' α a b) z| ≤ D := by
     intro d a b
     have h := invGramD_abs_le (I := I) (M := M) u' α hzint hMb0 hMbu' hQu' d a b
-    rw [hD, hnR]
-    exact h
+    simpa only [hD, hnR] using h
   have hCd' : ∀ d a b : Fin (Module.finrank Real E),
       |partialDeriv (E := E) d (chartInvGramOnE (I := I) u α a b) z -
         partialDeriv (E := E) d (chartInvGramOnE (I := I) u' α a b) z| ≤
@@ -254,8 +273,7 @@ theorem exists_abs_chartRiemannTensor_sub_le
     intro d a b
     have h := partialDeriv_chartInvGramOnE_sub_abs_le (I := I) (M := M)
       u u' α hzint hMb0 hQ0 hCinv0 hMbu hMbu' hQu hCinv' d a b
-    rw [hCd, hCinv, hnR]
-    exact h
+    simpa only [hCd, hCinv, hnR] using h
   have hClip' : ∀ a b c : Fin (Module.finrank Real E),
       |chartChristoffel (I := I) u α a b c z -
         chartChristoffel (I := I) u' α a b c z| ≤
@@ -263,8 +281,7 @@ theorem exists_abs_chartRiemannTensor_sub_le
     intro a b c
     have h := chartChristoffel_sub_abs_le (I := I) (M := M)
       u u' α hP0 hMb0 hMbu' hPu hCinv' hCinv0 a b c
-    rw [hClip, hnR]
-    exact h
+    simpa only [hClip, hnR] using h
   have hCdiff' : ∀ d a b c : Fin (Module.finrank Real E),
       |partialDeriv (E := E) d (chartChristoffel (I := I) u α a b c) z -
         partialDeriv (E := E) d (chartChristoffel (I := I) u' α a b c) z| ≤
@@ -274,22 +291,19 @@ theorem exists_abs_chartRiemannTensor_sub_le
       u u' α hzint hCd0 hCinv0 hMb0 hP0 hD0 hR0 d a b c
       (fun p q => hCd' d p q) hMbu' hPu (fun p q => hDu' d p q)
       (fun p q r => hRu d p q r) hCinv'
-    rw [hCdiff, hCd, hCinv, hD, hR, hnR]
-    exact h
+    simpa only [hCdiff, hCd, hCinv, hD, hR, hnR] using h
   have hMgu : ∀ a b c : Fin (Module.finrank Real E),
       |chartChristoffel (I := I) u α a b c z| ≤ Mg := by
     intro a b c
     have h := christoffel_abs_le (I := I) (M := M) u α z a b c hMb0
       (fun l => hMbu c l) (fun l => hPu a b l)
-    rw [hMg, hnR]
-    exact h
+    simpa only [hMg, hnR] using h
   have hMgu' : ∀ a b c : Fin (Module.finrank Real E),
       |chartChristoffel (I := I) u' α a b c z| ≤ Mg := by
     intro a b c
     have h := christoffel_abs_le (I := I) (M := M) u' α z a b c hMb0
       (fun l => hMbu' c l) (fun l => hPu' a b l)
-    rw [hMg, hnR]
-    exact h
+    simpa only [hMg, hnR] using h
   set jet2 : Real := DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M) u u' α z with hjet
   have hjet0 : 0 ≤ jet2 := DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum_nonneg _ _ _ _
   have hjet1 : DifferentialGeometry.Tensor.Coordinates.chartMetricJet1DiffSum (I := I) (M := M) u u' α z ≤ jet2 :=
@@ -308,8 +322,7 @@ theorem exists_abs_chartRiemannTensor_sub_le
   set S : Real := ∑ q ∈ Finset.range 3, metricDerivNorm (I := I) q u u' gRef y with hS
   have hS0 : 0 ≤ S := Finset.sum_nonneg fun _ _ => Real.sqrt_nonneg _
   have hjet_le : jet2 ≤ CJ * S := by
-    rw [hjet, hz]
-    exact hCJ u u' y hy
+    simpa only [hjet, hz] using hCJ u u' y hy
   calc
     |chartRiemannTensor (I := I) u α i j k l (extChartAt I α y) -
         chartRiemannTensor (I := I) u' α i j k l (extChartAt I α y)|
@@ -394,17 +407,27 @@ theorem exists_abs_chartRiemannTensor_le
   set nR : Real := (Module.finrank Real E : Real) with hnR
   have hnR0 : 0 ≤ nR := Nat.cast_nonneg _
   set P : Real := 3 * Q with hP
-  have hP0 : 0 ≤ P := by rw [hP]; positivity
+  have hP0 : 0 ≤ P := by rw [hP]; exact mul_nonneg (by norm_num) hQ0
   set R : Real := 3 * Q with hR
-  have hR0 : 0 ≤ R := by rw [hR]; positivity
+  have hR0 : 0 ≤ R := by rw [hR]; exact mul_nonneg (by norm_num) hQ0
   set D : Real := nR ^ 2 * Mb ^ 2 * Q with hD
-  have hD0 : 0 ≤ D := by rw [hD]; positivity
+  have hD0 : 0 ≤ D := by
+    rw [hD]
+    exact mul_nonneg (mul_nonneg (pow_nonneg hnR0 2) (pow_nonneg hMb0 2)) hQ0
   set Mg : Real := (1 / 2) * nR * Mb * P with hMg
-  have hMg0 : 0 ≤ Mg := by rw [hMg]; positivity
+  have hMg0 : 0 ≤ Mg := by
+    rw [hMg]
+    exact mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hnR0) hMb0) hP0
   set Md : Real := (1 / 2) * nR * (D * P + Mb * R) with hMd
-  have hMd0 : 0 ≤ Md := by rw [hMd]; positivity
+  have hMd0 : 0 ≤ Md := by
+    rw [hMd]
+    exact mul_nonneg (mul_nonneg (by norm_num) hnR0)
+      (add_nonneg (mul_nonneg hD0 hP0) (mul_nonneg hMb0 hR0))
   set C : Real := 2 * Md + 2 * nR * Mg ^ 2 with hC
-  have hC0 : 0 ≤ C := by rw [hC]; positivity
+  have hC0 : 0 ≤ C := by
+    rw [hC]
+    exact add_nonneg (mul_nonneg (by norm_num) hMd0)
+      (mul_nonneg (mul_nonneg (by norm_num) hnR0) (pow_nonneg hMg0 2))
   refine ⟨C, hC0, ?_⟩
   intro u hlow hcov y hy i j k l
   set z : E := extChartAt I α y with hz
@@ -435,26 +458,22 @@ theorem exists_abs_chartRiemannTensor_le
       |partialDeriv (E := E) d (chartInvGramOnE (I := I) u α a b) z| ≤ D := by
     intro d a b
     have h := invGramD_abs_le (I := I) (M := M) u α hzint hMb0 hMbu hQu d a b
-    rw [hD, hnR]
-    exact h
+    simpa only [hD, hnR] using h
   have hMgu : ∀ a b c : Fin (Module.finrank Real E),
       |chartChristoffel (I := I) u α a b c z| ≤ Mg := by
     intro a b c
     have h := christoffel_abs_le (I := I) (M := M) u α z a b c hMb0
       (fun lhp => hMbu c lhp) (fun lhp => hPu a b lhp)
-    rw [hMg, hnR]
-    exact h
+    simpa only [hMg, hnR] using h
   have hMdu : ∀ d a b c : Fin (Module.finrank Real E),
       |partialDeriv (E := E) d (chartChristoffel (I := I) u α a b c) z| ≤ Md := by
     intro d a b c
     have h := christoffelD_abs_le (I := I) (M := M) u α hzint d a b c
       hMb0 hD0 (fun lhp => hMbu c lhp) (fun lhp => hDu d c lhp)
       (fun lhp => hPu a b lhp) (fun lhp => hRu d a b lhp)
-    rw [hMd, hnR]
-    exact h
+    simpa only [hMd, hnR] using h
   have h := chartRiemannTensor_abs_le (I := I) u α i j k l hMg0 hMgu hMdu
-  rw [hC, hnR]
-  exact h
+  simpa only [hC, hnR] using h
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem scale_sum_le_three
@@ -478,8 +497,16 @@ private theorem scale_three_mul_lt
   · have h' : rho * (3 * C + 1) < eps := by
       rw [lt_div_iff₀ hpos] at h
       linarith [h]
-    nlinarith [h', hr, heps, hC0]
-  · have hle : C * (3 * rho) ≤ 0 := by nlinarith [hr, hC0]
+    have hle : C * (3 * rho) ≤ rho * (3 * C + 1) := by
+      have hEq1 : C * (3 * rho) = 3 * (C * rho) := by ring
+      have hEq2 : rho * (3 * C + 1) = 3 * (C * rho) + rho := by ring
+      rw [hEq1, hEq2]
+      linarith
+    linarith [hle, h']
+  · have hle : C * (3 * rho) ≤ 0 := by
+      have hr' : rho < 0 := not_le.mp hr
+      have h3 : 3 * rho ≤ 0 := by linarith
+      exact mul_nonpos_of_nonneg_of_nonpos hC0 h3
     linarith
 
 theorem chartRicciLim_contOn
@@ -515,7 +542,7 @@ theorem chartRicciLim_contOn
       atTop (Set.Icc β ψ ×ˢ K) := by
     rw [Metric.tendstoUniformlyOn_iff]
     intro eps heps
-    obtain ⟨k0, hk0⟩ := hconv (eps / (3 * C + 1)) (by positivity)
+    obtain ⟨k0, hk0⟩ := hconv (eps / (3 * C + 1)) (div_pos heps (by linarith))
     filter_upwards [eventually_ge_atTop k0] with k hk
     rintro ⟨t, x⟩ ⟨ht, hx⟩
     have hdiff := hC (gSeq k t) (gInf t)
@@ -573,7 +600,7 @@ theorem chartRiemannLim_contOn
       atTop (Set.Icc β ψ ×ˢ K) := by
     rw [Metric.tendstoUniformlyOn_iff]
     intro eps heps
-    obtain ⟨k0, hk0⟩ := hconv (eps / (3 * C + 1)) (by positivity)
+    obtain ⟨k0, hk0⟩ := hconv (eps / (3 * C + 1)) (div_pos heps (by linarith))
     filter_upwards [eventually_ge_atTop k0] with k hk
     rintro ⟨t, x⟩ ⟨ht, hx⟩
     have hdiff := hC (gSeq k t) (gInf t)

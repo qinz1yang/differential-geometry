@@ -299,10 +299,9 @@ theorem hstopE_deep_tower_P6BB :
       ((tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop).atTop_div_const
         (two_pos : (0 : ℝ) < 2))
     have h1 := hTc k
-    have h2 := hclock k
+    have h2 : (aSeed k : ℝ) = (Tn k : ℝ) - 1 := by simpa using hclock k
     have h3 := hone k
     have h4 := hc k
-    norm_num at h2
     have h5 : (Tn k : ℝ) ≤ 2 * (aSeed k : ℝ) := by linarith only [h2, h3]
     have h6 := mul_le_mul_of_nonneg_left h5 h4.le
     rw [div_le_iff₀ two_pos]
@@ -324,12 +323,17 @@ theorem hstopE_deep_tower_P6BB :
     hnumF (R := R k) (L := L k / 2) (D := r) (T := T) hR1 (by linarith only [hL1]) (by linarith only [hL2])
   have hh : T + 1 ≤ L k / 2 := by linarith only [hL3]
   have hTL : T ≤ (L k / 2) ^ 2 := by
-    nlinarith only [hT, mul_le_mul hh hh (by linarith only [hT]) (by linarith only [hT, hh])]
+    have hx1 : (1 : ℝ) ≤ L k / 2 := by linarith only [hT, hh]
+    have hx0 : (0 : ℝ) ≤ L k / 2 := by linarith only [hx1]
+    have hxx : L k / 2 ≤ (L k / 2) ^ 2 := by
+      simpa [sq] using mul_le_mul_of_nonneg_left hx1 hx0
+    exact (by linarith only [hh] : T ≤ L k / 2).trans hxx
   have hL0 : 0 ≤ L k := by linarith only [hT, hL3]
   have haσ : (aSeed k : ℝ) < σ k := by
     have h := div_pos hT hRk
     linarith only [h, haSk]
-  have hRa : 1 ≤ R k * aSeed k := by nlinarith only [hR1, hone k]
+  have hRa : 1 ≤ R k * aSeed k := by
+    simpa using mul_le_mul hR1 (hone k) zero_le_one (le_trans zero_le_one hR1)
   exact hG4 (Cg := 4) (Cball := Cball r) (Qb := max (max (max (Cball r) (Cgrid r T)) 4) 1)
     (ρb := r) hC2
     ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)) (Kh k) rfl
@@ -566,11 +570,12 @@ theorem hderivL_of_hgood_firstExit_deep_P6BB :
                 |derivWithin (fun w' => ((Kh k).event (i k)).incoming.flow.scalar w' z)
                     (Iic v') v'| ≤
                   Ctime * ((Kh k).event (i k)).incoming.flow.scalar v' z ^ 2 := by
-  obtain ⟨ε₀, hε₀, hV⟩ := hstopE_deep_tower_P6BB.{u}
-  refine ⟨ε₀, hε₀, ?_⟩
+  apply Exists.elim (hstopE_deep_tower_P6BB.{u})
+  intro ε₀ hε₀
+  refine ⟨ε₀, hε₀.1, ?_⟩
   intro P g F ε C1 C2 Ctime Cball qp Cgrid β hC2 hDm hacc hm hδlim hβ hβs hfamT hballT hgridT
   exact hderivL_of_hgood_firstExit_P6JW
-    (hV (P := P) (g := g) (F := F) (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
+    (hε₀.2 (P := P) (g := g) (F := F) (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
       (Cball := Cball) (qp := qp) (Cgrid := Cgrid) (β := β)
       hC2 hDm hacc hm hδlim hβ hβs hfamT hballT hgridT)
 
@@ -1030,12 +1035,13 @@ example :
           ∀ z ∈ riemannianBallOf ((Kh k).event (i k)).terminal.metric
               ⟨p', hcross.mem_terminalRegularRegion ((Kh k).event (i k))⟩ (A / Real.sqrt (R k)),
             metricScalarAt ((Kh k).event (i k)).terminal.metric z ≤ QA * R k := by
-  obtain ⟨ε₀, hε₀, hG2⟩ := hderivL_of_hgood_firstExit_deep_P6BB.{u}
-  refine ⟨ε₀, hε₀, ?_⟩
+  apply Exists.elim (hderivL_of_hgood_firstExit_deep_P6BB.{u})
+  intro ε₀ hε₀
+  refine ⟨ε₀, hε₀.1, ?_⟩
   intro P g F ε C1 C2 Ctime Aseed hεle κ hκ Cg Cder Cgrad phi hphi hmargin hrecords hpinch hgradL
     hkappaL hCg hCder Cball qp Cgrid β hC2 hDm hacc hm hδlim hβ hβs hfamT hballT hgridT
   subst hCg hCder
   exact hlocBCD_of_localSupplies_P6F3 hεle hκ hphi hmargin hrecords hpinch
-    (hG2 hC2 hDm hacc hm hδlim hβ hβs hfamT hballT hgridT) hgradL hkappaL
+    (hε₀.2 hC2 hDm hacc hm hδlim hβ hβs hfamT hballT hgridT) hgradL hkappaL
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

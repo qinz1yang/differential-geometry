@@ -63,11 +63,15 @@ private theorem exists_clock_metric_exp_comparison
       ∀ y : M, ∀ z : TangentSpace I y,
         (S.base.metric (T - s ^ 2)).inner y z z ≤
           Real.exp (K * |s - t|) * (S.base.metric (T - t ^ 2)).inner y z z := by
+  haveI : IsManifold I 1 M :=
+    IsManifold.of_le (I := I) (M := M) (n := ∞)
+      (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   have hd0 : 0 < d := hc.trans_le hcd
   obtain ⟨C, hC, hbound⟩ := hS.smoothMetric.exists_inner_time_deriv_bound
     (isCompact_Icc.image (continuous_const.sub (continuous_id.pow 2)))
     (by rintro _ ⟨s, hs, rfl⟩; exact hreg s hs)
-  refine ⟨2 * d * C, by positivity, ?_⟩
+  refine ⟨2 * d * C,
+    mul_nonneg ((by linarith only [hd0] : (0 : ℝ) ≤ 2 * d)) hC, ?_⟩
   intro s hs t ht y z
   apply inner_le_exp_mul_inner_of_abs_deriv_le
     (fun r => S.base.metric (T - r ^ 2)) y z ?_ hs ht
@@ -81,13 +85,15 @@ private theorem exists_clock_metric_exp_comparison
   simp only [Nat.cast_ofNat, id_eq, Nat.reduceSub, pow_one, mul_one] at hd ⊢
   rw [abs_mul]
   have habs : |0 - 2 * r| = 2 * r := by
-    rw [zero_sub, abs_neg, abs_of_nonneg (by positivity)]
+    rw [zero_sub, abs_neg,
+      abs_of_nonneg ((by linarith only [hr0] : (0 : ℝ) ≤ 2 * r))]
   rw [habs]
   calc
     _ ≤ (C * (S.base.metric (T - r ^ 2)).inner y z z) * (2 * r) :=
-      mul_le_mul_of_nonneg_right hb (by positivity)
+      mul_le_mul_of_nonneg_right hb
+        ((by linarith only [hr0] : (0 : ℝ) ≤ 2 * r))
     _ ≤ (C * (S.base.metric (T - r ^ 2)).inner y z z) * (2 * d) :=
-      mul_le_mul_of_nonneg_left (by linarith [hr.2]) (mul_nonneg hC hg0)
+      mul_le_mul_of_nonneg_left (by linarith only [hr.2]) (mul_nonneg hC hg0)
     _ = _ := by ring
 
 /-- A change of the past clock confined to one regular tail. The neighborhood is
@@ -103,6 +109,9 @@ private theorem eventually_exists_contDiff_clock_warp_action_le
           lRegularizedAction S T α c w ≤ E₀ →
           lRegularizedAction S T (α ∘ θ) c v ≤ lRegularizedAction S T α c w + ε := by
   classical
+  haveI : IsManifold I 1 M :=
+    IsManifold.of_le (I := I) (M := M) (n := ∞)
+      (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   let U : Set ℝ := {s | T - s ^ 2 ∈ D.regular}
   have hU : IsOpen U := D.regular_isOpen.preimage
     (continuous_const.sub (continuous_id.pow 2))
@@ -128,7 +137,7 @@ private theorem eventually_exists_contDiff_clock_warp_action_le
   obtain ⟨K, hK, hmetric⟩ := exists_clock_metric_exp_comparison S hS hc
     (hcv.le.trans hvd.le) hreg
   let χ : ContDiffBump v :=
-    ⟨(v - c) / 4, (v - c) / 2, by linarith, by linarith⟩
+    ⟨(v - c) / 4, (v - c) / 2, by linarith only [hcv], by linarith only [hcv]⟩
   let θ : ℝ → ℝ → ℝ := fun w s => s + (w - v) * χ s
   let θ' : ℝ → ℝ → ℝ := fun w s => 1 + (w - v) * deriv χ s
   have hθ (w : ℝ) : ContDiff ℝ ∞ (θ w) :=
@@ -147,9 +156,9 @@ private theorem eventually_exists_contDiff_clock_warp_action_le
     intro s hs
     have hs' : s ≤ c := Set.mem_Iic.mp hs
     have hz : χ s = 0 := χ.zero_of_le_dist (by
-      rw [Real.dist_eq, abs_of_nonpos (by linarith : s - v ≤ 0)]
+      rw [Real.dist_eq, abs_of_nonpos (by linarith only [hs', hcv] : s - v ≤ 0)]
       dsimp only [χ]
-      linarith)
+      linarith only [hs', hcv])
     simp only [θ, hz, mul_zero, add_zero, id_eq]
   have hθv (w : ℝ) : θ w v = w := by
     have hχ : χ v = 1 := χ.eventuallyEq_one.self_of_nhds
@@ -163,13 +172,26 @@ private theorem eventually_exists_contDiff_clock_warp_action_le
   let Q : ℝ := max (E₀ + P * (d - c)) 0
   let η : ℝ := ε / (2 * (Q + (v - c) + 1))
   have hQ : 0 ≤ Q := le_max_right _ _
-  have hη : 0 < η := by dsimp only [η]; positivity
+  have hη : 0 < η := by
+    dsimp only [η]
+    exact div_pos hε
+      ((by linarith only [hQ, hcv] : (0 : ℝ) < 2 * (Q + (v - c) + 1)))
   have hsmall : η * Q + η * (v - c) ≤ ε := by
-    have hden : 0 < 2 * (Q + (v - c) + 1) := by positivity
+    have hden : 0 < 2 * (Q + (v - c) + 1) :=
+      (by linarith only [hQ, hcv] : (0 : ℝ) < 2 * (Q + (v - c) + 1))
     have he : η * (2 * (Q + (v - c) + 1)) = ε := by
       dsimp only [η]
       exact div_mul_cancel₀ _ hden.ne'
-    nlinarith only [he, hη, hQ, hcv]
+    have h1 : η * Q ≤ η * (Q + (v - c) + 1) :=
+      mul_le_mul_of_nonneg_left
+        ((by linarith only [hcv] : Q ≤ Q + (v - c) + 1)) hη.le
+    have h2 : η * (v - c) ≤ η * (Q + (v - c) + 1) :=
+      mul_le_mul_of_nonneg_left
+        ((by linarith only [hQ] : v - c ≤ Q + (v - c) + 1)) hη.le
+    have h3 : ε = 2 * (η * (Q + (v - c) + 1)) := by
+      rw [← he]
+      ring
+    linarith only [h1, h2, h3]
   have hderiv : ∀ᶠ w in 𝓝 v, ∀ s ∈ Icc c v, 0 < θ' w s ∧
       θ' w s * Real.exp (K * |w - v|) < 1 + η := by
     apply isCompact_Icc.eventually_forall_of_forall_eventually
@@ -230,23 +252,23 @@ private theorem eventually_exists_contDiff_clock_warp_action_le
     (lRegularizedLagrangian_continuousOn_carrier S hS α hα).comp (f := fun s : ℝ => (T, s))
       (continuous_const.prodMk continuous_id).continuousOn hcw
   have hαpot : ContinuousOn (fun s => V (s, α s)) (Icc c w) :=
-    hV.comp (continuous_id.prodMk hα.continuous).continuousOn
+    hV.comp (f := fun s : ℝ => (s, α s)) (continuous_id.prodMk hα.continuous).continuousOn
       (fun s hs => ⟨hreg s ⟨hs.1, hs.2.trans hw.2.le⟩, mem_univ _⟩)
   let kinetic : ℝ → ℝ := fun s =>
     (1 / 2 : ℝ) * (S.base.metric (T - s ^ 2)).inner (α s)
       (lVelocity (I := I) α s) (lVelocity (I := I) α s)
-  have hkin : ContinuousOn kinetic (Icc c w) := by
-    convert hαlag.sub hαpot using 1
-    funext s
-    dsimp only [Pi.sub_apply, kinetic, lRegularizedLagrangian, V]
-    ring
+  have hkin : ContinuousOn kinetic (Icc c w) :=
+    (hαlag.sub hαpot).congr fun s _ => by
+      dsimp only [Pi.sub_apply, kinetic, lRegularizedLagrangian, V]
+      ring
   have hkinint : IntervalIntegrable kinetic volume c w := hkin.intervalIntegrable_of_Icc hw.1.le
   have hlagint : IntervalIntegrable (lRegularizedLagrangian S T α) volume c w :=
     hαlag.intervalIntegrable_of_Icc hw.1.le
   have hpotint : IntervalIntegrable (fun s => V (s, α s)) volume c w :=
     hαpot.intervalIntegrable_of_Icc hw.1.le
   have hpotlower : -(P * (w - c)) ≤ ∫ s in c..w, V (s, α s) := by
-    have hi := intervalIntegral.integral_mono_on hw.1.le intervalIntegrable_const hpotint
+    have hconst : IntervalIntegrable (fun _ : ℝ => -P) volume c w := intervalIntegrable_const
+    have hi := intervalIntegral.integral_mono_on hw.1.le hconst hpotint
       (fun s hs => (neg_le_neg (hP s ⟨hs.1, hs.2.trans hw.2.le⟩ (α s))).trans
         (neg_abs_le (V (s, α s))))
     simpa only [intervalIntegral.integral_const, smul_eq_mul, mul_neg, neg_mul, mul_comm]
@@ -257,7 +279,7 @@ private theorem eventually_exists_contDiff_clock_warp_action_le
     rfl
   have hkinbound : (∫ s in c..w, kinetic s) ≤ Q := by
     have hPd : P * (w - c) ≤ P * (d - c) :=
-      mul_le_mul_of_nonneg_left (by linarith [hw.2]) (le_max_right _ _)
+      mul_le_mul_of_nonneg_left (by linarith only [hw.2]) (le_max_right _ _)
     have hEQ := le_max_left (E₀ + P * (d - c)) 0
     dsimp only [Q]
     linarith only [hkinsum, hact, hpotlower, hPd, hEQ]
@@ -268,7 +290,8 @@ private theorem eventually_exists_contDiff_clock_warp_action_le
       (f := fun s : ℝ => (T, s))
       (continuous_const.prodMk continuous_id).continuousOn hcvreg
   have hθ'int : ContinuousOn (θ' w) (Icc c v) :=
-    (hθ'cont.comp (continuous_const.prodMk continuous_id)).continuousOn
+    (hθ'cont.comp (f := fun s : ℝ => (w, s))
+      (continuous_const.prodMk continuous_id)).continuousOn
   have hlagcomp := hαlag.comp (hθ w).continuous.continuousOn hmaps
   have hkincomp := hkin.comp (hθ w).continuous.continuousOn hmaps
   have hnew : ∀ s ∈ Icc c v,
@@ -294,11 +317,14 @@ private theorem eventually_exists_contDiff_clock_warp_action_le
     rw [hv, metric_smul2]
     dsimp only [V] at hpot
     nlinarith only [hk₁, hk₂, hpot]
+  have hintlag : IntervalIntegrable _ volume c v :=
+    (hlagcomp.mul hθ'int).intervalIntegrable_of_Icc hcv.le
+  have hintkin : IntervalIntegrable _ volume c v :=
+    (hkincomp.mul hθ'int).intervalIntegrable_of_Icc hcv.le
+  have hintmix : IntervalIntegrable _ volume c v := hintlag.add (hintkin.const_mul η)
   have hi := intervalIntegral.integral_mono_on (μ := volume) hcv.le
     (hβlag.intervalIntegrable_of_Icc hcv.le)
-    ((((hlagcomp.mul hθ'int).intervalIntegrable_of_Icc hcv.le).add
-      (((hkincomp.mul hθ'int).intervalIntegrable_of_Icc hcv.le).const_mul η)).add
-      intervalIntegrable_const) hnew
+    (hintmix.add intervalIntegrable_const) hnew
   have hsub (f : ℝ → ℝ) :
       (∫ s in c..v, f (θ w s) * θ' w s) = ∫ s in c..w, f s := by
     have hh := intervalIntegral.integral_comp_mul_deriv_of_deriv_nonneg
@@ -306,12 +332,8 @@ private theorem eventually_exists_contDiff_clock_warp_action_le
       (fun s _ => hθderiv w s) (fun s hs => (hd s (by
         simpa only [min_eq_left hcv.le, max_eq_right hcv.le] using Ioo_subset_Icc_self hs)).1.le)
     simpa only [hθc w, hθv w, Function.comp_apply] using hh
-  rw [intervalIntegral.integral_add
-      (((hlagcomp.mul hθ'int).intervalIntegrable_of_Icc hcv.le).add
-        (((hkincomp.mul hθ'int).intervalIntegrable_of_Icc hcv.le).const_mul η))
-      intervalIntegrable_const,
-    intervalIntegral.integral_add ((hlagcomp.mul hθ'int).intervalIntegrable_of_Icc hcv.le)
-      (((hkincomp.mul hθ'int).intervalIntegrable_of_Icc hcv.le).const_mul η),
+  rw [intervalIntegral.integral_add hintmix intervalIntegrable_const,
+    intervalIntegral.integral_add hintlag (hintkin.const_mul η),
     intervalIntegral.integral_const_mul] at hi
   simp only [Pi.mul_apply, Function.comp_apply] at hi
   rw [hsub, hsub, intervalIntegral.integral_const, smul_eq_mul] at hi

@@ -62,12 +62,12 @@ theorem exists_boundaryEarlyOverX_staged_layer_three_RNUM (Θ : BoundaryProducer
       C₁ := 1
       γT_pos := one_pos
       γT_le := le_rfl
-      θs_pos := by norm_num
-      θs_lt := by norm_num
-      θe_pos := by norm_num
-      θe_lt := by norm_num
-      θ2_pos := by norm_num
-      θ2_lt := by norm_num
+      θs_pos := half_pos one_pos
+      θs_lt := half_lt_self one_pos
+      θe_pos := half_pos one_pos
+      θe_lt := half_lt_self one_pos
+      θ2_pos := half_pos one_pos
+      θ2_lt := half_lt_self one_pos
       Cρ_pos := one_pos
       e₁_pos := one_pos
       C₁_pos := one_pos }
@@ -130,47 +130,56 @@ theorem exists_boundaryEarlyOverX_staged_layer_three_RNUM (Θ : BoundaryProducer
   -- the products `μΔ` and `CΔΛ`
   have hμΔ1 : P.μ * P.Δ ≤ 1 / 100000 := by
     have h := mul_le_mul_of_nonneg_right (hμ.trans (min_le_left _ _)) hΔ0.le
-    have e : 1 / (100000 * P.Δ) * P.Δ = 1 / 100000 := by field_simp
-    linarith only [h, e]
+    have e : 1 / (100000 * P.Δ) * P.Δ = 1 / 100000 := by
+      rw [div_mul_eq_mul_div, mul_div_mul_right _ _ (ne_of_gt hΔ0)]
+    exact h.trans_eq e
   have hμΔ2 : P.μ * P.Δ ≤ χ.θt / 100 := by
     have h := mul_le_mul_of_nonneg_right
       (hμ.trans ((min_le_right _ _).trans (min_le_left _ _))) hΔ0.le
-    have e : χ.θt / (100 * P.Δ) * P.Δ = χ.θt / 100 := by field_simp
-    linarith only [h, e]
+    have e : χ.θt / (100 * P.Δ) * P.Δ = χ.θt / 100 := by
+      rw [div_mul_eq_mul_div, mul_div_mul_right _ _ (ne_of_gt hΔ0)]
+    exact h.trans_eq e
   have hμΔ3 : P.μ * P.Δ ≤ χ.eg 1 / (20 * egpGraphConst) / 200 := by
     have h := mul_le_mul_of_nonneg_right
       (hμ.trans ((min_le_right _ _).trans (min_le_right _ _))) hΔ0.le
     have e : χ.eg 1 / (20 * egpGraphConst) / (200 * P.Δ) * P.Δ =
-        χ.eg 1 / (20 * egpGraphConst) / 200 := by field_simp
-    linarith only [h, e]
+        χ.eg 1 / (20 * egpGraphConst) / 200 := by
+      rw [div_mul_eq_mul_div, mul_div_mul_right _ _ (ne_of_gt hΔ0)]
+    exact h.trans_eq e
   have hgraph : ∀ (C e x : ℝ), 0 < C → 0 < e → x ≤ e / (2000 * C * P.Δ) →
       1000 * C * P.Δ * x < e := by
     intro C e x hC he hx
-    have h := mul_le_mul_of_nonneg_left hx (by positivity : (0 : ℝ) ≤ 1000 * C * P.Δ)
-    have e' : 1000 * C * P.Δ * (e / (2000 * C * P.Δ)) = e / 2 := by field_simp; ring
-    linarith only [h, e', he]
+    have h : 1000 * C * P.Δ * x ≤ 1000 * C * P.Δ * (e / (2000 * C * P.Δ)) :=
+      mul_le_mul_of_nonneg_left hx (mul_nonneg (mul_nonneg (by norm_num) hC.le) hΔ0.le)
+    have e' : 1000 * C * P.Δ * (e / (2000 * C * P.Δ)) = e / 2 := by
+      rw [show (1000 : ℝ) * C * P.Δ = (2000 * C * P.Δ) / 2 by ring,
+        div_mul_eq_mul_div, mul_comm ((2000 : ℝ) * C * P.Δ) (e / (2000 * C * P.Δ)),
+        div_mul_cancel₀ e (mul_ne_zero (mul_ne_zero (by norm_num) (ne_of_gt hC))
+          (ne_of_gt hΔ0))]
+    exact (h.trans_eq e').trans_lt (half_lt_self he)
   have hζΔ : P.ζ ≤ 1 / (1000 * (1000000 * P.Δ)) :=
     hζ.trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))
-  have hϑmin : min θ₀ (min θ₀ θ₀) = θ₀ := by simp
-  have hϑ0 : E.ϑ 0 = θ₀ := by rw [hEϑ]
-  have hϑ1 : E.ϑ 1 = θ₀ := by rw [hEϑ]
-  have hϑ2 : E.ϑ 2 = θ₀ := by rw [hEϑ]
+  have hϑmin : min θ₀ (min θ₀ θ₀) = θ₀ := by simp only [min_self]
+  have hϑ0 : E.ϑ 0 = θ₀ := congrFun hEϑ 0
+  have hϑ1 : E.ϑ 1 = θ₀ := congrFun hEϑ 1
+  have hϑ2 : E.ϑ 2 = θ₀ := congrFun hEϑ 2
   refine ⟨{ toBoundaryEarlyOver_BSTD1 := E
-            γ_le_γ₀ := by rw [eγ]; exact hγ
-            γc_le_γ₀ := by rw [eγc]; exact hγc
-            βc_le_ηc := by rw [eβc]; exact hβc
-            β₂_lt6 := by rw [eβ₂]; linarith only [P.β₂_le7]
+            γ_le_γ₀ := le_of_eq_of_le eγ hγ
+            γc_le_γ₀ := le_of_eq_of_le eγc hγc
+            βc_le_ηc := le_of_eq_of_le eβc hβc
+            β₂_lt6 := lt_of_eq_of_lt eβ₂ (P.β₂_le7.trans_lt (by norm_num))
             three_β₂_le_σ := by rw [eβ₂]; linarith only [hβ₂.trans (min_le_left _ _)]
-            β₂_le_η₂ := by rw [eβ₂]; exact hβ₂.trans (min_le_right _ _)
-            σc_le_milli := by rw [eσc]; exact hσc.trans (min_le_left _ _)
-            σc_le_θt := by rw [eσc]; exact hσc.trans ((min_le_right _ _).trans (min_le_left _ _))
-            σc_le_eg := by
-              rw [eσc]; exact hσc.trans ((min_le_right _ _).trans (min_le_right _ _))
-            μΔ_lt := by rw [eμ, eΔ]; linarith only [hμΔ1]
-            μΔ_le_θt := by rw [eμ, eΔ]; exact hμΔ2
+            β₂_le_η₂ := le_of_eq_of_le eβ₂ (hβ₂.trans (min_le_right _ _))
+            σc_le_milli := le_of_eq_of_le eσc (hσc.trans (min_le_left _ _))
+            σc_le_θt := le_of_eq_of_le eσc (hσc.trans ((min_le_right _ _).trans (min_le_left _ _)))
+            σc_le_eg := le_of_eq_of_le eσc (hσc.trans ((min_le_right _ _).trans (min_le_right _ _)))
+            μΔ_lt := lt_of_eq_of_lt (congrArg₂ (fun a b : ℝ => a * b) eμ eΔ)
+              (hμΔ1.trans_lt (by norm_num))
+            μΔ_le_θt := le_of_eq_of_le (congrArg₂ (fun a b : ℝ => a * b) eμ eΔ) hμΔ2
             μΔ_lt_eg := by
               rw [eμ, eΔ]
-              have : 0 < χ.eg 1 / (20 * egpGraphConst) := by positivity
+              have : 0 < χ.eg 1 / (20 * egpGraphConst) :=
+                div_pos (χ.eg_pos 1) (mul_pos (by norm_num) egpGraphConst_pos_KC4)
               linarith only [hμΔ3, this]
             Λ_lt_eg₀ := by
               rw [eΔ, eΛ]; exact hgraph _ _ _ hC0 he0 (hΛ.trans (min_le_left _ _))
@@ -190,20 +199,22 @@ theorem exists_boundaryEarlyOverX_staged_layer_three_RNUM (Θ : BoundaryProducer
               rw [eb, eβ₂, eΔ]
               exact hb.trans ((min_le_right _ _).trans ((min_le_right _ _).trans
                 (min_le_right _ _)))
-            σs_le_θt := by rw [eσs]; exact hσs.trans (min_le_left _ _)
-            σs_le_eg := by rw [eσs]; exact hσs.trans ((min_le_right _ _).trans (min_le_left _ _))
+            σs_le_θt := le_of_eq_of_le eσs (hσs.trans (min_le_left _ _))
+            σs_le_eg := le_of_eq_of_le eσs (hσs.trans ((min_le_right _ _).trans (min_le_left _ _)))
             σs_lt_θs := by
               rw [eσs, eβ₂, eΔ]
               have h := hσs.trans ((min_le_right _ _).trans (min_le_right _ _))
-              have : 0 < χ.θs P.β₂ P.Δ ^ 2 := by positivity
+              have : 0 < χ.θs P.β₂ P.Δ ^ 2 := pow_pos (χ.θs_pos P.β₂ P.Δ) 2
               have e : χ.θs P.β₂ P.Δ ^ 2 / (2 * 10 ^ 6) = χ.θs P.β₂ P.Δ ^ 2 / 10 ^ 6 / 2 := by ring
-              have : 0 < χ.θs P.β₂ P.Δ ^ 2 / 10 ^ 6 := by positivity
+              have : 0 < χ.θs P.β₂ P.Δ ^ 2 / 10 ^ 6 :=
+                div_pos (pow_pos (χ.θs_pos P.β₂ P.Δ) 2) (by norm_num)
               linarith only [h, e, this]
-            vs_le_θt := by rw [evs]; exact hvs.trans (min_le_left _ _)
+            vs_le_θt := le_of_eq_of_le evs (hvs.trans (min_le_left _ _))
             vs_lt_eg := by
               rw [evs]
               have h := hvs.trans ((min_le_right _ _).trans (min_le_left _ _))
-              have : 0 < χ.eg 1 / (20 * egpGraphConst) := by positivity
+              have : 0 < χ.eg 1 / (20 * egpGraphConst) :=
+                div_pos (χ.eg_pos 1) (mul_pos (by norm_num) egpGraphConst_pos_KC4)
               linarith only [h, this]
             vs_lt_θs := by
               rw [evs, eβ₂, eΔ]
@@ -215,17 +226,18 @@ theorem exists_boundaryEarlyOverX_staged_layer_three_RNUM (Θ : BoundaryProducer
               rw [eβ, eβ₂, eΔ]; exact hβ₁.trans ((min_le_right _ _).trans (min_le_left _ _))
             β₁_le_η₀₂ := by
               rw [eβ, eβ₂, eΔ]; exact hβ₁.trans ((min_le_right _ _).trans (min_le_right _ _))
-            ζ_le_θt := by rw [eζ]; exact hζ.trans (min_le_left _ _)
-            ζ_le_eg := by rw [eζ]; exact hζ.trans ((min_le_right _ _).trans (min_le_left _ _))
+            ζ_le_θt := le_of_eq_of_le eζ (hζ.trans (min_le_left _ _))
+            ζ_le_eg := le_of_eq_of_le eζ (hζ.trans ((min_le_right _ _).trans (min_le_left _ _)))
             ζ_le_Δ := by rw [eζ, eΔ]; exact hζΔ
             ζ_lt_θs := by
               rw [eζ, eβ₂, eΔ]
               have h := hζ.trans ((min_le_right _ _).trans ((min_le_right _ _).trans
                 (min_le_right _ _)))
-              have : 0 < χ.θs P.β₂ P.Δ ^ 2 / 10 ^ 6 := by positivity
+              have : 0 < χ.θs P.β₂ P.Δ ^ 2 / 10 ^ 6 :=
+                div_pos (pow_pos (χ.θs_pos P.β₂ P.Δ) 2) (by norm_num)
               have e : χ.θs P.β₂ P.Δ ^ 2 / (2 * 10 ^ 6) = χ.θs P.β₂ P.Δ ^ 2 / 10 ^ 6 / 2 := by ring
               linarith only [h, e, this]
-            cap_le_θt := by rw [ecap]; exact hcap.trans (min_le_left _ _)
+            cap_le_θt := le_of_eq_of_le ecap (hcap.trans (min_le_left _ _))
             cap_le_eg := by
               rw [ecap, eΔ]; exact hcap.trans ((min_le_right _ _).trans (min_le_left _ _))
             cap_le_θs := by
@@ -265,7 +277,7 @@ theorem exists_boundaryEarlyOverXBA_staged_three_RNUM (Θ : BoundaryProducerThre
   have esc : E.toBdryParamsScale_BSTD1 =
       C14PreScale.toBdryParamsScale_BSTD2 P.toC14PreScale :=
     congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.toBdryParamsScale_BSTD1) hEP
-  have hΔ : 0 < P.Δ := by linarith [P.Δ_gt6]
+  have hΔ : 0 < P.Δ := by linarith only [P.Δ_gt6]
   -- the requests met by `P`, unfolded
   have hγ : P.γ ≤ θ ^ 2 / 10000000 := hM.γ_le
   have hβ₂ : P.β₂ ≤ min (Θ.σC / 3) (θ ^ 2 / 10000000) := hM.β₂_le
@@ -280,53 +292,56 @@ theorem exists_boundaryEarlyOverXBA_staged_three_RNUM (Θ : BoundaryProducerThre
         (min (Θ.HS (C14PreScale.toBdryParamsScale_BSTD2 P.toC14PreScale) / 2)
           (min (Θ.SS (C14PreScale.toBdryParamsScale_BSTD2 P.toC14PreScale) / 3)
             (min (1 / (2 * (1950002 * P.Δ + 1))) (θ ^ 2 / 10000000))))) := hM.β₁_le
-  have hβ₁pos : 0 < P.β 1 := by rw [← eβ]; exact E.β₁_pos
-  have hβ₁lt : P.β 1 < 1 := by rw [← eβ]; exact E.β₁_lt
+  have hβ₁pos : 0 < P.β 1 := lt_of_lt_of_eq E.β₁_pos (congrFun eβ 1)
+  have hβ₁lt : P.β 1 < 1 := lt_of_eq_of_lt (congrFun eβ 1).symm E.β₁_lt
   have hβ₁m : P.β 1 * (2 * (1950002 * P.Δ + 1)) ≤ 1 := by
     have h := hβ₁.trans ((min_le_right _ _).trans ((min_le_right _ _).trans
       ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))))
-    rwa [le_div_iff₀ (by positivity)] at h
+    rwa [le_div_iff₀ (mul_pos (by norm_num) (by linarith only [hΔ]))] at h
   refine ⟨{ E with
-      γ_le_θ := by rw [eγ]; exact hγ
-      three_β₂_le_σC := by rw [eβ₂]; linarith [hβ₂.trans (min_le_left _ _)]
-      β₂_le_θ := by rw [eβ₂]; exact hβ₂.trans (min_le_right _ _)
+      γ_le_θ := le_of_eq_of_le eγ hγ
+      three_β₂_le_σC := by rw [eβ₂]; linarith only [hβ₂.trans (min_le_left _ _)]
+      β₂_le_θ := le_of_eq_of_le eβ₂ (hβ₂.trans (min_le_right _ _))
       μΔ_le_θ := by
         rw [eμ, eΔ]
         have h := mul_le_mul_of_nonneg_right hμ hΔ.le
-        have e : θ / (4 * P.Δ) * P.Δ = θ / 4 := by field_simp
-        linarith
-      σc_le_θ := by rw [eσc]; exact hσc
-      three_b_le_σE := by rw [esc, eb]; linarith [hb.trans (min_le_left _ _)]
+        have e : θ / (4 * P.Δ) * P.Δ = θ / 4 := by
+          rw [div_mul_eq_mul_div, mul_div_mul_right _ _ (ne_of_gt hΔ)]
+        exact h.trans_eq e
+      σc_le_θ := le_of_eq_of_le eσc hσc
+      three_b_le_σE := by rw [esc, eb]; linarith only [hb.trans (min_le_left _ _)]
       b_mul_le := by
         rw [eb, eΔ]
         have h := hb.trans ((min_le_right _ _).trans (min_le_left _ _))
-        rwa [le_div_iff₀ (by positivity)] at h
-      b_le_θ := by rw [eb]; exact hb.trans ((min_le_right _ _).trans (min_le_right _ _))
-      vs_le_θ := by rw [evs]; exact hvs
-      σs_le_θ := by rw [eσs]; exact hσs
+        rwa [le_div_iff₀ (mul_pos (by norm_num) (by linarith only [hΔ]))] at h
+      b_le_θ := le_of_eq_of_le eb (hb.trans ((min_le_right _ _).trans (min_le_right _ _)))
+      vs_le_θ := le_of_eq_of_le evs hvs
+      σs_le_θ := le_of_eq_of_le eσs hσs
       three_ν_le := by rw [eβ, P.β_three]; exact hν
-      two_β₁_le_ηC := by rw [eβ]; linarith [hβ₁.trans (min_le_left _ _)]
+      two_β₁_le_ηC := by rw [eβ]; linarith only [hβ₁.trans (min_le_left _ _)]
       two_β₁_le_ηE := by
-        rw [esc, eβ]; linarith [hβ₁.trans ((min_le_right _ _).trans (min_le_left _ _))]
+        rw [esc, eβ]; linarith only [hβ₁.trans ((min_le_right _ _).trans (min_le_left _ _))]
       two_β₁_le_ηS := by
         rw [esc, eβ]
-        linarith [hβ₁.trans ((min_le_right _ _).trans ((min_le_right _ _).trans
+        linarith only [hβ₁.trans ((min_le_right _ _).trans ((min_le_right _ _).trans
           (min_le_left _ _)))]
       Δβ₁_lt := by
         rw [eΔ, eβ]
         have h3 : P.β 1 ^ 3 ≤ P.β 1 := pow_le_of_le_one hβ₁pos.le hβ₁lt.le (by norm_num)
         have e6 : P.β 1 * (2 * (1950002 * P.Δ + 1)) =
             1000000 * P.Δ * P.β 1 + P.β 1 * (2900004 * P.Δ + 2) := by ring
-        have h6' : 0 < P.β 1 * (2900004 * P.Δ + 2) := by positivity
-        have h6 : 1000000 * P.Δ * P.β 1 < P.β 1 * (2 * (1950002 * P.Δ + 1)) := by linarith
+        have h6' : 0 < P.β 1 * (2900004 * P.Δ + 2) := mul_pos hβ₁pos (by linarith only [hΔ])
+        have h6 : 1000000 * P.Δ * P.β 1 < P.β 1 * (2 * (1950002 * P.Δ + 1)) := by linarith only [e6, h6']
         have h7 : 1000000 * P.Δ * P.β 1 ^ 3 ≤ 1000000 * P.Δ * P.β 1 :=
-          mul_le_mul_of_nonneg_left h3 (by positivity)
-        linarith
+          mul_le_mul_of_nonneg_left h3 (mul_nonneg (by norm_num) hΔ.le)
+        linarith only [h6, h7, hβ₁m]
       three_β₁_le_σS := by
         rw [esc, eβ]
-        linarith [hβ₁.trans ((min_le_right _ _).trans ((min_le_right _ _).trans
+        linarith only [hβ₁.trans ((min_le_right _ _).trans ((min_le_right _ _).trans
           ((min_le_right _ _).trans (min_le_left _ _))))]
-      β₁_mul_le := by rw [eβ, eΔ]; exact hβ₁m
+      β₁_mul_le := le_of_eq_of_le
+        (congrArg₂ (fun a b : ℝ => a * (2 * (1950002 * b + 1))) (congrFun eβ 1) eΔ)
+        hβ₁m
       β₁_le_θ := by
         rw [eβ]
         exact hβ₁.trans ((min_le_right _ _).trans ((min_le_right _ _).trans
@@ -334,7 +349,7 @@ theorem exists_boundaryEarlyOverXBA_staged_three_RNUM (Θ : BoundaryProducerThre
     P, hMR, h3, hEP⟩
   change min (E.ϑ 0) (min (E.ϑ 1) (E.ϑ 2)) = θ
   rw [hEϑ]
-  simp
+  simp only [min_self]
 
 /-- **The stored-CHOICE early choice with `3 β_c ≤ β₂`** (`exists_boundaryEarlyWithChoice_of_BSTD2`
 with the staged reservation re-exported): the early choice's own `β_c` and `β₂`. -/
@@ -364,7 +379,7 @@ theorem exists_boundaryEarlyWithChoice_three_RNUM (K : ℕ) (hK : 10 ≤ K) (A :
     ∃ EW : BoundaryEarlyWithChoice_BSTD2 K hK A hA egOf, EW.choice = c ∧ EW.χ = χ ∧
       3 * EW.early.βc ≤ EW.early.β₂ := by
   have hν3 : 3 * min χ.ν (1 / 2000000) ≤ threeSplittingExclusionThreshold.{0, 0} := by
-    linarith [χ.three_ν_le, min_le_left χ.ν (1 / 2000000)]
+    linarith only [χ.three_ν_le, min_le_left χ.ν (1 / 2000000)]
   obtain ⟨EW, hc, hχ, -, -, h3, -⟩ := exists_boundaryEarlyWithChoice_of_three_RNUM K hK A hA egOf c
     χ heg (θ := min (1 / 200) χ.ϑ₀) (νBA := min χ.ν (1 / 2000000))
     (lt_min (by norm_num) χ.ϑ₀_pos) ((min_le_left _ _).trans_lt (by norm_num)) (min_le_right _ _)

@@ -119,23 +119,14 @@ theorem mvfderiv_heightRatio_ne_zero_G6C {Bs : BoundaryGaf02BasesV2 C.toChain} {
         TangentSpace W.model p →L[ℝ]
           BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) × ℝ) =
       (mvfderiv W.model (C.toChain.stageMap 1) p).prod 0 := by
-    rw [← h0]
-    exact ContinuousLinearMap.ext fun v => mvfderiv_pair_BAUGD hf hTd v
+    refine ContinuousLinearMap.ext fun v => ?_
+    simpa only [h0, ContinuousLinearMap.prod_apply] using mvfderiv_pair_BAUGD hf hTd v
   have hc := congrArg (fun L : TangentSpace W.model p →L[ℝ]
       BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) × ℝ =>
     Module.finrank ℝ (LinearMap.range (L : TangentSpace W.model p →ₗ[ℝ]
       BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) × ℝ))) hpair
-  have h2 : Module.finrank ℝ (LinearMap.range ((mvfderiv W.model
-      (fun q => (C.toChain.stageMap 1 q, C.toChain.heightRatio q)) p :
-        TangentSpace W.model p →L[ℝ]
-          BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) × ℝ) :
-      TangentSpace W.model p →ₗ[ℝ]
-        BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) × ℝ)) = 2 := hrk2
-  have h1 : Module.finrank ℝ (LinearMap.range ((mvfderiv W.model (C.toChain.stageMap 1) p :
-      TangentSpace W.model p →L[ℝ]
-        BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
-      TangentSpace W.model p →ₗ[ℝ]
-        BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))) = 1 := hrk1
+  have h2 := hrk2
+  have h1 := hrk1
   have := h2.symm.trans (hc.trans ((finrank_range_prod_zero_G6C _).trans h1))
   norm_num at this
 

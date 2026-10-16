@@ -72,7 +72,7 @@ theorem Gaf02Chain.edp04_whole_disk_EFE
       range (φ ∘ cellBoundaryInclusion 2) = {p | p ∈ Y ∧ gq p = a ∧ Tq p = 4 * Δ} := by
   intro jF t A Tq gq Y
   obtain ⟨hΛ, hΔ, -, -, hLΛ, -⟩ := C.std
-  have hΔ0 : 0 < Δ := by linarith only [hΔ]
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
   have hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8 := by
     nlinarith only [hLΛ]
   have hYo : IsOpen Y := isOpen_edgeSource_EFE L hj
@@ -112,19 +112,16 @@ theorem Gaf02Chain.edp04_whole_disk_EFE
     intro θ hθ y hy _ _
     obtain ⟨w, hwg, hw⟩ := hdη y hy
     have hrj := hρ j
-    have hunit : (ρ j)⁻¹ ^ 2 * g.inner y w w = 1 := by
-      rw [hwg]
-      field_simp
-    have h0 := hedge jF y hy.1 (by linarith only [hy.2.1, hΔ0])
-      (by linarith only [hy.2.2, hΔ0]) w
-    rw [hunit, Real.sqrt_one, mul_one] at h0
+    have h0 := hedge jF y hy.1 (lt_trans hy.2.1 (by linarith only [hΔ0]))
+      (lt_trans hy.2.2 (by linarith only [hΔ0])) w
+    rw [hwg, ← mul_pow, inv_mul_cancel₀ (ne_of_gt hrj), one_pow, Real.sqrt_one, mul_one] at h0
     refine surjective_mfderiv_of_mvfderiv_ne_zero_EFE (I := 𝓘(ℝ, E3))
       (f := fun z => (1 - θ) * L.edge.coord j z + θ * gq z) (x := y) w ?_
     rw [mvfderiv_homotopy_scalar_EFE θ (hηY y hy) hgq.contMDiffAt w]
     change |mvfderiv 𝓘(ℝ, E3) gq y w - mvfderiv 𝓘(ℝ, E3) (L.edge.coord j) y w| ≤ Hd at h0
     have h1 := abs_le.mp h0
-    have hηpos : 0 < mvfderiv 𝓘(ℝ, E3) (L.edge.coord j) y w := by
-      linarith only [hw]
+    have hηpos : 0 < mvfderiv 𝓘(ℝ, E3) (L.edge.coord j) y w :=
+      lt_trans (by norm_num : (0 : ℝ) < 99 / 100) hw
     have hgpos : 0 < mvfderiv 𝓘(ℝ, E3) gq y w := by
       linarith only [h1.1, hHd, hc, hw]
     by_cases hθ1 : θ = 1
@@ -154,12 +151,13 @@ theorem Gaf02Chain.edp04_whole_disk_EFE
         ![fun z => (1 - θ) * L.edge.coord j z + θ * gq z,
           fun z => (1 - θ) * edgeRowHeight Δ L.edge.smoothing ρ z + θ * Tq z]) y).toLinearMap
         (fun ξ hξ => ?_)
-      obtain ⟨W, -, hW⟩ := hco y hy.1 hy.2.1 ht1 ht2 θ hθ ξ hξ
+      have hcoW := hco y hy.1 hy.2.1 ht1 ht2 θ hθ ξ hξ
+      obtain ⟨W, -, hW⟩ := hcoW
       exact ⟨W, by
         change 0 < inner ℝ (mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates
           ![fun z => (1 - θ) * L.edge.coord j z + θ * gq z,
             fun z => (1 - θ) * edgeRowHeight Δ L.edge.smoothing ρ z + θ * Tq z]) y W) ξ
-        linarith only [hcn, hW]⟩
+        exact lt_trans (sub_pos.mpr (lt_trans hcn (by norm_num))) hW⟩
     exact surjective_mfderiv_pair_EFE hf' hh'
       (pair_form_of_surjective_edgeReference_EFE hf' hh' hsurj)
   have hloc : ∀ θ ∈ Icc (0 : ℝ) 1, ∀ y ∈ (O : Set X),
@@ -168,10 +166,7 @@ theorem Gaf02Chain.edp04_whole_disk_EFE
     fun θ hθ y hy hfib hH => interior_subset (hint θ hθ y hy hfib hH)
   have hmemY : ∀ p, p ∈ ball j (100 * Δ * ρ j) → |L.edge.coord j p| < 5 * Δ →
       edgeRowHeight Δ L.edge.smoothing ρ p ≤ 4 * Δ → p ∈ Y := fun p hp hη hH =>
-    ⟨hp, hη, by
-      have ht := (edgeRowHeight_le_iff hΔ0).mp hH
-      change _ < _
-      linarith only [ht, hΔ0]⟩
+    ⟨hp, hη, lt_of_le_of_lt ((edgeRowHeight_le_iff hΔ0).mp hH) (by linarith only [hΔ0])⟩
   have hφ₀r' : range φ₀ = {y | y ∈ (O : Set X) ∧ (1 - 0) * L.edge.coord j y + 0 * gq y = a ∧
       (1 - 0) * edgeRowHeight Δ L.edge.smoothing ρ y + 0 * Tq y ≤ 4 * Δ} := by
     rw [hφ₀r]

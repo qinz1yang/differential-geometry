@@ -209,15 +209,15 @@ theorem SurfaceProductFamily.pullbackMetric_eq_prod
       (↑(⊤ : ℕ∞) : WithTop ℕ∞) data.N := data.manifoldN
   let _ : T2Space data.N := data.t2N
   intro t
-  apply SmoothRiemannianMetric.ext_inner
+  refine SmoothRiemannianMetric.ext_inner
+    (I := (𝓘(Real, Fin 2 → Real)).prod 𝓘(Real, Real)) (M := data.N × Real) ?_
   intro z u v
-  rw [Diffeomorph.pullbackMetricCross_inner]
-  rw [SmoothRiemannianMetric.prod_inner]
-  have hflat : (euclideanMetric (E := Real)).inner z.2 u.2 v.2 = u.2 * v.2 := by
-    change inner Real u.2 v.2 = _
-    rw [RCLike.inner_apply]
-    simp
-    ring
+  rw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.prod_inner]
+  have hflat : (euclideanMetric (E := Real)).inner z.2 u.2 v.2 = u.2 * v.2 :=
+    (DifferentialGeometry.euclideanMetric_inner z.2 u.2 v.2).trans
+      (by
+        change v.2 * u.2 = u.2 * v.2
+        exact mul_comm _ _)
   rw [hflat]
   exact data.isometry t z.1 z.2 u.1 v.1 u.2 v.2
 
@@ -258,15 +258,8 @@ theorem SurfaceProductFamily.surface_scalar_eq_lifted
     (J := I) (g := liftedMetric (I := I) (g t)) (Phi := data.F)
     (x := (y, s))
   have heq := SurfaceProductFamily.pullbackMetric_eq_prod (I := I) (M := M) g data t
-  have heqscalar := congrArg
-      (fun q : SmoothRiemannianMetric
-        ((𝓘(Real, Fin 2 → Real)).prod
-          𝓘(Real, Real)) (data.N × Real) =>
-        metricScalarAt
-          (I := (𝓘(Real, Fin 2 → Real)).prod
-            𝓘(Real, Real)) q (y, s)) heq
-  rw [hprod] at heqscalar
-  exact heqscalar.symm.trans hpull
+  rw [heq] at hpull
+  exact hprod.symm.trans hpull
 
 omit [I.Boundaryless] [T2Space M] in
 theorem SurfaceProductFamily.vertical_inner_eq
@@ -307,7 +300,8 @@ theorem SurfaceProductFamily.vertical_inner_eq
       (↑(⊤ : ℕ∞) : WithTop ℕ∞) data.N := data.manifoldN
   let _ : T2Space data.N := data.t2N
   intro t₁ t₂ y s r q
-  rw [SurfaceProductFamily.vertical_inner g data, SurfaceProductFamily.vertical_inner g data]
+  exact (SurfaceProductFamily.vertical_inner g data t₁ y s r q).trans
+    (SurfaceProductFamily.vertical_inner g data t₂ y s r q).symm
 
 omit [I.Boundaryless] [T2Space M] in
 set_option backward.isDefEq.respectTransparency false in
@@ -341,16 +335,25 @@ theorem surface_metric_unique_of_pullback_eq_prod
         (h₂ t).prod (euclideanMetric (E := Real))) :
     ∀ t : ι, h₁ t = h₂ t := by
   intro t
+  refine SmoothRiemannianMetric.ext_inner (I := 𝓘(Real, Fin 2 → Real)) (M := N) ?_
+  intro y u v
   have heq : (h₁ t).prod (euclideanMetric (E := Real)) =
       (h₂ t).prod (euclideanMetric (E := Real)) := (hh₁ t).symm.trans (hh₂ t)
-  apply SmoothRiemannianMetric.ext_inner
-  intro y u v
   have he := congrArg
-    (fun G : SmoothRiemannianMetric
-        ((𝓘(Real, Fin 2 → Real)).prod 𝓘(Real, Real)) (N × Real) =>
-      G.inner (y, (0 : Real)) (u, (0 : Real)) (v, (0 : Real))) heq
-  simp only [SmoothRiemannianMetric.prod_inner] at he
-  exact add_right_cancel he
+      (fun G : SmoothRiemannianMetric
+          ((𝓘(Real, Fin 2 → Real)).prod 𝓘(Real, Real)) (N × Real) =>
+        G.inner (y, (0 : Real))
+        ((u, (0 : Real)) : TangentSpace
+          ((𝓘(Real, Fin 2 → Real)).prod
+            𝓘(Real, Real)) (y, (0 : Real)))
+        ((v, (0 : Real)) : TangentSpace
+          ((𝓘(Real, Fin 2 → Real)).prod
+            𝓘(Real, Real)) (y, (0 : Real)))) heq
+  exact add_right_cancel
+    ((DifferentialGeometry.SmoothRiemannianMetric.prod_inner (h₁ t)
+        (euclideanMetric (E := Real)) (y, (0 : Real)) (u, (0 : Real)) (v, (0 : Real))).symm.trans
+      (he.trans (DifferentialGeometry.SmoothRiemannianMetric.prod_inner (h₂ t)
+        (euclideanMetric (E := Real)) (y, (0 : Real)) (u, (0 : Real)) (v, (0 : Real)))))
 
 end DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
 

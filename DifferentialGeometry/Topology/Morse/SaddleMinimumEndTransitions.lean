@@ -103,14 +103,21 @@ theorem exists_saddle_minimum_end_straightenings {f : M → ℝ}
                               d (s, if last then 1 else 0) ∈ V) ∧
                         ∃ K : Set M, IsCompact K ∧ K ⊆ d.target ∩ χ.target ∩ W ∧
                           ∀ t y, y ∉ K → Φ t y = y ∧ (Φ t).symm y = y := by
-  obtain ⟨χₚ, χq, hχₚ0, hχₚp, χq0, hχqq, hpn, hqn,
-    R, ε, r, a, b, s₀, δ, side, hR, hε, hr, hab, hδ, hs₀, hJ,
-    haheight, hbheight, hAsub, hCsub, hCemb, hCimage,
-    w, hw, hwc, hwO, τ, hτ, hτ₀, hτpos, d, hd, hds, hdt,
-    hover, hemb, hend, hheight, hrays, hcentral, hfield⟩ :=
-    exists_saddle_minimum_flow_coordinates hf hv hp hq hpindex hqindex hγ hunique
+  have hFlow := exists_saddle_minimum_flow_coordinates hf hv hp hq hpindex hqindex hγ hunique
       hO hpO hqO hγO hOₚ hpOₚ hOq hqOq
-  have hs : s₀ ∈ Icc (s₀ - δ) (s₀ + δ) := ⟨by linarith, by linarith⟩
+  obtain ⟨χₚ, χq, hχₚ0, hχₚp, χq0, hχqq, hpn, hqn, hP₀⟩ := hFlow
+  obtain ⟨R, ε, r, a, b, s₀, δ, side, _, hε, _, hab, hδ, _, _, _, _, _, _, _, _, hP₁⟩ := hP₀
+  obtain ⟨w, hw, hwc, hwO, hP₂⟩ := hP₁
+  obtain ⟨τ, hτ, hτ₀, hτpos, hP₃⟩ := hP₂
+  obtain ⟨d, hd, hP₄⟩ := hP₃
+  have hds := hP₄.1
+  have hdt := hP₄.2.1
+  have hover := hP₄.2.2.1
+  have hheight := hP₄.2.2.2.2.2.1
+  have hrays := hP₄.2.2.2.2.2.2.1
+  have hcentral := hP₄.2.2.2.2.2.2.2.1
+  have hfield := hP₄.2.2.2.2.2.2.2.2
+  have hs : s₀ ∈ Icc (s₀ - δ) (s₀ + δ) := ⟨by linarith only [hδ], by linarith only [hδ]⟩
   have ha : d (s₀, 0) = γ a := by
     simpa only [zero_mul, zero_add] using hcentral 0 (by simp)
   have hb : d (s₀, 1) = γ b := by
@@ -125,16 +132,16 @@ theorem exists_saddle_minimum_end_straightenings {f : M → ℝ}
     (not_lt_of_ge hx.2.1.le) hy.2.2
   have hWO : W₀ ∪ W₁ ⊆ O := union_subset (fun _ hx => hx.1) (fun _ hx => hx.1)
   have hga : γ a ∈ W₀ :=
-    ⟨hγO (mem_range_self a), by dsimp [m]; linarith, (hγ.value_mem_Ioo hf a).2⟩
+    ⟨hγO (mem_range_self a), by dsimp [m]; linarith only [horder], (hγ.value_mem_Ioo hf a).2⟩
   have hgb : γ b ∈ W₁ :=
-    ⟨hγO (mem_range_self b), (hγ.value_mem_Ioo hf b).1, by dsimp [m]; linarith⟩
+    ⟨hγO (mem_range_self b), (hγ.value_mem_Ioo hf b).1, by dsimp [m]; linarith only [horder]⟩
   have hcritical (y : M) (hy : y ∈ W₀ ∪ W₁) : y ≠ p ∧ y ≠ q := by
     have hlo : f q < f y := by
       rcases hy with hy | hy
       · have hbq := (hγ.value_mem_Ioo hf b).1
         have hym := hy.2.1
         dsimp [m] at hym
-        linarith
+        linarith only [hbq, hym, horder]
       · exact hy.2.1
     have hhi : f y < f p := by
       rcases hy with hy | hy
@@ -142,7 +149,7 @@ theorem exists_saddle_minimum_end_straightenings {f : M → ℝ}
       · have hap := (hγ.value_mem_Ioo hf a).2
         have hym := hy.2.2
         dsimp [m] at hym
-        linarith
+        linarith only [hap, hym, horder]
     exact ⟨fun h => hhi.ne (congrArg f h), fun h => hlo.ne (congrArg f h).symm⟩
   refine ⟨χₚ, χq, hχₚ0, hχₚp, χq0, hχqq, hpn, hqn,
     ε, a, b, s₀, δ, side, hε, hab, hδ, w, hw, hwc, hwO, τ, hτ, hτ₀, hτpos,
@@ -181,13 +188,15 @@ theorem exists_saddle_minimum_end_straightenings {f : M → ℝ}
       congrArg (fun L : MorseModel 2 →L[ℝ] ℝ => L (v x)) hz
     exact (ne_of_lt hn) hzero
   let c₀ := d.symm.trans planeProductCoordinates.toPartialDiffeomorph
-  obtain ⟨ℓ₀, ℓ₁, r₀, r₁, hxc, hxe, hcW, heW, hcf, hef, hcreal, hereal,
-    A, hA, hAi, Φ, hΦ, hΦi, hΦ0, hΦf, hΦx, hmatch, K, hK, hKW, hfix⟩ :=
+  have hIso :=
     DifferentialGeometry.Topology.Manifold.exists_level_preserving_isotopy_in_coordinates
       (by simp) (by simp [MorseModel]) c₀ χ.symm hf ⟨hxdt, mem_univ _⟩ hxχ hreg hW hxW
+  obtain ⟨ℓ₀, ℓ₁, r₀, r₁, hxc, hxe, hcW, heW, hcf, hef, hcreal, hereal,
+    A, hA, hAi, Φ, hΦ, hΦi, hΦ0, hΦf, hΦx, hmatch, K, hK, hKW, hfix⟩ := hIso
   let c₁ := c₀.trans r₀
   let e₁ := χ.symm.trans r₁
-  obtain ⟨Z, hZmatch, hZ, hZx⟩ := mem_nhds_iff.mp hmatch
+  have hnhds := mem_nhds_iff.mp hmatch
+  obtain ⟨Z, hZmatch, hZ, hZx⟩ := hnhds
   let Z' := (fun z => A (z - c₁ x) + e₁ x) ⁻¹' e₁.target
   have hZ' : IsOpen Z' := e₁.open_target.preimage
     ((A.continuous.comp (continuous_id.sub continuous_const)).add continuous_const)
@@ -213,14 +222,15 @@ theorem exists_saddle_minimum_end_straightenings {f : M → ℝ}
       (continuousAt_id.prodMk continuousAt_const)
   have hnear : (fun s : ℝ => d (s, if last then 1 else 0)) ⁻¹' V ∈ 𝓝 s₀ :=
     hcurve.preimage_mem_nhds (hV.mem_nhds (hcenter.symm ▸ hxV))
-  obtain ⟨ρ, hρ, hρV⟩ := Metric.mem_nhds_iff.mp hnear
+  have hball := Metric.mem_nhds_iff.mp hnear
+  obtain ⟨ρ, hρ, hρV⟩ := hball
   have hsmall (s : ℝ) (hs' : s ∈ Icc (s₀ - min δ (ρ / 2)) (s₀ + min δ (ρ / 2))) :
       d (s, if last then 1 else 0) ∈ V := by
     apply hρV
     rw [Metric.mem_ball, Real.dist_eq]
-    have ha : |s - s₀| ≤ min δ (ρ / 2) := abs_le.mpr ⟨by linarith [hs'.1],
-      by linarith [hs'.2]⟩
-    exact ha.trans_lt ((min_le_right δ (ρ / 2)).trans_lt (by linarith))
+    have ha : |s - s₀| ≤ min δ (ρ / 2) := abs_le.mpr ⟨by linarith only [hs'.1],
+      by linarith only [hs'.2]⟩
+    exact ha.trans_lt ((min_le_right δ (ρ / 2)).trans_lt (by linarith only [hρ]))
   refine ⟨ℓ₀, ℓ₁, c₀.trans r₀, χ.symm.trans r₁, hxc, hxe,
     fun y hy => ⟨(hcW hy).1.1, (hcW hy).2⟩, heW, hcf, hef, hcreal, hereal,
     A, hA, hAi, Φ, hΦ, hΦi, hΦ0, hΦf, ?_, ?_,

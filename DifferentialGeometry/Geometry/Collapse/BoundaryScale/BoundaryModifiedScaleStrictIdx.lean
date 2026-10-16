@@ -40,9 +40,9 @@ theorem boundaryCounterexampleRatio_succ_mul_le_IDX (δ₀ : ℝ) (n : ℕ) :
   have hn4 : (n : ℝ) ^ 4 ≤ ((n + 1 : ℕ) : ℝ) ^ 4 :=
     pow_le_pow_left₀ (Nat.cast_nonneg n) (by exact_mod_cast Nat.le_succ n) 4
   have h0 : (0 : ℝ) ≤ 16 * (n : ℝ) ^ 4 := by positivity
-  rcases le_or_gt 0 (boundaryCounterexampleRatio δ₀ (n + 1)) with hr | hr
-  · nlinarith
-  · nlinarith
+  rcases le_total 0 (boundaryCounterexampleRatio δ₀ (n + 1)) with hr | hr
+  · exact (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hn4 (by norm_num)) hr).trans h
+  · exact (mul_le_mul_of_nonneg_right hr h0).trans (by simp)
 
 /-- The counterexample ratio is antitone from `n = 1` on: `δ_{n+1} ≤ δ_n` for `n ≥ 1`. -/
 theorem boundaryCounterexampleRatio_succ_le_IDX (δ₀ : ℝ) {n : ℕ} (hn : 1 ≤ n) :
@@ -66,9 +66,8 @@ theorem eventually_boundaryCounterexampleRatio_tail_succ_IDX {δ₀ : ℝ} (hδ�
       boundaryCounterexampleRatio δ₀ (n + 1) * (16 * (n : ℝ) ^ 4) ≤ 1 ∧
       1000 * boundaryCounterexampleRatio δ₀ (n + 1) ^ 2 <
         w / (2 * (1 + 2 / Λ) ^ 3) * ((1 / 100) / (2 * (1 + 2 / Λ))) ^ 2 := by
-  filter_upwards [eventually_boundaryCounterexampleRatio_tail hδ₀ hΛ hw,
-    (tendsto_add_atTop_nat 1).eventually (eventually_boundaryCounterexampleRatio_tail hδ₀ hΛ hw)]
-    with n hn hn1
+  have htail := eventually_boundaryCounterexampleRatio_tail hδ₀ hΛ hw
+  filter_upwards [htail, (tendsto_add_atTop_nat 1).eventually htail] with n hn hn1
   exact ⟨hn.1, hn.2.1, hn.2.2.1, hn1.2.2.2.1, boundaryCounterexampleRatio_succ_mul_le_IDX δ₀ n,
     hn1.2.2.2.2.2⟩
 
@@ -105,6 +104,7 @@ theorem H_bsa05_eventually_strict_BDRY4_IDX :
   have hw' : 0 < w / (2 * (1 + 2 / Λ) ^ 3) := by positivity
   have hδle (n : ℕ) : boundaryCounterexampleRatio δ₀ (n + 1) ≤ min δStar (1 / 100) :=
     (boundaryCounterexampleRatio_le δ₀ (n + 1)).trans hδ₀S
+  have htail := eventually_boundaryCounterexampleRatio_tail_succ_IDX hδ₀ hΛ hw
   have hex : ∀ n : ℕ, ∃ ρ : (W n).Carrier → ℝ,
       (3 ≤ (n : ℝ) ∧ 2 * (1 + 2 / Λ) < n ∧ (n : ℝ)⁻¹ ≤ w / (2 * (1 + 2 / Λ) ^ 3) ∧
         0 ≤ boundaryCounterexampleRatio δ₀ (n + 1) ∧
@@ -116,24 +116,24 @@ theorem H_bsa05_eventually_strict_BDRY4_IDX :
           ρ p < 2 * firstVolumeScale (g n) p (w / (2 * (1 + 2 / Λ) ^ 3))) ∧
         ∀ x y, ENNReal.ofReal |ρ x - ρ y| ≤ ENNReal.ofReal Λ * riemannianEDistOf (g n) x y := by
     intro n
-    by_cases htail : 3 ≤ (n : ℝ) ∧ 2 * (1 + 2 / Λ) < n ∧
+    by_cases htailn : 3 ≤ (n : ℝ) ∧ 2 * (1 + 2 / Λ) < n ∧
         (n : ℝ)⁻¹ ≤ w / (2 * (1 + 2 / Λ) ^ 3) ∧ 0 ≤ boundaryCounterexampleRatio δ₀ (n + 1) ∧
         boundaryCounterexampleRatio δ₀ (n + 1) * (16 * (n : ℝ) ^ 4) ≤ 1 ∧
         1000 * boundaryCounterexampleRatio δ₀ (n + 1) ^ 2 <
           w / (2 * (1 + 2 / Λ) ^ 3) * ((1 / 100) / (2 * (1 + 2 / Λ))) ^ 2
-    · obtain ⟨h3, h2S, hnw, hδ0, hδn, hδa⟩ := htail
+    · obtain ⟨h3, h2S, hnw, hδ0, hδn, hδa⟩ := htailn
       obtain ⟨ρ, hρ⟩ := hS (W n) (g n) K _ hK hδ0 ((hδle n).trans (min_le_left _ _)) (B n)
         (hcoll n) hΛ hw hwc h3 h2S hnw hδn hδa
       exact ⟨ρ, fun _ => hρ⟩
-    · exact ⟨fun _ => 0, fun h => absurd h htail⟩
+    · exact ⟨fun _ => 0, fun h => absurd h htailn⟩
   choose ρ hρ using hex
   refine ⟨ρ, ?_, fun ε hε => ?_⟩
-  · filter_upwards [eventually_boundaryCounterexampleRatio_tail_succ_IDX hδ₀ hΛ hw] with n hn
+  · filter_upwards [htail] with n hn
     exact hρ n hn
   · have hc : 0 < w / (2 * (1 + 2 / Λ) ^ 3) * min (1 / 2) (ε / 4) ^ 2 :=
       mul_pos hw' (pow_pos (lt_min (by norm_num) (by positivity)) 2)
-    filter_upwards [eventually_boundaryCounterexampleRatio_tail_succ_IDX hδ₀ hΛ hw,
-      eventually_thousand_mul_boundaryCounterexampleRatio_succ_sq_lt_IDX hδ₀ hc] with n hn hsmall
+    filter_upwards [htail, eventually_thousand_mul_boundaryCounterexampleRatio_succ_sq_lt_IDX hδ₀ hc]
+      with n hn hsmall
     intro i p hp
     exact (B n).lt_of_le_two_mul_firstVolumeScale ((hδle n).trans (min_le_right _ _)) hw' hε
       hsmall (fun p => ((hρ n hn).2.2.1 p).2.le) i hp
@@ -195,7 +195,8 @@ theorem bsa06_row_eventually_strict_BDRY4_IDX :
   have hw'c : w / (2 * (1 + 2 / Λ) ^ 3) < euclideanThreeUnitBallVolume := by
     exact (div_lt_self hw hS).trans
       (hwc.trans (div_lt_self euclideanThreeUnitBallVolume_pos (by norm_num)))
-  refine (hev.and (eventually_boundaryCounterexampleRatio_tail_succ_IDX hδ₀ hΛ hw)).mono ?_
+  have htail := eventually_boundaryCounterexampleRatio_tail_succ_IDX hδ₀ hΛ hw
+  refine (hev.and htail).mono ?_
   intro n hn
   exact ⟨hn.1.2.1, hn.1.1, hn.1.2.2.1, hn.1.2.2.2,
     hC (W n) (g n) K _ hK hn.2.2.2.2.1

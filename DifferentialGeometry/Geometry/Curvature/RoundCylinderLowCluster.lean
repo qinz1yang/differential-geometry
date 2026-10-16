@@ -24,16 +24,18 @@ private theorem restricted_height_gradient_unit
         (fun y : U => (y : Cyl (E := E)).2) x)
       (gradFun ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U)
         (fun y : U => (y : Cyl (E := E)).2) x) = 1 := by
+  letI : TopologicalSpace (Cyl (E := E)) := inferInstance
+  letI : IsManifold IC ∞ (Cyl (E := E)) := inferInstance
+  letI : T2Space (Cyl (E := E)) := inferInstance
+  letI : TopologicalSpace U := inferInstance
+  letI : IsManifold IC ∞ U := inferInstance
+  letI : T2Space U := inferInstance
   let gS := scaleMetric 2 (by norm_num) (roundMetric (E := E) (n := 2))
   have h := gradFun_restrictOpen (roundCylinderMetric (E := E) (n := 2))
     U Prod.snd x mdifferentiableAt_snd
   rw [mfderiv_subtype_val_apply] at h
-  have haxis := gradFun_height_eq_cylinderAxis gS (x : Cyl (E := E))
-  have hgrad : gradFun ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U)
-      (fun y : U => (y : Cyl (E := E)).2) x =
-      cylinderAxis (I := 𝓡 2) (x : Cyl (E := E)) := h.trans haxis
-  change (roundCylinderMetric (E := E) (n := 2)).inner (x : Cyl (E := E)) _ _ = 1
-  erw [hgrad]
+  have hgrad := h.trans (gradFun_height_eq_cylinderAxis gS (x : Cyl (E := E)))
+  rw [hgrad]
   exact cylinderMetric_axis_unit gS (x : Cyl (E := E))
 
 private theorem abs_inner_sub_rankOne_le_of_two_bounds
@@ -79,9 +81,14 @@ theorem exists_unit_rankOne_approx_of_roundCylinder_metric_jets
       ∀ c : EuclideanSpace ℝ (Fin 3),
         ‖(traceNormalizedCurvatureOperatorAt h x B - InnerProductSpace.rankOne ℝ v v) c‖ ≤
           7207 * ε * ‖c‖ := by
-  let g : SmoothRiemannianMetric IC U :=
-    (roundCylinderMetric (E := E) (n := 2)).restrictOpen U
-  let F : U → ℝ := fun y : U => (y : Cyl (E := E)).2
+  letI : TopologicalSpace (Cyl (E := E)) := inferInstance
+  letI : IsManifold IC ∞ (Cyl (E := E)) := inferInstance
+  letI : T2Space (Cyl (E := E)) := inferInstance
+  letI : TopologicalSpace U := inferInstance
+  letI : IsManifold IC ∞ U := inferInstance
+  letI : T2Space U := inferInstance
+  let g := (roundCylinderMetric (E := E) (n := 2)).restrictOpen U
+  let F := fun y : U => (y : Cyl (E := E)).2
   have hs0 := hsmall 0 (by norm_num)
   have hε0 : 0 ≤ ε := (Real.sqrt_nonneg _).trans hs0
   obtain ⟨v, hv, hclose⟩ := exists_unit_bivectorDifferential_approx_of_metricDerivNorm

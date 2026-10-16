@@ -425,13 +425,24 @@ theorem A09_of_supplies_S149 {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨B, ⟨base⟩⟩ := exists_bufferedCores_v2_O21 F (K + 4) hHG03
     (fun hn => no_thick_slice_points_of_not_negative_S37 Hp K hW1 hn)
     (hfam_S135 F (K + 4) Hp hdec hHG03
-      (fun hneg => hone_S129 F (K + 4)
-        (hLTF04Ico_strong_S121 Hp hdec hneg (hLTF03_of_P6_W2_S32 Hp hdec hneg hP6 hW2) hW2 ⟨b1, T1, C1, h1, h2, fun w hw s hs p r hr hrb hnc hbd hv k hk q hq =>
+      (fun hneg =>
+        let hLTF03 := hLTF03_of_P6_W2_S32 Hp hdec hneg hP6 hW2
+        let hW1zero : ∃ (b T C : ℝ → ℝ), (∀ w : ℝ, 0 < w → 0 < b w) ∧ (∀ w, 0 < C w) ∧
+            ∀ w : ℝ, 0 < w → ∀ s : RegularSlice F.observation, T w ≤ s.time →
+            ∀ (p : s.stage.Carrier) (r : ℝ), 0 < r → r ≤ b w →
+              (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.normalizedMetric z 0) →
+              (∀ q ∈ riemannianBallOf s.normalizedMetric p r,
+                SectionalBoundedBelowAt s.normalizedMetric q (-(r ^ 2)⁻¹)) →
+              ENNReal.ofReal (w * r ^ 3) ≤ ballVolume s.normalizedMetric p r →
+              ∀ k : ℕ, k ≤ 0 → ∀ q ∈ riemannianBallOf s.normalizedMetric p r,
+                curvatureDerivativeNorm s.normalizedMetric k q ≤ C w * (r ^ (k + 2))⁻¹ :=
+          ⟨b1, T1, C1, h1, h2, fun w hw s hs p r hr hrb hnc hbd hv k hk q hq =>
             h3 w hw s hs p r hr hrb hnc hbd hv k (hk.trans (Nat.zero_le K)) q hq⟩
-          (hWA_S132 Hp hdec hneg (hLTF03_of_P6_W2_S32 Hp hdec hneg hP6 hW2) hW2 ⟨b1, T1, C1, h1, h2, fun w hw s hs p r hr hrb hnc hbd hv k hk q hq =>
-            h3 w hw s hs p r hr hrb hnc hbd hv k (hk.trans (Nat.zero_le K)) q hq⟩ hprof) hWB_S121)
-        Hp hscale hdec (hneg_S135 F)
-        (hEndSfam_wired_S143 F hHG03 hHG06 hthickWF holdF hNewLimF))
+        hone_S129 F (K + 4)
+            (hLTF04Ico_strong_S121 Hp hdec hneg hLTF03 hW2 hW1zero
+              (hWA_S132 Hp hdec hneg hLTF03 hW2 hW1zero hprof) hWB_S121)
+            Hp hscale hdec (hneg_S135 F)
+            (hEndSfam_wired_S143 F hHG03 hHG06 hthickWF holdF hNewLimF))
       (fun wstar _hw count model start α Ω map hb Rold H S _hW Φ L hL =>
         hDd_of_patch_S128 F wstar 1 count model start map Rold H S Φ
           (fun i' => ⟨K + 4, α i', Ω i', hb.1 i', fun t ht => hb.2.1 i' t ht, hb.2.2.1 i',

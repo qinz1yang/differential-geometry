@@ -86,8 +86,7 @@ theorem mfderivWithin_congr_R13 {F G : ℂ → M} {H : Set ℂ} (heq : EqOn F G 
       (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) G H z) := by
   have hd := mfderivWithin_congr_of_mem (I := 𝓘(ℝ, ℂ)) (I' := 𝓘(ℝ, E)) heq hz
   ext w
-  simpa only [ContinuousLinearMap.comp_apply] using!
-    congrArg (fun D : ℂ →L[ℝ] E => D w) hd
+  exact congrArg (fun D : ℂ →L[ℝ] E => D w) hd
 
 /-- `C^∞` partial diffeomorphism 在 source 点的 `fderiv` 双射。 -/
 theorem bijective_fderiv_partialDiffeomorph_R13
@@ -183,7 +182,7 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
   set w : ℂ := c₂ t₀ with hwdef
   have hwfr : w ∈ frontier Ω₂ := by rw [h₂.2.2.1]; exact mem_range_self t₀
   have hwΩ : w ∈ Ω₂ := h₂.1.isClosed.frontier_subset hwfr
-  have hUs : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U (Metric.ball 0 1) := hu.smoothInterior
+  have hUs := hu.smoothInterior
   have hUd : ∀ y ∈ Metric.ball (0 : ℂ) 1, MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U y := fun y hy =>
     (hUs.contMDiffAt (Metric.isOpen_ball.mem_nhds hy)).mdifferentiableAt (by simp)
   -- (1) exchange disk
@@ -217,7 +216,7 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
     obtain ⟨h1, h2⟩ := hSD z hz
     refine ⟨?_, ?_⟩
     · rw [Metric.mem_closedBall, dist_zero_right, Complex.norm_conj]
-      simpa using h1
+      simpa only [Metric.mem_closedBall, dist_zero_right] using h1
     · rw [conj_im]
       exact neg_nonpos.mpr h2
   have hOS : (openHalfDisk 0 (1 / 2) : Set ℂ) ⊆ S :=
@@ -225,7 +224,8 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
   have hSuniq : ∀ z ∈ S, UniqueDiffWithinAt ℝ S z := by
     clear! E M
     intro z hz
-    refine uniqueDiffOn_convex ((convex_halfSpace_im_ge 0).inter (convex_closedBall _ _))
+    refine uniqueDiffOn_convex
+      ((convex_halfSpace_im_ge (0 : ℝ)).inter (convex_closedBall (0 : ℂ) (1 / 2 : ℝ)))
       ⟨(Complex.I / 4), ?_⟩ z hz
     apply interior_mono hOS
     rw [(openHalfDisk 0 (1 / 2)).isOpen.interior_eq]
@@ -246,8 +246,7 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
     exact (diskExtension_coe v q).trans (hvin q (hdn z hz him))
   -- second sheet reparametrization `G₂ = B ∘ χ ∘ conj`
   let G₂ : ℂ → ℂ := fun z => B (χ (conj z))
-  have hχcd : ContDiffOn ℝ ∞ (χ : ℂ → ℂ) χ.source :=
-    contMDiffOn_iff_contDiffOn.mp χ.contMDiffOn_toFun
+  have hχcd := contMDiffOn_iff_contDiffOn.mp χ.contMDiffOn_toFun
   have hmapsc : MapsTo (fun z => χ (conj z)) S (Metric.ball w δ ∩ Ω₂) := by
     intro z hz
     obtain ⟨h1, h2⟩ := hSDc z hz
@@ -272,8 +271,10 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
       have hd : DifferentiableAt ℝ (χ : ℂ → ℂ) (conj z) :=
         (hχcd.contDiffAt (χ.open_source.mem_nhds hχs)).differentiableAt (by simp)
       exact hd.hasFDerivAt.comp z conjCLE.hasFDerivAt
-    have hcomp := hBd.hasFDerivWithinAt.comp z hχd.hasFDerivWithinAt
-      (fun z hz => (hmapsc hz).2)
+    have hcomp : HasFDerivWithinAt G₂
+        ((fderivWithin ℝ B Ω₂ (χ (conj z))).comp
+          ((fderiv ℝ (χ : ℂ → ℂ) (conj z)).comp (conjCLE : ℂ →L[ℝ] ℂ))) S z :=
+      hBd.hasFDerivWithinAt.comp z hχd.hasFDerivWithinAt (fun z hz => (hmapsc hz).2)
     have hfd : fderivWithin ℝ G₂ S z = (fderivWithin ℝ B Ω₂ (χ (conj z))).comp
         ((fderiv ℝ (χ : ℂ → ℂ) (conj z)).comp (conjCLE : ℂ →L[ℝ] ℂ)) :=
       fderivWithin_eq_of_hasFDerivWithinAt_cornered_R13 hcomp (hSuniq z hz)
@@ -377,9 +378,9 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
     exact hBb hwfr
   rw [hχ0', hG₂0] at hrange
   -- `range dU_w ⊆ range dU_{b w}`
-  set A : ℂ →L[ℝ] E := (show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (b w)) with hAdef
-  set C : ℂ →L[ℝ] E := (show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U w) with hCdef
-  exact not_surjective_coprod_neg_of_range_comp_eq_cornered_R13 A C
+  exact not_surjective_coprod_neg_of_range_comp_eq_cornered_R13
+    (show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (b w))
+    (show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U w)
     (fderiv ℝ (χ : ℂ → ℂ) 0) (fderivWithin ℝ G₂ S 0)
     (bijective_fderiv_partialDiffeomorph_R13 χ (x := 0) (hsrc (by simp))).surjective
     hrange hdim htrans

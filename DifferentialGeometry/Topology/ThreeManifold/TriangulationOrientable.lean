@@ -115,9 +115,9 @@ theorem simplexSign_eq_at (o : TangentOrientationSection M)
     (hy : y ∈ openStdSimplex3) :
     simplexSign o h r S = parSign (simplexParity o h r hSK hS ⟨y, hy⟩) := by
   rw [simplexSign, dite_eq_left ⟨hSK, hS⟩]
-  congr 1
-  exact orientedParity_eq_of_isPreconnected (o := o) isOpen_openStdSimplex3 _ _
-    isPreconnected_openStdSimplex3 subset_rfl barycentre3_mem_openStdSimplex3 hy
+  exact congrArg parSign
+    (orientedParity_eq_of_isPreconnected (o := o) isOpen_openStdSimplex3 _ _
+      isPreconnected_openStdSimplex3 subset_rfl barycentre3_mem_openStdSimplex3 hy)
 
 end Sign
 

@@ -118,13 +118,21 @@ theorem exists_saddle_minimum_aligned_coordinates {f : M → ℝ}
     (I := I) (f := f) (v := v) (p := p) (q := q) (γ := γ)
     (O := O) (Oₚ := Oₚ) (Oq := Oq)
     hf hv hp hq hpindex hqindex hγ hunique hO hpO hqO hγO hOₚ hpOₚ hOq hqOq
-  obtain ⟨χₚ, χq, hχₚ0, hχₚp, hχq0, hχqq, hpn, hqn, hcoordinates⟩ := hcoordinates
-  obtain ⟨ε, a, b, s₀, δ, side, hε, hab, hδ, w, hw, hwc, hwO,
-    τ, hτ, hτ₀, hτpos, hcoordinates⟩ := hcoordinates
-  obtain ⟨d, hd, hds, hdt, hheight, hrays, hcentral, hover, hfield,
-    hcoordinates⟩ := hcoordinates
-  obtain ⟨κ, hκs, hκt, hκ, hκi, hκd, hκimage, hκinverse, hcoordinates⟩ := hcoordinates
-  obtain ⟨W₀, W₁, hW₀, hW₁, hWdisj, hWO, hga, hgb, hcritical, hends⟩ := hcoordinates
+  obtain ⟨χₚ, χq, hχₚ0, hχₚp, hcoordinates⟩ := hcoordinates
+  obtain ⟨hχq0, hχqq, hpn, hqn, hcoordinates⟩ := hcoordinates
+  obtain ⟨ε, a, b, s₀, hcoordinates⟩ := hcoordinates
+  obtain ⟨δ, side, hε, hab, hcoordinates⟩ := hcoordinates
+  obtain ⟨hδ, w, hw, hwc, hcoordinates⟩ := hcoordinates
+  obtain ⟨hwO, τ, hτ, hτ₀, hcoordinates⟩ := hcoordinates
+  obtain ⟨hτpos, hcoordinates⟩ := hcoordinates
+  obtain ⟨d, hd, hds, hdt, hcoordinates⟩ := hcoordinates
+  obtain ⟨hheight, hrays, hcentral, hover, hcoordinates⟩ := hcoordinates
+  obtain ⟨hfield, hcoordinates⟩ := hcoordinates
+  obtain ⟨κ, hκs, hκt, hκ, hcoordinates⟩ := hcoordinates
+  obtain ⟨hκi, hκd, hκimage, hκinverse, hcoordinates⟩ := hcoordinates
+  obtain ⟨W₀, W₁, hW₀, hW₁, hcoordinates⟩ := hcoordinates
+  obtain ⟨hWdisj, hWO, hga, hgb, hcoordinates⟩ := hcoordinates
+  obtain ⟨hcritical, hends⟩ := hcoordinates
   let χ (i : Bool) := if i then χq else χₚ
   let x (i : Bool) := γ (if i then b else a)
   let W (i : Bool) := if i then W₁ else W₀
@@ -133,7 +141,9 @@ theorem exists_saddle_minimum_aligned_coordinates {f : M → ℝ}
       x i ∈ e.source ∧ e.source ⊆ (χ i).target ∩ W i ∧
         (∀ y ∈ e.source, (e y).im = f y) ∧
         ∀ y, (e y).re = ℓ ((χ i).symm y - (χ i).symm (x i)) := by
-    obtain ⟨_, ℓ, _, e, _, hxe, _, heW, _, hef, _, hel, _⟩ := hends i
+    obtain ⟨_, ℓ, _, e, hends⟩ := hends i
+    obtain ⟨_, hxe, _, heW, hends⟩ := hends
+    obtain ⟨_, hef, _, hel, _⟩ := hends
     exact ⟨ℓ, e, hxe, heW, hef, hel⟩
   choose ℓ e hxe heW hef hel using he_exists
   let c := κ.trans Complex.equivRealProdCLM.symm.toDiffeomorph.toPartialDiffeomorph
@@ -190,8 +200,12 @@ theorem exists_saddle_minimum_aligned_coordinates {f : M → ℝ}
           ∀ s ∈ Icc (s₀ - η) (s₀ + η), d (s, if i then 1 else 0) ∈ V) ∧
         ∃ K : Set M, IsCompact K ∧ K ⊆ d.target ∩ (χ i).target ∩ (W i) ∧
           ∀ t y, y ∉ K → Φ t y = y ∧ (Φ t).symm y = y := by
-    obtain ⟨R, Φ, hRi, hΦ, hΦi, hΦ0, hΦf, hΦx,
-      ⟨V, hV, hxV, hVs, hmatch⟩, K, hK, hKs, hfix⟩ := hCends i
+    obtain ⟨R, Φ, hRi, hΦ, hCends⟩ := hCends i
+    obtain ⟨hΦi, hΦ0, hΦf, hΦx, hCends⟩ := hCends
+    obtain ⟨hVpart, hCends⟩ := hCends
+    obtain ⟨V, hV, hxV, hVpart⟩ := hVpart
+    obtain ⟨hVs, hmatch⟩ := hVpart
+    obtain ⟨K, hK, hKs, hfix⟩ := hCends
     have hWin : W i ⊆ W₀ ∪ W₁ := by
       cases i
       · exact subset_union_left
@@ -277,10 +291,13 @@ theorem exists_saddle_minimum_aligned_coordinates {f : M → ℝ}
   refine ⟨D, hDi, hCs, hCf, hCimage, η₀, hη₀, hηδ₀,
     fun z hz => hds ⟨hsub hz.1, hz.2⟩, hκsmall, hCsmall, ?_⟩
   intro i
-  obtain ⟨ℓi, ei, Ri, Φi, hxi, hei, hfi, hli, hRi, hΦi, hΦii,
-    hΦ0i, hΦfi, hΦfixi, hΦsourcei, hΦnormali,
-    ⟨Vi, hVi, hxVi, hVsi, hmatchi, hsmalli⟩, Ki, hKi, hKsi, hfixi⟩ :=
-      (haux i).choose_spec.2.2
+  obtain ⟨ℓi, ei, Ri, Φi, hfinal⟩ := (haux i).choose_spec.2.2
+  obtain ⟨hxi, hei, hfi, hli, hfinal⟩ := hfinal
+  obtain ⟨hRi, hΦi, hΦii, hΦ0i, hfinal⟩ := hfinal
+  obtain ⟨hΦfi, hΦfixi, hΦsourcei, hΦnormali, hfinal⟩ := hfinal
+  obtain ⟨hVfinal, Ki, hKi, hKsi, hfixi⟩ := hfinal
+  obtain ⟨Vi, hVi, hxVi, hVfinal⟩ := hVfinal
+  obtain ⟨hVsi, hmatchi, hsmalli⟩ := hVfinal
   exact ⟨ℓi, ei, Ri, Φi, hxi, hei, hfi, hli, hRi, hΦi, hΦii,
     hΦ0i, hΦfi, hΦfixi, hΦsourcei, hΦnormali,
     ⟨Vi, hVi, hxVi, hVsi, hmatchi, fun s hs => hsmalli s (hsubend i hs)⟩,

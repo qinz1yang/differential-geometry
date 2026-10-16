@@ -72,17 +72,29 @@ theorem exists_scalar_lower_bound_of_cap_window_trace_late_P6LL :
   obtain ⟨c₀, hc₀, hscalar₀⟩ := exists_standard_scalar_lower_bound
   refine ⟨c₀ / 2, by positivity, fun Θ hΘ hΘ1 C => ?_⟩
   obtain ⟨eta, heta, hlower⟩ := exists_uniform_standard_metric_scalar_lower_comparison Θ hΘ.le hΘ1
-  obtain ⟨P, Creset, Cbirth, -, -, hCbirth, hbridge⟩ :=
+  obtain ⟨_, _, Cbirth, hPC⟩ :=
     exists_standard_comparison_of_cap_window_trace_late_P6LL.{u} Θ C hΘ hΘ1
+  have hCbirth := hPC.2.2.1
+  have hbridge := hPC.2.2.2
   refine ⟨Cbirth, hCbirth, fun D hD => ?_⟩
   obtain ⟨R, hDR, m₀, hm₀, ζ₀, δ₀, hζ₀, hζhalf, hδ₀, hwindow⟩ := hbridge D eta eta hD heta heta 2
   refine ⟨R, hDR, m₀, hm₀, ζ₀, δ₀, hζ₀, hζhalf, hδ₀, ?_⟩
   intro H p T₀ records hcan hRp hmp hζp pF recordsF δbound hdelta hδb qcan a₀ θcap hqcan hθ hHI
     hlow k s Gk hGk hderiv t hkt hts hcur j hj hl y A b x hanchor hage hxD hbirth haq
-  rcases hwindow H records hcan hRp hmp hζp recordsF δbound hdelta hδb qcan a₀ θcap hqcan hθ hHI
-      hlow k s Gk hGk hderiv t hkt hts hcur j hj hl y A b x hanchor hage hxD hbirth haq with
-    ⟨G, L, _, _, hL, _, _, _, _, _, _, _, z, _, hy, Ξ, _, _, hΞmark, hΞ, gflow, S, _, hS2,
-      _, _, hS5, _, _, Q, _, hclose⟩
+  haveI : IsManifold ThreeModel 1 (H.stage k).Carrier :=
+    IsManifold.of_le (I := ThreeModel) (M := (H.stage k).Carrier) (n := ∞) (by decide)
+  obtain ⟨G, L, hGL⟩ := hwindow H records hcan hRp hmp hζp recordsF δbound hdelta hδb qcan a₀ θcap
+    hqcan hθ hHI hlow k s Gk hGk hderiv t hkt hts hcur j hj hl y A b x hanchor hage hxD hbirth haq
+  have hL := hGL.2.2.1
+  obtain ⟨_, _, _, _, _, hWD⟩ := hGL.2.2.2
+  obtain ⟨_, z, _, hy, hZ⟩ := hWD.2
+  obtain ⟨Ξ, hΞD⟩ := hZ
+  have hΞmark := hΞD.2.2.1
+  obtain ⟨hΞ, gflow, S, hSD⟩ := hΞD.2.2.2
+  have hS2 := hSD.2.1
+  have hS5 := hSD.2.2.2.2.1
+  obtain ⟨Q, hQD⟩ := hSD.2.2.2.2.2.2.2
+  have hclose := hQD.2
   set q := ((records j hj).static b).neck.scale with hqdef
   have hq : 0 < q := ((records j hj).static b).neck.scale_pos
   have hjt : H.time j.succ < t := (H.time_strictMono.monotone hl).trans_lt hkt
@@ -90,7 +102,8 @@ theorem exists_scalar_lower_bound_of_cap_window_trace_late_P6LL :
   have hT0 : 0 ≤ T := mul_nonneg hq.le (sub_nonneg.mpr hjt.le)
   have hTΘ : T ≤ Θ := by
     have h1 : q * (t - H.time j.succ) ≤ q * (θcap * q⁻¹) := mul_le_mul_of_nonneg_left hage hq.le
-    have h2 : q * (θcap * q⁻¹) = θcap := by field_simp
+    have h2 : q * (θcap * q⁻¹) = θcap := by
+      rw [mul_left_comm q θcap _, mul_inv_cancel₀ hq.ne', mul_one]
     linarith only [h1, h2, hTdef, hθ]
   have hTmem : T ∈ Icc 0 Θ := ⟨hT0, hTΘ⟩
   have hclT := (hclose T ⟨hT0, le_rfl⟩).2
@@ -117,10 +130,16 @@ theorem exists_scalar_lower_bound_of_cap_window_trace_late_P6LL :
   have h1T : 0 < 1 - T := by linarith only [hTΘ, hΘ1]
   have hG : Gk.flow.scalar t y = q * metricScalarAt (S.base.metric T) z := by
     rw [hscalarT, ← mul_assoc, mul_inv_cancel₀ hq.ne', one_mul]
-  have hdiv : c₀ / (1 - T) / 2 * (1 - T) = c₀ / 2 := by field_simp
+  have hdiv : c₀ / (1 - T) / 2 * (1 - T) = c₀ / 2 := by
+    rw [div_div, mul_comm (1 - T) 2, div_mul_eq_mul_div, mul_div_mul_right _ _ h1T.ne']
+  have h3 : c₀ / 2 ≤ metricScalarAt (S.base.metric T) z * (1 - T) := by
+    have h := mul_le_mul_of_nonneg_right hRS h1T.le
+    rwa [hdiv] at h
   rw [hG]
-  have h3 := mul_le_mul_of_nonneg_left hRS (mul_nonneg hq.le h1T.le)
-  nlinarith only [h3, hdiv, hq]
+  calc c₀ / 2 * q
+      ≤ (metricScalarAt (S.base.metric T) z * (1 - T)) * q :=
+        mul_le_mul_of_nonneg_right h3 hq.le
+    _ = (1 - T) * (q * metricScalarAt (S.base.metric T) z) := by ring
 
 /-- **`_P6LL`**：`TracedRegionOrCapWindow:111`（cap window age bound）的 late-records + hybrid 副本。 -/
 theorem exists_capWindow_age_bound_of_scalar_le_along_trace_late_P6LL :
@@ -202,6 +221,9 @@ theorem exists_capWindow_age_bound_of_scalar_le_along_trace_late_P6LL :
     rw [hk, hτeq]
   let v : Icc (0 : ℝ) H.toHistory.horizon :=
     ⟨t', (H.toHistory.time_nonneg _).trans hTjt'.le, ht't.le.trans t.2.2⟩
+  haveI : IsManifold ThreeModel 1 (H.toHistory.stage (H.toHistory.activeStage v)).Carrier :=
+    IsManifold.of_le (I := ThreeModel)
+      (M := (H.toHistory.stage (H.toHistory.activeStage v)).Carrier) (n := ∞) (by decide)
   have hjv : j.succ ≤ H.toHistory.activeStage v := H.toHistory.le_activeStage v j.succ hTjt'.le
   have hvt : v ≤ t := ht't.le
   have hkt := H.toHistory.activeStage_mono hvt
@@ -212,6 +234,7 @@ theorem exists_capWindow_age_bound_of_scalar_le_along_trace_late_P6LL :
   have hB := hB H records hcan hRp hmp hζp recordsF δbound hdelta hδb qcan a₀ τ hqcan
     hτΘ.le hHI hlow
   have hslab (k : Fin (H.eventCount + 1)) (hk : k = H.toHistory.activeStage v)
+      [IsManifold ThreeModel 1 (H.stage k).Carrier]
       (s : ℝ) (Gk : (H.stage k).IncomingSlab (H.time k) s)
       (hGk : Gk.flow.base.metric (H.time k) = H.initialMetric k)
       (hder : H.EventSlabsDerivative C qcan k) (hs : t' < s)
@@ -247,6 +270,9 @@ theorem exists_capWindow_age_bound_of_scalar_le_along_trace_late_P6LL :
           C qcan t' :=
         ((H.finalSlab hlt).restrictIncoming le_rfl hlt le_rfl).derivativeBoundBefore_mono
           ht't.le (hfinal hlt htl)
+      haveI : IsManifold ThreeModel 1 (H.stage (Fin.last H.eventCount)).Carrier :=
+        IsManifold.of_le (I := ThreeModel) (M := (H.stage (Fin.last H.eventCount)).Carrier)
+          (n := ∞) (by decide)
       apply hslab (Fin.last H.eventCount) hk.symm H.horizon
         ((H.finalSlab hlt).restrictIncoming le_rfl hlt le_rfl) (H.final_initial hlt) hder
         (ht't.trans_le t.2.2) hdbb
@@ -264,6 +290,9 @@ theorem exists_capWindow_age_bound_of_scalar_le_along_trace_late_P6LL :
         · exact (H.toHistory.event i).incoming.derivativeBoundBefore_mono ht't.le
             (hcurrent i heq)
         · exact (H.toHistory.event i).incoming.derivativeBoundBefore_mono hti.le (hslabs i hlt)
+      haveI : IsManifold ThreeModel 1 (H.stage i.castSucc).Carrier :=
+        IsManifold.of_le (I := ThreeModel) (M := (H.stage i.castSucc).Carrier) (n := ∞)
+          (by decide)
       apply hslab i.castSucc hi (H.time i.succ) (H.toHistory.event i).incoming
         (H.event_initial i) hder hti hdbb
       intro z

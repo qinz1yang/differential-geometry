@@ -155,9 +155,28 @@ theorem exists_normalized_nonnegative_parabolic_historical_footprint_flow_limit
   have hspin := hex.choose_spec.choose_spec.choose_spec.2.1
   have hrest := hex.choose_spec.choose_spec.choose_spec.2.2
   refine ⟨p, G, S, hstat, hspin, ?_⟩
-  obtain ⟨B, hB, hjets, phi, hphi, Q, top, charts, hman, hT2, hSecond,
-    gQ, V, q0, Φ, G0, hVcompact, hqV, hsource, hbase, hcapture, himage,
-    hmetric0, hconv0, L, hL, hLmetric, hLzero, rho, hrho, g, hg0, hflow, hnonnegative, hconv⟩ := hrest
+  obtain ⟨B, hrest1⟩ := hrest
+  refine ⟨B, ?_⟩
+  obtain ⟨hB, hrest2⟩ := hrest1
+  refine ⟨hB, ?_⟩
+  obtain ⟨hjets, hrest3⟩ := hrest2
+  refine ⟨hjets, ?_⟩
+  obtain ⟨phi, hrest4⟩ := hrest3
+  refine ⟨phi, ?_⟩
+  obtain ⟨hphi, hrest5⟩ := hrest4
+  refine ⟨hphi, ?_⟩
+  obtain ⟨Q, hrest6⟩ := hrest5
+  refine ⟨Q, ?_⟩
+  obtain ⟨top, hrest7⟩ := hrest6
+  refine ⟨top, ?_⟩
+  obtain ⟨charts, hrest8⟩ := hrest7
+  refine ⟨charts, ?_⟩
+  obtain ⟨hman, hrest9⟩ := hrest8
+  refine ⟨hman, ?_⟩
+  obtain ⟨hT2, hrest10⟩ := hrest9
+  refine ⟨hT2, ?_⟩
+  obtain ⟨hSecond, hrest11⟩ := hrest10
+  refine ⟨hSecond, ?_⟩
   let := top
   let := charts
   let := hman
@@ -165,8 +184,49 @@ theorem exists_normalized_nonnegative_parabolic_historical_footprint_flow_limit
   let := hSecond
   let _ : LocallyCompactSpace Q := ChartedSpace.locallyCompactSpace ThreeSpace Q
   let _ : SigmaCompactSpace Q := sigmaCompactSpace_of_locallyCompact_secondCountable
+  obtain ⟨gQ, hrest12⟩ := hrest11
+  refine ⟨gQ, ?_⟩
+  obtain ⟨V, hrest13⟩ := hrest12
+  refine ⟨V, ?_⟩
   let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
+  obtain ⟨q0, hrest14⟩ := hrest13
+  refine ⟨q0, ?_⟩
+  obtain ⟨Φ, hrest15⟩ := hrest14
+  refine ⟨Φ, ?_⟩
+  obtain ⟨G0, hrest16⟩ := hrest15
+  refine ⟨G0, ?_⟩
+  obtain ⟨hVcompact, hrest17⟩ := hrest16
+  refine ⟨hVcompact, ?_⟩
+  obtain ⟨hqV, hrest18⟩ := hrest17
+  refine ⟨hqV, ?_⟩
+  obtain ⟨hsource, hrest19⟩ := hrest18
+  refine ⟨hsource, ?_⟩
+  obtain ⟨hbase, hrest20⟩ := hrest19
+  refine ⟨hbase, ?_⟩
+  obtain ⟨hcapture, hrest21⟩ := hrest20
+  refine ⟨hcapture, ?_⟩
+  obtain ⟨himage, hrest22⟩ := hrest21
+  refine ⟨himage, ?_⟩
+  obtain ⟨hmetric0, hrest23⟩ := hrest22
+  refine ⟨hmetric0, ?_⟩
+  obtain ⟨hconv0, hrest24⟩ := hrest23
+  refine ⟨hconv0, ?_⟩
+  obtain ⟨L, hrest25⟩ := hrest24
+  refine ⟨L, ?_⟩
+  obtain ⟨hL, hrest26⟩ := hrest25
+  refine ⟨hL, ?_⟩
+  obtain ⟨hLmetric, hrest27⟩ := hrest26
+  refine ⟨hLmetric, ?_⟩
+  obtain ⟨hLzero, hrest28⟩ := hrest27
+  refine ⟨hLzero, ?_⟩
+  obtain ⟨rho, hrest29⟩ := hrest28
+  refine ⟨rho, ?_⟩
+  obtain ⟨hrho, hrest30⟩ := hrest29
+  refine ⟨hrho, ?_⟩
+  obtain ⟨g, hrest31⟩ := hrest30
+  refine ⟨g, ?_⟩
+  obtain ⟨hg0, hflow, hnonnegative, hconv⟩ := hrest31
   have hVsource (n : ℕ) : (V : Set Q) ⊆ (Φ n).source :=
     subset_closure.trans (hsource n)
   have hnormalized : ∀ hqV : q0 ∈ V, metricScalarAt (g 0) ⟨q0, hqV⟩ = 1 := by
@@ -183,9 +243,6 @@ theorem exists_normalized_nonnegative_parabolic_historical_footprint_flow_limit
       obtain ⟨N0, hN0⟩ := hconv K hK m ε hε
       exact ⟨N0, fun n hn => hN0 n hn 0
         ⟨neg_nonpos.mpr (div_nonneg hθ.le (by norm_num)), le_rfl⟩⟩
-  exact ⟨B, hB, hjets, phi, hphi, Q, top, charts, hman, hT2, hSecond,
-    gQ, V, q0, Φ, G0, hVcompact, hqV, hsource, hbase, hcapture, himage,
-    hmetric0, hconv0, L, hL, hLmetric, hLzero, rho, hrho, g, hg0, hflow,
-    hnormalized, hnonnegative, hconv⟩
+  exact ⟨hg0, hflow, hnormalized, hnonnegative, hconv⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

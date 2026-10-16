@@ -147,14 +147,17 @@ theorem exists_lp_weak_gradient_source_spatial_derivative
       ContDiffOn ℝ (⊤ : ℕ∞) (fun p => fderiv ℝ f p v) (D.regular ×ˢ O) :=
     (hf.fderiv_of_isOpen (D.regular_isOpen.prod hO) (by simp)).clm_apply contDiffOn_const
   have hB (k i j) : ContDiffOn ℝ (⊤ : ℕ∞) (B k i j) (D.regular ×ˢ O) :=
-    hd _ (hA i j) _
-  have hC (k i j) : ContDiffOn ℝ (⊤ : ℕ∞) (C k i j) (D.regular ×ˢ O) := hd _ (hB k i j) _
-  have hr (k) : ContDiffOn ℝ (⊤ : ℕ∞) (r k) (D.regular ×ˢ O) := hd _ hρ _
-  have hs (k) : ContDiffOn ℝ (⊤ : ℕ∞) (s k) (D.regular ×ˢ O) := hd _ (hr k) _
+    hd (A i j) (hA i j) (0, EuclideanSpace.single k 1)
+  have hC (k i j) : ContDiffOn ℝ (⊤ : ℕ∞) (C k i j) (D.regular ×ˢ O) :=
+    hd (B k i j) (hB k i j) (0, EuclideanSpace.single j 1)
+  have hr (k) : ContDiffOn ℝ (⊤ : ℕ∞) (r k) (D.regular ×ˢ O) :=
+    hd ρ hρ (0, EuclideanSpace.single k 1)
+  have hs (k) : ContDiffOn ℝ (⊤ : ℕ∞) (s k) (D.regular ×ˢ O) := hd (r k) (hr k) (1, 0)
   have hlift (f : ℝ × EuStd → ℝ) (hf : ContinuousOn f (D.regular ×ˢ O)) : MemLp f ∞ ν := by
-    have hm := (hf.mono (Set.prod_mono hreg hΩs)).memLp_top_of_subset_isCompact
-      (isCompact_Icc.prod hΩc) (measurableSet_Icc.prod hΩ.measurableSet)
-      (Set.prod_mono Subset.rfl subset_closure) (μ := (volume : Measure ℝ).prod volume)
+    have hm : MemLp f ∞ (((volume : Measure ℝ).prod volume).restrict (Icc a b ×ˢ Ω)) :=
+      (hf.mono (Set.prod_mono hreg hΩs)).memLp_top_of_subset_isCompact
+        (isCompact_Icc.prod hΩc) (measurableSet_Icc.prod hΩ.measurableSet)
+        (Set.prod_mono Subset.rfl subset_closure) (μ := (volume : Measure ℝ).prod volume)
     rw [← Measure.prod_restrict] at hm
     exact hm
   let ι := ((Fin (Module.finrank ℝ EuN) × Fin (Module.finrank ℝ EuN)) ⊕
@@ -199,9 +202,21 @@ theorem exists_lp_weak_gradient_source_spatial_derivative
     (hsource k).trans (Filter.Eventually.of_forall fun p =>
       weak_gradient_source_sum (B k) (C k) (r k) (s k)
         H K (DF k) R U (fun F => F p) p)
-  obtain ⟨DS, hDS, hDSformula, _⟩ :=
+  have hproducer :
+      ∃ DS : Fin (Module.finrank ℝ EuN) → Fin (Module.finrank ℝ EuN) → Lp ℝ 2 ν,
+        (∀ k l, ∀ᵐ t ∂volume.restrict (Icc a b), DeGiorgi.HasWeakPartialDeriv l
+          (fun x => DS k l (t, x)) (fun x => S k (t, x)) Ω) ∧
+        (∀ k l, DS k l =ᵐ[ν] fun p => ∑ i : ι,
+          (Q k i p * DY k i l p +
+            fderiv ℝ (fun x => Q k i (p.1, x)) p.2
+              (EuclideanSpace.single l 1) * Y k i p)) ∧
+        (∀ k l, ‖DS k l‖ ≤ ∑ i : ι,
+          (lpNorm (Q k i) ∞ ν * ‖DY k i l‖ +
+            lpNorm (fun p => fderiv ℝ (fun x => Q k i (p.1, x)) p.2
+              (EuclideanSpace.single l 1)) ∞ ν * ‖Y k i‖)) :=
     Sobolev.Euclidean.exists_lp_spatial_weak_partials_of_ae_eq_finite_sum_family
       hΩ S Y DY Q hQ hDQ hQslice hY hSsum
+  obtain ⟨DS, hDS, hDSformula, _⟩ := hproducer
   refine ⟨DS, hDS, ?_⟩
   intro k l
   exact (hDSformula k l).trans (Filter.Eventually.of_forall fun p =>

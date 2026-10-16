@@ -63,6 +63,7 @@ private theorem intrinsicJacobi_endpoint_deriv_le
     g.inner (γ L) (covDerivAlong (I := I) g γ J L) (J L) ≤
       g.inner (γ L) (J L) (J L) / L := by
   classical
+  letI : TopologicalSpace (TotalSpace E (TangentSpace I : M → Type _)) := inferInstance
   dsimp only
   let γ := intrinsicGeodesic (I := I) g hEnorm p u
   let J := intrinsicJacobi (I := I) g hEnorm p u w
@@ -102,7 +103,7 @@ private theorem intrinsicJacobi_endpoint_deriv_le
     have hperp : g.inner (γ L) (J L) (curveVelocity (I := I) γ L) = 0 := by
       rw [g.symm]
       exact intrinsicJacobi_perp_ne (I := I) g hEnorm p u w hL.ne' huw
-    have hlift := perpLift_coeff (I := I) g e J L (by simp) hspeed
+    have hlift := perpLift_coeff (I := I) g e J L (by rw [Fintype.card_fin]) hspeed
       (fun i => hFperp L ⟨hL.le, le_rfl⟩ i) hperp
       (fun i j => hFON L ⟨hL.le, le_rfl⟩ i j)
     have hinner := perpLift_inner (I := I) g e c c L (fun i j => hFON L ⟨hL.le, le_rfl⟩ i j)
@@ -175,6 +176,7 @@ private theorem branchHess_perp_le_of_minimizing
     hessFun (I := I) g (branchRadius (I := I) g B)
         (intrinsicGeodesic (I := I) g hEnorm p (L • u) 1) Y Y ≤
       g.inner (intrinsicGeodesic (I := I) g hEnorm p (L • u) 1) Y Y / L := by
+  letI : TopologicalSpace (TotalSpace E (TangentSpace I : M → Type _)) := inferInstance
   let uL : TangentSpace I p := L • u
   let γ : Real → M := intrinsicGeodesic (I := I) g hEnorm p u
   let γL : Real → M := intrinsicGeodesic (I := I) g hEnorm p uL
@@ -401,6 +403,7 @@ theorem branchHess_le_of_minimizing_of_sectional_curvature_nonnegative
     hessFun (I := I) g (branchRadius (I := I) g B)
         (intrinsicGeodesic (I := I) g hEnorm p (L • u) 1) Y Y ≤
       g.inner (intrinsicGeodesic (I := I) g hEnorm p (L • u) 1) Y Y / L := by
+  letI : TopologicalSpace (TotalSpace E (TangentSpace I : M → Type _)) := inferInstance
   let v : TangentSpace I p := L • u
   let γ : Real → M := intrinsicGeodesic (I := I) g hEnorm p v
   let q : M := γ 1

@@ -201,15 +201,16 @@ theorem false_of_top_routeW_WA' {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F
         obtain ⟨η, hη, hd⟩ := hRt t₀ (hTs.trans ht₀) (hT₃.trans ht₀) hE ε hε
         exact ⟨η, hη, fun s hs hlo hhi => hd s (hTs.trans hs) hlo hhi⟩) ε hε
   · rintro t ⟨ht, hE⟩
-    obtain ⟨I, D, Gw, Φ, hI, htI, hG, hD, hG₀, hder, hΦ, hΦ₀, hι, hbdry⟩ :=
+    obtain ⟨I, D, Gw, Φ, hrest⟩ :=
       hB t (hTs.trans ht) (hT₂.trans ht) hE
     obtain ⟨ρ, hρ, hreg, -, -, γU, q, hγ, hsm, hMor, hrange, -, -, -, hweak, hloc⟩ :=
       hHC T hT₀' t ht
     exact morreyAreaS_barrier_of_confined_morrey_HC_deg_DV H M.exterior.region T γ ht
-      (zero_le_one.trans (hT1.trans ht)) hI htI hG hD hG₀ hΦ hΦ₀
-      (fun t' ht' hT' => hι t' ht' (hTs.trans hT'))
-      hder a ha ρ hρ hreg γU q hγ hsm hMor hrange hloc
-      (hbdry a ha ρ hρ hreg γU q hγ hsm hMor hrange hweak hloc)
+      (zero_le_one.trans (hT1.trans ht)) hrest.1 hrest.2.1 hrest.2.2.1 hrest.2.2.2.1 hrest.2.2.2.2.1
+      hrest.2.2.2.2.2.2.1 hrest.2.2.2.2.2.2.2.1
+      (fun t' ht' hT' => hrest.2.2.2.2.2.2.2.2.1 t' ht' (hTs.trans hT'))
+      hrest.2.2.2.2.2.1 a ha ρ hρ hreg γU q hγ hsm hMor hrange hloc
+      (hrest.2.2.2.2.2.2.2.2.2 a ha ρ hρ hreg γU q hγ hsm hMor hrange hweak hloc)
 
 end Top
 

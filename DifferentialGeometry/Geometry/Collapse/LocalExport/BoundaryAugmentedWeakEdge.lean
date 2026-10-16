@@ -89,8 +89,7 @@ theorem weakEdgeBlockOn_eq_BAUGA (x : X) :
       (F.edgeB.smoothing x * F.edgeBMarker_BAUGA x, ρ x * F.edgeBMarker_BAUGA x) := by
   have h := (hρ x).ne'
   unfold weakEdgeBlockOn_BAUGA edgeBHeight_BAUGA
-  congr 1
-  field_simp
+  rw [mul_comm (ρ x) (F.edgeB.smoothing x / ρ x), div_mul_cancel₀ _ h]
 
 theorem continuous_edgeBHeight_BAUGA : Continuous F.edgeBHeight_BAUGA :=
   F.edgeB.lipschitz_smoothing.continuous.div F.contMDiff_scale.continuous fun x => (hρ x).ne'
@@ -121,7 +120,7 @@ theorem contMDiff_edgeBSum_BAUGA (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1
 /-- Where the `edgeB` cutoff sum is at least `1/2`, some actual `edgeB` cutoff is nonzero. -/
 theorem exists_edgeB_cutoff_ne_zero_of_half_le_BAUGA {x : X} (hx : 1 / 2 ≤ F.edgeBSum_BAUGA x) :
     ∃ j ∈ F.edgeB.centres, F.edgeB.cutoff_BAUGA j x ≠ 0 := by
-  have hne : F.edgeBSum_BAUGA x ≠ 0 := by linarith
+  have hne : F.edgeBSum_BAUGA x ≠ 0 := by linarith only [hx]
   obtain ⟨j, -, hj⟩ := Finset.exists_ne_zero_of_sum_ne_zero hne
   exact ⟨j.1, (Set.Finite.mem_toFinset _).mp j.2, hj⟩
 
@@ -131,10 +130,11 @@ theorem mem_edgeBDomain_of_BAUGA (hΔ : 0 < Δ) {j x : X} (hjx : F.edgeB.cutoff_
     x ∈ F.edgeBDomain_BAUGA := by
   obtain ⟨hj, hball, hcoord, -⟩ := F.edgeB.mem_of_cutoff_ne_zero_BAUGA hΔ hjx
   have hrj := hρ j
-  refine ⟨j, hj, ?_, by linarith, by linarith, by linarith⟩
+  refine ⟨j, hj, ?_, by linarith only [hΔ, hcoord], by linarith only [hΔ, h1],
+    by linarith only [hΔ, h2]⟩
   have h := (inv_mul_lt_iff₀ hrj).mp hball
   rw [mem_ball]
-  linarith
+  linarith only [h]
 
 omit [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X] in
 private theorem contMDiff_edgeMarker_of_height_BAUGA
@@ -152,7 +152,7 @@ private theorem contMDiff_edgeMarker_of_height_BAUGA
         cfsRamp lc87EdgeTransition (1 / 2) 1 (cutoffSum y)) =ᶠ[𝓝 x] fun _ => 0 := by
       filter_upwards [hsum.continuous.continuousAt.eventually (gt_mem_nhds hx)] with y hy
       rw [cfsRamp_eq_zero (fun y hy => lc87EdgeTransition_eq_zero hy)
-        (by norm_num) hy.le, mul_zero]
+        (by norm_num1) hy.le, mul_zero]
     exact contMDiffAt_const.congr_of_eventuallyEq h0
   have hx' : 1 / 2 ≤ cutoffSum x := not_lt.mp hx
   have hcont : Continuous fun y => height y / scale := hheight.div_const scale
@@ -207,14 +207,14 @@ theorem edgeBMarker_ne_zero_BAUGA (hΔ : 0 < Δ) {x : X} (hx : F.edgeBMarker_BAU
     apply hH
     refine cgpEdgeH_eq_zero_of_le ?_
     rw [div_le_iff₀ hΔ]
-    linarith [not_le.mp hlt]
+    linarith only [hΔ, not_le.mp hlt]
   · by_contra hlt
     apply hH
     refine cgpEdgeH_eq_zero_of_ge ?_
     rw [le_div_iff₀ hΔ]
-    linarith [not_le.mp hlt]
+    linarith only [hΔ, not_le.mp hlt]
   · by_contra hlt
-    exact hR (cfsRamp_eq_zero (fun y hy => lc87EdgeTransition_eq_zero hy) (by norm_num)
+    exact hR (cfsRamp_eq_zero (fun y hy => lc87EdgeTransition_eq_zero hy) (by norm_num1)
       (not_le.mp hlt).le)
 
 /-- The closed support of `z_{E'}` lies in the open collar domain of the revised edge charts. -/
@@ -259,14 +259,15 @@ theorem tsupport_edgeBMarker_subset_region_BAUGA (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
   obtain ⟨j, hj, hxj⟩ := mem_iUnion₂.mp
     (F.tsupport_edgeBMarker_subset_closedBalls_BAUGA hΛ hΔ hμ hτ hΔΛ hx)
   refine F.edgeB_domain j hj (closedBall_subset_ball ?_ hxj)
-  have := mul_pos hΔ (hρ j)
-  nlinarith
+  exact mul_lt_mul_of_pos_right (by linarith only [hΔ]) (hρ j)
 
 theorem edgeBMarker_mem_Icc_BAUGA (x : X) : F.edgeBMarker_BAUGA x ∈ Icc (0 : ℝ) 1 := by
   have h1 := cgpEdgeH_mem_Icc (F.edgeBHeight_BAUGA x / Δ)
   have h2 := cfsRamp_mem_Icc lc87EdgeTransition_mem_Icc (1 / 2) 1 (F.edgeBSum_BAUGA x)
   rw [edgeBMarker_BAUGA]
-  constructor <;> nlinarith [h1.1, h1.2, h2.1, h2.2]
+  constructor
+  · exact mul_nonneg h1.1 h2.1
+  · exact (mul_le_mul_of_nonneg_right h1.2 h2.1).trans (by rw [one_mul]; exact h2.2)
 
 /-- The weak-edge block (WB) is smooth on the carrier. -/
 theorem contMDiff_weakEdgeBlockOn_BAUGA (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
@@ -327,7 +328,7 @@ theorem contMDiff_weakEdgeBlockW_BAUGA :
   let _ := inducedMetricSpace ĝ
   intro _ F hΛ hΔ hμ hτ hΔΛ
   refine contMDiff_extend_zero_of_tsupport_subset_distanceToBoundary_BAUGA g
-    (c := 10) (by norm_num) ?_ (F.contMDiff_weakEdgeBlockOn_BAUGA hΛ hΔ hμ hτ hΔΛ)
+    (c := 10) (by norm_num1) ?_ (F.contMDiff_weakEdgeBlockOn_BAUGA hΛ hΔ hμ hτ hΔΛ)
   intro x hx
   have h : ENNReal.ofReal 10 < distanceToBoundary W g x :=
     F.tsupport_edgeBMarker_subset_region_BAUGA hΛ hΔ hμ hτ hΔΛ

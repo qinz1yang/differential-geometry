@@ -246,6 +246,8 @@ theorem roundSphereShrinkFlow_curvature_bound :
       ∃ C : ℝ, ∀ t ∈ Set.Icc a b, ∀ x : RoundSphereShrinkSpace,
         Tensor0SBundle.normSq0S (I := 𝓡 3) (roundSphereShrinkFlow.S.base.metric t) x 4
           (roundSphereShrinkFlow.S.base.rm04 t x) ≤ C := by
+  haveI : IsManifold (𝓡 3) (∞ : WithTop ℕ∞) RoundSphereShrinkSpace := inferInstance
+  haveI : T2Space RoundSphereShrinkSpace := inferInstance
   intro a b hab
   by_cases hle : a ≤ b
   · have hble : b ≤ 0 := by
@@ -271,21 +273,17 @@ theorem roundSphereShrinkFlow_curvature_bound :
           roundSphereShrinkFlowComplete roundSphereShrinkFlowSoliton htc]
       simp only [Soliton.canonicalMetric]
       rw [← hPhi]
-    have hboundPhi : Tensor0SBundle.normSq0S (I := 𝓡 3) roundSphereShrinkFlowMetric (Phi x) 4
-        (metricRm04At (I := 𝓡 3) (M := RoundSphereShrinkSpace) roundSphereShrinkFlowMetric
-          (Phi x)) ≤ B ^ 2 := by
-      have hs : Real.sqrt (Tensor0SBundle.normSq0S (I := 𝓡 3) roundSphereShrinkFlowMetric
-          (Phi x) 4 (metricRm04At (I := 𝓡 3) (M := RoundSphereShrinkSpace)
-            roundSphereShrinkFlowMetric (Phi x))) ≤ B := by
-        simpa only [metricRm04_apply] using hB (Phi x) (Set.mem_univ (Phi x))
-      have hnn : 0 ≤ Tensor0SBundle.normSq0S (I := 𝓡 3) roundSphereShrinkFlowMetric (Phi x) 4
-          (metricRm04At (I := 𝓡 3) (M := RoundSphereShrinkSpace) roundSphereShrinkFlowMetric
-            (Phi x)) :=
-        normSq0S_nonneg (I := 𝓡 3) roundSphereShrinkFlowMetric (Phi x) 4 _
-      have hz : (Real.sqrt (Tensor0SBundle.normSq0S (I := 𝓡 3) roundSphereShrinkFlowMetric
-          (Phi x) 4 (metricRm04At (I := 𝓡 3) (M := RoundSphereShrinkSpace)
-            roundSphereShrinkFlowMetric (Phi x)))) ^ 2 ≤ B ^ 2 := by
-        simpa only [pow_two] using mul_self_le_mul_self (Real.sqrt_nonneg _) hs
+    set N : ℝ := Tensor0SBundle.normSq0S (I := 𝓡 3) roundSphereShrinkFlowMetric (Phi x) 4
+      (metricRm04At (I := 𝓡 3) (M := RoundSphereShrinkSpace) roundSphereShrinkFlowMetric
+        (Phi x)) with hN
+    have hboundPhi : N ≤ B ^ 2 := by
+      have hs : Real.sqrt N ≤ B := by
+        simpa only [hN, metricRm04_apply] using hB (Phi x) (Set.mem_univ (Phi x))
+      have hnn : 0 ≤ N := by
+        rw [hN]
+        exact normSq0S_nonneg (I := 𝓡 3) roundSphereShrinkFlowMetric (Phi x) 4 _
+      have hz : Real.sqrt N ^ 2 ≤ B ^ 2 := by
+        simpa only [pow_two] using mul_self_le_mul_self (Real.sqrt_nonneg N) hs
       rwa [Real.sq_sqrt hnn] at hz
     have hcoef : (1 - 1 * t)⁻¹ ^ 2 ≤ (1 - 1 * b)⁻¹ ^ 2 := by
       have h1 : (1 - 1 * t)⁻¹ ≤ (1 - 1 * b)⁻¹ := by
@@ -293,13 +291,13 @@ theorem roundSphereShrinkFlow_curvature_bound :
         exact one_div_le_one_div_of_le hb0 (by linarith only [ht.2])
       have h2 := mul_self_le_mul_self (inv_nonneg.mpr htpos.le) h1
       simpa only [pow_two] using h2
-    simp only [SolutionFamily.rm04]
-    rw [hmetric, ← Diffeomorph.pullbackMetricCross_eq_pullbackMetric, metricRm04_apply,
-      riemannNormSq_cross, normSq0S_metricRm04At_scaleMetric]
-    calc (1 - 1 * t)⁻¹ ^ 2 * Tensor0SBundle.normSq0S (I := 𝓡 3) roundSphereShrinkFlowMetric
-          (Phi x) 4
-          (metricRm04At (I := 𝓡 3) (M := RoundSphereShrinkSpace) roundSphereShrinkFlowMetric
-            (Phi x))
+    have hmain : Tensor0SBundle.normSq0S (I := 𝓡 3) (roundSphereShrinkFlow.S.base.metric t) x 4
+        (roundSphereShrinkFlow.S.base.rm04 t x) = (1 - 1 * t)⁻¹ ^ 2 * N := by
+      simp only [SolutionFamily.rm04]
+      rw [hmetric, ← Diffeomorph.pullbackMetricCross_eq_pullbackMetric, metricRm04_apply,
+        riemannNormSq_cross, normSq0S_metricRm04At_scaleMetric, hN]
+    rw [hmain]
+    calc (1 - 1 * t)⁻¹ ^ 2 * N
         ≤ (1 - 1 * t)⁻¹ ^ 2 * B ^ 2 := mul_le_mul_of_nonneg_left hboundPhi (sq_nonneg _)
       _ ≤ (1 - 1 * b)⁻¹ ^ 2 * B ^ 2 := mul_le_mul_of_nonneg_right hcoef (sq_nonneg _)
   · refine ⟨0, fun t ht x => ?_⟩

@@ -439,26 +439,8 @@ theorem rawTensorConnLap_intrinsicL2_le_tensorPouSobolevNorm_sq
   classical
   set n := Module.finrank ℝ E with hn_def
   set S : Finset M := chartAtlasPOUFinset (I := I) (M := M) with hS_def
-  have h_bridge_choose :
-      ∀ α : M, ∃ CB : ℝ, 0 ≤ CB ∧
-        ∀ T₀' : SmoothCcTensor g r s,
-          ∀ {b : M},
-            b ∈ tsupport (fun x : M => ((chartAtlasPOU I M α
-                : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
-              chartLeviCivitaGoodSet (I := I) α →
-            riemannianFiberNormSq (I := I) (M := M) g r s b
-                (rawTensorConnLap (I := I) g r s
-                  (fun z : M => T₀'.toSection z) b) ≤
-              CB *
-                (∑ Idx : Fin r → Fin n,
-                  ∑ Jdx : Fin s → Fin n,
-                    ∑ j ∈ Finset.range 3,
-                      ‖iteratedFDeriv ℝ j
-                          (tensorChartComponentRaw (I := I) (M := M) g r s T₀' α Idx Jdx
-                            ∘ (extChartAt I α).symm)
-                          ((extChartAt I α) b)‖ ^ 2) := by
-    intro α
-    exact rawTensorConnLap_riemannianFiberNormSq_le_chartPouSobolevSummand_T0_uniform
+  have h_bridge_choose := fun α : M =>
+    rawTensorConnLap_riemannianFiberNormSq_le_chartPouSobolevSummand_T0_uniform
       (I := I) (M := M) g r s α
   choose CB hCB_nn hCB_le using h_bridge_choose
   set CB_max : ℝ := if hSne : S.Nonempty then S.sup' hSne CB else 1 with hCB_max_def
@@ -484,13 +466,6 @@ theorem rawTensorConnLap_intrinsicL2_le_tensorPouSobolevNorm_sq
     refine mul_nonneg (mul_nonneg hCB_max_nn (NNReal.coe_nonneg _)) ?_
     linarith [perChartDensityCeil_nonneg (I := I) (M := M) g α]
   set D_max : ℝ := if hSne : S.Nonempty then S.sup' hSne D_per_alpha else 1 with hD_max_def
-  have hD_max_nn : 0 ≤ D_max := by
-    rw [hD_max_def]
-    by_cases hSne : S.Nonempty
-    · rw [dite_eq_left hSne]
-      obtain ⟨α₀, hα₀⟩ := hSne
-      exact le_trans (hD_nn α₀) (Finset.le_sup' D_per_alpha hα₀)
-    · rw [dite_eq_right hSne]; linarith
   have hD_α_le_max : ∀ α ∈ S, D_per_alpha α ≤ D_max := by
     intro α hα
     rw [hD_max_def]
@@ -499,12 +474,21 @@ theorem rawTensorConnLap_intrinsicL2_le_tensorPouSobolevNorm_sq
     exact Finset.le_sup' D_per_alpha hα
   refine ⟨ENNReal.ofReal D_max, ENNReal.ofReal_ne_top, ?_⟩
   intro T₀
+  let chartSum : M → ℝ≥0∞ := fun α =>
+          ∑ IJ : (Fin r → Fin n) × (Fin s → Fin n),
+            ∑ j ∈ Finset.range 3,
+              ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+                ENNReal.ofReal
+                  (((chartAtlasPOU I M α : M → ℝ)
+                      ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
+                    ‖iteratedFDeriv ℝ j
+                        (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α IJ.1 IJ.2
+                          ∘ (extChartAt I α).symm)
+                        ((toEuclidean (E := E)).symm y)‖ ^ 2)
   set F : M → ℝ := fun b =>
     riemannianFiberNormSq (I := I) (M := M) g r s b
       (rawTensorConnLap (I := I) g r s
         (fun z : M => T₀.toSection z) b) with hF_def
-  have hF_nn : ∀ b, 0 ≤ F b := fun b =>
-    riemannianFiberNormSq_nonneg (I := I) (M := M) g r s b _
   have hpou_sum : ∀ b : M,
       ∑ α ∈ S, (chartAtlasPOU I M α : M → ℝ) b = 1 := by
     intro b
@@ -654,18 +638,7 @@ theorem rawTensorConnLap_intrinsicL2_le_tensorPouSobolevNorm_sq
   have h_per_α_int : ∀ α ∈ S,
       ∫⁻ b, H_alpha α b
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) ≤
-        ENNReal.ofReal D_max *
-          ∑ IJ : (Fin r → Fin n) × (Fin s → Fin n),
-            ∑ j ∈ Finset.range 3,
-              ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-                ENNReal.ofReal
-                  (((chartAtlasPOU I M α : M → ℝ)
-                      ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-                    ‖iteratedFDeriv ℝ j
-                        (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α IJ.1 IJ.2
-                          ∘ (extChartAt I α).symm)
-                        ((toEuclidean (E := E)).symm y)‖ ^ 2)
-                ∂(volume : Measure EuclN) := by
+        ENNReal.ofReal D_max * chartSum α := by
     intro α hα
     have h_use := per_alpha_measurable_lintegral_le
       (I := I) (M := M) g r s α CB_max hCB_max_nn T₀
@@ -674,62 +647,11 @@ theorem rawTensorConnLap_intrinsicL2_le_tensorPouSobolevNorm_sq
   have h_sum_per_α :
       ∑ α ∈ S, ∫⁻ b, H_alpha α b
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) ≤
-      ∑ α ∈ S,
-        ENNReal.ofReal D_max *
-          ∑ IJ : (Fin r → Fin n) × (Fin s → Fin n),
-            ∑ j ∈ Finset.range 3,
-              ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-                ENNReal.ofReal
-                  (((chartAtlasPOU I M α : M → ℝ)
-                      ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-                    ‖iteratedFDeriv ℝ j
-                        (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α IJ.1 IJ.2
-                          ∘ (extChartAt I α).symm)
-                        ((toEuclidean (E := E)).symm y)‖ ^ 2)
-                ∂(volume : Measure EuclN) :=
+      ∑ α ∈ S, ENNReal.ofReal D_max * chartSum α :=
     Finset.sum_le_sum h_per_α_int
-  have h_pull :
-      ∑ α ∈ S,
-        ENNReal.ofReal D_max *
-          ∑ IJ : (Fin r → Fin n) × (Fin s → Fin n),
-            ∑ j ∈ Finset.range 3,
-              ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-                ENNReal.ofReal
-                  (((chartAtlasPOU I M α : M → ℝ)
-                      ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-                    ‖iteratedFDeriv ℝ j
-                        (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α IJ.1 IJ.2
-                          ∘ (extChartAt I α).symm)
-                        ((toEuclidean (E := E)).symm y)‖ ^ 2)
-                ∂(volume : Measure EuclN) =
-      ENNReal.ofReal D_max *
-        ∑ α ∈ S,
-          ∑ IJ : (Fin r → Fin n) × (Fin s → Fin n),
-            ∑ j ∈ Finset.range 3,
-              ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-                ENNReal.ofReal
-                  (((chartAtlasPOU I M α : M → ℝ)
-                      ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-                    ‖iteratedFDeriv ℝ j
-                        (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α IJ.1 IJ.2
-                          ∘ (extChartAt I α).symm)
-                        ((toEuclidean (E := E)).symm y)‖ ^ 2)
-                ∂(volume : Measure EuclN) := by
-    rw [Finset.mul_sum]
-  rw [h_pull] at h_sum_per_α
+  rw [← Finset.mul_sum] at h_sum_per_α
   have h_inner_eq :
-      ∑ α ∈ S,
-        ∑ IJ : (Fin r → Fin n) × (Fin s → Fin n),
-          ∑ j ∈ Finset.range 3,
-            ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-              ENNReal.ofReal
-                (((chartAtlasPOU I M α : M → ℝ)
-                    ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-                  ‖iteratedFDeriv ℝ j
-                      (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α IJ.1 IJ.2
-                        ∘ (extChartAt I α).symm)
-                      ((toEuclidean (E := E)).symm y)‖ ^ 2)
-              ∂(volume : Measure EuclN) =
+      ∑ α ∈ S, chartSum α =
         (tensorPouSobolevNorm (I := I) (M := M) g 1 T₀) ^ 2 := by
     rw [tensorPouSobolevNorm_one_sq_eq (I := I) (M := M) g T₀]
     rw [tensorPouSobolevNormSqSum_one_eq_finsetSum (I := I) (M := M) g T₀, ← hS_def]
@@ -750,19 +672,7 @@ theorem rawTensorConnLap_intrinsicL2_le_tensorPouSobolevNorm_sq
             ∂(riemannianVolumeMeasure (I := I) (M := M) g)
       ≤ ∑ α ∈ S, ∫⁻ b, H_alpha α b
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) := h_int_M_le
-    _ ≤ ENNReal.ofReal D_max *
-        ∑ α ∈ S,
-          ∑ IJ : (Fin r → Fin n) × (Fin s → Fin n),
-            ∑ j ∈ Finset.range 3,
-              ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-                ENNReal.ofReal
-                  (((chartAtlasPOU I M α : M → ℝ)
-                      ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-                    ‖iteratedFDeriv ℝ j
-                        (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α IJ.1 IJ.2
-                          ∘ (extChartAt I α).symm)
-                        ((toEuclidean (E := E)).symm y)‖ ^ 2)
-                ∂(volume : Measure EuclN) := h_sum_per_α
+    _ ≤ ENNReal.ofReal D_max * ∑ α ∈ S, chartSum α := h_sum_per_α
     _ = ENNReal.ofReal D_max * (tensorPouSobolevNorm (I := I) (M := M) g 1 T₀) ^ 2 := by
         rw [h_inner_eq]
 

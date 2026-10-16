@@ -133,7 +133,7 @@ theorem hamiltonP_pullback_components_hasDerivWithinAt_of_ricci_ode
   have hresult := (show ∀ d l r e : ℝ, d - l + r = e → d + r = l + e by
     intro d l r e heq
     linarith only [heq]) _ _ _ _ hevol
-  convert hresult using 1 <;> rfl
+  exact hresult
 
 private theorem hamiltonMOrigin_time_differentiableAt
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
@@ -340,13 +340,16 @@ theorem hamiltonP_pullback_components_hasDerivWithinAt_laplacian_of_ricci_ode
       (show (2 : ℕ∞ω) ≤ ∞ from WithTop.coe_le_coe.mpr le_top))
   rw [rawBundleConnLap_multilinear_eq_roughLap0SField] at hlap
   rw [hlap]
-  convert hd using 1
-  · funext s
+  have hslotsFun :
+      (fun s => hamiltonPAt (S.base.metric s) x
+        (vec3 (ι s x (basis a)) (ι s x (basis b)) (ι s x (basis c)))) =
+      fun s => hamiltonPAt (S.base.metric s) x
+        (fun q => ι s x (![basis a, basis b, basis c] q)) := by
+    funext s
     rw [hslots]
-  · congr 1
-    change roughLap0SField (S.family.metric t) (hamiltonPField (S.family.metric t)) x
-      (fun q => ι t x (![basis a, basis b, basis c] q)) = _
-    rw [hslots]
+  rw [hslotsFun] at hd
+  rw [← hslots] at hd
+  exact hd
 
 theorem hamiltonMOrigin_pullback_components_hasDerivWithinAt_laplacian_of_ricci_ode
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
@@ -396,13 +399,15 @@ theorem hamiltonMOrigin_pullback_components_hasDerivWithinAt_laplacian_of_ricci_
       (show (2 : ℕ∞ω) ≤ ∞ from WithTop.coe_le_coe.mpr le_top))
   rw [rawBundleConnLap_multilinear_eq_roughLap0SField] at hlap
   rw [hlap]
-  convert hd using 1
-  · funext s
+  have hslotsFun :
+      (fun s => hamiltonMOriginField clock.origin s (S.base.metric s) x
+        (vec2 (ι s x (basis a)) (ι s x (basis b)))) =
+      fun s => hamiltonMOriginField clock.origin s (S.base.metric s) x
+        (fun q => ι s x (![basis a, basis b] q)) := by
+    funext s
     rw [hslots]
-  · congr 1
-    change roughLap0SField (S.family.metric clock.time)
-      (hamiltonMOriginField clock.origin clock.time (S.family.metric clock.time)) x
-      (fun q => ι clock.time x (![basis a, basis b] q)) = _
-    rw [hslots]
+  rw [hslotsFun] at hd
+  rw [← hslots] at hd
+  exact hd
 
 end DifferentialGeometry.PDE.RicciFlow

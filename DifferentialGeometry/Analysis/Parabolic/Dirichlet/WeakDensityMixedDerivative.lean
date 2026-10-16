@@ -46,9 +46,8 @@ private theorem weakDensityMixedDerivative_indexedSum
             (fun z p => if z then r p else -(r p * d p))) z p *
         ev (Sum.elim (fun ij => h ij.1 ij.2)
           (Sum.elim (fun ij => k ij.1) (fun z => if z then f else u)) z) p := by
-  rw [Fintype.sum_sum_type, Fintype.sum_sum_type]
-  simp only [Fintype.sum_prod_type, Fintype.sum_bool, Sum.elim_inl, Sum.elim_inr,
-    Bool.false_eq_true, ↓reduceIte]
+  simp only [Fintype.sum_sum_type, Fintype.sum_prod_type, Fintype.sum_bool, Sum.elim_inl,
+    Sum.elim_inr, Bool.false_eq_true, ↓reduceIte]
   exact weakDensityMixedDerivative_weightedSum (r p) (ev f p) (d p) (ev u p)
     (fun i j => a i j p) (fun i j => ev (h i j) p)
     (fun i j => da i j p) (fun i => ev (k i) p)

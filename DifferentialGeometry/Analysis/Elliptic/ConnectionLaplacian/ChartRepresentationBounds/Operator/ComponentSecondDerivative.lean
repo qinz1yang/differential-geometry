@@ -62,7 +62,8 @@ private lemma chartComponentRaw_symm_eq_proj_comp_repr_symm
   classical
   funext y
   simp only [Function.comp_apply]
-  rw [chartComponentRaw_eq_proj_comp_repr (I := I) (M := M) g r s S α Idx Jdx]
+  exact congrFun (chartComponentRaw_eq_proj_comp_repr (I := I) (M := M) g r s S α Idx Jdx)
+    ((extChartAt I α).symm y)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
@@ -75,15 +76,10 @@ private lemma tensorRepr_chart_pulled_contDiffAt_inf
           (fun y : M => S.toSection y) ∘ (extChartAt I α).symm)
       (extChartAt I α b) := by
   classical
-  have hsmooth_total :
-      ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-        (fun x : M =>
-          TotalSpace.mk' (TensorRSModel r s ℝ E) x (S.toSection x)) :=
-    S.toSection.contMDiff
-  have hbase :
-      (trivializationAt (TensorRSModel r s ℝ E)
-          (fun x : M => TensorRSSpace r s I x) α).baseSet =
-        (chartAt H α).source := by
+  let e := trivializationAt (TensorRSModel r s ℝ E)
+    (fun x : M => TensorRSSpace r s I x) α
+  have hsmooth_total := S.toSection.contMDiff
+  have hbase : e.baseSet = (chartAt H α).source := by
     change ((trivializationAt (Tensor0SModel r ℝ E)
         (fun x : M => Tensor0SSpace r I x) α).baseSet) ∩
         ((trivializationAt (Tensor0SModel s ℝ E)
@@ -93,9 +89,8 @@ private lemma tensorRepr_chart_pulled_contDiffAt_inf
           (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source
     rw [Set.inter_self]
     rfl
-  have hrewrite := (Bundle.Trivialization.contMDiffOn_section_baseSet_iff
-    (e := trivializationAt (TensorRSModel r s ℝ E)
-      (fun x : M => TensorRSSpace r s I x) α)).mp hsmooth_total.contMDiffOn
+  have hrewrite := (Bundle.Trivialization.contMDiffOn_section_baseSet_iff (e := e)).mp
+    hsmooth_total.contMDiffOn
   rw [hbase] at hrewrite
   have hcenter_of_mass_on_source :
       ContMDiffOn I (𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
@@ -104,12 +99,9 @@ private lemma tensorRepr_chart_pulled_contDiffAt_inf
         ((chartAt H α).source) := by
     refine ContMDiffOn.congr hrewrite ?_
     intro x hx
-    have hx_base : x ∈ (trivializationAt (TensorRSModel r s ℝ E)
-        (fun y : M => TensorRSSpace r s I y) α).baseSet := by
+    have hx_base : x ∈ e.baseSet := by
       rw [hbase]; exact hx
-    change (trivializationAt (TensorRSModel r s ℝ E)
-        (fun y : M => TensorRSSpace r s I y) α).linearMapAt ℝ x
-        (S.toSection x) = _
+    change e.linearMapAt ℝ x (S.toSection x) = _
     rw [Bundle.Trivialization.linearMapAt_apply, ite_eq_left hx_base]
   have hsymm : ContMDiffOn 𝓘(ℝ, E) I ∞ (extChartAt I α).symm
       (extChartAt I α).target := contMDiffOn_extChartAt_symm (I := I) α
@@ -119,23 +111,14 @@ private lemma tensorRepr_chart_pulled_contDiffAt_inf
     have hsrc : (extChartAt I α).symm y ∈ (extChartAt I α).source :=
       (extChartAt I α).map_target hy
     rwa [extChartAt_source] at hsrc
-  have hcomp : ContMDiffOn 𝓘(ℝ, E) (𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (tensorRSChartESectionRepr (I := I) r s α
-          (fun y : M => S.toSection y) ∘ (extChartAt I α).symm)
-      (extChartAt I α).target :=
-    hcenter_of_mass_on_source.comp hsymm hmaps
+  have hcomp := hcenter_of_mass_on_source.comp hsymm hmaps
   have hb_source : b ∈ (extChartAt I α).source := by
     rw [extChartAt_source]; exact hb_chart
   have hb_target : extChartAt I α b ∈ (extChartAt I α).target :=
     (extChartAt I α).map_source hb_source
   have h_open_target : IsOpen (extChartAt I α).target :=
     isOpen_extChartAt_target (I := I) α
-  have hcontDiffOn : ContDiffOn ℝ ∞
-      (tensorRSChartESectionRepr (I := I) r s α
-          (fun y : M => S.toSection y) ∘ (extChartAt I α).symm)
-      (extChartAt I α).target :=
-    hcomp.contDiffOn
-  exact hcontDiffOn.contDiffAt (h_open_target.mem_nhds hb_target)
+  exact (hcomp.contDiffOn).contDiffAt (h_open_target.mem_nhds hb_target)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
@@ -174,11 +157,7 @@ private lemma iteratedFDeriv_two_chartComponentRaw_symm_eq_compCMM
   classical
   rw [chartComponentRaw_symm_eq_proj_comp_repr_symm
     (I := I) (M := M) g r s S α Idx Jdx]
-  have hcd : ContDiffAt ℝ 2
-      (tensorRSChartESectionRepr (I := I) r s α
-          (fun y : M => S.toSection y) ∘ (extChartAt I α).symm)
-      (extChartAt I α b) :=
-    tensorRepr_chart_pulled_contDiffAt_two (I := I) (M := M) g r s S α hb_chart
+  have hcd := tensorRepr_chart_pulled_contDiffAt_two (I := I) (M := M) g r s S α hb_chart
   exact (tensorChartComponentProjection (E := E) r s Idx Jdx).iteratedFDeriv_comp_left
     (n := 2) hcd (le_refl _)
 
