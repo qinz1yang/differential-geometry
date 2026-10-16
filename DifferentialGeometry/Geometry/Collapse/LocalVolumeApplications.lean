@@ -80,7 +80,7 @@ theorem packet_distance_coordinates_volume_lower
       (min (δ ^ 2 / (4 * cosh (A + 1) / sinh a₀)) (μ * r / 2)))
     0 < e ∧ ENNReal.ofReal ((e / 2) ^ 3 / (3 * sqrt 3)) ≤
       DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g (ball q (r / 2)) := by
-  obtain ⟨hμ, he, hcube, hlip⟩ := hpacket.cube_subset_distanceCoordinates_image_three
+  obtain ⟨-, he, hcube, hlip⟩ := hpacket.cube_subset_distanceCoordinates_image_three
     (fun a b η hη => exists_arbitrarily_short_riemannian_curve g hmetric a b hη)
     hcomp hV hanchors ha₀ hδ hδm hr isClosed_closedBall.isComplete hbuffer hbounds
   exact ⟨he, (volume_lower_of_local_image_cube g hEnorm hdim hlip.lipschitzOnWith
@@ -103,7 +103,7 @@ theorem exists_pointed_limit_with_volume_implication
         fourPointComparison 0 (univ : Set Y) ∧
         (2 < dimH (univ : Set Y) → ∃ v : ℝ, 0 < v ∧ ∀ᶠ n in atTop,
           ENNReal.ofReal v ≤ ballVolume (g (φ n)) (p (φ n)) 2) := by
-  obtain ⟨Y, m, q, φ, hφ, hc, hp, hconv, hd, hcomp, hrest⟩ :=
+  obtain ⟨Y, m, q, φ, hφ, hc, hp, hconv, hd, hcomp, -⟩ :=
     exists_pointed_limit_of_growing_sectional_lower_bound g hmetric p hκ hκzero hρ hsec
   let := m
   refine ⟨Y, m, q, φ, hφ, hc, hp, hconv, by simpa [hdim] using hd, hcomp, ?_⟩
@@ -130,18 +130,18 @@ theorem eventually_local_coordinate_cubes_of_limit_dimension
         distanceCoordinates 2 c '' ball (p n) 2 ∧
       LipschitzWith (NNReal.sqrt 3) (distanceCoordinates 2 c) := by
   have : CompleteSpace X := hconv.complete_space
-  obtain ⟨q, hq, a, b, hpacket, _, _⟩ := exists_local_volume_packet
+  obtain ⟨q, hq, a, b, hpacket, -, -⟩ := exists_local_volume_packet
     (hconv.arbitrarily_short_curves hcurves) hcompX hdimlo hdimhi x
-  obtain ⟨a₀, A, r, R, _, _, hr, hrsmall, _, he, htail⟩ :=
+  obtain ⟨a₀, A, r, R, -, -, hr, hrsmall, -, he, htail⟩ :=
     exists_uniform_local_volume_cubes hconv hcurves hcomp hpacket (mem_ball.mp hq)
   refine ⟨localVolumeCubeRadius a₀ A r, he, ?_⟩
   filter_upwards [htail] with n hn
-  obtain ⟨y, c, d, hy, _, _, _, _, _, _, hcube, hlip⟩ := hn
+  obtain ⟨y, c, d, hy, -, -, -, -, -, -, hcube, hlip⟩ := hn
   refine ⟨y, c, hy, hcube.trans (image_mono ?_), hlip⟩
   intro z hz
-  have hdist := dist_triangle z y (p n)
-  have hzy := mem_ball.mp hz
-  rw [mem_ball]
-  linarith
+  rw [mem_ball] at hz ⊢
+  calc dist z (p n) ≤ dist z y + dist y (p n) := dist_triangle z y (p n)
+    _ < r / 2 + 1 / 2 := add_lt_add hz hy
+    _ < 2 := by linarith [hrsmall]
 
 end DifferentialGeometry.Geometry.Collapse

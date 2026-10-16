@@ -39,8 +39,7 @@ theorem edgeCutoff_eq_zero_of_farE
     (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) {j : X} (hj : j ∈ L.edge.centres) {x : X}
     (hx : x ∉ ball j (20 * Δ * ρ j)) : L.edge.cutoff j x = 0 := by
   obtain ⟨hS, hB, -⟩ := fc18_edge_rowE L hΛ hΔ hμ hτ hΔΛ hj
-  by_contra hne
-  exact hx (hB (hS (subset_tsupport _ hne)))
+  exact Classical.byContradiction fun hne => hx (hB (hS (subset_tsupport _ hne)))
 
 /-- Every actual edge cutoff of `LocalChartFamilyE` is smooth. -/
 theorem edgeCutoff_contMDiffE

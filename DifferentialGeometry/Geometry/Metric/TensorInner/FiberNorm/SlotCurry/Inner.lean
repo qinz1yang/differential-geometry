@@ -41,10 +41,13 @@ theorem tensorInnerPointwise_succ_eq_sum_slot0Curry
   have hn' : n = Module.finrank ℝ E := hn
   refine ⟨n, e, fun k => k.elim0, hn, ?_⟩
   set K₀ : Fin 0 → Fin n := fun k => k.elim0 with hK₀
+  have hsingle : ∀ f : (Fin 0 → Fin n) → ℝ, (∑ K, f K) = f K₀ := fun f =>
+    Finset.sum_eq_single_of_mem K₀ (Finset.mem_univ K₀)
+      (fun K _ hK => absurd (Subsingleton.elim K K₀) hK)
   rw [tensorInnerPointwise_eq_sum_componentS_mul (I := I) (M := M) g 0 (s + 1) x e bse hn' hbse
     horth A B]
-  rw [Finset.sum_eq_single K₀]
-  · rw [← Fintype.sum_equiv (Fin.consEquiv (fun _ : Fin (s + 1) => Fin n))
+  rw [hsingle]
+  rw [← Fintype.sum_equiv (Fin.consEquiv (fun _ : Fin (s + 1) => Fin n))
           (fun (pr : Fin n × (Fin s → Fin n)) =>
             fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1) A n e K₀
                 (Fin.cons pr.1 pr.2) *
@@ -54,21 +57,15 @@ theorem tensorInnerPointwise_succ_eq_sum_slot0Curry
             fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1) A n e K₀ J *
               fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1) B n e K₀ J)
           (fun pr => by simp [Fin.consEquiv])]
-    rw [Fintype.sum_prod_type]
-    refine Finset.sum_congr rfl (fun a _ => ?_)
-    rw [tensorInnerPointwise_eq_sum_componentS_mul (I := I) (M := M) g 0 s x e bse hn' hbse
-      horth (slot0Curry (I := I) (M := M) g x s e K₀ A a)
-      (slot0Curry (I := I) (M := M) g x s e K₀ B a)]
-    rw [Finset.sum_eq_single K₀]
-    · refine Finset.sum_congr rfl (fun J' _ => ?_)
-      rw [fiberNormSqComponent_slot0Curry (I := I) (M := M) g x s e K₀ A a J',
-        fiberNormSqComponent_slot0Curry (I := I) (M := M) g x s e K₀ B a J']
-    · intro K _ hK
-      exact absurd (Subsingleton.elim K K₀) hK
-    · intro h; exact absurd (Finset.mem_univ K₀) h
-  · intro K _ hK
-    exact absurd (Subsingleton.elim K K₀) hK
-  · intro h; exact absurd (Finset.mem_univ K₀) h
+  rw [Fintype.sum_prod_type]
+  refine Finset.sum_congr rfl (fun a _ => ?_)
+  rw [tensorInnerPointwise_eq_sum_componentS_mul (I := I) (M := M) g 0 s x e bse hn' hbse
+    horth (slot0Curry (I := I) (M := M) g x s e K₀ A a)
+    (slot0Curry (I := I) (M := M) g x s e K₀ B a)]
+  rw [hsingle]
+  refine Finset.sum_congr rfl (fun J' _ => ?_)
+  rw [fiberNormSqComponent_slot0Curry (I := I) (M := M) g x s e K₀ A a J',
+    fiberNormSqComponent_slot0Curry (I := I) (M := M) g x s e K₀ B a J']
 
 end TensorMetric
 end DifferentialGeometry

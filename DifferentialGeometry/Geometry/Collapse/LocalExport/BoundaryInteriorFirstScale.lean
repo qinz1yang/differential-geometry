@@ -83,8 +83,7 @@ theorem firstVolumeScale_cut_eq_BDRY1 {a : ℝ} (ha : 0 ≤ a)
   refine (firstPositiveCrossing_congr_of_witness_BDRY1 hpos (fun r hr hle => ?_)
     (le_of_eq hhit)).symm
   have h := (hvol q hr.le ((ENNReal.ofReal_le_ofReal (by
-    rw [mul_one]; linarith)).trans hq)).1
-  rw [mul_one] at h
-  rw [h]
+    simpa only [mul_one] using add_le_add hle le_rfl)).trans hq)).1
+  simpa only [mul_one] using congrArg ENNReal.toReal h.symm
 
 end DifferentialGeometry.Geometry.Collapse

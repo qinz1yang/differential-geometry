@@ -34,7 +34,7 @@ theorem circleBundle_record_chart_BAUGD {y : ℝ²}
     Prod.fst ⁻¹' ball (0 : ℝ²) 1
   have hXopen : IsOpen X := isOpen_ball.preimage continuous_fst
   have hdim : Module.finrank ℝ (ℝ² × EuclideanSpace ℝ (Fin 1)) = 2 + 1 := by
-    simp [Module.finrank_prod]
+    simp only [Module.finrank_prod, finrank_euclideanSpace_fin]
   have himg : (Prod.fst : ℝ² × Circle → ℝ²) '' X =
       ball (0 : ℝ²) 1 :=
     Prod.fst_surjective.image_preimage _

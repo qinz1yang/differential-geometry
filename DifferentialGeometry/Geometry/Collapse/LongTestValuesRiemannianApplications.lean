@@ -50,12 +50,12 @@ theorem abs_sub_le_along_unit_geodesic (g : SmoothRiemannianMetric I M)
         K * Real.sqrt (g.inner (intrinsicGeodesic g hEnorm p v t) X X)) :
     |(η (intrinsicGeodesic g hEnorm p v ℓ) + dist (intrinsicGeodesic g hEnorm p v ℓ) q) -
         (η p + dist p q)| ≤ K * ℓ := by
-  have h := abs_sub_le_of_minimizingDirection_test g hEnorm (q := q) (η := η)
-    (c := intrinsicGeodesic g hEnorm p v) hℓ
-    (fun t _ => (intrinsicGeodesic_contMDiff g hEnorm p v).contMDiffAt.mdifferentiableAt
-      (by simp))
-    hη (fun t _ => by rw [intrinsicGeodesic_speedSq_eq, hv]) hq htest
-  rwa [intrinsicGeodesic_zero, sub_zero] at h
+  simpa only [intrinsicGeodesic_zero, sub_zero] using
+    abs_sub_le_of_minimizingDirection_test g hEnorm (q := q) (η := η)
+      (c := intrinsicGeodesic g hEnorm p v) hℓ
+      (fun t _ => (intrinsicGeodesic_contMDiff g hEnorm p v).contMDiffAt.mdifferentiableAt
+        (by simp))
+      hη (fun t _ => by rw [intrinsicGeodesic_speedSq_eq, hv]) hq htest
 
 /-- FC16 for an exact product map on `B(p, T)` (the row's `H`) (`δ = 0`). -/
 theorem norm_coordinate_value_sub_le_of_exact_long_tests_riemannian (g : SmoothRiemannianMetric I M)
@@ -79,10 +79,11 @@ theorem norm_coordinate_value_sub_le_of_exact_long_tests_riemannian (g : SmoothR
         R ^ 2 / (2 * (s - R))) := by
   intro x hx
   have h := norm_coordinate_value_sub_le_of_long_tests_riemannian g hEnorm u z η
-    (s := s) (T := T) (δ := 0) hR le_rfl hα (by linarith) (by linarith) hup hzp
+    (s := s) (T := T) (δ := 0) hR le_rfl hα (by rw [mul_zero, add_zero]; exact hs)
+    (by rw [mul_zero, add_zero]; exact hH) hup hzp
     (fun x hx y hy => by rw [hdist x hx y hy, sub_self, abs_zero])
     (fun q hq => by
-      obtain ⟨y, hy, hyq⟩ := hcover q (by linarith)
+      obtain ⟨y, hy, hyq⟩ := hcover q (by simpa only [sub_zero] using hq)
       exact ⟨y, hy, by rw [hyq, dist_self]⟩)
     hη hlip htest x hx
   simpa only [mul_zero, add_zero, sub_zero] using h

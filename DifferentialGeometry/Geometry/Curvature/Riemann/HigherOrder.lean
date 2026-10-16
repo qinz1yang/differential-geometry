@@ -49,7 +49,7 @@ theorem nabla2VectorField_skew_eq_curvature_sub_torsion
         (cov Z x) (cov.torsion x (X x) (Y x)) := by
   rw [cov.torsion_apply hX hY]
   unfold nabla2VectorField connectionRiemannCurvatureField
-  simp [sub_eq_add_neg, map_add, add_assoc, add_left_comm, add_comm]
+  simp only [sub_eq_add_neg, map_add, map_neg, neg_add_rev, neg_neg]
   abel
 
 theorem connectionRiemannCurvatureField_eq_nabla2VectorField_skew_of_torsion_zero

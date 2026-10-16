@@ -90,7 +90,7 @@ theorem pairwise_nodal_smooth_of_analytic_morrey_F4A (hd3 : Module.finrank ℝ E
   intro z hz w hw hzw hFzw
   obtain ⟨e, he, hze⟩ := h𝒜.exists_mem_source (hP z hz)
   have hemax : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M := h𝒜.mem_maximalAtlas e he
-  set s : Set ℂ := ball (0 : ℂ) 1 ∩ F ⁻¹' (e.source ∩ P) with hsdef
+  let s : Set ℂ := ball (0 : ℂ) 1 ∩ F ⁻¹' (e.source ∩ P)
   have hso : IsOpen s :=
     hsmI.continuousOn.isOpen_inter_preimage isOpen_ball (e.open_source.inter hPo)
   have hzs : z ∈ s := ⟨hz, hze, hP z hz⟩
@@ -102,7 +102,7 @@ theorem pairwise_nodal_smooth_of_analytic_morrey_F4A (hd3 : Module.finrank ℝ E
     (fun z' hz' => hharm z' (hs_ball hz')) hzs
   have hws' : w ∈ s' := hback w hws (by rw [hFzw])
   have hs's : s' ⊆ s := hs'sub
-  set X : ℂ → E := e ∘ F with hXdef
+  let X : ℂ → E := e ∘ F
   have hXa : AnalyticOnNhd ℝ X s' :=
     (hso.analyticOn_iff_analyticOnNhd.mp (hFa e he)).mono hs'sub
   have hFc : ∀ z' ∈ s', ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ F z' := fun z' hz' =>
@@ -128,6 +128,10 @@ theorem pairwise_nodal_smooth_of_analytic_morrey_F4A (hd3 : Module.finrank ℝ E
       refine ⟨z₂, h₂, ?_⟩
       exact e.injOn (hFs z₂ (hs'sub (hV₂s h₂))) (hFs z₁ (hs'sub (hV₁s h₁))) hz₂
   have hvX : X z = X w := congrArg e hFzw
+  let Tmap : ℂ → ℂ →L[ℝ] E := fun p => mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F p
+  let Rfun : ℂ → ℂ → Prop := fun z' w' => F z' = F w'
+  let Tfun : ℂ → ℂ → Prop := fun z' w' =>
+    Function.Surjective ((Tmap z').coprod (-(Tmap w')))
   -- 局部单射半径
   obtain ⟨rz, hrz, hinjz⟩ := exists_injOn_ball_of_injective_fderiv_F4A
     (((hX'.contMDiffAt (hs'o.mem_nhds hzs')).contDiffAt).of_le (by norm_num)) (hrankX z hzs')
@@ -136,7 +140,7 @@ theorem pairwise_nodal_smooth_of_analytic_morrey_F4A (hd3 : Module.finrank ℝ E
   obtain ⟨εz, hεz, hεzsub⟩ := Metric.isOpen_iff.mp hs'o z hzs'
   obtain ⟨εw, hεw, hεwsub⟩ := Metric.isOpen_iff.mp hs'o w hws'
   have hdzw : 0 < dist z w / 2 := half_pos (dist_pos.mpr hzw)
-  set r₁ : ℝ := min (min rz rw) (min (min εz εw) (dist z w / 2)) with hr₁def
+  let r₁ : ℝ := min (min rz rw) (min (min εz εw) (dist z w / 2))
   have hr₁pos : 0 < r₁ := lt_min (lt_min hrz hrw) (lt_min (lt_min hεz hεw) hdzw)
   obtain ⟨k, r₂, S, c, d, v, v', hk, hr₂pos, hr₂₁, hSpos, hc0, hd0, hcC, hcinj, hcv, hdC, hdv,
     hpair, hR, hcover, hT, hmem, hsmooth⟩ := collision_arcs_model_F4A hd3 g' hs'o hX' hXa hconf'
@@ -150,31 +154,26 @@ theorem pairwise_nodal_smooth_of_analytic_morrey_F4A (hd3 : Module.finrank ℝ E
     (ball_subset_ball (hρ.trans hr₁εz)).trans hεzsub
   have hbw : ∀ ρ, ρ ≤ r₁ → ball w ρ ⊆ s' := fun ρ hρ =>
     (ball_subset_ball (hρ.trans hr₁εw)).trans hεwsub
-  have hR' : ∀ m, ∀ t ∈ Ico 0 S, F (c m t) = F (d m t) := by
+  have hR' : ∀ m, ∀ t ∈ Ico 0 S, Rfun (c m t) (d m t) := by
     intro m t ht
     have hm := hmem m t ⟨ht.1, ht.2.le⟩
     exact e.injOn (hFs _ (hs'sub hm.1)) (hFs _ (hs'sub hm.2)) (hR m t ht)
-  have hcover' : ∀ z' ∈ ball z r₂, ∀ w' ∈ ball w r₂, F z' = F w' →
+  have hcover' : ∀ z' ∈ ball z r₂, ∀ w' ∈ ball w r₂, Rfun z' w' →
       ∃ m, ∃ t ∈ Ico 0 S, z' = c m t ∧ w' = d m t :=
     fun z' hz' w' hw' h => hcover z' hz' w' hw' (congrArg e h)
-  have hT' : ∀ z' ∈ ball z r₂, ∀ w' ∈ ball w r₂, F z' = F w' → z' ≠ z →
-      Function.Surjective ((show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F z').coprod
-        (-(show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F w'))) := by
+  have hT' : ∀ z' ∈ ball z r₂, ∀ w' ∈ ball w r₂, Rfun z' w' → z' ≠ z → Tfun z' w' := by
     intro z' hz' w' hw' h hne
     have hz'' : z' ∈ s' := hbz r₂ hr₂₁ hz'
     have hw'' : w' ∈ s' := hbw r₂ hr₂₁ hw'
     exact coprod_surjective_transfer_F4A hemax (hFc z' hz'') (hFc w' hw'') (hFs z' (hs'sub hz''))
       (hFs w' (hs'sub hw'')) h (hT z' hz' w' hw' (congrArg e h) hne)
-  obtain ⟨ρ, hρ, hρr, Γ, u, harc, hpr, hiff, htr, hσ⟩ := ballify_F4A (R := fun z' w' => F z' = F w')
-    (T := fun z' w' => Function.Surjective
-      ((show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F z').coprod
-        (-(show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F w'))))
+  obtain ⟨ρ, hρ, hρr, Γ, u, harc, hpr, hiff, htr, hσ⟩ := ballify_F4A (R := Rfun) (T := Tfun)
     (z := z) (w := w) hr₂pos hk hSpos c d v v' hc0 hd0 hcC hcinj hcv hdC hdv hpair hR' hcover' hT'
   have hρ₁ : ρ ≤ r₁ := hρr.trans hr₂₁
   refine ⟨ρ, k, Γ, u, hρ, hk, ?_, ?_, ?_, ?_, ?_, harc, hpr, hiff, htr, ?_⟩
   · refine Metric.ball_disjoint_ball ?_
-    have : ρ + ρ ≤ dist z w := by linarith [hρ₁.trans hr₁d]
-    exact this
+    have hρd : ρ ≤ dist z w / 2 := hρ₁.trans hr₁d
+    linarith only [hρd]
   · exact (hbz ρ hρ₁).trans (hs'sub.trans hs_ball)
   · exact (hbw ρ hρ₁).trans (hs'sub.trans hs_ball)
   · intro a ha b hb h

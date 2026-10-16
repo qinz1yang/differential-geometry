@@ -38,9 +38,8 @@ theorem volume_convexHull_inter_eq_zero_AREA {T : _root_.Geometry.SimplicialComp
     (hct : t.card = 3) (hne : s ≠ t) :
     volume (convexHull ℝ (s : Set ℂ) ∩ convexHull ℝ (t : Set ℂ)) = 0 := by
   have hsub : convexHull ℝ (s : Set ℂ) ∩ convexHull ℝ (t : Set ℂ) ⊆
-      convexHull ℝ ((s ∩ t : Finset ℂ) : Set ℂ) := by
-    rw [Finset.coe_inter]
-    exact T.inter_subset_convexHull hs ht
+      convexHull ℝ ((s ∩ t : Finset ℂ) : Set ℂ) :=
+    (Finset.coe_inter s t).symm ▸ T.inter_subset_convexHull hs ht
   have hlt : s ∩ t ⊂ s := by
     refine Finset.ssubset_iff_subset_ne.mpr ⟨Finset.inter_subset_left, fun h => hne ?_⟩
     have hst : s ⊆ t := h ▸ Finset.inter_subset_right
@@ -55,12 +54,12 @@ theorem volume_convexHull_inter_eq_zero_AREA {T : _root_.Geometry.SimplicialComp
     have hr : range ((↑) : (s ∩ t : Finset ℂ) → ℂ) = ((s ∩ t : Finset ℂ) : Set ℂ) := by
       ext x
       simp
-    have h' : affineSpan ℝ (range ((↑) : (s ∩ t : Finset ℂ) → ℂ)) = ⊤ := by rw [hr]; exact h
+    have h' := hr ▸ h
     have := hindep.affineSpan_eq_top_iff_card_eq_finrank_add_one.mp h'
     rw [Fintype.card_coe, Complex.finrank_real_complex] at this
     omega
   exact measure_mono_null (hsub.trans (convexHull_subset_affineSpan _))
-    (Measure.addHaar_affineSubspace volume _ hspan)
+    (Measure.addHaar_affineSubspace (E := ℂ) volume _ hspan)
 
 /-- 不同的 3-face 的开内部两两 a.e. disjoint。 -/
 theorem aedisjoint_openFace_AREA {T : _root_.Geometry.SimplicialComplex ℝ ℂ}
@@ -90,13 +89,14 @@ theorem sum_faces_area_le_AREA (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     ∑ k, riemannianArea g u (α '' openFace_AREA (face k)) ≤
       riemannianArea g u (closedBall 0 1) := by
   obtain ⟨K, hK⟩ := hprep.alpha_lip
-  obtain ⟨Φ, hΦ, heΦ⟩ := hK.extend_finite_dimension
+  obtain ⟨Φ, hΦ, heΦ⟩ := hK.extend_finite_dimension (E' := ℂ)
   have hτS (k : κ) : openFace_AREA (face k) ⊆ T.space :=
     openFace_subset_space_AREA (hface k).1
   have hBsub (k : κ) : α '' openFace_AREA (face k) ⊆ closedBall 0 1 :=
     (hprep.alpha_bij.mapsTo.mono_left (hτS k)).image_subset
   have hBm (k : κ) : MeasurableSet (α '' openFace_AREA (face k)) :=
-    (isOpen_openFace_AREA _).measurableSet.image_of_continuousOn_injOn
+    MeasurableSet.image_of_continuousOn_injOn (β := ℂ) (s := openFace_AREA (face k)) (f := α)
+      (isOpen_openFace_AREA (face k)).measurableSet
       (hK.continuousOn.mono (hτS k)) (hprep.alpha_bij.injOn.mono (hτS k))
   have hd : Pairwise (fun i j => AEDisjoint volume (α '' openFace_AREA (face i))
       (α '' openFace_AREA (face j))) := by
@@ -116,7 +116,7 @@ theorem sum_faces_area_le_AREA (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     integrableOn_riemannianAreaDensity_of_lipschitz g hu _
   rw [← riemannianArea_finite_decomposition g u (fun k => α '' openFace_AREA (face k)) hBm hd
     (hint.mono_set (iUnion_subset hBsub))]
-  exact setIntegral_mono_set hint (Eventually.of_forall (riemannianAreaDensity_nonneg g u))
+  exact setIntegral_mono_set (E := ℝ) hint (Eventually.of_forall (riemannianAreaDensity_nonneg g u))
     (LE.le.eventuallySubset (iUnion_subset hBsub))
 
 end Faces
@@ -135,7 +135,7 @@ theorem caps_area_le_two_AREA {κ : Type*} [Fintype κ] (mp mm a : κ → ℝ) {
   calc ∑ k, (mp k + mm k) * a k ≤ ∑ k, 2 * a k :=
         Finset.sum_le_sum fun k _ => mul_le_mul_of_nonneg_right (hmult k) (ha k)
     _ = 2 * ∑ k, a k := (Finset.mul_sum _ _ _).symm
-    _ ≤ 2 * B := by linarith
+    _ ≤ 2 * B := mul_le_mul_of_nonneg_left hsum zero_le_two
 
 /-- **取等分析**（D-R-MY3-16）：`A(a₊) + A(a₋) = 2 B` 时 `∑ A_k = B`，且每个 `A_k > 0` 的 face 有
 `m₊,k + m₋,k = 2`；**不**推「每 cap 各覆盖一次」。 -/
@@ -148,17 +148,22 @@ theorem caps_multiplicity_extremal_AREA {κ : Type*} [Fintype κ] (mp mm a : κ 
     exact Finset.sum_congr rfl fun k _ => (add_mul _ _ _).symm
   have h2 : ∑ k, (2 - (mp k + mm k)) * a k = 2 * ∑ k, a k - (Xp + Xm) := by
     rw [h1, Finset.mul_sum, ← Finset.sum_sub_distrib]
-    exact Finset.sum_congr rfl fun k _ => by ring
+    exact Finset.sum_congr rfl fun k _ => sub_mul _ _ _
   have hnn : ∀ k ∈ Finset.univ, 0 ≤ (2 - (mp k + mm k)) * a k := fun k _ =>
-    mul_nonneg (by linarith [hmult k]) (ha k)
+    mul_nonneg (sub_nonneg.mpr (hmult k)) (ha k)
   have hS : ∑ k, a k = B := by
-    have : 0 ≤ ∑ k, (2 - (mp k + mm k)) * a k := Finset.sum_nonneg hnn
-    linarith
+    have h0 : 0 ≤ 2 * (∑ k, a k) - 2 * B := by
+      rw [← heq]
+      exact h2 ▸ Finset.sum_nonneg hnn
+    have hB : B ≤ ∑ k, a k := by linarith only [h0]
+    exact le_antisymm hsum hB
   refine ⟨hS, fun k hk => ?_⟩
-  have hz : ∑ k, (2 - (mp k + mm k)) * a k = 0 := by rw [h2, heq, hS]; ring
+  have hz : ∑ k, (2 - (mp k + mm k)) * a k = 0 := by
+    rw [h2, heq, hS]
+    exact sub_self _
   have := (Finset.sum_eq_zero_iff_of_nonneg hnn).mp hz k (Finset.mem_univ k)
   rcases mul_eq_zero.mp this with h | h
-  · linarith
+  · linarith only [h]
   · exact absurd h hk.ne'
 
 end Algebra

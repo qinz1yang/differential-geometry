@@ -91,7 +91,11 @@ noncomputable def standardRoundCovering : RoundCovering ((Metric.sphere (0 : Euc
     rfl
 
 theorem standardRoundCovering_degree : standardRoundCovering.degree = 1 := by
-  rw [RoundCovering.degree]
-  simp [standardRoundCovering]
+  rw [RoundCovering.degree, Set.ncard_eq_one]
+  refine ⟨sphereThreeBasePoint, ?_⟩
+  apply Set.eq_singleton_iff_unique_mem.mpr
+  refine ⟨rfl, ?_⟩
+  intro y hy
+  exact hy
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

@@ -23,7 +23,7 @@ theorem CanonicalWitness.neck_or_cap_on_noncompact
         ∃ depth : ∀ z ∈ cap.tube, 10000 / Real.sqrt (flow.scalar time x) ≤
           metricDistance (flow.base.metric time) x z,
           witness.alternative = CanonicalAlternative.cap cap depth := by
-  cases htag : witness.alternative with
+  cases witness.alternative with
   | neck data => exact Or.inl ⟨data.strong.toSpatialNeck⟩
   | cap data deep => exact Or.inr ⟨data, deep, rfl⟩
   | positive whole data sec =>

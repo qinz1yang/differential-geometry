@@ -36,10 +36,10 @@ theorem rawTensorConnLapSmooth_scaleMetric_flatMetric
   rw [SmoothCcTensor.toSection_smul, TensorRSField.scalar0_smul]
   change TensorRSField.scalar0 (rawTensorConnLapSmooth _ 0 0 S).toSection
     (x : AddCircle (1 : ℝ)) = a⁻¹ * _
+  let hf := TensorRSField.scalar0_smooth S.toSection
   rw [rawLap_cc_scalar, scalar0_parameterDerivativeCcTensor_twice_coe]
-  rw [← laplacian_levi_eq _ (TensorRSField.scalar0_smooth S.toSection)]
-  exact laplacian_scaleMetric_flatMetric_coe a ha
-    ((TensorRSField.scalar0_smooth S.toSection).of_le (by decide : (2 : ℕ∞ω) ≤ ∞) _)
+  rw [← laplacian_levi_eq _ hf]
+  exact laplacian_scaleMetric_flatMetric_coe a ha (hf.of_le (by decide : (2 : ℕ∞ω) ≤ ∞) _)
 
 theorem tensorScaleLaplacian_scaleMetric_flatMetric
     (a : ℝ) (ha : 0 < a) (n : ℕ) :
@@ -64,12 +64,6 @@ theorem piLpMap_tensorScaleLaplacian_scaleMetric_flatMetric
       tensorScaleLaplacian (g := scaleMetric a ha flatMetric) (r := 0) (s := 0) (n : ℝ)) =
       ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
         a⁻¹ • parameterSecondDerivativeHs (scaleMetric a ha flatMetric) n) := by
-  apply ContinuousLinearMap.ext
-  intro u
-  apply PiLp.ext
-  intro i
-  change tensorScaleLaplacian (g := scaleMetric a ha flatMetric) (r := 0) (s := 0)
-    (n : ℝ) (u i) = a⁻¹ • parameterSecondDerivativeHs (scaleMetric a ha flatMetric) n (u i)
-  rw [tensorScaleLaplacian_scaleMetric_flatMetric, smul_apply]
+  rw [tensorScaleLaplacian_scaleMetric_flatMetric]
 
 end AddCircle

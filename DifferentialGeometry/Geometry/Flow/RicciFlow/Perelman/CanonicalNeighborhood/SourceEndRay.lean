@@ -55,18 +55,19 @@ theorem exists_endRay_subseq_of_source_scalar_convergence
                 (∀ s ∈ Ioc 0 ell, 1 ≤ f (a.point s) * s ^ 2) ∧
                 (∀ x : W, (x : UniformSpace.Completion W) ≠ E) := by
   obtain ⟨epsStar, hepsStar, hlower⟩ := exists_scalar_mul_sq_distance_limit_lower_bound hmod
-  refine ⟨epsStar, hepsStar, ?_⟩
-  intro eps heps hsmall sigma hsigma Phi hPhi X ell hell y points beta
-    hcompact hLip hpair f hf hhigh hcurv hscalar hdistance
-  apply exists_endRay_subseq_of_eventually_lipschitzOnWith hell beta hcompact hLip hpair f hf
-  intro phi hphi s hs w hw
-  have hscalarSelected : Tendsto (fun i => (X.term (phi i)).S.scalar 0 (y (phi i) s))
-      atTop (𝓝 (f w)) := by
-    simpa only [Function.comp_def, sub_add_cancel, zero_add] using
-      ((hscalar s hs).comp hphi.tendsto_atTop).add (hf.continuousAt.tendsto.comp hw)
-  exact hlower eps heps hsmall sigma hsigma Phi hPhi (X.reindex phi hphi)
-    (fun i => y (phi i) s) (fun i => points (phi i))
-    (hphi.tendsto_atTop.eventually (hhigh s hs)) (hcurv.comp hphi.tendsto_atTop)
-    (f w) (ell - s) hscalarSelected ((hdistance s hs).comp hphi.tendsto_atTop)
+  exact ⟨epsStar, hepsStar, fun eps heps hsmall sigma hsigma Phi hPhi X ell hell y points beta
+      hcompact hLip hpair f hf hhigh hcurv hscalar hdistance =>
+    exists_endRay_subseq_of_eventually_lipschitzOnWith hell beta hcompact hLip hpair f hf
+      (fun phi hphi s hs w hw =>
+        hlower eps heps hsmall sigma hsigma Phi hPhi (X.reindex phi hphi)
+          (fun i => y (phi i) s) (fun i => points (phi i))
+          (hphi.tendsto_atTop.eventually (hhigh s hs)) (hcurv.comp hphi.tendsto_atTop)
+          (f w) (ell - s)
+          (by
+            have hsum := ((hscalar s hs).comp hphi.tendsto_atTop).add
+              (hf.continuousAt.tendsto.comp hw)
+            simp only [Function.comp_def, sub_add_cancel, zero_add] at hsum
+            exact hsum)
+          ((hdistance s hs).comp hphi.tendsto_atTop))⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

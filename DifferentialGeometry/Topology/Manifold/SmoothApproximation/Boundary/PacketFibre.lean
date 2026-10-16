@@ -67,19 +67,17 @@ theorem lfr05_exists_isotopy_image_source_fibre {r : ℕ} (hr : 1 ≤ r)
     DifferentialGeometry.Analysis.ODE.exists_isotopy_regularSublevel_Cn hr hΨ hB htrans htransb
       hS hWS hN hSN
   refine ⟨K, Φ 0 1, hK, hKN, hid 0 1, ?_, ?_⟩
-  · rw [← image_image j (Φ 0 1), himg 0 1]
-    have hpre : {x | φ (F (1, x)) = 0 ∧ 0 ≤ β (F (1, x))} =
+  · have hpre : {x | φ (F (1, x)) = 0 ∧ 0 ≤ β (F (1, x))} =
         j ⁻¹' {y | φ (f y) = 0 ∧ 0 ≤ β (f y)} := by
       ext x
       simp only [mem_ofPred_eq, mem_preimage, hF1]
-    rw [hpre, image_preimage_eq_inter_range, inter_eq_left]
+    rw [← image_image j (Φ 0 1), himg 0 1, hpre, image_preimage_eq_inter_range, inter_eq_left]
     exact fun y hy => henc y hy.1 hy.2
-  · rw [← image_image j (Φ 0 1), hbimg 0 1]
-    have hpre : {x | φ (F (1, x)) = 0 ∧ β (F (1, x)) = 0} =
+  · have hpre : {x | φ (F (1, x)) = 0 ∧ β (F (1, x)) = 0} =
         j ⁻¹' {y | φ (f y) = 0 ∧ β (f y) = 0} := by
       ext x
       simp only [mem_ofPred_eq, mem_preimage, hF1]
-    rw [hpre, image_preimage_eq_inter_range, inter_eq_left]
+    rw [← image_image j (Φ 0 1), hbimg 0 1, hpre, image_preimage_eq_inter_range, inter_eq_left]
     exact fun y hy => henc y hy.1 hy.2.ge
 
 /-- **LFR05, ambient part, point fibre** (`X = {0}`, no side boundary): consumer form of
@@ -99,10 +97,10 @@ theorem lfr05_point_exists_isotopy_image_source_fibre {r : ℕ} (hr : 1 ≤ r)
   refine ⟨K, Φ, hK, hKN, hid, ?_⟩
   have h1 : {x | F (0, x) = 0} = {x | id (F (0, x)) = 0 ∧ (0 : ℝ) ≤ 1} := by
     ext x
-    simp
+    simp only [id_eq, zero_le_one, and_true]
   have h2 : {y | f y = 0} = {y | id (f y) = 0 ∧ (0 : ℝ) ≤ 1} := by
     ext y
-    simp
+    simp only [id_eq, zero_le_one, and_true]
   rw [h1, h2]
   exact himg
 

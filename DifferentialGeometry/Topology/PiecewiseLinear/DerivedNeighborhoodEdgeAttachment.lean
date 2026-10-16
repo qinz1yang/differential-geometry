@@ -143,9 +143,17 @@ theorem exists_derivedNeighborhood_edge_attachment
   have hI : (⋃ s ∈ insert {a, b} hfin.toFinset, (derivedNeighborhoodCell K s).space) =
       (derivedNeighborhoodCell K {a, b}).space ∪ (derivedNeighborhood K L).space := by
     rw [← hU]
-    ext x
-    simp only [mem_iUnion, Finset.mem_insert, mem_union]
-    aesop
+    apply Subset.antisymm
+    · intro x hx
+      obtain ⟨s, hs, hxs⟩ := Set.mem_iUnion₂.mp hx
+      rcases Finset.mem_insert.mp hs with rfl | hs
+      · exact Or.inl hxs
+      · exact Or.inr (Set.mem_iUnion₂.mpr ⟨s, hs, hxs⟩)
+    · intro x hx
+      rcases hx with hx | hx
+      · exact Set.mem_iUnion₂.mpr ⟨{a, b}, Finset.mem_insert_self {a, b} hfin.toFinset, hx⟩
+      · obtain ⟨s, hs, hxs⟩ := Set.mem_iUnion₂.mp hx
+        exact Set.mem_iUnion₂.mpr ⟨s, Finset.mem_insert_of_mem hs, hxs⟩
   rw [hU, hI] at h
   obtain ⟨g, hg, φ, hφ, hφg, e, he0, he1⟩ := h
   have hnext := derivedNeighborhood_space_of_insert_face K L hLK he

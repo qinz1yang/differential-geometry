@@ -49,7 +49,8 @@ theorem ds_normSq (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ)
     (hV₂ : DifferentiableAt ℝ (fun z : ℝ => (V z t).2) x) :
     c.ds g lambda (fun y r => c.normSq g lambda V y r) x t =
       2 * c.inner g lambda x t (c.Ds g lambda V x t) (V x t) := by
-  have hinner := inner_self_hasDerivAt_along (I := I) (n := 1) le_rfl (g t)
+  have hinner := inner_self_hasDerivAt_along (E := E) (H := H) (I := I) (M := M)
+    (n := 1) le_rfl (g t)
     (fun z : ℝ => c.projection.lift z t) (fun z => (V z t).1) x hγ hV
   have hsnd := (hV₂.hasDerivAt.mul hV₂.hasDerivAt).const_mul (lambda ^ 2)
   have hderiv : HasDerivAt (fun z : ℝ => (g t).inner (c.projection.lift z t)
@@ -97,7 +98,8 @@ theorem ds_normSq (g : ℝ → SmoothRiemannianMetric I M)
       (chartRepAt (I := I) (fun z : ℝ => c.lift z t) (fun z => V z t) x) x) :
     c.ds g (fun y r => c.normSq g V y r) x t =
       2 * (g t).inner (c.lift x t) (c.Ds g V x t) (V x t) := by
-  have hinner := inner_self_hasDerivAt_along (I := I) (n := 1) le_rfl (g t)
+  have hinner := inner_self_hasDerivAt_along (E := E) (H := H) (I := I) (M := M)
+    (n := 1) le_rfl (g t)
     (fun z : ℝ => c.lift z t) (fun z => V z t) x hγ hV
   have hd : deriv (fun z : ℝ => c.normSq g V z t) x =
       2 * (g t).inner (c.lift x t) (c.Dx g V x t) (V x t) := by
@@ -105,7 +107,7 @@ theorem ds_normSq (g : ℝ → SmoothRiemannianMetric I M)
         (fun z : ℝ => (g t).inner (c.lift z t) (V z t) (V z t)) := by
       funext z; rfl
     rw [hne, hinner.deriv]
-    rfl
+    simp only [CurveMap.Dx]
   have hsmul : (g t).inner (c.lift x t) (c.Ds g V x t) (V x t) =
       (c.speed g x t)⁻¹ * (g t).inner (c.lift x t) (c.Dx g V x t) (V x t) := by
     simp only [CurveMap.Ds, map_smul, smul_apply, smul_eq_mul]
@@ -166,13 +168,16 @@ private theorem speed_contDiff (g : ℝ → SmoothRiemannianMetric I M) (lambda 
     (hlambda : 0 < lambda) (t : ℝ) (ht : t ∈ J) :
     ContDiff ℝ ∞ (fun x => c.speed g lambda x t) := by
   have hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ (fun x : ℝ => c.projection.lift x t) :=
-    contMDiffOn_univ.mp (CurveMap.space_slice_contMDiffOn c.projection J hc.1 t ht)
+    contMDiffOn_univ.mp
+      (CurveMap.space_slice_contMDiffOn (E := E) (H := H) (I := I) (M := M) c.projection J hc.1 t ht)
   have hX : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
       (fun x => TotalSpace.mk' E (c.projection.lift x t)
         (c.projection.X (I := I) x t)) := by
-    have h := velocity_contMDiff (I := I) (fun x : ℝ => c.projection.lift x t) hγ
+    have h := velocity_contMDiff (E := E) (H := H) (I := I) (M := M)
+      (fun x : ℝ => c.projection.lift x t) hγ
     simpa only [CurveMap.X] using h
-  have hinner := inner_contDiff (I := I) (g t) (fun x : ℝ => c.projection.lift x t)
+  have hinner := inner_contDiff (E := E) (H := H) (I := I) (M := M) (g t)
+    (fun x : ℝ => c.projection.lift x t)
     (fun x => c.projection.X x t) (fun x => c.projection.X x t) hγ hX hX
   have hslice : ContDiff ℝ ∞ (fun x : ℝ => c.y x t) := by
     have hcomp : ContDiffOn ℝ ∞
@@ -219,7 +224,7 @@ private theorem deriv_deriv_nonpos_of_isLocalMax {G : ℝ → ℝ} {x₀ : ℝ}
     ((hG.derivWithin (m := 1) (by norm_num)).differentiableAt (by norm_num)).hasDerivAt
   have hEv : ∀ᶠ y in 𝓝 x₀, y ≠ x₀ → deriv (deriv G) x₀ / 2 < slope (deriv G) x₀ y :=
     eventually_nhdsWithin_iff.mp
-      (h2.tendsto_slope.eventually (eventually_gt_nhds (by linarith)))
+      (h2.tendsto_slope.eventually (eventually_gt_nhds (by linarith only [hcon])))
   obtain ⟨δ, hδpos, hδ⟩ := Metric.eventually_nhds_iff.mp hEv
   obtain ⟨ε, hεpos, hε⟩ := Metric.eventually_nhds_iff.mp hmax
   obtain ⟨v, hvopen, hvmem, hvCD⟩ :=
@@ -229,40 +234,40 @@ private theorem deriv_deriv_nonpos_of_isLocalMax {G : ℝ → ℝ} {x₀ : ℝ}
   obtain ⟨ρ, hρpos, hρ⟩ := Metric.mem_nhds_iff.mp hvmem'
   have hm : 0 < min δ (min ε ρ) := lt_min hδpos (lt_min hεpos hρpos)
   have hhδ : min δ (min ε ρ) / 2 < δ := by
-    have := min_le_left δ (min ε ρ); linarith
+    have := min_le_left δ (min ε ρ); linarith only [this, hδpos]
   have hhε : min δ (min ε ρ) / 2 < ε := by
-    have h1 := min_le_right δ (min ε ρ); have h2 := min_le_left ε ρ; linarith
+    have h1 := min_le_right δ (min ε ρ); have h2 := min_le_left ε ρ; linarith only [h1, h2, hεpos]
   have hhρ : min δ (min ε ρ) / 2 < ρ := by
-    have h1 := min_le_right δ (min ε ρ); have h2 := min_le_right ε ρ; linarith
+    have h1 := min_le_right δ (min ε ρ); have h2 := min_le_right ε ρ; linarith only [h1, h2, hρpos]
   have hderivpos : ∀ y ∈ Ioo x₀ (x₀ + min δ (min ε ρ) / 2), 0 < deriv G y := by
     intro y hy
     have hdist : dist y x₀ < δ := by
-      rw [Real.dist_eq, abs_of_pos (by linarith [hy.1])]
-      linarith [hy.2, hhδ]
-    have hne : y ≠ x₀ := by linarith [hy.1]
+      rw [Real.dist_eq, abs_of_pos (by linarith only [hy.1])]
+      linarith only [hy.2, hhδ]
+    have hne : y ≠ x₀ := by linarith only [hy.1]
     have hb := hδ hdist hne
     have hsl : slope (deriv G) x₀ y = deriv G y / (y - x₀) := by
       rw [slope_def_field, hd0, sub_zero]
     rw [hsl] at hb
-    have hyx : 0 < y - x₀ := by linarith [hy.1]
-    have : 0 < deriv G y / (y - x₀) := by linarith
+    have hyx : 0 < y - x₀ := by linarith only [hy.1]
+    have : 0 < deriv G y / (y - x₀) := by linarith only [hb, hcon]
     exact (div_pos_iff_of_pos_right hyx).mp this
   have hcont : ContinuousOn G (Icc x₀ (x₀ + min δ (min ε ρ) / 2)) := by
     refine hvCD'.continuousOn.mono ?_
     intro y hy
     refine hρ ?_
     rw [Metric.mem_ball, Real.dist_eq, abs_lt]
-    exact ⟨by linarith [hy.1, hm], by linarith [hy.2, hhρ]⟩
+    exact ⟨by linarith only [hy.1, hm, hρpos], by linarith only [hy.2, hhρ]⟩
   have hmono := strictMonoOn_of_deriv_pos (convex_Icc _ _) hcont
     (fun y hy => by
       rw [interior_Icc] at hy
       exact hderivpos y hy)
   have hlt : G x₀ < G (x₀ + min δ (min ε ρ) / 2) :=
-    hmono (left_mem_Icc.mpr (by linarith)) (right_mem_Icc.mpr (by linarith))
-      (by linarith)
+    hmono (left_mem_Icc.mpr (by linarith only [hm]))
+      (right_mem_Icc.mpr (by linarith only [hm])) (by linarith only [hm])
   have hle : G (x₀ + min δ (min ε ρ) / 2) ≤ G x₀ :=
-    hε (by rw [Real.dist_eq, abs_lt]; exact ⟨by linarith [hm], by linarith [hhε]⟩)
-  linarith
+    hε (by rw [Real.dist_eq, abs_lt]; exact ⟨by linarith only [hm, hεpos], by linarith only [hhε]⟩)
+  linarith only [hlt, hle]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] in
 private theorem deriv_inv_mul_nonpos {σ φ : ℝ → ℝ} {x₀ L : ℝ}
@@ -315,13 +320,15 @@ theorem scalar_maximum_principle (g : ℝ → SmoothRiemannianMetric I M) (lambd
       ⟨Int.fract_nonneg x, (Int.fract_lt_one x).le⟩
     have hmain : Real.exp (-A * (t - s)) * (f x t - y t) ≤ 0 := by
       rw [hx]
-      have hpos1 : 0 < 1 + (t - s) := by linarith [ht.1]
+      have hpos1 : 0 < 1 + (t - s) := by linarith only [ht.1]
       refine le_of_forall_pos_le_add fun ε hε => ?_
       have hη : 0 < ε / (1 + (t - s)) := div_pos hε hpos1
       have h1 := hkey (ε / (1 + (t - s))) hη (Int.fract x) hxI t ht
-      have h2 : ε / (1 + (t - s)) * (1 + (t - s)) = ε := by field_simp
-      linarith
-    nlinarith [hmain, Real.exp_pos (-A * (t - s))]
+      have h2 : ε / (1 + (t - s)) * (1 + (t - s)) = ε := by
+        rw [div_mul_cancel₀]
+        exact ne_of_gt hpos1
+      linarith only [h1, h2]
+    nlinarith only [hmain, Real.exp_pos (-A * (t - s))]
   intro η hη x₁ hx₁ t₁ ht₁
   by_contra hcon
   rw [not_le] at hcon
@@ -356,19 +363,19 @@ theorem scalar_maximum_principle (g : ℝ → SmoothRiemannianMetric I M) (lambd
     have hle : W x₁ t₁ ≤ W p₀.1 p₀.2 := hp₀max' (x₁, t₁) ⟨hx₁, ht₁⟩
     have h1 : 0 < W x₁ t₁ := by
       simp only [hW]
-      linarith
+      linarith only [hcon]
     exact lt_of_lt_of_le h1 hle
   have hWs : W p₀.1 s < 0 := by
     have h1 : W p₀.1 s = (f p₀.1 s - y s) - η := by
       simp only [hW, sub_self, mul_zero, Real.exp_zero, one_mul, add_zero, mul_one]
     rw [h1]
-    linarith [hinit p₀.1, hη]
+    linarith only [hinit p₀.1, hη]
   have ht₀pos : s < p₀.2 := by
     rcases lt_or_eq_of_le ht₀.1 with h | h
     · exact h
     · exfalso
       rw [← h] at hMpos
-      linarith
+      linarith only [hMpos, hWs]
   have huniq : UniqueDiffWithinAt ℝ (Icc s u) p₀.2 := (uniqueDiffOn_Icc hsu) p₀.2 ht₀
   have hfdiff : HasDerivWithinAt (fun t => f p₀.1 t)
       (derivWithin (f p₀.1) (Icc s u) p₀.2) (Icc s u) p₀.2 := by
@@ -417,7 +424,7 @@ theorem scalar_maximum_principle (g : ℝ → SmoothRiemannianMetric I M) (lambd
     have hlt : t < p₀.2 := htlt
     have hle : W p₀.1 t ≤ W p₀.1 p₀.2 := hmaxT htJ
     rw [slope_def_field]
-    exact div_nonneg_iff.mpr (Or.inr ⟨by linarith, by linarith⟩)
+    exact div_nonneg_iff.mpr (Or.inr ⟨by linarith only [hle], by linarith only [hlt]⟩)
   have hlocalW : ∀ᶠ x in 𝓝 p₀.1, W x p₀.2 ≤ W p₀.1 p₀.2 := by
     rw [Metric.eventually_nhds_iff]
     refine ⟨1 / 2, by norm_num, fun y hy => ?_⟩
@@ -431,12 +438,12 @@ theorem scalar_maximum_principle (g : ℝ → SmoothRiemannianMetric I M) (lambd
         exact hy01 ⟨h, not_lt.mp h1⟩
       rcases lt_or_ge y 0 with hlt | hge
       · have hy1 : y + 1 ∈ Icc 0 1 :=
-          ⟨by linarith [hy.1, hx₀.1], by linarith [hlt]⟩
+          ⟨by linarith only [hy.1, hx₀.1], by linarith only [hlt]⟩
         rw [← hWper y p₀.2]
         exact hp₀max' (y + 1, p₀.2) ⟨hy1, ht₀⟩
       · have hgt : 1 < y := hy01' hge
         have hy1 : y - 1 ∈ Icc 0 1 :=
-          ⟨by linarith [hgt], by linarith [hy.2, hx₀.2]⟩
+          ⟨by linarith only [hgt], by linarith only [hy.2, hx₀.2]⟩
         have hshift : y - 1 + 1 = y := by ring
         rw [← hshift, hWper (y - 1) p₀.2]
         exact hp₀max' (y - 1, p₀.2) ⟨hy1, ht₀⟩
@@ -446,9 +453,9 @@ theorem scalar_maximum_principle (g : ℝ → SmoothRiemannianMetric I M) (lambd
     simp only [hW] at hz
     have hexp : 0 < Real.exp (-A * (p₀.2 - s)) := Real.exp_pos _
     have h2 : Real.exp (-A * (p₀.2 - s)) * (f z p₀.2 - y p₀.2) ≤
-        Real.exp (-A * (p₀.2 - s)) * (f p₀.1 p₀.2 - y p₀.2) := by linarith
+        Real.exp (-A * (p₀.2 - s)) * (f p₀.1 p₀.2 - y p₀.2) := by linarith only [hz]
     have h3 := le_of_mul_le_mul_left h2 hexp
-    linarith
+    linarith only [h3]
   have hslice2 : ContDiffAt ℝ 2 (fun x => f x p₀.2) p₀.1 := by
     have hjoint : ContDiffWithinAt ℝ ∞ (fun p : ℝ × ℝ => f p.1 p.2)
         (univ ×ˢ Icc s u) (p₀.1, p₀.2) := hf (p₀.1, p₀.2) ⟨trivial, ht₀⟩
@@ -522,7 +529,7 @@ theorem scalar_maximum_principle (g : ℝ → SmoothRiemannianMetric I M) (lambd
           (derivWithin (f p₀.1) (Icc s u) p₀.2 - (A * y p₀.2 + F p₀.2)) ≤
         -A * (f p₀.1 p₀.2 - y p₀.2) +
           (c.ds g lambda (c.ds g lambda f) p₀.1 p₀.2 +
-            A * f p₀.1 p₀.2 + F p₀.2 - (A * y p₀.2 + F p₀.2)) := by linarith
+            A * f p₀.1 p₀.2 + F p₀.2 - (A * y p₀.2 + F p₀.2)) := by linarith only [hpde']
     have hB : -A * (f p₀.1 p₀.2 - y p₀.2) +
           (c.ds g lambda (c.ds g lambda f) p₀.1 p₀.2 +
             A * f p₀.1 p₀.2 + F p₀.2 - (A * y p₀.2 + F p₀.2)) =
@@ -531,8 +538,8 @@ theorem scalar_maximum_principle (g : ℝ → SmoothRiemannianMetric I M) (lambd
         (c.ds g lambda (c.ds g lambda f) p₀.1 p₀.2) ≤ 0 :=
       mul_nonpos_of_nonneg_of_nonpos hexp.le hdsds
     have hD := mul_le_mul_of_nonneg_left (hA.trans_eq hB) hexp.le
-    linarith
-  linarith [hnonneg, hbound]
+    linarith only [hD, hC, hη]
+  linarith only [hnonneg, hbound]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] in
 private theorem inner_add_left (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ)
@@ -549,7 +556,7 @@ private theorem normSq_nonneg (g : ℝ → SmoothRiemannianMetric I M) (lambda :
     0 ≤ c.normSq g lambda V x t := by
   have hsq : 0 ≤ (lambda * (V x t).2) * (lambda * (V x t).2) := mul_self_nonneg _
   simp only [ProductCurve.normSq, ProductCurve.inner]
-  nlinarith [hsq, metric_inner_self_nonneg (g t) (c.projection.lift x t) (V x t).1]
+  nlinarith only [hsq, metric_inner_self_nonneg (g t) (c.projection.lift x t) (V x t).1]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] in
 private theorem normSq_eq_zero_of_apply_eq_zero (g : ℝ → SmoothRiemannianMetric I M)
@@ -635,10 +642,10 @@ def differenceSubsolutionOfDifferenceEquation
       ring
     have habs : 2 * c₁.inner g lambda x t (h.lower x t) (h.field x t) ≤
         2 * |c₁.inner g lambda x t (h.lower x t) (h.field x t)| := by
-      linarith [le_abs_self (c₁.inner g lambda x t (h.lower x t) (h.field x t))]
+      linarith only [le_abs_self (c₁.inner g lambda x t (h.lower x t) (h.field x t))]
     have hbound := h.lower_bound x t ht
     have htime := hkatoTime x t ht
-    linarith
+    linarith only [hsigma, hsplit, habs, hbound, htime]
   detects := h.detects
 
 def differenceSubsolutionSelf (g : ℝ → SmoothRiemannianMetric I M)

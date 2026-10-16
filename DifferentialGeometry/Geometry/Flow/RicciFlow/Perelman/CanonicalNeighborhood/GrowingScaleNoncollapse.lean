@@ -47,63 +47,11 @@ theorem tensor_noncollapsed_of_growing_scales
       ENNReal.ofReal kappa * ENNReal.ofReal r ^ Module.finrank ℝ E ≤
         riemannianVolumeMeasure (I := I) (M := L.M) L.metric
           (riemannianBallOf L.metric z r) := by
-  intro z r hr hcurvature
-  have hreference (k : ℕ) : (C.domain k).referenceMetric = (C.domain k).limitMetric := by
-    rw [hcanonical k]
-    rfl
-  let n := Module.finrank ℝ E
-  let epsilon : ℕ → ℝ := fun j => 1 / ((j : ℝ) + 1)
-  let s : ℕ → ℝ := fun j => r / (1 + epsilon j) ^ 2
-  have hepsilon : Tendsto epsilon atTop (𝓝 (0 : ℝ)) :=
-    tendsto_one_div_add_atTop_nhds_zero_nat
-  have hone : Tendsto (fun j => 1 + epsilon j) atTop (𝓝 (1 : ℝ)) := by
-    simpa only [add_zero] using
-      (tendsto_const_nhds : Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (𝓝 1)).add hepsilon
-  have hs : Tendsto s atTop (𝓝 r) := by
-    simpa only [s, Pi.div_def, one_pow, div_one] using
-      (tendsto_const_nhds : Tendsto (fun _ : ℕ => r) atTop (𝓝 r)).div
-        (hone.pow 2) (by norm_num : (1 : ℝ) ^ 2 ≠ 0)
-  have hreal : Tendsto (fun j => ENNReal.ofReal (s j)) atTop (𝓝 (ENNReal.ofReal r)) := by
-    simpa only [Function.comp_def] using
-      ENNReal.continuous_ofReal.continuousAt.tendsto.comp hs
-  have hleft := ENNReal.Tendsto.const_mul (a := ENNReal.ofReal kappa)
-    (ENNReal.Tendsto.pow (n := n) hreal) (Or.inr ENNReal.ofReal_ne_top)
-  have hsqrt : Tendsto (fun j => Real.sqrt ((1 + epsilon j) ^ n)) atTop
-      (𝓝 (1 : ℝ)) := by
-    simpa only [one_pow, Real.sqrt_one, Function.comp_def] using
-      Real.continuous_sqrt.continuousAt.tendsto.comp (hone.pow n)
-  have hcoef : Tendsto (fun j => ENNReal.ofReal (Real.sqrt ((1 + epsilon j) ^ n)))
-      atTop (𝓝 (1 : ℝ≥0∞)) := by
-    simpa only [ENNReal.ofReal_one, Function.comp_def] using
-      ENNReal.continuous_ofReal.continuousAt.tendsto.comp hsqrt
-  have hright : Tendsto (fun j =>
-      ENNReal.ofReal (Real.sqrt ((1 + epsilon j) ^ n)) *
-        riemannianVolumeMeasure (I := I) (M := L.M) L.metric (riemannianBallOf L.metric z r))
-      atTop (𝓝 (riemannianVolumeMeasure (I := I) (M := L.M) L.metric
-        (riemannianBallOf L.metric z r))) := by
-    simpa only [one_mul] using ENNReal.Tendsto.mul_const hcoef (Or.inl one_ne_zero)
-  apply le_of_tendsto_of_tendsto' hleft hright
-  intro j
-  have he : 0 < epsilon j := by dsimp only [epsilon]; positivity
-  have h1 : 0 < 1 + epsilon j := by linarith
-  have hsj : 0 < s j := div_pos hr (sq_pos_of_pos h1)
-  have hbuffer : (1 + epsilon j) * s j < r := by
-    calc
-      (1 + epsilon j) * s j = r / (1 + epsilon j) := by
-        dsimp only [s]
-        field_simp [ne_of_gt h1]
-      _ < r := div_lt_self hr (by linarith)
-  obtain ⟨kv, hkv⟩ := exists_pointed_buffered_ball_volume_le_at
-    C hreference hcomplete z hsj he hbuffer he
-  obtain ⟨kc, hkc⟩ := exists_pointed_ball_curvature_control
-    C hcanonical hcomplete z hsj he hbuffer hcurvature
-  obtain ⟨kr, hkr⟩ := eventually_atTop.1 (hradii.eventually_ge_atTop (s j))
-  let k := max kv (max kc kr)
-  have hkvk : kv ≤ k := Nat.le_max_left _ _
-  have hkck : kc ≤ k := (Nat.le_max_left _ _).trans (Nat.le_max_right _ _)
-  have hkrk : kr ≤ k := (Nat.le_max_right _ _).trans (Nat.le_max_right _ _)
-  exact (hsource (subseq k) (Φ.map k z) (s j) hsj (hkr k hkrk)
-    (hkc k hkck)).trans (hkv k hkvk)
+  refine tensor_noncollapsed_of_eventually_pointed_canonical_convergence C hcanonical hcomplete
+    kappa ?_
+  intro r' hr'
+  filter_upwards [hradii.eventually_ge_atTop r'] with i hi p hp
+  exact hsource (subseq i) p r' hr' hi hp
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 

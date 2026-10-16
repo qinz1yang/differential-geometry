@@ -34,11 +34,12 @@ private noncomputable def firstCovariantDerivativeApplicationLinearMap
       (iteratedCovGrad (I := I) g 0 s 1 U)
   map_add' := fun U V => by
     rw [iteratedCovGrad_add]
-    change operatorFieldApply (I := I) (M := M) g (s + 1) c Φ
-        (iteratedCovGrad (I := I) g 0 s 1 U + iteratedCovGrad (I := I) g 0 s 1 V) = _
-    exact operatorFieldApplication_add_right (I := I) (M := M) g (s + 1) c Φ _ _
+    exact operatorFieldApplication_add_right (I := I) (M := M) g (s + 1) c Φ
+      (iteratedCovGrad (I := I) g 0 s 1 U) (iteratedCovGrad (I := I) g 0 s 1 V)
   map_smul' := fun a U => by
-    simp only [RingHom.id_apply, iteratedCovGrad_smul, operatorFieldApplication_smul_right]
+    rw [iteratedCovGrad_smul]
+    exact operatorFieldApplication_smul_right (I := I) (M := M) g (s + 1) c a Φ
+      (iteratedCovGrad (I := I) g 0 s 1 U)
 
 noncomputable def firstCovariantDerivativeApplication
     (g : SmoothRiemannianMetric I M) (s c : ℕ)
@@ -84,21 +85,15 @@ theorem firstCovariantDerivativeApplication_ccTensorToHs
       ccTensorToHs (I := I) (M := M) g c (2 : ℝ)
         (operatorFieldApply (I := I) (M := M) g (s + 1) c Φ
           (iteratedCovGrad (I := I) g 0 s 1 U)) := by
-  let A : ℝ := Real.sqrt
-    (∑ j ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g (s + 1) c j Φ‖ ^ 2)
-  have hsum : 0 ≤
-      ∑ j ∈ Finset.range 3,
-        ‖iteratedCovGrad (I := I) g (s + 1) c j Φ‖ ^ 2 :=
-    Finset.sum_nonneg fun j _ => sq_nonneg _
+  let S : ℝ := ∑ j ∈ Finset.range 3,
+      ‖iteratedCovGrad (I := I) g (s + 1) c j Φ‖ ^ 2
+  let A : ℝ := Real.sqrt S
+  have hsum : 0 ≤ S := by
+    simp only [S]
+    exact Finset.sum_nonneg fun j _ => sq_nonneg _
   have hA : 0 ≤ A := Real.sqrt_nonneg _
-  have hΦ :
-      (∑ j ∈ Finset.range 3,
-        ‖iteratedCovGrad (I := I) g (s + 1) c j Φ‖ ^ 2) ≤ A ^ 2 := by
-    rw [show A ^ 2 =
-      ∑ j ∈ Finset.range 3,
-        ‖iteratedCovGrad (I := I) g (s + 1) c j Φ‖ ^ 2 by
-      simp only [A, Real.sq_sqrt hsum]]
+  have hA2 : A ^ 2 = S := by simp only [A, Real.sq_sqrt hsum]
+  have hΦ : S ≤ A ^ 2 := le_of_eq hA2.symm
   obtain ⟨C, _, happ⟩ :=
     operatorFieldApplication_h2_h3_h2 (I := I) (M := M) hDim g s c
   have hdense : DenseRange

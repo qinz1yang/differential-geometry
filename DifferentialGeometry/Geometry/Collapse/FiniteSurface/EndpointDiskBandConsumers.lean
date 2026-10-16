@@ -43,9 +43,9 @@ theorem nonempty_homeomorph_disk_closedBall_of_endpoint (o : ManifoldOrientation
     (hdense : ∀ t ∈ Icc (0 : ℝ) 10, ∃ y ∈ closedBall z₀ 10, |q y - t| ≤ δ) {a : ℝ}
     (ha : a ∈ Icc (1 : ℝ) 9) :
     ∃ h : Disk 2 ≃ₜ closedBall z₀ a, ∀ x ∈ diskSphere 2, (h x : Z) ∈ sphere z₀ a := by
-  obtain ⟨-, -, hdisk⟩ := finiteSurface_endpoint_disk_band o k hr hnorm hK hδ hδ' hq0 hqnn hdist
-    hdense
-  obtain ⟨-, e, he, hrange, hbd⟩ := hdisk a ha
+  have hrow :=
+    finiteSurface_endpoint_disk_band o k hr hnorm hK hδ hδ' hq0 hqnn hdist hdense
+  obtain ⟨-, e, he, hrange, hbd⟩ := hrow.2.2 a ha
   refine ⟨he.isEmbedding.toHomeomorph.trans (Homeomorph.setCongr hrange), fun x hx => ?_⟩
   rw [← hbd]
   exact ⟨x, hx, rfl⟩
@@ -58,7 +58,8 @@ theorem finiteSurface_noncompact_plane_or_cylinder [NoncompactSpace Z]
     (hnorm : ∀ (x : Z) (w : TangentSpace (𝓡 2) x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (k.inner x w w)))
     (hK : ∀ x (v w : TangentSpace (𝓡 2) x), 0 ≤ k.sectionalCurvature x v w) :
     Nonempty (Z ≃ₜ E2) ∨ Nonempty (Z ≃ₜ AddCircle (1 : ℝ) × ℝ) := by
-  rcases finiteSurface_types o k hr hnorm hK with ⟨hc, -⟩ | ⟨-, h⟩
+  have htypes := finiteSurface_types o k hr hnorm hK
+  rcases htypes with ⟨hc, -⟩ | ⟨-, h⟩
   · exact absurd hc (not_compactSpace_iff.mpr inferInstance)
   · exact h
 

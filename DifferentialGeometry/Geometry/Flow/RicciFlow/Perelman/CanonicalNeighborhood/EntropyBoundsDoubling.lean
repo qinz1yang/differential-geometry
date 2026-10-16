@@ -15,11 +15,9 @@ open DifferentialGeometry.Integral.Measure
 
 theorem doublingConstant_eq_localDoublingFactor (n : ℕ) (a : ℝ) (hn : 2 ≤ n) (ha : 0 ≤ a) :
     doublingConstant n a = localDoublingFactor n a := by
-  have hn0 : (n : ℝ) ≠ 0 := by
-    have : 0 < n := lt_of_lt_of_le (by norm_num) hn
-    exact_mod_cast this.ne'
+  have hn0 : (n : ℝ) ≠ 0 := (Nat.cast_pos.mpr (by omega : 0 < n)).ne'
   have hdpos : 0 < n - 1 := Nat.sub_pos_of_lt hn
-  have hd : 0 < ((n - 1 : ℕ) : ℝ) := by exact_mod_cast hdpos
+  have hd : 0 < ((n - 1 : ℕ) : ℝ) := Nat.cast_pos.mpr hdpos
   have hfrac : 0 ≤ a / ((n - 1 : ℕ) : ℝ) := div_nonneg ha hd.le
   set q : ℝ := Real.sqrt (a / ((n - 1 : ℕ) : ℝ)) with hqdef
   have hq : 0 ≤ q := Real.sqrt_nonneg _
@@ -66,57 +64,58 @@ theorem local_volume_doubling_of_localDoubling
     (riemannianVolumeMeasure I M g (riemannianBallOf (I := I) g x r)).toReal ≤
       localDoublingFactor (Module.finrank ℝ E) a *
         (riemannianVolumeMeasure I M g (riemannianBallOf (I := I) g x (r / 2))).toReal := by
-  have hballR : riemannianBallOf (I := I) g x r =
-      {y : M | riemannianEDist I x y < ENNReal.ofReal r} := by
+  have hballR : riemannianBallOf (I := I) (M := M) g x r =
+      {y : M | riemannianEDist (I := I) (M := M) x y < ENNReal.ofReal r} := by
     unfold riemannianBallOf
     congr with y
-    rw [riemannianEDistOf_eq_riemannianEDist (I := I) g hEnorm x y]
-  have hballS : riemannianBallOf (I := I) g x (r / 2) =
-      {y : M | riemannianEDist I x y < ENNReal.ofReal (r / 2)} := by
+    rw [riemannianEDistOf_eq_riemannianEDist (I := I) (M := M) g hEnorm x y]
+  have hballS : riemannianBallOf (I := I) (M := M) g x (r / 2) =
+      {y : M | riemannianEDist (I := I) (M := M) x y < ENNReal.ofReal (r / 2)} := by
     unfold riemannianBallOf
     congr with y
-    rw [riemannianEDistOf_eq_riemannianEDist (I := I) g hEnorm x y]
-  have hRicOn : ricciBoundedBelowOn (I := I) g
-      {y : M | riemannianEDist I x y < ENNReal.ofReal r} (-a / r ^ 2) := by
+    rw [riemannianEDistOf_eq_riemannianEDist (I := I) (M := M) g hEnorm x y]
+  have hRicOn : ricciBoundedBelowOn (I := I) (M := M) g
+      {y : M | riemannianEDist (I := I) (M := M) x y < ENNReal.ofReal r} (-a / r ^ 2) := by
     intro y hy v
-    have hyb : y ∈ riemannianBallOf (I := I) g x r := by
+    have hyb : y ∈ riemannianBallOf (I := I) (M := M) g x r := by
       rw [hballR]
       exact hy
     have h := hRic y hyb v
-    have hmetric : metricRicciAt (I := I) g y (fun _ : Fin 2 => v) =
-        ricciTensor (I := I) g y v v := by
+    have hmetric : metricRicciAt (I := I) (M := M) g y (fun _ : Fin 2 => v) =
+        ricciTensor (I := I) (M := M) g y v v := by
       have hv : (fun _ : Fin 2 => v) = vec2 v v := by
         funext i
         fin_cases i <;> simp [vec2]
       rw [hv]
-      exact metricRicciAt_apply_eq_ricciTensor (I := I) g y v v
+      exact metricRicciAt_apply_eq_ricciTensor (I := I) (M := M) g y v v
     have hc : -a * r⁻¹ ^ 2 = -a / r ^ 2 := by rw [inv_pow, div_eq_mul_inv]
     rw [hmetric, hc] at h
     exact h
   rw [hballR, hballS]
   have hmain := localDoubling (I := I) (M := M) g hEnorm x hn ha hr hRicOn
   have hmono : riemannianVolumeMeasure I M g
-        {y : M | riemannianEDist I x y < ENNReal.ofReal (r / 2)} ≤
-      riemannianVolumeMeasure I M g {y : M | riemannianEDist I x y < ENNReal.ofReal r} :=
+        {y : M | riemannianEDist (I := I) (M := M) x y < ENNReal.ofReal (r / 2)} ≤
+      riemannianVolumeMeasure I M g
+        {y : M | riemannianEDist (I := I) (M := M) x y < ENNReal.ofReal r} :=
     measure_mono fun y hy => lt_of_lt_of_le hy (ENNReal.ofReal_le_ofReal (by linarith))
   have hdcpos : 0 ≤ doublingConstant (Module.finrank ℝ E) a :=
     (doublingConstant_pos (Module.finrank ℝ E) a hn ha).le
   calc (riemannianVolumeMeasure I M g
-        {y : M | riemannianEDist I x y < ENNReal.ofReal r}).toReal
+        {y : M | riemannianEDist (I := I) (M := M) x y < ENNReal.ofReal r}).toReal
       ≤ (ENNReal.ofReal (doublingConstant (Module.finrank ℝ E) a) *
           riemannianVolumeMeasure I M g
-            {y : M | riemannianEDist I x y < ENNReal.ofReal (r / 2)}).toReal :=
+            {y : M | riemannianEDist (I := I) (M := M) x y < ENNReal.ofReal (r / 2)}).toReal :=
         ENNReal.toReal_mono' hmain fun hb => by
           rcases ENNReal.mul_eq_top.1 hb with ⟨h1, h2⟩ | ⟨h1, _⟩
           · exact top_unique (h2 ▸ hmono)
           · exact absurd h1 ENNReal.ofReal_ne_top
     _ = doublingConstant (Module.finrank ℝ E) a *
         (riemannianVolumeMeasure I M g
-          {y : M | riemannianEDist I x y < ENNReal.ofReal (r / 2)}).toReal :=
+          {y : M | riemannianEDist (I := I) (M := M) x y < ENNReal.ofReal (r / 2)}).toReal :=
         ENNReal.toReal_ofReal_mul _ _ hdcpos
     _ = localDoublingFactor (Module.finrank ℝ E) a *
         (riemannianVolumeMeasure I M g
-          {y : M | riemannianEDist I x y < ENNReal.ofReal (r / 2)}).toReal := by
+          {y : M | riemannianEDist (I := I) (M := M) x y < ENNReal.ofReal (r / 2)}).toReal := by
         rw [doublingConstant_eq_localDoublingFactor (Module.finrank ℝ E) a hn ha]
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
@@ -201,13 +200,13 @@ theorem local_entropy_volume_closed [I.Boundaryless]
   let : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
   let : PseudoEMetricSpace M := inferInstance
   let : IsRiemannianManifold I M := ⟨fun _ _ => rfl⟩
-  let : CompleteSpace M := (RiemannianMetricComplete.of_compact (I := I) g).complete
+  let : CompleteSpace M := (RiemannianMetricComplete.of_compact (I := I) (M := M) g).complete
   have hEnorm : IsMetricNorm (I := I) (M := M) g :=
-    fun y v => tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g y v
+    fun y v => tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) (M := M) g y v
   refine cutoff_entropy_doubling (I := I) (M := M) g hdim x hr
     (one_le_doublingConstant (Module.finrank ℝ E) a hdim ha) hb ?_ hscalar
-  simpa only [doublingConstant_eq_localDoublingFactor (Module.finrank ℝ E) a hdim ha] using
-    local_volume_doubling_of_localDoubling (I := I) (M := M) g hEnorm x hdim ha hr hRic
+  rw [doublingConstant_eq_localDoublingFactor (Module.finrank ℝ E) a hdim ha]
+  exact local_volume_doubling_of_localDoubling (I := I) (M := M) g hEnorm x hdim ha hr hRic
 
 end StrongContext
 

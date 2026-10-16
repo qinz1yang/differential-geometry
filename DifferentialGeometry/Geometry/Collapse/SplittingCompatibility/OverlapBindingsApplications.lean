@@ -78,11 +78,11 @@ theorem exists_overlap_comparison_parameter_riemannian (g : SmoothRiemannianMetr
               max (αF + β / ℓ₀) (αG + (β + δ + 2 * (τ + 24 * j * τ)) / t) ^ 2)) := by
   obtain ⟨σ, hσ, hσone, hprop⟩ :=
     exists_splitting_compatibility_parameter_riemannian.{u} (I := I) hj hjk hkn hτ hτone hν hνone
-  refine ⟨σ, hσ, hσone, fun p hsec hno A B _ _ a₀ b₀ φ ψ S D hS hSa dF dG αF αG ℓ₀ t β δ
-    hαF hℓ₀ ht hβ hδ hF hG hDS htests => ?_⟩
-  exact exists_coisometry_overlap_comparison_of_splittingCompatible φ ψ
-    (hprop M g hmetric p hsec hno A B a₀ b₀ φ ψ) S D ha0 ha ha2 hS hSa dF dG hαF hℓ₀ ht hβ hδ
-    hF hG hDS htests
+  exact ⟨σ, hσ, hσone, fun p hsec hno A B _ _ a₀ b₀ φ ψ S D hS hSa dF dG αF αG ℓ₀ t β δ
+    hαF hℓ₀ ht hβ hδ hF hG hDS htests =>
+    exists_coisometry_overlap_comparison_of_splittingCompatible φ ψ
+      (hprop M g hmetric p hsec hno A B a₀ b₀ φ ψ) S D ha0 ha ha2 hS hSa dF dG hαF hℓ₀ ht hβ hδ
+      hF hG hDS htests⟩
 
 end GC.MetricGeometry
 
@@ -143,12 +143,12 @@ theorem exists_centered_affine_c1_parameter_riemannian (g : SmoothRiemannianMetr
   obtain ⟨σ, hσ, hσone, hprop⟩ :=
     GC.MetricGeometry.exists_splitting_compatibility_parameter_riemannian.{u} (I := I)
       hj hjk hkn hτ hτone hν hνone
-  refine ⟨σ, hσ, hσone, fun p hsec hno A B _ _ a₀ b₀ φ ψ F G L T s H₀ α hHτ hHσ hHa hL hT hα
-    hs hH hF hG hDF hDG htestF htestG => ?_⟩
-  exact centered_affine_c1_of_splittingCompatible g hmetric F G φ ψ
-    (hprop M g (DifferentialGeometry.Geometry.Collapse.riemannianEDistOf_eq_ofReal_dist g hmetric)
-      p hsec hno A B a₀ b₀ φ ψ)
-    ha0 ha ha2 hHτ hHσ hHa hL hT hα hs hH hF hG hDF hDG htestF htestG
+  exact ⟨σ, hσ, hσone, fun p hsec hno A B _ _ a₀ b₀ φ ψ F G L T s H₀ α hHτ hHσ hHa hL hT hα
+    hs hH hF hG hDF hDG htestF htestG =>
+    centered_affine_c1_of_splittingCompatible g hmetric F G φ ψ
+      (hprop M g (DifferentialGeometry.Geometry.Collapse.riemannianEDistOf_eq_ofReal_dist g hmetric)
+        p hsec hno A B a₀ b₀ φ ψ)
+      ha0 ha ha2 hHτ hHσ hHa hL hT hα hs hH hF hG hDF hDG htestF htestG⟩
 
 end DifferentialGeometry.Geometry.Fibration
 

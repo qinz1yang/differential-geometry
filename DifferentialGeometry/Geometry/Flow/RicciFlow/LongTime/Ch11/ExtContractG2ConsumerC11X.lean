@@ -59,9 +59,19 @@ example : type_of% @finitePresentedStaticCapsOfStage.{u} := by
   intro P ι _ precision hδ hδ1 f hf hdisj hs R hnontrivial t₀ t₁ fixed D ε m hD Q Ret Disc Bidx
     oQ oRet oDisc G L E A B a hboundary hB hDisc hCap htrace hG hL
     hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w hOutput
-  have x := finitePresentedStaticCapsOfStage_C11X P hδ hδ1 f hf hdisj hs R hnontrivial hD
-    oQ oRet oDisc G L E A B a hboundary hB hDisc hCap htrace hG hL
-    hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w hOutput
+  have x :
+          Σ e : E.RetainedBoundaryIndex ≃ Bidx,
+            {S : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m ε b //
+              (∀ b, HEq b.val (e b).val) ∧
+              ∀ b, (S b).delta = c * precision (e b).val.1 ∧
+                (S b).order = k' (e b) ∧
+                HEq (S b).neck (d (e b)).oriented.toNormalizedNeck ∧
+                (S b).witness.HasRadialCoordinates ∧
+                ∀ u : standardCapWindow D,
+                  (S b).inclusion ((S b).witness.window u) = _} :=
+    finitePresentedStaticCapsOfStage_C11X P hδ hδ1 f hf hdisj hs R hnontrivial hD
+      oQ oRet oDisc G L E A B a hboundary hB hDisc hCap htrace hG hL
+      hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w hOutput
   exact ⟨x.1, ⟨x.2.1, x.2.2.1, fun b =>
     ⟨(x.2.2.2 b).1, (x.2.2.2 b).2.1, (x.2.2.2 b).2.2.1, (x.2.2.2 b).2.2.2.2⟩⟩⟩
 

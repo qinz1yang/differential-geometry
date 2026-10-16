@@ -62,7 +62,8 @@ theorem scalHessFrameSymm
     (i j : CoordinateIdx (𝕜 := Real) E) :
     scalHessFrame (I := I) (M := M) g F hx gInv i j =
       scalHessFrame (I := I) (M := M) g F hx gInv j i := by
-  simpa [scalHessFrame] using
+  dsimp only [scalHessFrame]
+  exact
     DifferentialGeometry.Geometry.Connection.scalar_curvature_hessian_trace_symmetric (I := I) (M := M) (g := g)
       (basis := F.basisAt hx) gInv hinv i j
 
@@ -106,7 +107,8 @@ theorem frameScalHess_symm
     (i j : CoordinateIdx (𝕜 := Real) E) :
     frameScalHess (I := I) (M := M) g F hx i j =
       frameScalHess (I := I) (M := M) g F hx j i := by
-  simpa [frameScalHess] using
+  dsimp only [frameScalHess]
+  exact
     scalHessFrameSymm (I := I) (M := M) g F hx
       (frameInvMetric (I := I) (M := M) g F hx)
       (frameInvMetric_real (I := I) (M := M) g F hx) i j

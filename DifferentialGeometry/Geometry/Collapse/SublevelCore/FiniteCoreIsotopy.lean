@@ -56,30 +56,30 @@ theorem finite_core_enclosure {M : Type*} [MetricSpace M] [ChartedSpace H M]
     {D : Set N} (hin : closedBall n (1 / 2) ⊆ interior D) (hout : D ⊆ ball n 2) :
     {x | η x ≤ 1 / 8} ⊆ interior ((j : N → M) '' D) ∧ (j : N → M) '' D ⊆ {x | η x < 3} := by
   have hqn : 0 ≤ dist q n := dist_nonneg
-  have hqR : q ∈ ball q R := mem_ball_self (by linarith)
-  have hnR' : n ∈ ball q R := by rw [mem_ball, dist_comm]; linarith
+  have hqR : q ∈ ball q R := mem_ball_self (by linarith only [hqn, hnR])
+  have hnR' : n ∈ ball q R := by rw [mem_ball, dist_comm]; linarith only [hnR]
   have hDR : D ⊆ ball q R := fun x hx => by
     have h := hout hx
     rw [mem_ball] at h ⊢
-    have := dist_triangle x n q
-    rw [dist_comm n q] at this
-    linarith
+    have htri := dist_triangle x n q
+    rw [dist_comm n q] at htri
+    linarith only [h, htri, hnR]
   refine ⟨fun y hy => ?_, ?_⟩
   · have hy' : η y ≤ 1 / 8 := hy
     have hyn : dist (j n) y < 3 / 20 := by
-      have := (abs_lt.mp (hclose y)).1
-      linarith
+      have hlt := (abs_lt.mp (hclose y)).1
+      linarith only [hlt, hy', he]
     have hjqn := (abs_lt.mp (hdistj q hqR n hnR')).2
     have hyq : y ∈ ball (j q) (dist q n + 1) := by
       rw [mem_ball]
-      have := dist_triangle y (j n) (j q)
-      rw [dist_comm y (j n), dist_comm (j n) (j q)] at this
-      linarith
+      have htri := dist_triangle y (j n) (j q)
+      rw [dist_comm y (j n), dist_comm (j n) (j q)] at htri
+      linarith only [htri, hyn, hjqn]
     obtain ⟨x, hxR, rfl⟩ := hcov hyq
     have hnx := (abs_lt.mp (hdistj n hnR' x hxR)).1
     have hxn : x ∈ closedBall n (1 / 2) := by
       rw [mem_closedBall, dist_comm]
-      linarith
+      linarith only [hnx, hyn]
     have hopen : IsOpen ((j : N → M) '' interior D) :=
       j.toOpenPartialHomeomorph.isOpen_image_of_subset_source isOpen_interior
         ((interior_subset.trans hDR).trans hsrc)
@@ -89,7 +89,7 @@ theorem finite_core_enclosure {M : Type*} [MetricSpace M] [ChartedSpace H M]
     have h1 := (abs_lt.mp (hdistj n hnR' x (hDR hx))).2
     have h2 := (abs_lt.mp (hclose (j x))).2
     change η (j x) < 3
-    linarith
+    linarith only [h1, h2, hxn, he]
 
 variable [I.Boundaryless] [IsManifold I ∞ N] [NeZero (Module.finrank ℝ E)]
   {M : ℕ → Type*} [∀ i, MetricSpace (M i)] [∀ i, ChartedSpace H (M i)]
@@ -155,17 +155,21 @@ theorem exists_finite_collar_constants_core_isotopy [∀ i, SigmaCompactSpace (M
         Hs 1 '' ((j i : N → M i) '' D) = {x | η i x ≤ ρ} := by
   let jK : ∀ i, PartialDiffeomorph I I N (M i) (2 : ℕ) := fun i =>
     DifferentialGeometry.PartialDiffeomorph.ofLE (j i) (WithTop.coe_le_coe.mpr le_top)
-  obtain ⟨α, B, hα, hB, U, hUo, hDU, hcpt, hsub, hcol⟩ :=
+  have hcollar :=
     exists_uniform_collar_finite_limit (M := M) hr G hGnorm g hmetric (K := 2) le_rfl q jK hexh
       hconv hdist hcover n hDc hin hout hO hDO V hV.continuousOn hneg
-  refine ⟨α, B, hα, hB, U, hUo, hDU, hcpt, hsub, hcol, ?_⟩
-  intro ε hε1 hεB η e hη
+  obtain ⟨α, B, hα, hB, restC₁⟩ := hcollar
+  obtain ⟨U, hUo, hDU, hcpt, restC₂⟩ := restC₁
+  obtain ⟨hsub, hcol⟩ := restC₂
+  refine ⟨α, B, hα, hB, U, hUo, hDU, hcpt, hsub, hcol, fun ε hε1 hεB η e hη => ?_⟩
   set R : ℝ := dist q n + 3 with hRdef
   have hqn : 0 ≤ dist q n := dist_nonneg
   filter_upwards [hcol, hη, hexh (closedBall q R) (isCompact_closedBall q R),
-    hdist R (1 / 10) (by norm_num), hcover (dist q n + 1) R (by positivity) (by linarith)]
+    hdist R (1 / 10) (by norm_num),
+    hcover (dist q n + 1) R (by linarith only [hqn]) (by linarith only [hqn, hRdef])]
     with i hci hηi hsrcR hdistR hcovR ρ hρ
-  obtain ⟨he, hclose, hlip, Wi, hWi, hCWi, hηWi, hgrad⟩ := hηi
+  obtain ⟨he, hclose, hlip, restη⟩ := hηi
+  obtain ⟨Wi, hWi, hCWi, hηWi, hgrad⟩ := restη
   let : RiemannianBundle (fun x : M i => TangentSpace I x) := ⟨(g i).toRiemannianMetric⟩
   have : IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x) :=
     isContinuousRiemannianBundle_of_smoothRiemannianMetric (g i)
@@ -177,16 +181,16 @@ theorem exists_finite_collar_constants_core_isotopy [∀ i, SigmaCompactSpace (M
   have hEnorm : IsMetricNorm (I := I) (g i) := isMetricNorm_of_riemannianBundle (g i)
   have : ProperSpace (M i) := Manifold.properSpace_of_isRiemannianManifold I
   have hsrcball : ball q R ⊆ (j i).source := ball_subset_closedBall.trans hsrcR
-  obtain ⟨hAD, hDb⟩ := finite_core_enclosure (j i) q n le_rfl hsrcball hdistR hcovR he hclose
-    hin hout
+  obtain ⟨hAD, hDb⟩ := finite_core_enclosure (η := η i) (e := e i) (D := D)
+    (j i) q n le_rfl hsrcball hdistR hcovR he hclose hin hout
   have hDR : D ⊆ ball q R := fun x hx => by
     have h := hout hx
     rw [mem_ball] at h ⊢
-    have := dist_triangle x n q
-    rw [dist_comm n q] at this
-    linarith
+    have htri := dist_triangle x n q
+    rw [dist_comm n q] at htri
+    linarith only [h, htri, hRdef]
   have hDsrc : D ⊆ (j i).source := hDR.trans hsrcball
-  have hnc : n ∈ (j i).source := hsrcball (by rw [mem_ball, dist_comm]; linarith)
+  have hnc : n ∈ (j i).source := hsrcball (by rw [mem_ball, dist_comm]; linarith only [hRdef])
   have hηc : Continuous (η i) :=
     (hlip.continuous.add (continuous_const.dist continuous_id)).congr
       (fun x => sub_add_cancel (η i x) (dist (j i n) x))
@@ -201,15 +205,18 @@ theorem exists_finite_collar_constants_core_isotopy [∀ i, SigmaCompactSpace (M
       0 < (g i).inner x (gradientFun (I := I) (g i) (η i) x)
         (gradientFun (I := I) (g i) (η i) x) := by
     intro x hx
-    have hm : 0 < 1 - (ε : ℝ) := by linarith
+    have hm : 0 < 1 - (ε : ℝ) := by linarith only [hε1]
     exact lt_of_lt_of_le (sq_pos_of_pos hm) (hgrad x (hKC x hx).1 (hKC x hx).2)
   have hjclosed : IsClosed ((j i : N → M i) '' D) :=
     (hDc.image_of_continuousOn ((j i).contMDiffOn.continuousOn.mono hDsrc)).isClosed
   have hUsub : U ⊆ closure U := subset_closure
+  have hfrD : frontier D ⊆ D := hDc.isClosed.frontier_subset
+  have hfront : frontier ((j i : N → M i) '' D) ⊆ (j i : N → M i) '' frontier D :=
+    frontier_image_subset_image_frontier (j i) hDc hDsrc
   have hfr : frontier ((j i : N → M i) '' D) ⊆ (j i : N → M i) '' (U ∩ (j i).source) := by
     intro y hy
-    obtain ⟨x, hx, rfl⟩ := frontier_image_subset_image_frontier (j i) hDc hDsrc hy
-    exact ⟨x, ⟨hDU hx, hDsrc (hDc.isClosed.frontier_subset hx)⟩, rfl⟩
+    obtain ⟨x, hx, rfl⟩ := hfront hy
+    exact ⟨x, ⟨hDU hx, hDsrc (hfrD hx)⟩, rfl⟩
   have hnU : n ∉ U := fun h => (hsub (hUsub h)).1.2 rfl
   have hnot : j i n ∉ (j i : N → M i) '' (U ∩ (j i).source) := by
     rintro ⟨x, hx, heq⟩
@@ -220,10 +227,12 @@ theorem exists_finite_collar_constants_core_isotopy [∀ i, SigmaCompactSpace (M
         ((j i : N → M i) '' D) ∩ L = {x | f x ≤ 0} ∩ L ∧
         0 < mvfderiv (I := I) f y (modelPushedField (j i) V y) := by
     intro y hy
-    obtain ⟨x, hx, rfl⟩ := frontier_image_subset_image_frontier (j i) hDc hDsrc hy
-    obtain ⟨L, hL, hxL, f, hf, hLf, hfv⟩ := hdef x hx
-    obtain ⟨L', hL', hjL', hf', hset, hpos'⟩ := model_defining_function_pushforward (j i) V
-      hDsrc (hDsrc (hDc.isClosed.frontier_subset hx)) hL hxL hf hLf hfv
+    obtain ⟨x, hx, rfl⟩ := hfront hy
+    obtain ⟨L, hL, hxL, restD⟩ := hdef x hx
+    obtain ⟨f, hf, hLf, hfv⟩ := restD
+    obtain ⟨L', hL', hjL', restL⟩ := model_defining_function_pushforward (j i) V
+      hDsrc (hDsrc (hfrD hx)) hL hxL hf hLf hfv
+    obtain ⟨hf', hset, hpos'⟩ := restL
     exact ⟨L', hL', hjL', fun y => f ((j i).symm y), hf', hset, hpos'⟩
   have hUO : U ⊆ O := fun x hx => (hsub (hUsub hx)).2
   have hZB : ∀ y ∈ (j i : N → M i) '' (U ∩ (j i).source),
@@ -231,9 +240,7 @@ theorem exists_finite_collar_constants_core_isotopy [∀ i, SigmaCompactSpace (M
     rintro y ⟨x, ⟨hxU, hxs⟩, rfl⟩
     rw [modelPushedField_apply (j i) V hxs]
     have h := (hci x (hUsub hxU)).1
-    calc √((g i).inner (j i x) (mfderiv I I (j i : N → M i) x (V x))
-          (mfderiv I I (j i : N → M i) x (V x))) ≤ √((2 * B) ^ 2) := Real.sqrt_le_sqrt h
-      _ = 2 * B := Real.sqrt_sq (by linarith)
+    exact (Real.sqrt_le_sqrt h).trans (le_of_eq (Real.sqrt_sq (by linarith only [hB])))
   have hdirU : ∀ y ∈ (j i : N → M i) '' (U ∩ (j i).source),
       ∀ u ∈ inwardMinimizingDirections (I := I) (g i) hEnorm (j i n) y,
         (g i).inner y (modelPushedField (j i) V y) u ≤ -α := by
@@ -242,7 +249,7 @@ theorem exists_finite_collar_constants_core_isotopy [∀ i, SigmaCompactSpace (M
     exact inner_le_of_mem_inwardMinimizingDirections_of_finite (g i) hEnorm
       (hci x (hUsub hxU)).2 hu
   exact exists_isotopy_of_collar_direction_margin (g i) hEnorm hηc hWi hηWi
-    (⟨by linarith [hρ.1], by linarith [hρ.2]⟩ : ρ ∈ Ioo (1 / 8 : ℝ) 3)
+    (⟨by linarith only [hρ.1], by linarith only [hρ.2]⟩ : ρ ∈ Ioo (1 / 8 : ℝ) 3)
     hK hKW hpos hlip hjclosed hAD hDb
     ((j i).toOpenPartialHomeomorph.isOpen_image_of_subset_source (hUo.inter (j i).open_source)
       inter_subset_right) hfr hnot (modelPushedField (j i) V)

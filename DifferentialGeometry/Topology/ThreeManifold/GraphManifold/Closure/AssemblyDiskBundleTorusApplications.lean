@@ -48,7 +48,10 @@ theorem nonempty_solidTorus_diffeomorph_of_liftFlow_of_rim_identity {M : Type u}
     Nonempty (solidTorusCarrier.{u}.Carrier ≃ₘ⟮solidTorusCarrier.{u}.model, 𝓡∂ 3⟯ M) := by
   obtain ⟨K, hK, hKi, -, ε, hε, hlo, hhi⟩ :=
     exists_diskIsotopy_from_refl_fixing_rim μ N hN hrim hμN
+  have htrans : ∀ (t : ℝ) (x : ClosedCell 2),
+      1 - ε < t → Φ (2 * Real.pi) (fibre (K t x)) = fibre x :=
+    fun t x ht => by rw [hhi t x ht]; exact hμ x
   exact nonempty_solidTorus_diffeomorph_of_liftFlow p hp Φ hΦ hΦadd hΦp fibre hfibre hrange K hK
-    hKi hε hlo (fun t x ht => by rw [hhi t x ht]; exact hμ x)
+    hKi hε hlo htrans
 
 end GC.GraphManifold.Assembly

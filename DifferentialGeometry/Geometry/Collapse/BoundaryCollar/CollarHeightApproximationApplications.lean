@@ -40,7 +40,7 @@ theorem CuspEmbedding.exists_smooth_height_C1 (e : CuspEmbedding W g K δ X) (hK
               (show ℝ from v.2 0)| ≤
             ε * Real.sqrt (e.cusp.metric.inner p v v) := by
   obtain ⟨η, -, hη, hb⟩ := e.exists_smooth_height_C2 hK hε
-  exact ⟨η, hη, fun p hp h2 h98 => ⟨(hb p hp h2 h98).1, (hb p hp h2 h98).2.1⟩⟩
+  exact ⟨η, hη, fun p hp h2 h98 => let h := hb p hp h2 h98; ⟨h.1, h.2.1⟩⟩
 
 /-- The vertical Hessian error: along the unit vertical vector `∂_z` of the model the Hessian of
 `η - ζ` is at most `ε`. -/
@@ -55,11 +55,12 @@ theorem CuspEmbedding.exists_smooth_height_hessian_vertical (e : CuspEmbedding W
               (mfderiv halfCollarModel W.model e.toFun p v)| ≤ ε := by
   obtain ⟨η, hη, -, hb⟩ := e.exists_smooth_height_C2 hK hε
   refine ⟨η, hη, fun p hp h2 h98 v hv1 hv2 => ?_⟩
-  have hH : e.cusp.metric.inner p v v = 1 := by
-    rw [cusp_inner_vertical e.cusp p v hv1, hv2, one_pow]
+  have hH : Real.sqrt (e.cusp.metric.inner p v v) = 1 := by
+    rw [cusp_inner_vertical e.cusp p v hv1, hv2, one_pow, Real.sqrt_one]
   have h := (hb p hp h2 h98).2.2 v v
-  rw [hH, Real.sqrt_one, mul_one, mul_one] at h
-  exact h
+  calc _ ≤ ε * Real.sqrt (e.cusp.metric.inner p v v) *
+        Real.sqrt (e.cusp.metric.inner p v v) := h
+    _ = ε := by simp only [hH, mul_one]
 
 /-- The Z contract (E8) in each collar of a nearly cuspidal boundary. -/
 theorem NearlyCuspidalBoundary.exists_smooth_height_C2 (B : NearlyCuspidalBoundary W g K δ)

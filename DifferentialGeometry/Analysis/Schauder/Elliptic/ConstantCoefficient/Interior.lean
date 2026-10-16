@@ -66,20 +66,19 @@ theorem interior_laplacian_schauder_estimate_of_cutoff
     cutoffJet1_hasFDerivAt chi dchi d2chi u du d2u hchi hdchi hu hdu
   have hbound :
       ‖cutoffLaplacian chi dchi d2chi u du d2u‖ ≤
-        cutoffLaplacianSupConst chi dchi d2chi u du d2u := by
-    exact_mod_cast nnnorm_cutoffLaplacian_le chi dchi d2chi u du d2u
+        cutoffLaplacianSupConst chi dchi d2chi u du d2u :=
+    NNReal.coe_le_coe.mpr (nnnorm_cutoffLaplacian_le chi dchi d2chi u du d2u)
   have hholder := cutoffLaplacian_holderWith chi dchi d2chi u du d2u
     hchiHolder hdchiHolder hlapchiHolder huHolder hduHolder hfHolder
   have hglobal := laplacian_schauder_estimate halpha0 halpha1
     (cutoffValue chi u) (cutoffJet1 chi dchi u du)
-    (cutoffJet2 chi dchi d2chi u du d2u) hw hdw hbound (by
-      simpa only [cutoffLaplacian] using hholder)
+    (cutoffJet2 chi dchi d2chi u du d2u) hw hdw hbound hholder
   have heq : Set.EqOn (u : V → F) (cutoffValue chi u : V → F) U := by
     intro x hx
     rw [cutoffValue_apply, hchi_one x hx, one_smul]
-  rw [eContDiffHolderGaugeOn_congr_of_eqOn_open hU hsU heq 2 alpha]
-  exact (eContDiffHolderGaugeOn_mono (Set.subset_univ s)
-    2 alpha (cutoffValue chi u : V → F)).trans hglobal
+  exact (le_of_eq (eContDiffHolderGaugeOn_congr_of_eqOn_open hU hsU heq 2 alpha)).trans
+    ((eContDiffHolderGaugeOn_mono (Set.subset_univ s)
+      2 alpha (cutoffValue chi u : V → F)).trans hglobal)
 
 theorem exists_interior_laplacian_schauder_bound
     {K Omega : Set V} (hK : IsCompact K) (hOmega : IsOpen Omega)
@@ -94,17 +93,15 @@ theorem exists_interior_laplacian_schauder_bound
     (hfHolder : HolderWith Kf alpha (coreLap d2u : V → F)) :
     ∃ C : NNReal, eContDiffHolderGaugeOn 2 alpha K (u : V → F) ≤ C := by
   let Ku := max (2 * ‖u‖₊) ‖du‖₊
-  have huHolder : HolderWith Ku alpha (u : V → F) := by
-    apply holderWith_of_hasFDerivAt_of_norm_le
-      (M := ‖u‖₊) (N := ‖du‖₊) halpha0.le halpha1.le hu
-    · exact fun x ↦ by simpa using u.norm_coe_le_norm x
-    · exact fun x ↦ by simpa using du.norm_coe_le_norm x
+  have huHolder : HolderWith Ku alpha (u : V → F) :=
+    holderWith_of_hasFDerivAt_of_norm_le (M := ‖u‖₊) (N := ‖du‖₊)
+      halpha0.le halpha1.le hu
+      (fun x ↦ u.norm_coe_le_norm x) (fun x ↦ du.norm_coe_le_norm x)
   let Kdu := max (2 * ‖du‖₊) ‖d2u‖₊
-  have hduHolder : HolderWith Kdu alpha (du : V → V →L[Real] F) := by
-    apply holderWith_of_hasFDerivAt_of_norm_le
-      (M := ‖du‖₊) (N := ‖d2u‖₊) halpha0.le halpha1.le hdu
-    · exact fun x ↦ by simpa using du.norm_coe_le_norm x
-    · exact fun x ↦ by simpa using d2u.norm_coe_le_norm x
+  have hduHolder : HolderWith Kdu alpha (du : V → V →L[Real] F) :=
+    holderWith_of_hasFDerivAt_of_norm_le (M := ‖du‖₊) (N := ‖d2u‖₊)
+      halpha0.le halpha1.le hdu
+      (fun x ↦ du.norm_coe_le_norm x) (fun x ↦ d2u.norm_coe_le_norm x)
   obtain ⟨U, chi, dchi, d2chi, Kchi, Kdchi, Klapchi,
     hU, hKU, hchiOne, hchiSupport, hchiRange,
     hchi, hdchi, hchiHolder, hdchiHolder, hlapchiHolder⟩ :=

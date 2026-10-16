@@ -36,9 +36,8 @@ theorem EdgeComponentModels.exists_edgeHandleLink_GRIM {P : EdgeBundle W}
         P.proj ⟨H.map (w, t), hx⟩ = M.intervalBase i t) ∧
       (∀ t, range (fun w => H.map (w, t)) = P.disk (M.intervalBase i t)) ∧
       (∀ t, (fun w => H.map (w, t)) '' diskRim = P.rim (M.intervalBase i t)) := by
-  obtain ⟨V, hV, φ, ε, hε, hrange, hφ, hφβ, hφinj, hφs, hφV, hrest⟩ :=
+  obtain ⟨V, hV, φ, ε, hε, hrange, hφ, hφβ, hφinj, hφs, hφV, H, Hm, hHm, hwhole, hproj, hdisk, hrim, _⟩ :=
     M.exists_flowEdgeHandle_GRIM i
-  obtain ⟨H, Hm, hHm, hwhole, hproj, hdisk, hrim, hflow⟩ := hrest
   exact ⟨H, hwhole, hproj, hdisk, hrim⟩
 
 /-- **A new edge handle for every interval component**, with the four link clauses. -/
@@ -50,7 +49,7 @@ theorem EdgeComponentModels.exists_edgeHandleFamily_GRIM {P : EdgeBundle W}
         P.proj ⟨(H i).map (w, t), hx⟩ = M.intervalBase i t) ∧
       (∀ t, range (fun w => (H i).map (w, t)) = P.disk (M.intervalBase i t)) ∧
       (∀ t, (fun w => (H i).map (w, t)) '' diskRim = P.rim (M.intervalBase i t)) := by
-  choose H hH using M.exists_edgeHandleLink_GRIM
-  exact ⟨H, hH⟩
+  exact ⟨fun i => (M.exists_edgeHandleLink_GRIM i).choose,
+    fun i => (M.exists_edgeHandleLink_GRIM i).choose_spec⟩
 
 end GC.GraphManifold.Assembly.FC39P0

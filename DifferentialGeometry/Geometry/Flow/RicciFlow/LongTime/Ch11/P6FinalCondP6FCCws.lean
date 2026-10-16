@@ -114,6 +114,13 @@ theorem cws_uniform_of_diagonal_final_P6FC :
     linarith
   choose Cb hCb h2 using fun n : ℕ => hB (1 - 1 / ((n : ℝ) + 2)) (hθ0 n) (hθ1 n) C
   choose Rn hRn m₀ hm₀ ζ δ₀ hζ hζh hδ h4 using fun n : ℕ => h2 n ((n : ℝ) + 1) (by positivity)
+  have hqage_of : ∀ (n : ℕ) {q age : ℝ}, 0 < q →
+      age ≤ (1 - 1 / ((n : ℝ) + 2)) * q⁻¹ →
+      q * age ≤ 1 - 1 / ((n : ℝ) + 2) := by
+    intro n q age hq hage
+    have h1 := mul_le_mul_of_nonneg_left hage hq.le
+    rwa [mul_comm (1 - 1 / ((n : ℝ) + 2)) q⁻¹, ← mul_assoc, mul_inv_cancel₀ hq.ne',
+      one_mul] at h1
   refine ⟨fun n => min (Cb n) (1 / ((n : ℝ) + 1) ^ 2), fun n => max (Rn n) ((n : ℝ) + 1),
     fun n => min (ζ n) (1 / ((n : ℝ) + 1)), fun n => min (δ₀ n) (1 / ((n : ℝ) + 1)),
     fun n => max (m₀ n) (n + 2), fun n => ⟨lt_min (hCb n) (by positivity), min_le_right _ _⟩,
@@ -126,11 +133,9 @@ theorem cws_uniform_of_diagonal_final_P6FC :
     set q := ((recordsK n i hi).static b).neck.scale with hqdef
     have hq : 0 < q := ((recordsK n i hi).static b).neck.scale_pos
     have hjc : (K n).time i.succ ≤ (K n).time (j n).castSucc := (K n).time_strictMono.monotone hl
-    have hage0 : 0 ≤ t n - (K n).time i.succ := by linarith [hjt n]
-    have hqage : q * (t n - (K n).time i.succ) ≤ 1 - 1 / ((n : ℝ) + 2) := by
-      have h1 := mul_le_mul_of_nonneg_left hage hq.le
-      rwa [show q * ((1 - 1 / ((n : ℝ) + 2)) * q⁻¹) = 1 - 1 / ((n : ℝ) + 2) by
-        field_simp] at h1
+    have hage0 : 0 ≤ t n - (K n).time i.succ := sub_nonneg.mpr (hjc.trans (hjt n).le)
+    have hqage : q * (t n - (K n).time i.succ) ≤ 1 - 1 / ((n : ℝ) + 2) :=
+      hqage_of n hq hage
     have hqcan : 0 < max (Q n) 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
     have hder : (K n).EventSlabsDerivative C (max (Q n) 1) (j n).castSucc :=
       fun j' hj' => derivativeBoundBefore_mono_qcan_P6SN _ (le_max_left _ _)
@@ -158,11 +163,9 @@ theorem cws_uniform_of_diagonal_final_P6FC :
     have hq : 0 < q := ((recordsK n i hi).static b).neck.scale_pos
     have hjc : (K n).time i.succ ≤ (K n).time (Fin.last (K n).eventCount) :=
       (K n).time_strictMono.monotone hl
-    have hage0 : 0 ≤ t n - (K n).time i.succ := by linarith [htl n]
-    have hqage : q * (t n - (K n).time i.succ) ≤ 1 - 1 / ((n : ℝ) + 2) := by
-      have h1 := mul_le_mul_of_nonneg_left hage hq.le
-      rwa [show q * ((1 - 1 / ((n : ℝ) + 2)) * q⁻¹) = 1 - 1 / ((n : ℝ) + 2) by
-        field_simp] at h1
+    have hage0 : 0 ≤ t n - (K n).time i.succ := sub_nonneg.mpr (hjc.trans (htl n).le)
+    have hqage : q * (t n - (K n).time i.succ) ≤ 1 - 1 / ((n : ℝ) + 2) :=
+      hqage_of n hq hage
     have hqcan : 0 < max (Q n) 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
     have hder : (K n).EventSlabsDerivative C (max (Q n) 1) (Fin.last (K n).eventCount) :=
       fun j' hj' => derivativeBoundBefore_mono_qcan_P6SN _ (le_max_left _ _) (hslabK n j' hj')
@@ -225,12 +228,16 @@ theorem hnotK_final_of_capWindowScalar_P6FC {K : ℕ → RetainedCoreHistory.{u}
     ((recordsK n i hi).static b).neck.scale_pos
   have hsinv : 0 < (((recordsK n i hi).static b).neck.scale)⁻¹ := inv_pos.mpr hs
   have hn2 : 0 ≤ 1 / ((n : ℝ) + 2) := by positivity
+  have hone : (1 : ℝ) - 1 / ((n : ℝ) + 2) ≤ 1 := by linarith only [hn2]
   have hage' : t n - (K n).time i.succ ≤ (((recordsK n i hi).static b).neck.scale)⁻¹ := by
-    refine hage.trans ?_
-    nlinarith
+    calc t n - (K n).time i.succ
+        ≤ (1 - 1 / ((n : ℝ) + 2)) * (((recordsK n i hi).static b).neck.scale)⁻¹ := hage
+      _ ≤ 1 * (((recordsK n i hi).static b).neck.scale)⁻¹ :=
+          mul_le_mul_of_nonneg_right hone hsinv.le
+      _ = (((recordsK n i hi).static b).neck.scale)⁻¹ := one_mul _
   have h2 := hsepF n i hi b hl hage'
   rw [hRn n] at h2
-  linarith
+  exact absurd h1 (not_le.mpr h2)
 
 /-- **consumer：diagonal 包 + final (SEP′) ⇒ final `hnotK`（`_P6FC`）**：
 `hnotK_of_diagonal_cws_P6SN` 的 final 孪生（与 event 版共用 `c` 与 diagonal 序列，见

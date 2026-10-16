@@ -77,20 +77,6 @@ theorem harmonicMapFlowSpectralTime_continuousOn
       ∀ u : EuclideanSpace ℝ {i // i ∈ S}, u ∈ Metric.ball 0 R →
         ContinuousOn
           (fun t ↦ harmonicMapFlowSpectralMassOperator (I := I) (M := M) q (g t) S u) K := by
-  let : NormedAddCommGroup
-      (EuclideanSpace ℝ {i // i ∈ S} →L[ℝ] ℝ) :=
-    ContinuousLinearMap.toNormedAddCommGroup
-  let : NormedSpace ℝ
-      (EuclideanSpace ℝ {i // i ∈ S} →L[ℝ] ℝ) :=
-    ContinuousLinearMap.toNormedSpace
-  let : NormedAddCommGroup
-      (EuclideanSpace ℝ {i // i ∈ S} →L[ℝ]
-        EuclideanSpace ℝ {i // i ∈ S} →L[ℝ] ℝ) :=
-    ContinuousLinearMap.toNormedAddCommGroup
-  let : NormedSpace ℝ
-      (EuclideanSpace ℝ {i // i ∈ S} →L[ℝ]
-        EuclideanSpace ℝ {i // i ∈ S} →L[ℝ] ℝ) :=
-    ContinuousLinearMap.toNormedSpace
   obtain ⟨Rt, hRt, htime⟩ :=
     harmonicMapFlowStateTime_continuousOn (I := I) (M := M) q S
   obtain ⟨Rm, hRm, hmass⟩ :=
@@ -130,6 +116,9 @@ theorem harmonicMapFlowSpectralTime_continuousOn
   let μt := riemannianVolumeMeasure (I := I) (M := M) (g t)
   have : IsFiniteMeasure μt :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+      (I := I) (M := M) (g t)
+  have : IsFiniteMeasureOnCompacts μt :=
+    riemannianVolumeMeasure_isFiniteMeasureOnCompacts
       (I := I) (M := M) (g t)
   have hint : Integrable
       (fun x : M ↦ harmonicMapFlowSpectralMassPointwise (I := I) (M := M) q S u x)

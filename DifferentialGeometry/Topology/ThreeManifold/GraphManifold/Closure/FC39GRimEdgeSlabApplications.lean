@@ -49,21 +49,24 @@ theorem EdgeComponentModels.exists_edgeSlabFlow_GRIM {P : EdgeBundle W}
         ∀ (z : U) (t : ℝ), |P.level - P.height (edgeSlabIncl_GRIM P V hV z)| < r' →
           P.level - P.height (edgeSlabIncl_GRIM P V hV (Fl t z)) =
             P.level - P.height (edgeSlabIncl_GRIM P V hV z) := by
-  obtain ⟨V, φ, ε, hV, hε, hrange, hφ, hφβ, -, hφs, -, hK⟩ :=
+  obtain ⟨V, φ, ε, hcoord⟩ :=
     M.exists_intervalBase_twoSidedCoordinate_GRIM i
-  refine ⟨V, hV, φ, ε, hε, hrange, hφβ, ?_⟩
+  refine ⟨V, hcoord.1, φ, ε, hcoord.2.1, hcoord.2.2.1, hcoord.2.2.2.2.1, ?_⟩
   intro _
-  have _ : IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ (W.pieceInterior (edgeSlab_GRIM P V hV)) :=
+  haveI : IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ (W.pieceInterior (edgeSlab_GRIM P V hcoord.1)) :=
     DifferentialGeometry.Manifold.interiorIsManifold W.model ∞
-  obtain ⟨hP, hB, hreg, hregb, hprop⟩ :=
-    edgeSlab_transportHypotheses_GRIM P hV hφ hφs hK
+  have hbody := edgeSlab_transportHypotheses_GRIM P hcoord.1 hcoord.2.2.2.1
+    hcoord.2.2.2.2.2.2.1 hcoord.2.2.2.2.2.2.2.2
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 1 + 1 + Module.finrank ℝ ℝ := by
     simp
-  obtain ⟨Θ, -, -, -, -, ⟨r', hr', -, U, hU, Fl, hFl, hFl0, hFlgrp, -, hFlP, hFlB⟩, -⟩ :=
-    exists_sideBoundary_interval_trivialization_preserving hdim hP hB (a := -ε) (b := 1 + ε)
-      (fun y _ _ => hreg y) (fun y _ hy => hregb y hy) hprop
+  have hSB := exists_sideBoundary_interval_trivialization_preserving hdim hbody.1 hbody.2.1
+      (a := -ε) (b := 1 + ε)
+      (fun y _ _ => hbody.2.2.1 y) (fun y _ hy => hbody.2.2.2.1 y hy) hbody.2.2.2.2
       (show -ε < -(ε / 2) by linarith) (show (0 : ℝ) ∈ Ioo (-(ε / 2)) (1 + ε / 2) by
         constructor <;> linarith) (show 1 + ε / 2 < 1 + ε by linarith)
-  exact ⟨r', ⟨U, hU⟩, Fl, hr', hFl, hFl0, hFlgrp, hFlP, hFlB⟩
+  obtain ⟨Θ, hSBbody⟩ := hSB
+  obtain ⟨r', hEr⟩ := hSBbody.2.2.2.2.1
+  obtain ⟨U, hU, D, hD⟩ := hEr.2.2
+  exact ⟨r', ⟨U, hU⟩, D, hEr.1, hD.1, hD.2.1, hD.2.2.1, hD.2.2.2.2.1, hD.2.2.2.2.2⟩
 
 end GC.GraphManifold.Assembly.FC39P0

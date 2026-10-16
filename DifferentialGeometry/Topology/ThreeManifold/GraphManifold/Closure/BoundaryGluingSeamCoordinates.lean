@@ -69,14 +69,12 @@ theorem exists_boundaryGluingSeamCoordinates :
   · intro t s hs hsδ
     have hs0 := div_nonneg hs hδ.le
     have hs1 : s / δ < 1 := (div_lt_one hδ).mpr hsδ
-    rw [T.seam_negative j t (-(s / δ)) (neg_nonpos.mpr hs0) (by linarith)]
-    change T.cutMap (T.pairing.leftCollar j _) = _
-    rw [hL]
     have he : halfSpaceScale hδ
         (halfPoint (- -(s / δ)) (neg_nonneg.mpr (neg_nonpos.mpr hs0))) = halfPoint s hs := by
-      convert physicalDepth_halfPoint hδ hs using 1
-      simp only [neg_neg]
-    rw [he]
+      simpa only [neg_neg] using physicalDepth_halfPoint hδ hs
+    rw [T.seam_negative j t (-(s / δ)) (neg_nonpos.mpr hs0) (neg_lt_neg_iff.mpr hs1)]
+    change T.cutMap (T.pairing.leftCollar j _) = _
+    rw [hL, he]
   · intro t s hs hsδ
     have hs0 := div_nonneg hs hδ.le
     have hs1 : s / δ < 1 := (div_lt_one hδ).mpr hsδ

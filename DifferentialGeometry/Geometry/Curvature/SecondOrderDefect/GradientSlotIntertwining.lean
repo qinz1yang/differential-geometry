@@ -49,20 +49,7 @@ theorem tensor0S_curry_covGradBundleEquiv_unit
   apply Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext
   intro u
-  rw [show Tensor0SSpace.toModel
-        (tensor0SCurry (I := I) (M := M) 2 x
-          ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
-            covGradBundleEquiv (I := I) (M := M) 0 2 x Φ)
-            (unitZeroSec (I := I) (M := M) x)) v) u =
-      Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
-          covGradBundleEquiv (I := I) (M := M) 0 2 x Φ)
-          (unitZeroSec (I := I) (M := M) x))
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x v) u) from
-    (TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M) (n := 2) (b := x)
-      ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
-        covGradBundleEquiv (I := I) (M := M) 0 2 x Φ)
-        (unitZeroSec (I := I) (M := M) x)) v u)]
+  rw [TensorMultilinear.tensor0S_curry_toModel_apply_tangent (I := I) (M := M)]
   rw [covGradBundleEquiv_apply_toModel (I := I) (M := M) 0 2 x Φ
     (unitZeroSec (I := I) (M := M) x)
     (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x v) u)]

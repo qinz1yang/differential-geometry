@@ -172,7 +172,7 @@ private theorem unitIntervalCollaredGluing_carrier_left_val
     have htop : (z : Icc (0 : ℝ) 1) = ⊤ := by simpa only [Set.mem_singleton_iff] using h
     have ht : (1 : ℝ) / 8 ∈ Icc (0 : ℝ) (unitIntervalCollaredGluing.ε 0) := by
       rw [show unitIntervalCollaredGluing.ε 0 = (1 : ℝ) / 4 from rfl]
-      norm_num
+      exact ⟨by positivity, by norm_num⟩
     have hv := (unitIntervalCollaredGluing.collarLeft 0 (z, ⟨(1 : ℝ) / 8, ht⟩)).2.2
     have hval : ((unitIntervalCollaredGluing.collarLeft 0 (z, ⟨(1 : ℝ) / 8, ht⟩) :
         Icc (0 : ℝ) 1) : ℝ) = ((z : Icc (0 : ℝ) 1) : ℝ) + (1 : ℝ) / 8 := rfl
@@ -192,7 +192,7 @@ private theorem unitIntervalCollaredGluing_carrier_right_val
     have hbot : (z : Icc (0 : ℝ) 1) = ⊥ := by simpa only [Set.mem_singleton_iff] using h
     have ht : (1 : ℝ) / 8 ∈ Icc (0 : ℝ) (unitIntervalCollaredGluing.ε 0) := by
       rw [show unitIntervalCollaredGluing.ε 0 = (1 : ℝ) / 4 from rfl]
-      norm_num
+      exact ⟨by positivity, by norm_num⟩
     have hv := (unitIntervalCollaredGluing.collarRight 0 (z, ⟨(1 : ℝ) / 8, ht⟩)).2.1
     have hval : ((unitIntervalCollaredGluing.collarRight 0 (z, ⟨(1 : ℝ) / 8, ht⟩) :
         Icc (0 : ℝ) 1) : ℝ) = ((z : Icc (0 : ℝ) 1) : ℝ) - (1 : ℝ) / 8 := rfl
@@ -229,7 +229,7 @@ private theorem unitIntervalCollaredGluing_isOpen_carrier_left :
       change (q.1 : Icc (0 : ℝ) 1) ∈
         BoundaryComponent.carrier (unitIntervalCollaredGluing.left 0) at hq
       rw [unitIntervalCollaredGluing_carrier_left_val ⟨(q.1 : Icc (0 : ℝ) 1), hq⟩]
-      norm_num
+      exact one_half_pos
     · intro hq
       change (q.1 : Icc (0 : ℝ) 1) ∈
         BoundaryComponent.carrier (unitIntervalCollaredGluing.left 0)
@@ -238,7 +238,7 @@ private theorem unitIntervalCollaredGluing_isOpen_carrier_left :
       · rw [h]
         exact unitIntervalCollaredGluing_mem_carrier_left
       · rw [h] at hq
-        norm_num at hq
+        exact absurd hq (not_lt_of_ge (le_of_lt one_half_lt_one))
   rw [hset]
   exact isOpen_lt (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_fst))
     continuous_const
@@ -258,7 +258,7 @@ private theorem unitIntervalCollaredGluing_isOpen_carrier_left_compl :
       rcases unitIntervalCollaredGluing_boundary_val q.1 with h | h
       · exact absurd (h ▸ unitIntervalCollaredGluing_mem_carrier_left) hq
       · rw [h]
-        norm_num
+        exact one_half_lt_one
     · intro hq
       change (q.1 : Icc (0 : ℝ) 1) ∉
         BoundaryComponent.carrier (unitIntervalCollaredGluing.left 0)
@@ -266,7 +266,7 @@ private theorem unitIntervalCollaredGluing_isOpen_carrier_left_compl :
       intro hmem
       have h := unitIntervalCollaredGluing_carrier_left_val ⟨(q.1 : Icc (0 : ℝ) 1), hmem⟩
       rw [h] at hq
-      norm_num at hq
+      exact absurd hq (not_lt_of_ge (le_of_lt one_half_pos))
   rw [hset]
   exact isOpen_lt continuous_const
     (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_fst))
@@ -284,14 +284,14 @@ private theorem unitIntervalCollaredGluing_isOpen_carrier_right :
       change (q.1 : Icc (0 : ℝ) 1) ∈
         BoundaryComponent.carrier (unitIntervalCollaredGluing.right 0) at hq
       rw [unitIntervalCollaredGluing_carrier_right_val ⟨(q.1 : Icc (0 : ℝ) 1), hq⟩]
-      norm_num
+      exact one_half_lt_one
     · intro hq
       change (q.1 : Icc (0 : ℝ) 1) ∈
         BoundaryComponent.carrier (unitIntervalCollaredGluing.right 0)
       change 1 / 2 < ((q.1 : Icc (0 : ℝ) 1) : ℝ) at hq
       rcases unitIntervalCollaredGluing_boundary_val q.1 with h | h
       · rw [h] at hq
-        norm_num at hq
+        exact absurd hq (not_lt_of_ge (le_of_lt one_half_pos))
       · rw [h]
         exact unitIntervalCollaredGluing_mem_carrier_right
   rw [hset]
@@ -312,7 +312,7 @@ private theorem unitIntervalCollaredGluing_isOpen_carrier_right_compl :
         BoundaryComponent.carrier (unitIntervalCollaredGluing.right 0) at hq
       rcases unitIntervalCollaredGluing_boundary_val q.1 with h | h
       · rw [h]
-        norm_num
+        exact one_half_pos
       · exact absurd (h ▸ unitIntervalCollaredGluing_mem_carrier_right) hq
     · intro hq
       change (q.1 : Icc (0 : ℝ) 1) ∉
@@ -321,7 +321,7 @@ private theorem unitIntervalCollaredGluing_isOpen_carrier_right_compl :
       intro hmem
       have h := unitIntervalCollaredGluing_carrier_right_val ⟨(q.1 : Icc (0 : ℝ) 1), hmem⟩
       rw [h] at hq
-      norm_num at hq
+      exact absurd hq (not_lt_of_ge (le_of_lt one_half_lt_one))
   rw [hset]
   exact isOpen_lt (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_fst))
     continuous_const
@@ -380,7 +380,7 @@ theorem unitIntervalCollaredGluing_collarSmooth :
         (contMDiff_subtypeVal_Icc.comp contMDiff_snd).congr (fun q => rfl)⟩
     · exact contMDiff_const
     · intro x hx
-      rw [isClopen_iff_frontier_eq_empty.mp ⟨by simpa using hSc.isClosed_compl, hS⟩] at hx
+      rw [isClopen_iff_frontier_eq_empty.mp ⟨by simpa only [compl_compl] using hSc.isClosed_compl, hS⟩] at hx
       exact absurd hx (Set.notMem_empty x)
   · classical
     let S : Set unitIntervalGluingStrip :=
@@ -418,7 +418,7 @@ theorem unitIntervalCollaredGluing_collarSmooth :
           (fun q => rfl)⟩
     · exact contMDiff_const
     · intro x hx
-      rw [isClopen_iff_frontier_eq_empty.mp ⟨by simpa using hSc.isClosed_compl, hS⟩] at hx
+      rw [isClopen_iff_frontier_eq_empty.mp ⟨by simpa only [compl_compl] using hSc.isClosed_compl, hS⟩] at hx
       exact absurd hx (Set.notMem_empty x)
 
 end UnitInterval

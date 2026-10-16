@@ -26,13 +26,12 @@ theorem holderOnWith_parabolicCylinder_of_slices
           (|p.time - q.time| ^ (1 / 2 : ℝ)) ^ (alpha : ℝ) := by
         rw [← Real.rpow_mul (abs_nonneg _)]
         congr 1
-        push_cast
-        ring
+        rw [NNReal.coe_div, NNReal.coe_ofNat, div_eq_inv_mul, one_div]
       _ ≤ _ := Real.rpow_le_rpow (Real.rpow_nonneg (abs_nonneg _) _) hdist alpha.coe_nonneg
   have hspace : dist p.space q.space ^ (alpha : ℝ) ≤ dist p q ^ (alpha : ℝ) := by
     apply Real.rpow_le_rpow dist_nonneg _ alpha.coe_nonneg
-    exact (LipschitzWith.prod_snd : LipschitzWith 1
-      (fun p : ParabolicPoint X => p.space)).dist_le_mul p q |>.trans_eq (one_mul _)
+    rw [← parabolicPoint_time_space p, ← parabolicPoint_time_space q, dist_parabolicPoint]
+    exact le_max_right _ _
   have hreal : dist (f p.time p.space) (f q.time q.space) ≤
       ((A + B : NNReal) : ℝ) * dist p q ^ (alpha : ℝ) := by
     calc
@@ -45,7 +44,7 @@ theorem holderOnWith_parabolicCylinder_of_slices
             (mul_le_mul_of_nonneg_left htime A.coe_nonneg))
           (((hs q.time hq.1).dist_le hp.2 hq.2).trans
             (mul_le_mul_of_nonneg_left hspace B.coe_nonneg))
-      _ = _ := by rw [NNReal.coe_add]; ring
+      _ = _ := by rw [NNReal.coe_add, add_mul]
   rw [edist_dist, edist_dist]
   calc
     ENNReal.ofReal (dist (f p.time p.space) (f q.time q.space)) ≤

@@ -133,13 +133,15 @@ theorem ObservedHistory.hprotC_of_ceiling_guarded_P6SB2
   have hXle : ∀ X : ℝ≥0∞, X + ENNReal.ofReal (L / 2 / Real.sqrt R) ≤
       X + ENNReal.ofReal (L / Real.sqrt R) := fun X =>
     add_le_add le_rfl (ENNReal.ofReal_le_ofReal
-      (div_le_div_of_nonneg_right (by linarith) hsR.le))
+      (div_le_div_of_nonneg_right (div_le_self hL (by norm_num : (1 : ℝ) ≤ 2)) hsR.le))
   let A' := A.restrictFirst (H.activeStage_mono haτI) (H.activeStage_mono hτIσ)
   have hceil := ObservedHistory.scalar_le_two_mul_stopped_ceiling_CXJT0
     H haT hσT has seedTrace y L hR hgood hQb
-    hstep hτIσ le_rfl (haS.trans haτI) (haL.trans haτ.le) (by
+    hstep hτIσ le_rfl (haS.trans haτI) (haL.trans haτ.le)
+    (by
       change (σ : ℝ) - H.time e.succ ≤ T / R
-      linarith) hz A' (fun v hav hvt => (hgoodE v (haτI.trans hav) hvt hav).le.trans (hXle _))
+      exact (sub_le_sub_left haτ.le (σ : ℝ)).trans hdepth)
+    hz A' (fun v hav hvt => (hgoodE v (haτI.trans hav) hvt hav).le.trans (hXle _))
   have key : ∀ (m : Fin (H.eventCount + 1)) (hm : H.activeStage τI = m)
       (h3' : H.activeStage a ≤ m) (h4' : m ≤ H.activeStage σ),
       metricScalarAt (H.stageMetric m (H.time e.succ)) (A.point m h3' h4') ≤ 2 * (Qb * R) := by
@@ -155,16 +157,18 @@ theorem ObservedHistory.hprotC_of_ceiling_guarded_P6SB2
   have hsc := fun b' => hscale e he b' haτ h4
   have hm1 : 3 / r ^ 2 ≤ max (3 / r ^ 2) (2 * (Qb * R)) := le_max_left _ _
   have hm2 : 2 * (Qb * R) ≤ max (3 / r ^ 2) (2 * (Qb * R)) := le_max_right _ _
+  have hmx : ∀ b' : (H.event e).RetainedBoundaryIndex,
+      max (3 / r ^ 2) (2 * (Qb * R)) < ((records e he).static b').neck.scale / 2 := by
+    intro b'
+    rw [lt_div_iff₀ (by norm_num : (0 : ℝ) < 2),
+      mul_comm (max (3 / r ^ 2) (2 * (Qb * R))) 2]
+    exact hsc b'
   have hn1 := hnc e he (seedTrace.point e.succ (h1.trans e.castSucc_lt_succ.le) h2)
-    fun b' => by linarith [hsc b']
+    fun b' => lt_of_le_of_lt (hS.trans hm1) (hmx b')
   have hn2 := hnc e he (A.point e.succ (h3.trans e.castSucc_lt_succ.le) h4)
-    fun b' => by linarith [hsc b']
-  refine ⟨fun ⟨x, hx, hzx⟩ => hn1 ⟨b, x, hzx.symm, ?_⟩,
-    fun ⟨x, hx, hzx⟩ => hn2 ⟨b, x, hzx.symm, ?_⟩⟩
-  · have hx' : ‖x.val‖ ≤ StandardCap.transitionEnd + 10 := hx
-    linarith
-  · have hx' : ‖x.val‖ ≤ StandardCap.transitionEnd + 10 := hx
-    linarith
+    fun b' => lt_of_le_of_lt (hA.trans hm2) (hmx b')
+  exact ⟨fun ⟨x, hx, hzx⟩ => hn1 ⟨b, x, hzx.symm, lt_of_le_of_lt hx hDm⟩,
+    fun ⟨x, hx, hzx⟩ => hn2 ⟨b, x, hzx.symm, lt_of_le_of_lt hx hDm⟩⟩
 
 /-- **单 record 族的 cap window 排除（`_P6SB2`，PROVED ⇐ 树内
 `exists_not_ageZeroCapPoint_of_scalar_lt_C11G`）**：
@@ -182,10 +186,11 @@ theorem exists_hnc_of_records_P6SB2 :
             ((records e he).static b).neck.scale / 2) →
           ¬ ∃ (b : (H.event e).RetainedBoundaryIndex) (x : standardCapWindow q.modelRadius),
             w = ((records e he).static b).window x ∧ ‖x.val‖ < q.modelRadius := by
-  obtain ⟨ε₀, hε₀, hnc0⟩ := exists_not_ageZeroCapPoint_of_scalar_lt_C11G.{u}
-  refine ⟨ε₀, hε₀, ?_⟩
+  have hna := exists_not_ageZeroCapPoint_of_scalar_lt_C11G.{u}
+  refine ⟨hna.choose, hna.choose_spec.1, ?_⟩
   intro H q T₀ records hacc hm hcan e he w hw
-  have h := hnc0 (records e he) hacc hm (hcan e he) (Dcap := q.modelRadius - 1) (by linarith) w hw
+  have h := hna.choose_spec.2 (records e he) hacc hm (hcan e he) (Dcap := q.modelRadius - 1)
+    (by simp only [sub_add_cancel, le_refl]) w hw
   simpa only [sub_add_cancel] using h
 
 /-- **年龄二分（`_P6SB2`，PROVED，纯实数）**：cap `i` 年轻（`aᵢ ≤ θ₀/sᵢ`）且 `M < sᵢ`；cap `e` 更晚出生
@@ -199,7 +204,7 @@ theorem lt_scale_of_age_dichotomy_P6SB2 {θ₀ M si se ai ae : ℝ} (hθ₀ : 0 
   · have h1 : θ₀ * se⁻¹ < θ₀ * si⁻¹ := (not_le.mp h).trans_le (haei.trans hai)
     have h2 : se⁻¹ < si⁻¹ := lt_of_mul_lt_mul_left h1 hθ₀.le
     have h3 : si < se := (inv_lt_inv₀ hse hsi).mp h2
-    linarith
+    exact hMi.trans h3
 
 /-- **cap 出生时刻 ceiling，无 `hprotC`（`_P6SB2`，PROVED ⇐ CXJD 结构输入族 + `hwin` + (SEP′) 型
 `hsepT` / `hsep4` + kernel records 参数）**：G6 `capCeiling_of_firstExit_P6SB` 结论逐字。与 G6 的差别：
@@ -281,7 +286,9 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_P6SB2
       t n - (K n).time i.succ ≤ θ₀ * (((recordsK n i hi).static b).neck.scale)⁻¹ →
       metricScalarAt ((K n).toHistory.event i).outputMetric (A.point i.succ le_rfl hl) ≤
         2 * (max (max 1 Cg) 1 * R n) := by
-  obtain ⟨ε₀, hε₀, hnc0⟩ := exists_hnc_of_records_P6SB2.{u}
+  have hnh := exists_hnc_of_records_P6SB2.{u}
+  let ε₀ := hnh.choose
+  obtain ⟨hε₀, hnc0⟩ := hnh.choose_spec
   obtain ⟨κ, hκdef⟩ : ∃ κ : ℝ, κ = min (min (r / 50) (localPropagationRadius C2' / 2))
       (min 1 (1 / (2 * Real.sqrt 3 * (9 + 2 * Real.exp 4)))) := ⟨_, rfl⟩
   have hρ : 0 < localPropagationRadius C2' := localPropagationRadius_pos hC2
@@ -365,8 +372,10 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_P6SB2
   have hσlast : (K n).toHistory.activeStage (σ n) < Fin.last (K n).eventCount := by
     rw [hact_σ]
     exact Fin.castSucc_lt_last (j n)
-  obtain ⟨A', hA'⟩ := trace_transport_both_P6SB ((K n).toHistory.activeStage_mono haσ) (y n)
+  have htr := trace_transport_both_P6SB ((K n).toHistory.activeStage_mono haσ) (y n)
     hact_a.symm hact_σ.symm (hyG n).symm A
+  let A' := htr.choose
+  have hA' := htr.choose_spec
   have hz : metricScalarAt ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
       (y n) ≤ 1 * R n := by
     rw [(K n).scalar_of_incoming_P6X (j n) hact_σ.symm (σ n) (yG n) (y n) (hyG n), hσt, ← hRn n,
@@ -376,9 +385,17 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_P6SB2
     change riemannianEDistOf _ (y n) (y n) < ENNReal.ofReal (1 / Real.sqrt (R n))
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr (div_pos one_pos (Real.sqrt_pos.mpr (hR n)))
-  obtain ⟨hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hnum⟩ := cstar_numerics_P6SP
+  have hcst := cstar_numerics_P6SP
     (Qb := Qb) (R := R n) (Rad := 1) (L := L n) hr hρ hc0 hQb1 (hR1 n) hκdef (by linarith only [hL4])
     (by linarith only [hL5])
+  have hℓ := hcst.1
+  have hKℓ := hcst.2.1
+  have hℓr := hcst.2.2.1
+  have hKr := hcst.2.2.2.1
+  have hKC := hcst.2.2.2.2.1
+  have hℓρ := hcst.2.2.2.2.2.1
+  have hρL := hcst.2.2.2.2.2.2.1
+  have hnum := hcst.2.2.2.2.2.2.2
   have hQb : max (max 1 Cg) 1 ≤ Qb := le_rfl
   -- kernel records 限制到 `time i⁺` 之后
   let rec' : ∀ e : Fin (K n).eventCount, (a : ℝ) ≤ (K n).toHistory.time e.succ →
@@ -392,7 +409,7 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_P6SB2
   have hDm' : StandardCap.transitionEnd + 10 < (pK n).modelRadius :=
     hTEn.trans_le ((le_add_of_nonneg_right zero_le_one).trans (hradK n))
   have hnc' := hnc0 (H := (K n).toHistory) (q := pK n) (T₀ := (a : ℝ)) rec'
-    (hacc1.trans (min_le_left _ _)) (le_trans (by omega) (hordK n)) hcan'
+    (hacc1.trans (min_le_left _ _)) (le_trans (Nat.le_add_left 2 n) (hordK n)) hcan'
   have hact_j : ∀ e : Fin (K n).eventCount, e.succ ≤ (K n).toHistory.activeStage (σ n) →
       e.succ ≤ (j n).castSucc := fun e he => hact_σ ▸ he
   have hscale' : ∀ (e : Fin (K n).eventCount) (he : (a : ℝ) ≤ (K n).toHistory.time e.succ) b,
@@ -506,7 +523,9 @@ theorem ObservedHistory.hnotKev_of_firstExit_sep_P6SB2
       A.point i.succ le_rfl hl = ((recordsK n i hi).static b).window x ∧
         ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
         t n - (K n).time i.succ ≤ θ₀ * (((recordsK n i hi).static b).neck.scale)⁻¹ := by
-  obtain ⟨ε₀, hε₀, hlow⟩ := exists_capWindow_scalar_lower_C11G.{u}
+  have hcw := exists_capWindow_scalar_lower_C11G.{u}
+  let ε₀ := hcw.choose
+  obtain ⟨hε₀, hlow⟩ := hcw.choose_spec
   have hceil := ObservedHistory.capCeiling_of_firstExit_sep_P6SB2
     hC2 hjt htj σ hσ y yG hyG R hR hR1 hRn Tn aSeed haT hsT has pT seedTrace L hL hgood hr hsmall
     hclock a₀ ha₀ hpin hRa T₀ hT₀ hOld hdσ hwin recordsK hsepT hθ₀ hRlt hcanK haccK hradK hordK
@@ -519,11 +538,18 @@ theorem ObservedHistory.hnotKev_of_firstExit_sep_P6SB2
   filter_upwards [hceil, haccE] with n hc ha
   rintro ⟨i, hi, hl, A, b, x, h1, h2, h3⟩
   have hx : ‖x.val‖ < (pK n).modelRadius := lt_of_lt_of_le h2 (hradK n)
-  have hS := hlow ((K n).toHistory.event i) ha (le_trans (by omega) (hordK n))
+  have hS := hlow ((K n).toHistory.event i) ha (le_trans (Nat.le_add_left 2 n) (hordK n))
     ((recordsK n i hi).static b) (hcanK n i hi b) x hx
   rw [← h1] at hS
   have hC := hc i hi hl A b h3
   have hP := hsep4 n i hi b hl h3
-  linarith
+  have hle : ((recordsK n i hi).static b).neck.scale ≤
+      2 * (2 * (max (max 1 Cg) 1 * R n)) := by
+    have hdiv : ((recordsK n i hi).static b).neck.scale / 2 ≤
+        2 * (max (max 1 Cg) 1 * R n) := hS.trans hC
+    have hscaled := (div_le_iff₀ (by norm_num : (0 : ℝ) < 2)).mp hdiv
+    rw [mul_comm (2 * (max (max 1 Cg) 1 * R n)) 2] at hscaled
+    exact hscaled
+  exact not_lt_of_ge hle hP
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

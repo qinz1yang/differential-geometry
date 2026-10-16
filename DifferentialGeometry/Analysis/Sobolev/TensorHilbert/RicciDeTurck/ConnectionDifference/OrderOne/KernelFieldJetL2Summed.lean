@@ -169,21 +169,11 @@ private theorem termOuter_norm_eq (g₀ g₁ : SmoothRiemannianMetric I M)
       ‖iteratedCovGrad (I := I) g₀ 3 4 q (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)‖ := by
   refine c3_norm_eq_of_sq_eq (norm_nonneg _) (norm_nonneg _) ?_
   rw [SmoothCcTensor.norm_def, SmoothCcTensor.norm_def,
-    tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g₀ 3 (4 + q)
-      (iteratedCovGrad (I := I) g₀ 3 4 q
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 4 (lieJetSlotPermCc (I := I) (M := M) g₀ σ)
-          (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁))),
-    tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g₀ 3 (4 + q)
-      (iteratedCovGrad (I := I) g₀ 3 4 q (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁))]
-  have hpt : (fun x => riemannianFiberNormSq (I := I) (M := M) g₀ 3 (4 + q) x
-        ((iteratedCovGrad (I := I) g₀ 3 4 q
-          (ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 4 (lieJetSlotPermCc (I := I) (M := M) g₀ σ)
-            (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁))).toSection x)) =
-      (fun x => riemannianFiberNormSq (I := I) (M := M) g₀ 3 (4 + q) x
-        ((iteratedCovGrad (I := I) g₀ 3 4 q
-          (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)).toSection x)) :=
-    funext fun x => termOuter_riemannianFiberNormSq_eq (I := I) (M := M) g₀ g₁ σ q x
-  rw [hpt]
+    tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g₀ 3 (4 + q),
+    tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g₀ 3 (4 + q)]
+  exact MeasureTheory.integral_congr_ae
+    (Filter.Eventually.of_forall fun x =>
+      termOuter_riemannianFiberNormSq_eq (I := I) (M := M) g₀ g₁ σ q x)
 
 private theorem term_norm_eq (g₀ g₁ : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 4)) (ρ : Equiv.Perm (Fin 3)) (q : ℕ) :
@@ -194,23 +184,11 @@ private theorem term_norm_eq (g₀ g₁ : SmoothRiemannianMetric I M)
       ‖iteratedCovGrad (I := I) g₀ 3 4 q (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)‖ := by
   refine c3_norm_eq_of_sq_eq (norm_nonneg _) (norm_nonneg _) ?_
   rw [SmoothCcTensor.norm_def, SmoothCcTensor.norm_def,
-    tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g₀ 3 (4 + q)
-      (iteratedCovGrad (I := I) g₀ 3 4 q
-        (reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 4
-          (ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 4 (lieJetSlotPermCc (I := I) (M := M) g₀ σ)
-            (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) ρ)),
-    tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g₀ 3 (4 + q)
-      (iteratedCovGrad (I := I) g₀ 3 4 q (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁))]
-  have hpt : (fun x => riemannianFiberNormSq (I := I) (M := M) g₀ 3 (4 + q) x
-        ((iteratedCovGrad (I := I) g₀ 3 4 q
-          (reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 4
-            (ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 4 (lieJetSlotPermCc (I := I) (M := M) g₀ σ)
-              (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) ρ)).toSection x)) =
-      (fun x => riemannianFiberNormSq (I := I) (M := M) g₀ 3 (4 + q) x
-        ((iteratedCovGrad (I := I) g₀ 3 4 q
-          (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)).toSection x)) :=
-    funext fun x => term_riemannianFiberNormSq_eq (I := I) (M := M) g₀ g₁ σ ρ q x
-  rw [hpt]
+    tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g₀ 3 (4 + q),
+    tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g₀ 3 (4 + q)]
+  exact MeasureTheory.integral_congr_ae
+    (Filter.Eventually.of_forall fun x =>
+      term_riemannianFiberNormSq_eq (I := I) (M := M) g₀ g₁ σ ρ q x)
 
 private lemma c3_norm_five_le {V : Type*} [SeminormedAddCommGroup V] {a b c d e : V} {n : ℝ}
     (ha : ‖a‖ = n) (hb : ‖b‖ = n) (hc : ‖c‖ = n) (hd : ‖d‖ = n) (he : ‖e‖ = n) :
@@ -238,14 +216,8 @@ private theorem lie_normSq_le_25 (g₀ g₁ : SmoothRiemannianMetric I M) (i : �
       (termOuter_norm_eq (I := I) (M := M) g₀ g₁ lieJetKOutPerm2301 i)
       (term_norm_eq (I := I) (M := M) g₀ g₁ lieJetKOutPerm1302 lieJetKInPerm102 i)
       (term_norm_eq (I := I) (M := M) g₀ g₁ lieJetKOutPerm1203 lieJetKInPerm120 i)
-  have hsq := pow_le_pow_left₀ (norm_nonneg (iteratedCovGrad (I := I) g₀ 3 4 i
-    (linearizedRicciConnectionDifferenceOrder1KernelField (I := I) g₀ g₁))) h5 2
-  calc ‖iteratedCovGrad (I := I) g₀ 3 4 i
-          (linearizedRicciConnectionDifferenceOrder1KernelField (I := I) g₀ g₁)‖ ^ 2
-      ≤ (5 * ‖iteratedCovGrad (I := I) g₀ 3 4 i
-          (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)‖) ^ 2 := hsq
-    _ = 25 * ‖iteratedCovGrad (I := I) g₀ 3 4 i
-          (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)‖ ^ 2 := by ring
+  have hsq := pow_le_pow_left₀ (norm_nonneg _) h5 2
+  exact le_trans hsq (le_of_eq (by ring))
 
 theorem linearizedRicciConnectionDifferenceOrder1KernelField_metricPerturbationPath_jet_l2_sq_le
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
@@ -278,22 +250,17 @@ theorem linearizedRicciConnectionDifferenceOrder1KernelField_metricPerturbationP
   have hb := lie_normSq_le_25 (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) i
   have hc := hcd T T' hδ_le hδ hδ'_le hδ' hTball hT'ball s hs i hi
   have h25 := mul_le_mul_of_nonneg_left hc (show (0 : ℝ) ≤ 25 by norm_num)
-  calc ‖iteratedCovGrad (I := I) g₀ 3 4 i
-          (linearizedRicciConnectionDifferenceOrder1KernelField (I := I) g₀
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))‖ ^ 2
-      ≤ 25 * ‖iteratedCovGrad (I := I) g₀ 3 4 i
-          (connectionDifferenceContravariantInsertionField (I := I) g₀
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))‖ ^ 2 := hb
-    _ ≤ 25 * (Ktop * (‖iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T‖ ^ 2 +
+  have hmid : 25 * (Ktop * (‖iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T‖ ^ 2 +
             ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T'‖ ^ 2) +
           Kc i * (1 + ∑ j ∈ Finset.range (i + 2),
             (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
-              ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2))) := h25
-    _ = 25 * Ktop * (‖iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T‖ ^ 2 +
+              ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2))) =
+      25 * Ktop * (‖iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T‖ ^ 2 +
             ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T'‖ ^ 2) +
           25 * Kc i * (1 + ∑ j ∈ Finset.range (i + 2),
             (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
               ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2)) := by ring
+  exact le_trans hb (le_trans h25 (le_of_eq hmid))
 
 theorem linearizedRicciConnectionDifferenceOrder1KernelField_metricPerturbationPath_sum_jet_l2_sq_le
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
@@ -325,38 +292,23 @@ theorem linearizedRicciConnectionDifferenceOrder1KernelField_metricPerturbationP
     25 * Kc, mul_nonneg (by norm_num) hKc_nn, ?_⟩
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball s hs
   have hcd' := hcd T T' hδ_le hδ hδ'_le hδ' hTball hT'ball s hs
-  have hsum25 : ∑ i ∈ Finset.range (a + 1),
-        ‖iteratedCovGrad (I := I) g₀ 3 4 i
-          (linearizedRicciConnectionDifferenceOrder1KernelField (I := I) g₀
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))‖ ^ 2 ≤
-      25 * ∑ i ∈ Finset.range (a + 1),
-        ‖iteratedCovGrad (I := I) g₀ 3 4 i
-          (connectionDifferenceContravariantInsertionField (I := I) g₀
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))‖ ^ 2 := by
-    rw [Finset.mul_sum]
-    exact Finset.sum_le_sum (fun i _ =>
-      lie_normSq_le_25 (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) i)
   have h25 := mul_le_mul_of_nonneg_left hcd' (show (0 : ℝ) ≤ 25 by norm_num)
-  calc ∑ i ∈ Finset.range (a + 1),
-          ‖iteratedCovGrad (I := I) g₀ 3 4 i
-            (linearizedRicciConnectionDifferenceOrder1KernelField (I := I) g₀
-              (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))‖ ^ 2
-      ≤ 25 * ∑ i ∈ Finset.range (a + 1),
-          ‖iteratedCovGrad (I := I) g₀ 3 4 i
-            (connectionDifferenceContravariantInsertionField (I := I) g₀
-              (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))‖ ^ 2 := hsum25
-    _ ≤ 25 * (Ktop * (∑ j ∈ Finset.range (a + 2),
+  have hmid : 25 * (Ktop * (∑ j ∈ Finset.range (a + 2),
               (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
                 ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2)) +
             Kc * (1 + ∑ j ∈ Finset.range (a + 2),
               (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
-                ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2))) := h25
-    _ = 25 * Ktop * (∑ j ∈ Finset.range (a + 2),
+                ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2))) =
+      25 * Ktop * (∑ j ∈ Finset.range (a + 2),
               (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
                 ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2)) +
           25 * Kc * (1 + ∑ j ∈ Finset.range (a + 2),
               (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
                 ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2)) := by ring
+  refine le_trans ?_ (le_trans h25 (le_of_eq hmid))
+  rw [Finset.mul_sum]
+  exact Finset.sum_le_sum (fun i _ =>
+    lie_normSq_le_25 (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) i)
 
 end TensorSpectral
 end Parabolic

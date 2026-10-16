@@ -28,21 +28,10 @@ theorem RampFamilyInput.exists_isSolutionOn_and_contMDiffOn_projection_slice
         ContMDiffOn 𝓘(ℝ, ℝ) I ∞
           (fun z : ℝ => (sol.map (z : Surgery.Topology.Circle) a).1) univ := by
   obtain ⟨solFam, -, hsol⟩ := L.local_dependence c₀ hs₀ hr₀
-  refine ⟨solFam c hs hr, (hsol c hs hr).1, (hsol c hs hr).2.2, ?_⟩
-  have hsm : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞
-      (fun p : ℝ × ℝ => (solFam c hs hr).projection.lift p.1 p.2)
-      ((univ : Set ℝ) ×ˢ Icc a b) := (hsol c hs hr).1.smooth.1
-  have hsub : (univ : Set ℝ) ×ˢ ({a} : Set ℝ) ⊆ univ ×ˢ Icc a b :=
-    Set.prod_mono Subset.rfl (fun t ht => by
-      rw [mem_singleton_iff] at ht
-      rw [ht]
-      exact ⟨le_rfl, B.lt.le⟩)
-  have hrestrict := hsm.mono hsub
-  have hz : ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ × ℝ) ∞ (fun z : ℝ => ((z, a) : ℝ × ℝ)) univ := by
-    rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
-    exact contMDiffOn_id.prodMk contMDiffOn_const
-  have hcomp := hrestrict.comp hz (fun z _ => ⟨mem_univ z, mem_singleton a⟩)
-  refine hcomp.congr (fun z _ => ?_)
-  simp only [Function.comp_apply, ProductCurve.projection, CurveMap.lift]
+  obtain ⟨hsol_sol, -, hsol_map⟩ := hsol c hs hr
+  refine ⟨solFam c hs hr, hsol_sol, hsol_map, ?_⟩
+  simpa only [ProductCurve.projection, CurveMap.lift] using
+    CurveMap.space_slice_contMDiffOn (solFam c hs hr).projection (Icc a b)
+      hsol_sol.smooth.1 a ⟨le_rfl, B.lt.le⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening

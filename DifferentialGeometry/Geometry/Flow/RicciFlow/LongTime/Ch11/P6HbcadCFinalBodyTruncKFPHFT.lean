@@ -29,6 +29,14 @@ universe u
 
 open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
+/-- Performance-only local instance (file-scoped helper, no public API change): the level-`1`
+smoothness instance for stage carriers, mirroring the sealed `SlabRescaling.lean` idiom. It makes
+the implicit `IsManifold ThreeModel 1 _` instance arguments of `metricScalarAt` /
+`SolutionOn.scalar` resolve directly instead of running the expensive generic search. -/
+private local instance (priority := 2000) instStageCarrierManifoldOne_P6HBCFHT
+    (P : OrientedThreeStage.{u}) : IsManifold ThreeModel 1 P.Carrier :=
+  IsManifold.of_le (I := ThreeModel) (M := P.Carrier) (n := ∞) (by decide)
+
 /-- **hUVCF 截断 final 条件形孪生（`_HFT`，PROVED）**：`…guarded2T_KFP` 逐字，`hfin` 删去，
 final 数据条件形（`G n h` 等）；结论在 `v` 前加 `∀ hfn`（证明里 `hfin n ↦ hfL`）。 -/
 theorem ObservedHistory.hUVCF_of_selection_Cg_guarded2T_HFT {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg

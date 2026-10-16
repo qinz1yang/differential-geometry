@@ -34,18 +34,31 @@ theorem encard_levelPolygons_triangle_cap_pair_add_eq
     obtain ⟨b, hb, hbx⟩ := hx.1.2
     have hab : a = b := H.injective (hax.trans hbx.symm)
     exact ⟨a, hAB ⟨ha, hab ▸ hb⟩, hax⟩
-  calc
-    (levelPolygons (H '' (A ∪ D)) f (f (H p))).encard +
+  have hAD : levelPolygons (H '' (A ∪ D)) f (f (H p)) =
+      levelPolygons (H '' A) f (f (H p)) :=
+    (congrArg (fun X => levelPolygons X f (f (H p))) (image_union H A D)).trans
+      (levelPolygons_union_cap_of_fiber_subset_singleton hHA f (f (H p)) (H p) hcapfiber)
+  have hBD : levelPolygons (H '' (B ∪ D)) f (f (H p)) =
+      levelPolygons (H '' B) f (f (H p)) :=
+    (congrArg (fun X => levelPolygons X f (f (H p))) (image_union H B D)).trans
+      (levelPolygons_union_cap_of_fiber_subset_singleton hHB f (f (H p)) (H p) hcapfiber)
+  have hsum : (levelPolygons (H '' (A ∪ D)) f (f (H p))).encard +
         (levelPolygons (H '' (B ∪ D)) f (f (H p))).encard =
-        (levelPolygons (H '' A) f (f (H p))).encard +
-          (levelPolygons (H '' B) f (f (H p))).encard := by
-      rw [image_union, image_union,
-        levelPolygons_union_cap_of_fiber_subset_singleton hHA f (f (H p)) (H p) hcapfiber,
-        levelPolygons_union_cap_of_fiber_subset_singleton hHB f (f (H p)) (H p) hcapfiber]
-    _ = (levelPolygons ((H '' A) ∪ (H '' B)) f (f (H p))).encard :=
-      (encard_levelPolygons_union_of_fiber_inter_subset_singleton
-        hHA hHB f (f (H p)) (H p) hinter).symm
-    _ = (levelPolygons (H '' S) f (f (H p))).encard := by
-      rw [← image_union, hunion]
+      (levelPolygons (H '' A) f (f (H p))).encard +
+        (levelPolygons (H '' B) f (f (H p))).encard :=
+    (congrArg (fun Z : Set (Set E) => Z.encard +
+        (levelPolygons (H '' (B ∪ D)) f (f (H p))).encard) hAD).trans
+      (congrArg (fun Z : Set (Set E) =>
+        (levelPolygons (H '' A) f (f (H p))).encard + Z.encard) hBD)
+  have hsplit : (levelPolygons ((H '' A) ∪ (H '' B)) f (f (H p))).encard =
+      (levelPolygons (H '' A) f (f (H p))).encard +
+        (levelPolygons (H '' B) f (f (H p))).encard :=
+    encard_levelPolygons_union_of_fiber_inter_subset_singleton
+      hHA hHB f (f (H p)) (H p) hinter
+  have hS : (levelPolygons ((H '' A) ∪ (H '' B)) f (f (H p))).encard =
+      (levelPolygons (H '' S) f (f (H p))).encard :=
+    congrArg (fun X => (levelPolygons X f (f (H p))).encard)
+      ((image_union H A B).symm.trans (congrArg (fun X => H '' X) hunion))
+  exact hsum.trans (hsplit.symm.trans hS)
 
 end DifferentialGeometry.Topology.PiecewiseLinear

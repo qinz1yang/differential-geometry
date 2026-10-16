@@ -16,7 +16,7 @@ theorem exists_nonneg_apply_eq_of_mem_linearHalfSpace {ℓ : E →ₗ[ℝ] ℝ} 
     ∃ r : ℝ, 0 ≤ r ∧ ℓ y = r * ℓ u := by
   obtain ⟨z, hz, r, hr, rfl⟩ := hy
   refine ⟨r, hr, ?_⟩
-  rw [map_add, map_smul, LinearMap.mem_ker.mp (hS hz), smul_eq_mul, zero_add]
+  rw [LinearMap.map_add, LinearMap.map_smul, LinearMap.mem_ker.mp (hS hz), smul_eq_mul, zero_add]
 
 theorem pos_or_pos_of_mem_foldedPlane {ℓ : E →ₗ[ℝ] ℝ} {S : Submodule ℝ E}
     (hS : S ≤ LinearMap.ker ℓ) {u v y : E} (hy : y ∈ foldedPlane S u v) (hpos : 0 < ℓ y) :
@@ -24,9 +24,7 @@ theorem pos_or_pos_of_mem_foldedPlane {ℓ : E →ₗ[ℝ] ℝ} {S : Submodule �
   have key : ∀ w : E, y ∈ linearHalfSpace S w → 0 < ℓ w := by
     intro w hw
     obtain ⟨r, hr, hval⟩ := exists_nonneg_apply_eq_of_mem_linearHalfSpace hS hw
-    refine not_le.mp fun hcon => ?_
-    rw [hval] at hpos
-    nlinarith
+    exact not_le.mp fun hcon => not_lt_of_ge (mul_nonpos_of_nonneg_of_nonpos hr hcon) (hval ▸ hpos)
   rcases hy with hy | hy
   · exact Or.inl (key u hy)
   · exact Or.inr (key v hy)
@@ -37,9 +35,7 @@ theorem neg_or_neg_of_mem_foldedPlane {ℓ : E →ₗ[ℝ] ℝ} {S : Submodule �
   have key : ∀ w : E, y ∈ linearHalfSpace S w → ℓ w < 0 := by
     intro w hw
     obtain ⟨r, hr, hval⟩ := exists_nonneg_apply_eq_of_mem_linearHalfSpace hS hw
-    refine not_le.mp fun hcon => ?_
-    rw [hval] at hneg
-    nlinarith
+    exact not_le.mp fun hcon => not_lt_of_ge (mul_nonneg hr hcon) (hval ▸ hneg)
   rcases hy with hy | hy
   · exact Or.inl (key u hy)
   · exact Or.inr (key v hy)
@@ -68,10 +64,11 @@ theorem mem_affineSpan_of_mem_openSimplex {s : Finset E} {x : E} (hx : x ∈ ope
   convexHull_subset_affineSpan _ (openSimplex_subset_convexHull s hx)
 
 open Classical in
-theorem mem_closure_inter_pos_of_coface_pos (K : Geometry.SimplicialComplex ℝ E)
+private theorem mem_closure_inter_of_coface_sign (K : Geometry.SimplicialComplex ℝ E)
     {s : Finset E} {a x : E} (haK : insert a s ∈ K.faces) (hx : x ∈ openSimplex s)
-    (ℓ : E →ᵃ[ℝ] ℝ) (hzero : EqOn ℓ (fun _ => 0) (s : Set E)) (ha : 0 < ℓ a) :
-    x ∈ closure (K.space ∩ {y | 0 < ℓ y}) := by
+    (ℓ : E →ᵃ[ℝ] ℝ) (hzero : EqOn ℓ (fun _ => 0) (s : Set E)) (P : ℝ → Prop)
+    (hsign : ∀ β : ℝ, 0 < β → P (β * ℓ a)) :
+    x ∈ closure (K.space ∩ {y | P (ℓ y)}) := by
   have hlinear := apply_eq_linear_sub_of_eqOn_zero hzero (mem_affineSpan_of_mem_openSimplex hx)
   have hcoe : (s : Set E) ⊆ ((insert a s : Finset E) : Set E) :=
     Finset.coe_subset.mpr (Finset.subset_insert a s)
@@ -79,45 +76,34 @@ theorem mem_closure_inter_pos_of_coface_pos (K : Geometry.SimplicialComplex ℝ 
     convexHull_mono hcoe (openSimplex_subset_convexHull s hx)
   have hahull : a ∈ convexHull ℝ ((insert a s : Finset E) : Set E) :=
     subset_convexHull ℝ _ (Finset.mem_insert_self a s)
-  have hsub : openSegment ℝ x a ⊆ K.space ∩ {y | 0 < ℓ y} := by
+  have hsub : openSegment ℝ x a ⊆ K.space ∩ {y | P (ℓ y)} := by
     intro y hy
     refine ⟨K.convexHull_subset_space haK ((convex_convexHull ℝ _).segment_subset hxhull hahull
       (openSegment_subset_segment ℝ x a hy)), ?_⟩
     obtain ⟨α, β, hα, hβ, hαβ, rfl⟩ := hy
     have hdiff : α • x + β • a - x = β • (a - x) := by
-      have hαeq : α = 1 - β := by linarith
-      rw [hαeq]
-      module
-    change 0 < ℓ (α • x + β • a)
-    rw [← hlinear (α • x + β • a), hdiff, map_smul, smul_eq_mul, hlinear a]
-    exact mul_pos hβ ha
+      have hαeq : α = 1 - β := eq_sub_iff_add_eq.mpr hαβ
+      rw [hαeq, sub_smul, one_smul, smul_sub]
+      abel
+    change P (ℓ (α • x + β • a))
+    rw [← hlinear (α • x + β • a), hdiff, LinearMap.map_smul, smul_eq_mul, hlinear a]
+    exact hsign β hβ
   exact closure_mono hsub (segment_subset_closure_openSegment (left_mem_segment ℝ x a))
+
+open Classical in
+theorem mem_closure_inter_pos_of_coface_pos (K : Geometry.SimplicialComplex ℝ E)
+    {s : Finset E} {a x : E} (haK : insert a s ∈ K.faces) (hx : x ∈ openSimplex s)
+    (ℓ : E →ᵃ[ℝ] ℝ) (hzero : EqOn ℓ (fun _ => 0) (s : Set E)) (ha : 0 < ℓ a) :
+    x ∈ closure (K.space ∩ {y | 0 < ℓ y}) :=
+  mem_closure_inter_of_coface_sign K haK hx ℓ hzero (fun t : ℝ => 0 < t) fun _β hβ => mul_pos hβ ha
 
 open Classical in
 theorem mem_closure_inter_neg_of_coface_neg (K : Geometry.SimplicialComplex ℝ E)
     {s : Finset E} {a x : E} (haK : insert a s ∈ K.faces) (hx : x ∈ openSimplex s)
     (ℓ : E →ᵃ[ℝ] ℝ) (hzero : EqOn ℓ (fun _ => 0) (s : Set E)) (ha : ℓ a < 0) :
-    x ∈ closure (K.space ∩ {y | ℓ y < 0}) := by
-  have hlinear := apply_eq_linear_sub_of_eqOn_zero hzero (mem_affineSpan_of_mem_openSimplex hx)
-  have hcoe : (s : Set E) ⊆ ((insert a s : Finset E) : Set E) :=
-    Finset.coe_subset.mpr (Finset.subset_insert a s)
-  have hxhull : x ∈ convexHull ℝ ((insert a s : Finset E) : Set E) :=
-    convexHull_mono hcoe (openSimplex_subset_convexHull s hx)
-  have hahull : a ∈ convexHull ℝ ((insert a s : Finset E) : Set E) :=
-    subset_convexHull ℝ _ (Finset.mem_insert_self a s)
-  have hsub : openSegment ℝ x a ⊆ K.space ∩ {y | ℓ y < 0} := by
-    intro y hy
-    refine ⟨K.convexHull_subset_space haK ((convex_convexHull ℝ _).segment_subset hxhull hahull
-      (openSegment_subset_segment ℝ x a hy)), ?_⟩
-    obtain ⟨α, β, hα, hβ, hαβ, rfl⟩ := hy
-    have hdiff : α • x + β • a - x = β • (a - x) := by
-      have hαeq : α = 1 - β := by linarith
-      rw [hαeq]
-      module
-    change ℓ (α • x + β • a) < 0
-    rw [← hlinear (α • x + β • a), hdiff, map_smul, smul_eq_mul, hlinear a]
-    exact mul_neg_of_pos_of_neg hβ ha
-  exact closure_mono hsub (segment_subset_closure_openSegment (left_mem_segment ℝ x a))
+    x ∈ closure (K.space ∩ {y | ℓ y < 0}) :=
+  mem_closure_inter_of_coface_sign K haK hx ℓ hzero (fun t : ℝ => t < 0)
+    fun _β hβ => mul_neg_of_pos_of_neg hβ ha
 
 open Classical in
 theorem mul_neg_of_mem_closure_inter_pos_of_mem_closure_inter_neg [FiniteDimensional ℝ E]

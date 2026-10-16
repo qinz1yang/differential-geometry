@@ -135,30 +135,15 @@ theorem chartPushed_cauchy_of_wkpNormChart_cauchy
     ring
   rw [h_chartPushed_eq]
   unfold wkpNormChart at h_le
-  have h_summand_le_tsum :
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNormHalfSpace
-        (d := n) k p
-        (chartPushed (n := n) (M := M)
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU
-            (modelWithCornersEuclideanHalfSpace n) M) α
-          (fun x => wkpChartFun (f i) x - wkpChartFun (f j) x))
-        (chartTargetEuclid (n := n) (M := M) α) ≤
-      ∑' α' : M,
-        DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNormHalfSpace
-          (d := n) k p
-          (chartPushed (n := n) (M := M)
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU
-              (modelWithCornersEuclideanHalfSpace n) M) α'
-            (fun x => wkpChartFun (f i) x - wkpChartFun (f j) x))
-          (chartTargetEuclid (n := n) (M := M) α') :=
-    ENNReal.le_tsum (f := fun α' : M =>
+  exact le_trans
+    (ENNReal.le_tsum (f := fun α' : M =>
       Euclidean.wkpNormHalfSpace (d := n) k p
         (chartPushed (n := n) (M := M)
           (DifferentialGeometry.Integral.Measure.chartAtlasPOU
             (modelWithCornersEuclideanHalfSpace n) M) α'
           (fun x => wkpChartFun (f i) x - wkpChartFun (f j) x))
-        (chartTargetEuclid (n := n) (M := M) α')) α
-  exact le_trans h_summand_le_tsum h_le
+        (chartTargetEuclid (n := n) (M := M) α')) α)
+    h_le
 
 theorem exists_chart_limit
     [T2Space M] [SigmaCompactSpace M]
@@ -186,19 +171,10 @@ theorem exists_chart_limit
         atTop (𝓝 0) := by
   have h_chart_cauchy := chartPushed_cauchy_of_wkpNormChart_cauchy
     (n := n) (M := M) (hp := hp) h_cauchy α
-  have h_chart_mem : ∀ N,
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkpHalfSpace
-        (d := n) k p
-        (chartPushed (n := n) (M := M)
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU
-            (modelWithCornersEuclideanHalfSpace n) M) α
-          (wkpChartFun (f N)))
-        (chartTargetEuclid (n := n) (M := M) α) := fun N =>
-    (wkpChartFun_memWkpChart (f N)) α
   exact
     Analysis.Sobolev.Euclidean.MemWkpHalfSpace.exists_limit_of_wkpNormHalfSpace_cauchy
     (chartTargetEuclid_isHalfSpaceRelOpen (n := n) (M := M) α)
-    k p hp_one h_chart_mem h_chart_cauchy
+    k p hp_one (fun N => (wkpChartFun_memWkpChart (f N)) α) h_chart_cauchy
 
 theorem chartPushed_tendstoInMeasure
     [T2Space M] [SigmaCompactSpace M]
@@ -262,20 +238,6 @@ theorem chartPushed_tendstoInMeasure
     intro h
     rw [h] at hp_one
     exact absurd hp_one (by norm_num : ¬ ((1 : ℝ≥0∞) ≤ 0))
-  have h_aesm_seq : ∀ N, AEStronglyMeasurable
-      (chartPushed (n := n) (M := M)
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU
-          (modelWithCornersEuclideanHalfSpace n) M) α
-        (wkpChartFun (f N)))
-      (volume.restrict
-        (DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace
-          (chartTargetEuclid (n := n) (M := M) α))) := fun N =>
-    ((wkpChartFun_memWkpChart (f N)) α).memLp.aestronglyMeasurable
-  have h_aesm_lim : AEStronglyMeasurable v_α
-      (volume.restrict
-        (DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace
-          (chartTargetEuclid (n := n) (M := M) α))) :=
-    h_v_mem.memLp.aestronglyMeasurable
   exact tendstoInMeasure_of_tendsto_eLpNorm_of_ne_top hp_zero hp_top
     h_eLp
 

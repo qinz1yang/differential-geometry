@@ -36,11 +36,11 @@ def hasSmoothBoundaryOfContinuousLinearEquiv
   inclH_isClosed_image := by
     change IsClosed (range (e ∘ (I ∘ hI.inclH)))
     rw [range_comp]
-    exact e.toHomeomorph.isClosedMap _ hI.inclH_isClosed_image
+    exact e.toHomeomorph.isClosedMap (range (I ∘ hI.inclH)) hI.inclH_isClosed_image
   projE := hI.projE ∘ e.symm
   projE_continuous := hI.projE_continuous.comp e.symm.continuous
-  projE_contDiff := hI.projE_contDiff.comp e.symm.contDiff
-  I_inclH_boundaryI_symm_contDiff := e.contDiff.comp hI.I_inclH_boundaryI_symm_contDiff
+  projE_contDiff := hI.projE_contDiff.comp (e.symm.contDiff : ContDiff ℝ ∞ (e.symm : F → E))
+  I_inclH_boundaryI_symm_contDiff := (e.contDiff : ContDiff ℝ ∞ (e : E → F)).comp hI.I_inclH_boundaryI_symm_contDiff
   range_I_inclH := by
     change range (e ∘ (I ∘ hI.inclH)) = frontier (range (e ∘ I))
     rw [range_comp e (I ∘ hI.inclH), range_comp e I, hI.range_I_inclH]
@@ -65,7 +65,7 @@ def hasSmoothBoundaryOfContinuousLinearEquiv
       rw [I.transContinuousLinearEquiv_range]
       exact (e.toHomeomorph.image_interior (range I)).symm
     rw [hint]
-    exact ⟨x + t • hI.inwardCoordE, henter t ht, by simp⟩
+    exact ⟨x + t • hI.inwardCoordE, henter t ht, by rw [map_add, map_smul]⟩
   inwardCoordE_transverse := by
     intro y
     change e hI.inwardCoordE ∉ range (fderiv ℝ (e ∘ (I ∘ hI.inclH ∘ hI.boundaryI.symm)) y)

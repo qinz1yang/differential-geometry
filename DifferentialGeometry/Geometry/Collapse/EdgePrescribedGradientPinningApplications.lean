@@ -99,17 +99,17 @@ theorem edgeLowCollarSmoothing_gradient_pinning :
   have hκΔ : κ * Δ ≤ 1 / 100 := by
     have h : κ ≤ 1 / (100 * Δ) := hκκ₀.trans (min_le_right _ _)
     rw [le_div_iff₀ (by positivity)] at h
-    linarith
+    linarith only [h]
   have hτsmall : τ < 1 / 10000 :=
     (hττ₀.trans (min_le_right _ _)).trans_lt (by norm_num)
   obtain ⟨F, O, hO, hCO, hFO, hF0, hFL, hval, -, -, hgrad, -⟩ :=
     exists_edge_low_collar_smoothing g hEnorm hA hΔpos hτ hτsmall hQp hdist hheight hcover hpA
-      hborder hbordercover hκ hκΔ (fun z hz => hsecκ z (ball_subset_ball (by linarith) hz))
-      hε hε1 hμ (by linarith) hθ hρ hρp hρs.contMDiffOn (by linarith)
+      hborder hbordercover hκ hκΔ (fun z hz => hsecκ z (ball_subset_ball (by linarith only [hΔpos]) hz))
+      hε hε1 hμ (by linarith only [hμ1]) hθ hρ hρp hρs.contMDiffOn (by linarith only [hlam])
   refine ⟨F, hF0, hFL, hval, fun f hfs hfL hfval htest x hx hfx hη hη' => ?_⟩
   obtain ⟨-, -, -, -, h1, h2, h3, h4⟩ := hΔcollar σ ε μ τ κ b Λ hσ hσσ₀ hε.le hε1 hμ1
     (hττ₀.trans (min_le_left _ _)) hκ (hκκ₀.trans (min_le_left _ _)) hb hbb₀ hlam
-    (by linarith) E H I M g hEnorm Y p y₀ α Q A ρ F f O hsecκ hsecb hA hQp hdist hheight hcover
+    hbudget E H I M g hEnorm Y p y₀ α Q A ρ F f O hsecκ hsecb hA hQp hdist hheight hcover
     hpA hborder hbordercover hQα hρ hρp hρs hO hCO hFO hFL (fun y => (hval y).le) hgrad hfs
     hfL hfval htest x hx hfx hη hη'
   exact ⟨h1, h2, h3, h4⟩

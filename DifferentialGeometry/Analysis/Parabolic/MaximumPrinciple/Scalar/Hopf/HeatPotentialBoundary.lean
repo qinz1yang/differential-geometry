@@ -47,9 +47,6 @@ theorem heat_pot_hopf_boundary_point_of_subsolution_barrier
   let w : Real → M → Real := fun t x ↦ u t x - v t x
   let X : Real → (x : M) → TangentSpace I x := fun _ x ↦ 0
   have hw : IsHeatPotSupersolutionOn D G V w := hu.sub hv
-  have hwcont : ContinuousOn (fun q : Real × M ↦ w q.1 q.2)
-      (Set.Icc 0 T ×ˢ Set.univ) := by
-    exact hw.jointCont.mono (Set.prod_mono hcarrier Set.Subset.rfl)
   have hwtime : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x ∈ I.interior M,
       DifferentiableWithinAt Real (fun s ↦ w s x) (Set.Icc 0 T) t := by
     intro t ht htpos x _hx
@@ -69,10 +66,9 @@ theorem heat_pot_hopf_boundary_point_of_subsolution_barrier
         parabolicOperatorWithDrift (I := I) G T X w t x := by
     intro t ht htpos x hx hwneg
     have htregular : t ∈ D.regular := hregular ⟨htpos, ht.2⟩
-    have hdiff := hw.timeDiff t htregular x
     have hderiv : derivWithin (fun s ↦ w s x) (Set.Icc 0 T) t =
         deriv (fun s ↦ w s x) t :=
-      hdiff.hasDerivAt.hasDerivWithinAt.derivWithin
+      (hw.timeDiff t htregular x).hasDerivAt.hasDerivWithinAt.derivWithin
         ((uniqueDiffOn_Icc hT).uniqueDiffWithinAt ht)
     have hpot : 0 ≤ V t x * w t x :=
       mul_nonneg_of_nonpos_of_nonpos (hV t ⟨htpos, ht.2⟩ x hx) hwneg.le
@@ -80,17 +76,17 @@ theorem heat_pot_hopf_boundary_point_of_subsolution_barrier
     unfold parabolicOperatorWithDrift heatOperatorWithDrift X
     rw [hderiv]
     simp only [driftTerm_zero_drift, add_zero]
-    linarith
+    linarith only [heqge, hpot]
   have hTcarrier : T ∈ D.carrier := hcarrier ⟨hT.le, le_rfl⟩
   exact scalar_hopf_boundary_point_of_barrier_with_boundary
     (I := I) G T hT.le X u v
-    (by simpa only [w] using hwcont)
+    (hw.jointCont.mono (Set.prod_mono hcarrier Set.Subset.rfl))
     (fun x ↦ sub_nonneg.mpr (hinit x))
     (fun t ht q ↦ sub_nonneg.mpr (hboundary t ht q))
-    (by simpa only [w] using hwtime)
-    (by simpa only [w] using hwspace)
-    (by simpa only [w] using hwgrad)
-    (by simpa only [w] using hwoperator)
+    hwtime
+    hwspace
+    hwgrad
+    hwoperator
     heq
     ((hu.sliceSmooth T hTcarrier).mdifferentiable (by simp) (p : M))
     ((hv.sliceSmooth T hTcarrier).mdifferentiable (by simp) (p : M))

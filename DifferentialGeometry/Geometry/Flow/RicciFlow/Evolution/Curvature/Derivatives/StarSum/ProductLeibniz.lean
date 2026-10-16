@@ -46,10 +46,14 @@ theorem nablaKRm_product_eval
             (fun a : Fin (4 + i) => V (Fin.castAdd (4 + j) a) x) *
           nablaKRm04Field (I := I) S t (j + 1) x
             (Fin.cons (X x) (fun a : Fin (4 + j) => V (Fin.natAdd (4 + i) a) x)) :=
-  nabla0SFun_product_eval (I := I) (S.family.connection t)
-    (nablaKRm04Field (I := I) S t i) (nablaKRm04Field (I := I) S t j)
-    (nablaKRm04Field (I := I) S t (i + 1)) (nablaKRm04Field (I := I) S t (j + 1))
-    (nablaKRm04Field_realizes (I := I) S t i) (nablaKRm04Field_realizes (I := I) S t j)
+  nabla0SFun_product_eval (E := E) (H := H) (I := I) (M := M) (s := 4 + i) (q := 4 + j)
+    (S.family.connection t)
+    (nablaKRm04Field (E := E) (H := H) (I := I) (M := M) S t i)
+    (nablaKRm04Field (E := E) (H := H) (I := I) (M := M) S t j)
+    (nablaKRm04Field (E := E) (H := H) (I := I) (M := M) S t (i + 1))
+    (nablaKRm04Field (E := E) (H := H) (I := I) (M := M) S t (j + 1))
+    (nablaKRm04Field_realizes (E := E) (H := H) (I := I) (M := M) S t i)
+    (nablaKRm04Field_realizes (E := E) (H := H) (I := I) (M := M) S t j)
     X V x
 
 end DifferentialGeometry.PDE.RicciFlow

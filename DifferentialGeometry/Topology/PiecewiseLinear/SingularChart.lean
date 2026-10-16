@@ -134,31 +134,26 @@ theorem exists_small_map_doublePointSet_normal_form_in_halfSpace_chart [FiniteDi
   have hspaceImage : G.space = e.symm '' H.space := by
     rw [hGspace, doublePointSet_comp_of_injOn u e.symm K.space
       (e.symm.injOn.mono (image_subset_iff.mpr hu)), ← hHspace]
+  have hHtarget : ∀ z ∈ H.space, z ∈ e.target := by
+    intro z hz
+    obtain ⟨a, ha, b, _, _, haz, _⟩ := hHspace ▸ hz
+    exact haz ▸ hu ha
   refine ⟨R, g, G, hR, hfinite, hgPL, hclose, hgsource, hstar, hglocal, hgCard, hgM,
     hgBoundary, hGfinite, hGspace, hGman, ?_, ?_⟩
   · intro y hy
     obtain ⟨z, hz, rfl⟩ := hspaceImage ▸ hy
-    have hzt : z ∈ e.target := by
-      obtain ⟨a, ha, b, _, _, haz, _⟩ := hHspace ▸ hz
-      exact haz ▸ hu ha
     rcases hHcross z hz with ⟨hz0, hzcross⟩ | ⟨hzpos, hzcross⟩
-    · exact Or.inl ⟨(hmemZero z hzt).mpr hz0,
+    · exact Or.inl ⟨(hmemZero z (hHtarget z hz)).mpr hz0,
         hzcross.postcomp_openPartialHomeomorph e.symm he.symm hu⟩
-    · exact Or.inr ⟨fun hz0 => (ne_of_gt hzpos) ((hmemZero z hzt).mp hz0),
+    · exact Or.inr ⟨fun hz0 => (ne_of_gt hzpos) ((hmemZero z (hHtarget z hz)).mp hz0),
         hzcross.postcomp_openPartialHomeomorph e.symm he.symm hu⟩
   · rw [hGboundary, hHboundary, hspaceImage]
     ext y
     constructor
     · rintro ⟨z, ⟨hzH, hz0⟩, rfl⟩
-      have hzt : z ∈ e.target := by
-        obtain ⟨a, ha, b, _, _, haz, _⟩ := hHspace ▸ hzH
-        exact haz ▸ hu ha
-      exact ⟨⟨z, hzH, rfl⟩, (hmemZero z hzt).mpr hz0⟩
+      exact ⟨⟨z, hzH, rfl⟩, (hmemZero z (hHtarget z hzH)).mpr hz0⟩
     · rintro ⟨⟨z, hzH, rfl⟩, hz0⟩
-      have hzt : z ∈ e.target := by
-        obtain ⟨a, ha, b, _, _, haz, _⟩ := hHspace ▸ hzH
-        exact haz ▸ hu ha
-      exact ⟨z, ⟨hzH, (hmemZero z hzt).mp hz0⟩, rfl⟩
+      exact ⟨z, ⟨hzH, (hmemZero z (hHtarget z hzH)).mp hz0⟩, rfl⟩
 
 open Classical in
 theorem exists_small_map_doublePointSet_normal_form_in_boundary_chart [FiniteDimensional ℝ E]
@@ -223,15 +218,23 @@ theorem exists_small_map_doublePointSet_normal_form_in_boundary_chart [FiniteDim
     rw [h]
     ext y
     exact ⟨fun hy => ⟨hy.1, (hBd y hy.1).mpr hy.2⟩, fun hy => ⟨hy.1, (hBd y hy.1).mp hy.2⟩⟩
-  rw [hMimage] at hgM hGcross
-  rw [hBdimage] at hgbd hGcross hGboundary
+  rw [hBdimage] at hGboundary
   have hgBoundary : ∀ x ∈ K.space, g x ∈ Bd ↔ x ∈ (boundaryComplex 2 K).space := by
     intro x hx
-    simpa only [mem_inter_iff, hgsource hx, true_and] using hgbd x hx
-  have hGsource : G.space ⊆ e.source := by
+    have hxb := hBdimage ▸ hgbd x hx
+    exact (and_iff_right (hgsource hx)).symm.trans hxb
+  have hGpre : ∀ y ∈ G.space, ∃ x ∈ K.space, g x = y := by
     intro y hy
     obtain ⟨x, hx, z, _, _, hxy, _⟩ := hGspace ▸ hy
+    exact ⟨x, hx, hxy⟩
+  have hGsource : G.space ⊆ e.source := by
+    intro y hy
+    obtain ⟨x, hx, hxy⟩ := hGpre y hy
     exact hxy ▸ hgsource hx
+  have hgM' : MapsTo g K.space M := by
+    intro x hx
+    have hx' := hMimage ▸ hgM hx
+    exact hx'.2
   have hgB : MapsTo g (boundaryComplex 2 K).space B := by
     intro x hx
     have hxK := boundaryComplex_space_subset 2 K hx
@@ -239,10 +242,12 @@ theorem exists_small_map_doublePointSet_normal_form_in_boundary_chart [FiniteDim
       (g x) (f x) δ C ⟨x, hx, rfl⟩ ((hgclose x hxK).trans_le (min_le_right ε δ)).le))
     exact hmem.resolve_right (fun hnot => hnot ((hgBoundary x hxK).mpr hx))
   refine ⟨R, g, G, hR, hfinite, hgPL, fun x hx => (hgclose x hx).trans_le (min_le_left ε δ),
-    hgsource, hgstar, hgloc, hgcard, fun x hx => (hgM hx).2, hgBoundary, hGfinite, hGspace, hGman,
+    hgsource, hgstar, hgloc, hgcard, hgM', hgBoundary, hGfinite, hGspace, hGman,
         ?_, ?_, hgB, ?_⟩
   · intro y hy
-    rcases hGcross y hy with ⟨hyBd, hcross⟩ | ⟨hyBd, hcross⟩
+    have hGcrossM := hMimage ▸ hGcross y hy
+    have hGcrossB := hBdimage ▸ hGcrossM
+    rcases hGcrossB with ⟨hyBd, hcross⟩ | ⟨hyBd, hcross⟩
     · refine Or.inl ⟨hyBd.2, hcross.congr_target ?_⟩
       filter_upwards [e.open_source.mem_nhds (hGsource hy)] with z hz
       exact and_iff_right hz
@@ -251,7 +256,7 @@ theorem exists_small_map_doublePointSet_normal_form_in_boundary_chart [FiniteDim
     ext y
     exact ⟨fun hy => ⟨hy.1, hy.2.2⟩, fun hy => ⟨hy.1, hGsource hy.1, hy.2⟩⟩
   · rintro y ⟨hyG, hyBd⟩
-    obtain ⟨x, hx, z, _, _, hxy, _⟩ := hGspace ▸ hyG
+    obtain ⟨x, hx, hxy⟩ := hGpre y hyG
     exact hxy ▸ hgB ((hgBoundary x hx).mp (hxy.symm ▸ hyBd))
 
 end DifferentialGeometry.Topology.PiecewiseLinear

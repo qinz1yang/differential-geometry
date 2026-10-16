@@ -298,7 +298,7 @@ theorem nf_lt_of_morseNorm_sq_lt {k : ℕ} (hk : k ≤ n) (c : ℝ) {y : Fin n �
     (hy : morseNorm n y ^ 2 < η) : morseNormalForm hk c y < c + η / 2 := by
   rw [morseNormalForm_split]
   rw [morseNorm_sq_eq_negPart_add_posPart hk] at hy
-  nlinarith [sq_nonneg ‖negPart hk y‖]
+  linarith only [hy, sq_nonneg ‖negPart hk y‖]
 
 open Classical in
 def twisted (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hη : 0 < η) (hρ : 0 < ρ)
@@ -328,8 +328,8 @@ def twisted (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hη : 0 < η) (hρ : 0 < ρ
     · subst h
       simp only [ite_true]
       constructor
-      · rw [Real.lt_sqrt (by linarith [(D.chart q hq).hr₀])]
-        linarith
+      · rw [Real.lt_sqrt (by linarith only [hη, (D.chart q hq).hr₀])]
+        linarith only [hr₀η, hη, (D.chart q hq).hr₀]
       · refine (Real.sqrt_le_sqrt hηrm).trans ?_
         rw [Real.sqrt_sq (D.rm_pos q hq).le]
         exact (D.hrm q hq).2
@@ -474,7 +474,7 @@ def shrinkAt (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hr₀' : 0 < r₀') (hle :
         mul_nonneg (ModelField.theta_pos hr₀' y).le (sq_nonneg _)
       change -1 ≤ dfV I f _ _ ∧ dfV I f _ _ ≤ 0
       rw [h]
-      constructor <;> linarith
+      constructor <;> linarith only [h1, h2]
     · have h := D.dfV_rate x
       rw [← dfV_shrunkV_eq hr₀' hle hx] at h
       exact h
@@ -628,9 +628,8 @@ theorem ascending_twisted_curve' (hr₀ : 0 < r₀) (hε : 0 < ε) (hρ : 0 < ρ
     intro s hs
     have : scaledNegativePart hk (γ s) = levelCutoff c ε (morseNormalForm hk c (γ s)) • z := sub_eq_zero.1 hs
     rw [this, norm_smul, Real.norm_eq_abs, abs_of_nonneg (levelCutoff_nonneg _ _ _)]
-    have := levelCutoff_le_one c ε (morseNormalForm hk c (γ s))
-    have := norm_nonneg z
-    nlinarith
+    exact mul_le_of_le_one_left (norm_nonneg z)
+      (levelCutoff_le_one c ε (morseNormalForm hk c (γ s)))
   have hsubset : Icc t₀ t₁ ⊆ {s | g s = 0} := by
     refine IsClosed.Icc_subset_of_forall_mem_nhdsWithin hSclosed ?_ ?_
     · change g t₀ = 0
@@ -677,12 +676,15 @@ theorem morseNorm_sq_le_of_scaledNegativePart_le {ε₀ η ρ : ℝ} (hε₀ : 0
   have ha0 : 0 ≤ a := norm_nonneg _
   have hb0 : 0 ≤ b := norm_nonneg _
   have hab : (b * a) ^ 2 ≤ ρ ^ 2 := pow_le_pow_left₀ (by positivity) hJ 2
-  have hbε : 2 * ε₀ ≤ b ^ 2 := by nlinarith [sq_nonneg a]
-  have haε : a ^ 2 * (2 * ε₀) ≤ ρ ^ 2 := by nlinarith [sq_nonneg a, sq_nonneg b]
+  have hbε : 2 * ε₀ ≤ b ^ 2 := by linarith only [h1, sq_nonneg a]
+  have haε : a ^ 2 * (2 * ε₀) ≤ ρ ^ 2 := by
+    calc a ^ 2 * (2 * ε₀) ≤ a ^ 2 * b ^ 2 := mul_le_mul_of_nonneg_left hbε (sq_nonneg a)
+      _ = (b * a) ^ 2 := by ring
+      _ ≤ ρ ^ 2 := hab
   have ha' : a ^ 2 ≤ ρ ^ 2 / (2 * ε₀) := by rw [le_div_iff₀ (by positivity)]; exact haε
   have : ρ ^ 2 / ε₀ = 2 * (ρ ^ 2 / (2 * ε₀)) := by field_simp
   rw [this]
-  nlinarith
+  linarith only [h2, ha']
 
 theorem nf_sub_eq (c : ℝ) (y : Fin n → ℝ) :
     ‖posPart hk y‖ ^ 2 - ‖negPart hk y‖ ^ 2 = 2 * (morseNormalForm hk c y - c) := by
@@ -764,7 +766,7 @@ theorem twisted_ascent {ε₀ : ℝ} (hε₀ : 0 < ε₀) (hε₀η : ε₀ ≤ 
     rw [hnf0, hu₀, norm_zero] at h1
     rw [morseNorm_sq_eq_negPart_add_posPart (D.chart p hp).hk, hu₀, norm_zero]
     have : 0 ≤ ρ ^ 2 / ε₀ := by positivity
-    nlinarith
+    linarith only [h1, this, hε₀, hε₀η, hB₀]
   have hγ0 : (D.chart p hp).χ.symm (Dt.flow 0 x₀) = y₀ := by
     rw [flow_zero, ← hx₀,
       (D.chart p hp).χ.left_inv ((D.chart p hp).hball (mem_ball_of_morseNorm_lt ((hSsub hy₀S).trans hrmR')))]
@@ -796,7 +798,7 @@ theorem twisted_ascent {ε₀ : ℝ} (hε₀ : 0 < ε₀) (hε₀η : ε₀ ≤ 
       hη hρ hε₀ hr₀ε₀ hz (by linarith) hγ (by rw [hγ0']; exact hJ0) (by rw [hγ0', hnf0])
       (by rw [hγ0', hnf0]; linarith)
     intro s hs
-    have hs1 : -s ∈ Icc 0 (-s') := ⟨by linarith [hs.2], by linarith [hs.1]⟩
+    have hs1 : -s ∈ Icc 0 (-s') := ⟨by linarith only [hs.2], by linarith only [hs.1]⟩
     refine ⟨?_, ?_, ?_⟩
     · have := h1 (-s) hs1
       simp only [neg_neg, hγ0', hnf0] at this
@@ -813,8 +815,8 @@ theorem twisted_ascent {ε₀ : ℝ} (hε₀ : 0 < ε₀) (hε₀η : ε₀ ≤ 
     intro s hs1 hs2 hnf hJ
     change morseNorm n _ ^ 2 ≤ B₀
     refine ModelField.morseNorm_sq_le_of_scaledNegativePart_le (D.chart p hp).hk hε₀ ?_ ?_ (hJ.trans hz)
-    · rw [ModelField.nf_sub_eq (D.chart p hp).hk (f p), hnf]; linarith
-    · rw [ModelField.nf_sub_eq (D.chart p hp).hk (f p), hnf]; linarith
+    · rw [ModelField.nf_sub_eq (D.chart p hp).hk (f p), hnf]; linarith only [hs1, hs2]
+    · rw [ModelField.nf_sub_eq (D.chart p hp).hk (f p), hnf]; linarith only [hs1, hs2]
   have hQc : IsClosed {s : ℝ | Dt.flow s x₀ ∈ (D.chart p hp).χ '' S} :=
     hSK.isClosed.preimage (Dt.continuous_flow_curve x₀)
   have hmain : Icc (-(η - ε₀)) 0 ⊆ {s | Dt.flow s x₀ ∈ (D.chart p hp).χ '' S} := by
@@ -826,20 +828,20 @@ theorem twisted_ascent {ε₀ : ℝ} (hε₀ : 0 < ε₀) (hε₀η : ε₀ ≤ 
       obtain ⟨δ, hδ, hδO⟩ := Dt.exists_Icc_flow_mem_open hOopen htO
       refine mem_nhdsLT_iff_exists_Ico_subset.2 ⟨max (t - δ) (-(η - ε₀)), ?_, fun s hs => ?_⟩
       · change max (t - δ) (-(η - ε₀)) < t
-        exact max_lt (by linarith) ht.1
+        exact max_lt (by linarith only [hδ]) ht.1
       change Dt.flow s x₀ ∈ (D.chart p hp).χ '' S
       have hs0 : s ≤ 0 := hs.2.le.trans ht.2
       have hsT : -(η - ε₀) ≤ s := (le_max_right _ _).trans hs.1
       have hODE : ∀ u ∈ Icc s 0, Dt.flow u x₀ ∈ O := fun u hu => by
         rcases le_or_gt t u with h | h
         · exact hKO (hIcc ⟨h, hu.2⟩)
-        · exact hδO u ⟨(le_max_left _ _).trans (hs.1.trans hu.1), by linarith⟩
+        · exact hδO u ⟨(le_max_left _ _).trans (hs.1.trans hu.1), by linarith only [h, hu.2, hδ]⟩
       obtain ⟨h1, -, h3⟩ := key s hs0 hsT hODE s (left_mem_Icc.2 hs0)
       exact (D.chart p hp).mem_image_of_symm_mem (hOball (hODE s (left_mem_Icc.2 hs0)))
         (hbound s hsT hs0 h1 h3)
   intro s hs
   have hODE : ∀ u ∈ Icc (-(η - ε₀)) 0, Dt.flow u x₀ ∈ O := fun u hu => hKO (hmain hu)
-  obtain ⟨h1, h2, -⟩ := key _ (by linarith) le_rfl hODE s hs
+  obtain ⟨h1, h2, -⟩ := key _ (by linarith only [hε₀, hε₀η]) le_rfl hODE s hs
   exact ⟨hmain hs, h1, h2⟩
 
 theorem twisted_ascent_end {ε₀ : ℝ} (hε₀ : 0 < ε₀) (hε₀η : ε₀ ≤ η / 2)
@@ -1008,7 +1010,7 @@ theorem sphereParam_mem_leftModelSphere {ε : ℝ} (hε : 0 ≤ ε) {w : Fin e.k
     e.sphereParam ε w ∈ e.leftModelSphere ε := by
   refine ⟨e.posPart_sphereParam ε w, ?_⟩
   rw [e.negPart_sphereParam, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs, div_pow,
-    Real.sq_sqrt (by linarith)]
+    Real.sq_sqrt (by linarith only [hε])]
   have h : ‖e.toE w‖ ≠ 0 := norm_ne_zero_iff.2 (e.toE_ne_zero hw)
   field_simp
 
@@ -1019,13 +1021,13 @@ theorem sphereParam_of_mem {ε : ℝ} (hε : 0 < ε) {y : Fin n → ℝ} (hy : y
     intro h
     have := hy.2
     rw [h, norm_zero] at this
-    nlinarith
+    linarith only [hε, this]
   have htoE : e.toE ((EuclideanSpace.equiv (Fin e.k) ℝ) (negPart e.hk y)) = negPart e.hk y :=
     (EuclideanSpace.equiv (Fin e.k) ℝ).symm_apply_apply _
   refine ⟨fun h => hu ((EuclideanSpace.equiv (Fin e.k) ℝ).map_eq_zero_iff.1 h), ?_⟩
   have hnorm : ‖negPart e.hk y‖ = Real.sqrt (2 * ε) := by
     rw [← hy.2, Real.sqrt_sq (norm_nonneg _)]
-  rw [sphereParam, htoE, hnorm, div_self (Real.sqrt_ne_zero'.2 (by linarith)), one_smul, ← hy.1,
+  rw [sphereParam, htoE, hnorm, div_self (Real.sqrt_ne_zero'.2 (by linarith only [hε])), one_smul, ← hy.1,
     recombine_decompose]
 
 theorem contDiffAt_sphereParam (ε : ℝ) {w : Fin e.k → ℝ} (hw : w ≠ 0) :
@@ -1051,13 +1053,16 @@ theorem exists_near_rightModelSphere {p : M} (d : MorseNormalChart I f p) {ε δ
   have hv2 : ‖posPart d.hk y‖ ^ 2 = 2 * ε + ‖negPart d.hk y‖ ^ 2 := by
     have := ModelField.nf_sub_eq d.hk (f p) y
     rw [hnf] at this
-    linarith
+    linarith only [this]
   set s := Real.sqrt (2 * ε) with hs
-  have hs2 : s ^ 2 = 2 * ε := Real.sq_sqrt (by linarith)
-  have hs0 : 0 < s := Real.sqrt_pos.2 (by linarith)
+  have hs2 : s ^ 2 = 2 * ε := Real.sq_sqrt (by linarith only [hε])
+  have hs0 : 0 < s := Real.sqrt_pos.2 (by linarith only [hε])
   set t := ‖posPart d.hk y‖ with ht
   have ht0 : 0 ≤ t := norm_nonneg _
-  have hts : s ≤ t := by nlinarith [sq_nonneg ‖negPart d.hk y‖]
+  have hts : s ≤ t := by
+    have hsq : s ^ 2 ≤ t ^ 2 := by
+      linarith only [hs2, ht, hv2, sq_nonneg ‖negPart d.hk y‖]
+    exact (sq_le_sq₀ hs0.le ht0).1 hsq
   have htpos : 0 < t := hs0.trans_le hts
   refine ⟨recombine d.hk 0 ((s / t) • posPart d.hk y), ⟨ModelField.negPart_recombine _ _ _, ?_⟩, ?_⟩
   · rw [ModelField.posPart_recombine, norm_smul, Real.norm_eq_abs, abs_of_pos (by positivity),
@@ -1074,13 +1079,18 @@ theorem exists_near_rightModelSphere {p : M} (d : MorseNormalChart I f p) {ε δ
       mul_pow, sq_abs, ← ht]
     have h1 : (1 - s / t) ^ 2 * t ^ 2 = (t - s) ^ 2 := by field_simp
     rw [h1]
-    have h2 : (t - s) * s ≤ δ := by nlinarith
+    have h2 : (t - s) * s ≤ δ := by
+      have hm1 : (t - s) * s ≤ (t - s) * (t + s) :=
+        mul_le_mul_of_nonneg_left (by linarith only [ht0]) (by linarith only [hts])
+      have hm2 : (t - s) * (t + s) = t ^ 2 - s ^ 2 := by ring
+      have hm3 : t ^ 2 - s ^ 2 ≤ δ := by linarith only [hs2, ht, hv2, hu]
+      linarith only [hm1, hm2, hm3]
     have h3 : (t - s) ^ 2 ≤ δ ^ 2 / (2 * ε) := by
-      rw [le_div_iff₀ (by linarith), ← hs2]
-      have h2' : ((t - s) * s) ^ 2 ≤ δ ^ 2 := pow_le_pow_left₀ (mul_nonneg (by linarith) hs0.le) h2 2
+      rw [le_div_iff₀ (by positivity), ← hs2]
+      have h2' : ((t - s) * s) ^ 2 ≤ δ ^ 2 := pow_le_pow_left₀ (mul_nonneg (by linarith only [hts]) hs0.le) h2 2
       rw [mul_pow] at h2'
       exact h2'
-    linarith
+    linarith only [h3, hδ, hu]
 
 theorem exists_near_leftModelSphere {ε δ : ℝ} (hε : 0 < ε)
     (hδ : 0 ≤ δ) {y : Fin n → ℝ} (hnf : morseNormalForm e.hk (f q) y = f q - ε)
@@ -1089,13 +1099,16 @@ theorem exists_near_leftModelSphere {ε δ : ℝ} (hε : 0 < ε)
   have hu2 : ‖negPart e.hk y‖ ^ 2 = 2 * ε + ‖posPart e.hk y‖ ^ 2 := by
     have := ModelField.nf_sub_eq e.hk (f q) y
     rw [hnf] at this
-    linarith
+    linarith only [this]
   set s := Real.sqrt (2 * ε) with hs
-  have hs2 : s ^ 2 = 2 * ε := Real.sq_sqrt (by linarith)
-  have hs0 : 0 < s := Real.sqrt_pos.2 (by linarith)
+  have hs2 : s ^ 2 = 2 * ε := Real.sq_sqrt (by linarith only [hε])
+  have hs0 : 0 < s := Real.sqrt_pos.2 (by linarith only [hε])
   set t := ‖negPart e.hk y‖ with ht
   have ht0 : 0 ≤ t := norm_nonneg _
-  have hts : s ≤ t := by nlinarith [sq_nonneg ‖posPart e.hk y‖]
+  have hts : s ≤ t := by
+    have hsq : s ^ 2 ≤ t ^ 2 := by
+      linarith only [hs2, ht, hu2, sq_nonneg ‖posPart e.hk y‖]
+    exact (sq_le_sq₀ hs0.le ht0).1 hsq
   have htpos : 0 < t := hs0.trans_le hts
   refine ⟨recombine e.hk ((s / t) • negPart e.hk y) 0, ⟨ModelField.posPart_recombine _ _ _, ?_⟩, ?_⟩
   · rw [ModelField.negPart_recombine, norm_smul, Real.norm_eq_abs, abs_of_pos (by positivity),
@@ -1112,13 +1125,18 @@ theorem exists_near_leftModelSphere {ε δ : ℝ} (hε : 0 < ε)
       mul_pow, sq_abs, ← ht]
     have h1 : (1 - s / t) ^ 2 * t ^ 2 = (t - s) ^ 2 := by field_simp
     rw [h1]
-    have h2 : (t - s) * s ≤ δ := by nlinarith
+    have h2 : (t - s) * s ≤ δ := by
+      have hm1 : (t - s) * s ≤ (t - s) * (t + s) :=
+        mul_le_mul_of_nonneg_left (by linarith only [ht0]) (by linarith only [hts])
+      have hm2 : (t - s) * (t + s) = t ^ 2 - s ^ 2 := by ring
+      have hm3 : t ^ 2 - s ^ 2 ≤ δ := by linarith only [hs2, ht, hu2, hv]
+      linarith only [hm1, hm2, hm3]
     have h3 : (t - s) ^ 2 ≤ δ ^ 2 / (2 * ε) := by
-      rw [le_div_iff₀ (by linarith), ← hs2]
-      have h2' : ((t - s) * s) ^ 2 ≤ δ ^ 2 := pow_le_pow_left₀ (mul_nonneg (by linarith) hs0.le) h2 2
+      rw [le_div_iff₀ (by positivity), ← hs2]
+      have h2' : ((t - s) * s) ^ 2 ≤ δ ^ 2 := pow_le_pow_left₀ (mul_nonneg (by linarith only [hts]) hs0.le) h2 2
       rw [mul_pow] at h2'
       exact h2'
-    linarith
+    linarith only [h3, hδ, hv]
 
 end MorseNormalChart
 
@@ -1170,16 +1188,21 @@ theorem exists_tube_disjoint (p : M) (hp : p ∈ crit) (q : M) (hq : q ∈ crit)
   have hδ1 : δ ≤ 1 := min_le_left _ _
   have hδ2 : δ ≤ η ^ 2 * ε / (2 * ε + 1) := min_le_right _ _
   have hkey : δ + δ ^ 2 / (2 * ε) < η ^ 2 := by
-    have h1 : δ ^ 2 ≤ δ := by nlinarith
+    have h1 : δ ^ 2 ≤ δ := by
+      calc δ ^ 2 = δ * δ := by ring
+        _ ≤ 1 * δ := mul_le_mul_of_nonneg_right hδ1 hδpos.le
+        _ = δ := by ring
     have h2 : δ * (2 * ε + 1) ≤ η ^ 2 * ε := by
       rw [le_div_iff₀ (by positivity)] at hδ2; exact hδ2
     have h3 : δ + δ ^ 2 / (2 * ε) ≤ δ + δ / (2 * ε) := by
       gcongr
     have h4 : δ + δ / (2 * ε) = δ * (2 * ε + 1) / (2 * ε) := by field_simp
     have h5 : δ * (2 * ε + 1) / (2 * ε) ≤ η ^ 2 / 2 := by
-      rw [div_le_iff₀ (by positivity)]; nlinarith
+      rw [div_le_iff₀ (by positivity)]
+      calc δ * (2 * ε + 1) ≤ η ^ 2 * ε := h2
+        _ = η ^ 2 / 2 * (2 * ε) := by ring
     have h6 : 0 < η ^ 2 := by positivity
-    linarith
+    linarith only [h3, h4, h5, h6]
   refine ⟨δ, hδpos, ?_⟩
   have hR : D.flow (f p + ε - c) '' ((D.chart p hp).χ '' D.rightTube p hp ε δ) ⊆ U := by
     rintro _ ⟨_, ⟨y, hy, rfl⟩, rfl⟩
@@ -1429,7 +1452,7 @@ theorem shrunkV_eq_of_level (hr₀' : 0 < r₀') (hle : r₀' ≤ (D.chart p hp)
   have hsq := morseNorm_sq_eq_negPart_add_posPart (D.chart p hp).hk y
   have h1 := sq_nonneg ‖negPart (D.chart p hp).hk y‖
   have h2 := sq_nonneg ‖posPart (D.chart p hp).hk y‖
-  rcases hx with hx | hx <;> nlinarith
+  rcases hx with hx | hx <;> linarith only [hx, hy2, hsq, h1, h2, hε₁]
 
 omit [I.Boundaryless] in
 theorem smallBall_shrinkAt_subset (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hr₀' : 0 < r₀')

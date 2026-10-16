@@ -231,11 +231,13 @@ theorem evolving_harnack_on_separated_cylinders
     have hle' :
         (bombieriGiustiSpatialCutoff rho innerLower innerUpper 0).toFun y ^ 2 ≤
           (bombieriGiustiSpatialCutoff rho lower upper 0).toFun y ^ 2 := by
-      simpa [bombieriGiustiSpatialCutoff] using hle
+      simpa only [bombieriGiustiSpatialCutoff, Nat.mul_zero,
+        bombieriGiustiDescendingLevel_zero] using hle
     rw [hzero, zero_pow (by norm_num : 2 ≠ 0)] at hle'
     exact hy (sq_eq_zero_iff.mp (le_antisymm hle' (sq_nonneg _)))
   have hlocal : v t x ≤ earlyFactor * earlyNorm := by
-    simpa [earlyFactor, earlyNorm, n, bombieriGiustiSpatialCutoff] using
+    simpa only [earlyFactor, earlyNorm, n, bombieriGiustiSpatialCutoff, Nat.mul_zero,
+      bombieriGiustiDescendingLevel_zero] using
       (evolving_local_boundedness_of_subsolution_rpow_of_volume_le
         (I := I) (M := M) qMetric g hdim rho v hv hvpos V V hp₀
           hAearly hearly hearlyb hC hG hBlate houterSpatial hupperInner
@@ -269,7 +271,7 @@ theorem evolving_harnack_on_separated_cylinders
     u t x = v t x := (hv_eq_u t htAD x).symm
     _ ≤ earlyFactor * earlyNorm := hlocal
     _ ≤ earlyFactor * (weakFactor * u q y) :=
-      mul_le_mul_of_nonneg_left (by simpa [hv_eq_u q hqAD y] using hweak)
+      mul_le_mul_of_nonneg_left (by simpa only [hv_eq_u q hqAD y] using hweak)
         hearlyFactor
     _ = evolvingSeparatedCylinderHarnackFactor
           n V C G Bearly Blate rate p₀ Ctail W A earlyLower earlyUpper b

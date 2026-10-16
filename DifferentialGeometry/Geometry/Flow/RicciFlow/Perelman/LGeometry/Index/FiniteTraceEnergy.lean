@@ -119,6 +119,8 @@ theorem sum_lRegularizedIndex_trace_linear_cutoff_eq_energy
           (lVelocity (I := I) (alpha (Fin.last n)) v)
           (lVelocity (I := I) (alpha (Fin.last n)) v) / (4 * v) := by
   classical
+  haveI : ∀ i, IsManifold I 1 (M i) :=
+    fun i => IsManifold.of_le (n := ∞) (by decide)
   let a := s 0
   let v := s (Fin.last (n + 1))
   let delta := v - a
@@ -182,7 +184,7 @@ theorem sum_lRegularizedIndex_trace_linear_cutoff_eq_energy
         ((S i).scalar (T - (s i.succ) ^ 2) (alpha i (s i.succ)))
         ((S i).scalar (T - (s i.castSucc) ^ 2) (alpha i (s i.castSucc)))
         (∫ t in (s i.castSucc)..(s i.succ),
-          ((t - a) / t) ^ 2 * lHamSq (S i) T (alpha i) t) hd.ne' using 1 <;> ring
+          ((t - a) / t) ^ 2 * lHamSq (S i) T (alpha i) t) hd.ne' using 1
     have he := integral_lHamSq_mul_eq_of_geodesic (S i) (hS i) T (alpha i) (a := a)
       (ha.trans_le (hleft i)) (hordered i) (hgeo i) (hLag i) (hHam i)
     change 4 * (∫ t in (s i.castSucc)..(s i.succ),

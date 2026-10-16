@@ -191,7 +191,9 @@ theorem RetainedCoreHistory.exists_scalar_bound_of_fixed_depth_chains_CXSP
     (fun i => x (ind i)) (fun i => hQ (ind i)) (fun i => hqQ (ind i)) halpha (by norm_num) heps
     (fun i => hW (ind i)) hrho f hf r (fun n => (hr n).1) hrlim Pl F M hcan hradial hcompact
     hcapture (fun ε hε => (hmetric ε hε).mono fun n hn y hy v => (hn y hy v).1)
-    (fun n => z (f n)) hfinite hdist hescape (Rad := rho + 1) (by linarith) (fun i y hy => by
+    (fun n => z (f n)) hfinite hdist hescape (Rad := rho + 1) (lt_add_one rho) (fun i y hy => by
+      letI : IsManifold ThreeModel 1
+          ((H (ind i)).stage (Fin.last (H (ind i)).eventCount)).Carrier := inferInstance
       have hQi : 0 < (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val :=
         zero_lt_one.trans_le (hQ (ind i))
       have hlpr := Perelman.CanonicalNeighborhood.localPropagationRadius_pos Cgrad.coe_nonneg
@@ -200,7 +202,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_of_fixed_depth_chains_CXSP
         Real.sqrt_pos.mpr hQi
       have hs2 : Real.sqrt ((A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val) ≤
           Real.sqrt (2 * (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val) :=
-        Real.sqrt_le_sqrt (by linarith)
+        Real.sqrt_le_sqrt (by linarith only [hQi])
       have hs2pos := hsQ.trans_le hs2
       have h1 : Real.sqrt ((A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val) *
           (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
@@ -209,9 +211,11 @@ theorem RetainedCoreHistory.exists_scalar_bound_of_fixed_depth_chains_CXSP
         rw [mul_div_assoc', div_le_iff₀ hs2pos]
         exact (mul_comm _ _).trans_le (mul_le_mul_of_nonneg_left hs2 hlpr.le)
       refine (A (ind i)).eventually_moving_ball_subset_of_terminal_ball_P6L (U (ind i)) y.val
-        (by positivity) ?_
+        (mul_pos two_pos (div_pos hlpr hs2pos)) ?_
       exact (A (ind i)).ball_subset_of_scaled_dist_lt_P6L hQi (x (ind i)) y (U (ind i))
-        (by linarith) (by positivity) hy (by nlinarith) (hU (ind i)))
+        (by linarith only [hrho])
+        (le_of_lt (mul_pos two_pos (mul_pos two_pos (div_pos hlpr hs2pos)))) hy
+        (by linarith only [h1, hlpr', hrhoRad]) (hU (ind i)))
   have hsec := metricRm04StandardAt_nonneg_of_normalized_terminal_pinching_window_P6WA
     (fun i => (H (ind i)).stage (Fin.last (H (ind i)).eventCount))
     (fun i => (H (ind i)).time (Fin.last (H (ind i)).eventCount)) (fun i => time (ind i))
@@ -241,6 +245,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_of_fixed_depth_chains_CXSP
     @PseudoEMetricSpace.toWeakPseudoEMetricSpace W eW
   obtain ⟨qW, delta, hdelta, _, _, hK, hcover, xW, times, hux, _, hxW, _, hQW, hlowerW, hupperW,
     hcone, Kr, hKr1, hKr⟩ := hrest
+  letI : IsManifold ThreeModel 1 Pl.M := inferInstance
   have hQW' : Tendsto (fun n => metricScalarAt Pl.metric (xW n : Pl.M)) atTop atTop := by
     simpa only [metricScalarAt_restrictOpen] using hQW
   obtain ⟨m₀, hm₀⟩ := eventually_atTop.mp (hKr.and (hQW'.eventually_ge_atTop 3))

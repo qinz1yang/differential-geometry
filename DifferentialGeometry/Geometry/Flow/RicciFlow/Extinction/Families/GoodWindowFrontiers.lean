@@ -69,7 +69,7 @@ theorem exists_nonempty_goodWindow_finset_of_zero_energy :
   obtain ⟨starts, hmem, hsub, hvol, hwin⟩ :=
     exists_goodWindow_finset_of_energy_bound (a := (0 : ℝ)) (b := 3) (d := 1) (C := 0)
       (threshold := 1) (f := fun _ : ℝ => 0) (by norm_num) (by norm_num)
-      intervalIntegrable_const (fun t _ => by norm_num)
+      intervalIntegrable_const (fun _ _ => le_rfl)
       (by rw [intervalIntegral.integral_const]; norm_num) (by norm_num)
   refine ⟨starts, ?_, ?_, hsub, hvol, hwin⟩
   · rcases Finset.eq_empty_or_nonempty starts with h | h
@@ -80,7 +80,7 @@ theorem exists_nonempty_goodWindow_finset_of_zero_energy :
       norm_num at hle
     · exact h
   · intro w hw
-    exact ⟨(hmem w hw).1, (hmem w hw).2⟩
+    exact hmem w hw
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
   [TopologicalSpace H] [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
@@ -99,8 +99,7 @@ theorem integral_bound_necessary_for_goodWindow_finset :
       rintro ⟨starts, hmem, -, hvol, -⟩
       have hempty : starts = ∅ := Finset.not_nonempty_iff_eq_empty.mp fun hne => by
         obtain ⟨w, hw⟩ := hne
-        have h : (2 : ℝ) ≤ 1 := (hmem w hw).2
-        norm_num at h
+        exact absurd (hmem w hw).2 (by norm_num)
       rw [hempty, goodWindowUnion_empty, Set.sdiff_empty, Real.volume_Icc] at hvol
       simp only [sub_zero] at hvol
       have hle : (3 : ℝ) ≤ 1 + 0 / 1 := (ENNReal.ofReal_le_ofReal_iff (by norm_num)).mp hvol
@@ -144,8 +143,6 @@ theorem rfs_finite_good_windows_of_length_evolution_and_slice_regularity
           (∀ x t, t ∈ goodWindowUnion starts d →
             c.curvature B.family.metric lambda x t ≤ Real.sqrt (2 * areg / d)) ∧
           ∀ w ∈ starts, Icc (w + 5 * d / 8) (w + 7 * d / 8) ⊆ Ioo (w + d / 2) (w + d) :=
-  rfs_finite_good_windows_of_length_evolution B L₀ Theta₀ K hev
-    fun lambda hlambda hlambda_one c hsol hlen t ht =>
-      hslice lambda hlambda hlambda_one c hsol hlen t ht
+  rfs_finite_good_windows_of_length_evolution B L₀ Theta₀ K hev hslice
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.Families

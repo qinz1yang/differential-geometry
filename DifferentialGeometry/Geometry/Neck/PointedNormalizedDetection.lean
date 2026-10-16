@@ -45,8 +45,8 @@ theorem eventually_normalizedNeck_of_pointed_cylinder_limit
   filter_upwards [eventually_ge_atTop i0] with i hi
   obtain ⟨f, hf, hfmap, hclose⟩ := hi0 i hi
   have hmarked : f ⟨(mark, 0), by
-      have := inv_pos.mpr hδ
-      constructor <;> linarith⟩ = (X.obj (subseq i)).basepoint := by
+      have h : 0 < δ⁻¹ := inv_pos.mpr hδ
+      constructor <;> linarith only [h]⟩ = (X.obj (subseq i)).basepoint := by
     rw [hfmap]
     change Phi.map i (e (mark, 0)) = _
     rw [hmark]
@@ -65,7 +65,8 @@ theorem eventually_normalizedNeck_of_pointed_cylinder_limit
     normalizedMetric := Perelman.KappaSolutions.immersionInducedMetric (X.obj (subseq i)).metric hf.isImmersion
     normalized_inner := by
       intro x v w
-      rw [Perelman.KappaSolutions.immersionInducedMetric_inner, hmetric, scaleMetric_inner]
+      rw [hmetric]
+      rfl
     closeness := by simpa only [hcylinder] using hclose }
   exact ⟨N, rfl, rfl, rfl, hfmap⟩
 

@@ -28,13 +28,13 @@ theorem exists_nonempty_modelCycleNormalForm (len : ℕ) (hlen : 0 < len) (ε : 
   · intro k
     exact ⟨⟨N.ball k (⟨0, by simp⟩ : ClosedCell 3), mem_range_self _⟩,
       ⟨N.handle k ((⟨0, by simp⟩ : ClosedCell 2),
-        (⟨0, by norm_num⟩ : Icc (0 : ℝ) 1)), mem_range_self _⟩⟩
+        (⟨0, ⟨le_rfl, zero_le_one⟩⟩ : Icc (0 : ℝ) 1)), mem_range_self _⟩⟩
   · intro k b
     have hzero : (0 : EuclideanSpace ℝ (Fin 2) × ℝ) ∈ (N.neck k b).source := by
       rw [N.neck_source]
       change ‖(0 : EuclideanSpace ℝ (Fin 2))‖ < 1 + 2 * ε ∧ |(0 : ℝ)| < 2 * ε
       simp only [norm_zero, abs_zero]
-      constructor <;> linarith
+      constructor <;> positivity
     exact ⟨N.neck k b 0, (N.neck k b).map_source hzero⟩
 
 theorem isEmpty_modelCycleNormalForm_zero (ε : ℝ) :
@@ -56,7 +56,7 @@ theorem threeCycle_six_nonempty_necks :
       (∀ k b, (N.neck k b).target.Nonempty) ∧
       ∀ a b : Fin 3 × Bool, a ≠ b → Disjoint (N.neck a.1 a.2).target (N.neck b.1 b.2).target := by
   obtain ⟨N, hpieces, hnecks⟩ := exists_nonempty_modelCycleNormalForm.{u}
-    3 (by decide) (1 / 8) (by norm_num) (by norm_num)
+    3 (by decide) (1 / 8) (by norm_num) le_rfl
   exact ⟨N, hnecks, fun a b hab => N.neck_disjoint a.1 a.2 b.1 b.2 hab⟩
 
 end GC.GraphManifold.Assembly

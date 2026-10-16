@@ -126,46 +126,35 @@ theorem exists_timeH1_cutoff_hessian_scalar_source_of_heat_timeH1
                   ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm x))) ∂μ) := by
   intro F Df hDf μ ν ρ σ r A DDf hDDf
   classical
-  have hex := exists_timeH1_cutoff_hessian_dual_deriv_of_heat_timeH1
+  refine (exists_timeH1_cutoff_hessian_dual_deriv_of_heat_timeH1
     hG hT hreg q hCg hequiv Cv hCv0 hCvtop hvol α hΩ hΩc hΩs
-    hΩ₀ hΩ₀Ω ha hb hab u f w hwmass hwderiv hη hηs Df hDf DDf hDDf
-  let H := hex.choose
-  let K := hex.choose_spec.choose
-  let S := hex.choose_spec.choose_spec.choose
-  have hp := hex.choose_spec.choose_spec.choose_spec
-  have hH := hp.1
-  have hHsym := hp.2.1
-  have hK := hp.2.2.1
-  have hKsym := hp.2.2.2.1
-  have hS := hp.2.2.2.2.1
-  have hsource := hp.2.2.2.2.2
+    hΩ₀ hΩ₀Ω ha hb hab u f w hwmass hwderiv hη hηs Df hDf DDf hDDf).elim
+      fun H hHKS => ?_
+  refine hHKS.elim fun K hKS => ?_
+  refine hKS.elim fun S hdata => ?_
+  rcases hdata with ⟨hH, hHsym, hK, hKsym, hS, hsource⟩
   refine ⟨H, K, S, hH, hHsym, hK, hKsym, hS, ?_⟩
   intro C B P
   let Q := fun k l j p => ∑ i, (η p.2 / r p) * A i j p * K k l i p
-  have hQ := hsource.1
-  have hB := hsource.2.1
-  let v := hsource.2.2.choose
-  have hv := hsource.2.2.choose_spec.1
-  have htime := hsource.2.2.choose_spec.2
+  obtain ⟨hQ, hB, v, hv, htime⟩ := hsource
   refine ⟨v, hv, ?_⟩
   have hΩ₀c : IsCompact (closure Ω₀) :=
     hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
   have hΩ₀s : closure Ω₀ ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target :=
     hΩ₀Ω.trans (subset_closure.trans hΩs)
   intro k l
-  let ℓ := (htime k l).choose
-  let w := (htime k l).choose_spec.choose
-  have htime' := (htime k l).choose_spec.choose_spec
-  have hℓ := htime'.1
-  have hw := htime'.2.1
-  have hd := htime'.2.2.1
+  refine (htime k l).elim fun ℓ ht => ?_
+  refine ht.elim fun w hdata => ?_
+  rcases hdata with ⟨hℓ, hw, hd, _⟩
+  refine ⟨ℓ, w, ?_⟩
   have hflux := ae_cutoff_flux_eq_density_ratio q g α hΩ₀ hΩ₀c hΩ₀s
     (H k l) (fun j p => K k l j p) (Lp.memLp (H k l)) (fun j => Lp.memLp (K k l j))
     (fun t => v k l t) (hv k l) (hK k l) hη
-  obtain ⟨β, f, _, hpair, hf, hfsource⟩ := exists_lp_scalar_source_of_cutoff_flux q hG
+  refine (exists_lp_scalar_source_of_cutoff_flux q hG
     isCompact_Icc hreg α hΩ₀ hΩ₀c hΩ₀s (μ := μ) Measure.restrict_le_self
     (H k l) (K k l) (v k l) ℓ hη hηs (hK k l) (Q k l) (B k l)
-    (hQ k l) (hB k l) hℓ hflux
-  exact ⟨ℓ, w, β, f, hw, hd, hpair, hf, hfsource⟩
+    (hQ k l) (hB k l) hℓ hflux).elim fun β hβ => ?_
+  refine hβ.elim fun f hfdata => ?_
+  exact ⟨β, f, hw, hd, hfdata.2⟩
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

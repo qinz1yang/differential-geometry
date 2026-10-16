@@ -40,10 +40,9 @@ theorem stagesAt_regions_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz)
       M.ψ '' S.chain.zeroUnion_ZSP35 ∪ (S.closedStagesAt_OCL B hT hεr A zero).cut.slimSet ∪
         (S.closedStagesAt_OCL B hT hεr A zero).cut.M₂ = univ := by
   have hF := S.goodCut_facts_OCL B hT hεr
-  rw [S.slimSet_at_OCL B hT hεr A zero, S.M₂_at_OCL B hT hεr A zero]
-  refine ⟨hF.2.1.image M.ψ.continuous, ?_⟩
-  rw [← image_union, ← image_union, hF.2.2.1]
-  exact image_univ_of_surjective M.ψ.toEquiv.surjective
+  rw [S.slimSet_at_OCL B hT hεr A zero, S.M₂_at_OCL B hT hεr A zero,
+    ← image_union, ← image_union, hF.2.2.1]
+  exact ⟨hF.2.1.image M.ψ.continuous, image_univ_of_surjective M.ψ.toEquiv.surjective⟩
 
 end ClosedChainEZRowsSource_RGC
 

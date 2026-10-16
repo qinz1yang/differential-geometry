@@ -391,12 +391,136 @@ theorem drvResE_DW_of_HSX {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hys : ∀ n, HEq (ys n) (yG n) := fun n => (hysK n).trans (hyG n)
   have hHs' : ∀ n, Hs n = ((K n).eventPrefix (j n) (σ n) (hjt n) (htj n)).toHistory :=
     fun _ => rfl
-  obtain ⟨Ctime_e, phi_e, hphi_e, D_e, θcap_e, qcan_e, T₀_e, p_e, pF_e, δb_e, records_e, recordsF_e,
-    a₀_e, hHI_e, hcan_e, hδF_e, hqcan_e, hpar_e, hscale_e, hbirthA_e, hθcap_e, hpinch_e,
-    hslab_e, hderG_e, hnot_e, hT₀_e, hRt_e, eps_e, C1'_e, C2'_e, Cg_e, Ctime'_e, Tn_e,
-    aSeed_e, haT_e, hsT_e, has_e, pT_e, seedTrace_e, L_e, hL_e, hgood_e, hwin_e, r_e, hC2_e,
-    hr_e, hsmall_e, hclock_e, a₀X_e, ha₀X_e, hpinX_e, hRa_e, qX_e, T₀X_e, hT₀X_e, recordsX_e,
-    hOldX_e, hcanX_e, hDmX_e, haccX_e, hmX_e, hsepT_e, hfinX_e, -⟩ := hJ j hjt htj yG hyG ys hys
+  -- Destructure the J10ResE_HSX telescope one existential at a time: the
+  -- 63-binder `obtain` (`rcases`) was the module hotspot, while a
+  -- `Classical.choose` chain duplicates the remaining telescope per step.
+  have hJpack := hJ j hjt htj yG hyG ys hys
+  refine Exists.elim hJpack ?_
+  intro Ctime_e hJ1
+  refine Exists.elim hJ1 ?_
+  intro phi_e hJ2
+  refine Exists.elim hJ2 ?_
+  intro hphi_e hJ3
+  refine Exists.elim hJ3 ?_
+  intro D_e hJ4
+  refine Exists.elim hJ4 ?_
+  intro θcap_e hJ5
+  refine Exists.elim hJ5 ?_
+  intro qcan_e hJ6
+  refine Exists.elim hJ6 ?_
+  intro T₀_e hJ7
+  refine Exists.elim hJ7 ?_
+  intro p_e hJ8
+  refine Exists.elim hJ8 ?_
+  intro pF_e hJ9
+  refine Exists.elim hJ9 ?_
+  intro δb_e hJ10
+  refine Exists.elim hJ10 ?_
+  intro records_e hJ11
+  refine Exists.elim hJ11 ?_
+  intro recordsF_e hJ12
+  refine Exists.elim hJ12 ?_
+  intro a₀_e hJ13
+  refine Exists.elim hJ13 ?_
+  intro hHI_e hJ14
+  refine Exists.elim hJ14 ?_
+  intro hcan_e hJ15
+  refine Exists.elim hJ15 ?_
+  intro hδF_e hJ16
+  refine Exists.elim hJ16 ?_
+  intro hqcan_e hJ17
+  refine Exists.elim hJ17 ?_
+  intro hpar_e hJ18
+  refine Exists.elim hJ18 ?_
+  intro hscale_e hJ19
+  refine Exists.elim hJ19 ?_
+  intro hbirthA_e hJ20
+  refine Exists.elim hJ20 ?_
+  intro hθcap_e hJ21
+  refine Exists.elim hJ21 ?_
+  intro hpinch_e hJ22
+  refine Exists.elim hJ22 ?_
+  intro hslab_e hJ23
+  refine Exists.elim hJ23 ?_
+  intro hderG_e hJ24
+  refine Exists.elim hJ24 ?_
+  intro hnot_e hJ25
+  refine Exists.elim hJ25 ?_
+  intro hT₀_e hJ26
+  refine Exists.elim hJ26 ?_
+  intro hRt_e hJ27
+  refine Exists.elim hJ27 ?_
+  intro eps_e hJ28
+  refine Exists.elim hJ28 ?_
+  intro C1'_e hJ29
+  refine Exists.elim hJ29 ?_
+  intro C2'_e hJ30
+  refine Exists.elim hJ30 ?_
+  intro Cg_e hJ31
+  refine Exists.elim hJ31 ?_
+  intro Ctime'_e hJ32
+  refine Exists.elim hJ32 ?_
+  intro Tn_e hJ33
+  refine Exists.elim hJ33 ?_
+  intro aSeed_e hJ34
+  refine Exists.elim hJ34 ?_
+  intro haT_e hJ35
+  refine Exists.elim hJ35 ?_
+  intro hsT_e hJ36
+  refine Exists.elim hJ36 ?_
+  intro has_e hJ37
+  refine Exists.elim hJ37 ?_
+  intro pT_e hJ38
+  refine Exists.elim hJ38 ?_
+  intro seedTrace_e hJ39
+  refine Exists.elim hJ39 ?_
+  intro L_e hJ40
+  refine Exists.elim hJ40 ?_
+  intro hL_e hJ41
+  refine Exists.elim hJ41 ?_
+  intro hgood_e hJ42
+  refine Exists.elim hJ42 ?_
+  intro hwin_e hJ43
+  refine Exists.elim hJ43 ?_
+  intro r_e hJ44
+  refine Exists.elim hJ44 ?_
+  intro hC2_e hJ45
+  refine Exists.elim hJ45 ?_
+  intro hr_e hJ46
+  refine Exists.elim hJ46 ?_
+  intro hsmall_e hJ47
+  refine Exists.elim hJ47 ?_
+  intro hclock_e hJ48
+  refine Exists.elim hJ48 ?_
+  intro a₀X_e hJ49
+  refine Exists.elim hJ49 ?_
+  intro ha₀X_e hJ50
+  refine Exists.elim hJ50 ?_
+  intro hpinX_e hJ51
+  refine Exists.elim hJ51 ?_
+  intro hRa_e hJ52
+  refine Exists.elim hJ52 ?_
+  intro qX_e hJ53
+  refine Exists.elim hJ53 ?_
+  intro T₀X_e hJ54
+  refine Exists.elim hJ54 ?_
+  intro hT₀X_e hJ55
+  refine Exists.elim hJ55 ?_
+  intro recordsX_e hJ56
+  refine Exists.elim hJ56 ?_
+  intro hOldX_e hJ57
+  refine Exists.elim hJ57 ?_
+  intro hcanX_e hJ58
+  refine Exists.elim hJ58 ?_
+  intro hDmX_e hJ59
+  refine Exists.elim hJ59 ?_
+  intro haccX_e hJ60
+  refine Exists.elim hJ60 ?_
+  intro hmX_e hJ61
+  refine Exists.elim hJ61 ?_
+  intro hsepT_e hJ62
+  refine Exists.elim hJ62 ?_
+  intro hfinX_e hJ63
   have hscalE := ObservedHistory.scal_of_extendAt_P6D2
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)

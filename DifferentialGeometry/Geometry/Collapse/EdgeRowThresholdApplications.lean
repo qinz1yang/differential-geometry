@@ -102,19 +102,20 @@ theorem edgeSourceSlab_fibre_homeomorph_closedCell_threshold {Δ σ ε μ τ : �
   refine ⟨b₀, hb₀, fun b hb hbb₀ M _ _ _ _ _ _ _ _ _ _ g hEnorm o p hvol hcurv hsec Y _ y₀ α Q E F
     f ρ OF Of h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23
     h24 h25 => ?_⟩
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
   obtain ⟨O, hOsub, hslab, hrow⟩ := hmain b hb hbb₀ M g hEnorm o p hvol hcurv hsec Y y₀ α Q E F f ρ
     OF Of h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24
     h25
-  have hr := hrow (-(2 * Δ)) (2 * Δ) (by linarith) ⟨by linarith, by linarith⟩ (by linarith)
-  obtain ⟨hΨ, hB, hreg, hregb, hrest⟩ := hr
+  obtain ⟨hΨ, hB, hreg, hregb, hrest⟩ :=
+    hrow (-(2 * Δ)) (2 * Δ) (by linarith only [hΔ0])
+      ⟨by linarith only [hΔ0], by linarith only [hΔ0]⟩ (by linarith only [hΔ0])
   let _ := chartedSpaceTransHomeomorph (M := O) euclideanThreeProdHomeomorph
   have _ : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ O := edgeSource_isManifold
   let _ := regularSublevelChartedSpace finrank_real_prod_euclideanTwo hΨ hB hreg hregb
   obtain ⟨hφ, hc, hconn, -⟩ := hrest
   obtain ⟨φ⟩ := hφ
   let T := slabFibreHomeomorph O (B := ball p (100 * Δ)) (f := f) (H := edgeRowHeight Δ F ρ)
-    (c := 4 * Δ) (fun y hy => ball_subset_ball (by linarith) (hOsub hy))
+    (c := 4 * Δ) (fun y hy => ball_subset_ball (by linarith only [hΔ0]) (hOsub hy))
     (fun y hy hf hH => hslab y hy (by rw [hf, abs_zero]; positivity) hH)
   exact ⟨⟨((Diffeomorph.toHomeomorph φ).trans T).symm⟩, T.compactSpace,
     T.connectedSpace_iff.mp hconn⟩

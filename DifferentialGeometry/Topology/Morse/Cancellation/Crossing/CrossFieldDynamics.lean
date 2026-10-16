@@ -575,8 +575,8 @@ theorem isLyapunovNbhd_of_isLyapunovOn [SigmaCompactSpace M] {D : GradientLikeSt
           mul_le_mul_of_nonneg_right (min_le_right _ _) hB0
         have h6 : m / (B + 1) * B < m := by
           rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
-          nlinarith
-        nlinarith
+          nlinarith only [hm0]
+        nlinarith only [h1, h2, h3, h4, h5, h6, hμ]
   have : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional I
   have : NormalSpace M := inferInstance
   obtain ⟨χ, hχ0, hχ1, -⟩ := exists_contMDiffMap_zero_one_nhds_of_isClosed I (n := (⊤ : ℕ∞))
@@ -886,7 +886,14 @@ theorem posPart_eq_zero_of_backward (D : GradientLikeStrip I f a b crit)
     have hu2 : l ^ 2 * ‖u₀‖ ^ 2 ≤ ‖u₀‖ ^ 2 := by
       exact mul_le_of_le_one_left (sq_nonneg ‖u₀‖) hl2
     rw [Real.le_sqrt (ModelField.morseNorm_nonneg z) (by positivity)]
-    nlinarith only [hz2, hlt, hnu, hu2, hsplit, sq_nonneg ‖v₀‖]
+    have h1 : morseNorm n z ^ 2 < 2 * (l ^ 2 * ‖u₀‖ ^ 2) := by
+      have hlt' : ‖l⁻¹ • v₀‖ ^ 2 < l ^ 2 * ‖u₀‖ ^ 2 := by rw [← hnu]; exact hlt
+      rw [hz2, hnu]
+      linarith only [hlt']
+    have h2 : 2 * (l ^ 2 * ‖u₀‖ ^ 2) ≤ 2 * morseNorm n y ^ 2 := by
+      rw [hsplit]
+      linarith only [hu2, sq_nonneg ‖v₀‖]
+    linarith only [h1, h2]
   have hconf : ∀ s ≤ 0, D.flow s x ∈ K := by
     intro s hs
     set Q : Set ℝ := {s | D.flow s x ∈ K} with hQ
@@ -1098,7 +1105,7 @@ theorem flow_ray_stable (D : GradientLikeStrip I f a b crit) (hfs : ContMDiff I 
     have hl0 : 0 < l := lt_of_lt_of_le one_pos hl
     refine ⟨l⁻¹ * t, ⟨by positivity, ?_⟩, hfl⟩
     have : l⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hl
-    nlinarith
+    exact mul_le_of_le_one_left ht.le this
   · set g : ℝ → ℝ := fun s => morseNorm n ((D.chart r hr).χ.symm (D.flow s x)) with hgdef
     have hg : ∀ s, 0 ≤ s → ∃ l : ℝ, 1 ≤ l ∧ g s = l⁻¹ * t ∧
         D.flow s x = (D.chart r hr).χ (recombine (D.chart r hr).hk 0 ((l⁻¹ * t) • e)) := by
@@ -1158,8 +1165,7 @@ theorem flow_ray_unstable (D : GradientLikeStrip I f a b crit) (hfs : ContMDiff 
     have h1 := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
       (D.chart r hr).hk y
     rw [hneg_y, hpos_y, hnorm_te, norm_zero] at h1
-    have h2 := ModelField.morseNorm_nonneg y
-    nlinarith
+    exact (sq_eq_sq₀ (ModelField.morseNorm_nonneg y) ht.le).1 (by simpa using h1)
   have hy : morseNorm n y < D.rm r hr := by rw [hny]; exact htr
   have hstay : ∀ τ, τ ≤ 0 → D.flow τ x ∈ (D.chart r hr).χ ''
       {z | morseNorm n z ≤ morseNorm n y ∧ posPart (D.chart r hr).hk z = 0} :=
@@ -1179,7 +1185,7 @@ theorem flow_ray_unstable (D : GradientLikeStrip I f a b crit) (hfs : ContMDiff 
     obtain ⟨l, hl0, -, hl1, heq⟩ := model_flow_scaling D hr hy hball
     have hl1 := hl1 (by linarith)
     refine ⟨l * t, ⟨mul_pos hl0 ht, ?_⟩, ?_⟩
-    · nlinarith
+    · exact mul_le_of_le_one_left ht.le hl1
     · have h1 : (D.chart r hr).χ ((D.chart r hr).χ.symm (D.flow (-s) x)) = D.flow (-s) x :=
         (D.chart r hr).symm_image_eq
           (D.modelBall_subset_image_ball r hr (hmodel (-s) (by linarith)))
@@ -1216,7 +1222,10 @@ theorem flow_ray_unstable (D : GradientLikeStrip I f a b crit) (hfs : ContMDiff 
   rw [hγ0, hneg_y, hnorm_te] at hlin
   have hend : ‖negPart (D.chart r hr).hk (γ (-S))‖ ≤ t' := by
     have h1 : ‖negPart (D.chart r hr).hk (γ (-S))‖ ^ 2 * (1 + 2 * θ₀ * S) ≤ t ^ 2 := by
-      nlinarith
+      have hA : ‖negPart (D.chart r hr).hk (γ (-S))‖ ^ 2 +
+          2 * θ₀ * ‖negPart (D.chart r hr).hk (γ (-S))‖ ^ 2 * (0 - -S) =
+          ‖negPart (D.chart r hr).hk (γ (-S))‖ ^ 2 * (1 + 2 * θ₀ * S) := by ring
+      rwa [hA] at hlin
     have h2 : 2 * θ₀ * S * t' ^ 2 = t ^ 2 := by
       rw [hS]
       have := ht'.1
@@ -1228,10 +1237,13 @@ theorem flow_ray_unstable (D : GradientLikeStrip I f a b crit) (hfs : ContMDiff 
       have h5 : t' ^ 2 * (2 * θ₀ * S) <
           ‖negPart (D.chart r hr).hk (γ (-S))‖ ^ 2 * (2 * θ₀ * S) := by
         have : 0 < 2 * θ₀ * S := by
-          have h6 : 0 < t ^ 2 := by positivity
-          nlinarith
+          have hSpos : 0 < S := by
+            rw [hS]
+            exact div_pos (sq_pos_of_ne_zero (ne_of_gt ht))
+              (mul_pos (mul_pos two_pos hθ₀pos) (sq_pos_of_ne_zero (ne_of_gt ht'.1)))
+          exact mul_pos (mul_pos two_pos hθ₀pos) hSpos
         exact mul_lt_mul_of_pos_right hcon this
-      nlinarith
+      nlinarith only [h1, h2, h3, h5]
     exact (pow_le_pow_iff_left₀ (norm_nonneg _) ht'.1.le two_ne_zero).1 h4
   have hcont : ContinuousOn (fun τ => ‖negPart (D.chart r hr).hk (γ τ)‖) (Icc (-S) 0) :=
     (continuous_norm.comp (ModelField.negPartL (D.chart r hr).hk).continuous).comp_continuousOn
@@ -1251,7 +1263,7 @@ theorem flow_ray_unstable (D : GradientLikeStrip I f a b crit) (hfs : ContMDiff 
     rw [ModelField.negPart_recombine, ModelField.posPart_recombine, norm_zero, norm_smul, he,
       mul_one, Real.norm_eq_abs, abs_of_pos hτ.1] at h1
     have h2 : morseNorm n (recombine (D.chart r hr).hk (τ • e) 0) ≤ t :=
-      MorseNormalChart.morseNorm_le_of_sq_le ht.le (by nlinarith [hτ.2, hτ.1])
+      MorseNormalChart.morseNorm_le_of_sq_le ht.le (by nlinarith only [h1, hτ.1, hτ.2])
     exact (h2.trans htr.le).trans (D.hrm r hr).2
   have hττ : τ = t' := by
     simp only at hσeq

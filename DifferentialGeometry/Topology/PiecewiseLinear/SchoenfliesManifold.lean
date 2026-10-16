@@ -22,17 +22,13 @@ theorem exists_isPolyhedralBall_of_isPolyhedralSphere_in_chart
     (e : OpenPartialHomeomorph X (EuclideanSpace ℝ (Fin 3)))
     (he : e ∈ atlas (EuclideanSpace ℝ (Fin 3)) X) (hconv : Convex ℝ e.target) (hSe : S ⊆ e.source) :
     ∃ C : Set X, IsPolyhedralBall (n := 3) 3 C ∧ frontier C = S ∧ C ⊆ e.source := by
-  have himage : IsPLSphere 2 (e '' S) := hS.isPLSphere_chart_image e he hSe
-  have hSt : e '' S ⊆ e.target := by
-    rintro _ ⟨x, hx, rfl⟩
-    exact e.map_source (hSe hx)
   obtain ⟨B, hB, hfront, hBt⟩ := exists_hasPushProperty_subset_of_isSimplyEmbedded
-    himage.isSimplyEmbedded hconv e.open_target hSt
-  refine ⟨e.symm '' B, isPolyhedralBall_chart_symm_image e he hB.1 hBt, ?_, ?_⟩
-  · rw [frontier_chart_symm_image_of_isPLBall e he hB.1 hBt, hfront]
-    exact e.symm_image_image_of_subset_source hSe
-  · rintro _ ⟨x, hx, rfl⟩
-    exact e.map_target (hBt hx)
+    (hS.isPLSphere_chart_image e he hSe).isSimplyEmbedded hconv e.open_target
+    (fun _ ⟨x, hx, hxa⟩ => hxa ▸ e.map_source (hSe hx))
+  exact ⟨e.symm '' B, isPolyhedralBall_chart_symm_image e he hB.1 hBt,
+    (frontier_chart_symm_image_of_isPLBall e he hB.1 hBt).trans
+      ((congrArg (fun t => e.symm '' t) hfront).trans (e.symm_image_image_of_subset_source hSe)),
+    fun _ ⟨x, hx, hxa⟩ => hxa ▸ e.map_target (hBt hx)⟩
 
 theorem exists_isPolyhedralBall_of_isPolyhedralSphere_in_openStar
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -44,9 +40,8 @@ theorem exists_isPolyhedralBall_of_isPolyhedralSphere_in_openStar
         C ⊆ Subtype.val ⁻¹' openStar K p := by
   let _ := combinatorialChartedSpace K hK
   let _ := combinatorialChartedSpace_hasGroupoid K hK
-  intro S hS hSe
-  let e := vertexChart K hp (hK.isPLSphere_link hp)
-  have he : e ∈ atlas (EuclideanSpace ℝ (Fin 3)) K.space := ⟨⟨p, hp⟩, rfl⟩
-  exact exists_isPolyhedralBall_of_isPolyhedralSphere_in_chart hS e he (convex_stdTarget 2) hSe
+  exact fun {S} hS hSe =>
+    exists_isPolyhedralBall_of_isPolyhedralSphere_in_chart hS
+      (vertexChart K hp (hK.isPLSphere_link hp)) ⟨⟨p, hp⟩, rfl⟩ (convex_stdTarget 2) hSe
 
 end DifferentialGeometry.Topology.PiecewiseLinear

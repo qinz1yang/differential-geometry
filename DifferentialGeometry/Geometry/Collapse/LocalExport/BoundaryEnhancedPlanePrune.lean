@@ -77,13 +77,9 @@ theorem prune_blockDiagonal_BAUGC (hR : BoundaryEnhancedPlaneSpec R Γ sg eg)
   refine ⟨?_, hR.prune_slot a v⟩
   have h := (augmentedPrune_blockDiagonal_BAUGC
     (augIntProjCLM_BAUGC.comp ((R.planes.prune a).comp augIntInclCLM_BAUGC)) v).1
-  calc augIntProjCLM_BAUGC (R.planes.prune a v) =
-        augIntProjCLM_BAUGC (augmentedPrune_BAUGC
-          (augIntProjCLM_BAUGC.comp ((R.planes.prune a).comp augIntInclCLM_BAUGC)) v) :=
-      congrArg (fun L : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ]
-        BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) =>
-          augIntProjCLM_BAUGC (L v)) hK
-    _ = _ := h
+  exact (congrArg (fun L : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ]
+    BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) =>
+      augIntProjCLM_BAUGC (L v)) hK).trans h
 
 /-- **An unlisted boundary model block stays zero after pruning** (review 69 §6.2): at a centre `a`
 and `b ∉ J_∂(a)`, `(K_a Φ_a(z))_b = 0`. -/

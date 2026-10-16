@@ -22,8 +22,14 @@ private theorem exists_ambient_collar
   let Ψ := Φ.trans ι
   have hs : Ψ.source = Φ.source := by
     simp [Ψ, ι]
-  have ht : Ψ.target = Subtype.val '' Φ.target := by
-    ext x
+  have hι : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ ι.symm ι.target := by
+    have hval : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞
+        (Subtype.val ∘ ι.symm) ι.target :=
+      contMDiffOn_id.congr (fun x hx => ι.right_inv hx)
+    intro x hx
+    exact (ContMDiffWithinAt.subtypeVal_comp_iff O ι.symm ι.target x).mp (hval x hx)
+  refine ⟨Ψ, hs, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · ext x
     constructor
     · intro hx
       change x ∈ ι.target ∩ ι.symm ⁻¹' Φ.target at hx
@@ -32,16 +38,10 @@ private theorem exists_ambient_collar
       change ι y ∈ ι.target ∩ ι.symm ⁻¹' Φ.target
       refine ⟨ι.map_source (by simp [ι]), ?_⟩
       simpa only [Set.mem_preimage, ι.left_inv (by simp [ι])] using hy
-  have hι : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ ι.symm ι.target := by
-    have hval : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞
-        (Subtype.val ∘ ι.symm) ι.target :=
-      contMDiffOn_id.congr (fun x hx => ι.right_inv hx)
-    intro x hx
-    exact (ContMDiffWithinAt.subtypeVal_comp_iff O ι.symm ι.target x).mp (hval x hx)
-  refine ⟨Ψ, hs, ht, ?_, ?_, ?_, ?_, ?_⟩
-  · rw [ht]
-    rintro _ ⟨x, hx, rfl⟩
-    exact x.property
+  · intro y hy
+    change y ∈ ι.target ∩ ι.symm ⁻¹' Φ.target at hy
+    rw [← ι.right_inv hy.1]
+    exact (ι.symm y).property
   · intro q
     rfl
   · intro x
@@ -89,9 +89,9 @@ theorem exists_isotopy_cocoreAttachingEmbedding
               (r • q.2.val)) : MorseModel n) ∧
           f (H t ((cocoreAttachingEmbedding hk c ε r data hε hR.le q).val : MorseModel n)) =
             c - ε + t := by
-  obtain ⟨δ, hδ, hδε, Φ, hΦ, hi, hformula, hinv, hheight, hsource, hzero, hemb, _⟩ :=
+  obtain ⟨δ, hδ, hδε, Φ, hΦ, hi, hformula, _, hheight, hsource, hzero, _, _⟩ :=
     exists_isSmoothEmbedding_cocore_collar hk c ε r data hr hε hR hR'
-  obtain ⟨Ψ, hs, ht, htarget, hval, hival, hΨ, hΨi⟩ :=
+  obtain ⟨Ψ, hs, _, htarget, hval, _, hΨ, hΨi⟩ :=
     exists_ambient_collar O data.p Φ hΦ hi
   let A : Set (CellBoundary k × EuclideanSpace ℝ (Fin (n - k))) :=
     Set.range (fun q : AttachingRegion k (n - k) => (q.1, q.2.val))
@@ -99,14 +99,16 @@ theorem exists_isotopy_cocoreAttachingEmbedding
   have hwidth : A ×ˢ Set.Icc (-(δ / 2)) (δ / 2) ⊆ Ψ.source := by
     rintro ⟨p, t⟩ ⟨⟨q, rfl⟩, ht⟩
     rw [hs]
-    exact hsource q t ⟨by linarith [ht.1], by linarith [ht.2]⟩
+    exact hsource q t ⟨lt_of_lt_of_le (neg_lt_neg (half_lt_self hδ)) ht.1,
+      lt_of_le_of_lt ht.2 (half_lt_self hδ)⟩
   obtain ⟨H, hH0, hH, hHi, K, hK, hKt, hfix, hagree⟩ :=
-    Diffeomorph.exists_isotopy_eq_collar Ψ hΨ hΨi hA (by positivity : 0 < δ / 2) hwidth
-  refine ⟨δ / 2, by positivity, by linarith, H, hH0, hH, hHi, K, hK,
+    Diffeomorph.exists_isotopy_eq_collar Ψ hΨ hΨi hA (half_pos hδ) hwidth
+  refine ⟨δ / 2, half_pos hδ, (half_lt_self hδ).trans hδε, H, hH0, hH, hHi, K, hK,
     hKt.trans htarget, hfix, ?_⟩
   intro q t ht
   have heq := hagree (q.1, q.2.val) ⟨q, rfl⟩ t ht
-  have htδ : t ∈ Set.Ioo (-δ) δ := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  have htδ : t ∈ Set.Ioo (-δ) δ :=
+    ⟨lt_trans (neg_lt_neg (half_lt_self hδ)) ht.1, lt_trans ht.2 (half_lt_self hδ)⟩
   have hstart : Ψ ((q.1, q.2.val), 0) =
       ((cocoreAttachingEmbedding hk c ε r data hε hR.le q).val : MorseModel n) := by
     rw [hval, hzero]

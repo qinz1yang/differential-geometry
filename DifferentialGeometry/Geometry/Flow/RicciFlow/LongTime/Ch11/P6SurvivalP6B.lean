@@ -88,22 +88,21 @@ theorem exists_eventually_isTracedRegion_extendAt_of_anchor_P6B
         (T / (G n).flow.scalar (t n) (y n)) (K₀ * (G n).flow.scalar (t n) (y n)) := by
   obtain ⟨K₀, hK₀, hev⟩ := exists_eventually_isTracedRegion_extendAt_of_scalar_le_along_traces
     hphi hinit hend hGi hrec hqcan hpar hscale hθcap hpinch hslab hat hts hderG hqR hnot hA hT
-    (by linarith)
+    (one_le_two.trans hQ2)
   refine ⟨K₀, hK₀, ?_⟩
   filter_upwards [hev, hanchor] with n hn han
   intro ŷ hŷ
-  have hq0 : 0 < qcan n := lt_of_lt_of_le (by positivity) (hqcan n)
+  have hq0 : 0 < qcan n := lt_of_lt_of_le (Nat.cast_add_one_pos n) (hqcan n)
   have hR0 : 0 < (G n).flow.scalar (t n) (y n) := hq0.trans (hqR n)
-  have hTR : T / (G n).flow.scalar (t n) (y n) ≤ t n := by
-    rw [div_le_iff₀ hR0]
-    linarith [hdepth n]
+  have hTR : T / (G n).flow.scalar (t n) (y n) ≤ t n :=
+    (div_le_iff₀ hR0).mpr (by simpa only [mul_comm] using hdepth n)
   let uu : Icc (0 : ℝ) ((H n).extendAt (hend n) (G n) (hGi n) (hat n) (hts n)).toHistory.horizon :=
-    ⟨t n - T / (G n).flow.scalar (t n) (y n), by linarith,
+    ⟨t n - T / (G n).flow.scalar (t n) (y n), sub_nonneg.mpr hTR,
       (sub_le_self _ (div_pos hT hR0).le).trans
         ((H n).extendAtTime (hend n) (G n) (hGi n) (hat n) (hts n)).2.2⟩
   have hut : uu ≤ (H n).extendAtTime (hend n) (G n) (hGi n) (hat n) (hts n) := by
     change t n - T / (G n).flow.scalar (t n) (y n) ≤ t n
-    linarith [div_pos hT hR0]
+    exact sub_le_self _ (div_pos hT hR0).le
   have hlast : ((H n).extendAt (hend n) (G n) (hGi n) (hat n) (hts n)).toHistory.activeStage
       ((H n).extendAtTime (hend n) (G n) (hGi n) (hat n) (hts n)) = Fin.last (H n).eventCount :=
     (H n).activeStage_extendHorizon_eq_last ((hend n) ▸ (hat n).le)
@@ -118,10 +117,12 @@ theorem exists_eventually_isTracedRegion_extendAt_of_anchor_P6B
   refine RetainedCoreHistory.scalar_le_two_mul_along_backward_traces_of_scalar_le_on_ball
     ((H n).extendAt (hend n) (G n) (hGi n) (hat n) (hts n)) (Ctime := 2 * Ctime)
     (qcan := 2 * qcan n)
-    (T := T) hR0 (by linarith) ?_ rfl hut hdin.1 hdin.2.1 hdin.2.2 ?_ ŷ hball
+    (T := T) hR0 (lt_of_lt_of_le (zero_lt_two : (0 : ℝ) < 2) hQ2) ?_ rfl hut hdin.1 hdin.2.1
+    hdin.2.2 ?_ ŷ hball
   · push_cast
-    linarith
-  · nlinarith [hqR n]
+    linarith only [hstep]
+  · exact (mul_le_mul_of_nonneg_left (hqR n).le zero_le_two).trans
+      (mul_le_mul_of_nonneg_right hQ2 hR0.le)
 
 /-- consumer：L7 的输出正是 M8 装配 `exists_local_ancient_limit_kappa_noncollapsed_P6B` 的 `htraced`
 在固定 `(A, T)` 处的形（坏点序列 `ŷ n`，history = 延长后的 `extendAt`，尺度 `R n = R(y n)`）。 -/

@@ -407,11 +407,44 @@ theorem drvResE_RX_of_DJ2_JP
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, r₀, w, hr₀, hw, hvol, Phi, hPhi,
-    hPhiK, κU, phi, hκU, hphi, Q, a₀K, hHI, hδ, hscale, hbirth, hpinchK, hJ2, hrest⟩ :=
+  have hK :=
     h A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
       hball hdistσ hev hlt
+  -- Destructure the driver residual with an `Exists.elim` chain plus `And`
+  -- projections instead of `obtain`: `obtain` on this 30-component residual was
+  -- measured (profiler probe) at 19.2 s / 13.2 s of the 21.9 s / 21.0 s proof
+  -- elaboration of these two bridges, i.e. their dominant elaboration cost.
+  refine (hK).elim fun qK hcont₁ => ?_
+  refine (hcont₁).elim fun T₀K hcont₂ => ?_
+  refine (hcont₂).elim fun recK hcont₃ => ?_
+  have hsep := hcont₃.1
+  have hT₀K := hcont₃.2.1
+  have hcanK := hcont₃.2.2.1
+  have hacc := hcont₃.2.2.2.1
+  have hrad := hcont₃.2.2.2.2.1
+  have hord := hcont₃.2.2.2.2.2.1
+  refine (hcont₃.2.2.2.2.2.2).elim fun r₀ hcont₄ => ?_
+  refine (hcont₄).elim fun w hcont₅ => ?_
+  have hr₀ := hcont₅.1
+  have hw := hcont₅.2.1
+  have hvol := hcont₅.2.2.1
+  refine (hcont₅.2.2.2).elim fun Phi hcont₆ => ?_
+  have hPhi := hcont₆.1
+  have hPhiK := hcont₆.2.1
+  refine (hcont₆.2.2).elim fun κU hcont₇ => ?_
+  refine (hcont₇).elim fun phi hcont₈ => ?_
+  have hκU := hcont₈.1
+  have hphi := hcont₈.2.1
+  refine (hcont₈.2.2).elim fun Q hcont₉ => ?_
+  refine (hcont₉).elim fun a₀K hcont₁₀ => ?_
+  have hHI := hcont₁₀.1
+  have hδ := hcont₁₀.2.1
+  have hscale := hcont₁₀.2.2.1
+  have hbirth := hcont₁₀.2.2.2.1
+  have hpinchK := hcont₁₀.2.2.2.2.1
+  have hJ2 := hcont₁₀.2.2.2.2.2.1
+  have hrest := hcont₁₀.2.2.2.2.2.2
   refine ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, ?_, r₀, w, hr₀, hw, hvol, Phi, hPhi,
     hPhiK, κU, phi, hκU, hphi, Q, a₀K, hHI, hδ, hscale, hbirth,
     hpinchK, hrest⟩
@@ -445,11 +478,43 @@ theorem drvResE_DT_RX_of_DJ2_JP
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, r₀, w, hr₀, hw, hvol, Phi, hPhi,
-    hPhiK, κU, phi, hκU, hphi, a₀K, hHI, hδ, hscale, hbirth, hpinchK, hJ2, hrest⟩ :=
+  have hK :=
     h A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
       hball hdistσ hev hlt
+  -- Destructure the driver residual with an `Exists.elim` chain plus `And`
+  -- projections instead of `obtain`: `obtain` on this 30-component residual was
+  -- measured (profiler probe) at 19.2 s / 13.2 s of the 21.9 s / 21.0 s proof
+  -- elaboration of these two bridges, i.e. their dominant elaboration cost.
+  refine (hK).elim fun qK hcont₁ => ?_
+  refine (hcont₁).elim fun T₀K hcont₂ => ?_
+  refine (hcont₂).elim fun recK hcont₃ => ?_
+  have hsep := hcont₃.1
+  have hT₀K := hcont₃.2.1
+  have hcanK := hcont₃.2.2.1
+  have hacc := hcont₃.2.2.2.1
+  have hrad := hcont₃.2.2.2.2.1
+  have hord := hcont₃.2.2.2.2.2.1
+  refine (hcont₃.2.2.2.2.2.2).elim fun r₀ hcont₄ => ?_
+  refine (hcont₄).elim fun w hcont₅ => ?_
+  have hr₀ := hcont₅.1
+  have hw := hcont₅.2.1
+  have hvol := hcont₅.2.2.1
+  refine (hcont₅.2.2.2).elim fun Phi hcont₆ => ?_
+  have hPhi := hcont₆.1
+  have hPhiK := hcont₆.2.1
+  refine (hcont₆.2.2).elim fun κU hcont₇ => ?_
+  refine (hcont₇).elim fun phi hcont₈ => ?_
+  have hκU := hcont₈.1
+  have hphi := hcont₈.2.1
+  refine (hcont₈.2.2).elim fun a₀K hcont₉ => ?_
+  have hHI := hcont₉.1
+  have hδ := hcont₉.2.1
+  have hscale := hcont₉.2.2.1
+  have hbirth := hcont₉.2.2.2.1
+  have hpinchK := hcont₉.2.2.2.2.1
+  have hJ2 := hcont₉.2.2.2.2.2.1
+  have hrest := hcont₉.2.2.2.2.2.2
   refine ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, ?_, r₀, w, hr₀, hw, hvol, Phi, hPhi,
     hPhiK, κU, phi, hκU, hphi, a₀K, hHI, hδ, hscale, hbirth,
     hpinchK, hrest⟩

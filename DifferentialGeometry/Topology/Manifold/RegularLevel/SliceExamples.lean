@@ -33,6 +33,7 @@ theorem mfderiv_halfPlaneHeight_ne_zero (w : EuclideanHalfSpace 2) :
     (p.contMDiff (n := ∞)).contMDiffAt.mdifferentiableAt (by simp)
   have hI : MDifferentiableAt (𝓡∂ 2) 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) (𝓡∂ 2) w :=
     ((𝓡∂ 2).contMDiff (n := ∞)).contMDiffAt.mdifferentiableAt (by simp)
+  have hp' : mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) 𝓘(ℝ, ℝ) p ((𝓡∂ 2) w) = p := p.mfderiv_eq
   have hcomp := mfderiv_comp w hp hI
   have hext : mfderiv (𝓡∂ 2) 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) (𝓡∂ 2) w =
       ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 2)) :=
@@ -40,7 +41,7 @@ theorem mfderiv_halfPlaneHeight_ne_zero (w : EuclideanHalfSpace 2) :
   intro h0
   have hval := congrArg (fun L => L (EuclideanSpace.single 0 1)) h0
   change mfderiv (𝓡∂ 2) 𝓘(ℝ, ℝ) (p ∘ (𝓡∂ 2)) w (EuclideanSpace.single 0 1) = 0 at hval
-  rw [hcomp, hext, mfderiv_eq_fderiv, ContinuousLinearMap.fderiv] at hval
+  rw [hcomp, hext, hp'] at hval
   change p (EuclideanSpace.single 0 1) = 0 at hval
   simp [p] at hval
 
@@ -94,20 +95,22 @@ theorem halfLine_regularSublevel :
     intro x _ _ s
     let t : ℝ := s
     refine ⟨EuclideanSpace.single 1 t, ?_⟩
-    change mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) 𝓘(ℝ, ℝ) p₁ x (EuclideanSpace.single 1 t) = s
-    rw [mfderiv_eq_fderiv, ContinuousLinearMap.fderiv]
+    have hder : mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) 𝓘(ℝ, ℝ) Ψ x = p₁ := p₁.mfderiv_eq
+    rw [hder]
     change (EuclideanSpace.single 1 t : EuclideanSpace ℝ (Fin 2)) 1 = t
     simp
   have hregb : ∀ x, Ψ x = 0 → B x = 0 →
       Surjective (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) 𝓘(ℝ, ℝ × ℝ) (fun y => (Ψ y, B y)) x) := by
     intro x _ _ q
     let pq : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ × ℝ := p₁.prod p₀
-    refine ⟨EuclideanSpace.single 1 (q : ℝ × ℝ).1 + EuclideanSpace.single 0 (q : ℝ × ℝ).2, ?_⟩
-    change mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) 𝓘(ℝ, ℝ × ℝ) pq x
-      (EuclideanSpace.single 1 (q : ℝ × ℝ).1 + EuclideanSpace.single 0 (q : ℝ × ℝ).2) = q
-    rw [mfderiv_eq_fderiv, ContinuousLinearMap.fderiv]
-    change pq (EuclideanSpace.single 1 (q : ℝ × ℝ).1 + EuclideanSpace.single 0 (q : ℝ × ℝ).2) = q
-    ext <;> simp [pq, p₁, p₀]
+    let v : EuclideanSpace ℝ (Fin 2) :=
+      EuclideanSpace.single 1 (q : ℝ × ℝ).1 + EuclideanSpace.single 0 (q : ℝ × ℝ).2
+    refine ⟨v, ?_⟩
+    change mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) 𝓘(ℝ, ℝ × ℝ) pq x v = q
+    rw [pq.mfderiv_eq]
+    change pq v = q
+    ext <;> simp [pq, p₁, p₀, v, EuclideanSpace.proj, EuclideanSpace.single,
+      PiLp.proj_apply, PiLp.single_eq_same]
   exact ⟨regularSublevelChartedSpace hdim hΨ hB hreg hregb,
     regularSublevel_isManifold hdim hΨ hB hreg hregb,
     regularSublevel_contMDiff_val hdim hΨ hB hreg hregb,

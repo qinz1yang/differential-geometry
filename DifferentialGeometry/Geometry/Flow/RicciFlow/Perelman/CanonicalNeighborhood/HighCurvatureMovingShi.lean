@@ -51,12 +51,13 @@ theorem exists_highCurvatureArcSeq_window_movingShi_bounds [CompactSpace M] [Con
         MovingShiBoundOn univ (-A) 0
           (fun _ s => ((((highCurvatureArcSeq hT S hS x t htmem htpos hpos).tail N).window
             A hA hcov).term k).S.base.metric s) n K := by
-  obtain ⟨N, hcov, hest, hspatial⟩ := exists_highCurvatureArcSeq_window_estimates
+  have hmain := exists_highCurvatureArcSeq_window_estimates
     hT S hS x t htmem htpos hpos hmax htheta htlower hscalar hA
-  refine ⟨N, hcov, hest, hspatial, fun n => ?_⟩
-  apply movingShiBoundOn_of_curvDerivNorm_on_closed_interval
-    (((highCurvatureArcSeq hT S hS x t htmem htpos hpos).tail N).window A hA hcov)
-    n (fun m => shiLocalUniformBound 3 m 16 4 * 16)
-  exact fun k m _ s hs y => hspatial k m s hs y
+  obtain ⟨N, hcov, hest, hspatial⟩ := hmain
+  exact ⟨N, hcov, hest, hspatial, fun n =>
+    movingShiBoundOn_of_curvDerivNorm_on_closed_interval
+      (((highCurvatureArcSeq hT S hS x t htmem htpos hpos).tail N).window A hA hcov)
+      n (fun m => shiLocalUniformBound 3 m 16 4 * 16)
+      (fun k m _ s hs y => hspatial k m s hs y)⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

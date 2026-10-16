@@ -40,16 +40,17 @@ theorem sampleChain_obs_params_C11A :
     fun η hη => ?_, fun n u hu _ => ?_⟩
   · obtain ⟨n, hn⟩ := exists_nat_gt (1 / η)
     refine ⟨n, ?_⟩
+    have hcast : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
     change 1 / (2 * ((n : ℝ) + 1)) < η
     rw [one_div_lt (by positivity) hη]
-    linarith
+    linarith only [hn, hη, hcast]
   · change (1 / (2 * (u + 1))) ^ 2 * (1 / (u + 1)) < 1 / (2 * u + 1) / (u + 1)
-    have hu1 : 0 < u + 1 := by linarith
+    have hu1 : 0 < u + 1 := by linarith only [hu]
     have hkey : (1 / (2 * (u + 1))) ^ 2 * (1 / (u + 1)) = 1 / (4 * (u + 1) ^ 3) := by
       field_simp
       ring
     rw [hkey, div_div]
     apply one_div_lt_one_div_of_lt (by positivity)
-    nlinarith [sq_nonneg u, mul_pos hu1 hu1]
+    nlinarith only [hu, hu1, sq_nonneg u, mul_pos hu1 hu1]
 
 end GC.LongTime.Ch11

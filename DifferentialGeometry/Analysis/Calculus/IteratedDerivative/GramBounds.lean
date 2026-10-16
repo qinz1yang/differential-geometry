@@ -29,25 +29,23 @@ private noncomputable def gramLinear :
     (by
       intro A₁ A₂ B
       ext u v
-      change realInnerCLM ((A₁ + A₂) u) (B v) =
-        realInnerCLM (A₁ u) (B v) + realInnerCLM (A₂ u) (B v)
-      simp)
+      simp only [ContinuousLinearMap.bilinearComp_apply, realInnerCLM,
+        ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, map_add, map_smul])
     (by
       intro c A B
       ext u v
-      change realInnerCLM ((c • A) u) (B v) = c • realInnerCLM (A u) (B v)
-      simp)
+      simp only [ContinuousLinearMap.bilinearComp_apply, realInnerCLM,
+        ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, map_add, map_smul])
     (by
       intro A B₁ B₂
       ext u v
-      change realInnerCLM (A u) ((B₁ + B₂) v) =
-        realInnerCLM (A u) (B₁ v) + realInnerCLM (A u) (B₂ v)
-      simp)
+      simp only [ContinuousLinearMap.bilinearComp_apply, realInnerCLM,
+        ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, map_add, map_smul])
     (by
       intro c A B
       ext u v
-      change realInnerCLM (A u) ((c • B) v) = c • realInnerCLM (A u) (B v)
-      simp)
+      simp only [ContinuousLinearMap.bilinearComp_apply, realInnerCLM,
+        ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, map_add, map_smul])
 
 private theorem gramLinear_bound (A B : E →L[ℝ] F) :
     ‖gramLinear A B‖ ≤ ‖A‖ * ‖B‖ := by
@@ -61,10 +59,9 @@ private theorem gramLinear_bound (A B : E →L[ℝ] F) :
         ‖A u‖ * ‖B v‖ := by
       simpa only [realInnerCLM, innerSL_apply_apply] using!
         (norm_inner_le_norm (𝕜 := ℝ) (A u) (B v))
-    _ ≤ (‖A‖ * ‖u‖) * (‖B‖ * ‖v‖) := by
-      gcongr
-      · exact A.le_opNorm u
-      · exact B.le_opNorm v
+    _ ≤ (‖A‖ * ‖u‖) * (‖B‖ * ‖v‖) :=
+      mul_le_mul (A.le_opNorm u) (B.le_opNorm v) (norm_nonneg _)
+        (mul_nonneg (norm_nonneg A) (norm_nonneg u))
     _ = (‖A‖ * ‖B‖) * ‖u‖ * ‖v‖ := by ring
 
 noncomputable def gramBilinear :
@@ -87,13 +84,6 @@ theorem gram_jet_le {N : WithTop ℕ∞} {J : D → (E →L[ℝ] F)}
         (n.choose i : ℝ) * ‖iteratedFDeriv ℝ i J x‖ *
           ‖iteratedFDeriv ℝ (n - i) J x‖ :=
   by
-    let gramNorm :
-        Norm ((E →L[ℝ] F) →L[ℝ] (E →L[ℝ] F) →L[ℝ] (E →L[ℝ] E →L[ℝ] ℝ)) :=
-      ⟨fun T => ContinuousLinearMap.opNorm
-        (𝕜 := ℝ) (𝕜₂ := ℝ)
-        (E := E →L[ℝ] F)
-        (F := (E →L[ℝ] F) →L[ℝ] (E →L[ℝ] E →L[ℝ] ℝ))
-        (σ₁₂ := RingHom.id ℝ) T⟩
     have hGram : ‖gramBilinear (E := E) (F := F)‖ ≤ 1 := by
       exact ContinuousLinearMap.opNorm_le_bound₂ _ zero_le_one fun A B => by
         simpa only [one_mul] using!

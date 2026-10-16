@@ -9,6 +9,12 @@ open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
+private lemma two_mul_sub_seven_nonneg {a : ℝ} (h : 7 / 2 ≤ a) : 0 ≤ 2 * a - 7 := by
+  have h' : (7 : ℝ) ≤ 2 * a := by
+    have h2 : (2 : ℝ) * (7 / 2) = 7 := by norm_num
+    simpa only [h2] using mul_le_mul_of_nonneg_left h (by norm_num : (0 : ℝ) ≤ 2)
+  exact sub_nonneg.mpr h'
+
 private noncomputable def stripCurlX (p : ℝ × ℝ) : ℝ :=
   seamRamp 5 (21 / 5) p + seamRamp (-5) (22 / 5) p +
     seamRamp (-10) (23 / 5) p + seamRamp 10 (24 / 5) p
@@ -41,11 +47,11 @@ theorem isPiecewiseAffineOn_crossRegluedProductMap :
 
 theorem crossRegluedProductMap_eq_seamModelMap {p : ℝ × ℝ} (hp : p.1 ≤ 4) :
     crossRegluedProductMap p = seamModelMap p := by
-  have h4 : p.1 - 4 ≤ 0 := by linarith
-  have h21 : p.1 - 21 / 5 ≤ 0 := by linarith
-  have h22 : p.1 - 22 / 5 ≤ 0 := by linarith
-  have h23 : p.1 - 23 / 5 ≤ 0 := by linarith
-  have h24 : p.1 - 24 / 5 ≤ 0 := by linarith
+  have h4 : p.1 - 4 ≤ 0 := sub_nonpos.mpr hp
+  have h21 : p.1 - 21 / 5 ≤ 0 := sub_nonpos.mpr (le_trans hp (by norm_num : (4 : ℝ) ≤ 21 / 5))
+  have h22 : p.1 - 22 / 5 ≤ 0 := sub_nonpos.mpr (le_trans hp (by norm_num : (4 : ℝ) ≤ 22 / 5))
+  have h23 : p.1 - 23 / 5 ≤ 0 := sub_nonpos.mpr (le_trans hp (by norm_num : (4 : ℝ) ≤ 23 / 5))
+  have h24 : p.1 - 24 / 5 ≤ 0 := sub_nonpos.mpr (le_trans hp (by norm_num : (4 : ℝ) ≤ 24 / 5))
   simp [crossRegluedProductMap, seamModelMap, stripCurlX, stripCurlY, seamRamp,
     max_eq_right h4, max_eq_right h21, max_eq_right h22, max_eq_right h23,
     max_eq_right h24]
@@ -53,80 +59,90 @@ theorem crossRegluedProductMap_eq_seamModelMap {p : ℝ × ℝ} (hp : p.1 ≤ 4)
 private theorem crossRegluedProductMap_tail_first {p : ℝ × ℝ}
     (h4 : 4 ≤ p.1) (h21 : p.1 ≤ 21 / 5) :
     crossRegluedProductMap p = ((0, 15 * p.1 - 59), p.2) := by
-  have h3 : 3 ≤ p.1 := by linarith
+  have h3 : 3 ≤ p.1 := le_trans (by norm_num : (3 : ℝ) ≤ 4) h4
+  have h7 : 0 ≤ 2 * p.1 - 7 :=
+    two_mul_sub_seven_nonneg (le_trans (by norm_num : (7 : ℝ) / 2 ≤ 4) h4)
   have hx : seamArcX p = 0 := by
-    rw [seamArcX_bandNeg h3, min_eq_right (by linarith : 0 ≤ 2 * p.1 - 7)]
+    rw [seamArcX_bandNeg h3, min_eq_right h7]
   simp only [crossRegluedProductMap, hx, seamArcY_highFace h4, stripCurlX, stripCurlY,
     seamRamp]
-  rw [max_eq_left (by linarith : 0 ≤ p.1 - 4),
-    max_eq_right (by linarith : p.1 - 21 / 5 ≤ 0),
-    max_eq_right (by linarith : p.1 - 22 / 5 ≤ 0),
-    max_eq_right (by linarith : p.1 - 23 / 5 ≤ 0),
-    max_eq_right (by linarith : p.1 - 24 / 5 ≤ 0)]
+  rw [max_eq_left (sub_nonneg.mpr h4),
+    max_eq_right (sub_nonpos.mpr h21),
+    max_eq_right (sub_nonpos.mpr (le_trans h21 (by norm_num : (21 : ℝ) / 5 ≤ 22 / 5))),
+    max_eq_right (sub_nonpos.mpr (le_trans h21 (by norm_num : (21 : ℝ) / 5 ≤ 23 / 5))),
+    max_eq_right (sub_nonpos.mpr (le_trans h21 (by norm_num : (21 : ℝ) / 5 ≤ 24 / 5)))]
   congr 2 <;> ring
 
 private theorem crossRegluedProductMap_tail_second {p : ℝ × ℝ}
     (h21 : 21 / 5 ≤ p.1) (h22 : p.1 ≤ 22 / 5) :
     crossRegluedProductMap p = ((5 * p.1 - 21, 4), p.2) := by
-  have h4 : 4 ≤ p.1 := by linarith
+  have h4 : 4 ≤ p.1 := le_trans (by norm_num : (4 : ℝ) ≤ 21 / 5) h21
+  have h7 : 0 ≤ 2 * p.1 - 7 :=
+    two_mul_sub_seven_nonneg (le_trans (by norm_num : (7 : ℝ) / 2 ≤ 21 / 5) h21)
   have hx : seamArcX p = 0 := by
-    rw [seamArcX_bandNeg (by linarith : 3 ≤ p.1),
-      min_eq_right (by linarith : 0 ≤ 2 * p.1 - 7)]
+    rw [seamArcX_bandNeg (le_trans (by norm_num : (3 : ℝ) ≤ 21 / 5) h21),
+      min_eq_right h7]
   simp only [crossRegluedProductMap, hx, seamArcY_highFace h4, stripCurlX, stripCurlY,
     seamRamp]
-  rw [max_eq_left (by linarith : 0 ≤ p.1 - 4),
-    max_eq_left (by linarith : 0 ≤ p.1 - 21 / 5),
-    max_eq_right (by linarith : p.1 - 22 / 5 ≤ 0),
-    max_eq_right (by linarith : p.1 - 23 / 5 ≤ 0),
-    max_eq_right (by linarith : p.1 - 24 / 5 ≤ 0)]
+  rw [max_eq_left (sub_nonneg.mpr h4),
+    max_eq_left (sub_nonneg.mpr h21),
+    max_eq_right (sub_nonpos.mpr h22),
+    max_eq_right (sub_nonpos.mpr (le_trans h22 (by norm_num : (22 : ℝ) / 5 ≤ 23 / 5))),
+    max_eq_right (sub_nonpos.mpr (le_trans h22 (by norm_num : (22 : ℝ) / 5 ≤ 24 / 5)))]
   congr 2 <;> ring
 
 private theorem crossRegluedProductMap_tail_third {p : ℝ × ℝ}
     (h22 : 22 / 5 ≤ p.1) (h23 : p.1 ≤ 23 / 5) :
     crossRegluedProductMap p = ((1, 26 - 5 * p.1), p.2) := by
-  have h4 : 4 ≤ p.1 := by linarith
+  have h4 : 4 ≤ p.1 := le_trans (by norm_num : (4 : ℝ) ≤ 22 / 5) h22
+  have h7 : 0 ≤ 2 * p.1 - 7 :=
+    two_mul_sub_seven_nonneg (le_trans (by norm_num : (7 : ℝ) / 2 ≤ 22 / 5) h22)
   have hx : seamArcX p = 0 := by
-    rw [seamArcX_bandNeg (by linarith : 3 ≤ p.1),
-      min_eq_right (by linarith : 0 ≤ 2 * p.1 - 7)]
+    rw [seamArcX_bandNeg (le_trans (by norm_num : (3 : ℝ) ≤ 22 / 5) h22),
+      min_eq_right h7]
   simp only [crossRegluedProductMap, hx, seamArcY_highFace h4, stripCurlX, stripCurlY,
     seamRamp]
-  rw [max_eq_left (by linarith : 0 ≤ p.1 - 4),
-    max_eq_left (by linarith : 0 ≤ p.1 - 21 / 5),
-    max_eq_left (by linarith : 0 ≤ p.1 - 22 / 5),
-    max_eq_right (by linarith : p.1 - 23 / 5 ≤ 0),
-    max_eq_right (by linarith : p.1 - 24 / 5 ≤ 0)]
+  rw [max_eq_left (sub_nonneg.mpr h4),
+    max_eq_left (sub_nonneg.mpr (le_trans (by norm_num : (21 : ℝ) / 5 ≤ 22 / 5) h22)),
+    max_eq_left (sub_nonneg.mpr h22),
+    max_eq_right (sub_nonpos.mpr h23),
+    max_eq_right (sub_nonpos.mpr (le_trans h23 (by norm_num : (23 : ℝ) / 5 ≤ 24 / 5)))]
   congr 2 <;> ring
 
 private theorem crossRegluedProductMap_tail_fourth {p : ℝ × ℝ}
     (h23 : 23 / 5 ≤ p.1) (h24 : p.1 ≤ 24 / 5) :
     crossRegluedProductMap p = ((47 - 10 * p.1, 3), p.2) := by
-  have h4 : 4 ≤ p.1 := by linarith
+  have h4 : 4 ≤ p.1 := le_trans (by norm_num : (4 : ℝ) ≤ 23 / 5) h23
+  have h7 : 0 ≤ 2 * p.1 - 7 :=
+    two_mul_sub_seven_nonneg (le_trans (by norm_num : (7 : ℝ) / 2 ≤ 23 / 5) h23)
   have hx : seamArcX p = 0 := by
-    rw [seamArcX_bandNeg (by linarith : 3 ≤ p.1),
-      min_eq_right (by linarith : 0 ≤ 2 * p.1 - 7)]
+    rw [seamArcX_bandNeg (le_trans (by norm_num : (3 : ℝ) ≤ 23 / 5) h23),
+      min_eq_right h7]
   simp only [crossRegluedProductMap, hx, seamArcY_highFace h4, stripCurlX, stripCurlY,
     seamRamp]
-  rw [max_eq_left (by linarith : 0 ≤ p.1 - 4),
-    max_eq_left (by linarith : 0 ≤ p.1 - 21 / 5),
-    max_eq_left (by linarith : 0 ≤ p.1 - 22 / 5),
-    max_eq_left (by linarith : 0 ≤ p.1 - 23 / 5),
-    max_eq_right (by linarith : p.1 - 24 / 5 ≤ 0)]
+  rw [max_eq_left (sub_nonneg.mpr h4),
+    max_eq_left (sub_nonneg.mpr (le_trans (by norm_num : (21 : ℝ) / 5 ≤ 23 / 5) h23)),
+    max_eq_left (sub_nonneg.mpr (le_trans (by norm_num : (22 : ℝ) / 5 ≤ 23 / 5) h23)),
+    max_eq_left (sub_nonneg.mpr h23),
+    max_eq_right (sub_nonpos.mpr h24)]
   congr 2 <;> ring
 
 private theorem crossRegluedProductMap_tail_fifth {p : ℝ × ℝ}
     (h24 : 24 / 5 ≤ p.1) :
     crossRegluedProductMap p = ((-1, 10 * p.1 - 45), p.2) := by
-  have h4 : 4 ≤ p.1 := by linarith
+  have h4 : 4 ≤ p.1 := le_trans (by norm_num : (4 : ℝ) ≤ 24 / 5) h24
+  have h7 : 0 ≤ 2 * p.1 - 7 :=
+    two_mul_sub_seven_nonneg (le_trans (by norm_num : (7 : ℝ) / 2 ≤ 24 / 5) h24)
   have hx : seamArcX p = 0 := by
-    rw [seamArcX_bandNeg (by linarith : 3 ≤ p.1),
-      min_eq_right (by linarith : 0 ≤ 2 * p.1 - 7)]
+    rw [seamArcX_bandNeg (le_trans (by norm_num : (3 : ℝ) ≤ 24 / 5) h24),
+      min_eq_right h7]
   simp only [crossRegluedProductMap, hx, seamArcY_highFace h4, stripCurlX, stripCurlY,
     seamRamp]
-  rw [max_eq_left (by linarith : 0 ≤ p.1 - 4),
-    max_eq_left (by linarith : 0 ≤ p.1 - 21 / 5),
-    max_eq_left (by linarith : 0 ≤ p.1 - 22 / 5),
-    max_eq_left (by linarith : 0 ≤ p.1 - 23 / 5),
-    max_eq_left (by linarith : 0 ≤ p.1 - 24 / 5)]
+  rw [max_eq_left (sub_nonneg.mpr h4),
+    max_eq_left (sub_nonneg.mpr (le_trans (by norm_num : (21 : ℝ) / 5 ≤ 24 / 5) h24)),
+    max_eq_left (sub_nonneg.mpr (le_trans (by norm_num : (22 : ℝ) / 5 ≤ 24 / 5) h24)),
+    max_eq_left (sub_nonneg.mpr (le_trans (by norm_num : (23 : ℝ) / 5 ≤ 24 / 5) h24)),
+    max_eq_left (sub_nonneg.mpr h24)]
   congr 2 <;> ring
 
 theorem crossRegluedProductMap_notMem_spliceCylinder {p : ℝ × ℝ} (hp : 4 < p.1) :
@@ -135,20 +151,20 @@ theorem crossRegluedProductMap_notMem_spliceCylinder {p : ℝ × ℝ} (hp : 4 < 
     rcases le_or_gt p.1 (21 / 5) with h | h
     · rw [crossRegluedProductMap_tail_first hp.le h]
       dsimp
-      linarith
+      linarith only [hp]
     rcases le_or_gt p.1 (22 / 5) with h' | h'
     · rw [crossRegluedProductMap_tail_second h.le h']
       norm_num
     rcases le_or_gt p.1 (23 / 5) with h'' | h''
     · rw [crossRegluedProductMap_tail_third h'.le h'']
       dsimp
-      linarith
+      linarith only [h'']
     rcases le_or_gt p.1 (24 / 5) with h''' | h'''
     · rw [crossRegluedProductMap_tail_fourth h''.le h''']
       norm_num
     · rw [crossRegluedProductMap_tail_fifth h'''.le]
       dsimp
-      linarith
+      linarith only [h''']
   intro hcyl
   exact (not_le_of_gt hy) ((mem_spliceSquare.mp hcyl.1).2.2)
 
@@ -282,74 +298,78 @@ theorem crossingProductMap_eq_crossRegluedProductMap_of_le {p : ℝ × ℝ}
     (hp : p.1 ≤ 3 / 2) : crossingProductMap p = crossRegluedProductMap p := by
   have hswitch : stripSwitch p = 0 := by
     simp [stripSwitch, seamRamp,
-      max_eq_right (by linarith : p.1 - 3 / 2 ≤ 0),
-      max_eq_right (by linarith : p.1 - 2 ≤ 0),
-      max_eq_right (by linarith : p.1 - 3 ≤ 0),
-      max_eq_right (by linarith : p.1 - 7 / 2 ≤ 0)]
+      max_eq_right (sub_nonpos.mpr hp),
+      max_eq_right (sub_nonpos.mpr (le_trans hp (by norm_num : (3 : ℝ) / 2 ≤ 2))),
+      max_eq_right (sub_nonpos.mpr (le_trans hp (by norm_num : (3 : ℝ) / 2 ≤ 3))),
+      max_eq_right (sub_nonpos.mpr (le_trans hp (by norm_num : (3 : ℝ) / 2 ≤ 7 / 2)))]
   simp [crossingProductMap, hswitch]
 
 theorem crossingProductMap_eq_crossRegluedProductMap_of_ge {p : ℝ × ℝ}
     (hp : 7 / 2 ≤ p.1) : crossingProductMap p = crossRegluedProductMap p := by
   have hswitch : stripSwitch p = 0 := by
     simp only [stripSwitch, seamRamp]
-    rw [max_eq_left (by linarith : 0 ≤ p.1 - 3 / 2),
-      max_eq_left (by linarith : 0 ≤ p.1 - 2),
-      max_eq_left (by linarith : 0 ≤ p.1 - 3),
-      max_eq_left (by linarith : 0 ≤ p.1 - 7 / 2)]
+    rw [max_eq_left (sub_nonneg.mpr (le_trans (by norm_num : (3 : ℝ) / 2 ≤ 7 / 2) hp)),
+      max_eq_left (sub_nonneg.mpr (le_trans (by norm_num : (2 : ℝ) ≤ 7 / 2) hp)),
+      max_eq_left (sub_nonneg.mpr (le_trans (by norm_num : (3 : ℝ) ≤ 7 / 2) hp)),
+      max_eq_left (sub_nonneg.mpr hp)]
     ring
   simp [crossingProductMap, hswitch]
 
 private theorem crossingProductMap_first {p : ℝ × ℝ} (hp : p.1 ≤ 1) :
     crossingProductMap p = ((2 - p.1, 0), p.2) := by
-  rw [crossingProductMap_eq_crossRegluedProductMap_of_le (by linarith),
-    crossRegluedProductMap_eq_seamModelMap (by linarith)]
+  rw [crossingProductMap_eq_crossRegluedProductMap_of_le
+      (le_trans hp (by norm_num : (1 : ℝ) ≤ 3 / 2)),
+    crossRegluedProductMap_eq_seamModelMap (le_trans hp (by norm_num : (1 : ℝ) ≤ 4))]
   simp only [seamModelMap, seamArcX_lowFace hp, seamArcY, seamRamp]
-  rw [max_eq_right (by linarith : p.1 - 3 / 2 ≤ 0),
-    max_eq_right (by linarith : p.1 - 5 / 2 ≤ 0),
-    max_eq_right (by linarith : p.1 - 3 ≤ 0),
-    max_eq_right (by linarith : p.1 - 7 / 2 ≤ 0),
-    max_eq_right (by linarith : p.1 - 4 ≤ 0)]
+  rw [max_eq_right (sub_nonpos.mpr (le_trans hp (by norm_num : (1 : ℝ) ≤ 3 / 2))),
+    max_eq_right (sub_nonpos.mpr (le_trans hp (by norm_num : (1 : ℝ) ≤ 5 / 2))),
+    max_eq_right (sub_nonpos.mpr (le_trans hp (by norm_num : (1 : ℝ) ≤ 3))),
+    max_eq_right (sub_nonpos.mpr (le_trans hp (by norm_num : (1 : ℝ) ≤ 7 / 2))),
+    max_eq_right (sub_nonpos.mpr (le_trans hp (by norm_num : (1 : ℝ) ≤ 4)))]
   simp
 
 private theorem crossingProductMap_second {p : ℝ × ℝ}
     (h1 : 1 ≤ p.1) (h2 : p.1 ≤ 2) :
     crossingProductMap p = ((3 - 2 * p.1, 0), p.2) := by
-  simp only [crossingProductMap, crossRegluedProductMap_eq_seamModelMap (by linarith : p.1 ≤ 4),
+  simp only [crossingProductMap,
+    crossRegluedProductMap_eq_seamModelMap (le_trans h2 (by norm_num : (2 : ℝ) ≤ 4)),
     seamModelMap, seamArcX, seamArcY, stripSwitch, seamRamp, Prod.mk_add_mk, add_zero]
-  rw [max_eq_left (by linarith : 0 ≤ p.1 - 1),
-    max_eq_right (by linarith : p.1 - 2 ≤ 0),
-    max_eq_right (by linarith : p.1 - 5 / 2 ≤ 0),
-    max_eq_right (by linarith : p.1 - 3 ≤ 0),
-    max_eq_right (by linarith : p.1 - 7 / 2 ≤ 0),
-    max_eq_right (by linarith : p.1 - 4 ≤ 0)]
+  rw [max_eq_left (sub_nonneg.mpr h1),
+    max_eq_right (sub_nonpos.mpr h2),
+    max_eq_right (sub_nonpos.mpr (le_trans h2 (by norm_num : (2 : ℝ) ≤ 5 / 2))),
+    max_eq_right (sub_nonpos.mpr (le_trans h2 (by norm_num : (2 : ℝ) ≤ 3))),
+    max_eq_right (sub_nonpos.mpr (le_trans h2 (by norm_num : (2 : ℝ) ≤ 7 / 2))),
+    max_eq_right (sub_nonpos.mpr (le_trans h2 (by norm_num : (2 : ℝ) ≤ 4)))]
   congr 2 <;> ring
 
 private theorem crossingProductMap_third {p : ℝ × ℝ}
     (h2 : 2 ≤ p.1) (h25 : p.1 ≤ 5 / 2) :
     crossingProductMap p = ((3 - 2 * p.1, 8 - 4 * p.1), p.2) := by
-  simp only [crossingProductMap, crossRegluedProductMap_eq_seamModelMap (by linarith : p.1 ≤ 4),
+  simp only [crossingProductMap,
+    crossRegluedProductMap_eq_seamModelMap (le_trans h25 (by norm_num : (5 : ℝ) / 2 ≤ 4)),
     seamModelMap, seamArcX, seamArcY, stripSwitch, seamRamp, Prod.mk_add_mk, add_zero]
-  rw [max_eq_left (by linarith : 0 ≤ p.1 - 1),
-    max_eq_left (by linarith : 0 ≤ p.1 - 3 / 2),
-    max_eq_left (by linarith : 0 ≤ p.1 - 2),
-    max_eq_right (by linarith : p.1 - 5 / 2 ≤ 0),
-    max_eq_right (by linarith : p.1 - 3 ≤ 0),
-    max_eq_right (by linarith : p.1 - 7 / 2 ≤ 0),
-    max_eq_right (by linarith : p.1 - 4 ≤ 0)]
+  rw [max_eq_left (sub_nonneg.mpr (le_trans (by norm_num : (1 : ℝ) ≤ 2) h2)),
+    max_eq_left (sub_nonneg.mpr (le_trans (by norm_num : (3 : ℝ) / 2 ≤ 2) h2)),
+    max_eq_left (sub_nonneg.mpr h2),
+    max_eq_right (sub_nonpos.mpr h25),
+    max_eq_right (sub_nonpos.mpr (le_trans h25 (by norm_num : (5 : ℝ) / 2 ≤ 3))),
+    max_eq_right (sub_nonpos.mpr (le_trans h25 (by norm_num : (5 : ℝ) / 2 ≤ 7 / 2))),
+    max_eq_right (sub_nonpos.mpr (le_trans h25 (by norm_num : (5 : ℝ) / 2 ≤ 4)))]
   congr 2 <;> ring
 
 private theorem crossingProductMap_fourth {p : ℝ × ℝ}
     (h25 : 5 / 2 ≤ p.1) (h3 : p.1 ≤ 3) :
     crossingProductMap p = ((4 * p.1 - 12, 2 * p.1 - 7), p.2) := by
-  simp only [crossingProductMap, crossRegluedProductMap_eq_seamModelMap (by linarith : p.1 ≤ 4),
+  simp only [crossingProductMap,
+    crossRegluedProductMap_eq_seamModelMap (le_trans h3 (by norm_num : (3 : ℝ) ≤ 4)),
     seamModelMap, seamArcX, seamArcY, stripSwitch, seamRamp, Prod.mk_add_mk, add_zero]
-  rw [max_eq_left (by linarith : 0 ≤ p.1 - 1),
-    max_eq_left (by linarith : 0 ≤ p.1 - 3 / 2),
-    max_eq_left (by linarith : 0 ≤ p.1 - 2),
-    max_eq_left (by linarith : 0 ≤ p.1 - 5 / 2),
-    max_eq_right (by linarith : p.1 - 3 ≤ 0),
-    max_eq_right (by linarith : p.1 - 7 / 2 ≤ 0),
-    max_eq_right (by linarith : p.1 - 4 ≤ 0)]
+  rw [max_eq_left (sub_nonneg.mpr (le_trans (by norm_num : (1 : ℝ) ≤ 5 / 2) h25)),
+    max_eq_left (sub_nonneg.mpr (le_trans (by norm_num : (3 : ℝ) / 2 ≤ 5 / 2) h25)),
+    max_eq_left (sub_nonneg.mpr (le_trans (by norm_num : (2 : ℝ) ≤ 5 / 2) h25)),
+    max_eq_left (sub_nonneg.mpr h25),
+    max_eq_right (sub_nonpos.mpr h3),
+    max_eq_right (sub_nonpos.mpr (le_trans h3 (by norm_num : (3 : ℝ) ≤ 7 / 2))),
+    max_eq_right (sub_nonpos.mpr (le_trans h3 (by norm_num : (3 : ℝ) ≤ 4)))]
   congr 2 <;> ring
 
 private theorem crossingProductMap_fifth {p : ℝ × ℝ}
@@ -357,12 +377,12 @@ private theorem crossingProductMap_fifth {p : ℝ × ℝ}
     crossingProductMap p = ((0, 2 * p.1 - 7), p.2) := by
   simp only [crossingProductMap, crossRegluedProductMap_eq_seamModelMap h4,
     seamModelMap, seamArcX, seamArcY, stripSwitch, seamRamp, Prod.mk_add_mk, add_zero]
-  rw [max_eq_left (by linarith : 0 ≤ p.1 - 1),
-    max_eq_left (by linarith : 0 ≤ p.1 - 3 / 2),
-    max_eq_left (by linarith : 0 ≤ p.1 - 2),
-    max_eq_left (by linarith : 0 ≤ p.1 - 5 / 2),
-    max_eq_left (by linarith : 0 ≤ p.1 - 3),
-    max_eq_right (by linarith : p.1 - 4 ≤ 0)]
+  rw [max_eq_left (sub_nonneg.mpr (le_trans (by norm_num : (1 : ℝ) ≤ 3) h3)),
+    max_eq_left (sub_nonneg.mpr (le_trans (by norm_num : (3 : ℝ) / 2 ≤ 3) h3)),
+    max_eq_left (sub_nonneg.mpr (le_trans (by norm_num : (2 : ℝ) ≤ 3) h3)),
+    max_eq_left (sub_nonneg.mpr (le_trans (by norm_num : (5 : ℝ) / 2 ≤ 3) h3)),
+    max_eq_left (sub_nonneg.mpr h3),
+    max_eq_right (sub_nonpos.mpr h4)]
   congr 2 <;> ring
 
 theorem crossingProductMap_core_first (t : ℝ) :
@@ -425,7 +445,8 @@ private theorem crossingProductMap_cases {p : ℝ × ℝ} (hp : p.1 ∈ Icc (0 :
   rcases le_or_gt p.1 4 with h4 | h4
   · exact Or.inl ⟨h3.le, h4, crossingProductMap_fifth h3.le h4⟩
   apply Or.inr
-  rw [crossingProductMap_eq_crossRegluedProductMap_of_ge (by linarith)]
+  rw [crossingProductMap_eq_crossRegluedProductMap_of_ge
+    (le_trans (by norm_num : (7 : ℝ) / 2 ≤ 4) h4.le)]
   rcases le_or_gt p.1 (21 / 5) with h21 | h21
   · exact Or.inl ⟨h4.le, h21, crossRegluedProductMap_tail_first h4.le h21⟩
   apply Or.inr
@@ -462,8 +483,11 @@ theorem crossingProductMap_eq_iff_of_lt {p q : ℝ × ℝ}
       obtain ⟨hx, hy⟩ := Prod.mk.inj hxy
       refine ⟨ht, ?_⟩
       first
-      | exact Or.inl ⟨by linarith, by linarith⟩
-      | exact Or.inr ⟨by linarith, by linarith⟩
+      | exact False.elim (by linarith only [hx, hy, hp0, hp1, hq0, hq1, hpq])
+      | exact Or.inl ⟨by linarith only [hx, hy, hp0, hp1, hq0, hq1, hpq],
+          by linarith only [hx, hy, hp0, hp1, hq0, hq1, hpq]⟩
+      | exact Or.inr ⟨by linarith only [hx, hy, hp0, hp1, hq0, hq1, hpq],
+          by linarith only [hx, hy, hp0, hp1, hq0, hq1, hpq]⟩
   · rintro ⟨ht, (⟨hp, hq⟩ | ⟨hp, hq⟩)⟩
     · have hp' : p = (3 / 2, p.2) := Prod.ext hp rfl
       have hq' : q = (7 / 2, p.2) := Prod.ext hq ht.symm
@@ -565,8 +589,10 @@ theorem crossingProductMap_eq_or_eq_of_eq {p q r : ℝ × ℝ}
     rcases hr with hr | ⟨hpr1, hpr2⟩ | ⟨hpr1, hpr2⟩ | ⟨hpr1, hpr2⟩ | ⟨hpr1, hpr2⟩
     all_goals
       first
-      | exact Or.inl (Prod.ext (by linarith) htr.symm)
-      | exact Or.inr (Prod.ext (by linarith) (htr.symm.trans htq))
+      | exact Or.inl (Prod.ext (hpr2.trans hpq1.symm) htr.symm)
+      | exact Or.inr (Prod.ext (hpr2.trans hpq2.symm) (htr.symm.trans htq))
+      | exact Or.inl (Prod.ext hr.symm htr.symm)
+      | exact (by exfalso; rw [hpq1] at hpr1; norm_num at hpr1)
 
 theorem crossingProductMap_fiber_le_two (y : (ℝ × ℝ) × ℝ) :
     (seamSourceRect ∩ crossingProductMap ⁻¹' {y}).encard ≤ 2 := by
@@ -605,7 +631,9 @@ theorem crossingProductMap_injOn_strip (s : ℝ) :
   rintro p ⟨hp, hp0, hp1⟩ q ⟨hq, hq0, hq1⟩ heq
   obtain ⟨ht, h⟩ := (crossingProductMap_eq_iff hp.1 hq.1).mp heq
   apply Prod.ext _ ht
-  rcases h with h | ⟨h0, h1⟩ | ⟨h0, h1⟩ | ⟨h0, h1⟩ | ⟨h0, h1⟩ <;> linarith
+  rcases h with h | ⟨h0, h1⟩ | ⟨h0, h1⟩ | ⟨h0, h1⟩ | ⟨h0, h1⟩
+  · exact h
+  all_goals linarith only [hp0, hp1, hq0, hq1, h0, h1]
 
 theorem crossingProductCell_locallyInjective :
     ∀ x ∈ crossingProductCell.domain,
@@ -649,8 +677,9 @@ theorem crossingProductMap_bounds {p : ℝ × ℝ} (hp : p.1 ∈ Icc (0 : ℝ) 5
     ⟨h0, h1, hval⟩ | ⟨h0, h1, hval⟩ <;> rw [hval]
   all_goals
     dsimp
-    refine ⟨by linarith, by linarith, by linarith, by linarith, ?_, ?_⟩ <;>
-      constructor <;> intro h <;> linarith
+    refine ⟨by linarith only [h0, h1], by linarith only [h0, h1],
+      by linarith only [h0, h1], by linarith only [h0, h1], ?_, ?_⟩ <;>
+      constructor <;> intro h <;> linarith only [h0, h1, h]
 
 theorem crossingProductMap_mapsTo_box :
     MapsTo crossingProductMap seamSourceRect crossingProductBox := by
@@ -753,46 +782,46 @@ theorem crossingProductCell_boundary_not_injOn :
 theorem crossingProductMap_eq_crossRegluedProductMap_reflection {p : ℝ × ℝ}
     (h15 : 3 / 2 ≤ p.1) (h35 : p.1 ≤ 7 / 2) :
     crossingProductMap p = crossRegluedProductMap (5 - p.1, p.2) := by
-  rw [crossRegluedProductMap_eq_seamModelMap (by dsimp; linarith)]
+  rw [crossRegluedProductMap_eq_seamModelMap (by dsimp; linarith only [h15])]
   rcases le_or_gt p.1 2 with h2 | h2
-  · rw [crossingProductMap_second (by linarith) h2]
+  · rw [crossingProductMap_second (by linarith only [h15]) h2]
     unfold seamModelMap
-    rw [seamArcX_bandNeg (by dsimp; linarith),
-      seamArcY_bandNeg (by dsimp; linarith) (by dsimp; linarith)]
+    rw [seamArcX_bandNeg (by dsimp; linarith only [h2]),
+      seamArcY_bandNeg (by dsimp; linarith only [h2]) (by dsimp; linarith only [h15])]
     dsimp
-    rw [min_eq_left (by linarith : 2 * (5 - p.1) - 7 ≤ 0),
-      max_eq_right (by linarith : 2 * (5 - p.1) - 7 ≤ 0)]
+    rw [min_eq_left (by linarith only [h15] : 2 * (5 - p.1) - 7 ≤ 0),
+      max_eq_right (by linarith only [h15] : 2 * (5 - p.1) - 7 ≤ 0)]
     congr 2
     ring
   rcases le_or_gt p.1 (5 / 2) with h25 | h25
   · rw [crossingProductMap_third h2.le h25]
     unfold seamModelMap
-    rw [seamArcX_connectorHigh (by dsimp; linarith) (by dsimp; linarith)]
+    rw [seamArcX_connectorHigh (by dsimp; linarith only [h25]) (by dsimp; linarith only [h2])]
     simp only [seamArcY, seamRamp]
-    rw [max_eq_left (by linarith : 0 ≤ 5 - p.1 - 3 / 2),
-      max_eq_left (by linarith : 0 ≤ 5 - p.1 - 5 / 2),
-      max_eq_right (by linarith : 5 - p.1 - 3 ≤ 0),
-      max_eq_right (by linarith : 5 - p.1 - 7 / 2 ≤ 0),
-      max_eq_right (by linarith : 5 - p.1 - 4 ≤ 0)]
+    rw [max_eq_left (by linarith only [h35] : 0 ≤ 5 - p.1 - 3 / 2),
+      max_eq_left (by linarith only [h25] : 0 ≤ 5 - p.1 - 5 / 2),
+      max_eq_right (by linarith only [h2] : 5 - p.1 - 3 ≤ 0),
+      max_eq_right (by linarith only [h15] : 5 - p.1 - 7 / 2 ≤ 0),
+      max_eq_right (by linarith only [h15] : 5 - p.1 - 4 ≤ 0)]
     congr 2 <;> ring
   rcases le_or_gt p.1 3 with h3 | h3
   · rw [crossingProductMap_fourth h25.le h3]
     unfold seamModelMap
-    rw [seamArcY_connectorLow (by dsimp; linarith) (by dsimp; linarith)]
+    rw [seamArcY_connectorLow (by dsimp; linarith only [h3]) (by dsimp; linarith only [h25])]
     simp only [seamArcX, seamRamp]
-    rw [max_eq_left (by linarith : 0 ≤ 5 - p.1 - 1),
-      max_eq_left (by linarith : 0 ≤ 5 - p.1 - 3 / 2),
-      max_eq_left (by linarith : 0 ≤ 5 - p.1 - 2),
-      max_eq_right (by linarith : 5 - p.1 - 5 / 2 ≤ 0),
-      max_eq_right (by linarith : 5 - p.1 - 7 / 2 ≤ 0)]
+    rw [max_eq_left (by linarith only [h3] : 0 ≤ 5 - p.1 - 1),
+      max_eq_left (by linarith only [h3] : 0 ≤ 5 - p.1 - 3 / 2),
+      max_eq_left (by linarith only [h3] : 0 ≤ 5 - p.1 - 2),
+      max_eq_right (by linarith only [h25] : 5 - p.1 - 5 / 2 ≤ 0),
+      max_eq_right (by linarith only [h15] : 5 - p.1 - 7 / 2 ≤ 0)]
     congr 2 <;> ring
-  · rw [crossingProductMap_fifth h3.le (by linarith)]
+  · rw [crossingProductMap_fifth h3.le (by linarith only [h35])]
     unfold seamModelMap
-    rw [seamArcX_bandPos (by dsimp; linarith) (by dsimp; linarith),
-      seamArcY_bandPos (by dsimp; linarith)]
+    rw [seamArcX_bandPos (by dsimp; linarith only [h35]) (by dsimp; linarith only [h3]),
+      seamArcY_bandPos (by dsimp; linarith only [h3])]
     dsimp
-    rw [max_eq_right (by linarith : 3 - 2 * (5 - p.1) ≤ 0),
-      min_eq_left (by linarith : 3 - 2 * (5 - p.1) ≤ 0)]
+    rw [max_eq_right (by linarith only [h35] : 3 - 2 * (5 - p.1) ≤ 0),
+      min_eq_left (by linarith only [h35] : 3 - 2 * (5 - p.1) ≤ 0)]
     congr 2
     ring
 
@@ -800,7 +829,7 @@ theorem crossRegluedProductMap_eq_crossingProductMap_reflection {p : ℝ × ℝ}
     (h15 : 3 / 2 ≤ p.1) (h35 : p.1 ≤ 7 / 2) :
     crossRegluedProductMap p = crossingProductMap (5 - p.1, p.2) := by
   rw [crossingProductMap_eq_crossRegluedProductMap_reflection
-    (by dsimp; linarith) (by dsimp; linarith)]
+    (by dsimp; linarith only [h35]) (by dsimp; linarith only [h15])]
   congr 1
   exact Prod.ext (by dsimp; ring) rfl
 
@@ -811,14 +840,16 @@ theorem crossingProductMap_image :
     rcases le_or_gt p.1 (3 / 2) with h15 | h15
     · exact ⟨p, hp, (crossingProductMap_eq_crossRegluedProductMap_of_le h15).symm⟩
     rcases le_or_gt p.1 (7 / 2) with h35 | h35
-    · exact ⟨(5 - p.1, p.2), ⟨⟨by dsimp; linarith, by dsimp; linarith⟩, hp.2⟩,
+    · exact ⟨(5 - p.1, p.2), ⟨⟨by dsimp; linarith only [h35], by dsimp; linarith only [h15]⟩,
+        hp.2⟩,
         (crossingProductMap_eq_crossRegluedProductMap_reflection h15.le h35).symm⟩
     · exact ⟨p, hp, (crossingProductMap_eq_crossRegluedProductMap_of_ge h35.le).symm⟩
   · rintro _ ⟨p, hp, rfl⟩
     rcases le_or_gt p.1 (3 / 2) with h15 | h15
     · exact ⟨p, hp, crossingProductMap_eq_crossRegluedProductMap_of_le h15⟩
     rcases le_or_gt p.1 (7 / 2) with h35 | h35
-    · exact ⟨(5 - p.1, p.2), ⟨⟨by dsimp; linarith, by dsimp; linarith⟩, hp.2⟩,
+    · exact ⟨(5 - p.1, p.2), ⟨⟨by dsimp; linarith only [h35], by dsimp; linarith only [h15]⟩,
+        hp.2⟩,
         (crossRegluedProductMap_eq_crossingProductMap_reflection h15.le h35).symm⟩
     · exact ⟨p, hp, crossingProductMap_eq_crossRegluedProductMap_of_ge h35.le⟩
 
@@ -936,13 +967,13 @@ theorem crossingProductMap_of_mem_core_vertical {p : ℝ × ℝ}
 theorem crossingProductMap_of_mem_curl_horizontal {p : ℝ × ℝ}
     (hp : p.1 ∈ Icc (23 / 5 : ℝ) (24 / 5)) :
     crossingProductMap p = ((47 - 10 * p.1, 3), p.2) := by
-  rw [crossingProductMap_eq_crossRegluedProductMap_of_ge (by linarith [hp.1])]
+  rw [crossingProductMap_eq_crossRegluedProductMap_of_ge (by linarith only [hp.1])]
   exact crossRegluedProductMap_tail_fourth hp.1 hp.2
 
 theorem crossingProductMap_of_mem_curl_vertical {p : ℝ × ℝ}
     (hp : p.1 ∈ Icc (4 : ℝ) (21 / 5)) :
     crossingProductMap p = ((0, 15 * p.1 - 59), p.2) := by
-  rw [crossingProductMap_eq_crossRegluedProductMap_of_ge (by linarith [hp.1])]
+  rw [crossingProductMap_eq_crossRegluedProductMap_of_ge (by linarith only [hp.1])]
   exact crossRegluedProductMap_tail_first hp.1 hp.2
 
 end DifferentialGeometry.Topology.PiecewiseLinear

@@ -35,10 +35,9 @@ theorem loopBallAnnulusNative_range :
   · rintro ⟨q,rfl⟩
     exact ⟨(sphereCircleHomeomorph_GARC q.1,q.2),rfl⟩
   · rintro ⟨⟨θ,t⟩,rfl⟩
-    refine ⟨(sphereCircleHomeomorph_GARC.symm θ,t),?_⟩
-    change loopBallAnnulus (sphereCircleHomeomorph_GARC
-      (sphereCircleHomeomorph_GARC.symm θ),t) = loopBallAnnulus (θ,t)
-    rw [sphereCircleHomeomorph_GARC.apply_symm_apply]
+    exact ⟨(sphereCircleHomeomorph_GARC.symm θ,t),
+      congrArg (fun θ' : Circle => loopBallAnnulus (θ',t))
+        (sphereCircleHomeomorph_GARC.apply_symm_apply θ)⟩
 
 theorem loopBallAnnulusNative_projection (q : Metric.sphere
     (0 : EuclideanSpace ℝ (Fin 2)) 1 × Set.Icc (0 : ℝ) 1) :
@@ -53,15 +52,13 @@ theorem loopBallAnnulusNative_end (b : Bool) :
   ext p
   constructor
   · rintro ⟨q,hq,rfl⟩
-    refine ⟨sphereCircleHomeomorph_GARC q.1,?_⟩
-    change loopBallAnnulus (sphereCircleHomeomorph_GARC q.1,iccEnd b) =
-      loopBallAnnulus (sphereCircleHomeomorph_GARC q.1,q.2)
-    rw [hq]
+    exact ⟨sphereCircleHomeomorph_GARC q.1,
+      (congrArg (fun t : Set.Icc (0 : ℝ) 1 =>
+        loopBallAnnulus (sphereCircleHomeomorph_GARC q.1,t)) hq).symm⟩
   · rintro ⟨θ,rfl⟩
-    refine ⟨(sphereCircleHomeomorph_GARC.symm θ,iccEnd b),rfl,?_⟩
-    change loopBallAnnulus (sphereCircleHomeomorph_GARC
-      (sphereCircleHomeomorph_GARC.symm θ),iccEnd b) = loopBallAnnulus (θ,iccEnd b)
-    rw [sphereCircleHomeomorph_GARC.apply_symm_apply]
+    exact ⟨(sphereCircleHomeomorph_GARC.symm θ,iccEnd b),rfl,
+      congrArg (fun θ' : Circle => loopBallAnnulus (θ',iccEnd b))
+        (sphereCircleHomeomorph_GARC.apply_symm_apply θ)⟩
 
 theorem loopBallAnnulus_projection_range :
     Set.range loopBallAnnulus = loopCircleLift (Set.range loopBallArcBase) := by
@@ -83,7 +80,6 @@ theorem loopBallAnnulusNative_region (q : Metric.sphere
   refine ⟨⟨loopBallAnnulusNative q,loopBallAnnulus_domain θ q.2⟩,?_,rfl⟩
   change loopCircleProjection ⟨loopBallAnnulus (θ,q.2),loopBallAnnulus_domain θ q.2⟩
     ∈ loopCircleCornerBase
-  rw [loopBallAnnulus_projection]
-  exact loopBallArcBase_cornerBase q.2
+  exact (loopBallAnnulus_projection θ q.2).symm ▸ loopBallArcBase_cornerBase q.2
 
 end GC.GraphManifold.Assembly

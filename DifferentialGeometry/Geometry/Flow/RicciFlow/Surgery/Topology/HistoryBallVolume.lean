@@ -79,6 +79,9 @@ private theorem exists_radius_enlargement_of_compact_strict_bound
 
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
+private theorem finrank_threeSpace : Module.finrank ℝ ThreeSpace = 3 := by
+  norm_num [ThreeSpace]
+
 private theorem continuous_curvature_on_closed_time_comp
     {M X : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [TopologicalSpace X]
@@ -506,7 +509,7 @@ private theorem curvature_le_on_closed_trace_buffer
       · intro hu
         exact ⟨⟨u, (ha.trans hu.1).le, hu.2⟩, hu.1, rfl⟩
     have hcl : v ∈ closure V := by
-      rw [closure_subtype, himage, closure_Ioc (by nlinarith [sq_pos_of_pos hσ])]
+      rw [closure_subtype, himage, closure_Ioc (by linarith only [sq_pos_of_pos hσ])]
       exact ⟨hv, v.property.2⟩
     apply le_on_closure (fun u hu => hspace u hu x hx) _ continuousOn_const hcl
     exact (continuous_const.mul (hF.comp (continuous_id.prodMk continuous_const))).continuousOn
@@ -1090,7 +1093,8 @@ private theorem earlier_distance_le_exp_nine_on_surviving_ball
   have he : 2 * (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (1 / σ ^ 4) *
       |b.val - t.val| ≤ 18 := by
     rw [hsqrt, abs_of_nonpos (sub_nonpos.mpr (show b.val ≤ t.val from hbt.le))]
-    norm_num [ThreeSpace] at ⊢
+    rw [finrank_threeSpace] at ⊢
+    norm_num at ⊢
     have hd : t.val - b.val ≤ σ ^ 2 := by linarith
     calc
       _ = 18 * ((t.val - b.val) / σ ^ 2) := by ring
@@ -1123,7 +1127,14 @@ private theorem earlier_distance_le_exp_nine_on_surviving_ball
     have hnonneg := metric_inner_self_nonneg (S.base.metric t.val) (inc x) v
     have hbound' := hbound.trans (mul_le_mul_of_nonneg_right hexp hnonneg)
     rw [hSb, hSt] at hbound'
-    erw [localPullMetric_inner, SmoothRiemannianMetric.restrictOpen_inner] at hbound'
+    have hinner : ((localPullMetric (H.stageMetric first b.val) π hπ).inner (inc x)) v v =
+        (H.stageMetric first b.val).inner (π (inc x))
+          (mfderiv ThreeModel ThreeModel π (inc x) v) (mfderiv ThreeModel ThreeModel π (inc x) v) :=
+      localPullMetric_inner (H.stageMetric first b.val) π hπ (inc x) v v
+    first
+      | (rw [hinner] at hbound'
+         rw [SmoothRiemannianMetric.restrictOpen_inner] at hbound')
+      | erw [localPullMetric_inner, SmoothRiemannianMetric.restrictOpen_inner] at hbound'
     change _ ≤ Real.exp 18 * (H.stageMetric last t.val).inner x.val v v
     have hd := mfderiv_comp x (hπ.mdifferentiable (by decide) (inc x)) (hinc.mdifferentiable (by decide) x)
     rw [show f = π ∘ inc from rfl, hd, hD]
@@ -1428,7 +1439,7 @@ private theorem earlier_ball_survives_and_volume_le_exp_of_protected_terminal_ba
     clear hS₀b hS₀t hmetric hS₀ hjump S₀ hcontrol hπ hinc
     clear_value gb π inc gT W U
     clear hprotect hsurvive p hle
-    have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+    have hdim : Module.finrank ℝ ThreeSpace = 3 := finrank_threeSpace
     let L := (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (1 / σ ^ 4) * |b.val - t.val|
     have hL : L ≤ 9 := by
       dsimp only [L]
@@ -1595,7 +1606,7 @@ theorem ObservedHistory.exists_inward_point_with_earlier_volume_comparison
   classical
   dsimp only
   let gT := H.stageMetric (H.activeStage t) t.val
-  let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
+  let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by rw [finrank_threeSpace]; norm_num⟩
   have hcompact : IsCompact (riemannianClosedBallOf gT p (σ + 1)) :=
     (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist gT p) continuous_const).isCompact
   obtain ⟨γ, d, hzero, hend, hsmooth, hparam, hd, hdσ, hdr, _, hprotect⟩ :=
@@ -1696,7 +1707,7 @@ private theorem exists_cap_contact_scale_bound
     exact h
   have hnorm := sq_mul_scalar_abs_le_of_rm_bound (H.initialMetric i.succ)
     (A.point i.succ le_rfl hl) hbirthBound
-  have hdim : (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 = 9 := by norm_num [ThreeSpace]
+  have hdim : (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 = 9 := by rw [finrank_threeSpace]; norm_num
   rw [hdim] at hnorm
   have hvalue : S.inclusion (S.witness.cap z) = A.point i.succ le_rfl hl :=
     Sum.inl_injective ((S.cap_eq z).symm.trans hpres)
@@ -1705,7 +1716,7 @@ private theorem exists_cap_contact_scale_bound
   rw [H.event_output i] at hlow
   have hmul := mul_le_mul_of_nonneg_right
     (hlow.trans (le_abs_self _)) (sq_nonneg σ)
-  nlinarith
+  nlinarith only [hnorm, hmul]
 
 namespace ObservedHistory
 
@@ -1746,7 +1757,8 @@ private theorem volume_mul_cube_le_of_smaller_controlled_radii
       rwa [Real.sqrt_div (by norm_num : (0 : ℝ) ≤ 1), Real.sqrt_one,
         show R ^ 4 = (R ^ 2) ^ 2 by ring, Real.sqrt_sq (sq_nonneg R)] at hh
     have hh := Geometry.Riemannian.BonnetMyers.ricciLowerAt_of_rm g hroot v
-    norm_num [ThreeSpace] at hh ⊢
+    rw [finrank_threeSpace] at hh ⊢
+    norm_num at hh ⊢
     have hinner : 0 ≤ g.inner x v v := by
       rcases eq_or_ne v 0 with hv | hv
       · subst v
@@ -1763,7 +1775,7 @@ private theorem volume_mul_cube_le_of_smaller_controlled_radii
     g p (div_nonneg (by norm_num : (0 : ℝ) ≤ 3) hR.le) hr hrR
     (Geometry.Metric.isClosed_riemannianClosedBallOf g p R).isCompact hRic
   have he : 3 / R * (2 : ℝ) * R = 6 := by field_simp; ring
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by norm_num [ThreeSpace]
+  have hdim : Module.finrank ℝ ThreeSpace = 3 := finrank_threeSpace
   norm_num only [hdim, Nat.cast_ofNat, Nat.reduceSub, he] at hbg
   simpa only [ENNReal.ofReal_mul (by positivity : (0 : ℝ) ≤ 8 * Real.exp 6),
     ENNReal.ofReal_pow hR.le, ENNReal.ofReal_pow hr.le] using hbg
@@ -1863,8 +1875,8 @@ theorem ObservedHistory.exists_uniform_terminal_ball_volume_lower_of_cap_contact
     have hh := mul_le_mul_of_nonneg_right (show θ ≤ 1 by linarith only [hθsmall]) hσ.le
     simpa only [one_mul] using hh
   let gT := H.stageMetric (H.activeStage t) t.val
-  let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  let : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp [ThreeSpace]⟩
+  let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by rw [finrank_threeSpace]; norm_num⟩
+  let : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨finrank_threeSpace⟩
   have hcompact : IsCompact (riemannianClosedBallOf gT p (σ + 1)) :=
     (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist gT p) continuous_const).isCompact
   obtain ⟨γ, d, hzero, hend, hsmooth, hparam, hd, hdσ, hdr, _, hprotect⟩ :=
@@ -1925,7 +1937,9 @@ theorem ObservedHistory.exists_uniform_terminal_ball_volume_lower_of_cap_contact
     rw [hmetric v X X, H.event_output i] at hb
     rw [scaleMetric_inner]
     have hn := metric_inner_self_nonneg StandardCap.metric v.val X
-    constructor <;> nlinarith only [hb.1, hb.2, hn]
+    constructor
+    · linarith only [hb.1, hn]
+    · linarith only [hb.2, hn]
   have hstaticVol := hstatic (H.initialMetric i.succ) S.window S.window_smooth
     S.neck.scale Q 18 S.neck.scale_pos hQ (by norm_num) hscaleQ hmetricBounds hmargin
     u y (1 / 100) (by norm_num) hdistance hreserve α hα hαfit
@@ -2063,7 +2077,7 @@ theorem ObservedHistory.exists_uniform_terminal_ball_volume_lower_of_initial_tim
   have hbound' : ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
       riemannianVolumeMeasure ThreeModel P.Carrier g
         (riemannianBallOf g (A.map.symm x) r) := by
-    simpa only [show Module.finrank ℝ ThreeSpace = 3 by simp [ThreeSpace]] using
+    simpa only [finrank_threeSpace] using
       hbound (A.map.symm x) r hr hrρ
   exact hbound'.trans hmap
 

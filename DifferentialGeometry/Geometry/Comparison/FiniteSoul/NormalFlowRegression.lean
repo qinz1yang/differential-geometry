@@ -91,10 +91,10 @@ def flatReparam (t : ℝ) : ℝ := t - Real.sin (2 * Real.pi * t) / (2 * Real.pi
 theorem flatReparam_add_int (t : ℝ) (k : ℤ) : flatReparam (t + k) = flatReparam t + k := by
   unfold flatReparam
   have h : Real.sin (2 * Real.pi * (t + k)) = Real.sin (2 * Real.pi * t) := by
-    rw [show 2 * Real.pi * (t + k) = 2 * Real.pi * t + (k : ℝ) * (2 * Real.pi) by ring,
+    rw [show 2 * Real.pi * (t + k) = 2 * Real.pi * t + (k : ℝ) * (2 * Real.pi) by
+        rw [mul_add, mul_comm (2 * Real.pi) (k : ℝ)],
       Real.sin_add_int_mul_two_pi]
-  rw [h]
-  ring
+  rw [h, sub_add_eq_add_sub]
 
 theorem periodic_flatReparam :
     Periodic (fun t : ℝ => ((flatReparam t : ℝ) : AddCircle (1 : ℝ))) 1 := by
@@ -108,7 +108,7 @@ theorem periodic_flatReparam :
 theorem injective_flatReparam : Injective flatReparam := by
   intro t t' h
   by_contra hne
-  have hpi : 0 < 2 * Real.pi := by positivity
+  have hpi : 0 < 2 * Real.pi := mul_pos two_pos Real.pi_pos
   have hsub : Real.sin (2 * Real.pi * t) - Real.sin (2 * Real.pi * t') = 2 * Real.pi * (t - t') := by
     unfold flatReparam at h
     have h2 : (t - Real.sin (2 * Real.pi * t) / (2 * Real.pi)) * (2 * Real.pi) =
@@ -128,11 +128,14 @@ theorem injective_flatReparam : Injective flatReparam := by
   have habs : |2 * Real.pi * (t - t')| ≤
       2 * |Real.sin ((2 * Real.pi * t - 2 * Real.pi * t') / 2)| := by
     rw [← hsub, abs_mul, abs_mul, abs_two]
-    nlinarith [abs_nonneg (Real.sin ((2 * Real.pi * t - 2 * Real.pi * t') / 2))]
+    calc 2 * |Real.sin ((2 * Real.pi * t - 2 * Real.pi * t') / 2)| *
+          |Real.cos ((2 * Real.pi * t + 2 * Real.pi * t') / 2)|
+        ≤ 2 * |Real.sin ((2 * Real.pi * t - 2 * Real.pi * t') / 2)| * 1 :=
+          mul_le_mul_of_nonneg_left (Real.abs_cos_le_one _)
+            (mul_nonneg two_pos.le (abs_nonneg _))
+      _ = 2 * |Real.sin ((2 * Real.pi * t - 2 * Real.pi * t') / 2)| := mul_one _
   have heq : |(2 * Real.pi * t - 2 * Real.pi * t') / 2| = |2 * Real.pi * (t - t')| / 2 := by
-    rw [abs_div, abs_two]
-    congr 1
-    ring_nf
+    rw [abs_div, abs_two, mul_sub]
   rw [heq] at hlt
   linarith
 
@@ -180,22 +183,23 @@ theorem range_flatSoulBase : range flatSoulBase = flatSoul := by
     obtain ⟨t, rfl⟩ := QuotientAddGroup.mk_surjective y
     have hcont : Continuous flatReparam := by
       unfold flatReparam
-      fun_prop
+      exact continuous_id.sub
+        ((Real.continuous_sin.comp (continuous_const.mul continuous_id)).div_const (2 * Real.pi))
     have hpi : 1 / (2 * Real.pi) ≤ 1 := by
-      rw [div_le_one (by positivity)]
-      nlinarith [Real.pi_gt_three]
+      rw [div_le_one (mul_pos two_pos Real.pi_pos)]
+      linarith [Real.pi_gt_three]
     have hlo : flatReparam (t - 1) ≤ t := by
       unfold flatReparam
       have h := Real.neg_one_le_sin (2 * Real.pi * (t - 1))
       have : -(Real.sin (2 * Real.pi * (t - 1)) / (2 * Real.pi)) ≤ 1 / (2 * Real.pi) := by
         rw [← neg_div]
-        exact div_le_div_of_nonneg_right (by linarith) (by positivity)
+        exact div_le_div_of_nonneg_right (by linarith) (mul_pos two_pos Real.pi_pos).le
       linarith
     have hhi : t ≤ flatReparam (t + 1) := by
       unfold flatReparam
       have h := Real.sin_le_one (2 * Real.pi * (t + 1))
       have : Real.sin (2 * Real.pi * (t + 1)) / (2 * Real.pi) ≤ 1 / (2 * Real.pi) :=
-        div_le_div_of_nonneg_right h (by positivity)
+        div_le_div_of_nonneg_right h (mul_pos two_pos Real.pi_pos).le
       linarith
     obtain ⟨t', -, ht'⟩ := intermediate_value_Icc (by linarith : t - 1 ≤ t + 1)
       hcont.continuousOn ⟨hlo, hhi⟩
@@ -204,7 +208,7 @@ theorem range_flatSoulBase : range flatSoulBase = flatSoul := by
 
 /-- `f'(0) = 0`. -/
 theorem hasDerivAt_flatReparam_zero : HasDerivAt flatReparam 0 0 := by
-  have hpi : (2 * Real.pi) ≠ 0 := by positivity
+  have hpi : (2 * Real.pi) ≠ 0 := (mul_pos two_pos Real.pi_pos).ne'
   have h0 : HasDerivAt (fun t : ℝ => 2 * Real.pi * t) (2 * Real.pi) 0 := by
     simpa using (hasDerivAt_id (0 : ℝ)).const_mul (2 * Real.pi)
   have h1 : HasDerivAt (fun t : ℝ => Real.sin (2 * Real.pi * t))

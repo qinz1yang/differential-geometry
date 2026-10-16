@@ -384,19 +384,17 @@ theorem exists_hasDerivAt_sphAngleOneAtThree {z : ℂ} (hz : z ∈ σ.sphDomOne)
         Complex.exp_ofReal_mul_I_im, Real.cos_neg, Real.sin_neg]
       ring
     rw [hw']
-    have := Real.sqrt_pos.2 hP0
-    have hd : 0 < 2 * |(3 / 2 : ℝ) - 0| * σ.sphModThree z := by positivity
-    have : 0 < (exp (-((σ.θ₃ : ℂ) * I)) * z).re * Real.sqrt (σ.sphCofBridgeOne z) := by positivity
+    have hd : 0 < 2 * |(3 / 2 : ℝ) - 0| * σ.sphModThree z := mul_pos (by norm_num) hA0
+    have hpos' : 0 < (exp (-((σ.θ₃ : ℂ) * I)) * z).re * Real.sqrt (σ.sphCofBridgeOne z) :=
+      mul_pos hζ (Real.sqrt_pos.2 hP0)
     rw [neg_mul]
-    exact div_neg_of_neg_of_pos (by linarith) hd
-  · apply twoCircle_div_sqrt_neg_sph (by norm_num) hB0 hP0
-    have : 0 < compactProfileSlope * σ.sphTOneThree * K := by
-      have := tOneThree_pos_sph hs
-      unfold compactProfileSlope
-      positivity
-    have h2 := div_pos this (by norm_num : (0 : ℝ) < 3 / 2 - 0)
+    exact div_neg_of_neg_of_pos (by linarith only [hpos']) hd
+  · have h2 : 0 < compactProfileSlope * σ.sphTOneThree * K / (3 / 2 - 0) :=
+      div_pos (mul_pos (mul_pos (by unfold compactProfileSlope; norm_num) (tOneThree_pos_sph hs)) hK)
+        (by norm_num)
+    refine twoCircle_div_sqrt_neg_sph (d := 3 / 2 - 0) (by norm_num) hB0 hP0 ?_
     rw [neg_div]
-    linarith
+    linarith only [h2]
 
 theorem exists_hasDerivAt_sphAngleZeroAtThree {z : ℂ} (hz : z ∈ σ.sphDomZero)
     (hpos : 0 < σ.sphModThree z - (σ.sphBridgeZero z).re) :
@@ -443,16 +441,13 @@ theorem exists_hasDerivAt_sphAngleZeroAtThree {z : ℂ} (hz : z ∈ σ.sphDomZer
   · have hr : 0 < z.re := re_pos_of_im_eq_zero_sph hz.1 hw
     have hw' : (z * I).im = z.re := by simp
     rw [hw']
-    have := Real.sqrt_pos.2 hP0
-    have : 0 < z.re * Real.sqrt (σ.sphCofBridgeZero z) / (2 * |-(3 / 2 : ℝ) - 0| *
-      σ.sphModThree z) := by positivity
-    linarith
-  · apply twoCircle_div_sqrt_neg_sph (by norm_num) hB0 hP0
-    have : 0 < compactProfileSlope * σ.sphTTwoThree * K := by
-      have := tTwoThree_pos_sph hs
-      unfold compactProfileSlope
-      positivity
-    exact div_neg_of_pos_of_neg this (by norm_num)
+    have hpos' : 0 < z.re * Real.sqrt (σ.sphCofBridgeZero z) / (2 * |-(3 / 2 : ℝ) - 0| *
+      σ.sphModThree z) :=
+      div_pos (mul_pos hr (Real.sqrt_pos.2 hP0)) (mul_pos (by norm_num) hA0)
+    linarith only [hpos']
+  · exact twoCircle_div_sqrt_neg_sph (d := -(3 / 2 : ℝ) - 0) (by norm_num) hB0 hP0
+      (div_neg_of_pos_of_neg (mul_pos (mul_pos (by unfold compactProfileSlope; norm_num)
+        (tTwoThree_pos_sph hs)) hK) (by norm_num))
 
 
 omit hs in
@@ -562,14 +557,10 @@ theorem exists_hasDerivAt_sphAngleTwoAtTwo {z : ℂ} (hz : z ∈ σ.sphDomTwo)
   refine ⟨_, ?_, h⟩
   split_ifs with hw
   · have hr : 0 < (σ.rotTwo z).re := re_pos_of_im_eq_zero_sph hz.2.2.1 hw
-    have := Real.sqrt_pos.2 hP0
-    positivity
-  · apply twoCircle_div_sqrt_pos_sph (by norm_num) hB0 hP0
-    have : 0 < compactProfileSlope * σ.sphTOneTwo * K := by
-      have := tOneTwo_pos_sph hs
-      unfold compactProfileSlope
-      positivity
-    exact div_pos this (by norm_num)
+    exact div_pos (mul_pos hr (Real.sqrt_pos.2 hP0)) (mul_pos (by norm_num) hA0)
+  · exact twoCircle_div_sqrt_pos_sph (d := 3 / 2 - -(3 / 2)) (by norm_num) hB0 hP0
+      (div_pos (mul_pos (mul_pos (by unfold compactProfileSlope; norm_num)
+        (tOneTwo_pos_sph hs)) hK) (by norm_num))
 
 omit hs in
 theorem im_conj_sphMoeb_vertexTwo_zero_mul (z : ℂ) :
@@ -599,10 +590,8 @@ theorem exists_hasDerivAt_sphAngleZeroAtTwo {z : ℂ} (hz : z ∈ σ.sphDomZero)
     rw [sphModTwo, sphModTwo, sphCanon_one_eq_F hs, sphCanon_one_eq_F hs, ht]
   obtain ⟨K, hK, hd⟩ := exists_hasDerivAt_canonF_sphCirc (a := σ.vertexTwo) (b := 0)
     (z := z) (sphTau_pos hs 2).le hv2 (by simp) (by simp) (by rwa [sphMoeb_zero])
-  have hN : 0 < Complex.normSq (1 + σ.sphTTwoThree * z) := by
-    rw [normSq_one_add_real_sph]
-    have := hz.2.1
-    positivity
+  have hN : 0 < Complex.normSq (1 + σ.sphTTwoThree * z) :=
+    Complex.normSq_pos.2 (one_add_real_mul_ne_sph (t := σ.sphTTwoThree) (ζ := z) hz.2.1)
   have hB : HasDerivAt (fun t => σ.sphModThree (sphCirc σ.vertexTwo z t))
       (σ.wallSide 0 z * (compactProfileSlope * K *
         (σ.sphTTwoThree * (1 + σ.sphTTwoThree ^ 2)) / Complex.normSq (1 + σ.sphTTwoThree * z)))
@@ -648,7 +637,12 @@ theorem exists_hasDerivAt_sphAngleZeroAtTwo {z : ℂ} (hz : z ∈ σ.sphDomZero)
       rw [vertexTwo_eq_sph, hzr, sphMoeb_ofReal]
     have hρ : (x - t) / (1 + t * x) < 0 := div_neg_of_neg_of_pos (by linarith) h2
     set ρ := (x - t) / (1 + t * x)
-    have hden : 1 - t * ρ ≠ 0 := by nlinarith [tTwoThree_pos_sph hs]
+    have hden : 1 - t * ρ ≠ 0 := by
+      have htpos : 0 < t := tTwoThree_pos_sph hs
+      have hrho_neg : ρ < 0 := hρ
+      have htrho_neg : t * ρ < 0 := mul_neg_of_pos_of_neg htpos hrho_neg
+      intro h0
+      linarith only [htrho_neg, h0]
     have hV : ((1 + conj σ.vertexTwo * σ.vertexTwo) /
         (1 - conj σ.vertexTwo * sphMoeb σ.vertexTwo z) ^ 2 * (sphMoeb σ.vertexTwo z * I)).im =
         (1 + t ^ 2) / (1 - t * ρ) ^ 2 * ρ := by
@@ -664,15 +658,11 @@ theorem exists_hasDerivAt_sphAngleZeroAtTwo {z : ℂ} (hz : z ∈ σ.sphDomZero)
       mul_neg_of_pos_of_neg (by positivity) hρ
     have : (1 + t ^ 2) / (1 - t * ρ) ^ 2 * ρ * Real.sqrt (σ.sphCofBridgeZero z) /
         (2 * |(0 : ℝ) - -(3 / 2)| * σ.sphModTwo z) < 0 :=
-      div_neg_of_neg_of_pos (mul_neg_of_neg_of_pos hneg this) (by positivity)
-    linarith
-  · apply twoCircle_div_sqrt_pos_sph (by norm_num) hB0 hP0
-    have : 0 < compactProfileSlope * K * (σ.sphTTwoThree * (1 + σ.sphTTwoThree ^ 2)) /
-        Complex.normSq (1 + σ.sphTTwoThree * z) := by
-      have := tTwoThree_pos_sph hs
-      unfold compactProfileSlope
-      positivity
-    exact div_pos this (by norm_num)
+      div_neg_of_neg_of_pos (mul_neg_of_neg_of_pos hneg this) (mul_pos (by norm_num) hA0)
+    linarith only [this]
+  · exact twoCircle_div_sqrt_pos_sph (d := (0 : ℝ) - -(3 / 2)) (by norm_num) hB0 hP0
+      (div_pos (div_pos (mul_pos (mul_pos (by unfold compactProfileSlope; norm_num) hK)
+        (mul_pos (tTwoThree_pos_sph hs) (by positivity))) hN) (by norm_num))
 
 
 theorem sphMoeb_vertexOne_eq_rotOne (z : ℂ) :
@@ -796,15 +786,12 @@ theorem exists_hasDerivAt_sphAngleOneAtOne {z : ℂ} (hz : z ∈ σ.sphDomOne)
       field_simp
       linarith
     rw [hw']
-    have := Real.sqrt_pos.2 hP0
-    positivity
-  · apply twoCircle_div_sqrt_pos_sph (by norm_num) hB0 hP0
-    have : 0 < compactProfileSlope * K * (σ.sphTOneThree * (1 + σ.sphTOneThree ^ 2)) /
-        Complex.normSq (1 + conj σ.vertexOne * z) := by
-      have := tOneThree_pos_sph hs
-      unfold compactProfileSlope
-      positivity
-    exact div_pos_of_neg_of_neg (neg_neg_of_pos this) (by norm_num)
+    exact div_pos (mul_pos (div_pos (mul_pos hre hN) (by positivity))
+      (Real.sqrt_pos.2 hP0)) (by positivity)
+  · exact twoCircle_div_sqrt_pos_sph (d := (0 : ℝ) - 3 / 2) (by norm_num) hB0 hP0
+      (div_pos_of_neg_of_neg (neg_neg_of_pos (div_pos (mul_pos (mul_pos
+        (by unfold compactProfileSlope; norm_num) hK) (mul_pos (tOneThree_pos_sph hs)
+        (by positivity))) hN)) (by norm_num))
 
 
 theorem sphMoeb_vertexTwo_ne_of_domTwo {z : ℂ} (hz : z ∈ σ.sphDomTwo) :
@@ -939,16 +926,15 @@ theorem exists_hasDerivAt_sphAngleTwoAtOne {z : ℂ} (hz : z ∈ σ.sphDomTwo)
     have := Real.sqrt_pos.2 hP0
     have : 0 < c.re * Complex.normSq (1 + σ.sphTOneTwo * σ.rotTwo z) /
         (1 + σ.sphTOneTwo ^ 2) * Real.sqrt (σ.sphCofBridgeTwo z) /
-          (2 * |-(3 / 2 : ℝ) - 3 / 2| * σ.sphModOne z) := by positivity
+          (2 * |-(3 / 2 : ℝ) - 3 / 2| * σ.sphModOne z) :=
+      div_pos (mul_pos (div_pos (mul_pos hre hM) (by positivity))
+        (Real.sqrt_pos.2 hP0)) (by positivity)
     rw [neg_mul, neg_div, neg_mul, neg_div, neg_neg]
     exact this
-  · apply twoCircle_div_sqrt_pos_sph (by norm_num) hB0 hP0
-    have : 0 < compactProfileSlope * K * (σ.sphTOneTwo * (1 + σ.sphTOneTwo ^ 2)) /
-        Complex.normSq (1 + σ.sphTOneTwo * σ.rotTwo z) := by
-      have := tOneTwo_pos_sph hs
-      unfold compactProfileSlope
-      positivity
-    exact div_pos_of_neg_of_neg (neg_neg_of_pos this) (by norm_num)
+  · exact twoCircle_div_sqrt_pos_sph (d := -(3 / 2 : ℝ) - 3 / 2) (by norm_num) hB0 hP0
+      (div_pos_of_neg_of_neg (neg_neg_of_pos (div_pos (mul_pos (mul_pos
+        (by unfold compactProfileSlope; norm_num) hK) (mul_pos (tOneTwo_pos_sph hs)
+        (by positivity))) hM)) (by norm_num))
 
 end Spherical
 

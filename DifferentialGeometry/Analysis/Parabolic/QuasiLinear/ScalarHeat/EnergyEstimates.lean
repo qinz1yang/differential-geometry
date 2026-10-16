@@ -60,7 +60,7 @@ theorem mild_solution_norm_le
     calc
       ‖N x‖ = ‖(N x - N 0) + N 0‖ := by rw [sub_add_cancel]
       _ ≤ ‖N x - N 0‖ + ‖N 0‖ := norm_add_le _ _
-      _ ≤ (L : ℝ) * ‖x‖ + ‖N 0‖ := by linarith
+      _ ≤ (L : ℝ) * ‖x‖ + ‖N 0‖ := add_le_add h_normNxN0 le_rfl
   set g_int : ℝ → ℝ := fun τ => (L : ℝ) * f τ + ‖N 0‖ with hg_int_def
   have hg_int_cont : ContinuousOn g_int (Set.Icc 0 T) := by
     refine ContinuousOn.add ?_ continuousOn_const
@@ -95,8 +95,8 @@ theorem mild_solution_norm_le
             ‖heatSemigroupHsExt (I := I) (M := M) g σ t‖ * ‖u₀‖ :=
         ContinuousLinearMap.le_opNorm _ _
       have h_step : ‖heatSemigroupHsExt (I := I) (M := M) g σ t‖ * ‖u₀‖ ≤
-          1 * ‖u₀‖ := by gcongr
-      linarith
+          1 * ‖u₀‖ := mul_le_mul_of_nonneg_right h_op (norm_nonneg u₀)
+      exact le_trans (le_trans h_apply h_step) (le_of_eq (one_mul ‖u₀‖))
     have h_ptw : ∀ τ ∈ Set.Ioc (0:ℝ) t,
         ‖heatSemigroupHsExt (I := I) (M := M) g σ (t - τ) (N (u τ))‖ ≤
           g_int τ := by
@@ -111,14 +111,19 @@ theorem mild_solution_norm_le
         ContinuousLinearMap.le_opNorm _ _
       have h_step :
           ‖heatSemigroupHsExt (I := I) (M := M) g σ (t - τ)‖ * ‖N (u τ)‖ ≤
-            1 * ‖N (u τ)‖ := by gcongr
+            1 * ‖N (u τ)‖ :=
+        mul_le_mul_of_nonneg_right h_op_sub (norm_nonneg (N (u τ)))
       have h_op_one :
           ‖heatSemigroupHsExt (I := I) (M := M) g σ (t - τ) (N (u τ))‖ ≤
-            ‖N (u τ)‖ := by linarith
+            ‖N (u τ)‖ :=
+        le_trans (le_trans h_apply h_step) (le_of_eq (one_mul ‖N (u τ)‖))
       have h_lip : ‖N (u τ)‖ ≤ (L : ℝ) * ‖u τ‖ + ‖N 0‖ := hN_bound (u τ)
+      have h_lip' : ‖N (u τ)‖ ≤ (L : ℝ) * f τ + ‖N 0‖ := by
+        rw [hf_def]
+        exact h_lip
       change ‖heatSemigroupHsExt (I := I) (M := M) g σ (t - τ) (N (u τ))‖ ≤
         (L : ℝ) * f τ + ‖N 0‖
-      linarith
+      exact le_trans h_op_one h_lip'
     have h_int_le :
         ‖∫ τ in (0:ℝ)..t,
             heatSemigroupHsExt (I := I) (M := M) g σ (t - τ) (N (u τ))‖ ≤
@@ -151,7 +156,7 @@ theorem mild_solution_norm_le
             ‖∫ τ in (0:ℝ)..t,
               heatSemigroupHsExt (I := I) (M := M) g σ (t - τ) (N (u τ))‖ :=
             hf_le_split
-      _ ≤ ‖u₀‖ + ∫ τ in (0:ℝ)..t, g_int τ := by linarith
+      _ ≤ ‖u₀‖ + ∫ τ in (0:ℝ)..t, g_int τ := add_le_add hhom_le h_int_le
       _ = ‖u₀‖ + ((L : ℝ) * (∫ τ in (0:ℝ)..t, f τ) + ‖N 0‖ * t) := by
             rw [h_int_split]
       _ = ‖u₀‖ + ‖N 0‖ * t + (L : ℝ) * ∫ τ in (0:ℝ)..t, f τ := by ring

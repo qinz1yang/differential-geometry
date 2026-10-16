@@ -57,7 +57,7 @@ theorem exists_original_radial_zero_stratum_core_cover {β : ℕ → ℝ}
           {q | @splittingRank.{u, 0} X (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 = 0} ⊆
             ⋃ i ∈ I, ball i (r i / 10)) := by
   obtain ⟨δstar, Λstar, hδstar, hΛstar, hproduce⟩ :=
-    exists_original_radial_splitting_parameter.{u, v} (n := 3) (by norm_num) hβ hβone
+    exists_original_radial_splitting_parameter.{u, v} (n := 3) (by decide) hβ hβone
   refine ⟨δstar, Λstar, hδstar, hΛstar, ?_⟩
   intro X m hcompact hsegments hdim r ρ hρ hρpos T U hT hTΛ hTU hlower hupper
   let Z0 : Set X := {q | @splittingRank.{u, 0} X
@@ -67,21 +67,11 @@ theorem exists_original_radial_zero_stratum_core_cover {β : ℕ → ℝ}
     Metric.exists_zero_set_small_core_cover Z0 r ρ hρ hρpos hT hTU hlower hupper
   refine ⟨I, hfin, hmax, hdisj, hlocal, hcover, ?_⟩
   intro hdata
-  have hshell : ∀ i ∈ I, ∀ q, r i / 10 ≤ dist i q → dist i q ≤ 10 * r i →
-      ∃ (Z : Type) (mZ : MetricSpace Z), letI := mZ
-        ∃ (z : Z) (F : @KleinerLottApprox X
-          (WithLp 2 (EuclideanSpace ℝ (Fin 1) × Z))
-          (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) inferInstance
-          q (WithLp.toLp 2 (0, z)) (β 1)),
-          ∀ x : X, (@KleinerLottApprox.toFun X
-            (WithLp 2 (EuclideanSpace ℝ (Fin 1) × Z))
-            (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) inferInstance
-            q (WithLp.toLp 2 (0, z)) (β 1) F x).fst = WithLp.toLp 2
-              (Function.const (Fin 1) ((ρ q)⁻¹ * (dist i x - dist i q))) := by
-    intro i hi q hqlo hqhi
+  have hshell := fun (i : X) (hi : i ∈ I) (q : X) (hqlo : r i / 10 ≤ dist i q)
+      (hqhi : dist i q ≤ 10 * r i) => (show ∃ Z mZ, _ from by
     obtain ⟨hcomparison, C, mC, o, ⟨H⟩, δ, hδ, ⟨F⟩⟩ := hdata i hi
-    have hri : 0 < (r i)⁻¹ := inv_pos.mpr (hr i)
-    have hlam : 0 < r i / ρ q := div_pos (hr i) (hρpos q)
+    have hri := inv_pos.mpr (hr i)
+    have hlam := div_pos (hr i) (hρpos q)
     have hcomplete' : @CompleteSpace X (m.rescale (r i)⁻¹ hri).toUniformSpace :=
       (MetricSpace.rescale_completeSpace_iff m (r i)⁻¹ hri).mpr inferInstance
     have hdim' : @dimH X (m.rescale (r i)⁻¹ hri).toEMetricSpace univ ≤ 3 := by
@@ -89,16 +79,17 @@ theorem exists_original_radial_zero_stratum_core_cover {β : ℕ → ℝ}
     have hcomp : @fourPointComparison X (m.rescale (r i)⁻¹ hri) ((1 / 60) ^ 2)
         (@ball X (m.rescale (r i)⁻¹ hri).toPseudoMetricSpace i 21) := by
       have hb := MetricSpace.rescale_ball m (r i)⁻¹ hri i (21 * r i)
-      have hc : (r i)⁻¹ * (21 * r i) = 21 := by field_simp [(hr i).ne']
+      have hc : (r i)⁻¹ * (21 * r i) = 21 := by
+        rw [mul_comm 21 (r i), inv_mul_cancel_left₀ (hr i).ne']
       rw [hc] at hb
       rw [hb, fourPointComparison_rescale_iff (m := m) hri (by positivity)]
       exact hcomparison
     have hlo : 1 / 10 ≤ @dist X (m.rescale (r i)⁻¹ hri).toDist i q := by
-      rw [MetricSpace.rescale_dist, le_inv_mul_iff₀ (hr i)]
-      linarith only [hqlo]
+      rw [MetricSpace.rescale_dist, le_inv_mul_iff₀ (hr i), mul_one_div]
+      exact hqlo
     have hhi : @dist X (m.rescale (r i)⁻¹ hri).toDist i q ≤ 10 := by
-      rw [MetricSpace.rescale_dist, inv_mul_le_iff₀ (hr i)]
-      simpa only [mul_comm (r i)] using hqhi
+      rw [MetricSpace.rescale_dist, inv_mul_le_iff₀ (hr i), mul_comm (r i)]
+      exact hqhi
     have hΛ : Λstar ≤ r i / ρ q := by
       linarith only [(hlocal i hi q hqhi).2, hTΛ]
     have hpack := @hproduce X (m.rescale (r i)⁻¹ hri) hcomplete'
@@ -108,16 +99,16 @@ theorem exists_original_radial_zero_stratum_core_cover {β : ℕ → ℝ}
         m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q)) := by
       rw [MetricSpace.rescale_mul]
       congr 1
-      field_simp [(hr i).ne', (hρpos q).ne']
+      rw [div_mul_eq_mul_div, mul_inv_cancel₀ (hr i).ne', one_div]
     have hcoord (x : X) : (r i / ρ q) *
         (@dist X (m.rescale (r i)⁻¹ hri).toDist i x -
           @dist X (m.rescale (r i)⁻¹ hri).toDist i q) =
         (ρ q)⁻¹ * (dist i x - dist i q) := by
       simp only [MetricSpace.rescale_dist]
-      field_simp [(hr i).ne', (hρpos q).ne']
+      rw [← mul_sub, ← mul_assoc, div_mul_eq_mul_div, mul_inv_cancel₀ (hr i).ne', one_div]
     simp only [hcoord] at hpack
     rw [heq] at hpack
-    exact hpack
+    exact hpack)
   have hrank : ∀ i ∈ I, ∀ q, r i / 10 ≤ dist i q → dist i q ≤ 10 * r i →
       @splittingRank.{u, 0} X (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 ≠ 0 := by
     intro i hi q hlo hhi
@@ -125,8 +116,8 @@ theorem exists_original_radial_zero_stratum_core_cover {β : ℕ → ℝ}
     have hsplit : @HasEuclideanSplitting.{u, 0} X
         (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q 1 (β 1) := ⟨Z, mZ, z, ⟨F⟩⟩
     have h := @le_splittingRank.{u, 0} X (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q)))
-      q β 3 1 (by norm_num) hsplit
-    omega
+      q β 3 1 (by decide) hsplit
+    exact Nat.pos_iff_ne_zero.mp (lt_of_lt_of_le Nat.zero_lt_one h)
   refine ⟨fun i hi q hlo hhi => ⟨hshell i hi q hlo hhi, hrank i hi q hlo hhi⟩, ?_⟩
   apply hsmall
   intro i hi z hz hshellz

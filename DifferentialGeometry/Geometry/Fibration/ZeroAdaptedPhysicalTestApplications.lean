@@ -86,11 +86,15 @@ theorem zero_adapted_reference_KA5
         intrinsicGeodesic gR hnR x (R • w₀) (dist x y) = y) →
       |(P.zero.zero k hk).radius * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x w₀ -
         (dist k y - dist k x) / dist x y| < ζ) := by
-  have hpp : p ∈ ball p (ℓ * ρ p) := mem_ball_self (mul_pos hℓ (hρ p))
-  obtain ⟨-, -, -, hΛp⟩ := zero_adapted_ratio_ZERO P hΛ he hT hΛz p hℓ hsmall hk hmeet p hpp
-  obtain ⟨h1, h2, -, -⟩ := zero_adapted_ratio_ZERO P hΛ he hT hΛz p hℓ hsmall hk hmeet x hx
-  exact ⟨fun v => zero_adapted_deriv_bound_KA5 P hk h1 h2 (hρ p) hΛp v,
+  have hρp : 0 < ρ p := hρ p
+  have hpp : p ∈ ball p (ℓ * ρ p) := mem_ball_self (mul_pos hℓ hρp)
+  have hratio := zero_adapted_ratio_ZERO P hΛ he hT hΛz p hℓ hsmall hk hmeet
+  have hΛp := (hratio p hpp).2.2.2
+  have hx4 := hratio x hx
+  have h1 := hx4.1
+  have h2 := hx4.2.1
+  exact ⟨fun v => zero_adapted_deriv_bound_KA5 P hk h1 h2 hρp hΛp v,
     fun hζ y hy1 hy2 w₀ hw₀ hgeo =>
-      zero_adapted_test_phys_KA5 P hk h1 h2 (hρ p) hΛp hζ hy1 hy2 w₀ hw₀ hgeo⟩
+      zero_adapted_test_phys_KA5 P hk h1 h2 hρp hΛp hζ hy1 hy2 w₀ hw₀ hgeo⟩
 
 end DifferentialGeometry.Geometry.Collapse

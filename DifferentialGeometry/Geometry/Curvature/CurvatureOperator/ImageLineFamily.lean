@@ -36,14 +36,17 @@ theorem exists_common_parallel_unit_section_of_curvatureOperatorImageAnnihilator
       (∀ a y, y ∈ U → ∀ v : TangentSpace I y, (LeviCivita (g a)) s y v = 0) ∧
       ∀ a y, y ∈ U → ∀ v : TangentSpace I y,
         (g a).inner y (s y) v = (g a₀).inner y (s y) v := by
-  have hex a := exists_smooth_parallel_curvatureOperatorImageLine hdim (g a) (metricRm04 (g a))
-    (fun y => metricRm04At_mem_algebraicCurvatureTensorSubmodule (g a) y)
+  haveI : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+  have hex a := exists_smooth_parallel_curvatureOperatorImageLine (I := I) (M := M) hdim (g a)
+    (metricRm04 (I := I) (M := M) (g a))
+    (fun y : M => metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (M := M) (g a) y)
     (hrank a) (hkernel a)
   obtain ⟨L, hLrank, hLfiber, hLparallel⟩ := hex a₀
   obtain ⟨U, s, hU, hxU, hs_mem, hs_unit, -⟩ :=
     L.exists_local_parallel_unit_section_of_rank_eq_one (g a₀) hLrank hLparallel x
-  have hmem a y (hy : y ∈ U) : s y ∈ curvatureOperatorImageAnnihilatorAt (g a) y
-      ⟨metricRm04At (g a) y, metricRm04At_mem_algebraicCurvatureTensorSubmodule (g a) y⟩ := by
+  have hmem a y (hy : y ∈ U) : s y ∈ curvatureOperatorImageAnnihilatorAt (I := I) (M := M) (g a) y
+      ⟨metricRm04At (I := I) (M := M) (g a) y,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (M := M) (g a) y⟩ := by
     rw [hline a y]
     exact hLfiber y ▸ hs_mem y hy
   have hinner a y (hy : y ∈ U) v : (g a).inner y (s y) v = (g a₀).inner y (s y) v :=

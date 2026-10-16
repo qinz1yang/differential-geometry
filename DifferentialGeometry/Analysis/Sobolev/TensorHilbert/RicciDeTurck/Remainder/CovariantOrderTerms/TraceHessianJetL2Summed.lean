@@ -108,14 +108,11 @@ theorem traceHessianCoeff_metricPerturbationPath_jetL2_perOrder_topOrderSeparate
   refine ⟨0, le_refl 0, P, hP_nn, ?_⟩
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball s hs i hi
   have hb := hP T T' hδ_le hδ hδ'_le hδ' hTball hT'ball i hi s hs
-  have hlow_nn : (0 : ℝ) ≤ ∑ j ∈ Finset.range (i + 2),
-      (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
-        ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2) :=
-    Finset.sum_nonneg (fun j _ => add_nonneg (sq_nonneg _) (sq_nonneg _))
-  have htop_nn : (0 : ℝ) ≤ ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T‖ ^ 2 +
-      ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T'‖ ^ 2 := add_nonneg (sq_nonneg _) (sq_nonneg _)
-  nlinarith [hb, hP_nn i, hlow_nn, htop_nn,
-    mul_nonneg (hP_nn i) hlow_nn]
+  simp only [zero_mul, zero_add]
+  exact le_trans hb
+    (le_mul_of_one_le_right (hP_nn i)
+      (le_add_of_nonneg_right (Finset.sum_nonneg
+        (fun j _ => add_nonneg (sq_nonneg _) (sq_nonneg _)))))
 
 theorem traceHessianCoeff_metricPerturbationPath_jetL2_summed_topOrderSeparated
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
@@ -146,12 +143,10 @@ theorem traceHessianCoeff_metricPerturbationPath_jetL2_summed_topOrderSeparated
   refine ⟨Ktop, hKtop_nn, ∑ i ∈ Finset.range (a + 1), Kc i,
     Finset.sum_nonneg (fun i _ => hKc_nn i), ?_⟩
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball s hs
-  exact jetL2_sum_lowShift a 1 2 Ktop hKtop_nn Kc hKc_nn
-    (fun i => ‖iteratedCovGrad (I := I) g₀ 4 2 i
-      (traceHessianCoeff (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))‖ ^ 2)
-    (fun j => ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2)
-    (fun j => add_nonneg (sq_nonneg _) (sq_nonneg _))
-    (fun i hi => hper T T' hδ_le hδ hδ'_le hδ' hTball hT'ball s hs i hi)
+  refine jetL2_sum_lowShift a 1 2 Ktop hKtop_nn Kc hKc_nn ?_ ?_ ?_ ?_
+  · intro j
+    exact add_nonneg (sq_nonneg _) (sq_nonneg _)
+  · intro i hi
+    exact hper T T' hδ_le hδ hδ'_le hδ' hTball hT'ball s hs i hi
 
 end DifferentialGeometry.Analysis.Sobolev

@@ -79,6 +79,111 @@ private theorem exists_three_imp_lc88
   rcases h with ⟨a, b, c, hP⟩
   exact ⟨a, b, c, f a b c hP⟩
 
+private theorem lc88_prefix_imp_lc88
+    {θ ν : ℝ}
+    {P Q : (σC : ℝ) → (δStar : ℝ) → (γ : ℝ) → (βc : ℝ) → (γc : ℝ) → (Δ : ℝ) → (σE : ℝ) → (σS : ℝ) → (σc : ℝ) → (ε : ℝ) → (μ : ℝ) → (τ : ℝ) → (s : ℝ) → (b' : ℝ) → (s' : ℝ) → (Λ : ℝ) → (w : ℝ) → (b : ℝ) → (σs : ℝ) → (vs : ℝ) → (β : ℕ → ℝ) → (ζ : ℝ) → (εr : ℝ) → (δ' : ℝ) → (Λ' : ℝ) → Prop}
+    (h : ∃ σC : ℝ, 0 < σC ∧ ∃ ηC : ℝ, 0 < ηC ∧
+    ∃ δStar : ℝ, 0 < δStar ∧
+    ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → γ ≤ θ ^ 2 / 10000000 →
+      ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
+      ∀ βc γc : ℝ, 0 < βc → βc < γc / 1000 → 0 < γc → γc < 1 / 100 →
+      ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧
+      ∀ β₂ Δ : ℝ, 0 < β₂ → β₂ ≤ β₀ → β₂ < 1 / 100 → 100 / β₂ < Δ → Δ₀ ≤ Δ →
+      3 * β₂ ≤ σC → β₂ ≤ θ ^ 2 / 10000000 → ∃ σE : ℝ, 0 < σE ∧ ∃ ηE : ℝ, 0 < ηE ∧
+      ∃ σS : ℝ, 0 < σS ∧ ∃ ηS : ℝ, 0 < ηS ∧
+      ∃ τ₀ : ℝ, 0 < τ₀ ∧ ∃ bc₀ : ℝ, 0 < bc₀ ∧
+      ∀ σc ε μ τ : ℝ, 0 < σc → σc ≤ σ₀ → σc < 1 → 0 < ε → ε < 1 / 100 → 0 < μ → μ ≤ 1 / 1000000 →
+        0 < τ → τ ≤ τ₀ → 140 * Real.sqrt τ < ε ^ 2 / 20 → ε ≤ 1 / 10 ^ 8 → μ ≤ 1 / 10 ^ 8 →
+        μ * Δ ≤ θ / 4 → σc ≤ θ ^ 2 / 10000000 →
+      ∀ s b' s' : ℝ, 0 < s → s < 1 / 100 → s < b' / 100000 → s < s' / 100000 →
+        b' < 1 / (1000000 * Δ) → s' < 1 / (1000000 * Δ) →
+        b' < τ * Δ / 1000000000 → s' < τ * Δ / 1000000000 → ∃ a₀ b₁ : ℝ, 0 < a₀ ∧ 0 < b₁ ∧
+      ∀ σ : ℝ, 0 < σ → σ ≤ a₂ → σ ≤ threeSplittingExclusionThreshold.{0, 0} → σ ≤ a₀ →
+      ∀ Λ : ℝ, 0 < Λ → Δ * Λ * 2000000 ≤ 1 / 100 → Λ < 1 / (1000000 * Δ) →
+        100 * Δ * Λ ≤ 1 / 1000000 →
+        2 * ε + 300 * Δ * Λ + Real.sqrt (504000 / Δ + 3780 * τ) < γc / 1000 →
+        Λ < s' / (100000000 * Δ ^ 2) → 100 * Δ * Λ ≤ 1 / 10 ^ 8 →
+      ∃ w₀ : ℝ, 0 < w₀ ∧ ∀ w : ℝ, 0 < w → w < w₀ → w < 4 * Real.pi / 3 → ∃ bd₀ : ℝ, 0 < bd₀ ∧
+      ∀ b : ℝ, 0 < b → b < s / 100000 → b < bc₀ → b < b₁ → 100 * Δ < b⁻¹ → b < bd₀ → 3 * b ≤ σE →
+        b * (2 * (421 * Δ + 1)) ≤ 1 → b ≤ θ ^ 2 / 10000000 →
+      ∀ σs vs : ℝ, 0 < σs → σs ≤ 1 / 100 → 0 < vs → vs ≤ θ / 4 → σs ≤ θ ^ 2 / 10000000 →
+      ∃ b₀ : ℝ, 0 < b₀ ∧
+      ∀ β : ℕ → ℝ, β 2 = β₂ → 0 < β 1 → β 1 < b₀ → β 1 < 1 →
+        β 3 ≤ threeSplittingExclusionThreshold.{0, 0} →
+        3 * ν ≤ β 3 → 2 * β 1 ≤ ηC → 2 * β 1 ≤ ηE → 2 * β 1 ≤ ηS →
+        1000000 * Δ * β 1 ^ 3 < 1 → 3 * β 1 ≤ σS → β 1 * (2 * (1950002 * Δ + 1)) ≤ 1 →
+        β 1 ≤ θ ^ 2 / 10000000 →
+      ∀ ζ cap : ℝ, β 1 < ζ → ζ < 1 → 0 < cap →
+      ∃ εr δ' Λ' : ℝ, 0 < εr ∧ εr < 1 / 4 ∧ εr < cap ∧ 0 < δ' ∧ 0 < Λ' ∧
+      P σC δStar γ βc γc Δ σE σS σc ε μ τ s b' s' Λ w b σs vs β ζ εr δ' Λ')
+    (f : ∀ σC δStar γ βc γc Δ σE σS σc ε μ τ s b' s' Λ w b σs vs β ζ εr δ' Λ',
+      P σC δStar γ βc γc Δ σE σS σc ε μ τ s b' s' Λ w b σs vs β ζ εr δ' Λ' →
+      Q σC δStar γ βc γc Δ σE σS σc ε μ τ s b' s' Λ w b σs vs β ζ εr δ' Λ') :
+        ∃ σC : ℝ, 0 < σC ∧ ∃ ηC : ℝ, 0 < ηC ∧
+    ∃ δStar : ℝ, 0 < δStar ∧
+    ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → γ ≤ θ ^ 2 / 10000000 →
+      ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
+      ∀ βc γc : ℝ, 0 < βc → βc < γc / 1000 → 0 < γc → γc < 1 / 100 →
+      ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧
+      ∀ β₂ Δ : ℝ, 0 < β₂ → β₂ ≤ β₀ → β₂ < 1 / 100 → 100 / β₂ < Δ → Δ₀ ≤ Δ →
+      3 * β₂ ≤ σC → β₂ ≤ θ ^ 2 / 10000000 → ∃ σE : ℝ, 0 < σE ∧ ∃ ηE : ℝ, 0 < ηE ∧
+      ∃ σS : ℝ, 0 < σS ∧ ∃ ηS : ℝ, 0 < ηS ∧
+      ∃ τ₀ : ℝ, 0 < τ₀ ∧ ∃ bc₀ : ℝ, 0 < bc₀ ∧
+      ∀ σc ε μ τ : ℝ, 0 < σc → σc ≤ σ₀ → σc < 1 → 0 < ε → ε < 1 / 100 → 0 < μ → μ ≤ 1 / 1000000 →
+        0 < τ → τ ≤ τ₀ → 140 * Real.sqrt τ < ε ^ 2 / 20 → ε ≤ 1 / 10 ^ 8 → μ ≤ 1 / 10 ^ 8 →
+        μ * Δ ≤ θ / 4 → σc ≤ θ ^ 2 / 10000000 →
+      ∀ s b' s' : ℝ, 0 < s → s < 1 / 100 → s < b' / 100000 → s < s' / 100000 →
+        b' < 1 / (1000000 * Δ) → s' < 1 / (1000000 * Δ) →
+        b' < τ * Δ / 1000000000 → s' < τ * Δ / 1000000000 → ∃ a₀ b₁ : ℝ, 0 < a₀ ∧ 0 < b₁ ∧
+      ∀ σ : ℝ, 0 < σ → σ ≤ a₂ → σ ≤ threeSplittingExclusionThreshold.{0, 0} → σ ≤ a₀ →
+      ∀ Λ : ℝ, 0 < Λ → Δ * Λ * 2000000 ≤ 1 / 100 → Λ < 1 / (1000000 * Δ) →
+        100 * Δ * Λ ≤ 1 / 1000000 →
+        2 * ε + 300 * Δ * Λ + Real.sqrt (504000 / Δ + 3780 * τ) < γc / 1000 →
+        Λ < s' / (100000000 * Δ ^ 2) → 100 * Δ * Λ ≤ 1 / 10 ^ 8 →
+      ∃ w₀ : ℝ, 0 < w₀ ∧ ∀ w : ℝ, 0 < w → w < w₀ → w < 4 * Real.pi / 3 → ∃ bd₀ : ℝ, 0 < bd₀ ∧
+      ∀ b : ℝ, 0 < b → b < s / 100000 → b < bc₀ → b < b₁ → 100 * Δ < b⁻¹ → b < bd₀ → 3 * b ≤ σE →
+        b * (2 * (421 * Δ + 1)) ≤ 1 → b ≤ θ ^ 2 / 10000000 →
+      ∀ σs vs : ℝ, 0 < σs → σs ≤ 1 / 100 → 0 < vs → vs ≤ θ / 4 → σs ≤ θ ^ 2 / 10000000 →
+      ∃ b₀ : ℝ, 0 < b₀ ∧
+      ∀ β : ℕ → ℝ, β 2 = β₂ → 0 < β 1 → β 1 < b₀ → β 1 < 1 →
+        β 3 ≤ threeSplittingExclusionThreshold.{0, 0} →
+        3 * ν ≤ β 3 → 2 * β 1 ≤ ηC → 2 * β 1 ≤ ηE → 2 * β 1 ≤ ηS →
+        1000000 * Δ * β 1 ^ 3 < 1 → 3 * β 1 ≤ σS → β 1 * (2 * (1950002 * Δ + 1)) ≤ 1 →
+        β 1 ≤ θ ^ 2 / 10000000 →
+      ∀ ζ cap : ℝ, β 1 < ζ → ζ < 1 → 0 < cap →
+      ∃ εr δ' Λ' : ℝ, 0 < εr ∧ εr < 1 / 4 ∧ εr < cap ∧ 0 < δ' ∧ 0 < Λ' ∧
+      Q σC δStar γ βc γc Δ σE σS σc ε μ τ s b' s' Λ w b σs vs β ζ εr δ' Λ' := by
+  obtain ⟨σC, hσC, ηC, hηC, δStar, hδStar, a₂, ha₂, h⟩ := h
+  refine ⟨σC, hσC, ηC, hηC, δStar, hδStar, a₂, ha₂, ?_⟩
+  intro γ hγ hγ1 hγθ
+  obtain ⟨β₀, hβ₀, hβ₀a₂, h⟩ := h γ hγ hγ1 hγθ
+  refine ⟨β₀, hβ₀, hβ₀a₂, ?_⟩
+  intro βc γc hβc hβγ hγc hγc1
+  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, h⟩ := h βc γc hβc hβγ hγc hγc1
+  refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, ?_⟩
+  intro β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ hβ₂σ hβ₂θ
+  obtain ⟨σE, hσE, ηE, hηE, σS, hσS, ηS, hηS, τ₀, hτ₀, bc₀, hbc₀, h⟩ :=
+    h β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ hβ₂σ hβ₂θ
+  refine ⟨σE, hσE, ηE, hηE, σS, hσS, ηS, hηS, τ₀, hτ₀, bc₀, hbc₀, ?_⟩
+  intro σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 hμθ hσcθ s b' s' i1 i2 i3 i4 i5 i6 i7 i8
+  obtain ⟨a₀, b₁, ha₀, hb₁, h⟩ := h σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 hμθ hσcθ
+    s b' s' i1 i2 i3 i4 i5 i6 i7 i8
+  refine ⟨a₀, b₁, ha₀, hb₁, ?_⟩
+  intro σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6
+  obtain ⟨w₀, hw₀, h⟩ := h σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6
+  refine ⟨w₀, hw₀, ?_⟩
+  intro w hw hww hwc
+  obtain ⟨bd₀, hbd₀, h⟩ := h w hw hww hwc
+  refine ⟨bd₀, hbd₀, ?_⟩
+  intro b hb l1 l2 l3 l4 l5 l6 hbH hbθ σs vs m1 m2 m3 hvs hσsθ
+  obtain ⟨b₀, hb₀, h⟩ := h b hb l1 l2 l3 l4 l5 l6 hbH hbθ σs vs m1 m2 m3 hvs hσsθ
+  refine ⟨b₀, hb₀, ?_⟩
+  intro β hβ2 hβ1 hβ1b hβ11 hβ3 hνβ hβηC hβηE hβηS hβL h3βS hβH hβθ ζ cap hζ1 hζ2 hcap
+  obtain ⟨εr, δ', Λ', hεr, hεr4, hεrcap, hδ', hΛ', h⟩ :=
+    h β hβ2 hβ1 hβ1b hβ11 hβ3 hνβ hβηC hβηE hβηS hβL h3βS hβH hβθ ζ cap hζ1 hζ2 hcap
+  refine ⟨εr, δ', Λ', hεr, hεr4, hεrcap, hδ', hΛ', ?_⟩
+  exact f σC δStar γ βc γc Δ σE σS σc ε μ τ s b' s' Λ w b σs vs β ζ εr δ' Λ' h
+
 /-- **Consumer: T3B on BFRZ with the joint (BA) clauses on an actual standing sequence** (no
 counterfactual): one derivative-control function `A`, then the prefix of
 `lc88_boundary_packets_BFRZ_BA_BIND`; for every `0 < δ₀ ≤ δStar` the double-cusp sequence carries
@@ -399,34 +504,11 @@ theorem lc88_boundary_packets_BFRZ_BA_doubleCusp_BIND
                         (pow_pos (inv_pos.mpr (hρpos j)) 2) ĝ).inner x u u) := by
   obtain ⟨A, hApos, hseq⟩ := exists_doubleCusp_standing_sequence_ratio_INST K
   refine ⟨A, hApos, ?_⟩
-  refine exists_pos_four_imp_lc88
+  refine lc88_prefix_imp_lc88
     (lc88_boundary_packets_BFRZ_BA_BIND K hK A (fun w _ _ => hApos w) hθ hθ1 hν hν1) ?_
-  intro σC ηC δStar a₂ t2 γ hγ hγ1 hγθ
-  refine (t2 γ hγ hγ1 hγθ).elim fun β₀ t3 => ?_
-  refine ⟨β₀, t3.1, t3.2.1, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
-  refine exists_pos_two_imp_lc88 (t3.2.2 βc γc hβc hβγ hγc hγc1) ?_
-  intro σ₀ Δ₀ t5 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ hβ₂σ hβ₂θ
-  refine exists_pos_six_imp_lc88 (t5 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ hβ₂σ hβ₂θ) ?_
-  intro σE ηE σS ηS τ₀ bc₀ t7 σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 hμθ hσcθ
-    s b' s' i1 i2 i3 i4 i5 i6 i7 i8
-  refine (t7 σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 hμθ hσcθ s b' s' i1 i2 i3 i4 i5
-    i6 i7 i8).elim fun a₀ t8 => ?_
-  refine t8.elim fun b₁ t9 => ?_
-  refine ⟨a₀, b₁, t9.1, t9.2.1, fun σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6 => ?_⟩
-  refine (t9.2.2 σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6).elim fun w₀ t10 => ?_
-  refine ⟨w₀, t10.1, fun w hw hww hwc => ?_⟩
-  refine (t10.2 w hw hww hwc).elim fun bd₀ t11 => ?_
-  refine ⟨bd₀, t11.1, fun b hb l1 l2 l3 l4 l5 l6 hbH hbθ σs vs m1 m2 m3 hvs hσsθ => ?_⟩
-  refine (t11.2 b hb l1 l2 l3 l4 l5 l6 hbH hbθ σs vs m1 m2 m3 hvs hσsθ).elim fun b₀ t12 => ?_
-  refine ⟨b₀, t12.1, fun β hβ2 hβ1 hβ1b hβ11 hβ3 hνβ hβηC hβηE hβηS hβL h3βS hβH hβθ ζ cap
-    hζ1 hζ2 hcap => ?_⟩
-  refine exists_three_imp_lc88
-    (t12.2 β hβ2 hβ1 hβ1b hβ11 hβ3 hνβ hβηC hβηE hβηS hβL h3βS hβH hβθ ζ cap hζ1 hζ2 hcap) ?_
-  intro εr δ' Λ' t15
-  refine ⟨t15.1, t15.2.1, t15.2.2.1, t15.2.2.2.1, t15.2.2.2.2.1,
-    fun T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S => ?_⟩
+  intro σC δStar γ βc γc Δ σE σS σc ε μ τ s b' s' Λ w b σs vs β ζ εr δ' Λ' hBIND T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S
   obtain ⟨W, hW, g, B, hc, hvol, hder⟩ := hseq δ₀ hδ₀
   exact ⟨W, hW, g, B, hc, hvol, hder,
-    t15.2.2.2.2.2 T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S W g B hvol hder⟩
+    hBIND T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S W g B hvol hder⟩
 
 end DifferentialGeometry.Geometry.Collapse

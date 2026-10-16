@@ -44,20 +44,24 @@ theorem exists_isotopy_eqOn_disk_collar_of_partialDiffeomorphs {n : ℕ}
       (fun x hx => ⟨⟨h₀ x hx, hV₀ x hx⟩, ⟨h₁ x hx, hV₁ x hx⟩⟩)
   let σ := A.toDiffeomorph.toPartialDiffeomorph
   have hσ (z : E) : σ z = A z := rfl
+  have hsymm0 : (EuclideanSpace.equivProdLast n).symm (0, 0) = (0 : E) := by
+    rw [Prod.mk_zero_zero, map_zero]
   have hsrc₀ : closedBall (0 : E) 1 ⊆ (σ.trans φ₀).source := by
     intro z hz
     exact ⟨mem_univ _, (hAW ⟨z, hz, rfl⟩).1.1⟩
   have hsrc₁ : closedBall (0 : E) 1 ⊆ (σ.trans φ₁).source := by
     intro z hz
     exact ⟨mem_univ _, (hAW ⟨z, hz, rfl⟩).2.1⟩
-  have hφ₀diff : DifferentiableAt ℝ (φ₀ : E → E) 0 := by
-    apply (φ₀.contMDiffOn_toFun.contDiffOn.contDiffAt
-      (φ₀.open_source.mem_nhds ?_)).differentiableAt (by simp)
-    simpa only [Prod.mk_zero_zero, map_zero] using h₀ 0 (by simpa using hr)
-  have hφ₁diff : DifferentiableAt ℝ (φ₁ : E → E) 0 := by
-    apply (φ₁.contMDiffOn_toFun.contDiffOn.contDiffAt
-      (φ₁.open_source.mem_nhds ?_)).differentiableAt (by simp)
-    simpa only [Prod.mk_zero_zero, map_zero] using h₁ 0 (by simpa using hr)
+  have hφ₀diff : DifferentiableAt ℝ (φ₀ : E → E) 0 :=
+    (φ₀.contMDiffOn_toFun.contDiffOn.contDiffAt
+        (φ₀.open_source.mem_nhds (by
+          rw [← hsymm0]
+          exact h₀ 0 (by simpa using hr)))).differentiableAt (by simp)
+  have hφ₁diff : DifferentiableAt ℝ (φ₁ : E → E) 0 :=
+    (φ₁.contMDiffOn_toFun.contDiffOn.contDiffAt
+        (φ₁.open_source.mem_nhds (by
+          rw [← hsymm0]
+          exact h₁ 0 (by simpa using hr)))).differentiableAt (by simp)
   have hchain (φ : PartialDiffeomorph (𝓡 (n + 1)) (𝓡 (n + 1)) E E ∞)
       (hφ : DifferentiableAt ℝ (φ : E → E) 0) :
       (fderiv ℝ (σ.trans φ) 0).det = (fderiv ℝ φ 0).det * A.toContinuousLinearMap.det := by
@@ -70,7 +74,12 @@ theorem exists_isotopy_eqOn_disk_collar_of_partialDiffeomorphs {n : ℕ}
   have hori' : 0 < (fderiv ℝ (σ.trans φ₀) 0).det *
       (fderiv ℝ (σ.trans φ₁) 0).det := by
     rw [hchain φ₀ hφ₀diff, hchain φ₁ hφ₁diff]
-    nlinarith [mul_pos hori hdetA]
+    have h : ((fderiv ℝ φ₀ 0).det * A.toContinuousLinearMap.det) *
+          ((fderiv ℝ φ₁ 0).det * A.toContinuousLinearMap.det) =
+        ((fderiv ℝ φ₀ 0).det * (fderiv ℝ φ₁ 0).det) * A.toContinuousLinearMap.det ^ 2 := by
+      ring
+    rw [h]
+    exact mul_pos hori hdetA
   obtain ⟨J, hJ, hJi, hJ0, hJ1, K, hK, hKV, hfix⟩ :=
     exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset_of_radius
       (σ.trans φ₀) (σ.trans φ₁) (by norm_num : (0 : ℝ) < 1) hsrc₀ hsrc₁ hV
@@ -110,15 +119,18 @@ theorem exists_diffeomorph_eqOn_disk_collar_of_eqOn_disk {n : ℕ}
             φ₀ ((EuclideanSpace.equivProdLast n).symm (x, 0))) ∧
         ∃ K : Set (EuclideanSpace ℝ (Fin (n + 1))), IsCompact K ∧ K ⊆ V ∧
           ∀ y, y ∉ K → D y = y ∧ D.symm y = y := by
+  have hsymm0 : (EuclideanSpace.equivProdLast n).symm (0, 0) =
+      (0 : EuclideanSpace ℝ (Fin (n + 1))) := by
+    rw [Prod.mk_zero_zero, map_zero]
   have hcenter : φ₀ 0 = φ₁ 0 := by
-    simpa only [Prod.mk_zero_zero, map_zero] using heq 0 (by simpa using hr)
+    simpa only [hsymm0] using heq 0 (by simpa using hr)
   obtain ⟨δ, hδ, J, _, _, _, hmatch, K, hK, hKV, hfix⟩ :=
     exists_isotopy_eqOn_disk_collar_of_partialDiffeomorphs φ₀ φ₁ hr h₀ h₁ hV hV₀
       (fun x hx => heq x hx ▸ hV₀ x hx)
       (by
         intro t _
         rw [← hcenter, ← add_smul, sub_add_cancel, one_smul]
-        simpa only [Prod.mk_zero_zero, map_zero] using hV₀ 0 (by simpa using hr)) hori
+        simpa only [hsymm0] using hV₀ 0 (by simpa using hr)) hori
   refine ⟨δ, hδ, J 1, hmatch, ?_, K, hK, hKV, hfix 1⟩
   intro x hx
   exact ((hmatch x 0 (hx.trans (le_add_of_nonneg_right hδ.le))
@@ -153,13 +165,21 @@ theorem exists_diffeomorph_eqOn_disk_collar_of_hasNormalSideFlipAt {n : ℕ}
             φ₀ ((EuclideanSpace.equivProdLast n).symm (x, 0))) ∧
         ∃ K : Set (EuclideanSpace ℝ (Fin (n + 1))), IsCompact K ∧ K ⊆ V ∧
           ∀ y, y ∉ K → D y = y ∧ D.symm y = y := by
-  apply exists_diffeomorph_eqOn_disk_collar_of_eqOn_disk φ₀ φ₁ hr.le h₀ h₁ heq hV hV₀
-  apply det_fderiv_mul_pos_of_hasNormalSideFlipAt (EuclideanSpace.equivProdLast n) φ₀ φ₁
-  · simpa only [Prod.mk_zero_zero, map_zero] using h₀ 0 (by simpa using hr.le)
-  · simpa only [Prod.mk_zero_zero, map_zero] using h₁ 0 (by simpa using hr.le)
-  · filter_upwards [Metric.ball_mem_nhds (0 : EuclideanSpace ℝ (Fin n)) hr] with x hx
-    exact heq x (mem_ball_zero_iff.mp hx).le
-  · exact hside
+  have hsymm0 : (EuclideanSpace.equivProdLast n).symm (0, 0) =
+      (0 : EuclideanSpace ℝ (Fin (n + 1))) := by
+    rw [Prod.mk_zero_zero, map_zero]
+  have h0 : (0 : EuclideanSpace ℝ (Fin (n + 1))) ∈ φ₀.source := by
+    rw [← hsymm0]
+    exact h₀ 0 (by simpa using hr.le)
+  have h1 : (0 : EuclideanSpace ℝ (Fin (n + 1))) ∈ φ₁.source := by
+    rw [← hsymm0]
+    exact h₁ 0 (by simpa using hr.le)
+  exact exists_diffeomorph_eqOn_disk_collar_of_eqOn_disk φ₀ φ₁ hr.le h₀ h₁ heq hV hV₀
+    (det_fderiv_mul_pos_of_hasNormalSideFlipAt (EuclideanSpace.equivProdLast n) φ₀ φ₁ h0 h1
+      (by
+        filter_upwards [Metric.ball_mem_nhds (0 : EuclideanSpace ℝ (Fin n)) hr] with x hx
+        exact heq x (mem_ball_zero_iff.mp hx).le)
+      hside)
 
 theorem exists_diffeomorph_eqOn_disk_collar_up_to_normal_sign {n : ℕ}
     (φ₀ φ₁ : PartialDiffeomorph (𝓡 (n + 1)) (𝓡 (n + 1))
@@ -191,12 +211,16 @@ theorem exists_diffeomorph_eqOn_disk_collar_up_to_normal_sign {n : ℕ}
   · obtain ⟨δ, hδ, D, hD, hfix, K, hK, hKV, houtside⟩ :=
       exists_diffeomorph_eqOn_disk_collar_of_eqOn_disk φ₀ φ₁ hr h₀ h₁ heq hV hV₀ hpos
     refine ⟨δ, 1, hδ, by norm_num, D, ?_, hfix, K, hK, hKV, houtside⟩
-    simpa only [one_mul] using hD
+    intro x s hx hs
+    obtain ⟨hx₀, hx₁, hmatch⟩ := hD x s hx hs
+    exact ⟨hx₀, by simpa only [one_mul] using hx₁, by simpa only [one_mul] using hmatch⟩
   · let E := EuclideanSpace ℝ (Fin (n + 1))
     let L := EuclideanSpace.equivProdLast (𝕜 := ℝ) n
     let Q := (ContinuousLinearEquiv.refl ℝ (EuclideanSpace ℝ (Fin n))).prodCongr
       (ContinuousLinearEquiv.neg ℝ : ℝ ≃L[ℝ] ℝ)
     let R : E ≃L[ℝ] E := (L.trans Q).trans L.symm
+    have hsymm0 : L.symm (0, 0) = (0 : E) := by
+      rw [Prod.mk_zero_zero, map_zero]
     have hR (x : EuclideanSpace ℝ (Fin n)) (s : ℝ) :
         R (L.symm (x, s)) = L.symm (x, -s) := by
       change L.symm (Q (L (L.symm (x, s)))) = _
@@ -223,9 +247,11 @@ theorem exists_diffeomorph_eqOn_disk_collar_up_to_normal_sign {n : ℕ}
       rw [hψ, hR, neg_zero]
       exact heq x hx
     have hzero₀ : (0 : E) ∈ φ₀.source := by
-      simpa only [Prod.mk_zero_zero, map_zero] using h₀ 0 (by simpa using hr)
+      rw [← hsymm0]
+      exact h₀ 0 (by simpa using hr)
     have hzero₁ : (0 : E) ∈ φ₁.source := by
-      simpa only [Prod.mk_zero_zero, map_zero] using h₁ 0 (by simpa using hr)
+      rw [← hsymm0]
+      exact h₁ 0 (by simpa using hr)
     have hne : (fderiv ℝ φ₀ 0).det * (fderiv ℝ φ₁ 0).det ≠ 0 :=
       mul_ne_zero (DifferentialGeometry.Analysis.det_fderiv_ne_zero_of_partialDiffeomorph φ₀ hzero₀)
         (DifferentialGeometry.Analysis.det_fderiv_ne_zero_of_partialDiffeomorph φ₁ hzero₁)
@@ -243,7 +269,7 @@ theorem exists_diffeomorph_eqOn_disk_collar_up_to_normal_sign {n : ℕ}
       ring
     obtain ⟨δ, hδ, D, hD, hfix, K, hK, hKV, houtside⟩ :=
       exists_diffeomorph_eqOn_disk_collar_of_eqOn_disk φ₀ ψ hr h₀ hψsrc hψeq hV hV₀
-        (by rw [hdetψ]; nlinarith)
+        (by rw [hdetψ, mul_neg]; exact neg_pos.mpr hneg)
     refine ⟨δ, -1, hδ, by norm_num, D, ?_, hfix, K, hK, hKV, houtside⟩
     intro x s hx hs
     obtain ⟨hx₀, hx₁, hmatch⟩ := hD x s hx hs

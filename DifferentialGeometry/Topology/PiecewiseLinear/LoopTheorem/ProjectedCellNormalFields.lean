@@ -39,24 +39,16 @@ theorem DoubleCoverDiagram.exists_projected_cell_normal_fields
   let _ : Finite K.faces := S.manifoldComplex_faces_finite.to_subtype
   let _ := combinatorialChartedSpace (double 3 K)
     (isCombinatorialManifold_double_succ_succ K S.isManifold)
-  let ι : E → E × E × ℝ :=
-    simplicialMap K (glueEmbed₂ (PiecewiseLinear.boundaryComplex 3 K) id)
   dsimp only
-  have hmain := R.exists_projected_singular_two_cell_in_double D
-  dsimp only at hmain
   obtain ⟨G, γ, q, hdom, hγ, -, -, hfront, -, hinter, hboundaryG, havoid, -, hlocal,
-    hcardG, -⟩ := hmain
+    hcardG, -⟩ := R.exists_projected_singular_two_cell_in_double D
   have hnbhd : Set.range (fun θ => ((γ θ : E))) ⊆ S.boundaryNeighborhood.space := by
     rintro _ ⟨θ, rfl⟩
     exact (γ θ).2
   refine ⟨G, γ, q, hdom, hγ, Covering.isLocallyInjective_domRestrict_iff.mp hlocal, hcardG,
     ?_, ?_, havoid⟩
   · rintro _ ⟨x, rfl⟩
-    have hmem : ((G.boundary x : (double 3 K).space) : E × E × ℝ) ∈
-        ι '' Set.range (fun θ => (γ θ : E)) := by
-      rw [← hboundaryG]
-      exact ⟨x, rfl⟩
-    exact image_mono hnbhd hmem
+    exact image_mono hnbhd (by rw [← hboundaryG]; exact ⟨x, rfl⟩)
   · rw [← hfront]
     exact hinter
 

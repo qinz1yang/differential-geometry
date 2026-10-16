@@ -940,15 +940,19 @@ theorem hrestP_of_jointPrefix_bad_noJ10_P6HPB3 :
   refine ⟨C, hC, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩
   intro P g F q C1f C2f m kk Ctime₀ T₀ Qt ηf Cf cb hcb hL1 hL2 hanti hT₀m hQm hgapJ8 hgapJF hgapJF8
     hcapWL hcenE hfootE htransE hcan₁ hCt₁
-  have hC2' : 0 ≤ C2 := by linarith only [hC, hC2]
+  have hC2' : 0 ≤ C2 := (zero_le_one.trans hC).trans hC2
   have hηε : ηf ≤ ε := (p6FineEta_le_C11GT6 ε).trans (half_le_self hε.le)
   have hηs : ηf < 1 / 11 := hηε.trans_lt hsmall
   have hcb1 : 1 ≤ cb := (GC.LongTime.Ch11.one_le_p6CoarseC_C11GT6.{u} ηf).trans hcb
   have hcbC1 : cb ≤ C1 := by
     have hs := Real.sqrt_nonneg cb
     have hm : cb ≤ max cb 9 := le_max_left _ _
-    linarith only [hcb1, hL1, hs, hm]
-  have hcbC2 : cb ≤ C2 := by linarith only [hcb1, hL2]
+    have hsum : cb ≤ max cb 9 + Real.sqrt cb := hm.trans (le_add_of_nonneg_right hs)
+    exact hsum.trans ((le_mul_of_one_le_left ((zero_le_one.trans hcb1).trans hsum)
+      (by norm_num : (1 : ℝ) ≤ 2)).trans hL1)
+  have hcbC2 : cb ≤ C2 :=
+    (le_mul_of_one_le_left (zero_le_one.trans hcb1)
+      (by norm_num : (1 : ℝ) ≤ 1200000)).trans hL2
   have hmono : ∀ {H : ObservedHistory.{u}} {v : Icc (0 : ℝ) H.horizon} {z : (H.stageAt v).Carrier},
       H.HasSpatialCanonicalTimeControl ηf Cf Cf Cf.toNNReal v z →
       H.HasSpatialCanonicalTimeControl ηf cb cb Cf.toNNReal v z := fun hg =>
@@ -1875,15 +1879,19 @@ theorem hrestP_of_jointPrefix_bad_coarse_noJ10_P6HPB3 :
   refine ⟨hC, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩
   intro P g F q C1f C2f m kk Ctime₀ T₀ Qt ηf Cf cb hcb hL1 hL2 hanti hT₀m hQm hgapJ8 hgapJF hgapJF8
     hcapWL hcenE hfootE htransE hcan₁ hCt₁
-  have hC2' : 0 ≤ C2 := by linarith only [hC, hC2]
+  have hC2' : 0 ≤ C2 := (zero_le_one.trans hC).trans hC2
   have hηε : ηf ≤ ε := (p6FineEta_le_C11GT6 ε).trans (half_le_self hε.le)
   have hηs : ηf < 1 / 11 := hηε.trans_lt hsmall
   have hcb1 : 1 ≤ cb := (GC.LongTime.Ch11.one_le_p6CoarseC_C11GT6.{u} ηf).trans hcb
   have hcbC1 : cb ≤ C1 := by
     have hs := Real.sqrt_nonneg cb
     have hm : cb ≤ max cb 9 := le_max_left _ _
-    linarith only [hcb1, hL1, hs, hm]
-  have hcbC2 : cb ≤ C2 := by linarith only [hcb1, hL2]
+    have hsum : cb ≤ max cb 9 + Real.sqrt cb := hm.trans (le_add_of_nonneg_right hs)
+    exact hsum.trans ((le_mul_of_one_le_left ((zero_le_one.trans hcb1).trans hsum)
+      (by norm_num : (1 : ℝ) ≤ 2)).trans hL1)
+  have hcbC2 : cb ≤ C2 :=
+    (le_mul_of_one_le_left (zero_le_one.trans hcb1)
+      (by norm_num : (1 : ℝ) ≤ 1200000)).trans hL2
   have hmono : ∀ {H : ObservedHistory.{u}} {v : Icc (0 : ℝ) H.horizon} {z : (H.stageAt v).Carrier},
       H.HasSpatialCanonicalTimeControl ηf Cf Cf Cf.toNNReal v z →
       H.HasSpatialCanonicalTimeControl ηf cb cb Cf.toNNReal v z := fun hg =>
@@ -2822,15 +2830,19 @@ theorem hrestP_of_jointPrefix_bad_coarse_gate_noJ10_P6HPB3 :
   refine ⟨hC, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩
   intro P g F q C1f C2f m kk Ctime₀ T₀ Qt ηf Cf cb hcb hL1 hL2 hanti hT₀m hQm hgapJ8 hgapJF hgapJF8
     hcapWL hcenE hfootE htransE hcan₁ hCt₁
-  have hC2' : 0 ≤ C2 := by linarith only [hC, hC2]
+  have hC2' : 0 ≤ C2 := (zero_le_one.trans hC).trans hC2
   have hηε : ηf ≤ ε := (p6FineEta_le_C11GT6 ε).trans (half_le_self hε.le)
   have hηs : ηf < 1 / 11 := hηε.trans_lt hsmall
   have hcb1 : 1 ≤ cb := (GC.LongTime.Ch11.one_le_p6CoarseC_C11GT6.{u} ηf).trans hcb
   have hcbC1 : cb ≤ C1 := by
     have hs := Real.sqrt_nonneg cb
     have hm : cb ≤ max cb 9 := le_max_left _ _
-    linarith only [hcb1, hL1, hs, hm]
-  have hcbC2 : cb ≤ C2 := by linarith only [hcb1, hL2]
+    have hsum : cb ≤ max cb 9 + Real.sqrt cb := hm.trans (le_add_of_nonneg_right hs)
+    exact hsum.trans ((le_mul_of_one_le_left ((zero_le_one.trans hcb1).trans hsum)
+      (by norm_num : (1 : ℝ) ≤ 2)).trans hL1)
+  have hcbC2 : cb ≤ C2 :=
+    (le_mul_of_one_le_left (zero_le_one.trans hcb1)
+      (by norm_num : (1 : ℝ) ≤ 1200000)).trans hL2
   have hmono : ∀ {H : ObservedHistory.{u}} {v : Icc (0 : ℝ) H.horizon} {z : (H.stageAt v).Carrier},
       H.HasSpatialCanonicalTimeControl ηf Cf Cf Cf.toNNReal v z →
       H.HasSpatialCanonicalTimeControl ηf cb cb Cf.toNNReal v z := fun hg =>

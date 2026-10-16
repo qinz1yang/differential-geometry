@@ -152,7 +152,8 @@ theorem harnack_on_separated_cylinders
     have h := rpow_subsolution_of_supersolution
       (I := I) (M := M) g u (fun _ _ ↦ 0) hu hpos
       (q := -1) (by norm_num) (t := t) (x := x)
-      (by simpa using (hpde t ⟨hAc.trans ht.1, ht.2.trans hdD.le⟩ x).ge)
+      (by simpa only [add_zero] using
+        (hpde t ⟨hAc.trans ht.1, ht.2.trans hdD.le⟩ x).ge)
     simpa only [v, Real.rpow_neg_one, rpowSource, mul_zero, add_zero] using h
   have hnorm : earlyNorm * lateNorm ≤ crossoverBound := by
     simpa only [earlyNorm, lateNorm, v, crossoverBound] using
@@ -171,14 +172,16 @@ theorem harnack_on_separated_cylinders
     exact localizedSpacetimeRpowNorm_nonneg _ u (fun t x ↦ (hpos t x).le) p A b
   intro t ht x hx q hq y hy
   have hlocalEarly : u t x ≤ earlyFactor * earlyNorm := by
-    simpa [earlyFactor, earlyNorm, bombieriGiustiSpatialCutoff] using
+    simpa only [earlyFactor, earlyNorm, bombieriGiustiSpatialCutoff,
+      Nat.mul_zero, Nat.zero_add, bombieriGiustiDescendingLevel_zero] using
       local_boundedness_of_subsolution_rpow
         (I := I) (M := M) g hdim rho u hu hpos hp hAearly hearly hearlyb
           houterSpatial hupperInner hinner
           (fun s hs z ↦ (hpde s ⟨hs.1, hs.2.trans hbD⟩ z).le)
           t ht x hx
   have hlocalLate : (u q y)⁻¹ ≤ lateFactor * lateNorm := by
-    simpa [lateFactor, lateNorm, v, bombieriGiustiSpatialCutoff] using
+    simpa only [lateFactor, lateNorm, v, bombieriGiustiSpatialCutoff,
+      Nat.mul_zero, Nat.zero_add, bombieriGiustiDescendingLevel_zero] using
       local_boundedness_of_subsolution_rpow
         (I := I) (M := M) g hdim rho v hv hvpos hp hclate hlate hlated
           houterSpatial hupperInner hinner hvpde q hq y hy
@@ -196,7 +199,7 @@ theorem harnack_on_separated_cylinders
         mul_le_mul_of_nonneg_left hnorm (mul_nonneg hearlyFactor hlateFactor)
   calc
     u t x = (u t x * (u q y)⁻¹) * u q y := by
-      field_simp [ne_of_gt (hpos q y)]
+      rw [mul_assoc, inv_mul_cancel₀ (ne_of_gt (hpos q y)), mul_one]
     _ ≤ (earlyFactor * lateFactor * crossoverBound) * u q y :=
       mul_le_mul_of_nonneg_right hbound (hpos q y).le
     _ = separatedCylinderHarnackFactor (I := I) (M := M)
@@ -249,13 +252,14 @@ theorem harnack_on_separated_cylinders_of_global_volume_normalization
   let τ : ℝ := (b + c) / 2
   have hτb : b < τ := by
     dsimp [τ]
-    linarith
+    linarith only [hbc]
   have hτc : τ < c := by
     dsimp [τ]
-    linarith
+    linarith only [hbc]
   have hvol_pos : 0 < (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I)
     (M := M) g).real Set.univ := by
-    have hDA : 0 < D - A := by linarith
+    have hDA : 0 < D - A := by
+      linarith only [hAα, hαβ, hβb, hbc, hcγ, hγδ, hδd, hdD]
     exact pos_of_mul_pos_right hcyl.1 (le_of_lt hDA)
   have hvol_nonneg : 0 ≤ (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I)
     (M := M) g).real Set.univ :=
@@ -283,7 +287,7 @@ theorem harnack_on_separated_cylinders_of_global_volume_normalization
       rw [hcutoff_one k x]
       norm_num
     rw [hfun]
-    simp
+    simp only [MeasureTheory.integral_const, smul_eq_mul, mul_one]
   have hcutoffMass_ne : ∀ (k : ℕ),
       cutoffMass (I := I) (M := M) (bombieriGiustiSpatialCutoff rho lower upper k) ≠ 0 := by
     intro k
@@ -293,19 +297,19 @@ theorem harnack_on_separated_cylinders_of_global_volume_normalization
       (bombieriGiustiSpatialCutoff rho lower upper k).toFun x ^ 2 ≤ outer.toFun x ^ 2 := by
     intro k x
     rw [hcutoff_one k x]
-    simpa [pow_two] using mul_le_mul (houter x) (houter x) zero_le_one
+    simpa only [pow_two] using mul_le_mul (houter x) (houter x) zero_le_one
       (le_trans zero_le_one (houter x))
   have hA_increasing : ∀ (k : ℕ),
       A < bombieriGiustiIncreasingLevel b τ k := by
     intro k
     have hinc_ge : b ≤ bombieriGiustiIncreasingLevel b τ k :=
       bombieriGiustiIncreasingLevel_ge hτb k
-    linarith
+    linarith only [hinc_ge, hAα, hαβ, hβb]
   have hinc_lt_D : ∀ (k : ℕ), bombieriGiustiIncreasingLevel b τ k < D := by
     intro k
     have hinc : bombieriGiustiIncreasingLevel b τ k < τ :=
       bombieriGiustiIncreasingLevel_lt hτb k
-    linarith
+    linarith only [hinc, hτc, hcγ, hγδ, hδd, hdD]
   have hearlyMeasure : ∀ (k : ℕ),
       localizedSpacetimeMeasure (I := I) (M := M)
         (bombieriGiustiSpatialCutoff rho lower upper k) A
@@ -333,7 +337,7 @@ theorem harnack_on_separated_cylinders_of_global_volume_normalization
     intro k
     have hdesc_gt : τ < bombieriGiustiDescendingLevel τ c k :=
       bombieriGiustiDescendingLevel_gt hτc k
-    linarith
+    linarith only [hdesc_gt, hAα, hαβ, hβb, hτb]
   have hdesc_lt_inc : ∀ (k : ℕ),
       bombieriGiustiDescendingLevel τ c k < bombieriGiustiIncreasingLevel d D k := by
     intro k
@@ -341,7 +345,7 @@ theorem harnack_on_separated_cylinders_of_global_volume_normalization
       bombieriGiustiDescendingLevel_le hτc k
     have hinc_ge_d : d ≤ bombieriGiustiIncreasingLevel d D k :=
       bombieriGiustiIncreasingLevel_ge hdD k
-    linarith
+    linarith only [hdesc_le_c, hinc_ge_d, hcγ, hγδ, hδd]
   have hinc_d_lt_D : ∀ (k : ℕ), bombieriGiustiIncreasingLevel d D k < D := by
     intro k
     exact bombieriGiustiIncreasingLevel_lt hdD k
@@ -363,7 +367,7 @@ theorem harnack_on_separated_cylinders_of_global_volume_normalization
     · exact le_of_lt (hdesc_lt_inc k)
     · have hlen : bombieriGiustiIncreasingLevel d D k -
       bombieriGiustiDescendingLevel τ c k ≤ D - A := by
-        linarith [hinc_d_lt_D k, hdesc_gt_A k]
+        linarith only [hinc_d_lt_D k, hdesc_gt_A k]
       have hmul_le : (bombieriGiustiIncreasingLevel d D k - bombieriGiustiDescendingLevel τ c k) *
             (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I)
               (M := M) g).real Set.univ ≤
@@ -437,29 +441,29 @@ theorem harnack_on_standard_separated_cylinders_of_global_volume_normalization
   let d : ℝ := A + 15 * (D - A) / 16
   have hAα : A < α := by
     dsimp [α]
-    linarith
+    linarith only [hAD]
   have hαβ : α < β := by
     dsimp [α, β]
-    linarith
+    linarith only [hAD]
   have hβb : β < b := by
     dsimp [β, b]
-    linarith
+    linarith only [hAD]
   have hbc : b < c := by
     dsimp [b, c]
-    linarith
+    linarith only [hAD]
   have hcγ : c < γ := by
     dsimp [c, γ]
-    linarith
+    linarith only [hAD]
   have hγδ : γ < δ := by
     dsimp [γ, δ]
-    linarith
+    linarith only [hAD]
   have hδd : δ < d := by
     dsimp [δ, d]
-    linarith
+    linarith only [hAD]
   have hdD : d < D := by
     dsimp [d]
-    linarith
-  simpa [α, β, b, c, γ, δ, d] using
+    linarith only [hAD]
+  simpa only [α, β, b, c, γ, δ, d] using
     harnack_on_separated_cylinders_of_global_volume_normalization
       (I := I) (M := M) g hdim rho outer averagingCutoff C hC hP u hu hpos
       (A := A) (α := α) (β := β) (b := b) (c := c) (γ := γ) (δ := δ) (d := d) (D := D)
@@ -521,7 +525,7 @@ theorem harnack_on_standard_separated_cylinders_of_poincare_inequality
     rw [hcutoffMass_one]
     have hDA : 0 < D - A := sub_pos.mpr hAD
     exact pos_of_mul_pos_right hvol.1 (le_of_lt hDA)
-  simpa using
+  exact
     harnack_on_standard_separated_cylinders_of_global_volume_normalization
       (I := I) (M := M) g hdim (SmoothScalar.one g) (SmoothScalar.one g) (SmoothScalar.one g)
       C hC hP u hu hpos (B := (0 : ℝ)) hAD

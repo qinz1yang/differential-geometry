@@ -98,8 +98,7 @@ theorem IsWeakEvolutionSolution.exists_lp_local_evolution_source
     rw [hκ]
     exact MetricExtension.chartCoeffOnE_comp_toEuclidean_symm_family_memLp_top
       (I := I_hs) (M := M) X isCompact_Icc measurableSet_Icc α
-      (fun p hp => Filter.Tendsto.mono_left (hXcont p ⟨hp.1, mem_univ _⟩)
-        (nhdsWithin_mono p (Set.prod_mono Subset.rfl (subset_univ _))))
+      (hXcont.mono (Set.prod_mono Subset.rfl (subset_univ _)))
       hΩ.measurableSet hΩc (hΩs.trans (image_mono interior_subset)) i (volume.prod volume)
   have hτ : MemLp (fun p => traceTimeDerivMetric (I := I_hs) G.metric p.1 (x p.2))
       ∞ ((timeMeasure T).prod (volume.restrict Ω)) := by
@@ -206,7 +205,7 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_time_deriv_density
     (∑ i, ∑ j, ∫ p, A i j p * V i p *
       fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) - ∫ p, L p * φ p ∂ν at hbase
   have hdiv := hF φ hφ hφc (hφs.trans (Set.prod_mono (subset_univ _) Subset.rfl))
-  linarith
+  linarith only [hbase, hdiv, hLint]
 
 
 local notation "EuN" => EuclideanSpace ℝ (Fin n)
@@ -304,7 +303,7 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_time_deriv
     ((Lp.memLp R).locallyIntegrable (by norm_num))
     (hρsmooth.mono (Set.prod_mono hreg₀ (hsub.trans (subset_closure.trans hΩV))))
     (fun p hp => hρne p (hsub.trans (subset_closure.trans hΩV) hp.2))
-    (fun ψ hψ hψc hψs => hR ψ hψ hψc hψs) hφ hφc hφs
+    hR hφ hφc hφs
   refine heq.trans (congrArg Neg.neg ?_)
   apply integral_congr_ae
   filter_upwards [hF.coeFn_toLp] with p hp
@@ -337,7 +336,8 @@ private theorem exists_lp_chartInverse_eq_uncurry
         ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z)) := by
     filter_upwards [A.coeFn_compLpL uμ, MemLp.coeFn_toLp ((Lp.memLp u).mono_measure hμle)]
       with t ht htμ
-    rw [show P t = A (uμ t) from ht, htμ]
+    dsimp only [P]
+    rw [ht, htμ]
     exact chartRestrictionLp_coeFn q α hΩ₀ hΩ₀c hΩ₀s 2
       (H1ComplDirichletToLp q (u t))
   have hU : ∀ᵐ t ∂μ, (fun z => U (t, z)) =ᵐ[volume.restrict Ω₀] fun z =>

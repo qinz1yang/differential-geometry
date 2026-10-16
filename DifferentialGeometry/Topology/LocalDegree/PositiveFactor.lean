@@ -57,8 +57,10 @@ theorem euclideanLocalDegree_pos_smul {d : ℕ}
     euclideanLocalDegree (fun y => a y • f y) x ⟨R, hR.pos_smul ha hpos⟩ =
       euclideanLocalDegree f x ⟨R, hR⟩ := by
   let r : Ioc (0 : ℝ) R := ⟨R, hR.pos, le_rfl⟩
-  erw [euclideanLocalDegree_eq_sphereDegree _ (hR.pos_smul ha hpos) r,
-    euclideanLocalDegree_eq_sphereDegree _ hR r]
+  rw [euclideanLocalDegree_eq_sphereDegree
+      (⟨R, hR.pos_smul ha hpos⟩ : isolatedZero (fun y => a y • f y) x)
+      (hR.pos_smul ha hpos) r,
+    euclideanLocalDegree_eq_sphereDegree (⟨R, hR⟩ : isolatedZero f x) hR r]
   rw [sphereMap_pos_smul f x R hR.continuousOn hR.nonzero a ha hpos r]
 
 end DifferentialGeometry.LocalDegree

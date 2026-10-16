@@ -51,15 +51,16 @@ theorem heatHessSym_norm (v w : V) (z : WithLp 2 (ℝ × V)) :
     ‖-((k * inner ℝ v z.snd * inner ℝ w z.snd : ℝ) : ℂ)‖
         = k * |inner ℝ v z.snd| * |inner ℝ w z.snd| := by
             simp only [norm_neg, Complex.norm_real, Real.norm_eq_abs, abs_mul, abs_of_pos hk]
-    _ ≤ k * (‖v‖ * ‖z.snd‖) * (‖w‖ * ‖z.snd‖) := by
-      gcongr
+    _ ≤ k * (‖v‖ * ‖z.snd‖) * (‖w‖ * ‖z.snd‖) :=
+      mul_le_mul (mul_le_mul_of_nonneg_left hv' hk.le) hw' (abs_nonneg _)
+        (mul_nonneg hk.le (mul_nonneg (norm_nonneg _) (norm_nonneg _)))
     _ = (‖v‖ * ‖w‖) * (k * ‖z.snd‖ ^ 2) := by ring
     _ ≤ (‖v‖ * ‖w‖) * ‖d‖ :=
       mul_le_mul_of_nonneg_left hd_lower (mul_nonneg (norm_nonneg _) (norm_nonneg _))
 
 theorem heatHessSym_meas (v w : V) : Measurable (heatHessSym v w) := by
   unfold heatHessSym
-  measurability
+  fun_prop
 
 theorem heatHessSym_memLp (v w : V) :
     MemLp (heatHessSym v w) ⊤ (volume : Measure (WithLp 2 (ℝ × V))) :=
@@ -101,12 +102,13 @@ theorem heatHessL2_fourier (v w : V)
     Lp.fourierTransformₗᵢ (WithLp 2 (ℝ × V)) ℂ (heatHessL2 v w f) =
       heatHessFreq v w (Lp.fourierTransformₗᵢ (WithLp 2 (ℝ × V)) ℂ f) := by
   unfold heatHessL2
-  exact (Lp.fourierTransformₗᵢ (WithLp 2 (ℝ × V)) ℂ).apply_symm_apply _
+  exact LinearIsometryEquiv.apply_symm_apply _ _
 
 theorem heatHessL2_norm (v w : V)
     (f : Lp ℂ 2 (volume : Measure (WithLp 2 (ℝ × V)))) :
     ‖heatHessL2 v w f‖ ≤ (‖v‖ * ‖w‖) * ‖f‖ := by
-  rw [heatHessL2, LinearIsometryEquiv.norm_map]
-  exact (heatHessFreq_norm v w _).trans_eq (by rw [LinearIsometryEquiv.norm_map])
+  rw [heatHessL2]
+  simp only [LinearIsometryEquiv.norm_map]
+  exact (heatHessFreq_norm v w _).trans_eq (by simp only [LinearIsometryEquiv.norm_map])
 
 end DifferentialGeometry.Analysis.Parabolic.Euclidean

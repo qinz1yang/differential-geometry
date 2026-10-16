@@ -25,30 +25,20 @@ theorem loopCircleSublevel_region {z : loopCircleBase}
   · have hlow : 3/4 ≤ cliffordHeight (loopCircleSection z) := by
       rwa [loopComplementVertex_range] at hc
     have hg : 1/8-‖z.val‖^2 ≤ 0 := hz 2
-    have hheight := loopCircleSection_height z
-    have he : cliffordHeight (loopCircleSection z) = 3/4 := by linarith
-    have hf : loopCircleSection z ∈ loopComplementFace := by
-      rwa [loopComplementFace_height]
-    have hi : loopCircleSection z ∈ loopCircleRegion ∩ Set.range loopComplementVertex.map := by
-      rwa [loopCircleRegion_core_inter]
-    exact hn hi.1
-  · have hsub : loopCircleRegionᶜ ⊆ loopRawPieces ∪ Set.range loopComplementVertex.map := by
-      intro p hp
-      have hcover : p ∈ ((loopRawPieces ∪ Set.range loopComplementVertex.map) ∪
-          loopCircleRegion) := by
-        rw [loopRawPieces,loopCircleRegion_cover]
-        trivial
-      exact hcover.resolve_right hp
-    have hio : loopCircleSection z ∈ interior
-        (loopRawPieces ∪ Set.range loopComplementVertex.map) := by
-      apply interior_mono hsub
-      rw [loopCircleRegion_compact.isClosed.isOpen_compl.interior_eq]
-      exact hn
-    have hic : loopCircleSection z ∈ interior (Set.range loopComplementVertex.map)ᶜ := by
-      rw [sublevelExact_coreClosed.isOpen_compl.interior_eq]
-      exact hc
-    have hir := interior_union_inter_interior_compl_right_subset ⟨hio,hic⟩
-    exact loopRawPieces_sublevel_notInterior hz hir
+    have he : cliffordHeight (loopCircleSection z) = 3/4 := by
+      linarith [loopCircleSection_height z]
+    exact hn ((show loopCircleSection z ∈ loopCircleRegion ∩
+        Set.range loopComplementVertex.map from by
+      rwa [loopCircleRegion_core_inter, loopComplementFace_height])).1
+  · have hio : loopCircleSection z ∈ interior
+        (loopRawPieces ∪ Set.range loopComplementVertex.map) :=
+      interior_maximal
+        (fun p hp => (Set.eq_univ_iff_forall.mp loopCircleRegion_cover p).resolve_right hp)
+        loopCircleRegion_compact.isClosed.isOpen_compl hn
+    have hic : loopCircleSection z ∈ interior (Set.range loopComplementVertex.map)ᶜ :=
+      sublevelExact_coreClosed.isOpen_compl.interior_eq.symm ▸ hc
+    exact loopRawPieces_sublevel_notInterior hz
+      (interior_union_inter_interior_compl_right_subset ⟨hio,hic⟩)
 
 theorem loopCircleCornerBase_sublevel {z : loopCircleBase} :
     z ∈ loopCircleCornerBase ↔ ∀ l : Fin 3, loopDefining l z ≤ 0 := by

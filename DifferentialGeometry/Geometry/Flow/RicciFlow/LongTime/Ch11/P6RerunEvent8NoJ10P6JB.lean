@@ -496,10 +496,10 @@ theorem false_of_jointPrefixN_eventRerun8_noJ10_P6JB
             (σ k : ℝ) < (Kh k).time j.succ) →
             (∀ k : ℕ, (k : ℝ) + 1 < R k) →
           False := by
-  obtain ⟨Phi, hPhi, hK⟩ := KdataRescale_P6X3.{u}
   intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
     hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
     hQρ hroom hball hdistσ hev hlt
+  obtain ⟨Phi, hPhi, hK⟩ := KdataRescale_P6X3.{u}
   obtain ⟨p, pF, Qs, T₀g, recordsK, a₀, hT₀', ⟨recordsF⟩, ha₀, hHI, hcanK, hδF, hacc, hrad, hord,
     hscaleK,
     hbirthA, hslabK, hcwpL, ⟨κd, hκd, hvolK⟩, hdistC, hdistW, ⟨κ, ρV, hκ, hρV, hκR⟩,

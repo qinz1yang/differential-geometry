@@ -33,21 +33,25 @@ theorem BallHandleCycle.exists_necks_centre_mem {W : CompactCarrier.{u}} (C : Ba
       ∀ k b k' b', (k, b) ≠ (k', b') →
         Disjoint (N k b '' closedNeckDomain ε) (N k' b' '' closedNeckDomain ε) := by
   obtain ⟨ε, hε, -, N, hsrc, hdisj, hball, hhandle, -⟩ := C.exists_necks_of_rimProduct hprod hint
+  have htwo : (0 : ℝ) ≤ 2 * ε := mul_nonneg (show (0 : ℝ) ≤ 2 by norm_num) hε.le
   have hbox : (0 : EuclideanSpace ℝ (Fin 2) × ℝ) ∈ closedNeckDomain ε := by
-    refine ⟨?_, ?_⟩
+    constructor
     · change ‖(0 : EuclideanSpace ℝ (Fin 2))‖ ≤ 1 + 2 * ε
       rw [norm_zero]
-      linarith
+      exact add_nonneg zero_le_one htwo
     · change |(0 : ℝ)| ≤ 2 * ε
       rw [abs_zero]
-      linarith
+      exact htwo
   have himg : ∀ k b, N k b '' closedNeckDomain ε ⊆ (N k b).target := fun k b =>
     image_subset_iff.mpr fun q hq => (N k b).map_source (hsrc k b hq)
-  refine ⟨ε, hε, N, fun k b => ⟨(hball k b (hsrc k b hbox)).mpr le_rfl,
-    (hhandle k b (hsrc k b hbox)).mpr ⟨le_rfl, ?_⟩⟩, fun k b k' b' hne =>
-      (hdisj k b k' b' hne).mono (himg k b) (himg k' b')⟩
-  change ‖(0 : EuclideanSpace ℝ (Fin 2))‖ ≤ 1
-  rw [norm_zero]
-  exact zero_le_one
+  refine ⟨ε, hε, N, ?_, ?_⟩
+  · intro k b
+    refine ⟨(hball k b (hsrc k b hbox)).mpr le_rfl,
+      (hhandle k b (hsrc k b hbox)).mpr ⟨le_rfl, ?_⟩⟩
+    change ‖(0 : EuclideanSpace ℝ (Fin 2))‖ ≤ 1
+    rw [norm_zero]
+    exact zero_le_one
+  · intro k b k' b' hne
+    exact (hdisj k b k' b' hne).mono (himg k b) (himg k' b')
 
 end GC.GraphManifold.Assembly

@@ -37,21 +37,19 @@ theorem exists_smoothDisk_sequence_tendsto_area_of_minimizingDiskCompetitor
     ∃ w : ℕ → SmoothDisk (I := I) (Q := Q),
       (∀ j theta, (w j).map (diskBoundary theta) = γ theta) ∧
         Tendsto (fun j => diskArea g (w j).map) atTop (𝓝 (diskArea g v.1.map)) := by
-  choose w hw hle using fun j : ℕ => hupper (1 / ((j : ℝ) + 1)) (by positivity)
+  choose w hw hle using fun j : ℕ =>
+    hupper (1 / ((j : ℝ) + 1)) (one_div_pos.mpr (Nat.cast_add_one_pos j))
   have hlow (j : ℕ) : diskArea g v.1.map ≤ diskArea g (w j).map := hmin (w j) (hw j)
   have hub (j : ℕ) : diskArea g (w j).map ≤ diskArea g v.1.map + 1 / ((j : ℝ) + 1) := hle j
   refine ⟨w, hw, ?_⟩
-  have hnorm : Tendsto (fun j : ℕ => ‖diskArea g (w j).map - diskArea g v.1.map‖)
-      atTop (𝓝 0) := by
-    refine squeeze_zero_norm (fun j => ?_) tendsto_one_div_add_atTop_nhds_zero_nat
-    have h1 : diskArea g (w j).map - diskArea g v.1.map ≤ 1 / ((j : ℝ) + 1) := by
-      linarith [hub j]
-    have h2 : diskArea g v.1.map - diskArea g (w j).map ≤ 1 / ((j : ℝ) + 1) := by
-      have hnonneg : (0 : ℝ) ≤ 1 / ((j : ℝ) + 1) := by positivity
-      linarith [hlow j]
-    rw [norm_norm, Real.norm_eq_abs]
-    exact abs_sub_le_iff.mpr ⟨h1, h2⟩
-  exact (tendsto_iff_norm_sub_tendsto_zero).mpr hnorm
+  refine (tendsto_iff_norm_sub_tendsto_zero).mpr ?_
+  refine squeeze_zero_norm (fun j => ?_) tendsto_one_div_add_atTop_nhds_zero_nat
+  have h1 : diskArea g (w j).map - diskArea g v.1.map ≤ 1 / ((j : ℝ) + 1) :=
+    sub_le_iff_le_add'.mpr (hub j)
+  have h2 : diskArea g v.1.map - diskArea g (w j).map ≤ 1 / ((j : ℝ) + 1) :=
+    (sub_nonpos.mpr (hlow j)).trans (one_div_nonneg.mpr (Nat.cast_add_one_pos j).le)
+  rw [norm_norm, Real.norm_eq_abs]
+  exact abs_sub_le_iff.mpr ⟨h1, h2⟩
 
 omit [FiniteDimensional ℝ E] hT2 hCompact hBoundary hSigma in
 theorem smoothDiskDensityAt_iff_areaUpperApproximation_of_minimizingDiskCompetitor
@@ -73,7 +71,7 @@ theorem smoothDiskDensityAt_iff_areaUpperApproximation_of_minimizingDiskCompetit
     obtain ⟨j, hj⟩ := (ht.eventually (Metric.ball_mem_nhds _ hepsilon)).exists
     refine ⟨w j, hw j, ?_⟩
     rw [Real.dist_eq] at hj
-    linarith [(abs_lt.mp hj).2]
+    exact le_of_lt (sub_lt_iff_lt_add'.mp (abs_lt.mp hj).2)
   · intro h
     exact exists_smoothDisk_sequence_tendsto_area_of_minimizingDiskCompetitor g γ v h hmin
 
@@ -113,9 +111,10 @@ theorem diskArea_eq_leastArea_of_minimizingSmoothDisk_and_areaUpperApproximation
         leastArea g γ.toContinuousLoop hctr (γ.isLipschitz g) := by
       apply le_csInf (competitorAreas_nonempty g γ.toContinuousLoop hctr (γ.isLipschitz g))
       rintro _ ⟨v, rfl⟩
-      obtain ⟨w, hw, hle⟩ := hupper v (epsilon / 2) (by linarith)
-      linarith [hmin w hw]
-    linarith
+      obtain ⟨w, hw, hle⟩ := hupper v (epsilon / 2) (half_pos hepsilon)
+      exact sub_le_iff_le_add.mpr
+        ((hmin w hw).trans (hle.trans (add_le_add le_rfl (half_le_self hepsilon.le))))
+    exact sub_le_iff_le_add.mp hbound
   · obtain ⟨ulip, hulip⟩ := u.exists_lipschitz g
     have htracelip : ∀ theta, ulip.map (diskBoundary theta) =
         γ.toContinuousLoop (sigma.map theta) := by
@@ -154,7 +153,7 @@ theorem not_plateauDiskDensityAreaUpperApproximation_chordLengthLoop :
     ¬ PlateauDiskDensityAreaUpperApproximation (I := 𝓘(ℝ, ℝ)) (Q := ℝ)
         (Geometry.standardEuclideanMetric ℝ) chordLengthLoop := by
   intro h
-  obtain ⟨w, hw, -⟩ := h chordLengthDiskCompetitor 1 (by norm_num)
+  obtain ⟨w, hw, -⟩ := h chordLengthDiskCompetitor 1 one_pos
   exact not_contMDiff_loopLift_chordLengthLoop
     ((SmoothDisk.contMDiff_trace w).congr fun t =>
       (hw (t : Surgery.Topology.Circle)).symm)
@@ -195,9 +194,10 @@ theorem diskArea_eq_leastArea_of_minimizingSmoothDisk_of_areaUpperApproximation
       apply le_csInf (Width.competitorAreas_nonempty g γ.toContinuousLoop hctr
         (γ.isLipschitz g))
       rintro _ ⟨v, rfl⟩
-      obtain ⟨w, hw, hle⟩ := hupper v (epsilon / 2) (by linarith)
-      linarith [hmin w hw]
-    linarith
+      obtain ⟨w, hw, hle⟩ := hupper v (epsilon / 2) (half_pos hepsilon)
+      exact sub_le_iff_le_add.mpr
+        ((hmin w hw).trans (hle.trans (add_le_add le_rfl (half_le_self hepsilon.le))))
+    exact sub_le_iff_le_add.mp hbound
   · obtain ⟨ulip, hulip⟩ := u.exists_lipschitz g
     have htracelip : ∀ theta, ulip.map (Width.diskBoundary theta) =
         γ.toContinuousLoop (sigma.map theta) := by

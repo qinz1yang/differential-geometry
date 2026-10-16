@@ -82,24 +82,28 @@ theorem exists_rechoose_β₂_V4C (la₀ : ClosedLaterV4 D T st) {β₂ : ℝ} (
   set E := la₀.circle.E
   set δ := la₀.circle.δ
   set γc := la₀.circle.γc
-  have hγc := la₀.γc_pos
+  have hγc : 0 < γc := la₀.γc_pos
   have hcu := T.circleUp_pos st β₃ θs θe θ₂
   obtain ⟨βc, hβc, hβcl⟩ := exists_pos_lt_V4C
-    (lt_min (lt_min (show 0 < γc / 1000 by positivity) hcu) (show 0 < β₂ / 3 by positivity))
+    (lt_min (lt_min (div_pos hγc (by norm_num : (0 : ℝ) < 1000)) hcu)
+      (div_pos hβ₂ (by norm_num : (0 : ℝ) < 3)))
   let ci : ClosedCircleRequestsV2 := ⟨θs, θe, θ₂, γ, E, δ, γc, βc⟩
   obtain ⟨Δ, hΔ⟩ : ∃ x, max (10 ^ 6) (max (100 / β₂) (T.ΔLow st ci β₃ β₂)) < x :=
     ⟨_, lt_add_one _⟩
   have hΔpos : 0 < Δ := lt_of_lt_of_le (by norm_num) ((le_max_left _ _).trans hΔ.le)
   let ex : ClosedExclusions := ⟨β₃, β₂, Δ⟩
   have heu := T.errorsUp_pos st ci ex
-  have hLpos : 0 < closedLongLength ex := by unfold closedLongLength; positivity
-  have hθe := la₀.θe_pos
+  have hLpos : 0 < closedLongLength ex := by
+    unfold closedLongLength
+    exact mul_pos (by norm_num) hΔpos
+  have hθe : 0 < θe := la₀.θe_pos
   have hqb : 0 < min (min (θe ^ 2 / 10 ^ 8) (1 / (1000 * closedLongLength ex)))
       (T.errorsUp st ci ex) :=
-    lt_min (lt_min (by positivity) (by positivity)) heu
+    lt_min (lt_min (div_pos (pow_pos hθe 2) (by norm_num))
+      (div_pos one_pos (mul_pos (by norm_num) hLpos))) heu
   obtain ⟨qe, hqe, hqel⟩ := exists_pos_lt_V4C hqb
   obtain ⟨qs, hqs, hqsl⟩ := exists_pos_lt_V4C hqb
-  obtain ⟨ve, hve, hvel⟩ := exists_pos_lt_V4C (lt_min (show 0 < θe / 100 by positivity) heu)
+  obtain ⟨ve, hve, hvel⟩ := exists_pos_lt_V4C (lt_min (div_pos hθe (by norm_num : (0 : ℝ) < 100)) heu)
   obtain ⟨ε, hε, hεl⟩ := exists_pos_lt_V4C heu
   obtain ⟨ζ, hζ, hζl⟩ := exists_pos_lt_V4C heu
   obtain ⟨e₀, he₀, he₀l⟩ := exists_pos_lt_V4C
@@ -109,7 +113,7 @@ theorem exists_rechoose_β₂_V4C (la₀ : ClosedLaterV4 D T st) {β₂ : ℝ} (
   have hsu := T.sectionUp_pos st ci ex co
   obtain ⟨τ, hτ, hτl⟩ := exists_pos_lt_V4C
     (lt_min (lt_min (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num) hsu)
-      (show 0 < β₂ / (4 * Δ) by positivity))
+      (div_pos hβ₂ (mul_pos (by norm_num : (0 : ℝ) < 4) hΔpos)))
   obtain ⟨μ, hμ, hμl⟩ := exists_pos_lt_V4C
     (lt_min (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num) hsu)
   let bd : ClosedBorderV2 := ⟨τ, μ⟩
@@ -120,28 +124,36 @@ theorem exists_rechoose_β₂_V4C (la₀ : ClosedLaterV4 D T st) {β₂ : ℝ} (
     (lt_min hW (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num))
   let wk : ClosedWeakV2 := ⟨b', s'⟩
   obtain ⟨s, hs, hsl⟩ := exists_pos_lt_V4C
-    (lt_min (show 0 < 1 / 10 ^ 5 * min b' s' by have := lt_min hb' hs'; positivity)
+    (lt_min (mul_pos (by norm_num : (0 : ℝ) < 1 / 10 ^ 5) (lt_min hb' hs'))
       (T.endpointUp_pos st ci ex co bd wk))
   obtain ⟨σ, hσ, hσl⟩ := exists_pos_lt_V4C
     (lt_min (T.σcolUp_pos st ci ex co bd wk s) one_pos)
   let er : ClosedErrorsV2 := ⟨co, bd, wk, s, σ⟩
   set Cρ := closedScaleConstantV4 D T st with hCρ
   have hCρpos : 0 < Cρ := by
-    have := D.bcut_pos
-    have := D.one_le_L₀
-    have := T.Nb_nonneg st
-    have := T.cw_nonneg st
-    have := st.Sig_pos 0
+    have hb := D.bcut_pos
+    have hL := D.one_le_L₀
+    have hN := T.Nb_nonneg st
+    have hc := T.cw_nonneg st
+    have hS := st.Sig_pos 0
     rw [hCρ]
     unfold closedScaleConstantV4
-    positivity
+    have h1 : (0 : ℝ) < D.L₀ + 1 :=
+      add_pos_of_nonneg_of_pos (le_trans zero_le_one hL) zero_lt_one
+    have h2 : (0 : ℝ) < 1 + D.bcut + T.Nb st * T.cw st / st.Sig 0 :=
+      add_pos_of_pos_of_nonneg (add_pos one_pos hb)
+        (div_nonneg (mul_nonneg hN hc) (le_of_lt hS))
+    exact mul_pos (mul_pos (by norm_num) h1) h2
   obtain ⟨Λ, hΛ, hΛl⟩ := exists_pos_lt_V4C (show 0 < min (T.scaleUp st ci ex er)
       (min (1 / 10 ^ 5 / closedLongLength ex) (min (1 / 10 ^ 8 / (100 * Δ))
         (min (1 / 10 ^ 6 / (Cρ * Δ)) (min (st.e 0 / (1000 * D.C 0) / Δ)
           (min (1 / (100 * (2 * 10 ^ 6) * Δ)) (s' / (10 ^ 8 * Δ ^ 2))))))) by
-    have := hC 0; have := he 0
-    exact lt_min (T.scaleUp_pos st ci ex er) (lt_min (by positivity) (lt_min (by positivity)
-      (lt_min (by positivity) (lt_min (by positivity) (lt_min (by positivity) (by positivity)))))))
+    exact lt_min (T.scaleUp_pos st ci ex er) (lt_min (div_pos (by norm_num) hLpos)
+      (lt_min (div_pos (by norm_num) (mul_pos (by norm_num) hΔpos))
+      (lt_min (div_pos (by norm_num) (mul_pos hCρpos hΔpos))
+      (lt_min (div_pos (div_pos (he 0) (mul_pos (by norm_num) (hC 0))) hΔpos)
+      (lt_min (div_pos one_pos (mul_pos (mul_pos (by norm_num) (by norm_num)) hΔpos))
+        (div_pos hs' (mul_pos (by norm_num) (pow_pos hΔpos 2)))))))))
   simp only [lt_min_iff] at hΛl
   obtain ⟨hΛ1, hΛ2, hΛ3, hΛ4, hΛ5, hΛ6, hΛ7⟩ := hΛl
   obtain ⟨w, hw, hwl⟩ := exists_pos_lt_V4C (lt_min (T.wUp_pos st ci ex er Λ)
@@ -179,28 +191,27 @@ theorem exists_rechoose_β₂_V4C (la₀ : ClosedLaterV4 D T st) {β₂ : ℝ} (
     H_gt := ?_
     edpβ_pos := by norm_num, edpβ_lt := by norm_num
     edpH_pos := by norm_num, edpH_lt := by norm_num }, rfl, rfl, rfl⟩
-  · have h := (lt_div_iff₀ (show 0 < 4 * Δ by positivity)).mp (lt_min_iff.mp hτl).2
+  · have h := (lt_div_iff₀ (mul_pos (by norm_num) hΔpos)).mp (lt_min_iff.mp hτl).2
     change 4 * τ * Δ < β₂
-    calc 4 * τ * Δ = τ * (4 * Δ) := by ring
+    calc 4 * τ * Δ = τ * (4 * Δ) := by rw [mul_comm 4 τ, mul_assoc]
       _ < β₂ := h
   · have h := (lt_div_iff₀ hLpos).mp hΛ2
     change closedLongLength ex * Λ < 1 / 10 ^ 5
     rwa [mul_comm]
-  · have h := (lt_div_iff₀ (show 0 < 100 * Δ by positivity)).mp hΛ3
+  · have h := (lt_div_iff₀ (mul_pos (by norm_num) hΔpos)).mp hΛ3
     change 100 * Δ * Λ < 1 / 10 ^ 8
     rwa [mul_comm]
-  · have h := (lt_div_iff₀ (show 0 < Cρ * Δ by positivity)).mp hΛ4
+  · have h := (lt_div_iff₀ (mul_pos hCρpos hΔpos)).mp hΛ4
     change Cρ * Δ * Λ < 1 / 10 ^ 6
     rwa [mul_comm]
   · have h := (lt_div_iff₀ hΔpos).mp hΛ5
     change Δ * Λ < st.e 0 / (1000 * D.C 0)
     rwa [mul_comm]
-  · have h := (lt_div_iff₀ (show 0 < 100 * (2 * 10 ^ 6) * Δ by positivity)).mp hΛ6
+  · have h := (lt_div_iff₀ (mul_pos (mul_pos (by norm_num) (by norm_num)) hΔpos)).mp hΛ6
     change 100 * (2 * 10 ^ 6) * Δ * Λ < 1
     rwa [mul_comm]
   · intro α hα
-    have := hα₀ α ((le_max_right _ _).trans hα)
-    linarith
+    exact lt_of_lt_of_le (lt_add_one _) (hα₀ α ((le_max_right _ _).trans hα))
 
 /-- **The `β₂` bound reads no value after the prefix**: two later choices with the same `β₃` and
 the same circle prefix have the same `β₂` bound (in particular it does not read `β_c`). -/

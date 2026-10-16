@@ -434,11 +434,13 @@ theorem hgapJF_locC_of_producers_P6FC {P : OrientedThreeStage.{u}} {g : P.Metric
   obtain ⟨Phi, hPhi, hphi⟩ :=
     Perelman.exists_admissiblePinchingFunction_phiAlmostNonnegative_of_fixedHamiltonIveyRegion.{u}
       (a₀ := 1) one_pos
-  have hT₀' : ∀ n, Classical.choose (diagonalPack_nom_CXKN (H := F.tower.history) records
+  have hNatAddOne : ∀ n : ℕ, 0 < (n : ℝ) + 1 := fun n =>
+    add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) one_pos
+  have hpack := diagonalPack_nom_CXKN (H := F.tower.history) records
       (fun n => 1 / ((n : ℝ) + 1) ^ 2) (fun n => (n : ℝ) + 1) (fun n => 1 / ((n : ℝ) + 1))
-      (fun n => 1 / ((n : ℝ) + 1)) (fun n => n + 2) (fun n => ⟨by positivity, le_rfl⟩)
-      (fun n => by positivity) (fun n => by positivity) ha₀ (fun _ => 0) hP5L hδq hanti) n ≤
-      T₀ n := fun n => by
+      (fun n => 1 / ((n : ℝ) + 1)) (fun n => n + 2) (fun n => ⟨div_pos one_pos (pow_pos (hNatAddOne n) 2), le_rfl⟩)
+      (fun n => div_pos one_pos (hNatAddOne n)) (fun n => div_pos one_pos (hNatAddOne n)) ha₀ (fun _ => 0) hP5L hδq hanti
+  have hT₀' : ∀ n, Classical.choose hpack n ≤ T₀ n := fun n => by
     have h := hT₀ n
     unfold lateThrJF_P6WR2 at h
     simp only [eq_true ha₀, dite_true] at h
@@ -452,10 +454,7 @@ theorem hgapJF_locC_of_producers_P6FC {P : OrientedThreeStage.{u}} {g : P.Metric
     hroom hball hdistσ hfin hlt
   -- D-7：records / J4 / J5 / J8 取 KNOM 的一次 `choose_spec`（固定档 ζ = δ₀ = 1/(n+1)、Rn = n+1、m₀ = n+2）
   obtain ⟨p, recordsK, hcan, hδ, hacc, hrad, hord, -, hJ8, -, -, -⟩ :=
-    Classical.choose_spec (diagonalPack_nom_CXKN (H := F.tower.history) records
-      (fun n => 1 / ((n : ℝ) + 1) ^ 2) (fun n => (n : ℝ) + 1) (fun n => 1 / ((n : ℝ) + 1))
-      (fun n => 1 / ((n : ℝ) + 1)) (fun n => n + 2) (fun n => ⟨by positivity, le_rfl⟩)
-      (fun n => by positivity) (fun n => by positivity) ha₀ (fun _ => 0) hP5L hδq hanti) T₀ hT₀' ind
+    Classical.choose_spec hpack T₀ hT₀' ind
   obtain ⟨hJ6, hCWS⟩ := hK p recordsK hcan hδ hacc hrad hord hJ8
   obtain ⟨κd, hκd, hvolO⟩ :=
     hJ11F A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm
@@ -478,11 +477,10 @@ theorem hgapJF_locC_of_producers_P6FC {P : OrientedThreeStage.{u}} {g : P.Metric
     intro T hT
     filter_upwards [hwin T hT] with n hn
     intro v _ hv x
-    exact ⟨0 + (v : ℝ), by linarith only [h1 n, hn, hv], hpin n v x⟩
-  have hR1 : ∀ n, 1 ≤ R n := fun n => by
-    have := hRr n
-    have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-    linarith only [hRr n, this]
+    exact ⟨0 + (v : ℝ), by simpa only [zero_add] using (h1 n).trans (hn.trans hv),
+      hpin n v x⟩
+  have hR1 : ∀ n, 1 ≤ R n := fun n =>
+    (le_add_of_nonneg_left (Nat.cast_nonneg n)).trans (hRr n)
   have hRr1 : Tendsto (fun n => R n * (fun _ : ℕ => (1 : ℝ)) n ^ 2) atTop atTop := by
     simp only [one_pow, mul_one]
     exact tendsto_atTop_mono hRr (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
@@ -490,8 +488,8 @@ theorem hgapJF_locC_of_producers_P6FC {P : OrientedThreeStage.{u}} {g : P.Metric
     intro T hT
     filter_upwards [hwin T hT] with n hn
     have ha1 : (1 : ℝ) ≤ (σ n : ℝ) - T / R n := (h1 n).trans hn
-    calc (1 : ℝ) ≤ R n * 1 := by linarith only [hR1 n]
-      _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (by linarith only [hR1 n])
+    calc (1 : ℝ) ≤ R n * 1 := by simpa only [mul_one] using hR1 n
+      _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (hRpos n).le
   -- event `hclosG` ⇐ J16 `hscalU` + first exit（同 jointD）
   have hclosG := hclosG_of_firstExit_P6M4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
     (fun _ => 1) hL hsm hclock hRr1 hwin hlateR le_rfl hpin hJ16
@@ -502,18 +500,17 @@ theorem hgapJF_locC_of_producers_P6FC {P : OrientedThreeStage.{u}} {g : P.Metric
     rw [RetainedCoreHistory.neckRadius_rescale_inv_sq_P6X (hc n) q]
     have hcT : c n * (Tn n : ℝ) = (Tno n : ℝ) := by
       change c n * ((Tno n : ℝ) / c n) = (Tno n : ℝ)
-      have hcne : c n ≠ 0 := (hc n).ne'
-      field_simp
+      exact mul_div_cancel₀ _ (hc n).ne'
     rw [hcT]
     exact mul_le_mul_of_nonneg_left (le_max_right _ _) (hc n).le
   have htimeT : ∀ n, 2 * (1 : ℝ) ^ 2 < (Tn n : ℝ) := by
     intro n
-    have h2 := htime n
-    have hcn := hc n
     change 2 * (1 : ℝ) ^ 2 < (Tno n : ℝ) / c n
-    rw [lt_div_iff₀ hcn]
+    apply (lt_div_iff₀ (hc n)).2
     change 2 * (1 : ℝ) ^ 2 * (r n ^ 2) < (Tno n : ℝ)
-    linarith only [h2]
+    simpa only [one_pow, mul_one] using htime n
+  have hT₀K : ∀ n, max 1 (T₀ n / c n) ≤ (aSeed n : ℝ) := fun n =>
+    max_le (h1 n) ((div_le_iff₀ (hc n)).2 (by simpa only [mul_comm] using hT₀l n))
   have hdistC := hdistC_final_of_scaleK_P6FQ (K := K) σ y R hfin hRpos (fun n => (hlt n).le) Tn
     aSeed haT hsT has pT seedTrace L hL hroom htimeT hsm hclock hwin
     (fun n i => (records (ind n) i).rescale_P6M (c n) (hc n)) (fun n => div_pos ha₀ (hc n))
@@ -521,7 +518,7 @@ theorem hgapJF_locC_of_producers_P6FC {P : OrientedThreeStage.{u}} {g : P.Metric
     (fun n => (Ho n).recordsKRescale_P6X3 (hc n) (recordsK n))
     (fun n => (Ho n).hcanK_rescale_P6X3 (hc n) (recordsK n) (hcan n)) hacc hrad hord
     (fun n => (Ho n).hscaleK_rescale_P6X3 (hc n) (recordsK n) (hJ6 n)) hRQ
-    (fun n => max_le (h1 n) (by rw [div_le_iff₀ (hc n)]; linarith only [hT₀l n]))
+    hT₀K
   refine ⟨Ctime₀, Phi, fun n => c n * max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹,
     fun n => max 1 (T₀ n / c n), fun n => (p n).rescale_P6N (c n) (hc n),
     fun n => q.rescale_P6N (c n) (hc n), fun n => (Ho n).recordsKRescale_P6X3 (hc n) (recordsK n),
@@ -544,7 +541,7 @@ theorem hgapJF_locC_of_producers_P6FC {P : OrientedThreeStage.{u}} {g : P.Metric
       (fun hK' => GC.LongTime.Ch11.finalSlabDerivT_of_supply_P6KT hTD le_rfl (ind n)
         (fun _ ht0 htK => GC.LongTime.Ch11.ceil_of_antitone_P6KT2 hanti
           (fun t ht => q.neckRadius_pos t ht) (le_max_right _ _) ht0 htK.le) hK') hK,
-    fun n => max_le (h1 n) (by rw [div_le_iff₀ (hc n)]; linarith only [hT₀l n]),
+    hT₀K,
     hCWS, ⟨κd, hκd, hvolK_of_orig_P6CK (Ho := Ho) (c := c) hc σ y R hRpos hvolO⟩,
     ⟨1, one_pos, hpinL⟩, hdistC, ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩, hclosG, hclosGF⟩
 
@@ -961,11 +958,11 @@ theorem hgapJF8_locC_of_producers_P6FC {P : OrientedThreeStage.{u}} {g : P.Metri
       (a₀ := 1) one_pos
   have hNatAddOne : ∀ n : ℕ, 0 < (n : ℝ) + 1 := fun n =>
     add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) one_pos
-  have hT₀' : ∀ n, Classical.choose (diagonalPack_nom_CXKN (H := F.tower.history) records
+  have hpack := diagonalPack_nom_CXKN (H := F.tower.history) records
       (fun n => 1 / ((n : ℝ) + 1) ^ 2) (fun n => (n : ℝ) + 1) (fun n => 1 / ((n : ℝ) + 1))
       (fun n => 1 / ((n : ℝ) + 1)) (fun n => n + 2) (fun n => ⟨div_pos one_pos (pow_pos (hNatAddOne n) 2), le_rfl⟩)
-      (fun n => div_pos one_pos (hNatAddOne n)) (fun n => div_pos one_pos (hNatAddOne n)) ha₀ (fun _ => 0) hP5L hδq hanti) n ≤
-      T₀ n := fun n => by
+      (fun n => div_pos one_pos (hNatAddOne n)) (fun n => div_pos one_pos (hNatAddOne n)) ha₀ (fun _ => 0) hP5L hδq hanti
+  have hT₀' : ∀ n, Classical.choose hpack n ≤ T₀ n := fun n => by
     have h := hT₀ n
     rw [lateThrJF_P6WR2, dif_pos ha₀] at h
     exact h
@@ -978,10 +975,7 @@ theorem hgapJF8_locC_of_producers_P6FC {P : OrientedThreeStage.{u}} {g : P.Metri
     hroom hball hdistσ hfin hlt
   -- D-7：records / J4 / J5 / J8 取 KNOM 的一次 `choose_spec`（固定档 ζ = δ₀ = 1/(n+1)、Rn = n+1、m₀ = n+2）
   obtain ⟨p, recordsK, hcan, hδ, hacc, hrad, hord, -, hJ8, -, -, -⟩ :=
-    Classical.choose_spec (diagonalPack_nom_CXKN (H := F.tower.history) records
-      (fun n => 1 / ((n : ℝ) + 1) ^ 2) (fun n => (n : ℝ) + 1) (fun n => 1 / ((n : ℝ) + 1))
-      (fun n => 1 / ((n : ℝ) + 1)) (fun n => n + 2) (fun n => ⟨div_pos one_pos (pow_pos (hNatAddOne n) 2), le_rfl⟩)
-      (fun n => div_pos one_pos (hNatAddOne n)) (fun n => div_pos one_pos (hNatAddOne n)) ha₀ (fun _ => 0) hP5L hδq hanti) T₀ hT₀' ind
+    Classical.choose_spec hpack T₀ hT₀' ind
   obtain ⟨hJ6, hCWS⟩ := hK p recordsK hcan hδ hacc hrad hord hJ8
   obtain ⟨κd, hκd, hvolO⟩ :=
     hJ11F8 A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm

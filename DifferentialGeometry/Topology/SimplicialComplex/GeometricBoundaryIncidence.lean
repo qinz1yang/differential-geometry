@@ -16,7 +16,7 @@ private theorem faceEulerChar_link_eq_zero_of_card_bound {ι : Type*} [Decidable
     have ht' := (Set.toFinite (link K s).faces).mem_toFinset.mp ht
     have hle := card_add_card_le_of_mem_link K hd ht'
     have hpos := Finset.card_pos.mpr ht'.1
-    omega
+    exact absurd hle (not_le.mpr (lt_add_of_pos_right s.card hpos))
   simp only [faceEulerChar, he, Finset.sum_empty]
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -32,19 +32,19 @@ theorem boundaryFace_card_lt_of_geometric_pair {d : ℕ}
   classical
   have hle := hd s (hLK hs)
   by_contra hnot
-  have hc : s.card = d := by omega
+  have hc : s.card = d := Nat.le_antisymm hle (Nat.le_of_not_lt hnot)
   have hzero := faceEulerChar_link_eq_zero_of_card_bound K.toPreAbstractSimplicialComplex s
     (fun t ht => (hd t ht).trans_eq hc.symm)
   have hone := faceLink_values_of_geometric_boundary hLK e hboundary (hLK hs)
   rw [ite_eq_left hs] at hone
-  omega
+  exact absurd (hone.symm.trans hzero) (by decide)
 
 
 theorem boundaryFace_card_le_of_geometric_pair {s : Finset E} (hs : s ∈ L.faces) :
     s.card ≤ n := by
   have hlt := boundaryFace_card_lt_of_geometric_pair hLK e hboundary
     (fun t ht => face_card_le_of_manifold_homeomorph (n := n) K e t ht) hs
-  omega
+  exact Nat.lt_succ_iff.mp hlt
 
 end DifferentialGeometry.Topology.SimplicialComplex
 
@@ -73,9 +73,14 @@ theorem triangle_cofaces_of_geometric_boundary {s : Finset E}
     mul_zero, zero_add, pow_one, neg_neg, one_mul] at hEuler
   rw [card_facesOfCard_link K.toPreAbstractSimplicialComplex s 1 (by decide), hcard] at hEuler
   have hvalue := faceLink_values_of_geometric_boundary hLK e hboundary hsK
-  norm_num [hcard] at hvalue
   rw [hEuler] at hvalue
-  split_ifs at hvalue ⊢ <;> exact_mod_cast hvalue
+  by_cases hL : s ∈ L.faces
+  · rw [ite_eq_left hL] at hvalue ⊢
+    exact Nat.cast_injective hvalue
+  · rw [ite_eq_right hL] at hvalue ⊢
+    rw [hcard] at hvalue
+    norm_num at hvalue
+    exact Nat.cast_injective hvalue
 
 open Classical in
 theorem edgeLink_values_of_geometric_boundary {s : Finset E}
@@ -84,7 +89,12 @@ theorem edgeLink_values_of_geometric_boundary {s : Finset E}
   classical
   obtain ⟨hsK, hcard⟩ := (mem_facesOfCard K.toPreAbstractSimplicialComplex).mp hs
   have hvalue := faceLink_values_of_geometric_boundary hLK e hboundary hsK
-  simpa only [hcard, Nat.reduceSub, pow_one, pow_succ, pow_zero, one_mul,
-    neg_mul_neg, sub_self] using hvalue
+  by_cases hL : s ∈ L.faces
+  · rw [ite_eq_left hL] at hvalue ⊢
+    exact hvalue
+  · rw [ite_eq_right hL] at hvalue ⊢
+    rw [hcard] at hvalue
+    norm_num at hvalue
+    exact hvalue
 
 end DifferentialGeometry.Topology.SimplicialComplex

@@ -120,10 +120,17 @@ theorem gaf02_first_stage_hnear_GAF5 (Kj : ℕ) {ν : ℝ} (hν : 0 < ν) (hν1 
               ∀ a : CGPMarkerIndex P.toLocalChartFamily,
                 ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ q / 16 →
                 blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a) (Pst z) = 0 := by
-  obtain ⟨θ, Ξ, hnear, -⟩ := gaf01_row_nearest_GAF3 Kj
-  refine ⟨θ, Ξ, (hnear 0).1, fun Γ sg eg hΓ hΓ1 hθΓ hsg hsgΓ hsgC hsgΞ heg heg1 hegΓ => ?_⟩
-  have hst := (hnear 0).2.2 Γ hΓ hθΓ
-  obtain ⟨hΞ, -, hmain⟩ := hst
+  have hmods := gaf01_row_nearest_GAF3 Kj
+  let θ : Fin 3 → ℝ := Classical.choose hmods
+  have hmods₁ := Classical.choose_spec hmods
+  let Ξ : Fin 3 → ℝ → ℝ := Classical.choose hmods₁
+  have hmods₂ := Classical.choose_spec hmods₁
+  have hnear := hmods₂.1
+  have h0 := hnear 0
+  refine ⟨θ, Ξ, h0.1, fun Γ sg eg hΓ hΓ1 hθΓ hsg hsgΓ hsgC hsgΞ heg heg1 hegΓ => ?_⟩
+  have hst := h0.2.2 Γ hΓ hθΓ
+  have hΞ := hst.1
+  have hmain := hst.2.2
   have hmo : 128 * (Ξ 0 Γ)⁻¹ * sg ≤ 1 / 5 := by
     have h1 : 128 * (Ξ 0 Γ)⁻¹ * sg ≤ 128 * (Ξ 0 Γ)⁻¹ * (Ξ 0 Γ / 640) :=
       mul_le_mul_of_nonneg_left hsgΞ
@@ -132,8 +139,26 @@ theorem gaf02_first_stage_hnear_GAF5 (Kj : ℕ) {ν : ℝ} (hν : 0 < ν) (hν1 
       rw [← mul_div_assoc, mul_assoc, inv_mul_cancel₀ (ne_of_gt hΞ), mul_one]
       norm_num
     exact h1.trans_eq h2
-  obtain ⟨σ, hσ, hσ1, η₂, γ₀, ηc, θt, hη₂, hγ₀, hηc, hθt, hθt1, hrow⟩ :=
-    fc27_first_test_pp_GAF5 hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ hν hν1
+  have hfc := fc27_first_test_pp_GAF5 hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ hν hν1
+  let σ : ℝ := Classical.choose hfc
+  have hfc₁ := Classical.choose_spec hfc
+  have hσ := hfc₁.1
+  have hσ1 := hfc₁.2.1
+  have hfc₂ := hfc₁.2.2
+  let η₂ : ℝ := Classical.choose hfc₂
+  have hfc₃ := Classical.choose_spec hfc₂
+  let γ₀ : ℝ := Classical.choose hfc₃
+  have hfc₄ := Classical.choose_spec hfc₃
+  let ηc : ℝ := Classical.choose hfc₄
+  have hfc₅ := Classical.choose_spec hfc₄
+  let θt : ℝ := Classical.choose hfc₅
+  have hfc₆ := Classical.choose_spec hfc₅
+  have hη₂ := hfc₆.1
+  have hγ₀ := hfc₆.2.1
+  have hηc := hfc₆.2.2.1
+  have hθt := hfc₆.2.2.2.1
+  have hθt1 := hfc₆.2.2.2.2.1
+  have hrow := hfc₆.2.2.2.2.2
   refine ⟨σ, hσ, hσ1, η₂, γ₀, ηc, θt, hη₂, hγ₀, hηc, hθt, hθt1, fun Δ hΔ => ?_⟩
   obtain ⟨η₁, hη₁, h⟩ := hrow Δ hΔ
   refine ⟨η₁, hη₁, ?_⟩
@@ -142,18 +167,26 @@ theorem gaf02_first_stage_hnear_GAF5 (Kj : ℕ) {ν : ℝ} (hν : 0 < ν) (hν1 
     h26 h27 h28 h29 h30 h31 sel hsel
   have hP := h P h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22
     h23 h24 h25 h26 h27 h28 h29 h30 h31
-  obtain ⟨plane, hdimQ, hcloud, -, hpp⟩ := hP
+  let plane := Classical.choose hP
+  have hP₁ := Classical.choose_spec hP
+  have hdimQ := hP₁.1
+  have hcloud := hP₁.2.1
+  have hpp := hP₁.2.2.2
   have hΔ1 : 1 ≤ Δ := (show (1 : ℝ) ≤ 1200 by norm_num).trans hΔ
   have ha := hmain X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     P h1 hΔ1 h2 h3 (h6.le.trans (by norm_num)) h4 sel hsel sg hsg hsgΞ plane
     (fun x hx => (hdimQ x hx).1)
     (hcloud sel hsel)
-  obtain ⟨a, hsm, hpt⟩ := ha
+  let a := Classical.choose ha
+  have ha₁ := Classical.choose_spec ha
+  have hsm := ha₁.1
+  have hpt := ha₁.2
   have hproj := stage_projection_of_nearest_GAF3 (gafStageQ P.toLocalChartFamily P.zero 0)
     (gafCloud P.toLocalChartFamily P.zero 0) (fun x => sg * ρ (sel x)) plane a
     (fun x hx => gafCloud_subset_gafStageQ P.toLocalChartFamily P.zero 0 hx)
     (fun x hx => (hdimQ x hx).2) hsm
-    (fun x hx z hz => ⟨(hpt x hx z hz).1, (hpt x hx z hz).2.1, (hpt x hx z hz).2.2.1⟩)
+    (fun x hx z hz => let hpt' := hpt x hx z hz
+      ⟨hpt'.1, hpt'.2.1, hpt'.2.2.1⟩)
   have hnr := gafStage_hnear_GAF4 P.toLocalChartPackets hΔ1 h1 h4 0 sel hsel hsg hΞ hmo plane hpp
     a (fun x hx z hz => (hpt x hx z hz).2.2.2)
   exact ⟨plane, _, hdimQ, hproj.1, hproj.2.1, hproj.2.2, hnr⟩

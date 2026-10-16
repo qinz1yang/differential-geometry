@@ -164,7 +164,7 @@ theorem parabolic_nondivergence_interior_schauder_estimate_in_euclideanChart_of_
           parabolicNondivergenceOperator aext bext cext chartU p :=
         parabolicNondivergenceOperator_congr_of_eqOn_open
           hUrealize aext bext cext (fun t x ↦ u t x) chartU hpU
-            (by simpa only [Urealize, chartU] using hrealize)
+            hrealize
       _ = parabolicNondivergenceOperatorInEuclideanChart (I := I)
           g V chartCenter intrinsicU p := by
         exact parabolicNondivergenceOperator_coefficientExtension_eq
@@ -183,42 +183,42 @@ theorem parabolic_nondivergence_interior_schauder_estimate_in_euclideanChart_of_
       funext p
       exact hsourceEq p.2
     rw [hfun]
-    simpa only [Qlocal] using hsourceHolder
+    exact hsourceHolder
   have hsourceNorm' : ∀ p, p ∈ Qlocal →
       ‖parabolicNondivergenceOperator aext bext cext
         (fun t x ↦ u t x) p‖ ≤ Bsource := by
     intro p hp
     rw [hsourceEq hp]
-    exact hsourceNorm p (by simpa only [Qlocal] using hp)
+    exact hsourceNorm p hp
   have hbLocal : ∀ i, HolderWith (Kb i) alpha
       (Qlocal.domRestrict (bext i)) := by
     intro i
     exact ((HolderWith.restrict_iff.mp
-      (by simpa only [Qglobal, bext] using hb i)).mono hQlocalQglobal).holderWith
+      (hb i)).mono hQlocalQglobal).holderWith
   have hcLocal : HolderWith Kc alpha (Qlocal.domRestrict cext) :=
     ((HolderWith.restrict_iff.mp
-      (by simpa only [Qglobal, cext] using hc)).mono hQlocalQglobal).holderWith
+      (hc)).mono hQlocalQglobal).holderWith
   have hbNormLocal : ∀ i p, p ∈ Qlocal → ‖bext i p‖ ≤ Bb i := by
     intro i p hp
-    exact hbNorm i p (by simpa only [Qglobal] using hQlocalQglobal hp)
+    exact hbNorm i p (hQlocalQglobal hp)
   have hcNormLocal : ∀ p, p ∈ Qlocal → ‖cext p‖ ≤ Bc := by
     intro p hp
-    exact hcNorm p (by simpa only [Qglobal] using hQlocalQglobal hp)
+    exact hcNorm p (hQlocalQglobal hp)
   have hestimate :=
     nondivergence_ball_schauder_estimate_of_local_source_bounds_of_small_defect
       halpha0 halpha1 haTime hat₀ ht₀t₁ ht₁b hbT hTS center hr hrR
       aext p0 hA bext cext u dtimeU du d2u huTime hu hdu huCont
-      (by simpa only [Qlocal] using hsourceHolder')
-      (by simpa only [Qlocal] using hsourceNorm')
+      hsourceHolder'
+      hsourceNorm'
       Kb Bb A Ka omega
-      (by simpa only [Qlocal] using hbLocal)
-      (by simpa only [Qlocal] using hcLocal)
-      (by simpa only [Qlocal] using hbNormLocal)
-      (by simpa only [Qlocal] using hcNormLocal)
-      (by simpa only [aext] using ha) (by simpa only [aext] using homega)
-      (by simpa only [aext] using haNorm) huHolder hdtimeUHolder hduHolder
+      hbLocal
+      hcLocal
+      hbNormLocal
+      hcNormLocal
+      ha homega
+      haNorm huHolder hdtimeUHolder hduHolder
       hd2uHolder huNorm hdtimeUNorm hduNorm hd2uNorm
-      (by simpa only [aext] using hsmall)
+      hsmall
   let Qinner := parabolicCylinder (Ioo t₀ t₁) (Metric.ball center r)
   have hQinnerU : Qinner ⊆ Urealize := by
     intro p hp
@@ -226,10 +226,10 @@ theorem parabolic_nondivergence_interior_schauder_estimate_in_euclideanChart_of_
   have hgauge : eParabolicC2HolderGaugeOn alpha Qinner
       (fun t x ↦ u t x) = eParabolicC2HolderGaugeOn alpha Qinner chartU :=
     eParabolicC2HolderGaugeOn_congr_of_eqOn_open
-      hUrealize hQinnerU (by simpa only [Urealize, chartU] using hrealize) alpha
+      hUrealize hQinnerU hrealize alpha
   unfold eParabolicC2HolderGaugeInEuclideanChartOn
   rw [← hgauge]
-  simpa only [Qinner, aext, bext, cext] using hestimate
+  exact hestimate
 
 theorem exists_parabolic_nondivergence_schauder_estimate_in_euclideanChart
     {alpha Ksource Kc Ku KdtimeU Kdu Kd2u Bsource Bc
@@ -357,7 +357,7 @@ theorem exists_parabolic_nondivergence_schauder_estimate_in_euclideanChart
     intro p hp
     exact parabolicNondivergenceOperator_congr_of_eqOn_open
       hUrealize principal drift potential (fun t x ↦ u t x) chartU
-        (hQouterU hp) (by simpa only [Urealize, chartU] using hrealize)
+        (hQouterU hp) hrealize
   have hsourceHolder' : HolderWith Ksource alpha
       (Qouter.domRestrict
         (parabolicNondivergenceOperator principal drift potential
@@ -371,13 +371,13 @@ theorem exists_parabolic_nondivergence_schauder_estimate_in_euclideanChart
       funext p
       exact hsourceEq p.2
     rw [hfun]
-    simpa only [Qouter] using hsourceHolder
+    exact hsourceHolder
   have hsourceNorm' : ∀ p, p ∈ Qouter →
       ‖parabolicNondivergenceOperator principal drift potential
         (fun t x ↦ u t x) p‖ ≤ Bsource := by
     intro p hp
     rw [hsourceEq hp]
-    exact hsourceNorm p (by simpa only [Qouter] using hp)
+    exact hsourceNorm p hp
   obtain ⟨localScale, s, delta, hdelta, hdeltaScale, hcover, hestimate⟩ :=
     exists_parabolic_nondivergence_schauder_estimate
       (alpha := alpha) (Ksource := Ksource) (Kc := Kc) (Ku := Ku)
@@ -385,22 +385,22 @@ theorem exists_parabolic_nondivergence_schauder_estimate_in_euclideanChart
       (Bsource := Bsource) (Bc := Bc) (Mu := Mu)
       (MdtimeU := MdtimeU) (Mdu := Mdu) (Md2u := Md2u)
       halpha0 halpha1 principal drift potential hat₀ ht₁b hrR center hpos
-      Ka Kb Bb (by simpa only [principal] using ha)
-      (by simpa only [drift] using hb) (by simpa only [potential] using hc)
-      (by simpa only [drift] using hbNorm)
-      (by simpa only [potential] using hcNorm)
+      Ka Kb Bb ha
+      hb hc
+      hbNorm
+      hcNorm
       u dtimeU du d2u huTime hu hdu huCont
-      (by simpa only [Qouter] using hsourceHolder')
-      (by simpa only [Qouter] using hsourceNorm') huHolder hdtimeUHolder
+      hsourceHolder'
+      hsourceNorm' huHolder hdtimeUHolder
       hduHolder hd2uHolder huNorm hdtimeUNorm hduNorm hd2uNorm
   refine ⟨localScale, s, delta, hdelta, hdeltaScale, hcover, ?_⟩
   have hgauge : eParabolicC2HolderGaugeOn alpha Qinner
       (fun t x ↦ u t x) = eParabolicC2HolderGaugeOn alpha Qinner chartU :=
     eParabolicC2HolderGaugeOn_congr_of_eqOn_open
-      hUrealize hQinnerU (by simpa only [Urealize, chartU] using hrealize) alpha
+      hUrealize hQinnerU hrealize alpha
   unfold eParabolicC2HolderGaugeInEuclideanChartOn
   rw [← hgauge]
-  simpa only [Qinner, principal, drift, potential] using hestimate
+  exact hestimate
 
 end DifferentialGeometry.Analysis.Schauder
 
@@ -587,14 +587,14 @@ theorem eParabolicC2HolderGaugeInEuclideanChartOn_bounded_of_lower_jet_bounds_of
         |>.comp_hasDerivAt p.time (huTime p.time hp.1)).differentiableAt
   have huHolder := parabolicValue_holderWith_restrict_of_interpolation
     (convex_Icc a b) convex_univ epsilon hepsilon halpha1.le
-    huC2 (by simpa only [J] using hgauge) (by simpa only [J] using huNorm)
+    huC2 hgauge huNorm
   have hdtimeUHolder :=
     BoundedContinuousFunction.parabolicTimeDerivative_holderWith_restrict
       u dtimeU huTime hgauge
   have hduHolder :=
     BoundedContinuousFunction.parabolicSpatialDerivative_holderWith_restrict_of_interpolation
       (convex_Icc a b) epsilon hepsilon halpha1.le u du hu
-      (by simpa only [J] using huC2) hgauge huNorm
+      huC2 hgauge huNorm
   have hd2uHolder :=
     BoundedContinuousFunction.parabolicSpatialSecondDerivative_holderWith_restrict
       u du d2u hu hdu hgauge
@@ -603,7 +603,7 @@ theorem eParabolicC2HolderGaugeInEuclideanChartOn_bounded_of_lower_jet_bounds_of
       u dtimeU huTime hgauge
   have hduNorm :=
     BoundedContinuousFunction.norm_parabolicSpatialDerivative_le_of_interpolation
-      epsilon hepsilon u du hu (by simpa only [J] using huC2) hgauge huNorm
+      epsilon hepsilon u du hu huC2 hgauge huNorm
   have hd2uNorm :=
     BoundedContinuousFunction.norm_parabolicSpatialSecondDerivative_le
       u du d2u hu hdu hgauge
@@ -618,7 +618,7 @@ theorem eParabolicC2HolderGaugeInEuclideanChartOn_bounded_of_lower_jet_bounds_of
       (Md2u := C) halpha0 halpha1 hab habreg hat₀ ht₁b hrR hRRext
       chartCenter center hchart V hV intrinsicU u dtimeU du d2u
       huTime hu hdu huCont hrealize hsourceHolder hsourceNorm
-      (by simpa only [J] using huHolder) hdtimeUHolder hduHolder hd2uHolder
+      huHolder hdtimeUHolder hduHolder hd2uHolder
       huNorm hdtimeUNorm hduNorm hd2uNorm
 
 theorem eParabolicC2HolderGaugeWithLowerJetsInEuclideanChartOn_bounded_of_lower_jet_bounds
@@ -728,15 +728,14 @@ theorem eParabolicC2HolderGaugeWithLowerJetsInEuclideanChartOn_bounded_of_lower_
       (Q := Qbuffer)
       (R := parabolicCylinder J (Metric.closedBall center rBuffer))
       (fun p hp ↦ ⟨hp.1, Metric.ball_subset_closedBall hp.2⟩)
-      alpha I chartCenter intrinsicU).trans (by simpa only [J] using hC)
+      alpha I chartCenter intrinsicU).trans hC
   let Cresult := bufferedParabolicC2HolderGaugeWithLowerJetsFactor
     (Real.toNNReal (rBuffer - r)) * C
   refine ⟨Cresult, ?_⟩
   have hinterpolation :=
     eParabolicC2HolderGaugeWithLowerJetsInEuclideanChartOn_le_mul_of_nested_balls
       (convex_Icc t₀ t₁) chartCenter center hrBuffer halpha1.le hchartC2
-  exact hinterpolation.trans (by
-    exact mul_le_mul_right hCball _)
+  exact hinterpolation.trans (mul_le_mul_right hCball _)
 
 theorem eParabolicC2HolderGaugeInEuclideanChartsOn_bounded_of_lower_jet_bounds_of_finite
     {D : RealTimeInterval}

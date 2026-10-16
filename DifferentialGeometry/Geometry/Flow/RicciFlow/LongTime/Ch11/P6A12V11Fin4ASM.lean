@@ -179,11 +179,9 @@ theorem a12EnhancedFull_v11fin4_ASM
     GC.LongTime.Ch11.A12EnhancedFullConclusion_C11F P g := by
   intro hresJ hresJ8 hresJF hresJF8
   obtain ⟨ε₁, hε₁, hDL⟩ := hdistLA_win_of_TRs_gate_MTR.{u}
-  have hε₀G := (Classical.choose_spec hTRs_of_res_gate_TH.{u}).1
-  have hGate := (Classical.choose_spec hTRs_of_res_gate_TH.{u}).2
+  obtain ⟨ε₀, hε₀G, hGate⟩ := hTRs_of_res_gate_TH.{u}
   let e' : ClosedBirthConstants → ClosedBirthConstants → ℝ := fun Γ Γf =>
-    min (min (min (εSel_W9S.{u} Γ Γf)
-      (Classical.choose hTRs_of_res_gate_TH.{u})) ε₁)
+    min (min (min (εSel_W9S.{u} Γ Γf) ε₀) ε₁)
       (min GC.LongTime.Ch11.εProf_C11E.{u}
       (GC.LongTime.Ch11.epsilon0_C11FR Γf.epsilon (GC.LongTime.Ch11.chainC1_C11KD Γf)
         (GC.LongTime.Ch11.chainC2_C11KD Γf) P))
@@ -202,15 +200,17 @@ theorem a12EnhancedFull_v11fin4_ASM
           (fun _ _ => (min_le_left _ _).trans ((min_le_left _ _).trans (min_le_right _ _)))
           (fun _ _ => min_le_right _ _))))
   · intro Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hRn hm₀ pB Γ Γf hfine he1 he2 Cdist εR T hbud hS F q hFT hq hacc
-    exact hresJ Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hRn hm₀
+    exact hresJ Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hRn hm₀ (pB := pB) (Γ := Γ) (Γf := Γf)
       hfine he1 he2 Cdist εR T hbud hS F q hFT hq (hacc.trans (hm Γ Γf))
   · intro Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hRn hm₀ pB Γ Γf hfine he1 he2 Cdist εR T hbud hS F q hFT hq hacc
-    exact hresJ8 Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hRn hm₀
+    exact hresJ8 Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hRn hm₀ (pB := pB) (Γ := Γ) (Γf := Γf)
       hfine he1 he2 Cdist εR T hbud hS F q hFT hq (hacc.trans (hm Γ Γf))
   · intro pB Γ Γf hfine he1 he2 Cdist εR T hbud hS F q hFT hq hacc
-    exact hresJF hfine he1 he2 Cdist εR T hbud hS F q hFT hq (hacc.trans (hm Γ Γf))
+    exact hresJF (pB := pB) (Γ := Γ) (Γf := Γf)
+      hfine he1 he2 Cdist εR T hbud hS F q hFT hq (hacc.trans (hm Γ Γf))
   · intro pB Γ Γf hfine he1 he2 Cdist εR T hbud hS F q hFT hq hacc
-    exact hresJF8 hfine he1 he2 Cdist εR T hbud hS F q hFT hq (hacc.trans (hm Γ Γf))
+    exact hresJF8 (pB := pB) (Γ := Γ) (Γf := Γf)
+      hfine he1 he2 Cdist εR T hbud hS F q hFT hq (hacc.trans (hm Γ Γf))
 
 /-- consumer：任意 4 binder 实参 ⇒ A12′ 结论（`hdistLA` 经 TH 桥 `hTRs_of_res_gate_TH`，无 `_hTRs`）。 -/
 theorem a12_v11fin4_apply_ASM (P : OrientedThreeStage.{u}) (g : P.Metric) :

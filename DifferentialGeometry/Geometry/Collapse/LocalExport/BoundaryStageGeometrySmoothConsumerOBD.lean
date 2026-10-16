@@ -69,9 +69,9 @@ theorem exists_stageGeometry_smooth_facts_OBD (dec : BoundaryActualDecomposition
             (P.stageGeometry.circle.restrictProj P.cut.circleBaseOpen ⁻¹' K))) ∧
       IsCompact (Subtype.val ⁻¹' P.cut.C₁ : Set P.cut.circleBaseOpen) ∧
       IsCompact (Subtype.val ⁻¹' P.cut.C₂ : Set P.cut.edgeBaseOpen) := by
-  obtain ⟨P, hι⟩ := C.exists_stageGeometry74b_smooth_OBD dec geom hint zc
-  exact ⟨P, hι, ⟨C.cutCover_OBD P hrd hrd4 hrdc hprem hθ⟩, C.cut_saturation_OBD P geom,
-    P.circle_proper_OBD, C.circle_cbase_compact_OBD P geom, C.edge_cbase_compact_OBD P geom⟩
+  exact Exists.elim (C.exists_stageGeometry74b_smooth_OBD dec geom hint zc) fun P hι =>
+    ⟨P, hι, ⟨C.cutCover_OBD P hrd hrd4 hrdc hprem hθ⟩, C.cut_saturation_OBD P geom,
+      P.circle_proper_OBD, C.circle_cbase_compact_OBD P geom, C.edge_cbase_compact_OBD P geom⟩
 
 end BoundaryGaf02ChainE
 

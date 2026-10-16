@@ -35,17 +35,16 @@ theorem exists_small_simplicialMap_transverse_on_subcomplex_mapsTo
           InjOn (simplicialMap K' φ) (convexHull ℝ (s : Set E)) ∧
           ∀ t ∈ L.faces, (convexHull ℝ (s.image φ : Set F) ∩ convexHull ℝ (t : Set F)).Nonempty →
             vectorSpan ℝ (s.image φ : Set F) ⊔ vectorSpan ℝ (t : Set F) = ⊤ := by
-  have hcompact : IsCompact (simplicialMap K φ₀ '' K.space) :=
-    (isPolyhedron_space K).isCompact.image_of_continuousOn
-      (isPiecewiseAffineOn_simplicialMap K φ₀).continuousOn
-  obtain ⟨δ, hδ, hδU⟩ := hcompact.exists_cthickening_subset_open hU hmap.image_subset
+  obtain ⟨δ, hδ, hδU⟩ :=
+    ((isPolyhedron_space K).isCompact.image_of_continuousOn
+      (isPiecewiseAffineOn_simplicialMap K φ₀).continuousOn).exists_cthickening_subset_open
+        hU hmap.image_subset
   obtain ⟨K', φ, hK', hfinite, hB', hpl, hclose, hfix, hgood⟩ :=
     exists_small_simplicialMap_transverse_on_subcomplex K B L hBK hcard φ₀ hB (lt_min hε hδ)
   refine ⟨K', φ, hK', hfinite, hB', hpl,
-    fun x hx => (hclose x hx).trans_le (min_le_left ε δ), hfix, ?_, hgood⟩
-  intro x hx
-  exact hδU (mem_cthickening_of_dist_le _ _ δ _ ⟨x, hx, rfl⟩
-    ((hclose x hx).trans_le (min_le_right ε δ)).le)
+    fun x hx => (hclose x hx).trans_le (min_le_left ε δ), hfix,
+    fun x hx => hδU (mem_cthickening_of_dist_le _ _ δ _ ⟨x, hx, rfl⟩
+      ((hclose x hx).trans_le (min_le_right ε δ)).le), hgood⟩
 
 open Classical in
 theorem exists_small_simplicialMap_doublePointSet_manifold_mapsTo
@@ -67,17 +66,16 @@ theorem exists_small_simplicialMap_doublePointSet_manifold_mapsTo
         G.faces.Finite ∧ G.space = doublePointSet (simplicialMap R φ) K.space ∧
         IsCombinatorialManifoldWithBoundary 1 G ∧
         ∀ y ∈ G.space, HasPLDoubleCrossingAt (simplicialMap R φ) K.space y := by
-  have hcompact : IsCompact (f '' K.space) :=
-    (isPolyhedron_space K).isCompact.image_of_continuousOn hf.continuousOn
-  obtain ⟨δ, hδ, hδU⟩ := hcompact.exists_cthickening_subset_open hU hmap.image_subset
+  obtain ⟨δ, hδ, hδU⟩ :=
+    ((isPolyhedron_space K).isCompact.image_of_continuousOn hf.continuousOn).exists_cthickening_subset_open
+      hU hmap.image_subset
   obtain ⟨R, φ, G, hR, hfinite, hpl, hclose, hstar, hlocal, hfiber,
     hGfinite, hGspace, hGman, hcross⟩ :=
     exists_small_simplicialMap_doublePointSet_manifold K hK hdim f hf hloc hcard (lt_min hε hδ)
   refine ⟨R, φ, G, hR, hfinite, hpl, fun x hx => (hclose x hx).trans_le (min_le_left ε δ),
-    ?_, hstar, hlocal, hfiber, hGfinite, hGspace, hGman, hcross⟩
-  intro x hx
-  exact hδU (mem_cthickening_of_dist_le _ _ δ _ ⟨x, hx, rfl⟩
-    ((hclose x hx).trans_le (min_le_right ε δ)).le)
+    fun x hx => hδU (mem_cthickening_of_dist_le _ _ δ _ ⟨x, hx, rfl⟩
+      ((hclose x hx).trans_le (min_le_right ε δ)).le),
+    hstar, hlocal, hfiber, hGfinite, hGspace, hGman, hcross⟩
 
 open Classical in
 theorem exists_small_simplicialMap_doublePointSet_with_boundary_in_halfSpace_mapsTo
@@ -111,13 +109,11 @@ theorem exists_small_simplicialMap_doublePointSet_with_boundary_in_halfSpace_map
         ∃ a b, a ≠ b ∧ {z | z ≠ y ∧ {y, z} ∈ G.faces} = {a, b}) ∧
       (boundaryComplex 1 G).space = G.space ∩ {y : F | ℓ y = 0} := by
   let V := interior (U ∪ {y : F | 0 ≤ ℓ y}ᶜ)
-  have hcompact : IsCompact (f '' K.space) :=
-    (isPolyhedron_space K).isCompact.image_of_continuousOn hf.continuousOn
+  have hcompact := (isPolyhedron_space K).isCompact.image_of_continuousOn hf.continuousOn
   have hsub : f '' K.space ⊆ V := by
     rintro y ⟨x, hx, rfl⟩
     obtain ⟨W, hW, hWU⟩ := mem_nhdsWithin_iff_exists_mem_nhds_inter.mp (hU x hx)
-    apply mem_interior_iff_mem_nhds.mpr
-    apply Filter.mem_of_superset hW
+    refine mem_interior_iff_mem_nhds.mpr (Filter.mem_of_superset hW ?_)
     intro z hz
     by_cases hnonnegz : 0 ≤ ℓ z
     · exact Or.inl (hWU ⟨hz, hnonnegz⟩)
@@ -128,12 +124,11 @@ theorem exists_small_simplicialMap_doublePointSet_with_boundary_in_halfSpace_map
     exists_small_simplicialMap_doublePointSet_with_boundary_in_halfSpace
       K hK hdim ℓ hℓ f hf hloc hcard hnonneg hboundary (lt_min hε hδ)
   refine ⟨R, φ, G, hR, hfinite, hpl, fun x hx => (hclose x hx).trans_le (min_le_left ε δ),
-    ?_, hstar, hlocal, hfiber, hnonneg', hboundary', hGfinite, hGspace, hGman,
+    fun x hx => (interior_subset (hδV (mem_cthickening_of_dist_le _ _ δ _ ⟨x, hx, rfl⟩
+      ((hclose x hx).trans_le (min_le_right ε δ)).le))).resolve_right
+        (fun hnot => hnot (hnonneg' x hx)),
+    hstar, hlocal, hfiber, hnonneg', hboundary', hGfinite, hGspace, hGman,
     hcross, hdegree, hdegreeInterior, hGboundary⟩
-  intro x hx
-  have hmem := interior_subset (hδV (mem_cthickening_of_dist_le _ _ δ _ ⟨x, hx, rfl⟩
-    ((hclose x hx).trans_le (min_le_right ε δ)).le))
-  exact hmem.resolve_right (fun hnot => hnot (hnonneg' x hx))
 theorem exists_isOpen_forall_exists_small_isPLOn_crossing_in_chart_mapsTo
     {d : ℕ} {X : Type*} [MetricSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
     (K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin d))) [Finite K.faces]
@@ -175,10 +170,10 @@ theorem SingularTwoCell.exists_compact_piece_with_perturbation_radius
           (∀ x ∈ D.domain, dist (g x) (D x) < δ) → MapsTo g D.domain (interior P) := by
   let _ : Nonempty M := ⟨D 0⟩
   obtain ⟨P, T, hP, hT, hDP⟩ := D.exists_compact_piece_neighborhood
-  have hcompact : IsCompact (D '' D.domain) :=
-    D.isPLBall_domain.isPolyhedron.isCompact.image_of_continuousOn D.continuousOn
-  obtain ⟨δ, hδ, hδP⟩ := hcompact.exists_cthickening_subset_open isOpen_interior hDP
-  refine ⟨P, T, hP, hT, hDP, δ, hδ, fun g hclose x hx => ?_⟩
-  exact hδP (mem_cthickening_of_dist_le _ _ δ _ ⟨x, hx, rfl⟩ (hclose x hx).le)
+  obtain ⟨δ, hδ, hδP⟩ :=
+    (D.isPLBall_domain.isPolyhedron.isCompact.image_of_continuousOn D.continuousOn).exists_cthickening_subset_open
+      isOpen_interior hDP
+  refine ⟨P, T, hP, hT, hDP, δ, hδ, fun g hclose x hx =>
+    hδP (mem_cthickening_of_dist_le _ _ δ _ ⟨x, hx, rfl⟩ (hclose x hx).le)⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

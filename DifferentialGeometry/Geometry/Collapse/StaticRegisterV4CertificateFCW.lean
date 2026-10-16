@@ -133,8 +133,7 @@ theorem pbr03_threshold_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
           (W.model.boundary W.Carrier = ∅ ∧ ∃ g' : SmoothRiemannianMetric W.model W.Carrier,
             SectionalBoundedBelow g' 0) :=
   closed_graph_threshold_of_sequence_binding_rimProduct_BQ K A
-    (fun W _ g hseq => closedSeq_of_rows_FCW K hK A hA hrows W g hseq)
-    fun W _ _ _ D hp =>
-      exists_rawGraphPresentation_or_aux_nonneg_of_certificate_of_rimProduct W D hp
+    (closedSeq_of_rows_FCW K hK A hA hrows)
+    exists_rawGraphPresentation_or_aux_nonneg_of_certificate_of_rimProduct
 
 end DifferentialGeometry.Geometry.Collapse

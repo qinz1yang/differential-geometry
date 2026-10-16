@@ -82,7 +82,7 @@ theorem bcf02_pieces_unconditional_BC2 (Z : BoundaryActualZeroDomains_BIFc C Bs)
       ∀ p ∈ Kc.verticalFace ∩ Kc.horizontalFace, ∃! ℓ, er.faceFun ℓ (C.stageMap 1 p) = 0 :=
   ⟨Kc.isCompact_edgePiece_BCF Z hΔ hΛ hμ hτ hσc hn hT hσs hσs1 hb hs hβ2 hσL hbη h3b hbH hLΛ hμΔ,
     Kc.isCompact_remainder_BC2, Kc.M₂_eq_edgePiece_union_remainder_BC2,
-    Kc.remainder_subset_source_BC2 Z (by linarith) hΛ hμ hσc hσs hσs1 hγ34 hLΛ,
+    Kc.remainder_subset_source_BC2 Z (by linarith only [hΔ]) hΛ hμ hσc hσs hσs1 hγ34 hLΛ,
     Kc.edgePiece_inter_remainder_subset_BC2, Kc.frontier_sdiff_subset_remainder_BC2,
     fun _ hp => er.corner_unique_BC2 hp⟩
 

@@ -85,14 +85,16 @@ theorem exists_section34_vertex_carrier_balls
   obtain ⟨p, hp⟩ := Finset.card_eq_one.mp w.2.2.1
   let x₀ := 𝒦.map p
   have hsingleton : simplexBody 𝒦' w.1 = {x₀} := by
-    simp [simplexBody, hp, hmap, x₀]
-  have hpoint : x₀ ∈ simplexBody 𝒦' w.1 := by simp [hsingleton]
+    simp only [simplexBody, hp, hmap, x₀, Finset.coe_singleton, convexHull_singleton,
+      Set.image_singleton]
+  have hpoint : x₀ ∈ simplexBody 𝒦' w.1 := by
+    simp only [hsingleton, Set.mem_singleton_iff]
   have hxU : x₀ ∈ U := hbodyU _ (hcar w) (hbody w hpoint)
   have hxW : x₀ ∈ W := hΓW (w.2.2.2 hpoint)
   have hpK : p ∈ 𝒦.complex.space := by
     rw [← hsub.space_eq]
     exact 𝒦'.complex.convexHull_subset_space w.2.1
-      (by simp [hp])
+      (by simp only [hp, Finset.coe_singleton, convexHull_singleton, Set.mem_singleton_iff])
   have hinc : ∀ s : Section34SimplexIndex 𝒦 3,
       Section34Incident w.1 s.1 ↔ x₀ ∈ simplexBody 𝒦 s.1 := by
     intro s
@@ -144,13 +146,11 @@ theorem exists_section34_vertex_carrier_balls
       (hψc.isOpen_inter_preimage hU isOpen_Ioi)
   have hxA : x₀ ∈ A := by
     refine ⟨⟨hxW, hxU, hxQ⟩, hxU, ?_⟩
-    change ψ x₀ / 2 < ψ x₀
-    linarith [hψpos x₀ hxU]
+    exact half_lt_self (hψpos x₀ hxU)
   refine ⟨A, Q, hA, ?_, fun x hx => ⟨hx.1.1, hx.1.2.1⟩, hQcell,
     ?_, fun y hy => (hQT hy).2.1,
     fun y hy => interior_subset (hQT hy).1.1.2, ?_, ?_, ?_⟩
-  · rw [hsingleton]
-    exact singleton_subset_iff.mpr hxA
+  · rwa [hsingleton, singleton_subset_iff]
   · rintro y ⟨x, hx, rfl⟩
     exact hx.1.2.2
   · intro x hx y hy z hz

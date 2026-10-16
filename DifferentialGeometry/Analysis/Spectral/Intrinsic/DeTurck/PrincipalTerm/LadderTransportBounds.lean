@@ -73,30 +73,31 @@ private theorem term_g0Term_operatorField_abs_le_jetProduct
   obtain ⟨CfR, hCfR_nn, hCfR⟩ := termJet_iteratedCovGrad_iterL_le (I := I) (M := M) g₀ 2 a
   obtain ⟨CfG, hCfG_nn, hCfG⟩ :=
     termJet_iteratedCovGrad_operatorFieldApplication_le (I := I) (M := M) g₀ (2 + 1) (2 + 0) Gf
-  refine ⟨CfL 0 * (CfR 0 * ∑ q ∈ Finset.range (2 * a + 1), CfG q), ?_, fun u₀ => ?_⟩
+  let SC : ℝ := ∑ q ∈ Finset.range (2 * a + 1), CfG q
+  let K : ℝ := CfL 0 * (CfR 0 * SC)
+  refine ⟨K, ?_, fun u₀ => ?_⟩
   · exact mul_nonneg (hCfL_nn 0)
       (mul_nonneg (hCfR_nn 0) (Finset.sum_nonneg (fun q _ => hCfG_nn q)))
-  · set GT : SmoothCcTensor g₀ 0 (2 + 0) :=
+  · let SB : ℝ := ∑ q ∈ Finset.range (2 * b + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 q u₀‖
+    let SA : ℝ := ∑ k ∈ Finset.range (2 * a + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 k u₀‖
+    let SJ1 : ℝ := ∑ j ∈ Finset.range (n + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖
+    let SJ2 : ℝ := ∑ j ∈ Finset.range (n + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖
+    set GT : SmoothCcTensor g₀ 0 (2 + 0) :=
       operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) Gf
         (covGrad (I := I) (M := M) g₀ 0 2 u₀)
     have hsym := oneMinusConnLapSmoothIter_l2Inner_sym_split (I := I) (M := M) g₀ 0 2 a b u₀ GT
     rw [hab] at hsym
     refine (congrArg abs hsym).le.trans ?_
-    have hL : ‖oneMinusConnLapSmoothIter (I := I) g₀ 0 2 b u₀‖ ≤
-        CfL 0 * ∑ q ∈ Finset.range (2 * b + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 q u₀‖ := by
+    have hL : ‖oneMinusConnLapSmoothIter (I := I) g₀ 0 2 b u₀‖ ≤ CfL 0 * SB := by
       have h := hCfL 0 u₀
       simpa only [Nat.zero_add, iteratedCovGrad_zero] using h
-    have hR : ‖oneMinusConnLapSmoothIter (I := I) g₀ 0 2 a GT‖ ≤
-        CfR 0 * ((∑ q ∈ Finset.range (2 * a + 1), CfG q) *
-          ∑ k ∈ Finset.range (2 * a + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 k u₀‖) := by
+    have hR : ‖oneMinusConnLapSmoothIter (I := I) g₀ 0 2 a GT‖ ≤ CfR 0 * (SC * SA) := by
       have h0 := hCfR 0 GT
       simp only [Nat.zero_add] at h0
       refine le_trans h0 ?_
       refine mul_le_mul_of_nonneg_left ?_ (hCfR_nn 0)
       have hq : ∀ q ∈ Finset.range (2 * a + 1),
-          ‖iteratedCovGrad (I := I) g₀ 0 2 q GT‖ ≤
-            CfG q * ∑ k ∈ Finset.range (2 * a + 2),
-              ‖iteratedCovGrad (I := I) g₀ 0 2 k u₀‖ := by
+          ‖iteratedCovGrad (I := I) g₀ 0 2 q GT‖ ≤ CfG q * SA := by
         intro q hqmem
         rw [Finset.mem_range] at hqmem
         have hstep := hCfG q (covGrad (I := I) (M := M) g₀ 0 2 u₀)
@@ -111,26 +112,16 @@ private theorem term_g0Term_operatorField_abs_le_jetProduct
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 b u₀)
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 a GT)
     refine le_trans habs ?_
-    have hLnn : 0 ≤ CfL 0 * ∑ q ∈ Finset.range (2 * b + 1),
-        ‖iteratedCovGrad (I := I) g₀ 0 2 q u₀‖ :=
+    have hLnn : 0 ≤ CfL 0 * SB :=
       mul_nonneg (hCfL_nn 0) (Finset.sum_nonneg (fun q _ => norm_nonneg _))
     calc ‖oneMinusConnLapSmoothIter (I := I) g₀ 0 2 b u₀‖ *
           ‖oneMinusConnLapSmoothIter (I := I) g₀ 0 2 a GT‖
-        ≤ (CfL 0 * ∑ q ∈ Finset.range (2 * b + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 q u₀‖) *
-            (CfR 0 * ((∑ q ∈ Finset.range (2 * a + 1), CfG q) *
-              ∑ k ∈ Finset.range (2 * a + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 k u₀‖)) :=
+        ≤ (CfL 0 * SB) * (CfR 0 * (SC * SA)) :=
           mul_le_mul hL hR (norm_nonneg _) hLnn
-      _ = (CfL 0 * (CfR 0 * ∑ q ∈ Finset.range (2 * a + 1), CfG q)) *
-            ((∑ q ∈ Finset.range (2 * b + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 q u₀‖) *
-              (∑ k ∈ Finset.range (2 * a + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 k u₀‖)) := by
+      _ = (CfL 0 * (CfR 0 * SC)) * (SB * SA) := by
           simpa only [mul_assoc] using
-            (mul_mul_mul_comm (CfL 0)
-              (∑ q ∈ Finset.range (2 * b + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 q u₀‖)
-              (CfR 0 * ∑ q ∈ Finset.range (2 * a + 1), CfG q)
-              (∑ k ∈ Finset.range (2 * a + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 k u₀‖))
-      _ ≤ (CfL 0 * (CfR 0 * ∑ q ∈ Finset.range (2 * a + 1), CfG q)) *
-            ((∑ j ∈ Finset.range (n + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) *
-              (∑ j ∈ Finset.range (n + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖)) := by
+            (mul_mul_mul_comm (CfL 0) SB (CfR 0 * SC) SA)
+      _ ≤ K * (SJ1 * SJ2) := by
           refine mul_le_mul_of_nonneg_left ?_ ?_
           · exact hjet u₀
           · exact mul_nonneg (hCfL_nn 0)

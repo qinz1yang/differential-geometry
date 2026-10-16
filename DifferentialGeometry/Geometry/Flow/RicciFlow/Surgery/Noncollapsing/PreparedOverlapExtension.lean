@@ -588,7 +588,6 @@ private theorem exists_ready_two_overlap_geometric_extension
   obtain ⟨L, IL, pF, native, hwin, hrecK, hDK, hmK, haccK, hDH, hmH, haccH, hDNew, hmNew, haccNew,
     nativeProjectionh9⟩ := nativeProjectionh8
   refine ⟨L, IL, pF, native, hwin, hrecK, hDK, hmK, haccK, hDH, hmH, haccH, hDNew, hmNew, haccNew, ?_⟩
-  dsimp only at nativeProjectionh9 ⊢
   obtain ⟨Kplus, IKplus, AK, IoldK, joinedK, J, IJ, AJ, IoldH, joinedH, hKhor, hJhor,
     nativeProjectionh10⟩ := nativeProjectionh9
   refine ⟨Kplus, IKplus, AK, IoldK, joinedK, J, IJ, AJ, IoldH, joinedH, hKhor, hJhor, ?_⟩
@@ -1014,7 +1013,6 @@ theorem exists_prepared_two_overlap_extension
     makeGeometry δcut ρcut εcut Dcut mcut hδcut hρcut hεcut hDcut
   refine ⟨L, IL, pF, native, hwin, hrecK, hDK, hmK, haccK, hDH, hmH, haccH,
     hDNew, hmNew, haccNew, ?_⟩
-  dsimp only at geometry ⊢
   obtain ⟨Kplus, IKplus, AK, IoldK, joinedK,
     J, IJ, AJ, IoldH, joinedH, hKhor, hJhor, properties⟩ := geometry
   refine ⟨Kplus, IKplus, AK, IoldK, joinedK,
@@ -1036,6 +1034,7 @@ theorem exists_prepared_two_overlap_extension
     haccFine, hradFine, horderFine, hfine, hfinalKplus, hfinalJ,
     hpastK, hpastH, hwinJ, hOldK, hOldH, hTailK, hTailH, hsame, ?_⟩
   intro T hbuffer hHT
+  dsimp only
   intro hbirth x hx
   refine ⟨IJ.restrict_isPrefixOf T, ?_⟩
   exact exists_spatialCanonicalWitness_on_buffered_same_tail_observation

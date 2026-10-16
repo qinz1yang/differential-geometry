@@ -539,7 +539,7 @@ theorem sphLam_sphInj {u : ℂ} (hu : u ∈ σ.triangle) :
       ofReal_im]
     ring
   rw [e]
-  nlinarith [mul_nonpos_of_nonpos_of_nonneg hq hNpos.le,
+  nlinarith only [key, hq, hNpos, ht, mul_nonpos_of_nonpos_of_nonneg hq hNpos.le,
     mul_nonneg ht.le (sq_nonneg (σ.rotTwo u).im)]
 
 theorem sphValidOne_sphInj {u : ℂ} (hu : u ∈ σ.triangle) (h0 : u ≠ 0) (h1 : u ≠ σ.vertexOne)
@@ -1001,8 +1001,8 @@ theorem image_sphRegionThree {z : ℂ} (hz : z ∈ σ.sphRegionThree) :
     have hν0 : 0 ≤ ν := coneStep_nonneg _ _ _
     have hν1 : ν ≤ 1 := coneStep_le_one _ _ _
     set Θ := (1 - ν) * σ.sphAngleZeroAtThree z + ν * σ.sphAngleOneAtThree z with hΘ
-    have hΘ1 : σ.sphAngleOneAtThree z ≤ Θ := by nlinarith
-    have hΘ0 : Θ ≤ σ.sphAngleZeroAtThree z := by nlinarith
+    have hΘ1 : σ.sphAngleOneAtThree z ≤ Θ := by nlinarith only [hΘ, hν1, a10]
+    have hΘ0 : Θ ≤ σ.sphAngleZeroAtThree z := by nlinarith only [hΘ, hν0, a10]
     have hC := sphPreFold_regionThree_far hs hz' h
     rw [← hΘ] at hC
     have hB1 := sphBridgeOne_eq_polar_three hs d1 hp1
@@ -1022,8 +1022,10 @@ theorem image_sphRegionThree {z : ℂ} (hz : z ∈ σ.sphRegionThree) :
     have m1 := sphModOne_ge_sphInj hs c1
     have m2 := sphModTwo_ge_sphInj hs c2
     constructor
-    · nlinarith [norm_nonneg (σ.sphPreFold z - 3 / 2)]
-    · nlinarith [norm_nonneg (σ.sphPreFold z + 3 / 2)]
+    · nlinarith only [q1, r1, cA, m1, hM, hk, hk0,
+        norm_nonneg (σ.sphPreFold z - 3 / 2)]
+    · nlinarith only [q0, r0, cB, m2, hM, hk, hk0,
+        norm_nonneg (σ.sphPreFold z + 3 / 2)]
 
 end Spherical
 
@@ -1284,13 +1286,15 @@ theorem sphValidSector_sphInj {z : ℂ} (hn : ‖z‖ ≤ 1) (hw0 : 0 < σ.wallS
     linarith
   have r1 : 0 < (σ.sphBridgeOne z).re := by
     rw [sphBridgeOne, twoCircle_re]
-    have : 0 < σ.sphModThree z ^ 2 - σ.sphModOne z ^ 2 + (3 / 2 - 0) ^ 2 := by nlinarith
+    have : 0 < σ.sphModThree z ^ 2 - σ.sphModOne z ^ 2 + (3 / 2 - 0) ^ 2 := by
+      nlinarith only [hA, hB1, m1, m2]
     have h2 : (0 : ℝ) < 2 * (3 / 2 - 0) := by norm_num
     have := div_pos this h2
     linarith
   have r0 : (σ.sphBridgeZero z).re < 0 := by
     rw [sphBridgeZero, twoCircle_re]
-    have : 0 < σ.sphModThree z ^ 2 - σ.sphModTwo z ^ 2 + (-(3 / 2) - 0) ^ 2 := by nlinarith
+    have : 0 < σ.sphModThree z ^ 2 - σ.sphModTwo z ^ 2 + (-(3 / 2) - 0) ^ 2 := by
+      nlinarith only [hA, hB2, m1, m2]
     have h2 : 2 * (-(3 / 2) - 0 : ℝ) < 0 := by norm_num
     have := div_neg_of_pos_of_neg this h2
     linarith

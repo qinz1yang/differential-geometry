@@ -40,6 +40,8 @@ theorem lowerAllSpace_eval
         (separableFormAt (I := I) (M := M) g x r
           (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (v (Fin.castAdd s i))))
         (fun j => tangentSpaceModelContinuousLinearEquiv (I := I) x (v (Fin.natAdd r j))) := by
+  have hMfd : IsManifold I 1 M := inferInstance
+  letI := hMfd
   rw [Tensor0SSpace.eval_eq]
   calc
     lowerAllSpace g r s x A v =
@@ -63,38 +65,42 @@ theorem normSqRS_eq_normSq0S_lowerAllSpace
     normSqRS (I := I) (g := g) (x := x) r s A =
       normSq0S (I := I) g x (r + s) (lowerAllSpace g r s x A) := by
   classical
+  have hMfd : IsManifold I 1 M := inferInstance
+  letI := hMfd
   rw [normSqRS_identity_eq_componentL2SqRS (I := I) g x r s basis hinv A,
     normSq0S_identity_eq_sum_sq (I := I) g x (r + s) basis hinv (lowerAllSpace g r s x A)]
   unfold componentL2SqRS
-  have hbij :
-      (∑ slots : Fin (r + s) → Idx,
-          component0S (I := I) basis (lowerAllSpace g r s x A) slots ^ 2) =
-        ∑ up : Fin r → Idx, ∑ low : Fin s → Idx,
-          component0S (I := I) basis (lowerAllSpace g r s x A) (Fin.append up low) ^ 2 := by
-    rw [show (∑ up : Fin r → Idx, ∑ low : Fin s → Idx,
-            component0S (I := I) basis (lowerAllSpace g r s x A) (Fin.append up low) ^ 2)
-          = ∑ p : (Fin r → Idx) × (Fin s → Idx),
-            component0S (I := I) basis (lowerAllSpace g r s x A) (Fin.append p.1 p.2) ^ 2 from
-      (Fintype.sum_prod_type (fun p : (Fin r → Idx) × (Fin s → Idx) =>
-        component0S (I := I) basis (lowerAllSpace g r s x A) (Fin.append p.1 p.2) ^ 2)).symm]
+  have hsplit : ∀ F : (Fin (r + s) → Idx) → ℝ,
+      (∑ idx : Fin (r + s) → Idx, F idx) =
+        ∑ a : Fin r → Idx, ∑ b : Fin s → Idx, F (Fin.append a b) := by
+    intro F
+    rw [show (∑ a : Fin r → Idx, ∑ b : Fin s → Idx, F (Fin.append a b))
+        = ∑ ab : (Fin r → Idx) × (Fin s → Idx), F (Fin.append ab.1 ab.2) from
+      (Fintype.sum_prod_type (fun ab => F (Fin.append ab.1 ab.2))).symm]
     refine Fintype.sum_equiv
-      { toFun := fun slots => (fun i => slots (Fin.castAdd s i), fun j => slots (Fin.natAdd r j))
-        invFun := fun p => Fin.append p.1 p.2
-        left_inv := fun slots => by
+      { toFun := fun idx => (fun i => idx (Fin.castAdd s i), fun j => idx (Fin.natAdd r j))
+        invFun := fun ab => Fin.append ab.1 ab.2
+        left_inv := fun idx => by
           funext k
           refine Fin.addCases (fun i => ?_) (fun j => ?_) k
           · simp [Fin.append_left]
           · simp [Fin.append_right]
-        right_inv := fun p => by
+        right_inv := fun ab => by
           refine Prod.ext ?_ ?_
           · funext i; simp [Fin.append_left]
-          · funext j; simp [Fin.append_right] } _ _ ?_
-    intro slots
-    refine congrArg (fun t => component0S (I := I) basis (lowerAllSpace g r s x A) t ^ 2) ?_
+          · funext j; simp [Fin.append_right] } F (fun ab => F (Fin.append ab.1 ab.2)) ?_
+    intro idx
+    congr 1
     funext k
     refine Fin.addCases (fun i => ?_) (fun j => ?_) k
     · simp [Fin.append_left]
     · simp [Fin.append_right]
+  have hbij :
+      (∑ slots : Fin (r + s) → Idx,
+          component0S (I := I) basis (lowerAllSpace g r s x A) slots ^ 2) =
+        ∑ up : Fin r → Idx, ∑ low : Fin s → Idx,
+          component0S (I := I) basis (lowerAllSpace g r s x A) (Fin.append up low) ^ 2 :=
+    hsplit (fun slots => component0S (I := I) basis (lowerAllSpace g r s x A) slots ^ 2)
   rw [hbij]
   refine Finset.sum_congr rfl fun up _ => Finset.sum_congr rfl fun low _ => ?_
   congr 1
@@ -123,12 +129,12 @@ theorem normSqRS_eq_normSq0S_lowerAllSpace
           separableFormAt (I := I) (M := M) g x r (fun i => e (basis (up i)))
             (fun a => e (basis (jdx a))) := by
         symm
-        have h := Tensor0SSpace.toModel_apply_model_vector (𝕜 := ℝ) (I := I)
-          (T := Tensor0SSpace.ofModel (I := I) (x := x)
-            (separableFormAt (I := I) (M := M) g x r (fun i => e (basis (up i)))))
-          (fun a => e (basis (jdx a)))
-        rw [Tensor0SSpace.toModel_ofModel] at h
-        simpa only [e, ContinuousLinearEquiv.symm_apply_apply] using h
+        simpa only [Tensor0SSpace.toModel_ofModel, e,
+          ContinuousLinearEquiv.symm_apply_apply] using
+          (Tensor0SSpace.toModel_apply_model_vector (𝕜 := ℝ) (I := I)
+            (T := Tensor0SSpace.ofModel (I := I) (x := x)
+              (separableFormAt (I := I) (M := M) g x r (fun i => e (basis (up i)))))
+            (fun a => e (basis (jdx a))))
       _ = ∏ i : Fin r, g.inner x (basis (up i)) (basis (jdx i)) := by
         rw [separableFormAt_apply]
         simp only [e, modelInnerAt_apply, ContinuousLinearEquiv.symm_apply_apply]
@@ -148,8 +154,8 @@ theorem normSqRS_eq_normSq0S_lowerAllSpace
       separableFormAt (I := I) (M := M) g x r (fun i => e (basis (up i))) =
         Tensor0SSpace.toModel (basisTensor0S (I := I) basis up) := by
     rw [← hsep, Tensor0SSpace.toModel_ofModel]
-  rw [hsepModel, TensorRSSpace.toModel_apply_toModel]
-  rw [Tensor0SSpace.toModel_apply_model_vector]
+  rw [hsepModel, TensorRSSpace.toModel_apply_toModel,
+    Tensor0SSpace.toModel_apply_model_vector]
   simp only [ContinuousLinearEquiv.symm_apply_apply]
 
 end RSTensor

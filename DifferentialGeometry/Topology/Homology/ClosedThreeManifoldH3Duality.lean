@@ -25,6 +25,7 @@ theorem nonempty_linearEquiv_compactSupportZeroCocycles_int (X : Type u) [Topolo
       (Function.const X c : X → ℤ) ∈ integralCompactSupportZeroCocycles X :=
     fun c => ⟨IsLocallyConstant.const c,
       ⟨Set.univ, isCompact_univ, fun x hx => absurd (Set.mem_univ x) hx⟩⟩
+  have hpc : IsPreconnected (Set.univ : Set X) := isPreconnected_univ
   refine ⟨LinearEquiv.ofBijective
     { toFun := fun f => f.1 x₀
       map_add' := fun f g => by simp [Pi.add_apply]
@@ -33,10 +34,10 @@ theorem nonempty_linearEquiv_compactSupportZeroCocycles_int (X : Type u) [Topolo
     refine Subtype.ext (funext fun x => ?_)
     change f.1 x₀ = g.1 x₀ at hfg
     have hf : f.1 x = f.1 x₀ :=
-      f.2.1.apply_eq_of_isPreconnected isPreconnected_univ (Set.mem_univ x) (Set.mem_univ x₀)
+      f.2.1.apply_eq_of_isPreconnected hpc (Set.mem_univ x) (Set.mem_univ x₀)
     have hg : g.1 x = g.1 x₀ :=
-      g.2.1.apply_eq_of_isPreconnected isPreconnected_univ (Set.mem_univ x) (Set.mem_univ x₀)
-    rw [hf, hfg, hg]
+      g.2.1.apply_eq_of_isPreconnected hpc (Set.mem_univ x) (Set.mem_univ x₀)
+    exact hf.trans (hfg.trans hg.symm)
   · intro c
     exact ⟨⟨Function.const X c, hconst c⟩, rfl⟩
 
@@ -88,9 +89,9 @@ theorem surjective_singularHomologyMap_two_compl_singleton (x : M) :
     subsingleton_integralRelativeHomology_two_compl_singleton x
   have hzero : integralAbsoluteToRelative 2 ({x}ᶜ : Set M) = 0 :=
     LinearMap.ext fun a => hsub.allEq (integralAbsoluteToRelative 2 ({x}ᶜ : Set M) a) 0
-  rw [← LinearMap.range_eq_top]
-  rw [← LinearMap.exact_iff.mp (integralRelative_exact_absolute 2 ({x}ᶜ : Set M))]
-  rw [hzero, LinearMap.ker_zero]
+  rw [← LinearMap.range_eq_top,
+    ← LinearMap.exact_iff.mp (integralRelative_exact_absolute 2 ({x}ᶜ : Set M)),
+    hzero, LinearMap.ker_zero]
 
 omit [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] in
 theorem absoluteToRelative_surjective_iff_injective_singularHomologyMap_two_compl_singleton
@@ -125,16 +126,12 @@ theorem absoluteToRelative_bijective_iff_subsingleton_punctured_and_injective_ho
       Subsingleton (IntegralHomology ({x}ᶜ : Set M) 3) ∧
         Function.Injective
           (integralSingularHomologyMap 2 (singularSubspaceInclusion ({x}ᶜ : Set M))) :=
-  ⟨fun h => ⟨
-      (subsingleton_integralHomology_compl_singleton_three_iff_injective_absoluteToRelative
-        x).mpr h.1,
-      (absoluteToRelative_surjective_iff_injective_singularHomologyMap_two_compl_singleton
-        x).mp h.2⟩,
-    fun h => ⟨
-      (subsingleton_integralHomology_compl_singleton_three_iff_injective_absoluteToRelative
-        x).mp h.1,
-      (absoluteToRelative_surjective_iff_injective_singularHomologyMap_two_compl_singleton
-        x).mpr h.2⟩⟩
+  have h₃ :=
+    subsingleton_integralHomology_compl_singleton_three_iff_injective_absoluteToRelative x
+  have h₂ :=
+    absoluteToRelative_surjective_iff_injective_singularHomologyMap_two_compl_singleton x
+  ⟨fun h => ⟨h₃.mpr h.1, h₂.mp h.2⟩,
+    fun h => ⟨h₃.mp h.1, h₂.mpr h.2⟩⟩
 
 omit [IsManifold ThreeModel ∞ M] in
 theorem nonempty_linearEquiv_int_of_subsingleton_punctured_of_injective_singularHomologyMap_two

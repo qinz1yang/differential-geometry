@@ -427,7 +427,7 @@ theorem exists_first_event_incoming_chart_of_initial_scalar_bound_tube_C11SP
       sub_le_sub_right (ht.2.le.trans (H.time_strictMono.monotone hl)) _
     have hnonneg : 0 ≤ (C : ℝ) * Q := mul_nonneg C.coe_nonneg hQ.le
     have ht0 : 0 ≤ H.time last - H.time first := sub_nonneg.mpr (H.time_strictMono.monotone hle)
-    nlinarith [mul_le_mul_of_nonneg_right hdt hnonneg, mul_nonneg hnonneg ht0]
+    nlinarith only [htime, mul_le_mul_of_nonneg_right hdt hnonneg, mul_nonneg hnonneg ht0]
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
 end
@@ -547,7 +547,7 @@ theorem exists_first_event_normalized_chart_solution_of_scalar_bound_at_later_ti
     rw [← hpoint]
     exact hscalar y
   have htime' : 2 * C * (H.time last - τ) * (C₀ * q) ≤ 1 := by
-    nlinarith [htime]
+    nlinarith only [htime]
   obtain ⟨i, hf, hni, hil, hsurvives, Ξ, hΞs, hbirth, hfailed⟩ :=
     H.exists_first_event_incoming_chart_of_scalar_bound_at_later_time_tube_C11SP
       first last hle J hJ next hnext hsurvived (mul_pos hC₀ hq) le_rfl hτ hscalarTrace W hW htube
@@ -564,7 +564,7 @@ theorem exists_first_event_normalized_chart_solution_of_scalar_bound_at_later_ti
       constructor
       · exact le_add_of_nonneg_right (div_nonneg ht.1 hq.le)
       · have hh := (div_le_iff₀ hq).mpr
-          (show t ≤ (τ - H.time first) * q by nlinarith [ht.2])
+          (show t ≤ (τ - H.time first) * q by nlinarith only [ht.2])
         linarith
     rw [hmetric t, hmetric₀ t ht, DifferentialGeometry.localPullMetric_scaleMetric,
         DifferentialGeometry.localPullMetric_scaleMetric]
@@ -699,7 +699,8 @@ theorem exists_uniform_cap_window_survival_time_of_radius_lower_bound_tube_C11SP
     have hm := (le_div_iff₀ hden).mp (show q * (H.time last - H.time first) ≤
       1 / (8 * (C : ℝ) * C₀ + 1) from by simpa only [one_div] using hh)
     have ht0 := H.time_strictMono.monotone hle
-    nlinarith [mul_nonneg hq.le (sub_nonneg.mpr ht0)]
+    nlinarith only [hm, hden, ht0, hq, hC₀, C.coe_nonneg,
+      mul_nonneg hq.le (sub_nonneg.mpr ht0)]
   have hsurvive : range J ⊆ range (H.backwardSurvivorMap first last hle first le_rfl hle) := by
     by_contra hnot
     obtain ⟨i, hf, hl, _, Ξ, hΞs, hbirth, xbad, hbad⟩ :=
@@ -719,7 +720,9 @@ theorem exists_uniform_cap_window_survival_time_of_radius_lower_bound_tube_C11SP
     have htime2 : 2 * C * C₀ * θ ≤ 1 := by
       have ht0 := H.time_strictMono.monotone hl
       dsimp only [θ]
-      nlinarith [mul_nonneg hq.le (sub_nonneg.mpr (H.time_strictMono.monotone hle)),
+      nlinarith only [htime8, ht0, hq, hC₀, C.coe_nonneg,
+        mul_nonneg (mul_nonneg C.coe_nonneg hC₀.le) hq.le,
+        mul_nonneg hq.le (sub_nonneg.mpr (H.time_strictMono.monotone hle)),
         mul_nonneg C.coe_nonneg hC₀.le]
     obtain ⟨G, hslabs, hlast, L, hL, hLzero, hmetric, hgram, hRm⟩ :=
       exists_normalized_backwardSurvivor_chart_solution_curvature_bound Ξ hΞ J hbirth
@@ -782,7 +785,7 @@ theorem exists_uniform_cap_window_survival_time_of_radius_lower_bound_tube_C11SP
       rw [← heq]
       dsimp only [Cs]
       norm_num only [Nat.cast_ofNat, show (3 : ℝ)^2=9 by norm_num] at hscal
-      nlinarith [le_abs_self (metricScalarAt (L.base.metric θ) x)]
+      nlinarith only [hscal, hnorm, le_abs_self (metricScalarAt (L.base.metric θ) x)]
     have hdiam : ∀ x ∈ range Φ, ∀ y ∈ range Φ,
         riemannianEDistOf h x y ≤ ENNReal.ofReal (4 * (D+1)) := by
       rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩
@@ -883,7 +886,8 @@ theorem exists_uniform_incoming_cap_window_survival_time_of_radius_lower_bound_t
     have hm := (le_div_iff₀ hden).mp (show q * (s - H.time first) ≤
       1 / (8 * (C : ℝ) * C₀ + 1) from by simpa only [one_div] using hh)
     have ht0 := (H.time_strictMono.monotone hle).trans G.lt.le
-    nlinarith [mul_nonneg hq.le (sub_nonneg.mpr ht0)]
+    nlinarith only [hm, hden, ht0, hq, hC₀, C.coe_nonneg,
+      mul_nonneg hq.le (sub_nonneg.mpr ht0)]
   have hregular (x : standardCapWindow D) : (Ψ x).val ∈ G.terminalRegularRegion := by
     let B : BackwardPointTrace H first last hle (Ψ x).val := Classical.choice (Ψ x).property
     have hB : B.point first le_rfl hle ∈ range J := by

@@ -41,18 +41,19 @@ theorem hamilton_ivey_pinching_scaled
           (I := I) (S.base.metric t0) x⟩ (C / 2) := by
     intro x
     obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) (S.base.metric t0) x hdim
-    rw [curvatureOperatorLowerBoundAt_iff_le_leastCurvatureOperatorEigenvalueAt
-      (I := I) (S.base.metric t0) x basis horth]
-    linarith [hinit x]
+    exact (curvatureOperatorLowerBoundAt_iff_le_leastCurvatureOperatorEigenvalueAt
+      (I := I) (S.base.metric t0) x basis horth _ _).mpr (by linarith only [hinit x])
   have hpinch := (hamilton_ivey_pinching (I := I) S hS hT (half_pos hC)
     hslab hreg hdim hinit').2
   intro t ht x nu hnu
   let k := leastCurvatureOperatorEigenvalueAt (I := I) (S.base.metric t) x
     ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
       (I := I) (S.base.metric t) x⟩
-  have hk : k < 0 := by change 2 * k < 0 at hnu; linarith
+  have hk : k < 0 := by change 2 * k < 0 at hnu; linarith only [hnu]
   have htime : 0 < 1 + 2 * (C / 2) * (t - t0) := by
-    nlinarith [mul_nonneg hC.le (sub_nonneg.mpr ht.1)]
+    have h3 : (0 : Real) ≤ 2 * (C / 2) * (t - t0) :=
+      mul_nonneg (by linarith only [hC]) (sub_nonneg.mpr ht.1)
+    linarith only [h3]
   have harg : (C⁻¹ + t - t0) * (-nu) =
       ((-k) / (C / 2)) * (1 + 2 * (C / 2) * (t - t0)) := by
     change (C⁻¹ + t - t0) * (-(2 * k)) = _
@@ -65,7 +66,7 @@ theorem hamilton_ivey_pinching_scaled
   rw [harg, Real.log_mul (ne_of_gt (div_pos (neg_pos.mpr hk) (half_pos hC)))
     htime.ne']
   change -(2 * k) * _ ≤ _
-  nlinarith [h]
+  linarith only [h]
 
 theorem hamilton_ivey_pinching_normalized
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
@@ -87,7 +88,7 @@ theorem hamilton_ivey_pinching_normalized
   intro t ht x nu hnu
   have h := hamilton_ivey_pinching_scaled (I := I) S hS hT
     (by norm_num : 0 < (1 : Real)) hslab hreg hdim hinit t ht x hnu
-  have htime : 0 < 1 + t - t0 := by linarith [ht.1]
+  have htime : 0 < 1 + t - t0 := by linarith only [ht.1]
   change (-nu) * (Real.log (((1 : Real)⁻¹ + t - t0) * (-nu)) - 3) ≤ _ at h
   rw [inv_one, Real.log_mul htime.ne' (neg_pos.mpr hnu).ne'] at h
   simpa only [add_comm] using h
@@ -104,15 +105,12 @@ theorem hamilton_ivey_pinching_positive_time
         (I := I) (S.base.metric t) x⟩
     nu < 0 → S.scalar t x ≥ (-nu) * (Real.log ((t - s) * (-nu)) - 3) := by
   intro nu hnu
-  have hneg : leastCurvatureOperatorEigenvalueAt (I := I) (S.family.metric t) x
-      ⟨metricRm04At (S.family.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ < 0 := by
-    change 2 * leastCurvatureOperatorEigenvalueAt (I := I) (S.family.metric t) x
-      ⟨metricRm04At (S.family.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ < 0 at hnu
-    linarith only [hnu]
   exact hamilton_ivey_inequality_on_interval_of_complete (I := I) (M := M) S hS hst hslab hreg
-    (fun r _ => RiemannianMetricComplete.of_compact (S.base.metric r)) hdim x hneg
+    (fun r _ => RiemannianMetricComplete.of_compact (S.base.metric r)) hdim x (by
+      change 2 * leastCurvatureOperatorEigenvalueAt (I := I) (S.family.metric t) x
+        ⟨metricRm04At (S.family.metric t) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ < 0 at hnu
+      linarith only [hnu])
 
 theorem curvatureOperatorNonnegative_of_ancient
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
@@ -162,8 +160,11 @@ theorem hamilton_ivey_negative_ratio_tendsto_zero
   have hq : ∀ i, 0 < q i := fun i => neg_pos.mpr (hneg i)
   have hlog : Filter.Tendsto (fun i => Real.log ((C⁻¹ + time i - t0) * q i) - 3)
       l Filter.atTop := by
-    simpa only [sub_eq_add_neg, Function.comp_apply, q] using
-      Filter.tendsto_atTop_add_const_right l (-3) (Real.tendsto_log_atTop.comp hblowup)
+    have h1 : Filter.Tendsto (fun i => Real.log ((C⁻¹ + time i - t0) * q i) + (-3))
+        l Filter.atTop :=
+      Filter.tendsto_atTop_add_const_right l (-3)
+        (Real.tendsto_log_atTop.comp (by simpa only [q] using hblowup))
+    simpa only [sub_eq_add_neg] using h1
   have hratio : Filter.Tendsto (fun i => S.scalar (time i) (point i) / q i)
       l Filter.atTop := by
     apply Filter.tendsto_atTop_mono _ hlog
@@ -173,7 +174,8 @@ theorem hamilton_ivey_negative_ratio_tendsto_zero
       (by simpa only [add_sub_cancel] using hslab i)
       (by simpa only [add_sub_cancel] using hreg i) hdim hinit
       (time i) ⟨htime i, by simp⟩ (point i) (hneg i)
-    simpa only [mul_comm] using h
+    rw [mul_comm]
+    exact h
   constructor
   · exact (hratio.eventually_gt_atTop 0).mono fun i hi =>
       (div_pos_iff_of_pos_right (hq i)).mp hi

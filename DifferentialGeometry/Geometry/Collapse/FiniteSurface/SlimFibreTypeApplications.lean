@@ -49,6 +49,6 @@ theorem compactSpace_connectedSpace_zeroLevel_of_splitting [CompactSpace W]
     hJinj hη hfd hpos hval hS hencl
   have : CompactSpace {x : N // (Φ x).fst = 0} :=
     isCompact_iff_compactSpace.mp (isCompact_splitting_zeroFactor Φ)
-  exact ⟨h.symm.compactSpace, fun hZ => h.connectedSpace_iff.mpr hZ⟩
+  exact ⟨h.symm.compactSpace, h.connectedSpace_iff.mpr⟩
 
 end DifferentialGeometry.Geometry.Collapse

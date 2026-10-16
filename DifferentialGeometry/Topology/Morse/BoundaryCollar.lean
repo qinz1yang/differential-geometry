@@ -13,6 +13,8 @@ private theorem eq_collar_velocity_of_inverse_velocity
     {x v : E} (hx : x ∈ c.target)
     (hv : mfderiv 𝓘(ℝ, E) (J.prod 𝓘(ℝ)) c.symm x v = (0, 1)) :
     v = deriv (fun t => c ((c.symm x).1, t)) (c.symm x).2 := by
+  haveI : ContinuousSMul ℝ E := inferInstance
+  haveI : IsScalarTower ℝ ℝ E := inferInstance
   have hq := c.toPartialEquiv.map_target hx
   have hc := c.mdifferentiableAt (by simp) hq
   have hi := c.symm.mdifferentiableAt (by simp) hx
@@ -49,7 +51,8 @@ private theorem eq_collar_velocity_of_inverse_velocity
     hasMFDerivAt_iff_hasFDerivAt.mp
       ((hc.hasMFDerivAt.comp (c.symm x).2 hp).congr_mfderiv hlinear)
   have hd : HasDerivAt (fun t => c ((c.symm x).1, t)) v (c.symm x).2 := by
-    simpa using hf.hasDerivAt
+    simpa only [ContinuousLinearMap.smulRight_apply, one_apply_eq_self,
+      one_smul] using hf.hasDerivAt
   exact hd.deriv.symm
 
 theorem exists_contDiff_boundary_tangent_vector_field_eq_collar_velocity
@@ -106,26 +109,20 @@ theorem exists_contDiff_boundary_tangent_vector_field_eq_collar_velocity
     apply Set.disjoint_left.mpr
     intro x hx hb
     exact hplane x hx (by simpa only [hfrontier, Set.mem_ofPred_eq] using hb)
-  have hreg : ∀ x ∈ B, x ∉ frontier D →
-      mfderiv 𝓘(ℝ, Fin (n + 1) → ℝ) 𝓘(ℝ) g x ≠ 0 := by
-    intro x hx hn hz
-    have hx0 : x 0 ≠ 0 := by
-      simpa only [hfrontier, Set.mem_ofPred_eq] using hn
-    apply hregular x hx hx0
-    exact mfderiv_eq_fderiv.symm.trans hz
-  have hcharts : ∀ x ∈ B ∩ frontier D,
-      ∃ d : PartialDiffeomorph 𝓘(ℝ, Fin (n + 1) → ℝ)
-        𝓘(ℝ, Fin (n + 1) → ℝ) (Fin (n + 1) → ℝ) (Fin (n + 1) → ℝ) ∞,
-        x ∈ d.source ∧ d.toOpenPartialHomeomorph.IsImage D {z | 0 ≤ z 0} ∧
-        fderiv ℝ (fun u : Fin n → ℝ => g (d.symm (Fin.cons 0 u)))
-          (Fin.tail (d x)) ≠ 0 := by
-    intro x hx
-    refine ⟨d, Set.mem_univ _, hd, ?_⟩
-    exact hboundary x hx.1 (by simpa only [hfrontier, Set.mem_ofPred_eq] using hx.2)
   obtain ⟨X, hX, hXc, hXs, hbounds, ⟨U, hU, hBTU, hUW, hunit⟩,
       htangent, P, hP, hTP, hPt, hcoord⟩ :=
     Manifold.exists_contMDiff_boundary_tangent_vector_field_eq_collar_velocity
-      Ψ hg.contMDiff hheight hB hT hW hBW hTW hTt hTD hreg hcharts
+      Ψ hg.contMDiff hheight hB hT hW hBW hTW hTt hTD
+      (by
+        intro x hx hn hz
+        have hx0 : x 0 ≠ 0 := by
+          simpa only [hfrontier, Set.mem_ofPred_eq] using hn
+        apply hregular x hx hx0
+        exact mfderiv_eq_fderiv.symm.trans hz)
+      (by
+        intro x hx
+        refine ⟨d, Set.mem_univ _, hd, ?_⟩
+        exact hboundary x hx.1 (by simpa only [hfrontier, Set.mem_ofPred_eq] using hx.2))
   let Y : (Fin (n + 1) → ℝ) → (Fin (n + 1) → ℝ) := fun x => X x
   have hrate (x) : NormedSpace.fromTangentSpace (g x)
       (mfderiv 𝓘(ℝ, Fin (n + 1) → ℝ) 𝓘(ℝ) g x (X x)) =

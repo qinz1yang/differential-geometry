@@ -60,8 +60,14 @@ theorem tuple_premises_VAC :
     (∀ (C : ℝ≥0) (n : ℕ), 0 < tupDelta_VAC C n ∧ tupDelta_VAC C n ≤ 1 / ((n : ℝ) + 1)) ∧
     (∀ (C : ℝ≥0) (n : ℕ), (n : ℝ) + 1 ≤ tupRn_VAC C n) ∧
     (∀ (C : ℝ≥0) (n : ℕ), n + 2 ≤ tupM0_VAC C n) :=
-  ⟨fun _ _ => ⟨by unfold tupCb_VAC; positivity, le_rfl⟩,
-    fun _ _ => ⟨by unfold tupDelta_VAC; positivity, le_rfl⟩, fun _ _ => le_rfl, fun _ _ => le_rfl⟩
+  ⟨fun _ n => ⟨by
+      unfold tupCb_VAC
+      exact one_div_pos.mpr (pow_pos (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one) 2),
+    le_rfl⟩,
+    fun _ n => ⟨by
+      unfold tupDelta_VAC
+      exact one_div_pos.mpr (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one),
+    le_rfl⟩, fun _ _ => le_rfl, fun _ _ => le_rfl⟩
 
 /-- 步函数 `ρ`：`t < 1` 取 1，否则 1/4。 -/
 def stepRho_VAC : ℝ → ℝ := fun t => if t < 1 then 1 else 1 / 4
@@ -144,6 +150,15 @@ theorem not_J8HCHN_of_not_pc_VAC {P : OrientedThreeStage.{u}} {g : P.Metric}
     {a₀ : ℝ} (hbad : ¬ SurgeryParamCompat_P6PC q 2) :
     ¬ HgwResJ8H_V11_CHN F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ :=
   fun h => hbad h.1
+
+/-- 局部实例助手（private）：两条见证语句里的 `metricScalarAt` 需要
+`IsManifold ThreeModel 1 ((F.tower.history n).stage 0).Carrier` 的实例；先注册一次，
+避免在每条语句（`_hresJ` / `hHI`）里重复同一次昂贵的实例搜索。其取值即原先实例搜索
+的结果（`infer_instance`），故语句的展开项与原声明 defeq。 -/
+private instance instIsManifoldStageZeroCarrier_VAC
+    {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface.RawSurgery P g) (n : ℕ) :
+    IsManifold ThreeModel 1 ((F.tower.history n).stage 0).Carrier :=
+  by infer_instance
 
 /-- **GAP-WITNESS（binder 级，条件形）**：v11 最终顶层 `_hresJ` 槽类型（逐字）+ env 实例 +
 链对角违反 θ=2 合同 ⇒ `False`（五行元组 `tuple_premises_VAC`，`T₀ := Θ`）。 -/

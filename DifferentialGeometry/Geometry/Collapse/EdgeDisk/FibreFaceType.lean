@@ -47,13 +47,11 @@ theorem exists_sameDisk_faceTransport
   intro κ hκ hwhole hboundary
   obtain ⟨Ψ, hsupport, htrace, hfaceImage⟩ :=
     exists_diffeomorph_face_of_compact_transport h T hh hT a c hε hreg hface hQ hloc
-  let κ' : ClosedCell 2 → Y := Ψ ∘ κ
-  have hκ' : IsSmoothEmbedding (𝓡∂ 2) I ∞ κ' :=
-    ⟨hκ.isImmersion.comp_diffeomorph Ψ, Ψ.toHomeomorph.isEmbedding.comp hκ.isEmbedding⟩
-  refine ⟨Ψ, κ', hsupport, rfl, hκ', ?_, ?_⟩
-  · rw [show range κ' = Ψ '' range κ from range_comp Ψ κ, hwhole]
+  refine ⟨Ψ, Ψ ∘ κ, hsupport, rfl,
+    ⟨hκ.isImmersion.comp_diffeomorph Ψ, Ψ.toHomeomorph.isEmbedding.comp hκ.isEmbedding⟩, ?_, ?_⟩
+  · rw [show range (Ψ ∘ κ) = Ψ '' range κ from range_comp Ψ κ, hwhole]
     exact htrace
-  · rw [show κ' '' (𝓡∂ 2).boundary (ClosedCell 2) =
+  · rw [show (Ψ ∘ κ) '' (𝓡∂ 2).boundary (ClosedCell 2) =
       Ψ '' (κ '' (𝓡∂ 2).boundary (ClosedCell 2)) from image_comp Ψ κ _, hboundary]
     exact hfaceImage
 

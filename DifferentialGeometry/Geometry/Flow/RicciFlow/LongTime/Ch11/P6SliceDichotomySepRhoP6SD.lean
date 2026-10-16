@@ -33,6 +33,21 @@ universe u
 
 open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
+/-- Performance-only local instance (file-scoped helper, no public API change): the level-`1`
+smoothness instance for stage carriers, mirroring the `IsManifold.of_le (n := ∞)` idiom used
+throughout this library. It makes the implicit instance arguments of `metricScalarAt` /
+`SolutionOn.scalar` resolve directly instead of running the expensive generic search. -/
+private local instance (priority := 2000) instStageCarrierManifoldOne_P6SD
+    (P : OrientedThreeStage.{u}) : IsManifold ThreeModel 1 P.Carrier :=
+  IsManifold.of_le (I := ThreeModel) (M := P.Carrier) (n := ∞) (by decide)
+
+/-- Performance-only local instance (file-scoped helper, no public API change): the level-`∞`
+smoothness instance for stage carriers resolves straight from the structure field instead of
+enumerating the generic `IsManifold` search for every `riemannianEDistOf` / `riemannianBallOf` /
+`SolutionOn.scalar` occurrence. -/
+private local instance (priority := 2000) instStageCarrierManifoldTop_P6SD
+    (P : OrientedThreeStage.{u}) : IsManifold ThreeModel ∞ P.Carrier := P.smooth
+
 namespace RetainedCoreHistory
 
 /-- **history trace ⇒ prefix trace（`_P6SD`）**：`backwardPointTraceOfPrefix` 的逆向：终点为 `k` 的
@@ -242,24 +257,25 @@ theorem ObservedHistory.hUVC_of_selection_Cg_sepRho_P6SD {eps C1' C2' : ℝ} {Ct
       (min 1 (1 / (2 * Real.sqrt 3 * (9 + 2 * Real.exp 4)))) := ⟨_, rfl⟩
   have hρ : 0 < localPropagationRadius C2' := localPropagationRadius_pos hC2
   have hm1 : (1 : ℝ) ≤ max (Ctime' : ℝ) 1 := le_max_right _ _
-  have hc0 : (0 : ℝ) ≤ 1 / (2 * max (Ctime' : ℝ) 1) := by positivity
+  have hc0 : (0 : ℝ) ≤ 1 / (2 * max (Ctime' : ℝ) 1) :=
+    div_nonneg zero_le_one (by linarith only [hm1])
   have hc1 : 1 / (2 * max (Ctime' : ℝ) 1) ≤ 1 := by
-    rw [div_le_one (by linarith)]
-    linarith
+    rw [div_le_one (by linarith only [hm1])]
+    linarith only [hm1]
   have hCc : (Ctime' : ℝ) * (1 / (2 * max (Ctime' : ℝ) 1)) ≤ 1 / 2 := by
-    rw [mul_one_div, div_le_div_iff₀ (by positivity) (by norm_num)]
-    linarith [le_max_left (Ctime' : ℝ) 1]
+    rw [mul_one_div, div_le_iff₀ (by linarith only [hm1])]
+    linarith only [le_max_left (Ctime' : ℝ) 1]
   have hnat : Tendsto (fun n : ℕ => (n : ℝ) + 1) atTop atTop :=
     tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop
   intro Rad B σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd T Kc hDw hDd hT hKc htr
   have hφt : Tendsto φ atTop atTop := hφ.tendsto_atTop
   have hX1 : (1 : ℝ) ≤ max B 0 - σ₁ + 1 := by
-    have := le_max_right B 0
-    linarith
+    have hB0 := le_max_right B 0
+    linarith only [hB0, h12, hσ₂]
   filter_upwards [hclosC Rad B σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd T Kc hDw hDd hT hKc htr,
     Filter.Eventually.filter_mono hφt
       (hL.eventually_ge_atTop (max (2 * max Rad 0) (max B 0 - σ₁ + 1))),
-    Filter.Eventually.filter_mono hφt (hwin (max B 0 - σ₁ + 1) (by linarith)),
+    Filter.Eventually.filter_mono hφt (hwin (max B 0 - σ₁ + 1) (zero_lt_one.trans_le hX1)),
     Filter.Eventually.filter_mono hφt hκR, Filter.Eventually.filter_mono hφt hdistσ,
     Filter.Eventually.filter_mono hφt (hL.eventually_ge_atTop (max (max
       (8 * localPropagationRadius C2')
@@ -275,11 +291,11 @@ theorem ObservedHistory.hUVC_of_selection_Cg_sepRho_P6SD {eps C1' C2' : ℝ} {Ct
   have hcl' := hcl j' v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hwseed hwnear hRw
   have hRn := hR n
   have hLX : max B 0 - σ₁ + 1 ≤ L n := (le_max_right _ _).trans hLn
-  have hL0 : 0 ≤ L n := by linarith
+  have hL0 : 0 ≤ L n := zero_le_one.trans (hX1.trans hLX)
   have hRad : 2 * max Rad 0 ≤ L n := (le_max_left _ _).trans hLn
   have hvσ : v ≤ (σ n : ℝ) := by
     have : σ₂ / R n < 0 := div_neg_of_neg_of_pos hσ₂ hRn
-    linarith
+    linarith only [this, hvσ2]
   have hwinB : ∀ τ : ℝ, v - B / ((Kh n).event j').incoming.flow.scalar v w ≤ τ →
       (aSeed n : ℝ) ≤ τ ∧ (σ n : ℝ) - L n ^ 2 / R n ≤ τ := fun τ hτ => by
     obtain ⟨e1, e2⟩ := window_P6L3 hRn hRw hvσ1 hτ le_rfl hX1 hLX
@@ -287,7 +303,7 @@ theorem ObservedHistory.hUVC_of_selection_Cg_sepRho_P6SD {eps C1' C2' : ℝ} {Ct
   have hwin0 : (aSeed n : ℝ) ≤ v ∧ (σ n : ℝ) - L n ^ 2 / R n ≤ v := by
     have hX0 : max 0 0 - σ₁ + 1 ≤ max B 0 - σ₁ + 1 := by
       rw [max_self]
-      linarith [le_max_right B 0]
+      linarith only [le_max_right B 0]
     obtain ⟨e1, e2⟩ := window_P6L3 (B := 0) (τ := v) hRn hRw hvσ1 (by simp) hX0 hX1 hLX
     exact ⟨hwn.trans e1, e2⟩
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
@@ -403,10 +419,8 @@ theorem ObservedHistory.hUVC_of_selection_Cg_sepRho_P6SD {eps C1' C2' : ℝ} {Ct
         change (Ctime' : ℝ) * ((K n).toHistory.event j').incoming.flow.scalar v z * (v - v') ≤
           1 / 2
         have h1' := mul_le_mul_of_nonneg_left hRz Ctime'.coe_nonneg
-        calc (Ctime' : ℝ) * ((K n).toHistory.event j').incoming.flow.scalar v z * (v - v')
-            = (Ctime' : ℝ) * ((v - v') *
-              ((K n).toHistory.event j').incoming.flow.scalar v z) := by ring
-          _ ≤ 1 / 2 := h1'.trans hCc
+        rw [mul_assoc, mul_comm (((K n).toHistory.event j').incoming.flow.scalar v z) (v - v')]
+        exact h1'.trans hCc
       have hgt := (K n).scalar_gt_of_slabs_prefix_P6SB2 hQ0 hslabQ j' vJ hactJ ip fp hfp z Btrp vI
         hv'.1 hv'.2 hvIJ hB htime
       exact absurd hgt (not_lt.mpr hA)
@@ -428,10 +442,8 @@ theorem ObservedHistory.hUVC_of_selection_Cg_sepRho_P6SD {eps C1' C2' : ℝ} {Ct
           exact le_max_left _ _
         · rw [le_div_iff₀ hRn, one_mul]
           exact hCgR.trans (le_max_left _ _)
-      calc Qb * R n ≤ max (Cg * R n)
-            (((K n).toHistory.event j').incoming.flow.scalar v z) / R n * R n :=
-          mul_le_mul_of_nonneg_right hle hRn.le
-        _ = _ := div_mul_cancel₀ _ hRn.ne'
+      exact (mul_le_mul_of_nonneg_right hle hRn.le).trans
+        (le_of_eq (div_mul_cancel₀ _ hRn.ne'))
     have hQbQ : Qb * R n ≤ 2 * max ((n : ℝ) + 1) (Q n) :=
       hQbM.trans (max_le (by linarith only [hRx, hA, hQ0]) hB)
     have hacc1 : (p n).modelAccuracy ≤ min ε₀ (1 / 2) := (hacc n).trans hacn
@@ -481,7 +493,7 @@ theorem ObservedHistory.hUVC_of_selection_Cg_sepRho_P6SD {eps C1' C2' : ℝ} {Ct
         ((K n).toHistory.activeStage_mono hvJT) h1 h2
       exact (edist_stage_eq_P6L2 j' hactJ v _ w' _ w hs hww).trans_le hwseed
     have hc' : 0 ≤ L n / 2 / Real.sqrt (R n) :=
-      div_nonneg (div_nonneg hL0 (by norm_num)) (Real.sqrt_nonneg _)
+      div_nonneg (div_nonneg hL0 (by norm_num1)) (Real.sqrt_nonneg _)
     have hbud : riemannianEDistOf
           ((K n).toHistory.stageMetric ((K n).toHistory.activeStage vJ) vJ)
           ((seedTrace n).point ((K n).toHistory.activeStage vJ)

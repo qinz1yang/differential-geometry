@@ -27,9 +27,9 @@ def segmentLeftChart_BCF : HalfChart_BCF (univ : Set ℝ) (Icc (0 : ℝ) 1) wher
   isOpen_V := isOpen_Iio
   V_subset := subset_univ _
   smooth := contDiff_id.contDiffOn
-  coord := fun t _ => by simp
+  coord := fun t _ => by simp only [ContinuousLinearMap.id_apply, id_eq, add_zero]
   mem := fun _ _ => mem_univ _
-  relOpen := ⟨univ, isOpen_univ, by simp⟩
+  relOpen := ⟨univ, isOpen_univ, by simp only [univ_inter, image_id]⟩
   isOpen_O := isOpen_Iio
   inter_eq := by
     ext z
@@ -37,7 +37,7 @@ def segmentLeftChart_BCF : HalfChart_BCF (univ : Set ℝ) (Icc (0 : ℝ) 1) wher
     · rintro ⟨⟨h0, -⟩, h⟩
       exact ⟨z, ⟨h, h0⟩, rfl⟩
     · rintro ⟨t, ⟨ht, ht0⟩, rfl⟩
-      exact ⟨⟨ht0, by have : t < 3 / 4 := ht; change t ≤ 1; linarith⟩, ht⟩
+      exact ⟨⟨ht0, by have : t < 3 / 4 := ht; change t ≤ 1; linarith only [this]⟩, ht⟩
 
 /-- The right half chart `1 - t`. -/
 def segmentRightChart_BCF : HalfChart_BCF (univ : Set ℝ) (Icc (0 : ℝ) 1) where
@@ -51,7 +51,8 @@ def segmentRightChart_BCF : HalfChart_BCF (univ : Set ℝ) (Icc (0 : ℝ) 1) whe
   isOpen_V := isOpen_Iio
   V_subset := subset_univ _
   smooth := (contDiff_const.sub contDiff_id).contDiffOn
-  coord := fun t _ => by simp
+  coord := fun t _ => by
+    simp only [neg_apply, ContinuousLinearMap.id_apply, neg_sub, sub_add_cancel]
   mem := fun _ _ => mem_univ _
   relOpen := ⟨univ, isOpen_univ, by
     ext z
@@ -66,9 +67,9 @@ def segmentRightChart_BCF : HalfChart_BCF (univ : Set ℝ) (Icc (0 : ℝ) 1) whe
     simp only [mem_inter_iff, mem_Icc, mem_Ioi, mem_image, mem_Iio, mem_Ici]
     constructor
     · rintro ⟨⟨h0, h1⟩, h⟩
-      exact ⟨1 - z, ⟨by linarith, by linarith⟩, by ring⟩
+      exact ⟨1 - z, ⟨by linarith only [h], by linarith only [h1]⟩, by ring⟩
     · rintro ⟨t, ⟨ht, ht0⟩, rfl⟩
-      exact ⟨⟨by linarith, by linarith⟩, by linarith⟩
+      exact ⟨⟨by linarith only [ht], by linarith only [ht0]⟩, by linarith only [ht]⟩
 
 theorem exists_components_segment_BCF :
     ∃ (n m : ℕ) (a : Fin n → ℝ → ℝ) (l : Fin m → Circle → ℝ),
@@ -88,10 +89,10 @@ theorem exists_components_segment_BCF :
     by_cases h : (y : ℝ) ≤ 1 / 2
     · simp only [d, h, ↓reduceIte]
       change (y : ℝ) ∈ Iio (3 / 4)
-      exact mem_Iio.mpr (by linarith)
+      exact mem_Iio.mpr (by linarith only [h])
     · simp only [d, h, ↓reduceIte]
       change (y : ℝ) ∈ Ioi (1 / 4)
-      exact mem_Ioi.mpr (by have := not_le.mp h; linarith)
+      exact mem_Ioi.mpr (by have := not_le.mp h; linarith only [this])
   obtain ⟨n, m, a, l, h1, h2, h3, h4, h5, h6, h7, h8, -, -⟩ :=
     exists_components_of_halfCharts_BCF (T := Icc (0 : ℝ) 1) isCompact_Icc
       (fun _ => (univ : Set ℝ)) d hd

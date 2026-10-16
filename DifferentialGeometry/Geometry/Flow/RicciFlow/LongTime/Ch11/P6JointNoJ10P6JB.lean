@@ -556,6 +556,7 @@ theorem canonicalLateTimeCore_of_jointWN_noJ10_P6JB :
       intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
         hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
         hQρ hroom hball hdistσ hev hlt
+      clear hB hT₀m hQm hrest hanti hcan hder
       obtain ⟨p, pF, Qs, T₀g, recordsK, a₀, hT₀', ⟨recordsF⟩, ha₀, hHI, hcanK, hδF, hacc, hrad, hord,
         hscaleK,
         hbirthA, hslabK, hcwpL, ⟨κd, hκd, hvolK⟩, hdistC, hdistW, ⟨κ, ρV, hκ, hρV, hκR⟩,
@@ -563,6 +564,7 @@ theorem canonicalLateTimeCore_of_jointWN_noJ10_P6JB :
         hgap A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm hT₀l seedTrace
           σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ hroom hball
           hdistσ hev hlt
+      clear hgap hlate htime hsmallo hvolo hT₀l hwin' hroomT hradii hQρ hball
       obtain ⟨hHI', hcanK', hδF', hscaleK', hbirthA', hpinch', hslab'⟩ :=
         hK Ho c hc Ctime₀ Qs T₀g p pF recordsK a₀ recordsF
           ha₀ hHI hcanK hδF hscaleK hbirthA hslabK
@@ -629,6 +631,7 @@ theorem canonicalLateTimeCore_of_jointWN_noJ10_P6JB :
         seedTrace L hL 4 (by norm_num)
         hgood hwin hdistC hdistW (Aκ := A + 3) (κ := κ) hκ (fun _ => 1) ρV hρV hroom hdistσ hκR hclosG
         hsel
+  clear hB hB' hgap
   refine GC.LongTime.Ch11.canonicalLateTimeCore_of_normalized_prefix_P6TC hanti hcan hder T₀ Qt
     ?_
   intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
@@ -968,6 +971,7 @@ theorem canonicalLateTimeCore_of_jointD_noJ10_P6JB :
     hgap A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm hT₀l seedTrace
       σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ hroom hball
       hdistσ hev hlt
+  clear hgap hanti hcan hder hT₀m hQm hsmallo hvolo hwin' hroomT hradii hball hdistσ hlt hQR hsel hgood
   obtain ⟨jc, yGc, hjtc, htjc, hyGc, hscc⟩ :=
     RetainedCoreHistory.eventInterior_data_P6X (K := K) σ y hev
   have hcr : ∀ n, c n = r n ^ 2 := fun _ => rfl
@@ -1653,6 +1657,7 @@ theorem canonicalLateCore_of_jointWN_noJ10_P6JB :
     intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
       hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
       hQρ hroom hball hdistσ hev hlt
+    clear hB hT₀m hQm hrest hanti hcan hder
     obtain ⟨p, pF, Qs, T₀g, recordsK, a₀, hT₀', ⟨recordsF⟩, ha₀, hHI, hcanK, hδF, hacc, hrad, hord,
       hscaleK,
       hbirthA, hslabK, hcwpL, ⟨κd, hκd, hvolK⟩, hdistC, hdistW, ⟨κ, ρV, hκ, hρV, hκR⟩,
@@ -1660,6 +1665,7 @@ theorem canonicalLateCore_of_jointWN_noJ10_P6JB :
       hgap A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm hT₀l seedTrace
         σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ hroom hball
         hdistσ hev hlt
+    clear hgap hlate htime hsmallo hvolo hT₀l hwin' hroomT hradii hQρ hball
     obtain ⟨hHI', hcanK', hδF', hscaleK', hbirthA', hpinch', hslab'⟩ :=
       hK Ho c hc Ctime₀ Qs T₀g p pF recordsK a₀ recordsF
         ha₀ hHI hcanK hδF hscaleK hbirthA hslabK
@@ -1709,6 +1715,7 @@ theorem canonicalLateCore_of_jointWN_noJ10_P6JB :
         (((recordsK n i hi').static b).rescale_P6M_window (c n) (hc n)))
     · exact ht.trans_eq (congrArg (fun z => (1 - 1 / ((n : ℝ) + 2)) * z⁻¹)
         (((recordsK n i hi').static b).rescale_P6M_scale (c n) (hc n)))
+  clear hB hB' hgap
   refine GC.LongTime.Ch11.canonicalLateCore_of_normalized_prefix_P6X3 hanti hcan hder T₀ Qt ?_
   intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
     hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
@@ -2045,6 +2052,7 @@ theorem canonicalLateCore_of_jointD_noJ10_P6JB :
     hgap A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm hT₀l seedTrace
       σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ hroom hball
       hdistσ hev hlt
+  clear hgap hanti hcan hder hT₀m hQm hsmallo hvolo hwin' hroomT hradii hball hdistσ hlt hQR hsel hgood
   obtain ⟨jc, yGc, hjtc, htjc, hyGc, hscc⟩ :=
     RetainedCoreHistory.eventInterior_data_P6X (K := K) σ y hev
   have hcr : ∀ n, c n = r n ^ 2 := fun _ => rfl

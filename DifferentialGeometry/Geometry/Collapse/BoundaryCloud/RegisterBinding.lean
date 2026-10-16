@@ -32,11 +32,8 @@ theorem subsingleton_supports_meeting_reference_ball (R : BoundaryRegister D T)
   have hL : 0 < closedLongLength R.later.excl := by
     unfold closedLongLength
     exact mul_pos (by norm_num) R.later.Δ_pos
-  have hr : R.physicalScale * (1000 * closedLongLength R.later.excl) < 1 := by
-    have h := R.physicalScale_lt_long
-    rw [lt_div_iff₀ (by positivity)] at h
-    exact h
-  exact BoundaryCloud.subsingleton_supports_meeting_reference_ball S hsep hC hL hRa0 hRa hr
+  exact BoundaryCloud.subsingleton_supports_meeting_reference_ball S hsep hC hL hRa0 hRa
+    ((lt_div_iff₀ (mul_pos (by norm_num) hL)).mp R.physicalScale_lt_long)
 
 /-- BCG05 with the register's `r_∂ < 10⁻⁴`: a core preimage whose physical block is within `r_∂` of
 the block at a band height `32 ≤ t ≤ 78` has marker exactly one and height in `(31, 79)`. -/
@@ -54,7 +51,7 @@ theorem block_error_lt (R : BoundaryRegister D T) {K : Type*} [NormedAddCommGrou
   have h := norm_sub_lt_of_isolation (R.stage.c_pos 2) R.physicalScale_pos hzero herr
   have h2 := R.twenty_c₃_mul_lt
   norm_num at h2 ⊢
-  linarith
+  first | exact h.trans h2 | linarith
 
 /-- BCG06 with the register's `ε_∂`: on the internal frontier `u_b = 40 v_b`, `v_b ≥ .9`, every
 point of the full preimage has `|η_b - 40| < .001`. -/
@@ -63,7 +60,7 @@ theorem abs_height_sub_forty_lt_thousandth (R : BoundaryRegister D T) {u v η ζ
     (hv : |v - ζ| < 20 * R.stage.c 2 * R.physicalScale) (hv9 : 9 / 10 ≤ v) (heq : u = 40 * v) :
     |η - 40| < 1 / 1000 := by
   have h := R.twenty_c₃_mul_lt
-  exact BoundaryCloud.abs_height_sub_forty_lt_thousandth hu hv hv9 (by norm_num at h ⊢; linarith)
-    heq
+  exact BoundaryCloud.abs_height_sub_forty_lt_thousandth hu hv hv9
+    (by norm_num at h ⊢; first | exact h | linarith) heq
 
 end DifferentialGeometry.Geometry.Collapse.BoundaryRegister

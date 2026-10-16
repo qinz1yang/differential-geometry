@@ -210,33 +210,34 @@ theorem lc88_boundary_collapse_packet_cusp_of_no_threshold_IDX2
               Disjoint (⋃ z, ⋃ hz : z ∈ F.zero.centres,
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius)
                 (⋃ i, tsupport (P.toBoundaryCollarPacket.block i))))) := by
-  obtain ⟨δS, hδS, a₂, ha₂, hR⟩ :=
-    lc88_boundary_collapse_packet_cusp_BCUSP1_IDX2 hσs hσs1 K hK A hA
-  refine ⟨δS, hδS, a₂, ha₂, fun γ hγ hγ1 => ?_⟩
-  obtain ⟨β₀, hβ₀, hβ₀a, hR⟩ := hR γ hγ hγ1
-  refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
-  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hR⟩ := hR βc γc hβc hβγ hγc hγc1
-  refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
-  obtain ⟨τ₀, hτ₀, bc₀, hbc₀, hR⟩ := hR β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
-  refine ⟨τ₀, hτ₀, bc₀, hbc₀, fun σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 s b' s' i1 i2 i3 i4 i5
-    i6 i7 i8 => ?_⟩
-  obtain ⟨a₀, b₁, ha₀, hb₁, hR⟩ := hR σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 s b' s' i1 i2 i3
-    i4 i5 i6 i7 i8
-  refine ⟨a₀, b₁, ha₀, hb₁, fun σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 => ?_⟩
-  obtain ⟨w₀, hw₀, hR⟩ := hR σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5
-  refine ⟨w₀, hw₀, fun w hw hww hwc b hb l1 l2 l3 l4 => ?_⟩
-  obtain ⟨b₀, hb₀, hR⟩ := hR w hw hww hwc b hb l1 l2 l3 l4
-  refine ⟨b₀, hb₀, fun β hβ2 hβ1 hβ1b hβ11 hβ3 ζ hζ1 hζ2 βd εN hβd hεN => ?_⟩
-  obtain ⟨εr, δ', Λ', hεr, hεr1, hδ', hΛ', hR⟩ := hR β hβ2 hβ1 hβ1b hβ11 hβ3 ζ hζ1 hζ2 βd εN hβd
-    hεN
-  refine ⟨εr, δ', Λ', hεr, hεr1, hδ', hΛ', fun T hT hTΛ e he he1 Lmax hLmax δ₀ hδ₀ hδ₀S
-    Good h => ?_⟩
+  refine Exists.imp (fun δS => And.imp_right (fun hR => ?_))
+    (lc88_boundary_collapse_packet_cusp_BCUSP1_IDX2 hσs hσs1 K hK A hA)
+  refine Exists.imp (fun a₂ => And.imp_right (fun hR γ hγ hγ1 => ?_)) hR
+  refine Exists.imp (fun β₀ => And.imp_right (And.imp_right
+    (fun hR βc γc hβc hβγ hγc hγc1 => ?_))) (hR γ hγ hγ1)
+  refine Exists.imp (fun σ₀ => And.imp_right (fun hR => ?_))
+    (hR βc γc hβc hβγ hγc hγc1)
+  refine Exists.imp (fun Δ₀ => And.imp_right
+    (fun hR β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_)) hR
+  refine Exists.imp (fun τ₀ => And.imp_right (fun hR => ?_))
+    (hR β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ)
+  refine Exists.imp (fun bc₀ => And.imp_right
+    (fun hR σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 s b' s' i1 i2 i3 i4 i5 i6 i7 i8 => ?_)) hR
+  refine Exists.imp (fun a₀ => Exists.imp (fun b₁ => And.imp_right (And.imp_right
+    (fun hR σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 => ?_))))
+    (hR σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 s b' s' i1 i2 i3 i4 i5 i6 i7 i8)
+  refine Exists.imp (fun w₀ => And.imp_right
+    (fun hR w hw hww hwc b hb l1 l2 l3 l4 => ?_)) (hR σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5)
+  refine Exists.imp (fun b₀ => And.imp_right
+    (fun hR β hβ2 hβ1 hβ1b hβ11 hβ3 ζ hζ1 hζ2 βd εN hβd hεN => ?_))
+    (hR w hw hww hwc b hb l1 l2 l3 l4)
+  refine Exists.imp (fun εr => Exists.imp (fun δ' => Exists.imp (fun Λ' =>
+    And.imp_right (And.imp_right (And.imp_right (And.imp_right
+      (fun hR T hT hTΛ e he he1 Lmax hLmax δ₀ hδ₀ hδ₀S Good h => ?_)))))))
+    (hR β hβ2 hβ1 hβ1b hβ11 hβ3 ζ hζ1 hζ2 βd εN hβd hεN)
   -- BBR03's counterexample sequence (universe `0`) at the ratios `δ_{n+1}` for THIS `δ₀`
-  refine (exists_boundary_counterexample_sequence_of_no_threshold.{0} K A hδ₀ Good h).elim
-    fun W x1 => ?_
-  refine x1.elim fun hW x2 => ?_
-  refine x2.elim fun g x3 => ?_
-  refine x3.elim fun B hB => ?_
+  obtain ⟨W, hW, g, B, hB⟩ :=
+    exists_boundary_counterexample_sequence_of_no_threshold.{0} K A hδ₀ Good h
   let _ : ∀ n, ConnectedSpace (W n).Carrier := hW
   exact ⟨W, hW, g, B, fun n => (hB n).1, fun n => (hB n).2.1, fun n => (hB n).2.2,
     hR T hT hTΛ e he he1 Lmax hLmax δ₀ hδ₀ hδ₀S W g B (fun n => (hB n).1) (fun n => (hB n).2.1)⟩

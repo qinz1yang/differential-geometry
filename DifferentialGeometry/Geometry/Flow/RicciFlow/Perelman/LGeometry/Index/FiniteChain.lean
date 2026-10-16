@@ -64,45 +64,45 @@ theorem sum_lRegularizedIndex_trace_smul_function_of_local_isometries
           t 0 * (chi (t 0)) ^ 2 * (S 0).scalar (T - (t 0) ^ 2) (α 0 (t 0))) -
         ∑ i : Fin (n + 1), ∫ r in t i.castSucc..t i.succ,
           (chi r / r) ^ 2 * lHamSq (S i) T (α i) r := by
-  let boundary (i : Fin (n + 1)) (r : ℝ) := r * (chi r) ^ 2 * (S i).scalar (T - r ^ 2) (α i r)
-  have hmatch (i : Fin n) : boundary i.castSucc (t i.castSucc.succ) =
-      boundary i.succ (t i.succ.castSucc) := by
-    have htime : i.succ.castSucc = i.castSucc.succ := Fin.ext rfl
-    rw [htime]
-    dsimp only [boundary]
-    congr 1
-    have hleftScalar := metricScalarAt_localPull
-      ((S i.castSucc).base.metric (T - (t i.castSucc.succ) ^ 2)) (leftMap i) (hleft i) (x i)
-    have hrightScalar := metricScalarAt_localPull
-      ((S i.succ).base.metric (T - (t i.castSucc.succ) ^ 2)) (rightMap i) (hright i) (x i)
-    rw [← hmetricLeft i] at hleftScalar
-    rw [← hmetricRight i] at hrightScalar
-    change metricScalarAt ((S i.castSucc).base.metric (T - (t i.castSucc.succ) ^ 2))
-        (α i.castSucc (t i.castSucc.succ)) =
-      metricScalarAt ((S i.succ).base.metric (T - (t i.castSucc.succ) ^ 2))
-        (α i.succ (t i.castSucc.succ))
-    rw [hpointLeft i, hpointRight i]
-    exact hleftScalar.symm.trans hrightScalar
+  have htel (left right : Fin (n + 1) → ℝ)
+      (hmatch : ∀ i : Fin n, right i.castSucc = left i.succ) :
+      (∑ i : Fin (n + 1), (right i - left i)) = right (Fin.last n) - left 0 := by
+    rw [Finset.sum_sub_distrib, Fin.sum_univ_castSucc right, Fin.sum_univ_succ left]
+    have hs : (∑ i : Fin n, right i.castSucc) = ∑ i : Fin n, left i.succ := by
+      apply Finset.sum_congr rfl
+      intro i _
+      exact hmatch i
+    rw [hs]
+    ring
   have hsum := Finset.sum_congr (s₁ := Finset.univ) (s₂ := Finset.univ) rfl (fun i _ =>
     lRegularizedIndex_trace_smul_function (S i) (hS i) T (α i) (P i) chi dchi
       (t i.castSucc) (t i.succ) (ht0.trans_le (ht (Fin.zero_le _)))
       (ht i.castSucc_le_succ) (hchi i) (hclock i) (hα i) (hP i) (hDP i) (hON i)
       (hIint i) (henergy i) (hHam i))
   rw [Finset.sum_sub_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum] at hsum
-  have hboundary : (∑ i : Fin (n + 1),
-      (boundary i (t i.succ) - boundary i (t i.castSucc))) =
-      boundary (Fin.last n) (t (Fin.last (n + 1))) - boundary 0 (t 0) := by
-    rw [Finset.sum_sub_distrib,
-      Fin.sum_univ_castSucc (fun i => boundary i (t i.succ)),
-      Fin.sum_univ_succ (fun i => boundary i (t i.castSucc))]
-    have hs := Finset.sum_congr (s₁ := Finset.univ) (s₂ := Finset.univ) rfl (fun i _ => hmatch i)
-    rw [hs]
-    change (∑ i : Fin n, boundary i.succ (t i.succ.castSucc)) +
-      boundary (Fin.last n) (t (Fin.last (n + 1))) -
-      (boundary 0 (t 0) + ∑ i : Fin n, boundary i.succ (t i.succ.castSucc)) = _
-    ring
-  change _ = (Module.finrank ℝ E : ℝ) / 2 * _ -
-    (∑ i : Fin (n + 1), (boundary i (t i.succ) - boundary i (t i.castSucc))) - _ at hsum
+  have hboundary := htel
+    (fun i : Fin (n + 1) =>
+      t i.castSucc * (chi (t i.castSucc)) ^ 2 * (S i).scalar (T - (t i.castSucc) ^ 2)
+        (α i (t i.castSucc)))
+    (fun i : Fin (n + 1) =>
+      t i.succ * (chi (t i.succ)) ^ 2 * (S i).scalar (T - (t i.succ) ^ 2)
+        (α i (t i.succ))) (by
+      intro i
+      have hclock : i.succ.castSucc = i.castSucc.succ := Fin.ext rfl
+      rw [hclock]
+      congr 1
+      have hleftScalar := metricScalarAt_localPull
+        ((S i.castSucc).base.metric (T - (t i.castSucc.succ) ^ 2)) (leftMap i) (hleft i) (x i)
+      have hrightScalar := metricScalarAt_localPull
+        ((S i.succ).base.metric (T - (t i.castSucc.succ) ^ 2)) (rightMap i) (hright i) (x i)
+      rw [← hmetricLeft i] at hleftScalar
+      rw [← hmetricRight i] at hrightScalar
+      change metricScalarAt ((S i.castSucc).base.metric (T - (t i.castSucc.succ) ^ 2))
+          (α i.castSucc (t i.castSucc.succ)) =
+        metricScalarAt ((S i.succ).base.metric (T - (t i.castSucc.succ) ^ 2))
+          (α i.succ (t i.castSucc.succ))
+      rw [hpointLeft i, hpointRight i]
+      exact hleftScalar.symm.trans hrightScalar)
   rw [hboundary] at hsum
   exact hsum
 

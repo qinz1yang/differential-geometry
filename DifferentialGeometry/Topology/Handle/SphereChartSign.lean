@@ -252,7 +252,8 @@ theorem det_stereoChart_comp_mul_pos (p : sphere (0 : EuclideanSpace ℝ (Fin 3)
   -- constant sign of the radial chart's Jacobian
   have hconn : IsPreconnected X.source := by
     rw [hXsource]
-    exact ((convex_Ioi (0 : ℝ)).prod convex_univ).isPreconnected
+    exact (convex_Ioi (0 : ℝ)).isPreconnected.prod
+      (convex_univ : Convex ℝ (univ : Set E2)).isPreconnected
   have hsign := DifferentialGeometry.Analysis.det_fderiv_pos_iff_of_preconnected X hconn hq₀ hq₂
   have hA₁ne := DifferentialGeometry.Analysis.det_fderiv_ne_zero_of_partialDiffeomorph X hq₀
   have hA₂ne := DifferentialGeometry.Analysis.det_fderiv_ne_zero_of_partialDiffeomorph X hq₂

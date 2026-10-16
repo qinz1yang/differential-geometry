@@ -158,31 +158,72 @@ theorem lpa06_simultaneous_finite_local_cover
           ∀ c (hc : c ∈ P.zero.centres) c' (hc' : c' ∈ P.zero.centres), c ≠ c' →
             Disjoint (tsupport fun x => annularCutoff cutoffProfile ((P.zero.zero c hc).radial x))
               (tsupport fun x => annularCutoff cutoffProfile ((P.zero.zero c' hc').radial x)) := by
-  obtain ⟨a₂, ha₂, h⟩ := lpa04_simultaneous_interior_choice hσs hσs1 K hK A hA
+  refine (lpa04_simultaneous_interior_choice hσs hσs1 K hK A hA).elim fun a₂ hrestA => ?_
+  have ha₂ : 0 < a₂ := hrestA.1
+  have h := hrestA.2
   refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
-  obtain ⟨β₀, hβ₀, hβ₀a, h⟩ := h γ hγ hγ1
+  refine (h γ hγ hγ1).elim fun β₀ hrestA => ?_
+  have hβ₀ : 0 < β₀ := hrestA.1
+  have hβ₀a : β₀ ≤ a₂ := hrestA.2.1
+  have h := hrestA.2.2
   refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
-  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, h⟩ := h βc γc hβc hβγ hγc hγc1
+  refine (h βc γc hβc hβγ hγc hγc1).elim fun σ₀ hrestA => ?_
+  have hσ₀ : 0 < σ₀ := hrestA.1
+  refine (hrestA.2).elim fun Δ₀ hrestB => ?_
+  have hΔ₀ : 0 < Δ₀ := hrestB.1
+  have h := hrestB.2
   refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
   have hΔpos : 0 < Δ := lt_trans (div_pos (by norm_num) hβ₂) hΔ
-  obtain ⟨τ₀, hτ₀, bc₀, hbc₀, h⟩ := h β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
+  refine (h β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ).elim fun τ₀ hrestA => ?_
+  have hτ₀ : 0 < τ₀ := hrestA.1
+  refine (hrestA.2).elim fun bc₀ hrestB => ?_
+  have hbc₀ : 0 < bc₀ := hrestB.1
+  have h := hrestB.2
   refine ⟨τ₀, hτ₀, bc₀, hbc₀, fun σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ1 hτ hττ₀ hθ hε8 hμ8 s b' s'
     hs hssmall hsb' hss' hb'd hs'd hb'e hs'e => ?_⟩
-  obtain ⟨a₀, b₁, ha₀, hb₁, h⟩ := h σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ1 hτ hττ₀ hθ hε8 hμ8 s b'
-    s' hs hssmall hsb' hss' hb'd hs'd hb'e hs'e
+  refine (h σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ1 hτ hττ₀ hθ hε8 hμ8 s b'
+    s' hs hssmall hsb' hss' hb'd hs'd hb'e hs'e).elim fun a₀ hrestA => ?_
+  refine (hrestA).elim fun b₁ hrestB => ?_
+  have ha₀ : 0 < a₀ := hrestB.1
+  have hb₁ : 0 < b₁ := hrestB.2.1
+  have h := hrestB.2.2
   refine ⟨a₀, b₁, ha₀, hb₁, fun σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8 => ?_⟩
-  obtain ⟨w₀, hw₀, h⟩ := h σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8
+  refine (h σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8).elim fun w₀ hrestA => ?_
+  have hw₀ : 0 < w₀ := hrestA.1
+  have h := hrestA.2
   refine ⟨w₀, hw₀, fun w hw hww hwc => ?_⟩
-  obtain ⟨bd₀, hbd₀, h⟩ := h w hw hww hwc
+  refine (h w hw hww hwc).elim fun bd₀ hrestA => ?_
+  have hbd₀ : 0 < bd₀ := hrestA.1
+  have h := hrestA.2
   refine ⟨bd₀, hbd₀, fun b hb hbs hbc hbb₁ hsource hbd => ?_⟩
-  obtain ⟨b₀, hb₀, h⟩ := h b hb hbs hbc hbb₁ hsource hbd
+  refine (h b hb hbs hbc hbb₁ hsource hbd).elim fun b₀ hrestA => ?_
+  have hb₀ : 0 < b₀ := hrestA.1
+  have h := hrestA.2
   refine ⟨b₀, hb₀, fun β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone => ?_⟩
-  obtain ⟨εr, δ', Λ5, hεr, hεr4, hδ', hΛ5, h⟩ := h β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone
+  refine (h β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone).elim fun εr hrestA => ?_
+  refine (hrestA).elim fun δ' hrestB => ?_
+  refine (hrestB).elim fun Λ5 hrestC => ?_
+  have hεr : 0 < εr := hrestC.1
+  have hεr4 : εr < 1 / 4 := hrestC.2.1
+  have hδ' : 0 < δ' := hrestC.2.2.1
+  have hΛ5 : 0 < Λ5 := hrestC.2.2.2.1
+  have h := hrestC.2.2.2.2
   refine ⟨εr, δ', Λ5, hεr, hεr4, hδ', hΛ5,
     fun T hT hTΛ e he he1 Lmax hLmax X _ _ _ _ g hmetric α hα hstand hder hor => ?_⟩
-  obtain ⟨V₀, hTV, δ₀, hδ0, hδδ', h⟩ := h T hT hTΛ e he he1 Lmax hLmax X g hmetric α hα hstand hder hor
+  refine (h T hT hTΛ e he he1 Lmax hLmax X g hmetric α hα hstand hder hor).elim fun V₀ hrestA => ?_
+  have hTV : T ≤ V₀ := hrestA.1
+  refine (hrestA.2).elim fun δ₀ hrestB => ?_
+  have hδ0 : 0 < δ₀ := hrestB.1
+  have hδδ' : δ₀ < δ' := hrestB.2.1
+  have h := hrestB.2.2
   refine ⟨V₀, hTV, δ₀, hδ0, hδδ', h.mono fun i hi => ?_⟩
-  obtain ⟨ρ, hρpos, hρb, P, -, -, -, -, L, -, hcut, hdisj⟩ := hi
+  refine (hi).elim fun ρ hrestA => ?_
+  refine (hrestA).elim fun hρpos hrestB => ?_
+  have hρb := hrestB.1
+  refine (hrestB.2).elim fun P hrestC => ?_
+  refine (hrestC.2.2.2.2).elim fun L hrestD => ?_
+  have hcut := hrestD.2.1
+  have hdisj := hrestD.2.2
   refine ⟨ρ, hρpos, hρb, P, fun x => ?_, fun x => ?_, fun j hj => P.circle.tsupport_subset_ball j hj,
     fun j hj => ?_, fun j hj => P.edge_tsupport_cutoff_subset_ball hΔpos hj,
     fun c hc => ⟨(hcut c hc).1, (hcut c hc).2.2.2.2.1⟩, hdisj⟩

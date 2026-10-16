@@ -59,10 +59,7 @@ private theorem grad_shift_norm
       (Filter.Eventually.of_forall (fun x => ?_))
     exact riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs
       (I := I) (M := M) g 0 s j T x
-  nlinarith [norm_nonneg
-    (iteratedCovGrad (I := I) g 0 (s + 1) j
-      (covGrad (I := I) (M := M) g 0 s T)),
-    norm_nonneg (iteratedCovGrad (I := I) g 0 s (j + 1) T)]
+  exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hsq
 
 private theorem bfg_four_eq (b : Nat -> Real) :
     Combinatorics.boundedFactorGrid b 3 4 =
@@ -82,9 +79,8 @@ private theorem bfg_four_eq (b : Nat -> Real) :
           (fun e => forall m, e m <= 3) =
           [] := by decide
     rw [hlist]
-    simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
-      Fin.prod_univ_succ, Fin.prod_univ_zero,
-      Matrix.cons_val_zero, Matrix.cons_val_succ, mul_one, add_zero]
+    simp only [List.map_nil, List.sum_nil, Fin.prod_univ_succ, Fin.prod_univ_zero,
+      mul_one]
   have h2 :
       (∑ e ∈ (Finset.Nat.antidiagonalTuple 2 4).filter
         (fun e => forall m, e m <= 3), ∏ m, b (e m)) =
@@ -199,8 +195,6 @@ private theorem bfg_four_le
         (mul_nonneg (hb 1) (add_nonneg (add_nonneg (hb 1) (hb 2)) (hb 3)))
         (mul_nonneg (hb 2) (add_nonneg (hb 1) (hb 2))))
       (mul_nonneg (hb 3) (hb 1))
-  have hQsq : 1 <= Q ^ 2 := by
-    simpa only [one_pow] using pow_le_pow_left₀ zero_le_one hQ 2
   have hGQ : G <= Q * G := by
     simpa only [one_mul] using mul_le_mul_of_nonneg_right hQ hG0
   have hQG : Q * G <= Q ^ 2 * G := by
@@ -234,12 +228,12 @@ private theorem bfg_four_le
   have hb01 : b 0 * b 1 <= Q ^ 2 := by
     calc
       b 0 * b 1 <= Q * Q := mul_le_mul hb0 hb1 (hb 1) hQ0
-      _ = Q ^ 2 := by ring
+      _ = Q ^ 2 := by rw [pow_two]
   have t13 : b 1 * b 3 <= Q ^ 2 * G := h13.trans hGQ2
   have t22 : b 2 ^ 2 <= Q ^ 2 * G := h22.trans hGQ2
   have t013 : b 0 * b 1 * b 3 <= Q ^ 2 * G := by
     calc
-      b 0 * b 1 * b 3 = b 0 * (b 1 * b 3) := by ring
+      b 0 * b 1 * b 3 = b 0 * (b 1 * b 3) := by rw [mul_assoc]
       _ <= Q * G := mul_le_mul hb0 h13 (mul_nonneg (hb 1) (hb 3)) hQ0
       _ <= Q ^ 2 * G := hQG
   have t022 : b 0 * b 2 ^ 2 <= Q ^ 2 * G := by
@@ -249,24 +243,26 @@ private theorem bfg_four_le
       _ <= Q ^ 2 * G := hQG
   have t112 : b 1 ^ 2 * b 2 <= Q ^ 2 * G := by
     calc
-      b 1 ^ 2 * b 2 = b 1 * (b 1 * b 2) := by ring
+      b 1 ^ 2 * b 2 = b 1 * (b 1 * b 2) := by rw [pow_two, mul_assoc]
       _ <= Q * G := mul_le_mul hb1 h12 (mul_nonneg (hb 1) (hb 2)) hQ0
       _ <= Q ^ 2 * G := hQG
   have t0013 : b 0 ^ 2 * b 1 * b 3 <= Q ^ 2 * G := by
     calc
-      b 0 ^ 2 * b 1 * b 3 = b 0 ^ 2 * (b 1 * b 3) := by ring
+      b 0 ^ 2 * b 1 * b 3 = b 0 ^ 2 * (b 1 * b 3) := by rw [mul_assoc]
       _ <= Q ^ 2 * G :=
         mul_le_mul hb0sq h13 (mul_nonneg (hb 1) (hb 3)) (sq_nonneg Q)
   have t0022 : b 0 ^ 2 * b 2 ^ 2 <= Q ^ 2 * G :=
     mul_le_mul hb0sq h22 (sq_nonneg (b 2)) (sq_nonneg Q)
   have t0112 : b 0 * b 1 ^ 2 * b 2 <= Q ^ 2 * G := by
     calc
-      b 0 * b 1 ^ 2 * b 2 = (b 0 * b 1) * (b 1 * b 2) := by ring
+      b 0 * b 1 ^ 2 * b 2 = (b 0 * b 1) * (b 1 * b 2) :=
+        by rw [pow_two, ← mul_assoc, mul_assoc]
       _ <= Q ^ 2 * G :=
         mul_le_mul hb01 h12 (mul_nonneg (hb 1) (hb 2)) (sq_nonneg Q)
   have t1111 : b 1 ^ 4 <= Q ^ 2 * G := by
     calc
-      b 1 ^ 4 = b 1 ^ 2 * b 1 ^ 2 := by ring
+      b 1 ^ 4 = b 1 ^ 2 * b 1 ^ 2 :=
+        by rw [show (4 : Nat) = 2 + 2 from rfl, pow_add]
       _ <= Q ^ 2 * G :=
         mul_le_mul hb1sq h11 (sq_nonneg (b 1)) (sq_nonneg Q)
   change Combinatorics.boundedFactorGrid b 3 4 <= 46 * Q ^ 2 * G
@@ -347,15 +343,22 @@ private theorem h3_bfg_four_int
   have hVjet :
       (∑ j ∈ Finset.range 3,
         norm (iteratedCovGrad (I := I) g 0 3 j V) ^ 2) <= A ^ 2 := by
-    have hPjet' := hPjet
-    simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add] at hPjet'
-    dsimp [V]
-    simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
-    rw [grad_shift_norm (I := I) (M := M) g 2 0 P,
-      grad_shift_norm (I := I) (M := M) g 2 1 P,
-      grad_shift_norm (I := I) (M := M) g 2 2 P]
-    linarith only [hPjet', sq_nonneg
-      (norm (iteratedCovGrad (I := I) g 0 2 0 P))]
+    calc
+      (∑ j ∈ Finset.range 3,
+          norm (iteratedCovGrad (I := I) g 0 3 j V) ^ 2)
+          = ∑ j ∈ Finset.range 3,
+              norm (iteratedCovGrad (I := I) g 0 2 (j + 1) P) ^ 2 :=
+        Finset.sum_congr rfl (fun j _ => congrArg (fun t : Real => t ^ 2)
+          (grad_shift_norm (I := I) (M := M) g 2 j P))
+      _ <= (∑ j ∈ Finset.range 3,
+              norm (iteratedCovGrad (I := I) g 0 2 (j + 1) P) ^ 2) +
+            norm (iteratedCovGrad (I := I) g 0 2 0 P) ^ 2 :=
+        le_add_of_nonneg_right (sq_nonneg _)
+      _ = ∑ j ∈ Finset.range 4,
+            norm (iteratedCovGrad (I := I) g 0 2 j P) ^ 2 :=
+        (Finset.sum_range_succ'
+          (fun j => norm (iteratedCovGrad (I := I) g 0 2 j P) ^ 2) 3).symm
+      _ <= A ^ 2 := hPjet
   have hb1 : forall x : M, b x 1 <= (C1 * A) ^ 2 := by
     intro x
     have hx := hpt1 V x
@@ -370,10 +373,6 @@ private theorem h3_bfg_four_int
       _ <= C1 ^ 2 * A ^ 2 :=
         mul_le_mul_of_nonneg_left hVjet (sq_nonneg C1)
       _ = (C1 * A) ^ 2 := by ring
-  have hb0Q : forall x, b x 0 <= Q A := fun x =>
-    (hb0 x).trans (le_trans (le_max_left _ _) (le_max_right _ _))
-  have hb1Q : forall x, b x 1 <= Q A := fun x =>
-    (hb1 x).trans (le_trans (le_max_right _ _) (le_max_right _ _))
   let pair : M -> Real := fun x =>
     ∑ i ∈ Finset.range 3,
       riemannianFiberNormSq (I := I) (M := M) g 0 (3 + i) x
@@ -384,23 +383,6 @@ private theorem h3_bfg_four_int
   have hL : 0 <= C1 * A := mul_nonneg hC1 hA
   obtain ⟨hpair_int, hpair_bound⟩ :=
     hpair V V (C1 * A) (C1 * A) hL hL hb1 hb1
-  have hpair_int' : MeasureTheory.Integrable pair
-      (riemannianVolumeMeasure (I := I) (M := M) g) := by
-    simpa only [pair] using hpair_int
-  have hpair_bound' :
-      (∫ x, pair x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) <=
-        G A := by
-    calc
-      _ <= Cp * ((C1 * A) ^ 2 * (∑ i ∈ Finset.range 3,
-              norm (iteratedCovGrad (I := I) g 0 3 i V) ^ 2) +
-            (C1 * A) ^ 2 * (∑ l ∈ Finset.range 3,
-              norm (iteratedCovGrad (I := I) g 0 3 l V) ^ 2)) := by
-        simpa only [pair] using hpair_bound
-      _ <= Cp * (2 * (C1 * A) ^ 2 * A ^ 2) := by
-        apply mul_le_mul_of_nonneg_left _ hCp
-        have hmul := mul_le_mul_of_nonneg_left hVjet (sq_nonneg (C1 * A))
-        linarith only [hmul]
-      _ = G A := by rfl
   have hshift : forall m x,
       riemannianFiberNormSq (I := I) (M := M) g 0 (3 + m) x
           ((iteratedCovGrad (I := I) g 0 3 m V).toSection x) =
@@ -420,12 +402,6 @@ private theorem h3_bfg_four_int
     simp_rw [hshift]
     simp only [Finset.sum_range_succ, Finset.sum_range_zero,
       Nat.reduceSub, Nat.reduceAdd, zero_add]
-  have hfour_le : forall x,
-      Combinatorics.boundedFactorGrid (b x) 3 4 <=
-        46 * (Q A) ^ 2 * pair x := by
-    intro x
-    rw [hpair_eq x]
-    exact bfg_four_le (b x) (hb x) (Q A) (hQ A) (hb0Q x) (hb1Q x)
   have hbcont : forall l, Continuous (fun x => b x l) := by
     intro l
     have hc := Integral.L2.SmoothCcTensor.continuous_inner_self
@@ -456,12 +432,29 @@ private theorem h3_bfg_four_int
         <= ∫ x, 46 * (Q A) ^ 2 * pair x
             ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
       MeasureTheory.integral_mono hfour_int
-        (hpair_int'.const_mul (46 * (Q A) ^ 2)) hfour_le
+        (hpair_int.const_mul (46 * (Q A) ^ 2))
+        (fun x => by
+          rw [hpair_eq x]
+          exact bfg_four_le (b x) (hb x) (Q A) (hQ A)
+            ((hb0 x).trans (le_trans (le_max_left _ _) (le_max_right _ _)))
+            ((hb1 x).trans (le_trans (le_max_right _ _) (le_max_right _ _))))
     _ = 46 * (Q A) ^ 2 *
         (∫ x, pair x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) := by
       rw [MeasureTheory.integral_const_mul]
     _ <= 46 * (Q A) ^ 2 * G A :=
-      mul_le_mul_of_nonneg_left hpair_bound'
+      mul_le_mul_of_nonneg_left
+        (by
+          calc
+            _ <= Cp * ((C1 * A) ^ 2 * (∑ i ∈ Finset.range 3,
+                    norm (iteratedCovGrad (I := I) g 0 3 i V) ^ 2) +
+                  (C1 * A) ^ 2 * (∑ l ∈ Finset.range 3,
+                    norm (iteratedCovGrad (I := I) g 0 3 l V) ^ 2)) :=
+              hpair_bound
+            _ <= Cp * (2 * (C1 * A) ^ 2 * A ^ 2) := by
+              apply mul_le_mul_of_nonneg_left _ hCp
+              have hmul := mul_le_mul_of_nonneg_left hVjet (sq_nonneg (C1 * A))
+              linarith only [hmul]
+            _ = G A := by rfl)
         (mul_nonneg (by norm_num) (sq_nonneg (Q A)))
     _ = K A := by rfl
 
@@ -520,7 +513,7 @@ theorem h3_bfg5_int
             (riemannianVolumeMeasure (I := I) (M := M) g) ∧
           (∫ x, Combinatorics.boundedFactorGrid (b x) 3 4
             ∂(riemannianVolumeMeasure (I := I) (M := M) g)) <= K4 A := by
-      simpa only [b] using hfour P A hA hPjet
+      exact hfour P A hA hPjet
     have hlow_int : MeasureTheory.Integrable
         (fun x => ∑ k ∈ Finset.range 4,
           Combinatorics.boundedFactorGrid (b x) 3 k)
@@ -615,47 +608,28 @@ theorem h2_of_bfg5
     intro x l
     exact riemannianFiberNormSq_nonneg
       (I := I) (M := M) g 0 (2 + l) x _
-  have hwindow_int' : MeasureTheory.Integrable
-      (fun x => Combinatorics.boundedFactorGridWindow (b x) 3 5)
-      (riemannianVolumeMeasure (I := I) (M := M) g) := by
-    simpa only [b] using hwindow_int
-  have hwindow_bound' :
-      (∫ x, Combinatorics.boundedFactorGridWindow (b x) 3 5
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g)) <= K A := by
-    simpa only [b] using hwindow_bound
   have hterm : forall i, i < 3 ->
       norm (iteratedCovGrad (I := I) g r s i Phi) ^ 2 <= C i * K A := by
     intro i hi
-    have hmono : forall x,
-        Combinatorics.boundedFactorGridWindow (b x) (i + 1) (i + 3) <=
-          Combinatorics.boundedFactorGridWindow (b x) 3 5 := by
-      intro x
-      exact Combinatorics.boundedFactorGridWindow_mono
-        (b x) (hb x) (by omega) (by omega)
-    have hscaled_int : MeasureTheory.Integrable
-        (fun x => C i * Combinatorics.boundedFactorGridWindow (b x) 3 5)
-        (riemannianVolumeMeasure (I := I) (M := M) g) :=
-      hwindow_int'.const_mul (C i)
-    have hpoint : forall x,
-        riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
-            ((iteratedCovGrad (I := I) g r s i Phi).toSection x) <=
-          C i * Combinatorics.boundedFactorGridWindow (b x) 3 5 := by
-      intro x
-      exact (hPhi i hi x).trans
-        (mul_le_mul_of_nonneg_left (hmono x) (hC i))
-    have hnorm := normSq_le_integral_of_pointwise_fiberNormSq_le_rs
-      (I := I) (M := M) g r (s + i)
-      (iteratedCovGrad (I := I) g r s i Phi)
-      (fun x => C i * Combinatorics.boundedFactorGridWindow (b x) 3 5)
-      hscaled_int hpoint
     calc
       norm (iteratedCovGrad (I := I) g r s i Phi) ^ 2 <=
           ∫ x, C i * Combinatorics.boundedFactorGridWindow (b x) 3 5
-            ∂(riemannianVolumeMeasure (I := I) (M := M) g) := hnorm
+            ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
+        normSq_le_integral_of_pointwise_fiberNormSq_le_rs
+          (I := I) (M := M) g r (s + i)
+          (iteratedCovGrad (I := I) g r s i Phi)
+          (fun x => C i * Combinatorics.boundedFactorGridWindow (b x) 3 5)
+          (hwindow_int.const_mul (C i))
+          (fun x =>
+            (hPhi i hi x).trans
+              (mul_le_mul_of_nonneg_left
+                (Combinatorics.boundedFactorGridWindow_mono
+                  (b x) (hb x) (by omega) (by omega))
+                (hC i)))
       _ = C i * (∫ x, Combinatorics.boundedFactorGridWindow (b x) 3 5
             ∂(riemannianVolumeMeasure (I := I) (M := M) g)) := by
           rw [MeasureTheory.integral_const_mul]
-      _ <= C i * K A := mul_le_mul_of_nonneg_left hwindow_bound' (hC i)
+      _ <= C i * K A := mul_le_mul_of_nonneg_left hwindow_bound (hC i)
   have hsum :
       (∑ i ∈ Finset.range 3,
         norm (iteratedCovGrad (I := I) g r s i Phi) ^ 2) <=
@@ -718,11 +692,7 @@ theorem h2_of_bfg5_top
   have hwindow_int' : MeasureTheory.Integrable
       (fun x => Combinatorics.boundedFactorGridWindow (b x) 3 5)
       (riemannianVolumeMeasure (I := I) (M := M) g) := by
-    simpa only [b] using hwindow_int
-  have hwindow_bound' :
-      (∫ x, Combinatorics.boundedFactorGridWindow (b x) 3 5
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g)) <= K A := by
-    simpa only [b] using hwindow_bound
+    exact hwindow_int
   have hterm : forall i, i < 3 ->
       norm (iteratedCovGrad (I := I) g r s i Phi) ^ 2 <=
         Ctop i * norm (iteratedCovGrad (I := I) g 0 2 (i + 2) P) ^ 2 +
@@ -736,36 +706,6 @@ theorem h2_of_bfg5_top
       integrable_riemannianFiberNormSq_toSection
         (I := I) (M := M) g 0 (2 + (i + 2))
         (iteratedCovGrad (I := I) g 0 2 (i + 2) P)
-    have hmono : forall x,
-        Combinatorics.boundedFactorGridWindow (b x) (i + 1) (i + 3) <=
-          Combinatorics.boundedFactorGridWindow (b x) 3 5 := by
-      intro x
-      exact Combinatorics.boundedFactorGridWindow_mono
-        (b x) (hb x) (by omega) (by omega)
-    have hscaled_int : MeasureTheory.Integrable
-        (fun x => Ctop i * head x +
-          C i * Combinatorics.boundedFactorGridWindow (b x) 3 5)
-        (riemannianVolumeMeasure (I := I) (M := M) g) :=
-      (hhead_int.const_mul (Ctop i)).add (hwindow_int'.const_mul (C i))
-    have hpoint : forall x,
-        riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
-            ((iteratedCovGrad (I := I) g r s i Phi).toSection x) <=
-          Ctop i * head x +
-            C i * Combinatorics.boundedFactorGridWindow (b x) 3 5 := by
-      intro x
-      have hbase := hPhi i hi x
-      change _ <= Ctop i * head x +
-        C i * Combinatorics.boundedFactorGridWindow (b x) (i + 1) (i + 3)
-        at hbase
-      exact hbase.trans
-        (add_le_add (le_refl _)
-          (mul_le_mul_of_nonneg_left (hmono x) (hC i)))
-    have hnorm := normSq_le_integral_of_pointwise_fiberNormSq_le_rs
-      (I := I) (M := M) g r (s + i)
-      (iteratedCovGrad (I := I) g r s i Phi)
-      (fun x => Ctop i * head x +
-        C i * Combinatorics.boundedFactorGridWindow (b x) 3 5)
-      hscaled_int hpoint
     have hhead :
         (∫ x, head x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) =
           norm (iteratedCovGrad (I := I) g 0 2 (i + 2) P) ^ 2 := by
@@ -778,7 +718,20 @@ theorem h2_of_bfg5_top
       norm (iteratedCovGrad (I := I) g r s i Phi) ^ 2 <=
           ∫ x, (Ctop i * head x +
             C i * Combinatorics.boundedFactorGridWindow (b x) 3 5)
-            ∂(riemannianVolumeMeasure (I := I) (M := M) g) := hnorm
+            ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
+        normSq_le_integral_of_pointwise_fiberNormSq_le_rs
+          (I := I) (M := M) g r (s + i)
+          (iteratedCovGrad (I := I) g r s i Phi)
+          (fun x => Ctop i * head x +
+            C i * Combinatorics.boundedFactorGridWindow (b x) 3 5)
+          ((hhead_int.const_mul (Ctop i)).add (hwindow_int'.const_mul (C i)))
+          (fun x =>
+            (hPhi i hi x).trans
+              (add_le_add (le_refl _)
+                (mul_le_mul_of_nonneg_left
+                  (Combinatorics.boundedFactorGridWindow_mono
+                    (b x) (hb x) (by omega) (by omega))
+                  (hC i))))
       _ = Ctop i * (∫ x, head x
               ∂(riemannianVolumeMeasure (I := I) (M := M) g)) +
             C i * (∫ x, Combinatorics.boundedFactorGridWindow (b x) 3 5
@@ -793,7 +746,7 @@ theorem h2_of_bfg5_top
       _ <= Ctop i * norm (iteratedCovGrad (I := I) g 0 2 (i + 2) P) ^ 2 +
             C i * K A :=
           add_le_add (le_refl _)
-            (mul_le_mul_of_nonneg_left hwindow_bound' (hC i))
+            (mul_le_mul_of_nonneg_left hwindow_bound (hC i))
   have hsum :
       (∑ i ∈ Finset.range 3,
         norm (iteratedCovGrad (I := I) g r s i Phi) ^ 2) <=

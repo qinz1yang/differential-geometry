@@ -77,9 +77,13 @@ theorem exists_slimD3Products_OBDd (dec : BoundaryActualDecompositionV2b C.toCha
           C.toChain.stageMap 2 ⁻¹' ((γ i).toFun '' Icc 0 1) ∧
         ∀ b, range (fun z => m (z, iccEnd b)) =
           dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {(γ i).toFun (iccEnd b)}) := by
-  obtain ⟨N, γ, hdisj, hunion, -, -⟩ := C.exists_slimD3Arcs_OBDd dec hεr hrd hrd4 hrdc hprem hθ
-  obtain ⟨P, hP⟩ := C.exists_slimSubmersion_OBDd dec
-  exact ⟨N, γ, hdisj, hunion, fun i => C.exists_arcProduct_OBDd dec P hP (γ i)⟩
+  have harcs := C.exists_slimD3Arcs_OBDd dec hεr hrd hrd4 hrdc hprem hθ
+  obtain ⟨N, γ, hdisj, hunion, -, -⟩ := harcs
+  have hsub := C.exists_slimSubmersion_OBDd dec
+  obtain ⟨P, hP⟩ := hsub
+  refine ⟨N, γ, hdisj, hunion, ?_⟩
+  intro i
+  exact C.exists_arcProduct_OBDd dec P hP (γ i)
 
 end BoundaryGaf02ChainE
 

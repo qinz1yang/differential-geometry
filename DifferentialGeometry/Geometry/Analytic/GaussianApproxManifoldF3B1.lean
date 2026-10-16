@@ -49,7 +49,9 @@ variable {V}
 
 theorem symmCLM_F3B1_apply (B : V →L[ℝ] V →L[ℝ] ℝ) (v w : V) :
     symmCLM_F3B1 V B v w = (B v w + B w v) / 2 := by
-  simp [symmCLM_F3B1, ContinuousLinearMap.flip_apply]
+  have hB : symmCLM_F3B1 V B = (1 / 2 : ℝ) • (B + ContinuousLinearMap.flip B) := rfl
+  rw [hB]
+  simp only [smul_apply, add_apply, ContinuousLinearMap.flip_apply, smul_eq_mul]
   ring
 
 theorem symmCLM_F3B1_symm (B : V →L[ℝ] V →L[ℝ] ℝ) (v w : V) :

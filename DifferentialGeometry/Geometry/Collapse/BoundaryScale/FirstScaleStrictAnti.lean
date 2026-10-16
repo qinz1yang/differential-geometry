@@ -34,13 +34,15 @@ theorem firstVolumeScale_strictAntiOn_everywhere (p : W.Carrier) :
   intro w₁ hw₁ w₂ hw₂ hlt
   obtain ⟨hr₁, he₁, -⟩ := firstVolumeScale_spec_everywhere W g p hw₁.1 hw₁.2
   obtain ⟨-, he₂, hb₂⟩ := firstVolumeScale_spec_everywhere W g p hw₂.1 hw₂.2
-  by_contra! hle
-  rcases hle.eq_or_lt with heq | hgt
-  · rw [← heq, he₁] at he₂
-    exact (mul_lt_mul_of_pos_right hlt (pow_pos hr₁ 3)).ne he₂
-  · have hh := hb₂ (firstVolumeScale g p w₁) hr₁ hgt
-    rw [he₁] at hh
-    linarith [mul_lt_mul_of_pos_right hlt (pow_pos hr₁ 3)]
+  have hcube := mul_lt_mul_of_pos_right hlt (pow_pos hr₁ 3)
+  rcases lt_or_ge (firstVolumeScale g p w₂) (firstVolumeScale g p w₁) with hgoal | hle
+  · exact hgoal
+  · rcases hle.eq_or_lt with heq | hgt
+    · rw [← heq, he₁] at he₂
+      exact absurd he₂ hcube.ne
+    · have hh := hb₂ (firstVolumeScale g p w₁) hr₁ hgt
+      rw [he₁] at hh
+      exact absurd hh (not_lt_of_ge hcube.le)
 
 /-- BSA03 at every centre, all clauses: for `0 < w < ω₃/4` the first volume scale is positive and
 attained with the volume above the barrier below it, and for `0 < w₁ < w₂ < ω₃/4` the scales are
@@ -52,21 +54,21 @@ theorem firstVolumeScale_bsa03_everywhere (p : W.Carrier) :
         ∀ r : ℝ, 0 < r → r < firstVolumeScale g p w → w * r ^ 3 < (ballVolume g p r).toReal) ∧
       ∀ w₁ w₂ : ℝ, 0 < w₁ → w₁ < w₂ → w₂ < euclideanThreeUnitBallVolume / 4 →
         firstVolumeScale g p w₂ < firstVolumeScale g p w₁ := by
-  refine ⟨fun w hw hwc => firstVolumeScale_spec_everywhere W g p hw hwc, ?_⟩
-  intro w₁ w₂ hw₁ h₁₂ hw₂
-  exact firstVolumeScale_strictAntiOn_everywhere W g p ⟨hw₁, h₁₂.trans hw₂⟩
-    ⟨hw₁.trans h₁₂, hw₂⟩ h₁₂
+  exact ⟨fun w hw hwc => firstVolumeScale_spec_everywhere W g p hw hwc,
+    fun w₁ w₂ hw₁ h₁₂ hw₂ =>
+      firstVolumeScale_strictAntiOn_everywhere W g p ⟨hw₁, h₁₂.trans hw₂⟩ ⟨hw₁.trans h₁₂, hw₂⟩ h₁₂⟩
 
 /-- Consumer: the two scales of BSA05 (`w` and `w' = w/(2S³)`, `S = 1 + 2/Λ`) are strictly ordered
 at every centre: `r_p(w) < r_p(w')`. -/
 theorem firstVolumeScale_lt_modified_everywhere (p : W.Carrier) {Λ w : ℝ} (hΛ : 0 < Λ)
     (hw : 0 < w) (hwc : w < euclideanThreeUnitBallVolume / 4) :
     firstVolumeScale g p w < firstVolumeScale g p (w / (2 * (1 + 2 / Λ) ^ 3)) := by
-  have hS : 1 < 1 + 2 / Λ := by have := div_pos two_pos hΛ; linarith
+  have hS : 1 < 1 + 2 / Λ := lt_add_of_pos_right 1 (div_pos two_pos hΛ)
   have hden : 1 < 2 * (1 + 2 / Λ) ^ 3 := by
-    have : 1 < (1 + 2 / Λ) ^ 3 := one_lt_pow₀ hS (by norm_num)
-    linarith
-  have hw' : 0 < w / (2 * (1 + 2 / Λ) ^ 3) := div_pos hw (by linarith)
+    have hx3 : 1 < (1 + 2 / Λ) ^ 3 := one_lt_pow₀ hS (by decide)
+    exact lt_trans one_lt_two
+      (by simpa only [mul_one] using mul_lt_mul_of_pos_left hx3 two_pos)
+  have hw' : 0 < w / (2 * (1 + 2 / Λ) ^ 3) := div_pos hw (lt_trans zero_lt_one hden)
   have hlt : w / (2 * (1 + 2 / Λ) ^ 3) < w := div_lt_self hw hden
   exact (firstVolumeScale_bsa03_everywhere W g p).2 _ _ hw' hlt hwc
 

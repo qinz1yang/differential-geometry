@@ -77,16 +77,12 @@ theorem exists_circle_cutoff_cover :
   refine ⟨J, hJS, hfin, hmult, fun p hp => ?_⟩
   obtain ⟨i, hi, hpi⟩ := mem_iUnion₂.mp (hcov hp)
   obtain ⟨η, hη, hrank, -, -, -, -, -, h8, -, -, ζ, hζ, hsupp, hζ01, hζ1, hζnz⟩ := hpack i hi
-  have hρi := hρpos i
-  have hpi' : (ρ i)⁻¹ * dist p i < 2 := by
-    rw [inv_mul_lt_iff₀ hρi]
-    rw [mem_ball] at hpi
-    linarith
-  refine ⟨i, hi, ζ, hζ, hsupp, hζ01, hζ1 p ?_ (h8 p hpi'), fun x hx => ?_⟩
-  · change (ρ i)⁻¹ * dist p i < 200
-    linarith
-  · have hx' : (ρ i)⁻¹ * dist x i < 200 := (hζnz x hx).1
-    rw [inv_mul_lt_iff₀ hρi] at hx'
-    linarith
+  have hpi' : (ρ i)⁻¹ * dist p i < 2 :=
+    (inv_mul_lt_iff₀ (hρpos i)).mpr
+      (lt_of_lt_of_le (mem_ball.mp hpi) (le_of_eq (mul_comm (2 : ℝ) (ρ i))))
+  refine ⟨i, hi, ζ, hζ, hsupp, hζ01,
+    hζ1 p (lt_trans hpi' (by norm_num : (2 : ℝ) < 200)) (h8 p hpi'),
+    fun x hx => lt_of_lt_of_le ((inv_mul_lt_iff₀ (hρpos i)).mp (hζnz x hx).1)
+      (le_of_eq (mul_comm (ρ i) (200 : ℝ)))⟩
 
 end DifferentialGeometry.Geometry.Collapse

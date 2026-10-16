@@ -78,15 +78,10 @@ theorem rawTensorConnLapSmooth_toSection_eq_parseval_secondCovDeriv_sum
     have happly := tensorHessianBilinAt_apply (I := I) g 0 k
       (fun z : M => T.toSection z) hT (X := V a) (Y := V a) hVa_at hVa_at
     rw [hΨ, happly, tensorSecondCovDeriv_def]
-  calc rawTensorConnLap (I := I) g 0 k (fun z : M => T.toSection z) x
-      = ∑ i : Fin (Module.finrank ℝ E), Ψ (e i) (e i) := hframe
-    _ = ∑ i : Fin (Module.finrank ℝ E), B (e i) (e i) :=
-        Finset.sum_congr rfl (fun i _ => (hBval (e i) (e i)).symm)
-    _ = ∑ a : Fin N, B (V a x) (V a x) := hpars.symm
-    _ = ∑ a : Fin N, tensorSecondCovDeriv (I := I) g 0 k (V a) (V a)
-        (fun y : M => T.toSection y) x := by
-        refine Finset.sum_congr rfl (fun a _ => ?_)
-        rw [hBval (V a x) (V a x), hψa a]
+  exact hframe.trans
+    ((Finset.sum_congr rfl (fun i _ => (hBval (e i) (e i)).symm)).trans
+      (hpars.symm.trans (Finset.sum_congr rfl (fun a _ => by
+        rw [hBval (V a x) (V a x), hψa a]))))
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -109,13 +104,7 @@ private lemma tensor0SAsRS_add (t : ℕ) (x : M) (C D : Tensor0SSpace t I x) :
     intro τ
     change tensor00Scalar (I := I) (M := M) x τ • (C + D) =
       tensor00Scalar (I := I) (M := M) x τ • C + tensor00Scalar (I := I) (M := M) x τ • D
-    apply tensor0S_eq_of_toModel_eq (I := I) (M := M)
-    intro v
-    rw [Tensor0SSpace.toModel_smul, Tensor0SSpace.toModel_add, Tensor0SSpace.toModel_add,
-      Tensor0SSpace.toModel_smul, Tensor0SSpace.toModel_smul]
-    simp only [smul_apply, add_apply,
-      smul_eq_mul]
-    ring
+    rw [smul_add]
   exact h
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
@@ -203,18 +192,6 @@ theorem tensorInnerPointwise_succ_eq_parseval_sum_slot0
   set B₀ : Tensor0SSpace (s + 1) I x :=
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from B)
       (unitZeroSec (I := I) (M := M) x)
-  have hsplit : tensorInnerPointwise (I := I) (M := M) g 0 (s + 1) x
-      (TensorRSSpace.toModel A) (TensorRSSpace.toModel B) =
-      ∑ i : Fin (Module.finrank ℝ E),
-        tensorInnerPointwise (I := I) (M := M) g 0 s x
-          (TensorRSSpace.toModel (tensor0SToTensorRS (I := I) (M := M) x
-            ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x A₀) (e i))))
-          (TensorRSSpace.toModel (tensor0SToTensorRS (I := I) (M := M) x
-            ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x B₀) (e i)))) := by
-    rw [hsplit0]
-    refine Finset.sum_congr rfl (fun i _ => ?_)
-    rw [slot0Curry_eq_tensor0SToTensorRS_curry_unitZeroSec (I := I) (M := M) g x s e K₀ A i,
-      slot0Curry_eq_tensor0SToTensorRS_curry_unitZeroSec (I := I) (M := M) g x s e K₀ B i]
   set Bmap : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ :=
     LinearMap.mk₂ ℝ (fun u v =>
       tensorInnerPointwise (I := I) (M := M) g 0 s x
@@ -238,31 +215,15 @@ theorem tensorInnerPointwise_succ_eq_parseval_sum_slot0
           smul_eq_mul])
   have hpars := parseval_family_sum_bilin_eq (I := I) (M := M) g x
     (fun a : Fin N => V a x) (hPar x) e horth Bmap
-  have hBval : ∀ u v : TangentSpace I x, Bmap u v =
-      tensorInnerPointwise (I := I) (M := M) g 0 s x
-        (TensorRSSpace.toModel (tensor0SToTensorRS (I := I) (M := M) x
-          ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x A₀) u)))
-        (TensorRSSpace.toModel (tensor0SToTensorRS (I := I) (M := M) x
-          ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x B₀) v))) :=
-    fun u v => rfl
-  calc tensorInnerPointwise (I := I) (M := M) g 0 (s + 1) x
-        (TensorRSSpace.toModel A) (TensorRSSpace.toModel B)
-      = ∑ i : Fin (Module.finrank ℝ E),
-          tensorInnerPointwise (I := I) (M := M) g 0 s x
-            (TensorRSSpace.toModel (tensor0SToTensorRS (I := I) (M := M) x
-              ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x A₀) (e i))))
-            (TensorRSSpace.toModel (tensor0SToTensorRS (I := I) (M := M) x
-              ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x B₀) (e i)))) := hsplit
-    _ = ∑ i : Fin (Module.finrank ℝ E), Bmap (e i) (e i) :=
-        Finset.sum_congr rfl (fun i _ => (hBval (e i) (e i)).symm)
-    _ = ∑ a : Fin N, Bmap (V a x) (V a x) := hpars.symm
-    _ = ∑ a : Fin N,
-          tensorInnerPointwise (I := I) (M := M) g 0 s x
-            (TensorRSSpace.toModel (tensor0SToTensorRS (I := I) (M := M) x
-              ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x A₀) (V a x))))
-            (TensorRSSpace.toModel (tensor0SToTensorRS (I := I) (M := M) x
-              ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x B₀) (V a x)))) :=
-        Finset.sum_congr rfl (fun a _ => hBval (V a x) (V a x))
+  exact hsplit0.trans
+    ((Finset.sum_congr rfl (fun i _ => by
+        rw [slot0Curry_eq_tensor0SToTensorRS_curry_unitZeroSec (I := I) (M := M) g x s e K₀ A i,
+          slot0Curry_eq_tensor0SToTensorRS_curry_unitZeroSec (I := I) (M := M) g x s e K₀ B i]
+        rfl)).trans
+      ((Finset.sum_congr rfl (fun i _ =>
+          (Eq.refl (Bmap (e i) (e i))).symm)).trans
+        (hpars.symm.trans (Finset.sum_congr rfl (fun a _ =>
+          Eq.refl (Bmap (V a x) (V a x)))))))
 
 end Elliptic
 end Analysis

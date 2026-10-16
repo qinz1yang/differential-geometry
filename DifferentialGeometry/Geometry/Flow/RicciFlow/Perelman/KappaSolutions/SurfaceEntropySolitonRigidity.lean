@@ -45,9 +45,8 @@ private theorem surfaceSoliton_energy_expansion
         R x * normGradSqFun (I := I) g f x := by
   let R := fun y : M => metricScalarAt (I := I) g y
   have hlog : gradFun (I := I) g (fun y => Real.log (R y)) x =
-      (R x)⁻¹ • gradFun (I := I) g R x := by
-    simpa only [gradient_eq_gradFun] using gradientFun_log (I := I) g
-      ((metricScalar_smooth g).mdifferentiableAt (by decide)) hpositive
+      (R x)⁻¹ • gradFun (I := I) g R x :=
+    gradientFun_log (I := I) g ((metricScalar_smooth g).mdifferentiableAt (by decide)) hpositive
   change R x * g.inner x
       (gradFun (I := I) g (fun y => Real.log (R y)) x - gradFun (I := I) g f x)
       (gradFun (I := I) g (fun y => Real.log (R y)) x - gradFun (I := I) g f x) = _
@@ -77,9 +76,9 @@ private theorem surfaceSoliton_energy_continuous
     (surfaceSoliton_gradient_pair_continuous (I := I) (M := M) g hR F.contMDiff).const_mul 2
   have h3 : Continuous (fun x : M => R x * normGradSqFun (I := I) g (F : M → ℝ) x) :=
     hRc.mul (normGradSqFun_continuous (I := I) g F.contMDiff)
-  refine ((h1.sub h2).add h3).congr (fun x => ?_)
-  exact (surfaceSoliton_energy_expansion (I := I) (M := M) (f := (F : M → ℝ)) g x
-    (hpositive x)).symm
+  exact ((h1.sub h2).add h3).congr (fun x =>
+    (surfaceSoliton_energy_expansion (I := I) (M := M) (f := (F : M → ℝ)) g x
+      (hpositive x)).symm)
 
 omit [CompleteSpace E] in
 private theorem surfaceSoliton_square_continuous
@@ -164,18 +163,13 @@ theorem surfaceEntropy_static_firstVariation_eq_zero_iff_soliton
         -(∫ x, R x * g.inner x (V x) (V x) ∂μ) -
           2 * ∫ x, normSq0S (I := I) g x 2 (Sq x) ∂μ :=
     surfaceEntropy_static_two_squares (I := I) (M := M) g hdim hpositive F hpoisson
-  have hAc : Continuous (fun x : M => R x * g.inner x (V x) (V x)) := by
-    exact surfaceSoliton_energy_continuous (I := I) (M := M) g F hpositive
+  have hAc : Continuous (fun x : M => R x * g.inner x (V x) (V x)) :=
+    surfaceSoliton_energy_continuous (I := I) (M := M) g F hpositive
   have hBc : Continuous (fun x : M => normSq0S (I := I) g x 2 (Sq x)) := by
     let : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; decide⟩
     exact surfaceSoliton_square_continuous (I := I) (M := M) g hdim F
-  have hAnonneg : ∀ x : M, 0 ≤ R x * g.inner x (V x) (V x) := by
-    intro x
-    refine mul_nonneg (hpositive x).le ?_
-    by_cases hv : V x = 0
-    · rw [hv]
-      simp only [map_zero, le_refl]
-    · exact (g.pos x (V x) hv).le
+  have hAnonneg : ∀ x : M, 0 ≤ R x * g.inner x (V x) (V x) := fun x =>
+    mul_nonneg (hpositive x).le (metric_inner_self_nonneg (I := I) g x (V x))
   let : μ.IsOpenPosMeasure := riemannianVolumeMeasure_isOpenPosMeasure (I := I) (M := M) g
   rw [htwo, surfaceSoliton_two_integrals_eq_zero_iff μ _ _ hAc hBc hAnonneg
     (fun x => normSq0S_nonneg (I := I) g x 2 (Sq x))]
@@ -224,7 +218,7 @@ theorem surfaceEntropy_static_soliton_equation_of_firstVariation_eq_zero
     hHess, ← add_smul]
   congr 1
   have h := hpoisson x
-  linarith
+  linarith only [h]
 
 end Rigidity
 

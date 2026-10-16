@@ -54,9 +54,9 @@ theorem slim_stage_OWF (hc : c 2 < 1 / 1000) (hK : 5 ≤ K) :
         Nonempty ((C.baseSource_BBP 2 ∩ C.toChain.stageMap 2 ⁻¹' {y} : Set W.Carrier) ≃ₜ
           Circle × Circle) := by
   intro _ hy
-  rcases C.slim_chart_OWF hc hK hy with h | h
-  · exact Or.inl h.nonempty_fibre_homeomorph
-  · exact Or.inr h.nonempty_fibre_homeomorph
+  exact (C.slim_chart_OWF hc hK hy).elim
+    (fun h => Or.inl (SmoothProductChartAt_BIFc.nonempty_fibre_homeomorph h))
+    (fun h => Or.inr (SmoothProductChartAt_BIFc.nonempty_fibre_homeomorph h))
 
 end BoundaryGaf02ChainE
 

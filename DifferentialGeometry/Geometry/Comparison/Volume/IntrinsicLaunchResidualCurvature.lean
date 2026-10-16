@@ -326,9 +326,6 @@ theorem intrJetResidual_two_zero_eq_curvature
         (tangentSpaceModelContinuousLinearEquiv (I := I)
           (intrinsicLaunch3 (I := I) g hEnorm p 0 a b ((0, 0), 1))).symm
           ((-2 : ℝ) • R) := by
-    dsimp only [term2,
-      DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.launchDeriv,
-      residualCorrTerm, residualSlots3, residualSlots4]
     have hevalAdd
         (x y : DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm) :
         (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.add x y).eval
@@ -494,181 +491,432 @@ theorem intrJetResidual_two_zero_eq_curvature
       dsimp only [x, e]
       rw [hpoint]
       rfl
-    have hbJetLaunchZero :
-        (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom
-          (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.bJet 0)).launchDeriv.eval
-            (I := I) g hEnorm p 0 a b (0, 1) = 0 := by
-      rw [residualLaunch_bJet, show 0 + 1 = 1 by rfl, hevalAtom]
-      exact hB1
-    have haTimeLaunchZero :
-        (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom
-          (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.aTime 0)).launchDeriv.eval
-            (I := I) g hEnorm p 0 a b (0, 1) = 0 := by
-      rw [residualLaunch_aTime, hevalAdd, show 0 + 1 = 1 by rfl]
-      conv_lhs =>
-        lhs
-        rw [hevalAtom]
-      rw [hdA1, hz01 _ (by exact hT), zero_add]
-    simp only [hevalAdd, hevalScale, hevalAdd', hevalScale', residualFinSum_eval]
-    simp only [Fin.sum_univ_succ, Finset.univ_eq_empty, Finset.sum_empty]
-    simp only [Fin.cons_zero, Fin.cons_succ, residualLaunch_pathT,
-      residualLaunch_pathDt, residualLaunch_aJet, residualLaunch_aTime,
-      residualLaunch_bJet]
-    rewrite [hz21 _ (by exact hT)]
-    rewrite [hz23 _ (by exact hT)]
-    rewrite [hz12 _ (by
-      rw [Function.update_of_ne (by decide)]
-      rw [show (2 : Fin 4) = (1 : Fin 3).succ by rfl, Fin.cons_succ]
-      rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl, Fin.cons_succ,
-        Fin.cons_zero]
-      exact hT)]
-    rewrite [hz10 _ (by
-      simpa [Function.update, Fin.cons,
-        DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hT)]
-    rewrite [hz10 _ (by
-      simpa [Function.update, Fin.cons,
-        DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hT)]
-    rewrite [hz10 _ (by
-      simpa [Function.update, Fin.cons,
-        DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hT)]
-    rewrite [hz12 _ (by exact hT)]
-    rewrite [hz12 _ (by exact hdT)]
-    rewrite [hz12 _ (by exact hT)]
-    rewrite [hz12 _ (by
-      rw [Function.update_of_ne (by decide)]
-      rw [show (2 : Fin 4) = (1 : Fin 3).succ by rfl, Fin.cons_succ]
-      rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl, Fin.cons_succ,
-        Fin.cons_zero]
-      exact hT)]
-    rewrite [hz13 _ (by
-      rw [Function.update_of_ne (by decide)]
-      rw [show (3 : Fin 4) = (2 : Fin 3).succ by rfl, Fin.cons_succ]
-      rw [show (2 : Fin 3) = (1 : Fin 2).succ by rfl, Fin.cons_succ]
-      change (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom
-        DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT).eval
-          (I := I) g hEnorm p 0 a b (0, 1) = 0
-      exact hT)]
-    rewrite [hz12 _ (by
-      rw [Function.update_of_ne (by decide)]
-      rw [show (2 : Fin 4) = (1 : Fin 3).succ by rfl, Fin.cons_succ]
-      rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl, Fin.cons_succ,
-        Fin.cons_zero]
-      exact hT)]
-    rewrite [hz13 _ (by exact hT)]
-    rewrite [hz12 _ (by exact hT)]
-    rewrite [hz01 _ (by
-      rw [Function.update_of_ne (by decide)]
-      rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl, Fin.cons_succ,
-        Fin.cons_zero]
-      exact hT)]
-    rewrite [hdiag _ (by
-      simp [Function.update, Fin.cons])]
-    rewrite [hz01 _ (by
-      rw [Function.update_of_ne (by decide)]
-      rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl, Fin.cons_succ,
-        Fin.cons_zero]
-      exact hT)]
-    rewrite [hz01 _ (by
-      rw [Function.update_of_ne (by decide)]
-      rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl, Fin.cons_succ,
-        Fin.cons_zero]
-      exact hdT)]
-    rewrite [hz01 _ (by
-      simp [Function.update,
-        DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval])]
-    rewrite [hz01 _ (by
-      rw [Function.update_of_ne (by decide)]
-      rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl, Fin.cons_succ,
-        Fin.cons_zero]
-      exact hdT)]
-    rewrite [hlaunchScale', hevalScale, residualLaunch_curv, hevalAdd]
-    rewrite [hz12 _ (by exact hT)]
-    rewrite [residualFinSum_eval]
-    simp only [Fin.sum_univ_succ, Finset.univ_eq_empty, Finset.sum_empty]
-    rewrite [hz00 _ (by
-      rw [Function.update_apply]
-      exact hA1)]
-    rewrite [hdiag _ (by
-      rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl]
-      rw [Function.update_self, Function.update_of_ne (by decide),
-        Fin.cons_zero, Fin.cons_succ, Fin.cons_zero, residualLaunch_pathT]
-      change id (α := E)
-          ((DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.aJet 0).eval
-            (I := I) g hEnorm p 0 a b (0, 1)) =
-        id (α := E)
-          ((DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.aTime 0).eval
-            (I := I) g hEnorm p 0 a b (0, 1))
-      exact hA.trans hdA.symm)]
-    rewrite [hz02 _ (by
-      rw [Function.update_apply]
-      rw [ite_eq_left (show (2 : Fin 3) = (Fin.succ 0).succ by rfl)]
-      change ((DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom
-        (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.bTime 0)).launchDeriv).eval
-          (I := I) g hEnorm p 0 a b (0, 1) = 0
-      rw [residualLaunch_bTime]
-      rw [hevalAdd]
-      rw [show 0 + 1 = 1 by rfl]
-      conv_lhs =>
-        lhs
-        rw [hevalAtom]
-      rw [hdB1]
-      rw [hz01 _ (by exact hT)]
-      simp only [zero_add])]
-    rewrite [hz00 _ (by
-      rw [Function.update_self]
-      change (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom
-        (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.bJet 0)).launchDeriv.eval
-          (I := I) g hEnorm p 0 a b (0, 1) = 0
-      exact hbJetLaunchZero)]
-    rewrite [hz01 _ (by
-      rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl]
-      rw [Function.update_self]
-      change (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom
-        (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.aTime 0)).launchDeriv.eval
-          (I := I) g hEnorm p 0 a b (0, 1) = 0
-      exact haTimeLaunchZero)]
-    rewrite [hcurvBAA _
-      (by simpa [Function.update_apply, Fin.cons] using hBe)
-      (by
-        rw [Function.update_of_ne (by decide)]
-        rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl,
-          Fin.cons_succ, Fin.cons_zero]
-        exact hdAe)
-      (by simpa [Function.update_apply, Fin.cons, residualLaunch_pathT] using hdAe)]
-    rewrite [hz00 _ (by
-      rw [Function.update_self]
-      change (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom
-        (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.bJet 0)).launchDeriv.eval
-          (I := I) g hEnorm p 0 a b (0, 1) = 0
-      exact hbJetLaunchZero)]
-    rewrite [hcurvBAA _
-      (by simpa [Function.update_apply, Fin.cons] using hBe)
-      (by simpa [Function.update_apply, Fin.cons, residualLaunch_pathT] using hdAe)
-      (by
-        rw [Function.update_of_ne (by decide)]
-        rw [show (2 : Fin 3) = (1 : Fin 2).succ by rfl,
-          Fin.cons_succ]
-        rw [show (1 : Fin 2) = (0 : Fin 1).succ by rfl,
-          Fin.cons_succ]
-        exact hdAe)]
-    rewrite [hz02 _ (by
-      rw [show (2 : Fin 3) = (Fin.succ 0).succ by rfl]
-      rw [Function.update_self]
-      change (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom
-        (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.aTime 0)).launchDeriv.eval
-          (I := I) g hEnorm p 0 a b (0, 1) = 0
-      exact haTimeLaunchZero)]
-    rewrite [hz10 _ (by exact hT)]
-    rewrite [hz01 _ (by exact hT)]
-    rewrite [hz01 _ (by exact hdT)]
-    rewrite [hz01 _ (by exact hT)]
-    rewrite [hz12 _ (by exact hT)]
-    rewrite [hz02 _ (by exact hT)]
-    rewrite [hz01 _ (by exact hT)]
+    have hlaunchAdd' (x y : DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm) :
+        (x + y).launchDeriv = x.launchDeriv + y.launchDeriv := rfl
+    have hD1 :
+        (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.launchDeriv (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 1 (residualSlots4 (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT) (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.aJet 0)) (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT) (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.bJet 0))))).eval
+            (I := I) g hEnorm p (0 : E) a b (0, 1) = 0 := by
+      rw [residualLaunch_curv]
+      simp only [hevalAdd, residualFinSum_eval, Fin.sum_univ_succ,
+        Finset.univ_eq_empty, Finset.sum_empty]
+      rw [hz21 _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [show (1 : Fin 5) = (0 : Fin 4).succ by rfl] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | simpa only [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hT | skip
+      )]
+      rw [hz12 _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [show (2 : Fin 4) = (1 : Fin 3).succ by rfl] | skip
+        first | rw [Function.update_of_ne (by decide)] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | simpa only [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hT | skip
+      )]
+      rw [hz10 _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [Function.update_of_ne (by decide)] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | simpa only [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hT | skip
+      )]
+      rw [hz10 _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [Function.update_of_ne (by decide)] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | simpa only [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hT | skip
+      )]
+      rw [hz10 _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [Function.update_of_ne (by decide)] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | simpa only [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hT | skip
+      )]
+      simp only [add_zero, zero_add]
+    have hD2 :
+        (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.launchDeriv (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0 (residualSlots3 (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.aTime 0)) (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT) (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.bJet 0))))).eval
+            (I := I) g hEnorm p (0 : E) a b (0, 1) = 0 := by
+      rw [residualLaunch_curv]
+      simp only [hevalAdd, residualFinSum_eval, Fin.sum_univ_succ,
+        Finset.univ_eq_empty, Finset.sum_empty]
+      rw [hz12 _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [show (2 : Fin 4) = (1 : Fin 3).succ by rfl] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | simpa only [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hT | skip
+      )]
+      rw [hz01 _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl] | skip
+        first | rw [Function.update_of_ne (by decide)] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | simpa only [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hT | skip
+      )]
+      rw [hdiag _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [Function.update_of_ne (by decide)] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl] | skip
+        first | rw [Function.update_self] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | rw [residualLaunch_pathT] | skip
+        first | rfl | skip
+      )]
+      rw [hz01 _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl] | skip
+        first | rw [Function.update_of_ne (by decide)] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | simpa only [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hT | skip
+      )]
+      simp only [add_zero, zero_add]
+    have hD3 :
+        (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.launchDeriv (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0 (residualSlots3 (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.aJet 0)) (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathDt) (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.bJet 0))))).eval
+            (I := I) g hEnorm p (0 : E) a b (0, 1) = 0 := by
+      rw [residualLaunch_curv]
+      simp only [hevalAdd, residualFinSum_eval, Fin.sum_univ_succ,
+        Finset.univ_eq_empty, Finset.sum_empty]
+      rw [hz12 _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [show (2 : Fin 4) = (1 : Fin 3).succ by rfl] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | simpa only [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hdT | skip
+      )]
+      rw [hz00 _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [Function.update_self] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | rw [residualLaunch_aJet] | skip
+        first | rw [show 0 + 1 = 1 by rfl] | skip
+        first | simpa only [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hA1 | skip
+      )]
+      rw [hz01 _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl] | skip
+        first | rw [Function.update_self] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | rw [residualLaunch_pathDt] | skip
+        first | simp only [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] | skip
+      )]
+      rw [hz01 _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl] | skip
+        first | rw [Function.update_of_ne (by decide)] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | simpa only [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hdT | skip
+      )]
+      simp only [add_zero, zero_add]
+    have hD4 :
+        (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.launchDeriv (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0 (residualSlots3 (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.aJet 0)) (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT) (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.bTime 0))))).eval
+            (I := I) g hEnorm p (0 : E) a b (0, 1) = 0 := by
+      rw [residualLaunch_curv]
+      simp only [hevalAdd, residualFinSum_eval, Fin.sum_univ_succ,
+        Finset.univ_eq_empty, Finset.sum_empty]
+      rw [hz12 _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [show (2 : Fin 4) = (1 : Fin 3).succ by rfl] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | simpa only [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hT | skip
+      )]
+      rw [hz01 _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl] | skip
+        first | rw [Function.update_of_ne (by decide)] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | simpa only [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hT | skip
+      )]
+      rw [hdiag _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl] | skip
+        first | rw [Function.update_self] | skip
+        first | rw [Function.update_of_ne (by decide)] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | rw [residualLaunch_pathT] | skip
+        first | change id (α := E) ((DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.aJet 0).eval (I := I) g hEnorm p 0 a b (0, 1)) = id (α := E) ((DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.aTime 0).eval (I := I) g hEnorm p 0 a b (0, 1)) | skip
+        first | exact hA.trans hdA.symm | skip
+      )]
+      rw [hz01 _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl] | skip
+        first | rw [Function.update_of_ne (by decide)] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | simpa only [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hT | skip
+      )]
+      simp only [add_zero, zero_add]
+    have hD5 :
+        (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.launchDeriv (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 1 (residualSlots4 (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.aJet 0)) (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.bJet 0)) (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT) (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT)))).eval
+            (I := I) g hEnorm p (0 : E) a b (0, 1) = 0 := by
+      rw [residualLaunch_curv]
+      simp only [hevalAdd, residualFinSum_eval, Fin.sum_univ_succ,
+        Finset.univ_eq_empty, Finset.sum_empty]
+      rw [hz23 _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [show (3 : Fin 5) = (2 : Fin 4).succ by rfl] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [show (2 : Fin 4) = (1 : Fin 3).succ by rfl] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | simpa only [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hT | skip
+      )]
+      rw [hz12 _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [show (2 : Fin 4) = (1 : Fin 3).succ by rfl] | skip
+        first | rw [Function.update_of_ne (by decide)] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | simpa only [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hT | skip
+      )]
+      rw [hz12 _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [show (2 : Fin 4) = (1 : Fin 3).succ by rfl] | skip
+        first | rw [Function.update_of_ne (by decide)] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | simpa only [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hT | skip
+      )]
+      rw [hz13 _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [show (3 : Fin 4) = (2 : Fin 3).succ by rfl] | skip
+        first | rw [Function.update_of_ne (by decide)] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [show (2 : Fin 3) = (1 : Fin 2).succ by rfl] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [show (1 : Fin 2) = (0 : Fin 1).succ by rfl] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | simpa only [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hT | skip
+      )]
+      rw [hz12 _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [show (2 : Fin 4) = (1 : Fin 3).succ by rfl] | skip
+        first | rw [Function.update_of_ne (by decide)] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | simpa only [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hT | skip
+      )]
+      simp only [add_zero, zero_add]
+    have hD6 :
+        (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.launchDeriv (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0 (residualSlots3 (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.bJet 0)) (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.aTime 0)) (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT)))).eval
+            (I := I) g hEnorm p (0 : E) a b (0, 1) = e.symm R := by
+      rw [residualLaunch_curv]
+      simp only [hevalAdd, residualFinSum_eval, Fin.sum_univ_succ,
+        Finset.univ_eq_empty, Finset.sum_empty]
+      rw [hz13 _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [show (3 : Fin 4) = (2 : Fin 3).succ by rfl] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [show (2 : Fin 3) = (1 : Fin 2).succ by rfl] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [show (1 : Fin 2) = (0 : Fin 1).succ by rfl] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | simpa only [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hT | skip
+      )]
+      rw [hz02 _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [show (2 : Fin 3) = (1 : Fin 2).succ by rfl] | skip
+        first | rw [Function.update_of_ne (by decide)] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [show (1 : Fin 2) = (0 : Fin 1).succ by rfl] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | simpa only [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hT | skip
+      )]
+      rw [hz02 _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [show (2 : Fin 3) = (1 : Fin 2).succ by rfl] | skip
+        first | rw [Function.update_of_ne (by decide)] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [show (1 : Fin 2) = (0 : Fin 1).succ by rfl] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | simpa only [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hT | skip
+      )]
+      rw [hcurvBAA _
+        (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [Function.update_of_ne (by decide)] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | exact hBe | skip
+        )
+        (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl] | skip
+        first | rw [Function.update_of_ne (by decide)] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | exact hdAe | skip
+        )
+        (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [show (2 : Fin 3) = (1 : Fin 2).succ by rfl] | skip
+        first | rw [Function.update_self] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [show (1 : Fin 2) = (0 : Fin 1).succ by rfl] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | rw [residualLaunch_pathT] | skip
+        first | exact hdAe | skip
+        )
+        ]
+      simp only [add_zero, zero_add]
+    have hD7 :
+        (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.launchDeriv (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.curv 0 (residualSlots3 (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.bJet 0)) (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.pathT) (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.atom (DifferentialGeometry.CheegerGromovCompactness.IntrinsicJacobiJetAtom.aTime 0))))).eval
+            (I := I) g hEnorm p (0 : E) a b (0, 1) = e.symm R := by
+      rw [residualLaunch_curv]
+      simp only [hevalAdd, residualFinSum_eval, Fin.sum_univ_succ,
+        Finset.univ_eq_empty, Finset.sum_empty]
+      rw [hz12 _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [show (2 : Fin 4) = (1 : Fin 3).succ by rfl] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | simpa only [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hT | skip
+      )]
+      rw [hz01 _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl] | skip
+        first | rw [Function.update_of_ne (by decide)] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | simpa only [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hT | skip
+      )]
+      rw [hcurvBAA _
+        (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [Function.update_of_ne (by decide)] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | exact hBe | skip
+        )
+        (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl] | skip
+        first | rw [Function.update_self] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | rw [residualLaunch_pathT] | skip
+        first | exact hdAe | skip
+        )
+        (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [show (2 : Fin 3) = (1 : Fin 2).succ by rfl] | skip
+        first | rw [Function.update_of_ne (by decide)] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [show (1 : Fin 2) = (0 : Fin 1).succ by rfl] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | exact hdAe | skip
+        )
+        ]
+      rw [hz01 _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl] | skip
+        first | rw [Function.update_of_ne (by decide)] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | simpa only [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hT | skip
+      )]
+      simp only [add_zero, zero_add]
+    have hC1 :
+        (residualCorrTerm 1).eval
+            (I := I) g hEnorm p (0 : E) a b (0, 1) = 0 := by
+      dsimp only [residualCorrTerm]
+      simp only [hevalAdd, hevalScale, hevalAdd', hevalScale']
+      rw [hz10 _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [Fin.cons_zero] | skip
+        first | simpa only [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hT | skip
+      )]
+      rw [hz01 _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | simpa only [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hT | skip
+      )]
+      rw [hz01 _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | simpa only [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hdT | skip
+      )]
+      rw [hz01 _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | simpa only [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hT | skip
+      )]
+      rw [hz12 _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [show (2 : Fin 4) = (1 : Fin 3).succ by rfl] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | simpa only [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hT | skip
+      )]
+      rw [hz02 _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [show (2 : Fin 3) = (1 : Fin 2).succ by rfl] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [show (1 : Fin 2) = (0 : Fin 1).succ by rfl] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | simpa only [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hT | skip
+      )]
+      rw [hz01 _ (by
+        dsimp only [residualSlots3, residualSlots4]
+        first | rw [show (1 : Fin 3) = (0 : Fin 2).succ by rfl] | skip
+        first | rw [Fin.cons_succ] | skip
+        first | rw [Fin.cons_zero] | skip
+        first | simpa only [DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.eval] using hT | skip
+      )]
+      simp only [smul_zero, add_zero, zero_add]
+    have hL0 :
+        (DifferentialGeometry.CheegerGromovCompactness.CurvatureJetTerm.launchDeriv (residualCorrTerm 0)).eval
+            (I := I) g hEnorm p (0 : E) a b (0, 1) = e.symm R + e.symm R := by
+      dsimp only [residualCorrTerm]
+      simp only [hlaunchAdd', hlaunchScale', hevalAdd, hevalScale, hevalAdd', hevalScale',
+        hD1, hD2, hD3, hD4, hD5, hD6, hD7, smul_zero, add_zero, zero_add]
+    dsimp only [term2]
+    simp only [hevalAdd, hevalScale]
+    rw [hL0, hC1]
     change _ = e.symm ((-2 : ℝ) • R)
-    rewrite [map_smul]
-    simp only [zero_add, add_zero, smul_zero]
-    rewrite [← two_smul ℝ (e.symm R), smul_smul]
+    rw [map_smul]
+    simp only [smul_zero, add_zero, zero_add]
+    rw [← two_smul ℝ (e.symm R), smul_smul]
     norm_num
   have hfinal0 := hres0.trans (htermEval.trans hcalc)
   exact hfinal0.trans

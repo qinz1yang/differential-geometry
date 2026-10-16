@@ -25,7 +25,7 @@ theorem image_spliceCore_eq_image_Ico :
     rw [Set.mem_Icc] at hz2
     rcases lt_or_eq_of_le hz2.2 with hlt | heq
     · exact ⟨z, ⟨hz1, Set.mem_Ico.mpr ⟨hz2.1, hlt⟩⟩, rfl⟩
-    · refine ⟨(((0 : ℝ), (0 : ℝ)), (0 : ℝ)), ⟨rfl, Set.mem_Ico.mpr ⟨le_rfl, by norm_num⟩⟩, ?_⟩
+    · refine ⟨(((0 : ℝ), (0 : ℝ)), (0 : ℝ)), ⟨rfl, Set.mem_Ico.mpr ⟨le_rfl, by norm_num1⟩⟩, ?_⟩
       have hz : z = (((0 : ℝ), (0 : ℝ)), (1 : ℝ)) := Prod.ext hz1 heq
       rw [hz]
       exact spliceMk_core_zero_eq_one
@@ -53,15 +53,15 @@ theorem mapsTo_spliceArcFlip : MapsTo spliceArcFlip spliceArcPos spliceArcPos :=
   rw [spliceArcFlip_apply]
   refine ⟨mem_spliceSquare.mpr ⟨⟨?_, ?_⟩, ?_, ?_⟩, ?_⟩
   · change (-1 : ℝ) ≤ -p.2
-    linarith [hsq.2.2]
+    linarith only [hsq.2.2]
   · change -p.2 ≤ (1 : ℝ)
-    linarith [hsq.2.1]
+    linarith only [hsq.2.1]
   · change (-1 : ℝ) ≤ -p.1
-    linarith [hsq.1.2]
+    linarith only [hsq.1.2]
   · change -p.1 ≤ (1 : ℝ)
-    linarith [hsq.1.1]
+    linarith only [hsq.1.1]
   · change -p.2 - -p.1 = 1
-    linarith
+    linarith only [hd]
 
 theorem spliceArcFlip_apply_right : spliceArcFlip ((1 : ℝ), (0 : ℝ)) = (0, -1) := by
   rw [spliceArcFlip_apply]
@@ -72,7 +72,7 @@ theorem spliceArcFlip_apply_left : spliceArcFlip ((0 : ℝ), (-1 : ℝ)) = (1, 0
   norm_num
 
 theorem right_mem_spliceArcPos : ((1 : ℝ), (0 : ℝ)) ∈ spliceArcPos :=
-  ⟨by simp only [mem_spliceSquare]; norm_num, by norm_num⟩
+  ⟨by simp only [mem_spliceSquare]; norm_num, by norm_num1⟩
 
 theorem exists_spliceArcFlip_ne_self : ∃ p ∈ spliceArcPos, spliceArcFlip p ≠ p := by
   refine ⟨((1 : ℝ), (0 : ℝ)), right_mem_spliceArcPos, ?_⟩
@@ -121,7 +121,7 @@ theorem swap_mem_spliceSumArcPos {p : ℝ × ℝ} (hp : p ∈ spliceSumArcPos) :
   ⟨swap_mem_spliceSquare hp.1, by
     have h := hp.2
     change p.2 + p.1 = 1
-    linarith⟩
+    linarith only [h]⟩
 
 theorem swap_image_spliceSumArcPos : Prod.swap '' spliceSumArcPos = spliceSumArcPos := by
   apply Set.Subset.antisymm
@@ -131,7 +131,7 @@ theorem swap_image_spliceSumArcPos : Prod.swap '' spliceSumArcPos = spliceSumArc
     exact ⟨p.swap, swap_mem_spliceSumArcPos hp, Prod.swap_swap p⟩
 
 theorem exists_swap_ne_self_mem_spliceSumArcPos : ∃ p ∈ spliceSumArcPos, p.swap ≠ p := by
-  refine ⟨((1 : ℝ), (0 : ℝ)), ⟨by simp only [mem_spliceSquare]; norm_num, by norm_num⟩, ?_⟩
+  refine ⟨((1 : ℝ), (0 : ℝ)), ⟨by simp only [mem_spliceSquare]; norm_num, by norm_num1⟩, ?_⟩
   norm_num
 
 theorem spliceSumArcPos_inter_spliceSquareBoundary :
@@ -141,14 +141,14 @@ theorem spliceSumArcPos_inter_spliceSquareBoundary :
   · rintro ⟨⟨hsq, hd⟩, -, hb⟩
     rw [mem_spliceSquare] at hsq
     rcases hb with h | h | h | h
-    · exfalso; rw [h] at hd; linarith [hsq.2.2]
-    · exact Or.inl (Prod.ext h (by linarith [hd, h]))
-    · exfalso; rw [h] at hd; linarith [hsq.1.2]
-    · exact Or.inr (Prod.ext (by linarith [hd, h]) h)
+    · exfalso; rw [h] at hd; linarith only [hd, hsq.2.2]
+    · exact Or.inl (Prod.ext h (by linarith only [hd, h]))
+    · exfalso; rw [h] at hd; linarith only [hd, hsq.1.2]
+    · exact Or.inr (Prod.ext (by linarith only [hd, h]) h)
   · rintro (rfl | rfl)
-    · exact ⟨⟨by simp only [mem_spliceSquare]; norm_num, by norm_num⟩,
+    · exact ⟨⟨by simp only [mem_spliceSquare]; norm_num, by norm_num1⟩,
         ⟨by simp only [mem_spliceSquare]; norm_num, Or.inr (Or.inl rfl)⟩⟩
-    · exact ⟨⟨by simp only [mem_spliceSquare]; norm_num, by norm_num⟩,
+    · exact ⟨⟨by simp only [mem_spliceSquare]; norm_num, by norm_num1⟩,
         ⟨by simp only [mem_spliceSquare]; norm_num, Or.inr (Or.inr (Or.inr rfl))⟩⟩
 
 theorem spliceSumArcNeg_inter_spliceSquareBoundary :
@@ -158,14 +158,14 @@ theorem spliceSumArcNeg_inter_spliceSquareBoundary :
   · rintro ⟨⟨hsq, hd⟩, -, hb⟩
     rw [mem_spliceSquare] at hsq
     rcases hb with h | h | h | h
-    · exact Or.inl (Prod.ext h (by linarith [hd, h]))
-    · exfalso; rw [h] at hd; linarith [hsq.2.1]
-    · exact Or.inr (Prod.ext (by linarith [hd, h]) h)
-    · exfalso; rw [h] at hd; linarith [hsq.1.1]
+    · exact Or.inl (Prod.ext h (by linarith only [hd, h]))
+    · exfalso; rw [h] at hd; linarith only [hd, hsq.2.1]
+    · exact Or.inr (Prod.ext (by linarith only [hd, h]) h)
+    · exfalso; rw [h] at hd; linarith only [hd, hsq.1.1]
   · rintro (rfl | rfl)
-    · exact ⟨⟨by simp only [mem_spliceSquare]; norm_num, by norm_num⟩,
+    · exact ⟨⟨by simp only [mem_spliceSquare]; norm_num, by norm_num1⟩,
         ⟨by simp only [mem_spliceSquare]; norm_num, Or.inl rfl⟩⟩
-    · exact ⟨⟨by simp only [mem_spliceSquare]; norm_num, by norm_num⟩,
+    · exact ⟨⟨by simp only [mem_spliceSquare]; norm_num, by norm_num1⟩,
         ⟨by simp only [mem_spliceSquare]; norm_num, Or.inr (Or.inr (Or.inl rfl))⟩⟩
 
 theorem spliceSumArc_inter_spliceSquareBoundary :
@@ -180,23 +180,23 @@ theorem crossSeamChordPos_apply_crossingArcX (s : ℝ) :
     crossSeamChordPos ((0 : ℝ), s) = ((s + 1) / 2, (s - 1) / 2) := by
   refine Prod.ext ?_ ?_
   · change ((0 : ℝ) + s + 1) / 2 = (s + 1) / 2
-    ring
+    simp only [zero_add]
   · change ((0 : ℝ) + s - 1) / 2 = (s - 1) / 2
-    ring
+    simp only [zero_add]
 
 theorem crossSeamChordNeg_apply_crossingArcY (s : ℝ) :
     crossSeamChordNeg (s, (0 : ℝ)) = ((s - 1) / 2, (s + 1) / 2) := by
   refine Prod.ext ?_ ?_
   · change (s + (0 : ℝ) - 1) / 2 = (s - 1) / 2
-    ring
+    simp only [add_zero]
   · change (s + (0 : ℝ) + 1) / 2 = (s + 1) / 2
-    ring
+    simp only [add_zero]
 
 theorem crossSeamChordNeg_eq_swap (p : ℝ × ℝ) :
     crossSeamChordNeg p = (crossSeamChordPos p.swap).swap := by
   refine Prod.ext ?_ ?_
   · change (p.1 + p.2 - 1) / 2 = (p.2 + p.1 - 1) / 2
-    ring
+    rw [add_comm]
   · change (p.1 + p.2 + 1) / 2 = (p.2 + p.1 + 1) / 2
     ring
 
@@ -215,13 +215,13 @@ theorem crossSeamChordPos_mem_spliceArcPos {s : ℝ} (hs : -1 ≤ s) (hs' : s �
   rw [crossSeamChordPos_apply_crossingArcX]
   refine ⟨mem_spliceSquare.mpr ⟨⟨?_, ?_⟩, ?_, ?_⟩, ?_⟩
   · change (-1 : ℝ) ≤ (s + 1) / 2
-    linarith
+    linarith only [hs]
   · change (s + 1) / 2 ≤ (1 : ℝ)
-    linarith
+    linarith only [hs']
   · change (-1 : ℝ) ≤ (s - 1) / 2
-    linarith
+    linarith only [hs]
   · change (s - 1) / 2 ≤ (1 : ℝ)
-    linarith
+    linarith only [hs']
   · change (s + 1) / 2 - (s - 1) / 2 = 1
     ring
 
@@ -230,13 +230,13 @@ theorem crossSeamChordNeg_mem_spliceArcNeg {s : ℝ} (hs : -1 ≤ s) (hs' : s �
   rw [crossSeamChordNeg_apply_crossingArcY]
   refine ⟨mem_spliceSquare.mpr ⟨⟨?_, ?_⟩, ?_, ?_⟩, ?_⟩
   · change (-1 : ℝ) ≤ (s - 1) / 2
-    linarith
+    linarith only [hs]
   · change (s - 1) / 2 ≤ (1 : ℝ)
-    linarith
+    linarith only [hs']
   · change (-1 : ℝ) ≤ (s + 1) / 2
-    linarith
+    linarith only [hs]
   · change (s + 1) / 2 ≤ (1 : ℝ)
-    linarith
+    linarith only [hs']
   · change (s - 1) / 2 - (s + 1) / 2 = -1
     ring
 
@@ -244,23 +244,23 @@ theorem exists_crossSeamChordPos_eq_of_mem_spliceArcPos {a : ℝ × ℝ} (ha : a
     ∃ s : ℝ, -1 ≤ s ∧ s ≤ 1 ∧ crossSeamChordPos ((0 : ℝ), s) = a := by
   obtain ⟨hsq, hd⟩ := ha
   rw [mem_spliceSquare] at hsq
-  refine ⟨2 * a.1 - 1, by linarith [hsq.2.1], by linarith [hsq.1.2], ?_⟩
+  refine ⟨2 * a.1 - 1, by linarith only [hd, hsq.2.1], by linarith only [hsq.1.2], ?_⟩
   rw [crossSeamChordPos_apply_crossingArcX]
   refine Prod.ext ?_ ?_
   · change (2 * a.1 - 1 + 1) / 2 = a.1
     ring
   · change (2 * a.1 - 1 - 1) / 2 = a.2
-    linarith
+    linarith only [hd]
 
 theorem exists_crossSeamChordNeg_eq_of_mem_spliceArcNeg {a : ℝ × ℝ} (ha : a ∈ spliceArcNeg) :
     ∃ s : ℝ, -1 ≤ s ∧ s ≤ 1 ∧ crossSeamChordNeg (s, (0 : ℝ)) = a := by
   obtain ⟨hsq, hd⟩ := ha
   rw [mem_spliceSquare] at hsq
-  refine ⟨2 * a.2 - 1, by linarith [hsq.1.1], by linarith [hsq.2.2], ?_⟩
+  refine ⟨2 * a.2 - 1, by linarith only [hd, hsq.1.1], by linarith only [hsq.2.2], ?_⟩
   rw [crossSeamChordNeg_apply_crossingArcY]
   refine Prod.ext ?_ ?_
   · change (2 * a.2 - 1 - 1) / 2 = a.1
-    linarith
+    linarith only [hd]
   · change (2 * a.2 - 1 + 1) / 2 = a.2
     ring
 
@@ -282,8 +282,8 @@ theorem closedSeamSource_subset_closedSeamRect : closedSeamSource ⊆ closedSeam
 
 theorem isPLBall_closedSeamRect : IsPLBall 2 closedSeamRect := by
   rw [closedSeamRect]
-  exact isPLBall_two_prod (isPLBall_Icc (by norm_num : (-1 : ℝ) < 1))
-    (isPLBall_Icc (by norm_num : (0 : ℝ) < 2))
+  exact isPLBall_two_prod (isPLBall_Icc (by norm_num1 : (-1 : ℝ) < 1))
+    (isPLBall_Icc (by norm_num1 : (0 : ℝ) < 2))
 
 noncomputable def closedSeamInclude (p : ℝ × ℝ) : Quotient spliceSetoid :=
   if p.2 ≤ 1 then spliceMk (((0 : ℝ), p.1), p.2) else spliceMk ((p.1, (0 : ℝ)), p.2 - 1)
@@ -303,7 +303,7 @@ theorem closedSeamInclude_of_one_le {p : ℝ × ℝ} (h : 1 ≤ p.2) :
   · rw [closedSeamInclude, ite_eq_left (le_of_eq heq.symm)]
     refine spliceMk_eq_iff.mpr (Or.inr (Or.inr ⟨heq.symm, ?_, rfl⟩))
     rw [← heq]
-    norm_num
+    norm_num1
 
 theorem closedSeamResolve_of_le_one {p : ℝ × ℝ} (h : p.2 ≤ 1) :
     closedSeamResolve p = spliceMk (crossSeamChordPos ((0 : ℝ), p.1), p.2) := by
@@ -316,7 +316,7 @@ theorem closedSeamResolve_of_one_le {p : ℝ × ℝ} (h : 1 ≤ p.2) :
   · rw [closedSeamResolve, ite_eq_left (le_of_eq heq.symm)]
     refine spliceMk_eq_iff.mpr (Or.inr (Or.inr ⟨heq.symm, ?_, ?_⟩))
     · rw [← heq]
-      norm_num
+      norm_num1
     · exact crossSeamChordPos_apply_swap p.1
 
 theorem exists_core_of_closedSeamInclude_eq {p q : ℝ × ℝ} (hp : p ∈ closedSeamSource)
@@ -329,51 +329,43 @@ theorem exists_core_of_closedSeamInclude_eq {p q : ℝ × ℝ} (hp : p ∈ close
       closedSeamInclude_of_le_one (le_of_lt hq1)] at h
     have he := eq_of_spliceMk_eq_of_snd_ne_one (p := (((0 : ℝ), p.1), p.2))
       (q := (((0 : ℝ), q.1), q.2)) (ne_of_lt hp1) (ne_of_lt hq1) h
-    have hf := congrArg Prod.fst he
-    have hs := congrArg Prod.snd he
-    have hfs := congrArg Prod.snd hf
+    have hfs : p.1 = q.1 := congrArg (fun x => x.1.2) he
+    have hs : p.2 = q.2 := congrArg (fun x => x.2) he
     exact absurd (Prod.ext hfs hs) hne
   · have hq1' : 1 ≤ q.2 := not_lt.mp hq1
     rw [closedSeamInclude_of_le_one (le_of_lt hp1), closedSeamInclude_of_one_le hq1'] at h
     have hq2 : q.2 - 1 ≠ 1 := by
       intro hc
-      linarith [hq.2.2]
+      linarith only [hc, hq.2.2]
     have he := eq_of_spliceMk_eq_of_snd_ne_one (p := (((0 : ℝ), p.1), p.2))
       (q := ((q.1, (0 : ℝ)), q.2 - 1)) (ne_of_lt hp1) hq2 h
-    have hf := congrArg Prod.fst he
-    have hfs := congrArg Prod.snd hf
-    have h1 : p.1 = 0 := hfs
+    have h1 : p.1 = 0 := congrArg (fun x => x.1.2) he
     refine ⟨p.2, Set.mem_Ico.mpr ⟨hp.2.1, hp1⟩, ?_⟩
     rw [closedSeamInclude_of_le_one (le_of_lt hp1), h1]
   · have hp1' : 1 ≤ p.2 := not_lt.mp hp1
     rw [closedSeamInclude_of_one_le hp1', closedSeamInclude_of_le_one (le_of_lt hq1)] at h
     have hp2 : p.2 - 1 ≠ 1 := by
       intro hc
-      linarith [hp.2.2]
+      linarith only [hc, hp.2.2]
     have he := eq_of_spliceMk_eq_of_snd_ne_one (p := ((p.1, (0 : ℝ)), p.2 - 1))
       (q := (((0 : ℝ), q.1), q.2)) hp2 (ne_of_lt hq1) h
-    have hf := congrArg Prod.fst he
-    have hff := congrArg Prod.fst hf
-    have h1 : p.1 = 0 := hff
-    refine ⟨p.2 - 1, Set.mem_Ico.mpr ⟨by linarith, by linarith [hp.2.2]⟩, ?_⟩
+    have h1 : p.1 = 0 := congrArg (fun x => x.1.1) he
+    refine ⟨p.2 - 1, Set.mem_Ico.mpr ⟨by linarith only [hp1'], by linarith only [hp.2.2]⟩, ?_⟩
     rw [closedSeamInclude_of_one_le hp1', h1]
   · have hp1' : 1 ≤ p.2 := not_lt.mp hp1
     have hq1' : 1 ≤ q.2 := not_lt.mp hq1
     rw [closedSeamInclude_of_one_le hp1', closedSeamInclude_of_one_le hq1'] at h
     have hp2 : p.2 - 1 ≠ 1 := by
       intro hc
-      linarith [hp.2.2]
+      linarith only [hc, hp.2.2]
     have hq2 : q.2 - 1 ≠ 1 := by
       intro hc
-      linarith [hq.2.2]
+      linarith only [hc, hq.2.2]
     have he := eq_of_spliceMk_eq_of_snd_ne_one (p := ((p.1, (0 : ℝ)), p.2 - 1))
       (q := ((q.1, (0 : ℝ)), q.2 - 1)) hp2 hq2 h
-    have hf := congrArg Prod.fst he
-    have hs := congrArg Prod.snd he
-    have hff := congrArg Prod.fst hf
-    have h1 : p.1 = q.1 := hff
-    have h2 : p.2 - 1 = q.2 - 1 := hs
-    exact absurd (Prod.ext h1 (by linarith)) hne
+    have h1 : p.1 = q.1 := congrArg (fun x => x.1.1) he
+    have h2 : p.2 - 1 = q.2 - 1 := congrArg Prod.snd he
+    exact absurd (Prod.ext h1 (by linarith only [h2])) hne
 
 theorem doublePointSet_closedSeamInclude :
     doublePointSet closedSeamInclude closedSeamSource = spliceMk '' spliceCore := by
@@ -388,20 +380,20 @@ theorem doublePointSet_closedSeamInclude :
     rw [Set.mem_Ico] at hz2
     have hz : z = (((0 : ℝ), (0 : ℝ)), z.2) := Prod.ext hz1 rfl
     refine ⟨((0 : ℝ), z.2), ?_, ((0 : ℝ), z.2 + 1), ?_, ?_, ?_, ?_⟩
-    · exact mem_closedSeamSource.mpr ⟨⟨by norm_num, by norm_num⟩, hz2.1, by linarith [hz2.2]⟩
+    · exact mem_closedSeamSource.mpr ⟨⟨by norm_num1, by norm_num1⟩, hz2.1, by linarith only [hz2.2]⟩
     · exact mem_closedSeamSource.mpr
-        ⟨⟨by norm_num, by norm_num⟩, by linarith [hz2.1], by linarith [hz2.2]⟩
+        ⟨⟨by norm_num1, by norm_num1⟩, by linarith only [hz2.1], by linarith only [hz2.2]⟩
     · intro hcon
       have hc : z.2 = z.2 + 1 := congrArg Prod.snd hcon
-      linarith
+      linarith only [hc]
     · have h1 : closedSeamInclude (((0 : ℝ), z.2) : ℝ × ℝ)
           = spliceMk (((0 : ℝ), (0 : ℝ)), z.2) := closedSeamInclude_of_le_one (le_of_lt hz2.2)
       rw [h1]
       exact congrArg spliceMk hz.symm
     · have h1 : closedSeamInclude (((0 : ℝ), z.2 + 1) : ℝ × ℝ)
           = spliceMk (((0 : ℝ), (0 : ℝ)), z.2 + 1 - 1) :=
-        closedSeamInclude_of_one_le (by linarith [hz2.1])
-      have h2 : z.2 + 1 - 1 = z.2 := by ring
+        closedSeamInclude_of_one_le (by linarith only [hz2.1])
+      have h2 : z.2 + 1 - 1 = z.2 := by simp
       rw [h1, h2]
       exact congrArg spliceMk hz.symm
 
@@ -409,75 +401,52 @@ theorem injOn_closedSeamResolve : InjOn closedSeamResolve closedSeamSource := by
   intro p hp q hq h
   rw [mem_closedSeamSource] at hp hq
   by_cases hp1 : p.2 < 1 <;> by_cases hq1 : q.2 < 1
-  · have hP : closedSeamResolve p = spliceMk (((p.1 + 1) / 2, (p.1 - 1) / 2), p.2) := by
-      rw [closedSeamResolve_of_le_one (le_of_lt hp1), crossSeamChordPos_apply_crossingArcX]
-    have hQ : closedSeamResolve q = spliceMk (((q.1 + 1) / 2, (q.1 - 1) / 2), q.2) := by
-      rw [closedSeamResolve_of_le_one (le_of_lt hq1), crossSeamChordPos_apply_crossingArcX]
-    rw [hP, hQ] at h
+  · rw [closedSeamResolve_of_le_one (le_of_lt hp1), crossSeamChordPos_apply_crossingArcX,
+      closedSeamResolve_of_le_one (le_of_lt hq1), crossSeamChordPos_apply_crossingArcX] at h
     have he := eq_of_spliceMk_eq_of_snd_ne_one (p := (((p.1 + 1) / 2, (p.1 - 1) / 2), p.2))
       (q := (((q.1 + 1) / 2, (q.1 - 1) / 2), q.2)) (ne_of_lt hp1) (ne_of_lt hq1) h
-    have hf := congrArg Prod.fst he
-    have hs := congrArg Prod.snd he
-    have hff := congrArg Prod.fst hf
-    have h1 : (p.1 + 1) / 2 = (q.1 + 1) / 2 := hff
-    exact Prod.ext (by linarith) hs
+    have h1 : (p.1 + 1) / 2 = (q.1 + 1) / 2 := congrArg (fun x => x.1.1) he
+    have hs : p.2 = q.2 := congrArg (fun x => x.2) he
+    exact Prod.ext (by linarith only [h1]) hs
   · have hq1' : 1 ≤ q.2 := not_lt.mp hq1
-    have hP : closedSeamResolve p = spliceMk (((p.1 + 1) / 2, (p.1 - 1) / 2), p.2) := by
-      rw [closedSeamResolve_of_le_one (le_of_lt hp1), crossSeamChordPos_apply_crossingArcX]
-    have hQ : closedSeamResolve q = spliceMk (((q.1 - 1) / 2, (q.1 + 1) / 2), q.2 - 1) := by
-      rw [closedSeamResolve_of_one_le hq1', crossSeamChordNeg_apply_crossingArcY]
-    rw [hP, hQ] at h
+    rw [closedSeamResolve_of_le_one (le_of_lt hp1), crossSeamChordPos_apply_crossingArcX,
+      closedSeamResolve_of_one_le hq1', crossSeamChordNeg_apply_crossingArcY] at h
     have hq2 : q.2 - 1 ≠ 1 := by
       intro hc
-      linarith [hq.2.2]
+      linarith only [hc, hq.2.2]
     have he := eq_of_spliceMk_eq_of_snd_ne_one (p := (((p.1 + 1) / 2, (p.1 - 1) / 2), p.2))
       (q := (((q.1 - 1) / 2, (q.1 + 1) / 2), q.2 - 1)) (ne_of_lt hp1) hq2 h
-    have hf := congrArg Prod.fst he
-    have hff := congrArg Prod.fst hf
-    have hfs := congrArg Prod.snd hf
-    have h1 : (p.1 + 1) / 2 = (q.1 - 1) / 2 := hff
-    have h2 : (p.1 - 1) / 2 = (q.1 + 1) / 2 := hfs
+    have h1 : (p.1 + 1) / 2 = (q.1 - 1) / 2 := congrArg (fun x => x.1.1) he
+    have h2 : (p.1 - 1) / 2 = (q.1 + 1) / 2 := congrArg (fun x => x.1.2) he
     exfalso
-    linarith
+    linarith only [h1, h2]
   · have hp1' : 1 ≤ p.2 := not_lt.mp hp1
-    have hP : closedSeamResolve p = spliceMk (((p.1 - 1) / 2, (p.1 + 1) / 2), p.2 - 1) := by
-      rw [closedSeamResolve_of_one_le hp1', crossSeamChordNeg_apply_crossingArcY]
-    have hQ : closedSeamResolve q = spliceMk (((q.1 + 1) / 2, (q.1 - 1) / 2), q.2) := by
-      rw [closedSeamResolve_of_le_one (le_of_lt hq1), crossSeamChordPos_apply_crossingArcX]
-    rw [hP, hQ] at h
+    rw [closedSeamResolve_of_one_le hp1', crossSeamChordNeg_apply_crossingArcY,
+      closedSeamResolve_of_le_one (le_of_lt hq1), crossSeamChordPos_apply_crossingArcX] at h
     have hp2 : p.2 - 1 ≠ 1 := by
       intro hc
-      linarith [hp.2.2]
+      linarith only [hc, hp.2.2]
     have he := eq_of_spliceMk_eq_of_snd_ne_one (p := (((p.1 - 1) / 2, (p.1 + 1) / 2), p.2 - 1))
       (q := (((q.1 + 1) / 2, (q.1 - 1) / 2), q.2)) hp2 (ne_of_lt hq1) h
-    have hf := congrArg Prod.fst he
-    have hff := congrArg Prod.fst hf
-    have hfs := congrArg Prod.snd hf
-    have h1 : (p.1 - 1) / 2 = (q.1 + 1) / 2 := hff
-    have h2 : (p.1 + 1) / 2 = (q.1 - 1) / 2 := hfs
+    have h1 : (p.1 - 1) / 2 = (q.1 + 1) / 2 := congrArg (fun x => x.1.1) he
+    have h2 : (p.1 + 1) / 2 = (q.1 - 1) / 2 := congrArg (fun x => x.1.2) he
     exfalso
-    linarith
+    linarith only [h1, h2]
   · have hp1' : 1 ≤ p.2 := not_lt.mp hp1
     have hq1' : 1 ≤ q.2 := not_lt.mp hq1
-    have hP : closedSeamResolve p = spliceMk (((p.1 - 1) / 2, (p.1 + 1) / 2), p.2 - 1) := by
-      rw [closedSeamResolve_of_one_le hp1', crossSeamChordNeg_apply_crossingArcY]
-    have hQ : closedSeamResolve q = spliceMk (((q.1 - 1) / 2, (q.1 + 1) / 2), q.2 - 1) := by
-      rw [closedSeamResolve_of_one_le hq1', crossSeamChordNeg_apply_crossingArcY]
-    rw [hP, hQ] at h
+    rw [closedSeamResolve_of_one_le hp1', crossSeamChordNeg_apply_crossingArcY,
+      closedSeamResolve_of_one_le hq1', crossSeamChordNeg_apply_crossingArcY] at h
     have hp2 : p.2 - 1 ≠ 1 := by
       intro hc
-      linarith [hp.2.2]
+      linarith only [hc, hp.2.2]
     have hq2 : q.2 - 1 ≠ 1 := by
       intro hc
-      linarith [hq.2.2]
+      linarith only [hc, hq.2.2]
     have he := eq_of_spliceMk_eq_of_snd_ne_one (p := (((p.1 - 1) / 2, (p.1 + 1) / 2), p.2 - 1))
       (q := (((q.1 - 1) / 2, (q.1 + 1) / 2), q.2 - 1)) hp2 hq2 h
-    have hf := congrArg Prod.fst he
-    have hs := congrArg Prod.snd he
-    have hff := congrArg Prod.fst hf
-    have h1 : (p.1 - 1) / 2 = (q.1 - 1) / 2 := hff
-    have h2 : p.2 - 1 = q.2 - 1 := hs
-    exact Prod.ext (by linarith) (by linarith)
+    have h1 : (p.1 - 1) / 2 = (q.1 - 1) / 2 := congrArg (fun x => x.1.1) he
+    have h2 : p.2 - 1 = q.2 - 1 := congrArg Prod.snd he
+    exact Prod.ext (by linarith only [h1]) (by linarith only [h2])
 
 theorem doublePointSet_closedSeamResolve :
     doublePointSet closedSeamResolve closedSeamSource = ∅ :=
@@ -491,18 +460,18 @@ theorem image_closedSeamInclude :
     rw [mem_closedSeamSource] at hp
     by_cases h1 : p.2 ≤ 1
     · refine ⟨(((0 : ℝ), p.1), p.2), ⟨Or.inl ⟨?_, rfl⟩, Set.mem_Icc.mpr ⟨hp.2.1, h1⟩⟩, ?_⟩
-      · exact mem_spliceSquare.mpr ⟨⟨by norm_num, by norm_num⟩, hp.1⟩
+      · exact mem_spliceSquare.mpr ⟨⟨by norm_num1, by norm_num1⟩, hp.1⟩
       · exact (closedSeamInclude_of_le_one h1).symm
     · have h1' : 1 < p.2 := not_le.mp h1
       refine ⟨((p.1, (0 : ℝ)), p.2 - 1),
-        ⟨Or.inr ⟨?_, rfl⟩, Set.mem_Icc.mpr ⟨by linarith, by linarith [hp.2.2]⟩⟩, ?_⟩
-      · exact mem_spliceSquare.mpr ⟨hp.1, by norm_num, by norm_num⟩
+        ⟨Or.inr ⟨?_, rfl⟩, Set.mem_Icc.mpr ⟨by linarith only [h1'], by linarith only [hp.2.2]⟩⟩, ?_⟩
+      · exact mem_spliceSquare.mpr ⟨hp.1, by norm_num1, by norm_num1⟩
       · exact (closedSeamInclude_of_one_le (le_of_lt h1')).symm
   · rintro y ⟨z, ⟨hz1, hz2⟩, rfl⟩
     rw [Set.mem_Icc] at hz2
     rcases hz1 with ha | ha
     · have hsq := mem_spliceSquare.mp ha.1
-      refine ⟨(z.1.2, z.2), mem_closedSeamSource.mpr ⟨hsq.2, hz2.1, by linarith [hz2.2]⟩, ?_⟩
+      refine ⟨(z.1.2, z.2), mem_closedSeamSource.mpr ⟨hsq.2, hz2.1, by linarith only [hz2.2]⟩, ?_⟩
       have h1 : closedSeamInclude ((z.1.2, z.2) : ℝ × ℝ)
           = spliceMk (((0 : ℝ), z.1.2), z.2) := closedSeamInclude_of_le_one hz2.2
       rw [h1]
@@ -511,14 +480,14 @@ theorem image_closedSeamInclude :
       have hzz : ((z.1.1, (0 : ℝ)), z.2) = z := Prod.ext (Prod.ext rfl ha.2.symm) rfl
       rcases lt_or_eq_of_le hz2.2 with hlt | heq
       · refine ⟨(z.1.1, z.2 + 1),
-          mem_closedSeamSource.mpr ⟨hsq.1, by linarith [hz2.1], by linarith⟩, ?_⟩
+          mem_closedSeamSource.mpr ⟨hsq.1, by linarith only [hz2.1], by linarith only [hlt]⟩, ?_⟩
         have h1 : closedSeamInclude ((z.1.1, z.2 + 1) : ℝ × ℝ)
             = spliceMk ((z.1.1, (0 : ℝ)), z.2 + 1 - 1) :=
-          closedSeamInclude_of_one_le (by linarith [hz2.1])
-        have h2 : z.2 + 1 - 1 = z.2 := by ring
+          closedSeamInclude_of_one_le (by linarith only [hz2.1])
+        have h2 : z.2 + 1 - 1 = z.2 := by simp
         rw [h1, h2, hzz]
       · refine ⟨(z.1.1, (0 : ℝ)),
-          mem_closedSeamSource.mpr ⟨hsq.1, le_rfl, by norm_num⟩, ?_⟩
+          mem_closedSeamSource.mpr ⟨hsq.1, le_rfl, by norm_num1⟩, ?_⟩
         have h1 : closedSeamInclude ((z.1.1, (0 : ℝ)) : ℝ × ℝ)
             = spliceMk (((0 : ℝ), z.1.1), (0 : ℝ)) :=
           closedSeamInclude_of_le_one zero_le_one
@@ -538,13 +507,13 @@ theorem image_closedSeamResolve :
     · have h1' : 1 < p.2 := not_le.mp h1
       refine ⟨(crossSeamChordNeg (p.1, (0 : ℝ)), p.2 - 1),
         ⟨Or.inr (crossSeamChordNeg_mem_spliceArcNeg hp.1.1 hp.1.2),
-          Set.mem_Icc.mpr ⟨by linarith, by linarith [hp.2.2]⟩⟩, ?_⟩
+          Set.mem_Icc.mpr ⟨by linarith only [h1'], by linarith only [hp.2.2]⟩⟩, ?_⟩
       exact (closedSeamResolve_of_one_le (le_of_lt h1')).symm
   · rintro y ⟨z, ⟨hz1, hz2⟩, rfl⟩
     rw [Set.mem_Icc] at hz2
     rcases hz1 with ha | ha
     · obtain ⟨s, hs, hs', hsa⟩ := exists_crossSeamChordPos_eq_of_mem_spliceArcPos ha
-      refine ⟨(s, z.2), mem_closedSeamSource.mpr ⟨⟨hs, hs'⟩, hz2.1, by linarith [hz2.2]⟩, ?_⟩
+      refine ⟨(s, z.2), mem_closedSeamSource.mpr ⟨⟨hs, hs'⟩, hz2.1, by linarith only [hz2.2]⟩, ?_⟩
       have h1 : closedSeamResolve ((s, z.2) : ℝ × ℝ)
           = spliceMk (crossSeamChordPos ((0 : ℝ), s), z.2) :=
         closedSeamResolve_of_le_one hz2.2
@@ -552,14 +521,14 @@ theorem image_closedSeamResolve :
     · obtain ⟨s, hs, hs', hsa⟩ := exists_crossSeamChordNeg_eq_of_mem_spliceArcNeg ha
       rcases lt_or_eq_of_le hz2.2 with hlt | heq
       · refine ⟨(s, z.2 + 1),
-          mem_closedSeamSource.mpr ⟨⟨hs, hs'⟩, by linarith [hz2.1], by linarith⟩, ?_⟩
+          mem_closedSeamSource.mpr ⟨⟨hs, hs'⟩, by linarith only [hz2.1], by linarith only [hlt]⟩, ?_⟩
         have h1 : closedSeamResolve ((s, z.2 + 1) : ℝ × ℝ)
             = spliceMk (crossSeamChordNeg (s, (0 : ℝ)), z.2 + 1 - 1) :=
-          closedSeamResolve_of_one_le (by linarith [hz2.1])
-        have h2 : z.2 + 1 - 1 = z.2 := by ring
+          closedSeamResolve_of_one_le (by linarith only [hz2.1])
+        have h2 : z.2 + 1 - 1 = z.2 := by simp
         rw [h1, h2, hsa]
       · refine ⟨(s, (0 : ℝ)),
-          mem_closedSeamSource.mpr ⟨⟨hs, hs'⟩, le_rfl, by norm_num⟩, ?_⟩
+          mem_closedSeamSource.mpr ⟨⟨hs, hs'⟩, le_rfl, by norm_num1⟩, ?_⟩
         have h1 : closedSeamResolve ((s, (0 : ℝ)) : ℝ × ℝ)
             = spliceMk (crossSeamChordPos ((0 : ℝ), s), (0 : ℝ)) :=
           closedSeamResolve_of_le_one zero_le_one
@@ -574,10 +543,10 @@ theorem closedSeamResolve_bottom_eq_top (s : ℝ) :
     closedSeamResolve_of_le_one zero_le_one
   have h2 : closedSeamResolve ((s, (2 : ℝ)) : ℝ × ℝ)
       = spliceMk (crossSeamChordNeg (s, (0 : ℝ)), (2 : ℝ) - 1) :=
-    closedSeamResolve_of_one_le (by norm_num)
+    closedSeamResolve_of_one_le (by norm_num1)
   rw [h0, h2]
   exact spliceMk_eq_iff.mpr
-    (Or.inr (Or.inl ⟨rfl, by norm_num, crossSeamChordNeg_apply_swap s⟩))
+    (Or.inr (Or.inl ⟨rfl, by norm_num1, crossSeamChordNeg_apply_swap s⟩))
 
 theorem closedSeamResolve_eq_iff {p q : ℝ × ℝ} (hp : p ∈ closedSeamRect)
     (hq : q ∈ closedSeamRect) :
@@ -590,9 +559,9 @@ theorem closedSeamResolve_eq_iff {p q : ℝ × ℝ} (hp : p ∈ closedSeamRect)
     · have hp' : p = (p.1, (2 : ℝ)) := Prod.ext rfl hp2
       have hq' : q = (q.1, (2 : ℝ)) := Prod.ext rfl hq2
       have hpm : ((p.1, (0 : ℝ)) : ℝ × ℝ) ∈ closedSeamSource :=
-        mem_closedSeamSource.mpr ⟨hp.1, le_rfl, by norm_num⟩
+        mem_closedSeamSource.mpr ⟨hp.1, le_rfl, by norm_num1⟩
       have hqm : ((q.1, (0 : ℝ)) : ℝ × ℝ) ∈ closedSeamSource :=
-        mem_closedSeamSource.mpr ⟨hq.1, le_rfl, by norm_num⟩
+        mem_closedSeamSource.mpr ⟨hq.1, le_rfl, by norm_num1⟩
       have h' : closedSeamResolve ((p.1, (0 : ℝ)) : ℝ × ℝ)
           = closedSeamResolve ((q.1, (0 : ℝ)) : ℝ × ℝ) := by
         rw [closedSeamResolve_bottom_eq_top p.1, closedSeamResolve_bottom_eq_top q.1,
@@ -604,7 +573,7 @@ theorem closedSeamResolve_eq_iff {p q : ℝ × ℝ} (hp : p ∈ closedSeamRect)
       exact Or.inl (Prod.ext h1 (hp2.trans hq2.symm))
     · have hp' : p = (p.1, (2 : ℝ)) := Prod.ext rfl hp2
       have hpm : ((p.1, (0 : ℝ)) : ℝ × ℝ) ∈ closedSeamSource :=
-        mem_closedSeamSource.mpr ⟨hp.1, le_rfl, by norm_num⟩
+        mem_closedSeamSource.mpr ⟨hp.1, le_rfl, by norm_num1⟩
       have hqm : q ∈ closedSeamSource := mem_closedSeamSource.mpr ⟨hq.1, hq.2.1, hq2⟩
       have h' : closedSeamResolve ((p.1, (0 : ℝ)) : ℝ × ℝ) = closedSeamResolve q := by
         rw [closedSeamResolve_bottom_eq_top p.1, ← hp']
@@ -618,7 +587,7 @@ theorem closedSeamResolve_eq_iff {p q : ℝ × ℝ} (hp : p ∈ closedSeamRect)
     · have hq' : q = (q.1, (2 : ℝ)) := Prod.ext rfl hq2
       have hpm : p ∈ closedSeamSource := mem_closedSeamSource.mpr ⟨hp.1, hp.2.1, hp2⟩
       have hqm : ((q.1, (0 : ℝ)) : ℝ × ℝ) ∈ closedSeamSource :=
-        mem_closedSeamSource.mpr ⟨hq.1, le_rfl, by norm_num⟩
+        mem_closedSeamSource.mpr ⟨hq.1, le_rfl, by norm_num1⟩
       have h' : closedSeamResolve p = closedSeamResolve ((q.1, (0 : ℝ)) : ℝ × ℝ) := by
         rw [closedSeamResolve_bottom_eq_top q.1, ← hq']
         exact h
@@ -648,16 +617,16 @@ theorem closedSeamResolve_top_ne_reflected_bottom {s : ℝ} (hs : -1 ≤ s) (hs'
     (hs0 : s ≠ 0) : closedSeamResolve (s, (2 : ℝ)) ≠ closedSeamResolve (-s, (0 : ℝ)) := by
   intro h
   have hp : ((s, (2 : ℝ)) : ℝ × ℝ) ∈ closedSeamRect :=
-    mem_closedSeamRect.mpr ⟨⟨hs, hs'⟩, by norm_num, le_rfl⟩
+    mem_closedSeamRect.mpr ⟨⟨hs, hs'⟩, by norm_num1, le_rfl⟩
   have hq : ((-s, (0 : ℝ)) : ℝ × ℝ) ∈ closedSeamRect :=
-    mem_closedSeamRect.mpr ⟨⟨by linarith, by linarith⟩, le_rfl, by norm_num⟩
+    mem_closedSeamRect.mpr ⟨⟨by linarith only [hs'], by linarith only [hs]⟩, le_rfl, by norm_num1⟩
   rcases (closedSeamResolve_eq_iff hp hq).mp h with h' | ⟨h1, -, -⟩ | ⟨-, -, h3⟩
   · have hc : (2 : ℝ) = 0 := congrArg Prod.snd h'
     norm_num at hc
   · have hc : (2 : ℝ) = 0 := h1
     norm_num at hc
   · have hc : s = -s := h3
-    exact hs0 (by linarith)
+    exact hs0 (by linarith only [hc])
 
 theorem closedSeamSource_nonempty : closedSeamSource.Nonempty :=
   ⟨((0 : ℝ), (0 : ℝ)), mem_closedSeamSource.mpr ⟨by norm_num, by norm_num⟩⟩
@@ -698,7 +667,7 @@ theorem image_spliceFigure_ne_image_crossingFigure :
   rw [h]
   exact ⟨(((0 : ℝ), (0 : ℝ)), (0 : ℝ)),
     ⟨Or.inl ⟨by simp only [mem_spliceSquare]; norm_num, rfl⟩,
-      Set.mem_Icc.mpr ⟨le_rfl, by norm_num⟩⟩, rfl⟩
+      Set.mem_Icc.mpr ⟨le_rfl, by norm_num1⟩⟩, rfl⟩
 
 theorem image_closedSeamResolve_nonempty :
     (closedSeamResolve '' closedSeamSource).Nonempty :=

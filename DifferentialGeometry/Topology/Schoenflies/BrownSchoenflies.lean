@@ -20,10 +20,12 @@ theorem isCellular.exists_homeomorph_preserving_preimage {K : Set X} (hK : isCel
   obtain ⟨q, hqs, hqK, hqfix⟩ := hK.exists_collapse_supported
     (U := (f ⁻¹' T)ᶜ) (hT.preimage hf).isOpen_compl
     (fun x hx => disjoint_left.mp hKT hx)
-  let e : X ≃ₜ Y := homeomorphOfSameFibers q.continuous hqs hf hfs
-    (fun x y => (hqK x y).trans (hfK x y).symm)
+  have hqfib (x y : X) : q x = q y ↔ f x = f y := (hqK x y).trans (hfK x y).symm
+  let e : X ≃ₜ Y := homeomorphOfSameFibers q.continuous hqs hf hfs hqfib
   have heq (x : X) : e (q x) = f x :=
-    quotientHomeomorphOfSameFibers_apply _ _ _ x
+    quotientHomeomorphOfSameFibers_apply
+      (IsQuotientMap.of_surjective_continuous hqs q.continuous)
+      (IsQuotientMap.of_surjective_continuous hfs hf) hqfib x
   have hfix (x : X) (hx : f x ∈ T) : q x = x := hqfix x (not_not.mpr hx)
   refine ⟨e, ?_, ?_⟩
   · intro x hx
@@ -34,7 +36,7 @@ theorem isCellular.exists_homeomorph_preserving_preimage {K : Set X} (hK : isCel
       obtain ⟨y, rfl⟩ := hqs x
       have hy : f y ∈ T := by
         change e (q y) ∈ T at hx
-        rwa [heq] at hx
+        rwa [heq y] at hx
       rwa [hfix y hy]
     · intro hx
       change e x ∈ T
@@ -69,7 +71,7 @@ theorem exists_disk_embedding_of_cellular_quotient {D E K : Set X}
       exact (hHboundary (H.symm z)).mp (by simpa using hz)
     · intro hx
       let y : D := ⟨x, hED hx⟩
-      exact ⟨H y, (hHboundary y).mpr hx, by simp [e, y]⟩
+      exact ⟨H y, (hHboundary y).mpr hx, congrArg Subtype.val (H.symm_apply_apply y)⟩
 
 end Recognition
 
@@ -97,7 +99,9 @@ theorem exists_side_disks_of_sphere_collapse (t : X → ℝ) (ht : Continuous t)
   · let D : Set X := {x | t x ≤ 0}
     have hD : IsClosed D := isClosed_Iic.preimage ht
     have hAD : {x | t x ≤ -1} ⊆ interior D := by
-      apply Subset.trans (b := {x | t x < 0}) (fun x hx => by dsimp at *; linarith)
+      apply Subset.trans (b := {x | t x < 0}) (fun x hx => by
+        dsimp at *
+        exact lt_of_le_of_lt hx (neg_lt_zero.mpr zero_lt_one))
       exact interior_maximal (fun x hx => by change t x ≤ 0; exact le_of_lt hx)
         (isOpen_Iio.preimage ht)
     let f₀ : D → lowerClosedHemisphere m := fun x => ⟨F x, (hlower x).mpr x.2⟩
@@ -117,7 +121,8 @@ theorem exists_side_disks_of_sphere_collapse (t : X → ℝ) (ht : Continuous t)
       · rintro (hxy | ha | hb)
         · exact Or.inl (Subtype.ext hxy)
         · exact Or.inr ha
-        · have hx := x.2; dsimp [D] at hx; linarith [hb.1]
+        · have hx : t (x : X) ≤ 0 := x.2
+          exact absurd (le_trans hb.1 hx) (not_le.mpr zero_lt_one)
       · rintro (rfl | ha)
         · exact Or.inl rfl
         · exact Or.inr (Or.inl ha)
@@ -132,11 +137,13 @@ theorem exists_side_disks_of_sphere_collapse (t : X → ℝ) (ht : Continuous t)
       intro x hx he
       change t x ≤ -1 at hx
       change t x = 0 at he
-      linarith
+      exact absurd (he.ge.trans hx) (not_le.mpr (neg_lt_zero.mpr zero_lt_one))
   · let D : Set X := {x | 0 ≤ t x}
     have hD : IsClosed D := isClosed_Ici.preimage ht
     have hBD : {x | 1 ≤ t x} ⊆ interior D := by
-      apply Subset.trans (b := {x | 0 < t x}) (fun x hx => by dsimp at *; linarith)
+      apply Subset.trans (b := {x | 0 < t x}) (fun x hx => by
+        dsimp at *
+        exact lt_of_lt_of_le zero_lt_one hx)
       exact interior_maximal (fun x hx => by change 0 ≤ t x; exact le_of_lt hx)
         (isOpen_Ioi.preimage ht)
     let f₀ : D → upperClosedHemisphere m := fun x => ⟨F x, (hupper x).mpr x.2⟩
@@ -155,7 +162,8 @@ theorem exists_side_disks_of_sphere_collapse (t : X → ℝ) (ht : Continuous t)
       constructor
       · rintro (hxy | ha | hb)
         · exact Or.inl (Subtype.ext hxy)
-        · have hx := x.2; dsimp [D] at hx; linarith [ha.1]
+        · have hx : 0 ≤ t (x : X) := x.2
+          exact absurd (le_trans hx ha.1) (not_le.mpr (neg_lt_zero.mpr zero_lt_one))
         · exact Or.inr hb
       · rintro (rfl | hb)
         · exact Or.inl rfl
@@ -171,7 +179,7 @@ theorem exists_side_disks_of_sphere_collapse (t : X → ℝ) (ht : Continuous t)
       intro x hx he
       change 1 ≤ t x at hx
       change t x = 0 at he
-      linarith
+      exact absurd (hx.trans he.le) (not_le.mpr zero_lt_one)
 
 end SphereRecognition
 
@@ -211,7 +219,8 @@ theorem exists_side_disks_of_height_collar
     intro x hx hy
     change t x ≤ -1 at hx
     change 1 ≤ t x at hy
-    linarith
+    exact absurd (hy.trans hx)
+      (not_le.mpr (lt_of_lt_of_le (neg_lt_zero.mpr zero_lt_one) zero_le_one))
   have hproper : A ∪ B ≠ univ := by
     intro hall
     have hx : (Φ (s₀, ⟨0, by norm_num⟩)).val ∈ A ∪ B := hall ▸ mem_univ _

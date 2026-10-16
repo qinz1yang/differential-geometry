@@ -34,7 +34,7 @@ theorem bigonDrag_crossings_in_source {X : Type*} [TopologicalSpace X]
   · rintro ⟨⟨hxTr, hxC⟩, hxs⟩
     obtain ⟨hz, hv⟩ := (hTr x hxs).mp hxTr
     have hzero := ((hC x hxs).mp hxC).1
-    have hu : |(e x).2.1| = 1 / 2 := by linarith
+    have hu : |(e x).2.1| = 1 / 2 := by linarith only [hv, hzero]
     rcases (abs_eq (by norm_num : (0 : ℝ) ≤ 1 / 2)).mp hu with hu | hu
     · have he : e x = (0, 1 / 2, 0) := Prod.ext hzero (Prod.ext hu hz)
       apply mem_insert_of_mem
@@ -42,7 +42,7 @@ theorem bigonDrag_crossings_in_source {X : Type*} [TopologicalSpace X]
     · have he : e x = (0, -1 / 2, 0) := by
         apply Prod.ext hzero
         apply Prod.ext _ hz
-        linarith
+        linarith only [hu]
       apply mem_insert_iff.mpr
       left
       rw [← he, e.left_inv hxs]
@@ -71,7 +71,7 @@ theorem bigonDrag_ncard_crossings_add_two {X : Type*} [TopologicalSpace X] [T2Sp
   have hcard := ncard_inter_add_ncard_sdiff_eq_ncard (Tr ∩ C) e.source hfin
   rw [bigonDrag_crossings_in_source e hsupp hC hTr,
     ncard_pair (bigonDrag_crossing_points_ne e hsupp)] at hcard
-  rw [hcross]
-  omega
+  rw [hcross, Nat.add_comm]
+  exact hcard
 
 end DifferentialGeometry.Topology.PiecewiseLinear

@@ -81,14 +81,17 @@ theorem covGradConnectionDifferenceSection_perOrder_riemannianFiberNormSq_topOrd
   intro g₁ P htie δ hδ_le hδ0 hδ i x
   rw [riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs (I := I) (M := M) g₀ 1 2 i
     (connectionDifferenceSection (I := I) g₁ g₀) x]
+  set b : ℕ → ℝ := fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
+    ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x) with hb
+  set A : ℝ := riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
+    ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) P).toSection x) with hA
   have heng := hbot g₁ P htie hδ_le hδ0 hδ (i + 1) x
   set Hd : SmoothCcTensor g₀ 1 (2 + (i + 1)) :=
     ccOperatorFieldComp (I := I) (M := M) g₀ 1 1 (2 + (i + 1))
       (iteratedCovGrad (I := I) g₀ 1 2 (i + 1) (raisedKoszul (I := I) g₀ g₁))
       (sharpFlatEndoCc (I := I) g₀ g₁)
   have hhead : riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + (i + 1)) x (Hd.toSection x) ≤
-      Kt0 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) P).toSection x) := heng.1
+      Kt0 * A := heng.1
   have hrem := heng.2
   have hsplit : riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + (i + 1)) x
       ((iteratedCovGrad (I := I) g₀ 1 2 (i + 1) (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) ≤
@@ -113,21 +116,16 @@ theorem covGradConnectionDifferenceSection_perOrder_riemannianFiberNormSq_topOrd
       ((iteratedCovGrad (I := I) g₀ 1 2 (i + 1) (connectionDifferenceSection (I := I) g₁ g₀) -
         Hd).toSection x) ≤
       Kc0 (i + 1) * (((i + 1 : ℕ) : ℝ) * Combinatorics.boundedFactorGridWindow
-        (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) (i + 1) (i + 3)) := by
+        b (i + 1) (i + 3)) := by
     refine le_trans hrem ?_
     refine mul_le_mul_of_nonneg_left ?_ (hKc0_nn (i + 1))
-    exact connectionDifferenceResidualGridSum_le_boundedFactorGridWindow
-      (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x))
+    exact connectionDifferenceResidualGridSum_le_boundedFactorGridWindow b
       (fun l => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + l) x _) (i + 1)
   have hcombined : riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + (i + 1)) x
       ((iteratedCovGrad (I := I) g₀ 1 2 (i + 1) (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) ≤
-      2 * (Kt0 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) P).toSection x)) +
+      2 * (Kt0 * A) +
       2 * (Kc0 (i + 1) * (((i + 1 : ℕ) : ℝ) * Combinatorics.boundedFactorGridWindow
-        (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) (i + 1) (i + 3))) := by
+        b (i + 1) (i + 3))) := by
     linarith [hsplit, hhead, hrem_reshaped]
   refine le_trans hcombined (le_of_eq ?_)
   ring

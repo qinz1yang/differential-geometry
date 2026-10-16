@@ -108,12 +108,13 @@ theorem exists_eventual_annularCutoff_riemannian (g : ∀ α, SmoothRiemannianMe
         ∀ q, Real.sqrt (ĝ.inner q (gradFun ĝ (fun x => annularCutoff cutoffProfile (F x)) q)
           (gradFun ĝ (fun x => annularCutoff cutoffProfile (F x)) q)) ≤
             (⨆ t, |deriv (annularCutoff cutoffProfile) t|) * (1 + ε) := by
-  have hrsce := radialSmoothingConeError_pos (θ := ε / 4) (by positivity)
+  have hrsce := radialSmoothingConeError_pos (θ := ε / 4) (div_pos hε (by norm_num))
   have hrsce1 : radialSmoothingConeError (ε / 4) ≤ 1 / 600 := min_le_left _ _
-  have hδ0 : 0 < radialSmoothingConeError (ε / 4) / 2 := by positivity
-  have hδ1 : radialSmoothingConeError (ε / 4) / 2 < 1 := by linarith only [hrsce1]
-  have hδr : radialSmoothingConeError (ε / 4) / 2 < radialSmoothingConeError (ε / 4) := by
-    linarith only [hrsce]
+  have hδ0 : 0 < radialSmoothingConeError (ε / 4) / 2 := div_pos hrsce (by norm_num)
+  have hδ1 : radialSmoothingConeError (ε / 4) / 2 < 1 :=
+    (div_lt_one (by norm_num : (0 : ℝ) < 2)).mpr (hrsce1.trans_lt (by norm_num))
+  have hδr : radialSmoothingConeError (ε / 4) / 2 < radialSmoothingConeError (ε / 4) :=
+    div_lt_self hrsce (by norm_num : (1 : ℝ) < 2)
   obtain ⟨V, hTV, α₁, h24⟩ := exists_good_annulus_riemannian_cone_scale g hmetric ρ hρ gN
     hmetricN hsecN n hmodel hδ0 hδ1 hT
   obtain ⟨α₂, hα₂⟩ := eventually_atTop.mp (hL.eventually (eventually_ge_atTop (400 * V)))
@@ -150,9 +151,9 @@ theorem exists_eventual_annularCutoff_riemannian (g : ∀ α, SmoothRiemannianMe
     have h60 : 60 * r ≤ L α * ρ α p :=
       (mul_le_mul_of_nonneg_right (by norm_num : (60 : ℝ) ≤ 400) hr.le).trans h400
     have hsq : (60 * r) ^ 2 ≤ (L α * ρ α p) ^ 2 :=
-      pow_le_pow_left₀ (by positivity) h60 2
+      pow_le_pow_left₀ (mul_nonneg (by norm_num : (0 : ℝ) ≤ 60) hr.le) h60 2
     have hinv : ((L α * ρ α p) ^ 2)⁻¹ ≤ ((60 * r) ^ 2)⁻¹ :=
-      inv_anti₀ (by positivity) hsq
+      inv_anti₀ (pow_pos (mul_pos (by norm_num : (0 : ℝ) < 60) hr) 2) hsq
     have heq : -(1 / 60 : ℝ) ^ 2 * r⁻¹ ^ 2 = -((60 * r) ^ 2)⁻¹ := by
       field_simp
     rw [heq]

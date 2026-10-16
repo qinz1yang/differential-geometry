@@ -58,8 +58,8 @@ theorem exists_stageGeometry_cover_OBD (dec : BoundaryActualDecompositionV2b C.t
     (hθ : θ < 1 / 100) :
     ∃ P : BoundaryStageGeometry74b zc,
       Nonempty (CutCoverFacts74 P.stageGeometry P.cut) ∧ P.cut.M₃ = P.cut.circleRegion := by
-  obtain ⟨P⟩ := C.exists_stageGeometry74b_OBD dec geom hint zc
-  exact ⟨P, ⟨C.cutCover_OBD P hrd hrd4 hrdc hprem hθ⟩, C.cut_saturation_OBD P geom⟩
+  exact Nonempty.elim (C.exists_stageGeometry74b_OBD dec geom hint zc) fun P =>
+    ⟨P, ⟨C.cutCover_OBD P hrd hrd4 hrdc hprem hθ⟩, C.cut_saturation_OBD P geom⟩
 
 end BoundaryGaf02ChainE
 

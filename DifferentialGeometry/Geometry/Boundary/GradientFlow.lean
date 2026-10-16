@@ -34,11 +34,12 @@ theorem exists_normalizedGradient_lower_localFlow (g : SmoothRiemannianMetric I 
     (hu.mdifferentiableAt (by simp)) (hreg x.1)
   obtain ⟨ε, hε, V, hV, hxV, Φ, hzero, hΦ, hcurve, hinside⟩ :=
     exists_inward_localFlow (contMDiff_normalizedGradient g u hu hreg) x
-      ((exists_pos_inward_decomposition_iff g x _).2 hsign)
+      ((exists_pos_inward_decomposition_iff g x (normalizedGradient g u x.1)).2 hsign)
   refine ⟨ε, hε, V, hV, hxV, Φ, hzero, hΦ, hcurve, ?_, hinside⟩
   intro y hy t ht
-  have h := height_eq_add_mul_time hε (hu.mdifferentiable (by simp))
-    (fun z ↦ mfderiv_normalizedGradient g u z (hreg z)) (hcurve y hy) t ht
+  have h := height_eq_add_mul_time (v := normalizedGradient g u) (κ := 1) hε
+    (hu.mdifferentiable (by simp)) (fun z ↦ mfderiv_normalizedGradient g u z (hreg z))
+    (hcurve y hy) t ht
   simpa only [hzero y hy, one_mul] using h
 
 theorem exists_normalizedGradient_upper_localFlow (g : SmoothRiemannianMetric I M)
@@ -57,14 +58,15 @@ theorem exists_normalizedGradient_upper_localFlow (g : SmoothRiemannianMetric I 
       (hu.mdifferentiableAt (by simp)) (hreg x.1))
   obtain ⟨ε, hε, V, hV, hxV, Φ, hzero, hΦ, hcurve, hinside⟩ :=
     exists_inward_localFlow (contMDiff_normalizedGradient g u hu hreg).neg_section x
-      ((exists_pos_inward_decomposition_iff g x _).2 hsign)
+      ((exists_pos_inward_decomposition_iff g x (-(normalizedGradient g u x.1))).2 hsign)
   refine ⟨ε, hε, V, hV, hxV, Φ, hzero, hΦ, hcurve, ?_, hinside⟩
   intro y hy t ht
   have hunit : ∀ z, mfderiv I 𝓘(ℝ) u z ((-normalizedGradient g u) z) = (-1 : ℝ) := by
     intro z
     rw [Pi.neg_apply, map_neg, mfderiv_normalizedGradient g u z (hreg z)]
     rfl
-  have h := height_eq_add_mul_time hε (hu.mdifferentiable (by simp)) hunit (hcurve y hy) t ht
+  have h := height_eq_add_mul_time (v := -normalizedGradient g u) (κ := -1) hε
+    (hu.mdifferentiable (by simp)) hunit (hcurve y hy) t ht
   simpa only [hzero y hy, neg_one_mul, sub_eq_add_neg] using h
 
 end DifferentialGeometry.Geometry.Boundary

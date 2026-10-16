@@ -26,7 +26,9 @@ private theorem transported_scalar (D : M ≃ₘ⟮I, J⟯ N) (x : M) :
     metricScalarAt (Diffeomorph.pullbackMetricCross g D.symm) (D x) = metricScalarAt g x := by
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
   let : CompleteSpace F := FiniteDimensional.complete ℝ F
-  rw [metricScalar_cross, D.symm_apply_apply]
+  rw [metricScalar_cross (E := F) (F := E) (H := H') (G := H) (M := N) (N := M)
+      (I := J) (J := I) g D.symm (D x),
+    D.symm_apply_apply]
 
 omit [Fact (Module.finrank ℝ F = 3)] [J.Boundaryless] in
 private theorem transported_tensor (d : normalizedDatum g x₀ δ k)
@@ -40,7 +42,9 @@ private theorem transported_tensor (d : normalizedDatum g x₀ δ k)
     (D.symm.contMDiff.mdifferentiable (by decide : (∞ : WithTop ℕ∞) ≠ 0) ((D ∘ d.map) q))
     ((D.contMDiff.comp d.smooth).mdifferentiable (by decide : (∞ : WithTop ℕ∞) ≠ 0) q)
   rw [hcomp] at hd
-  rw [Diffeomorph.pullbackMetricCross_inner]
+  rw [Diffeomorph.pullbackMetricCross_inner (E := F) (F := E) (H := H') (G := H)
+      (M := N) (N := M) (I := J) (J := I) g D.symm ((D ∘ d.map) q)
+      (mfderiv IC J (D ∘ d.map) q v) (mfderiv IC J (D ∘ d.map) q w)]
   have hv := congrArg (fun A => A v) hd
   have hw := congrArg (fun A => A w) hd
   exact (congrArg₂ (fun a b => g.inner (D.symm (D (d.map q))) a b) hv.symm hw.symm).trans

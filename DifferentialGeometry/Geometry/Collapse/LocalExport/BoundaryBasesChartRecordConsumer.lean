@@ -86,27 +86,29 @@ theorem chartSpec_of_isEmpty_BBP [IsEmpty S.CircleIdx_BAUGD] [IsEmpty S.EdgeIdx_
     have h1 : C.toChain.stageMap 1 p ∈ S.ratioSet_BBP 1 := hp.1
     rw [hO 1] at h1
     exact h1
+  have hemb : ∀ st, IsEmbedding (fun x : C.toChain.nativeStageMap_BIFc st '' C.baseSource_BBP st =>
+      C.toChain.laterV2_BAUGD st x) := fun st => by
+    have hE : IsEmpty ↥(C.toChain.nativeStageMap_BIFc st '' C.baseSource_BBP st) := by
+      rw [hsrc st, Set.image_empty]
+      exact inferInstance
+    exact Topology.IsEmbedding.of_subsingleton _
   refine ⟨fun i _ => isEmptyElim i, fun i _ => isEmptyElim i, fun i _ => isEmptyElim i, ?_⟩
-  refine
+  exact
     { base_eq := fun st => by rw [hset st, hO st, Set.inter_empty]
       circle_smooth := fun i => isEmptyElim i
       circle_mem := fun i => isEmptyElim i
       circle_inv := fun i => isEmptyElim i
-      circle_cover := by rw [hbig 0]; exact Set.empty_subset _
+      circle_cover := (le_of_eq (hbig 0)).trans (Set.empty_subset _)
       edge_smooth := fun i => isEmptyElim i
       edge_mem := fun i => isEmptyElim i
       edge_inv := fun i => isEmptyElim i
-      edge_cover := by rw [hbig 1]; exact Set.empty_subset _
+      edge_cover := (le_of_eq (hbig 1)).trans (Set.empty_subset _)
       slim_smooth := fun i => isEmptyElim i
       slim_mem := fun i => isEmptyElim i
       slim_inv := fun i => isEmptyElim i
-      slim_cover := by rw [hbig 2]; exact Set.empty_subset _
-      later_isEmbedding := fun st => ?_
-      edgeParent_sub := by rw [hU]; exact Set.empty_subset _ }
-  have hE : IsEmpty ↥(C.toChain.nativeStageMap_BIFc st '' C.baseSource_BBP st) := by
-    rw [hsrc st, Set.image_empty]
-    exact inferInstance
-  exact Topology.IsEmbedding.of_subsingleton _
+      slim_cover := (le_of_eq (hbig 2)).trans (Set.empty_subset _)
+      later_isEmbedding := hemb
+      edgeParent_sub := (le_of_eq hU).trans (Set.empty_subset _) }
 
 include C in
 /-- **Consumer (the A4 assembly of the BASES exit)**: the record, the core's register premises and

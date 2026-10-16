@@ -35,7 +35,7 @@ theorem geometrizes_of_metric_END0
   obtain ⟨δ, F, _, _, _, _, tests⟩ := Ch11.exists_surgery_with_late_sequence_tests_C11R
     exists_surgery_with_decaying_accuracy_enhanced
     (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g lateDerivativeOrder
-    le_rfl
+    (le_refl lateDerivativeOrder)
   exact geometrizes_of_late_slice_supply M F
     (components_geometrize_of_late_sequence_tests_of_static_disj F lateDerivativeOrder
       (exists_graph_threshold_disj_END0 lateDerivativeOrder

@@ -43,7 +43,7 @@ theorem classWidth_metric_relative_error
   rw [← div_eq_inv_mul] at hl
   have hl' := (le_div_iff₀ hpos).mp hl
   rw [abs_le]
-  constructor <;> nlinarith
+  constructor <;> linarith only [hu, hl']
 
 
 
@@ -70,7 +70,7 @@ theorem continuous_classWidth_metric_family {T : Type*} [TopologicalSpace T]
     have hb := (le_div_iff₀ (by positivity : 0 < 2 * (W + 1))).mp
       (min_le_right (1 / 2 : ℝ) (ε / (2 * (W + 1))))
     change δ * (2 * (W + 1)) ≤ ε at hb
-    nlinarith
+    linarith only [hb, hδ, hε]
   filter_upwards [eventually_metric_quad_bounds G hG t₀ hδ] with t ht
   have hb := classWidth_metric_relative_error (G t₀) (G t) hδ hδ1
     (fun x v => (ht x v).1) (fun x v => (ht x v).2) e he hemb hi ξ

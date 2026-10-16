@@ -98,9 +98,8 @@ theorem strong_edge_family_centre_in_disk_and_rankTwo :
   obtain ⟨-, Y, mY, q, Fp, Qn, -, hblock⟩ := hcent p hp
   refine ⟨Y, mY, q, Fp, ?_⟩
   intro hmetric gR hnR f hfs hfL hfval htest
-  have hall := hblock f hfs hfL hfval htest
-  obtain ⟨⟨hdisk, -⟩, hcol⟩ := hall
-  have hΔpos : 0 < Δ := by linarith
+  obtain ⟨⟨hdisk, -⟩, hcol⟩ := hblock f hfs hfL hfval htest
+  have hΔpos : 0 < Δ := hΔ₀.trans_le hΔ
   refine ⟨hdisk (@mem_ball_self M (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))).toPseudoMetricSpace
     p (3 * Δ) (by positivity)), fun x hx hfx hη hη' y hy => ?_⟩
   obtain ⟨_hq, _hΦ, hJ'⟩ := hcol x hx hfx hη hη'

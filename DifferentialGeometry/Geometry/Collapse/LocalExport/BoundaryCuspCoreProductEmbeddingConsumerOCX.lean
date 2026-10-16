@@ -88,15 +88,14 @@ theorem bcg06_cusp_fields_on_chain_OCX {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 
   have hB : S.packet.cusp.component i ⊆ C.toChain.cuspCore_BIF i := by
     rw [← hB0, ← hrange]
     rintro _ ⟨t, rfl⟩
-    exact ⟨_, rfl⟩
+    exact ⟨(t, iccEnd false), rfl⟩
   have hF : C.toChain.cuspFront_BIF i ⊆ C.toChain.cuspCore_BIF i := by
     rw [← hF0, ← hrange]
     rintro _ ⟨t, rfl⟩
-    exact ⟨_, rfl⟩
+    exact ⟨(t, iccEnd true), rfl⟩
   obtain ⟨cs, -, -, -, D, h0, h1, hemb⟩ :=
     C.bcg06_labelled_product_embedding_on_chain_OCX hrd hrd4 hrdc hprem hθ i
-  obtain ⟨hr, he0, he1⟩ := frozen_of_concrete_OCX D.toEquiv hB hF h0 h1
-  exact ⟨fun p => (D p : W.Carrier), hemb, hr, he0, he1⟩
+  exact ⟨fun p => (D p : W.Carrier), hemb, frozen_of_concrete_OCX D.toEquiv hB hF h0 h1⟩
 
 end BoundaryGaf02ChainE
 

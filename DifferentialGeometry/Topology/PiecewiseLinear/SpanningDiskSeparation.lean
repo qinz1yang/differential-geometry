@@ -45,7 +45,7 @@ theorem IsCombinatorialManifoldWithBoundary.exists_polyhedral_separator_of_spann
   have hDAU : D ∪ A ⊆ U \ (H ∪ T) :=
     fun x hx => ⟨(union_subset hDU hAU) hx, havoid hx⟩
   obtain ⟨L, hLfin, hL, hDAL, hLU⟩ :=
-    exists_isCombinatorialManifoldWithBoundary_neighborhood (n := 2) (by simpa using hdim)
+    exists_isCombinatorialManifoldWithBoundary_neighborhood (n := 2) hdim
       hcompact (hU.sdiff (hH.union hT)) hDAU
   let _ : Finite L.faces := hLfin.to_subtype
   have hD₁L : D₁ ⊆ L.space := hD₁A.trans
@@ -70,8 +70,7 @@ theorem IsCombinatorialManifoldWithBoundary.exists_polyhedral_separator_of_spann
       · exact hsep.right_subset_compl hx hxS
       · exact havoid (Or.inl hxD) (Or.inr hx)
   have hDboundary : Disjoint D (boundaryComplex 3 L).space := by
-    rw [← frontier_space_eq_boundaryComplex_space_of_finrank (n := 2)
-      (by simpa using hdim) L hL]
+    rw [← frontier_space_eq_boundaryComplex_space_of_finrank (n := 2) hdim L hL]
     exact disjoint_left.mpr fun x hx hxF => hxF.2 (hDAL (Or.inl hx))
   have hD₁int : D ⊆ q₁ '' openSimplex (stdVertices 1) := by
     rw [hq₁.image_openSimplex_stdVertices]
@@ -79,13 +78,13 @@ theorem IsCombinatorialManifoldWithBoundary.exists_polyhedral_separator_of_spann
   have hD₂int : D ⊆ q₂ '' openSimplex (stdVertices 1) := by
     rw [hq₂.image_openSimplex_stdVertices]
     exact hD₂
+  have hsplit := hL.exists_surface_split_preserving_separation hdim hH hT
+    ((isPolyhedron_space S).isClosed.union hD.isPolyhedron.isClosed) hsepD hD hq₁ hq₂
+    hD₁int hD₂int (hD₁.trans sdiff_subset) (hD₂.trans sdiff_subset) hpair
+    hD₁L hD₂L hD₁C hD₂C hlocal hDboundary
   obtain ⟨N, B, q, V, Q, C, hBfin, hN, hB, hDN, hNL, -, hNavoid, -, hBN,
     hq, hMB, hV, hVB, hQ, hQB, hboundary, hMQ, -, hCtrace, hC'trace, hout,
-    hfront, hCclosed, hCsep⟩ :=
-    hL.exists_surface_split_preserving_separation hdim hH hT
-      ((isPolyhedron_space S).isClosed.union hD.isPolyhedron.isClosed) hsepD hD hq₁ hq₂
-      hD₁int hD₂int (hD₁.trans sdiff_subset) (hD₂.trans sdiff_subset) hpair
-      hD₁L hD₂L hD₁C hD₂C hlocal hDboundary
+    hfront, hCclosed, hCsep⟩ := hsplit
   let _ : Finite B.faces := hBfin.to_subtype
   let M := D₂ ∩ N
   have hDM : D ⊆ M := fun x hx => ⟨(hD₂ hx).1, hDN hx⟩
@@ -211,6 +210,7 @@ theorem IsSphericalShell.exists_polyhedral_separator_of_spanning_disk
       (P.space \ S.space).Nonempty := by
   classical
   let _ : DecidableEq (EuclideanSpace ℝ (Fin 3)) := Classical.decEq _
+  have hdim3 : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by simp
   obtain ⟨K, A, hKfin, hK, hAfin, hA, hsolid, hJA, hAX, hA₀, hA₁, hremain, hcommon⟩ :=
     hX.exists_spanning_disk_annular_neighborhood S hS hconn hsep hr hmeet
   have hBd : Disjoint (r '' stdSimplexBoundary 2) (boundaryComplex 2 S).space := by
@@ -224,13 +224,13 @@ theorem IsSphericalShell.exists_polyhedral_separator_of_spanning_disk
     have hxX := (union_subset hDX hAX) hx
     have hxF := hX.frontier_eq.symm.subset hxB
     exact hxF.2 hxX
-  obtain ⟨B, P, M, V, Q, q, hBfin, hB, hBX, hBdis, hPfin, -, hDM, hMB,
-    -, -, -, -, -, -, -, -, hfront, hPspace, hPB, hout, hsepP, hnew⟩ :=
-    hcommon.exists_polyhedral_separator_of_spanning_disk S
+  have hsplit := hcommon.exists_polyhedral_separator_of_spanning_disk S
       hS.isCombinatorialManifoldWithBoundary
-      (hS.isOrientable_of_finrank_eq_three S (by simp) hconn) (by simp)
+      (hS.isOrientable_of_finrank_eq_three S hdim3 hconn) hdim3
       hr hmeet hBd isOpen_interior hDX hAX hX.isCompact_left.isClosed
       hX.isCompact_right.isClosed hsep havoid
+  obtain ⟨B, P, M, V, Q, q, hBfin, hB, hBX, hBdis, hPfin, -, hDM, hMB,
+    -, -, -, -, -, -, -, -, hfront, hPspace, hPB, hout, hsepP, hnew⟩ := hsplit
   rw [← hfront] at hMB hPspace hPB
   have hPX : P.space ⊆ interior X := by
     rw [hPspace]

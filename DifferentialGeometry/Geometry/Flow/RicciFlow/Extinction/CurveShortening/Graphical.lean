@@ -142,11 +142,8 @@ theorem graph_parabolic_equation_iff (f : CurveMap F) (J : Set ℝ) (x t : ℝ)
       derivWithin (f (x : AddCircle (1 : ℝ))) J t =
         (1 + ‖deriv (fun y : ℝ => f (y : AddCircle (1 : ℝ)) t) x‖ ^ 2)⁻¹ •
           deriv (deriv (fun y : ℝ => f (y : AddCircle (1 : ℝ)) t)) x := by
-  have hs : ((graph f).speed
-      (fun _ => AddCircle.flatMetric.prod (euclideanMetric (E := F))) x t) ^ (-2 : ℤ) =
-        (1 + ‖deriv (fun y : ℝ => f (y : AddCircle (1 : ℝ)) t) x‖ ^ 2)⁻¹ := by
-    rw [zpow_neg, zpow_ofNat, speed_graph_sq f x t (hx.differentiableAt (by decide))]
-  rw [velocity_graph f J x t hJ ht, Dx_X_graph f t x hx, hs]
+  rw [velocity_graph f J x t hJ ht, Dx_X_graph f t x hx, zpow_neg, zpow_ofNat,
+    speed_graph_sq f x t (hx.differentiableAt (by decide))]
   change (0, derivWithin (f (x : AddCircle (1 : ℝ))) J t) =
     ((1 + ‖deriv (fun y : ℝ => f (y : AddCircle (1 : ℝ)) t) x‖ ^ 2)⁻¹ • (0 : ℝ),
       (1 + ‖deriv (fun y : ℝ => f (y : AddCircle (1 : ℝ)) t) x‖ ^ 2)⁻¹ •
@@ -196,25 +193,29 @@ theorem exists_graph_parabolic_curve_of_smooth
       ContDiff ℝ 2 (fun x => f.lift x t) := by
     rw [hspace]
     exact hC2 t ht
-  have hderiv (t : ℝ) (ht : t ∈ Icc 0 T) (x : ℝ) : HasDerivWithinAt (f.lift x)
-      ((1 + ‖deriv (fun y => f.lift y t) x‖ ^ 2)⁻¹ •
-        deriv (deriv (fun y => f.lift y t)) x) (Icc 0 T) t := by
-    rw [hspace, htime]
-    exact hwithin t ht x
-  refine ⟨T, hT, f, hzero, ?_, ?_, hslices, ?_, hderiv, ?_, ?_, ?_⟩
+  refine ⟨T, hT, f, hzero, ?_, ?_, hslices, ?_, ?_, ?_, ?_, ?_⟩
   · intro z
     exact congrArg (fun y => (z, y)) (hzero z)
   · have hcont' : ContinuousOn (fun p : ℝ × ℝ => F p.1 p.2) (Icc 0 T ×ˢ univ) := hcont
     simpa only [hdesc] using hcont'
   · simpa only [hspace] using And.intro hjets.1 hjets.2.1
+  · intro t ht x
+    rw [hspace, htime]
+    exact hwithin t ht x
   · exact graph_immersedOn f _ fun x t ht => (hslices t ht).differentiable (by decide) x
   · intro x t ht
     exact speed_graph_sq f x t ((hslices t ht).differentiable (by decide) x)
   · intro x t ht
     have hJ : UniqueDiffWithinAt ℝ (Icc 0 T) t := uniqueDiffOn_Icc hT t ht
     exact (graph_parabolic_equation_iff f (Icc 0 T) x t hJ
-      (hderiv t ht x).differentiableWithinAt (hslices t ht).contDiffAt).2
-        ((hderiv t ht x).derivWithin hJ)
+      (by
+        rw [show f (x : AddCircle (1 : ℝ)) = fun s => F s x from htime x]
+        exact (hwithin t ht x).differentiableWithinAt)
+      (hslices t ht).contDiffAt).2
+        (by
+          rw [show f (x : AddCircle (1 : ℝ)) = fun s => F s x from htime x,
+            show (fun y : ℝ => f (y : AddCircle (1 : ℝ)) t) = F t from hspace t]
+          exact (hwithin t ht x).derivWithin hJ)
 
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap

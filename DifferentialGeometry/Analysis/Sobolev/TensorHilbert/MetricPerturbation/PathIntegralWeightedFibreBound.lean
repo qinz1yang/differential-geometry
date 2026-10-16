@@ -44,37 +44,26 @@ theorem riemannianFiberNormSq_pathIntegralCoeffField_le_weighted_sq
         ((pathIntegralCoeffField (I := I) (M := M) g₀ r s Φ S hS hSI hjoint).toSection x) ≤
       (∫ t in (0 : ℝ)..1, w t) ^ 2 := by
   classical
+  rw [riemannianFiberNormSq_eq_tensorInnerPointwise, pathIntegralCoeffField_toSection,
+    pathIntegralFib_toModel]
   set f : ℝ → TensorRSModel r s ℝ E :=
-    fun t => TensorRSSpace.toModel ((Φ t).toSection x) with hf_def
-  have hfns : riemannianFiberNormSq (I := I) (M := M) g₀ r s x
-      ((pathIntegralCoeffField (I := I) (M := M) g₀ r s Φ S hS hSI hjoint).toSection x) =
-      tensorPointwiseNorm (I := I) (M := M) g₀ r s x (∫ t in (0 : ℝ)..1, f t) ^ 2 := by
-    rw [riemannianFiberNormSq_eq_tensorInnerPointwise]
-    rw [pathIntegralCoeffField_toSection, pathIntegralFib_toModel]
-    unfold tensorPointwiseNorm
-    rw [Real.sq_sqrt (tensorInnerPointwise_nonneg (I := I) (M := M) g₀ r s x _)]
-  rw [hfns]
-  have hbound :
-      tensorPointwiseNorm (I := I) (M := M) g₀ r s x (∫ t in (0 : ℝ)..1, f t) ≤
-        ∫ t in (0 : ℝ)..1, w t := by
-    refine le_trans
-      (tensorPointwiseNorm_intervalIntegral_le (I := I) (M := M) g₀ r s x f hcont) ?_
-    have hpt : ∀ t ∈ Set.Icc (0 : ℝ) 1,
-        tensorPointwiseNorm (I := I) (M := M) g₀ r s x (f t) ≤ w t := by
-      intro t ht
-      have hfns_t : tensorPointwiseNorm (I := I) (M := M) g₀ r s x (f t) =
-          Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g₀ r s x ((Φ t).toSection x)) := by
-        rw [riemannianFiberNormSq_eq_tensorInnerPointwise]; rfl
-      rw [hfns_t]; exact hsup t ht
-    refine intervalIntegral.integral_mono_on (by norm_num) ?_ ?_ ?_
-    · exact ((tensorPointwiseNorm_continuous (I := I) (M := M) g₀ r s x).comp_continuousOn
-        hcont).intervalIntegrable_of_Icc (by norm_num)
-    · exact hw_cont.intervalIntegrable_of_Icc (by norm_num)
-    · exact fun t ht => hpt t ht
-  have hnn : 0 ≤ tensorPointwiseNorm (I := I) (M := M) g₀ r s x (∫ t in (0 : ℝ)..1, f t) :=
-    tensorPointwiseNorm_nonneg (I := I) (M := M) g₀ r s x _
-  have hrhs_nn : 0 ≤ ∫ t in (0 : ℝ)..1, w t := le_trans hnn hbound
-  nlinarith [hbound, hnn, hrhs_nn]
+    fun t => TensorRSSpace.toModel ((Φ t).toSection x)
+  rw [← Real.sq_sqrt (tensorInnerPointwise_nonneg (I := I) (M := M) g₀ r s x
+    (∫ t in (0 : ℝ)..1, f t))]
+  refine pow_le_pow_left₀ (Real.sqrt_nonneg _) ?_ 2
+  refine le_trans
+    (tensorPointwiseNorm_intervalIntegral_le (I := I) (M := M) g₀ r s x f hcont) ?_
+  have hpt : ∀ t ∈ Set.Icc (0 : ℝ) 1,
+      tensorPointwiseNorm (I := I) (M := M) g₀ r s x (f t) ≤ w t := by
+    intro t ht
+    have hfns_t : tensorPointwiseNorm (I := I) (M := M) g₀ r s x (f t) =
+        Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g₀ r s x ((Φ t).toSection x)) := by
+      rw [riemannianFiberNormSq_eq_tensorInnerPointwise]; rfl
+    rw [hfns_t]; exact hsup t ht
+  exact intervalIntegral.integral_mono_on (by norm_num)
+    (((tensorPointwiseNorm_continuous (I := I) (M := M) g₀ r s x).comp_continuousOn
+      hcont).intervalIntegrable_of_Icc (by norm_num))
+    (hw_cont.intervalIntegrable_of_Icc (by norm_num)) (fun t ht => hpt t ht)
 
 end L2
 end Integral

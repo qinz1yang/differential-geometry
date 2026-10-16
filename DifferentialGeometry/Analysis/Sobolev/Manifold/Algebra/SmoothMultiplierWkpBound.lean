@@ -47,100 +47,26 @@ private lemma wkpNorm_eta_target_le_split
         DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
           (d := Module.finrank ℝ E) 1 p u Ω := by
   classical
-  let : NeZero (1 : ℕ) := ⟨one_ne_zero⟩
-  have hLHS_unfold : DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-      (d := Module.finrank ℝ E) 1 p (fun x => η x * u x) Ω =
-        eLpNorm (fun x => η x * u x) p (volume.restrict Ω) +
-        ∑ α' : Fin 1 → Fin (Module.finrank ℝ E),
-          eLpNorm
-            (DifferentialGeometry.Analysis.Sobolev.Euclidean.iterWeakPartial
-              (d := Module.finrank ℝ E) p 1 α' (fun x => η x * u x) Ω) p
-            (volume.restrict Ω) := by
-    unfold DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-    rw [show (1 : ℕ) + 1 = 1 + 1 from rfl, Finset.sum_range_succ, Finset.sum_range_one]
-    have h0_unique : ∀ α' : Fin 0 → Fin (Module.finrank ℝ E),
-        α' = (fun i : Fin 0 => i.elim0) := fun α' => by funext i; exact i.elim0
-    have : Unique (Fin 0 → Fin (Module.finrank ℝ E)) :=
-      { default := fun i : Fin 0 => i.elim0
-        uniq := fun α' => (h0_unique α').symm ▸ rfl }
-    rw [Fintype.sum_unique
-          (f := fun α' : Fin 0 → Fin (Module.finrank ℝ E) =>
+  have hwkp_one : ∀ v : EuclN → ℝ,
+      DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
+          (d := Module.finrank ℝ E) 1 p v Ω =
+        eLpNorm v p (volume.restrict Ω) +
+          ∑ i : Fin (Module.finrank ℝ E),
             eLpNorm
-              (DifferentialGeometry.Analysis.Sobolev.Euclidean.iterWeakPartial
-                (d := Module.finrank ℝ E) p 0 α' (fun x => η x * u x) Ω) p
-              (volume.restrict Ω))]
-    simp [DifferentialGeometry.Analysis.Sobolev.Euclidean.iterWeakPartial_zero]
-  have hRHS_unfold : DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-      (d := Module.finrank ℝ E) 1 p u Ω =
-        eLpNorm u p (volume.restrict Ω) +
-        ∑ α' : Fin 1 → Fin (Module.finrank ℝ E),
-          eLpNorm
-            (DifferentialGeometry.Analysis.Sobolev.Euclidean.iterWeakPartial
-              (d := Module.finrank ℝ E) p 1 α' u Ω) p
-            (volume.restrict Ω) := by
-    unfold DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-    rw [show (1 : ℕ) + 1 = 1 + 1 from rfl, Finset.sum_range_succ, Finset.sum_range_one]
-    have h0_unique : ∀ α' : Fin 0 → Fin (Module.finrank ℝ E),
-        α' = (fun i : Fin 0 => i.elim0) := fun α' => by funext i; exact i.elim0
-    have : Unique (Fin 0 → Fin (Module.finrank ℝ E)) :=
-      { default := fun i : Fin 0 => i.elim0
-        uniq := fun α' => (h0_unique α').symm ▸ rfl }
-    rw [Fintype.sum_unique
-          (f := fun α' : Fin 0 → Fin (Module.finrank ℝ E) =>
-            eLpNorm
-              (DifferentialGeometry.Analysis.Sobolev.Euclidean.iterWeakPartial
-                (d := Module.finrank ℝ E) p 0 α' u Ω) p
-              (volume.restrict Ω))]
-    simp [DifferentialGeometry.Analysis.Sobolev.Euclidean.iterWeakPartial_zero]
-  have hIter1_eta_u : ∀ α' : Fin 1 → Fin (Module.finrank ℝ E),
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.iterWeakPartial
-          (d := Module.finrank ℝ E) p 1 α' (fun x => η x * u x) Ω =
-        DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-          (d := Module.finrank ℝ E) p (α' 0) (fun x => η x * u x) Ω := by
-    intro α'
-    rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.iterWeakPartial_succ]; rfl
-  have hIter1_u : ∀ α' : Fin 1 → Fin (Module.finrank ℝ E),
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.iterWeakPartial
-          (d := Module.finrank ℝ E) p 1 α' u Ω =
-        DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-          (d := Module.finrank ℝ E) p (α' 0) u Ω := by
-    intro α'
-    rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.iterWeakPartial_succ]; rfl
-  have hLHS_unfold' : DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-      (d := Module.finrank ℝ E) 1 p (fun x => η x * u x) Ω =
-        eLpNorm (fun x => η x * u x) p (volume.restrict Ω) +
-        ∑ α' : Fin 1 → Fin (Module.finrank ℝ E),
-          eLpNorm
-            (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-              (d := Module.finrank ℝ E) p (α' 0) (fun x => η x * u x) Ω) p
-            (volume.restrict Ω) := by
-    rw [hLHS_unfold]
-    refine congrArg (eLpNorm (fun x => η x * u x) p (volume.restrict Ω) + ·) ?_
-    refine Finset.sum_congr rfl (fun α' _ => ?_)
-    rw [hIter1_eta_u α']
-  have hRHS_unfold' : DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-      (d := Module.finrank ℝ E) 1 p u Ω =
-        eLpNorm u p (volume.restrict Ω) +
-        ∑ α' : Fin 1 → Fin (Module.finrank ℝ E),
-          eLpNorm
-            (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-              (d := Module.finrank ℝ E) p (α' 0) u Ω) p
-            (volume.restrict Ω) := by
-    rw [hRHS_unfold]
-    refine congrArg (eLpNorm u p (volume.restrict Ω) + ·) ?_
-    refine Finset.sum_congr rfl (fun α' _ => ?_)
-    rw [hIter1_u α']
+              (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
+                (d := Module.finrank ℝ E) p i v Ω) p (volume.restrict Ω) := by
+    intro v
+    have h := EuclideanIterated.wkpNorm_succ_eq (d := Module.finrank ℝ E) 0 p v Ω
+    rw [show (0 : ℕ) + 1 = 1 from rfl] at h
+    rw [h]
+    simp only [DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_zero]
+  have hηu_meas : AEStronglyMeasurable (fun x => η x * u x)
+      (volume.restrict Ω) :=
+    hη_smooth.continuous.aestronglyMeasurable.mul hu.memLp.aestronglyMeasurable
   have hLp_bound : eLpNorm (fun x => η x * u x) p (volume.restrict Ω) ≤
-      ENNReal.ofReal C0 * eLpNorm u p (volume.restrict Ω) := by
-    have hηu_meas : AEStronglyMeasurable (fun x => η x * u x)
-        (volume.restrict Ω) :=
-      hη_smooth.continuous.aestronglyMeasurable.mul hu.memLp.aestronglyMeasurable
-    refine eLpNorm_le_mul_eLpNorm_of_ae_le_mul (g := u) (c := C0) hηu_meas ?_ p
-    refine (ae_restrict_iff' hΩ_open.measurableSet).mpr ?_
-    refine Filter.Eventually.of_forall (fun x hx => ?_)
-    calc
-      ‖η x * u x‖ = ‖η x‖ * ‖u x‖ := norm_mul _ _
-      _ ≤ C0 * ‖u x‖ := by gcongr; exact hη0 x hx
+      ENNReal.ofReal C0 * eLpNorm u p (volume.restrict Ω) :=
+    DifferentialGeometry.Analysis.Sobolev.Euclidean.eLpNorm_eta_mul_le
+      (d := Module.finrank ℝ E) hΩ_open hη0 u hηu_meas
   have hu_W1p : DeGiorgi.MemW1p (d := Module.finrank ℝ E) p u Ω := hu.memW1p
   set Cmax : ℝ := max C0 C1 with hCmax_def
   have hCmax_nn : 0 ≤ Cmax := le_max_of_le_left hC0_nn
@@ -162,7 +88,7 @@ private lemma wkpNorm_eta_target_le_split
     classical
     have hae :=
       DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_smul_smooth_bounded_ae
-      (d := Module.finrank ℝ E) hp_one hΩ_open hη_smooth hη0_max hη1_max hu_W1p i
+        (d := Module.finrank ℝ E) hp_one hΩ_open hη_smooth hη0_max hη1_max hu_W1p i
     have hηcwp_meas : AEStronglyMeasurable
         (fun x => η x * DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
           (d := Module.finrank ℝ E) p i u Ω x)
@@ -170,7 +96,6 @@ private lemma wkpNorm_eta_target_le_split
       hη_smooth.continuous.aestronglyMeasurable.mul
         (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_memLp_of_mem
           hu_W1p i).aestronglyMeasurable
-    rw [eLpNorm_congr_ae hae]
     have hSumEq :
         (fun x => η x * DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
           (d := Module.finrank ℝ E) p i u Ω x +
@@ -180,106 +105,85 @@ private lemma wkpNorm_eta_target_le_split
         (fun x => (fderiv ℝ η x) (EuclideanSpace.single i (1 : ℝ)) * u x) := by
       funext x
       simp [Pi.add_apply]
-    rw [hSumEq]
-    have htriangle :
-        eLpNorm
-            ((fun x => η x * DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-              (d := Module.finrank ℝ E) p i u Ω x) +
-              fun x => (fderiv ℝ η x) (EuclideanSpace.single i (1 : ℝ)) * u x)
-            p (volume.restrict Ω)
-          ≤ eLpNorm (fun x => η x *
-            DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-              (d := Module.finrank ℝ E) p i u Ω x) p (volume.restrict Ω) +
-            eLpNorm
-              (fun x => (fderiv ℝ η x) (EuclideanSpace.single i (1 : ℝ)) * u x)
-              p (volume.restrict Ω) :=
-      eLpNorm_add_le hp_one
-    refine htriangle.trans ?_
-    have hbnd1 :
-        eLpNorm (fun x => η x * DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-              (d := Module.finrank ℝ E) p i u Ω x) p (volume.restrict Ω) ≤
-          ENNReal.ofReal C0 *
-            eLpNorm
-              (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-                (d := Module.finrank ℝ E) p i u Ω) p (volume.restrict Ω) :=
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.eLpNorm_eta_mul_le
+    rw [eLpNorm_congr_ae hae, hSumEq]
+    refine (eLpNorm_add_le hp_one).trans ?_
+    exact add_le_add
+      (DifferentialGeometry.Analysis.Sobolev.Euclidean.eLpNorm_eta_mul_le
         (d := Module.finrank ℝ E) hΩ_open hη0
-        (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero p i u Ω)
-        hηcwp_meas
-    have hbnd2 :
-        eLpNorm (fun x => (fderiv ℝ η x) (EuclideanSpace.single i (1 : ℝ)) * u x) p
-            (volume.restrict Ω) ≤
-          ENNReal.ofReal C1 * eLpNorm u p (volume.restrict Ω) :=
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.eLpNorm_partial_eta_mul_le
-        (d := Module.finrank ℝ E) hΩ_open hη1 i u
-    exact add_le_add hbnd1 hbnd2
-  rw [hLHS_unfold', hRHS_unfold']
+        (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
+          (d := Module.finrank ℝ E) p i u Ω) hηcwp_meas)
+      (DifferentialGeometry.Analysis.Sobolev.Euclidean.eLpNorm_partial_eta_mul_le
+        (d := Module.finrank ℝ E) hΩ_open hη1 i u)
+
+  simp only [hwkp_one]
   have hGrad_LHS_bnd :
-      ∑ α' : Fin 1 → Fin (Module.finrank ℝ E),
+      ∑ i : Fin (Module.finrank ℝ E),
         eLpNorm
           (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-            (d := Module.finrank ℝ E) p (α' 0) (fun x => η x * u x) Ω) p
+            (d := Module.finrank ℝ E) p i (fun x => η x * u x) Ω) p
           (volume.restrict Ω) ≤
-      ∑ α' : Fin 1 → Fin (Module.finrank ℝ E),
+      ∑ i : Fin (Module.finrank ℝ E),
         (ENNReal.ofReal C0 *
           eLpNorm
             (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-              (d := Module.finrank ℝ E) p (α' 0) u Ω) p (volume.restrict Ω) +
+              (d := Module.finrank ℝ E) p i u Ω) p (volume.restrict Ω) +
         ENNReal.ofReal C1 * eLpNorm u p (volume.restrict Ω)) :=
-    Finset.sum_le_sum (fun α' _ => h_chosen_bnd (α' 0))
+    Finset.sum_le_sum (fun i _ => h_chosen_bnd i)
   refine (add_le_add hLp_bound hGrad_LHS_bnd).trans ?_
   have hSum_split :
-      ∑ α' : Fin 1 → Fin (Module.finrank ℝ E),
+      ∑ i : Fin (Module.finrank ℝ E),
         (ENNReal.ofReal C0 *
           eLpNorm
             (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-              (d := Module.finrank ℝ E) p (α' 0) u Ω) p (volume.restrict Ω) +
+              (d := Module.finrank ℝ E) p i u Ω) p (volume.restrict Ω) +
         ENNReal.ofReal C1 * eLpNorm u p (volume.restrict Ω)) =
-        (∑ α' : Fin 1 → Fin (Module.finrank ℝ E),
+        (∑ i : Fin (Module.finrank ℝ E),
           ENNReal.ofReal C0 *
             eLpNorm
               (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-                (d := Module.finrank ℝ E) p (α' 0) u Ω) p (volume.restrict Ω)) +
-        ∑ _α' : Fin 1 → Fin (Module.finrank ℝ E),
+                (d := Module.finrank ℝ E) p i u Ω) p (volume.restrict Ω)) +
+        ∑ _i : Fin (Module.finrank ℝ E),
           ENNReal.ofReal C1 * eLpNorm u p (volume.restrict Ω) := Finset.sum_add_distrib
   rw [hSum_split]
-  have hCard : (Finset.univ : Finset (Fin 1 → Fin (Module.finrank ℝ E))).card =
+  have hCard : (Finset.univ : Finset (Fin (Module.finrank ℝ E))).card =
       Module.finrank ℝ E := by
     rw [Finset.card_univ]; simp
   have hSum_const :
-      ∑ _α' : Fin 1 → Fin (Module.finrank ℝ E),
+      ∑ _i : Fin (Module.finrank ℝ E),
         ENNReal.ofReal C1 * eLpNorm u p (volume.restrict Ω) =
         ((Module.finrank ℝ E : ℕ) : ℝ≥0∞) *
           (ENNReal.ofReal C1 * eLpNorm u p (volume.restrict Ω)) := by
     rw [Finset.sum_const, hCard, nsmul_eq_mul]
   rw [hSum_const]
   have hSum_factor :
-      ∑ α' : Fin 1 → Fin (Module.finrank ℝ E),
+      ∑ i : Fin (Module.finrank ℝ E),
         ENNReal.ofReal C0 *
           eLpNorm
             (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-              (d := Module.finrank ℝ E) p (α' 0) u Ω) p (volume.restrict Ω) =
-      ENNReal.ofReal C0 * ∑ α' : Fin 1 → Fin (Module.finrank ℝ E),
+              (d := Module.finrank ℝ E) p i u Ω) p (volume.restrict Ω) =
+      ENNReal.ofReal C0 * ∑ i : Fin (Module.finrank ℝ E),
         eLpNorm
           (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-            (d := Module.finrank ℝ E) p (α' 0) u Ω) p (volume.restrict Ω) := by
+            (d := Module.finrank ℝ E) p i u Ω) p (volume.restrict Ω) := by
     rw [Finset.mul_sum]
   rw [hSum_factor]
   set Au : ℝ≥0∞ := eLpNorm u p (volume.restrict Ω) with hAu_def
-  set SBu : ℝ≥0∞ := ∑ α' : Fin 1 → Fin (Module.finrank ℝ E),
+  set SBu : ℝ≥0∞ := ∑ i : Fin (Module.finrank ℝ E),
     eLpNorm
       (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-        (d := Module.finrank ℝ E) p (α' 0) u Ω) p (volume.restrict Ω) with hSBu_def
+        (d := Module.finrank ℝ E) p i u Ω) p (volume.restrict Ω) with hSBu_def
   set OC0 : ℝ≥0∞ := ENNReal.ofReal C0 with hOC0_def
   set OC1 : ℝ≥0∞ := ENNReal.ofReal C1 with hOC1_def
   set Nat_d : ℝ≥0∞ := ((Module.finrank ℝ E : ℕ) : ℝ≥0∞) with hNd_def
   change OC0 * Au + (OC0 * SBu + Nat_d * (OC1 * Au)) ≤
     OC0 * (Au + SBu) + Nat_d * OC1 * (Au + SBu)
   rw [mul_add OC0 Au SBu, mul_add (Nat_d * OC1) Au SBu]
-  have hAssoc : Nat_d * (OC1 * Au) = Nat_d * OC1 * Au := by ring
+  have hAssoc : Nat_d * (OC1 * Au) = Nat_d * OC1 * Au :=
+    (mul_assoc Nat_d OC1 Au).symm
   rw [hAssoc]
   have hRearrange : OC0 * Au + (OC0 * SBu + Nat_d * OC1 * Au) =
-      OC0 * Au + OC0 * SBu + Nat_d * OC1 * Au := by ring
+      OC0 * Au + OC0 * SBu + Nat_d * OC1 * Au :=
+    (add_assoc (OC0 * Au) (OC0 * SBu) (Nat_d * OC1 * Au)).symm
   rw [hRearrange]
   refine add_le_add (le_refl _) ?_
   exact le_self_add

@@ -17,7 +17,7 @@ theorem two_thirds_trace_sq_le_trace_curvatureOperatorReactionEndomorphism3
   have h := hA.trace_sq_le_finrank_mul_trace_comp
   rw [hdim] at h
   norm_num only [Nat.cast_ofNat] at h
-  linarith
+  linarith only [h]
 
 end DifferentialGeometry.Geometry.Curvature.DimensionThree
 
@@ -49,7 +49,8 @@ theorem trace_normalized_curvature_reaction_lower_bound
         (A + (curvatureOperatorReactionEndomorphism3 A.toLinearMap).toContinuousLinearMap).toLinearMap := by
   change _ ≤ LinearMap.trace ℝ V (A.toLinearMap + curvatureOperatorReactionEndomorphism3 A.toLinearMap)
   rw [map_add]
-  exact add_le_add_right (two_thirds_trace_sq_le_trace_curvatureOperatorReactionEndomorphism3 hdim _ hA) _
+  exact add_le_add_right
+    (two_thirds_trace_sq_le_trace_curvatureOperatorReactionEndomorphism3 hdim A.toLinearMap hA) _
 
 theorem neg_three_le_trace_of_normalized_curvature_reaction_ode
     (hdim : Module.finrank ℝ V = 3) {A : ℝ → V →L[ℝ] V} {a b : ℝ}
@@ -63,9 +64,10 @@ theorem neg_three_le_trace_of_normalized_curvature_reaction_ode
   let tr : (V →L[ℝ] V) →L[ℝ] ℝ :=
     LinearMap.toContinuousLinearMap ((LinearMap.trace ℝ V).comp
       (LinearMap.toContinuousLinearMap : (V →ₗ[ℝ] V) ≃ₗ[ℝ] (V →L[ℝ] V)).symm.toLinearMap)
-  have hcont : ContinuousOn (fun t => tr (A t)) (Set.Icc a b) := tr.continuous.comp_continuousOn hA
+  have hcont : ContinuousOn (fun t => LinearMap.trace ℝ V (A t).toLinearMap) (Set.Icc a b) :=
+    tr.continuous.comp_continuousOn hA
   have hderiv t (ht : t ∈ Set.Ico a b) :=
-    DifferentialGeometry.Analysis.hasDerivWithinAt_linearMap_trace (hode t ht)
+    DifferentialGeometry.Analysis.hasDerivWithinAt_linearMap_trace (K := ℝ) (W := V) (hode t ht)
   apply DifferentialGeometry.Analysis.lower_barrier_of_deriv_pos_at_boundary hcont
     (fun t ht => (hderiv t ht).mono_of_mem_nhdsWithin
       (Filter.mem_of_superset (Icc_mem_nhdsGE ht.2) (Set.Icc_subset_Icc_left ht.1))) hinit
@@ -75,7 +77,7 @@ theorem neg_three_le_trace_of_normalized_curvature_reaction_ode
   change LinearMap.trace ℝ V (A t).toLinearMap = -3 at heq
   rw [heq] at hb
   norm_num only [neg_add_rev, neg_mul, mul_neg, neg_neg, neg_sq, OfNat.ofNat_ne_zero, Nat.cast_ofNat] at hb
-  exact lt_of_lt_of_le (by norm_num : (0 : ℝ) < 3) hb
+  linarith only [hb]
 
 theorem isForwardInvariantForODE_neg_three_le_trace_normalized_curvature_reaction
     (hdim : Module.finrank ℝ V = 3) :
@@ -95,6 +97,6 @@ theorem isForwardInvariantForODE_neg_three_le_trace_normalized_curvature_reactio
     ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp (A t).property
   have hderiv t (ht : t ∈ Set.Ico a b) :=
     inc.hasFDerivAt.comp_hasDerivWithinAt t (hA t ⟨ht.1, ht.2.le⟩)
-  exact neg_three_le_trace_of_normalized_curvature_reaction_ode hdim hcont hsymm hderiv hinit
+  exact neg_three_le_trace_of_normalized_curvature_reaction_ode (V := V) hdim hcont hsymm hderiv hinit
 
 end DifferentialGeometry.Geometry.Curvature.DimensionThree

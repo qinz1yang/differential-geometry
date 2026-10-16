@@ -40,8 +40,8 @@ theorem exists_critical_value_perturbation_family_on_isCompact {f : M → ℝ}
       Subtype.val ⁻¹' {x | x ∈ K ∧ IsCriticalPointAt I f x} := by
     ext x
     change IsCriticalPointAt I fN x ↔ (x : M) ∈ K ∧ IsCriticalPointAt I f x
-    rw [isCriticalPointAt_openRestriction I hf x (hNI x)]
-    exact ⟨fun hc => (Set.ext_iff.mp hVcrit x).mp ⟨x.property, hc⟩, fun hc => hc.2⟩
+    exact (isCriticalPointAt_openRestriction I hf x (hNI x)).trans
+      ⟨fun hc => (Set.ext_iff.mp hVcrit x).mp ⟨x.property, hc⟩, fun hc => hc.2⟩
   have hC : {x : N | IsCriticalPointAt I fN x}.Finite := by
     rw [hCN]
     exact (finite_criticalPoints_inter_of_isCompact hf hK hKI hnd).preimage
@@ -78,11 +78,11 @@ theorem exists_critical_value_perturbation_family_on_isCompact {f : M → ℝ}
     ext x
     constructor
     · rintro ⟨i, rfl⟩
-      exact (Set.ext_iff.mp hCN (e i)).mp (heC ▸ mem_range_self i)
+      exact (Set.ext_iff.mp hCN (e i)).mp ((Set.ext_iff.mp heC (e i)).mp (mem_range_self i))
     · intro hx
       let y : N := ⟨x, hKV hx.1⟩
       have hy : IsCriticalPointAt I fN y := (Set.ext_iff.mp hCN y).mpr hx
-      obtain ⟨i, hi⟩ := (heC.symm ▸ hy : y ∈ range e)
+      obtain ⟨i, hi⟩ := (Set.ext_iff.mp heC y).mpr hy
       exact ⟨i, congrArg Subtype.val hi⟩
   refine ⟨n, fun i => (e i : M), ψ, ε, Subtype.val_injective.comp he,
     heRange, hψ, ?_, hε, ?_⟩
@@ -99,13 +99,16 @@ theorem exists_critical_value_perturbation_family_on_isCompact {f : M → ℝ}
     · let y : N := ⟨x, hx⟩
       change IsCriticalPointAt I (finitePerturbation f ψ p) (y : M) ↔
         IsCriticalPointAt I f (y : M)
-      rw [← isCriticalPointAt_openRestriction I hg y (hNI y),
-        ← isCriticalPointAt_openRestriction I hf y (hNI y), hrestrict p]
-      exact (Set.ext_iff.mp (hcrit p hp) y)
+      exact (isCriticalPointAt_openRestriction I hg y (hNI y)).symm.trans
+        ((Iff.of_eq (congrArg (fun F : N → ℝ => IsCriticalPointAt I F y) (hrestrict p))).trans
+          ((Set.ext_iff.mp (hcrit p hp) y).trans
+            (isCriticalPointAt_openRestriction I hf y (hNI y))))
     · have heq : finitePerturbation f ψ p =ᶠ[𝓝 x] f := by
         filter_upwards [hW.mem_nhds (hNW hx)] with y hy
         exact hfix p hy
-      exact Iff.of_eq (congrArg (fun D : E →L[ℝ] ℝ => D = 0) heq.mfderiv_eq)
+      have hm : (show E →L[ℝ] ℝ from mfderiv I 𝓘(ℝ, ℝ) (finitePerturbation f ψ p) x) =
+          (show E →L[ℝ] ℝ from mfderiv I 𝓘(ℝ, ℝ) f x) := heq.mfderiv_eq
+      exact Iff.of_eq (congrArg (fun D : E →L[ℝ] ℝ => D = 0) hm)
 
 theorem exists_relative_distinct_critical_values_on_isCompact {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {K U : Set M} (hK : IsCompact K)
@@ -147,7 +150,7 @@ theorem exists_relative_distinct_critical_values_on_isCompact {f : M → ℝ}
   have hconstant : ∀ x ∈ K, IsCriticalPointAt I f x →
       ∃ b : ℝ, g =ᶠ[𝓝 x] (fun y => f y + b) := by
     intro x hx hc
-    obtain ⟨i, rfl⟩ := (heC.symm ▸ ⟨hx, hc⟩ : x ∈ range e)
+    obtain ⟨i, rfl⟩ := (Set.ext_iff.mp heC x).mpr ⟨hx, hc⟩
     exact ⟨p i, hgerm i p⟩
   obtain ⟨N, hN, hUN, hfix⟩ := exists_open_finitePerturbation_eq (f := f)
     (fun i => (hφ i).2.2)
@@ -156,8 +159,8 @@ theorem exists_relative_distinct_critical_values_on_isCompact {f : M → ℝ}
   · intro x hx y hy hxy
     have hxC := (Set.ext_iff.mp hcritEq x).mp hx.2
     have hyC := (Set.ext_iff.mp hcritEq y).mp hy.2
-    obtain ⟨i, rfl⟩ := (heC.symm ▸ ⟨hx.1, hxC⟩ : x ∈ range e)
-    obtain ⟨j, rfl⟩ := (heC.symm ▸ ⟨hy.1, hyC⟩ : y ∈ range e)
+    obtain ⟨i, rfl⟩ := (Set.ext_iff.mp heC x).mpr ⟨hx.1, hxC⟩
+    obtain ⟨j, rfl⟩ := (Set.ext_iff.mp heC y).mpr ⟨hy.1, hyC⟩
     apply congrArg e
     apply hinj
     exact (hgerm i p).eq_of_nhds.symm.trans (hxy.trans (hgerm j p).eq_of_nhds)
@@ -193,7 +196,9 @@ theorem exists_relative_excellent_morse_approx_on_isCompact {f : M → ℝ}
     have heq : f₀ =ᶠ[𝓝 x] f := by
       filter_upwards [hN₀.mem_nhds (hAN₀ hxA)] with y hy
       exact hfix₀ hy
-    exact hreg x hx.1 hxA (heq.mfderiv_eq.symm.trans hx.2)
+    have hm : (show E →L[ℝ] ℝ from mfderiv I 𝓘(ℝ, ℝ) f₀ x) =
+        (show E →L[ℝ] ℝ from mfderiv I 𝓘(ℝ, ℝ) f x) := heq.mfderiv_eq
+    exact hreg x hx.1 hxA (hm.symm.trans hx.2)
   obtain ⟨g, hg, hclose, _, _, ⟨N, hN, hAN, hfix⟩, _, hinj, hnd, _⟩ :=
     exists_relative_distinct_critical_values_on_isCompact hf₀ hK hKI hnd₀
       hA.isOpen_compl hCU hhalf hhalfpos

@@ -50,23 +50,16 @@ theorem field_mem_lowerRS
   have hpoint := maximalRegularityDuhamelSolutionField_inclusion_Ha1_ae_pointwise_le
     (I := I) (M := M) (g₀ := g₀) hT F
   have hsqrt : Real.sqrt (1 + T) ≤ 2 := by
-    have hsq : Real.sqrt (1 + T) ≤ 1 + T := by
-      calc
-        Real.sqrt (1 + T) ≤ Real.sqrt ((1 + T) ^ 2) :=
-          Real.sqrt_le_sqrt (by nlinarith [sq_nonneg (1 + T)])
-        _ = 1 + T := Real.sqrt_sq (by linarith)
+    have hsq : Real.sqrt (1 + T) ≤ 1 + T :=
+      (Real.sqrt_le_sqrt (by nlinarith [sq_nonneg (1 + T)])).trans
+        (le_of_eq (Real.sqrt_sq (by linarith)))
     linarith
   filter_upwards [hincl, hpoint] with t htincl ht
   change ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := r) (s := s)
       (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (field t)‖ ≤ R
-  calc
-    ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := r) (s := s)
-        (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (field t)‖ =
-        ‖(timeL2Inclusion (I := I) (M := M) (g := g₀) (r := r) (s := s)
-          (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) field) t‖ := by rw [htincl]
-    _ ≤ Real.sqrt (1 + T) * ‖F‖ := ht
-    _ ≤ 2 * ρ := mul_le_mul hsqrt hF (norm_nonneg F) (by positivity)
-    _ ≤ R := hρR
+  refine le_trans (le_of_eq ?_) (le_trans ht ?_)
+  · rw [htincl]
+  · exact le_trans (mul_le_mul hsqrt hF (norm_nonneg F) zero_le_two) hρR
 
 private theorem time_partial_tame_at
     (g₀ : SmoothRiemannianMetric I M) (r s a : ℕ)
@@ -141,13 +134,14 @@ private theorem time_partial_tame_at
     filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
     exact ⟨ht.1, ht.2.trans hTτ⟩
   obtain ⟨F, hF, hstate, hforce⟩ := exists_fixed_forcing_of_tame hR.le
-    (show 0 ≤ ρ by dsimp only [ρ]; positivity) (show 0 ≤ 1 + T by linarith)
+    (show 0 ≤ ρ by dsimp only [ρ]; exact div_nonneg hR.le (by norm_num))
+    (add_nonneg zero_le_one hT.le)
     (Real.sqrt_nonneg (1 + T)) J L hL hpoint
     hPR
     Nfun A B C D hD
     (by filter_upwards [htime] with t ht; exact hzero t ht)
     (by filter_upwards [htime] with t ht; exact hsingle t ht)
-    (fun f hf => hNmeas hTτ f hf) (show κ < 1 by linarith) hstay
+    (fun f hf => hNmeas hTτ f hf) (lt_of_le_of_lt hκle (by norm_num)) hstay
   refine ⟨maximalRegularityDuhamelMap (I := I) (M := M) (a : ℝ) hT (0 : X) F, F, rfl, ?_, ?_, ?_, ?_, hF⟩
   · change ∀ᵐ t ∂(timeMeasure T), L F t ∈ lowerStateRS (I := I) (M := M) g₀ r s a R at hstate
     dsimp only [L] at hstate
@@ -205,26 +199,25 @@ theorem time_partial_tame
           timeH1.timeDeriv _ T u =
             timeScaleLaplacian (I := I) (M := M) (a : ℝ) field + gforce ∧
           ‖gforce‖ ≤ R / 4 := by
-  set T₀ : ℝ := min τ (min 1 (min (1 / (64 * ((B : ℝ) + 1) ^ 2))
-    (((R / 4) / (2 * (D + 1))) ^ 2))) with hT₀def
   have hD1 : 0 < D + 1 := by linarith
-  have hT₀ : 0 < T₀ := by
-    rw [hT₀def]
-    refine lt_min hτ (lt_min one_pos (lt_min (by positivity) ?_))
-    positivity
-  refine ⟨T₀, hT₀def, hT₀, ?_⟩
-  intro T hT hTT₀
-  have hTτ : T ≤ τ := le_trans hTT₀ (hT₀def ▸ min_le_left _ _)
-  have hTbase : T ≤ min 1 (min (1 / (64 * ((B : ℝ) + 1) ^ 2))
-      (((R / 4) / (2 * (D + 1))) ^ 2)) :=
-    le_trans hTT₀ (hT₀def ▸ min_le_right _ _)
-  have hT1 : T ≤ 1 := le_trans hTbase (min_le_left _ _)
-  have hTlo : T ≤ 1 / (64 * ((B : ℝ) + 1) ^ 2) :=
-    le_trans hTbase (le_trans (min_le_right _ _) (min_le_left _ _))
-  have hTstay : T ≤ ((R / 4) / (2 * (D + 1))) ^ 2 :=
-    le_trans hTbase (le_trans (min_le_right _ _) (min_le_right _ _))
-  exact time_partial_tame_at (I := I) (M := M) g₀ r s a hR hT hT1 hTτ
-    Nfun hNmeas A B C D hD hTlo hTstay hzero hsmallA hsmallC hsingle
+  refine ⟨min τ (min 1 (min (1 / (64 * ((B : ℝ) + 1) ^ 2))
+    (((R / 4) / (2 * (D + 1))) ^ 2))), rfl, ?_, ?_⟩
+  · refine lt_min hτ (lt_min one_pos (lt_min ?_ ?_))
+    · exact div_pos one_pos
+        (mul_pos (by norm_num) (pow_pos (by linarith [B.coe_nonneg]) 2))
+    · exact pow_pos (div_pos (div_pos hR (by norm_num)) (mul_pos (by norm_num) hD1)) 2
+  · intro T hT hTT₀
+    have hTτ : T ≤ τ := le_trans hTT₀ (min_le_left _ _)
+    have hTbase : T ≤ min 1 (min (1 / (64 * ((B : ℝ) + 1) ^ 2))
+        (((R / 4) / (2 * (D + 1))) ^ 2)) :=
+      le_trans hTT₀ (min_le_right _ _)
+    have hT1 : T ≤ 1 := le_trans hTbase (min_le_left _ _)
+    have hTlo : T ≤ 1 / (64 * ((B : ℝ) + 1) ^ 2) :=
+      le_trans hTbase (le_trans (min_le_right _ _) (min_le_left _ _))
+    have hTstay : T ≤ ((R / 4) / (2 * (D + 1))) ^ 2 :=
+      le_trans hTbase (le_trans (min_le_right _ _) (min_le_right _ _))
+    exact time_partial_tame_at (I := I) (M := M) g₀ r s a hR hT hT1 hTτ
+      Nfun hNmeas A B C D hD hTlo hTstay hzero hsmallA hsmallC hsingle
 
 end DifferentialGeometry.Analysis.Parabolic
 

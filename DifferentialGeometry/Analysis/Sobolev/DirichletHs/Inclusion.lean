@@ -45,14 +45,10 @@ lemma weighted_summable_of_le {τ σ : ℝ} (hτσ : τ ≤ σ)
       dirichletSobolevWeight i τ * (T.coeff i) ^ 2) := by
   refine Summable.of_nonneg_of_le ?_ ?_ T.weighted_summable
   · intro i
-    have hw : 0 ≤ dirichletSobolevWeight i τ :=
-      dirichletSobolevWeight_nonneg i τ
-    positivity
+    exact mul_nonneg (dirichletSobolevWeight_nonneg i τ) (sq_nonneg _)
   · intro i
-    have hmono : dirichletSobolevWeight i τ ≤
-        dirichletSobolevWeight i σ :=
-      dirichletSobolevWeight_mono i hτσ
-    exact mul_le_mul_of_nonneg_right hmono (sq_nonneg _)
+    exact mul_le_mul_of_nonneg_right
+      (dirichletSobolevWeight_mono i hτσ) (sq_nonneg _)
 
 def inclusionFun {τ σ : ℝ} (hτσ : τ ≤ σ)
     (T : DirichletHs g σ) :
@@ -106,7 +102,8 @@ lemma norm_inclusionFun_le {τ σ : ℝ} (hτσ : τ ≤ σ)
     rw [h_t_sq, h_s_sq]; exact h_tsum_le
   have h1 : 0 ≤ ‖inclusionFun hτσ T‖ := norm_nonneg _
   have h2 : 0 ≤ ‖T‖ := norm_nonneg T
-  nlinarith [h_sq_le, h1, h2]
+  have h := Real.sqrt_le_sqrt h_sq_le
+  rwa [Real.sqrt_sq h1, Real.sqrt_sq h2] at h
 
 end DirichletHs
 
@@ -204,8 +201,9 @@ lemma coeff_summable_sq_of_nonneg {σ : ℝ} (hσ : 0 ≤ σ)
   intro i
   have hw : 1 ≤ dirichletSobolevWeight i σ :=
     one_le_dirichletSobolevWeight i hσ
-  have hsq : 0 ≤ (T.coeff i) ^ 2 := sq_nonneg _
-  nlinarith [hw, hsq]
+  calc (T.coeff i) ^ 2 = 1 * (T.coeff i) ^ 2 := (one_mul _).symm
+    _ ≤ dirichletSobolevWeight i σ * (T.coeff i) ^ 2 :=
+      mul_le_mul_of_nonneg_right hw (sq_nonneg _)
 
 def toL2Seq {σ : ℝ} (hσ : 0 ≤ σ)
     (T : DirichletHs g σ) :
@@ -264,44 +262,17 @@ lemma toL2Fun_add {σ : ℝ} (hσ : 0 ≤ σ)
     (S T : DirichletHs g σ) :
     toL2Fun hσ (S + T) =
       toL2Fun hσ S + toL2Fun hσ T := by
-  set b := dirichletLaplacianHilbertBasis g
-  have h_seq : toL2Seq hσ (S + T) =
-      toL2Seq hσ S + toL2Seq hσ T :=
-    toL2Seq_add hσ S T
-  have h_map :
-      b.repr.symm (toL2Seq hσ S +
-          toL2Seq hσ T) =
-        b.repr.symm (toL2Seq hσ S) +
-          b.repr.symm (toL2Seq hσ T) :=
-    b.repr.symm.map_add _ _
-  calc toL2Fun hσ (S + T)
-      = b.repr.symm (toL2Seq hσ (S + T)) := rfl
-    _ = b.repr.symm (toL2Seq hσ S +
-          toL2Seq hσ T) :=
-      congrArg (fun x => b.repr.symm x) h_seq
-    _ = b.repr.symm (toL2Seq hσ S) +
-          b.repr.symm (toL2Seq hσ T) := h_map
-    _ = toL2Fun hσ S +
-          toL2Fun hσ T := rfl
+  unfold toL2Fun
+  rw [toL2Seq_add hσ S T]
+  exact (dirichletLaplacianHilbertBasis g).repr.symm.map_add _ _
 
 lemma toL2Fun_smul {σ : ℝ} (hσ : 0 ≤ σ) (c : ℝ)
     (T : DirichletHs g σ) :
     toL2Fun hσ (c • T) =
       c • toL2Fun hσ T := by
-  set b := dirichletLaplacianHilbertBasis g
-  have h_seq : toL2Seq hσ (c • T) =
-      c • toL2Seq hσ T :=
-    toL2Seq_smul hσ c T
-  have h_map :
-      b.repr.symm (c • toL2Seq hσ T) =
-        c • b.repr.symm (toL2Seq hσ T) :=
-    b.repr.symm.map_smul _ _
-  calc toL2Fun hσ (c • T)
-      = b.repr.symm (toL2Seq hσ (c • T)) := rfl
-    _ = b.repr.symm (c • toL2Seq hσ T) :=
-      congrArg (fun x => b.repr.symm x) h_seq
-    _ = c • b.repr.symm (toL2Seq hσ T) := h_map
-    _ = c • toL2Fun hσ T := rfl
+  unfold toL2Fun
+  rw [toL2Seq_smul hσ c T]
+  exact (dirichletLaplacianHilbertBasis g).repr.symm.map_smul _ _
 
 private lemma dirichletParseval_norm_sq
     (u : Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g)) :

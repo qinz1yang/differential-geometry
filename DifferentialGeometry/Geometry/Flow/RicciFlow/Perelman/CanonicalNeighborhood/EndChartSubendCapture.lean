@@ -54,7 +54,7 @@ theorem eventually_lt_subendRadialLevel (g : SmoothRiemannianMetric I3 W) (H : F
     ∀ᶠ i in Filter.atTop, J < subendRadialLevel g H ((1 + e) * d i) := by
   obtain ⟨dJ, hdJ, hdJL, htail⟩ := H.cofinal_axial J
   have hlim : Filter.Tendsto (fun i => (1 + e) * d i) Filter.atTop (nhds 0) := by
-    simpa using hzero.const_mul (1 + e)
+    simpa only [mul_zero] using hzero.const_mul (1 + e)
   filter_upwards [hlim.eventually (eventually_lt_nhds hdJ)] with i hi
   by_contra hcon
   have hle : subendRadialLevel g H ((1 + e) * d i) ≤ J := not_lt.mp hcon
@@ -142,7 +142,7 @@ theorem endChartSectionSubendCapture_of_radialLevelCover
   have hs_pos : 0 < metricScalarAt g (ray.point (d i)) := by
     have hone : 1 ≤ metricScalarAt g (ray.point (d i)) * d i ^ 2 :=
       le_trans (le_max_left _ _) hbig
-    nlinarith [hone, sq_nonneg (d i), sq_pos_of_pos hdpos]
+    exact pos_of_mul_pos_left (lt_of_lt_of_le zero_lt_one hone) (sq_nonneg (d i))
   have hspread : transverseShortcutConstant W /
       Real.sqrt (metricScalarAt g (ray.point (d i)) * d i ^ 2) < e / 4 := by
     have hpos : 0 < 4 * transverseShortcutConstant W / e := div_pos (by linarith) he
@@ -156,7 +156,8 @@ theorem endChartSectionSubendCapture_of_radialLevelCover
     have hdiv := div_lt_div_of_pos_left hT hpos hlt
     have heq : transverseShortcutConstant W / (4 * transverseShortcutConstant W / e) =
         e / 4 := by
-      field_simp
+      rw [div_div_eq_mul_div, mul_comm (4 : ℝ) (transverseShortcutConstant W)]
+      exact mul_div_mul_left e 4 (ne_of_gt hT)
     rwa [heq] at hdiv
   have hdiam : transverseShortcutConstant W / Real.sqrt (metricScalarAt g (ray.point (d i))) <
       d i * (e / 4) := by
@@ -168,7 +169,9 @@ theorem endChartSectionSubendCapture_of_radialLevelCover
         Real.sqrt (metricScalarAt g (ray.point (d i))) =
         d i * (transverseShortcutConstant W /
           (Real.sqrt (metricScalarAt g (ray.point (d i))) * d i)) := by
-      field_simp
+      rw [← mul_div_assoc, mul_comm (d i) (transverseShortcutConstant W)]
+      exact (mul_div_mul_right (transverseShortcutConstant W)
+        (Real.sqrt (metricScalarAt g (ray.point (d i)))) (ne_of_gt hdpos)).symm
     rw [hsplit]
     exact mul_lt_mul_of_pos_left hspread hdpos
   have hsec : E.F (p, 0) ∈ E.cross.tube.sectionSet (1 / 2) := by

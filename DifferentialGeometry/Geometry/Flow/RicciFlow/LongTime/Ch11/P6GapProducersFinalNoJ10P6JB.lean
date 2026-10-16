@@ -454,15 +454,6 @@ theorem hgapJF_noJ10_of_producers_P6JB {P : OrientedThreeStage.{u}} {g : P.Metri
   obtain ⟨Phi, hPhi, hphi⟩ :=
     Perelman.exists_admissiblePinchingFunction_phiAlmostNonnegative_of_fixedHamiltonIveyRegion.{u}
       (a₀ := 1) one_pos
-  have hT₀' : ∀ n, Classical.choose (diagonalPack_nom_CXKN (H := F.tower.history) records
-      (fun n => 1 / ((n : ℝ) + 1) ^ 2) (fun n => (n : ℝ) + 1) (fun n => 1 / ((n : ℝ) + 1))
-      (fun n => 1 / ((n : ℝ) + 1)) (fun n => n + 2) (fun n => ⟨by positivity, le_rfl⟩)
-      (fun n => by positivity) (fun n => by positivity) ha₀ (fun _ => 0) hP5L hδq hanti) n ≤
-      T₀ n := fun n => by
-    have h := hT₀ n
-    unfold lateThrJF_P6WR2 at h
-    simp only [eq_true ha₀, dite_true] at h
-    exact h
   intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
     hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
     hQρ hroom hball hdistσ hfin hlt
@@ -474,8 +465,17 @@ theorem hgapJF_noJ10_of_producers_P6JB {P : OrientedThreeStage.{u}} {g : P.Metri
   obtain ⟨p, recordsK, hcan, hδ, hacc, hrad, hord, -, hJ8, -, -, -⟩ :=
     Classical.choose_spec (diagonalPack_nom_CXKN (H := F.tower.history) records
       (fun n => 1 / ((n : ℝ) + 1) ^ 2) (fun n => (n : ℝ) + 1) (fun n => 1 / ((n : ℝ) + 1))
-      (fun n => 1 / ((n : ℝ) + 1)) (fun n => n + 2) (fun n => ⟨by positivity, le_rfl⟩)
-      (fun n => by positivity) (fun n => by positivity) ha₀ (fun _ => 0) hP5L hδq hanti) T₀ hT₀' ind
+      (fun n => 1 / ((n : ℝ) + 1)) (fun n => n + 2)
+      (fun n => ⟨div_pos one_pos (pow_pos (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) one_pos) 2),
+        le_rfl⟩)
+      (fun n => div_pos one_pos (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) one_pos))
+      (fun n => div_pos one_pos (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) one_pos))
+      ha₀ (fun _ => 0) hP5L hδq hanti) T₀
+      (fun n => by
+        have h := hT₀ n
+        unfold lateThrJF_P6WR2 at h
+        simp only [eq_true ha₀, dite_true] at h
+        exact h) ind
   obtain ⟨hJ6, hCWS⟩ := hK p recordsK hcan hδ hacc hrad hord hJ8
   obtain ⟨κd, hκd, hvolO⟩ :=
     hJ11F A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm
@@ -491,29 +491,9 @@ theorem hgapJF_noJ10_of_producers_P6JB {P : OrientedThreeStage.{u}} {g : P.Metri
   have hpin : ∀ n (τ' : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt τ').Carrier),
       InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage τ') τ') (0 + τ') x :=
     fun n => (Ho n).toHistory.hpin_rescale_P6X3 (hc n) (records (ind n)) ha₀ (hHI (ind n))
-  have hpinL : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop,
-      ∀ (v : Icc (0 : ℝ) (Kh n).horizon), v ≤ σ n → (σ n : ℝ) - T / R n ≤ v →
-      ∀ x : ((Kh n).stageAt v).Carrier, ∃ a : ℝ, 1 ≤ a ∧
-        InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage v) v) a x := by
-    intro T hT
-    filter_upwards [hwin T hT] with n hn
-    intro v _ hv x
-    exact ⟨0 + (v : ℝ), by simpa only [zero_add] using (h1 n).trans (hn.trans hv),
-      hpin n v x⟩
   have hR1 : ∀ n, 1 ≤ R n := fun n =>
     (le_add_of_nonneg_left (Nat.cast_nonneg n)).trans (hRr n)
-  have hRr1 : Tendsto (fun n => R n * (fun _ : ℕ => (1 : ℝ)) n ^ 2) atTop atTop := by
-    simp only [one_pow, mul_one]
-    exact tendsto_atTop_mono hRr (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
-  have hlateR : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, 1 ≤ R n * ((σ n : ℝ) - T / R n) := by
-    intro T hT
-    filter_upwards [hwin T hT] with n hn
-    have ha1 : (1 : ℝ) ≤ (σ n : ℝ) - T / R n := (h1 n).trans hn
-    calc (1 : ℝ) ≤ R n * 1 := by simpa only [mul_one] using hR1 n
-      _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (hRpos n).le
   -- event `hclosG` ⇐ J16 `hscalU` + first exit（同 jointD）
-  have hclosG := hclosG_of_firstExit_P6M4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
-    (fun _ => 1) hL hsm hclock hRr1 hwin hlateR le_rfl hpin hJ16
   refine ⟨Cc.Ctime, Phi, fun n => c n * GC.LongTime.Ch11.qcanSup_P6WR S (Ho n).horizon,
     fun n => max 1 (T₀ n / c n), fun n => (p n).rescale_P6N (c n) (hc n),
     fun n => q.rescale_P6N (c n) (hc n), fun n => (Ho n).recordsKRescale_P6X3 (hc n) (recordsK n),
@@ -535,7 +515,21 @@ theorem hgapJF_noJ10_of_producers_P6JB {P : OrientedThreeStage.{u}} {g : P.Metri
     fun n => max_le (h1 n) ((div_le_iff₀ (hc n)).2
       (by simpa only [mul_comm] using hT₀l n)),
     hCWS, ⟨κd, hκd, hvolK_of_orig_P6CK (Ho := Ho) (c := c) hc σ y R hRpos hvolO⟩,
-    ⟨1, one_pos, hpinL⟩, hdistQ, ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩, hclosG, hclosGF⟩
+    ⟨1, one_pos, fun T hT =>
+      (hwin T hT).mono fun n hn v _ hv x =>
+        ⟨0 + (v : ℝ), by simpa only [zero_add] using (h1 n).trans (hn.trans hv), hpin n v x⟩⟩,
+    hdistQ, ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩,
+    hclosG_of_firstExit_P6M4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
+      (fun _ => 1) hL hsm hclock
+      (by
+        simp only [one_pow, mul_one]
+        exact tendsto_atTop_mono hRr (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop))
+      hwin
+      (fun T hT => (hwin T hT).mono fun n hn => by
+        have ha1 : (1 : ℝ) ≤ (σ n : ℝ) - T / R n := (h1 n).trans hn
+        calc (1 : ℝ) ≤ R n * 1 := by simpa only [mul_one] using hR1 n
+          _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (hRpos n).le)
+      le_rfl hpin hJ16, hclosGF⟩
 
 /-- **`hgapJF8` 无 J10 producer（`_P6JB`，PROVED 相对 OPEN binder 族 `hJ11F hJ15F hOpenF8J`）**：
 `hgapJF8_of_producers_P6WR2`（WR2 G3）的孪生，同上模板；结论 = `hgapJF8_noJ10_P6JK` 在 WR2 固定 hsel
@@ -971,15 +965,6 @@ theorem hgapJF8_noJ10_of_producers_P6JB {P : OrientedThreeStage.{u}} {g : P.Metr
       (a₀ := 1) one_pos
   have hPhi := hpinching.1
   have hphi := hpinching.2
-  have hT₀' : ∀ n, Classical.choose (diagonalPack_nom_CXKN (H := F.tower.history) records
-      (fun n => 1 / ((n : ℝ) + 1) ^ 2) (fun n => (n : ℝ) + 1) (fun n => 1 / ((n : ℝ) + 1))
-      (fun n => 1 / ((n : ℝ) + 1)) (fun n => n + 2) (fun n => ⟨by positivity, le_rfl⟩)
-      (fun n => by positivity) (fun n => by positivity) ha₀ (fun _ => 0) hP5L hδq hanti) n ≤
-      T₀ n := fun n => by
-    have h := hT₀ n
-    unfold lateThrJF_P6WR2 at h
-    simp only [eq_true ha₀, dite_true] at h
-    exact h
   intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
     hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
     hQρ hroom hball hdistσ hfin hlt
@@ -991,8 +976,17 @@ theorem hgapJF8_noJ10_of_producers_P6JB {P : OrientedThreeStage.{u}} {g : P.Metr
   obtain ⟨p, recordsK, hrecordFacts⟩ :=
     Classical.choose_spec (diagonalPack_nom_CXKN (H := F.tower.history) records
       (fun n => 1 / ((n : ℝ) + 1) ^ 2) (fun n => (n : ℝ) + 1) (fun n => 1 / ((n : ℝ) + 1))
-      (fun n => 1 / ((n : ℝ) + 1)) (fun n => n + 2) (fun n => ⟨by positivity, le_rfl⟩)
-      (fun n => by positivity) (fun n => by positivity) ha₀ (fun _ => 0) hP5L hδq hanti) T₀ hT₀' ind
+      (fun n => 1 / ((n : ℝ) + 1)) (fun n => n + 2)
+      (fun n => ⟨div_pos one_pos (pow_pos (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) one_pos) 2),
+        le_rfl⟩)
+      (fun n => div_pos one_pos (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) one_pos))
+      (fun n => div_pos one_pos (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) one_pos))
+      ha₀ (fun _ => 0) hP5L hδq hanti) T₀
+      (fun n => by
+        have h := hT₀ n
+        unfold lateThrJF_P6WR2 at h
+        simp only [eq_true ha₀, dite_true] at h
+        exact h) ind
   have hcan := hrecordFacts.1
   have hδ := hrecordFacts.2.1
   have hacc := hrecordFacts.2.2.1
@@ -1025,29 +1019,9 @@ theorem hgapJF8_noJ10_of_producers_P6JB {P : OrientedThreeStage.{u}} {g : P.Metr
   have hpin : ∀ n (τ' : Icc (0 : ℝ) (Kh n).horizon) (x : ((Kh n).stageAt τ').Carrier),
       InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage τ') τ') (0 + τ') x :=
     fun n => (Ho n).toHistory.hpin_rescale_P6X3 (hc n) (records (ind n)) ha₀ (hHI (ind n))
-  have hpinL : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop,
-      ∀ (v : Icc (0 : ℝ) (Kh n).horizon), v ≤ σ n → (σ n : ℝ) - T / R n ≤ v →
-      ∀ x : ((Kh n).stageAt v).Carrier, ∃ a : ℝ, 1 ≤ a ∧
-        InFixedHamiltonIveyRegion ((Kh n).stageMetric ((Kh n).activeStage v) v) a x := by
-    intro T hT
-    filter_upwards [hwin T hT] with n hn
-    intro v _ hv x
-    exact ⟨0 + (v : ℝ), by simpa only [zero_add] using (h1 n).trans (hn.trans hv),
-      hpin n v x⟩
   have hR1 : ∀ n, 1 ≤ R n := fun n =>
     (le_add_of_nonneg_left (Nat.cast_nonneg n)).trans (hRr n)
-  have hRr1 : Tendsto (fun n => R n * (fun _ : ℕ => (1 : ℝ)) n ^ 2) atTop atTop := by
-    simp only [one_pow, mul_one]
-    exact tendsto_atTop_mono hRr (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
-  have hlateR : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, 1 ≤ R n * ((σ n : ℝ) - T / R n) := by
-    intro T hT
-    filter_upwards [hwin T hT] with n hn
-    have ha1 : (1 : ℝ) ≤ (σ n : ℝ) - T / R n := (h1 n).trans hn
-    calc (1 : ℝ) ≤ R n * 1 := by simpa only [mul_one] using hR1 n
-      _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (hRpos n).le
   -- event `hclosG` ⇐ J16 `hscalU` + first exit（同 jointD）
-  have hclosG := hclosG_of_firstExit_P6M4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
-    (fun _ => 1) hL hsm hclock hRr1 hwin hlateR le_rfl hpin hJ16
   refine ⟨Cc.Ctime, Phi, fun n => c n * GC.LongTime.Ch11.qcanSup_P6WR S (Ho n).horizon,
     fun n => max 1 (T₀ n / c n), fun n => (p n).rescale_P6N (c n) (hc n),
     fun n => q.rescale_P6N (c n) (hc n), fun n => (Ho n).recordsKRescale_P6X3 (hc n) (recordsK n),
@@ -1069,7 +1043,21 @@ theorem hgapJF8_noJ10_of_producers_P6JB {P : OrientedThreeStage.{u}} {g : P.Metr
     fun n => max_le (h1 n) ((div_le_iff₀ (hc n)).2
       (by simpa only [mul_comm] using hT₀l n)),
     hCWS, ⟨κd, hκd, hvolK_of_orig_P6CK (Ho := Ho) (c := c) hc σ y R hRpos hvolO⟩,
-    ⟨1, one_pos, hpinL⟩, hdistQ, ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩, hclosG, hclosGF⟩
+    ⟨1, one_pos, fun T hT =>
+      (hwin T hT).mono fun n hn v _ hv x =>
+        ⟨0 + (v : ℝ), by simpa only [zero_add] using (h1 n).trans (hn.trans hv), hpin n v x⟩⟩,
+    hdistQ, ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩,
+    hclosG_of_firstExit_P6M4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
+      (fun _ => 1) hL hsm hclock
+      (by
+        simp only [one_pow, mul_one]
+        exact tendsto_atTop_mono hRr (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop))
+      hwin
+      (fun T hT => (hwin T hT).mono fun n hn => by
+        have ha1 : (1 : ℝ) ≤ (σ n : ℝ) - T / R n := (h1 n).trans hn
+        calc (1 : ℝ) ≤ R n * 1 := by simpa only [mul_one] using hR1 n
+          _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (hRpos n).le)
+      le_rfl hpin hJ16, hclosGF⟩
 
 end ObservedHistory
 

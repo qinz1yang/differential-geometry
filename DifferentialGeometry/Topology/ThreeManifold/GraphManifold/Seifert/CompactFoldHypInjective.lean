@@ -114,12 +114,12 @@ theorem hypInnerRadial_lt_of_canonForm {p : ℕ} (hp : 1 ≤ p) {a b τ e ϖ : �
     hypInnerRadial p a b τ ϖ < 3 / 2 - compactProfileSlope * e := by
   have hκ : (0 : ℝ) < compactProfileSlope := by unfold compactProfileSlope; norm_num
   rcases lt_or_ge ϖ b with h | h
-  · have hb0 : 0 ≤ b := by linarith
+  · have hb0 : 0 ≤ b := by linarith only [h, hϖ0]
     have := strictMonoOn_hypInnerRadial hp hab hτ0 hτ1 ⟨hϖ0, hϖ1⟩ ⟨hb0, hb1⟩ h
     rw [hypInnerRadial_of_ge hab le_rfl] at this
-    nlinarith
+    nlinarith only [this, hc, hκ]
   · rw [hypInnerRadial_of_ge hab h]
-    nlinarith
+    nlinarith only [hϖ, hκ]
 
 theorem hypOuterRadial_gt {p : ℕ} {a b τ ϖ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (hϖ0 : 0 ≤ ϖ)
     (hϖ1 : ϖ < 1) : 13 / 5 < hypOuterRadial p a b τ ϖ := by
@@ -127,15 +127,16 @@ theorem hypOuterRadial_gt {p : ℕ} {a b τ ϖ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ
   have hϖp : ϖ ^ p ≤ 1 := pow_le_one₀ hϖ0 hϖ1.le
   have h0 := coneStep_nonneg a b ϖ
   have h1 := coneStep_le_one a b ϖ
-  have hA : 13 / 5 < 7 / 2 - ϖ ^ p / 2 := by linarith
+  have hA : 13 / 5 < 7 / 2 - ϖ ^ p / 2 := by linarith only [hϖp]
   have hB : 13 / 5 < 3 - compactProfileSlope * canonForm τ ϖ := by
     unfold compactProfileSlope
-    linarith [hc.2]
+    linarith only [hc.2]
   unfold hypOuterRadial
-  nlinarith [mul_nonneg h0
-      (by linarith : (0 : ℝ) ≤ 3 - compactProfileSlope * canonForm τ ϖ - 13 / 5),
-    mul_nonneg (by linarith : (0 : ℝ) ≤ 1 - coneStep a b ϖ)
-      (by linarith : (0 : ℝ) ≤ 7 / 2 - ϖ ^ p / 2 - 13 / 5)]
+  have hX : 0 ≤ coneStep a b ϖ * (3 - compactProfileSlope * canonForm τ ϖ - 13 / 5) :=
+    mul_nonneg h0 (by linarith only [hB])
+  have hY : 0 ≤ (1 - coneStep a b ϖ) * (7 / 2 - ϖ ^ p / 2 - 13 / 5) :=
+    mul_nonneg (by linarith only [h1]) (by linarith only [hA])
+  nlinarith only [hA, hB, h0, h1, hX, hY]
 
 theorem three_le_hypOuterRadial {p : ℕ} {a b τ ϖ : ℝ} (hτ1 : τ < 1) (hϖ0 : 0 ≤ ϖ)
     (hϖ1 : ϖ < 1) (hϖ : ϖ < τ) : 3 ≤ hypOuterRadial p a b τ ϖ := by
@@ -145,11 +146,13 @@ theorem three_le_hypOuterRadial {p : ℕ} {a b τ ϖ : ℝ} (hτ1 : τ < 1) (hϖ
   have h1 := coneStep_le_one a b ϖ
   have hB : 3 ≤ 3 - compactProfileSlope * canonForm τ ϖ := by
     unfold compactProfileSlope
-    linarith
+    linarith only [hc]
   unfold hypOuterRadial
-  nlinarith [mul_nonneg h0 (by linarith : (0 : ℝ) ≤ 3 - compactProfileSlope * canonForm τ ϖ - 3),
-    mul_nonneg (by linarith : (0 : ℝ) ≤ 1 - coneStep a b ϖ)
-      (by linarith : (0 : ℝ) ≤ 7 / 2 - ϖ ^ p / 2 - 3)]
+  have hX : 0 ≤ coneStep a b ϖ * (3 - compactProfileSlope * canonForm τ ϖ - 3) :=
+    mul_nonneg h0 (by linarith only [hB])
+  have hY : 0 ≤ (1 - coneStep a b ϖ) * (7 / 2 - ϖ ^ p / 2 - 3) :=
+    mul_nonneg (by linarith only [h1]) (by linarith only [hϖp])
+  linarith only [hX, hY]
 
 theorem hyp_convex_angle {s x y : ℝ} (h0 : 0 ≤ s) (h1 : s ≤ 1) (hx : 0 ≤ x ∧ x ≤ Real.pi)
     (hy : 0 ≤ y ∧ y ≤ Real.pi) : 0 ≤ (1 - s) * x + s * y ∧ (1 - s) * x + s * y ≤ Real.pi := by
@@ -370,12 +373,12 @@ theorem hypArcOne_valid {a b β β' : ℝ} (hβ : β < β') {ϖ φ : ℝ} (hϖ0 
     have e := rotOne_im_mul_normSq h hy1
     have hN := normSq_pos.2 (one_sub_conj_mul_ne_zero (norm_vertexOne_lt_one h) hy1)
     have : 0 < (1 - sideOneThree σ ^ 2) * σ.wallSide 1 y := by rw [← e]; positivity
-    exact pos_of_mul_pos_right this (by nlinarith)
+    exact pos_of_mul_pos_right this (by first | nlinarith only [this, t13, t13'] | nlinarith)
   have hs3 : 0 < (σ.rotTwo y).im := by
     have e := rotOne_rot_im_mul_normSq h hy1
     have hN := normSq_pos.2 (one_sub_sideOneTwo_mul_rotTwo_ne_zero h hy1)
-    have : 0 < (1 - sideOneTwo σ ^ 2) * (σ.rotTwo y).im := by nlinarith
-    exact pos_of_mul_pos_right this (by nlinarith)
+    have : 0 < (1 - sideOneTwo σ ^ 2) * (σ.rotTwo y).im := by first | nlinarith only [e, hN, hs2] | nlinarith
+    exact pos_of_mul_pos_right this (by first | nlinarith only [this, t12, t12'] | nlinarith)
   have hne : (exp (-((σ.θ₃ : ℂ) * I)) * y).im ≠ 0 := by
     have := wallSide_one_eq_neg_im (σ := σ) y
     intro h'
@@ -413,8 +416,8 @@ theorem hypArcTwo_valid {a b β β' : ℝ} (hβ : β < β') {ϖ φ : ℝ} (hϖ0 
   have hw0 : 0 < σ.wallSide 0 y := by
     have e := rotTwo_rot_im_mul_normSq h y
     have hN := normSq_pos.2 (one_sub_vertexTwo_mul_ne_zero h hy1)
-    have : 0 < (1 - sideTwoThree σ ^ 2) * σ.wallSide 0 y := by nlinarith
-    exact pos_of_mul_pos_right this (by nlinarith)
+    have : 0 < (1 - sideTwoThree σ ^ 2) * σ.wallSide 0 y := by first | nlinarith only [e, hN, hs2] | nlinarith
+    exact pos_of_mul_pos_right this (by first | nlinarith only [this, t23, t23'] | nlinarith)
   have hw0' : 0 < y.im := hw0
   have d12 : y ∈ domOneTwo σ := ⟨hy1, mem_pairDom t12 t12' (norm_rotTwo_lt_one h hy1)
     (Or.inl hs1.ne') (Or.inl hs1.ne')⟩
@@ -442,7 +445,7 @@ theorem hypArcThree_valid {a b w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {r φ : �
   rw [← hy] at hs1 hs2
   have hw1 : 0 < σ.wallSide 1 y := by
     rw [wallSide_one_eq_neg_im]
-    linarith
+    linarith only [hs2]
   have hw0 : 0 < σ.wallSide 0 y := hs1
   have d13 : y ∈ domOneThree σ := mem_pairDom (sideOneThree_pos h) (sideOneThree_lt_one h)
     (by rw [norm_exp_neg_mul]; exact hy1) (Or.inl hs2.ne) (Or.inl hs2.ne)
@@ -529,7 +532,9 @@ theorem angleCornerThree_mem_of_mem (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.tr
     rw [← θ₃_mul σ, mul_comm σ.θ₃]
     exact mul_le_mul_of_nonneg_left hψ.2 hp
   exact hyp_convex_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
-    ⟨by linarith, by nlinarith [mul_nonneg hp hψ.1]⟩ (hyp_convex_angle (coneStep_nonneg _ _ _)
+    ⟨(by linarith only [hpψ]),
+      (by linarith only [mul_nonneg hp hψ.1])⟩
+    (hyp_convex_angle (coneStep_nonneg _ _ _)
       (coneStep_le_one _ _ _) ⟨a0.1.le, a0.2⟩ ⟨a1.1, a1.2.le⟩)
 
 omit h in
@@ -554,8 +559,8 @@ theorem eq_vertexTwo_of_hd {z : ℂ} (hz : ‖z‖ < 1) (h0 : hd σ 1 z = 0) : z
   exact rotTwo_ne_zero_of_ne h hz hne (norm_eq_zero.1 (by rw [norm_rotTwo_eq_hd h]; exact h0))
 
 theorem lensCoord_nonneg_of_mem {z : ℂ} (hz : z ∈ σ.triangle) : 0 ≤ lensCoord σ z :=
-  div_nonneg (by linarith [(sector_two h hz).1])
-    (by linarith [normSq_rotTwo_lt_one h (norm_lt_one_of_mem h hz)])
+  div_nonneg (by linarith only [(sector_two h hz).1])
+    (by linarith only [normSq_rotTwo_lt_one h (norm_lt_one_of_mem h hz)])
 
 theorem eq_of_cornerOne {a b β β' : ℝ} (hβ : β < β') {z w : ℂ} (hz : z ∈ σ.triangle)
     (hz0 : z ≠ 0) (hz1 : z ≠ σ.vertexOne) (hz2 : z ≠ σ.vertexTwo) (hw : w ∈ σ.triangle)
@@ -655,41 +660,42 @@ include hp
 theorem hyp_e_lt : L.e < tauOne σ ∧ L.e < tauTwo σ := by
   obtain ⟨hg0, hga, hab, hb1, -, hc1, hc2, -⟩ := id hp
   have e1 := hyp_canonForm_lt_canonForm (tauOne_pos h) (tauOne_lt_one (σ := σ)) (x := 0)
-    (by linarith) hb1
+    (by linarith only [hg0, hga, hab]) hb1
   have e2 := hyp_canonForm_lt_canonForm (tauTwo_pos h) (tauTwo_lt_one (σ := σ)) (x := 0)
-    (by linarith) hb1
+    (by linarith only [hg0, hga, hab]) hb1
   rw [hyp_canonForm_zero] at e1 e2
-  constructor <;> linarith
+  exact ⟨(by linarith only [e1, hc1]), (by linarith only [e2, hc2])⟩
 
 theorem canon_zero_lt_of_hd {z : ℂ} (hlt : hd σ 0 z < L.g) : canon σ 0 z < -L.e := by
   obtain ⟨hg0, hga, hab, hb1, -, hc1, -⟩ := id hp
   rw [canon_zero_eq]
   have := hyp_canonForm_lt_canonForm (tauOne_pos h) (tauOne_lt_one (σ := σ))
-    (by linarith : hd σ 0 z < L.b) hb1
-  linarith
+    (by linarith only [hlt, hga, hab] : hd σ 0 z < L.b) hb1
+  linarith only [this, hc1]
 
 theorem canon_one_lt_of_hd {z : ℂ} (hlt : hd σ 1 z < L.g) : canon σ 1 z < -L.e := by
   obtain ⟨hg0, hga, hab, hb1, -, -, hc2, -⟩ := id hp
   rw [canon_one_eq]
   have := hyp_canonForm_lt_canonForm (tauTwo_pos h) (tauTwo_lt_one (σ := σ))
-    (by linarith : hd σ 1 z < L.b) hb1
-  linarith
+    (by linarith only [hlt, hga, hab] : hd σ 1 z < L.b) hb1
+  linarith only [this, hc2]
 
 omit h in
 theorem canon_two_neg_of_norm {z : ℂ} (hlt : ‖z‖ < L.g₃) : canon σ 2 z < 0 := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hga₃, hab₃, hb₃, -⟩ := id hp
   rw [canon_two_eq]
-  exact hyp_canonForm_neg (tauThree_lt_one (σ := σ)) (norm_nonneg z) (by linarith)
+  exact hyp_canonForm_neg (tauThree_lt_one (σ := σ)) (norm_nonneg z)
+    (by linarith only [hlt, hga₃, hab₃, hb₃])
 
 theorem ne_vertexOne_of_canon {z : ℂ} (hc : -L.e ≤ canon σ 0 z) : z ≠ σ.vertexOne := by
   rintro rfl
   rw [canon_zero_vertexOne] at hc
-  linarith [(hyp_e_lt h hp).1]
+  linarith only [hc, (hyp_e_lt h hp).1]
 
 theorem ne_vertexTwo_of_canon {z : ℂ} (hc : -L.e ≤ canon σ 1 z) : z ≠ σ.vertexTwo := by
   rintro rfl
   rw [canon_one_vertexTwo] at hc
-  linarith [(hyp_e_lt h hp).2]
+  linarith only [hc, (hyp_e_lt h hp).2]
 
 theorem ne_vertexTwo_of_regionOne {z : ℂ} (hz : z ∈ hypRegionOne σ L) : z ≠ σ.vertexTwo := by
   have he := hp.2.2.2.2.1
@@ -797,7 +803,8 @@ theorem image_hypRegionLens
   obtain ⟨e1, e2⟩ := norm_bridgeTwo h d12
   rw [e, e1, e2]
   unfold modOne modTwo compactProfileSlope
-  exact ⟨by linarith, by linarith, norm_bridgeTwo_lt h d12⟩
+  exact ⟨(by linarith only [c0]), (by linarith only [c1]),
+    norm_bridgeTwo_lt h d12⟩
 
 theorem hypPreFold_regionThree {z : ℂ} (hz : z ∈ hypRegionThree σ L) :
     hypPreFold σ L z = cornerThree σ L.a₃ L.b₃ 1 L.e z := by
@@ -989,7 +996,7 @@ theorem injOn_hypRegionThree : InjOn (hypPreFold σ L) (hypRegionThree σ L) := 
   have hg := hypOuterRadial_gt (p := σ.p₃) (a := L.a₃) (b := L.b₃) (tauThree_pos h)
     (tauThree_lt_one (σ := σ)) (norm_nonneg z) hzn
   have hS : ((hypOuterRadial σ.p₃ L.a₃ L.b₃ (tauThree σ) ‖z‖ : ℝ) : ℂ) ≠ 0 :=
-    ofReal_ne_zero.2 (by linarith)
+    ofReal_ne_zero.2 (by linarith only [hg])
   have hΘ := angle_eq_of_exp_eq_mem (mul_left_cancel₀ hS (add_left_cancel hE))
     (angleCornerThree_mem_of_mem h _ _ _ _ hz.1 hz.2.1)
     (angleCornerThree_mem_of_mem h _ _ _ _ hw.1 hw.2.1)
@@ -1014,10 +1021,10 @@ theorem injOn_hypRegionLens
     rw [← (norm_bridgeTwo h d12).2, ← (norm_bridgeTwo h d12').2, hE]
   have k1 : canon σ 0 z = canon σ 0 w := by
     unfold modOne compactProfileSlope at m1
-    linarith
+    linarith only [m1]
   have k2 : canon σ 1 z = canon σ 1 w := by
     unfold modTwo compactProfileSlope at m2
-    linarith
+    linarith only [m2]
   rw [canon_zero_eq, canon_zero_eq] at k1
   rw [canon_one_eq, canon_one_eq] at k2
   have e0 : hd σ 0 z = hd σ 0 w := (strictMonoOn_canonForm (tauOne_pos h)
@@ -1050,15 +1057,19 @@ theorem injOn_hypRegionLens
   set Y := (σ.rotTwo z).im with hY
   set X' := (σ.rotTwo w).re with hX'
   set Y' := (σ.rotTwo w).im with hY'
-  have hr : X ^ 2 + Y ^ 2 = X' ^ 2 + Y' ^ 2 := by linarith
+  have hr : X ^ 2 + Y ^ 2 = X' ^ 2 + Y' ^ 2 := by
+    linarith only [sz, sw, n1, hX, hY, hX', hY']
   have key : 2 * t * (1 - m ^ 2) * (X - X') = 0 := by
     linear_combination qz - qw - (m ^ 2 * t ^ 2 - 1) * hr
-  have hm2 : 0 < 1 - m ^ 2 := by nlinarith
+  have hm2 : 0 < 1 - m ^ 2 := by
+    nlinarith only [hm, hm0, hmdef]
   have hXX : X = X' := by
     have h2t : 2 * t * (1 - m ^ 2) ≠ 0 := mul_ne_zero (mul_ne_zero two_ne_zero t0.ne') hm2.ne'
     exact sub_eq_zero.1 ((mul_eq_zero.1 key).resolve_left h2t)
   have hYY : Y = Y' := by
-    have hsq : Y ^ 2 = Y' ^ 2 := by rw [hXX] at hr; linarith
+    have hsq : Y ^ 2 = Y' ^ 2 := by
+      rw [hXX] at hr
+      linarith only [hr]
     exact (pow_left_inj₀ (sector_two h hT).1 (sector_two h hT').1 two_ne_zero).1 hsq
   exact rotTwo_injOn h hzn hwn (Complex.ext hXX hYY)
 
@@ -1075,42 +1086,42 @@ theorem injOn_hypPreFold_of
   · exact injOn_hypRegionOne h hp a b hE
   · have := image_hypRegionOne h hp a
     rw [hE] at this
-    linarith [image_hypRegionTwo h hp b]
+    first | linarith only [this, image_hypRegionTwo h hp b, t, hκ] | linarith [image_hypRegionTwo h hp b]
   · have := image_hypRegionOne h hp a
     rw [hE] at this
-    linarith [(image_hypRegionLens h hp hlens b).1]
+    first | linarith only [this, (image_hypRegionLens h hp hlens b).1] | linarith [(image_hypRegionLens h hp hlens b).1]
   · have := image_hypRegionOne h hp a
     rw [hE] at this
-    linarith [(image_hypRegionThree h hp b).2.1]
+    first | linarith only [this, (image_hypRegionThree h hp b).2.1] | linarith [(image_hypRegionThree h hp b).2.1]
   · have := image_hypRegionTwo h hp a
     rw [hE] at this
-    linarith [image_hypRegionOne h hp b]
+    first | linarith only [this, image_hypRegionOne h hp b, t, hκ] | linarith [image_hypRegionOne h hp b]
   · exact injOn_hypRegionTwo h hp a b hE
   · have := image_hypRegionTwo h hp a
     rw [hE] at this
-    linarith [(image_hypRegionLens h hp hlens b).2.1]
+    first | linarith only [this, (image_hypRegionLens h hp hlens b).2.1] | linarith [(image_hypRegionLens h hp hlens b).2.1]
   · have := image_hypRegionTwo h hp a
     rw [hE] at this
-    linarith [(image_hypRegionThree h hp b).2.2]
+    first | linarith only [this, (image_hypRegionThree h hp b).2.2] | linarith [(image_hypRegionThree h hp b).2.2]
   · have := (image_hypRegionLens h hp hlens a).1
     rw [hE] at this
-    linarith [image_hypRegionOne h hp b]
+    first | linarith only [this, image_hypRegionOne h hp b] | linarith [image_hypRegionOne h hp b]
   · have := (image_hypRegionLens h hp hlens a).2.1
     rw [hE] at this
-    linarith [image_hypRegionTwo h hp b]
+    first | linarith only [this, image_hypRegionTwo h hp b] | linarith [image_hypRegionTwo h hp b]
   · exact injOn_hypRegionLens h hp hlens a b hE
   · have := (image_hypRegionLens h hp hlens a).2.2
     rw [hE] at this
-    linarith [(image_hypRegionThree h hp b).1]
+    first | linarith only [this, (image_hypRegionThree h hp b).1] | linarith [(image_hypRegionThree h hp b).1]
   · have := (image_hypRegionThree h hp a).2.1
     rw [hE] at this
-    linarith [image_hypRegionOne h hp b]
+    first | linarith only [this, image_hypRegionOne h hp b] | linarith [image_hypRegionOne h hp b]
   · have := (image_hypRegionThree h hp a).2.2
     rw [hE] at this
-    linarith [image_hypRegionTwo h hp b]
+    first | linarith only [this, image_hypRegionTwo h hp b] | linarith [image_hypRegionTwo h hp b]
   · have := (image_hypRegionThree h hp a).1
     rw [hE] at this
-    linarith [(image_hypRegionLens h hp hlens b).2.2]
+    first | linarith only [this, (image_hypRegionLens h hp hlens b).2.2] | linarith [(image_hypRegionLens h hp hlens b).2.2]
   · exact injOn_hypRegionThree h hp a b hE
 
 end Layout

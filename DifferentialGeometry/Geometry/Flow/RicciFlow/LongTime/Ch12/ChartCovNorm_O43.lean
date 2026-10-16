@@ -103,9 +103,10 @@ private theorem compact_tensor_fiber_norm_bounds_O43
         (K ×ˢ univ) :=
       (hb.comp continuousOn_fst (fun z (hz : z ∈ K ×ˢ univ) => hz.1)).prodMk continuousOn_snd
     exact e.continuousOn_symm.comp h1 (fun z hz => ⟨hbase z.1 hz.1, mem_univ _⟩)
-  have hf : ContinuousOn f (K ×ˢ univ) :=
+  have hf_aux :=
     Real.continuous_sqrt.comp_continuousOn
       ((normSq0S_total_cont (I := I) (s := s) g).comp_continuousOn hmap)
+  have hf : ContinuousOn f (K ×ˢ univ) := hf_aux
   have hsy : ∀ (p : M) (hp : p ∈ e.baseSet) (v : Tensor0SModel s ℝ E),
       e.symm p v = (e.continuousLinearEquivAt ℝ p hp).symm v := by
     intro p hp v
@@ -241,10 +242,11 @@ theorem chartCovModelRevUnif_iter_O43 (g : SmoothRiemannianMetric I M) (c : M) {
     obtain ⟨MΓ, hMΓ, hΓ⟩ := connChart_bound_O35 g c hK hKt k
     have : CompleteSpace E := FiniteDimensional.complete ℝ E
     set b := ‖corrBilin_O35 (E := E) (s + j)‖
+    have hb : 0 ≤ b := norm_nonneg (corrBilin_O35 (E := E) (s + j))
     set A := ∑ i ∈ Finset.range (k + 1), (k.choose i : ℝ) * Cf (k - i)
-    have hA0 : 0 ≤ A := Finset.sum_nonneg (fun i _ => mul_nonneg (by positivity) (hCf0 _))
+    have hA0 : 0 ≤ A := Finset.sum_nonneg (fun i _ => mul_nonneg (Nat.cast_nonneg _) (hCf0 _))
     refine ⟨Cf (k + 1) + b * MΓ * A,
-      add_nonneg (hCf0 _) (mul_nonneg (mul_nonneg (norm_nonneg _) hMΓ) hA0),
+      add_nonneg (hCf0 _) (mul_nonneg (mul_nonneg hb hMΓ) hA0),
       fun W hW hKW T hT y hy => ?_⟩
     have hV := isOpen_chartSet_O35 (I := I) c hW
     have hyV : y ∈ (extChartAt I c).target ∩ (extChartAt I c).symm ⁻¹' W := ⟨hKt hy, hKW hy⟩
@@ -252,6 +254,7 @@ theorem chartCovModelRevUnif_iter_O43 (g : SmoothRiemannianMetric I M) (c : M) {
       (tensor0SModelInChart (s + 0) c (iteratedMetricCovariantDerivative g s T 0)) y‖ with hGdef
     have hG : ∀ n, 0 ≤ G n := fun n => norm_nonneg _
     set S := ∑ i ∈ Finset.range (j + 1 + k + 1), G i
+    have hS0 : 0 ≤ S := Finset.sum_nonneg (fun i _ => hG i)
     have hstep := (iter_step_O35 g s T c hW hT hyV j k).2
     simp only at hstep
     rw [iteratedFDerivWithin_of_isOpen k hV hyV,
@@ -279,11 +282,13 @@ theorem chartCovModelRevUnif_iter_O43 (g : SmoothRiemannianMetric I M) (c : M) {
         (mul_le_mul_of_nonneg_left (sum_mono_O35 G hG (show j + (k - i) + 1 ≤ j + 1 + k + 1 by omega))
           (hCf0 _))
       rw [← iteratedFDerivWithin_of_isOpen (k - i) hV hyV] at hFi
-      have hc : (0 : ℝ) ≤ k.choose i := by positivity
-      calc (k.choose i : ℝ) * _ * _ ≤ (k.choose i : ℝ) * MΓ * (Cf (k - i) * S) := by gcongr
+      have hc : (0 : ℝ) ≤ k.choose i := Nat.cast_nonneg _
+      have hFn : (0 : ℝ) ≤ ‖iteratedFDerivWithin ℝ (k - i) (tensor0SModelInChart (s + j) c
+          (iteratedMetricCovariantDerivative g s T j))
+          ((extChartAt I c).target ∩ (extChartAt I c).symm ⁻¹' W) y‖ := norm_nonneg _
+      calc (k.choose i : ℝ) * _ * _ ≤ (k.choose i : ℝ) * MΓ * (Cf (k - i) * S) := mul_le_mul (mul_le_mul_of_nonneg_left hΓi hc) hFi hFn (mul_nonneg hc hMΓ)
         _ = _ := by ring
     rw [← Finset.sum_mul] at hR
-    have hb : 0 ≤ b := norm_nonneg _
     have hbR := mul_le_mul_of_nonneg_left hR hb
     calc _ ≤ _ := hstep
       _ ≤ Cf (k + 1) * S + b * (A * (MΓ * S)) := add_le_add h1 hbR

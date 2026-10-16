@@ -51,9 +51,14 @@ theorem radialBand_gradient_diffeomorph_height {m : ℕ} (hdim : Module.finrank 
           (↥({x | η x = 1} : Set M) × Icc (1 / 8 : ℝ) 3) ↥(η ⁻¹' Icc (1 / 8 : ℝ) 3) ∞,
         (∀ q, η (d q : M) = q.2) ∧
         ∀ x : ↥({x | η x = 1} : Set M), (d (x, ⟨1, by norm_num, by norm_num⟩) : M) = x := by
-  obtain ⟨Φ, hΦ0, -, -, -, hval, -, -, -, -, cs₁, cs₂, -, -, -, -, -, d, hd, -, -⟩ :=
-    radialBand_gradient_diffeomorph hdim g hEnorm hε1 he hclose hlip hW hCW hηW hgrad
-  refine ⟨cs₁, cs₂, d, fun q => ?_, fun x => ?_⟩
+  let H := radialBand_gradient_diffeomorph hdim g hEnorm hε1 he hclose hlip hW hCW hηW hgrad
+  let bandTail := H.choose_spec.2.2.2.2.2.2.2.2.2
+  let bandBody := bandTail.choose_spec.choose_spec
+  let dEx := bandBody.2.2.2.2.2
+  let hval := H.choose_spec.2.2.2.2.1
+  let hΦ0 := H.choose_spec.1
+  let hd := dEx.choose_spec.1
+  refine ⟨bandTail.choose, bandTail.choose_spec.choose, dEx.choose, fun q => ?_, fun x => ?_⟩
   · have hx : η (q.1 : M) = 1 := q.1.2
     have h := hval q.1 (by rw [hx]; norm_num) q.2 q.2.2
     rw [hx] at h

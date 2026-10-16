@@ -352,7 +352,7 @@ theorem mobiusSet_eq_image : mobiusSet.{u} =
   · rintro ⟨p, ⟨-, hp⟩, rfl⟩
     change mobiusWidth (mobiusProj p) ≤ 1
     rw [mobiusWidth_mk]
-    nlinarith [hp.1, hp.2]
+    exact (sq_le_one_iff_abs_le_one p.2).mpr (abs_le.mpr ⟨hp.1, hp.2⟩)
 
 theorem isCompact_mobiusSet : IsCompact mobiusSet.{u} := by
   rw [mobiusSet_eq_image]
@@ -400,7 +400,9 @@ def mobiusCollarFun (q : Circle × EuclideanHalfSpace 1) : mobiusSet.{u} :=
     have h0 : 0 ≤ q.2.val 0 := q.2.2
     have h1 : min (q.2.val 0) 1 ≤ 1 := min_le_right _ _
     have h2 : 0 ≤ min (q.2.val 0) 1 := le_min h0 zero_le_one
-    nlinarith⟩
+    have h3 : 1 - min (q.2.val 0) 1 / 8 ≤ 1 := by linarith
+    have h4 : 0 ≤ 1 - min (q.2.val 0) 1 / 8 := by linarith
+    exact pow_le_one₀ h4 h3⟩
 
 def mobiusCollarInv (w : mobiusSet.{u}) : Circle × EuclideanHalfSpace 1 :=
   (unitOf (mobiusVec w.val.down),
@@ -410,12 +412,15 @@ theorem norm_mobiusVec_le_one (w : mobiusSet.{u}) : ‖mobiusVec w.val.down‖ �
   have h : ‖mobiusVec w.val.down‖ ^ 2 ≤ 1 := by
     rw [norm_mobiusVec_sq]
     exact w.2
-  nlinarith [norm_nonneg (mobiusVec w.val.down)]
+  have h' : |‖mobiusVec w.val.down‖| ≤ 1 := (sq_le_one_iff_abs_le_one _).mp h
+  rwa [abs_of_nonneg (norm_nonneg _)] at h'
 
 theorem seven_eighths_lt_norm {w : mobiusSet.{u}} (hw : 49 / 64 < mobiusWidth w.val.down) :
     7 / 8 < ‖mobiusVec w.val.down‖ := by
   rw [← norm_mobiusVec_sq] at hw
-  nlinarith [norm_nonneg (mobiusVec w.val.down)]
+  refine lt_of_pow_lt_pow_left₀ 2 (norm_nonneg _) ?_
+  norm_num
+  exact hw
 
 theorem mobiusCollarFun_val {q : Circle × EuclideanHalfSpace 1} (hq : q ∈ circleCollarSource) :
     (mobiusCollarFun.{u} q).val.down = mobiusBandCover (q.1, 1 - q.2.val 0 / 8) := by
@@ -541,7 +546,9 @@ theorem mobiusSet_boundary_eq : (𝓡∂ 2).boundary mobiusSet.{u} =
     have hn : ‖mobiusVec w.val.down‖ = 1 := by
       have h := norm_mobiusVec_sq w.val.down
       rw [hw] at h
-      nlinarith [norm_nonneg (mobiusVec w.val.down)]
+      rcases sq_eq_one_iff.mp h with h1 | h1
+      · exact h1
+      · linarith [norm_nonneg (mobiusVec w.val.down)]
     have hne : mobiusVec w.val.down ≠ 0 := by
       intro h
       rw [h, norm_zero] at hn
@@ -642,7 +649,14 @@ theorem hasFDerivAt_mobiusTripleLift (p : ℝ × ℝ) :
   have hs2 := (Real.hasDerivAt_sin (2 * p.1)).comp_hasFDerivAt p h2
   have hA := (hs.mul hc).const_sub 2
   refine ((hA.mul hc2).prodMk ((hA.mul hs2).prodMk (hs.mul hsn).neg)).congr_fderiv ?_
-  ext <;> simp <;> ring
+  ext <;> simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.inl_apply,
+    ContinuousLinearMap.inr_apply, ContinuousLinearMap.prod_apply,
+    ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply,
+    ContinuousLinearMap.neg_apply, ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.zero_apply, ContinuousLinearMap.coe_fst',
+    ContinuousLinearMap.coe_snd', Function.comp_apply, Pi.mul_apply, Pi.add_apply,
+    Pi.sub_apply, Pi.neg_apply, Pi.smul_apply, smul_eq_mul, Prod.fst_zero,
+    Prod.snd_zero, mul_zero, zero_mul, mul_one, one_mul] <;> ring
 
 theorem injective_fderiv_mobiusTripleLift {p : ℝ × ℝ} (hp : |p.2| < 2) :
     Injective (fderiv ℝ mobiusTripleLift p) := by
@@ -665,7 +679,9 @@ theorem injective_fderiv_mobiusTripleLift {p : ℝ × ℝ} (hp : |p.2| < 2) :
     have hc1 : |c| ≤ 1 := Real.abs_cos_le_one p.1
     have : |p.2 * c| < 2 := by
       rw [abs_mul]
-      nlinarith [abs_nonneg p.2, abs_nonneg c]
+      calc |p.2| * |c| ≤ |p.2| * 1 := mul_le_mul_of_nonneg_left hc1 (abs_nonneg p.2)
+        _ = |p.2| := mul_one _
+        _ < 2 := hp
     linarith [le_abs_self (p.2 * c)]
   have ha : v.1 = 0 := by
     have key : 2 * (2 - p.2 * c) * v.1 = 0 := by
@@ -732,11 +748,13 @@ theorem mobiusVec_mobiusSq_injective {x x' : MobiusBand} (hv : mobiusVec x = mob
     have hy : y = 0 := by
       have h := norm_mobiusVec_sq (mobiusProj (θ, y))
       rw [h0, norm_zero, mobiusWidth_mk] at h
-      nlinarith
+      have h' : y ^ 2 = 0 := by simpa using h.symm
+      exact (pow_eq_zero_iff two_ne_zero).mp h'
     have hy' : y' = 0 := by
       have h := norm_mobiusVec_sq (mobiusProj (θ', y'))
       rw [← hv, h0, norm_zero, mobiusWidth_mk] at h
-      nlinarith
+      have h' : y' ^ 2 = 0 := by simpa using h.symm
+      exact (pow_eq_zero_iff two_ne_zero).mp h'
     rw [mobiusSq_mk, mobiusSq_mk] at hs
     obtain ⟨m, hm⟩ := Circle.exp_eq_exp.mp (Circle.ext hs)
     have hθ : θ = θ' + m * Real.pi := by linarith
@@ -765,12 +783,12 @@ theorem mobiusTriple_injOn {x x' : MobiusBand} (hx : mobiusWidth x ≤ 1) (hx' :
   have hA : 0 < 2 - y * Real.cos θ := by
     have : |y * Real.cos θ| ≤ 1 := by
       rw [abs_mul]
-      nlinarith [abs_nonneg y, abs_nonneg (Real.cos θ)]
+      simpa using mul_le_mul hy hc (abs_nonneg (Real.cos θ)) zero_le_one
     linarith [le_abs_self (y * Real.cos θ)]
   have hA' : 0 < 2 - y' * Real.cos θ' := by
     have : |y' * Real.cos θ'| ≤ 1 := by
       rw [abs_mul]
-      nlinarith [abs_nonneg y', abs_nonneg (Real.cos θ')]
+      simpa using mul_le_mul hy' hc' (abs_nonneg (Real.cos θ')) zero_le_one
     linarith [le_abs_self (y' * Real.cos θ')]
   have hS := Real.sin_sq_add_cos_sq (2 * θ)
   have hS' := Real.sin_sq_add_cos_sq (2 * θ')
@@ -779,7 +797,9 @@ theorem mobiusTriple_injOn {x x' : MobiusBand} (hx : mobiusWidth x ≤ 1) (hx' :
     have := congrArg (· ^ 2) e2
     nlinarith
   have hAe : 2 - y * Real.cos θ = 2 - y' * Real.cos θ' := by
-    nlinarith [sq_nonneg (2 - y * Real.cos θ - (2 - y' * Real.cos θ'))]
+    rcases sq_eq_sq_iff_eq_or_eq_neg.mp hAA with h | h
+    · exact h
+    · linarith
   have hre : y * Real.cos θ = y' * Real.cos θ' := by linarith
   rw [hAe] at e1 e2
   have hC : Real.cos (2 * θ) = Real.cos (2 * θ') := mul_left_cancel₀ hA'.ne' e1
@@ -920,7 +940,7 @@ theorem range_mobiusEmbed_set :
         mobiusSet.{u} := by
       change mobiusWidth (mobiusProj _) ≤ 1
       rw [mobiusWidth_mk]
-      nlinarith
+      exact (sq_le_one_iff_abs_le_one _).mpr (abs_le.mpr ⟨by linarith, by linarith⟩)
     refine ⟨⟨_, hmem⟩, ?_⟩
     change mobiusEmbed (mobiusProj (Complex.arg (z : ℂ), 1 - 2 * t)) = mobiusPoint z t
     rw [mobiusEmbed_mk _ _ (by nlinarith), Circle.exp_arg]

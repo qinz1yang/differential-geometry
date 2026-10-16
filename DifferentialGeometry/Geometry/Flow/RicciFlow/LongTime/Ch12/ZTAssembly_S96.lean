@@ -178,16 +178,74 @@ theorem hZT_of_kl82_S96 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
             s.history.isTracedRegion (sliceTop_S8 s) q' (2 * (a * ρ)) (τ * (a * ρ) ^ 2)
               (C / (a * ρ) ^ 2) := by
   intro w hw Λ hΛ θ Dcap C0 hθ hC0
-  obtain ⟨bF, TF, K, τ₁, τ₂, w₁, θ₁, hbF, hTF, hK, hτ₁, hτ₂, hw₁, hθ₁, hFEs⟩ :=
-    hFE w hw Λ hΛ θ Dcap C0 hθ hC0
-  obtain ⟨Phi, hPhi, hpin⟩ := hpinchS_O16 Hp
-  obtain ⟨a₀, c, c₁, ha₀, hac, hc₁, hcore⟩ := seeds_core_S96 hKL82 hPhi hw₁ hK hτ₁ hτ₂
+  refine Exists.elim (hFE w hw Λ hΛ θ Dcap C0 hθ hC0) ?_
+  intro bF hFe1
+  refine Exists.elim hFe1 ?_
+  intro TF hFe2
+  refine Exists.elim hFe2 ?_
+  intro K hFe3
+  refine Exists.elim hFe3 ?_
+  intro τ₁ hFe4
+  refine Exists.elim hFe4 ?_
+  intro τ₂ hFe5
+  refine Exists.elim hFe5 ?_
+  intro w₁ hFe6
+  refine Exists.elim hFe6 ?_
+  intro θ₁ hFe7
+  have hbF := hFe7.1
+  have hTF := hFe7.2.1
+  have hK := hFe7.2.2.1
+  have hτ₁ := hFe7.2.2.2.1
+  have hτ₂ := hFe7.2.2.2.2.1
+  have hw₁ := hFe7.2.2.2.2.2.1
+  have hθ₁ := hFe7.2.2.2.2.2.2.1
+  have hFEs := hFe7.2.2.2.2.2.2.2
+  refine Exists.elim (hpinchS_O16 Hp) ?_
+  intro Phi hPin
+  have hPhi := hPin.1
+  have hpin := hPin.2
+  refine Exists.elim (seeds_core_S96 hKL82 hPhi hw₁ hK hτ₁ hτ₂) ?_
+  intro a₀ hSeed1
+  refine Exists.elim hSeed1 ?_
+  intro c hSeed2
+  refine Exists.elim hSeed2 ?_
+  intro c₁ hSeed3
+  have ha₀ := hSeed3.1
+  have hac := hSeed3.2.1
+  have hc₁ := hSeed3.2.2.1
+  have hcore := hSeed3.2.2.2
   have hc : 0 < c := (by positivity : 0 ≤ 2 * a₀ ^ 2).trans_lt hac
-  obtain ⟨bS, TS, T₀', ρ₀, K₀, θ₂, hbS, hTS', hT₀', hρ₀, hK₀, hθ₂, hTSs⟩ :=
-    hTS w hw Λ hΛ θ Dcap C0 hθ hC0 a₀ c₁ ha₀ hc₁
-  obtain ⟨b, τ, hb, hτ, hbb₀, hbρ, hτc, hwindow, hexp⟩ :=
-    exists_window_constants_CX2 (c := c) (b₀ := min bF bS) (ρ₀ := ρ₀) (K := K₀) hc
-      (lt_min hbF hbS) hρ₀ hK₀
+  refine Exists.elim (hTS w hw Λ hΛ θ Dcap C0 hθ hC0 a₀ c₁ ha₀ hc₁) ?_
+  intro bS hTs1
+  refine Exists.elim hTs1 ?_
+  intro TS hTs2
+  refine Exists.elim hTs2 ?_
+  intro T₀' hTs3
+  refine Exists.elim hTs3 ?_
+  intro ρ₀ hTs4
+  refine Exists.elim hTs4 ?_
+  intro K₀ hTs5
+  refine Exists.elim hTs5 ?_
+  intro θ₂ hTs6
+  have hbS := hTs6.1
+  have hTS' := hTs6.2.1
+  have hT₀' := hTs6.2.2.1
+  have hρ₀ := hTs6.2.2.2.1
+  have hK₀ := hTs6.2.2.2.2.1
+  have hθ₂ := hTs6.2.2.2.2.2.1
+  have hTSs := hTs6.2.2.2.2.2.2
+  refine Exists.elim (exists_window_constants_CX2 (c := c) (b₀ := min bF bS) (ρ₀ := ρ₀) (K := K₀) hc
+    (lt_min hbF hbS) hρ₀ hK₀) ?_
+  intro b hWc1
+  refine Exists.elim hWc1 ?_
+  intro τ hWc2
+  have hb := hWc2.1
+  have hτ := hWc2.2.1
+  have hbb₀ := hWc2.2.2.1
+  have hbρ := hWc2.2.2.2.1
+  have hτc := hWc2.2.2.2.2.1
+  have hwindow := hWc2.2.2.2.2.2.1
+  have hexp := hWc2.2.2.2.2.2.2
   have hbF' : b ≤ bF := hbb₀.trans (min_le_left _ _)
   have hbS' : b ≤ bS := hbb₀.trans (min_le_right _ _)
   set a : ℝ := min θ₁ (min θ₂ 1) with hadef
@@ -207,8 +265,16 @@ theorem hZT_of_kl82_S96 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     hρb.trans (mul_le_mul_of_nonneg_right hbF' (Real.sqrt_nonneg _))
   have hρbS : ρ ≤ bS * Real.sqrt s.time :=
     hρb.trans (mul_le_mul_of_nonneg_right hbS' (Real.sqrt_nonneg _))
-  obtain ⟨a', hat, X, haeq, hTFam, hvolq⟩ := hFEs s hsF T₀ hTF₀ hT₀b pp records h1 h2 h3 h4 hmr hlink
-    p ρ hρ hρbF hev hnn hsec hvol hR q hq hnc a ha haθ₁ q' hq'
+  refine Exists.elim (hFEs s hsF T₀ hTF₀ hT₀b pp records h1 h2 h3 h4 hmr hlink
+    p ρ hρ hρbF hev hnn hsec hvol hR q hq hnc a ha haθ₁ q' hq') ?_
+  intro a' hFEr1
+  refine Exists.elim hFEr1 ?_
+  intro hat hFEr2
+  refine Exists.elim hFEr2 ?_
+  intro X hFEr3
+  have haeq := hFEr3.1
+  have hTFam := hFEr3.2.1
+  have hvolq := hFEr3.2.2
   have har : 0 < a * ρ := mul_pos ha hρ
   have hrb : a * ρ ≤ b * Real.sqrt s.time := by
     have : a * ρ ≤ ρ := (mul_le_mul_of_nonneg_right ha1 hρ.le).trans_eq (one_mul ρ)
@@ -220,8 +286,13 @@ theorem hZT_of_kl82_S96 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     have hv' : s.time - c * (a * ρ) ^ 2 ≤ v.val := by
       have hm := mul_le_mul_of_nonneg_right hτc (sq_nonneg (a * ρ))
       linarith
-    obtain ⟨yv, _, hsm, hvol', A, hA⟩ :=
-      hcore s.history (sliceTop_S8 s) (hpin s) q' (a * ρ) har a' hat X haeq hTFam hvolq v hvt hv'
+    refine Exists.elim
+      (hcore s.history (sliceTop_S8 s) (hpin s) q' (a * ρ) har a' hat X haeq hTFam hvolq v hvt hv') ?_
+    intro yv hCoreC
+    have hsm := hCoreC.2.1
+    have hvol' := hCoreC.2.2.1
+    refine Exists.elim hCoreC.2.2.2 ?_
+    intro A hA
     exact ⟨yv, hsm, hvol', A, hA⟩
   · intro v hv
     have hvw := window_time_and_radius_CX2 hb hτ hbρ hwindow s.positive har hrb

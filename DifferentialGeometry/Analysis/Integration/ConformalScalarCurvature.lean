@@ -57,9 +57,8 @@ theorem integral_inner_gradientFun_metricScalarAt_eq_zero_of_conformal_of_local_
     apply tendsto_const_nhds.congr'
     filter_upwards [self_mem_nhdsWithin] with t ht
     exact (hzero ht).symm
-  have hpair : (∫ x, divergenceG g X x * Geometry.Curvature.metricScalarAt g x ∂μ) = 0 := by
-    have h := tendsto_nhds_unique hlim hzlim
-    exact (div_eq_zero_iff.mp h).resolve_right (by positivity)
+  have hpair : (∫ x, divergenceG g X x * Geometry.Curvature.metricScalarAt g x ∂μ) = 0 :=
+    (div_eq_zero_iff.mp (tendsto_nhds_unique hlim hzlim)).resolve_right (by positivity)
   have hibp := integral_tangentSectionAction_eq_neg_integral_smul_divergence g
     (Geometry.Curvature.metricScalar_smooth g) X (HasCompactSupport.of_compactSpace X)
   simp_rw [inner_gradientFun]
@@ -78,7 +77,7 @@ theorem kazdan_warner
       ∂riemannianVolumeMeasure (I := I) (M := M) g) = 0 := by
   let : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   exact integral_inner_gradientFun_metricScalarAt_eq_zero_of_conformal_of_local_heatKernel_bound
-    g hn X hX (by norm_num : (0 : ℝ) < 1)
+    g hn X hX zero_lt_one
     (exists_heatKernel_diagonal_sub_leading_local_bound g hn 1)
 
 end DifferentialGeometry.Integral

@@ -72,7 +72,11 @@ example {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     ∃ Et : BoundaryTori (Sq.W m) (Sq.B m).count,
       Nonempty {D : DecompositionCertificate (Sq.W m) Et // D.RimProduct} ∧
         ∀ i, range (Et.torusMap i) = (Sq.B m).component i :=
-  member_separated_to_labelled_certificate_OBDg EW Sq R hm Sup ea mr rr hT hσL hbη h3b hbH hLΛ hμΔ C
-    hrim
+  member_separated_to_labelled_certificate_OBDg (K := K) (hK := hK) (A := A) (hA := hA) (Ch := Ch)
+    (egOf := egOf) (EW := EW) (Sq := Sq) (V := V) (R := R) (m := m) (hm := hm) (oM := oM)
+    (Sup := Sup) (Γ := Γ) (Sg := Sg) (eg := eg) (Ξ := Ξ) (c := c) (cw := cw) (Kj := Kj)
+    (bcut := bcut) (bder := bder) (κ := κ) (cadj := cadj) (ea := ea) (mr := mr) (rr := rr)
+    (hT := hT) (hσL := hσL) (hbη := hbη) (h3b := h3b) (hbH := hbH) (hLΛ := hLΛ) (hμΔ := hμΔ)
+    (DP := DP) (C := C) (hrim := hrim)
 
 end DifferentialGeometry.Geometry.Collapse

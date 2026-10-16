@@ -57,8 +57,7 @@ theorem fc43_row_bases_OWF (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
     ∃ Bs : BoundaryGaf02BasesV2 C.toChain, BoundaryWholeFiberSpecV2b C.toChain Bs :=
-  (C.fc43_row_OWF hβ2 hγ hd hK hn hμ hτ hσc hb hc hC hε0 hε hγc hγc1 hβc1 hrd hrd4 hrdc hprem
-    hθ).imp fun _ h => h.1
+  C.exists_boundaryGaf02BasesV2b_OWF hβ2 hγ hd hK hn hμ hτ hσc hb hc hC hε0 hε hγc hγc1 hβc1
 
 include C in
 /-- FC43's non-empty form at the chain itself. -/
@@ -73,8 +72,10 @@ theorem fc43_row_chain_OWF (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
     (hθ : θ < 1 / 100) :
     type_of% (fc43_row_of_nonempty_OWF ⟨C⟩ hβ2 hγ hd hK hn hμ hτ hσc hb hc hC hε0 hε hγc hγc1
       hβc1 hrd hrd4 hrdc hprem hθ) :=
-  fc43_row_of_nonempty_OWF ⟨C⟩ hβ2 hγ hd hK hn hμ hτ hσc hb hc hC hε0 hε hγc hγc1 hβc1 hrd hrd4
-    hrdc hprem hθ
+  by
+    obtain ⟨Bs, WF⟩ :=
+      C.exists_boundaryGaf02BasesV2b_OWF hβ2 hγ hd hK hn hμ hτ hσc hb hc hC hε0 hε hγc hγc1 hβc1
+    exact ⟨C, Bs, WF, C.fc43_row_V2b_BGR WF hrd hrd4 hrdc hprem hθ⟩
 
 end BoundaryGaf02ChainE
 

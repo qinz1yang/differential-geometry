@@ -24,35 +24,36 @@ theorem exists_inward_localFlow_of_one_sided
         ∀ z ∈ U, 0 ≤ z.2 → ∀ t ∈ Ico 0 ε,
           Φ (z, t) ∈ V ×ˢ Icc 0 ρ ∧ z.2 ≤ (Φ (z, t)).2 ∧
           HasDerivAt (fun s ↦ Φ (z, s)) (v (Φ (z, t))) t := by
+  have hvc : ContDiffOn ℝ ∞ (fun z : ℝ × E ↦ v (z.2, z.1)) (Icc 0 ρ ×ˢ V) :=
+    hv.comp (contDiffOn_snd.prodMk contDiffOn_fst) (fun z hz ↦ ⟨hz.2, hz.1⟩)
   obtain ⟨gext, W₀, hW₀, hgext, hext⟩ := DifferentialGeometry.Analysis.borel_interval_extend_param
-    (fun t x ↦ v (x, t)) ρ hρ V p (by simpa only [hV.interior_eq] using hp)
-    (hv.comp (contDiffOn_snd.prodMk contDiffOn_fst) (fun z hz ↦ ⟨hz.2, hz.1⟩))
+    (fun t x ↦ v (x, t)) ρ hρ V p (by simpa only [hV.interior_eq] using hp) hvc
   obtain ⟨W, hWW₀, hW, hpW⟩ := mem_nhds_iff.mp hW₀
   let g : E × ℝ → E × ℝ := fun z ↦ gext z.2 z.1
   let D := (W ∩ V) ×ˢ (univ : Set ℝ)
   have hD : IsOpen D := (hW.inter hV).prod isOpen_univ
+  have hswap : ContDiffOn ℝ ∞ (fun z : E × ℝ ↦ (z.2, z.1)) D :=
+    contDiffOn_snd.prodMk contDiffOn_fst
   have hg : ContDiffOn ℝ ∞ g D :=
-    hgext.comp (contDiffOn_snd.prodMk contDiffOn_fst)
-      (fun z hz ↦ ⟨mem_univ _, hWW₀ hz.1.1⟩)
+    hgext.comp hswap (fun z hz ↦ ⟨mem_univ _, hWW₀ hz.1.1⟩)
   have hgeq : ∀ z ∈ D, z.2 ∈ Icc 0 ρ → g z = v z :=
     fun z hz hr ↦ hext z.2 hr z.1 (hWW₀ hz.1.1)
   let Ω := D ∩ {z | 0 < (g z).2} ∩ {z : E × ℝ | z.2 < ρ}
-  have hΩ : IsOpen Ω := by
-    exact (hg.continuousOn.snd.isOpen_inter_preimage hD isOpen_Ioi).inter
+  have hΩ : IsOpen Ω :=
+    (hg.continuousOn.snd.isOpen_inter_preimage hD isOpen_Ioi).inter
       (isOpen_lt continuous_snd continuous_const)
   have hpD : (p, (0 : ℝ)) ∈ D := ⟨⟨hpW, hp⟩, mem_univ _⟩
   have hpΩ : (p, (0 : ℝ)) ∈ Ω := by
     refine ⟨⟨hpD, ?_⟩, hρ⟩
     change 0 < (g (p, 0)).2
-    rw [hgeq _ hpD ⟨le_rfl, hρ.le⟩]
+    rw [hgeq (p, 0) hpD ⟨le_rfl, hρ.le⟩]
     exact hinward
   obtain ⟨ε, hε, hflow⟩ := DifferentialGeometry.Analysis.ODE.Flow.exists_flow_on hΩ
     (hg.mono (fun _ hz ↦ hz.1.1)) isCompact_singleton (singleton_subset_iff.mpr hpΩ)
   obtain ⟨U, hU, hpU, Φ, hΦzero, hΦ, hΦderiv, hΦΩ⟩ := hflow (p, 0) (mem_singleton _)
   have hnormal : ∀ z ∈ U, ∀ t ∈ Ioo (-ε) ε,
-      HasDerivAt (fun s ↦ (Φ (z, s)).2) (g (Φ (z, t))).2 t := by
-    intro z hz t ht
-    exact (ContinuousLinearMap.snd ℝ E ℝ).hasFDerivAt.comp_hasDerivAt t (hΦderiv z hz t ht)
+      HasDerivAt (fun s ↦ (Φ (z, s)).2) (g (Φ (z, t))).2 t :=
+    fun z hz t ht ↦ (ContinuousLinearMap.snd ℝ E ℝ).hasFDerivAt.comp_hasDerivAt t (hΦderiv z hz t ht)
   have hmono : ∀ z ∈ U, StrictMonoOn (fun t ↦ (Φ (z, t)).2) (Ioo (-ε) ε) := by
     intro z hz
     apply strictMonoOn_of_deriv_pos (convex_Ioo _ _)
@@ -64,14 +65,16 @@ theorem exists_inward_localFlow_of_one_sided
       exact (hΦΩ ⟨hz, ht⟩).1.2
   refine ⟨ε, hε, U, hU, hpU, Φ, hΦzero, hΦ, hmono, ?_⟩
   intro z hz hzpos t ht
-  have ht' : t ∈ Ioo (-ε) ε := ⟨by linarith [ht.1], ht.2⟩
+  have ht' : t ∈ Ioo (-ε) ε := ⟨by linarith only [ht.1, hε], ht.2⟩
   have h0 : (0 : ℝ) ∈ Ioo (-ε) ε := ⟨neg_neg_of_pos hε, hε⟩
+  have hzΩ : Φ (z, t) ∈ Ω := hΦΩ ⟨hz, ht'⟩
   have hle : z.2 ≤ (Φ (z, t)).2 := by
-    simpa only [hΦzero z hz] using (hmono z hz).monotoneOn h0 ht' ht.1
-  have hr : (Φ (z, t)).2 ∈ Icc 0 ρ :=
-    ⟨hzpos.trans hle, (hΦΩ ⟨hz, ht'⟩).2.le⟩
-  refine ⟨⟨(hΦΩ ⟨hz, ht'⟩).1.1.1.2, hr⟩, hle, ?_⟩
-  rw [← hgeq _ (hΦΩ ⟨hz, ht'⟩).1.1 hr]
+    have h := (hmono z hz).monotoneOn h0 ht' ht.1
+    rw [hΦzero z hz] at h
+    exact h
+  have hr : (Φ (z, t)).2 ∈ Icc 0 ρ := ⟨hzpos.trans hle, hzΩ.2.le⟩
+  refine ⟨⟨hzΩ.1.1.1.2, hr⟩, hle, ?_⟩
+  rw [← hgeq _ hzΩ.1.1 hr]
   exact hΦderiv z hz t ht'
 
 theorem exists_inward_flow_coordinates_of_one_sided
@@ -95,38 +98,51 @@ theorem exists_inward_flow_coordinates_of_one_sided
   have h0 : (0 : ℝ) ∈ Ioo (-ε) ε := ⟨neg_neg_of_pos hε, hε⟩
   have hpD : (p, (0 : ℝ)) ∈ D := ⟨hpU, mem_univ _, h0⟩
   let f : E × ℝ → E × ℝ := fun z ↦ Φ ((z.1, 0), z.2)
+  have hmap : ContDiffOn ℝ ∞ (fun z : E × ℝ ↦ ((z.1, (0 : ℝ)), z.2)) D :=
+    (contDiffOn_fst.prodMk contDiffOn_const).prodMk contDiffOn_snd
   have hf : ContDiffOn ℝ ∞ f D :=
-    hΦ.comp ((contDiffOn_fst.prodMk contDiffOn_const).prodMk contDiffOn_snd)
-      (fun z hz ↦ ⟨hz.1, hz.2.2⟩)
+    hΦ.comp hmap (fun z hz ↦ ⟨hz.1, hz.2.2⟩)
   have hfzero : ∀ x, (x, 0) ∈ D → f (x, 0) = (x, 0) :=
     fun x hx ↦ hzero (x, 0) hx.1
   have hd : HasDerivAt (fun t ↦ f (p, t)) (v (p, 0)) 0 := by
     have h := (hflow (p, 0) hpU le_rfl 0 ⟨le_rfl, hε⟩).2.2
-    simpa only [hzero _ hpU] using h
+    rw [hzero (p, 0) hpU] at h
+    exact h
   obtain ⟨e, hpe, heD, he, heinv, heq⟩ := exists_localInverse_of_transverse_zeroSlice
     hf hD hpD hfzero (by rw [hd.deriv]; exact ne_of_gt hinward)
   have hnonneg : ∀ z ∈ e.source, 0 ≤ (e z).2 ↔ 0 ≤ z.2 := by
     intro z hz
-    have h := (hmono (z.1, 0) (heD hz).1).le_iff_le h0 (heD hz).2.2
-    simpa only [hzero _ (heD hz).1, heq, f] using h
+    have hDz : z ∈ D := heD hz
+    have h := (hmono (z.1, 0) hDz.1).le_iff_le h0 hDz.2.2
+    rw [hzero (z.1, 0) hDz.1] at h
+    rw [heq z]
+    change 0 ≤ (Φ ((z.1, 0), z.2)).2 ↔ 0 ≤ z.2
+    exact h
   have hezero : ∀ z ∈ e.source, (e z).2 = 0 ↔ z.2 = 0 := by
     intro z hz
+    have hDz : z ∈ D := heD hz
     constructor
     · intro hez
       have h : (Φ ((z.1, 0), z.2)).2 = (Φ ((z.1, 0), 0)).2 := by
-        simpa only [hzero _ (heD hz).1, heq, f] using hez
-      exact (hmono (z.1, 0) (heD hz).1).injOn (heD hz).2.2 h0 h
+        rw [hzero (z.1, 0) hDz.1]
+        change (f z).2 = (0 : ℝ)
+        rw [← heq]
+        exact hez
+      exact (hmono (z.1, 0) hDz.1).injOn hDz.2.2 h0 h
     · intro hzr
       rw [heq]
       change (Φ ((z.1, 0), z.2)).2 = 0
-      rw [hzr, hzero _ (heD hz).1]
+      rw [hzr, hzero _ hDz.1]
   refine ⟨e, hpe, he, heinv, ?_, hnonneg, hezero, ?_⟩
   · intro x hx
     exact (heq _).trans (hfzero x (heD hx))
   · intro z hz hzr
-    have h := hflow (z.1, 0) (heD hz).1 le_rfl z.2 ⟨hzr, (heD hz).2.2.2⟩
+    have hDz : z ∈ D := heD hz
+    have h := hflow (z.1, 0) hDz.1 le_rfl z.2 ⟨hzr, hDz.2.2.2⟩
     refine ⟨?_, ?_⟩
-    · simpa only [heq, f] using h.1
+    · rw [heq]
+      change Φ ((z.1, 0), z.2) ∈ V ×ˢ Icc 0 ρ
+      exact h.1
     · simpa only [heq, f] using h.2.2
 
 end DifferentialGeometry.Analysis

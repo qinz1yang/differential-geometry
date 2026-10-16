@@ -148,9 +148,12 @@ private theorem pair_eq_zero_on_half_ball_of_dbar_bound
     intro φ hφ hc hs
     have hφc : ContDiff ℝ 1 (fun z => (φ z : ℂ)) :=
       (Complex.ofRealCLM.contDiff.comp hφ).of_le (by simp)
-    have hh := hintegral (fun z => (φ z : ℂ)) hφc
-      (hc.comp_left Complex.ofReal_zero)
-      ((tsupport_comp_subset Complex.ofReal_zero φ).trans hs)
+    have hcs : HasCompactSupport (fun z => (φ z : ℂ)) := by
+      simpa only [Function.comp_def] using hc.comp_left Complex.ofReal_zero
+    have hts : tsupport (fun z => (φ z : ℂ)) ⊆ ball a (R / 2) := by
+      simpa only [Function.comp_def] using
+        (tsupport_comp_subset Complex.ofReal_zero φ).trans hs
+    have hh := hintegral (fun z => (φ z : ℂ)) hφc hcs hts
     have heq (z : ℂ) := complexDbar_ofReal (hφ.differentiable (by simp) z)
     simpa only [heq] using hh
   have hHzero : H =ᶠ[𝓝 b] 0 := by

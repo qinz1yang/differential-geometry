@@ -112,7 +112,8 @@ theorem eventually_fdc01_C14Z_FDC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
                 P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k)))
                 ((gafStageQ P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero
                   1).starProjection (Ĉ.toChain.E q)) := by
-  obtain ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, htail⟩ := eventually_fdc01_efree_C14Z_FDC hΔ hβ₂ hβ₂1 hΛ₀
+  have hbase := eventually_fdc01_efree_C14Z_FDC hΔ hβ₂ hβ₂1 hΛ₀
+  obtain ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, htail⟩ := hbase
   refine ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, ?_⟩
   intro w hw hww hwc Y mY _ _ _ gY hmY α hα hstand
   filter_upwards [htail w hw hww hwc Y gY hmY α hα hstand] with n hn
@@ -132,8 +133,7 @@ theorem eventually_fdc01_C14Z_FDC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
   have H2 := H.2.2
   clear H hn hstand hwin
   obtain ⟨k, hk, hlist, hqk, hηk, hζ⟩ := H2
-  obtain ⟨kk, rfl⟩ : ∃ kk : P.toLocalChartPackets.edge.finite_centres.toFinset, kk.1 = k :=
-    ⟨⟨k, (Set.Finite.mem_toFinset _).mpr hk⟩, rfl⟩
+  let kk : P.toLocalChartPackets.edge.finite_centres.toFinset := ⟨k, (Set.Finite.mem_toFinset _).mpr hk⟩
   exact ⟨kk, hlist, hηk, hζ, Ĉ.fdc01_base_clauses_FDC hΔ kk hζ hqk hηk htq⟩
 
 private theorem fdc02_compact_pointwise_image {X Z : Type*}
@@ -228,7 +228,8 @@ theorem eventually_fdc02_C14Z_FDC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
               ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily
                   P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E x)‖ <
                 4 * Δ * ρY k.1})) := by
-  obtain ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, htail⟩ := eventually_fdc02_compact_C14Z_FDC hΔ hβ₂ hβ₂1 hΛ₀
+  have hbase := eventually_fdc02_compact_C14Z_FDC hΔ hβ₂ hβ₂1 hΛ₀
+  obtain ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, htail⟩ := hbase
   refine ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, ?_⟩
   intro w hw hww hwc Y _ _ _ _ gY hmY α hα hstand
   refine (htail w hw hww hwc Y gY hmY α hα hstand).mono ?_

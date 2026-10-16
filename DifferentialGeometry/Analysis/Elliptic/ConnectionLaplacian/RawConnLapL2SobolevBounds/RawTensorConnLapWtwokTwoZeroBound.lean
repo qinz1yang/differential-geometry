@@ -40,15 +40,8 @@ private lemma tensorChartComp_eq_zero_of_notMem_finset
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     tensorChartComp (I := I) (M := M) g r s S α Idx Jdx = (fun _ => (0 : ℝ)) := by
-  classical
-  funext y
-  by_cases hy : y ∈ chartTargetEuclid (I := I) (M := M) α
-  · rw [tensorChartComp_apply_of_mem (I := I) (M := M) g r s S α Idx Jdx hy]
-    unfold tensorChartComponentPou
-    rw [chartAtlasPOU_weight_zero_of_notMem (I := I) (M := M) hα _]
-    ring
-  · exact tensorChartComp_apply_of_notMem
-      (I := I) (M := M) g r s S α Idx Jdx hy
+  exact DifferentialGeometry.Analysis.Sobolev.Tensor.tensorChartComp_eq_zero_of_notMem_finset
+    (I := I) (M := M) g r s S hα Idx Jdx
 
 private lemma wtwokTwoNorm_zero_rawTensorConnLap_eq_finset_sum
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T : SmoothCcTensor g r s) :
@@ -61,29 +54,10 @@ private lemma wtwokTwoNorm_zero_rawTensorConnLap_eq_finset_sum
               (tensorChartComp (I := I) (M := M) g r s
                 (rawTensorConnLapSmooth (I := I) g r s T) α Idx Jdx)
               (chartTargetEuclid (I := I) (M := M) α) := by
-  classical
-  rw [wtwokTwoNorm_eq_tsum (I := I) (M := M) g 0
-    (rawTensorConnLapSmooth (I := I) g r s T)]
-  rw [show (2 * 0 : ℕ) = 0 from by norm_num]
-  rw [tsum_eq_sum
-    (s := chartAtlasPOUFinset (I := I) (M := M))
-    (f := fun α : M =>
-      ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-        ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) 0 2
-            (tensorChartComp (I := I) (M := M) g r s
-              (rawTensorConnLapSmooth (I := I) g r s T) α Idx Jdx)
-            (chartTargetEuclid (I := I) (M := M) α))]
-  intro α hα
-  refine Finset.sum_eq_zero ?_
-  intro Idx _
-  refine Finset.sum_eq_zero ?_
-  intro Jdx _
-  rw [tensorChartComp_eq_zero_of_notMem_finset
-    (I := I) (M := M) g r s (rawTensorConnLapSmooth (I := I) g r s T)
-    hα Idx Jdx]
-  exact wkpNorm_zero_fun_zero (d := Module.finrank ℝ E) (by norm_num)
-    (chartTargetEuclid_isOpen (I := I) (M := M) α)
+  simpa only [Nat.mul_zero] using
+    DifferentialGeometry.Analysis.Sobolev.Tensor.wtwokTwoNorm_eq_finset_sum
+      (I := I) (M := M) (r := r) (s := s) g 0
+      (rawTensorConnLapSmooth (I := I) g r s T)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 private lemma wkpNorm_zero_eq_eLpNorm

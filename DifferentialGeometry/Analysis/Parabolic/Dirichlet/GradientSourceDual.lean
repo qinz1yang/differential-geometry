@@ -126,6 +126,42 @@ local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
+private theorem cutoffMemLp
+    {d : ℕ} (T t₀ t₁ : ℝ)
+    (Ω Ω₀ : Set (EuclideanSpace ℝ (Fin d))) (Dreg : Set ℝ)
+    {r σ : ℝ × EuclideanSpace ℝ (Fin d) → ℝ}
+    {A : Fin d → Fin d → ℝ × EuclideanSpace ℝ (Fin d) → ℝ}
+    {η : EuclideanSpace ℝ (Fin d) → ℝ}
+    (hDreg : IsOpen Dreg) (hΩ : IsOpen Ω) (hΩ₀ : IsOpen Ω₀) (hΩ₀c : IsCompact (closure Ω₀))
+    (hΩ₀Ω : closure Ω₀ ⊆ Ω) (hreg : Icc (0 : ℝ) T ⊆ Dreg)
+    (hrall : ContDiffOn ℝ (⊤ : ℕ∞) r (Dreg ×ˢ Ω))
+    (hrne : ∀ p ∈ Dreg ×ˢ Ω, r p ≠ 0)
+    (hσall : ContDiffOn ℝ (⊤ : ℕ∞) σ (Dreg ×ˢ Ω))
+    (hηall : ContDiffOn ℝ (⊤ : ℕ∞) (fun p : ℝ × EuclideanSpace ℝ (Fin d) => η p.2) (Dreg ×ˢ Ω))
+    (hAall : ∀ i j, ContDiffOn ℝ (⊤ : ℕ∞) (A i j) (Dreg ×ˢ Ω)) :
+    MemLp (fun p => (r p)⁻¹) ∞ (((timeMeasure T).restrict (Icc t₀ t₁)).prod (volume.restrict Ω₀)) ∧
+      MemLp (fun p => fderiv ℝ r p (1, 0)) ∞ (((timeMeasure T).restrict (Icc t₀ t₁)).prod (volume.restrict Ω₀)) ∧
+      MemLp σ ∞ (((timeMeasure T).restrict (Icc t₀ t₁)).prod (volume.restrict Ω₀)) ∧
+      MemLp (fun p : ℝ × EuclideanSpace ℝ (Fin d) => η p.2) ∞ (((timeMeasure T).restrict (Icc t₀ t₁)).prod (volume.restrict Ω₀)) ∧
+      (∀ i j, MemLp (A i j) ∞ (((timeMeasure T).restrict (Icc t₀ t₁)).prod (volume.restrict Ω₀))) ∧
+      (∀ j, MemLp (fun p => fderiv ℝ (fun z : ℝ × EuclideanSpace ℝ (Fin d) => η z.2 / r z) p
+        (0, EuclideanSpace.single j 1)) ∞ (((timeMeasure T).restrict (Icc t₀ t₁)).prod (volume.restrict Ω₀))) := by
+  let ν := (((timeMeasure T).restrict (Icc t₀ t₁)).prod (volume.restrict Ω₀))
+  have hlift (f : ℝ × EuclideanSpace ℝ (Fin d) → ℝ)
+      (hc : ContinuousOn f (Dreg ×ˢ Ω)) : MemLp f ∞ ν := by
+    have hb := (hc.mono (prod_mono hreg hΩ₀Ω)).memLp_top_of_subset_isCompact
+      (isCompact_Icc.prod hΩ₀c) (measurableSet_Icc.prod hΩ₀.measurableSet)
+      (prod_mono Subset.rfl subset_closure) (μ := (volume : Measure ℝ).prod volume)
+    rw [← Measure.prod_restrict] at hb
+    exact hb.mono_measure (Measure.prod_mono Measure.restrict_le_self le_rfl)
+  exact ⟨hlift _ (hrall.inv hrne).continuousOn,
+    hlift _ ((hrall.fderiv_of_isOpen (m := (⊤ : ℕ∞)) (hDreg.prod hΩ) (by simp)).clm_apply
+      contDiffOn_const).continuousOn,
+    hlift _ hσall.continuousOn, hlift _ hηall.continuousOn,
+    fun i j => hlift _ (hAall i j).continuousOn,
+    fun j => hlift _ (((hηall.div hrall hrne).fderiv_of_isOpen (m := (⊤ : ℕ∞))
+      (hDreg.prod hΩ) (by simp)).clm_apply contDiffOn_const).continuousOn⟩
+
 theorem IsWeakEvolutionSolution.exists_lp_cutoff_gradient_source_dual
     {q : SmoothRiemannianMetric I_hs M}
     {D : RealTimeInterval}
@@ -207,16 +243,9 @@ theorem IsWeakEvolutionSolution.exists_lp_cutoff_gradient_source_dual
                 (hΩ₀Ω.trans (subset_closure.trans hΩs)) j v p.2 ∂ν := by
   intro μ ν ρ σ r A U V
   classical
-  refine Exists.imp ?_
-    (hu.exists_lp_weak_gradient_equation_fixed_density hXcont hacont α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω)
-  intro R hRH
-  refine Exists.imp ?_ hRH
-  intro H hHF
-  refine Exists.imp ?_ hHF
-  intro F hprops
-  refine And.imp_right (And.imp_right (And.imp_right (And.imp_right ?_))) hprops
-  intro hfixed
-  refine ⟨hfixed, ?_⟩
+  obtain ⟨R, H, F, hprops⟩ :=
+    hu.exists_lp_weak_gradient_equation_fixed_density hXcont hacont α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω
+  refine ⟨R, H, F, hprops.1, hprops.2.1, hprops.2.2.1, hprops.2.2.2.1, hprops.2.2.2.2, ?_⟩
   intro C Q B
   have hsub : Ω₀ ⊆ Ω := subset_closure.trans hΩ₀Ω
   have hchart : Ω ⊆ MetricExtension.chartTargetEuclid (I := I_hs) α :=
@@ -238,27 +267,23 @@ theorem IsWeakEvolutionSolution.exists_lp_cutoff_gradient_source_dual
     (MetricExtension.densityOnEuclid_pos q α (hchart hp)).ne'
   have hρne (p : ℝ × EuStd) (hp : p.2 ∈ Ω) : ρ p ≠ 0 :=
     (MetricExtension.densityOnEuclid_pos (G.metric p.1) α (hchart hp)).ne'
-  have hrall : ContDiffOn ℝ (⊤ : ℕ∞) r (D.regular ×ˢ Ω) :=
-    hρall.div hσall (fun p hp => hσne p hp.2)
-  have hrne (p : ℝ × EuStd) (hp : p ∈ D.regular ×ˢ Ω) : r p ≠ 0 :=
-    div_ne_zero (hρne p hp.2) (hσne p hp.2)
   have hAall (i j) : ContDiffOn ℝ (⊤ : ℕ∞) (A i j) (D.regular ×ˢ Ω) :=
     MetricExtension.weightedInvGramOnEuclid_family_contDiffOn hG Subset.rfl α
       (subset_closure.trans hΩs) i j
   have hηall : ContDiffOn ℝ (⊤ : ℕ∞) (fun p : ℝ × EuStd => η p.2) (D.regular ×ˢ Ω) :=
     (hη.comp contDiff_snd).contDiffOn
-  have hlift (f : ℝ × EuStd → ℝ) (hc : ContinuousOn f (D.regular ×ˢ Ω)) : MemLp f ∞ ν := by
-    have hb := (hc.mono (prod_mono hreg hΩ₀Ω)).memLp_top_of_subset_isCompact
-      (isCompact_Icc.prod hΩ₀c) (measurableSet_Icc.prod hΩ₀.measurableSet)
-      (prod_mono Subset.rfl subset_closure) (μ := (volume : Measure ℝ).prod volume)
-    rw [← Measure.prod_restrict] at hb
-    exact hb.mono_measure (Measure.prod_mono Measure.restrict_le_self le_rfl)
-  have hrinv : MemLp (fun p => (r p)⁻¹) ∞ ν := hlift _ (hrall.inv hrne).continuousOn
-  have hrt : MemLp (fun p => fderiv ℝ r p (1, 0)) ∞ ν :=
-    hlift _ ((hrall.fderiv_of_isOpen (m := (⊤ : ℕ∞)) (D.regular_isOpen.prod hΩ) (by simp)).clm_apply contDiffOn_const).continuousOn
-  have hσmem : MemLp σ ∞ ν := hlift _ hσall.continuousOn
-  have hηmem : MemLp (fun p : ℝ × EuStd => η p.2) ∞ ν := hlift _ hηall.continuousOn
-  have hAmem (i j) : MemLp (A i j) ∞ ν := hlift _ (hAall i j).continuousOn
+  have hrall : ContDiffOn ℝ (⊤ : ℕ∞) r (D.regular ×ˢ Ω) :=
+    hρall.div hσall (fun p hp => hσne p hp.2)
+  have hrne (p : ℝ × EuStd) (hp : p ∈ D.regular ×ˢ Ω) : r p ≠ 0 :=
+    div_ne_zero (hρne p hp.2) (hσne p hp.2)
+  have hfacts := cutoffMemLp T t₀ t₁ Ω Ω₀ D.regular D.regular_isOpen hΩ hΩ₀ hΩ₀c hΩ₀Ω
+    hreg hrall hrne hσall hηall hAall
+  have hrinv := hfacts.1
+  have hrt := hfacts.2.1
+  have hσmem := hfacts.2.2.1
+  have hηmem := hfacts.2.2.2.1
+  have hAmem := hfacts.2.2.2.2.1
+  have hdηr := hfacts.2.2.2.2.2
   have hC (k) : MemLp (C k) 2 ν :=
     (hrinv.fun_mul (r := 2) (Lp.memLp (F k))).sub
       ((hrinv.fun_mul (r := ∞) hrt).fun_mul (r := 2)
@@ -266,13 +291,9 @@ theorem IsWeakEvolutionSolution.exists_lp_cutoff_gradient_source_dual
   have hQ (k j) : MemLp (Q k j) 2 ν := by
     apply memLp_finsetSum
     intro i _
-    convert (Lp.memLp (H k i)).mul (r := 2) ((hAmem i j).mul (r := ∞) (hrinv.mul (r := ∞) hηmem)) using 1
-    ext p
-    simp [div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm]
-  have hdηr (j) : MemLp (fun p => fderiv ℝ (fun z : ℝ × EuStd => η z.2 / r z) p
-      (0, EuclideanSpace.single j 1)) ∞ ν :=
-    hlift _ (((hηall.div hrall hrne).fderiv_of_isOpen (m := (⊤ : ℕ∞)) (D.regular_isOpen.prod hΩ)
-      (by simp)).clm_apply contDiffOn_const).continuousOn
+    simpa only [div_eq_mul_inv] using
+      ((hηmem.fun_mul (r := ∞) hrinv).fun_mul (r := ∞) (hAmem i j)).fun_mul
+        (r := 2) (Lp.memLp (H k i))
   have hB (k) : MemLp (B k) 2 ν := by
     apply (hηmem.fun_mul (r := 2) (hC k)).sub
     apply memLp_finsetSum
@@ -417,10 +438,9 @@ private theorem integral_cutoff_matrix_weak_equation
   have hQ (j) : MemLp (fun p => ∑ i, (η p.2 / r p) * A i j p * H i p) 2 ν := by
     apply memLp_finsetSum
     intro i _
-    convert ((hηmem.fun_mul (r := ∞) hrinv).fun_mul (r := ∞) (hAmem i j)).fun_mul
-      (r := 2) (Lp.memLp (H i)) using 1
-    ext p
-    simp only [div_eq_mul_inv]
+    simpa only [div_eq_mul_inv] using
+      ((hηmem.fun_mul (r := ∞) hrinv).fun_mul (r := ∞) (hAmem i j)).fun_mul
+        (r := 2) (Lp.memLp (H i))
   have hB : MemLp (fun p => η p.2 * C p - ∑ i, ∑ j, A i j p * H i p *
       fderiv ℝ (fun z => η z.2 / r z) p (0, EuclideanSpace.single j 1)) 2 ν := by
     apply (hηmem.fun_mul (r := 2) hC).sub
@@ -518,20 +538,14 @@ theorem IsWeakEvolutionSolution.exists_lp_cutoff_gradient_weak_equation
                 (hΩ₀Ω.trans (subset_closure.trans hΩs)) j v p.2 ∂ν := by
   intro μ ν ρ σ r A U V
   classical
-  refine Exists.imp ?_
-    (hu.exists_lp_cutoff_gradient_source_dual hXcont hacont α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω hη)
-  intro R hRH
-  refine Exists.imp ?_ hRH
-  intro H hHF
-  refine Exists.imp ?_ hHF
-  intro F hprops
-  refine And.imp_right (And.imp_right (And.imp_right (And.imp_right ?_))) hprops
-  intro hfixed_source
-  refine ⟨hfixed_source.1, ?_⟩
+  obtain ⟨R, H, F, hprops⟩ :=
+    hu.exists_lp_cutoff_gradient_source_dual hXcont hacont α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω hη
+  refine ⟨R, H, F, hprops.1, hprops.2.1, hprops.2.2.1, hprops.2.2.2.1, hprops.2.2.2.2.1, ?_⟩
   intro C Q B
-  refine And.imp_right (And.imp_right ?_) hfixed_source.2
-  intro hdual
-  have hfixed := hfixed_source.1
+  have hfixed := hprops.2.2.2.2.1
+  have hQmem := hprops.2.2.2.2.2.1
+  have hBmem := hprops.2.2.2.2.2.2.1
+  have hdual := hprops.2.2.2.2.2.2.2
   have hsub : Ω₀ ⊆ Ω := subset_closure.trans hΩ₀Ω
   have hchart : Ω ⊆ MetricExtension.chartTargetEuclid (I := I_hs) α :=
     subset_closure.trans (hΩs.trans (image_mono interior_subset))
@@ -547,37 +561,30 @@ theorem IsWeakEvolutionSolution.exists_lp_cutoff_gradient_weak_equation
     (MetricExtension.densityOnEuclid_pos q α (hchart hp)).ne'
   have hρne (p : ℝ × EuStd) (hp : p.2 ∈ Ω) : ρ p ≠ 0 :=
     (MetricExtension.densityOnEuclid_pos (G.metric p.1) α (hchart hp)).ne'
-  have hrall : ContDiffOn ℝ (⊤ : ℕ∞) r (D.regular ×ˢ Ω) :=
-    hρall.div hσall (fun p hp => hσne p hp.2)
-  have hrne (p : ℝ × EuStd) (hp : p ∈ D.regular ×ˢ Ω) : r p ≠ 0 :=
-    div_ne_zero (hρne p hp.2) (hσne p hp.2)
   have hAall (i j) : ContDiffOn ℝ (⊤ : ℕ∞) (A i j) (D.regular ×ˢ Ω) :=
     MetricExtension.weightedInvGramOnEuclid_family_contDiffOn hG Subset.rfl α
       (subset_closure.trans hΩs) i j
   have hηall : ContDiffOn ℝ (⊤ : ℕ∞) (fun p : ℝ × EuStd => η p.2) (D.regular ×ˢ Ω) :=
     (hη.comp contDiff_snd).contDiffOn
-  have hlift (f : ℝ × EuStd → ℝ) (hc : ContinuousOn f (D.regular ×ˢ Ω)) : MemLp f ∞ ν := by
-    have hb := (hc.mono (prod_mono hreg hΩ₀Ω)).memLp_top_of_subset_isCompact
-      (isCompact_Icc.prod hΩ₀c) (measurableSet_Icc.prod hΩ₀.measurableSet)
-      (prod_mono Subset.rfl subset_closure) (μ := (volume : Measure ℝ).prod volume)
-    rw [← Measure.prod_restrict] at hb
-    exact hb.mono_measure (Measure.prod_mono Measure.restrict_le_self le_rfl)
-  have hAmem (i j) : MemLp (A i j) ∞ ν := hlift _ (hAall i j).continuousOn
-  have hdηr (j) : MemLp (fun p => fderiv ℝ (fun z : ℝ × EuStd => η z.2 / r z) p
-      (0, EuclideanSpace.single j 1)) ∞ ν :=
-    hlift _ (((hηall.div hrall hrne).fderiv_of_isOpen (m := (⊤ : ℕ∞)) (D.regular_isOpen.prod hΩ)
-      (by simp)).clm_apply contDiffOn_const).continuousOn
-  refine ⟨?_, hdual⟩
-  · intro k φ hφ hφc hφs
-    let : IsFiniteMeasure (volume.restrict Ω₀) := by
-      refine ⟨?_⟩
-      rw [Measure.restrict_apply MeasurableSet.univ, univ_inter]
-      exact (measure_mono subset_closure).trans_lt hΩ₀c.measure_lt_top
-    have hSsub : Ioo t₀ t₁ ×ˢ Ω₀ ⊆ D.regular ×ˢ Ω := by
-      intro p hp
-      exact ⟨hreg ⟨ht₀.le.trans hp.1.1.le, hp.1.2.le.trans ht₁.le⟩, hsub hp.2⟩
-    exact integral_cutoff_matrix_weak_equation_of_memLp hΩ₀ hη (hrall.mono hSsub)
-      (fun p hp => hrne p (hSsub hp)) hAmem hdηr
-      (hfixed_source.2.1 k) (hfixed_source.2.2.1 k) (hfixed k) φ hφ hφc hφs
+  have hrall : ContDiffOn ℝ (⊤ : ℕ∞) r (D.regular ×ˢ Ω) :=
+    hρall.div hσall (fun p hp => hσne p hp.2)
+  have hrne (p : ℝ × EuStd) (hp : p ∈ D.regular ×ˢ Ω) : r p ≠ 0 :=
+    div_ne_zero (hρne p hp.2) (hσne p hp.2)
+  have hfacts := cutoffMemLp T t₀ t₁ Ω Ω₀ D.regular D.regular_isOpen hΩ hΩ₀ hΩ₀c hΩ₀Ω
+    hreg hrall hrne hσall hηall hAall
+  have hAmem := hfacts.2.2.2.2.1
+  have hdηr := hfacts.2.2.2.2.2
+  refine ⟨hQmem, hBmem, ?_, hdual⟩
+  intro k φ hφ hφc hφs
+  let : IsFiniteMeasure (volume.restrict Ω₀) := by
+    refine ⟨?_⟩
+    rw [Measure.restrict_apply MeasurableSet.univ, univ_inter]
+    exact (measure_mono subset_closure).trans_lt hΩ₀c.measure_lt_top
+  have hSsub : Ioo t₀ t₁ ×ˢ Ω₀ ⊆ D.regular ×ˢ Ω := by
+    intro p hp
+    exact ⟨hreg ⟨ht₀.le.trans hp.1.1.le, hp.1.2.le.trans ht₁.le⟩, hsub hp.2⟩
+  exact integral_cutoff_matrix_weak_equation_of_memLp hΩ₀ hη (hrall.mono hSsub)
+    (fun p hp => hrne p (hSsub hp)) hAmem hdηr
+    (hQmem k) (hBmem k) (hfixed k) φ hφ hφc hφs
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

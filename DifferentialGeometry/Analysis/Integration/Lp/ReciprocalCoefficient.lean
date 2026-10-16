@@ -20,7 +20,7 @@ private theorem norm_top_le_of_ae_bound {X : Type*} [MeasurableSpace X] {μ : Me
 private theorem abs_inv_sub_one_le {c x A : ℝ} (hc : 0 < c) (hx : c ≤ x)
     (hA : |x - 1| ≤ A) : |x⁻¹ - 1| ≤ A / c := by
   have hx0 : 0 < x := hc.trans_le hx
-  have he : x⁻¹ - 1 = (1 - x) / x := by field_simp
+  have he : x⁻¹ - 1 = (1 - x) / x := by simp only [sub_div, div_self hx0.ne', one_div]
   rw [he, abs_div, abs_of_pos hx0, abs_sub_comm]
   exact (div_le_div_of_nonneg_left (abs_nonneg _) hc hx).trans
     ((div_le_div_iff_of_pos_right hc).mpr hA)

@@ -51,13 +51,18 @@ theorem lintegral_redDensity_le_gaussianTail
   let μ : Measure M := riemannianVolumeMeasure (I := I) (M := M)
     (S.base.metric (T - tau))
   let G : M → ℝ := fun y => Real.exp (-decay * rho y ^ 2)
+  change ∫⁻ y in tail, ENNReal.ofReal (redDensity S T x y tau) ∂μ ≤
+    ENNReal.ofReal A *
+      (((volume : Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).toSphere univ *
+        ENNReal.ofReal ((Module.finrank ℝ E : ℝ)⁻¹)) *
+        gaussianTail (Module.finrank ℝ E) decay N)
   have hpoint : ∀ᵐ y ∂μ.restrict tail, redDensity S T x y tau ≤ A * G y := by
     filter_upwards [hquad] with y hy
     dsimp only [A, G]
     rw [← Real.exp_add, redDensity]
     apply Real.exp_le_exp.mpr
     change decay * rho y ^ 2 - C ≤ redLength S T x y tau at hy
-    linarith
+    linarith only [hy]
   have hfactor : (∫⁻ y in tail, ENNReal.ofReal (A * G y) ∂μ) =
       ENNReal.ofReal A * (∫⁻ y in tail, ENNReal.ofReal (G y) ∂μ) := by
     calc

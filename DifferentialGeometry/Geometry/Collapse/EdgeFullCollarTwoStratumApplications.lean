@@ -135,20 +135,24 @@ theorem edge_full_collar_band_two_stratum :
           (βs 3) →
         @HasEuclideanSplitting.{uM, uS} M (mM.rescale (ρ x)⁻¹ (inv_pos.mpr (hρpos x))) x 2
           (βs 2) ∧ ∀ k : Fin 4, k ≠ 2 → x ∉ scaledSplittingStratum.{uM, uS} ρ hρpos βs k := by
-  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hX⟩ :=
+  have hparams :=
     exists_edge_full_collar_parameters_two_stratum.{uE, uH, uM, uY, uS} (β := 1 / 10000000)
       (γ := 1 / 1000) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hX⟩ := hparams
   refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun Δ hΔ => ?_⟩
-  obtain ⟨τ₀, hτ₀, κ₀, hκ₀, b₀, hb₀, hXΔ⟩ := hX Δ hΔ
+  have hXΔ' := hX Δ hΔ
+  obtain ⟨τ₀, hτ₀, κ₀, hκ₀, b₀, hb₀, hXΔ⟩ := hXΔ'
   refine ⟨τ₀, hτ₀, κ₀, hκ₀, b₀, hb₀, ?_⟩
   intro σ ε μ τ κ b Λ hσ hσσ₀ hε hε1 hμ hττ₀ hκ hκκ₀ hb hbb₀ hlam hbudget
     E _ _ _ _ H _ I _ M mM _ _ _ _ _ _ _ g hEnorm Y _ p y₀ α Q A ρ F f O
     hsecκ hsecb hA hQp hdist hheight hcover hpA hborder hbordercover hQα hρ hρp hρs
     hO hCO hFO hFL hval hFgrad hfs hfL hfval htest x hx hfx hη hη' hρpos βs hβs h3
-  obtain ⟨-, -, hstr, -⟩ := hXΔ σ ε μ τ κ b Λ hσ hσσ₀ hε hε1 hμ hττ₀ hκ hκκ₀ hb hbb₀ hlam
-    (by linarith) E H I M g hEnorm Y p y₀ α Q A ρ F f O hsecκ hsecb hA hQp hdist hheight hcover
+  have hstr' := hXΔ σ ε μ τ κ b Λ hσ hσσ₀ hε hε1 hμ hττ₀ hκ hκκ₀ hb hbb₀ hlam
+    (by rw [show (1 : ℝ) / 1000 / 1000 = 1 / 1000000 by norm_num]; exact hbudget)
+    E H I M g hEnorm Y p y₀ α Q A ρ F f O hsecκ hsecb hA hQp hdist hheight hcover
     hpA hborder hbordercover hQα hρ hρp hρs hO hCO hFO hFL hval hFgrad hfs hfL hfval htest x hx
     hfx hη hη'
+  obtain ⟨-, -, hstr, -⟩ := hstr'
   exact hasEuclideanSplitting_two_and_not_mem_of_mem_two (hstr hρpos βs hβs h3)
 
 /-- **LFR38's sentence for a finite family, consumed** (`γ = 1/1000`, `β₂ = 10⁻⁷`): at every centre,
@@ -218,18 +222,22 @@ theorem edge_family_band_two_stratum :
             (βs 3) →
           @HasEuclideanSplitting.{uM, uS} M (m.rescale (ρ x)⁻¹ (inv_pos.mpr (hρpos x))) x 2
             (βs 2) ∧ ∀ k : Fin 4, k ≠ 2 → x ∉ @scaledSplittingStratum.{uM, uS} M m ρ hρpos βs k) := by
-  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hfam⟩ :=
+  have hfam' :=
     exists_edge_full_collar_family_two_stratum.{uE, uH, uM, uY, uS} (β := 1 / 10000000)
       (γ := 1 / 1000) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hfam⟩ := hfam'
   refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun Δ hΔ => ?_⟩
-  obtain ⟨τ₀, hτ₀, κ₀, hκ₀, b₀, hb₀, hΔfam⟩ := hfam Δ hΔ
+  have hfamΔ' := hfam Δ hΔ
+  obtain ⟨τ₀, hτ₀, κ₀, hκ₀, b₀, hb₀, hΔfam⟩ := hfamΔ'
   refine ⟨τ₀, hτ₀, κ₀, hκ₀, b₀, hb₀, ?_⟩
   intro σ ε μ τ κ b Λ hσ hσσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ hκ hκκ₀ hb hbb₀ hlam hbudget
     E _ _ _ _ H _ I _ M m _ _ _ hM _ _ _ g hEnorm A P Q ρ hρpos hP hA hQp hdist hheight hcover
     hpA hborder hbordercover hsec hρ hρs
-  obtain ⟨F, hF0, hFL, hcent⟩ := hΔfam σ ε μ τ κ b Λ hσ hσσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ hκ hκκ₀ hb
-    hbb₀ hlam (by linarith) E H I M g hEnorm A P Q ρ hρpos hP hA hQp hdist hheight hcover hpA
+  have hcent' := hΔfam σ ε μ τ κ b Λ hσ hσσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ hκ hκκ₀ hb
+    hbb₀ hlam (by rw [show (1 : ℝ) / 1000 / 1000 = 1 / 1000000 by norm_num]; exact hbudget)
+    E H I M g hEnorm A P Q ρ hρpos hP hA hQp hdist hheight hcover hpA
     hborder hbordercover hsec hρ hρs
+  obtain ⟨F, hF0, hFL, hcent⟩ := hcent'
   refine ⟨F, hF0, hFL, fun p hp => ⟨(hcent p hp).1, ?_⟩⟩
   intro hmetric gR hnR Y _ y₀ α hsecb hQα f hfs hfL hfval htest x hx hfx hη hη' βs hβs h3
   obtain ⟨-, -, hstr, -⟩ :=

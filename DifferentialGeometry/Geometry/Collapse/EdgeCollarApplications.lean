@@ -36,7 +36,7 @@ theorem edgeBand_buffer_subset_of_band {Q : X → WithLp 2 (ℝ × ℝ)} {p : X}
     {x : X} (hx : x ∈ ball p (100 * Δ)) (hfx : |f x| ≤ 10 * Δ)
     (hη : Δ / 10 ≤ F x / ρ x) (hη' : F x / ρ x ≤ 10 * Δ) {y : X} (hy : dist x y < 303) :
     y ∈ ball p (16 * Δ) ∧ Δ / 25 ≤ infDist y A ∧ infDist y A ≤ 21 / 2 * Δ := by
-  obtain ⟨h15, hlo, hhi⟩ := edgeBand_mem_ball_and_infDist_window (by linarith) hτ hμ hΛ hQp hdist
+  obtain ⟨h15, hlo, hhi⟩ := edgeBand_mem_ball_and_infDist_window (by linarith only [hΔ]) hτ hμ hΛ hQp hdist
     hheight hpA hborder hρ hρp hF hf hx hfx hη hη'
   exact edgeBand_buffer_subset hΔ h15 hlo hhi hy
 
@@ -48,17 +48,15 @@ namespace DifferentialGeometry.Geometry.Comparison
 theorem identity_rank_two_and_opNorm :
     Function.Surjective (ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 2))) ∧
       ‖ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 2))‖ ≤ Real.sqrt 2 * 1 := by
-  have hA : ‖ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 2)) ∘L
-      adjoint (ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 2))) - 1‖ < (1 / 200) / 4 := by
+  let L : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 2) := ContinuousLinearMap.id ℝ _
+  refine ⟨surjective_of_gram_perturbation (γ := 1 / 200) (A := L) (B := L) (by norm_num) ?_ ?_,
+    opNorm_le_of_components zero_le_one (fun v => ?_) (fun v => ?_)⟩
+  · dsimp only [L]
     rw [adjoint_id, ContinuousLinearMap.id_comp, ← ContinuousLinearMap.one_def, sub_self,
       norm_zero]
     norm_num
-  have hB : ‖ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 2)) -
-      ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 2))‖ < (1 / 200) / 100 := by
-    rw [sub_self, norm_zero]
+  · rw [sub_self, norm_zero]
     norm_num
-  refine ⟨surjective_of_gram_perturbation (by norm_num) hA hB, opNorm_le_of_components zero_le_one
-    (fun v => ?_) (fun v => ?_)⟩
   · rw [one_mul, ContinuousLinearMap.id_apply, ← Real.norm_eq_abs]
     exact PiLp.norm_apply_le v 0
   · rw [one_mul, ContinuousLinearMap.id_apply, ← Real.norm_eq_abs]
@@ -75,7 +73,11 @@ theorem translate_identity_adapted_clauses (c : EuclideanSpace ℝ (Fin 2)) :
         100 * (1 / 200) := by
   intro J
   refine vector_adapted_metric_clauses_of_perturbation (χ := fun y => y) rfl
-    (fun y _ z _ => by nlinarith [dist_nonneg (x := y) (y := z)])
+    (fun y _ z _ => by
+      have h : (1 : ℝ) * dist y z ≤ (1 + 1 / 200 / 4) * dist y z :=
+        mul_le_mul_of_nonneg_right (by norm_num) (dist_nonneg (x := y) (y := z))
+      rw [one_mul] at h
+      exact h)
     (fun y hy => by rw [infDist_zero_of_mem hy]; norm_num)
     (fun w hw => by rw [image_id', infDist_zero_of_mem hw]; norm_num)
     (fun y _ z _ => by simp [J])

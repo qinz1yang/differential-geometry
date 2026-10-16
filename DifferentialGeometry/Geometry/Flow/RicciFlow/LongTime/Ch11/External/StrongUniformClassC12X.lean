@@ -96,14 +96,14 @@ theorem strong_necks_full_uniform_of_window_C12X (ε : ℝ) (hε : 0 < ε)
       hphi hτ
   obtain ⟨R0, m0, hR0, hC⟩ := hcore P₀ g₀ Ctime Cgrad
   obtain ⟨Rw, mw, hRw, hWw⟩ := hwin P₀ g₀ Ctime Cgrad Dcap θcap hDcap hθcap
-  set qh := max qcan q₀ with hqhdef
+  set qh := max qcan q₀
   have hqh : qcan ≤ qh := le_max_left _ _
   obtain ⟨δX, ρX, εX, hδX, hρX, hεX, hXp⟩ := hXq qh (le_max_right _ _)
   obtain ⟨δ0, ρ0, ε0, hδ0, hρ0, hε0, h0p⟩ := hC qh (hqcan.trans_le hqh)
   obtain ⟨δW, ρW, εW, hδW, hρW, hεW, hWp⟩ := hWw qh (hqcan.trans_le hqh)
   refine ⟨qh, min δX (min δ0 δW), min ρX (min ρ0 ρW), min εX (min ε0 εW), max Rw R0,
     max mcap (max m0 mw), hqh, lt_min hδX (lt_min hδ0 hδW), lt_min hρX (lt_min hρ0 hρW),
-    lt_min hεX (lt_min hε0 hεW), lt_max_of_lt_left (by linarith), ?_⟩
+    lt_min hεX (lt_min hε0 hεW), lt_max_of_lt_left (by linarith only [hDcap, hRw]), ?_⟩
   intro p₀ δbound ρbound hacc hrad hord hδb hρb H hH hpinch hcan hder hgrad hspat hnon
   have hRw' : Rw ≤ p₀.modelRadius := (le_max_left _ _).trans hrad
   have hR0' : R0 ≤ p₀.modelRadius := (le_max_right _ _).trans hrad
@@ -123,7 +123,7 @@ theorem strong_necks_full_uniform_of_window_C12X (ε : ℝ) (hε : 0 < ε)
       (H.toHistory.event j).incoming.SpatiallyCanonicalBefore ε C1s C2s qh (H.time j.succ) :=
     fun j y t ht hR => hspat j (Fin.castSucc_lt_last j) y t ht (hqh.trans_lt hR)
   obtain ⟨hXev, hXterm⟩ := hXp qh le_rfl (one_mul qh).ge p₀ δbound ρbound
-    (hacc.trans (min_le_left _ _)) ((show Dcap ≤ Rw by linarith).trans hRw')
+    (hacc.trans (min_le_left _ _)) ((show Dcap ≤ Rw by linarith only [hRw]).trans hRw')
     ((le_max_left _ _).trans hord) (hδb.trans (min_le_left _ _)) (hρb.trans (min_le_left _ _))
     H hH p records hrec hpinch
   have h0H := h0p p₀ δbound ρbound (hacc.trans ((min_le_right _ _).trans (min_le_left _ _))) hR0'
@@ -192,7 +192,7 @@ theorem strong_necks_full_uniform_of_window_C12X (ε : ℝ) (hε : 0 < ε)
       (fun y' t' ha _ _ hts hR' => hderq j y' t' ⟨ha, hts⟩ hR')
       (fun y' t' ha _ _ hts hR' => hgradq j y' t' ⟨ha, hts⟩ hR')
       (fun y' t' ha _ _ hts hR' hτ' => hcanq j y' t' ⟨ha, hts⟩ hR' hτ')
-    exact hwin' y t ht.1 le_rfl (by linarith) ht.2 hR hyng hcw
+    exact hwin' y t ht.1 le_rfl (by linarith only [hη]) ht.2 hR hyng hcw
   · have hcanG' : G.CanonicalBefore ε C1 C2 qh τmin s :=
       fun y t ht hR hτ' => hcanG y t ht (hqh.trans_lt hR) hτ'
     have hderG' : G.DerivativeBoundBefore Ctime qh s :=
@@ -212,7 +212,7 @@ theorem strong_necks_full_uniform_of_window_C12X (ε : ℝ) (hε : 0 < ε)
       (fun y' t' ha _ _ hts hR' => hderG' y' t' ⟨ha, hts⟩ hR')
       (fun y' t' ha _ _ hts hR' => hgradG' y' t' ⟨ha, hts⟩ hR')
       (fun y' t' ha _ _ hts hR' hτ' => hcanG' y' t' ⟨ha, hts⟩ hR' hτ')
-    exact hwin' y t ht.1 le_rfl (by linarith) ht.2 hR hyng hcw
+    exact hwin' y t ht.1 le_rfl (by linarith only [hη]) ht.2 hR hyng hcw
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 

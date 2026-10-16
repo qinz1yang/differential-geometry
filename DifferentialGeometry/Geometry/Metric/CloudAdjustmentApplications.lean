@@ -33,7 +33,7 @@ theorem perturbed_nearest_displacement
     have heq : fderiv ℝ P z - ContinuousLinearMap.id ℝ F =
         (fderiv ℝ P z - A) - (ContinuousLinearMap.id ℝ F - A) := by abel
     rw [heq]
-    exact (norm_sub_le _ _).trans (by linarith [hderiv z hz])
+    exact (norm_sub_le _ _).trans (by linarith only [hderiv z hz, hA])
   have hh := Convex.norm_image_sub_le_of_norm_fderiv_le hv hbound
     (convex_ball x r) (mem_ball_self hr) hy
   have ht := norm_sub_le (v y - v x) (-v x)
@@ -75,7 +75,7 @@ theorem projected_adjustment_lt_of_threshold
   have hDf : ‖fderiv ℝ f x‖ ≤ L + H₀ := by
     have ht := norm_sub_le (fderiv ℝ f x - fderiv ℝ f₀ x) (-(fderiv ℝ f₀ x))
     simp only [sub_neg_eq_add, sub_add_cancel, norm_neg] at ht
-    linarith
+    linarith only [ht, hpriorDeriv, hfirst]
   have hsplit :
       (fderiv ℝ P (Q (f x))).comp (Q.comp (fderiv ℝ f x)) -
         A.comp (Q.comp (fderiv ℝ f₀ x)) =
@@ -89,7 +89,7 @@ theorem projected_adjustment_lt_of_threshold
       (ContinuousLinearMap.id ℝ F - A)
     rw [sub_sub_cancel] at ht
     have hi : ‖ContinuousLinearMap.id ℝ F‖ ≤ 1 := ContinuousLinearMap.norm_id_le
-    linarith
+    linarith only [ht, hi, hA]
   dsimp only at hactual hbudget ⊢
   refine ⟨hactual.1.trans_lt (mul_lt_mul_of_pos_right hbudget.1 hρ),
     hactual.2.trans_lt hbudget.2.1, ?_⟩
@@ -119,11 +119,11 @@ theorem projected_adjustment_lt_of_threshold
       have hαbL := mul_nonneg hαb hL
       change 16 * α * (1 + b) * (1 + L) ≤ c at ht
       change H₀ ≤ α at hHα
-      nlinarith
+      nlinarith only [ht, hc, hc1, hb, hL, hHα, hα, hαb, hαL, hαbL, hstrong.1]
     have hm := mul_le_mul_of_nonneg_right hεα (add_nonneg hL hH)
     have hαL := mul_nonneg hstrong.1.le hL
     have hαH := mul_le_mul_of_nonneg_left hH1 hstrong.1.le
-    nlinarith [hstrong.2.2]
+    nlinarith only [hm, hαH, hαL, hstrong.1, hstrong.2.2, hH1, hHα, hL, hH, hεα, hε]
   exact (add_le_add hfirstTerm hsecondTerm).trans_lt hrank
 
 theorem projected_adjustment_lt_of_original_cloud
@@ -163,8 +163,8 @@ theorem projected_adjustment_lt_of_original_cloud
   have hvalue : ‖P (Q (f x)) - Q (f x)‖ ≤
       ((5 / 3 : ℝ) * ε * σ + (1 + ε) * E₀) * ρ := by
     have h1 := mul_le_mul_of_nonneg_left hradius hε
-    have h2 := mul_le_mul_of_nonneg_left hQerror (by linarith : 0 ≤ 1 + ε)
-    nlinarith
+    have h2 := mul_le_mul_of_nonneg_left hQerror (by linarith only [hε] : 0 ≤ 1 + ε)
+    nlinarith only [hdisplacement, h1, h2]
   exact projected_adjustment_lt_of_threshold Q J A hQ hJ hA hf hψ (hP _ hy)
     hc hc1 hμ hb hL hε hE hH hρ hεsmall hσ hν hεα hEα hHα hcutoff
     hvalue hcutoffDeriv hfirst (hcomparison _ hy) hnormal hpriorValue hpriorDeriv
@@ -193,7 +193,7 @@ theorem spectral_zero_coordinate_nearest
   have hyball : y ∈ ball x (8 * b * r) := by
     change dist y x < 8 * b * r
     rw [dist_eq_norm]
-    nlinarith [mul_pos (by linarith : 0 < b) hr]
+    nlinarith only [hy, hb, hr, mul_pos (by linarith only [hb] : 0 < b) hr]
   have hsection := Submodule.starProjection_weighted_normal_section V S L center
     (fun i => w i y) (hw y hyball) (hL y hyball) (hcenter y hyball)
     (ball (1 : ℝ) (1 / 2)) (by simp) y
@@ -222,7 +222,7 @@ theorem small_marker_block_vanishes_of_support_scales
   apply le_antisymm ?_ (hmarker i p)
   by_contra hnot
   have hp := hsupport i p (lt_of_not_ge hnot)
-  linarith
+  linarith only [hp, hcore, hprune, ha]
 
 omit [FiniteDimensional ℝ H] in
 omit [FiniteDimensional ℝ H] in
@@ -235,7 +235,7 @@ theorem small_marker_segment_bound
   have hh := J.norm_on_segment_le_of_vanishing_at_small_scale hJ hx hR
     (by norm_num : (0 : ℝ) < 16) herror hsmall hE
   intro z hz
-  exact (hh z hz).trans (by nlinarith [mul_le_mul_of_nonneg_right hEsmall hR])
+  exact (hh z hz).trans (by nlinarith only [hh z hz, mul_le_mul_of_nonneg_right hEsmall hR])
 
 end GC.MetricGeometry
 
@@ -282,7 +282,7 @@ theorem affine_adjustment_consumer {ε : ℝ} (hε : 0 ≤ ε) (hεsmall : ε �
     (by simp [fderiv_id, ContinuousLinearMap.norm_id])
     hcompare (by simp) (by simp) (by simp)
   dsimp only at hh ⊢
-  refine ⟨?_, hcompare.trans_lt (by linarith)⟩
+  refine ⟨?_, hcompare.trans_lt (by linarith only [hεsmall])⟩
   simpa only [P, id_eq, ContinuousLinearMap.id_apply, smul_eq_mul, fderiv_id] using hh.2.1
 
 end DifferentialGeometry.Analysis

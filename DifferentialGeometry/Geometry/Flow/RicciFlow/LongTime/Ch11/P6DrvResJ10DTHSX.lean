@@ -257,9 +257,12 @@ private theorem drvSlots_of_J10ResE_HSX
   have hyG : ∀ n, HEq (y n) (yG n) := fun n => (cast_heq _ _).symm
   let Hs : ℕ → ObservedHistory.{u} := fun n =>
     ((K n).eventPrefix (j n) (σ n) (hjt n) (htj n)).toHistory
+  let hEnd := fun n => (K n).prefixAt_time_last (j n).castSucc
+  let hInit := fun n => (K n).event_initial (j n)
+  let tR := fun n => (σ n : ℝ)
   let ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon := fun n =>
-    ((K n).prefixAt (j n).castSucc).extendAtTime ((K n).prefixAt_time_last _)
-      ((K n).toHistory.event (j n)).incoming ((K n).event_initial (j n)) (hjt n) (htj n)
+    ((K n).prefixAt (j n).castSucc).extendAtTime (hEnd n)
+      ((K n).toHistory.event (j n)).incoming (hInit n) (hjt n) (htj n)
   have hσ' : ∀ n, (ts n : ℝ) = σ n := fun _ => rfl
   have hidx : ∀ n, Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ (j n).castSucc.isLt))
       ((Hs n).activeStage (ts n)) = (K n).toHistory.activeStage (σ n) := fun n =>
@@ -270,16 +273,204 @@ private theorem drvSlots_of_J10ResE_HSX
   have hys : ∀ n, HEq (ys n) (yG n) := fun n => (hysK n).trans (hyG n)
   have hHs' : ∀ n, Hs n = ((K n).eventPrefix (j n) (σ n) (hjt n) (htj n)).toHistory :=
     fun _ => rfl
-  obtain ⟨Ctime_e, phi_e, hphi_e, D_e, θcap_e, qcan_e, T₀_e, p_e, pF_e, δb_e, records_e, recordsF_e,
-    a₀_e, hHI_e, hcan_e, hδF_e, hqcan_e, hpar_e, hscale_e, hbirthA_e, hθcap_e, hpinch_e,
-    hslab_e, hderG_e, hnot_e, hT₀_e, hRt_e, eps_e, C1'_e, C2'_e, Cg_e, Ctime'_e, Tn_e,
-    aSeed_e, haT_e, hsT_e, has_e, pT_e, seedTrace_e, L_e, hL_e, hgood_e, hwin_e, r_e, hC2_e,
-    hr_e, hsmall_e, hclock_e, a₀X_e, ha₀X_e, hpinX_e, hRa_e, qX_e, T₀X_e, hT₀X_e, recordsX_e,
-    hOldX_e, hcanX_e, hDmX_e, haccX_e, hmX_e, hsepT_e, hfinX_e, -⟩ := hJ j hjt htj yG hyG ys hys
+  -- Destructure the J10ResE_HSX telescope one existential at a time; the 63-binder
+  -- `obtain` (`rcases`) was the elaboration hotspot. Each intermediate telescope is
+  -- cleared before the next step so the local context stays small.
+  have hJpack := hJ j hjt htj yG hyG ys hys
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro Ctime_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro phi_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro hphi_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro D_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro θcap_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro qcan_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro T₀_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro p_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro pF_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro δb_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro records_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro recordsF_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro a₀_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro hHI_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro hcan_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro hδF_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro hqcan_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro hpar_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro hscale_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro hbirthA_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro hθcap_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro hpinch_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro hslab_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro hderG_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro hnot_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro hT₀_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro hRt_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro eps_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro C1'_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro C2'_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro Cg_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro Ctime'_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro Tn_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro aSeed_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro haT_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro hsT_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro has_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro pT_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro seedTrace_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro L_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro hL_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro hgood_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro hwin_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro r_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro hC2_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro hr_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro hsmall_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro hclock_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro a₀X_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro ha₀X_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro hpinX_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro hRa_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro qX_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro T₀X_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro hT₀X_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro recordsX_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro hOldX_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro hcanX_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro hDmX_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro haccX_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro hmX_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro hsepT_e hJpack
+  refine Exists.elim hJpack ?_
+  clear hJpack
+  intro hfinX_e hJpack
+  clear hJpack
   have hscalE := ObservedHistory.scal_of_extendAt_P6D2
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
-    (y := yG) (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj
+    (y := yG) hEnd hInit hjt htj
     Hs ts ys (fun n => ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n)) rfl
     HEq.rfl hys (fun _ => rfl)
   have hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) :=
@@ -304,9 +495,9 @@ private theorem drvSlots_of_J10ResE_HSX
     (qX := qX_e) (T₀X := T₀X_e) (hT₀X := hT₀X_e) (recordsX := recordsX_e) (hOldX := hOldX_e)
     (hcanX := hcanX_e) (hDmX := hDmX_e) (haccX := haccX_e) (hmX := hmX_e) (hsepT := hsepT_e)
     (hfinX := hfinX_e)
-    (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj
+    hEnd hInit hjt htj
     Hs ts ys R rfl HEq.rfl hys hRn hRpos hRlim
-    K j (fun n => (σ n : ℝ)) hjt htj hHs' σ y hσ' hysK
+    K j tR hjt htj hHs' σ y hσ' hysK
   exact ⟨Cst, hsurv, hext⟩
 
 /-- **`DrvResE_DT_HSX → DrvResE_DT`（`_HSX`，PROVED）**：见文件头。 -/
@@ -504,6 +695,7 @@ theorem hDext_of_drvRes_DT_HSX {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
         (∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → DepthExtendable Kh σ y R (φ ∘ ψ) T) :=
-  hDext_of_drvRes_DT hε hεX hεN hεle hC2 hanti hder hfresh records hfine (drvResE_DT_of_HSX hres)
+  @hDext_of_drvRes_DT.{u} P g F q ε C1 C2 Ctime T₀ Qt hε hεX hεN hεle hC2 hanti hder hfresh
+    records hfine (drvResE_DT_of_HSX hres)
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

@@ -53,11 +53,8 @@ theorem exactSplitting_curvature_and_product
       inner ℝ v.1 w.1 + (inducedMetric g hr hnorm e).inner p.2 v.2 w.2) ∧
     ∀ (z : {x : M // (e x).fst = 0}) (v w : TangentSpace IZ z),
       0 ≤ (inducedMetric g hr hnorm e).sectionalCurvature z v w := by
-  let _ := splittingFactorChartedSpace g hr hnorm e
-  let _ := splittingFactor_isManifold_one g hr hnorm e
-  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, hmet, -, hnn⟩ :=
-    exactSplitting_regularity g hr hnorm e
-  exact ⟨hmet, hnn hsec⟩
+  exact ⟨splittingProductDiffeomorph_metric g hr hnorm e,
+    inducedMetric_sectionalCurvature_nonneg g hr hnorm e hsec⟩
 
 end General
 
@@ -84,10 +81,11 @@ theorem realFrame_exactSplitting_regularity :
         splittingProductDiffeomorph (r := 2) realFrameMetric le_rfl realFrame_enorm_row_F7LFR11b
             realFrameSplitting.{0} p =
           realFrameSplitting.{0}.symm (toLp 2 (p.1, (realFrameSplitting.{0} p.2.val).snd)) := by
-  obtain ⟨-, -, -, -, -, -, -, hc, -, -, -, -, hval, -⟩ :=
-    exactSplitting_regularity (r := 2) realFrameMetric le_rfl realFrame_enorm_row_F7LFR11b
-      realFrameSplitting.{0}
-  exact ⟨hc, hval⟩
+  let _ := splittingFactorChartedSpace (r := 2) realFrameMetric le_rfl
+    realFrame_enorm_row_F7LFR11b realFrameSplitting.{0}
+  let _ := splittingFactor_isManifold_one (r := 2) realFrameMetric le_rfl
+    realFrame_enorm_row_F7LFR11b realFrameSplitting.{0}
+  exact ⟨completeSpace_splittingFactor realFrameSplitting.{0}, fun p => rfl⟩
 
 end RealLine
 

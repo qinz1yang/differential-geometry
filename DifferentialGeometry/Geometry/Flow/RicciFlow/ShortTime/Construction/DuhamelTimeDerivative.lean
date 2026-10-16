@@ -62,7 +62,7 @@ theorem duhamel_integral_time_deriv
     rw [perModeConvolution, hψ_def, ← intervalIntegral.integral_const_mul]
     refine intervalIntegral.integral_congr (fun s _ => ?_)
     have hk : Real.exp (-(lam * (u - s))) = Real.exp (-(lam * u)) * Real.exp (lam * s) := by
-      rw [← Real.exp_add]; ring_nf
+      rw [← Real.exp_add]; congr 1; ring
     rw [hk, hg_def, mul_assoc]
   have hψ_deriv : HasDerivAt ψ (g t) t :=
     intervalIntegral.integral_hasDerivAt_right hg_int hg_meas hg_at
@@ -71,7 +71,8 @@ theorem duhamel_integral_time_deriv
     have hbase : HasDerivAt (fun t : ℝ => -(lam * t)) (-lam) t := by
       have h1 : HasDerivAt (fun t : ℝ => lam * t) lam t := by
         simpa using (hasDerivAt_id t).const_mul lam
-      convert! h1.neg using 1
+      change HasDerivAt (-fun t : ℝ => lam * t) (-lam) t
+      exact h1.neg
     have hexp := hbase.exp
     simpa [mul_comm] using hexp
   have hprod : HasDerivAt (fun t => Real.exp (-(lam * t)) * ψ t)
@@ -79,16 +80,15 @@ theorem duhamel_integral_time_deriv
         + Real.exp (-(lam * t)) * g t) t :=
     hpre_deriv.mul hψ_deriv
   have hcancel : Real.exp (-(lam * t)) * Real.exp (lam * t) = 1 := by
-    rw [← Real.exp_add]; simp
+    rw [← Real.exp_add, neg_add_cancel, Real.exp_zero]
   have hderiv_eq : -lam * Real.exp (-(lam * t)) * ψ t
         + Real.exp (-(lam * t)) * g t
       = -lam * (Real.exp (-(lam * t)) * ψ t) + f t := by
     have hone : Real.exp (-(lam * t)) * g t = f t := by
       rw [hg_def]; rw [← mul_assoc, hcancel, one_mul]
     rw [hone]; ring
-  have hval : perModeConvolution lam f t = Real.exp (-(lam * t)) * ψ t := by
-    have := congrFun hsplit t
-    simpa using this
+  have hval : perModeConvolution lam f t = Real.exp (-(lam * t)) * ψ t :=
+    congrFun hsplit t
   rw [hsplit, hval]
   rw [hderiv_eq] at hprod
   exact hprod

@@ -961,7 +961,7 @@ theorem hrestP_of_jointPrefix_P6HP3 :
               ⟨C, hC, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩)⟩))
   intro P g F q C1f C2f m kk Ctime₀ T₀ Qt ηf Cf hanti hT₀m hQm hgapJ8 hgapJF hgapJF8 hcapWL hcenE
     hfootE htransE hlocH hcan₁ hdomF
-  have hC2' : 0 ≤ C2 := by linarith only [hC, hC2]
+  have hC2' : 0 ≤ C2 := le_trans (le_trans zero_le_one hC) hC2
   have hηε : ηf ≤ ε := (p6FineEta_le_C11GT6 ε).trans (half_le_self hε.le)
   exact hrestP_of_slots_P6HP3 hcapWL hcenE hfootE htransE hlocH
     (hE ε hε hsmall hεA hεX hεN hεcone hC2' Ctime₀ T₀ Qt hgapJ8)
@@ -1011,8 +1011,7 @@ example (Γ : GC.GeneralFlow.ClosedBirthConstants) {P : OrientedThreeStage.{0}} 
         (GC.LongTime.Ch11.C1P6_C11GT6.{0} GC.LongTime.Ch11.p6X1std_C11GT6.{0} Γ).toNNReal :=
     ⟨GC.LongTime.Ch11.coarseFine_le_C1P6_C11CL2 Γ, GC.LongTime.Ch11.coarseFine_le_C2P6_C11CL2 Γ,
       GC.LongTime.Ch11.coarseFineTime_le_C1P6_C11CL2 Γ⟩
-  have hsmall : Γ.epsilon < 1 / 11 := by
-    linarith [(GC.LongTime.Ch11.epsilon_mem_C11GT6 Γ).2]
+  have hsmall : Γ.epsilon < 1 / 11 := (GC.LongTime.Ch11.epsilon_mem_C11GT6 Γ).2
   have hηε : p6FineEta_C11GT6 Γ.epsilon ≤ Γ.epsilon :=
     (p6FineEta_le_C11GT6 Γ.epsilon).trans (half_le_self Γ.epsilon_pos.le)
   have _h := ObservedHistory.hrestP_of_slots_P6HP3 (F := F) (q := q)

@@ -24,7 +24,7 @@ theorem timeL2_norm_le_of_ae_three_bound
     refine eLpNorm_mono_ae (Lp.aestronglyMeasurable h) ?_
     filter_upwards [hbound] with t ht
     have happ : (A • Pf + B • Qf + C • Rf) t = A * ‖p t‖ + B * ‖q t‖ + C * ‖r t‖ := by
-      simp [hPf, hQf, hRf, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+      simp only [hPf, hQf, hRf, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
     have hge : 0 ≤ (A • Pf + B • Qf + C • Rf) t := by
       rw [happ]
       exact add_nonneg
@@ -115,7 +115,7 @@ theorem nemytskiiTame_time_bound
     have huvnorm : ‖(u - v) t‖ = ‖u t - v t‖ := by rw [htuv, Pi.sub_apply]
     rw [htw, Pi.sub_apply, htwu, htwv, huvnorm]
     have h1 : (1 + max ‖ι (u t)‖ ‖ι (v t)‖) * ‖u t - v t‖ ≤ (1 + Minf) * ‖u t - v t‖ :=
-      mul_le_mul_of_nonneg_right (by linarith [max_le htuM htvM]) (norm_nonneg _)
+      mul_le_mul_of_nonneg_right (add_le_add le_rfl (max_le htuM htvM)) (norm_nonneg _)
     have hmaxsum : max ‖u t‖ ‖v t‖ ≤ ‖u t‖ + ‖v t‖ :=
       max_le (le_add_of_nonneg_right (norm_nonneg _)) (le_add_of_nonneg_left (norm_nonneg _))
     have h2 : max ‖u t‖ ‖v t‖ * ‖ι (u t - v t)‖ ≤ (‖u t‖ + ‖v t‖) * Dinf :=
@@ -127,7 +127,7 @@ theorem nemytskiiTame_time_bound
           mul_le_mul_of_nonneg_left (add_le_add h1 h2) K.coe_nonneg
       _ = ((K : ℝ) * (1 + Minf)) * ‖u t - v t‖
             + ((K : ℝ) * Dinf) * ‖u t‖ + ((K : ℝ) * Dinf) * ‖v t‖ := by ring
-  have hA : 0 ≤ (K : ℝ) * (1 + Minf) := mul_nonneg K.coe_nonneg (by linarith)
+  have hA : 0 ≤ (K : ℝ) * (1 + Minf) := mul_nonneg K.coe_nonneg (add_nonneg (by norm_num) hMinf)
   have hBC : 0 ≤ (K : ℝ) * Dinf := mul_nonneg K.coe_nonneg hDinf
   exact timeL2_norm_le_of_ae_three_bound (w - w') (u - v) u v hA hBC hBC hbound
 
@@ -151,6 +151,10 @@ theorem nemytskiiTame_time_bound_L2
   have hKD : 0 ≤ (K : ℝ) * Dinf := mul_nonneg K.coe_nonneg hDinf
   have hu : (K : ℝ) * Dinf * ‖u‖ ≤ (K : ℝ) * Dinf * M₂ := mul_le_mul_of_nonneg_left hu2 hKD
   have hv : (K : ℝ) * Dinf * ‖v‖ ≤ (K : ℝ) * Dinf * M₂ := mul_le_mul_of_nonneg_left hv2 hKD
-  linarith
+  have hsum : (K : ℝ) * Dinf * ‖u‖ + (K : ℝ) * Dinf * ‖v‖ ≤ 2 * ((K : ℝ) * Dinf * M₂) := by
+    rw [two_mul]
+    exact add_le_add hu hv
+  rw [add_assoc]
+  exact add_le_add le_rfl hsum
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear

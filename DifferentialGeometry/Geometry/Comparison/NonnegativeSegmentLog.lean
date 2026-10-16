@@ -20,7 +20,7 @@ theorem dist_le_dist_segmentLog_of_fourPointComparison_zero
     dist x y ≤ dist (segmentLog x γ hγ hγ0) (segmentLog y τ hτ hτ0) := by
   have hlim := dist_div_tendsto_segmentLog x y γ τ hγ hτ hγ0 hτ0
   apply ge_of_tendsto hlim
-  filter_upwards [Ioo_mem_nhdsGT (show (0 : ℝ) < 1 by norm_num)] with t ht
+  filter_upwards [Ioo_mem_nhdsGT (show (0 : ℝ) < 1 by exact zero_lt_one)] with t ht
   have hxt : dist q x * t ∈ Icc (0 : ℝ) (dist q x) :=
     ⟨mul_nonneg dist_nonneg ht.1.le, mul_le_of_le_one_right dist_nonneg ht.2.le⟩
   have hyt : dist q y * t ∈ Icc (0 : ℝ) (dist q y) :=
@@ -38,12 +38,12 @@ theorem dist_le_dist_segmentLog_of_fourPointComparison_zero
   have hxend : dist xt x = (1 - t) * dist q x := by
     conv_lhs => rw [← hγend, hγ.dist_eq]
     change |dist q x * t - dist q x| = _
-    rw [abs_of_nonpos (by linarith [hxt.2])]
+    rw [abs_of_nonpos (by linarith only [hxt.2])]
     ring
   have hyend : dist yt y = (1 - t) * dist q y := by
     conv_lhs => rw [← hτend, hτ.dist_eq]
     change |dist q y * t - dist q y| = _
-    rw [abs_of_nonpos (by linarith [hyt.2])]
+    rw [abs_of_nonpos (by linarith only [hyt.2])]
     ring
   have hfirst := quadratic_side_comparison_of_fourPointComparison hcomp
     (mem_univ q) (mem_univ x) (mem_univ xt) (mem_univ yt) ⟨ht.1.le, ht.2.le⟩ hx0 hxend
@@ -52,10 +52,10 @@ theorem dist_le_dist_segmentLog_of_fourPointComparison_zero
   rw [dist_comm yt q, hy0, dist_comm yt x, dist_comm yt xt] at hfirst
   rw [dist_comm x q] at hsecond
   have hsecond' := mul_le_mul_of_nonneg_left hsecond ht.1.le
-  have hsq : (t * dist x y) ^ 2 ≤ dist xt yt ^ 2 := by nlinarith
-  have hbound : t * dist x y ≤ dist xt yt :=
-    (sq_le_sq₀ (mul_nonneg ht.1.le dist_nonneg) dist_nonneg).mp hsq
-  rw [IccExtend_of_mem dist_nonneg γ hxt, IccExtend_of_mem dist_nonneg τ hyt]
-  exact (le_div_iff₀ ht.1).mpr (by simpa [xt, yt, mul_comm] using hbound)
+  have hsq : (t * dist x y) ^ 2 ≤ dist xt yt ^ 2 := by
+    nlinarith only [hfirst, hsecond']
+  rw [IccExtend_of_mem dist_nonneg γ hxt, IccExtend_of_mem dist_nonneg τ hyt,
+    le_div_iff₀ ht.1, mul_comm (dist x y) t]
+  exact (sq_le_sq₀ (mul_nonneg ht.1.le dist_nonneg) dist_nonneg).mp hsq
 
 end DifferentialGeometry.Geometry.Comparison.Toponogov

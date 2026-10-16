@@ -24,11 +24,10 @@ theorem maximalRegularityDuhamelVectorMap_timeDeriv_eq_scaled_parameterSecondDer
         c • AddCircle.parameterSecondDerivativeHs
           (scaleMetric c⁻¹ (inv_pos.mpr hc) AddCircle.flatMetric) n)).compLpL 2
         (timeMeasure T) (maximalRegularityDuhamelVectorField hT u₀ F) + F := by
-  have heq := maximalRegularityDuhamelVectorMap_timeDeriv_eq hT
-    (tensorResolventL2_isCompactOperator
-      (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ))
-      (scaleMetric c⁻¹ (inv_pos.mpr hc) AddCircle.flatMetric) 0 0) u₀ F
-  rw [AddCircle.piLpMap_tensorScaleLaplacian_scaleMetric_flatMetric, inv_inv] at heq
-  exact heq
+  simpa only [AddCircle.piLpMap_tensorScaleLaplacian_scaleMetric_flatMetric, inv_inv]
+    using maximalRegularityDuhamelVectorMap_timeDeriv_eq hT
+      (tensorResolventL2_isCompactOperator
+        (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ))
+        (scaleMetric c⁻¹ (inv_pos.mpr hc) AddCircle.flatMetric) 0 0) u₀ F
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear

@@ -52,11 +52,15 @@ theorem exists_local_uniform_frame_comparison
     intro i
     apply continuous_pi
     intro j
-    have hev := hg.eval_continuous ht (fun q : P => q.1.property) hx
-      (v := fun k q => e₀.localFrame basisE (![i, j] k) q.2)
-      (fun k => hv (![i, j] k))
+    let v : Fin 2 → (q : P) → TangentSpace I (q.2 : M) :=
+      fun k q => e₀.localFrame basisE (![i, j] k) q.2
+    have hvC : ∀ k : Fin 2, Continuous (fun q : P =>
+        TotalSpace.mk' E (E := TangentSpace I) (q.2 : M) (v k q)) :=
+      fun k => hv (![i, j] k)
+    have hev := hg.eval_continuous (P := P) (τ := fun q : P => (q.1 : ℝ))
+      (b := fun q : P => (q.2 : M)) ht (fun q : P => q.1.property) hx (v := v) hvC
     exact hev.congr fun q => metricTensorField_apply (I := I) (g q.1) q.2
-      (fun k => e₀.localFrame basisE (![i, j] k) q.2)
+      (fun k => v k q)
   have hG0 : G q₀ = 1 := gramE_eq_one (I := I) e₀ (g t₀) basisE hON
   have hinvc : ContinuousAt Inv.inv (G q₀) := by
     apply continuousAt_matrix_inv
@@ -68,18 +72,16 @@ theorem exists_local_uniform_frame_comparison
     exact Matrix.inv_eq_left_inv (by rw [one_mul])
   let n := Fintype.card (Fin (Module.finrank ℝ E))
   let eps : ℝ := 1 / (2 * ((n : ℝ) + 1))
+  have hn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg _
+  have hden : (0 : ℝ) < 2 * ((n : ℝ) + 1) := by linarith
   have heps : 0 < eps := by dsimp [eps]; positivity
   have hsmall : (n : ℝ) * eps ≤ 1 / 2 := by
     dsimp [eps]
-    rw [mul_one_div, div_le_iff₀ (by positivity : (0 : ℝ) < 2 * ((n : ℝ) + 1))]
-    have hn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg _
+    rw [mul_one_div, div_le_iff₀ hden]
     linarith
   have hev : ∀ᶠ q in 𝓝 q₀, ∀ i j : Fin (Module.finrank ℝ E),
       |(G q)⁻¹ i j - (if i = j then 1 else 0)| ≤ eps := by
-    rw [Filter.eventually_all]
-    intro i
-    rw [Filter.eventually_all]
-    intro j
+    refine Filter.eventually_all.mpr fun i => Filter.eventually_all.mpr fun j => ?_
     have hc : ContinuousAt (fun q : P => (G q)⁻¹ i j) q₀ :=
       (continuousAt_pi.mp ((continuousAt_pi.mp hGi) i)) j
     have hb : ∀ᶠ z in 𝓝 ((G q₀)⁻¹ i j), |z - (if i = j then 1 else 0)| ≤ eps := by
@@ -99,6 +101,6 @@ theorem exists_local_uniform_frame_comparison
     (fun i j => (G q)⁻¹ i j) 2 two_pos
     (gramInv_inverse (I := I) e₀ (g q.1) basisE q.2.property)
     (fun i j => gramInv_symm (I := I) e₀ (g q.1) basisE q.2 i j) hQlb A
-  simpa only [component0S_apply, tensor0SComponent_apply] using hkey
+  exact hkey
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

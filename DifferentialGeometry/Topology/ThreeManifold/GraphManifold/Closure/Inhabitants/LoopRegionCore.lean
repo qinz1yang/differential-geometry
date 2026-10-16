@@ -32,10 +32,7 @@ theorem loopCircleRegion_core_inter :
   · intro hp
     constructor
     · rw [loopCircleRegion_shell_fills]
-      left
-      change 0 ≤ cliffordHeight p ∧ cliffordHeight p ≤ 3 / 4
-      rw [hp]
-      norm_num
+      exact Or.inl ⟨by rw [hp]; norm_num, le_of_eq hp⟩
     · rw [loopComplementVertex_range]
       exact hp.ge
 

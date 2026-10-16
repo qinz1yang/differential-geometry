@@ -39,10 +39,13 @@ theorem metricCPConvergenceOn_at_terminal_times_of_finite_ricci_bounds
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
   obtain ⟨B, hB, hbound⟩ := exists_metricDerivNormSupOn_time_lipschitz_of_initial_bounds
     U hU R N T Λ K hT hΛ hK A hA
-  apply metricCPConvergenceOn_at_terminal_times_of_time_lipschitz R hV hb hB hL hconv hlip hlim
-  exact Eventually.of_forall fun i s hs t ht q hq x hx =>
-    (derivNorm_le_sup hV hq _ _ _ hx).trans
-      (hbound (D i) (age i) (hage i) (hageT i) (hcarrier i) (hregular i)
-        (S i) (hS i) (hgram i) (hequiv i) (hjets i) (hRic i) V hVU s hs t ht)
+  exact metricCPConvergenceOn_at_terminal_times_of_time_lipschitz
+    (G := fun i => (S i).base.metric) (g := g) (R := R) (K := V) (hK := hV)
+    (a := 0) (b := b) (hab := hb) (p := N) (L := B) (L' := L) (hL := hB) (hL' := hL)
+    (hconv := hconv) (hlip := hlip) (time := age) (htime := hlim)
+    (hseq := Eventually.of_forall fun i s hs t ht q hq x hx =>
+      le_trans (derivNorm_le_sup hV hq ((S i).base.metric s) ((S i).base.metric t) R hx)
+        (hbound (D i) (age i) (hage i) (hageT i) (hcarrier i) (hregular i)
+          (S i) (hS i) (hgram i) (hequiv i) (hjets i) (hRic i) V hVU s hs t ht))
 
 end DifferentialGeometry.PDE.RicciFlow

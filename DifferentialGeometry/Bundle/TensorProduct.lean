@@ -33,12 +33,23 @@ noncomputable def TensorProduct.tmulL :
     { toFun := fun v => innerCLM v
       map_add' := by
         intro v v'
-        ext w
-        simp [innerCLM, innerLM]
+        change LinearMap.toContinuousLinearMap ((TensorProduct.mk 𝕜 F₁ F₂) (v + v')) =
+          LinearMap.toContinuousLinearMap ((TensorProduct.mk 𝕜 F₁ F₂) v) +
+            LinearMap.toContinuousLinearMap ((TensorProduct.mk 𝕜 F₁ F₂) v')
+        rw [LinearMap.map_add (TensorProduct.mk 𝕜 F₁ F₂) v v']
+        exact LinearMap.map_add
+          ((LinearMap.toContinuousLinearMap :
+            (F₂ →ₗ[𝕜] (F₁ ⊗[𝕜] F₂)) ≃ₗ[𝕜] (F₂ →L[𝕜] (F₁ ⊗[𝕜] F₂))).toLinearMap)
+          (TensorProduct.mk 𝕜 F₁ F₂ v) (TensorProduct.mk 𝕜 F₁ F₂ v')
       map_smul' := by
         intro c v
-        ext w
-        simp [innerCLM, innerLM] }
+        change LinearMap.toContinuousLinearMap ((TensorProduct.mk 𝕜 F₁ F₂) (c • v)) =
+          c • LinearMap.toContinuousLinearMap ((TensorProduct.mk 𝕜 F₁ F₂) v)
+        rw [LinearMap.map_smul (TensorProduct.mk 𝕜 F₁ F₂) c v]
+        exact LinearMap.map_smul
+          ((LinearMap.toContinuousLinearMap :
+            (F₂ →ₗ[𝕜] (F₁ ⊗[𝕜] F₂)) ≃ₗ[𝕜] (F₂ →L[𝕜] (F₁ ⊗[𝕜] F₂))).toLinearMap)
+          c (TensorProduct.mk 𝕜 F₁ F₂ v) }
   exact outerLM.toContinuousLinearMap
 
 @[simp]
@@ -121,7 +132,7 @@ noncomputable instance tensorBundleCore :
       (𝕜 := 𝕜) (B := B) (F₁ := F₁) (F₂ := F₂) (E₁ := E₁) (E₂ := E₂)
   vectorBundleInst := by
     classical
-    simp [vectorBundle
+    simp only [vectorBundle
           (𝕜 := 𝕜) (B := B) (F₁ := F₁) (F₂ := F₂) (E₁ := E₁) (E₂ := E₂)]
 
 variable (e₁ : Trivialization F₁ (π F₁ E₁)) (e₂ : Trivialization F₂ (π F₂ E₂))

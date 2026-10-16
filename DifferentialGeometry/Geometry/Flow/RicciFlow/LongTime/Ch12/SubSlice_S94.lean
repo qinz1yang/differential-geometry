@@ -50,7 +50,6 @@ theorem sub86_3_S94 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interfac
         s.history.isTracedRegion u (X.point (s.history.activeStage u)
           (s.history.activeStage_mono hau) (s.history.activeStage_mono hut)) ρ τ K := by
   obtain ⟨a₁, hat₁, X', hc, hfam⟩ := hwin
-  have hle : (a₁ : ℝ) ≤ s.history.horizon := hat₁
-  exact tracedFamily_slice_of_tower_O28 s (a := ⟨a₁.1, a₁.2.1, hle⟩) hat₁ hc X' hfam
+  exact tracedFamily_slice_of_tower_O28 s (a := ⟨a₁.1, a₁.2.1, hat₁⟩) hat₁ hc X' hfam
 
 end GC.LongTime.Ch12

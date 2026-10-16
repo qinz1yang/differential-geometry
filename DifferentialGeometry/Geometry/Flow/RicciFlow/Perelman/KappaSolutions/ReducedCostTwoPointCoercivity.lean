@@ -76,8 +76,10 @@ private theorem intervalIntegrable_changingDistanceIntegrand {Lm LM : ℝ} :
   have hsum : IntervalIntegrable (fun s : ℝ =>
       (4 + 2 * ((Module.finrank ℝ E : ℝ) - 1) + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) +
         4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) + 3 * s ^ ((1 / 4) : ℝ)) volume 0 1 :=
-    ((h1.const_mul _).add (h2.const_mul _)).add (h3.const_mul _)
-  exact (hsum.mul_const _).add ((h1.const_mul (Real.sqrt 3)).mul_const _)
+    ((h1.const_mul (4 + 2 * ((Module.finrank ℝ E : ℝ) - 1) + Real.sqrt 3)).add
+        (h2.const_mul (4 * Real.sqrt 3))).add (h3.const_mul 3)
+  exact (hsum.mul_const (Real.sqrt (Lm + 1))).add
+    ((h1.const_mul (Real.sqrt 3)).mul_const (Real.sqrt (LM + 1)))
 
 theorem exists_endpoint_integral_data_not_dini_bound :
     ∃ D : ℝ → ℝ, ContinuousOn D (Icc (0 : ℝ) 1) ∧ D 0 = 0 ∧ D 1 = 1 ∧
@@ -106,16 +108,16 @@ theorem exists_endpoint_integral_data_not_dini_bound :
     have hslt : (1 : ℝ) / 2 < s := hs.1
     have hDs : D s = 2 * (s - 1 / 2) := by
       dsimp only [D]
-      rw [max_eq_right (by linarith : (0 : ℝ) ≤ 2 * (s - 1 / 2))]
+      rw [max_eq_right (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) (sub_nonneg.mpr hslt.le))]
     have hDt : D (1 / 2) = 0 := by
       dsimp only [D]
       norm_num
     have hslope : slope D (1 / 2) s = 2 := by
       rw [slope_def_field, hDs, hDt, sub_zero]
-      have hne : s - 1 / 2 ≠ 0 := by linarith
+      have hne : s - 1 / 2 ≠ 0 := sub_ne_zero.mpr (ne_of_gt hslt)
       rw [div_eq_iff hne]
     rw [hslope] at hsl
-    linarith
+    exact absurd hsl (by norm_num)
 
 theorem reducedCostDistanceEikonal_of_changingDistance
     (h : ReducedCostChangingDistanceBound (I := I) F) :
@@ -211,9 +213,9 @@ theorem ancientKappaThree_reducedCost_two_point_self {kappa : ℝ}
   have hnonneg : 0 ≤ lCost F.S 0 p p tau :=
     lCost_nonneg_of_scalar_nonneg F.S 0 htau.le hscalar p p
   have hquot : 0 ≤ lCost F.S 0 p p tau / (2 * Real.sqrt tau) :=
-    div_nonneg hnonneg (by positivity)
+    div_nonneg hnonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) (Real.sqrt_nonneg tau))
   have hzero : collapsedVolumeChi * (0 : ℝ) ^ 2 / tau = 0 := by norm_num
   rw [hzero]
-  linarith
+  linarith only [hquot]
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions

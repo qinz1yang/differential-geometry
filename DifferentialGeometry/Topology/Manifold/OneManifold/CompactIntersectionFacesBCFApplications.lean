@@ -30,11 +30,11 @@ theorem relFrontier_Ici_half_BCF :
     refine ⟨mem_Ici.mpr le_rfl, fun hI => ?_⟩
     obtain ⟨-, O, hO, hxO, hOC⟩ := mem_image_interior_preimage_val_iff.mp hI
     obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hO _ hxO
-    have hz : (1 / 2 - ε / 2 : ℝ) ∈ O := hball (by
-      rw [Metric.mem_ball, Real.dist_eq, abs_lt]
-      constructor <;> linarith)
-    have := mem_Ici.mp (hOC ⟨hz, mem_univ _⟩)
-    linarith
+    have hz : (1 / 2 + -(ε / 2) : ℝ) ∈ O := hball (by
+      rw [Metric.mem_ball, Real.dist_eq, add_sub_cancel_left, abs_neg, abs_of_pos (half_pos hε)]
+      exact half_lt_self hε)
+    exact absurd (sub_lt_self (1 / 2 : ℝ) (half_pos hε))
+      (not_lt.mpr (mem_Ici.mp (hOC ⟨hz, mem_univ _⟩)))
 
 /-- The half chart of `[1/2, ∞)` at `1/2` on the line atlas. -/
 theorem exists_halfChart_Ici_half_BCF :
@@ -44,18 +44,19 @@ theorem exists_halfChart_Ici_half_BCF :
     ext z
     constructor
     · rintro ⟨hz, hzO⟩
-      refine ⟨z - 1 / 2, ⟨⟨by linarith [hzO.1], by linarith [hzO.2]⟩, ?_⟩, ?_⟩
-      · exact mem_Ici.mpr (by linarith [mem_Ici.mp hz])
-      · change 1 / 2 + 1 * (z - 1 / 2) = z
-        ring
+      refine ⟨z - 1 / 2, ⟨⟨by linarith only [hzO.1], by linarith only [hzO.2]⟩,
+        mem_Ici.mpr (sub_nonneg.mpr (mem_Ici.mp hz))⟩, ?_⟩
+      change 1 / 2 + 1 * (z - 1 / 2) = z
+      rw [one_mul, add_comm, sub_add_cancel]
     · rintro ⟨t, ⟨ht, ht0⟩, rfl⟩
       change 1 / 2 + 1 * t ∈ Ici (1 / 2 : ℝ) ∩ Ioo (-1 / 2) (3 / 2)
-      have := mem_Ici.mp ht0
-      exact ⟨mem_Ici.mpr (by linarith), by linarith [ht.1], by linarith [ht.2]⟩
+      have ht' : 0 ≤ t := mem_Ici.mp ht0
+      exact ⟨mem_Ici.mpr (le_add_of_nonneg_right (by rw [one_mul]; exact ht')),
+        by linarith only [ht.1], by linarith only [ht.2]⟩
   exact ⟨lineGraphAtlas_BCF.halfChart_BCF () 1 (1 / 2) (one_mul 1) (Ioo (-1) 1) (Ioo (-1 / 2) (3 / 2))
     isOpen_Ioo (fun _ _ => mem_univ _) isOpen_Ioo hTO, by
       change (1 / 2 : ℝ) ∈ Ioo (-1 / 2) (3 / 2)
-      constructor <;> norm_num⟩
+      exact ⟨by linarith only [], by linarith only []⟩⟩
 
 /-- **Consumer of K1** on the line: `D₃ = K₃ ∩ [1/2, ∞)` contains `[1/2, 1]` and has the new face
 `1/2` (an interior point of `K₃` on `∂C`) in its relative frontier. -/
@@ -71,12 +72,12 @@ theorem exists_compact_intersection_line_BCF :
       rw [hfr]
       rintro y rfl
       exact exists_halfChart_Ici_half_BCF)
-    (by rw [hfr]; rintro y rfl; constructor <;> norm_num)
+    (by rw [hfr]; rintro y rfl; exact ⟨one_half_pos.le, one_half_lt_one.le⟩)
   have hKsub : Icc (0 : ℝ) 1 ⊆ K.carrier := fun x hx => by
     obtain ⟨y, hy, rfl⟩ := hcov hx
     exact (interior_subset hy : y ∈ Subtype.val ⁻¹' K.carrier)
-  refine ⟨K, D, hD, fun x hx => hD ▸ ⟨hKsub ⟨by linarith [hx.1], hx.2⟩, mem_Ici.mpr hx.1⟩, ?_⟩
+  refine ⟨K, D, hD, fun x hx => hD ▸ ⟨hKsub ⟨one_half_pos.le.trans hx.1, hx.2⟩, mem_Ici.mpr hx.1⟩, ?_⟩
   rw [hface, hfr]
-  exact Or.inr ⟨hcov ⟨by norm_num, by norm_num⟩, rfl⟩
+  exact Or.inr ⟨hcov ⟨one_half_pos.le, one_half_lt_one.le⟩, rfl⟩
 
 end DifferentialGeometry.Topology

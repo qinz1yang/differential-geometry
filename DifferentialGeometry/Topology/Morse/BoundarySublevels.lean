@@ -36,7 +36,7 @@ theorem exists_relative_morse_sublevel_thresholds (b : ℝ) :
   obtain ⟨δ,hδ,hsmall,hcritical,_⟩ := DifferentialGeometry.Manifold.Boundary.exists_regular_boundary_band
     hr.continuous hrpos W.isOpen hBW hunit
   let c₀ : ℝ := b - δ
-  have hc₀ : c₀ < b := by dsimp [c₀]; linarith
+  have hc₀ : c₀ < b := sub_lt_self b hδ
   obtain ⟨A,hA⟩ := (isCompact_range hf.continuous).bddBelow
   let a : ℝ := min (A - 1) (c₀ - 1)
   have ha : a < c₀ := lt_of_le_of_lt (min_le_right _ _) (sub_one_lt _)
@@ -45,23 +45,15 @@ theorem exists_relative_morse_sublevel_thresholds (b : ℝ) :
   have hfb : ∀ x, f x ≤ b := fun x => sub_le_self b (hrn x)
   have hcrit : ∀ x, IsCriticalPointAt (𝓡∂ n) f x → IsCriticalPointAt (𝓡∂ n) r x :=
     fun x hx => (isCriticalPointAt_const_sub_iff (hr.mdifferentiableAt (by simp)) b).mp hx
-  have hcritlt : ∀ x, IsCriticalPointAt (𝓡∂ n) f x → f x < c₀ := by
-    intro x hx
-    have hd := hcritical x (hcrit x hx)
-    dsimp [f,c₀]
-    linarith
-  have hband : f ⁻¹' Icc c₀ b ⊆ W := by
-    intro x hx
-    apply hsmall
-    change r x ≤ δ
-    have hh := hx.1
-    dsimp [f,c₀] at hh
-    linarith
+  have hcritlt : ∀ x, IsCriticalPointAt (𝓡∂ n) f x → f x < c₀ := fun x hx =>
+    sub_lt_sub_left (hcritical x (hcrit x hx)) b
+  have hband : f ⁻¹' Icc c₀ b ⊆ W := fun x hx =>
+    hsmall (show x ∈ r ⁻¹' Iic δ from (sub_le_sub_iff_left b).mp hx.1)
   have hlevel : f ⁻¹' {b} = (𝓡∂ n).boundary M := by
     ext x
-    change (b - r x ∈ ({b} : Set ℝ)) ↔ (𝓡∂ n).IsBoundaryPoint x
-    rw [mem_singleton_iff,← hrzero x]
-    constructor <;> intro h <;> linarith
+    rw [Set.mem_preimage, mem_singleton_iff]
+    exact ⟨fun h => (hrzero x).mp (sub_eq_self.mp h),
+      fun h => sub_eq_self.mpr ((hrzero x).mpr h)⟩
   have hfinite : {x : M | IsCriticalPointAt (𝓡∂ n) f x}.Finite :=
     hrfinite.subset (fun x hx => hcrit x hx)
   refine ⟨f,a,c₀,W,hf,ha,hc₀,(fun x => ⟨hax x,hfb x⟩),?_,hlevel,hBW,hband,?_,?_,hfinite,V,hV,hVc,?_,hVpos⟩
@@ -74,7 +66,6 @@ theorem exists_relative_morse_sublevel_thresholds (b : ℝ) :
   · intro y hy
     have hd := congrArg (fun L : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ => L (V y))
       (DifferentialGeometry.Manifold.mfderiv_const_sub_real (x := y) (hr.mdifferentiableAt (by simp)) b)
-    change (mfderiv (𝓡∂ n) 𝓘(ℝ, ℝ) f y) (V y) = -(mfderiv (𝓡∂ n) 𝓘(ℝ, ℝ) r y) (V y) at hd
     exact hd.trans (congrArg Neg.neg (hunit y hy))
 
 end DifferentialGeometry.Morse

@@ -151,28 +151,28 @@ theorem zero_chain_PLN_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σ
     by_contra h
     push Not at h
     have h3 : σ * ρ (sel x) ≤ 0 := mul_nonpos_of_nonpos_of_nonneg h hrx.le
-    have h4 : 8 * εc⁻¹ * (σ * ρ (sel x)) ≤ 0 := by nlinarith
-    linarith [dist_nonneg (x := z) (y := x)]
+    have h4 : 8 * εc⁻¹ * (σ * ρ (sel x)) ≤ 0 := by nlinarith only [h3, hεi]
+    linarith only [h2, h4, dist_nonneg (x := z) (y := x)]
   have hd : dist y x ≤ 88 * εc⁻¹ * max (σ * ρ (sel y)) (σ * ρ (sel x)) := by
     have h3 : dist y x ≤ dist z y + dist z x := dist_triangle_left y x z
     have hm1 : σ * ρ (sel y) ≤ max (σ * ρ (sel y)) (σ * ρ (sel x)) := le_max_left _ _
     have hm2 : σ * ρ (sel x) ≤ max (σ * ρ (sel y)) (σ * ρ (sel x)) := le_max_right _ _
-    nlinarith
-  have hΔ0 : (0 : ℝ) ≤ Δ := by linarith
+    nlinarith only [h1, h2, h3, hm1, hm2, hεi]
+  have hΔ0 : (0 : ℝ) ≤ Δ := by linarith only [hΔ]
   have hxT := gafCloud_subset_enlarged_BAUGP L Z hΔ0 st hx
   have hyT := gafCloud_subset_enlarged_BAUGP L Z hΔ0 st hy
   have hLs : 88 * εc⁻¹ * σ ≤ 1 / 5 := by
     have : εc⁻¹ * σ ≤ 1 / 10000 := by
       rw [inv_mul_le_iff₀ hε]
-      linarith
-    nlinarith
+      linarith only [hσε]
+    linarith only [this]
   have hmcb := (gafCloud_mcb_GAF2_BAUGP L Z hΔ hΛ hsmall st sel hsel hσ.le (by positivity) hLs x
       hxT y
     hyT hd).1
   have h5 : 3 / 5 * ρ (sel x) ≤ ρ (sel y) := by
     have h6 : σ * (3 / 5 * ρ (sel x)) ≤ σ * ρ (sel y) := by
       have : σ * ρ (sel x) / (5 / 3) = σ * (3 / 5 * ρ (sel x)) := by ring
-      linarith
+      linarith only [hmcb, this]
     exact le_of_mul_le_mul_left h6 hσ
   have h7 := gafCloud_preimage_ratio_GAF4_BAUGP L Z hΔ hΛ hsmall st sel hsel x hx p
     (by rw [gafStageQ_starProjection_globalMap_BAUGP]; exact hpx)
@@ -180,8 +180,7 @@ theorem zero_chain_PLN_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σ
       cgpProjMap_BAUGP L Z (gafStageTags_BAUGP L Z st) (Function.update sel y q w) = w := by
     intro w hw
     by_cases hwy : w = y
-    · subst hwy
-      rw [Function.update_self]
+    · rw [hwy, Function.update_self]
       exact hqy
     · rw [Function.update_of_ne hwy]
       exact hsel w hw
@@ -189,7 +188,7 @@ theorem zero_chain_PLN_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σ
       y hy
     (sel y) (by rw [gafStageQ_starProjection_globalMap_BAUGP]; exact hsel y hyT)
   rw [Function.update_self] at h8
-  nlinarith
+  linarith only [h5, h7, h8]
 
 end Generic
 
@@ -238,7 +237,7 @@ theorem zero_meet_absurd_PLN_BAUGP
   have h1 := zero_cutoff_ratio_GAF_BAUGP P hT he hεr hk hz
   have h2 := (scale_mem_of_dist_lt_KC P.lipschitz_scale hΛ (hρ a) hza hC).1
   have h3 : 20 * (P.zero.zero k hk).radius / T = 20 * ((P.zero.zero k hk).radius / T) := by ring
-  linarith
+  linarith only [h1, h2, h3, hρa]
 
 end R
 
@@ -279,7 +278,7 @@ theorem FirstStagePlanes_PLN_BAUGP.zero_block_BAUGP
               (ℝ² × ℝ)) :
                   BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²) →ₗ[ℝ] WithLp 2
                       (ℝ² × ℝ)) := by
-  have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith
+  have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith only [hLΛ]
   have hk := (Set.Finite.mem_toFinset _).mp k.2
   have hR := (P.zero.zero k.1 hk).radius_pos
   have hRT : 0 < (P.zero.zero k.1 hk).radius / T := div_pos hR hT
@@ -289,20 +288,22 @@ theorem FirstStagePlanes_PLN_BAUGP.zero_block_BAUGP
   have hqy' : cgpProjMap_BAUGP P.toLocalPacketsOnB P.zero (gafStageTags_BAUGP P.toLocalPacketsOnB
       P.zero 0)
       q = y := hqy
-  have hsel := A.toStagePlaneData_PLN.rsel_spec x₀ _ fun z => (A.rpre_spec z).2
+  have hsel := A.toStagePlaneData_PLN.rsel_spec x₀
+    (cgpProjMap_BAUGP P.toLocalPacketsOnB P.zero (gafStageTags_BAUGP P.toLocalPacketsOnB P.zero 0))
+    fun z => (A.rpre_spec z).2
   have hchain := zero_chain_PLN_BAUGP P.toLocalPacketsOnB P.zero hΔ hΛ hsmall 0 (A.rsel x₀) hsel hε
     hσε hpx hx hy hqy' hmeet
   have hρp' : 200 * ((P.zero.zero k.1 hk).radius / T) < ρ p := by
     have : 200 * (P.zero.zero k.1 hk).radius / T = 200 * ((P.zero.zero k.1 hk).radius / T) := by
       ring
-    linarith
+    linarith only [hρp, this]
   have hρq : 20 * (P.zero.zero k.1 hk).radius / T < ρ q := by
     have : 20 * (P.zero.zero k.1 hk).radius / T = 20 * ((P.zero.zero k.1 hk).radius / T) := by
       ring
-    nlinarith
+    linarith only [hchain, hρp', hRT, this]
   have hsa := scale_mem_of_dist_lt_KC P.lipschitz_scale hΛ (hρ a.1) (mem_ball.mp hqa)
-    (by nlinarith : Λ * (200) ≤ 1 / 4)
-  have hρa : 80 / 3 * ((P.zero.zero k.1 hk).radius / T) < ρ a.1 := by nlinarith
+    (by nlinarith only [hLΛ, hΔ, hΛ] : Λ * (200) ≤ 1 / 4)
+  have hρa : 80 / 3 * ((P.zero.zero k.1 hk).radius / T) < ρ a.1 := by linarith only [hchain, hρp', hRT, hsa.2]
   refine ⟨?_, ?_⟩
   · have hz := zsp01_original_zero_block_BAUGP P hT he hεr k hρq
     rw [blockProjCLM_apply_PLN, ← hqy']
@@ -316,13 +317,16 @@ theorem FirstStagePlanes_PLN_BAUGP.zero_block_BAUGP
     intro h
     obtain ⟨z, hz, hza⟩ := (mem_tcpListedTags_KA7_BAUGP (i := a.1)).mp h
     exact zero_meet_absurd_PLN_BAUGP P hΛ hT he hεr hk hz (mem_ball.mp hza)
-      (by nlinarith) hρa
+      (by nlinarith only [hLΛ, hΔ, hΛ]) hρa
   rw [A.toStagePlaneData_PLN.plane_of_mem hy]
   refine stagePlane_le_ker_proj_PLN A.model A.prune A.coord a q _ ?_
     (Eventually.of_forall fun u => ?_)
   · refine (A.prune a).differentiableAt.comp _ ?_
     rw [A.model_eq a]
-    exact ((contDiff_tcpModelGraph_BAUGP _ _ _ _ _ _ _ _ _ _ _).differentiable (by simp)) _
+    exact ((contDiff_tcpModelGraph_BAUGP P.toLocalPacketsOnB P.zero a.1
+        (tcpListedTags_BAUGP P.toLocalPacketsOnB P.zero a.1)
+        (tcpListedEdges_BAUGP P.toLocalPacketsOnB a.1)
+        (A.Ac a) (A.cc a) (A.A1 a) (A.c1 a) (A.Bτ a) (A.cτ a)).differentiable (by simp)) _
   · beta_reduce
     rw [A.prune_eq a, A.model_eq a, Function.comp_apply, blockRestrict_apply]
     split_ifs

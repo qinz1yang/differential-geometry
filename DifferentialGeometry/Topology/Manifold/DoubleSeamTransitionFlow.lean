@@ -97,24 +97,29 @@ theorem exists_doublePositive_frontier_chart
     frontier_range_doublePositive_subset B r hr hz hn hp
   have hpa : |doubleHeight B r hr p| < a := by rw [hp0, abs_zero]; exact ha
   let S := doubleSeamPatch B r hr hz hn c hheight hsmall hc ha b₀
+  have hseam₀ := hseam b₀
+  have hSsource := doubleSeamPatch_source B r hr hz hn c hheight hsmall hc ha b₀
+  have hStarget := doubleSeamPatch_target B r hr hz hn c hheight hsmall hc ha b₀
+  have hSsymm (z : Double B) (hz' : |doubleHeight B r hr z| < a) :
+      (S.symm z).2 = doubleHeight B r hr z :=
+    doubleSeamPatch_symm_height B r hr hz hn c hheight hsmall hc ha b₀ hz'
   have hS₁ : ContMDiffOn (J.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E) ∞ S S.source := by
-    rw [doubleSeamPatch_source]; exact (hseam b₀).1
+    rw [hSsource]; exact hseam₀.1
   have hS₂ : ContMDiffOn 𝓘(ℝ, E) (J.prod 𝓘(ℝ, ℝ)) ∞ S.symm S.target := by
-    rw [doubleSeamPatch_target]; exact (hseam b₀).2
+    rw [hStarget]; exact hseam₀.2
   let e₁ : PartialDiffeomorph (J.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E) (B × ℝ) (Double B) ∞ :=
     partialDiffeomorphOfOpenPartialHomeomorph (J.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E) S hS₁ hS₂
   have hpt : p ∈ e₁.target := by
     change p ∈ S.target
-    rw [doubleSeamPatch_target]
+    rw [hStarget]
     exact hpa
   have hq₀src : e₁.symm p ∈ e₁.source := e₁.map_target hpt
   have hq₀a : |(e₁.symm p).2| < a := by
     have h := hq₀src
     change e₁.symm p ∈ S.source at h
-    rwa [doubleSeamPatch_source] at h
+    rwa [hSsource] at h
   have hq₀zero : (e₁.symm p).2 = 0 := by
-    have hh : (S.symm p).2 = doubleHeight B r hr p :=
-      doubleSeamPatch_symm_height B r hr hz hn c hheight hsmall hc ha b₀ hpa
+    have hh := hSsymm p hpa
     rw [hp0] at hh
     exact hh
   let χ : PartialEquiv B F := extChartAt J (e₁.symm p).1
@@ -123,6 +128,7 @@ theorem exists_doublePositive_frontier_chart
       (fun b : B => (extChartAt J (e₁.symm p).1) b) (extChartAt J (e₁.symm p).1).source
     rw [extChartAt_source]
     exact contMDiffOn_extChartAt (I := J) (x := (e₁.symm p).1) (n := ∞)
+  have hsub : interior χ.target ⊆ χ.target := interior_subset
   let e₂ : PartialDiffeomorph (J.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ × F) (B × ℝ)
       (ℝ × F) ∞ :=
     { toFun := fun q => (q.2, χ q.1)
@@ -130,14 +136,11 @@ theorem exists_doublePositive_frontier_chart
       source := {q | q.1 ∈ χ.source ∧ χ q.1 ∈ interior χ.target}
       target := {y | y.2 ∈ interior χ.target}
       map_source' := fun q hq => hq.2
-      map_target' := fun y hy => ⟨χ.map_target (show y.2 ∈ χ.target from
-          interior_subset (show y.2 ∈ interior χ.target from hy)), by
-        rw [χ.right_inv (show y.2 ∈ χ.target from
-          interior_subset (show y.2 ∈ interior χ.target from hy))]
+      map_target' := fun y hy => ⟨χ.map_target (hsub hy), by
+        rw [χ.right_inv (hsub hy)]
         exact hy⟩
       left_inv' := fun q hq => Prod.ext (χ.left_inv hq.1) rfl
-      right_inv' := fun y hy => Prod.ext rfl (χ.right_inv (show y.2 ∈ χ.target from
-        interior_subset (show y.2 ∈ interior χ.target from hy)))
+      right_inv' := fun y hy => Prod.ext rfl (χ.right_inv (hsub hy))
       open_source := (hχ.continuousOn.isOpen_inter_preimage
         (isOpen_extChartAt_source (I := J) (e₁.symm p).1) isOpen_interior).preimage continuous_fst
       open_target := isOpen_interior.preimage continuous_snd
@@ -158,8 +161,7 @@ theorem exists_doublePositive_frontier_chart
             (fun y : ℝ × F => χ.symm y.2) {y | y.2 ∈ interior χ.target} :=
           (contMDiffOn_extChartAt_symm (I := J) (e₁.symm p).1).comp
             ((ContinuousLinearMap.snd ℝ ℝ F).contMDiff.contMDiffOn)
-            (fun y hy => (interior_subset : interior χ.target ⊆ χ.target)
-              (show y.2 ∈ interior χ.target from hy))
+            (fun y hy => hsub hy)
         exact h₂.prodMk h₁ }
   refine ⟨e₁.symm.trans e₂, ?_, ?_, ?_⟩
   · refine ⟨hpt, ?_⟩
@@ -186,18 +188,13 @@ theorem exists_doublePositive_frontier_chart
       have h := hxsrc.1
       change x ∈ e₁.symm.source at h
       exact h
+    have hxzero : doubleHeight B r hr x = 0 :=
+      frontier_range_doublePositive_subset B r hr hz hn hx.1
     have hx0 : (e₁.symm x).2 = 0 := by
-      have hSx : |doubleHeight B r hr x| < a := by
-        rw [show doubleHeight B r hr x = 0 from
-          frontier_range_doublePositive_subset B r hr hz hn hx.1, abs_zero]
-        exact ha
-      have h : (S.symm x).2 = doubleHeight B r hr x :=
-        doubleSeamPatch_symm_height B r hr hz hn c hheight hsmall hc ha b₀ hSx
-      exact h.trans (frontier_range_doublePositive_subset B r hr hz hn hx.1)
-    have hev : (fun z : Double B => ((e₁.symm.trans e₂) z).1) =ᶠ[𝓝 x]
-        (fun z : Double B => (e₁.symm z).2) := by
-      filter_upwards [((e₁.symm.trans e₂).open_source.mem_nhds hxsrc)] with z _
-      rfl
+      have hSx : |doubleHeight B r hr x| < a := by rw [hxzero, abs_zero]; exact ha
+      exact (hSsymm x hSx).trans hxzero
+    have hfun : (fun z : Double B => ((e₁.symm.trans e₂) z).1) =
+        (fun z : Double B => (e₁.symm z).2) := rfl
     have hcd : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ × F)
         ((e₁.symm.trans e₂) : Double B → ℝ × F) x :=
       (e₁.symm.trans e₂).mdifferentiableAt (by norm_num) hxsrc
@@ -245,15 +242,12 @@ theorem exists_doublePositive_frontier_chart
     have hlast : ((mfderiv (J.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E) e₁ (e₁.symm x)).inverse (X x)).2
         = 0 := by
       have hxeq : S (e₁.symm x) = x := e₁.right_inv hxt
-      have hX : X x = X (doubleSeamPatch B r hr hz hn c hheight hsmall hc ha b₀ (e₁.symm x)) :=
-        (congrArg X hxeq).symm
+      have hX : X x = X (S (e₁.symm x)) := (congrArg X hxeq).symm
       have hA : mfderiv (J.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E) e₁ (e₁.symm x) =
-          mfderiv (J.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E)
-            (doubleSeamPatch B r hr hz hn c hheight hsmall hc ha b₀) (e₁.symm x) := rfl
+          mfderiv (J.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E) S (e₁.symm x) := rfl
       rw [hA, hX]
       exact htan (e₁.symm x) hx0
-    rw [hfirst]
-    rw [hev.mfderiv_eq]
+    rw [hfirst, hfun]
     exact hsecond.trans hlast
 
 theorem compactSupportFlow_doublePositive_mem_iff
@@ -288,16 +282,12 @@ theorem compactSupportFlow_doublePositive_mem_iff
       (Φ t x ∈ range (doublePositive B) ↔ x ∈ range (doublePositive B)) ∧
       ((Φ t).symm x ∈ range (doublePositive B) ↔ x ∈ range (doublePositive B)) := by
   intro Φ t x
-  have hcharts : ∀ p ∈ frontier (range (doublePositive B)), X p ≠ 0 →
-      ∃ e : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, ℝ × F) (Double B) (ℝ × F) ∞,
-        p ∈ e.source ∧
-        e.toOpenPartialHomeomorph.IsImage (range (doublePositive B)) {z | 0 ≤ z.1} ∧
-        ∀ y ∈ frontier (range (doublePositive B)) ∩ e.source,
-          (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ × F) e y (X y)).1 = 0 :=
-    fun p hp _ => exists_doublePositive_frontier_chart B J r hr hz hn c hheight hsmall hc ha
+  have hcharts (p : Double B) (hp : p ∈ frontier (range (doublePositive B)))
+      (_ : X p ≠ 0) :=
+    exists_doublePositive_frontier_chart B J r hr hz hn c hheight hsmall hc ha
       hseam b₀ X htan p hp
-  have h := Diffeomorph.compactSupportFlow_mem_iff_of_boundary_tangent X hX hsupp
-    (range (doublePositive B)) hcharts
+  have h := Diffeomorph.compactSupportFlow_mem_iff_of_boundary_tangent (F := E) (E := F)
+    (I := 𝓘(ℝ, E)) (M := Double B) X hX hsupp (range (doublePositive B)) hcharts
   have h' := h t x
   exact ⟨h'.2.1, h'.2.2.2⟩
 
@@ -332,14 +322,12 @@ theorem compactSupportFlow_doublePositive_image_eq
     ∀ t : ℝ, Φ t '' range (doublePositive B) = range (doublePositive B) ∧
       (Φ t).symm '' range (doublePositive B) = range (doublePositive B) := by
   intro Φ t
-  have hmem := compactSupportFlow_doublePositive_mem_iff B J r hr hz hn c hheight hsmall hc ha
-    hseam b₀ X hX hsupp htan
+  have hmem := compactSupportFlow_doublePositive_mem_iff (M := M) (E := E) (F := F) (G := G)
+    B J r hr hz hn c hheight hsmall hc ha hseam b₀ X hX hsupp htan
   have h' := hmem t
-  exact ⟨image_eq_self_of_mem_iff (f := (Φ t : Double B → Double B))
-      (g := ((Φ t).symm : Double B → Double B))
-      (fun y => (Φ t).apply_symm_apply y) (fun z => (h' z).1),
-    image_eq_self_of_mem_iff (f := ((Φ t).symm : Double B → Double B))
-      (g := (Φ t : Double B → Double B))
-      (fun y => (Φ t).symm_apply_apply y) (fun z => (h' z).2)⟩
+  exact ⟨image_eq_self_of_mem_iff (f := (Φ t).toEquiv) (g := (Φ t).symm.toEquiv)
+      (fun y => (Φ t).toEquiv.apply_symm_apply y) (fun z => (h' z).1),
+    image_eq_self_of_mem_iff (f := (Φ t).symm.toEquiv) (g := (Φ t).toEquiv)
+      (fun y => (Φ t).toEquiv.symm_apply_apply y) (fun z => (h' z).2)⟩
 
 end DifferentialGeometry.Topology

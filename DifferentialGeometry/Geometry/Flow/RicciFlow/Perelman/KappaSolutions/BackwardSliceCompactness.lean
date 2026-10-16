@@ -31,32 +31,29 @@ theorem backwardSliceApproximateMetricCompactness_of_redLength_le
     {A : ℝ} (hbase : ∀ i, redLength F.S 0 p (q i) (tau i) ≤ A) :
     backwardSliceApproximateMetricCompactness F hF tau htau q := by
   let X := backwardSliceSequence F tau htau q
-  have hjets : ∀ R : ℝ, 0 < R → ∀ m : ℕ, ∃ C : ℝ, 0 ≤ C ∧
-      ∀ᶠ i in atTop, HasLocalCurvDerivBound (I := I) (X.obj i) (X.obj i).basepoint R m C := by
-    intro R hR m
-    let K := 1 + (Module.finrank ℝ E : ℝ) ^ 2 *
-      (3 * (Real.sqrt A + Real.sqrt 3 / 2 * (R + 1)) ^ 2)
-    have hK : 0 ≤ K := by dsimp only [K]; positivity
-    refine ⟨shiLocalUniformBound (Module.finrank ℝ E) m K (Real.sqrt K) * K,
-      mul_nonneg (shiLocalUniformBound_nonneg _ _ _ _) hK, Eventually.of_forall ?_⟩
-    intro i x hx
-    exact curvDerivNorm_le_of_rescaled_distance_le F hF p (q i) x (htau i) hR.le (hbase i) hx m
-  have hinj : ∀ R : ℝ, 0 < R → ∃ eta : ℝ, 0 < eta ∧
-      ∀ᶠ i in atTop, ∀ x : (X.obj i).M,
-        riemannianEDistOf (X.obj i).metric (X.obj i).basepoint x ≤ ENNReal.ofReal R →
-        HasInjRadiusAt (I := I) (X.obj i) x eta := by
-    intro R hR
-    obtain ⟨eta, heta, hinj⟩ := exists_backwardSliceSequence_injRadius_bound F hF p tau htau q hbase hR.le
-    exact ⟨eta, heta, Eventually.of_forall hinj⟩
+  have hcomplete := backwardSliceSequence_complete F hF tau htau q
+  have hconnected := backwardSliceSequence_connected F hF tau htau q
   obtain ⟨phi, hphi, hpair⟩ :=
     exists_subsequence_pairwise_metric_approximation_of_local_curvature_injectivity_on_balls X
-      (backwardSliceSequence_complete F hF tau htau q)
-      (backwardSliceSequence_connected F hF tau htau q) hjets hinj
-  refine ⟨phi, hphi, ?_⟩
-  exact HasPairwiseApproximateIsometries.of_partial_metric_approximations (X.subseq phi)
-    (fun k => properMetricOn (X.obj (phi k))
-      ((backwardSliceSequence_complete F hF tau htau q).complete (phi k))
-      (backwardSliceSequence_connected F hF tau htau q (phi k))) hpair
+      hcomplete hconnected
+      (fun R hR m => by
+        let K := 1 + (Module.finrank ℝ E : ℝ) ^ 2 *
+          (3 * (Real.sqrt A + Real.sqrt 3 / 2 * (R + 1)) ^ 2)
+        have hK : 0 ≤ K := by
+          dsimp only [K]
+          exact add_nonneg (by norm_num)
+            (mul_nonneg (sq_nonneg _) (mul_nonneg (by norm_num) (sq_nonneg _)))
+        refine ⟨shiLocalUniformBound (Module.finrank ℝ E) m K (Real.sqrt K) * K,
+          mul_nonneg (shiLocalUniformBound_nonneg _ _ _ _) hK, Eventually.of_forall ?_⟩
+        intro i x hx
+        exact curvDerivNorm_le_of_rescaled_distance_le F hF p (q i) x (htau i) hR.le (hbase i) hx m)
+      (fun R hR => by
+        obtain ⟨eta, heta, hbound⟩ :=
+          exists_backwardSliceSequence_injRadius_bound F hF p tau htau q hbase hR.le
+        exact ⟨eta, heta, Eventually.of_forall hbound⟩)
+  exact ⟨phi, hphi, HasPairwiseApproximateIsometries.of_partial_metric_approximations (X.subseq phi)
+    (fun k => properMetricOn (X.obj (phi k)) (hcomplete.complete (phi k)) (hconnected (phi k)))
+    hpair⟩
 
 theorem exists_backward_slice_centers_with_approximate_metric_compactness
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)

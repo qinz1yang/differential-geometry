@@ -60,29 +60,13 @@ theorem harmonic_map_flow_inverse_metric_has_deTurck_derivative
   let W : ℝ → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ := fun s =>
     deTurckVF (I := I)
       (Diffeomorph.pullbackMetric (g_RF s) (Ψ_fam s).symm) g_bg
-  have hΨneg : ∀ y : M, ∀ t ∈ Set.Ioo (0 : ℝ) T,
-      HasMFDerivWithinAt 𝓘(ℝ, ℝ) I
-        (fun s : ℝ => (Ψ_fam s : M → M) y) (Set.Ici (0 : ℝ)) t
-        ((1 : ℝ →L[ℝ] ℝ).smulRight
-          (-(W t ((Ψ_fam t : M → M) y)))) := by
-    intro y t ht
-    have hneg := harmonic_map_flow_has_negative_deTurck_velocity (I := I) g_RF g_bg T Ψ_fam hHMF y t ht
-    simpa only [W] using hneg
-  have hInvOde : ∀ x : M, ∀ t ∈ Set.Ioo (0 : ℝ) T,
-      HasMFDerivWithinAt 𝓘(ℝ, ℝ) I
-        (fun s : ℝ => ((Ψ_fam s).symm : M → M) x)
-        (Set.Ici (0 : ℝ)) t
-        ((1 : ℝ →L[ℝ] ℝ).smulRight
-          (Diffeomorph.pushforward (Ψ_fam t).symm (W t)
-            (((Ψ_fam t).symm : M → M) x))) := by
-    intro x t ht
-    exact symm_gauge_velocity (I := I) Ψ_fam W T hΨneg hjoint hsymm_joint t ht x
-  apply ricci_pullback_DT (I := I) g_RF g_bg T (fun s => (Ψ_fam s).symm)
-    hRF_deriv
-  · intro x t ht
-    simpa only [W] using hInvOde x t ht
-  · exact hsymm_joint
-  · exact hgram_RF
+  refine ricci_pullback_DT (I := I) g_RF g_bg T (fun s => (Ψ_fam s).symm)
+    hRF_deriv ?_ hsymm_joint hgram_RF
+  intro x t ht
+  refine symm_gauge_velocity (I := I) Ψ_fam W T ?_ hjoint hsymm_joint t ht x
+  intro y t ht
+  simpa only [W] using
+    harmonic_map_flow_has_negative_deTurck_velocity (I := I) g_RF g_bg T Ψ_fam hHMF y t ht
 
 end DifferentialGeometry.PDE.RicciFlow.Pullback
 

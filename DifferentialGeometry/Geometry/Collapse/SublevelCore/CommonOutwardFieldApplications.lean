@@ -53,7 +53,7 @@ theorem twoTarget_field_ball_collar
     exists_smooth_outward_field_two_targets (I := I) g hEnorm hsec p
       (soul_isCompact_closedBall (I := I) g hEnorm p 1)
   have hA₁ : 0 < A₁ := hA₀.trans hA₀₁
-  set C₀ : Set M := {q | A₁ ≤ dist p q ∧ dist p q ≤ A₁ + 1} with hC₀def
+  let C₀ : Set M := {q | A₁ ≤ dist p q ∧ dist p q ≤ A₁ + 1}
   have hC₀closed : IsClosed C₀ :=
     (isClosed_le continuous_const (continuous_const.dist continuous_id)).inter
       (isClosed_le (continuous_const.dist continuous_id) continuous_const)
@@ -63,22 +63,21 @@ theorem twoTarget_field_ball_collar
   have hC₀n : C₀ ⊆ ball p (A₁ + 2) \ {p} := by
     intro q hq
     refine ⟨?_, ?_⟩
-    · rw [mem_ball, dist_comm]; linarith [hq.2]
+    · rw [mem_ball, dist_comm]; linarith only [hq.2]
     · intro hqp
       rw [mem_singleton_iff] at hqp
       subst hqp
       have := hq.1
       rw [dist_self] at this
-      linarith
+      exact absurd this (not_le_of_gt hA₁)
   obtain ⟨α, B, hα, hB, U, hU, hC₀U, hUc, -, hbounds⟩ :=
     exists_uniform_collar_of_strict_point_directions_of_radius (I := I) g hEnorm p hC₀ hC₀n
       isOpen_univ (subset_univ _) (fun y => X y) X.contMDiff.continuous.continuousOn
-      (fun q hq v hv => (hX q hq.1 v (Or.inl hv)).trans_lt (by norm_num))
+      (fun q hq v hv => (hX q hq.1 v (Or.inl hv)).trans_lt (by norm_num1))
   refine ⟨A₁, hA₁, X, fun q hq => hX0 q ?_, fun q hq v hv => hX q hq v (Or.inr hv),
     α, B, hα, hB, U, hU, hC₀U, hUc, hbounds⟩
   have := hSball hq
-  rw [mem_ball] at this
-  rw [dist_comm]
+  rw [mem_ball, dist_comm] at this
   exact this.le
 
 end DifferentialGeometry.Geometry.Collapse

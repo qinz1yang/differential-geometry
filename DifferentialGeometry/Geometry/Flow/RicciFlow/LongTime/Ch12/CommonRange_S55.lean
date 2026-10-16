@@ -35,13 +35,15 @@ theorem common_range_lift_S55 (K : ObservedHistory.{u}) {X : Type*} [Topological
           K.backwardSurvivorMap f₂ l₂ o₂ j ((le_max_right _ _).trans hj1)
             (hj2.trans (min_le_right _ _)) (φ₂ x)) := by
   have o : max f₁ f₂ ≤ min l₁ l₂ := le_trans (max_le hc₁.1 hc₂.1) (le_min hc₁.2 hc₂.2)
-  refine ⟨o, fun x => survivorRestrict_S49 K o₁ o (le_max_left _ _) (min_le_left _ _) (φ₁ x),
-    fun x => survivorRestrict_S49 K o₂ o (le_max_right _ _) (min_le_right _ _) (φ₂ x),
-    (contMDiff_survivorRestrict_S49 K o₁ o (le_max_left _ _) (min_le_left _ _)).comp_contMDiffOn h₁,
-    (contMDiff_survivorRestrict_S49 K o₂ o (le_max_right _ _) (min_le_right _ _)).comp_contMDiffOn h₂,
-    fun j hj1 hj2 x => backwardSurvivorMap_survivorRestrict_S49 K o₁ o (le_max_left _ _)
-      (min_le_left _ _) j hj1 hj2 (φ₁ x),
-    fun j hj1 hj2 x => backwardSurvivorMap_survivorRestrict_S49 K o₂ o (le_max_right _ _)
-      (min_le_right _ _) j hj1 hj2 (φ₂ x)⟩
+  have hf₁ : f₁ ≤ max f₁ f₂ := le_max_left _ _
+  have hl₁ : min l₁ l₂ ≤ l₁ := min_le_left _ _
+  have hf₂ : f₂ ≤ max f₁ f₂ := le_max_right _ _
+  have hl₂ : min l₁ l₂ ≤ l₂ := min_le_right _ _
+  refine ⟨o, fun x => survivorRestrict_S49 K o₁ o hf₁ hl₁ (φ₁ x),
+    fun x => survivorRestrict_S49 K o₂ o hf₂ hl₂ (φ₂ x),
+    (contMDiff_survivorRestrict_S49 K o₁ o hf₁ hl₁).comp_contMDiffOn h₁,
+    (contMDiff_survivorRestrict_S49 K o₂ o hf₂ hl₂).comp_contMDiffOn h₂,
+    fun j hj1 hj2 x => backwardSurvivorMap_survivorRestrict_S49 K o₁ o hf₁ hl₁ j hj1 hj2 (φ₁ x),
+    fun j hj1 hj2 x => backwardSurvivorMap_survivorRestrict_S49 K o₂ o hf₂ hl₂ j hj1 hj2 (φ₂ x)⟩
 
 end GC.LongTime.Ch12

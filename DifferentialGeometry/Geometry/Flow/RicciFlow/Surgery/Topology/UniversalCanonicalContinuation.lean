@@ -82,6 +82,8 @@ private theorem universalDeepContinuation :
       ∃ η : ℝ, 0 < η ∧ G.CanonicalBoundsOn ε C1 C2 qcan τmin Ctime Cgrad t₀ η
         fun y t => 2 * theta ≤ G.flow.scalar t y * (t - a) := by
     intro P a s G qcan t₀ hq hpinch ht₀ hnc
+    have : IsManifold ThreeModel 1 P.Carrier :=
+      IsManifold.of_le (I := ThreeModel) (M := P.Carrier) (n := ((⊤ : ℕ∞) : WithTop ℕ∞)) (by decide)
     have hbounds : ∀ η : ℝ, (∀ (τ : (RealTimeInterval.closedOpen a s G.lt).FlowTime)
         (B : Perelman.FlowMetricBall G.flow τ), (τ : ℝ) < t₀ + η → B.radius ≤ ε →
           B.IsParabolicallyRmControlled → B.IsKappaNoncollapsed (κ * Real.exp (-6))) →
@@ -92,7 +94,9 @@ private theorem universalDeepContinuation :
       have hwin : a ≤ t - theta / G.flow.scalar t y := by
         have h : theta / G.flow.scalar t y ≤ t - a := by
           rw [div_le_iff₀ hRpos]
-          nlinarith
+          calc theta ≤ 2 * theta := by linarith
+            _ ≤ G.flow.scalar t y * (t - a) := hage
+            _ = (t - a) * G.flow.scalar t y := mul_comm _ _
         linarith
       obtain ⟨W, hWc⟩ := hW P a s G y t hts (hq.trans hR.le) hwin
         (fun v hv z => hpinch v ⟨hwin.trans hv.1, hv.2.trans_lt hts⟩ z)
@@ -127,9 +131,15 @@ private theorem universalDeepContinuation :
     one_pos, ?_⟩
   intro qcan hq p₀ δbound ρbound _ _ _ _ _ H hH hpinch
   refine ⟨fun j _ _ _ t₀ ht₀ _ _ _ hnc => ?_, fun s G hG hpG _ _ _ _ t₀ ht₀ _ _ _ hnc => ?_⟩
-  · exact key _ _ _ (H.toHistory.event j).incoming qcan t₀ hq (hpinch j) ht₀
+  · have : IsManifold ThreeModel 1 (H.toHistory.stage j.castSucc).Carrier :=
+      IsManifold.of_le (I := ThreeModel) (M := (H.toHistory.stage j.castSucc).Carrier) (n := ((⊤ : ℕ∞) : WithTop ℕ∞))
+        (by decide)
+    exact key _ _ _ (H.toHistory.event j).incoming qcan t₀ hq (hpinch j) ht₀
       (H.isKappaNoncollapsed_of_noncollapsedBefore hκ hnc j)
-  · exact key _ _ _ G qcan t₀ hq hpG ht₀
+  · have : IsManifold ThreeModel 1 (H.stage (Fin.last H.eventCount)).Carrier :=
+      IsManifold.of_le (I := ThreeModel) (M := (H.stage (Fin.last H.eventCount)).Carrier) (n := ((⊤ : ℕ∞) : WithTop ℕ∞))
+        (by decide)
+    exact key _ _ _ G qcan t₀ hq hpG ht₀
       (H.isKappaNoncollapsed_of_terminalNoncollapsedBefore hH.2.1 G hG.2 hκ hnc)
 
 private theorem exists_strictMono_threshold_subsequence (f : ℕ → ℝ) (c : ℝ) :
@@ -340,18 +350,19 @@ private theorem universalCrossingContinuation :
   choose H s G p p₀ records δb ρb qs t₀ η t y hH hG hrec hq hpar hscale hpinch hslabs hbefore
     hsliver hbad hclause using hpack
   have hts : ∀ n, t n < s n := fun n => (hbad n).2.2.1.trans (hsliver n).2.1
-  have hRpos : ∀ n, 0 < (G n).flow.scalar (t n) (y n) := fun n =>
+  let R : ℕ → ℝ := fun n => (G n).flow.scalar (t n) (y n)
+  have hRpos : ∀ n, 0 < R n := fun n =>
     (lt_of_lt_of_le (hnatOnePos n) (hq n).1).trans (hbad n).2.2.2.1
   have hR := RetainedCoreHistory.tendsto_scalar_at_bad_point_atTop hq hbad
   have hRt := RetainedCoreHistory.tendsto_scalar_mul_time_atTop_of_inCutoffClass (B := fun _ => B)
     hH G (fun n => (hG n).2) y (fun n => ⟨(hbad n).1.le, hts n⟩) hR
-  have hgap : Tendsto (fun n => (G n).flow.scalar (t n) (y n) * (t n - t₀ n)) atTop (𝓝 0) := by
-    have hup : ∀ n, (G n).flow.scalar (t n) (y n) * (t n - t₀ n) ≤ 1 / ((n : ℝ) + 1) := by
+  have hgap : Tendsto (fun n => R n * (t n - t₀ n)) atTop (𝓝 0) := by
+    have hup : ∀ n, R n * (t n - t₀ n) ≤ 1 / ((n : ℝ) + 1) := by
       intro n
       have h1 := ((hsliver n).2.2.2.1 (t n) ⟨(hbad n).2.1, (hbad n).2.2.1.le⟩ (y n)).1
       have hgap : t n - t₀ n ≤ η n := by linarith only [(hbad n).2.2.1]
       exact (mul_le_mul_of_nonneg_left hgap (hRpos n).le).trans h1
-    have hlow : ∀ n, 0 ≤ (G n).flow.scalar (t n) (y n) * (t n - t₀ n) := fun n =>
+    have hlow : ∀ n, 0 ≤ R n * (t n - t₀ n) := fun n =>
       mul_nonneg (hRpos n).le (sub_nonneg.mpr (hbad n).2.1)
     exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
       tendsto_one_div_add_atTop_nhds_zero_nat hlow hup
@@ -370,24 +381,25 @@ private theorem universalCrossingContinuation :
     congrArg (H n).time (hlast n)
   have hlt : ∀ n, (K n).toHistory.time ((K n).toHistory.activeStage (τ n)) < (τ n : ℝ) :=
     fun n => (htime n).trans_lt (hbad n).1
-  have hscal : ∀ n, metricScalarAt ((K n).toHistory.stageMetric
-      ((K n).toHistory.activeStage (τ n)) (τ n)) (ŷ n) = (G n).flow.scalar (t n) (y n) :=
+  let S : ℕ → ℝ := fun n => metricScalarAt ((K n).toHistory.stageMetric
+      ((K n).toHistory.activeStage (τ n)) (τ n)) (ŷ n)
+  have hscal : ∀ n, S n = R n :=
     fun n => RetainedCoreHistory.metricScalarAt_extendAt_eq (H n) (hH n).2.1 (G n) (hG n).2
       (hbad n).1 (hts n) (y n) (ŷ n) (hŷ n)
   have hdin := fun n => (H n).derivativeBound_inputs_extendAt (hH n).2.1 (G n) (hG n).2 (hbad n).1
     (hts n) (hq0 n).le (hslabs n).2.1
     ((G n).derivativeBoundBefore_mono (hbad n).2.2.1.le (hsliver n).2.2.1)
   obtain ⟨σ₀, hσ₀, hmode₀⟩ : ∃ σ₀ : ℕ → ℕ, StrictMono σ₀ ∧
-      ((∀ i, τ₀ ≤ (G (σ₀ i)).flow.scalar (t (σ₀ i)) (y (σ₀ i)) *
+      ((∀ i, τ₀ ≤ R (σ₀ i) *
           (t (σ₀ i) - (H (σ₀ i)).time (Fin.last (H (σ₀ i)).eventCount))) ∨
-        ∀ i, (G (σ₀ i)).flow.scalar (t (σ₀ i)) (y (σ₀ i)) *
+        ∀ i, R (σ₀ i) *
           (t (σ₀ i) - (H (σ₀ i)).time (Fin.last (H (σ₀ i)).eventCount)) < τ₀) := by
     exact exists_strictMono_threshold_subsequence
-      (fun n => (G n).flow.scalar (t n) (y n) *
+      (fun n => R n *
         (t n - (H n).time (Fin.last (H n).eventCount))) τ₀
   obtain ⟨ψ, hψ, hdich⟩ := exists_strictMono_maximal_depth
     (fun σ T => ObservedHistory.DepthExtendable (fun n => (K n).toHistory) τ ŷ
-      (fun n => (G n).flow.scalar (t n) (y n)) σ T)
+      (fun n => R n) σ T)
     (fun _ _ _ hT' hle h => ObservedHistory.DepthExtendable.mono_depth h hRpos hT' hle)
     (fun _ _ _ hψ h => ObservedHistory.DepthExtendable.comp h hψ)
     (fun _ _ _ hσ h => ObservedHistory.DepthExtendable.congr h hσ) σ₀
@@ -396,27 +408,27 @@ private theorem universalCrossingContinuation :
   rcases hdich with hall | ⟨Tstar, hT, hall, hmax⟩
   · obtain ⟨σ, hσ, hall, hmode⟩ : ∃ σ : ℕ → ℕ, StrictMono σ ∧
         (∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable (fun n => (K n).toHistory) τ ŷ
-          (fun n => (G n).flow.scalar (t n) (y n)) σ T) ∧
-        ((∀ m, τ₀ ≤ (G (σ m)).flow.scalar (t (σ m)) (y (σ m)) *
+          (fun n => R n) σ T) ∧
+        ((∀ m, τ₀ ≤ R (σ m) *
             (t (σ m) - (H (σ m)).time (Fin.last (H (σ m)).eventCount))) ∨
-          ∀ m, (G (σ m)).flow.scalar (t (σ m)) (y (σ m)) *
+          ∀ m, R (σ m) *
             (t (σ m) - (H (σ m)).time (Fin.last (H (σ m)).eventCount)) < τ₀) :=
       ⟨σ₀ ∘ ψ, hσ₀.comp hψ, hall, hmode₀.imp (fun h m => h (ψ m)) (fun h m => h (ψ m))⟩
-    have hmodeK : (∀ m, τ₀ ≤ (G (σ m)).flow.scalar (t (σ m)) (y (σ m)) *
+    have hmodeK : (∀ m, τ₀ ≤ R (σ m) *
           ((τ (σ m) : ℝ) - (K (σ m)).toHistory.time
             ((K (σ m)).toHistory.activeStage (τ (σ m))))) ∨
-        ∀ m, (G (σ m)).flow.scalar (t (σ m)) (y (σ m)) *
+        ∀ m, R (σ m) *
           ((τ (σ m) : ℝ) - (K (σ m)).toHistory.time
             ((K (σ m)).toHistory.activeStage (τ (σ m)))) < τ₀ := by
       refine hmode.imp (fun h m => ?_) (fun h m => ?_)
       · exact (h m).trans_eq (congrArg
-          (fun a : ℝ => (G (σ m)).flow.scalar (t (σ m)) (y (σ m)) * (t (σ m) - a))
+          (fun a : ℝ => R (σ m) * (t (σ m) - a))
           (htime (σ m))).symm
       · exact (congrArg
-          (fun a : ℝ => (G (σ m)).flow.scalar (t (σ m)) (y (σ m)) * (t (σ m) - a))
+          (fun a : ℝ => R (σ m) * (t (σ m) - a))
           (htime (σ m))).trans_lt (h m)
     obtain ⟨ψ₃, hψ₃, hev⟩ := hX5 (fun m => (K (σ m)).toHistory) (fun m => τ (σ m))
-      (fun m => ŷ (σ m)) (fun m => (G (σ m)).flow.scalar (t (σ m)) (y (σ m)))
+      (fun m => ŷ (σ m)) (fun m => R (σ m))
       (fun m => hRpos (σ m)) (fun m => hscal (σ m)) (hR.comp hσ.tendsto_atTop)
       (fun m => hlt (σ m)) hmodeK (fun A T hA hT => hall T hT A hA) hκ hε
       (t₀ := fun m => t₀ (σ m)) (hgap.comp hσ.tendsto_atTop)
@@ -444,10 +456,10 @@ private theorem universalCrossingContinuation :
       (ŷ (σ (ψ₃ i))) (hŷ (σ (ψ₃ i))) (hlt (σ (ψ₃ i))) hC1le hC2le hCC hCg hτle hwit hder hgrad)
   · obtain ⟨σ, hσ, hall, hmax⟩ : ∃ σ : ℕ → ℕ, StrictMono σ ∧
         (∀ T : ℝ, 0 < T → T < Tstar → ObservedHistory.DepthExtendable (fun n => (K n).toHistory)
-          τ ŷ (fun n => (G n).flow.scalar (t n) (y n)) σ T) ∧
+          τ ŷ (fun n => R n) σ T) ∧
         ∀ χ : ℕ → ℕ, StrictMono χ → ∀ T : ℝ, Tstar < T →
           ¬ ObservedHistory.DepthExtendable (fun n => (K n).toHistory) τ ŷ
-            (fun n => (G n).flow.scalar (t n) (y n)) (σ ∘ χ) T :=
+            (fun n => R n) (σ ∘ χ) T :=
       ⟨σ₀ ∘ ψ, hσ₀.comp hψ, hall, hmax⟩
     obtain ⟨ψ₂, hψ₂, M, hM, hanc⟩ :=
       RetainedCoreHistory.exists_subseq_windowAnchorBound_of_depthExtendable hε hεcone hκ hphi hCs
@@ -574,6 +586,9 @@ theorem exists_universal_canonicalNeighborhoodContinuation :
     (hρ.trans ((min_le_right _ _).trans (min_le_right _ _))) H hH p records hrec hpinch
   refine ⟨?_, ?_⟩
   · intro j hcan hder hgrad hspat t₀ ht₀ hcb hdb hgb hsb hnc
+    have : IsManifold ThreeModel 1 (H.toHistory.stage j.castSucc).Carrier :=
+      IsManifold.of_le (I := ThreeModel) (M := (H.toHistory.stage j.castSucc).Carrier) (n := ((⊤ : ℕ∞) : WithTop ℕ∞))
+        (by decide)
     obtain ⟨η₁, hη₁, h₁⟩ := hd.1 j hcan hder hgrad t₀ ht₀ hcb hdb hgb hnc
     obtain ⟨η₂, hη₂, h₂⟩ := hw.1 j hcan hder hgrad t₀ ht₀ hcb hdb hgb hnc
     obtain ⟨η₃, hη₃, h₃⟩ := hx.1 j hcan hder hgrad hspat t₀ ht₀ hcb hdb hgb hsb hnc
@@ -586,6 +601,9 @@ theorem exists_universal_canonicalNeighborhoodContinuation :
       · exact Or.inr (Or.inl hc)
       · exact Or.inr (Or.inr ⟨h, hc⟩)
   · intro s G hG hpG hcan hder hgrad hspat hncL t₀ ht₀ hcb hdb hgb hsb hnc
+    have : IsManifold ThreeModel 1 (H.stage (Fin.last H.eventCount)).Carrier :=
+      IsManifold.of_le (I := ThreeModel) (M := (H.stage (Fin.last H.eventCount)).Carrier) (n := ((⊤ : ℕ∞) : WithTop ℕ∞))
+        (by decide)
     obtain ⟨η₁, hη₁, h₁⟩ := hd.2 s G hG hpG hcan hder hgrad hncL t₀ ht₀ hcb hdb hgb hnc
     obtain ⟨η₂, hη₂, h₂⟩ := hw.2 s G hG hpG hcan hder hgrad hncL t₀ ht₀ hcb hdb hgb hnc
     obtain ⟨η₃, hη₃, h₃⟩ :=

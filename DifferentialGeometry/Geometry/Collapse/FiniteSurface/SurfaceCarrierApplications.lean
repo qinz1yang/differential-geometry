@@ -56,11 +56,9 @@ theorem surfaceFactor_smoothCarrier_of_finite_limit {N W : Type u} [MetricSpace 
               ∀ (x : S) (v w : TangentSpace (𝓡 2) x), κ.sectionalCurvature x v w = 0)) := by
   let _ : RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x) := ⟨G.toRiemannianMetric⟩
   let _ : IsRiemannianManifold 𝓘(ℝ, E3) N := hRiem
-  have hsec' : ∀ (x : N) (v w : TangentSpace 𝓘(ℝ, E3) x),
-      0 ≤ (finiteMetricReindex K hK G).sectionalCurvature x v w := fun x v w => hsec x v w
   obtain ⟨S, mS, cS, iS, hc, hconn, φ, -, -, κ, -, hκ, hor⟩ :=
     surfaceFactor_smoothCarrier (finiteMetricReindex K hK G) (two_le_reindex K hK)
-      (finiteMetricReindex_enorm K hK G) hsec' hD e
+      (finiteMetricReindex_enorm K hK G) (fun x v w => hsec x v w) hD e
   exact ⟨S, mS, cS, iS, hc, hconn, ⟨φ⟩, κ, hκ, hor⟩
 
 end DifferentialGeometry.Geometry.Collapse

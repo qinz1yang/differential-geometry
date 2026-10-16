@@ -50,20 +50,7 @@ theorem rawTensorConnLapIter_intrinsicL2_le_tensorPouSobolevNorm_sq_one
     intro x
     rw [rawTensorConnLapIter_one]
     exact rawTensorConnLapSmooth_toSection_apply (I := I) g r s T x
-  have h_integral_eq :
-      ∫⁻ b, ENNReal.ofReal
-          (riemannianFiberNormSq (I := I) (M := M) g r s b
-            ((rawTensorConnLapIter (I := I) g r s 1 T).toSection b))
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-      ∫⁻ b, ENNReal.ofReal
-          (riemannianFiberNormSq (I := I) (M := M) g r s b
-            (rawTensorConnLap (I := I) g r s
-              (fun z : M => T.toSection z) b))
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-    refine lintegral_congr ?_
-    intro b
-    rw [h_iter_section b]
-  rw [h_integral_eq]
+  rw [lintegral_congr fun b => by rw [h_iter_section b]]
   exact hbound T
 
 end Elliptic

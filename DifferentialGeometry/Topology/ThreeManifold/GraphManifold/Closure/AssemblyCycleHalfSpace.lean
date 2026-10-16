@@ -80,10 +80,11 @@ theorem halfSpace_cone_estimate {ℓ : E →L[ℝ] ℝ} {A : E ≃L[ℝ] F} {v :
   rw [hdiff]
   calc |ℓ (A.symm e)| = ‖ℓ (A.symm e)‖ := (Real.norm_eq_abs _).symm
     _ ≤ ‖ℓ‖ * ‖A.symm e‖ := ℓ.le_opNorm _
-    _ ≤ ‖ℓ‖ * (N * (c * ‖v‖)) := by
-        gcongr
-        exact hAe.trans (mul_le_mul_of_nonneg_left hd hN0)
-    _ ≤ ‖ℓ‖ * (N * (c * (2 * N * ‖d‖))) := by gcongr
+    _ ≤ ‖ℓ‖ * (N * (c * ‖v‖)) :=
+        mul_le_mul_of_nonneg_left (hAe.trans (mul_le_mul_of_nonneg_left hd hN0)) (norm_nonneg ℓ)
+    _ ≤ ‖ℓ‖ * (N * (c * (2 * N * ‖d‖))) :=
+        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hv hc) hN0)
+          (norm_nonneg ℓ)
     _ = 2 * ‖ℓ‖ * N ^ 2 * c * ‖d‖ := by ring
 
 /-- **Exterior estimate.** Let `ℓ` support a set `Q` at `x₀` (`ℓ x₀ ≤ ℓ` on `Q`) and let `f` be
@@ -109,7 +110,10 @@ theorem halfSpace_exterior_estimate {Q : Set E} {ℓ : E →L[ℝ] ℝ} {f : E �
     have h1 : η ≤ ε / (2 * ‖ℓ‖ * N ^ 2 + 1) := min_le_right _ _
     have h2 : η * (2 * ‖ℓ‖ * N ^ 2 + 1) ≤ ε := by
       rwa [le_div_iff₀ (by positivity)] at h1
-    nlinarith
+    calc 2 * ‖ℓ‖ * N ^ 2 * η ≤ (2 * ‖ℓ‖ * N ^ 2 + 1) * η :=
+          mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) hηpos.le
+      _ = η * (2 * ‖ℓ‖ * N ^ 2 + 1) := mul_comm _ _
+      _ ≤ ε := h2
   filter_upwards [hf.isLittleO.def hηpos, self_mem_nhdsWithin] with x hx hxQ
   have hd : ‖(f x - f x₀) - (A : E →L[ℝ] F) (x - x₀)‖ ≤ η * ‖x - x₀‖ := hx
   obtain ⟨-, hest⟩ := halfSpace_cone_estimate (ℓ := ℓ) hηpos.le hNη hd
@@ -117,7 +121,7 @@ theorem halfSpace_exterior_estimate {Q : Set E} {ℓ : E →L[ℝ] ℝ} {f : E �
   have hlow := (abs_le.mp hest).1
   have hεd : 2 * ‖ℓ‖ * N ^ 2 * η * ‖f x - f x₀‖ ≤ ε * ‖f x - f x₀‖ :=
     mul_le_mul_of_nonneg_right hηε (norm_nonneg _)
-  linarith
+  linarith only [hlow, hℓx, hεd]
 
 variable [CompleteSpace E]
 
@@ -431,7 +435,8 @@ theorem not_mem_interior_range_of_isBoundaryPoint [CompactSpace M]
   have htarget : ψ.target ∈ 𝓝 (ψ (F q)) :=
     mem_interior_iff_mem_nhds.mp ((W.model.isInteriorPoint_iff (x := F q)).mp hqW)
   have hpath : Tendsto (fun s : ℝ => ψ (F q) - s • w) (𝓝[>] 0) (𝓝 (ψ (F q))) := by
-    have hc : Continuous (fun s : ℝ => ψ (F q) - s • w) := by fun_prop
+    have hc : Continuous (fun s : ℝ => ψ (F q) - s • w) :=
+      continuous_const.sub (continuous_id.smul continuous_const)
     have h0 := hc.tendsto 0
     simp only [zero_smul, sub_zero] at h0
     exact h0.mono_left nhdsWithin_le_nhds
@@ -461,8 +466,14 @@ theorem not_mem_interior_range_of_isBoundaryPoint [CompactSpace M]
   rw [h1, h2] at hest
   have hw1 : ε * ‖w‖ < 1 := by
     rw [hε_def, div_mul_eq_mul_div, one_mul, div_lt_one (by positivity)]
-    nlinarith [norm_nonneg w]
-  nlinarith
+    linarith only [norm_nonneg w]
+  have hsle : s ≤ ε * (s * ‖w‖) := by linarith only [hest]
+  have hslt : ε * (s * ‖w‖) < s := by
+    have h : s * (ε * ‖w‖) < s * 1 := mul_lt_mul_of_pos_left hw1 hs0
+    calc ε * (s * ‖w‖) = s * (ε * ‖w‖) := by ring
+      _ < s * 1 := h
+      _ = s := by ring
+  exact absurd hsle (not_le.mpr hslt)
 
 /-- **Half-space normal form (entering cone).** At a point whose chart image is a boundary point of
 a local half-space `{ℓ ≥ 0}` of the model range, there is a nonzero functional `κ` on the ambient

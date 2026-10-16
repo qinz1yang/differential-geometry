@@ -44,8 +44,7 @@ private theorem tensorHeatMildSolutionHs_coeff
     (g := g) (r := r) (s := s) (σ := a) i).intervalIntegral_comp_comm
     (tensorHeatMildSolutionHs_integrable (I := I) (M := M) g r s a hF ht)]
   unfold perModeConvolution
-  apply intervalIntegral.integral_congr
-  intro q hq
+  refine intervalIntegral.integral_congr fun q hq => ?_
   rw [Set.uIcc_of_le ht] at hq
   change (tensorHeatSemigroupHsExt (I := I) (M := M) g r s a (t - q) (F q)).coeff i = _
   rw [tensorHeatSemigroupHsExt_coeff (sub_nonneg.mpr hq.2), neg_mul]
@@ -64,24 +63,19 @@ private theorem tensorHeatMildSolutionHs_coeff_of_continuousOn
   let Fext : ℝ → TensorHs (I := I) (M := M) g r s a :=
     Set.IccExtend hT (fun q : Icc (0 : ℝ) T => F q)
   have hFext : Continuous Fext := Continuous.Icc_extend' hF.domRestrict
-  have hext : ∀ q ∈ Icc (0 : ℝ) T, Fext q = F q := by
-    intro q hq
-    exact Set.IccExtend_of_mem hT _ hq
+  have hext : ∀ q ∈ Icc (0 : ℝ) T, Fext q = F q := fun q hq =>
+    Set.IccExtend_of_mem hT _ hq
   have hmild : tensorHeatMildSolutionHs (I := I) (M := M) g r s a u₀ F t =
       tensorHeatMildSolutionHs (I := I) (M := M) g r s a u₀ Fext t := by
     rw [tensorHeatMildSolutionHs_apply, tensorHeatMildSolutionHs_apply]
     congr 1
-    apply intervalIntegral.integral_congr
-    intro q hq
+    refine intervalIntegral.integral_congr fun q hq => ?_
     rw [Set.uIcc_of_le ht.1] at hq
-    change tensorHeatSemigroupHsExt (I := I) (M := M) g r s a (t - q) (F q) =
-      tensorHeatSemigroupHsExt (I := I) (M := M) g r s a (t - q) (Fext q)
     rw [hext q ⟨hq.1, hq.2.trans ht.2⟩]
   rw [hmild, tensorHeatMildSolutionHs_coeff g r s a u₀ hFext ht.1]
   congr 1
   unfold perModeConvolution
-  apply intervalIntegral.integral_congr
-  intro q hq
+  refine intervalIntegral.integral_congr fun q hq => ?_
   rw [Set.uIcc_of_le ht.1] at hq
   dsimp only
   rw [hext q ⟨hq.1, hq.2.trans ht.2⟩]
@@ -108,21 +102,19 @@ theorem maximalRegularityDuhamelMap_toFun_eq_tensorHeatMildSolutionHs
   rcases eq_or_lt_of_le hd with rfl | hd
   · have ht0 : t = 0 := le_antisymm ht.2 ht.1
     rw [ht0, timeH1.toFun_zero, maximalRegularityDuhamelMap_initial,
-      map_zero, tensorHeatMildSolutionHs_zero]
+      ContinuousLinearMap.map_zero, tensorHeatMildSolutionHs_zero]
   apply TensorHs.ext
   funext i
   have hcoord : ∀ j : TensorEigenIdx (I := I) (M := M) g r s,
-      ContinuousOn (fun q => (F q).coeff j) (Icc (0 : ℝ) d) := by
-    intro j
-    exact (coeffCLM (I := I) (M := M)
+      ContinuousOn (fun q => (F q).coeff j) (Icc (0 : ℝ) d) := fun j =>
+    (coeffCLM (I := I) (M := M)
       (g := g) (r := r) (s := s) (σ := a) j).continuous.comp_continuousOn hF
   rw [carrier_toFun_coeff_eq_perModeConvolution_IccExtend_restrict hT hd hdT h_compact
     force hcoord hrep i ht,
     tensorHeatMildSolutionHs_coeff_of_continuousOn g r s a 0 hF ht i,
     TensorHs.zero_coeff, mul_zero, zero_add]
   unfold perModeConvolution
-  apply intervalIntegral.integral_congr
-  intro q hq
+  refine intervalIntegral.integral_congr fun q hq => ?_
   rw [Set.uIcc_of_le ht.1] at hq
   dsimp only
   rw [Set.IccExtend_of_mem hd.le _ ⟨hq.1, hq.2.trans ht.2⟩]

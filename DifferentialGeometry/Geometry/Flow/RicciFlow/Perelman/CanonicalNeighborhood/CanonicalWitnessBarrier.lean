@@ -26,12 +26,8 @@ theorem canonicalWitness_localBarrier_neck
       U.carrier = nk.strong.map '' (Set.univ ×ˢ Set.Icc (-10 : ℝ) 10) ∧
       frontier U.carrier = nk.strong.map '' (Set.univ ×ˢ ({-10, 10} : Set ℝ)) ∧
       (∀ y ∈ U.carrier, 2 * A < S.scalar t y ∧ S.scalar t y ≤ B) := by
-  obtain ⟨nk, halt⟩ := hneck
-  refine ⟨W.domain, ?_, rfl, W.center_inside, ?_, ?_, ?_⟩
-  · simpa only [halt] using nk
-  · exact nk.region_eq
-  · exact nk.boundary_eq
-  · simpa only [halt] using hband
+  obtain ⟨nk, _⟩ := hneck
+  exact ⟨W.domain, nk, rfl, W.center_inside, nk.region_eq, nk.boundary_eq, hband⟩
 
 
 theorem canonicalWitness_localBarrier_cap
@@ -46,10 +42,7 @@ theorem canonicalWitness_localBarrier_cap
       U = W.domain ∧ x ∈ interior U.carrier ∧
       (cap.tubeMap '' (Set.univ ×ˢ ({1} : Set ℝ)) = frontier U.carrier) ∧
       ∀ y ∈ U.carrier, 2 * A < S.scalar t y ∧ S.scalar t y ≤ B := by
-  obtain ⟨cap, _, halt⟩ := hcap
-  refine ⟨W.domain, ?_, rfl, W.center_inside, ?_, ?_⟩
-  · simpa only [halt] using cap
-  · exact cap.outer_boundary
-  · simpa only [halt] using hband
+  obtain ⟨cap, _, _⟩ := hcap
+  exact ⟨W.domain, cap, rfl, W.center_inside, cap.outer_boundary, hband⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

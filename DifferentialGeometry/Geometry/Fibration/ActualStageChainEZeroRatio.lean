@@ -46,6 +46,13 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
+/-- The scalar identity behind `zspDefiner_sub_eq_ZSP35`: on the thin annulus the cutoff factor is
+one, so the adjusted definer differs from `2 / 5` by the marker-scaled ratio `u / v - 2 / 5`. -/
+private theorem zspRatio_value_ZSP35 (A B C D : ℝ) (hC : C ≠ 0) (hD : D ≠ 0) :
+    A + 1 * (C⁻¹ * (B - 2 / 5 * D) + 2 / 5 - A) - 2 / 5 = C⁻¹ * D * (B / D - 2 / 5) := by
+  field_simp [hC, hD]
+  ring
+
 section Kernel
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -83,8 +90,7 @@ theorem zspDefiner_sub_eq_ZSP35
   have hR := (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
   rw [zspDefiner_ZSP35, zspPsi_eq_self_ZSP35 (by linarith only [h1]) (by linarith only [h2]),
     zspChi_eq_one_ZSP35 (by linarith only [h1]) (by linarith only [h2]), zspQCLM_apply_ZSP35]
-  field_simp
-  ring
+  exact zspRatio_value_ZSP35 _ _ _ _ (ne_of_gt hR) hv
 
 end Kernel
 
@@ -151,6 +157,7 @@ private theorem zspRatio_of_definer_ZSP35 (H η v r : X → ℝ) (R : ℝ) (D B 
   obtain ⟨F, N, hNo, hZN, hNO, hFs, hFr, hFle, hF0, hFreg⟩ :=
     DifferentialGeometry.Topology.Manifold.exists_ratioCompatible_global_definer_ZSP35
       hG (zspRatio_shift_regular_ZSP35 H (2 / 5) hH hreg) hO hzero (r := r)
+      (a := fun z => R⁻¹ * v z)
       (contMDiff_const.mul hv).contMDiffOn
       (fun z hz => mul_pos (inv_pos.mpr hR) (hvpos z hz.1 hz.2))
       (fun z hz => hfactor z hz.1 hz.2 (ne_of_gt (hvpos z hz.1 hz.2)))
@@ -190,15 +197,16 @@ theorem Gaf02ChainE.zsp02_global_ratio_ZSP35
   obtain ⟨hf, -, hδ₀, hZE, -, -⟩ := Ĉ.zsp02_inputs_ZSP35
   have hηc := (zsp_radial_facts_ZSP35 P.zero k).1
   have hR := (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
-  have hv : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (fun y => (Ĉ.E y (.inr (.inr (.inr (.inl k))))).snd) :=
+  let w := fun y => Ĉ.E y (.inr (.inr (.inr (.inl k))))
+  let v : X → ℝ := fun y => (w y).snd
+  have hv : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ v :=
     (blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inr (.inl k))))).contDiff.comp_contMDiff hf
   refine zspRatio_of_definer_ZSP35
     (zspDefiner_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E)
     (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial
-    (fun z => (Ĉ.E z (.inr (.inr (.inr (.inl k))))).snd)
-    (fun z => ((Ĉ.E z (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
-      (Ĉ.E z (.inr (.inr (.inr (.inl k))))).snd - 2 / 5)
+    v
+    (fun z => ((w z).fst : ℝ²) 0 / (w z).snd - 2 / 5)
     (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius
     (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E)
     (zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E)

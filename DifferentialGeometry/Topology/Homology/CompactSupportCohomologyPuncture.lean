@@ -74,7 +74,7 @@ theorem integralSingularCohomologyEquivOfHomeomorph_trans
     integralSingularCohomologyMap n (f.symm : C(Z, Y))
       (integralSingularCohomologyMap n (e.symm : C(Y, X)) a)
   rw [← LinearMap.comp_apply, ← integralSingularCohomologyMap_comp]
-  congr 1
+  rfl
 
 theorem nonempty_linearEquiv_compactSupportCohomology_two_compl_singleton_sphereThree
     (v : SphereThree) :

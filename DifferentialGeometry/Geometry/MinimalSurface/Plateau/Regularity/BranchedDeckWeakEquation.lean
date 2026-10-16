@@ -240,9 +240,9 @@ theorem chartLeadingPlaneProjection_root_pair_weak_equation
       ContDiffAt ℝ 2 H w ∧ ContDiffAt ℝ 1 K w ∧
       ∀ ζ : ℂ, ζ ^ (m + 1) = 1 → ∀ t ∈ Icc (0 : ℝ) 1,
         Y ((P w, (J ζ w t).1), (J ζ w t).2) ∈ (extChartAt 𝓘(ℝ, E) p).target := by
-    exact Filter.Eventually.and (eRoot.open_target.mem_nhds he0)
-      (Filter.Eventually.and (hH.eventually (by norm_num))
-        (Filter.Eventually.and (hKC1.eventually (by norm_num)) hphysical))
+    filter_upwards [eRoot.open_target.mem_nhds he0, hH.eventually (by norm_num),
+      hKC1.eventually (by norm_num), hphysical] with w hw hHw hKw hphys
+    exact ⟨hw, hHw, hKw, hphys⟩
   obtain ⟨r0, hr0, hrnear⟩ := Metric.mem_nhds_iff.mp hnear
   let ε := min r0 (min rL rS)
   have hε : 0 < ε := lt_min hr0 (lt_min hrL hrS)
@@ -257,10 +257,12 @@ theorem chartLeadingPlaneProjection_root_pair_weak_equation
     fun w hw => (hnear' w hw).2.1.contDiffWithinAt
   have hKball : ContDiffOn ℝ 1 K (ball (0 : ℂ) ε) :=
     fun w hw => (hnear' w hw).2.2.1.contDiffWithinAt
-  refine ⟨ε, C, hε, ((min_le_right _ _).trans (min_le_left _ _)).trans hrL1, hC,
-    (fun w hw => (hnear' w hw).1), hK0, hKball, ?_, ?_⟩
+  refine ⟨ε, C, hε, ?_, hC, ?_, hK0, hKball, ?_, ?_⟩
+  · exact ((min_le_right _ _).trans (min_le_left _ _)).trans hrL1
+  · exact fun w hw => (hnear' w hw).1
   · intro w hw
-    exact (hstructure w (hεS hw)).2.2
+    have hstruct := (hstructure w (hεS hw)).2.2
+    exact hstruct
   · intro ζ hζ
     have hζnorm : ‖ζ‖ = 1 := Complex.norm_eq_one_of_pow_eq_one hζ (Nat.succ_ne_zero m)
     have hrot (w : ℂ) (hw : w ∈ ball (0 : ℂ) ε) : ζ * w ∈ ball (0 : ℂ) ε := by

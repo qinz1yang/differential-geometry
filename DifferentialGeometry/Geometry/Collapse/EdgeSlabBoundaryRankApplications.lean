@@ -76,17 +76,17 @@ theorem edge_slab_boundary_regular_level :
       ∀ x ∈ ball p (100 * Δ), |f x| < 4 * Δ → F x / ρ x = 4 * Δ →
         mvfderiv (I := I) (fun z => F z / ρ z) x ≠ 0 := by
   obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hrank⟩ := exists_edge_slab_boundary_rankTwo.{uE, uH, uM, uY}
-    (β := 1 / 10000000) (γ := 1 / 1000) (by norm_num) (by norm_num) (by norm_num)
+    (β := 1 / 10000000) (γ := 1 / 1000) (by positivity) (by norm_num) (by positivity)
     (by norm_num)
   refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun Δ hΔ => ?_⟩
   obtain ⟨τ₀, hτ₀, κ₀, hκ₀, b₀, hb₀, hΔrank⟩ := hrank Δ hΔ
-  refine ⟨τ₀, hτ₀, κ₀, hκ₀, b₀, hb₀, ?_⟩
-  intro σ ε μ τ κ b Λ hσ hσσ₀ hε hε1 hμ hττ₀ hκ hκκ₀ hb hbb₀ hlam hbudget
-    E _ _ _ _ H _ I _ M _ _ _ _ _ _ _ _ g hEnorm Y _ p y₀ α Q A ρ F f O
-    hsecκ hsecb hA hQp hdist hheight hcover hpA hborder hbordercover hQα hρ hρp hρs
-    hO hCO hFO hFL hval hFgrad hfs hfL hfval htest x hx hfx hη
-  exact (hΔrank σ ε μ τ κ b Λ hσ hσσ₀ hε hε1 hμ hττ₀ hκ hκκ₀ hb hbb₀ hlam (by linarith)
-    E H I M g hEnorm Y p y₀ α Q A ρ F f O hsecκ hsecb hA hQp hdist hheight hcover hpA hborder
-    hbordercover hQα hρ hρp hρs hO hCO hFO hFL hval hFgrad hfs hfL hfval htest x hx hfx hη).2.2
+  exact ⟨τ₀, hτ₀, κ₀, hκ₀, b₀, hb₀, fun σ ε μ τ κ b Λ hσ hσσ₀ hε hε1 hμ hττ₀ hκ hκκ₀ hb hbb₀ hlam
+      hbudget E _ _ _ _ H _ I _ M _ _ _ _ _ _ _ _ g hEnorm Y _ p y₀ α Q A ρ F f O hsecκ hsecb hA
+      hQp hdist hheight hcover hpA hborder hbordercover hQα hρ hρp hρs hO hCO hFO hFL hval hFgrad
+      hfs hfL hfval htest x hx hfx hη =>
+    (hΔrank σ ε μ τ κ b Λ hσ hσσ₀ hε hε1 hμ hττ₀ hκ hκκ₀ hb hbb₀ hlam
+      (by linarith only [hbudget])
+      E H I M g hEnorm Y p y₀ α Q A ρ F f O hsecκ hsecb hA hQp hdist hheight hcover hpA hborder
+      hbordercover hQα hρ hρp hρs hO hCO hFO hFL hval hFgrad hfs hfL hfval htest x hx hfx hη).2.2⟩
 
 end DifferentialGeometry.Geometry.Collapse

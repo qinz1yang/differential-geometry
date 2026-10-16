@@ -116,13 +116,14 @@ theorem covariantOperatorNormalForm_succ (g : SmoothRiemannianMetric I M) (r d :
   classical
   obtain ⟨Qr, hQr⟩ := hp rr
   obtain ⟨Qr1, hQr1⟩ := hp (rr + 1)
+  have hcd : (rr + 1) + d + p = rr + d + (p + 1) := by omega
   set Tk : (k : ℕ) → HomTensorRSField (E := E) (M := M) r (rr + (k + 1)) (rr + d + (p + 1)) I := fun
     k =>
     slotInsertHomTensorRSField (I := I) (M := M) r (rr + k) (rr + d + p) (Qr k) -
       castHomTensorRSFieldSourceRank (E := E) (M := M) r (rr + d + (p + 1))
-        (by omega : (rr + 1) + k = rr + (k + 1))
+        (by rw [Nat.add_assoc, Nat.add_comm 1 k] : (rr + 1) + k = rr + (k + 1))
         (castHomTensorRSFieldTargetRank (E := E) (M := M) r ((rr + 1) + k)
-          (by omega : (rr + 1) + d + p = rr + d + (p + 1)) (Qr1 k))
+          hcd (Qr1 k))
     with hTk_def
   refine ⟨fun j => match j with
     | 0 => homTensorRSCovGradSec (I := I) (M := M) g r (rr + 0) (rr + d + p) (Qr 0)
@@ -133,26 +134,13 @@ theorem covariantOperatorNormalForm_succ (g : SmoothRiemannianMetric I M) (r d :
   intro W
   have hrec : op (p + 1) rr W =
       covGrad g r (rr + d + p) (op p rr W) -
-        castCcTensorRank g r (by omega : (rr + 1) + d + p = rr + d + (p + 1))
+        castCcTensorRank g r hcd
           (op p (rr + 1) (covGrad g r rr W)) := by
     rw [covGrad_op p rr W]; abel
   rw [hrec, hQr W]
   rw [covGrad_sum_homTensorRSFieldApply_iteratedCovGrad (I := I) (M := M) g r d p rr Qr W]
   rw [hQr1 (covGrad g r rr W), castCcTensorRank_finset_sum]
-  rw [show (∑ k ∈ Finset.range (p + 1),
-        castCcTensorRank g r (by omega : (rr + 1) + d + p = rr + d + (p + 1))
-          (homTensorRSFieldApply (I := I) (M := M) g r ((rr + 1) + k) ((rr + 1) + d + p) (Qr1 k)
-            (iteratedCovGrad g r (rr + 1) k (covGrad g r rr W)))) =
-      ∑ k ∈ Finset.range (p + 1),
-        homTensorRSFieldApply (I := I) (M := M) g r (rr + (k + 1)) (rr + d + (p + 1))
-          (castHomTensorRSFieldSourceRank (E := E) (M := M) r (rr + d + (p + 1))
-            (by omega : (rr + 1) + k = rr + (k + 1))
-            (castHomTensorRSFieldTargetRank (E := E) (M := M) r ((rr + 1) + k)
-              (by omega : (rr + 1) + d + p = rr + d + (p + 1)) (Qr1 k)))
-          (iteratedCovGrad g r rr (k + 1) W) from
-    Finset.sum_congr rfl (fun k _ =>
-      castRankCc_homTensorRSFieldApply_iteratedCovGrad_covGrad (E := E) (I := I) (M := M) g r d p rr k (Qr1 k)
-        W)]
+  simp only [castRankCc_homTensorRSFieldApply_iteratedCovGrad_covGrad]
   rw [Finset.sum_add_distrib]
   rw [Finset.sum_range_succ' (fun j =>
     homTensorRSFieldApply (I := I) (M := M) g r (rr + j) (rr + d + (p + 1))
@@ -163,41 +151,10 @@ theorem covariantOperatorNormalForm_succ (g : SmoothRiemannianMetric I M) (r d :
               homTensorRSCovGradSec (I := I) (M := M) g r (rr + (k + 1)) (rr + d + p) (Qr (k + 1))
               else 0) + Tk k))
       (iteratedCovGrad g r rr j W)) (p + 1)]
-  rw [show (∑ k ∈ Finset.range (p + 1),
-        homTensorRSFieldApply (I := I) (M := M) g r (rr + (k + 1)) (rr + d + (p + 1))
-          ((if h : k + 1 < p + 1 then
-            homTensorRSCovGradSec (I := I) (M := M) g r (rr + (k + 1)) (rr + d + p) (Qr (k + 1))
-            else 0) + Tk k)
-          (iteratedCovGrad g r rr (k + 1) W)) =
-      (∑ k ∈ Finset.range (p + 1),
-        homTensorRSFieldApply (I := I) (M := M) g r (rr + (k + 1)) (rr + d + (p + 1))
-          (if h : k + 1 < p + 1 then
-            homTensorRSCovGradSec (I := I) (M := M) g r (rr + (k + 1)) (rr + d + p) (Qr (k + 1))
-            else 0)
-          (iteratedCovGrad g r rr (k + 1) W)) +
-      (∑ k ∈ Finset.range (p + 1),
-        homTensorRSFieldApply (I := I) (M := M) g r (rr + (k + 1)) (rr + d + (p + 1)) (Tk k)
-          (iteratedCovGrad g r rr (k + 1) W)) from by
-    rw [← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl (fun k _ => ?_)
-    rw [homTensorRSFieldApply_add_left]]
-  rw [show (∑ k ∈ Finset.range (p + 1),
-        homTensorRSFieldApply (I := I) (M := M) g r (rr + (k + 1)) (rr + d + (p + 1)) (Tk k)
-          (iteratedCovGrad g r rr (k + 1) W)) =
-      (∑ k ∈ Finset.range (p + 1),
-        homTensorRSFieldApply (I := I) (M := M) g r (rr + (k + 1)) (rr + d + (p + 1))
-          (slotInsertHomTensorRSField (I := I) (M := M) r (rr + k) (rr + d + p) (Qr k))
-          (iteratedCovGrad g r rr (k + 1) W)) -
-      (∑ k ∈ Finset.range (p + 1),
-        homTensorRSFieldApply (I := I) (M := M) g r (rr + (k + 1)) (rr + d + (p + 1))
-          (castHomTensorRSFieldSourceRank (E := E) (M := M) r (rr + d + (p + 1))
-            (by omega : (rr + 1) + k = rr + (k + 1))
-            (castHomTensorRSFieldTargetRank (E := E) (M := M) r ((rr + 1) + k)
-              (by omega : (rr + 1) + d + p = rr + d + (p + 1)) (Qr1 k)))
-          (iteratedCovGrad g r rr (k + 1) W)) from by
-    rw [← Finset.sum_sub_distrib]
-    refine Finset.sum_congr rfl (fun k _ => ?_)
-    rw [hTk_def, homTensorRSFieldApply_sub_left]]
+  simp only [homTensorRSFieldApply_add_left]
+  rw [Finset.sum_add_distrib]
+  simp only [hTk_def, homTensorRSFieldApply_sub_left]
+  rw [Finset.sum_sub_distrib]
   rw [show (∑ k ∈ Finset.range (p + 1),
         homTensorRSFieldApply (I := I) (M := M) g r (rr + (k + 1)) (rr + d + (p + 1))
           (if h : k + 1 < p + 1 then
@@ -209,13 +166,14 @@ theorem covariantOperatorNormalForm_succ (g : SmoothRiemannianMetric I M) (r d :
           (homTensorRSCovGradSec (I := I) (M := M) g r (rr + (k + 1)) (rr + d + p) (Qr (k + 1)))
           (iteratedCovGrad g r rr (k + 1) W) from by
     rw [Finset.sum_range_succ]
-    rw [dite_eq_right (by omega : ¬ (p + 1 < p + 1)), homTensorRSFieldApply_zero_left, add_zero]
+    rw [dite_eq_right (Nat.lt_irrefl (p + 1) : ¬ (p + 1 < p + 1)), homTensorRSFieldApply_zero_left, add_zero]
     refine Finset.sum_congr rfl (fun k hk => ?_)
     rw [dite_eq_left (by simp only [Finset.mem_range] at hk; omega : k + 1 < p + 1)]]
   rw [Finset.sum_range_succ' (fun k =>
     homTensorRSFieldApply (I := I) (M := M) g r (rr + k) (rr + d + (p + 1))
       (homTensorRSCovGradSec (I := I) (M := M) g r (rr + k) (rr + d + p) (Qr k))
       (iteratedCovGrad g r rr k W)) p]
+  simp only [iteratedCovGrad_zero]
   abel
 
 

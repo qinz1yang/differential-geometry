@@ -53,37 +53,38 @@ theorem circleElement_ne_circlePole_of_sin_ne_one (θ : ℝ) (h : Real.sin θ �
     circleElement θ ≠ circlePole := by
   intro he
   apply h
-  have hc := congrArg (fun y : PuncturePlane => y 1) (congrArg Subtype.val he)
-  simpa [circlePole, circleElement, circlePoint, Real.sin_pi_div_two] using hc
+  have hc := congrArg (fun y : PunctureCircle => (y : PuncturePlane) 1) he
+  rwa [circleElement_coord_one, circlePole_coord_one] at hc
 
 theorem circleElement_ne_neg_circlePole_of_sin_ne_neg_one (θ : ℝ) (h : Real.sin θ ≠ -1) :
     circleElement θ ≠ -circlePole := by
   intro he
   apply h
-  have hc := congrArg (fun y : PuncturePlane => y 1) (congrArg Subtype.val he)
-  simpa [circlePole, circleElement, circlePoint, Real.sin_pi_div_two] using hc
+  have hc := congrArg (fun y : PunctureCircle => (y : PuncturePlane) 1) he
+  rwa [circleElement_coord_one, neg_circlePole_coord_one] at hc
 
 theorem circleElement_ne_circlePole_of_sin_nonpos (θ : ℝ) (h : Real.sin θ ≤ 0) :
     circleElement θ ≠ circlePole :=
-  circleElement_ne_circlePole_of_sin_ne_one θ (by linarith)
+  circleElement_ne_circlePole_of_sin_ne_one θ (ne_of_lt (lt_of_le_of_lt h zero_lt_one))
 
 theorem circleElement_ne_neg_circlePole_of_sin_nonneg (θ : ℝ) (h : 0 ≤ Real.sin θ) :
     circleElement θ ≠ -circlePole :=
-  circleElement_ne_neg_circlePole_of_sin_ne_neg_one θ (by linarith)
+  circleElement_ne_neg_circlePole_of_sin_ne_neg_one θ
+    (ne_of_gt (lt_of_lt_of_le neg_one_lt_zero h))
 
 theorem sin_pi_add_mul_pi_le_zero (s : unitInterval) :
     Real.sin (Real.pi + Real.pi * (s : ℝ)) ≤ 0 := by
-  have h2 : Real.pi + Real.pi * (s : ℝ) = Real.pi * (s : ℝ) + Real.pi := by ring
+  have h2 : Real.pi + Real.pi * (s : ℝ) = Real.pi * (s : ℝ) + Real.pi := by rw [add_comm]
   rw [h2, Real.sin_add_pi]
   have hs0 : (0 : ℝ) ≤ Real.pi * (s : ℝ) := mul_nonneg Real.pi_pos.le s.property.1
   have hs1 : Real.pi * (s : ℝ) ≤ Real.pi := by
-    simpa using mul_le_mul_of_nonneg_left s.property.2 Real.pi_pos.le
+    simpa only [mul_one] using mul_le_mul_of_nonneg_left s.property.2 Real.pi_pos.le
   have := Real.sin_nonneg_of_nonneg_of_le_pi hs0 hs1
-  linarith
+  exact neg_nonpos.mpr this
 
 theorem sin_mul_pi_nonneg (s : unitInterval) : 0 ≤ Real.sin (Real.pi * (s : ℝ)) :=
   Real.sin_nonneg_of_nonneg_of_le_pi (mul_nonneg Real.pi_pos.le s.property.1)
-    (by simpa using mul_le_mul_of_nonneg_left s.property.2 Real.pi_pos.le)
+    (by simpa only [mul_one] using mul_le_mul_of_nonneg_left s.property.2 Real.pi_pos.le)
 
 def circleEast : PunctureCircle := circleElement 0
 
@@ -178,7 +179,7 @@ def circleLowerArc :
     refine Subtype.ext ?_
     change circleElement (Real.pi + Real.pi * ((1 : unitInterval) : ℝ)) = circleEast
     rw [show Real.pi + Real.pi * ((1 : unitInterval) : ℝ) = 2 * Real.pi by
-      simp
+      rw [show ((1 : unitInterval) : ℝ) = 1 from rfl]
       ring]
     exact circleElement_two_pi
 
@@ -196,7 +197,7 @@ theorem circleUpperArc_halfPoint :
 theorem circleLowerArc_halfPoint :
     ((circleLowerArc circleHalfPoint : ↥polePunctured) : PunctureCircle) = -circlePole := by
   have h : Real.pi + Real.pi * ((circleHalfPoint : ℝ)) = 3 * Real.pi / 2 := by
-    norm_num [circleHalfPoint]
+    rw [show ((circleHalfPoint : unitInterval) : ℝ) = 1 / 2 from rfl]
     ring
   change circleElement (Real.pi + Real.pi * (circleHalfPoint : ℝ)) = -circlePole
   rw [h]
@@ -300,7 +301,7 @@ theorem circleArcIntersection_boundary :
     Limits.comp_zero]
 
 local instance : PathConnectedSpace PunctureCircle :=
-  unitSphere_pathConnected_of_finrank (E := PuncturePlane) (by norm_num)
+  unitSphere_pathConnected_of_finrank (E := PuncturePlane) (by simp)
 
 theorem integralSphereHomologyOneReducedEquiv_circlePoleArcCycle_apply_val :
     (integralSphereHomologyOneReducedEquiv circlePole
@@ -313,8 +314,8 @@ theorem integralSphereHomologyOneReducedEquiv_circlePoleArcCycle_apply_val :
               ↥(subspaceIntersection polePunctured antipolePunctured)).homologyπ 0)
           (ULift.up 1)) :=
   integralSphereHomologyOneReducedEquiv_liftCycles_apply circlePole circleArcCycle
-    circleArcCycle_boundary circleLowerArcChain circleUpperArcChain rfl circleArcIntersection
-    circleArcIntersection_inclusion
+    circleArcCycle_boundary circleLowerArcChain circleUpperArcChain (by rw [circleArcCycle])
+    circleArcIntersection circleArcIntersection_inclusion
 
 private theorem homologicalComplex_liftCycles_zero
     {K : HomologicalComplex (ModuleCat.{u} ℤ) (ComplexShape.down ℕ)} (i j : ℕ)
@@ -343,7 +344,7 @@ theorem integralSphereHomologyOneReducedEquiv_eq_zero_of_mem_poleComplement
   have hz0 : (integralSingularHomologyMap 0 (spherePoleIntersectionHomotopyEquiv circlePole).toFun)
       (0 : integralSingularHomology 0
         ↥(subspaceIntersection polePunctured antipolePunctured)) = 0 :=
-    map_zero _
+    LinearMap.map_zero _
   simpa using hz0
 
 theorem integralHomologyContractibleCoverEquiv_apply_eq_zero_of_mem_left (n : ℕ)

@@ -32,6 +32,8 @@ omit [Nonempty M] [PreconnectedSpace M] in
 theorem metricTransferLipschitzLoop_val (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : lipschitzContractibleLoop g) : (metricTransferLipschitzLoop g h γ).val = γ.val := by
   apply Subtype.ext
+  apply ContinuousMap.ext
+  intro θ
   rfl
 
 

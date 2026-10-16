@@ -19,10 +19,8 @@ theorem loopCircleSection_height (z : loopCircleBase) :
     cliffordHeight (loopCircleSection z) = 1-2*‖z.val‖^2 := by
   have he := loopCircleProjection_val ⟨loopCircleSection z,loopCircleSection_domain z⟩
   rw [loopCircleSection_projection] at he
-  have hn : ‖z.val‖^2 = ‖sphereSecond (loopCircleSection z)‖^2 := by
-    rw [he,modelPlaneComplex.symm.norm_map]
-  rw [norm_sphereSecond_sq_eq] at hn
-  linarith
+  rw [he,modelPlaneComplex.symm.norm_map,norm_sphereSecond_sq_eq]
+  ring
 
 theorem loopCircleRounded_family {z : loopCircleBase} (hz : loopCircleBaseRounding z ≤ 0) :
     ∀ l : Fin 3, loopDefining l z ≤ 0 := by
@@ -36,14 +34,12 @@ theorem loopCircleRounded_family {z : loopCircleBase} (hz : loopCircleBaseRoundi
   fin_cases l
   · change loopHandleDefining z ≤ 0
     by_contra hp
-    have hneg := loopHandleDefining_positive_height (lt_of_not_ge hp)
-    linarith
+    exact absurd (loopHandleDefining_positive_height (lt_of_not_ge hp)) (not_lt_of_ge hh)
   · change loopBallDefining z ≤ 0
     by_contra hp
-    have hneg := loopBallDefining_positive_height (lt_of_not_ge hp)
-    linarith
+    exact absurd (loopBallDefining_positive_height (lt_of_not_ge hp)) (not_lt_of_ge hh)
   · change 1/8-‖z.val‖^2 ≤ 0
-    linarith [hs.1]
+    exact sub_nonpos.mpr hs.1
 
 theorem loopCircleCornerBase_family {z : loopCircleBase} (hz : z ∈ loopCircleCornerBase) :
     ∀ l : Fin 3, loopDefining l z ≤ 0 := by
@@ -56,10 +52,10 @@ theorem loopCircleCornerBase_family {z : loopCircleBase} (hz : z ∈ loopCircleC
     fin_cases l
     · change loopDefining 0 (loopBaseCorner b v) ≤ 0
       rw [loopDefining_chart_first b hs]
-      linarith [hv.1.1.1]
+      exact neg_nonpos.mpr hv.1.1.1
     · change loopDefining 1 (loopBaseCorner b v) ≤ 0
       rw [loopDefining_chart_second b hs]
-      linarith [hv.1.2.1]
+      exact neg_nonpos.mpr hv.1.2.1
     · exact (loopDefining_chart_other b 2 (by decide) (by decide) hs).le
 
 end GC.GraphManifold.Assembly

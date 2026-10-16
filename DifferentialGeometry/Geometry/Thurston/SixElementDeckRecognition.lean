@@ -39,8 +39,8 @@ theorem rawGraphPresentation_of_sixElementDeck
   let instLinear : Finite (affineLinearHom.comp G.subtype).range :=
     Finite.of_equiv (G ⧸ affineTranslationKernel G)
       (QuotientGroup.quotientKerEquivRange (affineLinearHom.comp G.subtype)).toEquiv
-  have hdim : finrank ℝ E3 = 3 := by simp
-  let e : Fin (finrank ℝ E3) ≃ Fin 3 := Equiv.cast (congrArg Fin hdim)
+  have hdim : finrank ℝ E3 = 3 := finrank_euclideanSpace_fin
+  let e : Fin (finrank ℝ E3) ≃ Fin 3 := finCongr hdim
   have hb' : Submodule.span ℤ (range (b.reindex e)) = affineTranslationModule G := by
     rw [b.range_reindex e]
     exact hb

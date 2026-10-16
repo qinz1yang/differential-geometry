@@ -21,12 +21,16 @@ theorem SpatialNeck.scalar_le_on_union_region
     {B : ℝ} (hB : ∀ x ∈ W, metricScalarAt g x ≤ B) :
     ∀ x ∈ V, metricScalarAt g x ≤ (1 + 4323 * eps) * B := by
   have hBpos : 0 < B := nk.Q_pos.trans_le (hB p hp)
-  have hBmul : B ≤ (1 + 4323 * eps) * B := by nlinarith [nk.eps_pos]
+  have hBmul : B ≤ (1 + 4323 * eps) * B := by
+    rw [add_mul, one_mul]
+    exact le_add_of_nonneg_right
+      (mul_nonneg (mul_nonneg (show (0 : ℝ) ≤ 4323 by norm_num) nk.eps_pos.le) hBpos.le)
   intro x hx
   rcases hV hx with hxW | hxA
   · exact (hB x hxW).trans hBmul
   · exact (nk.scalar_bounds_on_image_window (hA hxA)).2.trans
-      (mul_le_mul_of_nonneg_left (hB p hp) (by have := nk.eps_pos; positivity))
+      (mul_le_mul_of_nonneg_left (hB p hp)
+        (add_nonneg zero_le_one (mul_nonneg (show (0 : ℝ) ≤ 4323 by norm_num) nk.eps_pos.le)))
 
 theorem SpatialNeck.scalar_le_on_union_slab
     {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
@@ -51,7 +55,9 @@ theorem scalar_le_mul_prod_of_neck_region_growth
   | zero => simpa only [Finset.range_zero, Finset.prod_empty, one_mul] using hinitial
   | succ n ih =>
     have hstep := (nk n).scalar_le_on_union_region (hnext n) (hcenter n) (hcontrolled n) ih
-    simpa only [Finset.prod_range_succ, mul_assoc, mul_left_comm, mul_comm] using hstep
+    intro x hx
+    rw [Finset.prod_range_succ]
+    exact (hstep x hx).trans (le_of_eq (by ring))
 
 theorem scalar_le_mul_pow_of_neck_region_growth
     (W A : ℕ → Set M) {eps : ℝ} (p : ℕ → M)

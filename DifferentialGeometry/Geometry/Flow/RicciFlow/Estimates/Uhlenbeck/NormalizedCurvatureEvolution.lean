@@ -50,6 +50,9 @@ theorem riemann_pullback_trace_normalized_components_hasDerivWithinAt_of_ricci_o
           (fun y => (S.base.rm04 t y).compContinuousLinearMap
             (fun _ => (ι t y).toContinuousLinearMap)) x) (fun q => b (m q)) +
         curvatureOperatorReaction3 A i j) J t := by
+  haveI hM1 : IsManifold I 1 M := IsManifold.of_le (m := 1) (n := ∞) (by norm_num)
+  haveI hM2 : IsManifold I 2 M := IsManifold.of_le (m := 2) (n := ∞) (by norm_num)
+  haveI hM3 : IsManifold I 3 M := IsManifold.of_le (m := 3) (n := ∞) (by norm_num)
   let R := fun a b' c d => S.base.rm04 t x
     (vec4 (ι t x (b a)) (ι t x (b b')) (ι t x (b c)) (ι t x (b d)))
   have hform := mem_algebraicCurvatureTensorSubmodule.mp

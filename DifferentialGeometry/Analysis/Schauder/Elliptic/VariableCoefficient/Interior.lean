@@ -98,9 +98,8 @@ theorem variable_coefficient_interior_schauder_estimate_of_cutoffJet2_control_on
   let w := cutoffValue chi u
   let dw := cutoffJet1 chi dchi u du
   let d2w := cutoffJet2 chi dchi d2chi u du d2u
-  have hd2wSupport : ∀ x, x ∉ coefficientSet → d2w x = 0 := by
-    intro x hx
-    exact cutoffJet2_eq_zero_of_cutoff_eq_zero chi dchi d2chi u du d2u x
+  have hd2wSupport : ∀ x, x ∉ coefficientSet → d2w x = 0 :=
+    fun x hx ↦ cutoffJet2_eq_zero_of_cutoff_eq_zero chi dchi d2chi u du d2u x
       (hchiSupport x hx) (hdchiSupport x hx) (hd2chiSupport x hx)
   have hw : ∀ x, HasFDerivAt (w : Euc n → F) (dw x) x :=
     cutoffValue_hasFDerivAt chi dchi u du hchi hu
@@ -120,11 +119,10 @@ theorem variable_coefficient_interior_schauder_estimate_of_cutoffJet2_control_on
   have hsourceBound : ‖variableMatrixLap a d2w‖ ≤
       variableCutoffSourceSupConst A Mdchi Mdu Md2chi Mu chi f := by
     rw [hoperator]
-    refine (norm_add_le _ _).trans ?_
-    exact add_le_add (norm_cutoffValue_le chi f)
+    exact (norm_add_le _ _).trans (add_le_add (norm_cutoffValue_le chi f)
       (norm_matrixCutoffCommutator_le_of_support coefficientSet a dchi d2chi u du
         A Mdchi Mdu Md2chi Mu haNorm hdchiNorm hduNorm hd2chiNorm huNorm
-        hdchiSupport hd2chiSupport)
+        hdchiSupport hd2chiSupport))
   have hsourceHolder : HolderWith
       (variableCutoffSourceHolderConst A Ka
         Kchi Kf Kdchi Kdu Kd2chi Ku Mdchi Mdu Md2chi Mu chi f)
@@ -144,9 +142,9 @@ theorem variable_coefficient_interior_schauder_estimate_of_cutoffJet2_control_on
     intro x hx
     rw [show w x = cutoffValue chi u x from rfl, cutoffValue_apply,
       hchiOne x hx, one_smul]
-  rw [eContDiffHolderGaugeOn_congr_of_eqOn_open hU hsU heq 2 alpha]
-  exact (eContDiffHolderGaugeOn_mono (Set.subset_univ s)
-    2 alpha (w : Euc n → F)).trans hglobal
+  exact (eContDiffHolderGaugeOn_congr_of_eqOn_open hU hsU heq 2 alpha).trans_le
+    ((eContDiffHolderGaugeOn_mono (Set.subset_univ s)
+      2 alpha (w : Euc n → F)).trans hglobal)
 
 theorem variable_coefficient_interior_schauder_estimate_of_cutoffJet2_control
     {s U : Set (Euc n)} (hU : IsOpen U) (hsU : s ⊆ U)
@@ -223,9 +221,9 @@ theorem variable_coefficient_interior_schauder_estimate_of_cutoffJet2_control
   · exact hduNorm
   · exact hd2chiNorm
   · exact huNorm
-  · simp
-  · simp
-  · simp
+  · exact fun x hx ↦ (hx (Set.mem_univ x)).elim
+  · exact fun x hx ↦ (hx (Set.mem_univ x)).elim
+  · exact fun x hx ↦ (hx (Set.mem_univ x)).elim
   · exact hd2wNorm
   · exact hd2wHolder
   · exact hsmall
@@ -297,9 +295,9 @@ theorem variable_coefficient_interior_schauder_estimate_of_cutoff
     hchiOne hchi hdchi hu hdu hsource A Ka omega ha homega haNorm
     hchiHolder hfHolder hdchiHolder hduHolder hd2chiHolder huHolder
     hdchiNorm hduNorm hd2chiNorm huNorm
-  · exact fun x ↦ norm_cutoffJet2_le chi dchi d2chi u du d2u
+  · exact norm_cutoffJet2_le chi dchi d2chi u du d2u
       Mchi Mdchi Md2chi Mu Mdu Md2u hchiNorm hdchiNorm hd2chiNorm
-      huNorm hduNorm hd2uNorm x
+      huNorm hduNorm hd2uNorm
   · exact cutoffJet2_holderWith chi dchi d2chi u du d2u
       hchiHolder hdchiHolder hd2chiHolder huHolder hduHolder hd2uHolder
       hchiNorm hdchiNorm hd2chiNorm huNorm hduNorm hd2uNorm

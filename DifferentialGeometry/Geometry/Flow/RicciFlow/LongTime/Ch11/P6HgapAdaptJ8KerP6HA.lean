@@ -422,13 +422,13 @@ theorem hgapJ8_loc_of_producers_q0k_P6HA {P : OrientedThreeStage.{u}} {g : P.Met
   have hpos : (∀ n : ℕ, 0 < Cb Ctime₀ n ∧ Cb Ctime₀ n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
       (∀ n, 0 < ζ Ctime₀ n) ∧ (∀ n, 0 < δ₀ Ctime₀ n) ∧ 0 < a₀ :=
     ⟨fun n => hCb _ n, fun n => hζ _ n, fun n => hδ₀ _ n, ha₀⟩
-  have hT₀' : ∀ n, Classical.choose (diagonalPack_nom_CXKN (H := F.tower.history) records
+  have hpack := diagonalPack_nom_CXKN (H := F.tower.history) records
       (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n) (fun n => ζ Ctime₀ n)
       (fun n => δ₀ Ctime₀ n) (fun n => m₀ Ctime₀ n) hpos.1 hpos.2.1 hpos.2.2.1 hpos.2.2.2
-      (fun _ => 0) hP5L hδq hanti) n ≤ T₀ n := fun n => by
+      (fun _ => 0) hP5L hδq hanti
+  have hT₀' : ∀ n, Classical.choose hpack n ≤ T₀ n := fun n => by
     have h := hT₀ n
-    unfold lateThrJ8_P6WR2 at h
-    simp only [eq_true hpos, dite_true] at h
+    simp only [lateThrJ8_P6WR2, dif_pos hpos] at h
     exact h
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
@@ -437,10 +437,7 @@ theorem hgapJ8_loc_of_producers_q0k_P6HA {P : OrientedThreeStage.{u}} {g : P.Met
     h1 hsm hlate seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii
     hRρ hroom hball hdistσ hev hlt
   obtain ⟨p, recordsK0, hcan, hδ, hacc, hrad, hord, hJ7b, hJ8, hpδ, hprc, hnom⟩ :=
-    Classical.choose_spec (diagonalPack_nom_CXKN (H := F.tower.history) records
-      (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n) (fun n => ζ Ctime₀ n)
-      (fun n => δ₀ Ctime₀ n) (fun n => m₀ Ctime₀ n) hpos.1 hpos.2.1 hpos.2.2.1 hpos.2.2.2
-      (fun _ => 0) hP5L hδq hanti) T₀ hT₀' ind
+    Classical.choose_spec hpack T₀ hT₀' ind
   have hwin_le : ∀ n, T₀ n ≤ max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) := fun n => le_max_left _ _
   have hcanW : ∀ n i (hi : max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ) b,
       ((recordsK0 n i ((hwin_le n).trans hi)).static b).hasCanonicalWindow :=
@@ -473,12 +470,11 @@ theorem hgapJ8_loc_of_producers_q0k_P6HA {P : OrientedThreeStage.{u}} {g : P.Met
   have hJ6 := hK p (fun n i hi => recordsK0 n i ((hwin_le n).trans hi)) hcanW
     hδW hacc hrad hord hJ7bW hJ8W hscW
   have hRρ' : ∀ n, R n ≤ c n * (q.neckRadius (Tno n) ^ 2)⁻¹ := fun n => by
-    have h := hRρ n
-    rw [RetainedCoreHistory.neckRadius_rescale_inv_sq_P6X (hc n) q] at h
-    have hcT : c n * ((Tn n : Icc (0 : ℝ) (Kh n).horizon) : ℝ) = (Tno n : ℝ) := by
-      change c n * ((Tno n : ℝ) / c n) = _
-      exact mul_div_cancel₀ _ (hc n).ne'
-    rwa [hcT] at h
+    have hcT : c n * ((Tn n : Icc (0 : ℝ) (Kh n).horizon) : ℝ) = (Tno n : ℝ) :=
+      mul_div_cancel₀ _ (hc n).ne'
+    exact (hRρ n).trans_eq
+      ((RetainedCoreHistory.neckRadius_rescale_inv_sq_P6X (hc n) q (Tn n : ℝ)).trans
+        (congrArg (fun t : ℝ => c n * (q.neckRadius t ^ 2)⁻¹) hcT))
   have hJ7 := hJ7_loc_of_kernelDelta_P6HA records (fun n => hδ₀K Ctime₀ n) hpc ind hδW
     (σ := fun n => (σ n : ℝ)) (L := L) (R := R) (Tn := fun n => (Tn n : ℝ))
     (Tno := fun n => (Tno n : ℝ)) hc
@@ -786,9 +782,13 @@ theorem hgapJ8_loc_of_producers_q0k_fresh_P6HA {P : OrientedThreeStage.{u}} {g :
     hgapJ8_loc_P6KT2 F q (p6FineEta_C11GT6 ε) (p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε))
       (p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε))
       (p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε)).toNNReal ε C1 C2 Ctime
-      Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ :=
-  hgapJ8_loc_of_producers_q0k_P6HA Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hanti hδq records hP5L hrcs hTD ha₀
-    hHI hT₀ hpc hδ₀K hJ11 (ObservedHistory.hJ15_8_loc_of_fresh_P6HA Cb Rn ζ δ₀ m₀ hanti hfresh)
+      Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ := by
+  have hJ15' := ObservedHistory.hJ15_8_loc_of_fresh_P6HA (P := P) (g := g) (F := F) (q := q)
+    (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime) (Ctime₀ := Ctime₀) (a₀ := a₀)
+    (T₀ := T₀) (Qt := Qt) Cb Rn ζ δ₀ m₀ hanti hfresh
+  exact hgapJ8_loc_of_producers_q0k_P6HA (P := P) (g := g) (F := F) (q := q) (ε := ε)
+    (C1 := C1) (C2 := C2) (Ctime := Ctime) (Ctime₀ := Ctime₀) (a₀ := a₀) (T₀ := T₀) (Qt := Qt)
+    Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hanti hδq records hP5L hrcs hTD ha₀ hHI hT₀ hpc hδ₀K hJ11 hJ15'
     hOpen8J
 
 end ObservedHistory

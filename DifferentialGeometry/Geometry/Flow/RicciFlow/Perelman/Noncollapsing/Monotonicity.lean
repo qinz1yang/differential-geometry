@@ -26,32 +26,27 @@ theorem kappa_noncollapsed_below_scale_mono
     {kappa rho rho' : Real}
     (hS : KappaNoncollapsedBelowScale S kappa rho)
     (hrho' : 0 < rho') (hscale : rho' ≤ rho) :
-    KappaNoncollapsedBelowScale S kappa rho' := by
-  refine ⟨hrho', ?_⟩
-  intro t B hBrho' hB
-  exact hS.2 t B (hBrho'.trans hscale) hB
+    KappaNoncollapsedBelowScale S kappa rho' :=
+  ⟨hrho', fun t B hBrho' hB => hS.2 t B (hBrho'.trans hscale) hB⟩
 
 theorem kappa_noncollapsed_below_scale_of_kappa_le
     {S : SolutionOn (I := I) (M := M) D}
     {kappa kappa' rho : Real}
     (hS : KappaNoncollapsedBelowScale S kappa' rho)
     (hkappa : 0 < kappa) (hkappa_le : kappa ≤ kappa') :
-    KappaNoncollapsedBelowScale S kappa rho := by
-  refine ⟨hS.1, ?_⟩
-  intro t B hBrho hB
-  rcases hS.2 t B hBrho hB with ⟨_, hvol⟩
-  refine ⟨hkappa, ?_⟩
-  exact (mul_le_mul' (ENNReal.ofReal_le_ofReal hkappa_le) le_rfl).trans hvol
+    KappaNoncollapsedBelowScale S kappa rho :=
+  ⟨hS.1, fun t B hBrho hB =>
+    ⟨hkappa, (mul_le_mul' (ENNReal.ofReal_le_ofReal hkappa_le) le_rfl).trans
+      (hS.2 t B hBrho hB).2⟩⟩
 
 theorem no_local_collapsing_mono
     {S : SolutionOn (I := I) (M := M) D}
     {rho rho' : Real}
     (hS : NoLocalCollapsing S rho)
     (hrho' : 0 < rho') (hscale : rho' ≤ rho) :
-    NoLocalCollapsing S rho' := by
-  rcases hS with ⟨kappa, hkappa, hbelow⟩
-  exact ⟨kappa, hkappa,
-    kappa_noncollapsed_below_scale_mono hbelow hrho' hscale⟩
+    NoLocalCollapsing S rho' :=
+  let ⟨kappa, hkappa, hbelow⟩ := hS
+  ⟨kappa, hkappa, kappa_noncollapsed_below_scale_mono hbelow hrho' hscale⟩
 
 end
 

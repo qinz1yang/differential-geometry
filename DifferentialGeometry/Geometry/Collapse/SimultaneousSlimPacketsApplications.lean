@@ -88,32 +88,38 @@ theorem eventually_slim_cutoffs_on_covering_balls
         ∀ j ∈ Js, ∃ ψ : X i → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ ψ ∧ HasCompactSupport ψ ∧
           (∀ x, ψ x ∈ Icc (0 : ℝ) 1) ∧ (∀ x ∈ ball j (2 * (Δ * ρ j)), ψ x = 1) ∧
           tsupport ψ ⊆ ball j (2000000 * (Δ * ρ j)) := by
-  obtain ⟨a₂, ha₂, h⟩ :=
+  obtain ⟨a₂, h₁⟩ :=
     eventually_simultaneous_local_cover_with_slim_and_edge_packets.{uE, uH, u}
       (E := E) (H := H) (I := I) hdim hσs hσs1
-  refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
-  obtain ⟨β₀, hβ₀, hβ₀a, h⟩ := h γ hγ hγ1
-  refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
-  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, h⟩ := h βc γc hβc hβγ hγc hγc1
-  refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
-  obtain ⟨τ₀, hτ₀, bc₀, hbc₀, h⟩ := h β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
-  refine ⟨τ₀, hτ₀, bc₀, hbc₀, fun σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
+  refine ⟨a₂, h₁.1, fun γ hγ hγ1 => ?_⟩
+  obtain ⟨β₀, h₂⟩ := h₁.2 γ hγ hγ1
+  refine ⟨β₀, h₂.1, h₂.2.1, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
+  obtain ⟨σ₀, h₃⟩ := h₂.2.2 βc γc hβc hβγ hγc hγc1
+  obtain ⟨Δ₀, h₄⟩ := h₃.2
+  refine ⟨σ₀, h₃.1, Δ₀, h₄.1, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
+  obtain ⟨τ₀, h₅⟩ := h₄.2 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
+  obtain ⟨bc₀, h₆⟩ := h₅.2
+  refine ⟨τ₀, h₅.1, bc₀, h₆.1, fun σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
     hssmall hsb' hss' hb'd hs'd hb'e hs'e => ?_⟩
-  obtain ⟨a₀, b₁, ha₀, hb₁, h⟩ := h σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
+  obtain ⟨a₀, b₁, h₇⟩ := h₆.2 σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
     hssmall hsb' hss' hb'd hs'd hb'e hs'e
-  refine ⟨a₀, b₁, ha₀, hb₁, fun b hb hbs hbc hbb₁ hsource => ?_⟩
-  obtain ⟨b₀, hb₀, h⟩ := h b hb hbs hbc hbb₁ hsource
-  refine ⟨b₀, hb₀, fun β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone => ?_⟩
-  obtain ⟨εz, δ', Λ', hεz, hδ', hΛ', h⟩ := h β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone
-  refine ⟨εz, δ', Λ', hεz, hδ', hΛ', fun σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend => ?_⟩
-  obtain ⟨w₀, hw₀, h⟩ := h σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend
-  refine ⟨w₀, hw₀, fun w hw hww hwc T V hT hTΛ hTV X mX _ _ _ g hmetric α hα hstand K A hA hder =>
+  refine ⟨a₀, b₁, h₇.1, h₇.2.1, fun b hb hbs hbc hbb₁ hsource => ?_⟩
+  obtain ⟨b₀, h₉⟩ := h₇.2.2 b hb hbs hbc hbb₁ hsource
+  refine ⟨b₀, h₉.1, fun β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone => ?_⟩
+  obtain ⟨εz, h₁₀⟩ := h₉.2 β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone
+  obtain ⟨δ', h₁₁⟩ := h₁₀
+  obtain ⟨Λ', h₁₂⟩ := h₁₁
+  refine ⟨εz, δ', Λ', h₁₂.1, h₁₂.2.1, h₁₂.2.2.1, fun σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend => ?_⟩
+  obtain ⟨w₀, h₁₃⟩ := h₁₂.2.2.2 σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend
+  refine ⟨w₀, h₁₃.1, fun w hw hww hwc T V hT hTΛ hTV X mX _ _ _ g hmetric α hα hstand K A hA hder =>
     ?_⟩
-  filter_upwards [h w hw hww hwc T V hT hTΛ hTV X g hmetric α hα hstand K A hA hder] with i hi
-  obtain ⟨ρ, hρpos, -, -, -, -, Js, hJsfin, -, -, hJscov, -, hslim, -⟩ := hi
-  refine ⟨ρ, hρpos, Js, hJsfin, hJscov, fun j hj => ?_⟩
-  obtain ⟨Z, mZ, z, -, αs, c, hball, -, -, hsupp⟩ := hslim j hj
+  filter_upwards [h₁₃.2 w hw hww hwc T V hT hTΛ hTV X g hmetric α hα hstand K A hA hder] with i hi
+  obtain ⟨ρ, hρpos, hdata⟩ := hi
+  obtain ⟨Js, hJdata⟩ := hdata.2.2.2.2
+  refine ⟨ρ, hρpos, Js, hJdata.1, hJdata.2.2.2.1, fun j hj => ?_⟩
+  obtain ⟨Z, mZ, z, -, αs, hc⟩ := hJdata.2.2.2.2.2.1 j hj
+  obtain ⟨c, hchart⟩ := hc
   obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, ψ, hψ, hψc, hψI, _, _, _⟩ := c
-  exact ⟨ψ, hψ, hψc, hψI, fun x hx => (hball hx).2, hsupp⟩
+  exact ⟨ψ, hψ, hψc, hψI, fun x hx => (hchart.1 hx).2, hchart.2.2.2⟩
 
 end DifferentialGeometry.Geometry.Collapse

@@ -19,12 +19,12 @@ private theorem dense_injective_real [Countable ι] :
     intro i j hij
     apply hn
     dsimp [c] at hij
-    exact_mod_cast hij
+    exact Nat.cast_injective hij
   let bad : Set ℝ := Set.range (fun ij : ι × ι =>
     (f ij.2 - f ij.1) / (c ij.1 - c ij.2))
   have hbad : Dense badᶜ := (Set.countable_range _).dense_compl ℝ
-  have hcurve : Continuous (fun t : ℝ => fun i => f i + t * c i) := by
-    exact continuous_pi fun i => continuous_const.add (continuous_id.mul continuous_const)
+  have hcurve : Continuous (fun t : ℝ => fun i => f i + t * c i) :=
+    continuous_pi fun i => continuous_const.add (continuous_id.mul continuous_const)
   have hU0 : {t : ℝ | (fun i => f i + t * c i) ∈ U} ∈ 𝓝 0 :=
     hcurve.continuousAt.preimage_mem_nhds (hU.mem_nhds (by simpa using hf))
   obtain ⟨t, htbad, htU⟩ := hbad.inter_nhds_nonempty hU0
@@ -36,7 +36,8 @@ private theorem dense_injective_real [Countable ι] :
   refine ⟨(i, j), ?_⟩
   dsimp
   apply (div_eq_iff hden).mpr
-  nlinarith
+  rw [mul_sub]
+  linarith
 
 private theorem dense_injective_add_real [Countable ι] (v : ι → ℝ) :
     Dense {a : ι → ℝ | Function.Injective (fun i => v i + a i)} := by
@@ -69,7 +70,7 @@ private theorem finite_cutoff_sum_eventually_eq {ι : Type*} [Fintype ι]
   · simp only [hy, Pi.one_apply, mul_one]
   · intro j _ hji
     rw [hj j hji, mul_zero]
-  · simp
+  · exact fun h => absurd (Finset.mem_univ i) h
 
 private theorem isCriticalPointAt_add_finite_cutoff_sum_iff {ι : Type*} [Fintype ι]
     (f : M → ℝ) (a : ι → ℝ) {χ : ι → M → ℝ} {x : M} (i : ι)
@@ -96,7 +97,11 @@ private theorem exists_smooth_cutoffs_on_finite
       tsupport χ ⊆ (S \ {(i : M)})ᶜ := by
     obtain ⟨χ, hχ, hc, hone, hs, _⟩ := DifferentialGeometry.Analysis.exists_mfd_bump (I := I)
       (isCompact_singleton (x := (i : M))) hS.sdiff.isClosed.isOpen_compl
-      (by simp : {(i : M)} ⊆ (S \ {(i : M)})ᶜ)
+      (by
+        intro x hx
+        rw [Set.mem_singleton_iff] at hx
+        rw [hx]
+        exact fun h => h.2 (Set.mem_singleton_iff.mpr rfl))
     exact ⟨χ, hχ, hc, by simpa only [nhdsSet_singleton] using hone, hs⟩
   choose χ hχ hc hone hs using hex
   refine ⟨χ, hχ, hc, hone, ?_⟩
@@ -118,10 +123,8 @@ private theorem smooth_add_finite_cutoffs_joint {ι : Type} [Fintype ι]
   apply (hf.comp contMDiff_snd).add
   apply ContMDiff.sum
   intro i _
-  have hproj : ContMDiff ((𝓘(ℝ, ι → ℝ)).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun p : (ι → ℝ) × M => p.1 i) :=
-    (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : ι => ℝ) i).contMDiff.comp contMDiff_fst
-  exact hproj.mul ((hχ i).comp contMDiff_snd)
+  exact ((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : ι => ℝ) i).contMDiff.comp contMDiff_fst).mul
+    ((hχ i).comp contMDiff_snd)
 
 omit [IsManifold I ∞ M] in
 private theorem exists_open_cutoff_plateaus {S : Set M} [Finite S]
@@ -167,9 +170,8 @@ theorem exists_morse_function_injOn_criticalPoints
   obtain ⟨U, hUopen, hUmem, hUone, hUzero⟩ := exists_open_cutoff_plateaus hone hzero
   let L : Set M := (⋃ i, U i)ᶜ
   have hL : IsCompact L := (isOpen_iUnion hUopen).isClosed_compl.isCompact
-  have hSsub : S ⊆ ⋃ i, U i := by
-    intro x hx
-    exact mem_iUnion.mpr ⟨⟨x, hx⟩, hUmem ⟨x, hx⟩⟩
+  have hSsub : S ⊆ ⋃ i, U i := fun x hx =>
+    mem_iUnion.mpr ⟨⟨x, hx⟩, hUmem ⟨x, hx⟩⟩
   let F : (S → ℝ) → M → ℝ := fun a x => f x + ∑ i, a i * χ i x
   have hF : ContMDiff ((𝓘(ℝ, S → ℝ)).prod I) 𝓘(ℝ, ℝ) ∞ (Function.uncurry F) := by
     change ContMDiff ((𝓘(ℝ, S → ℝ)).prod I) 𝓘(ℝ, ℝ) ∞
@@ -177,16 +179,16 @@ theorem exists_morse_function_injOn_criticalPoints
     exact smooth_add_finite_cutoffs_joint hf hχ
   have hF0 : F 0 = f := by
     funext x
-    simp [F]
+    simp only [F, Pi.zero_apply, zero_mul, Finset.sum_const_zero, add_zero]
   have hregular : ∀ᶠ a in 𝓝 (0 : S → ℝ), ∀ x ∈ L, ¬ IsCriticalPointAt I (F a) x := by
-    apply eventually_not_isCriticalPointAt_on_isCompact hL
+    apply eventually_not_isCriticalPointAt_on_isCompact (P := S → ℝ) hL
       (fun _ _ => (hF.of_le (by decide)).contMDiffAt)
     intro x hx hcrit
     rw [hF0] at hcrit
     exact hx (hSsub hcrit)
   have hmorse : ∀ᶠ a in 𝓝 (0 : S → ℝ), ∀ x ∈ (univ : Set M),
       IsCriticalPointAt I (F a) x → IsNondegenerateCriticalPointAt I (F a) x := by
-    apply eventually_isNondegenerateCriticalPointAt_on_isCompact isCompact_univ
+    apply eventually_isNondegenerateCriticalPointAt_on_isCompact (P := S → ℝ) isCompact_univ
       (fun _ _ => (hF.of_le (by decide)).contMDiffAt)
     simpa only [hF0] using (fun x (_ : x ∈ (univ : Set M)) => hnd x)
   obtain ⟨a, ha, hinj⟩ := exists_injective_add_real_mem_nhds

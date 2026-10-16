@@ -104,9 +104,9 @@ theorem redVolume_ge_of_lowActionPatch_C11Q (R : RetainedCoreHistory.{u}) {Bf : 
       exact WithTop.coe_le_coe.mp hcost
     have hdiv : A / (2 * w) ≤ C := by
       rw [div_le_iff₀ (by positivity)]
-      linarith
+      nlinarith only [hAle]
     have hneg : -A / (2 * w) = -(A / (2 * w)) := neg_div _ _
-    linarith
+    nlinarith only [hdiv, hneg]
   have hsub :
       U ⊆ R.toHistory.regularMinimizerEndpoints _ (R.toHistory.activeStage t) hle t Bf w x :=
     fun q hq => (hblock q hq).1
@@ -164,31 +164,35 @@ theorem seedReducedVolumeLower_of_patch_C11Q {P : OrientedThreeStage.{u}} {g : P
   have hw : 0 < w := mul_pos hs34 hr0
   have hw2 : w ^ 2 = 3 / 4 * r ^ 2 := by
     rw [hwdef, mul_pow, Real.sq_sqrt (by norm_num)]
-  have ht0 : (0 : ℝ) ≤ (t : ℝ) - w ^ 2 := by rw [hw2]; nlinarith
+  have ht0 : (0 : ℝ) ≤ (t : ℝ) - w ^ 2 := by
+    rw [hw2]
+    nlinarith only [hb, b.2.1, sq_nonneg r]
   have htH : (t : ℝ) - w ^ 2 ≤ H.horizon := by
     have := t.2.2
-    nlinarith [sq_nonneg w]
+    nlinarith only [this, sq_nonneg w]
   set s := clockSlice_C11Q (F.tower.history n) t w with hsdef
   have hsval : (s : ℝ) = (t : ℝ) - w ^ 2 := by
     rw [hsdef, clockSlice_C11Q, Set.projIcc_of_mem _ ⟨ht0, htH⟩]
   have hbs : b ≤ s := by
     change (b : ℝ) ≤ (s : ℝ)
     rw [hsval, hb, hw2]
-    nlinarith
+    nlinarith only [sq_nonneg r]
   have hst : s ≤ t := by
     change (s : ℝ) ≤ (t : ℝ)
     rw [hsval]
-    nlinarith [sq_nonneg w]
+    nlinarith only [sq_nonneg w]
   have hs : (s : ℝ) = (t : ℝ) - 3 * r ^ 2 / 4 := by rw [hsval, hw2]; ring
   let s₁ : Icc (0 : ℝ) H.horizon :=
-    ⟨(t : ℝ) - r ^ 2 / 2, ⟨by nlinarith, by have := t.2.2; nlinarith [sq_nonneg r]⟩⟩
+    ⟨(t : ℝ) - r ^ 2 / 2,
+      ⟨by nlinarith only [hb, b.2.1, sq_nonneg r],
+        by have := t.2.2; nlinarith only [this, sq_nonneg r]⟩⟩
   have hbs₁ : b ≤ s₁ := by
     change (b : ℝ) ≤ (t : ℝ) - r ^ 2 / 2
     rw [hb]
-    nlinarith
+    nlinarith only [sq_nonneg r]
   have hs₁t : s₁ ≤ t := by
     change (t : ℝ) - r ^ 2 / 2 ≤ (t : ℝ)
-    nlinarith [sq_nonneg r]
+    nlinarith only [sq_nonneg r]
   have hpatch := hK0 H t p r A⁻¹ hr hsmall hvol b hbt hb seedTrace s hbs hst hs
   have hq₁ := hK4 A hA n t p r hr hacc hsmall hvol b hbt hb seedTrace x hx ϱ₀ hϱ₀ hball₀ Bf hBf
     s₁ hbs₁ hs₁t rfl
@@ -203,7 +207,7 @@ theorem seedReducedVolumeLower_of_patch_C11Q {P : OrientedThreeStage.{u}} {g : P
   let U := riemannianBallOf (H.stageMetric (H.activeStage s) ((t : ℝ) - w ^ 2)) O (r / 20)
   have hU : IsOpen U :=
     isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist _ O) continuous_const
-  have hpv := hpatch.2.1 (r / 20) (by positivity) (by linarith)
+  have hpv := hpatch.2.1 (r / 20) (by positivity) (by linarith only [hr0])
   rw [hmet] at hpv
   have hκ : seedPatchKappa₀_C11Q A * w ^ 3 = A⁻¹ * Real.exp (-57) / 512 * (r / 20) ^ 3 := by
     unfold seedPatchKappa₀_C11Q
@@ -258,7 +262,7 @@ theorem le_of_upper_support_band_C11Q {f : ℝ → ℝ} {a b c : ℝ}
     simpa only [and_comm] using isClosed_Icc.isClosed_le hf hconst
   have ha_s : a ∈ S := by
     change f a ≤ c + δ'
-    linarith
+    linarith only [ha, hδ'pos]
   have hs_all : Icc a b ⊆ S := by
     apply hs_closed.Icc_subset_of_forall_exists_gt ha_s
     rintro x ⟨hx_s, hx⟩ y hxy
@@ -271,7 +275,8 @@ theorem le_of_upper_support_band_C11Q {f : ℝ → ℝ} {a b c : ℝ}
       obtain ⟨z, hz_lt, hz_mem⟩ := (hright.and (Ioc_mem_nhdsGT (show x < y from hxy))).exists
       exact ⟨z, ⟨show z ∈ S from hz_lt.le, hz_mem⟩⟩
     · obtain ⟨φ, d, hφ_eq, hupper, hφ_deriv, hd_neg⟩ :=
-        hsupport x hx (by rw [hx_eq]; linarith) (by rw [hx_eq]; linarith)
+        hsupport x hx (by rw [hx_eq]; linarith only [hδ'pos])
+          (by rw [hx_eq]; linarith only [hδ'1])
       have hslope : ∀ᶠ z in 𝓝[>] x, slope φ x z < 0 :=
         ((hasDerivWithinAt_iff_tendsto_slope' (lt_irrefl x)).mp hφ_deriv).eventually_lt_const
           hd_neg
@@ -297,7 +302,7 @@ theorem clockSlice_val_C11Q (R : RetainedCoreHistory.{u}) (t : Icc (0 : ℝ) R.t
   have htH : (t : ℝ) - v ^ 2 ≤ R.horizon := by
     have := t.2.2
     change (t : ℝ) ≤ R.horizon at this
-    nlinarith [sq_nonneg v]
+    nlinarith only [this, sq_nonneg v]
   rw [clockSlice_C11Q, Set.projIcc_of_mem _ ⟨h, htH⟩]
 
 /-- cutoff 值有限时的拆解：`q` 在截断区内，且 `𝓛(q) = L` 满足 `2vL + 2rv ≤ max m 0`（`φ ≥ 1`）。 -/
@@ -338,7 +343,7 @@ theorem cutoffValue_spec_C11Q (R : RetainedCoreHistory.{u}) {Bf r A : ℝ}
       have harg_lt : arg < 1 / 10 := by
         have htr := ENNReal.toReal_lt_of_lt_ofReal hreg
         rw [harg, sub_lt_iff_lt_add, div_lt_iff₀ hr]
-        nlinarith
+        nlinarith only [htr, hr]
       have hφ := DifferentialGeometry.Analysis.SingularBarrier.one_le harg_lt
       rcases le_or_gt 0 (2 * v * L + 2 * r * v) with hX | hX
       · calc 2 * v * L + 2 * r * v

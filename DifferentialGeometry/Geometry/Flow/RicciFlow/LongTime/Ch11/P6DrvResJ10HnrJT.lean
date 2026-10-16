@@ -32,6 +32,52 @@ universe u
 
 open ObservedHistory (DepthExtendable)
 
+/- Performance-only file-local instance caches (optimisation round 03, module
+`P6DrvResJ10HnrJT`).  `metricScalarAt`, `riemannianEDistOf` and
+`curvatureOperatorLowerBoundAt` require `IsManifold ThreeModel infinity/1/2/3` (and
+`T2Space` / `SigmaCompactSpace`) on the carriers `((Kh k).stage j).Carrier` and on the
+`stageAt` / `castSucc` / `succ` instances of that carrier.  Without a syntactic match the
+level-1/2/3 search routes through `IsManifold.of_le` with an unresolved source level and
+explores every `IsManifold` instance in the environment (~1-3 s per occurrence).  Each
+cached term is exactly the instance that instance search already returns
+(`inferInstance`, or `IsManifold.of_le (n := infinity) (by decide)` for the levels
+derived from infinity); `IsManifold`/`T2Space`/`SigmaCompactSpace` are Prop-valued, so the
+cached instances are proof-irrelevant and definitionally equal to the synthesised ones.
+No declaration, statement, binder, universe, visibility, attribute, priority,
+computational body, producer, import, option or attribution byte is changed. -/
+private local instance stageSmoothInf_JT (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
+    IsManifold ThreeModel ∞ (H.stage k).Carrier := inferInstance
+
+private local instance stageSmoothOne_JT (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
+    IsManifold ThreeModel 1 (H.stage k).Carrier := IsManifold.of_le (n := ∞) (by decide)
+
+private local instance stageSmoothTwo_JT (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
+    IsManifold ThreeModel 2 (H.stage k).Carrier := IsManifold.of_le (n := ∞) (by decide)
+
+private local instance stageSmoothThree_JT (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
+    IsManifold ThreeModel 3 (H.stage k).Carrier := IsManifold.of_le (n := ∞) (by decide)
+
+private local instance smoothOneOfInf_JT {M : Type u} [TopologicalSpace M]
+    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] :
+    IsManifold ThreeModel 1 M := IsManifold.of_le (n := ∞) (by decide)
+
+private local instance smoothTwoOfInf_JT {M : Type u} [TopologicalSpace M]
+    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] :
+    IsManifold ThreeModel 2 M := IsManifold.of_le (n := ∞) (by decide)
+
+private local instance smoothThreeOfInf_JT {M : Type u} [TopologicalSpace M]
+    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] :
+    IsManifold ThreeModel 3 M := IsManifold.of_le (n := ∞) (by decide)
+
+private local instance stageT2_JT (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
+    T2Space (H.stage k).Carrier := inferInstance
+
+private local instance stageSigmaCompact_JT (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
+    SigmaCompactSpace (H.stage k).Carrier := inferInstance
+
+attribute [local instance] OrientedThreeStage.topology OrientedThreeStage.charts
+  OrientedThreeStage.smooth OrientedThreeStage.hausdorff OrientedThreeStage.compact
+
 private theorem j10ResE3_transport_JT {ι : Sort _} {X : ι → Sort _}
     (P : ∀ i, X i → Prop) {i j : ι} {x : X i} {y : X j}
     (hij : i = j) (hxy : HEq x y) (hx : P i x) : P j y := by

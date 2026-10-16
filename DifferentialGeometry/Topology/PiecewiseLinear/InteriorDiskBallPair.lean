@@ -29,12 +29,12 @@ theorem IsPLBall.exists_neighborhood_pair_of_nested_disks {D M U : Set E}
   let K := simplexComplex T hT
   let _ : Finite K.faces := (simplexComplex_faces_finite T hT).to_subtype
   have hKspace : K.space = convexHull ℝ (T : Set E) :=
-    simplexComplex_space T hT (Finset.card_pos.mp (by omega))
+    simplexComplex_space T hT (Finset.card_pos.mp (by rw [hTcard]; decide))
   have hKball : IsPLBall 3 K.space := hKspace.symm ▸
     isPLBall_convexHull_of_affineIndependent T hT hTcard
   have hK := hKball.isCombinatorialManifoldWithBoundary
   have hint : interior K.space = openSimplex T := by
-    rw [hKspace, interior_convexHull_eq_openSimplex hT (by omega)]
+    rw [hKspace, interior_convexHull_eq_openSimplex hT (by rw [hTcard, hdim])]
   have hMint : M ⊆ interior K.space := hMT.trans hint.symm.subset
   have hDint : D ⊆ interior K.space := hDsub.trans hMint
   have hUnhds : U ∩ interior K.space ∈ 𝓝ˢ[K.space] D :=
@@ -43,12 +43,35 @@ theorem IsPLBall.exists_neighborhood_pair_of_nested_disks {D M U : Set E}
   have hUdis : Disjoint (U ∩ interior K.space) (boundaryComplex 3 K).space := by
     rw [← frontier_space_eq_boundaryComplex_space_of_finrank hdim K hK]
     exact disjoint_interior_frontier.mono_left inter_subset_right
-  obtain ⟨R, A, A₁, A₂, K₀, K₁, L, φ, ψ, g, ρ, -, hRfin, -, hAfin, -,
-      -, -, -, -, -, -, -, -, -, -, -, -, hN, hDN, -, hNU, hNnhds,
-      hDQ, -, -, -, hK₀fin, hK₁fin, hK₀, hK₁, hcover, hinter, hD₀, hD₁, -, -, -, -⟩ :=
+  obtain ⟨R, h₁⟩ :=
     hK.exists_isSubdivision_disk_pair_with_centered_prism hD hD hr hDM subset_rfl hDsub
       (inter_eq_left.mpr hDsub) (hDint.trans interior_subset)
       (hMint.trans interior_subset) hUnhds hUdis
+  obtain ⟨A, h₂⟩ := h₁
+  obtain ⟨A₁, h₃⟩ := h₂
+  obtain ⟨A₂, h₄⟩ := h₃
+  obtain ⟨K₀, h₅⟩ := h₄
+  obtain ⟨K₁, h₆⟩ := h₅
+  obtain ⟨L, h₇⟩ := h₆
+  obtain ⟨φ, h₈⟩ := h₇
+  obtain ⟨ψ, h₉⟩ := h₈
+  obtain ⟨g, h₁₀⟩ := h₉
+  obtain ⟨ρ, hrest⟩ := h₁₀
+  have hRfin := hrest.2.1
+  have hAfin := hrest.2.2.2.1
+  have hN := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hDN := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hNU := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hNnhds := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hDQ := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hK₀fin := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hK₁fin := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hK₀ := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hK₁ := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hcover := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hinter := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hD₀ := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hD₁ := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
   let _ : Finite R.faces := hRfin.to_subtype
   let _ : Finite A.faces := hAfin.to_subtype
   let _ : Finite K₀.faces := hK₀fin.to_subtype
@@ -59,10 +82,13 @@ theorem IsPLBall.exists_neighborhood_pair_of_nested_disks {D M U : Set E}
     hNU.trans inter_subset_left, subset_inter hDsub hDN, ?_, ?_, ?_⟩
   · intro x hx
     have h := hNnhds x hx
-    rwa [nhdsWithin_eq_nhds.mpr (mem_interior_iff_mem_nhds.mp (hDint hx))] at h
-  · rwa [frontier_space_eq_boundaryComplex_space_of_finrank hdim K₀
+    rw [nhdsWithin_eq_nhds.mpr (mem_interior_iff_mem_nhds.mp (hDint hx))] at h
+    exact h
+  · rw [frontier_space_eq_boundaryComplex_space_of_finrank hdim K₀
       hK₀.isCombinatorialManifoldWithBoundary]
-  · rwa [frontier_space_eq_boundaryComplex_space_of_finrank hdim K₁
+    exact hD₀
+  · rw [frontier_space_eq_boundaryComplex_space_of_finrank hdim K₁
       hK₁.isCombinatorialManifoldWithBoundary]
+    exact hD₁
 
 end DifferentialGeometry.Topology.PiecewiseLinear

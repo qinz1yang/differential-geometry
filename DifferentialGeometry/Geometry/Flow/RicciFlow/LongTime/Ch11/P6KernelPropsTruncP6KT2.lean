@@ -228,16 +228,17 @@ def NotKKernelT_P6KT2 : Prop :=
 `dbb_min_P6KT2` 给截断形；截断 kernel 前提更弱，故更强。 -/
 theorem notKKernelNoJ10_of_T_P6KT2 (h : NotKKernelT_P6KT2.{u}) :
     NotKKernelNoJ10_P6JB.{u} := by
-  obtain ⟨epsW, hepsW, hB⟩ := h
-  refine ⟨epsW, hepsW, fun ε _h0 _h1 _h2 _h3 _h4 _h5 => ?_⟩
-  obtain ⟨C, hC, h⟩ := hB ε _h0 _h1 _h2 _h3 _h4 _h5
-  refine ⟨C, hC, ?_⟩
+  refine h.elim fun epsW hB => ⟨epsW, hB.1, fun ε _h0 _h1 _h2 _h3 _h4 _h5 => ?_⟩
+  refine (hB.2 ε _h0 _h1 _h2 _h3 _h4 _h5).elim fun C hC => ⟨C, hC.1, ?_⟩
   intro C1' C2' Ctime' _h0 _h1 _h2 Ctime phi hphi K Q T₀ p pF recordsK recordsF a₀ hHI hcanK hδF
     hacc hrad hord hscaleK hbirthA hpinchK0 hslabK Kh hKh σ y hpos R hRdef hRpos hRlt hnotKs κd hκd
     hvolK aP haP hpinL Tn aSeed haT hsT has hT₀ pT seedTrace L hL Cg hCg hgood hwin hdistC hdistW κ
     Aκ hκ r ρV hρV hroom hdistσ hκR hclosG hsel
-  exact h (tK := fun n => (Tn n : ℝ)) _h0 _h1 _h2 hphi recordsF hHI hcanK hδF hacc hrad hord hscaleK
-    hbirthA hpinchK0 (fun n j => dbb_min_P6KT2 _ (hslabK n j (Fin.castSucc_lt_last j))) Kh hKh σ y
+  exact hC.2 (C1' := C1') (C2' := C2') (Ctime' := Ctime') (Ctime := Ctime) (phi := phi)
+    (K := K) (Q := Q) (T₀ := T₀) (tK := fun n => (Tn n : ℝ)) (p := p) (pF := pF)
+    (recordsK := recordsK) (a₀ := a₀) (κd := κd) (aP := aP) (κ := κ) (Aκ := Aκ)
+    _h0 _h1 _h2 hphi recordsF hHI hcanK hδF hacc hrad hord hscaleK
+    hbirthA hpinchK0 (fun n j => dbb_min_P6KT2 (G := ((K n).toHistory.event j).incoming) ((Tn n : ℝ)) (hslabK n j (Fin.castSucc_lt_last j))) Kh hKh σ y
     hpos R hRdef hRpos hRlt hnotKs hκd hvolK haP hpinL Tn aSeed haT hsT has (fun _ => le_rfl) hT₀ pT
     seedTrace L hL Cg hCg hgood hwin hdistC hdistW hκ r ρV hρV hroom hdistσ hκR hclosG hsel
 
@@ -452,9 +453,13 @@ theorem notKKernelDecNoJ10_of_T_P6KT2 (h : NotKKernelDecT_P6KT2.{u}) :
     hslabK Kh hKh σ y hpos R hRdef hRpos hRlt hnotKs κd hκd hvolK aP haP hpinL Tn aSeed haT hsT has
     hT₀ pT seedTrace L hL Cg hCg hgood hwin hdistC hdistW κ Aκ hκ r ρV hρV hroom hdistσ hκR hclosG
     hsel
-  exact h (tK := fun n => (Tn n : ℝ)) _g1 _g3 _g4 _g5 _g6 _g7 _g11 _g12 _g13 _g17 hphi recordsF hHI
+  exact h (η₁ := η₁) (ε := ε) (C1₁ := C1₁) (C2₁ := C2₁) (Ctime₁ := Ctime₁)
+    (C1' := C1') (C2' := C2') (Ctime' := Ctime') (Ctime := Ctime) (phi := phi)
+    (K := K) (Q := Q) (T₀ := T₀) (tK := fun n => (Tn n : ℝ)) (p := p) (pF := pF)
+    (recordsK := recordsK) (a₀ := a₀) (κd := κd) (aP := aP) (κ := κ) (Aκ := Aκ)
+    _g1 _g3 _g4 _g5 _g6 _g7 _g11 _g12 _g13 _g17 hphi recordsF hHI
     hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0
-    (fun n j => dbb_min_P6KT2 _ (hslabK n j (Fin.castSucc_lt_last j))) Kh hKh σ y hpos R hRdef hRpos
+    (fun n j => dbb_min_P6KT2 (G := ((K n).toHistory.event j).incoming) ((Tn n : ℝ)) (hslabK n j (Fin.castSucc_lt_last j))) Kh hKh σ y hpos R hRdef hRpos
     hRlt hnotKs hκd hvolK haP hpinL Tn aSeed haT hsT has (fun _ => le_rfl) hT₀ pT seedTrace L hL Cg
     hCg hgood hwin hdistC hdistW hκ r ρV hρV hroom hdistσ hκR hclosG hsel
 
@@ -697,17 +702,18 @@ def FinalKernelT_P6KT2 : Prop :=
 `dbb_min_P6KT2` 给截断形；截断 kernel 前提更弱，故更强。 -/
 theorem finalKernelNoJ10_of_T_P6KT2 (h : FinalKernelT_P6KT2.{u}) :
     FinalKernelNoJ10_P6JB.{u} := by
-  obtain ⟨epsW, hepsW, hB⟩ := h
-  refine ⟨epsW, hepsW, fun ε _h0 _h1 _h2 _h3 _h4 _h5 => ?_⟩
-  obtain ⟨C, hC, h⟩ := hB ε _h0 _h1 _h2 _h3 _h4 _h5
-  refine ⟨C, hC, ?_⟩
+  refine h.elim fun epsW hB => ⟨epsW, hB.1, fun ε _h0 _h1 _h2 _h3 _h4 _h5 => ?_⟩
+  refine (hB.2 ε _h0 _h1 _h2 _h3 _h4 _h5).elim fun C hC => ⟨C, hC.1, ?_⟩
   intro C1' C2' Ctime' _h0 _h1 _h2 Ctime phi _h3 K t htl htK G _h4 Q T₀ p pF recordsK _h5 yG a₀ _h6
     _h7 _h8 _h9 _h10 _h11 _h12 _h13 _h14 _h15 _h16 _h17 _h18 _h19 Kh _h20 σ y R _h21 _h22 _h23 hRpos
     κd hκd hvolK aP haP hpinL _h24 Tn aSeed haT hsT has pT seedTrace L _h25 Cg _h26 _h27 _h28 _h29 κ
     Aκ _h30 r ρV _h31 _h32 _h33 _h34 _h35 hκRF hclosGF _h36
-  exact h (tK := fun n => (Tn n : ℝ)) _h0 _h1 _h2 _h3 htl htK _h4 _h5 _h6 _h7 _h8 _h9 _h10 _h11 _h12
-    _h13 _h14 _h15 (fun n j => dbb_min_P6KT2 _ (_h16 n j (Fin.castSucc_lt_last j)))
-    (fun n => dbb_min_P6KT2 _ (_h17 n)) _h18 _h19 Kh _h20 σ y R _h21 _h22 _h23 hRpos hκd hvolK haP
+  exact hC.2 (C1' := C1') (C2' := C2') (Ctime' := Ctime') (Ctime := Ctime) (phi := phi)
+    (K := K) (t := t) (G := G) (Q := Q) (T₀ := T₀) (tK := fun n => (Tn n : ℝ)) (p := p) (pF := pF)
+    (recordsK := recordsK) (yG := yG) (a₀ := a₀) (κd := κd) (aP := aP) (κ := κ) (Aκ := Aκ)
+    _h0 _h1 _h2 _h3 htl htK _h4 _h5 _h6 _h7 _h8 _h9 _h10 _h11 _h12
+    _h13 _h14 _h15 (fun n j => dbb_min_P6KT2 (G := ((K n).toHistory.event j).incoming) ((Tn n : ℝ)) (_h16 n j (Fin.castSucc_lt_last j)))
+    (fun n => dbb_min_P6KT2 (G := G n) ((Tn n : ℝ)) (_h17 n)) _h18 _h19 Kh _h20 σ y R _h21 _h22 _h23 hRpos hκd hvolK haP
     hpinL _h24 Tn aSeed haT hsT has (fun _ => le_rfl) pT seedTrace L _h25 Cg _h26 _h27 _h28 _h29
     _h30 r ρV _h31 _h32 _h33 _h34 _h35 hκRF hclosGF _h36
 
@@ -968,10 +974,14 @@ theorem finalKernelDecNoJ10_of_T_P6KT2 (h : FinalKernelDecT_P6KT2.{u}) :
     _h14 _h15 _h16 Kh _h17 σ y R _h18 _h19 _h20 hRpos κd hκd hvolK aP haP hpinL _h21 Tn aSeed haT
     hsT has pT seedTrace L _h22 Cg _h23 _h24 _h25 _h26 κ Aκ _h27 r ρV _h28 _h29 _h30 _h31 _h32 hκRF
     hclosGF _h33
-  exact h (tK := fun n => (Tn n : ℝ)) _g1 _g3 _g4 _g5 _g6 _g7 _g11 _g12 _g13 _g17 _h0 htl htK _h1
+  exact h (η₁ := η₁) (ε := ε) (C1₁ := C1₁) (C2₁ := C2₁) (Ctime₁ := Ctime₁)
+    (C1' := C1') (C2' := C2') (Ctime' := Ctime') (Ctime := Ctime) (phi := phi)
+    (K := K) (t := t) (G := G) (Q := Q) (T₀ := T₀) (tK := fun n => (Tn n : ℝ)) (p := p) (pF := pF)
+    (recordsK := recordsK) (yG := yG) (a₀ := a₀) (κd := κd) (aP := aP) (κ := κ) (Aκ := Aκ)
+    _g1 _g3 _g4 _g5 _g6 _g7 _g11 _g12 _g13 _g17 _h0 htl htK _h1
     _h2 _h3 _h4 _h5 _h6 _h7 _h8 _h9 _h10 _h11 _h12
-    (fun n j => dbb_min_P6KT2 _ (_h13 n j (Fin.castSucc_lt_last j)))
-    (fun n => dbb_min_P6KT2 _ (_h14 n)) _h15 _h16 Kh _h17 σ y R _h18 _h19 _h20 hRpos hκd hvolK haP
+    (fun n j => dbb_min_P6KT2 (G := ((K n).toHistory.event j).incoming) ((Tn n : ℝ)) (_h13 n j (Fin.castSucc_lt_last j)))
+    (fun n => dbb_min_P6KT2 (G := G n) ((Tn n : ℝ)) (_h14 n)) _h15 _h16 Kh _h17 σ y R _h18 _h19 _h20 hRpos hκd hvolK haP
     hpinL _h21 Tn aSeed haT hsT has (fun _ => le_rfl) pT seedTrace L _h22 Cg _h23 _h24 _h25 _h26
     _h27 r ρV _h28 _h29 _h30 _h31 _h32 hκRF hclosGF _h33
 

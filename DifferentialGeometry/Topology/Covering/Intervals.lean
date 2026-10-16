@@ -12,12 +12,15 @@ theorem exists_unique_Icc_lift {E B : Type*} [TopologicalSpace E] [TopologicalSp
   · let q := iccHomeoI a b hlt
     have hz : q.symm 0 = ⟨a, le_rfl, hab⟩ := by
       apply Subtype.ext
-      simp [q, iccHomeoI_symm_apply_coe]
+      change (((iccHomeoI a b hlt).symm 0 : Set.Icc a b) : ℝ) = a
+      rw [iccHomeoI_symm_apply_coe a b hlt 0]
+      simp only [Set.Icc.coe_zero, mul_zero, zero_add]
     obtain ⟨F, hF, huniq⟩ := exists_unique_path_lift hp
       (γ.comp ⟨q.symm, q.symm.continuous⟩) e (by simpa only [ContinuousMap.comp_apply, ContinuousMap.coe_mk, hz] using he)
     refine ⟨F.comp ⟨q, q.continuous⟩, ⟨?_, ?_⟩, ?_⟩
     · funext t
-      simpa using congrFun hF.1 (q t)
+      simpa only [Function.comp_apply, ContinuousMap.comp_apply, ContinuousMap.coe_mk,
+        Homeomorph.symm_apply_apply] using congrFun hF.1 (q t)
     · have hq : q ⟨a, le_rfl, hab⟩ = 0 := by rw [← hz, q.apply_symm_apply]
       simpa only [ContinuousMap.comp_apply, ContinuousMap.coe_mk, hq] using hF.2
     · intro G hG
@@ -26,7 +29,8 @@ theorem exists_unique_Icc_lift {E B : Type*} [TopologicalSpace E] [TopologicalSp
           exact congrFun hG.1 (q.symm t), by
           simpa only [ContinuousMap.comp_apply, ContinuousMap.coe_mk, hz] using hG.2⟩
       ext t
-      simpa using DFunLike.congr_fun hg (q t)
+      simpa only [ContinuousMap.comp_apply, ContinuousMap.coe_mk,
+        Homeomorph.symm_apply_apply] using DFunLike.congr_fun hg (q t)
   · have hall (t : Set.Icc a a) : t = ⟨a, le_rfl, le_rfl⟩ :=
       Subtype.ext (le_antisymm t.property.2 t.property.1)
     refine ⟨.const _ e, ⟨?_, rfl⟩, ?_⟩

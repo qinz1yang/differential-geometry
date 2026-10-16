@@ -21,8 +21,8 @@ theorem exists_uniform_spatial_neck_closed_collar_radius {eps r : ℝ}
             ENNReal.ofReal B := by
   let L := (r + eps⁻¹) / 2
   have hL : 0 < L := by dsimp only [L]; positivity
-  have hrL : r < L := by dsimp only [L]; linarith
-  have hLeps : L < eps⁻¹ := by dsimp only [L]; linarith
+  have hrL : r < L := by dsimp only [L]; linarith only [hfit]
+  have hLeps : L < eps⁻¹ := by dsimp only [L]; linarith only [hfit]
   have hepsL : eps < L⁻¹ := (lt_inv_comm₀ heps hL).mpr hLeps
   obtain ⟨B, hB, hbound⟩ := exists_uniform_spatial_neck_image_radius.{u} heps hepsL
   refine ⟨B, hB, ?_⟩
@@ -30,7 +30,7 @@ theorem exists_uniform_spatial_neck_closed_collar_radius {eps r : ℝ}
   obtain ⟨z, hz, rfl⟩ := hx
   apply hbound M g p nk z
   rw [inv_inv]
-  exact ⟨hz.1, by linarith [hz.2.1], by linarith [hz.2.2]⟩
+  exact ⟨hz.1, by linarith only [hz.2.1, hrL], by linarith only [hz.2.2, hrL]⟩
 
 theorem eventually_spatial_neck_collar_subset_of_tendsto_endpoint
     {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
@@ -53,8 +53,12 @@ theorem eventually_spatial_neck_collar_subset_of_tendsto_endpoint
   apply hcapture
   have hroot : 0 < Real.sqrt (metricScalarAt g (p n)) := Real.sqrt_pos.mpr (neck n).Q_pos
   have hrootScale : 1 ≤ Real.sqrt (metricScalarAt g (p n)) * t n := by
-    nlinarith [hscale n, Real.sq_sqrt (neck n).Q_pos.le,
-      mul_pos hroot (htpos n)]
+    have hsq : (1 : ℝ) ^ 2 ≤ (Real.sqrt (metricScalarAt g (p n)) * t n) ^ 2 := by
+      rw [one_pow, mul_pow, Real.sq_sqrt (neck n).Q_pos.le]
+      exact hscale n
+    have hnn : 0 ≤ Real.sqrt (metricScalarAt g (p n)) * t n :=
+      mul_nonneg hroot.le (htpos n).le
+    exact (sq_le_sq₀ zero_le_one hnn).mp hsq
   have hb := hbound M g (p n) (neck n) x hx
   rw [edistOf_scale, hintrinsic, ← ENNReal.ofReal_mul hroot.le] at hb
   have hdist := (ENNReal.ofReal_le_ofReal_iff hB.le).mp hb

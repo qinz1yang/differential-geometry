@@ -31,8 +31,7 @@ theorem NearlyCuspidalBoundary.mem_or_mem_of_isBoundaryPoint (B : NearlyCuspidal
     {i j : Fin B.count} (hcover : ∀ k, k = i ∨ k = j) {x : W.Carrier}
     (hx : W.model.IsBoundaryPoint x) : x ∈ B.component i ∨ x ∈ B.component j := by
   have hxb : x ∈ W.model.boundary W.Carrier := hx
-  rw [← B.covers, mem_iUnion] at hxb
-  obtain ⟨k, hk⟩ := hxb
+  obtain ⟨k, hk⟩ := Set.mem_iUnion.mp (B.covers.symm ▸ hxb)
   rcases hcover k with rfl | rfl
   · exact Or.inl hk
   · exact Or.inr hk
@@ -43,8 +42,7 @@ theorem NearlyCuspidalBoundary.component_nonempty (B : NearlyCuspidalBoundary W 
   obtain ⟨t₀⟩ := (inferInstance : Nonempty Torus)
   have h : (B.collar j).toFun (t₀, halfZero) ∈
       range (fun t : Torus => (B.collar j).toFun (t, halfZero)) := mem_range_self t₀
-  rw [(B.collar j).boundary_image] at h
-  exact ⟨_, h⟩
+  exact ⟨_, (B.collar j).boundary_image ▸ h⟩
 
 /-- **E7 for a nearly cuspidal boundary with two components.** -/
 theorem NearlyCuspidalBoundary.exists_diffeomorph_torus_Icc_of_regular
@@ -75,9 +73,14 @@ theorem NearlyCuspidalBoundary.exists_diffeomorph_torus_Icc_of_two_collars
       haveI : Fact (a < b) := ⟨hab⟩
       ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) W.model (Torus × Icc a b) W.Carrier ∞,
         (∀ p, D p ∈ B.component i ↔ p.2.1 = a) ∧ ∀ p, D p ∈ B.component j ↔ p.2.1 = b := by
-  obtain ⟨-, -, a, b, hab, -, -, -, -, D, -, hDi, hDj⟩ :=
-    (B.collar i).exists_diffeomorph_torus_Icc_of_two_collars (B.collar j) hc hFi hFj hXi hai
-      hXj hXjc (fun _ hx => B.mem_or_mem_of_isBoundaryPoint hcover hx) hregi hregj htr
-  exact ⟨a, b, hab, D, hDi, hDj⟩
+  refine Exists.elim ((B.collar i).exists_diffeomorph_torus_Icc_of_two_collars (B.collar j) hc hFi
+    hFj hXi hai hXj hXjc (fun _ hx => B.mem_or_mem_of_isBoundaryPoint hcover hx) hregi hregj htr)
+    fun _ hu => ?_
+  refine Exists.elim hu fun _ hC => ?_
+  refine Exists.elim hC fun a ha => ?_
+  refine Exists.elim ha fun b hb => ?_
+  refine Exists.elim hb fun hab hhab => ?_
+  refine Exists.elim hhab.2.2.2.2 fun D hD => ?_
+  exact ⟨a, b, hab, D, hD.2.1, hD.2.2⟩
 
 end DifferentialGeometry.Geometry.Collapse

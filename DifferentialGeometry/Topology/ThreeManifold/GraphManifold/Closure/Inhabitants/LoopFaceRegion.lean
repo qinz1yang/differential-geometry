@@ -51,7 +51,12 @@ theorem loopHandleEnd_region (b : Bool) :
     rw [he] at hm
     have hn : ‖w.val‖ = 1 := by
       dsimp only [Prod.fst] at hm
-      linarith [w.property]
+      have h1 : 1 - ‖w.val‖ ≤ 0 := by
+        have h16 : 16 * (1 - ‖w.val‖) ≤ 16 * 0 := by
+          rw [mul_zero, ← hm]
+          exact hg
+        exact le_of_mul_le_mul_left h16 (by norm_num)
+      exact le_antisymm w.property (sub_nonpos.mp h1)
     exact ⟨w,mem_diskRim_iff.mpr hn,hw⟩
   · intro hrim
     have ha : p ∈ Set.range (fun θ : Circle => loopBallAnnulus (θ,iccEnd b)) := by

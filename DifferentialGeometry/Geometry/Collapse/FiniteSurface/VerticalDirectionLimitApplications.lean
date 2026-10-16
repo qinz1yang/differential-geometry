@@ -72,7 +72,7 @@ theorem exists_vertical_field_of_finite_cheeger_gromov {n K : ℕ} (hn : 2 ≤ n
             mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
               ((j i).symm : X (φ i) → N) (j i x) w
           G.inner x (u - V x) (u - V x) < ε ^ 2 := by
-  obtain ⟨m, rfl⟩ : ∃ m, K = m + 4 := ⟨K - 4, by omega⟩
+  obtain ⟨m, rfl⟩ : ∃ m, K = m + 4 := ⟨K - 4, (Nat.sub_add_cancel hK).symm⟩
   let hRB : RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x) :=
     ⟨G.toRiemannianMetric⟩
   have hRM : IsRiemannianManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) N := hRiem
@@ -82,12 +82,13 @@ theorem exists_vertical_field_of_finite_cheeger_gromov {n K : ℕ} (hn : 2 ≤ n
     rw [← ofReal_norm, norm_eq_sqrt_real_inner]
     rfl
   have : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) :=
-    ⟨by rw [finrank_euclideanSpace_fin]; omega⟩
-  have hr : (2 : ℕ∞) ≤ ((m + 2 : ℕ) : ℕ∞) := by exact_mod_cast Nat.le_add_left 2 m
+    ⟨by rw [finrank_euclideanSpace_fin]; exact fun h => absurd (h ▸ hn) (by decide)⟩
+  have hr : (2 : ℕ∞) ≤ ((m + 2 : ℕ) : ℕ∞) :=
+    ENat.natCast_le_natCast.mpr (Nat.le_add_left 2 m)
   exact exists_vertical_field_eventually_inverse_directions_close (M := fun i => X (φ i))
     (r := ((m + 2 : ℕ) : ℕ∞)) hr G hGnorm (fun i => g (φ i)) (fun i => hmetric (φ i))
-    (by omega : 2 ≤ m + 4) q j hexh
-    (fun z L hL hLt => (hconv z L hL hLt).mono_order (by omega)) hdist
+    (Nat.le_add_left 2 (m + 2)) q j hexh
+    (fun z L hL hLt => (hconv z L hL hLt).mono_order (Nat.le_add_left 1 (m + 2))) hdist
     (fun a b ha hab => by
       filter_upwards [hcover a b ha hab] with i hi
       rw [hpt i]

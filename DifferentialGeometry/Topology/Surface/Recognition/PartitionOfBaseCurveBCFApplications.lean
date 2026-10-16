@@ -49,6 +49,8 @@ theorem torus_partition_example_BCF :
   have hBin : B ∩ B = B := inter_self B
   have himg : Prod.fst '' (B ∩ B) = sphere (0 : E2) 1 := by
     rw [hBin, hB, Set.fst_image_prod _ univ_nonempty]
+  let fib₀ : E2 → Set (E2 × Circle) := fun y => (univ : Set (E2 × Circle)) ∩ Prod.fst ⁻¹' {y}
+  let fib₁ : E2 → Set (E2 × Circle) := fun y => (∅ : Set (E2 × Circle)) ∩ Prod.fst ⁻¹' {y}
   have hcomp : (⋃ k : Fin 0 ⊕ Fin 1, compSet_BCF (fun (_ : Fin 0) (_ : ℝ) => (0 : E2))
       (fun _ : Fin 1 => unitLoop_BCF) k) = sphere (0 : E2) 1 := by
     ext y
@@ -79,13 +81,12 @@ theorem torus_partition_example_BCF :
   have hHe : ∀ p ∈ B ∩ (∅ : Set (E2 × Circle)), ∀ q ∈ (∅ : Set (E2 × Circle)),
       Prod.fst q = Prod.fst p → q ∈ B ∩ (∅ : Set (E2 × Circle)) := fun _ _ q hq => hq.elim
   have hdisk : ∀ p ∈ B ∩ (∅ : Set (E2 × Circle)),
-      ∃ ed : ((∅ : Set (E2 × Circle)) ∩ Prod.fst ⁻¹' {Prod.fst p} : Set (E2 × Circle)) ≃ₜ
-        ClosedCell 2, Subtype.val '' (ed ⁻¹' {x : ClosedCell 2 | ‖x.1‖ = 1}) =
-        rim_BCF (fun y => (∅ : Set (E2 × Circle)) ∩ Prod.fst ⁻¹' {y}) (fun _ => (0 : ℝ)) 0
-          (Prod.fst p) := fun p hp => hp.2.elim
-  have key := exists_partition_of_components_BCF (Wt := E2 × Circle) (H := E2)
-    (fib₀ := fun y => (univ : Set (E2 × Circle)) ∩ Prod.fst ⁻¹' {y})
-    (fib₁ := fun y => (∅ : Set (E2 × Circle)) ∩ Prod.fst ⁻¹' {y}) (f₁ := Prod.fst) (f₂ := Prod.fst)
+      ∃ ed : (fib₁ (Prod.fst p) : Set (E2 × Circle)) ≃ₜ ClosedCell 2,
+        Subtype.val '' (ed ⁻¹' {x : ClosedCell 2 | ‖x.1‖ = 1}) =
+        rim_BCF fib₁ (fun _ => (0 : ℝ)) 0 (Prod.fst p) := fun p hp => hp.2.elim
+  intro x hx
+  obtain ⟨Pt, hd, -⟩ := exists_partition_of_components_BCF (Wt := E2 × Circle) (H := E2)
+    (fib₀ := fib₀) (fib₁ := fib₁) (f₁ := Prod.fst) (f₂ := Prod.fst)
     (T := fun _ => 0) (c := 0) (X₁ := univ) (X₂ := ∅) (Bd := B) (Rc := B) (B₀ := univ)
     (a := fun (_ : Fin 0) (_ : ℝ) => (0 : E2)) (l := fun _ : Fin 1 => unitLoop_BCF)
     (Z0 := fun _ => False) (fun _ => rfl) (fun _ => rfl) (by rw [hBin]; exact hBcl)
@@ -95,9 +96,7 @@ theorem torus_partition_example_BCF :
     (compSet_disjoint_BCF (fun k => k.elim0) (fun j j' h => (h (Subsingleton.elim j j')).elim)
       (fun k => k.elim0))
     (by rw [himg, hcomp]) (fun k => k.elim0) (fun j y hy h => h)
-    (fun y _ => ⟨fun h => h.elim, fun ⟨p, hp, _⟩ => hp.2.elim⟩)
-  intro x hx
-  obtain ⟨Pt, hd, -⟩ := key x hx
+    (fun y _ => ⟨fun h => h.elim, fun ⟨p, hp, _⟩ => hp.2.elim⟩) x hx
   refine ⟨Pt, ?_⟩
   have : IsEmpty (Fin Pt.diskCount) := ⟨fun i => by
     obtain ⟨y, hy, -⟩ := hd i

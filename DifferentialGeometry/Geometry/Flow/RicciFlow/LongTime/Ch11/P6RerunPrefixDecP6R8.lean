@@ -287,7 +287,7 @@ theorem false_of_selection_eventSlab_lateHI_prefix_dec_P6R8 {η₁ : ℝ}
   have hRlim : Tendsto R atTop atTop := by
     refine tendsto_atTop_mono (fun n => ?_) tendsto_natCast_atTop_atTop
     rw [hRn n]
-    linarith [hqcan n, hqR n]
+    exact le_trans (le_add_of_nonneg_right zero_le_one) (le_trans (hqcan n) (le_of_lt (hqR n)))
   have hscalE := scal_of_extendAt_P6D2 (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
     (y := yG) (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj

@@ -16,49 +16,48 @@ theorem curveShorteningRegularityLambda_inner_eq_add (c : ProductCurve M)
     (g : ℝ → SmoothRiemannianMetric I M) (lambda x t : ℝ)
     (v w : TangentSpace I (c.projection.lift x t) × ℝ) :
     c.inner g lambda x t v w = c.inner g 0 x t v w + lambda ^ 2 * v.2 * w.2 := by
-  simp only [ProductCurve.inner]
-  ring
+  simp only [ProductCurve.inner, pow_two, mul_assoc, mul_zero, zero_mul, add_zero]
 
 theorem curveShorteningRegularityLambda_normSq_eq_add (c : ProductCurve M)
     (g : ℝ → SmoothRiemannianMetric I M) (lambda x t : ℝ) (V : c.Field (I := I)) :
     c.normSq g lambda V x t = c.normSq g 0 V x t + lambda ^ 2 * (V x t).2 ^ 2 := by
-  simp only [ProductCurve.normSq, ProductCurve.inner]
-  ring
+  simp only [ProductCurve.normSq, ProductCurve.inner, pow_two, mul_assoc, mul_zero, zero_mul,
+    add_zero]
 
 theorem curveShorteningRegularityLambda_inner_self_mono (c : ProductCurve M)
     (g : ℝ → SmoothRiemannianMetric I M) {lambda₁ lambda₂ : ℝ} (h₀ : 0 ≤ lambda₁)
     (h₁₂ : lambda₁ ≤ lambda₂) (x t : ℝ)
     (v : TangentSpace I (c.projection.lift x t) × ℝ) :
     c.inner g lambda₁ x t v v ≤ c.inner g lambda₂ x t v v := by
-  conv_lhs => rw [curveShorteningRegularityLambda_inner_eq_add]
-  conv_rhs => rw [curveShorteningRegularityLambda_inner_eq_add]
+  simp only [ProductCurve.inner, mul_assoc]
   have hs : lambda₁ ^ 2 ≤ lambda₂ ^ 2 := by
     simpa only [pow_two] using mul_self_le_mul_self h₀ h₁₂
-  have hv : 0 ≤ v.2 * v.2 := mul_self_nonneg v.2
-  nlinarith [mul_le_mul_of_nonneg_right hs hv]
+  have h2 : lambda₁ ^ 2 * (v.2 * v.2) ≤ lambda₂ ^ 2 * (v.2 * v.2) :=
+    mul_le_mul_of_nonneg_right hs (mul_self_nonneg v.2)
+  linarith only [h2]
 
 theorem curveShorteningRegularityLambda_inner_self_lt (c : ProductCurve M)
     (g : ℝ → SmoothRiemannianMetric I M) {lambda₁ lambda₂ : ℝ} (h₀ : 0 ≤ lambda₁)
     (h₁₂ : lambda₁ < lambda₂) (x t : ℝ)
     (v : TangentSpace I (c.projection.lift x t) × ℝ) (hv : v.2 ≠ 0) :
     c.inner g lambda₁ x t v v < c.inner g lambda₂ x t v v := by
-  conv_lhs => rw [curveShorteningRegularityLambda_inner_eq_add]
-  conv_rhs => rw [curveShorteningRegularityLambda_inner_eq_add]
+  simp only [ProductCurve.inner, mul_assoc]
   have hs : lambda₁ ^ 2 < lambda₂ ^ 2 := by
     simpa only [pow_two] using mul_self_lt_mul_self h₀ h₁₂
-  have hv' : 0 < v.2 * v.2 := mul_self_pos.mpr hv
-  nlinarith [mul_lt_mul_of_pos_right hs hv']
+  have h2 : lambda₁ ^ 2 * (v.2 * v.2) < lambda₂ ^ 2 * (v.2 * v.2) :=
+    mul_lt_mul_of_pos_right hs (mul_self_pos.mpr hv)
+  linarith only [h2]
 
 theorem curveShorteningRegularityLambda_normSq_mono (c : ProductCurve M)
     (g : ℝ → SmoothRiemannianMetric I M) {lambda₁ lambda₂ : ℝ} (h₀ : 0 ≤ lambda₁)
     (h₁₂ : lambda₁ ≤ lambda₂) (V : c.Field (I := I)) (x t : ℝ) :
     c.normSq g lambda₁ V x t ≤ c.normSq g lambda₂ V x t := by
-  conv_lhs => rw [curveShorteningRegularityLambda_normSq_eq_add]
-  conv_rhs => rw [curveShorteningRegularityLambda_normSq_eq_add]
+  simp only [ProductCurve.normSq, ProductCurve.inner, mul_assoc]
   have hs : lambda₁ ^ 2 ≤ lambda₂ ^ 2 := by
     simpa only [pow_two] using mul_self_le_mul_self h₀ h₁₂
-  have hv : 0 ≤ (V x t).2 * (V x t).2 := mul_self_nonneg (V x t).2
-  nlinarith [mul_le_mul_of_nonneg_right hs hv]
+  have h2 : lambda₁ ^ 2 * ((V x t).2 * (V x t).2) ≤ lambda₂ ^ 2 * ((V x t).2 * (V x t).2) :=
+    mul_le_mul_of_nonneg_right hs (mul_self_nonneg (V x t).2)
+  linarith only [h2]
 
 theorem curveShorteningRegularityLambda_normSq_le_one (c : ProductCurve M)
     (g : ℝ → SmoothRiemannianMetric I M) {lambda : ℝ} (h₀ : 0 ≤ lambda) (h₁ : lambda ≤ 1)
@@ -97,7 +96,7 @@ theorem curveShorteningRegularityLambda_zero_field_bound (c : ProductCurve M)
   have hz : c.normSq g lambda (fun _ _ => (0, 0)) x t = 0 := by
     simp only [ProductCurve.normSq, ProductCurve.inner, map_zero, mul_zero, zero_add]
   rw [hz]
-  exact le_of_lt (mul_pos hA (zpow_pos (by linarith : (0 : ℝ) < t - tstar) _))
+  exact le_of_lt (mul_pos hA (zpow_pos (by linarith only [ht] : (0 : ℝ) < t - tstar) _))
 
 theorem curveShorteningRegularityLambda_zpow_neg_anti {x y : ℝ} (hx : 0 < x) (hxy : x ≤ y)
     (n : ℕ) : y ^ (-(n : ℤ)) ≤ x ^ (-(n : ℤ)) := by
@@ -131,8 +130,8 @@ theorem curveShorteningRegularityLambda_zpow_bound_of_window_of_mono {f : ℝ �
   rcases le_or_gt (tstar + d / 2) t with hhalf | hhalf
   · exact hwin t ⟨hhalf, ht₂⟩
   · have hmid2 : tstar + d / 2 ≤ tstar + d := by linarith only [hd]
-    have hlow : t - tstar ≤ d / 2 := by linarith
-    have hpos : 0 < t - tstar := by linarith
+    have hlow : t - tstar ≤ d / 2 := by linarith only [hhalf]
+    have hpos : 0 < t - tstar := by linarith only [ht₁]
     have hmid : f t ≤ f (tstar + d / 2) := hmono t (tstar + d / 2) ht₁ hhalf.le hmid2
     have hmid' : f (tstar + d / 2) ≤ A * (d / 2) ^ (-((m : ℤ) + 1)) := by
       simpa only [add_sub_cancel_left] using hwin (tstar + d / 2) ⟨le_rfl, hmid2⟩
@@ -146,7 +145,7 @@ theorem curveShorteningRegularityLambda_coefficient_mono {f : ℝ → ℝ} {A A'
     ∀ t, tstar < t → f t ≤ A' m * (t - tstar) ^ (-((m : ℤ) + 1)) := by
   intro t ht
   exact (h t ht).trans (mul_le_mul_of_nonneg_right hA
-    (zpow_nonneg (by linarith : (0 : ℝ) ≤ t - tstar) _))
+    (zpow_nonneg (by linarith only [ht] : (0 : ℝ) ≤ t - tstar) _))
 
 variable [FiniteDimensional ℝ E] [CompleteSpace E] [t2M : T2Space M]
 variable {D : RealTimeInterval} {a b : ℝ}
@@ -210,11 +209,12 @@ theorem curveShorteningRegularityLambda_estimateAt_mono
       c.arcTotalCurvature B.family.metric lambda p q tstar ≤ δ :=
     fun p q hpq hpq1 heq => (harc p q hpq hpq1 heq).trans hδ
   have hwin' : t ≤ tstar + δ * r ^ 2 := by
-    nlinarith [mul_le_mul_of_nonneg_right hδ (sq_nonneg r)]
+    have h : δ' * r ^ 2 ≤ δ * r ^ 2 := mul_le_mul_of_nonneg_right hδ (sq_nonneg r)
+    linarith only [hwin, h]
   have hmain := h T haT hTb J hJ c hc hlen hcurv tstar htstar r hrpos (le_trans hrle hr)
     hlenr harc' m x t htJ htstar_lt_t hwin'
   exact hmain.trans (mul_le_mul_of_nonneg_right (hA m)
-    (zpow_nonneg (by linarith : (0 : ℝ) ≤ t - tstar) _))
+    (zpow_nonneg (by linarith only [htstar_lt_t] : (0 : ℝ) ≤ t - tstar) _))
 
 theorem curveShorteningRegularityLambdaFrontier_of_input
     {L₀ Θ₀ : ℝ} (K : CurveShorteningRegularityInput B L₀ Θ₀) :

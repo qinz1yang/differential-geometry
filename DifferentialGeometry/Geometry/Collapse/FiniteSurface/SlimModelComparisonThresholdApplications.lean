@@ -65,8 +65,8 @@ theorem SlimProductModel.dist_lt_of_abs_coord_le {g : SmoothRiemannianMetric I M
       |(P.e y).fst| ≤ 95 / 100 * (10 ^ 6 * Δ) → |dist (P.j x) (P.j y) - dist x y| < Δ / 100)
     {y : M} (hy : y ∈ ball p (10 ^ 6 * Δ)) (hη : |c.coord y| ≤ 8 * 10 ^ 5 * Δ) :
     dist p y < 81 / 100 * (10 ^ 6 * Δ) := by
-  obtain ⟨x, hxt, rfl⟩ := P.fibres y hy (by linarith)
-  have hxb : |(P.e x).fst| ≤ 95 / 100 * (10 ^ 6 * Δ) := by linarith
+  obtain ⟨x, hxt, rfl⟩ := P.fibres y hy (by linarith only [hη, hΔ])
+  have hxb : |(P.e x).fst| ≤ 95 / 100 * (10 ^ 6 * Δ) := by linarith only [hxt, hΔ]
   have hqb : |(P.e P.q).fst| ≤ 95 / 100 * (10 ^ 6 * Δ) := by rw [P.t_q, abs_zero]; positivity
   have hval := (P.cylinder x hxb).2.1
   have hd := hcmp P.q x hqb hxb
@@ -74,7 +74,7 @@ theorem SlimProductModel.dist_lt_of_abs_coord_le {g : SmoothRiemannianMetric I M
   have htx : |(P.e x).fst| < 8 * 10 ^ 5 * Δ + 2 * (Δ / 100) := by
     have := abs_sub_abs_le_abs_sub (P.e x).fst (c.coord (P.j x))
     rw [abs_sub_comm] at this
-    linarith
+    linarith only [this, hval, hη]
   have hsq := WithLp.prod_dist_sq_eq_add_sq (P.e P.q) (P.e x)
   have hW := P.factor_dist (P.e P.q).snd (P.e x).snd
   have hfst : dist (P.e P.q).fst (P.e x).fst = |(P.e x).fst| := by
@@ -84,9 +84,9 @@ theorem SlimProductModel.dist_lt_of_abs_coord_le {g : SmoothRiemannianMetric I M
     have h0 := dist_nonneg (x := P.q) (y := x)
     have h1 := abs_nonneg (P.e x).fst
     have h2 := dist_nonneg (x := (P.e P.q).snd) (y := (P.e x).snd)
-    nlinarith
+    nlinarith only [hsq, hW, h0, h1, h2, hΔ]
   have := (abs_lt.mp hd).2
-  linarith
+  linarith only [this, hqx, htx, hΔ]
 
 end Deterministic
 
@@ -115,15 +115,17 @@ theorem slimChart_plateau_dist_lt_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ 
             |(P.e y).fst| ≤ 95 / 100 * (10 ^ 6 * Δ) → |dist (P.j x) (P.j y) - dist x y| < Δ / 100) ∧
           ∀ y ∈ ball p (10 ^ 6 * Δ), |c.coord y| ≤ 8 * 10 ^ 5 * Δ →
             dist p y < 81 / 100 * (10 ^ 6 * Δ) := by
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   obtain ⟨β₀, hβ₀, h⟩ := slimChart_model_comparison_threshold.{u, w} hΔ hσ hσ1 K hK hr hv A
     (show 0 < Δ / 100 by positivity) 0
-  refine ⟨β₀, hβ₀, fun β hβ hββ₀ M _ _ _ _ _ _ _ _ _ _ g hEnorm o p hvol hcurv hsec Y _ y₀ α hD c =>
-    ?_⟩
+  refine ⟨β₀, hβ₀, ?_⟩
+  intro β hβ hββ₀ M _ _ _ _ _ _ _ _ _ _ g hEnorm o p hvol hcurv hsec Y _ y₀ α hD c
   obtain ⟨P, -, -, hdist, -⟩ := h β hβ hββ₀ M g hEnorm o p hvol hcurv hsec Y y₀ α hD c
   have hcmp : ∀ x y : P.N, |(P.e x).fst| ≤ 95 / 100 * (10 ^ 6 * Δ) →
       |(P.e y).fst| ≤ 95 / 100 * (10 ^ 6 * Δ) → |dist (P.j x) (P.j y) - dist x y| < Δ / 100 :=
     fun x y hx hy => hdist x y (Or.inl hx) (Or.inl hy)
-  exact ⟨P, hcmp, fun y hy hη => P.dist_lt_of_abs_coord_le hΔ0 hcmp hy hη⟩
+  refine ⟨P, hcmp, ?_⟩
+  intro y hy hη
+  exact P.dist_lt_of_abs_coord_le hΔ0 hcmp hy hη
 
 end DifferentialGeometry.Geometry.Collapse

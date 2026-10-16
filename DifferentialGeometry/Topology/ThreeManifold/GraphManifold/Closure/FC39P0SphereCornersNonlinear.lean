@@ -47,13 +47,13 @@ theorem cycleRimChart_false_false_eq_handle (θ : Circle) (x : ℝ) :
 theorem edgeHeightR_cycleRimChart (θ : Circle) {x : ℝ} (hx : |x| < 2) :
     edgeHeightR (cycleRimChart false false (θ, (x, 0))) = (1 + (1 / 16 : ℝ) * x) ^ 2 := by
   have hpos : 0 < 1 + (1 / 16 : ℝ) * x := by
-    have := (abs_lt.1 hx).1
-    linarith
+    have hx' := (abs_lt.1 hx).1
+    linarith only [hx']
   have hbox : ((1 + (1 / 16 : ℝ) * x) • planeOfCircle θ, (0 : ℝ)) ∈ edgeBox := by
     refine ⟨?_, by norm_num, by norm_num⟩
     rw [Metric.mem_ball, dist_zero_right, norm_smul_planeOfCircle_CIRCA hpos]
-    have := (abs_lt.1 hx).2
-    linarith
+    have hx' := (abs_lt.1 hx).2
+    linarith only [hx']
   rw [cycleRimChart_false_false_eq_handle, edgeHeightR_chart hbox,
     norm_smul_planeOfCircle_CIRCA hpos]
 
@@ -93,9 +93,7 @@ theorem isEmpty_labelled_cycleRimChart {n : ℕ} {E : BoundaryTori sphereW n}
     IsEmpty (LabelledCornerCompatibility Pr sphereEdgeLayer circ K) := by
   refine ⟨fun L => ?_⟩
   have key := L.height_eq sphereSouthHandle_CIRCB false
-  rw [hK] at key
-  generalize Pr.rows.edge = P at key hP
-  subst hP
+  rw [hK, hP] at key
   exact not_linear_height_cycleRimChart _ key
 
 end GC.GraphManifold.Assembly.FC39P0

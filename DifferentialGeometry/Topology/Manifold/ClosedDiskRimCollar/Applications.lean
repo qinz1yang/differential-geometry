@@ -42,7 +42,7 @@ theorem exists_closedCell_diffeomorph_eq_id_near_boundary_of_fix_boundary
         K 0 = μ ∧ K 1 = μ' ∧ ∀ t (x : ClosedCell (m + 1)), ‖x.val‖ = 1 → K t x = x := by
   obtain ⟨K, hK, -, hfix, hlo, N, hN, hSN, hhi⟩ :=
     exists_closedCell_isotopy_to_identity_near_boundary_of_fix_boundary μ hμ
-  refine ⟨K 1, ⟨N, hN, hSN, fun x hx => hhi 1 x hx (by norm_num)⟩, K, hK, ?_, rfl, hfix⟩
-  exact Diffeomorph.ext fun x => hlo 0 x (by norm_num)
+  exact ⟨K 1, ⟨N, hN, hSN, fun x hx => hhi 1 x hx (by norm_num)⟩, K, hK,
+    Diffeomorph.ext fun x => hlo 0 x (by norm_num), rfl, hfix⟩
 
 end DifferentialGeometry.Topology.Manifold

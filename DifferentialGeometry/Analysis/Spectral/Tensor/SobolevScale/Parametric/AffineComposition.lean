@@ -38,7 +38,10 @@ theorem exists_norm_ccTensorToHs_scalarCompOn_affine_le_of_isCompact
     have hB : 0 ≤ B := Finset.sum_nonneg (fun _ _ => norm_nonneg _)
     obtain ⟨A, hA, hbound⟩ :=
       exists_norm_ccTensorToHs_scalarCompOn_sub_le_of_isCompact g F hF hU hK hKU
-    refine ⟨‖L P‖ + A * ((b - a) * N + Metric.diam K * B), by positivity, ?_⟩
+    refine ⟨‖L P‖ + A * ((b - a) * N + Metric.diam K * B),
+      add_nonneg (norm_nonneg _)
+        (mul_nonneg hA (add_nonneg (mul_nonneg (sub_nonneg.mpr hab) hN)
+          (mul_nonneg Metric.diam_nonneg hB))), ?_⟩
     intro t ht
     have hta : |t - a| ≤ b - a := by
       rw [abs_of_nonneg (sub_nonneg.mpr ht.1)]
@@ -55,8 +58,10 @@ theorem exists_norm_ccTensorToHs_scalarCompOn_affine_le_of_isCompact
         dsimp [w]
         rw [sub_smul]
         abel
-      simp_rw [heq, map_smul, norm_smul, Real.norm_eq_abs]
-      rw [← Finset.mul_sum]
+      have hsum : (∑ i, ‖L (w t i - w a i)‖) = ∑ i, |t - a| * ‖L (u1 i)‖ :=
+        Finset.sum_congr rfl (fun i _ => by
+          rw [heq i, map_smul, norm_smul, Real.norm_eq_abs])
+      rw [hsum, ← Finset.mul_sum]
       exact mul_le_mul_of_nonneg_right hta hN
     let Q := SmoothCcTensor.scalarCompOn (w t) F hF (fun x => hKU (hu t ht x))
     change ‖L Q‖ ≤ _

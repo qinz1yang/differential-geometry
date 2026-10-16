@@ -45,17 +45,9 @@ theorem segmentBall_vol_lt_eucl
     riemannianVolumeMeasure (I := I) (M := M) g
         {y : M | riemannianEDist I x y < ENNReal.ofReal R}
       < (volume : Measure E) (Metric.ball (0 : E) R) := by
-  calc
-    riemannianVolumeMeasure (I := I) (M := M) g
-        {y : M | riemannianEDist I x y < ENNReal.ofReal R}
-      < (∫⁻ θ : Metric.sphere (0 : E) 1,
-          ENNReal.ofReal (normalChartDensity (I := I) g x 0 *
-            (Real.sqrt (g.inner x θ.1 θ.1) ^ (Module.finrank ℝ E))⁻¹)
-          ∂(modelHaar (E := E)).toSphere) *
-        ENNReal.ofReal (hyperbolicRadialVolume 0 (Module.finrank ℝ E - 1) R) :=
-      segmentBall_vol_lt (I := I) g hEnorm x hR hd hRicPos
-    _ = (volume : Measure E) (Metric.ball (0 : E) R) :=
-      gBall_model_eucl (I := I) g x hR
+  exact lt_of_lt_of_le
+    (segmentBall_vol_lt (I := I) g hEnorm x hR hd hRicPos)
+    (le_of_eq (gBall_model_eucl (I := I) g x hR))
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

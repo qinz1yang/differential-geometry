@@ -41,8 +41,7 @@ theorem exists_smooth_constant_rank_kernel_coordinates
       (e : Fin d ≃ Fin r ⊕ Fin (d - r)), IsUnit V ∧ IsUnit U ∧
       V * A x₀ * U = (Matrix.fromBlocks 1 0 0 0).submatrix e e := by
     have hnormal' := (A x₀).exists_rank_normal_form
-    rw [hr x₀ hx₀] at hnormal'
-    rw [Fintype.card_fin] at hnormal'
+    rw [hr x₀ hx₀, Fintype.card_fin] at hnormal'
     exact hnormal'
   obtain ⟨V, U, e, hV, hU, hnormal⟩ := hnormal
   have hVdet : IsUnit V.det := (Matrix.isUnit_iff_isUnit_det V).mp hV
@@ -54,39 +53,29 @@ theorem exists_smooth_constant_rank_kernel_coordinates
   let F := fun x => (N x).toBlocks₂₂
   have hN₀ : N x₀ = Matrix.fromBlocks 1 0 0 0 := by
     ext i j
-    have h := congrArg (fun P : Matrix (Fin d) (Fin d) ℝ =>
-      P (e.symm i) (e.symm j)) hnormal
-    simpa only [N, Matrix.submatrix_apply, Equiv.apply_symm_apply] using h
+    simpa only [N, Matrix.submatrix_apply, Equiv.apply_symm_apply] using
+      congrArg (fun P : Matrix (Fin d) (Fin d) ℝ => P (e.symm i) (e.symm j)) hnormal
   have hD₀ : D x₀ = 1 := by
-    change (N x₀).toBlocks₁₁ = 1
-    rw [hN₀, Matrix.toBlocks_fromBlocks₁₁]
+    simp only [D, hN₀, Matrix.toBlocks_fromBlocks₁₁]
   have hNrank (x : X) (hx : x ∈ s) : (N x).rank = r := by
-    change ((V * A x * U).submatrix e.symm e.symm).rank = r
-    rw [Matrix.rank_submatrix,
+    simpa only [N, Matrix.rank_submatrix,
       Matrix.rank_mul_eq_left_of_isUnit_det U (V * A x) hUdet,
-      Matrix.rank_mul_eq_right_of_isUnit_det V (A x) hVdet]
-    exact hr x hx
+      Matrix.rank_mul_eq_right_of_isUnit_det V (A x) hVdet] using hr x hx
   have hblockRank (x : X) (hx : x ∈ s) :
       (Matrix.fromBlocks (D x) (B x) (C x) (F x)).rank = Fintype.card (Fin r) := by
-    change (Matrix.fromBlocks (N x).toBlocks₁₁ (N x).toBlocks₁₂
-      (N x).toBlocks₂₁ (N x).toBlocks₂₂).rank = Fintype.card (Fin r)
-    rw [Matrix.fromBlocks_toBlocks, Fintype.card_fin]
-    exact hNrank x hx
+    simpa only [D, B, C, F, Matrix.fromBlocks_toBlocks, Fintype.card_fin] using hNrank x hx
   have hNsm (x : X) (hx : x ∈ s) (i j : Fin r ⊕ Fin (d - r)) :
       ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (fun y => N y i j) x := by
     simp only [N, Matrix.submatrix_apply, Matrix.mul_apply]
-    refine ContMDiffAt.sum fun a _ => (ContMDiffAt.sum fun b _ => ?_).mul contMDiffAt_const
-    exact contMDiffAt_const.mul ((hA b a).contMDiffAt (hs.mem_nhds hx))
+    exact ContMDiffAt.sum fun a _ =>
+      (ContMDiffAt.sum fun b _ => contMDiffAt_const.mul
+        ((hA b a).contMDiffAt (hs.mem_nhds hx))).mul contMDiffAt_const
   have hDsm (x : X) (hx : x ∈ s) :
       ContMDiffAt I 𝓘(ℝ, Fin r → Fin r → ℝ) ∞ (fun y i j => D y i j) x := by
-    apply contMDiffAt_pi_space.2
-    intro i
-    apply contMDiffAt_pi_space.2
-    intro j
+    refine contMDiffAt_pi_space.2 fun i => contMDiffAt_pi_space.2 fun j => ?_
     exact hNsm x hx (Sum.inl i) (Sum.inl j)
   have hdet₀ : (D x₀).det ≠ 0 := by
-    rw [hD₀, Matrix.det_one]
-    exact one_ne_zero
+    simpa only [hD₀, Matrix.det_one] using one_ne_zero
   have hdetCont : ContinuousAt (fun x => (D x).det) x₀ :=
     continuous_id.matrix_det.continuousAt.comp (hDsm x₀ hx₀).continuousAt
   have hne : {x | (D x).det ≠ 0} ∈ 𝓝 x₀ := hdetCont.eventually_ne hdet₀
@@ -104,8 +93,8 @@ theorem exists_smooth_constant_rank_kernel_coordinates
     · intro hz
       have hVz : V *ᵥ (A x *ᵥ (U *ᵥ (z ∘ e))) = 0 := by
         funext i
-        have h := congrFun hz (e i)
-        simpa only [Function.comp_apply, Equiv.symm_apply_apply, Pi.zero_apply] using h
+        simpa only [Function.comp_apply, Equiv.symm_apply_apply, Pi.zero_apply] using
+          congrFun hz (e i)
       apply Matrix.mulVec_injective_of_isUnit hV
       simpa only [Matrix.mulVec_zero] using hVz
     · intro hz
@@ -127,8 +116,7 @@ theorem exists_smooth_constant_rank_kernel_coordinates
     have hBentry (i : Fin r) (j : Fin (d - r)) :
         ContMDiffWithinAt I 𝓘(ℝ, ℝ) ∞ (fun y => B y i j) W x :=
       (hNsm x (hW x hx).1 (Sum.inl i) (Sum.inr j)).contMDiffWithinAt
-    apply contMDiffWithinAt_pi_space.2
-    intro i
+    refine contMDiffWithinAt_pi_space.2 fun i => ?_
     change ContMDiffWithinAt I 𝓘(ℝ, ℝ) ∞
       (fun y => ∑ j, U i j * (blockKernelGraph (D y) (B y) v) (e j)) W x
     refine ContMDiffWithinAt.sum fun j _ => contMDiffWithinAt_const.mul ?_
@@ -142,8 +130,8 @@ theorem exists_smooth_constant_rank_kernel_coordinates
     funext j
     change (U⁻¹ *ᵥ (U *ᵥ (blockKernelGraph (D x) (B x) v ∘ e)))
       (e.symm (Sum.inr j)) = v j
-    rw [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul U hUdet, Matrix.one_mulVec]
-    simp only [Function.comp_apply, Equiv.apply_symm_apply]
+    rw [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul U hUdet, Matrix.one_mulVec,
+      Function.comp_apply, Equiv.apply_symm_apply]
     rfl
   · intro x hx
     have hDunit : IsUnit (D x).det := isUnit_iff_ne_zero.mpr (hW x hx).2
@@ -170,10 +158,9 @@ theorem exists_smooth_constant_rank_kernel_coordinates
         exact (hzero x z).mpr (by rw [hzOriginal]; exact hw)
       obtain ⟨v, hv⟩ := (blockKernelGraphEquiv (D x) (B x) (C x) (F x)
         hDunit (hblockRank x (hW x hx).1)).surjective ⟨z, hz⟩
-      have hgraph : blockKernelGraph (D x) (B x) v = z := congrArg Subtype.val hv
       refine ⟨v, ?_⟩
       change U *ᵥ (blockKernelGraph (D x) (B x) v ∘ e) = w
-      rw [hgraph, hzOriginal]
+      rw [show blockKernelGraph (D x) (B x) v = z from congrArg Subtype.val hv, hzOriginal]
 
 theorem exists_smooth_local_kernel_section
     {d r : ℕ} (A : X → Matrix (Fin d) (Fin d) ℝ)

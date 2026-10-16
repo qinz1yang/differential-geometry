@@ -68,7 +68,7 @@ theorem edgePiece_of_strict_BC2 (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs
     q.val ∈ Kc.edgePiece := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le (by norm_num : (0 : ℝ) < 2) hΔ
   obtain ⟨m, hm1, hη2, hζ, -, -⟩ := C.bcf02_strict_replacement_BC2 Z Kc hΔ hΛ hμ hτ hσc hn hT hσs
     hσs1 hb hs hβ2 hσL hbη h3b hbH hLΛ hμΔ q hqM i hi hqi hηi hhi
   rcases m with j | j | j
@@ -83,13 +83,12 @@ theorem edgePiece_of_strict_BC2 (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs
       exact one_ne_zero
     obtain ⟨-, hball, -, -⟩ := S.family.edgeB.mem_of_cutoff_ne_zero_BAUGA hΔ0 hne
     have hr := S.rho_pos j.1
-    have hd : dist q j.1 < 100 * Δ * S.rho j.1 := by
-      have h := (inv_mul_lt_iff₀ hr).mp hball
-      linarith
+    have hd : dist q j.1 < 100 * Δ * S.rho j.1 :=
+      ((inv_mul_lt_iff₀ hr).mp hball).trans_eq (mul_comm (S.rho j.1) (100 * Δ))
     refine ⟨hqM, Bs.edge_entry q j.1 hjc hd ?_ ?_ hT4⟩
     · change |S.edgeEta_BIF j.1 q| < 2 * Δ at hη2
-      linarith
-    · linarith
+      linarith only [hη2, hΔ0]
+    · linarith only [hhi, hΔ0]
 
 end BoundaryGaf02ChainE
 

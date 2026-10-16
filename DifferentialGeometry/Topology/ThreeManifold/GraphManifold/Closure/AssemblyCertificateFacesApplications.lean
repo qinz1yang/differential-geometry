@@ -45,8 +45,7 @@ theorem face_subset_region_of_torus {f : Fin D.faceCount} (hf : D.faceKind f = .
   intro x hx
   have hloop : x ∈ D.face f ∩ D.circ.region := by
     rw [D.face_region_inter f hf]
-    refine Or.inr (mem_iUnion₂.2 ⟨j, hj, ?_⟩)
-    rwa [← hface]
+    exact Or.inr (mem_iUnion₂.2 ⟨j, hj, hface ▸ hx⟩)
   exact hloop.2
 
 /-- The rounding support of a corner avoids every external collar. -/
@@ -66,10 +65,9 @@ theorem disjoint_roundingSupport_torusSeamCollar (k : Fin D.circ.cornerCount)
 circle region, which the sphere seam collars avoid. -/
 theorem halfCollar_disjoint_sphereSupport_of_none {c : Fin D.torusSeamCount} {b : Bool}
     (hc : D.torusSide c b = none) :
-    Disjoint ((D.torusSeam c).collar '' signedHalfSource b) D.sphereSupport := by
-  refine (D.disjoint_sphereSupport_region.symm).mono_left ?_
-  rintro _ ⟨p, hp, rfl⟩
-  exact D.collar_mem_region_of_torusSide_eq_none hc hp
+    Disjoint ((D.torusSeam c).collar '' signedHalfSource b) D.sphereSupport :=
+  (D.disjoint_sphereSupport_region.symm).mono_left
+    (fun _ ⟨_p, hp, hpx⟩ => hpx ▸ D.collar_mem_region_of_torusSide_eq_none hc hp)
 
 end DecompositionCertificate
 

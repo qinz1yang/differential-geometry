@@ -82,14 +82,11 @@ theorem exists_four_arc_word_and_simplicialComplexity_lt_of_boundaryBranch
         doublePointSet D D.domain \ hD.singularSet.branchCarrier cb ∧
       K.space = D.domain ∧
       simplicialComplexity K (P.piecewise (h ∘ D) D) < simplicialComplexity K D := by
-  obtain ⟨U, h, K, hKfinite, hUopen, hSU, hUW, hhpl, hhinj, hhfix, hhmap, hhN, hhrefl, hdisj,
-    hgpl, hgloc, hgcard, hgfib, hgdouble, hKspace, hlt⟩ :=
+  obtain ⟨U, h, K, hKfinite, htail⟩ :=
     hD.exists_separated_cell_simplicialComplexity_lt_along_boundary_branch cb E hE e he hei
       hesrc hd hcR hbd hsupp hAt hBt hSK hW hA hB hAB hdom hPpoly hPcpoly hinjP hinjQ hPcQ
       hseam hclean
-  exact ⟨U, h, K, hKfinite, hD.exists_boundary_four_arc_word_of_boundaryBranch hc,
-    hUopen, hSU, hUW, hhpl, hhinj, hhfix, hhmap, hhN, hhrefl, hdisj, hgpl, hgloc, hgcard,
-    hgfib, hgdouble, hKspace, hlt⟩
+  exact ⟨U, h, K, hKfinite, hD.exists_boundary_four_arc_word_of_boundaryBranch hc, htail⟩
 
 end NormalSingularCellData
 

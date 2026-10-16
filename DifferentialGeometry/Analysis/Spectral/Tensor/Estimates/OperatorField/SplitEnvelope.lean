@@ -141,7 +141,10 @@ theorem operatorFieldApplication_split_env
       have hab : (0 : ℝ) ≤ (A * (Cin (k + 3) * N)) * (B * Λ) :=
         mul_nonneg (mul_nonneg hA (mul_nonneg (hCin (k + 3)) hNnn))
           (mul_nonneg hB hΛ)
-      nlinarith only [h1, h2, hab]
+      have hcross : Λ ^ 2 * B ^ 2 + A ^ 2 * (Cin (k + 3) * N) ^ 2 ≤
+          (A * (Cin (k + 3) * N) + B * Λ) ^ 2 := by
+        nlinarith only [hab]
+      exact (add_le_add h1 h2).trans hcross
     have hquad :
         ‖iteratedCovGrad (I := I) g 0 c j
             (operatorFieldApply (I := I) (M := M) g (s + 2) c Φ W)‖ ^ 2 ≤
@@ -192,8 +195,14 @@ theorem operatorFieldApplication_split_env
           Real.sqrt (operatorFieldApplicationGdiag (E := E) j * Cg j)) *
         ((Cin (k + 3) + 1) * (A * N + B * Λ)) := by
     refine mul_le_mul_of_nonneg_left ?_ hSnn
-    nlinarith only [mul_nonneg hA hNnn,
-      mul_nonneg (hCin (k + 3)) (mul_nonneg hB hΛ)]
+    have hAN : (0 : ℝ) ≤ A * N := mul_nonneg hA hNnn
+    have hBLc : (0 : ℝ) ≤ B * Λ * Cin (k + 3) :=
+      mul_nonneg (mul_nonneg hB hΛ) (hCin (k + 3))
+    have hrhs : (Cin (k + 3) + 1) * (A * N + B * Λ) =
+        A * (Cin (k + 3) * N) + A * N + B * Λ * Cin (k + 3) + B * Λ := by
+      ring
+    rw [hrhs]
+    nlinarith only [hAN, hBLc]
   calc
     ‖ccTensorToHs (I := I) (M := M) g c ((k + 1 : ℕ) : ℝ)
         (operatorFieldApply (I := I) (M := M) g (s + 2) c Φ W)‖

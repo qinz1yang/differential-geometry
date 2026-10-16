@@ -66,10 +66,45 @@ private theorem image_eq_common_of_pushout_image_eq [Finite ι] [Finite α] [Fin
     obtain ⟨j, hj, heq⟩ := Finset.mem_image.mp h
     cases j <;> simp [pushoutRightVertex] at heq
   constructor
-  · ext (i | a) <;> simp [hno]
+  · ext x
+    constructor
+    · intro hx
+      obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hx
+      simpa only [Finset.mem_toLeft] using hi
+    · intro hx
+      cases x with
+      | inl i =>
+        exact Finset.mem_image.mpr ⟨i, by simpa only [Finset.mem_toLeft] using hx, rfl⟩
+      | inr a => exact absurd hx (hno a)
   · ext i
-    have h := Finset.ext_iff.mp hst (Sum.inl i)
-    simpa [pushoutLeftVertex, pushoutRightVertex] using h.symm
+    simp only [Finset.mem_toLeft]
+    constructor
+    · intro hi
+      have hmem : (Sum.inl i : ι ⊕ (α ⊕ β)) ∈
+          t.image (pushoutRightVertex : ι ⊕ β → ι ⊕ (α ⊕ β)) :=
+        Finset.mem_image.mpr ⟨Sum.inl i, hi, rfl⟩
+      rw [← hst] at hmem
+      obtain ⟨x, hx, hxeq⟩ := Finset.mem_image.mp hmem
+      cases x with
+      | inl j =>
+        injection hxeq with hji
+        have hji' : j = i := hji
+        rw [hji'] at hx
+        exact hx
+      | inr a => exact absurd hx (hno a)
+    · intro hi
+      have hmem : (Sum.inl i : ι ⊕ (α ⊕ β)) ∈
+          s.image (pushoutLeftVertex : ι ⊕ α → ι ⊕ (α ⊕ β)) :=
+        Finset.mem_image.mpr ⟨Sum.inl i, hi, rfl⟩
+      rw [hst] at hmem
+      obtain ⟨x, hx, hxeq⟩ := Finset.mem_image.mp hmem
+      cases x with
+      | inl j =>
+        injection hxeq with hji
+        have hji' : j = i := hji
+        rw [hji'] at hx
+        exact hx
+      | inr b => cases hxeq
 
 omit [Fintype ι] [Fintype α] [Fintype β] in
 theorem simplicialPushout_common [Finite ι] [Finite α] [Finite β] (P : PreAbstractSimplicialComplex (ι ⊕ α))

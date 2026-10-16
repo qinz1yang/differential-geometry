@@ -141,10 +141,10 @@ theorem eventually_open_ball_bundle_type {m : ℕ} (hdim : Module.finrank ℝ E 
   obtain ⟨-, -, hD2, -, -, T₁, hT₁, hiso⟩ := point_distance_core_isotopy_discCore g hNorm (n : N)
     hεN hclose hlip hWζ hcollarW hζW V hVB hVdir e hc hue hT₀pos hT₀ hWu hWuT hVW huV
   obtain ⟨-, -, -, -, -, -, ed, -, hDdisc⟩ :=
-    hiso ((T₀ + T₁) / 2) ⟨by linarith, by linarith⟩
+    hiso ((T₀ + T₁) / 2) ⟨by linarith only [hT₁], by linarith only [hT₁]⟩
   obtain ⟨Ψb, hΨbs, hΨbt⟩ :=
     exists_partialDiffeomorph_discCore_interior ed (T := (T₀ + T₁) / 2 / c)
-      (div_pos (by linarith) hc)
+      (div_pos (by linarith only [hT₀pos, hT₁]) hc)
   rw [← hDdisc] at hΨbs
   have hDU : {x | ζ x ≤ 1} ⊆ U := fun x hx =>
     hbuffer (Metric.closedBall_subset_closedBall (by norm_num : (2 : ℝ) ≤ 10)
@@ -153,7 +153,7 @@ theorem eventually_open_ball_bundle_type {m : ℕ} (hdim : Module.finrank ℝ E 
   obtain ⟨heη, hclη, hlipη, Wi, hWi, hCWi, hηWi, hgradη⟩ := hηi
   obtain ⟨Hs, -, hHs⟩ := hi ρ hρ
   obtain ⟨J, hJs, hJt, -⟩ := exists_open_distance_ball_diffeomorph hdim (gSeq i) (hSeqNorm i)
-    (by linarith : (ε : ℝ) < 1 / 4) heη hclη hlipη hWi hCWi hηWi hgradη hρ
+    (by linarith only [hε] : (ε : ℝ) < 1 / 4) heη hclη hlipη hWi hCWi hηWi hgradη hρ
   -- the model embedding `N ⊇ U → M i`
   let ι := openSubtypePartialDiffeomorph I U ⟨n⟩
   let Φ := ι.symm.trans (j i)

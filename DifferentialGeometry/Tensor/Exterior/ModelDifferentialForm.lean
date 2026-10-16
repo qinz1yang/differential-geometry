@@ -88,12 +88,12 @@ instance instAddCommGroup : AddCommGroup (Ω^n⟮E, F⟯) :=
 
 instance instModule : Module ℝ (Ω^n⟮E, F⟯) :=
   { smul := (· • ·)
-    smul_zero := by intro c; ext x; simp
-    zero_smul := by intro a; ext x; simp
-    smul_add := by intro c a b; ext x; simp [smul_add]
-    add_smul := by intro c d a; ext x; simp [add_smul]
-    mul_smul := by intro c d a; ext x; simp [mul_smul]
-    one_smul := by intro a; ext x; simp }
+    smul_zero := fun c => by ext x v; exact smul_zero c
+    zero_smul := fun a => by ext x v; exact zero_smul ℝ ((a x) v)
+    smul_add := fun c a b => by ext x v; exact smul_add c ((a x) v) ((b x) v)
+    add_smul := fun c d a => by ext x v; exact add_smul c d ((a x) v)
+    mul_smul := fun c d a => by ext x v; exact mul_smul c d ((a x) v)
+    one_smul := fun a => by ext x v; exact one_smul ℝ ((a x) v) }
 
 noncomputable def extDeriv (ω : Ω^n⟮E, F⟯) : Ω^(n + 1)⟮E, F⟯ :=
   ⟨fun x => _root_.extDeriv ω x, by
@@ -147,9 +147,8 @@ noncomputable def reindex (e : Fin k ≃ Fin l) (ω : Ω^k⟮E, F⟯) : Ω^l⟮E
     have hω : ContDiff ℝ ⊤ (fun x => ω x) := by
       change ContDiff ℝ ⊤ ω.toFun
       exact ω.smooth
-    simpa [contDiffOn_univ, domDomCongrL] using
-      (contDiff_const (c := domDomCongrL (E := E) (F := F) e)).clm_apply
-        hω⟩
+    change ContDiff ℝ ⊤ (fun x => domDomCongrL (E := E) (F := F) e (ω x))
+    exact (contDiff_const (c := domDomCongrL (E := E) (F := F) e)).clm_apply hω⟩
 
 @[simp]
 theorem reindex_apply (e : Fin k ≃ Fin l) (ω : Ω^k⟮E, F⟯) (x : E) :

@@ -38,14 +38,11 @@ theorem preservesOrientation_iff_exists_diskIsotopy
         ∃ ε : ℝ, 0 < ε ∧ (∀ t x, t < ε → K t x = x) ∧ (∀ t x, 1 - ε < t → K t x = μ x) := by
   refine ⟨exists_diskIsotopy_from_refl_of_preservesOrientation o μ, ?_⟩
   rintro ⟨K, hK, -, ε, hε, hlo, hhi⟩
-  have hK0 : K 0 = Diffeomorph.refl (𝓡∂ 2) (ClosedCell 2) ∞ :=
-    Diffeomorph.ext fun x => hlo 0 x hε
-  have hswap : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 2)) ((𝓡∂ 2).prod 𝓘(ℝ, ℝ)) ∞
-      (fun q : ℝ × ClosedCell 2 => (q.2, q.1)) := contMDiff_snd.prodMk contMDiff_fst
-  have hKc := hK.comp hswap
-  have hK1 := DifferentialGeometry.Topology.Manifold.preservesOrientation_of_contMDiff_isotopy
-    o K hK0 hKc 1
-  have hK1eq : K 1 = μ := Diffeomorph.ext fun x => hhi 1 x (by linarith)
-  rwa [hK1eq] at hK1
+  have hKc : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 2)) (𝓡∂ 2) ∞
+      (fun q : ℝ × ClosedCell 2 => K q.1 q.2) :=
+    hK.comp (contMDiff_snd.prodMk contMDiff_fst)
+  have hK1 := DifferentialGeometry.Topology.Manifold.preservesOrientation_of_contMDiff_flow
+    o K (fun x => hlo 0 x hε) hKc 1
+  exact (Diffeomorph.ext fun x => hhi 1 x (sub_lt_self 1 hε)) ▸ hK1
 
 end GC.GraphManifold.Assembly

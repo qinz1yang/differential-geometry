@@ -45,8 +45,8 @@ theorem edgeHeight_value_of_adjustedScale {ρ s A P R c₃ κ Δ : ℝ} (hR : 0 
     (ht : P / ρ < 5 * Δ) (hΔ : 1 ≤ Δ) (hκ : 0 ≤ κ) (hϑ : κ * Δ < 1 / 1000000) :
     |A / s - P / ρ| < 2 * c₃ + 10 * (κ * Δ) := by
   have hρ : 0 < ρ := by
-    have := (lt_div_iff₀ hR).mp hρR
-    linarith
+    have h := (lt_div_iff₀ hR).mp hρR
+    first | linarith only [h, hR] | linarith
   have hS : |s / R - ρ / R| ≤ κ * (ρ / R) := by
     rw [← sub_div, abs_div, abs_of_pos hR, mul_div_assoc']
     exact div_le_div_of_nonneg_right hs hR.le
@@ -54,11 +54,11 @@ theorem edgeHeight_value_of_adjustedScale {ρ s A P R c₃ κ Δ : ℝ} (hR : 0 
     rw [← sub_div, abs_div, abs_of_pos hR, mul_div_assoc']
     exact div_lt_div_of_pos_right hA hR
   have hq : P / R / (ρ / R) = P / ρ := by
-    field_simp
+    first | exact div_div_div_cancel_right₀ (a := P) (b := R) (c := ρ) hR.ne' | field_simp
   have hT : A / R / (s / R) = A / s := by
     rcases eq_or_ne s 0 with h0 | h0
-    · simp [h0]
-    · field_simp
+    · simp only [h0, zero_div, div_zero]
+    · first | exact div_div_div_cancel_right₀ (a := A) (b := R) (c := s) hR.ne' | field_simp
   have h := edgeHeight_quotient_value_lt (p := P / R) (B := A / R) hρR hS hB (by rwa [hq])
     (by rwa [hq]) hΔ hκ hϑ
   rwa [hq, hT] at h
@@ -70,11 +70,16 @@ theorem adjustedScale_slow_const {ε : ℝ} (hε : |ε| ≤ 1) (x : ℝ) :
     |(1 - 1 / 2) * 1 + 1 / 2 * (1 + ε) - 1| ≤ 1 * 1 * 1 ∧
       ‖fderiv ℝ (fun _ : ℝ => (1 - 1 / 2) * (1 : ℝ) + 1 / 2 * (1 + ε)) x‖ ≤ (1 + 0 + 1 * 0) * 1 := by
   have h := adjustedScale_slow (ρ := fun _ : ℝ => (1 : ℝ)) (z := fun _ => 1 + ε)
-    (χ := fun _ => 1 / 2) (Λ := 1) (K₁ := 1) (K₂ := 0) (K₃ := 0) (by norm_num) (by norm_num)
-    (fun _ => differentiableAt_const _) (fun _ => one_pos) (fun _ => by simp)
+    (χ := fun _ => 1 / 2) (Λ := 1) (K₁ := 1) (K₂ := 0) (K₃ := 0)
+    (by first | exact zero_le_one | norm_num)
+    (by first | (rw [mul_zero, add_zero]; exact le_refl 0) | norm_num)
+    (fun _ => differentiableAt_const _) (fun _ => one_pos)
+    (fun _ => by first | (rw [fderiv_const_apply, norm_zero]; exact zero_le_one) | simp)
     (fun _ => by norm_num)
-    (fun _ _ => ⟨differentiableAt_const _, differentiableAt_const _, by simpa using hε, by simp,
-      by simp⟩) x
+    (fun _ _ => ⟨differentiableAt_const _, differentiableAt_const _,
+      by first | (rw [add_sub_cancel_left, mul_one, mul_one]; exact hε) | simpa using hε,
+      by first | (rw [fderiv_const_apply, norm_zero, zero_mul]; exact le_refl 0) | simp,
+      by first | (rw [fderiv_const_apply, norm_zero, zero_div]; exact le_refl 0) | simp⟩) x
   exact ⟨h.2.1, h.2.2⟩
 
 /-- **EDP04 consumer.** The height `Re` on the compact circle, restricted to the open base `(-1,1)`
@@ -83,14 +88,17 @@ theorem circleHeight_upper_isProperMap :
     IsProperMap (fun x : ↥((fun z : Circle => (z : ℂ).re) ⁻¹' Ioo (-1 : ℝ) 1 ∩
         {z : Circle | 0 ≤ (z : ℂ).im}) => (⟨(x.1 : ℂ).re, x.2.1⟩ : Ioo (-1 : ℝ) 1)) :=
   isProperMap_restrictPreimage_inter_isClosed (M := Circle)
-    (Complex.continuous_re.comp continuous_circle_coe) (Ioo (-1 : ℝ) 1)
+    (f := fun z : Circle => (z : ℂ).re) (B := Ioo (-1 : ℝ) 1)
+    (V := {z : Circle | 0 ≤ (z : ℂ).im})
+    (Complex.continuous_re.comp continuous_circle_coe)
     (isClosed_le continuous_const (Complex.continuous_im.comp continuous_circle_coe))
 
 /-- **EDP06 consumer.** Every continuous injective self-map of the circle is surjective. -/
 theorem circle_surjective_of_injective {c : Circle → Circle} (hc : Continuous c)
     (hinj : Function.Injective c) : Function.Surjective c := by
   have hrange := range_eq_of_range_subset_of_isEmbedding (F := EuclideanSpace ℝ (Fin 1))
-    (d := (id : Circle → Circle)) hc hinj Topology.IsEmbedding.id (by simp)
+    (d := (id : Circle → Circle)) hc hinj Topology.IsEmbedding.id
+    (by first | (intro x _; exact ⟨x, rfl⟩) | simp)
   rw [range_id] at hrange
   exact range_eq_univ.mp hrange
 
@@ -108,7 +116,7 @@ theorem circle_axis_points_isCompact :
     refine ⟨h1, ?_⟩
     have hz := Complex.abs_im_le_norm (z : ℂ)
     rw [Circle.norm_coe] at hz
-    linarith
+    first | linarith only [hz] | linarith
 
 /-- **EDP06 consumer.** On the plane with base coordinates the identity, the face differentials
 `(2 dx, dy)` are an invertible pair. -/

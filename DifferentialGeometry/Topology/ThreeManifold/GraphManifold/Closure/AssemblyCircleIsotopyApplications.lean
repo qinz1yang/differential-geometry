@@ -31,9 +31,8 @@ theorem exists_circleIsotopy_from_refl_of_preservesOrientation
   have hrev : ContMDiff ((𝓡 1).prod 𝓘(ℝ, ℝ)) ((𝓡 1).prod 𝓘(ℝ, ℝ)) ∞
       (fun x : Circle × ℝ => (x.1, 1 - x.2)) :=
     contMDiff_fst.prodMk (contMDiff_const.sub contMDiff_snd)
-  refine ⟨fun t => L (1 - t), hL.comp hrev, hLi.comp hrev, ε, hε, fun t x ht => ?_,
-    fun t x ht => ?_⟩
-  · exact hhi (1 - t) x (by linarith)
-  · exact hlo (1 - t) x (by linarith)
+  exact ⟨fun t => L (1 - t), hL.comp hrev, hLi.comp hrev, ε, hε,
+    fun t x ht => hhi (1 - t) x (by linarith),
+    fun t x ht => hlo (1 - t) x (by linarith)⟩
 
 end GC.GraphManifold.Assembly

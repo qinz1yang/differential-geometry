@@ -67,35 +67,7 @@ theorem ricci2_pcc_eq (g₀ g₁ : SmoothRiemannianMetric I M) :
               (deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ g₁))
             koszulSlotPerm
         - deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ g₁ := by
-  classical
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  refine tensorRSSpace_ext 4 2 x (fun w => ?_)
-  apply Tensor0SSpace.toModel_injective
-  refine ContinuousMultilinearMap.ext (fun m => ?_)
-  beta_reduce
-  rw [SmoothCcTensor.toSection_add, ContMDiffSection.coe_add, Pi.add_apply,
-    add_apply, Tensor0SSpace.toModel_add,
-    add_apply]
-  rw [SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply,
-    sub_apply, Tensor0SSpace.toModel_sub,
-    sub_apply, ricciDeTurckPrincipalCoefficient_toSection,
-    ricciDeTurckPrincipalCoefficient_toSection, ricciDeTurckPrincipalCoefficientFiber_toModel,
-    ricciDeTurckPrincipalCoefficientFiber_toModel, trace42_apply, trace42_apply]
-  rw [SmoothCcTensor.toSection_sub, SmoothCcTensor.toSection_add,
-    ContMDiffSection.coe_sub, ContMDiffSection.coe_add, Pi.sub_apply, Pi.add_apply,
-    sub_apply, add_apply,
-    Tensor0SSpace.toModel_sub, Tensor0SSpace.toModel_add,
-    sub_apply, add_apply]
-  simp only [reindexCoefficientInputSlots_toSection, reindexCoefficientInputSlotsFiber_apply,
-    rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply,
-    deTurckPrincipalCometricCoeff_toSection_clm_eq,
-    cometricDoubleTraceFib_toModel,
-    Tensor0SSpace.toModel_ofModel, Tensor0SSpace.toModel_sub,
-    sub_apply, ContinuousMultilinearMap.domDomCongr_apply,
-    sub_apply]
-  ring_nf
+  exact ricciDeTurckPrincipalCoefficient_sub_add_self_eq_reindex_sum (I := I) (M := M) g₀ g₁
 
 end TensorSpectral
 end Parabolic

@@ -17,7 +17,7 @@ open DifferentialGeometry.Topology.Manifold
 namespace DifferentialGeometry.Topology.Collar
 
 private def halfLineBump : ContDiffBump (1 / 2 : ℝ) :=
-  ⟨1 / 8, 1 / 4, by norm_num, by norm_num⟩
+  ⟨1 / 8, 1 / 4, by norm_num1, by norm_num1⟩
 
 private theorem halfLineBump_eq_zero_of_dist {x : ℝ} (hx : 1 / 4 ≤ |x - 1 / 2|) :
     halfLineBump x = 0 := by
@@ -41,33 +41,35 @@ private theorem prescribedField_eq_zero_of_le {ε x : ℝ} (hε : 0 < ε) (hx : 
   apply halfLineBump_eq_zero_of_dist
   have h1 : x / ε ≤ 1 / 4 := by
     rw [div_le_iff₀ hε]
-    linarith
-  have h : |x / ε - 1 / 2| = 1 / 2 - x / ε := by
-    rw [abs_of_nonpos (by linarith : x / ε - 1 / 2 ≤ 0)]
-    ring
-  rw [h]
-  linarith
+    calc x ≤ ε / 4 := hx
+      _ = 1 / 4 * ε := by rw [div_eq_mul_inv, one_div, mul_comm]
+  have h2 : x / ε ≤ 1 / 2 := h1.trans (by norm_num1)
+  rw [abs_of_nonpos (sub_nonpos.mpr h2), neg_sub]
+  rw [show (1 : ℝ) / 4 = 1 / 2 - 1 / 4 by norm_num1]
+  exact sub_le_sub_left h1 (1 / 2)
 
 private theorem prescribedField_eq_zero_of_ge {ε x : ℝ} (hε : 0 < ε) (hx : 3 * ε / 4 ≤ x) :
     prescribedField ε x = 0 := by
   apply halfLineBump_eq_zero_of_dist
   have h1 : (3 : ℝ) / 4 ≤ x / ε := by
     rw [le_div_iff₀ hε]
-    linarith
-  have h : |x / ε - 1 / 2| = x / ε - 1 / 2 := by
-    rw [abs_of_nonneg (by linarith : (0 : ℝ) ≤ x / ε - 1 / 2)]
-  rw [h]
-  linarith
+    calc 3 / 4 * ε = 3 * ε / 4 := by
+          rw [div_eq_mul_inv, div_eq_mul_inv, mul_assoc, mul_comm (4 : ℝ)⁻¹ ε, mul_assoc]
+      _ ≤ x := hx
+  have h2 : (1 : ℝ) / 2 ≤ x / ε := (by norm_num1 : (1 : ℝ) / 2 ≤ 3 / 4).trans h1
+  rw [abs_of_nonneg (sub_nonneg.mpr h2)]
+  rw [show (1 : ℝ) / 4 = 3 / 4 - 1 / 2 by norm_num1]
+  exact sub_le_sub_right h1 (1 / 2)
 
 private theorem prescribedField_eq_one {ε x : ℝ} (hε : 0 < ε) (hx : |x - ε / 2| ≤ ε / 8) :
     prescribedField ε x = 1 := by
   apply halfLineBump_eq_one_of_dist
   have hsub : x / ε - 1 / 2 = (x - ε / 2) / ε := by
-    field_simp
-  have h : |x / ε - 1 / 2| = |x - ε / 2| / ε := by
-    rw [hsub, abs_div, abs_of_pos hε]
-  rw [h, div_le_iff₀ hε]
-  linarith
+    rw [eq_div_iff (ne_of_gt hε), sub_mul, div_mul_cancel₀ x (ne_of_gt hε), one_div,
+      mul_comm, div_eq_mul_inv]
+  rw [hsub, abs_div, abs_of_pos hε, div_le_iff₀ hε]
+  rw [show (1 : ℝ) / 8 * ε = ε / 8 by rw [div_eq_mul_inv, one_mul, mul_comm, div_eq_mul_inv]]
+  exact hx
 
 private theorem prescribedField_tsupport_subset {ε : ℝ} (hε : 0 < ε) :
     tsupport (prescribedField ε) ⊆ Set.Icc (ε / 4) (3 * ε / 4) := by
@@ -76,7 +78,7 @@ private theorem prescribedField_tsupport_subset {ε : ℝ} (hε : 0 < ε) :
   rw [Set.mem_Icc, not_and_or, not_le, not_le] at hxI
   rcases hxI with hxI | hxI
   · exact hx (prescribedField_eq_zero_of_le hε hxI.le)
-  · exact hx (prescribedField_eq_zero_of_ge hε (by linarith : 3 * ε / 4 ≤ x))
+  · exact hx (prescribedField_eq_zero_of_ge hε hxI.le)
 
 private theorem prescribedField_hasCompactSupport {ε : ℝ} (hε : 0 < ε) :
     HasCompactSupport (prescribedField ε) :=
@@ -119,18 +121,19 @@ private theorem prescribedFlow_symm_eq_self_of_ge {ε : ℝ} (hε : 0 < ε) (t :
 private theorem prescribedFlow_gt {ε : ℝ} (hε : 0 < ε) (t x : ℝ) (hx : ε / 4 < x) :
     ε / 4 < prescribedFlow ε hε t x := by
   by_contra h
-  push Not at h
+  have hle : prescribedFlow ε hε t x ≤ ε / 4 := le_of_not_gt h
   have hfix : prescribedFlow ε hε t (prescribedFlow ε hε t x) = prescribedFlow ε hε t x :=
-    prescribedFlow_eq_self_of_le hε t h
+    prescribedFlow_eq_self_of_le hε t hle
   have hxx : prescribedFlow ε hε t x = x := (prescribedFlow ε hε t).injective hfix
-  linarith
+  rw [hxx] at h
+  exact h hx
 
 private theorem prescribedFlow_nonneg {ε : ℝ} (hε : 0 < ε) (t : ℝ) {x : ℝ} (hx : 0 ≤ x) :
     0 ≤ prescribedFlow ε hε t x := by
   rcases le_or_gt x (ε / 4) with h | h
   · rw [prescribedFlow_eq_self_of_le hε t h]
     exact hx
-  · exact (lt_trans (by linarith : (0 : ℝ) < ε / 4) (prescribedFlow_gt hε t x h)).le
+  · exact (lt_trans (div_pos hε (by norm_num1 : (0 : ℝ) < 4)) (prescribedFlow_gt hε t x h)).le
 
 private theorem prescribedFlow_symm {ε : ℝ} (hε : 0 < ε) (t : ℝ) :
     (prescribedFlow ε hε t).symm = prescribedFlow ε hε (-t) :=
@@ -144,7 +147,9 @@ private theorem exists_prescribedFlow_ne_refl (ε : ℝ) (hε : 0 < ε) :
     intro x hx
     rw [Metric.mem_closedBall] at hx
     rw [Metric.mem_ball]
-    linarith
+    refine lt_of_le_of_lt hx ?_
+    rw [div_eq_mul_inv, div_eq_mul_inv]
+    exact mul_lt_mul_of_pos_left (by norm_num1 : (32 : ℝ)⁻¹ < (16 : ℝ)⁻¹) hε
   have hrate : ∀ x ∈ Metric.ball (ε / 2) (ε / 16),
       NormedSpace.fromTangentSpace x
         (mfderiv 𝓘(ℝ) 𝓘(ℝ) (id : ℝ → ℝ) x (prescribedField ε x)) = 1 := by
@@ -154,9 +159,14 @@ private theorem exists_prescribedFlow_ne_refl (ε : ℝ) (hε : 0 < ε) :
       rw [Metric.mem_ball, Real.dist_eq] at hx
       rw [abs_lt] at hx
       rw [abs_le]
-      constructor <;> linarith
-    rw [hx1]
-    simp only [mfderiv_id]
+      constructor
+      · refine le_trans (le_of_lt ?_) hx.1.le
+        rw [neg_lt_neg_iff, div_eq_mul_inv, div_eq_mul_inv]
+        exact mul_lt_mul_of_pos_left (by norm_num1 : (16 : ℝ)⁻¹ < (8 : ℝ)⁻¹) hε
+      · refine le_trans hx.2.le (le_of_lt ?_)
+        rw [div_eq_mul_inv, div_eq_mul_inv]
+        exact mul_lt_mul_of_pos_left (by norm_num1 : (16 : ℝ)⁻¹ < (8 : ℝ)⁻¹) hε
+    rw [hx1, mfderiv_id]
     rfl
   obtain ⟨δ, hδ, hflow⟩ :=
     Diffeomorph.exists_pos_compactSupportFlow_height (prescribedField ε)
@@ -165,10 +175,10 @@ private theorem exists_prescribedFlow_ne_refl (ε : ℝ) (hε : 0 < ε) :
   refine ⟨δ / 2, ?_⟩
   intro hrefl
   have hx0 : ε / 2 ∈ Metric.closedBall (ε / 2) (ε / 32) := by
-    rw [Metric.mem_closedBall]
-    simp only [dist_self]
-    linarith
-  have ht : δ / 2 ∈ Set.Ioo (-δ) δ := ⟨by linarith, by linarith⟩
+    rw [Metric.mem_closedBall, dist_self]
+    exact div_nonneg hε.le (by norm_num1 : (0 : ℝ) ≤ 32)
+  have ht : δ / 2 ∈ Set.Ioo (-δ) δ :=
+    ⟨lt_trans (neg_lt_zero.mpr hδ) (half_pos hδ), half_lt_self hδ⟩
   have hval : prescribedFlow ε hε (δ / 2) (ε / 2) = ε / 2 + δ / 2 := by
     have := (hflow (ε / 2) hx0 (δ / 2) ht).2
     simp only [id_eq] at this
@@ -176,7 +186,8 @@ private theorem exists_prescribedFlow_ne_refl (ε : ℝ) (hε : 0 < ε) :
   have hself : prescribedFlow ε hε (δ / 2) (ε / 2) = ε / 2 := by
     rw [hrefl]
     rfl
-  linarith
+  have h0 : δ / 2 = 0 := add_eq_left.mp (hself.symm.trans hval).symm
+  exact absurd h0 (ne_of_gt (div_pos hδ (by norm_num1 : (0 : ℝ) < 2)))
 
 private theorem halfSpaceOneLift_coordinate (t : ℝ) : (halfSpaceOneLift t).1 0 = max t 0 := rfl
 
@@ -255,7 +266,7 @@ private theorem halfLineTransport_ne_refl {ε : ℝ} (hε : 0 < ε) {s : ℝ}
       intro hmem
       have hb := prescribedField_tsupport_subset hε hmem
       rw [Set.mem_Icc] at hb
-      linarith [hb.1]
+      exact absurd hb.1 (not_le.mpr (lt_of_le_of_lt hx (div_pos hε (by norm_num1 : (0 : ℝ) < 4))))
     exact (prescribedFlow_eqOn_compl ε hε s).1 hmem
   · have h1 := DFunLike.congr_fun hrefl (halfSpaceOneLift x)
     have hcoord : (halfSpaceOneLift x).1 0 = x := by
@@ -267,7 +278,7 @@ private theorem halfLineTransport_ne_refl {ε : ℝ} (hε : 0 < ε) {s : ℝ}
       simpa only [halfSpaceOneLift_coordinate, hcoord] using this
     rcases le_or_gt (prescribedFlow ε hε s x) 0 with hc | hc
     · rw [max_eq_right hc] at h3
-      linarith
+      exact absurd h3.symm (ne_of_gt hx)
     · rwa [max_eq_left hc.le] at h3
 
 private theorem halfLineTransport_eqOn_ge (ε : ℝ) (hε : 0 < ε) (s : ℝ) :
@@ -278,7 +289,9 @@ private theorem halfLineTransport_eqOn_ge (ε : ℝ) (hε : 0 < ε) (s : ℝ) :
     intro hmem
     have hb := prescribedField_tsupport_subset hε hmem
     rw [Set.mem_Icc] at hb
-    linarith [hb.2, ht, hε]
+    refine absurd (le_trans ht hb.2) (not_le.mpr ?_)
+    rw [div_lt_iff₀ (show (0 : ℝ) < 4 by norm_num1), mul_comm ε 4]
+    exact mul_lt_mul_of_pos_right (by norm_num1 : (3 : ℝ) < 4) hε
   constructor
   · intro t ht
     rw [halfLineTransport_apply]
@@ -366,16 +379,14 @@ private noncomputable def modelIdentity :
   contMDiffOn_toFun :=
     (DifferentialGeometry.Manifold.contMDiffOn_chartedSpaceTransHomeomorph_iff
       (I := (𝓡 2).prod (𝓡∂ 1)) (J := 𝓡∂ 3)
-      DifferentialGeometry.Manifold.euclideanHalfSpaceProdHomeomorph
-      DifferentialGeometry.Manifold.euclideanHalfSpaceProdCoordinates
-      DifferentialGeometry.Manifold.euclideanHalfSpaceProdHomeomorph_model
+      (e := DifferentialGeometry.Manifold.euclideanHalfSpaceProdHomeomorph)
+      (hcompat := DifferentialGeometry.Manifold.euclideanHalfSpaceProdHomeomorph_model)
       (I₀ := (𝓡 2).prod (𝓡∂ 1))).mpr contMDiff_id.contMDiffOn
   contMDiffOn_invFun :=
     (DifferentialGeometry.Manifold.contMDiffOn_chartedSpaceTransHomeomorph_iff
       (I := (𝓡 2).prod (𝓡∂ 1)) (J := 𝓡∂ 3)
-      DifferentialGeometry.Manifold.euclideanHalfSpaceProdHomeomorph
-      DifferentialGeometry.Manifold.euclideanHalfSpaceProdCoordinates
-      DifferentialGeometry.Manifold.euclideanHalfSpaceProdHomeomorph_model
+      (e := DifferentialGeometry.Manifold.euclideanHalfSpaceProdHomeomorph)
+      (hcompat := DifferentialGeometry.Manifold.euclideanHalfSpaceProdHomeomorph_model)
       (I₀ := 𝓡∂ 3)).mp contMDiff_id.contMDiffOn
 
 private noncomputable def modelProductDiffeomorph (ε : ℝ) (hε : 0 < ε) (s : ℝ) :
@@ -393,15 +404,14 @@ private theorem modelProductDiffeomorph_contMDiff (ε : ℝ) (hε : 0 < ε) (s :
       (modelProductDiffeomorph ε hε s) :=
     (DifferentialGeometry.Manifold.contMDiff_chartedSpaceTransHomeomorph_iff
       (I := (𝓡 2).prod (𝓡∂ 1)) (J := 𝓡∂ 3)
-      DifferentialGeometry.Manifold.euclideanHalfSpaceProdHomeomorph
-      DifferentialGeometry.Manifold.euclideanHalfSpaceProdCoordinates
-      DifferentialGeometry.Manifold.euclideanHalfSpaceProdHomeomorph_model
+      (e := DifferentialGeometry.Manifold.euclideanHalfSpaceProdHomeomorph)
+      (hcompat := DifferentialGeometry.Manifold.euclideanHalfSpaceProdHomeomorph_model)
       (I₀ := (𝓡 2).prod (𝓡∂ 1))).mpr
         (modelProductDiffeomorph ε hε s).contMDiff_toFun
   have hid : ContMDiff (𝓡∂ 3) ((𝓡 2).prod (𝓡∂ 1)) ∞
       (id : ModelSpace → ModelSpace) :=
     contMDiffOn_univ.mp modelIdentity.contMDiffOn_invFun
-  simpa only [Function.comp_id] using h₁.comp hid
+  exact h₁.comp hid
 
 private theorem modelProductDiffeomorph_contMDiff_symm (ε : ℝ) (hε : 0 < ε) (s : ℝ) :
     ContMDiff (𝓡∂ 3) (𝓡∂ 3) ∞ (modelProductDiffeomorph ε hε s).symm := by
@@ -409,15 +419,14 @@ private theorem modelProductDiffeomorph_contMDiff_symm (ε : ℝ) (hε : 0 < ε)
       (modelProductDiffeomorph ε hε s).symm :=
     (DifferentialGeometry.Manifold.contMDiff_chartedSpaceTransHomeomorph_iff
       (I := (𝓡 2).prod (𝓡∂ 1)) (J := 𝓡∂ 3)
-      DifferentialGeometry.Manifold.euclideanHalfSpaceProdHomeomorph
-      DifferentialGeometry.Manifold.euclideanHalfSpaceProdCoordinates
-      DifferentialGeometry.Manifold.euclideanHalfSpaceProdHomeomorph_model
+      (e := DifferentialGeometry.Manifold.euclideanHalfSpaceProdHomeomorph)
+      (hcompat := DifferentialGeometry.Manifold.euclideanHalfSpaceProdHomeomorph_model)
       (I₀ := (𝓡 2).prod (𝓡∂ 1))).mpr
         (modelProductDiffeomorph ε hε s).contMDiff_invFun
   have hid : ContMDiff (𝓡∂ 3) ((𝓡 2).prod (𝓡∂ 1)) ∞
       (id : ModelSpace → ModelSpace) :=
     contMDiffOn_univ.mp modelIdentity.contMDiffOn_invFun
-  simpa only [Function.comp_id] using h₁.comp hid
+  exact h₁.comp hid
 
 private noncomputable def modelStraighteningDiffeomorph (ε : ℝ) (hε : 0 < ε) (s : ℝ) :
     Diffeomorph (𝓡∂ 3) (𝓡∂ 3) ModelSpace ModelSpace ∞ where
@@ -439,7 +448,7 @@ private noncomputable def prescribedSupportCollar (ε : ℝ) (hε : 0 < ε) (s :
     have h2 : ContMDiffOn ((𝓡 2).prod (𝓡∂ 1)) ((𝓡 2).prod (𝓡∂ 1)) ∞
         (modelProductDiffeomorph ε hε s) univ :=
       (modelProductDiffeomorph ε hε s).contMDiff_toFun.contMDiffOn
-    simpa only [Function.id_comp] using hid.comp h2 (fun x _ => mem_univ _)
+    exact hid.comp h2 (fun x _ => mem_univ _)
   contMDiffOn_invFun := by
     change ContMDiffOn (𝓡∂ 3) ((𝓡 2).prod (𝓡∂ 1)) ∞
       (modelProductDiffeomorph ε hε s).symm univ
@@ -449,7 +458,7 @@ private noncomputable def prescribedSupportCollar (ε : ℝ) (hε : 0 < ε) (s :
     have h2 : ContMDiffOn ((𝓡 2).prod (𝓡∂ 1)) ((𝓡 2).prod (𝓡∂ 1)) ∞
         (modelProductDiffeomorph ε hε s).symm univ :=
       (modelProductDiffeomorph ε hε s).contMDiff_invFun.contMDiffOn
-    simpa only [Function.comp_id] using h2.comp hid (fun x _ => mem_univ _)
+    exact h2.comp hid (fun x _ => mem_univ _)
 
 private theorem modelIdentity_apply (q : ModelSpace) : modelIdentity q = q := rfl
 
@@ -490,7 +499,7 @@ private theorem modelSpace_zero_mem_boundary (p : SphereTwo) :
 private theorem halfLineTransport_zero {ε : ℝ} (hε : 0 < ε) (s : ℝ) :
     halfLineTransport ε hε s (0 : EuclideanHalfSpace 1) = 0 := by
   rw [halfLineTransport_apply, show ((0 : EuclideanHalfSpace 1).1 0) = 0 from rfl,
-    prescribedFlow_eq_self_of_le hε s (by linarith : (0 : ℝ) ≤ ε / 4)]
+    prescribedFlow_eq_self_of_le hε s (le_of_lt (div_pos hε (by norm_num1 : (0 : ℝ) < 4)))]
   exact halfSpaceOneLift_eq_self_apply 0
 
 private theorem modelStraighteningDiffeomorph_eqOn (ε : ℝ) (hε : 0 < ε) (s : ℝ) :
@@ -520,8 +529,11 @@ theorem exists_prescribedSupport_straightening_model (ε : ℝ) (hε : 0 < ε) :
     halfLineTransport_ne_refl hε hs
   obtain ⟨t, ht⟩ : ∃ t : EuclideanHalfSpace 1, halfLineTransport ε hε s t ≠ t := by
     by_contra h
-    push Not at h
-    exact hψ (Diffeomorph.ext h)
+    have hfix : ∀ u : EuclideanHalfSpace 1, halfLineTransport ε hε s u = u := by
+      intro u
+      by_contra hu
+      exact h ⟨u, hu⟩
+    exact hψ (Diffeomorph.ext hfix)
   refine ⟨prescribedSupportCollar ε hε s, modelStraighteningDiffeomorph ε hε s,
     ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro hc

@@ -72,11 +72,14 @@ theorem hgwResJ8H_V11_of_J8H5_DC {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
           ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale)
     (h : HgwResJ8H5_V11_DC F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀) :
-    HgwResJ8H_V11 F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ :=
-  ⟨h.1, hDrvJ_of_drvRes_Cg_DC (Cg := 8) (by norm_num) hε hεX hεN hεle hC2 hanti hder
-      hfresh records hfine (h.2 records hfine),
-    hDext_of_drvRes_Cg_DC (Cg := 8) (by norm_num) hε hεX hεN hεle hC2 hanti hder
-      hfresh records hfine (h.2 records hfine)⟩
+    HgwResJ8H_V11 F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ := by
+  have hCg8 : (4 : ℝ) ≤ 8 := by norm_num
+  have hres := h.2 records hfine
+  have hDrvJ := hDrvJ_of_drvRes_Cg_DC (Cg := 8) hCg8 hε hεX hεN hεle hC2 hanti hder
+    hfresh records hfine hres
+  have hDext := hDext_of_drvRes_Cg_DC (Cg := 8) hCg8 hε hεX hεN hεle hC2 hanti hder
+    hfresh records hfine hres
+  exact ⟨h.1, hDrvJ, hDext⟩
 
 /-- 开放核 J8H5（`_V11_CHN_DC`）：`HgwResJ8H_V11_CHN` 的第 2、3 合取（hDrvJ8 / hDext8）→ driver 剩余输入核
 `DrvResE_Cg_DC`（`Cg := 8`，`¬ HasSTC` 取粗常数 `p6CoarseCHN_CHN`）。逐字缩写 def，非合同 Prop。 -/
@@ -120,11 +123,14 @@ theorem hgwResJ8H_V11_CHN_of_J8H5_DC {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
           ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale)
     (h : HgwResJ8H5_V11_CHN_DC F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀) :
-    HgwResJ8H_V11_CHN F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ :=
-  ⟨h.1, hDrvJ_of_drvRes_Cg_DC (Cg := 8) (by norm_num) hε hεX hεN hεle hC2 hanti hder
-      hfresh records hfine (h.2 records hfine),
-    hDext_of_drvRes_Cg_DC (Cg := 8) (by norm_num) hε hεX hεN hεle hC2 hanti hder
-      hfresh records hfine (h.2 records hfine)⟩
+    HgwResJ8H_V11_CHN F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ := by
+  have hCg8 : (4 : ℝ) ≤ 8 := by norm_num
+  have hres := h.2 records hfine
+  have hDrvJ := hDrvJ_of_drvRes_Cg_DC (Cg := 8) hCg8 hε hεX hεN hεle hC2 hanti hder
+    hfresh records hfine hres
+  have hDext := hDext_of_drvRes_Cg_DC (Cg := 8) hCg8 hε hεX hεN hεle hC2 hanti hder
+    hfresh records hfine hres
+  exact ⟨h.1, hDrvJ, hDext⟩
 end ObservedHistory
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

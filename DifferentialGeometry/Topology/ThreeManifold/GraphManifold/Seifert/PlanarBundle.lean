@@ -180,10 +180,10 @@ theorem le_holeHeight (a b x : ℝ) : b ≤ holeHeight a b x :=
 theorem holeHeight_le (a b x : ℝ) : holeHeight a b x ≤ b + 1 / 2 := by
   unfold holeHeight
   have h : Real.sqrt (1 / 4 - (x - a) ^ 2) ≤ Real.sqrt (1 / 4) :=
-    Real.sqrt_le_sqrt (by nlinarith [sq_nonneg (x - a)])
+    Real.sqrt_le_sqrt (by nlinarith only [sq_nonneg (x - a)])
   have h2 : Real.sqrt (1 / 4 : ℝ) = 1 / 2 := by
     rw [show (1 / 4 : ℝ) = (1 / 2) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
-  linarith
+  linarith only [h, h2]
 
 theorem holeOut_iff_holeHeight_le {a b x y : ℝ} (hy : b ≤ y) :
     1 / 4 ≤ (x - a) ^ 2 + (y - b) ^ 2 ↔ holeHeight a b x ≤ y := by
@@ -191,39 +191,39 @@ theorem holeOut_iff_holeHeight_le {a b x y : ℝ} (hy : b ≤ y) :
   constructor
   · intro h
     have h1 : Real.sqrt (1 / 4 - (x - a) ^ 2) ≤ Real.sqrt ((y - b) ^ 2) :=
-      Real.sqrt_le_sqrt (by linarith)
-    rw [Real.sqrt_sq (by linarith)] at h1
-    linarith
+      Real.sqrt_le_sqrt (by linarith only [h])
+    rw [Real.sqrt_sq (by linarith only [hy])] at h1
+    linarith only [h1]
   · intro h
-    have h1 : Real.sqrt (1 / 4 - (x - a) ^ 2) ≤ y - b := by linarith
+    have h1 : Real.sqrt (1 / 4 - (x - a) ^ 2) ≤ y - b := by linarith only [h]
     by_cases h2 : 0 ≤ 1 / 4 - (x - a) ^ 2
     · have h3 := Real.sq_sqrt h2
       have h4 : Real.sqrt (1 / 4 - (x - a) ^ 2) ^ 2 ≤ (y - b) ^ 2 :=
         pow_le_pow_left₀ (Real.sqrt_nonneg _) h1 2
-      linarith
-    · nlinarith [sq_nonneg (y - b)]
+      linarith only [h3, h4]
+    · nlinarith only [h2, sq_nonneg (y - b)]
 
 theorem holeHeight_lt_iff {a b x y : ℝ} (hy : b < y) :
     holeHeight a b x < y ↔ 1 / 4 - (y - b) ^ 2 < (x - a) ^ 2 := by
   unfold holeHeight
-  rw [← lt_sub_iff_add_lt', Real.sqrt_lt' (by linarith)]
-  constructor <;> intro h <;> linarith
+  rw [← lt_sub_iff_add_lt', Real.sqrt_lt' (by linarith only [hy])]
+  constructor <;> intro h <;> linarith only [h]
 
 private theorem sq_between {u u₀ A t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) (hu : A < u ^ 2)
     (hu₀ : A < u₀ ^ 2) (hd : (u - u₀) ^ 2 < 4 * A) : A < ((1 - t) * u + t * u₀) ^ 2 := by
   obtain ⟨ht0, ht1⟩ := ht
-  have hA : 0 < A := by nlinarith [sq_nonneg (u - u₀)]
+  have hA : 0 < A := by nlinarith only [hd, sq_nonneg (u - u₀)]
   rcases le_total 0 u with hu0 | hu0 <;> rcases le_total 0 u₀ with hv0 | hv0
   · have hm : min u u₀ ≤ (1 - t) * u + t * u₀ := by
       rcases le_total u u₀ with h | h
-      · rw [min_eq_left h]; nlinarith
-      · rw [min_eq_right h]; nlinarith
+      · rw [min_eq_left h]; nlinarith only [ht0, ht1, h]
+      · rw [min_eq_right h]; nlinarith only [ht0, ht1, h]
     have hm0 : 0 ≤ min u u₀ := le_min hu0 hv0
     have hmA : A < min u u₀ ^ 2 := by
       rcases le_total u u₀ with h | h
       · rwa [min_eq_left h]
       · rwa [min_eq_right h]
-    nlinarith
+    nlinarith only [hm, hm0, hmA]
   · exfalso
     have h1 : A < u * (-u₀) := by
       have h2 : A ^ 2 < (u * (-u₀)) ^ 2 := by nlinarith
@@ -236,14 +236,14 @@ private theorem sq_between {u u₀ A t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) (hu :
     nlinarith
   · have hm : (1 - t) * u + t * u₀ ≤ max u u₀ := by
       rcases le_total u u₀ with h | h
-      · rw [max_eq_right h]; nlinarith
-      · rw [max_eq_left h]; nlinarith
+      · rw [max_eq_right h]; nlinarith only [ht0, ht1, h]
+      · rw [max_eq_left h]; nlinarith only [ht0, ht1, h]
     have hm0 : max u u₀ ≤ 0 := max_le hu0 hv0
     have hmA : A < max u u₀ ^ 2 := by
       rcases le_total u u₀ with h | h
       · rwa [max_eq_right h]
       · rwa [max_eq_left h]
-    nlinarith
+    nlinarith only [hm, hm0, hmA]
 
 private theorem lt_convex_comb {c u v t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) (hu : c < u)
     (hv : c < v) : c < (1 - t) * u + t * v := by
@@ -269,7 +269,8 @@ theorem contractibleSpace_planarBox_inter_holeOut {a b x₁ x₂ y₁ y₂ : ℝ
   have hmem : ∀ z ∈ planarBox x₁ x₂ y₁ y₂ ∩ holeOut a b,
       holeHeight a b z.re ≤ z.im ∧ y₁ < y₂ := by
     rintro z ⟨⟨-, -, h1, h2⟩, h3⟩
-    exact ⟨(holeOut_iff_holeHeight_le (by linarith)).mp h3, by linarith⟩
+    exact ⟨(holeOut_iff_holeHeight_le (by linarith only [hy₁, h1])).mp h3,
+      by linarith only [h1, h2]⟩
   have hgood : ∀ x, holeHeight a b x < y₂ → y₁ < y₂ → ∀ y, max y₁ (holeHeight a b x) ≤ y →
       y < y₂ → y₁ < y → (x : ℂ) + (y : ℂ) * I ∈ holeOut a b := by
     intro x hx hy y hy1 hy2 hy3
@@ -288,16 +289,17 @@ theorem contractibleSpace_planarBox_inter_holeOut {a b x₁ x₂ y₁ y₂ : ℝ
     have hmz : max y₁ (holeHeight a b z.re) ≤ z.im := max_le hz1.le hg
     have hsm : max y₁ (holeHeight a b z.re) ≤ s z.re := by
       change _ ≤ (_ + _) / 2
-      linarith
+      linarith only [hmax]
     have hsy : s z.re < y₂ := by
       change (_ + _) / 2 < _
-      linarith
-    have hlow : max y₁ (holeHeight a b z.re) ≤ (1 - t) * z.im + t * s z.re := by nlinarith
+      linarith only [hmax]
+    have hlow : max y₁ (holeHeight a b z.re) ≤ (1 - t) * z.im + t * s z.re := by
+      nlinarith only [hmz, hsm, ht0, ht1]
     have hup : (1 - t) * z.im + t * s z.re < y₂ := convex_comb_lt ht0 ht1 hz2 hsy
     have hy1' : y₁ < (1 - t) * z.im + t * s z.re := by
       have : y₁ < s z.re := by
         change _ < (_ + _) / 2
-        linarith [le_max_left y₁ (holeHeight a b z.re)]
+        linarith only [le_max_left y₁ (holeHeight a b z.re), hyy]
       exact lt_convex_comb ht0 ht1 hz1 this
     refine ⟨⟨by simpa using hx1, by simpa using hx2, by simpa using hy1', by simpa using hup⟩,
       ?_⟩
@@ -314,32 +316,33 @@ theorem contractibleSpace_planarBox_inter_holeOut {a b x₁ x₂ y₁ y₂ : ℝ
     have hgx : holeHeight a b x < y₂ := by
       rcases hw with hw | hw
       · exact lt_of_le_of_lt (holeHeight_le a b x) hw
-      · have hb : b < y₂ := by linarith
+      · have hb : b < y₂ := by linarith only [hy₁, hyy]
         rw [holeHeight_lt_iff hb]
         have hu := (holeHeight_lt_iff hb).mp (lt_of_le_of_lt hg hz2)
         have hu₀ := (holeHeight_lt_iff hb).mp (lt_of_le_of_lt hg₀ hz02)
         have hd : (z.re - a - (z₀.re - a)) ^ 2 < 4 * (1 / 4 - (y₂ - b) ^ 2) := by
           have h1 : (z.re - z₀.re) ^ 2 < (x₂ - x₁) ^ 2 := by
-            have h2 : |z.re - z₀.re| < x₂ - x₁ := abs_lt.mpr ⟨by linarith, by linarith⟩
+            have h2 : |z.re - z₀.re| < x₂ - x₁ :=
+              abs_lt.mpr ⟨by linarith only [hx1, hx02], by linarith only [hx2, hx01]⟩
             have h3 : 0 ≤ |z.re - z₀.re| := abs_nonneg _
             calc (z.re - z₀.re) ^ 2 = |z.re - z₀.re| ^ 2 := (sq_abs _).symm
-              _ < (x₂ - x₁) ^ 2 := by nlinarith
+              _ < (x₂ - x₁) ^ 2 := pow_lt_pow_left₀ h2 h3 two_ne_zero
           have h4 : z.re - a - (z₀.re - a) = z.re - z₀.re := by ring
           rw [h4]
-          linarith
+          linarith only [h1, hw]
         have h := sq_between ⟨ht0, ht1⟩ hu hu₀ hd
         have h5 : (1 - t) * (z.re - a) + t * (z₀.re - a) = x - a := by rw [hxdef]; ring
         rwa [h5] at h
     have hmax : max y₁ (holeHeight a b x) < y₂ := max_lt hyy hgx
     have hsm : max y₁ (holeHeight a b x) ≤ s x := by
       change _ ≤ (_ + _) / 2
-      linarith
+      linarith only [hmax]
     have hsy : s x < y₂ := by
       change (_ + _) / 2 < _
-      linarith
+      linarith only [hmax]
     have hs1 : y₁ < s x := by
       change _ < (_ + _) / 2
-      linarith [le_max_left y₁ (holeHeight a b x)]
+      linarith only [le_max_left y₁ (holeHeight a b x), hmax]
     have hre : (spinePoint s x).re = x := by simp [spinePoint]
     have him : (spinePoint s x).im = s x := by simp [spinePoint]
     refine ⟨⟨?_, ?_, ?_, ?_⟩, hgood x hgx hyy (s x) hsm hsy hs1⟩
@@ -392,12 +395,12 @@ theorem contractibleSpace_planarBox_inter_holeOut_below {c x₁ x₂ y₁ y₂ :
     intro z
     simp only [planarBox, holeOut, mem_inter_iff, mem_ofPred_eq, conj_re', conj_im']
     constructor <;> rintro ⟨⟨h1, h2, h3, h4⟩, h5⟩ <;>
-      refine ⟨⟨h1, h2, by linarith, by linarith⟩, by nlinarith⟩
+      refine ⟨⟨h1, h2, by linarith only [h4], by linarith only [h3]⟩, by nlinarith only [h5]⟩
   have : ContractibleSpace ↥(planarBox x₁ x₂ (-y₂) (-y₁) ∩ holeOut c 0) :=
-    contractibleSpace_planarBox_inter_holeOut (by linarith)
+    contractibleSpace_planarBox_inter_holeOut (by linarith only [hy₂])
       (by rcases hw with hw | hw
-          · exact Or.inl (by linarith)
-          · exact Or.inr (by nlinarith))
+          · exact Or.inl (by linarith only [hw])
+          · exact Or.inr (by nlinarith only [hw]))
       (nonempty_of_mem_iff _ h hne)
   exact contractibleSpace_of_mem_iff _ h
 
@@ -411,7 +414,8 @@ theorem contractibleSpace_planarBox_inter_holeOut_right {c x₁ x₂ y₁ y₂ :
     change _ ↔ swapReIm z ∈ _
     simp only [planarBox, holeOut, mem_inter_iff, mem_ofPred_eq, swapReIm_re, swapReIm_im]
     constructor <;> rintro ⟨⟨h1, h2, h3, h4⟩, h5⟩ <;>
-      refine ⟨⟨by assumption, by assumption, by assumption, by assumption⟩, by nlinarith⟩
+      refine ⟨⟨by assumption, by assumption, by assumption, by assumption⟩,
+        by nlinarith only [h5]⟩
   have : ContractibleSpace ↥(planarBox y₁ y₂ x₁ x₂ ∩ holeOut 0 c) :=
     contractibleSpace_planarBox_inter_holeOut hx₁ hw (nonempty_of_mem_iff _ h hne)
   exact contractibleSpace_of_mem_iff _ h
@@ -425,9 +429,9 @@ theorem contractibleSpace_planarBox_inter_holeOut_left {c x₁ x₂ y₁ y₂ : 
     intro z
     simp only [planarBox, holeOut, mem_inter_iff, mem_ofPred_eq, reflectAt_re, reflectAt_im]
     constructor <;> rintro ⟨⟨h1, h2, h3, h4⟩, h5⟩ <;>
-      refine ⟨⟨by linarith, by linarith, h3, h4⟩, by nlinarith⟩
+      refine ⟨⟨by linarith only [h2], by linarith only [h1], h3, h4⟩, by nlinarith only [h5]⟩
   have : ContractibleSpace ↥(planarBox (2 * c - x₂) (2 * c - x₁) y₁ y₂ ∩ holeOut c 0) :=
-    contractibleSpace_planarBox_inter_holeOut_right (by linarith)
+    contractibleSpace_planarBox_inter_holeOut_right (by linarith only [hx₂])
       (by rcases hw with hw | hw
           · exact Or.inl (by linarith)
           · exact Or.inr (by nlinarith))
@@ -444,9 +448,9 @@ theorem mem_holeOut_iff (c : ℝ) (z : ℂ) : z ∈ holeOut c 0 ↔ 1 / 2 ≤ �
   have h0 := norm_nonneg (z - c)
   constructor
   · intro h1
-    nlinarith
+    nlinarith only [h1, h0]
   · intro h1
-    nlinarith
+    nlinarith only [h1, h0]
 
 theorem planarModel_two : planarModel 2 = Metric.closedBall (0 : ℂ) 3 ∩ holeOut 0 0 := by
   ext z
@@ -503,63 +507,63 @@ private theorem contractibleSpace_box_aux {h : ℝ} (hh : 0 < h) (hh8 : h ≤ 1 
   rcases le_or_gt 0 j with hj | hj
   · refine contractibleSpace_planarBox_inter_holeOut ?_ ?_ hne
     · have : (0 : ℝ) ≤ j := by exact_mod_cast hj
-      nlinarith
+      nlinarith only [this, hh]
     · rcases le_or_gt (N - 1) j with hj' | hj'
       · left
         have : (N : ℝ) - 1 ≤ j := by exact_mod_cast hj'
-        nlinarith
+        nlinarith only [this, hN', hh]
       · right
         have h1 : (j : ℝ) ≤ N - 2 := by
           have : j ≤ N - 2 := by omega
           exact_mod_cast this
         have h0 : (0 : ℝ) ≤ j := by exact_mod_cast hj
         have h2 := sq_le_of_mem (y := (j + 3 / 4) * h + h - 0) (A := 1 / 2 - h / 4)
-          (by nlinarith) (by nlinarith)
+          (by nlinarith only [h0, hh]) (by nlinarith only [h1, hN', hh])
         nlinarith
   rcases le_or_gt j (-2) with hj2 | hj2
   · refine contractibleSpace_planarBox_inter_holeOut_below ?_ ?_ hne
     · have : (j : ℝ) ≤ -2 := by exact_mod_cast hj2
-      nlinarith
+      nlinarith only [this, hh]
     · rcases le_or_gt j (-N - 1) with hj' | hj'
       · left
         have : (j : ℝ) ≤ -N - 1 := by exact_mod_cast hj'
-        nlinarith
+        nlinarith only [this, hN', hh]
       · right
         have h1 : (-N : ℝ) ≤ j := by
           have : -N ≤ j := by omega
           exact_mod_cast this
         have h0 : (j : ℝ) ≤ -2 := by exact_mod_cast hj2
         have h2 := sq_le_of_mem (y := -((j + 3 / 4) * h - h / 2)) (A := 1 / 2 - h / 4)
-          (by nlinarith) (by nlinarith)
+          (by nlinarith only [h0, hh]) (by nlinarith only [h1, hN', hh])
         nlinarith
   have hjm : j = -1 := by omega
   subst hjm
   rcases le_or_gt g i with hi | hi
   · refine contractibleSpace_planarBox_inter_holeOut_right ?_ ?_ hne
     · have : (g : ℝ) ≤ i := by exact_mod_cast hi
-      nlinarith
+      nlinarith only [this, hh]
     · rcases le_or_gt (g + N) i with hi' | hi'
       · left
         have : (g : ℝ) + N ≤ i := by exact_mod_cast hi'
-        nlinarith
+        nlinarith only [this, hN', hh]
       · right
         have h1 : (i : ℝ) ≤ g + N - 1 := by
           have : i ≤ g + N - 1 := by omega
           exact_mod_cast this
         have h0 : (g : ℝ) ≤ i := by exact_mod_cast hi
         have h2 := sq_le_of_mem (y := (i + 3 / 4) * h - g * h) (A := 1 / 2 - h / 4)
-          (by nlinarith) (by nlinarith)
+          (by nlinarith only [h0, hh]) (by nlinarith only [h1, hN', hh])
         push_cast
         nlinarith
   · refine contractibleSpace_planarBox_inter_holeOut_left ?_ ?_ hne
     · have : (i : ℝ) ≤ g - 1 := by
         have : i ≤ g - 1 := by omega
         exact_mod_cast this
-      nlinarith
+      nlinarith only [this, hh]
     · rcases le_or_gt i (g - N - 1) with hi' | hi'
       · left
         have : (i : ℝ) ≤ g - N - 1 := by exact_mod_cast hi'
-        nlinarith
+        nlinarith only [this, hN', hh]
       · right
         have h1 : (g : ℝ) - N ≤ i := by
           have : g - N ≤ i := by omega
@@ -568,7 +572,7 @@ private theorem contractibleSpace_box_aux {h : ℝ} (hh : 0 < h) (hh8 : h ≤ 1 
           have : i ≤ g - 1 := by omega
           exact_mod_cast this
         have h2 := sq_le_of_mem (y := g * h - ((i + 3 / 4) * h - h / 2)) (A := 1 / 2 - h / 4)
-          (by nlinarith) (by nlinarith)
+          (by nlinarith only [h0, hh]) (by nlinarith only [h1, hN', hh])
         push_cast
         nlinarith
 
@@ -616,9 +620,9 @@ theorem norm_sub_lt_of_mem_gridBox {n : ℕ} (hn : 0 < n) {i j : ℤ} {z w : ℂ
   calc ‖z - w‖ ≤ |(z - w).re| + |(z - w).im| := Complex.norm_le_abs_re_add_abs_im _
     _ < gridH n / 2 + 3 * gridH n / 2 := by
         rw [Complex.sub_re, Complex.sub_im]
-        exact add_lt_add (abs_lt.mpr ⟨by linarith, by linarith⟩)
-          (abs_lt.mpr ⟨by linarith, by linarith⟩)
-    _ ≤ 1 / 4 := by linarith
+        exact add_lt_add (abs_lt.mpr ⟨by linarith only [hz1, hw2], by linarith only [hz2, hw1]⟩)
+          (abs_lt.mpr ⟨by linarith only [hz3, hw4], by linarith only [hz4, hw3]⟩)
+    _ ≤ 1 / 4 := by linarith only [hh8]
 
 theorem gridBox_inter_eq_of_hole {n : ℕ} (hn : 0 < n) {i j : ℤ} {γ : ℝ} {T : Set ℂ}
     (hT : ∀ z : ℂ, ‖z - γ‖ < 1 → z ∈ T) {p : ℂ} (hp : p ∈ gridBox n i j)
@@ -701,7 +705,7 @@ theorem contractibleSpace_gridBox_inter_planarModel {n : ℕ} (hn : 0 < n) {k : 
       have h1 := norm_le_of_norm_sub_lt hz
       rw [h0, abs_zero] at h1
       rw [Metric.mem_closedBall, dist_zero_right]
-      linarith
+      linarith only [h1]
     · rw [gridBox_inter_eq_of_not_hole hp] at hne ⊢
       exact contractibleSpace_gridBox_inter_ball hne
   · have he : planarModel 3 = (Metric.closedBall (0 : ℂ) 3 ∩
@@ -717,14 +721,14 @@ theorem contractibleSpace_gridBox_inter_planarModel {n : ℕ} (hn : 0 < n) {k : 
       · have h1 := norm_le_of_norm_sub_lt hz
         rw [h32, abs_of_pos (by norm_num)] at h1
         rw [Metric.mem_closedBall, dist_zero_right]
-        linarith
+        linarith only [h1]
       · rw [mem_holeOut_iff]
         have h1 := lt_norm_sub_of_norm_sub_lt
           (γ' := ((-((12 * n : ℕ) : ℤ) : ℤ) : ℝ) * gridH n) hz
         rw [h32, hm32] at h1
         rw [hm32]
         norm_num at h1 ⊢
-        linarith
+        linarith only [h1]
     rw [gridBox_inter_eq_of_not_hole hp] at hne ⊢
     by_cases hq : ∃ p ∈ gridBox n i j,
         ‖p - ((((-((12 * n : ℕ) : ℤ) : ℤ)) * gridH n : ℝ) : ℂ)‖ < 1 / 2
@@ -732,7 +736,7 @@ theorem contractibleSpace_gridBox_inter_planarModel {n : ℕ} (hn : 0 < n) {k : 
       have h1 := norm_le_of_norm_sub_lt hz
       rw [hm32, abs_of_neg (by norm_num)] at h1
       rw [Metric.mem_closedBall, dist_zero_right]
-      linarith
+      linarith only [h1]
     rw [gridBox_inter_eq_of_not_hole hq] at hne ⊢
     exact contractibleSpace_gridBox_inter_ball hne
 
@@ -844,17 +848,18 @@ theorem hSliceGood_stripPiece_ball {a b L R x₀ : ℝ} (hx₀ : x₀ ∈ Ioo L 
     have h2 := sq_convex_comb_le (u := z.re) (v := x₀) ht
     obtain ⟨hz1, hz2, -, -⟩ := hz.1
     rw [ofReal_add_mem_closedBall_iff]
-    have h3 : z.im ^ 2 ≤ 1 / 4 := by nlinarith
+    have h3 : z.im ^ 2 ≤ 1 / 4 := by nlinarith only [hz1, hz2, ha, hb]
     rcases le_total (z.re ^ 2) (x₀ ^ 2) with h | h
     · rw [max_eq_right h] at h2
-      linarith
+      linarith only [h2, h3, hx₀']
     · rw [max_eq_left h] at h2
-      linarith
+      linarith only [h1, h2]
   · obtain ⟨hz1, hz2, -, -⟩ := hz.1
     have hy := convex_comb_mem_Ioo ht ⟨hz1, hz2⟩ hy₀
     rw [ofReal_add_mem_closedBall_iff]
-    have h3 : ((1 - t) * z.im + t * y₀) ^ 2 ≤ 1 / 4 := by nlinarith [hy.1, hy.2]
-    linarith
+    have h3 : ((1 - t) * z.im + t * y₀) ^ 2 ≤ 1 / 4 := by
+      nlinarith only [hy.1, hy.2, ha, hb]
+    linarith only [h3, hx₀']
 
 theorem hSliceGood_stripPiece_holeOut {a b L R x₀ γ : ℝ} (hx₀ : x₀ ∈ Ioo L R)
     (hγ : γ ≤ L ∨ R ≤ γ) (hx₀γ : 1 / 4 ≤ (x₀ - γ) ^ 2) :
@@ -867,16 +872,16 @@ theorem hSliceGood_stripPiece_holeOut {a b L R x₀ γ : ℝ} (hx₀ : x₀ ∈ 
     rw [ofReal_add_mem_holeOut_iff]
     have hs : (0 ≤ z.re - γ ∧ 0 ≤ x₀ - γ) ∨ (z.re - γ ≤ 0 ∧ x₀ - γ ≤ 0) := by
       rcases hγ with h | h
-      · exact Or.inl ⟨by linarith, by linarith [hx₀.1]⟩
-      · exact Or.inr ⟨by linarith, by linarith [hx₀.2]⟩
+      · exact Or.inl ⟨by linarith only [hz3, h], by linarith only [hx₀.1, h]⟩
+      · exact Or.inr ⟨by linarith only [hz4, h], by linarith only [hx₀.2, h]⟩
     have h1 := min_sq_le_sq_convex_comb ht hs
     have h2 : (1 - t) * (z.re - γ) + t * (x₀ - γ) = (1 - t) * z.re + t * x₀ - γ := by ring
     rw [h2] at h1
     rcases le_total ((z.re - γ) ^ 2) ((x₀ - γ) ^ 2) with h | h
     · rw [min_eq_left h] at h1
-      linarith
+      linarith only [h1, hz5]
     · rw [min_eq_right h] at h1
-      nlinarith [sq_nonneg (z.im - 0)]
+      nlinarith only [h1, hx₀γ, sq_nonneg (z.im - 0)]
   · rw [ofReal_add_mem_holeOut_iff]
     nlinarith [sq_nonneg ((1 - t) * z.im + t * y₀ - 0)]
 
@@ -938,14 +943,14 @@ theorem planarSweep_step {ε : B → ℂ} (hε : _root_.Topology.IsEmbedding ε)
       by_contra hlt
       exact hyT ⟨hyS.1, by linarith, by linarith [hyS.2.out]⟩
     filter_upwards [(isOpen_lt hℓε continuous_const).mem_nhds
-      (show ℓ (ε y) < c - 2 * (h / 2) / 3 by linarith)] with y' hy'
+      (show ℓ (ε y) < c - 2 * (h / 2) / 3 by linarith only [hy, hh])] with y' hy'
     exact discSweepCutoff_eq_zero hh2 (le_of_lt hy')
   · intro y hyT hyS
     have hy : c ≤ ℓ (ε y) := by
       by_contra hlt
       exact hyS ⟨hyT.1, not_le.mp hlt⟩
     filter_upwards [(isOpen_lt continuous_const hℓε).mem_nhds
-      (show c - (h / 2) / 3 < ℓ (ε y) by linarith)] with y' hy'
+      (show c - (h / 2) / 3 < ℓ (ε y) by linarith only [hy, hh])] with y' hy'
     exact discSweepCutoff_eq_one hh2 (le_of_lt hy')
 
 end Sweep
@@ -997,7 +1002,7 @@ theorem planarSweep_line {ε : B → ℂ} (hε : _root_.Topology.IsEmbedding ε)
     rintro -
     have h1 := (abs_lt.mp (hR y)).2
     have h2 : R - c₀ ≤ N * h := (div_le_iff₀ hh).mp hN
-    linarith
+    linarith only [h1, h2]
   rw [← he]
   exact hk N
 
@@ -1018,8 +1023,8 @@ theorem isSimplyConnected_preimage_of_contractible {ε : B → ℂ}
   have h3 : ContractibleSpace ↥(ε '' (ε ⁻¹' T)) := by
     rw [h1]
     exact hT h2
-  have : ContractibleSpace ↥(ε ⁻¹' T) := (hε.homeomorphImage (ε ⁻¹' T)).contractibleSpace
-  exact inferInstanceAs (SimplyConnectedSpace ↥(ε ⁻¹' T))
+  haveI : ContractibleSpace ↥(ε ⁻¹' T) := (hε.homeomorphImage (ε ⁻¹' T)).contractibleSpace
+  exact SimplyConnectedSpace.ofContractible ↥(ε ⁻¹' T)
 
 theorem exists_lebesgue_good [CompactSpace B] {ε : B → ℂ} (hε : _root_.Topology.IsEmbedding ε)
     (Good : Set B → Prop) (hmono : ∀ V W : Set B, IsOpen W → W ⊆ V → Good V → Good W)
@@ -1122,7 +1127,7 @@ theorem gridStrip_decomp {B : Type*} [TopologicalSpace B] {ε : B → ℂ}
       ∃ i : Fin 1, (![-4] : Fin 1 → ℝ) i < z.re ∧ z.re < (![4] : Fin 1 → ℝ) i := by
     intro z hz _ _
     have h := abs_le.mp (abs_re_le_three_of_mem_planarModel hz)
-    exact ⟨0, by simp; linarith, by simp; linarith⟩
+    exact ⟨0, by simp; linarith only [h], by simp; linarith only [h]⟩
   have hdisj1 : ∀ i j : Fin 1, i ≠ j →
       (![4] : Fin 1 → ℝ) i ≤ (![-4] : Fin 1 → ℝ) j ∨ (![4] : Fin 1 → ℝ) j ≤ (![-4] : Fin 1 → ℝ) i :=
     fun i j hij => absurd (Subsingleton.elim i j) hij
@@ -1151,11 +1156,11 @@ theorem gridStrip_decomp {B : Type*} [TopologicalSpace B] {ε : B → ℂ}
     simp only [gridPt] at h1 h2
     rcases hfar with hJ | hJ
     · have : (J : ℝ) ≤ -N - 1 := by exact_mod_cast hJ
-      rw [abs_of_neg (by nlinarith)]
-      nlinarith
+      rw [abs_of_neg (by nlinarith only [h1, h2, this, hN, hh])]
+      nlinarith only [h1, h2, this, hN, hh]
     · have : (N : ℝ) ≤ J := by exact_mod_cast hJ
-      rw [abs_of_pos (by nlinarith)]
-      nlinarith
+      rw [abs_of_pos (by nlinarith only [h1, h2, this, hN, hh])]
+      nlinarith only [h1, h2, this, hN, hh]
   push Not at hfar
   obtain ⟨hJ1, hJ2⟩ := hfar
   have hJ1' : (-N : ℝ) ≤ J := by
@@ -1183,10 +1188,10 @@ theorem gridStrip_decomp {B : Type*} [TopologicalSpace B] {ε : B → ℂ}
       have hre : z.re ≠ 0 := by
         intro h0
         rw [h0] at h3
-        nlinarith
+        nlinarith only [h3, h1, h2, hlo, hhi]
       rcases lt_or_gt_of_ne hre with h4 | h4
-      · exact ⟨0, by simp; linarith, by simp; linarith⟩
-      · exact ⟨1, by simp; linarith, by simp; linarith⟩
+      · exact ⟨0, by simp; linarith only [h.1, h4], by simp; linarith only [h.1, h4]⟩
+      · exact ⟨1, by simp; linarith only [h.2, h4], by simp; linarith only [h.2, h4]⟩
     · intro i hne
       have hse : ∀ T : Set ℂ, T ∩ planarModel 2 =
           (T ∩ Metric.closedBall (0 : ℂ) 3) ∩ (T ∩ holeOut 0 0) := by
@@ -1211,16 +1216,16 @@ theorem gridStrip_decomp {B : Type*} [TopologicalSpace B] {ε : B → ℂ}
       have hre1 : z.re ≠ 3 / 2 := by
         intro h0
         rw [h0] at h3
-        nlinarith
+        nlinarith only [h3, h1, h2, hlo, hhi]
       have hre2 : z.re ≠ -(3 / 2) := by
         intro h0
         rw [h0] at h4
-        nlinarith
+        nlinarith only [h4, h1, h2, hlo, hhi]
       rcases lt_or_gt_of_ne hre2 with h5 | h5
-      · exact ⟨0, by simp; linarith, by simp; linarith⟩
+      · exact ⟨0, by simp; linarith only [h.1, h5], by simp; linarith only [h.1, h5]⟩
       rcases lt_or_gt_of_ne hre1 with h6 | h6
-      · exact ⟨1, by simp; linarith, by simp; linarith⟩
-      · exact ⟨2, by simp; linarith, by simp; linarith⟩
+      · exact ⟨1, by simp; linarith only [h5, h6], by simp; linarith only [h5, h6]⟩
+      · exact ⟨2, by simp; linarith only [h.2, h6], by simp; linarith only [h.2, h6]⟩
     · intro i hne
       have hse : ∀ T : Set ℂ, T ∩ planarModel 3 = ((T ∩ Metric.closedBall (0 : ℂ) 3) ∩
           (T ∩ holeOut (3 / 2) 0)) ∩ (T ∩ holeOut (-(3 / 2)) 0) := by

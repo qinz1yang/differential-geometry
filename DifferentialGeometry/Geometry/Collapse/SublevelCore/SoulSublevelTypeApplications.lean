@@ -82,8 +82,8 @@ theorem lc38_noncompact_distance_ball_homeomorph (g : SmoothRiemannianMetric I M
       ∀ z, ((h z : M) ∈ Metric.sphere p ρ ↔ ‖z.1.2‖ = 1) ∧
         ((h z : M) ∈ Metric.ball p ρ ↔ ‖z.1.2‖ < 1) := by
   obtain ⟨f, hf, hr, hle, heq, -, Hs, -, -, -, -, hΦ⟩ :=
-    lc38_noncompact_sublevel_diffeomorph g hEnorm (by linarith) he hclose hlip hW hCW hηW hgrad
-      j eN hdisc hDN hAD hDb hdef hd hE hρ
+    lc38_noncompact_sublevel_diffeomorph g hEnorm (lt_trans hε (by norm_num)) he hclose hlip hW
+      hCW hηW hgrad j eN hdisc hDN hAD hDb hdef hd hE hρ
   let I' := I.transContinuousLinearEquiv
     (ContinuousLinearEquiv.ofFinrankEq (hE.trans (Module.finrank_fin_fun ℝ).symm) :
       E ≃L[ℝ] MorseModel (m + 1))
@@ -127,17 +127,13 @@ theorem lc38_noncompact_distance_ball_homeomorph (g : SmoothRiemannianMetric I M
       normClosedDiscBundle_boundary_iff (IB := IB) hd 1 one_pos z
     exact (heq _).symm.trans (hb.symm.trans
       (((Φ.isLocalDiffeomorph z).isBoundaryPoint_iff (by simp)).symm.trans hz))
-  have himg : ∀ (T : Set M) (z : {z : TotalSpace F V // ‖z.2‖ ≤ 1}),
-      G 1 (Φ z : M) ∈ G 1 '' T ↔ (Φ z : M) ∈ T := fun T z =>
-    (G 1).injective.mem_set_image
   refine ⟨h, fun z => ⟨?_, ?_⟩⟩
-  · change G 1 (Φ z : M) ∈ Metric.sphere p ρ ↔ _
-    rw [← hGsph, himg]
-    exact hbd z
-  · change G 1 (Φ z : M) ∈ Metric.ball p ρ ↔ _
-    rw [← hGb, himg]
+  · exact (Set.ext_iff.mp hGsph (G 1 (Φ z : M))).symm.trans
+      (((G 1).injective.mem_set_image).trans (hbd z))
+  · have hle1 : η (Φ z : M) ≤ ρ := (hle _).1 (Φ z).2
+    refine (Set.ext_iff.mp hGb (G 1 (Φ z : M))).symm.trans
+      (((G 1).injective.mem_set_image).trans ?_)
     change η (Φ z : M) < ρ ↔ ‖z.1.2‖ < 1
-    have hle1 : η (Φ z : M) ≤ ρ := (hle _).1 (Φ z).2
     rw [lt_iff_le_and_ne, lt_iff_le_and_ne]
     exact ⟨fun h' => ⟨z.2, fun h1 => h'.2 ((hbd z).2 h1)⟩,
       fun h' => ⟨hle1, fun h1 => h'.2 ((hbd z).1 h1)⟩⟩

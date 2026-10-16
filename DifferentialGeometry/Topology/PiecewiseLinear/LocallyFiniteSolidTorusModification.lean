@@ -105,29 +105,15 @@ theorem CompactCoreExhaustion.exists_supportedSolidTorusPLHomeomorphSystem
     Nonempty (SupportedSolidTorusPLHomeomorphSystem D) := by
   have hopen (i : ℕ) : IsOpen (interior (D.core (i + 1)) \ D.core i) :=
     isOpen_interior.sdiff (D.isCompact_core i).isClosed
-  have htorus (i : ℕ) :
-      ∃ (N : Geometry.SimplicialComplex ℝ E) (f : (Fin 3 → ℝ) × ℝ → E),
-        N.faces.Finite ∧ IsCombinatorialManifoldWithBoundary 3 N ∧
-        N.space ⊆ interior (D.core (i + 1)) \ D.core i ∧
-        (interior N.space).Nonempty ∧ IsTopologicalSolidTorus N.space ∧
-        IsCylindricalDiagram f (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) N.space ∧
-        ∀ x ∈ Convexity.StdSimplex.coordinateSet ℝ (Fin 3), f (x, 0) = f (x, 1) :=
+  have htorus := fun i =>
     exists_parametrized_solid_torus_complex_subset_open hdim (hopen i) (hstrict i)
   choose N f hNfin hNman hNshell hNint hNsolid hf hends using htorus
   choose p hp using hNint
-  have hmove (i : ℕ) :
-      ∃ (C : Set E) (h : E ≃ₜ E),
-        IsCompact C ∧ C ⊆ interior (N i).space \ D.core i ∧
-        IsPL 3 3 h ∧ IsPL 3 3 h.symm ∧ h (p i) ≠ p i ∧
-        EqOn h id Cᶜ := by
-    have hpD : p i ∉ D.core i :=
-      (hNshell i (interior_subset (hp i))).2
-    obtain ⟨C, h, hC, hCU, hh, hh', hne, hfix, -, -, -⟩ :=
-      exists_isPL_homeomorph_moves_point_dist_lt_eqOn (n := 3) (by omega)
-        (D.isCompact_core i).isClosed isOpen_interior (hp i) hpD
-        (by norm_num : (0 : ℝ) < 1)
-    exact ⟨C, h, hC, hCU, hh, hh', hne, hfix⟩
-  choose C h hC hCU hh hh' hne hfix using hmove
+  have hmove := fun i =>
+    exists_isPL_homeomorph_moves_point_dist_lt_eqOn (n := 3) (by norm_num)
+      (D.isCompact_core i).isClosed isOpen_interior (hp i)
+      ((hNshell i (interior_subset (hp i))).2) (by norm_num : (0 : ℝ) < 1)
+  choose C h hC hCU hh hh' hne hfix _hfixF _hfixU _hdist using hmove
   let S : SupportedSolidTorusPLHomeomorphSystem D :=
     { support := C
       point := p

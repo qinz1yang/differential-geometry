@@ -24,7 +24,7 @@ def regularSphereFamilyChange
     (ha : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) 1 a)
     (Γ : regularSphereFamily e (he.of_le (by exact_mod_cast le_top))) :
     regularSphereFamily a ha := by
-  let he₁ := he.of_le (show (1 : ℕ∞ω) ≤ ∞ by exact_mod_cast le_top)
+  let he₁ := he.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)
   let : TopologicalSpace (regularContractibleLoop E M) := regularContractibleLoopTopology e he₁
   let : TopologicalSpace (regularLoop E M) := regularLoopTopology e he₁
   have hΓ := (continuous_regularContractibleLoop_iff e he₁ (fun k => Γ k)).mp Γ.continuous

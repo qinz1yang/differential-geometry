@@ -32,7 +32,8 @@ theorem constantHeatResponse_toFun (g : SmoothRiemannianMetric I M)
     (m T c : ℝ) {t : ℝ} (ht : t ∈ Set.Icc 0 T) :
     (constantHeatResponse g m T c).toFun t =
       t • ccTensorToHs g 0 m (scalarCc g ⟨fun _ => c, contMDiff_const⟩) := by
-  rw [constantHeatResponse, timeH1.toFun_mk_const _ _ ht, zero_add]
+  rw [constantHeatResponse]
+  exact (timeH1.toFun_mk_const 0 _ ht).trans (zero_add _)
 
 theorem constantHeatResponse_trace0 (g : SmoothRiemannianMetric I M) (m T c : ℝ) :
     timeH1.trace0 _ T (constantHeatResponse g m T c) = 0 := rfl
@@ -58,8 +59,7 @@ theorem constantHeatResponseField_laplacian
   rw [timeScaleLaplacian,constantHeatResponseField, constantHeatResponse,
     timeH1.compLpL_toFunL2_mk_const, map_zero,
     tensorScaleLaplacian_ccTensorToHs_scalarCc_const, TimeSobolev.const_zero]
-  change timeH1.toTimeL2 _ T (0 : timeH1 (TensorHs g 0 0 m) T) = 0
-  exact map_zero _
+  exact map_zero (timeH1.toTimeL2 (TensorHs g 0 0 m) T)
 
 theorem constantHeatResponse_equation
     (g : SmoothRiemannianMetric I M) (m T c : ℝ) :

@@ -16,19 +16,18 @@ open DifferentialGeometry.Topology
 namespace GC.Geometry.SphericalCyclic
 
 theorem spherical_involution_unique (G : SphericalSpaceFormGroup) (γ δ : G.group)
-    (hγ : γ ≠ 1) (hγ2 : γ ^ 2 = 1) (hδ : δ ≠ 1) (hδ2 : δ ^ 2 = 1) : γ = δ := by
-  apply Subtype.ext
-  exact (free_involution_eq_neg G γ hγ hγ2).trans
-    (free_involution_eq_neg G δ hδ hδ2).symm
+    (hγ : γ ≠ 1) (hγ2 : γ ^ 2 = 1) (hδ : δ ≠ 1) (hδ2 : δ ^ 2 = 1) : γ = δ :=
+  Subtype.ext ((free_involution_eq_neg G γ hγ hγ2).trans
+    (free_involution_eq_neg G δ hδ hδ2).symm)
 
 theorem sphericalAntipodal_mem_of_even (G : SphericalSpaceFormGroup)
     (hcard : Even (Nat.card G.group)) : LinearIsometryEquiv.neg ℝ ∈ G.group := by
-  let instPrimeTwo : Fact (Nat.Prime 2) := ⟨by decide⟩
+  let instPrimeTwo : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   obtain ⟨γ, hγ⟩ := exists_prime_orderOf_dvd_card' 2 (even_iff_two_dvd.mp hcard)
   have hn : γ ≠ 1 := by
-    intro he
-    simp only [he, orderOf_one] at hγ
-    norm_num at hγ
+    rintro rfl
+    rw [orderOf_one] at hγ
+    exact absurd hγ (by decide)
   have hpow : γ ^ 2 = 1 := by
     rw [← hγ]
     exact pow_orderOf_eq_one γ

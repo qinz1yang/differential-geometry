@@ -270,7 +270,7 @@ theorem hflowNRay_of_NJ_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
   have hsmall' (i : ℕ) : hasSmallParabolicCurvature
       (F.tower.history (idx' i)).toHistory (t' i) (p' i) (r' i) := hsmall (φ (ind i))
   have ht' (i : ℕ) : 0 < (t' i : ℝ) :=
-    (mul_nonneg (by norm_num) (sq_nonneg (r' i))).trans_lt (htime' i)
+    (mul_nonneg zero_le_two (sq_nonneg (r' i))).trans_lt (htime' i)
   have hmono : StrictMono (fun i => φ (ind i)) := hφ.comp hind
   have htlim' : Tendsto (fun i => (t' i : ℝ)) atTop atTop := htlim.comp hmono.tendsto_atTop
   have hratio' : Tendsto (fun i => r' i / Real.sqrt (t' i : ℝ)) atTop (𝓝 0) :=
@@ -279,16 +279,18 @@ theorem hflowNRay_of_NJ_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
     S F hTower Hbase hHb idx' t' anchor' r' Q' ht' (fun i => (hsmall' i).1)
     hQ' hscaleDiv hratio' f hf Pl maps0 M hcanonical
   let Awork : ℝ := 4 * A + 4
-  have hAwork : 0 < Awork := by dsimp only [Awork]; positivity
+  have hAwork : 0 < Awork := by dsimp only [Awork]; linarith only [hA]
   have hAAwork : A ≤ Awork := by dsimp only [Awork]; linarith only [hA]
   have hvol' (i : ℕ) : ENNReal.ofReal (Awork⁻¹ * r' i ^ 3) ≤
       ballVolume (metric i) (p' i) (r' i) :=
     seed_volume_of_parameter_le_CXSP (hsmall' i) hA hAAwork (hvol (φ (ind i)))
   have hsqrt : 2 ≤ Real.sqrt Hbase := by
-    nlinarith only [Real.sq_sqrt hHb.le, Real.sqrt_nonneg Hbase, hHbase]
+    calc
+      (2 : ℝ) = Real.sqrt (2 ^ 2) := (Real.sqrt_sq (by norm_num)).symm
+      _ ≤ Real.sqrt Hbase := Real.sqrt_le_sqrt (by linarith only [hHbase])
   have hrhoDiv : (rho + 1) / Real.sqrt Hbase ≤ A + 1 := by
     apply (div_le_iff₀ (Real.sqrt_pos.mpr hHb)).mpr
-    nlinarith only [hrhoBound, hsqrt]
+    linarith only [hrhoBound, hsqrt]
   have hfit : A + (rho + 1) / Real.sqrt Hbase < Awork := by
     dsimp only [Awork]
     linarith only [hrhoDiv, hA]

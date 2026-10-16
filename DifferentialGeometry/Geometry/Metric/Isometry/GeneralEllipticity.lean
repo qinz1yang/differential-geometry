@@ -48,7 +48,7 @@ private theorem first_jet_bound_of_ellipticity (lam capLam : ℝ)
   have hquad := (hlower (L v)).trans ((hiso v).trans_le (hupper v))
   apply le_of_sq_le_sq ?_ (mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _))
   rw [mul_pow, Real.sq_sqrt hratio, div_mul_eq_mul_div, le_div_iff₀ hlam]
-  nlinarith
+  nlinarith only [hquad]
 
 omit finiteE in
 private theorem scaled_metric_jet_bound (c A D : ℝ) (hc : 0 ≤ c)
@@ -57,11 +57,13 @@ private theorem scaled_metric_jet_bound (c A D : ℝ) (hc : 0 ≤ c)
     (hB : ContDiffOn ℝ ∞ B U) {q : ℕ} (hq : 1 ≤ q)
     (hbound : ∀ x ∈ U, ‖iteratedFDeriv ℝ q B x‖ ≤ A) {x : E} (hx : x ∈ U) :
     ‖iteratedFDeriv ℝ q (fun y => c • B y) x‖ ≤ D ^ q := by
-  rw [iteratedFDeriv_const_smul_apply'
-    (((hB x hx).contDiffAt (hU.mem_nhds hx)).of_le (by exact WithTop.coe_le_coe.mpr le_top)),
-    norm_smul, Real.norm_eq_abs, abs_of_nonneg hc]
+  have hsmul : iteratedFDeriv ℝ q (fun y => c • B y) x
+      = c • iteratedFDeriv ℝ q B x :=
+    iteratedFDeriv_const_smul_apply'
+      (((hB x hx).contDiffAt (hU.mem_nhds hx)).of_le (by exact WithTop.coe_le_coe.mpr le_top))
+  rw [hsmul, norm_smul, Real.norm_eq_abs, abs_of_nonneg hc]
   exact ((mul_le_mul_of_nonneg_left (hbound x hx) hc).trans hAD).trans
-    (le_self_pow₀ hD (by omega))
+    (le_self_pow₀ hD (Nat.one_le_iff_ne_zero.mp hq))
 
 theorem exists_transition_jet_bound_of_ellipticity (K : ℕ) (lam capLam A : ℝ)
     (hlam : 0 < lam) (hlamcapLam : lam ≤ capLam) :
@@ -82,7 +84,7 @@ theorem exists_transition_jet_bound_of_ellipticity (K : ℕ) (lam capLam A : ℝ
   let c : ℝ := 1 / (2 * lam)
   let D : ℝ := max 1 (c * |A|)
   let R : ℝ := Real.sqrt (capLam / lam)
-  have hc : 0 < c := by dsimp [c]; positivity
+  have hc : 0 < c := by dsimp [c]; exact div_pos one_pos (mul_pos two_pos hlam)
   have hclam : c * lam = 1 / 2 := by dsimp [c]; field_simp
   have hD : 1 ≤ D := le_max_left _ _
   have hAD : c * A ≤ D :=
@@ -131,25 +133,16 @@ theorem exists_transition_jet_bound_of_ellipticity (K : ℕ) (lam capLam A : ℝ
     induction n with
     | zero =>
       intro hn j hj hjn
-      have hj1 : j = 1 := by omega
+      have hj1 : j = 1 := Nat.le_antisymm hjn hj
       subst j
       exact hfirst.trans (le_max_right _ _)
     | succ n ih =>
       intro hn j hj hjn
       by_cases hprev : j ≤ n + 1
-      · exact (ih (by omega) j hj hprev).trans (le_max_left _ _)
-      · have hjnext : j = n + 2 := by omega
+      · exact (ih (Nat.le_of_succ_le hn) j hj hprev).trans (le_max_left _ _)
+      · have hjnext : j = n + 2 :=
+          Nat.le_antisymm hjn (Nat.succ_le_of_lt (Nat.lt_of_not_le hprev))
         subst j
-        have hsecond := isom_second_on B C (τ i) U V hU hV
-          (hB.of_le (by exact WithTop.coe_le_coe.mpr le_top))
-          (hC.of_le (by exact WithTop.coe_le_coe.mpr le_top))
-          ((hτ i).of_le (by exact WithTop.coe_le_coe.mpr le_top)) (hmap i) hScaledIso
-          hCsymm hBLower hCLower
-        have heq : fderiv ℝ (fderiv ℝ (τ i)) =ᶠ[𝓝 x] fun y =>
-            postBilin (fderiv ℝ (τ i) y) (raisedKoszulOp (B y) (fderiv ℝ B y)) -
-            preBilin (raisedKoszulOp (C (τ i y)) (fderiv ℝ C (τ i y))) (fderiv ℝ (τ i) y) := by
-          filter_upwards [hU.mem_nhds hx] with y hy
-          exact hsecond y hy
         have hnext := isom_next_le B C (τ i) x n D (ellipticJetEnvelope (E := E) D R n)
           (((hB x hx).contDiffAt (hU.mem_nhds hx)).of_le (by exact WithTop.coe_le_coe.mpr le_top))
           (((hC (τ i x) (hmap i hx)).contDiffAt (hV.mem_nhds (hmap i hx))).of_le
@@ -157,10 +150,17 @@ theorem exists_transition_jet_bound_of_ellipticity (K : ℕ) (lam capLam A : ℝ
           (((hτ i x hx).contDiffAt (hU.mem_nhds hx)).of_le (by exact WithTop.coe_le_coe.mpr le_top))
           (by filter_upwards [hU.mem_nhds hx] with y hy v; exact hBLower y hy v)
           (by filter_upwards [hV.mem_nhds (hmap i hx)] with y hy v; exact hCLower y hy v)
-          (fun q hq hqn => hDB q hq (by omega))
-          (fun q hq hqn => hDC q hq (by omega))
-          (fun q hq hqn => (ih (by omega) q hq hqn).trans
-            (le_self_pow₀ (one_le_ellipticJetEnvelope D R n) (by omega))) heq
+          (fun q hq hqn => hDB q hq (hqn.trans hn))
+          (fun q hq hqn => hDC q hq (hqn.trans hn))
+          (fun q hq hqn => (ih (Nat.le_of_succ_le hn) q hq hqn).trans
+            (le_self_pow₀ (one_le_ellipticJetEnvelope D R n) (Nat.one_le_iff_ne_zero.mp hq)))
+          (by
+            filter_upwards [hU.mem_nhds hx] with y hy
+            exact isom_second_on B C (τ i) U V hU hV
+              (hB.of_le (by exact WithTop.coe_le_coe.mpr le_top))
+              (hC.of_le (by exact WithTop.coe_le_coe.mpr le_top))
+              ((hτ i).of_le (by exact WithTop.coe_le_coe.mpr le_top)) (hmap i) hScaledIso
+              hCsymm hBLower hCLower y hy)
         exact hnext.trans (le_max_right _ _)
   exact hclaim K le_rfl r hr hrK
 
@@ -197,8 +197,9 @@ theorem exists_transition_cK_subseq_of_ellipticity (K : ℕ) (lam capLam : ℝ)
       exact hZ (τ i x) (hmap i (hSU hx))
     · refine ⟨M, ?_⟩
       intro i x hx
-      exact hbound i r (by omega) hr x (hSU hx)
-  obtain ⟨φ, τinf, hφ, hreg, hconv⟩ := exists_cP_subseq_on_of_le (K + 1) (by omega)
+      exact hbound i r (Nat.one_le_iff_ne_zero.mpr hr0) hr x (hSU hx)
+  obtain ⟨φ, τinf, hφ, hreg, hconv⟩ := exists_cP_subseq_on_of_le (K + 1)
+    (Nat.succ_le_succ (Nat.zero_le K))
     hU τ (fun i => (hτ i).of_le (by exact WithTop.coe_le_coe.mpr le_top)) hbdd
   exact ⟨φ, τinf, hφ, by simpa only [Nat.add_sub_cancel] using hreg,
     by simpa only [Nat.add_sub_cancel] using hconv⟩

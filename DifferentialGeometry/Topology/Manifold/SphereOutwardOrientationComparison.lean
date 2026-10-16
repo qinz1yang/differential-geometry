@@ -30,7 +30,7 @@ theorem sphereOutwardOrientation_euclidean (n : ℕ)
     (x : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) :
     sphereOutwardOrientation n (EuclideanSpace.basisFun (Fin (n + 1)) ℝ).toBasis.orientation x =
       DifferentialGeometry.sphereOutwardOrientation n x := by
-  let b := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+  let b : Basis (Fin n) ℝ (TangentSpace (𝓡 n) x) := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
   let f := ((((EuclideanSpace.basisFun (Fin (n + 1)) ℝ).toBasis.orientation).volumeForm.curryLeft
     (x : EuclideanSpace ℝ (Fin (n + 1)))).compLinearMap
     (mvfderiv (𝓡 n) ((↑) : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 →
@@ -44,15 +44,14 @@ theorem sphereOutwardOrientation_euclidean (n : ℕ)
   change rayOfNeZero ℝ f hf = if 0 < DifferentialGeometry.sphereOutwardDeterminant n x b then
     b.orientation else -b.orientation
   split_ifs with hpos
-  · change rayOfNeZero ℝ f hf = rayOfNeZero ℝ b.det b.det_ne_zero
+  · rw [Basis.orientation]
     apply (ray_eq_iff _ _).mpr
     rw [f.eq_smul_basis_det b]
-    exact (sameRay_smul_left_iff_of_ne b.det_ne_zero hfb0).mpr (hfb.symm ▸ hpos)
+    exact SameRay.sameRay_pos_smul_left b.det (by rw [hfb]; exact hpos)
   · rw [Basis.orientation, neg_rayOfNeZero]
     apply (ray_eq_iff _ _).mpr
     rw [f.eq_smul_basis_det b]
     apply (sameRay_neg_smul_left_iff_of_ne b.det_ne_zero hfb0).mpr
-    have hnonpos : f b ≤ 0 := le_of_not_gt (hfb.symm ▸ hpos)
-    exact lt_of_le_of_ne hnonpos hfb0
+    exact lt_of_le_of_ne (le_of_not_gt (by rw [hfb]; exact hpos)) hfb0
 
 end DifferentialGeometry.Topology

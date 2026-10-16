@@ -68,12 +68,12 @@ theorem eventually_circle_cutoff_closed_cover (hdim : Module.finrank ℝ E = 3) 
   have hpj' : (ρ j)⁻¹ * dist p j < 2 := by
     rw [inv_mul_lt_iff₀ hρj]
     rw [mem_ball] at hpj
-    linarith
+    simpa only [mul_comm] using hpj
   refine ⟨j, hj, ζ, hζ, hζ01, hζ1 p ?_ (h8 p hpj'), fun x hx => ?_⟩
   · change (ρ j)⁻¹ * dist p j < 200
-    linarith
+    exact lt_trans hpj' (by norm_num)
   · have hx' : (ρ j)⁻¹ * dist x j < 200 := (htsupp hx).1
     rw [inv_mul_lt_iff₀ hρj] at hx'
-    linarith
+    simpa only [mul_comm] using hx'
 
 end DifferentialGeometry.Geometry.Collapse

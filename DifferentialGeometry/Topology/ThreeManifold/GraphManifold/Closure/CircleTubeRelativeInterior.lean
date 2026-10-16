@@ -63,15 +63,16 @@ theorem fdc03_relInterior_circleTube_EFC (W : CompactCarrier.{u}) (R : CircleBun
   have hf : MDifferentiableAt W.model (𝓡 2) R.proj x₀ :=
     (R.proj_smooth x₀).mdifferentiableAt (by simp)
   obtain ⟨U, hU, hc₀U, hrel⟩ :=
-    DifferentialGeometry.Geometry.Collapse.EdgeDisk.fdc03_relInterior_of_wholeCornerTube_EFC hEB
+    DifferentialGeometry.Geometry.Collapse.EdgeDisk.fdc03_relInterior_of_wholeCornerTube_EFC
+      (I := W.model) (IB := 𝓡 2) (f := R.proj) (c₀ := c₀) (T := T) (h := res)
+      (Tb := Tb) (hb := hb) (x₀ := x₀) hEB
       R.proj.continuous hcl hop hc₀ hTb hhb hdesc hcen hx₀ hf hrank hN hfib
       (M₂ := Subtype.val ⁻¹' M₂) (Medge := Subtype.val ⁻¹' Medge) hsign
   refine ⟨U, hU, hc₀U, fun x hx => ⟨?_, ?_⟩⟩
-  · rw [relInterior_val_iff_EFC R.domain.isOpen (p := x)]
-    exact (hrel x hx).1
+  · exact (relInterior_val_iff_EFC R.domain.isOpen (p := x)).trans (hrel x hx).1
   · have h := (hrel x hx).2
     rw [Set.mem_sdiff] at h
-    rw [Set.mem_sdiff, relInterior_val_iff_EFC R.domain.isOpen (p := x)]
-    exact h
+    rw [Set.mem_sdiff]
+    exact (and_congr Iff.rfl (not_congr (relInterior_val_iff_EFC R.domain.isOpen (p := x)))).trans h
 
 end GC.GraphManifold.Assembly.FC39P0

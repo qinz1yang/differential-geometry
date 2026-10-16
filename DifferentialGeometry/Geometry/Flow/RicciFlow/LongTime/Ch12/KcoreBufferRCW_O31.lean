@@ -48,7 +48,8 @@ theorem div_sqrt_le_inv_sqrt_O31 {c Ry Rp : ℝ} (hc : 0 < c) (hRy : 0 < Ry) (hR
     apply (sq_le_sq₀ (mul_nonneg hc.le hsp.le) hsy.le).mp
     simpa only [mul_pow, h1, h2] using h
   rw [div_le_iff₀ hsy]
-  calc c = (Real.sqrt Rp)⁻¹ * (c * Real.sqrt Rp) := by field_simp
+  calc c = (Real.sqrt Rp)⁻¹ * (c * Real.sqrt Rp) := by
+        rw [mul_comm c (Real.sqrt Rp), ← mul_assoc, inv_mul_cancel₀ (ne_of_gt hsp), one_mul]
     _ ≤ (Real.sqrt Rp)⁻¹ * Real.sqrt Ry := mul_le_mul_of_nonneg_left hcs (inv_nonneg.mpr hsp.le)
 
 /-- The short segment fits inside the canonical radius below twice the base scalar. -/
@@ -126,14 +127,19 @@ theorem exists_buffered_rcw_O31 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   refine ⟨κ, hκ, ?_⟩
   intro s y z ρ htime hneck hRy hratio hesc
   have hC2 : (1 : ℝ) ≤ Hp.C2 := Hp.C2_ge_one
-  filter_upwards [hesc (ρ + 1 / 50) (by linarith only),
-    hratio.eventually (eventually_gt_atTop (2 * Hp.C2)),
-    htime.eventually (eventually_ge_atTop (max T T0)), hRy.eventually (eventually_ge_atTop 1)]
-    with n hz hc hTn hR1
+  have hAll := (hesc (ρ + 1 / 50) (by linarith only)).and
+    ((hratio.eventually (eventually_gt_atTop (2 * Hp.C2))).and
+      ((htime.eventually (eventually_ge_atTop (max T T0))).and
+        (hRy.eventually (eventually_ge_atTop 1))))
+  refine hAll.mono ?_
+  intro n hn
+  obtain ⟨hz, hc, hTn, hR1⟩ := hn
+  -- local instance: short-circuits the repeated expensive `IsManifold ThreeModel 1` search
+  let : IsManifold ThreeModel 1 (s n).stage.Carrier := inferInstance
   have hTn' : T ≤ (s n).time := le_trans (le_max_left _ _) hTn
   have hTn0 : T0 ≤ (s n).time := le_trans (le_max_right _ _) hTn
-  set g' := (s n).metric with hg'
-  set Ry : ℝ := metricScalarAt g' (y n) with hRydef
+  let g' := (s n).metric
+  let Ry : ℝ := metricScalarAt g' (y n)
   have hRpos : 0 < Ry := lt_of_lt_of_le one_pos hR1
   have hsq : 0 < Real.sqrt Ry := Real.sqrt_pos.mpr hRpos
   have hzR : 2 * Hp.C2 * Ry < metricScalarAt g' (z n) := (lt_div_iff₀ hRpos).mp hc
@@ -160,15 +166,15 @@ theorem exists_buffered_rcw_O31 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     intro x hx2 hxz
     by_cases hx3 : 3 / 2 * Ry ≤ metricScalarAt g' x
     · have hxpos : 0 < metricScalarAt g' x := by linarith only [hRpos, hx3]
-      refine hkey x (by linarith only [hRpos, hx3]) hx2
-        (lt_of_lt_of_le hxz (ENNReal.ofReal_le_ofReal ?_))
-      exact short_radius_le_canonical_O31 hRpos hxpos hx2
+      exact hkey x (by linarith only [hRpos, hx3]) hx2
+        (lt_of_lt_of_le hxz (ENNReal.ofReal_le_ofReal
+          (short_radius_le_canonical_O31 hRpos hxpos hx2)))
     · rw [not_le] at hx3
       have hB := (isPathConnected_riemannianBallOf g' x
         (div_pos (by norm_num : (0 : ℝ) < 2 / 5) hsq)).isConnected.isPreconnected
       have hxB : x ∈ riemannianBallOf g' x ((2 / 5) / Real.sqrt Ry) := by
         change riemannianEDistOf g' x x < ENNReal.ofReal _
-        rw [riemannianEDistOf_self]
+        rw [riemannianEDistOf_self g' x]
         exact ENNReal.ofReal_pos.mpr (div_pos (by norm_num) hsq)
       have hmid : 3 / 2 * Ry ∈ Icc (metricScalarAt g' x) (metricScalarAt g' (z n)) :=
         ⟨hx3.le, intermediate_scalar_le_escape_O31 hRpos hC2 hzR⟩
@@ -178,7 +184,7 @@ theorem exists_buffered_rcw_O31 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
       refine hkey x' (by rw [hx']; linarith only [hRpos])
         (by rw [hx']; linarith only [hRpos]) ?_
       have hx'x : riemannianEDistOf g' x' x < ENNReal.ofReal ((2 / 5) / Real.sqrt Ry) := by
-        rw [riemannianEDistOf_comm]; exact hx'B
+        rw [riemannianEDistOf_comm g' x' x]; exact hx'B
       calc riemannianEDistOf g' x' (z n)
           ≤ riemannianEDistOf g' x' x + riemannianEDistOf g' x (z n) :=
             riemannianEDistOf_triangle g' x' x (z n)
@@ -212,17 +218,17 @@ theorem exists_buffered_rcw_O31 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   have hB := (isPathConnected_riemannianBallOf g' (y n) (div_pos hρ' hsq)).isConnected.isPreconnected
   have hyB : y n ∈ riemannianBallOf g' (y n) ((ρ - 19 / 50) / Real.sqrt Ry) := by
     change riemannianEDistOf g' (y n) (y n) < ENNReal.ofReal _
-    rw [riemannianEDistOf_self]
+    rw [riemannianEDistOf_self g' (y n)]
     exact ENNReal.ofReal_pos.mpr (div_pos hρ' hsq)
   have hmid : 2 * Ry ∈ Icc (metricScalarAt g' (y n)) (metricScalarAt g' x) :=
-    ⟨by rw [← hRydef]; linarith only [hRpos], hx2⟩
+    ⟨by change Ry ≤ 2 * Ry; linarith only [hRpos], hx2⟩
   obtain ⟨w, hwB, hw⟩ := hB.intermediate_value hyB hyx hcont.continuousOn hmid
   have hq : (Hp.parameters.neckRadius (s n).time ^ 2)⁻¹ < metricScalarAt (s n).metric w := by
     change _ < metricScalarAt g' w
     rw [hw]; linarith only [hthr, hRpos]
   have hwz : riemannianEDistOf g' w (z n) < ⊤ := by
     have h1 : riemannianEDistOf g' w (y n) < ⊤ := by
-      rw [riemannianEDistOf_comm]; exact lt_trans hwB ENNReal.ofReal_lt_top
+      rw [riemannianEDistOf_comm g' w (y n)]; exact lt_trans hwB ENNReal.ofReal_lt_top
     have h2 : riemannianEDistOf g' (y n) (z n) < ⊤ := lt_trans hz ENNReal.ofReal_lt_top
     exact lt_of_le_of_lt (riemannianEDistOf_triangle g' w (y n) (z n))
       (ENNReal.add_lt_top.mpr ⟨h1, h2⟩)
@@ -231,11 +237,11 @@ theorem exists_buffered_rcw_O31 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     rw [hw]
     calc Hp.C2 * (2 * Ry) = 2 * Hp.C2 * Ry := by rw [← mul_assoc, mul_comm Hp.C2 2]
       _ < metricScalarAt g' (z n) := hzR
+  have hs2p : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
   have hbuf : ∀ b : ℝ, 0 ≤ b → b ≤ 1 / 4 →
       riemannianBallOf (s n).metric w ((b / Real.sqrt 2) / Real.sqrt Ry) ⊆
         riemannianBallOf (s n).metric (y n) ((ρ - (Real.sqrt 2)⁻¹ / 4) / Real.sqrt Ry) := by
     intro b hb0 hb1 q hqB
-    have hs2p : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
     have harith := buffered_radius_add_le_O31 ρ hb1
     change riemannianEDistOf g' (y n) q < ENNReal.ofReal _
     have hwq : riemannianEDistOf g' w q < ENNReal.ofReal ((b / Real.sqrt 2) / Real.sqrt Ry) :=
@@ -252,6 +258,7 @@ theorem exists_buffered_rcw_O31 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
           apply ENNReal.ofReal_le_ofReal
           rw [← add_div]
           exact div_le_div_of_nonneg_right harith hsq.le
-  exact ⟨w, hwB, hbuf, hw, hq, hT (s n) hTn' w hq (z n) hwz hC2w⟩
+  refine ⟨w, hwB, hbuf, hw, hq, ?_⟩
+  exact hT (s n) hTn' w hq (z n) hwz hC2w
 
 end GC.LongTime.Ch12

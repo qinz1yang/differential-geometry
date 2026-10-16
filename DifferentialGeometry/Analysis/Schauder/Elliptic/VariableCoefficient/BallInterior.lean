@@ -130,21 +130,21 @@ theorem variable_coefficient_ball_interior_schauder_estimate_of_cutoffJet2_contr
     Metric.isOpen_ball hsU halpha0 halpha1 a x0 hA chi dchi d2chi
     f u du d2u hchiOne hchi hdchi hu hdu hsource'
     (fun i j ↦ ‖a i j‖₊) Ka omega ha homega
-  · exact fun i j x ↦ by simpa using (a i j).norm_coe_le_norm x
+  · exact fun i j x ↦ by simpa only [coe_nnnorm] using (a i j).norm_coe_le_norm x
   · exact ballCutoff_holderWith hr hrR halpha0.le halpha1.le
   · exact hfHolder
   · exact ballCutoffFDeriv_holderWith hr hrR halpha0.le halpha1.le
   · exact hduHolder
   · exact hd2chiHolder
   · exact huHolder
-  · exact fun x ↦ by simpa using dchi.norm_coe_le_norm x
-  · exact fun x ↦ by simpa using du.norm_coe_le_norm x
+  · exact fun x ↦ by simpa only [coe_nnnorm] using dchi.norm_coe_le_norm x
+  · exact fun x ↦ by simpa only [coe_nnnorm] using du.norm_coe_le_norm x
   · intro x
     change ‖ballCutoffFDeriv2 center r R x‖ ≤
       (Real.toNNReal (ballCutoffFDeriv2Bound r R) : Real)
     rw [Real.coe_toNNReal _ (ballCutoffFDeriv2Bound_nonneg hr hrR)]
     exact norm_ballCutoffFDeriv2_le hr hrR x
-  · exact fun x ↦ by simpa using u.norm_coe_le_norm x
+  · exact fun x ↦ by simpa only [coe_nnnorm] using u.norm_coe_le_norm x
   · exact hd2wNorm
   · exact hd2wHolder
   · exact hsmall
@@ -202,7 +202,7 @@ theorem variable_coefficient_ball_interior_schauder_estimate_of_global_small_coe
     intro x
     rw [show chi x = ballCutoff center r R x from rfl, Real.norm_eq_abs,
       abs_of_nonneg (ballCutoff_mem_Icc center r R x).1]
-    exact_mod_cast (ballCutoff_mem_Icc center r R x).2
+    simpa only [NNReal.coe_one] using (ballCutoff_mem_Icc center r R x).2
   have hdchiNorm : ∀ x, ‖dchi x‖ ≤ Mdchi :=
     fun x ↦ by
       change ‖dchi x‖ ≤ (‖dchi‖₊ : ℝ)
@@ -214,9 +214,9 @@ theorem variable_coefficient_ball_interior_schauder_estimate_of_global_small_coe
     rw [Real.coe_toNNReal _ (ballCutoffFDeriv2Bound_nonneg hr hrR)]
     exact norm_ballCutoffFDeriv2_le hr hrR x
   have huNorm : ∀ x, ‖u x‖ ≤ ‖u‖₊ :=
-    fun x ↦ by simpa using u.norm_coe_le_norm x
+    fun x ↦ by simpa only [coe_nnnorm] using u.norm_coe_le_norm x
   have hduNorm : ∀ x, ‖du x‖ ≤ ‖du‖₊ :=
-    fun x ↦ by simpa using du.norm_coe_le_norm x
+    fun x ↦ by simpa only [coe_nnnorm] using du.norm_coe_le_norm x
   apply variable_coefficient_ball_interior_schauder_estimate_of_cutoffJet2_control
     (Kd2chi := Kd2chi) (Kd2w := Kd2w) (Md2w := Md2w)
     hrho hrhor hrR halpha0 halpha1 a x0 hA f u du d2u hu hdu hsource
@@ -308,7 +308,7 @@ theorem variable_coefficient_ball_interior_schauder_estimate_of_coefficient_osci
     intro x
     rw [show chi x = ballCutoff center r R x from rfl, Real.norm_eq_abs,
       abs_of_nonneg (ballCutoff_mem_Icc center r R x).1]
-    exact_mod_cast (ballCutoff_mem_Icc center r R x).2
+    simpa only [NNReal.coe_one] using (ballCutoff_mem_Icc center r R x).2
   have hdchiNorm : ∀ x, ‖dchi x‖ ≤ Mdchi :=
     fun x ↦ by
       change ‖dchi x‖ ≤ (‖dchi‖₊ : ℝ)
@@ -320,9 +320,16 @@ theorem variable_coefficient_ball_interior_schauder_estimate_of_coefficient_osci
     rw [Real.coe_toNNReal _ (ballCutoffFDeriv2Bound_nonneg hr hrR)]
     exact norm_ballCutoffFDeriv2_le hr hrR x
   have huNorm : ∀ x, ‖u x‖ ≤ ‖u‖₊ :=
-    fun x ↦ by simpa using u.norm_coe_le_norm x
+    fun x ↦ by simpa only [coe_nnnorm] using u.norm_coe_le_norm x
   have hduNorm : ∀ x, ‖du x‖ ≤ ‖du‖₊ :=
-    fun x ↦ by simpa using du.norm_coe_le_norm x
+    fun x ↦ by simpa only [coe_nnnorm] using du.norm_coe_le_norm x
+  have hKchi : HolderWith Kchi alpha (chi : Euc n → Real) :=
+    ballCutoff_holderWith hr hrR halpha0.le halpha1.le
+  have hKdchi : HolderWith Kdchi alpha (dchi : Euc n → Euc n →L[Real] Real) :=
+    ballCutoffFDeriv_holderWith hr hrR halpha0.le halpha1.le
+  have hKd2chi : HolderWith Kd2chi alpha
+      (d2chi : Euc n → Euc n →L[Real] Euc n →L[Real] Real) :=
+    ballCutoffFDeriv2_holderWith hr hrR halpha0.le halpha1.le
   have hchiSupport : ∀ x, x ∉ Metric.ball center R → chi x = 0 := by
     intro x hx
     exact ballCutoff_eq_zero_of_not_mem_ball hr hrR hx
@@ -340,11 +347,11 @@ theorem variable_coefficient_ball_interior_schauder_estimate_of_coefficient_osci
     Metric.isOpen_ball hsU (Metric.ball center R) halpha0 halpha1
     a center hA chi dchi d2chi f u du d2u hchiOne hchi hdchi hu hdu
     hsource' A Ka omega ha homega haNorm
-  · exact ballCutoff_holderWith hr hrR halpha0.le halpha1.le
+  · exact hKchi
   · exact hfHolder
-  · exact ballCutoffFDeriv_holderWith hr hrR halpha0.le halpha1.le
+  · exact hKdchi
   · exact hduHolder
-  · exact ballCutoffFDeriv2_holderWith hr hrR halpha0.le halpha1.le
+  · exact hKd2chi
   · exact huHolder
   · exact hdchiNorm
   · exact hduNorm
@@ -357,9 +364,7 @@ theorem variable_coefficient_ball_interior_schauder_estimate_of_coefficient_osci
       1 Mdchi Md2chi ‖u‖₊ ‖du‖₊ Md2u hchiNorm hdchiNorm hd2chiNorm
       huNorm hduNorm hd2uNorm x
   · exact cutoffJet2_holderWith chi dchi d2chi u du d2u
-      (ballCutoff_holderWith hr hrR halpha0.le halpha1.le)
-      (ballCutoffFDeriv_holderWith hr hrR halpha0.le halpha1.le)
-      (ballCutoffFDeriv2_holderWith hr hrR halpha0.le halpha1.le)
+      hKchi hKdchi hKd2chi
       huHolder hduHolder hd2uHolder hchiNorm hdchiNorm hd2chiNorm
       huNorm hduNorm hd2uNorm
   · exact hsmall

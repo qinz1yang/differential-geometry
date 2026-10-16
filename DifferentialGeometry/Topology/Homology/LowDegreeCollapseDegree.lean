@@ -69,7 +69,7 @@ theorem isSphereHomologyGenerator_squareSphereFundamentalClass_iff_surjective
     LinearEquiv.ofBijective (integralAbsoluteToRelative 2
       (liftedSphereBasepoint.{u} : Set (liftedHomotopySphere.{u} 1)))
       (integralAbsoluteToRelative_singleton_bijective (ULift.up (cubeSphereBasepoint 1))
-        (n := 2) (by norm_num))
+        (n := 2) (Nat.lt_succ_self 1))
   constructor
   · intro hgen n
     obtain ⟨k, hk⟩ := (isSphereHomologyGenerator_iff_forall_exists_zsmul 1
@@ -108,7 +108,7 @@ theorem bijective_liftedSquareCollapse_of_surjective
     LinearEquiv.ofBijective (integralAbsoluteToRelative 2
       (liftedSphereBasepoint.{u} : Set (liftedHomotopySphere.{u} 1)))
       (integralAbsoluteToRelative_singleton_bijective (ULift.up (cubeSphereBasepoint 1))
-        (n := 2) (by norm_num))
+        (n := 2) (Nat.lt_succ_self 1))
   let η : integralRelativeHomology 2 (liftedSphereBasepoint.{u} :
       Set (liftedHomotopySphere.{u} 1)) →ₗ[ℤ] ℤ := eP.toLinearMap.comp habsE.symm.toLinearMap
   have hη : η ((integralRelativeHomologyMap 2 liftedSquareCollapse.{u}
@@ -185,7 +185,7 @@ theorem isSphereHomologyGenerator_cubeSphereFundamentalClass_iff_surjective
     LinearEquiv.ofBijective (integralAbsoluteToRelative 3
       ({ULift.up (cubeSphereBasepoint 2)} : Set (liftedHomotopySphere.{0} 2)))
       (integralAbsoluteToRelative_singleton_bijective (ULift.up (cubeSphereBasepoint 2))
-        (n := 3) (by norm_num))
+        (n := 3) (Nat.lt_trans (Nat.lt_succ_self 1) (Nat.lt_succ_self 2)))
   constructor
   · intro hgen n
     obtain ⟨k, hk⟩ := (isSphereHomologyGenerator_iff_forall_exists_zsmul 2

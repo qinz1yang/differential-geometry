@@ -63,17 +63,20 @@ theorem quasilinear_fixed_forcing_initial_sub_norm_le
         reaction t (J (f + L G t)) - offset t (L G t) := by
     filter_upwards [timeNemyTame_ae hzero hR J hstate N A B C D hD hzeroN htame
       (L G) hstateG hmeasG, hN, hstateG] with t ht hn hgt
-    rw [ht]
-    simpa only [aeSetLift, dite_eq_left hgt] using hn ⟨L G t, hgt⟩
+    exact ht.trans (by simpa only [aeSetLift, dite_eq_left hgt] using hn ⟨L G t, hgt⟩)
   have hshift := quasilinear_forcing_shift_sub_norm_le m Q J alpha reaction
     (fun t => offset t (L G t)) f g (L G) NG G ha halpha hreaction
       hstatef hstateg hbound hNG hG
   have hLG : ‖L G‖ ≤ H * ρ :=
     (hL G).trans (mul_le_mul_of_nonneg_left hρG hH)
   have hcoef : 0 ≤ ‖m‖ * Lalpha * (Real.sqrt T * ‖Q g‖ + ‖Q‖ * (H * ρ)) +
-        Real.sqrt T * Lreaction := by
-    have hρ : 0 ≤ ρ := (norm_nonneg G).trans hρG
-    positivity
+        Real.sqrt T * Lreaction :=
+    add_nonneg
+      (mul_nonneg (mul_nonneg (norm_nonneg m) Lalpha.coe_nonneg)
+        (add_nonneg (mul_nonneg (Real.sqrt_nonneg T) (norm_nonneg (Q g)))
+          (mul_nonneg (norm_nonneg Q)
+            (mul_nonneg hH ((norm_nonneg G).trans hρG)))))
+      (mul_nonneg (Real.sqrt_nonneg T) Lreaction.coe_nonneg)
   have hshift' : ‖NG - G‖ ≤
       (Real.sqrt T * ‖m‖ * a * ‖Q‖ +
         (‖m‖ * Lalpha * (Real.sqrt T * ‖Q g‖ + ‖Q‖ * (H * ρ)) +
@@ -84,11 +87,18 @@ theorem quasilinear_fixed_forcing_initial_sub_norm_le
             Real.sqrt T * Lreaction) * ‖J (f - g)‖ := hshift
       _ ≤ Real.sqrt T * ‖m‖ * a * (‖Q‖ * ‖f - g‖) +
           (‖m‖ * Lalpha * (Real.sqrt T * ‖Q g‖ + ‖Q‖ * (H * ρ)) +
-            Real.sqrt T * Lreaction) * (‖J‖ * ‖f - g‖) := by
-        apply add_le_add
-        · exact mul_le_mul_of_nonneg_left (Q.le_opNorm _) (by positivity)
-        · apply mul_le_mul _ (J.le_opNorm _) (norm_nonneg _) hcoef
-          gcongr
+            Real.sqrt T * Lreaction) * (‖J‖ * ‖f - g‖) :=
+        add_le_add
+          (mul_le_mul_of_nonneg_left (Q.le_opNorm _)
+            (mul_nonneg (mul_nonneg (Real.sqrt_nonneg T) (norm_nonneg m)) ha))
+          (mul_le_mul
+            (add_le_add
+              (mul_le_mul_of_nonneg_left
+                (add_le_add (le_refl (Real.sqrt T * ‖Q g‖))
+                  (mul_le_mul_of_nonneg_left hLG (norm_nonneg Q)))
+                (mul_nonneg (norm_nonneg m) Lalpha.coe_nonneg))
+              le_rfl)
+            (J.le_opNorm _) (norm_nonneg _) hcoef)
       _ = _ := by ring
   have h := tame_fixed_forcing_sub_norm_le hzero hR J hstate N A B C D hD hzeroN
     htame L hL hH hP hpoint F G hstateF hstateG hF hmeasG hshift' hκ hρF hρG hκlt

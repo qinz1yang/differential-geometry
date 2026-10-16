@@ -48,9 +48,11 @@ theorem compact_nonneg_cone_radial_witnesses {N : Type*} [mN : MetricSpace N] [C
     tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop
   obtain ⟨R₀, hR₀, hall⟩ := exists_scale_eventually_cone_radial_witnesses (M := fun _ : ℕ => N)
     (fun _ => g) (fun _ => hmetric) (pointedGHConverges_const n) RadialConeData.punit
-    (fun τ hτ hτ1 => by
-      obtain ⟨R₁, hR₁⟩ := exists_riemannian_point_cone_of_compactSpace g hmetric n hτ hτ1
-      exact ⟨R₁, fun R hR h => (hR₁ R hR h).2⟩)
+    -- LC21 for compact manifolds in the Kleiner–Lott form the cone hypothesis needs: this is the
+    -- cone component of `exists_riemannian_point_cone_of_compactSpace` (the LC21 statement for
+    -- compact manifolds), which that lemma itself obtains from
+    -- `exists_kleinerLottApprox_rescale_point_of_compactSpace`.
+    (fun τ hτ hτ1 => exists_kleinerLottApprox_rescale_point_of_compactSpace n hτ hτ1)
     (fun i : ℕ => (i : ℝ) + 1) hHb
     (fun _ y _ => (hsec y).mono (neg_nonpos.mpr (sq_nonneg _)))
     hδ hδ1 hε hε1 he he1

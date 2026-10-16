@@ -73,7 +73,7 @@ theorem exists_smooth_patch_eq_near_closed
     hU hcover hC hCfinite hdisj hCU
   refine ⟨ρ, hρ, hρ.contMDiff_finsum_smul hU hg, ?_⟩
   intro i
-  filter_upwards [hflat i] with x hx
+  refine (hflat i).mono fun x hx ↦ ?_
   rw [finsum_eq_single _ i (fun j hj ↦ by rw [hx.2 j hj, zero_smul]), hx.1, one_smul]
 
 end DifferentialGeometry.Topology.Manifold

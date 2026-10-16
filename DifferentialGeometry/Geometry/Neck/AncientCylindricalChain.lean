@@ -50,14 +50,14 @@ theorem sphereAnnulusWithBoundaryMatching_of_ancient_cylindrical_chain
   let : PathConnectedSpace W := PathConnectedSpace.of_locallyPathConnectedSpace
   obtain ⟨hfinite, hmodels⟩ := exists_standard_cover_of_ancient_spatial_splitting hcomplete hsplit hCG
   let : Finite (FundamentalGroup M (ι w₀)) := hfinite (ι w₀)
-  have hann : Nonempty (Diffeomorph ((𝓡 2).prod (𝓡∂ 1)) I (SphereTwo × unitInterval) W ∞) := by
-    rcases hmodels with ⟨p, hp, hs, hl⟩ | ⟨p, hp, hs, hl⟩ | ⟨U, p, hp, hs, hl⟩
-    · exact exists_annulus_of_cylindrical_chain_of_euclidean_cover hSch p hp hs hl
-        ι hι hemb hinj hdim w₀ e₀ e₁ he₀ he₁ hbdy hboundary e a b hab hsource hmeet hd hcover
-    · exact exists_annulus_of_cylindrical_chain_of_spherical_cover hSch p hp hs hl
-        ι hι hemb hinj hdim w₀ e₀ e₁ he₀ he₁ hbdy hboundary e a b hab hsource hmeet hd hcover
-    · exact exists_annulus_of_cylindrical_chain_of_euclidean_open_cover hSch U p hp hs hl
-        ι hι hemb hinj hdim w₀ e₀ e₁ he₀ he₁ hbdy hboundary e a b hab hsource hmeet hd hcover
+  have hann := hmodels.elim
+    (fun ⟨p, hp, hs, hl⟩ => exists_annulus_of_cylindrical_chain_of_euclidean_cover hSch p hp hs hl
+      ι hι hemb hinj hdim w₀ e₀ e₁ he₀ he₁ hbdy hboundary e a b hab hsource hmeet hd hcover)
+    (fun h => h.elim
+      (fun ⟨p, hp, hs, hl⟩ => exists_annulus_of_cylindrical_chain_of_spherical_cover hSch p hp hs hl
+        ι hι hemb hinj hdim w₀ e₀ e₁ he₀ he₁ hbdy hboundary e a b hab hsource hmeet hd hcover)
+      (fun ⟨U, p, hp, hs, hl⟩ => exists_annulus_of_cylindrical_chain_of_euclidean_open_cover hSch U p hp hs hl
+        ι hι hemb hinj hdim w₀ e₀ e₁ he₀ he₁ hbdy hboundary e a b hab hsource hmeet hd hcover))
   refine ⟨sphereAnnulusWithBoundaryMatching_of_product hann.some
     ι hι hemb hinj hdim e₀ e₁ he₀ he₁ hbdy, ?_⟩
   intro Ψ y hy

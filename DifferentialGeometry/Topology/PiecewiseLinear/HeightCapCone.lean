@@ -31,12 +31,12 @@ theorem exists_coneComplex_frontier_eq_lower_cap
   let _ : Finite L.faces := hLfin.to_subtype
   have hL : IsPLBall 2 L.space := hLD.symm ▸ hD
   have hpL : IsConeBase p L := isConeBase_of_subset_fiber ℓ L (hLD.trans_le hDr) hpr.ne
-  have hboundary := boundaryComplex_space_of_isPLHomeomorphOn_stdSimplex L (hLD.symm ▸ hg)
+  have hboundary := boundaryComplex_space_of_isPLHomeomorphOn_stdSimplex (n := 1) L (hLD.symm ▸ hg)
   rw [simplexBoundary_stdVertices_space, hgJ] at hboundary
   have hcone := inter_le_eq_coneComplex_space_of_lt_other_vertices K ℓ.toAffineMap hp hpr hother
     (boundaryComplex 2 L) (hpL.of_faces_subset (boundaryComplex_faces_subset 2 L)) hboundary
   refine ⟨L, hpL, hLfin, hL, hLD, ?_⟩
-  rw [frontier_coneComplex hdimE hpL hL, hLD, ← hcone, union_comm]
+  rw [frontier_coneComplex (n := 1) hdimE hpL hL, hLD, ← hcone, union_comm]
   rfl
 
 theorem isSimplyEmbedded_lower_cap_of_lt_other_vertices (I : SchoenfliesInput)
@@ -69,8 +69,8 @@ theorem isSimplyEmbedded_upper_cap_of_other_vertices_lt (I : SchoenfliesInput)
     simpa only [LinearMap.neg_apply, neg_inj] using hDr hx
   have hgJ' : g '' stdSimplexBoundary 2 = K.space ∩ {x | (-ℓ) x = -r} := by
     simpa only [LinearMap.neg_apply, neg_inj] using hgJ
-  have h := isSimplyEmbedded_lower_cap_of_lt_other_vertices I K (-ℓ) hp (neg_lt_neg hpr)
-    (fun v hv hvp => neg_lt_neg (hother v hv hvp)) hg hDr' hgJ'
-  simpa only [LinearMap.neg_apply, neg_le_neg_iff] using h
+  simpa only [LinearMap.neg_apply, neg_le_neg_iff] using
+    isSimplyEmbedded_lower_cap_of_lt_other_vertices I K (-ℓ) hp (neg_lt_neg hpr)
+      (fun v hv hvp => neg_lt_neg (hother v hv hvp)) hg hDr' hgJ'
 
 end DifferentialGeometry.Topology.PiecewiseLinear

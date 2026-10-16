@@ -50,12 +50,12 @@ theorem fdc03_nonslim_edge_ball_C14
     ∃ j ∈ P.edge.centres, dist x j < 2 * Δ * ρ j ∧ |P.edge.coord j x| < 31 / 10 * Δ ∧
       cgpHeight P.toLocalChartFamily x < 31 / 10 * Δ ∧ P.edge.cutoff j x = 1 ∧
       1 ≤ cgpEdgeSum P.toLocalChartFamily x := by
+  let L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc :=
+    P.toLocalChartFamily
   obtain ⟨j, hj, hd, hη, ht, hζ⟩ :=
-    fdc03_nonslim_edge_ball_FDC1 P.toLocalChartFamily hΔ hσc hμ hΛ hΔΛ hx hns
+    fdc03_nonslim_edge_ball_FDC1 L hΔ hσc hμ hΛ hΔΛ hx hns
   refine ⟨j, hj, hd, hη, ht, hζ, ?_⟩
-  have hsum := le_cgpEdgeSum_GAFS P.toLocalChartFamily hΔ
-    ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩ x
-  change P.edge.cutoff j x ≤ _ at hsum
+  have hsum := le_cgpEdgeSum_GAFS L hΔ ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩ x
   rw [hζ] at hsum
   exact hsum
 

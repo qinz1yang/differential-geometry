@@ -66,9 +66,8 @@ theorem exists_boundaryCircleTable_BAUGC {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ
       ∃ R : BoundaryStageReferences_BIF (actualSlotsV2_BAUGD S) 0 ℝ² S.circleEta_BIF
         S.circleRow_BIF, BoundaryEnhancedPlaneSpecV3 R Γ sg eg :=
   exists_boundaryCircleTable_of_port_BAUGC
-    (by
-      intro ν' Γ' sg' eg' hΓ' _ hsg' hsgΓ' _ heg' heg1' _ hν' hν1'
-      exact port_circle_interior_table_BAUGP hΓ' hsg' hsgΓ' heg' heg1' hν' hν1')
+    (fun {ν' Γ' sg' eg' : ℝ} hΓ' _ hsg' hsgΓ' _ heg' heg1' _ hν' hν1' =>
+      @port_circle_interior_table_BAUGP ν' Γ' sg' eg' hΓ' hsg' hsgΓ' heg' heg1' hν' hν1')
     hΓ hΓ1 hsg hsgΓ hsgC
     heg heg1 hegΓ hν hν1
 

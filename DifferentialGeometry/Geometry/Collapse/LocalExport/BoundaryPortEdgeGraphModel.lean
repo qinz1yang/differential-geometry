@@ -264,8 +264,8 @@ theorem egp06_model_kernel_BAUGP
   have hPs : sgpProfileBound ≤ egpProfileConst := (le_max_left _ _).trans (le_max_right _ _)
   have hPz : zeroProfileBound ≤ egpProfileConst := (le_max_right _ _).trans (le_max_right _ _)
   obtain ⟨B, hBdef⟩ : ∃ B : ℝ, B = 50 * (egpProfileConst + 1) := ⟨_, rfl⟩
-  have hB : 0 ≤ B := by rw [hBdef]; linarith
-  have hB1 : 1 ≤ B := by rw [hBdef]; linarith
+  have hB : 0 ≤ B := by rw [hBdef]; linarith only [hP]
+  have hB1 : 1 ≤ B := by rw [hBdef]; linarith only [hP]
   set S := Finset.univ.filter (egpModelListed_BAUGP L Z i) with hSdef
   have hblock : ∀ t, t ∈ S → ∀ a, ‖fderiv ℝ (egpModelComponent_BAUGP L Z i sgn c t) a‖ ≤ B ∧
       ‖fderiv ℝ (fderiv ℝ (egpModelComponent_BAUGP L Z i sgn c t)) a‖ ≤ B := by
@@ -274,12 +274,12 @@ theorem egp06_model_kernel_BAUGP
     rcases t with j | j | j | k | q
     · exact hl.elim
     · have hl' : j.1 ∈ egpSlimList_BAUGP L i := hl
-      have hℓ : 1 ≤ 10 ^ 5 * Δ := by nlinarith
+      have hℓ : 1 ≤ 10 ^ 5 * Δ := by nlinarith only [hΔ]
       have hW (y : ℝ) := sgpModelBlock_derivative_bounds hℓ (hS j.1 hl') y
       simp only [egpModelComponent_BAUGP, hl', ite_true]
       exact lifted_affine_bounds_KC3 ((contDiff_sgpModelBlock _ _).of_le (by simp)) (hsgn _) hB
-        (fun y => (hW y).1.trans (by rw [hBdef]; linarith))
-        (fun y => (hW y).2.trans (by rw [hBdef]; linarith)) a
+        (fun y => (hW y).1.trans (by rw [hBdef]; linarith only [hPs]))
+        (fun y => (hW y).2.trans (by rw [hBdef]; linarith only [hPs])) a
     · by_cases hji : j.1 = i
       · simp only [egpModelComponent_BAUGP, hji, ite_true]
         have h := clm_comp_bounds_KC3 blockLift_KC3 norm_blockLift_le_KC3
@@ -290,15 +290,15 @@ theorem egp06_model_kernel_BAUGP
         have hW (y : ℝ) := graphPacketModelBlock_derivative_bounds hΔ (hE j.1 hl') y
         simp only [egpModelComponent_BAUGP, hji, hl', ite_true, ite_false]
         exact lifted_affine_bounds_KC3 ((contDiff_graphPacketModelBlock _ _).of_le (by simp))
-          (hsgn _) hB (fun y => (hW y).1.trans (by rw [hBdef]; linarith))
-          (fun y => (hW y).2.trans (by rw [hBdef]; linarith)) a
+          (hsgn _) hB (fun y => (hW y).1.trans (by rw [hBdef]; linarith only [hPe]))
+          (fun y => (hW y).2.trans (by rw [hBdef]; linarith only [hPe])) a
     · have hl' : k.1 ∈ zeroMeetingList_BPE Z i (20 * Δ) := hl
       have hW (y : ℝ) := zeroModelBlock_derivative_bounds
         (hZ k.1 ((Set.Finite.mem_toFinset _).mp k.2) hl') y
       simp only [egpModelComponent_BAUGP, hl', ite_true]
       exact lifted_affine_bounds_KC3 ((contDiff_zeroModelBlock _).of_le (by simp)) (hsgn _) hB
-        (fun y => (hW y).1.trans (by rw [hBdef]; linarith))
-        (fun y => (hW y).2.trans (by rw [hBdef]; linarith)) a
+        (fun y => (hW y).1.trans (by rw [hBdef]; linarith only [hPz]))
+        (fun y => (hW y).2.trans (by rw [hBdef]; linarith only [hPz])) a
     · exact hl.elim
   have hz : ∀ t, t ∉ S → egpModelComponent_BAUGP L Z i sgn c t = 0 := fun t ht =>
     egpModelComponent_eq_zero_BAUGP L Z i sgn c t fun hl =>
@@ -312,16 +312,16 @@ theorem egp06_model_kernel_BAUGP
   have hS1 : (1 : ℝ) ≤ S.card := by
     exact_mod_cast Finset.card_pos.mpr ⟨_, hown⟩
   have hsqrt : Real.sqrt (S.card : ℝ) ≤ S.card := by
-    rw [Real.sqrt_le_left (by linarith)]
-    nlinarith
+    rw [Real.sqrt_le_left (by linarith only [hS1])]
+    nlinarith only [hS1]
   have hfin : Real.sqrt (S.card : ℝ) * B ≤ egpGraphConst := by
     have h1 : Real.sqrt (S.card : ℝ) * B ≤ (egp02ListBound + 2) * B :=
       mul_le_mul_of_nonneg_right (hsqrt.trans hcount) hB
     have h2 : (egp02ListBound + 2) * B ≤ egpGraphConst := by
       rw [hBdef, egpGraphConst]
-      have hN : 0 ≤ egp02ListBound + 2 := by linarith
-      nlinarith
-    linarith
+      have hN : 0 ≤ egp02ListBound + 2 := by linarith only [hS1, hcount]
+      nlinarith only [hN, hP]
+    linarith only [h1, h2]
   exact ⟨hmain.1.trans hfin, hmain.2.trans hfin⟩
 
 end Model
@@ -461,12 +461,12 @@ theorem egp06_model_BAUGP
       ∀ a, ‖fderiv ℝ (egpModelGraph_BAUGP P.toLocalPacketsOnB P.zero i sgn c) a‖ ≤ egpGraphConst ∧
         ‖fderiv ℝ (fderiv ℝ (egpModelGraph_BAUGP P.toLocalPacketsOnB P.zero i sgn c)) a‖ ≤
           egpGraphConst := by
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hri := hρ i
   have hρL : LipschitzWith (Real.toNNReal Λ) ρ := P.lipschitz_scale
   have hc : ((Real.toNNReal Λ : NNReal) : ℝ) = Λ := Real.coe_toNNReal _ hΛ
   have hΔΛ0 : 0 ≤ Δ * Λ := mul_nonneg hΔ0.le hΛ
-  have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith
+  have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith only [hLΛ]
   have hLΛ' : 1000000 * Δ * ((Real.toNNReal Λ : NNReal) : ℝ) < 1 / 100000 := by rwa [hc]
   -- slim ratios
   have hS : ∀ j ∈ egpSlimList_BAUGP P.toLocalPacketsOnB i, 99 / 100 ≤ ρ j / ρ i := by
@@ -477,10 +477,10 @@ theorem egp06_model_BAUGP
       ⟨y₀, hsl.1 hy1, hy2⟩
     have hΛ1 : 250 * (Λ * (20 * Δ)) ≤ 1 := by
       have e : Λ * (20 * Δ) = 1 / 50000 * (1000000 * Δ * Λ) := by ring
-      linarith
+      linarith only [e, hLΛ]
     have hΛ2 : 250 * (Λ * (910000 * Δ)) ≤ 1 := by
       have e : Λ * (910000 * Δ) = 91 / 100 * (1000000 * Δ * Λ) := by ring
-      linarith
+      linarith only [e, hLΛ]
     exact (support_meeting_sharp_bounds hρL hri (hρ j) (a := 20 * Δ) (c := 910000 * Δ)
       (by positivity) (by positivity) (by rw [hc]; exact hΛ1) (by rw [hc]; exact hΛ2) hm).1.le
   -- edge ratios
@@ -491,7 +491,7 @@ theorem egp06_model_BAUGP
         hτ hΔΛ hjc).1 hy1
     have hm : (closedBall j (15 * Δ * ρ j) ∩ ball i (20 * Δ * ρ i)).Nonempty := by
       refine ⟨y₀, closedBall_subset_closedBall ?_ h14, hy2⟩
-      nlinarith [hρ j]
+      nlinarith only [hρ j, hΔ0]
     exact (edge_comparison_list_edge_bounds hρL hri (hρ j) hΔ hLΛ' hm).1.le
   -- zero ratios
   have hZ : ∀ k (hk : k ∈ P.zero.centres), k ∈ zeroMeetingList_BPE P.zero i (20 * Δ) →
@@ -499,19 +499,19 @@ theorem egp06_model_BAUGP
     intro k hk hmeet
     obtain ⟨hk', hm⟩ := hmeet
     have hT0 : 0 < T := by have : (0 : ℝ) < 1600 * (1000000 * Δ) := by positivity
-                           linarith
+                           linarith only [this, hT]
     have hsmall : 2 * (20 * Δ / T) + 2 * (20 * Δ * Λ) ≤ 1 / 40 := by
       have h1 : 20 * Δ / T ≤ 1 / 80000 := by
         rw [div_le_iff₀ hT0]
-        linarith
-      have h2 : 20 * Δ * Λ ≤ 1 / 5000000 := by nlinarith
-      linarith
+        linarith only [hT, hΔ0, hT0]
+      have h2 : 20 * Δ * Λ ≤ 1 / 5000000 := by nlinarith only [hLΛ]
+      linarith only [h1, h2]
     obtain ⟨-, hcl⟩ := zero_meeting_clauses_ZERO_BAUGP P hΛ he hT0 i (by positivity) hsmall
     have h := ((hcl k hk' hm).1 i (mem_ball_self (by positivity))).2.2.2.2
     have hT20 : 1 ≤ T / 20 := by
-      rw [le_div_iff₀ (by norm_num)]
-      have : (20 : ℝ) ≤ 1600 * (1000000 * Δ) := by nlinarith
-      linarith
+      rw [le_div_iff₀ (by norm_num1)]
+      have : (20 : ℝ) ≤ 1600 * (1000000 * Δ) := by nlinarith only [hΔ]
+      linarith only [this, hT]
     exact hT20.trans h
   refine ⟨contDiff_egpModelGraph_BAUGP _ _ i sgn c, fun j hj a => egpModelGraph_own_BAUGP _ _ i sgn
       c j hj a,
@@ -549,6 +549,7 @@ theorem egpModelGraph_lower_bound_BAUGP
   have hown : egpModelComponent_BAUGP L Z i sgn c (.inr (.inr (.inl j))) =
       fun a => blockLift_KC3 (WithLp.toLp 2 (a, (1 : ℝ))) := by
     simp only [egpModelComponent_BAUGP, j, ite_true]
+  haveI : ContinuousSMul ℝ (WithLp 2 (ℝ × ℝ)) := inferInstance
   obtain ⟨v₁, hv₁def⟩ : ∃ v : WithLp 2 (ℝ × ℝ), v = WithLp.toLp 2 ((1 : ℝ), (0 : ℝ)) := ⟨_, rfl⟩
   obtain ⟨v₀, hv₀def⟩ : ∃ v : WithLp 2 (ℝ × ℝ), v = WithLp.toLp 2 ((0 : ℝ), (1 : ℝ)) := ⟨_, rfl⟩
   have hfun : (fun a : ℝ => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ × ℝ))) =
@@ -612,8 +613,8 @@ theorem egpEdgeList_ratio_GAF4_BAUGP (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hLΛ : 100
     rw [mul_assoc] at hy2 ⊢
     exact hy2
   obtain ⟨h1, -, -, -⟩ := support_meeting_sharp_bounds L.lipschitz_scale (hρ i) (hρ j)
-    (a := 20 * Δ) (c := 100 * Δ) (by positivity) (by positivity) (by rw [hc]; nlinarith)
-    (by rw [hc]; nlinarith) ⟨y, hy1', hy2'⟩
+    (a := 20 * Δ) (c := 100 * Δ) (by positivity) (by positivity) (by rw [hc]; nlinarith only [hLΛ, hΛ])
+    (by rw [hc]; nlinarith only [hLΛ, hΛ]) ⟨y, hy1', hy2'⟩
   have h := (lt_div_iff₀ (hρ i)).mp h1
   linarith
 
@@ -627,8 +628,8 @@ theorem egpSlimList_ratio_GAF4_BAUGP (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hLΛ : 100
     rw [mul_assoc] at hy2 ⊢
     exact hy2
   obtain ⟨h1, -, -, -⟩ := support_meeting_sharp_bounds L.lipschitz_scale (hρ i) (hρ j)
-    (a := 20 * Δ) (c := 910000 * Δ) (by positivity) (by positivity) (by rw [hc]; nlinarith)
-    (by rw [hc]; nlinarith) ⟨y, hy1', hy2'⟩
+    (a := 20 * Δ) (c := 910000 * Δ) (by positivity) (by positivity) (by rw [hc]; nlinarith only [hLΛ, hΛ])
+    (by rw [hc]; nlinarith only [hLΛ, hΛ]) ⟨y, hy1', hy2'⟩
   have h := (lt_div_iff₀ (hρ i)).mp h1
   linarith
 
@@ -685,8 +686,8 @@ theorem egpModelGraph_marker_fderiv_GAFS_BAUGP
           have hz' : |z / Δ| ≤ 8 := by
             rw [abs_div, abs_of_pos hΔ, div_le_iff₀ hΔ]
             exact hz
-          exact intervalPlateauProfile_one (by norm_num) (by norm_num)
-            ⟨by linarith [neg_abs_le (z / Δ)], by linarith [le_abs_self (z / Δ)]⟩)
+          exact intervalPlateauProfile_one (by norm_num1) (by norm_num1)
+            ⟨by linarith only [neg_abs_le (z / Δ), hz', hΔ], by linarith only [le_abs_self (z / Δ), hz', hΔ]⟩)
         (u := fun y => sgn (.inr (.inr (.inl j))) * y + c (.inr (.inr (.inl j))))
         ((continuous_const.mul continuous_id).add continuous_const).continuousAt
         (by rw [smul_eq_mul, Real.norm_eq_abs]; exact hplat hji hS)

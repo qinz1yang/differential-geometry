@@ -42,10 +42,8 @@ theorem exists_diskIsotopy_from_refl_fixing_rim
       (fun p : ClosedCell 2 × ℝ => (p.1, 1 - p.2)) :=
     contMDiff_fst.prodMk (contMDiff_const.sub contMDiff_snd)
   refine ⟨fun t => J (1 - t), hJ.comp hrev, hJi.comp hrev,
-    fun t x hx => hJfix _ x (hrim' hx), ε, hε, ?_, ?_⟩
-  · intro t x ht
-    exact hhi _ x (by linarith)
-  · intro t x ht
-    exact hlo _ x (by linarith)
+    fun t x hx => hJfix _ x (hrim' hx), ε, hε,
+    fun t x ht => hhi _ x (sub_lt_sub_left ht 1),
+    fun t x ht => hlo _ x (sub_lt_comm.mpr ht)⟩
 
 end GC.GraphManifold.Assembly

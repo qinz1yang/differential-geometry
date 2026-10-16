@@ -70,12 +70,14 @@ theorem highCurvatureFlowSequence_ancient_limit_mixed_convergence
   let n := max nk nt
   have hKn : K ⊆ U n := hnk n (le_max_left _ _)
   have hnpos : (0 : ℝ) < (n + 1 : ℕ) := Nat.cast_pos.mpr (Nat.succ_pos n)
+  have hntn : (nt : ℝ) ≤ (n : ℝ) := Nat.cast_le.mpr (le_max_right _ _)
   have htimes : Icc (-A) 0 ⊆ Icc (-((n + 1 : ℕ) : ℝ)) 0 := by
     intro s hs
-    have hntn : (nt : ℝ) ≤ (n : ℝ) := Nat.cast_le.mpr (le_max_right _ _)
-    rw [Nat.cast_add, Nat.cast_one]
-    exact ⟨by linarith [hs.1], hs.2⟩
-  let D := RealTimeInterval.closed (-(((n + 1 : ℕ) : ℝ) + 1)) 0 (by linarith)
+    have hAn : A ≤ ((n + 1 : ℕ) : ℝ) :=
+      hnt.trans (hntn.trans (Nat.cast_le.mpr (Nat.le_succ n)))
+    exact ⟨(neg_le_neg hAn).trans hs.1, hs.2⟩
+  let D := RealTimeInterval.closed (-(((n + 1 : ℕ) : ℝ) + 1)) 0
+    (neg_nonpos.mpr (add_nonneg (Nat.cast_nonneg (α := ℝ) (n + 1)) zero_le_one))
   let L : SolutionOn (I := I3) (M := P.limit.M)
       (RealTimeInterval.infiniteClosed 0 0 le_rfl) := { base.metric := G }
   let L' := L.timeRestrict D
@@ -83,7 +85,7 @@ theorem highCurvatureFlowSequence_ancient_limit_mixed_convergence
     (fun _ hs => hs.2) (fun _ hs => hs.2)
   have hcompare := eventually_metricComparisonOn_of_local_flow_convergence
     (U n) (fun i => F n (rho i - N n)) (fun i => hF n (rho i - N n)) L' hL'
-    (show -(((n + 1 : ℕ) : ℝ) + 1) < -((n + 1 : ℕ) : ℝ) by linarith)
+    (neg_lt_neg (lt_add_one ((n + 1 : ℕ) : ℝ)))
     (neg_neg_of_pos hnpos) rfl Subset.rfl (P.limit.metric.restrictOpen (U n))
     (hconv n)
     (fun i => ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term

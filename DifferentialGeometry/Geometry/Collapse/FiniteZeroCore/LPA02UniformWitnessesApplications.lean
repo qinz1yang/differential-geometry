@@ -62,13 +62,18 @@ theorem lpa02_eventually_model_balls_at_scale
           (_ : IsManifold I3 ∞ Ns) (_ : Ns ≃ₜ N),
           ∀ ρ' ∈ Icc (1 / 5 : ℝ) 2, ∃ Ψ : PartialDiffeomorph I3 I3 (X i) Ns ∞,
             Ψ.source = Metric.ball p (ρ' * (s * ρ i p)) ∧ Ψ.target = univ := by
-  obtain ⟨V, hTV, _, -, -, hall⟩ := lpa02_uniform_joint_zero_witnesses g hmetric hα hstand K hK
+  have hroot := lpa02_uniform_joint_zero_witnesses g hmetric hα hstand K hK
     A hA hder hΛ hw hwc (ε := 1 / 2) (δ' := 1) (e := 1 / 80) (T := T) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num)
+  obtain ⟨V, hTV, _, -, -, hall⟩ := hroot
   refine ⟨V, hTV, ?_⟩
   filter_upwards [hall, hρw] with i hi hiρ p
-  obtain ⟨s, hsI, -, N, mN, _, _, _, _, hprop, hconn, -, -, -, -, _, _, _, -, -, -, Ns, tNs, cNs,
-      hNs, hhom, hbuf, -, -, hball⟩ := hi p (ρ i p) (hρ i p) (hiρ p)
+  have hspec := hi p (ρ i p) (hρ i p) (hiρ p)
+  obtain ⟨s, hsI, _, N, mN, _, _, _, _, hprop, hconn, hmid⟩ := hspec
+  obtain ⟨-, -, -, -, hcone⟩ := hmid
+  obtain ⟨C, mC, o, hconeRest⟩ := hcone
+  obtain ⟨-, -, -, hNsPack⟩ := hconeRest
+  obtain ⟨Ns, tNs, cNs, hNs, hhom, hbuf, -, -, hball⟩ := hNsPack
   exact ⟨s, hsI, hbuf, N, mN, hprop, hconn, Ns, tNs, cNs, hNs, hhom, hball⟩
 
 end DifferentialGeometry.Geometry.Collapse

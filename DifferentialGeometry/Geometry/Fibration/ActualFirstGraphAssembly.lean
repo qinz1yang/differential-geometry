@@ -102,10 +102,14 @@ theorem tcpTagBudget_nonneg_KA7 {θ Δ Λ : ℝ} (hθ : 0 ≤ θ) (hΔ : 1 ≤ �
     0 ≤ tcpTagBudget θ Δ Λ := by
   have hB := one_le_tcpBlockBound
   have hN := one_le_fc07ActiveBound
-  have hΔ0 : 0 ≤ Δ := by linarith only [hΔ]
+  have hΔ0 : 0 ≤ Δ := le_trans zero_le_one hΔ
   rw [tcpTagBudget]
-  have h1 : 0 ≤ 5 * tcpBlockBound * (fc07ActiveBound + 1) * θ := by positivity
-  have h2 : 0 ≤ 200 * tcpBlockBound * Real.sqrt (fc07ActiveBound + 1) * Δ * Λ := by positivity
+  have h1 : 0 ≤ 5 * tcpBlockBound * (fc07ActiveBound + 1) * θ :=
+    mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) (by linarith only [hB]))
+      (by linarith only [hN])) hθ
+  have h2 : 0 ≤ 200 * tcpBlockBound * Real.sqrt (fc07ActiveBound + 1) * Δ * Λ :=
+    mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) (by linarith only [hB]))
+      (Real.sqrt_nonneg _)) hΔ0) hΛ
   linarith only [h1, h2]
 
 /-- The budget dominates the fixed-scale term `5C_B(N+1)θ` and the `ΔΛ` term. -/
@@ -114,9 +118,13 @@ theorem tcpTagBudget_ge_KA7 {θ Δ Λ : ℝ} (hθ : 0 ≤ θ) (hΔ : 1 ≤ Δ) (
       200 * tcpBlockBound * Real.sqrt (fc07ActiveBound + 1) * Δ * Λ ≤ tcpTagBudget θ Δ Λ := by
   have hB := one_le_tcpBlockBound
   have hN := one_le_fc07ActiveBound
-  have hΔ0 : 0 ≤ Δ := by linarith only [hΔ]
-  have h1 : 0 ≤ 5 * tcpBlockBound * (fc07ActiveBound + 1) * θ := by positivity
-  have h2 : 0 ≤ 200 * tcpBlockBound * Real.sqrt (fc07ActiveBound + 1) * Δ * Λ := by positivity
+  have hΔ0 : 0 ≤ Δ := le_trans zero_le_one hΔ
+  have h1 : 0 ≤ 5 * tcpBlockBound * (fc07ActiveBound + 1) * θ :=
+    mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) (by linarith only [hB]))
+      (by linarith only [hN])) hθ
+  have h2 : 0 ≤ 200 * tcpBlockBound * Real.sqrt (fc07ActiveBound + 1) * Δ * Λ :=
+    mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) (by linarith only [hB]))
+      (Real.sqrt_nonneg _)) hΔ0) hΛ
   rw [tcpTagBudget]
   constructor <;> linarith only [h1, h2]
 
@@ -126,13 +134,12 @@ theorem tcpTagBudget_fixed_KA7 {θ Δ Λ c : ℝ} (hθ : 0 ≤ θ) (hΔ : 1 ≤ 
   have hB := one_le_tcpBlockBound
   have hN := one_le_fc07ActiveBound
   have hle := (tcpTagBudget_ge_KA7 hθ hΔ hΛ).1
-  have h1 : c * tcpBlockBound * θ ≤ 5 * tcpBlockBound * θ := by
-    have : 0 ≤ tcpBlockBound * θ := by positivity
-    nlinarith only [mul_le_mul_of_nonneg_right hc this]
+  have h1 : c * tcpBlockBound * θ ≤ 5 * tcpBlockBound * θ :=
+    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hc (by linarith only [hB])) hθ
   have h2 : 5 * tcpBlockBound * θ ≤ 5 * tcpBlockBound * (fc07ActiveBound + 1) * θ := by
-    have : 0 ≤ 5 * tcpBlockBound * θ := by positivity
-    nlinarith only [mul_le_mul_of_nonneg_right
-      (show (1 : ℝ) ≤ fc07ActiveBound + 1 by linarith only [hN]) this]
+    have h5C : (0 : ℝ) ≤ 5 * tcpBlockBound := mul_nonneg (by norm_num) (by linarith only [hB])
+    have hN1 : (1 : ℝ) ≤ fc07ActiveBound + 1 := by linarith only [hN]
+    simpa only [mul_one] using mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hN1 h5C) hθ
   linarith only [h1, h2, hle]
 
 /-- The edge block errors (`n ≤ N`, `q = √(n + 1)`): `C_B qθ` and `(C_B + 4C_B q) qθ` are within
@@ -148,15 +155,18 @@ theorem tcpTagBudget_edge_KA7 {θ Δ Λ n : ℝ} (hθ : 0 ≤ θ) (hΔ : 1 ≤ �
   set q := Real.sqrt (n + 1) with hq
   have hq1 : 1 ≤ q := by rw [hq, Real.one_le_sqrt]; linarith only [hn]
   have hq2 : q ^ 2 = n + 1 := Real.sq_sqrt (by linarith only [hn])
-  have hqq : q ≤ q ^ 2 := by nlinarith only [hq1]
+  have hqq : q ≤ q ^ 2 := by
+    have hq0 : (0 : ℝ) ≤ q := le_trans zero_le_one hq1
+    simpa only [pow_two, mul_one] using mul_le_mul_of_nonneg_left hq1 hq0
   have hq2N : q ^ 2 ≤ fc07ActiveBound + 1 := by linarith only [hq2, hnN]
-  have hBθ : 0 ≤ tcpBlockBound * θ := by positivity
+  have hBθ : 0 ≤ tcpBlockBound * θ := mul_nonneg (by linarith only [hB]) hθ
   have e1 : (tcpBlockBound + tcpBlockBound * (4 * q)) * (q * θ) =
       tcpBlockBound * θ * q + 4 * (tcpBlockBound * θ) * q ^ 2 := by ring
   have h1 : tcpBlockBound * θ * q ≤ tcpBlockBound * θ * (fc07ActiveBound + 1) :=
     mul_le_mul_of_nonneg_left (hqq.trans hq2N) hBθ
   have h2 : 4 * (tcpBlockBound * θ) * q ^ 2 ≤ 4 * (tcpBlockBound * θ) * (fc07ActiveBound + 1) :=
-    mul_le_mul_of_nonneg_left hq2N (by positivity)
+    mul_le_mul_of_nonneg_left hq2N
+      (mul_nonneg (by norm_num) (mul_nonneg (by linarith only [hB]) hθ))
   constructor
   · have : tcpBlockBound * (q * θ) = tcpBlockBound * θ * q := by ring
     rw [this]
@@ -190,19 +200,21 @@ theorem tcpTagBudget_marker_KA7 {θ Δ Λ n : ℝ} (hθ : 0 ≤ θ) (hθ1 : θ �
   have hq1 : 1 ≤ q := by rw [hq, Real.one_le_sqrt]; linarith only [hn]
   have hq2 : q ^ 2 = n + 1 := Real.sq_sqrt (by linarith only [hn])
   have hq2N : q ^ 2 ≤ fc07ActiveBound + 1 := by linarith only [hq2, hnN]
-  have hqq : q ≤ q ^ 2 := by nlinarith only [hq1]
-  have hΔ0 : 0 ≤ Δ := by linarith only [hΔ]
+  have hqq : q ≤ q ^ 2 := by
+    have hq0 : (0 : ℝ) ≤ q := le_trans zero_le_one hq1
+    simpa only [pow_two, mul_one] using mul_le_mul_of_nonneg_left hq1 hq0
+  have hΔ0 : 0 ≤ Δ := le_trans zero_le_one hΔ
   have hΔΛ : 0 ≤ Δ * Λ := mul_nonneg hΔ0 hΛ
   have hΛΔ : Λ ≤ Δ * Λ := le_mul_of_one_le_left hΛ hΔ
   -- the `θ` parts
   have hθq : tcpBlockBound * (q * θ) ≤ tcpBlockBound * (fc07ActiveBound + 1) * θ := by
     have : tcpBlockBound * (q * θ) = tcpBlockBound * θ * q := by ring
     rw [this]
-    have h := mul_le_mul_of_nonneg_left (hqq.trans hq2N) (by positivity : 0 ≤ tcpBlockBound * θ)
+    have h := mul_le_mul_of_nonneg_left (hqq.trans hq2N)
+      (mul_nonneg (by linarith only [hB]) hθ : 0 ≤ tcpBlockBound * θ)
     linarith only [h]
   have hθe := (tcpTagBudget_edge_KA7 hθ hΔ hΛ hn hnN).2
   -- the `ΔΛ` parts, all `≤ C_B qN ΔΛ` times a numeral
-  have hBq : 0 ≤ tcpBlockBound * qN := by positivity
   have hv : 10 * Λ * (20 * q * Δ) ≤ 200 * tcpBlockBound * qN * Δ * Λ := by
     have h1 : q * (Δ * Λ) ≤ tcpBlockBound * qN * (Δ * Λ) := by
       have : q ≤ tcpBlockBound * qN :=
@@ -217,21 +229,26 @@ theorem tcpTagBudget_marker_KA7 {θ Δ Λ n : ℝ} (hθ : 0 ≤ θ) (hθ1 : θ �
   have hd2 : 10 * Λ * (tcpBlockBound * (4 * q + q * θ)) ≤
       50 * (tcpBlockBound * qN * (Δ * Λ)) := by
     have h45 : 4 * q + q * θ ≤ 5 * qN := by nlinarith only [hq1, hθ1, hqqN]
-    have h := mul_le_mul_of_nonneg_left h45 (by positivity : 0 ≤ 10 * Λ * tcpBlockBound)
+    have h := mul_le_mul_of_nonneg_left h45
+      (mul_nonneg (mul_nonneg (by norm_num) hΛ) (by linarith only [hB]) :
+        0 ≤ 10 * Λ * tcpBlockBound)
     have h' : 10 * Λ * tcpBlockBound * (5 * qN) ≤ 50 * (tcpBlockBound * qN * (Δ * Λ)) := by
-      have := mul_le_mul_of_nonneg_left hΛΔ (by positivity : 0 ≤ 50 * tcpBlockBound * qN)
+      have := mul_le_mul_of_nonneg_left hΛΔ
+        (mul_nonneg (mul_nonneg (by norm_num) (by linarith only [hB])) (Real.sqrt_nonneg _) :
+          0 ≤ 50 * tcpBlockBound * qN)
       linarith only [this]
     linarith only [h, h']
-  have hge := tcpTagBudget_ge_KA7 hθ hΔ hΛ
   have e200 : 200 * tcpBlockBound * qN * Δ * Λ = 200 * (tcpBlockBound * qN * (Δ * Λ)) := by ring
-  have hpos : 0 ≤ tcpBlockBound * qN * (Δ * Λ) := by positivity
+  have hpos : 0 ≤ tcpBlockBound * qN * (Δ * Λ) :=
+    mul_nonneg (mul_nonneg (by linarith only [hB]) (Real.sqrt_nonneg _)) hΔΛ
   have hfix : 5 * tcpBlockBound * (fc07ActiveBound + 1) * θ +
       200 * tcpBlockBound * qN * Δ * Λ = tcpTagBudget θ Δ Λ := by
     rw [tcpTagBudget]
   constructor
   · have h3 : tcpBlockBound * (fc07ActiveBound + 1) * θ ≤
         5 * tcpBlockBound * (fc07ActiveBound + 1) * θ := by
-      have : 0 ≤ tcpBlockBound * (fc07ActiveBound + 1) * θ := by positivity
+      have : 0 ≤ tcpBlockBound * (fc07ActiveBound + 1) * θ :=
+        mul_nonneg (mul_nonneg (by linarith only [hB]) (by linarith only [hN])) hθ
       linarith only [this]
     linarith only [hv, hθq, h3, hfix]
   · have h4 : (tcpBlockBound + tcpBlockBound * (4 * q)) * (q * θ) ≤
@@ -241,8 +258,11 @@ theorem tcpTagBudget_marker_KA7 {θ Δ Λ n : ℝ} (hθ : 0 ≤ θ) (hθ1 : θ �
       have h5 : (tcpBlockBound + tcpBlockBound * (4 * q)) * (q * θ) =
           tcpBlockBound * θ * q + 4 * (tcpBlockBound * θ) * q ^ 2 := by ring
       rw [h5]
-      have h6 := mul_le_mul_of_nonneg_left (hqq.trans hq2N) (by positivity : 0 ≤ tcpBlockBound * θ)
-      have h7 := mul_le_mul_of_nonneg_left hq2N (by positivity : 0 ≤ 4 * (tcpBlockBound * θ))
+      have h6 := mul_le_mul_of_nonneg_left (hqq.trans hq2N)
+        (mul_nonneg (by linarith only [hB]) hθ : 0 ≤ tcpBlockBound * θ)
+      have h7 := mul_le_mul_of_nonneg_left hq2N
+        (mul_nonneg (by norm_num) (mul_nonneg (by linarith only [hB]) hθ) :
+          0 ≤ 4 * (tcpBlockBound * θ))
       linarith only [h6, h7]
     linarith only [hd1, hd2, h4, hpos, hfix, e200]
 
@@ -429,12 +449,7 @@ theorem tcp05_circle_case_KA7
             (cgpCircleCoord P.toLocalChartFamily i hi x)
             (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)‖ ≤
           tcpTagBudget θ Δ Λ * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
-  have hcomp : tcpModelComponent P.toLocalChartFamily P.zero i S Se Ac cc A1 c1 Bτ cτ (.inl j) =
-      fun a => scaledCutoffBlock (ρ j.1 / ρ i) (circleCutoffBump_LC87 : ℝ² → ℝ)
-        (Ac (.inl j) a + cc (.inl j)) := by
-    simp only [tcpModelComponent, hji, hjS, ite_false, ite_true]
   have h := tg_circle_tag_KA6 P hi j hxj hxi hs (Ac (.inl j)) hA (cc (.inl j)) hval hder
-  have hP := tcpProfileBound_spec.1
   have hPB : 50 * (tcpProfileBound + 1) ≤ tcpBlockBound := tcpBlockBound_ge_KA6.1
   have hb1 : 50 * (tcpProfileBound + 1) * (θ / 2) ≤ tcpTagBudget θ Δ Λ := by
     have := tcpTagBudget_fixed_KA7 (c := 1 / 2) hθ hΔ hΛ (by norm_num)
@@ -448,9 +463,9 @@ theorem tcp05_circle_case_KA7
         3 / 2 * tcpBlockBound * θ := by
       nlinarith only [mul_le_mul_of_nonneg_right hPB hθ]
     linarith only [this, h2]
-  rw [hcomp]
-  refine ⟨h.1.trans hb1, fun w => (h.2 w).trans ?_⟩
-  exact mul_le_mul_of_nonneg_right hb2 (Real.sqrt_nonneg _)
+  simp only [tcpModelComponent, hji, hjS, ite_false, ite_true]
+  exact ⟨h.1.trans hb1,
+    fun w => (h.2 w).trans (mul_le_mul_of_nonneg_right hb2 (Real.sqrt_nonneg _))⟩
 
 open Classical in
 /-- **The own circle block** (`j.1 = i`): no error on `{|η_i| ≤ 8}`. -/
@@ -475,12 +490,10 @@ theorem tcp05_own_case_KA7
             (cgpCircleCoord P.toLocalChartFamily i hi x)
             (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)‖ ≤
           tcpTagBudget θ Δ Λ * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
-  have hcomp : tcpModelComponent P.toLocalChartFamily P.zero i S Se Ac cc A1 c1 Bτ cτ (.inl j) =
-      fun a => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ² × ℝ)) := by
-    simp only [tcpModelComponent, hji, ite_true]
   have hb := tcpTagBudget_nonneg_KA7 hθ hΔ hΛ
-  obtain ⟨h1, h2⟩ := tg_own_tag_KA7 P hi j hji hxi h8
-  rw [hcomp]
+  have hown := tg_own_tag_KA7 P hi j hji hxi h8
+  obtain ⟨h1, h2⟩ := hown
+  simp only [tcpModelComponent, hji, ite_true]
   refine ⟨?_, fun w => ?_⟩
   · rw [h1, sub_self, norm_zero]
     exact hb
@@ -522,10 +535,6 @@ theorem tcp05_slim_case_KA7
             (cgpCircleCoord P.toLocalChartFamily i hi x)
             (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)‖ ≤
           tcpTagBudget θ Δ Λ * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
-  have hcomp : tcpModelComponent P.toLocalChartFamily P.zero i S Se Ac cc A1 c1 Bτ cτ
-      (.inr (.inl j)) = fun a => blockLift_KC3 (sgpModelBlock (10 ^ 5 * Δ) (ρ j.1 / ρ i)
-        (A1 (.inr (.inl j)) a + c1 (.inr (.inl j)))) := by
-    simp only [tcpModelComponent, hjS, ite_true]
   have h := tg_slim_tag_KA7 P hΔ j hxj hs hcd (cgpCircleCoord P.toLocalChartFamily i hi)
     (A1 (.inr (.inl j))) hA (c1 (.inr (.inl j))) _ hval hder
     (fun w => norm_mvfderiv_circleCoord_le_KA6 P hi hxi w)
@@ -535,9 +544,9 @@ theorem tcp05_slim_case_KA7
   have hb2 : (tcpBlockBound + tcpBlockBound * 2) * (θ / 2) ≤ tcpTagBudget θ Δ Λ := by
     have := tcpTagBudget_fixed_KA7 (c := 3 / 2) hθ hΔ hΛ (by norm_num)
     linarith only [this]
-  rw [hcomp]
-  refine ⟨h.1.trans hb1, fun w => (h.2 w).trans ?_⟩
-  exact mul_le_mul_of_nonneg_right hb2 (Real.sqrt_nonneg _)
+  simp only [tcpModelComponent, hjS, ite_true]
+  exact ⟨h.1.trans hb1,
+    fun w => (h.2 w).trans (mul_le_mul_of_nonneg_right hb2 (Real.sqrt_nonneg _))⟩
 
 open Classical in
 /-- **The listed zero block** within the budget (TCP03 at accuracy `θ/2`). -/
@@ -578,11 +587,6 @@ theorem tcp05_zero_case_KA7
             (cgpCircleCoord P.toLocalChartFamily i hi x)
             (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)‖ ≤
           tcpTagBudget θ Δ Λ * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
-  have hcomp : tcpModelComponent P.toLocalChartFamily P.zero i S Se Ac cc A1 c1 Bτ cτ
-      (.inr (.inr (.inr (.inl k)))) = fun a => blockLift_KC3 (zeroModelBlock
-        ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i)
-        (A1 (.inr (.inr (.inr (.inl k)))) a + c1 (.inr (.inr (.inr (.inl k)))))) := by
-    simp only [tcpModelComponent, hkS, ite_true]
   have h := tg_zero_tag_KA7 P k hs hrd (cgpCircleCoord P.toLocalChartFamily i hi)
     (A1 (.inr (.inr (.inr (.inl k))))) hA (c1 (.inr (.inr (.inr (.inl k))))) _ hval hder
     (fun w => norm_mvfderiv_circleCoord_le_KA6 P hi hxi w)
@@ -592,9 +596,9 @@ theorem tcp05_zero_case_KA7
   have hb2 : (tcpBlockBound + tcpBlockBound * 2) * (θ / 2) ≤ tcpTagBudget θ Δ Λ := by
     have := tcpTagBudget_fixed_KA7 (c := 3 / 2) hθ hΔ hΛ (by norm_num)
     linarith only [this]
-  rw [hcomp]
-  refine ⟨h.1.trans hb1, fun w => (h.2 w).trans ?_⟩
-  exact mul_le_mul_of_nonneg_right hb2 (Real.sqrt_nonneg _)
+  simp only [tcpModelComponent, hkS, ite_true]
+  exact ⟨h.1.trans hb1,
+    fun w => (h.2 w).trans (mul_le_mul_of_nonneg_right hb2 (Real.sqrt_nonneg _))⟩
 
 open Classical in
 /-- **A listed edge block** (`j ∈ S_e`) within the budget, from the input comparison
@@ -640,17 +644,12 @@ theorem tcp05_edge_case_KA7
             (cgpCircleCoord P.toLocalChartFamily i hi x)
             (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)‖ ≤
           tcpTagBudget θ Δ Λ * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
-  have hcomp : tcpModelComponent P.toLocalChartFamily P.zero i S Se Ac cc A1 c1 Bτ cτ
-      (.inr (.inr (.inl j))) = fun a => blockLift_KC3 (tcpNetwork Δ
-        (fun k : Se => ρ k.1.1 / ρ i) (tcpEdgeInput P.toLocalChartFamily P.zero Se A1 c1 Bτ cτ a)
-        (some ⟨j, hj⟩)) := by
-    simp only [tcpModelComponent, hj, ↓reduceDIte]
   have h := tg_edge_tag_KA7 P.toLocalChartFamily P.zero Se τf A1 c1 Bτ cτ hΔ hx hcut hs hcard j hj
     hV (cgpCircleCoord P.toLocalChartFamily i hi) _ hval hder hbd
   have hb := tcpTagBudget_edge_KA7 hθ hΔ hΛ (Nat.cast_nonneg Se.card) hcard
-  rw [hcomp]
-  refine ⟨h.1.trans hb.1, fun w => (h.2 w).trans ?_⟩
-  exact mul_le_mul_of_nonneg_right hb.2 (Real.sqrt_nonneg _)
+  simp only [tcpModelComponent, hj, ↓reduceDIte]
+  exact ⟨h.1.trans hb.1,
+    fun w => (h.2 w).trans (mul_le_mul_of_nonneg_right hb.2 (Real.sqrt_nonneg _))⟩
 
 open Classical in
 /-- **The `E'` block** within the budget (`θ ≤ 1`). -/
@@ -769,7 +768,8 @@ theorem tcp05_off_case_KA7
             (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w) = 0 := by
   have hz := tcpModelComponent_eq_zero P.toLocalChartFamily P.zero i S Se Ac cc A1 c1 Bτ cτ hown t
     ht
-  obtain ⟨h1, h2⟩ := tg_unlisted_tag_KA7 P.toLocalChartFamily P.zero hx
+  have hunl := tg_unlisted_tag_KA7 P.toLocalChartFamily P.zero hx
+  obtain ⟨h1, h2⟩ := hunl
   have h0 : (0 : ℝ² → WithLp 2 (ℝ² × ℝ)) = fun _ => 0 := rfl
   rw [hz, h0]
   refine ⟨?_, fun w => ?_⟩
@@ -923,11 +923,11 @@ theorem tcp05_point_KA7
     fun w => norm_mvfderiv_circleCoord_le_KA6 P hi hxi w
   have hVs := contMDiffAt_tcpEdgeActual_KA7 P.toLocalChartFamily Se τf hτ.1
     (fun k hk => (hE ⟨k, hk⟩).2.2.1)
-  have hV : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, EuclideanSpace ℝ (Option Se))
-      (tcpEdgeActual P.toLocalChartFamily Se τf) x := hVs.mdifferentiableAt (by simp)
-  obtain ⟨hcv, hcd, hcb⟩ := tcp_edgeActual_compare_KA7 P.toLocalChartFamily P.zero Se τf A1 c1 Bτ
+  have hV := hVs.mdifferentiableAt (by simp)
+  have hedge := tcp_edgeActual_compare_KA7 P.toLocalChartFamily P.zero Se τf A1 c1 Bτ
     cτ η ν hν hθ hV (fun k => ⟨(hE k).2.2.2.1, (hE k).2.2.2.2⟩)
     ⟨hτ.2.2.1, hτ.2.2.2⟩ (fun k => (hE k).2.1) hτ.2.1 hηb
+  obtain ⟨hcv, hcd, hcb⟩ := hedge
   have hs : ∀ k : Se, ρ k.1.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2 := fun k => (hE k).1
   refine block_assembly_KA7
     (W := fun _ : CGPTag P.toLocalChartFamily P.zero => WithLp 2 (ℝ² × ℝ))
@@ -940,14 +940,16 @@ theorem tcp05_point_KA7
           simpa only [tcpModelActive, Finset.mem_union, Finset.mem_image, Finset.mem_insert,
             Finset.mem_singleton, cgpScaleTag, cgpEdgeTag, Sum.inl.injEq, Sum.inr.injEq,
             Sum.inl_ne_inr, Sum.inr_ne_inl, and_false, exists_false, or_false] using ht
-        obtain ⟨h1, h2, h3, h4, h5⟩ := hC j hji hjS
+        have hCj := hC j hji hjS
+        obtain ⟨h1, h2, h3, h4, h5⟩ := hCj
         exact tcp05_circle_case_KA7 P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ j hji hjS hxi h1 h2 h3
           h4 h5
     · have hjS : (.inr (.inl j) : CGPTag P.toLocalChartFamily P.zero) ∈ S := by
         simpa only [tcpModelActive, Finset.mem_union, Finset.mem_image, Finset.mem_insert,
           Finset.mem_singleton, cgpScaleTag, cgpEdgeTag, Sum.inl.injEq, Sum.inr.injEq,
           Sum.inl_ne_inr, Sum.inr_ne_inl, and_false, exists_false, or_false] using ht
-      obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hS j hjS
+      have hSj := hS j hjS
+      obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hSj
       exact tcp05_slim_case_KA7 P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ j hjS hxi h1 h2 h3 h4 h5 h6
     · have hj : j ∈ Se := by
         have h := ht
@@ -964,7 +966,8 @@ theorem tcp05_point_KA7
         simpa only [tcpModelActive, Finset.mem_union, Finset.mem_image, Finset.mem_insert,
           Finset.mem_singleton, cgpScaleTag, cgpEdgeTag, Sum.inl.injEq, Sum.inr.injEq,
           Sum.inl_ne_inr, Sum.inr_ne_inl, and_false, exists_false, or_false] using ht
-      obtain ⟨h1, h2, h3, h4, h5⟩ := hZ k hkS
+      have hZk := hZ k hkS
+      obtain ⟨h1, h2, h3, h4, h5⟩ := hZk
       exact tcp05_zero_case_KA7 P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ k hkS hxi h1 h2 h3 h4 h5
     · cases q
       · exact tcp05_scale_case_KA7 P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ hx

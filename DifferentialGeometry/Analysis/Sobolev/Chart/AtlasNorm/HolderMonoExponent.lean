@@ -100,36 +100,19 @@ private lemma iterWeakPartial_cross_exponent_ae_eq
       exact Filter.EventuallyEq.rfl
   | succ j ih =>
       rw [iterWeakPartial_succ, iterWeakPartial_succ]
-      have hfp_W1 : DeGiorgi.MemW1p p f Ω := by
-        rw [MemWkp_succ] at hfp; exact hfp.1
-      have hfp'_W1 : DeGiorgi.MemW1p p' f Ω := by
-        rw [MemWkp_succ] at hfp'; exact hfp'.1
-      have h_chosen_ae : chosenWeakPartialOrZero (d := d) p (β 0) f Ω
-          =ᵐ[(MeasureTheory.volume :
-                MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))).restrict Ω]
-          chosenWeakPartialOrZero (d := d) p' (β 0) f Ω :=
+      have hfp_W1 := MemWkp.memW1p hfp
+      have hfp'_W1 := MemWkp.memW1p hfp'
+      have h_chosen_ae :=
         Analysis.Sobolev.Chart.EuclideanIterated.chosenWeakPartialOrZero_cross_exponent_ae_eq
           (d := d) hp_one hp'_one hΩ_open hfp_W1 hfp'_W1 (β 0)
-      have hg_memWkp_p : MemWkp (d := d) j p
-          (chosenWeakPartialOrZero (d := d) p (β 0) f Ω) Ω := by
-        rw [MemWkp_succ] at hfp; exact hfp.2 (β 0)
-      have hg_memWkp_p' : MemWkp (d := d) j p'
-          (chosenWeakPartialOrZero (d := d) p' (β 0) f Ω) Ω := by
-        rw [MemWkp_succ] at hfp'; exact hfp'.2 (β 0)
-      have hg_memWkp_p_of_p' : MemWkp (d := d) j p
-          (chosenWeakPartialOrZero (d := d) p' (β 0) f Ω) Ω :=
+      have hg_memWkp_p := hfp.chosenWeakPartial_mem (β 0)
+      have hg_memWkp_p' := hfp'.chosenWeakPartial_mem (β 0)
+      have hg_memWkp_p_of_p' :=
         (MemWkp_congr_ae (d := d) hp_one hΩ_open h_chosen_ae).mp hg_memWkp_p
-      have h_bridge1 : iterWeakPartial (d := d) p j (fun i : Fin j => β i.succ)
-            (chosenWeakPartialOrZero (d := d) p (β 0) f Ω) Ω
-          =ᵐ[(MeasureTheory.volume :
-                MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))).restrict Ω]
-          iterWeakPartial (d := d) p j (fun i : Fin j => β i.succ)
-            (chosenWeakPartialOrZero (d := d) p' (β 0) f Ω) Ω :=
-        iterWeakPartial_ae_congr (d := d) hp_one hΩ_open j
-          (fun i : Fin j => β i.succ) h_chosen_ae
-      have h_bridge2 := ih (f := chosenWeakPartialOrZero (d := d) p' (β 0) f Ω)
-        hg_memWkp_p_of_p' hg_memWkp_p' (fun i : Fin j => β i.succ)
-      exact h_bridge1.trans h_bridge2
+      exact (iterWeakPartial_ae_congr (d := d) hp_one hΩ_open j
+          (fun i : Fin j => β i.succ) h_chosen_ae).trans
+        (ih (f := chosenWeakPartialOrZero (d := d) p' (β 0) f Ω)
+          hg_memWkp_p_of_p' hg_memWkp_p' (fun i : Fin j => β i.succ))
 
 private lemma iterWeakPartial_ae_zero_on_sdiff_K
     {d : ℕ}
@@ -146,8 +129,8 @@ private lemma iterWeakPartial_ae_zero_on_sdiff_K
   induction j generalizing f with
   | zero =>
       simp only [iterWeakPartial_zero]
-      have hKmeas : MeasurableSet K := hK_closed.measurableSet
-      have hΩmeas : MeasurableSet Ω := hΩ_open.measurableSet
+      have hKmeas := hK_closed.measurableSet
+      have hΩmeas := hΩ_open.measurableSet
       refine (ae_restrict_iff' (hΩmeas.diff hKmeas)).mpr ?_
       refine Filter.Eventually.of_forall ?_
       intro x hx
@@ -156,17 +139,9 @@ private lemma iterWeakPartial_ae_zero_on_sdiff_K
       exact image_eq_zero_of_notMem_tsupport hx_notsupp
   | succ j ih =>
       rw [iterWeakPartial_succ]
-      have hfW1p : DeGiorgi.MemW1p p f Ω := by
-        rw [MemWkp_succ] at hf_mem; exact hf_mem.1
-      have h_chosen_mem : MemWkp (d := d) j p
-          (chosenWeakPartialOrZero (d := d) p (β 0) f Ω) Ω := by
-        rw [MemWkp_succ] at hf_mem; exact hf_mem.2 (β 0)
-      have h_partial_ae_zero_off_support :
-          chosenWeakPartialOrZero (d := d) p (β 0) f Ω
-            =ᵐ[(MeasureTheory.volume :
-                  MeasureTheory.Measure
-                    (EuclideanSpace ℝ (Fin d))).restrict (Ω \ tsupport f)]
-            (fun _ => (0 : ℝ)) :=
+      have hfW1p := MemWkp.memW1p hf_mem
+      have h_chosen_mem := hf_mem.chosenWeakPartial_mem (β 0)
+      have h_partial_ae_zero_off_support :=
         chosenWeakPartialOrZero_ae_zero_on_sdiff_tsupport (d := d) hp_one hΩ_open
           hfW1p (β 0)
       have h_subset : Ω \ K ⊆ Ω \ tsupport f := by
@@ -182,7 +157,7 @@ private lemma iterWeakPartial_ae_zero_on_sdiff_K
             (fun _ => (0 : ℝ)) :=
         MeasureTheory.ae_restrict_of_ae_restrict_of_subset h_subset
           h_partial_ae_zero_off_support
-      have hKmeas : MeasurableSet K := hK_closed.measurableSet
+      have hKmeas := hK_closed.measurableSet
       set g : EuclideanSpace ℝ (Fin d) → ℝ :=
         chosenWeakPartialOrZero (d := d) p (β 0) f Ω with hg_def
       set gK : EuclideanSpace ℝ (Fin d) → ℝ := K.indicator g with hgK_def
@@ -198,45 +173,29 @@ private lemma iterWeakPartial_ae_zero_on_sdiff_K
             MeasureTheory.Measure
               (EuclideanSpace ℝ (Fin d))).restrict Ω] gK := by
         rw [hgK_def]
-        have hΩmeas : MeasurableSet Ω := hΩ_open.measurableSet
-        have hΩKmeas : MeasurableSet (Ω \ K) := hΩmeas.diff hKmeas
-        have h_partial_zero_off_K :
-            ∀ᵐ x ∂((MeasureTheory.volume :
-                MeasureTheory.Measure
-                  (EuclideanSpace ℝ (Fin d))).restrict (Ω \ K)), g x = 0 := by
-          filter_upwards [h_partial_ae_zero_off_K] with x hx
-          simpa using hx
-        rw [(MeasureTheory.ae_restrict_iff' hΩKmeas)] at h_partial_zero_off_K
+        have hΩmeas := hΩ_open.measurableSet
+        have hΩKmeas := hΩmeas.diff hKmeas
+        rw [Filter.EventuallyEq, MeasureTheory.ae_restrict_iff' hΩKmeas] at h_partial_ae_zero_off_K
         rw [Filter.EventuallyEq, MeasureTheory.ae_restrict_iff' hΩmeas]
-        filter_upwards [h_partial_zero_off_K] with x hx hx_Ω
+        filter_upwards [h_partial_ae_zero_off_K] with x hx hx_Ω
         by_cases h_in_K : x ∈ K
         · simp [Set.indicator_of_mem h_in_K]
         · have hx_diff : x ∈ Ω \ K := ⟨hx_Ω, h_in_K⟩
           have hgx : g x = 0 := hx hx_diff
           simp [Set.indicator_of_notMem h_in_K, hgx]
-      have h_gK_memWkp : MemWkp (d := d) j p gK Ω :=
+      have h_gK_memWkp :=
         (MemWkp_congr_ae (d := d) hp_one hΩ_open h_g_eq_gK).mp h_chosen_mem
-      have h_iter_gK : iterWeakPartial (d := d) p j
-            (fun i : Fin j => β i.succ) gK Ω
-          =ᵐ[(MeasureTheory.volume :
-                MeasureTheory.Measure
-                  (EuclideanSpace ℝ (Fin d))).restrict (Ω \ K)]
-          (fun _ => (0 : ℝ)) :=
+      have h_iter_gK :=
         ih (f := gK) h_gK_support h_gK_memWkp (fun i : Fin j => β i.succ)
-      have h_iter_g_vs_gK_onΩ : iterWeakPartial (d := d) p j
-            (fun i : Fin j => β i.succ) g Ω
-          =ᵐ[(MeasureTheory.volume :
-                MeasureTheory.Measure
-                  (EuclideanSpace ℝ (Fin d))).restrict Ω]
-          iterWeakPartial (d := d) p j (fun i : Fin j => β i.succ) gK Ω :=
+      have h_iter_g_vs_gK_onΩ :=
         iterWeakPartial_ae_congr (d := d) hp_one hΩ_open j
           (fun i : Fin j => β i.succ) h_g_eq_gK
-      have h_iter_g_vs_gK_onΩK : iterWeakPartial (d := d) p j
-            (fun i : Fin j => β i.succ) g Ω
-          =ᵐ[(MeasureTheory.volume :
-                MeasureTheory.Measure
-                  (EuclideanSpace ℝ (Fin d))).restrict (Ω \ K)]
-          iterWeakPartial (d := d) p j (fun i : Fin j => β i.succ) gK Ω :=
+      have h_iter_g_vs_gK_onΩK :
+          iterWeakPartial (d := d) p j (fun i : Fin j => β i.succ) g Ω
+            =ᵐ[(MeasureTheory.volume :
+                  MeasureTheory.Measure
+                    (EuclideanSpace ℝ (Fin d))).restrict (Ω \ K)]
+            iterWeakPartial (d := d) p j (fun i : Fin j => β i.succ) gK Ω :=
         MeasureTheory.ae_restrict_of_ae_restrict_of_subset
           (s := Ω \ K) (t := Ω) (Set.sdiff_subset) h_iter_g_vs_gK_onΩ
       exact h_iter_g_vs_gK_onΩK.trans h_iter_gK
@@ -253,23 +212,15 @@ private lemma iterWeakPartial_ae_eq_indicator
       =ᵐ[(MeasureTheory.volume :
             MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))).restrict Ω]
       K.indicator (iterWeakPartial (d := d) p j β f Ω) := by
-  have hKmeas : MeasurableSet K := hK_closed.measurableSet
-  have hΩmeas : MeasurableSet Ω := hΩ_open.measurableSet
-  have hΩKmeas : MeasurableSet (Ω \ K) := hΩmeas.diff hKmeas
-  have h_zero_off : iterWeakPartial (d := d) p j β f Ω
-      =ᵐ[(MeasureTheory.volume :
-            MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))).restrict (Ω \ K)]
-      (fun _ => (0 : ℝ)) :=
+  have hKmeas := hK_closed.measurableSet
+  have hΩmeas := hΩ_open.measurableSet
+  have hΩKmeas := hΩmeas.diff hKmeas
+  have h_zero_off :=
     iterWeakPartial_ae_zero_on_sdiff_K (d := d) hp_one hΩ_open hK_closed
       hf_support hf_mem β
-  have h_zero_off' : ∀ᵐ x ∂((MeasureTheory.volume :
-        MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))).restrict (Ω \ K)),
-      iterWeakPartial (d := d) p j β f Ω x = 0 := by
-    filter_upwards [h_zero_off] with x hx
-    simpa using hx
-  rw [MeasureTheory.ae_restrict_iff' hΩKmeas] at h_zero_off'
+  rw [Filter.EventuallyEq, MeasureTheory.ae_restrict_iff' hΩKmeas] at h_zero_off
   rw [Filter.EventuallyEq, MeasureTheory.ae_restrict_iff' hΩmeas]
-  filter_upwards [h_zero_off'] with x hx hx_Ω
+  filter_upwards [h_zero_off] with x hx hx_Ω
   by_cases h_in_K : x ∈ K
   · simp [Set.indicator_of_mem h_in_K]
   · have hx_diff : x ∈ Ω \ K := ⟨hx_Ω, h_in_K⟩
@@ -294,43 +245,19 @@ private lemma eLpNorm_iterWeakPartial_mono_exponent
         eLpNorm (iterWeakPartial (d := d) p j β f Ω) p
           ((MeasureTheory.volume :
               MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))).restrict Ω) := by
-  have hKmeas : MeasurableSet K := hK_closed.measurableSet
-  have hfp_j : MemWkp (d := d) j p f Ω := MemWkp.le_of_le hjk hfp
-  have hfp'_j : MemWkp (d := d) j p' f Ω := MemWkp.le_of_le hjk hfp'
-  have h_iter_cross : iterWeakPartial (d := d) p' j β f Ω
-      =ᵐ[(MeasureTheory.volume :
-            MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))).restrict Ω]
-      iterWeakPartial (d := d) p j β f Ω :=
+  have hKmeas := hK_closed.measurableSet
+  have hfp_j := MemWkp.le_of_le hjk hfp
+  have hfp'_j := MemWkp.le_of_le hjk hfp'
+  have h_iter_cross :=
     (iterWeakPartial_cross_exponent_ae_eq (d := d) hp_one hp'_one hΩ_open
       hfp_j hfp'_j β).symm
-  have h_eq1 : eLpNorm (iterWeakPartial (d := d) p' j β f Ω) p'
-        ((MeasureTheory.volume :
-            MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))).restrict Ω) =
-      eLpNorm (iterWeakPartial (d := d) p j β f Ω) p'
-        ((MeasureTheory.volume :
-            MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))).restrict Ω) :=
-    eLpNorm_congr_ae h_iter_cross
+  have h_eq1 := eLpNorm_congr_ae (p := p') h_iter_cross
   rw [h_eq1]
-  have h_iter_ae_eq_indicator : iterWeakPartial (d := d) p j β f Ω
-      =ᵐ[(MeasureTheory.volume :
-            MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))).restrict Ω]
-      K.indicator (iterWeakPartial (d := d) p j β f Ω) :=
+  have h_iter_ae_eq_indicator :=
     iterWeakPartial_ae_eq_indicator (d := d) hp_one hΩ_open hK_closed
       hf_support hfp_j β
-  have h_eq2 : eLpNorm (iterWeakPartial (d := d) p j β f Ω) p'
-        ((MeasureTheory.volume :
-            MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))).restrict Ω) =
-      eLpNorm (K.indicator (iterWeakPartial (d := d) p j β f Ω)) p'
-        ((MeasureTheory.volume :
-            MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))).restrict Ω) :=
-    eLpNorm_congr_ae h_iter_ae_eq_indicator
-  have h_eq3 : eLpNorm (iterWeakPartial (d := d) p j β f Ω) p
-        ((MeasureTheory.volume :
-            MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))).restrict Ω) =
-      eLpNorm (K.indicator (iterWeakPartial (d := d) p j β f Ω)) p
-        ((MeasureTheory.volume :
-            MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))).restrict Ω) :=
-    eLpNorm_congr_ae h_iter_ae_eq_indicator
+  have h_eq2 := eLpNorm_congr_ae (p := p') h_iter_ae_eq_indicator
+  have h_eq3 := eLpNorm_congr_ae (p := p) h_iter_ae_eq_indicator
   rw [h_eq2, h_eq3]
   have h_indic_p' :
       eLpNorm (K.indicator (iterWeakPartial (d := d) p j β f Ω)) p'
@@ -358,19 +285,9 @@ private lemma eLpNorm_iterWeakPartial_mono_exponent
     congr 1
     exact Set.inter_eq_left.mpr hK_subset
   rw [h_meas_eq]
-  have h_aem : AEStronglyMeasurable (iterWeakPartial (d := d) p j β f Ω)
-      ((MeasureTheory.volume :
-          MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))).restrict K) := by
-    have h_aem_Ω : AEStronglyMeasurable (iterWeakPartial (d := d) p j β f Ω)
-        ((MeasureTheory.volume :
-            MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))).restrict Ω) :=
-      (iterWeakPartial_memLp_of_memWkp (d := d) (p := p) hfp_j β).aestronglyMeasurable
-    have hK_sub_via : (MeasureTheory.volume :
-            MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))).restrict K ≤
-        (MeasureTheory.volume :
-            MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))).restrict Ω :=
-      Measure.restrict_mono_set MeasureTheory.volume hK_subset
-    exact h_aem_Ω.mono_measure hK_sub_via
+  have h_aem :=
+    ((iterWeakPartial_memLp_of_memWkp (d := d) (p := p) hfp_j β).aestronglyMeasurable).mono_measure
+      (Measure.restrict_mono_set MeasureTheory.volume hK_subset)
   have h_holder := MeasureTheory.eLpNorm_le_eLpNorm_mul_rpow_measure_univ
     (p := p') (q := p) (μ := (MeasureTheory.volume :
         MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))).restrict K)
@@ -391,8 +308,8 @@ private lemma eLpNorm_iterWeakPartial_mono_exponent
     _ = MeasureTheory.volume K ^ (1 / p'.toReal - 1 / p.toReal) *
           eLpNorm (iterWeakPartial (d := d) p j β f Ω) p
             ((MeasureTheory.volume :
-                MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))).restrict K) := by
-        rw [mul_comm]
+                MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))).restrict K) :=
+        mul_comm _ _
 
 private lemma exponent_nonneg
     {p p' : ℝ≥0∞} (hp_one : 1 ≤ p) (hp'_one : 1 ≤ p')
@@ -402,20 +319,12 @@ private lemma exponent_nonneg
     intro h
     rw [h] at hp'_le_p
     exact hp_top (top_le_iff.mp hp'_le_p)
-  have hp_pos : (0 : ℝ) < p.toReal := by
-    have h1 : (1 : ℝ) ≤ p.toReal := by
-      have := ENNReal.toReal_mono hp_top hp_one
-      simpa using this
-    linarith
-  have hp'_pos : (0 : ℝ) < p'.toReal := by
-    have h1 : (1 : ℝ) ≤ p'.toReal := by
-      have := ENNReal.toReal_mono hp'_top hp'_one
-      simpa using this
-    linarith
-  have hp'_le_real : p'.toReal ≤ p.toReal := ENNReal.toReal_mono hp_top hp'_le_p
-  have h_inv : 1 / p.toReal ≤ 1 / p'.toReal :=
-    one_div_le_one_div_of_le hp'_pos hp'_le_real
-  linarith
+  have hp_pos : (0 : ℝ) < p.toReal :=
+    lt_of_lt_of_le zero_lt_one (by simpa using ENNReal.toReal_mono hp_top hp_one)
+  have hp'_pos : (0 : ℝ) < p'.toReal :=
+    lt_of_lt_of_le zero_lt_one (by simpa using ENNReal.toReal_mono hp'_top hp'_one)
+  exact sub_nonneg.mpr (one_div_le_one_div_of_le hp'_pos
+    (ENNReal.toReal_mono hp_top hp'_le_p))
 
 theorem wkpNorm_chartPushed_mono_exponent_holder
     [CompactSpace M]
@@ -439,18 +348,14 @@ theorem wkpNorm_chartPushed_mono_exponent_holder
     chartTargetEuclid (I := I) (M := M) α with hΩ_def
   set Kset : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
     K (I := I) (M := M) α with hKset_def
-  have hΩ_open : IsOpen Ω :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
-  have hK_closed : IsClosed Kset := K_isClosed (I := I) (M := M) α
-  have hK_subset : Kset ⊆ Ω := K_subset_target (I := I) (M := M) α
-  have hK_vol_lt_top : MeasureTheory.volume Kset ≠ ⊤ :=
-    K_volume_lt_top (I := I) (M := M) α
+  have hΩ_open := chartTargetEuclid_isOpen (I := I) (M := M) α
+  have hK_closed := K_isClosed (I := I) (M := M) α
+  have hK_subset := K_subset_target (I := I) (M := M) α
+  have hK_vol_lt_top := K_volume_lt_top (I := I) (M := M) α
   set δ : ℝ := 1 / p'.toReal - 1 / p.toReal with hδ_def
   have hδ_nn : 0 ≤ δ := exponent_nonneg hp_one hp'_one hp'_le_p hp_top
   set Cenn : ℝ≥0∞ := MeasureTheory.volume Kset ^ δ with hCenn_def
-  have hCenn_ne_top : Cenn ≠ ⊤ := by
-    rw [hCenn_def]
-    exact ENNReal.rpow_ne_top_of_nonneg hδ_nn hK_vol_lt_top
+  have hCenn_ne_top := ENNReal.rpow_ne_top_of_nonneg hδ_nn hK_vol_lt_top
   refine ⟨Cenn.toReal, ENNReal.toReal_nonneg, ?_⟩
   intro u hu_mem
   set f : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
@@ -466,8 +371,7 @@ theorem wkpNorm_chartPushed_mono_exponent_holder
   have h_fR_support : tsupport fR ⊆ Kset := by
     rw [hfR_def, hKset_def]
     exact fRaw_tsupport_subset_K (I := I) (M := M) α u
-  have h_Cenn_eq_ofReal : Cenn = ENNReal.ofReal Cenn.toReal := by
-    rw [ENNReal.ofReal_toReal hCenn_ne_top]
+  have h_Cenn_eq_ofReal := (ENNReal.ofReal_toReal hCenn_ne_top).symm
   have h_wkpNorm_p'_eq : iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p' f Ω =
       iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p' fR Ω :=
     wkpNorm_congr_ae (d := Module.finrank ℝ E) hp'_one hΩ_open h_f_eq_fR
@@ -479,38 +383,18 @@ theorem wkpNorm_chartPushed_mono_exponent_holder
     rw [hfR_def]
     exact ChartTower.memWkp_chartPushedRaw_pou_mul_of_memWkpChart
       (I := I) (M := M) hp_one hu_mem α
-  have h_fR_memWkp_p' : MemWkp (d := Module.finrank ℝ E) k p' fR Ω := by
-    have hp'_top_or_eq : p' ≠ ⊤ := by
-      intro h
-      rw [h] at hp'_le_p
-      exact hp_top (top_le_iff.mp hp'_le_p)
-    exact EuclideanIteratedMonoExp.memWkp_mono_exponent_of_tsupport_subset
+  have h_fR_memWkp_p' :=
+    EuclideanIteratedMonoExp.memWkp_mono_exponent_of_tsupport_subset
       (d := Module.finrank ℝ E) k hΩ_open hK_closed hK_vol_lt_top
       hp'_one hp'_le_p h_fR_support h_fR_memWkp_p
-  rw [show (DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-      (d := Module.finrank ℝ E) k p' fR Ω) =
-      ∑ j ∈ Finset.range (k + 1),
-        ∑ β : Fin j → Fin (Module.finrank ℝ E),
-          eLpNorm (iterWeakPartial (d := Module.finrank ℝ E) p' j β fR Ω) p'
-            ((MeasureTheory.volume :
-                MeasureTheory.Measure
-                  (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).restrict Ω) from rfl]
-  rw [show (DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-      (d := Module.finrank ℝ E) k p fR Ω) =
-      ∑ j ∈ Finset.range (k + 1),
-        ∑ β : Fin j → Fin (Module.finrank ℝ E),
-          eLpNorm (iterWeakPartial (d := Module.finrank ℝ E) p j β fR Ω) p
-            ((MeasureTheory.volume :
-                MeasureTheory.Measure
-                  (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).restrict Ω) from rfl]
+  unfold DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
   rw [Finset.mul_sum]
   refine Finset.sum_le_sum ?_
   intro j hj
   rw [Finset.mul_sum]
   refine Finset.sum_le_sum ?_
   intro β _
-  have hj_le_k : j ≤ k := by
-    rw [Finset.mem_range] at hj; omega
+  have hj_le_k : j ≤ k := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
   have h_per := eLpNorm_iterWeakPartial_mono_exponent
     (d := Module.finrank ℝ E) hΩ_open hK_closed hK_subset
     hp_one hp'_one hp'_le_p h_fR_memWkp_p h_fR_memWkp_p' h_fR_support hj_le_k β

@@ -14,17 +14,16 @@ universe u
 
 private theorem disjoint_sigmaMk_image_of_ne {ι : Type u} {M : ι → Type u} {i i' : ι}
     (h : i ≠ i') (A : Set (M i)) (B : Set (M i')) :
-    Disjoint (Sigma.mk i '' A) (Sigma.mk i' '' B) := by
-  rw [Set.disjoint_left]
-  rintro _ ⟨a, -, rfl⟩ ⟨b, -, hb⟩
-  exact h (congrArg Sigma.fst hb).symm
+    Disjoint (Sigma.mk i '' A) (Sigma.mk i' '' B) :=
+  Set.disjoint_left.mpr fun _ hx hy =>
+    hx.elim fun _ ha => hy.elim fun _ hb => h (congrArg Sigma.fst (ha.2.trans hb.2.symm))
 
 private theorem disjoint_sigmaMk_image {ι : Type u} {M : ι → Type u} {i : ι}
     {A B : Set (M i)} (h : Disjoint A B) :
-    Disjoint (Sigma.mk i '' A) (Sigma.mk i '' B) := by
-  rw [Set.disjoint_left]
-  rintro _ ⟨a, ha, rfl⟩ ⟨b, hb, hba⟩
-  exact Set.disjoint_left.mp h ha ((sigma_mk_injective hba).symm ▸ hb)
+    Disjoint (Sigma.mk i '' A) (Sigma.mk i '' B) :=
+  Set.disjoint_left.mpr fun _ hx hy =>
+    hx.elim fun _ ha => hy.elim fun _ hb =>
+      Set.disjoint_left.mp h ha.1 (sigma_mk_injective (ha.2.trans hb.2.symm) ▸ hb.1)
 
 private theorem disjoint_sigmaMk_image_of_eq {ι : Type u} {M : ι → Type u} {i i' : ι}
     (h : i = i') {A : Set (M i)} {B : Set (M i')} (hd : Disjoint A (h ▸ B)) :
@@ -41,9 +40,8 @@ private theorem connectedComponents_mk_sigmaMk_eq_iff {ι : Type u} {M : ι → 
   · intro h
     have hmem : (⟨i', y'⟩ : Σ j, M j) ∈ connectedComponent (⟨i, y⟩ : Σ j, M j) :=
       (ConnectedComponents.coe_eq_coe').mp h.symm
-    have hsub := isPreconnected_connectedComponent.subset_isClopen isClopen_range_sigmaMk
-      ⟨⟨i, y⟩, mem_connectedComponent, ⟨y, rfl⟩⟩
-    obtain ⟨z, hz⟩ := hsub hmem
+    obtain ⟨z, hz⟩ := isPreconnected_connectedComponent.subset_isClopen isClopen_range_sigmaMk
+      ⟨⟨i, y⟩, mem_connectedComponent, ⟨y, rfl⟩⟩ hmem
     exact (Sigma.mk.inj_iff.mp hz).1
   · rintro rfl
     rw [ConnectedComponents.coe_eq_coe']
@@ -144,9 +142,8 @@ theorem componentCorrespondence_initialPartialRealization :
     (M := fun w => (G.vertexManifold w).Carrier) y.1 y'.1
 
 theorem cylinderComponentCovering_initialPartialRealization :
-    (initialPartialRealization G).CylinderComponentCovering := by
-  intro x
-  exact ⟨x.1, ⟨x.2, by rw [removedBallSet_empty]; exact Set.notMem_empty x.2⟩,
+    (initialPartialRealization G).CylinderComponentCovering :=
+  fun x => ⟨x.1, ⟨x.2, by rw [removedBallSet_empty]; exact Set.notMem_empty x.2⟩,
     (congrArg ConnectedComponents.mk (Sigma.eta x)).symm⟩
 
 end MarkedManifoldGraph
@@ -167,11 +164,7 @@ theorem hasBlockPresentation_initialPartialRealization (h : HasSummandComponentD
     (Z : ConnectedClosedOrientedManifold.{u} 3) :
     (initialPartialRealization G).HasBlockPresentation Z := by
   refine ⟨fun _ => 0, fun _ _ _ => rfl, fun v y => ?_⟩
-  have hb : (finiteConnectedSum
-      (G.vertexBlockList ∅ v ++ List.replicate 0 Z)).toClosedOrientedManifold =
-      (G.vertexManifold v).toClosedOrientedManifold := by
-    rw [vertexBlockList_empty, List.replicate_zero, List.append_nil, finiteConnectedSum_singleton]
-  rw [hb]
+  rw [vertexBlockList_empty, List.replicate_zero, List.append_nil, finiteConnectedSum_singleton]
   obtain ⟨e⟩ := h (G.Vertex) (fun w => (G.vertexManifold w).toClosedOrientedManifold) v y.1
   exact ⟨e.trans (ClosedOrientedManifold.componentOrientedDiffeomorph
     (G.vertexManifold v).toClosedOrientedManifold (ConnectedComponents.mk y.1))⟩
@@ -185,8 +178,8 @@ theorem isBlockInvariant_initialPartialRealization (h : HasSummandComponentDiffe
 
 theorem exists_initial_of_hasSummandComponentDiffeomorph (h : HasSummandComponentDiffeomorph.{u})
     (Z : ConnectedClosedOrientedManifold.{u} 3) :
-    ∃ P : PartialRealization G ∅, P.IsBlockInvariant Z := by
-  exact ⟨initialPartialRealization G, isBlockInvariant_initialPartialRealization G h Z⟩
+    ∃ P : PartialRealization G ∅, P.IsBlockInvariant Z :=
+  ⟨initialPartialRealization G, isBlockInvariant_initialPartialRealization G h Z⟩
 
 end MarkedManifoldGraph
 

@@ -20,45 +20,25 @@ theorem exists_embedding_heightSingularPoints_of_sdiff_subset
   classical
   let φ : heightSingularPoints S f → heightSingularPoints T g := fun q =>
     if hq : (q : E) = a then ⟨b, hb⟩
-    else ⟨q, (hsub ⟨q.property, by simpa only [mem_singleton_iff] using hq⟩).1⟩
+    else ⟨q, (hsub ⟨q.property, fun h => hq (mem_singleton_iff.mp h)⟩).1⟩
+  have hφa : ∀ q : heightSingularPoints S f, (q : E) = a → (φ q : E) = b :=
+    fun q hq => congrArg Subtype.val (dite_eq_left hq)
+  have hφn : ∀ q : heightSingularPoints S f, (q : E) ≠ a → (φ q : E) = q :=
+    fun q hq => congrArg Subtype.val (dite_eq_right hq)
   have hφ : Function.Injective φ := by
     intro q r hqr
     apply Subtype.ext
     by_cases hq : (q : E) = a
     · by_cases hr : (r : E) = a
       · exact hq.trans hr.symm
-      · have hrange := hsub
-          ⟨r.property, by simpa only [mem_singleton_iff] using hr⟩
-        have hv : b = (r : E) := calc
-          b = (φ q : E) := by simp only [φ, dite_eq_left hq]
-          _ = (φ r : E) := congrArg Subtype.val hqr
-          _ = r := by simp only [φ, dite_eq_right hr]
-        exfalso
-        apply hrange.2
-        rw [mem_singleton_iff]
-        exact hv.symm
+      · have hrange := hsub ⟨r.property, fun h => hr (mem_singleton_iff.mp h)⟩
+        have hv : b = (r : E) := by rw [← hφa q hq, hqr, hφn r hr]
+        exact absurd (mem_singleton_iff.mpr hv.symm) hrange.2
     · by_cases hr : (r : E) = a
-      · have hqrange := hsub
-          ⟨q.property, by simpa only [mem_singleton_iff] using hq⟩
-        have hv : (q : E) = b := calc
-          (q : E) = (φ q : E) := by simp only [φ, dite_eq_right hq]
-          _ = (φ r : E) := congrArg Subtype.val hqr
-          _ = b := by simp only [φ, dite_eq_left hr]
-        exfalso
-        apply hqrange.2
-        rw [mem_singleton_iff]
-        exact hv
-      · calc
-          (q : E) = (φ q : E) := by simp only [φ, dite_eq_right hq]
-          _ = (φ r : E) := congrArg Subtype.val hqr
-          _ = r := by simp only [φ, dite_eq_right hr]
-  let e : heightSingularPoints S f ↪ heightSingularPoints T g := ⟨φ, hφ⟩
-  refine ⟨e, ?_, ?_⟩
-  · intro q hq
-    change (φ q : E) = b
-    simp only [φ, dite_eq_left hq]
-  · intro q hq
-    change (φ q : E) = q
-    simp only [φ, dite_eq_right hq]
+      · have hqrange := hsub ⟨q.property, fun h => hq (mem_singleton_iff.mp h)⟩
+        have hv : (q : E) = b := by rw [← hφn q hq, hqr, hφa r hr]
+        exact absurd (mem_singleton_iff.mpr hv) hqrange.2
+      · rw [← hφn q hq, hqr, hφn r hr]
+  exact ⟨⟨φ, hφ⟩, hφa, hφn⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

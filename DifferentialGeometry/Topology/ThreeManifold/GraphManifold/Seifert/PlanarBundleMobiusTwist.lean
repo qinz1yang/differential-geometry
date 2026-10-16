@@ -321,13 +321,11 @@ def sectorHomeomorph : ↥(sector ∩ annulus) ≃ₜ ↥sectorBox where
       exact (pow_left_inj₀ (norm_nonneg _) hr.le two_ne_zero).mp h
     refine ⟨⟨?_, ?_⟩, ?_, ?_⟩
     · change 0 < p.1.2 * p.1.1 / Real.sqrt (p.1.1 ^ 2 + 1) + p.1.2 / Real.sqrt (p.1.1 ^ 2 + 1)
-      rw [← add_div]
-      apply div_pos _ hs
-      nlinarith
+      rw [← add_div, show p.1.2 * p.1.1 + p.1.2 = p.1.2 * (p.1.1 + 1) by ring]
+      exact div_pos (mul_pos hr (by linarith)) hs
     · change 0 < p.1.2 / Real.sqrt (p.1.1 ^ 2 + 1) - p.1.2 * p.1.1 / Real.sqrt (p.1.1 ^ 2 + 1)
-      rw [← sub_div]
-      apply div_pos _ hs
-      nlinarith
+      rw [← sub_div, show p.1.2 - p.1.2 * p.1.1 = p.1.2 * (1 - p.1.1) by ring]
+      exact div_pos (mul_pos hr (by linarith)) hs
     · rw [hn]
       exact h3
     · rw [hn]
@@ -451,8 +449,14 @@ theorem half_lt_cosAnn {x : annulusSurface.{u}.Carrier} (h1 : |(annEmb x).im| �
   rw [cosAnn, lt_div_iff₀ hn]
   have hsq := norm_sq_eq (annEmb x)
   have h3 : (annEmb x).im ^ 2 ≤ (annEmb x).re ^ 2 := by
-    nlinarith [abs_nonneg (annEmb x).im, sq_abs (annEmb x).im]
-  nlinarith
+    have h := pow_le_pow_left₀ (abs_nonneg (annEmb x).im) h1 2
+    simpa only [pow_two, abs_mul_abs_self] using h
+  have h4 : ‖annEmb x‖ ^ 2 < (2 * (annEmb x).re) ^ 2 := by
+    rw [hsq, mul_pow, show (2 : ℝ) ^ 2 = 4 by norm_num]
+    linarith [h3, pow_pos h2 2]
+  have h5 : ‖annEmb x‖ < 2 * (annEmb x).re :=
+    (sq_lt_sq₀ (norm_nonneg (annEmb x)) (by linarith : (0 : ℝ) ≤ 2 * (annEmb x).re)).mp h4
+  linarith
 
 theorem cosAnn_lt_neg_half {x : annulusSurface.{u}.Carrier}
     (h1 : |(annEmb x).im| ≤ -(annEmb x).re) (h2 : (annEmb x).re < 0) : cosAnn x < -(1 / 2) := by
@@ -460,8 +464,14 @@ theorem cosAnn_lt_neg_half {x : annulusSurface.{u}.Carrier}
   rw [cosAnn, div_lt_iff₀ hn]
   have hsq := norm_sq_eq (annEmb x)
   have h3 : (annEmb x).im ^ 2 ≤ (annEmb x).re ^ 2 := by
-    nlinarith [abs_nonneg (annEmb x).im, sq_abs (annEmb x).im]
-  nlinarith
+    have h := pow_le_pow_left₀ (abs_nonneg (annEmb x).im) h1 2
+    simpa only [pow_two, abs_mul_abs_self, neg_mul_neg] using h
+  have h4 : ‖annEmb x‖ ^ 2 < (2 * (-(annEmb x).re)) ^ 2 := by
+    rw [show (2 * (-(annEmb x).re)) ^ 2 = 4 * (annEmb x).re ^ 2 by ring, hsq]
+    linarith [h3, sq_pos_of_ne_zero (ne_of_lt h2)]
+  have h5 : ‖annEmb x‖ < 2 * (-(annEmb x).re) :=
+    (sq_lt_sq₀ (norm_nonneg (annEmb x)) (by linarith : (0 : ℝ) ≤ 2 * (-(annEmb x).re))).mp h4
+  linarith
 
 theorem seamCutoff_eq_zero {x : annulusSurface.{u}.Carrier} (h : 1 / 2 ≤ cosAnn x) :
     seamCutoff x = 0 :=
@@ -567,12 +577,22 @@ theorem seamZone_right {x : annulusSurface.{u}.Carrier} (hx : x ∈ seamZone.{u}
     linarith
   · refine (cosAnn_lt_neg_half ?_ ?_).le
     · rw [hre, him, abs_le]
-      constructor <;> nlinarith
-    · rw [hre]
-      nlinarith
+      have hA : k * (annEmb x).im ≤ k * (annEmb x).re :=
+        mul_le_mul_of_nonneg_left hi.2.le hk.le
+      have hB : -(k * (annEmb x).re) ≤ k * (annEmb x).im := by
+        have h := mul_lt_mul_of_pos_left hi.1 hk
+        rw [mul_neg] at h
+        exact h.le
+      constructor
+      · simpa only [neg_neg] using neg_le_neg hA
+      · simpa only [neg_neg] using neg_le_neg hB
+    · have hkr : 0 < k * (annEmb x).re := mul_pos hk hr
+      rw [hre]
+      linarith
   · change 0 < (annEmb (annDeck x)).im - (annEmb (annDeck x)).re
     rw [hre, him]
-    nlinarith
+    have hA : k * (annEmb x).im < k * (annEmb x).re := mul_lt_mul_of_pos_left hi.2 hk
+    linarith
 
 theorem seamZone_left {x : annulusSurface.{u}.Carrier} (hx : x ∈ seamZone.{u})
     (hr : (annEmb x).re < 0) :
@@ -592,12 +612,24 @@ theorem seamZone_left {x : annulusSurface.{u}.Carrier} (hx : x ∈ seamZone.{u})
     linarith
   · refine (half_lt_cosAnn ?_ ?_).le
     · rw [hre, him, abs_le]
-      constructor <;> nlinarith
-    · rw [hre]
-      nlinarith
+      have hi1 : (annEmb x).re < (annEmb x).im := by linarith [hi.1]
+      have hC : k * (annEmb x).re < k * (annEmb x).im := mul_lt_mul_of_pos_left hi1 hk
+      have hD : k * (annEmb x).im < -(k * (annEmb x).re) := by
+        have h := mul_lt_mul_of_pos_left hi.2 hk
+        rwa [mul_neg] at h
+      constructor
+      · simpa only [neg_neg] using neg_le_neg hD.le
+      · simpa only [neg_neg] using neg_le_neg hC.le
+    · have hkr : 0 < -(k * (annEmb x).re) := by
+        simpa only [mul_neg] using mul_pos hk (neg_pos.mpr hr)
+      rw [hre]
+      linarith
   · change 0 < (annEmb (annDeck x)).re + (annEmb (annDeck x)).im
     rw [hre, him]
-    nlinarith
+    have hD : k * (annEmb x).im < -(k * (annEmb x).re) := by
+      have h := mul_lt_mul_of_pos_left hi.2 hk
+      rwa [mul_neg] at h
+    linarith
 
 theorem im_annDeck_neg_iff (x : annulusSurface.{u}.Carrier) :
     (annEmb (annDeck x)).im < 0 ↔ 0 < (annEmb x).im := by

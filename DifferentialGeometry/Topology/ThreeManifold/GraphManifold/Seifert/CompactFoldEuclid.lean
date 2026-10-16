@@ -169,30 +169,45 @@ def radThree : ℝ := (Real.sin σ.θ₁ + Real.sin σ.θ₂ - Real.sin σ.θ₃
 
 theorem radOne_pos : 0 < σ.radOne := by
   have h := σ.sin_θ₁_eq
-  have := cos_lt_one_aux σ.θ₂_pos σ.θ₂_le
-  have := cos_lt_one_aux σ.θ₃_pos σ.θ₃_le
-  have := σ.sin_θ₂_pos
-  have := σ.sin_θ₃_pos
+  have h2 := σ.sin_θ₂_pos
+  have h3 := σ.sin_θ₃_pos
+  have hc2 : 0 < 1 - Real.cos σ.θ₂ := by linarith [cos_lt_one_aux σ.θ₂_pos σ.θ₂_le]
+  have hc3 : 0 < 1 - Real.cos σ.θ₃ := by linarith [cos_lt_one_aux σ.θ₃_pos σ.θ₃_le]
+  have hkey : Real.sin σ.θ₃ + Real.sin σ.θ₂ - Real.sin σ.θ₁ =
+      Real.sin σ.θ₂ * (1 - Real.cos σ.θ₃) + Real.sin σ.θ₃ * (1 - Real.cos σ.θ₂) := by
+    rw [h]
+    ring
   unfold radOne
-  nlinarith
+  rw [hkey]
+  exact div_pos (add_pos (mul_pos h2 hc3) (mul_pos h3 hc2)) (by norm_num)
 
 theorem radTwo_pos : 0 < σ.radTwo := by
   have h := σ.sin_θ₂_eq
-  have := cos_lt_one_aux σ.θ₁_pos σ.θ₁_le
-  have := cos_lt_one_aux σ.θ₃_pos σ.θ₃_le
-  have := σ.sin_θ₁_pos
-  have := σ.sin_θ₃_pos
+  have h1 := σ.sin_θ₁_pos
+  have h3 := σ.sin_θ₃_pos
+  have hc1 : 0 < 1 - Real.cos σ.θ₁ := by linarith [cos_lt_one_aux σ.θ₁_pos σ.θ₁_le]
+  have hc3 : 0 < 1 - Real.cos σ.θ₃ := by linarith [cos_lt_one_aux σ.θ₃_pos σ.θ₃_le]
+  have hkey : Real.sin σ.θ₃ + Real.sin σ.θ₁ - Real.sin σ.θ₂ =
+      Real.sin σ.θ₁ * (1 - Real.cos σ.θ₃) + Real.sin σ.θ₃ * (1 - Real.cos σ.θ₁) := by
+    rw [h]
+    ring
   unfold radTwo
-  nlinarith
+  rw [hkey]
+  exact div_pos (add_pos (mul_pos h1 hc3) (mul_pos h3 hc1)) (by norm_num)
 
 theorem radThree_pos : 0 < σ.radThree := by
   have h := σ.sin_θ₃_eq
-  have := cos_lt_one_aux σ.θ₁_pos σ.θ₁_le
-  have := cos_lt_one_aux σ.θ₂_pos σ.θ₂_le
-  have := σ.sin_θ₁_pos
-  have := σ.sin_θ₂_pos
+  have h1 := σ.sin_θ₁_pos
+  have h2 := σ.sin_θ₂_pos
+  have hc1 : 0 < 1 - Real.cos σ.θ₁ := by linarith [cos_lt_one_aux σ.θ₁_pos σ.θ₁_le]
+  have hc2 : 0 < 1 - Real.cos σ.θ₂ := by linarith [cos_lt_one_aux σ.θ₂_pos σ.θ₂_le]
+  have hkey : Real.sin σ.θ₁ + Real.sin σ.θ₂ - Real.sin σ.θ₃ =
+      Real.sin σ.θ₁ * (1 - Real.cos σ.θ₂) + Real.sin σ.θ₂ * (1 - Real.cos σ.θ₁) := by
+    rw [h]
+    ring
   unfold radThree
-  nlinarith
+  rw [hkey]
+  exact div_pos (add_pos (mul_pos h1 hc2) (mul_pos h2 hc1)) (by norm_num)
 
 theorem radOne_add_radTwo : σ.radOne + σ.radTwo = Real.sin σ.θ₃ := by
   unfold radOne radTwo
@@ -962,7 +977,8 @@ theorem orders_mem :
   generalize σ.p₁ = a at *
   generalize σ.p₂ = b at *
   generalize σ.p₃ = c at *
-  interval_cases a <;> interval_cases b <;> interval_cases c <;> simp_all
+  interval_cases a <;> interval_cases b <;> interval_cases c <;>
+    (first | decide | norm_num at e)
 
 end EuclidShape
 

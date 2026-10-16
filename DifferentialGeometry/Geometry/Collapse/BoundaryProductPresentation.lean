@@ -40,8 +40,9 @@ theorem exists_boundary_presentation_of_product {W : CompactCarrier.{u}}
       G.components.count = 1 ∧ G.pairing.count = 0 ∧ G.externalCount = 2 ∧
       ∃ e' : Fin B.count ≃ Fin G.externalCount,
         ∀ i, Set.range (G.external.torusMap (e' i)) = B.component i := by
-  obtain ⟨G, -, hc, hp, he, -⟩ := exists_rawGraphPresentation_of_torusProduct_diffeomorph e
-  exact ⟨G, hc, hp, he, G.external_matching B⟩
+  exact (exists_rawGraphPresentation_of_torusProduct_diffeomorph e).elim fun G h =>
+    h.elim fun _ hconj =>
+      ⟨G, hconj.1, hconj.2.1, hconj.2.2.1, G.external_matching B⟩
 
 /-- A nearly cuspidal boundary of a carrier diffeomorphic to `T² × I` has exactly two
 components. -/
@@ -50,9 +51,9 @@ theorem NearlyCuspidalBoundary.count_eq_two_of_torusProduct {W : CompactCarrier.
     (B : NearlyCuspidalBoundary W g K δ)
     (e : annulusCircleCarrier.{u}.Carrier ≃ₘ⟮annulusCircleCarrier.{u}.model, W.model⟯ W.Carrier) :
     B.count = 2 := by
-  obtain ⟨G, -, -, he, e', -⟩ := exists_boundary_presentation_of_product B e
-  have h := Fintype.card_congr e'
-  rw [Fintype.card_fin, Fintype.card_fin, he] at h
-  exact h
+  exact (exists_boundary_presentation_of_product B e).elim fun G hconj =>
+    hconj.2.2.2.elim fun e' hfin =>
+      (Fintype.card_fin B.count).symm.trans
+        ((Fintype.card_congr e').trans ((Fintype.card_fin G.externalCount).trans hconj.2.2.1))
 
 end DifferentialGeometry.Geometry.Collapse

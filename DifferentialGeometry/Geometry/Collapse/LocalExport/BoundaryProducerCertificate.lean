@@ -48,9 +48,8 @@ theorem exists_validDPThresholds_BAUGC
     (hν : 0 < ν) (hν3 : 3 * ν ≤ threeSplittingExclusionThreshold.{0, 0}) :
     ∃ χ : BoundaryChainThresholds_BSTD2, χ.ν = ν ∧ ValidDPThresholds_BAUGC Γ Sg eg χ :=
   exists_validDPThresholds_of_circlePort_BAUGC
-    (by
-      intro ν' Γ' sg' eg' hΓ' _ hsg' hsgΓ' _ heg' heg1' _ hν' hν1'
-      exact port_circle_interior_table_BAUGP hΓ' hsg' hsgΓ' heg' heg1' hν' hν1')
+    (fun {ν' Γ' sg' eg'} hΓ' _ hsg' hsgΓ' _ heg' heg1' _ hν' hν1' =>
+      @port_circle_interior_table_BAUGP ν' Γ' sg' eg' hΓ' hsg' hsgΓ' heg' heg1' hν' hν1')
     hΓ hΓ1 hsg hsgΓ
     hsgC0 hsgC1 hsgC2 heg heg1 hegΓ hν hν3
 

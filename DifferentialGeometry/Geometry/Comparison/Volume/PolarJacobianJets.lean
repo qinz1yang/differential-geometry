@@ -141,7 +141,13 @@ theorem intrinsicFrameMetric_first_jet_swap_last
         (fun _ ↦ a) c b := by
   have hfun : (fun z : E ↦ intrinsicFrameMetric (I := I) g hEnorm p z b c) =
       (fun z : E ↦ intrinsicFrameMetric (I := I) g hEnorm p z c b) := by
+    let hNorm : ∀ x : M, ∀ v : TangentSpace I x,
+        ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)) :=
+      fun x v ↦ hEnorm x v
     funext z
+    change intrinsicFrameMetric (I := I) g hNorm p z b c =
+      intrinsicFrameMetric (I := I) g hNorm p z c b
+    rw [intrinsicFrameMetric_apply]
     exact g.symm _ _ _
   have h := congrArg (fun f : E → ℝ ↦
       iteratedFDeriv ℝ 1 f 0 (fun _ ↦ a)) hfun

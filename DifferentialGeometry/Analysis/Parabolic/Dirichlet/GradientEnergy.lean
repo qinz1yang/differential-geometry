@@ -129,7 +129,8 @@ private theorem ae_cutoff_gradient_flux_eq_fixed_density
         (∑ i, c i j (t, z) * dirichletLocalWeakPartialLp q α hΩ₀ hΩ₀c hΩ₀s i (v t) z) -
           ∑ i, c i j (t, z) * fderiv ℝ η z (EuclideanSpace.single i 1) * V (t, z) := by
   intro ρ σ r A c V j
-  have h := ae_cutoff_gradient_flux_eq_density_ratio q G.metric α hΩ hΩc hΩs hΩ₀ hΩ₀c hΩ₀s
+  have h := ae_cutoff_gradient_flux_eq_density_ratio (Z := ℝ) (μ := μ) (Ω := Ω) (Ω₀ := Ω₀)
+    (η := η) q G.metric α hΩ hΩc hΩs hΩ₀ hΩ₀c hΩ₀s
     hsub u v k H hv hweak hη hηc j
   have hV := (dirichletLocalSpacetimeWeakPartialLp_coeFn q α hΩ hΩc hΩs
     (timeMeasure T) k u).filter_mono (ae_mono hμ)
@@ -235,8 +236,10 @@ private theorem exists_cutoff_gradient_energy_of_timeH1
                 ∫ s, ζ s * β (t₀ + s) (v (t₀ + s)) ∂timeMeasure (t₁ - t₀) := by
   intro ν E hflux hpacket
   obtain ⟨v, w, ℓ, hv, hw, hd, htest, hℓ⟩ := hpacket
-  obtain ⟨Lm, hβ, hLm⟩ := exists_cutoff_forcing_dual q hG isCompact_Icc hreg
+  have hLmExists := exists_cutoff_forcing_dual (D := D) (G := G) (J := Icc t₀ t₁)
+    (Ω := Ω₀) (μ := μ) (η := η) q hG isCompact_Icc hreg
     α hΩ₀ hΩ₀c hΩ₀s hμ.le V hV hη v ℓ form hform Q B hQ hℓ (hflux v hv)
+  obtain ⟨Lm, hβ, hLm⟩ := hLmExists
   have hpair (z : Lp (H1ComplDirichlet q) 2 μ) :
       (∫ t, ℓ t (z t) ∂μ) = (∫ t, (ℓ + Lm) t (z t) ∂μ) -
         ∫ t, form t (v t) (z t) ∂μ := by
@@ -375,13 +378,15 @@ theorem IsWeakEvolutionSolution.exists_timeH1_cutoff_gradient_energy
               (hΩ₀Ω.trans (subset_closure.trans hΩs)) i (v (t₀ + s))‖ ^ 2 ∂timeMeasure (t₁ - t₀)) ≤
               (3 * (K : ℝ) / 2) * ∫ s, ‖H1ComplDirichletToLp q (v (t₀ + s))‖ ^ 2 ∂timeMeasure (t₁ - t₀) +
                 ∫ s, ζ s * β (t₀ + s) (v (t₀ + s)) ∂timeMeasure (t₁ - t₀) := by
+  intro μ ν ρ σ r A U V
   have hΩ₀c : IsCompact (closure Ω₀) :=
     hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
   have hΩ₀s : closure Ω₀ ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target :=
     hΩ₀Ω.trans (subset_closure.trans hΩs)
   have htime : Icc t₀ t₁ ⊆ Icc (0 : ℝ) T :=
     fun t ht => ⟨ht₀.le.trans ht.1, ht.2.trans ht₁.le⟩
-  have hexForm := exists_local_dirichlet_bilinear_form_family q hG
+  have hexForm := exists_local_dirichlet_bilinear_form_family (D := D) (G := G)
+    (J := Icc t₀ t₁) (Ω := Ω₀) q hG
     isCompact_Icc (htime.trans hreg) α hΩ₀ hΩ₀c hΩ₀s
   let form := Classical.choose hexForm
   have hformData := Classical.choose_spec hexForm
@@ -389,19 +394,21 @@ theorem IsWeakEvolutionSolution.exists_timeH1_cutoff_gradient_energy
   have hformm := hformData.2.1
   let CF := Classical.choose hformData.2.2
   have hCF := (Classical.choose_spec hformData.2.2).2
-  have hexCoerc := exists_local_dirichlet_integral_lower_bound q hG
+  have hexCoerc := exists_local_dirichlet_integral_lower_bound (D := D) (G := G)
+    (J := Icc t₀ t₁) (Ω := Ω₀) q hG
     isCompact_Icc (htime.trans hreg) α hΩ₀ hΩ₀c hΩ₀s
   let c := Classical.choose hexCoerc
   have hcoercData := Classical.choose_spec hexCoerc
   have hc := hcoercData.1
   have hcoerc := hcoercData.2
-  intro μ ν ρ σ r A U V
   classical
-  obtain ⟨R, hRpacket⟩ :=
-    hu.exists_timeH1_cutoff_gradient_dual_deriv hXcont hacont α hΩ hΩc hΩs hXsmooth
-      ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω hη hηc hηs
-  obtain ⟨H, hHpacket⟩ := hRpacket
-  obtain ⟨F, hp⟩ := hHpacket
+  have hdual :=
+    IsWeakEvolutionSolution.exists_timeH1_cutoff_gradient_dual_deriv
+      (q := q) (D := D) (G := G) (hG := hG) (T := T) (hT := hT) (hreg := hreg)
+      (X := X) (a := a) (Bx := Bx) (Bv := Bv) (hX := hX) (htrace := htrace)
+      (f₀ := f₀) (u := u) (t₀ := t₀) (t₁ := t₁) (Ω₀ := Ω₀) (η := η)
+      hXcont hacont α hΩ hΩc hΩs hu hXsmooth ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω hη hηc hηs
+  obtain ⟨R, H, F, hp⟩ := hdual
   refine Exists.intro R (Exists.intro H (Exists.intro F ?_))
   refine And.intro hp.1 ?_
   have hp₁ := hp.2
@@ -426,12 +433,15 @@ theorem IsWeakEvolutionSolution.exists_timeH1_cutoff_gradient_energy
   have hsub : Ω₀ ⊆ Ω := subset_closure.trans hΩ₀Ω
   have hV : MemLp (V k) 2 ν := (Lp.memLp (V k)).mono_measure
     (Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono hsub le_rfl))
-  refine exists_cutoff_gradient_energy_of_timeH1 q hG ht₀₁.le μ hμ (htime.trans hreg)
+  refine exists_cutoff_gradient_energy_of_timeH1 (D := D) (G := G) (T := T) (t₀ := t₀)
+    (t₁ := t₁) (Ω₀ := Ω₀) (η := η) (CF := CF)
+    q hG ht₀₁.le μ hμ (htime.trans hreg)
     α hΩ₀ hΩ₀c hΩ₀s u k (V k) hV hη form hform
     (fun x y => (hformm x y).mono_measure hμJ) (hCF.filter_mono (ae_mono hμJ))
     c (fun t ht x => (hcoerc t ht x).trans_eq (hform t x x).symm) (Q k) (B k) (hQ k) ?_ (htimeH1 k)
   intro v hv
-  exact ae_cutoff_gradient_flux_eq_fixed_density q G α hΩ hΩc hΩs
+  exact ae_cutoff_gradient_flux_eq_fixed_density (D := D) (Ω := Ω) (Ω₀ := Ω₀) (T := T)
+    (η := η) q G α hΩ hΩc hΩs
     hΩ₀ hΩ₀c hΩ₀s hsub (μ := μ) Measure.restrict_le_self u v k (H k) hv (hH k) hη hηc
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

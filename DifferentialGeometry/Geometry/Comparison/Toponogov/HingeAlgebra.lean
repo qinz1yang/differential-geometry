@@ -44,19 +44,18 @@ theorem equalArm_le_two_mul_sin_half_of_sq_le
     (hθ : θ ∈ Icc (0 : ℝ) Real.pi)
     (hhinge : c ^ 2 ≤ 2 * a ^ 2 * (1 - Real.cos θ)) :
     c ≤ 2 * a * Real.sin (θ / 2) := by
-  have hsin : 0 ≤ Real.sin (θ / 2) := by
-    apply Real.sin_nonneg_of_nonneg_of_le_pi
-    · linarith [hθ.1]
-    · linarith [hθ.2, Real.pi_pos]
-  have hrhs : 0 ≤ 2 * a * Real.sin (θ / 2) := by positivity
+  have hsin : 0 ≤ Real.sin (θ / 2) :=
+    Real.sin_nonneg_of_nonneg_of_le_pi (div_nonneg hθ.1 zero_le_two)
+      ((div_le_iff₀ two_pos).mpr
+        (le_trans hθ.2 (le_mul_of_one_le_right Real.pi_pos.le one_le_two)))
+  have hrhs : 0 ≤ 2 * a * Real.sin (θ / 2) :=
+    mul_nonneg (mul_nonneg zero_le_two ha) hsin
   have hhalf : 2 * Real.sin (θ / 2) ^ 2 = 1 - Real.cos θ := by
     have h := Real.cos_two_mul_eq_one_sub (θ / 2)
     rw [show 2 * (θ / 2) = θ by ring] at h
-    linarith
-  apply (sq_le_sq₀ hc hrhs).mp
-  calc
-    c ^ 2 ≤ 2 * a ^ 2 * (1 - Real.cos θ) := hhinge
-    _ = (2 * a * Real.sin (θ / 2)) ^ 2 := by rw [← hhalf]; ring
+    rw [h]
+    ring
+  exact (sq_le_sq₀ hc hrhs).mp (hhinge.trans (le_of_eq (by rw [← hhalf]; ring)))
 
 section TangentAngle
 
@@ -80,10 +79,9 @@ theorem comparisonAngle_le_tangentAngle_of_unit_hinge
     (hhinge : c ^ 2 ≤
       a ^ 2 + b ^ 2 - 2 * a * b * g.inner x v w) :
     comparisonAngle a b c ≤ tangentAngle g v w := by
-  apply comparisonAngle_le_of_hinge_sq ha hb hreverse htriangle
+  exact comparisonAngle_le_of_hinge_sq ha hb hreverse htriangle
     (tangentAngle_mem_Icc g v w)
-  rw [cos_tangentAngle_of_unit g hv hw]
-  exact hhinge
+    (by rw [cos_tangentAngle_of_unit g hv hw]; exact hhinge)
 
 theorem equalArm_le_two_mul_sin_half_tangentAngle_of_unit
     (g : SmoothRiemannianMetric I M) {x : M}
@@ -92,10 +90,9 @@ theorem equalArm_le_two_mul_sin_half_tangentAngle_of_unit
     {a c : ℝ} (ha : 0 ≤ a) (hc : 0 ≤ c)
     (hhinge : c ^ 2 ≤ 2 * a ^ 2 * (1 - g.inner x v w)) :
     c ≤ 2 * a * Real.sin (tangentAngle g v w / 2) := by
-  apply equalArm_le_two_mul_sin_half_of_sq_le ha hc
+  exact equalArm_le_two_mul_sin_half_of_sq_le ha hc
     (tangentAngle_mem_Icc g v w)
-  rw [cos_tangentAngle_of_unit g hv hw]
-  exact hhinge
+    (by rw [cos_tangentAngle_of_unit g hv hw]; exact hhinge)
 
 end TangentAngle
 
@@ -104,21 +101,19 @@ section Regression
 
 example {a : ℝ} (ha : 0 ≤ a) :
     2 * a = 2 * a * Real.sin (Real.pi / 2) := by
-  apply le_antisymm
-  · apply equalArm_le_two_mul_sin_half_of_sq_le ha (by positivity)
-      ⟨Real.pi_pos.le, le_rfl⟩
+  refine le_antisymm ?_ ?_
+  · refine equalArm_le_two_mul_sin_half_of_sq_le ha (mul_nonneg zero_le_two ha)
+      ⟨Real.pi_pos.le, le_rfl⟩ ?_
     rw [Real.cos_pi]
-    ring_nf
-    exact le_rfl
-  · simp
+    exact le_of_eq (by ring)
+  · rw [Real.sin_pi_div_two, mul_one]
 
 example {a c : ℝ} (ha : 0 ≤ a) (hc : 0 ≤ c)
     (hhinge : c ^ 2 ≤ 2 * a ^ 2 * (1 - Real.cos 0)) :
     c = 0 := by
-  have hle : c ≤ 2 * a * Real.sin (0 / 2) :=
-    equalArm_le_two_mul_sin_half_of_sq_le ha hc
-      ⟨le_rfl, Real.pi_pos.le⟩ hhinge
-  norm_num at hle
+  have hle : c ≤ 0 :=
+    (equalArm_le_two_mul_sin_half_of_sq_le ha hc ⟨le_rfl, Real.pi_pos.le⟩ hhinge).trans
+      (le_of_eq (by rw [zero_div, Real.sin_zero, mul_zero]))
   exact le_antisymm hle hc
 
 end Regression

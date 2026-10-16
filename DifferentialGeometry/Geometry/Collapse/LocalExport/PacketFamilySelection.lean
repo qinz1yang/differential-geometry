@@ -68,7 +68,7 @@ theorem exists_fin_packet_family_curvatureScale
   have hLip : LipschitzWith ⟨c, hc.le⟩ ρ :=
     inducedMetricSpace_lipschitzWith_iff.2 (abs_curvatureScale_sub_le g hfin hc.le)
   have hD : 0 < 3 * C + 2 * a := by positivity
-  have hDc : (3 * C + 2 * a) * c < 1 := by nlinarith
+  have hDc : (3 * C + 2 * a) * c < 1 := by nlinarith only [hsel, hover]
   have hpacket' : ∀ p ∈ S, ∃ P : Pk, center P = p ∧
       Metric.ball p (4 * a * ρ p) ⊆ plateau P ∧ domain P ⊆ Metric.ball p (C * ρ p) := by
     intro p hp
@@ -76,7 +76,7 @@ theorem exists_fin_packet_family_curvatureScale
     exact hpacket p hp
   have h := exists_fin_packet_family_of_ricci_bound g hEnorm S hLip
     (fun p => mul_pos hc (toReal_curvatureRadius_pos g (hfin p))) ha hC (inv_nonneg.mpr hD.le)
-    (show c * a ≤ 1 / 2 by linarith) hover (fun p _ => by
+    (show c * a ≤ 1 / 2 by linarith only [hsel]) hover (fun p _ => by
       rw [inducedMetricSpace_ball g]
       exact ricciBoundedBelowOn_curvatureScale g (hfin p) hc hD hDc)
     center plateau domain hpacket'

@@ -37,22 +37,18 @@ theorem exists_small_superlevel_homeomorph
   obtain ⟨ζ,hζ,hsmall,hcritical,_⟩ := exists_regular_boundary_band hr.continuous hrpos W.isOpen hBW
     (fun y hy => hunit y hy.2)
   let η : ℝ := min (ζ/2) (δ/4)
-  have hη : 0 < η := lt_min (by positivity) (by positivity)
-  have hηζ : η < ζ := lt_of_le_of_lt (min_le_left _ _) (by linarith)
+  have hη : 0 < η := lt_min (half_pos hζ) (div_pos hδ (by norm_num))
+  have hηζ : η < ζ := lt_of_le_of_lt (min_le_left _ _) (half_lt_self hζ)
   have hηδ : 2 * η < δ := by
     have hh : η ≤ δ/4 := min_le_right _ _
     linarith
   refine ⟨η,hη,(fun x hx => hηζ.trans (hcritical x hx)),?_⟩
   intro a ha
   have haδ : 2 * a < δ := lt_of_le_of_lt (mul_le_mul_of_nonneg_left ha (by norm_num)) hηδ
-  have houtside : ∀ x ∉ range c, a ≤ r x := by
-    intro x hx
-    by_contra hn
-    have hxr : r x ≤ ζ := (lt_of_not_ge hn).le.trans (ha.trans hηζ.le)
-    have hw : x ∈ W := hsmall hxr
-    exact hx (image_subset_range _ _ hw.1)
-  obtain ⟨h,_⟩ := DifferentialGeometry.Topology.Collar.exists_homeomorph_superlevel_of_collar c hc.isEmbedding
-    haδ hδε.le hopen hheight houtside
-  exact ⟨h⟩
+  have houtside : ∀ x ∉ range c, a ≤ r x := fun x hx =>
+    le_of_not_gt fun hlt =>
+      hx (image_subset_range _ _ (hsmall (hlt.le.trans (ha.trans hηζ.le))).1)
+  exact (DifferentialGeometry.Topology.Collar.exists_homeomorph_superlevel_of_collar c hc.isEmbedding
+    haδ hδε.le hopen hheight houtside).elim fun h _ => ⟨h⟩
 
 end DifferentialGeometry.Manifold.Boundary

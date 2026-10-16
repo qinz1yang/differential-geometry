@@ -203,16 +203,9 @@ theorem exists_second_weak_time_derivative_of_heat_timeH1
     filter_upwards [hformula, hF₀, ae_all_iff.mpr hV₀] with p hp hf hv
     change R p = ∑ i : (Fin (Module.finrank ℝ EuN) × Fin (Module.finrank ℝ EuN)) ⊕
       (Fin (Module.finrank ℝ EuN) ⊕ Unit), B i p * Y i p
-    rw [Fintype.sum_sum_type, Fintype.sum_sum_type]
-    change R p = (∑ ij : Fin (Module.finrank ℝ EuN) × Fin (Module.finrank ℝ EuN),
-        P ij.1 ij.2 p * H ij.1 ij.2 p) + ((∑ i, Q i p * V₀ i p) + ∑ _ : Unit, 1 * F₀ p)
-    simp only [Fintype.sum_prod_type, one_mul, Fintype.sum_unique]
-    rw [hf]
-    simp_rw [hv]
-    rw [hp]
-    change (ρ p)⁻¹ * (∑ i, ∑ j, (A i j p * H i j p +
-      fderiv ℝ (fun z => A i j (p.1, z)) p.2 (EuclideanSpace.single j 1) * V i p)) + F p = _
-    simp only [P, Q, Finset.mul_sum, Finset.sum_add_distrib, Finset.sum_mul, mul_add, mul_assoc, add_assoc]
+    simp only [B, Y, Sum.elim_inl, Sum.elim_inr, Fintype.sum_sum_type, Fintype.sum_prod_type,
+      Fintype.sum_unique, one_mul, hf, hv, hp, ρ, A, V, F, P, Q, Finset.mul_sum,
+      Finset.sum_add_distrib, Finset.sum_mul, mul_add, mul_assoc, add_assoc]
   obtain ⟨Rt, _, hRt⟩ := DifferentialGeometry.Analysis.Sobolev.exists_lp_weak_deriv_of_ae_eq_finite_sum
     Finset.univ (isOpen_Ioo.prod hΩ₀) (by norm_num : (1 : ℝ≥0∞) ≤ 2) (1, 0) R Y DY B
     (fun i _ => hbound _ (hBreg i)) (fun i _ => hbound _ (hDBreg i)) (fun i _ => hBs i)

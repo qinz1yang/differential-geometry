@@ -42,13 +42,15 @@ theorem NearlyCuspidalBoundary.exists_collar_ball_data_of_distanceToBoundary_le_
       (Integral.Measure.riemannianVolumeMeasure torusModel Torus
         (B.collar i).cusp.torusMetric univ).toReal ≤ 4 * Real.pi * δ ^ 2 := by
   obtain ⟨i, x, z, hz0, hz, hxp⟩ := B.exists_collar_height_lt_eleven hδ hp
-  have hval : (halfSpaceOneLift z).val 0 = z := by
-    rw [halfSpaceOneLift_val_zero, max_eq_left hz0]
-  refine ⟨i, (x, halfSpaceOneLift z), by rw [hval]; exact hz0, by rw [hval]; exact hz, hxp,
-    fun r hr => ?_, B.torus_riemannianEDistOf_le_two_mul hδ i,
+  have hval : (halfSpaceOneLift z).val 0 = z :=
+    (halfSpaceOneLift_val_zero z).trans (max_eq_left hz0)
+  have hz0' : 0 ≤ (halfSpaceOneLift z).val 0 := hz0.trans hval.ge
+  have hz' : (halfSpaceOneLift z).val 0 < 11 := hval.le.trans_lt hz
+  have h96 : (halfSpaceOneLift z).val 0 ≤ 96 := hz'.le.trans (by norm_num : (11 : ℝ) ≤ 96)
+  refine ⟨i, (x, halfSpaceOneLift z), hz0', hz', hxp, fun r hr => ?_,
+    B.torus_riemannianEDistOf_le_two_mul hδ i,
     B.torus_area_le_four_pi_mul_sq hδ i⟩
   rw [← hxp]
-  exact (B.collar i).riemannianBallOf_subset_image_window_of_le_hundredth hδ
-    (by change (halfSpaceOneLift z).val 0 ≤ 96; rw [hval]; linarith) hr
+  exact (B.collar i).riemannianBallOf_subset_image_window_of_le_hundredth hδ h96 hr
 
 end DifferentialGeometry.Geometry.Collapse

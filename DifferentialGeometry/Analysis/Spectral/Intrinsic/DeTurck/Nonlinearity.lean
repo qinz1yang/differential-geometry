@@ -102,16 +102,7 @@ private theorem rhsDiffSection_eval
       (deTurckRHSSection (I := I) g_bg g').toSection y
         (ContinuousMultilinearMap.constOfIsEmpty ℝ
           (fun _ : Fin 0 => TangentSpace I y) (1 : ℝ))) v = _
-  rw [Tensor0SSpace.eval_sub]
-  change Tensor0SSpace.eval
-      ((deTurckRHSSection (I := I) g_bg g).toSection y
-        (ContinuousMultilinearMap.constOfIsEmpty ℝ
-          (fun _ : Fin 0 => TangentSpace I y) (1 : ℝ))) v -
-    Tensor0SSpace.eval
-      ((deTurckRHSSection (I := I) g_bg g').toSection y
-        (ContinuousMultilinearMap.constOfIsEmpty ℝ
-          (fun _ : Fin 0 => TangentSpace I y) (1 : ℝ))) v = _
-  rw [deTurckRHSSection_eval (I := I) g_bg g y v,
+  rw [Tensor0SSpace.eval_sub, deTurckRHSSection_eval (I := I) g_bg g y v,
     deTurckRHSSection_eval (I := I) g_bg g' y v]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in

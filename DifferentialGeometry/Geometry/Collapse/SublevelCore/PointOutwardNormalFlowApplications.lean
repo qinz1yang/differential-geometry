@@ -61,7 +61,7 @@ theorem soul_normal_diffeomorph_point_outward_rays
           (∀ q : S, e ⟨q, 0⟩ = q.1) ∧
           ∀ (q : S) (v : normalBundleFiber (I := I) g S q), g.inner q.1 v.1 v.1 = 1 →
             ∀ t : ℝ, ℓ < t → e ⟨q, t • v⟩ = ϕ (t - ℓ) (e ⟨q, ℓ • v⟩) := by
-  obtain ⟨S, hconv, hB, hSne, hScomp, V, ϕ, ℓ, hℓ, A₂, hA₂, -, -, hIntegral, hpoint, e, he,
+  let ⟨S, hconv, hB, hSne, hScomp, V, ϕ, ℓ, hℓ, A₂, hA₂, _, _, hIntegral, hpoint, e, he,
     hezero⟩ := exists_point_outward_normalFlow_data (I := I) g hEnorm hsec p
   refine ⟨S, hconv, hB, hSne, hScomp, V, ϕ, ℓ, hℓ, A₂, hA₂, hIntegral, hpoint, e, hezero, ?_⟩
   intro q v hv t ht

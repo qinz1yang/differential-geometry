@@ -37,8 +37,7 @@ theorem staircaseEngineFrontier_of_framedPairwiseApproximateIsometries
   obtain ⟨C⟩ :=
     exists_connectedCanonicalMetricCompactness_of_hasSubsequencePairwiseApproximateIsometries
       (I := I) Y hcomplete hconnected (h Y hcomplete hconnected hinj hbounds)
-  refine ⟨C.canonical, ?_⟩
-  exact C.connected
+  exact ⟨C.canonical, C.connected⟩
 
 open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions in
 theorem framedPairwiseApproximateIsometries_of_seqBoundedGeometry
@@ -71,9 +70,7 @@ theorem staircaseEngineFrontier_of_seqBoundedGeometry
   have hCconn : @ConnectedSpace C.compactness.limit.M C.compactness.limit.topology :=
     b.higher_regularity_canonical_metric_compactness_connected (Classical.choice hd)
       (hcomplete.subseq φ) (PointedRiemannianSeq.connected_subseq hconnected φ)
-  exact ⟨C.ofSubsequence φ hφ, by
-    change @ConnectedSpace C.compactness.limit.M C.compactness.limit.topology
-    exact hCconn⟩
+  exact ⟨C.ofSubsequence φ hφ, hCconn⟩
 
 def StaircaseEngineSubsequenceFrontier
     (X : PointedRiemannianSeq.{u, uE, uH} (I := I)) : Prop :=
@@ -130,9 +127,7 @@ theorem exists_local_pointed_metric_compactness_of_staircaseEngineSubsequenceFro
   obtain ⟨C, hCconn⟩ := hfrontier φ hφ hb (hcomplete.subseq φ)
     (PointedRiemannianSeq.connected_subseq hconnected φ) (hinj.subseq φ) hb
   let C₀ : CanonicalMetricCompactness (I := I) X := C.ofSubsequence φ hφ
-  refine ⟨C₀.compactness, C₀.domain_eq_canonical, C₀.reference_eq_limit, ?_⟩
-  change @ConnectedSpace C.compactness.limit.M C.compactness.limit.topology
-  exact hCconn
+  exact ⟨C₀.compactness, C₀.domain_eq_canonical, C₀.reference_eq_limit, hCconn⟩
 
 theorem exists_local_pointed_metric_compactness_of_framedApproximateIsometries
     (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
@@ -173,14 +168,13 @@ theorem exists_local_pointed_metric_compactness_of_framedApproximateIsometries
         D.referenceMetric = D.limitMetric) ∧
       (let _ : TopologicalSpace P.limit.M := P.limit.topology
        ConnectedSpace P.limit.M) := by
-  refine exists_local_pointed_metric_compactness_of_staircaseEngineSubsequenceFrontier
-    (I := I) X hcomplete hconnected hinj hjets ?_
-  intro φ _hφ _hb hcompleteφ hconnectedφ hinjφ hb
-  obtain ⟨C⟩ :=
-    exists_connectedCanonicalMetricCompactness_of_hasSubsequencePairwiseApproximateIsometries
-      (I := I) (X.subseq φ) hcompleteφ hconnectedφ
-      (hpair φ _hφ hcompleteφ hconnectedφ hinjφ hb)
-  exact ⟨C.canonical, C.connected⟩
+  exact exists_local_pointed_metric_compactness_of_staircaseEngineSubsequenceFrontier
+    (I := I) X hcomplete hconnected hinj hjets
+    (fun φ _hφ _hb hcompleteφ hconnectedφ hinjφ hb =>
+      (exists_connectedCanonicalMetricCompactness_of_hasSubsequencePairwiseApproximateIsometries
+        (I := I) (X.subseq φ) hcompleteφ hconnectedφ
+        (hpair φ _hφ hcompleteφ hconnectedφ hinjφ hb)).elim
+        (fun C => ⟨C.canonical, C.connected⟩))
 
 end CheegerGromovCompactness
 end DifferentialGeometry

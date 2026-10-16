@@ -191,7 +191,8 @@ theorem natAbs_count_le (hkl : k = l + 1) {S : (Fin k → ℝ) → EuclideanSpac
         refine ⟨hw, ?_⟩
         rcases hsgn w hw with h | h <;> simp [h]
       exact Set.Infinite.mono hsub hfin
-    simp [hzero]
+    rw [hzero]
+    simp
 
 theorem exists_opposite_signs (hkl : k = l + 1) {S : (Fin k → ℝ) → EuclideanSpace ℝ (Fin l)}
     {U : Set (Fin k → ℝ)} (hU : IsOpen U) (hray : rayInvariant S U) (htr : transverse S U)
@@ -505,10 +506,9 @@ theorem natAbs_count_le_zerosCard {p q : M} (hp : p ∈ B.lowerIndexCriticalPoin
     rw [← (B.D.chart q hqc).hkidx]; exact (B.mem_upperIndexCriticalPoints.1 hq).2
   have hkl : (B.D.chart q hqc).k = (B.D.chart p hpc).k + 1 := by rw [hkq, hkp]
   have hR : 2 * B.ε ≤ (B.D.chart q hqc).R ^ 2 := by
-    have h1 := B.hrm q hqc
-    have h2 := (B.D.hrm q hqc).2
-    have h3 := B.D.rm_pos q hqc
-    nlinarith [B.hε]
+    have hrm0 := B.D.rm_pos q hqc
+    have := pow_le_pow_left₀ hrm0.le (B.D.hrm q hqc).2 2
+    linarith [pow_pos hrm0 2, B.hrm q hqc]
   have hU : IsOpen (B.D.sardDom p hqc B.ε B.c B.ε hpc) :=
     GradientLikeStrip.isOpen_sardDom B.hε.le hR
   have hray : SardData.rayInvariant (B.D.sardMap p hqc B.ε B.c B.ε hpc)
@@ -695,11 +695,11 @@ theorem joinedIn_det_pos {k : ℕ} {A B : Matrix (Fin k) (Fin k) ℝ} (hA : 0 < 
       · subst a
         by_cases hbi : b = i
         · subst b
-          simp [hij, hij.symm]
+          simp [hij.symm]
         · by_cases hbj : b = j
           · subst b
             simp [hij, hij.symm]
-          · simp [hij, hij.symm, Ne.symm hbi, Ne.symm hbj]
+          · simp [hij.symm, Ne.symm hbi, Ne.symm hbj]
       · by_cases haj : a = j
         · subst a
           by_cases hbi : b = i
@@ -707,12 +707,12 @@ theorem joinedIn_det_pos {k : ℕ} {A B : Matrix (Fin k) (Fin k) ℝ} (hA : 0 < 
             simp [hij, hij.symm]
           · by_cases hbj : b = j
             · subst b
-              simp [hij, hij.symm]
-            · simp [hij, hij.symm, Ne.symm hbi, Ne.symm hbj]
+              simp [hij]
+            · simp [hij, Ne.symm hbi, Ne.symm hbj]
         · by_cases hab : a = b
           · subst b
-            simp [hai, Ne.symm hai, haj, Ne.symm haj]
-          · simp [hai, Ne.symm hai, haj, Ne.symm haj, hab]
+            simp [Ne.symm hai, Ne.symm haj]
+          · simp [Ne.symm hai, Ne.symm haj, hab]
     have hRR : (1 - Matrix.single i i 1 - Matrix.single j j 1 - Matrix.single i j 1
           + Matrix.single j i (1 : ℝ)) * (1 - Matrix.single i i 1 - Matrix.single j j 1
           - Matrix.single i j 1 + Matrix.single j i 1)
@@ -730,7 +730,7 @@ theorem joinedIn_det_pos {k : ℕ} {A B : Matrix (Fin k) (Fin k) ℝ} (hA : 0 < 
         · by_cases hbj : b = j
           · subst b
             simp [hij, hij.symm]
-          · simp [hij, hij.symm, Ne.symm hbi, Ne.symm hbj]
+          · simp [hij.symm, Ne.symm hbi, Ne.symm hbj]
       · by_cases haj : a = j
         · subst a
           by_cases hbi : b = i
@@ -739,11 +739,11 @@ theorem joinedIn_det_pos {k : ℕ} {A B : Matrix (Fin k) (Fin k) ℝ} (hA : 0 < 
           · by_cases hbj : b = j
             · subst b
               simp [hij, hij.symm]
-            · simp [hij, hij.symm, Ne.symm hbi, Ne.symm hbj]
+            · simp [hij, Ne.symm hbi, Ne.symm hbj]
         · by_cases hab : a = b
           · subst b
             simp [hai, Ne.symm hai, haj, Ne.symm haj]
-          · simp [hai, Ne.symm hai, haj, Ne.symm haj, hab]
+          · simp [Ne.symm hai, Ne.symm haj, hab]
     simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, Matrix.mul_one,
       Matrix.TransvectionStruct.toMatrix_mk]
     rw [← hRR, ← hR, Matrix.mul_assoc, Matrix.mul_assoc]
@@ -831,8 +831,7 @@ theorem joinedIn_det_pos {k : ℕ} {A B : Matrix (Fin k) (Fin k) ℝ} (hA : 0 < 
         rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ (⟨0, hk⟩ : Fin k))] at hD
         have hP : 0 < ∏ a ∈ Finset.univ.erase (⟨0, hk⟩ : Fin k), D a :=
           Finset.prod_pos (fun a ha => hpos a (Finset.ne_of_mem_erase ha))
-        by_contra hc
-        nlinarith
+        exact (mul_pos_iff_of_pos_right hP).mp hD
       have hall : ∀ a, 0 < D a := by
         intro a
         by_cases ha : a = ⟨0, hk⟩

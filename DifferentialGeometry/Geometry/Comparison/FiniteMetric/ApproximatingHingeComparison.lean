@@ -44,10 +44,12 @@ theorem exists_unit_smooth_approximant_arm
     (o A : M) (hA : A ≠ o) :
     ∃ u : E, h.inner o u u = 1 ∧ h.expMap
       (⟨o, (riemannianEDistOf (I := I) h o A).toReal • u⟩ : TangentBundle I M) = A := by
-  have hfin := riemannianEDistOf_ne_top_of_le g hnorm h
-    (show 0 < 1 + δ by linarith) (fun x w => (hbil x w).2)
-  have hcomplete := completeSpace_inducedEMetricSpace_of_le g hnorm h
-    (show 0 < 1 - δ by linarith) (fun x w => (hbil x w).1)
+  let : TopologicalSpace (TangentBundle I M) := inferInstance
+  have hδone : δ < 1 := lt_trans hδsmall (by norm_num)
+  have hfin := riemannianEDistOf_ne_top_of_le (c := 1 + δ) g hnorm h
+    (add_pos zero_lt_one hδ) (fun x w => (hbil x w).2)
+  have hcomplete := completeSpace_inducedEMetricSpace_of_le (c := 1 - δ) g hnorm h
+    (sub_pos.mpr hδone) (fun x w => (hbil x w).1)
   let mH : MetricSpace M := @EMetricSpace.toMetricSpace M (inducedEMetricSpace h) hfin
   let bundleH : RiemannianBundle (fun x : M => TangentSpace I x) :=
     ⟨h.toRiemannianMetric⟩
@@ -86,15 +88,15 @@ theorem hyperbolic_hinge_of_bilipschitz_buffer
       (riemannianEDistOf (I := I) h o B).toReal (riemannianEDistOf (I := I) h A B).toReal ≤
         Real.arccos (h.inner o u v)
  := by
-  have hdist := toReal_riemannianEDistOf_mem_Icc g hnorm h hδ
-    (show δ < 1 by linarith) hbil
+  let : TopologicalSpace (TangentBundle I M) := inferInstance
+  have hδone : δ < 1 := lt_trans hδsmall (by norm_num)
+  have hdist := toReal_riemannianEDistOf_mem_Icc g hnorm h hδ hδone hbil
   have hsum : 0 < dist o A + dist o B :=
     add_pos (dist_pos.mpr (Ne.symm hA)) (dist_pos.mpr (Ne.symm hB))
-  have hδone : δ < 1 := by linarith
-  have hfin := riemannianEDistOf_ne_top_of_le g hnorm h
-    (show 0 < 1 + δ by linarith) (fun x w => (hbil x w).2)
-  have hcomplete := completeSpace_inducedEMetricSpace_of_le g hnorm h
-    (show 0 < 1 - δ by linarith) (fun x w => (hbil x w).1)
+  have hfin := riemannianEDistOf_ne_top_of_le (c := 1 + δ) g hnorm h
+    (add_pos zero_lt_one hδ) (fun x w => (hbil x w).2)
+  have hcomplete := completeSpace_inducedEMetricSpace_of_le (c := 1 - δ) g hnorm h
+    (sub_pos.mpr hδone) (fun x w => (hbil x w).1)
   let mH : MetricSpace M := @EMetricSpace.toMetricSpace M (inducedEMetricSpace h) hfin
   let bundleH : RiemannianBundle (fun x : M => TangentSpace I x) :=
     ⟨h.toRiemannianMetric⟩
@@ -115,11 +117,9 @@ theorem hyperbolic_hinge_of_bilipschitz_buffer
     rw [← hd]
     exact (hdist x y).2
   have ha : 0 < (riemannianEDistOf (I := I) h o A).toReal := by
-    rw [hd]
-    exact dist_pos.mpr (Ne.symm hA)
+    rw [hd]; exact dist_pos.mpr (Ne.symm hA)
   have hb : 0 < (riemannianEDistOf (I := I) h o B).toReal := by
-    rw [hd]
-    exact dist_pos.mpr (Ne.symm hB)
+    rw [hd]; exact dist_pos.mpr (Ne.symm hB)
   have he (x y : M) : riemannianEDist I x y = ENNReal.ofReal (dist x y) := by
     rw [← IsRiemannianManifold.out, edist_dist]
   have hdR (x y : M) : (riemannianEDist I x y).toReal = dist x y := by
@@ -151,9 +151,10 @@ theorem hyperbolic_hinge_of_bilipschitz_buffer
       rw [← hdR, unit_intrinsic_subsegment_dist h hnormH o v hv
         (riemannianEDistOf h o B).toReal t hb ht.1 ht.2 hminB, ← hd]
       exact ht.2
-    have hyreal : dist (intrinsicGeodesic h hnormH o u s) y +
-        dist y (intrinsicGeodesic h hnormH o v t) =
-        dist (intrinsicGeodesic h hnormH o u s) (intrinsicGeodesic h hnormH o v t) := by
+    have hyreal : @dist M mH.toDist (intrinsicGeodesic h hnormH o u s) y +
+        @dist M mH.toDist y (intrinsicGeodesic h hnormH o v t) =
+        @dist M mH.toDist (intrinsicGeodesic h hnormH o u s)
+          (intrinsicGeodesic h hnormH o v t) := by
       rw [he, he, he, ← ENNReal.ofReal_add dist_nonneg dist_nonneg] at hy
       simpa only [ENNReal.toReal_ofReal (add_nonneg dist_nonneg dist_nonneg),
         ENNReal.toReal_ofReal dist_nonneg] using congrArg ENNReal.toReal hy

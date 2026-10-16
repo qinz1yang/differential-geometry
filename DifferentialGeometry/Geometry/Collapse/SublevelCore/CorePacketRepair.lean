@@ -41,6 +41,12 @@ open DifferentialGeometry.Geometry.Operator
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
+private lemma one_mem_Ioo_oneEighth_three : (1 : ℝ) ∈ Ioo (1 / 8 : ℝ) 3 :=
+  ⟨by norm_num1, by norm_num1⟩
+
+private lemma one_mem_Icc_oneFifth_two : (1 : ℝ) ∈ Icc (1 / 5 : ℝ) 2 :=
+  ⟨by norm_num1, by norm_num1⟩
+
 section Generic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -141,9 +147,9 @@ theorem radialSublevel_lc36_clauses (g : SmoothRiemannianMetric I M)
     simp only [mem_inter_iff, mem_ofPred_eq, sub_nonpos]
   · have hηd : MDifferentiableAt I 𝓘(ℝ, ℝ) η q :=
       (hηW.contMDiffAt (hW.mem_nhds hqW)).mdifferentiableAt (by simp)
-    have hm : 0 < 1 - (ε : ℝ) := by linarith
+    have hm : 0 < 1 - (ε : ℝ) := sub_pos.mpr hε1
     have hpos : 0 < g.inner q (gradientFun (I := I) g η q) (gradientFun (I := I) g η q) :=
-      lt_of_lt_of_le (by positivity) (hgrad q hann.1.le hann.2.le)
+      lt_of_lt_of_le (sq_pos_of_pos hm) (hgrad q hann.1.le hann.2.le)
     rw [mvfderiv_fun_sub hηd mdifferentiableAt_const, mvfderiv_const, sub_zero, map_smul,
       ← inner_gradientFun (I := I) g η q, smul_eq_mul, inv_mul_cancel₀ hpos.ne']
 
@@ -208,13 +214,15 @@ theorem lc48_exists_core_packet_repair {N : Type*} [TopologicalSpace N] [Charted
             mvfderiv (I := I) f q
               ((g.inner q (gradientFun (I := I) g η q) (gradientFun (I := I) g η q))⁻¹ •
                 gradientFun (I := I) g η q) = 1 := by
-  obtain ⟨Hs, h0, hs1, hs2, hsupp, j₁, hj₁s, hj₁, hj₁n, hj₁D⟩ :=
+  obtain ⟨Hs, hHs⟩ :=
     exists_model_core_packet_repair gN g hEnorm j n hlam0 hlam1 hcpt hsrc hlower hupper hε1 he
       hclose hlip hW hCW hηW hgrad hDNc hin hout hU hfrU hnU V hV hdef hZB hdir hmargin
+  obtain ⟨j₁, hj₁⟩ := hHs.2.2.2.2
   have hcl := radialSublevel_lc36_clauses g hε1 he hclose hlip hW hCW hηW hgrad
-    (by norm_num : (1 : ℝ) ∈ Ioo (1 / 8 : ℝ) 3)
-  rw [← hj₁D] at hcl
-  exact ⟨Hs, h0, hs1, hs2, hsupp, j₁, hj₁s, hj₁, hj₁n, hj₁D, hcl⟩
+    one_mem_Ioo_oneEighth_three
+  rw [← hj₁.2.2.2] at hcl
+  exact ⟨Hs, hHs.1, hHs.2.1, hHs.2.2.1, hHs.2.2.2.1, j₁, hj₁.1, hj₁.2.1, hj₁.2.2.1,
+    hj₁.2.2.2, hcl⟩
 
 /-- **LC48, model side, in the blueprint's form** (master207A, A:22349). The margins for the
 pushed field `Z = (j₀)_* V` are assumed on an OPEN SOURCE collar `Wc ⊆ M \ {j₀ n}` of
@@ -272,11 +280,8 @@ theorem lc48_source_collar_packet_repair {N : Type*} [TopologicalSpace N] [Chart
             mvfderiv (I := I) f q
               ((g.inner q (gradientFun (I := I) g η q) (gradientFun (I := I) g η q))⁻¹ •
                 gradientFun (I := I) g η q) = 1 := by
-  have hDN10 : DN ⊆ riemannianClosedBallOf gN n 10 := fun z hz => by
-    have h := hout hz
-    change riemannianEDistOf gN n z < _ at h
-    change riemannianEDistOf gN n z ≤ _
-    exact h.le.trans (ENNReal.ofReal_le_ofReal (by norm_num))
+  have hDN10 : DN ⊆ riemannianClosedBallOf gN n 10 := fun z hz =>
+    (hout hz).le.trans (ENNReal.ofReal_le_ofReal (by norm_num1))
   have hDNs : DN ⊆ j.source := hDN10.trans hsrc
   let U : Set N := O ∩ (j.source ∩ (j : N → M) ⁻¹' Wc)
   have hU : IsOpen U :=
@@ -376,23 +381,33 @@ theorem lc51_eventually_core_packets
               (((gSeq i).inner q (gradientFun (I := I) (gSeq i) (η i) q)
                   (gradientFun (I := I) (gSeq i) (η i) q))⁻¹ •
                 gradientFun (I := I) (gSeq i) (η i) q) = 1 := by
-  obtain ⟨α, B, hα, hB, W, hW, hfrW, hm, hrest⟩ :=
+  obtain ⟨α, hαrest⟩ :=
     exists_collar_constants_core_isotopy g hNorm U n hbuffer hSeq gSeq hSeqNorm j hj hmetric
       hconv hDc hin hout hO hDO V hV hdef hneg
-  refine ⟨α, B, hα, hB, W, hW, hfrW, hm, fun ε hε1 hεB η e hη => ?_⟩
-  filter_upwards [hrest ε hε1 hεB η e hη, hη] with i hi
-    ⟨he, hclose, hlip, Wi, hWi, hCWi, hηWi, hgrad⟩
-  obtain ⟨Hs, -, -, -, ⟨S, -, hS, hfix⟩, himg⟩ :=
-    hi 1 (⟨by norm_num, by norm_num⟩ : (1 : ℝ) ∈ Icc (1 / 5 : ℝ) 2)
+  obtain ⟨B, hBrest⟩ := hαrest
+  obtain ⟨W, hWrest⟩ := hBrest.2.2
+  refine ⟨α, B, hBrest.1, hBrest.2.1, W, hWrest.1, hWrest.2.1, hWrest.2.2.1,
+    fun ε hε1 hεB η e hη => ?_⟩
+  filter_upwards [hWrest.2.2.2 ε hε1 hεB η e hη, hη] with i hi hηi
+  have he := hηi.1
+  have hclose := hηi.2.1
+  have hlip := hηi.2.2.1
+  obtain ⟨Wi, hWrest2⟩ := hηi.2.2.2
+  have hWi := hWrest2.1
+  have hCWi := hWrest2.2.1
+  have hηWi := hWrest2.2.2.1
+  have hgrad := hWrest2.2.2.2
+  obtain ⟨Hs, hHsrest⟩ := hi 1 one_mem_Icc_oneFifth_two
+  obtain ⟨S, hSrest⟩ := hHsrest.2.2.2.1
   have hn : η i (j i n) < 1 / 8 := by
     have h := (abs_lt.mp (hclose (j i n))).2
     rw [dist_self, sub_zero] at h
-    linarith
-  obtain ⟨j₁, hj₁s, hj₁, hj₁n, hj₁D⟩ := exists_packet_of_time_one_core (j i) n (Hs 1) hS
-    (fun x hx => (hfix 1 x hx).1) hn himg
-  exact ⟨j₁, hj₁s.trans (hj i), hj₁n, ⟨Hs 1, hj₁⟩, hj₁D,
+    linarith only [h, he]
+  obtain ⟨j₁, hjrest⟩ := exists_packet_of_time_one_core (j i) n (Hs 1)
+    hSrest.2.1 (fun x hx => (hSrest.2.2 1 x hx).1) hn hHsrest.2.2.2.2
+  exact ⟨j₁, hjrest.1.trans (hj i), hjrest.2.2.1, ⟨Hs 1, hjrest.2.1⟩, hjrest.2.2.2,
     radialSublevel_lc36_clauses (gSeq i) hε1 he hclose hlip hWi hCWi hηWi hgrad
-      (by norm_num : (1 : ℝ) ∈ Ioo (1 / 8 : ℝ) 3)⟩
+      one_mem_Ioo_oneEighth_three⟩
 
 end Sequence
 

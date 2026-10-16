@@ -48,12 +48,13 @@ theorem torRegTest_witness_OFC {D : ClosedEarlyData} {T : ClosedThresholdsV4 D}
     (hlc : T.lc18 ≤ threeSplittingExclusionThreshold.{0, 0}) :
     type_of% (torTest_witness_OFC (torRegPeriods_OFC R.later.excl.β₂ R.later.β₂_pos) one_pos
       (torRegOrigin_OFC R) (torRegPeriods_plane_ge_OFC R hT hlc)) :=
-  torTest_witness_OFC _ one_pos _ (torRegPeriods_plane_ge_OFC R hT hlc)
+  torTest_witness_OFC (torRegPeriods_OFC R.later.excl.β₂ R.later.β₂_pos) one_pos
+    (torRegOrigin_OFC R) (torRegPeriods_plane_ge_OFC R hT hlc)
 
 /-- **The geodesic test of S-FIXTURE-C1's example torus has a witness** (at every centre). -/
 theorem torC1Test_witness_OFC (j : Tor_FXC1 torPeriodsC1_FXC1) :
     type_of% (torTest_witness_OFC torPeriodsC1_FXC1 one_pos j
       (by rw [torC1_planePeriod_FXC1]; norm_num)) :=
-  torTest_witness_OFC _ one_pos j (by rw [torC1_planePeriod_FXC1]; norm_num)
+  torTest_witness_OFC torPeriodsC1_FXC1 one_pos j (by rw [torC1_planePeriod_FXC1]; norm_num)
 
 end DifferentialGeometry.Geometry.Collapse

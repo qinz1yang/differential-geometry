@@ -36,17 +36,17 @@ theorem bsa01_curvatureRadius_le_thirteen_of_near :
           1 ≤ curvatureRadius g p ∧ curvatureRadius g p ≤ ENNReal.ofReal 13 := by
   obtain ⟨δS, hδS, h1⟩ := bsa01_clauses_except_II.{u}
   refine ⟨δS, hδS, ?_⟩
-  intro W _ g K δ hK hδ0 hδ B p hp
+  intro W hW g K δ hK hδ0 hδ B p hp
   obtain ⟨-, -, hball, hloc, hc, -, -⟩ := h1 W g K δ hK hδ0 hδ B
   obtain ⟨i, x, z₁, hz0, hz11, hpx⟩ := hloc p hp
   have hz : (x, halfSpaceOneLift z₁).2.val 0 ≤ 96 := by
     change max z₁ 0 ≤ 96
     exact max_le (by linarith) (by norm_num)
-  have hR1 := (hball i _ hz).2.2.1
+  have hR1 := (hball i (x, halfSpaceOneLift z₁) hz).2.2.1
   rw [hpx] at hR1
-  refine ⟨hR1, ((hc ‹_› p).2).trans ?_⟩
+  refine ⟨hR1, ((hc hW p).2).trans ?_⟩
   calc distanceToBoundary W g p + ENNReal.ofReal 3
-      ≤ ENNReal.ofReal 10 + ENNReal.ofReal 3 := by gcongr
+      ≤ ENNReal.ofReal 10 + ENNReal.ofReal 3 := add_le_add hp le_rfl
     _ = ENNReal.ofReal 13 := by
       rw [← ENNReal.ofReal_add (by norm_num) (by norm_num)]
       norm_num
@@ -89,7 +89,8 @@ theorem bsa06_scaled_ball_interior_eventually :
   obtain ⟨N, hN⟩ := exists_nat_gt (2 * b)
   refine ⟨ρ, (hev.and (eventually_ge_atTop N)).mono ?_⟩
   intro n hn
-  refine ⟨hn.1.1, fun p hp => ((hn.1.2.2.2.2 p).2.2.2.2 hp).2 b ?_⟩
+  obtain ⟨hρn, -, -, -, hD⟩ := hn.1
+  refine ⟨hρn, fun p hp => ((hD p).2.2.2.2 hp).2 b ?_⟩
   have hn' : (N : ℝ) ≤ (n : ℝ) := Nat.cast_le.mpr hn.2
   linarith only [hN, hn']
 
@@ -111,7 +112,7 @@ theorem bcp05a_zeroBall_radius_lt_hundredth :
   have hVn' : V < n := by linarith
   have h := (h5 W g K δ hK hδ0 hδ B hcoll hn hδn hwn ρ hρ hρu i q hq z hx hR₀ hVn').2.2
   have h3 : 3 * V / n ≤ 1 / 100 := by
-    rw [div_le_div_iff₀ hnpos (by norm_num)]
+    rw [div_le_iff₀ hnpos]
     linarith
   linarith
 

@@ -42,10 +42,14 @@ theorem loopFixture_example_FXC2 :
   have hR : 0 < 200 * (D0 + 1) := by positivity
   let ℓ : LoopLen_FXC2 := ⟨1600 * (200 * (D0 + 1)), by positivity⟩
   let β : ℕ → ℝ := fun _ => 1 / 200
+  have hβ1 : 0 < β 1 := by norm_num [β]
+  have hβ1' : β 1 < 1 := by norm_num [β]
+  have hβ2 : β 2 ≤ 3 / 20 := by norm_num [β]
+  have hβ3 : β 3 ≤ 3 / 20 := by norm_num [β]
   have hthin : β 1 / 2 + D0 / (200 * (D0 + 1)) ≤ 1 / 100 := by
     have h1 : D0 / (200 * (D0 + 1)) ≤ 1 / 200 := by
       rw [div_le_div_iff₀ (by positivity) (by norm_num)]
-      nlinarith
+      linarith
     change 1 / 200 / 2 + _ ≤ _
     linarith
   have hℓ : 8 * (200 * (D0 + 1)) / β 1 ≤ ℓ.1 := by
@@ -53,15 +57,13 @@ theorem loopFixture_example_FXC2 :
     apply le_of_eq
     field_simp
     ring
-  refine ⟨200 * (D0 + 1), hR, ℓ, β, by simp [β], by norm_num [β],
-    loopStratum_one_eq_univ_FXC2 ℓ hR hD0 (by simp [β]) (by norm_num [β]) (by norm_num [β])
-      (by norm_num [β]) hthin hℓ,
-    fun p => loopNotEdge_FXC2 ℓ hR hD0 (by simp [β]) (by norm_num [β]) hthin hℓ (by norm_num)
-      (by norm_num) p,
+  refine ⟨200 * (D0 + 1), hR, ℓ, β, hβ1, hβ1',
+    loopStratum_one_eq_univ_FXC2 ℓ hR hD0 hβ1 hβ1' hβ2 hβ3 hthin hℓ,
+    fun p => loopNotEdge_FXC2 ℓ hR hD0 hβ1 hβ1' hthin hℓ (by norm_num) (by norm_num) p,
     loopOrientation_FXC2 ℓ, fun z => ?_⟩
   obtain ⟨w, hw, h⟩ := exists_loopMetric3_volume_FXC2 hR z
   refine ⟨w, hw, fun a => h ℓ a ?_⟩
   change 2 * (200 * (D0 + 1)) ≤ 1600 * (200 * (D0 + 1))
-  nlinarith
+  linarith
 
 end DifferentialGeometry.Geometry.Collapse

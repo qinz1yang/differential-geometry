@@ -87,9 +87,8 @@ theorem caa02_row_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
   obtain ⟨δStar, hδ, hseq⟩ := hbseq
   refine ⟨pbr03_threshold_FCW K hK A hA hrows, ?_,
     exists_graph_threshold_disj_of_rimProduct_sequence_bindings_fc42_BQ K A
-      (fun W _ g hs => closedSeq_of_rows_FCW K hK A hA hrows W g hs) ⟨δStar, hδ, hseq⟩⟩
+      (closedSeq_of_rows_FCW K hK A hA hrows) ⟨δStar, hδ, hseq⟩⟩
   exact boundary_graph_threshold_of_sequence_binding_rimProduct_BQ K A hδ hseq
-    fun W _ _ _ D hp =>
-      exists_rawGraphPresentation_or_aux_nonneg_of_certificate_of_rimProduct W D hp
+    exists_rawGraphPresentation_or_aux_nonneg_of_certificate_of_rimProduct
 
 end DifferentialGeometry.Geometry.Collapse

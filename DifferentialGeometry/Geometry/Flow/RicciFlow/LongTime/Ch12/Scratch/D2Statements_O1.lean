@@ -55,9 +55,8 @@ theorem neck_order_eventually_ge_O1 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hlow := (Hp.records n i).order_lower α
   rw [Hp.accuracy_eq] at hle
   have hlt : (Hp.records n i).delta α < 1 / ((m : ℝ) + 1) := hle.trans_lt (hB _ ht)
-  have hm1 : (0 : ℝ) < (m : ℝ) + 1 := by positivity
   have hinv : (m : ℝ) + 1 < ((Hp.records n i).delta α)⁻¹ := by
-    have h1 : (m : ℝ) + 1 = (1 / ((m : ℝ) + 1))⁻¹ := by field_simp
+    have h1 : (m : ℝ) + 1 = (1 / ((m : ℝ) + 1))⁻¹ := by rw [one_div, inv_inv]
     rw [h1]
     exact (inv_lt_inv₀ (by positivity) hpos).mpr hlt
   have hfloor : m + 1 ≤ ⌊((Hp.records n i).delta α)⁻¹⌋₊ := by
@@ -146,7 +145,7 @@ theorem linked_window_order_ge_O1 (S : E.PresentedStaticCap fixed D m ε b)
   have hpos : 0 < δ' := d.precision_pos
   have hlt : δ' < 1 / ((n : ℝ) + 1) := hδ.trans_lt hS
   have hinv : (n : ℝ) + 1 < δ'⁻¹ := by
-    have h1 : (n : ℝ) + 1 = (1 / ((n : ℝ) + 1))⁻¹ := by field_simp
+    have h1 : (n : ℝ) + 1 = (1 / ((n : ℝ) + 1))⁻¹ := by rw [one_div, inv_inv]
     rw [h1]
     exact (inv_lt_inv₀ (by positivity) hpos).mpr hlt
   have hfloor : n + 1 ≤ ⌊δ'⁻¹⌋₊ := by

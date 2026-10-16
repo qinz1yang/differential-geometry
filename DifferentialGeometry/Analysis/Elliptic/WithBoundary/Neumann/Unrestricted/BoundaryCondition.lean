@@ -213,7 +213,8 @@ lemma divergence_g_with_boundary_ae_pou
             divergenceGWithBoundary (I := I_half n) g X x *
               ((chartAtlasPOU (I_half n) M) β : M → ℝ) x := by
           intro β _hβ
-          by_cases hβ_support : ((chartAtlasPOU (I_half n) M) β : M → ℝ) x = 0
+          set w : ℝ := ((chartAtlasPOU (I_half n) M) β : M → ℝ) x with hw
+          by_cases hβ_support : w = 0
           · rw [hβ_support, mul_zero, mul_zero]
           · have hx_in_support : x ∈ tsupport ((ρ β : M → ℝ)) :=
               subset_tsupport _ hβ_support

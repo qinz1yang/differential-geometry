@@ -69,14 +69,13 @@ theorem actualCloud_nearest_map_small_marker_locality
   intro H _ _ _ M A E _ _ F' ρ V marker Rm hR hmarker hfull hnonneg hsupport hblock S T hST hS
     select model ref Tm σ hselT hmodel hfullref hσ hσε hdim rmin Rmax δ hrmin hlower hupper hδ
     hδle hinterior hcloud
-  have hb : 1 ≤ ε⁻¹ := (one_le_inv₀ hε).mpr (by linarith)
+  have hb : 1 ≤ ε⁻¹ := (one_le_inv₀ hε).mpr (by linarith only [hεsmall])
   have hσb : 640 * ε⁻¹ * σ ≤ 1 := by
-    have h := mul_le_mul_of_nonneg_left hσε (by positivity : (0 : ℝ) ≤ 640 * ε⁻¹)
-    have heq : 640 * ε⁻¹ * (ε / 640) = 1 := by field_simp
-    linarith
+    rw [← div_eq_mul_inv, div_mul_eq_mul_div, div_le_iff₀ hε]
+    linarith only [hσε]
   have hscale := markerChosenRadius_local_scale_control F' ρ marker Rm hR hmarker hfull hsupport T
     select hselT (fun y => σ * ρ (select y)) (σ := σ) (L := 128 * ε⁻¹) (fun _ _ => rfl) hσ.le
-    (by positivity) (by nlinarith)
+    (by positivity) (by linarith only [hσb])
   obtain ⟨I, hI, hIS, hrest⟩ := hprod H S T hST hS (fun y => σ * ρ (select y))
     (fun y => LinearMap.range
       (((actualCloudPrunedProjection V Rm (ref y)).comp (Tm y) : E →L[ℝ] H) : E →ₗ[ℝ] H))
@@ -166,7 +165,8 @@ theorem actualCloud_stage_preserves_small_markers
   · have hproj : (V i).starProjection (Qj.starProjection (pn z)) = (V i).starProjection (pn z) := by
       have := congrArg (fun L : H →L[ℝ] H => L (pn z))
         (Submodule.starProjection_comp_starProjection_of_le hVQ)
-      simpa using this
+      rw [ContinuousLinearMap.comp_apply] at this
+      exact this
     rw [hproj]
     exact (hpn y hy z hz).2.2 q hq i hi
   · have hQV : Qj ≤ (V i)ᗮ :=

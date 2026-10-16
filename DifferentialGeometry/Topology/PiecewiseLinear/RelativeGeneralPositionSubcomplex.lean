@@ -70,45 +70,49 @@ theorem exists_small_simplicialMap_transverse_in_halfSpace_of_subcomplex
   have hφnonneg : ∀ v ∈ R.vertices, 0 ≤ ℓ (φ v) := by
     intro v hv
     by_cases hvB : v ∈ B
-    · rw [hzero' v hvB]
+    · exact (hzero' v hvB).symm ▸ le_refl 0
     · exact (hpos v (Finset.mem_sdiff.mpr ⟨hvertices.mem_toFinset.mpr hv, hvB⟩)).le
   have hfnonneg : ∀ v ∈ R.vertices, 0 ≤ ℓ (f v) :=
     fun v hv => hnonneg v (hVK v (hvertices.mem_toFinset.mpr hv))
   have hzeroiff : ∀ v ∈ R.vertices, ℓ (φ v) = 0 ↔ ℓ (f v) = 0 := by
     intro v hv
     by_cases hvB : v ∈ B
-    · simp only [hzero' v hvB, hB v hvB]
+    · exact iff_of_true (hzero' v hvB) (hB v hvB)
     · have hφne := (hpos v (Finset.mem_sdiff.mpr ⟨hvertices.mem_toFinset.mpr hv, hvB⟩)).ne'
       have hfne : ℓ (f v) ≠ 0 := fun h => hvB (Finset.mem_filter.mpr ⟨hvertices.mem_toFinset.mpr
         hv, h⟩)
-      simp only [hφne, hfne]
+      exact iff_of_false hφne hfne
   obtain ⟨hstar, hlocal, hfiber⟩ := hstable φ
     (fun v _ => (hclose v).trans_le (min_le_left δ ε))
   have hkerbound : 2 ≤ Module.finrank ℝ (LinearMap.ker ℓ) := by
     have h := LinearMap.finrank_range_add_finrank_ker ℓ
-    have hle := Submodule.finrank_le (LinearMap.range ℓ)
-    rw [Module.finrank_self] at hle
-    omega
+    rw [hdim] at h
+    have hle : Module.finrank ℝ (LinearMap.range ℓ) ≤ 1 := by
+      simpa only [Module.finrank_self] using Submodule.finrank_le (LinearMap.range ℓ)
+    have hk : Module.finrank ℝ (LinearMap.ker ℓ) = 3 - Module.finrank ℝ (LinearMap.range ℓ) := by
+      rw [← h, Nat.add_comm, Nat.add_sub_cancel]
+    rw [hk]
+    exact Nat.sub_le_sub_left hle 3
   refine ⟨R, φ, hR, hfinite, ?_, ?_, hstar, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · simpa only [hR.space_eq] using isPiecewiseAffineOn_simplicialMap R φ
+  · exact hR.space_eq ▸ isPiecewiseAffineOn_simplicialMap R φ
   · intro x hx
-    rw [← heq hx]
-    exact dist_simplicialMap_lt_of_dist_vertices_lt R
+    exact (heq hx) ▸ dist_simplicialMap_lt_of_dist_vertices_lt R
       (fun v _ => (hclose v).trans_le (min_le_right δ ε)) (hR.space_eq.symm ▸ hx)
-  · rwa [hR.space_eq] at hlocal
-  · rwa [hR.space_eq] at hfiber
+  · exact hR.space_eq ▸ hlocal
+  · exact hR.space_eq ▸ hfiber
   · intro x hx
-    rw [linearMap_simplicialMap]
-    exact simplicialMap_nonneg_of_nonneg_vertices R (ℓ ∘ φ) hφnonneg (hR.space_eq.symm ▸ hx)
+    exact (linearMap_simplicialMap R φ ℓ x).symm ▸
+      simplicialMap_nonneg_of_nonneg_vertices R (ℓ ∘ φ) hφnonneg (hR.space_eq.symm ▸ hx)
   · intro x hx
     have h := simplicialMap_eq_zero_iff_of_eq_zero_on_vertices R (ℓ ∘ φ) (ℓ ∘ f)
       hφnonneg hfnonneg hzeroiff (hR.space_eq.symm ▸ hx)
     rw [← linearMap_simplicialMap R φ ℓ x, ← linearMap_simplicialMap R f ℓ x, heq hx] at h
     exact h.trans (hzero x hx)
   · intro s hs
-    have hc := hRman.card_le R hs
+    have hc : s.card ≤ 3 := hRman.card_le R hs
     have hbc := Finset.card_le_card (Finset.inter_subset_left (s₁ := s) (s₂ := B))
-    exact hgood s (hfaces s hs) (by omega) (by omega)
+    exact hgood s (hfaces s hs) (by rw [hdim]; exact hc.trans (Nat.le_succ 3))
+      (hbc.trans (hc.trans (Nat.succ_le_succ hkerbound)))
   · intro s hs t ht hdisj hinter
     have hiff : s ∪ t ⊆ B ↔ ((s ∪ t : Finset E) : Set E) ⊆ L.space := by
       constructor

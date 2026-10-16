@@ -27,6 +27,12 @@ universe u
 
 open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
+private theorem slice_core_add_ofReal_div (d : ENNReal) {a b r : ℝ}
+    (ha : 0 ≤ a / r) (hb : 0 ≤ b / r) :
+    (d + ENNReal.ofReal (a / r)) + ENNReal.ofReal (b / r) =
+      d + ENNReal.ofReal ((a + b) / r) := by
+  rw [add_assoc, ← ENNReal.ofReal_add ha hb, ← add_div]
+
 private theorem slice_core_map_fifth_conj {P₁ P₂ P₃ P₄ P₅ P₆ : Prop}
     (h : P₁ ∧ P₂ ∧ P₃ ∧ P₄ ∧ P₅) (f : P₅ → P₆) : P₁ ∧ P₂ ∧ P₃ ∧ P₄ ∧ P₆ :=
   ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, f h.2.2.2.2⟩
@@ -323,9 +329,10 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_localG_P6HK
     RetainedCoreHistory.slice_dichotomy_late_Cg_window_local_bothG_P6HK hεle
     κ C1
     C2 hκ Ctime Cgrad Cg (lt_of_lt_of_le zero_lt_one hCg) hphi hη₃ hLc
-  obtain ⟨QB, Dcap, D₂, hQB, hD₂, Λ, Rad, Bw, Rmin, ζmin, δ₀, m₀, hΛ, -, hζ, hδ₀, hmain, hmainF⟩ :=
-    hP A Dd hA hDd
-  refine ⟨QB, Dcap, D₂, Rad, Bw, hQB, hD₂, fun l hl σ₁ σ₂ h12 hσ₂ Dw hDw hdl hUl hUFl => ?_⟩
+  obtain ⟨QB, Dcap, D₂, hrest₁⟩ := hP A Dd hA hDd
+  obtain ⟨Λ, Rad, Bw, hrest₂⟩ := hrest₁.2.2
+  refine ⟨QB, Dcap, D₂, Rad, Bw, hrest₁.1, hrest₁.2.1, fun l hl σ₁ σ₂ h12 hσ₂ Dw hDw hdl hUl hUFl => ?_⟩
+  obtain ⟨Rmin, ζmin, δ₀, m₀, hΛ, -, hζ, hδ₀, hmain, hmainF⟩ := hrest₂
   have hnat : Tendsto (fun n : ℕ => (n : ℝ) + 1) atTop atTop :=
     tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop
   have hR : Tendsto R atTop atTop :=
@@ -392,11 +399,6 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_localG_P6HK
   have hL0 : 0 ≤ L n / 4 / Real.sqrt (R n) := by
     have hLn : 0 ≤ L n := (mul_nonneg (by norm_num : (0 : ℝ) ≤ 4) hDd.le).trans e9
     exact div_nonneg (div_nonneg hLn (by norm_num)) (Real.sqrt_nonneg _)
-  have hbudget (d : ℝ≥0∞) :
-      d + ENNReal.ofReal (L n / 4 / Real.sqrt (R n)) +
-        ENNReal.ofReal (Dd / Real.sqrt (R n)) ≤
-      d + ENNReal.ofReal ((L n / 4 + Dd) / Real.sqrt (R n)) := by
-    rw [add_assoc, ← ENNReal.ofReal_add hL0 (div_nonneg hDd.le (Real.sqrt_nonneg _)), ← add_div]
   by_cases hlastF : (K n).toHistory.activeStage v = Fin.last (K n).eventCount
   · -- final slab 内部切片：final 单切片二分
     have ht1 : (K n).time (Fin.last (K n).eventCount) < v := by
@@ -427,16 +429,16 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_localG_P6HK
       (tr₁.point _ le_rfl _) _ _ hs _ (e12 x₁ hx₁ v hav hvt hv1 tr₁)
       ((tr₁.restrictFirst hfn hjσ).point (Fin.last (K n).eventCount) le_rfl hjσ) hzj ?_
     intro w hw hzw hRw
-    refine slice_core_map_fifth_conj
-      (e14 v ht1 ht2 hv1 hv2 x₁ hx₁ hjσ (tr₁.restrictFirst hfn hjσ) h1 h2 w
-        (hw.trans (hbudget _)) hzw hRw) ?_
-    intro u5
-    exact fun i first hf z hz Btr v' hv' hBv' hg hR =>
+    have H := e14 v ht1 ht2 hv1 hv2 x₁ hx₁ hjσ (tr₁.restrictFirst hfn hjσ) h1 h2 w
+      (hw.trans (le_of_eq (slice_core_add_ofReal_div _ hL0
+        (div_nonneg hDd.le (Real.sqrt_nonneg _))))) hzw hRw
+    obtain ⟨u1, u2, u3, u4, u5⟩ := H
+    exact ⟨u1, u2, u3, u4, fun i first hf z hz Btr v' hv' hBv' hg hR =>
       u5 (Fin.castLE (Nat.le_of_lt_succ (Fin.last (K n).eventCount).isLt) i)
         (Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ (Fin.last (K n).eventCount).isLt))
           first)
         (Fin.le_def.mpr (Fin.le_def.mp hf)) z hz
-        ((K n).backwardPointTraceOfPrefix (Fin.last (K n).eventCount) Btr) v' hv' hBv' hg hR
+        ((K n).backwardPointTraceOfPrefix (Fin.last (K n).eventCount) Btr) v' hv' hBv' hg hR⟩
   have hlast : (K n).toHistory.activeStage v ≠ Fin.last (K n).eventCount := hlastF
   obtain ⟨j', hj'⟩ := Fin.exists_castSucc_eq.mpr hlast
   have ht1 : (K n).time j'.castSucc < v := by
@@ -479,15 +481,15 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_localG_P6HK
     (tr₁.point _ le_rfl _) _ _ hs _ (e12 x₁ hx₁ v hav hvt hv1 tr₁)
     ((tr₁.restrictFirst hfn hjσ).point j'.castSucc le_rfl hjσ) hzj ?_
   intro w hw hzw hRw
-  refine slice_core_map_fifth_conj
-    (e13 j' v ht1 ht2 hv1 hv2 x₁ hx₁ hjσ (tr₁.restrictFirst hfn hjσ) h1 h2 w
-      (hw.trans (hbudget _)) hzw hRw) ?_
-  intro u5
-  exact fun i first hf z hz Btr v' hv' hBv' hg hR =>
+  have H := e13 j' v ht1 ht2 hv1 hv2 x₁ hx₁ hjσ (tr₁.restrictFirst hfn hjσ) h1 h2 w
+    (hw.trans (le_of_eq (slice_core_add_ofReal_div _ hL0
+      (div_nonneg hDd.le (Real.sqrt_nonneg _))))) hzw hRw
+  obtain ⟨u1, u2, u3, u4, u5⟩ := H
+  exact ⟨u1, u2, u3, u4, fun i first hf z hz Btr v' hv' hBv' hg hR =>
     u5 (Fin.castLE (Nat.le_of_lt_succ j'.castSucc.isLt) i)
       (Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ j'.castSucc.isLt)) first)
       (Fin.le_def.mpr (Fin.le_def.mp hf)) (Fin.lt_def.mpr i.isLt) z hz
-      ((K n).backwardPointTraceOfPrefix j'.castSucc Btr) v' hv' hBv' hg hR
+      ((K n).backwardPointTraceOfPrefix j'.castSucc Btr) v' hv' hBv' hg hR⟩
 
 /-- **F5 final 支条件形 `hbcadC` ⇐ late 切片数据 + 条件形 U 侧（局部孪生，`_P6SD`，PROVED）**：DEPTH3 §2
 `hbcadC_lateHI_of_slice_data_final_cond_P6DP3` 逐字，`hqR` → `hRn1`，`hUVC` / `hUVCF` 多 D2 / D1，
@@ -761,13 +763,13 @@ theorem ObservedHistory.hbcadC_lateHI_of_slice_data_final_cond_localG_P6HK
     linarith
   refine hB K σ y R hRpos hR1 ?_
   intro A Dd hA hDd
-  obtain ⟨QB, Dcap, D₂, Rad, Bw, hQB, hD₂, hcore⟩ :=
+  obtain ⟨QB, Dcap, D₂, Rad, Bw, hrestc⟩ :=
     ObservedHistory.hsliceR_lateHI_core_final_localG_P6HK hεle hκ hphi hCg hη₃ hLc hfin hG recordsF
       hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK hpinchF hderF σ y R hRpos hRn1
       hT₀
       Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV A Dd hA hDd
-  refine ⟨QB, Dcap, D₂, hQB, hD₂, fun φ hφ σ₁ σ₂ h12 hσ₂ Dw hDw T Kc hT hKc htr => ?_⟩
-  refine hcore (map φ atTop) hφ.tendsto_atTop σ₁ σ₂ h12 hσ₂ Dw hDw ?_
+  refine ⟨QB, Dcap, D₂, hrestc.1, hrestc.2.1, fun φ hφ σ₁ σ₂ h12 hσ₂ Dw hDw T Kc hT hKc htr => ?_⟩
+  refine hrestc.2.2 (map φ atTop) hφ.tendsto_atTop σ₁ σ₂ h12 hσ₂ Dw hDw ?_
     (hUVC Rad Bw σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd T Kc hDw hDd hT hKc htr)
     (hUVCF Rad Bw σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd T Kc hDw hDd hT hKc htr)
   filter_upwards [hdistQC φ hφ Dw T Kc hDw (by linarith) hKc htr] with n hn

@@ -143,7 +143,7 @@ theorem false_of_top_routeW_WA6 {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F
   obtain ⟨T₂, -, hB⟩ := hbarW
   obtain ⟨T₃, -, hRt⟩ := hrightE
   obtain ⟨T₄, -, hLt⟩ := hleftE
-  let T : ℝ := max (max T₀ T₀') (max (max T₂ T₃) (max T₄ (M.exterior.start + 1)))
+  let T := max (max T₀ T₀') (max (max T₂ T₃) (max T₄ (M.exterior.start + 1)))
   have hT₀ : T₀ ≤ T := (le_max_left _ _).trans (le_max_left _ _)
   have hT₀' : T₀' ≤ T := (le_max_right _ _).trans (le_max_left _ _)
   have hT₂ : T₂ ≤ T := ((le_max_left _ _).trans (le_max_left _ _)).trans (le_max_right _ _)
@@ -152,12 +152,8 @@ theorem false_of_top_routeW_WA6 {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F
   have hT₅ : M.exterior.start + 1 ≤ T :=
     ((le_max_right _ _).trans (le_max_right _ _)).trans (le_max_right _ _)
   have hTs : M.exterior.start ≤ T := h₀.trans hT₀
-  let γ : (t : ℝ) → T ≤ t → freeLoop (postStage F.observation t).Carrier :=
-    fun t ht => M.transported t (hTs.trans ht)
-  have hA : ∀ (t : ℝ) (ht : T ≤ t), morreyAreaS F.observation M.exterior.region T γ t =
-      morreyLeastAreaS (postMetric F.observation t) (M.exterior.region t)
-        (M.transported t (hTs.trans ht)) :=
-    fun t ht => morreyAreaS_eq F.observation M.exterior.region T γ t ht
+  let γ := fun t ht => M.transported t (hTs.trans ht)
+  have hA := fun t ht => morreyAreaS_eq F.observation M.exterior.region T γ t ht
   have hmin' : ∀ (s : ℝ) (hs : T ≤ s), ∃ v : C(closedDisk, (postStage F.observation s).Carrier),
       DiskSmoothUpToBoundary (E := EuclideanSpace ℝ (Fin 3)) v ∧
       DiskWeakJordanTrace (γ s hs) v ∧ range v ⊆ M.exterior.region s ∧

@@ -265,7 +265,7 @@ theorem CuspEmbedding.connection_pushforward_sub_model_le (e : CuspEmbedding W g
       let Bg : EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ :=
         g.inner (e.toFun q)
       change Bg (L (γ - Γ a b)) (L c) = Bg (L γ) (L c) - Bg (L (Γ a b)) (L c)
-      rw [map_sub, map_sub, sub_apply]
+      rw [map_sub (f := L), map_sub (f := Bg), sub_apply]
     have h1 := hG1 a b c
     have h2 := hG1 b c a
     have h3 := hG1 c a b
@@ -281,7 +281,7 @@ theorem CuspEmbedding.connection_pushforward_sub_model_le (e : CuspEmbedding W g
     rw [hdGs b c a, hdGs c a b] at h4
     rw [hdHs b c a, hdHs c a b] at h5
     rw [e1]
-    linarith
+    linarith only [h1, h2, h3, h4, h5, e1]
   -- the bound on `γ - Γ a b`
   set Dv : Ec := γ - Γ a b with hDvdef
   have hnT : ∀ x y z : Ec, |nT x y z| ≤ δ * Real.sqrt (Hp x x) * Real.sqrt (Hp y y) *
@@ -514,9 +514,7 @@ theorem CuspEmbedding.abs_iteratedDeriv_two_vertical_sub_hessian_le (e : CuspEmb
     vert_acceleration_norm_le e hK hδ0 hδ hq V hV
   -- the Hessian on the pushforward slot
   have hinvC2 := e.contMDiffAt_invFunOn_two hK hq
-  have hP : MDifferentiableAt W.model (W.model.prod 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))
-      (fun y => (⟨y, P y⟩ : TotalSpace (EuclideanSpace ℝ (Fin 3)) (TangentSpace W.model)))
-      (e.toFun q) :=
+  have hP :=
     MDifferentiableAt.mpullback_vectorField
       (((V cuspUnitVertical).contMDiff _).mdifferentiableAt (by simp)) hinvC2
       (e.isInvertible_mfderiv_invFunOn hq) le_rfl

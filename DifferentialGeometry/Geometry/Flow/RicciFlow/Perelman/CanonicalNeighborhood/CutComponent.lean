@@ -29,17 +29,14 @@ theorem CanonicalWitness.domain_subset_cutCore_component_of_scalar_gap
     have hclosed : f i q ∈ closedSlab (f i) := ⟨q,⟨hq.1.le,hq.2.le⟩,rfl⟩
     exact (not_lt_of_ge (le_trans (hband i _ hclosed) (W.scalar_bounds _ hy).2)) hgap
   let A : Set (cutCore f) := Subtype.val ⁻¹' W.domain.carrier
-  have hAimage : (Subtype.val : cutCore f → M) '' A = W.domain.carrier := by
-    apply Subset.antisymm (image_preimage_subset _ _)
-    intro y hy
-    exact ⟨⟨y,hdomain hy⟩,hy,rfl⟩
+  have hAimage : (Subtype.val : cutCore f → M) '' A = W.domain.carrier :=
+    Subset.antisymm (image_preimage_subset _ _) fun y hy => ⟨⟨y,hdomain hy⟩,hy,rfl⟩
   have hA : IsPreconnected A := _root_.Topology.IsInducing.subtypeVal.isPreconnected_image.mp
     (hAimage.symm ▸ W.domain.connected.isPreconnected)
   have hx : x ∈ A := by
     change x.val ∈ W.domain.carrier
     exact interior_subset W.center_inside
-  rw [← hAimage]
-  exact image_mono (hA.subset_connectedComponent hx)
+  exact hAimage ▸ image_mono (hA.subset_connectedComponent hx)
 
 theorem CanonicalWitness.domain_subset_discarded_core_of_scalar_gap
     (R : Set (ConnectedComponents (cutCore f))) (hx : x ∈ discardedCore f R)
@@ -47,12 +44,10 @@ theorem CanonicalWitness.domain_subset_discarded_core_of_scalar_gap
     (hband : ∀ i, ∀ y ∈ closedSlab (f i), B ≤ S.scalar t y)
     (hgap : C2 * S.scalar t x.val < B) :
     W.domain.carrier ⊆ (Subtype.val : cutCore f → M) '' discardedCore f R := by
-  apply (W.domain_subset_cutCore_component_of_scalar_gap f hband hgap).trans
-  apply image_mono
-  intro y hy
+  refine (W.domain_subset_cutCore_component_of_scalar_gap f hband hgap).trans
+    (image_mono fun y hy => ?_)
   change ConnectedComponents.mk y ∉ R
-  have heq : ConnectedComponents.mk y = ConnectedComponents.mk x := ConnectedComponents.coe_eq_coe'.mpr hy
-  rw [heq]
+  rw [ConnectedComponents.coe_eq_coe'.mpr hy]
   exact hx
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

@@ -203,7 +203,11 @@ theorem exists_lp_h1_gradient_chartPullback_mul_of_heat_timeH1
   have hPae : ∀ᵐ t ∂μ, (P t : EuStd → ℝ) =ᵐ[volume.restrict Ω₀]
       (A (u t) : EuStd → ℝ) := by
     filter_upwards [A.coeFn_compLpL uμ, MemLp.coeFn_toLp ((Lp.memLp u).mono_measure hμle)] with t ht hu_t
-    rw [show P t = A (uμ t) from ht, hu_t]
+    have h1 : (P t : EuStd → ℝ) = (A (uμ t) : EuStd → ℝ) :=
+      congrArg (fun x : Lp ℝ 2 (volume.restrict Ω₀) => (x : EuStd → ℝ)) ht
+    have h2 : (A (uμ t) : EuStd → ℝ) = (A (u t) : EuStd → ℝ) :=
+      congrArg (fun x : H1ComplDirichlet q => (A x : EuStd → ℝ)) hu_t
+    exact Eventually.of_forall (congrFun (h1.trans h2))
   have hgrad (t : ℝ) :
       (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k (u t) : EuStd → ℝ) =ᵐ[volume.restrict Ω₀]
         dirichletLocalWeakPartialLp q α hΩ₀ hΩ₀c hΩ₀s k (u t) :=
@@ -319,8 +323,9 @@ theorem exists_local_dirichlet_heat_solution_with_interior_h2
         hCg (hequiv t ht) Cv hCv0 hCvtop (hvol t ht) (V t)
         (smoothMulH1ComplDirichlet q (riemannianVolumeDensitySmoothMap (g t) q) v) -
         inner ℝ (Laplacian.smoothMulLp q (a t) (U t)) (J v) + inner ℝ (f₀ t) (J v) := by
-    exact eventually_eq_add_of_eventuallyEq
+    have h := eventually_eq_add_of_eventuallyEq
       (fun (b : H1ComplDirichlet q →L[ℝ] ℝ) z => b z) heq hβ
+    exact h
   let A := fun t => Laplacian.smoothMulLp q (a t) (U t)
   have hA : MemLp A 2 (timeMeasure T) := memLp_of_continuousOn
     (Laplacian.continuousOn_smoothMulLp_apply q a (ha.mono (prod_mono hreg Subset.rfl)) hcont)

@@ -57,6 +57,14 @@ private theorem cuspCurv_hmodel (Hc : HyperbolicCusp) (P : Opens CuspHalfSpace) 
   let : T2Space (EuclideanHalfSpace 1) := by
     unfold EuclideanHalfSpace
     infer_instance
+  let : IsManifold halfCollarModel ∞ CuspHalfSpace := inferInstance
+  let : IsManifold halfCollarModel 1 CuspHalfSpace := IsManifold.of_le (n := ∞) (by decide)
+  let : IsManifold halfCollarModel 2 CuspHalfSpace := IsManifold.of_le (n := ∞) (by decide)
+  let : IsManifold halfCollarModel ∞ P := inferInstance
+  let : IsManifold halfCollarModel 1 P := IsManifold.of_le (n := ∞) (by decide)
+  let : IsManifold halfCollarModel 2 P := IsManifold.of_le (n := ∞) (by decide)
+  let : ∀ b : P, TopologicalSpace (TangentSpace halfCollarModel b) := fun _ => inferInstance
+  let : ∀ b : P, Module ℝ (TangentSpace halfCollarModel b) := fun _ => inferInstance
   have hk : ∀ a b : TangentSpace halfCollarModel x,
       |metricRm04StandardAt (Hc.metric.restrictOpen P) x a b b a| ≤
         (1 / 4 : ℝ) * (Hc.metric.restrictOpen P).inner x a a *
@@ -64,10 +72,7 @@ private theorem cuspCurv_hmodel (Hc : HyperbolicCusp) (P : Opens CuspHalfSpace) 
     intro a b
     rw [metricRm04StandardAt_restrictOpen]
     simp only [DifferentialGeometry.mfderiv_subtype_val_apply]
-    have hc : metricRm04StandardAt Hc.metric (x : CuspHalfSpace) a b b a =
-        -(1 / 4 : ℝ) * (Hc.metric.inner (x : CuspHalfSpace) a a *
-          Hc.metric.inner (x : CuspHalfSpace) b b - Hc.metric.inner (x : CuspHalfSpace) a b ^ 2) :=
-      cusp_constant_sectional_curvature Hc (x : CuspHalfSpace) a b
+    have hc := cusp_constant_sectional_curvature Hc (x : CuspHalfSpace) a b
     have hinner (a' b' : TangentSpace halfCollarModel x) :
         (Hc.metric.restrictOpen P).inner x a' b' = Hc.metric.inner x a' b' := rfl
     have haa := hinner a a
@@ -78,9 +83,11 @@ private theorem cuspCurv_hmodel (Hc : HyperbolicCusp) (P : Opens CuspHalfSpace) 
     constructor <;> linarith
   have h := sqrt_inner_riemannOp_le_of_abs_sectional_le (Hc.metric.restrictOpen P) x
     (by norm_num : (0 : ℝ) ≤ 1 / 4) hk u v w
-  rw [cuspCurv_finrank] at h
-  convert h using 4
-  norm_num
+  have hc : (Module.finrank ℝ Ec : ℝ) ^ 2 * (18 * (1 / 4)) = 81 / 2 := by
+    rw [cuspCurv_finrank]
+    norm_num
+  rw [← hc]
+  exact h
 
 /-- **FT at positive height (G2.b, interior).** At a point of positive height of a cusp collar
 with `K ≥ 2` and `δ ≤ 1/2`, the curvature numerator of `g` on the image of a plane differs from
@@ -105,6 +112,17 @@ theorem CuspEmbedding.abs_metricRm04StandardAt_add_quarter_le_of_height_pos
   let : T2Space P := inferInstance
   let : BoundarylessManifold halfCollarModel P :=
     ⟨fun x => halfCollarModel.isInteriorPoint_iff_isInteriorPoint_val.mpr (hPint x.property)⟩
+  let : IsManifold W.model 1 W.Carrier := IsManifold.of_le (n := ∞) (by decide)
+  let : IsManifold W.model 2 W.Carrier := IsManifold.of_le (n := ∞) (by decide)
+  let : IsManifold W.model 3 W.Carrier := IsManifold.of_le (n := ∞) (by decide)
+  let : IsManifold halfCollarModel ∞ CuspHalfSpace := inferInstance
+  let : IsManifold halfCollarModel 1 CuspHalfSpace := IsManifold.of_le (n := ∞) (by decide)
+  let : IsManifold halfCollarModel 2 CuspHalfSpace := IsManifold.of_le (n := ∞) (by decide)
+  let : IsManifold halfCollarModel ∞ P := inferInstance
+  let : IsManifold halfCollarModel 1 P := IsManifold.of_le (n := ∞) (by decide)
+  let : IsManifold halfCollarModel 2 P := IsManifold.of_le (n := ∞) (by decide)
+  let : ∀ b : P, TopologicalSpace (TangentSpace halfCollarModel b) := fun _ => inferInstance
+  let : ∀ b : P, Module ℝ (TangentSpace halfCollarModel b) := fun _ => inferInstance
   have hlocP : IsLocalDiffeomorph halfCollarModel W.model ∞ (fun x : P => f x) :=
     isLocalDiffeomorph_restrict_open P hloc
   let g' := localPullMetric g (fun x : P => f x) hlocP
@@ -137,19 +155,8 @@ theorem CuspEmbedding.abs_metricRm04StandardAt_add_quarter_le_of_height_pos
     rw [hd]
     exact cuspCurv_point_congr g hfp _ _
   rw [hnat, cusp_constant_sectional_curvature] at hT
-  have heq : metricRm04StandardAt g (e.toFun p) (mfderiv halfCollarModel W.model e.toFun p v)
-        (mfderiv halfCollarModel W.model e.toFun p w)
-        (mfderiv halfCollarModel W.model e.toFun p w)
-        (mfderiv halfCollarModel W.model e.toFun p v) +
-      (1 / 4 : ℝ) * (e.cusp.metric.inner p v v * e.cusp.metric.inner p w w -
-        (e.cusp.metric.inner p v w) ^ 2) =
-      metricRm04StandardAt g (e.toFun p) (mfderiv halfCollarModel W.model e.toFun p v)
-        (mfderiv halfCollarModel W.model e.toFun p w)
-        (mfderiv halfCollarModel W.model e.toFun p w)
-        (mfderiv halfCollarModel W.model e.toFun p v) -
-      -(1 / 4 : ℝ) * (e.cusp.metric.inner p v v * e.cusp.metric.inner p w w -
-        e.cusp.metric.inner p v w ^ 2) := by ring
-  rw [heq]
+  rw [← neg_neg ((1 / 4 : ℝ) * (e.cusp.metric.inner p v v * e.cusp.metric.inner p w w -
+      (e.cusp.metric.inner p v w) ^ 2)), ← neg_mul, ← sub_eq_add_neg]
   refine hT.trans (le_of_eq ?_)
   ring
 
@@ -165,8 +172,15 @@ theorem CuspEmbedding.abs_metricRm04StandardAt_add_quarter_le
         (mfderiv halfCollarModel W.model e.toFun p v) +
       (1 / 4 : ℝ) * (e.cusp.metric.inner p v v * e.cusp.metric.inner p w w -
         (e.cusp.metric.inner p v w) ^ 2)| ≤
-    (360 + 81 / 2 : ℝ) * δ * e.cusp.metric.inner p v v * e.cusp.metric.inner p w w :=
-  cusp_metricRm04StandardAt_near_model_boundary (360 + 81 / 2) W g K δ X hK e
+    (360 + 81 / 2 : ℝ) * δ * e.cusp.metric.inner p v v * e.cusp.metric.inner p w w := by
+  let : IsManifold W.model 1 W.Carrier := IsManifold.of_le (n := ∞) (by decide)
+  let : IsManifold W.model 2 W.Carrier := IsManifold.of_le (n := ∞) (by decide)
+  let : IsManifold halfCollarModel ∞ CuspHalfSpace := inferInstance
+  let : IsManifold halfCollarModel 1 CuspHalfSpace := IsManifold.of_le (n := ∞) (by decide)
+  let : ∀ b : CuspHalfSpace, TopologicalSpace (TangentSpace halfCollarModel b) :=
+    fun _ => inferInstance
+  let : ∀ b : CuspHalfSpace, Module ℝ (TangentSpace halfCollarModel b) := fun _ => inferInstance
+  exact cusp_metricRm04StandardAt_near_model_boundary (360 + 81 / 2) W g K δ X hK e
     (fun _ hq hz => e.abs_metricRm04StandardAt_add_quarter_le_of_height_pos hK hδ hq hz) p hp v w
 
 /-- **FT, frozen final form (interior of the collar).** One constant `C = 360 + 81/2` for all
@@ -182,9 +196,17 @@ theorem cusp_metricRm04StandardAt_near_model :
             (mfderiv halfCollarModel W.model e.toFun p v) +
           (1 / 4 : ℝ) * (e.cusp.metric.inner p v v * e.cusp.metric.inner p w w -
             (e.cusp.metric.inner p v w) ^ 2)| ≤
-        C * δ * e.cusp.metric.inner p v v * e.cusp.metric.inner p w w :=
-  ⟨360 + 81 / 2, by norm_num, fun _ _ _ _ _ hK hδ e _ hp hz v w =>
-    e.abs_metricRm04StandardAt_add_quarter_le_of_height_pos hK hδ hp hz v w⟩
+        C * δ * e.cusp.metric.inner p v v * e.cusp.metric.inner p w w := by
+  refine ⟨360 + 81 / 2, by norm_num, ?_⟩
+  intro W g K δ X hK hδ e _ hp hz v w
+  let : IsManifold W.model 1 W.Carrier := IsManifold.of_le (n := ∞) (by decide)
+  let : IsManifold W.model 2 W.Carrier := IsManifold.of_le (n := ∞) (by decide)
+  let : IsManifold halfCollarModel ∞ CuspHalfSpace := inferInstance
+  let : IsManifold halfCollarModel 1 CuspHalfSpace := IsManifold.of_le (n := ∞) (by decide)
+  let : ∀ b : CuspHalfSpace, TopologicalSpace (TangentSpace halfCollarModel b) :=
+    fun _ => inferInstance
+  let : ∀ b : CuspHalfSpace, Module ℝ (TangentSpace halfCollarModel b) := fun _ => inferInstance
+  exact e.abs_metricRm04StandardAt_add_quarter_le_of_height_pos hK hδ hp hz v w
 
 private theorem cuspCurv_lower_alg {α β x y z R δ : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β)
     (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 6408) (hx : (1 - δ) * α ≤ x) (hy : (1 - δ) * β ≤ y)
@@ -280,6 +302,15 @@ theorem CuspEmbedding.sectional_pinching
         metricRm04StandardAt g (e.toFun q) u w w u ∧
       metricRm04StandardAt g (e.toFun q) u w w u ≤
         -(1 / 8) * (g.inner _ u u * g.inner _ w w - g.inner _ u w ^ 2) := by
+  let : IsManifold W.model 1 W.Carrier := IsManifold.of_le (n := ∞) (by decide)
+  let : IsManifold W.model 2 W.Carrier := IsManifold.of_le (n := ∞) (by decide)
+  let : IsManifold W.model 3 W.Carrier := IsManifold.of_le (n := ∞) (by decide)
+  let : IsManifold halfCollarModel ∞ CuspHalfSpace := inferInstance
+  let : IsManifold halfCollarModel 1 CuspHalfSpace := IsManifold.of_le (n := ∞) (by decide)
+  let : IsManifold halfCollarModel 2 CuspHalfSpace := IsManifold.of_le (n := ∞) (by decide)
+  let : ∀ b : CuspHalfSpace, TopologicalSpace (TangentSpace halfCollarModel b) :=
+    fun _ => inferInstance
+  let : ∀ b : CuspHalfSpace, Module ℝ (TangentSpace halfCollarModel b) := fun _ => inferInstance
   have hint := e.abs_metricRm04StandardAt_add_quarter_le hK (by linarith only [hδ]) hq
   have hm := e.abs_pullback_inner_sub_le hq
   let A : TangentSpace halfCollarModel q → TangentSpace halfCollarModel q →
@@ -375,8 +406,16 @@ theorem cusp_sectional_pinching :
         -(1 / 2) * (g.inner _ u u * g.inner _ w w - g.inner _ u w ^ 2) ≤
             metricRm04StandardAt g (e.toFun q) u w w u ∧
           metricRm04StandardAt g (e.toFun q) u w w u ≤
-            -(1 / 8) * (g.inner _ u u * g.inner _ w w - g.inner _ u w ^ 2) :=
-  ⟨1 / 6408, by norm_num, fun _ _ _ _ _ e hK h0 h1 _ hq _ u w =>
-    e.sectional_pinching hK h0 h1 hq u w⟩
+            -(1 / 8) * (g.inner _ u u * g.inner _ w w - g.inner _ u w ^ 2) := by
+  refine ⟨1 / 6408, by norm_num, ?_⟩
+  intro W g K δ X e hK h0 h1 _ hq _ u w
+  let : IsManifold W.model 1 W.Carrier := IsManifold.of_le (n := ∞) (by decide)
+  let : IsManifold W.model 2 W.Carrier := IsManifold.of_le (n := ∞) (by decide)
+  let : IsManifold halfCollarModel ∞ CuspHalfSpace := inferInstance
+  let : IsManifold halfCollarModel 1 CuspHalfSpace := IsManifold.of_le (n := ∞) (by decide)
+  let : ∀ b : CuspHalfSpace, TopologicalSpace (TangentSpace halfCollarModel b) :=
+    fun _ => inferInstance
+  let : ∀ b : CuspHalfSpace, Module ℝ (TangentSpace halfCollarModel b) := fun _ => inferInstance
+  exact e.sectional_pinching hK h0 h1 hq u w
 
 end DifferentialGeometry.Geometry.Collapse

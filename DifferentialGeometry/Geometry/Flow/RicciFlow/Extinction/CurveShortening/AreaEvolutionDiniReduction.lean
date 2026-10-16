@@ -66,14 +66,15 @@ theorem curveShorteningTransportedAreaDiniBound_of_transportedAreaVariation
   intro t ht u hu φ hid hcont htraj hlip ε hε
   obtain ⟨c, hc, htend⟩ := hvar t ht u hu φ hid hcont htraj hlip
   obtain ⟨δ, hδpos, hδ⟩ :=
-    (Metric.tendsto_nhdsWithin_nhds.mp htend) (ε / 2) (by linarith)
+    (Metric.tendsto_nhdsWithin_nhds.mp htend) (ε / 2) (half_pos hε)
   refine ⟨δ, hδpos, fun h hh hb => ?_⟩
   have hdist : dist h 0 < δ := by
     rw [Real.dist_eq, sub_zero, abs_of_pos hh.1]
     exact hh.2
   have h1 := hδ (Set.mem_Ioi.mpr hh.1) hdist
   rw [Real.dist_eq] at h1
-  linarith [(abs_lt.mp h1).2]
+  have h2 := (abs_lt.mp h1).2
+  linarith only [hc, hε, h2]
 
 omit hBoundary hCompact hNonempty [SigmaCompactSpace M] in
 theorem loopFamilyDiskAreaDiniVariation_of_loopFamilyDiskAreaVariation
@@ -85,14 +86,15 @@ theorem loopFamilyDiskAreaDiniVariation_of_loopFamilyDiskAreaVariation
   refine ⟨u, φ, harea, hid, hcont, htraj, hlip, ?_⟩
   intro ε hε
   obtain ⟨δ, hδpos, hδ⟩ :=
-    (Metric.tendsto_nhdsWithin_nhds.mp htend) (ε / 2) (by linarith)
+    (Metric.tendsto_nhdsWithin_nhds.mp htend) (ε / 2) (half_pos hε)
   refine ⟨δ, hδpos, fun h hh hb => ?_⟩
   have hdist : dist h 0 < δ := by
     rw [Real.dist_eq, sub_zero, abs_of_pos hh.1]
     exact hh.2
   have h1 := hδ (Set.mem_Ioi.mpr hh.1) hdist
   rw [Real.dist_eq] at h1
-  linarith [(abs_lt.mp h1).2]
+  have h2 := (abs_lt.mp h1).2
+  linarith only [hc, hε, h2]
 
 omit hBoundary hCompact hNonempty [SigmaCompactSpace M] in
 theorem curveShorteningTransportedAreaDiniBound_of_eventually_eq_of_nonneg
@@ -114,7 +116,7 @@ theorem curveShorteningTransportedAreaDiniBound_of_eventually_eq_of_nonneg
     exact lt_of_lt_of_le hh.2 (min_le_left _ _)
   have hzero := hδ hδlt (Set.mem_Ioi.mpr hh.1)
   rw [hzero, zero_div]
-  linarith [hRHS t ht, hε]
+  exact add_nonneg (hRHS t ht) hε.le
 
 omit hBoundary hCompact hNonempty [SigmaCompactSpace M] in
 theorem not_curveShorteningTransportedAreaDiniBound_of_eventually_eq
@@ -144,22 +146,25 @@ theorem not_curveShorteningTransportedAreaDiniBound_of_eventually_eq
   obtain ⟨δ, hδpos, hδ⟩ := hvar t ht u hu φ hid hcont htraj hlip
     (-(-2 * Real.pi - scalarMinimum B.family t *
       loopFamilyLeastArea B.family.metric γ t / 2 +
-      (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t) / 2) (by linarith)
+      (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t) / 2) (half_pos (neg_pos.mpr hth))
   obtain ⟨δ', hδ'pos, hδ'⟩ := Metric.eventually_nhds_iff.mp
     (eventually_nhdsWithin_iff.mp (hz u φ))
   have hkpos : 0 < min (δ / 2) (min (δ' / 2) ((b - t) / 2)) :=
-    lt_min (by linarith) (lt_min (by linarith) (by linarith [ht.2]))
+    lt_min (half_pos hδpos) (lt_min (half_pos hδ'pos) (half_pos (sub_pos.mpr ht.2)))
   refine absurd (hδ (min (δ / 2) (min (δ' / 2) ((b - t) / 2)))
-    ⟨hkpos, lt_of_le_of_lt (min_le_left _ _) (by linarith)⟩ ?_) (not_le.mpr ?_)
+    ⟨hkpos, lt_of_le_of_lt (min_le_left _ _) (half_lt_self hδpos)⟩ ?_) (not_le.mpr ?_)
   · have h1 : min (δ / 2) (min (δ' / 2) ((b - t) / 2)) ≤ (b - t) / 2 :=
       le_trans (min_le_right _ _) (min_le_right _ _)
-    linarith
+    have h2 : (b - t) / 2 ≤ b - t := half_le_self (sub_nonneg.mpr ht.2.le)
+    calc t + min (δ / 2) (min (δ' / 2) ((b - t) / 2))
+        ≤ t + (b - t) := add_le_add_right (le_trans h1 h2) t
+      _ = b := by rw [add_comm, sub_add_cancel]
   · have hδlt : dist (min (δ / 2) (min (δ' / 2) ((b - t) / 2))) 0 < δ' := by
       rw [Real.dist_eq, sub_zero, abs_of_pos hkpos]
-      exact lt_of_le_of_lt (le_trans (min_le_right _ _) (min_le_left _ _)) (by linarith)
+      exact lt_of_le_of_lt (le_trans (min_le_right _ _) (min_le_left _ _)) (half_lt_self hδ'pos)
     have hzero := hδ' hδlt (Set.mem_Ioi.mpr hkpos)
     rw [hzero, zero_div]
-    linarith
+    linarith only [hth]
 
 omit hBoundary hCompact hNonempty [SigmaCompactSpace M] in
 theorem rfs_csf_embedded_area_of_loopFamilyDiskAreaDiniVariation
@@ -190,17 +195,13 @@ theorem rfs_csf_embedded_area_of_loopFamilyDiskAreaDiniVariation
           exact htraj h hpos hb θ⟩
     have hmem : Width.diskArea (B.family.metric (t + h)) (fun z : Width.Disk => φ h (u.1.map z))
         ∈ Width.competitorAreas (B.family.metric (t + h)) (γ (t + h)) :=
-      ⟨hv, by
-        simp only [hv, f]
-        congr 1⟩
+      ⟨hv, rfl⟩
     exact csInf_le (Width.competitorAreas_bddBelow _ _) hmem
   have hsub : loopFamilyLeastArea B.family.metric γ (t + h) -
       loopFamilyLeastArea B.family.metric γ t ≤
       Width.diskArea (B.family.metric (t + h)) (fun z : Width.Disk => φ h (u.1.map z)) -
         Width.diskArea (B.family.metric t) u.1.map := by
-    have h1 : loopFamilyLeastArea B.family.metric γ t =
-        Width.diskArea (B.family.metric t) u.1.map := harea.symm
-    linarith [hle, h1]
+    exact sub_le_sub hle harea.le
   have hstep : (loopFamilyLeastArea B.family.metric γ (t + h) -
       loopFamilyLeastArea B.family.metric γ t) / h ≤
       (Width.diskArea (B.family.metric (t + h)) (fun z : Width.Disk => φ h (u.1.map z)) -

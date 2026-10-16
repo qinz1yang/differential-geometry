@@ -255,11 +255,15 @@ theorem locallyInjOn_of_closedDisk_immersion_F4D {f : C(closedDisk, M)} {F : ℂ
   have hFz : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ F z := hF.contMDiffAt (hN.mem_nhds (hDN hz))
   set g : ℂ → E := extChartAt 𝓘(ℝ, E) (F z) ∘ F with hg
   have hgd : ContDiffAt ℝ ∞ g z := by
-    have := (contMDiffAt_iff.1 hFz).2
-    simpa [mfld_simps, hg, contDiffWithinAt_univ] using this
+    have h1 := (contMDiffAt_iff.1 hFz).2
+    rw [modelWithCornersSelf_coe, Set.range_id, contDiffWithinAt_univ] at h1
+    rw [hg]
+    simpa only [extChartAt_model_space_eq_id, PartialEquiv.refl_symm, PartialEquiv.refl_coe,
+      Function.id_comp, Function.comp_id, id_eq] using h1
   have hmf : mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F z = fderiv ℝ g z := by
     rw [(hFz.mdifferentiableAt (by simp)).mfderiv_abuse]
-    simp [mfld_simps, writtenInExtChartAt, hg]
+    simp only [writtenInExtChartAt, mfld_simps, hg, modelWithCornersSelf_coe, Set.range_id,
+      fderivWithin_univ, PartialEquiv.refl_symm, PartialEquiv.refl_coe, Function.comp_id]
     rfl
   have hinjL : Function.Injective (fderiv ℝ g z) := by
     rw [← hmf]

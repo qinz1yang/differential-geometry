@@ -76,10 +76,10 @@ theorem exists_scale_eventually_open_balls_diffeomorphic [NoncompactSpace N] {md
   · ext y
     constructor
     · intro hy
-      have hy' : y ∈ Ψ₂.symm.target := hy.1
-      rwa [PartialDiffeomorph.symm_target, h2s] at hy'
+      have hy' : y ∈ Ψ₂.source := hy.1
+      rwa [h2s] at hy'
     · intro hy
-      have hy' : y ∈ Ψ₂.source := by rw [h2s]; exact hy
+      have hy' : y ∈ Ψ₂.source := by rwa [h2s]
       refine ⟨hy', ?_⟩
       change Ψ₂ y ∈ Ψ₁.target
       rw [h1t]

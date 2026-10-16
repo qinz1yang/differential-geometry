@@ -28,29 +28,26 @@ theorem exists_curve_coordinates_BCF :
     (EuclideanSpace.proj (0 : Fin 2) : E2 →L[ℝ] ℝ).contDiff
   have hw : ContDiff ℝ ∞ (fun x : E2 => x 1) :=
     (EuclideanSpace.proj (1 : Fin 2) : E2 →L[ℝ] ℝ).contDiff
+  have hproj : ∀ i : Fin 2, fderiv ℝ (fun x : E2 => x i) 0 = EuclideanSpace.proj i := fun i =>
+    ((EuclideanSpace.proj i : E2 →L[ℝ] ℝ).hasFDerivAt (x := (0 : E2))).fderiv
   obtain ⟨ε, N, c, hε, hN, h0N, -, hc, hc0, h1, h2, h3⟩ := exists_curve_of_independent_BCF
     (u := fun x : E2 => x 0) (w := fun x : E2 => x 1) (P := univ) isOpen_univ (mem_univ _)
     hu.contDiffOn hw.contDiffOn rfl rfl (by
       intro v v' h
-      have h0 : fderiv ℝ (fun x : E2 => x 0) 0 v = v 0 := by
-        have := (EuclideanSpace.proj (0 : Fin 2) : E2 →L[ℝ] ℝ).hasFDerivAt (x := (0 : E2))
-        exact congrArg (fun L => L v) this.fderiv
-      have h1 : fderiv ℝ (fun x : E2 => x 1) 0 v = v 1 := by
-        have := (EuclideanSpace.proj (1 : Fin 2) : E2 →L[ℝ] ℝ).hasFDerivAt (x := (0 : E2))
-        exact congrArg (fun L => L v) this.fderiv
-      have h0' : fderiv ℝ (fun x : E2 => x 0) 0 v' = v' 0 := by
-        have := (EuclideanSpace.proj (0 : Fin 2) : E2 →L[ℝ] ℝ).hasFDerivAt (x := (0 : E2))
-        exact congrArg (fun L => L v') this.fderiv
-      have h1' : fderiv ℝ (fun x : E2 => x 1) 0 v' = v' 1 := by
-        have := (EuclideanSpace.proj (1 : Fin 2) : E2 →L[ℝ] ℝ).hasFDerivAt (x := (0 : E2))
-        exact congrArg (fun L => L v') this.fderiv
+      have h0 : fderiv ℝ (fun x : E2 => x 0) 0 v = v 0 :=
+        congrArg (fun L : E2 →L[ℝ] ℝ => L v) (hproj 0)
+      have h0' : fderiv ℝ (fun x : E2 => x 0) 0 v' = v' 0 :=
+        congrArg (fun L : E2 →L[ℝ] ℝ => L v') (hproj 0)
+      have h1 : fderiv ℝ (fun x : E2 => x 1) 0 v = v 1 :=
+        congrArg (fun L : E2 →L[ℝ] ℝ => L v) (hproj 1)
+      have h1' : fderiv ℝ (fun x : E2 => x 1) 0 v' = v' 1 :=
+        congrArg (fun L : E2 →L[ℝ] ℝ => L v') (hproj 1)
       have hh := Prod.mk.inj h
-      rw [h0, h0'] at hh
-      rw [h1, h1'] at hh
+      rw [h0, h0', h1, h1'] at hh
       ext i
       fin_cases i
       · exact hh.1
-      · exact hh.2.symm.symm)
+      · exact hh.2)
   exact ⟨ε, N, c, hε, hN, h0N, hc, hc0, fun s hs => h1 s hs, h2, h3⟩
 
 end DifferentialGeometry.Topology

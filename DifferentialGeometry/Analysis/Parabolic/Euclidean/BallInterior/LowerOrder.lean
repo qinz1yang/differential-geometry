@@ -203,16 +203,14 @@ theorem parabolic_nondivergence_ball_interior_schauder_estimate
     have hfun : e.symm ∘ Q.domRestrict (fun p ↦ du p.time p.space) =
         Q.domRestrict (parabolicSpatialJet 1 (fun t x ↦ u t x)) := by
       funext p
-      change e.symm (du p.1.time p.1.space) =
-        parabolicSpatialJet 1 (fun t x ↦ u t x) p.1
-      rw [← heq p.1 p.2, e.symm_apply_apply]
+      exact (congrArg e.symm (heq p.1 p.2)).symm.trans (e.symm_apply_apply _)
     rw [hfun] at hcomp
     simpa only [Q, NNReal.coe_one, NNReal.rpow_one, one_mul] using hcomp
   have hjetNorm : ∀ p, p ∈ Q →
       ‖parabolicSpatialJet 1 (fun t x ↦ u t x) p‖ ≤ Mdu := by
     intro p hp
-    rw [← e.norm_map, heq p hp]
-    exact hduNorm p hp
+    exact ((e.norm_map _).symm.trans
+      (congrArg (fun x => ‖x‖) (heq p hp))).trans_le (hduNorm p hp)
   have hlowerHolder : HolderWith
       (parabolicLowerOrderHolderConst Kb Bb Kc Kdu Ku Mdu Bc Mu) alpha
       (Q.domRestrict (parabolicLowerOrderTerm b c (fun t x ↦ u t x))) :=
@@ -228,8 +226,7 @@ theorem parabolic_nondivergence_ball_interior_schauder_estimate
   exact parabolic_variable_coefficient_ball_interior_schauder_estimate_of_lower_order_source_estimates
     halpha0 halpha1 haTime hat₀ ht₀t₁ ht₁b ht₁T hT hTS center hr hrR
     a p0 hA b c u dtimeU du d2u huTime hu hdu huCont
-    hsourceHolder (by simpa only [Q] using hlowerHolder) hsourceNorm
-    (by simpa only [Q] using hlowerNorm) A Ka omega ha homega haNorm
+    hsourceHolder hlowerHolder hsourceNorm hlowerNorm A Ka omega ha homega haNorm
     hduHolder huHolder hduNorm huNorm hcutoffGauge
 
 end DifferentialGeometry.Analysis.Parabolic.Euclidean

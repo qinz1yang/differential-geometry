@@ -27,8 +27,8 @@ private theorem order_zero_sum_eq_eLpNorm
       uniq := fun α => (hUniq α).symm ▸ rfl }
   rw [Fintype.sum_unique
         (f := fun α : Fin 0 → Fin d =>
-          eLpNorm (iterWeakPartial (d := d) p 0 α u Ω) p (volume.restrict Ω))]
-  simp [iterWeakPartial_zero]
+          eLpNorm (iterWeakPartial (d := d) p 0 α u Ω) p (volume.restrict Ω)),
+    iterWeakPartial_zero]
 
 theorem wkpNorm_split_order_zero
     (k : ℕ) (p : ℝ≥0∞) (u : E → ℝ) (Ω : Set E) :
@@ -40,9 +40,7 @@ theorem wkpNorm_split_order_zero
               p (volume.restrict Ω) := by
   classical
   unfold iteratedWeakSobolevNorm
-  rw [Finset.sum_range_succ']
-  rw [order_zero_sum_eq_eLpNorm (d := d) p u Ω]
-  rw [add_comm]
+  rw [Finset.sum_range_succ', order_zero_sum_eq_eLpNorm (d := d) p u Ω, add_comm]
 
 theorem wkpNorm_k_decomposition
     (k : ℕ) (p : ℝ≥0∞) (u : E → ℝ) (Ω : Set E) :

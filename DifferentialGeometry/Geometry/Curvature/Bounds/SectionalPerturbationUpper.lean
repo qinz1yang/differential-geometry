@@ -225,7 +225,7 @@ theorem metricRm04StandardAt_lower_bound_nonpos_of_small_metric_derivatives
   have hself (z : TangentSpace I x) : (1 - ε) * G.inner x z z ≤ g.inner x z z := by
     have h := hm z z
     rw [mul_assoc, Real.mul_self_sqrt (metric_inner_self_nonneg G x z)] at h
-    nlinarith [(abs_le.mp h).1]
+    nlinarith only [(abs_le.mp h).1]
   have hcross : (g.inner x u v) ^ 2 ≤ ε ^ 2 * (G.inner x u u * G.inner x v v) := by
     have h := hm u v
     rw [huv, sub_zero] at h
@@ -236,18 +236,19 @@ theorem metricRm04StandardAt_lower_bound_nonpos_of_small_metric_derivatives
       g.inner x u u * g.inner x v v := by
     have hh := mul_le_mul (hself u) (hself v) (mul_nonneg (by linarith) hGv)
       ((mul_nonneg (by linarith) hGu).trans (hself u))
-    nlinarith
+    nlinarith only [hh, hGu, hGv]
   have hgram : (1 - 2 * ε) * (G.inner x u u * G.inner x v v) ≤
       g.inner x u u * g.inner x v v - (g.inner x u v) ^ 2 := by
-    nlinarith
-  have hcoef : (1 + ε) * (240 * ε) + ε * K ≤ ε * (360 + K) := by nlinarith
+    nlinarith only [hprod, hcross]
+  have hcoef : (1 + ε) * (240 * ε) + ε * K ≤ ε * (360 + K) := by
+    nlinarith only [hε0, hε]
   have herr' := (abs_le.mp herr).1
   have h1 : c' * (g.inner x u u * g.inner x v v - (g.inner x u v) ^ 2) ≤
       c' * ((1 - 2 * ε) * (G.inner x u u * G.inner x v v)) :=
     mul_le_mul_of_nonpos_left hgram hc'
   have h2 := mul_le_mul_of_nonneg_right hcoef hP
   have h3 := mul_le_mul_of_nonneg_right hbudget hP
-  nlinarith
+  nlinarith only [h1, h2, h3, herr', hlo]
 
 /-- Pinching at the cusp value (F-a.G2, cusp numbers of BSA01 / WBD Adapter 2): if the reference
 metric has `Rm_G(u,v,v,u) = -¼·gram_G(u,v)` at `x`, its Riemann operator is bounded by `K ≤ 10`, and
@@ -270,12 +271,12 @@ theorem cusp_sectional_pinching_of_small_metric_derivatives
         metricRm04StandardAt g x u v v u ≤
           -((1 / 8 : ℝ) * (g.inner x u u * g.inner x v v - (g.inner x u v) ^ 2)) := by
   have hε0 : 0 ≤ ε := (Real.sqrt_nonneg _).trans (hsmall 0 (by norm_num))
-  have hεK : ε * (360 + K) ≤ 370 * ε := by nlinarith
+  have hεK : ε * (360 + K) ≤ 370 * ε := by nlinarith only [hK, hε0]
   refine ⟨metricRm04StandardAt_lower_bound_nonpos_of_small_metric_derivatives g G x
     (c := -(1 / 4)) (c' := -(1 / 2)) (by linarith) (by norm_num) hsmall hmodel
-    (fun u v => (hconst u v).ge) (by nlinarith), ?_⟩
+    (fun u v => (hconst u v).ge) (by nlinarith only [hε, hK, hε0]), ?_⟩
   exact metricRm04StandardAt_upper_bound_of_small_metric_derivatives g G x
     (c := 1 / 4) (c' := 1 / 8) (by linarith) (by norm_num) hsmall hmodel
-    (fun u v => by rw [hconst u v]; ring_nf; exact le_rfl) (by nlinarith)
+    (fun u v => by rw [hconst u v]; ring_nf; exact le_rfl) (by nlinarith only [hε, hK, hε0])
 
 end DifferentialGeometry.Geometry.Curvature

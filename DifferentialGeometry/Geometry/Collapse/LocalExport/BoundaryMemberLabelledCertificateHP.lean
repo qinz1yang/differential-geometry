@@ -90,20 +90,31 @@ theorem member_separated_to_labelled_certificate_HP {K : ℕ} {hK : 10 ≤ K} {A
   obtain ⟨hβ2, hγ, hd, hμ, hτ, hσc, hbA, hε0, hε, hγc, hγc1, hβc1⟩ := ea.a4_premises_RNUM
   obtain ⟨h3βc, -, hγ0, -, hC⟩ := ea.f1_premises_RNUM
   obtain ⟨hεr, he⟩ := ea.f3_premises_RNUM
+  have hK5 : 5 ≤ K := by omega
   have hΔ : 2 ≤ EW.early.Δ := by
     have h1 : (100 : ℝ) / (1 / 100) < 100 / EW.early.β₂ :=
       div_lt_div_of_pos_left (by norm_num) EW.early.β₂_pos EW.early.β₂_lt
-    have h2 := EW.early.Δ_gt
-    norm_num at h1
-    linarith
+    exact le_trans (by norm_num : (2 : ℝ) ≤ (100 : ℝ) / (1 / 100))
+      (le_of_lt (h1.trans EW.early.Δ_gt))
   have hb' : EW.early.b' < 1 / 1000000 := by
     refine lt_of_lt_of_le EW.early.b'_lt ?_
-    exact one_div_le_one_div_of_le (by norm_num) (by nlinarith)
-  exact labelledCertificate_of_packetLabels_HB Sup
-    (C.boundary_graphPresentation_V32_A4_HP hβ2 hγ hd (by omega) mr.index hμ hτ hσc hbA hC hε0 hε
-      hγc hγc1 hβc1 hεr he R.rd_pos R.toBoundaryRegisterOver_BSTD1.rd_lt_ten_thousandth_RNUM
-      rr.rd_mul (memberPremise_RNUM hm) EW.θ_lt hΔ EW.early.Λ_pos.le hT EW.early.σs_pos.le
-      EW.early.σs_le (by linarith [EW.early.b_lt_s, EW.early.s_lt])
-      (by linarith [EW.early.s_lt_b']) hσL hbη h3b hbH hLΛ hμΔ h3βc hγ0 hrim hlift)
+    refine one_div_le_one_div_of_le (by norm_num : (0 : ℝ) < 1000000) ?_
+    exact le_trans (by norm_num : (1000000 : ℝ) ≤ 1000000 * 2)
+      (mul_le_mul_of_nonneg_left hΔ (by norm_num : (0 : ℝ) ≤ 1000000))
+  have hb : EW.early.b < 1 / 1000000 := by
+    have h1 : EW.early.s / 100000 < ((1 : ℝ) / 100) / 100000 :=
+      div_lt_div_of_pos_right EW.early.s_lt (by norm_num)
+    exact (EW.early.b_lt_s.trans h1).trans
+      (by norm_num : ((1 : ℝ) / 100) / 100000 < 1 / 1000000)
+  have hs : EW.early.s < 1 / 1000000 := by
+    have h1 : EW.early.b' / 100000 < ((1 : ℝ) / 1000000) / 100000 :=
+      div_lt_div_of_pos_right hb' (by norm_num)
+    exact (EW.early.s_lt_b'.trans h1).trans
+      (by norm_num : ((1 : ℝ) / 1000000) / 100000 < 1 / 1000000)
+  refine labelledCertificate_of_packetLabels_HB Sup ?_
+  exact C.boundary_graphPresentation_V32_A4_HP hβ2 hγ hd hK5 mr.index hμ hτ hσc hbA hC hε0 hε
+    hγc hγc1 hβc1 hεr he R.rd_pos R.toBoundaryRegisterOver_BSTD1.rd_lt_ten_thousandth_RNUM
+    rr.rd_mul (memberPremise_RNUM hm) EW.θ_lt hΔ EW.early.Λ_pos.le hT EW.early.σs_pos.le
+    EW.early.σs_le hb hs hσL hbη h3b hbH hLΛ hμΔ h3βc hγ0 hrim hlift
 
 end DifferentialGeometry.Geometry.Collapse

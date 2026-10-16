@@ -823,8 +823,8 @@ theorem hcloseF_rings_core_KFT {ε C : ℝ} (hC : 1 ≤ C)
         (((K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n) i hi).static b
           ).neck.scale :=
     fun n i hi b => by
-      rw [hqc n]
-      exact hscaleK n (Fin.castLE (Nat.le_of_lt_succ (Fin.last (K n).eventCount).isLt) i) hi b
+      exact (congrArg (fun q : ℝ => ((n : ℝ) + 1) * q) (hqc n)).le.trans
+        (hscaleK n (Fin.castLE (Nat.le_of_lt_succ (Fin.last (K n).eventCount).isLt) i) hi b)
   have hslabT' : ∀ n (i : Fin (K n).eventCount),
       ((K n).toHistory.event i).incoming.DerivativeBoundBefore Ctime (qcan n)
         (min ((K n).time i.succ) (tK n)) :=
@@ -832,14 +832,13 @@ theorem hcloseF_rings_core_KFT {ε C : ℝ} (hC : 1 ≤ C)
   -- 截断点（KTRUNC1 G0）：使用点都在 `t n = σ n ≤ Tn n ≤ tK n` 之前
   have htTK : ∀ n, t n ≤ tK n := fun n => by
     have h1 : (σ n : ℝ) ≤ (Tn n : ℝ) := hsT n
-    rw [← hσ n]
-    exact h1.trans (hTnK n)
+    exact (hσ n).symm.le.trans (h1.trans (hTnK n))
   have hpreF : ∀ n (i : Fin (K n).eventCount), (K n).time i.succ ≤ tK n := fun n i => by
     have h2 := (K n).time_strictMono.monotone (Fin.le_last i.succ)
     exact h2.trans ((htl n).le.trans (htTK n))
   have hq0 (n : ℕ) : 0 < qcan n := by
     exact (add_pos_of_nonneg_of_pos n.cast_nonneg zero_lt_one).trans_le (hqcan n)
-  have hctime : ((2 * Ctime : ℝ≥0) : ℝ) = 2 * (Ctime : ℝ) := by push_cast; ring
+  have hctime : ((2 * Ctime : ℝ≥0) : ℝ) = 2 * (Ctime : ℝ) := by rfl
   have hderG : ∀ n, (G n).DerivativeBoundBefore (2 * Ctime) (2 * qcan n) (t n) :=
     fun n x v hv hR => by
       have hlt : qcan n < (G n).flow.scalar v x := by
@@ -866,9 +865,11 @@ theorem hcloseF_rings_core_KFT {ε C : ℝ} (hC : 1 ≤ C)
         t n - ((K n).prefixAt (Fin.last (K n).eventCount)).time i.succ ≤ θcap n *
           ((((K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n) i hi).static b
             ).neck.scale)⁻¹ :=
-    fun n => by
-      rw [hD n, hθ n]
-      exact hnot n
+    fun n hbad => by
+      obtain ⟨i, hi, hl, A, b, x, hpoint, hnorm, htime⟩ := hbad
+      exact hnot n ⟨i, hi, hl, A, b, x, hpoint,
+        by simpa only [hD n] using hnorm,
+        by simpa only [hθ n] using htime⟩
   have hT₀' : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ t n - B / (G n).flow.scalar (t n) (yG n) :=
     fun B => (hT₀ B).mono fun n hn => by
       rw [← hRn n, ← hσ n]
@@ -971,12 +972,15 @@ theorem hcloseF_rings_core_KFT {ε C : ℝ} (hC : 1 ≤ C)
     have hpt := hseedC n (ts n) (σ n) (hσ' n) ((Hs n).activeStage_mono (haTE n))
       ((Hs n).activeStage_mono (le_refl (ts n))) ((K n).toHistory.activeStage_mono (has n))
       ((K n).toHistory.activeStage_mono (hsT n))
-    have hK := hfinX n
-    rw [← hσ' n] at hK
-    exact ne_of_eq_of_ne ((congrArg (fun g => riemannianEDistOf g
+    have htime := congrArg (fun v : ℝ => riemannianEDistOf
+      ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) v)
+      ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
+        ((K n).toHistory.activeStage_mono (has n))
+        ((K n).toHistory.activeStage_mono (hsT n))) (y n)) (hσ' n)
+    exact ne_of_eq_of_ne (((congrArg (fun g => riemannianEDistOf g
       ((seedE n).point ((Hs n).activeStage (ts n)) ((Hs n).activeStage_mono (haTE n))
         ((Hs n).activeStage_mono (le_refl (ts n)))) (ys n)) hmet).trans
-      (edist_congr_idx_P6JK2 (K n).toHistory (hidx n) _ hpt (hysK n))) hK
+      (edist_congr_idx_P6JK2 (K n).toHistory (hidx n) _ hpt (hysK n))).trans htime) (hfinX n)
   -- hctrl 环：G2a `exists_hctrl_lateHI_final_noJ10_P6JK2`
   obtain ⟨r₀, hr₀, hctrl⟩ := exists_hctrl_lateHI_final_noJ10_P6JK2
     (records := fun n => (K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n))

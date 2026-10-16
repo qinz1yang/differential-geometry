@@ -34,7 +34,6 @@ theorem exists_derivedNeighborhood_maximal_attachment
               (derivedNeighborhood K (subcomplexGeneratedBy K (insert s L.faces))).space,
             (∀ x, (e (adjunctionLower φ x) : E) = x) ∧
             ∀ z, (e (adjunctionCell Subtype.val φ z) : E) = g z.val := by
-  classical
   dsimp only
   let D := Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 3))
   let A : Set D := {z | z.val ∈ stdSimplexBoundary (n + 2)}

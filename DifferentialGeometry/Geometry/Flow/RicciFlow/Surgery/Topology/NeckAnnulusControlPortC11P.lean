@@ -201,32 +201,34 @@ theorem annulusPoint_speed_le (x : capSeamOpen) (v : ThreeSpace) :
       (mfderiv ThreeModel ThreeModel N.annulusPoint x.val v)
       (mfderiv ThreeModel ThreeModel N.annulusPoint x.val v)) ≤
         N.annulusDerivativeConstant * ‖v‖ := by
+  letI : IsManifold NeckCylinderModel ∞ (neckBuffer δ) := inferInstance
+  letI : IsManifold NeckCylinderModel 1 (neckBuffer δ) :=
+    IsManifold.of_le (n := ∞) (by decide)
+  letI : IsManifold ThreeModel 1 M := IsManifold.of_le (n := ∞) (by decide)
   let V := mfderiv ThreeModel NeckCylinderModel N.annulusLift x v
+  let W := mfderiv ThreeModel NeckCylinderModel capRadialCoordinates x.val v
+  let Z := mfderiv ThreeModel ThreeModel N.annulusPoint x.val v
+  let rδ := roundCylinderMetric.restrictOpen (neckBuffer δ)
   have hcore : N.annulusLift x ∈ neckClosedTest δ :=
     N.capRadialCoordinates_mem_closedTest x
   have herr := metricDerivNorm_lt_of_sup_lt (isCompact_neckClosedTest δ)
-    (Nat.zero_le k) N.normalizedMetric
-    (roundCylinderMetric.restrictOpen (neckBuffer δ))
-    (roundCylinderMetric.restrictOpen (neckBuffer δ)) N.closeness hcore
-  have hb := (Geometry.Metric.inner_bounds_of_metricDerivNorm_le
-    (roundCylinderMetric.restrictOpen (neckBuffer δ)) N.normalizedMetric
+    (Nat.zero_le k) N.normalizedMetric rδ rδ N.closeness hcore
+  have hb := (Geometry.Metric.inner_bounds_of_metricDerivNorm_le rδ N.normalizedMetric
     (N.annulusLift x) herr.le V).2
-  have href : (roundCylinderMetric.restrictOpen (neckBuffer δ)).inner
-      (N.annulusLift x) V V = roundCylinderMetric.inner (capRadialCoordinates x.val)
-        (mfderiv ThreeModel NeckCylinderModel capRadialCoordinates x.val v)
-        (mfderiv ThreeModel NeckCylinderModel capRadialCoordinates x.val v) := by
-    dsimp only [V]
+  have href : rδ.inner (N.annulusLift x) V V =
+      roundCylinderMetric.inner (capRadialCoordinates x.val) W W := by
+    dsimp only [rδ, V, W]
     change roundCylinderMetric.inner (capRadialCoordinates x.val)
       (mfderiv ThreeModel NeckCylinderModel N.annulusLift x v)
       (mfderiv ThreeModel NeckCylinderModel N.annulusLift x v) = _
     erw [N.annulusLift_mfderiv x v]
   rw [href, N.normalized_inner] at hb
-  dsimp only [V] at hb
+  dsimp only [V, W] at hb
   erw [← N.annulusPoint_mfderiv x v, ← N.annulusPoint_apply x] at hb
   have hρ := capRadialDerivativeConstant_bound x.val
     (capSeamOpen_subset_annulus x.property) v
-  have hρnn := metric_inner_self_nonneg roundCylinderMetric (capRadialCoordinates x.val)
-    (mfderiv ThreeModel NeckCylinderModel capRadialCoordinates x.val v)
+  have hρnn := metric_inner_self_nonneg roundCylinderMetric (capRadialCoordinates x.val) W
+  dsimp only [W] at hρnn
   have hρsq := (sq_le_sq₀ (Real.sqrt_nonneg _) (mul_nonneg
     capRadialDerivativeConstant.coe_nonneg (norm_nonneg v))).mpr hρ
   rw [Real.sq_sqrt hρnn] at hρsq
@@ -237,9 +239,7 @@ theorem annulusPoint_speed_le (x : capSeamOpen) (v : ThreeSpace) :
     rw [mul_pow, div_pow, mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2),
       Real.sq_sqrt N.scale_pos.le]
     rw [← mul_assoc, mul_div_cancel₀ _ N.scale_pos.ne', mul_pow, mul_assoc]
-  have hupper : g.inner (N.annulusPoint x.val)
-      (mfderiv ThreeModel ThreeModel N.annulusPoint x.val v)
-      (mfderiv ThreeModel ThreeModel N.annulusPoint x.val v) ≤
+  have hupper : g.inner (N.annulusPoint x.val) Z Z ≤
         (N.annulusDerivativeConstant * ‖v‖) ^ 2 := by
     apply (mul_le_mul_iff_right₀ N.scale_pos).mp
     rw [hconstant]

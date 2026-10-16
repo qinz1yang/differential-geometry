@@ -20,7 +20,7 @@ theorem four_pi_div_sqrt_three_lt_eight_NK : 4 * Real.pi / Real.sqrt 3 < 8 := by
     apply Real.lt_sqrt_of_sq_lt
     norm_num
   rw [div_lt_iff₀ (by linarith)]
-  nlinarith [Real.pi_pos]
+  linarith
 
 /-- IMS05′ 的常数 `2π√(2/(3σ))` 在 `σ = 1/2` 时 `< 8`（它等于 `4π/√3`）。 -/
 theorem stabilityRadiusConstant_half_lt_eight_NK :
@@ -29,8 +29,10 @@ theorem stabilityRadiusConstant_half_lt_eight_NK :
   have hs : Real.sqrt (2 / (3 * (1 / 2))) < 1.16 := by
     rw [Real.sqrt_lt' (by norm_num)]
     norm_num
-  have hs0 : 0 ≤ Real.sqrt (2 / (3 * (1 / 2))) := Real.sqrt_nonneg _
-  nlinarith [Real.pi_pos]
+  have h1 : 2 * Real.pi * 1.16 < 8 := by linarith
+  have h2 : 2 * Real.pi * Real.sqrt (2 / (3 * (1 / 2))) < 2 * Real.pi * 1.16 :=
+    mul_lt_mul_of_pos_left hs (by linarith [Real.pi_pos])
+  exact lt_trans h2 h1
 
 /-- 常数形式与 `4π/√3` 的等式（核对用）：`2π√(2/(3·(1/2))) = 4π/√3`。 -/
 theorem stabilityRadiusConstant_half_eq_NK :

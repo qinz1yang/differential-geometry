@@ -30,6 +30,12 @@ universe u
 
 open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
+private theorem slice_core_add_ofReal_div (d : ENNReal) {a b r : ℝ}
+    (ha : 0 ≤ a / r) (hb : 0 ≤ b / r) :
+    (d + ENNReal.ofReal (a / r)) + ENNReal.ofReal (b / r) =
+      d + ENNReal.ofReal ((a + b) / r) := by
+  rw [add_assoc, ← ENNReal.ofReal_add ha hb, ← add_div]
+
 /-- **L3 late 切片二分核心形局部孪生（`_P6SD`，PROVED）**：`hsliceR_lateHI_core_P6S3`（P6S3:36）逐字，
 改动：`hqR : max(n+1, Q n) ≤ R n` → `hRn1 : n+1 ≤ R n`（只用于 `R → ∞`；`Q n ≤ R n` 退出）；单切片换
 L2 `slice_dichotomy_local`（不再要 `qcan ≤ Cg·R n`）；U 侧 `hUl` 多 D2（同 slab Dt）/ D1（前 slab trace Dt，
@@ -203,10 +209,12 @@ theorem ObservedHistory.hsliceR_lateHI_core_localG_P6HK
   obtain ⟨Cbirth, hCbirth, hP⟩ :=
     RetainedCoreHistory.slice_dichotomy_late_Cg_window_localG_P6HK hεle κ C1 C2 hκ Ctime Cgrad Cg
       (zero_lt_one.trans_le hCg) hphi hη₃ hLc
-  obtain ⟨QB, Dcap, D₂, hQB, hD₂, Λ, Rad, Bw, Rmin, ζmin, δ₀, m₀, hΛ, -, hζ, hδ₀, hmain⟩ :=
-    hP A Dd hA hDd
-  refine ⟨QB, Dcap, D₂, Rad, Bw, hQB, hD₂, fun l hl σ₁ σ₂ h12 hσ₂ Dw hDw hdl hUl => ?_⟩
+  obtain ⟨QB, Dcap, D₂, hrest₁⟩ := hP A Dd hA hDd
+  obtain ⟨Λ, Rad, Bw, hrest₂⟩ := hrest₁.2.2
+  refine ⟨QB, Dcap, D₂, Rad, Bw, hrest₁.1, hrest₁.2.1,
+    fun l hl σ₁ σ₂ h12 hσ₂ Dw hDw hdl hUl => ?_⟩
   subst hKh
+  obtain ⟨Rmin, ζmin, δ₀, m₀, hΛ, -, hζ, hδ₀, hmain⟩ := hrest₂
   have hnat : Tendsto (fun n : ℕ => (n : ℝ) + 1) atTop atTop :=
     tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop
   have hR : Tendsto R atTop atTop :=
@@ -305,9 +313,8 @@ theorem ObservedHistory.hsliceR_lateHI_core_localG_P6HK
   have hΛv : Λ ≤ R n * v := by
     have hRv : R n * ((σ n : ℝ) + σ₁ / R n) ≤ R n * v :=
       mul_le_mul_of_nonneg_left hv1 (hRpos n).le
-    have hRne := (hRpos n).ne'
     have heq : R n * ((σ n : ℝ) + σ₁ / R n) = R n * σ n + σ₁ := by
-      field_simp
+      rw [mul_add, mul_comm (R n) (σ₁ / R n), div_mul_cancel₀ _ (hRpos n).ne']
     calc
       Λ = (Λ - σ₁) + σ₁ := (sub_add_cancel Λ σ₁).symm
       _ ≤ R n * σ n + σ₁ := add_le_add e7 le_rfl
@@ -330,21 +337,15 @@ theorem ObservedHistory.hsliceR_lateHI_core_localG_P6HK
     (tr₁.point _ le_rfl _) _ _ hs _ (e12 x₁ hx₁ v hav hvt hv1 tr₁)
     ((tr₁.restrictFirst hfn hjσ).point j'.castSucc le_rfl hjσ) hzj ?_
   intro w hw hzw hRw
-  refine (fun H => ?hU) (e13 j' v ht1 ht2 hv1 hv2 x₁ hx₁ hjσ (tr₁.restrictFirst hfn hjσ) h1 h2 w
-    (hw.trans ?hd) hzw hRw)
-  case hU =>
-    obtain ⟨u1, u2, u3, u4, u5⟩ := H
-    exact ⟨u1, u2, u3, u4, fun i first hf z hz Btr v' hv' hBv' hg hR =>
-      u5 (Fin.castLE (Nat.le_of_lt_succ j'.castSucc.isLt) i)
-        (Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ j'.castSucc.isLt)) first)
-        (Fin.le_def.mpr (Fin.le_def.mp hf)) (Fin.lt_def.mpr i.isLt) z hz
-        ((K n).backwardPointTraceOfPrefix j'.castSucc Btr) v' hv' hBv' hg hR⟩
-  rw [add_assoc]
-  refine add_le_add le_rfl ?_
-  rw [← ENNReal.ofReal_add hL0 (div_nonneg hDd.le (Real.sqrt_nonneg _))]
-  refine ENNReal.ofReal_le_ofReal ?_
-  have hsq : 0 < Real.sqrt (R n) := Real.sqrt_pos.2 (hRpos n)
-  rw [← add_div]
+  have H := e13 j' v ht1 ht2 hv1 hv2 x₁ hx₁ hjσ (tr₁.restrictFirst hfn hjσ) h1 h2 w
+    (hw.trans (le_of_eq (slice_core_add_ofReal_div _ hL0
+      (div_nonneg hDd.le (Real.sqrt_nonneg _))))) hzw hRw
+  obtain ⟨u1, u2, u3, u4, u5⟩ := H
+  exact ⟨u1, u2, u3, u4, fun i first hf z hz Btr v' hv' hBv' hg hR =>
+    u5 (Fin.castLE (Nat.le_of_lt_succ j'.castSucc.isLt) i)
+      (Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ j'.castSucc.isLt)) first)
+      (Fin.le_def.mpr (Fin.le_def.mp hf)) (Fin.lt_def.mpr i.isLt) z hz
+      ((K n).backwardPointTraceOfPrefix j'.castSucc Btr) v' hv' hBv' hg hR⟩
 
 /-- **L4 条件形 late `hsliceRC` 局部孪生（`_P6SD`，PROVED）**：`hsliceRC_lateHI_of_slice_data_P6S3`
 （P6S3:308）逐字，`hqR` → `hRn1`，`hUVC` 多 D2 / D1 两合取，核心换 L3。 -/
@@ -519,21 +520,22 @@ theorem ObservedHistory.hsliceRC_lateHI_of_slice_data_localG_P6HK
                     ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
                     (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   intro A Dd hA hDd
-  obtain ⟨QB, Dcap, D₂, Rad, Bw, hQB, hD₂, hcore⟩ :=
+  obtain ⟨QB, Dcap, D₂, Rad, Bw, hrestc⟩ :=
     ObservedHistory.hsliceR_lateHI_core_localG_P6HK hεle hκ hphi hCg hη₃ hLc htj recordsF hHI hcanK
       hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK Kh hKh σ y R hσ hRpos hRn1 hT₀ Tn aSeed haT
       hsT
       has pT
       seedTrace L hL hwin ρV hρV A Dd hA hDd
-  refine ⟨QB, Dcap, D₂, hQB, hD₂, fun φ hφ σ₁ σ₂ h12 hσ₂ Dw hDw T Kc hT hKc htr => ?_⟩
-  refine hcore (map φ atTop) hφ.tendsto_atTop σ₁ σ₂ h12 hσ₂ Dw hDw ?_
+  refine ⟨QB, Dcap, D₂, hrestc.1, hrestc.2.1, fun φ hφ σ₁ σ₂ h12 hσ₂ Dw hDw T Kc hT hKc htr => ?_⟩
+  refine hrestc.2.2 (map φ atTop) hφ.tendsto_atTop σ₁ σ₂ h12 hσ₂ Dw hDw ?_
     (hUVC Rad Bw σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd T Kc hDw hDd hT hKc htr)
-  filter_upwards [hdistQC φ hφ Dw T Kc hDw (by linarith) hKc htr] with n hn
+  filter_upwards [hdistQC φ hφ Dw T Kc hDw (by linarith only [hT, h12, hσ₂]) hKc htr] with n hn
   intro x hx v hav hvs hv tr
   refine hn x hx v hav hvs ?_ tr
-  have h1 : -T / R n ≤ σ₁ / R n := div_le_div_of_nonneg_right (by linarith) (hRpos n).le
+  have h1 : -T / R n ≤ σ₁ / R n :=
+    div_le_div_of_nonneg_right (by linarith only [hT]) (hRpos n).le
   rw [sub_eq_add_neg, ← neg_div]
-  linarith
+  exact (add_le_add le_rfl h1).trans hv
 
 /-- **L5 条件形 `hbcadC` ⇐ late 数据，局部孪生（`_P6SD`，PROVED）**：`hbcadC_lateHI_of_slice_data_P6S3`
 （P6BcadLateCgP6S3:35）逐字，`hqR` → `hRn1`（`1 ≤ R n` ⇐ `n + 1 ≤ R n`），`hUVC` 多 D2 / D1，切片换 L4。 -/
@@ -691,21 +693,22 @@ theorem ObservedHistory.hbcadC_lateHI_of_slice_data_localG_P6HK
         metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
             (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤
           C * R n := by
-  obtain ⟨η₃, Cup, Lc, hη₃, hCup, hLc, hB⟩ :=
+  obtain ⟨η₃, Cup, Lc, hrestB⟩ :=
     ObservedHistory.hbcadC_of_slice_dichotomy_open_P6L3.{u}
-  have hsl := ObservedHistory.hsliceRC_lateHI_of_slice_data_localG_P6HK hεle hκ hphi hCg hη₃ hLc htj
+  have hsl := ObservedHistory.hsliceRC_lateHI_of_slice_data_localG_P6HK hεle hκ hphi hCg hrestB.1
+    hrestB.2.2.1 htj
     recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK Kh hKh σ y R hσ hRpos hRn1
     hT₀ Tn aSeed haT
     hsT has pT seedTrace L hL hwin ρV hρV hdistQC hUVC
   have hR1 : ∀ᶠ n in atTop, 1 ≤ R n := Eventually.of_forall fun n => by
     have h1 := hRn1 n
     have h3 : (0 : ℝ) ≤ n := n.cast_nonneg
-    linarith
+    linarith only [h1, h3]
   have hlast : ∀ n, (σ n : ℝ) < (Kh n).time (Fin.last (Kh n).eventCount) := by
     subst hKh
     intro n
     rw [hσ n]
     exact (htj n).trans_le ((K n).toHistory.time_strictMono.monotone (Fin.le_last _))
-  exact hB Kh σ y R hRpos hR1 hlast hsl
+  exact hrestB.2.2.2 Kh σ y R hRpos hR1 hlast hsl
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

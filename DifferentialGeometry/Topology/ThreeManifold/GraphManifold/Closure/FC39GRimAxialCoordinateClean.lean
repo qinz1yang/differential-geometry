@@ -32,7 +32,7 @@ theorem contMDiff_iccToCellOne_clean_GRIM :
     refine contDiff_euclidean.2 fun i => ?_
     fin_cases i
     simp only [Fin.zero_eta, Fin.isValue, PiLp.single_eq_same]
-    fun_prop
+    exact (contDiff_const.mul contDiff_id).sub contDiff_const
   refine ⟨?_, hlin.contMDiff.comp contMDiff_subtypeVal_Icc⟩
   exact (hlin.continuous.comp continuous_subtype_val).subtype_mk _
 

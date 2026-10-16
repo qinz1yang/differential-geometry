@@ -47,7 +47,7 @@ def coordForm_F3C {ι : Type*} (b : Module.Basis ι ℝ E) (i j : ι) : E →L[�
 
 theorem coordForm_F3C_apply {ι : Type*} (b : Module.Basis ι ℝ E) (i j : ι) (u w : E) :
     coordForm_F3C b i j u w = b.repr u i * b.repr w j := by
-  simp [coordForm_F3C]
+  rfl
 
 /-- chart `e` 中的度量形 `y ↦ g_e(y) ∈ E →L E →L ℝ`（用 `Module.finBasis` 展开）。 -/
 def metricForm_F3C (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) (e : OpenPartialHomeomorph M E)
@@ -174,10 +174,14 @@ theorem analyticOnNhd_christoffelBilin_F3C {ι : Type*} [Fintype ι] [DecidableE
     (he : e ∈ 𝒜) (b : Module.Basis ι ℝ E) :
     AnalyticOnNhd ℝ (christoffelBilin_F3C G e b) (e '' (P ∩ e.source)) := by
   intro y hy
-  unfold christoffelBilin_F3C
-  refine Finset.analyticAt_fun_sum _ fun i _ => Finset.analyticAt_fun_sum _ fun j _ =>
-    Finset.analyticAt_fun_sum _ fun k _ => ?_
-  exact (hG.analyticOnNhd_christoffel hP h𝒜 he b i j k y hy).smul analyticAt_const
+  first
+    | exact Finset.analyticAt_fun_sum _ fun i _ => Finset.analyticAt_fun_sum _ fun j _ =>
+        Finset.analyticAt_fun_sum _ fun k _ =>
+          (hG.analyticOnNhd_christoffel hP h𝒜 he b i j k y hy).smul analyticAt_const
+    | (unfold christoffelBilin_F3C
+       refine Finset.analyticAt_fun_sum _ fun i _ => Finset.analyticAt_fun_sum _ fun j _ =>
+         Finset.analyticAt_fun_sum _ fun k _ => ?_
+       exact (hG.analyticOnNhd_christoffel hP h𝒜 he b i j k y hy).smul analyticAt_const)
 
 omit [FiniteDimensional ℝ E] in
 /-- 三线性 CLM 的基上外延。 -/
@@ -202,7 +206,7 @@ theorem koszulCLM_F3C_apply (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (e : OpenPartialHomeomorph M E) (y ξ η ζ : E) :
     koszulCLM_F3C G e y ξ η ζ = (1 / 2 : ℝ) * (fderiv ℝ (metricForm_F3C G e) y ξ η ζ +
       fderiv ℝ (metricForm_F3C G e) y η ξ ζ - fderiv ℝ (metricForm_F3C G e) y ζ ξ η) := by
-  simp [koszulCLM_F3C]
+  rfl
 
 /-- `metricCoeff` 的方向导数 = `fderiv metricForm`。 -/
 theorem fderiv_metricCoeff_F3C (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
@@ -213,7 +217,10 @@ theorem fderiv_metricCoeff_F3C (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (ContinuousLinearMap.apply ℝ ℝ w).comp (ContinuousLinearMap.apply ℝ (E →L[ℝ] ℝ) u)
   have hfun : metricCoeff_F3A G e u w = fun x => L (metricForm_F3C G e x) := by
     funext x
-    simp [L, metricForm_F3C_apply]
+    first
+      | (simp only [L, ContinuousLinearMap.coe_comp, Function.comp_apply, ContinuousLinearMap.apply_apply,
+          metricForm_F3C_apply]; done)
+      | simp [L, metricForm_F3C_apply]
   have h := L.hasFDerivAt.comp y hd.hasFDerivAt
   rw [hfun, show (fun x => L (metricForm_F3C G e x)) = ⇑L ∘ metricForm_F3C G e from rfl, h.fderiv]
   rfl
@@ -234,9 +241,11 @@ theorem metricCoeff_christoffelBilin_F3C {ι : Type*} [Fintype ι] [DecidableEq 
     refine trilinear_ext_F3C b fun i j m => ?_
     simp only [ContinuousLinearMap.coe_comp, Function.comp_apply,
       ContinuousLinearMap.compL_apply]
+    have hd₁ := fderiv_metricCoeff_F3C G hd (b j) (b m) (b i)
+    have hd₂ := fderiv_metricCoeff_F3C G hd (b i) (b m) (b j)
+    have hd₃ := fderiv_metricCoeff_F3C G hd (b i) (b j) (b m)
     rw [metricForm_F3C_apply, christoffelBilin_F3C_basis, koszulCLM_F3C_apply,
-      ← fderiv_metricCoeff_F3C G hd, ← fderiv_metricCoeff_F3C G hd,
-      ← fderiv_metricCoeff_F3C G hd]
+      ← hd₁, ← hd₂, ← hd₃]
     -- 左边 `Σ_k Γ^k_{ij} g_{km}`
     have hlin : metricCoeff_F3A G e (∑ k, christoffel_F3A G e b i j k y • b k) (b m) y =
         ∑ k, christoffel_F3A G e b i j k y * A m k := by
@@ -348,10 +357,10 @@ theorem koszul_transition_F3C (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   have hφ : ContDiffAt ℝ ∞ φ y := contDiffAt_transition_F3C he he' hy hy'
   have hsym : ∀ a c : E, fderiv ℝ (fderiv ℝ φ) y a c = fderiv ℝ (fderiv ℝ φ) y c a :=
     fun a c => (hφ.isSymmSndFDerivAt (by simp)) a c
-  rw [koszulCLM_F3C_apply, koszulCLM_F3C_apply,
-    fderiv_metricForm_transition_F3C G he he' hy hy' ξ η ζ,
-    fderiv_metricForm_transition_F3C G he he' hy hy' η ξ ζ,
-    fderiv_metricForm_transition_F3C G he he' hy hy' ζ ξ η, ← metricForm_F3C_apply]
+  have hT := fun (a : E) (b : E) (c : E) =>
+    fderiv_metricForm_transition_F3C G he he' hy hy' a b c
+  rw [koszulCLM_F3C_apply, koszulCLM_F3C_apply, hT ξ η ζ, hT η ξ ζ, hT ζ ξ η,
+    ← metricForm_F3C_apply]
   set g' := metricForm_F3C G e' (φ y) with hg'
   set D := fderiv ℝ φ y with hD
   set D2 := fderiv ℝ (fderiv ℝ φ) y with hD2
@@ -419,7 +428,8 @@ theorem christoffelBilin_transition_F3C {ι ι' : Type*} [Fintype ι] [Decidable
   have horth : ∀ ζ : E, metricForm_F3C G e' (φ y) V (fderiv ℝ φ y ζ) = 0 := by
     intro ζ
     have hK := metricCoeff_christoffelBilin_F3C G he b hy ξ η ζ
-    rw [metricCoeff_F3A_eq_transition G he he' hy hy', koszul_transition_F3C G he he' hy hy',
+    have hTrans := koszul_transition_F3C G he he' hy hy' ξ η ζ
+    rw [metricCoeff_F3A_eq_transition G he he' hy hy', hTrans,
       ← metricCoeff_christoffelBilin_F3C G he' b' hφy] at hK
     rw [hV, map_sub, map_add, sub_apply, add_apply,
       metricForm_F3C_apply, metricForm_F3C_apply, metricForm_F3C_apply]

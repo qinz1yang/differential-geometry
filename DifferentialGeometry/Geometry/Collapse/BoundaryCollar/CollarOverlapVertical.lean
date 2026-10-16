@@ -136,23 +136,30 @@ theorem NearlyCuspidalBoundary.vertical_drop (B : NearlyCuspidalBoundary W g K �
       η ((B.collar i).toFun (t, halfSpaceOneLift h)) ≤ -1 / 12 := by
   have hδ0 : 0 ≤ δ := (B.collar i).delta_nonneg
   obtain ⟨hs1, hs2⟩ := sqrt_one_sub_add_bounds hδ
+  clear hη hηv
   set ei := B.collar i with hei
   set ej := B.collar j with hej
+  clear hei hej
   set H : ℝ := h + 1 / 10 with hH
+  have hh0 : 0 ≤ h := le_trans (by norm_num) hh3
+  have hH0 : 0 ≤ H := by rw [hH]; exact add_nonneg hh0 (by norm_num)
+  have hHpos : 0 < H := by rw [hH]; exact add_pos_of_nonneg_of_pos hh0 (by norm_num)
   have hH100 : H < cuspDepth := by
     change h + 1 / 10 < 100
-    linarith only [hh]
+    exact lt_of_le_of_lt (add_le_add hh le_rfl) (by norm_num)
   -- the `j`-vertical from `x` down to `∂_j`
   set P : ℝ → W.Carrier := fun σ => ej.toFun (t', halfSpaceOneLift (z' - σ)) with hP
   set U : Set W.Carrier := ei.toFun '' {q : CuspHalfSpace | q.2.val 0 < H} with hU
+  clear hP hU
   have hUo : IsOpen U := ei.isOpen_image_height_lt hH100.le
   have hPc : ∀ σ ∈ Icc 0 z', ContinuousAt P σ := by
     intro σ hσ
-    have h1 := ej.continuousAt_vertical t' (s := z' - σ) (by linarith only [hσ.2])
-      (by unfold cuspDepth; linarith only [hz', hσ.1])
+    have h1 := ej.continuousAt_vertical t' (s := z' - σ) (sub_nonneg.mpr hσ.2)
+      (by unfold cuspDepth; exact lt_of_le_of_lt (sub_le_self _ hσ.1) (lt_of_le_of_lt hz' (by norm_num)))
     exact h1.comp (continuousAt_const.sub continuousAt_id)
   have hPcont : ContinuousOn P (Icc 0 z') := fun σ hσ => (hPc σ hσ).continuousWithinAt
   set S : Set ℝ := Icc 0 z' ∩ P ⁻¹' Uᶜ with hS
+  clear hS
   have hSc : IsClosed S := hPcont.preimage_isClosed_of_isClosed isClosed_Icc hUo.isClosed_compl
   have hz'S : z' ∈ S := by
     refine ⟨⟨hz'0, le_rfl⟩, ?_⟩
@@ -166,6 +173,7 @@ theorem NearlyCuspidalBoundary.vertical_drop (B : NearlyCuspidalBoundary W g K �
       ⟨q, show q.2.val 0 < cuspDepth from lt_trans hq hH100, hq'⟩
   have hSbdd : BddBelow S := ⟨0, fun σ hσ => hσ.1.1⟩
   set σs : ℝ := sInf S with hσs
+  clear hσs
   have hσS : σs ∈ S := hSc.csInf_mem ⟨z', hz'S⟩ hSbdd
   have hσ0 : 0 ≤ σs := hσS.1.1
   have hσz : σs ≤ z' := hσS.1.2
@@ -175,7 +183,7 @@ theorem NearlyCuspidalBoundary.vertical_drop (B : NearlyCuspidalBoundary W g K �
   have hxU : P 0 ∈ U := by
     rw [hP0]
     exact ⟨_, show ((t, halfSpaceOneLift h) : CuspHalfSpace).2.val 0 < H by
-      rw [cusp_height_lift t (by linarith only [hh3])]; linarith only [hH], rfl⟩
+      rw [cusp_height_lift t hh0, hH]; exact lt_add_of_pos_right h (by norm_num), rfl⟩
   have hσpos : 0 < σs := by
     rcases hσ0.lt_or_eq with hlt | heq
     · exact hlt
@@ -196,7 +204,7 @@ theorem NearlyCuspidalBoundary.vertical_drop (B : NearlyCuspidalBoundary W g K �
     filter_upwards [Ioo_mem_nhdsLT hσpos] with σ hσ
     exact hbefore σ hσ.1.le hσ.2
   have hfr : P σs ∈ frontier U := ⟨hcl, by rw [hUo.interior_eq]; exact hσS.2⟩
-  rw [ei.frontier_image_height_lt (by linarith only [hh3, hH]) hH100] at hfr
+  rw [ei.frontier_image_height_lt hHpos hH100] at hfr
   obtain ⟨p'', hp''H, hp''⟩ := hfr
   have hp''H' : p''.2.val 0 = H := hp''H
   have hp''eq : p'' = (p''.1, halfSpaceOneLift H) := by
@@ -208,31 +216,47 @@ theorem NearlyCuspidalBoundary.vertical_drop (B : NearlyCuspidalBoundary W g K �
     have hxs : ei.toFun (p''.1, halfSpaceOneLift H) =
         ej.toFun (t', halfSpaceOneLift (z' - σs)) := by
       rw [← hp''eq, hp'']
-    have h1 := B.height_lower_of_mem_two_collars hij (t := p''.1)
-      (by linarith only [hh3, hH]) (by linarith only [hh, hH])
-      (by linarith only [hσz]) (by unfold cuspDepth; linarith only [hz', hσ0]) hxs
-    have h2 := mul_le_mul_of_nonneg_right hs1 (by linarith only [hh, hH] : (0 : ℝ) ≤ 999 / 10 - H)
-    have h3 := mul_le_mul_of_nonneg_right hs2 (by linarith only [hσz] : (0 : ℝ) ≤ z' - σs)
-    linarith only [h1, h2, h3, hh, hH]
+    have hH999 : H < 999 / 10 := by
+      rw [hH]
+      exact lt_of_le_of_lt (add_le_add hh le_rfl) (by norm_num)
+    have hzσcusp : z' - σs < cuspDepth := by
+      unfold cuspDepth
+      exact lt_of_le_of_lt (sub_le_self _ hσ0) (lt_of_le_of_lt hz' (by norm_num))
+    have h1 := B.height_lower_of_mem_two_collars hij (t := p''.1) hH0 hH999
+      (sub_nonneg.mpr hσz) hzσcusp hxs
+    have h2 := mul_le_mul_of_nonneg_right hs1 (sub_nonneg.mpr hH999.le)
+    have h3 := mul_le_mul_of_nonneg_right hs2 (sub_nonneg.mpr hσz)
+    have h4 : (999 / 1000 : ℝ) * (999 / 10 - H) ≤ (1001 / 1000 : ℝ) * (z' - σs) :=
+      (h2.trans h1).trans h3
+    have h5 : (999 / 1000 : ℝ) * (23 / 10) ≤ (999 / 1000 : ℝ) * (999 / 10 - H) :=
+      mul_le_mul_of_nonneg_left (by linarith only [hh, hH]) (by norm_num)
+    linarith only [h4, h5]
   -- the crossing time is not small
   have hσlow : 998 / 10000 ≤ σs := by
     have hnotU : P σs ∉ U := hσS.2
     have h1 := ei.ofReal_le_riemannianEDistOf_of_not_mem_image_height_lt hH100
-      (p := (t, halfSpaceOneLift h)) (by rw [cusp_height_lift t (by linarith only [hh3])]; linarith only [hH]) hnotU
-    rw [cusp_height_lift t (by linarith only [hh3]), hx] at h1
+      (p := (t, halfSpaceOneLift h))
+      (by rw [cusp_height_lift t hh0, hH]; exact lt_add_of_pos_right h (by norm_num)) hnotU
+    rw [cusp_height_lift t hh0, hx] at h1
     have h2 := ej.riemannianEDistOf_vertical_le t' (a := z') (b := z' - σs) hz'0
-      (by unfold cuspDepth; linarith only [hz']) (by linarith only [hσz])
-      (by unfold cuspDepth; linarith only [hz', hσ0])
+      (by unfold cuspDepth; exact lt_of_le_of_lt hz' (by norm_num)) (sub_nonneg.mpr hσz)
+      (by unfold cuspDepth; exact lt_of_le_of_lt (sub_le_self _ hσ0) (lt_of_le_of_lt hz' (by norm_num)))
     rw [show z' - (z' - σs) = σs by ring, abs_of_nonneg hσ0] at h2
     have h3 := (ENNReal.ofReal_le_ofReal_iff (by positivity)).mp (h1.trans h2)
     rw [hH] at h3
     have h4 := mul_le_mul_of_nonneg_right hs1 (by norm_num : (0 : ℝ) ≤ h + 1 / 10 - h)
     have h5 := mul_le_mul_of_nonneg_right hs2 hσ0
-    linarith only [h3, h4, h5]
+    have h6 : (999 / 1000 : ℝ) * (h + 1 / 10 - h) ≤ (1001 / 1000 : ℝ) * σs :=
+      (h4.trans h3).trans h5
+    have h7 : (999 / 1000 : ℝ) * (1 / 10) ≤ (999 / 1000 : ℝ) * (h + 1 / 10 - h) :=
+      mul_le_mul_of_nonneg_left (by norm_num) (by norm_num)
+    linarith only [h6, h7]
   -- Track the endpoint values along the same `j`-vertical.
   set ψ : ℝ → ℝ := fun σ => η (P σ) with hψ
+  clear hψ
   -- comparison of `P σs` with the point of the `i`-vertical at height `H`
   set y₀ : W.Carrier := ei.toFun (t, halfSpaceOneLift H) with hy₀
+  clear hy₀
   have hdy : riemannianEDistOf g (ej.toFun (t', halfSpaceOneLift (z' - σs))) y₀ <
       ENNReal.ofReal (Real.sqrt (1 - δ) * ((1 / 100) / 2)) := by
     have hPs : ej.toFun (t', halfSpaceOneLift (z' - σs)) = ei.toFun p'' := hp''.symm
@@ -244,14 +268,16 @@ theorem NearlyCuspidalBoundary.vertical_drop (B : NearlyCuspidalBoundary W g K �
       rw [hp''H']
       exact hH100
     have h1 := ei.riemannianEDistOf_le_of_min_height hp''d hy₀d
-    rw [cusp_height_lift t (by linarith only [hh3, hH]), hp''H', sub_self, zero_pow (by norm_num), zero_add,
+    rw [cusp_height_lift t hH0, hp''H', sub_self, zero_pow (by norm_num), zero_add,
       min_self] at h1
-    have hT := B.torus_riemannianEDistOf_le_two_mul (by linarith only [hδ, hδ0]) i p''.1 t
+    have hT := B.torus_riemannianEDistOf_le_two_mul (le_trans hδ (by norm_num)) i p''.1 t
     have hT' : (riemannianEDistOf ei.cusp.torusMetric p''.1 t).toReal ≤ 2 * δ :=
-      ENNReal.toReal_le_of_le_ofReal (by linarith only [hδ0]) hT
+      ENNReal.toReal_le_of_le_ofReal (mul_nonneg (by norm_num) hδ0) hT
     have hT0 : 0 ≤ (riemannianEDistOf ei.cusp.torusMetric p''.1 t).toReal := ENNReal.toReal_nonneg
-    have hexp : Real.exp (-H) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith only [hh3, hH])
-    have hexp0 : 0 < Real.exp (-H) := Real.exp_pos _
+    have hexp : Real.exp (-H) ≤ 1 := by
+      apply Real.exp_le_one_iff.mpr
+      rw [hH]
+      exact neg_nonpos.mpr (add_nonneg hh0 (by norm_num))
     refine h1.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr ?_)
     rw [Real.sqrt_lt' (by positivity)]
     have h2 : (riemannianEDistOf ei.cusp.torusMetric p''.1 t).toReal ^ 2 ≤ (2 * δ) ^ 2 :=
@@ -267,21 +293,15 @@ theorem NearlyCuspidalBoundary.vertical_drop (B : NearlyCuspidalBoundary W g K �
     have hB : (999 / 1000 * (1 / 100 / 2)) ^ 2 ≤ (Real.sqrt (1 - δ) * (1 / 100 / 2)) ^ 2 :=
       pow_le_pow_left₀ (by norm_num) (mul_le_mul_of_nonneg_right hs1 (by norm_num)) 2
     have hC : (1 + δ) * (2 * δ) ^ 2 < (999 / 1000 * (1 / 100 / 2)) ^ 2 := by
-      calc
-        (1 + δ) * (2 * δ) ^ 2
-            ≤ (1 + 1 / 1000) * (2 * (1 / 1000)) ^ 2 :=
-          mul_le_mul (by linarith only [hδ])
-            (pow_le_pow_left₀ (by linarith only [hδ0])
-              (by linarith only [hδ]) 2) (sq_nonneg _) (by norm_num)
-        _ < (999 / 1000 * (1 / 100 / 2)) ^ 2 := by norm_num
+      nlinarith only [hδ, hδ0]
     exact hA'.trans_lt (hC.trans_le hB)
   obtain ⟨q₀'', hq₀''d, hq₀'', hq₀''z⟩ := ej.exists_preimage_of_riemannianEDistOf_lt
     (q₀ := (t', halfSpaceOneLift (z' - σs))) (a := 1 / 100)
     (by
-      rw [cusp_height_lift t' (by linarith only [hσz])]
+      rw [cusp_height_lift t' (sub_nonneg.mpr hσz)]
       unfold cuspDepth
-      linarith only [hzs, hz', hσ0]) hdy
-  rw [cusp_height_lift t' (by linarith only [hσz])] at hq₀''z
+      linarith only [hz', hσ0]) hdy
+  rw [cusp_height_lift t' (sub_nonneg.mpr hσz)] at hq₀''z
   have hq₀''z' := abs_lt.mp hq₀''z
   have hη₀ := hηz q₀'' hq₀''d
     (by linarith only [hq₀''z'.1, hzs])
@@ -291,9 +311,9 @@ theorem NearlyCuspidalBoundary.vertical_drop (B : NearlyCuspidalBoundary W g K �
     change η (P 0) = _
     rw [hP0]
   have hηx := hηz (t', halfSpaceOneLift z')
-    (cusp_lift_mem_cuspDomain t' hz'0 (by unfold cuspDepth; linarith only [hz']))
+    (cusp_lift_mem_cuspDomain t' hz'0 (by unfold cuspDepth; exact lt_of_le_of_lt hz' (by norm_num)))
     (by rw [cusp_height_lift t' hz'0]; linarith only [hzs, hσ0])
-    (by rw [cusp_height_lift t' hz'0]; linarith only [hz'])
+    (by rw [cusp_height_lift t' hz'0]; exact le_trans hz' (by norm_num))
   rw [cusp_height_lift t' hz'0] at hηx
   have e1 := abs_lt.mp hη₀
   have ex := abs_lt.mp hηx
@@ -333,22 +353,29 @@ theorem NearlyCuspidalBoundary.vertical_transversal (B : NearlyCuspidalBoundary 
       (t, halfSpaceOneLift h) cuspUnitVertical) ≤ -7 / 10 := by
   have hδ0 : 0 ≤ δ := (B.collar i).delta_nonneg
   obtain ⟨hs1, hs2⟩ := sqrt_one_sub_add_bounds hδ
+  have hh0 : 0 ≤ h := le_trans (by norm_num) hh3
+  have hhpos : 0 < h := lt_of_lt_of_le (by norm_num) hh3
   set ei := B.collar i with hei
   set ej := B.collar j with hej
+  clear hei hej
   set φ : ℝ → ℝ := fun σ => η (ei.toFun (t, halfSpaceOneLift σ)) with hφ
+  clear hφ
   have hdrop := B.vertical_drop hij hδ hη hε1 hηz hηv hh3 hh hz'0 hz' hx
+  clear hηv hηz hε1
   have hz'low : 2395 / 1000 ≤ z' := by
-    have h1 := B.height_lower_of_mem_two_collars hij (by linarith) (by linarith) hz'0
-      (by unfold cuspDepth; linarith) hx
-    have h2 := mul_le_mul_of_nonneg_right hs1 (by linarith : (0 : ℝ) ≤ 999 / 10 - h)
+    have h1 := B.height_lower_of_mem_two_collars hij hh0 (lt_of_le_of_lt hh (by norm_num))
+      hz'0 (by unfold cuspDepth; exact lt_of_le_of_lt hz' (by norm_num)) hx
+    have h999 : 0 ≤ 999 / 10 - h := sub_nonneg.mpr (le_trans hh (by norm_num))
+    have h2 := mul_le_mul_of_nonneg_right hs1 h999
     have h3 := mul_le_mul_of_nonneg_right hs2 hz'0
     nlinarith only [h1, h2, h3, hh]
   -- `φ` is `C²` with `|φ''| ≤ 2` on `[h, h + 1/10]`
   have hC2 : ∀ σ ∈ Icc h (h + 1 / 10), ContDiffAt ℝ 2 φ σ := by
     intro σ hσ
-    have hσ0 : 0 < σ := by linarith [hσ.1]
+    have hσ0 : 0 < σ := lt_of_lt_of_le (by norm_num) (le_trans hh3 hσ.1)
     have hσd : ((t, halfSpaceOneLift σ) : CuspHalfSpace) ∈ cuspDomain :=
-      cusp_lift_mem_cuspDomain t hσ0.le (by unfold cuspDepth; linarith [hσ.2])
+      cusp_lift_mem_cuspDomain t hσ0.le
+        (by unfold cuspDepth; exact lt_of_le_of_lt (le_trans hσ.2 (add_le_add hh le_rfl)) (by norm_num))
     have hc : ContMDiffAt 𝓘(ℝ, ℝ) halfCollarModel 2
         (fun σ : ℝ => ((t, halfSpaceOneLift σ) : CuspHalfSpace)) σ :=
       contMDiffAt_const.prodMk
@@ -359,31 +386,33 @@ theorem NearlyCuspidalBoundary.vertical_transversal (B : NearlyCuspidalBoundary 
     exact contMDiffAt_iff_contDiffAt.mp (((hη _).of_le (by simp)).comp σ (he.comp σ hc))
   have hM : ∀ σ ∈ Icc h (h + 1 / 10), ‖iteratedFDeriv ℝ 2 φ σ‖ ≤ 2 := by
     intro σ hσ
-    have hσ0 : 0 < σ := by linarith [hσ.1]
-    have hσ100 : σ < cuspDepth := by unfold cuspDepth; linarith [hσ.2]
+    have hσ0 : 0 < σ := lt_of_lt_of_le (by norm_num) (le_trans hh3 hσ.1)
+    have hσ100 : σ < cuspDepth := by
+      unfold cuspDepth
+      exact lt_of_le_of_lt (le_trans hσ.2 (add_le_add hh le_rfl)) (by norm_num)
     -- the point `e_i(t, σ)` is in the `j`-band
-    have hd1 := ei.riemannianEDistOf_vertical_le t (a := h) (b := σ) (by linarith)
-      (by unfold cuspDepth; linarith) hσ0.le hσ100
-    rw [hx, abs_of_nonpos (by linarith [hσ.1])] at hd1
+    have hd1 := ei.riemannianEDistOf_vertical_le t (a := h) (b := σ) hh0
+      (by unfold cuspDepth; exact lt_of_le_of_lt hh (by norm_num)) hσ0.le hσ100
+    rw [hx, abs_of_nonpos (sub_nonpos.mpr hσ.1)] at hd1
     have hd2 : riemannianEDistOf g (ej.toFun (t', halfSpaceOneLift z'))
         (ei.toFun (t, halfSpaceOneLift σ)) <
         ENNReal.ofReal (Real.sqrt (1 - δ) * ((1 / 4) / 2)) := by
       refine hd1.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr ?_)
-      have h1 := mul_le_mul_of_nonneg_right hs2 (by linarith [hσ.1] : (0 : ℝ) ≤ -(h - σ))
+      have h1 := mul_le_mul_of_nonneg_right hs2 (neg_nonneg.mpr (sub_nonpos.mpr hσ.1))
       have h2 := mul_le_mul_of_nonneg_right hs1 (by norm_num : (0 : ℝ) ≤ (1 / 4) / 2)
       nlinarith only [h1, h2, hσ.2]
     obtain ⟨pσ, hpσd, hpσ, hpσz⟩ := ej.exists_preimage_of_riemannianEDistOf_lt
       (q₀ := (t', halfSpaceOneLift z')) (a := 1 / 4)
-      (by rw [cusp_height_lift t' hz'0]; unfold cuspDepth; linarith) hd2
+      (by rw [cusp_height_lift t' hz'0]; unfold cuspDepth; linarith only [hz']) hd2
     rw [cusp_height_lift t' hz'0] at hpσz
     have hpσz' := abs_lt.mp hpσz
-    have h2 : 2 ≤ pσ.2.val 0 := by linarith
-    have h98 : pσ.2.val 0 ≤ 98 := by linarith
+    have h2 : 2 ≤ pσ.2.val 0 := by linarith only [hpσz'.1, hz'low]
+    have h98 : pσ.2.val 0 ≤ 98 := by linarith only [hpσz'.2, hz']
     have hdf := hdη pσ hpσd h2 h98
     have hHσ := hH pσ hpσd h2 h98
     rw [hpσ] at hdf hHσ
-    have hA1 := ei.abs_iteratedDeriv_two_vertical_sub_hessian_le hK hδ0 (by linarith) hη t hσ0
-      hσ100 (by norm_num) hdf
+    have hA1 := ei.abs_iteratedDeriv_two_vertical_sub_hessian_le hK hδ0 (le_trans hδ (by norm_num)) hη t
+      hσ0 hσ100 (by norm_num) hdf
     have hσd : ((t, halfSpaceOneLift σ) : CuspHalfSpace) ∈ cuspDomain :=
       cusp_lift_mem_cuspDomain t hσ0.le hσ100
     have hv := ei.pullback_inner_le_one_add_mul hσd cuspUnitVertical
@@ -392,27 +421,31 @@ theorem NearlyCuspidalBoundary.vertical_transversal (B : NearlyCuspidalBoundary 
     rw [hH1, mul_one] at hv
     set v := mfderiv halfCollarModel W.model ei.toFun (t, halfSpaceOneLift σ) cuspUnitVertical
       with hvdef
+    clear hvdef
     have hgv : 0 ≤ g.inner (ei.toFun (t, halfSpaceOneLift σ)) v v := metric_inner_self_nonneg _ _ _
     have hHess := hHσ v v
     rw [mul_assoc, ← Real.sqrt_mul hgv, Real.sqrt_mul_self hgv] at hHess
     rw [norm_iteratedFDeriv_eq_norm_iteratedDeriv, Real.norm_eq_abs]
-    have hA1' := abs_le.mp hA1
-    have hHess' := abs_le.mp hHess
+    have hHessA := abs_le.mp hHess
+    have hHessStep : 3 / 2 * g.inner (ei.toFun (t, halfSpaceOneLift σ)) v v ≤ 3 / 2 * (1 + δ) :=
+      mul_le_mul_of_nonneg_left hv (by norm_num)
+    have hA1A := abs_le.mp hA1
     rw [abs_le]
-    constructor <;> nlinarith only
-      [hA1'.1, hA1'.2, hHess'.1, hHess'.2, hv, hδ, hδ0, hs1, hs2, hgv]
+    exact ⟨by linarith only [hA1A.1, hHessA.1, hHessStep, hδ],
+      by linarith only [hA1A.2, hHessA.2, hHessStep, hδ]⟩
   have hchord := DifferentialGeometry.Analysis.abs_deriv_sub_chord_le (by norm_num : (0 : ℝ) < 1 / 10)
     hC2 hM
   have hderiv : deriv φ h = (show ℝ from mfderiv halfCollarModel 𝓘(ℝ, ℝ) (η ∘ ei.toFun)
       (t, halfSpaceOneLift h) cuspUnitVertical) :=
-    (ei.hasDerivAt_vertical (f := η) (x := t) (by linarith) (by unfold cuspDepth; linarith)
+    (ei.hasDerivAt_vertical (f := η) (x := t) hhpos
+      (by unfold cuspDepth; exact lt_of_le_of_lt hh (by norm_num))
       ((hη _).mdifferentiableAt (by simp))).deriv
   rw [← hderiv]
   have hc := abs_le.mp hchord
   have hdrop' : φ (h + 1 / 10) - φ h ≤ -1 / 12 := hdrop
   have : (φ (h + 1 / 10) - φ h) / (1 / 10) ≤ -10 / 12 := by
     rw [div_le_iff₀ (by norm_num)]
-    linarith
+    linarith only [hdrop']
   linarith only [this, hc.2]
 
 end DifferentialGeometry.Geometry.Collapse

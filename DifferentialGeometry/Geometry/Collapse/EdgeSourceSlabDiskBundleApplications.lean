@@ -111,10 +111,10 @@ theorem edgeSourceSlab_disk_bundle_of_compact_slab
                 Θ' (⟨R y, hR⟩, ⟨f y, hy⟩) = y) ∧
       ∀ y : {y : O // f y = 0 ∧ 0 ≤ 4 * Δ - H y},
         (𝓡∂ (1 + 1)).IsBoundaryPoint y ↔ H y = 4 * Δ := by
-  have hfc : ContinuousOn f C := (hf.continuousOn).mono hCO
-  have hHc : ContinuousOn H C := (hH.continuousOn).mono hCO
   exact edgeSourceSlab_disk_bundle_of_model hW hW9 hh h4 hb hrange hΔ hr Θ jN O hU hf hH hval
-    hrow hpair hQ hQw henc (isCompact_slab_preimage_of_subset_compact hC hCO hfc hHc hslab)
+    hrow hpair hQ hQw henc
+    (isCompact_slab_preimage_of_subset_compact (O := O) (f := f) (H := H) (β := β) (e := 4 * Δ)
+      hC hCO (hf.continuousOn.mono hCO) (hH.continuousOn.mono hCO) hslab)
     ha₀ h0 hb₀
 
 end DifferentialGeometry.Geometry.Collapse

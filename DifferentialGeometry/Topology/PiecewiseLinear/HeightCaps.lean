@@ -89,7 +89,16 @@ theorem exists_isPLSphere_pair_of_heightIndex_eq_zero
       rw [← hunion]
       ext x
       simp only [mem_union]
-      tauto
+      constructor
+      · rintro ((hxA | hxD) | (hxB | hxD))
+        · exact Or.inl (Or.inl hxA)
+        · exact Or.inr hxD
+        · exact Or.inl (Or.inr hxB)
+        · exact Or.inr hxD
+      · rintro ((hxA | hxB) | hxD)
+        · exact Or.inl (Or.inl hxA)
+        · exact Or.inr (Or.inl hxB)
+        · exact Or.inr (Or.inr hxD)
     rw [hcover]
     ext x
     constructor

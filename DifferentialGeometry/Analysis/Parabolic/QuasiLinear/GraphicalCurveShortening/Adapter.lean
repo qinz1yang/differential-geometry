@@ -52,12 +52,11 @@ noncomputable def graphDiffusionCoefficientContinuous
   ⟨fun x => graphDiffusionCoefficient
       (WithLp.toLp 2 (fun i : Fin n =>
         DifferentialGeometry.Analysis.Spectral.scalarH1ToContinuous g (v i) x)) - 1, by
-    have hv : Continuous (fun x : AddCircle (1 : ℝ) =>
-        fun i : Fin n => DifferentialGeometry.Analysis.Spectral.scalarH1ToContinuous g (v i) x) :=
-      continuous_pi (fun i => (DifferentialGeometry.Analysis.Spectral.scalarH1ToContinuous g (v i)).continuous)
     have hvlp : Continuous (fun x : AddCircle (1 : ℝ) =>
         WithLp.toLp 2 (fun i : Fin n => DifferentialGeometry.Analysis.Spectral.scalarH1ToContinuous g (v i) x)) :=
-      (PiLp.continuous_toLp 2 (fun _ : Fin n => ℝ)).comp hv
+      (PiLp.continuous_toLp 2 (fun _ : Fin n => ℝ)).comp
+        (continuous_pi (fun i =>
+          (DifferentialGeometry.Analysis.Spectral.scalarH1ToContinuous g (v i)).continuous))
     exact (contDiff_graphDiffusionCoefficient (E := EuclideanSpace ℝ (Fin n))).continuous.comp hvlp |>.sub
       continuous_const⟩
 
@@ -130,19 +129,14 @@ theorem graphDiffusionCoefficientContinuous_continuous
         (p.1 i) p.2) := by
     apply continuous_pi
     intro i
-    have hi : Continuous (fun p : GraphCircleHs g (Fin n) 1 × AddCircle (1 : ℝ) => p.1 i) :=
-      (PiLp.continuous_apply 2 (fun _ : Fin n => TensorHs g 0 0 1) i).comp continuous_fst
-    have hc : Continuous (fun p : GraphCircleHs g (Fin n) 1 × AddCircle (1 : ℝ) =>
-        DifferentialGeometry.Analysis.Spectral.scalarH1ToContinuous g (p.1 i)) :=
-      (DifferentialGeometry.Analysis.Spectral.scalarH1ToContinuous g).continuous.comp hi
-    exact continuous_eval.comp (hc.prodMk continuous_snd)
+    exact continuous_eval.comp
+      (((DifferentialGeometry.Analysis.Spectral.scalarH1ToContinuous g).continuous.comp
+        ((PiLp.continuous_apply 2 (fun _ : Fin n => TensorHs g 0 0 1) i).comp continuous_fst)).prodMk
+          continuous_snd)
   have hto : Continuous (fun p : GraphCircleHs g (Fin n) 1 × AddCircle (1 : ℝ) =>
       WithLp.toLp 2 (fun i : Fin n => DifferentialGeometry.Analysis.Spectral.scalarH1ToContinuous g
         (p.1 i) p.2)) :=
     (PiLp.continuous_toLp 2 (fun _ : Fin n => ℝ)).comp hpi
-  change Continuous (fun p : GraphCircleHs g (Fin n) 1 × AddCircle (1 : ℝ) =>
-      graphDiffusionCoefficient (WithLp.toLp 2 (fun i : Fin n =>
-        DifferentialGeometry.Analysis.Spectral.scalarH1ToContinuous g (p.1 i) p.2)) - 1)
   exact (contDiff_graphDiffusionCoefficient (E := EuclideanSpace ℝ (Fin n))).continuous.comp hto |>.sub
     continuous_const
 
@@ -181,9 +175,7 @@ theorem graphCurveShorteningN_continuous
   have hreactionP : Continuous (fun p : P => reaction (p.1 : ℝ) (p.2 : GraphCircleHs g (Fin n) 2) (d1 p)) := by
     have hh := hreaction.comp hmap
     convert hh using 1; rfl
-  change Continuous (fun p : P => _)
-  unfold graphCurveShorteningN
-  convert hmul.add hreactionP using 1; rfl
+  exact hmul.add hreactionP
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 

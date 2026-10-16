@@ -37,25 +37,25 @@ theorem quotientMk_preimage_seamChartOpen_image (G : CollaredGluing I X ι) [IsM
   constructor
   · rintro ⟨p, hpV, hpx⟩
     rcases lt_trichotomy (p.2 : ℝ) 0 with ht | ht | ht
-    · have hx_eq : Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) x
+    · have hle : 0 ≤ -(p.2 : ℝ) := neg_nonneg.mpr (le_of_lt ht)
+      have hlt : -(p.2 : ℝ) < G.ε i := by linarith only [p.2.2.1]
+      have hx_eq : Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) x
           = Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) (G.collarLeft i (p.1,
-            ⟨-(p.2 : ℝ), neg_nonneg.mpr (le_of_lt ht), by linarith [p.2.2.1]⟩)) := by
+            ⟨-(p.2 : ℝ), hle, le_of_lt hlt⟩)) := by
         rw [← hpx, G.seamChartOpen_apply_of_nonpos i p (le_of_lt ht)]
       have hrel := (Quotient.eq'' (s₁ := G.toBoundaryGluing.setoid)).mp hx_eq
-      have hnb : ¬ I.IsBoundaryPoint (G.collarLeft i (p.1, ⟨-(p.2 : ℝ),
-          neg_nonneg.mpr (le_of_lt ht), by linarith [p.2.2.1]⟩)) :=
-        G.collarLeft_inward i p.1 _ (by linarith)
-      have heq : x = G.collarLeft i (p.1, ⟨-(p.2 : ℝ), neg_nonneg.mpr (le_of_lt ht),
-          by linarith [p.2.2.1]⟩) :=
+      have hnb : ¬ I.IsBoundaryPoint (G.collarLeft i (p.1,
+          ⟨-(p.2 : ℝ), hle, le_of_lt hlt⟩)) :=
+        G.collarLeft_inward i p.1 ⟨-(p.2 : ℝ), hle, le_of_lt hlt⟩ (by linarith only [ht])
+      have heq : x = G.collarLeft i (p.1, ⟨-(p.2 : ℝ), hle, le_of_lt hlt⟩) :=
         eq_of_rel_of_not_isBoundaryPoint G hnb hrel
-      refine Or.inl ⟨(p.1, ⟨-(p.2 : ℝ), neg_nonneg.mpr (le_of_lt ht),
-        by linarith [p.2.2.1]⟩), ?_, heq.symm⟩
-      have hq : G.seamLeftParam i (p.1, ⟨-(p.2 : ℝ), neg_nonneg.mpr (le_of_lt ht),
-          by linarith [p.2.2.1]⟩) = p := by
+      refine Or.inl ⟨(p.1, ⟨-(p.2 : ℝ), hle, hlt⟩), ?_, heq.symm⟩
+      have hq : G.seamLeftParam i (p.1, ⟨-(p.2 : ℝ), hle, hlt⟩) = p := by
         refine Prod.ext rfl (Subtype.ext ?_)
         change -(-(p.2 : ℝ)) = (p.2 : ℝ)
-        ring
-      simpa only [Set.mem_preimage, hq] using hpV
+        exact neg_neg _
+      rw [Set.mem_preimage, hq]
+      exact hpV
     · have hp_eq : p = (p.1, (⟨0, neg_lt_zero.mpr (G.ε_pos i), G.ε_pos i⟩ :
           ↥(Ioo (-(G.ε i)) (G.ε i)))) := Prod.ext rfl (Subtype.ext ht)
       have hpV' : (p.1, (⟨0, neg_lt_zero.mpr (G.ε_pos i), G.ε_pos i⟩ :
@@ -72,10 +72,12 @@ theorem quotientMk_preimage_seamChartOpen_image (G : CollaredGluing I X ι) [IsM
         (Quotient.eq'' (s₁ := G.toBoundaryGluing.setoid)).mp hx_eq.symm
       rcases G.rel_iff_of_mem_block (Or.inr (G.attaching i p.1).2) hrel' with hxy | hxy
       · refine Or.inr ⟨(G.attaching i p.1, ⟨0, le_rfl, G.ε_pos i⟩), ?_, ?_⟩
-        · simpa only [Set.mem_preimage, seamRightParam_attaching] using hpV'
+        · rw [Set.mem_preimage, seamRightParam_attaching]
+          exact hpV'
         · rw [hxy, collarRightOpen_zero]
       · refine Or.inl ⟨(p.1, ⟨0, le_rfl, G.ε_pos i⟩), ?_, ?_⟩
-        · simpa only [Set.mem_preimage, seamLeftParam_zero] using hpV'
+        · rw [Set.mem_preimage, seamLeftParam_zero]
+          exact hpV'
         · exact (G.collarLeftOpen_zero i p.1).trans
             (((G.toBoundaryGluing).flip_attaching i p.1).symm.trans hxy.symm)
     · have hx_eq : Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) x
@@ -85,7 +87,8 @@ theorem quotientMk_preimage_seamChartOpen_image (G : CollaredGluing I X ι) [IsM
       have hrel := (Quotient.eq'' (s₁ := G.toBoundaryGluing.setoid)).mp hx_eq
       have hnb : ¬ I.IsBoundaryPoint (G.collarRight i (G.attaching i p.1,
           ⟨(p.2 : ℝ), le_of_lt ht, le_of_lt p.2.2.2⟩)) :=
-        G.collarRight_inward i (G.attaching i p.1) _ (by linarith)
+        G.collarRight_inward i (G.attaching i p.1)
+          ⟨(p.2 : ℝ), le_of_lt ht, le_of_lt p.2.2.2⟩ ht
       have heq : x = G.collarRight i (G.attaching i p.1,
           ⟨(p.2 : ℝ), le_of_lt ht, le_of_lt p.2.2.2⟩) :=
         eq_of_rel_of_not_isBoundaryPoint G hnb hrel
@@ -94,7 +97,8 @@ theorem quotientMk_preimage_seamChartOpen_image (G : CollaredGluing I X ι) [IsM
       · have hq : G.seamRightParam i (G.attaching i p.1, ⟨(p.2 : ℝ), le_of_lt ht,
             p.2.2.2⟩) = p := by
           rw [seamRightParam_attaching]
-        simpa only [Set.mem_preimage, hq] using hpV
+        rw [Set.mem_preimage, hq]
+        exact hpV
       · exact heq.symm
   · rintro (⟨q, hq, rfl⟩ | ⟨q, hq, rfl⟩)
     · exact ⟨G.seamLeftParam i q, hq, G.seamChartOpen_seamLeftParam i q⟩
@@ -162,9 +166,10 @@ theorem seamPiece_symm_collarLeft (G : CollaredGluing I X ι) [IsManifold I 1 X]
         (G.collarLeftOpen i q))
       = ⟨(q.1, -(q.2 : ℝ)), ⟨mem_univ _, ⟨by linarith [q.2.2.2],
           by linarith [q.2.2.1, G.ε_pos i]⟩⟩⟩ := by
+  have hlt : -(G.ε i) < -(q.2 : ℝ) := neg_lt_neg q.2.2.2
+  have hpos : -(q.2 : ℝ) < G.ε i := lt_of_le_of_lt (neg_nonpos.mpr q.2.2.1) (G.ε_pos i)
   set p : ↥(G.seamStrip i) :=
-    ⟨(q.1, -(q.2 : ℝ)), ⟨mem_univ _, ⟨by linarith [q.2.2.2],
-      by linarith [q.2.2.1, G.ε_pos i]⟩⟩⟩ with hp
+    ⟨(q.1, -(q.2 : ℝ)), ⟨mem_univ _, ⟨hlt, hpos⟩⟩⟩ with hp
   have hparam : G.seamParamHomeomorph i p = G.seamLeftParam i q := by
     refine Prod.ext rfl (Subtype.ext rfl)
   have hpiece : G.seamPiece h i p = Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid)
@@ -180,9 +185,10 @@ theorem seamPiece_symm_collarRight (G : CollaredGluing I X ι) [IsManifold I 1 X
         (G.collarRightOpen i q))
       = ⟨((G.attaching i).symm q.1, (q.2 : ℝ)), ⟨mem_univ _, ⟨by linarith [q.2.2.1, G.ε_pos i],
           by linarith [q.2.2.2]⟩⟩⟩ := by
+  have hlt : -(G.ε i) < (q.2 : ℝ) := lt_of_lt_of_le (neg_lt_zero.mpr (G.ε_pos i)) q.2.2.1
+  have hpos : (q.2 : ℝ) < G.ε i := q.2.2.2
   set p : ↥(G.seamStrip i) :=
-    ⟨((G.attaching i).symm q.1, (q.2 : ℝ)), ⟨mem_univ _, ⟨by linarith [q.2.2.1, G.ε_pos i],
-      by linarith [q.2.2.2]⟩⟩⟩ with hp
+    ⟨((G.attaching i).symm q.1, (q.2 : ℝ)), ⟨mem_univ _, ⟨hlt, hpos⟩⟩⟩ with hp
   have hparam : G.seamParamHomeomorph i p = G.seamRightParam i q := by
     refine Prod.ext ?_ (Subtype.ext rfl)
     change (G.attaching i).symm q.1 = (G.attaching i).symm q.1

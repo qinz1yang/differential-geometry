@@ -53,7 +53,7 @@ theorem rfs_csf_embedded_area_of_loopFamilyDiskAreaVariation
           (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε := by
   intro t ht ε hε
   obtain ⟨u, φ, harea, hid, hcont, htraj, hlip, c, hc, htend⟩ := hvar t ht
-  have hε2 : 0 < ε / 2 := by positivity
+  have hε2 : 0 < ε / 2 := half_pos hε
   obtain ⟨δ, hδpos, hδ⟩ :=
     (Metric.tendsto_nhdsWithin_nhds.mp htend) (ε / 2) hε2
   refine ⟨δ, hδpos, fun h hh hb => ?_⟩
@@ -84,14 +84,14 @@ theorem rfs_csf_embedded_area_of_loopFamilyDiskAreaVariation
       Width.diskArea (B.family.metric t) u.1.map) / h < c + ε / 2 := by
     have h1 := hδ (Set.mem_Ioi.mpr hpos) hdist
     rw [Real.dist_eq] at h1
-    linarith [(abs_lt.mp h1).2]
+    linarith only [(abs_lt.mp h1).2]
   have hsub : loopFamilyLeastArea B.family.metric γ (t + h) -
       loopFamilyLeastArea B.family.metric γ t ≤
       Width.diskArea (B.family.metric (t + h)) (fun z : Width.Disk => φ h (u.1.map z)) -
         Width.diskArea (B.family.metric t) u.1.map := by
     have h1 : loopFamilyLeastArea B.family.metric γ t =
         Width.diskArea (B.family.metric t) u.1.map := harea.symm
-    linarith [hle, h1]
+    linarith only [hle, h1]
   have hstep : (loopFamilyLeastArea B.family.metric γ (t + h) -
       loopFamilyLeastArea B.family.metric γ t) / h ≤
       (Width.diskArea (B.family.metric (t + h)) (fun z : Width.Disk => φ h (u.1.map z)) -
@@ -99,7 +99,8 @@ theorem rfs_csf_embedded_area_of_loopFamilyDiskAreaVariation
     div_le_div_of_nonneg_right hsub hpos.le
   have htail : c + ε / 2 ≤ -2 * Real.pi - scalarMinimum B.family t *
       loopFamilyLeastArea B.family.metric γ t / 2 +
-      (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε := by linarith
+      (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε := by
+    linarith only [hc, hε]
   exact hstep.trans (hlt.le.trans htail)
 
 omit hBoundary hCompact hNonempty [SigmaCompactSpace M] in
@@ -172,7 +173,7 @@ theorem exists_lipschitzOn_with_not_lipschitzWith_two :
     rw [hfact]
     have hsum : |x + y| ≤ 2 := by
       rw [abs_le]
-      exact ⟨by linarith [hx.1, hy.1], by linarith [hx.2, hy.2]⟩
+      exact ⟨by linarith only [hx.1, hy.1], by linarith only [hx.2, hy.2]⟩
     calc |x - y| * |x + y| ≤ |x - y| * 2 :=
           mul_le_mul_of_nonneg_left hsum (abs_nonneg _)
       _ = 2 * |x - y| := by ring

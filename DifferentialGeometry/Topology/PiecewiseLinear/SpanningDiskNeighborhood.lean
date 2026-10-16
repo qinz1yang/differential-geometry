@@ -74,6 +74,8 @@ theorem IsSphericalShell.exists_spanning_disk_annular_neighborhood
       r '' stdSimplexBoundary 2 ⊆ interior N.space ∧ N.space ⊆ interior X ∧
       Disjoint N.space B₀ ∧ Disjoint N.space B₁ ∧ (D \ N.space).Nonempty ∧
       IsCommonAnnularDerivedNeighborhood K N.space (r '' stdSimplexBoundary 2) S.space D := by
+  have hdim3 : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by
+    simp only [finrank_euclideanSpace_fin]
   have hJS := hmeet.symm.subset.trans inter_subset_right
   have hJF : Disjoint (r '' stdSimplexBoundary 2) (B₀ ∪ B₁) := by
     apply disjoint_left.mpr
@@ -82,7 +84,7 @@ theorem IsSphericalShell.exists_spanning_disk_annular_neighborhood
     · exact hsep.right_subset_compl hx₁ (hJS hx)
   obtain ⟨K, N, hKfin, hK, hNfin, hN, hsolid, hJN, hNX, hdis, hremain, hcommon⟩ :=
     hS.isCombinatorialManifoldWithBoundary.exists_spanning_disk_annular_neighborhood S
-      (hS.isOrientable_of_finrank_eq_three S (by simp) hconn) (by simp) hr hmeet
+      (hS.isOrientable_of_finrank_eq_three S hdim3 hconn) hdim3 hr hmeet
       (hX.isCompact_left.isClosed.union hX.isCompact_right.isClosed) hJF isOpen_interior
       (hJS.trans (hX.subset_interior_of_separates hconn.isPreconnected hsep))
   exact ⟨K, N, hKfin, hK, hNfin, hN, hsolid, hJN, hNX,

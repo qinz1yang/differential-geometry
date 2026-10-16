@@ -146,6 +146,8 @@ theorem exists_timeH1_cutoff_gradient_scalar_source_of_heat_timeH1
   obtain ⟨R, H, S, hR, hH, hHsym, hSformula, hS, hfixed, hsource⟩ :=
     exists_timeH1_cutoff_gradient_dual_deriv_of_heat_timeH1 hG hT hreg q hCg hequiv Cv hCv0
       hCvtop hvol α hΩ hΩc hΩs hΩ₀ hΩ₀Ω ha hb hab u f w hwmass hwderiv hη hηc hηs Df hDf
+  clear hR hSformula hS hfixed R
+  clear hDf F hwderiv hwmass f w hequiv hCg Cv hCv0 hCvtop hvol Df
   as_aux_lemma =>
     let C := fun k p => (r p)⁻¹ * S k p - ((r p)⁻¹ * fderiv ℝ r p (1, 0)) * (σ p * V k p)
     let B := fun k p => η p.2 * C k p -

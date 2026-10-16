@@ -114,8 +114,9 @@ private theorem crossing_of_small_displacement
     rw [← hHℓ, H.apply_symm_apply]
     exact hy.2
   have hc : HasPLCrossingAt (P : Set E) (LinearMap.ker ℓ.toLinearMap) (H.symm y) := by
-    apply (hasPLCrossingAt_affineSubspace_fiber P hP hdim ℓ.toLinearMap hd
-      (by change ℓ d ≠ 0; rw [hℓd]; exact one_ne_zero) (H.symm y)).congr
+    have hℓdne : ℓ d ≠ 0 := by rw [hℓd]; exact one_ne_zero
+    apply (hasPLCrossingAt_affineSubspace_fiber P hP hdim ℓ.toLinearMap hd hℓdne
+      (H.symm y)).congr
     · exact Filter.Eventually.of_forall fun z => P.sub_mem_iff_left hxP
     · exact Filter.Eventually.of_forall fun z => by
         change ℓ z = ℓ (H.symm y) ↔ ℓ z = 0
@@ -139,11 +140,15 @@ private theorem exists_homeomorph_generalPosition_fixing_flat_core
       ∀ x ∈ h '' K.space ∩ L.space, HasPLCrossingAt (h '' K.space) L.space x := by
   obtain ⟨Q, hQ, hZQ, hQV⟩ := exists_isPolyhedron_neighborhood hZ hV hZV
   let c : ℝ := ‖ℓ‖ * ‖d‖ + 1
-  have hc : 0 < c := by dsimp only [c]; positivity
+  have hc : 0 < c := by
+    dsimp only [c]
+    exact add_pos_of_nonneg_of_pos (mul_nonneg (norm_nonneg ℓ) (norm_nonneg d)) zero_lt_one
+  have hc2 : 0 < 2 * c := mul_pos two_pos hc
+  have hc2inv : 0 < 1 / (2 * c) := one_div_pos.mpr hc2
   obtain ⟨j, k, hklip, hkc, -, hj, hclose, hzero, hfix, hcross⟩ :=
     exists_small_homeomorph_generalPosition_off_polyhedron_with_lipschitz_displacement K L
       hK hL hdim hQ hU hKU (hQV.trans hVU) hε
-      (show 0 < 1 / (2 * c) by positivity)
+      hc2inv
   let h : E ≃ₜ E :=
     (Homeomorph.Set.univ _).symm.trans (hj.homeomorph.trans (Homeomorph.Set.univ _))
   have hh : IsPLHomeomorphOn h univ univ := hj
@@ -153,14 +158,16 @@ private theorem exists_homeomorph_generalPosition_fixing_flat_core
     simpa only [a, sub_eq_add_neg, AffineMap.coe_neg, Pi.neg_apply, AffineMap.id_apply] using
       hh.isPiecewiseAffineOn.add hn
   have hk : (‖ℓ‖₊ * k) * ‖d‖₊ < 1 := by
-    have hbound := (lt_div_iff₀ (show 0 < 2 * c by positivity)).mp hkc
+    have hbound : (k : ℝ) * (2 * c) < 1 := (lt_div_iff₀ hc2).mp hkc
     have hnormle : ‖ℓ‖ * ‖d‖ ≤ c := le_add_of_nonneg_right zero_le_one
     change ‖ℓ‖ * (k : ℝ) * ‖d‖ < 1
     calc ‖ℓ‖ * (k : ℝ) * ‖d‖ = (k : ℝ) * (‖ℓ‖ * ‖d‖) := by ring
       _ ≤ (k : ℝ) * c := mul_le_mul_of_nonneg_left hnormle k.property
-      _ < 1 := by nlinarith
-  have hmodel := crossing_of_small_displacement P ℓ hP hdim hd hℓd ha hklip hk h hh
-    (fun x => by dsimp only [a]; abel)
+      _ < 1 := by
+        have hsplit : (k : ℝ) * (2 * c) = 2 * ((k : ℝ) * c) := by ring
+        linarith only [hbound, hsplit]
+  have hformulaA : ∀ x, h x = x + a x := fun x => by dsimp only [a]; abel
+  have hmodel := crossing_of_small_displacement P ℓ hP hdim hd hℓd ha hklip hk h hh hformulaA
   have hmem (T : Set E) (z : E) : z ∈ h '' T ↔ h.symm z ∈ T := by
     constructor
     · rintro ⟨w, hw, rfl⟩
@@ -333,20 +340,25 @@ private theorem exists_small_displacement_preserving_crossing
           (((LinearMap.ker ℓ.toLinearMap : Submodule ℝ E) : Set E) ∩ {x | 0 ≤ m x}) y) := by
   have hM0 : 0 ≤ M := (norm_nonneg (a 0)).trans (hM 0)
   let C : ℝ := (k : ℝ) * (1 + ‖ℓ‖ * ‖d‖)
-  have hC0 : 0 ≤ C := mul_nonneg k.property (by positivity)
+  have hC0 : 0 ≤ C :=
+    mul_nonneg k.property (add_nonneg zero_le_one (mul_nonneg (norm_nonneg ℓ) (norm_nonneg d)))
   obtain ⟨δ, hδ, hδC⟩ := exists_pos_mul_lt (a := (1 : ℝ)) zero_lt_one C
   let t : ℝ := min (ε / (M + 1)) (δ / 2)
-  have ht : 0 < t := lt_min (div_pos hε (by positivity)) (half_pos hδ)
+  have hM1 : 0 < M + 1 := add_pos_of_nonneg_of_pos hM0 zero_lt_one
+  have ht : 0 < t := lt_min (div_pos hε hM1) (half_pos hδ)
   have htδ : t < δ := (min_le_right _ _).trans_lt (half_lt_self hδ)
   have htC : t * C < 1 := by
     calc t * C = C * t := mul_comm _ _
       _ ≤ C * δ := mul_le_mul_of_nonneg_left htδ.le hC0
       _ < 1 := hδC
   have htM : t * M < ε := by
-    have h := (le_div_iff₀ (show 0 < M + 1 by positivity)).mp
-      (min_le_left (ε / (M + 1)) (δ / 2))
+    have h := (le_div_iff₀ hM1).mp (min_le_left (ε / (M + 1)) (δ / 2))
     change t * (M + 1) ≤ ε at h
-    nlinarith
+    have hlt : t * M < t * (M + 1) := by
+      have hsplit : t * (M + 1) = t * M + t := by ring
+      rw [hsplit]
+      exact lt_add_of_pos_right _ ht
+    exact hlt.trans_le h
   let b : E → E := fun x => t • a x
   let kt : NNReal := ⟨t, ht.le⟩ * k
   have hb : IsPiecewiseAffineOn b univ :=
@@ -446,7 +458,8 @@ private theorem exists_singularTwoCell_preserving_boundary_crossings_of_flat_she
     have hr := LinearMap.finrank_range_add_finrank_ker ℓ.toLinearMap
     rw [LinearMap.range_eq_top.mpr (LinearMap.surjective_of_ne_zero hℓ),
       finrank_top, Module.finrank_self] at hr
-    have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by simp
+    have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by
+      simp only [finrank_euclideanSpace_fin]
     omega
   have hST : S ⊔ LinearMap.ker ℓ.toLinearMap = ⊤ := by
     apply top_unique
@@ -462,7 +475,8 @@ private theorem exists_singularTwoCell_preserving_boundary_crossings_of_flat_she
       Submodule ℝ (EuclideanSpace ℝ (Fin 3))) = 1 := by
     have hr := Submodule.finrank_sup_add_finrank_inf_eq S (LinearMap.ker ℓ.toLinearMap)
     rw [hST, finrank_top, hS, hT] at hr
-    have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by simp
+    have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by
+      simp only [finrank_euclideanSpace_fin]
     omega
   have hcross := crossing_of_lipschitz_displacement S ℓ m hS hT hI hST hu hd hℓd hmd
     ha halip hkℓ h hh hformula hheight
@@ -720,7 +734,8 @@ theorem SingularTwoCell.exists_small_perturbation_preserving_boundary_crossings_
     have hr := LinearMap.finrank_range_add_finrank_ker ℓ.toLinearMap
     rw [LinearMap.range_eq_top.mpr (LinearMap.surjective_of_ne_zero hℓ),
       finrank_top, Module.finrank_self] at hr
-    have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by simp
+    have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by
+      simp only [finrank_euclideanSpace_fin]
     omega
   have hST : S ⊔ LinearMap.ker ℓ.toLinearMap = ⊤ := by
     apply top_unique
@@ -736,7 +751,8 @@ theorem SingularTwoCell.exists_small_perturbation_preserving_boundary_crossings_
       Submodule ℝ (EuclideanSpace ℝ (Fin 3))) = 1 := by
     have hr := Submodule.finrank_sup_add_finrank_inf_eq S (LinearMap.ker ℓ.toLinearMap)
     rw [hST, finrank_top, hS, hT] at hr
-    have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by simp
+    have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by
+      simp only [finrank_euclideanSpace_fin]
     omega
   obtain ⟨a, k, ha, halip, hagree, hzero, harange⟩ := hv.exists_lipschitz_extension hJ hU hJU
   have hma : ∀ z, m (a z) = 0 := by
@@ -780,12 +796,14 @@ theorem SingularTwoCell.exists_small_perturbation_preserving_boundary_crossings_
     rw [hzero hz, smul_zero]
   have hbplane (z : EuclideanSpace ℝ (Fin 3)) (_hz : m z = 0) : m (t • a z) = 0 := by
     rw [map_smul, hma, smul_zero]
+  have hhm : ∀ z, (m (h z) = 0 ↔ m z = 0) ∧ (0 ≤ m (h z) ↔ 0 ≤ m z) :=
+    fun z => by rw [hheight]; exact ⟨Iff.rfl, Iff.rfl⟩
   obtain ⟨F, hFdom, hFP, hFQ, hFoff, hFclose, hFmap, hFproper, hFimage, hFloc, hFcard,
     hFfiber, hFcross, hFhom⟩ :=
     exists_singularTwoCell_preserving_boundary_crossings_of_flat_sheets D hPQ hP hQ hA hB
       hAP hBQ hAB hinjP hfA hfB hloc hcard hVU hW hWV hseam hinjQ hcover S ℓ m hS hu hd
       hℓd hmd hflatA hflatB hC hBd hmap hproper hb hblip htk htkℓ hbzero hbplane h hh
-      hformula (fun z => by rw [hheight]; exact ⟨Iff.rfl, Iff.rfl⟩) hpreV hε hclose
+      hformula hhm hpreV hε hclose
   refine ⟨W, t, F, hW, hZW, hWV, ht, hFdom, ?_, hFQ, hFoff, hFclose, hFmap, hFproper,
     hFimage, hFloc, hFcard, hFfiber, hFcross, hFhom⟩
   intro x hx
@@ -855,11 +873,15 @@ theorem SingularTwoCell.exists_simplicial_perturbation_preserving_boundary_cross
     have hz : m u = 0 := congrArg (fun f : _ →ₗ[ℝ] ℝ => f u) heq
     exact zero_ne_one (hz.symm.trans hmu)
   let R : ℝ := ‖ℓ‖ * ‖d‖ + 1
-  have hR : 0 < R := by dsimp only [R]; positivity
+  have hR : 0 < R := by
+    dsimp only [R]
+    exact add_pos_of_nonneg_of_pos (mul_nonneg (norm_nonneg ℓ) (norm_nonneg d)) zero_lt_one
+  have hR2 : 0 < 2 * R := mul_pos two_pos hR
+  have hR2inv : 0 < 1 / (2 * R) := one_div_pos.mpr hR2
   obtain ⟨δ, hδ, hext⟩ :=
     exists_lipschitz_displacement_extending_vertex_perturbation_preserving_halfSpace
       K m.toLinearMap hm hKm hU hKU (lt_min hε (half_pos hr))
-      (show 0 < 1 / (2 * R) by positivity)
+      hR2inv
   refine ⟨δ, hδ, fun φ hφ hφplane => ?_⟩
   obtain ⟨a, k, ha, halip, hkR, hk1, hnorm, hzero, hplane, hagree, hh, hheight⟩ :=
     hext φ hφ hφplane
@@ -870,12 +892,14 @@ theorem SingularTwoCell.exists_simplicial_perturbation_preserving_boundary_cross
     rw [hformula, dist_eq_norm, add_sub_cancel_left]
     exact hnorm z
   have hkℓ : (‖ℓ‖₊ * k) * ‖d‖₊ < 1 := by
-    have hbound := (lt_div_iff₀ (show 0 < 2 * R by positivity)).mp hkR
+    have hbound : (k : ℝ) * (2 * R) < 1 := (lt_div_iff₀ hR2).mp hkR
     have hnormle : ‖ℓ‖ * ‖d‖ ≤ R := le_add_of_nonneg_right zero_le_one
     change ‖ℓ‖ * (k : ℝ) * ‖d‖ < 1
     calc ‖ℓ‖ * (k : ℝ) * ‖d‖ = (k : ℝ) * (‖ℓ‖ * ‖d‖) := by ring
       _ ≤ (k : ℝ) * R := mul_le_mul_of_nonneg_left hnormle k.property
-      _ < 1 := by nlinarith
+      _ < 1 := by
+        have hsplit : (k : ℝ) * (2 * R) = 2 * ((k : ℝ) * R) := by ring
+        linarith only [hbound, hsplit]
   have hpreV (z : EuclideanSpace ℝ (Fin 3)) (hz : z ∈ W) : h.symm z ∈ V := by
     obtain ⟨w, hw, hzw⟩ := mem_thickening_iff.mp hz
     have hdist : dist (h.symm z) z < r / 2 := by
@@ -993,15 +1017,19 @@ theorem SingularTwoCell.exists_generalPosition_preserving_flat_boundary_crossing
   have hWV : W ⊆ V := hthick hr hrV
   have hNO : N ⊆ O := hthick hq hqO
   let c : ℝ := ‖ℓ‖ * ‖d‖ + 1
-  have hc : 0 < c := by dsimp only [c]; positivity
+  have hc : 0 < c := by
+    dsimp only [c]
+    exact add_pos_of_nonneg_of_pos (mul_nonneg (norm_nonneg ℓ) (norm_nonneg d)) zero_lt_one
+  have hc2 : 0 < 2 * c := mul_pos two_pos hc
+  have hc2inv : 0 < 1 / (2 * c) := one_div_pos.mpr hc2
   obtain ⟨j, G, k, hklip, hkc, hk1, hj, hjclose, hjfix, hjheight, hGfin, hGspace,
     hGman, hGcross⟩ :=
     exists_small_homeomorph_generalPosition_in_halfSpace_with_lipschitz_displacement
-      K L hK hL (by simp) m.toLinearMap hm hKm hLm
+      K L hK hL (by simp only [finrank_euclideanSpace_fin]) m.toLinearMap hm hKm hLm
       (by convert hKboundary using 1; congr!)
       (by convert hLboundary using 1; congr!) hU hKU hLU
       (lt_min hε (lt_min (half_pos hr) (half_pos hq)))
-      (show 0 < 1 / (2 * c) by positivity)
+      hc2inv
   let h : EuclideanSpace ℝ (Fin 3) ≃ₜ EuclideanSpace ℝ (Fin 3) :=
     (Homeomorph.Set.univ _).symm.trans (hj.homeomorph.trans (Homeomorph.Set.univ _))
   have hh : IsPLHomeomorphOn h univ univ := hj
@@ -1023,12 +1051,14 @@ theorem SingularTwoCell.exists_generalPosition_preserving_flat_boundary_crossing
     rw [map_sub, hjz, hz, sub_self]
   have hformula (z : EuclideanSpace ℝ (Fin 3)) : h z = z + a z := by dsimp only [a]; abel
   have hkℓ : (‖ℓ‖₊ * k) * ‖d‖₊ < 1 := by
-    have hbound := (lt_div_iff₀ (show 0 < 2 * c by positivity)).mp hkc
+    have hbound : (k : ℝ) * (2 * c) < 1 := (lt_div_iff₀ hc2).mp hkc
     have hnormle : ‖ℓ‖ * ‖d‖ ≤ c := le_add_of_nonneg_right zero_le_one
     change ‖ℓ‖ * (k : ℝ) * ‖d‖ < 1
     calc ‖ℓ‖ * (k : ℝ) * ‖d‖ = (k : ℝ) * (‖ℓ‖ * ‖d‖) := by ring
       _ ≤ (k : ℝ) * c := mul_le_mul_of_nonneg_left hnormle k.property
-      _ < 1 := by nlinarith
+      _ < 1 := by
+        have hsplit : (k : ℝ) * (2 * c) = 2 * ((k : ℝ) * c) := by ring
+        linarith only [hbound, hsplit]
   have hpre {s : ℝ} {X B : Set (EuclideanSpace ℝ (Fin 3))}
       (hXB : cthickening s X ⊆ B) (hsmall : ∀ z, dist (h z) z < s / 2)
       {z : EuclideanSpace ℝ (Fin 3)} (hz : z ∈ thickening (s / 2) X) : h.symm z ∈ B := by
@@ -1164,7 +1194,7 @@ theorem SingularTwoCell.exists_generalPosition_fixing_flat_core
         ∀ t x, H (t, x) = D x ∧ H (t, x) ∈ frontier C := by
   obtain ⟨r, hr, hrO⟩ := hY.exists_cthickening_subset_open hO hYO
   obtain ⟨J, h, hJ, hZJ, hJV, hh, hclose, hfix, hfixJ, hcross⟩ :=
-    exists_homeomorph_generalPosition_fixing_flat_core K L hK hL (by simp) hU hKU hV
+    exists_homeomorph_generalPosition_fixing_flat_core K L hK hL (by simp only [finrank_euclideanSpace_fin]) hU hKU hV
       (hVO.trans hOU) hZ hZV S ℓ hS hd hℓd hflatK hflatL (lt_min hε hr)
   have hpreY : ∀ z ∈ Y, h.symm z ∈ O := by
     intro z hz

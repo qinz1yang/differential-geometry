@@ -64,25 +64,26 @@ theorem gaf02_stageOne_core_plateau
       (gafCircleMarker P) (cgpGlobalMap P.toLocalChartFamily P.zero p) = 1 := by
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   have hrj := hρ j.1
-  have hp200 : p ∈ ball j.1 (200 * ρ j.1) := ball_subset_ball (by linarith) hp
-  have hj200 : j.1 ∈ ball j.1 (200 * ρ j.1) := mem_ball_self (by positivity)
+  have hp200 : p ∈ ball j.1 (200 * ρ j.1) :=
+    ball_subset_ball (mul_le_mul_of_nonneg_right (by norm_num : (2 : ℝ) ≤ 200) (le_of_lt hrj)) hp
+  have hj200 : j.1 ∈ ball j.1 (200 * ρ j.1) :=
+    mem_ball_self (mul_pos (by norm_num : (0 : ℝ) < 200) hrj)
   have hlip := cgpCircleCoord_lipschitz P.toLocalChartFamily hj p hp200 j.1 hj200
   have hcen : cgpCircleCoord P.toLocalChartFamily j.1 hj j.1 = 0 := by
     have hc := P.circle.chart_center j.1 hj
     let c := P.circle.chart j.1 hj
     let mR : MetricSpace X := mX.rescale (ρ j.1)⁻¹ (inv_pos.mpr (hρ j.1))
-    have hc' : c.center = j.1 := hc
     have h0 := c.coord_center
-    rw [hc'] at h0
+    rw [hc] at h0
     exact h0
   rw [hcen, sub_zero] at hlip
   have hd : dist p j.1 < 2 * ρ j.1 := hp
   have hη : ‖cgpCoord P.toLocalChartFamily P.zero (.inl j) p‖ < 6 := by
     change ‖cgpCircleCoord P.toLocalChartFamily j.1 hj p‖ < 6
-    have h4 : 2 / ρ j.1 * dist p j.1 < 2 / ρ j.1 * (2 * ρ j.1) :=
-      mul_lt_mul_of_pos_left hd (by positivity)
-    have h5 : 2 / ρ j.1 * (2 * ρ j.1) = 4 := by field_simp; ring
-    linarith
+    have h6 : 2 / ρ j.1 * dist p j.1 < 6 := by
+      rw [div_mul_eq_mul_div, div_lt_iff₀ hrj]
+      linarith only [hd, hrj]
+    exact lt_of_le_of_lt hlip h6
   exact (gaf02_stageOne_sourceCutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1).2.2.1 p
     ⟨j, hp200, hη⟩
 

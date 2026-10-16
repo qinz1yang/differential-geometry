@@ -26,18 +26,10 @@ theorem exists_smoothTwoSidedCollar_of_compact_regularLevel
   let _ := D
   obtain ⟨c, hc⟩ := exists_smoothTwoSidedCollar_of_compact_regularLevel_manifold
     𝓘(ℝ, MorseModel (m + 1)) hf.contMDiff a hK hr
-  let d : @Diffeomorph ℝ _ (MorseModel m) _ _ (MorseModel m) _ _
-      (MorseModel m) _ (MorseModel m) _ 𝓘(ℝ, MorseModel m) 𝓘(ℝ, MorseModel m)
-      (LevelSetSpace f a) _ C (LevelSetSpace f a) _ D ∞ :=
-    levelAtlasDiffeomorph 𝓘(ℝ, MorseModel (m + 1)) hf.contMDiff hr
-  let dInv : @Diffeomorph ℝ _ (MorseModel m) _ _ (MorseModel m) _ _
-      (MorseModel m) _ (MorseModel m) _ 𝓘(ℝ, MorseModel m) 𝓘(ℝ, MorseModel m)
-      (LevelSetSpace f a) _ D (LevelSetSpace f a) _ C ∞ :=
-    @Diffeomorph.symm ℝ _ (MorseModel m) _ _ (MorseModel m) _ _
+  let d := levelAtlasDiffeomorph 𝓘(ℝ, MorseModel (m + 1)) hf.contMDiff hr
+  let dInv := @Diffeomorph.symm ℝ _ (MorseModel m) _ _ (MorseModel m) _ _
       (MorseModel m) _ (MorseModel m) _ 𝓘(ℝ, MorseModel m) 𝓘(ℝ, MorseModel m)
       (LevelSetSpace f a) _ C (LevelSetSpace f a) _ D ∞ d
-  have hdi (x : LevelSetSpace f a) : dInv x = x := by
-    rfl
   let cD := @SmoothTwoSidedCollar.reparametrize
     (MorseModel m) _ _ (MorseModel m) _
     (MorseModel (m + 1)) _ _ (MorseModel (m + 1)) _
@@ -46,14 +38,7 @@ theorem exists_smoothTwoSidedCollar_of_compact_regularLevel
     (Subtype.val : LevelSetSpace f a → MorseModel (m + 1)) c
     (MorseModel m) _ _ (MorseModel m) _ 𝓘(ℝ, MorseModel m)
     (LevelSetSpace f a) _ D dInv
-  let c' : SmoothTwoSidedCollar 𝓘(ℝ, MorseModel m) 𝓘(ℝ, MorseModel (m + 1))
-      (Subtype.val : LevelSetSpace f a → MorseModel (m + 1)) :=
-    { radius := cD.radius
-      radius_pos := cD.radius_pos
-      neighborhood := cD.neighborhood
-      toDiffeomorph := cD.toDiffeomorph
-      zero_eq := fun x => (cD.zero_eq x).trans (congrArg Subtype.val (hdi x)) }
-  refine ⟨c', ?_⟩
+  refine ⟨cD, ?_⟩
   intro p
   exact hc (dInv p.1, p.2)
 

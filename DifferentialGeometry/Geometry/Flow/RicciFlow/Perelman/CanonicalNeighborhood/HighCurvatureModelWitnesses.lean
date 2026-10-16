@@ -21,15 +21,10 @@ theorem metricScalarAt_roundMetric_eq (hn : 0 < n) (x : Metric.sphere (0 : E) 1)
     metricScalarAt (roundMetric (E := E) (n := n)) x = (n : ℝ) * ((n : ℝ) - 1) := by
   have hne : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) :=
     ⟨by rw [finrank_euclideanSpace_fin]; exact Nat.pos_iff_ne_zero.mp hn⟩
-  have hsec : ∀ u v : TangentSpace (𝓡 n) x,
-      metricRm04StandardAt (roundMetric (E := E) (n := n)) x u v v u =
-        1 * ((roundMetric (E := E) (n := n)).inner x u u *
-            (roundMetric (E := E) (n := n)).inner x v v -
-          ((roundMetric (E := E) (n := n)).inner x u v) ^ 2) := by
-    intro u v
-    simpa only [one_mul, pow_two] using roundMetric_sec_value (E := E) (n := n) x u v
   have h := DifferentialGeometry.Geometry.Riemannian.metricScalarAt_of_constant_sectional
-    (I := 𝓡 n) (M := Metric.sphere (0 : E) 1) (roundMetric (E := E) (n := n)) x 1 hsec
+    (I := 𝓡 n) (M := Metric.sphere (0 : E) 1) (roundMetric (E := E) (n := n)) x 1
+    (fun u v => by
+      simpa only [one_mul, pow_two] using roundMetric_sec_value (E := E) (n := n) x u v)
   rw [finrank_euclideanSpace_fin, mul_one] at h
   exact h
 
@@ -121,12 +116,12 @@ theorem ricciSharp_roundCylinderModel_axis_eq_zero
     (x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) :
     ricciSharp (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) x
       (cylinderAxis x) = 0 := by
-  let gS := scaleMetric 2 (by norm_num)
-    (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
-  have hunit : (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x
-      (cylinderAxis x) (cylinderAxis x) = 1 :=
-    cylinderMetric_axis_unit gS x
-  rw [ricciSharp_roundCylinderModel_eq x (cylinderAxis x), hunit, one_smul, sub_self, smul_zero]
+  rw [ricciSharp_roundCylinder (E := EuclideanSpace ℝ (Fin 3)) (n := 2) x (cylinderAxis x)]
+  apply Prod.ext
+  · change (((2 : ℝ) - 1) / 2) • (0 : EuclideanSpace ℝ (Fin 2)) = 0
+    norm_num
+  · change (0 : ℝ) = 0
+    rfl
 
 theorem ricciSharp_roundCylinderModel_eq_zero_iff
     (x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ)
@@ -199,24 +194,28 @@ theorem inner_ricciSharp_roundCylinderModel_le
         (ricciSharp (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) x z) ≤
       (1 / 4 : ℝ) *
         (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x z z := by
+  have projection_le {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+      (B : V →L[ℝ] V →L[ℝ] ℝ) (a v : V)
+      (hunit : B a a = 1) (hsymm : B v a = B a v) :
+      B (v - B a v • a) (v - B a v • a) ≤ B v v := by
+    have hexp : B (v - B a v • a) (v - B a v • a) = B v v - (B a v) ^ 2 := by
+      simp only [map_sub, ContinuousLinearMap.sub_apply, map_smul,
+        ContinuousLinearMap.smul_apply, hunit, hsymm, smul_eq_mul]
+      ring
+    rw [hexp]
+    exact sub_le_self _ (sq_nonneg _)
   let gS := scaleMetric 2 (by norm_num)
     (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
-  rw [ricciSharp_roundCylinder]
-  let v : TangentSpace ((𝓡 2).prod 𝓘(ℝ)) x :=
-    ((((2 : ℝ) - 1) / 2) • z.1, 0)
-  change (cylinderMetric gS).inner x v v ≤
-    (1 / 4 : ℝ) * (cylinderMetric gS).inner x z z
-  rw [cylinderMetric_inner, cylinderMetric_inner]
-  change gS.inner x.1 ((((2 : ℝ) - 1) / 2) • z.1)
-      ((((2 : ℝ) - 1) / 2) • z.1) + 0 * 0 ≤
-    (1 / 4 : ℝ) * (gS.inner x.1 z.1 z.1 + z.2 * z.2)
-  have scaled_le {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
-      (B : V →L[ℝ] V →L[ℝ] ℝ) (v : V) (t : ℝ) :
-      B ((((2 : ℝ) - 1) / 2) • v) ((((2 : ℝ) - 1) / 2) • v) + 0 * 0 ≤
-        (1 / 4 : ℝ) * (B v v + t * t) := by
-    simp only [map_smul, ContinuousLinearMap.smul_apply, smul_eq_mul]
-    nlinarith [mul_self_nonneg t]
-  exact scaled_le (gS.inner x.1) z.1 z.2
+  have hunit : (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x
+      (cylinderAxis x) (cylinderAxis x) = 1 :=
+    cylinderMetric_axis_unit gS x
+  rw [inner_ricciSharp_roundCylinderModel_eq]
+  exact mul_le_mul_of_nonneg_left
+    (projection_le
+      ((roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x)
+      (cylinderAxis x) z hunit
+      ((roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).symm x z
+        (cylinderAxis x))) (by norm_num)
 
 theorem metricScalarAt_roundCylinderModel_eq_one
     (x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) :

@@ -565,55 +565,12 @@ theorem false_of_jointPrefix_final_exp_P6FK :
   intro P g F q T₀ Qt hgapJF A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT
     aSeed haT hclock h1 hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin
     hwin' hroomT hradii hQρ hroom hball hdistσ hfin hlt
-  obtain ⟨Ctime₀, phi, Q, T₀K, p, pF, recordsK, a₀, hpacket⟩ :=
+  obtain ⟨Ctime₀, phi, Q, T₀K, p, pF, recordsK, a₀, ⟨recordsF⟩, hphi, hHI, hcanK, hδF, hacc, hrad,
+    hord, hscaleK, hbirthA, hpinchK0, hpinchF, hslabK, hderF, hT₀a, hQR', hnotK, ⟨κd, hκd, hvolK⟩,
+    ⟨aP, haP, hpinL⟩, hdistQ, ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩, hclosG, hclosGF⟩ :=
     hgapJF A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm hT₀l seedTrace
       σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ hroom hball
       hdistσ hfin hlt
-  obtain ⟨recordsF⟩ := hpacket.1
-  have hpart1 := hpacket.2
-  have hphi := hpart1.1
-  have hpart2 := hpart1.2
-  have hHI := hpart2.1
-  have hpart3 := hpart2.2
-  have hcanK := hpart3.1
-  have hpart4 := hpart3.2
-  have hδF := hpart4.1
-  have hpart5 := hpart4.2
-  have hacc := hpart5.1
-  have hpart6 := hpart5.2
-  have hrad := hpart6.1
-  have hpart7 := hpart6.2
-  have hord := hpart7.1
-  have hpart8 := hpart7.2
-  have hscaleK := hpart8.1
-  have hpart9 := hpart8.2
-  have hbirthA := hpart9.1
-  have hpart10 := hpart9.2
-  have hpinchK0 := hpart10.1
-  have hpart11 := hpart10.2
-  have hpinchF := hpart11.1
-  have hpart12 := hpart11.2
-  have hslabK := hpart12.1
-  have hpart13 := hpart12.2
-  have hderF := hpart13.1
-  have hpart14 := hpart13.2
-  have hT₀a := hpart14.1
-  have hpart15 := hpart14.2
-  have hQR' := hpart15.1
-  have hpart16 := hpart15.2
-  have hnotK := hpart16.1
-  have hpart17 := hpart16.2
-  obtain ⟨κd, hκd, hvolK⟩ := hpart17.1
-  have hpart18 := hpart17.2
-  obtain ⟨aP, haP, hpinL⟩ := hpart18.1
-  have hpart19 := hpart18.2
-  have hdistQ := hpart19.1
-  have hpart20 := hpart19.2
-  obtain ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩ := hpart20.1
-  have hpart21 := hpart20.2
-  have hclosG := hpart21.1
-  have hpart22 := hpart21.2
-  have hclosGF := hpart22
   obtain ⟨yG, hyG, hsc⟩ := RetainedCoreHistory.finalInterior_data_P6HR (K := K) σ y hfin
   have hRn := fun n => (hRdef n).trans (hsc n)
   have hqR : ∀ n : ℕ, max ((n : ℝ) + 1) (Q n) < R n := fun n => max_lt (hlt n) (hQR' n)

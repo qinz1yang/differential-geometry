@@ -66,15 +66,16 @@ def seamRightParam (G : CollaredGluing I X ι) (i : ι) :
 theorem continuous_seamLeftParam (G : CollaredGluing I X ι) (i : ι) :
     Continuous (G.seamLeftParam i) := by
   change Continuous (fun q : ↥(G.left i).carrier × ↥(Ico (0 : ℝ) (G.ε i)) =>
-      ((q.1, ⟨-(q.2 : ℝ), by linarith [q.2.2.2], by linarith [q.2.2.1, G.ε_pos i]⟩) :
+      ((q.1, ⟨-(q.2 : ℝ), neg_lt_neg q.2.2.2,
+        lt_of_le_of_lt (neg_nonpos.mpr q.2.2.1) (G.ε_pos i)⟩) :
         ↥(G.left i).carrier × ↥(Ioo (-(G.ε i)) (G.ε i))))
   fun_prop
 
 theorem continuous_seamRightParam (G : CollaredGluing I X ι) (i : ι) :
     Continuous (G.seamRightParam i) := by
   change Continuous (fun q : ↥(G.right i).carrier × ↥(Ico (0 : ℝ) (G.ε i)) =>
-      (((G.attaching i).symm q.1, ⟨(q.2 : ℝ), by linarith [q.2.2.1, G.ε_pos i],
-        by linarith [q.2.2.2]⟩) :
+      (((G.attaching i).symm q.1, ⟨(q.2 : ℝ), lt_of_lt_of_le (neg_lt_zero.mpr (G.ε_pos i)) q.2.2.1,
+        q.2.2.2⟩) :
         ↥(G.left i).carrier × ↥(Ioo (-(G.ε i)) (G.ε i))))
   fun_prop
 
@@ -115,14 +116,14 @@ theorem seamChartOpen_seamLeftParam (G : CollaredGluing I X ι) [IsManifold I 1 
     G.seamChartOpen i (G.seamLeftParam i q) = Quotient.mk'' (G.collarLeftOpen i q) := by
   have hnonpos : ((G.seamLeftParam i q).2 : ℝ) ≤ 0 := by
     change -(q.2 : ℝ) ≤ 0
-    linarith [q.2.2.1]
+    exact neg_nonpos.mpr q.2.2.1
   rw [G.seamChartOpen_apply_of_nonpos i (G.seamLeftParam i q) hnonpos]
   refine congrArg (Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid)) ?_
   refine Eq.trans ?_ (Eq.symm (show G.collarLeft i (q.1,
       ⟨(q.2 : ℝ), q.2.2.1, le_of_lt q.2.2.2⟩) = G.collarLeftOpen i q from rfl))
   refine congrArg (G.collarLeft i) (Prod.ext rfl (Subtype.ext ?_))
   change -(-(q.2 : ℝ)) = (q.2 : ℝ)
-  ring
+  exact neg_neg _
 
 theorem seamChartOpen_seamRightParam (G : CollaredGluing I X ι) [IsManifold I 1 X] (i : ι)
     (q : ↥(G.right i).carrier × ↥(Ico (0 : ℝ) (G.ε i))) :
@@ -136,7 +137,7 @@ theorem seamChartOpen_seamRightParam (G : CollaredGluing I X ι) [IsManifold I 1
       ⟨(q.2 : ℝ), q.2.2.1, le_of_lt q.2.2.2⟩) = G.collarRightOpen i q from rfl))
   refine congrArg (G.collarRight i) (Prod.ext ?_ (Subtype.ext rfl))
   change (G.attaching i) ((G.attaching i).symm q.1) = q.1
-  simp
+  simp only [Homeomorph.apply_symm_apply]
 
 theorem range_seamChartOpen (G : CollaredGluing I X ι) [IsManifold I 1 X] (i : ι) :
     range (G.seamChartOpen i) = Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) ''
@@ -146,54 +147,15 @@ theorem range_seamChartOpen (G : CollaredGluing I X ι) [IsManifold I 1 X] (i : 
     rcases lt_or_ge (p.2 : ℝ) 0 with ht | ht
     · refine ⟨G.collarLeftOpen i (p.1, ⟨-(p.2 : ℝ), neg_nonneg.mpr (le_of_lt ht),
           by linarith [p.2.2.1]⟩), Or.inl ⟨_, rfl⟩, ?_⟩
-      rw [G.seamChartOpen_apply_of_nonpos i p (le_of_lt ht)]
-      congr 1
+      exact (G.seamChartOpen_apply_of_nonpos i p (le_of_lt ht)).symm
     · refine ⟨G.collarRightOpen i (G.attaching i p.1, ⟨(p.2 : ℝ), ht, p.2.2.2⟩),
         Or.inr ⟨_, rfl⟩, ?_⟩
-      rw [G.seamChartOpen_apply_of_nonneg i p ht]
-      congr 1
+      exact (G.seamChartOpen_apply_of_nonneg i p ht).symm
   · rintro _ ⟨x, hx | hx, rfl⟩
     · obtain ⟨q, rfl⟩ := hx
-      rcases lt_or_eq_of_le q.2.2.1 with hs | hs
-      · refine ⟨(q.1, ⟨-(q.2 : ℝ), by linarith [q.2.2.2], by linarith [q.2.2.1, G.ε_pos i]⟩), ?_⟩
-        rw [G.seamChartOpen_apply_of_nonpos i (q.1, ⟨-(q.2 : ℝ), by linarith [q.2.2.2],
-          by linarith [q.2.2.1, G.ε_pos i]⟩) (by change -(q.2 : ℝ) ≤ 0; linarith [q.2.2.1])]
-        congr 1
-        rw [show G.collarLeftOpen i q = G.collarLeft i (q.1,
-          ⟨(q.2 : ℝ), q.2.2.1, le_of_lt q.2.2.2⟩) from rfl]
-        congr 1
-        refine Prod.ext rfl (Subtype.ext ?_)
-        change -(-(q.2 : ℝ)) = (q.2 : ℝ)
-        ring
-      · have hL : G.collarLeftOpen i q = (q.1 : X) := by
-          rw [show q = (q.1, ⟨0, le_rfl, G.ε_pos i⟩) from Prod.ext rfl (Subtype.ext hs.symm),
-            G.collarLeftOpen_zero i q.1]
-        refine ⟨(q.1, ⟨0, neg_lt_zero.mpr (G.ε_pos i), G.ε_pos i⟩), ?_⟩
-        rw [G.seamChartOpen_zero i q.1, hL]
+      exact ⟨G.seamLeftParam i q, G.seamChartOpen_seamLeftParam i q⟩
     · obtain ⟨q, rfl⟩ := hx
-      rcases lt_or_eq_of_le q.2.2.1 with hs | hs
-      · refine ⟨((G.attaching i).symm q.1, ⟨(q.2 : ℝ), by linarith [q.2.2.1, G.ε_pos i],
-          q.2.2.2⟩), ?_⟩
-        rw [G.seamChartOpen_apply_of_nonneg i ((G.attaching i).symm q.1, ⟨(q.2 : ℝ),
-          by linarith [q.2.2.1, G.ε_pos i], q.2.2.2⟩) (by change 0 ≤ (q.2 : ℝ); exact q.2.2.1)]
-        congr 1
-        rw [show G.collarRightOpen i q = G.collarRight i (q.1,
-          ⟨(q.2 : ℝ), q.2.2.1, le_of_lt q.2.2.2⟩) from rfl]
-        congr 1
-        refine Prod.ext ?_ (Subtype.ext rfl)
-        change (G.attaching i) ((G.attaching i).symm q.1) = q.1
-        simp
-      · have hR : G.collarRightOpen i q = (q.1 : X) := by
-          rw [show q = (q.1, ⟨0, le_rfl, G.ε_pos i⟩) from Prod.ext rfl (Subtype.ext hs.symm),
-            G.collarRightOpen_zero i q.1]
-        refine ⟨((G.attaching i).symm q.1, ⟨0, neg_lt_zero.mpr (G.ε_pos i), G.ε_pos i⟩), ?_⟩
-        rw [G.seamChartOpen_zero i ((G.attaching i).symm q.1), hR]
-        have hstep : Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid)
-            (((G.attaching i) ((G.attaching i).symm q.1)) : X)
-            = Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) (((G.attaching i).symm q.1) : X) :=
-          Quotient.sound' (G.toBoundaryGluing.rel_of_attaching i ((G.attaching i).symm q.1))
-        simp only [Homeomorph.apply_symm_apply] at hstep
-        exact hstep.symm
+      exact ⟨G.seamRightParam i q, G.seamChartOpen_seamRightParam i q⟩
 
 private theorem eq_of_rel_of_not_isBoundaryPoint (G : CollaredGluing I X ι) [IsManifold I 1 X]
     {x y : X} (hy : ¬ I.IsBoundaryPoint y) (h : (G.toBoundaryGluing).rel x y) : x = y := by
@@ -225,11 +187,11 @@ theorem isOpenEmbedding_seamChartOpen (G : CollaredGluing I X ι) [IsManifold I 
         · have hx_eq : Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) x
               = Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) (G.collarLeft i (p.1,
                 ⟨-(p.2 : ℝ), neg_nonneg.mpr (le_of_lt ht), by linarith [p.2.2.1]⟩)) := by
-            rw [← hpx, G.seamChartOpen_apply_of_nonpos i p (le_of_lt ht)]
+            exact hpx.symm.trans (G.seamChartOpen_apply_of_nonpos i p (le_of_lt ht))
           have hrel := (Quotient.eq'' (s₁ := G.toBoundaryGluing.setoid)).mp hx_eq
           have hnb : ¬ I.IsBoundaryPoint (G.collarLeft i (p.1, ⟨-(p.2 : ℝ),
               neg_nonneg.mpr (le_of_lt ht), by linarith [p.2.2.1]⟩)) :=
-            G.collarLeft_inward i p.1 _ (by linarith)
+            G.collarLeft_inward i p.1 _ (neg_pos.mpr ht)
           have heq := eq_of_rel_of_not_isBoundaryPoint G hnb hrel
           refine Or.inl ⟨(p.1, ⟨-(p.2 : ℝ), neg_nonneg.mpr (le_of_lt ht),
             by linarith [p.2.2.1]⟩), ?_, heq.symm⟩
@@ -237,7 +199,7 @@ theorem isOpenEmbedding_seamChartOpen (G : CollaredGluing I X ι) [IsManifold I 
               by linarith [p.2.2.1]⟩) = p := by
             refine Prod.ext rfl (Subtype.ext ?_)
             change -(-(p.2 : ℝ)) = (p.2 : ℝ)
-            ring
+            exact neg_neg _
           simpa only [Set.mem_preimage, hq] using hpV
         · have hp_eq : p = (p.1, (⟨0, neg_lt_zero.mpr (G.ε_pos i), G.ε_pos i⟩ :
               ↥(Ioo (-(G.ε i)) (G.ε i)))) := Prod.ext rfl (Subtype.ext ht)
@@ -264,11 +226,11 @@ theorem isOpenEmbedding_seamChartOpen (G : CollaredGluing I X ι) [IsManifold I 
         · have hx_eq : Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) x
               = Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) (G.collarRight i (G.attaching i p.1,
                 ⟨(p.2 : ℝ), le_of_lt ht, le_of_lt p.2.2.2⟩)) := by
-            rw [← hpx, G.seamChartOpen_apply_of_nonneg i p (le_of_lt ht)]
+            exact hpx.symm.trans (G.seamChartOpen_apply_of_nonneg i p (le_of_lt ht))
           have hrel := (Quotient.eq'' (s₁ := G.toBoundaryGluing.setoid)).mp hx_eq
           have hnb : ¬ I.IsBoundaryPoint (G.collarRight i (G.attaching i p.1,
               ⟨(p.2 : ℝ), le_of_lt ht, le_of_lt p.2.2.2⟩)) :=
-            G.collarRight_inward i (G.attaching i p.1) _ (by linarith)
+            G.collarRight_inward i (G.attaching i p.1) _ ht
           have heq := eq_of_rel_of_not_isBoundaryPoint G hnb hrel
           refine Or.inr ⟨(G.attaching i p.1, ⟨(p.2 : ℝ), le_of_lt ht,
             p.2.2.2⟩), ?_, ?_⟩

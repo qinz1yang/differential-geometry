@@ -57,28 +57,35 @@ theorem outerThin_ambient_S35 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hn : N ≤ (B.accuracy t)⁻¹ := hT₀ t hT₀'
   by_cases hcov : x ∈ ⋃ i : Fin B.count, B.map i t ht ''
       riemannianBallOf (B.model i).metric (B.model i).basepoint (B.accuracy t)⁻¹
-  · obtain ⟨i, y, hy, rfl⟩ := Set.mem_iUnion.mp hcov |>.imp fun i h => by simpa using h
+  · obtain ⟨i, hiy⟩ := Set.mem_iUnion.mp hcov
+    obtain ⟨y, hy, rfl⟩ := hiy
     have hyn : y ∉ Set.range (trunc i).inclusion := fun hr => hx (Set.mem_iUnion.mpr
       ⟨i, ⟨y, hr, rfl⟩⟩)
     have hyc : y ∉ riemannianClosedBallOf (B.model i).metric (B.model i).basepoint
         ((B.accuracy t)⁻¹ / 2) := fun h => hyn (hcl i h)
-    have hthin := hn₀ i _ ((hNn i).trans hn) y hyc
+    have hthin := hn₀ i ((B.accuracy t)⁻¹) ((hNn i).trans hn) y hyc
     intro r hr hcr
     obtain ⟨hr1, hvol⟩ := hT₁ t ht hT₁' i y hy r hr hcr
     have hnpos : 0 < (B.accuracy t)⁻¹ := lt_of_lt_of_le hN1 hn
     have h8 : 8 / (B.accuracy t)⁻¹ ≤ w := by
       rw [div_le_iff₀ hnpos]
-      rw [div_le_iff₀ hw] at hNw
-      nlinarith [mul_le_mul_of_nonneg_right hn hw.le]
+      have h8N : (8 : ℝ) ≤ N * w := by
+        rw [div_le_iff₀ hw] at hNw
+        exact hNw
+      calc (8 : ℝ) ≤ N * w := h8N
+        _ ≤ (B.accuracy t)⁻¹ * w := mul_le_mul_of_nonneg_right hn hw.le
+        _ = w * (B.accuracy t)⁻¹ := mul_comm _ _
     calc _ ≤ ENNReal.ofReal 2 * ballVolume (B.model i).metric y 3 := hvol
-      _ ≤ ENNReal.ofReal 2 * ENNReal.ofReal (4 / (B.accuracy t)⁻¹) := by gcongr
+      _ ≤ ENNReal.ofReal 2 * ENNReal.ofReal (4 / (B.accuracy t)⁻¹) :=
+          mul_le_mul' le_rfl hthin.le
       _ = ENNReal.ofReal (8 / (B.accuracy t)⁻¹) := by
           rw [← ENNReal.ofReal_mul (by norm_num)]
           congr 1; ring
       _ ≤ ENNReal.ofReal (w * r ^ 3) := by
           apply ENNReal.ofReal_le_ofReal
-          have : 1 ≤ r ^ 3 := one_le_pow₀ hr1
-          nlinarith
+          calc 8 / (B.accuracy t)⁻¹ ≤ w := h8
+            _ = w * 1 := (mul_one w).symm
+            _ ≤ w * r ^ 3 := mul_le_mul_of_nonneg_left (one_le_pow₀ hr1) hw.le
   · exact hTc t ht hTc' x hcov
 
 end GC.LongTime.Ch12

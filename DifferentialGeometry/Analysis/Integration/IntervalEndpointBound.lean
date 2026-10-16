@@ -16,12 +16,8 @@ theorem intervalIntegral_le_of_forall_lt {f : ℝ → ℝ} {s T C : ℝ} (hsT : 
       have h := intervalIntegral.continuousOn_primitive_interval
         (show IntegrableOn f (uIcc s T) volume by rwa [uIcc_of_le hsT])
       rwa [uIcc_of_le hsT] at h
-    have hmem : Ioo s T ∈ 𝓝[<] T :=
-      mem_nhdsWithin_iff_exists_mem_nhds_inter.mpr
-        ⟨Ioo s (T + 1), isOpen_Ioo.mem_nhds ⟨hsT', lt_add_one T⟩,
-          fun u hu => ⟨hu.1.1, hu.2⟩⟩
-    have hmemIcc : Icc s T ∈ 𝓝[<] T :=
-      Filter.mem_of_superset hmem fun u hu => ⟨hu.1.le, hu.2.le⟩
+    have hmem : Ioo s T ∈ 𝓝[<] T := Ioo_mem_nhdsLT hsT'
+    have hmemIcc : Icc s T ∈ 𝓝[<] T := Icc_mem_nhdsLT hsT'
     have hlim : Tendsto (fun u : ℝ => ∫ v in s..u, f v) (𝓝[<] T) (𝓝 (∫ v in s..T, f v)) :=
       (hcont.continuousWithinAt (right_mem_Icc.mpr hsT)).mono_of_mem_nhdsWithin hmemIcc
     have hev : ∀ᶠ u in 𝓝[<] T, (∫ v in s..u, f v) ≤ C :=
@@ -33,7 +29,8 @@ theorem volume_lt_le_of_forall_lt {f : ℝ → ℝ} {s T B : ℝ} {C : ℝ≥0�
     (h : ∀ u : ℝ, s < u → u < T → volume {v : ℝ | v ∈ Icc s u ∧ B < f v} ≤ C) :
     volume {v : ℝ | v ∈ Icc s T ∧ B < f v} ≤ C := by
   rcases lt_or_ge s T with hsT | hTs
-  · set u : ℕ → ℝ := (fun n => T - (T - s) / ((n : ℝ) + 2)) with hu
+  · have hsTpos : 0 < T - s := by linarith
+    set u : ℕ → ℝ := (fun n => T - (T - s) / ((n : ℝ) + 2)) with hu
     have hu_gt : ∀ n : ℕ, s < u n := by
       intro n
       have h1 : (T - s) / ((n : ℝ) + 2) < T - s := by
@@ -44,14 +41,14 @@ theorem volume_lt_le_of_forall_lt {f : ℝ → ℝ} {s T B : ℝ} {C : ℝ≥0�
       linarith
     have hu_lt : ∀ n : ℕ, u n < T := by
       intro n
-      have hp : 0 < (T - s) / ((n : ℝ) + 2) := div_pos (by linarith) (by positivity)
+      have hp : 0 < (T - s) / ((n : ℝ) + 2) := div_pos hsTpos (by positivity)
       simp only [hu]
       linarith
     have hmono : Monotone u := by
       intro m n hmn
       have hmn' : (m : ℝ) ≤ (n : ℝ) := by exact_mod_cast hmn
       have h2 : (T - s) / ((n : ℝ) + 2) ≤ (T - s) / ((m : ℝ) + 2) :=
-        div_le_div_of_nonneg_left (by linarith) (by positivity) (by linarith)
+        div_le_div_of_nonneg_left hsTpos.le (by positivity) (by linarith)
       simp only [hu]
       linarith
     have hsetmono : Monotone fun n : ℕ => {v : ℝ | v ∈ Icc s (u n) ∧ B < f v} :=
@@ -61,19 +58,17 @@ theorem volume_lt_le_of_forall_lt {f : ℝ → ℝ} {s T B : ℝ} {C : ℝ≥0�
       rintro v ⟨hv, hBv⟩
       rcases lt_or_eq_of_le hv.2 with hlt | heq
       · left
-        have hε : 0 < (T - v) / (T - s) := div_pos (by linarith) (by linarith)
+        have hε : 0 < (T - v) / (T - s) := div_pos (by linarith) hsTpos
         obtain ⟨m, hm⟩ := exists_nat_one_div_lt hε
-        refine mem_iUnion.mpr ⟨m + 1, ⟨hv.1, ?_⟩, hBv⟩
+        refine mem_iUnion.mpr ⟨m, ⟨hv.1, ?_⟩, hBv⟩
+        have hm1 : (0 : ℝ) < (m : ℝ) + 1 := by positivity
         have hm' : (T - s) / ((m : ℝ) + 1) < T - v := by
-          have hrew : (T - s) * (1 / ((m : ℝ) + 1)) = (T - s) / ((m : ℝ) + 1) := by ring
-          rw [← hrew]
-          calc (T - s) * (1 / ((m : ℝ) + 1))
-              < (T - s) * ((T - v) / (T - s)) := mul_lt_mul_of_pos_left hm (by linarith)
-            _ = T - v := by field_simp
-        have h3 : (T - s) / (((m : ℝ) + 1) + 2) < (T - s) / ((m : ℝ) + 1) :=
-          div_lt_div_of_pos_left (by linarith) (by positivity) (by linarith)
+          rw [div_lt_iff₀ hm1]
+          have h := (div_lt_div_iff₀ hm1 hsTpos).mp hm
+          linarith
+        have h3 : (T - s) / ((m : ℝ) + 2) < (T - s) / ((m : ℝ) + 1) :=
+          div_lt_div_of_pos_left hsTpos (by positivity) (by linarith)
         simp only [hu]
-        push_cast
         linarith
       · right
         simp only [mem_singleton_iff]

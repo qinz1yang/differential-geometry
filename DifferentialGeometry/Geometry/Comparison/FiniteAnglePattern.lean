@@ -36,7 +36,8 @@ theorem exists_common_shortening_angle_pattern
     · exact Eventually.of_forall (fun _ h => (h hij).elim)
     have ht : Tendsto (fun θ : ℝ => b i j + 8 * θ)
         (𝓝[>] (0 : ℝ)) (𝓝 (b i j)) := by
-      have hc : Continuous (fun θ : ℝ => b i j + 8 * θ) := by fun_prop
+      have hc : Continuous (fun θ : ℝ => b i j + 8 * θ) :=
+        continuous_const.add (continuous_const.mul continuous_id)
       have hc0 : ContinuousAt (fun θ : ℝ => b i j + 8 * θ) 0 := hc.continuousAt
       have ht0 : Tendsto (fun θ : ℝ => b i j + 8 * θ)
           (𝓝[>] (0 : ℝ)) (𝓝 (b i j + 8 * 0)) :=
@@ -72,8 +73,9 @@ theorem exists_common_shortening_angle_pattern
         (dist ((σ i).path s) ((σ j).path s))) (𝓝[>] (0 : ℝ))
         (𝓝 (dist (σ i).direction (σ j).direction)) := by
       simpa only [Function.comp_def] using hlim.comp hdiag
-    have hlt : b i j + 5 * θ < dist (σ i).direction (σ j).direction := by
-      linarith [hdir i j hij, hθε.1]
+    have hlt : b i j + 5 * θ < dist (σ i).direction (σ j).direction :=
+      (add_lt_add_right (mul_lt_mul_of_pos_right (by norm_num : (5 : ℝ) < 6) hθε.1)
+        (b i j)).trans (hdir i j hij)
     filter_upwards [hlim'.eventually (eventually_gt_nhds hlt)] with s hs _ using hs
   have hSev : ∀ᶠ s in 𝓝[>] (0 : ℝ), s ∈ Ioo 0 S := Ioo_mem_nhdsGT hS
   obtain ⟨s, hs, hsr, hsc⟩ := (hSev.and (hsmall.and hcomp)).exists
@@ -91,13 +93,12 @@ theorem exists_common_shortening_angle_pattern
         (dist ((σ i).path s) ((σ j).path s))) q := by
       by_cases hk : κ = 0
       · subst κ
-        simp only [comparisonAngleNegCurvature_zero, comparisonAngle]
-        apply ContinuousAt.arccos
-        apply ContinuousAt.div
-        · fun_prop
-        · fun_prop
-        · exact (mul_pos (mul_pos (by norm_num) (dist_pos.mpr (hne i)))
-            (dist_pos.mpr (hne j))).ne'
+        simp only [comparisonAngleNegCurvature_zero]
+        exact tendsto_comparisonAngle (a0 := dist q ((σ i).path s))
+          (b0 := dist q ((σ j).path s))
+          ((continuous_id.dist continuous_const).continuousAt.tendsto)
+          ((continuous_id.dist continuous_const).continuousAt.tendsto)
+          tendsto_const_nhds (dist_pos.mpr (hne i)) (dist_pos.mpr (hne j))
       · exact tendsto_comparisonAngleNegCurvature_of_pos (lt_of_le_of_ne hκ (Ne.symm hk))
           ((continuous_id.dist continuous_const).continuousAt.tendsto)
           ((continuous_id.dist continuous_const).continuousAt.tendsto) tendsto_const_nhds
@@ -115,17 +116,18 @@ theorem exists_common_shortening_angle_pattern
           (dist q ((σ i).path s)) (dist q ((σ j).path s))
           (dist ((σ i).path s) ((σ j).path s)) := by
         rw [hrad i, hrad j]
-        linarith [hsc i j hij, hθε.1]
+        exact (add_lt_add_right (mul_lt_mul_of_pos_right (by norm_num : (4 : ℝ) < 5)
+          hθε.1) (b i j)).trans (hsc i j hij)
       exact ((tendsto_order.mp (hcont i j)).1 _ hbase).mono (fun _ h _ => h)
     obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp hev
     let ρ := min (r / 2) (min (s / 16) (cap / 2))
     have hs0 : 0 < s := hs.1
-    have hρ : 0 < ρ := lt_min (by positivity)
-      (lt_min (by positivity) (by positivity))
-    have hρr : ρ < r := (min_le_left _ _).trans_lt (by linarith)
+    have hρ : 0 < ρ := lt_min (div_pos hr (by norm_num))
+      (lt_min (div_pos hs0 (by norm_num)) (div_pos hcap (by norm_num)))
+    have hρr : ρ < r := (min_le_left _ _).trans_lt (half_lt_self hr)
     have hρs : ρ ≤ s / 16 := (min_le_right _ _).trans (min_le_left _ _)
     have hρcap : ρ ≤ cap / 2 := (min_le_right _ _).trans (min_le_right _ _)
-    refine ⟨ρ, hρ, by linarith, by linarith, ?_, ?_⟩
+    refine ⟨ρ, hρ, by linarith, lt_of_le_of_lt hρcap (half_lt_self hcap), ?_, ?_⟩
     · intro x hx i
       have hx' : dist x q < ρ := hx
       have ht := dist_triangle q x ((σ i).path s)

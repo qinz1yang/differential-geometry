@@ -322,8 +322,7 @@ private theorem inclusionFieldRep_commutator
     exact mem_extChartAt_target p
   apply (SeparatingDual.eq_iff_forall_dual_eq (R := ℝ)).2
   intro ℓ
-  have hscalar : ContMDiffAt 𝓘(ℝ, Fin d → ℝ) 𝓘(ℝ, ℝ) 2 (ℓ ∘ F) p :=
-    ℓ.contMDiffAt.comp p (hF p hp)
+  have hscalar := ℓ.contMDiffAt.comp p (hF p hp)
   have hscalarAlong (W : ∀ q : S, TangentSpace 𝓘(ℝ, Fin d → ℝ) q)
       (hW : MDifferentiableAt 𝓘(ℝ, Fin d → ℝ)
         (ModelWithCorners.tangent 𝓘(ℝ, Fin d → ℝ))
@@ -427,10 +426,8 @@ theorem projectedSliceCovDerivAlong_restrict
     mfderiv 𝓘(ℝ, Fin d → ℝ) 𝓘(ℝ, E) R p
   have hi := embeddedSlice_inclusion_contMDiff hS
   have hγd := hγ.mdifferentiableAt one_ne_zero
-  have hδd : MDifferentiableAt 𝓘(ℝ, ℝ) I δ t :=
-    (hi.mdifferentiableAt (by simp)).comp t hγd
-  have hRd : MDifferentiableAt 𝓘(ℝ, Fin d → ℝ) 𝓘(ℝ, E) R p :=
-    inclusionFieldRep_mdifferentiableAt hS p Y hY
+  have hδd := (hi.mdifferentiableAt (by simp)).comp t hγd
+  have hRd := inclusionFieldRep_mdifferentiableAt hS p Y hY
   have hRder : deriv (R ∘ γ) t = DR v := by
     have hchain := mfderiv_comp_apply (x := t) hRd hγd (1 : ℝ)
     rw [mfderiv_eq_fderiv] at hchain
@@ -505,16 +502,11 @@ theorem projectedSliceCovDerivAlong_metric_compat_of_mdifferentiableAt [I.Bounda
   let WM : ∀ s : ℝ, TangentSpace I (γM s) :=
     fun s => mfderiv 𝓘(ℝ, Fin d → ℝ) I (Subtype.val : S → M) (γ s) (W s)
   have hi := embeddedSlice_inclusion_contMDiff hS
-  have hγM : ContMDiffAt 𝓘(ℝ, ℝ) I 1 γM t :=
-    (hi.of_le (by simp)).contMDiffAt.comp t hγ
+  have hγM := (hi.of_le (by simp)).contMDiffAt.comp t hγ
   have htangent := hi.contMDiff_tangentMap (m := 1)
     (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ (⊤ : ℕ∞)))
-  have hVM : MDifferentiableAt 𝓘(ℝ, ℝ) I.tangent
-      (fun s => (⟨γM s, VM s⟩ : TangentBundle I M)) t :=
-    (htangent.mdifferentiableAt one_ne_zero).comp t hV
-  have hWM : MDifferentiableAt 𝓘(ℝ, ℝ) I.tangent
-      (fun s => (⟨γM s, WM s⟩ : TangentBundle I M)) t :=
-    (htangent.mdifferentiableAt one_ne_zero).comp t hW
+  have hVM := (htangent.mdifferentiableAt one_ne_zero).comp t hV
+  have hWM := (htangent.mdifferentiableAt one_ne_zero).comp t hW
   have h := inner_deriv_at (I := I) (n := 1) le_rfl g γM VM WM t hγM
     (chartRepAt_differentiable_of_mdifferentiableAt γM VM t hVM)
     (chartRepAt_differentiable_of_mdifferentiableAt γM WM t hWM)
@@ -633,31 +625,15 @@ theorem projectedSliceCovariantDerivative_eq_leviCivita [I.Boundaryless]
   obtain ⟨X, hXp⟩ := ContMDiffSection.exists_eq_at
     (I := 𝓘(ℝ, Fin d → ℝ)) (n := (⊤ : ℕ∞)) (F := Fin d → ℝ)
     (V := (TangentSpace 𝓘(ℝ, Fin d → ℝ) : S → Type _)) p v
-  have hTF₁ : ∀ ⦃A B : ∀ q : S, TangentSpace 𝓘(ℝ, Fin d → ℝ) q⦄ ⦃q : S⦄,
-      MDifferentiableAt 𝓘(ℝ, Fin d → ℝ) (ModelWithCorners.tangent 𝓘(ℝ, Fin d → ℝ))
-        (fun r => (⟨r, A r⟩ : TangentBundle 𝓘(ℝ, Fin d → ℝ) S)) q →
-      MDifferentiableAt 𝓘(ℝ, Fin d → ℝ) (ModelWithCorners.tangent 𝓘(ℝ, Fin d → ℝ))
-        (fun r => (⟨r, B r⟩ : TangentBundle 𝓘(ℝ, Fin d → ℝ) S)) q →
-      q ∈ (Set.univ : Set S) →
-      projectedSliceCovariantDerivative g hS B q (A q) -
-        projectedSliceCovariantDerivative g hS A q (B q) =
-          VectorField.mlieBracket 𝓘(ℝ, Fin d → ℝ) A B q := by
-    intro A B q hA hB _
-    exact projectedSliceCovariantDerivative_torsion g hS A B q hA hB
-  have hTF₂ : ∀ ⦃A B : ∀ q : S, TangentSpace 𝓘(ℝ, Fin d → ℝ) q⦄ ⦃q : S⦄,
-      MDifferentiableAt 𝓘(ℝ, Fin d → ℝ) (ModelWithCorners.tangent 𝓘(ℝ, Fin d → ℝ))
-        (fun r => (⟨r, A r⟩ : TangentBundle 𝓘(ℝ, Fin d → ℝ) S)) q →
-      MDifferentiableAt 𝓘(ℝ, Fin d → ℝ) (ModelWithCorners.tangent 𝓘(ℝ, Fin d → ℝ))
-        (fun r => (⟨r, B r⟩ : TangentBundle 𝓘(ℝ, Fin d → ℝ) S)) q →
-      q ∈ (Set.univ : Set S) →
-      (LeviCivita (I := 𝓘(ℝ, Fin d → ℝ)) (inducedSliceMetric g hS)).toFun B q (A q) -
-        (LeviCivita (I := 𝓘(ℝ, Fin d → ℝ)) (inducedSliceMetric g hS)).toFun A q (B q) =
-          VectorField.mlieBracket 𝓘(ℝ, Fin d → ℝ) A B q := by
-    intro A B q hA hB _
-    exact (CovariantDerivative.torsion_eq_zero_iff _).mp
-      (LeviCivita_torsion_eq_zero (inducedSliceMetric g hS)) hA hB
   have hloc := koszul_local_uniqueness (I := 𝓘(ℝ, Fin d → ℝ))
-    (g := inducedSliceMetric g hS) (s := Set.univ) hTF₁ hTF₂
+    (g := inducedSliceMetric g hS) (s := Set.univ)
+    (by
+      intro A B q hA hB _
+      exact projectedSliceCovariantDerivative_torsion g hS A B q hA hB)
+    (by
+      intro A B q hA hB _
+      exact (CovariantDerivative.torsion_eq_zero_iff _).mp
+        (LeviCivita_torsion_eq_zero (inducedSliceMetric g hS)) hA hB)
     (projectedSliceCovariantDerivative_isMetricCompatibleOn g hS)
     (LeviCivita_isMetricCompatible (inducedSliceMetric g hS))
     X.mdifferentiableAt hY (Set.mem_univ p)
@@ -735,7 +711,7 @@ theorem projectedSliceCovDerivAlong_difference_pairing [I.Boundaryless]
     (chartRepAt_differentiable_of_contMDiffAt γ W t hW)
   have heq := hp.unique hi
   simp only [map_sub, sub_apply]
-  linarith
+  linarith only [heq]
 
 theorem embeddedSlice_inclusion_covDerivAlong_dim_zero
     (g : SmoothRiemannianMetric I M) (hS : IsEmbeddedSlice I 0 S) :

@@ -146,9 +146,13 @@ theorem exists_lcons_merge_oriented_surfaceCarrier
                 (letI : RiemannianBundle (fun x : S => TangentSpace (𝓡 2) x) :=
                   ⟨κ.toRiemannianMetric⟩
                  IsRiemannianManifold (𝓡 2) S) := by
-  obtain ⟨φ, hφ, N, mN, cN, hMN, G, q, j, oN, hprop, hconn, hRiem, -, hpt, -, -, hdist, hcov, -,
-      -, hsecG, W, m, w, -, -, e, -, hcoord⟩ :=
+  obtain ⟨φ, hφ, N, mN, cN, hrest1⟩ :=
     exists_lcons_merge_noncompact_oriented K hK hr hv A g hmetric p o hvol hcurv hη hL hsec Φ hδ
+  obtain ⟨hMN, G, q, j, oN, hrest2⟩ := hrest1
+  obtain ⟨hprop, hconn, hRiem, -, hpt, hrest3⟩ := hrest2
+  obtain ⟨-, -, hdist, hcov, -, hrest4⟩ := hrest3
+  obtain ⟨-, hsecG, W, m, w, hrest5⟩ := hrest4
+  obtain ⟨-, -, e, -, hcoord⟩ := hrest5
   let := mN
   let := cN
   let := m
@@ -156,11 +160,15 @@ theorem exists_lcons_merge_oriented_surfaceCarrier
     ⟨G.toRiemannianMetric⟩
   have _ : IsRiemannianManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) N := hRiem
   have hsec' : ∀ (x : N) (v w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) x),
-      0 ≤ (finiteMetricReindex K hK G).sectionalCurvature x v w := fun x v w => hsecG x v w
-  obtain ⟨S, mS, cS, iS, hc, hconnS, ho, -, -, -, -, ⟨ψ, -⟩, κ, -, hsecS, hR, -⟩ :=
+      0 ≤ (finiteMetricReindex K hK G).sectionalCurvature x v w := hsecG
+  obtain ⟨S, mS, cS, iS, hc, hrest6⟩ :=
     surfaceFactor_smoothCarrier_oriented_noncompact (finiteMetricReindex K hK G)
       (two_le_reindex K hK) (finiteMetricReindex_enorm K hK G) hsec' oN e
-  exact ⟨φ, hφ, N, mN, cN, hMN, q, j, hprop, fun i => (hpt i).2, hdist, hcov, W, m, e, hcoord,
-    S, mS, cS, iS, hc, hconnS, ho, ⟨ψ⟩, κ, hsecS, hR⟩
+  obtain ⟨hconnS, ho, φS, -, -, hrest7⟩ := hrest6
+  obtain ⟨-, ⟨ψ, -⟩, κ, -, hrest8⟩ := hrest7
+  obtain ⟨hsecS, hR, -⟩ := hrest8
+  refine ⟨φ, hφ, N, mN, cN, hMN, q, j, hprop, fun i => (hpt i).2, hdist, hcov, W, m, e, hcoord,
+    ?_⟩
+  exact ⟨S, mS, cS, iS, hc, hconnS, ho, ⟨ψ⟩, κ, hsecS, hR⟩
 
 end DifferentialGeometry.CheegerGromovCompactness

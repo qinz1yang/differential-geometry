@@ -72,11 +72,15 @@ theorem bbr02_graph_doubleCusp_BBS (K : ℕ) (hK : 10 ≤ K) :
       C14StagedRequestsSTG.trivial
     exact ⟨E⟩
   refine ⟨A, hA, hE, S, hc, fun E => ?_⟩
-  obtain ⟨V, R, n₀, hR⟩ := bbr02_graph_or_separated_BBS E S
-  refine ⟨V, R, n₀, fun n hn => ?_⟩
-  rcases hR n hn with hG | -
-  · exact hG
-  · exact exists_labelledRawGraphPresentation_of_torusProduct_BBS (S.B n)
-      annulusCircleCarrierDiffeomorphTorusInterval.{0}.symm
+  refine Exists.elim (bbr02_graph_or_separated_BBS E S) ?_
+  intro V hV
+  refine Exists.elim hV ?_
+  intro R hR
+  refine Exists.elim hR ?_
+  intro n₀ htail
+  exact ⟨V, R, n₀, fun n hn =>
+    (htail n hn).elim id fun _ =>
+      exists_labelledRawGraphPresentation_of_torusProduct_BBS (S.B n)
+        annulusCircleCarrierDiffeomorphTorusInterval.{0}.symm⟩
 
 end DifferentialGeometry.Geometry.Collapse

@@ -25,9 +25,11 @@ theorem lineGraphAtlas_cover_BCF :
       ⟨mem_univ x, univ, isOpen_univ, mem_univ x, fun _ _ => mem_univ _⟩))
     (fun x hx => (hx.2 (mem_image_interior_preimage_val_iff.mpr
       ⟨mem_univ x, univ, isOpen_univ, mem_univ x, fun _ _ => mem_univ _⟩)).elim)
-  refine ⟨n, c, a, b, Nat.pos_of_ne_zero fun h0 => ?_, fun r => (hab r).1, hK⟩
-  subst h0
+  refine ⟨n, c, a, b, ?_, fun r => (hab r).1, hK⟩
   obtain ⟨y, hy, -⟩ := hK (left_mem_Icc.mpr zero_le_one)
-  simpa using interior_subset hy
+  have hy' : Subtype.val y ∈ ⋃ r, lineGraphAtlas_BCF.param (c r) '' Icc (a r) (b r) :=
+    Set.mem_preimage.mp (interior_subset hy)
+  obtain ⟨r, -⟩ := Set.mem_iUnion.mp hy'
+  exact Nat.lt_of_le_of_lt (Nat.zero_le r.val) r.isLt
 
 end DifferentialGeometry.Topology

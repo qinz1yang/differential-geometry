@@ -413,12 +413,60 @@ theorem drvResE_Cg_DC_of_DJ4_T0X
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, r₀, w, hr₀, hw, hvol, Phi, hPhi,
-    hPhiK, κU, phi, hκU, hphi, Q, a₀K, ha₀K, hHI, hδ, hscale, hbirth, hpinchK, hJ3, hT₀X,
-    hrest⟩ :=
-    h A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
+  obtain ⟨qK, hs1⟩ := h A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
       hball hdistσ hev hlt
+  obtain ⟨T₀K, hs2⟩ := hs1
+  obtain ⟨recK, hs3⟩ := hs2
+  have hsep := hs3.1
+  have hs4 := hs3.2
+  have hT₀K := hs4.1
+  have hs5 := hs4.2
+  have hcanK := hs5.1
+  have hs6 := hs5.2
+  have hacc := hs6.1
+  have hs7 := hs6.2
+  have hrad := hs7.1
+  have hs8 := hs7.2
+  have hord := hs8.1
+  have hs9 := hs8.2
+  obtain ⟨r₀, hs10⟩ := hs9
+  obtain ⟨w, hs11⟩ := hs10
+  have hr₀ := hs11.1
+  have hs12 := hs11.2
+  have hw := hs12.1
+  have hs13 := hs12.2
+  have hvol := hs13.1
+  have hs14 := hs13.2
+  obtain ⟨Phi, hs15⟩ := hs14
+  have hPhi := hs15.1
+  have hs16 := hs15.2
+  have hPhiK := hs16.1
+  have hs17 := hs16.2
+  obtain ⟨κU, hs18⟩ := hs17
+  obtain ⟨phi, hs19⟩ := hs18
+  have hκU := hs19.1
+  have hs20 := hs19.2
+  have hphi := hs20.1
+  have hs21 := hs20.2
+  obtain ⟨Q, hs22⟩ := hs21
+  obtain ⟨a₀K, hs23⟩ := hs22
+  have ha₀K := hs23.1
+  have hs24 := hs23.2
+  have hHI := hs24.1
+  have hs25 := hs24.2
+  have hδ := hs25.1
+  have hs26 := hs25.2
+  have hscale := hs26.1
+  have hs27 := hs26.2
+  have hbirth := hs27.1
+  have hs28 := hs27.2
+  have hpinchK := hs28.1
+  have hs29 := hs28.2
+  have hJ3 := hs29.1
+  have hs30 := hs29.2
+  have hT₀X := hs30.1
+  have hrest := hs30.2
   have hslabT : ∀ n (i : Fin (K n).eventCount),
       ((K n).toHistory.event i).incoming.DerivativeBoundBefore Ctime (Q n)
         (min ((K n).time i.succ) (Tn n : ℝ)) := fun n i =>
@@ -433,7 +481,9 @@ theorem drvResE_Cg_DC_of_DJ4_T0X
   have hT₀X' : ∀ᶠ n in atTop, T₀K n ≤ (σ n : ℝ) - (1 / 100 : ℝ) ^ 2 :=
     Filter.Eventually.of_forall (hT0X_of_contract_T0X (fun n => hc n) hRpos hlate hclock h1
       hroom hT₀X)
-  obtain ⟨Cst, hsurv, hext⟩ := j10Blk_of_tail_JT (Cg := Cg) (ε := ε) (C1 := C1) (C2 := C2) hC2
+  obtain ⟨Cst, hsurv, hext⟩ := j10Blk_of_tail_JT (K := K) (σ := σ) (yK := y) (R := R)
+    (Ctime := Ctime) (Cg := Cg) (ε := ε) (C1 := C1) (C2 := C2) (qK := qK) (T₀K := T₀K)
+    (recordsK := recK) (phi := phi) (Q := Q) (a₀K := a₀K) (L := L) hC2
     hcanK hacc hrad hord hT₀K (fun n i => (records (ind n) i).rescale_P6M (c n) (hc n)) hδ hphi
     hHI hscale hbirth hpinchK Tn aSeed haT hsT has pT seedTrace hslabT hclock h1 hsm hhalf hL
     hgood hRdef hRpos hRr hfinK hsep hev (a0K_pos_JT ha₀ hc ha₀K) hT₀X' hJ3
@@ -453,11 +503,59 @@ theorem drvResE_DT_Cg_DC_of_DJ4_T0X
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, r₀, w, hr₀, hw, hvol, Phi, hPhi,
-    hPhiK, κU, phi, hκU, hphi, a₀K, ha₀K, hHI, hδ, hscale, hbirth, hpinchK, hJ3, hT₀X, hrest⟩ :=
-    h A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
+  obtain ⟨qK, ds1⟩ := h A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
       hball hdistσ hev hlt
+  obtain ⟨T₀K, ds2⟩ := ds1
+  obtain ⟨recK, ds3⟩ := ds2
+  have hsep := ds3.1
+  have ds4 := ds3.2
+  have hT₀K := ds4.1
+  have ds5 := ds4.2
+  have hcanK := ds5.1
+  have ds6 := ds5.2
+  have hacc := ds6.1
+  have ds7 := ds6.2
+  have hrad := ds7.1
+  have ds8 := ds7.2
+  have hord := ds8.1
+  have ds9 := ds8.2
+  obtain ⟨r₀, ds10⟩ := ds9
+  obtain ⟨w, ds11⟩ := ds10
+  have hr₀ := ds11.1
+  have ds12 := ds11.2
+  have hw := ds12.1
+  have ds13 := ds12.2
+  have hvol := ds13.1
+  have ds14 := ds13.2
+  obtain ⟨Phi, ds15⟩ := ds14
+  have hPhi := ds15.1
+  have ds16 := ds15.2
+  have hPhiK := ds16.1
+  have ds17 := ds16.2
+  obtain ⟨κU, ds18⟩ := ds17
+  obtain ⟨phi, ds19⟩ := ds18
+  have hκU := ds19.1
+  have ds20 := ds19.2
+  have hphi := ds20.1
+  have ds21 := ds20.2
+  obtain ⟨a₀K, ds22⟩ := ds21
+  have ha₀K := ds22.1
+  have ds23 := ds22.2
+  have hHI := ds23.1
+  have ds24 := ds23.2
+  have hδ := ds24.1
+  have ds25 := ds24.2
+  have hscale := ds25.1
+  have ds26 := ds25.2
+  have hbirth := ds26.1
+  have ds27 := ds26.2
+  have hpinchK := ds27.1
+  have ds28 := ds27.2
+  have hJ3 := ds28.1
+  have ds29 := ds28.2
+  have hT₀X := ds29.1
+  have hrest := ds29.2
   obtain ⟨hslab0, -⟩ := GC.LongTime.Ch11.hkernelDtT_of_supply_P6KT hder le_rfl hanti
     q.neckRadius_pos ind c hc (fun n => (q.neckRadius (c n * (Tn n : ℝ)) ^ 2)⁻¹)
     (fun n => c n * (Tn n : ℝ)) (fun _ => le_rfl)
@@ -483,7 +581,9 @@ theorem drvResE_DT_Cg_DC_of_DJ4_T0X
   have hT₀X' : ∀ᶠ n in atTop, T₀K n ≤ (σ n : ℝ) - (1 / 100 : ℝ) ^ 2 :=
     Filter.Eventually.of_forall (hT0X_of_contract_T0X (fun n => hc n) hRpos hlate hclock h1
       hroom hT₀X)
-  obtain ⟨Cst, hsurv, hext⟩ := j10Blk_of_tail_JT (Cg := Cg) (ε := ε) (C1 := C1) (C2 := C2) hC2
+  obtain ⟨Cst, hsurv, hext⟩ := j10Blk_of_tail_JT (K := K) (σ := σ) (yK := y) (R := R)
+    (Ctime := Ctime) (Cg := Cg) (ε := ε) (C1 := C1) (C2 := C2) (qK := qK) (T₀K := T₀K)
+    (recordsK := recK) (phi := phi) (a₀K := a₀K) (L := L) hC2
     hcanK hacc hrad hord hT₀K (fun n i => (records (ind n) i).rescale_P6M (c n) (hc n)) hδ hphi
     hHI hscale hbirth hpinchK Tn aSeed haT hsT has pT seedTrace hslabT hclock h1 hsm hhalf hL
     hgood hRdef hRpos hRr hfinK hsep hev (a0K_pos_JT ha₀ hc ha₀K) hT₀X' hJ3

@@ -56,7 +56,8 @@ theorem perDist_le_half_OFT {c : ℝ} (hc : 0 < c) (u : ℝ) : perDist_OFT c u �
   have e1 : u - c * (round (u / c) : ℝ) = c * (u / c - (round (u / c) : ℝ)) := by
     field_simp
   rw [perDist_OFT, e1, abs_mul, abs_of_pos hc]
-  nlinarith
+  have hmul := mul_le_mul_of_nonneg_left h hc.le
+  linarith only [hmul]
 
 theorem perDist_lipschitz_OFT {c : ℝ} (hc : 0 < c) (u v : ℝ) :
     |perDist_OFT c u - perDist_OFT c v| ≤ |u - v| := by
@@ -69,7 +70,7 @@ theorem perDist_lipschitz_OFT {c : ℝ} (hc : 0 < c) (u v : ℝ) :
       rw [e]
       exact this
     unfold perDist_OFT at this ⊢
-    linarith
+    linarith only [this, h']
   have h2 : perDist_OFT c v ≤ |u - v| + perDist_OFT c u := by
     have := perDist_le_OFT hc v (round (u / c))
     have h' : |v - (round (u / c) : ℝ) * c| ≤ |v - u| + |u - c * (round (u / c) : ℝ)| := by
@@ -80,9 +81,9 @@ theorem perDist_lipschitz_OFT {c : ℝ} (hc : 0 < c) (u v : ℝ) :
       exact this
     rw [abs_sub_comm v u] at h'
     unfold perDist_OFT at this ⊢
-    linarith
+    linarith only [this, h']
   rw [abs_sub_le_iff]
-  constructor <;> linarith
+  constructor <;> linarith only [h1, h2]
 
 /-- Invariance under `u ↦ s u + n c`, `s = ±1`. -/
 theorem perDist_shift_OFT {c : ℝ} (hc : 0 < c) (u : ℝ) (s : ℝ) (hs : s * s = 1)
@@ -99,7 +100,9 @@ theorem perDist_shift_OFT {c : ℝ} (hc : 0 < c) (u : ℝ) (s : ℝ) (hs : s * s
             have := perDist_le_OFT hc (1 * u + (n : ℝ) * c) (round (u / c) + n)
             push_cast at this
             exact this
-        _ = |u - c * (round (u / c) : ℝ)| := by ring_nf
+        _ = |u - c * (round (u / c) : ℝ)| := by
+            rw [show 1 * u + (n : ℝ) * c - ((round (u / c) : ℝ) + n) * c =
+              u - c * (round (u / c) : ℝ) by ring]
     · unfold perDist_OFT
       calc |s * u + (n : ℝ) * c - c * (round ((s * u + (n : ℝ) * c) / c) : ℝ)|
           ≤ |s * u + (n : ℝ) * c - ((-round (u / c) + n : ℤ) : ℝ) * c| :=
@@ -127,7 +130,8 @@ theorem perDist_shift_OFT {c : ℝ} (hc : 0 < c) (u : ℝ) (s : ℝ) (hs : s * s
           _ = perDist_OFT c z := by
               rw [h, perDist_OFT]
               push_cast
-              ring_nf
+              rw [show 1 * z + (k : ℝ) * c - ((round (z / c) : ℝ) + k) * c =
+                z - c * (round (z / c) : ℝ) by ring]
       · calc perDist_OFT c (s * z + (k : ℝ) * c)
             ≤ |s * z + (k : ℝ) * c - ((-round (z / c) + k : ℤ) : ℝ) * c| :=
               perDist_le_OFT hc _ _
@@ -184,7 +188,8 @@ theorem collapsed_le_norm_sub_smul_OFT (P : KleinPeriods_OFT) (u v : E3) (g : Kl
     rw [← sq_abs (perDist_OFT P.b (u 1) - perDist_OFT P.b (v 1)),
       ← sq_abs (u 1 - ((kSign_OFT g.k : ℝ) * v 1 + (g.n : ℝ) * P.b))]
     exact pow_le_pow_left₀ (abs_nonneg _) h1 2
-  nlinarith [sq_nonneg (u 2 - (v 2 + (g.k : ℝ) * (P.L / 2)))]
+  have hC : (0 : ℝ) ≤ (u 2 - (v 2 + (g.k : ℝ) * (P.L / 2))) ^ 2 := sq_nonneg _
+  linarith only [s0, s1, hC]
 
 /-- **Lower bound of the carrier distance by the collapsed distance.** -/
 theorem le_dist_kleinPi_collapsed_OFT (P : KleinPeriods_OFT) (u v : E3) :
@@ -238,7 +243,8 @@ theorem exists_smul_norm_le_collapsed_OFT (P : KleinPeriods_OFT) (u v : E3) :
       field_simp
       ring
     rw [e, abs_mul, abs_of_pos hL]
-    nlinarith
+    have hmul := mul_le_mul_of_nonneg_left h hL.le
+    linarith only [hmul]
   set m : ℤ := round ((u 0 - v 0) / P.a)
   refine ⟨⟨m, n, k₀ + 2 * j⟩, ?_⟩
   rw [← Real.sqrt_sq (norm_nonneg _), norm_sq_three_OFT]
@@ -258,7 +264,7 @@ theorem exists_smul_norm_le_collapsed_OFT (P : KleinPeriods_OFT) (u v : E3) :
   have s2 : (u 2 - (v 2 + ((k₀ + 2 * j : ℤ) : ℝ) * (P.L / 2))) ^ 2 ≤ (P.L / 2) ^ 2 := by
     rw [← sq_abs]
     exact pow_le_pow_left₀ (abs_nonneg _) hj 2
-  linarith
+  linarith only [s0, s1, s2]
 
 /-- **Upper bound of the carrier distance by the collapsed distance plus the fibre.** -/
 theorem dist_kleinPi_le_collapsed_OFT (P : KleinPeriods_OFT) (u v : E3) :
@@ -276,10 +282,12 @@ theorem abs_dist_kleinPi_sub_collapsed_le_OFT (P : KleinPeriods_OFT) (u v : E3) 
   have hup := dist_kleinPi_le_collapsed_OFT P u v
   have hL := half_pos P.L_pos
   set A := perDist_OFT P.a (u 0 - v 0) ^ 2 + (perDist_OFT P.b (u 1) - perDist_OFT P.b (v 1)) ^ 2
-  have hA : 0 ≤ A := by positivity
+  have hA : 0 ≤ A := add_nonneg (sq_nonneg _) (sq_nonneg _)
   have hsq : Real.sqrt (A + (P.L / 2) ^ 2) ≤ Real.sqrt A + P.L / 2 := by
-    rw [Real.sqrt_le_left (by positivity)]
-    nlinarith [Real.sq_sqrt hA, Real.sqrt_nonneg A]
+    rw [Real.sqrt_le_left (add_nonneg (Real.sqrt_nonneg A) hL.le)]
+    have hsqr : Real.sqrt A ^ 2 = A := Real.sq_sqrt hA
+    have hprod : (0 : ℝ) ≤ Real.sqrt A * (P.L / 2) := mul_nonneg (Real.sqrt_nonneg A) hL.le
+    nlinarith only [hsqr, hprod]
   rw [abs_le]
   constructor <;> linarith
 
@@ -288,7 +296,9 @@ theorem abs_perDist_sub_le_dist_OFT (P : KleinPeriods_OFT) (u v : E3) :
     |perDist_OFT P.b (u 1) - perDist_OFT P.b (v 1)| ≤ dist (kleinPi_OFT P u) (kleinPi_OFT P v) := by
   refine le_trans ?_ (le_dist_kleinPi_collapsed_OFT P u v)
   rw [← Real.sqrt_sq_eq_abs]
-  exact Real.sqrt_le_sqrt (by nlinarith [sq_nonneg (perDist_OFT P.a (u 0 - v 0))])
+  apply Real.sqrt_le_sqrt
+  have hp : (0 : ℝ) ≤ perDist_OFT P.a (u 0 - v 0) ^ 2 := sq_nonneg _
+  linarith only [hp]
 
 /-- **Closed example** on `S¹_1 × K_{1,1}`: the points `π(0, 0, 0)` (on a reflection line) and
 `π(0, 1/4, 0)` (strip coordinate `1/4`) are at distance at least `1/4` and at most

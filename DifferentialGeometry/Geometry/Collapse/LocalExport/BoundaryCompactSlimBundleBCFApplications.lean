@@ -47,7 +47,8 @@ theorem BoundaryActualDecomposition.slim_piece_bundle_BCF (dec : BoundaryActualD
         dec.bases.fibre 2 y ∧
       C.stageMap 2 '' dec.slim.piece = dec.slim.K₃ ∩ dec.bases.slimBaseDomain_BIF dec.zero ∧
       IsCompact dec.slim.piece :=
-  ⟨dec.slim.piece_eq_iUnion_fibre_BCF, dec.slim.stageMap_image_piece_BCF,
-    dec.slim.isCompact_piece_BCF⟩
+  ⟨dec.slim.piece_eq_iUnion_fibre_BCF (Bs := dec.bases) (ZC := dec.zero),
+    dec.slim.stageMap_image_piece_BCF (Bs := dec.bases) (ZC := dec.zero),
+    dec.slim.isCompact_piece_BCF (Bs := dec.bases) (ZC := dec.zero)⟩
 
 end DifferentialGeometry.Geometry.Collapse

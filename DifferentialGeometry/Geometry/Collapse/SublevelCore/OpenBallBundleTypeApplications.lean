@@ -100,8 +100,6 @@ theorem eventually_open_ball_soul_normal_type {m : ℕ} (hdim : Module.finrank �
               (normalBundleFiber g S)) ∞,
           Ψ.source = Metric.ball (j i n) ρ ∧ Ψ.target = univ := by
   intro hS _ a _ _ _ e he hT₀
-  let _ := embeddedSlice_isManifold hS
-  let _ := normalBundle_isContMDiff g hNorm hconvS hB
   let _ := normalBundle_isContMDiffRiemannianBundle g hNorm hconvS hB
   have : CompactSpace S := isCompact_iff_compactSpace.mp hScomp
   obtain ⟨-, -, -, hdu⟩ :=

@@ -63,6 +63,13 @@ universe u
 private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
   borel P.Carrier
 
+/-- Local smoothness helper for this module: the use sites below ask for
+`IsManifold ThreeModel 1 _`, which is otherwise only reached through the
+`minSmoothness` instance chain.  `Prop`-valued and derives nothing new. -/
+private local instance isManifold_one_of_infty {X : Type*} [TopologicalSpace X]
+    [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] : IsManifold ThreeModel 1 X :=
+  IsManifold.of_le (n := ∞) (by decide)
+
 private theorem strong_seed_traced_region
     (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     (p : (H.stageAt t).Carrier) (r : ℝ)
@@ -334,9 +341,12 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
         (H.regularizedStageEnd t.val v j.val)) (z : (H.stage j.val).Carrier) :
       -(3 / a₀) ≤ metricScalarAt (H.stageMetric j.val (t.val - w ^ 2)) z :=
     hfloor j.val _ (H.mapsTo_regularizedStage_Ioo t.val 0 v j.val hw) z
-  obtain ⟨_, _, _, _, alpha, hAlpha, hAlpha0, hAlphab, hAlphaNodes, hAlphaAction⟩ := hActionHalf
-  obtain ⟨a0, ha0t, ha0, V, hV, f, hf, hinj, hcross, hlast, S, hS, hmetric, hRm⟩ :=
+  obtain ⟨_, _, _, _, alpha, hAlpha, hAlphaTail1⟩ := hActionHalf
+  obtain ⟨hAlpha0, hAlphab, hAlphaNodes, hAlphaAction⟩ := hAlphaTail1
+  obtain ⟨a0, ha0t, ha0, V, hV, f, hFlowTail1⟩ :=
     H.exists_common_flow_of_isTracedRegion t p (strong_seed_traced_region H t p r hseed)
+  obtain ⟨hf, hinj, hcross, hlast, hFlowTail2⟩ := hFlowTail1
+  obtain ⟨S, hS, hmetric, hRm⟩ := hFlowTail2
   have ha0eq : a0 = aSeed := Subtype.ext (ha0.trans hSeedClock.symm)
   subst a0
   let : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -574,14 +584,16 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
     first middle hfm (B := 3 / a₀)
     (fun j w hw z => hfloor j.val _ (H.mapsTo_regularizedStage_Ioo t.val b v j.val hw) z)
     qHalf y hC1Value
-  obtain ⟨_, _, _, _, beta, hBeta, hBetab, hBetav, hBetaNodes, hBetaAction⟩ := hACValue
-  obtain ⟨gamma, hGamma, hGamma0, hGammav, hGammaNodes, hGammaAction,
-      hPrefixEq, hConnectorEq⟩ :=
+  obtain ⟨_, _, _, _, beta, hBeta, hBetaTail1⟩ := hACValue
+  obtain ⟨hBetab, hBetav, hBetaNodes, hBetaAction⟩ := hBetaTail1
+  obtain ⟨gamma, hGamma, hGamma0, hGammaTail1⟩ :=
     exists_closed_stage_action_splice_preserving_prefix H first middle last hfm hml
       t.val (3 / a₀) 0 b v actionHalf (lRegularizedAction S t.val betaV b v)
       (le_refl 0) hb.le hbv.le hupperIcc hmiddle hlower hscalarClock
       alpha beta hAlpha hBeta (hAlphab.trans hBetab.symm)
       hAlphaNodes hBetaNodes hAlphaAction hBetaAction
+  obtain ⟨hGammav, hGammaNodes, hGammaAction, hGammaTail2⟩ := hGammaTail1
+  obtain ⟨hPrefixEq, hConnectorEq⟩ := hGammaTail2
   have hFullValue : ((actionHalf + lRegularizedAction S t.val betaV b v : ℝ) : WithTop ℝ) ∈
       H.regularizedActionValues first last hle t.val (3 / a₀) 0 v x y :=
     ⟨le_refl 0, hv.le, hupperIcc, hlower, gamma, hGamma,
@@ -601,9 +613,10 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
   have hfiniteC1 : H.regularizedC1Cost first last hle t.val 0 v x y ≠ ⊤ := by
     rw [← hcost]
     exact hfinite
-  obtain ⟨minimizer, hC1, hInt, hx, hyEnd, hNodes, hSumC1⟩ :=
+  obtain ⟨minimizer, hC1, hInt, hMinTail1⟩ :=
     H.exists_regularizedC1Cost_minimizer_of_ne_top first last hle
       t.val (3 / a₀) 0 v hupper hscalarClock x y hfiniteC1
+  obtain ⟨hx, hyEnd, hNodes, hSumC1⟩ := hMinTail1
   have hAC (j : H.StageInterval first last) :
       Manifold.absolutelyContinuousOnInterval ThreeModel (minimizer j)
         (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val) :=
@@ -627,8 +640,8 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
           (Real.sqrt (t.val - H.time i.succ)))
         (minimizer ⟨i.succ, hfi.trans i.castSucc_le_succ, hil⟩
           (Real.sqrt (t.val - H.time i.succ))) := by
-    obtain ⟨hE, hrTerm, hqDeriv, hρ, hvE, hball, hδnode, hρnode, hlater, hderiv, hraw⟩ :=
-      hdata i hfi hil
+    obtain ⟨hE, hrTerm, hqDeriv, hρ, hvE, hball, hDataTail1⟩ := hdata i hfi hil
+    obtain ⟨hδnode, hρnode, hlater, hderiv, hraw⟩ := hDataTail1
     have hsmallAction : (∑ j : H.StageInterval first last,
         H.stageRegularizedAction j.val t.val (minimizer j)
           (H.regularizedStageStart t.val 0 j.val)
@@ -640,7 +653,8 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
     obtain ⟨bcap, z, hcap⟩ :=
       ((H.event i).regularCrossing_or_cap_of_admissible_node
         (records i).old_eq_retained (hNodes i hfi hil)).resolve_left hbad
-    obtain ⟨Dbig, ζ, m, Scap, hRadius, hm, hζ, hcanonical, hscaleEq⟩ := hraw bcap
+    obtain ⟨Dbig, ζ, m, Scap, hRawTail1⟩ := hraw bcap
+    obtain ⟨hRadius, hm, hζ, hcanonical, hscaleEq⟩ := hRawTail1
     have hpoint : minimizer ⟨i.succ, hfi.trans i.castSucc_le_succ, hil⟩
         (Real.sqrt (t.val - H.time i.succ)) = Scap.inclusion (Scap.witness.cap z) :=
       Sum.inl_injective (hcap.symm.trans (Scap.cap_eq z))
@@ -651,7 +665,8 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
         exact not_lt.mp hn)
       exact (not_le_of_gt (hfi.trans_lt i.castSucc_lt_succ)) hi
     have hcanonicalCopy := hcanonical
-    obtain ⟨_, _, _, _, _, _, _, hcapWindow⟩ := hcanonicalCopy
+    obtain ⟨_, _, _, _, _, _, hCanonicalTail1⟩ := hcanonicalCopy
+    obtain ⟨_, hcapWindow⟩ := hCanonicalTail1
     obtain ⟨xPast, hxPast, hwindowPoint⟩ := hcapWindow z
     exact hWindow (nodeA i) (nodeE i) (nodeR i) (nodeQ i) (nodeRho i)
       hE hrTerm hqDeriv hρ H parameters records hfixed hscalar t first hle v hv.le hvE hlower

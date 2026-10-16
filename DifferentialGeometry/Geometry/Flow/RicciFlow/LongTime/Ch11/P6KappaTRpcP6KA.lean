@@ -239,8 +239,8 @@ theorem hfpL_of_gate_pc_P6KA {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro p' q hq hcross
   have hRk := hRpos k
   have haσ : (aSeed k : ℝ) < σ k := by
-    have := div_pos one_pos hRk
-    linarith
+    have hdiv : 0 < 1 / R k := div_pos one_pos hRk
+    linarith only [hdiv, haSk]
   have hσs : (σ k : ℝ) = (Kh k).time (i k).succ := hi k
   have hcs : (Kh k).time (i k).castSucc < (Kh k).time (i k).succ :=
     (Kh k).time_strictMono Fin.castSucc_lt_succ
@@ -248,7 +248,7 @@ theorem hfpL_of_gate_pc_P6KA {P : OrientedThreeStage.{u}} {g : P.Metric}
   have h1 : (Kh k).activeStage (aSeed k) ≤ (i k).castSucc :=
     (Kh k).activeStage_le_castSucc_P6HE (i k) (aSeed k) (by rw [← hσs]; exact haσ)
   have h2 : (i k).castSucc ≤ (Kh k).activeStage (Tn k) :=
-    (Kh k).le_activeStage (Tn k) (i k).castSucc (by rw [← hσs] at hcs; linarith)
+    (Kh k).le_activeStage (Tn k) (i k).castSucc (by rw [← hσs] at hcs; linarith only [hcs, hσT])
   have hsR : r ≤ Real.sqrt (R k) := by
     have h := Real.sqrt_le_sqrt hRr2
     rwa [Real.sqrt_sq hr.le] at h
@@ -289,9 +289,9 @@ theorem hfpL_of_gate_pc_P6KA {P : OrientedThreeStage.{u}} {g : P.Metric}
         refine hd.trans (add_le_add (htri.trans (add_le_add (hmt.trans ?_) hz')) le_rfl)
         exact add_le_add hdσ' le_rfl
     _ = ENNReal.ofReal ((Aseed + 3) * 1 + 1 + 1 + 1) := by
-        rw [ENNReal.ofReal_add, ENNReal.ofReal_add, ENNReal.ofReal_add] <;> linarith
+        rw [ENNReal.ofReal_add, ENNReal.ofReal_add, ENNReal.ofReal_add] <;> linarith only [hAs]
     _ < ENNReal.ofReal ((Aseed + 7) * 1) :=
-        (ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr (by linarith)
+        (ENNReal.ofReal_lt_ofReal_iff (by linarith only [hAs])).mpr (by linarith only [])
 
 /-- **FOOT4 G2 的逐中心孪生（`_P6KA`，PROVED）**：`hkappaL_of_fresh_P6F4` 逐字，`hfpL` binder 与结论的
 `∀ᶠ t ↑ σ` 内插入当前中心 / 当前 `(T, r)` 的 traced-region 前提。 -/
@@ -444,35 +444,36 @@ theorem hkappaL_of_fresh_pc_P6KA {P : OrientedThreeStage.{u}} {g : P.Metric}
     filter_upwards [eventually_ge_atTop ⌈Tf⌉₊] with k hk
     have h1 := hTc k
     have h2 : (⌈Tf⌉₊ : ℝ) ≤ k := by exact_mod_cast hk
-    linarith [Nat.le_ceil Tf]
+    linarith only [h1, h2, Nat.le_ceil Tf]
   filter_upwards [hfp, hTf, hTnS (2 * T) (by positivity)] with k hfk hTfk hwk
   intro p' q hq hcross
   have hRk := hRpos k
   have hTR : 0 < T / R k := div_pos hT hRk
   filter_upwards [hfk p' q hq hcross,
-    Ioo_mem_nhdsLT (show (Kh k).time (i k).succ - T / R k < (Kh k).time (i k).succ by linarith)]
+    Ioo_mem_nhdsLT (show (Kh k).time (i k).succ - T / R k < (Kh k).time (i k).succ by
+      linarith only [hTR])]
     with t ht htI
   intro hTRt τ hτ1 hτ2 hτ3 hτ4 z hz zz hzz b hb0 hbρ hctrl
   have hσs : (σ k : ℝ) = (Kh k).time (i k).succ := hi k
   have hσT : (σ k : ℝ) ≤ Tn k := Subtype.coe_le_coe.mpr (hsT k)
   have h2T : 2 * T / R k = T / R k + T / R k := by ring
   have hτw : (Tn k : ℝ) - 1 ^ 2 / 2 ≤ τ := by
-    have := htI.1
-    linarith
-  have hτT : (τ : ℝ) ≤ Tn k := by linarith [htI.2]
-  have hav : aSeed k ≤ τ := Subtype.coe_le_coe.mp (by rw [hclock k]; linarith)
+    have ht1 := htI.1
+    linarith only [hwk, hσs, ht1, hτ1, h2T]
+  have hτT : (τ : ℝ) ≤ Tn k := by linarith only [hτ2, htI.2, hσs, hσT]
+  have hav : aSeed k ≤ τ := Subtype.coe_le_coe.mp (by rw [hclock k]; linarith only [hτw])
   have hvt : τ ≤ Tn k := Subtype.coe_le_coe.mp hτT
   have hTn' : Tf / c k ≤ (Tn k : ℝ) := by
     rw [div_le_iff₀ (hc k)]
-    linarith [mul_comm (c k) (Tn k : ℝ)]
+    linarith only [hTfk, mul_comm (c k) (Tn k : ℝ)]
   have hvolA : ENNReal.ofReal ((Aseed + 7)⁻¹ * 1 ^ 3) ≤
       ballVolume ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k)) (pT k) 1 := by
     refine le_trans (ENNReal.ofReal_le_ofReal ?_) (hvol k)
-    have : (Aseed + 7)⁻¹ ≤ Aseed⁻¹ := inv_anti₀ hAs (by linarith)
+    have : (Aseed + 7)⁻¹ ≤ Aseed⁻¹ := inv_anti₀ hAs (by linarith only [hAs])
     simpa using this
-  have hK := hsupK ind c hc k (Tn k) (pT k) 1 hTn' (by linarith [hTn2 k]) (hsm k) hvolA
+  have hK := hsupK ind c hc k (Tn k) (pT k) 1 hTn' (by linarith only [hTn2 k]) (hsm k) hvolA
     (hnrS k) (aSeed k) (haT k) (hclock k) (seedTrace k) τ hav hvt hτw zz
-    (ht hTRt τ hτ1 hτ2 hτ3 hτ4 z hz zz hzz hav hvt) b hb0.le (by linarith) hctrl
+    (ht hTRt τ hτ1 hτ2 hτ3 hτ4 z hz zz hzz hav hvt) b hb0.le (by linarith only [hbρ]) hctrl
   rw [ENNReal.ofReal_mul hκ.le, ENNReal.ofReal_pow hb0.le] at hK
   exact hK
 
@@ -614,9 +615,10 @@ theorem hfpL_of_TRpc_P6KA :
   refine ⟨ε₀, hε₀, ?_⟩
   intro P g F ε C1 C2 Ctime qp Ktr Aseed nr q η₁ C1₁ C2₁ hAs hε hε' hCs1 hCs2 hP5L hδq hcan₁
     hηε hC1 hC2 hC2one hDm hacc hm hδlim hK hfamT
-  have hdi := hDL hC2one hDm hacc hm hδlim hK hfamT
-  refine hfpL_of_gate_pc_P6KA hAs
-    (hmargin_of_supplies_P6F2 F hε hε' hCs1 hCs2 hP5L hδq hcan₁ hηε hC1 hC2) ?_
+  have hdi := @hDL P g F ε C1 C2 Ctime qp Ktr hC2one hDm hacc hm hδlim hK hfamT
+  refine @hfpL_of_gate_pc_P6KA.{u} P g F ε C1 C2 Ctime Aseed nr Ktr hAs
+    (@hmargin_of_supplies_P6F2.{u} P g F ε C1 C2 Ctime q η₁ C1₁ C2₁ hε hε' hCs1 hCs2 hP5L
+      hδq hcan₁ hηε hC1 hC2) ?_
   intro T r hT hr ind c hc Kh Tn pT hTc aSeed haT hclock hone hsm _hvol _hTn2 _hnrS seedTrace σ y
     R hsT has L hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii _hdσ i hi
   exact hdi T r hT hr ind c hc Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y R hsT has L
@@ -767,7 +769,7 @@ theorem hkappaL_of_fresh_TRpc_P6KA :
   intro P g F ε C1 C2 Ctime qp Ktr Aseed nr q η₁ C1₁ C2₁ κ Tf hκ hsup hAs hε hε' hCs1 hCs2 hP5L
     hδq hcan₁ hηε hC1 hC2 hC2one hDm hacc hm hδlim hK hfamT
   exact @hkappaL_of_fresh_pc_P6KA.{u} P g F ε C1 C2 Ctime Aseed nr κ Tf Ktr hAs hκ
-    (GC.LongTime.Ch11.fresh_rescale_adapter_P6JA hsup)
+    (@GC.LongTime.Ch11.fresh_rescale_adapter_P6JA.{u} P g F nr (Aseed + 7) κ Tf hsup)
     (@hfp P g F ε C1 C2 Ctime qp Ktr Aseed nr q η₁ C1₁ C2₁ hAs hε hε' hCs1 hCs2 hP5L
       hδq hcan₁ hηε hC1 hC2 hC2one hDm hacc hm hδlim hK hfamT)
 
@@ -914,8 +916,8 @@ example :
   refine ⟨ε₀, hε₀, ?_⟩
   intro P g F ε C1 C2 Ctime qp Aseed nr q η₁ C1₁ C2₁ κ Tf K₀ hK₀ hκ hsup hAs hε hε' hCs1 hCs2 hP5L
     hδq hcan₁ hηε hC1 hC2 hC2one hDm hacc hm hδlim hfamT
-  exact h (Ktr := fun _ _ => K₀) hκ hsup hAs hε hε' hCs1 hCs2 hP5L hδq hcan₁ hηε hC1 hC2 hC2one
-    hDm hacc hm hδlim (fun _ _ => hK₀) hfamT
+  exact @h P g F ε C1 C2 Ctime qp (fun _ _ => K₀) Aseed nr q η₁ C1₁ C2₁ κ Tf hκ hsup hAs hε hε'
+    hCs1 hCs2 hP5L hδq hcan₁ hηε hC1 hC2 hC2one hDm hacc hm hδlim (fun _ _ => hK₀) hfamT
 
 /-- **consumer（`_P6KA`，PROVED）**：逐中心 κ（`hpc`，例如 `hkappaL_of_fresh_TRpc_P6KA` 的输出）+ 完整 hTR
 ⇒ FOOT4 `hkappaL^G` 原形：traced region 前提由 hTR 在同一 `(T, r)` 逐点付清。逐中心形严格更弱。 -/
@@ -1100,11 +1102,10 @@ theorem hkappaL_of_pc_of_TR_P6KA {P : OrientedThreeStage.{u}} {g : P.Metric}
                     (riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage τ) τ) zz b) := by
   intro T r hT hr ind c hc Kh Tn pT hTc aSeed haT hclock hone hsm hvol hTn2 hnrS seedTrace σ y R
     hsT has L hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii hdσ i hi
-  refine Exists.imp (fun _ρ => And.imp_right (fun hev => ?_))
-    (hpc T r hT hr ind c hc Tn pT hTc aSeed haT hclock hone hsm hvol hTn2
-      hnrS seedTrace σ y R hsT has L hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii hdσ i hi)
-  exact (hev.and (hTR T r hT hr ind c hc Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y
+  obtain ⟨ρ, hρt, hρm⟩ := hpc T r hT hr ind c hc Tn pT hTc aSeed haT hclock hone hsm hvol hTn2
+    hnrS seedTrace σ y R hsT has L hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii hdσ i hi
+  exact ⟨ρ, hρt, (hρm.and (hTR T r hT hr ind c hc Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y
     R hsT has L hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii i hi)).mono
-    fun _ h p' q hq hcross => (h.2 p' q hq hcross).mp (h.1 p' q hq hcross)
+    fun _ h p' q hq hcross => (h.2 p' q hq hcross).mp (h.1 p' q hq hcross)⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

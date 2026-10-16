@@ -17,8 +17,8 @@ private theorem norm_toFunL2_le_of_initial_zero (hT : 0 ≤ T)
     intro t ht
     simpa only [timeH1.trace0_apply, timeH1.timeDeriv_apply, hu, norm_zero, zero_add] using
       u.norm_toFun_le ht
-  have h := norm_ofContinuousOn_le_of_bound u.continuousOn_toFun hb
-  simpa only [timeH1.toFunL2, ← mul_assoc, Real.mul_self_sqrt hT] using h
+  simpa only [timeH1.toFunL2, ← mul_assoc, Real.mul_self_sqrt hT] using
+    norm_ofContinuousOn_le_of_bound u.continuousOn_toFun hb
 
 theorem timeL2.eq_zero_of_coercive_mass_dual
     (hT : 0 ≤ T) (J : V →L[ℝ] H) (hJ : Function.Injective J)
@@ -74,10 +74,8 @@ theorem timeL2.eq_zero_of_coercive_mass_dual
     rw [← integral_const_mul]
     apply integral_congr_ae
     filter_upwards [hQd] with t ht
-    change Q.deriv t = 2 * A (U.toFun t) (u t)
-    rw [ht]
-    change A (u t) (U.toFun t) + A (U.toFun t) (u t) = _
-    rw [hAsym]
+    rw [ht, hAsym]
+    change A (U.toFun t) (u t) + A (U.toFun t) (u t) = 2 * A (U.toFun t) (u t)
     ring
   have hAenergy : 2 * (∫ t, A (U.toFun t) (u t) ∂timeMeasure T) =
       A (U.toFun T) (U.toFun T) := by
@@ -105,8 +103,6 @@ theorem timeL2.eq_zero_of_coercive_mass_dual
     apply Lp.norm_le_mul_norm_of_ae_le_mul
     filter_upwards [hr, hJu] with t ht hJt
     simpa only [hJt] using ht
-  have hpnorm : ‖P.toFunL2‖ ≤ T * ‖r‖ :=
-    norm_toFunL2_le_of_initial_zero hT P rfl
   have hcross : (∫ t, inner ℝ (P.toFun t) (J (u t)) ∂timeMeasure T) ≤
       L * T * ‖Ju‖ ^ 2 := by
     have heq : (∫ t, inner ℝ (P.toFun t) (J (u t)) ∂timeMeasure T) =
@@ -122,7 +118,8 @@ theorem timeL2.eq_zero_of_coercive_mass_dual
       inner ℝ P.toFunL2 Ju ≤ ‖P.toFunL2‖ * ‖Ju‖ := real_inner_le_norm _ _
       _ ≤ (T * (L * ‖Ju‖)) * ‖Ju‖ :=
         mul_le_mul_of_nonneg_right
-          (hpnorm.trans (mul_le_mul_of_nonneg_left hrnorm hT)) (norm_nonneg _)
+          ((norm_toFunL2_le_of_initial_zero hT P rfl).trans
+            (mul_le_mul_of_nonneg_left hrnorm hT)) (norm_nonneg _)
       _ = L * T * ‖Ju‖ ^ 2 := by ring
   have hmassint : c * ‖Ju‖ ^ 2 ≤ ∫ t, D.toFun t (u t) ∂timeMeasure T := by
     have hi := integral_mono_ae ((J.comp_memLp' (Lp.memLp u)).norm.integrable_sq.const_mul c)
@@ -134,10 +131,9 @@ theorem timeL2.eq_zero_of_coercive_mass_dual
     simp only [Function.comp_apply] at hi
     rwa [hn] at hi
   have hJunorm : ‖Ju‖ = 0 := by
-    have hb := hmassint.trans (henergy.trans hcross)
     by_contra hn
-    have hp : 0 < ‖Ju‖ := lt_of_le_of_ne (norm_nonneg _) (Ne.symm hn)
-    exact (not_le.mpr hsmall) (le_of_mul_le_mul_right hb (sq_pos_of_pos hp))
+    exact (not_le.mpr hsmall) (le_of_mul_le_mul_right (hmassint.trans (henergy.trans hcross))
+      (sq_pos_of_pos (lt_of_le_of_ne (norm_nonneg _) (Ne.symm hn))))
   have hJuzero : Ju = 0 := norm_eq_zero.mp hJunorm
   apply Lp.ext
   filter_upwards [hJu, Lp.coeFn_zero (E := H) (p := 2) (μ := timeMeasure T),

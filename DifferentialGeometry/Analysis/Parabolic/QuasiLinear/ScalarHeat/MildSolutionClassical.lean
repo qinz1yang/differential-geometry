@@ -67,7 +67,7 @@ theorem scalarQuasilinearMildSolution_eq_mildSolution
         heatSemigroup (I := I) (M := M) g 0 (e v) := by
     intro v
     rw [heatSemigroupHsExt_zero (I := I) (M := M) g 0]
-    simp [heatSemigroup_zero]
+    simp only [ContinuousLinearMap.id_apply, heatSemigroup_zero]
   have hpoint : Set.EqOn
       (fun τ : ℝ => e (heatSemigroupHsExt (I := I) (M := M) g 0 (t - τ) (N (u τ))))
       (fun τ : ℝ => heatSemigroup (I := I) (M := M) g (t - τ) (e (N (u τ))))
@@ -155,17 +155,15 @@ theorem scalarQuasilinear_smooth_representative_of_forcingSpectralMass
       smoothToLp (I := I) (M := M) g u_smooth =
         scalarHsZeroEquivL2 (I := I) (M := M) g (u t) := by
   classical
-  let f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure I M g) := fun s : ℝ =>
-    scalarHsZeroEquivL2 (I := I) (M := M) g (N (u s))
   obtain ⟨u_smooth, hu_smooth⟩ :=
     mildSolution_smooth_representative_of_forcingSpectralMass
       (I := I) (M := M) g
-      (scalarHsZeroEquivL2 (I := I) (M := M) g u₀) hf_cont ht (by simpa [f] using hmass)
+      (scalarHsZeroEquivL2 (I := I) (M := M) g u₀) hf_cont ht hmass
   have hw := scalarQuasilinearMildSolution_eq_mildSolution
     (I := I) (M := M) g u₀ hN hu_cont hu_eq t ⟨le_of_lt ht, htT⟩
   refine ⟨u_smooth, ?_⟩
   rw [hu_smooth]
-  simpa [f] using hw.symm
+  exact hw.symm
 
 theorem scalarQuasilinear_satisfies_heat_equation_of_forcingSpectralMass
     (g : SmoothRiemannianMetric I M)
@@ -201,20 +199,18 @@ theorem scalarQuasilinear_satisfies_heat_equation_of_forcingSpectralMass
               (deriv (fun s : ℝ => scalarHsZeroEquivL2 (I := I) (M := M) g (N (u s)))) t ∧
         du_smooth = u_smooth.laplacian + f_smooth := by
   classical
-  let f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure I M g) := fun s : ℝ =>
-    scalarHsZeroEquivL2 (I := I) (M := M) g (N (u s))
   obtain ⟨u_smooth, du_smooth, hu, hdu, hdeq⟩ :=
     mildSolution_has_classical_representatives_of_forcingSpectralMass
       (I := I) (M := M) g
       (scalarHsZeroEquivL2 (I := I) (M := M) g u₀) hf ht
-      (by simpa [f] using hmass) (by simpa [f] using hmass_deriv)
-      f_smooth (by simpa [f] using hf_smooth)
+      hmass hmass_deriv
+      f_smooth hf_smooth
   have hw := scalarQuasilinearMildSolution_eq_mildSolution
     (I := I) (M := M) g u₀ hN hu_cont hu_eq t ⟨le_of_lt ht, htT⟩
   refine ⟨u_smooth, du_smooth, ?_, ?_, ?_⟩
   · rw [hu]
-    simpa [f] using hw.symm
-  · simpa [f] using hdu
+    exact hw.symm
+  · exact hdu
   · exact hdeq
 
 theorem scalar_quasilinear_classical_solution_of_smooth_forcing

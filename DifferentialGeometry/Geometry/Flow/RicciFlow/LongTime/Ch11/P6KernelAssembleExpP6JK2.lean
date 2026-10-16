@@ -280,7 +280,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_noJ10_exp_P6JK2 :
     hord hscaleK hbirthA hpinchK0 hslabK hnotK Kh hKh σ y R hσ hyG hRn hRpos hRlt κd hκd hvolK aP
     haP hpinL hT₀ Tn aSeed haT hsT has pT seedTrace L hL Cg hgood hwin hdistC hanchor0 hbcadC
     hclock hsmall hhalf ha₀ hDmX hT₀X hRa hsepX hfinX hsel
-  have hC2' : 0 ≤ C2' := by linarith
+  have hC2' : 0 ≤ C2' := le_trans (zero_le_one : (0 : ℝ) ≤ 1) (hC.trans hC2)
   -- (1b) 条件形 witness / 导数界（`hdistC` 余量 `L/4 ≤ L`；closed-kappa 原文）
   obtain ⟨hwitC, hderivKC⟩ := hwitC_hderivC_of_hdistC_Cg_P6CD Kh Tn aSeed σ haT hsT has pT seedTrace
     y R L hRpos hL hgood hwin (fun φ hφ D T Kc hD hT hKc htr => by
@@ -370,7 +370,6 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_noJ10_exp_P6JK2 :
   obtain ⟨ρnc, hradii, hkappa⟩ := hk
   obtain ⟨Phi, hPhi, hpinchK⟩ := exists_tracedPinching_of_late_P6CK (y := y) haP hpinL
   subst hKh
-  have hC20 : 0 ≤ C2' := hC2'
   -- E 帧（`Hs n = (K n).eventPrefix (j n) (t n)`；P6CD 原式）
   let Hs : ℕ → ObservedHistory.{u} := fun n =>
     ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory
@@ -436,7 +435,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_noJ10_exp_P6JK2 :
     (fun n => (K n).prefixRecords (j n).castSucc (recordsF n)) hHI' hcan hδF' hqcan hpar hscale
     hbirthA' hθcap hpinch hslab hderG hnot' hT₀' hRt hanchor0 (fun n => (K n).toHistory) rfl σ y R
     hσ hyG hRn hRpos hRlim Hs rfl ts HEq.rfl ys hys Tn aSeed haT hsT has pT seedTrace L hL hgood
-    ts aE haTE (fun n => le_refl (ts n)) haTE pTE seedE haa hseedC hC20 hrX hsmallE hclockE a₀
+    ts aE haTE (fun n => le_refl (ts n)) haTE pTE seedE haa hseedC hC2' hrX hsmallE hclockE a₀
     (fun n => (ha₀ n).le) hpinX hRaE p T₀ hT₀E recordsX (fun _ _ _ => rfl) hcanX hDmX hacc hmX hsepE
     hfinE
   have hctrl' := hctrl r₀ hr₀ le_rfl
@@ -455,7 +454,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_noJ10_exp_P6JK2 :
       intro x hx v hav hvs hvT tr
       refine (hn x hx v hav hvs hvT tr).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
       exact div_le_div_of_nonneg_right (by linarith) (Real.sqrt_nonneg _))
-    ts aE haTE (fun n => le_refl (ts n)) haTE pTE seedE haa hseedC hC20 hrX hsmallE hclockE a₀
+    ts aE haTE (fun n => le_refl (ts n)) haTE pTE seedE haa hseedC hC2' hrX hsmallE hclockE a₀
     (fun n => (ha₀ n).le) hpinX hRaE p T₀ hT₀E recordsX (fun _ _ _ => rfl) hcanX hDmX hacc hmX hsepE
     hfinE hsel
 
@@ -798,7 +797,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_noJ10_exp_P6JK2
     hord hscaleK hbirthA hpinchK0 hslabK hnotK Kh hKh σ y R hσ hyG hRn hRpos hRlt κd hκd hvolK aP
     haP hpinL hT₀ Tn aSeed haT hsT has pT seedTrace L hL Cg hCg hgood hwin hdistC hdistW hslabsLoc
     hbcadC hclock hsmall hhalf ha₀ hDmX hT₀X hRa hsepX hfinX hsel
-  have hC20 : 0 ≤ C2' := by linarith
+  have hC20 : 0 ≤ C2' := le_trans (zero_le_one : (0 : ℝ) ≤ 1) (hC.trans hC2)
   have hRt := tendsto_scalar_mul_time_of_window_P6LS hσ hRn hRpos hwin
   -- anchor 环：SLTLOCAL `hanchor0_eventSlab_local_P6SL`（prefix 形参数照 closed-kappa 原文）
   obtain ⟨qcan, θcap, D, hqc, hθ, hD, hqcan, hQq, hθcap, hDn⟩ := exists_params_P6D Q

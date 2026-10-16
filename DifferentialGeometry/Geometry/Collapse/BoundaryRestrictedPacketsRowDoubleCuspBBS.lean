@@ -74,9 +74,11 @@ theorem bcp04_bcp05_row_doubleCusp_BBS (K : ℕ) (hK : 10 ≤ K) :
       C14StagedRequestsSTG.trivial
     exact ⟨E⟩
   refine ⟨A, hA, hE, S, hc, fun E => ?_⟩
-  obtain ⟨V, R, n₀, hn⟩ := bcp04_bcp05_row_BBS E S
-  refine ⟨V, R, n₀, fun n h => ?_⟩
-  obtain ⟨P, hPB, ρ, hρpos, ha, -⟩ := hn n h
-  exact ⟨P, hPB ▸ hc n, ρ, hρpos, ha⟩
+  exact (bcp04_bcp05_row_BBS E S).elim fun V hV =>
+    hV.elim fun R hR => hR.elim fun n₀ hn =>
+      ⟨V, R, n₀, fun n h =>
+        (hn n h).elim fun P hP =>
+          ⟨P, hP.1 ▸ hc n, hP.2.choose, hP.2.choose_spec.choose,
+            hP.2.choose_spec.choose_spec.1⟩⟩
 
 end DifferentialGeometry.Geometry.Collapse

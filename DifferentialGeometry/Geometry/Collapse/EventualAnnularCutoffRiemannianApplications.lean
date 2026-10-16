@@ -59,12 +59,15 @@ theorem eventual_riemannian_cutoff_physical_annulus (g : ∀ α, SmoothRiemannia
   obtain ⟨V, hTV, α₀, h⟩ := exists_eventual_annularCutoff_riemannian g hmetric ρ hρ hL hsec gN
     hmetricN hsecN n hmodel hε hε1 he he1 hT
   refine ⟨V, hTV, α₀, fun α hα p => ?_⟩
-  obtain ⟨r, hr, hTr, hrV, -, -, F, -, -, -, -, -, -, -, -, -, hsmooth, -, h01, -, htsupp, -⟩ :=
-    h α hα p
+  obtain ⟨r, hr, hTr, hrV, -, -, F, hbody⟩ := h α hα p
+  have hsmooth := hbody.2.2.2.2.2.2.2.2.2.1
+  have h01 := hbody.2.2.2.2.2.2.2.2.2.2.2.1
+  have htsupp := hbody.2.2.2.2.2.2.2.2.2.2.2.2.2.1
   refine ⟨r, hTr, hrV, fun x => annularCutoff cutoffProfile (F x), hsmooth, h01, fun x hx => ?_⟩
   have hmem := htsupp (subset_tsupport _ (Function.mem_support.mpr hx))
   change 1 / 5 - e < r⁻¹ * dist x p ∧ r⁻¹ * dist x p < 9 / 10 + e at hmem
-  have hd : r⁻¹ * dist x p * r = dist x p := by field_simp
+  have hd : r⁻¹ * dist x p * r = dist x p := by
+    rw [mul_right_comm, inv_mul_cancel₀ hr.ne', one_mul]
   constructor
   · have h1 := mul_lt_mul_of_pos_right hmem.1 hr
     rwa [hd] at h1

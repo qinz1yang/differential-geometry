@@ -53,8 +53,8 @@ theorem cgp04_vector_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) {st : Fin 3}
     (hwy : w ∈ ball y (20 * (Ξ st)⁻¹ * (S st * ρ (C.toChain.sel st y)))) :
     blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (cgpMarkerTag P.toLocalChartFamily P.zero a) w = 0 := by
-  have h := C.cgp04_block_BASP O ha hy hry hw hwy
-  rw [blockProjCLM_apply_PLN] at h
+  have h : w (cgpMarkerTag P.toLocalChartFamily P.zero a) = 0 :=
+    C.cgp04_block_BASP O ha hy hry hw hwy
   rw [blockVectorCLM_apply, h]
   rfl
 
@@ -71,8 +71,8 @@ theorem cgp04_marker_of_block_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) {st : 
     (hwy : w ∈ ball y (20 * (Ξ st)⁻¹ * (S st * ρ (C.toChain.sel st y)))) :
     blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (cgpMarkerTag P.toLocalChartFamily P.zero a) w = 0 := by
-  have h := C.cgp04_block_BASP O ha hy hry hw hwy
-  rw [blockProjCLM_apply_PLN] at h
+  have h : w (cgpMarkerTag P.toLocalChartFamily P.zero a) = 0 :=
+    C.cgp04_block_BASP O ha hy hry hw hwy
   rw [blockMarkerCLM_apply, h]
   rfl
 
@@ -82,8 +82,8 @@ theorem blockProj_ne_zero_of_marker_pos_BASP {t : CGPTag P.toLocalChartFamily P.
     (hv : 0 < blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) t w) :
     blockProjCLM_PLN (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) t w ≠ 0 := by
   intro h
-  rw [blockProjCLM_apply_PLN] at h
-  rw [blockMarkerCLM_apply, h] at hv
+  have h' : w t = 0 := h
+  rw [blockMarkerCLM_apply, h'] at hv
   exact lt_irrefl _ hv
 
 /-- **Slim patch points sit at comparable selected centres** (CGP04 on `Z₃`): every
@@ -96,12 +96,12 @@ theorem slimPatch_selected_scale_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
       w ∈ ball y (20 * (Ξ 2)⁻¹ * (S 2 * ρ (C.toChain.sel 2 y))) ∧
       ρ (C.toChain.sel 2 y) ≤ 16 * ρ j.1 := by
   have hρj := hρ j.1
-  obtain ⟨y, hy, hwy, himp⟩ := C.cgp04_slim_block_BASP j hw.1
-  refine ⟨y, hy, hwy, himp (blockProj_ne_zero_of_marker_pos_BASP ?_)⟩
-  have h := hw.2.1
-  change 9 / 10 * ρ j.1 < blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
-    (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inl j))) w at h
-  linarith
+  have hpatch := C.cgp04_slim_block_BASP j hw.1
+  obtain ⟨y, hy, hwy, himp⟩ := hpatch
+  have h : 9 / 10 * ρ j.1 < blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+    (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inl j))) w := hw.2.1
+  exact ⟨y, hy, hwy, himp (blockProj_ne_zero_of_marker_pos_BASP
+    (lt_trans (mul_pos (by norm_num : (0 : ℝ) < 9 / 10) hρj) h))⟩
 
 /-- **Circle patch points sit at comparable selected centres** (CGP04 on `Z₁`). -/
 theorem circlePatch_selected_scale_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
@@ -112,12 +112,12 @@ theorem circlePatch_selected_scale_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
       w ∈ ball y (20 * (Ξ 0)⁻¹ * (S 0 * ρ (C.toChain.sel 0 y))) ∧
       ρ (C.toChain.sel 0 y) ≤ 16 * ρ j.1 := by
   have hρj := hρ j.1
-  obtain ⟨y, hy, hwy, himp⟩ := C.cgp04_circle_block_BASP j hw.1
-  refine ⟨y, hy, hwy, himp (blockProj_ne_zero_of_marker_pos_BASP ?_)⟩
-  have h := hw.2.1
-  change 9 / 10 * ρ j.1 < blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
-    (cgpMarkerTag P.toLocalChartFamily P.zero (.inl j)) w at h
-  linarith
+  have hpatch := C.cgp04_circle_block_BASP j hw.1
+  obtain ⟨y, hy, hwy, himp⟩ := hpatch
+  have h : 9 / 10 * ρ j.1 < blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+    (cgpMarkerTag P.toLocalChartFamily P.zero (.inl j)) w := hw.2.1
+  exact ⟨y, hy, hwy, himp (blockProj_ne_zero_of_marker_pos_BASP
+    (lt_trans (mul_pos (by norm_num : (0 : ℝ) < 9 / 10) hρj) h))⟩
 
 /-- **Edge patch points sit at comparable selected centres** (CGP04 on `Z₂`). -/
 theorem edgePatch_selected_scale_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
@@ -128,12 +128,12 @@ theorem edgePatch_selected_scale_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
       w ∈ ball y (20 * (Ξ 1)⁻¹ * (S 1 * ρ (C.toChain.sel 1 y))) ∧
       ρ (C.toChain.sel 1 y) ≤ 16 * ρ j.1 := by
   have hρj := hρ j.1
-  obtain ⟨y, hy, hwy, himp⟩ := C.cgp04_edge_block_BASP j hw.1
-  refine ⟨y, hy, hwy, himp (blockProj_ne_zero_of_marker_pos_BASP ?_)⟩
-  have h := hw.2.1
-  change 9 / 10 * ρ j.1 < blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
-    (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr j))) w at h
-  linarith
+  have hpatch := C.cgp04_edge_block_BASP j hw.1
+  obtain ⟨y, hy, hwy, himp⟩ := hpatch
+  have h : 9 / 10 * ρ j.1 < blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+    (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr j))) w := hw.2.1
+  exact ⟨y, hy, hwy, himp (blockProj_ne_zero_of_marker_pos_BASP
+    (lt_trans (mul_pos (by norm_num : (0 : ℝ) < 9 / 10) hρj) h))⟩
 
 end Gaf02ChainE
 

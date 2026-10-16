@@ -434,18 +434,15 @@ theorem hcloseF_rings_noJ10_dec_KFP {η₁ : ℝ}
     FinalRingsDecBodyT_KFP.{u} (η₁ := η₁) (ε := ε) (C1₁ := C1₁) (C2₁ := C2₁) (Ctime₁ := Ctime₁)
       (C1' := C1') (C2' := C2') (Ctime' := Ctime') := by
   intro Ctime phi hphi K t htl htK G hG Q T₀ tK p pF recordsK recordsF yG a₀ hHI hcanK hδF hacc hrad
-    hord hscaleK hbirthA hpinchK0 hpinchF hslabK hderF hqR hnotK Kh hKh σ y R hσ hyG hRn hRpos
-    κd hκd hvolK aP haP hpinL hT₀ Tn aSeed haT hsT has hTnK pT seedTrace L hL Cg _hCg hgood hwin
-    hdistC
-    _κ _Aκ hκ _r _ρV hρV hroom hdistσ hκR hclosG hκRF hclosGF hanchor0 hbcadC hclock hsmall hhalf
-    ha₀ hRa hRQ hsel
+    hord hscaleK hbirthA hpinchK0 hpinchF hslabK hderF hqR hnotK Kh hKh
   subst hKh
-  have hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon :=
-    fun n => (htl n).trans (htK n)
+  intro σ y R hσ hyG hRn hRpos κd hκd hvolK aP haP hpinL hT₀ Tn aSeed haT hsT has hTnK pT seedTrace
+    L hL Cg _hCg hgood hwin hdistC _κ _Aκ hκ _r _ρV hρV hroom hdistσ hκR hclosG hκRF hclosGF hanchor0
+    hbcadC hclock hsmall hhalf ha₀ hRa hRQ hsel
   -- slice 环：槽 `hbcadC`（以 kernel 的 slice 专用输入为前提）
-  have hbcad := hbcadC hκ hρV hroom hdistσ hκR hclosG hκRF hclosGF
   have hRt := tendsto_scalar_mul_time_of_window_P6LS hσ hRn hRpos hwin
-  obtain ⟨qcan, θcap, D, hqc, hθ, hD, hqcan, hQq, hθcap, hDn⟩ := exists_params_P6D Q
+  have hparams := exists_params_P6D Q
+  obtain ⟨qcan, θcap, D, hqc, hθ, hD, hqcan, hQq, hθcap, hDn⟩ := hparams
   -- K 层 → prefix 形（prefix 取 `Fin.last`）
   have hpar : ∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1) ∧ (n : ℝ) + 1 ≤ D n ∧
       D n ≤ (p n).modelRadius ∧ n + 2 ≤ (p n).modelOrder ∧
@@ -538,18 +535,21 @@ theorem hcloseF_rings_noJ10_dec_KFP {η₁ : ℝ}
         1 / ((n : ℝ) + 1) :=
     fun n i hi => hδF n (Fin.castLE (Nat.le_of_lt_succ (Fin.last (K n).eventCount).isLt) i) hi
   -- selection / `Pre841` 侧（final slab 版）
-  obtain ⟨ρnc, hradii, hkappa⟩ := exists_tracedKappa_of_kseq_P6D2 hvolK
-  obtain ⟨Phi, hPhi, hpinchK⟩ := exists_tracedPinching_of_late_P6CK (y := y) haP hpinL
+  have htracedKappa := exists_tracedKappa_of_kseq_P6D2 hvolK
+  obtain ⟨ρnc, hradii, hkappa⟩ := htracedKappa
+  have htracedPinch := exists_tracedPinching_of_late_P6CK (y := y) haP hpinL
+  obtain ⟨Phi, hPhi, hpinchK⟩ := htracedPinch
   have hRlt : ∀ n : ℕ, (n : ℝ) + 1 < R n := fun n => (hqR n).trans_eq (hRn n).symm
   have hRlim : Tendsto R atTop atTop := tendsto_atTop_mono (fun n => (hRlt n).le)
     (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
-  obtain ⟨hwitC, hderivKC⟩ := hwitC_hderivC_of_hdistC_Cg_P6CD (fun n => (K n).toHistory) Tn aSeed
+  have hwitData := hwitC_hderivC_of_hdistC_Cg_P6CD (fun n => (K n).toHistory) Tn aSeed
     σ haT hsT has pT seedTrace y R L hRpos hL hgood hwin (fun φ hφ D T Kc hD hT hKc htr => by
       filter_upwards [hdistC φ hφ D T Kc hD hT hKc htr,
         (hL.eventually_ge_atTop 0).filter_mono hφ.tendsto_atTop] with n hn hL0
       intro x hx v hav hvs hvT tr
       refine (hn x hx v hav hvs hvT tr).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
       exact div_le_div_of_nonneg_right (by linarith only [hL0]) (Real.sqrt_nonneg _))
+  obtain ⟨hwitC, hderivKC⟩ := hwitData
   obtain rfl : G = fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl := funext hG
   -- E 帧（final 截断 history；J10GEN2A final prefix_full 原式）
@@ -570,9 +570,10 @@ theorem hcloseF_rings_noJ10_dec_KFP {η₁ : ℝ}
   have hysK : ∀ n, HEq (ys n) (y n) := fun n => cast_heq _ _
   have hys : ∀ n, HEq (ys n) (yG n) := fun n => (hysK n).trans (hyG n)
   -- (B) seed：J10GEN2A G5 final（hgapJ 合同 seed `r = 1`）
-  obtain ⟨aE, haTE, pTE, seedE, haa, hseedC, hsmallE, hclockE⟩ :=
+  have hseedData :=
     exists_seedSeq_hsmall_final_P6JA (K := K) (t := t) (htl := htl) (htK := htK) (Hs := Hs)
       (fun _ => rfl) (ts := ts) (σ := σ) hσ' Tn aSeed haT hsT has pT seedTrace hclock hsmall hhalf
+  obtain ⟨aE, haTE, pTE, seedE, haa, hseedC, hsmallE, hclockE⟩ := hseedData
   have hrX : (0 : ℝ) < 1 / 100 := by norm_num
   -- (B) hpinX：HIPROP `hpinX_of_initial_P6HP`（extendAt final 帧，`a₀X := a₀`）
   have hpinX := hpinX_of_initial_P6HP (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
@@ -630,7 +631,7 @@ theorem hcloseF_rings_noJ10_dec_KFP {η₁ : ℝ}
         ((Hs n).activeStage_mono (le_refl (ts n)))) (ys n)) hmet).trans
       (edist_congr_idx_P6JK2 (K n).toHistory (hidx n) _ hpt (hysK n))) hK
   -- hctrl 环：G2a `exists_hctrl_lateHI_final_noJ10_P6JK2`
-  obtain ⟨r₀, hr₀, hctrl⟩ := exists_hctrl_lateHI_final_noJ10_KFP
+  have hctrlData := exists_hctrl_lateHI_final_noJ10_KFP
     (records := fun n => (K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n))
     hphi htl htK (fun _ => rfl) (fun n => (K n).prefixRecords (Fin.last (K n).eventCount)
     (recordsF n)) hHI' hcan hδF' hqcan hpar hscale hbirthA' hθcap hpinch hslab hderG hnot' hT₀'
@@ -638,7 +639,7 @@ theorem hcloseF_rings_noJ10_dec_KFP {η₁ : ℝ}
     hys Tn aSeed haT hsT has pT seedTrace L hL hgood ts aE haTE (fun n => le_refl (ts n)) haTE pTE
     seedE haa hseedC hC2' hrX hsmallE hclockE a₀ (fun n => (ha₀ n).le) hpinX hRaE p T₀ hT₀E
     recordsX (fun _ _ _ => rfl) hcanX hDmE hacc hmX hsepE hfinE
-  have hctrl' := hctrl r₀ hr₀ le_rfl
+  obtain ⟨r₀, hr₀, hctrl⟩ := hctrlData
   -- prefix 环：J10GEN2A `false_of_selection_finalSlab_lateHI_prefix_full_P6JA`
   exact false_of_selection_finalSlab_lateHI_prefix_full_dec_KFP hη hε hεW hεX hεN hC1 hC2 hCt
     hphi htl htK (fun _ => rfl)
@@ -646,10 +647,11 @@ theorem hcloseF_rings_noJ10_dec_KFP {η₁ : ℝ}
     (fun n => (K n).prefixRecords (Fin.last (K n).eventCount) (recordsF n)) hHI' hcan hδF' hqcan
     hpar hscale hbirthA' hθcap hpinch hslab hderG hnot' hT₀' hRt hanchor0
     (fun n => (K n).toHistory) rfl σ y R hσ hyG hRn hr₀ hκd
-    (hseed_of_tracedKappa_P6M hRpos ρnc hradii hkappa hr₀ hctrl') hκd ρnc hradii hkappa hPhi
+    (hseed_of_tracedKappa_P6M hRpos ρnc hradii hkappa hr₀ (hctrl r₀ hr₀ le_rfl)) hκd ρnc hradii
+    hkappa hPhi
     hpinchK (Cs := Cg) (Cq := Cg) (qs := fun n => Cg * R n)
     (qd := fun n => Cg * R n) (fun _ => le_rfl) (fun _ => le_rfl)
-    hwitC hderivKC hbcad hRpos hRlim
+    hwitC hderivKC (hbcadC hκ hρV hroom hdistσ hκR hclosG hκRF hclosGF) hRpos hRlim
     Hs rfl ts HEq.rfl ys hys Tn aSeed haT hsT has pT seedTrace L hL hgood
     (fun φ hφ D T Kc hD hT hKc htr => by
       filter_upwards [hdistC φ hφ D T Kc hD hT hKc htr,

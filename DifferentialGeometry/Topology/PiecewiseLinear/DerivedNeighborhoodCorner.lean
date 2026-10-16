@@ -34,6 +34,8 @@ theorem exists_rounded_derivedNeighborhood_triangle_corner
           ∃ x : U, (d x).val = 0 ∧ x.val.val = g (![0, (1 : ℝ) / 2, 1 / 2], 0) := by
   obtain ⟨g, hg, hgB⟩ := exists_isPLHomeomorphOn_derivedNeighborhoodCell_triangle K L hK hLK hL
     hs hcard hsL hproper
-  exact ⟨g, hg, hg.exists_rounded_corner_chart hgB.image_eq⟩
+  refine ⟨g, hg, ?_⟩
+  exact hg.exists_rounded_corner_chart hgB.image_eq (C := (derivedNeighborhoodCell K s).space)
+    (A := (derivedNeighborhood K L).space)
 
 end DifferentialGeometry.Topology.PiecewiseLinear

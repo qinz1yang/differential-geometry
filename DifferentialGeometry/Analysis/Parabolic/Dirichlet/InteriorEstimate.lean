@@ -88,7 +88,8 @@ theorem exists_uniform_local_weak_second_derivative_norm_le_initial
     hη hηc hηs hr hroom φ hφ hXsmooth hηb hlam hcoer ht₀ ht₁ hΩ₀ hηone
   let A := ∑ i, ‖dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i‖
   have hA : 0 ≤ A := Finset.sum_nonneg fun _ _ => norm_nonneg _
-  refine ⟨Real.sqrt (K * E) + L * A * Real.sqrt E, by positivity, ?_⟩
+  refine ⟨Real.sqrt (K * E) + L * A * Real.sqrt E,
+    add_nonneg (Real.sqrt_nonneg _) (mul_nonneg (mul_nonneg hL hA) (Real.sqrt_nonneg _)), ?_⟩
   intro f₀ u hu i k H hH
   have hbound := hsecond f₀ u hu i k H hH
   have hunorm := henergy f₀ u hu
@@ -96,22 +97,17 @@ theorem exists_uniform_local_weak_second_derivative_norm_le_initial
     simpa only [TimeSobolev.norm_sq_eq_integral, timeMeasure] using hunorm
   have hAnorm : ‖dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i‖ ≤ A :=
     Finset.single_le_sum (fun _ _ => norm_nonneg _) (Finset.mem_univ i)
-  have hfirst : Real.sqrt (K * ∫ t, ‖u t‖ ^ 2 ∂timeMeasure T) ≤
-      Real.sqrt (K * E) * ‖f₀‖ := by
-    have hs := Real.sqrt_le_sqrt (mul_le_mul_of_nonneg_left huintegral hK)
-    have heq : Real.sqrt (K * (E * ‖f₀‖ ^ 2)) = Real.sqrt (K * E) * ‖f₀‖ := by
-      rw [← mul_assoc, Real.sqrt_mul (mul_nonneg hK hE), Real.sqrt_sq (norm_nonneg _)]
-    exact hs.trans_eq heq
-  have hsecondnorm : ‖u‖ ≤ Real.sqrt E * ‖f₀‖ := by
-    have hs := Real.sqrt_le_sqrt hunorm
-    rwa [Real.sqrt_sq (norm_nonneg _), Real.sqrt_mul hE, Real.sqrt_sq (norm_nonneg _)] at hs
   calc
-    ‖H‖ ≤ Real.sqrt (K * ∫ t, ‖u t‖ ^ 2 ∂timeMeasure T) +
-        L * ‖dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i‖ * ‖u‖ := hbound
+    ‖H‖ ≤ _ := hbound
     _ ≤ Real.sqrt (K * E) * ‖f₀‖ + L * A * (Real.sqrt E * ‖f₀‖) := by
-      apply add_le_add hfirst
-      exact mul_le_mul (mul_le_mul_of_nonneg_left hAnorm hL) hsecondnorm
-        (norm_nonneg _) (mul_nonneg hL hA)
+      apply add_le_add
+      · exact (Real.sqrt_le_sqrt (mul_le_mul_of_nonneg_left huintegral hK)).trans_eq
+          (by rw [← mul_assoc, Real.sqrt_mul (mul_nonneg hK hE), Real.sqrt_sq (norm_nonneg _)])
+      · exact mul_le_mul (mul_le_mul_of_nonneg_left hAnorm hL)
+          (by
+            have hs := Real.sqrt_le_sqrt hunorm
+            rwa [Real.sqrt_sq (norm_nonneg _), Real.sqrt_mul hE, Real.sqrt_sq (norm_nonneg _)] at hs)
+          (norm_nonneg _) (mul_nonneg hL hA)
     _ = _ := by ring
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

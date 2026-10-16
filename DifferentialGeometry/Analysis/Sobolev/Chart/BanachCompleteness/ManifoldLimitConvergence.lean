@@ -79,47 +79,23 @@ lemma chartErr_ae_zero
               tsupport
                 ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) β : M → ℝ)))] 0 := by
   classical
-  let Kβ : Set M := tsupport
-    ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) β : M → ℝ)
-  let KβE : Set EuclN := toEuclidean '' ((extChartAt I β) '' Kβ)
-  have hKβ_compact : IsCompact Kβ := (isClosed_tsupport _).isCompact
-  have hKβ_sub : Kβ ⊆ (chartAt H β).source :=
-    DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M β
-  have hKβE_compact : IsCompact KβE := by
-    simpa only [KβE, Set.image_image, Function.comp_apply] using
-      (chartImage_isCompact_of_compact_in_source (I := I) (M := M) β
-        hKβ_compact hKβ_sub)
   have h_off_meas : MeasurableSet
-      (chartTargetEuclid (I := I) (M := M) β \ KβE) :=
+      (chartTargetEuclid (I := I) (M := M) β \
+        chartImagePOUTsupport (I := I) (M := M) β) :=
     (chartTargetEuclid_measurableSet (I := I) (M := M) β).diff
-      hKβE_compact.measurableSet
-  have h_lim_zero :
-      chartLimit (I := I) (M := M) hp_one h_cauchy β =ᵐ[
-        (volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) β \ KβE)] 0 := by
-    simpa only [KβE, Kβ] using
-      (chartLimit_ae_zero (I := I) (M := M)
-        hp_one hp_top h_cauchy β)
-  have h_mem : ∀ᵐ y ∂(volume : Measure EuclN).restrict
-      (chartTargetEuclid (I := I) (M := M) β \ KβE),
-      y ∈ chartTargetEuclid (I := I) (M := M) β \ KβE :=
-    ae_restrict_mem h_off_meas
-  have h_err : chartErr (I := I) (M := M) hp_one h_cauchy n β =ᵐ[
-      (volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) β \ KβE)] 0 := by
-    filter_upwards [h_lim_zero, h_mem] with y hy_lim hy
-    have hy_push : chartPushed (I := I) (M := M)
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) β
-        (wkpChartFun (f n)) y = 0 := by
-      exact chartPushed_eq_zero_off_compact (I := I) (M := M) β
-        (wkpChartFun (f n)) hy.1 (by
-          simpa only [KβE, Kβ] using hy.2)
-    change chartPushed (I := I) (M := M)
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) β
-        (wkpChartFun (f n)) y -
-      chartLimit (I := I) (M := M) hp_one h_cauchy β y = 0
-    simp only [hy_push, hy_lim, Pi.zero_apply, sub_zero]
-  simpa only [KβE, Kβ] using h_err
+      (chartImagePOUTsupport_isCompact (I := I) (M := M) β).measurableSet
+  filter_upwards [chartLimit_ae_zero (I := I) (M := M) hp_one hp_top h_cauchy β,
+    ae_restrict_mem h_off_meas] with y hy_lim hy
+  have hy_push : chartPushed (I := I) (M := M)
+      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) β
+      (wkpChartFun (f n)) y = 0 :=
+    chartPushed_eq_zero_off_chartImagePOUTsupport (I := I) (M := M) β
+      (wkpChartFun (f n)) hy.1 hy.2
+  change chartPushed (I := I) (M := M)
+      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) β
+      (wkpChartFun (f n)) y -
+    chartLimit (I := I) (M := M) hp_one h_cauchy β y = 0
+  simp only [hy_push, hy_lim, Pi.zero_apply, sub_zero]
 
 omit [IsManifold I ∞ M] in
 lemma pullback_sub (β : M) (v w : EuclN → ℝ) :
@@ -201,37 +177,6 @@ theorem limitFun_tendsto
   let C : M → M → ℝ := fun γ β =>
     (crossChartAeJoint (I := I) (M := M) k hp_one hp_top γ β
       (hK_compact β) (hK_sub β)).choose
-  have hcross : ∀ γ β : M, ∀ {v : EuclN → ℝ},
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-          (d := Module.finrank ℝ E) k p v
-          (chartTargetEuclid (I := I) (M := M) β) →
-      v =ᵐ[(volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) β \
-          (fun x : M => (toEuclidean (E := E)) (extChartAt I β x)) '' K β)] 0 →
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-          (d := Module.finrank ℝ E) k p
-          (chartPushed (I := I) (M := M) ρ γ (chartPullback I β v))
-          (chartTargetEuclid (I := I) (M := M) γ) ∧
-        DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-          (d := Module.finrank ℝ E) k p
-          (chartPushed (I := I) (M := M) ρ γ (chartPullback I β v))
-          (chartTargetEuclid (I := I) (M := M) γ) ≤
-        ENNReal.ofReal (C γ β) *
-          DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-            (d := Module.finrank ℝ E) k p v
-            (chartTargetEuclid (I := I) (M := M) β) := by
-    intro γ β v
-    exact (crossChartAeJoint (I := I) (M := M) k hp_one hp_top γ β
-      (hK_compact β) (hK_sub β)).choose_spec.2
-  have h_err_zero : ∀ n β,
-      chartErr (I := I) (M := M) hp_one h_cauchy n β =ᵐ[
-        (volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) β \
-            (fun x : M => (toEuclidean (E := E)) (extChartAt I β x)) '' K β)] 0 := by
-    intro n β
-    simpa only [K, ρ, Set.image_image, Function.comp_apply] using
-      (chartErr_ae_zero (I := I) (M := M)
-        hp_one hp_top h_cauchy n β)
   have hq : ∀ n γ β,
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
           (d := Module.finrank ℝ E) k p
@@ -251,10 +196,14 @@ theorem limitFun_tendsto
             (chartErr (I := I) (M := M) hp_one h_cauchy n β)
             (chartTargetEuclid (I := I) (M := M) β) := by
     intro n γ β
-    exact hcross γ β
+    refine (crossChartAeJoint (I := I) (M := M) k hp_one hp_top γ β
+      (hK_compact β) (hK_sub β)).choose_spec.2
       (chartErr_mem (I := I) (M := M)
         hp_one h_cauchy n β)
-      (h_err_zero n β)
+      ?_
+    simpa only [K, ρ, Set.image_image, Function.comp_apply] using
+      (chartErr_ae_zero (I := I) (M := M)
+        hp_one hp_top h_cauchy n β)
   let term : ℕ → M → M → ℝ := fun n β =>
     chartPullback I β
       (chartErr (I := I) (M := M) hp_one h_cauchy n β)

@@ -48,13 +48,12 @@ theorem qfixed_limit
           (P v) (P (u n)) v
       _ = d (P v) (P (u n)) + d (u n) v := by
         rw [hu n]
-      _ ≤ L * d v (u n) + d (u n) v := by
-        simpa only [d, add_comm] using
-          add_le_add_right (hLip v (u n)) (d (u n) v)
+      _ ≤ L * d v (u n) + d (u n) v :=
+        add_le_add_left (hLip v (u n)) (d (u n) v)
       _ = (L + 1) * d (u n) v := by
         rw [show d v (u n) = d (u n) v from
           qdist_symm (I := I) (M := M) r s k hp v (u n)]
-        ring
+        rw [add_mul, one_mul]
   have hscaled :
       Tendsto (fun n => (L + 1) * d (u n) v) atTop (𝓝 0) := by
     have hconst :

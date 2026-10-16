@@ -161,10 +161,13 @@ theorem exists_depth_ball_subset_image_interior_thinRegion_of_metric_approximati
   let gN := scaleMetric (-κ) (neg_pos.mpr hκ) g
   let ĝ := UniversalCover.liftedMetric (I := I) gN
   let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
+  let _ : TopologicalSpace (UniversalCover M) := inferInstance
+  let _ : ChartedSpace H (UniversalCover M) := inferInstance
+  let _ : IsManifold I ∞ (UniversalCover M) := inferInstance
+  let _ : FiniteDimensional ℝ E₃ := inferInstance
   let _ : IsManifold I 1 (UniversalCover M) :=
     IsManifold.of_le (I := I) (M := UniversalCover M) (n := ∞) (by decide)
   let _ : TopologicalSpace.MetrizableSpace (UniversalCover M) := Manifold.metrizableSpace I (UniversalCover M)
-  let _ : T3Space (UniversalCover M) := inferInstance
   let _ : Bundle.RiemannianBundle (TangentSpace I : UniversalCover M → Type _) := ⟨ĝ.toRiemannianMetric⟩
   let _ : IsContinuousRiemannianBundle E₃ (TangentSpace I : UniversalCover M → Type _) :=
     ⟨⟨ĝ.inner, ĝ.contMDiff.continuous, by intro x v w; rfl⟩⟩
@@ -186,10 +189,12 @@ theorem exists_depth_ball_subset_image_interior_thinRegion_of_metric_approximati
   let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr (by norm_num : (-1 / 4 : ℝ) < 0)) h
   let ĝ := UniversalCover.liftedMetric (I := I) gN
   let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hh.scaleMetric _ _)
+  let _ : TopologicalSpace (UniversalCover N) := inferInstance
+  let _ : ChartedSpace H (UniversalCover N) := inferInstance
+  let _ : IsManifold I ∞ (UniversalCover N) := inferInstance
   let _ : IsManifold I 1 (UniversalCover N) :=
     IsManifold.of_le (I := I) (M := UniversalCover N) (n := ∞) (by decide)
   let _ : TopologicalSpace.MetrizableSpace (UniversalCover N) := Manifold.metrizableSpace I (UniversalCover N)
-  let _ : T3Space (UniversalCover N) := inferInstance
   let _ : Bundle.RiemannianBundle (TangentSpace I : UniversalCover N → Type _) := ⟨ĝ.toRiemannianMetric⟩
   let _ : IsContinuousRiemannianBundle E₃ (TangentSpace I : UniversalCover N → Type _) :=
     ⟨⟨ĝ.inner, ĝ.contMDiff.continuous, by intro x v w; rfl⟩⟩
@@ -228,7 +233,7 @@ theorem exists_depth_ball_subset_image_interior_thinRegion_of_metric_approximati
         riemannianEDistOf (UniversalCover.liftedMetric (I := I)
           (scaleMetric (1 / 4) (by norm_num) h)) x (UniversalCover.deckDiffeo (I := I) γ x) < ENNReal.ofReal r := by
     have hcapture := DifferentialGeometry.PartialDiffeomorph.inverse_mem_closedBall_of_metric_approximation
-      g h Φ (e (c,t)) (A := 2) (R := 9) (by norm_num) (by norm_num) (by linarith)
+      g h Φ (e (c,t)) (A := 2) (R := 9) (by norm_num) (by norm_num) (le_trans hε (by norm_num))
         (hg.closedEBall_isCompact (e (c,t)) 9) (happrox c) y
         (show y ∈ riemannianClosedBallOf h (f c) 2 from
           (show riemannianEDistOf h (f c) y < ENNReal.ofReal 2 from hy).le)
@@ -253,13 +258,9 @@ theorem exists_depth_ball_subset_image_interior_thinRegion_of_metric_approximati
       (⋃ c, riemannianBallOf h (f c) 2) hconn
   dsimp -zetaDelta only at hresult
   simp only [neg_div, neg_neg] at hresult
-  have hshort : ∀ x : UniversalCover N, UniversalCover.proj x ∈ (⋃ c, riemannianBallOf h (f c) 2) →
-      ∃ γ : FundamentalGroup N y₀, γ ≠ 1 ∧
-        riemannianEDistOf (UniversalCover.liftedMetric (I := I)
-          (scaleMetric (1 / 4) (by norm_num) h)) x (UniversalCover.deckDiffeo (I := I) γ x) < ENNReal.ofReal r := by
-    intro x hx
-    obtain ⟨c, hc⟩ := Set.mem_iUnion.mp hx
-    exact hones c (UniversalCover.proj x) hc x rfl
+  have hshort := fun (x : UniversalCover N)
+      (hx : UniversalCover.proj x ∈ (⋃ c, riemannianBallOf h (f c) 2)) =>
+    (Set.mem_iUnion.mp hx).elim fun c hc => hones c (UniversalCover.proj x) hc x rfl
   have hlabels := hresult hshort
   obtain ⟨S, hS⟩ := hlabels
   exact ⟨S, fun c => (Set.subset_iUnion (fun d => riemannianBallOf h (f d) 2) c).trans hS⟩

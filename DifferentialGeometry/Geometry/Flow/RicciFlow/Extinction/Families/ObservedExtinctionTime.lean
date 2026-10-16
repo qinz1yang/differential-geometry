@@ -52,9 +52,9 @@ theorem extinctAbove_extinctionTime (T : ObservationTower P g)
 
 theorem extinctionTime_le_of_extinctAbove (T : ObservationTower P g) {B : ℝ} (hB : 0 ≤ B)
     (h : T.ExtinctAbove B) : T.extinctionTime ≤ B := by
-  have hB1pos : 0 < B + 1 := by linarith
+  have hB1pos : 0 < B + 1 := add_pos_of_nonneg_of_pos hB zero_lt_one
   have hne : {B' : ℝ | T.ExtinctBy B'}.Nonempty :=
-    ⟨B + 1, B + 1, hB1pos, le_rfl, h (B + 1) hB1pos (by linarith)⟩
+    ⟨B + 1, B + 1, hB1pos, le_rfl, h (B + 1) hB1pos (lt_add_one B)⟩
   rw [extinctionTime, csInf_le_iff (bddBelow_extinctBySet T) hne]
   intro b hb
   by_contra hlt
@@ -79,7 +79,7 @@ theorem extinctionTime_empty (P : OrientedThreeStage.{u}) [hP : IsEmpty P.Carrie
   intro b hb
   by_contra hlt
   have hbpos : 0 < b := lt_of_not_ge hlt
-  exact absurd (hb (extinctBy_empty P g (by linarith : (0 : ℝ) < b / 2))) (not_le.mpr (by linarith))
+  exact absurd (hb (extinctBy_empty P g (half_pos hbpos))) (not_le.mpr (half_lt_self hbpos))
 
 theorem extinctAbove_neg_one_empty (P : OrientedThreeStage.{u}) [hP : IsEmpty P.Carrier]
     (g : P.Metric) :

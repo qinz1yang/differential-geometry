@@ -120,7 +120,7 @@ private theorem weakGrad_real_le
         iteratedWeakSobolevNorm (d := d) 1 p v Ω := by
     intro i
     rw [eLpNorm_norm _ (hw.weakGrad_component_memLp i).aestronglyMeasurable, hcomp i]
-    simpa [iterWeakPartial_succ, iterWeakPartial_zero] using
+    simpa only [iterWeakPartial_succ, iterWeakPartial_zero] using
       (eLpNorm_iterWeakPartial_le_wkpNorm (d := d) p v Ω 1 le_rfl
         (fun _ : Fin 1 => i))
   have hG : G ≤ ∑ _i : Fin d, iteratedWeakSobolevNorm (d := d) 1 p v Ω :=
@@ -146,7 +146,7 @@ private theorem weak2_classical_ae
   let c₁ : EuclN → ℝ :=
     fun x => (fderiv ℝ v x) (EuclideanSpace.single i₀ 1)
   have hvW2 : MemWkp (d := d) 2 p v Ω :=
-    MemWkp.le_of_le (by omega) hv
+    MemWkp.le_of_le (by norm_num) hv
   have hvW1 : DeGiorgi.MemW1p p v Ω := hvW2.memW1p
   have hfirst : v₁ =ᵐ[volume.restrict Ω] c₁ :=
     chosen_cont_ae (d := d) hp hΩ (hvC2.of_le (by norm_num)) hvW1 i₀
@@ -163,7 +163,7 @@ private theorem weak2_classical_ae
       fun x => (fderiv ℝ c₁ x) (EuclideanSpace.single i₁ 1) :=
     chosen_cont_ae (d := d) hp hΩ hc₁C1
       (MemWkp.one_iff_memW1p.mp hc₁W) i₁
-  simpa [iterWeakPartial_succ, iterWeakPartial_zero,
+  simpa only [iterWeakPartial_succ, iterWeakPartial_zero,
     iterClassicalPartial_succ, iterClassicalPartial_zero, i₀, i₁, v₁, c₁]
     using hcongr.trans hsecond
 
@@ -188,7 +188,7 @@ theorem w3p_morrey_c2
   have hp_one_real : (1 : ℝ) ≤ p := by
     have hd_one : (1 : ℝ) ≤ d := by
       exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne d)
-    linarith
+    linarith only [hd_one, hp_dim]
   have hp_one : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by
     rw [show (1 : ℝ≥0∞) = ENNReal.ofReal 1 by simp]
     exact ENNReal.ofReal_le_ofReal hp_one_real
@@ -198,17 +198,17 @@ theorem w3p_morrey_c2
   let Ω : Set EuclN := Metric.ball x₀ R
   let Ω₄ : Set EuclN := Metric.ball x₀ (R / 4)
   let Ω₁₆ : Set EuclN := Metric.ball x₀ ((R / 4) / 4)
-  have hR₄ : 0 < R / 4 := by positivity
+  have hR₄ : 0 < R / 4 := by exact div_pos hR (by norm_num)
   have hΩ₄Ω : Ω₄ ⊆ Ω := by
     intro z hz
     change dist z x₀ < R / 4 at hz
     change dist z x₀ < R
-    linarith
+    linarith only [hz, hR]
   have hΩ₁₆Ω₄ : Ω₁₆ ⊆ Ω₄ := by
     intro z hz
     change dist z x₀ < (R / 4) / 4 at hz
     change dist z x₀ < R / 4
-    linarith
+    linarith only [hz, hR₄]
   have hu₄ : MemWkp (d := d) 3 (ENNReal.ofReal p) u Ω₄ :=
     hu.mono_set hp_one Metric.isOpen_ball hΩ₄Ω
   have hv₄ : MemWkp (d := d) 3 (ENNReal.ofReal p) v Ω₄ :=
@@ -289,7 +289,9 @@ theorem w3p_morrey_c2
           (volume.restrict Ω₄)).toReal := hholder
     _ ≤ C₀ * (dist x y) ^ (1 - (d : ℝ) / p) *
         (D * (iteratedWeakSobolevNorm (d := d) 3 (ENNReal.ofReal p) u Ω).toReal) := by
-      gcongr
+      exact mul_le_mul_of_nonneg_left hG_total
+        (mul_nonneg hC₀ (Real.rpow_nonneg (dist_nonneg : 0 ≤ dist x y)
+          (1 - (d : ℝ) / p)))
     _ = (C₀ * D) * (dist x y) ^ (1 - (d : ℝ) / p) *
         (iteratedWeakSobolevNorm (d := d) 3 (ENNReal.ofReal p) u Ω).toReal := by ring
 end Tensor

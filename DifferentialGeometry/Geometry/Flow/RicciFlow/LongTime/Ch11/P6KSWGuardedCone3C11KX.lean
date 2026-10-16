@@ -43,7 +43,8 @@ private theorem centered_ball_in_scaled_buffer_C11KX (g : SmoothRiemannianMetric
         interior (riemannianClosedBallOf (scaleMetric Q hQ g) x (R + r)) := by
   have heq : riemannianClosedBallOf (scaleMetric Q hQ g) z r =
       riemannianClosedBallOf g z (r / Real.sqrt Q) := by
-    conv_lhs => rw [show r = Real.sqrt Q * (r / Real.sqrt Q) by field_simp]
+    conv_lhs => rw [show r = Real.sqrt Q * (r / Real.sqrt Q) by
+      rw [← mul_div_assoc, mul_div_cancel_left₀ _ (Real.sqrt_pos.mpr hQ).ne']]
     exact riemannianClosedBallOf_scaleMetric Q hQ g z _
   have hsub : riemannianClosedBallOf g z (r / Real.sqrt Q) ⊆
       riemannianBallOf (scaleMetric Q hQ g) x (R + r) := by
@@ -73,6 +74,26 @@ universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
       PointedRiemannianManifold.sigmaCompact
+
+/-- 性能辅助（`_C11KX`）：`IsManifold … 1` 的实例搜索固定到 `∞` 情形；实例项逐字不变。 -/
+private local instance manifoldOne_of_infty_C11KX {M : Type u} [TopologicalSpace M]
+    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] : IsManifold ThreeModel 1 M :=
+  IsManifold.of_le (n := ∞) (by decide)
+
+/-- 性能辅助（`_C11KX`）：开子流形 `↥U` 的实例搜索固定为既有实例（实例项逐字不变）。 -/
+private local instance opensTopology_C11KX {P : OrientedThreeStage.{u}}
+    (U : TopologicalSpace.Opens P.Carrier) : TopologicalSpace ↥U := inferInstance
+
+private local instance opensCharted_C11KX {P : OrientedThreeStage.{u}}
+    (U : TopologicalSpace.Opens P.Carrier) : ChartedSpace ThreeSpace ↥U := inferInstance
+
+private local instance opensManifold_C11KX {P : OrientedThreeStage.{u}}
+    (U : TopologicalSpace.Opens P.Carrier) : IsManifold ThreeModel ∞ ↥U := inferInstance
+
+private local instance opensLocallyCompact_C11KX {P : OrientedThreeStage.{u}}
+    (U : TopologicalSpace.Opens P.Carrier) : LocallyCompactSpace ↥U :=
+  ChartedSpace.locallyCompactSpace ThreeSpace U
+
 private local instance {H : ObservedHistory.{u}} {last : Fin (H.eventCount + 1)} {s : ℝ}
     (G : (H.stage last).IncomingSlab (H.time last) s) : SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -344,6 +365,36 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
+
+/-- 性能辅助（`_C11KX`）：`IsManifold … 1` 的实例搜索固定到 `∞` 情形；实例项逐字不变。 -/
+private local instance manifoldOne_of_infty_C11KX {M : Type u} [TopologicalSpace M]
+    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] : IsManifold ThreeModel 1 M :=
+  IsManifold.of_le (n := ∞) (by decide)
+
+/-- 性能辅助（`_C11KX`）：开子流形 `↥U` 的实例搜索固定为既有实例（实例项逐字不变）。 -/
+private local instance opensTopology_C11KX {P : OrientedThreeStage.{u}}
+    (U : TopologicalSpace.Opens P.Carrier) : TopologicalSpace ↥U := inferInstance
+
+private local instance opensCharted_C11KX {P : OrientedThreeStage.{u}}
+    (U : TopologicalSpace.Opens P.Carrier) : ChartedSpace ThreeSpace ↥U := inferInstance
+
+private local instance opensManifold_C11KX {P : OrientedThreeStage.{u}}
+    (U : TopologicalSpace.Opens P.Carrier) : IsManifold ThreeModel ∞ ↥U := inferInstance
+
+private local instance opensLocallyCompact_C11KX {P : OrientedThreeStage.{u}}
+    (U : TopologicalSpace.Opens P.Carrier) : LocallyCompactSpace ↥U :=
+  ChartedSpace.locallyCompactSpace ThreeSpace U
+
+/-- 性能辅助（`_C11KX`）：指向流形开子集 `↥V` 的实例搜索固定为既有实例（实例项逐字不变）。 -/
+private local instance pointedOpensTopology_C11KX {L : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
+    (U : TopologicalSpace.Opens L.M) : TopologicalSpace ↥U := inferInstance
+
+private local instance pointedOpensCharted_C11KX {L : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
+    (U : TopologicalSpace.Opens L.M) : ChartedSpace ThreeSpace ↥U := inferInstance
+
+private local instance pointedOpensManifold_C11KX {L : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
+    (U : TopologicalSpace.Opens L.M) : IsManifold ThreeModel ∞ ↥U := inferInstance
+
 private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel) :
     RegularSpace L.M := by
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
@@ -509,7 +560,6 @@ theorem guardedCone3Leaf_C11KX : GuardedCone3Leaf_C11KX.{u, v} := by
     (fun n y => metricScalarAt_restrictOpen _ _ _) hscale hq hqQ hQ U c hQc hderiv hfinal hpinch
         hpinchFinal
     one_pos hU hbuffer σ hκ hσ₀ hσQ htested
-  dsimp only at hconv
   obtain ⟨f₂, hf₂, _, _, _, P₂, F₂, M, hbase₂, hcanonical, hradial, hcompact, _, _⟩ := hconv
   let F := PointedRiemannianConvergenceMaps.liftTargetOpen
     (S := { obj := fun n =>
@@ -653,7 +703,7 @@ theorem guardedCone3Leaf_C11KX : GuardedCone3Leaf_C11KX.{u, v} := by
       (hQlim.comp (hf₂.comp hsh).tendsto_atTop) hpinching
       (fun j => Hn (f₂ (j + N))) (fun j => xN (f₂ (j + N))) (fun j => B (f₂ (j + N))) hR
       (fun j => hBsource _) (fun j => hBbase _) (fun j => hcapture _) hBconv'
-  exact ⟨fun j => f₂ (j + N), hf₂.comp hsh, P₂, V, hp, hpath, θ / 2, by positivity, g, hgb,
+  exact ⟨fun j => f₂ (j + N), hf₂.comp hsh, P₂, V, hp, hpath, θ / 2, half_pos hθ, g, hgb,
     hbase₂, hsol, hnonneg, _, hcenter, r, hr, hcpt, hcap, hdist⟩
 
 

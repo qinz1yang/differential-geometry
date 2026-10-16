@@ -44,9 +44,9 @@ theorem angle_eq_of_exp_eq_mem {a b : ℝ} (h : exp ((a : ℂ) * I) = exp ((b : 
     by_contra hne
     rcases lt_or_gt_of_ne hne with hlt | hgt
     · have : (n : ℝ) ≤ -1 := by exact_mod_cast Int.le_sub_one_of_lt hlt
-      nlinarith
+      nlinarith only [hre, ha, hb, hpi, this]
     · have : (1 : ℝ) ≤ n := by exact_mod_cast hgt
-      nlinarith
+      nlinarith only [hre, ha, hb, hpi, this]
   rw [hn0] at hre
   simpa using hre
 
@@ -145,7 +145,7 @@ theorem norm_add_re_pos_of_im_ne {w : ℂ} (h : w.im ≠ 0) : 0 < ‖w‖ + w.re
 
 theorem convex_mem_angle {τ x y : ℝ} (h0 : 0 ≤ τ) (h1 : τ ≤ 1) (hx : 0 ≤ x ∧ x ≤ Real.pi)
     (hy : 0 ≤ y ∧ y ≤ Real.pi) : 0 ≤ (1 - τ) * x + τ * y ∧ (1 - τ) * x + τ * y ≤ Real.pi := by
-  constructor <;> nlinarith
+  constructor <;> nlinarith only [h0, h1, hx, hy]
 
 namespace EuclidShape
 
@@ -333,7 +333,7 @@ theorem innerOne_lt {d : ℝ} (hd0 : 0 ≤ d) (hd : d < σ.radOne - σ.cornerShr
     linarith [hp.2.2.2.1, hp.2.1, hp.2.2.1, hp.2.2.2.2.2.2.2.2.2.2.2.2.1]) hd
   rw [innerRadial_of_ge hp.2.2.1 hp.2.2.2.1.le] at h
   unfold profileSlope at h ⊢
-  linarith
+  linarith only [h]
 
 theorem innerTwo_lt {d : ℝ} (hd0 : 0 ≤ d) (hd : d < σ.radTwo - σ.cornerShrink) :
     innerRadial σ.p₂ σ.blendStart σ.blendEnd σ.radTwo d <
@@ -343,7 +343,7 @@ theorem innerTwo_lt {d : ℝ} (hd0 : 0 ≤ d) (hd : d < σ.radTwo - σ.cornerShr
     linarith [hp.2.2.2.2.1, hp.2.1, hp.2.2.1, hp.2.2.2.2.2.2.2.2.2.2.2.2.1]) hd
   rw [innerRadial_of_ge hp.2.2.1 hp.2.2.2.2.1.le] at h
   unfold profileSlope at h ⊢
-  linarith
+  linarith only [h]
 
 theorem three_halves_cast : (3 / 2 : ℂ) = ((3 / 2 : ℝ) : ℂ) := by
   push_cast
@@ -404,7 +404,8 @@ theorem outerRadial_ge_three {z : ℂ} (hz : z ∈ σ.triangle) (h : ‖z‖ < �
   have hτ0 := coneStep_nonneg σ.outerBlendStart σ.outerBlendEnd ‖z‖
   have hτ1 := coneStep_le_one σ.outerBlendStart σ.outerBlendEnd ‖z‖
   unfold outerRadial
-  nlinarith [mul_nonneg hτ0 (by linarith : (0 : ℝ) ≤ 3 - profileSlope * (‖z‖ - σ.radThree) - 3),
+  nlinarith only [hA, hB, hτ0, hτ1,
+    mul_nonneg hτ0 (by linarith : (0 : ℝ) ≤ 3 - profileSlope * (‖z‖ - σ.radThree) - 3),
     mul_nonneg (by linarith : (0 : ℝ) ≤ 1 - coneStep σ.outerBlendStart σ.outerBlendEnd ‖z‖)
       (by linarith : (0 : ℝ) ≤ 7 / 2 - ‖z‖ ^ σ.p₃ / 2 - 3)]
 
@@ -494,12 +495,16 @@ theorem image_regionThree {z : ℂ} (hz : z ∈ σ.regionThree) :
     have hν0 : 0 ≤ ν := coneStep_nonneg _ _ _
     have hν1 : ν ≤ 1 := coneStep_le_one _ _ _
     set Θ := (1 - ν) * σ.angleZeroAtThree z + ν * σ.angleOneAtThree z with hΘ
-    have hΘ1 : σ.angleOneAtThree z ≤ Θ := by nlinarith
-    have hΘ0 : Θ ≤ σ.angleZeroAtThree z := by nlinarith
+    have hΘ1 : σ.angleOneAtThree z ≤ Θ := by
+      nlinarith only [hΘ, hν, hν0, hν1, a0, a10, a1π]
+    have hΘ0 : Θ ≤ σ.angleZeroAtThree z := by
+      nlinarith only [hΘ, hν, hν0, hν1, a0, a10, a1π]
     have hC := σ.preFold_regionThree_far hz' h
     rw [← hΘ] at hC
-    have hpos1 : 0 < σ.modThree z + (σ.bridgeOne z).re := by linarith [σ.re_bridgeOne_pos hT]
-    have hpos0 : 0 < σ.modThree z - (σ.bridgeZero z).re := by linarith [σ.re_bridgeZero_neg hT]
+    have hpos1 : 0 < σ.modThree z + (σ.bridgeOne z).re := by
+      linarith only [σ.re_bridgeOne_pos hT, hM]
+    have hpos0 : 0 < σ.modThree z - (σ.bridgeZero z).re := by
+      linarith only [σ.re_bridgeZero_neg hT, hM]
     have hB1 := σ.bridgeOne_eq_polar_three d1 hpos1
     have hB0 := σ.bridgeZero_eq_polar_three d0 hpos0
     rw [ofReal_zero, zero_add] at hB1 hB0
@@ -523,8 +528,8 @@ theorem image_regionThree {z : ℂ} (hz : z ∈ σ.regionThree) :
       unfold profileSlope at *
       linarith
     constructor
-    · nlinarith [norm_nonneg (σ.preFold z - 3 / 2)]
-    · nlinarith [norm_nonneg (σ.preFold z + 3 / 2)]
+    · nlinarith only [q1, r1, cA, m1, hM, hk, hk0, norm_nonneg (σ.preFold z - 3 / 2)]
+    · nlinarith only [q0, r0, cB, m2, hM, hk, hk0, norm_nonneg (σ.preFold z + 3 / 2)]
 
 
 theorem rotTwo_inj {z w : ℂ} (h : σ.rotTwo z = σ.rotTwo w) : z = w := by
@@ -546,8 +551,8 @@ theorem injOn_regionLens : InjOn σ.preFold σ.regionLens := by
   rw [modOne_eq, modOne_eq] at e1
   rw [modTwo_eq, modTwo_eq] at e2
   unfold profileSlope at e1 e2
-  have d1 : ‖w - σ.vertexOne‖ = ‖z - σ.vertexOne‖ := by linarith
-  have d2 : ‖w - σ.vertexTwo‖ = ‖z - σ.vertexTwo‖ := by linarith
+  have d1 : ‖w - σ.vertexOne‖ = ‖z - σ.vertexOne‖ := by linarith only [e1]
+  have d2 : ‖w - σ.vertexTwo‖ = ‖z - σ.vertexTwo‖ := by linarith only [e2]
   have q1 := σ.norm_sq_sub_vertexOne z
   have q2 := σ.norm_sq_sub_vertexTwo z
   have q1' := σ.norm_sq_sub_vertexOne w
@@ -556,7 +561,8 @@ theorem injOn_regionLens : InjOn σ.preFold σ.regionLens := by
   rw [d2] at q2'
   have hs := σ.sin_θ₃_pos
   have hX : (σ.rotTwo z).re = (σ.rotTwo w).re := by
-    have : 2 * Real.sin σ.θ₃ * ((σ.rotTwo z).re - (σ.rotTwo w).re) = 0 := by nlinarith
+    have : 2 * Real.sin σ.θ₃ * ((σ.rotTwo z).re - (σ.rotTwo w).re) = 0 := by
+      nlinarith only [q1, q2, q1', q2']
     rcases mul_eq_zero.1 this with h' | h'
     · linarith
     · linarith
@@ -588,7 +594,7 @@ theorem p₃_mul_le {ψ : ℝ} (h0 : 0 ≤ ψ) (h1 : ψ ≤ σ.θ₃) :
 
 theorem convex_angle' {s x y : ℝ} (h0 : 0 ≤ s) (h1 : s ≤ 1) (hx : 0 ≤ x ∧ x ≤ Real.pi)
     (hy : 0 ≤ y ∧ y ≤ Real.pi) : 0 ≤ s * x + (1 - s) * y ∧ s * x + (1 - s) * y ≤ Real.pi := by
-  constructor <;> nlinarith
+  constructor <;> nlinarith only [h0, h1, hx, hy]
 
 theorem validOne_of {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h1 : z ≠ σ.vertexOne)
     (h2 : z ≠ σ.vertexTwo) (hd : ‖z - σ.vertexOne‖ ≤ σ.radOne) :
@@ -724,7 +730,7 @@ theorem arcOne_mem {d φ : ℝ} (hd0 : 0 < d) (hd : d ≤ σ.radOne) (hφ0 : 0 �
         Real.sin_neg]
       have := Real.sin_nonneg_of_nonneg_of_le_pi (by linarith : 0 ≤ σ.θ₁ - φ)
         (by linarith [σ.θ₁_le] : σ.θ₁ - φ ≤ Real.pi)
-      nlinarith
+      nlinarith only [this, hd0]
   · intro h
     rw [h, zero_sub, norm_neg, norm_vertexOne] at hn
     linarith [σ.radThree_pos]
@@ -754,7 +760,7 @@ theorem arcTwo_mem {d φ : ℝ} (hd0 : 0 < d) (hd : d ≤ σ.radTwo) (hφ0 : 0 �
         Real.sin_neg]
       have := Real.sin_nonneg_of_nonneg_of_le_pi (by linarith : 0 ≤ σ.θ₂ - φ)
         (by linarith [σ.θ₂_le] : σ.θ₂ - φ ≤ Real.pi)
-      nlinarith
+      nlinarith only [this, hd0]
     · have hi := σ.abs_wallSide_one_sub_le (σ.arcTwo d φ) σ.vertexTwo
       rw [hn, σ.wallSide_one_vertexTwo'] at hi
       have := σ.radTwo_lt_altitude
@@ -924,7 +930,8 @@ theorem re_bridgeOne_pos_of {z : ℂ} (hz : z ∈ σ.domOne) (h : σ.modOne z �
   have hA := σ.modThree_pos hz.2.2
   have hB := σ.modOne_pos z
   rw [bridgeOne, twoCircle_re]
-  have : 0 < σ.modThree z ^ 2 - σ.modOne z ^ 2 + (3 / 2 - 0) ^ 2 := by nlinarith
+  have : 0 < σ.modThree z ^ 2 - σ.modOne z ^ 2 + (3 / 2 - 0) ^ 2 := by
+    nlinarith only [h, hA, hB]
   have h2 : (0 : ℝ) < 2 * (3 / 2 - 0) := by norm_num
   have := div_pos this h2
   linarith
@@ -934,7 +941,8 @@ theorem re_bridgeZero_neg_of {z : ℂ} (hz : z ∈ σ.domZero) (h : σ.modTwo z 
   have hA := σ.modThree_pos hz.2.2
   have hB := σ.modTwo_pos z
   rw [bridgeZero, twoCircle_re]
-  have : 0 < σ.modThree z ^ 2 - σ.modTwo z ^ 2 + (-(3 / 2) - 0) ^ 2 := by nlinarith
+  have : 0 < σ.modThree z ^ 2 - σ.modTwo z ^ 2 + (-(3 / 2) - 0) ^ 2 := by
+    nlinarith only [h, hA, hB]
   have h2 : 2 * (-(3 / 2) - 0 : ℝ) < 0 := by norm_num
   have := div_neg_of_pos_of_neg this h2
   linarith

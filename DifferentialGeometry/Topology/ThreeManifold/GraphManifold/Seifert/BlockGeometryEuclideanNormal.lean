@@ -179,7 +179,7 @@ theorem normalInnerSeamModel {d : SeifertData} (m : Fin d.fillingCount)
     simp only [t, mul_zpow]
     rw [mul_mul_mul_comm, ← zpow_add, add_neg_cancel, zpow_zero, one_mul]
     rw [← zpow_mul, ← zpow_add]
-    have he : -a * (d.fillingSlope m).2 + b = 1 := by linarith
+    have he : -a * (d.fillingSlope m).2 + b = 1 := by linarith only [hb]
     rw [he, zpow_one]
 
 theorem normalInnerZeroSeam (j : Fin 3) (hj : j.val ≠ 0)
@@ -438,7 +438,7 @@ theorem normalInnerReferenceSeam_domain (hp : c.p = 1)
     rw [c.chartTube_apply_val y hy.2]
     change 3 < ‖3 * y.1‖
     simp only [norm_mul, Complex.norm_ofNat]
-    linarith [hy.1]
+    linarith only [hy.1]
   obtain ⟨x, hx⟩ := hp'
   rw [c.normalInnerReferenceSeam_eq.{0} hp m y]
   change c.conePoint (chartTubeScale.{0} y) ∈ planarOpen 3
@@ -462,7 +462,7 @@ theorem normalInnerReferenceSeam_transition (hp : c.p = 1)
   rw [c.normalInnerReferenceSeam_eq.{u} hp m y]
   exact (c.coneLift_coneChart (chartTubeScale.{u} y) (by
     change 3 * y.1 ≠ 0
-    exact mul_ne_zero (by norm_num) (norm_pos_iff.mp (by linarith [hy.1])))).symm
+    exact mul_ne_zero (by norm_num) (norm_pos_iff.mp (by linarith only [hy.1])))).symm
 
 def normalInnerReferenceCharts (hp : c.p = 1) (port : Fin 2 ⊕ Fin 1 ≃ Fin 3)
     (hport : port (.inr 0) = 1) :
@@ -484,7 +484,7 @@ def normalInnerReferenceCharts (hp : c.p = 1) (port : Fin 2 ⊕ Fin 1 ≃ Fin 3)
   productRegion_interior := c.chartProductRegion_interior
   product := c.chartProduct
   ε := c.chartTubeRadius - 1
-  ε_pos := by linarith [c.chartTubeRadius_gt_one]
+  ε_pos := by linarith only [c.chartTubeRadius_gt_one]
   tube m := c.chartTube
   tube_source m := by
     rw [c.chartTube_source]
@@ -520,7 +520,7 @@ def normalInnerReferenceCharts (hp : c.p = 1) (port : Fin 2 ⊕ Fin 1 ≃ Fin 3)
     exact (c.coneLift_coneChart (chartTubeScale.{u} y) (by
       change 3 * y.1 ≠ 0
       exact mul_ne_zero (by norm_num)
-        (norm_pos_iff.mp (by linarith [hy.1])))).symm.trans (hs.symm.trans he.symm)
+        (norm_pos_iff.mp (by linarith only [hy.1])))).symm.trans (hs.symm.trans he.symm)
   tube_product_overlap m := c.chartTube_product_overlap
   disjoint := by
     intro m n hmn
@@ -584,25 +584,25 @@ theorem normalOuterRadialDenominator_gt {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 5 /
     (3 / 2) * r < normalOuterRadialDenominator r := by
   by_cases hsmall : r ≤ 1 / 4
   · rw [normalOuterRadialDenominator_core hsmall]
-    linarith
+    linarith only [hr1]
   · have hc0 : 0 ≤ seamCut r := Real.smoothTransition.nonneg _
     have hc1 : seamCut r ≤ 1 := Real.smoothTransition.le_one _
-    have hrp : 0 < r := by linarith
-    have ha : (3 / 2) * r < r * (7 - r) / 2 := by nlinarith
-    have hb : (3 / 2) * r < 3 := by linarith
+    have hrp : 0 < r := by linarith only [hr0, hsmall]
+    have ha : (3 / 2) * r < r * (7 - r) / 2 := by nlinarith only [hrp, hr1]
+    have hb : (3 / 2) * r < 3 := by linarith only [hr1]
     have h1 := mul_nonneg hc0 (sub_nonneg.mpr ha.le)
     have h2 := mul_nonneg (sub_nonneg.mpr hc1) (sub_nonneg.mpr hb.le)
     have hpos : 0 < seamCut r ∨ 0 < 1 - seamCut r := by
       by_cases hc : 0 < seamCut r
       · exact Or.inl hc
-      · exact Or.inr (by linarith)
+      · exact Or.inr (by linarith only [hc])
     rcases hpos with hpos | hpos
     · have ht := mul_pos hpos (sub_pos.mpr ha)
       dsimp [normalOuterRadialDenominator]
-      nlinarith
+      nlinarith only [ht, h2]
     · have ht := mul_pos hpos (sub_pos.mpr hb)
       dsimp [normalOuterRadialDenominator]
-      nlinarith
+      nlinarith only [ht, h1]
 
 def normalOuterRadialMap (z : ℂ) : ℂ :=
   z / ((normalOuterRadialDenominator ‖z‖ : ℝ) - (3 / 2 : ℂ) * z)
@@ -616,7 +616,7 @@ theorem normalOuterRadialMap_denominator {z : ℂ} (hz : ‖z‖ < 5 / 4) :
     lt_of_le_of_lt (mul_nonneg (by norm_num) (norm_nonneg z)) hp
   rw [Complex.norm_real, Real.norm_of_nonneg hpos.le, norm_mul] at hnorm
   norm_num at hnorm
-  linarith
+  linarith only [hnorm, hp]
 
 theorem normalOuterRadialMap_smooth :
     ContDiffOn ℝ ∞ normalOuterRadialMap {z : ℂ | ‖z‖ < 5 / 4} := by
@@ -634,7 +634,7 @@ theorem normalOuterRadialMap_smooth :
 
 theorem normalOuterRadialMap_collar {z : ℂ} (hz : 1 < ‖z‖) :
     normalOuterRadialMap z = z / ((‖z‖ * (7 - ‖z‖) / 2 : ℝ) - (3 / 2 : ℂ) * z) := by
-  rw [normalOuterRadialMap, normalOuterRadialDenominator_collar (by linarith)]
+  rw [normalOuterRadialMap, normalOuterRadialDenominator_collar (by linarith only [hz])]
 
 def normalOuterHostPhase (q : ℤ) (z : planarOpen 3) : Circle :=
   unitOf (z.val - (3 / 2 : ℂ)) ^ (-q)
@@ -670,7 +670,7 @@ theorem normalOuterShear_cancel (τ w v : Circle) (q a b : ℤ) (hb : b - a * q 
   have hi : ((τ * w ^ (-a))⁻¹) ^ (-q) = (τ * w ^ (-a)) ^ q := by
     simp only [inv_zpow', neg_neg]
   rw [mul_zpow, hi, mul_zpow, ← zpow_mul]
-  have he : -a * q + b = 1 := by linarith
+  have he : -a * q + b = 1 := by linarith only [hb]
   calc
     _ = v ^ (-q) * (τ ^ q * τ ^ (-q)) * (w ^ (-a * q) * w ^ b) := by
       simp only [mul_assoc, mul_left_comm, mul_comm]
@@ -686,7 +686,7 @@ theorem normalOuterTubeRatio_eq {r : ℝ} (hr : 0 < r) :
 theorem normalOuterTubeRatio_gap {r : ℝ} (hr : 0 < r) (hrh : r < 1 / 2) :
     (7 - r) / 2 < 3 / r := by
   apply (lt_div_iff₀ hr).mpr
-  nlinarith
+  nlinarith only [hr, hrh]
 
 theorem normalOuterTubeRatio_strictAnti :
     StrictAntiOn (fun r => normalOuterRadialDenominator r / r) (Set.Ioo (0 : ℝ) (5 / 4)) := by
@@ -696,8 +696,8 @@ theorem normalOuterTubeRatio_strictAnti :
   have hcx0 : 0 ≤ seamCut x := Real.smoothTransition.nonneg _
   have hcx1 : seamCut x ≤ 1 := Real.smoothTransition.le_one _
   have hcxy : seamCut x ≤ seamCut y :=
-    Real.smoothTransition.monotone (by linarith)
-  have hb : (7 - y) / 2 < (7 - x) / 2 := by linarith
+    Real.smoothTransition.monotone (by linarith only [hxy])
+  have hb : (7 - y) / 2 < (7 - x) / 2 := by linarith only [hxy]
   by_cases hyh : 1 / 2 ≤ y
   · rw [seamCut_of_ge hyh]
     simp only [one_mul, sub_self, zero_mul, add_zero]
@@ -707,11 +707,11 @@ theorem normalOuterTubeRatio_strictAnti :
       exact hb
     · have hgap := (normalOuterTubeRatio_gap hx.1 (not_le.mp hxh)).le
       have hmul := mul_nonneg (sub_nonneg.mpr hcx1) (sub_nonneg.mpr hgap)
-      nlinarith
+      nlinarith only [hb, hmul]
   · have hgap := (normalOuterTubeRatio_gap hy.1 (not_le.mp hyh)).le
     have ha : 3 / y < 3 / x := by
       apply (div_lt_div_iff₀ hy.1 hx.1).mpr
-      linarith
+      linarith only [hxy]
     have hfirst : 0 < seamCut x * ((7 - x) / 2 - (7 - y) / 2) +
         (1 - seamCut x) * (3 / x - 3 / y) := by
       by_cases hc : seamCut x = 0
@@ -721,7 +721,7 @@ theorem normalOuterTubeRatio_strictAnti :
           (mul_pos (lt_of_le_of_ne hcx0 (Ne.symm hc)) (sub_pos.mpr hb))
           (mul_nonneg (sub_nonneg.mpr hcx1) (sub_nonneg.mpr ha.le))
     have hthird := mul_nonneg (sub_nonneg.mpr hcxy) (sub_nonneg.mpr hgap)
-    nlinarith
+    nlinarith only [hfirst, hthird]
 
 def normalOuterTubeRadius (r : ℝ) : ℝ := r / normalOuterRadialDenominator r
 
@@ -731,7 +731,7 @@ theorem normalOuterTubeRadius_strictMono :
   have hyp : 0 < y := lt_of_le_of_lt hx.1 hxy
   have hyH : 0 < normalOuterRadialDenominator y := lt_of_le_of_lt
     (mul_nonneg (by norm_num) hy.1)
-    (normalOuterRadialDenominator_gt hy.1 (by linarith [hy.2]))
+    (normalOuterRadialDenominator_gt hy.1 hy.2)
   by_cases hx0 : x = 0
   · subst x
     change 0 / normalOuterRadialDenominator 0 < y / normalOuterRadialDenominator y
@@ -740,11 +740,11 @@ theorem normalOuterTubeRadius_strictMono :
   · have hxp : 0 < x := lt_of_le_of_ne hx.1 (Ne.symm hx0)
     have hxH : 0 < normalOuterRadialDenominator x := lt_of_le_of_lt
       (mul_nonneg (by norm_num) hx.1)
-      (normalOuterRadialDenominator_gt hx.1 (by linarith [hx.2]))
+      (normalOuterRadialDenominator_gt hx.1 hx.2)
     have hF := normalOuterTubeRatio_strictAnti ⟨hxp, hx.2⟩ ⟨hyp, hy.2⟩ hxy
     have hcross := (div_lt_div_iff₀ hyp hxp).mp hF
     change x / normalOuterRadialDenominator x < y / normalOuterRadialDenominator y
-    exact (div_lt_div_iff₀ hxH hyH).mpr (by nlinarith)
+    exact (div_lt_div_iff₀ hxH hyH).mpr (by nlinarith only [hcross])
 
 theorem normalOuterRadialDenominator_hasDerivAt (r : ℝ) :
     HasDerivAt normalOuterRadialDenominator
@@ -766,7 +766,7 @@ theorem normalOuterRadialDenominator_deriv_margin {r : ℝ} (hr : 0 ≤ r) :
   have hc1 : seamCut r ≤ 1 := Real.smoothTransition.le_one _
   have hd0 : 0 ≤ deriv seamCut r :=
     (show Monotone seamCut from fun x y hxy =>
-      Real.smoothTransition.monotone (by linarith)).deriv_nonneg
+      Real.smoothTransition.monotone (by linarith only [hxy])).deriv_nonneg
   rw [(normalOuterRadialDenominator_hasDerivAt r).deriv]
   have he : normalOuterRadialDenominator r - r *
       (deriv seamCut r * (r * (7 - r) / 2 - 3) + seamCut r * (7 - 2 * r) / 2) =
@@ -776,7 +776,7 @@ theorem normalOuterRadialDenominator_deriv_margin {r : ℝ} (hr : 0 ≤ r) :
     ring
   rw [he]
   by_cases hrh : r ≤ 1 / 2
-  · have hpoly : r * (7 - r) / 2 - 3 ≤ 0 := by nlinarith
+  · have hpoly : r * (7 - r) / 2 - 3 ≤ 0 := by nlinarith only [hr, hrh]
     have hfirst : 0 ≤ -(deriv seamCut r * r * (r * (7 - r) / 2 - 3)) :=
       neg_nonneg.mpr (mul_nonpos_of_nonneg_of_nonpos (mul_nonneg hd0 hr) hpoly)
     have hmiddle : 0 ≤ seamCut r * r ^ 2 / 2 :=
@@ -784,7 +784,7 @@ theorem normalOuterRadialDenominator_deriv_margin {r : ℝ} (hr : 0 ≤ r) :
     by_cases hrq : r ≤ 1 / 4
     · rw [seamCut_of_le hrq]
       simpa using add_pos_of_nonneg_of_pos hfirst (by norm_num : (0 : ℝ) < 3)
-    · have hrp : 0 < r := by linarith [not_le.mp hrq]
+    · have hrp : 0 < r := by linarith only [not_le.mp hrq]
       by_cases hc : seamCut r = 0
       · rw [hc]
         simpa using add_pos_of_nonneg_of_pos hfirst (by norm_num : (0 : ℝ) < 3)
@@ -799,14 +799,14 @@ theorem normalOuterRadialDenominator_deriv_margin {r : ℝ} (hr : 0 ≤ r) :
       exact seamCut_of_ge hx.le
     have hdz : deriv seamCut r = 0 := by rw [hE.deriv_eq, deriv_const]
     rw [hdz, seamCut_of_ge hrg.le]
-    have hrp : 0 < r := by linarith
+    have hrp : 0 < r := by linarith only [hrg]
     simp only [zero_mul, neg_zero, one_mul, sub_self, mul_zero, zero_add, add_zero]
     exact div_pos (sq_pos_of_pos hrp) (by norm_num)
 
 theorem normalOuterTubeRadius_deriv_pos {r : ℝ} (hr : 0 ≤ r) (hr2 : r < 5 / 4) :
     0 < deriv normalOuterTubeRadius r := by
   have hH : 0 < normalOuterRadialDenominator r := lt_of_le_of_lt
-    (mul_nonneg (by norm_num) hr) (normalOuterRadialDenominator_gt hr (by linarith))
+    (mul_nonneg (by norm_num) hr) (normalOuterRadialDenominator_gt hr hr2)
   have hD := (hasDerivAt_id r).div (normalOuterRadialDenominator_hasDerivAt r) hH.ne'
   have hder : deriv normalOuterTubeRadius r =
       (normalOuterRadialDenominator r - r * deriv normalOuterRadialDenominator r) /
@@ -1042,7 +1042,7 @@ theorem normalOuterRadialNormalize_norm_lt {z : ℂ} (hz : ‖z‖ < 5 / 4) :
   rw [normalOuterRadialNormalize_norm hz]
   change ‖z‖ / normalOuterRadialDenominator ‖z‖ < 2 / 3
   apply (div_lt_iff₀ hH).mpr
-  linarith
+  linarith only [hgt]
 
 theorem normalOuterRadialNormalize_mobiusSource {z : ℂ} (hz : ‖z‖ < 5 / 4) :
     normalOuterRadialNormalize z ∈ (normalOuterMobius (3 / 2 : ℂ)).source := by
@@ -1050,7 +1050,7 @@ theorem normalOuterRadialNormalize_mobiusSource {z : ℂ} (hz : ‖z‖ < 5 / 4)
   intro he
   have hn := congrArg norm (sub_eq_zero.mp he)
   norm_num [norm_mul] at hn
-  linarith [normalOuterRadialNormalize_norm_lt hz]
+  linarith only [hn, normalOuterRadialNormalize_norm_lt hz]
 
 theorem normalOuterRadialMap_injective :
     Set.InjOn normalOuterRadialMap {z : ℂ | ‖z‖ < 5 / 4} := by
@@ -1155,7 +1155,7 @@ theorem SeifertBlockCharts.comparisonPatch_source_cover (C : SeifertBlockCharts 
       rw [C.tube_source] at hsrc
       have htrans : (C.tube m).symm x ∈ C.transitionDomain := by
         rw [C.transitionDomain_eq]
-        exact ⟨by linarith [D.ε_pos], hsrc⟩
+        exact ⟨by linarith only [hd, D.ε_pos], hsrc⟩
       have hp : x ∈ C.productRegion := by
         have himage : x ∈ C.tube m '' C.transitionDomain :=
           ⟨(C.tube m).symm x, htrans, (C.tube m).apply_symm_apply hm⟩
@@ -1438,7 +1438,7 @@ def normalInnerTwoCharts {W : CompactCarrier.{u}} {q : ℤ}
     have hold := C.transition_domain 0 hQ
     have hnorm : y.1 ≠ 0 := by
       rw [C.transitionDomain_eq] at hy
-      exact norm_pos_iff.mp (by linarith [hy.1])
+      exact norm_pos_iff.mp (by linarith only [hy.1])
     rw [hport] at hold
     have hs := congrArg Prod.fst (normalPantsSeamNeg q 0 (C.matrix 0) y hnorm)
     change (seamModel (normalT2IntervalDatum q) 0
@@ -1460,7 +1460,7 @@ def normalInnerTwoCharts {W : CompactCarrier.{u}} {q : ℤ}
     apply congrArg (fun z : planarOpen 3 × Circle => (C.product z : W.Carrier))
     have hnorm : y.1 ≠ 0 := by
       rw [C.transitionDomain_eq] at hy
-      exact norm_pos_iff.mp (by linarith [hy.1])
+      exact norm_pos_iff.mp (by linarith only [hy.1])
     have hs := normalPantsSeamNeg q 0 (C.matrix 0) y hnorm
     apply Prod.ext
     · apply Subtype.ext
@@ -1923,7 +1923,7 @@ theorem SeifertBlockCharts.selectedComparisonPatch_source_cover
       rw [C.tube_source] at hsrc
       have htrans : (C.tube m).symm x ∈ C.transitionDomain := by
         rw [C.transitionDomain_eq]
-        exact ⟨by linarith [D.ε_pos], hsrc⟩
+        exact ⟨by linarith only [hd, D.ε_pos], hsrc⟩
       have hp : x ∈ C.productRegion := by
         have himage : x ∈ C.tube m '' C.transitionDomain :=
           ⟨(C.tube m).symm x, htrans, (C.tube m).apply_symm_apply hm⟩
@@ -2207,7 +2207,7 @@ theorem normalOuterTubeMap_seam (q a b : ℤ) (hb : b - a * q = 1)
   have hbase : s.1 - (3 / 2 : ℂ) =
       ((normalOuterRadialDenominator ‖z‖ : ℂ) - (3 / 2 : ℂ) * z) / z := by
     apply (eq_div_iff hz).mpr
-    rw [hs, hzn, normalOuterRadialDenominator_collar (by dsimp [r]; linarith [hy.1])]
+    rw [hs, hzn, normalOuterRadialDenominator_collar (by dsimp [r]; linarith only [hy.1])]
     change ((((7 - r) / 2 : ℝ) : ℂ) * (((unitOf z)⁻¹ : Circle) : ℂ) -
       (3 / 2 : ℂ)) * z = ((r * (7 - r) / 2 : ℝ) : ℂ) - (3 / 2 : ℂ) * z
     calc
@@ -2324,18 +2324,18 @@ theorem normalOuterFunction_neg_iff (w : ℂ) :
       norm_num at h
   · intro h
     rw [he]
-    exact mul_neg_of_neg_of_pos (by nlinarith [norm_nonneg w])
-      (by nlinarith [norm_nonneg (w + (12 / 35 : ℂ))])
+    exact mul_neg_of_neg_of_pos (by nlinarith only [h.1, norm_nonneg w])
+      (by nlinarith only [h.2, norm_nonneg (w + (12 / 35 : ℂ))])
 
 theorem normalOuterInverse_function_neg (z : ℂ)
     (hp : 1 / 2 < ‖z - (3 / 2 : ℂ)‖) (hm : 1 / 2 < ‖z + (3 / 2 : ℂ)‖) :
     ElementaryPresentation.outerCappingFunction ((z - (3 / 2 : ℂ))⁻¹) < 0 := by
-  have hne : z - (3 / 2 : ℂ) ≠ 0 := norm_pos_iff.mp (by linarith)
+  have hne : z - (3 / 2 : ℂ) ≠ 0 := norm_pos_iff.mp (by linarith only [hp])
   have hd : 0 < ‖z - (3 / 2 : ℂ)‖ := norm_pos_iff.mpr hne
   apply (normalOuterFunction_neg_iff _).mpr
   refine ⟨?_, ?_⟩
   · rw [norm_inv, inv_eq_one_div]
-    exact (div_lt_iff₀ hd).mpr (by linarith)
+    exact (div_lt_iff₀ hd).mpr (by linarith only [hp])
   · have he : ((z - (3 / 2 : ℂ))⁻¹ + (12 / 35 : ℂ)) * (z - (3 / 2 : ℂ)) =
         1 + (12 / 35 : ℂ) * (z - (3 / 2 : ℂ)) := by
       rw [add_mul, inv_mul_cancel₀ hne]
@@ -2345,11 +2345,22 @@ theorem normalOuterInverse_function_neg (z : ℂ)
     have hs : z - (3 / 2 : ℂ) + 3 = z + (3 / 2 : ℂ) := by ring
     rw [hs] at hi
     by_contra hbad
+    have hbad' : ‖(z - (3 / 2 : ℂ))⁻¹ + (12 / 35 : ℂ)‖ ≤ 2 / 35 := not_lt.mp hbad
     have hh : ‖(z - (3 / 2 : ℂ))⁻¹ + (12 / 35 : ℂ)‖ ^ 2 ≤ (2 / 35 : ℝ) ^ 2 := by
-      nlinarith [norm_nonneg ((z - (3 / 2 : ℂ))⁻¹ + (12 / 35 : ℂ))]
+      nlinarith only [hbad', norm_nonneg ((z - (3 / 2 : ℂ))⁻¹ + (12 / 35 : ℂ))]
     have hprod := mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hh)
       (sq_nonneg ‖z - (3 / 2 : ℂ)‖)
-    nlinarith [hi, hn, hprod, norm_nonneg (z + (3 / 2 : ℂ))]
+    have hkey : (4 / 35 : ℝ) * (‖z + (3 / 2 : ℂ)‖ ^ 2 - (1 / 2 : ℝ) ^ 2) =
+        (‖(z - (3 / 2 : ℂ))⁻¹ + (12 / 35 : ℂ)‖ ^ 2 - (2 / 35 : ℝ) ^ 2) *
+          ‖z - (3 / 2 : ℂ)‖ ^ 2 := by
+      rw [← hi, ← hn]
+      ring
+    have hle : (4 / 35 : ℝ) * (‖z + (3 / 2 : ℂ)‖ ^ 2 - (1 / 2 : ℝ) ^ 2) ≤ 0 := by
+      rw [hkey]
+      exact hprod
+    have hsq : (1 / 2 : ℝ) ^ 2 < ‖z + (3 / 2 : ℂ)‖ ^ 2 := by
+      nlinarith only [hm, norm_nonneg (z + (3 / 2 : ℂ))]
+    linarith only [hle, hsq]
 
 theorem normalOuterRadialDenominator_gt_two {r : ℝ} (hr : 0 ≤ r) (hr2 : r < 5 / 4) :
     2 * r < normalOuterRadialDenominator r := by
@@ -2361,11 +2372,11 @@ theorem normalOuterRadialDenominator_gt_two {r : ℝ} (hr : 0 ≤ r) (hr2 : r < 
     by_cases hs : r ≤ 1 / 2
     · have hd := mul_nonneg
         (sub_nonneg.mpr (show seamCut r ≤ 1 from Real.smoothTransition.le_one _))
-        (show 0 ≤ 3 - r * (7 - r) / 2 by nlinarith)
+        (show 0 ≤ 3 - r * (7 - r) / 2 by nlinarith only [hr, hs])
       unfold normalOuterRadialDenominator
-      nlinarith
+      nlinarith only [hr, hrp, hs, hd]
     · rw [normalOuterRadialDenominator_collar (not_le.mp hs).le]
-      nlinarith
+      nlinarith only [hrp, hr2]
 
 theorem normalOuterRadialMap_function_neg {z : ℂ} (hz : ‖z‖ < 5 / 4) :
     ElementaryPresentation.outerCappingFunction (normalOuterRadialMap z) < 0 := by
@@ -2384,11 +2395,11 @@ theorem normalOuterRadialMap_function_neg {z : ℂ} (hz : ‖z‖ < 5 / 4) :
     have hp : 1 / 2 < ‖v - (3 / 2 : ℂ)‖ := by
       have hh := norm_sub_norm_le v (3 / 2 : ℂ)
       norm_num at hh
-      linarith
+      linarith only [hh, hv]
     have hm : 1 / 2 < ‖v + (3 / 2 : ℂ)‖ := by
       have hh := norm_sub_norm_le v (-(3 / 2 : ℂ))
       norm_num at hh
-      linarith
+      linarith only [hh, hv]
     have he : normalOuterRadialMap z = (v - (3 / 2 : ℂ))⁻¹ := by
       have hd : v - (3 / 2 : ℂ) =
           ((normalOuterRadialDenominator ‖z‖ : ℂ) - (3 / 2 : ℂ) * z) / z := by
@@ -2497,11 +2508,11 @@ theorem normalOuterRadialDenominator_pos_closed {r : ℝ} (hr : 0 ≤ r) (hr2 : 
     0 < normalOuterRadialDenominator r := by
   by_cases hrh : 1 / 2 ≤ r
   · rw [normalOuterRadialDenominator_collar hrh]
-    have hrp : 0 < r := by linarith
-    have hdiff : 0 < 7 - r := by linarith
+    have hrp : 0 < r := by linarith only [hr, hrh]
+    have hdiff : 0 < 7 - r := by linarith only [hr2]
     exact div_pos (mul_pos hrp hdiff) (by norm_num)
   · exact lt_of_le_of_lt (mul_nonneg (by norm_num) hr)
-      (normalOuterRadialDenominator_gt hr (by linarith [not_le.mp hrh]))
+      (normalOuterRadialDenominator_gt hr (by linarith only [not_le.mp hrh]))
 
 theorem normalOuterTubeRadius_zero : normalOuterTubeRadius 0 = 0 := by
   simp [normalOuterTubeRadius]
@@ -2532,24 +2543,24 @@ theorem exists_normalOuterTubeRadius {s : ℝ} (hs : 0 ≤ s) (hs2 : s < 8 / 23)
   intro hrb
   subst r
   rw [normalOuterTubeRadius_endpoint] at he
-  linarith
+  linarith only [he, hs2]
 
 theorem normalOuterTubeRadius_lt_endpoint {r : ℝ} (hr : 0 ≤ r) (hr2 : r < 5 / 4) :
     normalOuterTubeRadius r < 8 / 23 := by
   by_cases hrh : 1 / 2 ≤ r
   · rw [normalOuterTubeRadius, normalOuterRadialDenominator_collar hrh]
-    have hrp : 0 < r := by linarith
+    have hrp : 0 < r := by linarith only [hr, hrh]
     have hden : 0 < r * (7 - r) / 2 :=
-      div_pos (mul_pos hrp (by linarith)) (by norm_num)
+      div_pos (mul_pos hrp (by linarith only [hr2])) (by norm_num)
     apply (div_lt_iff₀ hden).mpr
-    nlinarith
+    nlinarith only [hr, hrp, hr2]
   · have hm := normalOuterTubeRadius_strictMono
       ⟨hr, hr2⟩ ⟨by norm_num, by norm_num⟩ (not_le.mp hrh)
     have hh : normalOuterTubeRadius (1 / 2) = 4 / 13 := by
       rw [normalOuterTubeRadius, normalOuterRadialDenominator_collar (by norm_num)]
       norm_num
     rw [hh] at hm
-    linarith
+    linarith only [hm]
 
 theorem normalOuterTubeRadius_lt_one_iff {r : ℝ} (hr : 0 ≤ r) (hr2 : r < 5 / 4) :
     normalOuterTubeRadius r < 1 / 3 ↔ r < 1 := by
@@ -2767,19 +2778,19 @@ private theorem normalOuterNormalizePDiff_apply (z : ℂ) :
 private theorem normalOuterDisc_val_norm (x : UnitDisc.{0}) : ‖x.down.val‖ ≤ 1 := by
   have h := x.down.property
   change ‖x.down.val‖ ^ 2 ≤ 1 at h
-  nlinarith [norm_nonneg x.down.val]
+  nlinarith only [h, norm_nonneg x.down.val]
 
 def normalOuterDiscReparam (x : UnitDisc.{0}) : UnitDisc.{0} :=
   ULift.up ⟨(3 : ℝ) • normalOuterRadialNormalize x.down.val, by
     have hx := normalOuterDisc_val_norm x
-    have hx2 : ‖x.down.val‖ < 5 / 4 := by linarith
+    have hx2 : ‖x.down.val‖ < 5 / 4 := by linarith only [hx]
     have hN : ‖normalOuterRadialNormalize x.down.val‖ ≤ 1 / 3 := by
       rw [normalOuterRadialNormalize_norm hx2]
       exact (normalOuterTubeRadius_le_one_iff (norm_nonneg _) hx2).mpr hx
     change ‖(3 : ℝ) • normalOuterRadialNormalize x.down.val‖ ^ 2 ≤ 1
     rw [norm_smul]
     norm_num
-    nlinarith [norm_nonneg (normalOuterRadialNormalize x.down.val)]⟩
+    nlinarith only [hN, norm_nonneg (normalOuterRadialNormalize x.down.val)]⟩
 
 private theorem normalOuterDisc_scaled_target (x : UnitDisc.{0}) :
     (1 / 3 : ℝ) • x.down.val ∈ normalOuterNormalizePDiff.target := by
@@ -2787,7 +2798,7 @@ private theorem normalOuterDisc_scaled_target (x : UnitDisc.{0}) :
   change ‖(1 / 3 : ℝ) • x.down.val‖ < 8 / 23
   rw [norm_smul]
   norm_num
-  linarith [normalOuterDisc_val_norm x]
+  linarith only [normalOuterDisc_val_norm x]
 
 private theorem normalOuterDisc_inverse_normalize (x : UnitDisc.{0}) :
     normalOuterRadialNormalize
@@ -2809,7 +2820,7 @@ private def normalOuterDiscReparamInverse (x : UnitDisc.{0}) : UnitDisc.{0} :=
     have hn1 : normalOuterTubeRadius
         ‖normalOuterNormalizePDiff.symm ((1 / 3 : ℝ) • x.down.val)‖ ≤ 1 / 3 := by
       rw [hn]
-      linarith [normalOuterDisc_val_norm x]
+      linarith only [normalOuterDisc_val_norm x]
     have hr1 := (normalOuterTubeRadius_le_one_iff (norm_nonneg _) hsrc).mp hn1
     change ‖normalOuterNormalizePDiff.symm ((1 / 3 : ℝ) • x.down.val)‖ ^ 2 ≤ 1
     simpa only [one_pow] using pow_le_pow_left₀
@@ -2821,7 +2832,7 @@ theorem normalOuterDiscReparam_smooth :
       (fun x : UnitDisc.{0} => (3 : ℝ) • normalOuterRadialNormalize x.down.val) :=
     (((3 : ℝ) • ContinuousLinearMap.id ℝ ℂ).contDiff.contMDiff).comp
       (normalOuterRadialNormalize_smooth.contMDiffOn.comp_contMDiff contMDiff_disc_val
-        (fun x => by change ‖x.down.val‖ < 5 / 4; linarith [normalOuterDisc_val_norm x]))
+        (fun x => by change ‖x.down.val‖ < 5 / 4; linarith only [normalOuterDisc_val_norm x]))
   have hd : ContMDiff (𝓡∂ 2) (𝓡∂ 2) ∞
       (fun x : UnitDisc.{0} => (normalOuterDiscReparam x).down) :=
     (unitDiscAtlas.contMDiff_iff_subtype_val _).mpr hv
@@ -2854,7 +2865,7 @@ def normalOuterDiscReparamDiffeomorph : UnitDisc.{0} ≃ₘ⟮𝓡∂ 2, 𝓡∂
     apply normalOuterNormalizePDiff.left_inv
     rw [normalOuterNormalizePDiff_source]
     change ‖x.down.val‖ < 5 / 4
-    linarith [normalOuterDisc_val_norm x]
+    linarith only [normalOuterDisc_val_norm x]
   right_inv x := by
     apply ULift.ext
     apply Subtype.ext
@@ -2879,7 +2890,7 @@ theorem normalOuterDiscReparamDiffeomorph_map (x : UnitDisc.{0}) :
     ElementaryPresentation.cappingOuterDiscMap (normalOuterDiscReparamDiffeomorph x) =
       normalOuterRadialMap x.down.val := by
   have hx := normalOuterDisc_val_norm x
-  have hx2 : ‖x.down.val‖ < 5 / 4 := by linarith
+  have hx2 : ‖x.down.val‖ < 5 / 4 := by linarith only [hx]
   have hH := normalOuterRadialDenominator_pos_closed (norm_nonneg x.down.val) hx2.le
   rw [normalOuterRadialMap_factor hH.ne']
   change ((3 : ℝ) • normalOuterRadialNormalize x.down.val) /
@@ -2896,7 +2907,7 @@ theorem normalOuterDiscReparamDiffeomorph_phase (q : ℤ) (x : UnitDisc.{0}) :
     ElementaryPresentation.outerCappingCapPhase q (normalOuterDiscReparamDiffeomorph x) =
       normalOuterTubePhase q x.down.val := by
   have hx := normalOuterDisc_val_norm x
-  have hx2 : ‖x.down.val‖ < 5 / 4 := by linarith
+  have hx2 : ‖x.down.val‖ < 5 / 4 := by linarith only [hx]
   have hH := normalOuterRadialDenominator_pos_closed (norm_nonneg x.down.val) hx2.le
   have he : 3 - (3 / 2 : ℂ) * ((3 : ℝ) • normalOuterRadialNormalize x.down.val) =
       (3 / normalOuterRadialDenominator ‖x.down.val‖ : ℝ) •
@@ -3091,9 +3102,19 @@ theorem normalOuterInverse_function_neg_iff (z : ℂ) (hne : z - (3 / 2 : ℂ) �
       rw [hs] at hi
       have hprod := mul_pos
         (show 0 < ‖(z - (3 / 2 : ℂ))⁻¹ + (12 / 35 : ℂ)‖ ^ 2 - (2 / 35 : ℝ) ^ 2 by
-          nlinarith [hw.2, norm_nonneg ((z - (3 / 2 : ℂ))⁻¹ + (12 / 35 : ℂ))])
+          nlinarith only [hw.2, norm_nonneg ((z - (3 / 2 : ℂ))⁻¹ + (12 / 35 : ℂ))])
         (sq_pos_of_pos hd)
-      nlinarith [hi, hn, hprod, norm_nonneg (z + (3 / 2 : ℂ))]
+      have hkey : (4 / 35 : ℝ) * (‖z + (3 / 2 : ℂ)‖ ^ 2 - (1 / 2 : ℝ) ^ 2) =
+          (‖(z - (3 / 2 : ℂ))⁻¹ + (12 / 35 : ℂ)‖ ^ 2 - (2 / 35 : ℝ) ^ 2) *
+            ‖z - (3 / 2 : ℂ)‖ ^ 2 := by
+        rw [← hi, ← hn]
+        ring
+      have hpos : 0 < (4 / 35 : ℝ) * (‖z + (3 / 2 : ℂ)‖ ^ 2 - (1 / 2 : ℝ) ^ 2) := by
+        rw [hkey]
+        exact hprod
+      have hsq : (1 / 2 : ℝ) ^ 2 < ‖z + (3 / 2 : ℂ)‖ ^ 2 := by
+        linarith only [hpos]
+      nlinarith only [hsq, norm_nonneg (z + (3 / 2 : ℂ))]
   · exact fun h => normalOuterInverse_function_neg z h.1 h.2
 
 theorem normalOuterProduct_isInteriorPoint_iff
@@ -3162,7 +3183,7 @@ theorem normalOuterTubeRatio_lt_three_iff {r : ℝ} (hr : 0 < r) (hr2 : r < 5 / 
     have ha := normalOuterTubeRatio_strictAnti.antitoneOn ⟨hr, hr2⟩ hone (not_lt.mp hn)
     change normalOuterRadialDenominator 1 / 1 ≤ normalOuterRadialDenominator r / r at ha
     rw [hval] at ha
-    linarith
+    linarith only [h, ha]
   · intro h
     have ha := normalOuterTubeRatio_strictAnti hone ⟨hr, hr2⟩ h
     change normalOuterRadialDenominator r / r < normalOuterRadialDenominator 1 / 1 at ha
@@ -3269,12 +3290,12 @@ theorem exists_normalOuterRawCap (x : ℂ) (hx : ‖x‖ ≤ 1) :
     ∃ z : ℂ, ‖z‖ < 5 / 4 ∧ normalOuterRadialMap z = x / (3 - (3 / 2 : ℂ) * x) := by
   let X : UnitDisc.{0} := ULift.up ⟨x, by
     change ‖x‖ ^ 2 ≤ 1
-    nlinarith [norm_nonneg x]⟩
+    nlinarith only [hx, norm_nonneg x]⟩
   let Y := normalOuterDiscReparamDiffeomorph.symm X
   have hY : ‖Y.down.val‖ ≤ 1 := by
     have h := Y.down.property
     change ‖Y.down.val‖ ^ 2 ≤ 1 at h
-    nlinarith [norm_nonneg Y.down.val]
+    nlinarith only [h, norm_nonneg Y.down.val]
   refine ⟨Y.down.val, lt_of_le_of_lt hY (by norm_num), ?_⟩
   have he := normalOuterDiscReparamDiffeomorph_map Y
   change ElementaryPresentation.cappingOuterDiscMap
@@ -3322,7 +3343,7 @@ theorem normalOuterAtlas_cover (q a : ℤ)
   · have hmodel := (mem_planarModel_three z).mp hz
     norm_num only [Complex.ofReal_div, Complex.ofReal_ofNat, Complex.ofReal_neg,
       sub_neg_eq_add] at hmodel
-    have hne : z - (3 / 2 : ℂ) ≠ 0 := norm_pos_iff.mp (by linarith [hmodel.2.1])
+    have hne : z - (3 / 2 : ℂ) ≠ 0 := norm_pos_iff.mp (by linarith only [hmodel.2.1])
     by_cases hlt : ‖z‖ < 3
     · left
       apply (normalOuterHostAtlas_target_iff q x hx).mpr
@@ -3364,7 +3385,7 @@ theorem normalOuterSeam_norm (q : ℤ) (m : Fin (normalT2IntervalDatum q).fillin
     ((linearTorusMap A (unitOf y.1, y.2)).1 : ℂ)‖ = _
   simp only [zero_add, norm_mul,
     Circle.norm_coe, mul_one, Complex.norm_real]
-  rw [Real.norm_of_nonneg (by linarith [hy.2])]
+  rw [Real.norm_of_nonneg (by linarith only [hy.2])]
   ring
 
 theorem normalOuterSeam_domain (q : ℤ) (m : Fin (normalT2IntervalDatum q).fillingCount)
@@ -3377,7 +3398,8 @@ theorem normalOuterSeam_domain (q : ℤ) (m : Fin (normalT2IntervalDatum q).fill
   have hp := norm_sub_norm_le z (3 / 2 : ℂ)
   have hm := norm_sub_norm_le z (-3 / 2 : ℂ)
   norm_num at hp hm
-  exact ⟨by linarith [hy.1], by linarith [hy.2], by linarith [hy.2]⟩
+  exact ⟨by linarith only [hn, hy.1], by linarith only [hn, hp, hy.2],
+    by linarith only [hn, hm, hy.2]⟩
 
 theorem normalOuterMatchingUnit (c : ConeFilling) (hp : c.p = 1) :
     c.matchingUnit = chartConventionUnit 1 c.q c.a c.b (by

@@ -72,18 +72,14 @@ theorem target_iff_per_direction
   constructor
   · intro h
     rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp_succ] at h
-    refine ⟨h.1, ?_⟩
-    intro i
-    have h_step := h.2 i
-    rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.one_iff_memW1p]
-      at h_step
-    exact h_step
+    exact ⟨h.1, fun i =>
+      DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.one_iff_memW1p.mp
+        (h.2 i)⟩
   · rintro ⟨h_first, h_second⟩
     rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp_succ]
-    refine ⟨h_first, ?_⟩
-    intro i
-    rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.one_iff_memW1p]
-    exact h_second i
+    exact ⟨h_first, fun i =>
+      DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.one_iff_memW1p.mpr
+        (h_second i)⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chosenMixedSecondPartial_memW1p_of_chartPushed_memWkp_three
@@ -101,15 +97,9 @@ theorem chosenMixedSecondPartial_memW1p_of_chartPushed_memWkp_three
     DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
       (chosenMixedSecondPartial (I := I) (M := M) g α u_h l i)
       (chartTargetEuclid (I := I) (M := M) α) := by
-  have h_first : DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-      (d := Module.finrank ℝ E) 2 2
-      (chartPushedChosenFirstPartial (I := I) (M := M) g α u_h l)
-      (chartTargetEuclid (I := I) (M := M) α) :=
-    h_chartPushed_memWkp_three.chosenWeakPartial_mem l
-  have h_second := h_first.chosenWeakPartial_mem i
-  rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.one_iff_memW1p]
-    at h_second
-  exact h_second
+  have h_first := h_chartPushed_memWkp_three.chosenWeakPartial_mem l
+  exact DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.one_iff_memW1p.mp
+    (h_first.chosenWeakPartial_mem i)
 
 theorem chartPushedChosenFirstPartial_memWkp_two_of_chartPushed_memWkp_three
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -128,12 +118,11 @@ theorem chartPushedChosenFirstPartial_memWkp_two_of_chartPushed_memWkp_three
       (d := Module.finrank ℝ E) 2 2
       (chartPushedChosenFirstPartial (I := I) (M := M) g α u_h l)
       (chartTargetEuclid (I := I) (M := M) α) := by
-  rw [target_iff_per_direction (I := I) (M := M) g α u_h l]
-  refine ⟨chartPushedChosenFirstPartial_memW1p_two
-    (I := I) (M := M) g α hu_h l, ?_⟩
-  intro i
-  exact chosenMixedSecondPartial_memW1p_of_chartPushed_memWkp_three
-    (I := I) (M := M) g α u_h h_chartPushed_memWkp_three l i
+  exact (target_iff_per_direction (I := I) (M := M) g α u_h l).mpr
+    ⟨chartPushedChosenFirstPartial_memW1p_two
+      (I := I) (M := M) g α hu_h l,
+     fun i => chosenMixedSecondPartial_memW1p_of_chartPushed_memWkp_three
+      (I := I) (M := M) g α u_h h_chartPushed_memWkp_three l i⟩
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in

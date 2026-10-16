@@ -67,10 +67,9 @@ theorem heat_pot_hopf_boundary_point_on_compact_annulus
       (levelSetOutwardNormal (I := I) (G.metric tau) rho p) < 0 := by
   let X : Real → (x : M) → TangentSpace I x := fun _ x => 0
   have hu_cont : ContinuousOn (fun q : Real × M => u q.1 q.2)
-      (Set.Icc 0 tau ×ˢ {x | r ≤ rho x ∧ rho x ≤ R}) := by
-    apply hsol.jointCont.mono
-    intro q hq
-    exact ⟨⟨hq.1.1, hq.1.2.trans htau.2.le⟩, Set.mem_univ q.2⟩
+      (Set.Icc 0 tau ×ˢ {x | r ≤ rho x ∧ rho x ≤ R}) :=
+    hsol.jointCont.mono fun q hq =>
+      ⟨⟨hq.1.1, hq.1.2.trans htau.2.le⟩, Set.mem_univ q.2⟩
   have hu_time : ∀ t ∈ Set.Icc 0 tau, 0 < t → ∀ x : M,
       DifferentiableWithinAt Real (fun s => u s x) (Set.Icc 0 tau) t := by
     intro t ht htpos x
@@ -106,9 +105,10 @@ theorem heat_pot_hopf_boundary_point_on_compact_annulus
     have hderiv : derivWithin (fun s => u s x) (Set.Icc 0 tau) t =
         laplacianAt (I := I) G t (u t) x + V t x * u t x :=
       (hsol.equation t htreg x).hasDerivWithinAt.derivWithin huniq
-    unfold parabolicOperatorWithDrift heatOperatorWithDrift driftTerm
+    unfold parabolicOperatorWithDrift heatOperatorWithDrift X
     rw [hderiv]
-    simp [X]
+    simp only [driftTerm_zero_drift, add_zero]
+    linarith
   exact scalar_hopf_boundary_point_with_potential_on_compact_annulus
     (I := I) G htau.1 X V L rho hrho hr hrR heta hK hkappa hinit
     halpha hdom hgrad_lower (by simpa only [X] using hheat_upper) u
@@ -211,11 +211,11 @@ theorem heat_pot_hopf_boundary_point_on_compact_annulus_of_metricFamilySmoothOn
   have hQne : Q.Nonempty :=
     ⟨(0, p), ⟨⟨le_rfl, htau.1.le⟩, hpK⟩⟩
   have hQcompact : IsCompact Q := isCompact_Icc.prod hK
-  have hq_cont : ContinuousOn q Q := by
-    exact (G.gradient_norm_sq_continuousOn hG hslab hrho).mono
+  have hq_cont : ContinuousOn q Q :=
+    (G.gradient_norm_sq_continuousOn hG hslab hrho).mono
       (fun z hz => ⟨hz.1, Set.mem_univ z.2⟩)
-  have hell_cont : ContinuousOn ell Q := by
-    exact (G.laplacianAt_continuousOn hG hslab
+  have hell_cont : ContinuousOn ell Q :=
+    (G.laplacianAt_continuousOn hG hslab
       (uniqueDiffOn_Icc htau.1) hconn hrho).abs.mono
       (fun z hz => ⟨hz.1, Set.mem_univ z.2⟩)
   obtain ⟨pm, hpm, hpmin⟩ := hQcompact.exists_isMinOn hQne hq_cont
@@ -247,11 +247,12 @@ theorem heat_pot_hopf_boundary_point_on_compact_annulus_of_metricFamilySmoothOn
   have hgap : 0 < R - r := sub_pos.mpr hrR
   have hkappa : 0 < kappa := by
     dsimp only [kappa]
-    linarith [div_pos hgap htau_sq]
+    exact lt_of_lt_of_le (div_pos hgap htau_sq)
+      (le_add_of_nonneg_right zero_le_one)
   have hinit : R ≤ r + kappa * tau ^ 2 := by
     have hratio : (R - r) / tau ^ 2 < kappa := by
       dsimp only [kappa]
-      linarith
+      exact lt_add_one _
     have hmul := (div_lt_iff₀ htau_sq).mp hratio
     linarith
   let alpha : Real := (2 * kappa * tau + B) / m + 1
@@ -260,17 +261,17 @@ theorem heat_pot_hopf_boundary_point_on_compact_annulus_of_metricFamilySmoothOn
       (mul_nonneg (mul_nonneg (by positivity) hkappa.le) htau.1.le) hB
   have halpha : 0 < alpha := by
     dsimp only [alpha]
-    linarith [div_nonneg hnum hm.le]
+    exact lt_of_le_of_lt (div_nonneg hnum hm.le) (lt_add_one _)
   have hdom : 2 * kappa * tau + B ≤ alpha * m := by
     apply le_of_lt ((div_lt_iff₀ hm).mp ?_)
     dsimp only [alpha]
-    linarith
+    exact lt_add_one _
   have hheat_upper : ∀ t ∈ Set.Icc 0 tau, 0 < t →
       ∀ x ∈ interior K,
         heatOperatorWithDrift (I := I) G t
           (fun y => (0 : TangentSpace I y)) rho x ≤ B := by
     intro t ht htpos x hx
-    simpa [heatOperatorWithDrift, driftTerm] using
+    simpa only [heatOperatorWithDrift, driftTerm_zero_drift, add_zero] using
       hlap_upper t ht htpos x hx
   have hgrad_boundary : 0 < (G.metric tau).inner p
       (gradientFun (I := I) (G.metric tau) rho p)

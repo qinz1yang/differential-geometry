@@ -34,6 +34,40 @@ theorem exists_smooth_least_ricci_field_on_roundCylinder
           (w x - cylinderAxis x) (w x - cylinderAxis x)) ≤ 92354 * ε := by
   classical
   let IC := (𝓡 2).prod 𝓘(ℝ)
+  letI : NontriviallyNormedField ℝ := inferInstance
+  letI : NormedAddCommGroup ℝ := inferInstance
+  letI : NormedSpace ℝ ℝ := inferInstance
+  letI : TopologicalSpace ℝ := inferInstance
+  letI : NormedAddCommGroup (EuclideanSpace ℝ (Fin 2)) := inferInstance
+  letI : NormedSpace ℝ (EuclideanSpace ℝ (Fin 2)) := inferInstance
+  letI : TopologicalSpace (EuclideanSpace ℝ (Fin 2)) := inferInstance
+  letI : NormedAddCommGroup (EuclideanSpace ℝ (Fin 2) × ℝ) := inferInstance
+  letI : NormedSpace ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) := inferInstance
+  letI : TopologicalSpace (EuclideanSpace ℝ (Fin 2) × ℝ) := inferInstance
+  letI : TopologicalSpace (ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) := inferInstance
+  letI : TopologicalSpace (Metric.sphere (0 : E) 1 × ℝ) := inferInstance
+  letI : ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ)
+      (Metric.sphere (0 : E) 1 × ℝ) := inferInstance
+  letI : IsManifold ((𝓡 2).prod 𝓘(ℝ)) ∞ (Metric.sphere (0 : E) 1 × ℝ) := inferInstance
+  letI : T2Space (Metric.sphere (0 : E) 1 × ℝ) := inferInstance
+  letI : BoundarylessManifold ((𝓡 2).prod 𝓘(ℝ)) (Metric.sphere (0 : E) 1 × ℝ) := inferInstance
+  letI : ∀ x : Metric.sphere (0 : E) 1 × ℝ, TopologicalSpace (TangentSpace IC x) :=
+    fun x ↦ inferInstance
+  letI : ∀ x : Metric.sphere (0 : E) 1 × ℝ, AddCommGroup (TangentSpace IC x) :=
+    fun x ↦ inferInstance
+  letI : ∀ x : Metric.sphere (0 : E) 1 × ℝ, Module ℝ (TangentSpace IC x) :=
+    fun x ↦ inferInstance
+  letI : FiberBundle (EuclideanSpace ℝ (Fin 2) × ℝ)
+      (TangentSpace IC : Metric.sphere (0 : E) 1 × ℝ → Type _) := inferInstance
+  letI : VectorBundle ℝ (EuclideanSpace ℝ (Fin 2) × ℝ)
+      (TangentSpace IC : Metric.sphere (0 : E) 1 × ℝ → Type _) := inferInstance
+  letI : TopologicalSpace (TotalSpace (EuclideanSpace ℝ (Fin 2) × ℝ)
+      (TangentSpace IC : Metric.sphere (0 : E) 1 × ℝ → Type _)) := inferInstance
+  letI : ChartedSpace
+      (ModelProd (ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) (EuclideanSpace ℝ (Fin 2) × ℝ))
+      (TotalSpace (EuclideanSpace ℝ (Fin 2) × ℝ)
+        (TangentSpace IC : Metric.sphere (0 : E) 1 × ℝ → Type _)) := inferInstance
+  letI : FiniteDimensional ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) := inferInstance
   choose a v hv he hmin ha hs hp hd using fun x (hx : x ∈ U) ↦
     exists_least_ricci_direction_on_roundCylinder g x ε hε (hsmall x hx)
   let μ := fun x ↦ if hx : x ∈ U then a x hx else 0

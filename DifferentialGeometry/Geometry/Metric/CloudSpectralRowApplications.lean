@@ -32,7 +32,8 @@ theorem cfs04_single_centre_span_clause (x₀ : H) (r : H → ℝ) (hr : 0 < r x
     ∀ z ∈ ball x₀ (ℓ * r x₀), (∀ y ∈ Vᗮ, (Q z).starProjection y = y) ∧
       Vᗮ.starProjection ((Q z).starProjection (z - ∑ i ∈ ({x₀} : Finset H), w i z • i)) =
         Vᗮ.starProjection (z - x₀) :=
-  cfs04_orthogonal_span_clause {x₀} r (fun i hi => by rw [Finset.mem_singleton.mp hi]; exact hr)
+  cfs04_orthogonal_span_clause (I := {x₀}) (ℓ := ℓ) (x₀ := x₀) (v := x₀)
+    r (fun i hi => by rw [Finset.mem_singleton.mp hi]; exact hr)
     P hℓ (Finset.mem_singleton_self x₀) (mem_ball_self (by positivity))
 
 /-- The one-centre clause in the Euclidean plane with the zero plane. -/
@@ -49,9 +50,8 @@ theorem cfs04_span_clause_euclidean_plane (z : EuclideanSpace ℝ (Fin 2))
           (⊥ : Submodule ℝ (EuclideanSpace ℝ (Fin 2)))ᗮ.starProjection).toLinearMap
         μ).starProjection y = y := by
   intro V y hy
-  exact (cfs04_single_centre_span_clause (0 : EuclideanSpace ℝ (Fin 2)) (fun _ => 1) one_pos
-    (fun _ => ⊥) one_pos z (by
-      rw [mem_ball] at hz ⊢
-      linarith)).1 y hy
+  exact (cfs04_single_centre_span_clause (ℓ := 1) (0 : EuclideanSpace ℝ (Fin 2)) (fun _ => 1) one_pos
+    (fun _ => ⊥) one_pos z (mem_ball.mpr
+      (lt_trans (mem_ball.mp hz) (by norm_num : (1 : ℝ) / 100 < 1 * 1)))).1 y hy
 
 end GC.MetricGeometry

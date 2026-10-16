@@ -227,7 +227,7 @@ example
         ((seedTrace n).point ((Hs n).activeStage (ts n)) ((Hs n).activeStage_mono (has n))
           ((Hs n).activeStage_mono (hsT n))) (ys n) ≠ ⊤) :
     ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∀ T : ℝ, 0 < T → DepthExtendable Hs ts ys R σ T  :=
-  kRouteHICond_noJ10_firstExit_P6JG (Cext := Ctime' * (max Cg 1).toNNReal) (hphi := hphi)
+  kRouteHICond_noJ10_firstExit_P6JG (hphi := hphi)
     (recordsF := recordsF) (hHI := hHI) (hend := hend) (hGi := hGi) (hcan := hcan) (hδF := hδF)
     (hqcan := hqcan) (hpar := hpar) (hscale := hscale) (hbirthA := hbirthA) (hθcap := hθcap)
     (hpinch := hpinch) (hslab := hslab) (hat := hat) (hts := hts) (hderG := hderG) (hnot := hnot)
@@ -240,7 +240,7 @@ example
     (hC2 := hC2) (hr := hr) (hsmall := hsmall) (hclock := hclock) (a₀X := a₀X) (ha₀X := ha₀X)
     (hpinX := hpinX) (hRa := hRa) (qX := qX) (T₀X := T₀X) (hT₀X := hT₀X) (recordsX := recordsX)
     (hOldX := hOldX) (hcanX := hcanX) (hDmX := hDmX) (haccX := haccX) (hmX := hmX) (hsepX := hsepX)
-    (hfinX := hfinX)
+    (hfinX := hfinX) (Cext := Ctime' * (max Cg 1).toNNReal)
     (hextend := crossingDepthHI_extend_noJ10_CXJP hphi recordsF hHI hend hGi hcan hδF hqcan hpar
       hscale hbirthA hθcap hpinch hslab hat hts hderG hnot hT₀ hRt Hs ts ys R hHs hts' hys hRn hR
       hRlim Tn aSeed haT hsT has pT seedTrace L hL hgood hwin hC2 hr hsmall hclock a₀X ha₀X hpinX

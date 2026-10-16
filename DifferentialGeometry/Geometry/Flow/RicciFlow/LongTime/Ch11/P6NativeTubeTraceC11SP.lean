@@ -40,9 +40,9 @@ theorem isOpen_traceTube_C11SP (H : ObservedHistory.{u}) (first j : Fin (H.event
       · rintro ⟨z, hz, rfl⟩
         exact ⟨hf, Classical.choice z.property, hz⟩
     rw [hset]
-    apply (H.backwardSurvivorDomain first j hf).isOpen.isOpenMap_subtype_val
-    exact hU.preimage
-      (H.backwardSurvivorMap_isSmoothEmbedding first j hf first le_rfl hf).contMDiff.continuous
+    exact (H.backwardSurvivorDomain first j hf).isOpen.isOpenMap_subtype_val _
+      (hU.preimage
+        (H.backwardSurvivorMap_isSmoothEmbedding first j hf first le_rfl hf).contMDiff.continuous)
   · have hset : {x : (H.stage j).Carrier |
         ∃ (hf : first ≤ j) (A : BackwardPointTrace H first j hf x), A.point first le_rfl hf ∈ U} =
         ∅ := by

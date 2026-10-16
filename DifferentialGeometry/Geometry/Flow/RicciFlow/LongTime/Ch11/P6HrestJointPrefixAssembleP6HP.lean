@@ -1055,35 +1055,18 @@ theorem hrestP_of_slots_P6HP {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hT₀m (hφ.id_le k)).trans (hT₀l (φ k))
   have hQR' : ∀ k, Qt k < R (φ k) := fun k => (hQm (hφ.id_le k)).trans_lt (hQR (φ k))
   rcases hcls4 with hev | hfin | hst | hho
-  · have hselE : ∀ k, ¬ (Kh (φ k)).HasSpatialCanonicalTimeControl η₁ C1₁ C2₁ Ctime₁ (σ (φ k))
-        (y (φ k)) := fun k hg =>
-      hsel (φ k) (hasSpatialCanonicalTimeControl_mono_all_P6P hηε hsmall hdomF.1 hdomF.2.1
-        hdomF.2.2 hg)
-    have hgood8 : ∀ k, ∀ (v : Icc (0 : ℝ) (Kh (φ k)).horizon) (hav : aSeed (φ k) ≤ v)
-        (hvs : v ≤ σ (φ k)), (σ (φ k) : ℝ) - L (φ k) ^ 2 / R (φ k) ≤ (v : ℝ) →
-        ∀ z : ((Kh (φ k)).stageAt v).Carrier,
-          riemannianEDistOf ((Kh (φ k)).stageMetric ((Kh (φ k)).activeStage v) v)
-              ((seedTrace (φ k)).point ((Kh (φ k)).activeStage v)
-                ((Kh (φ k)).activeStage_mono hav)
-                ((Kh (φ k)).activeStage_mono (hvs.trans (hsT (φ k))))) z ≤
-            riemannianEDistOf ((Kh (φ k)).stageMetric ((Kh (φ k)).activeStage (σ (φ k)))
-                (σ (φ k)))
-                ((seedTrace (φ k)).point ((Kh (φ k)).activeStage (σ (φ k)))
-                  ((Kh (φ k)).activeStage_mono (has (φ k)))
-                  ((Kh (φ k)).activeStage_mono (hsT (φ k)))) (y (φ k)) +
-              ENNReal.ofReal (L (φ k) / Real.sqrt (R (φ k))) →
-          8 * R (φ k) ≤ metricScalarAt ((Kh (φ k)).stageMetric ((Kh (φ k)).activeStage v) v) z →
-          (Kh (φ k)).HasSpatialCanonicalTimeControl ε C1 C2 Ctime v z :=
-      fun k v hav hvs hv z hz h8 => hgood (φ k) v hav hvs hv z hz
-        ((mul_le_mul_of_nonneg_right (by norm_num : (4 : ℝ) ≤ 8)
-          (hRpos (φ k)).le).trans h8)
-    exact hrerunE8' A hA (fun k => ind (φ k)) (fun k => Tno (φ k)) (fun k => pTo (φ k))
+  · exact hrerunE8' A hA (fun k => ind (φ k)) (fun k => Tno (φ k)) (fun k => pTo (φ k))
       (fun k => r (φ k)) (fun k => hr (φ k)) hlate' (fun k => htime (φ k))
       (fun k => hsmallo (φ k)) (fun k => hvolo (φ k)) (fun k => aSeed (φ k))
       (fun k => haT (φ k)) (fun k => hclock (φ k)) (fun k => h1 (φ k)) (fun k => hsm (φ k))
       hT₀l' (fun k => seedTrace (φ k)) (fun k => σ (φ k)) (fun k => y (φ k)) (fun k => R (φ k))
       (fun k => hsT (φ k)) (fun k => has (φ k)) (fun k => L (φ k)) (fun k => hRdef (φ k))
-      (fun k => hRpos (φ k)) hRr' hQR' (hL.comp hφt) hselE hgood8
+      (fun k => hRpos (φ k)) hRr' hQR' (hL.comp hφt)
+      (fun k hg => hsel (φ k) (hasSpatialCanonicalTimeControl_mono_all_P6P hηε hsmall hdomF.1
+        hdomF.2.1 hdomF.2.2 hg))
+      (fun k v hav hvs hv z hz h8 => hgood (φ k) v hav hvs hv z hz
+        ((mul_le_mul_of_nonneg_right (by norm_num : (4 : ℝ) ≤ 8)
+          (hRpos (φ k)).le).trans h8))
       (fun T hT => hφt.eventually (hwin T hT)) (fun T hT => hφt.eventually (hwin' T hT))
       (hroomT.comp hφt) (hradii.comp hφt) (fun k => hQρ (φ k)) (fun k => hroom (φ k))
       (fun k => hball (φ k)) (hφt.eventually hdistσ)

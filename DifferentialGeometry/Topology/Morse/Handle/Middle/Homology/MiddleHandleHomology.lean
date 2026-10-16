@@ -193,7 +193,9 @@ theorem nonempty_homeomorph_level_diff (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       have hr₀ := (D.chart p hp).hr₀
       have hm : morseNorm n (l • y) < (D.chart p hp).r₀ := by
         rw [ModelField.morseNorm_smul, abs_of_nonneg hl0]
-        nlinarith [ModelField.morseNorm_nonneg y]
+        first
+          | nlinarith only [hl1, hy', ModelField.morseNorm_nonneg y]
+          | nlinarith [ModelField.morseNorm_nonneg y]
       refine ⟨⟨l • y, hm, rfl⟩, ?_⟩
       rw [(D.chart p hp).hnorm _ (hm.le.trans (D.r₀_lt_R p hp).le), hnf,
         DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split,
@@ -594,7 +596,9 @@ theorem isHomotopyEquivInclusion_slab (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     have hm : morseNorm n z < Real.sqrt (t - f r) := hz1.trans_le (min_le_right _ _)
     have hm2 : morseNorm n z ^ 2 < t - f r :=
       (Real.lt_sqrt (ModelField.morseNorm_nonneg z)).1 hm
-    nlinarith
+    first
+      | linarith only [hsq, hm2]
+      | nlinarith
   have hAB : f ⁻¹' Icc a t ⊆ f ⁻¹' Icc a t' \ D.slabCap τ := by
     intro y hy
     refine ⟨⟨hy.1, hy.2.trans (by linarith)⟩, fun hcap => ?_⟩
@@ -856,7 +860,7 @@ theorem tube_disjoint (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeS
       · have : a = 0 := le_antisymm (h0 ▸ hv) ha0
         linarith
       · have hm : 0 ≤ (a₁ - a) * (a₁ - b) := mul_nonneg (by linarith) (by linarith)
-        have : a₁ * (b + a) ≤ a₁ * (b₁ + a₁) := by nlinarith
+        have : a₁ * (b + a) ≤ a₁ * (b₁ + a₁) := by first | linarith only [hm, hprod] | nlinarith
         exact le_of_mul_le_mul_left this h0
     · refine le_max_of_le_right ?_
       have h2 : b₁ * a₁ ≤ δ ^ 2 * r ^ 2 := by
@@ -887,20 +891,24 @@ theorem tube_disjoint (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeS
         hsplit, hfy]
       have : ‖negPart (D.chart y hy).hk w₂‖ ^ 2 ≤ δ ^ 2 :=
         pow_le_pow_left₀ (norm_nonneg _) hu₂.le 2
-      nlinarith [sq_nonneg ‖posPart (D.chart y hy).hk w₂‖]
+      first
+        | linarith only [this, hδ2, sq_nonneg ‖posPart (D.chart y hy).hk w₂‖]
+        | nlinarith [sq_nonneg ‖posPart (D.chart y hy).hk w₂‖]
     set B := max (morseNorm n w ^ 2) (2 * ε + 2 * (D.rm x hx * δ)) with hB
     have hBrm : B < D.rm x hx ^ 2 := by
       apply max_lt
       · exact pow_lt_pow_left₀ hw (ModelField.morseNorm_nonneg w) two_ne_zero
       · by_contra hcon
         push Not at hcon
-        have h0 : 0 ≤ D.rm x hx ^ 2 - 2 * ε := by nlinarith
+        have h0 : 0 ≤ D.rm x hx ^ 2 - 2 * ε := by first | linarith only [hrm8, hε] | nlinarith
         have h3 : (D.rm x hx ^ 2 - 2 * ε) ^ 2 ≤ (2 * (D.rm x hx * δ)) ^ 2 :=
           pow_le_pow_left₀ h0 (by linarith) 2
         have h4 : (2 * (D.rm x hx * δ)) ^ 2 = 4 * D.rm x hx ^ 2 * δ ^ 2 := by ring
         have h5 : D.rm x hx ^ 2 * δ ^ 2 ≤ D.rm x hx ^ 2 * ε :=
           mul_le_mul_of_nonneg_left hδ2.le (sq_nonneg _)
-        nlinarith [sq_nonneg (D.rm x hx ^ 2), mul_pos hε (pow_pos hrm 2)]
+        first
+          | nlinarith only [h3, h4, h5, hrm8, hε, hrm]
+          | nlinarith [sq_nonneg (D.rm x hx ^ 2), mul_pos hε (pow_pos hrm 2)]
     have hB0 : 0 ≤ B := le_max_of_le_left (sq_nonneg _)
     set S : Set (Fin n → ℝ) := {z | morseNorm n z ^ 2 ≤ B} with hS
     set O := (D.chart x hx).χ '' {z | morseNorm n z < D.rm x hx} with hO
@@ -1017,7 +1025,9 @@ theorem tubeCoord_spec (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLike
   have hδrm : δ ^ 2 * D.rm x hx ^ 2 < ε ^ 2 := by
     have h1 : δ * D.rm x hx < ε := (lt_div_iff₀ hrm).1 hδr
     have h2 : 0 ≤ δ * D.rm x hx := by positivity
-    nlinarith
+    first
+      | nlinarith only [h1, h2, hε]
+      | nlinarith
   set c := f x + ε with hc
   have hcab : c ∈ Icc a b := ⟨by linarith, by linarith⟩
   have hcU : ∀ y, f y = c → dfV I f D.V y = -1 := fun y hy =>
@@ -2293,21 +2303,27 @@ theorem tubeCoord_smallDisc (D : GradientLikeStrip I f a b crit) {x : M} (hx : x
   set w : Fin n → ℝ := recombine (D.chart x hx).hk u 0 with hw
   have hun : ‖u‖ ≤ ρ₁ := by
     rw [hu, norm_smul, Real.norm_eq_abs, abs_of_pos hρ₁, hnormE]
-    nlinarith
+    first
+      | nlinarith only [hyn, hρ₁]
+      | nlinarith
   have hwR : morseNorm n w ≤ (D.chart x hx).R := by
     have h2 := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_recombine_sq
       (D.chart x hx).hk u 0
     rw [norm_zero] at h2
     have h0 : 0 ≤ morseNorm n w := norm_nonneg _
     have hu0 : 0 ≤ ‖u‖ := norm_nonneg _
-    nlinarith
+    first
+      | nlinarith only [h2, h0, hu0, hun, hρ₁R]
+      | nlinarith
   have hsrc := (D.chart x hx).hsrc w hwR
   have hf : f ((D.chart x hx).χ w) < f x + ε := by
     rw [(D.chart x hx).hnorm w hwR,
       DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split,
       DifferentialGeometry.Topology.Morse.CellAttachment.posPart_recombine,
       DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine, norm_zero]
-    nlinarith [norm_nonneg u]
+    first
+      | nlinarith only [hun, hρ₁, norm_nonneg u]
+      | nlinarith [norm_nonneg u]
   have hsd : D.smallDiscMap x μ ρ₁ y = (D.chart x hx).χ w := by
     unfold smallDiscMap
     simp only [hx, ↓reduceDIte]
@@ -2423,7 +2439,9 @@ theorem discClass_tube_local (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
         · change 0 < (1 - s) * ρ + s * ρ'
           linarith
         · change (1 - s) * ρ + s * ρ' < D.rm x hx
-          nlinarith
+          first
+            | linarith only [h1, h2, h3, h4]
+            | nlinarith
       · subst h
         constructor
         · change 0 < (1 - 1) * ρ + 1 * ρ'
@@ -2435,7 +2453,9 @@ theorem discClass_tube_local (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
       intro s hs y hy
       rw [Metric.mem_closedBall, dist_zero_right] at hy
       rw [norm_smul, Real.norm_eq_abs, abs_of_pos (hδs s hs).1]
-      nlinarith [(hδs s hs).1, (hδs s hs).2, norm_nonneg y]
+      first
+        | nlinarith only [(hδs s hs).1, (hδs s hs).2, hy, hrmR, norm_nonneg y]
+        | nlinarith [(hδs s hs).1, (hδs s hs).2, norm_nonneg y]
     refine Handle.discClass_eq_of_homotopy _ _ _ _
       (fun s y => (D.chart x hx).χ (recombine (D.chart x hx).hk (δs s • y) 0)) ?_ ?_ ?_ ?_ ?_ g
     · refine (D.chart x hx).χ.continuousOn.comp
@@ -2459,7 +2479,9 @@ theorem discClass_tube_local (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
       refine ⟨(hstripL _ (hnδ s hs y hy)).le, ?_⟩
       change f ((D.chart x hx).χ (recombine (D.chart x hx).hk (δs s • y) 0)) ≤ t'
       rw [h1]
-      nlinarith [sq_nonneg ‖δs s • y‖]
+      first
+        | linarith only [sq_nonneg ‖δs s • y‖, hτt', hε]
+        | nlinarith [sq_nonneg ‖δs s • y‖]
     · intro s hs y hy
       have hy' : y ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin (D.chart x hx).k)) 1 :=
         Metric.sphere_subset_closedBall hy
@@ -2470,9 +2492,13 @@ theorem discClass_tube_local (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
       refine ⟨⟨(hstripL _ (hnδ s hs y hy')).le, ?_⟩, hnotcap _ ?_⟩
       · change f ((D.chart x hx).χ (recombine (D.chart x hx).hk (δs s • y) 0)) ≤ t'
         rw [h1]
-        nlinarith [sq_nonneg ‖δs s • y‖]
+        first
+          | linarith only [sq_nonneg ‖δs s • y‖, hτt', hε]
+          | nlinarith [sq_nonneg ‖δs s • y‖]
       · rw [h1]
-        nlinarith [sq_nonneg ‖δs s • y‖]
+        first
+          | nlinarith only [hpos]
+          | nlinarith [sq_nonneg ‖δs s • y‖]
   have hρ : 0 < δ / 2 := by linarith
   have hnormz : ∀ y ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin (D.chart x hx).k)) 1,
       morseNorm n (recombine (D.chart x hx).hk ((δ / 2) • y) 0) ≤ δ / 2 := by
@@ -2484,7 +2510,9 @@ theorem discClass_tube_local (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
     rw [norm_zero, norm_smul, Real.norm_of_nonneg hρ.le] at h1
     have h3 : δ / 2 * ‖y‖ ≤ δ / 2 := mul_le_of_le_one_right hρ.le hy1
     have h4 : 0 ≤ δ / 2 * ‖y‖ := by positivity
-    nlinarith
+    first
+      | nlinarith only [h1, h2, h3, h4]
+      | nlinarith
   have hRle : δ / 2 ≤ (D.chart x hx).R := hρrm.le.trans hrmR
   have hcontR : Continuous (fun y : EuclideanSpace ℝ (Fin (D.chart x hx).k) =>
       recombine (D.chart x hx).hk ((δ / 2) • y) 0) :=
@@ -2513,8 +2541,9 @@ theorem discClass_tube_local (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
     · rw [(D.chart x hx).hnorm _ (hnz.trans hRle),
         DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split,
         ModelField.posPart_recombine, hxτ, norm_zero]
-      nlinarith [sq_nonneg ‖negPart (D.chart x hx).hk
-        (recombine (D.chart x hx).hk ((δ / 2) • y) 0)‖]
+      first
+        | linarith only [sq_nonneg ‖negPart (D.chart x hx).hk (recombine (D.chart x hx).hk ((δ / 2) • y) 0)‖, hτt', hε]
+        | nlinarith [sq_nonneg ‖negPart (D.chart x hx).hk (recombine (D.chart x hx).hk ((δ / 2) • y) 0)‖]
     · rw [D.flow_zero]
       exact ⟨_, ⟨lt_of_le_of_lt hnz hρrm, lt_of_le_of_lt hneg (by linarith)⟩, rfl⟩
   have htc : ∀ y ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin (D.chart x hx).k)) 1,
@@ -2774,7 +2803,9 @@ theorem discClass_leftDisc_eq_smallDisc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
   have hsq2 : Real.sqrt (2 * ε) ^ 2 = 2 * ε := Real.sq_sqrt (by linarith)
   have hsrm : Real.sqrt (2 * ε) < D.rm x hx := by
     rw [Real.sqrt_lt' hrm0]
-    nlinarith [(hεr x hx).2]
+    first
+      | linarith only [(hεr x hx).2, hε]
+      | nlinarith [(hεr x hx).2]
   have htτ' : 0 < τ - ε - t := by linarith
   have hLnorm : ∀ u : EuclideanSpace ℝ (Fin (D.chart x hx).k),
       morseNorm n (recombine (D.chart x hx).hk u 0) = ‖u‖ := by
@@ -2866,9 +2897,13 @@ theorem discClass_leftDisc_eq_smallDisc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       ((D.chart x hx).χ (recombine (D.chart x hx).hk (c y • y) 0)) hT0
     refine ⟨?_, ?_⟩
     · change a ≤ f (G y)
-      nlinarith [sq_nonneg ‖c y • y‖]
+      first
+        | linarith only [hlo, hfz, hsq, hT1, ht]
+        | nlinarith [sq_nonneg ‖c y • y‖]
     · change f (G y) ≤ t'
-      nlinarith [sq_nonneg ‖c y • y‖]
+      first
+        | linarith only [hhi, hfz, sq_nonneg ‖c y • y‖, hτt', hε]
+        | nlinarith [sq_nonneg ‖c y • y‖]
   have hGA : ∀ y : EuclideanSpace ℝ (Fin (D.chart x hx).k), y ≠ 0 → f (G y) < τ := by
     intro y hy
     have hT0 : 0 ≤ T y := mul_nonneg (le_max_left _ _) htτ'.le
@@ -2877,7 +2912,9 @@ theorem discClass_leftDisc_eq_smallDisc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     have hhi := GradientLikeStrip.f_flow_le (D := D) hf
       ((D.chart x hx).χ (recombine (D.chart x hx).hk (c y • y) 0)) hT0
     change f (D.flow (T y) ((D.chart x hx).χ (recombine (D.chart x hx).hk (c y • y) 0))) < τ
-    nlinarith [sq_nonneg ‖c y • y‖]
+    first
+      | nlinarith only [hhi, hfz, hpos]
+      | nlinarith [sq_nonneg ‖c y • y‖]
   have hSeq : ∀ (δ : ℝ) (y : EuclideanSpace ℝ (Fin (D.chart x hx).k)),
       D.smallDiscMap x (D.chart x hx).k δ y =
         (D.chart x hx).χ (recombine (D.chart x hx).hk (δ • y) 0) := by
@@ -2898,7 +2935,9 @@ theorem discClass_leftDisc_eq_smallDisc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       rw [hSeq]
       have hy' : ‖(1 - 3 / 4 * (1 : ℝ)) • y‖ ≤ 1 / 2 := by
         rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (by norm_num)]
-        nlinarith [norm_nonneg y]
+        first
+          | linarith only [hy]
+          | nlinarith [norm_nonneg y]
       change D.flow (T _) ((D.chart x hx).χ (recombine (D.chart x hx).hk (c _ • _) 0)) = _
       simp only [T, c]
       rw [max_eq_left (by linarith), zero_mul, D.flow_zero, max_eq_right hy', smul_smul]
@@ -2908,7 +2947,9 @@ theorem discClass_leftDisc_eq_smallDisc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       rw [Metric.mem_closedBall, dist_zero_right] at hy
       apply hGB
       rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (by linarith [hs.2])]
-      nlinarith [norm_nonneg y, hs.1, hs.2]
+      first
+        | nlinarith only [norm_nonneg y, hs.1, hs.2, hy]
+        | nlinarith [norm_nonneg y, hs.1, hs.2]
     · intro s hs y hy
       rw [mem_sphere_zero_iff_norm] at hy
       have hne : (1 - 3 / 4 * s) • y ≠ 0 :=
@@ -2926,17 +2967,21 @@ theorem discClass_leftDisc_eq_smallDisc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       constructor
       · change 0 < (1 - s) * (Real.sqrt (2 * ε) / 2) + s * ρ₁
         rcases lt_or_eq_of_le hs.2 with h | h
-        · nlinarith [mul_pos (sub_pos.2 h) hs0, mul_nonneg hs.1 hρ₁.le]
+        · first | linarith only [mul_pos (sub_pos.2 h) hs0, mul_nonneg hs.1 hρ₁.le] | nlinarith [mul_pos (sub_pos.2 h) hs0, mul_nonneg hs.1 hρ₁.le]
         · rw [h]
           linarith
       · change (1 - s) * (Real.sqrt (2 * ε) / 2) + s * ρ₁ < D.rm x hx
-        nlinarith [hs.1, hs.2]
+        first
+          | nlinarith only [hs.1, hs.2, hsrm, hρ₁R]
+          | nlinarith [hs.1, hs.2]
     have hnδ : ∀ s ∈ Icc (0 : ℝ) 1, ∀ y ∈ Metric.closedBall (0 : EuclideanSpace ℝ
         (Fin (D.chart x hx).k)) 1, ‖δ s • y‖ ≤ (D.chart x hx).R := by
       intro s hs y hy
       rw [Metric.mem_closedBall, dist_zero_right] at hy
       rw [norm_smul, Real.norm_eq_abs, abs_of_pos (hδ s hs).1]
-      nlinarith [(hδ s hs).1, (hδ s hs).2, norm_nonneg y]
+      first
+        | nlinarith only [(hδ s hs).1, (hδ s hs).2, hy, hrmR, norm_nonneg y]
+        | nlinarith [(hδ s hs).1, (hδ s hs).2, norm_nonneg y]
     refine Handle.discClass_eq_of_homotopy _ _ _ _
       (fun s y => (D.chart x hx).χ (recombine (D.chart x hx).hk (δ s • y) 0)) ?_ ?_ ?_ ?_ ?_ g
     · refine (D.chart x hx).χ.continuousOn.comp
@@ -2960,7 +3005,9 @@ theorem discClass_leftDisc_eq_smallDisc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       refine ⟨(hstripL _ (hnδ s hs y hy)).le, ?_⟩
       change f ((D.chart x hx).χ (recombine (D.chart x hx).hk (δ s • y) 0)) ≤ t'
       rw [h1]
-      nlinarith [sq_nonneg ‖δ s • y‖]
+      first
+        | linarith only [sq_nonneg ‖δ s • y‖, hτt', hε]
+        | nlinarith [sq_nonneg ‖δ s • y‖]
     · intro s hs y hy
       have hy' : y ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin (D.chart x hx).k)) 1 :=
         Metric.sphere_subset_closedBall hy
@@ -2971,9 +3018,13 @@ theorem discClass_leftDisc_eq_smallDisc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       refine ⟨⟨(hstripL _ (hnδ s hs y hy')).le, ?_⟩, hnotcap _ ?_⟩
       · change f ((D.chart x hx).χ (recombine (D.chart x hx).hk (δ s • y) 0)) ≤ t'
         rw [h1]
-        nlinarith [sq_nonneg ‖δ s • y‖]
+        first
+          | linarith only [sq_nonneg ‖δ s • y‖, hτt', hε]
+          | nlinarith [sq_nonneg ‖δ s • y‖]
       · rw [h1]
-        nlinarith [sq_nonneg ‖δ s • y‖]
+        first
+          | nlinarith only [hpos]
+          | nlinarith [sq_nonneg ‖δ s • y‖]
   exact step1.trans step2
 
 theorem tube_hpair (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStrip I f a b crit)
@@ -3078,7 +3129,9 @@ theorem tube_hpair (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStri
       rw [norm_zero, norm_smul, Real.norm_of_nonneg hρ.le] at h1
       have h3 : δ / 2 * ‖y‖ ≤ δ / 2 := mul_le_of_le_one_right hρ.le hy1
       have h4 : 0 ≤ δ / 2 * ‖y‖ := by positivity
-      nlinarith
+      first
+        | nlinarith only [h1, h2, h3, h4]
+        | nlinarith
     have hRle : δ / 2 ≤ (D.chart x hx).R := hρrm.le.trans (D.hrm x hx).2
     have hcontR : Continuous (fun y : EuclideanSpace ℝ (Fin (D.chart x hx).k) =>
         recombine (D.chart x hx).hk ((δ / 2) • y) 0) :=
@@ -3106,8 +3159,9 @@ theorem tube_hpair (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStri
       · rw [(D.chart x hx).hnorm _ (hnz.trans hRle),
           DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split,
           ModelField.posPart_recombine, hxτ, norm_zero]
-        nlinarith [sq_nonneg ‖negPart (D.chart x hx).hk
-          (recombine (D.chart x hx).hk ((δ / 2) • y) 0)‖]
+        first
+          | linarith only [sq_nonneg ‖negPart (D.chart x hx).hk (recombine (D.chart x hx).hk ((δ / 2) • y) 0)‖, hτt', hε]
+          | nlinarith [sq_nonneg ‖negPart (D.chart x hx).hk (recombine (D.chart x hx).hk ((δ / 2) • y) 0)‖]
       · rw [D.flow_zero]
         exact ⟨_, ⟨lt_of_le_of_lt hnz hρrm, lt_of_le_of_lt hneg (by linarith)⟩, rfl⟩
     have htc : ∀ y ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin (D.chart x hx).k)) 1,
@@ -3457,7 +3511,9 @@ theorem slab_discClass_basis (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
         have h1 := (hεr i hic).2
         have h2 := (D.hrm i hic).2
         have h3 := D.rm_pos i hic
-        nlinarith
+        first
+          | nlinarith only [h1, h2, h3, hε]
+          | nlinarith
       have hmem := (D.chart i hic).sphereParam_mem_leftModelSphere hε.le hw
       have hf0 := (D.chart i hic).f_chart_of_mem_leftModelSphere hε2 hmem
       have hval : D.leftDiscMap i μ ε t y = D.flow (τ - ε - t)
@@ -3553,7 +3609,7 @@ theorem hpair_vanishes_above (hf : MorseStrip I f a b) (D : GradientLikeStrip I 
     have hε₁δ : ε₁ ≤ δ :=
       (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
     obtain ⟨D', -, hch, hr, -⟩ := GradientLikeStrip.exists_shrink_field hsm D hε₁
-      (ρ := 8 * ε₁ + 1) (by linarith) (by nlinarith)
+      (ρ := 8 * ε₁ + 1) (by linarith) (by first | nlinarith only [hε₁] | nlinarith)
       (fun x hx => by have := (hεr x hx).2; linarith)
     have hεr' : ∀ x hx, (D'.chart x hx).r₀ ^ 2 < 2 * ε₁ ∧ 8 * ε₁ < D'.rm x hx ^ 2 := by
       intro x hx
@@ -3561,7 +3617,7 @@ theorem hpair_vanishes_above (hf : MorseStrip I f a b) (D : GradientLikeStrip I 
       refine ⟨h1, ?_⟩
       rw [h2]
       rcases min_choice (8 * ε₁ + 1) (D.rm x hx) with h | h <;> rw [h]
-      · nlinarith
+      · first | nlinarith only [hε₁] | nlinarith
       · have := (hεr x hx).2
         linarith
     have hslab : ∀ x ∈ crit, f x ∈ Icc t t' → f x = τ := by
@@ -3702,7 +3758,7 @@ theorem tripleBoundary_leftDisc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gra
   have hRpos : 0 < d.R := d.R_pos
   have hrmpos : 0 < D.rm x hx := D.rm_pos x hx
   have hrmR : D.rm x hx ≤ d.R := (D.hrm x hx).2
-  have hR2 : 2 * ε ≤ d.R ^ 2 := by nlinarith
+  have hR2 : 2 * ε ≤ d.R ^ 2 := by first | nlinarith only [hrm, hrmR, hrmpos, hε] | nlinarith
   have hsq : Real.sqrt (2 * ε) ≤ d.R := by
     rw [show d.R = Real.sqrt (d.R ^ 2) from (Real.sqrt_sq hRpos.le).symm]
     exact Real.sqrt_le_sqrt hR2
@@ -3740,7 +3796,9 @@ theorem tripleBoundary_leftDisc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gra
     refine MorseNormalChart.morseNorm_le_of_sq_le hRpos.le ?_
     rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart d.hk, ModelField.negPart_recombine,
       ModelField.posPart_recombine, norm_zero]
-    nlinarith [norm_nonneg v]
+    first
+      | nlinarith only [hv, hR2, hsqsq, norm_nonneg v]
+      | nlinarith [norm_nonneg v]
   have hdisc_f : ∀ v : EuclideanSpace ℝ (Fin d.k), ‖v‖ ≤ Real.sqrt (2 * ε) →
       f (d.χ (recombine d.hk v 0)) = f x - ‖v‖ ^ 2 / 2 := by
     intro v hv
@@ -3798,7 +3856,9 @@ theorem tripleBoundary_leftDisc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gra
       ‖(2 * Real.sqrt (2 * ε)) • d.toE (Handle.reidx y)‖ ≤ Real.sqrt (2 * ε) := by
     intro y hy
     rw [norm_smul, hnorm, Real.norm_eq_abs, abs_of_nonneg (by positivity)]
-    nlinarith [norm_nonneg y]
+    first
+      | nlinarith only [hy, Real.sqrt_nonneg (2 * ε)]
+      | nlinarith [norm_nonneg y]
   have hFc : ContinuousOn F (Metric.closedBall 0 1) := by
     rw [show F = _ from funext hFeq]
     refine ContinuousOn.if ?_ ?_ ?_
@@ -3844,11 +3904,13 @@ theorem tripleBoundary_leftDisc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gra
     · rw [hdisc_f _ (hsmall y h)]
       have := hsmall y h
       have h0 : 0 ≤ ‖(2 * Real.sqrt (2 * ε)) • d.toE (Handle.reidx y)‖ := norm_nonneg _
-      constructor <;> nlinarith
+      constructor <;> (first | nlinarith only [hat, ht, this, hsqsq, hxt', h0] | nlinarith)
     · have hs0 : 0 ≤ (2 * ‖y‖ - 1) * (f x - ε - t) :=
         mul_nonneg (by linarith [not_le.1 h]) (by linarith)
       have hsT : (2 * ‖y‖ - 1) * (f x - ε - t) ≤ f x - ε - t := by
-        nlinarith
+        first
+          | (have hy1 : ‖y‖ ≤ 1 := mem_closedBall_zero_iff.1 hy; nlinarith only [hs0, hy1, ht])
+          | nlinarith
       have hy' : 1 / 2 ≤ ‖y‖ := (not_le.1 h).le
       have h1 := GradientLikeStrip.f_flow_le (D := D) hf
         (d.χ (d.sphereParam ε (Handle.reidx y))) hs0
@@ -4492,7 +4554,9 @@ theorem leftSphereHit_eq_leftSphereMap (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
   have hR : 2 * ε ≤ (D.chart q hq).R ^ 2 := by
     have h1 := (D.hrm q hq).2
     have h2 := D.rm_pos q hq
-    nlinarith
+    first
+      | nlinarith only [hrm, h1, h2]
+      | nlinarith
   have hmem := (D.chart q hq).sphereParam_mem_leftModelSphere hε.le hw
   have hfz : f ((D.chart q hq).χ ((D.chart q hq).sphereParam ε (Handle.reidx y))) = f q - ε :=
     (D.chart q hq).f_chart_of_mem_leftModelSphere hR hmem
@@ -4651,7 +4715,9 @@ theorem mem_slabCap_iff (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ) 
               DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine,
               DifferentialGeometry.Topology.Morse.CellAttachment.posPart_recombine,
               norm_zero, norm_smul, hne, Real.norm_eq_abs, abs_of_pos ht0pos]
-            nlinarith
+            first
+              | linarith only [ht0sq]
+              | nlinarith
           have hWL : W = B.D.flow (T - s) L := by
             have := congrArg (B.D.flow (-s)) hsW
             rw [GradientLikeStrip.flow_flow, add_neg_cancel, GradientLikeStrip.flow_zero,
@@ -4696,7 +4762,9 @@ theorem mem_slabCap_iff (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ) 
       have hvne : ‖posPart d.hk z‖ ≠ 0 := by
         intro h0
         rw [h0] at hfz
-        nlinarith [sq_nonneg ‖negPart d.hk z‖]
+        first
+          | linarith only [hfz, hfL, sq_nonneg ‖negPart d.hk z‖, hε]
+          | nlinarith [sq_nonneg ‖negPart d.hk z‖]
       have hu : negPart d.hk z = 0 := by
         rw [ModelField.scaledNegativePart, smul_eq_zero] at hJ
         rcases hJ with h | h
@@ -4707,7 +4775,9 @@ theorem mem_slabCap_iff (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ) 
       rw [hu, norm_zero] at hsq hfz
       refine ⟨z, ⟨?_, hu⟩, hzL⟩
       refine lt_of_pow_lt_pow_left₀ 2 hrm0.le ?_
-      nlinarith
+      first
+        | nlinarith only [hsq, hfz, hrmp, hε]
+        | nlinarith
   · constructor
     · rintro hmem
       simp only [GradientLikeStrip.slabCap, mem_iUnion] at hmem
@@ -5032,7 +5102,9 @@ theorem discClass_zero_eq_sign (hf : MorseStrip I f a b) (B : BlockConfig I f a 
     have h1 := B.hrm q hqc
     have h2 := (B.D.hrm q hqc).2
     have h3 := B.D.rm_pos q hqc
-    nlinarith
+    first
+      | nlinarith only [h1, h2, h3, B.hε]
+      | nlinarith
   have hreidx_ne : ∀ u : EuclideanSpace ℝ (Fin (ℓ + 1)), u ≠ 0 →
       (Handle.reidx u : Fin (B.D.chart q hqc).k → ℝ) ≠ 0 := by
     intro u hu h
@@ -5244,7 +5316,9 @@ theorem count_eq_sum_bigDisc (hf : MorseStrip I f a b) (B : BlockConfig I f a b 
     have h1 := B.hrm q hqc
     have h2 := (B.D.hrm q hqc).2
     have h3 := B.D.rm_pos q hqc
-    nlinarith
+    first
+      | nlinarith only [h1, h2, h3, B.hε]
+      | nlinarith
   have hsph : ∀ y ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin ℓ)) 1,
       ‖R (Handle.bigDisc ℓ ρ y)‖ = 1 := by
     intro y hy
@@ -5385,7 +5459,9 @@ theorem sphereClass_cap_eq_sum (hf : MorseStrip I f a b) (B : BlockConfig I f a 
     have h1 := B.hrm q hqc
     have h2 := (B.D.hrm q hqc).2
     have h3 := B.D.rm_pos q hqc
-    nlinarith
+    first
+      | nlinarith only [h1, h2, h3, B.hε]
+      | nlinarith
   have hreidx_ne : ∀ u : EuclideanSpace ℝ (Fin (ℓ + 1)), u ≠ 0 →
       (Handle.reidx u : Fin (B.D.chart q hqc).k → ℝ) ≠ 0 := by
     have hkq : (B.D.chart q hqc).k = ℓ + 1 := by
@@ -5506,7 +5582,9 @@ theorem sphereClass_cap_eq_sum (hf : MorseStrip I f a b) (B : BlockConfig I f a 
     have hpos : 0 < ‖z + EuclideanSpace.single 0 1‖ :=
       norm_pos_iff.2 (fun h0 => hne (eq_neg_of_add_eq_zero_left h0))
     simp at h
-    nlinarith
+    first
+      | nlinarith only [h, hpos]
+      | nlinarith
   have hgt' : ∀ w ∈ {z | z ∈ SingularPair.unitSphere ℓ ∧
       B.D.leftSphereMap q (ℓ + 1) B.ε B.c z ∈ B.D.slabCap B.α}, -1 < (R.symm w) 0 := by
     intro w hw
@@ -5802,7 +5880,7 @@ theorem count_surjective (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ)
       lt_min B.hε (lt_min (by linarith [B.haα]) (by linarith)), min_le_left _ _,
       (min_le_right _ _).trans (min_le_left _ _), (min_le_right _ _).trans (min_le_right _ _)⟩
   obtain ⟨B', hcrit, hα, hβ, hc, hε', -, -, -, -, -, -, hPQ⟩ :=
-    exists_shrink hf B hε₁pos hε₁ε (ρ := 8 * ε₁ + 1) (by linarith) (by nlinarith)
+    exists_shrink hf B hε₁pos hε₁ε (ρ := 8 * ε₁ + 1) (by linarith) (by first | nlinarith only [hε₁pos] | nlinarith)
   have hP' : B'.lowerIndexCriticalPoints = B.lowerIndexCriticalPoints := B.lowerIndexCriticalPoints_eq_of_crit_eq hcrit
   have hQ' : B'.upperIndexCriticalPoints = B.upperIndexCriticalPoints := B.upperIndexCriticalPoints_eq_of_crit_eq hcrit
   suffices hmain : ∃ v : M → ℤ, ∀ p ∈ B'.lowerIndexCriticalPoints, ∑ q ∈ B'.upperIndexCriticalPoints, B'.count p q * v q = u p by

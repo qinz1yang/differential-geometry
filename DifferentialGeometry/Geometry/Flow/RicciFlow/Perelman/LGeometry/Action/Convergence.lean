@@ -605,20 +605,6 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
   let : IsManifold I 3 L.M := by infer_instance
   let : TopologicalSpace (TotalSpace E (TangentSpace I : L.M → Type uE)) :=
     inferInstance
-  let targetTopology (n : Nat) : TopologicalSpace (X.term (subseq (co.φ n))).M :=
-    (X.term (subseq (co.φ n))).topology
-  let targetCharted (n : Nat) : ChartedSpace H (X.term (subseq (co.φ n))).M :=
-    (X.term (subseq (co.φ n))).charted
-  let targetSmooth (n : Nat) : IsManifold I ∞ (X.term (subseq (co.φ n))).M :=
-    (X.term (subseq (co.φ n))).smooth
-  let targetSmoothOne (n : Nat) : IsManifold I 1 (X.term (subseq (co.φ n))).M := by
-    infer_instance
-  let targetSmoothThree (n : Nat) : IsManifold I 3 (X.term (subseq (co.φ n))).M := by
-    infer_instance
-  let targetBundleTopology (n : Nat) :
-      TopologicalSpace (TotalSpace E
-        (TangentSpace I : (X.term (subseq (co.φ n))).M → Type uE)) :=
-    inferInstance
   let Q : Set L.M := (extChartAt I p).symm '' K
   have hQc : IsCompact Q :=
     hKc.image_of_continuousOn ((continuousOn_extChartAt_symm p).mono hKChart)
@@ -772,9 +758,10 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
       rfl
     dsimp only [kinLim]
     rw [hMetricEq]
-    exact integral_mul_inner_mfderiv_eq_integral_chartGramOp_of_timeH1
+    have hChange := integral_mul_inner_mfderiv_eq_integral_chartGramOp_of_timeH1
       GInf (fun s ↦ T - s ^ 2) (fun _ => (1 / 2 : ℝ))
       alphaLim p a b hab uLim hLimChart hLimRep
+    exact hChange
   obtain ⟨kGrow, hkGrow⟩ := bf.grow_cover Q hQc
   have hGrow : ∀ᶠ n in atTop,
       ∀ s : Icc a b, alpha n s.1 ∈ bf.grow (co.φ n) := by
@@ -1057,8 +1044,9 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
   have hPot : Tendsto pot atTop (nhds potLim) := by
     change Tendsto (fun n ↦ ∫ s in a..b, F n s) atTop
       (nhds (∫ s in a..b, f s))
-    exact intervalIntegral.tendsto_integral_filter_of_dominated_convergence
+    have hDCT := intervalIntegral.tendsto_integral_filter_of_dominated_convergence
       (μ := volume) dom hFMeas hDom hDomInt hPointPot
+    exact hDCT
   have hSplit : act =ᶠ[atTop] fun n ↦ kin n + pot n := by
     filter_upwards [hGrow, hKinEqInt] with n hn hkin
     let : TopologicalSpace (X.term (subseq (co.φ n))).M :=
@@ -1096,7 +1084,8 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
             (mapped n s) (lVelocity (I := I) (mapped n) s)
             (lVelocity (I := I) (mapped n) s)) volume a b := by
       exact hkin.2
-    exact intervalIntegral.integral_add hKinInt hPotInt
+    have hAddInt := intervalIntegral.integral_add hKinInt hPotInt
+    exact hAddInt
   have hKinNonneg : ∀ n, 0 ≤ kin n := by
     intro n
     let : TopologicalSpace (X.term (subseq (co.φ n))).M :=
@@ -1174,7 +1163,8 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
     intervalIntegrable_lKinetic_of_chartH1 L.S L.isSolution.smoothMetric T alphaLim p a b hab uLim
       hLimChart hLimRep (fun s hs ↦ hReg (hBack hs))
   have hLimSplit : lRegularizedAction L.S T alphaLim a b = kinLim + potLim := by
-    exact intervalIntegral.integral_add hKinLimInt hPotLimInt
+    have hAddIntLim := intervalIntegral.integral_add hKinLimInt hPotLimInt
+    exact hAddIntLim
   change lRegularizedAction L.S T alphaLim a b ≤ liminf act atTop
   rw [hLimSplit]
   exact hSum

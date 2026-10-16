@@ -79,10 +79,12 @@ theorem hMY_concl_of_second_trim_HC2_R8
                 Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) Q z) := by
   intro U δ hδ hU G ι γU q hsm hMor hneg hbd
   obtain ⟨ρ₀, hρ₀, hρ₀1, h⟩ :=
-    hMY_concl_of_c1_limit_trimmed_HC2_R15T t a ha ρ hρ hcvx γU q hsm hMor hneg hbd
-  refine ⟨ρ₀, hρ₀, hρ₀1, fun r hr hr1 un hus hCk hinj => ?_⟩
+    hMY_concl_of_c1_limit_trimmed_HC2_R15T (P := P) (g := g) (F := F)
+      t a ha ρ hρ hcvx γU q hsm hMor hneg hbd
+  refine ⟨ρ₀, hρ₀, hρ₀1, ?_⟩
+  intro r hr hr1 un hus hCk hinj
   obtain ⟨hv, -, hval, hchart, hder⟩ :=
-    second_trim_c1_data_R8 (hρ₀.trans hr) hr1 hMor.smoothInterior hus hCk
+    second_trim_c1_data_R8 (q := q) (u := un) (s := r) (hρ₀.trans hr) hr1 hMor.smoothInterior hus hCk
   exact h r hr hr1 (fun n z => diskExtension (un n) (r • z)) (Eventually.of_forall hv) hinj
     hval hchart hder
 
@@ -115,9 +117,10 @@ theorem noTransverse_of_second_trim_open_ADP_R8
       ¬ Function.Surjective
         ((show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension q) x).coprod
           (-(show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension q) y))) := by
-  have hinside : ‖(0 : ℂ)‖ + r < 1 := by simpa using hr1
+  have hinside : ‖(0 : ℂ)‖ + r < 1 := by rw [norm_zero, zero_add]; exact hr1
   have hQO := hq₂.smoothDiskExtension_affineSubdisk 0 r hr.le hinside
-  obtain ⟨hv, -, hval, hchart, hder⟩ := second_trim_c1_data_R8 hr hr1 hq₂.smoothInterior hus hCk
+  obtain ⟨hv, -, hval, hchart, hder⟩ :=
+    second_trim_c1_data_R8 (q := q₂) (u := un) (s := r) hr hr1 hq₂.smoothInterior hus hCk
   subst hqq₂
   exact noTransverse_of_c1_limit_open_trimmed_ADP hcol hr hρr hQO rfl
     (v := fun n z => diskExtension (un n) (r • z)) (Eventually.of_forall hv) hinj hval hchart hder
@@ -154,7 +157,7 @@ theorem second_trim_collision_data_R8
   filter_upwards [h] with n ⟨h1, h2, h3, h4⟩
   have hQ : SmoothDiskExtension (E := E) (affineSubdisk (u n) 0 s)
       (fun z => diskExtension (u n) (s • z)) := by
-    have := (hu n).smoothDiskExtension_affineSubdisk 0 s hs0.le (by simpa using hs)
+    have := (hu n).smoothDiskExtension_affineSubdisk 0 s hs0.le (by rw [norm_zero, zero_add]; exact hs)
     simpa only [zero_add] using this
   have hsep : ∀ z : closedDisk, ‖(z : ℂ)‖ < 1 → ∀ θ : loopCircle,
       affineSubdisk (u n) 0 s z ≠ diskTrace (affineSubdisk (u n) 0 s) θ := by

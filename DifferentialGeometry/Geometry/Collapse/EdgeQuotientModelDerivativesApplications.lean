@@ -111,7 +111,9 @@ theorem eventually_abs_mvfderiv_edgeQuotient_comp_sub_model_le_thousandth [∀ i
   intro x ht hr1 hr2 X
   refine (hi x ht hr1 hr2 X).trans ?_
   have hs : 0 ≤ Real.sqrt (G.inner x X X) := Real.sqrt_nonneg _
-  have hc : ε + 100 * Δ * Λ + εN + 1 / 10 ^ 5 + 1 / 10 ^ 5 ≤ 1 / 1000 := by linarith
+  have hc : ε + 100 * Δ * Λ + εN + 1 / 10 ^ 5 + 1 / 10 ^ 5 ≤ 1 / 1000 :=
+    (add_le_add (add_le_add (add_le_add (add_le_add hε8 hlam8) hεN8) le_rfl) le_rfl).trans
+      (by norm_num)
   exact mul_le_mul_of_nonneg_right hc hs
 
 end DifferentialGeometry.Geometry.Collapse

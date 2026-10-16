@@ -45,18 +45,18 @@ theorem two_mul_dirichletWeakForm_smoothScalarDirichletMul_le
     2 * dirichletWeakForm h X a u (smoothScalarDirichletMul q φ u) ≤
       ((2 * Cφ ^ 2 * Cx + 2 * Cgrad) / δ + 2 * |a| * Cφ) *
         dirichletMass h u u := by
-  let μ := riemannianVolumeMeasure (I := I_half n) (M := M) h
-  let v := smoothScalarDirichletMul q φ u
-  let C := (2 * Cφ ^ 2 * Cx + 2 * Cgrad) / δ + 2 * |a| * Cφ
+  let μ : Measure M := riemannianVolumeMeasure (I := I_half n) (M := M) h
+  let v : SmoothScalarDirichlet q := smoothScalarDirichletMul q φ u
+  let C : ℝ := (2 * Cφ ^ 2 * Cx + 2 * Cgrad) / δ + 2 * |a| * Cφ
   have hpoint (x : M) :
       2 * (-h.inner x
           (gradFun (I := I_half n) h u.toFun x)
           (gradFun (I := I_half n) h v.toFun x) +
         h.inner x (X x) (gradFun (I := I_half n) h u.toFun x) * v.toFun x -
         a * (u.toFun x * v.toFun x)) ≤ C * (u.toFun x * u.toFun x) := by
-    let A := gradientFun (I := I_half n) h u.toFun x
-    let P := gradientFun (I := I_half n) h φ x
-    let Y := φ x • X x - P
+    let A : TangentSpace (I_half n) x := gradientFun (I := I_half n) h u.toFun x
+    let P : TangentSpace (I_half n) x := gradientFun (I := I_half n) h φ x
+    let Y : TangentSpace (I_half n) x := φ x • X x - P
     have hA : 0 ≤ h.inner x A A := metric_inner_self_nonneg h x A
     have hCx : 0 ≤ Cx := (metric_inner_self_nonneg h x (X x)).trans (hX x)
     have hφpos : 0 < φ x := hδ.trans_le (hφ x).1
@@ -72,7 +72,7 @@ theorem two_mul_dirichletWeakForm_smoothScalarDirichletMul_le
       simp only [map_sub, sub_apply, map_smul, smul_apply, smul_eq_mul]
       simp only [map_add, add_apply, map_smul, smul_apply, smul_eq_mul] at hsum
       rw [h.symm x (X x) P] at hsum ⊢
-      nlinarith
+      nlinarith only [hsum, hXX, hXX', hP]
     have hsq := metric_inner_self_nonneg h x (δ • A - u.toFun x • Y)
     simp only [map_sub, sub_apply, map_smul, smul_apply, smul_eq_mul] at hsq
     rw [h.symm x Y A] at hsq
@@ -87,14 +87,14 @@ theorem two_mul_dirichletWeakForm_smoothScalarDirichletMul_le
       have hYmul := mul_le_mul_of_nonneg_right hY (mul_self_nonneg (u.toFun x))
       have hneg := mul_nonneg hδ.le
         (mul_nonneg (show 0 ≤ 2 * φ x - δ by linarith [(hφ x).1]) hA)
-      nlinarith
+      nlinarith only [hsq, hneg, hYmul]
     have hpotential : -2 * a * φ x * (u.toFun x * u.toFun x) ≤
         (2 * |a| * Cφ) * (u.toFun x * u.toFun x) := by
       have h₁ := mul_le_mul_of_nonneg_right (neg_le_abs a) hφpos.le
       have h₂ := mul_le_mul_of_nonneg_left (hφ x).2 (abs_nonneg a)
       have h₃ := mul_le_mul_of_nonneg_right (h₁.trans h₂)
         (mul_self_nonneg (u.toFun x))
-      nlinarith
+      nlinarith only [h₃]
     have hmul : gradFun (I := I_half n) h v.toFun x = φ x • A + u.toFun x • P := by
       exact gradientFun_mul h (φ.contMDiff.mdifferentiable (by simp) x)
         (u.smooth.mdifferentiable (by simp) x)
@@ -107,7 +107,7 @@ theorem two_mul_dirichletWeakForm_smoothScalarDirichletMul_le
     simp only [map_sub, map_smul, smul_eq_mul] at hweighted
     rw [h.symm x (X x) A]
     dsimp only [C]
-    nlinarith
+    nlinarith only [hweighted, hpotential]
   have hE := dirichletEnergy_integrable h u v
   have hD := dirichletDrift_integrable h X u v
   have hM := dirichletMass_integrable h u v
@@ -152,13 +152,18 @@ theorem two_mul_dirichletWeakFormCompl_smoothMulH1ComplDirichlet_le
         (smoothMulH1ComplDirichlet q φ u) ≤
       max ((2 * Cφ ^ 2 * Cx + 2 * Cgrad) / δ + 2 * |a| * Cφ) 0 * Cv.toReal *
         ‖H1ComplDirichletToLp q u‖ ^ 2 := by
-  let F := dirichletWeakFormCompl h X a Cx hX hCg hequiv Cv hCv0 hCvtop hvol
-  let S := smoothMulH1ComplDirichlet q φ
-  let K := (2 * Cφ ^ 2 * Cx + 2 * Cgrad) / δ + 2 * |a| * Cφ
+  let F : H1ComplDirichlet q →L[ℝ] H1ComplDirichlet q →L[ℝ] ℝ :=
+    dirichletWeakFormCompl h X a Cx hX hCg hequiv Cv hCv0 hCvtop hvol
+  let S : H1ComplDirichlet q →L[ℝ] H1ComplDirichlet q :=
+    smoothMulH1ComplDirichlet q φ
+  let K : ℝ := (2 * Cφ ^ 2 * Cx + 2 * Cgrad) / δ + 2 * |a| * Cφ
+  have hcont : Continuous (fun u : H1ComplDirichlet q => 2 * F u (S u)) :=
+    continuous_const.mul ((F.continuous.comp continuous_id).clm_apply S.continuous)
+  have hcont' : Continuous (fun u : H1ComplDirichlet q =>
+      max K 0 * Cv.toReal * ‖H1ComplDirichletToLp q u‖ ^ 2) :=
+    continuous_const.mul ((H1ComplDirichletToLp q).continuous.norm.pow 2)
   refine (denseRange_smoothToH1ComplDirichlet q).induction_on u
-    (isClosed_le (continuous_const.mul
-      ((F.continuous.comp continuous_id).clm_apply S.continuous))
-      (continuous_const.mul ((H1ComplDirichletToLp q).continuous.norm.pow 2))) ?_
+    (isClosed_le hcont hcont') ?_
   intro v
   rw [smoothMulH1ComplDirichlet_smoothToH1ComplDirichlet,
     dirichletWeakFormCompl_apply_smooth,
@@ -199,12 +204,18 @@ theorem abs_dirichletMassVariationCompl_smoothMulH1ComplDirichlet_le
     |dirichletMassVariationCompl hG ht B htrace hCg hequiv Cv hCv0 hCvtop hvol u
         (smoothMulH1ComplDirichlet q φ u)| ≤
       max ((1 / 2) * B * Cφ) 0 * Cv.toReal * ‖H1ComplDirichletToLp q u‖ ^ 2 := by
-  let F := dirichletMassVariationCompl hG ht B htrace hCg hequiv Cv hCv0 hCvtop hvol
-  let S := smoothMulH1ComplDirichlet q φ
-  let K := (1 / 2) * B * Cφ
+  let F : H1ComplDirichlet q →L[ℝ] H1ComplDirichlet q →L[ℝ] ℝ :=
+    dirichletMassVariationCompl hG ht B htrace hCg hequiv Cv hCv0 hCvtop hvol
+  let S : H1ComplDirichlet q →L[ℝ] H1ComplDirichlet q :=
+    smoothMulH1ComplDirichlet q φ
+  let K : ℝ := (1 / 2) * B * Cφ
+  have hcont : Continuous (fun u : H1ComplDirichlet q => |F u (S u)|) :=
+    ((F.continuous.comp continuous_id).clm_apply S.continuous).abs
+  have hcont' : Continuous (fun u : H1ComplDirichlet q =>
+      max K 0 * Cv.toReal * ‖H1ComplDirichletToLp q u‖ ^ 2) :=
+    continuous_const.mul ((H1ComplDirichletToLp q).continuous.norm.pow 2)
   refine (denseRange_smoothToH1ComplDirichlet q).induction_on u
-    (isClosed_le ((F.continuous.comp continuous_id).clm_apply S.continuous).abs
-      (continuous_const.mul ((H1ComplDirichletToLp q).continuous.norm.pow 2))) ?_
+    (isClosed_le hcont hcont') ?_
   intro v
   rw [smoothMulH1ComplDirichlet_smoothToH1ComplDirichlet,
     dirichletMassVariationCompl_apply_smooth,
@@ -481,7 +492,7 @@ theorem IsWeakEvolutionSolution.exists_continuous_l2_representative_with_energy_
     have hle := intervalIntegral.integral_mono_ae_restrict ht.1 hSt hCEt hSb
     rw [intervalIntegral.integral_const_mul C] at hle
     have hid : E t - E 0 = ∫ s in (0 : ℝ)..t, S s := henergy 0 t hzero ht
-    linarith
+    linarith only [hle, hid]
   have hgronwall := DifferentialGeometry.Analysis.ODE.gronwall_integral_le hT hC hEcont hEint
   refine ⟨C, hC, U, hUcont, hUae, hUzero, fun t ht => ?_⟩
   simpa only [E, hUzero] using hgronwall t ht

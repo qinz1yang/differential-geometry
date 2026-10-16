@@ -26,17 +26,14 @@ theorem totallyBounded_range_toGHSpace_of_uniform_finite_nets
   have hr : ∀ n, 0 < r n := by
     intro n
     dsimp [r]
-    positivity
+    exact div_pos zero_lt_one (by positivity)
   choose K hK using fun n => hnets (r n / 2) (half_pos (hr n))
   apply GromovHausdorff.totallyBounded
     (u := r) (K := K) (C := D) tendsto_one_div_add_atTop_nhds_zero_nat
   · rintro p ⟨i, rfl⟩
     let e := representativeIsometry (X i)
-    calc
-      Metric.diam (univ : Set (toGHSpace (X i)).Rep) =
-          Metric.diam (range e) := congrArg Metric.diam e.range_eq_univ.symm
-      _ = Metric.diam (univ : Set (X i)) := e.isometry.diam_range
-      _ ≤ D := hdiam i
+    rw [← e.range_eq_univ, e.isometry.diam_range]
+    exact hdiam i
   · rintro p ⟨i, rfl⟩ n
     obtain ⟨S, hS, hcover⟩ := hK n i
     let e := representativeIsometry (X i)
@@ -66,6 +63,6 @@ theorem exists_subsequence_ghDist_tendsto_zero_of_uniform_finite_nets
     (fun i => subset_closure (mem_range_self i))
   refine ⟨φ, p, hφ, ?_⟩
   have hdist := tendsto_iff_dist_tendsto_zero.mp hlim
-  simpa [ghDist, GHSpace.toGHSpace_rep, Function.comp_def] using hdist
+  simpa only [ghDist, GHSpace.toGHSpace_rep, Function.comp_def] using hdist
 
 end GromovHausdorff

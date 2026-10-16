@@ -70,8 +70,10 @@ theorem exists_edge_scaled_smoothing_with_source_cutoff (g : SmoothRiemannianMet
   have hFp : F p / ρ p ≤ 8 * Δ := by
     rw [hρp, div_one]
     have h := (abs_lt.mp (hval p)).2
-    rw [hdp] at h
-    nlinarith
+    rw [hdp, sub_zero] at h
+    have hμ8 : μ * Δ ≤ 8 * Δ :=
+      mul_le_mul_of_nonneg_right (le_of_lt (lt_trans hμ1 (by norm_num))) hΔ.le
+    exact le_of_lt (lt_of_lt_of_le h hμ8)
   exact hζ1 p hp hfp hFp
 
 end DifferentialGeometry.Geometry.Collapse

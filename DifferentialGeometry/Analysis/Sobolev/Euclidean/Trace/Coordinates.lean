@@ -102,14 +102,20 @@ private theorem graphDisk_eq_planarDisk : graphDisk = planarDisk := by
   · intro hp
     have hx : 0 ≤ 1 - p.1 ^ 2 := by nlinarith [hp.1.1, hp.1.2]
     have hsq := Real.sq_sqrt hx
-    have hy : p.2 ^ 2 < (Real.sqrt (1 - p.1 ^ 2)) ^ 2 := by nlinarith [hp.2.1, hp.2.2]
-    nlinarith
+    have hy : p.2 ^ 2 < (Real.sqrt (1 - p.1 ^ 2)) ^ 2 := by
+      rw [sq_lt_sq, abs_of_nonneg (Real.sqrt_nonneg (1 - p.1 ^ 2))]
+      exact abs_lt.mpr ⟨hp.2.1, hp.2.2⟩
+    linarith
   · intro hp
-    have hx : 0 < 1 - p.1 ^ 2 := by nlinarith [sq_nonneg p.2]
-    have hsqrt := Real.sqrt_nonneg (1 - p.1 ^ 2)
+    have hx : 0 < 1 - p.1 ^ 2 := by linarith [sq_nonneg p.2]
     have hsq := Real.sq_sqrt hx.le
+    have h2 : p.2 ^ 2 < (Real.sqrt (1 - p.1 ^ 2)) ^ 2 := by linarith
+    have habs : |p.2| < Real.sqrt (1 - p.1 ^ 2) := by
+      rw [← abs_of_nonneg (Real.sqrt_nonneg (1 - p.1 ^ 2)), ← sq_lt_sq]
+      exact h2
+    have hb := abs_lt.mp habs
     exact ⟨⟨by nlinarith [sq_nonneg p.2], by nlinarith [sq_nonneg p.2]⟩,
-      ⟨by nlinarith, by nlinarith⟩⟩
+      ⟨hb.1, hb.2⟩⟩
 
 private theorem inner_toLp_eq_integral_mul_right
     {P : Type*} [MeasurableSpace P] {μ : Measure P} {f : P → ℝ}

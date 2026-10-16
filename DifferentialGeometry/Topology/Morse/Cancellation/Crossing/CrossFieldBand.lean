@@ -87,8 +87,17 @@ theorem band_setup : ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ c.βmax ∧ ∃ W 
         hunit.2.1]
       ring
     refine ⟨?_, ?_, hray ▸ hT, ?_, ?_⟩
-    · nlinarith
-    · nlinarith
+    · have ht2r : c.dp.r₀ ^ 2 < t ^ 2 := by
+        have h1 : 2 * c.ε - 6 * c.βmax ≤ t ^ 2 := by linarith only [hs₁, ht2]
+        linarith only [h1, hβ3, hr₀p]
+      rw [← hmn] at ht2r
+      exact lt_of_pow_lt_pow_left₀ 2 hmn0 ht2r
+    · have ht2r : t ^ 2 < (c.D.rm p hpq) ^ 2 := by
+        have h1 : t ^ 2 ≤ 2 * c.ε + 6 * c.βmax := by linarith only [hs₂, ht2]
+        have h3 : 6 * c.βmax ≤ 3 * c.ε / 8 := by linarith only [hβ1]
+        linarith only [h1, h3, hrmp, hε]
+      rw [← hmn] at ht2r
+      exact lt_of_pow_lt_pow_left₀ 2 hrm0.le ht2r
     · rw [hqa]; exact Real.sqrt_pos.2 hU
     · rw [hqa, Real.sq_sqrt hU.le]; linarith
   have hρq : c.ρq < c.D.rm q (mem_pair_right p q) := by
@@ -133,7 +142,8 @@ theorem band_setup : ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ c.βmax ∧ ∃ W 
     obtain ⟨h1, h2, h3, h4, h5⟩ := hseg s hs
     exact ⟨⟨h1, h2⟩, h3, h4, h5⟩
   have hfbmem : c.fb ∈ Icc (c.fb - 3 * c.βmax) (c.fb + 3 * c.βmax) :=
-    ⟨by linarith, by linarith⟩
+    ⟨sub_le_self _ (mul_nonneg (by norm_num) hβpos.le),
+      le_add_of_nonneg_right (mul_nonneg (by norm_num) hβpos.le)⟩
   have hy₀ : c.pRayAt c.fb = c.y₀ := by
     rw [hunit.2.2, hfb]
     unfold TransverseCancellingPair.pRayAt
@@ -297,7 +307,7 @@ theorem band_quad_le : ∃ η₀ β₀ r₀ : ℝ, 0 < η₀ ∧ 0 < β₀ ∧ �
     obtain ⟨r₁, C₁, hr₁, hC₁, htay⟩ := exists_uniform_taylor hWo hφ hK hKW
     obtain ⟨B, hB⟩ := hK.exists_bound_of_continuousOn
       ((hφ.continuousOn_fderiv_of_isOpen hWo (by exact_mod_cast (by norm_num : (1 : ℕ∞) ≤ 2))).mono hKW)
-    refine ⟨r₁, max B 0 + C₁ * r₁, hr₁, by positivity, ?_⟩
+    refine ⟨r₁, max B 0 + C₁ * r₁, hr₁, add_nonneg (le_max_right B 0) (mul_nonneg hC₁ hr₁.le), ?_⟩
     intro y hy hyr
     set y' := c.pRayAt (morseNormalForm c.dp.hk (f p) y) with hy'
     have hy'K : y' ∈ c.pRayAt '' Icc (c.fb - 3 * β₀) (c.fb + 3 * β₀) := ⟨_, hy, rfl⟩
@@ -310,7 +320,7 @@ theorem band_quad_le : ∃ η₀ β₀ r₀ : ℝ, 0 < η₀ ∧ 0 < β₀ ∧ �
       simpa using norm_add_le (φ y - fderiv ℝ φ y' (y - y')) (fderiv ℝ φ y' (y - y'))
     have h4 : C₁ * ‖y - y'‖ ^ 2 ≤ C₁ * r₁ * ‖y - y'‖ := by
       calc C₁ * ‖y - y'‖ ^ 2 = (C₁ * ‖y - y'‖) * ‖y - y'‖ := by ring
-        _ ≤ (C₁ * ‖y - y'‖) * r₁ := mul_le_mul_of_nonneg_left hyr (by positivity)
+        _ ≤ (C₁ * ‖y - y'‖) * r₁ := mul_le_mul_of_nonneg_left hyr (mul_nonneg hC₁ (norm_nonneg _))
         _ = C₁ * r₁ * ‖y - y'‖ := by ring
     have h5 : (max B 0 + C₁ * r₁) * ‖y - y'‖ = max B 0 * ‖y - y'‖ + C₁ * r₁ * ‖y - y'‖ := by
       ring
@@ -319,8 +329,9 @@ theorem band_quad_le : ∃ η₀ β₀ r₀ : ℝ, 0 < η₀ ∧ 0 < β₀ ∧ �
   obtain ⟨r₂, L₂, hr₂, hL₂, hlip₂⟩ := lip (fun y => c.qPerp (c.qExtendedChart (c.dp.χ y))) hqP
     (fun s hs => (hray s hs).2.2.2.1)
   set K : ℝ := 2 * C ^ 2 * (L₁ ^ 2 + L₂ ^ 2) with hKdef
-  have hK0 : 0 ≤ K := by positivity
-  refine ⟨1 / (K + 1), β₀, min r (min r₁ r₂), by positivity, hβ₀, hβm,
+  have hK0 : 0 ≤ K := mul_nonneg (mul_nonneg (by norm_num) (sq_nonneg C))
+    (add_nonneg (sq_nonneg L₁) (sq_nonneg L₂))
+  refine ⟨1 / (K + 1), β₀, min r (min r₁ r₂), div_pos one_pos (by linarith only [hK0]), hβ₀, hβm,
     lt_min hr (lt_min hr₁ hr₂), ?_⟩
   intro η hη y hlev hdist
   have hyI : morseNormalForm c.dp.hk (f p) y ∈ Icc (c.fb - 3 * β₀) (c.fb + 3 * β₀) := by
@@ -357,25 +368,25 @@ theorem band_quad_le : ∃ η₀ β₀ r₀ : ℝ, 0 < η₀ ∧ 0 < β₀ ∧ �
     calc P ^ 2 + Q ^ 2 ≤ L₁ ^ 2 * d ^ 2 + L₂ ^ 2 * d ^ 2 := add_le_add hP2 hQ2
       _ = (L₁ ^ 2 + L₂ ^ 2) * d ^ 2 := by ring
       _ ≤ (L₁ ^ 2 + L₂ ^ 2) * (2 * C ^ 2 * (A ^ 2 + B ^ 2)) :=
-          mul_le_mul_of_nonneg_left hd2 (by positivity)
+          mul_le_mul_of_nonneg_left hd2 (add_nonneg (sq_nonneg L₁) (sq_nonneg L₂))
       _ = K * (A ^ 2 + B ^ 2) := by rw [hKdef]; ring
   have hη0 : 0 < η := hη.1
   have hηK : η * K ≤ 1 := by
     have h1 : η ≤ 1 / (K + 1) := hη.2
-    rw [le_div_iff₀ (by positivity)] at h1
+    rw [le_div_iff₀ (by linarith only [hK0])] at h1
     have h2 : η * (K + 1) = η * K + η := by ring
     linarith
   have hfin : η * (P ^ 2 + Q ^ 2) ≤ A ^ 2 + B ^ 2 := by
     have h1 := mul_le_mul_of_nonneg_left hsum hη0.le
     have h2 : η * K * (A ^ 2 + B ^ 2) ≤ A ^ 2 + B ^ 2 := by
-      have := mul_le_mul_of_nonneg_right hηK (by positivity : (0 : ℝ) ≤ A ^ 2 + B ^ 2)
-      linarith
+      have h2' := mul_le_mul_of_nonneg_right hηK (add_nonneg (sq_nonneg A) (sq_nonneg B))
+      linarith only [h2']
     have h3 : η * (K * (A ^ 2 + B ^ 2)) = η * K * (A ^ 2 + B ^ 2) := by ring
-    linarith
+    linarith only [h1, h2, h3]
   unfold TransverseCancellingPair.qQuad TransverseCancellingPair.pQuad
   rw [← hP, ← hQ, ← hA, ← hB]
   have h4 : η * (P ^ 2 + Q ^ 2) = η * P ^ 2 + η * Q ^ 2 := by ring
-  linarith
+  linarith only [hfin, h4]
 
 theorem band_common_ascent :
     ∃ η₀ β₀ : ℝ, 0 < η₀ ∧ 0 < β₀ ∧ β₀ ≤ c.βmax ∧ ∀ η ∈ Ioc 0 η₀, ∃ r₀ μ₀ : ℝ, 0 < r₀ ∧ 0 < μ₀ ∧
@@ -1100,13 +1111,17 @@ theorem exists_p_piece {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) (hβm : β �
       exact (hSmem y hy).2
     · rintro _ ⟨y, hy, rfl⟩
       rw [(hL₀d y (hSmem y hy).2 (hSmem y hy).1).1, c.fderiv_pQuad_modelField]
-      exact mul_nonneg (ModelField.theta_pos c.dp.hr₀ y).le (by positivity)
+      exact mul_nonneg (ModelField.theta_pos c.dp.hr₀ y).le
+        (add_nonneg (mul_nonneg (by norm_num) (sq_nonneg _))
+          (mul_nonneg (mul_nonneg (by norm_num) hη.le) (sq_nonneg _)))
     · rintro _ ⟨y, hy, rfl⟩ hxΓ
       obtain ⟨hyrm, hyW⟩ := hSmem y hy
       rw [(hL₀d y hyW hyrm).1, (hAd y hyW hyrm).1, c.fderiv_pQuad_modelField,
         c.fderiv_pArc_modelField]
       have hθ := ModelField.theta_pos c.dp.hr₀ y
-      have hnn : (0 : ℝ) ≤ 2 * ‖negPart c.dp.hk y‖ ^ 2 + 2 * η * ‖c.pPerp y‖ ^ 2 := by positivity
+      have hnn : (0 : ℝ) ≤ 2 * ‖negPart c.dp.hk y‖ ^ 2 + 2 * η * ‖c.pPerp y‖ ^ 2 :=
+        add_nonneg (mul_nonneg (by norm_num) (sq_nonneg _))
+          (mul_nonneg (mul_nonneg (by norm_num) hη.le) (sq_nonneg _))
       rcases (mul_nonneg hθ.le hnn).lt_or_eq with hlt | heq
       · exact Or.inl hlt
       right
@@ -1114,13 +1129,14 @@ theorem exists_p_piece {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) (hβm : β �
         rcases mul_eq_zero.1 heq.symm with h | h
         · linarith
         · exact h
+      have hA0 : (0 : ℝ) ≤ ‖negPart c.dp.hk y‖ ^ 2 := sq_nonneg _
+      have hηB0 : (0 : ℝ) ≤ η * ‖c.pPerp y‖ ^ 2 := mul_nonneg hη.le (sq_nonneg _)
       have hu2 : ‖negPart c.dp.hk y‖ ^ 2 = 0 := by
-        nlinarith [sq_nonneg ‖negPart c.dp.hk y‖, mul_nonneg hη.le (sq_nonneg ‖c.pPerp y‖)]
+        linarith only [h0, hA0, hηB0]
       have hv2 : ‖c.pPerp y‖ ^ 2 = 0 := by
-        have : η * ‖c.pPerp y‖ ^ 2 = 0 := by
-          nlinarith [sq_nonneg ‖negPart c.dp.hk y‖, mul_nonneg hη.le (sq_nonneg ‖c.pPerp y‖)]
-        rcases mul_eq_zero.1 this with h | h
-        · linarith
+        have hηB : η * ‖c.pPerp y‖ ^ 2 = 0 := by linarith only [h0, hA0, hηB0]
+        rcases mul_eq_zero.1 hηB with h | h
+        · linarith only [hη, h]
         · exact h
       have hu : negPart c.dp.hk y = 0 := norm_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 hu2)
       have hv : c.pPerp y = 0 := norm_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 hv2)
@@ -1148,7 +1164,7 @@ theorem exists_p_piece {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) (hβm : β �
         have h1 : morseNorm n y ^ 2 ≤ Real.sqrt (2 * c.ε) ^ 2 :=
           pow_le_pow_left₀ (norm_nonneg _) hy.1 2
         rw [Real.sq_sqrt (by linarith)] at h1
-        nlinarith
+        linarith only [hsq, h1, hε]
     · intro μ hμ _ x hx _
       obtain ⟨y, hy, rfl⟩ := hx
       obtain ⟨hyrm, hyW⟩ := hSmem y hy
@@ -1248,7 +1264,7 @@ theorem lyapunovOn_q {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) (hβm : β ≤ 
           (Real.sqrt (2 * c.ε)) σ := rfl
     rw [this]
     refine ContDiffAt.add ?_ ?_
-    · exact (contDiffAt_const.sub (contDiffAt_id.pow 2)).sqrt (by simp only [id]; linarith)
+    · exact (contDiffAt_const.sub (contDiffAt_id.pow 2)).sqrt (by simp only [id]; exact ne_of_gt (sub_pos.2 hσ'))
     · exact (contDiffAt_const.mul (contDiffAt_const.sub contDiffAt_id)).mul
         (CancelModel.contDiff_cut _ _).contDiffAt
   set W : Set M := c.qDom ∩ (f ⁻¹' Ioi (c.fb + β) ∩ c.qExtendedChart ⁻¹' (c.qArc ⁻¹' UH)) with hWdef
@@ -1317,8 +1333,8 @@ theorem lyapunovOn_q {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) (hβm : β ≤ 
       (eventuallyEq_of_mem (hWo.mem_nhds hx) fun z hz => hAW z hz)
   · intro x hx
     rw [hdL x hx]
-    have := hθ x
-    positivity
+    exact mul_nonneg (hθ x).le (add_nonneg (mul_nonneg (mul_nonneg (by norm_num) hη.le) (sq_nonneg _))
+      (mul_nonneg (by norm_num) (sq_nonneg _)))
   · intro x hx hxΓ
     by_cases hpos : 0 < dfV I (c.blendedQuadraticFunction η β) c.D.V x
     · exact Or.inl hpos
@@ -1326,20 +1342,18 @@ theorem lyapunovOn_q {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) (hβm : β ≤ 
     have h0 : dfV I (c.blendedQuadraticFunction η β) c.D.V x = 0 := by
       refine le_antisymm (not_lt.1 hpos) ?_
       rw [hdL x hx]
-      have := hθ x
-      positivity
+      exact mul_nonneg (hθ x).le (add_nonneg (mul_nonneg (mul_nonneg (by norm_num) hη.le) (sq_nonneg _))
+        (mul_nonneg (by norm_num) (sq_nonneg _)))
     refine ⟨h0, ?_⟩
     rw [hdL x hx] at h0
     have h2 : 2 * η * ‖c.qPerp (c.qExtendedChart x)‖ ^ 2 + 2 * ‖posPart c.dq.hk (c.qExtendedChart x)‖ ^ 2 = 0 :=
       (mul_eq_zero.1 h0).resolve_left (hθ x).ne'
+    have hq0 : (0 : ℝ) ≤ ‖c.qPerp (c.qExtendedChart x)‖ ^ 2 := sq_nonneg _
+    have hp0 : (0 : ℝ) ≤ ‖posPart c.dq.hk (c.qExtendedChart x)‖ ^ 2 := sq_nonneg _
     have ha : ‖c.qPerp (c.qExtendedChart x)‖ ^ 2 = 0 := by
-      have := sq_nonneg ‖c.qPerp (c.qExtendedChart x)‖
-      have := sq_nonneg ‖posPart c.dq.hk (c.qExtendedChart x)‖
-      nlinarith
+      nlinarith only [h2, hq0, hp0, hη]
     have hb : ‖posPart c.dq.hk (c.qExtendedChart x)‖ ^ 2 = 0 := by
-      have := sq_nonneg ‖c.qPerp (c.qExtendedChart x)‖
-      have := sq_nonneg ‖posPart c.dq.hk (c.qExtendedChart x)‖
-      nlinarith
+      nlinarith only [h2, hq0, hp0, hη]
     have ha' : c.qPerp (c.qExtendedChart x) = 0 := norm_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 ha)
     have hb' : posPart c.dq.hk (c.qExtendedChart x) = 0 :=
       norm_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 hb)
@@ -1514,8 +1528,14 @@ theorem exists_q_tube {β : ℝ} (hβ : 0 < β) (hβm : β ≤ c.βmax) :
           (f q - s) + ‖negPart c.dq.hk y‖ * ‖posPart c.dq.hk y‖ := by
       rw [← Real.sqrt_sq (add_nonneg hA.le hPn)]
       apply Real.sqrt_le_sqrt
-      have := mul_nonneg hA.le hPn
-      nlinarith
+      have hdP : 0 ≤ (f q - s) * (‖negPart c.dq.hk y‖ * ‖posPart c.dq.hk y‖) :=
+        mul_nonneg hA.le hPn
+      have hsq2 : ((f q - s) + ‖negPart c.dq.hk y‖ * ‖posPart c.dq.hk y‖) ^ 2 =
+          (f q - s) ^ 2 + 2 * ((f q - s) * (‖negPart c.dq.hk y‖ * ‖posPart c.dq.hk y‖)) +
+            (‖negPart c.dq.hk y‖ * ‖posPart c.dq.hk y‖) ^ 2 := by ring
+      have hprod : (‖negPart c.dq.hk y‖ * ‖posPart c.dq.hk y‖) ^ 2 =
+          ‖negPart c.dq.hk y‖ ^ 2 * ‖posPart c.dq.hk y‖ ^ 2 := by ring
+      linarith only [hsq2, hprod, hdP]
     refine ⟨hpos, ?_⟩
     calc c.qArc (modelLift c.dq.hk (f q) s y) ^ 2 ≤ L ^ 2 := pow_le_pow_left₀ hpos.le hle 2
       _ < c.sqSum := by rw [hL2, hsq]; linarith
@@ -1568,7 +1588,7 @@ theorem exists_q_tube {β : ℝ} (hβ : 0 < β) (hβm : β ≤ c.βmax) :
       ModelField.negPart_recombine, ModelField.posPart_recombine, norm_zero, norm_smul, he₁,
       mul_one, Real.norm_eq_abs, sq_abs] at hfx
     rw [hfx] at hxl1
-    linarith
+    linarith only [hxl1, ht2, hfb, hβ]
   · exfalso
     have hn : morseNorm n (recombine c.dq.hk (t • c.u₀) 0) ^ 2 = t ^ 2 := by
       rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
@@ -1583,8 +1603,8 @@ theorem exists_q_tube {β : ℝ} (hβ : 0 < β) (hβm : β ≤ c.βmax) :
       ModelField.negPart_recombine, ModelField.posPart_recombine, norm_zero, norm_smul, hu₀,
       mul_one, Real.norm_eq_abs, sq_abs] at hfx
     rw [hfx] at hxl2
-    linarith
-  · have hs' : s ∈ Icc 0 (c.cq - c.fb) := ⟨hs.1, by rw [hfx] at hxl1; linarith⟩
+    linarith only [hxl2, ht2, hε]
+  · have hs' : s ∈ Icc 0 (c.cq - c.fb) := ⟨hs.1, by rw [hcq, hfb]; linarith only [hs.2]⟩
     obtain ⟨hΩ, hft, hπ⟩ := hflow c.z₀ hz₀lev s hs'
     have hbsrc : Metric.ball (c.dq.sphereParam c.ε c.w₀) (r₁ / 2) ⊆ c.dq.χ.source :=
       fun y hy => hGs y (hcb (Metric.ball_subset_closedBall hy))
@@ -1611,11 +1631,12 @@ theorem exists_q_tube {β : ℝ} (hβ : 0 < β) (hβm : β ≤ c.βmax) :
     have hy'G : y' ∈ G := hcb (Metric.ball_subset_closedBall hy')
     have hlev' : f (c.dq.χ y') = c.cq := by
       rw [hπ']
-      exact GradientLikeStrip.f_π hfs ⟨by rw [hcq]; linarith [hpI.1], by rw [hcq]; linarith [hqI.2]⟩
+      exact GradientLikeStrip.f_π hfs ⟨by rw [hcq]; linarith only [hpI.1, hc12, hε],
+        by rw [hcq]; linarith only [hqI.2, hε]⟩
         hx'Ω
     have hy'N : y' ∈ N :=
       ⟨Metric.ball_subset_closedBall hy', (c.dq.hnorm y' (hGsrc y' hy'G)).symm.trans hlev'⟩
-    refine ⟨(c.cq - f x', c.dq.χ y'), ⟨⟨by linarith [hx'l'.2], by linarith [hx'l'.1]⟩,
+    refine ⟨(c.cq - f x', c.dq.χ y'), ⟨⟨by linarith only [hx'l'.2], by linarith only [hx'l'.1]⟩,
       y', hy'N, rfl⟩, ?_⟩
     change c.D.flow (c.cq - f x') (c.dq.χ y') = x'
     rw [hπ']
@@ -1643,9 +1664,9 @@ theorem exists_q_piece {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) (hβm : β �
   have hfq : f q ∈ Ioo a' b' := ((c.hcrit q).1 hq_mem).1
   have hfp : f p ∈ Ioo a' b' := ((c.hcrit p).1 hp_mem).1
   set r : ℝ := Real.sqrt (9 * c.ε / 4) with hr_def
-  have hr0 : 0 < r := Real.sqrt_pos.2 (by positivity)
-  have hr2 : r ^ 2 = 9 * c.ε / 4 := Real.sq_sqrt (by positivity)
-  have hrρ : r < c.ρq := Real.sqrt_lt_sqrt (by positivity) (by linarith)
+  have hr0 : 0 < r := Real.sqrt_pos.2 (by linarith only [hε])
+  have hr2 : r ^ 2 = 9 * c.ε / 4 := Real.sq_sqrt (by linarith only [hε])
+  have hrρ : r < c.ρq := Real.sqrt_lt_sqrt (by linarith only [hε]) (by linarith)
   have hrmq : 8 * c.ε < c.D.rm q hq_mem ^ 2 := c.hrmq
   have hrmp : 8 * c.ε < c.D.rm p hp_mem ^ 2 := c.hrmp
   have hrmRq : c.D.rm q hq_mem ≤ c.dq.R := (c.D.hrm q hq_mem).2
@@ -1654,7 +1675,7 @@ theorem exists_q_piece {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) (hβm : β �
   have hrm0 : 0 < c.D.rm q hq_mem := c.D.rm_pos q hq_mem
   have hrmp0 : 0 < c.D.rm p hp_mem := c.D.rm_pos p hp_mem
   have hr_rm : r < c.D.rm q hq_mem :=
-    (le_abs_self r).trans_lt (abs_lt_of_sq_lt_sq (by linarith) hrm0.le)
+    (le_abs_self r).trans_lt (abs_lt_of_sq_lt_sq (by linarith only [hr2, hrmq, hε]) hrm0.le)
   have hrR' : r < c.dq.R' := by linarith
   have hrR : r < c.dq.R := by linarith
   have hu₀ : ‖c.u₀‖ = 1 := c.unit_dirs.2.1
@@ -1682,9 +1703,9 @@ theorem exists_q_piece {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) (hβm : β �
       · exact Or.inl (hball_facts y hy).1
       · exact Or.inr (hTsub hx)
     · rintro x (⟨-, hx⟩ | hx)
-      · have : c.fb + 3 * β / 2 ≤ f x := hx
-        linarith
-      · linarith [(hTprop x hx).1]
+      · have h3 : c.fb + 3 * β / 2 ≤ f x := hx
+        linarith only [h3, hβ]
+      · linarith only [(hTprop x hx).1, hβ]
     · rintro x (⟨⟨y, hy, rfl⟩, -⟩ | hx)
       · rw [(hball_facts y hy).2.1]
         have habs : |c.qArc y| ≤ r := by
@@ -1695,9 +1716,10 @@ theorem exists_q_piece {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) (hβm : β �
         have hsq : c.qArc y ^ 2 ≤ r ^ 2 := by
           rw [← sq_abs]
           exact pow_le_pow_left₀ (abs_nonneg _) habs 2
-        refine ⟨by linarith [neg_abs_le (c.qArc y)], by linarith⟩
+        refine ⟨by linarith only [neg_abs_le (c.qArc y), habs, hrρ],
+          by linarith only [hsq, hr2, hsqS, hpq, hε]⟩
       · obtain ⟨-, h1, h2⟩ := hTprop x hx
-        exact ⟨by linarith, h2⟩
+        exact ⟨by linarith only [hρq0, h1], h2⟩
   refine ⟨B ∪ T, hK, ?_⟩
   rintro x ⟨hx, hxf⟩
   have hxf' : c.fb + 2 * β ≤ f x := hxf
@@ -1708,7 +1730,7 @@ theorem exists_q_piece {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) (hβm : β �
     interior_maximal (fun z ⟨⟨y, hy, hyz⟩, hz⟩ => Or.inl ⟨⟨y, show morseNorm n y ≤ r from le_of_lt hy, hyz⟩,
       show c.fb + 3 * β / 2 ≤ f z from le_of_lt hz⟩) hOpen
   have hin : ∀ y : Fin n → ℝ, morseNorm n y < r → c.dq.χ y = x → x ∈ interior (B ∪ T) :=
-    fun y hy hyx => hOB ⟨⟨y, hy, hyx⟩, show c.fb + 3 * β / 2 < f x by linarith⟩
+    fun y hy hyx => hOB ⟨⟨y, hy, hyx⟩, show c.fb + 3 * β / 2 < f x by linarith only [hxf', hβ]⟩
   have hqray : ∀ t : ℝ, 0 < t → t ^ 2 < 9 * c.ε / 4 →
       morseNorm n (recombine c.dq.hk (t • c.u₀) 0) < r ∧
         f (c.dq.χ (recombine c.dq.hk (t • c.u₀) 0)) = f q - t ^ 2 / 2 := by
@@ -1743,20 +1765,21 @@ theorem exists_q_piece {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) (hβm : β �
     · have h' : f q - 17 * c.ε / 16 < f (c.D.flow s c.z₀) := lt_of_not_ge h
       set t : ℝ := Real.sqrt (2 * (f q - f (c.D.flow s c.z₀))) with ht_def
       have hs0 := hs.1
-      have ht2 : t ^ 2 = 2 * (f q - f (c.D.flow s c.z₀)) := Real.sq_sqrt (by linarith)
-      have ht : 0 < t := Real.sqrt_pos.2 (by linarith)
-      obtain ⟨hlt, hfx'⟩ := hqray t ht (by linarith)
-      have hx'arc := c.q_ray_mem_arc ht (by linarith)
+      have ht2 : t ^ 2 = 2 * (f q - f (c.D.flow s c.z₀)) :=
+        Real.sq_sqrt (by linarith only [hfs, hs0, hε])
+      have ht : 0 < t := Real.sqrt_pos.2 (by linarith only [hfs, hs0, hε])
+      obtain ⟨hlt, hfx'⟩ := hqray t ht (by linarith only [ht2, h', hε])
+      have hx'arc := c.q_ray_mem_arc ht (by linarith only [ht2, h', hε])
       have hfeq : f (c.dq.χ (recombine c.dq.hk (t • c.u₀) 0)) = f (c.D.flow s c.z₀) := by
         rw [hfx', ht2]; ring
       rcases hx'arc with (hp' | hq') | hr'
       · exfalso
         rw [hp'] at hfeq
-        linarith
+        linarith only [hfeq, h', hpq, hε]
       · exfalso
         have hq'' : c.dq.χ (recombine c.dq.hk (t • c.u₀) 0) = q := hq'
         rw [hq''] at hfeq
-        linarith
+        linarith only [hfeq, hfs, hs0, hε]
       · have := c.arc_level_inj ⟨s, rfl⟩ hr' hfeq.symm
         exact hin _ hlt this.symm
 

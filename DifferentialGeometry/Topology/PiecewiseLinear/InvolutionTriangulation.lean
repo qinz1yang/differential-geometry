@@ -19,8 +19,7 @@ theorem _root_.Convex.disjoint_image_affineInvolution
   have hmid : (1 / 2 : ℝ) • A y + (1 / 2 : ℝ) • y ∈ C :=
     hC hz hy (by norm_num) (by norm_num) (by norm_num)
   apply hfree _ hmid
-  rw [Convex.combo_affine_apply (by norm_num : (1 / 2 : ℝ) + 1 / 2 = 1), hA]
-  exact add_comm _ _
+  rw [Convex.combo_affine_apply (by norm_num : (1 / 2 : ℝ) + 1 / 2 = 1), hA, add_comm]
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -67,29 +66,25 @@ theorem IsPolyhedron.exists_simplicialComplex_affineInvolution_relative
     (1 / 2 : ℝ) • cellPt m P σ + (1 / 2 : ℝ) • A (cellPt m P (r σ))
   have hp (σ : ι ⊕ ι → SignType) (hσ : σ ∈ cellsOf m P) :
       p σ ∈ P ∧ p σ ∈ openCell m σ := by
-    have hfirst := (cellPt_spec m P hσ).2
     have hsecond : A (cellPt m P (r σ)) ∈ openCell m σ := by
       simpa only [hrr] using hopen (cellPt_spec m P (hcell hσ)).2
     have hpoint : p σ ∈ openCell m σ :=
-      combo_mem_openCell m hfirst (openCell_subset_closedCell m σ hsecond)
+      combo_mem_openCell m (cellPt_spec m P hσ).2 (openCell_subset_closedCell m σ hsecond)
         (by norm_num) (by norm_num) (by norm_num)
     exact ⟨closedCell_subset_of_isCellClosed m P hPm hσ
       (openCell_subset_closedCell m σ hpoint), hpoint⟩
   have hAp (σ : ι ⊕ ι → SignType) : A (p σ) = p (r σ) := by
     dsimp only [p]
-    rw [Convex.combo_affine_apply (by norm_num : (1 / 2 : ℝ) + 1 / 2 = 1), hA, hrr]
-    exact add_comm _ _
+    rw [Convex.combo_affine_apply (by norm_num : (1 / 2 : ℝ) + 1 / 2 = 1), hA, hrr, add_comm]
   let c : CellCenters m P := ⟨p, hp⟩
   let K := c.derived m P
   have hfaces {s : Finset E} (hs : s ∈ K.faces) : s.image A ∈ K.faces := by
     obtain ⟨d, hd, hne, rfl⟩ := (CellCenters.mem_derived_faces_iff m P c).mp hs
     have hflag : IsCellFlag m P (d.image r) := by
-      constructor
-      · intro τ hτ
-        obtain ⟨σ, hσ, rfl⟩ := Finset.mem_image.mp hτ
+      refine ⟨fun τ hτ => ?_, fun τ hτ τ' hτ' => ?_⟩
+      · obtain ⟨σ, hσ, rfl⟩ := Finset.mem_image.mp hτ
         exact hcell (hd.mem_cells hσ)
-      · intro τ hτ τ' hτ'
-        obtain ⟨σ, hσ, rfl⟩ := Finset.mem_image.mp hτ
+      · obtain ⟨σ, hσ, rfl⟩ := Finset.mem_image.mp hτ
         obtain ⟨σ', hσ', rfl⟩ := Finset.mem_image.mp hτ'
         rcases hd.le_or_le hσ hσ' with h | h
         · exact Or.inl fun i => h (Sum.swap i)

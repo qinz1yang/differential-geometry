@@ -643,7 +643,7 @@ theorem hcloseF_plus_kappaOnly_cond_P6FC :
   -- selection / `Pre841` 侧（final slab 版）
   obtain ⟨ρnc, hradii, hkappa⟩ := exists_tracedKappa_of_kseq_P6D2 hvolK
   obtain ⟨Phi, hPhi, hpinchK⟩ := exists_tracedPinching_of_late_P6CK (y := y) haP hpinL
-  have hC20 : 0 ≤ C2' := (zero_le_one.trans hC).trans hC2
+  have hC20 : 0 ≤ C2' := hC2'
   have hnc := hnc_window_final_P6M hfin hG htl σ hσ y yG hyG R hRpos hRn hκd ρnc hkappa
   have hρ : Tendsto (fun n => ρnc n * Real.sqrt ((G n).flow.scalar (t n) (yG n))) atTop atTop :=
     hradii.congr fun n => by rw [hRn n]

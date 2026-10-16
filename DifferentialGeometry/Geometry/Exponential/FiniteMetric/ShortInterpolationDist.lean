@@ -93,7 +93,7 @@ theorem exists_shortInterpolation_chart_dist
   obtain ⟨ε₀, hε₀, hball₀⟩ := Metric.isOpen_iff.mp (isOpen_extChartAt_target (I := I) x₀)
     a₀ (mem_extChartAt_target x₀)
   have hcb : closedBall a₀ (ε₀ / 2) ⊆ κ.target :=
-    (closedBall_subset_ball (by linarith)).trans hball₀
+    (closedBall_subset_ball (half_lt_self hε₀)).trans hball₀
   have hK₀c : IsCompact (κ.symm '' closedBall a₀ (ε₀ / 2)) :=
     (isCompact_closedBall a₀ (ε₀ / 2)).image_of_continuousOn
       ((continuousOn_extChartAt_symm x₀).mono hcb)
@@ -114,10 +114,10 @@ theorem exists_shortInterpolation_chart_dist
   set W' : Set (E × E) := W₁ ∩ q ⁻¹' Iio (ρ ^ 2) with hW'
   have hW'o : IsOpen W' := (hqc.mono inter_subset_left).isOpen_inter_preimage hW₁o isOpen_Iio
   have hw₀' : ((a₀, a₀) : E × E) ∈ W' := by
-    refine ⟨⟨hw₀, mem_ball_self (by positivity)⟩, ?_⟩
+    refine ⟨⟨hw₀, mem_ball_self (half_pos hε₀)⟩, ?_⟩
     change q (a₀, a₀) < ρ ^ 2
     rw [hq0]
-    positivity
+    exact sq_pos_of_pos hρ
   have hW'W : W' ⊆ W := fun z hz => hz.1.1
   -- the distance identities on `W'`
   have hdists : ∀ z ∈ W', ∀ s ∈ Icc (0 : ℝ) 1,
@@ -138,8 +138,10 @@ theorem exists_shortInterpolation_chart_dist
       rw [hesrc]
       change g.inner (κ.symm z.1) (s • v) (s • v) < ρ ^ 2
       rw [hin]
-      have hs2 : s ^ 2 ≤ 1 := by nlinarith [hs.1, hs.2]
-      nlinarith
+      have hs2 : s ^ 2 ≤ 1 := pow_le_one₀ hs.1 hs.2
+      calc s ^ 2 * q z ≤ 1 * q z := mul_le_mul_of_nonneg_right hs2 hq0'
+        _ = q z := one_mul _
+        _ < ρ ^ 2 := hqlt
     have hd := hdist _ hse
     rw [(hexpe _ hse).2] at hd
     rw [hd, hin, Real.sqrt_mul (sq_nonneg s), Real.sqrt_sq hs.1]

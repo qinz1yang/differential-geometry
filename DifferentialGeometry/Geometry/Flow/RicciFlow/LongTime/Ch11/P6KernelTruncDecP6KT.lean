@@ -203,7 +203,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_noJ10_dec_P6KT {η₁ :
         (hL.eventually_ge_atTop 0).filter_mono hφ.tendsto_atTop] with n hn hL0
       intro x hx v hav hvs hvT tr
       refine (hn x hx v hav hvs hvT tr).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
-      exact div_le_div_of_nonneg_right (by linarith) (Real.sqrt_nonneg _))
+      exact div_le_div_of_nonneg_right (by linarith only [hL0]) (Real.sqrt_nonneg _))
   have hRt := tendsto_scalar_mul_time_of_window_P6LS hσ hRn hRpos hwin
   have hRlim : Tendsto R atTop atTop := tendsto_atTop_mono (fun n => (hRlt n).le)
     (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
@@ -235,23 +235,23 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_noJ10_dec_P6KT {η₁ :
       simp only [Fin.val_castSucc, Fin.val_succ] at hi ⊢
       omega
     have h2 := (K n).time_strictMono.monotone h1
-    linarith [hjt n, htTK n]
+    linarith only [h2, hjt n, htTK n]
   have hq0 (n : ℕ) : 0 < qcan n := by
-    have := hqcan n
-    have : (0 : ℝ) ≤ n := n.cast_nonneg
-    linarith
+    have h1 := hqcan n
+    have h2 : (0 : ℝ) ≤ n := n.cast_nonneg
+    linarith only [h1, h2]
   have hctime : ((2 * Ctime : ℝ≥0) : ℝ) = 2 * (Ctime : ℝ) := by push_cast; ring
   have hderG : ∀ n, ((K n).toHistory.event (j n)).incoming.DerivativeBoundBefore (2 * Ctime)
       (2 * qcan n) (t n) := fun n x v hv hR => by
     have hlt : qcan n < ((K n).toHistory.event (j n)).incoming.flow.scalar v x := by
-      have := hq0 n
-      linarith
+      have hq := hq0 n
+      linarith only [hq, hR]
     have h := hslabT' n (j n) x v
       ⟨hv.1, lt_min (hv.2.trans (htj n)) (hv.2.trans_le (htTK n))⟩ hlt
     rw [hctime]
     have h0 : 0 ≤ (Ctime : ℝ) * ((K n).toHistory.event (j n)).incoming.flow.scalar v x ^ 2 :=
       mul_nonneg Ctime.coe_nonneg (sq_nonneg _)
-    linarith
+    linarith only [h, h0]
   have hnot := fun n => (K n).not_capWindowPoint_prefix_of_late_P6N (j n).castSucc (recordsK n)
     (yG n) (hnotK n)
   have hnot' : ∀ n, ¬ ∃ (i : Fin ((K n).prefixAt (j n).castSucc).eventCount)
@@ -299,11 +299,9 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_noJ10_dec_P6KT {η₁ :
       T₀ n ≤ ((K n).prefixAt (j n).castSucc).time i.succ →
       (pF n).delta (((K n).prefixAt (j n).castSucc).time i.succ) ≤ 1 / ((n : ℝ) + 1) :=
     fun n i hi => hδF n (Fin.castLE (Nat.le_of_lt_succ (j n).castSucc.isLt) i) hi
-  have hk := exists_tracedKappa_of_kseq_P6D2 hvolK
-  obtain ⟨ρnc, hradii, hkappa⟩ := hk
+  obtain ⟨ρnc, hradii, hkappa⟩ := exists_tracedKappa_of_kseq_P6D2 hvolK
   obtain ⟨Phi, hPhi, hpinchK⟩ := exists_tracedPinching_of_late_P6CK (y := y) haP hpinL
   subst hKh
-  have hC20 : 0 ≤ C2' := hC2'
   -- E 帧（`Hs n = (K n).eventPrefix (j n) (t n)`；P6CD 原式）
   let Hs : ℕ → ObservedHistory.{u} := fun n =>
     ((K n).eventPrefix (j n) (t n) (hjt n) (htj n)).toHistory
@@ -340,9 +338,9 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_noJ10_dec_P6KT {η₁ :
   have hT₀E : ∀ n, T₀ n ≤ aE n := fun n => (hT₀X n).trans (haa n)
   have hRaE : ∀ n, 1 ≤ R n * aE n := fun n => by
     have h1 : (1 : ℝ) ≤ R n := by
-      have := hRlt n
-      have : (0 : ℝ) ≤ n := n.cast_nonneg
-      linarith
+      have h2 := hRlt n
+      have h3 : (0 : ℝ) ≤ n := n.cast_nonneg
+      linarith only [h2, h3]
     exact one_le_mul_of_one_le_of_one_le h1 ((hRa n).trans (haa n))
   have hsepE : ∀ M : ℝ, ∀ᶠ n in atTop, ∀ (e : Fin (Hs n).eventCount)
       (he : T₀ n ≤ (Hs n).time e.succ) b, (aE n : ℝ) < (Hs n).time e.succ →
@@ -369,7 +367,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_noJ10_dec_P6KT {η₁ :
     (fun n => (K n).prefixRecords (j n).castSucc (recordsF n)) hHI' hcan hδF' hqcan hpar hscale
     hbirthA' hθcap hpinch hslab hderG hnot' hT₀' hRt hanchor0 (fun n => (K n).toHistory) rfl σ y R
     hσ hyG hRn hRpos hRlim Hs rfl ts HEq.rfl ys hys Tn aSeed haT hsT has pT seedTrace L hL hgood
-    ts aE haTE (fun n => le_refl (ts n)) haTE pTE seedE haa hseedC hC20 hrX hsmallE hclockE a₀
+    ts aE haTE (fun n => le_refl (ts n)) haTE pTE seedE haa hseedC hC2' hrX hsmallE hclockE a₀
     (fun n => (ha₀ n).le) hpinX hRaE p T₀ hT₀E recordsX (fun _ _ _ => rfl) hcanX hDmX hacc hmX hsepE
     hfinE
   have hctrl' := hctrl r₀ hr₀ le_rfl
@@ -388,8 +386,8 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_noJ10_dec_P6KT {η₁ :
         (hL.eventually_ge_atTop 0).filter_mono hφ.tendsto_atTop] with n hn hL0
       intro x hx v hav hvs hvT tr
       refine (hn x hx v hav hvs hvT tr).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
-      exact div_le_div_of_nonneg_right (by linarith) (Real.sqrt_nonneg _))
-    ts aE haTE (fun n => le_refl (ts n)) haTE pTE seedE haa hseedC hC20 hrX hsmallE hclockE a₀
+      exact div_le_div_of_nonneg_right (by linarith only [hL0]) (Real.sqrt_nonneg _))
+    ts aE haTE (fun n => le_refl (ts n)) haTE pTE seedE haa hseedC hC2' hrX hsmallE hclockE a₀
     (fun n => (ha₀ n).le) hpinX hRaE p T₀ hT₀E recordsX (fun _ _ _ => rfl) hcanX hDmX hacc hmX hsepE
     hfinE hsel
 
@@ -653,7 +651,6 @@ theorem false_of_selection_eventSlab_lateHI_closed_noJ10_dec_P6KT
     haP hpinL hT₀ Tn aSeed haT hsT has hTnK pT seedTrace L hL Cg hCg hgood hwin hdistC hdistW
     hslabsLoc
     hbcadC hclock hsmall hhalf ha₀ hDmX hT₀X hRa hsepX hfinX hsel
-  have hC20 : 0 ≤ C2' := hC2'
   have hRt := tendsto_scalar_mul_time_of_window_P6LS hσ hRn hRpos hwin
   -- anchor 环：SLTLOCAL `hanchor0_eventSlab_local_P6SL`（prefix 形参数照 closed-kappa 原文）
   obtain ⟨qcan, θcap, D, hqc, hθ, hD, hqcan, hQq, hθcap, hDn⟩ := exists_params_P6D Q
@@ -694,7 +691,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_noJ10_dec_P6KT
     fun n => ⟨fun i => hpinchK0 n (Fin.castLE (Nat.le_of_lt_succ (j n).castSucc.isLt) i),
       hpinchK0 n (j n)⟩
   have hcan := fun n => (K n).prefixLateRecords_hcan_P6N (j n).castSucc (recordsK n) (hcanK n)
-  have hanchor0 := hanchor0_eventSlab_local_P6SL hWBloc hεcone hC20 hphi hjt htj hcan hpar hθcap
+  have hanchor0 := hanchor0_eventSlab_local_P6SL hWBloc hεcone hC2' hphi hjt htj hcan hpar hθcap
     hpinch hnot' hT₀' hRt Kh hKh σ hσ y hyG R hRpos hRn hRlt hκd hvolK Tn aSeed haT hsT has pT
     seedTrace L hL hCg hgood hwin hdistW hslabsLoc
   -- prefix / hctrl 环：G1

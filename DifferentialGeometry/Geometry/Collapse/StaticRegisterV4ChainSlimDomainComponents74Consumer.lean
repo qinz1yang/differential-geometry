@@ -24,12 +24,9 @@ theorem circle_components_R74 :
       ∀ c : ActualComponent D.carrier, ∃ j : Fin D.l, c.1 = range (D.loop j) := by
   obtain ⟨D, -, hm, hl⟩ := exists_compactOneDomain_circle_BCF
   refine ⟨D, ⟨D.componentEquiv74 (Sum.inr ⟨0, hl⟩)⟩, fun c => ?_⟩
-  rcases hi : D.componentEquiv74.symm c with k | j
-  · exact absurd k.2 (by omega)
-  · refine ⟨j, ?_⟩
-    have hc : D.componentEquiv74 (Sum.inr j) = c := by
-      rw [← hi, Equiv.apply_symm_apply]
-    rw [← hc]
-    rfl
+  obtain ⟨i, hi⟩ := D.componentEquiv74.surjective c
+  rcases i with k | j
+  · exact (hm ▸ k).elim0
+  · exact ⟨j, by rw [← hi]; rfl⟩
 
 end DifferentialGeometry.Topology.SmoothCompactOneDomain_BCF

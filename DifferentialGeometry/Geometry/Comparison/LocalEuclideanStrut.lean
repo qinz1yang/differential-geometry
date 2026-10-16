@@ -53,17 +53,17 @@ theorem exists_dense_common_shortening_struts_of_intrinsic_eight_comparison_and_
   have hm : 0 < m := by
     obtain ⟨x, hx⟩ := exists_ne p
     obtain ⟨c, hc, hc0, hc1, _⟩ := hcurves p x 1 zero_lt_one
-    have hlow := one_le_dimH_ball_of_continuous_curve (by positivity : 0 < R / 2)
+    have hlow := one_le_dimH_ball_of_continuous_curve (half_pos hR)
       c hc hc0 (by simpa only [hc1] using hx)
     have hhalf := hopen (ball p (R / 2)) isOpen_ball
-      ⟨p, mem_ball_self (by positivity)⟩ Subset.rfl
+      ⟨p, mem_ball_self (half_pos hR)⟩ Subset.rfl
     rw [hhalf] at hlow
     have hmone : 1 ≤ m := by exact_mod_cast hlow
-    omega
+    exact Nat.lt_of_lt_of_le Nat.zero_lt_one hmone
   refine ⟨m, hm, hmn, hclosed, hopen, htangent, S, hGS, hDS, ?_⟩
   intro q hq
   let : HasAnglesAt q.val := hasAnglesAt_of_intrinsic_ball_local_comparison hcurves p
-    (by positivity : 0 < 8 * R) (by norm_num : (0 : ℝ) ≤ 1) hlocal
+    (by positivity : 0 < 8 * R) (zero_le_one : (0 : ℝ) ≤ 1) hlocal
     (by change dist q.val p < 8 * R; have hh : dist q.val p < R / 2 := q.property; linarith)
   obtain ⟨e, he⟩ := hregular q hq
   refine ⟨e, he, ?_⟩

@@ -41,25 +41,7 @@ theorem rawTensorConnLap_spectralCoefficient
       (- Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda (I := I) (M := M) i) *
         tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g_bg)
           (Integral.L2.SmoothCcTensor.toL2 Tsm) i := by
-  have hraw : rawTensorConnLapSmooth (I := I) g_bg 0 2 Tsm
-      = Tsm - oneMinusConnLapSmooth (I := I) g_bg 0 2 Tsm := by
-    rw [oneMinusConnLapSmooth, sub_sub_cancel]
-  have hsub :
-      tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g_bg)
-          (Integral.L2.SmoothCcTensor.toL2 Tsm -
-            Integral.L2.SmoothCcTensor.toL2
-              (oneMinusConnLapSmooth (I := I) g_bg 0 2 Tsm)) i =
-        tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g_bg)
-            (Integral.L2.SmoothCcTensor.toL2 Tsm) i -
-          tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g_bg)
-            (Integral.L2.SmoothCcTensor.toL2
-              (oneMinusConnLapSmooth (I := I) g_bg 0 2 Tsm)) i := by
-    unfold tensorL2Coeff
-    rw [map_sub]
-    rfl
-  rw [hraw, Integral.L2.SmoothCcTensor.toL2_sub, hsub,
-    tensorL2Coeff_ofCompact_oneMinusConnLapSmooth
-      (I := I) (M := M) g_bg (hCompact (I := I) (M := M) g_bg) Tsm i]
-  ring
+  exact rawLap_coeff (I := I) (M := M) g_bg 2
+    (hCompact (I := I) (M := M) g_bg) Tsm i
 
 end DifferentialGeometry.Analysis.Spectral

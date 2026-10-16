@@ -95,53 +95,21 @@ theorem tensorChartComponentScalar_wkpNormChart_le_h1Norm_of_grad_l2
           ENNReal.ofReal C * ENNReal.ofReal ‖T‖ := by
   classical
   obtain ⟨C_grad, hC_grad_nn, hGrad_le⟩ := hGrad
-  have hGrad_le' : ∀ (T : SmoothCcTensorH1 g r s) (α : M)
-      (Idx : Fin r → Fin (Module.finrank ℝ E))
-      (Jdx : Fin s → Fin (Module.finrank ℝ E)),
-      eLpNorm (fun b : M => Real.sqrt
-          (g.inner b
-            (gradFun (I := I) g
-              (tensorChartComponentScalar (I := I) (M := M)
-                g r s T.toCcTensor α Idx Jdx) b)
-            (gradFun (I := I) g
-              (tensorChartComponentScalar (I := I) (M := M)
-                g r s T.toCcTensor α Idx Jdx) b))) 2
-          (riemannianVolumeMeasure (I := I) (M := M) g) ≤
-        ENNReal.ofReal C_grad * (‖T‖₊ : ℝ≥0∞) := by
-    intro T α Idx Jdx
-    have h := hGrad_le T α Idx Jdx
-    rw [coe_nnnorm_eq_ofReal_norm T]
-    exact h
-  have hper_α : ∀ α : M, ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (T : SmoothCcTensorH1 g r s)
-        (Idx : Fin r → Fin (Module.finrank ℝ E))
-        (Jdx : Fin s → Fin (Module.finrank ℝ E)),
-        wkpNormChart (I := I) (M := M) 1 2
-            (tensorChartComponentScalar (I := I) (M := M)
-              g r s T.toCcTensor α Idx Jdx) ≤
-          ENNReal.ofReal C * (‖T‖₊ : ℝ≥0∞) := by
-    intro α
-    exact
-      tensorChartComponentScalar_wkpNormChart_le_const_mul_h1Norm
-        (I := I) (M := M) g r s α hC_grad_nn
-        (fun T Idx Jdx => hGrad_le' T α Idx Jdx)
+  have hper_α := fun α : M =>
+    tensorChartComponentScalar_wkpNormChart_le_const_mul_h1Norm
+      (I := I) (M := M) g r s α hC_grad_nn
+      (fun T Idx Jdx => by
+        rw [coe_nnnorm_eq_ofReal_norm T]
+        exact hGrad_le T α Idx Jdx)
   set S : Finset M := chartAtlasPOUActiveFinset (I := I) (M := M)
     with hS_def
   set Cα : M → ℝ := fun α => Classical.choose (hper_α α) with hCα_def
   have hCα_nn : ∀ α : M, 0 ≤ Cα α :=
     fun α => (Classical.choose_spec (hper_α α)).1
-  have hCα_le : ∀ (α : M) (T : SmoothCcTensorH1 g r s)
-      (Idx : Fin r → Fin (Module.finrank ℝ E))
-      (Jdx : Fin s → Fin (Module.finrank ℝ E)),
-      wkpNormChart (I := I) (M := M) 1 2
-          (tensorChartComponentScalar (I := I) (M := M)
-            g r s T.toCcTensor α Idx Jdx) ≤
-        ENNReal.ofReal (Cα α) * (‖T‖₊ : ℝ≥0∞) :=
-    fun α T Idx Jdx => (Classical.choose_spec (hper_α α)).2 T Idx Jdx
   refine ⟨∑ α ∈ S, Cα α, Finset.sum_nonneg (fun α _ => hCα_nn α), ?_⟩
   intro T α Idx Jdx
   by_cases hα : α ∈ S
-  · have h_per := hCα_le α T Idx Jdx
+  · have h_per := (Classical.choose_spec (hper_α α)).2 T Idx Jdx
     have hCα_le_total : Cα α ≤ ∑ β ∈ S, Cα β := by
       have h_split :
           ∑ β ∈ S, Cα β =
@@ -158,9 +126,7 @@ theorem tensorChartComponentScalar_wkpNormChart_le_h1Norm_of_grad_l2
         ENNReal.ofReal (Cα α) * (‖T‖₊ : ℝ≥0∞) ≤
           ENNReal.ofReal (∑ α ∈ S, Cα α) * (‖T‖₊ : ℝ≥0∞) :=
       mul_le_mul_of_nonneg_right h_const_le (zero_le)
-    have h_coe : (‖T‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖T‖ :=
-      coe_nnnorm_eq_ofReal_norm T
-    rw [h_coe] at h_per h_envelope
+    rw [← coe_nnnorm_eq_ofReal_norm T]
     exact h_per.trans h_envelope
   · have h_zero :=
       chartAtlasPOU_eq_zero_of_notMem_activeFinset

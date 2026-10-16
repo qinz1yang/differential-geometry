@@ -293,8 +293,7 @@ private theorem dualTensorTrivApply {r s : ℕ} (x₀ x : B)
           (fun x => Bundle.continuousMultilinearMap 𝕜 s F E x)
           x₀).continuousLinearMapAt 𝕜 x).toLinearMap
         T := by
-  rw [dualTensorTrivializationAt_eq]
-  rw [Trivialization.tensorProduct_apply]
+  rw [dualTensorTrivializationAt_eq, Trivialization.tensorProduct_apply]
 
 private theorem dualTensorMultilinearTrivTransition {r s : ℕ} (x₀ x : B)
     (hx : x ∈ (trivializationAt F E x₀).baseSet)
@@ -323,8 +322,7 @@ private theorem dualTensorMultilinearTrivTransition {r s : ℕ} (x₀ x : B)
           (𝕜 := 𝕜) (E := fun _ : Fin s => F) (E₁ := fun _ : Fin s => F) (F := 𝕜)
           (fun _ => Φ.symm.toContinuousLinearMap)).toLinearMap
         u := by
-  rw [dualTensorTrivApply]
-  rw [show
+  rw [dualTensorTrivApply, show
       (Bundle.continuousMultilinearMap.dualTensorMultilinearUntrivializeAt
         (𝕜 := 𝕜) (F := F) (E := E) r s x) u =
         TensorProduct.map

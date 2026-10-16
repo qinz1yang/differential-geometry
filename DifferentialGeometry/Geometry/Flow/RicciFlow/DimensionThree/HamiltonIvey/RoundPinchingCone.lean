@@ -150,46 +150,49 @@ private theorem diagonal_roundTracePinchingCone_reaction_small_time
   let r : Fin 3 → ℝ :=
     ![2 * (a ^ 2 + b * d), 2 * (b ^ 2 + a * d), 2 * (d ^ 2 + a * b)]
   obtain ⟨hpos, hpinch⟩ := (diagonal_mem_roundTracePinchingCone_iff c v).mp hA
-  have hv : (∑ j, v j) = a + b + d := by simp [v, Fin.sum_univ_succ]; ring
+  have hv : (∑ j, v j) = a + b + d := by
+    rw [Fin.sum_univ_three]
+    rfl
   have hr : (∑ j, r j) =
       2 * (a ^ 2 + b * d) + 2 * (b ^ 2 + a * d) + 2 * (d ^ 2 + a * b) := by
-    simp [r, Fin.sum_univ_succ]
-    ring
-  have hpa := hpos (0 : Fin 3)
-  have hpb := hpos (1 : Fin 3)
-  have hpd := hpos (2 : Fin 3)
-  change 0 ≤ a at hpa
-  change 0 ≤ b at hpb
-  change 0 ≤ d at hpd
+    rw [Fin.sum_univ_three]
+    rfl
+  have hpa : 0 ≤ a := hpos (0 : Fin 3)
+  have hpb : 0 ≤ b := hpos (1 : Fin 3)
+  have hpd : 0 ≤ d := hpos (2 : Fin 3)
   have hra : ∀ i, 0 ≤ r i := by
     intro i
-    fin_cases i <;> dsimp [r] <;> positivity
-  have h0 := hpinch (0 : Fin 3)
-  have h1 := hpinch (1 : Fin 3)
-  have h2 := hpinch (2 : Fin 3)
-  change c * (∑ j, v j) ≤ a at h0
-  change c * (∑ j, v j) ≤ b at h1
-  change c * (∑ j, v j) ≤ d at h2
+    fin_cases i
+    · dsimp [r]
+      exact mul_nonneg (by norm_num) (add_nonneg (sq_nonneg a) (mul_nonneg hpb hpd))
+    · dsimp [r]
+      exact mul_nonneg (by norm_num) (add_nonneg (sq_nonneg b) (mul_nonneg hpa hpd))
+    · dsimp [r]
+      exact mul_nonneg (by norm_num) (add_nonneg (sq_nonneg d) (mul_nonneg hpa hpb))
+  have h0 : c * (∑ j, v j) ≤ a := hpinch (0 : Fin 3)
+  have h1 : c * (∑ j, v j) ≤ b := hpinch (1 : Fin 3)
+  have h2 : c * (∑ j, v j) ≤ d := hpinch (2 : Fin 3)
   rw [hv] at h0 h1 h2
   have hboundary (i : Fin 3) (hi : v i - c * (∑ j, v j) = 0) :
       0 ≤ r i - c * (∑ j, r j) := by
     rw [hv] at hi
     rw [hr]
     fin_cases i
-    · change a - c * (a + b + d) = 0 at hi
+    · have hai : a = c * (a + b + d) := sub_eq_zero.mp hi
+      exact round_pinching_boundary_nonneg hc hc'
+        (by rw [hai]; exact h1 : a ≤ b) (by rw [hai]; exact h2 : a ≤ d) hai
+    · have hbi : b = c * (a + b + d) := sub_eq_zero.mp hi
       have hb := round_pinching_boundary_nonneg hc hc'
-        (by linarith : a ≤ b) (by linarith : a ≤ d) (by linarith : a = c * (a + b + d))
-      exact hb
-    · change b - c * (a + b + d) = 0 at hi
-      have hb := round_pinching_boundary_nonneg hc hc'
-        (by linarith : b ≤ a) (by linarith : b ≤ d) (by nlinarith : b = c * (b + a + d))
+        (by rw [hbi]; exact h0 : b ≤ a) (by rw [hbi]; exact h2 : b ≤ d)
+        (by rw [show b + a + d = a + b + d by ring]; exact hbi : b = c * (b + a + d))
       dsimp [r]
-      nlinarith [hb]
-    · change d - c * (a + b + d) = 0 at hi
+      linarith [hb]
+    · have hdi : d = c * (a + b + d) := sub_eq_zero.mp hi
       have hb := round_pinching_boundary_nonneg hc hc'
-        (by linarith : d ≤ a) (by linarith : d ≤ b) (by nlinarith : d = c * (d + a + b))
+        (by rw [hdi]; exact h0 : d ≤ a) (by rw [hdi]; exact h1 : d ≤ b)
+        (by rw [show d + a + b = a + b + d by ring]; exact hdi : d = c * (d + a + b))
       dsimp [r]
-      nlinarith [hb]
+      linarith [hb]
   choose ε hε hstep using fun i : Fin 3 =>
     linear_gap_nonneg_small_time (sub_nonneg.mpr (hpinch i)) (hboundary i)
   let δ := min (ε 0) (min (ε 1) (ε 2))
@@ -204,16 +207,15 @@ private theorem diagonal_roundTracePinchingCone_reaction_small_time
   rw [hamiltonIveyMatrixReaction_diagonal]
   have heq : Matrix.diagonal v + t • Matrix.diagonal r =
       Matrix.diagonal (fun i => v i + t * r i) := by
-    ext i j
-    by_cases hij : i = j <;> simp [Matrix.diagonal, hij]
+    rw [← Matrix.diagonal_smul, ← Matrix.diagonal_add]
+    rfl
   rw [heq]
   apply (diagonal_mem_roundTracePinchingCone_iff c _).mpr
   refine ⟨fun i => add_nonneg (hpos i) (mul_nonneg ht.1 (hra i)), fun i => ?_⟩
-  have h := hstep i t ⟨ht.1, ht.2.trans (hδi i)⟩
   have hsum : (∑ j, (v j + t * r j)) = (∑ j, v j) + t * (∑ j, r j) := by
     rw [Finset.sum_add_distrib, Finset.mul_sum]
   rw [hsum]
-  nlinarith [h]
+  linarith [hstep i t ⟨ht.1, ht.2.trans (hδi i)⟩]
 
 
 theorem roundTracePinchingCone_reaction_small_time

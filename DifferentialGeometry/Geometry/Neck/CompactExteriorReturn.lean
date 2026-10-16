@@ -76,13 +76,13 @@ theorem exists_spatial_neck_slab_return_of_compact_exterior
   rw [hlower] at heq
   have hlen : (4 : ℝ) < eps⁻¹ :=
     (lt_inv_comm₀ (by norm_num) (neck n).eps_pos).mpr
-      (by linarith [(neck n).eps_small])
+      (by linarith only [(neck n).eps_small])
   have hqmem : (κ n q, f n (κ n q)) ∈ (neck n).map.source :=
     (neck n).domain ⟨mem_univ _, by constructor <;>
-      linarith [(abs_lt.mp (hf n (κ n q))).1, (abs_lt.mp (hf n (κ n q))).2]⟩
+      linarith only [(abs_lt.mp (hf n (κ n q))).1, (abs_lt.mp (hf n (κ n q))).2, hlen]⟩
   have hmidmem : ((neck n).center, (3 / 2 : ℝ)) ∈ (neck n).map.source :=
-    (neck n).domain ⟨mem_univ _, by constructor <;> linarith⟩
+    (neck n).domain ⟨mem_univ _, by constructor <;> linarith only [hlen]⟩
   have hheight := congrArg Prod.snd ((neck n).map.injOn hqmem hmidmem heq)
-  linarith [(abs_lt.mp (hf n (κ n q))).2]
+  linarith only [(abs_lt.mp (hf n (κ n q))).2, hheight]
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

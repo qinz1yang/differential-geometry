@@ -70,31 +70,48 @@ private theorem scalar_window_bounds_P6HS
     sqrt_le_two_mul_sqrt_P6HS (by linarith only [hhi, hRk])
   have hBt : Bw / Rt ≤ 2 * Bw / Rk := by
     rw [div_le_div_iff₀ hRt hRk]
-    nlinarith only [mul_le_mul_of_nonneg_left hlo.le hBw.le]
-  have h3B : 3 * Bw / Rk = Bw / Rk + 2 * Bw / Rk := by ring
+    calc Bw * Rk ≤ Bw * (Rt * 2) :=
+          mul_le_mul_of_nonneg_left (by linarith only [hlo]) hBw.le
+      _ = 2 * Bw * Rt := by ring
+  have h3B : 3 * Bw / Rk = Bw / Rk + 2 * Bw / Rk := by
+    have h : (3 : ℝ) * Bw = Bw + 2 * Bw := by ring
+    rw [h, ← add_div]
   have hT₀t : T₀ ≤ t - Bw / Rt := by
     linarith only [hT₀, ht3, hBt, h3B]
+  have h3 : Bw / Rt ≤ 3 * Bw / Rk := by
+    rw [h3B]
+    exact hBt.trans (le_add_of_nonneg_left (div_nonneg hBw.le hRk.le))
   have hwinT : t - 3 * Bw / Rk ≤ t - Bw / Rt := by
-    linarith only [hBt, div_pos hBw hRk, h3B]
+    linarith only [h3]
   have hCq : 0 ≤ Cq := by
     by_contra hneg
     have : Cq * Rk < 0 := mul_neg_of_neg_of_pos (not_le.mp hneg) hRk
     linarith only [hq, hqC, this]
   have hqC' : q ≤ 2 * Cq * Rt := by
-    nlinarith only [hqC, mul_le_mul_of_nonneg_left hlo.le hCq]
+    calc q ≤ Cq * Rk := hqC
+      _ ≤ Cq * (2 * Rt) := mul_le_mul_of_nonneg_left (by linarith only [hlo]) hCq
+      _ = 2 * Cq * Rt := by ring
   have hΛt' : Λ ≤ Rt * t := by
     have h1 : Rk / 2 * (s / 2) ≤ Rt * t :=
       mul_le_mul hlo.le ht2.le (div_nonneg hs.le (by norm_num)) hRt.le
-    nlinarith only [hΛt, h1]
+    have h2 : (4 : ℝ) * Λ ≤ 4 * (Rt * t) := by
+      calc (4 : ℝ) * Λ ≤ Rk * s := hΛt
+        _ = 4 * (Rk / 2 * (s / 2)) := by ring
+        _ ≤ 4 * (Rt * t) := mul_le_mul_of_nonneg_left h1 (by norm_num)
+    linarith only [h2]
   have hρ : 0 < ρ := by
     by_contra hneg
     have : ρ * Real.sqrt Rk ≤ 0 :=
       mul_nonpos_of_nonpos_of_nonneg (not_lt.mp hneg) (Real.sqrt_nonneg Rk)
     linarith only [hΛ, hΛρ, this]
   have hΛρ' : Λ ≤ ρ * Real.sqrt Rt := by
-    have : ρ * Real.sqrt Rk ≤ ρ * (2 * Real.sqrt Rt) :=
+    have h1 : ρ * Real.sqrt Rk ≤ ρ * (2 * Real.sqrt Rt) :=
       mul_le_mul_of_nonneg_left hkt hρ.le
-    nlinarith only [hΛρ, this]
+    have h2 : 2 * Λ ≤ 2 * (ρ * Real.sqrt Rt) := by
+      calc 2 * Λ ≤ ρ * Real.sqrt Rk := hΛρ
+        _ ≤ ρ * (2 * Real.sqrt Rt) := h1
+        _ = 2 * (ρ * Real.sqrt Rt) := by ring
+    linarith only [h2]
   refine ⟨hRt, hkt, htk, hT₀t, hwinT, hqC', hΛt', hΛρ', ?_⟩
   linarith only [hΛR, hlo]
 
@@ -102,7 +119,8 @@ private theorem div_le_two_mul_div_P6HS {a b r : ℝ}
     (ha : 0 < a) (hb : 0 < b) (hba : b ≤ 2 * a) (hr : 0 ≤ r) :
     r / a ≤ 2 * r / b := by
   rw [div_le_div_iff₀ ha hb]
-  nlinarith only [mul_le_mul_of_nonneg_left hba hr]
+  calc r * b ≤ r * (2 * a) := mul_le_mul_of_nonneg_left hba hr
+    _ = 2 * r * a := by ring
 
 /-- **terminal late kernel guarded 孪生（`_P6HS`，PROVED ⇐ G1）**：
 `terminal_scalar_bound_local_late_P6HP2` 逐字，U 侧导数 / 梯度只在 c⋆ guard 上要求。 -/
@@ -199,27 +217,23 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local_late_guarded_P6HS {ε : 
   have hBR : 0 < Bw / Rk := div_pos hBw hRk
   have hxlim := (K.toHistory.event j).terminal.tendsto_metricScalarAt x
   rw [hRx] at hxlim
-  have hxev := hxlim (Ioo_mem_nhds (show Rk / 2 < Rk by linarith only [hRk])
+  have hxev := hxlim (Ioo_mem_nhds (half_lt_self hRk)
     (show Rk < 2 * Rk by linarith only [hRk]))
   apply le_of_tendsto ((K.toHistory.event j).terminal.tendsto_metricScalarAt z)
   filter_upwards [Ioo_mem_nhdsLT hs,
-    Ioo_mem_nhdsLT (show K.time j.succ / 2 < K.time j.succ by linarith only [hs0]),
+    Ioo_mem_nhdsLT (half_lt_self hs0),
     Ioo_mem_nhdsLT (sub_lt_self (K.time j.succ) hBR), hxev,
     (K.toHistory.event j).terminal.eventually_riemannianEDistOf_lt x z hz, hW, hnot,
     hslabE, hderE, hgradE, hncE]
     with t ht1 ht2 ht3 hRt hdt hWt hnott hslt hdert hgradt hnct
-  have hRt' : Rk / 2 < (K.toHistory.event j).incoming.flow.scalar t x.1 ∧
-      (K.toHistory.event j).incoming.flow.scalar t x.1 < 2 * Rk := hRt
+  have hRt' := hRt
   set Rt := (K.toHistory.event j).incoming.flow.scalar t x.1 with hRtdef
   obtain ⟨hRt0, hkt, htk, hT₀t, hwinT, hqC', hΛt', hΛρ', hΛRt⟩ :=
     scalar_window_bounds_P6HS (Rt := Rt) hRk hBw hΛ hs0 hΛR hΛt hΛρ hT₀ hq hqC
       ht2.1 ht3.1 hRt'.1 hRt'.2
   have hsRt : 0 < Real.sqrt Rt := Real.sqrt_pos.mpr hRt0
   have hsRk : 0 < Real.sqrt Rk := Real.sqrt_pos.mpr hRk
-  have hpinchW : ∀ i : Fin K.eventCount, Perelman.PhiAlmostNonnegative
-      (K.toHistory.event i).incoming.flow
-      (Ico (K.time i.castSucc) (K.time i.succ) ∩ Ici T₀) phi :=
-    hpinch
+  have hpinchW := hpinch
   have hU : ∀ w ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric t) x.1
       (Rad / Real.sqrt Rt), w ∈ riemannianBallOf
         ((K.toHistory.event j).incoming.flow.base.metric t) x.1 (2 * Rad / Real.sqrt Rk) := by
@@ -239,7 +253,9 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local_late_guarded_P6HS {ε : 
     exact div_le_two_mul_div_P6HS hsRk hsRt htk hA.le
   have hBwdef' : Bw = 1 / 2 := Set.mem_singleton_iff.mp hBwdef
   subst hBwdef'
-  have hC1 : (1 : ℝ) ≤ ((max Cder 1 : ℝ≥0) : ℝ) := by exact_mod_cast le_max_right Cder 1
+  have hC1 : (1 : ℝ) ≤ ((max Cder 1 : ℝ≥0) : ℝ) := by
+    rw [← NNReal.coe_one]
+    exact NNReal.coe_le_coe.mpr (le_max_right Cder 1)
   have hC0 : (0 : ℝ) < ((max Cder 1 : ℝ≥0) : ℝ) := zero_lt_one.trans_le hC1
   have hb := hmain K j T₀ records hcan hRr hord hacc hpinchW t ht1.1 ht1.2 x.1 q ρ hT₀t hq hqC'
     hΛRt hΛt' hΛρ'
@@ -257,11 +273,8 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local_late_guarded_P6HS {ε : 
     (fun τ hτ1 hτ2 hτ3 hτ4 z' hz' zz hzz b hb0 hbρ hctrl =>
       hnct τ (hwinT.trans hτ1) hτ2 hτ3 hτ4 z' hz' zz hzz b hb0 hbρ hctrl)
     hnott z.1 hzt
-  change (K.toHistory.event j).incoming.flow.scalar t z.1 ≤ 2 * Q * Rk
   have hQ0 : 0 ≤ Q := zero_le_one.trans hQ
-  calc (K.toHistory.event j).incoming.flow.scalar t z.1 ≤ Q * Rt := hb
-    _ ≤ Q * (2 * Rk) := mul_le_mul_of_nonneg_left hRt'.2.le hQ0
-    _ = 2 * Q * Rk := by ring
+  exact hb.trans ((mul_le_mul_of_nonneg_left hRt'.2.le hQ0).trans (le_of_eq (by ring)))
 
 /-- **FOOT3 gate guarded 孪生（`_P6HS`，PROVISIONAL：binder 同 P6HP2 gate，`hderivL` / `hgradL` 换 c⋆
 guard 形）**：结论逐字；kernel = `terminal_scalar_bound_local_late_guarded_P6HS`。 -/
@@ -696,11 +709,9 @@ theorem hlocBCD_of_localSupplies_gate_late_guarded_P6HS {P : OrientedThreeStage.
     (Kh k).le_activeStage (Tn k) (i k).castSucc (by
       rw [← hσs] at hcs
       exact hcs.le.trans hσT)
-  have hRx : metricScalarAt ((Kh k).event (i k)).terminal.metric
-      ⟨p', hcross.mem_terminalRegularRegion ((Kh k).event (i k))⟩ = R k := by
-    rw [MetricCutCapEvent.RegularCrossing.scalar_eq ((Kh k).event (i k))
-        (p := ⟨p', hcross.mem_terminalRegularRegion ((Kh k).event (i k))⟩) hcross, hRdef k,
-      (Kh k).scalar_eq_of_heq_P6BT (i k) (hi k) hq]
+  have hRx := (MetricCutCapEvent.RegularCrossing.scalar_eq ((Kh k).event (i k))
+      (p := ⟨p', hcross.mem_terminalRegularRegion ((Kh k).event (i k))⟩) hcross).trans
+    (((Kh k).scalar_eq_of_heq_P6BT (i k) (hi k) hq).symm.trans (hRdef k).symm)
   have hq4 : 4 * R k ≤ max 4 Cg * R k :=
     mul_le_mul_of_nonneg_right (le_max_left _ _) hRk.le
   have hCgq : Cg * R k ≤ max 4 Cg * R k :=

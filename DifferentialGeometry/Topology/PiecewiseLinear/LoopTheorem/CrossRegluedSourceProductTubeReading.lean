@@ -20,26 +20,32 @@ private noncomputable def bandMap (r c : ℝ) (p : ℝ × ℝ) : ℝ × ℝ :=
 private theorem bandParameter_mul {r : ℝ} (hr : r ≠ 0) (c s : ℝ) :
     r * (bandParameter r c s - c) = s - c := by
   dsimp [bandParameter]
-  field_simp
-  ring
+  rw [add_sub_cancel_right, ← mul_div_assoc]
+  exact mul_div_cancel_left₀ _ hr
 
 private theorem bandParameter_lower {r : ℝ} (hr : r ≠ 0) (c : ℝ) :
     bandParameter r c (c - r / 2) = c - 1 / 2 := by
   dsimp [bandParameter]
-  field_simp
+  rw [show c - r / 2 - c = -(r / 2) by ring,
+    show (-(r / 2)) / r = -(1 / 2) by rw [div_eq_iff hr]; ring]
   ring
 
 private theorem bandParameter_upper {r : ℝ} (hr : r ≠ 0) (c : ℝ) :
     bandParameter r c (c + r / 2) = c + 1 / 2 := by
   dsimp [bandParameter]
-  field_simp
+  rw [show c + r / 2 - c = r / 2 by ring,
+    show (r / 2) / r = 1 / 2 by rw [div_eq_iff hr]; ring]
   ring
 
 private theorem bandParameter_mem {r : ℝ} (hr : 0 < r) {c s : ℝ} :
     bandParameter r c s ∈ Icc (c - 1 / 2) (c + 1 / 2) ↔
       s ∈ Icc (c - r / 2) (c + r / 2) := by
   have heq := bandParameter_mul hr.ne' c s
-  constructor <;> rintro ⟨h1, h2⟩ <;> constructor <;> nlinarith
+  constructor
+  · rintro ⟨h1, h2⟩
+    exact ⟨by nlinarith only [heq, hr, h1], by nlinarith only [heq, hr, h2]⟩
+  · rintro ⟨h1, h2⟩
+    exact ⟨by nlinarith only [heq, hr, h1], by nlinarith only [heq, hr, h2]⟩
 
 private theorem bijOn_bandMap {r : ℝ} (hr : 0 < r) (c : ℝ) :
     BijOn (bandMap r c) (narrowBand r c)
@@ -54,11 +60,11 @@ private theorem bijOn_bandMap {r : ℝ} (hr : 0 < r) (c : ℝ) :
     have hq := bandParameter_mul hr.ne' c q.1
     change bandParameter r c p.1 = bandParameter r c q.1 at h1
     rw [h1] at hp
-    linarith
+    linarith only [hp, hq]
   · rintro ⟨s, t⟩ ⟨hs, ht⟩
     have heq : bandParameter r c (c + r * (s - c)) = s := by
       dsimp [bandParameter]
-      field_simp
+      rw [add_sub_cancel_left, mul_div_cancel_left₀ _ hr.ne']
       ring
     refine ⟨(c + r * (s - c), t), ⟨?_, ht⟩, ?_⟩
     · apply (bandParameter_mem hr).mp
@@ -94,14 +100,14 @@ private noncomputable def narrowSheetNeg (r : ℝ) : (ℝ × ℝ) → (ℝ × �
 private theorem isPLHomeomorphOn_narrowSheetPos {r : ℝ} (hr : 0 < r) :
     IsPLHomeomorphOn (narrowSheetPos r) (narrowBand r (3 / 2)) bentSheetPos := by
   have h := isPLHomeomorphOn_bandMap hr (3 / 2)
-  norm_num only [show (3 / 2 - 1 / 2 : ℝ) = 1 by norm_num,
+  rw [show (3 / 2 - 1 / 2 : ℝ) = 1 by norm_num,
     show (3 / 2 + 1 / 2 : ℝ) = 2 by norm_num] at h
   exact h.trans isPLHomeomorphOn_seamSheetPos
 
 private theorem isPLHomeomorphOn_narrowSheetNeg {r : ℝ} (hr : 0 < r) :
     IsPLHomeomorphOn (narrowSheetNeg r) (narrowBand r (7 / 2)) bentSheetNeg := by
   have h := isPLHomeomorphOn_bandMap hr (7 / 2)
-  norm_num only [show (7 / 2 - 1 / 2 : ℝ) = 3 by norm_num,
+  rw [show (7 / 2 - 1 / 2 : ℝ) = 3 by norm_num,
     show (7 / 2 + 1 / 2 : ℝ) = 4 by norm_num] at h
   exact h.trans isPLHomeomorphOn_seamSheetNeg
 
@@ -109,7 +115,7 @@ private theorem scale_narrowSheetPos {r : ℝ} (hr : 0 < r) (p : ℝ × ℝ) :
     crossingProductTubeScale r hr.ne' (narrowSheetPos r p) = seamSheetPos p := by
   have heq : r * (3 - 2 * bandParameter r (3 / 2) p.1) = 3 - 2 * p.1 := by
     have h := bandParameter_mul hr.ne' (3 / 2) p.1
-    nlinarith
+    nlinarith only [h]
   change ((r * max (3 - 2 * bandParameter r (3 / 2) p.1) 0,
     r * min (3 - 2 * bandParameter r (3 / 2) p.1) 0), p.2) = _
   rw [mul_max_of_nonneg _ _ hr.le, mul_min_of_nonneg _ _ hr.le, heq, mul_zero]
@@ -119,7 +125,7 @@ private theorem scale_narrowSheetNeg {r : ℝ} (hr : 0 < r) (p : ℝ × ℝ) :
     crossingProductTubeScale r hr.ne' (narrowSheetNeg r p) = seamSheetNeg p := by
   have heq : r * (2 * bandParameter r (7 / 2) p.1 - 7) = 2 * p.1 - 7 := by
     have h := bandParameter_mul hr.ne' (7 / 2) p.1
-    nlinarith
+    nlinarith only [h]
   change ((r * min (2 * bandParameter r (7 / 2) p.1 - 7) 0,
     r * max (2 * bandParameter r (7 / 2) p.1 - 7) 0), p.2) = _
   rw [mul_min_of_nonneg _ _ hr.le, mul_max_of_nonneg _ _ hr.le, heq, mul_zero]
@@ -128,12 +134,12 @@ private theorem scale_narrowSheetNeg {r : ℝ} (hr : 0 < r) (p : ℝ × ℝ) :
 private theorem narrowBand_subset_pos {r : ℝ} (hr1 : r ≤ 1) :
     narrowBand r (3 / 2) ⊆ seamRectPos := by
   rintro p ⟨⟨h1, h2⟩, ht⟩
-  exact ⟨⟨by linarith, by linarith⟩, ht⟩
+  exact ⟨⟨by linarith only [h1, hr1], by linarith only [h2, hr1]⟩, ht⟩
 
 private theorem narrowBand_subset_neg {r : ℝ} (hr1 : r ≤ 1) :
     narrowBand r (7 / 2) ⊆ seamRectNeg := by
   rintro p ⟨⟨h1, h2⟩, ht⟩
-  exact ⟨⟨by linarith, by linarith⟩, ht⟩
+  exact ⟨⟨by linarith only [h1, hr1], by linarith only [h2, hr1]⟩, ht⟩
 
 private theorem narrowSheetPos_mem_cylinder {r : ℝ} (hr : 0 < r) {p : ℝ × ℝ} :
     narrowSheetPos r p ∈ spliceCylinder ↔ p ∈ narrowBand r (3 / 2) := by
@@ -144,8 +150,9 @@ private theorem narrowSheetPos_mem_cylinder {r : ℝ} (hr : 0 < r) {p : ℝ × �
     change -1 ≤ min (3 - 2 * bandParameter r (3 / 2) p.1) 0 at hy
     have hx' := (le_max_left (3 - 2 * bandParameter r (3 / 2) p.1) 0).trans hx
     have hy' := hy.trans (min_le_left (3 - 2 * bandParameter r (3 / 2) p.1) 0)
-    refine ⟨(bandParameter_mem hr).mp ?_, ht⟩
-    constructor <;> linarith
+    refine ⟨(bandParameter_mem hr).mp ⟨?_, ?_⟩, ht⟩
+    · linarith only [hx']
+    · linarith only [hy']
   · intro hp
     have h := (isPLHomeomorphOn_narrowSheetPos hr).bijOn.mapsTo hp
     exact ⟨bentArcPos_subset_spliceSquare h.1, h.2⟩
@@ -159,8 +166,9 @@ private theorem narrowSheetNeg_mem_cylinder {r : ℝ} (hr : 0 < r) {p : ℝ × �
     change max (2 * bandParameter r (7 / 2) p.1 - 7) 0 ≤ 1 at hy
     have hx' := hx.trans (min_le_left (2 * bandParameter r (7 / 2) p.1 - 7) 0)
     have hy' := (le_max_left (2 * bandParameter r (7 / 2) p.1 - 7) 0).trans hy
-    refine ⟨(bandParameter_mem hr).mp ?_, ht⟩
-    constructor <;> linarith
+    refine ⟨(bandParameter_mem hr).mp ⟨?_, ?_⟩, ht⟩
+    · linarith only [hx']
+    · linarith only [hy']
   · intro hp
     have h := (isPLHomeomorphOn_narrowSheetNeg hr).bijOn.mapsTo hp
     exact ⟨bentArcNeg_subset_spliceSquare h.1, h.2⟩
@@ -176,14 +184,14 @@ private theorem narrowCoord_of_mem_pos {r : ℝ} (hr1 : r ≤ 1)
     (hx : x ∈ seamWitnessPlane '' narrowBand r (3 / 2)) :
     narrowCoord r x = (true, narrowSheetPos r (seamWitnessPlane.symm x)) := by
   have h := narrowBand_subset_pos hr1 (mem_image_seamWitnessPlane.mp hx)
-  exact ite_eq_left (by linarith [h.1.2])
+  exact ite_eq_left (by linarith only [h.1.2])
 
 private theorem narrowCoord_of_mem_neg {r : ℝ} (hr1 : r ≤ 1)
     {x : EuclideanSpace ℝ (Fin 2)}
     (hx : x ∈ seamWitnessPlane '' narrowBand r (7 / 2)) :
     narrowCoord r x = (false, narrowSheetNeg r (seamWitnessPlane.symm x)) := by
   have h := narrowBand_subset_neg hr1 (mem_image_seamWitnessPlane.mp hx)
-  exact ite_eq_right (by linarith [h.1.1])
+  exact ite_eq_right (by linarith only [h.1.1])
 
 private theorem product_reglued_eq_pos {r : ℝ} (hr : 0 < r)
     {x : EuclideanSpace ℝ (Fin 2)} (hx : x ∈ seamWitnessReading.sourcePos) :
@@ -192,7 +200,7 @@ private theorem product_reglued_eq_pos {r : ℝ} (hr : 0 < r)
   have h := mem_image_seamWitnessPlane.mp hx
   change spliceEmbedding (crossRegluedProductMap (seamWitnessPlane.symm x)) =
     spliceEmbedding (crossingProductTubeScale r hr.ne' _)
-  rw [scale_narrowSheetPos hr, crossRegluedProductMap_eq_seamModelMap (by linarith [h.1.2]),
+  rw [scale_narrowSheetPos hr, crossRegluedProductMap_eq_seamModelMap (by linarith only [h.1.2]),
     seamModelMap_eq_seamSheetPos h.1.1 h.1.2]
 
 private theorem product_reglued_eq_neg {r : ℝ} (hr : 0 < r)
@@ -258,7 +266,7 @@ private theorem narrow_union {r : ℝ} (hr : 0 < r) (hr1 : r ≤ 1) :
   apply Subset.antisymm
   · rintro p ((⟨⟨h1, h2⟩, ht⟩ | ⟨⟨h1, h2⟩, ht⟩) |
       ((⟨⟨h1, h2⟩, ht⟩ | ⟨⟨h1, h2⟩, ht⟩) | ⟨⟨h1, h2⟩, ht⟩)) <;>
-      exact ⟨⟨by linarith, by linarith⟩, ht⟩
+      exact ⟨⟨by linarith only [h1, hr, hr1], by linarith only [h2, hr, hr1]⟩, ht⟩
   · rintro p ⟨⟨hp0, hp5⟩, ht⟩
     rcases le_or_gt p.1 (3 / 2 - r / 2) with h1 | h1
     · exact Or.inr (Or.inl (Or.inl ⟨⟨hp0, h1⟩, ht⟩))
@@ -323,14 +331,14 @@ noncomputable def crossRegluedProductTubeReading {r : ℝ} (hr : 0 < r) (hr1 : r
       · rw [le_antisymm hp.1.2 hb, bandParameter_upper hr.ne']
         convert seamBentPos_two_mem using 1
         norm_num
-      · linarith [hp.1.2]
+      · linarith only [hb, hp.1.2]
     · have hp := mem_image_seamWitnessPlane.mp hx
       have hface := mem_image_seamWitnessPlane.mp hf
       rw [narrowCoord_of_mem_neg hr1 hx]
       refine ⟨?_, hp.2⟩
       change seamBentNeg (bandParameter r (7 / 2) (seamWitnessPlane.symm x).1) ∈ _
       rcases hface with (⟨⟨_, hb⟩, _⟩ | ⟨⟨_, hb⟩, _⟩) | ⟨⟨hb, _⟩, _⟩
-      · linarith [hp.1.1]
+      · linarith only [hb, hp.1.1]
       · rw [le_antisymm hb hp.1.1, bandParameter_lower hr.ne']
         convert seamBentNeg_three_mem using 1
         norm_num

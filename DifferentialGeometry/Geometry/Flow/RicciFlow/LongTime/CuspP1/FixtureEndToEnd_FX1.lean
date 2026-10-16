@@ -37,9 +37,9 @@ theorem restartStrong_data_FX1 {P : OrientedThreeStage.{u}} {g : P.Metric}
     M.exterior.start ≤ T₀ ∧ (∃ h : M.exterior.start ≤ T₀, M.transported T₀ h =
       M₀.transported T₀ h₀) := by
   intro M
-  refine ⟨rfl, HEq.rfl, rfl, rfl, rfl, ?_, fun t ht => rfl, le_rfl, ⟨le_rfl, rfl⟩⟩
-  intro t ht
-  exact PersistentCuspExterior.region_restart_CPRS M₀.exterior T₀ h₀ t ht
+  exact ⟨rfl, HEq.rfl, rfl, rfl, rfl,
+    fun t ht => PersistentCuspExterior.region_restart_CPRS M₀.exterior T₀ h₀ t ht,
+    fun _ _ => rfl, le_rfl, ⟨le_rfl, rfl⟩⟩
 
 /-- (1) End-to-end through the skeleton hypotheses. -/
 theorem end_to_end_FX1
@@ -85,8 +85,7 @@ theorem region_restart_lt_FX1 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (E : PersistentCuspExterior cores) (T₀ : ℝ) (h₀ : E.start ≤ T₀) (t : ℝ) (ht : t < T₀) :
     (E.restart_CPRS T₀ h₀).region t = univ := by
   unfold PersistentCuspExterior.region
-  have : ¬ (E.restart_CPRS T₀ h₀).start ≤ t := not_le.mpr ht
-  rw [dif_neg this]
+  exact dif_neg (not_le.mpr ht)
 
 /-- (3) For `t < E.start` both regions are `univ`; for `E.start ≤ t < T₀` the old region is the
 complement set of the core images, restart gives `univ`. -/
@@ -97,7 +96,7 @@ theorem region_old_eq_compl_FX1 {P : OrientedThreeStage.{u}} {g : P.Metric}
       ((E.truncation i).inclusion '' ((E.truncation i).core.interior :
         Set (E.truncation i).core.Carrier)))ᶜ := by
   unfold PersistentCuspExterior.region
-  rw [dif_pos ht]
+  exact dif_pos ht
 
 /-- (4) The restart-fixture conclusion follows from the proved Route W obstruction
 without a separate eventual-disk existence hypothesis. -/

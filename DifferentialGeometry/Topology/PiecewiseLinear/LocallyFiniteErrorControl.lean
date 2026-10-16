@@ -16,19 +16,11 @@ private theorem exists_positive_lt_of_point_finite
   classical
   have hfinset (s : Finset ι) :
       ∃ e : ℝ, 0 < e ∧ ∀ i ∈ s, e < δ i := by
-    induction s using Finset.induction with
-    | empty => exact ⟨1, zero_lt_one, by simp⟩
-    | @insert a s ha ih =>
-        obtain ⟨e, he, hes⟩ := ih
-        have hmin : 0 < min e (δ a) := lt_min he (hδ a)
-        refine ⟨min e (δ a) / 2, div_pos hmin (by norm_num), ?_⟩
-        intro i hi
-        simp only [Finset.mem_insert] at hi
-        rcases hi with hia | hi
-        · subst i
-          exact (half_lt_self hmin).trans_le (min_le_right e (δ a))
-        · exact (half_lt_self hmin).trans
-            ((min_le_left e (δ a)).trans_lt (hes i hi))
+    rcases s.eq_empty_or_nonempty with rfl | hs
+    · exact ⟨1, zero_lt_one, by simp⟩
+    · obtain ⟨a, -, hmin⟩ := s.exists_min_image δ hs
+      exact ⟨δ a / 2, half_pos (hδ a),
+        fun i hi => (half_lt_self (hδ a)).trans_le (hmin i hi)⟩
   have hx (x : X) :
       ∃ e : ℝ, 0 < e ∧ ∀ i, x ∈ C i → e < δ i := by
     obtain ⟨e, he, hes⟩ := hfinset (hfinite x).toFinset
@@ -56,8 +48,7 @@ theorem LocallyFinitePLPieceIn.exists_positive_vertex_scale
     ⟨v, T.complex.vertices_subset_space v.2⟩
   refine ⟨fun v => e (vertexInSpace v), fun v => he (vertexInSpace v), ?_⟩
   intro s v hvs
-  apply heδ s (vertexInSpace v)
-  exact subset_convexHull ℝ (s : Set E) hvs
+  exact heδ s (vertexInSpace v) (subset_convexHull ℝ (s : Set E) hvs)
 
 open Classical in
 theorem LocallyFinitePLPieceIn.exists_positive_face_error_bound
@@ -75,12 +66,14 @@ theorem LocallyFinitePLPieceIn.exists_positive_face_error_bound
         x ∈ convexHull ℝ ((s : Finset E) : Set E) → d ≤ φ (T.map x) := by
     have hsub : convexHull ℝ ((s : Finset E) : Set E) ⊆ T.complex.space :=
       T.complex.convexHull_subset_space s.2
+    have hmem : MapsTo T.map (convexHull ℝ ((s : Finset E) : Set E)) Y :=
+      fun _ hx => T.bijOn.mapsTo (hsub hx)
     have hcont : ContinuousOn (φ ∘ T.map)
         (convexHull ℝ ((s : Finset E) : Set E)) :=
-      hφ.comp (T.continuousOn.mono hsub) fun x hx => T.bijOn.mapsTo (hsub hx)
+      hφ.comp (T.continuousOn.mono hsub) hmem
     obtain ⟨d, hd, hdle⟩ :=
       (s.1.finite_toSet.isCompact_convexHull ℝ).exists_forall_le' hcont
-        (fun x hx => hφpos (T.map x) (T.bijOn.mapsTo (hsub hx)))
+        (fun x hx => hφpos (T.map x) (hmem hx))
     exact ⟨d, hd, hdle⟩
   choose δ hδ hδle using hs
   exact ⟨δ, hδ, hδle⟩

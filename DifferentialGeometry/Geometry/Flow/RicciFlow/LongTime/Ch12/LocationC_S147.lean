@@ -29,11 +29,11 @@ theorem location_of_forward_dist_S147 {P : OrientedThreeStage.{u}} (g : P.Metric
     yf ∈ riemannianBallOf g p (2 * ρ) := by
   have he : Real.exp (9 * K * τ) ≤ 3 :=
     ((Real.exp_le_exp.mpr hτK).trans (Real.exp_one_lt_d9.le)).trans (by norm_num)
-  have hnn : 0 ≤ c * (θ' * ρ) := by positivity
+  have hnn : 0 ≤ c * (θ' * ρ) := mul_nonneg hc (mul_nonneg hθ'.le hρ.le)
   have hd : Real.exp (9 * K * τ) * (c * (θ' * ρ)) ≤ ρ := by
     calc Real.exp (9 * K * τ) * (c * (θ' * ρ)) ≤ 3 * (c * (θ' * ρ)) :=
           mul_le_mul_of_nonneg_right he hnn
-      _ = (3 * c * θ') * ρ := by ring
+      _ = (3 * c * θ') * ρ := by rw [← mul_assoc, ← mul_assoc]
       _ ≤ 1 * ρ := mul_le_mul_of_nonneg_right hθc hρ.le
       _ = ρ := one_mul ρ
   have h1 : riemannianEDistOf g q yf ≤ ENNReal.ofReal ρ := hyf.trans (ENNReal.ofReal_le_ofReal hd)

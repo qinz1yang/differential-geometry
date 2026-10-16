@@ -67,6 +67,7 @@ theorem scalar_shift_mul_le_of_window_harnack_P6HK
       metricScalarAt (G t) x ≤ C)
     {t₁ t₂ : ℝ} (h₁ : -T < t₁) (h12 : t₁ ≤ t₂) (h₂ : t₂ ≤ 0) (x : P.M) :
     (t₁ + T) * metricScalarAt (G t₁) x ≤ (t₂ + T) * metricScalarAt (G t₂) x := by
+  haveI : IsManifold I3 1 P.M := inferInstance
   let D : RealTimeInterval := RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩
   let S : SolutionOn (I := I3) (M := P.M) D := { base.metric := G }
   have hreg : D.regular = Ioo (-T) 0 := rfl
@@ -202,6 +203,7 @@ theorem neg_scalar_div_le_deriv_of_window_harnack_P6HK
       metricScalarAt (G t) x ≤ C)
     {t : ℝ} (ht : t ∈ Ioo (-T) 0) (x : P.M) :
     -metricScalarAt (G t) x / (t + T) ≤ deriv (fun s : ℝ => metricScalarAt (G s) x) t := by
+  haveI : IsManifold I3 1 P.M := inferInstance
   have hpos : 0 < t + T := by linarith [ht.1]
   let D : RealTimeInterval := RealTimeInterval.openClosed (-T) 0 0 ⟨neg_lt_zero.mpr hT, le_rfl⟩
   have hreg : D.regular = Ioo (-T) 0 := rfl
@@ -302,7 +304,7 @@ theorem edist_step_of_window_harnack_P6HK
   have h8 : 8 / ℓ = 8 * Real.sqrt K / Real.sqrt (a + T) := by
     rw [hℓdef]; field_simp
   rw [h8, hba, div_mul_eq_mul_div, div_le_iff₀ hsu]
-  nlinarith [mul_nonneg (mul_nonneg hsK.le (sub_nonneg.mpr hsvu)) (by linarith : (0 : ℝ) ≤
+  nlinarith only [mul_nonneg (mul_nonneg hsK.le (sub_nonneg.mpr hsvu)) (by linarith : (0 : ℝ) ≤
     2 * Real.sqrt (a + T) - Real.sqrt (b + T))]
 
 /-- 四进分段求和：窗口上 `R ≤ K/(t + T)` ⇒ `t ∈ (-T, 0]` 处

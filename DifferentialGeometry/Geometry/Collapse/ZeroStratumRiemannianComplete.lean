@@ -81,6 +81,28 @@ theorem dimH_le_finrank_inducedMetricSpace (g : SmoothRiemannianMetric I M) (s :
   exact (dimH_mono (subset_univ s)).trans
     (dimH_univ_le_finrank_of_riemannian_distance g (inducedMetricSpace_hmetric g))
 
+/-- Scaled sectional bound on the `σ⁻¹`-ball about `q` from the bound on the `g`-ball of radius
+`400` about `p`, when `σ⁻¹ ≤ lam`: the shared kernel of the LC65 bindings. -/
+private theorem sectionalBoundedBelowAt_scaleMetric_of_riemannianBallOf_four_hundred
+    {g : SmoothRiemannianMetric I M} {p q : M}
+    (hsec : ∀ y ∈ riemannianBallOf g p 400, SectionalBoundedBelowAt g y (-((1 / 60) ^ 2)))
+    {σ lam : ℝ} (hσ : 0 < σ) (hσone : σ < 1) (hlam : 0 < lam) (hσinv : σ⁻¹ ≤ lam)
+    (hsub : ∀ z ∈ riemannianBallOf g q (σ⁻¹ / lam), z ∈ riemannianBallOf g p 400) :
+    ∀ y ∈ riemannianBallOf (scaleMetric (lam ^ 2) (pow_pos hlam 2) g) q σ⁻¹,
+      SectionalBoundedBelowAt (scaleMetric (lam ^ 2) (pow_pos hlam 2) g) y (-σ) := by
+  intro y hy
+  have hy' : y ∈ riemannianBallOf g q (σ⁻¹ / lam) := by
+    have h := riemannianBallOf_scaleMetric (lam ^ 2) (pow_pos hlam 2) g q (σ⁻¹ / lam)
+    rw [Real.sqrt_sq hlam.le, show lam * (σ⁻¹ / lam) = σ⁻¹ by
+      rw [← mul_div_assoc, mul_div_cancel_left₀ _ hlam.ne']] at h
+    rwa [h] at hy
+  have hσlam : 1 ≤ σ * lam := by
+    have h := mul_le_mul_of_nonneg_left hσinv hσ.le
+    rwa [mul_inv_cancel₀ hσ.ne'] at h
+  exact (sectionalBoundedBelowAt_scaleMetric_iff (pow_pos hlam 2)).mpr
+    ((hsec y (hsub y hy')).mono (show (-σ) * lam ^ 2 ≤ -((1 / 60) ^ 2) by
+      nlinarith [hσlam, hσinv, hσone, hσ, hlam]))
+
 end Inputs
 
 /-- **LC65 for a complete connected Riemannian manifold** (the row's setting; the closed case is
@@ -114,27 +136,16 @@ theorem exists_annular_exact_scale_strainer_riemannian_of_complete {σ : ℝ} (h
   intro C _ o H δ φ hδ q hq1 hq2 lam hlam hΛ
   refine ⟨?_, hK M C (inducedMetricSpace_segments_of_riemannianMetricComplete hg) p o H φ hδ ?_
     q hq1 hq2 lam ((le_max_left _ _).trans hΛ)⟩
-  · intro y hy
-    have hy' : y ∈ riemannianBallOf g q (σ⁻¹ / lam) := by
-      have h := riemannianBallOf_scaleMetric (lam ^ 2) (pow_pos hlam 2) g q (σ⁻¹ / lam)
-      rw [Real.sqrt_sq hlam.le, show lam * (σ⁻¹ / lam) = σ⁻¹ by field_simp] at h
-      rwa [h] at hy
+  · refine sectionalBoundedBelowAt_scaleMetric_of_riemannianBallOf_four_hundred hsec hσ hσone
+      hlam ((le_max_right _ _).trans hΛ) ?_
+    intro y hy
+    rw [← inducedMetricSpace_ball g] at hy ⊢
+    have h1 : dist y q < σ⁻¹ / lam := hy
     have hs1 : σ⁻¹ / lam ≤ 1 := by
       rw [div_le_one hlam]
       exact (le_max_right _ _).trans hΛ
-    have hyp : y ∈ riemannianBallOf g p 400 := by
-      rw [← inducedMetricSpace_ball g] at hy' ⊢
-      have h1 : dist y q < σ⁻¹ / lam := hy'
-      change dist y p < 400
-      linarith [dist_triangle y q p, dist_comm q p]
-    have h := DifferentialGeometry.PDE.RicciFlow.sectionalBoundedBelowAt_scaleMetric
-      ((hsec y hyp).mono (show -(σ * lam ^ 2) ≤ -((1 / 60) ^ 2) by
-        have hσlam : 1 ≤ σ * lam := by
-          have := mul_le_mul_of_nonneg_left ((le_max_right _ _).trans hΛ) hσ.le
-          rwa [mul_inv_cancel₀ hσ.ne'] at this
-        nlinarith))
-      (lam ^ 2) (pow_pos hlam 2)
-    rwa [show -(σ * lam ^ 2) / lam ^ 2 = -σ by field_simp] at h
+    change dist y p < 400
+    linarith [dist_triangle y q p, dist_comm q p]
   · refine inducedMetricSpace_fourPointComparison_levels_of_complete hg p (by positivity) ?_ _ le_rfl
     intro y hy
     apply hsec y
@@ -209,26 +220,16 @@ theorem annular_exact_scale_strainer_riemannian_explicit_of_complete {σ θ : �
     linarith
   refine ⟨?_, annular_exact_scale_strainer_explicit hσ hσone hθ hθpi hθside
     (inducedMetricSpace_segments_of_riemannianMetricComplete hg) p o H φ hδ ?_ q hq1 hq2 lam hΛ⟩
-  · intro y hy
-    have hy' : y ∈ riemannianBallOf g q (σ⁻¹ / lam) := by
-      have h := riemannianBallOf_scaleMetric (lam ^ 2) (pow_pos hlam 2) g q (σ⁻¹ / lam)
-      rw [Real.sqrt_sq hlam.le, show lam * (σ⁻¹ / lam) = σ⁻¹ by field_simp] at h
-      rwa [h] at hy
+  · refine sectionalBoundedBelowAt_scaleMetric_of_riemannianBallOf_four_hundred hsec hσ hσone
+      hlam hσinv ?_
+    intro y hy
+    rw [← inducedMetricSpace_ball g] at hy ⊢
+    have h1 : dist y q < σ⁻¹ / lam := hy
     have hs1 : σ⁻¹ / lam ≤ 1 := by
       rw [div_le_one hlam]
       exact hσinv
-    have hyp : y ∈ riemannianBallOf g p 400 := by
-      rw [← inducedMetricSpace_ball g] at hy' ⊢
-      have h1 : dist y q < σ⁻¹ / lam := hy'
-      change dist y p < 400
-      linarith [dist_triangle y q p, dist_comm q p]
-    have hσlam : 1 ≤ σ * lam := by
-      have := mul_le_mul_of_nonneg_left hσinv hσ.le
-      rwa [mul_inv_cancel₀ hσ.ne'] at this
-    have h := DifferentialGeometry.PDE.RicciFlow.sectionalBoundedBelowAt_scaleMetric
-      ((hsec y hyp).mono (show -(σ * lam ^ 2) ≤ -((1 / 60) ^ 2) by nlinarith))
-      (lam ^ 2) (pow_pos hlam 2)
-    rwa [show -(σ * lam ^ 2) / lam ^ 2 = -σ by field_simp] at h
+    change dist y p < 400
+    linarith [dist_triangle y q p, dist_comm q p]
   · refine inducedMetricSpace_fourPointComparison_levels_of_complete hg p (by positivity) ?_ _ le_rfl
     intro y hy
     apply hsec y

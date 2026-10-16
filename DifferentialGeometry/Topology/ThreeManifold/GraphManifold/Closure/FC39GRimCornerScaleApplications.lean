@@ -38,7 +38,7 @@ theorem FC39RowsV2.exists_cornerScale_safe_GRIM (Rw : FC39RowsV2 W E)
   have hc0 : Rw.labelledTubes.chart e (Rw.junctions.rimBase e.1) = 0 :=
     Rw.labelledTubes.chart_center e
   exact exists_cornerScale_GRIM (Rw.labelledTubes.chart e) hsrc hc0 (safe.cornerBase e).isOpen
-    (safe.rimBase_mem e) (by norm_num)
+    (safe.rimBase_mem e) zero_lt_three
 
 /-- The normalized corner chart of a small scale: on `rimBox 3` the tube chart reads `l • v`, and
 the chart lands in the safe corner base. -/

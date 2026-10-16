@@ -20,7 +20,7 @@ private theorem pointDifferenceChain_augmentation :
   change ((TopCat.toSSet.obj X).ιChainComplex (TopCat.toSSetObj₀Equiv.symm x) -
     (TopCat.toSSet.obj X).ιChainComplex (TopCat.toSSetObj₀Equiv.symm y)) ≫
       singularAugmentation R X = 0
-  simp [Preadditive.sub_comp]
+  simp only [Preadditive.sub_comp, ι_singularAugmentation, sub_self]
 
 def reducedSingularPointDifference : R ⟶ reducedSingularHomology R X 0 :=
   (augmentedSingularChainComplex R X).liftCycles (i := 1)
@@ -56,7 +56,7 @@ theorem reducedSingularPointDifference_coordinates :
         Sigma.ι (fun _ : ZerothHomotopy X => R) (ZerothHomotopy.mk y) := by
   exact (reducedSingularPointDifference_zeroIso_assoc R X x y
     (TopCat.singularHomology₀Iso X R).hom).trans (by
-      simpa! only [Preadditive.sub_comp, Category.assoc] using
+      simpa only [pointDifferenceChain, Preadditive.sub_comp, Category.assoc] using
         congrArg₂ (· - ·) (point_projection R X x) (point_projection R X y))
 
 theorem reducedSingularPointDifference_injective (hxy : ¬ Joined x y) :
@@ -64,6 +64,7 @@ theorem reducedSingularPointDifference_injective (hxy : ¬ Joined x y) :
   classical
   have hcomponents : ZerothHomotopy.mk x ≠ ZerothHomotopy.mk y :=
     fun h => hxy (Quotient.exact h)
+  letI : DecidableEq (ZerothHomotopy X) := Classical.decEq _
   let c : (∐ fun _ : ZerothHomotopy X => R) ⟶ R :=
     Sigma.desc (fun z => if z = ZerothHomotopy.mk x then 𝟙 R else 0)
   let g : reducedSingularHomology R X 0 ⟶ R :=

@@ -34,14 +34,13 @@ theorem exists_disjointBallChart_closedBall {M : Type*} [TopologicalSpace M]
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 1 / 8)]
   have hfar : ∀ u : E3, ‖u‖ ≤ 2 → ‖s₁ + (1 / 8 : ℝ) • u‖ ≤ 2 := by
     intro u hu
-    calc ‖s₁ + (1 / 8 : ℝ) • u‖ ≤ ‖s₁‖ + ‖(1 / 8 : ℝ) • u‖ :=
-          norm_add_le _ _
-      _ = 3 / 2 + 1 / 8 * ‖u‖ := by rw [hnorm, hsc]
-      _ ≤ 2 := by nlinarith
+    have h1 : ‖s₁ + (1 / 8 : ℝ) • u‖ ≤ ‖s₁‖ + ‖(1 / 8 : ℝ) • u‖ := norm_add_le _ _
+    rw [hnorm, hsc] at h1
+    linarith only [h1, hu]
   have hnear : ∀ u : E3, ‖u‖ ≤ 2 → ‖(1 / 8 : ℝ) • u‖ ≤ 2 := by
     intro u hu
     rw [hsc]
-    nlinarith
+    linarith only [hu]
   refine ⟨c.affine s₁ (1 / 8) (by norm_num) hs, c.affine 0 (1 / 8) (by norm_num) h0,
     ?_, ?_⟩
   · intro x hx hmem
@@ -55,7 +54,7 @@ theorem exists_disjointBallChart_closedBall {M : Type*} [TopologicalSpace M]
     have h2 : (1 / 8 : ℝ) • y ∈ c.chart.source :=
       c.closedBall_subset_source (by
         rw [Metric.mem_closedBall, dist_zero_right]
-        exact hnear y (by linarith))
+        exact hnear y (by linarith only [hy1]))
     have hinj : s₁ + (1 / 8 : ℝ) • x = (1 / 8 : ℝ) • y :=
       c.chart.toPartialEquiv.injOn h1 h2 (by
         simpa only [BallChart.affine_apply, zero_add] using hyx.symm)
@@ -65,10 +64,7 @@ theorem exists_disjointBallChart_closedBall {M : Type*} [TopologicalSpace M]
     have hb : ‖s₁‖ ≤ 3 / 8 := by
       rw [hdiff, hsc]
       have hsub : ‖y - x‖ ≤ ‖y‖ + ‖x‖ := norm_sub_le _ _
-      have h3 : ‖y - x‖ ≤ 3 := by linarith
-      have h4 : (1 / 8 : ℝ) * ‖y - x‖ ≤ (1 / 8 : ℝ) * 3 :=
-        mul_le_mul_of_nonneg_left h3 (by norm_num)
-      linarith
+      nlinarith only [hsub, hy1, hx2]
     rw [hnorm] at hb
     norm_num at hb
   · intro x hx hmem
@@ -82,7 +78,7 @@ theorem exists_disjointBallChart_closedBall {M : Type*} [TopologicalSpace M]
     have h2 : s₁ + (1 / 8 : ℝ) • y ∈ c.chart.source :=
       c.closedBall_subset_source (by
         rw [Metric.mem_closedBall, dist_zero_right]
-        exact hfar y (by linarith))
+        exact hfar y (by linarith only [hy1]))
     have hinj : (1 / 8 : ℝ) • x = s₁ + (1 / 8 : ℝ) • y :=
       c.chart.toPartialEquiv.injOn h1 h2 (by
         simpa only [BallChart.affine_apply, zero_add] using hyx.symm)
@@ -92,10 +88,7 @@ theorem exists_disjointBallChart_closedBall {M : Type*} [TopologicalSpace M]
     have hb : ‖s₁‖ ≤ 3 / 8 := by
       rw [hdiff, hsc]
       have hsub : ‖x - y‖ ≤ ‖x‖ + ‖y‖ := norm_sub_le _ _
-      have h3 : ‖x - y‖ ≤ 3 := by linarith
-      have h4 : (1 / 8 : ℝ) * ‖x - y‖ ≤ (1 / 8 : ℝ) * 3 :=
-        mul_le_mul_of_nonneg_left h3 (by norm_num)
-      linarith
+      nlinarith only [hsub, hx2, hy1]
     rw [hnorm] at hb
     norm_num at hb
 
@@ -148,7 +141,7 @@ theorem exists_ballChart_inr (c : BallChart 3 (𝓡 3) M) (d : BallChart 3 (𝓡
   have huW : ∀ x (hx : x ∈ W),
       u x = inr c d a.toHomeomorph ⟨d'.chart x, hmemW hx⟩ := by
     intro x hx
-    simp only [u, dite_eq_left hx]
+    exact dite_eq_left hx
   have hinj : Set.InjOn u W := by
     intro x hx y hy hxy
     have h1 : (⟨d'.chart x, hmemW hx⟩ : d.Punctured) = ⟨d'.chart y, hmemW hy⟩ :=
@@ -250,7 +243,7 @@ theorem exists_ballChart_inl (c : BallChart 3 (𝓡 3) M) (d : BallChart 3 (𝓡
   have huW : ∀ x (hx : x ∈ W),
       u x = inl c d a.toHomeomorph ⟨c'.chart x, hmemW hx⟩ := by
     intro x hx
-    simp only [u, dite_eq_left hx]
+    exact dite_eq_left hx
   have hinj : Set.InjOn u W := by
     intro x hx y hy hxy
     have h1 : (⟨c'.chart x, hmemW hx⟩ : c.Punctured) = ⟨c'.chart y, hmemW hy⟩ :=

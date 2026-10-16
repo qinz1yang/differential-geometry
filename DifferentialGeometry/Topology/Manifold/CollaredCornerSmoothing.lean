@@ -27,7 +27,10 @@ theorem exists_isotopy_smoothing_collared_corner {η : ℝ} (hη : 0 < η) :
           K 1 ≠ Homeomorph.refl ((ℝ × ℝ) × ℝ) := by
   obtain ⟨δ, hδ, hδη, H, hH, hHi, hH0, hfix, hdist, d, hd, hframe, hne⟩ :=
     exists_isotopy_smoothing_framed_corner hη
-  let b : ContDiffBump (0 : ℝ) := ⟨η / 8, η / 4, by positivity, by linarith⟩
+  let b : ContDiffBump (0 : ℝ) :=
+    ⟨η / 8, η / 4, by positivity, by
+      have h : (8 : ℝ)⁻¹ < (4 : ℝ)⁻¹ := by norm_num
+      simpa only [div_eq_mul_inv] using mul_lt_mul_of_pos_left h hη⟩
   have hK : Continuous (fun q : ℝ × ((ℝ × ℝ) × ℝ) =>
       (H (q.1 * b q.2.2) q.2.1, q.2.2)) :=
     (hH.comp ((continuous_fst.mul (b.continuous.comp continuous_snd.snd)).prodMk

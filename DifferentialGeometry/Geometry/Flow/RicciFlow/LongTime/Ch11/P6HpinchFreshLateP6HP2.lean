@@ -458,8 +458,8 @@ theorem hfootE_of_fresh_hP6bEnv_late_P6HP2 {P : OrientedThreeStage.{u}} {g : P.M
         ∀ᶠ k in atTop, ∀ (p' : ((Kh k).stage (i k).castSucc).Carrier)
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
-          Nonempty (((Kh k).event (i k)).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk) := by
-  exact hfootE_of_fresh_late_P6HP2 hεle hphi hmargin hrecords hpinch hderivL hgradL
+          Nonempty (((Kh k).event (i k)).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk) :=
+  hfootE_of_fresh_late_P6HP2 hεle hphi hmargin hrecords hpinch hderivL hgradL
     (GC.LongTime.Ch11.hsupA_of_hP6bEnv_P6JA hεP6 hcollar Tw hcert F q hF hq hacc hrad hord)
     hdistLA hscaleSep hε0 hε hC1f hC2f hm0 hm1 hkk
 

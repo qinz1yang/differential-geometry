@@ -52,9 +52,8 @@ theorem uniform_moving_slice_propagation_of_harnackCollapseBound_and_boundedAtDi
             B.solution.scalar s z ≤ A →
             metricDistance (B.solution.base.metric s) z y ≤ D →
               B.solution.scalar s y ≤ C := by
-  obtain ⟨c, hc, hlocal⟩ :=
-    exists_terminalLocalPropagationBound_of_harnackCollapseBound hharnack
   exact uniform_moving_slice_propagation_of_recenteredSourceBound
-    (recentered_source_bound_of_boundedAtDistanceShell hsigma hPhi hc hlocal hshell)
+    (recentered_source_bound_of_harnackCollapseBound_and_boundedAtDistanceShell
+      hsigma hPhi hharnack hshell)
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

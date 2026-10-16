@@ -32,7 +32,11 @@ private theorem graph_jet_gram_pos
       (L (![1, Complex.I] i) + ell (![1, Complex.I] i) • N)
       (L (![1, Complex.I] j) + ell (![1, Complex.I] j) • N)).PosDef := by
   classical
-  let Q : LinearMap.BilinForm ℝ E := (chartGramBilin g p x).toLinearMap₁₂
+  let Q : LinearMap.BilinForm ℝ E := LinearMap.mk₂ ℝ (fun u v => chartGramBilin g p x u v)
+    (fun u₁ u₂ v => by simp only [map_add, add_apply])
+    (fun c u v => by simp only [map_smul, smul_apply, smul_eq_mul])
+    (fun u v₁ v₂ => by simp only [map_add])
+    (fun c u v => by simp only [map_smul, smul_eq_mul])
   have hQmat : Q.toMatrix (chartModelBasis E) = chartGramMatrix g p x := by
     ext i j
     rw [LinearMap.BilinForm.toMatrix_apply]
@@ -151,7 +155,7 @@ private theorem graph_jet_integral_smooth
     integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le zero_le_one]
   apply intervalIntegral.integral_congr
   intro t ht
-  have ht' : t ∈ Icc (0 : ℝ) 1 := by simpa using ht
+  have ht' : t ∈ Icc (0 : ℝ) 1 := by simpa only [uIcc_of_le zero_le_one] using ht
   exact congrArg (fun T : GraphJet →L[ℝ] ℝ => T v)
     (graph_jet_partial_derivative hD hR (hsegment y hy t ht'))
 
@@ -178,7 +182,7 @@ private theorem graph_jet_integral_difference
   have hderiv (t : ℝ) (ht : t ∈ uIcc (0 : ℝ) 1) :
       HasDerivAt (fun t => R (y, J t))
         ((fderiv ℝ R (y, J t)) (0, q₁ - q₂)) t := by
-    have ht' : t ∈ Icc (0 : ℝ) 1 := by simpa using ht
+    have ht' : t ∈ Icc (0 : ℝ) 1 := by simpa only [uIcc_of_le zero_le_one] using ht
     have hd := ((hR.contDiffAt (hD.mem_nhds (hsegment t ht'))).differentiableAt
       (by simp)).hasFDerivAt
     exact hd.comp_hasDerivAt t ((hasDerivAt_const t y).prodMk (hJ t))
@@ -192,7 +196,7 @@ private theorem graph_jet_integral_difference
   rw [hend]
   apply intervalIntegral.integral_congr
   intro t ht
-  have ht' : t ∈ Icc (0 : ℝ) 1 := by simpa using ht
+  have ht' : t ∈ Icc (0 : ℝ) 1 := by simpa only [uIcc_of_le zero_le_one] using ht
   exact (congrArg (fun T : GraphJet →L[ℝ] ℝ => T (q₁ - q₂))
     (graph_jet_partial_derivative hD hR (hsegment t ht'))).symm
 
@@ -721,6 +725,15 @@ theorem two_original_maps_graph_height_difference_on
   obtain ⟨hA, hAp, hbeta, hc, hlinear⟩ :=
     graph_height_difference_on_subset g p L proj eta N xa (proj xa) hPL hprojN
       hO hSO hh₁ hh₂ hJs hEq₁ hEq₂
+  change (∃ (A : ℂ → Matrix (Fin 2) (Fin 2) ℝ) (beta : ℂ → Fin 2 → ℝ) (c : ℂ → ℝ),
+        (∀ i j, ContDiffOn ℝ ∞ (fun y => A y i j) O) ∧
+        (∀ y ∈ O, (A y).PosDef) ∧
+        (∀ i, ContDiffOn ℝ ∞ (fun y => beta y i) O) ∧ ContDiffOn ℝ ∞ c O ∧
+        ∀ y ∈ S,
+          (∑ i : Fin 2, ∑ j : Fin 2,
+            A y i j * fderiv ℝ (fderiv ℝ (fun y => h₁ y - h₂ y)) y (![1, Complex.I] i) (![1, Complex.I] j)) +
+            (∑ i : Fin 2, beta y i * fderiv ℝ (fun y => h₁ y - h₂ y) y (![1, Complex.I] i)) +
+              c y * (fun y => h₁ y - h₂ y) y = 0)
   exact ⟨fun y => A y (J₁ y), beta, c, hA, hAp, hbeta, hc, hlinear⟩
 
 end DifferentialGeometry.Geometry

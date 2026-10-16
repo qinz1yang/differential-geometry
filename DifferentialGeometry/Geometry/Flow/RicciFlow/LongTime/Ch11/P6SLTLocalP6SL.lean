@@ -270,7 +270,7 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_P6S
     hn4 (T₀ n) hn7 (records n) (hcan n) hn1 (horder n) hn2 _ (fun _ hw => hw) hn8 hn9 hn10 hn11
     hn12 hn13 hn14 hn5 ?_
   rintro ⟨j, hT, hl, Btr, b, x, h1, h2, h3⟩
-  refine hnot n ⟨j, hT, hl, Btr, b, x, h1, by linarith, h3.trans ?_⟩
+  refine hnot n ⟨j, hT, hl, Btr, b, x, h1, by linarith only [h2, hn6], h3.trans ?_⟩
   exact mul_le_mul_of_nonneg_right (hθ n)
     (inv_nonneg.mpr ((records n j hT).static b).neck.scale_pos.le)
 
@@ -453,14 +453,14 @@ theorem RetainedCoreHistory.hanchor0_lateW_local_P6SL
     exact (hpar n).1.trans hn
   have hθ (n : ℕ) : (1 : ℝ) / 2 ≤ θcap n := by
     refine le_trans ?_ (hθcap n)
-    have h2 : (2 : ℝ) ≤ (n : ℝ) + 2 := by linarith [n.cast_nonneg (α := ℝ)]
+    have h2 : (2 : ℝ) ≤ (n : ℝ) + 2 := le_add_of_nonneg_left (n.cast_nonneg (α := ℝ))
     have : 1 / ((n : ℝ) + 2) ≤ 1 / 2 := one_div_le_one_div_of_le (by norm_num) h2
-    linarith
-  have hord (n : ℕ) : 2 ≤ (p n).modelOrder := le_trans (by omega) (hpar n).2.2.2.1
+    linarith only [this]
+  have hord (n : ℕ) : 2 ≤ (p n).modelOrder := le_trans (Nat.le_add_left 2 n) (hpar n).2.2.2.1
   intro A hA
   obtain ⟨Q, hQ, hev⟩ := RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_P6SL
     hWBloc
-    (Ctime := Ctime) (Cq := Cq) hεle hκ hphi (by norm_num : (0 : ℝ) < 1 / 2) H hend s G hGi t
+    (Ctime := Ctime) (Cq := Cq) hεle hκ hphi one_half_pos H hend s G hGi t
     hat hts y q ρ hq hqC hR hRt T₀ hT₀
     records hcan hradius hord hacc hW hslabsLoc hderSel hgrad
     (fun B => (hT₀ B).mono fun n hn j v hv w => (hpinch n).1 j v ⟨hv.1, hn.trans hv.2⟩ w)
@@ -469,8 +469,7 @@ theorem RetainedCoreHistory.hanchor0_lateW_local_P6SL
     hnot A hA
   refine ⟨max Q 2, le_max_right _ _, ?_⟩
   filter_upwards [hev] with n hn z hz
-  refine (hn z hz).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) ?_)
-  exact (hRpos n).le
+  exact (hn z hz).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (hRpos n).le)
 
 
 
@@ -686,7 +685,7 @@ theorem hanchor0_eventSlab_local_P6SL
   have hR0 : ∀ n, 0 < ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) :=
     fun n => (hRn n) ▸ hRpos n
   have hCg0 : ∀ n, 0 < Cg * R n :=
-    fun n => mul_pos (lt_of_lt_of_le (by norm_num : (0 : ℝ) < 2) hCg) (hRpos n)
+    fun n => mul_pos (lt_of_lt_of_le two_pos hCg) (hRpos n)
   have hqC : ∀ n, Cg * R n ≤
       Cg * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) := fun n => by
     rw [hRn n]

@@ -31,6 +31,16 @@ universe u
 
 open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
+/-- Performance-only file-scoped local instance (private helper, no public API change): the
+level-`1` smoothness instance for carriers that already carry the level-`∞` structure, mirroring
+the `IsManifold.of_le (n := ∞)` idiom used throughout this library. `metricScalarAt`,
+`riemannianEDistOf` and `SolutionOn.scalar` demand `IsManifold ThreeModel 1` for the carrier;
+without a syntactic match that search walks `IsManifold.of_le` with an unresolved source level and
+explores the whole `IsManifold` instance space at every occurrence. -/
+private local instance instManifoldOneOfInf_P6JA {M : Type u} [TopologicalSpace M]
+    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] : IsManifold ThreeModel 1 M :=
+  IsManifold.of_le (n := ∞) (by decide)
+
 namespace ObservedHistory
 
 /-- **G4b（`_P6JA`，PROVISIONAL：E seed 兼容 / J10WIRE (B) 族 / `hsepX` / `hfinX`）**：

@@ -56,8 +56,7 @@ local instance capProductSurfaceBundle :
     RiemannianBundle (TangentSpace (𝓡 2) : E2 → Type _) :=
   ⟨(scaledCapMetric capExampleEpsilon capExampleEpsilon_pos).toRiemannianMetric⟩
 local instance capProductSurfaceRiemannian : IsRiemannianManifold (𝓡 2) E2 :=
-  inducedMetricSpace_isRiemannianManifold
-    (scaledCapMetric capExampleEpsilon capExampleEpsilon_pos)
+  ⟨fun _ _ => rfl⟩
 local instance capProductSurfaceComplete : CompleteSpace E2 :=
   (scaledCapComplete capExampleEpsilon capExampleEpsilon_pos).complete
 

@@ -26,11 +26,11 @@ theorem exists_isPLHomeomorphOn_straighten_to_face_in_simplex_vertex_star [Finit
   classical
   let D := K.space
   let L := starComplex (simplexBoundary T hT) a
-  have hDL : D ⊆ L.space := by
-    intro x hx
-    have h := hDstar hx
-    rw [openStar_simplexBoundary_eq_sdiff_boundary T hT (by omega) ha] at h
-    exact h.1
+  have hT2 : 2 ≤ T.card := by omega
+  have hstar : openStar (simplexBoundary T hT) a ⊆ L.space := by
+    rw [openStar_simplexBoundary_eq_sdiff_boundary T hT hT2 ha]
+    exact sdiff_subset
+  have hDL : D ⊆ L.space := fun _ hx => hstar (hDstar hx)
   obtain ⟨S, f, hS, -, hf, hAff, hB, hopen⟩ :=
     exists_isPLHomeomorphOn_simplex_vertex_star_euclidean T hT (n := 1) hcard ha
   let Q := convexHull ℝ (S : Set (EuclideanSpace ℝ (Fin 2)))
@@ -51,7 +51,7 @@ theorem exists_isPLHomeomorphOn_straighten_to_face_in_simplex_vertex_star [Finit
   have hMball : IsPLBall 2 M.space := hKball.of_isPLHomeomorphOn hfM
   have hinjs : InjOn f (s : Set E) :=
     hf.bijOn.injOn.mono ((K.subset_space hs).trans hKL)
-  have hsf : s.image f ∈ M.faces := (hMfaces _).mpr ⟨s, hs, rfl⟩
+  have hsf : s.image f ∈ M.faces := (hMfaces (s.image f)).mpr ⟨s, hs, rfl⟩
   have hsfcard : (s.image f).card = 3 := by rw [Finset.card_image_of_injOn hinjs, hscard]
   have hsD : convexHull ℝ (s : Set E) ⊆ D := (K.convexHull_subset_space hs).trans_eq hKD
   have hMQ : M.space ⊆ interior Q := by
@@ -61,18 +61,20 @@ theorem exists_isPLHomeomorphOn_straighten_to_face_in_simplex_vertex_star [Finit
     exists_isPLHomeomorphOn_straighten_to_face M hMball hsf hsfcard isOpen_interior hMQ
   have hgfixQ : EqOn g id Qᶜ := hgfix.mono (compl_subset_compl.mpr interior_subset)
   have hgQbij : BijOn g Q Q := by
-    have h := ((bijOn_id Qᶜ).congr hgfixQ.symm).compl g.bijective
-    simpa only [compl_compl] using h
+    rw [← compl_compl Q]
+    exact ((bijOn_id Qᶜ).congr hgfixQ.symm).compl g.bijective
   have hgQ : IsPLHomeomorphOn g Q Q := by
     have h := hg.restrict hQ (subset_univ Q)
     rwa [hgQbij.image_eq] at h
   have hgB : ∀ x ∈ (simplexBoundary (T.erase a)
       (affineIndependent_of_subset hT (Finset.erase_subset a T))).space, g (f x) = f x := by
     intro x hx
-    have hxB : f x ∈ frontier Q := hB ▸ (show f x ∈ f '' _ from ⟨x, hx, rfl⟩)
+    have hxB : f x ∈ frontier Q := by
+      rw [← hB]
+      exact ⟨x, hx, rfl⟩
     exact hgfix hxB.2
   obtain ⟨h, hh, hC, hhf, hhF, hhU, -⟩ :=
-    exists_isPLHomeomorphOn_extension_simplex_vertex_star_of_chart T hT (by omega) hspan ha
+    exists_isPLHomeomorphOn_extension_simplex_vertex_star_of_chart T hT hT2 hspan ha
       hf hgQ hgB hU hTU
   have hsfImage : f '' convexHull ℝ (s : Set E) =
       convexHull ℝ ((s.image f : Finset (EuclideanSpace ℝ (Fin 2))) : Set _) := by
@@ -81,7 +83,8 @@ theorem exists_isPLHomeomorphOn_straighten_to_face_in_simplex_vertex_star [Finit
       (hA.mono (subset_convexHull ℝ _)).image_eq
     rw [hA.image_eq, A.image_convexHull, Finset.coe_image, hv]
   have hgD : g '' (f '' D) = convexHull ℝ ((s.image f : Finset _) : Set _) := by
-    rwa [hMspace, hKD] at hgM
+    rw [← hKD, ← hMspace]
+    exact hgM
   have hinv : EqOn (Function.invFunOn f L.space ∘ f) id (convexHull ℝ (s : Set E)) :=
     fun x hx => hf.bijOn.invOn_invFunOn.1 (hDL (hsD hx))
   refine ⟨h, hh, hC, ?_, hhF, hhU⟩
@@ -116,6 +119,7 @@ theorem exists_isPLHomeomorphOn_straighten_disk_in_simplex_vertex_star [FiniteDi
       K hK (hKD.trans_le hDstar) hs hscard hU hTU
   refine ⟨s, h, K.indep hs, hscard, (K.convexHull_subset_space hs).trans_eq hKD,
     hh, hC, ?_, hF, hU'⟩
-  rwa [hKD] at hKD'
+  rw [← hKD]
+  exact hKD'
 
 end DifferentialGeometry.Topology.PiecewiseLinear

@@ -34,8 +34,10 @@ private def bilinearTensor02 (B : E →L[ℝ] E →L[ℝ] ℝ) : Tensor0SModel 2
 
 private theorem bilinearTensor02_contDiff :
     ContDiff ℝ ∞ (bilinearTensor02 (E := E)) := by
-  let L₁ := (continuousMultilinearCurryFin1 ℝ E ℝ).symm.toContinuousLinearMap
-  let L₂ := (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin 2 => E) ℝ).symm.toContinuousLinearMap
+  let L₁ : (E →L[ℝ] ℝ) →L[ℝ] Tensor0SModel 1 ℝ E :=
+    (continuousMultilinearCurryFin1 ℝ E ℝ).symm.toContinuousLinearMap
+  let L₂ : (E →L[ℝ] Tensor0SModel 1 ℝ E) →L[ℝ] Tensor0SModel 2 ℝ E :=
+    (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin 2 => E) ℝ).symm.toContinuousLinearMap
   exact L₂.contDiff.comp ((contDiff_const (c := L₁)).clm_comp contDiff_id)
 
 private def pullbackErrorExpression (g : SmoothRiemannianMetric J N)
@@ -56,22 +58,37 @@ private theorem pullbackErrorExpression_contDiffAt
   let d := interiorChart J ∞ q
   have hpc : p ∈ c.source := (mem_interiorChart_source_iff I ∞ p).mpr hp
   have hqd : q ∈ d.source := (mem_interiorChart_source_iff J ∞ q).mpr hq
-  have hB := (contDiffOn_pullback_metric_coefficients g (f := d.symm) d.open_target
-    d.contMDiffOn_invFun).contDiffAt
-      (d.open_target.mem_nhds (d.map_source' hqd))
-  have hR := (contDiffOn_pullback_metric_coefficients G (f := c.symm) c.open_target
-    c.contMDiffOn_invFun).contDiffAt
-      (c.open_target.mem_nhds (c.map_source' hpc))
-  have hB' := (hB.of_le (by simp : (n : WithTop ℕ∞) ≤ ∞)).comp
-    (extChartAt I p p, extChartAt J q q, L) contDiffAt_snd.fst
-  have hR' := (hR.of_le (by simp : (n : WithTop ℕ∞) ≤ ∞)).comp
-    (extChartAt I p p, extChartAt J q q, L) contDiffAt_fst
-  have hP := ((pullbackForm.contDiff.of_le
-    (by simp : (n : WithTop ℕ∞) ≤ ∞)).contDiffAt).comp
-      (extChartAt I p p, extChartAt J q q, L) (hB'.prodMk contDiffAt_snd.snd)
-  exact ((bilinearTensor02_contDiff.of_le
-    (by simp : (n : WithTop ℕ∞) ≤ ∞)).contDiffAt).comp
-      (extChartAt I p p, extChartAt J q q, L) (hP.sub hR')
+  have hB : ContDiffAt ℝ ∞ (pullbackMetricCoefficients g d.symm) (d q) :=
+    (contDiffOn_pullback_metric_coefficients g (f := d.symm) d.open_target
+      d.contMDiffOn_invFun).contDiffAt
+        (d.open_target.mem_nhds (d.map_source' hqd))
+  have hR : ContDiffAt ℝ ∞ (pullbackMetricCoefficients G c.symm) (c p) :=
+    (contDiffOn_pullback_metric_coefficients G (f := c.symm) c.open_target
+      c.contMDiffOn_invFun).contDiffAt
+        (c.open_target.mem_nhds (c.map_source' hpc))
+  have hB' : ContDiffAt ℝ (n : WithTop ℕ∞)
+      (pullbackMetricCoefficients g d.symm ∘ fun x : E × F × (E →L[ℝ] F) => x.2.1)
+      (extChartAt I p p, extChartAt J q q, L) :=
+    (hB.of_le (by simp : (n : WithTop ℕ∞) ≤ ∞)).comp
+      ((extChartAt I p p, extChartAt J q q, L) : E × F × (E →L[ℝ] F)) contDiffAt_snd.fst
+  have hR' : ContDiffAt ℝ (n : WithTop ℕ∞)
+      (pullbackMetricCoefficients G c.symm ∘ fun x : E × F × (E →L[ℝ] F) => x.1)
+      (extChartAt I p p, extChartAt J q q, L) :=
+    (hR.of_le (by simp : (n : WithTop ℕ∞) ≤ ∞)).comp
+      ((extChartAt I p p, extChartAt J q q, L) : E × F × (E →L[ℝ] F)) contDiffAt_fst
+  have hPF : ContDiff ℝ (n : WithTop ℕ∞) (pullbackForm (E := E) (F := F)) :=
+    (pullbackForm.contDiff (E := E) (F := F)).of_le (by simp : (n : WithTop ℕ∞) ≤ ∞)
+  have hBT : ContDiff ℝ (n : WithTop ℕ∞) (bilinearTensor02 (E := E)) :=
+    (bilinearTensor02_contDiff (E := E)).of_le (by simp : (n : WithTop ℕ∞) ≤ ∞)
+  have hP : ContDiffAt ℝ (n : WithTop ℕ∞)
+      (fun x : E × F × (E →L[ℝ] F) =>
+        pullbackForm (pullbackMetricCoefficients g d.symm x.2.1, x.2.2))
+      (extChartAt I p p, extChartAt J q q, L) :=
+    hPF.contDiffAt.comp
+      ((extChartAt I p p, extChartAt J q q, L) : E × F × (E →L[ℝ] F))
+        (hB'.prodMk contDiffAt_snd.snd)
+  exact hBT.contDiffAt.comp
+      ((extChartAt I p p, extChartAt J q q, L) : E × F × (E →L[ℝ] F)) (hP.sub hR')
 
 omit [FiniteDimensional ℝ F] [T2Space M] in
 private theorem pullbackError_model_eq
@@ -106,7 +123,8 @@ private theorem pullbackError_model_eq
   have hfc : MDifferentiableAt 𝓘(ℝ, E) J (f ∘ c.symm) y := hf.comp y hc
   let A : ∀ w : M, Tensor0SSpace 2 I w := fun w =>
     ((continuousMultilinearCurryFin1 ℝ (TangentSpace I w) ℝ).symm.toContinuousLinearMap.comp
-      (localPullInner g f w - G.inner w)).uncurryLeft
+      (localPullInner g f w - G.inner w :
+        TangentSpace I w →L[ℝ] TangentSpace I w →L[ℝ] ℝ)).uncurryLeft
   change tensor0SModelInChart (I := I) (M := M) 2 p A y = _
   ext slots
   refine (tensor0SModelInChart_apply (I := I) (M := M) 2 p A y slots).trans ?_
@@ -274,10 +292,12 @@ theorem metricDerivNorm_eq_raw_pullbackError_of_map_jets
           (localPullInner g f z - G.inner z)).uncurryLeft) k p) := by
   let A : ∀ z : M, Tensor0SSpace 2 I z := fun z =>
     ((continuousMultilinearCurryFin1 ℝ (TangentSpace I z) ℝ).symm.toContinuousLinearMap.comp
-      (q.inner z - G.inner z)).uncurryLeft
+      (q.inner z - G.inner z :
+        TangentSpace I z →L[ℝ] TangentSpace I z →L[ℝ] ℝ)).uncurryLeft
   let B : ∀ z : M, Tensor0SSpace 2 I z := fun z =>
     ((continuousMultilinearCurryFin1 ℝ (TangentSpace I z) ℝ).symm.toContinuousLinearMap.comp
-      (localPullInner g h z - G.inner z)).uncurryLeft
+      (localPullInner g h z - G.inner z :
+        TangentSpace I z →L[ℝ] TangentSpace I z →L[ℝ] ℝ)).uncurryLeft
   have hgerm : tensor0SModelInChart (I := I) (M := M) 2 p A =ᶠ[𝓝 (extChartAt I p p)]
       tensor0SModelInChart (I := I) (M := M) 2 p B := by
     have hnear : ∀ᶠ y in 𝓝 (extChartAt I p p),
@@ -290,12 +310,14 @@ theorem metricDerivNorm_eq_raw_pullbackError_of_map_jets
       exact congrArg (fun Q : TangentSpace I z →L[ℝ] TangentSpace I z →L[ℝ] ℝ =>
         tensor0SModelAt (I := I) (M := M) 2 p z (bilinearTensor02 (Q - G.inner z))) hy
   have hB := pullbackError_model_contDiffAt (f := h) (p := p) (n := n) g G hp hh
-  have hAB := iteratedMetricCovariantDerivative_eq_of_coordinate_jets G n 2 A B p
+  have hAB : iteratedMetricCovariantDerivative G 2 A k p =
+      iteratedMetricCovariantDerivative G 2 B k p :=
+    iteratedMetricCovariantDerivative_eq_of_coordinate_jets G n 2 A B p
       (mem_interior_iff_mem_nhds.mp hp) (hB.congr_of_eventuallyEq hgerm) hB
       (fun j _ => (hgerm.iteratedFDeriv ℝ j).self_of_nhds) k hk
   refine Eq.trans ?_ (congrArg (tensor0SFiberNorm G p (2 + k))
     (hAB.trans (iteratedMetricCovariantDerivative_pullbackError_eq_of_map_jets
       (f := f) (h := h) (p := p) (n := n) g G hp hfp heq hf hh hjets k hk).symm))
-  exact metricDerivNorm_eq_iterated_inner_difference q G G k p
+  apply metricDerivNorm_eq_iterated_inner_difference
 
 end DifferentialGeometry.Geometry

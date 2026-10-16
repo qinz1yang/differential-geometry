@@ -28,36 +28,30 @@ theorem isPolyhedralBall_union_of_boundary_disk_in_piece {Y C₁ C₂ : Set X}
   have hK₁ : IsPLBall 3 S₁.complex.space := hspace₁.symm ▸ h₁.isPLBall_inter_preimage T h₁Y
   have hK₂ : IsPLBall 3 S₂.complex.space := hspace₂.symm ▸ h₂.isPLBall_inter_preimage T h₂Y
   have hinter : S₁.complex.space ∩ S₂.complex.space =
-      T.complex.space ∩ T.map ⁻¹' (C₁ ∩ C₂) := by
-    rw [hspace₁, hspace₂]
-    ext x
-    simp only [mem_inter_iff, mem_preimage]
-    tauto
-  have hKD : IsPLBall 2 (S₁.complex.space ∩ S₂.complex.space) := by
-    rw [hinter]
-    exact hD.isPLBall_inter_preimage T (inter_subset_left.trans h₁Y)
-  have hDK₁ : S₁.complex.space ∩ S₂.complex.space ⊆ (boundaryComplex 3 S₁.complex).space := by
-    intro x hx
-    have hxC₁ : T.map x ∈ C₁ := (hspace₁ ▸ hx.1).2
-    have hxC₂ : T.map x ∈ C₂ := (hspace₂ ▸ hx.2).2
-    have hxfront : S₁.map x ∈ frontier C₁ := by rw [hmap₁]; exact hD₁ ⟨hxC₁, hxC₂⟩
-    rw [S₁.frontier_eq_image_boundaryComplex hK₁.isCombinatorialManifoldWithBoundary] at hxfront
-    obtain ⟨y, hy, hyx⟩ := hxfront
-    exact S₁.bijOn.injOn (boundaryComplex_space_subset 3 S₁.complex hy) hx.1 hyx ▸ hy
-  have hDK₂ : S₁.complex.space ∩ S₂.complex.space ⊆ (boundaryComplex 3 S₂.complex).space := by
-    intro x hx
-    have hxC₁ : T.map x ∈ C₁ := (hspace₁ ▸ hx.1).2
-    have hxC₂ : T.map x ∈ C₂ := (hspace₂ ▸ hx.2).2
-    have hxfront : S₂.map x ∈ frontier C₂ := by rw [hmap₂]; exact hD₂ ⟨hxC₁, hxC₂⟩
-    rw [S₂.frontier_eq_image_boundaryComplex hK₂.isCombinatorialManifoldWithBoundary] at hxfront
-    obtain ⟨y, hy, hyx⟩ := hxfront
-    exact S₂.bijOn.injOn (boundaryComplex_space_subset 3 S₂.complex hy) hx.2 hyx ▸ hy
+      T.complex.space ∩ T.map ⁻¹' (C₁ ∩ C₂) :=
+    Set.ext fun x =>
+      ⟨fun h => ⟨(hspace₁ ▸ h.1).1, (hspace₁ ▸ h.1).2, (hspace₂ ▸ h.2).2⟩,
+        fun h => ⟨hspace₁.symm ▸ ⟨h.1, h.2.1⟩, hspace₂.symm ▸ ⟨h.1, h.2.2⟩⟩⟩
+  have hKD : IsPLBall 2 (S₁.complex.space ∩ S₂.complex.space) :=
+    hinter.symm ▸ hD.isPLBall_inter_preimage T (inter_subset_left.trans h₁Y)
+  have hDK₁ : S₁.complex.space ∩ S₂.complex.space ⊆ (boundaryComplex 3 S₁.complex).space :=
+    fun x hx => by
+      obtain ⟨y, hy, hyx⟩ := S₁.frontier_eq_image_boundaryComplex
+        hK₁.isCombinatorialManifoldWithBoundary ▸
+        (hmap₁.symm ▸ hD₁ ⟨(hspace₁ ▸ hx.1).2, (hspace₂ ▸ hx.2).2⟩)
+      exact S₁.bijOn.injOn (boundaryComplex_space_subset 3 S₁.complex hy) hx.1 hyx ▸ hy
+  have hDK₂ : S₁.complex.space ∩ S₂.complex.space ⊆ (boundaryComplex 3 S₂.complex).space :=
+    fun x hx => by
+      obtain ⟨y, hy, hyx⟩ := S₂.frontier_eq_image_boundaryComplex
+        hK₂.isCombinatorialManifoldWithBoundary ▸
+        (hmap₂.symm ▸ hD₂ ⟨(hspace₁ ▸ hx.1).2, (hspace₂ ▸ hx.2).2⟩)
+      exact S₂.bijOn.injOn (boundaryComplex_space_subset 3 S₂.complex hy) hx.2 hyx ▸ hy
   have hball := isPLBall_union_of_boundary_disk S₁.complex S₂.complex hK₁ hK₂ hKD hDK₁ hDK₂
-  have hsub : S₁.complex.space ∪ S₂.complex.space ⊆ T.complex.space := by
-    rw [hspace₁, hspace₂]
-    exact union_subset inter_subset_left inter_subset_left
-  have himage₁ : T.map '' S₁.complex.space = C₁ := by rw [← hmap₁]; exact S₁.bijOn.image_eq
-  have himage₂ : T.map '' S₂.complex.space = C₂ := by rw [← hmap₂]; exact S₂.bijOn.image_eq
+  have hsub : S₁.complex.space ∪ S₂.complex.space ⊆ T.complex.space :=
+    union_subset ((le_of_eq hspace₁).trans inter_subset_left)
+      ((le_of_eq hspace₂).trans inter_subset_left)
+  have himage₁ : T.map '' S₁.complex.space = C₁ := hmap₁ ▸ S₁.bijOn.image_eq
+  have himage₂ : T.map '' S₂.complex.space = C₂ := hmap₂ ▸ S₂.bijOn.image_eq
   have h := T.isPolyhedralBall_image hball hsub
   rwa [image_union, himage₁, himage₂] at h
 

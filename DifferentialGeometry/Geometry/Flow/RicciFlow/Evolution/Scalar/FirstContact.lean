@@ -43,7 +43,7 @@ private theorem exists_gradient_direction_of_norm_gradient_eq
   · intro hzero
     rw [hzero] at hcontact
     simp only [map_zero] at hcontact
-    nlinarith [sq_pos_of_pos hA]
+    linarith [sq_pos_of_pos hA]
   · change A * Real.sqrt (g.inner x (gradientFun g f x) (gradientFun g f x)) =
       |mvfderiv (I := I) f x (gradientFun g f x)|
     rw [← inner_gradientFun, hcontact, Real.sqrt_sq hA.le, abs_of_nonneg (sq_nonneg A)]
@@ -135,7 +135,9 @@ theorem exists_first_scalar_derivative_contact_above_scalar_bound
         C * S.scalar t y * Real.sqrt (S.scalar t y) *
           Real.sqrt ((S.base.metric t).inner y v v) := by
     have hRy : 0 < S.scalar t y := hq.trans_le hy
-    apply (DifferentialGeometry.Geometry.Operator.norm_gradient_le_iff_differential_le _ _ _ (by positivity)).mp
+    have hA : 0 ≤ C * S.scalar t y * Real.sqrt (S.scalar t y) :=
+      mul_nonneg (mul_nonneg hC.le hRy.le) (Real.sqrt_nonneg _)
+    apply (DifferentialGeometry.Geometry.Operator.norm_gradient_le_iff_differential_le _ _ _ hA).mp
     rwa [hsqrt t y hy]
   refine ⟨τ, hτ, x, hhigh, ?_, ?_, ?_⟩
   · have hqx : q ≤ S.scalar τ x := hqQ.trans hhigh.le
@@ -149,7 +151,9 @@ theorem exists_first_scalar_derivative_contact_above_scalar_bound
         rw [hsqrt τ x hqx]
         exact sub_eq_zero.mp hg
       have hRx : 0 < S.scalar τ x := hq.trans_le hqx
-      exact DifferentialGeometry.Geometry.Operator.exists_gradient_direction_of_norm_gradient_eq _ _ _ (by positivity) hg'
+      have hA : 0 < C * S.scalar τ x * Real.sqrt (S.scalar τ x) :=
+        mul_pos (mul_pos hC hRx) (Real.sqrt_pos.2 hRx)
+      exact DifferentialGeometry.Geometry.Operator.exists_gradient_direction_of_norm_gradient_eq _ _ _ hA hg'
     · exact Or.inr (sub_eq_zero.mp ht)
   · intro t ht y hy
     have hb := max_lt_iff.mp (hbefore t ht y)

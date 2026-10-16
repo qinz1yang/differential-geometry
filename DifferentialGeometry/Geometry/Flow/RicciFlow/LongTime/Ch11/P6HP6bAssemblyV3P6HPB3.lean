@@ -4284,7 +4284,10 @@ example (hkerJx : NotKKernelExpNoJ10_P6HPB3.{u}) (hkerJ : NotKKernelDecNoJ10_P6J
       (Ctime := p6Ctime_C11G7B.{u} Γ) rfl rfl
       (GC.LongTime.Ch11.p6Ctime_bounds_C11G7B.{u} Γ).1
       (GC.LongTime.Ch11.p6Ctime_bounds_C11G7B.{u} Γ).2 Ctime₀ T₀ Qt hT₀m hQm
-      (hgapJ_noJ10_of_producers_P6JB (pBase := pBJ) (Cc := CcJ) (a₀ := a₀J)
+      (hgapJ_noJ10_of_producers_P6JB (P := P) (g := g) (F := F) (q := q) (ε := Γ.epsilon)
+        (C1 := C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ) (C2 := C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ)
+        (Ctime := p6Ctime_C11G7B.{u} Γ) (pBase := pBJ) (Cc := CcJ) (Ctime₀ := Ctime₀) (a₀ := a₀J)
+        (T₀ := T₀) (Qt := Qt)
         Cbw Rnw ζw δ₀w m₀w hCbw (fun C n => (hζw C n).1) (fun C n => (hδ₀w C n).1)
         hanti hP5L hδq records S εcut Dcut mcut W hshift hoffset hTower hC₀ ha₀ hHI hT₀ hJ11 hJ15
         hOpenJ)
@@ -4296,14 +4299,21 @@ example (hkerJx : NotKKernelExpNoJ10_P6HPB3.{u}) (hkerJ : NotKKernelDecNoJ10_P6J
         (GC.LongTime.Ch11.coarseTime_le_p6Ctime_C11G7B.{u} Γ)
         (P := P) (g := g) (F := F) (q := q) (C1f := 1) (C2f := 1) (m := 1) (kk := 0)
         Ctime₀ T₀ Qt (cb := p6BadC_C11G2.{u} Γ) hcb hL1 hL2 hanti hT₀m hQm
-        (hgapJ8_noJ10_of_capBirthBudget_P6JB (pBase := pB₈) (Cc := Cc₈) (a₀ := a₀₈)
+        (hgapJ8_noJ10_of_capBirthBudget_P6JB (P := P) (g := g) (F := F) (q := q) (ε := Γ.epsilon)
+          (C1 := C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ) (C2 := C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ)
+          (Ctime := p6Ctime_C11G7B.{u} Γ) (pBase := pB₈) (Cc := Cc₈) (Ctime₀ := Ctime₀) (a₀ := a₀₈)
+          (T₀ := T₀) (Qt := Qt)
           Cbr Rnr ζr δ₀r m₀r hCbr (fun C n => (hζr C n).1) (fun C n => (hδ₀r C n).1)
           hanti hδq₈ records₈ hP5L₈ hrcs₈ S₈ εcut₈ Dcut₈ mcut₈ W₈ hshift₈ hoffset₈ hTower₈ hC₀₈
           ha₀₈ hHI₈ hT₀₈ hJ11₈ hJ15₈ hOpen8BJ)
-        (hgapJF_noJ10_of_producers_P6JB (pBase := pBF) (Cc := CcF) (a₀ := a₀F)
+        (hgapJF_noJ10_of_producers_P6JB (P := P) (g := g) (F := F) (q := q) (ε := Γ.epsilon)
+          (C1 := C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ) (C2 := C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ)
+          (Ctime := p6Ctime_C11G7B.{u} Γ) (pBase := pBF) (Cc := CcF) (a₀ := a₀F) (T₀ := T₀) (Qt := Qt)
           hanti hδqF recordsF hP5LF SF εcutF DcutF mcutF WF hshiftF hoffsetF hTowerF ha₀F hHIF
           hT₀F hJ11F hJ15F hOpenFJ)
-        (hgapJF8_noJ10_of_producers_P6JB (pBase := pBF8) (Cc := CcF8) (a₀ := a₀F8)
+        (hgapJF8_noJ10_of_producers_P6JB (P := P) (g := g) (F := F) (q := q) (ε := Γ.epsilon)
+          (C1 := C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ) (C2 := C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ)
+          (Ctime := p6Ctime_C11G7B.{u} Γ) (pBase := pBF8) (Cc := CcF8) (a₀ := a₀F8) (T₀ := T₀) (Qt := Qt)
           hanti hδqF8 recordsF8 hP5LF8 SF8 εcutF8 DcutF8 mcutF8 WF8 hshiftF8 hoffsetF8 hTowerF8
           ha₀F8 hHIF8 hT₀F8 hJ11F8 hJ15F8 hOpenF8J)
         hcapWL hcenE hfootE htransE hcan₁ (GC.LongTime.Ch11.hdomF_twoLevel_C11G7B.{u} Γ).2.2)

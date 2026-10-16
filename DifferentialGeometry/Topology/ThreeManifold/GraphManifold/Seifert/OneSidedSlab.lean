@@ -120,7 +120,8 @@ theorem mobiusBlowUp_blowDown {x : MobiusBand} (hx : mobiusBlowDown x ≠ mobius
       rw [h1, Complex.real_smul, Complex.real_smul]
       push_cast
       ring
-    rw [he, unitOf_smul (by linarith), norm_smul, Real.norm_eq_abs, abs_of_pos (by linarith),
+    rw [he, unitOf_smul (by linarith only [hneg]), norm_smul, Real.norm_eq_abs,
+      abs_of_pos (by linarith only [hneg]),
       Circle.norm_coe, mul_one, circleExp_im, Real.sin_add_pi, mobiusBandCover_exp]
     have h2 : -(y - Real.sqrt 2 * Real.sin θ) + Real.sqrt 2 * -Real.sin θ = -y := by ring
     rw [h2, mobiusProj_add_pi]
@@ -163,17 +164,17 @@ def ospD : ℝ := Real.sqrt 2 - 7 / 5
 
 theorem ospD_pos : 0 < ospD := by
   unfold ospD
-  linarith [sqrt_two_gt]
+  linarith only [sqrt_two_gt]
 
 theorem ospD_lt : ospD < 1 / 50 := by
   unfold ospD
-  linarith [sqrt_two_lt]
+  linarith only [sqrt_two_lt]
 
 def ospK2 : ℝ := 1 / 25 - ospD ^ 2
 
 theorem ospK2_pos : 0 < ospK2 := by
   unfold ospK2
-  nlinarith [ospD_pos, ospD_lt]
+  nlinarith only [ospD_pos, ospD_lt]
 
 def mobiusR (θ : ℝ) : ℝ := Real.sqrt (ospD ^ 2 * Real.sin θ ^ 2 + ospK2)
 
@@ -189,7 +190,7 @@ theorem mobiusR_sq (θ : ℝ) : mobiusR θ ^ 2 = ospD ^ 2 * Real.sin θ ^ 2 + os
 theorem mobiusR_sq_le (θ : ℝ) : mobiusR θ ^ 2 ≤ 1 / 25 := by
   rw [mobiusR_sq]
   unfold ospK2
-  nlinarith [Real.sin_sq_le_one θ, sq_nonneg ospD]
+  nlinarith only [Real.sin_sq_le_one θ, sq_nonneg ospD]
 
 theorem contDiff_mobiusR : ContDiff ℝ ∞ mobiusR := by
   have h : ContDiff ℝ ∞ (fun θ : ℝ => ospD ^ 2 * Real.sin θ ^ 2 + ospK2) := by fun_prop
@@ -468,8 +469,8 @@ theorem ospU_bounds_of_ospF_lt {z : ℂ} (h : ospF z < 17 / 1600) :
     1 / 4 < ospU z ∧ ospU z < 7 / 4 := by
   unfold ospF at h
   unfold ospU
-  constructor <;> nlinarith [sq_nonneg z.re, sq_nonneg (z.im - 7 / 5), sq_nonneg (z.im - 47 / 40),
-    sq_nonneg (z.im - 13 / 8)]
+  constructor <;> nlinarith only [h, sq_nonneg z.re, sq_nonneg (z.im - 7 / 5),
+    sq_nonneg (z.im - 47 / 40), sq_nonneg (z.im - 13 / 8)]
 
 theorem exists_ospF_blowDown_eq (x : MobiusBand) : ∃ r : ℝ, 0 < r ∧ r ≤ 1 / 25 ∧
     ospF (mobiusBlowDown x) = r * (mobiusWidth (mobiusShearInv x) - 1) := by
@@ -483,8 +484,8 @@ theorem ospF_blowDown_lt {x : MobiusBand} (hx : mobiusWidth (mobiusShearInv x) <
   obtain ⟨r, hr0, hr1, he⟩ := exists_ospF_blowDown_eq x
   rw [he]
   rcases le_or_gt (mobiusWidth (mobiusShearInv x)) 1 with h | h
-  · nlinarith
-  · nlinarith
+  · nlinarith only [hr0, hr1, h]
+  · nlinarith only [hr0, hr1, h, hx]
 
 theorem mobiusHeight_bounds_of_width {x : MobiusBand}
     (hx : mobiusWidth (mobiusShearInv x) < 81 / 64) :
@@ -496,7 +497,7 @@ theorem mem_mobiusSlab_of_width {x : MobiusBand} (hx : mobiusWidth (mobiusShearI
     x ∈ slabSet mobiusHeight 0 2 := by
   have h := mobiusHeight_bounds_of_width hx
   rw [mem_mobiusSlab_iff]
-  constructor <;> linarith [h.1, h.2]
+  constructor <;> linarith only [h.1, h.2]
 
 def mobiusPieceMap (w : mobiusSet.{u}) : slabSet mobiusHeight 0 2 :=
   ⟨mobiusShear w.val.down, mem_mobiusSlab_of_width (by
@@ -553,7 +554,7 @@ theorem isSmoothEmbedding_mobiusPieceMap' :
   change mobiusWidth x.val.down < 81 / 64
   have := x.2
   change mobiusWidth x.val.down ≤ 1 at this
-  linarith
+  exact lt_of_le_of_lt this (by norm_num)
 
 theorem isSmoothEmbedding_mobiusPieceMap :
     letI := mobiusSlabAtlas.toChartedSpace
@@ -570,15 +571,15 @@ theorem ospF_blowDown_le {x : MobiusBand} (hx : mobiusWidth (mobiusShearInv x) �
   obtain ⟨r, hr0, hr1, he⟩ := exists_ospF_blowDown_eq x
   rw [he]
   rcases le_or_gt (mobiusWidth (mobiusShearInv x)) 1 with h | h
-  · nlinarith
-  · nlinarith
+  · nlinarith only [hr0, hr1, h]
+  · nlinarith only [hr0, hr1, h, hx]
 
 theorem ospU_bounds_of_ospF_le {z : ℂ} (h : ospF z ≤ 17 / 1600) :
     1 / 4 < ospU z ∧ ospU z < 7 / 4 := by
   unfold ospF at h
   unfold ospU
-  constructor <;> nlinarith [sq_nonneg z.re, sq_nonneg (z.im - 7 / 5), sq_nonneg (z.im - 47 / 40),
-    sq_nonneg (z.im - 13 / 8)]
+  constructor <;> nlinarith only [h, sq_nonneg z.re, sq_nonneg (z.im - 7 / 5),
+    sq_nonneg (z.im - 47 / 40), sq_nonneg (z.im - 13 / 8)]
 
 theorem mobiusHeight_bounds_of_width_le {x : MobiusBand}
     (hx : mobiusWidth (mobiusShearInv x) ≤ 81 / 64) :
@@ -590,7 +591,7 @@ theorem mem_mobiusSlab_of_width_le {x : MobiusBand}
     (hx : mobiusWidth (mobiusShearInv x) ≤ 81 / 64) : x ∈ slabSet mobiusHeight 0 2 := by
   have h := mobiusHeight_bounds_of_width_le hx
   rw [mem_mobiusSlab_iff]
-  constructor <;> linarith [h.1, h.2]
+  constructor <;> linarith only [h.1, h.2]
 
 def cutClamp (s : ℝ) : ℝ := max (-1) (min s 1)
 
@@ -618,7 +619,7 @@ theorem mobiusCutFun_val {q : Circle × ℝ} (hq : -1 < q.2 ∧ q.2 < 1) :
 theorem norm_mobiusVec_bounds {x : MobiusBand} (h1 : 49 / 64 < mobiusWidth x)
     (h2 : mobiusWidth x < 81 / 64) : 7 / 8 < ‖mobiusVec x‖ ∧ ‖mobiusVec x‖ < 9 / 8 := by
   rw [← norm_mobiusVec_sq] at h1 h2
-  constructor <;> nlinarith [norm_nonneg (mobiusVec x)]
+  constructor <;> nlinarith only [h1, h2, norm_nonneg (mobiusVec x)]
 
 def mobiusCut :
     letI := mobiusSlabAtlas.toChartedSpace
@@ -719,7 +720,7 @@ theorem mobiusPieceMap_collar (t : Circle) (s : ℝ) (hs : 0 ≤ s) (hs1 : s < 1
     letI := mobiusSlabAtlas.toChartedSpace
     mobiusPieceMap.{u} (mobiusBase.{u}.collar (t, halfPoint s hs)) = mobiusCut (t, s) := by
   apply Subtype.ext
-  rw [mobiusCut_apply_val (by linarith) hs1]
+  rw [mobiusCut_apply_val (by linarith only [hs]) hs1]
   change mobiusShear (mobiusCollarFun.{u} (t, halfPoint s hs)).val.down = _
   rw [mobiusCollarFun_val (show (t, halfPoint s hs) ∈ circleCollarSource from hs1)]
   rfl
@@ -737,7 +738,7 @@ theorem mobiusHeight_bounds_of_mem_range {w : mobiusSet.{u}} :
     rw [mobiusShearInv_shear]
     have := w.2
     change mobiusWidth w.val.down ≤ 1 at this
-    linarith
+    exact lt_of_le_of_lt this (by norm_num)
   have h := mobiusHeight_bounds_of_width hw
   exact ⟨h.1.le, h.2.le⟩
 
@@ -754,15 +755,15 @@ theorem ospF_pole_lt : ospF mobiusPole < -(1 / 50) := by
   unfold ospD at h1 h2
   simp only [ospF, mobiusPole, Complex.mul_re, Complex.ofReal_re, Complex.I_re, Complex.ofReal_im,
     Complex.I_im, Complex.mul_im]
-  nlinarith
+  nlinarith only [h1, h2]
 
 theorem ne_pole_of_ospF {z : ℂ} (h : -(1 / 50) < ospF z) : z ≠ mobiusPole := by
   rintro rfl
-  linarith [ospF_pole_lt]
+  linarith only [ospF_pole_lt, h]
 
 theorem im_lt_of_ospF_le {z : ℂ} (h : ospF z ≤ 17 / 1600) : z.im < 123 / 70 := by
   unfold ospF at h
-  nlinarith [sq_nonneg z.re, sq_nonneg (z.im - 7 / 5)]
+  nlinarith only [h, sq_nonneg z.re, sq_nonneg (z.im - 7 / 5)]
 
 theorem mobiusHeight_blowUp {z : ℂ} : mobiusHeight (mobiusBlowUp z) = ospU z := by
   rw [mobiusHeight_eq_ospU, mobiusBlowDown_blowUp]
@@ -793,7 +794,7 @@ theorem contMDiff_ospPantsMap :
   refine (mobiusSlabAtlas.contMDiff_iff_subtype_val _).mpr ?_
   refine contMDiffOn_univ.mp ?_
   refine contMDiffOn_mobiusBlowUp.comp contMDiff_slab_val.contMDiffOn fun z _ => ?_
-  exact ne_pole_of_ospF (by linarith [(mem_ospSlab_of_mem z).2.2])
+  exact ne_pole_of_ospF (by linarith only [(mem_ospSlab_of_mem z).2.2])
 
 theorem injective_ospPantsMap : Injective ospPantsMap := by
   intro z z' h
@@ -886,7 +887,7 @@ theorem pantsMap_ospSlabPoint {y : slabSet mobiusHeight 0 2}
   apply Subtype.ext
   change mobiusBlowUp (ospSlabPoint y.val).val.val = y.val
   rw [ospSlabPoint_val (mem_ospSlab_of_mobiusSlab hy)]
-  exact mobiusBlowUp_blowDown (ne_pole_of_ospF (by linarith))
+  exact mobiusBlowUp_blowDown (ne_pole_of_ospF (by linarith only [hy]))
 
 theorem contMDiffOn_ospSlabPoint :
     letI := ospShiftAtlas.toChartedSpace
@@ -920,8 +921,8 @@ theorem isSmoothEmbedding_ospPantsMap :
       (fun w hw => ?_) (fun y hy => rfl) x ⟨?_, hx⟩
     · have h := ospU_bounds_of_ospF_le hw.2.le
       rw [mem_mobiusSlab_iff, mobiusHeight_eq_ospU]
-      constructor <;> linarith [h.1, h.2]
-    · linarith [(mem_ospSlab_of_mem x).2.2]
+      constructor <;> linarith only [h.1, h.2]
+    · linarith only [(mem_ospSlab_of_mem x).2.2]
   · refine CoreDecomposition.isImmersionAtOfComplement_of_localInverse ospPantsMap
       contMDiff_ospPantsMap injective_ospPantsMap x (U := {y | 0 < ospF (mobiusBlowDown y.val)})
       (isOpen_lt continuous_const (contDiff_ospF.continuous.comp
@@ -929,7 +930,7 @@ theorem isSmoothEmbedding_ospPantsMap :
       contMDiffOn_ospSlabPoint (fun y hy => pantsMap_ospSlabPoint (le_of_lt hy))
     change 0 < ospF (mobiusBlowDown (mobiusBlowUp x.val.val))
     rw [mobiusBlowDown_blowUp]
-    linarith
+    exact lt_of_lt_of_le (by norm_num) (le_of_not_gt hx)
 
 end PantsPiece
 
@@ -1011,18 +1012,18 @@ theorem pants_zero_dichotomy (e : planarSet.{u} 3 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2�
         rcases hcases t₁ with h' | h'
         · simp only [ospU] at h'
           simp only [ospF]
-          nlinarith [sq_nonneg (z t₁).val.val.re, sq_nonneg (z t₁).val.val.im]
+          nlinarith only [h', sq_nonneg (z t₁).val.val.re, sq_nonneg (z t₁).val.val.im]
         · exact absurd h' ht₁
       have hiv := intermediate_value_univ t t₁ hcont
       rw [h] at hiv
-      obtain ⟨t₂, ht₂⟩ := hiv ⟨by norm_num, by linarith⟩ (a := 1 / 20)
+      obtain ⟨t₂, ht₂⟩ := hiv ⟨by norm_num, by linarith only [hpos']⟩ (a := 1 / 20)
       rcases hcases t₂ with h'' | h''
       · have : 3 / 25 ≤ ospF (z t₂).val.val := by
           simp only [ospU] at h''
           simp only [ospF]
-          nlinarith [sq_nonneg (z t₂).val.val.re, sq_nonneg (z t₂).val.val.im]
+          nlinarith only [h'', sq_nonneg (z t₂).val.val.re, sq_nonneg (z t₂).val.val.im]
         simp only at ht₂
-        linarith
+        linarith only [this, ht₂]
       · simp only at ht₂
         rw [h''] at ht₂
         norm_num at ht₂
@@ -1115,25 +1116,25 @@ theorem one_le_width_of_ospF {x : MobiusBand} (h : 0 ≤ ospF (mobiusBlowDown x)
   rw [he] at h
   by_contra hc
   have : r * (mobiusWidth (mobiusShearInv x) - 1) < 0 :=
-    mul_neg_of_pos_of_neg hr0 (by linarith [lt_of_not_ge hc])
-  linarith
+    mul_neg_of_pos_of_neg hr0 (by linarith only [lt_of_not_ge hc])
+  linarith only [h, this]
 
 theorem cut_snd_nonpos {y : slabSet mobiusHeight 0 2}
     (hF : 0 ≤ ospF (mobiusBlowDown y.val)) : (mobiusCut.symm y).2 ≤ 0 := by
   have hw := one_le_width_of_ospF hF
   have hn : 1 ≤ ‖mobiusVec (mobiusShearInv y.val)‖ := by
     rw [← norm_mobiusVec_sq] at hw
-    nlinarith [norm_nonneg (mobiusVec (mobiusShearInv y.val))]
+    nlinarith only [hw, norm_nonneg (mobiusVec (mobiusShearInv y.val))]
   change 8 * (1 - ‖mobiusVec (mobiusShearInv y.val)‖) ≤ 0
-  linarith
+  linarith only [hn]
 
 theorem ospF_cut_nonneg {t : Circle} {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
     0 ≤ ospF (mobiusBlowDown (mobiusCut (t, -s)).val) := by
-  rw [mobiusCut_apply_val (by linarith) (by linarith)]
+  rw [mobiusCut_apply_val (by linarith only [hs1]) (by linarith only [hs])]
   obtain ⟨r, hr0, -, he⟩ := exists_ospF_blowDown_eq (mobiusShear (mobiusBandCover (t, 1 - -s / 8)))
   rw [he, mobiusShearInv_shear, mobiusWidth_cover]
   apply mul_nonneg hr0.le
-  nlinarith
+  nlinarith only [hs, hs1]
 
 theorem cut_target_of_snd {q : Circle × ℝ} (h1 : -1 < q.2) (h2 : q.2 < 1) :
     mobiusCut q ∈ mobiusCut.target := mobiusCut.map_source ⟨h1, h2⟩
@@ -1302,7 +1303,7 @@ theorem width_eq_one_of_ospF {x : MobiusBand} (h : ospF (mobiusBlowDown x) = 0) 
   obtain ⟨r, hr0, -, he⟩ := exists_ospF_blowDown_eq x
   rw [h] at he
   have := (mul_eq_zero.mp he.symm).resolve_left hr0.ne'
-  linarith
+  linarith only [this]
 
 theorem mem_cutTarget_of_ospF {y : slabSet mobiusHeight 0 2}
     (h : ospF (mobiusBlowDown y.val) = 0) : y ∈ mobiusCut.target := by
@@ -1317,7 +1318,7 @@ theorem cut_symm_snd_of_ospF {y : slabSet mobiusHeight 0 2}
   have hn : ‖mobiusVec (mobiusShearInv y.val)‖ = 1 := by
     have h2 := norm_mobiusVec_sq (mobiusShearInv y.val)
     rw [hw] at h2
-    nlinarith [norm_nonneg (mobiusVec (mobiusShearInv y.val))]
+    nlinarith only [h2, norm_nonneg (mobiusVec (mobiusShearInv y.val))]
   change 8 * (1 - ‖mobiusVec (mobiusShearInv y.val)‖) = 0
   rw [hn]
   norm_num
@@ -1505,10 +1506,10 @@ theorem ospF_pos_of_height {y : slabSet mobiusHeight 0 2}
     (h : mobiusHeight y.val < 1 / 4 ∨ 7 / 4 < mobiusHeight y.val) :
     0 < ospF (mobiusBlowDown y.val) := by
   by_contra hc
-  have hle : ospF (mobiusBlowDown y.val) ≤ 17 / 1600 := by linarith [le_of_not_gt hc]
+  have hle : ospF (mobiusBlowDown y.val) ≤ 17 / 1600 := by linarith only [le_of_not_gt hc]
   have hb := ospU_bounds_of_ospF_le hle
   rw [← mobiusHeight_eq_ospU] at hb
-  rcases h with h | h <;> linarith [hb.1, hb.2]
+  rcases h with h | h <;> linarith only [h, hb.1, hb.2]
 
 theorem pantsMap_height (z : slabSet ospFun 0 1) :
     mobiusHeight (ospPantsMap z).val = ospU z.val.val :=
@@ -1543,7 +1544,7 @@ theorem exists_pants_of_hole (e : planarSet.{u} 3 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2�
     have hb := mobiusHeight_bounds_of_width (x := y.val) (by
       rw [width_eq_one_of_ospF hy]; norm_num)
     rw [mobiusHeight_eq_ospU, h1] at hb
-    linarith [hb.1]
+    linarith only [hb.1]
   subst hjc
   exact ⟨t, by rw [hjt, pantsMap_ospSlabPoint hy.ge]⟩
 
@@ -1590,7 +1591,7 @@ theorem exists_pants_of_level (e : planarSet.{u} 3 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2
         intro hc
         have := hF t
         rw [← hc, hjt, ospSlabPoint_val (mem_ospSlab_of_mobiusSlab hFy.le)] at this
-        linarith
+        linarith only [this, hFy]
       revert hj0 hj'0 hj'c hj hjc0
       fin_cases j <;> fin_cases j' <;> fin_cases jc <;> simp
   subst hj'
@@ -1637,14 +1638,14 @@ theorem col_target_side
       · exact Or.inl h
       · right
         change 7 / 4 < mobiusHeight x.val
-        linarith
+        linarith only [h]
   have hdisj : Disjoint {x : slabSet mobiusHeight 0 2 | mobiusHeight x.val < 1 / 4}
       {x | 7 / 4 < mobiusHeight x.val} := by
     rw [Set.disjoint_left]
     intro x h1 h2
     change mobiusHeight x.val < 1 / 4 at h1
     change 7 / 4 < mobiusHeight x.val at h2
-    linarith
+    linarith only [h1, h2]
   obtain ⟨t₀⟩ : Nonempty Circle := inferInstance
   have h0 : κ (t₀, halfZero) ∈ κ.target :=
     κ.map_source (by rw [hsrc]; exact halfZero_mem_circleCollarSource t₀)

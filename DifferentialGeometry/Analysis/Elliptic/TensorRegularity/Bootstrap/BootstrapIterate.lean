@@ -49,16 +49,17 @@ private lemma chain_step_le
     (hstep : S' ≤ ENNReal.ofReal a * (BFp' + S)) :
     S' ≤ ENNReal.ofReal (a * (1 + c)) * (BFp' + L) := by
   have hlow' : S ≤ ENNReal.ofReal c * (BFp' + L) :=
-    hlow.trans (mul_le_mul_of_nonneg_left
-      (add_le_add hBF_mono le_rfl) (zero_le))
+    hlow.trans (mul_le_mul_of_nonneg_left (add_le_add hBF_mono (le_refl L))
+      (show (0 : ℝ≥0∞) ≤ ENNReal.ofReal c from zero_le))
   have hsum : BFp' + S ≤ (1 + ENNReal.ofReal c) * (BFp' + L) := by
     rw [add_mul, one_mul]
-    exact add_le_add (le_add_right le_rfl) hlow'
+    exact add_le_add (le_add_right (le_refl BFp')) hlow'
   refine hstep.trans ?_
-  refine (mul_le_mul_of_nonneg_left hsum (zero_le)).trans (le_of_eq ?_)
+  refine (mul_le_mul_of_nonneg_left hsum
+    (show (0 : ℝ≥0∞) ≤ ENNReal.ofReal a from zero_le)).trans (le_of_eq ?_)
   rw [← mul_assoc,
     show (1 : ℝ≥0∞) + ENNReal.ofReal c = ENNReal.ofReal (1 + c) from by
-      rw [ENNReal.ofReal_add (by norm_num : (0 : ℝ) ≤ 1) hc, ENNReal.ofReal_one],
+      rw [ENNReal.ofReal_add (show (0 : ℝ) ≤ 1 from zero_le_one) hc, ENNReal.ofReal_one],
     ← ENNReal.ofReal_mul ha]
 
 omit [NeZero dimE] [I.Boundaryless] [T2Space M] [CompactSpace M] in
@@ -101,6 +102,9 @@ theorem tensorComponent_aPriori_estimate
               iteratedWeakSobolevNorm (d := dimE) 1 2
                 (tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'') := by
   classical
+  let normSum (U : SmoothCcTensor g r s) (n : ℕ) : ℝ≥0∞ :=
+    ∑ P : CompIdx E r s, iteratedWeakSobolevNorm (d := dimE) n 2
+      (tensorComponentEuclid (I := I) (M := M) g r s U α P) Ω''
   suffices h_tuple : ∃ C : ℝ, 0 ≤ C ∧ ∀ (T F : SmoothCcTensor g r s),
       tsupport T.toFun ⊆ (chartAt H α).source →
       tsupport F.toFun ⊆ (chartAt H α).source →
@@ -112,16 +116,8 @@ theorem tensorComponent_aPriori_estimate
         ∫ x, tensorCovDerivPointwiseInner (I := I) (M := M) g r s T v x
             ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
           tensorL2Inner (I := I) (M := M) g r s F.toFun v.toFun) →
-      (∑ P : CompIdx E r s,
-        iteratedWeakSobolevNorm (d := dimE) (2 * k + 2) 2
-          (tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'') ≤
-        ENNReal.ofReal C *
-          ((∑ Q : CompIdx E r s,
-              iteratedWeakSobolevNorm (d := dimE) (2 * k) 2
-                (tensorComponentEuclid (I := I) (M := M) g r s F α Q) Ω'') +
-            ∑ P : CompIdx E r s,
-              iteratedWeakSobolevNorm (d := dimE) 1 2
-                (tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'') by
+      normSum T (2 * k + 2) ≤
+        ENNReal.ofReal C * (normSum F (2 * k) + normSum T 1) by
     obtain ⟨C, hC_nn, hC⟩ := h_tuple
     refine ⟨C, hC_nn, fun T F hT_support hF_support hT_K hF_K hweak => ?_⟩
     exact (Finset.single_le_sum
@@ -135,8 +131,7 @@ theorem tensorComponent_aPriori_estimate
         tensorComponent_aPriori_succ_sum (I := I) (M := M) g r s α hK hK_target
           0 hΩ''_open hΩ''_compact_closure hΩ''_target hK_Ω''
       refine ⟨C, hC_nn, fun T F hT_support hF_support hT_K hF_K hweak => ?_⟩
-      have h := hC T F hT_support hF_support hT_K hF_K hweak
-      simpa using h
+      exact hC T F hT_support hF_support hT_K hF_K hweak
   | succ k ih =>
       obtain ⟨Ck, hCk_nn, hCk⟩ := ih
       obtain ⟨A, hA_nn, hA⟩ :=
@@ -145,39 +140,35 @@ theorem tensorComponent_aPriori_estimate
       obtain ⟨B, hB_nn, hB⟩ :=
         tensorComponent_aPriori_succ_sum (I := I) (M := M) g r s α hK hK_target
           (2 * k + 2) hΩ''_open hΩ''_compact_closure hΩ''_target hK_Ω''
-      refine ⟨B * (1 + A * (1 + Ck)), by positivity,
+      have hAC_nn : 0 ≤ A * (1 + Ck) :=
+        mul_nonneg hA_nn (add_nonneg zero_le_one hCk_nn)
+      refine ⟨B * (1 + A * (1 + Ck)),
+        mul_nonneg hB_nn (add_nonneg zero_le_one hAC_nn),
         fun T F hT_support hF_support hT_K hF_K hweak => ?_⟩
       set L : ℝ≥0∞ := ∑ P : CompIdx E r s, iteratedWeakSobolevNorm (d := dimE) 1 2
         (tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'' with hL_def
-      have h_ih := hCk T F hT_support hF_support hT_K hF_K hweak
-      have h_step1 := hA T F hT_support hF_support hT_K hF_K hweak
-      have h_step2 := hB T F hT_support hF_support hT_K hF_K hweak
-      have h_23 :
-          (∑ P : CompIdx E r s, iteratedWeakSobolevNorm (d := dimE) (2 * k + 1 + 2) 2
-            (tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'') ≤
-          ENNReal.ofReal (A * (1 + Ck)) *
-            ((∑ Q : CompIdx E r s, iteratedWeakSobolevNorm (d := dimE) (2 * k + 1) 2
-                (tensorComponentEuclid (I := I) (M := M) g r s F α Q) Ω'') +
-              L) :=
-        chain_step_le hA_nn hCk_nn
-          (sum_componentNorm_mono_order (I := I) (M := M) g r s F α
-            (Ω'' := Ω'') (by omega : 2 * k ≤ 2 * k + 1))
-          h_ih h_step1
-      have h_24 :
-          (∑ P : CompIdx E r s, iteratedWeakSobolevNorm (d := dimE) (2 * k + 2 + 2) 2
-            (tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'') ≤
-          ENNReal.ofReal (B * (1 + A * (1 + Ck))) *
-            ((∑ Q : CompIdx E r s, iteratedWeakSobolevNorm (d := dimE) (2 * k + 2) 2
-                (tensorComponentEuclid (I := I) (M := M) g r s F α Q) Ω'') +
-              L) :=
-        chain_step_le hB_nn (by positivity)
-          (sum_componentNorm_mono_order (I := I) (M := M) g r s F α
-            (Ω'' := Ω'') (by omega : 2 * k + 1 ≤ 2 * k + 2))
-          h_23 h_step2
-      have h_lhs : 2 * k + 2 + 2 = 2 * (k + 1) + 2 := by ring
-      have h_rhs : 2 * k + 2 = 2 * (k + 1) := by ring
-      rw [h_lhs, h_rhs] at h_24
-      exact h_24
+      have h_ih : normSum T (2 * k + 2) ≤
+          ENNReal.ofReal Ck * (normSum F (2 * k) + L) :=
+        hCk T F hT_support hF_support hT_K hF_K hweak
+      have h_step1 : normSum T (2 * k + 1 + 2) ≤
+          ENNReal.ofReal A * (normSum F (2 * k + 1) + normSum T (2 * k + 2)) :=
+        hA T F hT_support hF_support hT_K hF_K hweak
+      have h_step2 : normSum T (2 * k + 2 + 2) ≤
+          ENNReal.ofReal B * (normSum F (2 * k + 2) + normSum T (2 * k + 1 + 2)) :=
+        hB T F hT_support hF_support hT_K hF_K hweak
+      have hF01 : normSum F (2 * k) ≤ normSum F (2 * k + 1) :=
+        sum_componentNorm_mono_order (I := I) (M := M) g r s F α
+          (Ω'' := Ω'') (Nat.le_succ (2 * k))
+      have hF12 : normSum F (2 * k + 1) ≤ normSum F (2 * k + 2) :=
+        sum_componentNorm_mono_order (I := I) (M := M) g r s F α
+          (Ω'' := Ω'') (Nat.le_succ (2 * k + 1))
+      have h_23 : normSum T (2 * k + 1 + 2) ≤
+          ENNReal.ofReal (A * (1 + Ck)) * (normSum F (2 * k + 1) + L) :=
+        chain_step_le hA_nn hCk_nn hF01 h_ih h_step1
+      have h_24 : normSum T (2 * k + 2 + 2) ≤
+          ENNReal.ofReal (B * (1 + A * (1 + Ck))) * (normSum F (2 * k + 2) + L) :=
+        chain_step_le hB_nn hAC_nn hF12 h_23 h_step2
+      simpa only [Nat.mul_succ] using h_24
 
 theorem tensorComponent_aPriori_estimate_all
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)

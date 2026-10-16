@@ -28,17 +28,8 @@ theorem MemWkpHalfSpace.exists_limit_of_wkpNormHalfSpace_cauchy
       Filter.Tendsto
         (fun n => wkpNormHalfSpace (d := d) k p (fun x => u n x - u_lim x) Ω)
         Filter.atTop (𝓝 0) := by
-  have hΩ_open : IsOpen (interiorHalfSpace (d := d) Ω) :=
-    interiorHalfSpace_isOpen hΩ
-  have hu_mem' : ∀ n, MemWkp (d := d) k p (u n) (interiorHalfSpace Ω) := hu_mem
-  have hu_cauchy' : ∀ ε > 0, ∃ N, ∀ m n, N ≤ m → N ≤ n →
-      iteratedWeakSobolevNorm (d := d) k p (fun x => u m x - u n x)
-        (interiorHalfSpace Ω) ≤ ENNReal.ofReal ε := hu_cauchy
-  obtain ⟨u_lim, hu_lim_mem, h_tendsto⟩ :=
-    MemWkp.exists_limit_of_wkpNorm_cauchy hΩ_open k p hp_one
-      hu_mem' hu_cauchy'
-  refine ⟨u_lim, hu_lim_mem, ?_⟩
-  exact h_tendsto
+  exact MemWkp.exists_limit_of_wkpNorm_cauchy (interiorHalfSpace_isOpen hΩ) k p hp_one
+    hu_mem hu_cauchy
 
 end Euclidean
 end Sobolev

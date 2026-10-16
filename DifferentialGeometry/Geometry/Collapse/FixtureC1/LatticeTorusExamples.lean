@@ -47,15 +47,26 @@ theorem torEx_planePeriod_FXC1 : planePeriod_FXC1 torPeriodsEx_FXC1 = 400 := by
 
 theorem torEx_L2_FXC1 : torPeriodsEx_FXC1.L 2 = 1 / 50 := by simp [torPeriodsEx_FXC1]
 
+/-- The five kernel side conditions of the example at scale `R = 1`: `β₂ = 1/50`,
+`β₃ = 3/20`, `L₂ = 1/50` and `Lp = 400` meet the tolerance requirements of
+`torRank_eq_two_FXC1` and `torNotEdge_FXC1`. -/
+private theorem torBetaEx_facts_FXC1 :
+    (0 < torBetaEx_FXC1 2) ∧ (torBetaEx_FXC1 2 ≤ 1 / 50) ∧ (torBetaEx_FXC1 3 ≤ 3 / 20) ∧
+      (torPeriodsEx_FXC1.L 2 ≤ 1 * torBetaEx_FXC1 2) ∧
+      (8 * 1 / torBetaEx_FXC1 2 ≤ planePeriod_FXC1 torPeriodsEx_FXC1) := by
+  have hb2 : torBetaEx_FXC1 2 = 1 / 50 := by simp [torBetaEx_FXC1]
+  have hb3 : torBetaEx_FXC1 3 = 3 / 20 := by simp [torBetaEx_FXC1]
+  exact ⟨(by rw [hb2]; norm_num), le_of_eq hb2, le_of_eq hb3,
+    (by rw [torEx_L2_FXC1, hb2]; norm_num),
+    (by rw [torEx_planePeriod_FXC1, hb2]; norm_num)⟩
+
 /-- Every point of the example torus has splitting rank exactly two at the scale `1`. -/
 theorem torEx_rank_two_FXC1 (p : Tor_FXC1 torPeriodsEx_FXC1) :
     scaledSplittingRank.{0, 0} (fun _ : Tor_FXC1 torPeriodsEx_FXC1 => (1 : ℝ))
-      (fun _ => one_pos) torBetaEx_FXC1 p = 2 :=
-  torRank_eq_two_FXC1 torPeriodsEx_FXC1 (R := 1) (β := torBetaEx_FXC1) one_pos
-    (by simp [torBetaEx_FXC1])
-    (by simp [torBetaEx_FXC1]) (by simp [torBetaEx_FXC1]) (by
-      rw [torEx_L2_FXC1]; simp [torBetaEx_FXC1])
-    (by rw [torEx_planePeriod_FXC1]; simp [torBetaEx_FXC1]; norm_num) p
+      (fun _ => one_pos) torBetaEx_FXC1 p = 2 := by
+  obtain ⟨hb2pos, hb2le, hb3le, hL2, hLp⟩ := torBetaEx_facts_FXC1
+  exact torRank_eq_two_FXC1 torPeriodsEx_FXC1 (R := 1) (β := torBetaEx_FXC1) one_pos
+    hb2pos hb2le hb3le hL2 hLp p
 
 theorem torEx_stratum_FXC1 :
     scaledSplittingStratum.{0, 0} (fun _ : Tor_FXC1 torPeriodsEx_FXC1 => (1 : ℝ))
@@ -66,12 +77,10 @@ theorem torEx_stratum_FXC1 :
 theorem torEx_not_edge_FXC1 (p : Tor_FXC1 torPeriodsEx_FXC1) :
     ¬ @isEdgePoint.{0, 0} (Tor_FXC1 torPeriodsEx_FXC1)
       ((torMS_FXC1 torPeriodsEx_FXC1).rescale (1 : ℝ)⁻¹ (inv_pos.mpr one_pos)) p 1200 (1 / 300)
-      (1 / 300) :=
-  torNotEdge_FXC1 torPeriodsEx_FXC1 (R := 1) (β := torBetaEx_FXC1) one_pos
-    (by simp [torBetaEx_FXC1]) (by simp [torBetaEx_FXC1])
-    (by simp [torBetaEx_FXC1]) (by rw [torEx_L2_FXC1]; simp [torBetaEx_FXC1])
-    (by rw [torEx_planePeriod_FXC1]; simp [torBetaEx_FXC1]; norm_num) (by norm_num)
-    (by norm_num) (by norm_num) p
+      (1 / 300) := by
+  obtain ⟨hb2pos, hb2le, hb3le, hL2, hLp⟩ := torBetaEx_facts_FXC1
+  exact torNotEdge_FXC1 torPeriodsEx_FXC1 (R := 1) (β := torBetaEx_FXC1) one_pos
+    hb2pos hb2le hb3le hL2 hLp (by norm_num) (by norm_num) (by norm_num) p
 
 /-- The distance of `π 0` and `π (3, 4, 0)` is between `5` and `5 + 1/100`. -/
 theorem torEx_dist_FXC1 :

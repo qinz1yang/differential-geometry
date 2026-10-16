@@ -95,15 +95,17 @@ theorem edgeSourceSlab_core_section_Icc_threshold {Δ σ ε μ τ : ℝ} {Λ : �
             f (sec a) = a ∧ F (sec a) / ρ (sec a) < Δ / 100 ∧ dist (sec a) p < 10 * Δ := by
   obtain ⟨b₀, hb₀, hmain⟩ := edgeSourceSlab_core_section_threshold hΔ hσ hσ1 hε hε1 hμ hμ1 hτ hτ1
     hΛ K hK hr hv A
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
+  have hhi : 23 / 4 * Δ < 17 / 2 * Δ := by linarith only [hΔ0]
+  have hlo : -(17 / 2 * Δ) < -(23 / 4 * Δ) := neg_lt_neg hhi
   refine ⟨b₀, hb₀, fun b hb hbb₀ M _ _ _ _ _ _ _ _ _ _ g hEnorm o p hvol hcurv hsec Y _ y₀ α Q E F
     f ρ OF Of h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23
     h24 h25 => ?_⟩
-  have hΔ0 : 0 < Δ := by linarith
   obtain ⟨sec, hsc, hsec'⟩ := hmain b hb hbb₀ M g hEnorm o p hvol hcurv hsec Y y₀ α Q E F f ρ
     OF Of h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24
     h25
   let ι : Icc (-(23 / 4 * Δ)) (23 / 4 * Δ) → Ioo (-(17 / 2 * Δ)) (17 / 2 * Δ) := fun a =>
-    ⟨a, by linarith [a.2.1], by linarith [a.2.2]⟩
+    ⟨a, lt_of_lt_of_le hlo a.2.1, lt_of_le_of_lt a.2.2 hhi⟩
   have hι : Continuous ι := continuous_subtype_val.subtype_mk _
   exact ⟨sec ∘ ι, hsc.comp hι, fun a => hsec' (ι a)⟩
 

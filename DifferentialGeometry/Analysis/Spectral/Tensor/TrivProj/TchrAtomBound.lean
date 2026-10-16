@@ -78,30 +78,9 @@ theorem norm_sq_triv_christoffel_correction_le_const_mul_tensorInnerPointwise_on
       (I := I) (M := M) g r s α
   refine ⟨K, hK_nn, ?_⟩
   intro T X b hb
-  set Csum : TensorRSSpace r s I b :=
-    - (∑ i : Fin r,
-        chartTensorRSInputSlotCorrection (I := I) r s g α T X b i)
-      + (∑ l : Fin s,
-          chartTensorRSOutputSlotCorrection (I := I) r s g α T X b l)
-    with hCsum_def
-  have hb_chart_source : b ∈ (chartAt H α).source :=
-    pouTsupport_subset_chartAt_source (I := I) (M := M) α hb
-  have h_bridge :
-      (trivializationAt (TensorRSModel r s ℝ E)
-            (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
-          Csum =
-        chartRSTwistInv (I := I) (M := M) α b r s
-          (TensorRSSpace.toModel Csum) :=
-    triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel
-      (I := I) (M := M) r s α hb_chart_source Csum
-  have h_twist_bound :
-      ‖chartRSTwistInv (I := I) (M := M) α b r s
-            (TensorRSSpace.toModel Csum)‖ ^ 2 ≤
-        K * tensorInnerPointwise (I := I) (M := M) g r s b
-            (TensorRSSpace.toModel Csum) (TensorRSSpace.toModel Csum) :=
-    hK_le hb (TensorRSSpace.toModel Csum)
-  rw [h_bridge]
-  exact h_twist_bound
+  rw [triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel (I := I) (M := M) r s α
+    (pouTsupport_subset_chartAt_source (I := I) (M := M) α hb)]
+  exact hK_le hb _
 
 end TensorSpectral
 end Parabolic

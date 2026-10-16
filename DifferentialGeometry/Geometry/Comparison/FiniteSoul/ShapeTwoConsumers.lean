@@ -70,7 +70,7 @@ theorem range_eq_image_Icc_of_geodesicFlow_eq
   have h2 : s / ℓ < k + 1 := Int.lt_floor_add_one _
   rw [le_div_iff₀ hℓ] at h1
   rw [div_lt_iff₀ hℓ] at h2
-  refine ⟨s - k * ℓ, ⟨by linarith, by linarith⟩, ?_⟩
+  refine ⟨s - k * ℓ, ⟨sub_nonneg.mpr h1, sub_le_iff_le_add.mpr (le_of_lt (h2.trans_eq (by ring)))⟩, ?_⟩
   change (g.geodesicFlow p (s - k * ℓ)).proj = (g.geodesicFlow p s).proj
   rw [← hperZ k (s - k * ℓ), sub_add_cancel]
 

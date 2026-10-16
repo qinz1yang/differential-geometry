@@ -272,7 +272,8 @@ theorem hanchor0_of_shortSLTGuarded_top_P6GW {β : ℝ} (hX : ShortSLTGuarded_C1
   filter_upwards [hcap] with n hn
   obtain ⟨q, ρ, hq, hqC, hΛR, hΛRt, p, T₀, hT₀, records, hcan, hRrad, hord, hacc, U, hU, hwit,
     hderE, hderT, hgrad, hpinE, hpinT, hkap, hΛρ, hcmp⟩ := hn
-  have hR0 : 0 ≤ (G n).flow.scalar (t n) (y n) := by linarith
+  have hR0 : 0 ≤ (G n).flow.scalar (t n) (y n) := by
+    linarith only [hΛ, hΛR, hq, hqC]
   intro z hz
   have hb1 := fun hc => (hcmp hc z hz).trans
     (mul_le_mul_of_nonneg_right ((le_max_right Q Qcap).trans (le_max_left _ 2)) hR0)
@@ -374,13 +375,13 @@ theorem pickedBallGrad_guarded_P6GW {Cg β : ℝ} {Ct Cgrad : ℝ≥0} (K : ℕ 
     (K n).activeStage_eq_castSucc_C11PB j τ hv'.1 (hv'.2.trans hv2)
   have hav' : aSeed n ≤ τ := by
     change (aSeed n : ℝ) ≤ v'
-    linarith
+    linarith only [hav, hwin, hvs, hvL, hv'.1, hv'.2]
   have hvs' : τ ≤ σ n := by
     change v' ≤ (σ n : ℝ)
-    linarith [hv'.2]
+    linarith only [hv'.2, hvs, hav, hwin]
   have hvL' : (σ n : ℝ) - L n ^ 2 / R n ≤ (τ : ℝ) := by
     change (σ n : ℝ) - L n ^ 2 / R n ≤ v'
-    linarith
+    linarith only [hvL, hwin, hav, hvs, hv'.2]
   have key : ∀ (k : Fin ((K n).eventCount + 1)) (hk : (K n).toHistory.activeStage τ = k)
       (h1' : (K n).toHistory.activeStage (aSeed n) ≤ k)
       (h2' : k ≤ (K n).toHistory.activeStage (Tn n)) (x' : ((K n).toHistory.stage k).Carrier),
@@ -461,13 +462,13 @@ theorem pickedBallDeriv_guarded_P6GW {Cg β : ℝ} {Ct : ℝ≥0}
     (K n).activeStage_eq_castSucc_C11PB j τ hv'.1 (hv'.2.trans hv2)
   have hav' : aSeed n ≤ τ := by
     change (aSeed n : ℝ) ≤ v'
-    linarith
+    linarith only [hav, hwin, hvs, hvL, hv'.1, hv'.2]
   have hvs' : τ ≤ σ n := by
     change v' ≤ (σ n : ℝ)
-    linarith [hv'.2]
+    linarith only [hv'.2, hvs, hav, hwin]
   have hvL' : (σ n : ℝ) - L n ^ 2 / R n ≤ (τ : ℝ) := by
     change (σ n : ℝ) - L n ^ 2 / R n ≤ v'
-    linarith
+    linarith only [hvL, hwin, hav, hvs, hv'.2]
   have key : ∀ (k : Fin ((K n).eventCount + 1)) (hk : (K n).toHistory.activeStage τ = k)
       (h1' : (K n).toHistory.activeStage (aSeed n) ≤ k)
       (h2' : k ≤ (K n).toHistory.activeStage (Tn n)) (x' : ((K n).toHistory.stage k).Carrier),
@@ -565,26 +566,26 @@ theorem pickedBallWindowSeedGuarded_top_P6GW {Cg β Rad : ℝ} {Ct : ℝ≥0}
   set M := max (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) x) (Cg * R n)
     with hMdef
   have hM : 0 < M := (mul_pos hCg hR).trans_le hqM
-  have hCM : Cg * (M / Cg) = M := by field_simp
+  have hCM : Cg * (M / Cg) = M := mul_div_cancel₀ M hCg.ne'
   have hRq : R n ≤ M / Cg := by
     rw [le_div_iff₀ hCg]
-    linarith
+    linarith only [hqM, hxM, hM, hMdef]
   have hθq : θ / (M / Cg) ≤ θ / R n := div_le_div_of_nonneg_left hθ hR hRq
   have hθR : θ / R n ≤ L n ^ 2 / R n := div_le_div_of_nonneg_right hθL hR.le
   have hwin : t n - θ / (M / Cg) ≤ v' := by
     have hkey : M * (t n - v') ≤ θ * Cg := by
       have h2' : 2 * (Ct : ℝ) * (M * (t n - v')) ≤ 2 * (Ct : ℝ) * (θ * Cg) := by
         have := hg.trans hθ2
-        linarith
+        linarith only [this, hg, hθ2, hMdef, hqM, hxM, hM]
       exact le_of_mul_le_mul_left h2' (by positivity)
     have hdiv : t n - v' ≤ θ * Cg / M := by
       rw [le_div_iff₀ hM]
-      linarith
+      linarith only [hkey, hMdef]
     rw [div_div_eq_mul_div]
-    linarith
+    linarith only [hdiv, hkey]
   have hlate' : 1 ≤ R n * (t n - θ / (M / Cg)) := by
     have := mul_le_mul_of_nonneg_left (sub_le_sub_left hθq (t n)) hR.le
-    linarith
+    linarith only [this, hlate, hθq, hR, hMdef]
   have hv1 : (K n).time (j n).castSucc < σ n := by
     rw [hσ n]
     exact hjt n
@@ -624,14 +625,15 @@ theorem pickedBallWindowSeedGuarded_top_P6GW {Cg β Rad : ℝ} {Ct : ℝ≥0}
               ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
           ENNReal.ofReal (Lc / 2 / Real.sqrt (R n)) :=
     hres.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal
-      (div_le_div_of_nonneg_right (by linarith) hsq.le)))
+      (div_le_div_of_nonneg_right (by linarith only [hRadLc]) hsq.le)))
   have hxv : ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) x ≤ Cg * (M / Cg) := by
     rw [hCM, hσ n]
     exact hxM
   have hav' : (aSeed n : ℝ) ≤ (σ n : ℝ) - θ / (M / Cg) := by
     rw [hσ n]
-    linarith
-  have hσL : (σ n : ℝ) - L n ^ 2 / R n ≤ (σ n : ℝ) - θ / (M / Cg) := by linarith
+    linarith only [hav, hθq, hMdef]
+  have hσL : (σ n : ℝ) - L n ^ 2 / R n ≤ (σ n : ℝ) - θ / (M / Cg) := by
+    linarith only [hθq, hθR, hMdef]
   have hlate'' : 1 ≤ R n * ((σ n : ℝ) - θ / (M / Cg)) := by
     rw [hσ n]
     exact hlate'
@@ -696,7 +698,7 @@ theorem hseedTopGuarded_seq_P6GW {Cg β : ℝ} {Ct : ℝ≥0}
   have hθ1 : 2 * (Ct : ℝ) * Cg * θ = 1 := mul_one_div_cancel (by positivity)
   have hbud : (Ctg : ℝ) * Cg * θ ≤ 1 / 2 := by
     have := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hCtg hCg.le) hθ0.le
-    linarith
+    linarith only [this, hθ1, hθ0, hθdef, hCg, hCtg, hCt]
   set C : ℝ := max (max 1 (6 * Cg)) (2 * Cg / localPropagationRadius C2 ^ 2) with hCdef
   have hC1 : 1 ≤ C := (le_max_left _ _).trans (le_max_left _ _)
   have hΛC : 6 * Cg ≤ C := (le_max_right _ _).trans (le_max_left _ _)
@@ -704,7 +706,7 @@ theorem hseedTopGuarded_seq_P6GW {Cg β : ℝ} {Ct : ℝ≥0}
     have hl2 : 0 < localPropagationRadius C2 ^ 2 := by positivity
     have h := (le_max_right (max 1 (6 * Cg)) (2 * Cg / localPropagationRadius C2 ^ 2))
     rw [← hCdef, div_le_iff₀ hl2] at h
-    linarith
+    linarith only [h, hl2, hCdef]
   set Lc : ℝ := max (2 * Rad)
     (2 + 16 * Real.sqrt (max 1 (2 * Real.sqrt 3 * (C / 2 + max C (2 * Real.exp 4)))) * max θ 0)
     with hLcdef
@@ -714,14 +716,19 @@ theorem hseedTopGuarded_seq_P6GW {Cg β : ℝ} {Ct : ℝ≥0}
     hRt.eventually_ge_atTop (1 + θ)] with n ha hLθ hLc hRrn hRtn
   intro h1 h2
   have hL1 : 1 ≤ L n := (le_max_right θ 1).trans hLθ
-  have hθL : θ ≤ L n ^ 2 := by nlinarith [le_max_left θ 1]
+  have hθL : θ ≤ L n ^ 2 := by
+    have hθLn : θ ≤ L n := (le_max_left θ 1).trans hLθ
+    calc θ ≤ L n := hθLn
+      _ = L n * 1 := (mul_one _).symm
+      _ ≤ L n * L n := mul_le_mul_of_nonneg_left hL1 (le_trans hθ0.le hθLn)
+      _ = L n ^ 2 := (pow_two _).symm
   have hav : (aSeed n : ℝ) ≤ t n - θ / R n := by
     rw [← hσ n]
     exact ha
-  have hRθ : R n * (θ / R n) = θ := by field_simp [(hRpos n).ne']
+  have hRθ : R n * (θ / R n) = θ := mul_div_cancel₀ θ (hRpos n).ne'
   have hlate : 1 ≤ R n * (t n - θ / R n) := by
     rw [mul_sub, hRθ]
-    linarith
+    linarith only [hRtn, hRθ, hRpos]
   exact pickedBallWindowSeedGuarded_top_P6GW K hgood hC2 hjt htj hσ hyG hRn n (hRpos n) (hsmall n)
     (hclock n) ha₀ (hpin n) h1 h2 hCg hCt hθ0.le (le_of_eq hθ1.symm) hbud hC1 hΛC hρC hRrn
     (le_max_right _ _) hLc (le_max_left _ _) hav hθL hlate
@@ -767,7 +774,12 @@ theorem hgradG_seq_P6GW {Cg β : ℝ} {Ct Cgrad : ℝ≥0}
     hL hsmall hclock hRr ha₀ hpin hCg hCt hCtg Rad, hwin β hβ,
     hL.eventually_ge_atTop (max β 1)] with n hS ha hLn
   have hL1 : 1 ≤ L n := (le_max_right β 1).trans hLn
-  have hβL : β ≤ L n ^ 2 := by nlinarith [le_max_left β 1]
+  have hβL : β ≤ L n ^ 2 := by
+    have hβLn : β ≤ L n := (le_max_left β 1).trans hLn
+    calc β ≤ L n := hβLn
+      _ = L n * 1 := (mul_one _).symm
+      _ ≤ L n * L n := mul_le_mul_of_nonneg_left hL1 (le_trans hβ.le hβLn)
+      _ = L n ^ 2 := (pow_two _).symm
   have hdiv : β / R n ≤ L n ^ 2 / R n := div_le_div_of_nonneg_right hβL (hRpos n).le
   have hv1 : (K n).time (j n).castSucc < σ n := by
     rw [hσ n]
@@ -787,7 +799,7 @@ theorem hgradG_seq_P6GW {Cg β : ℝ} {Ct Cgrad : ℝ≥0}
   have hvL' : (σ n : ℝ) - L n ^ 2 / R n ≤
       t n - β / ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) := by
     rw [← hRn n, ← hσ n]
-    linarith
+    linarith only [hdiv, hβ, hRpos]
   exact pickedBallGrad_guarded_P6GW K hgood hC2 n (j n) (t n) (htj n) h1 h2 (yG n) hav'
     (hσ n).ge hvL' (hS h1 h2)
 
@@ -839,7 +851,12 @@ theorem hderTG_seq_P6GW {Cg β : ℝ} {Ct : ℝ≥0}
     hL hsmall hclock hRr ha₀ hpin hCg hCt hCtg Rad, hwin β hβ,
     hL.eventually_ge_atTop (max β 1)] with n hS ha hLn
   have hL1 : 1 ≤ L n := (le_max_right β 1).trans hLn
-  have hβL : β ≤ L n ^ 2 := by nlinarith [le_max_left β 1]
+  have hβL : β ≤ L n ^ 2 := by
+    have hβLn : β ≤ L n := (le_max_left β 1).trans hLn
+    calc β ≤ L n := hβLn
+      _ = L n * 1 := (mul_one _).symm
+      _ ≤ L n * L n := mul_le_mul_of_nonneg_left hL1 (le_trans hβ.le hβLn)
+      _ = L n ^ 2 := (pow_two _).symm
   have hdiv : β / R n ≤ L n ^ 2 / R n := div_le_div_of_nonneg_right hβL (hRpos n).le
   have hv1 : (K n).time (j n).castSucc < σ n := by
     rw [hσ n]
@@ -859,7 +876,7 @@ theorem hderTG_seq_P6GW {Cg β : ℝ} {Ct : ℝ≥0}
   have hvL' : (σ n : ℝ) - L n ^ 2 / R n ≤
       t n - β / ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) := by
     rw [← hRn n, ← hσ n]
-    linarith
+    linarith only [hdiv, hβ, hRpos]
   exact pickedBallDeriv_guarded_P6GW K hgood n (j n) (t n) (htj n) h1 h2 (yG n) hav'
     (hσ n).ge hvL' (hS h1 h2)
 
@@ -893,7 +910,7 @@ theorem pickedBallTopDataGuarded_P6GW {Cg : ℝ} (K : ℕ → RetainedCoreHistor
   intro Rad
   filter_upwards [hgradPB Rad, hκPB Rad, hL.eventually_ge_atTop (2 * max Rad 0)] with n hg hk hLn
   have hW := pickedBallWitness_top_of_hgood_P6AN3 K hgood hjt htj hσ hyG hRn hRpos n
-    (le_max_right Rad 0) (by linarith)
+    (le_max_right Rad 0) (by linarith only [hLn, le_max_left Rad 0, le_max_right Rad 0])
   have hsub := riemannianBallOf_mono (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n))
     (yG n) (div_le_div_of_nonneg_right (le_max_left Rad 0)
       (Real.sqrt_nonneg (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))))
@@ -1340,7 +1357,7 @@ theorem topAnchorInputs_guarded_P6GW {β : ℝ} (hβ0 : 0 < β) (hβ : β ≤ 1 
   have hCt : (0 : ℝ) < ((Ctime + Ctg + 1 : ℝ≥0) : ℝ) := by positivity
   have hCtg : (Ctg : ℝ) ≤ ((Ctime + Ctg + 1 : ℝ≥0) : ℝ) := by
     push_cast
-    linarith [Ctime.coe_nonneg]
+    linarith only [Ctime.coe_nonneg, Ctg.coe_nonneg]
   refine topAnchorInputsGuarded_of_pickedBall_P6GW hβ hcan hqcan hpar hscale hθcap hphi hpinch hnot
     hT₀ hRt hRlim' hε hκ (Cq := Cg) (qthr := fun n => Cg * R n) (ρnc := ρnc)
     (Ctime := Ctime + Ctg + 1) (fun n => ⟨mul_pos hCg (hR n), le_of_eq (by rw [hRn n])⟩) ?_

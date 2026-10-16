@@ -220,9 +220,11 @@ example
               ((Kh n).event j').incoming.flow.scalar s z ≤
                 C * ((Kh n).event j').incoming.flow.scalar v w)) :
     hgapJ_noJ10_P6JK F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ := by
-  dsimp only [hgapJ_noJ10_P6JK] at hold ⊢
-  repeat (intro x; specialize hold x)
-  obtain ⟨w1, w2, w3, w4, w5, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, -, hrest⟩ := hold
+  intro A e1 ind Ho Tno pTo r hr e2 e3 e4 e5 c hc K Kh Tn pT aSeed haT e6 e7 e8 e9 seedTrace σ y R
+    hsT has L e10 hRpos e11 e12 e13 e14 e15 e16 e17 e18 e19 e20 e21 e22 e23 e24 e25
+  obtain ⟨w1, w2, w3, w4, w5, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, -, hrest⟩ :=
+    hold A e1 ind Tno pTo r hr e2 e3 e4 e5 aSeed haT e6 e7 e8 e9 seedTrace σ y R hsT has L e10
+        hRpos e11 e12 e13 e14 e15 e16 e17 e18 e19 e20 e21 e22 e23 e24 e25
   exact ⟨w1, w2, w3, w4, w5, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, hrest⟩
 
 -- 兼容测试（旧 ⇒ 新投影）：generic 源 P6RerunJointEvent8P6R8B.lean
@@ -418,9 +420,11 @@ example
               ((Kh n).event j').incoming.flow.scalar s z ≤
                 C * ((Kh n).event j').incoming.flow.scalar v w)) :
     hgapJ8_noJ10_P6JK F q η₁ C1₁ C2₁ Ctime₁ ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ := by
-  dsimp only [hgapJ8_noJ10_P6JK] at hold ⊢
-  repeat (intro x; specialize hold x)
-  obtain ⟨w1, w2, w3, w4, w5, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, -, hrest⟩ := hold
+  intro A e1 ind Ho Tno pTo r hr e2 e3 e4 e5 c hc K Kh Tn pT aSeed haT e6 e7 e8 e9 seedTrace σ y R
+    hsT has L e10 hRpos e11 e12 e13 e14 e15 e16 e17 e18 e19 e20 e21 e22 e23 e24 e25
+  obtain ⟨w1, w2, w3, w4, w5, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, -, hrest⟩ :=
+    hold A e1 ind Tno pTo r hr e2 e3 e4 e5 aSeed haT e6 e7 e8 e9 seedTrace σ y R hsT has L e10
+        hRpos e11 e12 e13 e14 e15 e16 e17 e18 e19 e20 e21 e22 e23 e24 e25
   exact ⟨w1, w2, w3, w4, w5, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, hrest⟩
 
 -- 兼容测试（旧 ⇒ 新投影）：generic 源 P6JointFinalContractP6R8B.lean
@@ -675,10 +679,12 @@ example
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n)))) :
     hgapJF_noJ10_P6JK F q ε C1 C2 Ctime T₀ Qt := by
-  dsimp only [hgapJF_noJ10_P6JK] at hold ⊢
-  repeat (intro x; specialize hold x)
+  intro A e1 ind Ho Tno pTo r hr e2 e3 e4 e5 c hc K Kh Tn pT aSeed haT e6 e7 e8 e9 seedTrace σ y R
+    hsT has L e10 hRpos e11 e12 e13 e14 e15 e16 e17 e18 e19 e20 e21 e22 e23 e24 e25
   obtain ⟨w1, w2, w3, w4, w5, w6, w7, w8, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13,
-    h14, h15, -, hrest⟩ := hold
+    h14, h15, -, hrest⟩ :=
+    hold A e1 ind Tno pTo r hr e2 e3 e4 e5 aSeed haT e6 e7 e8 e9 seedTrace σ y R hsT has L e10
+        hRpos e11 e12 e13 e14 e15 e16 e17 e18 e19 e20 e21 e22 e23 e24 e25
   exact ⟨w1, w2, w3, w4, w5, w6, w7, w8, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13,
     h14, h15, hrest⟩
 
@@ -934,10 +940,12 @@ example
                     ((Kh n).activeStage_mono (hsT n))) (y n) +
                 ENNReal.ofReal (L n / Real.sqrt (R n)))) :
     hgapJF8_noJ10_P6JK F q η₁ C1₁ C2₁ Ctime₁ ε C1 C2 Ctime T₀ Qt := by
-  dsimp only [hgapJF8_noJ10_P6JK] at hold ⊢
-  repeat (intro x; specialize hold x)
+  intro A e1 ind Ho Tno pTo r hr e2 e3 e4 e5 c hc K Kh Tn pT aSeed haT e6 e7 e8 e9 seedTrace σ y R
+    hsT has L e10 hRpos e11 e12 e13 e14 e15 e16 e17 e18 e19 e20 e21 e22 e23 e24 e25
   obtain ⟨w1, w2, w3, w4, w5, w6, w7, w8, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13,
-    h14, h15, -, hrest⟩ := hold
+    h14, h15, -, hrest⟩ :=
+    hold A e1 ind Tno pTo r hr e2 e3 e4 e5 aSeed haT e6 e7 e8 e9 seedTrace σ y R hsT has L e10
+        hRpos e11 e12 e13 e14 e15 e16 e17 e18 e19 e20 e21 e22 e23 e24 e25
   exact ⟨w1, w2, w3, w4, w5, w6, w7, w8, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13,
     h14, h15, hrest⟩
 
@@ -1140,9 +1148,11 @@ example
       (p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε))
       (p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε)).toNNReal
       ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ := by
-  dsimp only [hgapJ8_noJ10_P6JK] at hold ⊢
-  repeat (intro x; specialize hold x)
-  obtain ⟨w1, w2, w3, w4, w5, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, -, hrest⟩ := hold
+  intro A e1 ind Ho Tno pTo r hr e2 e3 e4 e5 c hc K Kh Tn pT aSeed haT e6 e7 e8 e9 seedTrace σ y R
+    hsT has L e10 hRpos e11 e12 e13 e14 e15 e16 e17 e18 e19 e20 e21 e22 e23 e24 e25
+  obtain ⟨w1, w2, w3, w4, w5, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, -, hrest⟩ :=
+    hold A e1 ind Tno pTo r hr e2 e3 e4 e5 aSeed haT e6 e7 e8 e9 seedTrace σ y R hsT has L e10
+        hRpos e11 e12 e13 e14 e15 e16 e17 e18 e19 e20 e21 e22 e23 e24 e25
   exact ⟨w1, w2, w3, w4, w5, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, hrest⟩
 
 -- 兼容测试（旧 ⇒ 新投影）：HP3 实例 P6HrestJointPrefixTopP6HP3.lean:240
@@ -1397,10 +1407,12 @@ example
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n)))) :
     hgapJF_noJ10_P6JK F q ε C1 C2 Ctime T₀ Qt := by
-  dsimp only [hgapJF_noJ10_P6JK] at hold ⊢
-  repeat (intro x; specialize hold x)
+  intro A e1 ind Ho Tno pTo r hr e2 e3 e4 e5 c hc K Kh Tn pT aSeed haT e6 e7 e8 e9 seedTrace σ y R
+    hsT has L e10 hRpos e11 e12 e13 e14 e15 e16 e17 e18 e19 e20 e21 e22 e23 e24 e25
   obtain ⟨w1, w2, w3, w4, w5, w6, w7, w8, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13,
-    h14, h15, -, hrest⟩ := hold
+    h14, h15, -, hrest⟩ :=
+    hold A e1 ind Tno pTo r hr e2 e3 e4 e5 aSeed haT e6 e7 e8 e9 seedTrace σ y R hsT has L e10
+        hRpos e11 e12 e13 e14 e15 e16 e17 e18 e19 e20 e21 e22 e23 e24 e25
   exact ⟨w1, w2, w3, w4, w5, w6, w7, w8, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13,
     h14, h15, hrest⟩
 
@@ -1663,10 +1675,12 @@ example
       (p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε))
       (p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε)).toNNReal
       ε C1 C2 Ctime T₀ Qt := by
-  dsimp only [hgapJF8_noJ10_P6JK] at hold ⊢
-  repeat (intro x; specialize hold x)
+  intro A e1 ind Ho Tno pTo r hr e2 e3 e4 e5 c hc K Kh Tn pT aSeed haT e6 e7 e8 e9 seedTrace σ y R
+    hsT has L e10 hRpos e11 e12 e13 e14 e15 e16 e17 e18 e19 e20 e21 e22 e23 e24 e25
   obtain ⟨w1, w2, w3, w4, w5, w6, w7, w8, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13,
-    h14, h15, -, hrest⟩ := hold
+    h14, h15, -, hrest⟩ :=
+    hold A e1 ind Tno pTo r hr e2 e3 e4 e5 aSeed haT e6 e7 e8 e9 seedTrace σ y R hsT has L e10
+        hRpos e11 e12 e13 e14 e15 e16 e17 e18 e19 e20 e21 e22 e23 e24 e25
   exact ⟨w1, w2, w3, w4, w5, w6, w7, w8, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13,
     h14, h15, hrest⟩
 

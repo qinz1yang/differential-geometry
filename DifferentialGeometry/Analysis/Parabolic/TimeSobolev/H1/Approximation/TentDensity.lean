@@ -30,7 +30,7 @@ theorem exists_tent_c1 {T c : ℝ} (hc : 0 < c) (hcT : c < T) (z : X) :
           (𝓝 (timeH1.tent T c z).deriv) := by
   classical
   let u : timeH1 X T := timeH1.tent T c z
-  let uL := timeH1.slice u 0 c (by positivity) hcT.le
+  let uL := timeH1.slice u 0 c le_rfl hcT.le
   let uR : timeH1 X (T - c) := timeH1.slice u c T hc.le le_rfl
   obtain ⟨wL, fL, hfL, hLf, hL0, hLc, hLg0, hLgc, hwL, hwLd⟩ :=
     exists_flat_dense (by simpa only [sub_zero] using hc) uL
@@ -38,14 +38,14 @@ theorem exists_tent_c1 {T c : ℝ} (hc : 0 < c) (hcT : c < T) (z : X) :
     exists_flat_dense (sub_pos.mpr hcT) uR
   have huL0 : uL.toFun 0 = 0 := by
     dsimp only [uL]
-    rw [timeH1.slice_toFun u 0 c (by positivity) hcT.le
+    rw [timeH1.slice_toFun u 0 c le_rfl hcT.le
       (show (0 : ℝ) ∈ Icc (0 : ℝ) (c - 0) by constructor <;> simp [hc.le])]
     simp only [zero_add, u, timeH1.tent_initial, timeH1.toFun_zero]
   have huLc : uL.toFun (c - 0) = z := by
     dsimp only [uL]
-    rw [timeH1.slice_toFun u 0 c (by positivity) hcT.le
+    rw [timeH1.slice_toFun u 0 c le_rfl hcT.le
       (show c - 0 ∈ Icc (0 : ℝ) (c - 0) by constructor <;> simp [hc.le])]
-    have harg : (0 : ℝ) + (c - 0) = c := by ring
+    have harg : (0 : ℝ) + (c - 0) = c := by rw [zero_add, sub_zero]
     rw [harg]
     exact timeH1.tent_node z hc hcT
   have huR0 : uR.toFun 0 = z := by
@@ -57,7 +57,7 @@ theorem exists_tent_c1 {T c : ℝ} (hc : 0 < c) (hcT : c < T) (z : X) :
     rw [timeH1.slice_toFun u c T hc.le le_rfl
       (show T - c ∈ Icc (0 : ℝ) (T - c) by
         constructor <;> simp [sub_nonneg.mpr hcT.le])]
-    have harg : c + (T - c) = T := by ring
+    have harg : c + (T - c) = T := by rw [add_comm, sub_add_cancel]
     rw [harg]
     exact timeH1.tent_end z hc hcT
   have hL0' : ∀ n, fL n 0 = 0 := fun n => (hL0 n).trans huL0
@@ -66,45 +66,43 @@ theorem exists_tent_c1 {T c : ℝ} (hc : 0 < c) (hcT : c < T) (z : X) :
     simpa only [sub_zero] using (hLc n).trans huLc
   have hR0' : ∀ n, fR n 0 = z := fun n => (hR0 n).trans huR0
   have hRT' : ∀ n, fR n (T - c) = 0 := fun n => (hRT n).trans huRT
-  have hLgc' : ∀ n, fL n =ᶠ[𝓝 c] fun _ => z := by
-    intro n
+  have hLgc' : ∀ n, fL n =ᶠ[𝓝 c] fun _ => z := fun n => by
     simpa only [sub_zero] using
       (hLgc n).trans (Eventually.of_forall fun _ => huLc)
   have hRg0' : ∀ n, fR n =ᶠ[𝓝 (0 : ℝ)] fun _ => z := fun n =>
     (hRg0 n).trans (Eventually.of_forall fun _ => huR0)
   let f : ℕ → ℝ → X := fun n t =>
     Set.piecewise (Iic c) (fL n) (fun s => fR n (s - c)) t
+  have hf_eq_left : ∀ n t, t ≤ c → f n t = fL n t := by
+    intro n t ht
+    simp only [f, Set.piecewise, ite_eq_left (mem_Iic.mpr ht)]
+  have hf_eq_right : ∀ n t, c < t → f n t = fR n (t - c) := by
+    intro n t ht
+    simp only [f, Set.piecewise, ite_eq_right (show t ∉ Iic c from not_le.mpr ht)]
   have hshift : Tendsto (fun t : ℝ => t - c) (𝓝 c) (𝓝 0) := by
     have h : Tendsto (fun t : ℝ => t - c) (𝓝 c) (𝓝 (c - c)) :=
       (tendsto_id.sub_const c)
     simpa only [sub_self] using h
   have hRshift : ∀ n, (fun t => fR n (t - c)) =ᶠ[𝓝 c] fun _ => z :=
     fun n => (hRg0' n).comp_tendsto hshift
-  have hfgerm : ∀ n, f n =ᶠ[𝓝 c] fun _ => z := by
-    intro n
+  have hfgerm : ∀ n, f n =ᶠ[𝓝 c] fun _ => z := fun n => by
     filter_upwards [hLgc' n, hRshift n] with t hlt hrt
     by_cases htc : t ≤ c
-    · simpa only [f, Set.piecewise, ite_eq_left (mem_Iic.mpr htc)] using hlt
-    · have hnot : t ∉ Iic c := by simpa only [mem_Iic] using htc
-      simpa only [f, Set.piecewise, ite_eq_right hnot] using hrt
-  have hf_left : ∀ n, ContDiffOn ℝ 1 (f n) (Icc (0 : ℝ) c) := by
-    intro n
+    · exact (hf_eq_left n t htc).trans hlt
+    · exact (hf_eq_right n t (not_le.mp htc)).trans hrt
+  have hf_left : ∀ n, ContDiffOn ℝ 1 (f n) (Icc (0 : ℝ) c) := fun n => by
     apply (hfL n).contDiffOn.congr
     intro t ht
-    simp only [f, Set.piecewise, ite_eq_left (mem_Iic.mpr ht.2)]
-  have hf_right : ∀ n, ContDiffOn ℝ 1 (f n) (Icc c T) := by
-    intro n
+    exact hf_eq_left n t ht.2
+  have hf_right : ∀ n, ContDiffOn ℝ 1 (f n) (Icc c T) := fun n => by
     have hcomp : ContDiff ℝ 1 (fun t : ℝ => fR n (t - c)) :=
       (hfR n).comp (contDiff_id.sub contDiff_const)
     apply hcomp.contDiffOn.congr
     intro t ht
     rcases ht.1.eq_or_lt with rfl | hct
-    · simp only [f, Set.piecewise, ite_eq_left (mem_Iic.mpr le_rfl), sub_self,
-        hLc' n, hR0' n]
-    · simp only [f, Set.piecewise,
-        ite_eq_right (show t ∉ Iic c from not_le.mpr hct)]
-  have hfC1 : ∀ n, ContDiffOn ℝ 1 (f n) (Icc (0 : ℝ) T) := by
-    intro n
+    · rw [hf_eq_left n c le_rfl, hLc' n, sub_self, hR0' n]
+    · exact hf_eq_right n t hct
+  have hfC1 : ∀ n, ContDiffOn ℝ 1 (f n) (Icc (0 : ℝ) T) := fun n => by
     apply contDiffOn_Icc_join hc hcT (hf_left n) (hf_right n)
     have hzero : HasDerivAt (f n) 0 c :=
       (hasDerivAt_const (x := c) z).congr_of_eventuallyEq (hfgerm n)
@@ -118,64 +116,54 @@ theorem exists_tent_c1 {T c : ℝ} (hc : 0 < c) (hcT : c < T) (z : X) :
     timeH1.ofContDiffOn (hc.le.trans hcT.le) (f n) (hfC1 n)
   have hvf : ∀ n, EqOn (v n).toFun (f n) (Icc (0 : ℝ) T) := fun n =>
     timeH1.toFun_ofContDiffOn (hc.le.trans hcT.le) (f n) (hfC1 n)
-  have hf0 : ∀ n, f n 0 = 0 := by
-    intro n
-    simp only [f, Set.piecewise, ite_eq_left (mem_Iic.mpr hc.le), hL0' n]
-  have hfc : ∀ n, f n c = z := by
-    intro n
-    simp only [f, Set.piecewise, ite_eq_left (mem_Iic.mpr le_rfl), hLc' n]
-  have hfT : ∀ n, f n T = 0 := by
-    intro n
-    simp only [f, Set.piecewise,
-      ite_eq_right (show T ∉ Iic c from not_le.mpr hcT), hRT' n]
-  have hdf_left : ∀ n t, t ≤ c → _root_.deriv (f n) t = _root_.deriv (fL n) t := by
-    intro n t htc
+  have hf0 : ∀ n, f n 0 = 0 := fun n => by rw [hf_eq_left n 0 hc.le, hL0' n]
+  have hfc : ∀ n, f n c = z := fun n => by rw [hf_eq_left n c le_rfl, hLc' n]
+  have hfT : ∀ n, f n T = 0 := fun n => by rw [hf_eq_right n T hcT, hRT' n]
+  have hdf_left : ∀ n t, t ≤ c → _root_.deriv (f n) t = _root_.deriv (fL n) t :=
+    fun n t htc => by
     by_cases hlt : t < c
     · apply EventuallyEq.deriv_eq
       filter_upwards [Iio_mem_nhds hlt] with s hs
-      have hsc : s < c := by simpa only [mem_Iio] using hs
-      simp only [f, Set.piecewise, ite_eq_left (mem_Iic.mpr hsc.le)]
+      have hsc : s < c := hs
+      exact hf_eq_left n s hsc.le
     · have htc' : t = c := le_antisymm htc (le_of_not_gt hlt)
       subst t
       exact EventuallyEq.deriv_eq ((hfgerm n).trans (hLgc' n).symm)
   have hdf_right : ∀ n t, c ≤ t →
-      _root_.deriv (f n) t = _root_.deriv (fun s => fR n (s - c)) t := by
-    intro n t hct
+      _root_.deriv (f n) t = _root_.deriv (fun s => fR n (s - c)) t :=
+    fun n t hct => by
     rcases hct.eq_or_lt with rfl | hlt
     · exact EventuallyEq.deriv_eq ((hfgerm n).trans (hRshift n).symm)
     · apply EventuallyEq.deriv_eq
       filter_upwards [Ioi_mem_nhds hlt] with s hs
-      have hcs : c < s := by simpa only [mem_Ioi] using hs
-      have hnot : s ∉ Iic c := by simpa only [mem_Iic] using (not_le.mpr hcs)
-      simp only [f, Set.piecewise, ite_eq_right hnot]
+      have hcs : c < s := hs
+      exact hf_eq_right n s hcs
   have hder_comp : ∀ n t, _root_.deriv (fun s => fR n (s - c)) t =
-      _root_.deriv (fR n) (t - c) := by
-    intro n t
-    have hsub : HasDerivAt (fun s : ℝ => s - c) 1 t :=
-      hasDerivAt_id t |>.sub_const c
-    exact (((hfR n).differentiable (by norm_num) (t - c)).hasFDerivAt
-      |>.comp_hasDerivAt t hsub).deriv
+      _root_.deriv (fR n) (t - c) := fun n t =>
+    (((hfR n).differentiable (by norm_num) (t - c)).hasFDerivAt
+      |>.comp_hasDerivAt t (hasDerivAt_id t |>.sub_const c)).deriv
+  have hutL : (timeH1.tent T c z).deriv =ᵐ[volume.restrict (Icc (0 : ℝ) c)]
+      fun _ => c⁻¹ • z :=
+    by simpa only [restrict_Ioo_eq_restrict_Icc] using timeH1.tent_deriv_left z hcT
+  have hutR : (timeH1.tent T c z).deriv =ᵐ[volume.restrict (Icc c T)]
+      fun _ => -(T - c)⁻¹ • z :=
+    by simpa only [restrict_Ioo_eq_restrict_Icc] using timeH1.tent_deriv_right (T := T) z hc
   have huLder : uL.deriv =ᵐ[timeMeasure (c - 0)] fun _ => c⁻¹ • z := by
-    have hs := timeH1.slice_deriv u 0 c (by positivity) hcT.le
-    have ht := timeH1.tent_deriv_left z hcT
-    rw [restrict_Ioo_eq_restrict_Icc] at ht
-    have ht' : u.deriv =ᵐ[timeMeasure (c - 0)] fun _ => c⁻¹ • z := by
-      simpa only [u, sub_zero, timeMeasure] using ht
-    filter_upwards [hs, ht'] with t hst htt
+    have hs := timeH1.slice_deriv u 0 c le_rfl hcT.le
+    filter_upwards [hs, show u.deriv =ᵐ[timeMeasure (c - 0)] fun _ => c⁻¹ • z from
+      by simpa only [u, sub_zero, timeMeasure] using hutL] with t hst htt
     rw [hst]
     simpa only [zero_add] using htt
   have huRder : uR.deriv =ᵐ[timeMeasure (T - c)]
       fun _ => -(T - c)⁻¹ • z := by
     have hs := timeH1.slice_deriv u c T hc.le le_rfl
-    have ht := timeH1.tent_deriv_right (T := T) z hc
-    rw [restrict_Ioo_eq_restrict_Icc] at ht
     have hmp : MeasurePreserving (fun t : ℝ => t + c) (timeMeasure (T - c))
         (volume.restrict (Icc c T)) := by
       have h := (measurePreserving_add_right volume c).restrict_image_emb
         (Homeomorph.addRight c).isClosedEmbedding.measurableEmbedding
         (Icc (0 : ℝ) (T - c))
       simpa only [timeMeasure, image_add_const_Icc, zero_add, sub_add_cancel] using h
-    have ht' := hmp.quasiMeasurePreserving.ae_eq_comp ht
+    have ht' := hmp.quasiMeasurePreserving.ae_eq_comp hutR
     filter_upwards [hs, ht'] with t hst htt
     rw [hst]
     simpa only [Function.comp_apply, u, add_comm] using htt
@@ -186,8 +174,7 @@ theorem exists_tent_c1 {T c : ℝ} (hc : 0 < c) (hcT : c < T) (z : X) :
   have hwRrep : ∀ n, wR n |>.deriv =ᵐ[timeMeasure (T - c)] _root_.deriv (fR n) :=
     fun n => deriv_ae_of_eqOn (sub_pos.mpr hcT) (wR n) (fR n) (hfR n) (hRf n)
   have hLsq : ∀ n, ‖(wL n).deriv - uL.deriv‖ ^ 2 =
-      ∫ t in (0 : ℝ)..c, ‖_root_.deriv (fL n) t - c⁻¹ • z‖ ^ 2 := by
-    intro n
+      ∫ t in (0 : ℝ)..c, ‖_root_.deriv (fL n) t - c⁻¹ • z‖ ^ 2 := fun n => by
     conv_rhs => rw [← sub_zero c]
     rw [norm_sq_eq_integral]
     rw [integral_Icc_eq_integral_Ioc,
@@ -209,8 +196,7 @@ theorem exists_tent_c1 {T c : ℝ} (hc : 0 < c) (hcT : c < T) (z : X) :
     exact ht
   have hRsq : ∀ n, ‖(wR n).deriv - uR.deriv‖ ^ 2 =
       ∫ t in (0 : ℝ)..(T - c),
-        ‖_root_.deriv (fR n) t - (-(T - c)⁻¹ • z)‖ ^ 2 := by
-    intro n
+        ‖_root_.deriv (fR n) t - (-(T - c)⁻¹ • z)‖ ^ 2 := fun n => by
     rw [norm_sq_eq_integral, integral_Icc_eq_integral_Ioc,
       ← intervalIntegral.integral_of_le (sub_nonneg.mpr hcT.le)]
     apply intervalIntegral.integral_congr_ae_restrict
@@ -228,14 +214,9 @@ theorem exists_tent_c1 {T c : ℝ} (hc : 0 < c) (hcT : c < T) (z : X) :
     exact ht
   have hvsq : ∀ n, ‖(v n).deriv - u.deriv‖ ^ 2 =
       ‖(wL n).deriv - uL.deriv‖ ^ 2 +
-        ‖(wR n).deriv - uR.deriv‖ ^ 2 := by
-    intro n
+        ‖(wR n).deriv - uR.deriv‖ ^ 2 := fun n => by
     have hvder := timeH1.deriv_ofContDiffOn (hc.le.trans hcT.le) (f n) (hfC1 n)
     have hsub := Lp.coeFn_sub (v n).deriv u.deriv
-    have hutL := timeH1.tent_deriv_left z hcT
-    rw [restrict_Ioo_eq_restrict_Icc] at hutL
-    have hutR := timeH1.tent_deriv_right (T := T) z hc
-    rw [restrict_Ioo_eq_restrict_Icc] at hutR
     have hutL' : u.deriv =ᵐ[volume.restrict (uIoc (0 : ℝ) c)]
         fun _ => c⁻¹ • z := by
       simpa only [u, uIoc_of_le hc.le, restrict_Ioc_eq_restrict_Icc] using hutL
@@ -257,21 +238,19 @@ theorem exists_tent_c1 {T c : ℝ} (hc : 0 < c) (hcT : c < T) (z : X) :
             (Icc_subset_Icc hc.le le_rfl))), hLsq n, hRsq n]
     congr 1
     · apply intervalIntegral.integral_congr_ae_restrict
-      have hle : volume.restrict (uIoc (0 : ℝ) c) ≤ timeMeasure T := by
-        rw [uIoc_of_le hc.le, restrict_Ioc_eq_restrict_Icc]
-        unfold timeMeasure
-        exact Measure.restrict_mono (Icc_subset_Icc le_rfl hcT.le) le_rfl
+      have hle : volume.restrict (uIoc (0 : ℝ) c) ≤ timeMeasure T :=
+        by simpa only [uIoc_of_le hc.le, restrict_Ioc_eq_restrict_Icc, timeMeasure]
+          using Measure.restrict_mono (Icc_subset_Icc le_rfl hcT.le) le_rfl
       filter_upwards [hsub.filter_mono (ae_mono hle),
         hvder.filter_mono (ae_mono hle), hutL',
         ae_restrict_mem measurableSet_uIoc]
         with t hst hvt hut ht
       have ht' : t ∈ Ioc (0 : ℝ) c := by
         simpa only [uIoc_of_le hc.le] using ht
-      have hvt' : (v n).deriv t = _root_.deriv (f n) t := by
-        simpa only [v] using hvt
       rw [hst]
       change ‖(v n).deriv t - u.deriv t‖ ^ 2 = _
-      rw [hvt', hut, hdf_left n t ht'.2]
+      rw [show (v n).deriv t = _root_.deriv (f n) t from by simpa only [v] using hvt,
+        hut, hdf_left n t ht'.2]
     · have hraw : (∫ t in c..T, ‖_root_.deriv (f n) t -
           (-(T - c)⁻¹ • z)‖ ^ 2) =
           ∫ t in c..T, ‖_root_.deriv (fR n) (t - c) -
@@ -281,10 +260,9 @@ theorem exists_tent_c1 {T c : ℝ} (hc : 0 < c) (hcT : c < T) (z : X) :
         have ht' : t ∈ Ioc c T := by
           simpa only [uIoc_of_le hcT.le] using ht
         rw [hdf_right n t ht'.1.le, hder_comp]
-      have hle : volume.restrict (uIoc c T) ≤ timeMeasure T := by
-        rw [uIoc_of_le hcT.le, restrict_Ioc_eq_restrict_Icc]
-        unfold timeMeasure
-        exact Measure.restrict_mono (Icc_subset_Icc hc.le le_rfl) le_rfl
+      have hle : volume.restrict (uIoc c T) ≤ timeMeasure T :=
+        by simpa only [uIoc_of_le hcT.le, restrict_Ioc_eq_restrict_Icc, timeMeasure]
+          using Measure.restrict_mono (Icc_subset_Icc hc.le le_rfl) le_rfl
       calc
         (∫ t in c..T, ‖((v n).deriv - u.deriv) t‖ ^ 2) =
             ∫ t in c..T, ‖_root_.deriv (f n) t -
@@ -293,11 +271,10 @@ theorem exists_tent_c1 {T c : ℝ} (hc : 0 < c) (hcT : c < T) (z : X) :
           filter_upwards [hsub.filter_mono (ae_mono hle),
             hvder.filter_mono (ae_mono hle), hutR']
             with t hst hvt hut
-          have hvt' : (v n).deriv t = _root_.deriv (f n) t := by
-            simpa only [v] using hvt
           rw [hst]
           change ‖(v n).deriv t - u.deriv t‖ ^ 2 = _
-          rw [hvt', hut]
+          rw [show (v n).deriv t = _root_.deriv (f n) t from by simpa only [v] using hvt,
+            hut]
         _ = ∫ t in c..T, ‖_root_.deriv (fR n) (t - c) -
               (-(T - c)⁻¹ • z)‖ ^ 2 := hraw
         _ = ∫ t in (0 : ℝ)..(T - c),
@@ -316,25 +293,20 @@ theorem exists_tent_c1 {T c : ℝ} (hc : 0 < c) (hcT : c < T) (z : X) :
       have hsum := hLnorm.pow 2 |>.add (hRnorm.pow 2)
       norm_num at hsum
       simpa only [hvsq] using hsum
-    have hsqrt := hsq.sqrt
-    simpa only [Real.sqrt_sq_eq_abs, abs_norm, Real.sqrt_zero] using hsqrt
-  have hvinit : ∀ n, (v n).initial = u.initial := by
-    intro n
+    simpa only [Real.sqrt_sq_eq_abs, abs_norm, Real.sqrt_zero] using hsq.sqrt
+  have hvinit : ∀ n, (v n).initial = u.initial := fun n => by
     simp only [v, timeH1.ofContDiffOn, timeH1.initial_mk, hf0 n, u,
       timeH1.tent_initial]
   have hv : Tendsto v atTop (𝓝 u) := by
     rw [tendsto_iff_norm_sub_tendsto_zero]
-    have hnormD : Tendsto (fun n => ‖(v n).deriv - u.deriv‖) atTop (𝓝 0) :=
-      tendsto_iff_norm_sub_tendsto_zero.mp hvD
-    have hnorm : ∀ n, ‖v n - u‖ = ‖(v n).deriv - u.deriv‖ := by
-      intro n
+    have hnorm : ∀ n, ‖v n - u‖ = ‖(v n).deriv - u.deriv‖ := fun n => by
       have hsquare := timeH1.norm_sq_eq (v n - u)
       change ‖v n - u‖ ^ 2 = ‖(v n).initial - u.initial‖ ^ 2 +
         ‖(v n).deriv - u.deriv‖ ^ 2 at hsquare
       rw [hvinit n, sub_self, norm_zero] at hsquare
       norm_num at hsquare
       nlinarith [norm_nonneg (v n - u), norm_nonneg ((v n).deriv - u.deriv)]
-    simpa only [hnorm] using hnormD
+    simpa only [hnorm] using (tendsto_iff_norm_sub_tendsto_zero.mp hvD)
   simpa only [u] using ⟨v, f, hfC1, hvf, hf0, hfc, hfT, hv, hvD⟩
 
 end Hilbert

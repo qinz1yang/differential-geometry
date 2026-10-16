@@ -15,16 +15,20 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 open Classical in
 private theorem centroid_pair_eq_combo (a b : E) (hab : a ≠ b) :
     ({a, b} : Finset E).centroid ℝ id = (1 / 2 : ℝ) • a + (1 / 2 : ℝ) • b := by
-  rw [centroid_eq_sum _ (by simp)]
-  norm_num [hab]
+  rw [centroid_eq_sum _ (by simp), Finset.sum_insert (by simp [hab]), Finset.sum_singleton,
+    Finset.card_insert_of_notMem (by simp [hab]), Finset.card_singleton]
+  norm_num
 
 open Classical in
 private theorem centroid_triple_eq_combo (a b c : E)
     (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) :
     ({a, b, c} : Finset E).centroid ℝ id =
       (1 / 3 : ℝ) • a + (1 / 3 : ℝ) • b + (1 / 3 : ℝ) • c := by
-  rw [centroid_eq_sum _ (by simp)]
-  norm_num [hab, hac, hbc, add_assoc]
+  rw [centroid_eq_sum _ (by simp), Finset.sum_insert (by simp [hab, hac]),
+    Finset.sum_insert (by simp [hbc]), Finset.sum_singleton,
+    Finset.card_insert_of_notMem (by simp [hab, hac]),
+    Finset.card_insert_of_notMem (by simp [hbc]), Finset.card_singleton]
+  norm_num [add_assoc]
 
 open Classical in
 theorem exists_mem_derivedNeighborhood_not_mem_relativeDerivedNeighborhood
@@ -41,8 +45,10 @@ theorem exists_mem_derivedNeighborhood_not_mem_relativeDerivedNeighborhood
   let R := relativeBarycentricSubdivision hA
   have hgA : g ∉ A.space := notMem_space_of_notMem_faces hA hs hsA
     (centroid_mem_openSimplex_of_mem_faces K s hs)
-  have haA : a ∈ A.space := A.subset_space habA (by simp)
-  have hbA : b ∈ A.space := A.subset_space habA (by simp)
+  have haA : a ∈ A.space := A.subset_space habA
+    (by simp only [Finset.mem_coe, Finset.mem_insert, Finset.mem_singleton, true_or])
+  have hbA : b ∈ A.space := A.subset_space habA
+    (by simp only [Finset.mem_coe, Finset.mem_insert, Finset.mem_singleton, or_true])
   have hag : a ≠ g := fun heq => hgA (heq ▸ haA)
   have hbg : b ≠ g := fun heq => hgA (heq ▸ hbA)
   have hcA : c ∈ A.space := A.convexHull_subset_space habA
@@ -66,12 +72,16 @@ theorem exists_mem_derivedNeighborhood_not_mem_relativeDerivedNeighborhood
         rcases hv with rfl | rfl
         · exact subset_convexHull ℝ _ has
         · exact subset_convexHull ℝ _ hbs
-    · simp [r, g]
-  have hgr : g ∈ r := by simp [r]
+    · simp only [r, g, Finset.image_singleton, Finset.union_singleton, Finset.insert_comm]
+      ext v
+      simp only [Finset.mem_insert, Finset.mem_singleton]
+      tauto
+  have hgr : g ∈ r := by simp only [r, Finset.mem_insert, Finset.mem_singleton, or_true]
   have hgR : {g} ∈ R.faces :=
     R.down_closed hr (Finset.singleton_subset_iff.mpr hgr) (Finset.singleton_nonempty g)
   have hrA : r ∉ A.faces := fun hrA => hgA (A.subset_space hrA hgr)
-  have hgAf : {g} ∉ A.faces := fun hgAf => hgA (A.subset_space hgAf (by simp))
+  have hgAf : {g} ∉ A.faces := fun hgAf =>
+    hgA (A.subset_space hgAf (by simp only [Finset.mem_coe, Finset.mem_singleton]))
   have hflagR : IsFlag R {{g}, r} := by
     refine ⟨?_, ?_⟩
     · intro t ht
@@ -103,7 +113,9 @@ theorem exists_mem_derivedNeighborhood_not_mem_relativeDerivedNeighborhood
     have heqr : r = {g} := injOn_faces_of_mem_openSimplex R
       (centroid_mem_openSimplex_of_mem_faces R) hr hgR
       (by simpa only [Finset.centroid_singleton, id_eq, h] using heq)
-    have hcard : r.card = 3 := by simp [r, hab, hag, hbg]
+    have hcard : r.card = 3 := by
+      norm_num [r, Finset.card_insert_of_notMem, Finset.card_singleton, Finset.mem_insert,
+        Finset.mem_singleton, hab, hag, hbg]
     rw [heqr] at hcard
     norm_num at hcard
   have hcombo : (3 / 4 : ℝ) • h + (1 / 4 : ℝ) • g = x := by
@@ -112,6 +124,7 @@ theorem exists_mem_derivedNeighborhood_not_mem_relativeDerivedNeighborhood
       centroid_pair_eq_combo c g hcg]
     dsimp [c]
     rw [centroid_pair_eq_combo a b hab]
+    simp only [smul_add, smul_smul]
     module
   have hxopen : x ∈ openSimplex ({h, g} : Finset E) := by
     refine ⟨fun v => if v = h then (3 / 4 : ℝ) else 1 / 4, ?_, ?_, ?_⟩

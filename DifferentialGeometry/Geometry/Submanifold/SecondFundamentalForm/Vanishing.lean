@@ -30,17 +30,14 @@ theorem secondFundamentalFormAmbientAt_eq_zero_of_along_curves
     have hz := hc γ 0 hγ
     rw [← secondFundamentalFormAmbientAt_diagonal_along_curve g₁ g₂ hf γ hγ 0] at hz
     exact heq.symm.trans hz
-  apply ContinuousLinearMap.ext
-  intro u
-  apply ContinuousLinearMap.ext
-  intro v
+  refine ContinuousLinearMap.ext fun u => ContinuousLinearMap.ext fun v => ?_
   have hsum := hdiag (u + v)
   simp only [map_add, add_apply, hdiag u, hdiag v, zero_add, add_zero] at hsum
   rw [secondFundamentalFormAmbientAt_symmetric g₁ g₂
     (hf.contMDiffAt.of_le (by decide : (2 : ℕ∞ω) ≤ ∞)) v u] at hsum
-  have htwo : (2 : ℝ) • secondFundamentalFormAmbientAt g₁ g₂ f x u v = 0 := by
-    simpa only [two_smul] using hsum
-  exact (smul_eq_zero.mp htwo).resolve_left (by norm_num)
+  exact (smul_eq_zero.mp (by
+    change (2 : ℝ) • secondFundamentalFormAmbientAt g₁ g₂ f x u v = 0
+    simpa only [two_smul] using hsum)).resolve_left (by norm_num)
 
 theorem hasVanishingSecondFundamentalFormAlongCurves_iff
     {g₁ : SmoothRiemannianMetric I₁ M₁} {g₂ : SmoothRiemannianMetric I₂ M₂}

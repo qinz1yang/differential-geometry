@@ -72,13 +72,11 @@ theorem exists_doubleCoverReduction_boundary_crossing_of_not_isPLSphere
   classical
   obtain ⟨N, T, R, hbaseT, hproperT, hnormalize⟩ :=
     S.exists_doubleCoverReduction_boundary_crossing_in_chart_of_not_isPLSphere hproper hbase hnot
-  refine ⟨N, T, R, hbaseT, hproperT, fun D => ?_⟩
-  intro K
+  refine ⟨N, T, R, hbaseT, hproperT, ?_⟩
+  intro D K
   let _ : Finite K.faces := S.manifoldComplex_faces_finite.to_subtype
   let _ := combinatorialChartedSpace (double 3 K)
     (isCombinatorialManifold_double_succ_succ K S.isManifold)
-  let ι := simplicialMap K (glueEmbed₂ (PiecewiseLinear.boundaryComplex 3 K) id)
-  let C := ((↑) : (double 3 K).space → E × E × ℝ) ⁻¹' (ι '' K.space)
   obtain ⟨G, γ, q, hdom, hγ, hGeq, hmap, hGproper, hloc, hcard, havoid, hcharts⟩ := hnormalize D
   refine ⟨G, γ, q, hdom, hγ, hGeq, hmap, hGproper, hloc, hcard, havoid, ?_⟩
   intro y hy

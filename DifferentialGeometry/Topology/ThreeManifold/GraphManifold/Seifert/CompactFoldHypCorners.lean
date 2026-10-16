@@ -115,11 +115,11 @@ theorem exists_hasDerivAt_hypInnerRadial {p : ℕ} (hp : 1 ≤ p) {a b τ ϖ : �
     linarith [hc1.1]
   have h2 : 0 < (p : ℝ) * ϖ ^ (p - 1) / 2 := by positivity
   have h3 : 0 < compactProfileSlope * ((1 - τ ^ 2) / (1 - ϖ * τ) ^ 2) := by
-    have : 0 < 1 - τ ^ 2 := by nlinarith
+    have : 0 < 1 - τ ^ 2 := by nlinarith only [hτ0, hτ1]
     unfold compactProfileSlope
     positivity
   have := convex_comb_pos hτ0' hτ1' h2 h3
-  linarith
+  linarith only [h1, this]
 
 theorem hypOuterRadial_pos {p : ℕ} {a b τ ϖ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (hϖ0 : 0 ≤ ϖ)
     (hϖ1 : ϖ < 1) : 0 < hypOuterRadial p a b τ ϖ := by
@@ -168,11 +168,11 @@ theorem exists_hasDerivAt_hypOuterRadial {p : ℕ} (hp : 1 ≤ p) {a b τ ϖ : �
     · rw [deriv_coneStep_eq_zero_of_lt hab hdb, zero_mul]
   have h2 : 0 < (p : ℝ) * ϖ ^ (p - 1) / 2 := by positivity
   have h3 : 0 < compactProfileSlope * ((1 - τ ^ 2) / (1 - ϖ * τ) ^ 2) := by
-    have : 0 < 1 - τ ^ 2 := by nlinarith
+    have : 0 < 1 - τ ^ 2 := by nlinarith only [hτ0, hτ1]
     unfold compactProfileSlope
     positivity
   have := convex_comb_pos hτ0' hτ1' h2 h3
-  linarith
+  linarith only [h1, this]
 
 theorem contDiffAt_hypInnerRadial (p : ℕ) (a b : ℝ) {τ ϖ : ℝ} (hD : 1 - ϖ * τ ≠ 0) :
     ContDiffAt ℝ ∞ (hypInnerRadial p a b τ) ϖ := by
@@ -275,7 +275,7 @@ theorem lensForm_mob {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) {W : ℂ} (hW : ‖W�
   have e2 := one_sub_normSq_mob hne'
   rw [Complex.conj_ofReal, normSq_ofReal] at e2
   have hW2 : 0 < 1 - normSq W := by have := normSq_lt_one_of_norm_lt hW; linarith
-  have ht2 : 0 < 1 - t * t := by nlinarith
+  have ht2 : 0 < 1 - t * t := by nlinarith only [ht0, ht1]
   rw [e2, eq_div_iff hW2.ne', div_mul_eq_mul_div, div_eq_iff (by positivity)]
   rw [show (mob (t : ℂ) W).im = (1 - t ^ 2) * W.im / normSq (1 - (t : ℂ) * W) by
     rw [eq_div_iff hN.ne', e1]]
@@ -623,9 +623,15 @@ theorem exists_hasDerivAt_angleCornerOne {a b β β' : ℝ} (hβ : β < β') {z 
     have hx : 0 ≤ sw' * (angleOneAtOne σ z - angleTwoAtOne σ z) :=
       mul_nonneg_of_nonpos_of_nonpos hsw0 (by linarith)
     have hin : 0 < (sw' * angleOneAtOne σ z + lensSwitch σ β β' z * d₁) +
-        ((0 - sw') * angleTwoAtOne σ z + (1 - lensSwitch σ β β' z) * d₂) := by nlinarith
+        ((0 - sw') * angleTwoAtOne σ z + (1 - lensSwitch σ β β' z) * d₂) := by
+      have e : (sw' * angleOneAtOne σ z + lensSwitch σ β β' z * d₁) +
+          ((0 - sw') * angleTwoAtOne σ z + (1 - lensSwitch σ β β' z) * d₂) =
+          sw' * (angleOneAtOne σ z - angleTwoAtOne σ z) +
+            (lensSwitch σ β β' z * d₁ + (1 - lensSwitch σ β β' z) * d₂) := by ring
+      rw [e]
+      linarith only [hx, hb]
     have := convex_comb_pos hτ0 hτ1 (by linarith : (0 : ℝ) < σ.p₁ * 1) hin
-    linarith
+    linarith only [this]
   exact ⟨_, hD, hΘγ⟩
 
 theorem det_fderiv_cornerOne_pos {a b β β' : ℝ} (hab : a < b) (hβ : β < β') {z : ℂ}
@@ -856,9 +862,15 @@ theorem exists_hasDerivAt_angleCornerTwo {a b β β' : ℝ} (hβ : β < β') {z 
     have hx : 0 ≤ sw' * (angleZeroAtTwo σ z - angleTwoAtTwo σ z) :=
       mul_nonneg hsw0 (by linarith)
     have hin : 0 < ((0 - sw') * angleTwoAtTwo σ z + (1 - lensSwitch σ β β' z) * d₂) +
-        (sw' * angleZeroAtTwo σ z + lensSwitch σ β β' z * d₀) := by nlinarith
+        (sw' * angleZeroAtTwo σ z + lensSwitch σ β β' z * d₀) := by
+      have e : ((0 - sw') * angleTwoAtTwo σ z + (1 - lensSwitch σ β β' z) * d₂) +
+          (sw' * angleZeroAtTwo σ z + lensSwitch σ β β' z * d₀) =
+          sw' * (angleZeroAtTwo σ z - angleTwoAtTwo σ z) +
+            ((1 - lensSwitch σ β β' z) * d₂ + lensSwitch σ β β' z * d₀) := by ring
+      rw [e]
+      linarith only [hx, hb]
     have := convex_comb_pos hτ0 hτ1 (by linarith : (0 : ℝ) < σ.p₂ * 1) hin
-    linarith
+    linarith only [this]
   exact ⟨_, hD, hΘγ⟩
 
 theorem det_fderiv_cornerTwo_pos {a b β β' : ℝ} (hab : a < b) (hβ : β < β') {z : ℂ}
@@ -1088,9 +1100,15 @@ theorem exists_hasDerivAt_angleCornerThree {a b w δ : ℝ} (hw : 0 < w) (hδ : 
   have hx : 0 ≤ ν' * (angleZeroAtThree σ z - angleOneAtThree σ z) :=
     mul_nonneg hν' (by linarith)
   have hin : 0 < -(((0 - ν') * angleZeroAtThree σ z + (1 - nuThree σ w δ z) * d₀) +
-      (ν' * angleOneAtThree σ z + nuThree σ w δ z * d₁)) := by nlinarith
+      (ν' * angleOneAtThree σ z + nuThree σ w δ z * d₁)) := by
+    have e : -(((0 - ν') * angleZeroAtThree σ z + (1 - nuThree σ w δ z) * d₀) +
+        (ν' * angleOneAtThree σ z + nuThree σ w δ z * d₁)) =
+        ν' * (angleZeroAtThree σ z - angleOneAtThree σ z) +
+          ((1 - nuThree σ w δ z) * (-d₀) + nuThree σ w δ z * (-d₁)) := by ring
+    rw [e]
+    linarith only [hx, hb]
   have := convex_comb_pos hτ0 hτ1 (by linarith : (0 : ℝ) < σ.p₃ * 1) hin
-  nlinarith
+  linarith only [this]
 
 theorem det_fderiv_cornerThree_pos {a b w δ : ℝ} (hab : a < b) (hb : b ≤ 1 / 5) (hw : 0 < w)
     (hδ : 0 < δ) {z : ℂ} (hz1 : z ∈ domOneThree σ) (hz0 : z ∈ domZeroThree σ)
@@ -1132,9 +1150,11 @@ theorem det_fderiv_cornerThree_pos {a b w δ : ℝ} (hab : a < b) (hb : b ≤ 1 
   have hS0 := hypOuterRadial_pos (p := σ.p₃) (a := a) (b := b) (tauThree_pos h)
     tauThree_lt_one (norm_nonneg z) hz
   have hpos : 0 < hypOuterRadial σ.p₃ a b (tauThree σ) ‖z‖ * S' * D * ‖z‖ := by
-    have := mul_pos_of_neg_of_neg hS' hD
-    have := mul_pos hS0 this
-    nlinarith
+    have h1 : hypOuterRadial σ.p₃ a b (tauThree σ) ‖z‖ * S' < 0 :=
+      mul_neg_of_pos_of_neg hS0 hS'
+    have h2 : 0 < hypOuterRadial σ.p₃ a b (tauThree σ) ‖z‖ * S' * D :=
+      mul_pos_of_neg_of_neg h1 hD
+    exact mul_pos h2 hd0
   exact det_pos_of_polar' hN key hpos
 
 omit h in

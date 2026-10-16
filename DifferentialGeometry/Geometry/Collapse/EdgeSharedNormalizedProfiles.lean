@@ -53,11 +53,11 @@ theorem radialScaled_profile_collar_subset {X : Type*} [m : MetricSpace X] {A O 
   refine ⟨?_, ?_, ?_⟩
   · change dist y p ≤ 20 * (Δ * R)
     rw [← div_eq_inv_mul, div_le_iff₀ hR] at hd
-    linarith
+    linarith only [hd]
   · rw [← div_eq_inv_mul, le_div_iff₀ hR] at hy2
-    linarith
+    linarith only [hy2]
   · rw [← div_eq_inv_mul, div_le_iff₀ hR] at hy3
-    linarith
+    linarith only [hy3]
 
 /-- The quotient clause transported to the normalization at scale `R`: in the metric
 `R⁻² g`, `∇((F/R)/(ρ/R)) - ∇(F/R) = R (R∇(F/ρ) - ∇F)`, of the same length as `R∇(F/ρ) - ∇F` in `g`. -/
@@ -81,7 +81,7 @@ theorem radialScaled_quotient_clause {E : Type*} [NormedAddCommGroup E] [NormedS
   have he : (fun z => F z / R) = R⁻¹ • F := by
     funext z
     simp only [Pi.smul_apply, smul_eq_mul, div_eq_mul_inv]
-    ring
+    exact mul_comm _ _
   have hgr := gradientFun_const_smul g R⁻¹ hF
   rw [← he] at hgr
   change gradFun g (fun z => F z / R) x = R⁻¹ • gradFun g F x at hgr
@@ -90,8 +90,7 @@ theorem radialScaled_quotient_clause {E : Type*} [NormedAddCommGroup E] [NormedS
     change gradientFun (scaleMetric (R⁻¹ ^ 2) (pow_pos hRi 2) g) f x = _
     rw [gradientFun_scale]
     change (R⁻¹ ^ 2)⁻¹ • gradFun g f x = _
-    congr 1
-    field_simp
+    rw [inv_pow, inv_inv]
   have hsplit : gradFun gR (fun y => F y / R / (ρ y / R)) x - gradFun gR (fun y => F y / R) x =
       R • (R • gradFun g (fun y => F y / ρ y) x - gradFun g F x) := by
     rw [hη, hsc, hsc, hgr, smul_smul, smul_sub, smul_smul,
@@ -196,14 +195,13 @@ theorem exists_shared_edge_smoothing_normalized (g : SmoothRiemannianMetric I M)
   have hCOR := radialScaled_profile_collar_subset hr hCO
   have hFLR := radialScaled_div_lipschitzWith hFL hr
   have hρR := lipschitzWith_normalized_scale hρ hr
+  let K : Set M := closedBall p (20 * (Δ * ρ p)) ∩ {x | 3 / 4 * (Δ * ρ p) ≤ infDist x A ∧
+      infDist x A ≤ 21 / 2 * (Δ * ρ p)}
   have hCC := radialScaled_profile_collar_subset (A := A) (p := p) (Δ := Δ)
-    (O := closedBall p (20 * (Δ * ρ p)) ∩ {x | 3 / 4 * (Δ * ρ p) ≤ infDist x A ∧
-      infDist x A ≤ 21 / 2 * (Δ * ρ p)}) hr subset_rfl
-  have hFd : ∀ y ∈ closedBall p (20 * (Δ * ρ p)) ∩ {x | 3 / 4 * (Δ * ρ p) ≤ infDist x A ∧
-      infDist x A ≤ 21 / 2 * (Δ * ρ p)}, MDifferentiableAt I 𝓘(ℝ, ℝ) F y :=
+    (O := K) hr subset_rfl
+  have hFd : ∀ y ∈ K, MDifferentiableAt I 𝓘(ℝ, ℝ) F y :=
     fun y hy => (hFO.contMDiffAt (hO.mem_nhds (hCO hy))).mdifferentiableAt (by simp)
-  have hgradR (y : M) (hy : y ∈ closedBall p (20 * (Δ * ρ p)) ∩ {x | 3 / 4 * (Δ * ρ p) ≤
-      infDist x A ∧ infDist x A ≤ 21 / 2 * (Δ * ρ p)}) :=
+  have hgradR (y : M) (hy : y ∈ K) :=
     radialScaled_low_collar_gradient g hEnorm hr (hFd y hy) (hgrad y hy)
   intro hmetric
   let mR : MetricSpace M := m.rescale (ρ p)⁻¹ hri
@@ -228,7 +226,7 @@ theorem exists_shared_edge_smoothing_normalized (g : SmoothRiemannianMetric I M)
     rw [hinfR, div_eq_inv_mul, ← mul_sub, abs_mul, abs_of_pos hri, ← div_eq_inv_mul,
       div_lt_iff₀ hr]
     have h := hval x
-    linarith
+    linarith only [h]
   · -- the Lipschitz-difference clause
     intro x y
     rw [hinfR, hinfR, hdR, div_eq_inv_mul, div_eq_inv_mul, ← mul_sub, ← mul_sub, ← mul_sub,
@@ -248,10 +246,10 @@ theorem exists_shared_edge_smoothing_normalized (g : SmoothRiemannianMetric I M)
     simp only [hη]
     apply hcore x
     · change @dist M m.toDist x p < 20 * (Δ * ρ p)
-      have := hball x (20 * Δ) hx
-      linarith
+      have hb := hball x (20 * Δ) hx
+      linarith only [hb]
     · rw [hinfR, ← div_eq_inv_mul, div_lt_iff₀ hr] at hxA
-      linarith
+      linarith only [hxA]
   · intro s hs x
     rw [hη]
     exact hsub s hs x
@@ -268,7 +266,7 @@ theorem exists_shared_edge_smoothing_normalized (g : SmoothRiemannianMetric I M)
     rw [hη] at hx2
     apply hev x ?_ hx2
     change @dist M m.toDist x p < 100 * (Δ * ρ p)
-    have := hball x (100 * Δ) hx
-    linarith
+    have hb := hball x (100 * Δ) hx
+    linarith only [hb]
 
 end DifferentialGeometry.Geometry.Collapse

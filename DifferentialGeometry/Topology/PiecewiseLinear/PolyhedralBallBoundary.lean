@@ -59,8 +59,8 @@ theorem IsPolyhedralBall.closure_sdiff_polyhedralBoundary [T2Space X]
   have himg := image_closure_of_isCompact
     (T.piece.isPolyhedron_space.isCompact.of_isClosed_subset isClosed_closure hcl)
     (T.piece.continuousOn.mono hcl)
-  rw [hf.closure_sdiff_image_stdSimplexBoundary] at himg
-  rw [T.piece.bijOn.injOn.image_sdiff_subset hJ, T.piece.bijOn.image_eq, ← image_comp] at himg
+  rw [hf.closure_sdiff_image_stdSimplexBoundary, T.piece.bijOn.injOn.image_sdiff_subset hJ,
+    T.piece.bijOn.image_eq, ← image_comp] at himg
   rw [hP'.polyhedralBoundary_eq_image_stdSimplexBoundary T hf]
   exact himg.symm
 

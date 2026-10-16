@@ -31,6 +31,34 @@ private theorem component_le_chart_sum {A B C : Type*} [Fintype B] [Fintype C]
   exact hc.trans (hb.trans (ENNReal.le_tsum
     (f := fun a' => ∑ b', ∑ c', f a' b' c') a))
 
+private theorem linearMap_sum_smul_basis_eq
+    {N : Type*} [AddCommMonoid N] [Module ℝ N]
+    {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
+    (φ : N →ₗ[ℝ] ℝ)
+    (b : ι → κ → N) (c : ι → κ → ℝ)
+    (i₀ : ι) (j₀ : κ)
+    (horth : ∀ i' j', φ (b i' j') =
+      (if i₀ = i' then (1 : ℝ) else 0) * (if j' = j₀ then (1 : ℝ) else 0)) :
+    φ (∑ i, ∑ j, c i j • b i j) = c i₀ j₀ := by
+  classical
+  rw [map_sum, Finset.sum_eq_single i₀]
+  · rw [map_sum, Finset.sum_eq_single j₀]
+    · rw [map_smul, smul_eq_mul, horth i₀ j₀,
+        ite_eq_left rfl, ite_eq_left rfl, mul_one, mul_one]
+    · intro j' _ hj'
+      rw [map_smul, smul_eq_mul, horth i₀ j',
+        ite_eq_left rfl, ite_eq_right hj', mul_zero, mul_zero]
+    · intro h
+      exact absurd (Finset.mem_univ j₀) h
+  · intro i' _ hi'
+    rw [map_sum]
+    refine Finset.sum_eq_zero ?_
+    intro j' _
+    rw [map_smul, smul_eq_mul, horth i' j',
+      ite_eq_right (Ne.symm hi'), zero_mul, mul_zero]
+  · intro h
+    exact absurd (Finset.mem_univ i₀) h
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -220,27 +248,15 @@ theorem secModelLimit_proj
       secCompRep (I := I) (M := M) r s k hp u
         h_cauchy α Idx Jdx y := by
   classical
-  rw [secModelLimit, map_sum, Finset.sum_eq_single Idx]
-  · rw [map_sum, Finset.sum_eq_single Jdx]
-    · rw [map_smul, smul_eq_mul,
-        tensorChartComponentProjection_basisElement (E := E)
-          r s Idx Idx Jdx Jdx]
-      simp
-    · intro Jdx' _ hJdx
-      rw [map_smul, smul_eq_mul,
-        tensorChartComponentProjection_basisElement (E := E)
-          r s Idx Idx Jdx Jdx', ite_eq_left rfl, ite_eq_right hJdx,
-        mul_zero, mul_zero]
-    · simp
-  · intro Idx' _ hIdx
-    rw [map_sum]
-    refine Finset.sum_eq_zero ?_
-    intro Jdx' _
-    rw [map_smul, smul_eq_mul,
-      tensorChartComponentProjection_basisElement (E := E)
-        r s Idx Idx' Jdx Jdx', ite_eq_right (Ne.symm hIdx),
-      zero_mul, mul_zero]
-  · simp
+  rw [secModelLimit]
+  exact linearMap_sum_smul_basis_eq
+    (φ := (tensorChartComponentProjection (E := E) r s Idx Jdx).toLinearMap)
+    (b := fun i j => tensorChartBasisElement (E := E) r s i j)
+    (c := fun i j =>
+      secCompRep (I := I) (M := M) r s k hp u h_cauchy α i j y)
+    (i₀ := Idx) (j₀ := Jdx)
+    (fun i' j' =>
+      tensorChartComponentProjection_basisElement (E := E) r s Idx i' Jdx j')
 
 noncomputable def secModelPull (r s : ℕ) (α : M)
     (v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) →

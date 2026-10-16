@@ -41,6 +41,7 @@ theorem IsLaplacianLEBarrierAt.to_viscosity
     (hx : I.IsInteriorPoint x) :
     IsLaplacianLEViscosityAt (I := I) g u c x := by
   intro ψ hψ hψx hψu
+  haveI : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   refine le_of_forall_pos_le_add fun ε hε => ?_
   obtain ⟨φ, hφ, hφx, hup, hlapφ⟩ := h ε hε
   have hmin : IsLocalMin (fun y : M => φ y - ψ y) x := by
@@ -48,39 +49,22 @@ theorem IsLaplacianLEBarrierAt.to_viscosity
     filter_upwards [hup, hψu] with y huy hly
     rw [hφx, hψx, sub_self]
     exact sub_nonneg.mpr (hly.trans huy)
-  have hsub :
-      ContMDiffAt I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
-        (fun y : M => φ y - ψ y) x :=
-    hφ.sub hψ
-  have hsub_diff :
-      MDifferentiableAt I 𝓘(Real, Real) (fun y : M => φ y - ψ y) x :=
-    hsub.mdifferentiableAt (by simp)
-  have hsub_one :
-      ContMDiffAt I 𝓘(Real, Real) 1
-        (fun y : M => φ y - ψ y) x :=
+  have hsub := hφ.sub hψ
+  have hsub_diff := hsub.mdifferentiableAt (by simp)
+  have hsub_one :=
     hsub.of_le (WithTop.coe_le_coe.mpr (le_top : (1 : ℕ∞) ≤ ⊤))
-  have hsub_one_near :
-      ∀ᶠ y in 𝓝 x,
-        ContMDiffAt I 𝓘(Real, Real) 1
-          (fun z : M => φ z - ψ z) y :=
+  have hsub_one_near :=
     (contMDiffAt_iff_contMDiffAt_nhds (I := I) (I' := 𝓘(Real, Real))
       (n := 1) (by decide)).mp hsub_one
-  have hsub_diff_near :
-      ∀ᶠ y in 𝓝 x,
-        MDifferentiableAt I 𝓘(Real, Real) (fun z : M => φ z - ψ z) y :=
+  have hsub_diff_near :=
     hsub_one_near.mono fun y hy => hy.mdifferentiableAt (by decide)
-  have hgrad :
-      MDiffAt
-        (T% fun y : M =>
-          gradientFun (I := I) g (fun z : M => φ z - ψ z) y) x :=
+  have hgrad :=
     (gradientFun_contMDiffAt (I := I) g hsub).mdifferentiableAt (by simp)
   have hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible
       (I := I) (LeviCivita (I := I) g) g := by
     simpa only [LeviCivita] using
       (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g)
-  have hlap_sub :
-      0 ≤ laplacian (I := I) (LeviCivita (I := I) g) g
-        (fun y : M => φ y - ψ y) x :=
+  have hlap_sub :=
     laplacian_nonneg_at_spatial_min_of_metricCompatible_of_isInteriorPoint
       (I := I) (LeviCivita (I := I) g) g hmc hmin hx hsub_diff
         hsub_diff_near hgrad

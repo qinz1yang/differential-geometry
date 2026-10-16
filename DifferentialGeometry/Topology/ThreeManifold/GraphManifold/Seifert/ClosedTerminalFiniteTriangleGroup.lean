@@ -137,6 +137,10 @@ theorem finite_of_sphericalTriangleNormalWords (p q r : ℕ) (hp : 0 < p) (hq : 
 
 private abbrev TW3 (w : List (Fin 2)) := sphericalTriangleWord 2 3 3 w
 
+private theorem TW3_mul (l : List (Fin 2)) (g : Fin 2) :
+    TW3 l * sphericalTriangleGenerator 2 3 3 g = TW3 (l ++ [g]) := by
+  rw [← sphericalTriangleWord_singleton 2 3 3 g, ← sphericalTriangleWord_append 2 3 3 l [g]]
+
 private theorem triangleRule3_0 : TW3 [0, 0] = TW3 [] := by
   simpa [sphericalTriangleWord, pow_succ, mul_assoc] using sphericalTriangleX_pow 2 3 3
 
@@ -220,218 +224,137 @@ private theorem triangleNormalStep3_0 (g : Fin 2) :
     ∃ j : Fin 12, TW3 (triangleNormals3 0) * sphericalTriangleGenerator 2 3 3 g =
       TW3 (triangleNormals3 j) := by
   fin_cases g
-  · refine ⟨1, ?_⟩
-    change TW3 [] * sphericalTriangleGenerator 2 3 3 0 = TW3 [0]
-    rw [← sphericalTriangleWord_singleton 2 3 3 0,
-      ← sphericalTriangleWord_append 2 3 3 [] [0]]
-    change TW3 [0] = TW3 [0]
-    rfl
-  · refine ⟨2, ?_⟩
-    change TW3 [] * sphericalTriangleGenerator 2 3 3 1 = TW3 [1]
-    rw [← sphericalTriangleWord_singleton 2 3 3 1,
-      ← sphericalTriangleWord_append 2 3 3 [] [1]]
-    change TW3 [1] = TW3 [1]
-    rfl
+  · exact ⟨1, (TW3_mul [] 0)⟩
+  · exact ⟨2, (TW3_mul [] 1)⟩
 
 private theorem triangleNormalStep3_1 (g : Fin 2) :
     ∃ j : Fin 12, TW3 (triangleNormals3 1) * sphericalTriangleGenerator 2 3 3 g =
       TW3 (triangleNormals3 j) := by
   fin_cases g
-  · refine ⟨0, ?_⟩
-    change TW3 [0] * sphericalTriangleGenerator 2 3 3 0 = TW3 []
-    rw [← sphericalTriangleWord_singleton 2 3 3 0,
-      ← sphericalTriangleWord_append 2 3 3 [0] [0]]
-    change TW3 [0, 0] = TW3 []
-    exact sphericalTriangleWord_replace 2 3 3 [] []
+  · exact ⟨0, (TW3_mul [0] 0).trans
+        (sphericalTriangleWord_replace 2 3 3 [] []
           (a := [0, 0]) (b := []) triangleRule3_0
-  · refine ⟨3, ?_⟩
-    change TW3 [0] * sphericalTriangleGenerator 2 3 3 1 = TW3 [0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 3 1,
-      ← sphericalTriangleWord_append 2 3 3 [0] [1]]
-    change TW3 [0, 1] = TW3 [0, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨3, (TW3_mul [0] 1)⟩
 
 private theorem triangleNormalStep3_2 (g : Fin 2) :
     ∃ j : Fin 12, TW3 (triangleNormals3 2) * sphericalTriangleGenerator 2 3 3 g =
       TW3 (triangleNormals3 j) := by
   fin_cases g
-  · refine ⟨4, ?_⟩
-    change TW3 [1] * sphericalTriangleGenerator 2 3 3 0 = TW3 [1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 3 0,
-      ← sphericalTriangleWord_append 2 3 3 [1] [0]]
-    change TW3 [1, 0] = TW3 [1, 0]
-    rfl
-  · refine ⟨5, ?_⟩
-    change TW3 [1] * sphericalTriangleGenerator 2 3 3 1 = TW3 [1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 3 1,
-      ← sphericalTriangleWord_append 2 3 3 [1] [1]]
-    change TW3 [1, 1] = TW3 [1, 1]
-    rfl
+  · exact ⟨4, (TW3_mul [1] 0)⟩
+  · exact ⟨5, (TW3_mul [1] 1)⟩
 
 private theorem triangleNormalStep3_3 (g : Fin 2) :
     ∃ j : Fin 12, TW3 (triangleNormals3 3) * sphericalTriangleGenerator 2 3 3 g =
       TW3 (triangleNormals3 j) := by
   fin_cases g
-  · refine ⟨6, ?_⟩
-    change TW3 [0, 1] * sphericalTriangleGenerator 2 3 3 0 = TW3 [0, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 3 0,
-      ← sphericalTriangleWord_append 2 3 3 [0, 1] [0]]
-    change TW3 [0, 1, 0] = TW3 [0, 1, 0]
-    rfl
-  · refine ⟨7, ?_⟩
-    change TW3 [0, 1] * sphericalTriangleGenerator 2 3 3 1 = TW3 [0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 3 1,
-      ← sphericalTriangleWord_append 2 3 3 [0, 1] [1]]
-    change TW3 [0, 1, 1] = TW3 [0, 1, 1]
-    rfl
+  · exact ⟨6, (TW3_mul [0, 1] 0)⟩
+  · exact ⟨7, (TW3_mul [0, 1] 1)⟩
 
 private theorem triangleNormalStep3_4 (g : Fin 2) :
     ∃ j : Fin 12, TW3 (triangleNormals3 4) * sphericalTriangleGenerator 2 3 3 g =
       TW3 (triangleNormals3 j) := by
   fin_cases g
-  · refine ⟨2, ?_⟩
-    change TW3 [1, 0] * sphericalTriangleGenerator 2 3 3 0 = TW3 [1]
-    rw [← sphericalTriangleWord_singleton 2 3 3 0,
-      ← sphericalTriangleWord_append 2 3 3 [1, 0] [0]]
-    change TW3 [1, 0, 0] = TW3 [1]
-    exact sphericalTriangleWord_replace 2 3 3 [1] []
+  · exact ⟨2, (TW3_mul [1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 3 [1] []
           (a := [0, 0]) (b := []) triangleRule3_0
-  · refine ⟨8, ?_⟩
-    change TW3 [1, 0] * sphericalTriangleGenerator 2 3 3 1 = TW3 [1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 3 1,
-      ← sphericalTriangleWord_append 2 3 3 [1, 0] [1]]
-    change TW3 [1, 0, 1] = TW3 [1, 0, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨8, (TW3_mul [1, 0] 1)⟩
 
 private theorem triangleNormalStep3_5 (g : Fin 2) :
     ∃ j : Fin 12, TW3 (triangleNormals3 5) * sphericalTriangleGenerator 2 3 3 g =
       TW3 (triangleNormals3 j) := by
   fin_cases g
-  · refine ⟨9, ?_⟩
-    change TW3 [1, 1] * sphericalTriangleGenerator 2 3 3 0 = TW3 [1, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 3 0,
-      ← sphericalTriangleWord_append 2 3 3 [1, 1] [0]]
-    change TW3 [1, 1, 0] = TW3 [1, 1, 0]
-    rfl
-  · refine ⟨0, ?_⟩
-    change TW3 [1, 1] * sphericalTriangleGenerator 2 3 3 1 = TW3 []
-    rw [← sphericalTriangleWord_singleton 2 3 3 1,
-      ← sphericalTriangleWord_append 2 3 3 [1, 1] [1]]
-    change TW3 [1, 1, 1] = TW3 []
-    exact sphericalTriangleWord_replace 2 3 3 [] []
+  · exact ⟨9, (TW3_mul [1, 1] 0)⟩
+  · exact ⟨0, (TW3_mul [1, 1] 1).trans
+        (sphericalTriangleWord_replace 2 3 3 [] []
           (a := [1, 1, 1]) (b := []) triangleRule3_1
+        )
+      ⟩
 
 private theorem triangleNormalStep3_6 (g : Fin 2) :
     ∃ j : Fin 12, TW3 (triangleNormals3 6) * sphericalTriangleGenerator 2 3 3 g =
       TW3 (triangleNormals3 j) := by
   fin_cases g
-  · refine ⟨3, ?_⟩
-    change TW3 [0, 1, 0] * sphericalTriangleGenerator 2 3 3 0 = TW3 [0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 3 0,
-      ← sphericalTriangleWord_append 2 3 3 [0, 1, 0] [0]]
-    change TW3 [0, 1, 0, 0] = TW3 [0, 1]
-    exact sphericalTriangleWord_replace 2 3 3 [0, 1] []
+  · exact ⟨3, (TW3_mul [0, 1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 3 [0, 1] []
           (a := [0, 0]) (b := []) triangleRule3_0
-  · refine ⟨9, ?_⟩
-    change TW3 [0, 1, 0] * sphericalTriangleGenerator 2 3 3 1 = TW3 [1, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 3 1,
-      ← sphericalTriangleWord_append 2 3 3 [0, 1, 0] [1]]
-    change TW3 [0, 1, 0, 1] = TW3 [1, 1, 0]
-    exact sphericalTriangleWord_replace 2 3 3 [] []
+        )
+      ⟩
+  · exact ⟨9, (TW3_mul [0, 1, 0] 1).trans
+        (sphericalTriangleWord_replace 2 3 3 [] []
           (a := [0, 1, 0, 1]) (b := [1, 1, 0]) triangleRule3_5
+        )
+      ⟩
 
 private theorem triangleNormalStep3_7 (g : Fin 2) :
     ∃ j : Fin 12, TW3 (triangleNormals3 7) * sphericalTriangleGenerator 2 3 3 g =
       TW3 (triangleNormals3 j) := by
   fin_cases g
-  · refine ⟨8, ?_⟩
-    change TW3 [0, 1, 1] * sphericalTriangleGenerator 2 3 3 0 = TW3 [1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 3 0,
-      ← sphericalTriangleWord_append 2 3 3 [0, 1, 1] [0]]
-    change TW3 [0, 1, 1, 0] = TW3 [1, 0, 1]
-    exact sphericalTriangleWord_replace 2 3 3 [] []
+  · exact ⟨8, (TW3_mul [0, 1, 1] 0).trans
+        (sphericalTriangleWord_replace 2 3 3 [] []
           (a := [0, 1, 1, 0]) (b := [1, 0, 1]) triangleRule3_8
-  · refine ⟨1, ?_⟩
-    change TW3 [0, 1, 1] * sphericalTriangleGenerator 2 3 3 1 = TW3 [0]
-    rw [← sphericalTriangleWord_singleton 2 3 3 1,
-      ← sphericalTriangleWord_append 2 3 3 [0, 1, 1] [1]]
-    change TW3 [0, 1, 1, 1] = TW3 [0]
-    exact sphericalTriangleWord_replace 2 3 3 [0] []
+        )
+      ⟩
+  · exact ⟨1, (TW3_mul [0, 1, 1] 1).trans
+        (sphericalTriangleWord_replace 2 3 3 [0] []
           (a := [1, 1, 1]) (b := []) triangleRule3_1
+        )
+      ⟩
 
 private theorem triangleNormalStep3_8 (g : Fin 2) :
     ∃ j : Fin 12, TW3 (triangleNormals3 8) * sphericalTriangleGenerator 2 3 3 g =
       TW3 (triangleNormals3 j) := by
   fin_cases g
-  · refine ⟨7, ?_⟩
-    change TW3 [1, 0, 1] * sphericalTriangleGenerator 2 3 3 0 = TW3 [0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 3 0,
-      ← sphericalTriangleWord_append 2 3 3 [1, 0, 1] [0]]
-    change TW3 [1, 0, 1, 0] = TW3 [0, 1, 1]
-    exact sphericalTriangleWord_replace 2 3 3 [] []
+  · exact ⟨7, (TW3_mul [1, 0, 1] 0).trans
+        (sphericalTriangleWord_replace 2 3 3 [] []
           (a := [1, 0, 1, 0]) (b := [0, 1, 1]) triangleRule3_6
-  · refine ⟨10, ?_⟩
-    change TW3 [1, 0, 1] * sphericalTriangleGenerator 2 3 3 1 = TW3 [1, 0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 3 1,
-      ← sphericalTriangleWord_append 2 3 3 [1, 0, 1] [1]]
-    change TW3 [1, 0, 1, 1] = TW3 [1, 0, 1, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨10, (TW3_mul [1, 0, 1] 1)⟩
 
 private theorem triangleNormalStep3_9 (g : Fin 2) :
     ∃ j : Fin 12, TW3 (triangleNormals3 9) * sphericalTriangleGenerator 2 3 3 g =
       TW3 (triangleNormals3 j) := by
   fin_cases g
-  · refine ⟨5, ?_⟩
-    change TW3 [1, 1, 0] * sphericalTriangleGenerator 2 3 3 0 = TW3 [1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 3 0,
-      ← sphericalTriangleWord_append 2 3 3 [1, 1, 0] [0]]
-    change TW3 [1, 1, 0, 0] = TW3 [1, 1]
-    exact sphericalTriangleWord_replace 2 3 3 [1, 1] []
+  · exact ⟨5, (TW3_mul [1, 1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 3 [1, 1] []
           (a := [0, 0]) (b := []) triangleRule3_0
-  · refine ⟨11, ?_⟩
-    change TW3 [1, 1, 0] * sphericalTriangleGenerator 2 3 3 1 = TW3 [1, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 3 1,
-      ← sphericalTriangleWord_append 2 3 3 [1, 1, 0] [1]]
-    change TW3 [1, 1, 0, 1] = TW3 [1, 1, 0, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨11, (TW3_mul [1, 1, 0] 1)⟩
 
 private theorem triangleNormalStep3_10 (g : Fin 2) :
     ∃ j : Fin 12, TW3 (triangleNormals3 10) * sphericalTriangleGenerator 2 3 3 g =
       TW3 (triangleNormals3 j) := by
   fin_cases g
-  · refine ⟨11, ?_⟩
-    change TW3 [1, 0, 1, 1] * sphericalTriangleGenerator 2 3 3 0 = TW3 [1, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 3 0,
-      ← sphericalTriangleWord_append 2 3 3 [1, 0, 1, 1] [0]]
-    change TW3 [1, 0, 1, 1, 0] = TW3 [1, 1, 0, 1]
-    exact sphericalTriangleWord_replace 2 3 3 [1] []
+  · exact ⟨11, (TW3_mul [1, 0, 1, 1] 0).trans
+        (sphericalTriangleWord_replace 2 3 3 [1] []
           (a := [0, 1, 1, 0]) (b := [1, 0, 1]) triangleRule3_8
-  · refine ⟨4, ?_⟩
-    change TW3 [1, 0, 1, 1] * sphericalTriangleGenerator 2 3 3 1 = TW3 [1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 3 1,
-      ← sphericalTriangleWord_append 2 3 3 [1, 0, 1, 1] [1]]
-    change TW3 [1, 0, 1, 1, 1] = TW3 [1, 0]
-    exact sphericalTriangleWord_replace 2 3 3 [1, 0] []
+        )
+      ⟩
+  · exact ⟨4, (TW3_mul [1, 0, 1, 1] 1).trans
+        (sphericalTriangleWord_replace 2 3 3 [1, 0] []
           (a := [1, 1, 1]) (b := []) triangleRule3_1
+        )
+      ⟩
 
 private theorem triangleNormalStep3_11 (g : Fin 2) :
     ∃ j : Fin 12, TW3 (triangleNormals3 11) * sphericalTriangleGenerator 2 3 3 g =
       TW3 (triangleNormals3 j) := by
   fin_cases g
-  · refine ⟨10, ?_⟩
-    change TW3 [1, 1, 0, 1] * sphericalTriangleGenerator 2 3 3 0 = TW3 [1, 0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 3 0,
-      ← sphericalTriangleWord_append 2 3 3 [1, 1, 0, 1] [0]]
-    change TW3 [1, 1, 0, 1, 0] = TW3 [1, 0, 1, 1]
-    exact sphericalTriangleWord_replace 2 3 3 [1] []
+  · exact ⟨10, (TW3_mul [1, 1, 0, 1] 0).trans
+        (sphericalTriangleWord_replace 2 3 3 [1] []
           (a := [1, 0, 1, 0]) (b := [0, 1, 1]) triangleRule3_6
-  · refine ⟨6, ?_⟩
-    change TW3 [1, 1, 0, 1] * sphericalTriangleGenerator 2 3 3 1 = TW3 [0, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 3 1,
-      ← sphericalTriangleWord_append 2 3 3 [1, 1, 0, 1] [1]]
-    change TW3 [1, 1, 0, 1, 1] = TW3 [0, 1, 0]
-    exact sphericalTriangleWord_replace 2 3 3 [] []
+        )
+      ⟩
+  · exact ⟨6, (TW3_mul [1, 1, 0, 1] 1).trans
+        (sphericalTriangleWord_replace 2 3 3 [] []
           (a := [1, 1, 0, 1, 1]) (b := [0, 1, 0]) triangleRule3_7
+        )
+      ⟩
 
 private theorem triangleNormals3_closed (i : Fin 12) (g : Fin 2) :
     ∃ j : Fin 12, TW3 (triangleNormals3 i) * sphericalTriangleGenerator 2 3 3 g =
@@ -455,6 +378,10 @@ theorem finite_sphericalTriangleGroup_2_3_3 : Finite (SphericalTriangleGroup 2 3
     triangleNormals3 ⟨0, rfl⟩ triangleNormals3_closed
 
 private abbrev TW4 (w : List (Fin 2)) := sphericalTriangleWord 2 3 4 w
+
+private theorem TW4_mul (l : List (Fin 2)) (g : Fin 2) :
+    TW4 l * sphericalTriangleGenerator 2 3 4 g = TW4 (l ++ [g]) := by
+  rw [← sphericalTriangleWord_singleton 2 3 4 g, ← sphericalTriangleWord_append 2 3 4 l [g]]
 
 private theorem triangleRule4_0 : TW4 [0, 0] = TW4 [] := by
   simpa [sphericalTriangleWord, pow_succ, mul_assoc] using sphericalTriangleX_pow 2 3 4
@@ -581,449 +508,278 @@ private theorem triangleNormalStep4_0 (g : Fin 2) :
     ∃ j : Fin 24, TW4 (triangleNormals4 0) * sphericalTriangleGenerator 2 3 4 g =
       TW4 (triangleNormals4 j) := by
   fin_cases g
-  · refine ⟨1, ?_⟩
-    change TW4 [] * sphericalTriangleGenerator 2 3 4 0 = TW4 [0]
-    rw [← sphericalTriangleWord_singleton 2 3 4 0,
-      ← sphericalTriangleWord_append 2 3 4 [] [0]]
-    change TW4 [0] = TW4 [0]
-    rfl
-  · refine ⟨2, ?_⟩
-    change TW4 [] * sphericalTriangleGenerator 2 3 4 1 = TW4 [1]
-    rw [← sphericalTriangleWord_singleton 2 3 4 1,
-      ← sphericalTriangleWord_append 2 3 4 [] [1]]
-    change TW4 [1] = TW4 [1]
-    rfl
+  · exact ⟨1, (TW4_mul [] 0)⟩
+  · exact ⟨2, (TW4_mul [] 1)⟩
 
 private theorem triangleNormalStep4_1 (g : Fin 2) :
     ∃ j : Fin 24, TW4 (triangleNormals4 1) * sphericalTriangleGenerator 2 3 4 g =
       TW4 (triangleNormals4 j) := by
   fin_cases g
-  · refine ⟨0, ?_⟩
-    change TW4 [0] * sphericalTriangleGenerator 2 3 4 0 = TW4 []
-    rw [← sphericalTriangleWord_singleton 2 3 4 0,
-      ← sphericalTriangleWord_append 2 3 4 [0] [0]]
-    change TW4 [0, 0] = TW4 []
-    exact sphericalTriangleWord_replace 2 3 4 [] []
+  · exact ⟨0, (TW4_mul [0] 0).trans
+        (sphericalTriangleWord_replace 2 3 4 [] []
           (a := [0, 0]) (b := []) triangleRule4_0
-  · refine ⟨3, ?_⟩
-    change TW4 [0] * sphericalTriangleGenerator 2 3 4 1 = TW4 [0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 4 1,
-      ← sphericalTriangleWord_append 2 3 4 [0] [1]]
-    change TW4 [0, 1] = TW4 [0, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨3, (TW4_mul [0] 1)⟩
 
 private theorem triangleNormalStep4_2 (g : Fin 2) :
     ∃ j : Fin 24, TW4 (triangleNormals4 2) * sphericalTriangleGenerator 2 3 4 g =
       TW4 (triangleNormals4 j) := by
   fin_cases g
-  · refine ⟨4, ?_⟩
-    change TW4 [1] * sphericalTriangleGenerator 2 3 4 0 = TW4 [1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 4 0,
-      ← sphericalTriangleWord_append 2 3 4 [1] [0]]
-    change TW4 [1, 0] = TW4 [1, 0]
-    rfl
-  · refine ⟨5, ?_⟩
-    change TW4 [1] * sphericalTriangleGenerator 2 3 4 1 = TW4 [1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 4 1,
-      ← sphericalTriangleWord_append 2 3 4 [1] [1]]
-    change TW4 [1, 1] = TW4 [1, 1]
-    rfl
+  · exact ⟨4, (TW4_mul [1] 0)⟩
+  · exact ⟨5, (TW4_mul [1] 1)⟩
 
 private theorem triangleNormalStep4_3 (g : Fin 2) :
     ∃ j : Fin 24, TW4 (triangleNormals4 3) * sphericalTriangleGenerator 2 3 4 g =
       TW4 (triangleNormals4 j) := by
   fin_cases g
-  · refine ⟨6, ?_⟩
-    change TW4 [0, 1] * sphericalTriangleGenerator 2 3 4 0 = TW4 [0, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 4 0,
-      ← sphericalTriangleWord_append 2 3 4 [0, 1] [0]]
-    change TW4 [0, 1, 0] = TW4 [0, 1, 0]
-    rfl
-  · refine ⟨7, ?_⟩
-    change TW4 [0, 1] * sphericalTriangleGenerator 2 3 4 1 = TW4 [0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 4 1,
-      ← sphericalTriangleWord_append 2 3 4 [0, 1] [1]]
-    change TW4 [0, 1, 1] = TW4 [0, 1, 1]
-    rfl
+  · exact ⟨6, (TW4_mul [0, 1] 0)⟩
+  · exact ⟨7, (TW4_mul [0, 1] 1)⟩
 
 private theorem triangleNormalStep4_4 (g : Fin 2) :
     ∃ j : Fin 24, TW4 (triangleNormals4 4) * sphericalTriangleGenerator 2 3 4 g =
       TW4 (triangleNormals4 j) := by
   fin_cases g
-  · refine ⟨2, ?_⟩
-    change TW4 [1, 0] * sphericalTriangleGenerator 2 3 4 0 = TW4 [1]
-    rw [← sphericalTriangleWord_singleton 2 3 4 0,
-      ← sphericalTriangleWord_append 2 3 4 [1, 0] [0]]
-    change TW4 [1, 0, 0] = TW4 [1]
-    exact sphericalTriangleWord_replace 2 3 4 [1] []
+  · exact ⟨2, (TW4_mul [1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 4 [1] []
           (a := [0, 0]) (b := []) triangleRule4_0
-  · refine ⟨8, ?_⟩
-    change TW4 [1, 0] * sphericalTriangleGenerator 2 3 4 1 = TW4 [1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 4 1,
-      ← sphericalTriangleWord_append 2 3 4 [1, 0] [1]]
-    change TW4 [1, 0, 1] = TW4 [1, 0, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨8, (TW4_mul [1, 0] 1)⟩
 
 private theorem triangleNormalStep4_5 (g : Fin 2) :
     ∃ j : Fin 24, TW4 (triangleNormals4 5) * sphericalTriangleGenerator 2 3 4 g =
       TW4 (triangleNormals4 j) := by
   fin_cases g
-  · refine ⟨9, ?_⟩
-    change TW4 [1, 1] * sphericalTriangleGenerator 2 3 4 0 = TW4 [1, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 4 0,
-      ← sphericalTriangleWord_append 2 3 4 [1, 1] [0]]
-    change TW4 [1, 1, 0] = TW4 [1, 1, 0]
-    rfl
-  · refine ⟨0, ?_⟩
-    change TW4 [1, 1] * sphericalTriangleGenerator 2 3 4 1 = TW4 []
-    rw [← sphericalTriangleWord_singleton 2 3 4 1,
-      ← sphericalTriangleWord_append 2 3 4 [1, 1] [1]]
-    change TW4 [1, 1, 1] = TW4 []
-    exact sphericalTriangleWord_replace 2 3 4 [] []
+  · exact ⟨9, (TW4_mul [1, 1] 0)⟩
+  · exact ⟨0, (TW4_mul [1, 1] 1).trans
+        (sphericalTriangleWord_replace 2 3 4 [] []
           (a := [1, 1, 1]) (b := []) triangleRule4_1
+        )
+      ⟩
 
 private theorem triangleNormalStep4_6 (g : Fin 2) :
     ∃ j : Fin 24, TW4 (triangleNormals4 6) * sphericalTriangleGenerator 2 3 4 g =
       TW4 (triangleNormals4 j) := by
   fin_cases g
-  · refine ⟨3, ?_⟩
-    change TW4 [0, 1, 0] * sphericalTriangleGenerator 2 3 4 0 = TW4 [0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 4 0,
-      ← sphericalTriangleWord_append 2 3 4 [0, 1, 0] [0]]
-    change TW4 [0, 1, 0, 0] = TW4 [0, 1]
-    exact sphericalTriangleWord_replace 2 3 4 [0, 1] []
+  · exact ⟨3, (TW4_mul [0, 1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 4 [0, 1] []
           (a := [0, 0]) (b := []) triangleRule4_0
-  · refine ⟨10, ?_⟩
-    change TW4 [0, 1, 0] * sphericalTriangleGenerator 2 3 4 1 = TW4 [0, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 4 1,
-      ← sphericalTriangleWord_append 2 3 4 [0, 1, 0] [1]]
-    change TW4 [0, 1, 0, 1] = TW4 [0, 1, 0, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨10, (TW4_mul [0, 1, 0] 1)⟩
 
 private theorem triangleNormalStep4_7 (g : Fin 2) :
     ∃ j : Fin 24, TW4 (triangleNormals4 7) * sphericalTriangleGenerator 2 3 4 g =
       TW4 (triangleNormals4 j) := by
   fin_cases g
-  · refine ⟨11, ?_⟩
-    change TW4 [0, 1, 1] * sphericalTriangleGenerator 2 3 4 0 = TW4 [0, 1, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 4 0,
-      ← sphericalTriangleWord_append 2 3 4 [0, 1, 1] [0]]
-    change TW4 [0, 1, 1, 0] = TW4 [0, 1, 1, 0]
-    rfl
-  · refine ⟨1, ?_⟩
-    change TW4 [0, 1, 1] * sphericalTriangleGenerator 2 3 4 1 = TW4 [0]
-    rw [← sphericalTriangleWord_singleton 2 3 4 1,
-      ← sphericalTriangleWord_append 2 3 4 [0, 1, 1] [1]]
-    change TW4 [0, 1, 1, 1] = TW4 [0]
-    exact sphericalTriangleWord_replace 2 3 4 [0] []
+  · exact ⟨11, (TW4_mul [0, 1, 1] 0)⟩
+  · exact ⟨1, (TW4_mul [0, 1, 1] 1).trans
+        (sphericalTriangleWord_replace 2 3 4 [0] []
           (a := [1, 1, 1]) (b := []) triangleRule4_1
+        )
+      ⟩
 
 private theorem triangleNormalStep4_8 (g : Fin 2) :
     ∃ j : Fin 24, TW4 (triangleNormals4 8) * sphericalTriangleGenerator 2 3 4 g =
       TW4 (triangleNormals4 j) := by
   fin_cases g
-  · refine ⟨12, ?_⟩
-    change TW4 [1, 0, 1] * sphericalTriangleGenerator 2 3 4 0 = TW4 [1, 0, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 4 0,
-      ← sphericalTriangleWord_append 2 3 4 [1, 0, 1] [0]]
-    change TW4 [1, 0, 1, 0] = TW4 [1, 0, 1, 0]
-    rfl
-  · refine ⟨13, ?_⟩
-    change TW4 [1, 0, 1] * sphericalTriangleGenerator 2 3 4 1 = TW4 [1, 0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 4 1,
-      ← sphericalTriangleWord_append 2 3 4 [1, 0, 1] [1]]
-    change TW4 [1, 0, 1, 1] = TW4 [1, 0, 1, 1]
-    rfl
+  · exact ⟨12, (TW4_mul [1, 0, 1] 0)⟩
+  · exact ⟨13, (TW4_mul [1, 0, 1] 1)⟩
 
 private theorem triangleNormalStep4_9 (g : Fin 2) :
     ∃ j : Fin 24, TW4 (triangleNormals4 9) * sphericalTriangleGenerator 2 3 4 g =
       TW4 (triangleNormals4 j) := by
   fin_cases g
-  · refine ⟨5, ?_⟩
-    change TW4 [1, 1, 0] * sphericalTriangleGenerator 2 3 4 0 = TW4 [1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 4 0,
-      ← sphericalTriangleWord_append 2 3 4 [1, 1, 0] [0]]
-    change TW4 [1, 1, 0, 0] = TW4 [1, 1]
-    exact sphericalTriangleWord_replace 2 3 4 [1, 1] []
+  · exact ⟨5, (TW4_mul [1, 1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 4 [1, 1] []
           (a := [0, 0]) (b := []) triangleRule4_0
-  · refine ⟨14, ?_⟩
-    change TW4 [1, 1, 0] * sphericalTriangleGenerator 2 3 4 1 = TW4 [1, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 4 1,
-      ← sphericalTriangleWord_append 2 3 4 [1, 1, 0] [1]]
-    change TW4 [1, 1, 0, 1] = TW4 [1, 1, 0, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨14, (TW4_mul [1, 1, 0] 1)⟩
 
 private theorem triangleNormalStep4_10 (g : Fin 2) :
     ∃ j : Fin 24, TW4 (triangleNormals4 10) * sphericalTriangleGenerator 2 3 4 g =
       TW4 (triangleNormals4 j) := by
   fin_cases g
-  · refine ⟨15, ?_⟩
-    change TW4 [0, 1, 0, 1] * sphericalTriangleGenerator 2 3 4 0 = TW4 [0, 1, 0, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 4 0,
-      ← sphericalTriangleWord_append 2 3 4 [0, 1, 0, 1] [0]]
-    change TW4 [0, 1, 0, 1, 0] = TW4 [0, 1, 0, 1, 0]
-    rfl
-  · refine ⟨16, ?_⟩
-    change TW4 [0, 1, 0, 1] * sphericalTriangleGenerator 2 3 4 1 = TW4 [0, 1, 0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 4 1,
-      ← sphericalTriangleWord_append 2 3 4 [0, 1, 0, 1] [1]]
-    change TW4 [0, 1, 0, 1, 1] = TW4 [0, 1, 0, 1, 1]
-    rfl
+  · exact ⟨15, (TW4_mul [0, 1, 0, 1] 0)⟩
+  · exact ⟨16, (TW4_mul [0, 1, 0, 1] 1)⟩
 
 private theorem triangleNormalStep4_11 (g : Fin 2) :
     ∃ j : Fin 24, TW4 (triangleNormals4 11) * sphericalTriangleGenerator 2 3 4 g =
       TW4 (triangleNormals4 j) := by
   fin_cases g
-  · refine ⟨7, ?_⟩
-    change TW4 [0, 1, 1, 0] * sphericalTriangleGenerator 2 3 4 0 = TW4 [0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 4 0,
-      ← sphericalTriangleWord_append 2 3 4 [0, 1, 1, 0] [0]]
-    change TW4 [0, 1, 1, 0, 0] = TW4 [0, 1, 1]
-    exact sphericalTriangleWord_replace 2 3 4 [0, 1, 1] []
+  · exact ⟨7, (TW4_mul [0, 1, 1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 4 [0, 1, 1] []
           (a := [0, 0]) (b := []) triangleRule4_0
-  · refine ⟨17, ?_⟩
-    change TW4 [0, 1, 1, 0] * sphericalTriangleGenerator 2 3 4 1 = TW4 [0, 1, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 4 1,
-      ← sphericalTriangleWord_append 2 3 4 [0, 1, 1, 0] [1]]
-    change TW4 [0, 1, 1, 0, 1] = TW4 [0, 1, 1, 0, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨17, (TW4_mul [0, 1, 1, 0] 1)⟩
 
 private theorem triangleNormalStep4_12 (g : Fin 2) :
     ∃ j : Fin 24, TW4 (triangleNormals4 12) * sphericalTriangleGenerator 2 3 4 g =
       TW4 (triangleNormals4 j) := by
   fin_cases g
-  · refine ⟨8, ?_⟩
-    change TW4 [1, 0, 1, 0] * sphericalTriangleGenerator 2 3 4 0 = TW4 [1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 4 0,
-      ← sphericalTriangleWord_append 2 3 4 [1, 0, 1, 0] [0]]
-    change TW4 [1, 0, 1, 0, 0] = TW4 [1, 0, 1]
-    exact sphericalTriangleWord_replace 2 3 4 [1, 0, 1] []
+  · exact ⟨8, (TW4_mul [1, 0, 1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 4 [1, 0, 1] []
           (a := [0, 0]) (b := []) triangleRule4_0
-  · refine ⟨11, ?_⟩
-    change TW4 [1, 0, 1, 0] * sphericalTriangleGenerator 2 3 4 1 = TW4 [0, 1, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 4 1,
-      ← sphericalTriangleWord_append 2 3 4 [1, 0, 1, 0] [1]]
-    change TW4 [1, 0, 1, 0, 1] = TW4 [0, 1, 1, 0]
-    exact sphericalTriangleWord_replace 2 3 4 [] []
+        )
+      ⟩
+  · exact ⟨11, (TW4_mul [1, 0, 1, 0] 1).trans
+        (sphericalTriangleWord_replace 2 3 4 [] []
           (a := [1, 0, 1, 0, 1]) (b := [0, 1, 1, 0]) triangleRule4_8
+        )
+      ⟩
 
 private theorem triangleNormalStep4_13 (g : Fin 2) :
     ∃ j : Fin 24, TW4 (triangleNormals4 13) * sphericalTriangleGenerator 2 3 4 g =
       TW4 (triangleNormals4 j) := by
   fin_cases g
-  · refine ⟨18, ?_⟩
-    change TW4 [1, 0, 1, 1] * sphericalTriangleGenerator 2 3 4 0 = TW4 [1, 0, 1, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 4 0,
-      ← sphericalTriangleWord_append 2 3 4 [1, 0, 1, 1] [0]]
-    change TW4 [1, 0, 1, 1, 0] = TW4 [1, 0, 1, 1, 0]
-    rfl
-  · refine ⟨4, ?_⟩
-    change TW4 [1, 0, 1, 1] * sphericalTriangleGenerator 2 3 4 1 = TW4 [1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 4 1,
-      ← sphericalTriangleWord_append 2 3 4 [1, 0, 1, 1] [1]]
-    change TW4 [1, 0, 1, 1, 1] = TW4 [1, 0]
-    exact sphericalTriangleWord_replace 2 3 4 [1, 0] []
+  · exact ⟨18, (TW4_mul [1, 0, 1, 1] 0)⟩
+  · exact ⟨4, (TW4_mul [1, 0, 1, 1] 1).trans
+        (sphericalTriangleWord_replace 2 3 4 [1, 0] []
           (a := [1, 1, 1]) (b := []) triangleRule4_1
+        )
+      ⟩
 
 private theorem triangleNormalStep4_14 (g : Fin 2) :
     ∃ j : Fin 24, TW4 (triangleNormals4 14) * sphericalTriangleGenerator 2 3 4 g =
       TW4 (triangleNormals4 j) := by
   fin_cases g
-  · refine ⟨19, ?_⟩
-    change TW4 [1, 1, 0, 1] * sphericalTriangleGenerator 2 3 4 0 = TW4 [1, 1, 0, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 4 0,
-      ← sphericalTriangleWord_append 2 3 4 [1, 1, 0, 1] [0]]
-    change TW4 [1, 1, 0, 1, 0] = TW4 [1, 1, 0, 1, 0]
-    rfl
-  · refine ⟨15, ?_⟩
-    change TW4 [1, 1, 0, 1] * sphericalTriangleGenerator 2 3 4 1 = TW4 [0, 1, 0, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 4 1,
-      ← sphericalTriangleWord_append 2 3 4 [1, 1, 0, 1] [1]]
-    change TW4 [1, 1, 0, 1, 1] = TW4 [0, 1, 0, 1, 0]
-    exact sphericalTriangleWord_replace 2 3 4 [] []
+  · exact ⟨19, (TW4_mul [1, 1, 0, 1] 0)⟩
+  · exact ⟨15, (TW4_mul [1, 1, 0, 1] 1).trans
+        (sphericalTriangleWord_replace 2 3 4 [] []
           (a := [1, 1, 0, 1, 1]) (b := [0, 1, 0, 1, 0]) triangleRule4_7
+        )
+      ⟩
 
 private theorem triangleNormalStep4_15 (g : Fin 2) :
     ∃ j : Fin 24, TW4 (triangleNormals4 15) * sphericalTriangleGenerator 2 3 4 g =
       TW4 (triangleNormals4 j) := by
   fin_cases g
-  · refine ⟨10, ?_⟩
-    change TW4 [0, 1, 0, 1, 0] * sphericalTriangleGenerator 2 3 4 0 = TW4 [0, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 4 0,
-      ← sphericalTriangleWord_append 2 3 4 [0, 1, 0, 1, 0] [0]]
-    change TW4 [0, 1, 0, 1, 0, 0] = TW4 [0, 1, 0, 1]
-    exact sphericalTriangleWord_replace 2 3 4 [0, 1, 0, 1] []
+  · exact ⟨10, (TW4_mul [0, 1, 0, 1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 4 [0, 1, 0, 1] []
           (a := [0, 0]) (b := []) triangleRule4_0
-  · refine ⟨9, ?_⟩
-    change TW4 [0, 1, 0, 1, 0] * sphericalTriangleGenerator 2 3 4 1 = TW4 [1, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 4 1,
-      ← sphericalTriangleWord_append 2 3 4 [0, 1, 0, 1, 0] [1]]
-    change TW4 [0, 1, 0, 1, 0, 1] = TW4 [1, 1, 0]
-    exact sphericalTriangleWord_replace 2 3 4 [] []
+        )
+      ⟩
+  · exact ⟨9, (TW4_mul [0, 1, 0, 1, 0] 1).trans
+        (sphericalTriangleWord_replace 2 3 4 [] []
           (a := [0, 1, 0, 1, 0, 1]) (b := [1, 1, 0]) triangleRule4_5
+        )
+      ⟩
 
 private theorem triangleNormalStep4_16 (g : Fin 2) :
     ∃ j : Fin 24, TW4 (triangleNormals4 16) * sphericalTriangleGenerator 2 3 4 g =
       TW4 (triangleNormals4 j) := by
   fin_cases g
-  · refine ⟨20, ?_⟩
-    change TW4 [0, 1, 0, 1, 1] * sphericalTriangleGenerator 2 3 4 0 = TW4 [0, 1, 0, 1, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 4 0,
-      ← sphericalTriangleWord_append 2 3 4 [0, 1, 0, 1, 1] [0]]
-    change TW4 [0, 1, 0, 1, 1, 0] = TW4 [0, 1, 0, 1, 1, 0]
-    rfl
-  · refine ⟨6, ?_⟩
-    change TW4 [0, 1, 0, 1, 1] * sphericalTriangleGenerator 2 3 4 1 = TW4 [0, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 4 1,
-      ← sphericalTriangleWord_append 2 3 4 [0, 1, 0, 1, 1] [1]]
-    change TW4 [0, 1, 0, 1, 1, 1] = TW4 [0, 1, 0]
-    exact sphericalTriangleWord_replace 2 3 4 [0, 1, 0] []
+  · exact ⟨20, (TW4_mul [0, 1, 0, 1, 1] 0)⟩
+  · exact ⟨6, (TW4_mul [0, 1, 0, 1, 1] 1).trans
+        (sphericalTriangleWord_replace 2 3 4 [0, 1, 0] []
           (a := [1, 1, 1]) (b := []) triangleRule4_1
+        )
+      ⟩
 
 private theorem triangleNormalStep4_17 (g : Fin 2) :
     ∃ j : Fin 24, TW4 (triangleNormals4 17) * sphericalTriangleGenerator 2 3 4 g =
       TW4 (triangleNormals4 j) := by
   fin_cases g
-  · refine ⟨21, ?_⟩
-    change TW4 [0, 1, 1, 0, 1] * sphericalTriangleGenerator 2 3 4 0 = TW4 [0, 1, 1, 0, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 4 0,
-      ← sphericalTriangleWord_append 2 3 4 [0, 1, 1, 0, 1] [0]]
-    change TW4 [0, 1, 1, 0, 1, 0] = TW4 [0, 1, 1, 0, 1, 0]
-    rfl
-  · refine ⟨12, ?_⟩
-    change TW4 [0, 1, 1, 0, 1] * sphericalTriangleGenerator 2 3 4 1 = TW4 [1, 0, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 4 1,
-      ← sphericalTriangleWord_append 2 3 4 [0, 1, 1, 0, 1] [1]]
-    change TW4 [0, 1, 1, 0, 1, 1] = TW4 [1, 0, 1, 0]
-    calc
-      TW4 [0, 1, 1, 0, 1, 1] = TW4 [0, 0, 1, 0, 1, 0] :=
-        sphericalTriangleWord_replace 2 3 4 [0] []
+  · exact ⟨21, (TW4_mul [0, 1, 1, 0, 1] 0)⟩
+  · exact ⟨12,
+      (((TW4_mul [0, 1, 1, 0, 1] 1)).trans
+        (sphericalTriangleWord_replace 2 3 4 [0] []
           (a := [1, 1, 0, 1, 1]) (b := [0, 1, 0, 1, 0]) triangleRule4_7
-      _ = TW4 [1, 0, 1, 0] :=
-        sphericalTriangleWord_replace 2 3 4 [] [1, 0, 1, 0]
+        )).trans
+        (sphericalTriangleWord_replace 2 3 4 [] [1, 0, 1, 0]
           (a := [0, 0]) (b := []) triangleRule4_0
+        )⟩
 
 private theorem triangleNormalStep4_18 (g : Fin 2) :
     ∃ j : Fin 24, TW4 (triangleNormals4 18) * sphericalTriangleGenerator 2 3 4 g =
       TW4 (triangleNormals4 j) := by
   fin_cases g
-  · refine ⟨13, ?_⟩
-    change TW4 [1, 0, 1, 1, 0] * sphericalTriangleGenerator 2 3 4 0 = TW4 [1, 0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 4 0,
-      ← sphericalTriangleWord_append 2 3 4 [1, 0, 1, 1, 0] [0]]
-    change TW4 [1, 0, 1, 1, 0, 0] = TW4 [1, 0, 1, 1]
-    exact sphericalTriangleWord_replace 2 3 4 [1, 0, 1, 1] []
+  · exact ⟨13, (TW4_mul [1, 0, 1, 1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 4 [1, 0, 1, 1] []
           (a := [0, 0]) (b := []) triangleRule4_0
-  · refine ⟨22, ?_⟩
-    change TW4 [1, 0, 1, 1, 0] * sphericalTriangleGenerator 2 3 4 1 = TW4 [1, 0, 1, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 4 1,
-      ← sphericalTriangleWord_append 2 3 4 [1, 0, 1, 1, 0] [1]]
-    change TW4 [1, 0, 1, 1, 0, 1] = TW4 [1, 0, 1, 1, 0, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨22, (TW4_mul [1, 0, 1, 1, 0] 1)⟩
 
 private theorem triangleNormalStep4_19 (g : Fin 2) :
     ∃ j : Fin 24, TW4 (triangleNormals4 19) * sphericalTriangleGenerator 2 3 4 g =
       TW4 (triangleNormals4 j) := by
   fin_cases g
-  · refine ⟨14, ?_⟩
-    change TW4 [1, 1, 0, 1, 0] * sphericalTriangleGenerator 2 3 4 0 = TW4 [1, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 4 0,
-      ← sphericalTriangleWord_append 2 3 4 [1, 1, 0, 1, 0] [0]]
-    change TW4 [1, 1, 0, 1, 0, 0] = TW4 [1, 1, 0, 1]
-    exact sphericalTriangleWord_replace 2 3 4 [1, 1, 0, 1] []
+  · exact ⟨14, (TW4_mul [1, 1, 0, 1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 4 [1, 1, 0, 1] []
           (a := [0, 0]) (b := []) triangleRule4_0
-  · refine ⟨18, ?_⟩
-    change TW4 [1, 1, 0, 1, 0] * sphericalTriangleGenerator 2 3 4 1 = TW4 [1, 0, 1, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 4 1,
-      ← sphericalTriangleWord_append 2 3 4 [1, 1, 0, 1, 0] [1]]
-    change TW4 [1, 1, 0, 1, 0, 1] = TW4 [1, 0, 1, 1, 0]
-    exact sphericalTriangleWord_replace 2 3 4 [1] []
+        )
+      ⟩
+  · exact ⟨18, (TW4_mul [1, 1, 0, 1, 0] 1).trans
+        (sphericalTriangleWord_replace 2 3 4 [1] []
           (a := [1, 0, 1, 0, 1]) (b := [0, 1, 1, 0]) triangleRule4_8
+        )
+      ⟩
 
 private theorem triangleNormalStep4_20 (g : Fin 2) :
     ∃ j : Fin 24, TW4 (triangleNormals4 20) * sphericalTriangleGenerator 2 3 4 g =
       TW4 (triangleNormals4 j) := by
   fin_cases g
-  · refine ⟨16, ?_⟩
-    change TW4 [0, 1, 0, 1, 1, 0] * sphericalTriangleGenerator 2 3 4 0 = TW4 [0, 1, 0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 4 0,
-      ← sphericalTriangleWord_append 2 3 4 [0, 1, 0, 1, 1, 0] [0]]
-    change TW4 [0, 1, 0, 1, 1, 0, 0] = TW4 [0, 1, 0, 1, 1]
-    exact sphericalTriangleWord_replace 2 3 4 [0, 1, 0, 1, 1] []
+  · exact ⟨16, (TW4_mul [0, 1, 0, 1, 1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 4 [0, 1, 0, 1, 1] []
           (a := [0, 0]) (b := []) triangleRule4_0
-  · refine ⟨23, ?_⟩
-    change TW4 [0, 1, 0, 1, 1, 0] * sphericalTriangleGenerator 2 3 4 1 = TW4 [0, 1, 0, 1, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 4 1,
-      ← sphericalTriangleWord_append 2 3 4 [0, 1, 0, 1, 1, 0] [1]]
-    change TW4 [0, 1, 0, 1, 1, 0, 1] = TW4 [0, 1, 0, 1, 1, 0, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨23, (TW4_mul [0, 1, 0, 1, 1, 0] 1)⟩
 
 private theorem triangleNormalStep4_21 (g : Fin 2) :
     ∃ j : Fin 24, TW4 (triangleNormals4 21) * sphericalTriangleGenerator 2 3 4 g =
       TW4 (triangleNormals4 j) := by
   fin_cases g
-  · refine ⟨17, ?_⟩
-    change TW4 [0, 1, 1, 0, 1, 0] * sphericalTriangleGenerator 2 3 4 0 = TW4 [0, 1, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 4 0,
-      ← sphericalTriangleWord_append 2 3 4 [0, 1, 1, 0, 1, 0] [0]]
-    change TW4 [0, 1, 1, 0, 1, 0, 0] = TW4 [0, 1, 1, 0, 1]
-    exact sphericalTriangleWord_replace 2 3 4 [0, 1, 1, 0, 1] []
+  · exact ⟨17, (TW4_mul [0, 1, 1, 0, 1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 4 [0, 1, 1, 0, 1] []
           (a := [0, 0]) (b := []) triangleRule4_0
-  · refine ⟨20, ?_⟩
-    change TW4 [0, 1, 1, 0, 1, 0] * sphericalTriangleGenerator 2 3 4 1 = TW4 [0, 1, 0, 1, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 4 1,
-      ← sphericalTriangleWord_append 2 3 4 [0, 1, 1, 0, 1, 0] [1]]
-    change TW4 [0, 1, 1, 0, 1, 0, 1] = TW4 [0, 1, 0, 1, 1, 0]
-    exact sphericalTriangleWord_replace 2 3 4 [0, 1] []
+        )
+      ⟩
+  · exact ⟨20, (TW4_mul [0, 1, 1, 0, 1, 0] 1).trans
+        (sphericalTriangleWord_replace 2 3 4 [0, 1] []
           (a := [1, 0, 1, 0, 1]) (b := [0, 1, 1, 0]) triangleRule4_8
+        )
+      ⟩
 
 private theorem triangleNormalStep4_22 (g : Fin 2) :
     ∃ j : Fin 24, TW4 (triangleNormals4 22) * sphericalTriangleGenerator 2 3 4 g =
       TW4 (triangleNormals4 j) := by
   fin_cases g
-  · refine ⟨23, ?_⟩
-    change TW4 [1, 0, 1, 1, 0, 1] * sphericalTriangleGenerator 2 3 4 0 = TW4 [0, 1, 0, 1, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 4 0,
-      ← sphericalTriangleWord_append 2 3 4 [1, 0, 1, 1, 0, 1] [0]]
-    change TW4 [1, 0, 1, 1, 0, 1, 0] = TW4 [0, 1, 0, 1, 1, 0, 1]
-    exact sphericalTriangleWord_replace 2 3 4 [] []
+  · exact ⟨23, (TW4_mul [1, 0, 1, 1, 0, 1] 0).trans
+        (sphericalTriangleWord_replace 2 3 4 [] []
           (a := [1, 0, 1, 1, 0, 1, 0]) (b := [0, 1, 0, 1, 1, 0, 1]) triangleRule4_10
-  · refine ⟨19, ?_⟩
-    change TW4 [1, 0, 1, 1, 0, 1] * sphericalTriangleGenerator 2 3 4 1 = TW4 [1, 1, 0, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 4 1,
-      ← sphericalTriangleWord_append 2 3 4 [1, 0, 1, 1, 0, 1] [1]]
-    change TW4 [1, 0, 1, 1, 0, 1, 1] = TW4 [1, 1, 0, 1, 0]
-    calc
-      TW4 [1, 0, 1, 1, 0, 1, 1] = TW4 [1, 0, 0, 1, 0, 1, 0] :=
-        sphericalTriangleWord_replace 2 3 4 [1, 0] []
+        )
+      ⟩
+  · exact ⟨19,
+      (((TW4_mul [1, 0, 1, 1, 0, 1] 1)).trans
+        (sphericalTriangleWord_replace 2 3 4 [1, 0] []
           (a := [1, 1, 0, 1, 1]) (b := [0, 1, 0, 1, 0]) triangleRule4_7
-      _ = TW4 [1, 1, 0, 1, 0] :=
-        sphericalTriangleWord_replace 2 3 4 [1] [1, 0, 1, 0]
+        )).trans
+        (sphericalTriangleWord_replace 2 3 4 [1] [1, 0, 1, 0]
           (a := [0, 0]) (b := []) triangleRule4_0
+        )⟩
 
 private theorem triangleNormalStep4_23 (g : Fin 2) :
     ∃ j : Fin 24, TW4 (triangleNormals4 23) * sphericalTriangleGenerator 2 3 4 g =
       TW4 (triangleNormals4 j) := by
   fin_cases g
-  · refine ⟨22, ?_⟩
-    change TW4 [0, 1, 0, 1, 1, 0, 1] * sphericalTriangleGenerator 2 3 4 0 = TW4 [1, 0, 1, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 4 0,
-      ← sphericalTriangleWord_append 2 3 4 [0, 1, 0, 1, 1, 0, 1] [0]]
-    change TW4 [0, 1, 0, 1, 1, 0, 1, 0] = TW4 [1, 0, 1, 1, 0, 1]
-    exact sphericalTriangleWord_replace 2 3 4 [] []
+  · exact ⟨22, (TW4_mul [0, 1, 0, 1, 1, 0, 1] 0).trans
+        (sphericalTriangleWord_replace 2 3 4 [] []
           (a := [0, 1, 0, 1, 1, 0, 1, 0]) (b := [1, 0, 1, 1, 0, 1]) triangleRule4_9
-  · refine ⟨21, ?_⟩
-    change TW4 [0, 1, 0, 1, 1, 0, 1] * sphericalTriangleGenerator 2 3 4 1 = TW4 [0, 1, 1, 0, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 4 1,
-      ← sphericalTriangleWord_append 2 3 4 [0, 1, 0, 1, 1, 0, 1] [1]]
-    change TW4 [0, 1, 0, 1, 1, 0, 1, 1] = TW4 [0, 1, 1, 0, 1, 0]
-    calc
-      TW4 [0, 1, 0, 1, 1, 0, 1, 1] = TW4 [0, 1, 0, 0, 1, 0, 1, 0] :=
-        sphericalTriangleWord_replace 2 3 4 [0, 1, 0] []
+        )
+      ⟩
+  · exact ⟨21,
+      (((TW4_mul [0, 1, 0, 1, 1, 0, 1] 1)).trans
+        (sphericalTriangleWord_replace 2 3 4 [0, 1, 0] []
           (a := [1, 1, 0, 1, 1]) (b := [0, 1, 0, 1, 0]) triangleRule4_7
-      _ = TW4 [0, 1, 1, 0, 1, 0] :=
-        sphericalTriangleWord_replace 2 3 4 [0, 1] [1, 0, 1, 0]
+        )).trans
+        (sphericalTriangleWord_replace 2 3 4 [0, 1] [1, 0, 1, 0]
           (a := [0, 0]) (b := []) triangleRule4_0
+        )⟩
 
 private theorem triangleNormals4_closed (i : Fin 24) (g : Fin 2) :
     ∃ j : Fin 24, TW4 (triangleNormals4 i) * sphericalTriangleGenerator 2 3 4 g =
@@ -1059,6 +815,10 @@ theorem finite_sphericalTriangleGroup_2_3_4 : Finite (SphericalTriangleGroup 2 3
     triangleNormals4 ⟨0, rfl⟩ triangleNormals4_closed
 
 private abbrev TW5 (w : List (Fin 2)) := sphericalTriangleWord 2 3 5 w
+
+private theorem TW5_mul (l : List (Fin 2)) (g : Fin 2) :
+    TW5 l * sphericalTriangleGenerator 2 3 5 g = TW5 (l ++ [g]) := by
+  rw [← sphericalTriangleWord_singleton 2 3 5 g, ← sphericalTriangleWord_append 2 3 5 l [g]]
 
 private theorem triangleRule5_0 : TW5 [0, 0] = TW5 [] := by
   simpa [sphericalTriangleWord, pow_succ, mul_assoc] using sphericalTriangleX_pow 2 3 5
@@ -1266,1189 +1026,698 @@ private theorem triangleNormalStep5_0 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 0) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨1, ?_⟩
-    change TW5 [] * sphericalTriangleGenerator 2 3 5 0 = TW5 [0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [] [0]]
-    change TW5 [0] = TW5 [0]
-    rfl
-  · refine ⟨2, ?_⟩
-    change TW5 [] * sphericalTriangleGenerator 2 3 5 1 = TW5 [1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [] [1]]
-    change TW5 [1] = TW5 [1]
-    rfl
+  · exact ⟨1, (TW5_mul [] 0)⟩
+  · exact ⟨2, (TW5_mul [] 1)⟩
 
 private theorem triangleNormalStep5_1 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 1) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨0, ?_⟩
-    change TW5 [0] * sphericalTriangleGenerator 2 3 5 0 = TW5 []
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [0] [0]]
-    change TW5 [0, 0] = TW5 []
-    exact sphericalTriangleWord_replace 2 3 5 [] []
+  · exact ⟨0, (TW5_mul [0] 0).trans
+        (sphericalTriangleWord_replace 2 3 5 [] []
           (a := [0, 0]) (b := []) triangleRule5_0
-  · refine ⟨3, ?_⟩
-    change TW5 [0] * sphericalTriangleGenerator 2 3 5 1 = TW5 [0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [0] [1]]
-    change TW5 [0, 1] = TW5 [0, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨3, (TW5_mul [0] 1)⟩
 
 private theorem triangleNormalStep5_2 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 2) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨4, ?_⟩
-    change TW5 [1] * sphericalTriangleGenerator 2 3 5 0 = TW5 [1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [1] [0]]
-    change TW5 [1, 0] = TW5 [1, 0]
-    rfl
-  · refine ⟨5, ?_⟩
-    change TW5 [1] * sphericalTriangleGenerator 2 3 5 1 = TW5 [1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [1] [1]]
-    change TW5 [1, 1] = TW5 [1, 1]
-    rfl
+  · exact ⟨4, (TW5_mul [1] 0)⟩
+  · exact ⟨5, (TW5_mul [1] 1)⟩
 
 private theorem triangleNormalStep5_3 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 3) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨6, ?_⟩
-    change TW5 [0, 1] * sphericalTriangleGenerator 2 3 5 0 = TW5 [0, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1] [0]]
-    change TW5 [0, 1, 0] = TW5 [0, 1, 0]
-    rfl
-  · refine ⟨7, ?_⟩
-    change TW5 [0, 1] * sphericalTriangleGenerator 2 3 5 1 = TW5 [0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1] [1]]
-    change TW5 [0, 1, 1] = TW5 [0, 1, 1]
-    rfl
+  · exact ⟨6, (TW5_mul [0, 1] 0)⟩
+  · exact ⟨7, (TW5_mul [0, 1] 1)⟩
 
 private theorem triangleNormalStep5_4 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 4) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨2, ?_⟩
-    change TW5 [1, 0] * sphericalTriangleGenerator 2 3 5 0 = TW5 [1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0] [0]]
-    change TW5 [1, 0, 0] = TW5 [1]
-    exact sphericalTriangleWord_replace 2 3 5 [1] []
+  · exact ⟨2, (TW5_mul [1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 5 [1] []
           (a := [0, 0]) (b := []) triangleRule5_0
-  · refine ⟨8, ?_⟩
-    change TW5 [1, 0] * sphericalTriangleGenerator 2 3 5 1 = TW5 [1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0] [1]]
-    change TW5 [1, 0, 1] = TW5 [1, 0, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨8, (TW5_mul [1, 0] 1)⟩
 
 private theorem triangleNormalStep5_5 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 5) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨9, ?_⟩
-    change TW5 [1, 1] * sphericalTriangleGenerator 2 3 5 0 = TW5 [1, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [1, 1] [0]]
-    change TW5 [1, 1, 0] = TW5 [1, 1, 0]
-    rfl
-  · refine ⟨0, ?_⟩
-    change TW5 [1, 1] * sphericalTriangleGenerator 2 3 5 1 = TW5 []
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [1, 1] [1]]
-    change TW5 [1, 1, 1] = TW5 []
-    exact sphericalTriangleWord_replace 2 3 5 [] []
+  · exact ⟨9, (TW5_mul [1, 1] 0)⟩
+  · exact ⟨0, (TW5_mul [1, 1] 1).trans
+        (sphericalTriangleWord_replace 2 3 5 [] []
           (a := [1, 1, 1]) (b := []) triangleRule5_1
+        )
+      ⟩
 
 private theorem triangleNormalStep5_6 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 6) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨3, ?_⟩
-    change TW5 [0, 1, 0] * sphericalTriangleGenerator 2 3 5 0 = TW5 [0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0] [0]]
-    change TW5 [0, 1, 0, 0] = TW5 [0, 1]
-    exact sphericalTriangleWord_replace 2 3 5 [0, 1] []
+  · exact ⟨3, (TW5_mul [0, 1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 5 [0, 1] []
           (a := [0, 0]) (b := []) triangleRule5_0
-  · refine ⟨10, ?_⟩
-    change TW5 [0, 1, 0] * sphericalTriangleGenerator 2 3 5 1 = TW5 [0, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0] [1]]
-    change TW5 [0, 1, 0, 1] = TW5 [0, 1, 0, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨10, (TW5_mul [0, 1, 0] 1)⟩
 
 private theorem triangleNormalStep5_7 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 7) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨11, ?_⟩
-    change TW5 [0, 1, 1] * sphericalTriangleGenerator 2 3 5 0 = TW5 [0, 1, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 1] [0]]
-    change TW5 [0, 1, 1, 0] = TW5 [0, 1, 1, 0]
-    rfl
-  · refine ⟨1, ?_⟩
-    change TW5 [0, 1, 1] * sphericalTriangleGenerator 2 3 5 1 = TW5 [0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 1] [1]]
-    change TW5 [0, 1, 1, 1] = TW5 [0]
-    exact sphericalTriangleWord_replace 2 3 5 [0] []
+  · exact ⟨11, (TW5_mul [0, 1, 1] 0)⟩
+  · exact ⟨1, (TW5_mul [0, 1, 1] 1).trans
+        (sphericalTriangleWord_replace 2 3 5 [0] []
           (a := [1, 1, 1]) (b := []) triangleRule5_1
+        )
+      ⟩
 
 private theorem triangleNormalStep5_8 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 8) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨12, ?_⟩
-    change TW5 [1, 0, 1] * sphericalTriangleGenerator 2 3 5 0 = TW5 [1, 0, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0, 1] [0]]
-    change TW5 [1, 0, 1, 0] = TW5 [1, 0, 1, 0]
-    rfl
-  · refine ⟨13, ?_⟩
-    change TW5 [1, 0, 1] * sphericalTriangleGenerator 2 3 5 1 = TW5 [1, 0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0, 1] [1]]
-    change TW5 [1, 0, 1, 1] = TW5 [1, 0, 1, 1]
-    rfl
+  · exact ⟨12, (TW5_mul [1, 0, 1] 0)⟩
+  · exact ⟨13, (TW5_mul [1, 0, 1] 1)⟩
 
 private theorem triangleNormalStep5_9 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 9) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨5, ?_⟩
-    change TW5 [1, 1, 0] * sphericalTriangleGenerator 2 3 5 0 = TW5 [1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [1, 1, 0] [0]]
-    change TW5 [1, 1, 0, 0] = TW5 [1, 1]
-    exact sphericalTriangleWord_replace 2 3 5 [1, 1] []
+  · exact ⟨5, (TW5_mul [1, 1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 5 [1, 1] []
           (a := [0, 0]) (b := []) triangleRule5_0
-  · refine ⟨14, ?_⟩
-    change TW5 [1, 1, 0] * sphericalTriangleGenerator 2 3 5 1 = TW5 [1, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [1, 1, 0] [1]]
-    change TW5 [1, 1, 0, 1] = TW5 [1, 1, 0, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨14, (TW5_mul [1, 1, 0] 1)⟩
 
 private theorem triangleNormalStep5_10 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 10) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨15, ?_⟩
-    change TW5 [0, 1, 0, 1] * sphericalTriangleGenerator 2 3 5 0 = TW5 [0, 1, 0, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0, 1] [0]]
-    change TW5 [0, 1, 0, 1, 0] = TW5 [0, 1, 0, 1, 0]
-    rfl
-  · refine ⟨16, ?_⟩
-    change TW5 [0, 1, 0, 1] * sphericalTriangleGenerator 2 3 5 1 = TW5 [0, 1, 0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0, 1] [1]]
-    change TW5 [0, 1, 0, 1, 1] = TW5 [0, 1, 0, 1, 1]
-    rfl
+  · exact ⟨15, (TW5_mul [0, 1, 0, 1] 0)⟩
+  · exact ⟨16, (TW5_mul [0, 1, 0, 1] 1)⟩
 
 private theorem triangleNormalStep5_11 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 11) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨7, ?_⟩
-    change TW5 [0, 1, 1, 0] * sphericalTriangleGenerator 2 3 5 0 = TW5 [0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 1, 0] [0]]
-    change TW5 [0, 1, 1, 0, 0] = TW5 [0, 1, 1]
-    exact sphericalTriangleWord_replace 2 3 5 [0, 1, 1] []
+  · exact ⟨7, (TW5_mul [0, 1, 1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 5 [0, 1, 1] []
           (a := [0, 0]) (b := []) triangleRule5_0
-  · refine ⟨17, ?_⟩
-    change TW5 [0, 1, 1, 0] * sphericalTriangleGenerator 2 3 5 1 = TW5 [0, 1, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 1, 0] [1]]
-    change TW5 [0, 1, 1, 0, 1] = TW5 [0, 1, 1, 0, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨17, (TW5_mul [0, 1, 1, 0] 1)⟩
 
 private theorem triangleNormalStep5_12 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 12) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨8, ?_⟩
-    change TW5 [1, 0, 1, 0] * sphericalTriangleGenerator 2 3 5 0 = TW5 [1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0, 1, 0] [0]]
-    change TW5 [1, 0, 1, 0, 0] = TW5 [1, 0, 1]
-    exact sphericalTriangleWord_replace 2 3 5 [1, 0, 1] []
+  · exact ⟨8, (TW5_mul [1, 0, 1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 5 [1, 0, 1] []
           (a := [0, 0]) (b := []) triangleRule5_0
-  · refine ⟨18, ?_⟩
-    change TW5 [1, 0, 1, 0] * sphericalTriangleGenerator 2 3 5 1 = TW5 [1, 0, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0, 1, 0] [1]]
-    change TW5 [1, 0, 1, 0, 1] = TW5 [1, 0, 1, 0, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨18, (TW5_mul [1, 0, 1, 0] 1)⟩
 
 private theorem triangleNormalStep5_13 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 13) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨19, ?_⟩
-    change TW5 [1, 0, 1, 1] * sphericalTriangleGenerator 2 3 5 0 = TW5 [1, 0, 1, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0, 1, 1] [0]]
-    change TW5 [1, 0, 1, 1, 0] = TW5 [1, 0, 1, 1, 0]
-    rfl
-  · refine ⟨4, ?_⟩
-    change TW5 [1, 0, 1, 1] * sphericalTriangleGenerator 2 3 5 1 = TW5 [1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0, 1, 1] [1]]
-    change TW5 [1, 0, 1, 1, 1] = TW5 [1, 0]
-    exact sphericalTriangleWord_replace 2 3 5 [1, 0] []
+  · exact ⟨19, (TW5_mul [1, 0, 1, 1] 0)⟩
+  · exact ⟨4, (TW5_mul [1, 0, 1, 1] 1).trans
+        (sphericalTriangleWord_replace 2 3 5 [1, 0] []
           (a := [1, 1, 1]) (b := []) triangleRule5_1
+        )
+      ⟩
 
 private theorem triangleNormalStep5_14 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 14) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨20, ?_⟩
-    change TW5 [1, 1, 0, 1] * sphericalTriangleGenerator 2 3 5 0 = TW5 [1, 1, 0, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [1, 1, 0, 1] [0]]
-    change TW5 [1, 1, 0, 1, 0] = TW5 [1, 1, 0, 1, 0]
-    rfl
-  · refine ⟨21, ?_⟩
-    change TW5 [1, 1, 0, 1] * sphericalTriangleGenerator 2 3 5 1 = TW5 [1, 1, 0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [1, 1, 0, 1] [1]]
-    change TW5 [1, 1, 0, 1, 1] = TW5 [1, 1, 0, 1, 1]
-    rfl
+  · exact ⟨20, (TW5_mul [1, 1, 0, 1] 0)⟩
+  · exact ⟨21, (TW5_mul [1, 1, 0, 1] 1)⟩
 
 private theorem triangleNormalStep5_15 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 15) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨10, ?_⟩
-    change TW5 [0, 1, 0, 1, 0] * sphericalTriangleGenerator 2 3 5 0 = TW5 [0, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0, 1, 0] [0]]
-    change TW5 [0, 1, 0, 1, 0, 0] = TW5 [0, 1, 0, 1]
-    exact sphericalTriangleWord_replace 2 3 5 [0, 1, 0, 1] []
+  · exact ⟨10, (TW5_mul [0, 1, 0, 1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 5 [0, 1, 0, 1] []
           (a := [0, 0]) (b := []) triangleRule5_0
-  · refine ⟨22, ?_⟩
-    change TW5 [0, 1, 0, 1, 0] * sphericalTriangleGenerator 2 3 5 1 = TW5 [0, 1, 0, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0, 1, 0] [1]]
-    change TW5 [0, 1, 0, 1, 0, 1] = TW5 [0, 1, 0, 1, 0, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨22, (TW5_mul [0, 1, 0, 1, 0] 1)⟩
 
 private theorem triangleNormalStep5_16 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 16) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨23, ?_⟩
-    change TW5 [0, 1, 0, 1, 1] * sphericalTriangleGenerator 2 3 5 0 = TW5 [0, 1, 0, 1, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0, 1, 1] [0]]
-    change TW5 [0, 1, 0, 1, 1, 0] = TW5 [0, 1, 0, 1, 1, 0]
-    rfl
-  · refine ⟨6, ?_⟩
-    change TW5 [0, 1, 0, 1, 1] * sphericalTriangleGenerator 2 3 5 1 = TW5 [0, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0, 1, 1] [1]]
-    change TW5 [0, 1, 0, 1, 1, 1] = TW5 [0, 1, 0]
-    exact sphericalTriangleWord_replace 2 3 5 [0, 1, 0] []
+  · exact ⟨23, (TW5_mul [0, 1, 0, 1, 1] 0)⟩
+  · exact ⟨6, (TW5_mul [0, 1, 0, 1, 1] 1).trans
+        (sphericalTriangleWord_replace 2 3 5 [0, 1, 0] []
           (a := [1, 1, 1]) (b := []) triangleRule5_1
+        )
+      ⟩
 
 private theorem triangleNormalStep5_17 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 17) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨24, ?_⟩
-    change TW5 [0, 1, 1, 0, 1] * sphericalTriangleGenerator 2 3 5 0 = TW5 [0, 1, 1, 0, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 1, 0, 1] [0]]
-    change TW5 [0, 1, 1, 0, 1, 0] = TW5 [0, 1, 1, 0, 1, 0]
-    rfl
-  · refine ⟨25, ?_⟩
-    change TW5 [0, 1, 1, 0, 1] * sphericalTriangleGenerator 2 3 5 1 = TW5 [0, 1, 1, 0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 1, 0, 1] [1]]
-    change TW5 [0, 1, 1, 0, 1, 1] = TW5 [0, 1, 1, 0, 1, 1]
-    rfl
+  · exact ⟨24, (TW5_mul [0, 1, 1, 0, 1] 0)⟩
+  · exact ⟨25, (TW5_mul [0, 1, 1, 0, 1] 1)⟩
 
 private theorem triangleNormalStep5_18 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 18) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨25, ?_⟩
-    change TW5 [1, 0, 1, 0, 1] * sphericalTriangleGenerator 2 3 5 0 = TW5 [0, 1, 1, 0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0, 1, 0, 1] [0]]
-    change TW5 [1, 0, 1, 0, 1, 0] = TW5 [0, 1, 1, 0, 1, 1]
-    exact sphericalTriangleWord_replace 2 3 5 [] []
+  · exact ⟨25, (TW5_mul [1, 0, 1, 0, 1] 0).trans
+        (sphericalTriangleWord_replace 2 3 5 [] []
           (a := [1, 0, 1, 0, 1, 0]) (b := [0, 1, 1, 0, 1, 1]) triangleRule5_10
-  · refine ⟨26, ?_⟩
-    change TW5 [1, 0, 1, 0, 1] * sphericalTriangleGenerator 2 3 5 1 = TW5 [1, 0, 1, 0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0, 1, 0, 1] [1]]
-    change TW5 [1, 0, 1, 0, 1, 1] = TW5 [1, 0, 1, 0, 1, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨26, (TW5_mul [1, 0, 1, 0, 1] 1)⟩
 
 private theorem triangleNormalStep5_19 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 19) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨13, ?_⟩
-    change TW5 [1, 0, 1, 1, 0] * sphericalTriangleGenerator 2 3 5 0 = TW5 [1, 0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0, 1, 1, 0] [0]]
-    change TW5 [1, 0, 1, 1, 0, 0] = TW5 [1, 0, 1, 1]
-    exact sphericalTriangleWord_replace 2 3 5 [1, 0, 1, 1] []
+  · exact ⟨13, (TW5_mul [1, 0, 1, 1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 5 [1, 0, 1, 1] []
           (a := [0, 0]) (b := []) triangleRule5_0
-  · refine ⟨27, ?_⟩
-    change TW5 [1, 0, 1, 1, 0] * sphericalTriangleGenerator 2 3 5 1 = TW5 [1, 0, 1, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0, 1, 1, 0] [1]]
-    change TW5 [1, 0, 1, 1, 0, 1] = TW5 [1, 0, 1, 1, 0, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨27, (TW5_mul [1, 0, 1, 1, 0] 1)⟩
 
 private theorem triangleNormalStep5_20 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 20) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨14, ?_⟩
-    change TW5 [1, 1, 0, 1, 0] * sphericalTriangleGenerator 2 3 5 0 = TW5 [1, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [1, 1, 0, 1, 0] [0]]
-    change TW5 [1, 1, 0, 1, 0, 0] = TW5 [1, 1, 0, 1]
-    exact sphericalTriangleWord_replace 2 3 5 [1, 1, 0, 1] []
+  · exact ⟨14, (TW5_mul [1, 1, 0, 1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 5 [1, 1, 0, 1] []
           (a := [0, 0]) (b := []) triangleRule5_0
-  · refine ⟨28, ?_⟩
-    change TW5 [1, 1, 0, 1, 0] * sphericalTriangleGenerator 2 3 5 1 = TW5 [1, 1, 0, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [1, 1, 0, 1, 0] [1]]
-    change TW5 [1, 1, 0, 1, 0, 1] = TW5 [1, 1, 0, 1, 0, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨28, (TW5_mul [1, 1, 0, 1, 0] 1)⟩
 
 private theorem triangleNormalStep5_21 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 21) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨22, ?_⟩
-    change TW5 [1, 1, 0, 1, 1] * sphericalTriangleGenerator 2 3 5 0 = TW5 [0, 1, 0, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [1, 1, 0, 1, 1] [0]]
-    change TW5 [1, 1, 0, 1, 1, 0] = TW5 [0, 1, 0, 1, 0, 1]
-    exact sphericalTriangleWord_replace 2 3 5 [] []
+  · exact ⟨22, (TW5_mul [1, 1, 0, 1, 1] 0).trans
+        (sphericalTriangleWord_replace 2 3 5 [] []
           (a := [1, 1, 0, 1, 1, 0]) (b := [0, 1, 0, 1, 0, 1]) triangleRule5_9
-  · refine ⟨9, ?_⟩
-    change TW5 [1, 1, 0, 1, 1] * sphericalTriangleGenerator 2 3 5 1 = TW5 [1, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [1, 1, 0, 1, 1] [1]]
-    change TW5 [1, 1, 0, 1, 1, 1] = TW5 [1, 1, 0]
-    exact sphericalTriangleWord_replace 2 3 5 [1, 1, 0] []
+        )
+      ⟩
+  · exact ⟨9, (TW5_mul [1, 1, 0, 1, 1] 1).trans
+        (sphericalTriangleWord_replace 2 3 5 [1, 1, 0] []
           (a := [1, 1, 1]) (b := []) triangleRule5_1
+        )
+      ⟩
 
 private theorem triangleNormalStep5_22 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 22) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨21, ?_⟩
-    change TW5 [0, 1, 0, 1, 0, 1] * sphericalTriangleGenerator 2 3 5 0 = TW5 [1, 1, 0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0, 1, 0, 1] [0]]
-    change TW5 [0, 1, 0, 1, 0, 1, 0] = TW5 [1, 1, 0, 1, 1]
-    exact sphericalTriangleWord_replace 2 3 5 [] []
+  · exact ⟨21, (TW5_mul [0, 1, 0, 1, 0, 1] 0).trans
+        (sphericalTriangleWord_replace 2 3 5 [] []
           (a := [0, 1, 0, 1, 0, 1, 0]) (b := [1, 1, 0, 1, 1]) triangleRule5_7
-  · refine ⟨29, ?_⟩
-    change TW5 [0, 1, 0, 1, 0, 1] * sphericalTriangleGenerator 2 3 5 1 = TW5 [0, 1, 0, 1, 0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0, 1, 0, 1] [1]]
-    change TW5 [0, 1, 0, 1, 0, 1, 1] = TW5 [0, 1, 0, 1, 0, 1, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨29, (TW5_mul [0, 1, 0, 1, 0, 1] 1)⟩
 
 private theorem triangleNormalStep5_23 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 23) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨16, ?_⟩
-    change TW5 [0, 1, 0, 1, 1, 0] * sphericalTriangleGenerator 2 3 5 0 = TW5 [0, 1, 0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0, 1, 1, 0] [0]]
-    change TW5 [0, 1, 0, 1, 1, 0, 0] = TW5 [0, 1, 0, 1, 1]
-    exact sphericalTriangleWord_replace 2 3 5 [0, 1, 0, 1, 1] []
+  · exact ⟨16, (TW5_mul [0, 1, 0, 1, 1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 5 [0, 1, 0, 1, 1] []
           (a := [0, 0]) (b := []) triangleRule5_0
-  · refine ⟨30, ?_⟩
-    change TW5 [0, 1, 0, 1, 1, 0] * sphericalTriangleGenerator 2 3 5 1 = TW5 [0, 1, 0, 1, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0, 1, 1, 0] [1]]
-    change TW5 [0, 1, 0, 1, 1, 0, 1] = TW5 [0, 1, 0, 1, 1, 0, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨30, (TW5_mul [0, 1, 0, 1, 1, 0] 1)⟩
 
 private theorem triangleNormalStep5_24 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 24) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨17, ?_⟩
-    change TW5 [0, 1, 1, 0, 1, 0] * sphericalTriangleGenerator 2 3 5 0 = TW5 [0, 1, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 1, 0, 1, 0] [0]]
-    change TW5 [0, 1, 1, 0, 1, 0, 0] = TW5 [0, 1, 1, 0, 1]
-    exact sphericalTriangleWord_replace 2 3 5 [0, 1, 1, 0, 1] []
+  · exact ⟨17, (TW5_mul [0, 1, 1, 0, 1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 5 [0, 1, 1, 0, 1] []
           (a := [0, 0]) (b := []) triangleRule5_0
-  · refine ⟨31, ?_⟩
-    change TW5 [0, 1, 1, 0, 1, 0] * sphericalTriangleGenerator 2 3 5 1 = TW5 [0, 1, 1, 0, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 1, 0, 1, 0] [1]]
-    change TW5 [0, 1, 1, 0, 1, 0, 1] = TW5 [0, 1, 1, 0, 1, 0, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨31, (TW5_mul [0, 1, 1, 0, 1, 0] 1)⟩
 
 private theorem triangleNormalStep5_25 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 25) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨18, ?_⟩
-    change TW5 [0, 1, 1, 0, 1, 1] * sphericalTriangleGenerator 2 3 5 0 = TW5 [1, 0, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 1, 0, 1, 1] [0]]
-    change TW5 [0, 1, 1, 0, 1, 1, 0] = TW5 [1, 0, 1, 0, 1]
-    calc
-      TW5 [0, 1, 1, 0, 1, 1, 0] = TW5 [0, 0, 1, 0, 1, 0, 1] :=
-        sphericalTriangleWord_replace 2 3 5 [0] []
+  · exact ⟨18,
+      (((TW5_mul [0, 1, 1, 0, 1, 1] 0)).trans
+        (sphericalTriangleWord_replace 2 3 5 [0] []
           (a := [1, 1, 0, 1, 1, 0]) (b := [0, 1, 0, 1, 0, 1]) triangleRule5_9
-      _ = TW5 [1, 0, 1, 0, 1] :=
-        sphericalTriangleWord_replace 2 3 5 [] [1, 0, 1, 0, 1]
+        )).trans
+        (sphericalTriangleWord_replace 2 3 5 [] [1, 0, 1, 0, 1]
           (a := [0, 0]) (b := []) triangleRule5_0
-  · refine ⟨11, ?_⟩
-    change TW5 [0, 1, 1, 0, 1, 1] * sphericalTriangleGenerator 2 3 5 1 = TW5 [0, 1, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 1, 0, 1, 1] [1]]
-    change TW5 [0, 1, 1, 0, 1, 1, 1] = TW5 [0, 1, 1, 0]
-    exact sphericalTriangleWord_replace 2 3 5 [0, 1, 1, 0] []
+        )⟩
+  · exact ⟨11, (TW5_mul [0, 1, 1, 0, 1, 1] 1).trans
+        (sphericalTriangleWord_replace 2 3 5 [0, 1, 1, 0] []
           (a := [1, 1, 1]) (b := []) triangleRule5_1
+        )
+      ⟩
 
 private theorem triangleNormalStep5_26 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 26) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨32, ?_⟩
-    change TW5 [1, 0, 1, 0, 1, 1] * sphericalTriangleGenerator 2 3 5 0 = TW5 [1, 0, 1, 0, 1, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0, 1, 0, 1, 1] [0]]
-    change TW5 [1, 0, 1, 0, 1, 1, 0] = TW5 [1, 0, 1, 0, 1, 1, 0]
-    rfl
-  · refine ⟨12, ?_⟩
-    change TW5 [1, 0, 1, 0, 1, 1] * sphericalTriangleGenerator 2 3 5 1 = TW5 [1, 0, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0, 1, 0, 1, 1] [1]]
-    change TW5 [1, 0, 1, 0, 1, 1, 1] = TW5 [1, 0, 1, 0]
-    exact sphericalTriangleWord_replace 2 3 5 [1, 0, 1, 0] []
+  · exact ⟨32, (TW5_mul [1, 0, 1, 0, 1, 1] 0)⟩
+  · exact ⟨12, (TW5_mul [1, 0, 1, 0, 1, 1] 1).trans
+        (sphericalTriangleWord_replace 2 3 5 [1, 0, 1, 0] []
           (a := [1, 1, 1]) (b := []) triangleRule5_1
+        )
+      ⟩
 
 private theorem triangleNormalStep5_27 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 27) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨33, ?_⟩
-    change TW5 [1, 0, 1, 1, 0, 1] * sphericalTriangleGenerator 2 3 5 0 = TW5 [1, 0, 1, 1, 0, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0, 1, 1, 0, 1] [0]]
-    change TW5 [1, 0, 1, 1, 0, 1, 0] = TW5 [1, 0, 1, 1, 0, 1, 0]
-    rfl
-  · refine ⟨34, ?_⟩
-    change TW5 [1, 0, 1, 1, 0, 1] * sphericalTriangleGenerator 2 3 5 1 = TW5 [1, 0, 1, 1, 0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0, 1, 1, 0, 1] [1]]
-    change TW5 [1, 0, 1, 1, 0, 1, 1] = TW5 [1, 0, 1, 1, 0, 1, 1]
-    rfl
+  · exact ⟨33, (TW5_mul [1, 0, 1, 1, 0, 1] 0)⟩
+  · exact ⟨34, (TW5_mul [1, 0, 1, 1, 0, 1] 1)⟩
 
 private theorem triangleNormalStep5_28 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 28) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨34, ?_⟩
-    change TW5 [1, 1, 0, 1, 0, 1] * sphericalTriangleGenerator 2 3 5 0 = TW5 [1, 0, 1, 1, 0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [1, 1, 0, 1, 0, 1] [0]]
-    change TW5 [1, 1, 0, 1, 0, 1, 0] = TW5 [1, 0, 1, 1, 0, 1, 1]
-    exact sphericalTriangleWord_replace 2 3 5 [1] []
+  · exact ⟨34, (TW5_mul [1, 1, 0, 1, 0, 1] 0).trans
+        (sphericalTriangleWord_replace 2 3 5 [1] []
           (a := [1, 0, 1, 0, 1, 0]) (b := [0, 1, 1, 0, 1, 1]) triangleRule5_10
-  · refine ⟨35, ?_⟩
-    change TW5 [1, 1, 0, 1, 0, 1] * sphericalTriangleGenerator 2 3 5 1 = TW5 [1, 1, 0, 1, 0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [1, 1, 0, 1, 0, 1] [1]]
-    change TW5 [1, 1, 0, 1, 0, 1, 1] = TW5 [1, 1, 0, 1, 0, 1, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨35, (TW5_mul [1, 1, 0, 1, 0, 1] 1)⟩
 
 private theorem triangleNormalStep5_29 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 29) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨36, ?_⟩
-    change TW5 [0, 1, 0, 1, 0, 1, 1] *
-      sphericalTriangleGenerator 2 3 5 0 = TW5 [0, 1, 0, 1, 0, 1, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0, 1, 0, 1, 1] [0]]
-    change TW5 [0, 1, 0, 1, 0, 1, 1, 0] = TW5 [0, 1, 0, 1, 0, 1, 1, 0]
-    rfl
-  · refine ⟨15, ?_⟩
-    change TW5 [0, 1, 0, 1, 0, 1, 1] * sphericalTriangleGenerator 2 3 5 1 = TW5 [0, 1, 0, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0, 1, 0, 1, 1] [1]]
-    change TW5 [0, 1, 0, 1, 0, 1, 1, 1] = TW5 [0, 1, 0, 1, 0]
-    exact sphericalTriangleWord_replace 2 3 5 [0, 1, 0, 1, 0] []
+  · exact ⟨36, (TW5_mul [0, 1, 0, 1, 0, 1, 1] 0)⟩
+  · exact ⟨15, (TW5_mul [0, 1, 0, 1, 0, 1, 1] 1).trans
+        (sphericalTriangleWord_replace 2 3 5 [0, 1, 0, 1, 0] []
           (a := [1, 1, 1]) (b := []) triangleRule5_1
+        )
+      ⟩
 
 private theorem triangleNormalStep5_30 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 30) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨37, ?_⟩
-    change TW5 [0, 1, 0, 1, 1, 0, 1] *
-      sphericalTriangleGenerator 2 3 5 0 = TW5 [0, 1, 0, 1, 1, 0, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0, 1, 1, 0, 1] [0]]
-    change TW5 [0, 1, 0, 1, 1, 0, 1, 0] = TW5 [0, 1, 0, 1, 1, 0, 1, 0]
-    rfl
-  · refine ⟨38, ?_⟩
-    change TW5 [0, 1, 0, 1, 1, 0, 1] *
-      sphericalTriangleGenerator 2 3 5 1 = TW5 [0, 1, 0, 1, 1, 0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0, 1, 1, 0, 1] [1]]
-    change TW5 [0, 1, 0, 1, 1, 0, 1, 1] = TW5 [0, 1, 0, 1, 1, 0, 1, 1]
-    rfl
+  · exact ⟨37, (TW5_mul [0, 1, 0, 1, 1, 0, 1] 0)⟩
+  · exact ⟨38, (TW5_mul [0, 1, 0, 1, 1, 0, 1] 1)⟩
 
 private theorem triangleNormalStep5_31 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 31) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨38, ?_⟩
-    change TW5 [0, 1, 1, 0, 1, 0, 1] *
-      sphericalTriangleGenerator 2 3 5 0 = TW5 [0, 1, 0, 1, 1, 0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 1, 0, 1, 0, 1] [0]]
-    change TW5 [0, 1, 1, 0, 1, 0, 1, 0] = TW5 [0, 1, 0, 1, 1, 0, 1, 1]
-    exact sphericalTriangleWord_replace 2 3 5 [0, 1] []
+  · exact ⟨38, (TW5_mul [0, 1, 1, 0, 1, 0, 1] 0).trans
+        (sphericalTriangleWord_replace 2 3 5 [0, 1] []
           (a := [1, 0, 1, 0, 1, 0]) (b := [0, 1, 1, 0, 1, 1]) triangleRule5_10
-  · refine ⟨39, ?_⟩
-    change TW5 [0, 1, 1, 0, 1, 0, 1] *
-      sphericalTriangleGenerator 2 3 5 1 = TW5 [0, 1, 1, 0, 1, 0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 1, 0, 1, 0, 1] [1]]
-    change TW5 [0, 1, 1, 0, 1, 0, 1, 1] = TW5 [0, 1, 1, 0, 1, 0, 1, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨39, (TW5_mul [0, 1, 1, 0, 1, 0, 1] 1)⟩
 
 private theorem triangleNormalStep5_32 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 32) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨26, ?_⟩
-    change TW5 [1, 0, 1, 0, 1, 1, 0] * sphericalTriangleGenerator 2 3 5 0 = TW5 [1, 0, 1, 0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0, 1, 0, 1, 1, 0] [0]]
-    change TW5 [1, 0, 1, 0, 1, 1, 0, 0] = TW5 [1, 0, 1, 0, 1, 1]
-    exact sphericalTriangleWord_replace 2 3 5 [1, 0, 1, 0, 1, 1] []
+  · exact ⟨26, (TW5_mul [1, 0, 1, 0, 1, 1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 5 [1, 0, 1, 0, 1, 1] []
           (a := [0, 0]) (b := []) triangleRule5_0
-  · refine ⟨40, ?_⟩
-    change TW5 [1, 0, 1, 0, 1, 1, 0] *
-      sphericalTriangleGenerator 2 3 5 1 = TW5 [1, 0, 1, 0, 1, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0, 1, 0, 1, 1, 0] [1]]
-    change TW5 [1, 0, 1, 0, 1, 1, 0, 1] = TW5 [1, 0, 1, 0, 1, 1, 0, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨40, (TW5_mul [1, 0, 1, 0, 1, 1, 0] 1)⟩
 
 private theorem triangleNormalStep5_33 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 33) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨27, ?_⟩
-    change TW5 [1, 0, 1, 1, 0, 1, 0] * sphericalTriangleGenerator 2 3 5 0 = TW5 [1, 0, 1, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0, 1, 1, 0, 1, 0] [0]]
-    change TW5 [1, 0, 1, 1, 0, 1, 0, 0] = TW5 [1, 0, 1, 1, 0, 1]
-    exact sphericalTriangleWord_replace 2 3 5 [1, 0, 1, 1, 0, 1] []
+  · exact ⟨27, (TW5_mul [1, 0, 1, 1, 0, 1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 5 [1, 0, 1, 1, 0, 1] []
           (a := [0, 0]) (b := []) triangleRule5_0
-  · refine ⟨41, ?_⟩
-    change TW5 [1, 0, 1, 1, 0, 1, 0] *
-      sphericalTriangleGenerator 2 3 5 1 = TW5 [1, 0, 1, 1, 0, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0, 1, 1, 0, 1, 0] [1]]
-    change TW5 [1, 0, 1, 1, 0, 1, 0, 1] = TW5 [1, 0, 1, 1, 0, 1, 0, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨41, (TW5_mul [1, 0, 1, 1, 0, 1, 0] 1)⟩
 
 private theorem triangleNormalStep5_34 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 34) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨28, ?_⟩
-    change TW5 [1, 0, 1, 1, 0, 1, 1] * sphericalTriangleGenerator 2 3 5 0 = TW5 [1, 1, 0, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0, 1, 1, 0, 1, 1] [0]]
-    change TW5 [1, 0, 1, 1, 0, 1, 1, 0] = TW5 [1, 1, 0, 1, 0, 1]
-    calc
-      TW5 [1, 0, 1, 1, 0, 1, 1, 0] = TW5 [1, 0, 0, 1, 0, 1, 0, 1] :=
-        sphericalTriangleWord_replace 2 3 5 [1, 0] []
+  · exact ⟨28,
+      (((TW5_mul [1, 0, 1, 1, 0, 1, 1] 0)).trans
+        (sphericalTriangleWord_replace 2 3 5 [1, 0] []
           (a := [1, 1, 0, 1, 1, 0]) (b := [0, 1, 0, 1, 0, 1]) triangleRule5_9
-      _ = TW5 [1, 1, 0, 1, 0, 1] :=
-        sphericalTriangleWord_replace 2 3 5 [1] [1, 0, 1, 0, 1]
+        )).trans
+        (sphericalTriangleWord_replace 2 3 5 [1] [1, 0, 1, 0, 1]
           (a := [0, 0]) (b := []) triangleRule5_0
-  · refine ⟨19, ?_⟩
-    change TW5 [1, 0, 1, 1, 0, 1, 1] * sphericalTriangleGenerator 2 3 5 1 = TW5 [1, 0, 1, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0, 1, 1, 0, 1, 1] [1]]
-    change TW5 [1, 0, 1, 1, 0, 1, 1, 1] = TW5 [1, 0, 1, 1, 0]
-    exact sphericalTriangleWord_replace 2 3 5 [1, 0, 1, 1, 0] []
+        )⟩
+  · exact ⟨19, (TW5_mul [1, 0, 1, 1, 0, 1, 1] 1).trans
+        (sphericalTriangleWord_replace 2 3 5 [1, 0, 1, 1, 0] []
           (a := [1, 1, 1]) (b := []) triangleRule5_1
+        )
+      ⟩
 
 private theorem triangleNormalStep5_35 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 35) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨42, ?_⟩
-    change TW5 [1, 1, 0, 1, 0, 1, 1] *
-      sphericalTriangleGenerator 2 3 5 0 = TW5 [1, 1, 0, 1, 0, 1, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [1, 1, 0, 1, 0, 1, 1] [0]]
-    change TW5 [1, 1, 0, 1, 0, 1, 1, 0] = TW5 [1, 1, 0, 1, 0, 1, 1, 0]
-    rfl
-  · refine ⟨20, ?_⟩
-    change TW5 [1, 1, 0, 1, 0, 1, 1] * sphericalTriangleGenerator 2 3 5 1 = TW5 [1, 1, 0, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [1, 1, 0, 1, 0, 1, 1] [1]]
-    change TW5 [1, 1, 0, 1, 0, 1, 1, 1] = TW5 [1, 1, 0, 1, 0]
-    exact sphericalTriangleWord_replace 2 3 5 [1, 1, 0, 1, 0] []
+  · exact ⟨42, (TW5_mul [1, 1, 0, 1, 0, 1, 1] 0)⟩
+  · exact ⟨20, (TW5_mul [1, 1, 0, 1, 0, 1, 1] 1).trans
+        (sphericalTriangleWord_replace 2 3 5 [1, 1, 0, 1, 0] []
           (a := [1, 1, 1]) (b := []) triangleRule5_1
+        )
+      ⟩
 
 private theorem triangleNormalStep5_36 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 36) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨29, ?_⟩
-    change TW5 [0, 1, 0, 1, 0, 1, 1, 0] *
-      sphericalTriangleGenerator 2 3 5 0 = TW5 [0, 1, 0, 1, 0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0, 1, 0, 1, 1, 0] [0]]
-    change TW5 [0, 1, 0, 1, 0, 1, 1, 0, 0] = TW5 [0, 1, 0, 1, 0, 1, 1]
-    exact sphericalTriangleWord_replace 2 3 5 [0, 1, 0, 1, 0, 1, 1] []
+  · exact ⟨29, (TW5_mul [0, 1, 0, 1, 0, 1, 1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 5 [0, 1, 0, 1, 0, 1, 1] []
           (a := [0, 0]) (b := []) triangleRule5_0
-  · refine ⟨43, ?_⟩
-    change TW5 [0, 1, 0, 1, 0, 1, 1, 0] *
-      sphericalTriangleGenerator 2 3 5 1 = TW5 [0, 1, 0, 1, 0, 1, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0, 1, 0, 1, 1, 0] [1]]
-    change TW5 [0, 1, 0, 1, 0, 1, 1, 0, 1] = TW5 [0, 1, 0, 1, 0, 1, 1, 0, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨43, (TW5_mul [0, 1, 0, 1, 0, 1, 1, 0] 1)⟩
 
 private theorem triangleNormalStep5_37 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 37) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨30, ?_⟩
-    change TW5 [0, 1, 0, 1, 1, 0, 1, 0] *
-      sphericalTriangleGenerator 2 3 5 0 = TW5 [0, 1, 0, 1, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0, 1, 1, 0, 1, 0] [0]]
-    change TW5 [0, 1, 0, 1, 1, 0, 1, 0, 0] = TW5 [0, 1, 0, 1, 1, 0, 1]
-    exact sphericalTriangleWord_replace 2 3 5 [0, 1, 0, 1, 1, 0, 1] []
+  · exact ⟨30, (TW5_mul [0, 1, 0, 1, 1, 0, 1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 5 [0, 1, 0, 1, 1, 0, 1] []
           (a := [0, 0]) (b := []) triangleRule5_0
-  · refine ⟨44, ?_⟩
-    change TW5 [0, 1, 0, 1, 1, 0, 1, 0] *
-      sphericalTriangleGenerator 2 3 5 1 = TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0, 1, 1, 0, 1, 0] [1]]
-    change TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1] = TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨44, (TW5_mul [0, 1, 0, 1, 1, 0, 1, 0] 1)⟩
 
 private theorem triangleNormalStep5_38 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 38) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨31, ?_⟩
-    change TW5 [0, 1, 0, 1, 1, 0, 1, 1] *
-      sphericalTriangleGenerator 2 3 5 0 = TW5 [0, 1, 1, 0, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0, 1, 1, 0, 1, 1] [0]]
-    change TW5 [0, 1, 0, 1, 1, 0, 1, 1, 0] = TW5 [0, 1, 1, 0, 1, 0, 1]
-    calc
-      TW5 [0, 1, 0, 1, 1, 0, 1, 1, 0] = TW5 [0, 1, 0, 0, 1, 0, 1, 0, 1] :=
-        sphericalTriangleWord_replace 2 3 5 [0, 1, 0] []
+  · exact ⟨31,
+      (((TW5_mul [0, 1, 0, 1, 1, 0, 1, 1] 0)).trans
+        (sphericalTriangleWord_replace 2 3 5 [0, 1, 0] []
           (a := [1, 1, 0, 1, 1, 0]) (b := [0, 1, 0, 1, 0, 1]) triangleRule5_9
-      _ = TW5 [0, 1, 1, 0, 1, 0, 1] :=
-        sphericalTriangleWord_replace 2 3 5 [0, 1] [1, 0, 1, 0, 1]
+        )).trans
+        (sphericalTriangleWord_replace 2 3 5 [0, 1] [1, 0, 1, 0, 1]
           (a := [0, 0]) (b := []) triangleRule5_0
-  · refine ⟨23, ?_⟩
-    change TW5 [0, 1, 0, 1, 1, 0, 1, 1] *
-      sphericalTriangleGenerator 2 3 5 1 = TW5 [0, 1, 0, 1, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0, 1, 1, 0, 1, 1] [1]]
-    change TW5 [0, 1, 0, 1, 1, 0, 1, 1, 1] = TW5 [0, 1, 0, 1, 1, 0]
-    exact sphericalTriangleWord_replace 2 3 5 [0, 1, 0, 1, 1, 0] []
+        )⟩
+  · exact ⟨23, (TW5_mul [0, 1, 0, 1, 1, 0, 1, 1] 1).trans
+        (sphericalTriangleWord_replace 2 3 5 [0, 1, 0, 1, 1, 0] []
           (a := [1, 1, 1]) (b := []) triangleRule5_1
+        )
+      ⟩
 
 private theorem triangleNormalStep5_39 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 39) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨45, ?_⟩
-    change TW5 [0, 1, 1, 0, 1, 0, 1, 1] *
-      sphericalTriangleGenerator 2 3 5 0 = TW5 [0, 1, 1, 0, 1, 0, 1, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 1, 0, 1, 0, 1, 1] [0]]
-    change TW5 [0, 1, 1, 0, 1, 0, 1, 1, 0] = TW5 [0, 1, 1, 0, 1, 0, 1, 1, 0]
-    rfl
-  · refine ⟨24, ?_⟩
-    change TW5 [0, 1, 1, 0, 1, 0, 1, 1] *
-      sphericalTriangleGenerator 2 3 5 1 = TW5 [0, 1, 1, 0, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 1, 0, 1, 0, 1, 1] [1]]
-    change TW5 [0, 1, 1, 0, 1, 0, 1, 1, 1] = TW5 [0, 1, 1, 0, 1, 0]
-    exact sphericalTriangleWord_replace 2 3 5 [0, 1, 1, 0, 1, 0] []
+  · exact ⟨45, (TW5_mul [0, 1, 1, 0, 1, 0, 1, 1] 0)⟩
+  · exact ⟨24, (TW5_mul [0, 1, 1, 0, 1, 0, 1, 1] 1).trans
+        (sphericalTriangleWord_replace 2 3 5 [0, 1, 1, 0, 1, 0] []
           (a := [1, 1, 1]) (b := []) triangleRule5_1
+        )
+      ⟩
 
 private theorem triangleNormalStep5_40 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 40) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨46, ?_⟩
-    change TW5 [1, 0, 1, 0, 1, 1, 0, 1] *
-      sphericalTriangleGenerator 2 3 5 0 = TW5 [1, 0, 1, 0, 1, 1, 0, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0, 1, 0, 1, 1, 0, 1] [0]]
-    change TW5 [1, 0, 1, 0, 1, 1, 0, 1, 0] = TW5 [1, 0, 1, 0, 1, 1, 0, 1, 0]
-    rfl
-  · refine ⟨47, ?_⟩
-    change TW5 [1, 0, 1, 0, 1, 1, 0, 1] *
-      sphericalTriangleGenerator 2 3 5 1 = TW5 [1, 0, 1, 0, 1, 1, 0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0, 1, 0, 1, 1, 0, 1] [1]]
-    change TW5 [1, 0, 1, 0, 1, 1, 0, 1, 1] = TW5 [1, 0, 1, 0, 1, 1, 0, 1, 1]
-    rfl
+  · exact ⟨46, (TW5_mul [1, 0, 1, 0, 1, 1, 0, 1] 0)⟩
+  · exact ⟨47, (TW5_mul [1, 0, 1, 0, 1, 1, 0, 1] 1)⟩
 
 private theorem triangleNormalStep5_41 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 41) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨47, ?_⟩
-    change TW5 [1, 0, 1, 1, 0, 1, 0, 1] *
-      sphericalTriangleGenerator 2 3 5 0 = TW5 [1, 0, 1, 0, 1, 1, 0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0, 1, 1, 0, 1, 0, 1] [0]]
-    change TW5 [1, 0, 1, 1, 0, 1, 0, 1, 0] = TW5 [1, 0, 1, 0, 1, 1, 0, 1, 1]
-    exact sphericalTriangleWord_replace 2 3 5 [1, 0, 1] []
+  · exact ⟨47, (TW5_mul [1, 0, 1, 1, 0, 1, 0, 1] 0).trans
+        (sphericalTriangleWord_replace 2 3 5 [1, 0, 1] []
           (a := [1, 0, 1, 0, 1, 0]) (b := [0, 1, 1, 0, 1, 1]) triangleRule5_10
-  · refine ⟨48, ?_⟩
-    change TW5 [1, 0, 1, 1, 0, 1, 0, 1] *
-      sphericalTriangleGenerator 2 3 5 1 = TW5 [1, 0, 1, 1, 0, 1, 0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0, 1, 1, 0, 1, 0, 1] [1]]
-    change TW5 [1, 0, 1, 1, 0, 1, 0, 1, 1] = TW5 [1, 0, 1, 1, 0, 1, 0, 1, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨48, (TW5_mul [1, 0, 1, 1, 0, 1, 0, 1] 1)⟩
 
 private theorem triangleNormalStep5_42 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 42) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨35, ?_⟩
-    change TW5 [1, 1, 0, 1, 0, 1, 1, 0] *
-      sphericalTriangleGenerator 2 3 5 0 = TW5 [1, 1, 0, 1, 0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [1, 1, 0, 1, 0, 1, 1, 0] [0]]
-    change TW5 [1, 1, 0, 1, 0, 1, 1, 0, 0] = TW5 [1, 1, 0, 1, 0, 1, 1]
-    exact sphericalTriangleWord_replace 2 3 5 [1, 1, 0, 1, 0, 1, 1] []
+  · exact ⟨35, (TW5_mul [1, 1, 0, 1, 0, 1, 1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 5 [1, 1, 0, 1, 0, 1, 1] []
           (a := [0, 0]) (b := []) triangleRule5_0
-  · refine ⟨49, ?_⟩
-    change TW5 [1, 1, 0, 1, 0, 1, 1, 0] *
-      sphericalTriangleGenerator 2 3 5 1 = TW5 [1, 1, 0, 1, 0, 1, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [1, 1, 0, 1, 0, 1, 1, 0] [1]]
-    change TW5 [1, 1, 0, 1, 0, 1, 1, 0, 1] = TW5 [1, 1, 0, 1, 0, 1, 1, 0, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨49, (TW5_mul [1, 1, 0, 1, 0, 1, 1, 0] 1)⟩
 
 private theorem triangleNormalStep5_43 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 43) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨50, ?_⟩
-    change TW5 [0, 1, 0, 1, 0, 1, 1, 0, 1] *
-      sphericalTriangleGenerator 2 3 5 0 = TW5 [0, 1, 0, 1, 0, 1, 1, 0, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0, 1, 0, 1, 1, 0, 1] [0]]
-    change TW5 [0, 1, 0, 1, 0, 1, 1, 0, 1, 0] = TW5 [0, 1, 0, 1, 0, 1, 1, 0, 1, 0]
-    rfl
-  · refine ⟨51, ?_⟩
-    change TW5 [0, 1, 0, 1, 0, 1, 1, 0, 1] *
-      sphericalTriangleGenerator 2 3 5 1 = TW5 [0, 1, 0, 1, 0, 1, 1, 0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0, 1, 0, 1, 1, 0, 1] [1]]
-    change TW5 [0, 1, 0, 1, 0, 1, 1, 0, 1, 1] = TW5 [0, 1, 0, 1, 0, 1, 1, 0, 1, 1]
-    rfl
+  · exact ⟨50, (TW5_mul [0, 1, 0, 1, 0, 1, 1, 0, 1] 0)⟩
+  · exact ⟨51, (TW5_mul [0, 1, 0, 1, 0, 1, 1, 0, 1] 1)⟩
 
 private theorem triangleNormalStep5_44 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 44) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨51, ?_⟩
-    change TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1] *
-      sphericalTriangleGenerator 2 3 5 0 = TW5 [0, 1, 0, 1, 0, 1, 1, 0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0, 1, 1, 0, 1, 0, 1] [0]]
-    change TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 0] = TW5 [0, 1, 0, 1, 0, 1, 1, 0, 1, 1]
-    exact sphericalTriangleWord_replace 2 3 5 [0, 1, 0, 1] []
+  · exact ⟨51, (TW5_mul [0, 1, 0, 1, 1, 0, 1, 0, 1] 0).trans
+        (sphericalTriangleWord_replace 2 3 5 [0, 1, 0, 1] []
           (a := [1, 0, 1, 0, 1, 0]) (b := [0, 1, 1, 0, 1, 1]) triangleRule5_10
-  · refine ⟨52, ?_⟩
-    change TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1] *
-      sphericalTriangleGenerator 2 3 5 1 = TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0, 1, 1, 0, 1, 0, 1] [1]]
-    change TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1] = TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨52, (TW5_mul [0, 1, 0, 1, 1, 0, 1, 0, 1] 1)⟩
 
 private theorem triangleNormalStep5_45 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 45) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨39, ?_⟩
-    change TW5 [0, 1, 1, 0, 1, 0, 1, 1, 0] *
-      sphericalTriangleGenerator 2 3 5 0 = TW5 [0, 1, 1, 0, 1, 0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 1, 0, 1, 0, 1, 1, 0] [0]]
-    change TW5 [0, 1, 1, 0, 1, 0, 1, 1, 0, 0] = TW5 [0, 1, 1, 0, 1, 0, 1, 1]
-    exact sphericalTriangleWord_replace 2 3 5 [0, 1, 1, 0, 1, 0, 1, 1] []
+  · exact ⟨39, (TW5_mul [0, 1, 1, 0, 1, 0, 1, 1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 5 [0, 1, 1, 0, 1, 0, 1, 1] []
           (a := [0, 0]) (b := []) triangleRule5_0
-  · refine ⟨53, ?_⟩
-    change TW5 [0, 1, 1, 0, 1, 0, 1, 1, 0] *
-      sphericalTriangleGenerator 2 3 5 1 = TW5 [0, 1, 1, 0, 1, 0, 1, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 1, 0, 1, 0, 1, 1, 0] [1]]
-    change TW5 [0, 1, 1, 0, 1, 0, 1, 1, 0, 1] = TW5 [0, 1, 1, 0, 1, 0, 1, 1, 0, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨53, (TW5_mul [0, 1, 1, 0, 1, 0, 1, 1, 0] 1)⟩
 
 private theorem triangleNormalStep5_46 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 46) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨40, ?_⟩
-    change TW5 [1, 0, 1, 0, 1, 1, 0, 1, 0] *
-      sphericalTriangleGenerator 2 3 5 0 = TW5 [1, 0, 1, 0, 1, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0, 1, 0, 1, 1, 0, 1, 0] [0]]
-    change TW5 [1, 0, 1, 0, 1, 1, 0, 1, 0, 0] = TW5 [1, 0, 1, 0, 1, 1, 0, 1]
-    exact sphericalTriangleWord_replace 2 3 5 [1, 0, 1, 0, 1, 1, 0, 1] []
+  · exact ⟨40, (TW5_mul [1, 0, 1, 0, 1, 1, 0, 1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 5 [1, 0, 1, 0, 1, 1, 0, 1] []
           (a := [0, 0]) (b := []) triangleRule5_0
-  · refine ⟨45, ?_⟩
-    change TW5 [1, 0, 1, 0, 1, 1, 0, 1, 0] *
-      sphericalTriangleGenerator 2 3 5 1 = TW5 [0, 1, 1, 0, 1, 0, 1, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0, 1, 0, 1, 1, 0, 1, 0] [1]]
-    change TW5 [1, 0, 1, 0, 1, 1, 0, 1, 0, 1] = TW5 [0, 1, 1, 0, 1, 0, 1, 1, 0]
-    exact sphericalTriangleWord_replace 2 3 5 [] []
+        )
+      ⟩
+  · exact ⟨45, (TW5_mul [1, 0, 1, 0, 1, 1, 0, 1, 0] 1).trans
+        (sphericalTriangleWord_replace 2 3 5 [] []
           (a := [1, 0, 1, 0, 1, 1, 0, 1, 0, 1]) (b := [0, 1, 1, 0, 1, 0, 1, 1, 0]) triangleRule5_12
+        )
+      ⟩
 
 private theorem triangleNormalStep5_47 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 47) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨41, ?_⟩
-    change TW5 [1, 0, 1, 0, 1, 1, 0, 1, 1] *
-      sphericalTriangleGenerator 2 3 5 0 = TW5 [1, 0, 1, 1, 0, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0, 1, 0, 1, 1, 0, 1, 1] [0]]
-    change TW5 [1, 0, 1, 0, 1, 1, 0, 1, 1, 0] = TW5 [1, 0, 1, 1, 0, 1, 0, 1]
-    calc
-      TW5 [1, 0, 1, 0, 1, 1, 0, 1, 1, 0] = TW5 [1, 0, 1, 0, 0, 1, 0, 1, 0, 1] :=
-        sphericalTriangleWord_replace 2 3 5 [1, 0, 1, 0] []
+  · exact ⟨41,
+      (((TW5_mul [1, 0, 1, 0, 1, 1, 0, 1, 1] 0)).trans
+        (sphericalTriangleWord_replace 2 3 5 [1, 0, 1, 0] []
           (a := [1, 1, 0, 1, 1, 0]) (b := [0, 1, 0, 1, 0, 1]) triangleRule5_9
-      _ = TW5 [1, 0, 1, 1, 0, 1, 0, 1] :=
-        sphericalTriangleWord_replace 2 3 5 [1, 0, 1] [1, 0, 1, 0, 1]
+        )).trans
+        (sphericalTriangleWord_replace 2 3 5 [1, 0, 1] [1, 0, 1, 0, 1]
           (a := [0, 0]) (b := []) triangleRule5_0
-  · refine ⟨32, ?_⟩
-    change TW5 [1, 0, 1, 0, 1, 1, 0, 1, 1] *
-      sphericalTriangleGenerator 2 3 5 1 = TW5 [1, 0, 1, 0, 1, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0, 1, 0, 1, 1, 0, 1, 1] [1]]
-    change TW5 [1, 0, 1, 0, 1, 1, 0, 1, 1, 1] = TW5 [1, 0, 1, 0, 1, 1, 0]
-    exact sphericalTriangleWord_replace 2 3 5 [1, 0, 1, 0, 1, 1, 0] []
+        )⟩
+  · exact ⟨32, (TW5_mul [1, 0, 1, 0, 1, 1, 0, 1, 1] 1).trans
+        (sphericalTriangleWord_replace 2 3 5 [1, 0, 1, 0, 1, 1, 0] []
           (a := [1, 1, 1]) (b := []) triangleRule5_1
+        )
+      ⟩
 
 private theorem triangleNormalStep5_48 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 48) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨54, ?_⟩
-    change TW5 [1, 0, 1, 1, 0, 1, 0, 1, 1] *
-      sphericalTriangleGenerator 2 3 5 0 = TW5 [1, 0, 1, 1, 0, 1, 0, 1, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0, 1, 1, 0, 1, 0, 1, 1] [0]]
-    change TW5 [1, 0, 1, 1, 0, 1, 0, 1, 1, 0] = TW5 [1, 0, 1, 1, 0, 1, 0, 1, 1, 0]
-    rfl
-  · refine ⟨33, ?_⟩
-    change TW5 [1, 0, 1, 1, 0, 1, 0, 1, 1] *
-      sphericalTriangleGenerator 2 3 5 1 = TW5 [1, 0, 1, 1, 0, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0, 1, 1, 0, 1, 0, 1, 1] [1]]
-    change TW5 [1, 0, 1, 1, 0, 1, 0, 1, 1, 1] = TW5 [1, 0, 1, 1, 0, 1, 0]
-    exact sphericalTriangleWord_replace 2 3 5 [1, 0, 1, 1, 0, 1, 0] []
+  · exact ⟨54, (TW5_mul [1, 0, 1, 1, 0, 1, 0, 1, 1] 0)⟩
+  · exact ⟨33, (TW5_mul [1, 0, 1, 1, 0, 1, 0, 1, 1] 1).trans
+        (sphericalTriangleWord_replace 2 3 5 [1, 0, 1, 1, 0, 1, 0] []
           (a := [1, 1, 1]) (b := []) triangleRule5_1
+        )
+      ⟩
 
 private theorem triangleNormalStep5_49 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 49) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨55, ?_⟩
-    change TW5 [1, 1, 0, 1, 0, 1, 1, 0, 1] *
-      sphericalTriangleGenerator 2 3 5 0 = TW5 [1, 1, 0, 1, 0, 1, 1, 0, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [1, 1, 0, 1, 0, 1, 1, 0, 1] [0]]
-    change TW5 [1, 1, 0, 1, 0, 1, 1, 0, 1, 0] = TW5 [1, 1, 0, 1, 0, 1, 1, 0, 1, 0]
-    rfl
-  · refine ⟨50, ?_⟩
-    change TW5 [1, 1, 0, 1, 0, 1, 1, 0, 1] *
-      sphericalTriangleGenerator 2 3 5 1 = TW5 [0, 1, 0, 1, 0, 1, 1, 0, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [1, 1, 0, 1, 0, 1, 1, 0, 1] [1]]
-    change TW5 [1, 1, 0, 1, 0, 1, 1, 0, 1, 1] = TW5 [0, 1, 0, 1, 0, 1, 1, 0, 1, 0]
-    exact sphericalTriangleWord_replace 2 3 5 [] []
+  · exact ⟨55, (TW5_mul [1, 1, 0, 1, 0, 1, 1, 0, 1] 0)⟩
+  · exact ⟨50, (TW5_mul [1, 1, 0, 1, 0, 1, 1, 0, 1] 1).trans
+        (sphericalTriangleWord_replace 2 3 5 [] []
           (a := [1, 1, 0, 1, 0, 1, 1, 0, 1, 1])
-            (b := [0, 1, 0, 1, 0, 1, 1, 0, 1, 0]) triangleRule5_13
+          (b := [0, 1, 0, 1, 0, 1, 1, 0, 1, 0]) triangleRule5_13
+        )
+      ⟩
 
 private theorem triangleNormalStep5_50 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 50) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨43, ?_⟩
-    change TW5 [0, 1, 0, 1, 0, 1, 1, 0, 1, 0] *
-      sphericalTriangleGenerator 2 3 5 0 = TW5 [0, 1, 0, 1, 0, 1, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0, 1, 0, 1, 1, 0, 1, 0] [0]]
-    change TW5 [0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 0] = TW5 [0, 1, 0, 1, 0, 1, 1, 0, 1]
-    exact sphericalTriangleWord_replace 2 3 5 [0, 1, 0, 1, 0, 1, 1, 0, 1] []
+  · exact ⟨43, (TW5_mul [0, 1, 0, 1, 0, 1, 1, 0, 1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 5 [0, 1, 0, 1, 0, 1, 1, 0, 1] []
           (a := [0, 0]) (b := []) triangleRule5_0
-  · refine ⟨42, ?_⟩
-    change TW5 [0, 1, 0, 1, 0, 1, 1, 0, 1, 0] *
-      sphericalTriangleGenerator 2 3 5 1 = TW5 [1, 1, 0, 1, 0, 1, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0, 1, 0, 1, 1, 0, 1, 0] [1]]
-    change TW5 [0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1] = TW5 [1, 1, 0, 1, 0, 1, 1, 0]
-    exact sphericalTriangleWord_replace 2 3 5 [] []
+        )
+      ⟩
+  · exact ⟨42, (TW5_mul [0, 1, 0, 1, 0, 1, 1, 0, 1, 0] 1).trans
+        (sphericalTriangleWord_replace 2 3 5 [] []
           (a := [0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1]) (b := [1, 1, 0, 1, 0, 1, 1, 0]) triangleRule5_11
+        )
+      ⟩
 
 private theorem triangleNormalStep5_51 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 51) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨44, ?_⟩
-    change TW5 [0, 1, 0, 1, 0, 1, 1, 0, 1, 1] *
-      sphericalTriangleGenerator 2 3 5 0 = TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0, 1, 0, 1, 1, 0, 1, 1] [0]]
-    change TW5 [0, 1, 0, 1, 0, 1, 1, 0, 1, 1, 0] = TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1]
-    calc
-      TW5 [0, 1, 0, 1, 0, 1, 1, 0, 1, 1, 0] = TW5 [0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1] :=
-        sphericalTriangleWord_replace 2 3 5 [0, 1, 0, 1, 0] []
+  · exact ⟨44,
+      (((TW5_mul [0, 1, 0, 1, 0, 1, 1, 0, 1, 1] 0)).trans
+        (sphericalTriangleWord_replace 2 3 5 [0, 1, 0, 1, 0] []
           (a := [1, 1, 0, 1, 1, 0]) (b := [0, 1, 0, 1, 0, 1]) triangleRule5_9
-      _ = TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1] :=
-        sphericalTriangleWord_replace 2 3 5 [0, 1, 0, 1] [1, 0, 1, 0, 1]
+        )).trans
+        (sphericalTriangleWord_replace 2 3 5 [0, 1, 0, 1] [1, 0, 1, 0, 1]
           (a := [0, 0]) (b := []) triangleRule5_0
-  · refine ⟨36, ?_⟩
-    change TW5 [0, 1, 0, 1, 0, 1, 1, 0, 1, 1] *
-      sphericalTriangleGenerator 2 3 5 1 = TW5 [0, 1, 0, 1, 0, 1, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0, 1, 0, 1, 1, 0, 1, 1] [1]]
-    change TW5 [0, 1, 0, 1, 0, 1, 1, 0, 1, 1, 1] = TW5 [0, 1, 0, 1, 0, 1, 1, 0]
-    exact sphericalTriangleWord_replace 2 3 5 [0, 1, 0, 1, 0, 1, 1, 0] []
+        )⟩
+  · exact ⟨36, (TW5_mul [0, 1, 0, 1, 0, 1, 1, 0, 1, 1] 1).trans
+        (sphericalTriangleWord_replace 2 3 5 [0, 1, 0, 1, 0, 1, 1, 0] []
           (a := [1, 1, 1]) (b := []) triangleRule5_1
+        )
+      ⟩
 
 private theorem triangleNormalStep5_52 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 52) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨56, ?_⟩
-    change TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1] *
-      sphericalTriangleGenerator 2 3 5 0 = TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1] [0]]
-    change TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0] = TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0]
-    rfl
-  · refine ⟨37, ?_⟩
-    change TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1] *
-      sphericalTriangleGenerator 2 3 5 1 = TW5 [0, 1, 0, 1, 1, 0, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1] [1]]
-    change TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1] = TW5 [0, 1, 0, 1, 1, 0, 1, 0]
-    exact sphericalTriangleWord_replace 2 3 5 [0, 1, 0, 1, 1, 0, 1, 0] []
+  · exact ⟨56, (TW5_mul [0, 1, 0, 1, 1, 0, 1, 0, 1, 1] 0)⟩
+  · exact ⟨37, (TW5_mul [0, 1, 0, 1, 1, 0, 1, 0, 1, 1] 1).trans
+        (sphericalTriangleWord_replace 2 3 5 [0, 1, 0, 1, 1, 0, 1, 0] []
           (a := [1, 1, 1]) (b := []) triangleRule5_1
+        )
+      ⟩
 
 private theorem triangleNormalStep5_53 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 53) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨57, ?_⟩
-    change TW5 [0, 1, 1, 0, 1, 0, 1, 1, 0, 1] *
-      sphericalTriangleGenerator 2 3 5 0 = TW5 [0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 1, 0, 1, 0, 1, 1, 0, 1] [0]]
-    change TW5 [0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0] = TW5 [0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0]
-    rfl
-  · refine ⟨46, ?_⟩
-    change TW5 [0, 1, 1, 0, 1, 0, 1, 1, 0, 1] *
-      sphericalTriangleGenerator 2 3 5 1 = TW5 [1, 0, 1, 0, 1, 1, 0, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 1, 0, 1, 0, 1, 1, 0, 1] [1]]
-    change TW5 [0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1] = TW5 [1, 0, 1, 0, 1, 1, 0, 1, 0]
-    calc
-      TW5 [0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1] = TW5 [0, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0] :=
-        sphericalTriangleWord_replace 2 3 5 [0] []
+  · exact ⟨57, (TW5_mul [0, 1, 1, 0, 1, 0, 1, 1, 0, 1] 0)⟩
+  · exact ⟨46,
+      (((TW5_mul [0, 1, 1, 0, 1, 0, 1, 1, 0, 1] 1)).trans
+        (sphericalTriangleWord_replace 2 3 5 [0] []
           (a := [1, 1, 0, 1, 0, 1, 1, 0, 1, 1])
-            (b := [0, 1, 0, 1, 0, 1, 1, 0, 1, 0]) triangleRule5_13
-      _ = TW5 [1, 0, 1, 0, 1, 1, 0, 1, 0] :=
-        sphericalTriangleWord_replace 2 3 5 [] [1, 0, 1, 0, 1, 1, 0, 1, 0]
+          (b := [0, 1, 0, 1, 0, 1, 1, 0, 1, 0]) triangleRule5_13
+        )).trans
+        (sphericalTriangleWord_replace 2 3 5 [] [1, 0, 1, 0, 1, 1, 0, 1, 0]
           (a := [0, 0]) (b := []) triangleRule5_0
+        )⟩
 
 private theorem triangleNormalStep5_54 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 54) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨48, ?_⟩
-    change TW5 [1, 0, 1, 1, 0, 1, 0, 1, 1, 0] *
-      sphericalTriangleGenerator 2 3 5 0 = TW5 [1, 0, 1, 1, 0, 1, 0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0, 1, 1, 0, 1, 0, 1, 1, 0] [0]]
-    change TW5 [1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0] = TW5 [1, 0, 1, 1, 0, 1, 0, 1, 1]
-    exact sphericalTriangleWord_replace 2 3 5 [1, 0, 1, 1, 0, 1, 0, 1, 1] []
+  · exact ⟨48, (TW5_mul [1, 0, 1, 1, 0, 1, 0, 1, 1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 5 [1, 0, 1, 1, 0, 1, 0, 1, 1] []
           (a := [0, 0]) (b := []) triangleRule5_0
-  · refine ⟨58, ?_⟩
-    change TW5 [1, 0, 1, 1, 0, 1, 0, 1, 1, 0] *
-      sphericalTriangleGenerator 2 3 5 1 = TW5 [1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0, 1, 1, 0, 1, 0, 1, 1, 0] [1]]
-    change TW5 [1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1] = TW5 [1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨58, (TW5_mul [1, 0, 1, 1, 0, 1, 0, 1, 1, 0] 1)⟩
 
 private theorem triangleNormalStep5_55 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 55) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨49, ?_⟩
-    change TW5 [1, 1, 0, 1, 0, 1, 1, 0, 1, 0] *
-      sphericalTriangleGenerator 2 3 5 0 = TW5 [1, 1, 0, 1, 0, 1, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [1, 1, 0, 1, 0, 1, 1, 0, 1, 0] [0]]
-    change TW5 [1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 0] = TW5 [1, 1, 0, 1, 0, 1, 1, 0, 1]
-    exact sphericalTriangleWord_replace 2 3 5 [1, 1, 0, 1, 0, 1, 1, 0, 1] []
+  · exact ⟨49, (TW5_mul [1, 1, 0, 1, 0, 1, 1, 0, 1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 5 [1, 1, 0, 1, 0, 1, 1, 0, 1] []
           (a := [0, 0]) (b := []) triangleRule5_0
-  · refine ⟨54, ?_⟩
-    change TW5 [1, 1, 0, 1, 0, 1, 1, 0, 1, 0] *
-      sphericalTriangleGenerator 2 3 5 1 = TW5 [1, 0, 1, 1, 0, 1, 0, 1, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [1, 1, 0, 1, 0, 1, 1, 0, 1, 0] [1]]
-    change TW5 [1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1] = TW5 [1, 0, 1, 1, 0, 1, 0, 1, 1, 0]
-    exact sphericalTriangleWord_replace 2 3 5 [1] []
+        )
+      ⟩
+  · exact ⟨54, (TW5_mul [1, 1, 0, 1, 0, 1, 1, 0, 1, 0] 1).trans
+        (sphericalTriangleWord_replace 2 3 5 [1] []
           (a := [1, 0, 1, 0, 1, 1, 0, 1, 0, 1]) (b := [0, 1, 1, 0, 1, 0, 1, 1, 0]) triangleRule5_12
+        )
+      ⟩
 
 private theorem triangleNormalStep5_56 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 56) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨52, ?_⟩
-    change TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0] *
-      sphericalTriangleGenerator 2 3 5 0 = TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0] [0]]
-    change TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0] = TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1]
-    exact sphericalTriangleWord_replace 2 3 5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1] []
+  · exact ⟨52, (TW5_mul [0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1] []
           (a := [0, 0]) (b := []) triangleRule5_0
-  · refine ⟨59, ?_⟩
-    change TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0] *
-      sphericalTriangleGenerator 2 3 5 1 = TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0] [1]]
-    change TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1] = TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1]
-    rfl
+        )
+      ⟩
+  · exact ⟨59, (TW5_mul [0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0] 1)⟩
 
 private theorem triangleNormalStep5_57 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 57) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨53, ?_⟩
-    change TW5 [0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0] *
-      sphericalTriangleGenerator 2 3 5 0 = TW5 [0, 1, 1, 0, 1, 0, 1, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0] [0]]
-    change TW5 [0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 0] = TW5 [0, 1, 1, 0, 1, 0, 1, 1, 0, 1]
-    exact sphericalTriangleWord_replace 2 3 5 [0, 1, 1, 0, 1, 0, 1, 1, 0, 1] []
+  · exact ⟨53, (TW5_mul [0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0] 0).trans
+        (sphericalTriangleWord_replace 2 3 5 [0, 1, 1, 0, 1, 0, 1, 1, 0, 1] []
           (a := [0, 0]) (b := []) triangleRule5_0
-  · refine ⟨56, ?_⟩
-    change TW5 [0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0] *
-      sphericalTriangleGenerator 2 3 5 1 = TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0] [1]]
-    change TW5 [0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1] = TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0]
-    exact sphericalTriangleWord_replace 2 3 5 [0, 1] []
+        )
+      ⟩
+  · exact ⟨56, (TW5_mul [0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0] 1).trans
+        (sphericalTriangleWord_replace 2 3 5 [0, 1] []
           (a := [1, 0, 1, 0, 1, 1, 0, 1, 0, 1]) (b := [0, 1, 1, 0, 1, 0, 1, 1, 0]) triangleRule5_12
+        )
+      ⟩
 
 private theorem triangleNormalStep5_58 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 58) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨59, ?_⟩
-    change TW5 [1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1] *
-      sphericalTriangleGenerator 2 3 5 0 = TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1] [0]]
-    change TW5 [1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0] = TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1]
-    exact sphericalTriangleWord_replace 2 3 5 [] []
+  · exact ⟨59, (TW5_mul [1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1] 0).trans
+        (sphericalTriangleWord_replace 2 3 5 [] []
           (a := [1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0])
-            (b := [0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1]) triangleRule5_14
-  · refine ⟨55, ?_⟩
-    change TW5 [1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1] *
-      sphericalTriangleGenerator 2 3 5 1 = TW5 [1, 1, 0, 1, 0, 1, 1, 0, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1] [1]]
-    change TW5 [1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1] = TW5 [1, 1, 0, 1, 0, 1, 1, 0, 1, 0]
-    calc
-      TW5 [1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1] = TW5 [1, 0, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0] :=
-        sphericalTriangleWord_replace 2 3 5 [1, 0] []
+          (b := [0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1]) triangleRule5_14
+        )
+      ⟩
+  · exact ⟨55,
+      (((TW5_mul [1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1] 1)).trans
+        (sphericalTriangleWord_replace 2 3 5 [1, 0] []
           (a := [1, 1, 0, 1, 0, 1, 1, 0, 1, 1])
-            (b := [0, 1, 0, 1, 0, 1, 1, 0, 1, 0]) triangleRule5_13
-      _ = TW5 [1, 1, 0, 1, 0, 1, 1, 0, 1, 0] :=
-        sphericalTriangleWord_replace 2 3 5 [1] [1, 0, 1, 0, 1, 1, 0, 1, 0]
+          (b := [0, 1, 0, 1, 0, 1, 1, 0, 1, 0]) triangleRule5_13
+        )).trans
+        (sphericalTriangleWord_replace 2 3 5 [1] [1, 0, 1, 0, 1, 1, 0, 1, 0]
           (a := [0, 0]) (b := []) triangleRule5_0
+        )⟩
 
 private theorem triangleNormalStep5_59 (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 59) * sphericalTriangleGenerator 2 3 5 g =
       TW5 (triangleNormals5 j) := by
   fin_cases g
-  · refine ⟨58, ?_⟩
-    change TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1] *
-      sphericalTriangleGenerator 2 3 5 0 = TW5 [1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1]
-    rw [← sphericalTriangleWord_singleton 2 3 5 0,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1] [0]]
-    change TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0] = TW5 [1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1]
-    calc
-      TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0] = TW5 [0, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1] :=
-        sphericalTriangleWord_replace 2 3 5 [0] []
+  · exact ⟨58,
+      (((TW5_mul [0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1] 0)).trans
+        (sphericalTriangleWord_replace 2 3 5 [0] []
           (a := [1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0])
-            (b := [0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1]) triangleRule5_14
-      _ = TW5 [1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1] :=
-        sphericalTriangleWord_replace 2 3 5 [] [1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1]
+          (b := [0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1]) triangleRule5_14
+        )).trans
+        (sphericalTriangleWord_replace 2 3 5 [] [1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1]
           (a := [0, 0]) (b := []) triangleRule5_0
-  · refine ⟨57, ?_⟩
-    change TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1] *
-      sphericalTriangleGenerator 2 3 5 1 = TW5 [0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0]
-    rw [← sphericalTriangleWord_singleton 2 3 5 1,
-      ← sphericalTriangleWord_append 2 3 5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1] [1]]
-    change TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1] = TW5 [0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0]
-    calc
-      TW5 [0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1] = TW5 [0, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0] :=
-        sphericalTriangleWord_replace 2 3 5 [0, 1, 0] []
+        )⟩
+  · exact ⟨57,
+      (((TW5_mul [0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1] 1)).trans
+        (sphericalTriangleWord_replace 2 3 5 [0, 1, 0] []
           (a := [1, 1, 0, 1, 0, 1, 1, 0, 1, 1])
-            (b := [0, 1, 0, 1, 0, 1, 1, 0, 1, 0]) triangleRule5_13
-      _ = TW5 [0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0] :=
-        sphericalTriangleWord_replace 2 3 5 [0, 1] [1, 0, 1, 0, 1, 1, 0, 1, 0]
+          (b := [0, 1, 0, 1, 0, 1, 1, 0, 1, 0]) triangleRule5_13
+        )).trans
+        (sphericalTriangleWord_replace 2 3 5 [0, 1] [1, 0, 1, 0, 1, 1, 0, 1, 0]
           (a := [0, 0]) (b := []) triangleRule5_0
+        )⟩
 
 private theorem triangleNormals5_closed (i : Fin 60) (g : Fin 2) :
     ∃ j : Fin 60, TW5 (triangleNormals5 i) * sphericalTriangleGenerator 2 3 5 g =

@@ -65,10 +65,9 @@ theorem orientedDiffeomorph_collaredSphereGluing_connectedSum
     (d : OrientedBallChart N.toClosedOrientedManifold) :
     Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
       (collaredSphereGluing M N c d boundaryAttachment).toClosedOrientedManifold
-      (connectedSum M N).toClosedOrientedManifold) := by
-  simpa only [collaredSphereGluing, connectedSum] using
-    nonempty_orientedDiffeomorph_smoothConnectedSum_of_charts c (orientedBallChart M) d
-      (orientedBallChart N) boundaryAttachment
+      (connectedSum M N).toClosedOrientedManifold) :=
+  nonempty_orientedDiffeomorph_smoothConnectedSum_of_charts c (orientedBallChart M) d
+    (orientedBallChart N) boundaryAttachment
 
 theorem orientedDiffeomorph_collaredSphereGluing_finiteConnectedSum
     (M N : ConnectedClosedOrientedManifold.{u} 3)
@@ -76,9 +75,8 @@ theorem orientedDiffeomorph_collaredSphereGluing_finiteConnectedSum
     (d : OrientedBallChart N.toClosedOrientedManifold) :
     Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
       (collaredSphereGluing M N c d boundaryAttachment).toClosedOrientedManifold
-      (finiteConnectedSum [M, N]).toClosedOrientedManifold) := by
-  simpa only [finiteConnectedSum_cons_cons, finiteConnectedSum_singleton] using
-    orientedDiffeomorph_collaredSphereGluing_connectedSum M N c d
+      (finiteConnectedSum [M, N]).toClosedOrientedManifold) :=
+  orientedDiffeomorph_collaredSphereGluing_connectedSum M N c d
 
 theorem orientedDiffeomorph_collaredSphereGluing_of_collarExtension
     (M N : ConnectedClosedOrientedManifold.{u} 3)
@@ -97,13 +95,13 @@ theorem freeProduct_collaredSphereGluing (M N : ConnectedClosedOrientedManifold.
     Nonempty (FundamentalGroup (collaredSphereGluing M N c d boundaryAttachment).Carrier
         (chosenPoint (collaredSphereGluing M N c d boundaryAttachment)) ≃*
       Monoid.Coprod (FundamentalGroup M.Carrier (chosenPoint M))
-        (FundamentalGroup N.Carrier (chosenPoint N))) := by
-  obtain ⟨e⟩ := orientedDiffeomorph_collaredSphereGluing_connectedSum M N c d
-  obtain ⟨h⟩ := fundamentalGroup_connectedSum_freeProduct M N
-  refine ⟨(fundamentalGroupMulEquivOfHomotopyEquiv e.1.toHomeomorph.toHomotopyEquiv
-    (chosenPoint _) (e.1 (chosenPoint _)) rfl).trans
-    ((FundamentalGroup.fundamentalGroupMulEquivOfPathConnected (e.1 (chosenPoint _))
-      (chosenPoint (connectedSum M N))).trans h)⟩
+        (FundamentalGroup N.Carrier (chosenPoint N))) :=
+  (orientedDiffeomorph_collaredSphereGluing_connectedSum M N c d).elim fun e =>
+    (fundamentalGroup_connectedSum_freeProduct M N).elim fun h =>
+      ⟨(fundamentalGroupMulEquivOfHomotopyEquiv e.1.toHomeomorph.toHomotopyEquiv
+        (chosenPoint _) (e.1 (chosenPoint _)) rfl).trans
+        ((FundamentalGroup.fundamentalGroupMulEquivOfPathConnected (e.1 (chosenPoint _))
+          (chosenPoint (connectedSum M N))).trans h)⟩
 
 structure CollaredBlock where
   block : ConnectedClosedOrientedManifold.{u} 3
@@ -178,12 +176,12 @@ theorem not_orientedDiffeomorph_seamGluing_singleton_of_isSphereTwoTimesCircleFa
     (hS : isSphereTwoTimesCircleFactor B.block) (i j : B.Sphere) :
     ¬ Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
       (B.seamGluing i j boundaryAttachment).toClosedOrientedManifold
-      (finiteConnectedSum [B.block]).toClosedOrientedManifold) := by
-  intro h
-  obtain ⟨e⟩ := B.orientedDiffeomorph_seamGluing_finiteConnectedSum i j
-  obtain ⟨e'⟩ := h
-  exact not_orientedDiffeomorph_cons_cons_singleton_of_isSphereTwoTimesCircleFactor hS
-    ⟨e.symm.trans e'⟩
+      (finiteConnectedSum [B.block]).toClosedOrientedManifold) :=
+  fun h =>
+    (B.orientedDiffeomorph_seamGluing_finiteConnectedSum i j).elim fun e =>
+      h.elim fun e' =>
+        not_orientedDiffeomorph_cons_cons_singleton_of_isSphereTwoTimesCircleFactor hS
+          ⟨e.symm.trans e'⟩
 
 theorem isEmpty_seamIndex [IsEmpty B.Sphere] : IsEmpty (B.Sphere × B.Sphere) := inferInstance
 
@@ -205,11 +203,10 @@ theorem orientedDiffeomorph_standardThreeSphereBlock_seamGluing :
     Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
       (standardThreeSphereBlock.{u}.seamGluing PUnit.unit PUnit.unit
         boundaryAttachment).toClosedOrientedManifold
-      standardThreeSphereLift.{u}.toClosedOrientedManifold) := by
-  obtain ⟨e⟩ := standardThreeSphereBlock.orientedDiffeomorph_seamGluing_connectedSum
-    PUnit.unit PUnit.unit
-  obtain ⟨f⟩ := connectedSum_sphere_left standardThreeSphereLift.{u}
-  exact ⟨e.trans f⟩
+      standardThreeSphereLift.{u}.toClosedOrientedManifold) :=
+  (standardThreeSphereBlock.orientedDiffeomorph_seamGluing_connectedSum PUnit.unit
+      PUnit.unit).elim fun e =>
+    (connectedSum_sphere_left standardThreeSphereLift.{u}).elim fun f => ⟨e.trans f⟩
 
 theorem orientedDiffeomorph_sphereTwoTimesCircleBlock_seamGluing :
     Nonempty (ClosedOrientedManifold.OrientedDiffeomorph

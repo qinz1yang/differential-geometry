@@ -82,11 +82,11 @@ theorem curveShorteningRegularityEstimate_mono
     (h : CurveShorteningRegularityEstimate B L₀' Θ₀' data) :
     CurveShorteningRegularityEstimate B L₀ Θ₀ data :=
   ⟨fun T hT hTb J hJ c hc hlen hcurv tstar ht r hr hrR hlenr harc m x t htJ hlt hle =>
-    h.curve T hT hTb J hJ c hc (hlen.trans hL) (hcurv.trans hΘ) tstar ht r hr hrR hlenr harc
+    h.curve T hT hTb J hJ c hc (le_trans hlen hL) (le_trans hcurv hΘ) tstar ht r hr hrR hlenr harc
       m x t htJ hlt hle,
    fun lambda hlambda hlambda_one T hT hTb J hJ c hc hlen hcurv tstar ht r hr hrR hlenr harc
       m x t htJ hlt hle =>
-    h.product lambda hlambda hlambda_one T hT hTb J hJ c hc (hlen.trans hL) (hcurv.trans hΘ)
+    h.product lambda hlambda hlambda_one T hT hTb J hJ c hc (le_trans hlen hL) (le_trans hcurv hΘ)
       tstar ht r hr hrR hlenr harc m x t htJ hlt hle⟩
 
 omit [CompleteSpace E] [T2Space M] in
@@ -140,15 +140,14 @@ def CurveShorteningRegularityData.unit : CurveShorteningRegularityData where
   delta := 1 / 2
   radius := 1
   coefficient := fun _ => 1
-  delta_pos := by norm_num
-  delta_lt_one := by norm_num
-  radius_pos := by norm_num
-  radius_le_one := by norm_num
+  delta_pos := half_pos zero_lt_one
+  delta_lt_one := half_lt_self zero_lt_one
+  radius_pos := zero_lt_one
+  radius_le_one := le_refl 1
 
 theorem curveShorteningRegularityData_not_radius_zero :
     ¬ (∃ r : ℝ, 0 < r ∧ r ≤ (0 : ℝ)) := by
-  rintro ⟨r, hr, hr0⟩
-  linarith
+  exact fun ⟨r, hr, hr0⟩ => absurd hr0 (not_le.mpr hr)
 
 theorem curveShorteningRegularityEstimateStatement_zpow_nonneg {t tstar : ℝ}
     (h : tstar ≤ t) (m : ℕ) :
@@ -158,12 +157,9 @@ theorem curveShorteningRegularityEstimateStatement_zpow_nonneg {t tstar : ℝ}
 theorem curveShorteningRegularityEstimateStatement_bound_pos {t tstar : ℝ}
     {coefficient : ℕ → ℝ} {m : ℕ} (hcoef : 0 < coefficient m) (h : tstar < t) :
     0 < coefficient m * (t - tstar) ^ (-((m : ℤ) + 1)) := by
-  have hbase : 0 < t - tstar := sub_pos.mpr h
-  have hz : 0 < (t - tstar) ^ (-((m : ℤ) + 1)) := by
-    have hcast : -((m : ℤ) + 1) = -(((m + 1 : ℕ) : ℤ)) := by simp
-    rw [hcast, zpow_neg]
-    exact inv_pos.mpr (pow_pos hbase (m + 1))
-  exact mul_pos hcoef hz
+  refine mul_pos hcoef ?_
+  rw [zpow_neg]
+  exact inv_pos.mpr (zpow_pos (sub_pos.mpr h) _)
 
 theorem curveShorteningRegularityEstimateStatement_one_lt_zpow {t tstar : ℝ}
     (h0 : 0 < t - tstar) (h1 : t - tstar < 1) :
@@ -188,13 +184,13 @@ def curveShorteningRegularityInputOfEstimate
   radius_le_one := data.radius_le_one
   coefficient_pos := fun m => lt_of_lt_of_le one_pos (le_max_right (data.coefficient m) 1)
   curve := fun T hT hTb J hJ c hc hlen hcurv tstar ht r hr hrR hlenr harc m x t htJ hlt hle =>
-    (h.curve T hT hTb J hJ c hc hlen hcurv tstar ht r hr hrR hlenr harc m x t htJ hlt hle).trans
+    le_trans (h.curve T hT hTb J hJ c hc hlen hcurv tstar ht r hr hrR hlenr harc m x t htJ hlt hle)
       (mul_le_mul_of_nonneg_right (le_max_left (data.coefficient m) 1)
         (curveShorteningRegularityEstimateStatement_zpow_nonneg hlt.le m))
   product := fun lambda hlambda hlambda_one T hT hTb J hJ c hc hlen hcurv tstar ht r hr hrR hlenr
       harc m x t htJ hlt hle =>
-    (h.product lambda hlambda hlambda_one T hT hTb J hJ c hc hlen hcurv tstar ht r hr hrR hlenr
-      harc m x t htJ hlt hle).trans
+    le_trans (h.product lambda hlambda hlambda_one T hT hTb J hJ c hc hlen hcurv tstar ht r hr hrR
+      hlenr harc m x t htJ hlt hle)
       (mul_le_mul_of_nonneg_right (le_max_left (data.coefficient m) 1)
         (curveShorteningRegularityEstimateStatement_zpow_nonneg hlt.le m))
 
@@ -232,11 +228,11 @@ def curveShorteningRegularityInputMono
   radius_le_one := K.radius_le_one
   coefficient_pos := K.coefficient_pos
   curve := fun T hT hTb J hJ c hc hlen hcurv tstar ht r hr hrR hlenr harc m x t htJ hlt hle =>
-    K.curve T hT hTb J hJ c hc (hlen.trans hL) (hcurv.trans hΘ) tstar ht r hr hrR hlenr harc
+    K.curve T hT hTb J hJ c hc (le_trans hlen hL) (le_trans hcurv hΘ) tstar ht r hr hrR hlenr harc
       m x t htJ hlt hle
   product := fun lambda hlambda hlambda_one T hT hTb J hJ c hc hlen hcurv tstar ht r hr hrR hlenr
       harc m x t htJ hlt hle =>
-    K.product lambda hlambda hlambda_one T hT hTb J hJ c hc (hlen.trans hL) (hcurv.trans hΘ)
+    K.product lambda hlambda hlambda_one T hT hTb J hJ c hc (le_trans hlen hL) (le_trans hcurv hΘ)
       tstar ht r hr hrR hlenr harc m x t htJ hlt hle
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening

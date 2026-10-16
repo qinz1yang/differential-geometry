@@ -28,6 +28,10 @@ theorem kochLammEarly1_int {T t : ℝ} {A₂ Aₚ : ℝ≥0}
       (fun z : ℝ × V ↦ heatD1 (t - z.1) w (x - z.2) • f z)
       (Ioc 0 (t / 2) ×ˢ (Set.univ : Set V))
       (spaceTimeVolume : Measure (ℝ × V)) := by
+  haveI : SecondCountableTopology V := inferInstance
+  haveI : MeasurableSub V := inferInstance
+  haveI : ContinuousSMul ℝ F := inferInstance
+  let n : ℕ := Module.finrank ℝ V
   let q : ℝ × V → ℝ≥0∞ := fun z ↦
     ‖heatD1 (t - z.1) w (x - z.2) • f z‖ₑ
   have hsrc := kochLammSourceOne_gradientCarlesonBound (V := V) h
@@ -39,7 +43,7 @@ theorem kochLammEarly1_int {T t : ℝ} {A₂ Aₚ : ℝ≥0}
       (∫⁻ z in (Ioc 0 (t / 2) ×ˢ (Set.univ : Set V)), q z
           ∂(spaceTimeVolume : Measure (ℝ × V))) ≤
         ENNReal.ofReal ‖w‖ * earlyFluxC V * (A₂ : ℝ≥0∞) *
-          fluxShellSeries (Module.finrank ℝ V) := by
+          fluxShellSeries n := by
     calc
       (∫⁻ z in (Ioc 0 (t / 2) ×ˢ (Set.univ : Set V)), q z
           ∂(spaceTimeVolume : Measure (ℝ × V))) ≤
@@ -53,18 +57,18 @@ theorem kochLammEarly1_int {T t : ℝ} {A₂ Aₚ : ℝ≥0}
       _ ≤ ∑' k : ℕ,
           (ENNReal.ofReal ‖w‖ * earlyFluxC V *
             ((A₂ : ℝ≥0∞) ^ 2) ^ ((1 : ℝ) / 2)) *
-            ENNReal.ofReal (fluxShellWeight (Module.finrank ℝ V) k) := by
+            ENNReal.ofReal (fluxShellWeight n k) := by
         apply ENNReal.tsum_le_tsum
         intro k
         obtain ⟨s, hcard, hcover⟩ := fluxShell_cover (V := V) ht x k
         exact fluxShellMass_le ht htT w f x k s hcard hcover hsrc
       _ = (ENNReal.ofReal ‖w‖ * earlyFluxC V *
             ((A₂ : ℝ≥0∞) ^ 2) ^ ((1 : ℝ) / 2)) *
-          fluxShellSeries (Module.finrank ℝ V) := by
+          fluxShellSeries n := by
         rw [ENNReal.tsum_mul_left]
         rfl
       _ = ENNReal.ofReal ‖w‖ * earlyFluxC V * (A₂ : ℝ≥0∞) *
-          fluxShellSeries (Module.finrank ℝ V) := by
+          fluxShellSeries n := by
         rw [hsqrt]
   have hEC : earlyFluxC V ≠ ∞ := by
     unfold earlyFluxC heatBallVol
@@ -72,12 +76,12 @@ theorem kochLammEarly1_int {T t : ℝ} {A₂ Aₚ : ℝ≥0}
       (ENNReal.rpow_ne_top_of_nonneg (by positivity) ENNReal.ofReal_ne_top)
   have hbound_ne :
       ENNReal.ofReal ‖w‖ * earlyFluxC V * (A₂ : ℝ≥0∞) *
-          fluxShellSeries (Module.finrank ℝ V) ≠ ∞ :=
+          fluxShellSeries n ≠ ∞ :=
     ENNReal.mul_ne_top
       (ENNReal.mul_ne_top
         (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hEC)
         ENNReal.coe_ne_top)
-      (fluxShellSeries_ne_top (Module.finrank ℝ V))
+      (fluxShellSeries_ne_top n)
   have hfinite :
       (∫⁻ z in (Ioc 0 (t / 2) ×ˢ (Set.univ : Set V)), q z
           ∂(spaceTimeVolume : Measure (ℝ × V))) < ∞ :=
@@ -114,6 +118,7 @@ theorem kochLammHeat1_eq_heatPot {T t : ℝ} {A₂ Aₚ : ℝ≥0}
     (ht : 0 < t) (htT : t ≤ T) (w : V) (f : ℝ × V → F) (x : V)
     (h : KochLammSourceOne T A₂ Aₚ f) :
     kochLammHeat1 t w f x = heatPot1 t w f x := by
+  haveI : SFinite (volume : Measure V) := inferInstance
   let g : ℝ × V → F := fun z ↦
     heatD1 (t - z.1) w (x - z.2) • f z
   let E : Set (ℝ × V) := Ioc 0 (t / 2) ×ˢ (Set.univ : Set V)
@@ -133,8 +138,8 @@ theorem kochLammHeat1_eq_heatPot {T t : ℝ} {A₂ Aₚ : ℝ≥0}
   have hEL : E ∪ L = Ioc 0 t ×ˢ (Set.univ : Set V) := by
     unfold E L
     rw [← Set.union_prod, Ioc_union_Ioc_eq_Ioc]
-    · linarith
-    · linarith
+    · linarith only [ht.le]
+    · linarith only [ht.le]
   rw [hEL] at hsplit
   have hfull : IntegrableOn g
       (Ioc 0 t ×ˢ (Set.univ : Set V))
@@ -169,13 +174,14 @@ theorem kochLammHeat1_norm {T t : ℝ} {A₂ Aₚ : ℝ≥0}
         ENNReal.ofReal
           (kochLammFluxSeries (Module.finrank ℝ V) *
             (‖w‖ * (kochLammFluxTailC V * (Aₚ : ℝ)))) := by
+  let n : ℕ := Module.finrank ℝ V
   have hsqrt : 0 < Real.sqrt t := Real.sqrt_pos.2 ht
   have hlate := norm_klFluxPotential_le (V := V) h w x hsqrt (by
     simpa only [Real.sq_sqrt ht.le] using htT)
   have hlateE :
       (↑‖kochLammFluxPotential (V := V) (Real.sqrt t) w f x‖₊ : ℝ≥0∞) ≤
         ENNReal.ofReal
-          (kochLammFluxSeries (Module.finrank ℝ V) *
+          (kochLammFluxSeries n *
             (‖w‖ * (kochLammFluxTailC V * (Aₚ : ℝ)))) := by
     simpa only [ofReal_norm, enorm_eq_nnnorm] using
       ENNReal.ofReal_le_ofReal hlate
@@ -190,9 +196,9 @@ theorem kochLammHeat1_norm {T t : ℝ} {A₂ Aₚ : ℝ≥0}
         enorm_add_le (heatEarly1 t w f x)
           (kochLammFluxPotential (V := V) (Real.sqrt t) w f x)
     _ ≤ ENNReal.ofReal ‖w‖ * earlyFluxC V * (A₂ : ℝ≥0∞) *
-          fluxShellSeries (Module.finrank ℝ V) +
+          fluxShellSeries n +
         ENNReal.ofReal
-          (kochLammFluxSeries (Module.finrank ℝ V) *
+          (kochLammFluxSeries n *
             (‖w‖ * (kochLammFluxTailC V * (Aₚ : ℝ)))) :=
       add_le_add hearly hlateE
 

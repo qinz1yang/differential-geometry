@@ -36,6 +36,12 @@ open private exceptional_mem_inner_window actual_window_quad_bounds exists_windo
 
 universe u
 
+/-- The scalar action on `ℝ³` is continuous; stated directly because the instance
+search for `ContinuousSMul ℝ ThreeSpace` is slow (the same direct-instance workaround is
+used in `Geometry/Collapse/LocalExport/BoundaryPortFirstCloudCoverage.lean`). -/
+local instance instContinuousSMulThreeSpace_C11SP : ContinuousSMul ℝ ThreeSpace :=
+  IsBoundedSMul.continuousSMul
+
 /-- `π/4 ≤ transitionStart/√2`。 -/
 theorem pi_div_four_le_transitionStart_div_C11SP :
     Real.pi / 4 ≤ StandardCap.transitionStart / Real.sqrt 2 := by

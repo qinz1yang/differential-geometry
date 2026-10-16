@@ -38,31 +38,25 @@ theorem holderOnWith_inclusion_of_timeH1 (hab : a ≤ b)
   change (nndist _ _ : ℝ≥0∞) ≤
     ((‖u.deriv‖₊ ^ (1 - θ) * (2 * R) ^ θ : ℝ≥0) : ℝ≥0∞) *
       (nndist t z : ℝ≥0∞) ^ ((1 - θ) / 2)
-  rw [← ENNReal.coe_rpow_of_nonneg _ (show 0 ≤ (1 - θ) / 2 by linarith),
+  rw [← ENNReal.coe_rpow_of_nonneg _
+      (show 0 ≤ (1 - θ) / 2 from div_nonneg (sub_nonneg.mpr hθ1) (by norm_num : (0 : ℝ) ≤ 2)),
     ← ENNReal.coe_mul, ENNReal.coe_le_coe]
-  change (nndist _ _ : ℝ) ≤ (_ : ℝ≥0)
+  rw [← NNReal.coe_le_coe]
   simp only [coe_nndist, NNReal.coe_mul, NNReal.coe_rpow,
     NNReal.coe_ofNat, coe_nnnorm, dist_eq_norm, Real.norm_eq_abs]
-  rw [← map_sub]
-  have hinterp :
-      ‖ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-        tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
-          (show (1 - θ) * a + θ * b ≤ b by nlinarith)) (w t - w z)‖ ≤
-      ‖ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-        tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
-          hab) (w t - w z)‖ ^ (1 - θ) *
-        ‖w t - w z‖ ^ θ := by
-    exact TensorHs.norm_piLpMap_inclusion_interpolation hab hθ hθ1 (w t - w z)
-  rw [(ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-    tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s) hab)).map_sub,
-    hlow t ht, hlow z hz] at hinterp
+  have hinterp :=
+    TensorHs.norm_piLpMap_inclusion_interpolation hab hθ hθ1 (w t - w z)
+  simp only [ContinuousLinearMap.map_sub, hlow t ht, hlow z hz] at hinterp
   have hlo := u.toFun_sub_le (hK hz) (hK ht)
   have hhi : ‖w t - w z‖ ≤ 2 * (R : ℝ) :=
     (norm_sub_le _ _).trans (by linarith [hhigh t ht, hhigh z hz])
   calc
     _ ≤ ‖u.toFun t - u.toFun z‖ ^ (1 - θ) * ‖w t - w z‖ ^ θ := hinterp
-    _ ≤ (Real.sqrt |t - z| * ‖u.deriv‖) ^ (1 - θ) * (2 * (R : ℝ)) ^ θ := by
-      gcongr
+    _ ≤ (Real.sqrt |t - z| * ‖u.deriv‖) ^ (1 - θ) * (2 * (R : ℝ)) ^ θ :=
+      mul_le_mul (Real.rpow_le_rpow (norm_nonneg _) hlo (by linarith))
+        (Real.rpow_le_rpow (norm_nonneg _) hhi hθ)
+        (Real.rpow_nonneg (norm_nonneg _) θ)
+        (Real.rpow_nonneg (mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _)) (1 - θ))
     _ = _ := by
       rw [Real.mul_rpow (Real.sqrt_nonneg _) (norm_nonneg _), Real.sqrt_eq_rpow,
         ← Real.rpow_mul (abs_nonneg _)]

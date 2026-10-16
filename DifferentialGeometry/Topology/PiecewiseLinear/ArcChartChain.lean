@@ -45,6 +45,11 @@ theorem exists_arcChartChain_of_imageContract
   refine ⟨N₁, φ, a₁, b₁, fun i => if ε i = 0 then a₁ i else b₁ i, U, V, Ψ, ε, hne, hlevel,
     fun i => rfl, fun i => ?_, hUopen, hvU, hPL, hΨ0, hnear, hε⟩
   rw [hlevel i]
-  by_cases hεi : ε i = 0 <;> simp [hεi]
+  change (if ε i = 0 then a₁ i else b₁ i) ∈ ({a₁ i, b₁ i} : Set (ℝ × ℝ × ℝ))
+  by_cases hεi : ε i = 0
+  · rw [ite_eq_left hεi]
+    exact Set.mem_insert_iff.mpr (Or.inl rfl)
+  · rw [ite_eq_right hεi]
+    exact Set.mem_insert_iff.mpr (Or.inr (Set.mem_singleton_iff.mpr rfl))
 
 end DifferentialGeometry.Topology.PiecewiseLinear

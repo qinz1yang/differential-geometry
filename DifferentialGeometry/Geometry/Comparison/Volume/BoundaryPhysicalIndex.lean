@@ -127,8 +127,6 @@ theorem exists_boundary_physical_index (g : SmoothRiemannianMetric I M) (p : M)
     hlaunch v hin hunit
   refine ⟨δ, hδ, a, ha, σ, W, hv, hσ, hbirth, hPole, hlimit, ?_⟩
   intro T hT hterminal ε hε
-  have hε0 : 0 < ε := hε.1
-  have hεT : ε < T := hε.2
   let φ : ℝ → U := fun t => boundaryPhasePoint k σ v (t - a)
   have hdomain := boundaryPhase_positive_physical_domain g p hp
     σ W hσ v hv δ a hδ ha (fun t ht => (hbirth t ht).2) hPole
@@ -148,7 +146,7 @@ theorem exists_boundary_physical_index (g : SmoothRiemannianMetric I M) (p : M)
   have hKopen : IsOpen K := (k.isOpen_geodesicFlowDomain (r := ⊤) le_top).preimage
     (continuous_const.prodMk ((continuous_id.add continuous_const).sub continuous_const))
   have hK (t : ℝ) (ht : t ∈ Icc 0 (T - ε)) : t ∈ K :=
-    hwhole (t + ε) ⟨by linarith [ht.1, hε.1], by linarith [ht.2]⟩
+    hwhole (t + ε) ⟨add_pos_of_nonneg_of_pos ht.1 hε.1, by linarith [ht.2]⟩
   have hshiftSmooth : ContMDiffOn 𝓘(ℝ) 𝓘(ℝ, E) ∞ (fun r => φ (r + ε)) K := by
     intro t ht
     have hadd : ContMDiffAt 𝓘(ℝ) 𝓘(ℝ) ∞ (fun r : ℝ => r + ε) t :=
@@ -183,19 +181,20 @@ theorem exists_boundary_physical_index (g : SmoothRiemannianMetric I M) (p : M)
         (by simpa only [one_mul] using (hframe (t + ε) (hK t ht)).2.1)
       simpa only [one_mul] using haff
     exact HasGeodesicEquationAt.congr_of_eventuallyEq_at (hpoint t ht) (heq t ht) hshift
-  have hΓ0 : Γ 0 = φ ε := by simpa only [zero_add] using hpoint 0 ⟨le_rfl, by linarith⟩
+  have hΓ0 : Γ 0 = φ ε := by
+    simpa only [zero_add] using hpoint 0 ⟨le_rfl, sub_nonneg.mpr hε.2.le⟩
   have hΓend : Γ (T - ε) = φ T := by
-    simpa only [sub_add_cancel] using hpoint (T - ε) ⟨by linarith, le_rfl⟩
+    simpa only [sub_add_cancel] using hpoint (T - ε) ⟨sub_nonneg.mpr hε.2.le, le_rfl⟩
   have hdist : DifferentialGeometry.riemannianEDistOf g (Γ 0 : M)
       (Γ (T - ε) : M) = ENNReal.ofReal (T - ε) :=
     (congrArg₂ (fun x y : U => DifferentialGeometry.riemannianEDistOf g (x : M) (y : M))
       hΓ0 hΓend).trans (hminimum.2.1 ε ⟨hε.1, hε.2.le⟩ T ⟨hpositive, le_rfl⟩ hε.2.le)
   have hΓmin := boundaryInterior_curve_minimizing g Γ 0 (T - ε)
-    (by linarith) (fun t ht => hΓunit t ⟨ht.1.le, ht.2.le⟩) (by
+    (sub_nonneg.mpr hε.2.le) (fun t ht => hΓunit t ⟨ht.1.le, ht.2.le⟩) (by
       simpa only [sub_zero] using hdist)
   refine ⟨Γ, hΓ, heq, hΓgeo, hΓunit, hΓmin, ?_⟩
   intro Z hZ hperp hzero hend
-  exact indexForm_nonneg_of_minimising_geodesic k Γ (T - ε) Z (by linarith)
+  exact indexForm_nonneg_of_minimising_geodesic k Γ (T - ε) Z (sub_nonneg.mpr hε.2.le)
     hZ hΓgeo hΓmin hΓunit hperp hzero hend
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

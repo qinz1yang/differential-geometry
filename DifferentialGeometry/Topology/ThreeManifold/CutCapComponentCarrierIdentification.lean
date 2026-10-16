@@ -75,16 +75,10 @@ theorem card_vertexBlock_eq_card_cappedCutPieceFactorSet (K : E.CutCapNeighborho
       (E.cappedCutPieceFactorSet C).card := by
   have hinj := E.injective_cappedFactor_of_componentSeparated_of_sidesSeparated hQ hD hside C
   have hncard : (E.cappedCutComponents C).ncard = (E.associatedFactors C).ncard := by
-    have heq := Nat.card_congr (Equiv.ofBijective
-      (fun D : E.cappedCutComponents C =>
-        (⟨E.cappedFactor C D, ⟨D.2.choose, D.2.choose_spec.1, rfl⟩⟩ :
-          ↥(E.associatedFactors C)))
-      ⟨fun D D' h => hinj (congrArg Subtype.val h),
-        fun N => by
-          obtain ⟨x, hxC, hxN⟩ := N.2
-          exact ⟨⟨ConnectedComponents.mk (E.capping.coreInclusion x), x, hxC, rfl⟩,
-            Subtype.ext ((E.cappedFactor_eq_of_mem C _ x rfl).trans hxN)⟩⟩)
-    rwa [Nat.card_coe_set_eq, Nat.card_coe_set_eq] at heq
+    rw [E.associatedFactors_eq_range_cappedFactor C, ← image_univ]
+    have h := Set.InjOn.ncard_image (f := E.cappedFactor C) (s := univ)
+      fun a _ b _ hab => hinj hab
+    rw [h, Set.ncard_univ, Nat.card_coe_set_eq]
   have hblock : ((E.cutCapMarkedGraph K).vertexBlock Finset.univ
       (E.cutCapVertex a.1 false)).card = (E.cappedCutComponents C).ncard := by
     have hset : ((E.cutCapMarkedGraph K).vertexBlock Finset.univ (E.cutCapVertex a.1 false) :

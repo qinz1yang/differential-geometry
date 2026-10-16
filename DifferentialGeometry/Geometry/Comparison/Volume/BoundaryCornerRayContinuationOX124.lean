@@ -50,7 +50,7 @@ theorem exists_smooth_clamp_OX124 {c d ε : ℝ} (hcd : c ≤ d) (hε : 0 < ε) 
       constructor <;> linarith [ht.1, ht.2]
     change m + f t * (t - m) = t
     rw [f.one_of_mem_closedBall hball]
-    ring
+    linarith
   · intro t
     have hbound : |f t * (t - m)| ≤ h + 2 * ε := by
       by_cases hsupp : t ∈ Metric.ball m f.rOut
@@ -290,10 +290,7 @@ theorem flowCurve_frame_continuation_OX124 (g : SmoothRiemannianMetric 𝓘(ℝ,
     · refine (hF₀sm i r ⟨hA.1, lt_of_lt_of_le hA.2 hs₁r⟩).congr_of_eventuallyEq ?_
       filter_upwards [isOpen_Ioo.mem_nhds hA] with q hq
       rw [hFA i q hq]
-    · have hVat : ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, E)).tangent ∞
-          (fun q => (⟨Γ q, V i q⟩ : TangentBundle 𝓘(ℝ, E) N)) r :=
-        (hVsm i).contMDiffAt (isOpen_Ioo.mem_nhds (hIcc i (hBT r hB)))
-      refine hVat.congr_of_eventuallyEq ?_
+    · refine ((hVsm i).contMDiffAt (isOpen_Ioo.mem_nhds (hIcc i (hBT r hB)))).congr_of_eventuallyEq ?_
       filter_upwards [isOpen_Ioo.mem_nhds hB, isOpen_Ioo.mem_nhds (hBε r hB)] with q hq hqε
       rw [hFB i q hq]
       exact congrArg (fun x : N => (⟨x, (V i q : E)⟩ : TangentBundle 𝓘(ℝ, E) N))

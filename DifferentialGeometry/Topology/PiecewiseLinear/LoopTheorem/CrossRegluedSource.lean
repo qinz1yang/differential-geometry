@@ -74,51 +74,32 @@ theorem crossRegluedSource_reading
       EqOn (crossRegluedSourceFRight f₃)
         (g ∘ crossRegluedSourceFMiddle f₂ h)
         (crossRegluedSourceJSecond P' Q') := by
-  have hseamQ : P' ∩ Q' ⊆ h ⁻¹' Q := by
+  have hseamA' : ∀ x ∈ P' ∩ Q', h x ∈ A' := by
     intro x hx
-    have hxA' : h x ∈ A' := by
-      rw [← hhseam]
-      exact ⟨x, hx, rfl⟩
-    exact hA'Q hxA'
-  have hseamNotP : ∀ x ∈ P' ∩ Q', h x ∉ P := by
-    intro x hx hxP
-    have hxA' : h x ∈ A' := by
-      rw [← hhseam]
-      exact ⟨x, hx, rfl⟩
-    exact Set.disjoint_left.mp hA'notP hxA' hxP
+    rw [← hhseam]
+    exact ⟨x, hx, rfl⟩
+  have hseamQ : P' ∩ Q' ⊆ h ⁻¹' Q := fun x hx => hA'Q (hseamA' x hx)
+  have hseamNotP : ∀ x ∈ P' ∩ Q', h x ∉ P := fun x hx hxP =>
+    Set.disjoint_left.mp hA'notP (hseamA' x hx) hxP
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro x hx
-    change G x = D (f₁ (h x))
     exact apply_crossReglued_left hH₁ hGH hx.1 hx.2
   · intro x hx
-    change G x = D (f₂ (h x))
     exact apply_crossReglued_middle hH₂ hGH hx.1 hx.2
   · intro x hx
-    change G x = D (f₃ x)
     exact apply_crossReglued_right hG₃ hx
   · ext x
-    constructor
-    · intro hx
-      exact ⟨hx.1.1, ⟨hx.1.2, hx.2.2⟩⟩
-    · intro hx
-      exact ⟨⟨hx.1, hx.2.1⟩, ⟨hx.1, hx.2.2⟩⟩
-  · apply Set.Subset.antisymm
-    · intro x hx
-      exact ⟨hx.1.1, hx.2⟩
-    · intro x hx
-      exact ⟨⟨hx.1, hseamQ hx⟩, hx.2⟩
-  · apply Set.disjoint_left.mpr
-    intro x hxV₁ hxV₃
-    exact hseamNotP x ⟨hxV₁.1, hxV₃⟩ hxV₁.2
-  · apply Set.disjoint_left.mpr
-    intro x hxJ₁₂ hxJ₂₃
-    exact hseamNotP x ⟨hxJ₂₃.1, hxJ₂₃.2⟩ hxJ₁₂.2.1
+    exact ⟨fun hx => ⟨hx.1.1, hx.1.2, hx.2.2⟩,
+      fun hx => ⟨⟨hx.1, hx.2.1⟩, hx.1, hx.2.2⟩⟩
+  · exact Set.Subset.antisymm (fun x hx => ⟨hx.1.1, hx.2⟩)
+      (fun x hx => ⟨⟨hx.1, hseamQ hx⟩, hx.2⟩)
+  · exact Set.disjoint_left.mpr fun x hxV₁ hxV₃ => hseamNotP x ⟨hxV₁.1, hxV₃⟩ hxV₁.2
+  · exact Set.disjoint_left.mpr fun x hxJ₁₂ hxJ₂₃ =>
+      hseamNotP x ⟨hxJ₂₃.1, hxJ₂₃.2⟩ hxJ₁₂.2.1
   · intro x hx
-    change f₂ (h x) = g (f₁ (h x))
-    simpa only [Function.comp_apply] using hf₂f₁ hx.2
+    exact hf₂f₁ hx.2
   · intro x hx
-    change f₃ x = g (f₂ (h x))
-    simpa only [Function.comp_apply] using hsource hx
+    exact hsource hx
 
 end Reading
 
@@ -179,8 +160,8 @@ theorem exists_crossRegluedSource_of_isPLHomeomorphOn_disjoint_boundary_arcs
         (j ∘ α) '' unitInterval = j '' (α '' unitInterval) := image_comp j α unitInterval
         _ = j '' A := congrArg (j '' ·) hαimage
         _ = A' := rfl
-    · simp only [Function.comp_apply, hα0]
-    · simp only [Function.comp_apply, hα1]
+    · exact congrArg j hα0
+    · exact congrArg j hα1
   have hjfront : j '' frontier D₂.domain = frontier Q := by
     simpa only [j] using hf₂.symm.image_frontier (by simp)
       D₂.isPLBall_domain.isPolyhedron.isClosed hQ.isPolyhedron.isClosed

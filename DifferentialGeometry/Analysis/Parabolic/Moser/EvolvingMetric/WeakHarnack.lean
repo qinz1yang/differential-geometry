@@ -96,7 +96,7 @@ theorem evolving_weak_harnack_of_localized_crossover_of_volume_le
   have hreciprocal' : (u t x)⁻¹ ≤ F * D ^ (1 / p) := by
     simpa only [evolvingMoserLocalBound, evolvingMoserNormalizedMass,
       parabolicMoserExponent_zero, D, F, mul_assoc] using hreciprocal
-  simpa only [D, F, mul_assoc] using
+  simpa only [F] using
     weak_harnack_of_crossover (hpos t x) hA hD hF hK hp_pos
       hcrossover hreciprocal'
 
@@ -169,7 +169,7 @@ theorem evolving_weak_harnack_of_localized_rpow_crossover_of_volume_le
           t ht x hx
   have hreciprocal' : (u t x)⁻¹ ≤ F ^ (2 / p) * D ^ (1 / p) := by
     simpa only [v, D, F] using hreciprocal
-  simpa only [D, F, v, mul_assoc] using
+  simpa only [F] using
     weak_harnack_of_crossover (hpos t x) hA hD hF hK hp
       hcrossover hreciprocal'
 
@@ -247,7 +247,7 @@ theorem evolving_harnack_of_localized_crossover_of_volume_le
     simpa only [evolvingMoserLocalBound, evolvingMoserNormalizedMass,
       parabolicMoserExponent_zero, Dplus, F, mul_assoc] using h
   have hweak : Dplus ^ (1 / p) ≤ K ^ (1 / p) * F * u s y := by
-    simpa only [Dplus, Dminus, F, mul_assoc] using
+    simpa only [Dplus, F] using
       evolving_weak_harnack_of_localized_crossover_of_volume_le
         (I := I) (M := M) g hdim rho u hu hpos hp haτ hτt₁
           hB hC hG hg hgram hSobolev

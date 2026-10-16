@@ -27,8 +27,7 @@ theorem IsPLSphere.exists_nested_bicollar_neighborhoods
   obtain ⟨A, ρ, hA, hAS, hAU, hAnhds, hρ, hρ0⟩ :=
     hS.exists_bicollar_of_isPLSphere_one hJ hJS hU
   obtain ⟨O, hO, hJO, hOSA⟩ := mem_nhdsSetWithin.mp hAnhds
-  have hOnhds : O ∈ nhdsSetWithin J S := Filter.mem_inf_of_left <|
-    mem_nhdsSet_iff_forall.mpr fun x hx => hO.mem_nhds (hJO hx)
+  have hOnhds : O ∈ nhdsSetWithin J S := mem_nhdsSetWithin.mpr ⟨O, hO, hJO, inter_subset_left⟩
   obtain ⟨B, σ, hB, hBS, hBO, hBnhds, hσ, hσ0⟩ :=
     hS.exists_bicollar_of_isPLSphere_one hJ hJS hOnhds
   exact ⟨A, B, hAU, ⟨⟨hA, hAS, hAnhds, ρ, hρ, hρ0⟩,

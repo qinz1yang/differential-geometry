@@ -57,11 +57,13 @@ theorem exists_edge_unit_scale_smoothing (g : SmoothRiemannianMetric I M)
       (∀ x ∈ ball p (20 * Δ), infDist x A < 41 / 4 * Δ →
         ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (fun y => Δ * edgeSublevelProfile (F y / Δ)) x) ∧
       ∀ s, 2 * Δ ≤ s → ∀ x, (Δ * edgeSublevelProfile (F x / Δ) ≤ s ↔ F x ≤ s) := by
-  obtain ⟨F, -, -, -, -, hnn, -, hclose, -, hgrad, -, hsm, hsub, -, -⟩ :=
+  obtain ⟨F, _, h⟩ :=
     exists_edge_scaled_smoothing (ρ := fun _ => (1 : ℝ)) (Λ := 0) g hEnorm hA hΔ hτ hτsmall hQp
       hdist hheight hcover hpA hborder hbordercover hκ hκΔ hsec hε hε1 hμ hμ1 hθ
       (LipschitzWith.const 1) rfl contMDiffOn_const (by simp)
+  have hsm := h.2.2.2.2.2.2.2.2.2.1
+  have hsub := h.2.2.2.2.2.2.2.2.2.2.1
   simp only [div_one] at hsm hsub
-  exact ⟨F, hnn, hclose, fun x hx h1 h2 v hv => hgrad x ⟨hx, h1, h2⟩ v hv, hsm, hsub⟩
+  exact ⟨F, h.2.2.2.1, h.2.2.2.2.2.1, fun x hx h1 h2 => h.2.2.2.2.2.2.2.1 x ⟨hx, h1, h2⟩, hsm, hsub⟩
 
 end DifferentialGeometry.Geometry.Collapse

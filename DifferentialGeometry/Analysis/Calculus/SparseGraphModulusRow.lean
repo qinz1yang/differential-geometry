@@ -58,49 +58,40 @@ theorem card_first_or_second_ne_zero_le_RFC {f : ∀ i, E → F i} (hf : ∀ i, 
     {x : E} (hx : x ∈ D) :
     (Finset.univ.filter (fun i => fderiv ℝ (f i) x ≠ 0 ∨
       fderiv ℝ (fderiv ℝ (f i)) x ≠ 0)).card ≤ N := by
-  set s := Finset.univ.filter (fun i => fderiv ℝ (f i) x ≠ 0 ∨
-    fderiv ℝ (fderiv ℝ (f i)) x ≠ 0)
+  -- abbreviations for the two derivatives at `x`, used throughout the proof
+  let D1 : ∀ i, E →L[ℝ] F i := fun i => fderiv ℝ (f i) x
+  let D2 : ∀ i, E →L[ℝ] (E →L[ℝ] F i) := fun i => fderiv ℝ (fderiv ℝ (f i)) x
+  change (Finset.univ.filter (fun i => D1 i ≠ 0 ∨ D2 i ≠ 0)).card ≤ N
+  set s := Finset.univ.filter (fun i => D1 i ≠ 0 ∨ D2 i ≠ 0)
   -- one direction `v` on which every nonzero Hessian is nonzero
-  let J := {i : ι // fderiv ℝ (fderiv ℝ (f i)) x ≠ 0}
-  let p : J → Submodule ℝ E := fun i =>
-    LinearMap.ker ((fderiv ℝ (fderiv ℝ (f i.1)) x : E →L[ℝ] (E →L[ℝ] F i.1)) :
-      E →ₗ[ℝ] (E →L[ℝ] F i.1))
+  let J := {i : ι // D2 i ≠ 0}
+  let p : J → Submodule ℝ E := fun i => LinearMap.ker (D2 i.1 : E →ₗ[ℝ] (E →L[ℝ] F i.1))
   have hp : ∀ i, p i ≠ ⊤ := by
     intro i htop
     apply i.2
     ext v : 1
     have hv : v ∈ p i := htop ▸ Submodule.mem_top
-    simpa [p] using hv
+    simpa only [p, LinearMap.mem_ker, ContinuousLinearMap.coe_coe, zero_apply] using hv
   obtain ⟨v, hv⟩ := Submodule.exists_forall_notMem_of_forall_ne_top p hp
+  have hne : ∀ i : ι, D2 i ≠ 0 → D2 i v ≠ 0 := fun i hi h =>
+    hv ⟨i, hi⟩ (by simpa only [p, LinearMap.mem_ker, ContinuousLinearMap.coe_coe] using h)
   have hline : ∀ t : ℝ, HasDerivAt (fun t : ℝ => x + t • v) v t := fun t => by
-    simpa using ((hasDerivAt_id t).smul_const v).const_add x
+    simpa only [id_eq, zero_add, one_smul] using ((hasDerivAt_id t).smul_const v).const_add x
   have hcont : Tendsto (fun t : ℝ => x + t • v) (𝓝 0) (𝓝 x) := by
-    have h := (hline 0).continuousAt.tendsto
-    simpa using h
+    simpa only [zero_smul, add_zero] using (hline 0).continuousAt.tendsto
   have hdiff : ∀ i, Differentiable ℝ (fderiv ℝ (f i)) := fun i =>
     ((hf i).fderiv_right (by norm_num : (1 : WithTop ℕ∞) + 1 ≤ 2)).differentiable (by norm_num)
-  have hev : ∀ i ∈ s, ∀ᶠ t in 𝓝[≠] (0 : ℝ), fderiv ℝ (f i) (x + t • v) ≠ 0 := by
-    intro i hi
-    rcases (Finset.mem_filter.mp hi).2 with h1 | h2
-    · have hc : ContinuousAt (fun t : ℝ => fderiv ℝ (f i) (x + t • v)) 0 := by
-        have h := ((hdiff i).continuous.continuousAt (x := x)).comp_of_eq
-          (hline 0).continuousAt (by simp)
-        exact h
-      have h0 : fderiv ℝ (f i) (x + (0 : ℝ) • v) ≠ 0 := by simpa using h1
-      exact nhdsWithin_le_nhds (hc.eventually_ne h0)
-    · have hd : HasDerivAt (fun t : ℝ => fderiv ℝ (f i) (x + t • v))
-          (fderiv ℝ (fderiv ℝ (f i)) x v) 0 := by
-        have h := ((hdiff i) x).hasFDerivAt.comp_hasDerivAt_of_eq (0 : ℝ) (hline 0) (by simp)
-        exact h
-      have hne : fderiv ℝ (fderiv ℝ (f i)) x v ≠ 0 := by
-        have h := hv ⟨i, h2⟩
-        simpa [p] using h
-      exact hd.eventually_ne hne
   have hmem : ∀ᶠ t in 𝓝[≠] (0 : ℝ), x + t • v ∈ D :=
     nhdsWithin_le_nhds (hcont.eventually (hD.mem_nhds hx))
   have hall : ∀ᶠ t in 𝓝[≠] (0 : ℝ), x + t • v ∈ D ∧
       ∀ i ∈ s, fderiv ℝ (f i) (x + t • v) ≠ 0 :=
-    hmem.and ((Filter.eventually_all_finset s).2 hev)
+    hmem.and ((Filter.eventually_all_finset s).2 fun i hi => by
+      have hd : HasDerivAt (fun t : ℝ => fderiv ℝ (f i) (x + t • v)) (D2 i v) 0 :=
+        ((hdiff i) x).hasFDerivAt.comp_hasDerivAt_of_eq (0 : ℝ) (hline 0) (by simp)
+      rcases (Finset.mem_filter.mp hi).2 with h1 | h2
+      · exact nhdsWithin_le_nhds (hd.continuousAt.eventually_ne (by
+          simpa only [zero_smul, add_zero] using h1))
+      · exact hd.eventually_ne (hne i h2))
   obtain ⟨t, htD, hts⟩ := hall.exists
   refine (Finset.card_le_card ?_).trans (hN _ htD)
   intro i hi
@@ -164,13 +155,11 @@ theorem affine_comp_derivative_bounds_RFC (b : W → G) (hb : ContDiff ℝ 2 b) 
     funext z
     exact ((hbd _).hasFDerivAt.comp z (hℓ z)).fderiv
   have hR : ‖R‖ ≤ L := by
-    have h1 : ‖R‖ ≤ ‖(ContinuousLinearMap.compL ℝ E W G).flip‖ * ‖M‖ :=
-      ((ContinuousLinearMap.compL ℝ E W G).flip).le_opNorm M
-    rw [ContinuousLinearMap.opNorm_flip] at h1
-    have h2 := ContinuousLinearMap.norm_compL_le ℝ E W G
-    calc ‖R‖ ≤ ‖ContinuousLinearMap.compL ℝ E W G‖ * ‖M‖ := h1
-      _ ≤ 1 * L := mul_le_mul h2 hM (norm_nonneg M) zero_le_one
-      _ = L := one_mul L
+    refine ContinuousLinearMap.opNorm_le_bound R hL fun x => ?_
+    change ‖x.comp M‖ ≤ L * ‖x‖
+    calc ‖x.comp M‖ ≤ ‖x‖ * ‖M‖ := x.opNorm_comp_le M
+      _ ≤ ‖x‖ * L := mul_le_mul_of_nonneg_left hM (norm_nonneg x)
+      _ = L * ‖x‖ := mul_comm _ _
   refine ⟨?_, ?_⟩
   · rw [hD]
     change ‖(fderiv ℝ b (M y + c)).comp M‖ ≤ Ab * L

@@ -102,6 +102,9 @@ theorem exists_gSeqExt_chartGramMatrix_deriv_bound
   let : T2Space P.M := P.t2
   let : IsManifold I ∞ P.M := P.smooth
   let : SigmaCompactSpace P.M := P.sigmaCompact
+  let : IsManifold I 1 P.M :=
+    IsManifold.of_le (I := I) (M := P.M) (n := (∞ : WithTop ℕ∞))
+      (by decide : (1 : WithTop ℕ∞) <= ∞)
   intro x₀ K hK hchart i j
   obtain ⟨Rframe, _, hframe⟩ := exists_pos_bound_chartBasisVec_on_compact R x₀ hK hchart
   let d : ℕ → ℝ → P.M → ℝ := fun k t x =>
@@ -110,6 +113,9 @@ theorem exists_gSeqExt_chartGramMatrix_deriv_bound
     letI : T2Space (SourceDomain (I := I) Φ k) := sourceDomT2 (I := I) Φ k
     letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
     letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) := sourceDomSigmaOf Φ k (hsrc k)
+    letI : IsManifold I 1 (SourceDomain (I := I) Φ k) :=
+      IsManifold.of_le (I := I) (M := SourceDomain (I := I) Φ k) (n := (∞ : WithTop ℕ∞))
+        (by decide : (1 : WithTop ℕ∞) <= ∞)
     if hx : x ∈ Φ.source k then
       bf.chi k x * (-2 * (sourceFlow Φ k (hsrc k) (htgt k)).ricciAt t ⟨x, hx⟩
         (vec2 (chartBasisVecFiber (I := I) x₀ i x) (chartBasisVecFiber (I := I) x₀ j x)))
@@ -121,6 +127,9 @@ theorem exists_gSeqExt_chartGramMatrix_deriv_bound
     let : T2Space (SourceDomain (I := I) Φ k) := sourceDomT2 (I := I) Φ k
     let : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
     let : SigmaCompactSpace (SourceDomain (I := I) Φ k) := sourceDomSigmaOf Φ k (hsrc k)
+    let : IsManifold I 1 (SourceDomain (I := I) Φ k) :=
+      IsManifold.of_le (I := I) (M := SourceDomain (I := I) Φ k) (n := (∞ : WithTop ℕ∞))
+        (by decide : (1 : WithTop ℕ∞) <= ∞)
     by_cases hs : x ∈ Φ.source k
     · obtain ⟨hd, _⟩ := source_metric_inner_hasDerivWithinAt_bound_on_closed_interval
         Φ hsrc htgt hab hcarrier hregular R hmetric hShiT k t ht ⟨x, hs⟩
@@ -153,6 +162,9 @@ theorem exists_gSeqExt_chartGramMatrix_deriv_bound
     let : T2Space (SourceDomain (I := I) Φ k) := sourceDomT2 (I := I) Φ k
     let : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
     let : SigmaCompactSpace (SourceDomain (I := I) Φ k) := sourceDomSigmaOf Φ k (hsrc k)
+    let : IsManifold I 1 (SourceDomain (I := I) Φ k) :=
+      IsManifold.of_le (I := I) (M := SourceDomain (I := I) Φ k) (n := (∞ : WithTop ℕ∞))
+        (by decide : (1 : WithTop ℕ∞) <= ∞)
     by_cases hs : x ∈ Φ.source k
     · obtain ⟨_, hbound⟩ := source_metric_inner_hasDerivWithinAt_bound_on_closed_interval
         Φ hsrc htgt hab hcarrier hregular R hmetric hShiT k t ht ⟨x, hs⟩

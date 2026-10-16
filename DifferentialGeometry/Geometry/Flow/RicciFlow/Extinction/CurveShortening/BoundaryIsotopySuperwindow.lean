@@ -18,7 +18,7 @@ theorem contDiff_smoothTimeWedge : ContDiff ℝ ∞ smoothTimeWedge :=
 
 theorem smoothTimeWedge_eq_self_of_nonpos {u : ℝ} (hu : u ≤ 0) : smoothTimeWedge u = u := by
   rw [smoothTimeWedge, Real.smoothTransition.zero_of_nonpos hu]
-  ring
+  simp only [mul_zero, add_zero]
 
 theorem smoothTimeWedge_eq_one_of_one_le {u : ℝ} (hu : 1 ≤ u) : smoothTimeWedge u = 1 := by
   rw [smoothTimeWedge, Real.smoothTransition.one_of_one_le hu]
@@ -29,55 +29,87 @@ def loopTimeFold (a b α β : ℝ) (t : ℝ) : ℝ :=
     + (β - t) * Real.smoothTransition ((t - b) / (β - b))
 
 theorem contDiff_loopTimeFold (a b α β : ℝ) : ContDiff ℝ ∞ (loopTimeFold a b α β) := by
+  have h1 : ContDiff ℝ ∞ (fun t : ℝ => (a - t) / (a - α)) :=
+    (contDiff_const.sub contDiff_id).div_const (a - α)
+  have h2 : ContDiff ℝ ∞ (fun t : ℝ => Real.smoothTransition ((a - t) / (a - α))) :=
+    Real.smoothTransition.contDiff.comp h1
+  have h3 : ContDiff ℝ ∞ (fun t : ℝ => (t - b) / (β - b)) :=
+    (contDiff_id.sub contDiff_const).div_const (β - b)
+  have h4 : ContDiff ℝ ∞ (fun t : ℝ => Real.smoothTransition ((t - b) / (β - b))) :=
+    Real.smoothTransition.contDiff.comp h3
+  have h5 : ContDiff ℝ ∞
+      (fun t : ℝ => t - (t - α) * Real.smoothTransition ((a - t) / (a - α))) :=
+    contDiff_id.sub ((contDiff_id.sub contDiff_const).mul h2)
+  have h6 : ContDiff ℝ ∞
+      (fun t : ℝ => (β - t) * Real.smoothTransition ((t - b) / (β - b))) :=
+    (contDiff_const.sub contDiff_id).mul h4
   unfold loopTimeFold
-  fun_prop
+  exact h5.add h6
 
 theorem loopTimeFold_eq_self {a b α β t : ℝ} (hα : α < a) (hβ : b < β)
     (ht : t ∈ Icc a b) : loopTimeFold a b α β t = t := by
   have h1 : (a - t) / (a - α) ≤ 0 :=
-    div_nonpos_of_nonpos_of_nonneg (by linarith [ht.1]) (by linarith)
+    div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr ht.1) (sub_nonneg.mpr hα.le)
   have h2 : (t - b) / (β - b) ≤ 0 :=
-    div_nonpos_of_nonpos_of_nonneg (by linarith [ht.2]) (by linarith)
+    div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr ht.2) (sub_nonneg.mpr hβ.le)
   rw [loopTimeFold, Real.smoothTransition.zero_of_nonpos h1,
     Real.smoothTransition.zero_of_nonpos h2]
-  ring
+  simp only [mul_zero, add_zero, sub_zero]
 
 theorem loopTimeFold_mem_Icc {a b α β t : ℝ} (hα : α < a) (hab : a ≤ b) (hβ : b < β) :
     loopTimeFold a b α β t ∈ Icc α β := by
-  have ha : 0 < a - α := by linarith
-  have hb : 0 < β - b := by linarith
+  have ha : 0 < a - α := sub_pos.mpr hα
+  have hb : 0 < β - b := sub_pos.mpr hβ
   have hT1nn := Real.smoothTransition.nonneg ((a - t) / (a - α))
   have hT1le := Real.smoothTransition.le_one ((a - t) / (a - α))
   have hT2nn := Real.smoothTransition.nonneg ((t - b) / (β - b))
   have hT2le := Real.smoothTransition.le_one ((t - b) / (β - b))
   rcases le_total t α with ht | ht
   · have h2 : (t - b) / (β - b) ≤ 0 :=
-      div_nonpos_of_nonpos_of_nonneg (by linarith) hb.le
-    have h1 : 1 ≤ (a - t) / (a - α) := (le_div_iff₀ ha).mpr (by linarith)
+      div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr (ht.trans (hα.le.trans hab))) hb.le
+    have h1 : 1 ≤ (a - t) / (a - α) :=
+      (le_div_iff₀ ha).mpr (by simpa only [one_mul] using sub_le_sub_left ht a)
     rw [loopTimeFold, Real.smoothTransition.zero_of_nonpos h2,
       Real.smoothTransition.one_of_one_le h1]
-    exact ⟨by linarith, by linarith⟩
+    simp only [mul_one, mul_zero, add_zero, sub_sub_cancel]
+    exact ⟨le_rfl, (hα.le.trans hab).trans hβ.le⟩
   · rcases le_total t a with hta | hta
     · have h2 : (t - b) / (β - b) ≤ 0 :=
-        div_nonpos_of_nonpos_of_nonneg (by linarith) hb.le
+        div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr (hta.trans hab)) hb.le
       rw [loopTimeFold, Real.smoothTransition.zero_of_nonpos h2]
-      exact ⟨by nlinarith, by nlinarith⟩
+      simp only [mul_zero, add_zero]
+      have h1 : (t - α) * Real.smoothTransition ((a - t) / (a - α)) ≤ t - α :=
+        mul_le_of_le_one_right (sub_nonneg.mpr ht) hT1le
+      have h1' : 0 ≤ (t - α) * Real.smoothTransition ((a - t) / (a - α)) :=
+        mul_nonneg (sub_nonneg.mpr ht) hT1nn
+      exact ⟨(sub_sub_cancel t α).symm.trans_le (sub_le_sub_left h1 t),
+        (sub_le_self t h1').trans ((hta.trans hab).trans hβ.le)⟩
     · rcases le_total t b with htb | htb
       · have h1 : (a - t) / (a - α) ≤ 0 :=
-          div_nonpos_of_nonpos_of_nonneg (by linarith) ha.le
+          div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hta) ha.le
         have h2 : (t - b) / (β - b) ≤ 0 :=
-          div_nonpos_of_nonpos_of_nonneg (by linarith) hb.le
+          div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr htb) hb.le
         rw [loopTimeFold, Real.smoothTransition.zero_of_nonpos h1,
           Real.smoothTransition.zero_of_nonpos h2]
-        exact ⟨by linarith, by linarith⟩
+        simp only [mul_zero, add_zero, sub_zero]
+        exact ⟨hα.le.trans hta, htb.trans hβ.le⟩
       · have h1 : (a - t) / (a - α) ≤ 0 :=
-          div_nonpos_of_nonpos_of_nonneg (by linarith) ha.le
+          div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hta) ha.le
         rw [loopTimeFold, Real.smoothTransition.zero_of_nonpos h1]
+        simp only [mul_zero, sub_zero]
         rcases le_total β t with hbt | hbt
-        · have h2 : 1 ≤ (t - b) / (β - b) := (le_div_iff₀ hb).mpr (by linarith)
+        · have h2 : 1 ≤ (t - b) / (β - b) :=
+            (le_div_iff₀ hb).mpr (by simpa only [one_mul] using sub_le_sub_right hbt b)
           rw [Real.smoothTransition.one_of_one_le h2]
-          exact ⟨by linarith, by linarith⟩
-        · exact ⟨by nlinarith, by nlinarith⟩
+          simp only [mul_one]
+          rw [add_sub_cancel]
+          exact ⟨(hα.le.trans hab).trans hβ.le, le_rfl⟩
+        · have h2 : (β - t) * Real.smoothTransition ((t - b) / (β - b)) ≤ β - t :=
+            mul_le_of_le_one_right (sub_nonneg.mpr hbt) hT2le
+          have h2' : 0 ≤ (β - t) * Real.smoothTransition ((t - b) / (β - b)) :=
+            mul_nonneg (sub_nonneg.mpr hbt) hT2nn
+          exact ⟨((hα.le.trans hab).trans htb).trans (le_add_of_nonneg_right h2'),
+            (add_le_add_right h2 t).trans (le_of_eq (add_sub_cancel t β))⟩
 
 omit [FiniteDimensional ℝ E] in
 theorem loopFamilyGlobalSmoothExtension_of_smoothOn_superwindow {α β : ℝ}

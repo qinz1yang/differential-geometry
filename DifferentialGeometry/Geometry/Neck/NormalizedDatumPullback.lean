@@ -24,21 +24,23 @@ theorem pullback_normalized_metric
     (Phi : bufferedCylinder δ → V) (hPhi : IsLocalDiffeomorph Model J ∞ Phi)
     (hmap : f ∘ Phi = d.map) :
     localPullMetric (scaleMetric (metricScalarAt g x₀) d.scalar_pos (localPullMetric g f hf)) Phi hPhi = d.normalizedMetric := by
+  have hManifold : IsManifold Model ∞ (bufferedCylinder δ) := inferInstance
+  have hT2 : T2Space (bufferedCylinder δ) := inferInstance
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  rw [localPullMetric_inner,scaleMetric_inner,localPullMetric_inner,normalizedDatum.normalizedMetric_inner]
   have hd := mfderiv_comp x ((hf (Phi x)).mdifferentiableAt (by simp))
     ((hPhi x).mdifferentiableAt (by simp))
   have hx : f (Phi x) = d.map x := congrFun hmap x
+  have hcomp : (mfderiv J I f (Phi x)).comp (mfderiv Model J Phi x) =
+      mfderiv Model I d.map x := by
+    rw [← hd, hmap]
   have hdv : mfderiv J I f (Phi x) (mfderiv Model J Phi x v) =
-      mfderiv Model I d.map x v := by
-    rw [← ContinuousLinearMap.comp_apply,← hd,hmap]
-    rfl
+      mfderiv Model I d.map x v :=
+    congrArg (fun L => L v) hcomp
   have hdw : mfderiv J I f (Phi x) (mfderiv Model J Phi x w) =
-      mfderiv Model I d.map x w := by
-    rw [← ContinuousLinearMap.comp_apply,← hd,hmap]
-    rfl
-  congr 1
-  exact congrArg₂ (fun V W => g.inner (f (Phi x)) V W) hdv hdw |>.trans (by rw [hx])
+      mfderiv Model I d.map x w :=
+    congrArg (fun L => L w) hcomp
+  rw [localPullMetric_inner, scaleMetric_inner, localPullMetric_inner,
+    normalizedDatum.normalizedMetric_inner, hdv, hdw, hx]
 
 end DifferentialGeometry.Geometry.Neck.normalizedDatum

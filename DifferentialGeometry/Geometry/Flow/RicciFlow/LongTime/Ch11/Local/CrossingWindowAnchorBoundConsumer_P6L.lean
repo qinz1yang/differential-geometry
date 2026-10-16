@@ -87,8 +87,9 @@ example (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizo
         ∀ z : W k n, qD < metricScalarAt (h k n s) z →
           |derivWithin (fun v => metricScalarAt (h k n v) z) (Iic s) s| ≤
             Ct * metricScalarAt (h k n s) z ^ 2 := by
-  obtain ⟨W, h, hblock, -⟩ := exists_local_pointed_flow_limits_of_depth_schedule_P6L H t y R hR
+  have hmain := exists_local_pointed_flow_limits_of_depth_schedule_P6L H t y R hR
     hRlim τ hτ htraced hr₀ hw hseed hκ ρnc hkappa hPhi hpinch
+  obtain ⟨W, h, hblock, -⟩ := hmain
   refine ⟨W, h, fun k => ?_⟩
   have key := eventually_abs_derivWithin_scalar_le_of_survivor_blocks_P6L (Hs := H) (ts := t)
     (ys := y) (hR := hR) (W := W) (h := h) hτ (fun k => (hblock k).mono fun _ hn => hn.1)

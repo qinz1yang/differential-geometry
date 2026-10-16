@@ -77,12 +77,11 @@ theorem centered_affine_c1_of_splittingCompatible {j k : ℕ} {A B : Type*} [Met
       (TX := fun x : M => TangentSpace I x) φ ψ hcomp ha0 ha ha2 hHτ hHε hHa hT hα hs hH
       (minimizingInitialDirections g hmetric) (minimizingInitialDirections_nonempty g hmetric)
       (fun _x _y _w hw => hw.1) (mvfderiv I F) (mvfderiv I G) hDF hDG htestF htestG
-  refine ⟨Λ, b, hΛ, hval, ?_⟩
-  have hh := centered_affine_c1_of_mfderiv_bound g hmetric F G Λ p hL
-    (c := 2 * Real.sqrt (j * (4 * (α + (3 * (3 * ε) + 2 * ((1 + 24 * j) * τ)) /
-      (s - 2 * (3 * ε))) + (α + (3 * (3 * ε) + 2 * ((1 + 24 * j) * τ)) /
-        (s - 2 * (3 * ε))) ^ 2))) (by positivity) hF hG hd
-  dsimp only at hh
-  exact fun x hx => (hh x hx).2
+  exact ⟨Λ, b, hΛ, hval, fun x hx =>
+    ((centered_affine_c1_of_mfderiv_bound g hmetric F G Λ p hL
+      (c := 2 * Real.sqrt (j * (4 * (α + (3 * (3 * ε) + 2 * ((1 + 24 * j) * τ)) /
+        (s - 2 * (3 * ε))) + (α + (3 * (3 * ε) + 2 * ((1 + 24 * j) * τ)) /
+          (s - 2 * (3 * ε))) ^ 2)))
+      (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) (Real.sqrt_nonneg _)) hF hG hd) x hx).2⟩
 
 end DifferentialGeometry.Geometry.Fibration

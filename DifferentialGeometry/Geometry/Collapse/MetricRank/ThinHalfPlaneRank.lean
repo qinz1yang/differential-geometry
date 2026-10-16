@@ -40,10 +40,9 @@ tolerance `δ` is a one-splitting at every tolerance `β` with `2 δ ≤ β < 1`
 theorem exists_splitting_of_thin_halfplane_SMR {a : HP}
     (f : KleinerLottApprox p (WithLp.toLp 2 (a, z)) δ) (hβ : 2 * δ ≤ β) (hβ1 : β < 1) :
     HasEuclideanSplitting.{u, w} p 1 β := by
-  have h : HasEuclideanSplitting.{u, w} p 1 δ :=
-    ⟨WithLp 2 (HR × Z), inferInstance, WithLp.toLp 2 ((⟨a.1 1, a.2⟩ : HR), z),
-      ⟨f.transportTo_SMR (halfPlaneNestedIso_SMR a) (halfPlaneNestedIso_apply_base_SMR a z)⟩⟩
-  exact h.relax_SMR hβ hβ1
+  refine HasEuclideanSplitting.relax_SMR ?_ hβ hβ1
+  exact ⟨WithLp 2 (HR × Z), inferInstance, WithLp.toLp 2 ((⟨a.1 1, a.2⟩ : HR), z),
+    ⟨f.transportTo_SMR (halfPlaneNestedIso_SMR a) (halfPlaneNestedIso_apply_base_SMR a z)⟩⟩
 
 end Splitting
 
@@ -63,8 +62,10 @@ theorem scaledSplittingRank_eq_one_of_thin_halfplane_only_SMR {h : ℝ} {a : HP}
     (hh0 : 0 ≤ h) (hh1 : h ≤ 1 / 20) (ha0 : a.1 0 = 0) (ha1 : a.1 1 = h) :
     scaledSplittingRank.{u, w} ρ hρ β p = 1 :=
   scaledSplittingRank_eq_one_of_thin_halfplane_SMR f hZ hε
-    (@exists_splitting_of_thin_halfplane_SMR M (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) p δ
-      (β 1) Z _ z a f hβ₁ hβ₁1) hβ₂ hβ₃ hh0 hh1 ha0 ha1
+    (show @HasEuclideanSplitting.{u, w} M (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) p 1 (β 1) from
+      @exists_splitting_of_thin_halfplane_SMR M (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρ p))) p δ
+        (β 1) Z _ z a f hβ₁ hβ₁1)
+    hβ₂ hβ₃ hh0 hh1 ha0 ha1
 
 /-- **Thin half plane, rank exactly one, register form**: `1/50 ≤ β 1 < 1`. -/
 theorem scaledSplittingRank_eq_one_of_thin_halfplane_only_of_hundredth_SMR {h : ℝ} {a : HP}
@@ -75,7 +76,8 @@ theorem scaledSplittingRank_eq_one_of_thin_halfplane_only_of_hundredth_SMR {h : 
     (hh0 : 0 ≤ h) (hh1 : h ≤ 1 / 20) (ha0 : a.1 0 = 0) (ha1 : a.1 1 = h) :
     scaledSplittingRank.{u, w} ρ hρ β p = 1 := by
   have hD : 0 ≤ D := le_trans dist_nonneg (hZ z z)
-  exact scaledSplittingRank_eq_one_of_thin_halfplane_only_SMR f hZ hε (by linarith) hβ₁1 hβ₂ hβ₃
+  have h2δ : 2 * δ ≤ β 1 := by linarith only [hε, hD, hβ₁]
+  exact scaledSplittingRank_eq_one_of_thin_halfplane_only_SMR f hZ hε h2δ hβ₁1 hβ₂ hβ₃
     hh0 hh1 ha0 ha1
 
 end RankLevel

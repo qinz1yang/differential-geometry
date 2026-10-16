@@ -36,6 +36,37 @@ private abbrev I_half (n : ℕ) [NeZero n] :
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
+-- Performance-only local instance caches, no public API/attribute/priority change: every
+-- `TangentSpace`/`EuclideanSpace`-typed expression in this module re-synthesizes the same deep
+-- bundle and model-space instances (about fifteen 0.5-0.8 s searches for the tangent-bundle
+-- topology alone).  Binding the canonical instances once, locally, removes that repeated search.
+private local instance : TopologicalSpace
+    (TotalSpace (EuclideanSpace ℝ (Fin n)) (TangentSpace (I_half n) : M → Type _)) :=
+  inferInstance
+private local instance : NormedSpace ℝ (EuclideanSpace ℝ (Fin n)) := inferInstance
+private local instance : Module.Finite ℝ (EuclideanSpace ℝ (Fin n)) := inferInstance
+private local instance : FiniteDimensional ℝ (EuclideanSpace ℝ (Fin n)) := inferInstance
+
+-- Second performance-only cache block: the unchanged-source profile shows the repeated
+-- remaining searches are the `Lp`-type L2 topology/normed-group instances (about eleven
+-- 0.3-0.5 s searches for the L2 space of `riemannianVolumeMeasure`), the H1 completion's
+-- normed/inner-product instances, the `SmoothScalarDirichlet` seminorm, and the model-space
+-- instances of ℝ and of `ℝ × EuclideanSpace ℝ (Fin n)`.  Each entry below binds the canonical
+-- instance once via `inferInstance`; all are file-private and section-local, and no existing
+-- declaration, statement, attribute, import, option or instance priority is changed.
+private local instance (μ : Measure M) : TopologicalSpace (Lp ℝ 2 μ) := inferInstance
+private local instance (μ : Measure M) : NormedAddCommGroup (Lp ℝ 2 μ) := inferInstance
+private local instance (q : SmoothRiemannianMetric (I_half n) M) :
+    NormedAddCommGroup (H1ComplDirichlet q) := inferInstance
+private local instance (q : SmoothRiemannianMetric (I_half n) M) :
+    NormedSpace ℝ (H1ComplDirichlet q) := inferInstance
+private local instance (q : SmoothRiemannianMetric (I_half n) M) :
+    InnerProductSpace ℝ (H1ComplDirichlet q) := inferInstance
+private local instance (q : SmoothRiemannianMetric (I_half n) M) :
+    SeminormedAddCommGroup (SmoothScalarDirichlet q) := inferInstance
+private local instance : T2Space ℝ := inferInstance
+private local instance : NormedSpace ℝ (ℝ × EuclideanSpace ℝ (Fin n)) := inferInstance
+
 private theorem continuousOn_norm_sq_smoothScalarDirichlet_family
     (q : SmoothRiemannianMetric (I_half n) M)
     {D : RealTimeInterval} {T : ℝ}
@@ -59,7 +90,7 @@ private theorem continuousOn_norm_sq_smoothScalarDirichlet_family
     D.regular_isOpen hgram (fun t x => (v t).toFun x) hv
   have hvI := hv.continuousOn.mono (Set.prod_mono hreg Set.Subset.rfl)
   have hgradI := hgrad.continuousOn.mono (Set.prod_mono hreg Set.Subset.rfl)
-  let μ := riemannianVolumeMeasure (I := I_half n) (M := M) q
+  let μ : Measure M := riemannianVolumeMeasure (I := I_half n) (M := M) q
   let _ : IsFiniteMeasure μ :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
       (I := I_half n) (M := M) q
@@ -104,8 +135,11 @@ private theorem continuousOn_inner_smoothMul_volumeDensity
     riemannianVolumeDensitySmoothMap q (G.metric t)
   let w : ℝ → SmoothScalarDirichlet q := fun t =>
     smoothScalarDirichletMul q (ρ t) v
-  have hρ := riemannianVolumeDensity_contMDiffOn_of_metricFamilySmoothOn
-    (I := I_half n) hG q
+  have hρ : ContMDiffOn (𝓘(ℝ, ℝ).prod (I_half n)) 𝓘(ℝ, ℝ) ∞
+      (fun p : ℝ × M => riemannianVolumeDensity q (G.metric p.1) p.2)
+      (D.regular ×ˢ (Set.univ : Set M)) :=
+    riemannianVolumeDensity_contMDiffOn_of_metricFamilySmoothOn
+      (I := I_half n) hG q
   have hv : ContMDiffOn (𝓘(ℝ, ℝ).prod (I_half n)) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => v.toFun p.2)
       (D.regular ×ˢ (Set.univ : Set M)) := by
@@ -185,7 +219,7 @@ theorem smoothMulH1ComplDirichlet_volumeDensity_aestronglyMeasurable
       ContinuousOn (fun t => F t (smoothToH1ComplDirichlet q z))
         (Icc (0 : ℝ) T) := by
     have hpair := continuousOn_inner_smoothMul_volumeDensity
-      hG hreg z v
+      (q := q) hG hreg z v
     refine hpair.congr ?_
     intro t _
     change F t (smoothToH1ComplDirichlet q z) = inner ℝ
@@ -219,8 +253,11 @@ theorem exists_uniform_norm_smoothMulH1ComplDirichlet_volumeDensity
       ‖smoothMulH1ComplDirichlet q
         (riemannianVolumeDensitySmoothMap q (G.metric t))‖ ≤
           Real.sqrt (3 * C) := by
-  have hρ := riemannianVolumeDensity_contMDiffOn_of_metricFamilySmoothOn
-    (I := I_half n) hG q
+  have hρ : ContMDiffOn (𝓘(ℝ, ℝ).prod (I_half n)) 𝓘(ℝ, ℝ) ∞
+      (fun p : ℝ × M => riemannianVolumeDensity q (G.metric p.1) p.2)
+      (D.regular ×ˢ (Set.univ : Set M)) :=
+    riemannianVolumeDensity_contMDiffOn_of_metricFamilySmoothOn
+      (I := I_half n) hG q
   have hgram : ∀ (α : M)
       (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))),
       ContMDiffOn (𝓘(ℝ, ℝ).prod (I_half n)) 𝓘(ℝ, ℝ) ∞
@@ -288,12 +325,12 @@ theorem exists_timeL2_smoothMulH1ComplDirichlet_volumeDensity
   have hA (v : H1ComplDirichlet q) :
       AEStronglyMeasurable (fun t => A t v) (timeMeasure T) :=
     smoothMulH1ComplDirichlet_volumeDensity_aestronglyMeasurable
-      hG hreg v
+      (q := q) hG hreg v
   have hmeas : AEStronglyMeasurable (fun t => A t (u t)) (timeMeasure T) :=
     AEStronglyMeasurable.clm_apply_of_apply_aestronglyMeasurable
       A hA u (Lp.aestronglyMeasurable u)
   obtain ⟨C, hC, hbound⟩ :=
-    exists_uniform_norm_smoothMulH1ComplDirichlet_volumeDensity hG hreg
+    exists_uniform_norm_smoothMulH1ComplDirichlet_volumeDensity (q := q) hG hreg
   have hmem : MemLp (fun t => A t (u t)) 2 (timeMeasure T) := by
     refine MemLp.of_le_mul (c := Real.sqrt (3 * C)) (Lp.memLp u) hmeas ?_
     unfold timeMeasure
@@ -325,8 +362,8 @@ theorem dirichletMassComplOnIcc_apply_eq_inner_smoothMul_volumeDensity
           (smoothMulH1ComplDirichlet q
             (riemannianVolumeDensitySmoothMap q (g t)) u))
         (H1ComplDirichletToLp q v) := by
-  let ρ := riemannianVolumeDensitySmoothMap q (g t)
-  let A := smoothMulH1ComplDirichlet q ρ
+  let ρ : C^∞⟮I_half n, M; ℝ⟯ := riemannianVolumeDensitySmoothMap q (g t)
+  let A : H1ComplDirichlet q →L[ℝ] H1ComplDirichlet q := smoothMulH1ComplDirichlet q ρ
   have hselfEquiv : ∀ x : M, ∀ z : TangentSpace (I_half n) x,
       (1 : ℝ)⁻¹ * q.inner x z z ≤ q.inner x z z ∧
         q.inner x z z ≤ (1 : ℝ) * q.inner x z z := by
@@ -336,16 +373,22 @@ theorem dirichletMassComplOnIcc_apply_eq_inner_smoothMul_volumeDensity
       riemannianVolumeMeasure (I := I_half n) (M := M) q ≤
         (1 : ℝ≥0∞) • riemannianVolumeMeasure (I := I_half n) (M := M) q := by
     simp only [one_smul, le_refl]
-  let mass := dirichletMassComplOnIcc g hCg hequiv
-    Cv hCv0 hCvtop hvol t
-  let fixedMass := dirichletMassCompl q (show (1 : ℝ) ≤ 1 from le_rfl)
-    hselfEquiv 1 one_ne_zero ENNReal.one_ne_top hselfVol
+  let mass : H1ComplDirichlet q →L[ℝ] H1ComplDirichlet q →L[ℝ] ℝ :=
+    dirichletMassComplOnIcc g hCg hequiv Cv hCv0 hCvtop hvol t
+  let fixedMass : H1ComplDirichlet q →L[ℝ] H1ComplDirichlet q →L[ℝ] ℝ :=
+    dirichletMassCompl q (show (1 : ℝ) ≤ 1 from le_rfl)
+      hselfEquiv 1 one_ne_zero ENNReal.one_ne_top hselfVol
   have hsmooth (u₀ : SmoothScalarDirichlet q) :
       (fun z => mass (smoothToH1ComplDirichlet q u₀) z) =
         fun z => fixedMass (A (smoothToH1ComplDirichlet q u₀)) z := by
-    apply DenseRange.equalizer (denseRange_smoothToH1ComplDirichlet q)
+    have hcont₁ : Continuous (fun z =>
+        mass (smoothToH1ComplDirichlet q u₀) z) :=
       (mass (smoothToH1ComplDirichlet q u₀)).continuous
+    have hcont₂ : Continuous (fun z =>
+        fixedMass (A (smoothToH1ComplDirichlet q u₀)) z) :=
       (fixedMass (A (smoothToH1ComplDirichlet q u₀))).continuous
+    refine DenseRange.equalizer (denseRange_smoothToH1ComplDirichlet q)
+      hcont₁ hcont₂ ?_
     funext v₀
     simp only [Function.comp_apply]
     dsimp only [mass]
@@ -369,9 +412,11 @@ theorem dirichletMassComplOnIcc_apply_eq_inner_smoothMul_volumeDensity
       (riemannianVolumeDensity q (g t) x * u₀.toFun x) * v₀.toFun x
     ring
   have hall : (fun y => mass y v) = fun y => fixedMass (A y) v := by
-    apply DenseRange.equalizer (denseRange_smoothToH1ComplDirichlet q)
-      (mass.flip v).continuous
+    have hcont₁ : Continuous (fun y => mass y v) := (mass.flip v).continuous
+    have hcont₂ : Continuous (fun y => fixedMass (A y) v) :=
       ((fixedMass.flip v).comp A).continuous
+    refine DenseRange.equalizer (denseRange_smoothToH1ComplDirichlet q)
+      hcont₁ hcont₂ ?_
     funext u₀
     exact congrFun (hsmooth u₀) v
   rw [show mass u v = fixedMass (A u) v from congrFun hall u]
@@ -420,17 +465,27 @@ theorem dirichletMassLp_riesz_eq_resolvent_smoothMul_volumeDensity
           (H1ComplDirichletToLp q)) =
       resolventDirichlet q
         (smoothMulLp q (riemannianVolumeDensitySmoothMap q h) f) := by
-  let ρ := riemannianVolumeDensitySmoothMap q h
-  let B := dirichletMassLp h Cv hCvtop hvol
-  let S := smoothMulLp q ρ
+  let ρ : C^∞⟮I_half n, M; ℝ⟯ := riemannianVolumeDensitySmoothMap q h
+  let B : Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) q) →L[ℝ]
+      Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) q) →L[ℝ] ℝ :=
+    dirichletMassLp h Cv hCvtop hvol
+  let S : Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) q) →L[ℝ]
+      Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) q) :=
+    smoothMulLp q ρ
   have hsmooth (u₀ : SmoothScalarDirichlet q) :
       (fun v => B (smoothToLpDirichlet q u₀) (H1ComplDirichletToLp q v)) =
         fun v => inner ℝ (H1ComplDirichletToLp q v)
           (S (smoothToLpDirichlet q u₀)) := by
-    apply DenseRange.equalizer (denseRange_smoothToH1ComplDirichlet q)
+    have hcont₁ : Continuous (fun v =>
+        B (smoothToLpDirichlet q u₀) (H1ComplDirichletToLp q v)) :=
       ((B (smoothToLpDirichlet q u₀)).comp
         (H1ComplDirichletToLp q)).continuous
+    have hcont₂ : Continuous (fun v =>
+        inner ℝ (H1ComplDirichletToLp q v)
+          (S (smoothToLpDirichlet q u₀))) :=
       ((H1ComplDirichletToLp q).continuous.inner continuous_const)
+    refine DenseRange.equalizer (denseRange_smoothToH1ComplDirichlet q)
+      hcont₁ hcont₂ ?_
     funext v₀
     simp only [Function.comp_apply, ContinuousLinearMap.comp_apply]
     dsimp only [B]
@@ -457,9 +512,13 @@ theorem dirichletMassLp_riesz_eq_resolvent_smoothMul_volumeDensity
   have hall (v : H1ComplDirichlet q) :
       (fun z => B z (H1ComplDirichletToLp q v)) =
         fun z => inner ℝ (H1ComplDirichletToLp q v) (S z) := by
-    apply DenseRange.equalizer (denseRange_smoothToLpDirichlet q)
+    have hcont₁ : Continuous (fun z => B z (H1ComplDirichletToLp q v)) :=
       (B.flip (H1ComplDirichletToLp q v)).continuous
+    have hcont₂ : Continuous (fun z =>
+        inner ℝ (H1ComplDirichletToLp q v) (S z)) :=
       (continuous_const.inner S.continuous)
+    refine DenseRange.equalizer (denseRange_smoothToLpDirichlet q)
+      hcont₁ hcont₂ ?_
     funext u₀
     exact congrFun (hsmooth u₀) v
   apply ext_inner_right ℝ
@@ -517,8 +576,12 @@ theorem exists_continuous_l2_representative_of_volumeDensity_mass_timeH1
             (smoothMulH1ComplDirichlet q
               (riemannianVolumeDensitySmoothMap q (G.metric t)) (u t))
             (w.deriv t) := by
-  obtain ⟨z, hz⟩ :=
-    exists_timeL2_smoothMulH1ComplDirichlet_volumeDensity hG hreg u
+  have hz_exists : ∃ z : timeL2 (H1ComplDirichlet q) T,
+      z =ᵐ[timeMeasure T] fun t =>
+        smoothMulH1ComplDirichlet q
+          (riemannianVolumeDensitySmoothMap q (G.metric t)) (u t) :=
+    exists_timeL2_smoothMulH1ComplDirichlet_volumeDensity (q := q) hG hreg u
+  obtain ⟨z, hz⟩ := hz_exists
   have hmassz : (fun t => resolventDirichlet q
       (H1ComplDirichletToLp q (z t))) =ᵐ[timeMeasure T] w.toFun := by
     filter_upwards [hz, hmass] with t hzt ht
@@ -631,12 +694,12 @@ theorem IsWeakEvolutionSolution.exists_continuous_l2_representative_with_mass_en
     filter_upwards [hwmass, ae_restrict_mem measurableSet_Icc]
       with t hwt ht
     exact (dirichletMassComplOnIcc_riesz_eq_resolvent_smoothMul_volumeDensity
-      G.metric hCg hequiv Cv hCv0 hCvtop hvol ht (u t)).symm.trans hwt
+      (q := q) G.metric hCg hequiv Cv hCv0 hCvtop hvol ht (u t)).symm.trans hwt
   have hinit : w.initial = resolventDirichlet q
       (smoothMulLp q
         (riemannianVolumeDensitySmoothMap q (G.metric 0)) f₀) :=
     hwinit.trans (dirichletMassLp_riesz_eq_resolvent_smoothMul_volumeDensity
-      Cv hCvtop (hvol 0 hzero) f₀)
+      (q := q) (h := G.metric 0) Cv hCvtop (hvol 0 hzero) f₀)
   rcases exists_continuous_l2_representative_of_volumeDensity_mass_timeH1
     (q := q) (G := G) hG hT hreg u w f₀ hmass hinit with
     ⟨U, hUcont, hUae, hUzero, henergy⟩
@@ -683,7 +746,7 @@ theorem IsWeakEvolutionSolution.exists_continuous_l2_representative
       (U =ᵐ[timeMeasure T] fun t => H1ComplDirichletToLp q (u t)) ∧
       U 0 = f₀ := by
   obtain ⟨_, _, _, _, _, _, _, U, hUcont, hUae, hUzero, _⟩ :=
-    hu.exists_continuous_l2_representative_with_mass_energy hXcont hacont
+    hu.exists_continuous_l2_representative_with_mass_energy (q := q) (G := G) hXcont hacont
   exact ⟨U, hUcont, hUae, hUzero⟩
 
 theorem IsWeakEvolutionSolution.integrable_volumeDensity_energy
@@ -730,9 +793,13 @@ theorem IsWeakEvolutionSolution.integrable_volumeDensity_energy
           (riemannianVolumeDensitySmoothMap q (G.metric t)) (u t))))
       (timeMeasure T) := by
   obtain ⟨_, _, _, _, _, _, _, w, _, _, hwderiv⟩ :=
-    hu.exists_mass_timeH1 hXcont hacont
-  obtain ⟨z, hz⟩ :=
-    exists_timeL2_smoothMulH1ComplDirichlet_volumeDensity hG hreg u
+    hu.exists_mass_timeH1 (q := q) hXcont hacont
+  have hz_exists : ∃ z : timeL2 (H1ComplDirichlet q) T,
+      z =ᵐ[timeMeasure T] fun t =>
+        smoothMulH1ComplDirichlet q
+          (riemannianVolumeDensitySmoothMap q (G.metric t)) (u t) :=
+    exists_timeL2_smoothMulH1ComplDirichlet_volumeDensity (q := q) hG hreg u
+  obtain ⟨z, hz⟩ := hz_exists
   have hint := (L2.integrable_inner (𝕜 := ℝ) z w.deriv).const_mul 2
   refine hint.congr ?_
   filter_upwards [hz, hwderiv] with t hzt hwt

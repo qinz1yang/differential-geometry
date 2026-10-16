@@ -43,7 +43,7 @@ theorem maximalRegularityDuhamelMap_caloric_comparison (hT : 0 < T)
   let V := maximalRegularityDuhamelSolutionField a hT (0 : TensorHs g r s (a + 2)) F
   have hc := tensorResolventL2_isCompactOperator (I := I) (M := M) g r s
   have hV : timeL2Inclusion (g := g) (r := r) (s := s)
-      (show a ≤ a + 2 by linarith) V = timeH1.toTimeL2 _ T v :=
+      (show a ≤ a + 2 by linarith only [hT]) V = timeH1.toTimeL2 _ T v :=
     duhamelField_pin hT hc (0 : TensorHs g r s (a + 2)) F
   have hv : timeH1.timeDeriv _ T v = timeScaleLaplacian a V + F :=
     maximalRegularityDuhamelMap_timeDeriv_eq hT hc
@@ -54,7 +54,7 @@ theorem maximalRegularityDuhamelMap_caloric_comparison (hT : 0 < T)
       (0 : TensorHs g r s (a + 2)) F
   · exact norm_maximalRegularityDuhamelSolutionField_zero_le hT F
   · change timeL2Inclusion (g := g) (r := r) (s := s)
-        (show a ≤ a + 2 by linarith) (U - V) = timeH1.toTimeL2 _ T (u - v)
+        (show a ≤ a + 2 by linarith only [hT]) (U - V) = timeH1.toTimeL2 _ T (u - v)
     rw [map_sub, map_sub, hU, hV]
   · change timeH1.timeDeriv _ T (u - v) = timeScaleLaplacian a (U - V)
     rw [map_sub, hv, map_sub]
@@ -138,7 +138,7 @@ theorem exists_heat_comparison_of_coefficient_oscillation (hT : 0 < T)
   rw [hres] at hcomp
   obtain ⟨hzero, hpin, hnorm, hpde, hsubpin, hsubpde⟩ := hcomp
   refine ⟨F, hF, hFnorm, hzero, hpin, ?_, hpde, hsubpin, hsubpde⟩
-  exact hnorm.trans (mul_le_mul_of_nonneg_left hFnorm (by linarith))
+  exact hnorm.trans (mul_le_mul_of_nonneg_left hFnorm (by linarith only [hT]))
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 end
@@ -204,10 +204,10 @@ theorem exists_heat_comparison_sub_constant_source (hT : 0 < T)
   have hHzero : timeScaleLaplacian 0 H = 0 := constantHeatResponseField_laplacian g 0 T f₀
   have hU' : timeL2Inclusion (g := g) (r := 0) (s := 0)
       (show (0 : ℝ) ≤ 0 + 2 by norm_num) U' = timeH1.toTimeL2 _ T u' := by
-    change timeL2Inclusion _ (U - H) = timeH1.toTimeL2 _ T (u - h)
+    dsimp only [u', U']
     rw [map_sub, map_sub, hU, hH]
   have hLap : timeScaleLaplacian 0 U' = timeScaleLaplacian 0 U := by
-    change timeScaleLaplacian 0 (U - H) = _
+    dsimp only [U']
     rw [map_sub, hHzero, sub_zero]
   have hpoint : (fun t => tensorScaleLaplacian 0 (U' t)) =ᵐ[timeMeasure T]
       fun t => tensorScaleLaplacian 0 (U t) := by
@@ -232,8 +232,12 @@ theorem exists_heat_comparison_sub_constant_source (hT : 0 < T)
     rw [ht, htPoint]
   rw [hLap] at hFnorm hnorm
   refine ⟨F, hF', hFnorm, hzero, hpin, hnorm, hpde, ?_, ?_⟩
-  · convert hsubpin using 1 <;> dsimp only [u', U'] <;> congr 1 <;> abel
-  · convert hsubpde using 1 <;> dsimp only [u', U'] <;> congr 1 <;> abel
+  · conv_lhs => rw [sub_right_comm]
+    conv_rhs => rw [sub_right_comm]
+    exact hsubpin
+  · conv_lhs => rw [sub_right_comm]
+    conv_rhs => rw [sub_right_comm]
+    exact hsubpde
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 end

@@ -30,16 +30,20 @@ theorem rawTensorConnLapSmooth_scalarCc_const (g : SmoothRiemannianMetric I M) (
   let zeta : C^∞⟮I, M; ℝ⟯ := ⟨fun _ => c, contMDiff_const⟩
   let S := scalarCc g zeta
   change rawTensorConnLapSmooth g 0 0 S = 0
+  have h : TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
+        (rawTensorConnLapSmooth g 0 0 S).toSection =
+      TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
+        (0 : SmoothCcTensor g 0 0).toSection := by
+    funext x
+    rw [rawLap_cc_scalar,
+      ← laplacian_levi_eq g (TensorRSField.scalar0_smooth S.toSection)]
+    rw [show TensorRSField.scalar0 S.toSection = (fun _ => c) from scalar0_scalarCc g zeta]
+    rw [laplacian_const, SmoothCcTensor.toSection_zero, TensorRSField.scalar0_zero]
+    rfl
   apply SmoothCcTensor.ext
   rw [← TensorRSField.lift_scalar0 (rawTensorConnLapSmooth g 0 0 S).toSection,
     ← TensorRSField.lift_scalar0 (0 : SmoothCcTensor g 0 0).toSection]
-  congr 2
-  funext x
-  rw [rawLap_cc_scalar,
-    ← laplacian_levi_eq g (TensorRSField.scalar0_smooth S.toSection)]
-  rw [show TensorRSField.scalar0 S.toSection = (fun _ => c) from scalar0_scalarCc g zeta]
-  rw [laplacian_const, SmoothCcTensor.toSection_zero, TensorRSField.scalar0_zero]
-  rfl
+  simpa only [h]
 
 theorem tensorScaleLaplacian_ccTensorToHs_scalarCc_const
     (g : SmoothRiemannianMetric I M) (m c : ℝ) :

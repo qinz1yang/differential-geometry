@@ -33,13 +33,17 @@ theorem exists_nonpos_cubic_perturbation {a : ℝ} (ha : 0 < a) :
   have hRT : R < T := (le_max_left _ _).trans_lt (lt_add_one _)
   have hT1 : 1 ≤ T := by
     dsimp [T]
-    linarith [le_max_left R (Real.sqrt (a + B * C + 1))]
+    linarith only [Real.sqrt_nonneg a, hR.le, le_max_left R (Real.sqrt (a + B * C + 1))]
   have hT : 0 < T := lt_of_lt_of_le zero_lt_one hT1
   have hT2 : a + B * C < T ^ 2 := by
-    have hs := Real.sq_sqrt (show 0 ≤ a + B * C + 1 by positivity)
+    have hs := Real.sq_sqrt (show 0 ≤ a + B * C + 1 by linarith only [ha, mul_pos hB hC])
     have ht : Real.sqrt (a + B * C + 1) < T :=
       (le_max_right _ _).trans_lt (lt_add_one _)
-    nlinarith [Real.sqrt_nonneg (a + B * C + 1)]
+    have hlt : Real.sqrt (a + B * C + 1) ^ 2 < T ^ 2 := by
+      simpa only [pow_two] using
+        mul_self_lt_mul_self (Real.sqrt_nonneg (a + B * C + 1)) ht
+    rw [hs] at hlt
+    linarith only [hlt, mul_pos hB hC]
   let b : ℝ → ℝ := fun x => χ (x / T)
   have hb : ContDiff ℝ ∞ b := χ.contDiff.comp (contDiff_id.div_const T)
   have hbc : HasCompactSupport b :=
@@ -64,20 +68,23 @@ theorem exists_nonpos_cubic_perturbation {a : ℝ} (ha : 0 < a) :
   have hv : ContDiff ℝ ∞ v := hu.sub (contDiff_const.mul hb)
   have hvc : HasCompactSupport v := huc.sub hbc.mul_left
   refine ⟨2 * T, ?_, v, hv, hvc, ?_, ?_, ?_⟩
-  · have hs := Real.sq_sqrt ha.le
-    nlinarith [Real.sqrt_nonneg a, mul_pos hB hC]
+  · have h1 : Real.sqrt a < Real.sqrt (a + B * C + 1) :=
+      Real.sqrt_lt_sqrt ha.le (by linarith only [mul_pos hB hC])
+    have h2 : Real.sqrt (a + B * C + 1) < T :=
+      (le_max_right _ _).trans_lt (lt_add_one _)
+    linarith only [h1, h2, hT]
   · apply closure_minimal _ isClosed_Icc
     intro x hx
     by_contra hx'
     have hxT : 2 * T < |x| := lt_of_not_ge (fun h => hx' (abs_le.mp h))
-    have hu0 := image_eq_zero_of_notMem_tsupport (huz (by linarith : T ≤ |x|))
+    have hu0 := image_eq_zero_of_notMem_tsupport (huz (by linarith only [hxT, hT] : T ≤ |x|))
     have hχ0 : χ (x / T) = 0 := by
       apply image_eq_zero_of_notMem_tsupport
       rw [χ.tsupport_eq]
       change ¬ |x / T - 0| ≤ 2
       rw [sub_zero, abs_div, abs_of_pos hT, div_le_iff₀ hT]
       exact not_le.mpr hxT
-    exact hx (by simp [v, b, hu0, hχ0])
+    exact hx (by simp only [v, b, hu0, hχ0, mul_zero, sub_zero])
   · intro x
     by_cases hx : |x| < T
     · have hb1 := (hbone hx).eq_of_nhds
@@ -105,7 +112,7 @@ theorem exists_nonpos_cubic_perturbation {a : ℝ} (ha : 0 < a) :
         simpa only [sq_abs] using
           (sq_le_sq₀ hT.le (abs_nonneg x)).mpr (le_of_not_gt hx)
       have hmul := mul_le_mul_of_nonneg_left hdx hB.le
-      nlinarith
+      linarith only [hmul, hx2, hT2]
 
 private theorem exists_transverse_cutoff {ε : ℝ} (hε : 0 < ε) :
     ∃ b : ℝ → ℝ, ContDiff ℝ ∞ b ∧ tsupport b ⊆ Icc (-ε) ε ∧
@@ -124,16 +131,25 @@ private theorem exists_transverse_cutoff {ε : ℝ} (hε : 0 < ε) :
       have hyε2 : 2 < |2 * y / ε| := by
         rw [abs_div, abs_mul, abs_of_pos hε,
           abs_of_pos (by norm_num : (0 : ℝ) < 2)]
-        exact (lt_div_iff₀ hε).mpr (by linarith)
-      nlinarith [sq_abs (2 * y / ε)]
-    exact hy (Real.smoothTransition.zero_of_nonpos (by dsimp [t]; linarith))
+        exact (lt_div_iff₀ hε).mpr (by linarith only [hyε])
+      have h4 : (4 : ℝ) < (2 * y / ε) ^ 2 := by
+        have h : (2 : ℝ) ^ 2 < |2 * y / ε| ^ 2 :=
+          pow_lt_pow_left₀ hyε2 (by norm_num : (0 : ℝ) ≤ 2) (by norm_num : (2 : ℕ) ≠ 0)
+        rw [sq_abs] at h
+        norm_num at h
+        exact h
+      linarith only [h4]
+    exact hy (Real.smoothTransition.zero_of_nonpos (by dsimp [t]; linarith only [hy22]))
   · intro y hy
     apply Real.smoothTransition.one_of_one_le
     have habs : |2 * y / ε| < 1 := by
       rw [abs_div, abs_mul, abs_of_pos hε, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
-      exact (div_lt_iff₀ hε).mpr (by linarith)
+      exact (div_lt_iff₀ hε).mpr (by linarith only [hy])
+    have hz2 : (2 * y / ε) ^ 2 < 1 := by
+      simpa only [sq_abs, one_pow] using
+        pow_lt_pow_left₀ habs (abs_nonneg (2 * y / ε)) (by norm_num : (2 : ℕ) ≠ 0)
     dsimp [t]
-    nlinarith [sq_abs (2 * y / ε), abs_nonneg (2 * y / ε)]
+    linarith only [hz2]
   · intro y
     have hdt : HasDerivAt t (-8 * y / ε ^ 2) y := by
       convert! (hasDerivAt_const y (2 : ℝ)).sub
@@ -151,7 +167,8 @@ private theorem exists_transverse_cutoff {ε : ℝ} (hε : 0 < ε) :
     have heq : y * (deriv Real.smoothTransition (t y) * (-8 * y / ε ^ 2)) =
         -(8 * deriv Real.smoothTransition (t y) * y ^ 2 / ε ^ 2) := by ring
     rw [heq]
-    exact neg_nonpos.mpr (by positivity)
+    exact neg_nonpos.mpr
+      (div_nonneg (mul_nonneg (mul_nonneg (by norm_num) hn) (sq_nonneg y)) (sq_nonneg ε))
 
 theorem exists_regular_quadratic_suspension_of_nonpos {f u : ℝ → ℝ}
     (hf : ContDiff ℝ ∞ f) (hu : ContDiff ℝ ∞ u) (huc : HasCompactSupport u)
@@ -206,8 +223,12 @@ theorem exists_regular_quadratic_suspension_of_nonpos {f u : ℝ → ℝ}
       exact heq.symm.trans hyzero
     have hy : y = 0 := by
       have hnonneg := mul_nonneg_of_nonpos_of_nonpos (hu0 x) (hdb y)
-      have hz := congrArg (fun z : ℝ => y * z) hdy
-      nlinarith [sq_nonneg y]
+      have hdy' : u x * deriv b y = -2 * y := by linarith only [hdy]
+      have h1 : u x * (y * deriv b y) = y * (u x * deriv b y) := by ring
+      rw [h1, hdy'] at hnonneg
+      have h2 : y * (-2 * y) = -2 * y ^ 2 := by ring
+      rw [h2] at hnonneg
+      exact sq_eq_zero_iff.mp (by linarith only [hnonneg, sq_nonneg y])
     subst y
     have hdx : deriv f x + deriv u x = 0 := by
       have hd := ((hf.differentiable (by simp) x).hasDerivAt.add_const (0 : ℝ)).add

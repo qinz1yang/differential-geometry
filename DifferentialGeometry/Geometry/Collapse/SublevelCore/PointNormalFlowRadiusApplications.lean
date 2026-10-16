@@ -55,10 +55,8 @@ theorem point_outward_normalFlow_kernel_u_inputs [NoncompactSpace M]
   refine ⟨S, hScomp, V, ℓ, hℓ, u, hu, hucpt, hzero, fun T₀ hT₀ => ?_⟩
   refine ⟨{x | 0 < u x}, isOpen_lt continuous_const hu, fun x hx => ?_, hsmooth,
     V.contMDiff.contMDiffOn, fun x hx => ?_⟩
-  · change 0 < u x
-    have hx' : T₀ ≤ u x := hx
-    linarith
-  · rw [hdu x (by linarith)]
+  · exact lt_of_lt_of_le (lt_trans hℓ hT₀) hx
+  · rw [hdu x (lt_of_lt_of_le hT₀ hx)]
     exact one_pos
 
 /-- **`D(νS) ≅ {‖(e.symm ·).2‖ ≤ T}` as manifolds with boundary.** For the soul's normal bundle

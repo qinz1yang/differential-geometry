@@ -33,12 +33,9 @@ theorem boundary_localization_of_hyperbolic_plane (W : CompactCarrier.{u})
       -(1 / 4) * (g.inner x v v * g.inner x w w - g.inner x v w ^ 2))
     (hi : ENNReal.ofReal boundaryBufferDistance < distanceToBoundary W g i) :
     r < 1 / 20 ∧ ∀ y ∈ riemannianBallOf g i r, ENNReal.ofReal 9 < distanceToBoundary W g y := by
-  have hupper : metricRm04StandardAt (I := W.model) (M := W.Carrier) g x v w w v ≤
-      -(1 / 8) * (g.inner x v v * g.inner x w w - g.inner x v w ^ 2) := by
-    rw [hcusp]
-    linarith
-  obtain ⟨-, h2, h3⟩ := boundary_localization W g hr v w hplane hlower hupper hi
-  exact ⟨h2, h3⟩
+  have hmono := hcusp.trans_le (show -(1 / 4) * (g.inner x v v * g.inner x w w - g.inner x v w ^ 2) ≤
+      -(1 / 8) * (g.inner x v v * g.inner x w w - g.inner x v w ^ 2) from by linarith only [hplane])
+  exact (boundary_localization W g hr v w hplane hlower hmono hi).2
 
 /-- For a fixed finite family of compact carriers, the eventual whole-ball derivative tests of
 LC89/LC90 hold from the start (`N = 0`), by compactness. -/

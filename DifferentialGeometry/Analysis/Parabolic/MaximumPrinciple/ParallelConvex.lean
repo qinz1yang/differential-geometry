@@ -150,11 +150,11 @@ theorem hamilton_weak_maximum_principle_of_supporting_normal
     have hp' := norm_le_norm_sub_add p (u q₀.1 q₀.2)
     rw [norm_sub_rev p] at hp'
     dsimp only [R]
-    linarith
+    linarith only [hdist, hu₀, hua, htri, hp']
   have hubound : ‖u q₀.1 q₀.2‖ ≤ R := by
     have h := hbound q₀.1 hq₀.1 q₀.2
     dsimp only [R]
-    linarith [le_max_right A 0]
+    linarith only [h, le_max_right A 0]
   have hreactdist := (hL q₀.1 hq₀.1 q₀.2 (mem_univ _)).norm_sub_le
     (by simpa only [Metric.mem_closedBall, dist_zero_right] using hubound)
     (by simpa only [Metric.mem_closedBall, dist_zero_right] using hpbound)
@@ -166,12 +166,12 @@ theorem hamilton_weak_maximum_principle_of_supporting_normal
     rw [hmin] at hreactdist
     change inner ℝ ν (reaction q₀.1 q₀.2 (u q₀.1 q₀.2)) ≤
       L * Metric.infDist (u q₀.1 q₀.2) {v : V q₀.2 | (⟨q₀.2, v⟩ : TotalSpace F V) ∈ K}
-    linarith
+    linarith only [hinner, hreactdist, hFnorm]
   let B := rawBundleConnLap (g q₀.1) (cov q₀.1) (u q₀.1) q₀.2 +
     (cov q₀.1) (u q₀.1) q₀.2 (X q₀.1 q₀.2) + reaction q₀.1 q₀.2 (u q₀.1 q₀.2)
   have hB : inner ℝ ν B ≤ L * fiberInfDist K (⟨q₀.2, u q₀.1 q₀.2⟩ : TotalSpace F V) := by
     simp only [B, inner_add_right, hdrift, add_zero]
-    linarith
+    linarith only [hlap, hreactionBound]
   let ψ : ℝ → ℝ := fun t => Real.exp (-C * t) * inner ℝ ν (u t q₀.2 - p)
   have hψ₀ : ψ q₀.1 = d q₀ := by dsimp only [ψ, d]; rw [htouch]
   have hψmax : IsMaxOn ψ (Icc a q₀.1) q₀.1 := by
@@ -198,8 +198,8 @@ theorem hamilton_weak_maximum_principle_of_supporting_normal
   rw [hψderiv.deriv, htouch] at hsign
   have hweighted := mul_le_mul_of_nonneg_left hB (Real.exp_pos (-C * q₀.1)).le
   have hpositive := mul_pos (Real.exp_pos (-C * q₀.1)) hr
-  dsimp only [C] at hsign
-  nlinarith
+  dsimp only [C] at hsign hweighted hpositive
+  nlinarith only [hsign, hweighted, hpositive]
 
 theorem hamilton_weak_maximum_principle
     (g : ℝ → SmoothRiemannianMetric I M) (cov : ℝ → CovariantDerivative I F V)

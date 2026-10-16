@@ -79,7 +79,8 @@ theorem exists_openPartialHomeomorph_branch_chain {ι : Type*} {U : ι → Set E
         IsPiecewiseAffineOn e.symm e.target ∧
           (∀ y ∈ e.source, y ∈ A → (e y).2.2 = 0) ∧
             (∀ y ∈ e.source, y ∈ B → (e y).2.1 = 0) := by
-  have hglue := isPLHomeomorphOn_iUnion_of_forall hU hV hPL hinj
+  have hglue : IsPLHomeomorphOn Φ (⋃ i, U i) (⋃ i, V i) :=
+    isPLHomeomorphOn_iUnion_of_forall hU hV hPL hinj
   refine ⟨hglue.toOpenPartialHomeomorph (isOpen_iUnion hU) (isOpen_iUnion hV), hSU, hUW, ?_,
     hglue.isPiecewiseAffineOn, hglue.isPiecewiseAffineOn_invFunOn, ?_, ?_⟩
   · change (⋃ i, U i) ∩ T = ∅
@@ -123,7 +124,8 @@ theorem exists_openPartialHomeomorph_branch_chain_slab {ι : Type*} {U : ι → 
                 (∀ y ∈ e.source, y ∈ BdM ↔ (e y).1 = 0 ∨ (e y).1 = c) ∧
                   e '' (M ∩ e.source) = e.target ∩ {p | 0 ≤ p.1 ∧ p.1 ≤ c} ∧
                     e '' (BdM ∩ e.source) = e.target ∩ {p | p.1 = 0 ∨ p.1 = c} := by
-  have hglue := isPLHomeomorphOn_iUnion_of_forall hU hV hPL hinj
+  have hglue : IsPLHomeomorphOn Φ (⋃ i, U i) (⋃ i, V i) :=
+    isPLHomeomorphOn_iUnion_of_forall hU hV hPL hinj
   have hM' : ∀ y ∈ ⋃ i, U i, y ∈ M ↔ 0 ≤ (Φ y).1 ∧ (Φ y).1 ≤ c := by
     intro y hy
     obtain ⟨i, hi⟩ := mem_iUnion.mp hy
@@ -153,15 +155,18 @@ theorem exists_slab_branch_chain_instance {c : ℝ} (hc : 0 < c) :
             (∀ y ∈ e.source, y ∈ B → (e y).2.1 = 0) ∧
               (∀ y ∈ e.source, y ∈ M ↔ 0 ≤ (e y).1 ∧ (e y).1 ≤ c) ∧
                 (∀ y ∈ e.source, y ∈ BdM ↔ (e y).1 = 0 ∨ (e y).1 = c) := by
+  have hpa : IsPiecewiseAffineOn (id : ℝ × ℝ × ℝ → ℝ × ℝ × ℝ) univ :=
+    isPiecewiseAffineOn_id isOpen_univ
   have hid : IsPLHomeomorphOn (id : ℝ × ℝ × ℝ → ℝ × ℝ × ℝ) univ univ :=
-    ⟨bijOn_id univ, isPiecewiseAffineOn_id isOpen_univ,
-      (isPiecewiseAffineOn_id isOpen_univ).congr fun _ hx => (bijOn_id univ).invOn_invFunOn.1 hx⟩
-  refine ⟨{p | 0 ≤ p.1 ∧ p.1 ≤ c ∧ p.2 = 0}, {p | 0 ≤ p.1 ∧ p.1 ≤ c}, {p | p.1 = 0 ∨ p.1 = c},
-    {p | p.2.2 = 0}, {p | p.2.1 = 0}, (0, 0, 0), (c, 0, 0), fun h => hc.ne (congrArg Prod.fst h),
+    ⟨bijOn_id univ, hpa, hpa.congr fun _ hx => (bijOn_id univ).invOn_invFunOn.1 hx⟩
+  refine ⟨{p : ℝ × ℝ × ℝ | 0 ≤ p.1 ∧ p.1 ≤ c ∧ p.2 = 0}, {p : ℝ × ℝ × ℝ | 0 ≤ p.1 ∧ p.1 ≤ c},
+    {p : ℝ × ℝ × ℝ | p.1 = 0 ∨ p.1 = c},
+    {p : ℝ × ℝ × ℝ | p.2.2 = 0}, {p : ℝ × ℝ × ℝ | p.2.1 = 0}, (0, 0, 0), (c, 0, 0),
+    fun h => hc.ne (congrArg Prod.fst h),
     Or.inl rfl, Or.inr rfl, ?_, ⟨le_rfl, hc.le, rfl⟩, ⟨hc.le, le_rfl, rfl⟩, ?_⟩
   · ext p
     change (0 ≤ p.1 ∧ p.1 ≤ c ∧ p.2 = 0) ↔ (p.2.2 = 0 ∧ p.2.1 = 0) ∧ (0 ≤ p.1 ∧ p.1 ≤ c)
-    rw [Prod.ext_iff, Prod.fst_zero, Prod.snd_zero]
+    simp only [Prod.ext_iff, Prod.fst_zero, Prod.snd_zero]
     tauto
   · obtain ⟨e, hS, -, -, -, -, hA, hB, hM, hBd, -, -⟩ :=
       exists_openPartialHomeomorph_branch_chain_slab (ι := Unit) (U := fun _ => univ)

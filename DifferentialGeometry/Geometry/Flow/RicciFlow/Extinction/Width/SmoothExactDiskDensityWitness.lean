@@ -26,8 +26,7 @@ theorem smooth_exact_disk_density_witness [I.Boundaryless] [T2Space Q] [CompactS
   refine ⟨⟨ul, fun theta => ?_⟩, fun _ => u, fun j theta => htrace theta, ?_⟩
   · rw [hul]
     exact htrace theta
-  · have hconst : Filter.Tendsto (fun _ : ℕ => diskArea g u.map) Filter.atTop
-        (𝓝 (diskArea g u.map)) := tendsto_const_nhds
-    simpa only [hul] using hconst
+  · simpa only [hul] using (tendsto_const_nhds :
+      Filter.Tendsto (fun _ : ℕ => diskArea g u.map) Filter.atTop (𝓝 (diskArea g u.map)))
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.Width

@@ -36,15 +36,17 @@ theorem exists_isHandleDecompositionOfTube :
       handleEdge := ?_
       handleNonEdge := ?_ }
   · intro e he hc
-    simp
+    rw [image_id]
   · intro e he hc
     exact ht.splitProper e he hc
   · intro e he hc
-    simpa [id] using ht.splitMidpoint he hc
+    rw [image_id]
+    exact ht.splitMidpoint he hc
   · intro e he hc f hf hfc hef
     exact ht.splitDisjoint he hc hf hfc hef
   · intro v hv
-    simpa [id] using ht.dualVertex hv
+    rw [image_id]
+    exact ht.dualVertex hv
   · intro v hv
     exact (ht.connectedComponentIn_splitDisk_complement hv).2.symm
   · intro u hu v hv huv he

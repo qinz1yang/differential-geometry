@@ -48,38 +48,24 @@ lemma uc_trans_truncate_class
       intro t ht
       have ht' : (t : ℝ) = 1 / 2 := ht
       change min (2 * (t : ℝ)) s₀ = min (max (2 * (t : ℝ) - 1) s₀) s
-      have h1 : min (2 * (t : ℝ)) s₀ = s₀ := by
-        rw [ht']
-        have hone : (2 : ℝ) * (1 / 2) = 1 := by ring
-        rw [hone, min_eq_right]
-        linarith [le_trans h0 (h0s.trans hs1)]
-      have h2 : min (max (2 * (t : ℝ) - 1) s₀) s = s₀ := by
-        rw [ht']
-        have hsub : (2 : ℝ) * (1 / 2) - 1 = 0 := by ring
-        rw [hsub, max_eq_right h0, min_eq_left h0s]
-      rw [h1, h2]
+      have hone : (2 : ℝ) * (1 / 2) = 1 := by norm_num
+      have hsub : (2 : ℝ) * (1 / 2) - 1 = 0 := by norm_num
+      rw [ht', hsub, hone, min_eq_right (h0s.trans hs1), max_eq_right h0, min_eq_left h0s]
   have hcont_lhsIdx : Continuous lhsIdx :=
     continuous_subtype_val.min continuous_const
   have hp_apply : ∀ t : I, p t = γ.extend (lhsIdx t) := by
     intro t
-    change (γ.truncateOfLE _) t = _
-    have hcast : ((γ.truncateOfLE (le_trans h0 h0s)) t : X)
-        = ((γ.truncate 0 s) t : X) := by
-      simp [_root_.Path.truncateOfLE, _root_.Path.cast_coe]
-    rw [hcast]
+    change (γ.truncate 0 s) t = _
     change γ.extend (min (max (t : ℝ) 0) s) = γ.extend (min (t : ℝ) s)
-    congr 1
-    have h_t_nn : (0 : ℝ) ≤ (t : ℝ) := t.2.1
-    rw [max_eq_left h_t_nn]
+    rw [max_eq_left t.2.1]
   have hq_apply : ∀ t : I, q t = γ.extend (rhsIdx t) := by
     intro t
     change ((γ.truncateOfLE h0).trans (γ.truncateOfLE h0s)) t = _
     rw [_root_.Path.trans_apply]
     by_cases ht : (t : ℝ) ≤ 1 / 2
     · rw [dite_eq_left ht]
-      have h2t_nn : (0 : ℝ) ≤ 2 * (t : ℝ) := by
-        have : (0 : ℝ) ≤ (t : ℝ) := t.2.1
-        linarith
+      have h2t_nn : (0 : ℝ) ≤ 2 * (t : ℝ) :=
+        mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) t.2.1
       change (γ.truncate 0 s₀) _ = _
       change γ.extend (min (max (2 * (t : ℝ)) 0) s₀) = γ.extend (rhsIdx t)
       rw [max_eq_left h2t_nn]
@@ -104,16 +90,14 @@ lemma uc_trans_truncate_class
       (hcont_rhsIdx.comp continuous_snd)
   case mz =>
     intro t
-    change γ.extend ((1 - ((0:I) : ℝ)) * lhsIdx t + ((0:I) : ℝ) * rhsIdx t)
-      = p.toContinuousMap t
-    simp only [Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero]
+    dsimp only
+    rw [Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero]
     change γ.extend (lhsIdx t) = p t
     exact (hp_apply t).symm
   case mo =>
     intro t
-    change γ.extend ((1 - ((1:I) : ℝ)) * lhsIdx t + ((1:I) : ℝ) * rhsIdx t)
-      = q.toContinuousMap t
-    simp only [Icc.coe_one, sub_self, zero_mul, one_mul, zero_add]
+    dsimp only
+    rw [Icc.coe_one, sub_self, zero_mul, one_mul, zero_add]
     change γ.extend (rhsIdx t) = q t
     exact (hq_apply t).symm
   case prop =>
@@ -123,12 +107,10 @@ lemma uc_trans_truncate_class
       change γ.extend ((1 - (u : ℝ)) * lhsIdx 0 + (u : ℝ) * rhsIdx 0)
         = p.toContinuousMap 0
       have hl0 : lhsIdx 0 = 0 := by
-        change min (((0:I):ℝ)) s = 0
-        rw [Icc.coe_zero, min_eq_left h_0_s]
+        simp only [lhsIdx, Icc.coe_zero, min_eq_left h_0_s]
       have hr0 : rhsIdx 0 = 0 := by
-        change (if ((0:I):ℝ) ≤ 1 / 2 then min (2 * ((0:I):ℝ)) s₀
-              else min (max (2 * ((0:I):ℝ) - 1) s₀) s) = 0
-        rw [Icc.coe_zero, ite_eq_left (by norm_num : (0:ℝ) ≤ 1/2), mul_zero, min_eq_left h0]
+        simp only [rhsIdx, Icc.coe_zero, ite_eq_left (by norm_num : (0:ℝ) ≤ 1/2),
+          mul_zero, min_eq_left h0]
       rw [hl0, hr0]
       simp only [mul_zero, add_zero]
       change γ.extend 0 = p 0
@@ -138,18 +120,14 @@ lemma uc_trans_truncate_class
       change γ.extend ((1 - (u : ℝ)) * lhsIdx 1 + (u : ℝ) * rhsIdx 1)
         = p.toContinuousMap 1
       have hl1 : lhsIdx 1 = s := by
-        change min (((1:I):ℝ)) s = s
-        rw [Icc.coe_one, min_eq_right hs1]
+        simp only [lhsIdx, Icc.coe_one, min_eq_right hs1]
       have hr1 : rhsIdx 1 = s := by
-        change (if ((1:I):ℝ) ≤ 1 / 2 then min (2 * ((1:I):ℝ)) s₀
-              else min (max (2 * ((1:I):ℝ) - 1) s₀) s) = s
-        rw [Icc.coe_one, ite_eq_right (by norm_num : ¬(1:ℝ) ≤ 1/2)]
-        have h_one : (2 : ℝ) * 1 - 1 = 1 := by ring
-        rw [h_one]
-        rw [max_eq_left (h0s.trans hs1)]
-        exact min_eq_right hs1
+        have h_one : (2 : ℝ) * 1 - 1 = 1 := by norm_num
+        simp only [rhsIdx, Icc.coe_one, ite_eq_right (by norm_num : ¬(1:ℝ) ≤ 1/2),
+          h_one, max_eq_left (h0s.trans hs1), min_eq_right hs1]
       rw [hl1, hr1]
-      have hadd : (1 - (u : ℝ)) * s + (u : ℝ) * s = s := by ring
+      have hadd : (1 - (u : ℝ)) * s + (u : ℝ) * s = s := by
+        rw [← add_mul, sub_add_cancel, one_mul]
       rw [hadd]
       change γ.extend s = p 1
       rw [p.target]

@@ -79,8 +79,12 @@ theorem exists_shared_edge_smoothing_normalized_quotient_pinning (g : SmoothRiem
           ∀ v ∈ minimizingDirectionsTo gR hnR A x, ∀ w : TangentSpace I x,
             |mvfderiv I (fun y => F y / ρ y) x w + gR.inner x v w| ≤
               (ε + 100 * Δ * Λ) * Real.sqrt (gR.inner x w w)) := by
-  obtain ⟨F, O, -, -, hF0, -, hcent⟩ := exists_shared_edge_smoothing_normalized g hEnorm hA hP hρpos hΔ hτ hτsmall hQp hdist hheight hcover hpA hborder hbordercover hκ hκΔ hsec hε hε1 hμ hμ1 hθ hρ hρs hlam
-  refine ⟨F, hF0, fun p hp => ?_⟩
+  refine Exists.elim (exists_shared_edge_smoothing_normalized g hEnorm hA hP hρpos hΔ hτ
+    hτsmall hQp hdist hheight hcover hpA hborder hbordercover hκ hκΔ hsec hε hε1 hμ hμ1
+    hθ hρ hρs hlam) fun F hF => ?_
+  refine Exists.elim hF fun O hO => ?_
+  refine ⟨F, hO.2.2.1, fun p hp => ?_⟩
+  have hc := hO.2.2.2.2 p hp
   have hr : 0 < ρ p := hρpos p
   have hηf : (fun y => F y / ρ p / (ρ y / ρ p)) = fun y => F y / ρ y :=
     funext fun y => div_div_div_cancel_right₀ hr.ne' (F y) (ρ y)
@@ -91,7 +95,8 @@ theorem exists_shared_edge_smoothing_normalized_quotient_pinning (g : SmoothRiem
   let _ := radialScaledContinuous g (ρ p)⁻¹ (inv_pos.mpr hr)
   let _ := radialScaledManifold (m := m) g hmetric (ρ p)⁻¹ (inv_pos.mpr hr)
   intro gR hnR x hx v hv w
-  obtain ⟨-, -, -, -, -, -, hgrad, hquot, -⟩ := hcent p hp
+  have hgrad := hc.2.2.2.2.2.2.1
+  have hquot := hc.2.2.2.2.2.2.2.1
   have h := abs_mvfderiv_quotient_add_inner_le gR (hgrad x hx v hv) (hquot x hx) w
   rwa [hηf] at h
 

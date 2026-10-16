@@ -40,7 +40,7 @@ theorem exists_differentiable_opposite_busemann_functions_on_cylinder
       MDifferentiable ICyl3 𝓘(ℝ, ℝ) bplus ∧ MDifferentiable ICyl3 𝓘(ℝ, ℝ) bminus := by
   have hsphereConnected : IsConnected
       (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := by
-    apply isConnected_sphere _ _ (by norm_num)
+    apply isConnected_sphere _ _ zero_le_one
     rw [← Module.finrank_eq_rank]
     norm_num
   let : ConnectedSpace Sphere3 := Subtype.connectedSpace hsphereConnected

@@ -58,9 +58,12 @@ theorem sgp03_sc_of_cutoff_ne_zero {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ�
     hβ1 hLmax hΛ hLΛ hσs hσθ hvθ i hi j hj
   obtain ⟨a, ha, -, hD, hM, hV⟩ := h X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr
     e T V vs P hβ2 hβ1 hLmax hΛ hLΛ hσs hσθ hvθ i hi j hj
-  refine ⟨a, ha, fun x hxi hcut => ?_⟩
   have hrj := hρ j
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
+  have hlt : 91 / 100 * (10 ^ 6 * Δ) * ρ j < 1000000 * Δ * ρ j := by
+    have : 0 < Δ * ρ j := mul_pos hΔ0 hrj
+    nlinarith only [this]
+  refine ⟨a, ha, fun x hxi hcut => ?_⟩
   have hxj : x ∈ ball j (1000000 * Δ * ρ j) := by
     rcases hcut with hc | hc
     · have hc' : (P.slim.centre j hj.1).cutoff x ≠ 0 := by
@@ -69,14 +72,12 @@ theorem sgp03_sc_of_cutoff_ne_zero {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ�
       have hx := (P.slim.centre j hj.1).tsupport_cutoff_subset (subset_tsupport _ hc')
       rw [mem_closedBall] at hx
       rw [mem_ball]
-      have hlt : 91 / 100 * (10 ^ 6 * Δ) * ρ j < 1000000 * Δ * ρ j := by
-        have : 0 < Δ * ρ j := mul_pos hΔ0 hrj
-        nlinarith
-      linarith
-    · have hx := hM x hxi hc
-      refine ball_subset_ball ?_ hx
-      have : 0 < Δ * ρ j := mul_pos hΔ0 hrj
-      nlinarith
+      exact lt_of_le_of_lt hx hlt
+    · have hle : 91 / 100 * (1000000 * Δ) * ρ j ≤ 1000000 * Δ * ρ j :=
+        calc 91 / 100 * (1000000 * Δ) * ρ j
+            = 91 / 100 * (10 ^ 6 * Δ) * ρ j := by norm_num
+          _ ≤ 1000000 * Δ * ρ j := le_of_lt hlt
+      exact ball_subset_ball hle (hM x hxi hc)
   exact ⟨hD x hxi hxj, hV x hxi hxj⟩
 
 end DifferentialGeometry.Geometry.Collapse

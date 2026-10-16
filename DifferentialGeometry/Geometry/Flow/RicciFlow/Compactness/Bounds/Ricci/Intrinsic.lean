@@ -119,15 +119,19 @@ theorem aN_intrinsic_point
         Cpp * Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef y (2 + N)
           (iterCov (I := I) gRef 2 (metricTensorField (I := I) g) N y)) + Cppp := by
   classical
+  let chrG : M → Idx → Idx → Idx → Real := fun y' => christoffelSymbolInFrame
+    (leviCivitaConnectionOfMetric (I := I) g) frame hframe y'
+  let chrH : M → Idx → Idx → Idx → Real := fun y' => christoffelSymbolInFrame
+    (leviCivitaConnectionOfMetric (I := I) gRef) frame hframe y'
+  let gComp : M → (Fin (1 + 1) → Idx) → Real :=
+    frameComp0S (I := I) (metricTensorField (I := I) g) frame
+  let ricSec := DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection
+    (I := I) (M := M) (leviCivitaConnectionOfMetric (I := I) g)
+    (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) (M := M) g)
+  let ricComp : M → (Fin (1 + 1) → Idx) → Real := frameComp0S (I := I) ricSec frame
+  let diff : M → (Fin (2 + 1) → Idx) → Real := christoffelDifferenceField chrG chrH
   have hBd : ∀ c : ℕ, ∃ Bc, 0 ≤ Bc ∧ (c < N - 1 → ∀ z ∈ u,
-      compL2 (iterCovCompU (I := I) frame
-        (fun y' => christoffelSymbolInFrame
-          (leviCivitaConnectionOfMetric (I := I) gRef) frame hframe y')
-        (christoffelDifferenceField
-          (fun y' => christoffelSymbolInFrame
-            (leviCivitaConnectionOfMetric (I := I) g) frame hframe y')
-          (fun y' => christoffelSymbolInFrame
-            (leviCivitaConnectionOfMetric (I := I) gRef) frame hframe y')) c z) ≤ Bc) := by
+      compL2 (iterCovCompU (I := I) frame chrH diff c z) ≤ Bc) := by
     intro c
     by_cases hc : c < N - 1
     · obtain ⟨C, hC0, hCb⟩ := exists_connection_difference_component_bound_in_frame hu gRef frame hframe hframeS hchrH
@@ -137,54 +141,24 @@ theorem aN_intrinsic_point
       refine ⟨C * (1 + Kg), mul_nonneg hC0 (by linarith), fun _ z hz => ?_⟩
       have hg := hgB z hz (c + 1) (by omega) (by omega)
       have hcb := hCb' z hz
-      have hgnn := compL2_nonneg (iterCovComp (I := I) frame
-        (fun y' => christoffelSymbolInFrame
-          (leviCivitaConnectionOfMetric (I := I) gRef) frame hframe y')
-        (frameComp0S (I := I) (metricTensorField (I := I) g) frame) (c + 1) z)
-      nlinarith [hC0, hg, hcb, hgnn]
+      exact le_trans hcb (mul_le_mul_of_nonneg_left
+        (show 1 + compL2 (iterCovComp (I := I) frame chrH gComp (c + 1) z) ≤ 1 + Kg by
+          linarith) hC0)
     · exact ⟨0, le_rfl, fun h => absurd h hc⟩
   choose B hB0 hBb using hBd
   obtain ⟨Ctop, hCtop0, htopForMetric⟩ := exists_connection_difference_component_bound_in_frame hu gRef frame hframe hframeS hchrH
     C0 Kg (N - 1)
-  have htop := htopForMetric g hchrG hgsm Ginv hinv hGinv
-    (fun x hx j h1 h2 => hgB x hx j h1 h2)
+  have htop := htopForMetric g hchrG hgsm Ginv hinv hGinv hgB
   have hDtop : ∀ x ∈ u,
-      compL2 (iterCovCompU (I := I) frame
-        (fun y' => christoffelSymbolInFrame
-          (leviCivitaConnectionOfMetric (I := I) gRef) frame hframe y')
-        (christoffelDifferenceField
-          (fun y' => christoffelSymbolInFrame
-            (leviCivitaConnectionOfMetric (I := I) g) frame hframe y')
-          (fun y' => christoffelSymbolInFrame
-            (leviCivitaConnectionOfMetric (I := I) gRef) frame hframe y')) (N - 1) x) ≤
-        Ctop * (1 + compL2 (iterCovComp (I := I) frame
-          (fun y' => christoffelSymbolInFrame
-            (leviCivitaConnectionOfMetric (I := I) gRef) frame hframe y')
-          (frameComp0S (I := I) (metricTensorField (I := I) g) frame) N x)) := by
+      compL2 (iterCovCompU (I := I) frame chrH diff (N - 1) x) ≤
+        Ctop * (1 + compL2 (iterCovComp (I := I) frame chrH gComp N x)) := by
     intro x hx
     have h := htop x hx
     rwa [show N - 1 + 1 = N from by omega] at h
   obtain ⟨Cpp, Cppp, hpp0, hppp0, hcomponentsForMetric⟩ := aN_component (r₀ := 2) (rg := 2)
-    hu frame
-    (fun y' => christoffelSymbolInFrame
-      (leviCivitaConnectionOfMetric (I := I) gRef) frame hframe y')
-    hframeS hchrH N hN B hB0 Ctop hCtop0 KShi hKShi0
-  have hcomp := hcomponentsForMetric
-    (fun y' => christoffelSymbolInFrame
-      (leviCivitaConnectionOfMetric (I := I) g) frame hframe y')
-    hchrG
-    (frameComp0S (I := I)
-      (DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection
-        (I := I) (M := M) (leviCivitaConnectionOfMetric (I := I) g)
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) (M := M) g))
-      frame)
-    hRicSm (fun c hc z hz => hBb c hc z hz)
-    (frameComp0S (I := I) (metricTensorField (I := I) g) frame) hDtop hShi
+    hu frame chrH hframeS hchrH N hN B hB0 Ctop hCtop0 KShi hKShi0
+  have hcomp := hcomponentsForMetric chrG hchrG ricComp hRicSm hBb gComp hDtop hShi
   exact ⟨Cpp, Cppp, hpp0, hppp0,
-    tower_bound_to_intrinsic gRef
-      (DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection
-        (I := I) (M := M) (leviCivitaConnectionOfMetric (I := I) g)
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) (M := M) g))
-      (metricTensorField (I := I) g) frame hframe hu hy hinvON N Cpp Cppp (hcomp y hy)⟩
+    tower_bound_to_intrinsic gRef ricSec (metricTensorField (I := I) g) frame hframe hu hy hinvON N Cpp Cppp (hcomp y hy)⟩
 
 end DifferentialGeometry.PDE.RicciFlow

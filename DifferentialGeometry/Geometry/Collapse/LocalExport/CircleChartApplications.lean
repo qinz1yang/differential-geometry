@@ -47,7 +47,6 @@ theorem CircleChart.exists_circle_product (c : CircleChart I M) (hdim : Module.f
   obtain ⟨hy, Θ, hΘ, -⟩ := c.trivial R hR hRr
   obtain ⟨e⟩ := c.nonempty_circle_diffeomorph hdim ⟨0, zero_mem_planeBallOpens (hR.trans hRr)⟩
   refine ⟨(Diffeomorph.prodCongr e (Diffeomorph.refl 𝓘(ℝ, ℝ²) (planeBallInner 100 R) ∞)).trans Θ,
-    fun q => ?_⟩
-  exact hΘ _
+    fun q => hΘ _⟩
 
 end DifferentialGeometry.Geometry.Collapse

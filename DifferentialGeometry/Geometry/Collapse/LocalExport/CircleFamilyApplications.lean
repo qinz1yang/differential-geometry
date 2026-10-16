@@ -87,11 +87,14 @@ theorem eventually_two_stratum_exhausted_by_circle_family (hdim : Module.finrank
           ∀ p ∈ scaledSplittingStratum.{u, 0} ρ hρpos β 2, ∃ j ∈ F.centres, F.cutoff j p = 1 := by
   obtain ⟨a₂, ha₂, h⟩ := eventually_nonempty_circleFamily.{uE, uH, u} (E := E) (H := H)
     (I := I) hdim
-  refine ⟨a₂, ha₂, fun γ hγ hγone => ?_⟩
+  refine ⟨a₂, ha₂, ?_⟩
+  intro γ hγ hγone
   obtain ⟨β₀, hβ₀, hβ₀a, h⟩ := h γ hγ hγone
-  refine ⟨β₀, hβ₀, hβ₀a, fun β hβ hββ₀ σ hσ hσ1 hσa Λ hΛ hΛsmall => ?_⟩
+  refine ⟨β₀, hβ₀, hβ₀a, ?_⟩
+  intro β hβ hββ₀ σ hσ hσ1 hσa Λ hΛ hΛsmall
   obtain ⟨w₀, hw₀, h⟩ := h β hβ hββ₀ σ hσ hσ1 hσa Λ hΛ hΛsmall
-  refine ⟨w₀, hw₀, fun w hw hww₀ hwc X _ _ _ _ g hmetric α hα hstand => ?_⟩
+  refine ⟨w₀, hw₀, ?_⟩
+  intro w hw hww₀ hwc X _ _ _ _ g hmetric α hα hstand
   filter_upwards [h w hw hww₀ hwc X g hmetric α hα hstand] with i hi
   obtain ⟨ρ, hρpos, -, -, -, ⟨F⟩⟩ := hi
   exact ⟨ρ, hρpos, F, fun p hp => F.exists_cutoff_eq_one hp⟩

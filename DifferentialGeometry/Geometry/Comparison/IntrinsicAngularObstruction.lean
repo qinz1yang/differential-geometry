@@ -45,8 +45,8 @@ theorem exists_local_integer_dimH_and_angularObstruction_of_intrinsic_eight_comp
   refine ⟨m, hmn, hclosed, hopen, htangent, ?_⟩
   intro q hq
   let : HasAnglesAt q := hasAnglesAt_of_intrinsic_ball_local_comparison hcurves p
-    (by positivity : 0 < 8 * R) (by norm_num : (0 : ℝ) ≤ 1) hlocal
-    (by change dist q p < 8 * R; have hh : dist q p < R / 2 := hq; linarith)
+    (by positivity : 0 < 8 * R) (zero_le_one : (0 : ℝ) ≤ 1) hlocal
+    (by change dist q p < 8 * R; have hh : dist q p < R / 2 := hq; linarith only [hh, hR])
   intro θ hθ hθpi
   rintro ⟨ξ, ζ, hζ, hξ⟩
   let χ : Option (Fin (m + 1)) → SpaceOfDirections q := fun i => i.elim ξ ζ
@@ -61,7 +61,7 @@ theorem exists_local_integer_dimH_and_angularObstruction_of_intrinsic_eight_comp
     · simpa only [χ, Option.elim, dist_comm] using hξ i
     · exact hζ i j (fun h => hij (congrArg some h))
   obtain ⟨σ, s, η, hs, hsR, hη, _, _, hrad, _, _, hstable⟩ :=
-    exists_common_shortening_angle_pattern (by norm_num : (0 : ℝ) ≤ 1)
+    exists_common_shortening_angle_pattern (zero_le_one : (0 : ℝ) ≤ 1)
       zero_lt_one (by positivity : 0 < R / 2) χ b hsep
   let a : Option (Fin (m + 1)) → X := fun i => (σ i).path s
   have haR (i : Option (Fin (m + 1))) : a i ∈ ball p R := by
@@ -70,20 +70,20 @@ theorem exists_local_integer_dimH_and_angularObstruction_of_intrinsic_eight_comp
     rw [hd] at htri
     change dist (a i) p < R
     have hqp : dist q p < R / 2 := hq
-    linarith
+    linarith only [htri, hsR, hqp]
   obtain ⟨ρ, hρ, _, _, haway, hnear⟩ := hstable (R / 2) (by positivity)
   obtain ⟨u, huS, hu⟩ := hDS.exists_mem_open
     (isOpen_ball : IsOpen (ball (⟨q, hq⟩ : ball p (R / 2)) ρ))
     ⟨⟨q, hq⟩, mem_ball_self hρ⟩
   have huq : u.val ∈ ball q ρ := hu
   let : HasAnglesAt u.val := hasAnglesAt_of_intrinsic_ball_local_comparison hcurves p
-    (by positivity : 0 < 8 * R) (by norm_num : (0 : ℝ) ≤ 1) hlocal
+    (by positivity : 0 < 8 * R) (zero_le_one : (0 : ℝ) ≤ 1) hlocal
     (by change dist u.val p < 8 * R
         have hh : dist u.val p < R / 2 := u.property
-        linarith)
+        linarith only [hh, hR])
   obtain ⟨e, he⟩ := hregular u huS
   have hne (i : Option (Fin (m + 1))) : u.val ≠ a i :=
-    dist_pos.mp (lt_trans (by linarith : 0 < s / 2) (haway u.val huq i))
+    dist_pos.mp (lt_trans (half_pos hs) (haway u.val huq i))
   obtain ⟨τ, _, hbound⟩ := exists_endpoint_representatives_of_intrinsic_eight_comparison
     hcurves p hR hlocal u.property a haR hne
   have hobs : AngularObstruction (SpaceOfDirections u.val) m θ := by
@@ -98,7 +98,7 @@ theorem exists_local_integer_dimH_and_angularObstruction_of_intrinsic_eight_comp
     change Real.pi / 2 + θ + 4 * η < comparisonAngleNegCurvature 1
       (dist u.val (a (some i))) (dist u.val (a (some j)))
       (dist (a (some i)) (a (some j))) at hc
-    exact (by linarith : Real.pi / 2 + θ < comparisonAngleNegCurvature 1
+    exact (by linarith only [hc, hη] : Real.pi / 2 + θ < comparisonAngleNegCurvature 1
       (dist u.val (a (some i))) (dist u.val (a (some j)))
       (dist (a (some i)) (a (some j)))).trans_le hb
   · intro j
@@ -107,7 +107,7 @@ theorem exists_local_integer_dimH_and_angularObstruction_of_intrinsic_eight_comp
     change Real.pi / 2 - θ + 4 * η < comparisonAngleNegCurvature 1
       (dist u.val (a none)) (dist u.val (a (some j)))
       (dist (a none) (a (some j))) at hc
-    exact (by linarith : Real.pi / 2 - θ < comparisonAngleNegCurvature 1
+    exact (by linarith only [hc, hη] : Real.pi / 2 - θ < comparisonAngleNegCurvature 1
       (dist u.val (a none)) (dist u.val (a (some j)))
       (dist (a none) (a (some j)))).trans_le hb
 

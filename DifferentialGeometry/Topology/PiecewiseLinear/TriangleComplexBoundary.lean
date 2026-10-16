@@ -55,30 +55,30 @@ theorem exists_pos_forall_exists_isPiecewiseAffineOn_triangle_mapsTo_of_vertex_b
     hmap (hbij.mapsTo hz)
   obtain ⟨δ, hδ, hmain⟩ :=
     exists_pos_forall_exists_isPiecewiseAffineOn_stdCone_mapsTo_of_vertex_boundary hfA hmapA
+  clear hv hf hmap hfA hmapA
   refine ⟨δ, hδ, ?_⟩
+  clear hδ
   intro M N u σ hu0 huM humono humesh hσ0 hσN hσmono hσmesh hvH hv₁ hv₂
   have hσchain := le_of_chain (fun k hk => (hσmono k hk).le)
   have hσ01 : ∀ k ≤ N, ∀ t ∈ Icc (σ k) (σ (k + 1)), t ∈ Icc (0 : ℝ) 1 := by
     intro k hk t ht
-    have h1 := hσchain k (by omega) 0 (Nat.zero_le _)
-    have h2 := hσchain (N + 1) le_rfl (k + 1) (by omega)
+    have h1 := hσchain k (Nat.le_trans hk (Nat.le_succ N)) 0 (Nat.zero_le _)
+    have h2 := hσchain (N + 1) le_rfl (k + 1) (Nat.succ_le_succ hk)
     rw [hσ0] at h1
     rw [hσN] at h2
     exact ⟨le_trans h1 ht.1, le_trans ht.2 h2⟩
+  have hhypA : ∀ j ≤ M + 1, (f ∘ triangleAffineMap v) (1 - u j, u j) ∈ L.vertices :=
+    fun j hj => by
+      simpa only [Function.comp_apply, triangleAffineMap_apply_hypotenuse] using hvH j hj
+  have hleg₁A : ∀ k ≤ N + 1, (f ∘ triangleAffineMap v) (σ k, 0) ∈ L.vertices :=
+    fun k hk => by
+      simpa only [Function.comp_apply, triangleAffineMap_apply_bottom] using hv₁ k hk
+  have hleg₂A : ∀ k ≤ N + 1, (f ∘ triangleAffineMap v) (0, σ k) ∈ L.vertices :=
+    fun k hk => by
+      simpa only [Function.comp_apply, triangleAffineMap_apply_left] using hv₂ k hk
   obtain ⟨Ψ, hPA, hleg₁, hleg₂, hhyp, hcarrier, hmapsto⟩ :=
-    hmain M N u σ hu0 huM humono humesh hσ0 hσN hσmono hσmesh
-      (by
-        intro j hj
-        simp only [Function.comp_apply, triangleAffineMap_apply_hypotenuse]
-        exact hvH j hj)
-      (by
-        intro k hk
-        simp only [Function.comp_apply, triangleAffineMap_apply_bottom]
-        exact hv₁ k hk)
-      (by
-        intro k hk
-        simp only [Function.comp_apply, triangleAffineMap_apply_left]
-        exact hv₂ k hk)
+    hmain M N u σ hu0 huM humono humesh hσ0 hσN hσmono hσmesh hhypA hleg₁A hleg₂A
+  clear hmain hvH hv₁ hv₂ humesh hσmesh hσchain hσ0 hσN hσmono
   have hinv : ∀ z ∈ stdCone, Function.invFunOn (triangleAffineMap v) stdCone
       (triangleAffineMap v z) = z :=
     fun z hz => hbij.invOn_invFunOn.1 hz
@@ -89,25 +89,34 @@ theorem exists_pos_forall_exists_isPiecewiseAffineOn_triangle_mapsTo_of_vertex_b
     have hcomp := hPA.comp hpl.2.2
     rwa [inter_eq_self_of_subset_left hsub] at hcomp
   · intro k hk t ht
+    have h01 := hσ01 k hk t ht
     have hmem : ((t, 0) : ℝ × ℝ) ∈ stdCone :=
-      ⟨(hσ01 k hk t ht).1, le_rfl, by simpa using (hσ01 k hk t ht).2⟩
+      ⟨h01.1, le_rfl, by simpa using h01.2⟩
     rw [← triangleAffineMap_apply_bottom, Function.comp_apply, hinv _ hmem]
-    simpa only [Function.comp_apply, triangleAffineMap_apply_bottom] using hleg₁ k hk t ht
+    have h := hleg₁ k hk t ht
+    simp only [Function.comp_apply, triangleAffineMap_apply_bottom] at h
+    exact h
   · intro k hk t ht
+    have h01 := hσ01 k hk t ht
     have hmem : ((0, t) : ℝ × ℝ) ∈ stdCone :=
-      ⟨le_rfl, (hσ01 k hk t ht).1, by simpa using (hσ01 k hk t ht).2⟩
+      ⟨le_rfl, h01.1, by simpa using h01.2⟩
     rw [← triangleAffineMap_apply_left, Function.comp_apply, hinv _ hmem]
-    simpa only [Function.comp_apply, triangleAffineMap_apply_left] using hleg₂ k hk t ht
+    have h := hleg₂ k hk t ht
+    simp only [Function.comp_apply, triangleAffineMap_apply_left] at h
+    exact h
   · intro j hj r hr
     have huchain := le_of_chain (fun i hi => (humono i hi).le)
-    have h1 := huchain j (by omega) 0 (Nat.zero_le _)
-    have h2 := huchain (M + 1) le_rfl (j + 1) (by omega)
+    have h1 := huchain j (Nat.le_trans hj (Nat.le_succ M)) 0 (Nat.zero_le _)
+    have h2 := huchain (M + 1) le_rfl (j + 1) (Nat.succ_le_succ hj)
     rw [hu0] at h1
     rw [huM] at h2
     have hmem : ((1 - r, r) : ℝ × ℝ) ∈ stdCone := by
-      refine ⟨by linarith [hr.2, h2], by linarith [hr.1], by linarith⟩
+      refine ⟨by linarith only [hr.2, h2], by linarith only [h1, hr.1],
+        by linarith only [h1, h2, hr.1, hr.2]⟩
     rw [← triangleAffineMap_apply_hypotenuse, Function.comp_apply, hinv _ hmem]
-    simpa only [Function.comp_apply, triangleAffineMap_apply_hypotenuse] using hhyp j hj r hr
+    have h := hhyp j hj r hr
+    simp only [Function.comp_apply, triangleAffineMap_apply_hypotenuse] at h
+    exact h
   · intro x hx
     obtain ⟨z, hz, rfl⟩ := himage.symm.subset hx
     rw [Function.comp_apply, hinv _ hz]

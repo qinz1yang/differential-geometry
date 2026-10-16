@@ -66,12 +66,10 @@ theorem strong_edge_disk_cover_height_le (g : SmoothRiemannianMetric I M)
       (3 * Δ) := by
     change (ρ p)⁻¹ * dist x p < 3 * Δ
     rw [← div_eq_inv_mul, div_lt_iff₀ (hρpos p)]
-    linarith
+    linarith only [hx]
   obtain ⟨-, -, hη⟩ := hdom hxb
   refine ⟨?_, hval x⟩
-  have heq : F x / ρ p / (ρ x / ρ p) = F x / ρ x := by
-    field_simp [(hρpos p).ne', (hρpos x).ne']
-  rw [← heq]
+  rw [div_div_div_cancel_right₀ (hρpos p).ne' (F x) (ρ x)] at hη
   exact hη
 
 end DifferentialGeometry.Geometry.Collapse

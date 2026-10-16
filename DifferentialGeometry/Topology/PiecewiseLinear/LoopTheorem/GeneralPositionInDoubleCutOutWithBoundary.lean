@@ -31,21 +31,17 @@ theorem exists_prescribed_cutOut_piece_with_boundary_source
           IsCompact P ∧ f ⁻¹' closure V₀ ⊆ interior P ∧
             P ⊆ f ⁻¹' V ∧ f ⁻¹' closure W ⊆ interior P ∧
               Tbd.piece.map = T.map := by
-  obtain ⟨P, T', L, hman, hL, hD', hCimage, hCinterior, hPsub, hmap, houter⟩ :=
+  obtain ⟨P, T', L, hman, hL, hD', _, hCinterior, hPsub, hmap, _⟩ :=
     T.exists_manifold_neighborhood_preserving_subcomplex D hD hDQ hC hCsource
   have hcompact : IsCompact P := T'.isCompact
-  have hPsubV : P ⊆ f ⁻¹' V := by
-    intro x hx
-    exact hsource (interior_subset (hPsub hx))
-  have hWinterior : f ⁻¹' closure W ⊆ interior P := by
-    intro x hx
-    apply hCinterior
-    exact subset_closure (hW hx)
+  have hPsubV : P ⊆ f ⁻¹' V := fun x hx => hsource (interior_subset (hPsub hx))
+  have hWinterior : f ⁻¹' closure W ⊆ interior P :=
+    fun x hx => hCinterior (subset_closure (hW hx))
   let Tbd : PLPieceWithBoundary E 2 X P Sbd :=
     { piece := T',
       boundaryComplex := D,
-      boundary_faces := (hD'.trans hL),
-      boundary_image := by rw [hmap, hSbd],
+      boundary_faces := hD'.trans hL,
+      boundary_image := (congrArg (fun g : E → X => g '' D.space) hmap).trans hSbd,
       source_compact := hcompact,
       source_manifold := hman }
   exact ⟨P, Tbd, L, hman, hL, hD', hcompact, hCinterior, hPsubV,

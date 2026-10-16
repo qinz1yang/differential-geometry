@@ -117,12 +117,48 @@ theorem exists_survivor_geodesic_family_to_older_time_of_regularizedExtendedActi
                     ∀ p ∈ U, (H.event i).RegularCrossing
                       (β (p, Real.sqrt (T - H.time i.succ)))
                       (F (θ (p, Real.sqrt (T - H.time i.succ))).val) := by
-  obtain ⟨C, D, hCs, hsD, W, F, S, hlocalOld, hlocalNew, haC, hDb, hsource,
-    hS, hcrossW, hpullOld, hpullNew, hterminal, c, d, huc, hcw, hwd, hdv, hnc, hdo,
-    hclock, eta, _, _, hη, hηnew, hηold, _, _⟩ :=
+  have hlf₀ :=
     H.exists_regularizedGeodesic_survivor_lift_of_regularizedExtendedAction_eq_regularizedCost
       first last hle hu hupper hpast hscalar gamma hgammaAC hgammaInt hgammaNodes hmin
       i hf hl huw hwv hcross
+  choose C D hCs hsD W F S hlocalOld hlocalNew hlf₁ using hlf₀
+  have haC := hlf₁.1
+  have hlf₂ := hlf₁.2
+  have hDb := hlf₂.1
+  have hlf₃ := hlf₂.2
+  have hsource := hlf₃.1
+  have hlf₄ := hlf₃.2
+  have hS := hlf₄.1
+  have hlf₅ := hlf₄.2
+  have hcrossW := hlf₅.1
+  have hlf₆ := hlf₅.2
+  have hpullOld := hlf₆.1
+  have hlf₇ := hlf₆.2
+  have hpullNew := hlf₇.1
+  have hlf₈ := hlf₇.2
+  have hterminal := hlf₈.1
+  choose c d hlf₉ using hlf₈.2
+  have huc := hlf₉.1
+  have hlf₁₀ := hlf₉.2
+  have hcw := hlf₁₀.1
+  have hlf₁₁ := hlf₁₀.2
+  have hwd := hlf₁₁.1
+  have hlf₁₂ := hlf₁₁.2
+  have hdv := hlf₁₂.1
+  have hlf₁₃ := hlf₁₂.2
+  have hnc := hlf₁₃.1
+  have hlf₁₄ := hlf₁₃.2
+  have hdo := hlf₁₄.1
+  have hlf₁₅ := hlf₁₄.2
+  have hclock := hlf₁₅.1
+  choose eta hlf₁₆ using hlf₁₅.2
+  have hlf₁₇ := hlf₁₆.2
+  have hlf₁₈ := hlf₁₇.2
+  have hη := hlf₁₈.1
+  have hlf₁₉ := hlf₁₈.2
+  have hηnew := hlf₁₉.1
+  have hlf₂₀ := hlf₁₉.2
+  have hηold := hlf₂₀.1
   have hout (j : Fin (H.eventCount + 1)) (hj : H.time j < H.stageEndTime j) :
       ∃ G : (H.stage j).IncomingSlab (H.time j) (H.stageEndTime j),
         ∀ t, G.flow.base.metric t = H.stageMetric j t := by
@@ -212,13 +248,60 @@ theorem exists_survivor_geodesic_family_to_older_time_of_regularizedExtendedActi
     exact H.regularizedGeodesicOn_incoming_stage_of_regularizedExtendedAction_eq_regularizedCost
       first last hle hu (huw.le.trans hwv.le) hupper hpast hscalar gamma hgammaAC hgammaInt
       hgammaNodes hmin i hf (i.castSucc_lt_succ.le.trans hl)
-  obtain ⟨U, hU, haU, hUV, J, hJ, hJconn, hwJ, hqJ, β, hβ, hβgeo, hβcenter,
-    U₁, hU₁, hUU₁, hU₁V, haU₁, L, hL, hLconn, ht₀L, _, hwL, θ, hθ, hθgeo, hθeq,
-    hθcenter, hβeqOn, hβeq, hcrossβ⟩ :=
+  have hgm₀ :=
     (H.event i).exists_survivor_geodesic_family_to_older_time_of_germ
       G W F hsource S hS hlocalNew hlocalOld hcrossW T ht₀ ht₁ hdo.le hq
       hnewClock holdClock hnewMetric holdMetric hV hK₀ hK₀conn ha0 ht₀K₀ hα₀ hαgeo₀
       hη hcenter₀ hγ hηold
+  choose U hgm₁ using hgm₀
+  have hU := hgm₁.1
+  have hgm₂ := hgm₁.2
+  have haU := hgm₂.1
+  have hgm₃ := hgm₂.2
+  have hUV := hgm₃.1
+  choose J hgm₄ using hgm₃.2
+  have hJ := hgm₄.1
+  have hgm₅ := hgm₄.2
+  have hJconn := hgm₅.1
+  have hgm₆ := hgm₅.2
+  have hwJ := hgm₆.1
+  have hgm₇ := hgm₆.2
+  have hqJ := hgm₇.1
+  choose β hgm₈ using hgm₇.2
+  have hβ := hgm₈.1
+  have hgm₉ := hgm₈.2
+  have hβgeo := hgm₉.1
+  have hgm₁₀ := hgm₉.2
+  have hβcenter := hgm₁₀.1
+  choose U₁ hgm₁₁ using hgm₁₀.2
+  have hU₁ := hgm₁₁.1
+  have hgm₁₂ := hgm₁₁.2
+  have hUU₁ := hgm₁₂.1
+  have hgm₁₃ := hgm₁₂.2
+  have hU₁V := hgm₁₃.1
+  have hgm₁₄ := hgm₁₃.2
+  have haU₁ := hgm₁₄.1
+  choose L hgm₁₅ using hgm₁₄.2
+  have hL := hgm₁₅.1
+  have hgm₁₆ := hgm₁₅.2
+  have hLconn := hgm₁₆.1
+  have hgm₁₇ := hgm₁₆.2
+  have ht₀L := hgm₁₇.1
+  have hgm₁₈ := hgm₁₇.2
+  have hwL := hgm₁₈.2.1
+  choose θ hgm₁₉ using hgm₁₈.2.2
+  have hθ := hgm₁₉.1
+  have hgm₂₀ := hgm₁₉.2
+  have hθgeo := hgm₂₀.1
+  have hgm₂₁ := hgm₂₀.2
+  have hθeq := hgm₂₁.1
+  have hgm₂₂ := hgm₂₁.2
+  have hθcenter := hgm₂₂.1
+  have hgm₂₃ := hgm₂₂.2
+  have hβeqOn := hgm₂₃.1
+  have hgm₂₄ := hgm₂₃.2
+  have hβeq := hgm₂₄.1
+  have hcrossβ := hgm₂₄.2
   refine ⟨U, hU, haU, hUV, J, hJ, hJconn, hwJ, hqJ, β, hβ, hβgeo, hβcenter,
     U₁, hU₁, hUU₁, hU₁V, haU₁, L, hL, hLconn, ht₀L, hwL, θ, hθ, hθgeo, ?_, hθcenter, hβeqOn, hβeq, hcrossβ⟩
   intro p hp
@@ -772,12 +855,49 @@ private theorem exists_stage_family_step
   obtain ⟨huw, hwv⟩ := event_clock_strict_bounds H hu huv hupper hpast i hf hl
   have hstart := H.regularizedStageStart_castSucc_eq_event_clock ⟨hupper.1.le, hupper.2.le⟩ i hl
   have hend := H.regularizedStageEnd_succ_eq_event_clock (H.mem_stageDomain_of_mem_Ioo hpast) i hf
-  obtain ⟨G₁, hG₁, C, D, hCs, hsD, W, F, S, hlocalOld, hlocalNew, haC, hDb,
-    hsource, hS, hcrossW, hpullOld, hpullNew, hterminal, c, d, huc, hcw, hwd, hdv,
-    hnc, hdo, hclock, eta, hη, hηnew, hηold, hstep⟩ :=
+  have hmain :=
     H.exists_survivor_geodesic_family_to_older_time_of_regularizedExtendedAction_eq_regularizedCost (A := A)
       first last hle hu ⟨hupper.1.le, hupper.2.le⟩ (H.mem_stageDomain_of_mem_Ioo hpast)
       hscalar gamma hgammaAC hgammaInt hgammaNodes hmin i hf hl huw hwv hcross
+  choose G₁ hG₁spec using hmain
+  have hG₁ := hG₁spec.1
+  choose C D hCs hsD W F S hlocalOld hlocalNew hrest₁ using hG₁spec.2
+  have haC := hrest₁.1
+  have hrest₂ := hrest₁.2
+  have hDb := hrest₂.1
+  have hrest₃ := hrest₂.2
+  have hsource := hrest₃.1
+  have hrest₄ := hrest₃.2
+  have hS := hrest₄.1
+  have hrest₅ := hrest₄.2
+  have hcrossW := hrest₅.1
+  have hrest₆ := hrest₅.2
+  have hpullOld := hrest₆.1
+  have hrest₇ := hrest₆.2
+  have hpullNew := hrest₇.1
+  have hrest₈ := hrest₇.2
+  have hterminal := hrest₈.1
+  choose c d hrest₉ using hrest₈.2
+  have huc := hrest₉.1
+  have hrest₁₀ := hrest₉.2
+  have hcw := hrest₁₀.1
+  have hrest₁₁ := hrest₁₀.2
+  have hwd := hrest₁₁.1
+  have hrest₁₂ := hrest₁₁.2
+  have hdv := hrest₁₂.1
+  have hrest₁₃ := hrest₁₂.2
+  have hnc := hrest₁₃.1
+  have hrest₁₄ := hrest₁₃.2
+  have hdo := hrest₁₄.1
+  have hrest₁₅ := hrest₁₄.2
+  have hclock := hrest₁₅.1
+  choose eta hrest₁₆ using hrest₁₅.2
+  have hη := hrest₁₆.1
+  have hrest₁₇ := hrest₁₆.2
+  have hηnew := hrest₁₇.1
+  have hrest₁₈ := hrest₁₇.2
+  have hηold := hrest₁₈.1
+  have hstep := hrest₁₈.2
   obtain ⟨t₀, ht₀⟩ := exists_between hcw
   obtain ⟨U₀, hU₀, haU₀, hU₀V, J₀, α, ht₀J, hfamily⟩ :=
     hIH t₀ ⟨hnc.trans ht₀.1, hend.symm ▸ ht₀.2⟩
@@ -788,11 +908,58 @@ private theorem exists_stage_family_step
     exact IsLRegularizedGeodesicOn.congr_metric (hαgeo z hz)
       (fun r hr => H.mapsTo_regularizedStage_Ioo_Ioo T u v i.succ hr.2)
       (fun r _ => (hGmetric jn _).trans (hG₁ _).symm)
-  obtain ⟨U, hU, haU, hUU₀, Kβ, hKβ, hKβconn, hwKβ, hqKβ, β, hβ, hβgeo, hβcenter,
-    U₁, hU₁, hUU₁, hU₁U₀, haU₁, L, hL, hLconn, ht₀L, hwL, θ, hθ, hθgeo, hθeq,
-    hθcenter, hβeqOn, hβeq, hcrossβ⟩ :=
+  have hsp₀ :=
     hstep t₀ q ht₀ (hstart ▸ hq) (α jn) U₀ (J₀ jn) a0 hU₀ hK hKconn haU₀ ht₀J
       hα hαgeo₁ hαcenter
+  choose U hsp₁ using hsp₀
+  have hU := hsp₁.1
+  have hsp₂ := hsp₁.2
+  have haU := hsp₂.1
+  have hsp₃ := hsp₂.2
+  have hUU₀ := hsp₃.1
+  choose Kβ hsp₄ using hsp₃.2
+  have hKβ := hsp₄.1
+  have hsp₅ := hsp₄.2
+  have hKβconn := hsp₅.1
+  have hsp₆ := hsp₅.2
+  have hwKβ := hsp₆.1
+  have hsp₇ := hsp₆.2
+  have hqKβ := hsp₇.1
+  choose β hsp₈ using hsp₇.2
+  have hβ := hsp₈.1
+  have hsp₉ := hsp₈.2
+  have hβgeo := hsp₉.1
+  have hsp₁₀ := hsp₉.2
+  have hβcenter := hsp₁₀.1
+  choose U₁ hsp₁₁ using hsp₁₀.2
+  have hU₁ := hsp₁₁.1
+  have hsp₁₂ := hsp₁₁.2
+  have hUU₁ := hsp₁₂.1
+  have hsp₁₃ := hsp₁₂.2
+  have hU₁U₀ := hsp₁₃.1
+  have hsp₁₄ := hsp₁₃.2
+  have haU₁ := hsp₁₄.1
+  choose L hsp₁₅ using hsp₁₄.2
+  have hL := hsp₁₅.1
+  have hsp₁₆ := hsp₁₅.2
+  have hLconn := hsp₁₆.1
+  have hsp₁₇ := hsp₁₆.2
+  have ht₀L := hsp₁₇.1
+  have hsp₁₈ := hsp₁₇.2
+  have hwL := hsp₁₈.1
+  choose θ hsp₁₉ using hsp₁₈.2
+  have hθ := hsp₁₉.1
+  have hsp₂₀ := hsp₁₉.2
+  have hθgeo := hsp₂₀.1
+  have hsp₂₁ := hsp₂₀.2
+  have hθeq := hsp₂₁.1
+  have hsp₂₂ := hsp₂₁.2
+  have hθcenter := hsp₂₂.1
+  have hsp₂₃ := hsp₂₂.2
+  have hβeqOn := hsp₂₃.1
+  have hsp₂₄ := hsp₂₃.2
+  have hβeq := hsp₂₄.1
+  have hcrossβ := hsp₂₄.2
   have hw : 0 < w := hu.trans_lt huw
   have hwclock : T - w ^ 2 = H.time i.succ := by
     rw [show w ^ 2 = T - H.time i.succ from Real.sq_sqrt (Real.sqrt_pos.mp hw).le]
@@ -1368,22 +1535,61 @@ theorem exists_regularizedGeodesic_family_of_regularizedExtendedAction_eq_regula
       first last hle hu huv ⟨hupper.1.le, hupper.2.le⟩ hpast hscalar gamma hgammaAC hgammaInt hgammaNodes hmin
       Gf.flow Gf.equation hGf rfl
   obtain ⟨q, hq⟩ := exists_between hc.2
-  obtain ⟨G, hGmetric, U, hU, haU, hUV, J, α, hprefix, hfamily, hnodes, hphase, hseams⟩ :=
+  have hfam₀ :=
     H.exists_regularizedGeodesic_family_on_stage_prefix_of_regularizedExtendedAction_eq_regularizedCost
       first last hle hu huv hupper hpast hscalar gamma hgammaAC hgammaInt hmin
       G₀ hG₀metric a0 α0 V K₀ hV haV hK₀ huK₀ hα0 hα0geo hα0center hcross
       ⟨hc.1.trans hq.1, hend.symm ▸ hq.2⟩
+  choose G hfam₁ using hfam₀
+  have hGmetric := hfam₁.1
+  have hfam₂ := hfam₁.2
+  choose U hfam₃ using hfam₂
+  have hU := hfam₃.1
+  have hfam₄ := hfam₃.2
+  have haU := hfam₄.1
+  have hfam₅ := hfam₄.2
+  have hUV := hfam₅.1
+  choose J α hfam₆ using hfam₅.2
+  have hprefix := hfam₆.1
+  have hfam₇ := hfam₆.2
+  have hfamily := hfam₇.1
+  have hfam₈ := hfam₇.2
+  have hnodes := hfam₈.1
+  have hfam₉ := hfam₈.2
+  have hphase := hfam₉.1
+  have hseams := hfam₉.2
   have hsJ : H.regularizedStageStart T u first ∈ J jf := hprefix ⟨le_rfl, (hc.1.trans hq.1).le⟩
   have hqJ : q ∈ J jf := hprefix ⟨(hc.1.trans hq.1).le, le_rfl⟩
   obtain ⟨hJf, hJfconn, _, hαf, hαfgeo, hαfcenter⟩ := hfamily jf
   have hτgeo₁ : IsLRegularizedGeodesicOn (G jf).flow T τ W :=
     hτgeo.congr_metric (fun r hr => (hτgeo r hr).1)
       (fun r _ => (hGf _).trans (hGmetric jf _).symm)
-  obtain ⟨U₁, hU₁, haU₁, hU₁U, K, hK, hKconn, hsK, hvK, δ, hδ, hδeq, hδgeo, hδcenter⟩ :=
+  have hbd₀ :=
     exists_lRegularizedGeodesicFamily_extension_to_boundary (G jf).flow (G jf).equation T
       hU haU hJf hJfconn.isPreconnected hsJ hqJ hc.1.le hq.1 hq.2 hαf
       (by simpa only [jf, hend] using hαfgeo) hW htail hτgeo₁ hτγ
       (by simpa only [jf, hend] using hαfcenter)
+  choose U₁ hbd₁ using hbd₀
+  have hU₁ := hbd₁.1
+  have hbd₂ := hbd₁.2
+  have haU₁ := hbd₂.1
+  have hbd₃ := hbd₂.2
+  have hU₁U := hbd₃.1
+  choose K hbd₄ using hbd₃.2
+  have hK := hbd₄.1
+  have hbd₅ := hbd₄.2
+  have hKconn := hbd₅.1
+  have hbd₆ := hbd₅.2
+  have hsK := hbd₆.1
+  have hbd₇ := hbd₆.2
+  have hvK := hbd₇.1
+  choose δ hbd₈ using hbd₇.2
+  have hδ := hbd₈.1
+  have hbd₉ := hbd₈.2
+  have hδeq := hbd₉.1
+  have hbd₁₀ := hbd₉.2
+  have hδgeo := hbd₁₀.1
+  have hδcenter := hbd₁₀.2
   let J' := Function.update J jf K
   let α' := Function.update α jf δ
   have hJ'f : J' jf = K := by simp [J']

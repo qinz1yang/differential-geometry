@@ -29,31 +29,26 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem measurable_of_continuousOn_chart_source
-    [IsBorelChartedSpace H M] [Nonempty M]
-    {F : Type*} [TopologicalSpace F]
-    (f : M → F) (hf : ∀ α : M, ContinuousOn f (chartAt H α).source) :
-    @Measurable M F (borel M) (borel F) f := by
-  let : MeasurableSpace M := borel M
-  have : BorelSpace M := ⟨rfl⟩
-  let : MeasurableSpace F := borel F
-  have : BorelSpace F := ⟨rfl⟩
+private lemma exists_chartAt_level_set_cover
+    [IsBorelChartedSpace H M] [Nonempty M] :
+    ∃ φ : ℕ → OpenPartialHomeomorph M H,
+      (∀ n, @MeasurableSet M (borel M) {x : M | chartAt H x = φ n}) ∧
+      (∀ n, {x : M | chartAt H x = φ n} ⊆ (φ n).source) ∧
+      (⋃ n, {x : M | chartAt H x = φ n}) = univ ∧
+      (∀ n, ({x : M | chartAt H x = φ n}).Nonempty) := by
   classical
   have hcount := IsBorelChartedSpace.chartAt_range_countable (H := H) (M := M)
   have hmeas := IsBorelChartedSpace.measurableSet_chartAt_preimage (H := H) (M := M)
   have hrange_nonempty : (Set.range (fun x : M => chartAt H x)).Nonempty :=
     Set.range_nonempty (fun x : M => chartAt H x)
   obtain ⟨φ, hφ⟩ := hcount.exists_eq_range hrange_nonempty
-  set s : ℕ → Set M := fun n => {x : M | chartAt H x = φ n} with hs_def
-  have hsmeas : ∀ n, MeasurableSet (s n) := fun n => hmeas (φ n)
-  have hssub : ∀ n, s n ⊆ (φ n).source := by
-    intro n x hx
+  refine ⟨φ, fun n => hmeas (φ n), ?_, ?_, ?_⟩
+  · intro n x hx
     have hxs : x ∈ (chartAt H x).source := ChartedSpace.mem_chart_source x
     have hxe : chartAt H x = φ n := hx
     rw [hxe] at hxs
     exact hxs
-  have hcov : (⋃ n, s n) = univ := by
-    refine Set.eq_univ_of_forall (fun x => ?_)
+  · refine Set.eq_univ_of_forall (fun x => ?_)
     have hxr : chartAt H x ∈ Set.range (fun y : M => chartAt H y) :=
       Set.mem_range_self x
     rw [hφ] at hxr
@@ -61,22 +56,22 @@ theorem measurable_of_continuousOn_chart_source
     refine mem_iUnion.mpr ⟨n, ?_⟩
     change chartAt H x = φ n
     exact hn.symm
-  have hsne : ∀ n, (s n).Nonempty := by
-    intro n
+  · intro n
     have hin : φ n ∈ Set.range (fun y : M => chartAt H y) := by
       rw [hφ]; exact Set.mem_range_self n
     obtain ⟨x, hx⟩ := hin
     exact ⟨x, hx⟩
-  have hf_φ : ∀ n, ContinuousOn f (φ n).source := by
-    intro n
-    obtain ⟨x₀, hx₀⟩ := hsne n
-    have hh : chartAt H x₀ = φ n := hx₀
-    have hcx := hf x₀
-    rw [hh] at hcx
-    exact hcx
-  have hopen_source : ∀ n, IsOpen (φ n).source := fun n => (φ n).open_source
-  refine measurable_of_isOpen ?_
-  intro U hU
+
+omit [TopologicalSpace M] in
+private lemma measurableSet_preimage_of_countable_cover
+    [MeasurableSpace M]
+    {F : Type*} [TopologicalSpace F]
+    {f : M → F} {s : ℕ → Set M} (hsmeas : ∀ n, MeasurableSet (s n))
+    (hcov : (⋃ n, s n) = univ)
+    {V : ℕ → Set M} (hVsub : ∀ n, s n ⊆ V n)
+    {g : ℕ → M → F} (hgf : ∀ n, ∀ x ∈ s n, g n x = f x)
+    {U : Set F} (hVmeas : ∀ n, MeasurableSet (V n ∩ (g n) ⁻¹' U)) :
+    MeasurableSet (f ⁻¹' U) := by
   have hpre : f ⁻¹' U = ⋃ n, f ⁻¹' U ∩ s n := by
     ext x
     simp only [mem_preimage, mem_iUnion, mem_inter_iff]
@@ -89,18 +84,60 @@ theorem measurable_of_continuousOn_chart_source
       exact hx
   rw [hpre]
   refine MeasurableSet.iUnion (fun n => ?_)
-  have h1 : f ⁻¹' U ∩ s n = ((φ n).source ∩ f ⁻¹' U) ∩ s n := by
+  have heq_pre : f ⁻¹' U ∩ s n = (g n) ⁻¹' U ∩ s n := by
+    ext x
+    simp only [mem_inter_iff, mem_preimage]
+    constructor
+    · rintro ⟨hxU, hxs⟩
+      have h := hgf n x hxs
+      rw [h]
+      exact ⟨hxU, hxs⟩
+    · rintro ⟨hxU, hxs⟩
+      have h := hgf n x hxs
+      rw [h] at hxU
+      exact ⟨hxU, hxs⟩
+  rw [heq_pre]
+  have h1 : (g n) ⁻¹' U ∩ s n = (V n ∩ (g n) ⁻¹' U) ∩ s n := by
     ext y
-    simp only [mem_inter_iff]
+    simp only [mem_inter_iff, mem_preimage]
     constructor
     · rintro ⟨hyU, hys⟩
-      exact ⟨⟨hssub n hys, hyU⟩, hys⟩
+      exact ⟨⟨hVsub n hys, hyU⟩, hys⟩
     · rintro ⟨⟨_, hyU⟩, hys⟩
       exact ⟨hyU, hys⟩
   rw [h1]
-  have hopen : IsOpen ((φ n).source ∩ f ⁻¹' U) :=
-    (hf_φ n).isOpen_inter_preimage (hopen_source n) hU
-  exact MeasurableSet.inter hopen.measurableSet (hsmeas n)
+  exact MeasurableSet.inter (hVmeas n) (hsmeas n)
+
+theorem measurable_of_continuousOn_chart_source
+    [IsBorelChartedSpace H M] [Nonempty M]
+    {F : Type*} [TopologicalSpace F]
+    (f : M → F) (hf : ∀ α : M, ContinuousOn f (chartAt H α).source) :
+    @Measurable M F (borel M) (borel F) f := by
+  let : MeasurableSpace M := borel M
+  have : BorelSpace M := ⟨rfl⟩
+  let : MeasurableSpace F := borel F
+  have : BorelSpace F := ⟨rfl⟩
+  classical
+  obtain ⟨φ, hmeas_φ, hsub_φ, hcov_φ, hne_φ⟩ :=
+    exists_chartAt_level_set_cover (H := H) (M := M)
+  let s : ℕ → Set M := fun n => {x : M | chartAt H x = φ n}
+  have hsmeas : ∀ n, MeasurableSet (s n) := hmeas_φ
+  have hssub : ∀ n, s n ⊆ (φ n).source := hsub_φ
+  have hcov : (⋃ n, s n) = univ := hcov_φ
+  have hsne : ∀ n, (s n).Nonempty := hne_φ
+  have hf_φ : ∀ n, ContinuousOn f (φ n).source := by
+    intro n
+    obtain ⟨x₀, hx₀⟩ := hsne n
+    have hh : chartAt H x₀ = φ n := hx₀
+    have hcx := hf x₀
+    rw [hh] at hcx
+    exact hcx
+  have hopen_source : ∀ n, IsOpen (φ n).source := fun n => (φ n).open_source
+  refine measurable_of_isOpen ?_
+  intro U hU
+  exact measurableSet_preimage_of_countable_cover hsmeas hcov hssub (g := fun _ => f)
+    (fun _ _ _ => rfl) (fun n =>
+      ((hf_φ n).isOpen_inter_preimage (hopen_source n) hU).measurableSet)
 
 private lemma rs_baseSet_eq_chart_source' (α : M) (r s : ℕ) :
     (trivializationAt (TensorRSModel r s ℝ E)
@@ -282,39 +319,17 @@ theorem SmoothCcTensor.measurable_toFun
   let : MeasurableSpace (TensorRSModel r s ℝ E) := borel (TensorRSModel r s ℝ E)
   have : BorelSpace (TensorRSModel r s ℝ E) := ⟨rfl⟩
   classical
-  have hcount := IsBorelChartedSpace.chartAt_range_countable (H := H) (M := M)
-  have hmeas_lvl := IsBorelChartedSpace.measurableSet_chartAt_preimage (H := H) (M := M)
-  have hrange_nonempty : (Set.range (fun y : M => chartAt H y)).Nonempty :=
-    Set.range_nonempty (fun y : M => chartAt H y)
-  obtain ⟨φ, hφ⟩ := hcount.exists_eq_range hrange_nonempty
-  set s' : ℕ → Set M := fun n => {x : M | chartAt H x = φ n} with hs'_def
-  have hs'meas : ∀ n, MeasurableSet (s' n) := fun n => hmeas_lvl (φ n)
-  have hs'sub : ∀ n, s' n ⊆ (φ n).source := by
-    intro n x hx
-    have hxs : x ∈ (chartAt H x).source := ChartedSpace.mem_chart_source x
-    have hxe : chartAt H x = φ n := hx
-    rw [hxe] at hxs
-    exact hxs
-  have hs'ne : ∀ n, (s' n).Nonempty := by
-    intro n
-    have hin : φ n ∈ Set.range (fun y : M => chartAt H y) := by
-      rw [hφ]; exact Set.mem_range_self n
-    obtain ⟨x, hx⟩ := hin
-    exact ⟨x, hx⟩
+  obtain ⟨φ, hmeas_φ, hsub_φ, hcov_φ, hne_φ⟩ :=
+    exists_chartAt_level_set_cover (H := H) (M := M)
+  let s' : ℕ → Set M := fun n => {x : M | chartAt H x = φ n}
+  have hs'meas : ∀ n, MeasurableSet (s' n) := hmeas_φ
+  have hs'sub : ∀ n, s' n ⊆ (φ n).source := hsub_φ
+  have hs'ne : ∀ n, (s' n).Nonempty := hne_φ
   choose xn hxn using hs'ne
-  have hcov : (⋃ n, s' n) = univ := by
-    refine Set.eq_univ_of_forall (fun x => ?_)
-    have hxr : chartAt H x ∈ Set.range (fun y : M => chartAt H y) :=
-      Set.mem_range_self x
-    rw [hφ] at hxr
-    obtain ⟨n, hn⟩ := hxr
-    refine mem_iUnion.mpr ⟨n, ?_⟩
-    change chartAt H x = φ n
-    exact hn.symm
-  set g_n : ℕ → M → TensorRSModel r s ℝ E := fun n x =>
+  have hcov : (⋃ n, s' n) = univ := hcov_φ
+  let g_n : ℕ → M → TensorRSModel r s ℝ E := fun n x =>
       (trivializationAt (TensorRSModel r s ℝ E)
         (fun y : M => TensorRSSpace r s I y) (xn n) ⟨x, S.toSection x⟩).2
-    with hg_n_def
   have hg_n_cont : ∀ n, ContinuousOn (g_n n) (chartAt H (xn n)).source := by
     intro n
     exact continuousOn_trivProj (I := I) (M := M) S (xn n)
@@ -332,44 +347,9 @@ theorem SmoothCcTensor.measurable_toFun
     exact h1
   refine measurable_of_isOpen ?_
   intro U hU
-  have hpre : S.toFun ⁻¹' U = ⋃ n, S.toFun ⁻¹' U ∩ s' n := by
-    ext x
-    simp only [mem_preimage, mem_iUnion, mem_inter_iff]
-    constructor
-    · intro hx
-      have hxc : x ∈ ⋃ n, s' n := by rw [hcov]; exact mem_univ x
-      obtain ⟨n, hn⟩ := mem_iUnion.mp hxc
-      exact ⟨n, hx, hn⟩
-    · rintro ⟨n, hx, _⟩
-      exact hx
-  rw [hpre]
-  refine MeasurableSet.iUnion (fun n => ?_)
-  have heq_pre : S.toFun ⁻¹' U ∩ s' n = (g_n n) ⁻¹' U ∩ s' n := by
-    ext x
-    simp only [mem_inter_iff, mem_preimage]
-    constructor
-    · rintro ⟨hxU, hxs⟩
-      have h := hg_n_eq n x hxs
-      rw [h]
-      exact ⟨hxU, hxs⟩
-    · rintro ⟨hxU, hxs⟩
-      have h := hg_n_eq n x hxs
-      rw [h] at hxU
-      exact ⟨hxU, hxs⟩
-  rw [heq_pre]
-  have h1 : (g_n n) ⁻¹' U ∩ s' n =
-      ((chartAt H (xn n)).source ∩ ((g_n n) ⁻¹' U)) ∩ s' n := by
-    ext y
-    simp only [mem_inter_iff, mem_preimage]
-    constructor
-    · rintro ⟨hyU, hys⟩
-      exact ⟨⟨hs'sub_chartXn n hys, hyU⟩, hys⟩
-    · rintro ⟨⟨_, hyU⟩, hys⟩
-      exact ⟨hyU, hys⟩
-  rw [h1]
-  have hopen : IsOpen ((chartAt H (xn n)).source ∩ (g_n n) ⁻¹' U) :=
-    (hg_n_cont n).isOpen_inter_preimage (chartAt H (xn n)).open_source hU
-  exact MeasurableSet.inter hopen.measurableSet (hs'meas n)
+  exact measurableSet_preimage_of_countable_cover hs'meas hcov hs'sub_chartXn (g := g_n)
+    hg_n_eq (fun n =>
+      ((hg_n_cont n).isOpen_inter_preimage (chartAt H (xn n)).open_source hU).measurableSet)
 
 theorem SmoothCcTensor.stronglyMeasurable_toFun
     [IsBorelChartedSpace H M] [Nonempty M]

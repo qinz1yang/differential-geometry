@@ -133,7 +133,7 @@ theorem hyp_gap_bound {τ e X Y : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (he0 : 0 
       have h' : (τ * (1 - τ ^ 2)) ^ 2 = τ ^ 2 * (1 - τ ^ 2) * (1 - τ ^ 2) := by ring
       rw [h']
       exact mul_le_of_le_one_right (mul_nonneg (sq_nonneg τ) hq.le) this
-    have h9 : 0 < τ ^ 2 * (1 - τ ^ 2) := by positivity
+    have h9 : 0 < τ ^ 2 * (1 - τ ^ 2) := mul_pos (pow_pos hτ0 2) hq
     linarith only [h7, key, hcY, hY4, h8, h9]
 
 theorem mob_mob_neg_ofReal {a b : ℝ} {Z : ℂ} (hb : 1 + (b : ℂ) * Z ≠ 0)
@@ -177,12 +177,12 @@ theorem re_mob_ofReal (t : ℝ) (W : ℂ) :
 theorem outside_of_canonForm {τ e ϖ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (he : e ≤ τ)
     (hϖ1 : ϖ < 1) (hc : -e ≤ canonForm τ ϖ) :
     (τ - e) ^ 2 ≤ (1 - τ * e) ^ 2 * ϖ ^ 2 := by
-  have hD : 0 < 1 - ϖ * τ := by nlinarith
+  have hD : 0 < 1 - ϖ * τ := by nlinarith only [hτ0, hτ1, hϖ1]
   rw [canonForm, le_div_iff₀ hD] at hc
-  have h1 : τ - e ≤ (1 - τ * e) * ϖ := by nlinarith
-  have h2 : 0 ≤ τ - e := by linarith
+  have h1 : τ - e ≤ (1 - τ * e) * ϖ := by nlinarith only [hc]
+  have h2 : 0 ≤ τ - e := by linarith only [he]
   have := pow_le_pow_left₀ h2 h1 2
-  nlinarith
+  nlinarith only [this]
 
 theorem xbound_of_mob {τ e : ℝ} {Z : ℂ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (he0 : 0 < e)
     (he : 2 * e ≤ τ) (hZ : ‖Z‖ < 1) (hY0 : 0 ≤ Z.im) (hY : 64 * Z.im ≤ τ * (1 - τ ^ 2))
@@ -191,11 +191,12 @@ theorem xbound_of_mob {τ e : ℝ} {Z : ℂ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (he
   have hne := one_sub_ofReal_mul_ne_zero hτ0 hτ1 hZ
   have hN : 0 < normSq (1 - (τ : ℂ) * Z) := normSq_pos.2 hne
   have hm := norm_mob_ofReal_lt_one hτ0 hτ1 hZ
-  have ho := outside_of_canonForm hτ0 hτ1 (by linarith) hm hc
+  have ho := outside_of_canonForm hτ0 hτ1 (by linarith only [he, he0]) hm hc
   have hsq := norm_mob_ofReal_sq hne
   have hX1 : Z.re < 1 := lt_of_le_of_lt (Complex.re_le_norm Z) hZ
   apply hyp_gap_bound hτ0 hτ1 he0 he hY0 hY hX1
-  · have hB : 0 ≤ (1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2 := by positivity
+  · have hB : 0 ≤ (1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2 :=
+      add_nonneg (sq_nonneg (1 - τ * Z.re)) (mul_nonneg (sq_nonneg τ) (sq_nonneg Z.im))
     have := mul_le_mul_of_nonneg_right ho hB
     calc (τ - e) ^ 2 * ((1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2)
         ≤ (1 - τ * e) ^ 2 * ‖mob (τ : ℂ) Z‖ ^ 2 *
@@ -208,9 +209,9 @@ theorem xbound_of_mob {τ e : ℝ} {Z : ℂ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (he
 
 theorem canonForm_half_lt {τ e b : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (hb0 : 0 ≤ b)
     (hb : 2 * b ≤ τ) (he0 : 0 ≤ e) (he : 4 * e ≤ τ) : canonForm τ b < -e := by
-  have hD : 0 < 1 - b * τ := by nlinarith
+  have hD : 0 < 1 - b * τ := by nlinarith only [hτ0, hτ1, hb0, hb]
   rw [canonForm, div_lt_iff₀ hD]
-  nlinarith [mul_nonneg (mul_nonneg hb0 hτ0.le) he0]
+  nlinarith only [hτ0, hτ1, hb0, hb, he0, he, mul_nonneg (mul_nonneg hb0 hτ0.le) he0]
 
 theorem mob_ofReal_neg_conj (t : ℝ) (Z : ℂ) :
     mob (t : ℂ) (-conj Z) = -conj (mob (-(t : ℂ)) Z) := by
@@ -231,15 +232,16 @@ theorem small_of_mob {τ u : ℝ} {Z : ℂ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (hu 
     (hμ : 1024 * u ≤ τ * (1 - τ ^ 2)) (hZ : ‖Z‖ < 1) (hY0 : 0 ≤ Z.im)
     (hY : Z.im ≤ 16 * u) (hc : -u ≤ canonForm τ ‖mob (τ : ℂ) Z‖)
     (hs : (mob (τ : ℂ) Z).re ≤ 0) : Z.re ≤ 2 * u := by
-  have hq : 0 < 1 - τ ^ 2 := by nlinarith
+  have hq : 0 < 1 - τ ^ 2 := by nlinarith only [hτ0, hτ1]
   have hP : 0 < τ * (1 - τ ^ 2) := mul_pos hτ0 hq
-  have hPτ : τ * (1 - τ ^ 2) ≤ τ := mul_le_of_le_one_right hτ0.le (by nlinarith)
-  have hx := xbound_of_mob hτ0 hτ1 hu (by linarith) hZ hY0 (by linarith) hc hs
+  have hPτ : τ * (1 - τ ^ 2) ≤ τ := mul_le_of_le_one_right hτ0.le (by nlinarith only [sq_nonneg τ])
+  have hx := xbound_of_mob hτ0 hτ1 hu (by linarith only [hμ, hPτ, hu]) hZ hY0
+    (by linarith only [hY, hμ]) hc hs
   have hb : 4 * Z.im ^ 2 / (τ * (1 - τ ^ 2)) ≤ u := by
     rw [div_le_iff₀ hP]
     have : Z.im ^ 2 ≤ (16 * u) ^ 2 := pow_le_pow_left₀ hY0 hY 2
-    nlinarith
-  linarith
+    nlinarith only [this, hμ, hu]
+  linarith only [hx, hb]
 
 theorem pseudo_triangle {τ : ℝ} {Z : ℂ} (hτ0 : 0 ≤ τ) (hτ1 : τ < 1) (hZ : ‖Z‖ < 1) :
     ‖mob (τ : ℂ) Z‖ * (1 + τ * ‖Z‖) ≤ τ + ‖Z‖ := by
@@ -251,43 +253,46 @@ theorem pseudo_triangle {τ : ℝ} {Z : ℂ} (hτ0 : 0 ≤ τ) (hτ1 : τ < 1) (
     have := congrArg Complex.re h0
     simp only [sub_re, one_re, mul_re, ofReal_re, ofReal_im, zero_mul, sub_zero,
       zero_re] at this
-    linarith
+    linarith only [this, hD0]
   have hsq := norm_mob_ofReal_sq hne
   have hr : ‖Z‖ ^ 2 = Z.re ^ 2 + Z.im ^ 2 := by
     rw [Complex.sq_norm, normSq_apply]; ring
-  have hD : 0 < (1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2 := by positivity
+  have hD : 0 < (1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2 :=
+    add_pos_of_pos_of_nonneg (pow_pos hD0 2) (mul_nonneg (sq_nonneg τ) (sq_nonneg Z.im))
   have hid : (τ + ‖Z‖) ^ 2 * ((1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2) -
       ((Z.re - τ) ^ 2 + Z.im ^ 2) * (1 + τ * ‖Z‖) ^ 2 =
         (1 - τ ^ 2) * (1 - ‖Z‖ ^ 2) * (2 * τ * (‖Z‖ + Z.re)) := by
-    have : Z.im ^ 2 = ‖Z‖ ^ 2 - Z.re ^ 2 := by linarith
-    rw [this]; ring
+    have hzi : Z.im ^ 2 = ‖Z‖ ^ 2 - Z.re ^ 2 := by linarith only [hr]
+    rw [hzi]; ring
   have hnn : 0 ≤ (1 - τ ^ 2) * (1 - ‖Z‖ ^ 2) * (2 * τ * (‖Z‖ + Z.re)) := by
-    have h1 : 0 ≤ 1 - τ ^ 2 := by nlinarith
-    have h2 : 0 ≤ 1 - ‖Z‖ ^ 2 := by nlinarith [norm_nonneg Z]
-    have h3 : 0 ≤ 2 * τ * (‖Z‖ + Z.re) := mul_nonneg (by positivity) (by linarith)
-    positivity
+    have h1 : 0 ≤ 1 - τ ^ 2 := by nlinarith only [hτ0, hτ1]
+    have h2 : 0 ≤ 1 - ‖Z‖ ^ 2 := by nlinarith only [hZ, norm_nonneg Z]
+    have h3 : 0 ≤ 2 * τ * (‖Z‖ + Z.re) :=
+      mul_nonneg (mul_nonneg (by norm_num) hτ0) (by linarith only [hXr.1])
+    exact mul_nonneg (mul_nonneg h1 h2) h3
   have e2 : (‖mob (τ : ℂ) Z‖ * (1 + τ * ‖Z‖)) ^ 2 *
       ((1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2) =
       ((Z.re - τ) ^ 2 + Z.im ^ 2) * (1 + τ * ‖Z‖) ^ 2 := by
     rw [← hsq]; ring
   have key : (‖mob (τ : ℂ) Z‖ * (1 + τ * ‖Z‖)) ^ 2 ≤ (τ + ‖Z‖) ^ 2 := by
     have : (‖mob (τ : ℂ) Z‖ * (1 + τ * ‖Z‖)) ^ 2 * ((1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2) ≤
-        (τ + ‖Z‖) ^ 2 * ((1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2) := by linarith
+        (τ + ‖Z‖) ^ 2 * ((1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2) := by
+      linarith only [e2, hid, hnn]
     exact le_of_mul_le_mul_right this hD
-  have h0 : 0 ≤ τ + ‖Z‖ := by positivity
+  have h0 : 0 ≤ τ + ‖Z‖ := add_nonneg hτ0 (norm_nonneg Z)
   exact le_of_pow_le_pow_left₀ two_ne_zero h0 key
 
 theorem canonForm_le_of_triangle {τ ϖ r : ℝ} (hτ0 : 0 ≤ τ) (hτ1 : τ < 1) (hϖ1 : ϖ < 1)
     (h : ϖ * (1 + τ * r) ≤ τ + r) : canonForm τ ϖ ≤ r := by
-  have hD : 0 < 1 - ϖ * τ := by nlinarith
+  have hD : 0 < 1 - ϖ * τ := by nlinarith only [hτ0, hτ1, hϖ1]
   rw [canonForm, div_le_iff₀ hD]
-  nlinarith
+  nlinarith only [h]
 
 theorem ge_of_canonForm {τ ϖ s : ℝ} (hτ0 : 0 ≤ τ) (hτ1 : τ < 1) (hϖ0 : 0 ≤ ϖ) (hϖ1 : ϖ < 1)
     (hs : 0 ≤ s) (h : -s ≤ canonForm τ ϖ) : τ - s ≤ ϖ := by
-  have hD : 0 < 1 - ϖ * τ := by nlinarith
+  have hD : 0 < 1 - ϖ * τ := by nlinarith only [hτ0, hτ1, hϖ0, hϖ1]
   rw [canonForm, le_div_iff₀ hD] at h
-  nlinarith [mul_nonneg hs (mul_nonneg hϖ0 hτ0)]
+  nlinarith only [h, hs, hϖ0, hτ0, mul_nonneg hs (mul_nonneg hϖ0 hτ0)]
 
 theorem norm_exp_neg_ofReal_mul_I (x : ℝ) : ‖exp (-((x : ℂ) * I))‖ = 1 := by
   rw [show -((x : ℂ) * I) = ((-x : ℝ) : ℂ) * I by push_cast; ring]
@@ -373,27 +378,34 @@ theorem window_aux {u X Y : ℝ} (hu : 0 < u) (hu1 : 1024 * u ≤ 1) (hX : |X| �
     (hY0 : 0 ≤ Y) (hY : Y ≤ 16 * u) (hlo : 8 * u * (1 - (X ^ 2 + Y ^ 2)) ≤ Y) :
     X ^ 2 + (Y - 12 * u) ^ 2 < 25 * u ^ 2 * (1 - 12 * u * Y) ^ 2 := by
   have hX2 : X ^ 2 ≤ 4 * u ^ 2 := by
-    have := sq_le_sq' (abs_le.1 hX).1 (abs_le.1 hX).2
-    linarith
-  have hY2 : Y ^ 2 ≤ 256 * u ^ 2 := by nlinarith
-  have hu2 : 2080 * u ^ 2 ≤ 1 / 400 := by nlinarith
+    have h9 := sq_le_sq' (abs_le.1 hX).1 (abs_le.1 hX).2
+    linarith only [h9]
+  have hY2 : Y ^ 2 ≤ 256 * u ^ 2 := by nlinarith only [hY, hY0]
+  have hu2 : 2080 * u ^ 2 ≤ 1 / 400 := by nlinarith only [hu, hu1]
   have hlo' : 8 * u - u / 400 ≤ Y := by
-    have : 8 * u * (X ^ 2 + Y ^ 2) ≤ 8 * u * (260 * u ^ 2) :=
-      mul_le_mul_of_nonneg_left (by linarith) (by positivity)
-    nlinarith
+    have h2580 : 8 * u * (X ^ 2 + Y ^ 2) ≤ 8 * u * (260 * u ^ 2) :=
+      mul_le_mul_of_nonneg_left (by linarith only [hX2, hY2]) (mul_nonneg (by norm_num) hu.le)
+    have h2580' : 2080 * u ^ 3 ≤ u / 400 := by
+      have := mul_le_mul_of_nonneg_right hu2 hu.le
+      linarith only [this]
+    linarith only [hlo, h2580, h2580']
   have hc : (Y - 12 * u) ^ 2 ≤ (4 * u + u / 400) ^ 2 := by
     apply sq_le_sq'
-    · linarith
-    · linarith
-  have h12 : 12 * u * Y ≤ 192 * u ^ 2 := by nlinarith
-  have hu3 : 192 * u ^ 2 ≤ 1 / 4096 := by nlinarith
-  have h1 : 1 - 1 / 4096 ≤ 1 - 12 * u * Y := by linarith
+    · linarith only [hlo']
+    · linarith only [hY, hu]
+  have h12 : 12 * u * Y ≤ 192 * u ^ 2 := by nlinarith only [hY, hY0, hu]
+  have hu3 : 192 * u ^ 2 ≤ 1 / 4096 := by nlinarith only [hu, hu1]
+  have h1 : 1 - 1 / 4096 ≤ 1 - 12 * u * Y := by linarith only [h12, hu3]
   have h2 : (1 - 1 / 4096) ^ 2 ≤ (1 - 12 * u * Y) ^ 2 :=
     pow_le_pow_left₀ (by norm_num) h1 2
   have h3 : 25 * u ^ 2 * (1 - 1 / 4096) ^ 2 ≤ 25 * u ^ 2 * (1 - 12 * u * Y) ^ 2 :=
-    mul_le_mul_of_nonneg_left h2 (by positivity)
-  have hu0 : 0 < u ^ 2 := by positivity
-  nlinarith
+    mul_le_mul_of_nonneg_left h2 (mul_nonneg (by norm_num) (sq_nonneg u))
+  have hu0 : 0 < u ^ 2 := pow_pos hu 2
+  have hsum : X ^ 2 + (Y - 12 * u) ^ 2 ≤ 4 * u ^ 2 + (4 * u + u / 400) ^ 2 :=
+    add_le_add hX2 hc
+  have hnum : 4 * u ^ 2 + (4 * u + u / 400) ^ 2 < 25 * u ^ 2 * (1 - 1 / 4096) ^ 2 := by
+    nlinarith only [hu0]
+  nlinarith only [hsum, hnum, h3]
 
 theorem chart_bound_aux {u r X Y : ℝ} (hu : 0 < u) (hu1 : 1024 * u ≤ 1) (hX : |X| < 1)
     (hY : |Y| < 1) {m : ℝ} (hm0 : 0 ≤ m) (hm : m < r)
@@ -403,16 +415,16 @@ theorem chart_bound_aux {u r X Y : ℝ} (hu : 0 < u) (hu1 : 1024 * u ≤ 1) (hX 
   have hY' := abs_lt.1 hY
   have hD : (1 - 12 * u * Y) ^ 2 + (12 * u * X) ^ 2 ≤ 33 / 32 := by
     have h1 : (1 - 12 * u * Y) ^ 2 ≤ (1 + 12 * u) ^ 2 := by
-      apply sq_le_sq'
-      · nlinarith
-      · nlinarith
+      apply sq_le_sq' <;> nlinarith only [hu, hY'.1, hY'.2]
     have h2 : (12 * u * X) ^ 2 ≤ (12 * u) ^ 2 := by
       rw [mul_pow, mul_pow]
-      have : X ^ 2 ≤ 1 := by nlinarith
-      nlinarith [sq_nonneg u]
-    nlinarith
-  have hD0 : 0 ≤ (1 - 12 * u * Y) ^ 2 + (12 * u * X) ^ 2 := by positivity
-  have hmr : m ^ 2 < r ^ 2 := by nlinarith
+      have hX2 : X ^ 2 ≤ 1 := by nlinarith only [hX'.1, hX'.2]
+      nlinarith only [hX2, sq_nonneg u]
+    have h3 : (1 + 12 * u) ^ 2 + (12 * u) ^ 2 ≤ 33 / 32 := by nlinarith only [hu, hu1]
+    linarith only [h1, h2, h3]
+  have hD0 : 0 ≤ (1 - 12 * u * Y) ^ 2 + (12 * u * X) ^ 2 :=
+    add_nonneg (sq_nonneg (1 - 12 * u * Y)) (sq_nonneg (12 * u * X))
+  have hmr : m ^ 2 < r ^ 2 := by nlinarith only [hm0, hm]
   rw [← hN]
   rcases hD0.lt_or_eq with hD1 | hD1
   · calc m ^ 2 * ((1 - 12 * u * Y) ^ 2 + (12 * u * X) ^ 2)
@@ -422,35 +434,37 @@ theorem chart_bound_aux {u r X Y : ℝ} (hu : 0 < u) (hu1 : 1024 * u ≤ 1) (hX 
       _ = 33 / 32 * r ^ 2 := by ring
   · rw [← hD1, mul_zero]
     have : 0 < r := lt_of_le_of_lt hm0 hm
-    positivity
+    exact mul_pos (by norm_num) (pow_pos this 2)
 
 theorem third_lt_norm_mob {τ u : ℝ} {Z : ℂ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (hu : 0 < u)
     (hτu : 1024 * u ≤ τ) (hX : |Z.re| < 7 * u) (hY : |Z.im| < 19 * u) :
     τ / 3 < ‖mob (τ : ℂ) Z‖ := by
   have hX' := abs_lt.1 hX
   have hY' := abs_lt.1 hY
-  have hu1 : 1024 * u ≤ 1 := by linarith
-  have hD0 : 0 < 1 - τ * Z.re := by nlinarith
+  have hu1 : 1024 * u ≤ 1 := by linarith only [hτu, hτ1]
+  have hD0 : 0 < 1 - τ * Z.re := by nlinarith only [hτ0, hτ1, hX'.2, hτu, hu]
   have hne : 1 - (τ : ℂ) * Z ≠ 0 := by
     intro h0
     have := congrArg Complex.re h0
     simp only [sub_re, one_re, mul_re, ofReal_re, ofReal_im, zero_mul, sub_zero,
       zero_re] at this
-    linarith
+    linarith only [this, hD0]
   have hsq := norm_mob_ofReal_sq hne
-  set D := (1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2
+  set D := (1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2 with hDdef
   have hD : D ≤ 1 + 1 / 50 := by
     have h1 : (1 - τ * Z.re) ^ 2 ≤ (1 + 7 * u) ^ 2 := by
-      apply sq_le_sq' <;> nlinarith
+      apply sq_le_sq' <;> nlinarith only [hτ0, hτ1, hu, hX'.1, hX'.2]
     have h2 : τ ^ 2 * Z.im ^ 2 ≤ 361 * u ^ 2 := by
-      have : Z.im ^ 2 ≤ 361 * u ^ 2 := by nlinarith
-      have : τ ^ 2 ≤ 1 := by nlinarith
-      nlinarith [sq_nonneg Z.im]
-    nlinarith
+      have hIm2 : Z.im ^ 2 ≤ 361 * u ^ 2 := by nlinarith only [hY'.1, hY'.2]
+      have hτ2 : τ ^ 2 ≤ 1 := by nlinarith only [hτ0, hτ1]
+      nlinarith only [hIm2, hτ2, sq_nonneg Z.im]
+    have h3 : (1 + 7 * u) ^ 2 + 361 * u ^ 2 ≤ 1 + 1 / 50 := by nlinarith only [hu, hu1]
+    linarith only [h1, h2, h3, hDdef]
   have hN : (τ - 7 * u) ^ 2 ≤ (Z.re - τ) ^ 2 + Z.im ^ 2 := by
-    have : (τ - 7 * u) ^ 2 ≤ (τ - Z.re) ^ 2 := sq_le_sq' (by linarith) (by linarith)
-    nlinarith [sq_nonneg Z.im]
-  have hτ7 : 49 / 50 * τ ^ 2 ≤ (τ - 7 * u) ^ 2 := by nlinarith
+    have : (τ - 7 * u) ^ 2 ≤ (τ - Z.re) ^ 2 :=
+      sq_le_sq' (by linarith only [hX'.2, hτu, hu]) (by linarith only [hX'.2])
+    nlinarith only [this, sq_nonneg Z.im]
+  have hτ7 : 49 / 50 * τ ^ 2 ≤ (τ - 7 * u) ^ 2 := by nlinarith only [hτ0, hτu, hu]
   by_contra hc
   push Not at hc
   have hm := norm_nonneg (mob (τ : ℂ) Z)
@@ -458,7 +472,12 @@ theorem third_lt_norm_mob {τ u : ℝ} {Z : ℂ} (hτ0 : 0 < τ) (hτ1 : τ < 1)
   have hD0' : 0 ≤ D := by positivity
   have h4 : ‖mob (τ : ℂ) Z‖ ^ 2 * D ≤ (τ / 3) ^ 2 * (1 + 1 / 50) :=
     mul_le_mul h3 hD hD0' (by positivity)
-  nlinarith
+  have hchain : 49 / 50 * τ ^ 2 ≤ (τ / 3) ^ 2 * (1 + 1 / 50) := by
+    calc 49 / 50 * τ ^ 2 ≤ (τ - 7 * u) ^ 2 := hτ7
+      _ ≤ (Z.re - τ) ^ 2 + Z.im ^ 2 := hN
+      _ = ‖mob (τ : ℂ) Z‖ ^ 2 * D := by rw [← hsq]
+      _ ≤ (τ / 3) ^ 2 * (1 + 1 / 50) := h4
+  nlinarith only [hchain, hτ0]
 
 variable (σ : CompactShape)
 
@@ -518,7 +537,7 @@ theorem cofMin_pos : 0 < cofMin σ := by
   have h2 := tauTwo_lt_one (σ := σ)
   have := tauOne_pos h
   have := tauTwo_pos h
-  exact lt_min (by nlinarith) (by nlinarith)
+  exact lt_min (by nlinarith only [h1, tauOne_pos h]) (by nlinarith only [h2, tauTwo_pos h])
 
 omit h in
 theorem sinMin_pos : 0 < sinMin σ :=
@@ -529,13 +548,14 @@ theorem sinMin_le_one' : sinMin σ ≤ 1 := le_trans (min_le_left _ _) (Real.sin
 
 omit h in
 theorem cofMin_le_one' : cofMin σ ≤ 1 :=
-  le_trans (min_le_left _ _) (by nlinarith [sq_nonneg (tauOne σ)])
+  le_trans (min_le_left _ _) (by linarith only [sq_nonneg (tauOne σ)])
 
 theorem layoutScale_pos : 0 < layoutScale σ := by
   have := tauMin_pos h
   have := cofMin_pos h
   have := sinMin_pos (σ := σ)
-  exact lt_min (by positivity) (tauThree_pos h)
+  exact lt_min (mul_pos (mul_pos (tauMin_pos h) (cofMin_pos h)) (sinMin_pos (σ := σ)))
+    (tauThree_pos h)
 
 omit h in
 theorem layoutScale_le_tauThree : layoutScale σ ≤ tauThree σ := min_le_right _ _
@@ -549,7 +569,7 @@ theorem layoutScale_le_cof_one : layoutScale σ ≤ tauOne σ * (1 - tauOne σ ^
   have h2 := cofMin_pos h
   have h3 := sinMin_pos (σ := σ)
   have hc : tauMin σ * cofMin σ * sinMin σ ≤ tauMin σ * cofMin σ :=
-    mul_le_of_le_one_right (by positivity) sinMin_le_one'
+    mul_le_of_le_one_right (mul_nonneg (tauMin_pos h).le (cofMin_pos h).le) sinMin_le_one'
   have : tauMin σ * cofMin σ ≤ tauOne σ * (1 - tauOne σ ^ 2) :=
     mul_le_mul tauMin_le_one (min_le_left _ _) h2.le (tauOne_pos h).le
   exact le_trans hm (le_trans hc this)
@@ -560,7 +580,7 @@ theorem layoutScale_le_cof_two : layoutScale σ ≤ tauTwo σ * (1 - tauTwo σ ^
   have h2 := cofMin_pos h
   have h3 := sinMin_pos (σ := σ)
   have hc : tauMin σ * cofMin σ * sinMin σ ≤ tauMin σ * cofMin σ :=
-    mul_le_of_le_one_right (by positivity) sinMin_le_one'
+    mul_le_of_le_one_right (mul_nonneg (tauMin_pos h).le (cofMin_pos h).le) sinMin_le_one'
   have : tauMin σ * cofMin σ ≤ tauTwo σ * (1 - tauTwo σ ^ 2) :=
     mul_le_mul tauMin_le_two (min_le_right _ _) h2.le (tauTwo_pos h).le
   exact le_trans hm (le_trans hc this)
@@ -572,8 +592,9 @@ theorem layoutScale_le_sin_one : layoutScale σ ≤ tauMin σ * Real.sin σ.θ�
   have h3 := sinMin_pos (σ := σ)
   have hc := cofMin_le_one' (σ := σ)
   have : tauMin σ * cofMin σ * sinMin σ ≤ tauMin σ * 1 * Real.sin σ.θ₁ :=
-    mul_le_mul (mul_le_mul_of_nonneg_left hc h1.le) (min_le_left _ _) h3.le (by positivity)
-  linarith
+    mul_le_mul (mul_le_mul_of_nonneg_left hc h1.le) (min_le_left _ _) h3.le
+      (mul_nonneg (tauMin_pos h).le zero_le_one)
+  linarith only [hm, this]
 
 theorem layoutScale_le_sin_two : layoutScale σ ≤ tauMin σ * Real.sin σ.θ₂ := by
   have hm := layoutScale_le_prod (σ := σ)
@@ -582,8 +603,9 @@ theorem layoutScale_le_sin_two : layoutScale σ ≤ tauMin σ * Real.sin σ.θ�
   have h3 := sinMin_pos (σ := σ)
   have hc := cofMin_le_one' (σ := σ)
   have : tauMin σ * cofMin σ * sinMin σ ≤ tauMin σ * 1 * Real.sin σ.θ₂ :=
-    mul_le_mul (mul_le_mul_of_nonneg_left hc h1.le) (min_le_right _ _) h3.le (by positivity)
-  linarith
+    mul_le_mul (mul_le_mul_of_nonneg_left hc h1.le) (min_le_right _ _) h3.le
+      (mul_nonneg (tauMin_pos h).le zero_le_one)
+  linarith only [hm, this]
 
 omit h in
 theorem layoutScale_lt_one : layoutScale σ < 1 :=
@@ -618,20 +640,25 @@ theorem hypLayout_params :
   have ht1 := tauOne_pos h
   have ht2 := tauTwo_pos h
   have hx1 : tauOne σ * (1 - tauOne σ ^ 2) ≤ tauOne σ :=
-    mul_le_of_le_one_right ht1.le (by nlinarith)
+    mul_le_of_le_one_right ht1.le (by linarith only [sq_nonneg (tauOne σ)])
   have hx2 : tauTwo σ * (1 - tauTwo σ ^ 2) ≤ tauTwo σ :=
-    mul_le_of_le_one_right ht2.le (by nlinarith)
+    mul_le_of_le_one_right ht2.le (by linarith only [sq_nonneg (tauTwo σ)])
   simp only [hypLayout] at *
-  refine ⟨by positivity, by linarith, by linarith, by linarith, by positivity, ?_, ?_,
-    by positivity, by linarith, ?_, ?_, by positivity, by linarith, by linarith, ?_,
-    min_le_right _ _⟩
-  · exact canonForm_half_lt ht1 tauOne_lt_one (by positivity)
-      (by linarith [tauMin_le_one (σ := σ)]) (by positivity) (by nlinarith)
-  · exact canonForm_half_lt ht2 tauTwo_lt_one (by positivity)
-      (by linarith [tauMin_le_two (σ := σ)]) (by positivity) (by nlinarith)
-  · nlinarith
-  · nlinarith
-  · exact lt_of_le_of_lt (min_le_left _ _) (by linarith)
+  refine ⟨div_pos hm (by norm_num), by linarith only [hm], by linarith only [hm],
+    by linarith only [hm1],
+    div_pos hμ (by norm_num), ?_, ?_,
+    div_pos hμ (by norm_num), by linarith only [hμ], ?_, ?_, div_pos ho (by norm_num),
+    by linarith only [ho],
+    by linarith only [ho], ?_, min_le_right _ _⟩
+  · exact canonForm_half_lt ht1 tauOne_lt_one (div_nonneg hm.le (by norm_num))
+      (by linarith only [tauMin_le_one (σ := σ)]) (div_nonneg hμ.le (by norm_num))
+      (by nlinarith only [hc1, hx1, ht1])
+  · exact canonForm_half_lt ht2 tauTwo_lt_one (div_nonneg hm.le (by norm_num))
+      (by linarith only [tauMin_le_two (σ := σ)]) (div_nonneg hμ.le (by norm_num))
+      (by nlinarith only [hc2, hx2, ht2])
+  · nlinarith only [hs1, hm, hsin1]
+  · nlinarith only [hs2, hm, hsin2]
+  · exact lt_of_le_of_lt (min_le_left _ _) (by linarith only [hτ3])
 
 theorem tauTwo_norm_lt_one : ‖(tauTwo σ : ℂ)‖ < 1 := by
   rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos (tauTwo_pos h)]
@@ -641,7 +668,7 @@ theorem normSq_tauTwo_ne_one : normSq (tauTwo σ : ℂ) ≠ 1 := by
   rw [Complex.normSq_ofReal]
   have := tauTwo_pos h
   have := tauTwo_lt_one (σ := σ)
-  nlinarith
+  nlinarith only [tauTwo_pos h, tauTwo_lt_one (σ := σ)]
 
 theorem norm_pChart_lt_one {z : ℂ} (hz : ‖z‖ < 1) : ‖pChart σ z‖ < 1 :=
   norm_mob_ofReal_lt_one (tauTwo_pos h) tauTwo_lt_one (norm_rotTwo_lt_one h hz)
@@ -662,8 +689,9 @@ theorem sideOneTwo_comp :
   have h2 := tauTwo_pos h
   have h2' := tauTwo_lt_one (σ := σ)
   rw [oplus] at ho
-  have hD : 0 < 1 + tauOne σ * tauTwo σ := by positivity
-  have hq : 0 < 1 - tauTwo σ ^ 2 := by nlinarith
+  have hD : 0 < 1 + tauOne σ * tauTwo σ :=
+    add_pos_of_pos_of_nonneg zero_lt_one (mul_nonneg h1.le h2.le)
+  have hq : 0 < 1 - tauTwo σ ^ 2 := by nlinarith only [h2, h2']
   have e1 : sideOneTwo σ - tauTwo σ =
       tauOne σ * (1 - tauTwo σ ^ 2) / (1 + tauOne σ * tauTwo σ) := by
     rw [← ho]; field_simp; ring
@@ -679,7 +707,7 @@ theorem mob_sideOneTwo_rotTwo {z : ℂ} (hz : ‖z‖ < 1) :
   have ht1 := sideOneTwo_lt_one h
   have h20 := tauTwo_pos h
   have h21 := tauTwo_lt_one (σ := σ)
-  have hab : 1 - sideOneTwo σ * tauTwo σ ≠ 0 := by nlinarith
+  have hab : 1 - sideOneTwo σ * tauTwo σ ≠ 0 := by nlinarith only [ht0, ht1, h20, h21]
   have hab' : ((1 - sideOneTwo σ * tauTwo σ : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hab
   have hc := one_sub_ofReal_mul_ne_zero (tauOne_pos h) tauOne_lt_one hZ
   have hc' : 1 - (((sideOneTwo σ - tauTwo σ) / (1 - sideOneTwo σ * tauTwo σ) : ℝ) : ℂ) *
@@ -717,7 +745,7 @@ theorem re_mob_tauOne_pChart_nonpos {z : ℂ} (hz : z ∈ σ.triangle) :
   have hs := sector_one h hz
   have hr := re_rot_nonneg (θ₁_pos σ) (θ₁_le σ) hs.1 hs.2
   rw [exp_neg_mul_rotOne h hz1, mob_sideOneTwo_rotTwo h hz1, neg_re] at hr
-  linarith
+  linarith only [hr]
 
 theorem re_mob_neg_tauTwo_pChart_nonneg {z : ℂ} (hz : z ∈ σ.triangle) :
     0 ≤ (mob (-(tauTwo σ : ℂ)) (pChart σ z)).re := by
@@ -732,7 +760,7 @@ theorem im_pChart_nonneg {z : ℂ} (hz : z ∈ σ.triangle) : 0 ≤ (pChart σ z
   have e := im_mob_ofReal (tauTwo σ) (σ.rotTwo z)
   have hN : 0 < normSq (1 - (tauTwo σ : ℂ) * σ.rotTwo z) :=
     normSq_pos.2 (one_sub_ofReal_mul_ne_zero (tauTwo_pos h) tauTwo_lt_one hW)
-  have hq : 0 ≤ 1 - tauTwo σ ^ 2 := by nlinarith [tauTwo_pos h, tauTwo_lt_one (σ := σ)]
+  have hq : 0 ≤ 1 - tauTwo σ ^ 2 := by nlinarith only [tauTwo_pos h, tauTwo_lt_one (σ := σ)]
   have hi := (sector_two h hz).1
   have : 0 ≤ (pChart σ z).im * normSq (1 - (tauTwo σ : ℂ) * σ.rotTwo z) := by
     rw [pChart, e]; exact mul_nonneg hq hi
@@ -744,37 +772,37 @@ theorem lensCoord_eq_pChart {z : ℂ} (hz : ‖z‖ < 1) :
 
 theorem coreUnit_pos : 0 < coreUnit σ := by
   have := layoutScale_pos h
-  unfold coreUnit; positivity
+  unfold coreUnit; exact div_pos (layoutScale_pos h) (by norm_num)
 
 theorem coreUnit_le_one : 1024 * coreUnit σ ≤ tauOne σ * (1 - tauOne σ ^ 2) := by
-  have := layoutScale_le_cof_one h
-  unfold coreUnit; linarith
+  have h1 := layoutScale_le_cof_one h
+  unfold coreUnit; linarith only [h1]
 
 theorem coreUnit_le_two : 1024 * coreUnit σ ≤ tauTwo σ * (1 - tauTwo σ ^ 2) := by
-  have := layoutScale_le_cof_two h
-  unfold coreUnit; linarith
+  have h1 := layoutScale_le_cof_two h
+  unfold coreUnit; linarith only [h1]
 
 omit h in
 theorem coreUnit_le_three : 1024 * coreUnit σ ≤ tauThree σ := by
-  have := layoutScale_le_tauThree (σ := σ)
-  unfold coreUnit; linarith
+  have h1 := layoutScale_le_tauThree (σ := σ)
+  unfold coreUnit; linarith only [h1]
 
 omit h in
 theorem coreUnit_small : 1024 * coreUnit σ ≤ 1 := by
-  have := layoutScale_lt_one (σ := σ)
-  unfold coreUnit; linarith
+  have h1 := layoutScale_lt_one (σ := σ)
+  unfold coreUnit; linarith only [h1]
 
 theorem coreUnit_le_sin_one : 1024 * coreUnit σ ≤ tauOne σ * Real.sin σ.θ₁ := by
-  have := layoutScale_le_sin_one h
-  have := mul_le_mul_of_nonneg_right (tauMin_le_one (σ := σ))
+  have h1 := layoutScale_le_sin_one h
+  have h2 := mul_le_mul_of_nonneg_right (tauMin_le_one (σ := σ))
     (sin_pos_of_le (θ₁_pos σ) (θ₁_le σ)).le
-  unfold coreUnit; linarith
+  unfold coreUnit; linarith only [h1, h2]
 
 theorem coreUnit_le_sin_two : 1024 * coreUnit σ ≤ tauTwo σ * Real.sin σ.θ₂ := by
-  have := layoutScale_le_sin_two h
-  have := mul_le_mul_of_nonneg_right (tauMin_le_two (σ := σ))
+  have h1 := layoutScale_le_sin_two h
+  have h2 := mul_le_mul_of_nonneg_right (tauMin_le_two (σ := σ))
     (sin_pos_of_le (θ₂_pos σ) (θ₂_le σ)).le
-  unfold coreUnit; linarith
+  unfold coreUnit; linarith only [h1, h2]
 
 omit h in
 theorem hypLayout_e : (hypLayout σ).e = coreUnit σ := rfl
@@ -806,8 +834,13 @@ theorem pChart_small {z : ℂ} (hz : z ∈ σ.triangle) (h0 : -coreUnit σ ≤ c
   have hY0 := im_pChart_nonneg h hz
   have hN := normSq_lt_one_of_norm_lt hZ
   have hN0 := normSq_nonneg (pChart σ z)
-  rw [lensCoord_eq_pChart h hz1, div_le_iff₀ (by linarith)] at hl
-  have hY : (pChart σ z).im ≤ 16 * coreUnit σ := by nlinarith
+  rw [lensCoord_eq_pChart h hz1, div_le_iff₀ (by linarith only [hN])] at hl
+  have hY : (pChart σ z).im ≤ 16 * coreUnit σ := by
+    have h1 : (pChart σ z).im ≤ 16 * coreUnit σ * (1 - normSq (pChart σ z)) := by
+      linarith only [hl]
+    have h2 : 16 * coreUnit σ * (1 - normSq (pChart σ z)) ≤ 16 * coreUnit σ :=
+      mul_le_of_le_one_right (mul_nonneg (by norm_num) hu.le) (by linarith only [hN, hN0])
+    linarith only [h1, h2]
   refine ⟨abs_le.2 ⟨?_, ?_⟩, hY0, hY⟩
   · have hZ' : ‖-conj (pChart σ z)‖ < 1 := by rwa [norm_neg, Complex.norm_conj]
     have hi : (-conj (pChart σ z)).im = (pChart σ z).im := by simp
@@ -816,7 +849,7 @@ theorem pChart_small {z : ℂ} (hz : z ∈ σ.triangle) (h0 : -coreUnit σ ≤ c
       (by rw [norm_mob_ofReal_neg_conj, ← hd_one_eq_pChart h hz1]; exact h1)
       (by rw [re_mob_ofReal_neg_conj]; linarith [re_mob_neg_tauTwo_pChart_nonneg h hz])
     have hr : (-conj (pChart σ z)).re = -(pChart σ z).re := by simp
-    linarith
+    linarith only [this, hr]
   · exact small_of_mob (tauOne_pos h) tauOne_lt_one hu (coreUnit_le_one h) hZ hY0 hY
       (by rw [← hd_zero_eq_pChart h hz1]; exact h0) (re_mob_tauOne_pChart_nonpos h hz)
 
@@ -843,7 +876,7 @@ theorem norm_ge_of_pChart {z : ℂ} (hz : z ∈ σ.triangle) :
   have hc := canon_zero_le_norm_pChart h hz1
   rw [canon_two_eq] at hs
   exact ge_of_canonForm (tauThree_pos h).le tauThree_lt_one (norm_nonneg z) hz1
-    (norm_nonneg _) (by linarith)
+    (norm_nonneg _) (by linarith only [hs, hc])
 
 theorem norm_pChartInv_aux {w : ℂ} (hw : ‖w‖ < 1) :
     ‖-(exp (-((σ.θ₂ : ℂ) * I)) * mobInv (tauTwo σ : ℂ) w)‖ < 1 := by
@@ -886,7 +919,7 @@ theorem norm_mob_pChart {p z : ℂ} (hp : ‖p‖ < 1) (hz : ‖z‖ < 1) :
 theorem norm_hypCoreChartCenter : ‖hypCoreChartCenter σ‖ = 12 * coreUnit σ := by
   have := coreUnit_pos h
   rw [hypCoreChartCenter, norm_mul, Complex.norm_I, mul_one, Complex.norm_real,
-    Real.norm_eq_abs, abs_of_pos (by positivity)]
+    Real.norm_eq_abs, abs_of_pos (mul_pos (by norm_num) (coreUnit_pos h))]
 
 theorem norm_hypCoreChartCenter_lt_one : ‖hypCoreChartCenter σ‖ < 1 := by
   rw [norm_hypCoreChartCenter h]
@@ -908,7 +941,7 @@ theorem chart_sq_hypCore {z : ℂ} (hz : ‖z‖ < 1) :
       (pChart σ z).re ^ 2 + ((pChart σ z).im - 12 * coreUnit σ) ^ 2 := by
   have hu := coreUnit_pos h
   have hk : |12 * coreUnit σ| < 1 := by
-    rw [abs_of_pos (by positivity)]; linarith [coreUnit_small (σ := σ)]
+    rw [abs_of_pos (mul_pos (by norm_num) (coreUnit_pos h))]; linarith [coreUnit_small (σ := σ)]
   rw [norm_mob_hypCoreCenter h hz]
   exact norm_mob_I_sq hk (norm_pChart_lt_one h hz)
 
@@ -917,7 +950,7 @@ theorem hypCore_params : 0 < hypCoreMargin σ ∧ hypCoreMargin σ < hypCoreRadi
   have hu := coreUnit_pos h
   have := coreUnit_small (σ := σ)
   unfold hypCoreMargin hypCoreRadius
-  refine ⟨hu, by linarith, by linarith⟩
+  refine ⟨hu, by linarith only [hu], by linarith only [this, hu]⟩
 
 theorem window_mem_core {z : ℂ} (hz : z ∈ σ.triangle) (h0 : -(hypLayout σ).e ≤ canon σ 0 z)
     (h1 : -(hypLayout σ).e ≤ canon σ 1 z) (hlo : (hypLayout σ).β ≤ lensCoord σ z)
@@ -932,35 +965,36 @@ theorem window_mem_core {z : ℂ} (hz : z ∈ σ.triangle) (h0 : -(hypLayout σ)
   rw [hypLayout_β] at hlo
   obtain ⟨hX, hY0, hY⟩ := pChart_small h hz h0 h1 hhi
   have hN := normSq_lt_one_of_norm_lt hZ
-  rw [lensCoord_eq_pChart h hz1, le_div_iff₀ (by linarith)] at hlo
+  rw [lensCoord_eq_pChart h hz1, le_div_iff₀ (by linarith only [hN])] at hlo
   have hns : normSq (pChart σ z) = (pChart σ z).re ^ 2 + (pChart σ z).im ^ 2 := by
     rw [normSq_apply]; ring
   rw [hns] at hlo
   have hlo' : 8 * coreUnit σ * (1 - ((pChart σ z).re ^ 2 + (pChart σ z).im ^ 2)) ≤
-      (pChart σ z).im := by linarith
+      (pChart σ z).im := by linarith only [hlo]
   have hw := window_aux hu hu1 hX hY0 hY hlo'
   have hsq := chart_sq_hypCore h hz1
   set D := (1 - 12 * coreUnit σ * (pChart σ z).im) ^ 2 + (12 * coreUnit σ * (pChart σ z).re) ^ 2
   have hD1 : (1 - 12 * coreUnit σ * (pChart σ z).im) ^ 2 ≤ D := by
-    have := sq_nonneg (12 * coreUnit σ * (pChart σ z).re); linarith
+    have h9 := sq_nonneg (12 * coreUnit σ * (pChart σ z).re); linarith only [h9]
   have hD0 : 0 < (1 - 12 * coreUnit σ * (pChart σ z).im) ^ 2 := by
-    have : 12 * coreUnit σ * (pChart σ z).im < 1 := by nlinarith
-    have : 0 < 1 - 12 * coreUnit σ * (pChart σ z).im := by linarith
-    positivity
+    have : 12 * coreUnit σ * (pChart σ z).im < 1 := by nlinarith only [hY, hu1, hu]
+    have h10 : 0 < 1 - 12 * coreUnit σ * (pChart σ z).im := by linarith only [this]
+    exact pow_pos h10 2
   have key : ‖mob (hypCoreCenter σ) z‖ ^ 2 < (5 * coreUnit σ) ^ 2 := by
     by_contra hc
     push Not at hc
-    have : (5 * coreUnit σ) ^ 2 * D ≤ ‖mob (hypCoreCenter σ) z‖ ^ 2 * D :=
-      mul_le_mul_of_nonneg_right hc (by linarith)
-    have : 25 * coreUnit σ ^ 2 * (1 - 12 * coreUnit σ * (pChart σ z).im) ^ 2 ≤
+    have h6 : (5 * coreUnit σ) ^ 2 * D ≤ ‖mob (hypCoreCenter σ) z‖ ^ 2 * D :=
+      mul_le_mul_of_nonneg_right hc
+        (by linarith only [hD1, sq_nonneg (1 - 12 * coreUnit σ * (pChart σ z).im)])
+    have h7 : 25 * coreUnit σ ^ 2 * (1 - 12 * coreUnit σ * (pChart σ z).im) ^ 2 ≤
         (5 * coreUnit σ) ^ 2 * D := by
-      have := mul_le_mul_of_nonneg_left hD1 (by positivity : (0 : ℝ) ≤ (5 * coreUnit σ) ^ 2)
-      nlinarith
-    linarith
+      have hmul8 := mul_le_mul_of_nonneg_left hD1 (sq_nonneg (5 * coreUnit σ))
+      nlinarith only [hmul8]
+    linarith only [h6, h7, hsq, hw]
   have h5 : ‖mob (hypCoreCenter σ) z‖ < 5 * coreUnit σ :=
-    lt_of_pow_lt_pow_left₀ 2 (by positivity) key
+    lt_of_pow_lt_pow_left₀ 2 (mul_nonneg (by norm_num) hu.le) key
   unfold hypCoreRadius hypCoreMargin
-  linarith
+  linarith only [h5]
 
 theorem core_chart_bound {z : ℂ} (hz : ‖z‖ < 1) {r : ℝ}
     (hc : ‖mob (hypCoreCenter σ) z‖ < r) :
@@ -979,11 +1013,20 @@ theorem core_bounds_seven {z : ℂ} (hz : ‖z‖ < 1)
   have hr : hypCoreRadius σ + hypCoreMargin σ = 7 * coreUnit σ := by
     unfold hypCoreRadius hypCoreMargin; ring
   rw [hr] at hb
+  have hYb : ((pChart σ z).im - 12 * coreUnit σ) ^ 2 < (36 / 5 * coreUnit σ) ^ 2 := by
+    have h2 : ((pChart σ z).im - 12 * coreUnit σ) ^ 2 < 33 / 32 * (7 * coreUnit σ) ^ 2 := by
+      linarith only [hb, sq_nonneg (pChart σ z).re]
+    nlinarith only [h2, hu]
+  have hYabs : |(pChart σ z).im - 12 * coreUnit σ| < 36 / 5 * coreUnit σ := by
+    have h2 := sq_lt_sq.1 hYb
+    rwa [abs_of_pos (mul_pos (by norm_num) hu)] at h2
   have hX : |(pChart σ z).re| < 8 * coreUnit σ := by
-    rw [← abs_of_pos (by positivity : 0 < 8 * coreUnit σ)]
+    rw [← abs_of_pos (mul_pos (by norm_num) hu)]
     apply sq_lt_sq.1
-    nlinarith [sq_nonneg ((pChart σ z).im - 12 * coreUnit σ)]
-  refine ⟨hX, ?_, ?_⟩ <;> nlinarith [sq_nonneg (pChart σ z).re]
+    nlinarith only [hb, sq_nonneg ((pChart σ z).im - 12 * coreUnit σ)]
+  refine ⟨hX, ?_, ?_⟩
+  · linarith only [(abs_lt.1 hYabs).1, hu]
+  · linarith only [(abs_lt.1 hYabs).2, hu]
 
 theorem wallSide_two_pos_of_chart {z : ℂ} (hz : ‖z‖ < 1) (hY : 0 < (pChart σ z).im) :
     0 < σ.wallSide 2 z := by
@@ -999,7 +1042,7 @@ theorem wallSide_two_pos_of_chart {z : ℂ} (hz : ‖z‖ < 1) (hY : 0 < (pChart
     intro h0; apply this; linear_combination h0
   have hN := normSq_pos.2 hne
   have hq : 0 < (1 - (-tauTwo σ) ^ 2) * (pChart σ z).im :=
-    mul_pos (by nlinarith) hY
+    mul_pos (by nlinarith only [h20, h21]) hY
   have him : 0 < (mob (-(tauTwo σ : ℂ)) (pChart σ z)).im := by
     by_contra hn
     push Not at hn
@@ -1017,23 +1060,26 @@ theorem sin_bound_aux {τ u X Y s c : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (hu :
     (hc0 : 0 ≤ c) (hc1 : c ≤ 1) (hτs : 1024 * u ≤ τ * s) :
     Y * (1 - τ ^ 2) * c < (τ * (1 + X ^ 2 + Y ^ 2) - |X| * (1 + τ ^ 2)) * s := by
   have hX0 := abs_nonneg X
-  have hτ2 : τ ^ 2 ≤ 1 := by nlinarith
+  have hτ2 : τ ^ 2 ≤ 1 := by nlinarith only [hτ0, hτ1]
   have hk : (1 - τ ^ 2) * c ≤ 1 :=
-    le_trans (mul_le_of_le_one_left hc0 (by nlinarith)) hc1
+    le_trans (mul_le_of_le_one_left hc0 (by linarith only [sq_nonneg τ])) hc1
   have hB : Y * (1 - τ ^ 2) * c ≤ Y := by
     rw [mul_assoc]; exact mul_le_of_le_one_right hY0.le hk
   have hA : τ - 16 * u ≤ τ * (1 + X ^ 2 + Y ^ 2) - |X| * (1 + τ ^ 2) := by
     have h1 : |X| * (1 + τ ^ 2) ≤ 16 * u := by
-      have := mul_le_mul hX.le (by linarith : 1 + τ ^ 2 ≤ 2) (by positivity) (by positivity)
-      linarith
+      have := mul_le_mul hX.le (by linarith only [hτ2] : 1 + τ ^ 2 ≤ 2) (by positivity)
+        (mul_nonneg (by norm_num) hu.le)
+      linarith only [this]
     have h2 : τ ≤ τ * (1 + X ^ 2 + Y ^ 2) := by
-      have : 0 ≤ τ * (X ^ 2 + Y ^ 2) := by positivity
-      nlinarith
-    linarith
+      have hτXY : 0 ≤ τ * (X ^ 2 + Y ^ 2) :=
+        mul_nonneg hτ0.le (add_nonneg (sq_nonneg X) (sq_nonneg Y))
+      nlinarith only [hτXY]
+    linarith only [h1, h2]
   have hA' : (τ - 16 * u) * s ≤ (τ * (1 + X ^ 2 + Y ^ 2) - |X| * (1 + τ ^ 2)) * s :=
     mul_le_mul_of_nonneg_right hA hs0.le
-  have h16 : 16 * u * s ≤ 16 * u := mul_le_of_le_one_right (by positivity) hs1
-  nlinarith
+  have h16 : 16 * u * s ≤ 16 * u := mul_le_of_le_one_right (mul_nonneg (by norm_num) hu.le) hs1
+  have hYlt : Y < (τ - 16 * u) * s := by nlinarith only [hτs, h16, hY, hu]
+  exact lt_of_le_of_lt hB (lt_of_lt_of_le hYlt hA')
 
 theorem wallSide_zero_pos_of_chart {z : ℂ} (hz : ‖z‖ < 1)
     (hX : |(pChart σ z).re| < 8 * coreUnit σ) (hY0 : 0 < (pChart σ z).im)
@@ -1049,7 +1095,7 @@ theorem wallSide_zero_pos_of_chart {z : ℂ} (hz : ‖z‖ < 1)
   have hs := sin_pos_of_le (θ₂_pos σ) (θ₂_le σ)
   have hm : -|(pChart σ z).re| * (1 + tauTwo σ ^ 2) * Real.sin σ.θ₂ ≤
       (pChart σ z).re * (1 + tauTwo σ ^ 2) * Real.sin σ.θ₂ :=
-    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hXa (by positivity)) hs.le
+    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hXa (add_nonneg zero_le_one (sq_nonneg _))) hs.le
   have hne : 1 + (tauTwo σ : ℂ) * pChart σ z ≠ 0 := by
     have := one_add_conj_mul_ne_zero (tauTwo_norm_lt_one h) hZ
     rwa [Complex.conj_ofReal] at this
@@ -1065,7 +1111,7 @@ theorem wallSide_zero_pos_of_chart {z : ℂ} (hz : ‖z‖ < 1)
     rwa [conj_vertexTwo] at this
   have ht := sideTwoThree_lt_one h
   have ht0 := sideTwoThree_pos h
-  have hq : 0 < 1 - sideTwoThree σ ^ 2 := by nlinarith
+  have hq : 0 < 1 - sideTwoThree σ ^ 2 := by nlinarith only [ht0, ht]
   have h3 := mul_neg_of_neg_of_pos hneg hN2
   rw [e] at h3
   exact pos_of_mul_pos_right (neg_lt_zero.1 h3) hq.le
@@ -1084,7 +1130,7 @@ theorem wallSide_one_pos_of_chart {z : ℂ} (hz : ‖z‖ < 1)
   have hs := sin_pos_of_le (θ₁_pos σ) (θ₁_le σ)
   have hm : (pChart σ z).re * (1 + tauOne σ ^ 2) * Real.sin σ.θ₁ ≤
       |(pChart σ z).re| * (1 + tauOne σ ^ 2) * Real.sin σ.θ₁ :=
-    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hXa (by positivity)) hs.le
+    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hXa (add_nonneg zero_le_one (sq_nonneg _))) hs.le
   have hne := one_sub_ofReal_mul_ne_zero (tauOne_pos h) tauOne_lt_one hZ
   have hN := normSq_pos.2 hne
   have hpos : 0 < (σ.rotOne z).im := by
@@ -1096,7 +1142,7 @@ theorem wallSide_one_pos_of_chart {z : ℂ} (hz : ‖z‖ < 1)
     normSq_pos.2 (one_sub_conj_mul_ne_zero (norm_vertexOne_lt_one h) hz)
   have ht := sideOneThree_lt_one h
   have ht0 := sideOneThree_pos h
-  have hq : 0 < 1 - sideOneThree σ ^ 2 := by nlinarith
+  have hq : 0 < 1 - sideOneThree σ ^ 2 := by nlinarith only [ht0, ht]
   have h3 := mul_pos hpos hN2
   rw [e] at h3
   exact pos_of_mul_pos_right h3 hq.le
@@ -1125,58 +1171,79 @@ theorem core_separation {z : ℂ} (hz : ‖z‖ < 1) (hc : ‖mob (hypCoreCenter
   have hb := core_chart_bound h hz hc
   have hZ := norm_pChart_lt_one h hz
   have hm := (hypCore_params h).1
-  have hT := (mem_openTriangle_of_core h hz (by linarith)).1
+  have hT := (mem_openTriangle_of_core h hz (by linarith only [hc, hm])).1
   set X := (pChart σ z).re with hXdef
   set Y := (pChart σ z).im with hYdef
   have hr : hypCoreRadius σ = 6 * coreUnit σ := rfl
   rw [hr] at hb
+  have hbXY : X ^ 2 + (Y - 12 * coreUnit σ) ^ 2 < 33 / 32 * (6 * coreUnit σ) ^ 2 := by
+    rw [hXdef, hYdef]
+    exact hb
   have hX : |X| < 7 * coreUnit σ := by
-    rw [← abs_of_pos (by positivity : 0 < 7 * coreUnit σ)]
-    apply sq_lt_sq.1
-    nlinarith [sq_nonneg (Y - 12 * coreUnit σ)]
+    have h2 : X ^ 2 < 33 / 32 * (6 * coreUnit σ) ^ 2 := by
+      linarith only [hbXY, sq_nonneg (Y - 12 * coreUnit σ)]
+    have h3 : 33 / 32 * (6 * coreUnit σ) ^ 2 < (7 * coreUnit σ) ^ 2 := by
+      nlinarith only [hu]
+    rw [← abs_of_pos (mul_pos (by norm_num) hu)]
+    exact sq_lt_sq.1 (by linarith only [h2, h3])
   have hX' := abs_lt.1 hX
-  have hYl : 5 * coreUnit σ < Y := by nlinarith [sq_nonneg X]
-  have hYu : Y < 19 * coreUnit σ := by nlinarith [sq_nonneg X]
-  have hY : |Y| < 19 * coreUnit σ := abs_lt.2 ⟨by linarith, hYu⟩
+  have hYb : (Y - 12 * coreUnit σ) ^ 2 < (61 / 10 * coreUnit σ) ^ 2 := by
+    have h2 : (Y - 12 * coreUnit σ) ^ 2 < 33 / 32 * (6 * coreUnit σ) ^ 2 := by
+      linarith only [hbXY, sq_nonneg X]
+    nlinarith only [h2, hu]
+  have hYabs : |Y - 12 * coreUnit σ| < 61 / 10 * coreUnit σ := by
+    have h2 := sq_lt_sq.1 hYb
+    rwa [abs_of_pos (mul_pos (by norm_num) hu)] at h2
+  have hYl : 5 * coreUnit σ < Y := by linarith only [(abs_lt.1 hYabs).1, hu]
+  have hYu : Y < 19 * coreUnit σ := by linarith only [(abs_lt.1 hYabs).2, hu]
+  have hY : |Y| < 19 * coreUnit σ := abs_lt.2 ⟨by linarith only [hYl, hu], hYu⟩
   have h1 := coreUnit_le_one h
   have h2 := coreUnit_le_two h
   have hx1 : tauOne σ * (1 - tauOne σ ^ 2) ≤ tauOne σ :=
-    mul_le_of_le_one_right (tauOne_pos h).le (by nlinarith [tauOne_pos h])
+    mul_le_of_le_one_right (tauOne_pos h).le (by linarith only [sq_nonneg (tauOne σ)])
   have hx2 : tauTwo σ * (1 - tauTwo σ ^ 2) ≤ tauTwo σ :=
-    mul_le_of_le_one_right (tauTwo_pos h).le (by nlinarith [tauTwo_pos h])
+    mul_le_of_le_one_right (tauTwo_pos h).le (by linarith only [sq_nonneg (tauTwo σ)])
   have hns : normSq (pChart σ z) = X ^ 2 + Y ^ 2 := by rw [normSq_apply]; ring
   have hnZ : X ^ 2 + Y ^ 2 < 410 * coreUnit σ ^ 2 := by
-    have : X ^ 2 < 49 * coreUnit σ ^ 2 := by
-      have := sq_lt_sq' hX'.1 hX'.2; linarith
-    have : Y ^ 2 < 361 * coreUnit σ ^ 2 := by
-      have := sq_lt_sq' (by linarith : -(19 * coreUnit σ) < Y) hYu; linarith
-    linarith
-  have hsmall : 410 * coreUnit σ ^ 2 ≤ 1 / 1000 := by nlinarith
+    have h2X : X ^ 2 < 49 * coreUnit σ ^ 2 := by
+      have h9 := sq_lt_sq' hX'.1 hX'.2; linarith only [h9]
+    have h2Y : Y ^ 2 < 361 * coreUnit σ ^ 2 := by
+      have h9 := sq_lt_sq' (by linarith only [hYl, hu] : -(19 * coreUnit σ) < Y) hYu
+      linarith only [h9]
+    linarith only [h2X, h2Y]
+  have hsmall : 410 * coreUnit σ ^ 2 ≤ 1 / 1000 := by nlinarith only [hu, hu1]
   have hlens : lensCoord σ z = 2 * Y / (1 - (X ^ 2 + Y ^ 2)) := by
     rw [lensCoord_eq_pChart h hz, hns]
-  have hden : 0 < 1 - (X ^ 2 + Y ^ 2) := by linarith
+  have hden : 0 < 1 - (X ^ 2 + Y ^ 2) := by linarith only [hnZ, hsmall]
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · rw [hd_zero_eq_pChart h hz]
-    have := third_lt_norm_mob (tauOne_pos h) tauOne_lt_one hu (by linarith) hX hY
+    have := third_lt_norm_mob (tauOne_pos h) tauOne_lt_one hu
+      (by linarith only [h1, hx1]) hX hY
     simp only [hypLayout]
-    linarith [tauMin_le_one (σ := σ)]
+    linarith only [this, tauMin_le_one (σ := σ)]
   · rw [hd_one_eq_pChart h hz, ← norm_mob_ofReal_neg_conj]
     have := third_lt_norm_mob (Z := -conj (pChart σ z)) (tauTwo_pos h) tauTwo_lt_one hu
-      (by linarith) (by simpa using hX) (by simpa using hY)
+      (by linarith only [h2, hx2]) (by simpa using hX) (by simpa using hY)
     simp only [hypLayout]
-    linarith [tauMin_le_two (σ := σ)]
+    linarith only [this, tauMin_le_two (σ := σ)]
   · rw [hlens, hypLayout_β, lt_div_iff₀ hden]
-    nlinarith
+    have hfac : 1 - (X ^ 2 + Y ^ 2) ≤ 1 := by linarith only [sq_nonneg X, sq_nonneg Y]
+    have h8 : 8 * coreUnit σ * (1 - (X ^ 2 + Y ^ 2)) ≤ 8 * coreUnit σ :=
+      mul_le_of_le_one_right (mul_nonneg (by norm_num) hu.le) hfac
+    linarith only [h8, hYl, hu]
   · rw [hlens, hypLayout_β', div_lt_iff₀ hden]
-    nlinarith
+    have hfac : 999 / 1000 < 1 - (X ^ 2 + Y ^ 2) := by linarith only [hnZ, hsmall]
+    have hY2 : 2 * Y < 38 * coreUnit σ := by linarith only [hYu]
+    nlinarith only [hfac, hY2, hu]
   · have hng := norm_ge_of_pChart h hT
     have hZn : ‖pChart σ z‖ < 21 * coreUnit σ := by
       have h0 : ‖pChart σ z‖ ^ 2 < (21 * coreUnit σ) ^ 2 := by
-        rw [Complex.sq_norm, hns]; nlinarith
-      exact lt_of_pow_lt_pow_left₀ 2 (by positivity) h0
+        rw [Complex.sq_norm, hns]
+        nlinarith only [hX'.1, hX'.2, hYl, hYu]
+      exact lt_of_pow_lt_pow_left₀ 2 (mul_nonneg (by norm_num) hu.le) h0
     have h3 := coreUnit_le_three (σ := σ)
     have : (hypLayout σ).b₃ ≤ tauThree σ / 2 := min_le_left _ _
-    linarith
+    linarith only [hng, h3, hZn, this, hu]
 
 theorem norm_gt_of_lensRegion {z : ℂ} (hz : z ∈ σ.triangle)
     (h0 : -(hypLayout σ).e ≤ canon σ 0 z) (h1 : -(hypLayout σ).e ≤ canon σ 1 z)
@@ -1189,13 +1256,15 @@ theorem norm_gt_of_lensRegion {z : ℂ} (hz : z ∈ σ.triangle)
   have hZn : ‖pChart σ z‖ < 17 * coreUnit σ := by
     have h0 : ‖pChart σ z‖ ^ 2 < (17 * coreUnit σ) ^ 2 := by
       rw [Complex.sq_norm, normSq_apply]
-      have : (pChart σ z).re ^ 2 ≤ (2 * coreUnit σ) ^ 2 := sq_le_sq' hX'.1 hX'.2
-      nlinarith
-    exact lt_of_pow_lt_pow_left₀ 2 (by positivity) h0
+      have hX2 : (pChart σ z).re ^ 2 ≤ (2 * coreUnit σ) ^ 2 := sq_le_sq' hX'.1 hX'.2
+      have hY2 : (pChart σ z).im ^ 2 ≤ (16 * coreUnit σ) ^ 2 := by
+        nlinarith only [hY0, hY, hu]
+      nlinarith only [hX2, hY2, hu]
+    exact lt_of_pow_lt_pow_left₀ 2 (mul_nonneg (by norm_num) hu.le) h0
   have hng := norm_ge_of_pChart h hz
   have h3 := coreUnit_le_three (σ := σ)
   have : (hypLayout σ).b₃ ≤ tauThree σ / 2 := min_le_left _ _
-  linarith
+  linarith only [hng, h3, hZn, this, hu]
 
 end Hyp
 

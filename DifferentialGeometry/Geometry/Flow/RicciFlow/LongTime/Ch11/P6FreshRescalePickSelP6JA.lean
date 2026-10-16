@@ -131,9 +131,8 @@ theorem pickedCenterNeighborhood_of_hgood_freshOrig_P6JA
     PickedCenterNeighborhood_C11PT Dw Dc Tc θ (R n) qthr ρ κ eps C1 C2 Cgrad (K n) (σ n)
       (y n) := by
   have hW : KappaSeedWindowFwd_C11PK (fun w => nr₀ (c n * w) / Real.sqrt (c n)) A κ (Tf / c n)
-      (K n).toHistory := by
-    rw [hK n]
-    exact GC.LongTime.Ch11.fresh_rescale_adapter_P6JA hsup ind c hc n
+      (K n).toHistory :=
+    (hK n).symm ▸ GC.LongTime.Ch11.fresh_rescale_adapter_P6JA hsup ind c hc n
   exact pickedCenterNeighborhood_of_hgood_fresh_P6PS hgood n hRn hDc hθ hℓ hLR hTL haS hq hC2 hdl O
     hO hWS hW hTκ htime hsmall hvol hnr hclock hwinF hρ hκ hdσ hRic
 

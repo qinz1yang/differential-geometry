@@ -129,7 +129,7 @@ theorem rampLocalExistence_of_core_and_curvatureEnvelope
   refine ⟨δ, hδpos, U, hUo, hmem, fun q hq hqs hqr => ?_⟩
   obtain ⟨c, hsol, hramp, hagree⟩ := hprop q hq hqs hqr
   have hrampA : c.IsRampOn B.family.metric lambda {a} :=
-    hramp.mono (by rw [← Set.Icc_self a]; exact Icc_subset_Icc le_rfl (by linarith))
+    hramp.mono (by rw [← Set.Icc_self a]; exact Icc_subset_Icc le_rfl (le_of_lt (lt_add_of_pos_right a hδpos)))
   exact ⟨c, hsol, hramp, hagree,
     fun x t ht => hcurv δ q hδpos hqs hqr c hagree hsol hrampA x t ht⟩
 
@@ -180,10 +180,12 @@ theorem exists_uniform_localData_of_localExistence
       (hU i).2.2 (initial p) hpi (hsmooth p) (hramp p)
     have hle : (t.image δ).min' (hne.image δ) ≤ δ i :=
       Finset.min'_le _ _ (Finset.mem_image.mpr ⟨i, hit, rfl⟩)
-    refine ⟨c, ProductCurve.IsSolutionOn.mono_Icc le_rfl (by linarith)
-        (by linarith [hminpos]) hsol,
-      hramp'.mono (Icc_subset_Icc le_rfl (by linarith)), hagree, fun x t' ht' => ?_⟩
-    exact hcurv x t' ⟨ht'.1, le_trans ht'.2 (min_le_min le_rfl (by linarith))⟩
+    have hshift : a + (t.image δ).min' (hne.image δ) ≤ a + δ i :=
+      add_le_add (le_refl a) hle
+    refine ⟨c, ProductCurve.IsSolutionOn.mono_Icc le_rfl hshift
+        (lt_add_of_pos_right a hminpos) hsol,
+      hramp'.mono (Icc_subset_Icc le_rfl hshift), hagree, fun x t' ht' => ?_⟩
+    exact hcurv x t' ⟨ht'.1, le_trans ht'.2 (min_le_min le_rfl hshift)⟩
   · have hempty : t = ∅ := Finset.not_nonempty_iff_eq_empty.mp hne
     refine ⟨1, one_pos, fun p => ?_⟩
     obtain ⟨i, hit, _⟩ := Set.mem_iUnion₂.mp (ht (mem_univ p))

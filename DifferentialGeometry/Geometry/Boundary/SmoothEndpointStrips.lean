@@ -42,10 +42,11 @@ theorem exists_smooth_embedded_endpoint_strips
     hΦ₀, hΦ₁, _, _, hheight₀, hheight₁, hemb₀, hemb₁, hdisj, hinside₀, hinside₁⟩ :=
     exists_disjoint_adapted_endpoint_strips g hab hu hreg hboundary
   let : Fact ((0 : ℝ) < ε) := ⟨hε⟩
-  let B₀ := boundaryLevel u a b hab.ne hu.continuous hboundary
-  let B₁ := boundaryLevel u b a hab.ne.symm hu.continuous (fun x hx ↦ (hboundary x hx).symm)
-  let c₀ : B₀ × Icc (0 : ℝ) ε → M := fun z ↦ Φ₀ (z.1.1.1, z.2.1)
-  let c₁ : B₁ × Icc (0 : ℝ) ε → M := fun z ↦ Φ₁ (z.1.1.1, z.2.1)
+  let c₀ : boundaryLevel u a b hab.ne hu.continuous hboundary × Icc (0 : ℝ) ε → M :=
+    fun z ↦ Φ₀ (z.1.1.1, z.2.1)
+  let c₁ : boundaryLevel u b a hab.ne.symm hu.continuous (fun x hx ↦ (hboundary x hx).symm) ×
+      Icc (0 : ℝ) ε → M :=
+    fun z ↦ Φ₁ (z.1.1.1, z.2.1)
   have hc₀ : ContMDiff (hI.boundaryI.prod (𝓡∂ 1)) I ∞ c₀ :=
     hΦ₀.comp_contMDiff
       (((contMDiff_boundaryLevelInclusion u a b hab.ne hu.continuous hboundary).comp contMDiff_fst).prodMk
@@ -57,9 +58,11 @@ theorem exists_smooth_embedded_endpoint_strips
         (fun x hx ↦ (hboundary x hx).symm)).comp contMDiff_fst).prodMk
         (contMDiff_subtypeVal_Icc.comp contMDiff_snd))
       (fun z ↦ ⟨hU₁ z.1.2, z.2.2⟩)
-  let : CompactSpace B₀ := boundaryLevel_compactSpace u a b hab.ne hu.continuous hboundary
-  let : CompactSpace B₁ := boundaryLevel_compactSpace u b a hab.ne.symm hu.continuous
-    (fun x hx ↦ (hboundary x hx).symm)
+  let : CompactSpace (boundaryLevel u a b hab.ne hu.continuous hboundary) :=
+    boundaryLevel_compactSpace u a b hab.ne hu.continuous hboundary
+  let : CompactSpace (boundaryLevel u b a hab.ne.symm hu.continuous
+      (fun x hx ↦ (hboundary x hx).symm)) :=
+    boundaryLevel_compactSpace u b a hab.ne.symm hu.continuous (fun x hx ↦ (hboundary x hx).symm)
   have he₀ : IsClosedEmbedding c₀ := by
     apply hc₀.continuous.isClosedEmbedding
     intro z w heq

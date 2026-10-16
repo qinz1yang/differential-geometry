@@ -66,10 +66,12 @@ theorem exists_scalar_doubling_scale [T2Space (TangentBundle I M)]
     rw [ENNReal.toReal_mul, ENNReal.toReal_pow, ENNReal.toReal_ofReal hε.le,
       ENNReal.toReal_ofReal (B.dyadic j).radius_pos.le] at hvreal
     exact (le_div_iff₀ (pow_pos (B.dyadic j).radius_pos n)).2 hvreal
-  have hn : n ≠ 0 := by dsimp only [n]; omega
+  have hn : n ≠ 0 := by
+    dsimp only [n]
+    exact Nat.pos_iff_ne_zero.mp (lt_of_lt_of_le (by norm_num : (0 : ℕ) < 2) hdim)
   have hq : (2 / 3 : ℝ) ^ n < 1 := pow_lt_one₀ (by norm_num) (by norm_num) hn
   obtain ⟨j, hjdrop, hjbase⟩ := DifferentialGeometry.Analysis.Calculus.exists_drop_lower W
-    (q := (2 / 3 : ℝ) ^ n) (by positivity) hq
+    (q := (2 / 3 : ℝ) ^ n) (pow_nonneg (by norm_num) n) hq
     (fun k => div_nonneg ENNReal.toReal_nonneg (pow_nonneg (B.dyadic k).radius_pos.le n))
     hε (Filter.Eventually.of_forall hlow)
   refine ⟨B.dyadic j, rfl, hrad j,
@@ -78,22 +80,19 @@ theorem exists_scalar_doubling_scale [T2Space (TangentBundle I M)]
   · simpa only [W, V, n, FlowMetricBall.dyadic, FlowMetricBall.shrink,
       pow_zero, one_mul] using hjbase
   · have hrn : 0 < (B.dyadic j).radius ^ n := pow_pos (B.dyadic j).radius_pos n
-    have htwo : 0 < (2 : ℝ) ^ n := by positivity
-    have hthree : 0 < (3 : ℝ) ^ n := by positivity
+    have htwo : 0 < (2 : ℝ) ^ n := pow_pos (by norm_num) n
+    have hthree : 0 < (3 : ℝ) ^ n := pow_pos (by norm_num) n
     have hsuc : (B.dyadic (j + 1)).radius ^ n = (B.dyadic j).radius ^ n / (2 : ℝ) ^ n := by
       rw [FlowMetricBall.dyadic_succ_radius, div_pow]
-    have hdrop : ((2 : ℝ) ^ n / (3 : ℝ) ^ n) *
-        (V j / (B.dyadic j).radius ^ n) <
-          V (j + 1) / ((B.dyadic j).radius ^ n / (2 : ℝ) ^ n) := by
-      simpa only [W, hsuc, div_pow] using hjdrop
+    have hdrop : (2 : ℝ) ^ n * (V j / (B.dyadic j).radius ^ n) / (3 : ℝ) ^ n <
+        V (j + 1) / ((B.dyadic j).radius ^ n / (2 : ℝ) ^ n) := by
+      simpa only [W, hsuc, div_pow, div_mul_eq_mul_div] using hjdrop
     have hV : V j < (3 : ℝ) ^ n * V (j + 1) := by
-      have hcross := (div_lt_div_iff₀ hthree (div_pos hrn htwo)).1
-        (show (2 : ℝ) ^ n * (V j / (B.dyadic j).radius ^ n) / (3 : ℝ) ^ n <
-          V (j + 1) / ((B.dyadic j).radius ^ n / (2 : ℝ) ^ n) from by
-            simpa only [div_mul_eq_mul_div] using hdrop)
+      have hcross := (div_lt_div_iff₀ hthree (div_pos hrn htwo)).1 hdrop
       have hcancel : ((2 : ℝ) ^ n * (V j / (B.dyadic j).radius ^ n)) *
           ((B.dyadic j).radius ^ n / (2 : ℝ) ^ n) = V j := by
-        field_simp [hrn.ne', htwo.ne']
+        rw [mul_comm ((2 : ℝ) ^ n) (V j / (B.dyadic j).radius ^ n), mul_assoc,
+          mul_div_assoc', mul_div_cancel_left₀ _ htwo.ne', div_mul_cancel₀ _ hrn.ne']
       rw [hcancel] at hcross
       simpa only [mul_comm] using hcross
     have hVsuc : V (j + 1) =

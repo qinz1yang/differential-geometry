@@ -44,14 +44,10 @@ theorem boundaryVolumeCollapsed_of_ambient_S27
       boundaryVolumeCollapsed ((L.decomposition j C).component i) (L.metric j C i) w := by
   obtain ⟨N₀, hA⟩ := hAmb
   obtain ⟨N₁, hN⟩ := eventually_interior_scale_ambient_T2 L (collarNegativePlane_S16 K)
-  refine ⟨max N₀ N₁, fun j hj C i hi p hD => ?_⟩
-  have hD' : ENNReal.ofReal 10 <
-      distanceToBoundary ((L.decomposition j C).component i) (L.metric j C i) p := hD
-  obtain ⟨-, -, hrad, hr⟩ := hN j ((le_max_right _ _).trans hj) C i hi p hD'
-  intro r hr0 hcr
-  have hamb := hA j ((le_max_left _ _).trans hj) C i hi p hD' r hr0 (hrad.trans hcr)
+  refine ⟨max N₀ N₁, fun j hj C i hi p hD r hr0 hcr => ?_⟩
+  obtain ⟨-, -, hrad, hr⟩ := hN j ((le_max_right _ _).trans hj) C i hi p hD
   rw [(hr r hr0 hcr.ge).2.1]
-  exact hamb
+  exact hA j ((le_max_left _ _).trans hj) C i hi p hD r hr0 (hrad.trans hcr)
 
 /-- The `hasThinVolumeGeometry` alternative for late thin pieces: the boundary-free case needs
 only `hAmb` (distance to the empty boundary is `⊤`); the case with boundary additionally needs a

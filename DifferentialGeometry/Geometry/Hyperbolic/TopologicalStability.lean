@@ -129,15 +129,13 @@ private theorem eventually_source_horosphere_diameter_le :
       letI : PseudoMetricSpace M := g.toPseudoMetricSpace
       ∀ᶠ t : ℝ in Filter.atTop, ∀ ξ : D.centers,
         Metric.ediam (pH '' Busemann.horosphere ξ.val (D.level ξ - t)) ≤ ENNReal.ofReal (1 / 10) := by
+  intro gN ĝ hĝ i ρ σ pH r D
   let _ : Inhabited M := ⟨x₀⟩
   let _ : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
   let _ : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace H M
   let _ : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
   let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
   let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-  let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr (by norm_num : (-1 / 4 : ℝ) < 0)) g
-  let ĝ := UniversalCover.liftedMetric (I := I) gN
-  let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
   let _ : IsManifold I 1 (UniversalCover M) :=
     IsManifold.of_le (I := I) (M := UniversalCover M) (n := ∞) (by decide)
   let _ : TopologicalSpace.MetrizableSpace (UniversalCover M) := Manifold.metrizableSpace I (UniversalCover M)
@@ -149,11 +147,6 @@ private theorem eventually_source_horosphere_diameter_le :
   let _ : PseudoEMetricSpace (UniversalCover M) :=
     (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
   let _ : CompleteSpace (UniversalCover M) := hĝ.complete
-  dsimp only
-  intro i r D
-  let ρ := normalizedUniversalCoverDeckRepresentation g hg (-1 / 4) (by norm_num) x₀ hsec i
-  let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-    (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
   let _ : DiscreteTopology ρ.range :=
     discreteTopology_range_normalizedUniversalCoverDeckRepresentation g hg (-1 / 4) (by norm_num) x₀ hsec i
   have hΓ : IsDiscrete (SetLike.coe σ.range) := by
@@ -163,7 +156,6 @@ private theorem eventually_source_horosphere_diameter_le :
     exact hρ.image (Hyperboloid.projectiveOrthogonalGroupEquiv 2).toHomeomorph.isInducing
   let _ := EquivariantMap.subAction (by decide : 1 ≤ 3) σ.range
   let F := normalizedUniversalCoverProjectiveQuotientHomeomorph g hg (-1 / 4) (by norm_num) x₀ hsec i
-  let pH := normalizedUniversalCoverProjection g hg (-1 / 4) (by norm_num) x₀ hsec i
   let C (ξ : D.centers) : Type :=
     (Quotient.mk (@MulAction.orbitRel (CuspCrossSections.endStabilizer (by decide : 1 ≤ 3) σ.range {ξ.val}) H₃ _
       (EquivariantMap.subAction (by decide : 1 ≤ 3) (CuspCrossSections.endStabilizer (by decide : 1 ≤ 3) σ.range {ξ.val})))) ''
@@ -223,15 +215,13 @@ private theorem source_closedBall_eight_subset_cusp :
       let e (ξ : D.centers) := normalizedUniversalCoverCuspCylinderMap g hg (-1 / 4) (by norm_num) x₀ hsec i D ξ
       ∀ (ξ : D.centers) (d : Set.Ici (0 : ℝ)), 6 ≤ d.val → ∀ c,
         riemannianClosedBallOf g (e ξ (c,d)) 8 ⊆ pH '' {z | Busemann.busemann ξ.val z < D.level ξ} := by
+  intro gN ĝ hĝ i ρ σ pH r D e ξ d hd c
   let _ : Inhabited M := ⟨x₀⟩
   let _ : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
   let _ : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace H M
   let _ : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
   let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
   let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-  let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr (by norm_num : (-1 / 4 : ℝ) < 0)) g
-  let ĝ := UniversalCover.liftedMetric (I := I) gN
-  let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
   let _ : IsManifold I 1 (UniversalCover M) :=
     IsManifold.of_le (I := I) (M := UniversalCover M) (n := ∞) (by decide)
   let _ : TopologicalSpace.MetrizableSpace (UniversalCover M) := Manifold.metrizableSpace I (UniversalCover M)
@@ -243,8 +233,6 @@ private theorem source_closedBall_eight_subset_cusp :
   let _ : PseudoEMetricSpace (UniversalCover M) :=
     (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
   let _ : CompleteSpace (UniversalCover M) := hĝ.complete
-  dsimp only
-  intro i r D ξ d hd c
   have htail := riemannianClosedBallOf_normalizedUniversalCoverCuspCylinderMap_subset_tail
     g hg (-1 / 4) (by norm_num) x₀ hsec i D ξ c d 1 2 (by norm_num) (by norm_num)
     (by norm_num [Real.sqrt_div] at hd ⊢; exact hd)
@@ -297,15 +285,13 @@ private theorem exists_source_depth_and_scale (T : ℝ) (s : ℕ) :
             riemannianClosedBallOf g x₀ (N + 1) ∧
           ∀ ξ : D.centers, ∀ c,
             riemannianClosedBallOf g (e ξ (c, d)) 9 ⊆ riemannianClosedBallOf g x₀ (N + 1) := by
+  intro gN ĝ hĝ i ρ σ pH r D e
   let _ : Inhabited M := ⟨x₀⟩
   let _ : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
   let _ : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace H M
   let _ : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
   let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
   let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-  let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr (by norm_num : (-1 / 4 : ℝ) < 0)) g
-  let ĝ := UniversalCover.liftedMetric (I := I) gN
-  let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
   let _ : IsManifold I 1 (UniversalCover M) :=
     IsManifold.of_le (I := I) (M := UniversalCover M) (n := ∞) (by decide)
   let _ : TopologicalSpace.MetrizableSpace (UniversalCover M) := Manifold.metrizableSpace I (UniversalCover M)
@@ -317,11 +303,6 @@ private theorem exists_source_depth_and_scale (T : ℝ) (s : ℕ) :
   let _ : PseudoEMetricSpace (UniversalCover M) :=
     (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
   let _ : CompleteSpace (UniversalCover M) := hĝ.complete
-  dsimp only
-  intro i r D
-  let ρ := normalizedUniversalCoverDeckRepresentation g hg (-1 / 4) (by norm_num) x₀ hsec i
-  let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-    (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
   let _ : DiscreteTopology ρ.range :=
     discreteTopology_range_normalizedUniversalCoverDeckRepresentation g hg (-1 / 4) (by norm_num) x₀ hsec i
   have hΓ : IsDiscrete (SetLike.coe σ.range) := by
@@ -331,8 +312,6 @@ private theorem exists_source_depth_and_scale (T : ℝ) (s : ℕ) :
     exact hρ.image (Hyperboloid.projectiveOrthogonalGroupEquiv 2).toHomeomorph.isInducing
   let _ := EquivariantMap.subAction (by decide : 1 ≤ 3) σ.range
   let F := normalizedUniversalCoverProjectiveQuotientHomeomorph g hg (-1 / 4) (by norm_num) x₀ hsec i
-  let pH := normalizedUniversalCoverProjection g hg (-1 / 4) (by norm_num) x₀ hsec i
-  let e (ξ : D.centers) := normalizedUniversalCoverCuspCylinderMap g hg (-1 / 4) (by norm_num) x₀ hsec i D ξ
   let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
   let _ : PseudoMetricSpace M := g.toPseudoMetricSpace
   have hprops := source_cylindricalCore_properties (n := 3) (hn := by decide) (Γ := σ.range) (r := r) (Y := M) D hΓ F x₀
@@ -351,13 +330,12 @@ private theorem exists_source_depth_and_scale (T : ℝ) (s : ℕ) :
   let d : Set.Ici (0 : ℝ) := ⟨max (max T A) (max B 6) + 1, by
     change 0 ≤ max (max T A) (max B 6) + 1
     have h6 := (le_max_right B (6 : ℝ)).trans (le_max_right (max T A) (max B 6))
-    exact (show (0 : ℝ) ≤ 6 by norm_num).trans
-      (h6.trans (le_add_of_nonneg_right zero_le_one))⟩
+    linarith⟩
   have hdT : T ≤ d.val := (le_max_left T A).trans ((le_max_left _ _).trans (le_add_of_nonneg_right (by norm_num)))
   have hdA : A ≤ d.val := (le_max_right T A).trans ((le_max_left _ _).trans (le_add_of_nonneg_right (by norm_num)))
   have hdB : B < d.val := (le_max_left B 6).trans_lt ((le_max_right _ _).trans_lt (lt_add_one _))
   have hd6 : 6 ≤ d.val := (le_max_right B 6).trans ((le_max_right _ _).trans (le_add_of_nonneg_right (by norm_num)))
-  refine ⟨d, lt_of_lt_of_le (by norm_num : (0 : ℝ) < 6) hd6, hdT, ?_, hA d.val hdA, ?_, ?_⟩
+  refine ⟨d, by linarith, hdT, ?_, hA d.val hdA, ?_, ?_⟩
   · exact hB d.val hdB
   · exact fun ξ c => source_closedBall_eight_subset_cusp g hg x₀ hsec i D ξ d hd6 c
   · have hbounded : Bornology.IsBounded (Topology.cylindricalCore (fun ξ => (e ξ : _ → M)) (fun _ => d.val)) :=
@@ -729,7 +707,7 @@ theorem hyperbolic_topological_stability_of_cusp_count_le
   have hp : 1 ≤ n + 1 := Nat.succ_pos n
   have hbaseApprox : PartialDiffeomorph.isMetricApproximationOn Φ
       (riemannianClosedBallOf g o 1) (n + 1) δ g h :=
-    hΦ.mono (riemannianClosedBallOf_mono g o (show (1 : ℝ) ≤ (n : ℝ) + 1 from le_add_of_nonneg_left (Nat.cast_nonneg n))) le_rfl le_rfl
+    hΦ.mono (riemannianClosedBallOf_mono g o (show (1 : ℝ) ≤ (n : ℝ) + 1 by linarith only [Nat.cast_nonneg (α := ℝ) n])) le_rfl le_rfl
   let oTarget : N := Φ o
   let _ : Inhabited N := ⟨oTarget⟩
   let _ : LocallyPathConnectedSpace N := ChartedSpace.locallyPathConnectedSpace E₃ N

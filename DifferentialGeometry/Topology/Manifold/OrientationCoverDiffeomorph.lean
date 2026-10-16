@@ -28,11 +28,13 @@ theorem tangentOrientationCover_two_components_diffeomorph
       (∃ e : Diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) V M ∞,
         ∀ x : V, e x = tangentOrientationProjection hdim x) := by
   let := tangentOrientationChartedSpace (M := M) hdim
-  let : Nonempty (tangentOrientationCover (M := M) hdim) :=
-    ⟨⟨Classical.choice inferInstance, o (Classical.choice inferInstance)⟩⟩
+  let x₀ : M := Classical.choice (inferInstance : Nonempty M)
+  let : Nonempty (tangentOrientationCover (M := M) hdim) := ⟨⟨x₀, o x₀⟩⟩
+  have hcov : IsCoveringMap (tangentOrientationProjection (M := M) hdim) :=
+    tangentOrientationProjection_isCoveringMap hdim
   obtain ⟨K, hK, hne, hne', ⟨e, he⟩, ⟨e', he'⟩⟩ :=
     DifferentialGeometry.Topology.Covering.exists_two_projection_homeomorphs_of_not_connected
-      (tangentOrientationProjection_isCoveringMap hdim)
+      hcov
       (tangentOrientationProjection_isClosedMap hdim) (tangentOrientationDeck hdim)
       (tangentOrientation_fiber_cases hdim)
       (tangentOrientationCover_not_connected_of_compatibleOrientation hdim o ho)
@@ -48,10 +50,10 @@ theorem tangentOrientationCover_two_components_diffeomorph
   · intro x hx
     exact (hK.compl.connectedComponent_subset hx).antisymm (hconn'.subset_connectedComponent hx)
   · exact ⟨coveringProjectionDiffeomorph
-      (tangentOrientationProjection_isCoveringMap hdim).isLocalHomeomorph 𝓘(ℝ, E) U e he,
+      hcov.isLocalHomeomorph 𝓘(ℝ, E) U e he,
       fun x => he x⟩
   · exact ⟨coveringProjectionDiffeomorph
-      (tangentOrientationProjection_isCoveringMap hdim).isLocalHomeomorph 𝓘(ℝ, E) V e' he',
+      hcov.isLocalHomeomorph 𝓘(ℝ, E) V e' he',
       fun x => he' x⟩
 
 omit [ConnectedSpace M] in
@@ -69,6 +71,8 @@ theorem compatibleOrientation_of_component_diffeomorph
     ⟨fun x => (e.symm x : _), continuous_subtype_val.comp e.symm.continuous⟩
   have hs : Function.RightInverse s (tangentOrientationProjection hdim) := fun x =>
     (he (e.symm x)).symm.trans (e.apply_symm_apply x)
-  exact ⟨fun x => (s x).snd, (tangentOrientation_section hdim s hs).2⟩
+  exact ⟨fun x => (s x).snd,
+    DifferentialGeometry.VectorBundle.compatibleOrientation_of_section
+      (tangentBundleCore 𝓘(ℝ, E) M) hdim s hs⟩
 
 end DifferentialGeometry.Topology.Manifold

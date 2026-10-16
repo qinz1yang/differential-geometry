@@ -36,16 +36,18 @@ theorem exists_planar_field_deformation_of_diffeomorph
       Function.support, Function.mulSupport, sub_ne_zero] using hcompact
   obtain ⟨V, hV, hnonzero, hVzero, hVone, hsupp, D, hD, hderiv, hzero, hadd, hinv, hterminal⟩ :=
     DifferentialGeometry.Topology.Manifold.exists_nonvanishing_deformation_with_smooth_flows hW hWne hWcompact
-  refine ⟨V, hV, hnonzero, hVzero, hVone, hsupp, D, hD, hderiv, hzero, hadd, hinv, ?_, hterminal⟩
-  intro z t
-  let R := |t| + 1
-  have hR : 0 < R := by dsimp [R]; positivity
-  have hd (s : ℝ) : HasDerivAt (fun s ↦ D 0 s z) (W (D 0 s z)) s := by
-    simpa only [hVzero] using hderiv 0 (by norm_num) z s
-  have he := DifferentialGeometry.Analysis.ODE.Flow.orbit_unique_smooth (hW.of_le (by norm_num))
-    (a := -R) (b := R) (t₀ := 0) ⟨by linarith, hR⟩ (fun s _ ↦ hd s)
-    (fun s _ ↦ hasDerivAt_pushforward_const_orbit f (1 : ℂ) z s)
-    (by rw [hzero]; simp)
-  exact he ⟨by dsimp [R]; linarith [neg_abs_le t], by dsimp [R]; linarith [le_abs_self t]⟩
+  have horbit : ∀ z t, D 0 t z = f (f.symm z + t • (1 : ℂ)) := by
+    intro z t
+    let R := |t| + 1
+    have hR : 0 < R := by dsimp [R]; positivity
+    have hd (s : ℝ) : HasDerivAt (fun s ↦ D 0 s z) (W (D 0 s z)) s := by
+      simpa only [hVzero] using hderiv 0 (by norm_num) z s
+    have he := DifferentialGeometry.Analysis.ODE.Flow.orbit_unique_smooth (v := W)
+      (f := fun s ↦ D 0 s z) (g := fun s ↦ f (f.symm z + s • (1 : ℂ)))
+      (a := -R) (b := R) (t₀ := 0) (hW.of_le (by norm_num)) ⟨by linarith, hR⟩ (fun s _ ↦ hd s)
+      (fun s _ ↦ hasDerivAt_pushforward_const_orbit f (1 : ℂ) z s)
+      (by rw [hzero]; simp)
+    exact he ⟨by dsimp [R]; linarith [neg_abs_le t], by dsimp [R]; linarith [le_abs_self t]⟩
+  exact ⟨V, hV, hnonzero, hVzero, hVone, hsupp, D, hD, hderiv, hzero, hadd, hinv, horbit, hterminal⟩
 
 end DifferentialGeometry.Geometry.VectorField

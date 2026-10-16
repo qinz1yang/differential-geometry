@@ -41,11 +41,11 @@ theorem exists_derivedNeighborhood_triangle_attachment
   obtain ⟨g, hg, hgs⟩ := exists_isPLHomeomorphOn_derivedNeighborhoodCell_triangle
     K L hK hLK hL hs hcard hsL hproper
   have hset : (fun z : D => g z.val) '' A = g '' (stdSimplexBoundary 2 ×ˢ Icc 0 1) := by
-    apply Subset.antisymm
-    · rintro _ ⟨z, hz, rfl⟩
-      exact ⟨z.val, ⟨hz, z.property.2⟩, rfl⟩
-    · rintro _ ⟨z, hz, rfl⟩
-      exact ⟨⟨z, ⟨hz.1.1, hz.2⟩⟩, hz.1, rfl⟩
+    refine Subset.antisymm (fun _ hx => ?_) (fun _ hx => ?_)
+    · obtain ⟨z, hz, hzx⟩ := hx
+      exact ⟨z.val, ⟨hz, z.property.2⟩, hzx⟩
+    · obtain ⟨z, hz, hzx⟩ := hx
+      exact ⟨⟨z, ⟨hz.1.1, hz.2⟩⟩, hz.1, hzx⟩
   have htrace := hset.trans hgs.image_eq
   exact ⟨hK.isCombinatorialManifoldWithBoundary.derivedNeighborhood L, g, hg, hgs,
     exists_derivedNeighborhoodCell_attachment K L hK.isCombinatorialManifoldWithBoundary

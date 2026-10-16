@@ -52,22 +52,11 @@ private lemma tensor_lambda_pow_mul_exp_le
     have : 0 ≤ lam * t := mul_nonneg hlam ht.le
     linarith
   have hk_real_pos : (0 : ℝ) < (k : ℝ) := by exact_mod_cast hk_pos
-  have h_tk_pos : (0 : ℝ) < t / k := div_pos ht hk_real_pos
   have h_aux : lam * Real.exp (-((t / (k : ℝ)) * lam)) ≤
       (k / t : ℝ) * Real.exp (-1) := by
     set s : ℝ := (t / k : ℝ) * lam with hs_def
-    have hs_nn : 0 ≤ s := mul_nonneg h_tk_pos.le hlam
-    have hs_bound : s * Real.exp (-s) ≤ Real.exp (-1) := by
-      have h1 : s ≤ Real.exp (s - 1) := by
-        have h := Real.add_one_le_exp (s - 1)
-        linarith
-      have hexp_pos : 0 < Real.exp (-s) := Real.exp_pos _
-      have h_mul : s * Real.exp (-s) ≤ Real.exp (s - 1) * Real.exp (-s) :=
-        mul_le_mul_of_nonneg_right h1 hexp_pos.le
-      rw [← Real.exp_add] at h_mul
-      have h_sum : s - 1 + -s = -1 := by ring
-      rw [h_sum] at h_mul
-      exact h_mul
+    have hs_bound : s * Real.exp (-s) ≤ Real.exp (-1) :=
+      Real.mul_exp_neg_le_exp_neg_one s
     have h_lam_eq : lam = (k / t : ℝ) * s := by
       simp only [hs_def]
       have ht_ne : (t : ℝ) ≠ 0 := ht.ne'
@@ -98,9 +87,7 @@ private lemma tensor_lambda_pow_mul_exp_le
     rw [mul_pow, ← Real.exp_nat_mul]
     congr 1
     ring_nf
-  rw [h_lhs_eq] at h_pow_le
-  rw [h_rhs_eq] at h_pow_le
-  exact h_pow_le
+  rwa [h_lhs_eq, h_rhs_eq] at h_pow_le
 
 private lemma tensor_lambda_pow_mul_exp_sq_le
     (k : ℕ) {t : ℝ} (ht : 0 < t) {lam : ℝ} (hlam : 0 ≤ lam) :

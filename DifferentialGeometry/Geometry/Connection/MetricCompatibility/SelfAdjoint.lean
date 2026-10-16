@@ -50,11 +50,6 @@ theorem IsMetricCompatible.selfAdjoint
   let _ : ∀ y, InnerProductSpace ℝ (V y →L[ℝ] V y) := fun y =>
     Bundle.instInnerProductSpaceReal (E := fun y => V y →L[ℝ] V y) y
   let S := selfAdjointSubbundle (I := I) (F := F) (V := V) (n := ∞)
-  let _ := S.totalSpaceTopology
-  let _ := S.fiberBundle
-  let _ := S.vector_bundle
-  let _ := S.contMDiffVectorBundle
-  let _ := S.isContMDiffRiemannianBundle (by simp : (1 : WithTop ℕ∞) ≤ ∞)
   exact (DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen_isMetricCompatible
     cov hcov cov hcov).restrict S
       (DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen_isCovariantlyInvariant_selfAdjoint

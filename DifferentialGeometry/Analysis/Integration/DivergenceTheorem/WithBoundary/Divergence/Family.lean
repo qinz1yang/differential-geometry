@@ -40,7 +40,6 @@ theorem integral_divergence_with_boundary_eq_zero_of_compact_of_interior_support
     (hX_int : tsupport X ⊆ I.interior M) (t : ℝ) :
     ∫ x, divergenceGWithBoundary (I := I) (g_fam t) X x
         ∂(riemannianMeasureFamily (I := I) (M := M) g_fam t) = 0 := by
-  rw [riemannianMeasureFamily_def]
   exact integral_divergence_with_boundary_eq_zero_of_compact_of_interior_support
     (I := I) (g_fam t) X hX_int
 
@@ -52,7 +51,6 @@ theorem integral_divergence_with_boundary_eq_zero_of_hasCompactSupport_of_interi
     (hX_int : tsupport X ⊆ I.interior M) (t : ℝ) :
     ∫ x, divergenceGWithBoundary (I := I) (g_fam t) X x
         ∂(riemannianMeasureFamily (I := I) (M := M) g_fam t) = 0 := by
-  rw [riemannianMeasureFamily_def]
   exact integral_divergence_with_boundary_eq_zero_of_hasCompactSupport_of_interior_support
     (I := I) (g_fam t) X hX hX_int
 
@@ -68,7 +66,6 @@ theorem integral_tangentSectionAction_eq_neg_integral_smul_divergence_with_bound
         ∂(riemannianMeasureFamily (I := I) (M := M) g_fam t) =
       -∫ x, f x * divergenceGWithBoundary (I := I) (g_fam t) X x
         ∂(riemannianMeasureFamily (I := I) (M := M) g_fam t) := by
-  rw [riemannianMeasureFamily_def]
   exact integral_tangentSectionAction_eq_neg_integral_smul_divergence_with_boundary
     (I := I) (g_fam t) hf hf_int X hX hX_int
 
@@ -86,7 +83,6 @@ theorem integral_tangentSectionAction_mul_add_eq_neg_with_boundary_family
         ∂(riemannianMeasureFamily (I := I) (M := M) g_fam t) =
       -∫ x, f x * h x * divergenceGWithBoundary (I := I) (g_fam t) X x
         ∂(riemannianMeasureFamily (I := I) (M := M) g_fam t) := by
-  rw [riemannianMeasureFamily_def]
   exact integral_tangentSectionAction_mul_add_eq_neg_with_boundary
     (I := I) (g_fam t) hf hh hf_int X hX hX_int
 
@@ -102,7 +98,6 @@ theorem integral_inner_grad_eq_neg_integral_smul_laplacian_with_boundary_family
         ∂(riemannianMeasureFamily (I := I) (M := M) g_fam t) =
       -∫ x, f x * ΔGWithBoundary (I := I) (g_fam t) hh hh_int x
         ∂(riemannianMeasureFamily (I := I) (M := M) g_fam t) := by
-  rw [riemannianMeasureFamily_def]
   exact integral_inner_grad_eq_neg_integral_smul_laplacian_with_boundary
     (I := I) (g_fam t) hf hh hf_int hh_int hh_support
 
@@ -116,7 +111,6 @@ theorem integral_smul_laplacian_sub_eq_zero_with_boundary_family
     ∫ x, (f x * ΔGWithBoundary (I := I) (g_fam t) hh hh_int x -
             h x * ΔGWithBoundary (I := I) (g_fam t) hf hf_int x)
         ∂(riemannianMeasureFamily (I := I) (M := M) g_fam t) = 0 := by
-  rw [riemannianMeasureFamily_def]
   exact integral_smul_laplacian_sub_eq_zero_with_boundary
     (I := I) (g_fam t) hf hh hf_int hh_int
 
@@ -133,7 +127,6 @@ theorem stokes_compact_family
       ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
         chartWeightedDivergenceIntegral (I := I) (g_fam t) α X
           ((chartAtlasPOU I M) α) := by
-  rw [riemannianMeasureFamily_def]
   exact stokes_compact (I := I) (g_fam t) X
 
 theorem integral_divergence_with_boundary_eq_boundaryFaceSum_family
@@ -143,7 +136,6 @@ theorem integral_divergence_with_boundary_eq_boundaryFaceSum_family
     ∫ x, divergenceGWithBoundary (I := I) (g_fam t) X x
         ∂(riemannianMeasureFamily (I := I) (M := M) g_fam t) =
       boundaryFaceSum (I := I) (g_fam t) X := by
-  rw [riemannianMeasureFamily_def]
   exact integral_divergence_with_boundary_eq_boundaryFaceSum (I := I) (g_fam t) X
 
 theorem green_first_with_boundary_family
@@ -160,7 +152,6 @@ theorem green_first_with_boundary_family
       boundaryFaceSum (I := I) (g_fam t)
         (smoothSmul (I := I) f hf
           (gradGWithBoundarySection (I := I) (g_fam t) hh hh_int)) := by
-  simp only [riemannianMeasureFamily_def]
   exact green_first_with_boundary (I := I) (g_fam t) hf hh hh_int
 
 theorem green_second_with_boundary_family
@@ -179,7 +170,6 @@ theorem green_second_with_boundary_family
       boundaryFaceSum (I := I) (g_fam t)
         (smoothSmul (I := I) h hh
           (gradGWithBoundarySection (I := I) (g_fam t) hf hf_int)) := by
-  rw [riemannianMeasureFamily_def]
   exact green_second_with_boundary (I := I) (g_fam t) hf hh hf_int hh_int
 
 end StokesGlobal

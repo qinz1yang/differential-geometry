@@ -79,7 +79,7 @@ theorem exists_subdivision_branchSurface_arcs_in_source_charts
   let _ := combinatorialChartedSpace L hL
   intro D BdM B hD c hc J Q C τ ρ sheet hmarked R₀ hR₀fin hR₀L
   let _ : Finite R₀.faces := hR₀fin
-  choose A₀ A₁ U hA₀ hA₁ hA₀C hA₁C hAA ha₀ ha₁ hinj₀ hinj₁ hU haU hUsource hpre
+  choose A₀ A₁ U hA₀ hA₁ hA₀C hA₁C hAA _ _ hinj₀ hinj₁ hU haU hUsource hpre
     hread₀ hread₁ hreadΓ hpos₀ hpos₁ using
       (fun a : J => hD.exists_compact_source_sheets_of_markedCrossingChart
         hmarked.1 hmarked.2.1 (hmarked.2.2 a.1 a.2))

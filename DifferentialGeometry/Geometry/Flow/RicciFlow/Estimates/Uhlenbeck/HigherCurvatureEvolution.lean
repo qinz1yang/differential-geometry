@@ -437,7 +437,10 @@ theorem contractionBoundedBy_curvatureSlotContraction [Fintype Idx] (q : ℕ) :
   rw [abs_mul]
   have habs2 : |(2 : Real)| = 2 := by norm_num
   rw [habs2]
-  nlinarith [hsum]
+  calc
+    2 * |S| ≤ 2 * ((q : Real) * ((Fintype.card Idx : Real) ^ 2 * (p * r))) :=
+      mul_le_mul_of_nonneg_left hsum (by norm_num)
+    _ = (2 * (q : Real) * (Fintype.card Idx : Real) ^ 2) * (p * r) := by ring
 
 theorem abs_curvatureSquarePair_le [Fintype Idx]
     (X Y : SlotArray Idx) (p r : Real)
@@ -461,7 +464,11 @@ theorem abs_curvatureSquarePair_le [Fintype Idx]
         mul_le_mul (hX _) (hY _) (abs_nonneg _) hp
       have h2 : |Y (slotIndexArray a e b f)| * |X (slotIndexArray c e d f)| ≤ r * p :=
         mul_le_mul (hY _) (hX _) (abs_nonneg _) hr
-      nlinarith [h1, h2]
+      calc
+        |X (slotIndexArray a e b f)| * |Y (slotIndexArray c e d f)| +
+            |Y (slotIndexArray a e b f)| * |X (slotIndexArray c e d f)|
+            ≤ p * r + r * p := add_le_add h1 h2
+        _ = 2 * (p * r) := by ring
     · exact le_of_eq (by simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul])
   unfold curvatureSquarePair
   set S : Real := ∑ e : Idx, ∑ f : Idx,
@@ -477,7 +484,12 @@ theorem abs_curvatureSquarePair_le [Fintype Idx]
   rw [abs_mul]
   have habs : |(1 / 2 : Real)| = 1 / 2 := by norm_num
   rw [habs]
-  nlinarith [hsum]
+  calc
+    (1 / 2 : Real) * |S| ≤
+        (1 / 2 : Real) *
+          ((Fintype.card Idx : Real) * ((Fintype.card Idx : Real) * (2 * (p * r)))) :=
+      mul_le_mul_of_nonneg_left hsum (by norm_num)
+    _ = (Fintype.card Idx : Real) ^ 2 * (p * r) := by ring
 
 theorem contractionBoundedBy_curvatureReactionPair [Fintype Idx] :
     contractionBoundedBy (Idx := Idx) curvatureReactionPair
@@ -493,7 +505,12 @@ theorem contractionBoundedBy_curvatureReactionPair [Fintype Idx] :
   have hb3 := abs_le.mp h3
   have hb4 := abs_le.mp h4
   rw [abs_le]
-  constructor <;> nlinarith [hb1.1, hb1.2, hb2.1, hb2.2, hb3.1, hb3.2, hb4.1, hb4.2]
+  have hC : (8 * (Fintype.card Idx : Real) ^ 2) * (p * r) =
+      8 * ((Fintype.card Idx : Real) ^ 2 * (p * r)) := by ring
+  rw [hC]
+  constructor
+  · linarith only [hb1.1, hb2.2, hb3.1, hb4.2]
+  · linarith only [hb1.2, hb2.1, hb3.2, hb4.1]
 
 def contractionBoundConstant (κ : Real) : ℕ → ℕ → Real
   | 0, 0 => 8 * κ

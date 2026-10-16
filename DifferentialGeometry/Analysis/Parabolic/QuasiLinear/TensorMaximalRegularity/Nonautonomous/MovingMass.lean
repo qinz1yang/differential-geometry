@@ -95,11 +95,10 @@ theorem massForce_bound
       (timeOp B hB C hC).le_opNorm _
     _ ≤ (C : ℝ) *
           ‖timeH1.timeDeriv
-            (Ha (I := I) (M := M) (g := g) (r := r) (s := s) a) T (u - v)‖ := by
-      gcongr
-      exact timeOp_norm_le B hB C hC
-    _ ≤ (C : ℝ) * ‖u - v‖ := by
-      exact mul_le_mul_of_nonneg_left
+            (Ha (I := I) (M := M) (g := g) (r := r) (s := s) a) T (u - v)‖ :=
+      mul_le_mul_of_nonneg_right (timeOp_norm_le B hB C hC) (norm_nonneg _)
+    _ ≤ (C : ℝ) * ‖u - v‖ :=
+      mul_le_mul_of_nonneg_left
         (timeH1.norm_deriv_le (u - v)) C.coe_nonneg
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -120,13 +119,12 @@ theorem massDuhamel_diff
   calc
     ‖massDuhamel hT B hB C hC u₀ f u -
         massDuhamel hT B hB C hC u₀ f v‖
-        ≤ 2 * ‖massForce B hB C hC f u - massForce B hB C hC f v‖ := by
-      exact maximalRegularityDuhamelMap_dist_le (I := I) (M := M)
+        ≤ 2 * ‖massForce B hB C hC f u - massForce B hB C hC f v‖ :=
+      maximalRegularityDuhamelMap_dist_le (I := I) (M := M)
         (h_compact := h_compact) (a := a) hT u₀ _ _
-    _ ≤ 2 * ((C : ℝ) * ‖u - v‖) := by
-      gcongr
-      exact massForce_bound B hB C hC f u v
-    _ = (2 * (C : ℝ)) * ‖u - v‖ := by ring
+    _ ≤ 2 * ((C : ℝ) * ‖u - v‖) :=
+      mul_le_mul_of_nonneg_left (massForce_bound B hB C hC f u v) zero_le_two
+    _ = (2 * (C : ℝ)) * ‖u - v‖ := by rw [mul_assoc]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem massDuhamel_contract
@@ -146,8 +144,7 @@ theorem massDuhamel_contract
   · rw [← NNReal.coe_lt_coe]
     simpa using hsmall
   · intro u v
-    rw [dist_eq_norm, dist_eq_norm]
-    simpa only [NNReal.coe_mul, NNReal.coe_ofNat] using
+    simpa only [dist_eq_norm, NNReal.coe_mul, NNReal.coe_ofNat] using
       massDuhamel_diff h_compact hT B hB C hC u₀ f u v
 
 omit [NeZero (Module.finrank ℝ E)] in

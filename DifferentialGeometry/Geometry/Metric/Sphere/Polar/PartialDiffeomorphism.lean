@@ -106,9 +106,11 @@ private theorem polar_norm
     simp only [horth, mul_zero, add_zero, norm_smul, Real.norm_eq_abs,
       hp, hw, mul_one, sq_abs]
     exact Real.cos_sq_add_sin_sq q.1
-  nlinarith [norm_nonneg
-    (spherePolar (p : E)
-      (q.1, ((q.2 : (ℝ ∙ (p : E))ᗮ) : E)))]
+  have hnn : 0 ≤ ‖spherePolar (p : E)
+      (q.1, ((q.2 : (ℝ ∙ (p : E))ᗮ) : E))‖ := norm_nonneg _
+  rcases sq_eq_one_iff.mp hsq with h | h
+  · exact h
+  · linarith
 
 private noncomputable def polarMap
     (p : sphere (0 : E) 1) :
@@ -126,19 +128,17 @@ private theorem polarMap_smooth
   let K : Submodule ℝ E := (ℝ ∙ (p : E))ᗮ
   have hdir :
       ContMDiff (𝓡 n) 𝓘(ℝ, E) ∞
-        (fun w : PolarDir p => ((w : K) : E)) := by
-    exact
-      K.subtypeL.contDiff.contMDiff.comp
-        (contMDiff_coe_sphere (E := K) (n := n))
+        (fun w : PolarDir p => ((w : K) : E)) :=
+    K.subtypeL.contDiff.contMDiff.comp
+      (contMDiff_coe_sphere (E := K) (n := n))
   have hamb :
       ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 n)) 𝓘(ℝ, E) ∞
         (fun q : ℝ × PolarDir p =>
-          spherePolar (p : E) (q.1, ((q.2 : K) : E))) := by
-    exact
-      ((Real.contDiff_cos.contMDiff.comp contMDiff_fst).smul
-        contMDiff_const).add
-      ((Real.contDiff_sin.contMDiff.comp contMDiff_fst).smul
-        (hdir.comp contMDiff_snd))
+          spherePolar (p : E) (q.1, ((q.2 : K) : E))) :=
+    ((Real.contDiff_cos.contMDiff.comp contMDiff_fst).smul
+      contMDiff_const).add
+    ((Real.contDiff_sin.contMDiff.comp contMDiff_fst).smul
+      (hdir.comp contMDiff_snd))
   exact ContMDiff.codRestrict_sphere hamb
     (fun q => mem_sphere_zero_iff_norm.mpr (polar_norm p q))
 
@@ -281,15 +281,9 @@ private theorem polarBack_smooth
         (fun x : V => (spherePolarInv (p : E) (x : E)).1) :=
     (ContinuousLinearMap.fst ℝ ℝ E).contDiff.contMDiff.comp hraw
   have hperp :
-      letI : TopologicalSpace K :=
-        (inferInstance : NormedAddCommGroup K).toMetricSpace.toUniformSpace.toTopologicalSpace
-      letI : ChartedSpace K K := chartedSpaceSelf K
       ContMDiff (𝓡 (n + 1)) 𝓘(ℝ, K) ∞
         (fun x : V => K.orthogonalProjectionOnto
           (spherePolarInv (p : E) (x : E)).2) := by
-    let : TopologicalSpace K :=
-      (inferInstance : NormedAddCommGroup K).toMetricSpace.toUniformSpace.toTopologicalSpace
-    let : ChartedSpace K K := chartedSpaceSelf K
     let L : (ℝ × E) →L[ℝ] (ℝ ∙ (p : E))ᗮ :=
       (ℝ ∙ (p : E))ᗮ.orthogonalProjectionOnto.comp
         (ContinuousLinearMap.snd ℝ ℝ E)
@@ -298,16 +292,12 @@ private theorem polarBack_smooth
       K.orthogonalProjectionOnto
           (spherePolarInv (p : E) (x : E)).2 =
         ((polarBack p x : ℝ × PolarDir p).2 : K) := by
-    have hraw :
-        (spherePolarInv (p : E) (x : E)).2 =
-          (((polarBack p x : ℝ × PolarDir p).2 : K) : E) :=
-      (polarBack_dir p x).symm
-    rw [hraw, K.orthogonalProjectionOnto_mem_subspace_eq_self]
+    rw [← polarBack_dir p x, K.orthogonalProjectionOnto_mem_subspace_eq_self]
   have hdir :
       ContMDiff (𝓡 (n + 1)) (𝓡 n) ∞
         (fun x : V => (polarBack p x : ℝ × PolarDir p).2) := by
-    exact ContMDiff.codRestrict_sphere
-      (by simpa only [hperp_eq] using hperp)
+    exact ContMDiff.codRestrict_sphere (n := n)
+      (hperp.congr fun x => by rw [hperp_eq x])
       (fun x => (polarBack p x : ℝ × PolarDir p).2.2)
   have hpair :
       ContMDiff (𝓡 (n + 1)) (𝓘(ℝ, ℝ).prod (𝓡 n)) ∞

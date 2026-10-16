@@ -104,6 +104,14 @@ private theorem ae_lower_source_of_weak_derivatives
   have hsub : Ω₀ ⊆ Ω := subset_closure.trans hΩ₀Ω
   have hΩ₀c : IsCompact (closure Ω₀) :=
     hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
+  let : IsFiniteMeasure (volume.restrict Ω₀) := by
+    refine ⟨?_⟩
+    rw [Measure.restrict_apply MeasurableSet.univ, univ_inter]
+    exact (measure_mono subset_closure).trans_lt hΩ₀c.measure_lt_top
+  let : IsFiniteMeasure μ := inferInstance
+  let : IsFiniteMeasure ν := inferInstance
+  let : SFinite μ := inferInstance
+  let : SFinite ν := inferInstance
   have hmeasure : ν ≤ (timeMeasure T).prod (volume.restrict Ω) :=
     Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono hsub le_rfl)
   have hU : MemLp U 2 ν := (Lp.memLp U).mono_measure hmeasure
@@ -141,23 +149,23 @@ private theorem ae_lower_source_of_weak_derivatives
         filter_upwards [hwt] with x hx
         rw [hx]
   have hΩ₀s := hΩ₀Ω.trans (subset_closure.trans hΩs)
-  have hρ : MemLp ρ ∞ (μ.prod (volume.restrict Ω₀)) := by
+  have hρ : MemLp ρ ∞ ν := by
     have hb := MetricExtension.densityOnEuclid_family_memLp_top hG isCompact_Icc hreg α
       hΩ₀.measurableSet hΩ₀c (hΩ₀s.trans (image_mono interior_subset)) (volume.prod volume)
     rw [← Measure.prod_restrict] at hb
     exact hb.mono_measure (Measure.prod_mono Measure.restrict_le_self le_rfl)
-  have hB (i) : MemLp (B i) ∞ (μ.prod (volume.restrict Ω₀)) := by
+  have hB (i) : MemLp (B i) ∞ ν := by
     have hb := MetricExtension.chartCoeffOnE_comp_toEuclidean_symm_family_memLp_top X isCompact_Icc
       measurableSet_Icc α (hXcont.mono (prod_mono Subset.rfl (subset_univ _)))
       hΩ₀.measurableSet hΩ₀c (hΩ₀s.trans (image_mono interior_subset)) i (volume.prod volume)
     rw [← Measure.prod_restrict] at hb
     exact hb.mono_measure (Measure.prod_mono Measure.restrict_le_self le_rfl)
-  have hτ : MemLp τ ∞ (μ.prod (volume.restrict Ω₀)) := by
+  have hτ : MemLp τ ∞ ν := by
     have hb := MetricExtension.traceTimeDerivMetric_comp_chartInverse_memLp_top hG isCompact_Icc
       hreg α hΩ₀.measurableSet hΩ₀c (hΩ₀s.trans (image_mono interior_subset)) (volume.prod volume)
     rw [← Measure.prod_restrict] at hb
     exact hb.mono_measure (Measure.prod_mono Measure.restrict_le_self le_rfl)
-  have ha : MemLp (fun p : ℝ × EuStd => a p.1) ∞ (μ.prod (volume.restrict Ω₀)) := by
+  have ha : MemLp (fun p : ℝ × EuStd => a p.1) ∞ ν := by
     have hc := hacont.comp continuousOn_fst (fun _ hp => hp.1 : MapsTo Prod.fst
       (Icc (0 : ℝ) T ×ˢ closure Ω₀) (Icc (0 : ℝ) T))
     have hb := hc.memLp_top_of_subset_isCompact (isCompact_Icc.prod hΩ₀c)
@@ -165,16 +173,16 @@ private theorem ae_lower_source_of_weak_derivatives
       (μ := (volume : Measure ℝ).prod volume)
     rw [← Measure.prod_restrict] at hb
     exact hb.mono_measure (Measure.prod_mono Measure.restrict_le_self le_rfl)
-  have hC (i) : MemLp (C i) ∞ (μ.prod (volume.restrict Ω₀)) := hρ.fun_mul (r := ∞) (hB i)
-  have hC₀ : MemLp C₀ ∞ (μ.prod (volume.restrict Ω₀)) := hρ.fun_mul (r := ∞) ((hτ.const_mul (1 / 2 : ℝ)).sub ha)
+  have hC (i) : MemLp (C i) ∞ ν := hρ.fun_mul (r := ∞) (hB i)
+  have hC₀ : MemLp C₀ ∞ ν := hρ.fun_mul (r := ∞) ((hτ.const_mul (1 / 2 : ℝ)).sub ha)
   have hDC (i) : MemLp (fun p => fderiv ℝ (fun x => C i (p.1, x)) p.2 (EuclideanSpace.single k 1))
-      ∞ (μ.prod (volume.restrict Ω₀)) := by
+      ∞ ν := by
     have hb := MetricExtension.densityOnEuclid_mul_chartCoeffOnE_family_fderiv_memLp_top hG isCompact_Icc
       hreg α X hXsmooth hΩ₀.measurableSet hΩ₀c hΩ₀s i (EuclideanSpace.single k 1) (volume.prod volume)
     rw [← Measure.prod_restrict] at hb
     exact hb.mono_measure (Measure.prod_mono Measure.restrict_le_self le_rfl)
   have hDC₀ : MemLp (fun p => fderiv ℝ (fun x => C₀ (p.1, x)) p.2 (EuclideanSpace.single k 1))
-      ∞ (μ.prod (volume.restrict Ω₀)) := by
+      ∞ ν := by
     have hb := MetricExtension.potentialCoefficient_family_fderiv_memLp_top hG isCompact_Icc
       hreg α hΩ₀.measurableSet hΩ₀c hΩ₀s hacont (EuclideanSpace.single k 1) (volume.prod volume)
     rw [← Measure.prod_restrict] at hb
@@ -196,26 +204,21 @@ private theorem ae_lower_source_of_weak_derivatives
     have hr := hρs.comp (contDiffOn_const.prodMk contDiffOn_id) (fun y hy => ⟨hreg ht, hy⟩)
     have hτt := hτs.comp (contDiffOn_const.prodMk contDiffOn_id) (fun y hy => ⟨hreg ht, hy⟩)
     exact hr.mul (((contDiffOn_const (c := (1 / 2 : ℝ))).mul hτt).sub (contDiffOn_const (c := a t)))
-  have hFlowerFormula : Flower =ᵐ[ν] fun p =>
-      (∑ i, (C i p * H i k p +
-        fderiv ℝ (fun x => C i (p.1, x)) p.2 (EuclideanSpace.single k 1) * V i p)) +
-        (C₀ p * V k p +
-          fderiv ℝ (fun x => C₀ (p.1, x)) p.2 (EuclideanSpace.single k 1) * U p) := by
-    have he := Sobolev.Euclidean.ae_eq_weak_partial_linear_source hΩ₀ (by norm_num) k
-      U₀ W (fun i => H i k) hU₀weak (fun i => hWweak i k) C C₀
-      hC hDC hCs hC₀ hDC₀ hC₀s (Flower := Flower) (by
-        intro φ hφ hφc hφs
-        calc
-          _ = ∫ p, ((∑ i, C i p * V i p) + C₀ p * U p) *
-              fderiv ℝ φ p (0, EuclideanSpace.single k 1) ∂ν := by
-            apply integral_congr_ae
-            filter_upwards [hU₀, ae_all_iff.mpr hW] with p hp hwp
-            simp only [hp, hwp]
-          _ = _ := hFlower φ hφ hφc hφs)
-    filter_upwards [he, hU₀, ae_all_iff.mpr hW] with p hp hup hwp
-    rw [hp]
-    simp only [hup, hwp]
-  exact hFlowerFormula
+  have he := Sobolev.Euclidean.ae_eq_weak_partial_linear_source (μ := μ) (Ω := Ω₀) (p := 2)
+    hΩ₀ (by norm_num) k
+    U₀ W (fun i => H i k) hU₀weak (fun i => hWweak i k) C C₀
+    hC hDC hCs hC₀ hDC₀ hC₀s (Flower := Flower) (by
+      intro φ hφ hφc hφs
+      calc
+        _ = ∫ p, ((∑ i, C i p * V i p) + C₀ p * U p) *
+            fderiv ℝ φ p (0, EuclideanSpace.single k 1) ∂ν := by
+          apply integral_congr_ae
+          filter_upwards [hU₀, ae_all_iff.mpr hW] with p hp hwp
+          simp only [hp, hwp]
+        _ = _ := hFlower φ hφ hφc hφs)
+  filter_upwards [he, hU₀, ae_all_iff.mpr hW] with p hp hup hwp
+  rw [hp]
+  simp only [hup, hwp]
 
 private theorem ae_divergence_source_of_weak_derivatives
     {q : SmoothRiemannianMetric I_hs M}
@@ -252,6 +255,14 @@ private theorem ae_divergence_source_of_weak_derivatives
   have hsub : Ω₀ ⊆ Ω := subset_closure.trans hΩ₀Ω
   have hΩ₀c : IsCompact (closure Ω₀) :=
     hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
+  let : IsFiniteMeasure (volume.restrict Ω₀) := by
+    refine ⟨?_⟩
+    rw [Measure.restrict_apply MeasurableSet.univ, univ_inter]
+    exact (measure_mono subset_closure).trans_lt hΩ₀c.measure_lt_top
+  let : IsFiniteMeasure μ := inferInstance
+  let : IsFiniteMeasure ν := inferInstance
+  let : SFinite μ := inferInstance
+  let : SFinite ν := inferInstance
   have hmeasure : ν ≤ (timeMeasure T).prod (volume.restrict Ω) :=
     Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono hsub le_rfl)
   have hV (i) : MemLp (V i) 2 ν := (Lp.memLp (V i)).mono_measure hmeasure
@@ -287,26 +298,23 @@ private theorem ae_divergence_source_of_weak_derivatives
     have hc := (MetricExtension.weightedInvGramOnEuclid_contDiffOn (G.metric t) α i j).mono
       (hsub.trans (subset_closure.trans (hΩs.trans (image_mono interior_subset))))
     exact (hc.fderiv_of_isOpen hΩ₀ (by simp)).clm_apply contDiffOn_const
-  have hFdivFormula : Fdiv =ᵐ[ν] fun p => ∑ i, ∑ j,
-      (DA i j p * H i j p + fderiv ℝ (fun x => DA i j (p.1, x)) p.2
-        (EuclideanSpace.single j 1) * V i p) := by
-    have he := Sobolev.Euclidean.ae_eq_divergence_of_weak_partials
-      isOpen_univ (Filter.Eventually.of_forall (fun _ => mem_univ _)) (by norm_num)
-      hΩ₀ W H hDA hDDA hDAsmooth hWweak (F := Fdiv) (by
-        intro φ hφ hφc hφs
-        rw [hFdiv φ hφ hφc hφs]
-        congr 1
-        apply Finset.sum_congr rfl
-        intro i _
-        apply Finset.sum_congr rfl
-        intro j _
-        apply integral_congr_ae
-        filter_upwards [hW i] with p hp
-        rw [hp])
-    filter_upwards [he, ae_all_iff.mpr hW] with p hp hwp
-    rw [hp]
-    simp only [hwp]
-  exact hFdivFormula
+  have he := Sobolev.Euclidean.ae_eq_divergence_of_weak_partials
+    isOpen_univ (Filter.Eventually.of_forall (fun _ => mem_univ _)) (Ω := Ω₀) (p := 2) (by norm_num)
+    hΩ₀ W H hDA hDDA hDAsmooth hWweak (F := Fdiv) (by
+      intro φ hφ hφc hφs
+      rw [hFdiv φ hφ hφc hφs]
+      congr 1
+      apply Finset.sum_congr rfl
+      intro i _
+      apply Finset.sum_congr rfl
+      intro j _
+      apply integral_congr_ae
+      filter_upwards [hW i] with p hp
+      rw [hp])
+  filter_upwards [he, ae_all_iff.mpr hW] with p hp hwp
+  rw [hp]
+  simp only [hwp]
+  try rfl
 
 private theorem weak_gradient_source_integral_arithmetic
     {l s b c m e d r f : ℝ}
@@ -470,53 +478,41 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation_with_source_for
     filter_upwards [ae_restrict_of_ae (s := Icc t₀ t₁)
       (ae_restrict_mem measurableSet_Icc : ∀ᵐ t ∂timeMeasure T, t ∈ Icc (0 : ℝ) T)] with t ht
     exact (ae_restrict_mem hΩ₀.measurableSet).mono fun z hz => ⟨ht, hz⟩
-  have hex (k : Fin (Module.finrank ℝ EuN)) : ∃ F : Lp ℝ 2 ν,
-      (F =ᵐ[ν] fun p =>
-        (∑ i, ∑ j,
-          (fderiv ℝ (fun z => A i j (p.1, z)) p.2 (EuclideanSpace.single k 1) * H i j p +
-            fderiv ℝ (fun z => fderiv ℝ (fun y => A i j (p.1, y)) z
-              (EuclideanSpace.single k 1)) p.2 (EuclideanSpace.single j 1) * V i p)) +
-          (∑ i, (fderiv ℝ (fun z => C i (p.1, z)) p.2 (EuclideanSpace.single k 1) * V i p +
-            C i p * H i k p)) +
-          (fderiv ℝ (fun z => C₀ (p.1, z)) p.2 (EuclideanSpace.single k 1) -
-            fderiv ℝ (fun y => fderiv ℝ ρ y (0, EuclideanSpace.single k 1)) p (1, 0)) * U p +
-          C₀ p * V k p - fderiv ℝ ρ p (0, EuclideanSpace.single k 1) * R p) ∧
-      ∀ (φ : ℝ × EuStd → ℝ), ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
-        tsupport φ ⊆ Ioo t₀ t₁ ×ˢ Ω₀ →
-        (∫ p, ρ p * V k p * fderiv ℝ φ p (1, 0) ∂ν) =
-          (∑ i, ∑ j, ∫ p, A i j p * H k i p *
-            fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) - ∫ p, F p * φ p ∂ν := by
-    obtain ⟨Fdiv, hFdiv⟩ := hu.exists_lp_divergence_coefficient_fderiv_localWeakPartial
-      (q := q) (G := G) (u := u) hXcont hacont α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω k
-    obtain ⟨Flower, hFlower⟩ := hu.exists_lp_weakPartial_localLowerSource
-      (q := q) (G := G) (u := u) hXcont hacont α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω k
-    have hFdivFormula := ae_divergence_source_of_weak_derivatives
-      (q := q) (G := G) (u := u) (hG := hG) (hreg := hreg)
-      α hΩ hΩc hΩs hΩ₀ hΩ₀Ω H hH k Fdiv hFdiv
-    have hFlowerFormula := ae_lower_source_of_weak_derivatives
-      (q := q) (G := G) (u := u) (hG := hG) (hreg := hreg) hXcont hacont α hΩ hΩc hΩs
-      hXsmooth hΩ₀ hΩ₀Ω H hH k Flower hFlower
-    let Dρ := fun p => fderiv ℝ ρ p (0, EuclideanSpace.single k 1)
-    let DDρ := fun p => fderiv ℝ Dρ p (1, 0)
-    have hDρc : ContDiffOn ℝ (⊤ : ℕ∞) Dρ (D.regular ×ˢ Ω) :=
-      (hρall.fderiv_of_isOpen (D.regular_isOpen.prod hΩ) (by simp)).clm_apply contDiffOn_const
-    have hDDρc : ContDiffOn ℝ (⊤ : ℕ∞) DDρ (D.regular ×ˢ Ω) :=
-      (hDρc.fderiv_of_isOpen (D.regular_isOpen.prod hΩ) (by simp)).clm_apply contDiffOn_const
-    have hDρ : MemLp Dρ ∞ ν := hlift Dρ hDρc.continuousOn
-    have hDDρ : MemLp DDρ ∞ ν := hlift DDρ hDDρc.continuousOn
-    let corr := fun p => Dρ p * R p + DDρ p * U p
-    have hCorr : MemLp corr 2 ν := (hDρ.fun_mul (r := 2) (Lp.memLp R)).add (hDDρ.fun_mul (r := 2) hU)
-    let f := fun p => Fdiv p + Flower p - corr p
-    have hf : MemLp f 2 ν := ((Lp.memLp Fdiv).add (Lp.memLp Flower)).sub hCorr
-    refine ⟨hf.toLp f, ?_, ?_⟩
-    · exact ae_source_formula_toLp k Fdiv Flower hf hFdivFormula hFlowerFormula
-    intro φ hφ hφc hφs
+  choose Fdiv hFdiv using fun k => hu.exists_lp_divergence_coefficient_fderiv_localWeakPartial
+    (q := q) (G := G) (u := u) hXcont hacont α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω k
+  choose Flower hFlower using fun k => hu.exists_lp_weakPartial_localLowerSource
+    (q := q) (G := G) (u := u) hXcont hacont α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω k
+  have hFdivFormula (k) := ae_divergence_source_of_weak_derivatives
+    (q := q) (G := G) (u := u) (hG := hG) (hreg := hreg)
+    α hΩ hΩc hΩs hΩ₀ hΩ₀Ω H hH k (Fdiv k) (hFdiv k)
+  have hFlowerFormula (k) := ae_lower_source_of_weak_derivatives
+    (q := q) (G := G) (u := u) (hG := hG) (hreg := hreg) hXcont hacont α hΩ hΩc hΩs
+    hXsmooth hΩ₀ hΩ₀Ω H hH k (Flower k) (hFlower k)
+  let Dρ : Fin (Module.finrank ℝ EuN) → ℝ × EuStd → ℝ :=
+    fun k p => fderiv ℝ ρ p (0, EuclideanSpace.single k 1)
+  let DDρ : Fin (Module.finrank ℝ EuN) → ℝ × EuStd → ℝ := fun k p => fderiv ℝ (Dρ k) p (1, 0)
+  have hDρc (k) : ContDiffOn ℝ (⊤ : ℕ∞) (Dρ k) (D.regular ×ˢ Ω) :=
+    (hρall.fderiv_of_isOpen (D.regular_isOpen.prod hΩ) (by simp)).clm_apply contDiffOn_const
+  have hDDρc (k) : ContDiffOn ℝ (⊤ : ℕ∞) (DDρ k) (D.regular ×ˢ Ω) :=
+    ((hDρc k).fderiv_of_isOpen (D.regular_isOpen.prod hΩ) (by simp)).clm_apply contDiffOn_const
+  have hDρ (k) : MemLp (Dρ k) ∞ ν := hlift _ (hDρc k).continuousOn
+  have hDDρ (k) : MemLp (DDρ k) ∞ ν := hlift _ (hDDρc k).continuousOn
+  let corr : Fin (Module.finrank ℝ EuN) → ℝ × EuStd → ℝ :=
+    fun k p => Dρ k p * R p + DDρ k p * U p
+  have hCorr (k) : MemLp (corr k) 2 ν :=
+    ((hDρ k).fun_mul (r := 2) (Lp.memLp R)).add ((hDDρ k).fun_mul (r := 2) hU)
+  let f : Fin (Module.finrank ℝ EuN) → ℝ × EuStd → ℝ := fun k p => Fdiv k p + Flower k p - corr k p
+  have hf (k) : MemLp (f k) 2 ν := ((Lp.memLp (Fdiv k)).add (Lp.memLp (Flower k))).sub (hCorr k)
+  refine ⟨R, H, fun k => (hf k).toLp (f k), hR, hH, hHsym, ?_, ?_⟩
+  · intro k
+    exact ae_source_formula_toLp k (Fdiv k) (Flower k) (hf k) (hFdivFormula k) (hFlowerFormula k)
+  · intro k φ hφ hφc hφs
     have hφu := hφs.trans (Set.prod_mono (subset_univ _) Subset.rfl)
     have hb := hcomm k φ hφ hφc hφs
-    have hlower := hFlower φ hφ hφc hφu
-    have hdiv := hFdiv φ hφ hφc hφu
+    have hlower := hFlower k φ hφ hφc hφu
+    have hdiv := hFdiv k φ hφ hφc hφu
     have hdiv' : (∑ i, ∑ j, ∫ p, fderiv ℝ (A i j) p (0, EuclideanSpace.single k 1) * V i p *
-        fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) = -(∫ p, Fdiv p * φ p ∂ν) := by
+        fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) = -(∫ p, Fdiv k p * φ p ∂ν) := by
       rw [hdiv, neg_neg]
       apply Finset.sum_congr rfl
       intro i hi
@@ -539,10 +535,8 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation_with_source_for
     exact weak_gradient_source_integral_of_memLp A
       (fun i j p => fderiv ℝ (A i j) p (0, EuclideanSpace.single k 1))
       (fun i p => H k i p) (fun i p => V i p)
-      (fun j p => fderiv ℝ φ p (0, EuclideanSpace.single j 1)) φ corr Fdiv Flower
-      hAmem hDAmem (fun i => Lp.memLp (H k i)) hV hdmem hφLp hCorr hf hb hdiv' hlower
-  choose F hFormula hF using hex
-  exact ⟨R, H, F, hR, hH, hHsym, hFormula, hF⟩
+      (fun j p => fderiv ℝ φ p (0, EuclideanSpace.single j 1)) φ (corr k) (Fdiv k) (Flower k)
+      hAmem hDAmem (fun i => Lp.memLp (H k i)) hV hdmem hφLp (hCorr k) (hf k) hb hdiv' hlower
 
 theorem IsWeakEvolutionSolution.weak_gradient_source_eq
     {q : SmoothRiemannianMetric I_hs M}
@@ -616,10 +610,20 @@ theorem IsWeakEvolutionSolution.weak_gradient_source_eq
             fderiv ℝ (fun y => fderiv ℝ ρ y (0, EuclideanSpace.single k 1)) p (1, 0)) * U p +
           C₀ p * V k p - fderiv ℝ ρ p (0, EuclideanSpace.single k 1) * R p := by
   intro μ ν ρ A U V B τ C C₀ R H k F hR hH hF
+  have hΩ₀c : IsCompact (closure Ω₀) :=
+    hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
+  let : IsFiniteMeasure (volume.restrict Ω₀) := by
+    refine ⟨?_⟩
+    rw [Measure.restrict_apply MeasurableSet.univ, univ_inter]
+    exact (measure_mono subset_closure).trans_lt hΩ₀c.measure_lt_top
+  let : IsFiniteMeasure μ := inferInstance
+  let : IsFiniteMeasure ν := inferInstance
+  let : SFinite μ := inferInstance
+  let : SFinite ν := inferInstance
   obtain ⟨R', H', F', hR', hH', _, hformula, hF'⟩ :=
     hu.exists_lp_weak_gradient_equation_with_source_formula hXcont hacont α hΩ hΩc hΩs
       hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω
-  have hReq : R = R' := lp_eq_of_weak_time_deriv_integral hΩ₀ (by norm_num) hR hR'
+  have hReq : R = R' := lp_eq_of_weak_time_deriv_integral (p := 2) hΩ₀ (by norm_num) hR hR'
   have hHeq (i j) : H i j = H' i j := by
     apply Lp.ext_curry
     filter_upwards [hH i j, hH' i j,
@@ -629,7 +633,7 @@ theorem IsWeakEvolutionSolution.weak_gradient_source_eq
       (hm.locallyIntegrable (by norm_num)) (hm'.locallyIntegrable (by norm_num))
   have hFeq : F = F' k := by
     apply Sobolev.lp_eq_of_integral_contDiff_mul_eq_on (isOpen_Ioo.prod hΩ₀)
-      (ae_mem_interior_time_prod hΩ₀.measurableSet) (by norm_num)
+      (ae_mem_interior_time_prod hΩ₀.measurableSet) (p := 2) (by norm_num)
     intro φ hφ hφc hφs
     have h := hF φ hφ hφc hφs
     simp only [hHeq] at h

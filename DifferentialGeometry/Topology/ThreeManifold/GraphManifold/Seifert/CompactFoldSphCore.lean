@@ -71,18 +71,22 @@ theorem combo_mem_Icc_sph {τ x y : ℝ} (h0 : 0 ≤ τ) (h1 : τ ≤ 1)
   have b := mul_nonneg h0 hy.1
   have c := mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 hx.2)
   have d := mul_nonneg h0 (sub_nonneg.2 hy.2)
-  constructor <;> nlinarith
+  constructor
+  · exact add_nonneg a b
+  · linarith only [c, d]
 
 theorem combo_mem_Icc_sph' {τ x y : ℝ} (h0 : 0 ≤ τ) (h1 : τ ≤ 1)
     (hx : 0 ≤ x ∧ x ≤ Real.pi) (hy : 0 ≤ y ∧ y ≤ Real.pi) :
     0 ≤ τ * x + (1 - τ) * y ∧ τ * x + (1 - τ) * y ≤ Real.pi := by
-  have e := combo_mem_Icc_sph (τ := 1 - τ) (by linarith) (by linarith) hx hy
+  have e := combo_mem_Icc_sph (τ := 1 - τ) (by linarith only [h0, h1])
+    (by linarith only [h0, h1]) hx hy
   rwa [sub_sub_cancel] at e
 
 theorem combo_mem_Ioo_sph' {τ x y : ℝ} (h0 : 0 ≤ τ) (h1 : τ ≤ 1)
     (hx : 0 < x ∧ x < Real.pi) (hy : 0 < y ∧ y < Real.pi) :
     0 < τ * x + (1 - τ) * y ∧ τ * x + (1 - τ) * y < Real.pi := by
-  have e := angle_open_combo (τ := 1 - τ) (by linarith) (by linarith) hx hy
+  have e := angle_open_combo (τ := 1 - τ) (by linarith only [h0, h1])
+    (by linarith only [h0, h1]) hx hy
   rwa [sub_sub_cancel] at e
 
 theorem im_polar_nonneg_sph {c S Θ : ℝ} (hS : 0 ≤ S) (hΘ : 0 ≤ Θ ∧ Θ ≤ Real.pi) :
@@ -105,33 +109,36 @@ theorem norm_polar_le_sph (c : ℝ) {S : ℝ} (Θ : ℝ) (hS : 0 ≤ S) :
 
 theorem mul_mem_Icc_sph {p : ℕ} {θ ψ : ℝ} (hθ : θ * p = Real.pi) (h0 : 0 ≤ ψ) (h1 : ψ ≤ θ) :
     0 ≤ (p : ℝ) * ψ ∧ (p : ℝ) * ψ ≤ Real.pi := by
-  refine ⟨by positivity, ?_⟩
+  refine ⟨mul_nonneg (Nat.cast_nonneg p) h0, ?_⟩
   rw [← hθ, mul_comm θ]
   exact mul_le_mul_of_nonneg_left h1 (Nat.cast_nonneg p)
 
 theorem mul_mem_Ioo_sph {p : ℕ} (hp : 1 ≤ p) {θ ψ : ℝ} (hθ : θ * p = Real.pi) (h0 : 0 < ψ)
     (h1 : ψ < θ) : 0 < (p : ℝ) * ψ ∧ (p : ℝ) * ψ < Real.pi := by
   have hp' : (0 : ℝ) < p := by exact_mod_cast hp
-  refine ⟨by positivity, ?_⟩
+  refine ⟨mul_pos hp' h0, ?_⟩
   rw [← hθ, mul_comm θ]
   exact mul_lt_mul_of_pos_left h1 hp'
 
 theorem re_add_nonneg_sph {w : ℂ} {S : ℝ} (h : ‖w‖ = S) : 0 ≤ S + w.re ∧ 0 ≤ S - w.re := by
-  have := Complex.abs_re_le_norm w
-  rw [h] at this
-  constructor <;> linarith [le_abs_self w.re, neg_abs_le w.re]
+  have habs := Complex.abs_re_le_norm w
+  rw [h] at habs
+  constructor <;> linarith only [habs, le_abs_self w.re, neg_abs_le w.re]
 
 theorem re_add_pos_sph {w : ℂ} {S : ℝ} (h : ‖w‖ = S) (hJ : w.im ≠ 0) :
     0 < S + w.re ∧ 0 < S - w.re := by
-  have := Complex.abs_re_lt_norm.2 hJ
-  rw [h] at this
-  constructor <;> linarith [le_abs_self w.re, neg_abs_le w.re]
+  have habs := Complex.abs_re_lt_norm.2 hJ
+  rw [h] at habs
+  constructor <;> linarith only [habs, le_abs_self w.re, neg_abs_le w.re]
 
 theorem sphCanonF_lt_one {τ x : ℝ} (hτ0 : 0 < τ) (hx0 : 0 ≤ x) (hx : x ≤ 1) :
     sphCanonF τ x < 1 := by
-  have hd : 0 < 1 + x * τ := by nlinarith
+  have hd : 0 < 1 + x * τ := by
+    have h := mul_nonneg hx0 hτ0.le
+    linarith only [h]
   rw [sphCanonF, div_lt_one hd]
-  nlinarith
+  have h1 : 0 ≤ x * τ := mul_nonneg hx0 hτ0.le
+  linarith only [hx, h1, hτ0]
 
 theorem sphInnerRadial_lt_two {p : ℕ} {a b τ x : ℝ} (hτ0 : 0 < τ) (hx0 : 0 ≤ x) (hx : x ≤ 1) :
     sphInnerRadial p a b τ x < 2 := by
@@ -139,13 +146,13 @@ theorem sphInnerRadial_lt_two {p : ℕ} {a b τ x : ℝ} (hτ0 : 0 < τ) (hx0 : 
   have hs1 := coneStep_le_one a b x
   have hF := sphCanonF_lt_one hτ0 hx0 hx
   have hxp : x ^ p ≤ 1 := pow_le_one₀ hx0 hx
-  have hA : 0 < 2 - x ^ p / 2 := by linarith
+  have hA : 0 < 2 - x ^ p / 2 := by linarith only [hxp]
   have hB : 0 < 2 - (3 / 2 + compactProfileSlope * sphCanonF τ x) := by
     unfold compactProfileSlope
-    linarith
+    linarith only [hF]
   have := convex_comb_pos hs0 hs1 hA hB
   unfold sphInnerRadial
-  nlinarith
+  linarith only [this]
 
 theorem sphOuterRadial_lt_sph {p : ℕ} {a b τ x : ℝ} (hτ0 : 0 ≤ τ) (hτ1 : τ < 1) (hx : 0 < x) :
     sphOuterRadial p a b τ x < 7 / 2 := by
@@ -153,14 +160,14 @@ theorem sphOuterRadial_lt_sph {p : ℕ} {a b τ x : ℝ} (hτ0 : 0 ≤ τ) (hτ1
   have hs1 := coneStep_le_one a b x
   have hF := sphCanonF_ge hτ0 hτ1 hx.le
   have hA : 0 < 7 / 2 - (7 / 2 - x ^ p / 2) := by
-    have : 0 < x ^ p := by positivity
-    linarith
+    have h : 0 < x ^ p := pow_pos hx p
+    linarith only [h]
   have hB : 0 < 7 / 2 - (3 - compactProfileSlope * sphCanonF τ x) := by
     unfold compactProfileSlope
-    linarith
+    linarith only [hF]
   have := convex_comb_pos hs0 hs1 hA hB
   unfold sphOuterRadial
-  nlinarith
+  linarith only [this]
 
 theorem re_sphMoeb_real_sph (s : ℝ) {w : ℂ} (h0 : 1 + (s : ℂ) * w ≠ 0) :
     (sphMoeb s w).re * Complex.normSq (1 + s * w) = w.re + s * ‖w‖ ^ 2 - s - s ^ 2 * w.re := by
@@ -232,9 +239,9 @@ theorem im_segment_sph (a b : ℂ) (s : ℝ) :
 omit σ in
 theorem segment_nonneg_sph {s x y : ℝ} (h0 : 0 ≤ s) (h1 : s ≤ 1) (hx : 0 ≤ x) (hy : 0 ≤ y) :
     0 ≤ (1 - s) * x + s * y := by
-  have := mul_nonneg (sub_nonneg.2 h1) hx
-  have := mul_nonneg h0 hy
-  linarith
+  have ha := mul_nonneg (sub_nonneg.2 h1) hx
+  have hb := mul_nonneg h0 hy
+  exact add_nonneg ha hb
 
 theorem segment_mem_sphChartRegion (ht : 0 ≤ σ.sphTOneTwo) {a b : ℂ}
     (ha : a ∈ σ.sphChartRegion) (hb : b ∈ σ.sphChartRegion) {s : ℝ} (h0 : 0 ≤ s) (h1 : s ≤ 1) :
@@ -245,11 +252,11 @@ theorem segment_mem_sphChartRegion (ht : 0 ≤ σ.sphTOneTwo) {a b : ℂ}
   · rw [sphChartSideZero_segment]
     exact segment_nonneg_sph h0 h1 ha.2.1 hb.2.1
   · rw [sphChartSideOne_segment]
-    have := segment_nonneg_sph h0 h1 ha.2.2 hb.2.2
+    have hseg := segment_nonneg_sph h0 h1 ha.2.2 hb.2.2
     have hk : 0 ≤ Real.sin σ.θ₁ * σ.sphTOneTwo * (s * (1 - s)) * ‖b - a‖ ^ 2 :=
       mul_nonneg (mul_nonneg (mul_nonneg σ.sin_θ₁_pos_sph.le ht)
         (mul_nonneg h0 (sub_nonneg.2 h1))) (sq_nonneg _)
-    linarith
+    linarith only [hseg, hk]
 
 theorem im_outerGerm_eq_sph {z : ℂ} (hψ : 0 < ‖z‖ + z.re) :
     (compactOuterGerm σ.p₃ z).im = (7 / 2 - ‖z‖ ^ σ.p₃ / 2) * Real.sin (σ.p₃ * discAngle z) := by
@@ -288,7 +295,8 @@ theorem sector_rotOne_pos_sph {z : ℂ} (hz : z ∈ σ.triangle) (hpos : ∀ i, 
   have hv2' : 1 + conj σ.vertexTwo * z ≠ 0 := by rw [conj_vertexTwo_sph]; exact hv2
   constructor
   · have e := wallSide_one_eq_rotOne_sph hs z
-    have : 0 < σ.wallSide 1 z * (1 + σ.sphTOneThree ^ 2) := mul_pos (hpos 1) (by positivity)
+    have : 0 < σ.wallSide 1 z * (1 + σ.sphTOneThree ^ 2) :=
+      mul_pos (hpos 1) (add_pos_of_pos_of_nonneg one_pos (sq_nonneg _))
     rw [e] at this
     exact (mul_pos_iff_of_pos_right (Complex.normSq_pos.2 hv1)).1 this
   · have e := wallSide_two_eq_rotOne_sph hs hv1 hv2'
@@ -313,7 +321,8 @@ theorem sector_rotTwo_pos_sph {z : ℂ} (hz : z ∈ σ.triangle) (hpos : ∀ i, 
     exact (mul_pos_iff_of_pos_right hN).1 this
   · have e := wallSide_zero_eq_rotTwo_sph hs z
     rw [im_exp_mul_conj_eq_neg_sph] at e
-    have : 0 < σ.wallSide 0 z * (1 + σ.sphTTwoThree ^ 2) := mul_pos (hpos 0) (by positivity)
+    have : 0 < σ.wallSide 0 z * (1 + σ.sphTTwoThree ^ 2) :=
+      mul_pos (hpos 0) (add_pos_of_pos_of_nonneg one_pos (sq_nonneg _))
     rw [e] at this
     exact (mul_pos_iff_of_pos_right hN).1 this
 
@@ -360,8 +369,8 @@ theorem norm_apex_le_sph {c : ℂ} (hc : ‖c‖ = 3 / 2) {w : ℂ} (hw : ‖w�
   calc ‖c + w ^ p / 2‖ ≤ ‖c‖ + ‖w ^ p / 2‖ := norm_add_le _ _
     _ ≤ 2 := by
       rw [hc, norm_div, norm_pow, Complex.norm_two]
-      have := pow_le_one₀ (norm_nonneg w) hw (n := p)
-      linarith
+      have hw1 := pow_le_one₀ (norm_nonneg w) hw (n := p)
+      linarith only [hw1]
 
 omit hs in
 theorem im_apex_eq_sph (c : ℝ) {w : ℂ} (hψ : 0 < ‖w‖ + w.re) (p : ℕ) :
@@ -387,7 +396,8 @@ theorem sphApexOne_bounds {z : ℂ} (hz : z ∈ σ.triangle) :
   rw [sphApexOne, show (3 / 2 : ℂ) = ((3 / 2 : ℝ) : ℂ) by push_cast; ring,
     im_apex_eq_sph _ hψ]
   have hb := mul_mem_Icc_sph σ.θ₁_mul_sph d0 d1
-  exact mul_nonneg (by positivity) (Real.sin_nonneg_of_nonneg_of_le_pi hb.1 hb.2)
+  exact mul_nonneg (div_nonneg (pow_nonneg (norm_nonneg _) _) two_pos.le)
+    (Real.sin_nonneg_of_nonneg_of_le_pi hb.1 hb.2)
 
 theorem im_sphApexOne_pos {z : ℂ} (hz : z ∈ σ.triangle) (hpos : ∀ i, 0 < σ.wallSide i z) :
     0 < (σ.sphApexOne z).im := by
@@ -398,7 +408,8 @@ theorem im_sphApexOne_pos {z : ℂ} (hz : z ∈ σ.triangle) (hpos : ∀ i, 0 < 
     im_apex_eq_sph _ hψ]
   have hb := mul_mem_Ioo_sph (by have := σ.two_le_p₁; omega) σ.θ₁_mul_sph d0 d1
   have : 0 < ‖σ.rotOne z‖ := norm_pos_iff.2 hne
-  exact mul_pos (by positivity) (Real.sin_pos_of_pos_of_lt_pi hb.1 hb.2)
+  exact mul_pos (div_pos (pow_pos this _) two_pos)
+    (Real.sin_pos_of_pos_of_lt_pi hb.1 hb.2)
 
 theorem sphApexTwo_bounds {z : ℂ} (hz : z ∈ σ.triangle) :
     0 ≤ (σ.sphApexTwo z).im ∧ ‖σ.sphApexTwo z‖ ≤ 2 := by
@@ -412,7 +423,8 @@ theorem sphApexTwo_bounds {z : ℂ} (hz : z ∈ σ.triangle) :
   rw [sphApexTwo, show (-(3 / 2) : ℂ) = ((-(3 / 2) : ℝ) : ℂ) by push_cast; ring,
     im_apex_eq_sph _ hψ]
   have hb := mul_mem_Icc_sph σ.θ₂_mul_sph d0 d1
-  exact mul_nonneg (by positivity) (Real.sin_nonneg_of_nonneg_of_le_pi hb.1 hb.2)
+  exact mul_nonneg (div_nonneg (pow_nonneg (norm_nonneg _) _) two_pos.le)
+    (Real.sin_nonneg_of_nonneg_of_le_pi hb.1 hb.2)
 
 theorem im_sphApexTwo_pos {z : ℂ} (hz : z ∈ σ.triangle) (hpos : ∀ i, 0 < σ.wallSide i z) :
     0 < (σ.sphApexTwo z).im := by
@@ -423,7 +435,8 @@ theorem im_sphApexTwo_pos {z : ℂ} (hz : z ∈ σ.triangle) (hpos : ∀ i, 0 < 
     im_apex_eq_sph _ hψ]
   have hb := mul_mem_Ioo_sph (by have := σ.two_le_p₂; omega) σ.θ₂_mul_sph d0 d1
   have : 0 < ‖σ.rotTwo z‖ := norm_pos_iff.2 hne
-  exact mul_pos (by positivity) (Real.sin_pos_of_pos_of_lt_pi hb.1 hb.2)
+  exact mul_pos (div_pos (pow_pos this _) two_pos)
+    (Real.sin_pos_of_pos_of_lt_pi hb.1 hb.2)
 
 theorem outerGerm_bounds_sph {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) :
     0 ≤ (compactOuterGerm σ.p₃ z).im ∧ ‖compactOuterGerm σ.p₃ z‖ < 7 / 2 := by
@@ -435,9 +448,9 @@ theorem outerGerm_bounds_sph {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) :
   have hb := mul_mem_Icc_sph σ.θ₃_mul_sph d0 d1
   refine ⟨?_, ?_⟩
   · rw [im_outerGerm_eq_sph hψ]
-    exact mul_nonneg (by linarith) (Real.sin_nonneg_of_nonneg_of_le_pi hb.1 hb.2)
-  · rw [norm_compactOuterGerm h0 (by linarith)]
-    linarith
+    exact mul_nonneg (by linarith only [hp1]) (Real.sin_nonneg_of_nonneg_of_le_pi hb.1 hb.2)
+  · rw [norm_compactOuterGerm h0 (by linarith only [hp1])]
+    linarith only [hp0]
 
 theorem im_outerGerm_pos_sph {z : ℂ} (hz : z ∈ σ.triangle) (hpos : ∀ i, 0 < σ.wallSide i z) :
     0 < (compactOuterGerm σ.p₃ z).im := by
@@ -447,21 +460,22 @@ theorem im_outerGerm_pos_sph {z : ℂ} (hz : z ∈ σ.triangle) (hpos : ∀ i, 0
   have hp1 : ‖z‖ ^ σ.p₃ ≤ 1 := pow_le_one₀ (norm_nonneg z) hn
   have hb := mul_mem_Ioo_sph (by have := σ.two_le_p₃; omega) σ.θ₃_mul_sph d0 d1
   rw [im_outerGerm_eq_sph hψ]
-  exact mul_pos (by linarith) (Real.sin_pos_of_pos_of_lt_pi hb.1 hb.2)
+  exact mul_pos (by linarith only [hp1]) (Real.sin_pos_of_pos_of_lt_pi hb.1 hb.2)
 
 theorem im_sphBridgeOne_nonneg {z : ℂ} (hz : z ∈ σ.triangle) : 0 ≤ (σ.sphBridgeOne z).im := by
   rw [sphBridgeOne, twoCircle_im]
   exact div_nonneg (mul_nonneg ((mem_triangle_iff_sph hs).1 hz).2.1 (Real.sqrt_nonneg _))
-    (by positivity)
+    (mul_nonneg two_pos.le (abs_nonneg _))
 
 theorem im_sphBridgeZero_nonneg {z : ℂ} (hz : z ∈ σ.triangle) : 0 ≤ (σ.sphBridgeZero z).im := by
   rw [sphBridgeZero, twoCircle_im]
   exact div_nonneg (mul_nonneg ((mem_triangle_iff_sph hs).1 hz).1 (Real.sqrt_nonneg _))
-    (by positivity)
+    (mul_nonneg two_pos.le (abs_nonneg _))
 
 theorem im_sphBridgeTwo_nonneg {z : ℂ} (hz : z ∈ σ.triangle) : 0 ≤ (σ.sphBridgeTwo z).im := by
   rw [sphBridgeTwo, twoCircle_im]
-  exact div_nonneg (mul_nonneg (sector_two_sph hs hz).1 (Real.sqrt_nonneg _)) (by positivity)
+  exact div_nonneg (mul_nonneg (sector_two_sph hs hz).1 (Real.sqrt_nonneg _))
+    (mul_nonneg two_pos.le (abs_nonneg _))
 
 theorem sphAngleCornerOne_mem_Icc (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
     (h1 : z ≠ σ.vertexOne) (h2 : z ≠ σ.vertexTwo) :
@@ -546,7 +560,7 @@ theorem sphAngleCornerThree_mem_Icc (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.tr
     (sector_three_sph hs hz)
   have hb := mul_mem_Icc_sph σ.θ₃_mul_sph d0 d1
   have hb' : 0 ≤ Real.pi - σ.p₃ * discAngle z ∧ Real.pi - σ.p₃ * discAngle z ≤ Real.pi :=
-    ⟨by linarith, by linarith⟩
+    ⟨by linarith only [hb.2], by linarith only [hb.1]⟩
   have r0 := re_add_nonneg_sph (norm_sphBridgeZero hs (mem_sphDomZero hs hz h0 h2)).1
   have r1 := re_add_nonneg_sph (norm_sphBridgeOne hs (mem_sphDomOne hs hz h0 h1)).1
   have a0 := negHalfArg_mem_Icc_sph r0.2 (im_sphBridgeZero_nonneg hs hz)
@@ -563,7 +577,7 @@ theorem sphAngleCornerThree_mem_Ioo (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.tr
     (sector_three_pos_sph hpos)
   have hb := mul_mem_Ioo_sph (by have := σ.two_le_p₃; omega) σ.θ₃_mul_sph d0 d1
   have hb' : 0 < Real.pi - σ.p₃ * discAngle z ∧ Real.pi - σ.p₃ * discAngle z < Real.pi :=
-    ⟨by linarith, by linarith⟩
+    ⟨by linarith only [hb.2], by linarith only [hb.1]⟩
   have hd0 := mem_sphDomZero hs hz h0 h2
   have hd1 := mem_sphDomOne hs hz h0 h1
   have j0 := im_sphBridgeZero_pos hs hd0 (hpos 0)
@@ -586,9 +600,9 @@ theorem sphCornerOne_bounds (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle
     (sphTau_lt_one hs 0) (norm_pos_iff.2 (rotOne_ne_zero_sph hs hv1 h1))
   have hΘ := sphAngleCornerOne_mem_Icc hs a b β β' hz h0 h1 h2
   have hn := norm_polar_le_sph (3 / 2) (σ.sphAngleCornerOne a b β β' z) hS0.le
-  rw [abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)] at hn
+  rw [abs_of_pos (by norm_num1 : (0 : ℝ) < 3 / 2)] at hn
   rw [sphCornerOne]
-  exact ⟨im_polar_nonneg_sph hS0.le hΘ, by linarith⟩
+  exact ⟨im_polar_nonneg_sph hS0.le hΘ, by linarith only [hn, hS2]⟩
 
 theorem im_sphCornerOne_pos (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle)
     (hpos : ∀ i, 0 < σ.wallSide i z) : 0 < (σ.sphCornerOne a b β β' z).im := by
@@ -609,9 +623,9 @@ theorem sphCornerTwo_bounds (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle
     (sphTau_lt_one hs 1) (norm_pos_iff.2 (rotTwo_ne_zero_sph hs hv2 h2))
   have hΘ := sphAngleCornerTwo_mem_Icc hs a b β β' hz h0 h1 h2
   have hn := norm_polar_le_sph (-(3 / 2)) (σ.sphAngleCornerTwo a b β β' z) hS0.le
-  rw [abs_of_neg (by norm_num : (-(3 / 2) : ℝ) < 0)] at hn
+  rw [abs_of_neg (by norm_num1 : (-(3 / 2) : ℝ) < 0)] at hn
   rw [sphCornerTwo]
-  exact ⟨im_polar_nonneg_sph hS0.le hΘ, by linarith⟩
+  exact ⟨im_polar_nonneg_sph hS0.le hΘ, by linarith only [hn, hS2]⟩
 
 theorem im_sphCornerTwo_pos (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle)
     (hpos : ∀ i, 0 < σ.wallSide i z) : 0 < (σ.sphCornerTwo a b β β' z).im := by
@@ -627,20 +641,20 @@ theorem sphCornerThree_bounds {a b : ℝ} (hab : a < b) (hb : b ≤ 1 / 5) (w δ
     0 ≤ (σ.sphCornerThree a b w δ z).im ∧ ‖σ.sphCornerThree a b w δ z‖ < 7 / 2 := by
   have hn1 := norm_le_one_of_mem_sph hs hz
   have hS0 := sphOuterRadial_pos (p := σ.p₃) hab hb (sphTau_pos hs 2).le (norm_nonneg z)
-    (by linarith)
+    (by linarith only [hn1])
   have hS7 := sphOuterRadial_lt_sph (p := σ.p₃) (a := a) (b := b) (sphTau_pos hs 2).le
     (sphTau_lt_one hs 2) (norm_pos_iff.2 h0)
   have hΘ := sphAngleCornerThree_mem_Icc hs a b w δ hz h0 h1 h2
   have hn := norm_polar_le_sph 0 (σ.sphAngleCornerThree a b w δ z) hS0.le
   rw [abs_zero, zero_add] at hn
   rw [sphCornerThree]
-  exact ⟨im_polar_nonneg_sph hS0.le hΘ, by linarith⟩
+  exact ⟨im_polar_nonneg_sph hS0.le hΘ, by linarith only [hn, hS7]⟩
 
 theorem im_sphCornerThree_pos {a b : ℝ} (hab : a < b) (hb : b ≤ 1 / 5) (w δ : ℝ) {z : ℂ}
     (hz : z ∈ σ.triangle) (hpos : ∀ i, 0 < σ.wallSide i z) :
     0 < (σ.sphCornerThree a b w δ z).im := by
   have hS0 := sphOuterRadial_pos (p := σ.p₃) hab hb (sphTau_pos hs 2).le (norm_nonneg z)
-    (by linarith [norm_le_one_of_mem_sph hs hz])
+    (by linarith only [norm_le_one_of_mem_sph hs hz])
   rw [sphCornerThree]
   exact im_polar_pos_sph hS0 (sphAngleCornerThree_mem_Ioo hs a b w δ hz hpos)
 
@@ -662,9 +676,9 @@ theorem sphPreFold_bounds {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) :
   unfold sphPreFold
   split_ifs with c1 c2 c3 c4 c5 c6
   · obtain ⟨a, b⟩ := sphApexOne_bounds hs hz
-    exact ⟨a, by linarith⟩
+    exact ⟨a, by linarith only [b]⟩
   · obtain ⟨a, b⟩ := sphApexTwo_bounds hs hz
-    exact ⟨a, by linarith⟩
+    exact ⟨a, by linarith only [b]⟩
   · exact outerGerm_bounds_sph hs hz h0
   · exact sphCornerOne_bounds hs _ _ _ _ hz h0 (ne_vertexOne_of_germ_le_sph hs c1)
       (ne_vertexTwo_of_germ_le_sph hs c2)
@@ -672,7 +686,7 @@ theorem sphPreFold_bounds {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) :
       (ne_vertexTwo_of_germ_le_sph hs c2)
   · have := norm_sphBridgeTwo_lt hs hz (ne_vertexOne_of_germ_le_sph hs c1)
       (ne_vertexTwo_of_germ_le_sph hs c2)
-    exact ⟨im_sphBridgeTwo_nonneg hs hz, by linarith⟩
+    exact ⟨im_sphBridgeTwo_nonneg hs hz, by linarith only [this]⟩
   · exact sphCornerThree_bounds hs ho ho' _ _ hz h0 (ne_vertexOne_of_germ_le_sph hs c1)
       (ne_vertexTwo_of_germ_le_sph hs c2)
 
@@ -705,31 +719,31 @@ theorem sphGermRadius_lt_tau (j : Fin 3) (hj : j ≠ 2) : σ.sphGermRadius < σ.
   unfold sphGermRadius
   fin_cases j
   · change σ.sphInnerScale / 8 < σ.sphTau 0
-    linarith
+    linarith only [hm, m0]
   · change σ.sphInnerScale / 8 < σ.sphTau 1
-    linarith
+    linarith only [hm, m1]
   · exact absurd rfl hj
 
 theorem sphCanon_two_neg_of_lt {z : ℂ} (h : ‖z‖ < σ.sphTau 2) : σ.sphCanon 2 z < 0 := by
   rw [sphCanon]
-  exact div_neg_of_neg_of_pos (by change ‖z‖ - _ < 0; linarith)
+  exact div_neg_of_neg_of_pos (by change ‖z‖ - _ < 0; linarith only [h])
     (one_add_sphDist_mul_pos hs 2 z)
 
 theorem sphPreFold_eq_outerGerm_of_mem {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
     (h : ‖z‖ < σ.sphOuterGermRadius) : σ.sphPreFold z = compactOuterGerm σ.p₃ z := by
   have ht : ‖z‖ < σ.sphTau 2 := by
-    have := sphTau_pos hs 2
+    have ht2 := sphTau_pos hs 2
     unfold sphOuterGermRadius at h
-    linarith
+    linarith only [ht2, h]
   have c2 := sphCanon_two_neg_of_lt hs ht
   have e0 : σ.sphTau 0 ≤ ‖σ.rotOne z‖ :=
-    tau_le_of_sphCanon_nonneg hs (by linarith [sphCanon_add_one_nonneg hs hz])
+    tau_le_of_sphCanon_nonneg hs (by linarith only [c2, sphCanon_add_one_nonneg hs hz])
   have e1 : σ.sphTau 1 ≤ ‖σ.rotTwo z‖ :=
-    tau_le_of_sphCanon_nonneg hs (by linarith [sphCanon_add_zero_nonneg hs hz])
+    tau_le_of_sphCanon_nonneg hs (by linarith only [c2, sphCanon_add_zero_nonneg hs hz])
   have g0 := sphGermRadius_lt_tau hs 0 (by decide)
   have g1 := sphGermRadius_lt_tau hs 1 (by decide)
-  have n1 : ¬ ‖σ.rotOne z‖ < σ.sphGermRadius := not_lt.2 (by linarith)
-  have n2 : ¬ ‖σ.rotTwo z‖ < σ.sphGermRadius := not_lt.2 (by linarith)
+  have n1 : ¬ ‖σ.rotOne z‖ < σ.sphGermRadius := not_lt.2 (by linarith only [g0, e0])
+  have n2 : ¬ ‖σ.rotTwo z‖ < σ.sphGermRadius := not_lt.2 (by linarith only [g1, e1])
   have _ := h0
   simp only [sphPreFold, n1, n2, h, ite_false, ite_true]
 
@@ -781,10 +795,11 @@ theorem sphChartTwo_dom_of_re {ζ : ℂ} (h1 : 0 ≤ ζ.re) (h2 : 0 ≤ ζ.im) :
   apply one_add_ne_of_re_nonneg_sph
   rw [mul_re, ofReal_re, ofReal_im, zero_mul, sub_zero, mul_re, Complex.exp_ofReal_mul_I_re,
     Complex.exp_ofReal_mul_I_im, Real.cos_neg, Real.sin_neg]
-  have := σ.cos_θ₂_nonneg_sph
-  have := σ.sin_θ₂_pos_sph
-  have := tTwoThree_pos_sph hs
-  have : 0 ≤ Real.cos σ.θ₂ * ζ.re - -Real.sin σ.θ₂ * ζ.im := by nlinarith
+  have hcos : 0 ≤ Real.cos σ.θ₂ := σ.cos_θ₂_nonneg_sph
+  have hsin : 0 < Real.sin σ.θ₂ := σ.sin_θ₂_pos_sph
+  have ht23 : 0 < σ.sphTTwoThree := tTwoThree_pos_sph hs
+  have hre : 0 ≤ Real.cos σ.θ₂ * ζ.re - -Real.sin σ.θ₂ * ζ.im := by
+    nlinarith only [hcos, hsin, h1, h2]
   positivity
 
 omit hs in
@@ -874,11 +889,13 @@ theorem chartRegion_of_mem_triangle_sph {z : ℂ} (hz : z ∈ σ.triangle) :
   refine ⟨(sector_two_sph hs hz).1, ?_, ?_⟩
   · have e := wallSide_zero_chart_sph hs z
     have : 0 ≤ σ.sphChartSideZero (σ.rotTwo z) * Complex.normSq (1 + σ.vertexTwo * z) := by
-      rw [← e]; exact mul_nonneg w0 (by positivity)
+      rw [← e]; exact mul_nonneg w0 (add_nonneg zero_le_one (sq_nonneg _))
     exact nonneg_of_mul_nonneg_left this (Complex.normSq_pos.2 hv2)
   · have e := wallSide_one_chart_sph hs hv1 hv2 ht
     have : 0 ≤ σ.sphChartSideOne (σ.rotTwo z) * Complex.normSq (1 + conj σ.vertexOne * z) := by
-      rw [← e]; exact mul_nonneg (mul_nonneg w1 (by positivity)) (Complex.normSq_nonneg _)
+      rw [← e]
+      exact mul_nonneg (mul_nonneg w1 (add_nonneg zero_le_one (sq_nonneg _)))
+        (Complex.normSq_nonneg _)
     exact nonneg_of_mul_nonneg_left this (Complex.normSq_pos.2 hv1)
 
 theorem chartSide_pos_of_pos_sph {z : ℂ} (hz : z ∈ σ.triangle) (hpos : ∀ i, 0 < σ.wallSide i z) :
@@ -890,11 +907,13 @@ theorem chartSide_pos_of_pos_sph {z : ℂ} (hz : z ∈ σ.triangle) (hpos : ∀ 
   refine ⟨(sector_rotTwo_pos_sph hs hz hpos).1, ?_, ?_⟩
   · have e := wallSide_zero_chart_sph hs z
     have : 0 < σ.sphChartSideZero (σ.rotTwo z) * Complex.normSq (1 + σ.vertexTwo * z) := by
-      rw [← e]; exact mul_pos (hpos 0) (by positivity)
+      rw [← e]; exact mul_pos (hpos 0) (add_pos_of_pos_of_nonneg one_pos (sq_nonneg _))
     exact (mul_pos_iff_of_pos_right (Complex.normSq_pos.2 hv2)).1 this
   · have e := wallSide_one_chart_sph hs hv1 hv2 ht
     have : 0 < σ.sphChartSideOne (σ.rotTwo z) * Complex.normSq (1 + conj σ.vertexOne * z) := by
-      rw [← e]; exact mul_pos (mul_pos (hpos 1) (by positivity)) (Complex.normSq_pos.2 ht)
+      rw [← e]
+      exact mul_pos (mul_pos (hpos 1) (add_pos_of_pos_of_nonneg one_pos (sq_nonneg _)))
+        (Complex.normSq_pos.2 ht)
     exact (mul_pos_iff_of_pos_right (Complex.normSq_pos.2 hv1)).1 this
 
 theorem mem_triangle_sphChartTwo {ζ : ℂ} (h : ζ ∈ σ.sphChartRegion) :
@@ -914,13 +933,14 @@ theorem mem_triangle_sphChartTwo {ζ : ℂ} (h : ζ ∈ σ.sphChartRegion) :
     rw [hr] at e
     have : 0 ≤ σ.wallSide 0 z * (1 + σ.sphTTwoThree ^ 2) := by
       rw [e]; exact mul_nonneg h.2.1 (Complex.normSq_nonneg _)
-    exact nonneg_of_mul_nonneg_left this (by positivity)
+    exact nonneg_of_mul_nonneg_left this (add_pos_of_pos_of_nonneg one_pos (sq_nonneg _))
   · have e := wallSide_one_chart_sph hs hv1 hv2 ht
     rw [hr] at e
     have : 0 ≤ σ.wallSide 1 z * ((1 + σ.sphTOneThree ^ 2) *
         Complex.normSq (1 + σ.sphTOneTwo * ζ)) := by
       rw [← mul_assoc, e]; exact mul_nonneg h.2.2 (Complex.normSq_nonneg _)
-    refine nonneg_of_mul_nonneg_left this (mul_pos (by positivity) ?_)
+    refine nonneg_of_mul_nonneg_left this
+      (mul_pos (add_pos_of_pos_of_nonneg one_pos (sq_nonneg _)) ?_)
     rw [← hr]
     exact Complex.normSq_pos.2 ht
   · rw [wallSide_two_eq_sph hs, hr]
@@ -943,12 +963,13 @@ theorem wallSide_pos_sphChartTwo {ζ : ℂ} (h2 : 0 < ζ.im) (h0 : 0 < σ.sphCha
     rw [hr] at e
     have : 0 < σ.wallSide 0 z * (1 + σ.sphTTwoThree ^ 2) := by
       rw [e]; exact mul_pos h0 (Complex.normSq_pos.2 hv2)
-    exact (mul_pos_iff_of_pos_right (by positivity)).1 this
+    exact (mul_pos_iff_of_pos_right (add_pos_of_pos_of_nonneg one_pos (sq_nonneg _))).1 this
   · have e := wallSide_one_chart_sph hs hv1 hv2 ht
     have : 0 < σ.wallSide 1 z * ((1 + σ.sphTOneThree ^ 2) *
         Complex.normSq (1 + σ.sphTOneTwo * σ.rotTwo z)) := by
       rw [← mul_assoc, e, hr]; exact mul_pos h1 (Complex.normSq_pos.2 hv1)
-    exact (mul_pos_iff_of_pos_right (mul_pos (by positivity) (Complex.normSq_pos.2 ht))).1 this
+    exact (mul_pos_iff_of_pos_right
+      (mul_pos (add_pos_of_pos_of_nonneg one_pos (sq_nonneg _)) (Complex.normSq_pos.2 ht))).1 this
   · change 0 < σ.wallSide 2 z
     rw [wallSide_two_eq_sph hs, hr]
     exact mul_pos h2 (Complex.normSq_pos.2 hv2)
@@ -978,9 +999,9 @@ theorem isOpen_rotTwo_far_sph (c : ℂ) (r : ℝ) : IsOpen {z | r < ‖σ.rotTwo
     · have hN := norm_pos_iff.2 hu0
       have h1 : r + ‖c‖ < ‖σ.rotTwo u‖ := by
         rw [norm_rotTwo_eq_div_sph hs, lt_div_iff₀ hN]
-        linarith
+        linarith only [hu, hA]
       have h2 := norm_sub_norm_le (σ.rotTwo u) c
-      linarith
+      linarith only [h1, h2]
   · exact ((contDiffAt_rotTwo_sph hs hp).continuousAt.sub continuousAt_const).norm.eventually
       (lt_mem_nhds hz)
 
@@ -1044,7 +1065,7 @@ theorem exists_sphFoldCore_of {c : ℂ} {r δ : ℝ} (hδ : 0 < δ) (hδr : δ <
       norm_sphPreFold_lt hs hT h0, im_sphPreFold_pos hs hT hp⟩
   have ht0 : 0 ≤ σ.sphTOneTwo := (tOneTwo_pos_sph hs).le
   set ζ₃ := σ.rotTwo 0 with hζ₃
-  have hv0 : 1 + σ.vertexTwo * 0 ≠ 0 := by simp
+  have hv0 : 1 + σ.vertexTwo * 0 ≠ 0 := by rw [mul_zero, add_zero]; exact one_ne_zero
   have hψ3 : σ.sphChartTwo ζ₃ = 0 := sphChartTwo_rotTwo hs hv0
   set O : Set ℂ := {ζ | ζ ∈ σ.sphChartRegion ∧ ζ ≠ ζ₃ ∧ r < ‖ζ - c‖} with hOdef
   have hOmem : ∀ ζ ∈ O, σ.sphChartTwo ζ ∈ σ.triangle ∧ σ.sphChartTwo ζ ≠ 0 ∧
@@ -1160,9 +1181,11 @@ theorem exists_sphFoldCore_of {c : ℂ} {r δ : ℝ} (hδ : 0 < δ) (hδr : δ <
   obtain ⟨η, hη, hηb⟩ := Metric.continuousAt_iff.1 (contDiffAt_sphChartTwo hd3).continuousAt
     s₀ hs₀0
   set L := ‖c - ζ₃‖ + 1 with hL
-  have hL0 : 0 < L := by positivity
+  have hL0 : 0 < L := add_pos_of_nonneg_of_pos (norm_nonneg _) one_pos
   set k := min (1 / 2) (min (η / (2 * L)) (δ / (2 * (r + δ)))) with hkdef
-  have hk0 : 0 < k := lt_min (by norm_num) (lt_min (by positivity) (by positivity))
+  have hk0 : 0 < k :=
+    lt_min (by norm_num1) (lt_min (div_pos hη (mul_pos two_pos hL0))
+      (div_pos hδ (mul_pos two_pos (add_pos hr0 hδ))))
   have hk1 : k ≤ 1 / 2 := min_le_left _ _
   have hkη : k ≤ η / (2 * L) := (min_le_right _ _).trans (min_le_left _ _)
   have hkδ : k ≤ δ / (2 * (r + δ)) := (min_le_right _ _).trans (min_le_right _ _)
@@ -1184,7 +1207,7 @@ theorem exists_sphFoldCore_of {c : ℂ} {r δ : ℝ} (hδ : 0 < δ) (hδr : δ <
     rw [e, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos h1k]
     have hrδ : 0 < r + δ := add_pos hr0 hδ
     have hk' : k * (2 * (r + δ)) ≤ δ :=
-      (le_div_iff₀ (mul_pos (by norm_num) hrδ)).1 hkδ
+      (le_div_iff₀ (mul_pos (by norm_num1) hrδ)).1 hkδ
     have hlo : r < (1 - k) * (r + δ) := by nlinarith only [hk', hδ]
     exact hlo.trans_le (mul_le_mul_of_nonneg_left hζ₃far h1k.le)
   have hζtO : ζt ∈ O := ⟨hζtR, hζt3, hζtc⟩
@@ -1196,7 +1219,7 @@ theorem exists_sphFoldCore_of {c : ℂ} {r δ : ℝ} (hδ : 0 < δ) (hδr : δ <
       have hcz : ‖c - ζ₃‖ < L := by rw [hL]; linarith only []
       have h1 : k * ‖c - ζ₃‖ ≤ k * L := mul_le_mul_of_nonneg_left hcz.le hk0.le
       have h2 : k * L ≤ η / 2 := by
-        rw [le_div_iff₀ (mul_pos (by norm_num) hL0)] at hkη
+        rw [le_div_iff₀ (mul_pos (by norm_num1) hL0)] at hkη
         linarith only [hkη]
       linarith only [h1, h2, hη]
     have := hηb hdist
@@ -1369,9 +1392,9 @@ theorem exists_sphFoldCore_of {c : ℂ} {r δ : ℝ} (hδ : 0 < δ) (hδr : δ <
       exact ⟨norm_sphPreFold_lt hs hzT hz0, im_sphPreFold_nonneg hs hzT hz0⟩
 
 theorem sphCore_consts : 0 < σ.sphCoreMargin ∧ σ.sphCoreMargin < σ.sphCoreRadius := by
-  have := sphScale_pos hs
+  have hscale := sphScale_pos hs
   unfold sphCoreMargin sphCoreRadius sphLensWidth
-  constructor <;> linarith
+  constructor <;> linarith only [hscale]
 
 theorem exists_sphFoldCore {G : Set ℂ} (hGo : IsOpen G)
     (hGsm : ∀ z ∈ G, ContDiffAt ℝ ∞ σ.sphPreFold z)

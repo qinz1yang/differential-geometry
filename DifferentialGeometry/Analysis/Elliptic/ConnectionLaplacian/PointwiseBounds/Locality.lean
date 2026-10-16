@@ -36,41 +36,16 @@ theorem rawTensorConnLap_eq_zero_of_eventually_zero_contMDiff
   obtain ⟨V, hV_nhds, hV_eq⟩ := h_zero_nhd
   obtain ⟨U, hUV, hU_open, hbU⟩ := mem_nhds_iff.mp hV_nhds
   have hT_zero_U : ∀ y ∈ U, T y = 0 := fun y hyU => hV_eq y (hUV hyU)
-  have hT_diff_b : MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
-      (fun z : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun w : M => TensorRSSpace r s I w) z (T z)) b :=
-    (hT_smooth b).mdifferentiableAt (by simp)
-  have hcov_diff_b : ∀ i : Fin (Module.finrank ℝ E),
-      MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
-        (fun z : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-          (E := fun w : M => TensorRSSpace r s I w) z
-          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-              (LeviCivita (I := I) g))
-            (smoothOrthoFrame (I := I) g b i) T z)) b := by
-    intro i
-    set cov := TensorRSNabla.tensorRSCovariantDerivative I M r s
-      (LeviCivita (I := I) g) with hcov_def
-    have hT_plus : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
-        ((∞ : WithTop ℕ∞) + 1)
-        (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-          (E := fun z : M => TensorRSSpace r s I z) y (T y)) := by
-      rw [show ((∞ : WithTop ℕ∞) + 1) = ∞ from rfl]
-      exact hT_smooth
-    have h_covApply :
-        ContMDiffOn I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-          (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-            (E := fun z : M => TensorRSSpace r s I z) y
-            (covApply cov (smoothOrthoFrame (I := I) g b i) T y)) Set.univ :=
-      covApply_contMDiffOn (cov := cov)
-        (smoothOrthoFrame_smooth (I := I) g b i) hT_plus
-    have h_at : ContMDiffAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-        (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-          (E := fun z : M => TensorRSSpace r s I z) y
-          (covApply cov (smoothOrthoFrame (I := I) g b i) T y)) b :=
-      h_covApply.contMDiffAt (Filter.univ_mem)
-    exact h_at.mdifferentiableAt (by simp)
-  exact rawTensorConnLap_eq_zero_of_eventually_zero (I := I) g r s
-    (T := T) (U := U) hU_open hbU hT_zero_U hT_diff_b hcov_diff_b
+  refine rawTensorConnLap_eq_zero_of_eventually_zero (I := I) g r s
+    (T := T) (U := U) hU_open hbU hT_zero_U ?_ ?_
+  · exact (hT_smooth b).mdifferentiableAt (by simp)
+  · intro i
+    exact covApply_mdifferentiableAt
+      (F := TensorRSModel r s ℝ E)
+      (V := fun w : M => TensorRSSpace r s I w)
+      (cov := TensorRSNabla.tensorRSCovariantDerivative I M r s
+        (LeviCivita (I := I) g))
+      (smoothOrthoFrame_smooth (I := I) g b i) hT_smooth
 
 omit [InnerProductSpace ℝ E] [SigmaCompactSpace M] in
 theorem rawTensorConnLap_tsupport_subset (g : SmoothRiemannianMetric I M) (r s : ℕ)

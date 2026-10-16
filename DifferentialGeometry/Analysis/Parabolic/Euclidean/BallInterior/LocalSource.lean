@@ -168,12 +168,7 @@ theorem parabolic_variable_coefficient_ball_interior_schauder_estimate_of_local_
         hcommHolder (fun p hp _ ↦ hchiNorm p hp)
         (fun p _ hp ↦ hsourceNorm p hp) hchiZero hcommNorm
         Ka omega ha homega hcutoffGauge
-    have hfun : (fun t x ↦ cutoffValue (chi t) (u t) x) = W := by
-      funext t x
-      rfl
-    rw [hfun] at hestimate
-    simpa only [Q, chi, dtimeChi, dchi, d2chi, W,
-      parabolicBallInteriorSchauderConst] using hestimate
+    exact hestimate
   have hUOpen : IsOpen U :=
     isOpen_parabolicCylinder isOpen_Ioo Metric.isOpen_ball
   have hUOut : U ⊆ parabolicCylinder (Ioc (0 : Real) T) Set.univ := by
@@ -431,11 +426,7 @@ theorem parabolic_ball_schauder_estimate_of_local_source_commutator_bounds_of_sm
         (fun p hp _ ↦ hchiNorm p hp)
         (fun p _ hp ↦ hsourceNorm p hp) hchiZero hcommNorm
         Ka omega ha homega hcutoffGauge
-    have hfun : (fun t x ↦ cutoffValue (chi t) (u t) x) = W := by
-      funext t x
-      rfl
-    rw [hfun] at hestimate
-    simpa only [Q, QT, chi, dtimeChi, dchi, d2chi, W] using hestimate
+    exact hestimate
   have habsorb := parabolic_schauder_estimate_of_small_freeze_defect
     halpha1 hT (fun i j ↦ a i j p0) hA Ka omega W hraw hX.le hsmall
   have hUOpen : IsOpen U :=
@@ -462,7 +453,7 @@ theorem parabolic_ball_schauder_estimate_of_local_source_commutator_bounds_of_sm
     _ ≤ parabolicBallInteriorAbsorbedSchauderConst a p0 hA alpha
         aTime t₀ t₁ bTime r R Ksource Kcomm Bsource Bcomm
         Ka omega T := by
-      simpa only [parabolicBallInteriorAbsorbedSchauderConst] using habsorb
+      exact habsorb
 
 theorem parabolic_ball_schauder_estimate_of_local_source_bounds_of_small_defect
     {alpha Ksource Ku KdtimeU Kdu Kd2u Bsource Mu MdtimeU Mdu Md2u : NNReal}
@@ -582,8 +573,7 @@ theorem parabolic_ball_schauder_estimate_of_local_source_bounds_of_small_defect
         aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR t x •
           u t x) ≠ ⊤ := by
     exact ne_of_lt (hcutoffBound.trans_lt ENNReal.coe_lt_top)
-  simpa only [Q, dtimeChi, dchi, d2chi, Kcomm, Bcomm,
-      parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst] using
+  exact
     (parabolic_ball_schauder_estimate_of_local_source_commutator_bounds_of_small_defect
       halpha0 halpha1 haTime hat₀ ht₀t₁ ht₁b hbT hTS center hr hrR
       a p0 hA u dtimeU du d2u huTime hu hdu huCont hsourceHolder
@@ -703,8 +693,7 @@ theorem parabolic_ball_schauder_estimate_of_local_jet_bounds_of_small_defect
       (fun t x ↦ parabolicBallCutoff
         aTime t₀ t₁ bTime hat₀ ht₀t₁ ht₁b center hr hrR t x • u t x) ≠ ⊤ := by
     exact ne_of_lt (hcutoffBound.trans_lt ENNReal.coe_lt_top)
-  simpa only [Q, dtimeChi, dchi, d2chi, Kcomm, Bcomm,
-      parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst] using
+  exact
     (parabolic_ball_schauder_estimate_of_local_source_commutator_bounds_of_small_defect
       halpha0 halpha1 haTime hat₀ ht₀t₁ ht₁b hbT hTS center hr hrR
       a p0 hA u dtimeU du d2u huTime hu hdu huCont hsourceHolder
@@ -895,7 +884,7 @@ theorem parabolic_ball_schauder_estimate_of_buffered_gauge_bound_of_small_defect
     intro p hp
     rw [← hd2uEq p hp, LinearIsometryEquiv.norm_map]
     exact parabolicSpatialJet_norm_le hgaugeQ (j := 2) (by omega) hp
-  simpa only [Q, J] using
+  exact
     (parabolic_ball_schauder_estimate_of_local_jet_bounds_of_small_defect
       (alpha := alpha) (Ksource := Ksource)
       (Ku := parabolicValueInterpolationConst epsilon alpha C M)
@@ -1013,8 +1002,8 @@ theorem parabolic_ball_schauder_estimate_of_cutoff_gauge_bound
     parabolic_variable_coefficient_ball_interior_schauder_estimate_of_local_cutoff_source_estimates
       halpha0 halpha1 haTime hat₀ ht₀t₁ ht₁b ht₁T hT hTS center hr hrR
       a p0 hA u dtimeU du d2u huTime hu hdu huCont hsourceHolder
-      (by simpa only [Q, dtimeChi, dchi, d2chi] using hcommHolder)
-      hsourceNorm (by simpa only [Q, dtimeChi, dchi, d2chi] using hcommNorm)
+      hcommHolder
+      hsourceNorm hcommNorm
       Ka omega ha homega hcutoffGauge
 
 theorem parabolic_variable_coefficient_ball_interior_schauder_estimate_of_local_lower_order_source_estimates
@@ -1249,8 +1238,8 @@ theorem parabolic_nondivergence_ball_interior_schauder_estimate_of_local_source_
     parabolic_variable_coefficient_ball_interior_schauder_estimate_of_local_lower_order_source_estimates
       halpha0 halpha1 haTime hat₀ ht₀t₁ ht₁b ht₁T hT hTS center hr hrR
       a p0 hA b c u dtimeU du d2u huTime hu hdu huCont
-      hsourceHolder (by simpa only [Qlocal] using hlowerHolder) hsourceNorm
-      (by simpa only [Qlocal] using hlowerNorm) A Ka omega ha homega haNorm
+      hsourceHolder hlowerHolder hsourceNorm
+      hlowerNorm A Ka omega ha homega haNorm
       hduHolder huHolder hduNorm huNorm hcutoffGauge
 
 theorem parabolic_ball_schauder_estimate_of_lower_order_bounds_of_small_defect
@@ -1499,8 +1488,8 @@ theorem nondivergence_ball_schauder_estimate_of_local_source_bounds_of_small_def
     parabolic_ball_schauder_estimate_of_lower_order_bounds_of_small_defect
       halpha0 halpha1 haTime hat₀ ht₀t₁ ht₁b hbT hTS center hr hrR
       a p0 hA b c u dtimeU du d2u huTime hu hdu huCont
-      hsourceHolder (by simpa only [Qlocal] using hlowerHolder) hsourceNorm
-      (by simpa only [Qlocal] using hlowerNorm) A Ka omega ha homega haNorm
+      hsourceHolder hlowerHolder hsourceNorm
+      hlowerNorm A Ka omega ha homega haNorm
       huHolder hdtimeUHolder hduHolder hd2uHolder huNorm hdtimeUNorm
       hduNorm hd2uNorm hsmall
 
@@ -1605,7 +1594,7 @@ theorem parabolicNondivergenceBufferedBallInteriorConst_eq_data_add_gauge
         Kb Bb Kc Bc epsilon delta alpha 1 0 := by
     calc
       _ = bufferedParabolicLowerOrderInterpolationHolderConst
-          Kb Bb Kc Bc epsilon delta alpha (0 + C * 1) (M + C * 0) := by simp
+          Kb Bb Kc Bc epsilon delta alpha (0 + C * 1) (M + C * 0) := by simp only [zero_add, mul_one, mul_zero, add_zero]
       _ = bufferedParabolicLowerOrderInterpolationHolderConst
             Kb Bb Kc Bc epsilon delta alpha 0 M +
           bufferedParabolicLowerOrderInterpolationHolderConst
@@ -1622,7 +1611,7 @@ theorem parabolicNondivergenceBufferedBallInteriorConst_eq_data_add_gauge
         epsilon delta alpha 1 0 := by
     calc
       _ = bufferedParabolicSpatialGradientInterpolationConst
-          epsilon delta alpha (0 + C * 1) (M + C * 0) := by simp
+          epsilon delta alpha (0 + C * 1) (M + C * 0) := by simp only [zero_add, mul_one, mul_zero, add_zero]
       _ = bufferedParabolicSpatialGradientInterpolationConst
             epsilon delta alpha 0 M +
           bufferedParabolicSpatialGradientInterpolationConst
@@ -1636,7 +1625,7 @@ theorem parabolicNondivergenceBufferedBallInteriorConst_eq_data_add_gauge
       C * parabolicValueInterpolationConst epsilon alpha 1 0 := by
     calc
       _ = parabolicValueInterpolationConst epsilon alpha
-          (0 + C * 1) (M + C * 0) := by simp
+          (0 + C * 1) (M + C * 0) := by simp only [zero_add, mul_one, mul_zero, add_zero]
       _ = parabolicValueInterpolationConst epsilon alpha 0 M +
           parabolicValueInterpolationConst epsilon alpha (C * 1) (C * 0) :=
         parabolicValueInterpolationConst_add epsilon alpha 0 (C * 1) M (C * 0)
@@ -1648,7 +1637,7 @@ theorem parabolicNondivergenceBufferedBallInteriorConst_eq_data_add_gauge
         Bb Bc epsilon 1 0 := by
     calc
       _ = bufferedParabolicLowerOrderInterpolationSupConst Bb Bc epsilon
-          (0 + C * 1) (M + C * 0) := by simp
+          (0 + C * 1) (M + C * 0) := by simp only [zero_add, mul_one, mul_zero, add_zero]
       _ = bufferedParabolicLowerOrderInterpolationSupConst
             Bb Bc epsilon 0 M +
           bufferedParabolicLowerOrderInterpolationSupConst
@@ -1688,7 +1677,7 @@ theorem parabolicNondivergenceBufferedBallInteriorConst_eq_data_add_gauge
           C * bufferedParabolicLowerOrderInterpolationSupConst
             Bb Bc epsilon 1 0)
         ((2 * M / epsilon) + C * epsilon) (M + C * 0)
-        A Ka omega T := by rw [hsourceSplit, hdu, hu, hsupSplit]; simp
+        A Ka omega T := by rw [hsourceSplit, hdu, hu, hsupSplit]; simp only [mul_zero, add_zero]
     _ = parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst
           a p0 hA alpha aTime t₀ t₁ bTime center hr hrR
           (Ksource + bufferedParabolicLowerOrderInterpolationHolderConst
@@ -1782,7 +1771,7 @@ theorem parabolicNondivergenceBufferedBallInteriorGaugeFactor_eq_rpow_add_linear
     calc
       _ = parabolicLowerOrderHolderConst Kb Bb Kc
           (q * G + epsilon * 0) (q * 2 + epsilon * 0)
-          (q * 0 + epsilon * 1) Bc (q * 0 + epsilon * 0) := by simp
+          (q * 0 + epsilon * 1) Bc (q * 0 + epsilon * 0) := by simp only [mul_zero, add_zero, zero_add, mul_one]
       _ = parabolicLowerOrderHolderConst Kb Bb Kc
             (q * G) (q * 2) (q * 0) Bc (q * 0) +
           parabolicLowerOrderHolderConst Kb Bb Kc
@@ -1808,7 +1797,7 @@ theorem parabolicNondivergenceBufferedBallInteriorGaugeFactor_eq_rpow_add_linear
           epsilon * parabolicLowerOrderHolderConst Kb Bb Kc 0 0 1 Bc 0)
         (q * G + epsilon * 0) (q * 2 + epsilon * 0)
         (q * 0 + epsilon * parabolicLowerOrderSupConst Bb Bc 1 0)
-        (q * 0 + epsilon * 1) (q * 0 + epsilon * 0) A Ka omega T := by simp
+        (q * 0 + epsilon * 1) (q * 0 + epsilon * 0) A Ka omega T := by simp only [mul_zero, add_zero, zero_add, mul_one]
     _ = parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst
           a p0 hA alpha aTime t₀ t₁ bTime center hr hrR
           (q * parabolicLowerOrderHolderConst Kb Bb Kc G 2 0 Bc 0)
@@ -2088,7 +2077,7 @@ theorem nondivergence_ball_schauder_estimate_of_buffered_gauge_bound_of_small_de
     exact (norm_add_le _ _).trans
       (add_le_add (hsourceNorm p (by simpa only [Q, J] using hp))
         (hlowerNorm p hp))
-  simpa only [Q, J] using
+  exact
     (parabolic_ball_schauder_estimate_of_buffered_gauge_bound_of_small_defect
       (alpha := alpha)
       (Ksource := Ksource +
@@ -2373,8 +2362,7 @@ theorem nondivergence_ball_schauder_estimate_of_global_gauge_bound_of_small_defe
     intro p hp
     rw [← hd2uEq p hp, LinearIsometryEquiv.norm_map]
     exact parabolicSpatialJet_norm_le hgauge (j := 2) (by omega) hp
-  simpa only [Q, parabolicLowerOrderInterpolationHolderConst,
-    parabolicLowerOrderInterpolationSupConst] using
+  exact
     (nondivergence_ball_schauder_estimate_of_local_source_bounds_of_small_defect
       (alpha := alpha) (Ksource := Ksource) (Kc := Kc)
       (Ku := parabolicValueInterpolationConst epsilon alpha C M)

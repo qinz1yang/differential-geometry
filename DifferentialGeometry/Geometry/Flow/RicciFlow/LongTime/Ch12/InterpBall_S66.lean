@@ -32,9 +32,9 @@ theorem landau_step_S66 {f : E → F} {U : Set E} (hU : IsOpen U) {n : ℕ}
     (hCD y hy).differentiableAt (by norm_num)
   have hFG : ∀ y ∈ U, DifferentiableAt ℝ (fderiv ℝ G) y := fun y hy =>
     ((hCD y hy).fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)
-  have hx0 : x ∈ U := hseg x (by simp [hr.le])
-  have hM0 : 0 ≤ M0 := (norm_nonneg _).trans (h0 x (by simp [hr.le]))
-  have hM2 : 0 ≤ M2 := (norm_nonneg _).trans (h2 x (by simp [hr.le]))
+  have hx0 : x ∈ U := hseg x (by rw [dist_self]; exact hr.le)
+  have hM0 : 0 ≤ M0 := (norm_nonneg _).trans (h0 x (by rw [dist_self]; exact hr.le))
+  have hM2 : 0 ≤ M2 := (norm_nonneg _).trans (h2 x (by rw [dist_self]; exact hr.le))
   -- second derivative of `G` in terms of `D^{n+2} f`
   set Λ := continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (n + 1) => E) F with hΛ
   have hfd : fderiv ℝ G = fun y => Λ (iteratedFDeriv ℝ (n + 1) f y) := by
@@ -53,8 +53,8 @@ theorem landau_step_S66 {f : E → F} {U : Set E} (hU : IsOpen U) {n : ℕ}
     calc ‖(Λ (fderiv ℝ (iteratedFDeriv ℝ (n + 1) f) y v)) v‖
         ≤ ‖Λ (fderiv ℝ (iteratedFDeriv ℝ (n + 1) f) y v)‖ * ‖v‖ := ContinuousLinearMap.le_opNorm _ _
       _ = ‖fderiv ℝ (iteratedFDeriv ℝ (n + 1) f) y v‖ * ‖v‖ := by rw [LinearIsometryEquiv.norm_map]
-      _ ≤ (‖fderiv ℝ (iteratedFDeriv ℝ (n + 1) f) y‖ * ‖v‖) * ‖v‖ := by
-          gcongr; exact ContinuousLinearMap.le_opNorm _ _
+      _ ≤ (‖fderiv ℝ (iteratedFDeriv ℝ (n + 1) f) y‖ * ‖v‖) * ‖v‖ :=
+        mul_le_mul_of_nonneg_right (ContinuousLinearMap.le_opNorm _ _) (norm_nonneg v)
       _ = ‖iteratedFDeriv ℝ (n + 2) f y‖ * ‖v‖ * ‖v‖ := by rw [norm_fderiv_iteratedFDeriv]
   -- the one-dimensional estimate along `x + s • v`
   have hline : ∀ v : E, ‖v‖ ≤ 1 → ‖fderiv ℝ G x v‖ ≤ 4 * (√(M0 * M2) + M0 / (2 * r)) := by
@@ -63,7 +63,7 @@ theorem landau_step_S66 {f : E → F} {U : Set E} (hU : IsOpen U) {n : ℕ}
       intro s hs
       rw [dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs]
       have : |s| ≤ r := abs_le.2 ⟨hs.1, hs.2⟩
-      calc |s| * ‖v‖ ≤ r * 1 := by gcongr
+      calc |s| * ‖v‖ ≤ r * 1 := mul_le_mul this hv (norm_nonneg v) hr.le
         _ = r := mul_one r
     have hl : ∀ s : ℝ, HasDerivAt (fun s : ℝ => x + s • v) v s := by
       intro s
@@ -82,11 +82,12 @@ theorem landau_step_S66 {f : E → F} {U : Set E} (hU : IsOpen U) {n : ℕ}
       intro s hs
       refine (hn2 _ v).trans ?_
       have a1 := h2 _ (hd s hs)
-      have a2 : ‖v‖ * ‖v‖ ≤ 1 := by nlinarith [norm_nonneg v]
+      have a2 : ‖v‖ * ‖v‖ ≤ 1 :=
+        calc ‖v‖ * ‖v‖ ≤ 1 * 1 := mul_le_mul hv hv (norm_nonneg v) zero_le_one
+          _ = 1 := one_mul 1
       calc ‖iteratedFDeriv ℝ (n + 2) f (x + s • v)‖ * ‖v‖ * ‖v‖
           = ‖iteratedFDeriv ℝ (n + 2) f (x + s • v)‖ * (‖v‖ * ‖v‖) := by ring
-        _ ≤ M2 * 1 := by
-            gcongr
+        _ ≤ M2 * 1 := mul_le_mul a1 a2 (mul_nonneg (norm_nonneg v) (norm_nonneg v)) hM2
         _ = M2 := mul_one _
     have := landau_1d_S66 (a := -r) (b := r) (by linarith) hφ hφ' (fun s hs => h0 _ (hd s hs)) h2'
       0 ⟨by linarith, hr.le⟩
@@ -121,6 +122,7 @@ theorem landau_ball_S66 (N : ℕ) {f : E → F} {x₀ : E} {ρ : ℝ} (hρ : 0 <
   have : Nonempty (ball x₀ ρ) := ⟨⟨x₀, mem_ball_self hρ⟩⟩
   set a : ℕ → ℝ := fun j => ⨆ x : ball x₀ ρ, (ρ - dist (x : E) x₀) ^ j * ‖iteratedFDeriv ℝ j f x‖
     with ha_def
+  clear ha_def
   have hδ : ∀ x : E, x ∈ ball x₀ ρ → 0 < ρ - dist x x₀ := fun x hx => sub_pos.2 (mem_ball.1 hx)
   have hδle : ∀ x : E, ρ - dist x x₀ ≤ ρ := fun x => by linarith [dist_nonneg (x := x) (y := x₀)]
   have hbdd : ∀ j ≤ N + 1, BddAbove (range fun x : ball x₀ ρ =>
@@ -179,31 +181,36 @@ theorem landau_ball_S66 (N : ℕ) {f : E → F} {x₀ : E} {ρ : ℝ} (hρ : 0 <
     have h1 : δ ^ (n + 1) * t ^ (n + 1) = 2 ^ (n + 1) := by rw [← mul_pow, hδt]
     have h2 : δ ^ n * t ^ n = 2 ^ n := by rw [← mul_pow, hδt]
     have hsq : √(a n * t ^ n * (a (n + 2) * t ^ (n + 2))) = t ^ (n + 1) * √(a n * a (n + 2)) := by
+      have ht : t ^ n * t ^ (n + 2) = (t ^ (n + 1)) ^ 2 := by
+        rw [← pow_add, ← pow_mul]
+        exact congrArg (fun m : ℕ => t ^ m) (by omega)
       have : a n * t ^ n * (a (n + 2) * t ^ (n + 2)) = (t ^ (n + 1)) ^ 2 * (a n * a (n + 2)) := by
+        rw [← ht]
         ring
       rw [this, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (pow_nonneg htpos.le _)]
     rw [hsq] at step
     have e1 : δ ^ (n + 1) * (4 * (t ^ (n + 1) * √(a n * a (n + 2)) +
         a n * t ^ n / (2 * (δ / 2)))) =
         4 * ((δ ^ (n + 1) * t ^ (n + 1)) * √(a n * a (n + 2)) + a n * (δ ^ n * t ^ n)) := by
-      have : 2 * (δ / 2) = δ := by ring
-      rw [this]
+      have h2δ : 2 * (δ / 2) = δ := by ring
+      rw [h2δ, pow_succ δ n, pow_succ t n]
       field_simp
-      ring
     have hp : (8 : ℝ) * 2 ^ n ≤ 2 ^ (N + 3) := by
       have : (2 : ℝ) ^ (n + 3) ≤ 2 ^ (N + 3) := pow_le_pow_right₀ (by norm_num) (by omega)
-      calc (8 : ℝ) * 2 ^ n = 2 ^ (n + 3) := by ring
+      calc (8 : ℝ) * 2 ^ n = 2 ^ (n + 3) := by rw [pow_add]; ring
         _ ≤ _ := this
     calc δ ^ (n + 1) * ‖iteratedFDeriv ℝ (n + 1) f x‖
         ≤ δ ^ (n + 1) * (4 * (t ^ (n + 1) * √(a n * a (n + 2)) +
-            a n * t ^ n / (2 * (δ / 2)))) := by gcongr
+            a n * t ^ n / (2 * (δ / 2)))) :=
+          mul_le_mul_of_nonneg_left step (pow_nonneg hδpos.le _)
       _ = 4 * (2 ^ (n + 1) * √(a n * a (n + 2)) + a n * 2 ^ n) := by rw [e1, h1, h2]
       _ ≤ 8 * 2 ^ n * (√(a n * a (n + 2)) + a n) := by
-          have : (0 : ℝ) ≤ 2 ^ n := by positivity
-          have e2 : (2 : ℝ) ^ (n + 1) = 2 * 2 ^ n := by ring
+          have hn : (0 : ℝ) ≤ 2 ^ n := by positivity
+          have e2 : (2 : ℝ) ^ (n + 1) = 2 * 2 ^ n := by rw [pow_succ]; ring
           rw [e2]
-          nlinarith [mul_nonneg this hu, mul_nonneg this han]
-      _ ≤ 2 ^ (N + 3) * (√(a n * a (n + 2)) + a n) := by gcongr
+          nlinarith only [hn, hu, han, mul_nonneg hn hu, mul_nonneg hn han]
+      _ ≤ 2 ^ (N + 3) * (√(a n * a (n + 2)) + a n) :=
+        mul_le_mul_of_nonneg_right hp (add_nonneg hu han)
   have h0' : a 0 ≤ ε := hsup_le 0 ε (fun x hx => by
     rw [pow_zero, one_mul, norm_iteratedFDeriv_zero]; exact h0 x hx)
   have hN' : a (N + 1) ≤ ρ ^ (N + 1) * A (N + 1) := hsup_le _ _ (fun x hx =>
@@ -219,9 +226,8 @@ theorem landau_ball_S66 (N : ℕ) {f : E → F} {x₀ : E} {ρ : ℝ} (hρ : 0 <
   rw [e] at h1
   calc ‖iteratedFDeriv ℝ j f x‖ ≤ a j * (2 / ρ) ^ j := h1
     _ ≤ (max 1 (ρ ^ (N + 1) * A (N + 1)) * (2 * 2 ^ (N + 3) + 1) ^ ((N + 1) * (N + 2)) *
-          ε ^ (1 - (j : ℝ) / (N + 1))) * (2 / ρ) ^ j := by
-        gcongr
-        exact key j hj
+          ε ^ (1 - (j : ℝ) / (N + 1))) * (2 / ρ) ^ j :=
+        mul_le_mul_of_nonneg_right (key j hj) (pow_nonneg (div_nonneg (by norm_num) hρ.le) j)
     _ = _ := by ring
 
 end GC.LongTime.Ch12

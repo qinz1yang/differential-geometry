@@ -343,11 +343,9 @@ theorem hDrvJ_of_drvRes3_DT_Cg_HFT {Cg : ℝ} (hCg : 4 ≤ Cg)
   have hσH : ∀ k, (σ k : ℝ) < (Kh k).horizon := fun k =>
     lt_of_lt_of_le (htj k) ((Kh k).time_le_horizon_at _)
   have hA0 : (0 : ℝ) < A := lt_trans zero_lt_one hA
-  have hR1 : ∀ k, (1 : ℝ) ≤ R k := fun k => by
-    have := hRr k
-    have : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg k
-    linarith only [hRr k, this]
-  obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3 + 7) (by linarith only [hA])
+  have hR1 : ∀ k, (1 : ℝ) ≤ R k := fun k =>
+    le_trans (le_add_of_nonneg_left (Nat.cast_nonneg k)) (hRr k)
+  obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3 + 7) (add_pos (add_pos hA0 (by norm_num)) (by norm_num))
   have hsupK := GC.LongTime.Ch11.fresh_rescale_adapter_P6JA hsup ind c hc
   have hprep0 := fun k => ObservedHistory.freshK_prep_J11S hanti (Ho k) (Tno k) (pTo k) (hr k)
     hA0 (Tno k).2.1 (h2r k) (hvolo k) (hR1 k) (hRρ k)
@@ -355,8 +353,8 @@ theorem hDrvJ_of_drvRes3_DT_Cg_HFT {Cg : ℝ} (hCg : 4 ≤ Cg)
     obtain ⟨N, hN⟩ := exists_nat_ge Tf
     filter_upwards [eventually_ge_atTop N] with k hkN
     have h1' : (N : ℝ) ≤ k := by exact_mod_cast hkN
-    exact (ObservedHistory.freshK_prep_J11S hanti (Ho k) (Tno k) (pTo k) (hr k) hA0
-      (by linarith only [hk k, hN, h1']) (h2r k) (hvolo k) (hR1 k) (hRρ k)).1
+    exact div_le_div_of_nonneg_right
+      (le_trans hN (le_trans h1' (le_trans (le_add_of_nonneg_right zero_le_one) (hk k)))) (hc k).le
   -- 同一个 Phi：HI、pinching（event / final）
   have ha₀K : ∀ n, 0 < a₀ / c n := fun n => div_pos ha₀ (hc n)
   have hHIK : ∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ / c n) x ∧
@@ -364,8 +362,8 @@ theorem hDrvJ_of_drvRes3_DT_Cg_HFT {Cg : ℝ} (hCg : 4 ≤ Cg)
     fun n => (F.tower.history (ind n)).hHI_rescale_P6X3 (hc n) (hHI0 (ind n))
   have hrecF : ∀ n i, GeometricCutoffRecord (K n).toHistory i (q.rescale_P6N (c n) (hc n)) :=
     fun n i => (records (ind n) i).rescale_P6M (c n) (hc n)
-  have hP1 := hP K (fun n => q.rescale_P6N (c n) (hc n)) hrecF (fun n => a₀ / c n) T₁ ha₀K
-    (fun n => by linarith only [hT₁a n, (ha₀K n).le]) hHIK
+  have hPK := hP K (fun n => q.rescale_P6N (c n) (hc n)) hrecF (fun n => a₀ / c n)
+  have hP1 := hPK T₁ ha₀K (fun n => le_trans (hT₁a n) (le_add_of_nonneg_left (ha₀K n).le)) hHIK
   have hpinchK0 := hP1.1
   have hGinit : ∀ n h, (G n h).flow.base.metric ((K n).time (Fin.last (K n).eventCount)) =
       (K n).initialMetric (Fin.last (K n).eventCount) := fun n h => by
@@ -376,18 +374,17 @@ theorem hDrvJ_of_drvRes3_DT_Cg_HFT {Cg : ℝ} (hCg : 4 ≤ Cg)
       (Ico ((K n).time (Fin.last (K n).eventCount)) (K n).horizon ∩ Ici (T₁ n)) Phi :=
     fun n h => (hP (fun _ => K n) (fun _ => q.rescale_P6N (c n) (hc n)) (fun _ => hrecF n)
       (fun _ => a₀ / c n) (fun _ => T₁ n) (fun _ => ha₀K n)
-      (fun _ => by linarith only [hT₁a n, (ha₀K n).le]) (fun _ => hHIK n)).2
+      (fun _ => le_trans (hT₁a n) (le_add_of_nonneg_left (ha₀K n).le)) (fun _ => hHIK n)).2
       (fun _ => (K n).horizon) (fun _ => G n h) (fun _ => hGinit n h) 0
   have hpinchK0' : ∀ n (i : Fin (K n).eventCount), Perelman.PhiAlmostNonnegative
       ((K n).toHistory.event i).incoming.flow
       (Ico ((K n).time i.castSucc) ((K n).time i.succ) ∩
         Ici ((Tn n : ℝ) - (1 : ℝ) ^ (2 : ℕ) / 2)) Phi :=
-    (hP K (fun n => q.rescale_P6N (c n) (hc n)) hrecF (fun n => a₀ / c n)
-      (fun n => (Tn n : ℝ) - (1 : ℝ) ^ (2 : ℕ) / 2) ha₀K
+    (hPK (fun n => (Tn n : ℝ) - (1 : ℝ) ^ (2 : ℕ) / 2) ha₀K
       (fun n => by
         have h2 := (hprep0 n).2.1
         have h3 := (ha₀K n).le
-        norm_num at h2 ⊢
+        simp only [one_pow, mul_one] at h2 ⊢
         linarith only [h2, h3]) hHIK).1
   have hpinch : ∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
       ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
@@ -413,9 +410,9 @@ theorem hDrvJ_of_drvRes3_DT_Cg_HFT {Cg : ℝ} (hCg : 4 ≤ Cg)
           (fun w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (Aseed + 7) κ
           (Tf / c k) ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory := by
     intro Aseed hAs
-    obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (Aseed + 7) (by linarith only [hAs])
+    obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (Aseed + 7) (add_pos (lt_trans zero_lt_one hAs) (by norm_num))
     exact ⟨κ, hκ, Tf, GC.LongTime.Ch11.fresh_rescale_adapter_P6JA hsup⟩
-  have hanc := hanchor0_hPN_frame_RU_Cg_DC (by linarith only [hCg]) hεle hC2 hanti hder T₀ hsupA hPhi
+  have hanc := hanchor0_hPN_frame_RU_Cg_DC (le_trans (by norm_num : (2 : ℝ) ≤ 4) hCg) hεle hC2 hanti hder T₀ hsupA hPhi
     hθ₀ records hfine hA ind
     Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate seedTrace σ y R hsT has L hRdef
     hRpos hRr hL hgood hwin hwin' hRρ hball hdistσ hpinchK0' j hjt htj (hsepρ j hjt htj)
@@ -425,11 +422,11 @@ theorem hDrvJ_of_drvRes3_DT_Cg_HFT {Cg : ℝ} (hCg : 4 ≤ Cg)
           ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
             ((Kh k).activeStage_mono (hsT k))) (y k) +
         ENNReal.ofReal ((L k + 1) / Real.sqrt (R k)) ≤ ENNReal.ofReal ((A + 3 + 3) * 1) :=
-    hdistσ.mono fun k hk => hk.trans (ENNReal.ofReal_le_ofReal (by linarith only))
+    hdistσ.mono fun k hk => hk.trans (ENNReal.ofReal_le_ofReal (by rw [mul_one, mul_one]; exact le_add_of_nonneg_right (by norm_num)))
   have hkap := ObservedHistory.hkappaC_driver_of_drv_J11S (Cg := Cg) (haT := haT) hC2 K hclock h1
     hsm seedTrace σ y R hsT has L hRpos hRr hL hgood hσH
     (fun k τ x => ObservedHistory.hpin_rescaled_of_records_P6HI F records ind c hc k τ x)
-    qK T₁ recK' hsep' hT₁ev hcanK' hacc hrad hord (by linarith only [hA] : (0 : ℝ) < A + 3)
+    qK T₁ recK' hsep' hT₁ev hcanK' hacc hrad hord (add_pos hA0 (by norm_num) : (0 : ℝ) < A + 3)
     (fun k w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (fun k => Tf / c k)
     hsupK hTf (fun k => by simpa using (hprep0 k).2.1) (fun k => (hprep0 k).2.2.1)
     (fun k => (hprep0 k).2.2.2)
@@ -438,12 +435,13 @@ theorem hDrvJ_of_drvRes3_DT_Cg_HFT {Cg : ℝ} (hCg : 4 ≤ Cg)
   obtain ⟨Qa, hQa2, hQaev⟩ := hanc (2 * 1) (by norm_num)
   have hCst0 : (0 : ℝ) ≤ (Cst : ℝ) := NNReal.coe_nonneg Cst
   have hden : 0 < 4 * (Cst : ℝ) * Qa + 1 := by
-    have := mul_nonneg hCst0 (by linarith only [hQa2] : (0 : ℝ) ≤ Qa)
-    linarith only [this]
-  have hT0pos : 0 < 1 / (4 * (Cst : ℝ) * Qa + 1) := by positivity
+    have h4 : (0 : ℝ) ≤ 4 * (Cst : ℝ) * Qa :=
+      mul_nonneg (mul_nonneg (by norm_num) hCst0) (le_trans (by norm_num : (0 : ℝ) ≤ 2) hQa2)
+    exact lt_of_lt_of_le zero_lt_one (le_add_of_nonneg_left h4)
+  have hT0pos : 0 < 1 / (4 * (Cst : ℝ) * Qa + 1) := div_pos one_pos hden
   have hT04 : 4 * (Cst : ℝ) * Qa * (1 / (4 * (Cst : ℝ) * Qa + 1)) ≤ 1 := by
     rw [mul_one_div, div_le_one hden]
-    linarith only
+    exact le_add_of_nonneg_right zero_le_one
   obtain ⟨K1, hK1, hev1⟩ := hsurv (2 * 1) (1 / (4 * (Cst : ℝ) * Qa + 1)) Qa (by norm_num) hT0pos
     hQa2 hT04
   have hTR1 : ∀ᶠ n in atTop, (Kh n).isTracedRegion (σ n) (y n) (2 * 1 / Real.sqrt (R n))
@@ -462,7 +460,7 @@ theorem hDrvJ_of_drvRes3_DT_Cg_HFT {Cg : ℝ} (hCg : 4 ≤ Cg)
     have h := min_le_right (min 1 (1 / (4 * (Cst : ℝ) * Qa + 1))) (1 / (K1 + 1))
     have hK1' : 0 < K1 + 1 := by linarith only [hK1]
     calc _ ≤ 1 / (K1 + 1) * (K1 + 1) := mul_le_mul_of_nonneg_right h hK1'.le
-      _ = 1 := by field_simp
+      _ = 1 := by rw [one_div, inv_mul_cancel₀ hK1'.ne']
   have hctrl := hTR1.mono fun n hn => ObservedHistory.controlled_of_traced_DH (Kh n) (σ n) (y n)
     (hRpos n) hK1 hr₀pos hr₀1 hr₀T hr₀K hn
   have hseed := ObservedHistory.hseed_of_tracedKappa_smallT_DH hRpos (fun _ : ℕ => (1 : ℝ) / 200)
@@ -471,15 +469,15 @@ theorem hDrvJ_of_drvRes3_DT_Cg_HFT {Cg : ℝ} (hCg : 4 ≤ Cg)
   have hvolW : ∀ k, ENNReal.ofReal ((A + 3 + 7)⁻¹ * (1 : ℝ) ^ 3) ≤
       ballVolume ((Kh k).stageMetric ((Kh k).activeStage (Tn k)) (Tn k)) (pT k) 1 :=
     fun k => le_trans (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right
-      (inv_anti₀ (by linarith only [hA]) (by linarith only)) (by norm_num))) (hprep0 k).2.2.1
-  have hκR := ObservedHistory.hκR_K_DH Kh hκ.le (by linarith only : A + 3 ≤ A + 3 + 7)
+      (inv_anti₀ (add_pos hA0 (by norm_num)) (le_add_of_nonneg_right (by norm_num))) (by norm_num))) (hprep0 k).2.2.1
+  have hκR := ObservedHistory.hκR_K_DH Kh hκ.le (le_add_of_nonneg_right (by norm_num : (0 : ℝ) ≤ 7) : A + 3 ≤ A + 3 + 7)
     (nr := fun k w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) hsupK Tn aSeed haT pT
     seedTrace (fun _ => 1) (fun _ => 1 / 200) hTf (fun k => by simpa using (hprep0 k).2.1) hsm
-    hvolW hclock (fun _ => by norm_num) (fun k w h1 h2 => (hprep0 k).2.2.2 w h1 h2)
-  have hκRF := ObservedHistory.hκRF_K_DH Kh hκ.le (by linarith only : A + 3 ≤ A + 3 + 7)
+    hvolW hclock (fun _ => le_rfl) (fun k w h1 h2 => (hprep0 k).2.2.2 w h1 h2)
+  have hκRF := ObservedHistory.hκRF_K_DH Kh hκ.le (le_add_of_nonneg_right (by norm_num : (0 : ℝ) ≤ 7) : A + 3 ≤ A + 3 + 7)
     (nr := fun k w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) hsupK Tn aSeed haT pT
     seedTrace (fun _ => 1) (fun _ => 1 / 200) hTf (fun k => by simpa using (hprep0 k).2.1) hsm
-    hvolW hclock (fun _ => by norm_num) (fun k w h1 h2 => (hprep0 k).2.2.2 w h1 h2)
+    hvolW hclock (fun _ => le_rfl) (fun k w h1 h2 => (hprep0 k).2.2.2 w h1 h2)
   refine ⟨qK, T₁, recK', hsep', hT₁ev, hcanK', hacc, hrad, hord, ?_⟩
   -- 前缀直接付的 driver 输入
   have hRlim : Tendsto R atTop atTop :=

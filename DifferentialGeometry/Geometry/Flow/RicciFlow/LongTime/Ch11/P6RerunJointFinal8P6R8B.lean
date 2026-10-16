@@ -771,12 +771,54 @@ theorem false_of_jointPrefixV_finalRerun8_P6R8B {η₁ : ℝ}
   intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
     hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
     hQρ hroom hball hdistσ hfin hlt
-  obtain ⟨Ctime₀, phi, Q, T₀K, p, pF, recordsK, a₀, ⟨recordsF⟩, hphi, hHI, hcanK, hδF, hacc, hrad,
-    hord, hscaleK, hbirthA, hpinchK0, hpinchF, hslabK, hderF, hT₀a, hQR', hnotK, ⟨κd, hκd, hvolK⟩,
-    ⟨aP, haP, hpinL⟩, hdistQ, ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩, hclosG, hclosGF⟩ :=
-    hgapJF8 A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm hT₀l seedTrace
-      σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ hroom hball
-      hdistσ hfin hlt
+  have hgap := hgapJF8 A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm
+    hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ
+    hroom hball hdistσ hfin hlt
+  obtain ⟨Ctime₀, phi, Q, T₀K, p, pF, recordsK, a₀, hrest⟩ := hgap
+  obtain ⟨recordsF⟩ := hrest.1
+  have hrest := hrest.2
+  have hphi := hrest.1
+  have hrest := hrest.2
+  have hHI := hrest.1
+  have hrest := hrest.2
+  have hcanK := hrest.1
+  have hrest := hrest.2
+  have hδF := hrest.1
+  have hrest := hrest.2
+  have hacc := hrest.1
+  have hrest := hrest.2
+  have hrad := hrest.1
+  have hrest := hrest.2
+  have hord := hrest.1
+  have hrest := hrest.2
+  have hscaleK := hrest.1
+  have hrest := hrest.2
+  have hbirthA := hrest.1
+  have hrest := hrest.2
+  have hpinchK0 := hrest.1
+  have hrest := hrest.2
+  have hpinchF := hrest.1
+  have hrest := hrest.2
+  have hslabK := hrest.1
+  have hrest := hrest.2
+  have hderF := hrest.1
+  have hrest := hrest.2
+  have hT₀a := hrest.1
+  have hrest := hrest.2
+  have hQR' := hrest.1
+  have hrest := hrest.2
+  have hnotK := hrest.1
+  have hrest := hrest.2
+  obtain ⟨κd, hκd, hvolK⟩ := hrest.1
+  have hrest := hrest.2
+  obtain ⟨aP, haP, hpinL⟩ := hrest.1
+  have hrest := hrest.2
+  have hdistQ := hrest.1
+  have hrest := hrest.2
+  obtain ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩ := hrest.1
+  have hrest := hrest.2
+  have hclosG := hrest.1
+  have hclosGF := hrest.2
   obtain ⟨yG, hyG, hsc⟩ := RetainedCoreHistory.finalInterior_data_P6HR (K := K) σ y hfin
   have hRn := fun n => (hRdef n).trans (hsc n)
   have hqR : ∀ n : ℕ, max ((n : ℝ) + 1) (Q n) < R n := fun n => max_lt (hlt n) (hQR' n)

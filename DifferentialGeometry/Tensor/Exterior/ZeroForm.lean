@@ -29,9 +29,7 @@ noncomputable def ofFunction (f : M → ℝ) (hf : ContMDiff IM 𝓘(ℝ, ℝ) �
       (Bundle.continuousAlternatingMap ℝ (Fin 0) EM (TangentSpace IM) ℝ
         (Bundle.Trivial M ℝ)) x₀
     rw [Bundle.Trivialization.contMDiffAt_section_iff e
-      (mem_baseSet_trivializationAt (EM [⋀^Fin 0]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin 0) EM (TangentSpace IM) ℝ
-          (Bundle.Trivial M ℝ)) x₀)]
+      (FiberBundle.mem_baseSet_trivializationAt' x₀)]
     let hclm : ℝ →L[ℝ] (EM [⋀^Fin 0]→L[ℝ] ℝ) :=
       (ContinuousAlternatingMap.constOfIsEmptyLIE ℝ EM ℝ
         (Fin 0)).toContinuousLinearEquiv.toContinuousLinearMap
@@ -45,10 +43,7 @@ noncomputable def ofFunction (f : M → ℝ) (hf : ContMDiff IM 𝓘(ℝ, ℝ) �
         change hclm (f x) = constOfIsEmpty ℝ EM (Fin 0) (f x)
         rfl)
     refine hc'.congr_of_eventuallyEq ?_
-    exact eventually_of_mem (e.open_baseSet.mem_nhds (mem_baseSet_trivializationAt
-      (EM [⋀^Fin 0]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin 0) EM (TangentSpace IM) ℝ
-        (Bundle.Trivial M ℝ)) x₀)) (fun x hx => by
+    exact eventually_of_mem (e.open_baseSet.mem_nhds (FiberBundle.mem_baseSet_trivializationAt' x₀)) (fun x hx => by
       change (trivializationAt (EM [⋀^Fin 0]→L[ℝ] ℝ)
         (Bundle.continuousAlternatingMap ℝ (Fin 0) EM (TangentSpace IM) ℝ
           (Bundle.Trivial M ℝ)) x₀
@@ -88,19 +83,14 @@ theorem contMDiff_toFunction (α : DifferentialForm IM M 0) :
   have hrep : ContMDiffAt IM 𝓘(ℝ, EM [⋀^Fin 0]→L[ℝ] ℝ) ∞
       (fun x : M => (e ⟨x, α x⟩).2) x₀ := by
     exact (Bundle.Trivialization.contMDiffAt_section_iff e
-      (mem_baseSet_trivializationAt (EM [⋀^Fin 0]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin 0) EM (TangentSpace IM) ℝ
-          (Bundle.Trivial M ℝ)) x₀)).mp (α.contMDiff_toFun x₀)
+      (FiberBundle.mem_baseSet_trivializationAt' x₀)).mp (α.contMDiff_toFun x₀)
   let L : (EM [⋀^Fin 0]→L[ℝ] ℝ) →L[ℝ] ℝ :=
     (ContinuousAlternatingMap.constOfIsEmptyLIE ℝ EM ℝ
       (Fin 0)).symm.toContinuousLinearEquiv.toContinuousLinearMap
   have hL : ContMDiffAt IM 𝓘(ℝ, ℝ) ∞ (fun x : M => L ((e ⟨x, α x⟩).2)) x₀ := by
     exact (ContinuousLinearMap.contMDiff L).contMDiffAt.comp x₀ hrep
   refine hL.congr_of_eventuallyEq ?_
-  exact eventually_of_mem (e.open_baseSet.mem_nhds (mem_baseSet_trivializationAt
-    (EM [⋀^Fin 0]→L[ℝ] ℝ)
-    (Bundle.continuousAlternatingMap ℝ (Fin 0) EM (TangentSpace IM) ℝ
-      (Bundle.Trivial M ℝ)) x₀)) (fun x hx => by
+  exact eventually_of_mem (e.open_baseSet.mem_nhds (FiberBundle.mem_baseSet_trivializationAt' x₀)) (fun x hx => by
     dsimp [toFunction, L]
     change (α x).toFun (0 : Fin 0 → TangentSpace IM x) =
       (trivializationAt (EM [⋀^Fin 0]→L[ℝ] ℝ)
@@ -130,14 +120,11 @@ theorem toFunctionMap_apply (α : DifferentialForm IM M 0) (x : M) :
 
 theorem toFunctionMap_ofFunctionMap (f : C^∞⟮IM, M; ℝ⟯) :
     toFunctionMap (ofFunctionMap f) = f := by
-  apply ContMDiffMap.ext
-  intro x
-  exact congrFun (toFunction_ofFunction f.1 f.2) x
+  exact ContMDiffMap.ext (congrFun (toFunction_ofFunction f.1 f.2))
 
 theorem ofFunctionMap_toFunctionMap (α : DifferentialForm IM M 0) :
     ofFunctionMap (toFunctionMap α) = α := by
-  ext x
-  simp [toFunctionMap, ofFunctionMap, ofFunction_toFunction]
+  exact ofFunction_toFunction α
 
 theorem toFunction_add (α β : DifferentialForm IM M 0) :
     toFunction (α + β) = toFunction α + toFunction β := by
@@ -160,16 +147,10 @@ noncomputable def zeroFormLinearEquiv : DifferentialForm IM M 0 ≃ₗ[ℝ] C^�
   right_inv := toFunctionMap_ofFunctionMap
   map_add' := by
     intro α β
-    apply ContMDiffMap.ext
-    intro x
-    change toFunction (α + β) x = (toFunction α + toFunction β) x
-    exact congrFun (toFunction_add α β) x
+    exact ContMDiffMap.ext (congrFun (toFunction_add α β))
   map_smul' := by
     intro c α
-    apply ContMDiffMap.ext
-    intro x
-    change toFunction (c • α) x = (c • toFunction α) x
-    exact congrFun (toFunction_smul c α) x
+    exact ContMDiffMap.ext (congrFun (toFunction_smul c α))
 
 private theorem exteriorDerivativeAt_ofFunction_apply [BoundarylessManifold IM M]
     (f : M → ℝ) (hf : ContMDiff IM 𝓘(ℝ, ℝ) ∞ f) (x : M) (v : TangentSpace IM x) :
@@ -220,7 +201,7 @@ private theorem exteriorDerivativeAt_ofFunction_apply [BoundarylessManifold IM M
     apply congrArg (exteriorDerivativeAt (ofFunction f hf) x).toFun
     funext i
     exact (Trivialization.symmL_continuousLinearMapAt (R := ℝ) e₁
-      (mem_baseSet_trivializationAt EM (TangentSpace IM) x) v).symm
+      (FiberBundle.mem_baseSet_trivializationAt' x) v).symm
   have hfwd : (e₁' ⟨x, exteriorDerivativeAt (ofFunction f hf) x⟩).2 =
       (exteriorDerivativeAt (ofFunction f hf) x).compContinuousLinearMap (e₁.symmL ℝ x) := by
     exact continuousAlternatingMap_trivializationAt_apply (m := 1) (IM := IM) (M := M) (x₀ := x)
@@ -230,7 +211,7 @@ private theorem exteriorDerivativeAt_ofFunction_apply [BoundarylessManifold IM M
       fderiv ℝ (fun y : EM => f ((extChartAt IM x).symm y)) ((extChartAt IM x) x)
         (e₁.continuousLinearMapAt ℝ x v) := by
     rw [hstep, ← hfwd, hloc]
-    simp
+    rfl
   rw [hmain]
   have heq₁ : e₁.continuousLinearMapAt ℝ x = ContinuousLinearMap.id ℝ EM := by
     rw [TangentBundle.continuousLinearMapAt_trivializationAt_eq_core (𝕜 := ℝ) (I := IM) (M := M)

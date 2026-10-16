@@ -33,14 +33,8 @@ private theorem projection_mem_frontier_iff {p : EuclideanSpace ℝ (Fin 3)} :
   rfl
 
 private theorem isPolyhedron_frontier_sideRectangle : IsPolyhedron (frontier sideRectangle) := by
-  have hp (a b : ℝ) : IsPolyhedron ({a, b} : Set ℝ) := by
-    simpa using (isHPolytope_singleton b).isPolyhedron.union
-      (isHPolytope_singleton a).isPolyhedron
-  rw [sideRectangle, frontier_prod_eq, isClosed_Icc.closure_eq, isClosed_Icc.closure_eq,
-    frontier_Icc (by norm_num : (0 : ℝ) ≤ 1),
-    frontier_Icc (by norm_num : (-3 / 4 : ℝ) ≤ 3 / 4)]
-  exact (isHPolytope_Icc.isPolyhedron.prod (hp 0 1)).union
-    ((hp (-3 / 4) (3 / 4)).prod isHPolytope_Icc.isPolyhedron)
+  rw [sideRectangle]
+  exact (isHPolytope_Icc.prod isHPolytope_Icc).isPolyhedron_frontier
 
 theorem PLPieceIn.isPolyhedron_inter_preimage_frontier_twistedStripSide
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

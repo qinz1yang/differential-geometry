@@ -38,13 +38,14 @@ private theorem cutoff_diffQuot_energy_bound
     (hupper : w ≤ CE * k * v) :
     j ≤ 2 * (CE + CF) / lam * (k + 1) * v := by
   have hcoef : CE * k + CF ≤ (CE + CF) * (k + 1) := by
-    nlinarith only [hCE, hCF, hk]
+    have hCFk : 0 ≤ CF * k := mul_nonneg hCF hk
+    linarith only [hCE, hCFk]
   have hb := hlower.trans (add_le_add hupper le_rfl)
   have hc := mul_le_mul_of_nonneg_right hcoef hv
   have htarget : lam / 2 * j ≤ (CE + CF) * (k + 1) * v := by
-    nlinarith only [hb, hc]
+    linarith only [hb, hc]
   have hfinal : j ≤ ((CE + CF) * (k + 1) * v) / (lam / 2) := by
-    apply (le_div_iff₀ (show 0 < lam / 2 by positivity)).mpr
+    apply (le_div_iff₀ (show 0 < lam / 2 by exact half_pos hlam)).mpr
     rw [mul_comm]
     exact htarget
   convert hfinal using 1
@@ -128,21 +129,46 @@ theorem exists_uniform_integral_cutoff_diffQuot_weakPartial_le
         (∫ t, ζ t * (∑ i, ∫ z, (η z * DifferentialGeometry.Analysis.Sobolev.diffQuot k h
           (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t)) z)^2) ∂timeMeasure T) ≤
           C * ((K : ℝ) + 1) * ∫ t, ‖u t‖ ^ 2 ∂timeMeasure T := by
-  obtain ⟨CE, hCE, hEnergy⟩ :=
+  letI : Norm (H1ComplDirichlet q) := inferInstance
+  have hNirenbergTest :=
     exists_uniform_integral_cutoff_volumeDensity_nirenbergTest_le
       (hG := hG) (hT := hT) (hreg := hreg)
       (hX := fun t ht => hX t ⟨ht.1, ht.2.le⟩) (htrace := htrace)
       hXcont hacont α hΩ hΩc hΩs hΩ' hΩ'' hΩ'c hΩ'Ω hΩ''c hη hηc hηs hr hroom φ hφ
+  let CE := hNirenbergTest.choose
+  have hCE : 0 ≤ CE := hNirenbergTest.choose_spec.1
+  have hEnergy := hNirenbergTest.choose_spec.2
   have hηΩ := hηs.trans (subset_closure.trans
     ((Metric.self_subset_cthickening (δ := r) (closure Ω'')).trans
       (hroom.trans (subset_closure.trans hΩ'Ω))))
-  obtain ⟨δ, hδ, CF, hCF, hδroom, hpoint⟩ :=
+  have hNirenbergLower :=
     exists_dirichletWeakFormCompl_nirenberg_lower_bound hG isCompact_Icc hreg q α
       hΩ hΩc hΩs X hXsmooth a hacont Bx hX
       φ hφ hη hηc hηΩ hηb hlam hcoer
-  refine ⟨min δ r, lt_min hδ hr, 2 * (CE + CF) / lam, by positivity, ?_⟩
+  let δ := hNirenbergLower.choose
+  have hδ : 0 < δ := hNirenbergLower.choose_spec.1
+  let CF := hNirenbergLower.choose_spec.2.choose
+  have hCF : 0 ≤ CF := hNirenbergLower.choose_spec.2.choose_spec.1
+  have hδroom := hNirenbergLower.choose_spec.2.choose_spec.2.choose
+  have hpoint := hNirenbergLower.choose_spec.2.choose_spec.2.choose_spec
+  refine ⟨min δ r, lt_min hδ hr, 2 * (CE + CF) / lam,
+    div_nonneg (mul_nonneg zero_le_two (add_nonneg hCE hCF)) (le_of_lt hlam), ?_⟩
   intro f₀ u hu
-  obtain ⟨Cg, Cv, hCg, hequiv, hCv0, hCvtop, hvol, hE⟩ := hEnergy f₀ u hu
+  have hEnergyEval := hEnergy f₀ u hu
+  let Cg := hEnergyEval.choose
+  have hEnergyEval₁ := hEnergyEval.choose_spec
+  let Cv := hEnergyEval₁.choose
+  have hEnergyEval₂ := hEnergyEval₁.choose_spec
+  have hCg : 1 ≤ Cg := hEnergyEval₂.choose
+  have hEnergyEval₃ := hEnergyEval₂.choose_spec
+  have hequiv := hEnergyEval₃.choose
+  have hEnergyEval₄ := hEnergyEval₃.choose_spec
+  have hCv0 := hEnergyEval₄.choose
+  have hEnergyEval₅ := hEnergyEval₄.choose_spec
+  have hCvtop := hEnergyEval₅.choose
+  have hEnergyEval₆ := hEnergyEval₅.choose_spec
+  have hvol := hEnergyEval₆.choose
+  have hE := hEnergyEval₆.choose_spec
   have hpoint' := hpoint Cg hCg hequiv Cv hCv0 hCvtop hvol
   intro k h hh ζ K hζsmooth hζ hζpos hζone hζlip hζ0 hζT
   have hhδ := hh.trans (min_le_left _ _)
@@ -167,7 +193,9 @@ theorem exists_uniform_integral_cutoff_diffQuot_weakPartial_le
   have hF₀ : ∀ y z, AEStronglyMeasurable (fun t => F₀ t y z) (timeMeasure T) :=
     dirichletWeakFormComplOnIco_aestronglyMeasurable hG hreg X hXcont a hacont Bx
       (fun t ht => hX t ⟨ht.1, ht.2.le⟩) hCg hequiv Cv hCv0 hCvtop hvol
-  obtain ⟨Ca, hCa⟩ := isCompact_Icc.exists_bound_of_continuousOn hacont
+  have hCaExists := isCompact_Icc.exists_bound_of_continuousOn hacont
+  let Ca := hCaExists.choose
+  have hCa := hCaExists.choose_spec
   have hCa0 : 0 ≤ Ca := (norm_nonneg (a 0)).trans (hCa 0 ⟨le_rfl, hT⟩)
   have haB : ∀ t ∈ Ico (0 : ℝ) T, |a t| ≤ Ca := by
     intro t ht
@@ -277,10 +305,16 @@ theorem IsWeakEvolutionSolution.exists_integral_cutoff_diffQuot_weakPartial_le
         (∫ t, ζ t * (∑ i, ∫ z, (η z * DifferentialGeometry.Analysis.Sobolev.diffQuot k h
           (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t)) z)^2) ∂timeMeasure T) ≤
           C * ((K : ℝ) + 1) * ∫ t, ‖u t‖ ^ 2 ∂timeMeasure T := by
-  obtain ⟨δ, hδ, C, hC, hbound⟩ := exists_uniform_integral_cutoff_diffQuot_weakPartial_le
+  letI : Norm (H1ComplDirichlet q) := inferInstance
+  have hBound := exists_uniform_integral_cutoff_diffQuot_weakPartial_le
     (hG := hG) (hT := hT) (hreg := hreg) (hX := hX) (htrace := htrace)
     hXcont hacont α hΩ hΩc hΩs hΩ' hΩ'' hΩ'c hΩ'Ω hΩ''c
       hη hηc hηs hr hroom φ hφ hXsmooth hηb hlam hcoer
+  let δ := hBound.choose
+  have hδ : 0 < δ := hBound.choose_spec.1
+  let C := hBound.choose_spec.2.choose
+  have hC : 0 ≤ C := hBound.choose_spec.2.choose_spec.1
+  have hbound := hBound.choose_spec.2.choose_spec.2
   exact ⟨δ, hδ, C, hC, hbound f₀ u hu⟩
 
 theorem exists_uniform_integral_Icc_diffQuot_weakPartial_le
@@ -337,14 +371,39 @@ theorem exists_uniform_integral_Icc_diffQuot_weakPartial_le
         (∫ t in Icc t₀ t₁, (∑ i, ∫ z, (η z * DifferentialGeometry.Analysis.Sobolev.diffQuot k h
           (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t)) z)^2) ∂timeMeasure T) ≤
           C * ∫ t, ‖u t‖ ^ 2 ∂timeMeasure T := by
-  obtain ⟨δ, hδ, C, hC, hbound⟩ :=
+  letI : Norm (H1ComplDirichlet q) := inferInstance
+  have hBound :=
     exists_uniform_integral_cutoff_diffQuot_weakPartial_le
       (hG := hG) (hT := hT) (hreg := hreg) (hX := hX) (htrace := htrace) hXcont hacont α hΩ hΩc hΩs
       hΩ' hΩ'' hΩ'c hΩ'Ω hΩ''c hη hηc hηs hr hroom φ hφ hXsmooth hηb hlam hcoer
-  obtain ⟨ζ, K, hζsmooth, hζc, hζpos, hζb, hζlip, hζ0, hζT, hζone⟩ :=
+  let δ := hBound.choose
+  have hδ : 0 < δ := hBound.choose_spec.1
+  let C := hBound.choose_spec.2.choose
+  have hC : 0 ≤ C := hBound.choose_spec.2.choose_spec.1
+  have hbound := hBound.choose_spec.2.choose_spec.2
+  have hTimeCutoff :=
     DifferentialGeometry.Analysis.Parabolic.Energy.exists_smooth_timeCutoff_eq_one_on_Icc ht₀ ht₁
+  let ζ := hTimeCutoff.choose
+  have hTimeCutoff₁ := hTimeCutoff.choose_spec
+  let K := hTimeCutoff₁.choose
+  have hTimeCutoff₂ := hTimeCutoff₁.choose_spec
+  have hζsmooth := hTimeCutoff₂.1
+  have hTimeCutoff₃ := hTimeCutoff₂.2
+  have hζc := hTimeCutoff₃.1
+  have hTimeCutoff₄ := hTimeCutoff₃.2
+  have hζpos := hTimeCutoff₄.1
+  have hTimeCutoff₅ := hTimeCutoff₄.2
+  have hζb := hTimeCutoff₅.1
+  have hTimeCutoff₆ := hTimeCutoff₅.2
+  have hζlip := hTimeCutoff₆.1
+  have hTimeCutoff₇ := hTimeCutoff₆.2
+  have hζ0 := hTimeCutoff₇.1
+  have hTimeCutoff₈ := hTimeCutoff₇.2
+  have hζT := hTimeCutoff₈.1
+  have hζone := hTimeCutoff₈.2
   have hζ : MemLp ζ ∞ volume := hζsmooth.continuous.memLp_of_hasCompactSupport hζc
-  refine ⟨min δ r, lt_min hδ hr, C * ((K : ℝ) + 1), by positivity, ?_⟩
+  refine ⟨min δ r, lt_min hδ hr, C * ((K : ℝ) + 1),
+    mul_nonneg hC (add_nonneg K.coe_nonneg zero_le_one), ?_⟩
   intro f₀ u hu
   have hbound' := hbound f₀ u hu
   intro k h hh
@@ -422,10 +481,16 @@ theorem IsWeakEvolutionSolution.exists_integral_Icc_diffQuot_weakPartial_le
         (∫ t in Icc t₀ t₁, (∑ i, ∫ z, (η z * DifferentialGeometry.Analysis.Sobolev.diffQuot k h
           (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t)) z)^2) ∂timeMeasure T) ≤
           C * ∫ t, ‖u t‖ ^ 2 ∂timeMeasure T := by
-  obtain ⟨δ, hδ, C, hC, hbound⟩ := exists_uniform_integral_Icc_diffQuot_weakPartial_le
+  letI : Norm (H1ComplDirichlet q) := inferInstance
+  have hBound := exists_uniform_integral_Icc_diffQuot_weakPartial_le
     (hG := hG) (hT := hT) (hreg := hreg) (hX := hX) (htrace := htrace)
     hXcont hacont α hΩ hΩc hΩs hΩ' hΩ'' hΩ'c hΩ'Ω hΩ''c
       hη hηc hηs hr hroom φ hφ hXsmooth hηb hlam hcoer ht₀ ht₁
+  let δ := hBound.choose
+  have hδ : 0 < δ := hBound.choose_spec.1
+  let C := hBound.choose_spec.2.choose
+  have hC : 0 ≤ C := hBound.choose_spec.2.choose_spec.1
+  have hbound := hBound.choose_spec.2.choose_spec.2
   exact ⟨δ, hδ, C, hC, hbound f₀ u hu⟩
 
 theorem IsWeakEvolutionSolution.exists_ae_hasWeakPartialDeriv_localWeakPartial
@@ -483,9 +548,15 @@ theorem IsWeakEvolutionSolution.exists_ae_hasWeakPartialDeriv_localWeakPartial
       ∃ v : Lp ℝ 2 (((timeMeasure T).restrict (Icc t₀ t₁)).prod (volume.restrict Ω₀)),
         ∀ᵐ t ∂(timeMeasure T).restrict (Icc t₀ t₁), DeGiorgi.HasWeakPartialDeriv k
           (fun z => v (t, z)) (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t)) Ω₀ := by
-  obtain ⟨δ, hδ, C, hC, hbound⟩ :=
+  letI : Norm (H1ComplDirichlet q) := inferInstance
+  have hBound :=
     hu.exists_integral_Icc_diffQuot_weakPartial_le hXcont hacont α hΩ hΩc hΩs
       hΩ' hΩ'' hΩ'c hΩ'Ω hΩ''c hη hηc hηs hr hroom φ hφ hXsmooth hηb hlam hcoer ht₀ ht₁
+  let δ := hBound.choose
+  have hδ : 0 < δ := hBound.choose_spec.1
+  let C := hBound.choose_spec.2.choose
+  have hC : 0 ≤ C := hBound.choose_spec.2.choose_spec.1
+  have hbound := hBound.choose_spec.2.choose_spec.2
   let μ := (timeMeasure T).restrict (Icc t₀ t₁)
   have huμ : MemLp u 2 μ := (Lp.memLp u).mono_measure Measure.restrict_le_self
   let uμ : Lp (H1ComplDirichlet q) 2 μ := huμ.toLp u
@@ -494,9 +565,11 @@ theorem IsWeakEvolutionSolution.exists_ae_hasWeakPartialDeriv_localWeakPartial
   let A := dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i
   let w := dirichletLocalSpacetimeWeakPartialLp q α hΩ hΩc hΩs μ i uμ
   have hw : MemLp w 2 (μ.prod (volume.restrict Ω)) := Lp.memLp w
-  obtain ⟨L, hL, hinverse⟩ :=
+  have hCutoffSpace :=
     DifferentialGeometry.Analysis.Sobolev.exists_ae_hasWeakPartialDeriv_of_integral_sq_diffQuot_cutoff_le
       (μ := μ) (hη.of_le (by simp)) hηc
+  let L := hCutoffSpace.choose
+  have hL : 0 ≤ L := hCutoffSpace.choose_spec.1
   have hroom' : Metric.cthickening (min δ r) (tsupport η) ⊆ Ω :=
     (Metric.cthickening_mono (min_le_right δ r) _).trans
       ((Metric.cthickening_subset_of_subset r (hηs.trans subset_closure)).trans
@@ -538,8 +611,11 @@ theorem IsWeakEvolutionSolution.exists_ae_hasWeakPartialDeriv_localWeakPartial
       have hf : ∀ j ∈ Finset.univ, 0 ≤ f j := fun _ _ => integral_nonneg fun z => sq_nonneg _
       exact Finset.single_le_sum (s := Finset.univ) hf (Finset.mem_univ i)
     exact hmono.trans (hbound k h (hh.trans (min_le_left _ _)))
-  obtain ⟨v, hv, hvweak⟩ := hinverse hΩ.measurableSet hΩ₀ hηone hw k
+  have hvExists := hCutoffSpace.choose_spec.2 hΩ.measurableSet hΩ₀ hηone hw k
     (lt_min hδ hr) hroom' hnorm
+  let v := hvExists.choose
+  have hv := hvExists.choose_spec.1
+  have hvweak := hvExists.choose_spec.2
   refine ⟨v, ?_⟩
   filter_upwards [hvweak, dirichletLocalSpacetimeWeakPartialLp_coeFn q α hΩ hΩc hΩs μ i uμ,
     huμeq] with t ht hwt hut
@@ -598,13 +674,25 @@ theorem IsWeakEvolutionSolution.exists_ae_hasWeakPartialDeriv_localWeakPartial_o
       ∃ v : Lp ℝ 2 (((timeMeasure T).restrict (Icc t₀ t₁)).prod (volume.restrict Ω₀)),
         ∀ᵐ t ∂(timeMeasure T).restrict (Icc t₀ t₁), DeGiorgi.HasWeakPartialDeriv k
           (fun z => v (t, z)) (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t)) Ω₀ := by
+  letI : Norm (H1ComplDirichlet q) := inferInstance
   have hΩ₀c : IsCompact (closure Ω₀) :=
     hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
-  obtain ⟨Ω', hΩ', hKΩ', hΩ'Ω, hΩ'c⟩ :=
-    exists_open_between_and_isCompact_closure hΩ₀c hΩ hΩ₀Ω
-  obtain ⟨Ω'', hΩ'', hKΩ'', hΩ''Ω', hΩ''c⟩ :=
-    exists_open_between_and_isCompact_closure hΩ₀c hΩ' hKΩ'
-  obtain ⟨r, hr, hroom⟩ := hΩ''c.exists_cthickening_subset_open hΩ' hΩ''Ω'
+  have hBetween := exists_open_between_and_isCompact_closure hΩ₀c hΩ hΩ₀Ω
+  let Ω' := hBetween.choose
+  have hΩ' := hBetween.choose_spec.1
+  have hKΩ' := hBetween.choose_spec.2.1
+  have hΩ'Ω := hBetween.choose_spec.2.2.1
+  have hΩ'c := hBetween.choose_spec.2.2.2
+  have hBetween' := exists_open_between_and_isCompact_closure hΩ₀c hΩ' hKΩ'
+  let Ω'' := hBetween'.choose
+  have hΩ'' := hBetween'.choose_spec.1
+  have hKΩ'' := hBetween'.choose_spec.2.1
+  have hΩ''Ω' := hBetween'.choose_spec.2.2.1
+  have hΩ''c := hBetween'.choose_spec.2.2.2
+  have hCthick := hΩ''c.exists_cthickening_subset_open hΩ' hΩ''Ω'
+  let r := hCthick.choose
+  have hr : 0 < r := hCthick.choose_spec.1
+  have hroom := hCthick.choose_spec.2
   obtain ⟨ε, η, hε, _, hη, hηc, hηrange, hηone, hηs⟩ :=
     DifferentialGeometry.Analysis.Sobolev.Euclidean.exists_smooth_cutoff_with_neighborhood
       hΩ₀c hΩ'' hKΩ''
@@ -614,9 +702,11 @@ theorem IsWeakEvolutionSolution.exists_ae_hasWeakPartialDeriv_localWeakPartial_o
     exact (abs_le.mpr ⟨by linarith [hz.1], hz.2⟩)
   let U := toEuclidean (E := EuclideanSpace ℝ (Fin n)) '' interior (extChartAt I_hs α).target
   have hU : IsOpen U := (toEuclidean (E := EuclideanSpace ℝ (Fin n))).isOpenMap _ isOpen_interior
-  obtain ⟨φ, _, hφ⟩ :=
+  have hChart :=
     DifferentialGeometry.Analysis.Sobolev.Chart.exists_smoothMap_mul_chartDensity_eq_one
       q α hU (Subset.rfl : U ⊆ U) hΩc hΩs
+  let φ := hChart.choose
+  have hφ := hChart.choose_spec.2
   obtain ⟨lam, hlam, hcoer⟩ :=
     DifferentialGeometry.Analysis.Laplacian.MetricExtension.exists_uniform_inv_gram_quadratic_lower_bound
       hG isCompact_Icc hreg α hΩc (hΩs.trans (image_mono interior_subset))
@@ -679,7 +769,7 @@ theorem IsWeakEvolutionSolution.ae_memWkp_two_chartInverse
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp 2 2
         (fun z => H1ComplDirichletToLp q (u t)
           ((extChartAt I_hs α).symm ((toEuclidean (E := EuclideanSpace ℝ (Fin n))).symm z))) Ω₀ := by
-  obtain hsecond := hu.exists_ae_hasWeakPartialDeriv_localWeakPartial_on hXcont hacont
+  have hsecond := hu.exists_ae_hasWeakPartialDeriv_localWeakPartial_on hXcont hacont
     α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω
   choose v hv using hsecond
   have hsecond' := ae_all_iff.mpr (fun i => ae_all_iff.mpr (hv i))
@@ -747,9 +837,11 @@ theorem IsWeakEvolutionSolution.exists_lp_divergence_localWeakPartial
   intro μ A V
   choose H hH using hu.exists_ae_hasWeakPartialDeriv_localWeakPartial_on hXcont hacont
     α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω
-  obtain ⟨F, _, hF⟩ := exists_lp_divergence_localWeakPartial_of_hasWeakPartialDeriv
+  have hDiv := exists_lp_divergence_localWeakPartial_of_hasWeakPartialDeriv
     hG isCompact_Icc hreg (ae_restrict_mem measurableSet_Icc) q u α hΩ hΩc hΩs hΩ₀
     (subset_closure.trans hΩ₀Ω) (Icc t₀ t₁) H hH
+  let F := hDiv.choose
+  have hF := hDiv.choose_spec.2
   exact ⟨F, hF⟩
 
 
@@ -793,6 +885,7 @@ theorem IsWeakEvolutionSolution.exists_lp_symmetric_weak_second_deriv
         (fun z => v i k (t, z)) (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t)) Ω₀) ∧
       ∀ i k, v i k = v k i := by
   classical
+  letI : SFinite (volume.restrict Ω₀) := inferInstance
   choose v hv using hu.exists_ae_hasWeakPartialDeriv_localWeakPartial_on hXcont hacont
     α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω
   refine ⟨v, hv, ?_⟩

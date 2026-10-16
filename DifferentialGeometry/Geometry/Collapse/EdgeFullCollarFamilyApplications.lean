@@ -100,12 +100,13 @@ theorem edge_family_shared_smoothing_rankTwo :
     E _ _ _ _ H _ I _ M m _ _ _ hM _ _ _ g hEnorm A P Q ρ hρpos hP hA hQp hdist hheight hcover
     hpA hborder hbordercover hsec hρ hρs
   obtain ⟨F, -, -, hcent⟩ := hΔfam σ ε μ τ κ b Λ hσ hσσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ hκ hκκ₀ hb
-    hbb₀ hlam (by linarith) E H I M g hEnorm A P Q ρ hρpos hP hA hQp hdist hheight hcover hpA
-    hborder hbordercover hsec hρ hρs
-  refine ⟨F, fun p hp => ⟨radialScaled_value_clause (A := A) (hρpos p) (hcent p hp).1, ?_⟩⟩
-  intro hmetric gR hnR Y _ y₀ α hsecb hQα f hfs hfL hfval htest x hx hfx hη hη' y hy
-  have hJall := (hcent p hp).2 Y y₀ α hsecb hQα f hfs hfL hfval htest x hx hfx hη hη'
-  obtain ⟨_hq, _hΦ, hJ⟩ := hJall
-  exact hJ.2.1 y hy
+    hbb₀ hlam (by linarith only [hbudget]) E H I M g hEnorm A P Q ρ hρpos hP hA hQp hdist
+    hheight hcover hpA hborder hbordercover hsec hρ hρs
+  refine ⟨F, fun p hp => ?_⟩
+  have hc := hcent p hp
+  refine ⟨radialScaled_value_clause (A := A) (hρpos p) hc.1, ?_⟩
+  intro hmetric gR hnR Y _ y₀ α hsecb hQα f hfs hfL hfval htest x hx hfx hη hη'
+  obtain ⟨_hq, _hΦ, hJ⟩ := hc.2 Y y₀ α hsecb hQα f hfs hfL hfval htest x hx hfx hη hη'
+  exact hJ.2.1
 
 end DifferentialGeometry.Geometry.Collapse

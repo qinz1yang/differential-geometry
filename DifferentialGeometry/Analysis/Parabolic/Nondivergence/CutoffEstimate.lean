@@ -50,7 +50,8 @@ theorem eLpNorm_cutoff_residual_le
       have hd2ηzero : fderiv ℝ (fun y => fderiv ℝ η y ex) x = 0 :=
         fderiv_of_notMem_tsupport ℝ
           (fun h => hx (hηs (tsupport_fderiv_apply_subset ℝ ex h)))
-      simp [r, hηzero, hdηzero, hd2ηzero]
+      simp only [r, hηzero, hdηzero, hd2ηzero]
+      simp
   have hrnorm : eLpNorm r p μ = eLpNorm r p (μ.restrict Ω) := by
     rw [← hr, eLpNorm_indicator_eq_eLpNorm_restrict hΩ, hr]
   let F : E → ℝ := fun x => ‖f x‖
@@ -58,8 +59,12 @@ theorem eLpNorm_cutoff_residual_le
   let D : E → ℝ := fun x => ‖du x‖
   let C : ℝ := Kt + A * Kxx
   let B : ℝ := 2 * A * Kx
-  have hC : 0 ≤ C := by dsimp [C]; positivity
-  have hB : 0 ≤ B := by dsimp [B]; positivity
+  have hC : 0 ≤ C := by
+    dsimp [C]
+    exact add_nonneg Kt.coe_nonneg (mul_nonneg A.coe_nonneg Kxx.coe_nonneg)
+  have hB : 0 ≤ B := by
+    dsimp [B]
+    exact mul_nonneg (mul_nonneg (by norm_num) A.coe_nonneg) Kx.coe_nonneg
   have hm : ∀ᵐ x ∂μ.restrict Ω,
       ‖r x‖ ≤ (((K0 : ℝ) • F + C • U + B • D) x) := by
     filter_upwards [ha, hη, hηt, hηx, hηxx] with x hax hηz hηtz hηxz hηxxz
@@ -78,7 +83,17 @@ theorem eLpNorm_cutoff_residual_le
         exact add_le_add ht (mul_le_mul_of_nonneg_left hx (norm_nonneg _))
       _ ≤ K0 * ‖f x‖ + Kt * ‖u x‖ +
           A * (2 * Kx * ‖du x‖ + Kxx * ‖u x‖) := by
-        gcongr
+        have h1 : ‖η x‖ * ‖f x‖ ≤ K0 * ‖f x‖ :=
+          mul_le_mul_of_nonneg_right hηz (norm_nonneg _)
+        have h2 : ‖fderiv ℝ η x et‖ * ‖u x‖ ≤ Kt * ‖u x‖ :=
+          mul_le_mul_of_nonneg_right hηtz (norm_nonneg _)
+        have h3 : 2 * ‖fderiv ℝ η x ex‖ * ‖du x‖ ≤ 2 * Kx * ‖du x‖ :=
+          mul_le_mul_of_nonneg_right
+            (mul_le_mul_of_nonneg_left hηxz (by norm_num)) (norm_nonneg _)
+        have h4 : ‖fderiv ℝ (fun y => fderiv ℝ η y ex) x ex‖ * ‖u x‖ ≤ Kxx * ‖u x‖ :=
+          mul_le_mul_of_nonneg_right hηxxz (norm_nonneg _)
+        exact add_le_add (add_le_add h1 h2)
+          (mul_le_mul hax (add_le_add h3 h4) (by positivity) A.coe_nonneg)
       _ = _ := by dsimp [C, B]; ring
   calc
     eLpNorm r p μ = eLpNorm r p (μ.restrict Ω) := hrnorm

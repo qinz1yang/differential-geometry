@@ -48,18 +48,19 @@ theorem exists_connected_compact_factor_of_growing_sectional_lower_bound
         PointedGHConverges (fun i => b (φ i)) w ∧
         ∃ e : Y ≃ᵢ WithLp 2 (ℝ × W), e q = WithLp.toLp 2 ((0 : ℝ), w) := by
   obtain ⟨Y, mY, q, φ, hφ, hcY, hpY, hconv, -⟩ :=
-    exists_pointed_limit_of_growing_sectional_lower_bound g hmetric p hκ hκzero hρ hsec
+    exists_pointed_limit_of_growing_sectional_lower_bound (E := E) (H := H) (I := I) (X := X)
+      g hmetric p hκ hκzero hρ hsec
   let := mY
-  have hcurves : ∀ n, ∀ a c : X (φ n), ∀ ε : ℝ, 0 < ε →
-      ∃ γ : unitInterval → X (φ n), Continuous γ ∧ γ 0 = a ∧ γ 1 = c ∧
-        eVariationOn γ univ < ENNReal.ofReal (dist a c + ε) :=
-    fun n a c _ hε => DifferentialGeometry.Geometry.Metric.exists_arbitrarily_short_riemannian_curve
-      (g (φ n)) (hmetric (φ n)) a c hε
+  have hcurves := fun (n : ℕ) (a c : X (φ n)) (_ε : ℝ) (hε : 0 < _ε) =>
+    DifferentialGeometry.Geometry.Metric.exists_arbitrarily_short_riemannian_curve
+      (E := E) (H := H) (I := I) (M := X (φ n)) (g (φ n)) (hmetric (φ n)) a c hε
   obtain ⟨W, mW, w, ψ, hψ, -, -, hcpt, hconnW, hdiam, hb, hx, e, he⟩ :=
-    hconv.exists_connected_compact_factor_of_approximate_products hcurves
-      (fun i => f (φ i)) (hδ.comp hφ.tendsto_atTop) (fun i => hD (φ i))
+    hconv.exists_connected_compact_factor_of_approximate_products
+      (E := ℝ) (X := fun n => X (φ n)) (Y := Y) (p := fun i => p (φ i)) (q := q)
+      hcurves (fun i => f (φ i)) (hδ.comp hφ.tendsto_atTop) (fun i => hD (φ i))
   let := mW
   exact ⟨Y, W, mY, mW, q, w, φ ∘ ψ, hφ.comp hψ, hcY, hpY,
-    hconv.connectedSpace_of_short_curves hcurves, hx, hcpt, hconnW, hdiam, hb, e, he⟩
+    hconv.connectedSpace_of_short_curves (X := fun n => X (φ n)) (Y := Y) hcurves,
+    hx, hcpt, hconnW, hdiam, hb, e, he⟩
 
 end GC.MetricGeometry

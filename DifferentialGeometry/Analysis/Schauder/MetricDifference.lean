@@ -95,28 +95,20 @@ theorem metricDifference_c2_holder_half_uniform_bound
     exact tensorChartComp_contDiff (I := I) (M := M) gBase 0 2
       (metricDifferenceCcTensor (I := I) (M := M) gBase (gSeq k))
       α (![] : Fin 0 → Fin (Module.finrank ℝ E)) Jdx
-  have hlip : LipschitzWith ⟨Cjet, hCjet⟩ (iteratedFDeriv ℝ 2 u) := by
-    refine iteratedFDeriv_lipschitz hu hCjet ?_
-    intro y
-    simpa only [u] using hjet α k Jdx 3 (by omega) y
+  have hlip := iteratedFDeriv_lipschitz (m := 2) hu hCjet (fun y => by
+    simpa only [u] using hjet α k Jdx 3 (by omega) y)
   refine ⟨?_, ?_⟩
   · intro j hj y
     simpa only [u] using hjet α k Jdx j (hj.trans (by omega)) y
-  · have h2 : ∀ y : EuclN, ‖iteratedFDeriv ℝ 2 u y‖ ≤ Cjet := by
-      intro y
-      simpa only [u] using hjet α k Jdx 2 (by omega) y
+  · have h2 := fun y => hjet α k Jdx 2 (by omega) y
     have hzero : HolderWith Cα 0 (iteratedFDeriv ℝ 2 u) :=
       DifferentialGeometry.Analysis.Schauder.holderWith_zero_of_norm_le (B := ⟨Cjet, hCjet⟩) h2
-    have hmono : ⟨Cjet, hCjet⟩ ≤ Cα := by
-      dsimp only [Cα]
-      change (⟨Cjet, hCjet⟩ : ℝ≥0) ≤ 2 * (⟨Cjet, hCjet⟩ : ℝ≥0)
-      change Cjet ≤ 2 * Cjet
-      linarith
+    have hmono : ⟨Cjet, hCjet⟩ ≤ 2 * (⟨Cjet, hCjet⟩ : ℝ≥0) :=
+      le_mul_of_one_le_left bot_le one_le_two
     have hone : HolderWith Cα 1 (iteratedFDeriv ℝ 2 u) :=
       hlip.holderWith.mono hmono
-    have hhalf0 : (0 : ℝ≥0) ≤ 1 / 2 := by norm_num
+    have hhalf0 : (0 : ℝ≥0) ≤ 1 / 2 := bot_le
     have hhalf1 : (1 / 2 : ℝ≥0) ≤ 1 := by norm_num
-    change HolderWith Cα (1 / 2 : ℝ≥0) (iteratedFDeriv ℝ 2 u)
     simpa only [max_self] using hzero.of_le_of_le hone hhalf0 hhalf1
 
 end DifferentialGeometry.PDE.RicciFlow

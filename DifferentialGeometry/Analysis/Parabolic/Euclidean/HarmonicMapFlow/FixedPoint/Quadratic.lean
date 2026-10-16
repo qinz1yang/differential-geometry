@@ -95,7 +95,7 @@ theorem existsUnique_harmonicMapFlow_quadratic_fixedPoint
         sourcePot (fun z ↦ harmonicMapFlowStateQuadraticSource Q (path u) (grad u) z) = u ∧
       PathUniformBound T R (path u) ∧ GradientWeightedBound T R (grad u) ∧
         GradientCarlesonBound T C (grad u) := by
-  have hK0 : 0 ≤ K := by nlinarith [hQ.K0]
+  have hK0 : 0 ≤ K := by linarith only [hQ.K0]
   have hrate0 : 0 ≤ harmonicMapFlowQuadraticContractionRate eps K L R := by
     unfold harmonicMapFlowQuadraticContractionRate
     exact add_nonneg
@@ -111,11 +111,13 @@ theorem existsUnique_harmonicMapFlow_quadratic_fixedPoint
   have hΦzero : Φ 0 = seed := by
     have hflux : harmonicMapFlowQuadraticFlux A grad (0 : X) = 0 := by
       funext z
-      simp only [harmonicMapFlowQuadraticFlux, M.grad_zero, Pi.zero_apply, map_zero]
+      simp only [harmonicMapFlowQuadraticFlux, M.grad_zero, Pi.zero_apply]
+      exact map_zero (A z)
     have hsource :
         (fun z ↦ harmonicMapFlowStateQuadraticSource Q (path (0 : X)) (grad 0) z) = 0 := by
       funext z
-      simp only [harmonicMapFlowStateQuadraticSource, M.grad_zero, Pi.zero_apply, map_zero]
+      simp only [harmonicMapFlowStateQuadraticSource, M.grad_zero, Pi.zero_apply]
+      exact map_zero ((Q z (path (0 : X) z)) 0)
     simp only [Φ, hflux, hsource, H.flux_zero, H.source_zero, add_zero]
   have hΦ0 : ‖Φ 0‖ ≤ (1 - (κ : ℝ)) * R := by
     rw [hΦzero]
@@ -162,21 +164,13 @@ theorem existsUnique_harmonicMapFlow_quadratic_fixedPoint
             sourcePot (fun z ↦ harmonicMapFlowStateQuadraticSource Q (path v) (grad v) z)) := by
       simp only [Φ]
       abel
+    have harith :
+        4 * eps * D + (K * R + 3 * L * R ^ 2) * D = (κ : ℝ) * dist u v := by
+      rw [show (κ : ℝ) = harmonicMapFlowQuadraticContractionRate eps K L R from rfl, dist_eq_norm]
+      simp only [harmonicMapFlowQuadraticContractionRate, D]
+      ring
     rw [hsplit]
-    calc
-      ‖(fluxPot (harmonicMapFlowQuadraticFlux A grad u) - fluxPot (harmonicMapFlowQuadraticFlux A grad v)) +
-          (sourcePot (fun z ↦ harmonicMapFlowStateQuadraticSource Q (path u) (grad u) z) -
-            sourcePot (fun z ↦ harmonicMapFlowStateQuadraticSource Q (path v) (grad v) z))‖
-          ≤ ‖fluxPot (harmonicMapFlowQuadraticFlux A grad u) - fluxPot (harmonicMapFlowQuadraticFlux A grad v)‖ +
-              ‖sourcePot (fun z ↦ harmonicMapFlowStateQuadraticSource Q (path u) (grad u) z) -
-                sourcePot (fun z ↦ harmonicMapFlowStateQuadraticSource Q (path v) (grad v) z)‖ :=
-        norm_add_le _ _
-      _ ≤ 4 * eps * D + (K * R + 3 * L * R ^ 2) * D :=
-        add_le_add hflux hsource
-      _ = (κ : ℝ) * dist u v := by
-        rw [show (κ : ℝ) = harmonicMapFlowQuadraticContractionRate eps K L R from rfl, dist_eq_norm]
-        simp only [harmonicMapFlowQuadraticContractionRate, D]
-        ring
+    exact (norm_add_le _ _).trans ((add_le_add hflux hsource).trans_eq harith)
   obtain ⟨u, hu, huniq⟩ :=
     DifferentialGeometry.Analysis.exists_unique_fixedPoint_mem_closedBall
       M.R0 hκ hΦ0 hΦ

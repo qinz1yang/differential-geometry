@@ -110,13 +110,18 @@ theorem exists_boundary_graph_threshold_of_rim_hint_A01B (K : ℕ) (hK : 10 ≤ 
   refine ⟨n₀, fun n hn => ?_⟩
   obtain ⟨hm, mr, hsupp⟩ := hR n hn
   obtain ⟨oM⟩ := exists_member_orientation_HB (Sq.W n)
+  let Sup := (hm.supply_BSTD2 oM).some
+  have hpair := fun (DP : BoundaryAugmentedDataPV3 Sup (actualSlotsV2_BAUGD Sup) Γ Sg eg)
+      (C : BoundaryGaf02ChainE DP 0 Ξ c cw boundaryChainCutoffConst_BAUGD boundaryDerivBound_BDFB
+        cutoffKappa_BAUGP2 1) =>
+    hrimint Ξ Γ Sg eg c cw EW Sq V R n hm oM Sup hea mr rr DP C
   obtain ⟨Et, ⟨Dc, hDc⟩, hEt⟩ := member_output_to_labelled_certificate_A01B EW Sq R hm
-    (hm.supply_BSTD2 oM).some hea mr rr
+    Sup hea mr rr
     (fun hsep => by
       obtain ⟨DP, C, -⟩ := hsupp oM _ hsep
       exact ⟨DP, ⟨C⟩⟩)
-    (fun DP C => (hrimint Ξ Γ Sg eg c cw EW Sq V R n hm oM _ hea mr rr DP C).1)
-    (fun DP C => (hrimint Ξ Γ Sg eg c cw EW Sq V R n hm oM _ hea mr rr DP C).2)
+    (fun DP C => (hpair DP C).1)
+    (fun DP C => (hpair DP C).2)
   exact ⟨Et, ⟨Dc, hDc⟩, hEt⟩
 
 end DifferentialGeometry.Geometry.Collapse

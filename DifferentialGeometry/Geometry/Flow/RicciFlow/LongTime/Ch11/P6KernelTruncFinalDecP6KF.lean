@@ -435,10 +435,6 @@ theorem hcloseF_rings_noJ10_dec_P6KFT {η₁ : ℝ}
     FinalRingsDecBodyT_P6KFT.{u} (η₁ := η₁) (ε := ε) (C1₁ := C1₁) (C2₁ := C2₁) (Ctime₁ := Ctime₁)
       (C1' := C1') (C2' := C2') (Ctime' := Ctime') := by
   intro Ctime phi hphi K t htl htK G hG
-  obtain rfl : G = fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
-      ((htl n).trans (htK n)) le_rfl := funext hG
-  let G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
-    ((htl n).trans (htK n)) le_rfl
   intro Q T₀ tK p pF recordsK recordsF yG a₀ hHI hcanK hδF hacc hrad
     hord hscaleK hbirthA hpinchK0 hpinchF hslabK hderF hqR hnotK Kh hKh
   subst hKh
@@ -648,7 +644,7 @@ theorem hcloseF_rings_noJ10_dec_P6KFT {η₁ : ℝ}
   -- hctrl 环：G2a `exists_hctrl_lateHI_final_noJ10_P6JK2`
   obtain ⟨r₀, hr₀, hctrl⟩ := exists_hctrl_lateHI_final_noJ10_P6JK2
     (records := fun n => (K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n))
-    hphi htl htK (fun _ => rfl) (fun n => (K n).prefixRecords (Fin.last (K n).eventCount)
+    hphi htl htK hG (fun n => (K n).prefixRecords (Fin.last (K n).eventCount)
     (recordsF n)) hHI' hcan hδF' hqcan hpar hscale hbirthA' hθcap hpinch hslab hderG hnot' hT₀'
     hRt hanchor0 (fun n => (K n).toHistory) rfl σ y R hσ hyG hRn hRpos hRlim Hs rfl ts HEq.rfl ys
     hys Tn aSeed haT hsT has pT seedTrace L hL hgood ts aE haTE (fun n => le_refl (ts n)) haTE pTE
@@ -657,7 +653,7 @@ theorem hcloseF_rings_noJ10_dec_P6KFT {η₁ : ℝ}
   have hctrl' := hctrl r₀ hr₀ le_rfl
   -- prefix 环：J10GEN2A `false_of_selection_finalSlab_lateHI_prefix_full_P6JA`
   exact false_of_selection_finalSlab_lateHI_prefix_full_dec_P6KF hη hε hεW hεX hεN hC1 hC2 hCt
-    hphi htl htK (fun _ => rfl)
+    hphi htl htK hG
     (records := fun n => (K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n))
     (fun n => (K n).prefixRecords (Fin.last (K n).eventCount) (recordsF n)) hHI' hcan hδF' hqcan
     hpar hscale hbirthA' hθcap hpinch hslab hderG hnot' hT₀' hRt hanchor0

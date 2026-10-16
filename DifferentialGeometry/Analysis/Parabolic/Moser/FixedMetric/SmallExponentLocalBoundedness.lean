@@ -71,8 +71,8 @@ theorem summable_moserSmallExponentLocalBoundCost
       (bombieriGiustiLatePivot τ c k)
       (bombieriGiustiIncreasingLevel d D (k + 1))
   let degree := 2 * (n + 2)
-  have halpha : 0 < alpha := div_pos hp (by norm_num)
-  have hbeta : 0 < beta := by dsimp only [beta, alpha]; linarith
+  have halpha : 0 < alpha := div_pos hp two_pos
+  have hbeta : 0 < beta := by dsimp only [beta, alpha]; linarith only [hp_two]
   have htheta : 0 < theta := by norm_num [theta]
   rcases exists_polynomial_bound_canonicalLateBombieriGiustiReverseCost
       g hdim rho hτc hcd hdD hlowerUpper with ⟨C, hC, hcost⟩
@@ -82,13 +82,14 @@ theorem summable_moserSmallExponentLocalBoundCost
   have hR : 0 < R := Real.rpow_pos_of_pos (div_pos hbeta htheta) _
   have hK : 0 ≤ K := mul_nonneg halpha.le
     (Real.rpow_nonneg (mul_nonneg (zero_le_one.trans hC) hR.le) _)
+  have hFone : ∀ k, 1 ≤ F k := fun k ↦
+    one_le_moserLocalBoundFactor g hdim
+      (bombieriGiustiReciprocalLocalizer rho lower upper k) two_pos _ _ _
   have hF : ∀ k, F k ≤ C * (k + 1 : ℝ) ^ degree := by
     intro k
-    have hFone : 1 ≤ F k := by
-      exact one_le_moserLocalBoundFactor g hdim
-        (bombieriGiustiReciprocalLocalizer rho lower upper k)
-        (by norm_num) _ _ _
-    have hFsquare : F k ≤ (F k) ^ 2 := by nlinarith
+    have hFsquare : F k ≤ (F k) ^ 2 := by
+      rw [pow_two]
+      exact le_mul_of_one_le_left (zero_le_one.trans (hFone k)) (hFone k)
     calc
       F k ≤ (F k) ^ 2 := hFsquare
       _ = canonicalLateBombieriGiustiReverseCost (I := I) (M := M)
@@ -104,10 +105,7 @@ theorem summable_moserSmallExponentLocalBoundCost
     have hFR : F k * R ≤ (C * m ^ degree) * R :=
       mul_le_mul_of_nonneg_right (by simpa only [m] using hF k) hR.le
     have hrpow := Real.rpow_le_rpow
-      (mul_nonneg (zero_le_one.trans
-        (one_le_moserLocalBoundFactor g hdim
-          (bombieriGiustiReciprocalLocalizer rho lower upper k)
-          (by norm_num) _ _ _)) hR.le)
+      (mul_nonneg (zero_le_one.trans (hFone k)) hR.le)
       hFR (div_pos one_pos halpha).le
     calc
       alpha * (F k * R) ^ (1 / alpha) ≤
@@ -121,10 +119,10 @@ theorem summable_moserSmallExponentLocalBoundCost
               (pow_nonneg hm.le degree),
             ← Real.rpow_natCast, ← Real.rpow_mul hm.le]
         have hexponent : (degree : ℝ) * (1 / alpha) = (degree : ℝ) / alpha := by
-          field_simp [halpha.ne']
+          rw [mul_one_div]
         rw [hpower, hexponent]
         dsimp only [K, s]
-        ring
+        rw [mul_assoc]
       _ = K * (k + 1 : ℝ) ^ s := by rfl
   have hmajor : Summable (fun k : ℕ ↦
       theta ^ k * (K * (k + 1 : ℝ) ^ s)) := by
@@ -132,7 +130,7 @@ theorem summable_moserSmallExponentLocalBoundCost
       (r := theta) (by norm_num [theta]) (by norm_num [theta, Real.norm_eq_abs]) s
     refine (hs.mul_right K).congr ?_
     intro k
-    ring
+    rw [mul_assoc, mul_comm ((k + 1 : ℝ) ^ s) K]
   apply Summable.of_nonneg_of_le
   · intro k
     exact mul_nonneg (pow_nonneg htheta.le k)
@@ -152,8 +150,8 @@ theorem moserSmallExponentLocalBoundFactor_nonneg
   let alpha := p / 2
   let beta := 1 - alpha
   let theta : ℝ := 1 / 2
-  have halpha : 0 < alpha := div_pos hp (by norm_num)
-  have hbeta : 0 < beta := by dsimp only [beta, alpha]; linarith
+  have halpha : 0 < alpha := div_pos hp two_pos
+  have hbeta : 0 < beta := by dsimp only [beta, alpha]; linarith only [hp_two]
   unfold moserSmallExponentLocalBoundFactor
   apply tsum_nonneg
   intro k
@@ -202,8 +200,8 @@ private theorem local_boundedness_of_subsolution_of_lt_two
     (spatialCutoffBetween rho outerLower outerUpper) u p τ D
   let X : ℕ → ℝ := fun k ↦
     localizedSpacetimeSup (I := I) (cutoff k) u (a k) (b k)
-  have halpha : 0 < alpha := div_pos hp (by norm_num)
-  have halpha_one : alpha < 1 := by dsimp only [alpha]; linarith
+  have halpha : 0 < alpha := div_pos hp two_pos
+  have halpha_one : alpha < 1 := by dsimp only [alpha]; linarith only [hp_two]
   have hbeta : 0 < beta := sub_pos.mpr halpha_one
   have halphaBeta : alpha + beta = 1 := by dsimp only [beta]; ring
   have htheta : 0 < theta := by norm_num [theta]
@@ -227,7 +225,7 @@ private theorem local_boundedness_of_subsolution_of_lt_two
         have hmono := bombieriGiustiSpatialCutoff_mono
           rho hlowerUpper k x
         change (cutoff k).toFun x ^ 2 ≤ (cutoff (k + 1)).toFun x ^ 2 at hmono
-        rw [hzero, zero_pow (by norm_num : 2 ≠ 0)] at hmono
+        rw [hzero, zero_pow (by decide : 2 ≠ 0)] at hmono
         have hsquare : (cutoff k).toFun x ^ 2 = 0 :=
           le_antisymm hmono (sq_nonneg _)
         exact ih (sq_eq_zero_iff.mp hsquare)
@@ -252,10 +250,10 @@ private theorem local_boundedness_of_subsolution_of_lt_two
       exact bombieriGiustiIncreasingLevel_strictMono hdD (Nat.lt_succ_self k)
     have haOuterPivot : a (k + 1) < pivot k := by
       dsimp only [a, pivot, bombieriGiustiLatePivot]
-      linarith
+      linarith only [haOuterInner]
     have hpivotInner : pivot k < a k := by
       dsimp only [a, pivot, bombieriGiustiLatePivot]
-      linarith
+      linarith only [haOuterInner]
     have hpivotOuter : pivot k ≤ b (k + 1) :=
       hpivotInner.le.trans ((hab k).trans hbInnerOuter.le)
     have hpdeOuter : ∀ s ∈ Icc (a (k + 1)) (b (k + 1)), ∀ y : M,
@@ -274,11 +272,11 @@ private theorem local_boundedness_of_subsolution_of_lt_two
         rho hlowerUpper k y
       change (spatialMoserCutoff (localizer k) 0).toFun y ^ 2 ≤
         (cutoff (k + 1)).toFun y ^ 2 at hmono
-      rw [hzero, zero_pow (by norm_num : 2 ≠ 0)] at hmono
+      rw [hzero, zero_pow (by decide : 2 ≠ 0)] at hmono
       exact hy (sq_eq_zero_iff.mp (le_antisymm hmono (sq_nonneg _)))
     have hinterpolation := localizedSpacetimeRpowNorm_le_of_bound_on_cutoff
       (I := I) (M := M) (spatialMoserCutoff (localizer k) 0) u
-      hu.continuous hpos hp (by linarith : p ≤ 2) (hab (k + 1))
+      hu.continuous hpos hp (by linarith only [hp_two] : p ≤ 2) (hab (k + 1))
       (hXpos (k + 1)) hnormBound
     have hnormMono : localizedSpacetimeRpowNorm (I := I) (M := M)
         (spatialMoserCutoff (localizer k) 0) u p (a (k + 1)) (b (k + 1)) ≤ N := by
@@ -318,7 +316,7 @@ private theorem local_boundedness_of_subsolution_of_lt_two
         rho hlowerUpper k y hy
     have hlocal := local_boundedness_of_subsolution
       (I := I) (M := M) g hdim (localizer k) u hu hpos
-        (p₀ := 2) (by norm_num) haOuterPivot hpivotOuter hpdeOuter
+        (p₀ := 2) le_rfl haOuterPivot hpivotOuter hpdeOuter
         s hsLocal y hyLocal
     have hlocal' : u s y ≤ F k *
         localizedSpacetimeRpowNorm (I := I) (M := M)
@@ -334,7 +332,7 @@ private theorem local_boundedness_of_subsolution_of_lt_two
             (a (k + 1)) (b (k + 1)) := hlocal'
       _ ≤ F k * (N ^ alpha * X (k + 1) ^ beta) :=
         mul_le_mul_of_nonneg_left hnormTwo (hFnonneg k)
-      _ = (F k * N ^ alpha) * X (k + 1) ^ beta := by ring
+      _ = (F k * N ^ alpha) * X (k + 1) ^ beta := by rw [mul_assoc]
   have hstructural := summable_moserSmallExponentLocalBoundCost
     (I := I) (M := M) g hdim rho hp hp_two hτc hcd hdD hlowerUpper
   have hstructural' : Summable (fun k : ℕ ↦ theta ^ k *
@@ -410,19 +408,19 @@ private theorem local_boundedness_of_subsolution_of_two_le
   let localizer := bombieriGiustiReciprocalLocalizer rho lower upper 0
   have haOuterPivot : aOuter < pivot := by
     dsimp only [aOuter, pivot, bombieriGiustiLatePivot]
-    have hdesc := bombieriGiustiDescendingLevel_strictAnti hτc (by omega : 0 < 1)
-    linarith
+    have hdesc := bombieriGiustiDescendingLevel_strictAnti hτc (by decide : 0 < 1)
+    linarith only [hdesc]
   have hpivotc : pivot < c := by
     dsimp only [pivot, bombieriGiustiLatePivot]
     rw [bombieriGiustiDescendingLevel_zero]
-    have hdesc := bombieriGiustiDescendingLevel_strictAnti hτc (by omega : 0 < 1)
+    have hdesc := bombieriGiustiDescendingLevel_strictAnti hτc (by decide : 0 < 1)
     have hdesc' : bombieriGiustiDescendingLevel τ c 1 < c := by
       simpa only [bombieriGiustiDescendingLevel_zero] using hdesc
     linarith
   have hdbOuter : d < bOuter := by
     dsimp only [bOuter]
     simpa only [bombieriGiustiIncreasingLevel_zero] using
-      bombieriGiustiIncreasingLevel_strictMono hdD (by omega : 0 < 1)
+      bombieriGiustiIncreasingLevel_strictMono hdD (by decide : 0 < 1)
   have hτaOuter : τ < aOuter := by
     exact bombieriGiustiDescendingLevel_gt hτc 1
   have hbOuterD : bOuter < D := by
@@ -460,7 +458,7 @@ private theorem local_boundedness_of_subsolution_of_two_le
     localizedSpacetimeRpowNorm (I := I) (M := M)
       (spatialCutoffBetween rho outerLower outerUpper) u p τ D := by
     apply localizedSpacetimeRpowNorm_mono_measure
-      (I := I) (M := M) u hu.continuous hpos (lt_of_lt_of_le (by norm_num) hp)
+      (I := I) (M := M) u hu.continuous hpos (lt_of_lt_of_le two_pos hp)
       hτaOuter.le hbOuterD.le
     intro y
     exact (reciprocalLocalizer_le_bombieriGiustiSpatialCutoff_succ

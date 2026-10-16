@@ -419,15 +419,8 @@ theorem hDrvJ_of_drvRes_DT_DJ {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ n : ℕ, n + 2 ≤ (qK n).modelOrder) ∧
           ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T := by
-  intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
-    seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
-    hball hdistσ hev hlt
-  exact @hDrvJ_of_drvRes_DT.{u} P g F q ε C1 C2 Ctime T₀ Qt
-    hε hεX hεN hεle hC2 hanti hder hfresh records hfine
-    (@drvResE_DT_of_DJ.{u} P g F q records ε C1 C2 Ctime T₀ Qt hres)
-    A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
-    seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
-    hball hdistσ hev hlt
+  exact hDrvJ_of_drvRes_DT hε hεX hεN hεle hC2 hanti hder hfresh records hfine
+    (drvResE_DT_of_DJ hres)
 
 /-- **hDext 桥孪生 DT 线（`_DJ`）**：`hDext_of_drvRes_DT` 陈述逐字，`hres : DrvResE_DT_DJ`。 -/
 theorem hDext_of_drvRes_DT_DJ {P : OrientedThreeStage.{u}} {g : P.Metric}

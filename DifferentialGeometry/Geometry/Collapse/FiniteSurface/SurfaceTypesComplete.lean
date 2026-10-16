@@ -52,10 +52,9 @@ theorem finiteSurface_complete_row
         (∀ x v w, k.inner (f x) (mfderiv (𝓡 2) (𝓡 2) f x v)
           (mfderiv (𝓡 2) (𝓡 2) f x w) = inner ℝ v w) ∧
         IsCoveringMap f ∧ Function.Surjective f) := by
-  refine ⟨fun o => ⟨finiteSurface_homeomorph_types o k hr hnorm hK,
-    finiteSurface_types o k hr hnorm hK⟩, ?_⟩
-  intro hflat
-  exact FiniteFlatSurface.exists_universalEuclideanCover_of_finite_flat k hr hnorm hflat
+  exact ⟨fun o => ⟨finiteSurface_homeomorph_types o k hr hnorm hK,
+    finiteSurface_types o k hr hnorm hK⟩,
+    fun hflat => FiniteFlatSurface.exists_universalEuclideanCover_of_finite_flat k hr hnorm hflat⟩
 
 theorem euclideanFiniteMetric_complete_row :
     (∀ _o : ManifoldOrientation (𝓡 2) E2 2,
@@ -75,18 +74,11 @@ theorem euclideanFiniteMetric_complete_row :
         (∀ x v w, FiniteFlatSurface.euclideanFiniteMetric.inner (f x) (mfderiv (𝓡 2) (𝓡 2) f x v)
           (mfderiv (𝓡 2) (𝓡 2) f x w) = inner ℝ v w) ∧
         IsCoveringMap f ∧ Function.Surjective f := by
-  have hnorm : ∀ (x : E2) (v : TangentSpace (𝓡 2) x),
-      ‖v‖ₑ = ENNReal.ofReal
-        (Real.sqrt (FiniteFlatSurface.euclideanFiniteMetric.inner x v v)) := by
-    intro x v
-    change ‖(v : E2)‖ₑ = ENNReal.ofReal (Real.sqrt (inner ℝ (v : E2) v))
-    rw [← norm_eq_sqrt_real_inner, ofReal_norm]
-  have hK : ∀ x (v w : TangentSpace (𝓡 2) x),
-      0 ≤ FiniteFlatSurface.euclideanFiniteMetric.sectionalCurvature x v w := by
-    intro x v w
-    rw [FiniteFlatSurface.euclideanFiniteMetric_flat]
-  have hrow := finiteSurface_complete_row (r := 3)
-    FiniteFlatSurface.euclideanFiniteMetric le_rfl hnorm hK
+  have hrow := finiteSurface_complete_row (r := 3) FiniteFlatSurface.euclideanFiniteMetric le_rfl
+    (fun x v => by
+      change ‖(v : E2)‖ₑ = ENNReal.ofReal (Real.sqrt (inner ℝ (v : E2) v))
+      rw [← norm_eq_sqrt_real_inner, ofReal_norm])
+    (fun x v w => le_of_eq (FiniteFlatSurface.euclideanFiniteMetric_flat x v w).symm)
   exact ⟨hrow.1, hrow.2 FiniteFlatSurface.euclideanFiniteMetric_flat⟩
 
 end DifferentialGeometry.Geometry.Collapse

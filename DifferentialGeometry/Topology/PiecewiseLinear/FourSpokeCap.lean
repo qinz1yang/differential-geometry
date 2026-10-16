@@ -542,9 +542,10 @@ theorem fourSpokeCap_sector_data_of_arcs
     isPLBall_of_isArc_subset_isPLSphere hE.isPLSphere_frontier (hβ 2).isArc (hβsub 2)
   have hβ3ball : IsPLBall 1 (β 3) :=
     isPLBall_of_isArc_subset_isPLSphere hE.isPLSphere_frontier (hβ 3).isArc (hβsub 3)
+  have hJ : ∀ i : Fin 4, IsJordanCurve (frontier (fourSpokeSector T α i)) :=
+    fun i => isJordanCurve_of_isPLSphere_one (hsector i).1.isPLSphere_frontier
   have hβ0cross : IsCrosscut (frontier (fourSpokeSector T α 0)) (β 0) (w 0) (w 1) := by
-    refine ⟨isJordanCurve_of_isPLSphere_one (hsector 0).1.isPLSphere_frontier, hβ 0,
-      hβ0ball.isPolyhedron.isPolygonal_of_isArcBetween (hβ 0), ?_, ?_, ?_⟩
+    refine ⟨hJ 0, hβ 0, hβ0ball.isPolyhedron.isPolygonal_of_isArcBetween (hβ 0), ?_, ?_, ?_⟩
     · rw [(hsector 0).2]
       exact Or.inl (Or.inl ((hTfE 0).symm.subset rfl |>.1))
     · rw [(hsector 0).2]
@@ -552,8 +553,7 @@ theorem fourSpokeCap_sector_data_of_arcs
     · rw [(hsector 0).2]
       exact hβ0sector
   have hβ1cross : IsCrosscut (frontier (fourSpokeSector T α 1)) (β 1) (w 1) (w 2) := by
-    refine ⟨isJordanCurve_of_isPLSphere_one (hsector 1).1.isPLSphere_frontier, hβ 1,
-      hβ1ball.isPolyhedron.isPolygonal_of_isArcBetween (hβ 1), ?_, ?_, ?_⟩
+    refine ⟨hJ 1, hβ 1, hβ1ball.isPolyhedron.isPolygonal_of_isArcBetween (hβ 1), ?_, ?_, ?_⟩
     · rw [(hsector 1).2]
       exact Or.inl (Or.inl ((hTfE 1).symm.subset rfl |>.1))
     · rw [(hsector 1).2]
@@ -561,8 +561,7 @@ theorem fourSpokeCap_sector_data_of_arcs
     · rw [(hsector 1).2]
       exact hβ1sector
   have hβ2cross : IsCrosscut (frontier (fourSpokeSector T α 2)) (β 2) (w 2) (w 3) := by
-    refine ⟨isJordanCurve_of_isPLSphere_one (hsector 2).1.isPLSphere_frontier, hβ 2,
-      hβ2ball.isPolyhedron.isPolygonal_of_isArcBetween (hβ 2), ?_, ?_, ?_⟩
+    refine ⟨hJ 2, hβ 2, hβ2ball.isPolyhedron.isPolygonal_of_isArcBetween (hβ 2), ?_, ?_, ?_⟩
     · rw [(hsector 2).2]
       exact Or.inl (Or.inl ((hTfE 2).symm.subset rfl |>.1))
     · rw [(hsector 2).2]
@@ -570,8 +569,7 @@ theorem fourSpokeCap_sector_data_of_arcs
     · rw [(hsector 2).2]
       exact hβ2sector
   have hβ3cross : IsCrosscut (frontier (fourSpokeSector T α 3)) (β 3) (w 3) (w 0) := by
-    refine ⟨isJordanCurve_of_isPLSphere_one (hsector 3).1.isPLSphere_frontier, hβ 3,
-      hβ3ball.isPolyhedron.isPolygonal_of_isArcBetween (hβ 3), ?_, ?_, ?_⟩
+    refine ⟨hJ 3, hβ 3, hβ3ball.isPolyhedron.isPolygonal_of_isArcBetween (hβ 3), ?_, ?_, ?_⟩
     · rw [(hsector 3).2]
       exact Or.inl (Or.inl ((hTfE 3).symm.subset rfl |>.1))
     · rw [(hsector 3).2]
@@ -690,7 +688,7 @@ theorem isCutPair_cap_sector_boundary
     rw [hfront, ← hT₀, ← hT₁]
     ext x
     simp only [mem_union]
-    tauto
+    simp only [or_assoc, or_comm, or_left_comm]
   have hEfront : Disjoint E (frontier D) := by
     rw [disjoint_left]
     intro x hxE hxfr
@@ -1361,12 +1359,12 @@ theorem exists_isPLHomeomorphOn_fourSpokeCap
   let Kₚ : Fin 4 → Set Plane := fun i => closure (inside (Iₚ i ∪ β' i))
   have hcap : ∀ i, IsCutPair (frontier (S i)) (w i) (w (i + 1)) (O i) (I i) := by
     intro i
-    simpa [S, O, I, R, P] using isCutPair_cap_sector_of_fourSpokeData hE hEint hcE harc
+    simpa only [S, O, I, R, P] using isCutPair_cap_sector_of_fourSpokeData hE hEint hcE harc
       hTf hTT hTfE hα hαD hsector i
   have hcapₚ : ∀ i, IsCutPair (frontier (Sₚ i)) (w' (π i)) (w' (π (i + 1)))
       (Oₚ i) (Iₚ i) := by
     intro i
-    simpa [Sₚ, Oₚ, Iₚ, Rₚ, Pₚ] using
+    simpa only [Sₚ, Oₚ, Iₚ, Rₚ, Pₚ] using
       isCutPair_cap_sector_of_fourSpokeData hE' hEint' hcE' harcₚ hTfₚ hTTₚ hTfEₚ hα'
         hαDₚ hsectorₚ i
   have hβball : ∀ i, IsPLBall 1 (β i) := by
@@ -1376,45 +1374,39 @@ theorem exists_isPLHomeomorphOn_fourSpokeCap
     intro i
     exact isPLBall_of_isArc_subset_isPLSphere hE'.isPLSphere_frontier (hβ' i).isArc
       (hβsubₚ i)
-  have hΩball : ∀ i, IsPLBall 2 (Ω i) := by
+  have hΩspec : ∀ i, IsPLBall 2 (closure (inside (O i ∪ β i))) ∧
+      frontier (closure (inside (O i ∪ β i))) = O i ∪ β i := by
     intro i
-    simpa [Ω] using (isPLBall_closure_inside_arc_union (hsector i).1 (hβball i)
-      (hβcross i) (hcap i)).1
-  have hΩfront : ∀ i, frontier (Ω i) = O i ∪ β i := by
+    exact isPLBall_closure_inside_arc_union (hsector i).1 (hβball i)
+      (hβcross i) (hcap i)
+  have hΩball : ∀ i, IsPLBall 2 (Ω i) := fun i => (hΩspec i).1
+  have hΩfront : ∀ i, frontier (Ω i) = O i ∪ β i := fun i => (hΩspec i).2
+  have hΩspecₚ : ∀ i, IsPLBall 2 (closure (inside (Oₚ i ∪ β' i))) ∧
+      frontier (closure (inside (Oₚ i ∪ β' i))) = Oₚ i ∪ β' i := by
     intro i
-    simpa [Ω] using (isPLBall_closure_inside_arc_union (hsector i).1 (hβball i)
-      (hβcross i) (hcap i)).2
-  have hΩballₚ : ∀ i, IsPLBall 2 (Ωₚ i) := by
-    intro i
-    simpa [Ωₚ] using (isPLBall_closure_inside_arc_union (hsectorₚ i).1 (hβballₚ i)
-      (hβcrossₚ i) (hcapₚ i)).1
-  have hΩfrontₚ : ∀ i, frontier (Ωₚ i) = Oₚ i ∪ β' i := by
-    intro i
-    simpa [Ωₚ] using (isPLBall_closure_inside_arc_union (hsectorₚ i).1 (hβballₚ i)
-      (hβcrossₚ i) (hcapₚ i)).2
+    exact isPLBall_closure_inside_arc_union (hsectorₚ i).1 (hβballₚ i)
+      (hβcrossₚ i) (hcapₚ i)
+  have hΩballₚ : ∀ i, IsPLBall 2 (Ωₚ i) := fun i => (hΩspecₚ i).1
+  have hΩfrontₚ : ∀ i, frontier (Ωₚ i) = Oₚ i ∪ β' i := fun i => (hΩspecₚ i).2
   have hsplit : ∀ i, Ω i ∪ K i = S i ∧ Ω i ∩ K i = β i := by
     intro i
-    simpa [Ω, K, O, I] using
+    simpa only [Ω, K, O, I] using
       closure_inside_arc_union_union_and_inter (hsector i).1 (hβcross i) (hcap i)
   have hsplitₚ : ∀ i, Ωₚ i ∪ Kₚ i = Sₚ i ∧ Ωₚ i ∩ Kₚ i = β' i := by
     intro i
-    simpa [Ωₚ, Kₚ, Oₚ, Iₚ] using
+    simpa only [Ωₚ, Kₚ, Oₚ, Iₚ] using
       closure_inside_arc_union_union_and_inter (hsectorₚ i).1 (hβcrossₚ i) (hcapₚ i)
   have hKball : ∀ i, IsPLBall 2 (K i) := by
     intro i
     have hu : (P i ∪ P (i + 1)) ∪ β i = P i ∪ β i ∪ P (i + 1) := by
-      ext x
-      simp only [mem_union]
-      tauto
+      rw [union_comm (P i) (P (i + 1)), union_assoc, union_comm (P (i + 1)) (P i ∪ β i)]
     dsimp [K, I]
     rw [hu]
-    simpa [P] using (hinner i).1
+    simpa only [P] using (hinner i).1
   have hKfront : ∀ i, frontier (K i) = P i ∪ β i ∪ P (i + 1) := by
     intro i
     have hu : (P i ∪ P (i + 1)) ∪ β i = P i ∪ β i ∪ P (i + 1) := by
-      ext x
-      simp only [mem_union]
-      tauto
+      rw [union_comm (P i) (P (i + 1)), union_assoc, union_comm (P (i + 1)) (P i ∪ β i)]
     dsimp [K, I]
     rw [hu]
     exact (hinner i).2
@@ -1422,19 +1414,15 @@ theorem exists_isPLHomeomorphOn_fourSpokeCap
     intro i
     have hu : (Pₚ i ∪ Pₚ (i + 1)) ∪ β' i =
         Pₚ i ∪ β' i ∪ Pₚ (i + 1) := by
-      ext x
-      simp only [mem_union]
-      tauto
+      rw [union_comm (Pₚ i) (Pₚ (i + 1)), union_assoc, union_comm (Pₚ (i + 1)) (Pₚ i ∪ β' i)]
     dsimp [Kₚ, Iₚ]
     rw [hu]
-    simpa [Pₚ] using (hinnerₚ i).1
+    simpa only [Pₚ] using (hinnerₚ i).1
   have hKfrontₚ : ∀ i, frontier (Kₚ i) = Pₚ i ∪ β' i ∪ Pₚ (i + 1) := by
     intro i
     have hu : (Pₚ i ∪ Pₚ (i + 1)) ∪ β' i =
         Pₚ i ∪ β' i ∪ Pₚ (i + 1) := by
-      ext x
-      simp only [mem_union]
-      tauto
+      rw [union_comm (Pₚ i) (Pₚ (i + 1)), union_assoc, union_comm (Pₚ (i + 1)) (Pₚ i ∪ β' i)]
     dsimp [Kₚ, Iₚ]
     rw [hu]
     exact (hinnerₚ i).2
@@ -1443,9 +1431,7 @@ theorem exists_isPLHomeomorphOn_fourSpokeCap
       intro i
       have hu : (P i ∪ P (i + 1)) ∪ β i =
           P i ∪ β i ∪ P (i + 1) := by
-        ext x
-        simp only [mem_union]
-        tauto
+        rw [union_comm (P i) (P (i + 1)), union_assoc, union_comm (P (i + 1)) (P i ∪ β i)]
       dsimp [K, I]
       rw [hu]
     rw [hK 0, hK 1, hK 2, hK 3]
@@ -1456,9 +1442,7 @@ theorem exists_isPLHomeomorphOn_fourSpokeCap
       intro i
       have hu : (Pₚ i ∪ Pₚ (i + 1)) ∪ β' i =
           Pₚ i ∪ β' i ∪ Pₚ (i + 1) := by
-        ext x
-        simp only [mem_union]
-        tauto
+        rw [union_comm (Pₚ i) (Pₚ (i + 1)), union_assoc, union_comm (Pₚ (i + 1)) (Pₚ i ∪ β' i)]
       dsimp [Kₚ, Iₚ]
       rw [hu]
     rw [hK 0, hK 1, hK 2, hK 3]
@@ -1505,22 +1489,22 @@ theorem exists_isPLHomeomorphOn_fourSpokeCap
         {w' (π i), w' (π (i + 1))} := fun i => (hcompₚ i).2.2
   have hRα : ∀ i, R i ∩ α i = {v i} := by
     intro i
-    simpa [R] using (hcomp i).1
+    simpa only [R] using (hcomp i).1
   have hRR : ∀ i, (R i ∪ α i) ∩ R (i + 1) = {v (i + 1)} := by
     intro i
-    simpa [R] using (hcompR i)
+    simpa only [R] using (hcompR i)
   have hOβ : ∀ i, O i ∩ β i = {w i, w (i + 1)} := by
     intro i
-    simpa [O, R] using (hcompI i)
+    simpa only [O, R] using (hcompI i)
   have hRαₚ : ∀ i, Rₚ i ∩ α' i = {v' (π i)} := by
     intro i
-    simpa [Rₚ] using (hcompₚ i).1
+    simpa only [Rₚ] using (hcompₚ i).1
   have hRRₚ : ∀ i, (Rₚ i ∪ α' i) ∩ Rₚ (i + 1) = {v' (π (i + 1))} := by
     intro i
-    simpa [Rₚ] using hcompRₚ i
+    simpa only [Rₚ] using hcompRₚ i
   have hOβₚ : ∀ i, Oₚ i ∩ β' i = {w' (π i), w' (π (i + 1))} := by
     intro i
-    simpa [Oₚ, Rₚ] using hcompIₚ i
+    simpa only [Oₚ, Rₚ] using hcompIₚ i
   have hTfront : ∀ i, T i ⊆ frontier (S i) := by
     intro i x hx
     rw [hsector i |>.2]
@@ -1624,7 +1608,7 @@ theorem exists_isPLHomeomorphOn_fourSpokeCap
       (hTT i (i + 1) (by omega)) hcR₁ hcR₀ (hTβ i) (hTnextβ i)
       (hinit i).outerArc.left_mem (hinit (i + 1)).outerArc.left_mem
       (hinit i).outerArc.right_mem (hinit (i + 1)).outerArc.right_mem sdiff_subset sdiff_subset
-    simpa [R] using h
+    simpa only [R] using h
   have hΩboundₚ : ∀ i,
       Ωₚ i ∩ T' (π i) = Rₚ i ∧ Ωₚ i ∩ T' (π (i + 1)) = Rₚ (i + 1) := by
     intro i
@@ -1641,7 +1625,7 @@ theorem exists_isPLHomeomorphOn_fourSpokeCap
       (hTTₚ i (i + 1) (by omega)) hcR₁ hcR₀ (hTβₚ i) (hTnextβₚ i)
       (hinitₚ i).outerArc.left_mem (hinitₚ (i + 1)).outerArc.left_mem
       (hinitₚ i).outerArc.right_mem (hinitₚ (i + 1)).outerArc.right_mem sdiff_subset sdiff_subset
-    simpa [Rₚ] using h
+    simpa only [Rₚ] using h
   have hvneₚ : ∀ i j : Fin 4, i ≠ j → v' (π i) ≠ v' (π j) := by
     intro i j hij h
     have hm : v' (π i) ∈ T' (π i) ∩ T' (π j) :=

@@ -59,16 +59,16 @@ theorem exists_boundaryAttachment_signed_seam
   let J := (HasSmoothBoundary.boundaryModel I).prod (𝓡∂ 1)
   let _ : CompactSpace B := isCompact_iff_compactSpace.mp hK
   let r := δ / 4
-  have hr : 0 < r := by dsimp [r]; positivity
-  have hrε : 2 * r < ε := by dsimp [r]; linarith
-  have hrδ : 2 * r < δ := by dsimp [r]; linarith
+  have hr : 0 < r := by dsimp [r]; linarith only [hδ]
+  have hrε : 2 * r < ε := by dsimp [r]; linarith only [hδε, hδ]
+  have hrδ : 2 * r < δ := by dsimp [r]; linarith only [hδ]
   let f : C(B, M) := ⟨boundaryInclusion I M, continuous_subtype_val⟩
   obtain ⟨a, ha, har, σ, _, _, _, _, _, hnear, _, h, hO, hP, hOs, hPs⟩ :=
     DifferentialGeometry.Manifold.Collar.exists_smooth_attachment_realization hr hrε.le hrδ
       f c hc.isEmbedding hcs hc0 Y e he
   let cut : Icc (0 : ℝ) ε := ⟨a, ha.le, by linarith⟩
-  have h2aε : 2 * a < ε := by linarith
-  have h2aδ : 2 * a < δ := by linarith
+  have h2aε : 2 * a < ε := by linarith only [hrε, har]
+  have h2aδ : 2 * a < δ := by linarith only [hrδ, har]
   let C := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := EuclideanHalfSpace (n + 1)) h
   let _ := C
   let D : Diffeomorph I I (BoundaryAttachment (M := M) I) M ∞ :=
@@ -106,8 +106,9 @@ theorem exists_boundaryAttachment_signed_seam
   rintro z ⟨p, rfl⟩
   change DifferentialGeometry.Topology.mappingCylinderOriginal f p.val ∈ (Z : Set _)
   rw [hZ]
-  refine ⟨(p, ⟨0, by norm_num⟩), by constructor <;> norm_num, ?_⟩
+  refine ⟨(p, ⟨0, ⟨neg_one_lt_zero.le, zero_le_one⟩⟩), ⟨neg_one_lt_zero, zero_lt_one⟩, ?_⟩
   exact (DifferentialGeometry.Topology.Collar.attachmentSeam_nonneg f c cut hc0
-    (p, ⟨0, by norm_num⟩) (by norm_num)).trans (DifferentialGeometry.Topology.mappingCylinder_seam f p)
+    (p, ⟨0, ⟨neg_one_lt_zero.le, zero_le_one⟩⟩) le_rfl).trans
+    (DifferentialGeometry.Topology.mappingCylinder_seam f p)
 
 end DifferentialGeometry.Manifold.BoundaryCollar

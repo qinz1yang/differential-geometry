@@ -26,22 +26,10 @@ theorem covariantDerivative_eq_zero_of_frobeniusSq_eq_zero
   let e : Fin (Module.finrank ℝ E) → TangentSpace I x :=
     fun i ↦ smoothOrthoFrame g x i x
   let L : TangentSpace I x →L[ℝ] TangentSpace I x := (LeviCivita g).toFun V x
-  have he (i j : Fin (Module.finrank ℝ E)) :
-      g.inner x (e i) (e j) = if i = j then (1 : ℝ) else 0 :=
-    smoothOrthoFrame_orthonormal_at_center g x i j
-  have hLI : LinearIndependent ℝ e := by
-    rw [Fintype.linearIndependent_iff]
-    intro a ha i
-    have hpair := congrArg (g.inner x (e i)) ha
-    simpa [map_sum, map_smul, he, smul_eq_mul] using hpair
-  have hcard : Fintype.card (Fin (Module.finrank ℝ E)) =
-      Module.finrank ℝ (TangentSpace I x) := by
-    rw [Fintype.card_fin]
-    rfl
   let B : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
-    basisOfLinearIndependentOfCardEqFinrank hLI hcard
+    smoothOrthoFrameBasis g x
   have hB (i : Fin (Module.finrank ℝ E)) : B i = e i :=
-    congrFun (coe_basisOfLinearIndependentOfCardEqFinrank hLI hcard) i
+    smoothOrthoFrameBasis_apply g x i
   have hnonneg (i : Fin (Module.finrank ℝ E)) :
       0 ≤ g.inner x (L (e i)) (L (e i)) := by
     by_cases hi : L (e i) = 0

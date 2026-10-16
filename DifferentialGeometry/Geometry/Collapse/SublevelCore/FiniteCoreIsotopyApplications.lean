@@ -83,10 +83,9 @@ theorem exists_smooth_core_isotopy_of_finite_limit {K : ℕ} (hK : 4 ≤ K)
           Hs 0 = Diffeomorph.refl 𝓘(ℝ, E) (X i) ∞ ∧
           Hs 1 '' ((jt i : N → X i) '' D) = {x | η i x ≤ ρ} := by
   obtain ⟨jt, hjtpt, -, hclose, hjtexh, hjtcoef, hjtdist, hjtcov⟩ :=
-    exists_smooth_comparison_maps_of_finite_limit (by omega) g hmetric p G q j hpt hexh hcoef
-      hdist
-  refine ⟨jt, hjtpt, hclose, ?_⟩
-  obtain ⟨m, rfl⟩ : ∃ m, K = m + 4 := ⟨K - 4, by omega⟩
+    exists_smooth_comparison_maps_of_finite_limit (le_trans (by decide : (1 : ℕ) ≤ 4) hK) g hmetric
+      p G q j hpt hexh hcoef hdist
+  obtain ⟨m, rfl⟩ : ∃ m, K = m + 4 := ⟨K - 4, (Nat.sub_add_cancel hK).symm⟩
   let hRB : RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E) x) := ⟨G.toRiemannianMetric⟩
   have hRM : IsRiemannianManifold 𝓘(ℝ, E) N := hRiem
   have hGnorm : ∀ (z : N) (u : TangentSpace 𝓘(ℝ, E) z),
@@ -99,14 +98,13 @@ theorem exists_smooth_core_isotopy_of_finite_limit {K : ℕ} (hK : 4 ≤ K)
     exists_finite_collar_constants_core_isotopy (M := X) (r := ((m + 2 : ℕ) : ℕ∞)) hr G hGnorm
       g hmetric q jt hjtexh (fun z L hL hLt => (hjtcoef z L hL hLt).mono_order (by omega))
       hjtdist
-      (fun a b ha hab => by
-        filter_upwards [hjtcov a b ha hab] with i hi
+      (fun a b ha hab => (hjtcov a b ha hab).mono fun i hi => by
         rw [(hjtpt i).2]
         exact hi)
       n hDc hin hout hO hDO V hV hdef hneg
-  refine ⟨α, B, hα, hB, fun ε hε1 hεB η e hη => ?_⟩
-  filter_upwards [hiso ε hε1 hεB η e hη] with i hi ρ hρ
-  obtain ⟨Hs, h0, -, -, -, h1⟩ := hi ρ hρ
-  exact ⟨Hs, h0, h1⟩
+  exact ⟨jt, hjtpt, hclose, α, B, hα, hB, fun ε hε1 hεB η e hη =>
+    (hiso ε hε1 hεB η e hη).mono fun i hi ρ hρ => by
+      obtain ⟨Hs, h0, -, -, -, h1⟩ := hi ρ hρ
+      exact ⟨Hs, h0, h1⟩⟩
 
 end DifferentialGeometry.Geometry.Collapse

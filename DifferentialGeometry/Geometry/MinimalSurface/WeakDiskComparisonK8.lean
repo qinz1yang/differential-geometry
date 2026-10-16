@@ -39,7 +39,7 @@ theorem continuousOn_of_local_exp_comparison_K8 (A : ℝ → ℝ) (T : ℝ)
     rw [eventually_nhdsWithin_iff, Metric.eventually_nhds_iff]
     refine ⟨δ, hδ, fun t hdist ht => ?_⟩
     rw [Real.dist_eq] at hdist
-    exact hδ' t ht hdist
+    exact hδ' t ht (hdist)
   intro t₀ ht₀
   have ht₀' : T ≤ t₀ := ht₀
   rw [ContinuousWithinAt, tendsto_order]
@@ -53,16 +53,14 @@ theorem continuousOn_of_local_exp_comparison_K8 (A : ℝ → ℝ) (T : ℝ)
     have hev : ∀ᶠ ε in 𝓝 (0 : ℝ), a < Real.exp (-ε) * A t₀ :=
       hlim.eventually (lt_mem_nhds ha)
     obtain ⟨δ, hδ, hδ'⟩ := Metric.eventually_nhds_iff.1 hev
-    have hε : 0 < δ / 2 := by positivity
+    have hε : 0 < δ / 2 := half_pos hδ
     have hεa : a < Real.exp (-(δ / 2)) * A t₀ := by
       apply hδ'
       rw [Real.dist_eq, sub_zero, abs_of_pos hε]
-      linarith
-    filter_upwards [key t₀ ht₀' (δ / 2) hε] with t ht
-    have h2 : Real.exp (-(δ / 2)) * A t₀ ≤ A t := by
-      rw [Real.exp_neg, inv_mul_le_iff₀ (Real.exp_pos _)]
-      exact ht.2
-    exact lt_of_lt_of_le hεa h2
+      exact half_lt_self hδ
+    refine (key t₀ ht₀' (δ / 2) hε).mono fun t ht => lt_of_lt_of_le hεa ?_
+    rw [Real.exp_neg, inv_mul_le_iff₀ (Real.exp_pos _)]
+    exact ht.2
   · intro b hb
     have hlim : Tendsto (fun ε : ℝ => Real.exp ε * A t₀) (𝓝 0) (𝓝 (A t₀)) := by
       have h1 : Tendsto (fun ε : ℝ => Real.exp ε) (𝓝 0) (𝓝 1) := by
@@ -72,13 +70,12 @@ theorem continuousOn_of_local_exp_comparison_K8 (A : ℝ → ℝ) (T : ℝ)
     have hev : ∀ᶠ ε in 𝓝 (0 : ℝ), Real.exp ε * A t₀ < b :=
       hlim.eventually (gt_mem_nhds hb)
     obtain ⟨δ, hδ, hδ'⟩ := Metric.eventually_nhds_iff.1 hev
-    have hε : 0 < δ / 2 := by positivity
+    have hε : 0 < δ / 2 := half_pos hδ
     have hεb : Real.exp (δ / 2) * A t₀ < b := by
       apply hδ'
       rw [Real.dist_eq, sub_zero, abs_of_pos hε]
-      linarith
-    filter_upwards [key t₀ ht₀' (δ / 2) hε] with t ht
-    exact lt_of_le_of_lt ht.1 hεb
+      exact half_lt_self hδ
+    exact (key t₀ ht₀' (δ / 2) hε).mono fun t ht => lt_of_le_of_lt ht.1 hεb
 
 section Family
 
@@ -184,12 +181,13 @@ example {N : Type*} [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 
       {v | DiskSmoothUpToBoundary (E := EuclideanSpace ℝ (Fin 3)) v ∧
         DiskWeakJordanTrace γ₀ v ∧ range v ⊆ W}) A₀) :
     ContinuousOn (fun _ : ℝ => A₀) (Ici T) := by
+  let ginner : ∀ (p : N) (v w : TangentSpace (𝓡 3) p), ℝ := fun p v w => g₀.inner p v w
   have hid : ∀ (ε : ℝ), 0 ≤ ε → ∀ (q : C(closedDisk, N)), range q ⊆ W →
       ∃ (φ : N → N) (V : Set N), IsOpen V ∧ range q ⊆ V ∧ ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ V ∧
         (∀ θ, φ (γ₀ θ) = γ₀ θ) ∧ MapsTo φ (range q) W ∧
         ∀ p ∈ range q, ∀ w : TangentSpace (𝓡 3) p,
-          g₀.inner (φ p) (mfderiv (𝓡 3) (𝓡 3) φ p w) (mfderiv (𝓡 3) (𝓡 3) φ p w) ≤
-            Real.exp ε * g₀.inner p w w := by
+          ginner (φ p) (mfderiv (𝓡 3) (𝓡 3) φ p w) (mfderiv (𝓡 3) (𝓡 3) φ p w) ≤
+            Real.exp ε * ginner p w w := by
     intro ε hε q hqW
     refine ⟨id, univ, isOpen_univ, subset_univ _, contMDiffOn_id, fun θ => rfl,
       fun p hp => hqW hp, fun p _ w => ?_⟩

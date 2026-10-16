@@ -941,30 +941,39 @@ theorem hrestP_of_jointPrefix_bad_coarse_gate_P6F4 :
           (∀ k, ¬ ∃ W : SpatialCanonicalWitness
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False := by
-  obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hE⟩ := hrerunE8'_of_hgapJ8_P6HP.{u}
-  obtain ⟨hepsW, hF⟩ := false_of_jointPrefix_final_coarse_P6FK.{u}
-  refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, hepsW, ?_⟩
+  obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hseed⟩ := hrerunE8'_of_hgapJ8_P6HP.{u}
+  have hepsW := false_of_jointPrefix_final_coarse_P6FK.{u}.1
+  refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hseed.1, hseed.2.1, hseed.2.2.1,
+    hseed.2.2.2.1, hseed.2.2.2.2.1, hepsW, ?_⟩
   intro ε hε hsmall hεW hεA hεX hεN hεcone
-  obtain ⟨hC, hF'⟩ := hF ε hε hsmall hεW hεX hεN hεcone
+  have hfinal := false_of_jointPrefix_final_coarse_P6FK.{u}.2 ε hε hsmall hεW hεX hεN hεcone
+  have hC := hfinal.1
   refine ⟨hC, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩
   intro P g F q C1f C2f m kk Ctime₀ T₀ Qt ηf Cf cb hcb hL1 hL2 hanti hT₀m hQm hgapJ8 hgapJF hgapJF8
     hcapWL hcenE hfootE htransE hcan₁ hCt₁
-  have hC2' : 0 ≤ C2 := by linarith only [hC, hC2]
+  have hC2' : 0 ≤ C2 := (zero_le_one.trans hC).trans hC2
   have hηε : ηf ≤ ε := (p6FineEta_le_C11GT6 ε).trans (half_le_self hε.le)
   have hηs : ηf < 1 / 11 := hηε.trans_lt hsmall
   have hcb1 : 1 ≤ cb := (GC.LongTime.Ch11.one_le_p6CoarseC_C11GT6.{u} ηf).trans hcb
-  have hcbC1 : cb ≤ C1 := by
-    have hs := Real.sqrt_nonneg cb
-    have hm : cb ≤ max cb 9 := le_max_left _ _
-    linarith only [hcb1, hL1, hs, hm]
-  have hcbC2 : cb ≤ C2 := by linarith only [hcb1, hL2]
+  have hcb0 : 0 ≤ cb := zero_le_one.trans hcb1
+  have hsum0 : 0 ≤ max cb 9 + Real.sqrt cb :=
+    add_nonneg (hcb0.trans (le_max_left cb 9)) (Real.sqrt_nonneg cb)
+  have hcbC1 : cb ≤ C1 :=
+    ((le_max_left cb 9).trans (le_add_of_nonneg_right (Real.sqrt_nonneg cb))).trans
+      ((le_mul_of_one_le_left hsum0 (by norm_num : (1 : ℝ) ≤ 2)).trans hL1)
+  have hcbC2 : cb ≤ C2 :=
+    (le_mul_of_one_le_left hcb0 (by norm_num : (1 : ℝ) ≤ 1200000)).trans hL2
   have hmono : ∀ {H : ObservedHistory.{u}} {v : Icc (0 : ℝ) H.horizon} {z : (H.stageAt v).Carrier},
       H.HasSpatialCanonicalTimeControl ηf Cf Cf Cf.toNNReal v z →
       H.HasSpatialCanonicalTimeControl ηf cb cb Cf.toNNReal v z := fun hg =>
     hasSpatialCanonicalTimeControl_mono_all_P6P le_rfl hηs hcb hcb le_rfl hg
-  have hE8 := hE ε hε hsmall hεA hεX hεN hεcone hC2' Ctime₀ T₀ Qt hgapJ8
-  have hF8 := hrerunF8'_of_hgapJF8_P6HP hε hsmall hεA hεX hεN hεcone hC2' T₀ Qt hgapJF8
-  exact hrestP_of_slots_gate_P6F4 (η₁ := ηf) (C1₁ := cb) (C2₁ := cb) (Ctime₁ := Cf.toNNReal)
+  have hE8 := hseed.2.2.2.2.2 (C1 := C1) (C2 := C2) (Ctime := Ctime)
+    (P := P) (g := g) (F := F) (q := q) ε hε hsmall hεA hεX hεN hεcone hC2' Ctime₀ T₀ Qt hgapJ8
+  have hF8 := hrerunF8'_of_hgapJF8_P6HP (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
+    (P := P) (g := g) (F := F) (q := q) hε hsmall hεA hεX hεN hεcone hC2' T₀ Qt hgapJF8
+  exact hrestP_of_slots_gate_P6F4 (P := P) (g := g) (F := F) (q := q) (T₀ := T₀) (Qt := Qt)
+    (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime) (C1f := C1f) (C2f := C2f) (m := m) (kk := kk)
+    (η₁ := ηf) (C1₁ := cb) (C2₁ := cb) (Ctime₁ := Cf.toNNReal)
     hcapWL hcenE hfootE htransE
     (hlocH_of_transfers_P6LH F hε hsmall (GC.LongTime.Ch11.thirteenK_mul_fineEta_le_C11CL3 ε)
       (GC.LongTime.Ch11.fineEta_le_bJS_C11CL3 ε) hL1 hL2)
@@ -974,7 +983,8 @@ theorem hrestP_of_jointPrefix_bad_coarse_gate_P6F4 :
     (fun A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y R hsT has L h9 h10
       h11 h12 h13 hsel => hF8 A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y
         R hsT has L h9 h10 h11 h12 h13 (fun k hg => hsel k (hmono hg)))
-    (hF' hC1 hC2 hCt T₀ Qt hgapJF) hcan₁ ⟨hcbC1, hcbC2, hCt₁⟩ hηε hsmall hanti hT₀m hQm
+    (hfinal.2 (P := P) (g := g) (F := F) (q := q)
+      (C1 := C1) (C2 := C2) (Ctime := Ctime) hC1 hC2 hCt T₀ Qt hgapJF) hcan₁ ⟨hcbC1, hcbC2, hCt₁⟩ hηε hsmall hanti hT₀m hQm
 
 end ObservedHistory
 

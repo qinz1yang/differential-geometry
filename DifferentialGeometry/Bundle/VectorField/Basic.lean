@@ -42,10 +42,9 @@ noncomputable def VectorField.action
   ⟨fun x => mfderiv I 𝓘(𝕜) f x (V x), by
     intro x₀
     set e₀ := trivializationAt E (TangentSpace I) x₀
-    have hdf : ContMDiffAt I 𝓘(𝕜, E →L[𝕜] 𝕜) (⊤ : ℕ∞)
-        (inTangentCoordinates I 𝓘(𝕜) id f (mfderiv I 𝓘(𝕜) f) x₀) x₀ :=
+    have hdf : ContMDiffAt I _ (⊤ : ℕ∞) _ x₀ :=
       f.contMDiff.contMDiffAt.mfderiv_const (WithTop.coe_le_coe.mpr le_top)
-    have hV : ContMDiffAt I 𝓘(𝕜, E) (⊤ : ℕ∞) (fun x => (e₀ ⟨x, V x⟩).2) x₀ :=
+    have hV : ContMDiffAt I _ (⊤ : ℕ∞) _ x₀ :=
       (Bundle.contMDiffAt_section (n := (⊤ : ℕ∞)) x₀).mp V.contMDiff.contMDiffAt
     refine (hdf.clm_apply hV).congr_of_eventuallyEq ?_
     filter_upwards
@@ -80,10 +79,8 @@ theorem VectorField.action_leibniz
     (V : VectorField (I := I) (M := M)) (f g : ScalarField (I := I) (M := M)) :
     V.action (f * g) = f * V.action g + g * V.action f := by
   apply DFunLike.ext; intro x
-  have hf : HasMFDerivAt I 𝓘(𝕜) ⇑f x (mfderiv I 𝓘(𝕜) ⇑f x : TangentSpace I x →L[𝕜] 𝕜) :=
-    ((f.contMDiff x).mdifferentiableAt (mod_cast ENat.top_ne_zero)).hasMFDerivAt
-  have hg : HasMFDerivAt I 𝓘(𝕜) ⇑g x (mfderiv I 𝓘(𝕜) ⇑g x : TangentSpace I x →L[𝕜] 𝕜) :=
-    ((g.contMDiff x).mdifferentiableAt (mod_cast ENat.top_ne_zero)).hasMFDerivAt
+  have hf := ((f.contMDiff x).mdifferentiableAt (mod_cast ENat.top_ne_zero)).hasMFDerivAt
+  have hg := ((g.contMDiff x).mdifferentiableAt (mod_cast ENat.top_ne_zero)).hasMFDerivAt
   have prod := congr_arg (· (V x)) (hf.mul hg).mfderiv
   exact prod
 

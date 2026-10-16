@@ -71,7 +71,7 @@ theorem laplacianAt_univ_sum
       ∑ i : Fin n, laplacianAt (I := I) G t (f i) x := by
   simp only [laplacianAt_eq]
   exact laplacian_finset_sum_at (I := I) (G.connection t) (G.metric t)
-    (Finset.univ : Finset (Fin n))
+    (Finset.univ : Finset (Fin n)) (f := f) (x := x)
     (fun i _ => Filter.Eventually.of_forall (hf i)) (fun i _ => hgrad i)
 
 theorem laplacianAt_sum_sq
@@ -102,45 +102,44 @@ theorem deriv_le_laplacianAt_of_linear_system
   have hderiv : deriv (fun s : ℝ => ∑ i : Fin n, u s x i ^ 2) t =
       ∑ i : Fin n, 2 * u t x i * (laplacianAt (I := I) G t (fun y : M => u t y i) x +
         ∑ j : Fin n, C t x i j * u t x j) :=
-    (hasDerivAt_component_sum_sq hsys).deriv
+    (hasDerivAt_component_sum_sq (f := fun i : Fin n => fun s : ℝ => u s x i)
+      (f' := fun i : Fin n => laplacianAt (I := I) G t (fun y : M => u t y i) x +
+        ∑ j : Fin n, C t x i j * u t x j) hsys).deriv
   have hlap : laplacianAt (I := I) G t (fun y : M => ∑ i : Fin n, u t y i ^ 2) x =
       ∑ i : Fin n, (2 * u t x i * laplacianAt (I := I) G t (fun y : M => u t y i) x +
         2 * (G.metric t).inner x (gradientAt (I := I) G t (fun y : M => u t y i) x)
           (gradientAt (I := I) G t (fun y : M => u t y i) x)) := by
     rw [laplacianAt_sum_sq (I := I) G (u t) t x hu]
     exact Finset.sum_congr rfl (fun i _ =>
-      laplacianAt_sq_of_scalarRegular (I := I) G t
+      laplacianAt_sq_of_scalarRegular (I := I) (G := G) (t := t)
+        (f := fun y : M => u t y i) (x := x)
         (fun y => ((hu i).contMDiffAt (x := y)).mdifferentiableAt (by simp))
         (fun y => gradientFun_mdiffAt (I := I) (G.metric t) (hu i) y))
   rw [hderiv, hlap]
+  let lap : Fin n → ℝ := fun i => laplacianAt (I := I) G t (fun y : M => u t y i) x
+  let grad : Fin n → TangentSpace I x := fun i => gradientAt (I := I) G t (fun y : M => u t y i) x
+  change (∑ i : Fin n, 2 * u t x i * (lap i + ∑ j : Fin n, C t x i j * u t x j)) ≤
+    (∑ i : Fin n, (2 * u t x i * lap i + 2 * (G.metric t).inner x (grad i) (grad i))) +
+      Λ * (∑ i : Fin n, u t x i ^ 2)
   have hC' := hC (fun i : Fin n => u t x i)
   have hC'' : 2 * (∑ i : Fin n, u t x i * (∑ j : Fin n, C t x i j * u t x j)) ≤
       Λ * (∑ i : Fin n, u t x i ^ 2) := by
     simpa only [euclideanNormSq] using hC'
-  have hinner : ∀ i : Fin n, 0 ≤ (G.metric t).inner x
-      (gradientAt (I := I) G t (fun y : M => u t y i) x)
-      (gradientAt (I := I) G t (fun y : M => u t y i) x) :=
-    fun i => DifferentialGeometry.metric_inner_self_nonneg (I := I) (G.metric t) x _
-  have hL : (∑ i : Fin n, 2 * u t x i *
-        (laplacianAt (I := I) G t (fun y : M => u t y i) x +
-          ∑ j : Fin n, C t x i j * u t x j)) =
-      (∑ i : Fin n, 2 * u t x i * laplacianAt (I := I) G t (fun y : M => u t y i) x) +
+  have hinner : ∀ i : Fin n, 0 ≤ (G.metric t).inner x (grad i) (grad i) :=
+    fun i => DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) (G.metric t) x (grad i)
+  have hL : (∑ i : Fin n, 2 * u t x i * (lap i + ∑ j : Fin n, C t x i j * u t x j)) =
+      (∑ i : Fin n, 2 * u t x i * lap i) +
         2 * (∑ i : Fin n, u t x i * (∑ j : Fin n, C t x i j * u t x j)) := by
     conv_rhs => rw [Finset.mul_sum]
     rw [← Finset.sum_add_distrib]
     exact Finset.sum_congr rfl (fun i _ => by ring)
-  have hR : (∑ i : Fin n, (2 * u t x i * laplacianAt (I := I) G t (fun y : M => u t y i) x +
-        2 * (G.metric t).inner x (gradientAt (I := I) G t (fun y : M => u t y i) x)
-          (gradientAt (I := I) G t (fun y : M => u t y i) x))) =
-      (∑ i : Fin n, 2 * u t x i * laplacianAt (I := I) G t (fun y : M => u t y i) x) +
-        2 * (∑ i : Fin n, (G.metric t).inner x (gradientAt (I := I) G t (fun y : M => u t y i) x)
-          (gradientAt (I := I) G t (fun y : M => u t y i) x)) := by
+  have hR : (∑ i : Fin n, (2 * u t x i * lap i + 2 * (G.metric t).inner x (grad i) (grad i))) =
+      (∑ i : Fin n, 2 * u t x i * lap i) +
+        2 * (∑ i : Fin n, (G.metric t).inner x (grad i) (grad i)) := by
     conv_rhs => rw [Finset.mul_sum]
     rw [← Finset.sum_add_distrib]
   rw [hL, hR]
-  have hsum : 0 ≤ ∑ i : Fin n, (G.metric t).inner x
-      (gradientAt (I := I) G t (fun y : M => u t y i) x)
-      (gradientAt (I := I) G t (fun y : M => u t y i) x) :=
+  have hsum : 0 ≤ ∑ i : Fin n, (G.metric t).inner x (grad i) (grad i) :=
     Finset.sum_nonneg (fun i _ => hinner i)
   linarith
 
@@ -171,8 +170,9 @@ theorem linear_system_eq_zero_of_initial_eq_zero
       timeDiff := fun t ht x =>
         (hasDerivAt_component_sum_sq (fun i => hsys i t ht x)).differentiableAt
       equation_le := fun t ht x =>
-        deriv_le_laplacianAt_of_linear_system (I := I) G C u (fun i => huSlice i t
-          (RealTimeInterval.regular_subset (RealTimeInterval.closed 0 T hT) ht))
+        deriv_le_laplacianAt_of_linear_system (I := I) (t := t) (x := x) (Λ := Λ) G C u
+          (fun i => huSlice i t
+            (RealTimeInterval.regular_subset (RealTimeInterval.closed 0 T hT) ht))
           (fun i => hsys i t ht x) (fun v => hΛ t (RealTimeInterval.regular_subset
             (RealTimeInterval.closed 0 T hT) ht) x v) }
   have hzero : IsHeatPotSupersolutionOn (RealTimeInterval.closed 0 T hT) G
@@ -248,8 +248,8 @@ theorem exists_quadratic_bound_of_continuousOn
       2 * (∑ i : Fin n, v i * (∑ j : Fin n, C t x i j * v j)) ≤ Λ * euclideanNormSq v := by
   obtain ⟨K, hK⟩ := (isCompact_Icc.prod isCompact_univ).exists_bound_of_continuousOn hC
   refine ⟨2 * (n : ℝ) * max K 0, by positivity, fun t ht x v => ?_⟩
-  refine le_trans (quadraticForm_le_of_entry_bound (le_max_right K 0) (C t x) v
-    (fun i j => ?_)) (le_of_eq ?_)
+  refine le_trans (quadraticForm_le_of_entry_bound (n := n) (Λ := max K 0)
+    (le_max_right K 0) (C t x) v (fun i j => ?_)) (le_of_eq ?_)
   · calc |C t x i j| ≤ ‖C t x i‖ := norm_le_pi_norm (C t x i) j
       _ ≤ ‖C t x‖ := norm_le_pi_norm (C t x) i
       _ ≤ K := hK (t, x) ⟨ht, mem_univ x⟩
@@ -375,8 +375,8 @@ theorem linear_system_eq_zero_of_initial_eq_zero_of_continuousOn
       (Icc s T ×ˢ (univ : Set M)))
     (hinit : ∀ x : M, ∀ i : Fin n, u s x i = 0) :
     ∀ t ∈ Icc s T, ∀ x : M, ∀ i : Fin n, u t x i = 0 := by
-  obtain ⟨Λ, -, hΛ⟩ := exists_quadratic_bound_of_continuousOn C hC
-  exact linear_system_eq_zero_of_initial_eq_zero_Icc (I := I) G hsT C u
-    huSmooth huCont huSlice hsys ⟨Λ, hΛ⟩ hinit
+  obtain ⟨Λ, -, hΛ⟩ := exists_quadratic_bound_of_continuousOn (a := s) (b := T) (n := n) C hC
+  exact linear_system_eq_zero_of_initial_eq_zero_Icc (I := I) (s := s) (T := T) (n := n)
+    G hsT C u huSmooth huCont huSlice hsys ⟨Λ, hΛ⟩ hinit
 
 end DifferentialGeometry.Analysis.Parabolic

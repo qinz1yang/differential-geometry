@@ -41,6 +41,16 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
+private lemma X140_div_mul_cancel (a b : ℝ) (hb : b ≠ 0) :
+    (a * b / 1000000000) / (100 * b) = a / 100000000000 := by
+  field_simp [hb]
+  ring
+
+private lemma X140_mul_div_sq_cancel (a b : ℝ) (hb : b ≠ 0) :
+    1000000 * b * (a / (100000000 * b ^ 2)) = a / (100 * b) := by
+  field_simp [hb]
+  ring
+
 /-- **X140 derivative on the actual closed boundary family.** The closed producer's full parameter
 telescope is retained. On its eventual tail, each produced `LocalPacketsOnBFRZ` family carries the
 one-sign derivative conclusion for every BCG1 edge pair. -/
@@ -119,11 +129,9 @@ theorem eventually_edgeB_derivative_BFRZ_closed_X140 (θ : ℝ) (hθ : 0 < θ) (
   refine ⟨σ₀, hσ₀, Δ₀, hΔ₀,
     fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ hβ₂1 => ?_⟩
   have hΔ1 : 1 ≤ Δ := by
-    have hβ₂small' : β₂ < 100 := by linarith
-    have h1 : 1 < 100 / β₂ := by
-      rw [lt_div_iff₀ hβ₂]
-      simpa using hβ₂small'
-    linarith
+    have hβ₂small' : β₂ < 100 := lt_trans hβ₂small (by norm_num)
+    have h1 : 1 < 100 / β₂ := (lt_div_iff₀ hβ₂).mpr (by simpa using hβ₂small')
+    exact le_of_lt (lt_trans h1 hΔ)
   obtain ⟨Lc, η₀, hLc, hη₀, hrow⟩ :=
     egp04_edgeB_derivative_region_X140 hΔ1 hβ₂ hβ₂1 hθ hθ1
   obtain ⟨τ₀, hτ₀, bc₀, hbc₀, h⟩ :=
@@ -137,16 +145,14 @@ theorem eventually_edgeB_derivative_BFRZ_closed_X140 (θ : ℝ) (hθ : 0 < θ) (
       s' hs hssmall hsb' hss' hb'd hs'd hb'e hs'e
   refine ⟨a₀, b₁, ha₀, hb₁,
     fun σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8 => ?_⟩
-  have hΔ0 : 0 < Δ := by
-    have hpos : 0 < 100 / β₂ := by positivity
-    linarith
+  have hΔ0 : 0 < Δ := lt_trans (div_pos (by norm_num) hβ₂) hΔ
   have hden : 0 < 100 * Δ := mul_pos (by norm_num) hΔ0
   have hLΛ : 1000000 * Δ * Λ < 1 / 100000 := by
     have hsmall : s' / (100 * Δ) < τ / 100000000000 := by
       calc
         s' / (100 * Δ) < (τ * Δ / 1000000000) / (100 * Δ) :=
           div_lt_div_of_pos_right hs'e hden
-        _ = τ / 100000000000 := by field_simp [hΔ0.ne']; ring
+        _ = τ / 100000000000 := X140_div_mul_cancel τ Δ hΔ0.ne'
     have hτsmall : τ / 100000000000 ≤ 1 / 10000000000000 := by
       calc
         τ / 100000000000 ≤ (1 / 100) / 100000000000 :=
@@ -156,7 +162,7 @@ theorem eventually_edgeB_derivative_BFRZ_closed_X140 (θ : ℝ) (hθ : 0 < θ) (
       1000000 * Δ * Λ < 1000000 * Δ *
           (s' / (100000000 * Δ ^ 2)) :=
         mul_lt_mul_of_pos_left hend (mul_pos (by norm_num) hΔ0)
-      _ = s' / (100 * Δ) := by field_simp [hΔ0.ne']; ring
+      _ = s' / (100 * Δ) := X140_mul_div_sq_cancel s' Δ hΔ0.ne'
       _ < τ / 100000000000 := hsmall
       _ ≤ 1 / 10000000000000 := hτsmall
       _ < 1 / 100000 := by norm_num
@@ -192,7 +198,7 @@ theorem eventually_edgeB_derivative_BFRZ_closed_X140 (θ : ℝ) (hθ : 0 < θ) (
     weak_edge_density := fun p _ hp hns q hq hqp =>
       P.weak_edge_density p hp hns q hq hqp }
   have hder := hrow F hbη hs1e6 hβη hLcLmax (le_of_lt hΛ) hLΛ
-    (by linarith) hτ1 hσcθ hμθ
+    (hμ1.trans (by norm_num)) hτ1 hσcθ hμθ
   exact ⟨ρ, hρpos, hρb, F, hder⟩
 
 end DifferentialGeometry.Geometry.Collapse

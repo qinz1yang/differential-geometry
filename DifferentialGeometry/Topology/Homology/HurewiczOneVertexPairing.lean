@@ -16,14 +16,14 @@ private theorem quotientMk_eq_add_of_sub_sub_mem {M : Type*} [AddCommGroup M] [M
     (P : Submodule ℤ M) {a b c : M} (h : a - b - c ∈ P) :
     P.mkQ a = P.mkQ b + P.mkQ c := by
   have h' : a - (b + c) ∈ P := by simpa [sub_sub] using h
-  rw [← map_add]
+  rw [← map_add (P.mkQ) b c]
   rw [Submodule.mkQ_apply, Submodule.mkQ_apply]
   exact (Submodule.Quotient.eq P).mpr h'
 
 private theorem quotientMk_eq_neg_of_add_mem {M : Type*} [AddCommGroup M] [Module ℤ M]
     (P : Submodule ℤ M) {a b : M} (h : a + b ∈ P) :
     P.mkQ a = -P.mkQ b := by
-  rw [← map_neg]
+  rw [← map_neg (P.mkQ) b]
   rw [Submodule.mkQ_apply, Submodule.mkQ_apply, Submodule.Quotient.eq]
   simpa using h
 
@@ -43,15 +43,15 @@ theorem integralSourcePathCone_simplex (x : X) (σ : integralSingularSimplex 1 X
     integralSourcePathCone x (integralSimplexChain 1 σ) =
       integralPathChain (PathConnectedSpace.somePath x (simplexSourceVertex σ)) := by
   rw [integralSourcePathCone, LinearMap.comp_apply, integralSourceVertexMap_simplex,
-    integralVertexChain_eq_zero_simplex, integralVertexPathCone_simplex]
-  rw [Equiv.apply_symm_apply]
+    integralVertexChain_eq_zero_simplex, integralVertexPathCone_simplex,
+    Equiv.apply_symm_apply]
 
 theorem integralTargetPathCone_simplex (x : X) (σ : integralSingularSimplex 1 X) :
     integralTargetPathCone x (integralSimplexChain 1 σ) =
       integralPathChain (PathConnectedSpace.somePath x (simplexTargetVertex σ)) := by
   rw [integralTargetPathCone, LinearMap.comp_apply, integralTargetVertexMap_simplex,
-    integralVertexChain_eq_zero_simplex, integralVertexPathCone_simplex]
-  rw [Equiv.apply_symm_apply]
+    integralVertexChain_eq_zero_simplex, integralVertexPathCone_simplex,
+    Equiv.apply_symm_apply]
 
 end Cone
 
@@ -59,23 +59,12 @@ theorem integralPathChain_trans_trans_symm_sub_mem_range {x u v : X} (p : Path x
     (q : Path u v) (r : Path x v) :
     integralPathChain (p.trans (q.trans r.symm)) - integralPathChain p - integralPathChain q +
         integralPathChain r ∈ LinearMap.range ((integralSingularChains X).d 2 1).hom := by
-  have h1 : integralPathChain (p.trans (q.trans r.symm)) - integralPathChain p -
-      integralPathChain (q.trans r.symm) ∈
-      LinearMap.range ((integralSingularChains X).d 2 1).hom :=
-    exists_integralPathChain_trans_sub_mem_range p (q.trans r.symm)
-  have h2 : integralPathChain (q.trans r.symm) - integralPathChain q -
-      integralPathChain r.symm ∈ LinearMap.range ((integralSingularChains X).d 2 1).hom :=
-    exists_integralPathChain_trans_sub_mem_range q r.symm
-  have h3 : integralPathChain r + integralPathChain r.symm ∈
-      LinearMap.range ((integralSingularChains X).d 2 1).hom :=
-    exists_integralPathChain_add_symm_mem_range r
-  have hgoal : (LinearMap.range ((integralSingularChains X).d 2 1).hom).mkQ
-      (integralPathChain (p.trans (q.trans r.symm)) - integralPathChain p - integralPathChain q +
-        integralPathChain r) = 0 := by
-    rw [map_add, map_sub, map_sub, quotientMk_eq_add_of_sub_sub_mem _ h1,
-      quotientMk_eq_add_of_sub_sub_mem _ h2, quotientMk_eq_neg_of_add_mem _ h3]
-    abel
-  exact (Submodule.Quotient.mk_eq_zero _).mp (by simpa [Submodule.mkQ_apply] using hgoal)
+  obtain ⟨w1, hw1⟩ := exists_integralPathChain_trans_sub_mem_range p (q.trans r.symm)
+  obtain ⟨w2, hw2⟩ := exists_integralPathChain_trans_sub_mem_range q r.symm
+  obtain ⟨w3, hw3⟩ := exists_integralPathChain_add_symm_mem_range r
+  refine LinearMap.mem_range.mpr ⟨w1 + w2 + w3, ?_⟩
+  simp only [map_add, hw1, hw2, hw3]
+  abel
 
 theorem integralPathChain_pathLoopOfSimplex_sub_mem_range [PathConnectedSpace X] (x : X)
     (σ : integralSingularSimplex 1 X) :
@@ -98,8 +87,8 @@ private theorem integralLoopDefect_simplex [PathConnectedSpace X] (x : X)
     (σ : integralSingularSimplex 1 X) :
     integralLoopDefect x (integralSimplexChain 1 σ) ∈
       LinearMap.range ((integralSingularChains X).d 2 1).hom := by
-  rw [integralLoopDefect, LinearMap.add_apply, LinearMap.sub_apply, LinearMap.sub_apply,
-    LinearMap.id_apply, integralPathLoopChainMap_simplex, integralSourcePathCone_simplex,
+  simp only [integralLoopDefect, LinearMap.add_apply, LinearMap.sub_apply, LinearMap.id_apply,
+    integralPathLoopChainMap_simplex, integralSourcePathCone_simplex,
     integralTargetPathCone_simplex]
   rw [← integralPathChain_simplexPath σ]
   exact integralPathChain_pathLoopOfSimplex_sub_mem_range x σ
@@ -118,18 +107,16 @@ private theorem integralLoopDefect_mem [PathConnectedSpace X] (x : X)
 
 theorem hurewiczOneVertexPairing [PathConnectedSpace X] (x : X) :
     HurewiczOneVertexPairing x := by
-  unfold HurewiczOneVertexPairing
   intro z
   have hz : integralSourceVertexMap (z : (integralSingularChains X).X 1) =
       integralTargetVertexMap (z : (integralSingularChains X).X 1) :=
     integralSourceVertexMap_eq_targetVertexMap_of_cycle z
   have hcone : integralSourcePathCone x (z : (integralSingularChains X).X 1) =
       integralTargetPathCone x (z : (integralSingularChains X).X 1) := by
-    rw [integralSourcePathCone, integralTargetPathCone, LinearMap.comp_apply,
-      LinearMap.comp_apply, hz]
+    simp only [integralSourcePathCone, integralTargetPathCone, LinearMap.comp_apply, hz]
   have h := integralLoopDefect_mem x (z : (integralSingularChains X).X 1)
-  rw [integralLoopDefect, LinearMap.add_apply, LinearMap.sub_apply, LinearMap.sub_apply,
-    LinearMap.id_apply, hcone] at h
+  simp only [integralLoopDefect, LinearMap.add_apply, LinearMap.sub_apply, LinearMap.id_apply,
+    hcone] at h
   have h2 : integralPathLoopChainMap x (z : (integralSingularChains X).X 1) -
       (z : (integralSingularChains X).X 1) =
       integralPathLoopChainMap x (z : (integralSingularChains X).X 1) -
@@ -142,7 +129,7 @@ theorem hurewiczOneVertexPairing [PathConnectedSpace X] (x : X) :
       LinearMap.range ((integralSingularChains X).d 2 1).hom := by
     rw [h2]
     exact h
-  simpa using neg_mem h3
+  simpa only [neg_sub] using neg_mem h3
 
 private theorem hurewiczPairing_range_le_ker [PathConnectedSpace X] (x : X) :
     LinearMap.range (integralSingularBoundaryToCycles 0 X) ≤

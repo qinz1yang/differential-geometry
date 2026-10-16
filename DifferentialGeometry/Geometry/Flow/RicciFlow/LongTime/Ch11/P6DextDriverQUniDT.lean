@@ -339,10 +339,152 @@ theorem hDrvJ_of_drvRes_DT {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  exact Exists.elim (
+  have hdrv :
+        ∃ (qK : ℕ → CutoffParameters) (T₀K : ℕ → ℝ)
+          (recordsK : ∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
+            GeometricCutoffRecord (K n).toHistory i (qK n)),
+          (∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ n in atTop,
+            ∀ (i : Fin (K n).eventCount) (hi : T₀K n ≤ (K n).time i.succ) b,
+              (σ n : ℝ) - T / R n < (K n).time i.succ →
+              2 * max (3 / ((1 : ℝ) / 100) ^ 2) (C * R n) <
+                ((recordsK n i hi).static b).neck.scale) ∧
+          (∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, T₀K n ≤ (σ n : ℝ) - T / R n) ∧
+          (∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow) ∧
+          (∀ n : ℕ, (qK n).modelAccuracy ≤ 1 / ((n : ℝ) + 1)) ∧
+          (∀ n : ℕ, (n : ℝ) + 1 ≤ (qK n).modelRadius) ∧
+          (∀ n : ℕ, n + 2 ≤ (qK n).modelOrder) ∧
+          ∃ (Cst : ℝ≥0),
+          (∀ A T Q : ℝ, 0 < A → 0 < T → 2 ≤ Q → 4 * (Cst : ℝ) * Q * T ≤ 1 →
+            ∃ K : ℝ, 0 ≤ K ∧ ∀ᶠ n in atTop,
+              (∀ z ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
+                  (A / Real.sqrt (R n)),
+                metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) z ≤ Q * R n) →
+              (Kh n).isTracedRegion (σ n) (y n) (A / Real.sqrt (R n)) (T / R n) (K * R n)) ∧
+          (∀ σs : ℕ → ℕ, StrictMono σs → ∀ Tstar M : ℝ, 0 < Tstar → 0 ≤ M →
+            (∀ T : ℝ, 0 < T → T < Tstar → DepthExtendable Kh σ y R σs T) →
+            (∀ T' : ℝ, 0 < T' → T' < Tstar → ∀ A : ℝ, 0 < A → ∀ᶠ i in atTop,
+            ∀ x ∈ riemannianBallOf ((Kh (σs i)).stageMetric
+                ((Kh (σs i)).activeStage (σ (σs i))) (σ (σs i))) (y (σs i))
+                (A / Real.sqrt (R (σs i))),
+            ∀ (w : Icc (0 : ℝ) (Kh (σs i)).horizon),
+              (w : ℝ) = σ (σs i) - T' / R (σs i) →
+            ∀ (hwt : w ≤ σ (σs i))
+              (Bt : BackwardPointTrace (Kh (σs i)) ((Kh (σs i)).activeStage w)
+                ((Kh (σs i)).activeStage (σ (σs i)))
+                ((Kh (σs i)).activeStage_mono hwt) x),
+              metricScalarAt ((Kh (σs i)).stageMetric ((Kh (σs i)).activeStage w) w)
+                (Bt.point ((Kh (σs i)).activeStage w) le_rfl
+                  ((Kh (σs i)).activeStage_mono hwt)) ≤
+                M * R (σs i)) →
+            DepthExtendable Kh σ y R σs (Tstar + 1 / (32 * ((Cst : ℝ) + 1) * (M + 1)))) ∧
+          ∃ (r₀ w : ℝ), 0 < r₀ ∧ 0 < w ∧
+          (∀ᶠ n in atTop,
+              ENNReal.ofReal (w * (r₀ / Real.sqrt (R n)) ^ 3) ≤
+                Integral.Measure.riemannianVolumeMeasure ThreeModel ((Kh n).stageAt (σ n)).Carrier
+                  ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
+                  (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
+                    (r₀ / Real.sqrt (R n)))) ∧
+          ∃ (Phi : ℝ → ℝ), Perelman.AdmissiblePinchingFunction Phi ∧
+          (∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
+              ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
+                  (D / Real.sqrt (R n)),
+              ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hvt : v ≤ σ n), (σ n : ℝ) - T / R n ≤ v →
+              ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+                ((Kh n).activeStage_mono hvt) x,
+                curvatureOperatorLowerBoundAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
+                  (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt))
+                  (metricAlgebraicCurvatureTensorAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
+                    (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)))
+                  (Phi (metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
+                    (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt))))) ∧
+          ∃ (κU : ℝ) (phi : ℝ → ℝ), 0 < κU ∧ Perelman.AdmissiblePinchingFunction phi ∧
+          ∃ (a₀K : ℕ → ℝ),
+          (∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀K n) x ∧
+            -3 / a₀K n ≤ metricScalarAt ((K n).initialMetric 0) x) ∧
+          (∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
+            (q.rescale_P6N (c n) (hc n)).delta ((K n).time i.succ) ≤ 1 / ((n : ℝ) + 1)) ∧
+          (∀ (n : ℕ) i hi b, ((n : ℝ) + 1) * max ((n : ℝ) + 1)
+              ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹ ≤
+            ((recordsK n i hi).static b).neck.scale) ∧
+          (∀ᶠ n in atTop, ∀ i hi b,
+            1 ≤ a₀K n * ((recordsK n i hi).static b).neck.scale) ∧
+          (∀ n (i : Fin (K n).eventCount), Perelman.PhiAlmostNonnegative
+            ((K n).toHistory.event i).incoming.flow
+            (Ico ((K n).time i.castSucc) ((K n).time i.succ) ∩ Ici (T₀K n)) phi) ∧
+          (∃ (hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon)
+            (G : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab
+              ((K n).time (Fin.last (K n).eventCount)) (K n).horizon),
+            (∀ n, G n = ((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n) le_rfl) ∧
+            (∀ n, Perelman.PhiAlmostNonnegative (G n).flow
+            (Ico ((K n).time (Fin.last (K n).eventCount)) (K n).horizon ∩ Ici (T₀K n)) phi)) ∧
+          (∀ᶠ n in atTop, ∀ (j : Fin (Kh n).eventCount) (c : ((Kh n).stage j.castSucc).Carrier)
+            (U : Set ((Kh n).stage j.castSucc).Carrier) (a t ρU : ℝ),
+            (Tn n : ℝ) - (1 : ℝ) ^ 2 / 2 ≤ a → t ≤ (Tn n : ℝ) →
+            (∀ (τ : Icc (0 : ℝ) (Kh n).horizon), a ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
+              (Kh n).time j.castSucc < τ → (τ : ℝ) < (Kh n).time j.succ →
+              ∀ z ∈ U, ∀ zz cc : ((Kh n).stageAt τ).Carrier, HEq zz z → HEq cc c →
+                riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) cc zz <
+                  ENNReal.ofReal ρU) →
+            (∀ (τ : Icc (0 : ℝ) (Kh n).horizon), a ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
+              (Kh n).time j.castSucc < τ → (τ : ℝ) < (Kh n).time j.succ →
+              ∀ (hav : aSeed n ≤ τ) (hvt : τ ≤ Tn n), ∀ cc : ((Kh n).stageAt τ).Carrier, HEq cc c →
+                riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
+                    ((seedTrace n).point ((Kh n).activeStage τ) ((Kh n).activeStage_mono hav)
+                      ((Kh n).activeStage_mono hvt)) cc + ENNReal.ofReal ρU ≤
+                  ENNReal.ofReal ((A + 3) * 1)) →
+            ∀ (τ : Icc (0 : ℝ) (Kh n).horizon), a ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
+              (Kh n).time j.castSucc < τ → (τ : ℝ) < (Kh n).time j.succ →
+              ∀ z ∈ U, ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
+              ∀ b : ℝ, 0 < b → b ≤ (1 / 200 : ℝ) → (Kh n).isParabolicallyRmControlledBall τ zz b →
+                ENNReal.ofReal κU * ENNReal.ofReal b ^ 3 ≤
+                  riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
+                    ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
+                    (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b)) ∧
+          (∀ᶠ n in atTop, ∀ (c : ((Kh n).stage (Fin.last (Kh n).eventCount)).Carrier)
+            (U : Set ((Kh n).stage (Fin.last (Kh n).eventCount)).Carrier) (a t ρU : ℝ),
+            (Tn n : ℝ) - (1 : ℝ) ^ 2 / 2 ≤ a → t ≤ (Tn n : ℝ) →
+            (∀ (τ : Icc (0 : ℝ) (Kh n).horizon), a ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
+              (Kh n).time (Fin.last (Kh n).eventCount) < τ → (τ : ℝ) < (Kh n).horizon →
+              ∀ z ∈ U, ∀ zz cc : ((Kh n).stageAt τ).Carrier, HEq zz z → HEq cc c →
+                riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) cc zz <
+                  ENNReal.ofReal ρU) →
+            (∀ (τ : Icc (0 : ℝ) (Kh n).horizon), a ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
+              (Kh n).time (Fin.last (Kh n).eventCount) < τ → (τ : ℝ) < (Kh n).horizon →
+              ∀ (hav : aSeed n ≤ τ) (hvt : τ ≤ Tn n), ∀ cc : ((Kh n).stageAt τ).Carrier, HEq cc c →
+                riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
+                    ((seedTrace n).point ((Kh n).activeStage τ) ((Kh n).activeStage_mono hav)
+                      ((Kh n).activeStage_mono hvt)) cc + ENNReal.ofReal ρU ≤
+                  ENNReal.ofReal ((A + 3) * 1)) →
+            ∀ (τ : Icc (0 : ℝ) (Kh n).horizon), a ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
+              (Kh n).time (Fin.last (Kh n).eventCount) < τ → (τ : ℝ) < (Kh n).horizon →
+              ∀ z ∈ U, ∀ zz : ((Kh n).stageAt τ).Carrier, HEq zz z →
+              ∀ b : ℝ, 0 < b → b ≤ (1 / 200 : ℝ) → (Kh n).isParabolicallyRmControlledBall τ zz b →
+                ENNReal.ofReal κU * ENNReal.ofReal b ^ 3 ≤
+                  riemannianVolumeMeasure ThreeModel ((Kh n).stageAt τ).Carrier
+                    ((Kh n).stageMetric ((Kh n).activeStage τ) τ)
+                    (riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage τ) τ) zz b)) ∧
+          (∀ n (i : Fin (K n).eventCount), Perelman.PhiAlmostNonnegative
+            ((K n).toHistory.event i).incoming.flow
+            (Ico ((K n).time i.castSucc) ((K n).time i.succ) ∩
+              Ici ((Tn n : ℝ) - (1 : ℝ) ^ (2 : ℕ) / 2)) phi) ∧
+          ∃ θ₀ : ℝ, 0 < θ₀ ∧ ∀ (j : ∀ k, Fin (K k).eventCount),
+            (∀ k, (K k).time (j k).castSucc < (σ k : ℝ)) →
+            (∀ k, (σ k : ℝ) < (K k).time (j k).succ) →
+            ∀ B : ℝ, 0 < B → ∀ᶠ n in atTop,
+              ∀ (i : Fin (K n).eventCount)
+                (_hi : (Tn n : ℝ) - (1 : ℝ) ^ (2 : ℕ) / 2 ≤ (K n).time i.succ)
+                (b : ((K n).toHistory.event i).RetainedBoundaryIndex), i.succ ≤ (j n).castSucc →
+                ((σ n : ℝ) - B / R n ≤ (K n).time i.succ ∨
+                  (σ n : ℝ) - (K n).time i.succ ≤ θ₀ * ((((records (ind n) i).rescale_P6M (c n)
+                    (hc n)).static b).neck.scale)⁻¹) →
+                ((n : ℝ) + 1) * max ((n : ℝ) + 1)
+                    ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ (2 : ℕ))⁻¹ ≤
+                  (((records (ind n) i).rescale_P6M (c n) (hc n)).static b).neck.scale :=
     hres A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
-      hball hdistσ hev hlt) fun qK hq =>
+      hball hdistσ hev hlt
+  beta_reduce at hdrv
+  exact Exists.elim hdrv fun qK hq =>
     Exists.elim hq fun T₀K ht =>
       Exists.elim ht fun recK hrecords => by
         have hsep := hrecords.1
@@ -434,8 +576,8 @@ theorem hDrvJ_of_drvRes_DT {P : OrientedThreeStage.{u}} {g : P.Metric}
                               obtain ⟨N, hN⟩ := exists_nat_ge Tf
                               filter_upwards [eventually_ge_atTop N] with k hkN
                               have h1' : (N : ℝ) ≤ k := by exact_mod_cast hkN
-                              exact (ObservedHistory.freshK_prep_J11S hanti (Ho k) (Tno k) (pTo k) (hr k) hA0
-                                (by linarith only [hN, h1', hk k]) (h2r k) (hvolo k) (hR1 k) (hRρ k)).1
+                              have hNk : Tf ≤ (Tno k : ℝ) := by linarith only [hN, h1', hk k]
+                              exact div_le_div_of_nonneg_right hNk (hc k).le
                             have hdσ' : ∀ᶠ k in atTop,
                                 riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
                                     ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
@@ -558,11 +700,14 @@ theorem hDext_of_drvRes_DT {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  obtain ⟨-, -, -, -, -, -, -, -, -, h⟩ := hDrvJ_of_drvRes_DT hε hεX hεN hεle hC2 hanti hder hfresh
+  have hJ := hDrvJ_of_drvRes_DT hε hεX hεN hεle hC2 hanti hder hfresh
     records hfine hres A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
       hball hdistσ hev hlt
-  exact h
+  obtain ⟨_, hJ1⟩ := hJ
+  obtain ⟨_, hJ2⟩ := hJ1
+  obtain ⟨_, hBody⟩ := hJ2
+  exact hBody.2.2.2.2.2.2
 
 /-- consumer（`_DT`）：`DrvResE_DT` 的 `hscaleK` 合取（`Q n := ρ̃(Tn)⁻²`）正是 SEPFIX recent
 `hscaleK_of_recent_P6SF` 的结论形（`p n := q.rescale_P6N (c n)`）——同一 `Q` 下 hscaleK 与截断 hslabK 相容。 -/

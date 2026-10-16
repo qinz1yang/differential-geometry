@@ -61,23 +61,16 @@ theorem continuousOn_min_edist_of_compact_protected_domain
       (Icc a b ×ˢ (univ : Set M)) := by
   obtain ⟨K, hK⟩ := (isCompact_Icc.prod hC).bddAbove_image
     (hS.continuousOn_rmNormSq.mono (fun q hq => ⟨hcarrier hq.1, mem_univ q.2⟩))
-  have hRm (v : ℝ) (hv : v ∈ Icc a b) (x : V) :
-      normSq0S (S.base.metric v) x.val 4 (S.base.rm04 v x.val) ≤ K :=
-    hK ⟨(v, x.val), ⟨hv, hVC x.property⟩, rfl⟩
   let c : ℝ := (Module.finrank ℝ E : ℝ)^2 * Real.sqrt K
   have hc : 0 ≤ c := mul_nonneg (sq_nonneg _) (Real.sqrt_nonneg _)
   have hlocal (s t : ℝ) (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) (x : V) :
       riemannianEDistOf ((S.base.metric s).restrictOpen V) p x ≤
         ENNReal.ofReal (Real.exp (c * |s-t|)) *
           riemannianEDistOf ((S.base.metric t).restrictOpen V) p x := by
-    have hquad (z : V) (w : TangentSpace I z) :
-        ((S.base.metric s).restrictOpen V).inner z w w ≤
-          Real.exp (2*(Module.finrank ℝ E : ℝ)^2 * Real.sqrt K * |s-t|) *
-            ((S.base.metric t).restrictOpen V).inner z w w := by
-      exact (metric_inner_exp_bounds_of_curvature_bound S hS hcarrier hregular z.val
-        (fun v hv => hRm v hv z) hs ht w).2
     have hh := edistOf_le_of_quad ((S.base.metric t).restrictOpen V)
-      ((S.base.metric s).restrictOpen V) (Real.exp_pos _) hquad p x
+      ((S.base.metric s).restrictOpen V) (Real.exp_pos _)
+      (fun z w => (metric_inner_exp_bounds_of_curvature_bound S hS hcarrier hregular z.val
+        (fun v hv => hK ⟨(v, z.val), ⟨hv, hVC z.property⟩, rfl⟩) hs ht w).2) p x
     rw [← Real.exp_half] at hh
     have he : 2*(Module.finrank ℝ E : ℝ)^2 * Real.sqrt K * |s-t| / 2 = c*|s-t| := by
       dsimp only [c]

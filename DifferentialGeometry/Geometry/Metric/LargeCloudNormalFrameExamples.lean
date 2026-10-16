@@ -75,27 +75,12 @@ theorem two_center_cloud_has_actual_normal_frames :
                       actualNormalFrameDomain (k := 1) p ×
                         (actualZeroSetTangentSpace 1 W p)ᗮ)) := by
   classical
-  let S : Set H := range center
-  let V : S → TopologicalSpace.Opens H := fun x => ⟨ball (x : H) 2, isOpen_ball⟩
-  let Ω : TopologicalSpace.Opens H :=
-    ⟨⋃ x, (V x : Set H), isOpen_iUnion (fun x => (V x).isOpen)⟩
   obtain ⟨hdist, hoverlap, C, hC, δ, hδ, I, hI, hIS, hdisj,
     hW, cs, hcs, hemb, q, hq, hnearest, hbounds, hjets, hinverse, e, he, hV,
     hPN, hP, honto, hsmooth⟩ :=
     two_center_cloud_has_smooth_actual_normal_projector
-  let w : H → H → ℝ := fun i y =>
-    ballCutoff i (40 * (1 / 20 : ℝ)⁻¹ * 2) (2 * (40 * (1 / 20 : ℝ)⁻¹ * 2)) y /
-      (∑ a ∈ hI.toFinset,
-        ballCutoff a (40 * (1 / 20 : ℝ)⁻¹ * 2) (2 * (40 * (1 / 20 : ℝ)⁻¹ * 2)) y)
-  let Q₀ : H → Submodule ℝ H := fun y => ⨆ μ ∈ ball (1 : ℝ) (1 / 2),
-    Module.End.eigenspace
-      (∑ i ∈ hI.toFinset, w i y • tangentᗮ.starProjection).toLinearMap μ
-  let η : H → H := fun y => (Q₀ y).starProjection
-    (y - ∑ i ∈ hI.toFinset, w i y • i)
-  let U : Set H := ⋃ i ∈ I, ball i (20 * (1 / 20 : ℝ)⁻¹ * 2)
-  let W : Set H := {z | z ∈ U ∧ η z = 0}
-  let : ChartedSpace (Fin 1 → ℝ) W := cs
-  let : IsManifold 𝓘(ℝ, Fin 1 → ℝ) ∞ W := hcs
+  letI := cs
+  letI := hcs
   exact ⟨hdist, hoverlap, C, hC, δ, hδ, I, hI, hIS, hdisj,
     hW, cs, hcs, hemb, q, hq, hnearest, hbounds, hjets, hinverse, e, he, hV,
     hPN, hP, honto, hsmooth, fun p => ⟨mem_actualNormalFrameDomain p,

@@ -79,8 +79,8 @@ private lemma jetL2_sum_of_perOrder
         omega
       have hss : ∑ j ∈ Finset.range (i + p), w j ≤ ∑ j ∈ Finset.range (a + p), w j :=
         Finset.sum_le_sum_of_subset_of_nonneg hsub (fun j _ _ => hw j)
-      have hKci := hKc i
-      nlinarith [hss, hKci]
+      exact mul_le_mul_of_nonneg_left
+        (mul_le_mul_of_nonneg_left (add_le_add (le_refl 1) hss) (hKc i)) (by norm_num : (0 : ℝ) ≤ 2)
     refine le_trans (Finset.sum_le_sum hmono) (le_of_eq ?_)
     rw [Finset.mul_sum, Finset.sum_mul]
     exact Finset.sum_congr rfl (fun i _ => by ring)
@@ -120,8 +120,9 @@ theorem linearizedRicciOrderZeroBaseCoeff_metricPerturbationPath_jetL2_summed_to
     linearizedRicciOrderZeroBaseCoeff_metricPerturbationPath_jetL2_perOrder_topOrderSeparated
       (I := I) (M := M) g₀ a ha_super hR hδ₀
   refine ⟨2 * Ktop, by linarith, 2 * ∑ i ∈ Finset.range (a + 1), Kc i, ?_, ?_⟩
-  · have := Finset.sum_nonneg (fun i (_ : i ∈ Finset.range (a + 1)) => hKc_nn i)
-    linarith
+  · have hsum : (0 : ℝ) ≤ ∑ i ∈ Finset.range (a + 1), Kc i :=
+      Finset.sum_nonneg (fun i (_ : i ∈ Finset.range (a + 1)) => hKc_nn i)
+    exact mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hsum
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball s hs
   have hper : ∀ i, i ≤ a →
       ‖iteratedCovGrad (I := I) g₀ 2 2 i
@@ -137,7 +138,8 @@ theorem linearizedRicciOrderZeroBaseCoeff_metricPerturbationPath_jetL2_summed_to
     have hsplit := norm_sq_le_two_sub
       (iteratedCovGrad (I := I) g₀ 2 2 i
         (linearizedRicciOrderZeroBaseCoeff (I := I) g₀ T T' hδ hδ' s)) Hd
-    linarith [hsplit, hres, hL2h]
+    exact le_trans hsplit (add_le_add (mul_le_mul_of_nonneg_left hres (by norm_num : (0 : ℝ) ≤ 2))
+      (mul_le_mul_of_nonneg_left hL2h (by norm_num : (0 : ℝ) ≤ 2)))
   exact jetL2_sum_of_perOrder a 2 Ktop hKtop_nn Kc hKc_nn
     (fun i => ‖iteratedCovGrad (I := I) g₀ 2 2 i
       (linearizedRicciOrderZeroBaseCoeff (I := I) g₀ T T' hδ hδ' s)‖ ^ 2)
@@ -171,8 +173,9 @@ theorem linearizedRicciFirstOrderBaseCoeff_metricPerturbationPath_jetL2_summed_t
     linearizedRicciFirstOrderBaseCoeff_metricPerturbationPath_jetL2_perOrder_topOrderSeparated
       (I := I) (M := M) g₀ a ha_super hR hδ₀
   refine ⟨2 * Ktop, by linarith, 2 * ∑ i ∈ Finset.range (a + 1), Kc i, ?_, ?_⟩
-  · have := Finset.sum_nonneg (fun i (_ : i ∈ Finset.range (a + 1)) => hKc_nn i)
-    linarith
+  · have hsum : (0 : ℝ) ≤ ∑ i ∈ Finset.range (a + 1), Kc i :=
+      Finset.sum_nonneg (fun i (_ : i ∈ Finset.range (a + 1)) => hKc_nn i)
+    exact mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hsum
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball s hs
   have hper : ∀ i, i ≤ a →
       ‖iteratedCovGrad (I := I) g₀ 3 2 i
@@ -188,7 +191,8 @@ theorem linearizedRicciFirstOrderBaseCoeff_metricPerturbationPath_jetL2_summed_t
     have hsplit := norm_sq_le_two_sub
       (iteratedCovGrad (I := I) g₀ 3 2 i
         (linearizedRicciFirstOrderBaseCoeff (I := I) g₀ T T' hδ hδ' s)) Hd
-    linarith [hsplit, hres, hL2h]
+    exact le_trans hsplit (add_le_add (mul_le_mul_of_nonneg_left hres (by norm_num : (0 : ℝ) ≤ 2))
+      (mul_le_mul_of_nonneg_left hL2h (by norm_num : (0 : ℝ) ≤ 2)))
   exact jetL2_sum_of_perOrder a 1 Ktop hKtop_nn Kc hKc_nn
     (fun i => ‖iteratedCovGrad (I := I) g₀ 3 2 i
       (linearizedRicciFirstOrderBaseCoeff (I := I) g₀ T T' hδ hδ' s)‖ ^ 2)

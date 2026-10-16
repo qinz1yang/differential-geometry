@@ -68,6 +68,28 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
 
+attribute [local instance] OrientedThreeStage.topology OrientedThreeStage.charts
+  OrientedThreeStage.smooth OrientedThreeStage.hausdorff OrientedThreeStage.compact
+
+/-- 性能辅助（`_C11KX`）：把 `IsManifold … 1` 的实例搜索固定到 `∞` 情形；语句/实例项逐字不变。 -/
+private local instance manifoldOne_of_infty {M : Type u} [TopologicalSpace M]
+    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] : IsManifold ThreeModel 1 M :=
+  IsManifold.of_le (n := ∞) (by decide)
+
+/-- 性能辅助（`_C11KX`）：开子流形 `↥U` 的实例搜索固定为既有实例（实例项逐字不变）。 -/
+private local instance opensTopology {P : OrientedThreeStage.{u}}
+    (U : TopologicalSpace.Opens P.Carrier) : TopologicalSpace ↥U := inferInstance
+
+private local instance opensCharted {P : OrientedThreeStage.{u}}
+    (U : TopologicalSpace.Opens P.Carrier) : ChartedSpace ThreeSpace ↥U := inferInstance
+
+private local instance opensManifold {P : OrientedThreeStage.{u}}
+    (U : TopologicalSpace.Opens P.Carrier) : IsManifold ThreeModel ∞ ↥U := inferInstance
+
+private local instance opensLocallyCompact {P : OrientedThreeStage.{u}}
+    (U : TopologicalSpace.Opens P.Carrier) : LocallyCompactSpace ↥U :=
+  ChartedSpace.locallyCompactSpace ThreeSpace U
+
 /-- **guard（`_C11KX`）**：逐点 worldline-ODE 预算 `2·Ct·max(R(t, z), q)·(t − v) ≤ 1`（`Rt = R(t, ·)`
 为 top 切片标量曲率，`q` 为 U 侧阈值，`Ct` 为时间导数常数）。 -/
 def GuardKX_C11KX {M : Type*} (Rt : M → ℝ) (q Ct t v : ℝ) (z : M) : Prop :=
@@ -169,8 +191,9 @@ def ShortSLTGuarded_C11KX (θ : ℝ) : Prop :=
 theorem ShortSLTGuarded_C11KX.toShortSLT {θ : ℝ} (h : ShortSLTGuarded_C11KX.{u} θ) :
     ShortSLT_C11KS.{u} θ := by
   intro ε hε κ C1 C2 hκ Ctime Cgrad phi hphi A hA Cq
-  obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, hQ, hΛ, hD, hDR, hζ, hmain⟩ :=
+  obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, hrest⟩ :=
     h hε κ C1 C2 hκ Ctime Cgrad hphi A hA Cq
+  obtain ⟨hQ, hΛ, hD, hDR, hζ, hmain⟩ := hrest
   refine ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, hQ, hΛ, hD, hDR, hζ, ?_⟩
   intro H hend s G hG t h1 h2 y q ρ hq hqy hΛy hΛt p T₀ hT₀ records hcan hR hord hζ' U hU hW
     hslabs hder hgrad hpinch hpinchG hnc hρ hnot
@@ -766,7 +789,7 @@ theorem false_of_terminal_counterexamples_guarded_C11KX
     (fun _ => localPropagationRadius Cgrad /
       (2 * Real.sqrt (2 * max (q n) ((G n).flow.scalar (t n) (y n))))) (hpc0 n)
     (fun _ _ => hr₀ n) (hchainc n) (hchainUc n) (hMc n) (hlamc n)
-  have hUTP (n : ℕ) := scaled_ball_subset_of_base_ball_C11KX (Asl n)
+  have hUTP (n : ℕ) := scaled_ball_subset_of_base_ball_C11KX.{u} (Asl n)
     (zero_lt_one.trans_le (hQ1 n)) (hRpos n)
     (by rw [hxQ n]; exact le_max_right _ _) (x n) (y n) (U n) (hxy n) hA.le
     (by positivity : (0 : ℝ) ≤ 2 * A * Real.sqrt K + 3) hRad3 (hUy n)
@@ -915,7 +938,7 @@ theorem shortSLT_guarded_of_leaves_C11KX (hL1 : GuardedRebaseLeaf_C11KX.{u})
         (((records n i hi).static b).witness.cap w) :=
     hsc n ((H n).toHistory.event i) (hradius n) ((hζ n).trans (min_le_right _ _)) (hord n)
       ((records n i hi).static b) (hcan n i hi b) w
-  refine false_of_terminal_counterexamples_guarded_C11KX hL1 hL2 hL3 heps hκ hphi hA hθ rfl
+  refine false_of_terminal_counterexamples_guarded_C11KX.{u} hL1 hL2 hL3 heps hκ hphi hA hθ rfl
     (fun n => StandardCap.transitionEnd + 1 + n) ?_ (fun _ => θ)
     (fun _ => le_rfl) H hend s G hG records hcan hscale hacc
     hradius t ht hts y q ρ hq hqy hΛ hΛt hT0 U le_rfl hUy hW hslabs hder hgrad hpinch hpinchG hnc
@@ -928,7 +951,7 @@ theorem shortSLT_guarded_of_leaves_C11KX (hL1 : GuardedRebaseLeaf_C11KX.{u})
 example (hL1 : GuardedRebaseLeaf_C11KX.{u}) (hL2 : GuardedChainTracesLeaf_C11KX.{u})
     (hL3 : GuardedTPLeaf_C11KX.{u}) {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2) :
     KSW_C11KS.{u} θ₀ :=
-  ksw_of_shortSLT_C11KS hθ₀ hθ₀2
-    (ShortSLTGuarded_C11KX.toShortSLT (shortSLT_guarded_of_leaves_C11KX hL1 hL2 hL3 hθ₀))
+  ksw_of_shortSLT_C11KS.{u} hθ₀ hθ₀2
+    (ShortSLTGuarded_C11KX.toShortSLT.{u} (shortSLT_guarded_of_leaves_C11KX.{u} hL1 hL2 hL3 hθ₀))
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

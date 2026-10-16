@@ -84,10 +84,11 @@ private theorem normalVariation_covariantDerivative_norm_sq_complex_of_modelEqui
   let gO : SmoothRiemannianMetric 𝓘(ℝ, A) O :=
     g.pullback (fun q : O => V q) hV hj
   have hmetric (q : O) (a c : A) : gO.inner q a c = gN.inner (ψ q) (e a) (e c) := by
-    change g.inner (V q)
-      (mfderiv 𝓘(ℝ, A) 𝓘(ℝ, E) (fun p : O => V p) q a)
-      (mfderiv 𝓘(ℝ, A) 𝓘(ℝ, E) (fun p : O => V p) q c) = _
-    rw [hdV]
+    rw [show gO.inner q a c =
+        g.inner (V q) (mfderiv 𝓘(ℝ, A) 𝓘(ℝ, E) (fun p : O => V p) q a)
+          (mfderiv 𝓘(ℝ, A) 𝓘(ℝ, E) (fun p : O => V p) q c) from
+      DifferentialGeometry.SmoothRiemannianMetric.pullback_inner g (fun p : O => V p) hV hj q a c,
+      hdV]
     rfl
   let y : O := ⟨e.symm z, by change e (e.symm (z : ℂ)) ∈ (N : Set ℂ); simp⟩
   have hy : e (y : A) = (z : ℂ) := e.apply_symm_apply z
@@ -171,6 +172,11 @@ private theorem normalVariation_covariantDerivative_norm_sq_complex_of_modelEqui
     exact congrArg (fun T : A →L[ℝ] E => T a) hc
   have hline (q a : A) (t : ℝ) : e (q + t • a) = e q + t • e a := by
     rw [map_add, map_smul]
+  have hline_tendsto (a : A) :
+      Tendsto (fun t : ℝ => (y : A) + t • a) (𝓝 0) (𝓝 (y : A)) := by
+    have hc : Continuous (fun t : ℝ => (y : A) + t • a) :=
+      continuous_const.add (continuous_id.smul continuous_const)
+    simpa only [zero_smul, add_zero] using hc.tendsto (0 : ℝ)
   let DW : ℂ → E := fun a => sourceSectionCovariantDerivative g U W z a
   let DW' : A → E := fun a =>
     sourceSectionCovariantDerivative g V (fun q => p q • n q) y a
@@ -183,10 +189,7 @@ private theorem normalVariation_covariantDerivative_norm_sq_complex_of_modelEqui
     · filter_upwards [] with t
       change U (e ((y : A) + t • a)) = U ((z : ℂ) + t • e a)
       rw [hline, hy]
-    · have ht : Tendsto (fun t : ℝ => (y : A) + t • a) (𝓝 0) (𝓝 (y : A)) := by
-        have hc : Continuous (fun t : ℝ => (y : A) + t • a) :=
-          continuous_const.add (continuous_id.smul continuous_const)
-        simpa only [zero_smul, add_zero] using hc.tendsto (0 : ℝ)
+    · have ht := hline_tendsto a
       filter_upwards [ht.eventually (O.isOpen.mem_nhds y.property)] with t ht
       let q : O := ⟨(y : A) + t • a, ht⟩
       change p q • n₀ q = W₀ ((z : ℂ) + t • e a)
@@ -204,10 +207,7 @@ private theorem normalVariation_covariantDerivative_norm_sq_complex_of_modelEqui
     · filter_upwards [] with t
       change U (e ((y : A) + t • a)) = U ((z : ℂ) + t • e a)
       rw [hline, hy]
-    · have ht : Tendsto (fun t : ℝ => (y : A) + t • a) (𝓝 0) (𝓝 (y : A)) := by
-        have hc : Continuous (fun t : ℝ => (y : A) + t • a) :=
-          continuous_const.add (continuous_id.smul continuous_const)
-        simpa only [zero_smul, add_zero] using hc.tendsto (0 : ℝ)
+    · have ht := hline_tendsto a
       filter_upwards [ht.eventually (O.isOpen.mem_nhds y.property)] with t ht
       rw [hdVfull _ ht, hline, hy]
   let Q : ℂ →L[ℝ] ℂ →L[ℝ] E :=
@@ -217,8 +217,7 @@ private theorem normalVariation_covariantDerivative_norm_sq_complex_of_modelEqui
   let B : E →L[ℝ] E →L[ℝ] ℝ := g.inner (U z)
   let ℓ : E →L[ℝ] ℝ := B (ν₀ z)
   have hB : (g.inner (V y) : E →L[ℝ] E →L[ℝ] ℝ) = B := by
-    change (g.inner (U (e (y : A))) : E →L[ℝ] E →L[ℝ] ℝ) = B
-    rw [hy]
+    rw [show V y = U z from congrArg U hy]
   have hnormalU (a : ℂ) : B (ν₀ z) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z a) = 0 := by
     rw [← DifferentialGeometry.mfderiv_restrict_open U N z]
     exact hnormal z a
@@ -239,9 +238,11 @@ private theorem normalVariation_covariantDerivative_norm_sq_complex_of_modelEqui
     exact (inner_secondFundamentalForm_disk_diagonal_eq_covariantPartial
       N gN g U hU z (ν z) hnormalU (e a)).symm
   have hQsym (a c : ℂ) : Q a c = Q c a :=
-    secondFundamentalFormAmbientAt_symmetric gN g (hU.contMDiffAt.of_le (by simp)) a c
+    secondFundamentalFormAmbientAt_symmetric (gN := gN) (gM := g) (iota := fun q : N => U q)
+      (x := z) ((hU.contMDiffAt (x := z)).of_le (by simp)) a c
   have hQ'sym (a c : A) : Q' a c = Q' c a :=
-    secondFundamentalFormAmbientAt_symmetric gO g (hV.contMDiffAt.of_le (by simp)) a c
+    secondFundamentalFormAmbientAt_symmetric (gN := gO) (gM := g) (iota := fun q : O => V q)
+      (x := y) ((hV.contMDiffAt (x := y)).of_le (by simp)) a c
   have hpair (a c : A) : ℓ (Q' a c) = ℓ (Q (e a) (e c)) := by
     have hsum := hdiag (a + c)
     simp only [map_add, _root_.add_apply, hQsym (e c) (e a), hQ'sym c a] at hsum
@@ -277,10 +278,16 @@ private theorem normalVariation_covariantDerivative_norm_sq_complex_of_modelEqui
     simp only [hzero, zero_pow (by decide : 2 ≠ 0), Finset.sum_const_zero, add_zero]
   have hQnormal (a c w : ℂ) : B (Q a c) (P w) = 0 :=
     secondFundamentalFormAmbientAt_inner_mfderiv_eq_zero_of_inner_map
-      hU (gN := gN) (gM := g) (fun _ _ _ => rfl) z a c w
+      hU (gN := gN) (gM := g)
+      (fun x u v =>
+        (DifferentialGeometry.SmoothRiemannianMetric.pullback_inner g (fun q : N => U q) hU hi x u v).symm)
+      z a c w
   have hQ'normal (a c : A) (w : ℂ) : B (Q' a c) (P w) = 0 := by
     have h := secondFundamentalFormAmbientAt_inner_mfderiv_eq_zero_of_inner_map
-      hV (gN := gO) (gM := g) (fun _ _ _ => rfl) y a c (e.symm w)
+      hV (gN := gO) (gM := g)
+      (fun x u v =>
+        (DifferentialGeometry.SmoothRiemannianMetric.pullback_inner g (fun q : O => V q) hV hj x u v).symm)
+      y a c (e.symm w)
     change (g.inner (V y) : E →L[ℝ] E →L[ℝ] ℝ) (Q' a c)
       (mfderiv 𝓘(ℝ, A) 𝓘(ℝ, E) (fun q : O => V q) y (e.symm w)) = 0 at h
     rw [hB, hdV] at h
@@ -323,7 +330,7 @@ private theorem normalVariation_covariantDerivative_norm_sq_complex_of_modelEqui
       gO.inner y (gradFun gO (fun q : O => p q) y) (gradFun gO (fun q : O => p q) y) +
         p y ^ 2 * ∑ i : Fin 2, ∑ j : Fin 2,
           (g.inner (V y) : E →L[ℝ] E →L[ℝ] ℝ) (Q' (b' i) (b' j)) (Q' (b' i) (b' j)) at henergy
-  rw [hB, hgrad, hp, hψy] at henergy
+  rw [hB, hgrad, (hp y).trans (congrArg φ hψy)] at henergy
   have hbmap (i : Fin 2) : e (b' i) = b₀ i := e.apply_symm_apply (b₀ i)
   have hsumDW : (∑ i : Fin 2, B (DW' (b' i)) (DW' (b' i))) =
       ∑ i : Fin 2, B (DW (b₀ i)) (DW (b₀ i)) := by

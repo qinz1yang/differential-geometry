@@ -198,13 +198,13 @@ theorem hJ11F_loc_of_depthExt_J6R {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm
     hlate seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ
     hroom hball hdistσ hev hlt Qs p recP hcanP _ haccP hradP hordP _ hscP
+  have hA0 : (0 : ℝ) < A := lt_trans zero_lt_one hA
   have hDext := hDextJF A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
   have hσH : ∀ k, (σ k : ℝ) < (Kh k).horizon := fun k => (hev k).2
   have hfinE := hdistσ.mono fun k hk =>
     ne_top_of_le_ne_top ENNReal.ofReal_ne_top (le_trans le_self_add hk)
-  have hRr' : ∀ k : ℕ, (k : ℝ) + 1 ≤ R k := hRr
   have hRQ : ∀ n, R n ≤ c n * Qs n := fun n => by
     have h := hRρ n
     have hTn : c n * (Tn n : ℝ) = Tno n := (Ho n).mul_rescaleTime_P6X (hc n) (Tno n)
@@ -212,12 +212,11 @@ theorem hJ11F_loc_of_depthExt_J6R {P : OrientedThreeStage.{u}} {g : P.Metric}
     exact h.trans (mul_le_mul_of_nonneg_left (le_max_right _ _) (hc n).le)
   have hT₀K : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, max 1 (c n * (aSeed n : ℝ) / c n) ≤
       (σ n : ℝ) - T / R n :=
-    fun T hT => (hwin T hT).mono fun n hn => by
-      refine max_le ((h1 n).trans hn) (le_trans ?_ hn)
-      rw [div_le_iff₀ (hc n)]
-      linarith [hlate n, mul_comm (c n) (aSeed n : ℝ)]
+    fun T hT => (hwin T hT).mono fun n hn =>
+      max_le ((h1 n).trans hn)
+        (le_trans ((div_le_iff₀ (hc n)).mpr (le_of_eq (mul_comm (c n) (aSeed n : ℝ)))) hn)
   have hstayK := ObservedHistory.hstayK_of_drv_J11S (Cg := 4) (haT := haT) hC2 K hclock h1 hsm
-    seedTrace σ y R hsT has L hRpos hRr' hL hgood hσH hfinE
+    seedTrace σ y R hsT has L hRpos hRr hL hgood hσH hfinE
     (fun k τ x => ObservedHistory.hpin_rescaled_of_records_P6HI F records ind c hc k τ x)
     (fun n => (p n).rescale_P6N (c n) (hc n)) (fun n => max 1 (c n * (aSeed n : ℝ) / c n))
     (fun n => (Ho n).recordsKRescale_P6X3 (hc n) (recP n))
@@ -225,21 +224,19 @@ theorem hJ11F_loc_of_depthExt_J6R {P : OrientedThreeStage.{u}} {g : P.Metric}
     (fun n => (Ho n).hcanK_rescale_P6X3 (hc n) (recP n) (hcanP n)) haccP hradP hordP
   have hfpL := ObservedHistory.hfpL_hPN_of_depthExt_J11S (haT := haT) seedTrace σ y R hsT has L
     hRpos hL hstayK hDext hdistσ
-  obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3) (by linarith)
+  obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3) (add_pos hA0 (by norm_num))
   have hsupK := GC.LongTime.Ch11.fresh_rescale_adapter_P6JA hsup ind c hc
-  have hA0 : (0 : ℝ) < A := by linarith
-  have hR1 : ∀ k, (1 : ℝ) ≤ R k := fun k => by
-    have := hRr k
-    have : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg k
-    linarith
+  have hR1 : ∀ k, (1 : ℝ) ≤ R k := fun k =>
+    (le_add_of_nonneg_left (Nat.cast_nonneg (α := ℝ) k)).trans (hRr k)
   have hprep0 := fun k => ObservedHistory.freshK_prep_J11S hanti (Ho k) (Tno k) (pTo k) (hr k)
     hA0 (Tno k).2.1 (h2r k) (hvolo k) (hR1 k) (hRρ k)
   have hTf : ∀ᶠ k in atTop, Tf / c k ≤ (Tn k : ℝ) := by
     obtain ⟨N, hN⟩ := exists_nat_ge Tf
     filter_upwards [eventually_ge_atTop N] with k hkN
     have h1' : (N : ℝ) ≤ k := by exact_mod_cast hkN
-    exact (ObservedHistory.freshK_prep_J11S hanti (Ho k) (Tno k) (pTo k) (hr k) hA0
-      (by linarith [hk k]) (h2r k) (hvolo k) (hR1 k) (hRρ k)).1
+    show Tf / c k ≤ (Tno k : ℝ) / c k
+    exact div_le_div_of_nonneg_right
+      ((hN.trans h1').trans ((le_add_of_nonneg_right zero_le_one).trans (hk k))) (hc k).le
   exact hJ11_of_fresh_fpL_J11S (Ho := Ho) (c := c) (haT := haT) hc seedTrace σ y R hsT hκ hRpos
     (fun k w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (fun k => Tf / c k)
     hsupK hTf (fun k => (hprep0 k).2.1) hsm (fun k => (hprep0 k).2.2.1)
@@ -417,13 +414,13 @@ theorem hJ11F8_loc_of_depthExt_J6R {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm
     hlate seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ
     hroom hball hdistσ hev hlt Qs p recP hcanP _ haccP hradP hordP _ hscP
+  have hA0 : (0 : ℝ) < A := lt_trans zero_lt_one hA
   have hDext := hDextJF A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
   have hσH : ∀ k, (σ k : ℝ) < (Kh k).horizon := fun k => (hev k).2
   have hfinE := hdistσ.mono fun k hk =>
     ne_top_of_le_ne_top ENNReal.ofReal_ne_top (le_trans le_self_add hk)
-  have hRr' : ∀ k : ℕ, (k : ℝ) + 1 ≤ R k := hRr
   have hRQ : ∀ n, R n ≤ c n * Qs n := fun n => by
     have h := hRρ n
     have hTn : c n * (Tn n : ℝ) = Tno n := (Ho n).mul_rescaleTime_P6X (hc n) (Tno n)
@@ -431,12 +428,11 @@ theorem hJ11F8_loc_of_depthExt_J6R {P : OrientedThreeStage.{u}} {g : P.Metric}
     exact h.trans (mul_le_mul_of_nonneg_left (le_max_right _ _) (hc n).le)
   have hT₀K : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, max 1 (c n * (aSeed n : ℝ) / c n) ≤
       (σ n : ℝ) - T / R n :=
-    fun T hT => (hwin T hT).mono fun n hn => by
-      refine max_le ((h1 n).trans hn) (le_trans ?_ hn)
-      rw [div_le_iff₀ (hc n)]
-      linarith [hlate n, mul_comm (c n) (aSeed n : ℝ)]
+    fun T hT => (hwin T hT).mono fun n hn =>
+      max_le ((h1 n).trans hn)
+        (le_trans ((div_le_iff₀ (hc n)).mpr (le_of_eq (mul_comm (c n) (aSeed n : ℝ)))) hn)
   have hstayK := ObservedHistory.hstayK_of_drv_J11S (Cg := 8) (haT := haT) hC2 K hclock h1 hsm
-    seedTrace σ y R hsT has L hRpos hRr' hL hgood hσH hfinE
+    seedTrace σ y R hsT has L hRpos hRr hL hgood hσH hfinE
     (fun k τ x => ObservedHistory.hpin_rescaled_of_records_P6HI F records ind c hc k τ x)
     (fun n => (p n).rescale_P6N (c n) (hc n)) (fun n => max 1 (c n * (aSeed n : ℝ) / c n))
     (fun n => (Ho n).recordsKRescale_P6X3 (hc n) (recP n))
@@ -444,21 +440,19 @@ theorem hJ11F8_loc_of_depthExt_J6R {P : OrientedThreeStage.{u}} {g : P.Metric}
     (fun n => (Ho n).hcanK_rescale_P6X3 (hc n) (recP n) (hcanP n)) haccP hradP hordP
   have hfpL := ObservedHistory.hfpL_hPN_of_depthExt_J11S (haT := haT) seedTrace σ y R hsT has L
     hRpos hL hstayK hDext hdistσ
-  obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3) (by linarith)
+  obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3) (add_pos hA0 (by norm_num))
   have hsupK := GC.LongTime.Ch11.fresh_rescale_adapter_P6JA hsup ind c hc
-  have hA0 : (0 : ℝ) < A := by linarith
-  have hR1 : ∀ k, (1 : ℝ) ≤ R k := fun k => by
-    have := hRr k
-    have : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg k
-    linarith
+  have hR1 : ∀ k, (1 : ℝ) ≤ R k := fun k =>
+    (le_add_of_nonneg_left (Nat.cast_nonneg (α := ℝ) k)).trans (hRr k)
   have hprep0 := fun k => ObservedHistory.freshK_prep_J11S hanti (Ho k) (Tno k) (pTo k) (hr k)
     hA0 (Tno k).2.1 (h2r k) (hvolo k) (hR1 k) (hRρ k)
   have hTf : ∀ᶠ k in atTop, Tf / c k ≤ (Tn k : ℝ) := by
     obtain ⟨N, hN⟩ := exists_nat_ge Tf
     filter_upwards [eventually_ge_atTop N] with k hkN
     have h1' : (N : ℝ) ≤ k := by exact_mod_cast hkN
-    exact (ObservedHistory.freshK_prep_J11S hanti (Ho k) (Tno k) (pTo k) (hr k) hA0
-      (by linarith [hk k]) (h2r k) (hvolo k) (hR1 k) (hRρ k)).1
+    show Tf / c k ≤ (Tno k : ℝ) / c k
+    exact div_le_div_of_nonneg_right
+      ((hN.trans h1').trans ((le_add_of_nonneg_right zero_le_one).trans (hk k))) (hc k).le
   exact hJ11_of_fresh_fpL_J11S (Ho := Ho) (c := c) (haT := haT) hc seedTrace σ y R hsT hκ hRpos
     (fun k w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (fun k => Tf / c k)
     hsupK hTf (fun k => (hprep0 k).2.1) hsm (fun k => (hprep0 k).2.2.1)
@@ -596,27 +590,26 @@ theorem hJ15F_loc_of_fresh_J6R {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt Qs p recordsK _ _ _ _ _ _ _
-  obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3) (by linarith)
+  have hA0 : (0 : ℝ) < A := lt_trans zero_lt_one hA
+  obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3) (add_pos hA0 (by norm_num))
   have hsupK := GC.LongTime.Ch11.fresh_rescale_adapter_P6JA hsup ind c hc
   have hprep : ∀ᶠ n : ℕ in atTop, _ := (eventually_le_natSucc_P6HA Tf).mono fun n hn =>
-    freshK_prep_P6HA hanti (Ho n) (Tno n) (pTo n) (hr n) (by linarith : (0 : ℝ) < A)
+    freshK_prep_P6HA hanti (Ho n) (Tno n) (pTo n) (hr n) hA0
       (hn.trans (hk n)) (h2r n) (hvolo n)
-      (by have := hRr n; have : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n; linarith) (hRρ n)
+      ((le_add_of_nonneg_left (Nat.cast_nonneg (α := ℝ) n)).trans (hRr n)) (hRρ n)
   refine ⟨κ, fun _ => 1 / 200, hκ, hradii, ?_, ?_⟩
-  · filter_upwards [hprep] with n hn
-    obtain ⟨hT, h2, hvol, hnr⟩ := hn
-    intro j c0 U a t ρU ha ht hUρ hfoot τ haτ hτt hjτ hτj z hz zz hzz b hb hbρ hctrl
-    exact kappaU_of_fresh_at_P6HA (hsupK n) (Tn n) (pT n) hT h2 (hsm n) hvol hnr (aSeed n) (haT n)
-      (hclock n) (seedTrace n) c0 U ha ht τ haτ hτt
-      ((K n).activeStage_eq_of_mem_slab_P6X j τ hjτ.le hτj) (hUρ τ haτ hτt hjτ hτj)
-      (hfoot τ haτ hτt hjτ hτj) z hz zz hzz b hb hbρ hctrl hκ
-  · filter_upwards [hprep] with n hn
-    obtain ⟨hT, h2, hvol, hnr⟩ := hn
-    intro c0 U a t ρU ha ht hUρ hfoot τ haτ hτt hjτ hτj z hz zz hzz b hb hbρ hctrl
-    exact kappaU_of_fresh_at_P6HA (hsupK n) (Tn n) (pT n) hT h2 (hsm n) hvol hnr (aSeed n) (haT n)
-      (hclock n) (seedTrace n) c0 U ha ht τ haτ hτt
-      ((Kh n).activeStage_eq_last_of_time_last_le τ hjτ.le) (hUρ τ haτ hτt hjτ hτj)
-      (hfoot τ haτ hτt hjτ hτj) z hz zz hzz b hb hbρ hctrl hκ
+  · exact hprep.mono fun n hn => by
+      intro j c0 U a t ρU ha ht hUρ hfoot τ haτ hτt hjτ hτj z hz zz hzz b hb hbρ hctrl
+      exact kappaU_of_fresh_at_P6HA (hsupK n) (Tn n) (pT n) hn.1 hn.2.1 (hsm n) hn.2.2.1 hn.2.2.2
+        (aSeed n) (haT n) (hclock n) (seedTrace n) c0 U ha ht τ haτ hτt
+        ((K n).activeStage_eq_of_mem_slab_P6X j τ hjτ.le hτj) (hUρ τ haτ hτt hjτ hτj)
+        (hfoot τ haτ hτt hjτ hτj) z hz zz hzz b hb hbρ hctrl hκ
+  · exact hprep.mono fun n hn => by
+      intro c0 U a t ρU ha ht hUρ hfoot τ haτ hτt hjτ hτj z hz zz hzz b hb hbρ hctrl
+      exact kappaU_of_fresh_at_P6HA (hsupK n) (Tn n) (pT n) hn.1 hn.2.1 (hsm n) hn.2.2.1 hn.2.2.2
+        (aSeed n) (haT n) (hclock n) (seedTrace n) c0 U ha ht τ haτ hτt
+        ((Kh n).activeStage_eq_last_of_time_last_le τ hjτ.le) (hUρ τ haτ hτt hjτ hτj)
+        (hfoot τ haτ hτt hjτ hτj) z hz zz hzz b hb hbρ hctrl hκ
 
 /-- `hJ15F8_loc_of_fresh_P6HA` 的 recordsK-cutoff 孪生（`_J6R`）。 -/
 theorem hJ15F8_loc_of_fresh_J6R {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -753,27 +746,26 @@ theorem hJ15F8_loc_of_fresh_J6R {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt Qs p recordsK _ _ _ _ _ _ _
-  obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3) (by linarith)
+  have hA0 : (0 : ℝ) < A := lt_trans zero_lt_one hA
+  obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3) (add_pos hA0 (by norm_num))
   have hsupK := GC.LongTime.Ch11.fresh_rescale_adapter_P6JA hsup ind c hc
   have hprep : ∀ᶠ n : ℕ in atTop, _ := (eventually_le_natSucc_P6HA Tf).mono fun n hn =>
-    freshK_prep_P6HA hanti (Ho n) (Tno n) (pTo n) (hr n) (by linarith : (0 : ℝ) < A)
+    freshK_prep_P6HA hanti (Ho n) (Tno n) (pTo n) (hr n) hA0
       (hn.trans (hk n)) (h2r n) (hvolo n)
-      (by have := hRr n; have : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n; linarith) (hRρ n)
+      ((le_add_of_nonneg_left (Nat.cast_nonneg (α := ℝ) n)).trans (hRr n)) (hRρ n)
   refine ⟨κ, fun _ => 1 / 200, hκ, hradii, ?_, ?_⟩
-  · filter_upwards [hprep] with n hn
-    obtain ⟨hT, h2, hvol, hnr⟩ := hn
-    intro j c0 U a t ρU ha ht hUρ hfoot τ haτ hτt hjτ hτj z hz zz hzz b hb hbρ hctrl
-    exact kappaU_of_fresh_at_P6HA (hsupK n) (Tn n) (pT n) hT h2 (hsm n) hvol hnr (aSeed n) (haT n)
-      (hclock n) (seedTrace n) c0 U ha ht τ haτ hτt
-      ((K n).activeStage_eq_of_mem_slab_P6X j τ hjτ.le hτj) (hUρ τ haτ hτt hjτ hτj)
-      (hfoot τ haτ hτt hjτ hτj) z hz zz hzz b hb hbρ hctrl hκ
-  · filter_upwards [hprep] with n hn
-    obtain ⟨hT, h2, hvol, hnr⟩ := hn
-    intro c0 U a t ρU ha ht hUρ hfoot τ haτ hτt hjτ hτj z hz zz hzz b hb hbρ hctrl
-    exact kappaU_of_fresh_at_P6HA (hsupK n) (Tn n) (pT n) hT h2 (hsm n) hvol hnr (aSeed n) (haT n)
-      (hclock n) (seedTrace n) c0 U ha ht τ haτ hτt
-      ((Kh n).activeStage_eq_last_of_time_last_le τ hjτ.le) (hUρ τ haτ hτt hjτ hτj)
-      (hfoot τ haτ hτt hjτ hτj) z hz zz hzz b hb hbρ hctrl hκ
+  · exact hprep.mono fun n hn => by
+      intro j c0 U a t ρU ha ht hUρ hfoot τ haτ hτt hjτ hτj z hz zz hzz b hb hbρ hctrl
+      exact kappaU_of_fresh_at_P6HA (hsupK n) (Tn n) (pT n) hn.1 hn.2.1 (hsm n) hn.2.2.1 hn.2.2.2
+        (aSeed n) (haT n) (hclock n) (seedTrace n) c0 U ha ht τ haτ hτt
+        ((K n).activeStage_eq_of_mem_slab_P6X j τ hjτ.le hτj) (hUρ τ haτ hτt hjτ hτj)
+        (hfoot τ haτ hτt hjτ hτj) z hz zz hzz b hb hbρ hctrl hκ
+  · exact hprep.mono fun n hn => by
+      intro c0 U a t ρU ha ht hUρ hfoot τ haτ hτt hjτ hτj z hz zz hzz b hb hbρ hctrl
+      exact kappaU_of_fresh_at_P6HA (hsupK n) (Tn n) (pT n) hn.1 hn.2.1 (hsm n) hn.2.2.1 hn.2.2.2
+        (aSeed n) (haT n) (hclock n) (seedTrace n) c0 U ha ht τ haτ hτt
+        ((Kh n).activeStage_eq_last_of_time_last_le τ hjτ.le) (hUρ τ haτ hτt hjτ hτj)
+        (hfoot τ haτ hτt hjτ hτj) z hz zz hzz b hb hbρ hctrl hκ
 
 end ObservedHistory
 

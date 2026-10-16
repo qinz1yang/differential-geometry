@@ -51,6 +51,15 @@ theorem exists_compact_isotopy_height_compression
   let d := l + δ
   have hld : l < d := by dsimp [d]; linarith
   have hdc : d < c := by dsimp [d]; linarith
+  have hlt : d < l + ε := by
+    dsimp [d]
+    linarith only [hδε, hε]
+  have hmid : m < l - (d - l) / 2 := by
+    dsimp [d]
+    linarith only [hδm, hml]
+  have hhigh : d + (d - l) / 2 < q := by
+    dsimp [d]
+    linarith only [hδq, hlc, hcq]
   obtain ⟨a, hla, had⟩ := exists_between hld
   obtain ⟨b, hcb, hbq⟩ := exists_between hcq
   obtain ⟨φ, _, _, _, hφc, hφder, _, V, _, hKV, D, hD, hDi, hD0,
@@ -58,14 +67,8 @@ theorem exists_compact_isotopy_height_compression
     Diffeomorph.exists_compact_isotopy_height_reparametrization hK
       (show c ∈ Ioo a b from ⟨had.trans hdc, hcb⟩)
       (show d ∈ Ioo a b from ⟨had, hdc.trans hcb⟩)
-  refine ⟨d, ⟨hld, hdc⟩, ?_, ?_, ?_, a, ⟨hla, had⟩, b, ⟨hcb, hbq⟩,
+  refine ⟨d, ⟨hld, hdc⟩, hlt, hmid, hhigh, a, ⟨hla, had⟩, b, ⟨hcb, hbq⟩,
     φ, hφder, hφc, D, hD, hDi, hD0, hfirst, hfixed, ?_, hsupport⟩
-  · dsimp [d]
-    linarith
-  · dsimp [d]
-    linarith
-  · dsimp [d]
-    linarith
   · intro t ht
     let f : M → ℝ := fun x => (e x).2
     have hf : ContMDiff I 𝓘(ℝ, ℝ) 2 f :=
@@ -75,12 +78,13 @@ theorem exists_compact_isotopy_height_compression
       exact congrArg Prod.snd (htrack t ht (e x) (hKV (mem_range_self x)))
     refine ⟨fun x => congrFun hfun x, ?_, ?_, ?_⟩
     · intro x
-      rw [hfun]
+      refine (iff_of_eq (congrArg (fun g : M → ℝ => IsCriticalPointAt I g x) hfun)).trans ?_
       exact isCriticalPointAt_scalar_comp_iff
         (hf.contMDiffAt.mdifferentiableAt (by norm_num))
         ((φ t).contDiff.differentiable (by simp) (f x)) (hφder t (f x)).ne'
     · intro x
-      rw [hfun]
+      refine (iff_of_eq (congrArg
+        (fun g : M → ℝ => IsNondegenerateCriticalPointAt I g x) hfun)).trans ?_
       exact isNondegenerateCriticalPointAt_scalar_comp_iff hf.contMDiffAt
         ((φ t).contDiff.of_le
           (show (2 : ℕ∞ω) ≤ ∞ from WithTop.coe_le_coe.mpr le_top)).contDiffAt
@@ -90,7 +94,8 @@ theorem exists_compact_isotopy_height_compression
           fun z => φ t (f ((extChartAt I x).symm z)) := by
         funext z
         exact congrFun hfun _
-      rw [heq]
+      refine (congrArg (fun g : P → ℝ =>
+        _root_.sigNeg (chartHessianAt g (extChartAt I x x))) heq).trans ?_
       exact sigNeg_chartHessianAt_scalar_comp hf.contMDiffAt
         ((φ t).contDiff.of_le
           (show (2 : ℕ∞ω) ≤ ∞ from WithTop.coe_le_coe.mpr le_top)).contDiffAt

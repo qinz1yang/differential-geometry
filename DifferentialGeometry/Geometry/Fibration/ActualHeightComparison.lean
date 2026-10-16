@@ -119,7 +119,7 @@ theorem abs_sub_le_of_mvfderiv_le_ball_KA5 (g : SmoothRiemannianMetric 𝓘(ℝ,
     have h1 : τ' ≤ τ / (2 * M) := min_le_left _ _
     calc M * τ' ≤ M * (τ / (2 * M)) := mul_le_mul_of_nonneg_left h1 hM.le
       _ = τ / 2 := by field_simp
-  nlinarith
+  nlinarith only [hreal, hτ2, hτ]
 
 omit [CompactSpace X] [IsManifold 𝓘(ℝ, E3) ∞ X] in
 /-- The second component of the derivative of `x ↦ (f₀ x, f₁ x)` is the derivative of `f₁`. -/
@@ -127,6 +127,7 @@ theorem mvfderiv_edgeRef_one_KA5 {f₀ f₁ : X → ℝ} {y : X}
     (hJ : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (edgeReferenceCoordinates ![f₀, f₁]) y)
     (v : TangentSpace 𝓘(ℝ, E3) y) :
     mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![f₀, f₁]) y v 1 = mvfderiv 𝓘(ℝ, E3) f₁ y v := by
+  have : ContinuousSMul ℝ ℝ² := IsBoundedSMul.continuousSMul
   let projection : ℝ² →L[ℝ] ℝ := PiLp.proj 2 (fun _i : Fin 2 => ℝ) 1
   have hprojection : projection ∘ edgeReferenceCoordinates ![f₀, f₁] = f₁ := rfl
   have hh := _root_.mvfderiv_comp_apply y projection.differentiableAt.mdifferentiableAt hJ v
@@ -329,32 +330,33 @@ theorem height_component_saturation_KA5
   have hxy : x ≠ y := fun h => by rw [h, dist_self] at hdpos; exact lt_irrefl _ hdpos
   obtain ⟨w₀, hw₀, hseg⟩ := exists_scaled_minimizing_seg_KA4 g hmetric hxy
   obtain ⟨y', -, hy'y, hgy⟩ := hseg (dist x y) dist_nonneg le_rfl
-  have hyy : y' = y := dist_le_zero.mp (by linarith)
+  have hyy : y' = y := dist_le_zero.mp (by linarith only [hy'y])
   rw [hyy] at hgy
   have hxi : dist x i < 10 * ρ i := mem_ball.mp hx
-  have hxi2 : x ∈ ball i (200 * ρ i) := by rw [mem_ball]; linarith
-  have hyi2 : y ∈ ball i (201 * 10000 * ρ i) := by rw [mem_ball]; linarith
-  have hT := circle_test_of_scaled_KA4 P hi hxi2 hyi2 (by linarith) w₀ hw₀ hgy
+  have hxi2 : x ∈ ball i (200 * ρ i) := by rw [mem_ball]; linarith only [hxi, hri]
+  have hyi2 : y ∈ ball i (201 * 10000 * ρ i) := by rw [mem_ball]; linarith only [hyi, hri]
+  have hT := circle_test_of_scaled_KA4 P hi hxi2 hyi2 (by linarith only [hd1, hri]) w₀ hw₀ hgy
   have hq : 1 / (400 + 3 * β 2) ≤ ρ i / dist x y := by
-    rw [div_le_div_iff₀ (by linarith) hdpos]
-    linarith
+    rw [div_le_div_iff₀ (by linarith only [hβ0]) hdpos]
+    linarith only [hd2]
   obtain ⟨r₁, hr₁, hc₁⟩ := reference_component_vector_KA4 hξ1 hlift hT
   have href : 1 - (γ + 0 + β 2) ≤
       A (ρ i • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w₀) 0 := by
     rw [hin]
-    exact saturation_scalar_KA4 hq hβ0 hβ le_rfl zero_le_one (by linarith) hc₁
-  have hx100 : x ∈ ball i (100 * ρ i) := by rw [mem_ball]; linarith
+    exact saturation_scalar_KA4 hq hβ0 hβ le_rfl zero_le_one (by linarith only [hr₁]) hc₁
+  have hx100 : x ∈ ball i (100 * ρ i) := by rw [mem_ball]; linarith only [hxi, hri]
   have hy100 : y ∈ ball i (100 * ρ i / γc) := by
     rw [mem_ball, lt_div_iff₀ hγc]
-    nlinarith
-  have hown0 := htest x hx100 y hy100 (by linarith) w₀ hw₀ hgy
-  have hg := zero_gain_KA5 A hA hAξ (hTR y (by linarith)) (hTR x (by linarith)) hlift
+    nlinarith only [hyi, hγc, hγc1, hri]
+  have hown0 := htest x hx100 y hy100 (by linarith only [hd1, hri]) w₀ hw₀ hgy
+  have hg := zero_gain_KA5 A hA hAξ (hTR y (by linarith only [hyi, hri]))
+    (hTR x (by linarith only [hxi, hri])) hlift
   set r₂ := hh y - hh i - (hh x - hh i) - 400 with hr₂
   have hratio : ρ i / dist x y * (hh y - hh x) = ρ i / dist x y * (400 + r₂) := by
     rw [hr₂]; ring
   rw [hratio] at hown0
   have hown := saturation_scalar_KA4 hq hβ0 hβ hE0 hE hg hown0.le
-  exact ⟨w₀, hw₀, by linarith, by linarith⟩
+  exact ⟨w₀, hw₀, by linarith only [hown, hγ0], by linarith only [href, hγc, hE0]⟩
 
 /-- **TCP04, height derivative clause** (FC15 with `k = 1`): under the hypotheses of
 `height_component_saturation_KA5`, with `t` differentiable at `x` and `(1 + γ_c)/ρ(i)`-Lipschitz on
@@ -408,9 +410,11 @@ theorem height_derivative_comparison_KA5
   set ε' := γ + γc + E₀ + β 2 with hε'
   have hε0 : 0 ≤ ε' := by positivity
   have hxi : x ∈ ball i (200 * ρ i) := by
-    rw [mem_ball]; have := mem_ball.mp hx; linarith
+    rw [mem_ball]; have := mem_ball.mp hx; linarith only [this, hri]
   have hx100 : x ∈ ball i (100 * ρ i) := by
-    rw [mem_ball]; have := mem_ball.mp hx; linarith
+    rw [mem_ball]; have := mem_ball.mp hx; linarith only [this, hri]
+  have : ContinuousSMul ℝ ℝ¹ := IsBoundedSMul.continuousSMul
+  have : ContinuousSMul ℝ ℝ² := IsBoundedSMul.continuousSMul
   set f : TangentSpace 𝓘(ℝ, E3) x →L[ℝ] ℝ¹ :=
     (mvfderiv 𝓘(ℝ, E3) t x).smulRight (EuclideanSpace.single (0 : Fin 1) (1 : ℝ)) with hfdef
   set gg : TangentSpace 𝓘(ℝ, E3) x →L[ℝ] ℝ² :=
@@ -511,6 +515,7 @@ theorem height_value_KA5
       θ / 2 := by
   have hri := hρ i
   set η := cgpCircleCoord P.toLocalChartFamily i hi with hηdef
+  have : ContinuousSMul ℝ ℝ² := IsBoundedSMul.continuousSMul
   let L : ℝ² →L[ℝ] ℝ := (EuclideanSpace.proj (0 : Fin 1) : StrongDual ℝ ℝ¹).comp A
   set f : X → ℝ := fun z => t z - L (η z) with hfdef
   have hηd : ∀ z ∈ ball i (10 * ρ i), MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) η z := fun z hz =>
@@ -601,11 +606,11 @@ theorem tcp04_high_KA5
           θ / 20 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) ∧
         |mvfderiv 𝓘(ℝ, E3) t x w| ≤ 2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
   have hri := hρ i
-  have hθ2 : θ ^ 2 ≤ θ := by nlinarith
-  have hθ21 : θ ^ 2 < 1 := by nlinarith
-  have hγc1 : γc ≤ 1 / 5 := by nlinarith
-  have hβ1000 : β 2 ≤ 1 / 1000 := by nlinarith
-  have hE1 : θ ^ 2 / 200000 ≤ 1 := by nlinarith
+  have hθ2 : θ ^ 2 ≤ θ := by nlinarith only [hθ, hθ1]
+  have hθ21 : θ ^ 2 < 1 := by nlinarith only [hθ, hθ1]
+  have hγc1 : γc ≤ 1 / 5 := by nlinarith only [hγcθ, hθ, hθ1]
+  have hβ1000 : β 2 ≤ 1 / 1000 := by nlinarith only [hβ2, hθ, hθ1]
+  have hE1 : θ ^ 2 / 200000 ≤ 1 := by nlinarith only [hθ, hθ1]
   have hγ0 := circle_quality_nonneg_KA4 P hi
   have hβ0 : 0 ≤ β 2 := by
     let Ai := P.circleAdapted i hi
@@ -621,12 +626,12 @@ theorem tcp04_high_KA5
       ((hsmooth x hx).mdifferentiableAt (by simp)) hlip A hA hTR htest w
     set ε' := γ + γc + θ ^ 2 / 200000 + β 2 with hε'
     have hε0 : 0 ≤ ε' := by positivity
-    have hbud := riesz_budget_KA4 (θ := θ / 10) (by positivity) (by linarith) (ε := ε') hε0
-      (by nlinarith)
+    have hbud := riesz_budget_KA4 (θ := θ / 10) (by positivity) (by linarith only [hθ, hθ1])
+      (ε := ε') hε0 (by rw [hε']; nlinarith only [hγ, hγcθ, hβ2])
     have hmono : 2 * Real.sqrt (4 * ε' + ε' ^ 2) ≤ 2 * Real.sqrt (2 * (4 * ε' + ε' ^ 2)) := by
-      have : 4 * ε' + ε' ^ 2 ≤ 2 * (4 * ε' + ε' ^ 2) := by nlinarith
+      have : 4 * ε' + ε' ^ 2 ≤ 2 * (4 * ε' + ε' ^ 2) := by nlinarith only [hε0]
       have := Real.sqrt_le_sqrt this
-      linarith
+      linarith only [this]
     have h20 : θ / 10 / 2 = θ / 20 := by ring
     rw [h20] at hbud
     exact hd.trans (mul_le_mul_of_nonneg_right (hmono.trans hbud) (Real.sqrt_nonneg _))
@@ -646,9 +651,9 @@ theorem tcp04_high_KA5
       ≤ (1 + γc) / ρ i * Real.sqrt (g.inner x w w) := hb
     _ ≤ 2 * ((ρ i)⁻¹ * Real.sqrt (g.inner x w w)) := by
         rw [div_eq_mul_inv]
-        have : (1 + γc) ≤ 2 := by linarith
+        have : (1 + γc) ≤ 2 := by linarith only [hγc1]
         have h0 : 0 ≤ (ρ i)⁻¹ * Real.sqrt (g.inner x w w) := by positivity
-        nlinarith
+        nlinarith only [this, h0]
 
 /-- **TCP04, the height (TR).** For a target error `E₀` and the exclusion quality `ν`
 (`3ν ≤ β₃ < 1`) there are an early `σ` and a collar splitting bound `η_c` (independent of `Δ`,
@@ -680,7 +685,7 @@ theorem height_raw_alignment_KA6 {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) 
   intro X mX _ _ _ g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V P hν3
     hβ3 hβ2σ hβc hσL i hi hh ⟨φ, hφ⟩
   have hri := hρ i
-  have hsec₁ := tcp02_sectional_KA3 P hσ₁ (by linarith) hσL i
+  have hsec₁ := tcp02_sectional_KA3 P hσ₁ (by linarith only [hσ₁1]) hσL i
   have hno := circle_no_three_KA3 P.circle hi hν3 hβ3
   let Ai := P.circleAdapted i hi
   have hc12 : (1 / 2 : ℝ) ≤ ρ i / ρ i := by rw [div_self hri.ne']; norm_num
@@ -746,9 +751,9 @@ theorem tcp04_row {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (h
   intro X mX _ _ _ g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V P hΛ hΔ
     hμ hτ hLΛ hLmax he hT hε hε1 hσc0 hσc1 hν3 hβ3 hβ2σ hβ2 hγ hγc hγcθ hβc hσL i hi
   have hri := hρ i
-  have hΔ0 : 0 < Δ := by linarith
-  have hθ2 : θ ^ 2 ≤ θ := by nlinarith
-  have hθ21 : θ ^ 2 < 1 := by nlinarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
+  have hθ2 : θ ^ 2 ≤ θ := by nlinarith only [hθ, hθ1]
+  have hθ21 : θ ^ 2 < 1 := by nlinarith only [hθ, hθ1]
   refine ⟨fun hnone j x hx => ?_, fun ⟨j, hj, hmeet⟩ => ?_⟩
   · by_contra hne
     have hjc := (P.edge.mem_of_cutoff_ne_zero hΔ0 hne).1
@@ -756,14 +761,16 @@ theorem tcp04_row {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (h
   obtain ⟨q, hqt, hqD⟩ := hmeet
   obtain ⟨q', hq'D, hq'⟩ := mem_closure_iff.mp hqt _ isOpen_ball hqD
   obtain ⟨-, hq'j, hq'η, hq't⟩ := P.edge.mem_of_cutoff_ne_zero hΔ0 hq'
-  obtain ⟨-, -, -, hedge, -, -⟩ := fc07_input_packet P hΛ (by linarith) hμ hτ hLΛ hLmax he hT i
+  obtain ⟨-, -, -, hedge, -, -⟩ :=
+    fc07_input_packet P hΛ (by linarith only [hΔ]) hμ hτ hLΛ hLmax he hT i
   obtain ⟨hratio, hdist, hsub1, -, -⟩ := hedge j hj ⟨q, hqt, hqD⟩
-  have hΛ1 : Λ ≤ 1 / 100000000000 := by nlinarith
+  have hΛ1 : Λ ≤ 1 / 100000000000 := by nlinarith only [hΛ, hLΛ, hΔ]
   have hnear : infDist i ({j} : Set X) ≤ 30 * Δ * ρ i := by
     rw [Metric.infDist_singleton, dist_comm]
-    nlinarith
-  rcases fc14_row P.toLocalChartFamily hΛ hε hε1 (R := 10) (by norm_num) (by linarith)
-      (by nlinarith) (by nlinarith) hq'D hq't.le hnear with hlow | ⟨-, hhigh⟩
+    nlinarith only [hdist, hΔ, hri]
+  rcases fc14_row P.toLocalChartFamily hΛ hε hε1 (R := 10) (by norm_num) (by linarith only [hΔ])
+      (by nlinarith only [hLΛ]) (by nlinarith only [hΛ, hLΛ, hΔ]) hq'D hq't.le hnear with
+    hlow | ⟨-, hhigh⟩
   · exact Or.inl hlow
   right
   have hrj := hρ j
@@ -772,29 +779,30 @@ theorem tcp04_row {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (h
     have h := mem_ball.mp (hsub1 hx)
     rw [mem_ball]
     have h' : (14 * Δ + 4 * 10) * ρ j ≤ 100 * Δ * ρ j :=
-      mul_le_mul_of_nonneg_right (by linarith) hrj.le
-    linarith
+      mul_le_mul_of_nonneg_right (by linarith only [hΔ]) hrj.le
+    linarith only [h, h']
   have hcoordx : ∀ x ∈ ball i (10 * ρ i), |P.edge.coord j x| ≤ 10 * Δ := by
     intro x hx
-    have hl := EdgeFamily.coord_lipschitz_KA2 P.edge (by linarith) hj x q'
+    have hl := EdgeFamily.coord_lipschitz_KA2 P.edge (by linarith only [hσc0]) hj x q'
     have hxq : dist x q' < 20 * ρ i := by
       have := dist_triangle x i q'
       rw [dist_comm i q'] at this
-      linarith [mem_ball.mp hx, mem_ball.mp hq'D]
+      linarith only [this, mem_ball.mp hx, mem_ball.mp hq'D]
     have h2 : (1 + σc) / ρ j * dist x q' ≤ 80 := by
-      have ha : (1 + σc) / ρ j ≤ 2 / ρ j := div_le_div_of_nonneg_right (by linarith) hrj.le
+      have ha : (1 + σc) / ρ j ≤ 2 / ρ j :=
+        div_le_div_of_nonneg_right (by linarith only [hσc1]) hrj.le
       have hb : (1 + σc) / ρ j * dist x q' ≤ 2 / ρ j * (20 * ρ i) :=
         mul_le_mul ha hxq.le dist_nonneg (by positivity)
       have hc : 2 / ρ j * (20 * ρ i) ≤ 80 := by
         rw [div_mul_eq_mul_div, div_le_iff₀ hrj]
-        linarith
-      linarith
+        linarith only [hrj2]
+      linarith only [hb, hc]
     have := abs_sub_abs_le_abs_sub (P.edge.coord j x) (P.edge.coord j q')
-    linarith
+    linarith only [this, hl, h2, hq'η, hΔ]
   have hcol : ∀ x ∈ ball i (10 * ρ i), Δ / 10 ≤ P.edge.smoothing x / ρ x ∧
       P.edge.smoothing x / ρ x ≤ 10 * Δ := fun x hx => by
     obtain ⟨⟨h1, h2⟩, -⟩ := hhigh x hx
-    exact ⟨h1, by linarith⟩
+    exact ⟨h1, by linarith only [h2, hΔ0]⟩
   have hii : i ∈ ball i (10 * ρ i) := mem_ball_self (by positivity)
   obtain ⟨hh, hφ, htest⟩ := P.edge.collar_height_KA5 hj (hball_j i hii) (hcoordx i hii)
     (hcol i hii).1 (hcol i hii).2

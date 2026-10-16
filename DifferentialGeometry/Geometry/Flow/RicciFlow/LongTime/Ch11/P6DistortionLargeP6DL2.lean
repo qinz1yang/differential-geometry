@@ -144,26 +144,35 @@ theorem large_numerics_P6DL2 {C2 Q R T L : ℝ} (Ctime : ℝ≥0) (hC2 : 1 ≤ C
     rw [div_pow, one_pow, mul_pow, hw2, hsR2, one_div_mul_eq_div, div_le_one (by positivity),
       hcDdef]
     have h1 : 0 ≤ A * (2 * Q) * R := by positivity
-    nlinarith
+    have h2 : 0 ≤ 2500 * R := by positivity
+    nlinarith only [h1, h2]
   · -- ℓ ≤ 1/50
     rw [div_le_div_iff₀ hwsR (by norm_num)]
-    nlinarith [mul_nonneg (sub_nonneg.2 hw50) (sub_nonneg.2 hsR1)]
+    have h1 : 0 ≤ (w - 50) * (sR - 1) := mul_nonneg (sub_nonneg.2 hw50) (sub_nonneg.2 hsR1)
+    have h2 : 0 ≤ w - 50 := sub_nonneg.2 hw50
+    have h3 : 0 ≤ sR - 1 := sub_nonneg.2 hsR1
+    nlinarith only [h1, h2, h3]
   · -- K·ℓ² ≤ 1
     rw [div_pow, one_pow, mul_pow, hw2, hsR2, mul_one_div_cancel (by positivity)]
   · -- 1 ≤ K
     norm_num
-    nlinarith
+    have hprod : 2500 * R ≤ cD * R := mul_le_mul_of_nonneg_right hcD25 hR0.le
+    nlinarith only [hprod, hR]
   · -- A·(2QR) ≤ K
     rw [hcDdef]
     have h1 : 0 ≤ (4 * C2 * Q + 2500) * R := by positivity
-    nlinarith
+    nlinarith only [h1]
   · -- Ctime·M·h ≤ 1/2
     rw [mul_one_div, div_le_div_iff₀ (by positivity) (by norm_num)]
-    nlinarith [mul_le_mul_of_nonneg_right (le_max_left (Ctime : ℝ) 1) hM.le]
+    nlinarith only [mul_le_mul_of_nonneg_right (le_max_left (Ctime : ℝ) 1) hM.le]
   · -- (3L/4)/√R + ℓ ≤ L/√R
     have h2 : 1 / w ≤ L / 4 := by
       rw [div_le_iff₀ hw0]
-      nlinarith
+      have hLw : (16 * w + 2) * w ≤ L * w := mul_le_mul_of_nonneg_right hE2 hw0.le
+      have h4 : (4 : ℝ) ≤ (16 * w + 2) * w := by
+        have hw2500 : 2500 ≤ w ^ 2 := by nlinarith only [hw50]
+        nlinarith only [hw2500, hw0]
+      nlinarith only [hLw, h4]
     calc 3 * L / 4 / sR + 1 / (w * sR) = 3 * L / 4 / sR + 1 / w / sR := by rw [div_div (1 : ℝ) w sR]
       _ ≤ 3 * L / 4 / sR + L / 4 / sR :=
           add_le_add le_rfl (div_le_div_of_nonneg_right h2 hsR0.le)
@@ -172,10 +181,11 @@ theorem large_numerics_P6DL2 {C2 Q R T L : ℝ} (Ctime : ℝ≥0) (hC2 : 1 ≤ C
     have hh : 1 / (2 * max (Ctime : ℝ) 1 * (Q * R)) ≤ 1 / (2 * R) := by
       rw [div_le_div_iff₀ (by positivity) (by positivity)]
       have hmax : 1 ≤ max (Ctime : ℝ) 1 := le_max_right _ _
-      have h1 : 1 * R ≤ max (Ctime : ℝ) 1 * Q * R := by
-        have := mul_le_mul hmax hQ zero_le_one (by positivity)
-        nlinarith
-      nlinarith
+      have hMQ : 1 * 1 ≤ max (Ctime : ℝ) 1 * Q :=
+        mul_le_mul hmax hQ zero_le_one (le_trans zero_le_one hmax)
+      have hprod : (1 * 1) * R ≤ (max (Ctime : ℝ) 1 * Q) * R :=
+        mul_le_mul_of_nonneg_right hMQ hR0.le
+      nlinarith only [hprod]
     have h8 : 8 / (1 / (w * sR)) * (1 / (2 * max (Ctime : ℝ) 1 * (Q * R))) ≤
         8 * (w * sR) * (1 / (2 * R)) := by
       rw [div_div_eq_mul_div, div_one]
@@ -187,15 +197,15 @@ theorem large_numerics_P6DL2 {C2 Q R T L : ℝ} (Ctime : ℝ≥0) (hC2 : 1 ≤ C
     rw [h9] at h8
     have h10 : L / 2 / sR + 4 * w / sR < 3 * L / 4 / sR := by
       rw [← add_div, div_lt_div_iff_of_pos_right hsR0]
-      linarith
-    linarith
+      linarith only [hE2]
+    linarith only [h8, h10]
   · -- 漂移
     rw [div_div_eq_mul_div, div_one]
     have h9 : 8 * (w * sR) * (T / R) = 8 * T * w / sR := by
       rw [← hsR2]
       field_simp
     rw [h9, div_le_one hsR0]
-    linarith
+    linarith only [hE1, hw, hsR, hcD]
 
 end Numerics
 
@@ -521,14 +531,12 @@ theorem hdistL_large_of_TR_P6DL2 :
     (hgridTr_of_tracedRegion_P6BB hK hTR) T r hT hr ind c hc Tn pT hTc aSeed haT hclock hone hsm
     seedTrace σ y R hsT has (fun k => L k / 2) hRdef hRpos hRr hL2 hsel hgood2 haS hTnS hroom
     hradii i hi
-  have htr := hTR T r hT hr ind c hc Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y R hsT has
-    L hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii i hi
   -- 显式常数 Q
   obtain ⟨Q, hQ⟩ : ∃ Q : ℝ, Q = max (max (9 * Ktr r T) 4) 1 := ⟨_, rfl⟩
   have hQ1 : (1 : ℝ) ≤ Q := hQ ▸ le_max_right _ _
   have hQ4 : (4 : ℝ) ≤ Q := hQ ▸ (le_max_right _ _).trans (le_max_left _ _)
   have hQ9 : 9 * Ktr r T ≤ Q := hQ ▸ (le_max_left _ _).trans (le_max_left _ _)
-  filter_upwards [hstay, htr, haS (2 * T) (mul_pos (by norm_num) hT),
+  filter_upwards [hstay, hTR T r hT hr ind c hc Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y R hsT has L hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii i hi, haS (2 * T) (mul_pos (by norm_num) hT),
     hL.eventually_ge_atTop (16 * Real.sqrt (cDist_P6DL2 C2 Q) + 2 + 2 * T),
     hradii.eventually_ge_atTop (8 * T * Real.sqrt (cDist_P6DL2 C2 Q))]
     with k hstk htrk haSk hLk hRk
@@ -643,13 +651,7 @@ theorem hdistL_large_of_TR_P6DL2 :
     have hτ1' : 1 ≤ τ := (hone k).trans haτ
     have := mul_le_mul hQR hτ1' zero_le_one (by linarith only [hQR])
     linarith only [this]
-  have hmain := (Kh k).hdistL_large_single_P6DL2 (haT k) (hsT k) (has k) (hsm k) (hclock k)
-    (seedTrace k) (ha₀ k) (hpin k) (y k) hRk0 (hgood k) (i k) h1 h2 z (τ₀ := τ) (t := t) hτ3 hti.2
-    haτ (hti.2.le.trans (le_of_eq hσ'.symm)) hLτ
-    (mul_pos (lt_of_lt_of_le zero_lt_one hQ1) hRk0) (mul_le_mul_of_nonneg_right hQ4 hRk0.le) hC2
-    (fun s hs => (hpt s hs).1) hh hbud hℓ hℓM hℓr hKℓ hKr hKC hMτ hLc (by linarith only [hLk1])
-    (by linarith only [hLk1]) hLs (hfin k) (fun s hs => (hpt s hs).2) τ ⟨le_rfl, hτ2⟩
-  refine hmain.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
+  refine ((Kh k).hdistL_large_single_P6DL2 (haT k) (hsT k) (has k) (hsm k) (hclock k) (seedTrace k) (ha₀ k) (hpin k) (y k) hRk0 (hgood k) (i k) h1 h2 z (τ₀ := τ) (t := t) hτ3 hti.2 haτ (hti.2.le.trans (le_of_eq hσ'.symm)) hLτ (mul_pos (lt_of_lt_of_le zero_lt_one hQ1) hRk0) (mul_le_mul_of_nonneg_right hQ4 hRk0.le) hC2 (fun s hs => (hpt s hs).1) hh hbud hℓ hℓM hℓr hKℓ hKr hKC hMτ hLc (by linarith only [hLk1]) (by linarith only [hLk1]) hLs (hfin k) (fun s hs => (hpt s hs).2) τ ⟨le_rfl, hτ2⟩).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
   have hc8 : (0 : ℝ) ≤ 8 / ℓ := div_nonneg (by norm_num) hℓ.le
   calc 8 / ℓ * (t - τ) ≤ 8 / ℓ * (T / R k) := mul_le_mul_of_nonneg_left (by linarith only [hτ1]) hc8
     _ ≤ 1 := hdrift

@@ -29,15 +29,15 @@ theorem exists_level_point_between_S33 {M : Type*} [TopologicalSpace M]
     (hcb : c ≤ b) :
     ∃ z ∈ riemannianBallOf g p ρ, metricScalarAt g z = c ∧ z ∈ connectedComponent p := by
   have hpc := isPathConnected_riemannianBallOf (I := ThreeModel) g p hρ
+  have hpre := hpc.isConnected.isPreconnected
   have hpm : p ∈ riemannianBallOf g p ρ := by
     change riemannianEDistOf g p p < ENNReal.ofReal ρ
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr hρ
   have hcont : Continuous (metricScalarAt g) := (metricScalar_smooth g).continuous
-  have h := hpc.isConnected.isPreconnected.intermediate_value hy₁ hy₂ hcont.continuousOn
+  obtain ⟨z, hz, hzc⟩ := hpre.intermediate_value hy₁ hy₂ hcont.continuousOn
     ⟨(h₁.trans hac), (hcb.trans h₂)⟩
-  obtain ⟨z, hz, hzc⟩ := h
-  exact ⟨z, hz, hzc, hpc.isConnected.isPreconnected.subset_connectedComponent hpm hz⟩
+  exact ⟨z, hz, hzc, hpre.subset_connectedComponent hpm hz⟩
 
 theorem slice_level_point_S33 {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : GC.Interface.RawSurgery P g}

@@ -38,8 +38,14 @@ theorem tendsto_of_riemannianEDistOf_R7A (G : SmoothRiemannianMetric 𝓘(ℝ, E
   have : LocallyCompactSpace M :=
     Manifold.locallyCompact_of_finiteDimensional (M := M) 𝓘(ℝ, E)
   have : RegularSpace M := inferInstance
-  let : PseudoEMetricSpace M := PseudoEMetricSpace.ofRiemannianMetric 𝓘(ℝ, E) M
-  exact EMetric.tendsto_nhds.mpr h
+  rw [Filter.tendsto_def]
+  intro s hs
+  obtain ⟨c, hc0, hcs⟩ :=
+    setOfPred_riemannianEDist_lt_subset_nhds' (M := M) 𝓘(ℝ, E) (x := x) (s := s) hs
+  have hball : ∀ᶠ i in l, f i ∈ {y | riemannianEDistOf G x y < c} := by
+    filter_upwards [h c hc0] with i hi
+    rwa [riemannianEDistOf_comm] at hi
+  exact Filter.mem_of_superset hball fun i hi => hcs hi
 
 /-- **G3 consumer**：`C⁰` 一致极限盘的 trace 仍是 `Γ` 的 weak Jordan 参数化（`Γ` embedding）。 -/
 theorem diskWeakJordanTrace_of_C0_limit_R7A (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)

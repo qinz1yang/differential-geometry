@@ -75,14 +75,23 @@ theorem curvatureScale_ballVolume_bounds (g : SmoothRiemannianMetric I M)
   have hg := RiemannianMetricComplete.of_compact (I := I) g
   obtain ⟨hr, -, hbefore⟩ := firstVolumeScale_spec g hdim p hw hwc
   have hvol := ballVolume_firstVolumeScale g hdim p hw hwc
-  refine ⟨hfin, hR, hr, ballVolume_div_cube_le_of_le_curvatureRadius g hg hdim p hR hRp,
+  refine ⟨hfin, hR, hr,
+    ballVolume_div_cube_le_of_le_curvatureRadius (R := (curvatureRadius g p).toReal) g hg hdim p hR
+      hRp,
     fun hlt => (lt_div_iff₀ (pow_pos hR 3)).mpr (hbefore _ hR hlt), fun hle => ?_,
     fun hle hle2 => ?_⟩
   · have htwo : 2 * ((curvatureRadius g p).toReal / 2) = (curvatureRadius g p).toReal := by ring
-    have h := ballVolume_twice_scale_le_of_le_curvatureRadius g hg hdim p hw hr
-      (half_pos hR) (htwo.symm ▸ hle) hvol (htwo.symm ▸ hRp)
+    have hle' : firstVolumeScale g p w ≤ 2 * ((curvatureRadius g p).toReal / 2) := by
+      rw [htwo]
+      exact hle
+    have hRp' : ENNReal.ofReal (2 * ((curvatureRadius g p).toReal / 2)) ≤ curvatureRadius g p := by
+      rw [htwo]
+      exact hRp
+    have h := ballVolume_twice_scale_le_of_le_curvatureRadius (w := w) (r := firstVolumeScale g p w)
+      (ρ := (curvatureRadius g p).toReal / 2) g hg hdim p hw hr (half_pos hR) hle' hvol hRp'
     rwa [htwo] at h
-  · exact (ballVolume_scale_lower_of_le_curvatureRadius g hg hdim p hw hr hR hle2 hvol
+  · exact (ballVolume_scale_lower_of_le_curvatureRadius (w := w) (u := firstVolumeScale g p w)
+      (ρ := (curvatureRadius g p).toReal) g hg hdim p hw hr hR hle2 hvol
       ((ENNReal.ofReal_le_ofReal hle).trans hRp)).2
 
 omit [ConnectedSpace M] in
@@ -111,9 +120,15 @@ theorem volumeCollapsedAtCurvatureScale_of_firstVolumeScale_le (g : SmoothRieman
     rw [hRp, ENNReal.toReal_ofReal hR.le]
   have hg := RiemannianMetricComplete.of_compact (I := I) g
   have htwo : 2 * (R / 2) = R := by ring
-  have h := ballVolume_twice_scale_le_of_le_curvatureRadius g hg hdim p hw
-    (firstVolumeScale_spec g hdim p hw hwc).1 (half_pos hR) (htwo.symm ▸ hreal ▸ hle)
-    (ballVolume_firstVolumeScale g hdim p hw hwc) (htwo.symm ▸ hRp.ge)
+  have hle' : firstVolumeScale g p w ≤ 2 * (R / 2) := by
+    rw [htwo, ← hreal]
+    exact hle
+  have hRp' : ENNReal.ofReal (2 * (R / 2)) ≤ curvatureRadius g p := by
+    rw [htwo]
+    exact hRp.ge
+  have h := ballVolume_twice_scale_le_of_le_curvatureRadius (w := w) (r := firstVolumeScale g p w)
+    (ρ := R / 2) g hg hdim p hw (firstVolumeScale_spec g hdim p hw hwc).1 (half_pos hR) hle'
+    (ballVolume_firstVolumeScale g hdim p hw hwc) hRp'
   rw [htwo, div_le_iff₀ (pow_pos hR 3)] at h
   rw [← ENNReal.ofReal_toReal (ballVolume_ne_top g p R)]
   exact ENNReal.ofReal_le_ofReal (by linarith only [h])

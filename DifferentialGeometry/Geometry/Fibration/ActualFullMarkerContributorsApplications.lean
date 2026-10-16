@@ -84,7 +84,10 @@ theorem gaf04_packets
       cgpMarker P.toLocalChartFamily P.zero (.inr (.inl i))
         (cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) pu) =
         ρ i.1) := by
-  have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith
+  have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by
+    have hmul : Λ * (1000000 * Δ) < 1 / 100000 := by
+      rw [mul_comm Λ]; exact hLΛ
+    exact le_trans (le_of_lt hmul) (by norm_num)
   refine ⟨fun i px pu h1 h2 h3 h4 => ?_, fun i px pu h1 h2 h3 h4 h5 => ?_,
     fun i px pu h1 h2 h3 h4 => ?_⟩
   · exact (gaf04_circle P.toLocalChartFamilyQ P.zero hΔ hΛ hsmall hε hσ hσε i h1 h2 h3 h4).2.2

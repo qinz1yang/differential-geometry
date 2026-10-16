@@ -164,9 +164,8 @@ theorem rerun_data_dist_P6HP {Kh : ℕ → ObservedHistory.{u}} {ε C1 C2 : ℝ}
   have hφt : Tendsto φ atTop atTop := hφmono.tendsto_atTop
   have haσ : ∀ k, aSeed (φ k) < σ (φ k) := fun k => by
     have h := (hN (φ k) (hφN k)).1.1
-    have hr := hRpos (φ k)
-    have : 0 < 1 / R (φ k) := by positivity
-    exact Subtype.coe_lt_coe.mp (by linarith)
+    have hr : 0 < 1 / R (φ k) := one_div_pos.mpr (hRpos (φ k))
+    exact Subtype.coe_lt_coe.mp (by linarith only [h, hr])
   have hLpos : ∀ k, 0 < L (φ k) := fun k => (hN (φ k) (hφN k)).1.2
   have ha : ∀ k, max (aSeed (φ k) : ℝ) (lo (φ k)) < σ (φ k) := fun k =>
     max_lt (Subtype.coe_lt_coe.mpr (haσ k)) (hlo (φ k))
@@ -181,18 +180,14 @@ theorem rerun_data_dist_P6HP {Kh : ℕ → ObservedHistory.{u}} {ε C1 C2 : ℝ}
     metricScalarAt ((Kh (φ k)).stageMetric ((Kh (φ k)).activeStage (t k)) (t k)) (z k)
   have hhalf : ∀ k, R (φ k) / 2 ≤ R' k := fun k => (hfact k).2.2.2.1
   have hR'pos : ∀ k, 0 < R' k := fun k => by
-    have := hRpos (φ k)
-    have := hhalf k
-    linarith
+    linarith only [hRpos (φ k), hhalf k]
   have hR'r : ∀ k : ℕ, (k : ℝ) + 1 < R' k := fun k => by
     have hcast : ((φ k : ℕ) : ℝ) = 2 * ((k : ℝ) + N) + 2 := by
       change ((2 * (k + N) + 2 : ℕ) : ℝ) = _
       push_cast
       ring
-    have := hRr (φ k)
-    have := hhalf k
     have hN0 : (0 : ℝ) ≤ N := Nat.cast_nonneg N
-    linarith
+    linarith only [hcast, hRr (φ k), hhalf k, hN0]
   have hcen : ∀ k, riemannianEDistOf ((Kh (φ k)).stageMetric ((Kh (φ k)).activeStage (t k)) (t k))
         ((seedTrace (φ k)).point ((Kh (φ k)).activeStage (t k))
           ((Kh (φ k)).activeStage_mono (has' k)) ((Kh (φ k)).activeStage_mono (hsT' k))) (z k) ≤
@@ -205,6 +200,23 @@ theorem rerun_data_dist_P6HP {Kh : ℕ → ObservedHistory.{u}} {ε C1 C2 : ℝ}
     split_ifs at hc with hh
     · exact hc
     · exact absurd ⟨has' k, hsT' k⟩ hh
+  have hshift : ∀ (u : ℕ → ℝ),
+      (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, u k ≤ σ k - T / R k) →
+      ∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, u (φ k) ≤ t k - T / R' k := by
+    intro u hu T hT
+    filter_upwards [hφt.eventually (hu (3 * T) (by positivity)), hA.eventually (gt_mem_nhds hT)]
+      with k hk1 hk2
+    have hr := hRpos (φ k)
+    have hr' := hR'pos k
+    have e1 : (σ (φ k) : ℝ) - t k < T / R (φ k) := by
+      rw [lt_div_iff₀ hr]
+      linarith only [hk2]
+    have e2 : T / R' k ≤ 2 * T / R (φ k) := by
+      rw [div_le_div_iff₀ hr' hr]
+      have h2 : R (φ k) ≤ 2 * R' k := by linarith only [hhalf k]
+      linarith only [mul_le_mul_of_nonneg_left h2 hT.le]
+    have e3 : 3 * T / R (φ k) = T / R (φ k) + 2 * T / R (φ k) := by ring
+    linarith only [hk1, e1, e2, e3]
   refine ⟨φ, hφmono, hφk, t, z, R', hsT', has', fun _ => rfl,
     fun k => ⟨(le_max_right _ _).trans_lt (hfact k).1, (hfact k).2.1⟩,
     fun k => (hfact k).2.2.1, hR'pos, hR'r, ?_, ?_, ?_, ?_, ?_, hcen⟩
@@ -213,32 +225,8 @@ theorem rerun_data_dist_P6HP {Kh : ℕ → ObservedHistory.{u}} {ε C1 C2 : ℝ}
     exact leftShift_rerun_P6S2 (haT (φ k)) (hsT (φ k)) (has (φ k)) hσσ (has' k)
       (seedTrace (φ k)) (y (φ k)) (z k) (hRpos (φ k)) (hhalf k) (hLpos k).le
       (hfact k).2.2.2.2.1 (hcen k) (hgood (φ k))
-  · intro T hT
-    filter_upwards [hφt.eventually (hwin (3 * T) (by positivity)), hA.eventually (gt_mem_nhds hT)]
-      with k hk1 hk2
-    have hr := hRpos (φ k)
-    have hr' := hR'pos k
-    have e1 : (σ (φ k) : ℝ) - t k < T / R (φ k) := by
-      rw [lt_div_iff₀ hr]
-      linarith
-    have e2 : T / R' k ≤ 2 * T / R (φ k) := by
-      rw [div_le_div_iff₀ hr' hr]
-      nlinarith [hhalf k]
-    have e3 : 3 * T / R (φ k) = T / R (φ k) + 2 * T / R (φ k) := by ring
-    linarith
-  · intro T hT
-    filter_upwards [hφt.eventually (hwin' (3 * T) (by positivity)), hA.eventually (gt_mem_nhds hT)]
-      with k hk1 hk2
-    have hr := hRpos (φ k)
-    have hr' := hR'pos k
-    have e1 : (σ (φ k) : ℝ) - t k < T / R (φ k) := by
-      rw [lt_div_iff₀ hr]
-      linarith
-    have e2 : T / R' k ≤ 2 * T / R (φ k) := by
-      rw [div_le_div_iff₀ hr' hr]
-      nlinarith [hhalf k]
-    have e3 : 3 * T / R (φ k) = T / R (φ k) + 2 * T / R (φ k) := by ring
-    linarith
+  · exact hshift (fun k => (aSeed k : ℝ)) hwin
+  · exact hshift (fun k => (Tn k : ℝ) - 1 ^ 2 / 2) hwin'
   · have hB := hroom.comp hφt
     have hlow := tendsto_atTop_add_const_right atTop (-2) (hB.atTop_div_const two_pos)
     refine tendsto_atTop_mono' atTop ?_ hlow
@@ -251,7 +239,7 @@ theorem rerun_data_dist_P6HP {Kh : ℕ → ObservedHistory.{u}} {ε C1 C2 : ℝ}
     have hst : 0 ≤ (σ (φ k) : ℝ) - t k := sub_nonneg.mpr (hfact k).2.1.le
     have hR'2 : R' k ≤ 2 * R (φ k) := by
       rw [div_lt_iff₀ hr] at hk3
-      linarith
+      linarith only [hk3]
     have i1 := mul_le_mul_of_nonneg_right (hhalf k) hX
     have i2 := mul_le_mul_of_nonneg_right hR'2 hst
     have e1 : R' k * ((t k : ℝ) - ((Tn (φ k) : ℝ) - 1 ^ 2 / 2)) =
@@ -261,7 +249,7 @@ theorem rerun_data_dist_P6HP {Kh : ℕ → ObservedHistory.{u}} {ε C1 C2 : ℝ}
         R (φ k) / 2 * ((σ (φ k) : ℝ) - ((Tn (φ k) : ℝ) - 1 ^ 2 / 2)) := by ring
     have e3 : 2 * R (φ k) * ((σ (φ k) : ℝ) - t k) = 2 * (R (φ k) * ((σ (φ k) : ℝ) - t k)) := by
       ring
-    linarith
+    linarith only [e1, e2, e3, i1, i2, hk2]
   · have hR'top : Tendsto R' atTop atTop := tendsto_atTop_mono (fun k => (hR'r k).le)
       (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
     exact Tendsto.const_mul_atTop (by norm_num) (Real.tendsto_sqrt_atTop.comp hR'top)
@@ -420,7 +408,6 @@ theorem false_of_rerun_jointPrefix_P6HP {P : OrientedThreeStage.{u}} {g : P.Metr
     intro n
     filter_upwards [hR'top.eventually_gt_atTop (Qt n),
       (hL.comp hφ.tendsto_atTop).eventually_gt_atTop 0, hwin3 1 one_pos] with k k1 k2 k3
-    have := hR'pos k
     have hinv : 0 < 1 / R' k := one_div_pos.mpr (hR'pos k)
     exact ⟨k1, k2, by linarith only [k3, hinv]⟩
   obtain ⟨ψ, hψ, hψP⟩ := Filter.extraction_forall_of_eventually hev
@@ -430,8 +417,8 @@ theorem false_of_rerun_jointPrefix_P6HP {P : OrientedThreeStage.{u}} {g : P.Metr
   have e12 : (1 : ℝ) ^ 2 / 2 = 1 / 2 := by norm_num
   let L'' : ℕ → ℝ := fun k => min (L (φ (ψ k)) / 2)
     (Real.sqrt (R' (ψ k) * ((t (ψ k) : ℝ) - ((Tn (φ (ψ k)) : ℝ) - 1 ^ 2 / 2))))
-  have hX : ∀ k, 0 < (t (ψ k) : ℝ) - ((Tn (φ (ψ k)) : ℝ) - 1 ^ 2 / 2) := fun k => by
-    exact sub_pos.mpr (hψP k).2.2
+  have hX : ∀ k, 0 < (t (ψ k) : ℝ) - ((Tn (φ (ψ k)) : ℝ) - 1 ^ 2 / 2) :=
+    fun k => sub_pos.mpr (hψP k).2.2
   have hXle : ∀ k, (t (ψ k) : ℝ) - ((Tn (φ (ψ k)) : ℝ) - 1 ^ 2 / 2) ≤ 1 / 2 := fun k => by
     have h1' := (hlt (ψ k)).2
     have h2' : (σ (φ (ψ k)) : ℝ) ≤ Tn (φ (ψ k)) := hsT (φ (ψ k))
@@ -526,7 +513,6 @@ theorem false_of_rerun_jointPrefix_P6HP {P : OrientedThreeStage.{u}} {g : P.Metr
   · refine Eventually.of_forall fun k => ?_
     have hR := hR'pos (ψ k)
     have hR1 : 1 ≤ R' (ψ k) := by
-      have := hR'r (ψ k)
       have hknn : (0 : ℝ) ≤ (ψ k : ℝ) := Nat.cast_nonneg _
       linarith only [hR'r (ψ k), hknn]
     have hs1 : 1 ≤ Real.sqrt (R' (ψ k)) := by
@@ -766,25 +752,21 @@ theorem hbd_stage_jointPrefix_P6HP {P : OrientedThreeStage.{u}} {g : P.Metric}
     have hcl := hclock k
     have h1k := h1 k
     have hT := hTc k
+    have h2 : (0 : ℝ) ≤ (Tn k : ℝ) - 2 := by nlinarith only [hcl, h1k]
     rw [← hi k]
-    nlinarith [mul_le_mul_of_nonneg_left has' hck.le,
-      mul_nonneg hck.le (by nlinarith : (0 : ℝ) ≤ (Tn k : ℝ) - 2)]
-  have hloc : ∀ᶠ k in atTop, aSeed k < σ k → 0 < L k →
-      LeftLocalizedBadAt_CXST (fun t : Icc (0 : ℝ) (Kh k).horizon => (t : ℝ))
-        (fun t z => ¬ ∃ W : SpatialCanonicalWitness
-          ((Kh k).stageMetric ((Kh k).activeStage t) t) η₁ C1₁ C2₁ z,
-          W.capTubeHasNeckChart η₁)
-        (fun t z => metricScalarAt ((Kh k).stageMetric ((Kh k).activeStage t) t) z)
-        (fun t z => if h : aSeed k ≤ t ∧ t ≤ Tn k then
-          riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage t) t)
-            ((seedTrace k).point ((Kh k).activeStage t) ((Kh k).activeStage_mono h.1)
-              ((Kh k).activeStage_mono h.2)) z
-          else 0)
-        (σ k) (R k) (L k)
-        (riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
-          ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
-            ((Kh k).activeStage_mono (hsT k))) (y k)) := by
-    filter_upwards [hcapWL ind c hc i hlate', hcenE ind c hc Tn pT hTc aSeed haT hclock h1 hsm
+    nlinarith only [hT, has', hcl, h1k, mul_le_mul_of_nonneg_left has' hck.le,
+      mul_nonneg hck.le h2]
+  have hlo : ∀ k, (Kh k).time (i k).castSucc < σ k := fun k => by
+    rw [hi k]
+    exact (Kh k).time_strictMono (Fin.castSucc_lt_succ (i := i k))
+  refine false_of_rerun_jointPrefix_P6HP
+    (fun H s => ∃ j : Fin H.eventCount, H.time j.castSucc < (s : ℝ) ∧ (s : ℝ) < H.time j.succ)
+    hrerunE8' hcan₁ hanti hT₀m A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock
+    h1 hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT
+    hradii hQρ hroom hball hdistσ
+    (fun k => (Kh k).time (i k).castSucc) hlo
+    (fun k s hs1 hs2 => ⟨i k, hs1, hs2.trans_eq (hi k)⟩) ?_
+  · filter_upwards [hcapWL ind c hc i hlate', hcenE ind c hc Tn pT hTc aSeed haT hclock h1 hsm
       seedTrace σ y R hsT has L hRdef hRpos hRr hL hsel hgood hwin hwin' hroomT hradii i hi]
       with k hW hE
     intro hak _
@@ -794,16 +776,6 @@ theorem hbd_stage_jointPrefix_P6HP {P : OrientedThreeStage.{u}} {g : P.Metric}
       (hi k) hak
       (hfoot (ind k) (c k) (hc k) (i k) (σ k) (y k) (hi k) (hsel k))
       (htrans (ind k) (c k) (hc k) (i k)) hE (hsel k)
-  have hlo : ∀ k, (Kh k).time (i k).castSucc < σ k := fun k => by
-    rw [hi k]
-    exact (Kh k).time_strictMono (Fin.castSucc_lt_succ (i := i k))
-  exact false_of_rerun_jointPrefix_P6HP
-    (fun H s => ∃ j : Fin H.eventCount, H.time j.castSucc < (s : ℝ) ∧ (s : ℝ) < H.time j.succ)
-    hrerunE8' hcan₁ hanti hT₀m A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock
-    h1 hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT
-    hradii hQρ hroom hball hdistσ
-    (fun k => (Kh k).time (i k).castSucc) hlo
-    (fun k s hs1 hs2 => ⟨i k, hs1, hs2.trans_eq (hi k)⟩) hloc
 
 /-- **G2：hrestP 的 horizon 支（joint-prefix 形 hbd）**：结论 = hrestP prefix 逐字 + hhor 槽类前提逐字
 `(∀ k, time last < horizon ∧ σ k = horizon) → False`。局部化由 `hlocH`（逐字），rerun 点交
@@ -958,35 +930,20 @@ theorem hbd_hor_jointPrefix_P6HP {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm
     hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ
     hroom hball hdistσ hH
-  have hloc : ∀ᶠ k in atTop, aSeed k < σ k → 0 < L k →
-      LeftLocalizedBadAt_CXST (fun t : Icc (0 : ℝ) (Kh k).horizon => (t : ℝ))
-        (fun t z => ¬ ∃ W : SpatialCanonicalWitness
-          ((Kh k).stageMetric ((Kh k).activeStage t) t) η₁ C1₁ C2₁ z,
-          W.capTubeHasNeckChart η₁)
-        (fun t z => metricScalarAt ((Kh k).stageMetric ((Kh k).activeStage t) t) z)
-        (fun t z => if h : aSeed k ≤ t ∧ t ≤ Tn k then
-          riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage t) t)
-            ((seedTrace k).point ((Kh k).activeStage t) ((Kh k).activeStage_mono h.1)
-              ((Kh k).activeStage_mono h.2)) z
-          else 0)
-        (σ k) (R k) (L k)
-        (riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
-          ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
-            ((Kh k).activeStage_mono (hsT k))) (y k)) :=
-    Eventually.of_forall fun k hak hLk => by
-      rw [hRdef k]
-      exact hlocH (ind k) (c k) (hc k) (Tn k) (aSeed k) (haT k) (pT k) (seedTrace k) (σ k) (hsT k)
-        (has k) (y k) (hH k).1 (hH k).2 hak (hRdef k ▸ hRpos k) (hsel k) (L k) hLk
   have hlo : ∀ k, (Kh k).time (Fin.last (Kh k).eventCount) < σ k := fun k => by
     rw [(hH k).2]
     exact (hH k).1
-  exact false_of_rerun_jointPrefix_P6HP
+  refine false_of_rerun_jointPrefix_P6HP
     (fun H s => H.time (Fin.last H.eventCount) < (s : ℝ) ∧ (s : ℝ) < H.horizon)
     hrerunF8' hcan₁ hanti hT₀m A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock
     h1 hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT
     hradii hQρ hroom hball hdistσ
     (fun k => (Kh k).time (Fin.last (Kh k).eventCount)) hlo
-    (fun k s hs1 hs2 => ⟨hs1, hs2.trans_eq (hH k).2⟩) hloc
+    (fun k s hs1 hs2 => ⟨hs1, hs2.trans_eq (hH k).2⟩) ?_
+  · exact Eventually.of_forall fun k hak hLk => by
+      rw [hRdef k]
+      exact hlocH (ind k) (c k) (hc k) (Tn k) (aSeed k) (haT k) (pT k) (seedTrace k) (σ k) (hsT k)
+        (has k) (y k) (hH k).1 (hH k).2 hak (hRdef k ▸ hRpos k) (hsel k) (L k) hLk
 
 end ObservedHistory
 

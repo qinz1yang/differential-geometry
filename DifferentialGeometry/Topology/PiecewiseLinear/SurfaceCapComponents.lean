@@ -17,7 +17,7 @@ theorem IsPLAnnulusWithEnds.isConnected {A G J : Set E3}
   rw [← hρ.image_eq]
   exact (hQ.isConnected.prod
     ((convex_Icc (0 : ℝ) 1).isConnected ⟨0, le_rfl, zero_le_one⟩)).image
-      _ hρ.isPiecewiseAffineOn.continuousOn
+      ρ hρ.isPiecewiseAffineOn.continuousOn
 
 theorem isPolyhedron_cap_replacement_of_disjoint_union
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -45,10 +45,17 @@ theorem isPolyhedron_cap_replacement_of_disjoint_union
   have hform : L' = N ∪ L₂ := by
     rw [heq]
     ext x
-    have hL₂A : x ∈ L₂ → x ∈ A → False := fun hx₂ hxA =>
-      disjoint_left.mp hdis (hAL₁ hxA) hx₂
     simp only [N, mem_union, mem_sdiff]
-    tauto
+    constructor
+    · rintro (⟨hx₁ | hx₂, hxAJ⟩ | hxB)
+      · exact Or.inl (Or.inl ⟨hx₁, hxAJ⟩)
+      · exact Or.inr hx₂
+      · exact Or.inl (Or.inr hxB)
+    · rintro ((⟨hx₁, hxAJ⟩ | hxB) | hx₂)
+      · exact Or.inl ⟨Or.inl hx₁, hxAJ⟩
+      · exact Or.inr hxB
+      · exact Or.inl ⟨Or.inr hx₂, fun hxA =>
+          disjoint_left.mp hdis (hAL₁ hxA.1) hx₂⟩
   have hinter : L' ∩ (L₁ ∪ B) = N := by
     rw [hform]
     refine Subset.antisymm ?_ (fun x hx => ⟨Or.inl hx, hNsub hx⟩)

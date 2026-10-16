@@ -36,7 +36,7 @@ private theorem minimum_morse_index_eq_zero (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞
   have heq := hnormal (cellMap R u) hbound
   rw [morseNormalForm_cellMap, hu] at heq
   have hle := hmin (Φ (cellMap R u))
-  nlinarith [sq_pos_of_pos hR]
+  linarith only [hle, heq, sq_pos_of_pos hR]
 
 private theorem exists_minimum_morse_chart (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hnd : IsNondegenerateCriticalPointAt I f p) (hmin : ∀ x, f p ≤ f x) :
@@ -93,12 +93,12 @@ private theorem exists_sublevel_subset_of_unique_minimum [CompactSpace M]
   by_cases hne : Uᶜ.Nonempty
   · obtain ⟨q, hq, hqmin⟩ := hU.isClosed_compl.isCompact.exists_isMinOn hne hf.continuousOn
     have hqp : q ≠ p := fun heq => hq (heq ▸ hp)
-    refine ⟨(f q - f p) / 2, by linarith [hmin q hqp], ?_⟩
+    refine ⟨(f q - f p) / 2, by linarith only [hmin q hqp], ?_⟩
     intro x hx
     by_contra hxU
     have hle : f q ≤ f x := hqmin hxU
     change f x ≤ f p + (f q - f p) / 2 at hx
-    linarith [hmin q hqp]
+    linarith only [hle, hx, hmin q hqp]
   · refine ⟨1, zero_lt_one, ?_⟩
     intro x _
     by_contra hx
@@ -123,7 +123,7 @@ theorem exists_sublevel_closedBall_chart_of_unique_minimum [CompactSpace M]
   have hp : p ∈ Φ.target := hΦ0 ▸ Φ.map_source' (hsource ▸ Metric.mem_ball_self hR)
   obtain ⟨ε, hε, hlow⟩ := exists_sublevel_subset_of_unique_minimum
     hf.continuous hmin Φ.open_target hp
-  refine ⟨min R (Real.sqrt (2 * ε)), lt_min hR (Real.sqrt_pos.2 (by positivity)),
+  refine ⟨min R (Real.sqrt (2 * ε)), lt_min hR (Real.sqrt_pos.2 (mul_pos two_pos hε)),
     Φ, ?_, hΦ0, hnormal, ?_⟩
   · rw [hsource]
     exact Metric.ball_subset_ball (min_le_left _ _)
@@ -132,8 +132,8 @@ theorem exists_sublevel_closedBall_chart_of_unique_minimum [CompactSpace M]
     have hsq : r ^ 2 / 2 ≤ ε := by
       have hlt : r < Real.sqrt (2 * ε) := hrR.trans_le (min_le_right _ _)
       have hltSq := (sq_lt_sq₀ hr (Real.sqrt_nonneg (2 * ε))).2 hlt
-      rw [Real.sq_sqrt (by positivity)] at hltSq
-      linarith
+      rw [Real.sq_sqrt (mul_nonneg zero_le_two hε.le)] at hltSq
+      linarith only [hltSq]
     have hball : Metric.closedBall 0 r ⊆ Φ.source := by
       rw [hsource]
       exact Metric.closedBall_subset_ball hrR'
@@ -143,17 +143,17 @@ theorem exists_sublevel_closedBall_chart_of_unique_minimum [CompactSpace M]
       rw [hnormal y (hball hy)]
       have hyn : ‖y‖ ≤ r := by simpa only [Metric.mem_closedBall, dist_zero_right] using hy
       have hsq' := (sq_le_sq₀ (norm_nonneg y) hr).2 hyn
-      linarith
+      linarith only [hsq']
     · intro x hx
       have hxt : x ∈ Φ.target := hlow (by
         change f x ≤ f p + ε
-        exact hx.trans (by linarith))
+        exact hx.trans (by linarith only [hsq]))
       refine ⟨Φ.invFun x, ?_, Φ.right_inv' hxt⟩
       rw [Metric.mem_closedBall, dist_zero_right]
       have heq := hnormal (Φ.invFun x) (Φ.map_target' hxt)
       rw [Φ.right_inv' hxt] at heq
       apply (sq_le_sq₀ (norm_nonneg _) hr).1
       change f x ≤ f p + r ^ 2 / 2 at hx
-      linarith
+      linarith only [heq, hx]
 
 end DifferentialGeometry.Topology.Morse

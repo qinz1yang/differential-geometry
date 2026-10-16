@@ -109,18 +109,18 @@ theorem hPCGuarded_filter_of_hgood_fresh_P6GW
       C1 C2 Ct Cgrad (K n) (σ n) (y n) := by
   have hlpr := localPropagationRadius_pos hC20
   set θw : ℝ := 1 / (2 * (Ctime : ℝ) * Cg) with hθwdef
-  have hθw0 : 0 < θw := by positivity
-  have hθ1 : 2 * (Ctime : ℝ) * Cg * θw = 1 := mul_one_div_cancel (by positivity)
+  have hθw0 : 0 < θw := by rw [hθwdef]; exact div_pos one_pos (mul_pos (mul_pos two_pos hCt0) hCg)
+  have hθ1 : 2 * (Ctime : ℝ) * Cg * θw = 1 := mul_one_div_cancel (mul_ne_zero (mul_ne_zero two_ne_zero hCt0.ne') hCg.ne')
   have hbud : (Ctime : ℝ) * Cg * θw ≤ 1 / 2 := by linarith only [hθ1]
   set Cw : ℝ := max (max 1 (6 * Cg)) (2 * Cg / localPropagationRadius C2 ^ 2) with hCwdef
   have hC1 : 1 ≤ Cw := (le_max_left _ _).trans (le_max_left _ _)
   have hΛC : 6 * Cg ≤ Cw := (le_max_right _ _).trans (le_max_left _ _)
   have hρC : 2 * Cg ≤ localPropagationRadius C2 ^ 2 * Cw := by
-    have hl2 : 0 < localPropagationRadius C2 ^ 2 := by positivity
+    have hl2 : 0 < localPropagationRadius C2 ^ 2 := pow_pos hlpr 2
     have h := (le_max_right (max 1 (6 * Cg)) (2 * Cg / localPropagationRadius C2 ^ 2))
     rw [← hCwdef, div_le_iff₀ hl2] at h
-    simpa only [mul_comm] using h
-  have hlp : 0 ≤ 2 * (localPropagationRadius C2 / Real.sqrt (2 * Cg)) := by positivity
+    rw [mul_comm (localPropagationRadius C2 ^ 2) Cw]
+    exact h
   have hT1 : 0 < -σ₁ + θ₀ := add_pos (neg_pos.mpr hσ₁) hθ₀
   have hT2 : 0 < -σ₁ + θw := add_pos (neg_pos.mpr hσ₁) hθw0
   filter_upwards [hl (hwin (-σ₁ + θ₀) hT1), hl (hwin (-σ₁ + θw) hT2),
@@ -138,21 +138,20 @@ theorem hPCGuarded_filter_of_hgood_fresh_P6GW
   have hRn := hRpos n
   have hLone : 1 ≤ L n := (le_max_left 1 (-σ₁ + θ₀)).trans hL1
   have hLL : L n ≤ L n ^ 2 := by
-    simpa only [pow_two, mul_one] using
-      (mul_le_mul_of_nonneg_left hLone (zero_le_one.trans hLone))
+    calc L n = L n * 1 := (mul_one _).symm
+      _ ≤ L n * L n := mul_le_mul_of_nonneg_left hLone (zero_le_one.trans hLone)
+      _ = L n ^ 2 := (pow_two _).symm
   have hTL : -σ₁ + θ₀ ≤ L n ^ 2 :=
     ((le_max_right 1 (-σ₁ + θ₀)).trans hL1).trans hLL
   have hTLw : -σ₁ + θw ≤ L n ^ 2 :=
     ((le_max_right 1 (-σ₁ + θw)).trans hL2).trans hLL
-  have hs1 : 1 ≤ Real.sqrt (R n) := by
-    rw [show (1 : ℝ) = Real.sqrt 1 by simp]
-    exact Real.sqrt_le_sqrt hR1
+  have hs1 : 1 ≤ Real.sqrt (R n) := Real.one_le_sqrt.mpr hR1
   have hX : 8 * θ₀ / (1 * Real.sqrt (R n)) ≤ 8 * θ₀ := by
     rw [one_mul]
     exact div_le_self (by positivity) hs1
   have hLR : 4 * (Dc + 8 * θ₀ / (1 * Real.sqrt (R n))) ≤ 3 * L n := by
     linarith only [hX, hL3, hDc, hθ₀]
-  have hRθ : R n * ((-σ₁ + θw) / R n) = -σ₁ + θw := by field_simp [hRn.ne']
+  have hRθ : R n * ((-σ₁ + θw) / R n) = -σ₁ + θw := mul_div_cancel₀ _ hRn.ne'
   have hlatew : 1 ≤ R n * ((σ n : ℝ) - (-σ₁ + θw) / R n) := by
     rw [mul_sub, hRθ]
     linarith only [hRσn]

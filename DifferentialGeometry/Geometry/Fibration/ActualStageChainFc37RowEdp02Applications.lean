@@ -59,11 +59,8 @@ theorem fc37_disk_of_mem_X2_FCW
           (C.toChain.E x) = (gafStageQ P.toLocalChartFamily P.zero 1).starProjection
             (C.toChain.E q) ∧ EuclideanSpace.proj (0 : Fin 2) (gafHeightVector
               P.toLocalChartFamily P.zero (C.toChain.E x)) / C.toChain.scale x ≤ 4 * Δ} := by
-  obtain ⟨hedp, -⟩ := C.fc37_row_edp02_FCW hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1
-  obtain ⟨-, -, -, -, -, hsub, -⟩ := hedp
-  have hq' := hq
-  rw [hsub] at hq'
-  exact C.fc37_disk_over_image_FCW hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 hq hq'.2
+  have hsub := (C.fc37_row_edp02_FCW hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1).1.2.2.2.2.2.1
+  exact C.fc37_disk_over_image_FCW hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 hq (hsub ▸ hq).2
 
 end Gaf02ChainEJA
 

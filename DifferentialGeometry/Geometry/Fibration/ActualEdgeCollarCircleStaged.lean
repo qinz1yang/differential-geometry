@@ -131,9 +131,8 @@ theorem exists_c14d_staged_edp06_STG (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ 
   intro X mX _ _ _ g hmetric α hα hstand hder hor
   obtain ⟨V, hTV, δ, hδ, hδδ', h400, hL, hev⟩ := h X g hmetric α hα hstand hder hor
   have hw2 : P.w ≤ edp06w₀_STG P.toC14PreLip / 2 := hM.inf_right.w_le
-  have hw : P.w < edp06w₀_STG P.toC14PreLip := by
-    have := edp06w₀_pos_STG P.toC14PreLip
-    linarith
+  have hw : P.w < edp06w₀_STG P.toC14PreLip :=
+    lt_of_le_of_lt hw2 (half_lt_self (edp06w₀_pos_STG P.toC14PreLip))
   have htail := (eventually_edp06_collar_circle_EDP6 P.Λ_pos).choose_spec.2 P.w P.w_pos hw
     P.w_lt_pi X g hmetric α hα hstand
   refine ⟨V, hTV, δ, hδ, hδδ', h400,
@@ -143,7 +142,7 @@ theorem exists_c14d_staged_edp06_STG (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ 
   refine ⟨ρ, hρ, hwin, L, ?_⟩
   exact hti ρ hρ (fun p => ⟨(hwin p).1.le, (hwin p).2.le⟩) P.Λ P.β P.Δ P.σs K P.σc P.μ P.b P.s
     P.b' P.s' P.ε P.γc P.βc _ P.τ P.γ δ P.εr P.e P.T V P.vs P.ζ P.Λz P.β_three.le h3
-    (by rw [P.β_two]; exact P.β₂_lt.trans (by norm_num)) P.γ_pos.le (by linarith [P.Δ_gt6])
+    (by rw [P.β_two]; exact P.β₂_lt.trans (by norm_num)) P.γ_pos.le (by linarith only [P.Δ_gt6])
     L.toLocalChartPacketsC14
 
 /-! ### The delivered rows in the STG contract -/
@@ -155,10 +154,9 @@ def c14RowsEarlyβ₂_STG (p : C14PreGcSTG) : ℝ :=
 
 /-- The rows' early `β₂` request is positive. -/
 theorem c14RowsEarlyβ₂_pos_STG (p : C14PreGcSTG) : 0 < c14RowsEarlyβ₂_STG p := by
-  have := tcp03η₂_pos_FAM2b p.toC14Tol
-  have := tcp03σ_pos_FAM2b p.toC14Tol
   unfold c14RowsEarlyβ₂_STG
-  positivity
+  exact lt_min one_pos (lt_min one_pos (lt_min (tcp03η₂_pos_FAM2b p.toC14Tol)
+    (div_pos (tcp03σ_pos_FAM2b p.toC14Tol) (by norm_num))))
 
 /-- The rows' early `β₂` request is `c14RowsRq_FAM2b`'s, read through `C14PreCollar`. -/
 theorem c14RowsEarlyβ₂_le_STG (q : C14PreCollar) :

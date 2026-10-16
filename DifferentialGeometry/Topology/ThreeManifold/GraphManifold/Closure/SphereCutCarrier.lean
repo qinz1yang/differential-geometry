@@ -175,7 +175,7 @@ theorem sphereCutZero_ne
     sphereCutZero c j true t ≠ sphereCutZero c j false t' := by
   intro h
   have he := congrArg (fun x : SphereCutSpace c => x.val.2 j) h
-  have hc : seamCut 0 = 0 := seamCut_of_le (by norm_num)
+  have hc : seamCut 0 = 0 := seamCut_of_le (by norm_num1)
   simp [sphereCutZero, sphereCutBand, sphereCutTag, sphereCutSign, hc] at he
   norm_num at he
 
@@ -263,7 +263,7 @@ theorem sphereCutZero_continuous
   apply (sphereCutBand_continuousOn c hs j b).comp_continuous
     (continuous_id.prodMk continuous_const)
   intro t
-  exact ⟨mem_univ _, le_rfl, by norm_num⟩
+  exact ⟨mem_univ _, le_rfl, by norm_num1⟩
 
 theorem sphereCutZero_injective
     (c : Fin 1 → PartialDiffeomorph sphereSignedCollarModel W.model
@@ -355,7 +355,7 @@ theorem sphereCutCompactBand_disjoint (c : SphereCutSignedCollars W)
         simp only [sphereCutSign, Bool.false_eq_true, ↓reduceIte] at hcoord
         constructor <;> linarith [hp.2.1, hq.2.1]
     have htag := congrArg (fun y : W.Carrier × (Fin 1 → ℝ) => y.2 j) he
-    have hcut : seamCut 0 = 0 := seamCut_of_le (by norm_num)
+    have hcut : seamCut 0 = 0 := seamCut_of_le (by norm_num1)
     cases b <;> cases b' <;> try exact (hb rfl).elim
     all_goals
       simp [sphereCutBand, sphereCutTag, sphereCutSign, hz.1, hz.2, hcut] at htag
@@ -742,7 +742,7 @@ theorem sphereCutHalfPatch_apply (c : SphereCutSignedCollars W)
     (p : ClosureSphere.{u} × EuclideanHalfSpace 1) (hp : p ∈ sphereCutHalfPatchSource) :
     (sphereCutHalfPatch c hs hd j b p).val = sphereCutBand c j b (p.1, p.2.val 0) := by
   let : Nonempty sphereCutHalfPatchSource :=
-    ⟨⟨(Classical.arbitrary ClosureSphere.{u}, halfZero), by change (0 : ℝ) < 1 / 4; norm_num⟩⟩
+    ⟨⟨(Classical.arbitrary ClosureSphere.{u}, halfZero), by change (0 : ℝ) < 1 / 4; norm_num1⟩⟩
   let G := sphereCutHalfPatchSource_open.isOpenEmbedding_subtypeVal.toOpenPartialHomeomorph
     (Subtype.val : sphereCutHalfPatchSource → ClosureSphere.{u} × EuclideanHalfSpace 1)
   have hg : G.symm p = (⟨p, hp⟩ : sphereCutHalfPatchSource) := by
@@ -1412,7 +1412,7 @@ theorem sphereCutHalfSigned_mfderiv_injective (b : Bool)
       (sphereCutHalfSigned b) p) := by
   cases b
   · have h := injective_mfderiv_scaledHalfSpaceOneProductCoordinate (𝓡 2)
-      (σ := 1) (by norm_num) p
+      (σ := 1) (by norm_num1) p
     have he : (fun z : ClosureSphere.{u} × EuclideanHalfSpace 1 => (z.1, 1 * z.2.val 0)) =
         sphereCutHalfSigned false := by
       funext z
@@ -1420,7 +1420,7 @@ theorem sphereCutHalfSigned_mfderiv_injective (b : Bool)
     rw [he] at h
     exact h
   · have h := injective_mfderiv_scaledHalfSpaceOneProductCoordinate (𝓡 2)
-      (σ := -1) (by norm_num) p
+      (σ := -1) (by norm_num1) p
     have he : (fun z : ClosureSphere.{u} × EuclideanHalfSpace 1 => (z.1, -1 * z.2.val 0)) =
         sphereCutHalfSigned true := by
       funext z
@@ -1787,7 +1787,7 @@ theorem sphereCutFullHalfPatch_apply (c : SphereCutSignedCollars W)
     (p : ClosureSphere.{u} × EuclideanHalfSpace 1) (hp : p ∈ sphereHalfCollarSource) :
     sphereCutFullHalfPatch c hs hd j b p = sphereCutHalfLift c hs hd j b ⟨p, hp⟩ := by
   let sourceNonempty : Nonempty sphereHalfCollarSource :=
-    ⟨⟨(Classical.arbitrary ClosureSphere.{u}, halfZero), by change (0 : ℝ) < 1; norm_num⟩⟩
+    ⟨⟨(Classical.arbitrary ClosureSphere.{u}, halfZero), by change (0 : ℝ) < 1; norm_num1⟩⟩
   have hopen : IsOpen sphereHalfCollarSource := isOpen_sphereHalfCollar_lt 1
   let G : OpenPartialHomeomorph sphereHalfCollarSource (ClosureSphere.{u} × EuclideanHalfSpace 1) :=
     hopen.isOpenEmbedding_subtypeVal.toOpenPartialHomeomorph
@@ -1812,7 +1812,7 @@ theorem sphereCutFullHalfPatch_zero (c : SphereCutSignedCollars W)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (j : Fin 1) (b : Bool)
     (t : ClosureSphere.{u}) : sphereCutFullHalfPatch c hs hd j b (t, halfZero) =
       sphereCutZero c j b t := by
-  rw [sphereCutFullHalfPatch_apply c hs hd j b _ (by change (0 : ℝ) < 1; norm_num)]
+  rw [sphereCutFullHalfPatch_apply c hs hd j b _ (by change (0 : ℝ) < 1; norm_num1)]
   rfl
 
 
@@ -2166,12 +2166,12 @@ theorem sphereCutZero_isBoundaryPoint (c : SphereCutSignedCollars W)
     change (t, halfZero) ∈ (sphereCutHalfPatch c hs hd j b).source
     rw [sphereCutHalfPatch_source]
     change (0 : ℝ) < 1 / 4
-    norm_num
+    norm_num1
   have he : e (t, halfZero) = sphereCutZero c j b t := by
     apply Subtype.ext
     exact sphereCutHalfPatch_apply c hs hd j b (t, halfZero) (by
       change (0 : ℝ) < 1 / 4
-      norm_num)
+      norm_num1)
   have hl := e.isLocalDiffeomorphAt sphereHalfCollarModel (sphereCutCarrier c hs hd).model ∞ hp
   have hb := hl.isBoundaryPoint_iff (by simp)
   rw [← he]

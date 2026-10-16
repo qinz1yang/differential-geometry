@@ -350,7 +350,7 @@ theorem stageCloud_of_cutoff_two_BAUGD {p : W.Carrier}
     (actualSlots_BAUGD S).stageProj 2 (S.boundaryOriginalMap p) ∈
       (actualSlots_BAUGD S).stageCloud 2 := by
   have hB := C.cutoff_bindings
-  rw [g₂_apply_BAUGD, g₁_apply_BAUGD] at hp
+  simp only [g₂_apply_BAUGD, g₁_apply_BAUGD] at hp
   obtain ⟨q, hq, j, hj, hd, hη⟩ := hB.2.2.2.2.2.1 p hp
   subst hq
   have hη' : |S.slimEta_BIF j q| ≤ 7 * (100000 * Δ) := by
@@ -380,7 +380,7 @@ theorem g₁_error_lt_BAUGD (hΔ : 0 < Δ) (p : W.Carrier) :
   have hcoeff := first_error_coeff_BAUGD hΞ hsg hv
   have hc : 0 < c 0 := hpos.trans hcoeff
   have hB := C.cutoff_bindings
-  rw [g₁_apply_BAUGD]
+  simp only [g₁_apply_BAUGD]
   by_cases hz : S.boundaryOriginalMap p ∈ tsupport ((actualSlots_BAUGD S).cutoff 0)
   · have hx := stageCloud_of_cutoff_zero_BAUGD C hz
     have hr := stageRadius_of_mem_BAUGD D hΔ (Sg 0) hx
@@ -389,9 +389,8 @@ theorem g₁_error_lt_BAUGD (hΔ : 0 < Δ) (p : W.Carrier) :
       rw [sub_self, norm_zero]; exact mul_pos hsg hρ
     have h := adjust_sub_le_BAUGD (C.slot 0) hx hr hz' (hB.1.2.1 _)
     rw [sub_self, norm_zero, add_zero] at h
-    calc _ ≤ Ξ 0 * (Sg 0 * S.rho p) := h
-      _ < c 0 * S.rho p := by
-        simpa only [mul_assoc] using mul_lt_mul_of_pos_right hcoeff hρ
+    exact lt_of_le_of_lt h (by
+      simpa only [mul_assoc] using mul_lt_mul_of_pos_right hcoeff hρ)
   · rw [adjust_eq_of_notMem_BAUGD 0 _ hz, sub_self, norm_zero]
     exact mul_pos hc hρ
 
@@ -414,7 +413,7 @@ theorem g₂_error_lt_BAUGD (hΔ : 0 < Δ) (p : W.Carrier) :
   have hsplit : C.g₂ p - S.boundaryOriginalMap p =
       ((actualSlots_BAUGD S).adjust 1 (C.slot 1).map (C.g₁ p) - C.g₁ p) +
         (C.g₁ p - S.boundaryOriginalMap p) := by
-    rw [g₂_apply_BAUGD]; abel
+    simp only [g₂_apply_BAUGD]; abel
   rw [hsplit]
   by_cases hz : C.g₁ p ∈ tsupport ((actualSlots_BAUGD S).cutoff 1)
   · have hx := C.stageCloud_of_cutoff_one_BAUGD hz

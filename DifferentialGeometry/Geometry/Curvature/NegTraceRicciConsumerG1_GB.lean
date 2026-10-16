@@ -34,8 +34,8 @@ theorem neg_trace_ricci_le_of_scalar_lower_GB
     -(ricciTensor (I := 𝓘(ℝ, E)) g x v v + ricciTensor (I := 𝓘(ℝ, E)) g x w w) ≤
       -(ρ / 2) -
         (sectionalCurvature (I := 𝓘(ℝ, E)) g x v w + (II v v * II w w - II v w * II w v)) := by
-  have h := neg_trace_ricci_le_GB g x hdim v w hv hw hvw II hsym htr
-  linarith
+  exact le_trans (neg_trace_ricci_le_GB g x hdim v w hv hw hvw II hsym htr)
+    (sub_le_sub_right (neg_le_neg (div_le_div_of_nonneg_right hρ zero_le_two)) _)
 
 /-- disk 密度版：`ρ ≤ R(U z)` ⇒ `−(Ric(U_x,U_x)+Ric(U_y,U_y)) ≤ −ρ·a/2 − K_Σ·a`
 （`a ≥ 0` 为共形系数）。 -/
@@ -53,10 +53,8 @@ theorem diskMap_neg_ricci_trace_le_of_scalar_lower_GB
       -(ρ * diskMapConformalCoefficient g U z / 2) -
         (-(1 / 2 : ℝ) *
           Laplacian.laplacian (fun q => Real.log (diskMapConformalCoefficient g U q)) z) := by
-  have h := diskMap_neg_ricci_trace_le_GB g hdim hs hU hconf hharm hz ha
-  have hmul : ρ * diskMapConformalCoefficient g U z ≤
-      metricScalarAt (I := 𝓘(ℝ, E)) g (U z) * diskMapConformalCoefficient g U z :=
-    mul_le_mul_of_nonneg_right hρ ha.le
-  linarith
+  have hmul := mul_le_mul_of_nonneg_right hρ ha.le
+  exact le_trans (diskMap_neg_ricci_trace_le_GB g hdim hs hU hconf hharm hz ha)
+    (sub_le_sub_right (neg_le_neg (div_le_div_of_nonneg_right hmul zero_le_two)) _)
 
 end DifferentialGeometry.Geometry

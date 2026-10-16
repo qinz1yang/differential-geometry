@@ -50,7 +50,7 @@ theorem IsPiecewiseAffineOn.exists_finite_doublePointSheets
   have hAinj (v : R.vertices) : InjOn f (A v) := (hstar v v.2).mono inter_subset_right
   have hBimage (v : R.vertices) : f '' B v = f '' A v := by
     rw [show B v = τ '' A v from rfl, image_image]
-    exact (show EqOn (f ∘ τ) f (A v) from fun x hx => (hτspec x (hAQ v hx)).2.2).image_eq
+    exact EqOn.image_eq fun x hx => (hτspec x (hAQ v hx)).2.2
   have hBinj (v : R.vertices) : InjOn f (B v) := by
     rintro x ⟨a, ha, rfl⟩ z ⟨b, hb, rfl⟩ hab
     apply congrArg τ
@@ -67,7 +67,9 @@ theorem IsPiecewiseAffineOn.exists_finite_doublePointSheets
       have hs := hτspec a (hAQ v ha)
       have hpair := fiber_eq_pair_of_encard_le_two f P (hAQ v ha).1
         (hτ.bijOn.mapsTo (hAQ v ha)).1 hs.2.1.symm rfl hs.2.2 (hcard (f a))
-      have hxpair : x ∈ ({a, τ a} : Set E) := hpair ▸ ⟨hxP, hax.symm⟩
+      have hxpair : x ∈ ({a, τ a} : Set E) := by
+        rw [← hpair]
+        exact ⟨hxP, hax.symm⟩
       rcases hxpair with hx | hx
       · exact Or.inl (hx.symm ▸ ha)
       · exact Or.inr ⟨a, ha, hx.symm⟩
@@ -113,7 +115,9 @@ theorem IsPiecewiseAffineOn.exists_finite_doublePointSheets
   · exact ⟨hApoly (e.symm i), hBpoly (e.symm i), hdisj (e.symm i),
       hAQ (e.symm i), hBQ (e.symm i), (hPL (e.symm i)).1, (hPL (e.symm i)).2, hsat (e.symm i)⟩
   · obtain ⟨v, hv⟩ := hneighborhood y hy
-    exact ⟨e v, by simpa only [Function.comp_apply, e.symm_apply_apply] using hv⟩
+    refine ⟨e v, ?_⟩
+    rw [Function.comp_apply, e.symm_apply_apply]
+    exact hv
 
 namespace NormalSystem
 

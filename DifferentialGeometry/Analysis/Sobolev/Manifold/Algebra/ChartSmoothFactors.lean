@@ -39,7 +39,7 @@ private lemma chartPushed_mul_eq_chartPushed_mul_chartLifted
       chartPushed (I := I) (M := M) ρ α u y *
         chartLifted (I := I) (M := M) α v y := by
   unfold chartPushed chartLifted
-  ring
+  simp only [mul_assoc]
 
 omit [IsManifold I ∞ M] in
 private lemma chartLifted_apply_norm_le
@@ -55,21 +55,12 @@ private lemma chartPushed_norm_le_sup
         (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u y‖ ≤ Cu := by
   unfold chartPushed
   set x : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y)
-  have hρ_range :
-      Set.range ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) : M → ℝ) ⊆ Set.Icc (0 : ℝ) 1 := by
-    intro r ⟨z, hz⟩
-    refine ⟨?_, ?_⟩
-    · have := (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).nonneg α z
-      rw [← hz]; exact this
-    · have := (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).le_one α z
-      rw [← hz]; exact this
   have hρ_x_nonneg : 0 ≤ (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
       : C^∞⟮I, M; ℝ⟯) x :=
-    (hρ_range ⟨x, rfl⟩).1
+    (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).nonneg α x
   have hρ_x_le_one : (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
       : C^∞⟮I, M; ℝ⟯) x ≤ 1 :=
-    (hρ_range ⟨x, rfl⟩).2
+    (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).le_one α x
   calc
     ‖((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
             : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * u x‖
@@ -79,8 +70,7 @@ private lemma chartPushed_norm_le_sup
     _ = ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
             : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * ‖u x‖ := by
           rw [abs_of_nonneg hρ_x_nonneg]
-    _ ≤ 1 * ‖u x‖ := by
-          gcongr
+    _ ≤ 1 * ‖u x‖ := mul_le_mul_of_nonneg_right hρ_x_le_one (norm_nonneg _)
     _ = ‖u x‖ := one_mul _
     _ ≤ Cu := hCu x
 
@@ -141,7 +131,7 @@ private lemma smoothExtension_eq_chartPushed_uv
     (fun x => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
       : C^∞⟮I, M; ℝ⟯) x * u x * v x) hy]
   unfold chartPushed
-  ring
+  simp only [mul_assoc]
 
 private lemma chartSmoothExt_pou_mul_eq_chartPushed
     [T2Space M] [SigmaCompactSpace M]
@@ -179,7 +169,7 @@ lemma chosenWeakPartial_eq_classical_ae
       DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) i
         (fun z : EuclN => (fderiv ℝ f z) (EuclideanSpace.single i (1 : ℝ))) f Ω :=
     DeGiorgi.HasWeakPartialDeriv.of_contDiff (Ω := Ω) (i := i) (f := f)
-      hΩ_open (hf_smooth.of_le (by norm_cast))
+      hΩ_open (hf_smooth.of_le (by simp))
   have h_chosen_isWeak :
       DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) i
         (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
@@ -474,7 +464,7 @@ lemma smoothPushed_norm_le_of_bound
             : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * ‖u x‖ := by
             rw [Real.norm_eq_abs, abs_mul, Real.norm_eq_abs,
               abs_of_nonneg hρ_x_nonneg]
-      _ ≤ 1 * ‖u x‖ := by gcongr
+      _ ≤ 1 * ‖u x‖ := mul_le_mul_of_nonneg_right hρ_x_le_one (norm_nonneg _)
       _ = ‖u x‖ := one_mul _
       _ ≤ uMax := hu_bound x
   · change ‖(if (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target then
@@ -506,7 +496,7 @@ lemma leftSmoothFactor_norm_le_of_bound
     calc
       ‖b x * u x‖ = b x * ‖u x‖ := by
         rw [Real.norm_eq_abs, abs_mul, Real.norm_eq_abs, abs_of_nonneg hb_x_nn]
-      _ ≤ 1 * ‖u x‖ := by gcongr
+      _ ≤ 1 * ‖u x‖ := mul_le_mul_of_nonneg_right hb_x_le_one (norm_nonneg _)
       _ = ‖u x‖ := one_mul _
       _ ≤ uMax := hu_bound x
   · change ‖(if (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target then
@@ -534,12 +524,12 @@ lemma liftedPou_mul_leftSmoothFactor_eq_smoothPushed
   funext x
   by_cases hρ : (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
     : C^∞⟮I, M; ℝ⟯) x = 0
-  · rw [hρ]; ring
+  · rw [hρ, zero_mul, zero_mul]
   · have hx_support : x ∈ tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU
         I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) :=
       subset_tsupport _ (Function.mem_support.mpr hρ)
     have hb_x : b x = 1 := hb_one x hx_support
-    rw [hb_x]; ring
+    rw [hb_x, one_mul]
 
 lemma smoothPushed_mul_leftSmoothFactor_eq_smoothExtension_uv
     [T2Space M] [SigmaCompactSpace M] (α : M) {b u v : M → ℝ}

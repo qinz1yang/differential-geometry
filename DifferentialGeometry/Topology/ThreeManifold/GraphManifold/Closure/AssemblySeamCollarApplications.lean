@@ -44,10 +44,12 @@ theorem exists_torusSeam_sides_of_regular_level (W : CompactCarrier.{u})
   obtain ⟨δ, hδ, S, hT, hzero, hval⟩ :=
     exists_torusSeam_of_regular_level W U hU f c hf param hparam hSU hlev hreg hiso V hV hSV
   refine ⟨S, hT, hzero, fun t s hs1 hs0 => ?_, fun t s hs0 hs1 => ?_⟩
-  · rw [hval (t, s) ⟨hs1, by linarith⟩]
-    nlinarith
-  · rw [hval (t, s) ⟨by linarith, hs1⟩]
-    nlinarith
+  · have hside : f (S.collar (t, s)) = c + δ * s := hval (t, s) ⟨hs1, by linarith⟩
+    rw [hside]
+    exact add_le_of_nonpos_right (mul_nonpos_of_nonneg_of_nonpos (le_of_lt hδ) hs0)
+  · have hside : f (S.collar (t, s)) = c + δ * s := hval (t, s) ⟨by linarith, hs1⟩
+    rw [hside]
+    exact le_add_of_nonneg_right (mul_nonneg (le_of_lt hδ) hs0)
 
 /-- A regular sphere level away from the external port collars is cut by the existing sphere-cut
 theorem; the cut sphere collars are the two halves of the B2 seam. -/
@@ -72,11 +74,8 @@ theorem exists_sphereCutCarrier_of_regular_sphere_level (W : CompactCarrier.{u})
     fun x hx => mem_iInter.mpr fun i => fun hc => (hport i).le_bot ⟨hc, hx⟩
   obtain ⟨δ, -, S, hT, hzero, -⟩ :=
     exists_sphereSeam_of_regular_level W U hU f c hf param hparam hSU hlev hreg V hV hSV
-  have havoid : ∀ i, Disjoint (E.collar i).target S.collar.target := by
-    intro i
-    rw [Set.disjoint_left]
-    intro y hy hyS
-    exact mem_iInter.mp (hT hyS).1 i (subset_closure hy)
+  have havoid : ∀ i, Disjoint (E.collar i).target S.collar.target := fun i =>
+    Set.disjoint_left.mpr fun y hy hyS => mem_iInter.mp (hT hyS).1 i (subset_closure hy)
   obtain ⟨C, B, hn, h2, fold, hkind, hsmooth, hsurj, -, -, hsphere, -⟩ :=
     exists_sphereCutCarrier W S.collar S.source_eq S.target_interior E hE havoid
   exact ⟨S, C, B, hn, h2, fold, hzero, havoid, hkind, hsmooth, hsurj, hsphere⟩

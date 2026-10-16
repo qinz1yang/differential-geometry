@@ -36,9 +36,8 @@ theorem IsParallelSet.inner_covariantDerivative_eq_zero_of_fiberInfDist_localMax
   obtain ⟨ε, hε, γ, hγ, hbound, hlaunch⟩ :=
     exists_contMDiff_curve_with_velocity (n := ∞) (by simp) hx v hmax
   have hγ₀ : γ 0 = x := congrArg TotalSpace.proj hlaunch
-  have hvelocity :
-      (mfderiv 𝓘(ℝ, ℝ) I γ 0 ((NormedSpace.fromTangentSpace (0 : ℝ)).symm 1) : E) = v :=
-    congrArg (fun z : TangentBundle I M => (z.2 : E)) hlaunch
+  have hvelocity := congrArg (fun z : TangentBundle I M => (z.2 : E)) hlaunch
+  simp only [] at hvelocity
   have hJ : Icc (-ε) ε ∈ 𝓝 (0 : ℝ) := Icc_mem_nhds (neg_neg_of_pos hε) hε
   have hγd := (hγ.mdifferentiableOn (by simp)) 0 (mem_of_mem_nhds hJ)
   have hσ₀ : MDifferentiableAt I (I.prod 𝓘(ℝ, F)) (T% σ) (γ 0) := by
@@ -53,13 +52,8 @@ theorem IsParallelSet.inner_covariantDerivative_eq_zero_of_fiberInfDist_localMax
         (mfderiv 𝓘(ℝ, ℝ) I γ 0 ((NormedSpace.fromTangentSpace (0 : ℝ)).symm 1))) = 0 := by
     have h := hK.inner_derivAlongWithin_eq_zero_of_fiberInfDist_max hcov hmetric
       ⟨neg_neg_of_pos hε, hε⟩ hγ hZ q η hη hηnorm hc (fun t ht => by
-        have hb := hbound ht
-        change fiberInfDist K (⟨γ t, σ (γ t)⟩ : TotalSpace F V) ≤
-          fiberInfDist K (⟨x, σ x⟩ : TotalSpace F V) at hb
-        change fiberInfDist K (⟨γ t, σ (γ t)⟩ : TotalSpace F V) ≤
-          fiberInfDist K (⟨γ 0, σ (γ 0)⟩ : TotalSpace F V)
         rw [hγ₀]
-        exact hb)
+        exact hbound ht)
     rw [cov.derivAlongWithin_section hγd hσ₀, mfderivWithin_of_mem_nhds hJ] at h
     exact h
   rw [hvelocity] at htest
@@ -84,6 +78,7 @@ theorem IsParallelSet.inner_hessian_nonpos_of_fiberInfDist_localMax
     (hmax : IsLocalMax (fun y => fiberInfDist K (⟨y, σ y⟩ : TotalSpace F V)) x)
     (v : TangentSpace I x) :
     inner ℝ ν (cov.hessian base σ x v v) ≤ 0 := by
+  haveI : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   have hnear := ((contMDiffAt_iff_contMDiffAt_nhds (n := 2) (by norm_num)).mp hσ).and hmax
   obtain ⟨ε, hε, γ, hγ, hbound, hlaunch⟩ :=
     exists_contMDiff_curve_with_velocity (n := ∞) (by simp) hx v hnear
@@ -116,8 +111,6 @@ theorem IsParallelSet.inner_hessian_nonpos_of_fiberInfDist_localMax
       hcov hmetric hx₀ (hσ₀.mdifferentiableAt (by simp)) q η hη hηnorm hc hmax₀
     have hsecond := hK.inner_second_derivAlongWithin_nonpos_of_fiberInfDist_max hcov hmetric
       ⟨neg_neg_of_pos hε, hε⟩ hγ hZ q η hη hηnorm hc (fun t ht => by
-        change fiberInfDist K (⟨γ t, σ (γ t)⟩ : TotalSpace F V) ≤
-          fiberInfDist K (⟨γ 0, σ (γ 0)⟩ : TotalSpace F V)
         rw [hγ₀]
         exact (hbound ht).2)
     rw [cov.derivAlongWithin_derivAlongWithin_section hcov base hJ hγat hσ₀,

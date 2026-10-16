@@ -32,14 +32,14 @@ private theorem subtypeSelfRel_trans {B : Set X} {u v w : X ⊕ X}
   · subst h; exact h2
   · rcases h2 with h | ⟨c, hvc, hwc⟩ | ⟨c, hwc, hvc⟩
     · exact Or.inr (Or.inl ⟨b, hbu, h ▸ hvb⟩)
-    · exact absurd (hvb.symm.trans hvc) (by simp)
+    · exact absurd (hvb.symm.trans hvc) (fun h => by cases h)
     · have hbc : (b : X) = (c : X) := Sum.inr.inj (hvb.symm.trans hvc)
       exact Or.inl (hbu.trans ((congrArg Sum.inl hbc).trans hwc.symm))
   · rcases h2 with h | ⟨c, hvc, hwc⟩ | ⟨c, hwc, hvc⟩
     · exact Or.inr (Or.inr ⟨b, h ▸ hbv, hub⟩)
     · have hbc : (b : X) = (c : X) := Sum.inl.inj (hbv.symm.trans hvc)
       exact Or.inl (hub.trans ((congrArg Sum.inr hbc).trans hwc.symm))
-    · exact absurd (hbv.symm.trans hvc) (by simp)
+    · exact absurd (hbv.symm.trans hvc) (fun h => by cases h)
 
 private theorem subtypeSelfRel_of_adjunctionRel {B : Set X} {u v : X ⊕ X}
     (h : adjunctionRel (Subtype.val : B → X) (Subtype.val : B → X) u v) :
@@ -74,16 +74,16 @@ variable {X : Type*} [TopologicalSpace X]
 
 theorem doublePositive_eq_doubleNegative_iff (B : Set X) (x y : X) :
     doublePositive B x = doubleNegative B y ↔ x = y ∧ x ∈ B := by
-  have hfn : ∀ z : X, doublePositive B z = Quot.mk
-      (adjunctionRel (Subtype.val : B → X) (Subtype.val : B → X)) (Sum.inl z) := fun _ => rfl
-  have hfn' : ∀ z : X, doubleNegative B z = Quot.mk
-      (adjunctionRel (Subtype.val : B → X) (Subtype.val : B → X)) (Sum.inr z) := fun _ => rfl
-  rw [hfn x, hfn' y, Quot.eq, eqvGen_adjunctionRel_subtypeVal_self_iff]
+  have hfn : doublePositive B x = Quot.mk
+      (adjunctionRel (Subtype.val : B → X) (Subtype.val : B → X)) (Sum.inl x) := rfl
+  have hfn' : doubleNegative B y = Quot.mk
+      (adjunctionRel (Subtype.val : B → X) (Subtype.val : B → X)) (Sum.inr y) := rfl
+  rw [hfn, hfn', Quot.eq, eqvGen_adjunctionRel_subtypeVal_self_iff]
   constructor
   · rintro (h | ⟨b, h1, h2⟩ | ⟨b, h1, h2⟩)
-    · exact absurd h (by simp)
+    · exact absurd h (fun h => by cases h)
     · exact ⟨Sum.inl.inj h1 |>.trans (Sum.inr.inj h2).symm, (Sum.inl.inj h1) ▸ b.2⟩
-    · exact absurd h1 (by simp)
+    · exact absurd h1 (fun h => by cases h)
   · rintro ⟨rfl, hx⟩
     exact Or.inr (Or.inl ⟨⟨x, hx⟩, rfl, rfl⟩)
 
@@ -95,7 +95,7 @@ theorem doublePositive_ne_doubleNegative_singleton_one :
     doublePositive ({0} : Set ℝ) 0 ≠ doubleNegative ({0} : Set ℝ) 1 := by
   intro h
   have h01 : (0 : ℝ) = 1 := ((doublePositive_eq_doubleNegative_iff _ _ _).mp h).1
-  norm_num at h01
+  exact zero_ne_one h01
 
 section SeamPatch
 
@@ -110,8 +110,8 @@ theorem doubleSeamPatch_apply_eq (ha : 0 < a) (b b' : B) {q : B × ℝ}
     (hq : |q.2| < a) :
     doubleSeamPatch B r hr hz hn c hheight hsmall hc ha b q =
       doubleSeamPatch B r hr hz hn c hheight hsmall hc ha b' q := by
-  rw [doubleSeamPatch_apply B r hr hz hn c hheight hsmall hc ha b hq,
-    doubleSeamPatch_apply B r hr hz hn c hheight hsmall hc ha b' hq]
+  exact (doubleSeamPatch_apply B r hr hz hn c hheight hsmall hc ha b hq).trans
+    (doubleSeamPatch_apply B r hr hz hn c hheight hsmall hc ha b' hq).symm
 
 end SeamPatch
 

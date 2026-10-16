@@ -48,11 +48,9 @@ theorem surfaceFactor_sphere_or_flat_torus_of_finite_limit {N W : Type u} [Metri
         Nonempty (S ≃ₘ⟮𝓡 2, 𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)⟯ (AddCircle (1 : ℝ) × AddCircle (1 : ℝ)))) := by
   let _ : RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x) := ⟨G.toRiemannianMetric⟩
   let _ : IsRiemannianManifold 𝓘(ℝ, E3) N := hRiem
-  have hsec' : ∀ (x : N) (v w : TangentSpace 𝓘(ℝ, E3) x),
-      0 ≤ (finiteMetricReindex K hK G).sectionalCurvature x v w := fun x v w => hsec x v w
   obtain ⟨S, mS, cS, iS, hc, hconn, ho, φ, -, -, κ, -, -, htype⟩ :=
     surfaceFactor_smoothCarrier_oriented (finiteMetricReindex K hK G) (two_le_reindex K hK)
-      (finiteMetricReindex_enorm K hK G) hsec' oN hD e
+      (finiteMetricReindex_enorm K hK G) hsec oN hD e
   exact ⟨S, mS, cS, iS, hc, hconn, ho, ⟨φ⟩, Or.imp id And.left htype⟩
 
 end DifferentialGeometry.Geometry.Collapse

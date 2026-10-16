@@ -76,7 +76,7 @@ theorem two_mul_sqrt_mul_arcLength_le_lLength
       rw [mul_pow, Real.sq_sqrt hc, Real.sq_sqrt hq]
     have hamgm :
         2 * Real.sqrt Q * (Real.sqrt c * Real.sqrt q) ≤ Q + c * q := by
-      nlinarith [sq_nonneg (Real.sqrt Q - Real.sqrt c * Real.sqrt q),
+      nlinarith only [sq_nonneg (Real.sqrt Q - Real.sqrt c * Real.sqrt q),
         Real.sq_sqrt hQ, hcq]
     have hroot :
         Real.sqrt (a * c * Q) =

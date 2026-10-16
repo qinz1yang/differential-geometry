@@ -90,7 +90,7 @@ theorem hpForm_smul_ge {A : ℝ} {u Z : ℂ} (h1 : 0 ≤ hpForm A u Z) {s : ℝ}
     ring
   rw [e]
   unfold hpForm at h1
-  nlinarith [mul_nonneg hs0 h1]
+  nlinarith only [hs0, h1, mul_nonneg hs0 h1]
 
 variable {σ : CompactShape}
 
@@ -125,7 +125,7 @@ theorem wallSide_mobInv_smul (i : Fin 3) {p z : ℂ} (hp : ‖p‖ < 1) (hpi : 0
   have hZ1 : ‖Z‖ < 1 := norm_mob_lt_one hp hz
   have hsZ : ‖(s : ℂ) * Z‖ < 1 := by
     rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hs0]
-    nlinarith [norm_nonneg Z]
+    exact lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg Z) hs1) hZ1
   have hD : 1 + conj p * Z ≠ 0 := one_add_conj_mul_ne_zero hp hZ1
   have hDs : 1 + conj p * ((s : ℂ) * Z) ≠ 0 := one_add_conj_mul_ne_zero hp hsZ
   have hzz : mobInv p Z = z := mobInv_mob (normSq_lt_one_of_norm_lt hp).ne
@@ -141,7 +141,8 @@ theorem wallSide_mobInv_smul (i : Fin 3) {p z : ℂ} (hp : ‖p‖ < 1) (hpi : 0
   have hge := hpForm_smul_ge hnn hs0
   have hN : 0 < normSq (1 + conj p * ((s : ℂ) * Z)) := normSq_pos.2 hDs
   have hR : normSq Z < 1 := normSq_lt_one_of_norm_lt hZ1
-  have hsR : s * normSq Z < 1 := by nlinarith [normSq_nonneg Z]
+  have hsR : s * normSq Z < 1 :=
+    lt_of_le_of_lt (mul_le_of_le_one_left (normSq_nonneg Z) hs1) hR
   constructor
   · have : 0 ≤ σ.wallSide i (mobInv p ((s : ℂ) * Z)) * normSq (1 + conj p * ((s : ℂ) * Z)) := by
       rw [es]
@@ -164,7 +165,7 @@ theorem mobInv_smul_mem_triangle {p z : ℂ} (hp : ‖p‖ < 1) (hpi : ∀ i, 0 
   have hZ1 : ‖mob p z‖ < 1 := norm_mob_lt_one hp hz1
   have hsZ : ‖(s : ℂ) * mob p z‖ < 1 := by
     rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hs0]
-    nlinarith [norm_nonneg (mob p z)]
+    exact lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg (mob p z)) hs1) hZ1
   refine ⟨⟨?_, fun i => (wallSide_mobInv_smul h i hp (hpi i) hz1 (hz.2 i) hs0 hs1).1⟩,
     fun hs i => (wallSide_mobInv_smul h i hp (hpi i) hz1 (hz.2 i) hs0 hs1).2 hs⟩
   rw [CompactShape.plane_hyp h, mem_ball_zero_iff]
@@ -210,14 +211,14 @@ theorem isPreconnected_hypCoreOut {p : ℂ} {t m : ℝ} (hp : ‖p‖ < 1) (hm :
     (hcore : ∀ z, ‖z‖ < 1 → ‖mob p z‖ < t + m → z ∈ σ.triangle ∧ ∀ i, 0 < σ.wallSide i z) :
     IsPreconnected (hypCoreOut σ p t) := by
   have hpi : ∀ i, 0 < σ.wallSide i p :=
-    (hcore p hp (by rw [mob_self, norm_zero]; linarith)).2
+    (hcore p hp (by rw [mob_self, norm_zero]; linarith only [ht, hm])).2
   set ρ₂ := t + m / 2 with hρ₂
-  have hρ₂t : t < ρ₂ := by linarith
-  have hρ₂m : ρ₂ < t + m := by linarith
-  have hρ₂0 : 0 < ρ₂ := by linarith
+  have hρ₂t : t < ρ₂ := by linarith only [hρ₂, hm]
+  have hρ₂m : ρ₂ < t + m := by linarith only [hρ₂, hm]
+  have hρ₂0 : 0 < ρ₂ := by linarith only [hρ₂, hm, ht]
   have hin : ∀ Z : ℂ, ‖Z‖ < t + m → t < ‖Z‖ → mobInv p Z ∈ hypCoreOut σ p t := by
     intro Z h1 h2
-    have hZ1 : ‖Z‖ < 1 := by linarith
+    have hZ1 : ‖Z‖ < 1 := by linarith only [h1, htm]
     have hm' := mob_mobInv_of_norm hp hZ1
     obtain ⟨hT, hpos⟩ := hcore _ (norm_mobInv_lt_one hp hZ1) (by rw [hm']; exact h1)
     exact ⟨hT, ne_zero_of_wallSide_pos hpos, by rw [hm']; exact h2⟩
@@ -228,7 +229,7 @@ theorem isPreconnected_hypCoreOut {p : ℂ} {t m : ℝ} (hp : ‖p‖ < 1) (hm :
   have hCc : IsPreconnected (mobInv p '' sphere 0 ρ₂) :=
     (isPreconnected_sphere (by rw [Complex.rank_real_complex]; norm_num) 0 ρ₂).image _
       fun Z hZ => (continuousAt_mobInv hp (by
-        rw [mem_sphere_zero_iff_norm] at hZ; linarith)).continuousWithinAt
+        rw [mem_sphere_zero_iff_norm] at hZ; linarith only [hZ, hρ₂m, htm])).continuousWithinAt
   have hx₀ : mobInv p (ρ₂ : ℂ) ∈ mobInv p '' sphere 0 ρ₂ :=
     ⟨ρ₂, by rw [mem_sphere_zero_iff_norm, Complex.norm_real, Real.norm_eq_abs,
       abs_of_pos hρ₂0], rfl⟩
@@ -237,7 +238,8 @@ theorem isPreconnected_hypCoreOut {p : ℂ} {t m : ℝ} (hp : ‖p‖ < 1) (hm :
   have hz1 := norm_lt_one_of_mem h hzT
   set Z := mob p z with hZ
   set d := ‖Z‖ with hd
-  have hd0 : 0 < d := by linarith
+  have htd : t < d := hzr
+  have hd0 : 0 < d := ht.trans htd
   have hd1 : d < 1 := norm_mob_lt_one hp hz1
   set g : ℝ → ℂ := fun s => mobInv p ((s : ℂ) * Z) with hg
   have hk : ρ₂ / d * d = ρ₂ := div_mul_cancel₀ _ hd0.ne'
@@ -249,11 +251,13 @@ theorem isPreconnected_hypCoreOut {p : ℂ} {t m : ℝ} (hp : ‖p‖ < 1) (hm :
     rcases mem_uIcc.1 hs with ⟨h1, h2⟩ | ⟨h1, h2⟩
     · have h3 := mul_le_mul_of_nonneg_right h2 hd0.le
       rw [hk] at h3
-      refine ⟨by linarith, by nlinarith, by linarith, fun _ => h3⟩
+      refine ⟨by linarith only [h1], by nlinarith only [htd, h1, hd0],
+        by linarith only [h3, hρ₂m, htm], fun _ => h3⟩
     · have h0 : 0 ≤ ρ₂ / d := div_nonneg hρ₂0.le hd0.le
       have h3 := mul_le_mul_of_nonneg_right h1 hd0.le
       rw [hk] at h3
-      refine ⟨by linarith, by linarith, by nlinarith, fun h => absurd h (not_lt.2 h2)⟩
+      refine ⟨by linarith only [h0, h1], by linarith only [hρ₂t, h3],
+        lt_of_le_of_lt (mul_le_of_le_one_left hd0.le h2) hd1, fun h => absurd h (not_lt.2 h2)⟩
   have hsegsub : g '' uIcc 1 (ρ₂ / d) ⊆ hypCoreOut σ p t := by
     rintro _ ⟨s, hs, rfl⟩
     obtain ⟨hs0, hlo, hlt1, hhi⟩ := hsr s hs
@@ -267,7 +271,7 @@ theorem isPreconnected_hypCoreOut {p : ℂ} {t m : ℝ} (hp : ‖p‖ < 1) (hm :
       · change mobInv p ((s : ℂ) * Z) ≠ 0
         rw [hs1, ofReal_one, one_mul, hZ, mobInv_mob_of_norm hp hz1]
         exact hz0
-    · exact hin _ (by rw [hn]; linarith [hhi hs1]) (by rw [hn]; exact hlo)
+    · exact hin _ (by rw [hn]; linarith only [hhi hs1, hρ₂m]) (by rw [hn]; exact hlo)
   have hsegc : IsPreconnected (g '' uIcc 1 (ρ₂ / d)) := by
     refine isPreconnected_uIcc.image _ fun s hs => ?_
     obtain ⟨hs0, -, hlt1, -⟩ := hsr s hs
@@ -295,32 +299,33 @@ theorem combo_Icc {τ x y : ℝ} (h0 : 0 ≤ τ) (h1 : τ ≤ 1) (hx : 0 ≤ x �
     0 ≤ (1 - τ) * x + τ * y ∧ (1 - τ) * x + τ * y ≤ Real.pi := by
   have a := mul_nonneg (sub_nonneg.2 h1) hx.1
   have b := mul_nonneg h0 hy.1
-  have c := mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 hx.2)
-  have d := mul_nonneg h0 (sub_nonneg.2 hy.2)
-  constructor <;> nlinarith
+  constructor
+  · exact add_nonneg a b
+  · calc (1 - τ) * x + τ * y ≤ (1 - τ) * Real.pi + τ * Real.pi :=
+        add_le_add (mul_le_mul_of_nonneg_left hx.2 (sub_nonneg.2 h1))
+          (mul_le_mul_of_nonneg_left hy.2 h0)
+      _ = Real.pi := by rw [← add_mul, sub_add_cancel, one_mul]
 
 theorem combo_Icc' {τ x y : ℝ} (h0 : 0 ≤ τ) (h1 : τ ≤ 1) (hx : 0 ≤ x ∧ x ≤ Real.pi)
     (hy : 0 ≤ y ∧ y ≤ Real.pi) :
     0 ≤ τ * x + (1 - τ) * y ∧ τ * x + (1 - τ) * y ≤ Real.pi := by
-  have e := combo_Icc (τ := 1 - τ) (by linarith) (by linarith) hx hy
+  have e := combo_Icc (τ := 1 - τ) (sub_nonneg.2 h1) (sub_le_self 1 h0) hx hy
   rwa [sub_sub_cancel] at e
 
 theorem angle_open_combo' {τ x y : ℝ} (h0 : 0 ≤ τ) (h1 : τ ≤ 1) (hx : 0 < x ∧ x < Real.pi)
     (hy : 0 < y ∧ y < Real.pi) :
     0 < τ * x + (1 - τ) * y ∧ τ * x + (1 - τ) * y < Real.pi := by
-  have e := angle_open_combo (τ := 1 - τ) (by linarith) (by linarith) hx hy
+  have e := angle_open_combo (τ := 1 - τ) (sub_nonneg.2 h1) (sub_le_self 1 h0) hx hy
   rwa [sub_sub_cancel] at e
 
 theorem halfArg_pos_of {S R J : ℝ} (hSR : 0 < S + R) (hJ : 0 < J) : 0 < halfArg S R J := by
   unfold halfArg
-  have := Real.arctan_pos.2 (div_pos hJ hSR)
-  linarith
+  exact mul_pos two_pos (Real.arctan_pos.2 (div_pos hJ hSR))
 
 theorem negHalfArg_lt_pi_of {S R J : ℝ} (hSR : 0 < S - R) (hJ : 0 < J) :
     negHalfArg S R J < Real.pi := by
   unfold negHalfArg
-  have := Real.arctan_pos.2 (div_pos hJ hSR)
-  linarith
+  exact sub_lt_self Real.pi (mul_pos two_pos (Real.arctan_pos.2 (div_pos hJ hSR)))
 
 theorem discAngle_mem_sector_open {θ : ℝ} (hθ : 0 < θ) (hθ' : θ ≤ Real.pi / 2) {w : ℂ}
     (h1 : 0 < w.im) (h2 : (exp (-((θ : ℂ) * I)) * w).im < 0) :
@@ -382,12 +387,13 @@ theorem hypInnerRadial_lt {p : ℕ} {a b τ ϖ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ
   have hc := abs_lt.1 (abs_canonForm_lt_one hτ0 hτ1 hϖ0 hϖ1)
   have hA : ϖ ^ p / 2 < 19 / 10 := by
     have := pow_le_one₀ hϖ0 hϖ1.le (n := p)
-    linarith
+    linarith only [this]
   have hB : 3 / 2 + compactProfileSlope * canonForm τ ϖ < 19 / 10 := by
     unfold compactProfileSlope
-    linarith [hc.2]
+    linarith only [hc.2]
   unfold hypInnerRadial
-  nlinarith [mul_nonneg (sub_nonneg.2 hc1) (sub_pos.2 hA).le, mul_nonneg hc0 (sub_pos.2 hB).le]
+  nlinarith only [mul_nonneg (sub_nonneg.2 hc1) (sub_pos.2 hA).le,
+    mul_nonneg hc0 (sub_pos.2 hB).le, hc0, hc1, hA, hB]
 
 theorem hypOuterRadial_lt {p : ℕ} {a b τ ϖ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (hϖ0 : 0 < ϖ)
     (hϖ1 : ϖ < 1) : hypOuterRadial p a b τ ϖ < 7 / 2 := by
@@ -396,12 +402,13 @@ theorem hypOuterRadial_lt {p : ℕ} {a b τ ϖ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ
   have hc := abs_lt.1 (abs_canonForm_lt_one hτ0 hτ1 hϖ0.le hϖ1)
   have hA : 7 / 2 - ϖ ^ p / 2 < 7 / 2 := by
     have := pow_pos hϖ0 p
-    linarith
+    linarith only [this]
   have hB : 3 - compactProfileSlope * canonForm τ ϖ < 7 / 2 := by
     unfold compactProfileSlope
-    linarith [hc.1]
+    linarith only [hc.1]
   unfold hypOuterRadial
-  nlinarith [mul_nonneg (sub_nonneg.2 hc1) (sub_pos.2 hA).le, mul_nonneg hc0 (sub_pos.2 hB).le]
+  nlinarith only [mul_nonneg (sub_nonneg.2 hc1) (sub_pos.2 hA).le,
+    mul_nonneg hc0 (sub_pos.2 hB).le, hc0, hc1, hA, hB]
 
 section Image
 
@@ -415,7 +422,7 @@ theorem im_rotOne_pos {z : ℂ} (hz : ‖z‖ < 1) (hw : 0 < σ.wallSide 1 z) : 
   have hN := normSq_pos.2 (one_sub_conj_vertexOne_mul_ne_zero h hz)
   have : 0 < (σ.rotOne z).im * normSq (1 - conj σ.vertexOne * z) := by
     rw [e]
-    exact mul_pos (by nlinarith) hw
+    exact mul_pos (sub_pos.2 (pow_lt_one₀ ht0.le ht (by norm_num))) hw
   exact pos_of_mul_pos_left this hN.le
 
 theorem im_rotTwo_pos {z : ℂ} (hw : 0 < σ.wallSide 2 z) : 0 < (σ.rotTwo z).im := by
@@ -430,11 +437,10 @@ theorem im_rot_rotTwo_neg {z : ℂ} (hz : ‖z‖ < 1) (hw : 0 < σ.wallSide 0 z
   have hN := normSq_pos.2 (one_sub_vertexTwo_mul_ne_zero h hz)
   have : (exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z).im * normSq (1 - σ.vertexTwo * z) < 0 := by
     rw [e]
-    have := mul_pos (by nlinarith : (0 : ℝ) < 1 - sideTwoThree σ ^ 2) hw
-    linarith
+    exact neg_lt_zero.2 (mul_pos (sub_pos.2 (pow_lt_one₀ ht0.le ht (by norm_num))) hw)
   by_contra hc
   push Not at hc
-  linarith [mul_nonneg hc hN.le]
+  exact (not_le_of_gt this) (mul_nonneg hc hN.le)
 
 theorem im_rot_rotOne_neg {z : ℂ} (hz : ‖z‖ < 1) (hw : 0 < σ.wallSide 2 z) :
     (exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).im < 0 := by
@@ -451,17 +457,16 @@ theorem im_rot_rotOne_neg {z : ℂ} (hz : ‖z‖ < 1) (hw : 0 < σ.wallSide 2 z
   have : (exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).im *
       normSq (1 - (sideOneTwo σ : ℂ) * σ.rotTwo z) < 0 := by
     rw [e]
-    have := mul_pos (by nlinarith : (0 : ℝ) < 1 - sideOneTwo σ ^ 2) hI
-    linarith
+    exact neg_lt_zero.2 (mul_pos (sub_pos.2 (pow_lt_one₀ ht0.le ht (by norm_num))) hI)
   by_contra hc
   push Not at hc
-  linarith [mul_nonneg hc hN.le]
+  exact (not_le_of_gt this) (mul_nonneg hc hN.le)
 
 omit h in
 theorem im_rot_three_neg {z : ℂ} (hw : 0 < σ.wallSide 1 z) :
     (exp (-((σ.θ₃ : ℂ) * I)) * z).im < 0 := by
-  have := wallSide_one_eq_neg_im (σ := σ) z
-  linarith
+  rw [wallSide_one_eq_neg_im (σ := σ) z] at hw
+  exact neg_pos.1 hw
 
 theorem apexOne_image {z : ℂ} (hz : z ∈ σ.triangle) :
     ‖(3 / 2 + σ.rotOne z ^ σ.p₁ / 2 : ℂ)‖ < 7 / 2 ∧ 0 ≤ (3 / 2 + σ.rotOne z ^ σ.p₁ / 2 : ℂ).im ∧
@@ -474,7 +479,7 @@ theorem apexOne_image {z : ℂ} (hz : z ∈ σ.triangle) :
   have hn : ‖σ.rotOne z ^ σ.p₁‖ ≤ 1 := by
     rw [norm_pow]
     exact pow_le_one₀ (norm_nonneg _) (norm_rotOne_lt_one h hz1).le
-  refine ⟨?_, by rw [e]; linarith [him.1], fun hpos => ?_⟩
+  refine ⟨?_, by rw [e]; exact div_nonneg him.1 two_pos.le, fun hpos => ?_⟩
   · refine lt_of_le_of_lt (norm_add_le _ _) ?_
     have ha : ‖(3 / 2 : ℂ)‖ = 3 / 2 := by
       rw [show (3 / 2 : ℂ) = ((3 / 2 : ℝ) : ℂ) by norm_num, Complex.norm_real, Real.norm_eq_abs,
@@ -483,11 +488,11 @@ theorem apexOne_image {z : ℂ} (hz : z ∈ σ.triangle) :
       rw [norm_div, show ‖(2 : ℂ)‖ = 2 by
         rw [show (2 : ℂ) = ((2 : ℝ) : ℂ) by norm_num, Complex.norm_real, Real.norm_eq_abs,
           abs_of_pos two_pos]]
-      linarith
-    linarith
+      linarith only [hn]
+    rw [ha]
+    linarith only [hb]
   · rw [e]
-    have := him.2 (im_rotOne_pos h hz1 (hpos 1)) (im_rot_rotOne_neg h hz1 (hpos 2))
-    linarith
+    exact div_pos (him.2 (im_rotOne_pos h hz1 (hpos 1)) (im_rot_rotOne_neg h hz1 (hpos 2))) two_pos
 
 theorem apexTwo_image {z : ℂ} (hz : z ∈ σ.triangle) :
     ‖(-(3 / 2) + σ.rotTwo z ^ σ.p₂ / 2 : ℂ)‖ < 7 / 2 ∧
@@ -501,7 +506,7 @@ theorem apexTwo_image {z : ℂ} (hz : z ∈ σ.triangle) :
   have hn : ‖σ.rotTwo z ^ σ.p₂‖ ≤ 1 := by
     rw [norm_pow]
     exact pow_le_one₀ (norm_nonneg _) (norm_rotTwo_lt_one h hz1).le
-  refine ⟨?_, by rw [e]; linarith [him.1], fun hpos => ?_⟩
+  refine ⟨?_, by rw [e]; exact div_nonneg him.1 two_pos.le, fun hpos => ?_⟩
   · refine lt_of_le_of_lt (norm_add_le _ _) ?_
     have ha : ‖(-(3 / 2) : ℂ)‖ = 3 / 2 := by
       rw [norm_neg, show (3 / 2 : ℂ) = ((3 / 2 : ℝ) : ℂ) by norm_num, Complex.norm_real,
@@ -510,11 +515,11 @@ theorem apexTwo_image {z : ℂ} (hz : z ∈ σ.triangle) :
       rw [norm_div, show ‖(2 : ℂ)‖ = 2 by
         rw [show (2 : ℂ) = ((2 : ℝ) : ℂ) by norm_num, Complex.norm_real, Real.norm_eq_abs,
           abs_of_pos two_pos]]
-      linarith
-    linarith
+      linarith only [hn]
+    rw [ha]
+    linarith only [hb]
   · rw [e]
-    have := him.2 (im_rotTwo_pos h (hpos 2)) (im_rot_rotTwo_neg h hz1 (hpos 0))
-    linarith
+    exact div_pos (him.2 (im_rotTwo_pos h (hpos 2)) (im_rot_rotTwo_neg h hz1 (hpos 0))) two_pos
 
 theorem hd_zero_pos {z : ℂ} (hz : ‖z‖ < 1) (h1 : z ≠ σ.vertexOne) : 0 < hd σ 0 z := by
   rw [← norm_rotOne_eq_hd h]
@@ -556,7 +561,7 @@ theorem cornerOne_image (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h
   refine ⟨?_, ?_, fun hpos => ?_⟩
   · refine lt_of_le_of_lt (norm_real_add_polar_le _ _ _ hS0.le) ?_
     rw [abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)]
-    linarith
+    linarith only [hS1]
   · rw [cornerOne, im_real_add_polar]
     exact mul_nonneg hS0.le (Real.sin_nonneg_of_nonneg_of_le_pi hΘ.1 hΘ.2)
   · obtain ⟨a1, a2⟩ := discAngle_mem_sector_open (θ₁_pos σ) (θ₁_le σ)
@@ -609,7 +614,7 @@ theorem cornerTwo_image (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h
   refine ⟨?_, ?_, fun hpos => ?_⟩
   · refine lt_of_le_of_lt (norm_real_add_polar_le _ _ _ hS0.le) ?_
     rw [abs_of_neg (by norm_num : (-(3 / 2) : ℝ) < 0)]
-    linarith
+    linarith only [hS1]
   · rw [cornerTwo, im_real_add_polar]
     exact mul_nonneg hS0.le (Real.sin_nonneg_of_nonneg_of_le_pi hΘ.1 hΘ.2)
   · obtain ⟨a1, a2⟩ := discAngle_mem_sector_open (θ₂_pos σ) (θ₂_le σ)
@@ -647,7 +652,7 @@ theorem cornerThree_image (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h
     rw [← hpθ]
     exact mul_le_mul_of_nonneg_left hψ.2 hp.le
   have hA0 : 0 ≤ Real.pi - σ.p₃ * discAngle z ∧ Real.pi - σ.p₃ * discAngle z ≤ Real.pi :=
-    ⟨by linarith, by linarith [mul_nonneg hp.le hψ.1]⟩
+    ⟨sub_nonneg.2 hle, sub_le_self _ (mul_nonneg hp.le hψ.1)⟩
   have hZ := negHalfArg_mem_Ioc' (hpos_zero_at_three h hz1)
     (im_twoCircle_nonneg (hz.2 0) : 0 ≤ (bridgeZero σ z).im)
   have hO := halfArg_mem_Ico' (hpos_one_at_three h hz1)
@@ -668,7 +673,7 @@ theorem cornerThree_image (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h
       have : (σ.p₃ : ℝ) * discAngle z < Real.pi := by
         rw [← hpθ]
         exact mul_lt_mul_of_pos_left a2 hp
-      exact ⟨by linarith, by linarith [mul_pos hp a1]⟩
+      exact ⟨sub_pos.2 this, sub_lt_self Real.pi (mul_pos hp a1)⟩
     have hB3 : angleZeroAtThree σ z < Real.pi :=
       negHalfArg_lt_pi_of (hpos_zero_at_three h hz1) (im_bridgeZero_pos h hd03 (hpos 0))
     have hB1 : 0 < angleOneAtThree σ z :=
@@ -705,7 +710,7 @@ theorem hypPreFold_image {L : HypLayout} (hg : 0 < L.g) {z : ℂ} (hz : z ∈ σ
   · exact cornerOne_image h _ _ _ _ hz h0 (hv1 c1) (hv2 c2)
   · exact cornerTwo_image h _ _ _ _ hz h0 (hv1 c1) (hv2 c2)
   · have hd12 := mem_domOneTwo h hz (hv1 c1) (hv2 c2)
-    exact ⟨by linarith [norm_bridgeTwo_lt h hd12],
+    exact ⟨(norm_bridgeTwo_lt h hd12).trans (by norm_num),
       (im_twoCircle_nonneg (sector_two h hz).1 : 0 ≤ (bridgeTwo σ z).im),
       fun hpos => im_bridgeTwo_pos h hd12 (im_rotTwo_pos h (hpos 2))⟩
   · exact cornerThree_image h _ _ _ _ hz h0 (hv1 c1) (hv2 c2)

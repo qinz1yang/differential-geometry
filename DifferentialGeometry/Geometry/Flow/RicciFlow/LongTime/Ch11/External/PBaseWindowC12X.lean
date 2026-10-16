@@ -60,19 +60,22 @@ theorem exists_chain_localKappaWindow_C12X :
   have hD := capWindow_ge_smallvol_C12X
   let Nof : ∀ P : OrientedThreeStage.{u}, ℕ :=
     fun P => (exists_uniform_stageDegreeBound_C11W7 P).choose
+  -- Single instantiation of the W1L7 chain entry at each `(C, P)`; the threshold,
+  -- its positivity and the final chain application all share this one instance.
+  let chainEntry := fun (C : ClosedBirthConstants) (P : OrientedThreeStage.{u}) =>
+    localKappaWindow_of_chain_C11W7.{u} (capWindowRadius_C11E + 1) hD C (Nof P)
+      (exists_uniform_stageDegreeBound_C11W7 P).choose_spec.1
   let ε₀ : ClosedBirthConstants → ∀ P : OrientedThreeStage.{u}, P.Metric → ℝ := fun C P _ =>
-    Classical.choose (localKappaWindow_of_chain_C11W7.{u} (capWindowRadius_C11E + 1) hD C (Nof P)
-      (exists_uniform_stageDegreeBound_C11W7 P).choose_spec.1)
-  have hε₀ : ∀ C P g, 0 < ε₀ C P g := fun C P _ =>
-    (Classical.choose_spec (localKappaWindow_of_chain_C11W7.{u} (capWindowRadius_C11E + 1) hD C
-      (Nof P) (exists_uniform_stageDegreeBound_C11W7 P).choose_spec.1)).1
+    Classical.choose (chainEntry C P)
+  let εSpec := fun (C : ClosedBirthConstants) (P : OrientedThreeStage.{u}) =>
+    Classical.choose_spec (chainEntry C P)
+  have hε₀ : ∀ C P g, 0 < ε₀ C P g := fun C P _ => (εSpec C P).1
   obtain ⟨fixed, C, hex⟩ := exists_prepared_spatial_chains_from_initial_pBase_acc_C12X.{u} ε₀ hε₀
   refine ⟨fixed, C, fun P g => ?_⟩
   obtain ⟨pBase, base, hfixed, hprof, hacc, hrad, -, -, hS⟩ := hex P g
   obtain ⟨S, -, -⟩ := hS (fun _ _ _ _ => 1) (fun _ _ _ _ => one_pos)
   refine ⟨pBase, S, hfixed, hprof, hrad, ?_⟩
-  exact (Classical.choose_spec (localKappaWindow_of_chain_C11W7.{u} (capWindowRadius_C11E + 1) hD C
-    (Nof P) (exists_uniform_stageDegreeBound_C11W7 P).choose_spec.1)).2 S hrad hacc hprof.2.1
+  exact (εSpec C P).2 S hrad hacc hprof.2.1
     (fun F n j => (exists_uniform_stageDegreeBound_C11W7 P).choose_spec.2 F n j)
 
 end GC.LongTime.Ch11

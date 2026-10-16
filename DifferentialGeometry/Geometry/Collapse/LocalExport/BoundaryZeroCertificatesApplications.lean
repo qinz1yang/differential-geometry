@@ -52,8 +52,10 @@ theorem ZeroModelFamilyOn.shell_rank_BZ1 {β : ℕ → ℝ} (hβ : 0 < β 1) (h�
         dist c q ≤ 10 * (F.zero c hc).radius →
         @HasEuclideanSplitting.{0, 0} M (mM.rescale (ρ q)⁻¹ (inv_pos.mpr (hρ q))) q 1 (β 1) ∧
           @splittingRank.{0, 0} M (mM.rescale (ρ q)⁻¹ (inv_pos.mpr (hρ q))) q β 3 ≠ 0 := by
-  obtain ⟨δ', Λ', hδ', hΛ', h⟩ := ZeroModelFamilyOn.shell_split_BZ1 hβ hβone
-  refine ⟨δ', Λ', hδ', hΛ', ?_⟩
+  refine Exists.elim (ZeroModelFamilyOn.shell_split_BZ1 hβ hβone) fun δ' hδ'Λ' => ?_
+  refine Exists.elim hδ'Λ' fun Λ' hδ'Λ'h => ?_
+  have h := hδ'Λ'h.2.2
+  refine ⟨δ', Λ', hδ'Λ'h.1, hδ'Λ'h.2.1, ?_⟩
   intro M _ _ _ _ _ _ g hg ρ hρ ι N C _ _ _ o δ εr e T V U₁ U₂ F hδ hcone hbuf hloc c hc q hq1 hq2
   let mM := inducedMetricSpace g
   obtain ⟨Zf, mZ, z, Fk, -⟩ := h M g hg ρ hρ F hδ hcone hbuf hloc c hc q hq1 hq2
@@ -91,8 +93,11 @@ theorem ZeroModelFamilyOn.adapted_value_BZ1 {β : ℕ → ℝ} (hβ : 0 < β 1) 
           |lam * ((F.zero c hc).radial x - (F.zero c hc).radial q)| ≤
             (1 + ζ) * @dist M ((mM.rescale ((F.zero c hc).radius)⁻¹
               (inv_pos.mpr (F.zero c hc).radius_pos)).rescale lam hlam).toDist x q := by
-  obtain ⟨ε, δ', Λ', hε, hε4, hδ', hΛ', h⟩ := ZeroModelFamilyOn.adapted_BZ1 hβ hβζ hζone
-  refine ⟨ε, δ', Λ', hε, hε4, hδ', hΛ', ?_⟩
+  refine Exists.elim (ZeroModelFamilyOn.adapted_BZ1 hβ hβζ hζone) fun ε hεδ'Λ' => ?_
+  refine Exists.elim hεδ'Λ' fun δ' hεδ'Λ'h => ?_
+  refine Exists.elim hεδ'Λ'h fun Λ' hεδ'Λ'h' => ?_
+  have h := hεδ'Λ'h'.2.2.2.2
+  refine ⟨ε, δ', Λ', hεδ'Λ'h'.1, hεδ'Λ'h'.2.1, hεδ'Λ'h'.2.2.1, hεδ'Λ'h'.2.2.2.1, ?_⟩
   intro M _ _ _ _ _ _ g hg ρ hρ ι N C _ _ _ o δ εr e T V U₁ U₂ F hδ hεr hcone hbuf c hc q hq1
     hq2 lam hlam hΛ x hx
   let mM := inducedMetricSpace g

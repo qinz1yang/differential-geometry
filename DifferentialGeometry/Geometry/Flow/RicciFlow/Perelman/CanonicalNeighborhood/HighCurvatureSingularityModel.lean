@@ -30,7 +30,7 @@ theorem scalarAtBase_one_and_notFlat_of_blowupLimit {D : RealTimeInterval}
     (S : SolutionOn (I := I3) (M := M) D) (o : TangentOrientationSection M)
     {kappa : ℝ} {x : ℕ → M} {t : ℕ → ℝ} (L : BlowupLimit S o kappa x t) :
     L.model.S.scalar 0 L.model.basepoint = 1 ∧ PointedFlowNotFlat (I := I3) L.model :=
-  ⟨by simpa only [PointedFlowScalarAtBase] using L.normalized, L.ancient.notFlat⟩
+  ⟨L.normalized, L.ancient.notFlat⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem not_nonempty_blowupLimit_of_scalar_eq_zero {D : RealTimeInterval}
@@ -39,7 +39,8 @@ theorem not_nonempty_blowupLimit_of_scalar_eq_zero {D : RealTimeInterval}
     (hscalar : ∀ (s : ℝ) (y : M), S.scalar s y = 0) :
     ¬ Nonempty (BlowupLimit S o kappa x t) := by
   rintro ⟨L⟩
-  have hpos : (0 : ℝ) < 0 := by simpa only [hscalar] using L.scale_pos 0
+  have hpos := L.scale_pos 0
+  rw [hscalar] at hpos
   exact (lt_irrefl (0 : ℝ)) hpos
 
 theorem not_nonempty_blowupLimit_euclideanConstant {D : RealTimeInterval}
@@ -49,9 +50,9 @@ theorem not_nonempty_blowupLimit_euclideanConstant {D : RealTimeInterval}
       (SolutionOn.const (euclideanMetric (E := ThreeSpace)) D) o kappa x t) := by
   refine not_nonempty_blowupLimit_of_scalar_eq_zero _ o kappa x t ?_
   intro s y
-  simp only [SolutionOn.scalar, SolutionFamily.scalar, SolutionOn.const_metric]
-  exact metricScalarAt_eq_zero_of_ricciTensor_eq_zero (euclideanMetric (E := ThreeSpace)) y
-    (fun v w => DifferentialGeometry.Geometry.euclideanMetric_ricciTensor y v w)
+  simpa only [SolutionOn.scalar, SolutionFamily.scalar, SolutionOn.const_metric] using
+    metricScalarAt_eq_zero_of_ricciTensor_eq_zero (euclideanMetric (E := ThreeSpace)) y
+      (fun v w => DifferentialGeometry.Geometry.euclideanMetric_ricciTensor y v w)
 
 theorem not_isAncientKappaSolution_euclideanFlatFlow (kappa : ℝ) :
     ¬ IsAncientKappaSolution (I := I3) kappa KappaSolutions.euclideanFlatFlow :=

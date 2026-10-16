@@ -280,13 +280,12 @@ theorem false_of_selection_eventSlab_lateHI_prefix_cond_dec_P6R8B {η₁ : ℝ}
   have hRlim : Tendsto R atTop atTop := by
     refine tendsto_atTop_mono (fun n => ?_) tendsto_natCast_atTop_atTop
     rw [hRn n]
-    linarith [hqcan n, hqR n]
+    linarith only [hqcan n, hqR n]
   have hscalE := scal_of_extendAt_P6D2 (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
     (y := yG) (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj
     Hs ts ys R rfl HEq.rfl hys hRn
-  have hscal : ∀ n, metricScalarAt ((K n).toHistory.stageMetric
-      ((K n).toHistory.activeStage (σ n)) (σ n)) (y n) = R n := fun n =>
+  have hscal := fun n =>
     (scalar_eq_of_eventPrefix_P6R8BH (K n) (j n) (hjt n) (htj n) (ts n) (σ n) (hσ' n) (ys n) (y n)
       (hysK n)).symm.trans (hscalE n)
   obtain ⟨-, ψ', hψ', hev⟩ := hB' (fun m => (K (ψ m)).toHistory) (fun m => σ (ψ m))
@@ -498,8 +497,9 @@ theorem false_of_selection_eventSlab_lateHI_closed_cond_kappaOnly_dec_P6R8B {η�
     hpinL
     hT₀ Tn aSeed haT hsT has pT seedTrace L hL Cg hCg hgood hwin hdistC hdistW κ Aκ hκ r ρV hρV
     hroom hdistσ hκR hclosG hsel
+  subst hKh
   -- (1b) 条件形 witness / 导数界（`hdistC` 余量 `L/4 ≤ L`）
-  obtain ⟨hwitC, hderivKC⟩ := hwitC_hderivC_of_hdistC_Cg_P6CD Kh Tn aSeed σ haT hsT has pT seedTrace
+  obtain ⟨hwitC, hderivKC⟩ := hwitC_hderivC_of_hdistC_Cg_P6CD (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT seedTrace
     y R L hRpos hL hgood hwin (fun φ hφ D T Kc hD hT hKc htr => by
       filter_upwards [hdistC φ hφ D T Kc hD hT hKc htr,
         (hL.eventually_ge_atTop 0).filter_mono hφ.tendsto_atTop] with n hn hL0
@@ -509,13 +509,15 @@ theorem false_of_selection_eventSlab_lateHI_closed_cond_kappaOnly_dec_P6R8B {η�
   have hqRR : ∀ n : ℕ, max ((n : ℝ) + 1) (Q n) ≤ R n :=
     fun n => (hqR n).le.trans_eq (hRn n).symm
   -- (2) 条件形 BCAD：`hUVC`（`hclosC` ⇐ 全局 `hclosG`）+ 条件形 `hdistC`
-  have hUVC := ObservedHistory.hUVC_of_selection_Cg_P6S3 (Ctime' := Ctime') (Cg := Cg) hC2' Kh Tn
+  have hUVC := ObservedHistory.hUVC_of_selection_Cg_P6S3 (Ctime' := Ctime') (Cg := Cg) hC2'
+    (fun n => (K n).toHistory) Tn
     aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin hroom hdistσ hκR
     (fun Rad B σ₁ σ₂ h12 h2 φ hφ Dw Dd _ _ hDw hDd _ _ _ =>
       (hclosG Rad B σ₁ σ₂ h12 h2 Dw Dd hDw hDd).filter_mono hφ.tendsto_atTop)
   have hbcadC := ObservedHistory.hbcadC_lateHI_of_slice_data_P6S3 hεcone hκ hphi
     (le_trans (by norm_num : (1 : ℝ) ≤ 2) hCg) htj
-    recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK Kh hKh σ y R hσ hRpos
+    recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK
+    (fun n => (K n).toHistory) rfl σ y R hσ hRpos
     hqRR hT₀ Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV hdistC hUVC
   have hRt := tendsto_scalar_mul_time_of_window_P6LS hσ hRn hRpos hwin
   obtain ⟨qcan, θcap, D, hqc, hθ, hD, hqcan, hQq, hθcap, hDn⟩ := exists_params_P6D Q
@@ -601,7 +603,6 @@ theorem false_of_selection_eventSlab_lateHI_closed_cond_kappaOnly_dec_P6R8B {η�
   have hk := exists_tracedKappa_of_kseq_P6D2 hvolK
   obtain ⟨ρnc, hradii, hkappa⟩ := hk
   obtain ⟨Phi, hPhi, hpinchK⟩ := exists_tracedPinching_of_late_P6CK (y := y) haP hpinL
-  subst hKh
   have hC20 : 0 ≤ C2' := hC2'
   have hnc := hnc_window_of_tracedKappa_P6M hjt htj σ hσ y yG hyG R hRpos hRn hκd ρnc
     hkappa

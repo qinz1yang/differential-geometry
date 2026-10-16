@@ -49,7 +49,7 @@ theorem bilinear_bound_R7A : ∃ K : ℝ, 0 ≤ K ∧ ∀ (Φ : E →ₗ[ℝ] E 
     ∀ ξ : E, |Φ ξ ξ| ≤ δ * K ^ 2 * ‖ξ‖ ^ 2 := by
   set b := Module.finBasis ℝ E with hb
   let A : Fin (Module.finrank ℝ E) → E →L[ℝ] ℝ := fun i =>
-    LinearMap.toContinuousLinearMap (b.coord i)
+    LinearMap.toContinuousLinearMap (b.coord i : E →ₗ[ℝ] ℝ)
   refine ⟨∑ i, ‖A i‖, Finset.sum_nonneg fun i _ => norm_nonneg _, fun Φ δ hδ hΦ ξ => ?_⟩
   have hcoord : ∀ i, |b.repr ξ i| ≤ ‖A i‖ * ‖ξ‖ := fun i => by
     have := (A i).le_opNorm ξ
@@ -65,7 +65,7 @@ theorem bilinear_bound_R7A : ∃ K : ℝ, 0 ≤ K ∧ ∀ (Φ : E →ₗ[ℝ] E 
     _ ≤ ∑ i, ∑ j, |b.repr ξ i| * |b.repr ξ j| * δ := by
         refine Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => ?_
         rw [abs_mul, abs_mul]
-        exact mul_le_mul_of_nonneg_left (hΦ i j) (by positivity)
+        exact mul_le_mul_of_nonneg_left (hΦ i j) (mul_nonneg (abs_nonneg _) (abs_nonneg _))
     _ = (∑ i, |b.repr ξ i|) ^ 2 * δ := by
         rw [sq, Finset.sum_mul_sum, Finset.sum_mul]
         refine Finset.sum_congr rfl fun i _ => ?_
@@ -143,7 +143,7 @@ theorem exists_pos_quadratic_lower_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, E) 
     intro y hy ξ hξ
     have hinj := (bijective_mfderiv_chart_symm_R7A he (hCt hy)).1
     have hne : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ ≠ 0 := fun h0 =>
-      hξ (hinj (h0.trans (map_zero _).symm))
+      hξ (hinj (h0.trans ((mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y).map_zero).symm))
     exact g.pos _ _ hne
   -- 齐次性
   have hhom : ∀ y ξ (c : ℝ), q (y, c • ξ) = c ^ 2 * q (y, ξ) := by
@@ -178,7 +178,9 @@ theorem exists_pos_quadratic_lower_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, E) 
     refine ⟨q p₀, hp₀pos, fun y hy ξ => ?_⟩
     by_cases hξ : ξ = 0
     · subst hξ
-      simpa using hq0 y 0
+      have hz : (0 : ℝ) ^ 2 = 0 := by ring
+      rw [norm_zero, hz, mul_zero]
+      exact hq0 y 0
     · have h1 := isMinOn_iff.mp hmin (y, ‖ξ‖⁻¹ • ξ) ⟨hy, hsph ξ hξ⟩
       change q p₀ * ‖ξ‖ ^ 2 ≤ q (y, ξ)
       rw [hscale y ξ hξ, mul_comm]
@@ -186,7 +188,9 @@ theorem exists_pos_quadratic_lower_R7A (g : SmoothRiemannianMetric 𝓘(ℝ, E) 
   · refine ⟨1, one_pos, fun y hy ξ => ?_⟩
     by_cases hξ : ξ = 0
     · subst hξ
-      simpa using hq0 y 0
+      have hz : (0 : ℝ) ^ 2 = 0 := by ring
+      rw [norm_zero, hz, mul_zero]
+      exact hq0 y 0
     · exact absurd ⟨(y, ‖ξ‖⁻¹ • ξ), hy, hsph ξ hξ⟩ hK
 
 /-- 两个度量在 chart 内差的双线性型 `(ξ, η) ↦ H(D ξ, D η) − H'(D ξ, D η)`。 -/
@@ -248,7 +252,9 @@ theorem chart_relative_estimate_R7A (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   obtain ⟨lam, hlam, hlow⟩ := exists_pos_quadratic_lower_R7A G he hC' hCt
   obtain ⟨K, hK0, hKb⟩ := bilinear_bound_R7A (E := E)
   set δ : ℝ := ε * lam / (K ^ 2 + 1) with hδdef
-  have hδ : 0 < δ := by positivity
+  have hδ : 0 < δ := by
+    rw [hδdef]
+    exact div_pos (mul_pos hε hlam) (by linarith [sq_nonneg K])
   set b := Module.finBasis ℝ E with hb
   have hentry : ∀ᶠ n in atTop, ∀ y ∈ C', ∀ i j,
       |chartMetricDiff_R7A (Gn n) G e y (b i) (b j)| ≤ δ := by
@@ -269,8 +275,9 @@ theorem chart_relative_estimate_R7A (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   rw [chartMetricDiff_apply_R7A] at hb1
   refine hb1.trans ?_
   have h3 : δ * K ^ 2 ≤ ε * lam := by
-    rw [hδdef, div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
-    nlinarith [mul_pos hε hlam, sq_nonneg K]
+    rw [hδdef, div_mul_eq_mul_div, div_le_iff₀ (by linarith [sq_nonneg K])]
+    exact mul_le_mul_of_nonneg_left (show K ^ 2 ≤ K ^ 2 + 1 by linarith)
+      (le_of_lt (mul_pos hε hlam))
   calc δ * K ^ 2 * ‖ξ‖ ^ 2 ≤ ε * lam * ‖ξ‖ ^ 2 :=
         mul_le_mul_of_nonneg_right h3 (sq_nonneg _)
     _ = ε * (lam * ‖ξ‖ ^ 2) := by ring

@@ -91,13 +91,9 @@ theorem exists_boundaryGaf02BasesV2_of_parts_BAUGD (hc : c 2 < 1 / 100000)
       C.toChain.heightRatio (4 * Δ) (Bc.source 1) (Bc.base 1) y)
     (hbuf : ∀ st, Bc.source st ⊆ {p | ENNReal.ofReal 10 < distanceToBoundary W g p}) :
     ∃ Bs : BoundaryGaf02BasesV2 C.toChain, BoundaryWholeFiberSpecV2 C.toChain Bs := by
-  obtain ⟨P⟩ := C.exists_edgeParent_of_core_BAUGD hc hC hε0 hε hγc hγc1 hβc1 Bc U hU hcut hsub hrk
-  let Bs : BoundaryGaf02BasesV2 C.toChain :=
-    { toBoundaryGaf02BasesCore_BIFc := Bc
-      split := C.toChain.laterSplit_V2_BAUGD Bc.source Bc.base hplat hbase hemb
-      parent := P }
-  refine ⟨Bs, ?_⟩
-  exact ⟨hcirc, hslim, hedge, hbuf⟩
+  exact (C.exists_edgeParent_of_core_BAUGD hc hC hε0 hε hγc hγc1 hβc1 Bc U hU hcut hsub hrk).elim
+    (fun P => ⟨⟨Bc, C.toChain.laterSplit_V2_BAUGD Bc.source Bc.base hplat hbase hemb, P⟩,
+      ⟨hcirc, hslim, hedge, hbuf⟩⟩)
 
 end BoundaryGaf02ChainE
 

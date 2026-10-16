@@ -63,6 +63,6 @@ theorem member_output_to_labelled_certificate_own_supply_ZQ {K : ℕ} {hK : 10 �
     ∃ Et : BoundaryTori (Sq.W m) (Sq.B m).count,
       Nonempty {D : DecompositionCertificate (Sq.W m) Et // D.RimProduct} ∧
         ∀ i, range (Et.torusMap i) = (Sq.B m).component i :=
-  member_output_to_labelled_certificate_ZQ EW Sq R hm _ rr hlift O
+  member_output_to_labelled_certificate_ZQ EW Sq R hm (hm.supply_BSTD2 oM).some rr hlift O
 
 end DifferentialGeometry.Geometry.Collapse

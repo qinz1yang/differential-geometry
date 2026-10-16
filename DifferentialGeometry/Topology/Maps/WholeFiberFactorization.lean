@@ -24,16 +24,10 @@ on `V`, and every final preimage of `Θ y` has stage image in `V` (GAF06 + CGP08
 theorem preimage_singleton_eq_of_injOn_factor {M Y Z : Type*} (f : M → Y) (g : M → Z)
     (Θ : Y → Z) (V : Set Y) (hinj : InjOn Θ V) (hfac : ∀ p, f p ∈ V → g p = Θ (f p))
     {y : Y} (hy : y ∈ V) (hloc : ∀ p, g p = Θ y → f p ∈ V) :
-    g ⁻¹' {Θ y} = f ⁻¹' {y} := by
-  ext p
-  simp only [mem_preimage, mem_singleton_iff]
-  constructor
-  · intro hp
-    have hV := hloc p hp
-    exact hinj hV hy ((hfac p hV).symm.trans hp)
-  · intro hp
-    rw [← hp]
-    exact hfac p (hp ▸ hy)
+    g ⁻¹' {Θ y} = f ⁻¹' {y} :=
+  Set.ext fun p => Iff.intro
+    (fun hp => hinj (hloc p hp) hy ((hfac p (hloc p hp)).symm.trans hp))
+    (fun hp => hp ▸ hfac p (hp ▸ hy))
 
 /-- Whole final fibre = level set of the coordinate family on the original chart: every preimage
 of `w` lies in `Y`, `g` maps `Y` into the marked patch `V`, and the coordinate `κ` is injective on
@@ -41,13 +35,9 @@ of `w` lies in `Y`, `g` maps `Y` into the marked patch `V`, and the coordinate `
 theorem preimage_singleton_eq_inter_coordinate {M Z A : Type*} (g : M → Z) (κ : Z → A)
     (Y : Set M) (V : Set Z) (hinj : InjOn κ V) {w : Z} (hw : w ∈ V)
     (hYV : ∀ p ∈ Y, g p ∈ V) (hloc : ∀ p, g p = w → p ∈ Y) :
-    g ⁻¹' {w} = Y ∩ (κ ∘ g) ⁻¹' {κ w} := by
-  ext p
-  simp only [mem_preimage, mem_singleton_iff, mem_inter_iff, comp_apply]
-  constructor
-  · intro hp
-    exact ⟨hloc p hp, by rw [hp]⟩
-  · rintro ⟨hpY, hp⟩
-    exact hinj (hYV p hpY) hw hp
+    g ⁻¹' {w} = Y ∩ (κ ∘ g) ⁻¹' {κ w} :=
+  Set.ext fun p => Iff.intro
+    (fun hp => ⟨hloc p hp, congrArg κ hp⟩)
+    (fun hp => hinj (hYV p hp.1) hw hp.2)
 
 end DifferentialGeometry.Topology

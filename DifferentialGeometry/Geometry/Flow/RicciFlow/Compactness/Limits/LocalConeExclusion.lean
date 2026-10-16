@@ -78,8 +78,9 @@ theorem pointed_local_flow_rescaled_cone_exclusion
     (Geometry.isSigmaCompact_of_isOpen I3 V.isOpen)
   obtain ⟨_, _, g, hzero, hsol, hnonneg, _⟩ :=
     exists_nonnegative_solution_subsequence_of_pointed_terminal_pullback F C hcanonical V hsource
-      S hS (by linarith : -tau < 0) hslab hreg hterminal hcurv hPhi Q hQpos hQ hpinching
-  let T : SolutionOn (I := I3) (M := V) (RealTimeInterval.closed (-tau) 0 (by linarith)) := {base.metric := g}
+      S hS (neg_lt_zero.mpr htau) hslab hreg hterminal hcurv hPhi Q hQpos hQ hpinching
+  let T : SolutionOn (I := I3) (M := V)
+      (RealTimeInterval.closed (-tau) 0 (neg_nonpos.mpr htau.le)) := {base.metric := g}
   have hsec : ∀ t ∈ Icc (-tau) 0, SecLower (T.base.metric t) 0 univ := by
     intro t ht z _ v w
     have h := (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
@@ -94,7 +95,7 @@ theorem pointed_local_flow_rescaled_cone_exclusion
   have hscalar0 : metricScalarAt (g 0) p ≠ 0 := by rw [hzero]; exact hscalar
   apply solution_not_rescaled_cone_limit (M := V) htau
     ({base.metric := g} : SolutionOn (I := I3) (M := V)
-      (RealTimeInterval.closed (-tau) 0 (by linarith)))
+      (RealTimeInterval.closed (-tau) 0 (neg_nonpos.mpr htau.le)))
     hsol hmetric0 hsec p hscalar0 cone x maps rho hrho hrho0 hbase hR hlower
     hcompact hcenter hcover hdist
 
@@ -164,14 +165,17 @@ theorem pointed_local_flow_on_rescaled_end_exclusion
       riemannianClosedBallOf (scaleMetric (A (f n)) (hA (f n)) gW) (x (f n)) (r / 4) =
         Metric.closedBall (x (f n)) (r / 4 * rho n) := by
     have hscale : r / 4 = Real.sqrt (A (f n)) * (r / 4 * rho n) := by
+      have hne : Real.sqrt (A (f n)) ≠ 0 := (Real.sqrt_pos.mpr (hA (f n))).ne'
       dsimp only [rho]
-      field_simp [(Real.sqrt_pos.mpr (hA (f n))).ne']
+      rw [one_div, ← mul_assoc, mul_comm (Real.sqrt (A (f n))) (r / 4), mul_assoc,
+        mul_inv_cancel₀ hne, mul_one]
     conv_lhs => rw [hscale]
     rw [riemannianClosedBallOf_scaleMetric]
     ext y
     change riemannianEDistOf gW (x (f n)) y ≤ ENNReal.ofReal (r / 4 * rho n) ↔
       dist y (x (f n)) ≤ r / 4 * rho n
-    rw [← hWmetric, edist_dist, ENNReal.ofReal_le_ofReal_iff (by positivity), dist_comm]
+    rw [← hWmetric, edist_dist,
+      ENNReal.ofReal_le_ofReal_iff (mul_pos (div_pos hr (by norm_num)) (hrho n)).le, dist_comm]
   have hdistScaled (n : ℕ) (z y : W) :
       metricDistance (scaleMetric (A (f n)) (hA (f n)) gW) z y = dist z y / rho n := by
     rw [metricDistance, edistOf_scale, ENNReal.toReal_mul,
@@ -272,7 +276,7 @@ theorem pointed_source_flow_rescaled_cone_exclusion_of_local_comparison
   let compare := fun n => (inc.trans (F.partialDiffeomorph n)).trans (Bmap n).symm
   obtain ⟨ψ,hψ,g,hg0,hg,hcone,_,r,hr,hKr,hbase,hcap,hdist⟩ :=
     exists_nonnegative_local_flow_with_end_comparison F C hcanonical V hp hsource L hL
-      (by linarith : -tau < 0) hslab hreg hterm hjets hPhi Q hQpos hQ hpin
+      (neg_lt_zero.mpr htau) hslab hreg hterm hjets hPhi Q hQpos hQ hpin
       (fun n => scaleMetric (scale n) (hscale n) gW) x Bmap hR hBsource hBbase hcapture hBconv
   let _ : PseudoMetricSpace V := (P.metric.restrictOpen V).toPseudoMetricSpace
   let _ : MetricSpace V := MetricSpace.ofT0PseudoMetricSpace V
@@ -300,13 +304,16 @@ theorem pointed_source_flow_rescaled_cone_exclusion_of_local_comparison
   have hscaledBall (n) : riemannianClosedBallOf (scaleMetric (scale n) (hscale n) gW) (x n) (r/4) =
       Metric.closedBall (x n) (r/4*rho n) := by
     have heq : r/4 = Real.sqrt (scale n) * (r/4*rho n) := by
+      have hne : Real.sqrt (scale n) ≠ 0 := (Real.sqrt_pos.mpr (hscale n)).ne'
       dsimp only [rho]
-      field_simp [(Real.sqrt_pos.mpr (hscale n)).ne']
+      rw [one_div, ← mul_assoc, mul_comm (Real.sqrt (scale n)) (r/4), mul_assoc,
+        mul_inv_cancel₀ hne, mul_one]
     conv_lhs => rw [heq]
     rw [riemannianClosedBallOf_scaleMetric]
     ext z
     change riemannianEDistOf gW (x n) z ≤ ENNReal.ofReal (r/4*rho n) ↔ dist z (x n) ≤ r/4*rho n
-    rw [← hWmetric,edist_dist,ENNReal.ofReal_le_ofReal_iff (by positivity),dist_comm]
+    rw [← hWmetric,edist_dist,
+      ENNReal.ofReal_le_ofReal_iff (mul_pos (div_pos hr (by norm_num)) (hrho n)).le,dist_comm]
   have hdistScaled (n) (a b : W) : metricDistance (scaleMetric (scale n) (hscale n) gW) a b =
       dist a b / rho n := by
     rw [metricDistance,edistOf_scale,ENNReal.toReal_mul,ENNReal.toReal_ofReal (Real.sqrt_nonneg _),
@@ -316,8 +323,9 @@ theorem pointed_source_flow_rescaled_cone_exclusion_of_local_comparison
   have hdist0 (a b : V) : metricDistance (g 0) a b = dist a b := by
     rw [metricDistance,← hmetric0,edist_dist,ENNReal.toReal_ofReal dist_nonneg]
   apply solution_not_rescaled_cone_limit htau
-    ({base.metric := g} : SolutionOn (I := I3) (M := V) (RealTimeInterval.closed (-tau) 0 (by linarith)))
-    hg hmetric0 hsec p (by rw [hscalar]; norm_num) cone x
+    ({base.metric := g} : SolutionOn (I := I3) (M := V)
+      (RealTimeInterval.closed (-tau) 0 (neg_nonpos.mpr htau.le)))
+    hg hmetric0 hsec p (by rw [hscalar]; exact one_ne_zero) cone x
     (fun n z => compare n z) rho hrho hrho0 hbase hr hlower (hball ▸ hKr) hcenter
   · filter_upwards [hcap] with n hn
     have hh := hn.2
@@ -388,13 +396,13 @@ theorem pointed_source_flow_rescaled_cone_exclusion_of_curvature_bound
           ((r / (4 * Real.exp (9*K*tau))) * Real.sqrt K /
             (4 * Real.exp (9*K*(tau/4)))) * K / Real.sqrt (tau/4)^m := by
     have hh := shi_curvDerivNorm_on_terminal_ball (S n) (hS n)
-      (by linarith : -tau < 0) hK hr hslab hreg (X.obj (f n)).basepoint (hcompact n)
+      (neg_lt_zero.mpr htau) hK hr hslab hreg (X.obj (f n)).basepoint (hcompact n)
       (hflowBound n) m t (by simpa only [add_zero,neg_div] using ht)
       (F.partialDiffeomorph n z) (himage n z)
     simpa only [show Module.finrank ℝ ThreeSpace = 3 by simp [ThreeSpace],
       Nat.cast_ofNat,show (3:ℝ)^2=9 by norm_num,zero_sub,neg_neg] using hh
   apply pointed_source_flow_rescaled_cone_exclusion_of_local_comparison F C hcanonical V hp hsource
-    S hS (tau := tau/2) (by positivity) (Icc_subset_Icc (by linarith) le_rfl |>.trans hslab)
+    S hS (tau := tau/2) (half_pos htau) (Icc_subset_Icc (by linarith) le_rfl |>.trans hslab)
     (fun t ht => hreg ⟨by linarith [ht.1],ht.2⟩) hterminal hbaseOne _ hPhi Q hQpos hQ
     (fun t ht => hpinching t ⟨by linarith [ht.1],ht.2⟩) gW hWmetric cone x scale hscale hscaleTop
     Bmap hR hlower hBsource hBbase hcapture hBconv hcenter
@@ -402,7 +410,8 @@ theorem pointed_source_flow_rescaled_cone_exclusion_of_curvature_bound
   refine ⟨shiLocalUniformBound 3 m (K * (tau/4))
     ((r / (4 * Real.exp (9*K*tau))) * Real.sqrt K / (4 * Real.exp (9*K*(tau/4)))) *
       K / Real.sqrt (tau/4)^m, ?_,Eventually.of_forall ?_⟩
-  · exact div_nonneg (mul_nonneg (shiLocalUniformBound_nonneg _ _ _ _) hK.le) (by positivity)
+  · exact div_nonneg (mul_nonneg (shiLocalUniformBound_nonneg _ _ _ _) hK.le)
+      (pow_nonneg (Real.sqrt_nonneg (tau/4)) m)
   intro n t ht z hz
   exact hbound n m t ht z
 
@@ -464,11 +473,11 @@ theorem pointed_local_pullback_flow_rescaled_cone_exclusion
           (1+1/((n:ℝ)+2))*(scaleMetric (scale n) (hscale n) gW).inner y v v)
     (hcenter : ∀ᶠ n in atTop, dist (x n : UniformSpace.Completion W) q /
       (1 / Real.sqrt (scale n)) ∈ Icc lower upper) : False := by
-  have hr : 0 < r := by linarith
+  have hr : 0 < r := by linarith only [hR, hRr]
   have heps (n : ℕ) : 0 ≤ 1 / ((n:ℝ)+2) ∧ 1 / ((n:ℝ)+2) ≤ 1/2 := by
     refine ⟨by positivity,?_⟩
     apply one_div_le_one_div_of_le (by norm_num)
-    linarith [Nat.cast_nonneg (α := ℝ) n]
+    linarith only [Nat.cast_nonneg (α := ℝ) n]
   have hcoarse (n) : ∀ y ∈ riemannianClosedBallOf (scaleMetric (scale n) (hscale n) gW) (x n) R,
       ∀ v : TangentSpace I3 y,
       (1/2:ℝ)*(scaleMetric (scale n) (hscale n) gW).inner y v v ≤
@@ -478,8 +487,10 @@ theorem pointed_local_pullback_flow_rescaled_cone_exclusion
     intro y hy v
     have hn := metric_inner_self_nonneg (scaleMetric (scale n) (hscale n) gW) y v
     have hc := hAmetric n y hy v
-    have he := mul_le_mul_of_nonneg_right (heps n).2 hn
-    constructor <;> nlinarith [mul_nonneg (heps n).1 hn]
+    have hle : (1/2:ℝ) ≤ 1 - 1/((n:ℝ)+2) := by linarith only [(heps n).2]
+    have hge : (1 + 1/((n:ℝ)+2)) ≤ 2 := by linarith only [(heps n).2]
+    exact ⟨le_trans (mul_le_mul_of_nonneg_right hle hn) hc.1,
+      le_trans hc.2 (mul_le_mul_of_nonneg_right hge hn)⟩
   have hproduce (n : ℕ) := Geometry.Metric.exists_inverse_composition_of_localPullMetric
     (scaleMetric (scale n) (hscale n) gW) (gN n) (pi n) (hpi n) (hipi n)
     (X.obj (f n)).metric (hmetric n) (X.obj (f n)).basepoint (x n) hR hRr
@@ -499,14 +510,16 @@ theorem pointed_local_pullback_flow_rescaled_cone_exclusion
     filter_upwards [hlim.eventually (Iio_mem_nhds heta)] with n hn
     intro y hy v
     rw [hDmetric n y hy]
-    have hc := hAmetric n y (riemannianClosedBallOf_mono _ _ (by linarith : R/4 ≤ R) hy) v
+    have hc := hAmetric n y (riemannianClosedBallOf_mono _ _ (div_le_self hR.le (by norm_num)) hy) v
     have hpos := metric_inner_self_nonneg (scaleMetric (scale n) (hscale n) gW) y v
-    have he := mul_le_mul_of_nonneg_right hn.le hpos
-    constructor <;> nlinarith
+    have hlt : 1 - eta ≤ 1 - 1/((n:ℝ)+2) := by linarith only [hn]
+    have hgt : 1 + 1/((n:ℝ)+2) ≤ 1 + eta := by linarith only [hn]
+    exact ⟨le_trans (mul_le_mul_of_nonneg_right hlt hpos) hc.1,
+      le_trans hc.2 (mul_le_mul_of_nonneg_right hgt hpos)⟩
   exact pointed_source_flow_rescaled_cone_exclusion_of_curvature_bound F C hcanonical V hp hsource
     S hS htau hslab hreg hterminal hbaseOne K r hK hr hcompact hflowBound himage
     hPhi Q hQpos hQ hpinching gW hWmetric cone x scale hscale hscaleTop Dmap
-    (by positivity : 0 < R/4) hlower hDsource hDbase
+    (div_pos hR (by norm_num)) hlower hDsource hDbase
     (by simpa only [show R/4/4 = R/16 by ring] using hDcapture) hDcmp hcenter
 
 theorem pointed_source_flow_rescaled_cone_exclusion_of_local_curvature
@@ -593,7 +606,7 @@ theorem pointed_source_flow_rescaled_cone_exclusion_of_local_curvature
   filter_upwards [hshift.tendsto_atTop.eventually (hpinching t ht)] with n hn
   intro z
   exact hn (F'.partialDiffeomorph n z)
-    ((himage n z).trans (ENNReal.ofReal_le_ofReal (by linarith : r / 4 ≤ r)))
+    ((himage n z).trans (ENNReal.ofReal_le_ofReal (div_le_self hr.le (by norm_num))))
 theorem source_flow_rescaled_cone_exclusion_of_curvature_and_volume_lower_bounds
     (X : PointedRiemannianSeq.{u, 0, 0} I3)
     {D : RealTimeInterval} (S : ∀ n, SolutionOn (I := I3) (M := (X.obj n).M) D)
@@ -645,7 +658,7 @@ theorem source_flow_rescaled_cone_exclusion_of_curvature_and_volume_lower_bounds
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   obtain ⟨f, hf, r₀, _, _, P, F, C, hcanonical, _, _, _, _⟩ :=
     exists_pointed_terminal_metric_convergence_of_local_curvature_and_volume_lower_bound
-      X S hS hr hK (by linarith : -tau < 0) hslab hreg hterminal
+      X S hS hr hK (neg_lt_zero.mpr htau) hslab hreg hterminal
       (Eventually.of_forall fun n => by simpa only [hterminal] using hcompact n)
       (Eventually.of_forall fun n t ht z hz => hflowBound n t ht z (by simpa only [hterminal] using hz))
       ha₀ hκ (by simpa only [show Module.finrank ℝ ThreeSpace = 3 by simp [ThreeSpace]] using hvolume)

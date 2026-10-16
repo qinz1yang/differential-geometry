@@ -26,7 +26,7 @@ private lemma intervalIntegrable_chartTrivRepr_along_orbit
       HasDerivWithinAt g (chartTrivRepr (I := I) α (X u) (g u)) (Set.Icc (0 : ℝ) Tα) u)
     (hbd : ∀ u ∈ Set.Icc (0 : ℝ) Tα, ‖chartTrivRepr (I := I) α (X u) (g u)‖ ≤ C) :
     IntervalIntegrable (fun u : ℝ => chartTrivRepr (I := I) α (X u) (g u)) volume 0 s := by
-  set φ : ℝ → E := fun u => chartTrivRepr (I := I) α (X u) (g u) with hφ
+  let φ : ℝ → E := fun u => chartTrivRepr (I := I) α (X u) (g u)
   have hφ_eq : ∀ u ∈ Set.Ioo (0 : ℝ) s, derivWithin g (Set.Ici u) u = φ u := by
     intro u hu
     have huT : u ∈ Set.Icc (0 : ℝ) Tα := ⟨hu.1.le, (lt_of_lt_of_le hu.2 hsT).le⟩
@@ -76,7 +76,7 @@ theorem time_dependent_vf_compact_local_flow_with_chart_bounds
           ∧ ‖chartTrivRepr (I := I) α (X s) (extChartAt I α (Φ0 s x))‖ ≤ C) ∧
       (∀ x : M, ContinuousWithinAt (fun s : ℝ => Φ0 s x) (Set.Ici (0 : ℝ)) 0) := by
   classical
-  set center : M → E := fun α => I ((chartAt H α) α) with hcenter
+  let center : M → E := fun α => I ((chartAt H α) α)
   have hper : ∀ α : M, ∃ (Tα rα r'α Cα : ℝ),
       0 < Tα ∧ 0 < rα ∧ 0 < r'α ∧ 0 ≤ Cα ∧
       Metric.closedBall (center α) rα ⊆ (extChartAt I α).target ∧
@@ -96,8 +96,8 @@ theorem time_dependent_vf_compact_local_flow_with_chart_bounds
         ⟨L, K, hL, hK, hContBall, hLipBall⟩
     exact ⟨Tα, rα, r'α, Cα, hTα, hrα, hr'α, hCα, hsub, flowα, hflowα⟩
   choose! Tα rα r'α Cα hTα hrα hr'α hCα hsub flowα hflowα using hper
-  set U : M → Set M := fun α =>
-    (chartAt H α).source ∩ ((chartAt H α) ⁻¹' (I ⁻¹' Metric.ball (center α) (r'α α))) with hU
+  let U : M → Set M := fun α =>
+    (chartAt H α).source ∩ ((chartAt H α) ⁻¹' (I ⁻¹' Metric.ball (center α) (r'α α)))
   have hU_open : ∀ α : M, IsOpen (U α) := by
     intro α
     refine (((chartAt H α).continuousOn).isOpen_inter_preimage (chartAt H α).open_source ?_)
@@ -116,7 +116,7 @@ theorem time_dependent_vf_compact_local_flow_with_chart_bounds
     intro x
     rcases Set.mem_iUnion₂.mp (hS (Set.mem_univ x)) with ⟨α, hαS, hxU⟩
     exact ⟨α, hαS, hxU⟩
-  set αRep : M → M := fun x => (hMem x).choose with hαRep
+  let αRep : M → M := fun x => (hMem x).choose
   have hαRep_U : ∀ x : M, x ∈ U (αRep x) := fun x => (hMem x).choose_spec.2
   have hαRep_S : ∀ x : M, αRep x ∈ S := fun x => (hMem x).choose_spec.1
   obtain ⟨σ, hσ_pos, hσ_le⟩ :
@@ -128,8 +128,8 @@ theorem time_dependent_vf_compact_local_flow_with_chart_bounds
       · obtain ⟨α₀, _, hα₀⟩ := Finset.mem_image.mp (Finset.min'_mem (S.image Tα) _)
         rw [← hα₀]; exact hTα α₀
       · exact Finset.min'_le _ _ (Finset.mem_image.mpr ⟨αRep x, hαRep_S x, rfl⟩)
-  set Φ0 : ℝ → M → M := fun s x =>
-    (extChartAt I (αRep x)).symm (flowα (αRep x) (extChartAt I (αRep x) x) s) with hΦ0
+  let Φ0 : ℝ → M → M := fun s x =>
+    (extChartAt I (αRep x)).symm (flowα (αRep x) (extChartAt I (αRep x) x) s)
   have hxsrc : ∀ x : M, x ∈ (chartAt H (αRep x)).source := fun x => (hαRep_U x).1
   have hxinit : ∀ x : M,
       extChartAt I (αRep x) x ∈ Metric.closedBall (center (αRep x)) (r'α (αRep x)) :=
@@ -190,9 +190,9 @@ theorem time_dependent_vf_compact_local_flow_with_chart_bounds
     exact chart_flow_has_mfderiv (I := I) X (αRep x)
       (flowα (αRep x)) (extChartAt I (αRep x) x) hconf' hode' t ht
   · intro x
-    set α := αRep x with hαdef
-    set ext := extChartAt I α with hextdef
-    set g : ℝ → E := flowα α (ext x) with hgdef
+    let α : M := αRep x
+    let ext := extChartAt I α
+    let g : ℝ → E := flowα α (ext x)
     refine ⟨α, Tα α, Cα α, hTα α, hxsrc x, fun s hs => ?_⟩
     obtain ⟨hs0, hsmin⟩ := hs
     rw [lt_min_iff] at hsmin

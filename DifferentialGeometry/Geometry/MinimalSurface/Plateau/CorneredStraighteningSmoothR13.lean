@@ -35,11 +35,11 @@ abbrev planeEquiv_R13 : ℂ ≃ₗᵢ[ℝ] Schoenflies.Plane := Complex.orthonor
 
 theorem planeEquiv_image_closedBall_R13 :
     planeEquiv_R13 '' Metric.closedBall (0 : ℂ) 1 = Metric.closedBall 0 1 := by
-  simp
+  rw [LinearIsometryEquiv.image_closedBall, LinearIsometryEquiv.map_zero]
 
 theorem planeEquiv_image_sphere_R13 :
     planeEquiv_R13 '' Metric.sphere (0 : ℂ) 1 = Metric.sphere 0 1 := by
-  simp
+  rw [LinearIsometryEquiv.image_sphere, LinearIsometryEquiv.map_zero]
 
 /-- `C¹` 映射在紧集上 Lipschitz。 -/
 theorem exists_lipschitzOnWith_of_contDiff_R13 {f : ℂ → ℂ} (hf : ContDiff ℝ ∞ f) {K : Set ℂ}
@@ -52,10 +52,11 @@ theorem cornered_disk_straightening_smooth_R13 {Ω : Set ℂ} {c : ℝ → ℂ}
     ∃ Fs : ℂ → ℂ, BilipschitzOn_R13 Fs (Metric.closedBall 0 1) ∧
       BijOn Fs (Metric.closedBall 0 1) Ω ∧ BijOn Fs (Metric.sphere 0 1) (frontier Ω) ∧
       ContDiff ℝ ∞ Fs ∧ ∀ z, Function.Injective (fderiv ℝ Fs z) := by
-  set e := planeEquiv_R13 with hedef
+  let e := planeEquiv_R13
   obtain ⟨hcpt, ⟨Ψ, hΨ⟩, hfr, hcont, hper, hinj, -, hreg, -⟩ := hΩ
   have hreg' : ∀ t, ContDiffAt ℝ ∞ c t ∧ deriv c t ≠ 0 := fun t => hreg t (by simp)
   have hc : ContDiff ℝ ∞ c := contDiff_iff_contDiffAt.mpr fun t => (hreg' t).1
+  haveI : ContinuousSMul ℝ Schoenflies.Plane := PolynormableSpace.continuousSMul ℝ Schoenflies.Plane
   -- 光滑嵌入的圆周
   let γ : ℝ → Schoenflies.Plane := fun t => e (c t)
   have hγ : ContDiff ℝ ∞ γ := e.contDiff.comp hc
@@ -97,7 +98,8 @@ theorem cornered_disk_straightening_smooth_R13 {Ω : Set ℂ} {c : ℝ → ℂ}
   have hGs : G '' Metric.sphere 0 1 = e '' frontier Ω := by
     rw [← planeEquiv_image_sphere_R13, hGimg, hΨfr]
   have hΦG : Φ.toHomeomorph '' Metric.closedBall 0 1 = G '' Metric.closedBall 0 1 :=
-    PlanarJordan.image_closedBall_eq_of_image_sphere_eq Φ.toHomeomorph G 0 0 one_pos one_pos
+    PlanarJordan.image_closedBall_eq_of_image_sphere_eq Φ.toHomeomorph G (0 : Schoenflies.Plane)
+      (0 : Schoenflies.Plane) one_pos one_pos
       (by rw [Diffeomorph.coe_toHomeomorph, hΦs, hGs, hrange])
   have hΦDe : Φ '' Metric.closedBall 0 1 = e '' Ω := by
     have h := hΦG
@@ -119,18 +121,19 @@ theorem cornered_disk_straightening_smooth_R13 {Ω : Set ℂ} {c : ℝ → ℂ}
   have hFS : Fs '' Metric.sphere 0 1 = frontier Ω := by
     rw [himg, planeEquiv_image_sphere_R13, hΦs, hrange, image_image]
     simp
-  obtain ⟨K, hK⟩ := exists_lipschitzOnWith_of_contDiff_R13 hFs (isCompact_closedBall 0 1)
+  obtain ⟨K, hK⟩ := exists_lipschitzOnWith_of_contDiff_R13 hFs (isCompact_closedBall (0 : ℂ) 1)
   obtain ⟨J, hJ⟩ := exists_lipschitzOnWith_of_contDiff_R13 hGs hcpt
   have hFmaps : MapsTo Fs (Metric.closedBall 0 1) Ω := fun z hz => hFD ▸ mem_image_of_mem Fs hz
   refine ⟨Fs, ⟨max K J, fun x hx y hy => ⟨?_, ?_⟩⟩, ?_, ?_, hFs, ?_⟩
   · exact (hK.dist_le_mul x hx y hy).trans
-      (mul_le_mul_of_nonneg_right (by exact_mod_cast le_max_left K J) dist_nonneg)
+      (mul_le_mul_of_nonneg_right (NNReal.coe_le_coe.mpr (le_max_left K J)) dist_nonneg)
   · have h := hJ.dist_le_mul _ (hFmaps hx) _ (hFmaps hy)
     rw [hGF, hGF] at h
-    exact h.trans (mul_le_mul_of_nonneg_right (by exact_mod_cast le_max_right K J) dist_nonneg)
+    exact h.trans (mul_le_mul_of_nonneg_right (NNReal.coe_le_coe.mpr (le_max_right K J)) dist_nonneg)
   · rw [← hFD]; exact hFinj.injOn.bijOn_image
   · rw [← hFS]; exact hFinj.injOn.bijOn_image
   · intro z v w hvw
+    haveI : ContinuousSMul ℝ ℂ := PolynormableSpace.continuousSMul ℝ ℂ
     have hcomp : (fderiv ℝ Gs (Fs z)).comp (fderiv ℝ Fs z) = ContinuousLinearMap.id ℝ ℂ := by
       rw [← fderiv_comp z ((hGs.differentiable (by simp)) (Fs z))
         ((hFs.differentiable (by simp)) z)]
@@ -151,9 +154,10 @@ theorem cornered_disk_straightening_noCorner_R13 {Ω : Set ℂ} {c : ℝ → ℂ
   obtain ⟨Fs, hB, hbij, hs, hsm, hi⟩ := cornered_disk_straightening_smooth_R13 hΩ
   have hct : c t₀ ∈ frontier Ω := by rw [hΩ.2.2.1]; exact mem_range_self t₀
   obtain ⟨ξ₀, hξ₀, hFξ⟩ := hs.surjOn hct
-  refine ⟨Fs, hB, hbij, hs, ξ₀, hξ₀, hFξ, 1, one_pos, hsm.contDiffOn, fun z hz => ?_⟩
+  refine ⟨Fs, hB, hbij, hs, ξ₀, hξ₀, hFξ, (1 : ℝ), one_pos, hsm.contDiffOn, fun z hz => ?_⟩
+  haveI : ContinuousSMul ℝ ℂ := PolynormableSpace.continuousSMul ℝ ℂ
   rw [(hsm.differentiable (by simp) z).fderivWithin
-    (uniqueDiffOn_convex (convex_closedBall 0 1)
+    (uniqueDiffOn_convex (convex_closedBall (0 : ℂ) 1)
       ⟨0, by rw [interior_closedBall _ one_ne_zero]; simp⟩ z hz.2)]
   exact hi z
 

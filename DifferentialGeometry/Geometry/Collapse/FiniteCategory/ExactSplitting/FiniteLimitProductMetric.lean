@@ -93,7 +93,7 @@ theorem finiteLimit_productMetric (K : ℕ) (hK : 4 ≤ K)
     (two_le_finiteOrderReindex K hK) (finiteOrderMetricReindex_enorm K hK G) e
   refine ⟨hinner, fun p v w => (hmetric p v w).trans (hinner p v w).symm, hdist,
     fun p q => ?_⟩
-  rw [happly p, happly q]
-  exact (splittingFactorProductEquiv e).dist_eq _ _
+  exact (congrArg₂ dist (happly p) (happly q)).trans
+    ((splittingFactorProductEquiv e).dist_eq (toLp 2 p) (toLp 2 q))
 
 end DifferentialGeometry.Geometry.ExactSplitting

@@ -142,8 +142,7 @@ theorem current_input_generic_BAUGD
     lt_of_le_of_lt htube (half_lt_self hrpos)
   refine ⟨q, hq, hcore, hx, hr.1, hr.2, htube, ?_, adjust_sub_le_BAUGD σ hx rfl hz' (hψ _)⟩
   refine (convex_ball _ _).segment_subset (mem_ball_self hrpos) ?_
-  rw [mem_ball, dist_eq_norm]
-  exact hz'
+  exact mem_ball.mpr (by simpa only [← dist_eq_norm] using hz')
 
 end Generic
 
@@ -159,7 +158,22 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
 theorem stage_succ_eq_V2_BAUGD (st : Fin 3) (p : W.Carrier) :
     C.stage st.succ p =
       (actualSlotsV2_BAUGD S).adjust st (C.slot st).map (C.stage st.castSucc p) := by
-  fin_cases st <;> rfl
+  fin_cases st
+  · calc C.stage 1 p = C.g₁ p := rfl
+      _ = (C.Ψ 0 ∘ S.boundaryOriginalMap) p := rfl
+      _ = (C.Ψ 0) (S.boundaryOriginalMap p) := rfl
+      _ = (actualSlotsV2_BAUGD S).adjust 0 (C.slot 0).map (S.boundaryOriginalMap p) := rfl
+      _ = (actualSlotsV2_BAUGD S).adjust 0 (C.slot 0).map (C.stage 0 p) := rfl
+  · calc C.stage 2 p = C.g₂ p := rfl
+      _ = (C.Ψ 1 ∘ C.g₁) p := rfl
+      _ = (C.Ψ 1) (C.g₁ p) := rfl
+      _ = (actualSlotsV2_BAUGD S).adjust 1 (C.slot 1).map (C.g₁ p) := rfl
+      _ = (actualSlotsV2_BAUGD S).adjust 1 (C.slot 1).map (C.stage 1 p) := rfl
+  · calc C.stage 3 p = C.E p := rfl
+      _ = (C.Ψ 2 ∘ C.g₂) p := rfl
+      _ = (C.Ψ 2) (C.g₂ p) := rfl
+      _ = (actualSlotsV2_BAUGD S).adjust 2 (C.slot 2).map (C.g₂ p) := rfl
+      _ = (actualSlotsV2_BAUGD S).adjust 2 (C.slot 2).map (C.stage 2 p) := rfl
 
 include C in
 /-- The three slot cutoffs take values in `[0, 1]` (the chain's binding fields). -/
@@ -210,8 +224,9 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
 theorem stage_smooth_BAUGD :
     ∀ k : Fin 4, ContMDiff W.model
       𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞ (C.toChain.stage k) := by
-  obtain ⟨hΛ, hΔ, hμ, hτ, hΔΛ, hV, hβ1, hb, he, -⟩ := C.std
-  exact C.toChain.stage_smooth_V2_BAUGD hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he
+  exact C.toChain.stage_smooth_V2_BAUGD C.std.1 C.std.2.1 C.std.2.2.1 C.std.2.2.2.1
+    C.std.2.2.2.2.1 C.std.2.2.2.2.2.1 C.std.2.2.2.2.2.2.1 C.std.2.2.2.2.2.2.2.1
+    C.std.2.2.2.2.2.2.2.2.1
 
 /-- **A3b** strict cumulative value errors in the ORIGINAL metric. -/
 theorem stage_error_lt_BAUGD :
@@ -228,8 +243,9 @@ theorem small_marker_zero_BAUGD :
     ∀ (k : Fin 3) (q : W.pieceInterior ⊤) (m : S.MarkerIdx_BAUGC),
       S.rho (S.markerCentre_BAUGC m) < S.rho q / 16 →
       S.markerCLM_BAUGC m (C.toChain.stage k.succ q.val) = 0 := by
-  obtain ⟨hΛ, -, -, -, -, hV, hβ1, hb, -, hΔ1, hLΛ, -⟩ := C.std
-  exact fun k q m hm => (C.toChain.markers_V2_BAUGD hΛ hΔ1 hLΛ hV hβ1 hb).1 k q.val m hm
+  exact fun k q m hm => (C.toChain.markers_V2_BAUGD C.std.1 C.std.2.2.2.2.2.2.2.2.2.1
+    C.std.2.2.2.2.2.2.2.2.2.2.1 C.std.2.2.2.2.2.1 C.std.2.2.2.2.2.2.1
+    C.std.2.2.2.2.2.2.2.1).1 k q.val m hm
 
 /-- **A3d (AM0)** at every prefix. -/
 theorem prefix_am0_BAUGD :
@@ -238,11 +254,12 @@ theorem prefix_am0_BAUGD :
       |blockMarkerCLM (V := fun _ : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count => ℝ²)
           (Sum.inl (S.markerTag_BAUGC m)) (C.toChain.stage k p.val)| ≤
         S.rho (S.markerCentre_BAUGC m) / 32 := by
-  obtain ⟨hΛ, -, -, -, -, hV, hβ1, hb, -, hΔ1, hLΛ, -⟩ := C.std
   intro k m p hp
   have hζ : S.markerCutoffW_BAUGD m p.val = 0 := by
     rw [S.markerCutoffW_val_BAUGD]; exact hp
-  exact (C.toChain.markers_V2_BAUGD hΛ hΔ1 hLΛ hV hβ1 hb).2.1 k m p.val hζ
+  exact (C.toChain.markers_V2_BAUGD C.std.1 C.std.2.2.2.2.2.2.2.2.2.1
+    C.std.2.2.2.2.2.2.2.2.2.2.1 C.std.2.2.2.2.2.1 C.std.2.2.2.2.2.2.1
+    C.std.2.2.2.2.2.2.2.1).2.1 k m p.val hζ
 
 /-- **A3e (AM0)** on the segment `[F_∂ p, E p]`. -/
 theorem segment_am0_BAUGD :
@@ -251,11 +268,12 @@ theorem segment_am0_BAUGD :
       ∀ z ∈ segment ℝ (S.boundaryOriginalMap p.val) (C.toChain.E p.val),
       |blockMarkerCLM (V := fun _ : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count => ℝ²)
           (Sum.inl (S.markerTag_BAUGC m)) z| ≤ S.rho (S.markerCentre_BAUGC m) / 32 := by
-  obtain ⟨hΛ, -, -, -, -, hV, hβ1, hb, -, hΔ1, hLΛ, -⟩ := C.std
   intro m p hp
   have hζ : S.markerCutoffW_BAUGD m p.val = 0 := by
     rw [S.markerCutoffW_val_BAUGD]; exact hp
-  exact (C.toChain.markers_V2_BAUGD hΛ hΔ1 hLΛ hV hβ1 hb).2.2 m p.val hζ
+  exact (C.toChain.markers_V2_BAUGD C.std.1 C.std.2.2.2.2.2.2.2.2.2.1
+    C.std.2.2.2.2.2.2.2.2.2.2.1 C.std.2.2.2.2.2.1 C.std.2.2.2.2.2.2.1
+    C.std.2.2.2.2.2.2.2.1).2.2 m p.val hζ
 
 /-- **A3f** the scale exit with the `c₀` budget: `s = ℓ_ρ(g₁)`, `|s − ρ| < c₀ρ`, `s > 0`. -/
 theorem scale_pos_BAUGD :

@@ -20,7 +20,7 @@ theorem loopBallDefining_raw {z : loopCircleBase}
   obtain ⟨x,hx⟩ := hp
   have hs : x.val ∈ loopActualBallChart.source := by
     rw [loopActualBallChart_source, Metric.mem_ball, dist_zero_right]
-    linarith [x.property]
+    exact lt_of_le_of_lt x.property (by norm_num)
   have he : loopActualBallChart x.val = loopCircleSection z :=
     (loopActualBallChart_ball x).trans hx
   have ht : loopCircleSection z ∈ loopActualBallChart.target :=
@@ -28,8 +28,8 @@ theorem loopBallDefining_raw {z : loopCircleBase}
   rw [loopBallDefining_target ht]
   have hi := loopActualBallChart.left_inv hs
   change loopActualBallChart.symm (loopActualBallChart x.val) = x.val at hi
-  rw [← he,hi,loopBallProfile_small (by linarith [x.property])]
-  linarith [x.property]
+  rw [← he,hi,loopBallProfile_small (le_trans x.property (by norm_num))]
+  exact mul_nonneg (by norm_num) (sub_nonneg.mpr x.property)
 
 theorem loopHandleDefining_raw {z : loopCircleBase}
     (hp : loopCircleSection z ∈ Set.range
@@ -40,9 +40,9 @@ theorem loopHandleDefining_raw {z : loopCircleBase}
   have hs : q ∈ loopActualHandleChart.source := by
     rw [loopActualHandleChart_source]
     change ‖y.1.val‖ < 13/10 ∧ -1/4 < y.2.val ∧ y.2.val < 5/4
-    constructor
-    · linarith [y.1.property]
-    · constructor <;> linarith [y.2.property.1,y.2.property.2]
+    exact ⟨lt_of_le_of_lt y.1.property (by norm_num),
+      lt_of_lt_of_le (by norm_num) y.2.property.1,
+      lt_of_le_of_lt y.2.property.2 (by norm_num)⟩
   have he : loopActualHandleChart q = loopCircleSection z :=
     (loopActualHandleChart_handle y).trans hy
   have ht : loopCircleSection z ∈ loopActualHandleChart.target :=
@@ -52,8 +52,8 @@ theorem loopHandleDefining_raw {z : loopCircleBase}
   change loopActualHandleChart.symm (loopActualHandleChart q) = q at hi
   rw [← he,hi]
   change 0 ≤ loopHandleProfile ‖y.1.val‖ y.2.val
-  rw [loopHandleProfile_middle (by linarith [y.1.property])
-    ⟨by linarith [y.2.property.1],by linarith [y.2.property.2]⟩]
-  linarith [y.1.property]
+  rw [loopHandleProfile_middle (le_trans y.1.property (by norm_num))
+    ⟨le_trans (by norm_num) y.2.property.1,le_trans y.2.property.2 (by norm_num)⟩]
+  exact mul_nonneg (by norm_num) (sub_nonneg.mpr y.1.property)
 
 end GC.GraphManifold.Assembly

@@ -24,13 +24,16 @@ theorem IsCombinatorialManifoldWithBoundary.isPLBallPair_trimmedArcCellUnion_of_
     IsPLBallPair 2 1 (trimmedArcCellUnion K v (2 * n - 1))
       (trimmedArcCellUnion K v (2 * n - 1) ∩ (arcComplexIn K v n).space) := by
   obtain ⟨p₁, p₂, z, y₁, y₂, L₁, L₂, L₀, L, hfin₁, hfin₂, hfin₀, hL₁, hL₂, hL₀,
-    hS₁, hS₂, hS₀, hD₁, hD₂, hy₁, hy₁D, hy₂, hy₂D, hmeet, hI₁, hI₂, hI₀,
-    hpair₁, hpair₂, hpair₀, hpair, hfin, hL, hS, hcone, harc, hy₁L, hy₂L, hL₂sub⟩ :=
+    hS₁, hS₂, hS₀, hD₁, hD₂, hy₁, hy₁D, hy₂, hy₂D, hmeet, _, _, _,
+    hpair₁, _, _, _, hfin, hL, hS, hcone, harc, hy₁L, hy₂L, hL₂sub⟩ :=
     exists_cutModel_data (E := E) hn
+  have hn1 : 1 ≤ n := Nat.succ_le_of_lt hnpos
+  have h2n : 1 < 2 * n := Nat.lt_of_lt_of_le (by decide : 1 < 2) (Nat.mul_le_mul_left 2 hn1)
   obtain ⟨Φ, hΦ, hΦarc, hΦD, hΦz, hΦy⟩ :=
     exists_normalized_trimmedArcCellUnion_of_cutModel hK hvert hedge hinj hinterior hnpos hn
       hfin₁ hfin₂ hfin₀ hfin hL₁ hL₂ hL₀ hL hS₁ hS₂ hS₀ hS hD₁ hD₂ hy₁ hy₁D hy₂ hy₂D
-      hmeet hcone harc hy₁L hy₂L hL₂sub (k := 2 * n - 1) (by omega) (by omega)
+      hmeet hcone harc hy₁L hy₂L hL₂sub (k := 2 * n - 1)
+      (Nat.le_sub_one_of_lt h2n) (le_of_eq (Nat.sub_add_cancel (le_of_lt h2n)))
   have hsub : trimmedArcCellUnion K v (2 * n - 1) ∩ (arcComplexIn K v n).space ⊆
       trimmedArcCellUnion K v (2 * n - 1) := inter_subset_left
   have hinv := (hΦ.bijOn.invOn_invFunOn.1.mono hsub).image_image

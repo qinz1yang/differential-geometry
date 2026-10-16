@@ -40,9 +40,13 @@ theorem exists_cap_filling_at_crossed_cut_neck_tolerance :
     ha hcross hlevel W R hW hconn hR hfront hdis
   obtain ⟨_, _, _, A, _, _, _, _, _, _, _, _, _, _, hcapture, ⟨core⟩, _, _, _⟩ :=
     hstep eps heps M D S epsc C1 C2 t x p witness hchart cap depth htag nk u v a ha hcross
+  have hlevel4 : |level| ≤ 4 := hlevel.trans (by norm_num)
+  have hinside : range (fun z : Sphere 2 => nk.map (z, level)) ⊆
+      interior (cap.core.carrier ∪ A '' (univ ×ˢ Icc (0 : ℝ) 1)) := by
+    rintro z ⟨q, rfl⟩
+    exact hcapture ⟨(q, level), ⟨mem_univ _, abs_le.mp hlevel⟩, rfl⟩
   obtain ⟨K, hK, hKr, hKf, _, hcases⟩ :=
-    nk.exists_cap_filling_or_containment_of_sphere_subset (hlevel.trans (by norm_num)) core
-      (by rintro z ⟨q, rfl⟩; exact hcapture ⟨(q, level), ⟨mem_univ _, abs_le.mp hlevel⟩, rfl⟩)
+    nk.exists_cap_filling_or_containment_of_sphere_subset hlevel4 core hinside
       hW hconn hR hfront hdis
   exact ⟨K, hK, hKr, hKf, hcases⟩
 

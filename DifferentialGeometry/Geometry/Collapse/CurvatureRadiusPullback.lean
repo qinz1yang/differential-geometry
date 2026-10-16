@@ -112,9 +112,9 @@ theorem exists_pos_curvatureRadius_close_of_raw_pullback_derivatives
   have hκroot : 0 < Real.sqrt κ := Real.sqrt_pos.mpr hκ
   have hR : 0 < 1 / Real.sqrt κ := one_div_pos.mpr hκroot
   have hbuffer : (3 / 2 : ℝ) * (1 / Real.sqrt κ) < 2 / Real.sqrt κ := by
-    have heq : 2 / Real.sqrt κ = 2 * (1 / Real.sqrt κ) := by ring
-    rw [heq]
-    nlinarith
+    have hpos : 0 < (1 : ℝ) / Real.sqrt κ := one_div_pos.mpr (Real.sqrt_pos.mpr hκ)
+    rw [show (2 : ℝ) / Real.sqrt κ = 2 * (1 / Real.sqrt κ) by ring]
+    exact mul_lt_mul_of_pos_right (by norm_num) hpos
   have hpball : p ∈ riemannianClosedBallOf G p (2 / Real.sqrt κ) := by
     change riemannianEDistOf G p p ≤ ENNReal.ofReal (2 / Real.sqrt κ)
     rw [riemannianEDistOf_self]
@@ -123,20 +123,23 @@ theorem exists_pos_curvatureRadius_close_of_raw_pullback_derivatives
   let K : Set U := {x | (x : M) ∈ riemannianClosedBallOf G p (2 / Real.sqrt κ)}
   let hΦ := isLocalDiffeomorph_restrict_open (I := I) (J := J) U
     (fun y => Φ.isLocalDiffeomorphAt I J ∞ (hU y.property))
-  have hzero (x : M) (hx : x ∈ riemannianClosedBallOf G p (2 / Real.sqrt κ)) :
-      tensor0SFiberNorm G x 2
-        (((continuousMultilinearCurryFin1 ℝ (TangentSpace I x) ℝ).symm.toContinuousLinearMap.comp
-          (c • localPullInner h (Φ : M → N) x - G.inner x)).uncurryLeft) ≤ 1 / 2 :=
+  have hzero (x : M) (hx : x ∈ riemannianClosedBallOf G p (2 / Real.sqrt κ)) :=
     (hsmall x hx 0 (by omega)).trans (min_le_right _ _)
   have hcapture0 := PartialDiffeomorph.riemannianBall_subset_image_of_metric_lower G
     (scaleMetric c hc h) Φ p (by norm_num : (0 : ℝ) < 3 / 2) hbuffer hcpt hsource
     (fun x hx v => by
       have hb := (scaled_pullback_inner_bounds_of_tensor0SFiberNorm_le G h
         (Φ : M → N) c hc x (hzero x hx) v).1
-      have hg := metric_inner_self_nonneg G x v
       have hh := metric_inner_self_nonneg (scaleMetric c hc h) (Φ x)
         (mfderiv I J (Φ : M → N) x v)
-      nlinarith)
+      calc
+        G.inner x v v = 2 * ((1 - 1 / 2 : ℝ) * G.inner x v v) := by ring
+        _ ≤ 2 * (scaleMetric c hc h).inner (Φ x) (mfderiv I J (Φ : M → N) x v)
+              (mfderiv I J (Φ : M → N) x v) :=
+            mul_le_mul_of_nonneg_left hb (by norm_num)
+        _ ≤ (3 / 2 : ℝ) ^ 2 * (scaleMetric c hc h).inner (Φ x) (mfderiv I J (Φ : M → N) x v)
+              (mfderiv I J (Φ : M → N) x v) :=
+            mul_le_mul_of_nonneg_right (by norm_num) hh)
   have hcapture : riemannianBallOf (scaleMetric c hc h) (Φ pU) (1 / Real.sqrt κ) ⊆
       (fun x : U => Φ x) '' K := by
     intro y hy

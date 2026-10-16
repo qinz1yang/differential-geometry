@@ -40,26 +40,21 @@ theorem isotropic_of_relativeTransitionTube (B B' : BallMarking M I)
 
 theorem relativeTransitionTube_refl_of_subsingleton (B : BallMarking M I) [Subsingleton I] :
     B.RelativeTransitionTube B := by
-  refine ⟨?_, fun i => (B.ball i).chart.source, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro i x hx
-    exact (B.ball i).chart.map_source ((B.ball i).closedBall_subset_source hx)
-  · exact fun i => (B.ball i).chart.open_source
-  · exact fun _ => subset_rfl
-  · intro i x hx
-    exact (B.ball i).chart.map_target ((B.ball i).chart.map_source
-      ((B.ball i).closedBall_subset_source hx))
-  · exact fun i => (B.ball i).closedBall_subset_source
-  · intro i t ht
-    have h0 : (0 : E3) ∈ (B.ball i).chart.source :=
-      (B.ball i).closedBall_subset_source (Metric.mem_closedBall_self (by norm_num))
-    have hsymm : (B.ball i).chart.symm ((B.ball i).chart (0 : E3)) = (0 : E3) :=
-      (B.ball i).chart.toPartialEquiv.left_inv' h0
-    rw [hsymm]
-    simpa using h0
-  · intro i j hij
-    exact absurd (Subsingleton.elim i j) hij
-  · intro i j hij
-    exact absurd (Subsingleton.elim i j) hij
+  exact ⟨fun i x hx => (B.ball i).chart.map_source ((B.ball i).closedBall_subset_source hx),
+    fun i => (B.ball i).chart.source,
+    fun i => (B.ball i).chart.open_source,
+    fun _ => subset_rfl,
+    fun i x hx => (B.ball i).chart.map_target ((B.ball i).chart.map_source
+      ((B.ball i).closedBall_subset_source hx)),
+    fun i => (B.ball i).closedBall_subset_source,
+    fun i t ht => by
+      have h0 : (0 : E3) ∈ (B.ball i).chart.source :=
+        (B.ball i).closedBall_subset_source (Metric.mem_closedBall_self (by norm_num))
+      have hsymm : (B.ball i).chart.symm ((B.ball i).chart (0 : E3)) = (0 : E3) :=
+        (B.ball i).chart.toPartialEquiv.left_inv' h0
+      simpa only [hsymm, smul_zero, add_zero] using h0,
+    fun i j hij => absurd (Subsingleton.elim i j) hij,
+    fun i j hij => absurd (Subsingleton.elim i j) hij⟩
 
 end BallMarking
 

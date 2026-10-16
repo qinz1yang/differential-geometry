@@ -56,14 +56,13 @@ theorem integralPathLoopChainMap_boundary (x : X) [PathConnectedSpace X] :
     ((integralSingularChains X).d 1 0).hom.comp (integralPathLoopChainMap x) = 0 := by
   apply (integralSingularChainBasis 1 X).ext
   intro σ
-  rw [LinearMap.comp_apply, integralSingularChainBasis_apply, integralPathLoopChainMap_simplex,
-    integralPathChain_cycle, LinearMap.zero_apply]
+  rw [LinearMap.comp_apply, integralSingularChainBasis_apply, integralPathLoopChainMap_simplex]
+  exact integralPathChain_cycle _
 
 private def integralPathLoopCycleLinearMap (x : X) [PathConnectedSpace X] :
     (integralSingularChains X).X 1 →ₗ[ℤ] integralSingularCycles 0 X :=
-  (integralPathLoopChainMap x).codRestrict (integralSingularCycles 0 X) fun z => by
-    have h := LinearMap.congr_fun (integralPathLoopChainMap_boundary (X := X) x) z
-    rwa [LinearMap.comp_apply, LinearMap.zero_apply] at h
+  (integralPathLoopChainMap x).codRestrict (integralSingularCycles 0 X) fun z =>
+    LinearMap.congr_fun (integralPathLoopChainMap_boundary (X := X) x) z
 
 private def integralPathLoopCycleMap (x : X) [PathConnectedSpace X] :
     (integralSingularChains X).X 1 →ₗ[ℤ] integralSingularHomology 1 X :=
@@ -90,9 +89,8 @@ private theorem integralPathLoopClassMap_eq (x : X) [PathConnectedSpace X] :
     change (integralPathLoopChainMap x) ((integralSingularChainBasis 1 X) σ) =
       integralPathChain (pathLoopOfSimplex x σ)
     rw [integralSingularChainBasis_apply, integralPathLoopChainMap_simplex]
-  rw [integralPathLoopClassMap, Basis.constr_basis, integralPathLoopCycleMap]
-  rw [LinearMap.comp_apply, hcycle]
-  rw [integralSingularCycleClassLinearMap_apply]
+  rw [integralPathLoopClassMap, Basis.constr_basis, integralPathLoopCycleMap, LinearMap.comp_apply,
+    hcycle, integralSingularCycleClassLinearMap_apply]
   rfl
 
 private theorem integralPathLoopClassMap_mem_span (x : X) [PathConnectedSpace X]
@@ -106,19 +104,16 @@ private theorem integralPathLoopClassMap_mem_span (x : X) [PathConnectedSpace X]
     rintro y ⟨σ, rfl⟩
     exact Submodule.subset_span ⟨pathLoopOfSimplex x σ, by
       rw [integralPathLoopClassMap, Basis.constr_basis]⟩
-  have hz : z ∈ Submodule.span ℤ (Set.range (integralSingularChainBasis 1 X)) := by
-    rw [Basis.span_eq]
-    exact Submodule.mem_top
-  exact hle hz
+  exact hle (by rw [Basis.span_eq]; exact Submodule.mem_top)
 
 theorem hurewiczOneLoopGeneration_of_hurewiczOneVertexPairing (x : X) [PathConnectedSpace X]
     (h : HurewiczOneVertexPairing x) : HurewiczOneLoopGeneration x := by
   intro y
   obtain ⟨z, rfl⟩ := integralSingularCycleClass_surjective 0 X y
   rw [integralSingularCycleClass_eq_of_sub_mem_range (X := X) 0 z
-    (integralPathLoopCycleLinearMap x z) (h z)]
-  rw [← integralPathLoopCycleMap_apply x (z : (integralSingularChains X).X 1)]
-  rw [← integralPathLoopClassMap_eq x]
+    (integralPathLoopCycleLinearMap x z) (h z),
+    ← integralPathLoopCycleMap_apply x (z : (integralSingularChains X).X 1),
+    ← integralPathLoopClassMap_eq x]
   exact integralPathLoopClassMap_mem_span x z
 
 def tensorRationalAdditiveEquivOfMulEquiv {G H : Type u} [CommGroup G] [CommGroup H] (e : G ≃* H) :
@@ -135,8 +130,7 @@ theorem tensorRational_abelianizationFundamentalGroup_equiv_of_hurewiczOne (x : 
     Nonempty (ℚ ⊗[ℤ] Additive (Abelianization (FundamentalGroup X x)) ≃ₗ[ℚ]
       ℚ ⊗[ℤ] integralSingularHomology 1 X) := by
   obtain ⟨e⟩ := abelianizationHomotopyGroupOne_equiv_of_hurewiczOne x c hmul hsurj hker
-  have e' : Abelianization (FundamentalGroup X x) ≃*
-      Multiplicative (integralSingularHomology 1 X) :=
+  have e' :=
     (MulEquiv.abelianizationCongr
       (HomotopyGroup.pi1MulEquivFundamentalGroup (X := X) (x := x)).symm).trans e
   exact ⟨(tensorRationalAdditiveEquivOfMulEquiv e').trans

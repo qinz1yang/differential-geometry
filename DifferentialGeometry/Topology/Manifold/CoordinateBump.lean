@@ -33,19 +33,17 @@ theorem exists_coordinate_bump (φ : OpenPartialHomeomorph M E)
   have htsupp : tsupport χ ⊆ φ.symm '' closedBall a R := by
     rw [tsupport, hsupp]
     exact closure_minimal (image_mono ball_subset_closedBall) hcompact.isClosed
-  have hnonneg (x : M) : 0 ≤ χ x := by
-    exact indicator_nonneg (fun y _ => f.nonneg) x
+  have hnonneg (x : M) : 0 ≤ χ x :=
+    indicator_nonneg (fun y _ => f.nonneg) x
   refine ⟨χ, ?_, hnonneg, hsupp, ?_, htsupp, hcompact, hsource⟩
-  · apply contMDiff_of_tsupport
-    intro x hx
+  · refine contMDiff_of_tsupport fun x hx => ?_
     have hxs := hsource (htsupp hx)
+    have hmem : φ.source ∈ 𝓝 x := φ.open_source.mem_nhds hxs
     have heq : χ =ᶠ[𝓝 x] f ∘ φ :=
-      (show EqOn χ (f ∘ φ) φ.source from eqOn_indicator).eventuallyEq_of_mem
-        (φ.open_source.mem_nhds hxs)
-    apply ContMDiffAt.congr_of_eventuallyEq _ heq
-    exact f.contDiffAt.contMDiffAt.comp x
-      ((hφ x hxs).contMDiffAt (φ.open_source.mem_nhds hxs))
+      (show EqOn χ (f ∘ φ) φ.source from eqOn_indicator).eventuallyEq_of_mem hmem
+    exact ContMDiffAt.congr_of_eventuallyEq
+      (f.contDiffAt.contMDiffAt.comp x ((hφ x hxs).contMDiffAt hmem)) heq
   · intro x hx
-    exact (hnonneg x).lt_of_ne' (by simpa only [← hsupp, mem_support] using hx)
+    exact (hnonneg x).lt_of_ne' (mem_support.mp (by rwa [← hsupp] at hx))
 
 end DifferentialGeometry.Topology.Manifold

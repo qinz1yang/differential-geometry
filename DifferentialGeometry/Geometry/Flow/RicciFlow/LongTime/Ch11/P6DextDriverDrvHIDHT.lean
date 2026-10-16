@@ -283,15 +283,29 @@ theorem hDrvJ_of_drvRes2_DT_DHT {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ n : ℕ, n + 2 ≤ (qK n).modelOrder) ∧
           ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T := by
-  obtain ⟨Phi, hPhi, hP⟩ := hpinch_of_initial_P6HP.{u} (A := (1 : ℝ)) one_pos
+  obtain ⟨Phi, hPPair⟩ := hpinch_of_initial_P6HP.{u} (A := (1 : ℝ)) one_pos
+  have hPhi := hPPair.1
+  have hP := hPPair.2
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, hscaleK,
-    hbirthA, ⟨hfin, G, hG⟩, θ₀, hθ₀, hsepρ⟩ :=
+  obtain ⟨qK, T₀K, recK, hconj⟩ :=
     hres A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
       hball hdistσ hev hlt
+  have hsep := hconj.1
+  have hT₀K := hconj.2.1
+  have hcanK := hconj.2.2.1
+  have hacc := hconj.2.2.2.1
+  have hrad := hconj.2.2.2.2.1
+  have hord := hconj.2.2.2.2.2.1
+  obtain ⟨Cst, hconj2⟩ := hconj.2.2.2.2.2.2
+  have hsurv := hconj2.1
+  have hext := hconj2.2.1
+  have hscaleK := hconj2.2.2.1
+  have hbirthA := hconj2.2.2.2.1
+  obtain ⟨hfin, G, hG⟩ := hconj2.2.2.2.2.1
+  obtain ⟨θ₀, hθ₀, hsepρ⟩ := hconj2.2.2.2.2.2
   -- Q 统一（§0.4）：hslabK / hderF 截断于 Tn，由 TDS 先验在原尺度天花板 Tno = c·Tn 处付
   obtain ⟨hslab0, hderF0⟩ := GC.LongTime.Ch11.hkernelDtT_of_supply_P6KT hder le_rfl hanti
     q.neckRadius_pos ind c hc (fun n => (q.neckRadius (c n * (Tn n : ℝ)) ^ 2)⁻¹)
@@ -361,8 +375,10 @@ theorem hDrvJ_of_drvRes2_DT_DHT {P : OrientedThreeStage.{u}} {g : P.Metric}
     obtain ⟨N, hN⟩ := exists_nat_ge Tf
     filter_upwards [eventually_ge_atTop N] with k hkN
     have h1' : (N : ℝ) ≤ k := by exact_mod_cast hkN
-    exact (ObservedHistory.freshK_prep_J11S hanti (Ho k) (Tno k) (pTo k) (hr k) hA0
-      (by linarith only [hN, h1', hk k]) (h2r k) (hvolo k) (hR1 k) (hRρ k)).1
+    have hle : Tf ≤ (Tno k : ℝ) := by linarith only [hN, h1', hk k]
+    have hTnv : (Tn k : ℝ) = (Tno k : ℝ) / c k := rfl
+    rw [hTnv]
+    exact div_le_div_of_nonneg_right hle (hc k).le
   -- 同一个 Phi：HI、pinching（event / final）
   have ha₀K : ∀ n, 0 < a₀ / c n := fun n => div_pos ha₀ (hc n)
   have hHIK : ∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ / c n) x ∧
@@ -602,12 +618,11 @@ theorem hDext_of_drvRes2_DT_DHT {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  obtain ⟨-, -, -, -, -, -, -, -, -, h⟩ := hDrvJ_of_drvRes2_DT_DHT hε hεX hεN hεle hC2 hanti hder
+  exact (hDrvJ_of_drvRes2_DT_DHT hε hεX hεN hεle hC2 hanti hder
     hfresh records hfine ha₀ hHI0 hT₀δ hres A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT
     hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
-      hball hdistσ hev hlt
-  exact h
+      hball hdistσ hev hlt).choose_spec.choose_spec.choose_spec.2.2.2.2.2.2
 
 /-- consumer（`_DT_DHT`）：`hDext_of_drvRes2_DT_DHT` 的结论与 `hDext_of_drvRes_DT` 逐字同型。 -/
 example {P : OrientedThreeStage.{u}} {g : P.Metric}

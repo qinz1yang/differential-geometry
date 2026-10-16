@@ -84,8 +84,11 @@ theorem bsa02_volume_cross {Θ : Type*} [MeasurableSpace Θ] (ν : Measure Θ) (
       (∫⁻ s in Ioc 0 a, ENNReal.ofReal ((A θ).indicator (J θ) s)) *
         ∫⁻ s in Ioc 0 b, ENNReal.ofReal (m s) := by
     intro θ
-    refine setLIntegral_Ioc_mul_setLIntegral_Ioc_le (hmeas θ).ennreal_ofReal.aemeasurable
-      hmmeas.ennreal_ofReal.aemeasurable (fun a' b' ha' hab' hb' => ?_) hab
+    refine setLIntegral_Ioc_mul_setLIntegral_Ioc_le (μ := volume) (l := 0) (s := a) (R := b)
+      (f := fun u => ENNReal.ofReal ((A θ).indicator (J θ) u))
+      (g := fun u => ENNReal.ofReal (m u))
+      (hmeas θ).ennreal_ofReal.aemeasurable hmmeas.ennreal_ofReal.aemeasurable
+      (fun a' b' ha' hab' hb' => ?_) hab
     exact bsa02_stopped_cross (hJ θ) hm (hdown θ) (hratio θ) ha' hab' (hb'.trans_lt hb)
   have hfin : (∫⁻ s in Ioc 0 b, ENNReal.ofReal (m s)) ≠ ⊤ :=
     (hmint b ⟨ha.trans_le hab, hb⟩).lintegral_lt_top.ne
@@ -118,13 +121,14 @@ theorem bsa02_volume_cross_endpoint {Θ : Type*} [MeasurableSpace Θ] (ν : Meas
   refine iSup_le fun hb => ?_
   rcases le_total a b with hab | hba
   · exact (bsa02_volume_cross ν J A m vol hJ hm hdown hratio hmeas hmmeas hmint hpolar ha hab
-      hb.2).trans (by gcongr; exact hb.2.le)
+      hb.2).trans (mul_le_mul' le_rfl (lintegral_mono_set (Ioc_subset_Ioc le_rfl hb.2.le)))
   · have hvol : vol b ≤ vol a := by
       rw [hpolar b hb, hpolar a ⟨ha, haL⟩]
       exact lintegral_mono fun θ => lintegral_mono_set (Ioc_subset_Ioc le_rfl hba)
     calc vol b * ∫⁻ s in Ioc 0 a, ENNReal.ofReal (m s) ≤
-        vol a * ∫⁻ s in Ioc 0 a, ENNReal.ofReal (m s) := by gcongr
-      _ ≤ vol a * ∫⁻ s in Ioc 0 L, ENNReal.ofReal (m s) := by gcongr
+        vol a * ∫⁻ s in Ioc 0 a, ENNReal.ofReal (m s) := mul_le_mul' hvol le_rfl
+      _ ≤ vol a * ∫⁻ s in Ioc 0 L, ENNReal.ofReal (m s) :=
+        mul_le_mul' le_rfl (lintegral_mono_set (Ioc_subset_Ioc le_rfl haL.le))
 
 /-- BSA02, ratio form (BSA02.a) for finite volumes: `vol b / V(b) ≤ vol a / V(a)`. -/
 theorem bsa02_volume_ratio {Θ : Type*} [MeasurableSpace Θ] (ν : Measure Θ) (J : Θ → ℝ → ℝ)
@@ -159,7 +163,7 @@ theorem bsa02_volume_ratio {Θ : Type*} [MeasurableSpace Θ] (ν : Measure Θ) (
 
 /-- The model area `modelArea (−κ²) 3 = 4π s_κ²` is positive on `(0, ∞)`. -/
 theorem bsa02_modelArea_pos (κ : ℝ) {t : ℝ} (ht : 0 < t) : 0 < modelArea (-(κ ^ 2)) 3 t :=
-  modelArea_pos (by norm_num) ⟨ht, fun h => absurd h (not_lt.mpr (neg_nonpos.mpr (sq_nonneg κ)))⟩
+  modelArea_pos (by decide) ⟨ht, fun h => absurd h (not_lt.mpr (neg_nonpos.mpr (sq_nonneg κ)))⟩
 
 /-- `∫_{(0,t]} modelArea (−κ²) 3 = V_κ(t)` as an extended real. -/
 theorem bsa02_lintegral_modelArea (κ : ℝ) {t : ℝ} (ht : 0 ≤ t) :

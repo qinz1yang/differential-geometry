@@ -228,14 +228,14 @@ theorem exists_hctrl_lateHI_final_noJ10_KFP
     htl htK hanchor0 Hs ts ys R rfl HEq.rfl hys hRn 1 one_pos
   -- 2. survival：J10CORE 核（无 J10），`Cball := Q`、`Q_b := max (max Q Cg) 1`
   have hQb1 : (1 : ℝ) ≤ max (max Q Cg) 1 := le_max_right _ _
-  have hC0 : (0 : ℝ) ≤ 2 * (CtG : ℝ) * max (max Q Cg) 1 := by
-    have := CtG.coe_nonneg
-    positivity
-  have hT : 0 < 1 / (2 * (CtG : ℝ) * max (max Q Cg) 1 + 1) := by positivity
+  have hC0 : (0 : ℝ) ≤ 2 * (CtG : ℝ) * max (max Q Cg) 1 :=
+    mul_nonneg (mul_nonneg zero_le_two CtG.coe_nonneg) (le_trans zero_le_one hQb1)
+  have hT : 0 < 1 / (2 * (CtG : ℝ) * max (max Q Cg) 1 + 1) :=
+    one_div_pos.2 (add_pos_of_nonneg_of_pos hC0 zero_lt_one)
   have hstep : 2 * (CtG : ℝ) * max (max Q Cg) 1 *
       (1 / (2 * (CtG : ℝ) * max (max Q Cg) 1 + 1)) ≤ 1 := by
-    rw [mul_one_div, div_le_one (by linarith)]
-    linarith
+    rw [mul_one_div, div_le_one (lt_of_le_of_lt hC0 (lt_add_one _))]
+    exact le_add_of_nonneg_right zero_le_one
   obtain ⟨K₀, hK₀, hev⟩ := RetainedCoreHistory.hsurvive_noJ10_P6JC (Cball := Q)
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
@@ -245,18 +245,18 @@ theorem exists_hctrl_lateHI_final_noJ10_KFP
     hcan hδF hqcan hpar hscale hbirthA hθcap hpinch hslab htl htK hderG hnot hT₀ hRt Hs ts ys R
     rfl HEq.rfl hys hRn hRlim hQb1 (hceilQ Q hQ) 1 _ one_pos hT hstep
   -- 3. 受控球半径（final 搬回 K：`isParabolicallyRmControlledBall_final_P6M`）
-  have hm : 0 < min 1 (min (1 / (2 * (CtG : ℝ) * max (max Q Cg) 1 + 1)) (1 / (K₀ + 1))) := by
-    have : 0 < 1 / (K₀ + 1) := by positivity
-    exact lt_min one_pos (lt_min hT this)
-  refine ⟨Real.sqrt (min 1 (min (1 / (2 * (CtG : ℝ) * max (max Q Cg) 1 + 1)) (1 / (K₀ + 1)))),
-    Real.sqrt_pos.2 hm, fun r hr hrm => ?_⟩
+  let m : ℝ := min 1 (min (1 / (2 * (CtG : ℝ) * max (max Q Cg) 1 + 1)) (1 / (K₀ + 1)))
+  have hm : 0 < m :=
+    lt_min one_pos (lt_min hT (one_div_pos.2 (add_pos_of_nonneg_of_pos hK₀ zero_lt_one)))
+  refine ⟨Real.sqrt m, Real.sqrt_pos.2 hm, fun r hr hrm => ?_⟩
   filter_upwards [hev, hball] with n hn hb
   have hRn0 : 0 < R n := hR n
   obtain ⟨h1, h2, h3⟩ := controlledBall_radius_arith_P6M2 hK₀ hRn0 hr hrm
   have htr := hn hb
+  have hr' : 0 < r / Real.sqrt (R n) := div_pos hr (Real.sqrt_pos.2 hRn0)
   have hE : (Hs n).isParabolicallyRmControlledBall (ts n) (ys n) (r / Real.sqrt (R n)) :=
     ((Hs n).isParabolicallyRmControlledBall_iff_isTracedRegion (ts n) (ys n) _).2
-      (htr.mono (by positivity) h1 (by positivity) h2 (by positivity) h3)
+      (htr.mono hr' h1 (pow_pos hr' 2) h2 (mul_nonneg hK₀ hRn0.le) h3)
   exact (K n).isParabolicallyRmControlledBall_final_P6M ((htl n).trans (htK n)) (htl n) (htK n)
     (ts n) (σ n) (hσ' n) (ys n) (y n) (hysK n) hE
 
@@ -1008,8 +1008,7 @@ theorem false_of_selection_finalSlab_lateHI_prefix_full_dec_KFP {η₁ : ℝ}
       ((htl n).trans (htK n)) le_rfl)
     (s := fun n => (K n).horizon) (y := yG) (fun n => (K n).prefixAt_time_last _)
     (fun n => (K n).final_initial ((htl n).trans (htK n))) htl htK Hs ts ys R rfl HEq.rfl hys hRn
-  have hscal : ∀ n, metricScalarAt ((K n).toHistory.stageMetric
-      ((K n).toHistory.activeStage (σ n)) (σ n)) (y n) = R n := fun n =>
+  have hscal := fun n =>
     (scalar_eq_final_P6JAH (K n) ((htl n).trans (htK n)) (htl n) (htK n) (ts n) (σ n) (hσ' n)
       (ys n) (y n) (hysK n)).symm.trans (hscalE n)
   obtain ⟨-, ψ', hψ', hev⟩ := hB' (fun m => (K (ψ m)).toHistory) (fun m => σ (ψ m))
@@ -1020,10 +1019,10 @@ theorem false_of_selection_finalSlab_lateHI_prefix_full_dec_KFP {η₁ : ℝ}
     (fun D T hD hT => hψ.tendsto_atTop.eventually (hpinchK D T hD hT)) (fun m => hqs (ψ m))
     (fun m => hqd (ψ m))
     (fun D T hD hT => by
-      obtain ⟨Kc, hKc, hev⟩ := hallK T hT (2 * D) (by positivity)
+      obtain ⟨Kc, hKc, hev⟩ := hallK T hT (2 * D) (mul_pos (show (0 : ℝ) < 2 from zero_lt_two) hD)
       exact Filter.eventually_map.mp (hwitC ψ hψ D T Kc hD hT hKc (Filter.eventually_map.mpr hev)))
     (fun D T hD hT => by
-      obtain ⟨Kc, hKc, hev⟩ := hallK T hT (2 * D) (by positivity)
+      obtain ⟨Kc, hKc, hev⟩ := hallK T hT (2 * D) (mul_pos (show (0 : ℝ) < 2 from zero_lt_two) hD)
       exact Filter.eventually_map.mp
         (hderivKC ψ hψ D T Kc hD hT hKc (Filter.eventually_map.mpr hev)))
   -- 4. AD-good

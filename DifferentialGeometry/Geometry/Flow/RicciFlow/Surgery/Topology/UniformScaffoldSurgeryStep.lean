@@ -122,7 +122,18 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distan
   have hpinch := pinchingThroughSurgery P₀ g₀
   have hstrong := strong_necks_of_cutoff_class P₀ g₀
   have hfine := fineCutNeckSupplyStrong_holds P₀ g₀
-  obtain ⟨ε₁, hε₁, hε₁', eta, εcone, heta, hεcone, hsupply⟩ := hfine
+  refine Exists.elim hfine (fun ε₁ hfine1 => ?_)
+  have hε₁ := hfine1.1
+  have hfine2 := hfine1.2
+  have hε₁' := hfine2.1
+  have hfine3 := hfine2.2
+  refine Exists.elim hfine3 (fun eta hfine4 => ?_)
+  refine Exists.elim hfine4 (fun εcone hfine5 => ?_)
+  have heta := hfine5.1
+  have hfine6 := hfine5.2
+  have hεcone := hfine6.1
+  have hsupply := hfine6.2
+  clear hfine hfine1 hfine2 hfine3 hfine4 hfine5 hfine6
   specialize hstrong ε₁ hε₁ hε₁'
   obtain ⟨εs, hεs, -, hstrong⟩ := hstrong
   specialize hF P₀ g₀ eta heta
@@ -135,7 +146,13 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distan
   clear hEpsilonData
   intro B εbar hB hεbar
   specialize hpinch B hB
-  obtain ⟨phi, δA, ρA, εA, hphi, hδA, hρA, hεA, hpinch⟩ := hpinch
+  refine Exists.elim hpinch (fun phi hpin1 => ?_)
+  refine Exists.elim hpin1 (fun δA hpin2 => ?_)
+  refine Exists.elim hpin2 (fun ρA hpin3 => ?_)
+  refine Exists.elim hpin3 (fun εA hpin4 => ?_)
+  clear hpinch hpin1 hpin2 hpin3
+  obtain ⟨hphi, hδA, hpin5⟩ := hpin4
+  obtain ⟨hρA, hεA, hpinch⟩ := hpin5
   intro Ctime
   obtain ⟨ε, hε, hεbarε, hεεF, hεcone', hεs'⟩ :
       ∃ ε : ℝ, 0 < ε ∧ ε ≤ εbar ∧ ε ≤ εF ∧ ε ≤ εcone ∧ ε ≤ εs :=
@@ -148,8 +165,18 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distan
     hδmax hρmax hεcap hDcap hκ ha₀
   specialize hstrong B ε hB hε hεs' C1 C2 C1s C2s qcan τmin Ctime Cgrad κ phi hC1 hC2
     hC1s hC2s hqcan hτ hκ hphi
-  obtain ⟨C1h, C2h, qh, δh, ρh, εh, Dh, mh, hC1h, hC2h, hqh, hδh, hρh, hεh, -, hstrong⟩ :=
-    hstrong
+  refine Exists.elim hstrong (fun C1h hstr1 => ?_)
+  refine Exists.elim hstr1 (fun C2h hstr2 => ?_)
+  refine Exists.elim hstr2 (fun qh hstr3 => ?_)
+  refine Exists.elim hstr3 (fun δh hstr4 => ?_)
+  refine Exists.elim hstr4 (fun ρh hstr5 => ?_)
+  refine Exists.elim hstr5 (fun εh hstr6 => ?_)
+  refine Exists.elim hstr6 (fun Dh hstr7 => ?_)
+  refine Exists.elim hstr7 (fun mh hstr8 => ?_)
+  clear hstrong hstr1 hstr2 hstr3 hstr4 hstr5 hstr6 hstr7
+  obtain ⟨hC1h, hC2h, hqh, hstr9⟩ := hstr8
+  obtain ⟨hδh, hρh, hεh, hstr10⟩ := hstr9
+  obtain ⟨_, hstrong⟩ := hstr10
   have hqh0 : 0 < qh := hqcan.trans_le hqh
   specialize hsupply κ C1h C2h qh a₀ Ctime Cgrad ε hκ hC1h hC2h hqh0 ha₀ hε hεcone'
   obtain ⟨r, hr⟩ : ∃ r : ℝ, StandardCap.transitionEnd + (1 / 1000 : ℝ)⁻¹ + 1 < r :=
@@ -263,9 +290,27 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distan
   obtain ⟨ρ, hρ, hρdata⟩ := hF
   have hρle := hρdata.1
   obtain ⟨P, hPdata⟩ := hρdata.2.2.2.2.2
-  obtain ⟨Qout, E, hOld, K', initialK, i, parameters,
-      n, δO, kO, NO, hδO, rot, hmark, side, hord, hδ1, Nrec, eO, hEventData⟩ :=
-    hPdata.2.2.2.2.2
+  refine Exists.elim hPdata.2.2.2.2.2 (fun Qout hfac1 => ?_)
+  refine Exists.elim hfac1 (fun E hfac2 => ?_)
+  refine Exists.elim hfac2 (fun hOld hfac3 => ?_)
+  refine Exists.elim hfac3 (fun K' hfac4 => ?_)
+  refine Exists.elim hfac4 (fun initialK hfac5 => ?_)
+  refine Exists.elim hfac5 (fun i hfac6 => ?_)
+  refine Exists.elim hfac6 (fun parameters hfac7 => ?_)
+  refine Exists.elim hfac7 (fun n hfac8 => ?_)
+  refine Exists.elim hfac8 (fun δO hfac9 => ?_)
+  refine Exists.elim hfac9 (fun kO hfac10 => ?_)
+  refine Exists.elim hfac10 (fun NO hfac11 => ?_)
+  refine Exists.elim hfac11 (fun hδO hfac12 => ?_)
+  refine Exists.elim hfac12 (fun rot hfac13 => ?_)
+  refine Exists.elim hfac13 (fun hmark hfac14 => ?_)
+  refine Exists.elim hfac14 (fun side hfac15 => ?_)
+  refine Exists.elim hfac15 (fun hord hfac16 => ?_)
+  refine Exists.elim hfac16 (fun hδ1 hfac17 => ?_)
+  refine Exists.elim hfac17 (fun Nrec hfac18 => ?_)
+  refine Exists.elim hfac18 (fun eO hEventData => ?_)
+  clear hfac1 hfac2 hfac3 hfac4 hfac5 hfac6 hfac7 hfac8 hfac9 hfac10 hfac11 hfac12
+    hfac13 hfac14 hfac15 hfac16 hfac17 hfac18
   have hEG := hEventData.2.1
   have hEL := hEventData.2.2.1
   have hbfr := hEventData.2.2.2.1
@@ -389,27 +434,33 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates :
                 ENNReal.ofReal ((Nat.card E.transition.trace.tubes.Index : ℝ) * v) ≤
               riemannianVolumeMeasure ThreeModel E.incoming.terminalRegularOpen
                 E.terminal.metric F := by
-  obtain ⟨_, _, fixed, recenterConstant, distanceProjectionfield2, distanceProjectionh3⟩ :=
+  obtain ⟨_, _, fixed, hsplit21⟩ :=
     exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distance_scalars.{u}
+  obtain ⟨recenterConstant, distanceProjectionfield2, distanceProjectionh3⟩ := hsplit21
   refine ⟨fixed, recenterConstant, distanceProjectionfield2.1, ?_⟩
   intro P₀ g₀ B εbar distanceProjectionx4 distanceProjectionx5 Ctime
-  obtain ⟨ε, distanceProjectionfield8, distanceProjectionfield9, distanceProjectionfield10,
-      distanceProjectionh11⟩ := @distanceProjectionh3 P₀ g₀ B εbar distanceProjectionx4
-    distanceProjectionx5 Ctime
+  obtain ⟨ε, distanceProjectionfield8, distanceProjectionfield9, hsplit22⟩ :=
+    @distanceProjectionh3 P₀ g₀ B εbar distanceProjectionx4 distanceProjectionx5 Ctime
+  obtain ⟨distanceProjectionfield10, distanceProjectionh11⟩ := hsplit22
   refine ⟨ε, distanceProjectionfield8, distanceProjectionfield9, distanceProjectionfield10, ?_⟩
   intro C1 C2 C1s C2s qcan τmin δmax ρmax εcap Dcap mcap Cgrad κ a₀ distanceProjectionx12
     distanceProjectionx13 distanceProjectionx14 distanceProjectionx15 distanceProjectionx16
     distanceProjectionx17 distanceProjectionx18 distanceProjectionx19 distanceProjectionx20
     distanceProjectionx21 distanceProjectionx22 distanceProjectionx23
-  obtain ⟨p₀, δbound, ρbound, v, distanceProjectionfield26, distanceProjectionfield27, distanceProjectionfield28,
-    distanceProjectionfield29, distanceProjectionfield30, distanceProjectionfield31,
-    distanceProjectionfield32, distanceProjectionfield33, distanceProjectionfield34,
-    distanceProjectionfield35, distanceProjectionfield36, distanceProjectionh37⟩ :=
-    @distanceProjectionh11 C1 C2 C1s C2s qcan τmin δmax ρmax εcap Dcap
+  refine Exists.elim
+    (@distanceProjectionh11 C1 C2 C1s C2s qcan τmin δmax ρmax εcap Dcap
       mcap Cgrad κ a₀ distanceProjectionx12 distanceProjectionx13 distanceProjectionx14
       distanceProjectionx15 distanceProjectionx16 distanceProjectionx17 distanceProjectionx18
       distanceProjectionx19 distanceProjectionx20 distanceProjectionx21 distanceProjectionx22
-      distanceProjectionx23
+      distanceProjectionx23) (fun p₀ hpar1 => ?_)
+  refine Exists.elim hpar1 (fun δbound hpar2 => ?_)
+  refine Exists.elim hpar2 (fun ρbound hpar3 => ?_)
+  refine Exists.elim hpar3 (fun v hpar4 => ?_)
+  clear hpar1 hpar2 hpar3
+  obtain ⟨distanceProjectionfield26, distanceProjectionfield27, distanceProjectionfield28, hpar5⟩ := hpar4
+  obtain ⟨distanceProjectionfield29, distanceProjectionfield30, distanceProjectionfield31, hpar6⟩ := hpar5
+  obtain ⟨distanceProjectionfield32, distanceProjectionfield33, distanceProjectionfield34, hpar7⟩ := hpar6
+  obtain ⟨distanceProjectionfield35, distanceProjectionfield36, distanceProjectionh37⟩ := hpar7
   refine ⟨p₀, δbound, ρbound, v, distanceProjectionfield26, distanceProjectionfield27, distanceProjectionfield28,
     distanceProjectionfield29, distanceProjectionfield30, distanceProjectionfield31,
     distanceProjectionfield32, distanceProjectionfield33, distanceProjectionfield34,
@@ -419,14 +470,19 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates :
     distanceProjectionx45 distanceProjectionx46 s G distanceProjectionx47 hG distanceProjectionx48
     distanceProjectionx49 distanceProjectionx50 distanceProjectionx51 distanceProjectionx52
     distanceProjectionx53
-  obtain ⟨Q, E, hinit, q, distanceProjectionfield56, distanceProjectionfield57, distanceProjectionfield58,
-    distanceProjectionfield59, distanceProjectionfield60, distanceProjectionfield61,
-    distanceProjectionfield62, distanceProjectionfield63, distanceProjectionh64⟩ :=
-    @distanceProjectionh37 H distanceProjectionx38 hend
+  refine Exists.elim
+    (@distanceProjectionh37 H distanceProjectionx38 hend
       distanceProjectionx39 distanceProjectionx40 distanceProjectionx41 distanceProjectionx42
       distanceProjectionx43 distanceProjectionx44 distanceProjectionx45 distanceProjectionx46 s G
       distanceProjectionx47 hG distanceProjectionx48 distanceProjectionx49 distanceProjectionx50
-      distanceProjectionx51 distanceProjectionx52 distanceProjectionx53
+      distanceProjectionx51 distanceProjectionx52 distanceProjectionx53) (fun Q hev1 => ?_)
+  refine Exists.elim hev1 (fun E hev2 => ?_)
+  refine Exists.elim hev2 (fun hinit hev3 => ?_)
+  refine Exists.elim hev3 (fun q hev4 => ?_)
+  clear hev1 hev2 hev3
+  obtain ⟨distanceProjectionfield56, distanceProjectionfield57, distanceProjectionfield58, hev5⟩ := hev4
+  obtain ⟨distanceProjectionfield59, distanceProjectionfield60, distanceProjectionfield61, hev6⟩ := hev5
+  obtain ⟨distanceProjectionfield62, distanceProjectionfield63, distanceProjectionh64⟩ := hev6
   refine ⟨Q, E, hinit, q, distanceProjectionfield56, distanceProjectionfield57, distanceProjectionfield58,
     distanceProjectionfield59, distanceProjectionfield60, distanceProjectionfield61,
     distanceProjectionfield62, distanceProjectionfield63, ?_⟩
@@ -506,22 +562,27 @@ theorem exists_uniform_scaffold_surgery_step :
     exists_uniform_scaffold_surgery_step_with_radial_coordinates.{u}
   refine ⟨fixed, recenterConstant, radialProjectionfield2, ?_⟩
   intro P₀ g₀ B εbar radialProjectionx4 radialProjectionx5 Ctime
-  obtain ⟨ε, radialProjectionfield8, radialProjectionfield9, radialProjectionfield10,
-      radialProjectionh11⟩ := @radialProjectionh3 P₀ g₀ B εbar radialProjectionx4 radialProjectionx5
-    Ctime
+  obtain ⟨ε, radialProjectionfield8, radialProjectionfield9, hsplit35⟩ :=
+    @radialProjectionh3 P₀ g₀ B εbar radialProjectionx4 radialProjectionx5 Ctime
+  obtain ⟨radialProjectionfield10, radialProjectionh11⟩ := hsplit35
   refine ⟨ε, radialProjectionfield8, radialProjectionfield9, radialProjectionfield10, ?_⟩
   intro C1 C2 C1s C2s qcan τmin δmax ρmax εcap Dcap mcap Cgrad κ a₀ radialProjectionx12
     radialProjectionx13 radialProjectionx14 radialProjectionx15 radialProjectionx16
     radialProjectionx17 radialProjectionx18 radialProjectionx19 radialProjectionx20
     radialProjectionx21 radialProjectionx22 radialProjectionx23
-  obtain ⟨p₀, δbound, ρbound, v, radialProjectionfield26, radialProjectionfield27, radialProjectionfield28,
-    radialProjectionfield29, radialProjectionfield30, radialProjectionfield31,
-    radialProjectionfield32, radialProjectionfield33, radialProjectionfield34,
-    radialProjectionfield35, radialProjectionfield36, radialProjectionh37⟩ :=
-    @radialProjectionh11 C1 C2 C1s C2s qcan τmin δmax ρmax εcap Dcap mcap
+  refine Exists.elim
+    (@radialProjectionh11 C1 C2 C1s C2s qcan τmin δmax ρmax εcap Dcap mcap
       Cgrad κ a₀ radialProjectionx12 radialProjectionx13 radialProjectionx14 radialProjectionx15
       radialProjectionx16 radialProjectionx17 radialProjectionx18 radialProjectionx19
-      radialProjectionx20 radialProjectionx21 radialProjectionx22 radialProjectionx23
+      radialProjectionx20 radialProjectionx21 radialProjectionx22 radialProjectionx23) (fun p₀ hrp1 => ?_)
+  refine Exists.elim hrp1 (fun δbound hrp2 => ?_)
+  refine Exists.elim hrp2 (fun ρbound hrp3 => ?_)
+  refine Exists.elim hrp3 (fun v hrp4 => ?_)
+  clear hrp1 hrp2 hrp3
+  obtain ⟨radialProjectionfield26, radialProjectionfield27, radialProjectionfield28, hrp5⟩ := hrp4
+  obtain ⟨radialProjectionfield29, radialProjectionfield30, radialProjectionfield31, hrp6⟩ := hrp5
+  obtain ⟨radialProjectionfield32, radialProjectionfield33, radialProjectionfield34, hrp7⟩ := hrp6
+  obtain ⟨radialProjectionfield35, radialProjectionfield36, radialProjectionh37⟩ := hrp7
   refine ⟨p₀, δbound, ρbound, v, radialProjectionfield26, radialProjectionfield27, radialProjectionfield28,
     radialProjectionfield29, radialProjectionfield30, radialProjectionfield31,
     radialProjectionfield32, radialProjectionfield33, radialProjectionfield34,
@@ -530,14 +591,19 @@ theorem exists_uniform_scaffold_surgery_step :
     radialProjectionx42 radialProjectionx43 radialProjectionx44 radialProjectionx45
     radialProjectionx46 s G radialProjectionx47 hG radialProjectionx48 radialProjectionx49
     radialProjectionx50 radialProjectionx51 radialProjectionx52 radialProjectionx53
-  obtain ⟨Q, E, hinit, q, radialProjectionfield56, radialProjectionfield57, radialProjectionfield58,
-    radialProjectionfield59, radialProjectionfield60, radialProjectionfield61,
-    radialProjectionfield62, radialProjectionh63⟩ :=
-    @radialProjectionh37 H radialProjectionx38 hend radialProjectionx39
+  refine Exists.elim
+    (@radialProjectionh37 H radialProjectionx38 hend radialProjectionx39
       radialProjectionx40 radialProjectionx41 radialProjectionx42 radialProjectionx43
       radialProjectionx44 radialProjectionx45 radialProjectionx46 s G radialProjectionx47 hG
       radialProjectionx48 radialProjectionx49 radialProjectionx50 radialProjectionx51
-      radialProjectionx52 radialProjectionx53
+      radialProjectionx52 radialProjectionx53) (fun Q hrv1 => ?_)
+  refine Exists.elim hrv1 (fun E hrv2 => ?_)
+  refine Exists.elim hrv2 (fun hinit hrv3 => ?_)
+  refine Exists.elim hrv3 (fun q hrv4 => ?_)
+  clear hrv1 hrv2 hrv3
+  obtain ⟨radialProjectionfield56, radialProjectionfield57, radialProjectionfield58, hrv5⟩ := hrv4
+  obtain ⟨radialProjectionfield59, radialProjectionfield60, radialProjectionfield61, hrv6⟩ := hrv5
+  obtain ⟨radialProjectionfield62, radialProjectionh63⟩ := hrv6
   refine ⟨Q, E, hinit, q, radialProjectionfield56, radialProjectionfield57, radialProjectionfield58,
     radialProjectionfield59, radialProjectionfield60, radialProjectionfield61,
     radialProjectionfield62, ?_⟩

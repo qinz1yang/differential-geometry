@@ -83,9 +83,8 @@ private theorem sphereThreeProjection_split (p : SphereThree) :
 
 private theorem sphereThreeGluingAmbient_norm_sq (p : SphereThree) :
     ‖sphereThreeGluingAmbient p‖ ^ 2 = 1 := by
-  have hp : ‖p.1‖ = 1 := norm_eq_of_mem_sphere p
   rw [sphereThreeGluingAmbient, ballAmbient_norm_sq, ballAmbientOne_norm_sq]
-  nlinarith [sphereThree_norm_sq_split p.1, hp]
+  exact sphereThreeProjection_split p
 
 private theorem sphereThreeGluingAmbient_continuous : Continuous sphereThreeGluingAmbient := by
   have hproj : Continuous fun p : SphereThree => ballAmbientOne p.1 := by
@@ -100,7 +99,9 @@ private def sphereThreeGluingPoint (p : SphereThree) : SphereThree :=
   ⟨sphereThreeGluingAmbient p, by
     rw [Metric.mem_sphere, dist_eq_norm, sub_zero]
     have hsq := sphereThreeGluingAmbient_norm_sq p
-    nlinarith [norm_nonneg (sphereThreeGluingAmbient p)]⟩
+    rcases sq_eq_one_iff.mp hsq with h | h
+    · exact h
+    · linarith [norm_nonneg (sphereThreeGluingAmbient p), h]⟩
 
 private theorem sphereThreeGluingPoint_continuous : Continuous sphereThreeGluingPoint :=
   sphereThreeGluingAmbient_continuous.subtype_mk _
@@ -118,25 +119,41 @@ private def sphereThreeProjection (p : SphereThree) :
     have hsq : ‖ballAmbientOne p.1‖ ^ 2 ≤ 1 := by
       rw [ballAmbientOne_norm_sq]
       linarith [sphereThreeProjection_split p, sq_nonneg (p.1 (Fin.last 3))]
-    nlinarith [norm_nonneg (ballAmbientOne p.1)]⟩
+    have hle : ‖ballAmbientOne p.1‖ ≤ 1 := by
+      have h2 := (sq_le_one_iff_abs_le_one ‖ballAmbientOne p.1‖).mp hsq
+      rwa [abs_of_nonneg (norm_nonneg (ballAmbientOne p.1))] at h2
+    exact hle⟩
 
 private theorem sphereThreeProjection_norm_sq (p : SphereThree) :
     ‖(sphereThreeProjection p).1‖ ^ 2 + (p.1 (Fin.last 3)) ^ 2 = 1 := by
   rw [show (sphereThreeProjection p).1 = ballAmbientOne p.1 from rfl, ballAmbientOne_norm_sq]
   exact sphereThreeProjection_split p
 
+private theorem one_sub_norm_sq_nonneg (x : closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1) :
+    0 ≤ 1 - ‖x.1‖ ^ 2 := by
+  have hx : ‖x.1‖ ≤ 1 := by
+    have h := Metric.mem_closedBall.mp x.2
+    rwa [dist_eq_norm, sub_zero] at h
+  have h2 : ‖x.1‖ ^ 2 ≤ 1 :=
+    (sq_le_one_iff_abs_le_one ‖x.1‖).mpr (by rwa [abs_of_nonneg (norm_nonneg x.1)])
+  linarith
+
+private theorem ballAmbient_norm_eq_one_of_sq
+    (x : closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1) (s : ℝ)
+    (hs : s ^ 2 = 1 - ‖x.1‖ ^ 2) : ‖ballAmbient (x.1, s)‖ = 1 := by
+  have hsq := ballAmbient_norm_sq (x.1, s)
+  rw [hs] at hsq
+  have h1 : ‖ballAmbient (x.1, s)‖ ^ 2 = 1 := by
+    rw [hsq]; ring
+  rcases sq_eq_one_iff.mp h1 with h | h
+  · exact h
+  · linarith [norm_nonneg (ballAmbient (x.1, s)), h]
+
 def sphereThreeNorthBallMap : C(closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1, SphereThree) where
   toFun x := ⟨ballAmbient (x.1, Real.sqrt (1 - ‖x.1‖ ^ 2)), by
     rw [Metric.mem_sphere, dist_eq_norm, sub_zero]
-    have hx : ‖x.1‖ ≤ 1 := by
-      have h := Metric.mem_closedBall.mp x.2
-      rwa [dist_eq_norm, sub_zero] at h
-    have hnn : 0 ≤ 1 - ‖x.1‖ ^ 2 := by nlinarith [norm_nonneg x.1]
-    have hsq := ballAmbient_norm_sq (x.1, Real.sqrt (1 - ‖x.1‖ ^ 2))
-    rw [Real.sq_sqrt hnn] at hsq
-    have h1 : ‖ballAmbient (x.1, Real.sqrt (1 - ‖x.1‖ ^ 2))‖ ^ 2 = 1 := by
-      rw [hsq]; ring
-    nlinarith [norm_nonneg (ballAmbient (x.1, Real.sqrt (1 - ‖x.1‖ ^ 2)))]⟩
+    exact ballAmbient_norm_eq_one_of_sq x (Real.sqrt (1 - ‖x.1‖ ^ 2))
+      (Real.sq_sqrt (one_sub_norm_sq_nonneg x))⟩
   continuous_toFun := by
     have hsqrt : Continuous fun x : closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 =>
         Real.sqrt (1 - ‖x.1‖ ^ 2) :=
@@ -147,15 +164,8 @@ def sphereThreeNorthBallMap : C(closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1, S
 def sphereThreeSouthBallMap : C(closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1, SphereThree) where
   toFun x := ⟨ballAmbient (x.1, -Real.sqrt (1 - ‖x.1‖ ^ 2)), by
     rw [Metric.mem_sphere, dist_eq_norm, sub_zero]
-    have hx : ‖x.1‖ ≤ 1 := by
-      have h := Metric.mem_closedBall.mp x.2
-      rwa [dist_eq_norm, sub_zero] at h
-    have hnn : 0 ≤ 1 - ‖x.1‖ ^ 2 := by nlinarith [norm_nonneg x.1]
-    have hsq := ballAmbient_norm_sq (x.1, -Real.sqrt (1 - ‖x.1‖ ^ 2))
-    rw [neg_sq, Real.sq_sqrt hnn] at hsq
-    have h1 : ‖ballAmbient (x.1, -Real.sqrt (1 - ‖x.1‖ ^ 2))‖ ^ 2 = 1 := by
-      rw [hsq]; ring
-    nlinarith [norm_nonneg (ballAmbient (x.1, -Real.sqrt (1 - ‖x.1‖ ^ 2)))]⟩
+    exact ballAmbient_norm_eq_one_of_sq x (-Real.sqrt (1 - ‖x.1‖ ^ 2)) (by
+      rw [neg_sq, Real.sq_sqrt (one_sub_norm_sq_nonneg x)])⟩
   continuous_toFun := by
     have hsqrt : Continuous fun x : closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 =>
         -Real.sqrt (1 - ‖x.1‖ ^ 2) :=

@@ -33,7 +33,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fi
 
 private local instance threeSpaceFinrankNeZero :
     NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) :=
-  ⟨by simp⟩
+  ⟨by rw [finrank_euclideanSpace, Fintype.card_fin]; decide⟩
 
 omit [ConnectedSpace M] in
 /-- On a closed 3-manifold, the time-`T/2` slice of every flow of the sequence has
@@ -51,8 +51,8 @@ theorem threeManifold_curvDerivNorm_le_at_half_time
     curvDerivNorm m ((F n).S.base.metric (T / 2)) x ≤
       shiCompleteGlobalBound 3 m * B * (1 / Real.sqrt (T / 4) + Real.sqrt B) ^ m := by
   have h := curvDerivNorm_le_of_flowTo_curvature_bound (F n) hT hB (hτ n)
-    (fun t ht y => hcurv n t ht y) m (T / 2) ⟨le_rfl, by linarith⟩ x
-  simpa only [finrank_euclideanSpace, Fintype.card_fin] using h
+    (hcurv n) m (T / 2) ⟨le_rfl, half_le_self (le_of_lt hT)⟩ x
+  rwa [finrank_euclideanSpace, Fintype.card_fin] at h
 
 /-- On a closed connected 3-manifold, the time-`T/2` slices of a sequence of Ricci flows with the
 part-B bounds, starting from metrics uniformly bilipschitz to one fixed metric, have a canonical

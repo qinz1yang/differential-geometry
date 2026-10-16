@@ -472,7 +472,8 @@ theorem canonicalLateCore_of_normalizedS_plus_P6HB :
   have t3 := (Real.toNNReal_le_toNNReal m3).trans hCt
   intro P g F q hanti hcan hder hgapSS hgapF hbd
   refine gH.choose_spec.2 (m1.trans hC1) (m1.trans hC2) t1 hanti hcan
-    hder hgapSS (hrestS_of_branches_P6HR
+    hder hgapSS (hrestS_of_branches_P6HR (P := P) (g := g) (F := F) (ε := ε)
+      (C1 := C1) (C2 := C2) (Ctime := Ctime)
       (gE.choose_spec.2 (m2.trans hC1) (m2.trans hC2) t2 hgapSS)
       ?_ ?_ ?_)
   · intro ind c hc Kh Tn pT hTc aSeed haT hclock h1 _ seedTrace σ y R hsT has L hRdef hRpos hRr hL
@@ -1049,14 +1050,18 @@ theorem canonicalLateCore_of_normalizedS_plus_hbd_P6HB :
         (∀ k, (Kh k).time (Fin.last (Kh k).eventCount) < (σ k : ℝ) ∧
           (σ k : ℝ) < (Kh k).horizon) → False) →
       GC.LongTime.Ch11.CanonicalLateCore_P6X F ε C1 C2 := by
-  refine mapExistsAnd_P6HB canonicalLateCore_of_normalizedS_plus_P6HB.{u} ?_
-  intro epsW hH ε hε hsm hεW hεX hεN hεc
-  refine mapExistsAnd_P6HB (hH ε hε hsm hεW hεX hεN hεc) ?_
-  intro C gH C1 C2 Ctime hC1 hC2 hCt
+  obtain ⟨epsW, hepsW, hH⟩ := canonicalLateCore_of_normalizedS_plus_P6HB.{u}
+  refine ⟨epsW, hepsW, fun ε hε hsm hεW hεX hεN hεc => ?_⟩
+  obtain ⟨C, hC, gH⟩ := hH ε hε hsm hεW hεX hεN hεc
+  refine ⟨C, hC, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩
   intro P g F q hanti hcan hder hgapSS hgapF C1f C2f m η₁ C1₁ C2₁ kk Ctime₁ hcapWL hfoot htrans
     hseedFP hcen hrerunE8 hlocH hrerunF8
-  exact gH hC1 hC2 hCt hanti hcan hder hgapSS hgapF
-    (hbd_P6HB hcapWL hfoot htrans hseedFP hcen hrerunE8 hlocH hrerunF8)
+  exact gH (C1 := C1) (C2 := C2) (Ctime := Ctime) (P := P) (g := g) (F := F) (q := q)
+    hC1 hC2 hCt hanti hcan hder hgapSS hgapF
+    (hbd_P6HB (P := P) (g := g) (F := F) (ε := ε) (C1 := C1) (C2 := C2)
+      (Ctime := Ctime) (C1f := C1f) (C2f := C2f) (m := m) (η₁ := η₁)
+      (C1₁ := C1₁) (C2₁ := C2₁) (kk := kk) (Ctime₁ := Ctime₁)
+      hcapWL hfoot htrans hseedFP hcen hrerunE8 hlocH hrerunF8)
 
 end ObservedHistory
 

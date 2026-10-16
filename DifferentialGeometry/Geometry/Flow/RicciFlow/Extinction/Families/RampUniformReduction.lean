@@ -108,8 +108,8 @@ theorem rfs_ramp_uniform_bounds_of_rampUniformBoundsData
   intro lambda hlambda hlambda_one c hsol _ _ γ hγ hctr hlen0 hcurv0 hAinit0
   have hC : 0 ≤ B.C + B.B₀ := by
     rw [RicciBackground.C]
-    linarith [B.B₀_nonneg, B.B₁_nonneg, B.B₂_nonneg]
-  have hTnn : 0 ≤ Theta₀ + L₀ := by linarith
+    linarith only [B.B₀_nonneg, B.B₁_nonneg, B.B₂_nonneg]
+  have hTnn : 0 ≤ Theta₀ + L₀ := by linarith only [hTheta₀, hL₀]
   have hkeys := rfs_rampProductBounds_of_length_evolution B hdata.1 hdata.2.2
     L₀ Theta₀ hL₀ hTheta₀ lambda hlambda hlambda_one c hsol hlen0 hcurv0
   obtain ⟨hcont, hrange, hslope⟩ :=
@@ -117,21 +117,22 @@ theorem rfs_ramp_uniform_bounds_of_rampUniformBoundsData
       hlambda_one c hsol hlen0 hcurv0 γ hγ hctr hAinit0
   refine ⟨hcont, ?_, ?_, fun s hs t ht => ?_⟩
   · intro t ht
+    obtain ⟨hlen_evol, -, -, hcurv_evol⟩ := hkeys t ht
     have hlen_le : c.length B.family.metric lambda t ≤
         Real.exp (B.B₀ * (b - a)) * L₀ :=
-      (hkeys t ht).1.trans (mul_le_mul_of_nonneg_right
-        (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left (by linarith [ht.2]) B.B₀_nonneg)) hL₀)
+      hlen_evol.trans (mul_le_mul_of_nonneg_right
+        (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left (sub_le_sub_right ht.2 a) B.B₀_nonneg)) hL₀)
     have hcurv_le : c.totalCurvature B.family.metric lambda t ≤
         (Theta₀ + L₀) * Real.exp ((B.C + B.B₀) * (b - a)) := by
       have hexp : Real.exp ((B.C + B.B₀) * (t - a)) ≤
           Real.exp ((B.C + B.B₀) * (b - a)) :=
-        Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left (by linarith [ht.2]) hC)
+        Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left (sub_le_sub_right ht.2 a) hC)
       have hstep : Real.exp ((B.C + B.B₀) * (t - a)) * (Theta₀ + L₀) ≤
           (Theta₀ + L₀) * Real.exp ((B.C + B.B₀) * (b - a)) := by
         rw [mul_comm (Real.exp ((B.C + B.B₀) * (t - a))) (Theta₀ + L₀)]
         exact mul_le_mul_of_nonneg_left hexp hTnn
       have hlen_nn := productCurve_length_nonneg B.family.metric lambda t c
-      linarith [(hkeys t ht).2.2.2, hstep, hlen_nn]
+      exact (le_add_of_nonneg_right hlen_nn).trans (hcurv_evol.trans hstep)
     exact ⟨hlen_le, hcurv_le, (hrange t ht).1, (hrange t ht).2⟩
   · have hb := (hkeys b ⟨B.lt.le, le_rfl⟩).2.2.1
     simpa only [sub_self] using hb

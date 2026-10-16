@@ -253,23 +253,20 @@ theorem exists_parabolic_chart_nondivergence_operator_coefficient_extension_scha
   let Kc : NNReal := parabolicBallCutoffExtensionHolderConst R Rext
     Kcpr Bcpr (cpr p0)
   have hball : parabolicCylinder (Set.Icc a b) (Metric.ball center Rext) ⊆
-      parabolicCylinder (Set.Icc a b) (Metric.closedBall center Rext) := by
-    intro p hp
-    exact ⟨hp.1, Metric.ball_subset_closedBall hp.2⟩
+      parabolicCylinder (Set.Icc a b) (Metric.closedBall center Rext) :=
+    fun _p hp ↦ ⟨hp.1, Metric.ball_subset_closedBall hp.2⟩
   have hglobalA : ∀ i j p,
       p ∈ parabolicCylinder (Set.Icc a b) Set.univ →
       ‖parabolicBallCutoffExtension center R Rext
-        (apr i j p0) (apr i j) p‖ ≤ A i j := by
-    intro i j
-    exact norm_parabolicBallCutoffExtension_le center hR hRRext
+        (apr i j p0) (apr i j) p‖ ≤ A i j :=
+    fun i j ↦ norm_parabolicBallCutoffExtension_le center hR hRRext
       (apr i j p0) (apr i j)
         (fun p hp ↦ hAnorm i j p (hball hp))
   have hglobalB : ∀ k p,
       p ∈ parabolicCylinder (Set.Icc a b) Set.univ →
       ‖parabolicBallCutoffExtension center R Rext
-        (bpr k p0) (bpr k) p‖ ≤ Bb k := by
-    intro k
-    exact norm_parabolicBallCutoffExtension_le center hR hRRext
+        (bpr k p0) (bpr k) p‖ ≤ Bb k :=
+    fun k ↦ norm_parabolicBallCutoffExtension_le center hR hRRext
       (bpr k p0) (bpr k)
         (fun p hp ↦ hbnorm k p (hball hp))
   have hglobalC : ∀ p,
@@ -279,19 +276,25 @@ theorem exists_parabolic_chart_nondivergence_operator_coefficient_extension_scha
     norm_parabolicBallCutoffExtension_le center hR hRRext
       (cpr p0) cpr (fun p hp ↦ hcnorm p (hball hp))
   refine ⟨A, Ka, Bb, Kb, Bc, Kc, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · simpa only [parabolicChartPrincipalCoefficientExtension, apr, A] using hglobalA
+  · exact hglobalA
   · intro i j
-    simpa only [parabolicChartPrincipalCoefficientExtension, apr, Ka] using
-      (parabolicBallCutoffExtension_holderWith (alpha := alpha)
-        (zero_le : 0 ≤ alpha) halpha center hR hRRext (apr i j p0) (apr i j)
-        (((HolderWith.restrict_iff.mp (ha i j)).mono hball).holderWith)
-        (fun p hp ↦ hAnorm i j p (hball hp)))
+    exact parabolicBallCutoffExtension_holderWith (alpha := alpha)
+      (zero_le : 0 ≤ alpha) halpha center hR hRRext (apr i j p0) (apr i j)
+      (((HolderWith.restrict_iff.mp (ha i j)).mono hball).holderWith)
+      (fun p hp ↦ hAnorm i j p (hball hp))
   · have hp0Outer : p0 ∈ parabolicCylinder (Set.Icc a b)
         (Metric.closedBall center Rext) :=
       ⟨hp0Time, Metric.closedBall_subset_closedBall hRRext.le hp0Space⟩
-    simpa only [parabolicChartPrincipalCoefficientExtension, apr,
-      parabolicBallCutoffExtension_eq_of_mem_closedBall center hR hRRext
-        (apr _ _ p0) (apr _ _) p0 hp0Space] using hpos p0 hp0Outer
+    have hfun : (fun i j ↦
+        parabolicChartPrincipalCoefficientExtension (I := I)
+          center R Rext G.metric chartCenter p0 i j p0) =
+        fun i j ↦ parabolicChartPrincipalCoefficient (I := I)
+          G.metric chartCenter i j p0 := by
+      funext i j
+      exact parabolicBallCutoffExtension_eq_of_mem_closedBall
+        center hR hRRext _ _ p0 hp0Space
+    rw [hfun]
+    exact hpos p0 hp0Outer
   · intro i j p hp
     exact (norm_sub_le _ _).trans
       (add_le_add (hglobalA i j p0 ⟨hp0Time, Set.mem_univ p0.space⟩)
@@ -299,22 +302,23 @@ theorem exists_parabolic_chart_nondivergence_operator_coefficient_extension_scha
   · intro i j p hp
     exact parabolicBallCutoffExtension_eq_of_mem_closedBall
       center hR hRRext (apr i j p0) (apr i j) p hp
-  · simpa only [parabolicChartDriftCoefficientExtension, bpr, Bb] using hglobalB
+  · exact hglobalB
   · intro k
-    simpa only [parabolicChartDriftCoefficientExtension, bpr, Kb] using
-      (parabolicBallCutoffExtension_holderWith (alpha := alpha)
-        (zero_le : 0 ≤ alpha) halpha center hR hRRext (bpr k p0) (bpr k)
-        (((HolderWith.restrict_iff.mp (hb k)).mono hball).holderWith)
-        (fun p hp ↦ hbnorm k p (hball hp)))
+    exact parabolicBallCutoffExtension_holderWith (alpha := alpha)
+      (zero_le : 0 ≤ alpha) halpha center hR hRRext (bpr k p0) (bpr k)
+      (((HolderWith.restrict_iff.mp (hb k)).mono hball).holderWith)
+      (fun p hp ↦ hbnorm k p (hball hp))
   · intro k p hp
     exact parabolicBallCutoffExtension_eq_of_mem_closedBall
       center hR hRRext (bpr k p0) (bpr k) p hp
-  · simpa only [parabolicChartPotentialCoefficientExtension, cpr, Bc] using hglobalC
-  · simpa only [parabolicChartPotentialCoefficientExtension, cpr, Kc] using
-      (parabolicBallCutoffExtension_holderWith (alpha := alpha)
-        (zero_le : 0 ≤ alpha) halpha center hR hRRext (cpr p0) cpr
-        (((HolderWith.restrict_iff.mp hc).mono hball).holderWith)
-        (fun p hp ↦ hcnorm p (hball hp)))
+  · exact hglobalC
+  · have hKc : Kc = parabolicBallCutoffExtensionHolderConst R Rext
+        Kcpr Bcpr (cpr p0) := rfl
+    rw [hKc]
+    exact parabolicBallCutoffExtension_holderWith (alpha := alpha)
+      (zero_le : 0 ≤ alpha) halpha center hR hRRext (cpr p0) cpr
+      (((HolderWith.restrict_iff.mp hc).mono hball).holderWith)
+      (fun p hp ↦ hcnorm p (hball hp))
   · intro p hp
     exact parabolicBallCutoffExtension_eq_of_mem_closedBall
       center hR hRRext (cpr p0) cpr p hp

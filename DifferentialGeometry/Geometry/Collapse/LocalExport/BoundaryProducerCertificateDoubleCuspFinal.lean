@@ -65,9 +65,8 @@ theorem exists_boundaryDP_doubleCusp_BAUGC
             (Sup.SeparatedCollarZero_BIF →
               Nonempty (BoundaryAugmentedDataPV3 Sup (actualSlotsV2_BAUGD Sup) Γ Sg eg)) :=
   exists_boundaryDP_doubleCusp_of_circlePort_BAUGC
-    (by
-      intro ν' Γ' sg' eg' hΓ' _ hsg' hsgΓ' _ heg' heg1' _ hν' hν1'
-      exact port_circle_interior_table_BAUGP hΓ' hsg' hsgΓ' heg' heg1' hν' hν1')
+    (fun {_ν' _Γ' _sg' _eg'} hΓ' _ hsg' hsgΓ' _ heg' heg1' _ hν' hν1' =>
+      port_circle_interior_table_BAUGP hΓ' hsg' hsgΓ' heg' heg1' hν' hν1')
     K hK hΓ hΓ1
     hsg hsgΓ hsgC0 hsgC1 hsgC2 heg heg1 hegΓ hν hν3
 

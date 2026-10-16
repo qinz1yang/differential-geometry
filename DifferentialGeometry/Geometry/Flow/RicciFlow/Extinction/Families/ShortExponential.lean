@@ -29,18 +29,17 @@ theorem shortSegment_exp_of_isShortSegment
       (t • (show TangentSpace I p from (mfderiv 𝓘(ℝ, ℝ) I c 0 (1 : ℝ) : E))) := by
   let v : TangentSpace I p :=
     (show E from mfderiv 𝓘(ℝ, ℝ) I c 0 (1 : ℝ))
-  have heq : EqOn c (intrinsicGeodesic g hEnorm p v) (Ioo (-1 : ℝ) 2) := by
-    apply geo_eqOn_of_initial g isOpen_Ioo isPreconnected_Ioo
-      (show (0 : ℝ) ∈ Ioo (-1 : ℝ) 2 by norm_num)
-      hc.2.1 ((intrinsicGeodesic_isGeodesic g hEnorm p v).isGeodesicOn _)
-      hc.1.continuousOn (intrinsicGeodesic_continuous g hEnorm p v).continuousOn
-    · rw [intrinsicGeodesic_zero]
-      exact hc.2.2.1
-    · exact (intrinsicGeodesic_mfderiv_zero g hEnorm p v).symm
+  have heq : EqOn c (intrinsicGeodesic g hEnorm p v) (Ioo (-1 : ℝ) 2) :=
+    geo_eqOn_of_initial (I := I) g isOpen_Ioo isPreconnected_Ioo
+      (show (0 : ℝ) ∈ Ioo (-1 : ℝ) 2 from ⟨neg_lt_zero.mpr zero_lt_one, zero_lt_two⟩)
+      hc.2.1 ((intrinsicGeodesic_isGeodesic (I := I) g hEnorm p v).isGeodesicOn _)
+      hc.1.continuousOn (intrinsicGeodesic_continuous (I := I) g hEnorm p v).continuousOn
+      (hc.2.2.1.trans (intrinsicGeodesic_zero (I := I) g hEnorm p v).symm)
+      (intrinsicGeodesic_mfderiv_zero (I := I) g hEnorm p v).symm
   calc
     c t = intrinsicGeodesic g hEnorm p v t := heq ht
     _ = intrinsicGeodesic g hEnorm p (t • v) 1 :=
-      (intrinsicGeodesic_smul g hEnorm p v t).symm
+      (intrinsicGeodesic_smul (I := I) g hEnorm p v t).symm
     _ = expMapIntrinsic g hEnorm p (t • v) := rfl
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.Families

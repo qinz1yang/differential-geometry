@@ -248,8 +248,8 @@ theorem g₂_marker_BC2
     (hψ : (actualSlotsV2_BAUGD S).cutoff 1 (C.toChain.g₁ p) = 1)
     (hy : ℓ ((C.toChain.slot 1).map ((actualSlotsV2_BAUGD S).stageProj 1 (C.toChain.g₁ p))) = c) :
     ℓ (C.toChain.g₂ p) = c :=
-  adjust_marker_eq_BC2 (actualSlotsV2_BAUGD S) 1 (C.toChain.slot 1).map ℓ hJQ
-    (by rw [hJQ]; exact hy) hψ
+  adjust_marker_eq_BC2 (Φ := actualSlotsV2_BAUGD S) (st := 1) (a := (C.toChain.slot 1).map)
+    (ℓ := ℓ) (hJQ := hJQ) (y := C.toChain.g₁ p) (c := c) (by rw [hJQ]; exact hy) hψ
 
 include C in
 /-- **The final map keeps the `edgeB` marker of the second stage output**: the last adjustment
@@ -293,8 +293,8 @@ theorem edge_full_marker_BC2
       S.markerCLM_BAUGC m y := by
     intro y
     rw [markerCLM_stageProj_BAUGD, ite_eq_left htag]
-  have hψ : (actualSlotsV2_BAUGD S).cutoff 1 (C.toChain.g₁ x.val) = 1 :=
-    (C.toChain.cutoff_bindings).2.1.2.2.1 x ⟨j, hj, hx, hη, hh⟩
+  have hcut := (C.toChain.cutoff_bindings).2.1.2.2.1 x ⟨j, hj, hx, hη, hh⟩
+  have hψ : (actualSlotsV2_BAUGD S).cutoff 1 (C.toChain.g₁ x.val) = 1 := hcut
   have hψ' : (actualSlotsV2_BAUGD S).cutoff 1 (C.toChain.stage (Fin.castSucc 1) x.val) = 1 := hψ
   have hsupp : C.toChain.stage (Fin.castSucc 1) x.val ∈
       tsupport ((actualSlotsV2_BAUGD S).cutoff 1) :=
@@ -373,7 +373,8 @@ theorem norm_blockVector_le_BC2 (t : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count)
   have h := ContinuousLinearMap.le_of_opNorm_le
     (blockVectorCLM (V := fun _ : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count => ℝ²) t)
     (norm_blockVectorCLM_le (V := fun _ : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count => ℝ²) t) y
-  rwa [one_mul] at h
+  rw [one_mul] at h
+  exact h
 
 /-- The block vector of `y` is at most that of `y'` plus the distance `‖y - y'‖`. -/
 theorem norm_vector_le_add_BC2 (t : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count)
@@ -388,7 +389,7 @@ theorem norm_vector_le_add_BC2 (t : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count)
           blockVectorCLM (V := fun _ : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count => ℝ²) t y')‖ := by
         rw [add_sub_cancel]
     _ ≤ _ := norm_add_le _ _
-    _ ≤ _ := by linarith
+    _ ≤ _ := by linarith only [h]
 
 theorem abs_vector_sub_le_BC2 (t : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count)
     (y y' : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
@@ -515,7 +516,7 @@ theorem edge_vector_norm_lt_BC2 {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCen
       S.rho j := rfl
   rw [hρm] at herr
   rw [hnorm] at hsum
-  nlinarith [mul_lt_mul_of_pos_left hη hr, hsum, herr]
+  nlinarith only [mul_lt_mul_of_pos_left hη hr, hsum, herr, hΔ, hr]
 
 variable {Bs : BoundaryGaf02BasesV2 C.toChain}
 
@@ -549,8 +550,8 @@ theorem bcf02_strict_replacement_BC2 (Z : BoundaryActualZeroDomains_BIFc C.toCha
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   intro q hqM i hi hqi hηi hhi
-  have hΔ0 : 0 < Δ := by linarith
-  have hc₃ : c 2 ≤ Δ / 2 := by linarith [C.c_two_le_BBP]
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
+  have hc₃ : c 2 ≤ Δ / 2 := by linarith only [C.c_two_le_BBP, hΔ]
   have heta : ∀ j, j ∈ S.stageCentres_BIF 1 → ∀ x : W.pieceInterior ⊤,
       S.edgeEta_BIF j x = S.family.edgeB.coord_BAUGA j x := by
     intro j hj x
@@ -586,7 +587,8 @@ theorem bcf02_strict_replacement_BC2 (Z : BoundaryActualZeroDomains_BIFc C.toCha
     rw [← edgeBlockV_eq_markerCLM_BC2 hjs]
     exact hv
   · have hjs : j ∈ S.stageCentres_BIF 1 := hj
-    exact (div_lt_iff₀ (S.rho_pos j)).mpr (C.edge_vector_norm_lt_BC2 hjs hζj hηj hΔ)
+    have hvlt := C.edge_vector_norm_lt_BC2 hjs hζj hηj hΔ
+    exact (div_lt_iff₀ (S.rho_pos j)).mpr hvlt
 
 end BoundaryGaf02ChainE
 

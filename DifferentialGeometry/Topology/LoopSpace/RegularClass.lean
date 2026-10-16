@@ -41,7 +41,7 @@ theorem regularLoopFamilyClassInclusion_bijective
     (hemb : _root_.Topology.IsEmbedding e)
     (hi : ∀ p, Injective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) e p)) :
     Bijective (regularLoopFamilyClassInclusion e (he.of_le (by exact_mod_cast le_top)) hemb) := by
-  let he₁ := he.of_le (show (1 : ℕ∞ω) ≤ ∞ by exact_mod_cast le_top)
+  let he₁ := he.of_le (show (1 : ℕ∞ω) ≤ ∞ by decide)
   let : TopologicalSpace (regularContractibleLoop E M) := regularContractibleLoopTopology e he₁
   let inc : C(regularContractibleLoop E M, contractibleLoop M) :=
     ⟨regularContractibleLoopInclusion, continuous_regularContractibleLoopInclusion e he₁ hemb⟩

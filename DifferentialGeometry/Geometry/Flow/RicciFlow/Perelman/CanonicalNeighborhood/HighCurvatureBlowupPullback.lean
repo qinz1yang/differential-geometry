@@ -25,12 +25,33 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
+/-- Local smoothness instances for this module.  The structures used below (`SolutionOn`,
+`IsSolutionOn`, the windowed/canonical witness structures and the compactness predicates) ask for
+`IsManifold I3 1 _`, `IsManifold I3 2 _` and `IsManifold I3 3 _`.  Without these instances every
+such goal is solved through the global smoothness-instance chain, which searches the whole global
+instance space at each synthesis site.  The instances are `Prop`-valued, derive nothing new and
+change no statement. -/
+private local instance manifoldOneOfInfty {X : Type*} [TopologicalSpace X]
+    [ChartedSpace ThreeSpace X] [IsManifold I3 ∞ X] : IsManifold I3 1 X :=
+  IsManifold.of_le (n := ∞) (by decide)
+
+private local instance manifoldTwoOfInfty {X : Type*} [TopologicalSpace X]
+    [ChartedSpace ThreeSpace X] [IsManifold I3 ∞ X] : IsManifold I3 2 X :=
+  IsManifold.of_le (n := ∞) (by decide)
+
+private local instance manifoldThreeOfInfty {X : Type*} [TopologicalSpace X]
+    [ChartedSpace ThreeSpace X] [IsManifold I3 ∞ X] : IsManifold I3 3 X :=
+  IsManifold.of_le (n := ∞) (by decide)
+
+private theorem threeSpaceFinrank : Module.finrank ℝ ThreeSpace = 3 := by
+  rw [finrank_euclideanSpace_fin]
+
 theorem ancientModelClassificationDichotomy_of_reducedVolumeBound
     (h : AncientKappaReducedVolumeBound.{u, 0, 0} (I := I3)) :
     AncientModelClassificationDichotomy.{u} := by
   intro kappa _ P hP
   exact ancientKappaUniversalKappaGap_of_reducedVolumeBound (I := I3)
-    (by simp [ThreeSpace]) h kappa P hP
+    threeSpaceFinrank h kappa P hP
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]

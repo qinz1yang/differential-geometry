@@ -57,7 +57,7 @@ theorem finite_buffered_crossing_invariant_of_fibre_agreement
   have hWprefix : ∀ (j : Fin n) (k : ℕ), j.1 < k → k ≤ n → W j ⊆ C k := by
     intro j k
     induction k with
-    | zero => intro hlt; omega
+    | zero => intro hlt; exact (Nat.not_lt_zero j.1 hlt).elim
     | succ k ih =>
         intro hlt hk
         by_cases hEq : j.1 = k
@@ -66,7 +66,7 @@ theorem finite_buffered_crossing_invariant_of_fibre_agreement
           have hji : j = ⟨k, hklt⟩ := Fin.ext hEq
           rw [hji]
           exact subset_union_right
-        · have hjk : j.1 < k := by omega
+        · have hjk : j.1 < k := lt_of_le_of_ne (Nat.lt_succ_iff.mp hlt) hEq
           exact (ih hjk (Nat.le_of_succ_le hk)).trans (hmono k (Nat.lt_of_succ_le hk))
   have hCsubset : ∀ k ≤ n, C k ⊆ ⋃ j : Fin n, W j := by
     intro k hk
@@ -85,17 +85,17 @@ theorem finite_buffered_crossing_invariant_of_fibre_agreement
   intro y hy
   have hyU := hcoverN hy
   have hyC : y ∈ C n := hCfinal.symm ▸ hyU
-  have hlastIndex : n - 1 < n := by omega
-  have hlastSucc : n - 1 + 1 = n := by omega
+  have hlastIndex : n - 1 < n := Nat.sub_one_lt hn.ne'
+  have hlastSucc : n - 1 + 1 = n :=
+    Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr hn.ne')
   let i : Fin n := ⟨n - 1, hlastIndex⟩
   have hlast := hCeq i
   rw [hlastSucc] at hlast
   rw [hlast] at hyC
   obtain ⟨hC, hW⟩ := hstepCross i
-  have hyD : y ∈ doublePointSet (D (i.1 + 1)) (D (i.1 + 1)).domain := by
-    simpa [i, hlastSucc] using hy
+  rw [hlastSucc] at hC hW
   rcases hyC with hyC | hyW
-  · simpa [i, hlastSucc] using hC y ⟨hyD, hyC⟩
-  · simpa [i, hlastSucc] using hW y ⟨hyD, hyW⟩
+  · exact hC y ⟨hy, hyC⟩
+  · exact hW y ⟨hy, hyW⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

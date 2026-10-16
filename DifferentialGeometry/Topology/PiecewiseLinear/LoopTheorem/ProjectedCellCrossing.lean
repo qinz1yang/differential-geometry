@@ -54,17 +54,12 @@ theorem SingularTwoCell.exists_small_interior_doubleCrossing_in_chart
       isPLBall_domain := D.isPLBall_domain
       toFun := g
       isPLOn := hg }
-  have hfix : EqOn A D (D ⁻¹' (V ∩ interior C)ᶜ) := by
-    intro x hx
-    have hmem : x ∈ A ⁻¹' {D x} :=
-      (hfiber (D x) hx).symm ▸ (show x ∈ D ⁻¹' {D x} from rfl)
-    exact hmem
-  have hfrontnot (z : X) (hz : z ∈ frontier C) : z ∉ V ∩ interior C := by
-    intro hin
-    exact hz.2 hin.2
-  have hboundary : EqOn A D (frontier D.domain) := by
-    intro x hx
-    exact hfix (hfrontnot (D x) (hproper.superset hx).2)
+  have hfix : EqOn A D (D ⁻¹' (V ∩ interior C)ᶜ) := fun x hx =>
+    show x ∈ A ⁻¹' {D x} from (hfiber (D x) hx).symm ▸ rfl
+  have hfrontnot (z : X) (hz : z ∈ frontier C) : z ∉ V ∩ interior C :=
+    fun hin => hz.2 hin.2
+  have hboundary : EqOn A D (frontier D.domain) := fun x hx =>
+    hfix (hfrontnot (D x) (hproper.superset hx).2)
   have hmapA : MapsTo A A.domain C := by
     intro x hx
     by_contra hnot
@@ -88,14 +83,10 @@ theorem SingularTwoCell.exists_small_interior_doubleCrossing_in_chart
       exact (hproper.superset hx).2
   have hinter : A '' A.domain ∩ frontier C = range A.boundary := by
     rw [← image_inter_preimage, hpreA]
-    ext z
-    exact ⟨fun ⟨x, hx, hxz⟩ => ⟨⟨x, hx⟩, hxz⟩,
+    exact Set.ext fun z => ⟨fun ⟨x, hx, hxz⟩ => ⟨⟨x, hx⟩, hxz⟩,
       fun ⟨x, hxz⟩ => ⟨x, x.2, hxz⟩⟩
-  have hboundaryRange : range A.boundary = range D.boundary := by
-    have heq : (fun x : frontier D.domain => A.boundary x) = D.boundary := by
-      funext x
-      exact hboundary x.2
-    exact congrArg range heq
+  have hboundaryRange : range A.boundary = range D.boundary :=
+    congrArg range (funext fun x : frontier D.domain => hboundary x.2)
   exact ⟨A, G, rfl, hclose, hboundary, hfix, hmapA, hpreA, hinter, hboundaryRange,
     hfiber, hgloc, hgcard, hGfin, hGman, hGspace, hcross⟩
 

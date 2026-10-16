@@ -51,8 +51,8 @@ theorem expJacobian_lt_of_ricci
     expJacobianDensity (I := I) g hEnorm x (v : E) <
       normalChartDensity (I := I) g x 0 *
         hyperbolicDensity (q * Real.sqrt (g.inner x v v)) (Module.finrank ℝ E - 1) 1 := by
-  have hle := expJacobianDensity_le (I := I) g hEnorm x hv hvne q hq hd hRic
-  refine lt_of_le_of_ne hle ?_
+  refine lt_of_le_of_ne
+    (expJacobianDensity_le (I := I) g hEnorm x hv hvne q hq hd hRic) ?_
   intro heq
   obtain ⟨w, hON, hperp'⟩ :=
     exists_perp_pos (I := I) g x v (g.pos x v hvne)
@@ -64,22 +64,10 @@ theorem expJacobian_lt_of_ricci
     simpa only [normalChartDensity] using
       paramDensity_pos (I := I) g (expMapDiffeo (I := I) g x)
         (zero_mem_expMapDiffeo_source (I := I) g x)
-  have htrans :
-      curveDensity (I := I) g (intrinsicGeodesic (I := I) g hEnorm x v)
-          (fun i ↦ intrinsicJacobi (I := I) g hEnorm x v (w i)) 1 =
-        hyperbolicDensity (q * Real.sqrt (g.inner x v v)) (Module.finrank ℝ E - 1) 1 := by
-    apply mul_left_cancel₀ hncd.ne'
-    calc
-      normalChartDensity (I := I) g x 0 *
-          curveDensity (I := I) g (intrinsicGeodesic (I := I) g hEnorm x v)
-            (fun i ↦ intrinsicJacobi (I := I) g hEnorm x v (w i)) 1 =
-          expJacobianDensity (I := I) g hEnorm x (v : E) :=
-        (expJacobianDensity_eq_ncd0_mul_transverse (I := I) g hEnorm x hvne w hON hperp).symm
-      _ = normalChartDensity (I := I) g x 0 *
-          hyperbolicDensity (q * Real.sqrt (g.inner x v v)) (Module.finrank ℝ E - 1) 1 := heq
-  have hsat := (transDens_eq_rigid (I := I) g hEnorm x hv hvne w hON hperp
-    q hq hd hRic htrans).2 t ht
-  exact hne hsat.1
+  exact hne ((transDens_eq_rigid (I := I) g hEnorm x hv hvne w hON hperp
+    q hq hd hRic (mul_left_cancel₀ hncd.ne'
+      ((expJacobianDensity_eq_ncd0_mul_transverse (I := I) g hEnorm x hvne w hON hperp).symm.trans
+        heq))).2 t ht).1
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -130,17 +118,15 @@ theorem segmentBall_vol_lt
     have hvel : curveVelocity (I := I) γ (1 / 2 : ℝ) ≠ 0 := by
       simpa only [γ, curveVelocity] using
         intrinsicGeo_velocity_ne (I := I) g hEnorm x (show TangentSpace I x from v) hvne (1 / 2 : ℝ)
-    have hne : ricciTensor (I := I) g (γ (1 / 2 : ℝ))
-        (curveVelocity (I := I) γ (1 / 2 : ℝ))
-        (curveVelocity (I := I) γ (1 / 2 : ℝ)) ≠
-        -(((Module.finrank ℝ E - 1 : ℕ) : ℝ) *
-          (0 * Real.sqrt (g.inner x v v)) ^ 2) := by
-      simpa using
-        (hRicPos (γ (1 / 2 : ℝ)) (curveVelocity (I := I) γ (1 / 2 : ℝ)) hvel).ne'
     exact expJacobian_lt_of_ricci (I := I) g hEnorm x hv.1 hvne 0 (by positivity) hd
-      (by simpa using hRic) (t := 1 / 2) (by norm_num) (by simpa only [γ] using hne)
+      (by simpa using hRic) (t := 1 / 2) (by norm_num)
+      (by simpa [γ] using (hRicPos (γ (1 / 2 : ℝ))
+        (curveVelocity (I := I) γ (1 / 2 : ℝ)) hvel).ne')
+  have hFapply (v : E) : F v = normalChartDensity (I := I) g x 0 := by
+    simp [F, hyperbolicDensity, hyperbolicSn]
   have hFpos (v : E) : 0 < F v := by
-    simpa [F, hyperbolicDensity, hyperbolicSn] using hncd
+    rw [hFapply v]
+    exact hncd
   have hKcomp : IsCompact K := by
     have hclosed : IsClosed {v : E | (show TangentSpace I x from v) ∈
         SegmentDom (I := I) g hEnorm x} := by
@@ -154,23 +140,24 @@ theorem segmentBall_vol_lt
   let δ : ℝ := min ρ R / 2
   have hδ : 0 < δ := by
     dsimp only [δ]
-    linarith [lt_min hρ hR]
+    exact div_pos (lt_min hρ hR) (by norm_num)
   have hδρ : δ < ρ := by
     dsimp only [δ]
-    linarith [lt_min hρ hR, min_le_left ρ R]
+    exact lt_of_lt_of_le (div_lt_self (lt_min hρ hR) (by norm_num)) (min_le_left ρ R)
   have hδR : δ < R := by
     dsimp only [δ]
-    linarith [lt_min hρ hR, min_le_right ρ R]
+    exact lt_of_lt_of_le (div_lt_self (lt_min hρ hR) (by norm_num)) (min_le_right ρ R)
   have hsmall : gBall (I := I) g x δ ⊆ K := by
     intro v hv
     change Real.sqrt (g.inner x v v) < δ at hv
-    have hvρ : Real.sqrt (g.inner x v v) < ρ := hv.trans hδρ
+    let r : ℝ := Real.sqrt (g.inner x v v)
+    have hvr : r < δ := hv
     have hvseg : (show TangentSpace I x from v) ∈ SegmentDom (I := I) g hEnorm x := by
-      rw [mem_segmentDom, hradial hvρ,
+      rw [mem_segmentDom, hradial (hvr.trans hδρ),
         ENNReal.toReal_ofReal (Real.sqrt_nonneg (g.inner x v v))]
     refine ⟨hvseg, ?_⟩
-    change Real.sqrt (g.inner x v v) ≤ R
-    exact (hv.trans hδR).le
+    change r ≤ R
+    exact (hvr.trans hδR).le
   have hsmall_ne : (gBall (I := I) g x δ).Nonempty := by
     refine ⟨0, ?_⟩
     change Real.sqrt (g.inner x (0 : E) 0) < δ
@@ -183,13 +170,13 @@ theorem segmentBall_vol_lt
     hsmall_ne0.bot_lt
   have hKne : (modelHaar (E := E)) K ≠ 0 :=
     (hsmall_pos.trans_le (measure_mono hsmall)).ne'
-  have hGmeas : Measurable (fun v : E => ENNReal.ofReal (F v)) := by
-    have hfun : (fun v : E => ENNReal.ofReal (F v)) =
+  have hFconst : (fun v : E => ENNReal.ofReal (F v)) =
       fun _ : E => ENNReal.ofReal (normalChartDensity (I := I) g x 0) := by
-      funext v
-      simp [F, hyperbolicDensity, hyperbolicSn]
-    rw [hfun]
-    fun_prop
+    funext v
+    rw [hFapply v]
+  have hGmeas : Measurable (fun v : E => ENNReal.ofReal (F v)) := by
+    rw [hFconst]
+    exact measurable_const
   have hmono : (∫⁻ v in K,
       ENNReal.ofReal (expJacobianDensity (I := I) g hEnorm x v) ∂(modelHaar (E := E)))
       ≤ ∫⁻ v in K, ENNReal.ofReal (F v) ∂(modelHaar (E := E)) := by
@@ -197,15 +184,9 @@ theorem segmentBall_vol_lt
     filter_upwards [Measure.ae_ne (modelHaar (E := E)) (0 : E)] with v hvne hvK
     exact ENNReal.ofReal_le_ofReal (hpoint v hvK hvne).le
   have hFfin : (∫⁻ v in K, ENNReal.ofReal (F v) ∂(modelHaar (E := E))) < ⊤ := by
-    have hfun : (fun v : E => ENNReal.ofReal (F v)) =
-      fun _ : E => ENNReal.ofReal (normalChartDensity (I := I) g x 0) := by
-      funext v
-      simp [F, hyperbolicDensity, hyperbolicSn]
-    rw [hfun, setLIntegral_const]
+    rw [hFconst, setLIntegral_const]
     exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top hKcomp.measure_lt_top
-  have hfin : (∫⁻ v in K,
-      ENNReal.ofReal (expJacobianDensity (I := I) g hEnorm x v) ∂(modelHaar (E := E))) ≠ ⊤ :=
-    (hmono.trans_lt hFfin).ne
+  have hfin := (hmono.trans_lt hFfin).ne
   have hstrict : (∫⁻ v in K,
       ENNReal.ofReal (expJacobianDensity (I := I) g hEnorm x v) ∂(modelHaar (E := E)))
       < ∫⁻ v in K, ENNReal.ofReal (F v) ∂(modelHaar (E := E)) := by
@@ -213,21 +194,8 @@ theorem segmentBall_vol_lt
     filter_upwards [Measure.ae_ne (modelHaar (E := E)) (0 : E)] with v hvne hvK
     exact (ENNReal.ofReal_lt_ofReal_iff (hFpos v)).2 (hpoint v hvK hvne)
   have hmodel := gBall_model_int (I := I) g x 0 R (by positivity) hR
-  calc
-    riemannianVolumeMeasure (I := I) (M := M) g
-        {y : M | riemannianEDist I x y < ENNReal.ofReal R}
-        ≤ ∫⁻ v in K, ENNReal.ofReal (expJacobianDensity (I := I) g hEnorm x v)
-            ∂(modelHaar (E := E)) := by
-          simpa only [K] using hV
-    _ < ∫⁻ v in K, ENNReal.ofReal (F v) ∂(modelHaar (E := E)) := hstrict
-    _ ≤ ∫⁻ v in closedGBall (I := I) g x R,
-          ENNReal.ofReal (F v) ∂(modelHaar (E := E)) :=
-      lintegral_mono_set (Set.inter_subset_right : K ⊆ closedGBall (I := I) g x R)
-    _ = (∫⁻ θ : Metric.sphere (0 : E) 1,
-          ENNReal.ofReal (normalChartDensity (I := I) g x 0 *
-            (Real.sqrt (g.inner x θ.1 θ.1) ^ (Module.finrank ℝ E))⁻¹)
-          ∂(modelHaar (E := E)).toSphere)
-        * ENNReal.ofReal (hyperbolicRadialVolume 0 (Module.finrank ℝ E - 1) R) := by
-      simpa only [F] using hmodel
+  exact lt_of_le_of_lt hV
+    (lt_of_lt_of_le hstrict
+      ((lintegral_mono_set (Set.inter_subset_right : K ⊆ closedGBall (I := I) g x R)).trans_eq hmodel))
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

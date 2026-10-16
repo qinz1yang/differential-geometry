@@ -27,8 +27,9 @@ example {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p) (b : (H.event i).RetainedBoundaryIndex) :
     neckSlab_SG2 R b (Icc 0 50) ⊆ {x | x ∈ Set.range (R.backward b.1.1).sliceChart_NK ∧
       |(R.backward b.1.1).sliceHeight_NK x - retainedSign_NK2 b * (1 + 25)| < 26} :=
-  neckSlab_subset_center_band_NK2 R b (m := 25) (w := 26) fun z hz => by
-    rw [abs_lt]
-    constructor <;> linarith [hz.1, hz.2]
+  neckSlab_subset_center_band_NK2 R b (m := 25) (w := 26) fun z hz =>
+    abs_lt.mpr
+      ⟨lt_of_lt_of_le (by norm_num) (sub_le_sub_right hz.1 25),
+       lt_of_le_of_lt (sub_le_sub_right hz.2 25) (by norm_num)⟩
 
 end GC.LongTime.CuspP1

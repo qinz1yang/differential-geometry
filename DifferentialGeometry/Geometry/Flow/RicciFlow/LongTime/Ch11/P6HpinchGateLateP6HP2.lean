@@ -118,9 +118,14 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local_late_P6HP2 {ε : ℝ}
           t - K.time i.succ ≤ 1 / 2 * (((records i hT).static b).neck.scale)⁻¹) →
       ∀ z ∈ riemannianBallOf (K.toHistory.event j).terminal.metric x (A / Real.sqrt Rk),
         metricScalarAt (K.toHistory.event j).terminal.metric z ≤ 2 * Q * Rk := by
-  obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hQ, hΛ, -, -, hζ₀, hBw, hmain⟩ :=
+  obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hrest⟩ :=
     RetainedCoreHistory.slice_scalar_bound_localDeriv_P6F3 hεle κ C1 C2 hκ Cder Cgrad hphi
-      (2 * A) (by positivity) (2 * Cq)
+      (2 * A) (by linarith only [hA]) (2 * Cq)
+  have hQ : 1 ≤ Q := hrest.1
+  have hΛ : 1 ≤ Λ := hrest.2.1
+  have hζ₀ : 0 < ζ₀ := hrest.2.2.2.2.1
+  have hBw : 0 < Bw := hrest.2.2.2.2.2.1
+  have hmain := hrest.2.2.2.2.2.2
   refine ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hQ, hΛ, hζ₀, hBw, ?_⟩
   intro K j p T₀ records hcan hRr hord hacc hpinch x Rk q ρ hRx hRk hq hqC hΛR hΛt hΛρ
     hT₀ hslabE hderE hgradE hncE hW hnot z hz
@@ -150,10 +155,6 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local_late_P6HP2 {ε : ℝ}
     sqrt_le_two_mul_sqrt_P6HP2 (by linarith only [hRt'.1, hRt0])
   have htk : Real.sqrt Rt ≤ 2 * Real.sqrt Rk :=
     sqrt_le_two_mul_sqrt_P6HP2 (by linarith only [hRt'.2, hRk])
-  have hpinchW : ∀ i : Fin K.eventCount, Perelman.PhiAlmostNonnegative
-      (K.toHistory.event i).incoming.flow
-      (Ico (K.time i.castSucc) (K.time i.succ) ∩ Ici T₀) phi :=
-    hpinch
   have hBt : Bw / Rt ≤ 2 * Bw / Rk := by
     rw [div_le_div_iff₀ hRt0 hRk]
     nlinarith only [hRt'.1, hBw]
@@ -179,9 +180,9 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local_late_P6HP2 {ε : ℝ}
   have hΛρ' : Λ ≤ ρ * Real.sqrt Rt := by
     have : ρ * Real.sqrt Rk ≤ ρ * (2 * Real.sqrt Rt) := mul_le_mul_of_nonneg_left hkt hρ0.le
     nlinarith only [this, hΛρ]
-  have hU : ∀ w ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric t) x.1
-      (Rad / Real.sqrt Rt), w ∈ riemannianBallOf
-        ((K.toHistory.event j).incoming.flow.base.metric t) x.1 (2 * Rad / Real.sqrt Rk) := by
+  let mt := (K.toHistory.event j).incoming.flow.base.metric t
+  let ballT := riemannianBallOf mt x.1 (2 * Rad / Real.sqrt Rk)
+  have hU : ∀ w ∈ riemannianBallOf mt x.1 (Rad / Real.sqrt Rt), w ∈ ballT := by
     intro w hw
     rcases le_or_gt 0 Rad with hRad | hRad
     · refine lt_of_lt_of_le hw (ENNReal.ofReal_le_ofReal ?_)
@@ -193,16 +194,14 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local_late_P6HP2 {ε : ℝ}
           ENNReal.ofReal (Rad / Real.sqrt Rt) := hw
       rw [h0] at hw'
       exact absurd hw' (not_lt_zero)
-  have hzt : z.1 ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric t) x.1
-      (2 * A / Real.sqrt Rt) := by
+  have hzt : z.1 ∈ riemannianBallOf mt x.1 (2 * A / Real.sqrt Rt) := by
     refine lt_of_lt_of_le hdt (ENNReal.ofReal_le_ofReal ?_)
     rw [div_le_div_iff₀ hsRk hsRt]
     nlinarith only [mul_le_mul_of_nonneg_left htk hA.le]
-  have hb := hmain K j T₀ records hcan hRr hord hacc hpinchW t ht1.1 ht1.2 x.1 q ρ hT₀t hq hqC'
+  have hb := hmain K j T₀ records hcan hRr hord hacc hpinch t ht1.1 ht1.2 x.1 q ρ hT₀t hq hqC'
     (by linarith only [hΛR, hRt'.1]) hΛt' hΛρ'
-    (riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric t) x.1
-      (2 * Rad / Real.sqrt Rk)) hU
-    (fun w hw hqw => hWt w hw hqw)
+    ballT hU
+    hWt
     (fun first hfl z' hz' B i hf hij v' hv' hwin hqv =>
       hslt first hfl z' hz' B i hf hij v' hv' (hwinT.trans hwin) hqv)
     (fun z' hz' v' hv' hwin hqv => hdert z' hz' v' hv' (hwinT.trans hwin) hqv)
@@ -593,15 +592,20 @@ theorem hlocBCD_of_localSupplies_gate_late_P6HP2 {P : OrientedThreeStage.{u}} {g
               ⟨p', hcross.mem_terminalRegularRegion ((Kh k).event (i k))⟩ (A / Real.sqrt (R k)),
             metricScalarAt ((Kh k).event (i k)).terminal.metric z ≤ QA * R k := by
   intro A hA
-  obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hQ, hΛ, hζ₀, hBw, hmain⟩ :=
+  obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hrest⟩ :=
     RetainedCoreHistory.terminal_scalar_bound_local_late_P6HP2 hεle κ C1 C2 hκ Cder Cgrad hphi A hA
       (max 4 Cg)
-  refine ⟨2 * Q, by positivity, ?_⟩
+  have hQ : 1 ≤ Q := hrest.1
+  have hΛ : 1 ≤ Λ := hrest.2.1
+  have hζ₀ : 0 < ζ₀ := hrest.2.2.1
+  have hBw : 0 < Bw := hrest.2.2.2.1
+  have hmain := hrest.2.2.2.2
+  refine ⟨2 * Q, by linarith only [hQ], ?_⟩
   intro ind c hc Kh Tn pT hTc aSeed haT hclock hone hsm hvol hTn2 hnrS seedTrace σ y R hsT has L
       hRdef
     hRpos hRr hL hsel hgood haS hTnS hroom hradii hdσ i hi
   have hrad : (0 : ℝ) < max (2 * Rad) 1 := lt_max_of_lt_right one_pos
-  have h3B : (0 : ℝ) < 3 * Bw := by positivity
+  have h3B : (0 : ℝ) < 3 * Bw := by linarith only [hBw]
   have hrec := hrecords Rrad ζ₀ (3 * Bw) Dcap hζ₀
     ind c hc Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y R hsT has L
     hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii i hi
@@ -642,10 +646,11 @@ theorem hlocBCD_of_localSupplies_gate_late_P6HP2 {P : OrientedThreeStage.{u}} {g
     (Kh k).activeStage_le_castSucc_P6HE (i k) (aSeed k) (by rw [← hσs]; exact haσ)
   have h2 : (i k).castSucc ≤ (Kh k).activeStage (Tn k) :=
     (Kh k).le_activeStage (Tn k) (i k).castSucc (by rw [← hσs] at hcs; exact hcs.le.trans hσT)
-  have hRx : metricScalarAt ((Kh k).event (i k)).terminal.metric
-      ⟨p', hcross.mem_terminalRegularRegion ((Kh k).event (i k))⟩ = R k := by
-    rw [MetricCutCapEvent.RegularCrossing.scalar_eq ((Kh k).event (i k))
-        (p := ⟨p', hcross.mem_terminalRegularRegion ((Kh k).event (i k))⟩) hcross, hRdef k,
+  let Ek := (Kh k).event (i k)
+  let zp : Ek.incoming.terminalRegularOpen :=
+    ⟨p', hcross.mem_terminalRegularRegion Ek⟩
+  have hRx : metricScalarAt Ek.terminal.metric zp = R k := by
+    rw [MetricCutCapEvent.RegularCrossing.scalar_eq Ek (p := zp) hcross, hRdef k,
       (Kh k).scalar_eq_of_heq_P6BT (i k) (hi k) hq]
   have hq4 : 4 * R k ≤ max 4 Cg * R k :=
     mul_le_mul_of_nonneg_right (le_max_left _ _) hRk.le
@@ -653,21 +658,23 @@ theorem hlocBCD_of_localSupplies_gate_late_P6HP2 {P : OrientedThreeStage.{u}} {g
     mul_le_mul_of_nonneg_right (le_max_right _ _) hRk.le
   have hqpos : 0 < max 4 Cg * R k := mul_pos (lt_max_of_lt_left (by norm_num)) hRk
   have hr : 2 * Rad / Real.sqrt (R k) ≤ L k / (2 * Real.sqrt (R k)) := by
-    rw [div_le_div_iff₀ hsR (by positivity)]
+    rw [div_le_div_iff₀ hsR (by linarith only [hsR])]
     have h4 : 4 * Rad ≤ L k := (le_max_left _ _).trans hLk
     nlinarith only [mul_nonneg (sub_nonneg.mpr h4) hsR.le]
-  have hδ : 0 < L k / (2 * Real.sqrt (R k)) := by positivity
+  have hδ : 0 < L k / (2 * Real.sqrt (R k)) := div_pos hLpos (by linarith only [hsR])
+  let Khk := ((F.tower.history (ind k)).rescale_P6N (c k) (hc k))
   have hCN := RetainedCoreHistory.eventually_witness_of_hwin_P6BT
-    ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)) (i k) (haT k) (seedTrace k) (hsT k)
-    (has k) (hi k) (y k) hRk hLpos haσ (hgood k) h1 h2 p' (hmk p' q hq hcross h1 h2 _ hδ) hr hq4
+    Khk (i k) (haT k) (seedTrace k) (hsT k)
+    (has k) (hi k) (y k) hRk hLpos haσ (hgood k) h1 h2 p'
+    (hmk p' q hq hcross h1 h2 (L k / (2 * Real.sqrt (R k))) hδ) hr hq4
   have hσ1 : 1 ≤ (σ k : ℝ) := (hone k).trans (Subtype.coe_le_coe.mpr (has k))
   have hΛt : 4 * Λ ≤ R k * (Kh k).time (i k).succ := by
     rw [← hσs]
     nlinarith only [hR4, hσ1, hRk]
   have hball : ∀ (t : ℝ) (z' : ((Kh k).stage (i k).castSucc).Carrier),
-      z' ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+      z' ∈ riemannianBallOf (Ek.incoming.flow.base.metric t) p'
         (2 * Rad / Real.sqrt (R k)) →
-      z' ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
+      z' ∈ riemannianBallOf (Ek.incoming.flow.base.metric t) p'
         (max (2 * Rad) 1 / Real.sqrt (R k)) := fun t z' hz' =>
     lt_of_lt_of_le hz' (ENNReal.ofReal_le_ofReal
       (div_le_div_of_nonneg_right (le_max_left _ _) hsR.le))
@@ -675,11 +682,11 @@ theorem hlocBCD_of_localSupplies_gate_late_P6HP2 {P : OrientedThreeStage.{u}} {g
   have hgk' := hgk p' q hq hcross
   have hkk' := hkk p' q hq hcross
   let records' := records_raise_P6HP2 (H := Kh k) (p := pp) (T₀ := T₀) (1 / 2) records
-  exact hmain ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)) (i k) (max T₀ (1 / 2))
+  exact hmain Khk (i k) (max T₀ (1 / 2))
     records'
     (fun i' hT b => hcan i' ((le_max_left T₀ (1 / 2)).trans hT) b) hRr' hord hacc
     (hpinch_slot_threshold_P6HP2 (Kh := Kh k) hpk T₀)
-    ⟨p', hcross.mem_terminalRegularRegion ((Kh k).event (i k))⟩ (R k)
+    zp (R k)
     (max 4 Cg * R k) (ρ k) hRx hRk hqpos le_rfl (by linarith only [hR4, hΛ]) hΛt hρk
     (by rw [hσs] at hT₀ haSk3; exact max_le hT₀ (by linarith only [haSk3, hone k]))
     (hdk'.mono fun t ht first hfl z' hz' B i' hf hij v' hv' hwin hqv =>
@@ -1112,12 +1119,22 @@ theorem hfootE_of_fresh_late_P6HP2 {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro Aseed hA
   have hAs : 0 < Aseed := zero_lt_one.trans hA
   obtain ⟨κ, hκ, Tf, hsup⟩ := hsupA Aseed hA
-  exact hfootE_of_terminalBCD_gate_P6F4 hε0 hε hC1f hC2f hm0 hm1 hkk
-    (hBCDE_of_localBCD_gate_P6F4
-      (hlocBCD_of_localSupplies_gate_late_P6HP2 hεle hκ hphi hmargin hrecords hpinch hderivL hgradL
-        (hkappaL_of_fresh_P6F4 (nr := fun s => q.neckRadius (4 * s / 3)) hAs hκ hsup
-          (hfpL_of_gate_P6F4 (nr := fun s => q.neckRadius (4 * s / 3)) hAs hmargin
-            (hdistLA Aseed hA))))
+  exact hfootE_of_terminalBCD_gate_P6F4 (P := P) (g := g) (F := F) (ε := ε) (C1 := C1)
+    (C2 := C2) (Ctime := Ctime) (C1f := C1f) (C2f := C2f) (m := m) (kk := kk) (Aseed := Aseed)
+    (q := q)
+    hε0 hε hC1f hC2f hm0 hm1 hkk
+    (hBCDE_of_localBCD_gate_P6F4 (P := P) (g := g) (F := F) (ε := ε) (C1 := C1) (C2 := C2)
+      (Ctime := Ctime) (C1f := C1f) (C2f := C2f) (Aseed := Aseed) (q := q)
+      (hlocBCD_of_localSupplies_gate_late_P6HP2 (P := P) (g := g) (F := F) (ε := ε) (C1 := C1)
+        (C2 := C2) (Ctime := Ctime) (Aseed := Aseed) (q := q) (κ := κ) (Cg := Cg)
+        (Cder := Cder) (Cgrad := Cgrad) (phi := phi)
+        hεle hκ hphi hmargin hrecords hpinch hderivL hgradL
+        (hkappaL_of_fresh_P6F4 (P := P) (g := g) (F := F) (ε := ε) (C1 := C1) (C2 := C2)
+          (Ctime := Ctime) (Aseed := Aseed) (nr := fun s => q.neckRadius (4 * s / 3))
+          (κ := κ) (Tf := Tf) hAs hκ hsup
+          (hfpL_of_gate_P6F4 (P := P) (g := g) (F := F) (ε := ε) (C1 := C1) (C2 := C2)
+            (Ctime := Ctime) (Aseed := Aseed) (nr := fun s => q.neckRadius (4 * s / 3))
+            hAs hmargin (hdistLA Aseed hA))))
       hscaleSep)
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

@@ -42,6 +42,70 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
 
+attribute [local instance] OrientedThreeStage.topology OrientedThreeStage.charts
+  OrientedThreeStage.smooth OrientedThreeStage.hausdorff OrientedThreeStage.compact
+
+/-- 性能辅助（`_C11KX`）：把 `IsManifold … 1` 的实例搜索固定到 `∞` 情形；语句/实例项逐字不变。 -/
+private local instance manifoldOne_of_infty {M : Type u} [TopologicalSpace M]
+    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] : IsManifold ThreeModel 1 M :=
+  IsManifold.of_le (n := ∞) (by decide)
+
+private local instance manifoldOne_of_infty_v {N : Type v} [TopologicalSpace N]
+    [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N] : IsManifold ThreeModel 1 N :=
+  IsManifold.of_le (n := ∞) (by decide)
+
+/-- 性能辅助（`_C11KX`）：开子流形 `↥U` 的实例搜索固定为既有实例（实例项逐字不变）。 -/
+private local instance opensTopology {P : OrientedThreeStage.{u}}
+    (U : TopologicalSpace.Opens P.Carrier) : TopologicalSpace ↥U := inferInstance
+
+private local instance opensCharted {P : OrientedThreeStage.{u}}
+    (U : TopologicalSpace.Opens P.Carrier) : ChartedSpace ThreeSpace ↥U := inferInstance
+
+private local instance opensManifold {P : OrientedThreeStage.{u}}
+    (U : TopologicalSpace.Opens P.Carrier) : IsManifold ThreeModel ∞ ↥U := inferInstance
+
+private local instance opensLocallyCompact {P : OrientedThreeStage.{u}}
+    (U : TopologicalSpace.Opens P.Carrier) : LocallyCompactSpace ↥U :=
+  ChartedSpace.locallyCompactSpace ThreeSpace U
+
+private local instance opensTopologyPM {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
+    (U : TopologicalSpace.Opens P.M) : TopologicalSpace ↥U := inferInstance
+
+private local instance opensChartedPM {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
+    (U : TopologicalSpace.Opens P.M) : ChartedSpace ThreeSpace ↥U := inferInstance
+
+private local instance opensManifoldPM {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
+    (U : TopologicalSpace.Opens P.M) : IsManifold ThreeModel ∞ ↥U := inferInstance
+
+private local instance opensLocallyCompactPM {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
+    (U : TopologicalSpace.Opens P.M) : LocallyCompactSpace ↥U :=
+  ChartedSpace.locallyCompactSpace ThreeSpace U
+
+/-- 性能辅助（`_C11KX`）：把 `IsManifold … 2`/`3` 的开子流形实例搜索固定到既有 `∞` 实例
+（`IsManifold.of_le`）；语句/实例项逐字不变。 -/
+private local instance opensManifoldTwo {P : OrientedThreeStage.{u}}
+    (U : TopologicalSpace.Opens P.Carrier) : IsManifold ThreeModel 2 ↥U :=
+  IsManifold.of_le (n := ∞) (by decide)
+
+private local instance opensManifoldThree {P : OrientedThreeStage.{u}}
+    (U : TopologicalSpace.Opens P.Carrier) : IsManifold ThreeModel 3 ↥U :=
+  IsManifold.of_le (n := ∞) (by decide)
+
+private local instance opensManifoldTwoPM {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
+    (U : TopologicalSpace.Opens P.M) : IsManifold ThreeModel 2 ↥U :=
+  IsManifold.of_le (n := ∞) (by decide)
+
+private local instance opensManifoldThreePM {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
+    (U : TopologicalSpace.Opens P.M) : IsManifold ThreeModel 3 ↥U :=
+  IsManifold.of_le (n := ∞) (by decide)
+
+/-- 性能辅助（`_C11KX`）：开子流形 `T2Space` 实例搜索固定为既有实例（实例项逐字不变）。 -/
+private local instance opensT2 {P : OrientedThreeStage.{u}}
+    (U : TopologicalSpace.Opens P.Carrier) : T2Space ↥U := inferInstance
+
+private local instance opensT2PM {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
+    (U : TopologicalSpace.Opens P.M) : T2Space ↥U := inferInstance
+
 /-- **叶 C3（`_C11KX`，binder）**：Cone3（`Cone3Window_P6WA:69`，
 `exists_nonnegative_local_flow_with_comparison_of_final_slab_window_window_P6WA`）逐字，
 `hderiv` / `hfinal` / `htested` 加 guard
@@ -443,8 +507,7 @@ theorem
     exact ⟨(mul_le_mul_of_nonneg_right (by linarith only [hm] : 1 - eta ≤ 1 - 1 / ((m : ℝ) + 2)) hg).trans
       hh.1, hh.2.trans (mul_le_mul_of_nonneg_right
         (by linarith only [hm] : 1 + 1 / ((m : ℝ) + 2) ≤ 1 + eta) hg)⟩
-  obtain ⟨j, hj, P₂, V, hp, hpath, tau, htau, g, hgb, hbase₂, hsol, hnonneg, C, hcenter, r, hr,
-      hcpt, hcap, hdist⟩ :=
+  obtain ⟨j, hj, P₂, V, hp, hpath, tau, htau, g, hrest0⟩ :=
     hC3
       (fun m => H (f (k m))) (fun m => time (f (k m)))
       (fun m => A (f (k m))) (fun m => hinit _) Ctime (fun m => q (f (k m))) (fun m => hq _)
@@ -454,6 +517,9 @@ theorem
       hκ hσ₀ (fun m => (hσQ (f (k m))).trans (mul_le_mul_of_nonneg_left
         (Real.sqrt_le_sqrt (hQQ₂ m)) (hσpos _).le)) (fun m => htested (f (k m)))
       Gcmp xW Fcmp hR₀ (fun m => (hcmp m).2.1) (fun m => rfl) hcapture hBconv
+  obtain ⟨hgb, hbase₂, hsol, hnonneg, hrest1⟩ := hrest0
+  obtain ⟨C, hcenter, hrest2⟩ := hrest1
+  obtain ⟨r, hr, hcpt, hcap, hdist⟩ := hrest2
   exact ⟨j, hj, fun n => qk (j n), fun n => lt_of_lt_of_le zero_lt_one (hqk1 (j n)),
     hratio.comp hj.tendsto_atTop, P₂, V, hp, hpath, tau, htau, g, hgb, hsol, hnonneg, hbase₂, C,
     hcenter, r, hr, hcpt, hcap, hdist⟩
@@ -806,13 +872,17 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_cha
       hbounds.1 hbounds.2
   have hQW' : Tendsto (fun n => metricScalarAt Pl.metric (xW' n : Pl.M)) atTop atTop :=
     hQW.comp (tendsto_add_atTop_nat N)
-  obtain ⟨j, hj, A₂, hA₂, hratio, P₂, V, hp, hpath, tau, htau, g, hgb, hsol, hnonneg, hbase₂,
-      C, hcenter, r, hr, hcpt, hcap, hdist⟩ :=
+  obtain ⟨j, hj, A₂, hA₂, hrest0⟩ :=
     exists_local_backward_limit_at_final_slab_end_of_eventual_traces_C11KX hC3
       H time A
       hinit hs Ctime q hq U a hderiv hfinal x hQ hqQ hQa hPhi hpinch hpinchFinal σ hκ
       hσ₀ hσQ htested hW hf Pl F M hcanonical W xW' hR₀ (fun n => (hN' n).1) hQW' hcompactW
       hθ₂ (fun m => htrace (m + N)) (fun m => hxWU (m + N))
+  obtain ⟨hratio, hrest1⟩ := hrest0
+  obtain ⟨P₂, V, hp, hpath, tau, htau, g, hrest2⟩ := hrest1
+  obtain ⟨hgb, hsol, hnonneg, hbase₂, hrest3⟩ := hrest2
+  obtain ⟨C, hcenter, hrest4⟩ := hrest3
+  obtain ⟨r, hr, hcpt, hcap, hdist⟩ := hrest4
   clear htrace hxWU hcanonical M F hf hW htested hσQ hpinchFinal hpinch hPhi hQa hqQ
     hQ hfinal hderiv hq hs hinit hC3 hκ hσ₀
   clear x U A H time Ctime q a σ Phi κ σ₀ eps C1 C2 f

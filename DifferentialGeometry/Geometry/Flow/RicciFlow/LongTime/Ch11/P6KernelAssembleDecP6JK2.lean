@@ -188,13 +188,32 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_noJ10_dec_P6JK2 {η₁ 
     haP hpinL hT₀ Tn aSeed haT hsT has pT seedTrace L hL Cg hgood hwin hdistC hanchor0 hbcadC
     hclock hsmall hhalf ha₀ hDmX hT₀X hRa hsepX hfinX hsel
   -- (1b) 条件形 witness / 导数界（`hdistC` 余量 `L/4 ≤ L`；closed-kappa 原文）
+  -- (1b) hdistC 余量放宽（L/4 ⇒ L）：同一证明体只展开一次（原本两处逐字拷贝）
+  have hdistCL : ∀ φ : ℕ → ℕ, StrictMono φ → ∀ D T Kc : ℝ, 0 < D → 0 < T → 0 ≤ Kc →
+        (∀ᶠ n in map φ atTop, (Kh n).isTracedRegion (σ n) (y n) (2 * D / Real.sqrt (R n))
+          (T / R n) (Kc * R n)) → ∀ᶠ n in map φ atTop,
+        ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
+            (D / Real.sqrt (R n)),
+        ∀ (v : Icc (0 : ℝ) (Kh n).horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
+          (σ n : ℝ) - T / R n ≤ v →
+        ∀ tr : BackwardPointTrace (Kh n) ((Kh n).activeStage v) ((Kh n).activeStage (σ n))
+            ((Kh n).activeStage_mono hvs) x,
+          riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
+              ((seedTrace n).point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
+                ((Kh n).activeStage_mono (hvs.trans (hsT n))))
+              (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvs)) ≤
+            riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
+                ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
+                  ((Kh n).activeStage_mono (hsT n))) (y n) +
+              ENNReal.ofReal (L n / Real.sqrt (R n)) := by
+    intro φ hφ D T Kc hD hT hKc htr
+    filter_upwards [hdistC φ hφ D T Kc hD hT hKc htr,
+      (hL.eventually_ge_atTop 0).filter_mono hφ.tendsto_atTop] with n hn hL0
+    intro x hx v hav hvs hvT tr
+    refine (hn x hx v hav hvs hvT tr).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
+    exact div_le_div_of_nonneg_right (by linarith only [hL0]) (Real.sqrt_nonneg _)
   obtain ⟨hwitC, hderivKC⟩ := hwitC_hderivC_of_hdistC_Cg_P6CD Kh Tn aSeed σ haT hsT has pT seedTrace
-    y R L hRpos hL hgood hwin (fun φ hφ D T Kc hD hT hKc htr => by
-      filter_upwards [hdistC φ hφ D T Kc hD hT hKc htr,
-        (hL.eventually_ge_atTop 0).filter_mono hφ.tendsto_atTop] with n hn hL0
-      intro x hx v hav hvs hvT tr
-      refine (hn x hx v hav hvs hvT tr).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
-      exact div_le_div_of_nonneg_right (by linarith) (Real.sqrt_nonneg _))
+    y R L hRpos hL hgood hwin hdistCL
   have hRt := tendsto_scalar_mul_time_of_window_P6LS hσ hRn hRpos hwin
   have hRlim : Tendsto R atTop atTop := tendsto_atTop_mono (fun n => (hRlt n).le)
     (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
@@ -212,20 +231,20 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_noJ10_dec_P6JK2 {η₁ 
   have hslab' : ∀ n, (K n).EventSlabsDerivative Ctime (qcan n) (Fin.last (K n).eventCount) :=
     fun n => RetainedCoreHistory.eventSlabsDerivative_mono_P6D (hslabK n) (hQq n)
   have hq0 (n : ℕ) : 0 < qcan n := by
-    have := hqcan n
-    have : (0 : ℝ) ≤ n := n.cast_nonneg
-    linarith
+    have hle : (n : ℝ) + 1 ≤ qcan n := hqcan n
+    have h0 : (0 : ℝ) ≤ n := n.cast_nonneg
+    linarith only [hle, h0]
   have hctime : ((2 * Ctime : ℝ≥0) : ℝ) = 2 * (Ctime : ℝ) := by push_cast; ring
   have hderG : ∀ n, ((K n).toHistory.event (j n)).incoming.DerivativeBoundBefore (2 * Ctime)
       (2 * qcan n) (t n) := fun n x v hv hR => by
     have hlt : qcan n < ((K n).toHistory.event (j n)).incoming.flow.scalar v x := by
-      have := hq0 n
-      linarith
+      have hq : 0 < qcan n := hq0 n
+      linarith only [hq, hR]
     have h := hslab' n (j n) (Fin.castSucc_lt_last _) x v ⟨hv.1, hv.2.trans (htj n)⟩ hlt
     rw [hctime]
     have h0 : 0 ≤ (Ctime : ℝ) * ((K n).toHistory.event (j n)).incoming.flow.scalar v x ^ 2 :=
       mul_nonneg Ctime.coe_nonneg (sq_nonneg _)
-    linarith
+    linarith only [h, h0]
   have hnot := fun n => (K n).not_capWindowPoint_prefix_of_late_P6N (j n).castSucc (recordsK n)
     (yG n) (hnotK n)
   have hnot' : ∀ n, ¬ ∃ (i : Fin ((K n).prefixAt (j n).castSucc).eventCount)
@@ -313,9 +332,9 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_noJ10_dec_P6JK2 {η₁ 
   have hT₀E : ∀ n, T₀ n ≤ aE n := fun n => (hT₀X n).trans (haa n)
   have hRaE : ∀ n, 1 ≤ R n * aE n := fun n => by
     have h1 : (1 : ℝ) ≤ R n := by
-      have := hRlt n
-      have : (0 : ℝ) ≤ n := n.cast_nonneg
-      linarith
+      have hlt : (n : ℝ) + 1 < R n := hRlt n
+      have h0 : (0 : ℝ) ≤ n := n.cast_nonneg
+      linarith only [hlt, h0]
     exact one_le_mul_of_one_le_of_one_le h1 ((hRa n).trans (haa n))
   have hsepE : ∀ M : ℝ, ∀ᶠ n in atTop, ∀ (e : Fin (Hs n).eventCount)
       (he : T₀ n ≤ (Hs n).time e.succ) b, (aE n : ℝ) < (Hs n).time e.succ →
@@ -356,12 +375,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_noJ10_dec_P6JK2 {η₁ 
     ρnc hradii hkappa hPhi hpinchK (Cs := Cg) (Cq := Cg) (qs := fun n => Cg * R n)
     (qd := fun n => Cg * R n) (fun _ => le_rfl) (fun _ => le_rfl) hwitC hderivKC hbcadC hRpos hRlim
     Hs rfl ts HEq.rfl ys hys Tn aSeed haT hsT has pT seedTrace L hL hgood
-    (fun φ hφ D T Kc hD hT hKc htr => by
-      filter_upwards [hdistC φ hφ D T Kc hD hT hKc htr,
-        (hL.eventually_ge_atTop 0).filter_mono hφ.tendsto_atTop] with n hn hL0
-      intro x hx v hav hvs hvT tr
-      refine (hn x hx v hav hvs hvT tr).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
-      exact div_le_div_of_nonneg_right (by linarith) (Real.sqrt_nonneg _))
+    hdistCL
     ts aE haTE (fun n => le_refl (ts n)) haTE pTE seedE haa hseedC hC20 hrX hsmallE hclockE a₀
     (fun n => (ha₀ n).le) hpinX hRaE p T₀ hT₀E recordsX (fun _ _ _ => rfl) hcanX hDmX hacc hmX hsepE
     hfinE hsel

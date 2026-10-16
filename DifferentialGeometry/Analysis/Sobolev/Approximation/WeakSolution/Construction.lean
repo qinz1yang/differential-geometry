@@ -113,168 +113,74 @@ theorem exists_const
     data_integrated_bound := ?_
   }, rfl, rfl⟩
   · intro Ω' hΩ'_open hΩ'_cc
+    let μ : Measure E := volume
     have h_volume_lt_top : volume Ω' < ⊤ :=
       lt_of_le_of_lt (measure_mono subset_closure) hΩ'_cc.measure_lt_top
-    set V : ℝ := (volume Ω').toReal with hV_def
+    set V : ℝ := (μ Ω').toReal with hV_def
     have hV_nn : 0 ≤ V := ENNReal.toReal_nonneg
-    have : IsFiniteMeasure (volume.restrict Ω') := by
+    have : IsFiniteMeasure (μ.restrict Ω') := by
       refine ⟨?_⟩
       rw [Measure.restrict_apply MeasurableSet.univ, Set.univ_inter]
       exact h_volume_lt_top
     have h_const_int : ∀ c : ℝ,
-        ∫ _x in Ω', c ∂(volume : Measure E) = c * V := by
+        ∫ _x in Ω', c ∂μ = c * V := by
       intro c
       rw [setIntegral_const, smul_eq_mul, mul_comm, hV_def]
       rfl
     refine ⟨V, hV_nn, fun _ => ?_⟩
-    have h_grad_each_int : ∀ j : Fin d,
-        ∫ y in Ω', ((fderiv ℝ u y) (EuclideanSpace.single j 1)) ^ 2
-            ∂(volume : Measure E) ≤ N_grad ^ 2 * V := by
-      intro j
-      have h_pt : ∀ y : E,
-          ((fderiv ℝ u y) (EuclideanSpace.single j 1)) ^ 2 ≤ N_grad ^ 2 := by
-        intro y
-        have h_abs := hN_grad_le j y
-        rw [show ((fderiv ℝ u y) (EuclideanSpace.single j 1)) ^ 2 =
-              |(fderiv ℝ u y) (EuclideanSpace.single j 1)| ^ 2 from (sq_abs _).symm]
-        exact pow_le_pow_left₀ (abs_nonneg _) h_abs 2
-      have h_int_lhs : Integrable
-          (fun y : E => ((fderiv ℝ u y) (EuclideanSpace.single j 1)) ^ 2)
-          (volume.restrict Ω') := by
-        have h_cont_sq : Continuous
-            (fun y : E => ((fderiv ℝ u y) (EuclideanSpace.single j 1)) ^ 2) :=
-          (h_grad_cont j).pow 2
-        refine MemLp.integrable (le_refl 1) ?_
-        refine MemLp.of_bound h_cont_sq.aestronglyMeasurable (N_grad ^ 2) ?_
-        rw [ae_restrict_iff' hΩ'_open.measurableSet]
-        refine Filter.Eventually.of_forall ?_
-        intro y _
+    have h_sq_pt : ∀ (g : E → ℝ), ∀ C : ℝ, (∀ x : E, |g x| ≤ C) →
+        ∀ y : E, (g y) ^ 2 ≤ C ^ 2 := by
+      intro g C hC y
+      rw [show (g y) ^ 2 = |g y| ^ 2 from (sq_abs _).symm]
+      exact pow_le_pow_left₀ (abs_nonneg _) (hC y) 2
+    have h_sq_int : ∀ (g : E → ℝ), Continuous g → ∀ C : ℝ, (∀ x : E, |g x| ≤ C) →
+        Integrable (fun y : E => (g y) ^ 2) (μ.restrict Ω') := by
+      intro g hg_cont C hC
+      have h_cont_sq : Continuous (fun y : E => (g y) ^ 2) := hg_cont.pow 2
+      refine MemLp.integrable (le_refl 1) ?_
+      refine MemLp.of_bound h_cont_sq.aestronglyMeasurable (C ^ 2) ?_
+      rw [ae_restrict_iff' hΩ'_open.measurableSet]
+      exact Filter.Eventually.of_forall fun y _ => by
         rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)]
-        exact h_pt y
-      have h_int_rhs : Integrable (fun _ : E => N_grad ^ 2)
-          (volume.restrict Ω') := integrable_const _
-      have h_le_int :
-          ∫ y in Ω', ((fderiv ℝ u y) (EuclideanSpace.single j 1)) ^ 2
-              ∂(volume : Measure E) ≤
-          ∫ _y in Ω', N_grad ^ 2 ∂(volume : Measure E) := by
-        refine integral_mono_ae h_int_lhs h_int_rhs ?_
-        refine Filter.Eventually.of_forall ?_; exact h_pt
-      rw [h_const_int (N_grad ^ 2)] at h_le_int
-      exact h_le_int
-    have h_u_sq_int : ∫ y in Ω', (u y) ^ 2 ∂(volume : Measure E) ≤ M_u ^ 2 * V := by
-      have h_pt : ∀ y : E, (u y) ^ 2 ≤ M_u ^ 2 := by
-        intro y
-        have h_abs := hM_u_le y
-        rw [show (u y) ^ 2 = |u y| ^ 2 from (sq_abs _).symm]
-        exact pow_le_pow_left₀ (abs_nonneg _) h_abs 2
-      have h_int_lhs : Integrable (fun y : E => (u y) ^ 2)
-          (volume.restrict Ω') := by
-        have h_cont_sq : Continuous (fun y : E => (u y) ^ 2) :=
-          hu_cont.pow 2
-        refine MemLp.integrable (le_refl 1) ?_
-        refine MemLp.of_bound h_cont_sq.aestronglyMeasurable (M_u ^ 2) ?_
-        rw [ae_restrict_iff' hΩ'_open.measurableSet]
-        refine Filter.Eventually.of_forall ?_
-        intro y _
-        rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)]
-        exact h_pt y
-      have h_int_rhs : Integrable (fun _ : E => M_u ^ 2)
-          (volume.restrict Ω') := integrable_const _
-      have h_le_int :
-          ∫ y in Ω', (u y) ^ 2 ∂(volume : Measure E) ≤
-          ∫ _y in Ω', M_u ^ 2 ∂(volume : Measure E) := by
-        refine integral_mono_ae h_int_lhs h_int_rhs ?_
-        refine Filter.Eventually.of_forall ?_; exact h_pt
-      rw [h_const_int (M_u ^ 2)] at h_le_int
-      exact h_le_int
-    have h_f_sq_int : ∫ y in Ω', (f y) ^ 2 ∂(volume : Measure E) ≤ M_f ^ 2 * V := by
-      have h_pt : ∀ y : E, (f y) ^ 2 ≤ M_f ^ 2 := by
-        intro y
-        have h_abs := hM_f_le y
-        rw [show (f y) ^ 2 = |f y| ^ 2 from (sq_abs _).symm]
-        exact pow_le_pow_left₀ (abs_nonneg _) h_abs 2
-      have h_int_lhs : Integrable (fun y : E => (f y) ^ 2)
-          (volume.restrict Ω') := by
-        have h_cont_sq : Continuous (fun y : E => (f y) ^ 2) :=
-          hf_cont.pow 2
-        refine MemLp.integrable (le_refl 1) ?_
-        refine MemLp.of_bound h_cont_sq.aestronglyMeasurable (M_f ^ 2) ?_
-        rw [ae_restrict_iff' hΩ'_open.measurableSet]
-        refine Filter.Eventually.of_forall ?_
-        intro y _
-        rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)]
-        exact h_pt y
-      have h_int_rhs : Integrable (fun _ : E => M_f ^ 2)
-          (volume.restrict Ω') := integrable_const _
-      have h_le_int :
-          ∫ y in Ω', (f y) ^ 2 ∂(volume : Measure E) ≤
-          ∫ _y in Ω', M_f ^ 2 ∂(volume : Measure E) := by
-        refine integral_mono_ae h_int_lhs h_int_rhs ?_
-        refine Filter.Eventually.of_forall ?_; exact h_pt
-      rw [h_const_int (M_f ^ 2)] at h_le_int
-      exact h_le_int
+        exact h_sq_pt g C hC y
+    have h_sq_le : ∀ (g : E → ℝ), Continuous g → ∀ C : ℝ, (∀ x : E, |g x| ≤ C) →
+        ∫ y in Ω', (g y) ^ 2 ∂μ ≤ C ^ 2 * V := by
+      intro g hg_cont C hC
+      have h_le_int := integral_mono_ae (h_sq_int g hg_cont C hC) (integrable_const (C ^ 2))
+        (Filter.Eventually.of_forall (h_sq_pt g C hC))
+      rwa [h_const_int (C ^ 2)] at h_le_int
     have h_grad_sum_int :
         ∫ y in Ω', ∑ j : Fin d,
             ((fderiv ℝ u y) (EuclideanSpace.single j 1)) ^ 2
-          ∂(volume : Measure E) ≤
+          ∂μ ≤
           (Fintype.card (Fin d) : ℝ) * N_grad ^ 2 * V := by
       have h_sum_swap :
           ∫ y in Ω', ∑ j : Fin d,
               ((fderiv ℝ u y) (EuclideanSpace.single j 1)) ^ 2
-            ∂(volume : Measure E) =
+            ∂μ =
           ∑ j : Fin d, ∫ y in Ω',
               ((fderiv ℝ u y) (EuclideanSpace.single j 1)) ^ 2
-            ∂(volume : Measure E) := by
-        refine integral_finsetSum (μ := volume.restrict Ω') Finset.univ ?_
+            ∂μ := by
+        refine integral_finsetSum (μ := μ.restrict Ω') Finset.univ ?_
         intro j _
-        have h_cont_sq : Continuous
-            (fun y : E => ((fderiv ℝ u y) (EuclideanSpace.single j 1)) ^ 2) :=
-          (h_grad_cont j).pow 2
-        have h_pt : ∀ y : E,
-            ((fderiv ℝ u y) (EuclideanSpace.single j 1)) ^ 2 ≤ N_grad ^ 2 := by
-          intro y
-          have h_abs := hN_grad_le j y
-          rw [show ((fderiv ℝ u y) (EuclideanSpace.single j 1)) ^ 2 =
-                |(fderiv ℝ u y) (EuclideanSpace.single j 1)| ^ 2 from (sq_abs _).symm]
-          exact pow_le_pow_left₀ (abs_nonneg _) h_abs 2
-        refine MemLp.integrable (le_refl 1) ?_
-        refine MemLp.of_bound h_cont_sq.aestronglyMeasurable (N_grad ^ 2) ?_
-        rw [ae_restrict_iff' hΩ'_open.measurableSet]
-        refine Filter.Eventually.of_forall ?_
-        intro y _
-        rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)]
-        exact h_pt y
+        exact h_sq_int (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single j 1))
+          (h_grad_cont j) N_grad (hN_grad_le j)
       rw [h_sum_swap]
-      have h_sum_le :
-          ∑ j : Fin d, ∫ y in Ω',
-              ((fderiv ℝ u y) (EuclideanSpace.single j 1)) ^ 2
-            ∂(volume : Measure E) ≤
-          ∑ _j : Fin d, N_grad ^ 2 * V :=
-        Finset.sum_le_sum (fun j _ => h_grad_each_int j)
       have h_const_sum :
           ∑ _j : Fin d, N_grad ^ 2 * V =
             (Fintype.card (Fin d) : ℝ) * N_grad ^ 2 * V := by
         rw [Finset.sum_const, Finset.card_univ]
         ring
-      rw [h_const_sum] at h_sum_le
-      exact h_sum_le
-    have h_combined :
-        (∫ y in Ω',
-            ∑ j : Fin d,
-              ((fderiv ℝ u y) (EuclideanSpace.single j 1)) ^ 2
-          ∂(volume : Measure E)) +
-        (∫ y in Ω', (u y) ^ 2 ∂(volume : Measure E)) +
-        (∫ y in Ω', (f y) ^ 2 ∂(volume : Measure E)) ≤
-          (Fintype.card (Fin d) : ℝ) * N_grad ^ 2 * V + M_u ^ 2 * V + M_f ^ 2 * V := by
-      have h1 := h_grad_sum_int
-      have h2 := h_u_sq_int
-      have h3 := h_f_sq_int
-      linarith
+      rw [← h_const_sum]
+      exact Finset.sum_le_sum (fun j _ =>
+        h_sq_le (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single j 1))
+          (h_grad_cont j) N_grad (hN_grad_le j))
     have h_combine_eq :
         (Fintype.card (Fin d) : ℝ) * N_grad ^ 2 * V + M_u ^ 2 * V + M_f ^ 2 * V =
           V * D := by
       rw [hD_def]; ring
-    rw [h_combine_eq] at h_combined
-    exact h_combined
+    rw [← h_combine_eq]
+    exact add_le_add (add_le_add h_grad_sum_int (h_sq_le u hu_cont M_u hM_u_le))
+      (h_sq_le f hf_cont M_f hM_f_le)
 
 end DifferentialGeometry.Analysis.Sobolev.BoundedSmoothSolutionSequence

@@ -47,48 +47,29 @@ theorem ball_interior_laplacian_schauder_estimate
     (hfHolder : HolderWith Kf alpha (coreLap d2u : V → F)) :
     eContDiffHolderGaugeOn 2 alpha (Metric.closedBall center rho) (u : V → F) ≤
       ballInteriorLaplacianSchauderConst center (hrho.trans hrhor.le) hrR
-        alpha Ku Kdu Kf u du d2u := by
+        alpha Ku Kdu Kf u du d2u :=
   let chi := ballCutoffBoundedContinuousFunction center (hrho.trans hrhor.le) hrR
   let dchi := ballCutoffFDerivBoundedContinuousFunction center (hrho.trans hrhor.le) hrR
   let d2chi := ballCutoffFDeriv2BoundedContinuousFunction center (hrho.trans hrhor.le) hrR
-  have hsU : Metric.closedBall center rho ⊆ Metric.ball center r := by
-    intro x hx
-    exact Metric.mem_ball.mpr
-      ((Metric.mem_closedBall.mp hx).trans_lt hrhor)
-  have hchiOne : ∀ x ∈ Metric.ball center r, chi x = 1 := by
-    intro x hx
-    exact ballCutoff_eq_one_of_mem_closedBall
-      (hrho.trans hrhor.le) hrR (Metric.ball_subset_closedBall hx)
-  have hchi : ∀ x, HasFDerivAt (chi : V → Real) (dchi x) x := by
-    intro x
-    exact hasFDerivAt_ballCutoff center r R x
-  have hdchi : ∀ x,
-      HasFDerivAt (dchi : V → V →L[Real] Real) (d2chi x) x := by
-    intro x
-    exact hasFDerivAt_ballCutoffFDeriv center r R x
-  have hchiHolder :
-      HolderWith (ballCutoffHolderConst r R) alpha (chi : V → Real) :=
-    ballCutoff_holderWith (hrho.trans hrhor.le) hrR halpha0.le halpha1.le
-  have hdchiHolder :
-      HolderWith (ballCutoffFDerivHolderConst r R) alpha
-        (dchi : V → V →L[Real] Real) :=
-    ballCutoffFDeriv_holderWith
-      (hrho.trans hrhor.le) hrR halpha0.le halpha1.le
-  have hlapchiHolder :
-      HolderWith (ballCutoffLaplacianHolderConst (V := V) r R) alpha
-        (coreLap d2chi : V → Real) := by
-    have heq : (coreLap d2chi : V → Real) =
-        ballCutoffLaplacian center r R := by
-      funext x
-      exact coreLap_ballCutoffFDeriv2BoundedContinuousFunction center
-        (hrho.trans hrhor.le) hrR x
-    rw [heq]
-    exact ballCutoffLaplacian_holderWith (V := V) (center := center)
-      (hrho.trans hrhor.le) hrR halpha0.le halpha1.le
-  exact interior_laplacian_schauder_estimate_of_cutoff
+  interior_laplacian_schauder_estimate_of_cutoff
     (s := Metric.closedBall center rho) (U := Metric.ball center r)
-    Metric.isOpen_ball hsU halpha0 halpha1 chi dchi d2chi u du d2u
-    hchiOne hchi hdchi hu hdu hchiHolder hdchiHolder hlapchiHolder
+    Metric.isOpen_ball
+    (fun x hx => Metric.mem_ball.mpr
+      ((Metric.mem_closedBall.mp hx).trans_lt hrhor))
+    halpha0 halpha1 chi dchi d2chi u du d2u
+    (fun x hx => ballCutoff_eq_one_of_mem_closedBall
+      (hrho.trans hrhor.le) hrR (Metric.ball_subset_closedBall hx))
+    (fun x => hasFDerivAt_ballCutoff center r R x)
+    (fun x => hasFDerivAt_ballCutoffFDeriv center r R x)
+    hu hdu
+    (ballCutoff_holderWith (hrho.trans hrhor.le) hrR halpha0.le halpha1.le)
+    (ballCutoffFDeriv_holderWith
+      (hrho.trans hrhor.le) hrR halpha0.le halpha1.le)
+    (by
+      rw [funext fun x => coreLap_ballCutoffFDeriv2BoundedContinuousFunction
+        center (hrho.trans hrhor.le) hrR x]
+      exact ballCutoffLaplacian_holderWith (V := V) (center := center)
+        (hrho.trans hrhor.le) hrR halpha0.le halpha1.le)
     huHolder hduHolder hfHolder
 
 theorem ball_interior_laplacian_schauder_estimate_midpoint
@@ -108,10 +89,10 @@ theorem ball_interior_laplacian_schauder_estimate_midpoint
       ballInteriorLaplacianSchauderConst center
         (show 0 ≤ (rho + R) / 2 by nlinarith)
         (show (rho + R) / 2 < R by nlinarith)
-        alpha Ku Kdu Kf u du d2u := by
-  exact ball_interior_laplacian_schauder_estimate hrho
-    (show rho < (rho + R) / 2 by nlinarith)
-    (show (rho + R) / 2 < R by nlinarith)
+        alpha Ku Kdu Kf u du d2u :=
+  ball_interior_laplacian_schauder_estimate hrho
+    (show rho < (rho + R) / 2 by linarith)
+    (show (rho + R) / 2 < R by linarith)
     halpha0 halpha1 u du d2u hu hdu huHolder hduHolder hfHolder
 
 end DifferentialGeometry.Analysis.Schauder

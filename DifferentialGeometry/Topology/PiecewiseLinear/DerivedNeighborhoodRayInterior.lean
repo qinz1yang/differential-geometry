@@ -19,8 +19,9 @@ theorem isEmbedding_derivedNeighborhoodRay (A K : Geometry.SimplicialComplex ℝ
     [Finite A.faces] (hA : IsCombinatorialManifoldWithBoundary 3 A)
     (hKA : K.faces ⊆ A.faces) (hKint : K.space ⊆ interior A.space) :
     _root_.Topology.IsEmbedding (derivedNeighborhoodRay A K) :=
-  isEmbedding_derivedNeighborhoodRay_of_subset_interior A K hKA
-    (derivedNeighborhood_space_subset_interior (n := 2) finrank_euclideanSpace_fin hA hKA hKint)
+  isEmbedding_derivedNeighborhoodRay_of_subset_interior (E := E3) A K hKA
+    (derivedNeighborhood_space_subset_interior (E := E3) (n := 2) finrank_euclideanSpace_fin hA hKA
+      hKint)
 
 open Classical in
 theorem range_derivedNeighborhoodRay (A K : Geometry.SimplicialComplex ℝ E3)
@@ -28,7 +29,8 @@ theorem range_derivedNeighborhoodRay (A K : Geometry.SimplicialComplex ℝ E3)
     (hKA : K.faces ⊆ A.faces) (hKint : K.space ⊆ interior A.space) :
     Set.range (derivedNeighborhoodRay A K) =
       interior (derivedNeighborhood A K).space \ K.space :=
-  range_derivedNeighborhoodRay_of_subset_interior A K hKA
-    (derivedNeighborhood_space_subset_interior (n := 2) finrank_euclideanSpace_fin hA hKA hKint)
+  range_derivedNeighborhoodRay_of_subset_interior (E := E3) A K hKA
+    (derivedNeighborhood_space_subset_interior (E := E3) (n := 2) finrank_euclideanSpace_fin hA hKA
+      hKint)
 
 end DifferentialGeometry.Topology.PiecewiseLinear

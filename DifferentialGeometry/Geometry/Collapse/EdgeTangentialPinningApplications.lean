@@ -51,24 +51,26 @@ theorem exists_pinned_edge_tangential_coordinate (g : SmoothRiemannianMetric I M
           intrinsicGeodesic g hEnorm y v (dist y a) = a →
           ∀ X : TangentSpace I y,
             |mvfderiv (I := I) f y X - g.inner y v X| ≤ ι * Real.sqrt (g.inner y X X) := by
-  obtain ⟨σ₀, hσ₀, hpin⟩ := exists_edge_tangential_pinning hι
-  set σ : ℝ := min σ₀ (1 / 2) with hσdef
-  have hσ : 0 < σ := lt_min hσ₀ (by norm_num)
-  have hσσ₀ : σ ≤ σ₀ := min_le_left _ _
-  have hσone : σ < 1 := (min_le_right _ _).trans_lt (by norm_num)
-  refine ⟨σ₀, hσ₀, fun Δ hΔ => ?_⟩
-  obtain ⟨β₀, hβ₀, hcoord⟩ := exists_edge_tangential_coordinate hΔ hμ hσ hσone
-  obtain ⟨b₁, hb₁, hpinΔ⟩ := hpin Δ (by linarith)
-  refine ⟨min β₀ b₁, lt_min hβ₀ hb₁, fun b hb hbsmall α hsec => ?_⟩
-  obtain ⟨f, O, hO, hCO, hf, hfp, hfl, hvalue, htest⟩ :=
-    hcoord b hb (hbsmall.trans_le (min_le_left _ _)) E H I M g hEnorm Y p y₀ α hsec
-  refine ⟨f, O, hO, hCO, hf, hfp, hvalue, fun y hy a ha1 ha2 hD v hv hva X => ?_⟩
-  have hyO : y ∈ O := hCO (mem_closedBall.mpr (by
-    have : dist y p < 16 * Δ := hy
-    linarith))
-  have hfy : MDifferentiableAt I 𝓘(ℝ, ℝ) f y :=
-    ((hf y hyO).contMDiffAt (hO.mem_nhds hyO)).mdifferentiableAt (by simp)
-  exact hpinΔ σ σ₀ b hσ.le hσσ₀ le_rfl hb (hbsmall.trans_le (min_le_right _ _)) E H I M g
-    hEnorm Y p y₀ α hsec f hfl htest y hy hfy a ha1 ha2 hD v hv hva X
+  obtain ⟨σ₀, hσ₀hpin⟩ := exists_edge_tangential_pinning hι
+  let σ : ℝ := min σ₀ (1 / 2)
+  have hσs : 0 < σ ∧ σ ≤ σ₀ ∧ σ < 1 :=
+    ⟨lt_min hσ₀hpin.1 one_half_pos, min_le_left _ _, (min_le_right _ _).trans_lt one_half_lt_one⟩
+  refine ⟨σ₀, hσ₀hpin.1, fun Δ hΔ => ?_⟩
+  obtain ⟨β₀, hβ₀hcoord⟩ := exists_edge_tangential_coordinate hΔ hμ hσs.1 hσs.2.2
+  obtain ⟨b₁, hb₁hpin⟩ := hσ₀hpin.2 Δ (zero_lt_one.trans_le hΔ)
+  refine ⟨min β₀ b₁, lt_min hβ₀hcoord.1 hb₁hpin.1, fun b hb hbsmall α hsec => ?_⟩
+  obtain ⟨f, O, hbody⟩ :=
+    hβ₀hcoord.2 b hb (hbsmall.trans_le (min_le_left _ _)) E H I M g hEnorm Y p y₀ α hsec
+  exact ⟨f, O, hbody.1, hbody.2.1, hbody.2.2.1, hbody.2.2.2.1, hbody.2.2.2.2.2.1,
+    fun y hy a ha1 ha2 hD v hv hva X =>
+      let hO : IsOpen O := hbody.1
+      let hyO : y ∈ O := hbody.2.1 (mem_closedBall.mpr (by
+        have : dist y p < 16 * Δ := hy
+        linarith))
+      let hfy : MDifferentiableAt I 𝓘(ℝ, ℝ) f y :=
+        ((hbody.2.2.1 y hyO).contMDiffAt (hO.mem_nhds hyO)).mdifferentiableAt (by simp)
+      hb₁hpin.2 σ σ₀ b (le_of_lt hσs.1) hσs.2.1 le_rfl hb (hbsmall.trans_le (min_le_right _ _))
+        E H I M g hEnorm Y p y₀ α hsec f hbody.2.2.2.2.1 hbody.2.2.2.2.2.2 y hy hfy a ha1
+        ha2 hD v hv hva X⟩
 
 end DifferentialGeometry.Geometry.Collapse

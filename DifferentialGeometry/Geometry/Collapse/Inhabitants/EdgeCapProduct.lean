@@ -91,9 +91,7 @@ theorem capThree_physical_inner (ε : ℝ) (hε : 0 < ε) (p : ℝ × E2)
       (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) (𝓡 3) capProductCoordinates p v)
       (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) (𝓡 3) capProductCoordinates p w) =
         (capProductMetric ε hε).inner p v w := by
-  have h := congrArg (fun g : SmoothRiemannianMetric (𝓘(ℝ, ℝ).prod (𝓡 2)) (ℝ × E2) =>
-    g.inner p v w) (capThree_pullback ε hε)
-  simpa only [Diffeomorph.pullbackMetricCross_inner] using h
+  rw [← capThree_pullback ε hε, Diffeomorph.pullbackMetricCross_inner]
 
 theorem capProductRm (ε : ℝ) (hε : 0 < ε) (p : ℝ × E2)
     (u v : TangentSpace (𝓘(ℝ, ℝ).prod (𝓡 2)) p) :
@@ -106,11 +104,7 @@ theorem capProductRm (ε : ℝ) (hε : 0 < ε) (p : ℝ × E2)
 theorem capThreeSectional (ε : ℝ) (hε : 0 < ε) (x : E3) :
     SectionalBoundedBelowAt (capThreeMetric ε hε) x 0 := by
   intro u v
-  rw [zero_mul]
-  change 0 ≤ metricRm04StandardAt
-    (Diffeomorph.pullbackMetricCross (capProductMetric ε hε) capProductCoordinates.symm)
-    x u v v u
-  rw [metricRm04Standard_pullbackCross]
+  rw [zero_mul, capThreeMetric, metricRm04Standard_pullbackCross]
   exact capProductRm ε hε _ _ _
 
 theorem capThree_physical_product (ε : ℝ) (hε : 0 < ε) (p : ℝ × E2)
@@ -198,7 +192,7 @@ theorem capProductEDist_slab (ε : ℝ) (hε : 0 < ε) (Δ : ℝ) (p : ℝ × E2
   apply (capProductEDist_zero_le ε hε p).trans
   apply ENNReal.ofReal_le_ofReal
   have hr := (capHeight_norm_le ε hε p.2).trans hF
-  linarith
+  linarith only [ht, hr]
 
 theorem capHeight_contDiff (ε : ℝ) : ContDiff ℝ ∞ (capHeight ε) :=
   contDiff_const.mul smoothRadius_contDiff

@@ -140,12 +140,12 @@ theorem not_orientedBallChartStraighteningAwayFromCompact :
     rw [hsdef, norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)]
     simp
   have hr : (0 : ℝ) < 1 / 8 := by norm_num
-  have hs : ‖s‖ + 2 * (1 / 8 : ℝ) ≤ 2 := by rw [hnorm]; norm_num
+  have hs : ‖s‖ + 2 * (1 / 8 : ℝ) ≤ 2 := by norm_num [hnorm]
   set ρ : ℝ := 6 / 5 with hρdef
-  have hρpos : 0 < ρ := by rw [hρdef]; norm_num
-  have hρle : ρ ≤ 2 := by rw [hρdef]; norm_num
-  have hρgt1 : 1 < ρ := by rw [hρdef]; norm_num
-  have hρlt : ρ + 1 / 8 < ‖s‖ := by rw [hρdef, hnorm]; norm_num
+  have hρgt1 : 1 < ρ := by norm_num [hρdef]
+  have hρlt : ρ + 1 / 8 < ‖s‖ := by norm_num [hρdef, hnorm]
+  have hρpos : 0 < ρ := lt_trans zero_lt_one hρgt1
+  have hρle : ρ ≤ 2 := by norm_num [hρdef]
   let b : OrientedBallEmbedding M.Carrier M.orientation :=
     OrientedBallEmbedding.ofOrientedBallChart c
   let b' : OrientedBallEmbedding M.Carrier M.orientation :=
@@ -155,11 +155,15 @@ theorem not_orientedBallChartStraighteningAwayFromCompact :
   have hb' : b'.chart = (c.affine s (1 / 8) hr hs).chart := rfl
   have hsrc : ∀ {x : ThreeSpace}, ‖x‖ ≤ 2 → x ∈ c.chart.source := fun hx =>
     c.closedBall_subset_source (by simpa [Metric.mem_closedBall, dist_eq_norm] using hx)
+  have hsrc1 : ∀ {x : ThreeSpace}, ‖x‖ ≤ 1 → x ∈ c.chart.source := fun hx =>
+    hsrc (by linarith only [hx])
+  have hsrcρ : ∀ {x : ThreeSpace}, ‖x‖ ≤ ρ → x ∈ c.chart.source := fun hx =>
+    hsrc (hx.trans hρle)
   have hcontSph : ContinuousOn (c.chart : ThreeSpace → M.Carrier)
       (Metric.sphere (0 : ThreeSpace) ρ) :=
     c.chart.contMDiffOn_toFun.continuousOn.mono fun x hx => by
       rw [Metric.mem_sphere, dist_eq_norm, sub_zero] at hx
-      exact hsrc (by rw [hx]; exact hρle)
+      exact hsrc (hx.le.trans hρle)
   have hcontBall : ContinuousOn (c.chart : ThreeSpace → M.Carrier)
       (Metric.closedBall (0 : ThreeSpace) ρ) :=
     c.chart.contMDiffOn_toFun.continuousOn.mono fun x hx => by
@@ -171,44 +175,36 @@ theorem not_orientedBallChartStraighteningAwayFromCompact :
   have hdisj : Disjoint (b.chart '' Metric.closedBall (0 : ThreeSpace) 1) C := by
     rw [hb, Set.disjoint_left]
     rintro y ⟨x, hx, rfl⟩ ⟨z, hz, hzy⟩
-    have hx1 : ‖x‖ ≤ 1 := by
-      rw [Metric.mem_closedBall, dist_eq_norm, sub_zero] at hx
-      exact hx
-    have hzρ : ‖z‖ = ρ := by
-      rw [Metric.mem_sphere, dist_eq_norm, sub_zero] at hz
-      exact hz
+    have hx1 : ‖x‖ ≤ 1 := by simpa [Metric.mem_closedBall, dist_eq_norm] using hx
+    have hzρ : ‖z‖ = ρ := by simpa [Metric.mem_sphere, dist_eq_norm] using hz
     have hinj : x = z :=
-      c.chart.toPartialEquiv.injOn (hsrc (by linarith)) (hsrc (by linarith)) hzy.symm
+      c.chart.toPartialEquiv.injOn (hsrc1 hx1) (hsrcρ hzρ.le) hzy.symm
     rw [← hinj] at hzρ
-    linarith
+    exact absurd (hzρ ▸ hx1) (not_le.mpr hρgt1)
   have hdisj' : Disjoint (b'.chart '' Metric.closedBall (0 : ThreeSpace) 1) C := by
     rw [hb', Set.disjoint_left]
     rintro y ⟨x, hx, rfl⟩ ⟨z, hz, hzy⟩
     rw [DifferentialGeometry.Topology.OrientedBallChart.affine_apply] at hzy
-    have hx1 : ‖x‖ ≤ 1 := by
-      rw [Metric.mem_closedBall, dist_eq_norm, sub_zero] at hx
-      exact hx
-    have hzρ : ‖z‖ = ρ := by
-      rw [Metric.mem_sphere, dist_eq_norm, sub_zero] at hz
-      exact hz
+    have hx1 : ‖x‖ ≤ 1 := by simpa [Metric.mem_closedBall, dist_eq_norm] using hx
+    have hzρ : ‖z‖ = ρ := by simpa [Metric.mem_sphere, dist_eq_norm] using hz
     have hshift2 : ‖s + (1 / 8 : ℝ) • x‖ ≤ 2 := by
       have hsm : ‖(1 / 8 : ℝ) • x‖ = 1 / 8 * ‖x‖ := by
-        rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 1 / 8)]
+        rw [norm_smul, Real.norm_eq_abs, abs_of_pos hr]
       calc ‖s + (1 / 8 : ℝ) • x‖ ≤ ‖s‖ + ‖(1 / 8 : ℝ) • x‖ := norm_add_le _ _
         _ = 3 / 2 + 1 / 8 * ‖x‖ := by rw [hnorm, hsm]
-        _ ≤ 2 := by nlinarith
+        _ ≤ 2 := by linarith only [hx1]
     have hinj : s + (1 / 8 : ℝ) • x = z :=
-      c.chart.toPartialEquiv.injOn (hsrc hshift2) (hsrc (by linarith)) hzy.symm
+      c.chart.toPartialEquiv.injOn (hsrc hshift2) (hsrcρ hzρ.le) hzy.symm
     have hstep : ‖s‖ - 1 / 8 ≤ ‖z‖ := by
       rw [← hinj]
       have h := norm_sub_le (s + (1 / 8 : ℝ) • x) ((1 / 8 : ℝ) • x)
       rw [add_sub_cancel_right] at h
       have hsm : ‖(1 / 8 : ℝ) • x‖ ≤ 1 / 8 := by
-        rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 1 / 8)]
-        linarith
-      linarith
+        rw [norm_smul, Real.norm_eq_abs, abs_of_pos hr]
+        linarith only [hx1]
+      linarith only [h, hsm]
     rw [hzρ] at hstep
-    linarith
+    linarith only [hstep, hρlt]
   obtain ⟨J, K, hK, hKC, hJ0, hJc, hJi, hfix, hfixi, hmatch⟩ :=
     h M.Carrier M.orientation b b' C hC hdisj hdisj'
   let γ : ℝ → M.Carrier := fun t => J t (b.chart 0)
@@ -217,39 +213,34 @@ theorem not_orientedBallChartStraighteningAwayFromCompact :
   have hγ0 : γ 0 = c.chart 0 := by
     simp only [γ, hJ0, Diffeomorph.coe_refl, id_eq, hb]
   have hγ1 : γ 1 = c.chart s := by
-    have h1 := hmatch (0 : ThreeSpace) (Metric.mem_closedBall_self (by norm_num : (0 : ℝ) ≤ 1))
-    rw [hb', DifferentialGeometry.Topology.OrientedBallChart.affine_apply] at h1
-    simpa only [smul_zero, add_zero] using h1
+    simpa only [γ, hb', DifferentialGeometry.Topology.OrientedBallChart.affine_apply, smul_zero,
+      add_zero] using hmatch (0 : ThreeSpace) (Metric.mem_closedBall_self zero_le_one)
   have hb0notC : b.chart 0 ∉ C := fun hmem =>
-    Set.disjoint_left.mp hdisj ⟨0, Metric.mem_closedBall_self (by norm_num), rfl⟩ hmem
+    Set.disjoint_left.mp hdisj ⟨0, Metric.mem_closedBall_self zero_le_one, rfl⟩ hmem
   have havoid : ∀ t, γ t ∉ C := by
     intro t ht
     have htK : γ t ∉ K := fun hk => Set.disjoint_left.mp hKC hk ht
-    have h1 : (J t).symm (J t (b.chart 0)) = b.chart 0 := (J t).symm_apply_apply (b.chart 0)
-    have h2 : (J t).symm (J t (b.chart 0)) = γ t := hfixi t htK
-    have heq : (b.chart 0 : M.Carrier) = γ t := by rw [← h1, h2]
+    have heq : (b.chart 0 : M.Carrier) = γ t := by
+      rw [← (J t).symm_apply_apply (b.chart 0)]
+      exact hfixi t htK
     rw [← heq] at ht
     exact hb0notC ht
   have hUopen : IsOpen (c.chart '' Metric.ball (0 : ThreeSpace) ρ) :=
     c.chart.toOpenPartialHomeomorph.isOpen_image_of_subset_source Metric.isOpen_ball fun x hx => by
       rw [Metric.mem_ball, dist_eq_norm, sub_zero] at hx
-      exact hsrc (by linarith)
+      exact hsrcρ hx.le
   have hsame : γ ⁻¹' (c.chart '' Metric.closedBall (0 : ThreeSpace) ρ)
       = γ ⁻¹' (c.chart '' Metric.ball (0 : ThreeSpace) ρ) := by
     ext t
     constructor
     · rintro ⟨y, hy, hyw⟩
-      have hy2 : ‖y‖ ≤ ρ := by
-        rw [Metric.mem_closedBall, dist_eq_norm, sub_zero] at hy
-        exact hy
+      have hy2 : ‖y‖ ≤ ρ := by simpa [Metric.mem_closedBall, dist_eq_norm] using hy
       have hne : ‖y‖ ≠ ρ := fun hρy =>
         havoid t (by
           refine ⟨y, ?_, hyw⟩
-          rw [Metric.mem_sphere, dist_eq_norm, sub_zero]
-          exact hρy)
+          rwa [Metric.mem_sphere, dist_eq_norm, sub_zero])
       exact ⟨y, by
-        rw [Metric.mem_ball, dist_eq_norm, sub_zero]
-        exact lt_of_le_of_ne hy2 hne, hyw⟩
+        simpa [Metric.mem_ball, dist_eq_norm] using lt_of_le_of_ne hy2 hne, hyw⟩
     · rintro ⟨y, hy, hyw⟩
       exact ⟨y, Metric.ball_subset_closedBall hy, hyw⟩
   have hUclosed : IsClosed (γ ⁻¹' (c.chart '' Metric.ball (0 : ThreeSpace) ρ)) := by
@@ -258,23 +249,21 @@ theorem not_orientedBallChartStraighteningAwayFromCompact :
   have h0mem : (0 : ℝ) ∈ γ ⁻¹' (c.chart '' Metric.ball (0 : ThreeSpace) ρ) :=
     ⟨(0 : ThreeSpace), by simpa using hρpos, hγ0.symm⟩
   have hsep : Set.Icc (0 : ℝ) 1 ⊆ (γ ⁻¹' (c.chart '' Metric.ball (0 : ThreeSpace) ρ))
-      ∪ (γ ⁻¹' (c.chart '' Metric.ball (0 : ThreeSpace) ρ))ᶜ := by
-    intro t _
-    by_cases ht : t ∈ γ ⁻¹' (c.chart '' Metric.ball (0 : ThreeSpace) ρ)
-    · exact Or.inl ht
-    · exact Or.inr ht
+      ∪ (γ ⁻¹' (c.chart '' Metric.ball (0 : ThreeSpace) ρ))ᶜ :=
+    fun _ _ => em _
   have hUpre : IsOpen (γ ⁻¹' (c.chart '' Metric.ball (0 : ThreeSpace) ρ)) :=
     hUopen.preimage hγcont
   rcases IsPreconnected.subset_or_subset (s := Set.Icc (0 : ℝ) 1)
       (u := γ ⁻¹' (c.chart '' Metric.ball (0 : ThreeSpace) ρ))
       (v := (γ ⁻¹' (c.chart '' Metric.ball (0 : ThreeSpace) ρ))ᶜ)
       hUpre hUclosed.isOpen_compl disjoint_compl_right hsep isPreconnected_Icc with hsub | hsub
-  · obtain ⟨y, hy, hyw⟩ := hsub ⟨by norm_num, le_rfl⟩
+  · obtain ⟨y, hy, hyw⟩ := hsub ⟨zero_le_one, le_rfl⟩
     rw [Metric.mem_ball, dist_eq_norm, sub_zero] at hy
-    have hyeq : y = s := c.chart.toPartialEquiv.injOn (hsrc (by linarith))
-      (hsrc (by rw [hnorm]; norm_num)) (by rw [hyw, hγ1])
+    have hyeq : y = s := c.chart.toPartialEquiv.injOn (hsrcρ hy.le)
+      (hsrc (by norm_num [hnorm])) (by rw [hyw, hγ1])
     rw [hyeq, hnorm] at hy
-    linarith
+    rw [hnorm] at hρlt
+    linarith only [hy, hρlt]
   · exact absurd h0mem (hsub ⟨le_rfl, zero_le_one⟩)
 
 theorem BallMarking.relativeTransitionTube_singleton
@@ -328,10 +317,9 @@ theorem centerAligned_chart_zero (c c' : OrientedBallChart M)
     (h : c'.chart (0 : EuclideanSpace ℝ (Fin 3)) ∈ c.chart.target)
     (hp : ‖c.chart.symm (c'.chart 0)‖ < 2) :
     (c.centerAligned c' hp).chart (0 : EuclideanSpace ℝ (Fin 3)) = c'.chart 0 := by
-  have hcoe : (c.centerAligned c' hp).chart (0 : EuclideanSpace ℝ (Fin 3))
-      = c.chart (c.chart.symm (c'.chart 0)
-        + ((2 - ‖c.chart.symm (c'.chart 0)‖) / 4) • (0 : EuclideanSpace ℝ (Fin 3))) := rfl
-  rw [hcoe, smul_zero, add_zero]
+  change c.chart (c.chart.symm (c'.chart 0)
+    + ((2 - ‖c.chart.symm (c'.chart 0)‖) / 4) • (0 : EuclideanSpace ℝ (Fin 3))) = c'.chart 0
+  rw [smul_zero, add_zero]
   exact PartialDiffeomorph.apply_symm_apply c.chart h
 
 theorem centerAligned_center_mem_target (c c' : OrientedBallChart M)

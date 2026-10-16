@@ -64,26 +64,27 @@ private theorem cylinder_mfderiv_ne_zero (a b : ℝ) (p : EuclideanSpace ℝ (Fi
   · have e2' : b * (1 - 2 * p.2) = 0 := by linear_combination e2
     rcases mul_eq_zero.mp e2' with e2'' | e2''
     · exact hb e2''
-    · exact ht (by linarith)
+    · exact ht (by linarith only [e2''])
 
 private theorem side_nonneg_iff {z : EuclideanSpace ℝ (Fin 2)} :
     0 ≤ 1 - ‖z‖ ^ 2 ↔ ‖z‖ ≤ 1 := by
-  constructor
-  · intro h
-    nlinarith [norm_nonneg z]
-  · intro h
-    nlinarith [norm_nonneg z]
+  rw [sub_nonneg, sq_le_one_iff_abs_le_one, abs_of_nonneg (norm_nonneg z)]
 
 private theorem ends_nonneg_iff {t : ℝ} : 0 ≤ t * (1 - t) ↔ t ∈ Icc (0 : ℝ) 1 := by
   constructor
   · intro h
     constructor
     · by_contra ht
-      nlinarith
+      have ht' : t < 0 := not_le.mp ht
+      have h1t : 0 < 1 - t := by linarith only [ht']
+      exact absurd h (not_le.mpr (mul_neg_of_neg_of_pos ht' h1t))
     · by_contra ht
-      nlinarith
+      have ht' : 1 < t := not_le.mp ht
+      have ht0 : 0 < t := by linarith only [ht']
+      have h1t : 1 - t < 0 := by linarith only [ht']
+      exact absurd h (not_le.mpr (mul_neg_of_pos_of_neg ht0 h1t))
   · rintro ⟨h0, h1⟩
-    exact mul_nonneg h0 (by linarith)
+    exact mul_nonneg h0 (by linarith only [h1])
 
 /-- **Consumer: the rounded solid cylinder.** -/
 theorem roundedSolidCylinder {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 12) :
@@ -155,7 +156,7 @@ theorem roundedSolidCylinder {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 12) :
     apply cylinder_mfderiv_ne_zero
     refine Or.inr ⟨one_ne_zero, fun h0 => ?_⟩
     simp only [hψdef] at hx
-    have ht : x.2 = 1 / 2 := by linarith
+    have ht : x.2 = 1 / 2 := by linarith only [h0]
     rw [ht] at hx
     norm_num at hx
   have hband : ∀ x, 0 ≤ φ x → 0 ≤ ψ x → φ x + ψ x < 1 / 4 → ∀ t ∈ Icc (0 : ℝ) 1,
@@ -164,18 +165,18 @@ theorem roundedSolidCylinder {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 12) :
     intro x hx0 hy0 hs t ht
     apply cylinder_mfderiv_ne_zero
     by_cases h1 : t = 1
-    · refine Or.inr ⟨by rw [h1]; norm_num, fun h2 => ?_⟩
-      have hx2 : x.2 = 1 / 2 := by linarith
+    · refine Or.inr ⟨by rw [h1]; exact one_ne_zero, fun h2 => ?_⟩
+      have hx2 : x.2 = 1 / 2 := by linarith only [h2]
       have hψx : ψ x = 1 / 4 := by
         simp only [hψdef, hx2]
         norm_num
-      linarith
+      linarith only [hx0, hy0, hs, hψx]
     · refine Or.inl ⟨sub_ne_zero.mpr (Ne.symm h1), fun h2 => ?_⟩
       have hφx : φ x = 1 := by
         simp only [hφdef, h2, norm_zero]
         norm_num
-      linarith
-  have hεδ : 3 * ε ≤ 1 / 4 := by linarith
+      linarith only [hx0, hy0, hs, hφx]
+  have hεδ : 3 * ε ≤ 1 / 4 := by linarith only [hε, hε']
   obtain ⟨-, hreg, hsub, hdiff, -, -, -⟩ :=
     roundedMin_corner_rounding hφ hψ hφreg hψreg hband hε hεδ
   have hcyl : {p : EuclideanSpace ℝ (Fin 2) × ℝ | 0 ≤ φ p ∧ 0 ≤ ψ p} =
@@ -194,7 +195,7 @@ theorem roundedSolidCylinder {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 12) :
     intro p hp
     obtain ⟨hp0, hp1, hp2⟩ := hdiff hp
     simp only [hφdef, hψdef] at hp0 hp1 hp2
-    exact ⟨by linarith, by linarith⟩
+    exact ⟨by linarith only [hp1, hp2], by linarith only [hp0, hp2]⟩
   · apply ((isCompact_closedBall _ _).prod isCompact_Icc).of_isClosed_subset _ hsub'
     exact isClosed_le continuous_const
       ((contDiff_roundedMin ε).continuous.comp (hφ.continuous.prodMk hψ.continuous))

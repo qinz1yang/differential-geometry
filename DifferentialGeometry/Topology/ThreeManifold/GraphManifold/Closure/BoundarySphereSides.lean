@@ -112,12 +112,12 @@ theorem boundarySphereSide_preimage (A : Bool → Set D.Carrier)
     (fun x => e ((boundarySphereP C D hC hD E1 E2 f hrev).quotientMap x)) ⁻¹'
       boundarySphereSide C D hC hD E1 E2 f hrev N e A t0 t =
         boundarySphereSumSide C D A t0 t := by
+  let P := boundarySphereP C D hC hD E1 E2 f hrev
   ext x
   constructor
   · rintro ⟨q, ⟨y, hy, rfl⟩, heq⟩
-    have hrel : (boundarySphereP C D hC hD E1 E2 f hrev).gluing.rel y x :=
-      (Quotient.eq' (s₁ := (boundarySphereP C D hC hD E1 E2 f hrev).gluing.setoid)).mp
-        (e.injective heq)
+    have hrel : P.gluing.rel y x :=
+      (Quotient.eq' (s₁ := P.gluing.setoid)).mp (e.injective heq)
     exact (boundarySphereSumSide_saturated C D hC hD E1 E2 f hrev A hdisjoint t0 hport t
       y x hrel).mp hy
   · intro hx
@@ -141,10 +141,10 @@ theorem boundarySphereSide_disjoint (A : Bool → Set D.Carrier)
       (boundarySphereSide C D hC hD E1 E2 f hrev N e A t0 true) := by
   rw [disjoint_left]
   rintro x ⟨q, ⟨y, hy, rfl⟩, rfl⟩ hx
-  have hx' : y ∈ (fun y => e ((boundarySphereP C D hC hD E1 E2 f hrev).quotientMap y)) ⁻¹'
-      boundarySphereSide C D hC hD E1 E2 f hrev N e A t0 true := hx
-  rw [boundarySphereSide_preimage C D hC hD E1 E2 f hrev N e A hdisjoint t0 hport true]
-    at hx'
+  have hx' : y ∈ boundarySphereSumSide C D A t0 true :=
+    (Set.ext_iff.mp
+      (boundarySphereSide_preimage C D hC hD E1 E2 f hrev N e A hdisjoint t0 hport true)
+      y).mp hx
   exact (disjoint_left.mp (boundarySphereSumSide_disjoint C D A hdisjoint t0)) hy hx'
 
 set_option backward.isDefEq.respectTransparency false in
@@ -210,13 +210,13 @@ set_option backward.isDefEq.respectTransparency false in
 theorem boundarySphereZero_preimage (Z : Set D.Carrier) (hZ : Z ⊆ D.interior) :
     (fun x => e ((boundarySphereP C D hC hD E1 E2 f hrev).quotientMap x)) ⁻¹'
       boundarySphereZero C D hC hD E1 E2 f hrev N e Z = Sum.inr '' Z := by
+  let P := boundarySphereP C D hC hD E1 E2 f hrev
   ext x
   constructor
   · rintro ⟨q, ⟨y, hy, rfl⟩, heq⟩
-    have hrel : (boundarySphereP C D hC hD E1 E2 f hrev).gluing.rel y x :=
-      (Quotient.eq' (s₁ := (boundarySphereP C D hC hD E1 E2 f hrev).gluing.setoid)).mp
-        (e.injective heq)
-    have he := (boundarySphereP C D hC hD E1 E2 f hrev).gluing.eq_of_rel_of_notMem
+    have hrel : P.gluing.rel y x :=
+      (Quotient.eq' (s₁ := P.gluing.setoid)).mp (e.injective heq)
+    have he := P.gluing.eq_of_rel_of_notMem
       (boundarySphereZero_not_block C D hC hD E1 E2 f hrev Z hZ hy) hrel
     exact he ▸ hy
   · intro hx
@@ -230,14 +230,15 @@ theorem boundarySphereSide_complement (Z : Set D.Carrier) (hZ : Z ⊆ D.interior
     (boundarySphereZero C D hC hD E1 E2 f hrev N e Z)ᶜ =
       boundarySphereSide C D hC hD E1 E2 f hrev N e A t0 false ∪
         boundarySphereSide C D hC hD E1 E2 f hrev N e A t0 true := by
+  let P := boundarySphereP C D hC hD E1 E2 f hrev
   ext q
   obtain ⟨q, rfl⟩ := e.surjective q
   obtain ⟨x, rfl⟩ := Quotient.exists_rep q
-  have hz : e ((boundarySphereP C D hC hD E1 E2 f hrev).quotientMap x) ∈
+  have hz : e (P.quotientMap x) ∈
       boundarySphereZero C D hC hD E1 E2 f hrev N e Z ↔ x ∈ Sum.inr '' Z :=
     Set.ext_iff.mp (boundarySphereZero_preimage C D hC hD E1 E2 f hrev N e Z hZ) x
   have ht (t : Bool) :
-      e ((boundarySphereP C D hC hD E1 E2 f hrev).quotientMap x) ∈
+      e (P.quotientMap x) ∈
         boundarySphereSide C D hC hD E1 E2 f hrev N e A t0 t ↔
           x ∈ boundarySphereSumSide C D A t0 t :=
     Set.ext_iff.mp
@@ -247,7 +248,12 @@ theorem boundarySphereSide_complement (Z : Set D.Carrier) (hZ : Z ⊆ D.interior
     cases x with
     | inl x =>
       change (Sum.inl x : C.Carrier ⊕ D.Carrier) ∉ Sum.inr '' Z ↔ false = t0 ∨ true = t0
-      cases t0 <;> simp
+      constructor
+      · intro _
+        cases t0 <;> decide
+      · intro _
+        rintro ⟨y, -, he⟩
+        exact Sum.inl_ne_inr he.symm
     | inr x =>
       change (Sum.inr x : C.Carrier ⊕ D.Carrier) ∉ Sum.inr '' Z ↔ x ∈ A false ∨ x ∈ A true
       have hm : (Sum.inr x : C.Carrier ⊕ D.Carrier) ∈ Sum.inr '' Z ↔ x ∈ Z := by

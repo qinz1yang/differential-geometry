@@ -96,17 +96,6 @@ theorem hyperbolicComparison_apply (g : SmoothRiemannianMetric I M)
     ∀ (i : E ≃ₗᵢ[ℝ] TangentSpace I p) (x : Hyperboloid E),
       hyperbolicComparison g hg p i x = expMapIntrinsic (I := I) g hEnorm p
         (i (Hyperboloid.expMapIntrinsicOriginDiffeomorph.symm x)) := by
-  let _ : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-  let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
-  let _ : T3Space M := inferInstance
-  let _ : Bundle.RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle E (TangentSpace I : M → Type _) :=
-    ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
-  let _ : PseudoEMetricSpace M := (EMetricSpace.ofRiemannianMetric I M).toPseudoEMetricSpace
-  let _ : CompleteSpace M := hg.complete
-  let hEnorm : IsMetricNorm (I := I) g :=
-    fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm g x v
   dsimp only
   intro i x
   rfl
@@ -133,14 +122,12 @@ theorem contMDiff_hyperbolicComparison (g : SmoothRiemannianMetric I M)
   let _ : IsContinuousRiemannianBundle E (TangentSpace I : M → Type _) :=
     ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
   let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
-  let _ : PseudoEMetricSpace M := (EMetricSpace.ofRiemannianMetric I M).toPseudoEMetricSpace
   let _ : CompleteSpace M := hg.complete
   let hEnorm : IsMetricNorm (I := I) g :=
     fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm g x v
   intro i
   let Φ := Hyperboloid.expMapIntrinsicOriginDiffeomorph (E := E)
-  let j : E ≃L[ℝ] E :=
-    (show E ≃ₗ[ℝ] E from i.toLinearEquiv).toContinuousLinearEquiv
+  let j : E ≃L[ℝ] E := i.toContinuousLinearEquiv
   let expM : E → M := fun u => expMapIntrinsic (I := I) g hEnorm p
     (show TangentSpace I p from u)
   have hExp : ContMDiff 𝓘(ℝ, E) I ∞ expM := intrinsicFiber_smooth g hEnorm p
@@ -181,7 +168,6 @@ theorem hyperbolicComparison_inner_of_radial_curvature (g : SmoothRiemannianMetr
   let _ : IsContinuousRiemannianBundle E (TangentSpace I : M → Type _) :=
     ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
   let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
-  let _ : PseudoEMetricSpace M := (EMetricSpace.ofRiemannianMetric I M).toPseudoEMetricSpace
   let _ : CompleteSpace M := hg.complete
   let hEnorm : IsMetricNorm (I := I) g :=
     fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm g x v
@@ -195,8 +181,7 @@ theorem hyperbolicComparison_inner_of_radial_curvature (g : SmoothRiemannianMetr
   let _ : IsContinuousRiemannianBundle E
       (TangentSpace 𝓘(ℝ, E) : Hyperboloid E → Type _) := hHNorm.isContinuousRiemannianBundle
   let Φ := Hyperboloid.expMapIntrinsicOriginDiffeomorph (E := E)
-  let j : E ≃L[ℝ] E :=
-    (show E ≃ₗ[ℝ] E from i.toLinearEquiv).toContinuousLinearEquiv
+  let j : E ≃L[ℝ] E := i.toContinuousLinearEquiv
   let expM : E → M := fun u => expMapIntrinsic (I := I) g hEnorm p
     (show TangentSpace I p from u)
   let F : Hyperboloid E → M := expM ∘ (fun u : E => j u) ∘ Φ.symm
@@ -219,15 +204,15 @@ theorem hyperbolicComparison_inner_of_radial_curvature (g : SmoothRiemannianMetr
     rw [heq, mfderiv_id] at hchain
     exact hchain.symm
   have hmap : mfderiv 𝓘(ℝ, E) I F x V = mfderiv 𝓘(ℝ, E) I expM (j u) (j w) := by
-    have hmid : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E)
-        ((fun a : E => j a) ∘ Φ.symm) x V = j w :=
-      (mfderiv_comp_apply x (j.mdifferentiableAt (x := u))
-        (Φ.symm.contMDiff.mdifferentiableAt (by simp) (x := x)) V).trans
-          (congrArg (fun D : E →L[ℝ] E => D w) j.mfderiv_eq)
+    have hmid := mfderiv_comp_apply x
+      (j.mdifferentiableAt (x := u))
+      (Φ.symm.contMDiff.mdifferentiableAt (by simp) (x := x)) V
+    rw [ContinuousLinearEquiv.mfderiv_eq] at hmid
     have hchain := mfderiv_comp_apply x
       (hExp.mdifferentiableAt (by simp) (x := j u))
       ((hj.comp Φ.symm.contMDiff).mdifferentiableAt (by simp) (x := x)) V
-    exact hchain.trans (congrArg (mfderiv 𝓘(ℝ, E) I expM (j u)) hmid)
+    rw [hmid] at hchain
+    exact hchain
   have hi (a b : E) : g.inner p (j a) (j b) =
       Hyperboloid.riemannianMetric.inner (Hyperboloid.origin : Hyperboloid E) a b := by
     rw [hyperboloid_inner_origin]
@@ -284,7 +269,6 @@ theorem hyperbolicComparison_inner (g : SmoothRiemannianMetric I M)
   let _ : IsContinuousRiemannianBundle E (TangentSpace I : M → Type _) :=
     ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
   let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
-  let _ : PseudoEMetricSpace M := (EMetricSpace.ofRiemannianMetric I M).toPseudoEMetricSpace
   let _ : CompleteSpace M := hg.complete
   let hEnorm : IsMetricNorm (I := I) g :=
     fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm g x v
@@ -318,7 +302,6 @@ theorem isLocalDiffeomorph_hyperbolicComparison (g : SmoothRiemannianMetric I M)
   let _ : IsContinuousRiemannianBundle E (TangentSpace I : M → Type _) :=
     ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
   let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
-  let _ : PseudoEMetricSpace M := (EMetricSpace.ofRiemannianMetric I M).toPseudoEMetricSpace
   let _ : CompleteSpace M := hg.complete
   intro i
   let F := hyperbolicComparison g hg p i

@@ -76,12 +76,10 @@ lemma tensorInnerPointwise_chartRSTwist_succ_nonneg
     0 ≤ tensorInnerPointwise (I := I) (M := M) g r (s + 1) b
       (chartRSTwist (I := I) (M := M) α b r (s + 1) T)
       (chartRSTwist (I := I) (M := M) α b r (s + 1) T) := by
-  have hbridge :=
-    chartTensorInnerPointwise_rs_model_eq_tensorInnerPointwise
-      (I := I) (M := M) g r (s + 1) α hb T T
-  rw [← hbridge]
-  exact chartTensorInnerPointwise_rs_model_nonneg
-    (I := I) (M := M) g r (s + 1) α hb T
+  exact (chartTensorInnerPointwise_rs_model_nonneg
+      (I := I) (M := M) g r (s + 1) α hb T).trans
+    (le_of_eq (chartTensorInnerPointwise_rs_model_eq_tensorInnerPointwise
+      (I := I) (M := M) g r (s + 1) α hb T T))
 
 end HeadlineGradientNormComparison
 
@@ -117,35 +115,23 @@ theorem
       (I := I) (M := M) g r s α
   refine ⟨K₀ + K₁, add_nonneg hK₀_nn hK₁_nn, ?_, ?_⟩
   · intro b hb T
-    have h := h₀ b hb T
     have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
       pouTsupport_subset_baseSet (I := I) (M := M) α hb
     have hQ_nn : 0 ≤ chartTensorInnerPointwiseRsModel
         (I := I) (M := M) g r s α b T T :=
       chartTensorInnerPointwise_rs_model_nonneg
         (I := I) (M := M) g r s α hb_base T
-    have hineq : K₀ * chartTensorInnerPointwiseRsModel
-        (I := I) (M := M) g r s α b T T ≤
-        (K₀ + K₁) * chartTensorInnerPointwiseRsModel
-          (I := I) (M := M) g r s α b T T :=
-      mul_le_mul_of_nonneg_right
-        (by linarith : K₀ ≤ K₀ + K₁) hQ_nn
-    linarith
+    exact (h₀ b hb T).trans
+      (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right hK₁_nn) hQ_nn)
   · intro b hb T
-    have h := h₁ b hb T
     have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
       pouTsupport_subset_baseSet (I := I) (M := M) α hb
     have hQ_nn : 0 ≤ chartTensorInnerPointwiseRsModel
         (I := I) (M := M) g r (s + 1) α b T T :=
       chartTensorInnerPointwise_rs_model_nonneg
         (I := I) (M := M) g r (s + 1) α hb_base T
-    have hineq : K₁ * chartTensorInnerPointwiseRsModel
-        (I := I) (M := M) g r (s + 1) α b T T ≤
-        (K₀ + K₁) * chartTensorInnerPointwiseRsModel
-          (I := I) (M := M) g r (s + 1) α b T T :=
-      mul_le_mul_of_nonneg_right
-        (by linarith : K₁ ≤ K₀ + K₁) hQ_nn
-    linarith
+    exact (h₁ b hb T).trans
+      (mul_le_mul_of_nonneg_right (le_add_of_nonneg_left hK₀_nn) hQ_nn)
 
 omit [InnerProductSpace ℝ E] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -173,19 +159,19 @@ theorem
       (I := I) (M := M) g r s α
   refine ⟨K, hK_nn, ?_, ?_⟩
   · intro b hb T
-    have h := h_sec b hb T
     have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
       pouTsupport_subset_baseSet (I := I) (M := M) α hb
-    rw [chartTensorInnerPointwise_rs_model_eq_tensorInnerPointwise
-        (I := I) (M := M) g r s α hb_base T T] at h
-    exact h
+    exact (h_sec b hb T).trans
+      (mul_le_mul_of_nonneg_left
+        (le_of_eq (chartTensorInnerPointwise_rs_model_eq_tensorInnerPointwise
+          (I := I) (M := M) g r s α hb_base T T)) hK_nn)
   · intro b hb T
-    have h := h_grad b hb T
     have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
       pouTsupport_subset_baseSet (I := I) (M := M) α hb
-    rw [chartTensorInnerPointwise_rs_model_eq_tensorInnerPointwise
-        (I := I) (M := M) g r (s + 1) α hb_base T T] at h
-    exact h
+    exact (h_grad b hb T).trans
+      (mul_le_mul_of_nonneg_left
+        (le_of_eq (chartTensorInnerPointwise_rs_model_eq_tensorInnerPointwise
+          (I := I) (M := M) g r (s + 1) α hb_base T T)) hK_nn)
 
 end CombinedGradient
 

@@ -44,17 +44,14 @@ theorem exists_rescaled_cubes_and_volume_on_original_sequence
         ENNReal.ofReal v ≤ ballVolume (scaleMetric ((ρ n)⁻¹ ^ 2)
           (pow_pos (inv_pos.mpr (hρ n)) 2) (g n)) (p n) 2
  := by
-  obtain ⟨q, hq, a, b, hp, hinj, hne, a₀, A, r, R,
-    ha₀, haA, hr, hrsmall, hR, hμ, he, htail⟩ :=
+  obtain ⟨_, _, _, _, _, _, _, a₀, A, r, _, _, _, hr, hrsmall, _, _, he, htail⟩ :=
     exists_uniform_rescaled_packet_cubes_of_dimH_gt_two (mZ := mZ)
       hdim g hmetric p hρ hL hsec hconv hdimY
   obtain ⟨v, hv, hvol⟩ := eventually_rescaled_ballVolume_lower_of_localVolume_producer
     (mZ := mZ) hdim g hmetric p hρ hL hsec hconv hdimY
   refine ⟨r, localVolumeCubeRadius a₀ A r, v, hr, hrsmall, he, hv, ?_⟩
-  let m' : ∀ n, MetricSpace (Z n) := fun n =>
-    (mZ n).rescale (ρ n)⁻¹ (inv_pos.mpr (hρ n))
   filter_upwards [htail, hvol] with n hn hnv
-  obtain ⟨y, c, d, hy, hcn, hanc, hbuf, hpacket, hc, hb, hcdi, hyanc, hcube, hlip⟩ := hn
+  obtain ⟨y, c, d, hy, _, _, _, _, _, _, hcdi, hyanc, hcube, hlip⟩ := hn
   exact ⟨y, c, d, hy, hcdi, hyanc, hcube, hlip, hnv⟩
 
 /-- LC05 selects one actual limit; LC12–15 then apply to that same subsequence. -/

@@ -382,7 +382,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_local_P6SD
   obtain ⟨Cbirth, hCbirth, hP⟩ :=
     RetainedCoreHistory.slice_dichotomy_late_Cg_window_local_both_P6SD hεle
     κ C1
-    C2 hκ Ctime Cgrad Cg (by linarith) hphi hη₃ hLc
+    C2 hκ Ctime Cgrad Cg (lt_of_lt_of_le zero_lt_one hCg) hphi hη₃ hLc
   obtain ⟨QB, Dcap, D₂, hQB, hD₂, Λ, Rad, Bw, Rmin, ζmin, δ₀, m₀, hΛ, -, hζ, hδ₀, hmain, hmainF⟩ :=
     hP A Dd hA hDd
   refine ⟨QB, Dcap, D₂, Rad, Bw, hQB, hD₂, fun l hl σ₁ σ₂ h12 hσ₂ Dw hDw hdl hUl hUFl => ?_⟩
@@ -408,21 +408,24 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_local_P6SD
     have hq : (n : ℝ) + 1 ≤ max ((n : ℝ) + 1) (Q n) := le_max_left _ _
     have hn0 : (0 : ℝ) ≤ n := n.cast_nonneg
     refine ⟨?_, hbA i hi b⟩
-    calc max ((n : ℝ) + 1) (Q n) = max ((n : ℝ) + 1) (Q n) * 1 := by ring
+    calc max ((n : ℝ) + 1) (Q n) = max ((n : ℝ) + 1) (Q n) * 1 := by rw [mul_one]
       _ ≤ max ((n : ℝ) + 1) (Q n) * (((n : ℝ) + 1) * Cbirth) :=
-        mul_le_mul_of_nonneg_left hC1 (by linarith)
-      _ = ((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n) * Cbirth := by ring
+        mul_le_mul_of_nonneg_left hC1
+          (le_trans (add_nonneg (Nat.cast_nonneg n) zero_le_one) hq)
+      _ = ((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n) * Cbirth := by
+        rw [← mul_assoc, mul_comm (max ((n : ℝ) + 1) (Q n)) ((n : ℝ) + 1)]
       _ ≤ ((recordsK n i hi).static b).neck.scale * Cbirth :=
         mul_le_mul_of_nonneg_right hs hCbirth.le
-      _ = Cbirth * ((recordsK n i hi).static b).neck.scale := by ring
-  have hT1 : 0 < -σ₁ := by linarith
+      _ = Cbirth * ((recordsK n i hi).static b).neck.scale := by rw [mul_comm]
+  have hT1 : 0 < -σ₁ := by linarith only [h12, hσ₂]
   have hRσ : ∀ᶠ n in atTop, Λ - σ₁ ≤ R n * σ n := by
     filter_upwards [hwin (max (Λ - σ₁) 1) (lt_max_of_lt_right one_pos)] with n hn
     have ha0 : (0 : ℝ) ≤ aSeed n := (aSeed n).2.1
     have hRn := hRpos n
-    have h1 : max (Λ - σ₁) 1 / R n ≤ σ n := by linarith
+    have h1 : max (Λ - σ₁) 1 / R n ≤ σ n := by linarith only [hn, ha0]
     rw [div_le_iff₀ hRn] at h1
-    nlinarith [le_max_left (Λ - σ₁) 1]
+    rw [mul_comm (σ n : ℝ) (R n)] at h1
+    linarith only [h1, le_max_left (Λ - σ₁) 1]
   filter_upwards [Filter.Eventually.filter_mono hl hδ, Filter.Eventually.filter_mono hl hrad',
     Filter.Eventually.filter_mono hl hord', Filter.Eventually.filter_mono hl hacc',
     Filter.Eventually.filter_mono hl hbirth,
@@ -443,6 +446,14 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_local_P6SD
     have : (Bw - σ₁) / R n = Bw / R n - σ₁ / R n := sub_div _ _ _
     rw [this] at e11
     linarith
+  have hRne : R n ≠ 0 := (hRpos n).ne'
+  have hRv : R n * ((σ n : ℝ) + σ₁ / R n) ≤ R n * v :=
+    mul_le_mul_of_nonneg_left hv1 (hRpos n).le
+  have heq : R n * ((σ n : ℝ) + σ₁ / R n) = R n * σ n + σ₁ := by
+    rw [mul_add, ← mul_div_assoc, mul_div_cancel_left₀ _ hRne]
+  have hsq : 0 < Real.sqrt (R n) := Real.sqrt_pos.2 (hRpos n)
+  have hL0 : 0 ≤ L n / 4 / Real.sqrt (R n) :=
+    div_nonneg (div_nonneg (by linarith only [e9, hDd]) (by norm_num)) hsq.le
   by_cases hlastF : (K n).toHistory.activeStage v = Fin.last (K n).eventCount
   · -- final slab 内部切片：final 单切片二分
     have ht1 : (K n).time (Fin.last (K n).eventCount) < v := by
@@ -452,7 +463,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_local_P6SD
     have ht2 : (v : ℝ) < (K n).horizon := by
       have h1 : σ₂ / R n < 0 := div_neg_of_neg_of_pos hσ₂ (hRpos n)
       have h2 : (σ n : ℝ) ≤ (K n).horizon := (σ n).2.2
-      linarith
+      linarith only [h1, h2, hv2]
     have h1 : (K n).toHistory.activeStage (aSeed n) ≤ Fin.last (K n).eventCount := Fin.le_last _
     have h2 : Fin.last (K n).eventCount ≤ (K n).toHistory.activeStage (Tn n) :=
       hlastF.symm.le.trans ((K n).toHistory.activeStage_mono (hvt.trans (hsT n)))
@@ -463,20 +474,11 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_local_P6SD
       hlastF.symm.le.trans ((K n).toHistory.activeStage_mono hvt)
     have hzj := point_heq_of_eq_P6M2 tr₁ hlastF le_rfl ((K n).toHistory.activeStage_mono hvt)
       (hfn.trans le_rfl) hjσ
-    have hΛv : Λ ≤ R n * v := by
-      have hRv : R n * ((σ n : ℝ) + σ₁ / R n) ≤ R n * v :=
-        mul_le_mul_of_nonneg_left hv1 (hRpos n).le
-      have hRne := (hRpos n).ne'
-      have heq : R n * ((σ n : ℝ) + σ₁ / R n) = R n * σ n + σ₁ := by
-        field_simp
-      linarith
-    have hL0 : 0 ≤ L n / 4 / Real.sqrt (R n) := by
-      have : 0 < Dd := hDd
-      have : 0 ≤ L n := by linarith
-      positivity
+    have hΛv : Λ ≤ R n * v := by linarith only [e7, hRv, heq]
     refine hmainF (K n) (T₀ n) (recordsK n) (hcanK n) e2 e3 e4 (hpinchK0 n) (recordsF n)
       (1 / ((n : ℝ) + 1)) (hδF n) e1 (max ((n : ℝ) + 1) (Q n)) (a₀ n)
-      (lt_of_lt_of_le (by positivity) (le_max_left _ _)) (fun x => (hHI n x).1)
+      (lt_of_lt_of_le (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one)
+        (le_max_left _ _)) (fun x => (hHI n x).1)
       (fun x => (hHI n x).2) e5 (hfin n) (G n) (hG n) (hpinchF n)
       (fun i _ y' t' ht hR' => hslabK n i (Fin.castSucc_lt_last i) y' t' ht
         ((le_max_right _ _).trans_lt hR')) v ht1 ht2
@@ -500,7 +502,6 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_local_P6SD
     refine add_le_add le_rfl ?_
     rw [← ENNReal.ofReal_add hL0 (by positivity)]
     refine ENNReal.ofReal_le_ofReal ?_
-    have hsq : 0 < Real.sqrt (R n) := Real.sqrt_pos.2 (hRpos n)
     rw [← add_div]
     exact div_le_div_of_nonneg_right (by linarith) hsq.le
   have hlast : (K n).toHistory.activeStage v ≠ Fin.last (K n).eventCount := hlastF
@@ -532,20 +533,11 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_local_P6SD
     (le_of_eq hj').trans ((K n).toHistory.activeStage_mono hvt)
   have hzj := point_heq_of_eq_P6M2 tr₁ hj'.symm le_rfl ((K n).toHistory.activeStage_mono hvt)
     (hfn.trans le_rfl) hjσ
-  have hΛv : Λ ≤ R n * v := by
-    have hRv : R n * ((σ n : ℝ) + σ₁ / R n) ≤ R n * v :=
-      mul_le_mul_of_nonneg_left hv1 (hRpos n).le
-    have hRne := (hRpos n).ne'
-    have heq : R n * ((σ n : ℝ) + σ₁ / R n) = R n * σ n + σ₁ := by
-      field_simp
-    linarith
-  have hL0 : 0 ≤ L n / 4 / Real.sqrt (R n) := by
-    have : 0 < Dd := hDd
-    have : 0 ≤ L n := by linarith
-    positivity
+  have hΛv : Λ ≤ R n * v := by linarith only [e7, hRv, heq]
   refine hmain (K n) (T₀ n) (recordsK n) (hcanK n) e2 e3 e4 (hpinchK0 n) (recordsF n)
     (1 / ((n : ℝ) + 1)) (hδF n) e1 (max ((n : ℝ) + 1) (Q n)) (a₀ n)
-    (lt_of_lt_of_le (by positivity) (le_max_left _ _)) (fun x => (hHI n x).1)
+    (lt_of_lt_of_le (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one)
+      (le_max_left _ _)) (fun x => (hHI n x).1)
     (fun x => (hHI n x).2) e5 j'
     (fun i _ y' t' ht hR' => hslabK n i (Fin.castSucc_lt_last i) y' t' ht
       ((le_max_right _ _).trans_lt hR')) v ht1 ht2
@@ -569,7 +561,6 @@ theorem ObservedHistory.hsliceR_lateHI_core_final_local_P6SD
   refine add_le_add le_rfl ?_
   rw [← ENNReal.ofReal_add hL0 (by positivity)]
   refine ENNReal.ofReal_le_ofReal ?_
-  have hsq : 0 < Real.sqrt (R n) := Real.sqrt_pos.2 (hRpos n)
   rw [← add_div]
   exact div_le_div_of_nonneg_right (by linarith) hsq.le
 
@@ -828,9 +819,7 @@ theorem ObservedHistory.hbcadC_lateHI_of_slice_data_final_cond_local_P6SD
   obtain ⟨η₃, Cup, Lc, hη₃, hCup, hLc, hB⟩ :=
     ObservedHistory.hbcadC_of_slice_dichotomy_open_final_P6FC.{u}
   have hR1 : ∀ᶠ n in atTop, 1 ≤ R n := Eventually.of_forall fun n => by
-    have h1 := hRn1 n
-    have h3 : (0 : ℝ) ≤ n := n.cast_nonneg
-    linarith
+    linarith only [hRn1 n, (n.cast_nonneg : (0 : ℝ) ≤ n)]
   refine hB K σ y R hRpos hR1 ?_
   intro A Dd hA hDd
   obtain ⟨QB, Dcap, D₂, Rad, Bw, hQB, hD₂, hcore⟩ :=
@@ -842,12 +831,12 @@ theorem ObservedHistory.hbcadC_lateHI_of_slice_data_final_cond_local_P6SD
   refine hcore (map φ atTop) hφ.tendsto_atTop σ₁ σ₂ h12 hσ₂ Dw hDw ?_
     (hUVC Rad Bw σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd T Kc hDw hDd hT hKc htr)
     (hUVCF Rad Bw σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd T Kc hDw hDd hT hKc htr)
-  filter_upwards [hdistQC φ hφ Dw T Kc hDw (by linarith) hKc htr] with n hn
+  filter_upwards [hdistQC φ hφ Dw T Kc hDw (by linarith only [hT, h12, hσ₂]) hKc htr] with n hn
   intro x hx v hav hvs hv tr
   refine hn x hx v hav hvs ?_ tr
-  have h1 : -T / R n ≤ σ₁ / R n := div_le_div_of_nonneg_right (by linarith) (hRpos n).le
+  have h1 : -T / R n ≤ σ₁ / R n := div_le_div_of_nonneg_right (by linarith only [hT]) (hRpos n).le
   rw [sub_eq_add_neg, ← neg_div]
-  linarith
+  linarith only [hv, h1]
 
 /-- **F6 final slab U 侧块的条件形扩展 `hUVCF` ⇐ `hgood` + `hclosCF` + `hstaySlCF`（`_P6SD`，PROVED ⇐ 两条件形
 binder）**：DEPTH3 §1 `hUVCF_of_selection_Cg_P6DP3` 逐字，结论多 D2 / D1（final slab 中心 w）：D2 ⇐ hgood 时间分量
@@ -1094,34 +1083,34 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_local_P6SD {eps C1' C2' : ℝ} {Ct
   intro Rad B σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd T Kc hDw hDd hT hKc htr
   have hφt : Tendsto φ atTop atTop := hφ.tendsto_atTop
   have hX1 : (1 : ℝ) ≤ max B 0 - σ₁ + 1 := by
-    have := le_max_right B 0
-    linarith
+    linarith only [le_max_right B 0, h12, hσ₂]
   filter_upwards [hclosCF Rad B σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd T Kc hDw hDd hT hKc htr,
     Filter.Eventually.filter_mono hφt
       (hL.eventually_ge_atTop (max (2 * max Rad 0) (max B 0 - σ₁ + 1))),
-    Filter.Eventually.filter_mono hφt (hwin (max B 0 - σ₁ + 1) (by linarith)),
+    Filter.Eventually.filter_mono hφt (hwin (max B 0 - σ₁ + 1) (by linarith only [le_max_right B 0, h12, hσ₂])),
     Filter.Eventually.filter_mono hφt hκRF, Filter.Eventually.filter_mono hφt hdistσ,
     hstaySlCF Rad B σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd T Kc hDw hDd hT hKc htr]
     with n hcl hLn hwn hκn hdσ hst
   intro v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hwseed hwnear hRw
   rw [hG n] at hwseed hwnear hRw ⊢
+  have hsm := (K n).stageMetric_last_restrict_P6HF (hfin n)
   have hcl' := hcl v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w
-    (by rw [(K n).stageMetric_last_restrict_P6HF (hfin n)]; exact hwseed)
-    (by rw [(K n).stageMetric_last_restrict_P6HF (hfin n)]; exact hwnear)
-    (by rw [(K n).stageMetric_last_restrict_P6HF (hfin n)]; exact hRw)
-  simp only [(K n).stageMetric_last_restrict_P6HF (hfin n)] at hcl'
+    (by rw [hsm]; exact hwseed)
+    (by rw [hsm]; exact hwnear)
+    (by rw [hsm]; exact hRw)
+  simp only [hsm] at hcl'
   have hst' := hst v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w
-    (by rw [(K n).stageMetric_last_restrict_P6HF (hfin n)]; exact hwseed)
-    (by rw [(K n).stageMetric_last_restrict_P6HF (hfin n)]; exact hwnear)
-    (by rw [(K n).stageMetric_last_restrict_P6HF (hfin n)]; exact hRw)
-  simp only [(K n).stageMetric_last_restrict_P6HF (hfin n)] at hst'
+    (by rw [hsm]; exact hwseed)
+    (by rw [hsm]; exact hwnear)
+    (by rw [hsm]; exact hRw)
+  simp only [hsm] at hst'
   have hRn := hR n
   have hLX : max B 0 - σ₁ + 1 ≤ L n := (le_max_right _ _).trans hLn
-  have hL0 : 0 ≤ L n := by linarith
+  have hL0 : 0 ≤ L n := by linarith only [hLX, hX1]
   have hRad : 2 * max Rad 0 ≤ L n := (le_max_left _ _).trans hLn
   have hvσ : v ≤ (σ n : ℝ) := by
-    have : σ₂ / R n < 0 := div_neg_of_neg_of_pos hσ₂ hRn
-    linarith
+    have hd : σ₂ / R n < 0 := div_neg_of_neg_of_pos hσ₂ hRn
+    linarith only [hvσ2, hd]
   have hwinB : ∀ τ : ℝ, v - B / (((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n)
     le_rfl).flow.scalar v w ≤ τ →
       (aSeed n : ℝ) ≤ τ ∧ (σ n : ℝ) - L n ^ 2 / R n ≤ τ := fun τ hτ => by
@@ -1130,7 +1119,7 @@ theorem ObservedHistory.hUVCF_of_selection_Cg_local_P6SD {eps C1' C2' : ℝ} {Ct
   have hwin0 : (aSeed n : ℝ) ≤ v ∧ (σ n : ℝ) - L n ^ 2 / R n ≤ v := by
     have hX0 : max 0 0 - σ₁ + 1 ≤ max B 0 - σ₁ + 1 := by
       rw [max_self]
-      linarith [le_max_right B 0]
+      linarith only [le_max_right B 0]
     obtain ⟨e1, e2⟩ := window_P6L3 (B := 0) (τ := v) hRn hRw hvσ1 (by simp) hX0 hX1 hLX
     exact ⟨hwn.trans e1, e2⟩
   refine ⟨?_, ?_, ?_, ?_, ?_⟩

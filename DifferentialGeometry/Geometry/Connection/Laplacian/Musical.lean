@@ -58,13 +58,13 @@ private lemma cotCLM_smooth
       (fun b : M => w b) w.contMDiff
       (fun _ : Fin 1 => fun b : M => Z b) (fun _ => Z.contMDiff)
   have hmk : ContMDiff I (I.prod 𝓘(ℝ, ℝ)) ∞
-      (fun b : M => TotalSpace.mk' ℝ (E := Bundle.Trivial M ℝ) b
+      (fun b : M => TotalSpace.mk' ℝ (E := fun _ : M => ℝ) b
         (Tensor0SSpace.toModel (w b) (fun _ : Fin 1 => Z b))) := by
     intro x
-    exact (contMDiffAt_section (F := ℝ) (E := Bundle.Trivial M ℝ) x).mpr (hscalar x)
+    exact (contMDiffAt_section (F := ℝ) (E := fun _ : M => ℝ) x).mpr (hscalar x)
   refine hmk.congr (fun b => ?_)
   change (⟨b, Tensor0SSpace.toModel (w b) (fun _ : Fin 1 => Z b)⟩ :
-      TotalSpace ℝ (Bundle.Trivial M ℝ)) =
+      TotalSpace ℝ (fun _ : M => ℝ)) =
     TotalSpace.mk' ℝ (E := fun _ : M => ℝ) b (cotangentToCLM (I := I) (w b) (Z b))
   rw [cotCLM_apply]
   rfl
@@ -101,12 +101,8 @@ private lemma covDeriv01_eq
   have hpair := cotangentCov_dualPairing (LeviCivita (I := I) g)
     (θ := fun b : M => cotangentToCLM (I := I) (w b)) hθmd
     (Y := fun b : M => Y b) hYmd v
-  rw [show cotangentToDual (I := I)
-        (tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g)
-          (fun y : M => w y) x v) u =
-      cotangentToCLM (I := I)
-        (tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g)
-          (fun y : M => w y) x v) u from rfl]
+  rw [cotangentToDual_apply]
+  rw [← cotCLM_apply]
   rw [← hYx]
   rw [hbridge, hpair]
   simp only [add_sub_cancel_right, ContinuousLinearMap.coe_coe]
@@ -175,26 +171,20 @@ private lemma second01_eq
       (covApply_contMDiff
         (cov := tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g))
         hB w.contMDiff)
-  have hwB : (fun b : M => cotangentToCLM (I := I) (wB b)) =
-      (fun b : M =>
-        (cotangentCov (LeviCivita (I := I) g)).toFun
-          (fun y : M => cotangentToCLM (I := I) (w y)) b (B b)) := by
-    funext b
-    have hb := covDeriv01_eq (I := I) g w b (B b)
-    change cotangentToCLM (I := I)
-        ((tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g)).toFun
-          (fun y : M => w y) b (B b)) = _
-    rw [hb, cotCLM_dual]
+  have hwB (b : M) : cotangentToCLM (I := I) (wB b) =
+      (cotangentCov (LeviCivita (I := I) g)).toFun
+        (fun y : M => cotangentToCLM (I := I) (w y)) b (B b) := by
+    exact (congrArg (fun A => cotangentToCLM (I := I) A)
+      (covDeriv01_eq (I := I) g w b (B b))).trans (cotCLM_dual (I := I) _)
   have houter := covDeriv01_eq (I := I) g wB x (B x)
   have hcorr := covDeriv01_eq (I := I) g w x
     ((LeviCivita (I := I) g).toFun B x (B x))
-  change cotangentToCLM (I := I)
-      ((tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g)).toFun
-          (fun y : M => wB y) x (B x) -
-        (tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g)).toFun
-          (fun y : M => w y) x
-          ((LeviCivita (I := I) g).toFun B x (B x))) = _
-  rw [cotCLM_sub, houter, hcorr, cotCLM_dual, cotCLM_dual, hwB]
+  have hwBfun : (fun y : M => wB y) =
+      covApply (tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g)) B
+        (fun y : M => w y) := by
+    funext y
+    rfl
+  rw [← hwBfun, cotCLM_sub, houter, hcorr, cotCLM_dual, cotCLM_dual, funext hwB]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
@@ -247,15 +237,14 @@ private lemma sharp_second_eq
       (covApply_contMDiff
         (cov := tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g))
         hB w.contMDiff)
-  have hfield :
+  have hfield (y : M) :
       covApply (LeviCivita (I := I) g) B
-          (fun y : M => inverseMetricSharpFib (I := I) g y (w y)) =
-        (fun y : M => inverseMetricSharpFib (I := I) g y (wB y)) := by
-    funext y
+          (fun y : M => inverseMetricSharpFib (I := I) g y (w y)) y =
+        inverseMetricSharpFib (I := I) g y (wB y) := by
     exact sharp_covDeriv (I := I) g w y (B y)
   have houter := congrArg
     (fun A : Π y : M, TangentSpace I y =>
-      (LeviCivita (I := I) g).toFun A x (B x)) hfield
+      (LeviCivita (I := I) g).toFun A x (B x)) (funext hfield)
   exact (congrArg₂ (fun u v : TangentSpace I x => u - v)
     (houter.trans (sharp_covDeriv (I := I) g wB x (B x)))
     (sharp_covDeriv (I := I) g w x

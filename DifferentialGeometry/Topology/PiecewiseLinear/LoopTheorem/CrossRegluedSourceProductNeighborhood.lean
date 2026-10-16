@@ -18,19 +18,27 @@ private noncomputable local instance euclideanDecidableEq :
 
 theorem isPolyhedron_crossingProductCell_boundary :
     IsPolyhedron (Set.range crossingProductCell.boundary) := by
-  have hP := crossingProductCell.isPLBall_domain.isPLSphere_frontier.isPolyhedron
-  have hcomp := isPiecewiseAffineOn_crossingProductMap.comp
-    (isPiecewiseAffineOn_seamWitnessPlaneSymm hP)
-  rw [preimage_univ, inter_univ] at hcomp
+  have hP : IsPolyhedron (frontier crossingProductCell.domain) :=
+    crossingProductCell.isPLBall_domain.isPLSphere_frontier.isPolyhedron
+  have hcomp : IsPiecewiseAffineOn (crossingProductMap ∘ ⇑seamWitnessPlane.symm)
+      (frontier crossingProductCell.domain) :=
+    (isPiecewiseAffineOn_crossingProductMap.comp
+      (isPiecewiseAffineOn_seamWitnessPlaneSymm hP)).mono_of_isPolyhedron hP
+        (fun _ hx => ⟨hx, trivial⟩)
   have hpa := hcomp.affine_comp spliceEmbedding.toLinearMap.toAffineMap
   have hpoly := hpa.isPolyhedron_image hP
+  have hbd : ∀ x : frontier crossingProductCell.domain,
+      crossingProductCell.boundary x =
+        (⇑spliceEmbedding.toLinearMap.toAffineMap ∘
+          (crossingProductMap ∘ ⇑seamWitnessPlane.symm)) ↑x :=
+    fun _ => rfl
   convert hpoly using 1
   ext y
   constructor
   · rintro ⟨x, rfl⟩
-    exact ⟨x, x.property, rfl⟩
+    exact ⟨x, x.property, (hbd x).symm⟩
   · rintro ⟨x, hx, rfl⟩
-    exact ⟨⟨x, hx⟩, rfl⟩
+    exact ⟨⟨x, hx⟩, hbd ⟨x, hx⟩⟩
 
 private theorem boundary_derivedNeighborhood_properties
     (K L : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))) [Finite K.faces]
@@ -70,10 +78,12 @@ theorem crossingProductCell_exists_boundary_derivedNeighborhood :
   have hsub : Set.range crossingProductCell.boundary ⊆ frontier crossingProductSide := by
     rw [← crossingProductCell_image_inter_frontier_side]
     exact inter_subset_right
+  have hsubK : Set.range crossingProductCell.boundary ⊆ K₀.space :=
+    hsub.trans hK₀space.symm.subset
   obtain ⟨K, hK, hKfin, hcover⟩ := exists_isSubdivision_subcomplexes K₀
     (fun _ : Unit => Set.range crossingProductCell.boundary)
     (fun _ => isPolyhedron_crossingProductCell_boundary)
-    (fun _ => hsub.trans hK₀space.symm.subset)
+    (fun _ => hsubK)
   let _ : Finite K.faces := hKfin.to_subtype
   let L := restrict K (Set.range crossingProductCell.boundary)
   have hL : L.faces ⊆ K.faces := restrict_faces_subset _ _

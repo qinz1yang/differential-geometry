@@ -290,14 +290,18 @@ private theorem exists_prepared_two_overlap_extension_with_closed_birth_with_nat
       Dstar εReserve hDstar hεReserve certificate fixed recenter prepareClass
       ε C1 C2 C1s C2s Cs τmin Cbirth Ctime Cgrad hε hstr analytic
       (K.stage (Fin.last K.eventCount)) (K.initialMetric (Fin.last K.eventCount))
-  obtain ⟨pNew, δNew, ρNew, εNew, κNewClass, κNew, qNew, qsNew, QbirthNew, QallNew,
-    hprepared⟩ := prepareNew (Bfuture - K.time (Fin.last K.eventCount)) hfuture
+  obtain ⟨pNew, δNew, ρNew, εNew, κNewClass, κNew,
+    prepareRest6⟩ := prepareNew (Bfuture - K.time (Fin.last K.eventCount)) hfuture
+  obtain ⟨qNew, qsNew, QbirthNew, QallNew, hprepared⟩ := prepareRest6
   refine ⟨pNew, δNew, ρNew, εNew, κNewClass, κNew, qNew, qsNew,
     QzeroNew, QbirthNew, QallNew, ?_⟩
   obtain ⟨hDReserve, hAccuracyReserve, hOrderReserve, hRadiusReserve, hStrongNew,
-    hfixedNew, hrcNew, hδNew, hρNew, hεNew, hεNew11, hκNewClass, hκNew,
-    hqNew, hqsNew, hqsNewC, hQbirthNew, hQallNew, hQallNewPos,
-    hcapNew, hrecNew, newExtension, newControl⟩ := hprepared
+    hfixedNew, hpreparedRest7⟩ := hprepared
+  obtain ⟨hrcNew, hδNew, hρNew, hεNew, hεNew11, hκNewClass,
+    hpreparedRest13⟩ := hpreparedRest7
+  obtain ⟨hκNew, hqNew, hqsNew, hqsNewC, hQbirthNew, hQallNew,
+    hpreparedRest19⟩ := hpreparedRest13
+  obtain ⟨hQallNewPos, hcapNew, hrecNew, newExtension, newControl⟩ := hpreparedRest19
   obtain ⟨r, hr, hrR, hQallr⟩ := exists_canonical_radius_below hR hQallNewPos
   refine ⟨r, ?_⟩
   obtain ⟨κJ, hκJ, make⟩ := exists_ready_two_overlap_geometric_extension_with_native_certificate
@@ -320,20 +324,25 @@ private theorem exists_prepared_two_overlap_extension_with_closed_birth_with_nat
   obtain ⟨L, IL, pF, native, hfineData⟩ :=
     make δcut ρcut εcut Dcut mcut hδcut hρcut hεcut hDcut
   refine ⟨L, IL, pF, native, ?_⟩
-  obtain ⟨hwin, hrecK, hDK, hmK, haccK, hDH, hmH, haccH,
-    hDNew, hmNew, haccNew, hmake⟩ := hfineData
+  obtain ⟨hwin, hrecK, hDK, hmK, haccK, hDH,
+    hfineRest7⟩ := hfineData
+  obtain ⟨hmH, haccH, hDNew, hmNew, haccNew, hmake⟩ := hfineRest7
   refine ⟨hwin, hrecK, hDK, hmK, haccK, hDH, hmH, haccH,
     hDNew, hmNew, haccNew, ?_⟩
   dsimp only at hmake ⊢
-  obtain ⟨Kplus, IKplus, AK, IoldK, joinedK,
-    J, IJ, AJ, IoldH, joinedH, hKhor, hJhor, hgeometry⟩ := hmake
+  obtain ⟨Kplus, IKplus, AK, IoldK, joinedK, J, IJ,
+    hmakeRest8⟩ := hmake
+  obtain ⟨AJ, IoldH, joinedH, hKhor, hJhor, hgeometry⟩ := hmakeRest8
   refine ⟨Kplus, IKplus, AK, IoldK, joinedK,
     J, IJ, AJ, IoldH, joinedH, hKhor, hJhor, ?_⟩
-  obtain ⟨hIL, hLB, hKplusB, hJB,
-    hIKplus, hIJ, hcertificateL, hcontrolL, hcontrolKplus, hcontrolJ, hclassNew, hclassKplus,
-    hncL, hncKplus, hncJ, hfixedFine, hrcFine, haccFine, hradFine, horderFine,
-    hfine, hfinalKplus, hfinalJ, hpastK, hpastH, hwinJ,
-    hOldK, hOldH, hTailK, hTailH, hsame⟩ := hgeometry
+  obtain ⟨hIL, hLB, hKplusB, hJB, hIKplus, hIJ, hgeometryRest7⟩ := hgeometry
+  obtain ⟨hcertificateL, hcontrolL, hcontrolKplus, hcontrolJ, hclassNew, hclassKplus,
+    hgeometryRest13⟩ := hgeometryRest7
+  obtain ⟨hncL, hncKplus, hncJ, hfixedFine, hrcFine, haccFine,
+    hgeometryRest19⟩ := hgeometryRest13
+  obtain ⟨hradFine, horderFine, hfine, hfinalKplus, hfinalJ, hpastK,
+    hgeometryRest25⟩ := hgeometryRest19
+  obtain ⟨hpastH, hwinJ, hOldK, hOldH, hTailK, hTailH, hsame⟩ := hgeometryRest25
   have hLFuture : L.horizon ≤ Bfuture - K.time (Fin.last K.eventCount) :=
     hLB.trans_le (sub_le_sub_right hBfuture.le _)
   obtain ⟨_, hestL, hbirthL⟩ := newControl L IL _ _ hLFuture hclassNew
@@ -579,8 +588,8 @@ private theorem exists_prepared_two_overlap_extension_with_closed_birth_with_nat
               ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage t)
                 t) ε (max C1s Cbirth) (max C2s (max Cbirth (Cgrad : ℝ))) x,
               W.capTubeHasNeckChart ε := by
-  obtain ⟨pNew, δNew, ρNew, εNew, κNewClass, κNew, qNew, qsNew,
-    QzeroNew, QbirthNew, QallNew, r, κJ, _, _, _, _, _, hOld⟩ :=
+  obtain ⟨pNew, δNew, ρNew, εNew, κNewClass, κNew, qNew,
+    bRest8⟩ :=
     exists_prepared_two_overlap_extension_with_closed_birth_with_native_certificate_with_reserve_quality
       1 1 one_pos one_pos
       certificate fixed recenter prepareClass
@@ -589,8 +598,9 @@ private theorem exists_prepared_two_overlap_extension_with_closed_birth_with_nat
       PK gK K IK pOld δOld ρOld B εOld κClass κOld qOld qsOld QbirthOld hQbirthOld
       pK recordsK hclassK hfixedOld hrcOld hcontrolK oldExtension oldControl
       c offset Aold hHhor hKB Bfuture R hBfuture hR
+  obtain ⟨qsNew, QzeroNew, QbirthNew, QallNew, r, κJ, hAll⟩ := bRest8
   exact ⟨pNew, δNew, ρNew, εNew, κNewClass, κNew, qNew, qsNew,
-    QzeroNew, QbirthNew, QallNew, r, κJ, hOld⟩
+    QzeroNew, QbirthNew, QallNew, r, κJ, hAll.2.2.2.2.2⟩
 
 /-- Compatibility projection of the same generic native construction. -/
 theorem exists_prepared_two_overlap_extension_with_closed_birth
@@ -841,46 +851,47 @@ theorem exists_prepared_two_overlap_extension_with_closed_birth
     κH hκH hncH PK gK K IK pOld δOld ρOld B εOld κClass κOld qOld qsOld QbirthOld hQbirthOld pK
     recordsK hclassK hfixedOld hrcOld hcontrolK oldExtension.withTrue oldControl c offset Aold hHhor
     hKB Bfuture R hBfuture hR
-  obtain ⟨pNew, δNew, ρNew, εNew, κNewClass, κNew, qNew, qsNew, QzeroNew, QbirthNew, QallNew, r, κJ,
-    nativeProjectionh1⟩ := nativeResult
+  obtain ⟨pNew, δNew, ρNew, εNew, κNewClass, κNew, qNew,
+    cRest8⟩ := nativeResult
+  obtain ⟨qsNew, QzeroNew, QbirthNew, QallNew, r, κJ, nativeProjectionh1⟩ := cRest8
   refine ⟨pNew, δNew, ρNew, εNew, κNewClass, κNew, qNew, qsNew, QzeroNew, QbirthNew, QallNew, r, κJ,
     ?_⟩
   obtain ⟨nativeProjectionfield2, nativeProjectionfield3, nativeProjectionfield4,
-    nativeProjectionfield5, nativeProjectionfield6, nativeProjectionfield7, nativeProjectionfield8,
-    nativeProjectionfield9, nativeProjectionfield10, nativeProjectionfield11,
-    nativeProjectionfield12, nativeProjectionfield13, nativeProjectionfield14,
-    nativeProjectionfield15, nativeProjectionfield16, nativeProjectionfield17,
-    nativeProjectionfield18, nativeProjectionfield19, nativeProjectionfield20,
-    nativeProjectionfield21, nativeProjectionfield22, nativeProjectionfield23, nativeProjectionh24⟩
-    := nativeProjectionh1
+    nativeProjectionfield5, nativeProjectionfield6, nativeProjectionfield7,
+    nativeProjectionrest8⟩ := nativeProjectionh1
+  obtain ⟨nativeProjectionfield8, nativeProjectionfield9, nativeProjectionfield10,
+    nativeProjectionfield11, nativeProjectionfield12, nativeProjectionfield13,
+    nativeProjectionrest14⟩ := nativeProjectionrest8
+  obtain ⟨nativeProjectionfield14, nativeProjectionfield15, nativeProjectionfield16,
+    nativeProjectionfield17, nativeProjectionfield18, nativeProjectionfield19,
+    nativeProjectionrest20⟩ := nativeProjectionrest14
+  obtain ⟨nativeProjectionfield20, nativeProjectionfield21, nativeProjectionfield22,
+    nativeProjectionfield23, nativeProjectionrest24⟩ := nativeProjectionrest20
   refine ⟨nativeProjectionfield2, nativeProjectionfield3, nativeProjectionfield4,
     nativeProjectionfield5, nativeProjectionfield6, nativeProjectionfield7, nativeProjectionfield8,
     nativeProjectionfield9, nativeProjectionfield10, nativeProjectionfield11,
     nativeProjectionfield12, nativeProjectionfield13, nativeProjectionfield14,
     nativeProjectionfield15, nativeProjectionfield16, nativeProjectionfield17,
     nativeProjectionfield18, nativeProjectionfield19, nativeProjectionfield20,
-    nativeProjectionfield21, nativeProjectionfield22, nativeProjectionfield23, ?_⟩
-  refine ⟨?_, ?_⟩
-  · exact PreparedGeometricObservationExtensionWithNative.forget nativeProjectionh24.1
-  · obtain ⟨nativeProjectionfield25, nativeProjectionh26⟩ := nativeProjectionh24.2
-    refine ⟨nativeProjectionfield25, ?_⟩
-    intro δcut ρcut εcut Dcut mcut nativeProjectionx27 nativeProjectionx28 nativeProjectionx29
-      nativeProjectionx30
-    have nativeProjectionh31 := @nativeProjectionh26 δcut ρcut εcut Dcut mcut nativeProjectionx27
-      nativeProjectionx28 nativeProjectionx29 nativeProjectionx30
-    obtain ⟨L, IL, pF, native, hwin, hrecK, hDK, hmK, haccK, hDH, hmH, haccH, hDNew, hmNew, haccNew,
-      nativeProjectionh32⟩ := nativeProjectionh31
-    refine ⟨L, IL, pF, native, hwin, hrecK, hDK, hmK, haccK, hDH, hmH, haccH, hDNew, hmNew, haccNew, ?_⟩
-    dsimp only at nativeProjectionh32 ⊢
-    obtain ⟨Kplus, IKplus, AK, IoldK, joinedK, J, IJ, AJ, IoldH, joinedH, hKhor, hJhor,
-      nativeProjectionh33⟩ := nativeProjectionh32
-    refine ⟨Kplus, IKplus, AK, IoldK, joinedK, J, IJ, AJ, IoldH, joinedH, hKhor, hJhor, ?_⟩
-    obtain ⟨nativeProjectionfield34, nativeProjectionfield35, nativeProjectionfield36,
-      nativeProjectionfield37, nativeProjectionfield38, nativeProjectionfield39,
-      nativeProjectionh40⟩ := nativeProjectionh33
-    refine ⟨nativeProjectionfield34, nativeProjectionfield35, nativeProjectionfield36,
-      nativeProjectionfield37, nativeProjectionfield38, nativeProjectionfield39, ?_⟩
-    exact nativeProjectionh40.2
+    nativeProjectionfield21, nativeProjectionfield22, nativeProjectionfield23,
+    PreparedGeometricObservationExtensionWithNative.forget nativeProjectionrest24.1,
+    nativeProjectionrest24.2.1, ?_⟩
+  intro δcut ρcut εcut Dcut mcut nativeProjectionx27 nativeProjectionx28 nativeProjectionx29
+    nativeProjectionx30
+  have nativeProjectionh31 := @nativeProjectionrest24.2.2 δcut ρcut εcut Dcut mcut nativeProjectionx27
+    nativeProjectionx28 nativeProjectionx29 nativeProjectionx30
+  obtain ⟨L, IL, pF, native, hwin, hrecK, hDK, hmK,
+    cFineRest9⟩ := nativeProjectionh31
+  obtain ⟨haccK, hDH, hmH, haccH, hDNew, hmNew, haccNew, nativeProjectionh32⟩ := cFineRest9
+  refine ⟨L, IL, pF, native, hwin, hrecK, hDK, hmK, haccK, hDH, hmH, haccH, hDNew, hmNew, haccNew, ?_⟩
+  dsimp only at nativeProjectionh32 ⊢
+  obtain ⟨Kplus, IKplus, AK, IoldK, joinedK, J, IJ,
+    cTailRest8⟩ := nativeProjectionh32
+  obtain ⟨AJ, IoldH, joinedH, hKhor, hJhor, nativeProjectionh33⟩ := cTailRest8
+  exact ⟨Kplus, IKplus, AK, IoldK, joinedK, J, IJ, AJ, IoldH, joinedH, hKhor, hJhor,
+    nativeProjectionh33.1, nativeProjectionh33.2.1, nativeProjectionh33.2.2.1,
+    nativeProjectionh33.2.2.2.1, nativeProjectionh33.2.2.2.2.1, nativeProjectionh33.2.2.2.2.2.1,
+    nativeProjectionh33.2.2.2.2.2.2.2⟩
 
 /-- The same native construction retaining the actual event distance certificate. -/
 theorem exists_prepared_two_overlap_extension_with_closed_birth_with_distance_scalars

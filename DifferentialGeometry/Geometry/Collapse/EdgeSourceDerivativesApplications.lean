@@ -92,16 +92,19 @@ theorem eventually_abs_mvfderiv_comp_sub_model_le_thousandth [∀ i, CompleteSpa
       ∀ X : TangentSpace I x,
         |mvfderiv I (fun y => F i (j i y)) x X - mvfderiv I GN x X| ≤
           1 / 1000 * Real.sqrt (G.inner x X X) := by
-  set δ : ℝ := (1 / 1000 - (εS + εN + 40 * Real.sqrt (h + τ))) / 2 with hδ
-  have hδ0 : 0 < δ := by rw [hδ]; linarith
+  have hδ0 : 0 < (1 / 1000 - (εS + εN + 40 * Real.sqrt (h + τ))) / 2 := by
+    linarith only [hsmall]
+  have hc : 40 * Real.sqrt (h + τ) <
+      40 * Real.sqrt (h + τ) + (1 / 1000 - (εS + εN + 40 * Real.sqrt (h + τ))) / 2 := by
+    linarith only [hδ0]
   have hk' := eventually_abs_mvfderiv_comp_sub_model_le hr G hGnorm hGsec g hmetric hK q j hexh
     hconv hdist hcover Φ hΦq hΔ hτ hτ1 hk hkΔ hh hh1 Q A hQp hQdist hheight hQcover hpA hborder
-    hbordercover hsec hhgt hAc F hεS hFd hFgrad GN hGgrad (40 * Real.sqrt (h + τ) + δ)
-    (by linarith) δ hδ0
-  filter_upwards [hk'] with i hi x ht hr1 hr2 X
+    hbordercover hsec hhgt hAc F hεS hFd hFgrad GN hGgrad
+    (40 * Real.sqrt (h + τ) + (1 / 1000 - (εS + εN + 40 * Real.sqrt (h + τ))) / 2) hc
+    ((1 / 1000 - (εS + εN + 40 * Real.sqrt (h + τ))) / 2) hδ0
+  refine Filter.Eventually.mono hk' ?_
+  intro i hi x ht hr1 hr2 X
   refine (hi x ht hr1 hr2 X).trans (le_of_eq ?_)
-  congr 1
-  rw [hδ]
   ring
 
 end DifferentialGeometry.Geometry.Riemannian.Geodesic

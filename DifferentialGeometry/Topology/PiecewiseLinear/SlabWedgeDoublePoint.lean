@@ -31,10 +31,9 @@ theorem image_slabWedgeTaggedMap_positive (c : ℝ) (A : Set (ℝ × ℝ × ℝ)
   · rintro ⟨⟨b, p⟩, ⟨hb, hp⟩, rfl⟩
     have hb' : b = true := by simpa only [mem_singleton_iff] using hb
     subst b
-    exact ⟨p, hp, by simp [slabWedgeTaggedMap]⟩
+    exact ⟨p, hp, rfl⟩
   · rintro ⟨p, hp, rfl⟩
-    exact ⟨(true, p), ⟨by simp, hp⟩,
-      by simp [slabWedgeTaggedMap]⟩
+    exact ⟨(true, p), ⟨rfl, hp⟩, rfl⟩
 
 theorem image_slabWedgeTaggedMap_negative (c : ℝ) (B : Set (ℝ × ℝ × ℝ)) :
     slabWedgeTaggedMap c '' negativeWedgeTaggedSource B = negativeWedgePush c '' B := by
@@ -43,10 +42,9 @@ theorem image_slabWedgeTaggedMap_negative (c : ℝ) (B : Set (ℝ × ℝ × ℝ)
   · rintro ⟨⟨b, p⟩, ⟨hb, hp⟩, rfl⟩
     have hb' : b = false := by simpa only [mem_singleton_iff] using hb
     subst b
-    exact ⟨p, hp, by simp [slabWedgeTaggedMap]⟩
+    exact ⟨p, hp, rfl⟩
   · rintro ⟨p, hp, rfl⟩
-    exact ⟨(false, p), ⟨by simp, hp⟩,
-      by simp [slabWedgeTaggedMap]⟩
+    exact ⟨(false, p), ⟨rfl, hp⟩, rfl⟩
 
 theorem disjoint_positiveWedgeTaggedSource_negativeWedgeTaggedSource
     (A B : Set (ℝ × ℝ × ℝ)) :
@@ -55,7 +53,7 @@ theorem disjoint_positiveWedgeTaggedSource_negativeWedgeTaggedSource
   rintro ⟨b, p⟩ hp hn
   have hbt : b = true := by simpa only [mem_singleton_iff] using hp.1
   have hbf : b = false := by simpa only [mem_singleton_iff] using hn.1
-  simp_all
+  exact absurd (hbt.symm.trans hbf) (by decide)
 
 theorem injOn_slabWedgeTaggedMap_positive (c : ℝ) (A : Set (ℝ × ℝ × ℝ)) :
     InjOn (slabWedgeTaggedMap c) (positiveWedgeTaggedSource A) := by
@@ -64,10 +62,7 @@ theorem injOn_slabWedgeTaggedMap_positive (c : ℝ) (A : Set (ℝ × ℝ × ℝ)
   have hd : d = true := by simpa only [mem_singleton_iff] using hq.1
   subst b
   subst d
-  apply Prod.ext
-  · rfl
-  · apply (positiveWedgePushHomeomorph c).injective
-    simpa [slabWedgeTaggedMap] using heq
+  exact Prod.ext rfl ((positiveWedgePushHomeomorph c).injective heq)
 
 theorem injOn_slabWedgeTaggedMap_negative (c : ℝ) (B : Set (ℝ × ℝ × ℝ)) :
     InjOn (slabWedgeTaggedMap c) (negativeWedgeTaggedSource B) := by
@@ -76,10 +71,7 @@ theorem injOn_slabWedgeTaggedMap_negative (c : ℝ) (B : Set (ℝ × ℝ × ℝ)
   have hd : d = false := by simpa only [mem_singleton_iff] using hq.1
   subst b
   subst d
-  apply Prod.ext
-  · rfl
-  · apply (negativeWedgePushHomeomorph c).injective
-    simpa [slabWedgeTaggedMap] using heq
+  exact Prod.ext rfl ((negativeWedgePushHomeomorph c).injective heq)
 
 theorem doublePointSet_slabWedgeTaggedMap (c : ℝ) (A B : Set (ℝ × ℝ × ℝ)) :
     doublePointSet (slabWedgeTaggedMap c) (slabWedgeTaggedSource A B) =

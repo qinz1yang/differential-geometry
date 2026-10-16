@@ -27,15 +27,19 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 theorem metricCoeff_euclideanMetric_refl_F3A (ξ η y : E) :
     metricCoeff_F3A (euclideanMetric (E := E)) (OpenPartialHomeomorph.refl E) ξ η y =
       inner ℝ ξ η := by
-  change (euclideanMetric (E := E)).inner y (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (id : E → E) y ξ)
-    (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (id : E → E) y η) = _
-  rw [mfderiv_id]
+  have hsymm : ((OpenPartialHomeomorph.refl E).symm : E → E) = id := by
+    funext x
+    simp only [OpenPartialHomeomorph.refl_symm, OpenPartialHomeomorph.refl_apply, id_eq]
+  unfold metricCoeff_F3A
+  rw [hsymm, mfderiv_id]
   rfl
 
 /-- inhabitant：平坦度量对 maximal ω-atlas 在任意开集 `P` 上解析（经局部判据换到所有 ω-chart）。 -/
 theorem isAnalyticMetricOn_euclideanMetric_F3A [FiniteDimensional ℝ E] {P : Set E}
     (hP : IsOpen P) :
     IsAnalyticMetricOn_F3A (IsManifold.maximalAtlas 𝓘(ℝ, E) ω E) P (euclideanMetric (E := E)) := by
+  haveI : IsManifold 𝓘(ℝ, E) ω E := inferInstance
+  haveI : IsManifold 𝓘(ℝ, E) ∞ E := inferInstance
   refine (isAnalyticMetricOn_iff_forall_exists_F3A
     (isAnalyticCompatibleAtlas_maximalAtlas_omega_F3A E P) hP).mpr fun x _ => ?_
   refine ⟨chartAt E x, IsManifold.chart_mem_maximalAtlas x, mem_chart_source E x, fun ξ η => ?_⟩

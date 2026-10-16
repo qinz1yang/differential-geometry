@@ -62,9 +62,10 @@ theorem edgeBundle_cbase_of_wholeDisks_EFC (W : CompactCarrier.{u}) {Base : Type
           ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ φ U ∧ φ c = 0 ∧ mfderiv (𝓡 1) 𝓘(ℝ, ℝ) φ c ≠ 0 ∧
           proj '' {x : source | (x : W.Carrier) ∈ M₂ ∧ height x ≤ level} ∩ U =
             {c' | c' ∈ U ∧ 0 ≤ φ c'} :=
-  edgeCompactDomain_of_actual_faces74 source proj hproj height level M₂
-    (fun c => by
-      obtain ⟨φ, hφ, hr⟩ := hfib c
-      exact ⟨φ, hφ.contMDiff.continuous, hr⟩) hface hcpt hdesc
+  edgeCompactDomain_of_actual_faces74 (I := W.model) (IB := 𝓡 1)
+    source proj hproj height level M₂
+    (fun c =>
+      let ⟨φ, hφ, hr⟩ := hfib c
+      ⟨φ, hφ.isEmbedding.continuous, hr⟩) hface hcpt hdesc
 
 end DifferentialGeometry.Geometry.Collapse.EdgeDisk

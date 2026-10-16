@@ -30,14 +30,14 @@ theorem isForwardInvariantForODEOn_associatedSet
     ∀ x, DifferentialGeometry.Analysis.ODE.IsForwardInvariantForODEOn (fun t v => F t x v)
       (ρ.associatedSet (P x) C) J := by
   let metric := ρ.associatedRiemannianMetric horth P
-  let : ∀ x, NormedAddCommGroup (P x →ₑ[ρ] W) := fun x =>
-    (metric.toCore x).toNormedAddCommGroupOfTopology
-      (metric.continuousAt x) (metric.isVonNBounded x)
-  let : ∀ x, InnerProductSpace ℝ (P x →ₑ[ρ] W) := fun x =>
-    InnerProductSpace.ofCoreOfTopology (metric.toCore x)
-      (metric.continuousAt x) (metric.isVonNBounded x)
   dsimp only
   intro x
+  let : NormedAddCommGroup (P x →ₑ[ρ] W) :=
+    (metric.toCore x).toNormedAddCommGroupOfTopology
+      (metric.continuousAt x) (metric.isVonNBounded x)
+  let : InnerProductSpace ℝ (P x →ₑ[ρ] W) :=
+    InnerProductSpace.ofCoreOfTopology (metric.toCore x)
+      (metric.continuousAt x) (metric.isVonNBounded x)
   let p := Classical.arbitrary (P x)
   let L := (ρ.evalLinearIsometryEquiv horth P x p).toContinuousLinearEquiv.toContinuousLinearMap
   have hL : ∀ t ∈ J, ∀ v, L (F t x v) = f t (L v) := fun t ht v => hF t ht x v p
@@ -107,8 +107,7 @@ theorem exists_contMDiffOn_associatedMap_of_isForwardInvariantForODEOn {n : ℕ�
   dsimp only
   obtain ⟨F, hFs, hFe⟩ := ρ.exists_contMDiffOn_associatedMap_of_equivariantOn I IG n 𝓘(ℝ, ℝ)
     ρ hρ hρ A hA e₀ he₀ hx₀ hP f hf hfc
-  refine ⟨F, hFs, hFe, ?_⟩
-  exact ρ.toRepresentation.isForwardInvariantForODEOn_associatedSet horth P hC
-    (fun t w => f (t, w)) F hFe hinv
+  exact ⟨F, hFs, hFe, ρ.toRepresentation.isForwardInvariantForODEOn_associatedSet horth P hC
+    (fun t w => f (t, w)) F hFe hinv⟩
 
 end ContRepresentation

@@ -389,10 +389,10 @@ theorem edge_own_side_KA4_BAUGP
         intrinsicGeodesic gR hnR x (R • w₀) (dist x y) = y) :
     1 - (σc + b) ≤ ρ j * mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord_BAUGA j) x w₀ ∧ 0 ≤ σc := by
   have hrj := hρ j
-  have hDpos : 0 < dist x y := lt_of_lt_of_le (by nlinarith) hD1
-  have hT := edge_test_of_scaled_KA4_BAUGP L hj hx100 hy1000 (by nlinarith) w₀ hw₀ hgy
+  have hDpos : 0 < dist x y := lt_of_lt_of_le (by nlinarith only [hΔ, hb1, hrj]) hD1
+  have hT := edge_test_of_scaled_KA4_BAUGP L hj hx100 hy1000 (by nlinarith only [hD1, hΔ, hb1, hbpos, hrj]) w₀ hw₀ hgy
   have hq : 1 / (200 * Δ + 3 * b) ≤ ρ j / dist x y := by
-    rw [div_le_div_iff₀ (by positivity) hDpos]
+    rw [div_le_div_iff₀ (by linarith only [hΔ, hbpos]) hDpos]
     linarith
   exact ⟨long_test_scalar_KA4 (by linarith) hbpos.le hb1 hq
     (by linarith [(abs_lt.mp hlift).1]) hT, (abs_nonneg _).trans hT.le⟩
@@ -453,7 +453,7 @@ theorem edge_reference_side_KA4_BAUGP
   have hzjb : (ρ j)⁻¹ * dist z j < b⁻¹ := by
     have h1 := dist_triangle z x j
     rw [dist_comm z x] at h1
-    have h2 : dist z j < ρ j * (500 + 14 * Δ) := by nlinarith
+    have h2 : dist z j < ρ j * (500 + 14 * Δ) := by nlinarith only [h1, hxz, hxjd, hrj2, hri, hrj]
     have := (inv_mul_lt_iff₀ hrj).mpr h2
     linarith
   have hco := edge_raw_coarse_KA4_BAUGP P hj hyjb hzjb
@@ -475,9 +475,9 @@ theorem edge_reference_side_KA4_BAUGP
   have hR := rank_one_reference_side_KA4 A hA (hTR z (by linarith)) (hTR x (by linarith)) hgain hT
   have hsb : 6 * (ρ j / ρ i) * b ≤ 400 * b := by
     have : ρ j / ρ i ≤ 101 / 100 := hs2.le
-    nlinarith
+    nlinarith only [this, hb0]
   have hE0 : 0 ≤ E₀ := by
-    have := hTR i (by rw [dist_self]; positivity)
+    have := hTR i (by rw [dist_self]; exact mul_pos (by norm_num) (hρ i))
     exact (norm_nonneg _).trans this.le
   have h6 : 1 - b - E₀ ≤ (400 - 6 * (ρ j / ρ i) * b - 2 * E₀) / 400 := by
     rw [le_div_iff₀ (by norm_num)]
@@ -511,7 +511,7 @@ theorem edge_component_saturation_KA4_BAUGP
   have hrj2 : 99 / 100 * ρ i < ρ j := by have := hs.1; rwa [lt_div_iff₀ hri] at this
   have hγ0 := circle_quality_nonneg_KA4_BAUGP P hi
   have hE0 : 0 ≤ E₀ := by
-    have := hTR i (by rw [dist_self]; positivity)
+    have := hTR i (by rw [dist_self]; exact mul_pos (by norm_num) (hρ i))
     exact (norm_nonneg _).trans this.le
   have hbpos : 0 < b := by
     obtain ⟨Y, mY, q, f, -⟩ := exists_edge_split_KA3_BAUGP P hj
@@ -533,15 +533,15 @@ theorem edge_component_saturation_KA4_BAUGP
     have h' : (ρ j)⁻¹ * dist x y ≤ 200 * Δ + 3 * b := by linarith [(abs_le.mp hdxy).2]
     have := (inv_mul_le_iff₀ hrj).mp h'
     linarith
-  have hDpos : 0 < dist x y := lt_of_lt_of_le (by nlinarith) hD1
+  have hDpos : 0 < dist x y := lt_of_lt_of_le (by nlinarith only [hΔ, hb1, hrj]) hD1
   have hxy : x ≠ y := fun h => by rw [h, dist_self] at hDpos; exact lt_irrefl _ hDpos
-  have h400 : 400 * ρ i ≤ dist x y := by nlinarith
+  have h400 : 400 * ρ i ≤ dist x y := by nlinarith only [hD1, hrj2, hri, hrj, hΔ, hb1]
   obtain ⟨w₀, hw₀, hseg⟩ := exists_scaled_minimizing_seg_KA4_BAUGP g hmetric hxy
   obtain ⟨z, hxz, hzy, hgz⟩ := hseg (400 * ρ i) (by positivity) h400
   obtain ⟨y', -, hy'y, hgy⟩ := hseg (dist x y) dist_nonneg le_rfl
   have hyy : y' = y := dist_le_zero.mp (by linarith)
   rw [hyy] at hgy
-  have hx100 : x ∈ ball j (100 * Δ * ρ j) := by rw [mem_ball]; nlinarith
+  have hx100 : x ∈ ball j (100 * Δ * ρ j) := by rw [mem_ball]; nlinarith only [mem_ball.mp hxj, hΔ, hrj]
   have hy1000 : y ∈ ball j (1000 * Δ * ρ j) := by
     rw [mem_ball]
     have h' : (ρ j)⁻¹ * dist y j < 1000 * Δ := by linarith
@@ -583,7 +583,7 @@ theorem edge_derivative_comparison_KA4_BAUGP
     norm_tangent_radialScaled_KA4 g hri x
   have hγ0 := circle_quality_nonneg_KA4_BAUGP P hi
   have hE0 : 0 ≤ E₀ := by
-    have := hTR i (by rw [dist_self]; positivity)
+    have := hTR i (by rw [dist_self]; exact mul_pos (by norm_num) (hρ i))
     exact (norm_nonneg _).trans this.le
   have hbpos : 0 < b := by
     obtain ⟨Y, mY, q, f, -⟩ := exists_edge_split_KA3_BAUGP P hj
@@ -614,7 +614,7 @@ theorem edge_derivative_comparison_KA4_BAUGP
         (by linarith only [hσc]) hj y z) v
   have hrows : ∀ a : Fin 1, ‖(EuclideanSpace.proj a : StrongDual ℝ ℝ¹).comp f‖ ≤ 1 + ε' := by
     intro a
-    refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
+    refine ContinuousLinearMap.opNorm_le_bound _ (by linarith only [hε0]) fun v => ?_
     have hfa : ((EuclideanSpace.proj a : StrongDual ℝ ℝ¹).comp f) v =
         (ρ j / ρ i) * mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord_BAUGA j) x v := by
       fin_cases a
@@ -635,7 +635,7 @@ theorem edge_derivative_comparison_KA4_BAUGP
           have : 1 + σc ≤ 1 + ε' := by linarith only [hγ0, hE0, hbpos, hε']
           exact mul_le_mul_of_nonneg_right this hv0
   have hgb : ‖gg‖ ≤ 1 + ε' := by
-    refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
+    refine ContinuousLinearMap.opNorm_le_bound _ (by linarith only [hε0]) fun v => ?_
     have h := circleAdapted_gram_upper_KA2_BAUGP P hγ0 hi hxi v
     rw [hnorm v]
     have hv0 := Real.sqrt_nonneg ((ρ i)⁻¹ ^ 2 * g.inner x v v)

@@ -56,11 +56,8 @@ theorem jb_RGC (j : Fin 3) :
   have hΞ := st.Ξ_lt j
   have hS := st.Sig_lt j
   have he := st.e_lt j
-  unfold closedAccuracyBound at hΞ
-  unfold closedSigmaBound at hS
-  unfold closedErrorBound at he
-  rw [earlyDataSharedV4_Ω_RGC] at hΞ he
-  simp only [lt_min_iff] at hΞ hS he
+  simp only [closedAccuracyBound, closedSigmaBound, closedErrorBound,
+    earlyDataSharedV4_Ω_RGC, lt_min_iff] at hΞ hS he
   exact ⟨hΞ.1, hΞ.2.1, hΞ.2.2, hS.1, hS.2.1, hS.2.2.1, hS.2.2.2, he.1, he.2.1, he.2.2.1, he.2.2.2,
     st.Γ_pos j, st.Γ_le j⟩
 

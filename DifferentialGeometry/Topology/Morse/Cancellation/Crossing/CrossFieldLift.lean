@@ -81,7 +81,7 @@ theorem modelLift_spec {c₀ s : ℝ} (hs : s < c₀) {y : Fin n → ℝ} (hu : 
     have hLne : L ≠ 0 := hL.ne'
     have hB0 : 0 ≤ B := norm_nonneg _
     have hkey : A ^ 2 * B ^ 2 = L ^ 2 * L ^ 2 - 2 * (c₀ - s) * L ^ 2 := by
-      rw [hL2]; nlinarith [hR2]
+      rw [hL2]; nlinarith only [hL2, hR2]
     field_simp
     linear_combination hkey
   · rw [hnormneg, hnegs, smul_smul]
@@ -101,7 +101,7 @@ theorem modelLift_spec {c₀ s : ℝ} (hs : s < c₀) {y : Fin n → ℝ} (hu : 
     have hLA : liftScale c₀ s₀ (A ^ 2 * B ^ 2) = A := by
       have h2 : liftScale c₀ s₀ (A ^ 2 * B ^ 2) ^ 2 = A ^ 2 := by
         rw [hL2', hRval, hs₀]; ring
-      nlinarith [hL', hA, sq_nonneg (liftScale c₀ s₀ (A ^ 2 * B ^ 2) - A),
+      nlinarith only [h2, hL', hA, sq_nonneg (liftScale c₀ s₀ (A ^ 2 * B ^ 2) - A),
         sq_nonneg (liftScale c₀ s₀ (A ^ 2 * B ^ 2) + A)]
     unfold modelLift
     rw [← hAdef, ← hBdef, hLA, div_self hA.ne', one_smul, one_smul]
@@ -216,7 +216,7 @@ theorem hasDerivAt_modelLift {c₀ s r₀ : ℝ} (hr₀ : 0 < r₀) (hs : s < c�
         -L / (2 * R) := by
       change (-1 + -D / R) / (2 * L) = -L / (2 * R)
       field_simp
-      nlinarith [hL2]
+      nlinarith only [hL2, hR2, hL, hR, hD]
     rw [hval] at h2
     exact h2
   have hg : HasDerivAt (fun t : ℝ => liftScale c₀ t a / w) ((-L / (2 * R)) / w) s :=
@@ -354,10 +354,10 @@ theorem unit_dirs : ‖c.e₁‖ = 1 ∧ ‖c.u₀‖ = 1 ∧
     rw [← hfl]
     exact (c.dp.f_eq_nf_symm hland2).symm
   rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split] at hnf
-  have hsq : ‖posPart c.dp.hk c.y₀‖ ^ 2 = 2 * c.ε + ‖negPart c.dp.hk c.y₀‖ ^ 2 := by linarith
+  have hsq : ‖posPart c.dp.hk c.y₀‖ ^ 2 = 2 * c.ε + ‖negPart c.dp.hk c.y₀‖ ^ 2 := by linarith only [hnf]
   have hvpos : 0 < ‖posPart c.dp.hk c.y₀‖ := by
     have h2 : 0 < ‖posPart c.dp.hk c.y₀‖ ^ 2 := by
-      rw [hsq]; nlinarith [c.hε, sq_nonneg ‖negPart c.dp.hk c.y₀‖]
+      rw [hsq]; linarith only [c.hε, sq_nonneg ‖negPart c.dp.hk c.y₀‖]
     exact lt_of_le_of_ne (norm_nonneg _) (fun h => by rw [← h] at h2; simp at h2)
   have hJ : ‖posPart c.dp.hk c.y₀‖ • negPart c.dp.hk c.y₀ = 0 := c.hzero
   have hu : negPart c.dp.hk c.y₀ = 0 := by
@@ -512,29 +512,29 @@ theorem qHeightProfile_spec :
       rw [hfrac]
       rcases le_or_gt σ a with hσa | hσa
       · have hterm : c.kH * (a - σ) * deriv (CancelModel.cut (a / 2) a) σ ≤ 0 :=
-          mul_nonpos_of_nonneg_of_nonpos (mul_nonneg (by linarith) (by linarith)) hcd
+          mul_nonpos_of_nonneg_of_nonpos (mul_nonneg (by linarith only [hkH1]) (by linarith only [hσa])) hcd
         rcases le_or_gt σ (a / 2) with hσl | hσl
         · have hc1 : CancelModel.cut (a / 2) a σ = 1 := CancelModel.cut_eq_one hlohi hσl
           rw [hc1]
           have hlt : -(σ / Real.sqrt (c.sqSum - σ ^ 2)) < c.kH := by
             rcases le_or_gt 0 σ with h0 | h0
-            · have := div_nonneg h0 hsq.le; linarith
-            · have hσρ : σ ^ 2 ≤ c.ρq ^ 2 := by nlinarith
+            · have := div_nonneg h0 hsq.le; linarith only [this, hkH1]
+            · have hσρ : σ ^ 2 ≤ c.ρq ^ 2 := by nlinarith only [hσ₁, h0, hρ0]
               have hsle : Real.sqrt (c.sqSum - c.ρq ^ 2) ≤ Real.sqrt (c.sqSum - σ ^ 2) :=
-                Real.sqrt_le_sqrt (by linarith)
+                Real.sqrt_le_sqrt (by linarith only [hσρ])
               have h3 : -σ / Real.sqrt (c.sqSum - σ ^ 2) ≤
                   c.ρq / Real.sqrt (c.sqSum - c.ρq ^ 2) := by
                 calc -σ / Real.sqrt (c.sqSum - σ ^ 2)
                     ≤ c.ρq / Real.sqrt (c.sqSum - σ ^ 2) :=
-                      div_le_div_of_nonneg_right (by linarith) hsq.le
+                      div_le_div_of_nonneg_right (by linarith only [hσ₁]) hsq.le
                   _ ≤ c.ρq / Real.sqrt (c.sqSum - c.ρq ^ 2) :=
                       div_le_div_of_nonneg_left hρ0 hsqρ hsle
               rw [neg_div] at h3
-              rw [hkH]; linarith
-          linarith
-        · have h0 : 0 < σ := by linarith
+              rw [hkH]; linarith only [h3]
+          linarith only [hlt, hterm]
+        · have h0 : 0 < σ := by linarith only [hσl, ha0]
           have := div_pos h0 hsq
-          have : 0 ≤ c.kH * CancelModel.cut (a / 2) a σ := mul_nonneg (by linarith) hc0
+          have : 0 ≤ c.kH * CancelModel.cut (a / 2) a σ := mul_nonneg (by linarith only [hkH1]) hc0
           linarith
       · have hev : CancelModel.cut (a / 2) a =ᶠ[𝓝 σ] fun _ => (0 : ℝ) := by
           filter_upwards [lt_mem_nhds hσa] with t ht
@@ -542,16 +542,16 @@ theorem qHeightProfile_spec :
         have hcd0 : deriv (CancelModel.cut (a / 2) a) σ = 0 := by
           rw [hev.deriv_eq]; simp
         rw [hcd0, CancelModel.cut_eq_zero hlohi hσa.le]
-        have h0 : 0 < σ := by linarith
+        have h0 : 0 < σ := by linarith only [hσa, ha0]
         have := div_pos h0 hsq
-        linarith
+        linarith only [this]
   · obtain ⟨hs₁, hs₂⟩ := hs
     have hβ : c.βmax ≤ (f q - f p - 2 * c.ε) / 16 := by
       simp only [TransverseCancellingPair.βmax]
       exact (min_le_left _ _).trans (min_le_right _ _)
     have hfb : c.fb = f p + c.ε := rfl
     have hqs : c.ε ≤ f q - s := by rw [hfb] at hs₂; linarith
-    have hσ : a ≤ Real.sqrt (2 * (f q - s)) := Real.sqrt_le_sqrt (by linarith)
+    have hσ : a ≤ Real.sqrt (2 * (f q - s)) := Real.sqrt_le_sqrt (by linarith only [hqs])
     rw [hHq]
     simp only
     rw [CancelModel.cut_eq_zero hlohi hσ, mul_zero, add_zero,
@@ -702,7 +702,7 @@ theorem qExtendedChart_eq_of_mem_qTube {x : M} (hx : x ∈ c.qTube) :
     exact (pow_lt_pow_iff_left₀ (ModelField.morseNorm_nonneg w) hrm0.le two_ne_zero).1
       (hw.trans hrmq)
   have hy2 := hρsq y hyρ
-  have hyrm : morseNorm n y < c.D.rm q hq := hrm_of y (by linarith)
+  have hyrm : morseNorm n y < c.D.rm q hq := hrm_of y (by linarith only [hy2, hε])
   have hyR : morseNorm n y ≤ c.dq.R := hyrm.le.trans hR
   have hfxy : f (c.dq.χ y) = f q + (1 / 2) * (‖posPart c.dq.hk y‖ ^ 2 - ‖negPart c.dq.hk y‖ ^ 2) := by
     rw [c.dq.hnorm y hyR, DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split]
@@ -710,11 +710,11 @@ theorem qExtendedChart_eq_of_mem_qTube {x : M} (hx : x ∈ c.qTube) :
   have hcq : c.cq = f q - c.ε := rfl
   set x := c.dq.χ y with hxdef
   set t := f x - c.cq with htdef
-  have ht0 : t ≤ 0 := by linarith
+  have ht0 : t ≤ 0 := by linarith only [htdef, hfx]
   set B := morseNorm n y ^ 2 - 2 * t with hBdef
   have hBlt : B < c.D.rm q hq ^ 2 := by
     have := sq_nonneg ‖posPart c.dq.hk y‖
-    nlinarith
+    linarith only [hBdef, htdef, hxdef, hfxy, hcq, hsplit_y, hy2, hrmq, hε, this]
   set S : Set (Fin n → ℝ) := {w | morseNorm n w ^ 2 ≤ B} with hS
   have hSsub : S ⊆ {w | morseNorm n w < c.D.rm q hq} := fun w hw =>
     (pow_lt_pow_iff_left₀ (ModelField.morseNorm_nonneg w) hrm0.le two_ne_zero).1
@@ -731,14 +731,14 @@ theorem qExtendedChart_eq_of_mem_qTube {x : M} (hx : x ∈ c.qTube) :
     · rwa [neg_neg] at hmain
     · change c.D.flow 0 x ∈ c.dq.χ '' S
       rw [GradientLikeStrip.flow_zero]
-      exact ⟨y, by change morseNorm n y ^ 2 ≤ B; linarith, rfl⟩
+      exact ⟨y, by change morseNorm n y ^ 2 ≤ B; linarith only [hBdef, ht0], rfl⟩
     · intro s hs hIcc
       have hsO : c.D.flow s x ∈ c.dq.χ '' {w | morseNorm n w < c.D.rm q hq} :=
         image_mono hSsub (hIcc (left_mem_Icc.2 hs.2))
       obtain ⟨δ, hδ, hδO⟩ := c.D.exists_Icc_flow_mem_open (c.D.isOpen_modelBall q hq) hsO
       have hts : t < s := by have := hs.1; rwa [neg_neg] at this
       refine mem_nhdsLT_iff_exists_Ico_subset.2 ⟨max (s - δ) t,
-        by simp only [mem_Iio, max_lt_iff]; exact ⟨by linarith, hts⟩, fun s' hs' => ?_⟩
+        by simp only [mem_Iio, max_lt_iff]; exact ⟨by linarith only [hδ], hts⟩, fun s' hs' => ?_⟩
       have hs'δ : s - δ ≤ s' := (le_max_left _ _).trans hs'.1
       have hs't : t ≤ s' := (le_max_right _ _).trans hs'.1
       change c.D.flow s' x ∈ c.dq.χ '' S
@@ -769,7 +769,7 @@ theorem qExtendedChart_eq_of_mem_qTube {x : M} (hx : x ∈ c.qTube) :
       refine c.dq.mem_image_of_symm_mem hmem' ?_
       change morseNorm n (c.dq.χ.symm (c.D.flow s' x)) ^ 2 ≤ B
       rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart c.dq.hk]
-      nlinarith
+      linarith only [hmono, hlev, hf1, hfxy, hxdef, hsplit_y, hBdef, hs't]
   obtain ⟨l, hl0, -, -, hscale⟩ := model_flow_scaling c.D hq hyrm (t := t) (fun s hs => by
     rw [uIcc_of_ge ht0] at hs
     exact image_mono hSsub (hstay s hs))
@@ -793,11 +793,11 @@ theorem qExtendedChart_eq_of_mem_qTube {x : M} (hx : x ∈ c.qTube) :
         congr 1; field_simp)
     (by rw [hneg_c, hpos_c, norm_smul, Real.norm_of_nonneg hl0.le, smul_smul]
         congr 1; field_simp)
-  have hself := (modelLift_spec c.dq.hk (c₀ := f q) (s := f x) (by linarith) hune).2.2.2
+  have hself := (modelLift_spec c.dq.hk (c₀ := f q) (s := f x) (by linarith only [hfx, hcq, hε]) hune).2.2.2
   have hnf : morseNormalForm c.dq.hk (f q) y = f x := (c.dq.hnorm y hyR).symm
   rw [hnf] at hself
   have hxsymm : c.dq.χ.symm x = y := c.dq.χ.left_inv (c.dq.hsrc y hyR)
-  rw [hcong, hself (by linarith), hxsymm]
+  rw [hcong, hself (by linarith only [hfx, hcq, hε]), hxsymm]
 
 theorem contMDiffOn_qExtendedChart : IsOpen c.qDom ∧ ContMDiffOn I 𝓘(ℝ, Fin n → ℝ) ∞ c.qExtendedChart c.qDom := by
   classical
@@ -810,7 +810,7 @@ theorem contMDiffOn_qExtendedChart : IsOpen c.qDom ∧ ContMDiffOn I 𝓘(ℝ, F
     refine lt_trans ?_ hrmR'
     unfold ρq
     rw [Real.sqrt_lt' hrmpos]
-    linarith
+    linarith only [hrm, hε]
   set S : Set (Fin n → ℝ) := {y | morseNorm n y < c.ρq ∧ negPart c.dq.hk y ≠ 0} with hS
   have hSsrc : S ⊆ c.dq.χ.source := fun y hy =>
     c.dq.hball (mem_ball_of_morseNorm_lt (lt_trans hy.1 hρq))
@@ -852,7 +852,7 @@ theorem contMDiffOn_qExtendedChart : IsOpen c.qDom ∧ ContMDiffOn I 𝓘(ℝ, F
       · have h1 := hxT.1
         simp only [cq] at h1
         change f x < f q
-        linarith
+        linarith only [h1, hε]
       · change negPart c.dq.hk (c.dq.χ.symm (c.D.π c.cq x)) ≠ 0
         rw [hsymm]; exact hyS.2
     have hopen : IsOpen {z : ℝ × (Fin n → ℝ) | z.1 < f q ∧ negPart c.dq.hk z.2 ≠ 0} :=
@@ -877,7 +877,7 @@ theorem nf_qExtendedChart {x : M} (hx : x ∈ c.qDom) : morseNormalForm c.dq.hk 
     have hε := c.hε
     unfold ρq
     rw [Real.sqrt_lt' hrm]
-    linarith
+    linarith only [h8, hε]
   have hρR : c.ρq ≤ c.dq.R := hρ.le.trans (c.D.hrm q (mem_pair_right p q)).2
   by_cases hb : x ∈ c.qBall
   · have hΨ : c.qExtendedChart x = c.dq.χ.symm x := by
@@ -899,7 +899,7 @@ theorem nf_qExtendedChart {x : M} (hx : x ∈ c.qDom) : morseNormalForm c.dq.hk 
     have hs : f x < f q := by
       have hε := c.hε
       unfold cq at hfx
-      linarith
+      linarith only [hfx, hε]
     rw [hΨ, ← hyx, c.dq.χ.left_inv (c.dq.hsrc y hyR)]
     exact (modelLift_spec c.dq.hk hs hu).1
 
@@ -915,7 +915,7 @@ theorem mfderiv_qExtendedChart_V {x : M} (hx : x ∈ c.qDom) :
   have hρ : c.ρq < c.D.rm q hq := by
     unfold ρq
     rw [Real.sqrt_lt' hrm0]
-    linarith
+    linarith only [hrm, hε]
   have hρR : c.ρq ≤ c.dq.R := hρ.le.trans (c.D.hrm q hq).2
   by_cases hxB : x ∈ c.qBall
   · obtain ⟨y, hy, rfl⟩ := hxB
@@ -967,7 +967,7 @@ theorem mfderiv_qExtendedChart_V {x : M} (hx : x ∈ c.qDom) :
       refine hxΩ.2 0 left_mem_uIcc r hr ?_
       rw [GradientLikeStrip.flow_zero]
       exact c.D.smallBall_subset_closedSmallBall r hr hmem
-    have hfx : f x < f q := hxf.trans (by rw [hcq]; linarith)
+    have hfx : f x < f q := hxf.trans (by rw [hcq]; linarith only [hε])
     have hspec := modelLift_spec c.dq.hk hfx hy'u
     set L := modelLift c.dq.hk (f q) (f x) y' with hL
     have hbig : c.dq.r₀ / 2 ≤ morseNorm n L := by
@@ -976,7 +976,7 @@ theorem mfderiv_qExtendedChart_V {x : M} (hx : x ∈ c.qDom) :
       rw [hspec.1] at h1
       have hr := c.hr₀q
       have h3 : c.dq.r₀ ^ 2 < morseNorm n L ^ 2 := by
-        nlinarith [sq_nonneg ‖posPart c.dq.hk L‖]
+        linarith only [h1, h2, hcq, hxf, hr, hε, sq_nonneg ‖posPart c.dq.hk L‖]
       have h4 : c.dq.r₀ < morseNorm n L :=
         lt_of_pow_lt_pow_left₀ 2 (ModelField.morseNorm_nonneg L) h3
       linarith [c.dq.hr₀]
@@ -1147,7 +1147,7 @@ theorem mem_arc_of_qExtendedChart {x : M} (hx : x ∈ c.qDom) (h₁ : c.qPerp (c
     have h8 := c.hrmq
     unfold ρq
     rw [Real.sqrt_lt' hrm0]
-    linarith
+    linarith only [h8, hε]
   by_cases hball : x ∈ c.qBall
   · obtain ⟨y', hy', rfl⟩ := hball
     have hy'lt : morseNorm n y' < c.ρq := hy'
@@ -1165,7 +1165,7 @@ theorem mem_arc_of_qExtendedChart {x : M} (hx : x ∈ c.qDom) (h₁ : c.qPerp (c
       rw [norm_smul, hu₀, norm_zero, Real.norm_eq_abs, abs_of_nonneg h₃] at hsq
       have h0 : 0 ≤ morseNorm n (recombine c.dq.hk (t • c.u₀) 0) := by
         unfold morseNorm; positivity
-      nlinarith
+      nlinarith only [hsq, h0, h₃]
     rw [hy]
     rcases h₃.eq_or_lt with h0 | hpos
     · rw [← h0, zero_smul]
@@ -1176,8 +1176,8 @@ theorem mem_arc_of_qExtendedChart {x : M} (hx : x ∈ c.qDom) (h₁ : c.qPerp (c
       exact c.q_mem_arc
     · apply c.q_ray_mem_arc hpos
       have hlt : t < c.ρq := by rw [hnorm] at hy'lt; exact hy'lt
-      have hsq : c.ρq ^ 2 = 5 * c.ε / 2 := Real.sq_sqrt (by linarith)
-      nlinarith
+      have hsq : c.ρq ^ 2 = 5 * c.ε / 2 := Real.sq_sqrt (by linarith only [hε])
+      nlinarith only [hlt, hsq, hpos, hε]
   · obtain ⟨hfx, hΩ, y'', ⟨hy''n, hy''u⟩, hπ⟩ := hx.resolve_left hball
     have hsrc : y'' ∈ c.dq.χ.source := c.dq.hsrc y'' (by linarith [hy''n.le, hρq, hrm.2])
     have hΨ : c.qExtendedChart x = modelLift c.dq.hk (f q) (f x) y'' := by
@@ -1185,7 +1185,7 @@ theorem mem_arc_of_qExtendedChart {x : M} (hx : x ∈ c.qDom) (h₁ : c.qPerp (c
       rw [← hπ, c.dq.χ.left_inv hsrc]
     have hs : f x < f q := by
       have : c.cq = f q - c.ε := rfl
-      linarith
+      linarith only [hfx, this, hε]
     obtain ⟨-, hdir, hprod, -⟩ := modelLift_spec c.dq.hk hs hy''u
     set t := c.qArc (c.qExtendedChart x) with ht
     rw [← hΨ, hy, ModelField.negPart_recombine] at hdir

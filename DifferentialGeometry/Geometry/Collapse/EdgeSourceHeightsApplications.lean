@@ -83,10 +83,10 @@ theorem eventually_inverse_nearest_directions_close_radial_of_coarseBorder_heigh
       ∀ v ∈ G.finiteMinimizingDirectionsTo (Φ ⁻¹' {z | z.snd = z₀}) x,
         let u : TangentSpace I x := mfderiv I I ((j i).symm : M i → N) (j i x) vi
         G.inner x (u - v) (u - v) ≤ c ^ 2 := by
-  have hh : 0 < 20 * Real.sqrt τ := by positivity
   exact eventually_inverse_nearest_directions_close_radial hr G hGnorm hGsec g hmetric hK q j hexh
-    hconv hdist hcover Φ hΦq hΔ hτ hτ1 hk hkΔ hh hτs Q A hQp hQdist hheight hQcover hpA hborder
-    hbordercover hsec (eventually_abs_height_sub_axisDist_le (fun i => (j i : N → M i)) q hdist Φ
-      hΦq hΔ hτ hτ1 Q hQp hQdist hheight hcoord)
+    hconv hdist hcover Φ hΦq hΔ hτ hτ1 hk hkΔ (show 0 < 20 * Real.sqrt τ by positivity) hτs Q A hQp
+    hQdist hheight hQcover hpA hborder hbordercover hsec
+    (eventually_abs_height_sub_axisDist_le (fun i => (j i : N → M i)) q hdist Φ hΦq hΔ hτ hτ1 Q hQp
+      hQdist hheight hcoord)
 
 end DifferentialGeometry.Geometry.Riemannian.Geodesic

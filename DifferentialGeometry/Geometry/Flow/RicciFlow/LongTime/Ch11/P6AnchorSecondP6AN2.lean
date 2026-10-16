@@ -55,6 +55,16 @@ universe u
 
 open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
+/-- Performance-only local instance (file-scoped helper, no public API change): the level-`1`
+smoothness instance for carriers that already carry the level-`∞` structure, mirroring the
+`IsManifold.of_le (n := ∞)` idiom used throughout this library. `metricScalarAt`,
+`scalarDifferential` and `SolutionOn.scalar` demand `IsManifold ThreeModel 1` for the carrier;
+without a syntactic match that search walks `IsManifold.of_le` with an unresolved source level
+and explores the whole `IsManifold` instance space at every occurrence. -/
+private local instance instManifoldOneOfInf_P6AN2 {M : Type u} [TopologicalSpace M]
+    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] : IsManifold ThreeModel 1 M :=
+  IsManifold.of_le (n := ∞) (by decide)
+
 /-- **top-anchor adapter 合同 `TopAnchorInputs_P6AN2 β`（合同 Prop，lead 简报登记；R-C11-12 D-8）**：
 序列化的 extendAt 构形 `(H n, G n, t n, y n)`（`H n` 的最后一个 stage 接 incoming slab `G n`，top 时刻
 `t n` 在 `G n` 内部；event 版 `H n = prefixAt j.castSucc`、final 版 `H n = prefixAt last`）上，供
@@ -172,15 +182,20 @@ theorem hanchor0_of_shortSLT_top_P6AN2 {β : ℝ} (hX : ShortSLT_C11KS.{u} β)
       ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
           (A / Real.sqrt ((G n).flow.scalar (t n) (y n))),
         (G n).flow.scalar (t n) z ≤ Q * (G n).flow.scalar (t n) (y n) := by
-  obtain ⟨ε, hε, κ, C1, C2, hκ, Ctime, Cgrad, phi, hphi, Cq, hin⟩ := hin
+  obtain ⟨ε, hε, hTA1⟩ := hin
+  obtain ⟨κ, C1, C2, hκ, hTA2⟩ := hTA1
+  obtain ⟨Ctime, Cgrad, phi, hphi, Cq, hin⟩ := hTA2
   intro A hA
-  obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, -, hΛ, hD1, hD2, hζ, hX'⟩ :=
-    hX hε κ C1 C2 hκ Ctime Cgrad hphi A hA Cq
-  obtain ⟨Qcap, hcap⟩ := hin A hA Λ Dcap Rrad ζ₀ Rad hΛ hD1 hD2 hζ
+  have hXa := hX hε κ C1 C2 hκ Ctime Cgrad hphi A hA Cq
+  choose Q Λ Dcap Rrad ζ₀ Rad hXrest using hXa
+  obtain ⟨-, hΛ, hD1, hD2, hζ, hX'⟩ := hXrest
+  have hcapIn := hin A hA Λ Dcap Rrad ζ₀ Rad hΛ hD1 hD2 hζ
+  obtain ⟨Qcap, hcap⟩ := hcapIn
   refine ⟨max (max Q Qcap) 2, le_max_right _ _, ?_⟩
   filter_upwards [hcap] with n hn
-  obtain ⟨q, ρ, hq, hqC, hΛR, hΛRt, p, T₀, hT₀, records, hcan, hRrad, hord, hacc, U, hU, hwit,
-    hderE, hderT, hgrad, hpinE, hpinT, hkap, hΛρ, hcmp⟩ := hn
+  obtain ⟨q, ρ, hq, hqC, hΛR, hΛRt, hn1⟩ := hn
+  obtain ⟨p, T₀, hT₀, records, hcan, hRrad, hord, hacc, hn2⟩ := hn1
+  obtain ⟨U, hU, hwit, hderE, hderT, hgrad, hpinE, hpinT, hkap, hΛρ, hcmp⟩ := hn2
   have hR0 : 0 ≤ (G n).flow.scalar (t n) (y n) := by linarith
   intro z hz
   have hb1 := fun hc => (hcmp hc z hz).trans
@@ -360,14 +375,18 @@ theorem topAnchorInputs_of_local_P6AN2 {β : ℝ} {s t : ℕ → ℝ} {H : ℕ �
                     yy b)) ∧
         Λ ≤ ρ * Real.sqrt ((G n).flow.scalar (t n) (y n))) :
     TopAnchorInputs_P6AN2 β H hend s G hGi t y := by
-  obtain ⟨ε, hε, κ, C1, C2, hκ, Ctime, Cgrad, phi, hphi, Cq, hloc⟩ := hlocal
-  refine ⟨ε, hε, κ, C1, C2, hκ, Ctime, Cgrad, phi, hphi, Cq,
-    fun _ _ Λ Dcap Rrad ζ₀ Rad hΛ _ hD2 hζ => ⟨0, ?_⟩⟩
+  obtain ⟨ε, hε, hlA1⟩ := hlocal
+  obtain ⟨κ, C1, C2, hκ, hlA2⟩ := hlA1
+  obtain ⟨Ctime, Cgrad, phi, hphi, Cq, hloc⟩ := hlA2
+  refine ⟨ε, hε, κ, C1, C2, hκ, Ctime, Cgrad, phi, hphi, Cq, ?_⟩
+  refine fun _ _ Λ Dcap Rrad ζ₀ Rad hΛ _ hD2 hζ => ⟨0, ?_⟩
   filter_upwards [hloc Λ Rad hΛ, hRlim.eventually_ge_atTop Λ, hRt.eventually_ge_atTop Λ, hT₀,
     hDsel.eventually_ge_atTop Rrad, hacc ζ₀ hζ, hθ] with n hl hR1 hR2 hT hD hac hθn
-  obtain ⟨q, ρ, hq, hqC, U, hU, hwit, hderE, hderT, hgrad, hpinE, hpinT, hkap, hΛρ⟩ := hl
-  exact ⟨q, ρ, hq, hqC, hR1, hR2, p n, T₀ n, hT, records n, hcan n, hD.trans (hDrad n), hord n,
-    hac, U, hU, hwit, hderE, hderT, hgrad, hpinE, hpinT, hkap, hΛρ,
+  obtain ⟨q, ρ, hq, hqC, hlB1⟩ := hl
+  obtain ⟨U, hU, hwit, hderE, hderT, hgrad, hpinE, hpinT, hkap, hΛρ⟩ := hlB1
+  refine ⟨q, ρ, hq, hqC, hR1, hR2, ?_⟩
+  refine ⟨p n, T₀ n, hT, records n, hcan n, hD.trans (hDrad n), hord n, hac, ?_⟩
+  exact ⟨U, hU, hwit, hderE, hderT, hgrad, hpinE, hpinT, hkap, hΛρ,
     fun hc => absurd hc (notCWP_of_hnot_P6AN2 (hscale n) (hD2.trans hD) hθn (hnot n))⟩
 
 /-- **selection schedule ⇒ 通用 schedule 前提（`_P6AN2`，PROVED）**：P6CD / P6HF 的 `hpar`（精度

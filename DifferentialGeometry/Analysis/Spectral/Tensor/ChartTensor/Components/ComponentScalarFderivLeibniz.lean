@@ -54,14 +54,11 @@ theorem fderiv_chartPushed_tensorChartComponentScalar_eq_leibniz_on_target
             (chartSmoothExt (I := I) (M := M) α
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y := by
   classical
-  have hu_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞
-      (tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx) :=
-    tensorChartComponentScalar_contMDiff
-      (I := I) (M := M) g r s S α Idx Jdx
   exact fderiv_chartPushed_pou_eq_leibniz_on_target
     (I := I) (M := M) (α := α)
     (u := tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx)
-    hu_smooth hy
+    (tensorChartComponentScalar_contMDiff
+      (I := I) (M := M) g r s S α Idx Jdx) hy
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem fderiv_chartPushed_tensorChartComponentScalar_eventuallyEq_leibniz
@@ -89,9 +86,8 @@ theorem fderiv_chartPushed_tensorChartComponentScalar_eventuallyEq_leibniz
               (chartSmoothExt (I := I) (M := M) α
                 ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) z) := by
   classical
-  have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
-  refine Filter.eventually_of_mem (h_open.mem_nhds hy) ?_
+  refine Filter.eventually_of_mem
+    ((chartTargetEuclid_isOpen (I := I) (M := M) α).mem_nhds hy) ?_
   intro z hz
   exact fderiv_chartPushed_tensorChartComponentScalar_eq_leibniz_on_target
     (I := I) (M := M) g r s α S Idx Jdx hz
@@ -119,16 +115,11 @@ theorem fderiv_chartPushed_tensorChartComponentPou_eq_leibniz_on_target
           fderiv ℝ
             (chartSmoothExt (I := I) (M := M) α
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y := by
-  have h_eq :
-      tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx =
-        tensorChartComponentPou (I := I) (M := M) g r s S α Idx Jdx :=
-    tensorChartComponentScalar_def
-      (I := I) (M := M) g r s S α Idx Jdx
-  have h_main :=
-    fderiv_chartPushed_tensorChartComponentScalar_eq_leibniz_on_target
-      (I := I) (M := M) g r s α S Idx Jdx hy
-  rw [h_eq] at h_main
-  exact h_main
+  exact fderiv_chartPushed_pou_eq_leibniz_on_target
+    (I := I) (M := M) (α := α)
+    (u := tensorChartComponentPou (I := I) (M := M) g r s S α Idx Jdx)
+    (tensorChartComponentPou_contMDiff
+      (I := I) (M := M) g r s S α Idx Jdx) hy
 
 end TensorSpectral
 end Parabolic

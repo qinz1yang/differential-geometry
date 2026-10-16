@@ -283,7 +283,7 @@ theorem exists_uniform_integral_cutoff_volumeDensity_nirenbergTest_le
       (hroom.trans (subset_closure.trans hΩ'Ω))
   obtain ⟨C, hC, hCb⟩ := exists_integral_cutoff_sq_diffQuot_chartInverse_le q α hΩ hΩc hΩs
     hΩ' hΩ'' hΩ'c hΩ'Ω hΩ''c hη.continuous hηc hηs hr hroom
-  refine ⟨3 * C / 2, by positivity, ?_⟩
+  refine ⟨3 * C / 2, div_nonneg (mul_nonneg (by norm_num) hC) (by norm_num), ?_⟩
   intro f₀ u hu
   obtain ⟨Cg, Cv, hCg, hequiv, hCv0, hCvtop, hvol, htest⟩ :=
     hu.integral_cutoff_volumeDensity_test_le hXcont hacont
@@ -300,20 +300,10 @@ theorem exists_uniform_integral_cutoff_volumeDensity_nirenbergTest_le
   have htime := htest L hB hBpos ζ K hζsmooth hζ hζpos hζlip hζ0 hζT
   have hBbound (v : H1ComplDirichlet q) : B v v ≤ C * ‖v‖ ^ 2 := by
     rw [hpair]
-    have heq : (∫ z, η z ^ 2 * DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-        (fun z => H1ComplDirichletToLp q v
-          ((extChartAt I_hs α).symm ((toEuclidean (E := EuclideanSpace ℝ (Fin n))).symm z))) z *
-        DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-        (fun z => H1ComplDirichletToLp q v
-          ((extChartAt I_hs α).symm ((toEuclidean (E := EuclideanSpace ℝ (Fin n))).symm z))) z) =
-      ∫ z, η z ^ 2 * (DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-        (fun z => H1ComplDirichletToLp q v
-          ((extChartAt I_hs α).symm ((toEuclidean (E := EuclideanSpace ℝ (Fin n))).symm z))) z) ^ 2 := by
-      apply integral_congr_ae
-      filter_upwards [] with z
-      ring
-    rw [heq]
-    exact hCb k h hh v
+    refine (le_of_eq ?_).trans (hCb k h hh v)
+    apply integral_congr_ae
+    filter_upwards [] with z
+    ring
   have hBI : Integrable (fun t => B (u t) (u t)) (timeMeasure T) :=
     MeasureTheory.integrable_bilinear_of_apply_aestronglyMeasurable (fun _ => B)
       (fun _ _ => aestronglyMeasurable_const) (Eventually.of_forall fun _ => le_rfl)
@@ -332,7 +322,8 @@ theorem exists_uniform_integral_cutoff_volumeDensity_nirenbergTest_le
     rw [smoothMulH1ComplDirichlet_mul]
     rfl
   simp_rw [hmul] at htime
-  exact htime.trans ((mul_le_mul_of_nonneg_left hBIb (by positivity)).trans_eq (by ring))
+  exact htime.trans ((mul_le_mul_of_nonneg_left hBIb
+    (div_nonneg (mul_nonneg (by norm_num) K.coe_nonneg) (by norm_num))).trans_eq (by ring))
 
 theorem IsWeakEvolutionSolution.exists_integral_cutoff_volumeDensity_nirenbergTest_le
     {q : SmoothRiemannianMetric I_hs M}

@@ -86,22 +86,22 @@ theorem exists_uniform_intrinsicBallChart_on_ball_of_local_jets
   obtain ⟨ρ₁, hρ₁, hinj₁⟩ :=
     exists_uniform_injectivity_radius_on_ball_of_local_jets
       (I := I) X hcomplete hconn hinj hjets A hA
-  have hA2 : 0 < A / 2 := by linarith
+  have hA2 : 0 < A / 2 := by linarith only [hA]
   obtain ⟨rCtrl, hrCtrl, hrCtrlLe, herror⟩ :=
     exists_uniform_local_jacobi_scale (Module.finrank ℝ E) (R := A / 2) (K := C₀) hA2 hC₀
   let ρ : ℝ := min rCtrl ρ₁ / 2
   have hρmin : 0 < min rCtrl ρ₁ := lt_min hrCtrl hρ₁
   have hρ : 0 < ρ := by
     dsimp only [ρ]
-    linarith
+    linarith only [hρmin]
   have hρ_lt : ρ < ρ₁ := by
     dsimp only [ρ]
     have h1 : min rCtrl ρ₁ ≤ ρ₁ := min_le_right _ _
-    linarith
+    linarith only [h1, hρmin]
   have hρ_le : ρ ≤ rCtrl := by
     dsimp only [ρ]
     have h1 : min rCtrl ρ₁ ≤ rCtrl := min_le_left _ _
-    linarith
+    linarith only [h1, hρmin]
   have hρ_le_A2 : ρ ≤ A / 2 := hρ_le.trans hrCtrlLe
   obtain ⟨N₀, hN₀⟩ := Filter.eventually_atTop.mp hjets₀
   obtain ⟨N₁, hN₁⟩ := Filter.eventually_atTop.mp hinj₁
@@ -145,8 +145,8 @@ theorem exists_uniform_intrinsicBallChart_on_ball_of_local_jets
           ≤ edist (X.obj i).basepoint x + edist x y := edist_triangle _ _ _
         _ ≤ ENNReal.ofReal (A / 2) + ENNReal.ofReal (A / 2) := add_le_add hx' hyE.le
         _ = ENNReal.ofReal A := by
-            rw [← ENNReal.ofReal_add (by linarith) (by linarith)]
-            norm_num
+            have h2 : (A / 2 : ℝ) + A / 2 = A := by ring
+            rw [← ENNReal.ofReal_add (by linarith only [hA]) (by linarith only [hA]), h2]
     exact (normSq0S_metricRm04At_le_curvDerivNorm (I := I) (X.obj i).metric y).trans
       (hN₀ i (le_trans (le_max_left _ _) hi) y hbase)
   have hmetric : ∀ z ∈ Metric.ball (0 : E) rCtrl, ∀ v : E,
@@ -172,7 +172,7 @@ theorem exists_uniform_intrinsicBallChart_on_ball_of_local_jets
   have hinjρ : Set.InjOn (intrinsicFramedExp (I := I) (X.obj i).metric hEnorm x)
       (Metric.ball (0 : E) ρ) :=
     (hN₁ i (le_trans (le_max_right _ _) hi) x
-      (hx'.trans (ENNReal.ofReal_le_ofReal (by linarith)))).injOn_ball
+      (hx'.trans (ENNReal.ofReal_le_ofReal (by linarith only [hA])))).injOn_ball
       (hcomplete.complete i) hρ_lt
   exact ⟨⟨Classical.choice (exists_intrinsic_ball_chart (I := I) (X.obj i).metric
       hEnorm x hlocρ hinjρ)⟩,
@@ -234,42 +234,8 @@ theorem exists_eventually_intrinsicFrameMetric_iteratedFDeriv_norm_le_on_ball_of
   obtain ⟨ρ, hρ, hρA, hchart⟩ :=
     exists_uniform_intrinsicBallChart_on_ball_of_local_jets
       (I := I) X hcomplete hconn hinj hjets A hA
-  have hjet : ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
-      ∀ᶠ i in atTop,
-        letI : TopologicalSpace (X.obj i).M := (X.obj i).topology
-        letI : ChartedSpace H (X.obj i).M := (X.obj i).charted
-        letI : IsManifold I ∞ (X.obj i).M := (X.obj i).smooth
-        letI : IsManifold I 1 (X.obj i).M :=
-          IsManifold.of_le (I := I) (M := (X.obj i).M) (n := ∞) (by decide)
-        letI : SigmaCompactSpace (X.obj i).M := (X.obj i).sigmaCompact
-        letI : T2Space (X.obj i).M := (X.obj i).t2
-        letI : T2Space (TangentBundle I (X.obj i).M) := (X.obj i).t2TangentBundle
-        letI : RiemannianBundle (fun y : (X.obj i).M => TangentSpace I y) :=
-          (X.obj i).riemBundle (I := I)
-        letI : (y : (X.obj i).M) → InnerProductSpace ℝ (TangentSpace I y) :=
-          (X.obj i).riemInner (I := I)
-        letI : IsContinuousRiemannianBundle E
-            (fun y : (X.obj i).M => TangentSpace I y) :=
-          (X.obj i).riemBundle_cont (I := I)
-        letI : EMetricSpace (X.obj i).M := (X.obj i).emetricSpace (I := I)
-        letI : CompleteSpace (X.obj i).M :=
-          MetricComplete.complete (I := I) (X.obj i) (hcomplete.complete i)
-        letI : ConnectedSpace (X.obj i).M := hconn i
-        let hEnorm : ∀ (y : (X.obj i).M) (v : TangentSpace I y),
-            ‖v‖ₑ = ENNReal.ofReal (Real.sqrt ((X.obj i).metric.inner y v v)) := by
-          intro y v
-          with_unfolding_all
-            exact tensor0SBundle_enorm_eq_riemannianBundle_enorm
-              (I := I) (X.obj i).metric y v
-        ∀ x : (X.obj i).M,
-          riemannianEDistOf (I := I) (X.obj i).metric (X.obj i).basepoint x ≤
-            ENNReal.ofReal (A / 2) →
-          ∀ z : E, ‖z‖ ≤ ρ →
-            ContDiffAt Real ∞
-              (intrinsicFrameMetric (I := I) (X.obj i).metric hEnorm x) z →
-            ‖iteratedFDeriv Real p
-              (intrinsicFrameMetric (I := I) (X.obj i).metric hEnorm x) z‖ ≤ C :=
-    fun p => exists_eventually_intrinsicFrameMetric_iteratedFDeriv_norm_le_of_edist_le_of_curvDerivNorm_eventually
+  have hjet := fun p : ℕ =>
+    exists_eventually_intrinsicFrameMetric_iteratedFDeriv_norm_le_of_edist_le_of_curvDerivNorm_eventually
       (I := I) X hcomplete hconn hjets A hA p (U := ρ) hρA
   choose C hCnonneg hCev using hjet
   refine ⟨ρ, hρ, hρA, C, hCnonneg, fun p => ?_⟩

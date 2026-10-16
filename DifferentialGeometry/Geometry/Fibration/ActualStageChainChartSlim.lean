@@ -49,11 +49,11 @@ theorem slim_section_balls_BASP {Δ : ℝ} (hΔ : 1 ≤ Δ) {a : ℝ}
     |a| ≤ 7 * 10 ^ 5 * Δ ∧ ∀ b ∈ closedBall a (1 / 100),
       b ∈ ball (0 : ℝ) (23 / 4 * (10 ^ 5 * Δ)) ∧ |b| < 6 * (10 ^ 5 * Δ) := by
   rw [mem_ball_zero_iff, Real.norm_eq_abs] at ha
-  refine ⟨by linarith, fun b hb => ?_⟩
+  refine ⟨by linarith only [hΔ, ha], fun b hb => ?_⟩
   rw [mem_closedBall, Real.dist_eq] at hb
   have h := abs_sub_abs_le_abs_sub b a
   rw [mem_ball_zero_iff, Real.norm_eq_abs]
-  constructor <;> linarith
+  constructor <;> linarith only [hΔ, ha, hb, h]
 
 variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -75,7 +75,7 @@ theorem norm_slimCoord_le_BASP (j : P.slim.finite_centres.toFinset) :
   exact (ContinuousLinearMap.opNorm_comp_le _ _).trans (by
     change ‖axisCoordCLM_BAS‖ * ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily
       P.zero => ℝ²) (.inr (.inl j) : CGPTag P.toLocalChartFamily P.zero)‖ ≤ 1
-    nlinarith [norm_nonneg axisCoordCLM_BAS, norm_nonneg (blockVectorCLM
+    nlinarith only [h1, h2, norm_nonneg axisCoordCLM_BAS, norm_nonneg (blockVectorCLM
       (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inl j) : CGPTag P.toLocalChartFamily P.zero))])
 
@@ -194,13 +194,20 @@ theorem cgp06_slim_of_graph_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ 
   intro v hv
   exact retained_coordinate_of_pp_rescaled_BAS (V := TangentSpace 𝓘(ℝ, E3) q)
     (H := BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) (E := ℝ)
+    (ci := ρ i.1) (cj := ρ j.1) (e := eg 2) (Ω := gafGraphOmega_BAS)
     (mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
       (cgpQ3Tags P.toLocalChartFamily P.zero)) q)
     (ContinuousLinearMap.toLinearMap₁₂ (g.inner q)) (fun w hw => by simpa using g.pos q w hw)
     (C.plane 2 x) (hρ i.1) (hρ j.1) (C.numbers.1 2).2.2.2 hPPq.1 hPPq.2.1
     (fun w hw => hPPq.2.2.1 w (fun k hk => by simpa using hw k hk))
     (axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j))
-    (norm_slimCoord_le_BASP j) _ hπT hT _ hrough one_le_gafGraphOmega_BAS (C.os_small_BAS R 2) v hv
+    (norm_slimCoord_le_BASP j)
+    (fderiv ℝ (sgpFullGraph P.toLocalChartFamily P.zero j sgn cc zsgn zc)
+      ((P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord q))
+    hπT hT
+    (mvfderiv 𝓘(ℝ, E3) (P.slim.centre j.1
+      ((Set.Finite.mem_toFinset _).mp j.2)).coord q)
+    hrough one_le_gafGraphOmega_BAS (C.os_small_BAS R 2) v hv
 
 /-- **CGP06 on the chain, slim stage** (frozen statement): at a point `x` of the slim cloud and a
 preimage `q` (`π₃𝓔⁰ q = x`) in the slim chart `j` with `|η_j(q)| ≤ 8·10⁵Δ`, every vector of the
@@ -232,10 +239,8 @@ theorem slim_section_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c 
   obtain ⟨hΛ, hΔ, -⟩ := C.std
   have hj : j.1 ∈ P.slim.centres := (Set.Finite.mem_toFinset _).mp j.2
   have hbud : Λ * (10 ^ 6 * Δ) ≤ 1 / 4 := by
-    have h := C.small_BAS
-    norm_num at h ⊢
-    linarith
-  obtain ⟨sec, hsc, hs⟩ := cgp03_slim_section P.toLocalChartFamily (by linarith) hΛ hbud hj
+    simpa only [show (10 : ℝ) ^ 6 = 1000000 by norm_num] using C.small_BAS
+  obtain ⟨sec, hsc, hs⟩ := cgp03_slim_section P.toLocalChartFamily (by linarith only [hΔ]) hΛ hbud hj
   obtain ⟨secE, hcont, heq⟩ := exists_ball_extension_BAS j.1 sec hsc
   refine ⟨secE, hcont, fun b hb => ?_⟩
   rw [heq b hb]
@@ -254,7 +259,7 @@ theorem slim_scale_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw
           (cgpQ3Tags P.toLocalChartFamily P.zero) p))) := by
   obtain ⟨hΛ, hΔ, -⟩ := C.std
   obtain ⟨hΞ2, hS2, -, -⟩ := C.numbers.1 2
-  have hxe := gafCloud_subset_enlarged P.toLocalChartFamily P.zero (by linarith) 2 hx
+  have hxe := gafCloud_subset_enlarged P.toLocalChartFamily P.zero (by linarith only [hΔ]) 2 hx
   have hQ3 : (gafStageQ P.toLocalChartFamily P.zero 2).starProjection
       (cgpGlobalMap P.toLocalChartFamily P.zero p) =
       cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) p :=
@@ -265,13 +270,20 @@ theorem slim_scale_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw
     (cgpQ3Tags P.toLocalChartFamily P.zero) p))
   have hinv : 10 ≤ (Ξ 2)⁻¹ := by
     rw [le_inv_comm₀ (by norm_num) hΞ2]
-    linarith
+    linarith only [hΞ]
   refine ⟨?_, ?_⟩
-  · nlinarith [hrat.1]
-  · have hr0 : 0 ≤ S 2 * ρ (C.sel 2 (cgpProjMap P.toLocalChartFamily P.zero
+  · have hlower : 9 / 20 * r ≤ ρ (C.sel 2 (cgpProjMap P.toLocalChartFamily P.zero
         (cgpQ3Tags P.toLocalChartFamily P.zero) p)) := by
-      positivity
-    nlinarith
+      linarith only [hrat.1, hr]
+    calc
+      9 / 20 * S 2 * r = S 2 * (9 / 20 * r) := by ring
+      _ ≤ S 2 * ρ (C.sel 2 (cgpProjMap P.toLocalChartFamily P.zero
+            (cgpQ3Tags P.toLocalChartFamily P.zero) p)) :=
+        mul_le_mul_of_nonneg_left hlower hS2.le
+  · have hr0 : 0 ≤ S 2 * ρ (C.sel 2 (cgpProjMap P.toLocalChartFamily P.zero
+        (cgpQ3Tags P.toLocalChartFamily P.zero) p)) := mul_nonneg hS2.le hsel0.le
+    have hmul := mul_le_mul_of_nonneg_right hinv hr0
+    nlinarith only [hmul, hr0]
 
 /-- **The local graph of the slim stage output in CGP07's `hgraph` form** at `x = π₃𝓔⁰ p` for a
 point `p` of chart `j` with `|η_j(p)| ≤ 7·10⁵Δ` (CGP06 at `p` for the given graph + the output's
@@ -319,9 +331,9 @@ theorem slim_hgraph_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c c
         ‖axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j) v‖ := by
     intro v hv
     have h06 := C.cgp06_slim_of_graph_BASP R j sgn cc zsgn zc hsgn hzsgn hcl hcl7 rfl hp
-      (by linarith) v hv
+      (by linarith only [hΔ, hη]) v hv
     rw [ContinuousLinearMap.comp_apply, div_mul_eq_mul_div, one_mul, div_le_iff₀ (by positivity)]
-    linarith
+    linarith only [h06]
   have hdim : Module.finrank ℝ (C.plane 2 (cgpProjMap P.toLocalChartFamily P.zero
       (cgpQ3Tags P.toLocalChartFamily P.zero) p)) = Module.finrank ℝ ℝ := by
     rw [(C.test2.1 _ hcl7).1, Module.finrank_self]
@@ -348,10 +360,9 @@ theorem slim_hMW_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
   intro w hw
   obtain ⟨q, -, hqb, -, hηq, -, -, hu, -, hmw⟩ := C.slimPatch_witness_BAS j w hw
   have hqb' : q ∈ ball j.1 (10 ^ 6 * Δ * ρ j.1) := by
-    norm_num
-    exact hqb
+    simpa only [show (10 : ℝ) ^ 6 = 1000000 by norm_num] using hqb
   have hηq' : |(P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord q| ≤
-      8 * 10 ^ 5 * Δ := by linarith
+      8 * 10 ^ 5 * Δ := by linarith only [hΔ, hηq]
   have hv := hval q hqb' hηq'
   have hQ3 : (gafStageQ P.toLocalChartFamily P.zero 2).starProjection
       (cgpGlobalMap P.toLocalChartFamily P.zero q) =
@@ -374,11 +385,12 @@ theorem slim_section_point_BASP (j : P.slim.finite_centres.toFinset) (hΔ : 1 �
     secE a ∈ ball j.1 (10 ^ 6 * Δ * ρ j.1) ∧
       |(P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord (secE a)| ≤
         7 * 10 ^ 5 * Δ ∧ 3 / 4 * ρ j.1 ≤ ρ (secE a) := by
-  have ha' := ((slim_section_balls_BASP hΔ ha).2 a (mem_closedBall_self (by norm_num))).1
+  have hballs := slim_section_balls_BASP hΔ ha
+  have ha' := (hballs.2 a (mem_closedBall_self (by norm_num))).1
   have hs := hsec a ha'
   refine ⟨hs.2.1, ?_, hs.2.2.2.1⟩
   rw [hs.1]
-  exact (slim_section_balls_BASP hΔ ha).1
+  exact hballs.1
 
 /-- CGP07's `hxC` on the slim section `s_j`: the target lies in `C = ℝ`, SGP04's value error at
 `s_j a` (`η_j(s_j a) = a`), and the scale clauses (`slim_scale_BASP`). -/
@@ -405,10 +417,11 @@ theorem slim_hxC_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
           (cgpQ3Tags P.toLocalChartFamily P.zero) (secE a)))) := by
   have hΔ : 1 ≤ Δ := C.std.2.1
   intro a ha
+  have hballs := slim_section_balls_BASP hΔ ha
   have hpt := slim_section_point_BASP j hΔ secE hsec ha
   have hη : (P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord (secE a) = a :=
-    (hsec a ((slim_section_balls_BASP hΔ ha).2 a (mem_closedBall_self (by norm_num))).1).1
-  have hv := hval (secE a) hpt.1 (by linarith [hpt.2.1])
+    (hsec a (hballs.2 a (mem_closedBall_self (by norm_num))).1).1
+  have hv := hval (secE a) hpt.1 (by linarith only [hΔ, hpt.2.1])
   rw [hη] at hv
   exact ⟨mem_univ a, hv.le, C.slim_scale_BASP (slimCloud_mem_BASP j hpt.1 hpt.2.1) hpt.2.2 hΞ⟩
 
@@ -432,9 +445,7 @@ theorem slim_hplat_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw
   have hb' := (slim_section_balls_BASP hΔ ha).2 b hb
   have hs := hsec b hb'.1
   have hball' : secE b ∈ ball j.1 (1000000 * Δ * ρ j.1) := by
-    have h := hs.2.1
-    norm_num at h ⊢
-    exact h
+    simpa only [show (10 : ℝ) ^ 6 = 1000000 by norm_num] using hs.2.1
   have h6 : |(P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord (secE b)| <
       6 * (10 ^ 5 * Δ) := by
     rw [hs.1]
@@ -497,10 +508,10 @@ theorem slim_hgraph_section_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ 
             (cgpQ3Tags P.toLocalChartFamily P.zero) (secE a) + orthogonalCoordinateSum L (t, gr t)} ∩
           ball (cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero)
             (secE a)) (3 * (Ξ 2)⁻¹ * (S 2 * ρ (C.sel 2 (cgpProjMap P.toLocalChartFamily P.zero
-              (cgpQ3Tags P.toLocalChartFamily P.zero) (secE a))))) := fun _ ha =>
-  C.slim_hgraph_BASP R j sgn cc zsgn zc hsgn hzsgn hcl O
-    (slim_section_point_BASP j C.std.2.1 secE hsec ha).1
-    (slim_section_point_BASP j C.std.2.1 secE hsec ha).2.1
+              (cgpQ3Tags P.toLocalChartFamily P.zero) (secE a))))) := by
+  intro a ha
+  have hpt := slim_section_point_BASP j C.std.2.1 secE hsec ha
+  exact C.slim_hgraph_BASP R j sgn cc zsgn zc hsgn hzsgn hcl O hpt.1 hpt.2.1
 
 /-- The slim patch of the chain is the marked patch of the slot's output `O` (slot `= .active O`). -/
 theorem slimPatch_eq_of_active_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
@@ -608,7 +619,9 @@ theorem cgp07_slim_core_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg
   have hc1 := C.c_le_BAS 2
   have hxC := C.slim_hxC_BASP j (sgpFullGraph P.toLocalChartFamily P.zero j sgn cc zsgn zc)
     (fun x hx hη => (hcl x hx hη).1) O.eps_le secE hsec
-  exact cgp07_one_sheet_BPRE O.Z (axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily
+  exact cgp07_one_sheet_BPRE (M := X) (R := ρ j.1) (ℓ := 10 ^ 5 * Δ)
+    (Ω := gafGraphOmega_BAS) (e := eg 2) (ε := Ξ 2) (S := S 2) (c := c 2)
+    O.Z (axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily
       P.zero j)) (norm_slimCoord_le_BASP j) (gafSlimMarker P.toLocalChartFamily P.zero j)
     (norm_blockMarkerCLM_le _) (hρ j.1) one_le_gafGraphOmega_BAS (C.numbers.1 2).2.1
     (R.os 2).2.1.le (C.numbers.1 2).1.le (R.os 2).1.le
@@ -674,8 +687,8 @@ theorem cgp07_slim_of_graph_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ 
   by
     obtain ⟨O, hO⟩ := C.slot_two_active_BASP j
     obtain ⟨secE, hsecC, hsec⟩ := C.slim_section_BASP j
-    exact (C.slimPatch_eq_of_active_BASP j hO).symm ▸
-      C.cgp07_slim_core_BASP R j sgn cc zsgn zc hsgn hzsgn hcl hO secE hsecC hsec
+    rw [C.slimPatch_eq_of_active_BASP j hO]
+    exact C.cgp07_slim_core_BASP R j sgn cc zsgn zc hsgn hzsgn hcl hO secE hsecC hsec
 
 /-- **CGP07 on the chain, slim stage** (frozen statement; `cgp07_one_sheet_BPRE` instantiated):
 the retained coordinate `R_j⁻¹u_j` is a bijection of the slim patch `V_j⁰` onto `B(0, 5.5·10⁵Δ)`;

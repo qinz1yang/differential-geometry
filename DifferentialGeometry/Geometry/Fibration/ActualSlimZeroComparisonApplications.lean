@@ -91,23 +91,18 @@ theorem sgp03_zero_abs_mvfderiv_le {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ�
   have hri := hρ i
   have hxL : x ∈ ball i (10 ^ 6 * Δ * ρ i) := by
     refine ball_subset_ball ?_ hx
-    have := mul_mul_le_mul_mul_SGP2 (k := 95 / 100) (k' := 1) (L := 1000000 * Δ) (by norm_num)
-      (by positivity) hri.le
-    norm_num at this ⊢
-    linarith
+    have hL : 95 / 100 * (1000000 * Δ) ≤ 10 ^ 6 * Δ := by nlinarith only [hΔ]
+    exact mul_le_mul_of_nonneg_right hL hri.le
   have h1 := hD x hx w
   have h2 := (P.slim.centre i hi).abs_mvfderiv_le_SGP2 hσs.le hxL w
   have haabs : |a₀| = 1 := by rcases ha₀ with rfl | rfl <;> norm_num
-  have hsq : Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) =
-      (ρ i)⁻¹ * Real.sqrt (g.inner x w w) := by
-    rw [Real.sqrt_mul (by positivity), Real.sqrt_sq (by positivity)]
-  have h3 : |a₀ * mvfderiv 𝓘(ℝ, E3) (P.slim.centre i hi).coord x w| ≤
-      (1 + σs) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
-    rw [abs_mul, haabs, one_mul, hsq]
-    linarith
+  have h3 : |a₀ * mvfderiv 𝓘(ℝ, E3) (P.slim.centre i hi).coord x w| =
+      |mvfderiv 𝓘(ℝ, E3) (P.slim.centre i hi).coord x w| := by
+    rw [abs_mul, haabs, one_mul]
   have h4 := abs_sub_abs_le_abs_sub
     ((P.zero.zero k hk).radius / ρ i * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x w)
     (a₀ * mvfderiv 𝓘(ℝ, E3) (P.slim.centre i hi).coord x w)
-  linarith
+  rw [Real.sqrt_mul (by positivity), Real.sqrt_sq (by positivity)] at h1 ⊢
+  linarith only [h1, h2, h3, h4]
 
 end DifferentialGeometry.Geometry.Collapse

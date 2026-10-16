@@ -40,19 +40,16 @@ example : type_of% @paramDensity_le_of_inner_mfderiv_le := @paramDensity_le_of_i
 
 open Perelman.CanonicalNeighborhood.FiniteHorn in
 example {ε : ℝ} (hε : 0 < ε) (hsmall : ε < 1 / 11) : ∃ C : ℝ, 1 ≤ C := by
-  obtain ⟨C, hC, -⟩ :=
-    eventually_exists_canonicalWitness_survivor_of_normalized_local_flow_limit.{0} hε hsmall
-  exact ⟨C, hC⟩
+  exact (eventually_exists_canonicalWitness_survivor_of_normalized_local_flow_limit.{0} hε hsmall).imp
+    fun _ h => h.1
 
 example : ∃ epsW : ℝ, 0 < epsW := by
-  obtain ⟨epsW, hepsW, -⟩ :=
-    ObservedHistory.exists_eventually_canonicalWitness_survivor_of_isTracedRegion_at_closed_time.{0}
-  exact ⟨epsW, hepsW⟩
+  exact (ObservedHistory.exists_eventually_canonicalWitness_survivor_of_isTracedRegion_at_closed_time.{0}).imp
+    fun _ h => h.1
 
 example : ∃ epsW : ℝ, 0 < epsW := by
-  obtain ⟨epsW, hepsW, -⟩ :=
-    ObservedHistory.exists_eventually_spatialCanonicalWitness_of_isTracedRegion_at_closed_time.{0}
-  exact ⟨epsW, hepsW⟩
+  exact (ObservedHistory.exists_eventually_spatialCanonicalWitness_of_isTracedRegion_at_closed_time.{0}).imp
+    fun _ h => h.1
 
 open RetainedCoreHistory in
 example {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
@@ -73,9 +70,9 @@ example : type_of%
 open ObservedHistory in
 example (A B Ebound rTest : ℝ) (Cderiv : ℝ≥0) (hB : 0 ≤ B) (hE : 0 ≤ Ebound) (hr : 0 < rTest) :
     ∃ qmin Cbirth : ℝ, 0 < qmin ∧ 0 < Cbirth := by
-  obtain ⟨_, _, qmin, Cbirth, -, -, hq, hC, -⟩ :=
-    exists_uniform_prepared_cap_birth_action_lower_bound_of_parabolicallyRmControlledBall_with_window_scale_bound.{0, 0, 0, 0}
-      A B Ebound rTest Cderiv hB hE hr
-  exact ⟨qmin, Cbirth, hq, hC⟩
+  exact (exists_uniform_prepared_cap_birth_action_lower_bound_of_parabolicallyRmControlledBall_with_window_scale_bound.{0, 0, 0, 0}
+      A B Ebound rTest Cderiv hB hE hr).elim fun _ h1 =>
+    h1.elim fun _ h2 => h2.elim fun qmin h3 => h3.elim fun Cbirth h4 =>
+      ⟨qmin, Cbirth, h4.2.2.1, h4.2.2.2.1⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

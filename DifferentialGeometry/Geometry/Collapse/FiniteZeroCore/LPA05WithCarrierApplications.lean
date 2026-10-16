@@ -71,19 +71,15 @@ theorem isCompact_of_core_cases {Y : Type*} [TopologicalSpace Y] [ChartedSpace E
     {A : Set Y} {T : ℝ} (Ψ : PartialDiffeomorph I3 I3 Y Ns ∞) (hA : A ⊆ Ψ.source)
     (hΨA : Ψ '' A = {y | u y ≤ T}) : IsCompact A := by
   have hcore : IsCompact {y | u y ≤ T} := by
-    rcases hcases with ⟨hc, hu⟩ | ⟨F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D, -, hu⟩ |
-        ⟨F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D, -, hu⟩ |
-        ⟨B, k1, k2, k3, k4, k5, k6, F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D, -, hu, -⟩
-    · exact (isClosed_le (continuous_const.congr fun y => (hu y).symm) continuous_const).isCompact
-    · have h : {y | u y ≤ T} = {y | ‖(D.symm y).2‖ ≤ T} := by simp only [hu]
-      rw [h]
-      exact isCompact_discCore D T
-    · have h : {y | u y ≤ T} = {y | ‖(D.symm y).2‖ ≤ T} := by simp only [hu]
-      rw [h]
-      exact isCompact_discCore D T
-    · have h : {y | u y ≤ T} = {y | ‖(D.symm y).2‖ ≤ T} := by simp only [hu]
-      rw [h]
-      exact isCompact_discCore D T
+    rcases hcases with h | h | h | h
+    · obtain ⟨hc, hu⟩ := h
+      exact (isClosed_le (continuous_const.congr fun y => (hu y).symm) continuous_const).isCompact
+    · obtain ⟨F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D, -, hu⟩ := h
+      simpa only [hu] using isCompact_discCore D T
+    · obtain ⟨F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D, -, hu⟩ := h
+      simpa only [hu] using isCompact_discCore D T
+    · obtain ⟨B, k1, k2, k3, k4, k5, k6, F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D, -, hu, -⟩ := h
+      simpa only [hu] using isCompact_discCore D T
   have htgt : {y | u y ≤ T} ⊆ Ψ.target := by
     rw [← hΨA]
     exact (Ψ.toPartialEquiv.image_source_eq_target ▸ image_mono hA)
@@ -130,7 +126,7 @@ theorem lpa05_selected_sublevels_compact_withCarrier
   obtain ⟨V, hTV, δ, hδ0, hδδ', hW⟩ := h T hT hTΛ e he he1 X g hmetric α hα hstand K hK A hA hder
     Λ w hΛ hw hwc
   refine ⟨V, hTV, δ, hδ0, hδδ', ?_⟩
-  filter_upwards [hW] with i hi ρ hρ hρc hρw
+  refine hW.mono fun i hi ρ hρ hρc hρw => ?_
   obtain ⟨N, C, mN, cN, hMN, mC, o, u, hmodels, Z, hcore, -⟩ := hi ρ hρ hρc hρw
   refine ⟨N, C, mN, cN, hMN, mC, o, Z, fun c hc ρ' hρ' => ?_⟩
   obtain ⟨T₀, -, Ψ, hΨs, hΨi⟩ := hcore c hc ρ' hρ'

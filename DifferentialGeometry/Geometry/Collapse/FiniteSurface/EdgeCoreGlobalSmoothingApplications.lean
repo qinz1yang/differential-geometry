@@ -58,7 +58,7 @@ theorem finiteSurface_edge_model_global_profile (o : ManifoldOrientation (𝓡 2
           0 ≤ 4 * Δ - (((x : ℝ × Z).1, Δ * edgeModelCore F (x : ℝ × Z).2) : ℝ × ℝ).2}) := by
   obtain ⟨δ₀, hδ₀, hrow⟩ := finiteSurface_edge_model_core_global o k hr hnorm hK hε hε1
   refine ⟨δ₀, hδ₀, fun z₀ q δ hδ hδ0 hq0 hqnn hdist hdense μ hμ hμ1 => ?_⟩
-  obtain ⟨F, -, hFr, -, h, rfl, ⟨W, hW, hW9, hh⟩, -, -, -, hdisks, -, h4, -⟩ :=
+  obtain ⟨F, -, hFr, -, h, hEq, ⟨W, hW, hW9, hh⟩, -, -, -, hdisks, -, h4, -⟩ :=
     hrow z₀ q δ hδ hδ0 hq0 hqnn hdist hdense μ hμ hμ1
   obtain ⟨-, -, -, b, hb, hrange, -⟩ := hdisks 4 ⟨by norm_num, by norm_num⟩
   refine ⟨F, fun Δ hΔ => ⟨fun x => ?_, fun x => ?_, ?_⟩⟩
@@ -66,13 +66,14 @@ theorem finiteSurface_edge_model_global_profile (o : ManifoldOrientation (𝓡 2
     exact mul_lt_mul_of_pos_right (hFr x) hΔ
   · rw [mul_div_cancel_left₀ _ hΔ.ne']
     rfl
-  · let _ := regularSublevelChartedSpace finrank_real_prod_euclideanTwo
-      (edgeModelCylinder_contMDiff_time (𝓡 2) z₀ Δ (edgeModelCore F))
+  · rw [← hEq]
+    let _ := regularSublevelChartedSpace finrank_real_prod_euclideanTwo
+      (edgeModelCylinder_contMDiff_time (𝓡 2) z₀ Δ h)
       (edgeModelCylinder_contMDiff_height hW hW9 hh Δ (4 * Δ))
-      (edgeModelCylinder_regular (𝓡 2) z₀ Δ (4 * Δ) (edgeModelCore F))
+      (edgeModelCylinder_regular (𝓡 2) z₀ Δ (4 * Δ) h)
       (edgeModelCylinder_regular_boundary hW hW9 hh h4 hΔ)
-    obtain ⟨⟨φ⟩, -, -, -⟩ := edgeModelCylinder_fibre_closedCell finrank_real_prod_euclideanTwo
-      hW hW9 hh h4 hb hrange hΔ
+    obtain ⟨φ⟩ := (edgeModelCylinder_fibre_closedCell finrank_real_prod_euclideanTwo
+      hW hW9 hh h4 hb hrange hΔ).1
     exact ⟨φ.toHomeomorph⟩
 
 end DifferentialGeometry.Geometry.Collapse

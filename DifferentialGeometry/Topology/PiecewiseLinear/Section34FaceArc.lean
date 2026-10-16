@@ -22,7 +22,11 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] {M₁ : Type u
 theorem section34_faceDisk_inter_interior_cutNeighborhood_eq_empty
     (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd) (s : Section34SimplexIndex 𝒦 3) :
     src (Section34Label.faceDisk s) ∩ interior (section34CutNeighborhood src) = ∅ := by
-  obtain ⟨-, -, -, hcell, -, -, -, hLF, hcover, harc, -, -, -, hfar, -⟩ := id hcut
+  have hcell := hcut.2.2.2.1
+  have hLF := hcut.2.2.2.2.2.2.2.1
+  have hcover := hcut.2.2.2.2.2.2.2.2.1
+  have harc := hcut.2.2.2.2.2.2.2.2.2.1
+  have hfar := hcut.2.2.2.2.2.2.2.2.2.2.2.2.2.1
   have hsubU : ∀ l, src l ⊆ U := fun l => (subset_iUnion src l).trans hcover.subset
   have hface : (section34Face src (Section34Label.faceDisk s)).Finite :=
     finite_face_of_locallyFinite U src (Section34Label.faceDisk s)
@@ -30,11 +34,10 @@ theorem section34_faceDisk_inter_interior_cutNeighborhood_eq_empty
   have hAfin : {a : Section34ArcIndex 𝒦 𝒦' | a.1.1 = s}.Finite := by
     refine Set.Finite.of_finite_image (f := fun a : Section34ArcIndex 𝒦 𝒦' =>
       (Section34Label.faceArc a : Section34CutLabelOf 𝒦 𝒦')) (hface.subset ?_)
-      (fun a _ b _ hab => by simpa using hab)
+      (fun a _ b _ hab => Section34Label.faceArc.inj hab)
     rintro _ ⟨a, ha, rfl⟩
-    have ha' : a.1.1 = s := ha
     change src (Section34Label.faceArc a) ⊆ src (Section34Label.faceDisk s)
-    rw [harc a, ha']
+    rw [harc a, ha]
     exact inter_subset_right
   have := hAfin.to_subtype
   have hS : IsPLCellOn 2 (src (Section34Label.faceDisk s))
@@ -43,11 +46,10 @@ theorem section34_faceDisk_inter_interior_cutNeighborhood_eq_empty
       ∃ B : Set M₁, IsPLCellOn 1 (src (Section34Label.faceArc a.1)) B :=
     fun a => ⟨srcBd (Section34Label.faceArc a.1), hcell (Section34Label.faceArc a.1)⟩
   have hCS : ∀ a : ↥{a : Section34ArcIndex 𝒦 𝒦' | a.1.1 = s},
-      src (Section34Label.faceArc a.1) ⊆ src (Section34Label.faceDisk s) := by
-    intro a
-    have ha' : a.1.1.1 = s := a.2
-    rw [harc a.1, ha']
-    exact inter_subset_right
+      src (Section34Label.faceArc a.1) ⊆ src (Section34Label.faceDisk s) :=
+    fun a => by
+      rw [harc a.1, a.2]
+      exact inter_subset_right
   have hcov : interior (section34CutNeighborhood src) ∩ src (Section34Label.faceDisk s) ⊆
       ⋃ a : ↥{a : Section34ArcIndex 𝒦 𝒦' | a.1.1 = s},
         src (Section34Label.faceArc a.1) := by
@@ -61,13 +63,11 @@ theorem section34_faceDisk_inter_interior_cutNeighborhood_eq_empty
         ⟨hx.2, hw⟩
       rw [hfar s w hcon] at hx'
       exact hx'
-    have hmem : (⟨(s, w), hinc⟩ : Section34ArcIndex 𝒦 𝒦') ∈
-        {a : Section34ArcIndex 𝒦 𝒦' | a.1.1 = s} := rfl
     have hxarc : x ∈ src (Section34Label.faceArc (⟨(s, w), hinc⟩ :
         Section34ArcIndex 𝒦 𝒦')) := by
       rw [harc ⟨(s, w), hinc⟩]
       exact ⟨hw, hx.2⟩
-    exact mem_iUnion.mpr ⟨⟨⟨(s, w), hinc⟩, hmem⟩, hxarc⟩
+    exact mem_iUnion.mpr ⟨⟨⟨(s, w), hinc⟩, rfl⟩, hxarc⟩
   exact (inter_comm _ _).trans
     (hS.inter_eq_empty_of_subset_iUnion
       (n := fun _ : ↥{a : Section34ArcIndex 𝒦 𝒦' | a.1.1 = s} => 1)
@@ -93,17 +93,16 @@ theorem section34_faceDisk_disjoint_of_ne
     {s s' : Section34SimplexIndex 𝒦 3} (hss : s ≠ s') :
     Disjoint (src (Section34Label.faceDisk s)) (src (Section34Label.faceDisk s')) := by
   classical
-  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hbody, -⟩ := id hcut
+  have hbody := hcut.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
   refine Set.disjoint_left.mpr fun x hxs hxs' => ?_
   obtain ⟨p, hp, hpx⟩ : ∃ p ∈ convexHull ℝ (s.1 : Set Ea), 𝒦.map p = x := hbody s hxs
   obtain ⟨q, hq, hqx⟩ : ∃ q ∈ convexHull ℝ (s'.1 : Set Ea), 𝒦.map q = x := hbody s' hxs'
   have hpq : p = q :=
     𝒦.bijOn.injOn (Geometry.SimplicialComplex.convexHull_subset_space s.2.1 hp)
       (Geometry.SimplicialComplex.convexHull_subset_space s'.2.1 hq) (by rw [hpx, hqx])
-  have hp' : p ∈ convexHull ℝ (s'.1 : Set Ea) := by rw [hpq]; exact hq
   have hpu : p ∈ convexHull ℝ ((s.1 ∩ s'.1 : Finset Ea) : Set Ea) := by
     rw [Finset.coe_inter]
-    exact 𝒦.complex.inter_subset_convexHull s.2.1 s'.2.1 ⟨hp, hp'⟩
+    exact 𝒦.complex.inter_subset_convexHull s.2.1 s'.2.1 ⟨hp, by rw [hpq]; exact hq⟩
   have hune : (s.1 ∩ s'.1).Nonempty :=
     Finset.coe_nonempty.mp (convexHull_nonempty_iff.mp ⟨p, hpu⟩)
   have huface : s.1 ∩ s'.1 ∈ 𝒦.complex.faces :=
@@ -119,7 +118,7 @@ theorem section34_faceDisk_disjoint_of_ne
     have hlt : (s.1 ∩ s'.1).card < s.1.card :=
       Finset.card_lt_card (Finset.ssubset_iff_subset_ne.mpr ⟨Finset.inter_subset_left, hproper⟩)
     rw [s.2.2] at hlt
-    omega
+    exact Nat.le_of_lt_succ hlt
   have hxbody : x ∈ simplexBody 𝒦 (s.1 ∩ s'.1) := by
     have hmem : 𝒦.map p ∈ 𝒦.map '' convexHull ℝ ((s.1 ∩ s'.1 : Finset Ea) : Set Ea) :=
       mem_image_of_mem _ hpu
@@ -136,7 +135,8 @@ theorem section34_faceArc_subset_faceDisk_iff
     (hnbhd : section34CutNeighborhood src ∈ nhdsSet (graphSkeletonSpace 𝒦))
     (a : Section34ArcIndex 𝒦 𝒦') (s : Section34SimplexIndex 𝒦 3) :
     src (Section34Label.faceArc a) ⊆ src (Section34Label.faceDisk s) ↔ a.1.1 = s := by
-  obtain ⟨-, -, -, hcell, -, -, -, -, -, harc, -⟩ := id hcut
+  have hcell := hcut.2.2.2.1
+  have harc := hcut.2.2.2.2.2.2.2.2.2.1
   have hown : src (Section34Label.faceArc a) ⊆ src (Section34Label.faceDisk a.1.1) := by
     rw [harc a]
     exact inter_subset_right

@@ -55,10 +55,11 @@ theorem twistedStripCell_exists_reversing_boundaryWordData {B : Set halfTurnQuot
     fun z => ⟨twistedStripCell z, hB ⟨z, rfl⟩⟩
   have hf : Continuous f := twistedStripCell.boundary.continuous.subtype_mk _
   have hfρ : ∀ z, (f z : halfTurnQuotient) = twistedStripCell z := fun _ => rfl
-  obtain ⟨p, q, u, v, σ₀, τ₀, υ₀, φ₀, e, a, b, σ, υ, τ, φ, Gd,
-    hp, hq, hu, hv, he, hσinj, hτinj, hυinj, hφinj, hσ, hτ, hυ, hφ, hGd, Wd, W, hWe⟩ :=
+  obtain ⟨p, q, u, v, σ₀, τ₀, υ₀, φ₀, e, a, b, σ, υ, τ, φ, Gd, htail⟩ :=
     twistedStripCell_exists_reversing_boundaryWordWitnesses hD hc
       IsEmbedding.subtypeVal f hf hfρ
+  obtain ⟨hp, hq, hu, hv, he, hσinj, hτinj, hυinj, hφinj, hσ, hτ, hυ, hφ, hGd, Wd, W, hWe⟩ :=
+    htail
   have hGD := hD.doublePointSet_eq_of_isCrossRegluedCell hG
   have hres := CrossSeamRegluedData.doublePointSet_cell_eq (R.toCrossSeamRegluedData T C)
     (congrArg (fun S => S \ T.chart '' spliceCylinder) hGD)

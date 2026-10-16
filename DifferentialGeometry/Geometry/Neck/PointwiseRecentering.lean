@@ -71,14 +71,12 @@ def pointwiseNormalizedDatum (e : E3 ≃ₗᵢ[ℝ] E3)
   have hratio := pointwise_scalar_ratio_bound g Φ hΦ hinj hm q hq hk hηsmall herr p hd hfit
   have hb := pointwise_scaled_error_bound hη hηsmall hratio
   have hQ : 0 < metricScalarAt g (Φ p) := (div_pos_iff_of_pos_right hq).mp hb.1
-  have hnew := pointwiseMetric_error_lt e p.val.2 hfit hBL
-    (pullbackMetricOfInjectiveLocalDiffeomorph (scaleMetric q hq g) Φ
-      (pointwise_original_local Φ hΦ hm) hinj) k herr
+  let P := pullbackMetricOfInjectiveLocalDiffeomorph (scaleMetric q hq g) Φ
+    (pointwise_original_local Φ hΦ hm) hinj
+  have hnew := pointwiseMetric_error_lt e p.val.2 hfit hBL P k herr
   have heNorm := metricDerivENormSupOn_scaleMetric_left_lt (controlledCylinder d) k
     (metricScalarAt g (Φ p) / q) (div_pos hQ hq)
-    (pointwiseMetric e p.val.2 hfit hBL
-      (pullbackMetricOfInjectiveLocalDiffeomorph (scaleMetric q hq g) Φ
-        (pointwise_original_local Φ hΦ hm) hinj)) (referenceMetric d) hnew
+    (pointwiseMetric e p.val.2 hfit hBL P) (referenceMetric d) hnew
   rw [scale_pointwiseMetric_eq_pullback g Φ hΦ hinj hm e p.val.2 hfit hBL q hq
     (metricScalarAt g (Φ p)) hQ] at heNorm
   have hdim : (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) : ℝ) = 3 := by norm_num
@@ -145,11 +143,8 @@ theorem exists_pointwise_recentering :
   intro E _ _ _ _ H _ I _ M _ _ _ _ L B g Φ hΦ hinj hm q hq k hk η hη hηsmall herr
     p d hd hd1 hfit hBL hηd
   obtain ⟨e, hdet, he⟩ := exists_sphereDiffeo_det_one (n := 2) (by norm_num) spherePoint p.val.1
-  exact ⟨e, hdet, he,
-    pointwiseNormalizedDatum g Φ hΦ hinj hm q hq hk hη hηsmall herr p hd hd1 hfit hBL hηd e he,
-    pointwiseNormalizedDatum_map g Φ hΦ hinj hm q hq hk hη hηsmall herr p hd hd1 hfit hBL hηd e he,
-    pointwiseNormalizedDatum_retainedSide g Φ hΦ hinj hm q hq hk hη hηsmall herr p hd hd1
-      hfit hBL hηd e he,
+  let D := pointwiseNormalizedDatum g Φ hΦ hinj hm q hq hk hη hηsmall herr p hd hd1 hfit hBL hηd e he
+  exact ⟨e, hdet, he, D, rfl, rfl,
     pointwiseNormalizedDatum_scalar_ratio g Φ hΦ hinj hm q hq hk hη hηsmall herr p hd hfit⟩
 
 end DifferentialGeometry.Geometry.Neck

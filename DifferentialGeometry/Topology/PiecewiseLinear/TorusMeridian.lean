@@ -59,7 +59,7 @@ theorem exists_embedded_solid_torus_meridian :
     exact hxnot (hboundary.symm.subset (hDmeet.subset ⟨hxb, hxD⟩))
   obtain ⟨e⟩ := nonempty_homeomorph_loopCircle_of_isPLSphere_one hC
   let c : C := e 0
-  let p : Path c c := circleToPath (⟨(e : C(loopCircle, C)), rfl⟩ : basedCircleLoop c)
+  let p : @Path ↥C _ c c := @circleToPath ↥C _ c (⟨(e : C(loopCircle, C)), rfl⟩ : basedCircleLoop c)
   have hp : pathToCircle p = (e : C(loopCircle, C)) :=
     congrArg Subtype.val ((basedPathCircleHomeomorph c).apply_symm_apply
       (⟨(e : C(loopCircle, C)), rfl⟩ : basedCircleLoop c))

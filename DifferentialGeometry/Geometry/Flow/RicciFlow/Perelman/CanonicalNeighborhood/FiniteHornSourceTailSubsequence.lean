@@ -51,10 +51,9 @@ theorem exists_positive_tail_length_subsequence
   intro eps heps hsmall sigma hsigma Phi hPhi X hX
   let L : ℕ → ℝ := fun i => metricDistance ((X.term i).S.base.metric 0)
     (X.term i).basepoint (hX.points i)
-  have hcurv : ∀ᶠ i in atTop, max 2 (2 * D) < (X.term i).S.scalar 0 (hX.points i) :=
-    hX.curvature_limit.eventually_gt_atTop (max 2 (2 * D))
+  have hcurv := hX.curvature_limit.eventually_gt_atTop (max 2 (2 * D))
   have hupper : ∀ᶠ i in atTop, L i < hX.radius + 1 :=
-    hX.distance_limit.eventually (eventually_lt_nhds (by linarith))
+    hX.distance_limit.eventually (eventually_lt_nhds (lt_add_one hX.radius))
   obtain ⟨N, hN⟩ := eventually_atTop.mp (hcurv.and hupper)
   have htail : ∀ i : ℕ, ∃ (gamma : ℝ → (X.term (i + N)).M) (a : ℝ),
       a ∈ Icc 0 (L (i + N)) ∧
@@ -74,15 +73,15 @@ theorem exists_positive_tail_length_subsequence
       (gamma a) (hX.points (i + N)) heq (lt_of_le_of_lt (le_max_right _ _) hi.1)
     have hL : 0 ≤ L (i + N) := ha.1.trans ha.2
     have hdist' := hdist a ha (L (i + N)) ⟨hL, le_rfl⟩
-    rw [hend, abs_of_nonpos (sub_nonpos.mpr ha.2)] at hdist'
+    rw [hend, abs_of_nonpos (sub_nonpos.mpr ha.2), neg_sub] at hdist'
     refine ⟨gamma, a, ha, hzero, hend, hcont, hdist, heq, hhigh, ?_⟩
-    linarith
+    exact lt_of_lt_of_eq hsep hdist'
   choose gamma a ha hzero hend hcont hdist heq hhigh hsep using htail
   have hmem : ∀ i, L (i + N) - a i ∈ Icc (1 / Real.sqrt 2) (hX.radius + 1) := by
     intro i
     refine ⟨(hsep i).le, ?_⟩
     have hi := (hN (i + N) (Nat.le_add_left N i)).2
-    linarith [(ha i).1]
+    exact (sub_le_self _ (ha i).1).trans hi.le
   obtain ⟨ell, hell, psi, hpsi, hlim⟩ := isCompact_Icc.tendsto_subseq hmem
   let phi : ℕ → ℕ := fun i => psi i + N
   have hphi : StrictMono phi := (strictMono_id.add_const N).comp hpsi
@@ -92,7 +91,8 @@ theorem exists_positive_tail_length_subsequence
   have hellUpper : ell ≤ hX.radius := by
     exact le_of_tendsto_of_tendsto htaillim hLlim
       (Eventually.of_forall fun i => sub_le_self _ (ha (psi i)).1)
-  have hellPos : 0 < ell := lt_of_lt_of_le (by positivity) hell.1
+  have hellPos : 0 < ell :=
+    lt_of_lt_of_le (one_div_pos.mpr (Real.sqrt_pos.2 (by norm_num))) hell.1
   refine ⟨phi, ell, (fun i => gamma (psi i)), (fun i => a (psi i)),
     hphi, hell.1, hellUpper, hellPos, hLlim, htaillim, ?_, ?_⟩
   · have hscalar := hX.curvature_limit.comp hphi.tendsto_atTop
@@ -102,11 +102,8 @@ theorem exists_positive_tail_length_subsequence
       funext i
       dsimp [phi]
       rw [hend (psi i)]
-    have hscalarTail : Tendsto (fun i => (X.term (phi i)).S.scalar 0
-        (gamma (psi i) (L (psi i + N)))) atTop atTop := by
-      rw [hEq]
-      simpa only [Function.comp_def] using hscalar
-    simpa only [Function.comp_apply] using hscalarTail
+    rw [hEq]
+    simpa only [Function.comp_def] using hscalar
   · intro i
     exact ⟨ha (psi i), hzero (psi i), hend (psi i), hcont (psi i), hdist (psi i),
       heq (psi i), hhigh (psi i), hsep (psi i)⟩

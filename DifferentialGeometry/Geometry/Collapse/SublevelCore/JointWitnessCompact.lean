@@ -69,41 +69,43 @@ theorem exists_scale_eventually_compact_joint_type [CompactSpace N] [Nonempty N]
   have hD0 : 0 ≤ D := le_max_right _ _
   have hD : ∀ x, riemannianEDistOf g n x ≤ ENNReal.ofReal D := by
     intro x
-    rw [hdN, edist_dist]
+    rw [hdN n x, edist_dist]
     apply ENNReal.ofReal_le_ofReal
     have h := hD₀ (mem_univ x)
     rw [Metric.mem_closedBall, dist_comm] at h
-    exact h.trans (le_max_left _ _)
+    exact h.trans (le_max_left D₀ 0)
   obtain ⟨R, hTR, hR0, hsmall⟩ := exists_scale_two_mul_div_add_lt (D := D) (R₀ := T) he
   refine ⟨R, hTR, hR0, fun η hη => ?_⟩
-  have hupper : ∀ᶠ i in atTop, ∀ z (v : TangentSpace I z),
-      (gSeq i).inner (j i z) (mfderiv I I (j i : N → M i) z v)
-        (mfderiv I I (j i : N → M i) z v) ≤ 4 * g.inner z v v := by
-    filter_upwards [hconv.eventually_quadratic_bounds isCompact_univ (by norm_num : (0 : ℝ) < 3)]
-      with i hi z v
-    have h := (hi z (mem_univ z) v).2
-    rw [hmetric i z v v] at h
-    linarith
-  filter_upwards [hη, hupper] with i hηi hup
+  filter_upwards [hη, hconv.eventually_quadratic_bounds isCompact_univ (by norm_num : (0 : ℝ) < 3)]
+    with i hηi hi
   have hη' : ∀ y, |η i y - (riemannianEDistOf (gSeq i) (j i n) y).toReal / R| < e := by
     intro y
-    rw [hdM, edist_dist, ENNReal.toReal_ofReal dist_nonneg]
+    rw [hdM i (j i n) y, edist_dist, ENNReal.toReal_ofReal dist_nonneg]
     exact hηi y
-  obtain ⟨hsub, d, hd⟩ := compact_alternative_sublevel_type (N := N) g (gSeq i) (j i) (hj i) hup
+  obtain ⟨hsub, d, hd⟩ := compact_alternative_sublevel_type (N := N) g (gSeq i) (j i) (hj i)
+    (fun z v => by
+      have h := (hi z (mem_univ z) v).2
+      rw [hmetric i z v v] at h
+      norm_num at h
+      exact h)
     n hR0 hD0 hD hη' hsmall
   refine ⟨hsub, fun ρ hρ => ?_, d, hd⟩
-  have he0 : 0 < e := by
-    have h := hηi (j i n)
-    exact (abs_nonneg _).trans_lt h
+  have he0 : 0 < e := (abs_nonneg _).trans_lt (hηi (j i n))
   have h2D : 2 * D < ρ * R := by
-    have h1 : 2 * D / R < 1 / 5 := by linarith
-    have h2 : 2 * D < 1 / 5 * R := by rwa [div_lt_iff₀ hR0] at h1
-    nlinarith
+    have h1 : 2 * D / R < 1 / 5 := by linarith only [hsmall, he0]
+    have h2 : 2 * D < 1 / 5 * R := (div_lt_iff₀ hR0).mp h1
+    exact lt_of_lt_of_le h2 (mul_le_mul_of_nonneg_right hρ hR0.le)
   apply eq_univ_of_forall
   intro y
   obtain ⟨x, rfl⟩ : ∃ x, j i x = y := ⟨d.symm y, by rw [← hd, d.apply_symm_apply]⟩
-  have hmap := riemannianEDistOf_map_le_two_mul g (gSeq i) (j i) (hj i) hup n x
-  rw [hdM, hdN, edist_dist, edist_dist] at hmap
+  have hmap := riemannianEDistOf_map_le_two_mul g (gSeq i) (j i) (hj i)
+    (fun z v => by
+      have h := (hi z (mem_univ z) v).2
+      rw [hmetric i z v v] at h
+      norm_num at h
+      exact h)
+    n x
+  rw [hdM i (j i n) (j i x), hdN n x, edist_dist, edist_dist] at hmap
   have hle : dist (j i n) (j i x) ≤ 2 * D := by
     have h3 : ENNReal.ofReal (dist (j i n) (j i x)) ≤ ENNReal.ofReal (2 * D) := by
       calc ENNReal.ofReal (dist (j i n) (j i x)) ≤ 2 * ENNReal.ofReal (dist n x) := hmap
@@ -113,9 +115,10 @@ theorem exists_scale_eventually_compact_joint_type [CompactSpace N] [Nonempty N]
           apply ENNReal.ofReal_le_ofReal
           have h := hD₀ (mem_univ x)
           rw [Metric.mem_closedBall, dist_comm] at h
-          linarith [le_max_left D₀ 0]
-    exact (ENNReal.ofReal_le_ofReal_iff (by positivity)).1 h3
+          exact mul_le_mul_of_nonneg_left (h.trans (le_max_left D₀ 0))
+            (by norm_num : (0 : ℝ) ≤ 2)
+    exact (ENNReal.ofReal_le_ofReal_iff (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hD0)).1 h3
   rw [Metric.mem_ball, dist_comm]
-  linarith
+  exact lt_of_le_of_lt hle h2D
 
 end DifferentialGeometry.Geometry.Collapse

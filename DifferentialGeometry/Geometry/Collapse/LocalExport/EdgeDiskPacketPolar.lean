@@ -82,44 +82,30 @@ theorem EdgeDiskPacket.exists_polar (P : EdgeDiskPacket g hEnorm Δ σ μ b γ �
           ((P'.diskModel z).1 : M) = ((P.diskModel z).1 : M)) := by
   let _ := chartedSpaceTransHomeomorph (M := P.slabOpen) euclideanThreeProdHomeomorph
   have _ : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ P.slabOpen := edgeSource_isManifold
-  let _ := regularSublevelChartedSpace finrank_real_prod_euclideanTwo P.contMDiff_coord_slab
-    P.contMDiff_height_slab P.regular_fibre P.regular_boundary
-  have hbd : ∀ y : {y : P.slabOpen // P.coord y = 0 ∧ 0 ≤ 4 * Δ - edgeRowHeight Δ F ρ y},
-      (𝓡∂ (1 + 1)).IsBoundaryPoint y → 4 * Δ - edgeRowHeight Δ F ρ y = 0 := fun y hy => by
-    rw [P.boundary_level.1 y hy, sub_self]
-  have hT : ContMDiff (𝓡∂ (1 + 1)) 𝓘(ℝ, ℝ) ∞
-      (fun y : {y : P.slabOpen // P.coord y = 0 ∧ 0 ≤ 4 * Δ - edgeRowHeight Δ F ρ y} =>
-        -(4 * Δ - edgeRowHeight Δ F ρ y)) :=
-    (P.contMDiff_height_slab.comp (regularSublevel_contMDiff_val finrank_real_prod_euclideanTwo
-      P.contMDiff_coord_slab P.contMDiff_height_slab P.regular_fibre P.regular_boundary)).neg
-  have hreg : ∀ y : {y : P.slabOpen // P.coord y = 0 ∧ 0 ≤ 4 * Δ - edgeRowHeight Δ F ρ y},
-      (𝓡∂ (1 + 1)).IsBoundaryPoint y →
-      mfderiv (𝓡∂ (1 + 1)) 𝓘(ℝ, ℝ)
-        (fun y : {y : P.slabOpen // P.coord y = 0 ∧ 0 ≤ 4 * Δ - edgeRowHeight Δ F ρ y} =>
-          -(4 * Δ - edgeRowHeight Δ F ρ y)) y ≠ 0 := by
+  let hCoord := P.contMDiff_coord_slab
+  let hHeight := P.contMDiff_height_slab
+  let hFibre := P.regular_fibre
+  let hBoundary := P.regular_boundary
+  let _ := regularSublevelChartedSpace finrank_real_prod_euclideanTwo hCoord hHeight hFibre hBoundary
+  let S := {y : P.slabOpen // P.coord y = 0 ∧ 0 ≤ 4 * Δ - edgeRowHeight Δ F ρ y}
+  have hbd : ∀ y : S, (𝓡∂ (1 + 1)).IsBoundaryPoint y → 4 * Δ - edgeRowHeight Δ F ρ y = 0 :=
+    fun y hy => by rw [P.boundary_level.1 y hy, sub_self]
+  have hT : ContMDiff (𝓡∂ (1 + 1)) 𝓘(ℝ, ℝ) ∞ (fun y : S => -(4 * Δ - edgeRowHeight Δ F ρ y)) :=
+    (hHeight.comp (regularSublevel_contMDiff_val finrank_real_prod_euclideanTwo hCoord hHeight hFibre
+      hBoundary)).neg
+  have hreg : ∀ y : S, (𝓡∂ (1 + 1)).IsBoundaryPoint y →
+      mfderiv (𝓡∂ (1 + 1)) 𝓘(ℝ, ℝ) (fun y : S => -(4 * Δ - edgeRowHeight Δ F ρ y)) y ≠ 0 := by
     intro y hy h0
-    have hne := regularSublevel_mfderiv_ne_zero finrank_real_prod_euclideanTwo
-      P.contMDiff_coord_slab P.contMDiff_height_slab P.regular_fibre P.regular_boundary y (hbd y hy)
+    have hne := regularSublevel_mfderiv_ne_zero finrank_real_prod_euclideanTwo hCoord hHeight hFibre
+      hBoundary y (hbd y hy)
     apply hne
-    have h1 := mfderiv_neg (I := 𝓡∂ (1 + 1)) (x := y)
-      (f := fun y : {y : P.slabOpen // P.coord y = 0 ∧ 0 ≤ 4 * Δ - edgeRowHeight Δ F ρ y} =>
-        4 * Δ - edgeRowHeight Δ F ρ y)
-    ext v
-    have h2 : (mfderiv (𝓡∂ (1 + 1)) 𝓘(ℝ, ℝ) (-fun y : {y : P.slabOpen // P.coord y = 0 ∧
-        0 ≤ 4 * Δ - edgeRowHeight Δ F ρ y} => 4 * Δ - edgeRowHeight Δ F ρ y) y) v = 0 := by
-      change (mfderiv (𝓡∂ (1 + 1)) 𝓘(ℝ, ℝ)
-        (fun y : {y : P.slabOpen // P.coord y = 0 ∧ 0 ≤ 4 * Δ - edgeRowHeight Δ F ρ y} =>
-          -(4 * Δ - edgeRowHeight Δ F ρ y)) y) v = 0
-      rw [h0]
-      rfl
-    rw [h1] at h2
-    have h3 : -((mfderiv (𝓡∂ (1 + 1)) 𝓘(ℝ, ℝ)
-        (fun y : {y : P.slabOpen // P.coord y = 0 ∧ 0 ≤ 4 * Δ - edgeRowHeight Δ F ρ y} =>
-          4 * Δ - edgeRowHeight Δ F ρ y) y) v) = 0 := h2
-    change (mfderiv (𝓡∂ (1 + 1)) 𝓘(ℝ, ℝ)
-        (fun y : {y : P.slabOpen // P.coord y = 0 ∧ 0 ≤ 4 * Δ - edgeRowHeight Δ F ρ y} =>
-          4 * Δ - edgeRowHeight Δ F ρ y) y) v = 0
-    exact neg_eq_zero.mp h3
+    have h1 := mfderiv_neg (I := 𝓡∂ (1 + 1)) (x := y) (f := fun y : S => 4 * Δ - edgeRowHeight Δ F ρ y)
+    have h2 : -mfderiv (𝓡∂ (1 + 1)) 𝓘(ℝ, ℝ) (fun y : S => 4 * Δ - edgeRowHeight Δ F ρ y) y = 0 := by
+      rw [← h1]
+      change (mfderiv (𝓡∂ (1 + 1)) 𝓘(ℝ, ℝ) (fun y : S => -(4 * Δ - edgeRowHeight Δ F ρ y)) y) = 0
+      exact h0
+    change (mfderiv (𝓡∂ (1 + 1)) 𝓘(ℝ, ℝ) (fun y : S => 4 * Δ - edgeRowHeight Δ F ρ y) y) = 0
+    exact neg_eq_zero.mp h2
   obtain ⟨δ, hδ0, hδη, D, hD, hDS, hDη⟩ := Topology.Manifold.exists_diskDiffeomorph_polar_of_boundaryDefining
     (m := 1) P.diskModel isOpen_univ (fun _ _ => mem_univ _) hT.contMDiffOn (c := 0)
     (fun y hy => by rw [hbd y hy, neg_zero]) (fun y _ => by linarith [y.2.2]) hreg hκ hη0 hη1
@@ -130,11 +116,9 @@ theorem EdgeDiskPacket.exists_polar (P : EdgeDiskPacket g hEnorm Δ σ μ b γ �
     change edgeRowHeight Δ F ρ ((D z).1 : M) = 4 * Δ + κ * (‖(z : E2)‖ - 1)
     linarith
   · intro z hz
-    change ((D z).1 : M) = ((P.diskModel z).1 : M)
-    rw [hDS z hz]
+    exact congrArg (fun w : S => ((w.1 : P.slabOpen) : M)) (hDS z hz)
   · intro z hz
-    change ((D z).1 : M) = ((P.diskModel z).1 : M)
-    rw [hDη z hz]
+    exact congrArg (fun w : S => ((w.1 : P.slabOpen) : M)) (hDη z hz)
 
 /-- **The GH clause with the polar clause.** If the disk model of a packet is polar near the rim,
 every map `Θ'` preserving `H` on `{4Δ - H < r'}` (as the trivializations of the packet's `trivial`
@@ -157,12 +141,12 @@ theorem EdgeDiskPacket.height_polar_of_trivial (P : EdgeDiskPacket g hEnorm Δ �
   have hzδ : 1 - δ < ‖(z : E2)‖ := lt_of_le_of_lt (by linarith [min_le_left δ (r' / (2 * κ))]) hz
   have hzr : 1 - r' / (2 * κ) < ‖(z : E2)‖ :=
     lt_of_le_of_lt (by linarith [min_le_right δ (r' / (2 * κ))]) hz
-  have hz1 : ‖(z : E2)‖ ≤ 1 := z.2
   have hH := hpol z hzδ
   have hκr : κ * (1 - ‖(z : E2)‖) < r' := by
     have h1 : 1 - ‖(z : E2)‖ < r' / (2 * κ) := by linarith
-    have h2 : κ * (1 - ‖(z : E2)‖) < κ * (r' / (2 * κ)) := mul_lt_mul_of_pos_left h1 hκ
-    have h3 : κ * (r' / (2 * κ)) = r' / 2 := by field_simp
+    have h2 : κ * (1 - ‖(z : E2)‖) < r' / 2 := by
+      calc κ * (1 - ‖(z : E2)‖) < κ * (r' / (2 * κ)) := mul_lt_mul_of_pos_left h1 hκ
+        _ = r' / 2 := by field_simp
     linarith
   rw [hpres (P.diskModel z, q) (by
     change 4 * Δ - edgeRowHeight Δ F ρ ((P.diskModel z).1 : M) < r'
@@ -232,11 +216,10 @@ theorem exists_edgeDiskPacket_polar_threshold {Δ σ ε μ τ : ℝ} {Λ : ℝ�
             edgeRowHeight Δ F ρ ((P.diskModel z).1 : M) = 4 * Δ + κ * (‖(z : E2)‖ - 1) := by
   obtain ⟨b₀, hb₀, hmain⟩ := exists_edgeDiskPacket_threshold hΔ hσ hσ1 hε hε1 hμ hμ1 hτ hτ1 hΛ K
     hK hr hv A
-  refine ⟨b₀, hb₀, fun b hb hbb₀ M _ _ _ _ _ _ _ _ _ _ g hEnorm o p hvol hcurv hsec γ β E ρ F c OF
+  exact ⟨b₀, hb₀, fun b hb hbb₀ M _ _ _ _ _ _ _ _ _ _ g hEnorm o p hvol hcurv hsec γ β E ρ F c OF
     hcp hQp hQdist hheight hQcover hEc hborder hbordercover hF hOF hCO hFs hFgrad hquot hHs hρL
-    hρs => ?_⟩
-  exact exists_edgeDiskPacket_polar_of_exists (hmain b hb hbb₀ M g hEnorm o p hvol hcurv hsec γ β E
+    hρs => exists_edgeDiskPacket_polar_of_exists (hmain b hb hbb₀ M g hEnorm o p hvol hcurv hsec γ β E
     ρ F c OF hcp hQp hQdist hheight hQcover hEc hborder hbordercover hF hOF hCO hFs hFgrad hquot hHs
-    hρL hρs) hκ hη0 hη1
+    hρL hρs) hκ hη0 hη1⟩
 
 end DifferentialGeometry.Geometry.Collapse

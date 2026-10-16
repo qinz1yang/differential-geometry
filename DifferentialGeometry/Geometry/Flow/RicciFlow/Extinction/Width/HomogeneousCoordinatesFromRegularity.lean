@@ -36,12 +36,10 @@ def homogeneousCoordinatesOfHomogeneouslyRegularMetric
         (ψ p).source :=
       ContinuousOn.continuousOn_iteratedFDeriv hpair (ψ p).open_source
         (WithTop.coe_le_coe.mpr (le_top : (k : ℕ∞) ≤ (⊤ : ℕ∞)))
-    have hcont : ContinuousOn (fun x : plateauCoordinateSpace =>
-        ‖iteratedFDeriv ℝ k (plateauChartCoefficient g (ψ p) i j) x‖) (ψ p).source :=
-      continuous_norm.comp_continuousOn hcontF
     have hcontAt : ContinuousAt (fun x : plateauCoordinateSpace =>
         ‖iteratedFDeriv ℝ k (plateauChartCoefficient g (ψ p) i j) x‖) y :=
-      hcont.continuousAt ((ψ p).open_source.mem_nhds ((hψ p).1 hy))
+      (continuous_norm.comp_continuousOn hcontF).continuousAt
+        ((ψ p).open_source.mem_nhds ((hψ p).1 hy))
     have hone : Tendsto (fun n : ℕ => (((n : ℝ) + 1))⁻¹) atTop (𝓝 (0 : ℝ)) := by
       have h : (fun n : ℕ => (((n : ℝ) + 1))⁻¹) = fun n : ℕ => 1 / (((n : ℝ) + 1)) := by
         funext n
@@ -49,38 +47,28 @@ def homogeneousCoordinatesOfHomogeneouslyRegularMetric
       rw [h]
       exact tendsto_one_div_add_atTop_nhds_zero_nat
     have hden : Tendsto (fun n : ℕ => (((n : ℝ) + 2))⁻¹) atTop (𝓝 (0 : ℝ)) := by
-      have hshift := hone.comp (tendsto_add_atTop_nat 1)
-      have harg : ∀ n : ℕ, (((n + 1 : ℕ) : ℝ) + 1) = (n : ℝ) + 2 := by
-        intro n
-        push_cast
-        ring
-      have hfun : (fun n : ℕ => (((n + 1 : ℕ) : ℝ) + 1)⁻¹) =
-          fun n : ℕ => (((n : ℝ) + 2))⁻¹ := by
-        funext n
-        rw [harg n]
-      have hshift' : Tendsto (fun n : ℕ => (((n + 1 : ℕ) : ℝ) + 1)⁻¹) atTop
-          (𝓝 (0 : ℝ)) :=
-        hshift
-      rwa [hfun] at hshift'
-    have hscale : Tendsto (fun n : ℕ => (1 : ℝ) - (((n : ℝ) + 2))⁻¹) atTop
-        (𝓝 (1 - 0)) :=
-      (tendsto_const_nhds : Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (𝓝 1)).sub hden
-    have hscalelim : Tendsto (fun n : ℕ => (1 : ℝ) - (((n : ℝ) + 2))⁻¹) atTop
-        (𝓝 1) := by
-      simpa using hscale
-    have hseq : Tendsto (fun n : ℕ =>
-        (1 - (((n : ℝ) + 2))⁻¹ : ℝ) • y) atTop (𝓝 ((1 : ℝ) • y)) :=
-      hscalelim.smul (tendsto_const_nhds : Tendsto (fun _ : ℕ => y) atTop (𝓝 y))
+      have hshift : Tendsto (fun n : ℕ => (((n + 1 : ℕ) : ℝ) + 1)⁻¹) atTop (𝓝 (0 : ℝ)) :=
+        hone.comp (tendsto_add_atTop_nat 1)
+      simpa only [Nat.cast_add, Nat.cast_one, add_assoc, one_add_one_eq_two] using hshift
+    have hscalelim : Tendsto (fun n : ℕ => (1 : ℝ) - (((n : ℝ) + 2))⁻¹) atTop (𝓝 1) := by
+      simpa using (tendsto_const_nhds : Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (𝓝 1)).sub hden
     have hseqy : Tendsto (fun n : ℕ =>
         (1 - (((n : ℝ) + 2))⁻¹ : ℝ) • y) atTop (𝓝 y) := by
-      simpa using hseq
+      rw [tendsto_iff_dist_tendsto_zero]
+      have hd : ∀ n : ℕ, dist ((1 - (((n : ℝ) + 2))⁻¹ : ℝ) • y) y =
+          (((n : ℝ) + 2))⁻¹ * ‖y‖ := by
+        intro n
+        have hb : (0 : ℝ) < (((n : ℝ) + 2))⁻¹ := by positivity
+        have hdecomp : (1 - (((n : ℝ) + 2))⁻¹) • y - y = -((((n : ℝ) + 2))⁻¹ • y) := by
+          module
+        rw [dist_eq_norm, hdecomp, norm_neg, norm_smul, Real.norm_eq_abs, abs_of_pos hb]
+      simpa only [hd, zero_mul] using hden.mul_const ‖y‖
     have hmem : ∀ n : ℕ, (1 - (((n : ℝ) + 2))⁻¹ : ℝ) • y ∈ plateauOpenCube := by
       intro n i
       have hb : (0 : ℝ) < (((n : ℝ) + 2))⁻¹ := by positivity
-      have hlt : (1 : ℝ) - (((n : ℝ) + 2))⁻¹ < 1 := sub_lt_self 1 hb
       have hcpos : (0 : ℝ) < 1 - (((n : ℝ) + 2))⁻¹ := by
         have h2 : (1 : ℝ) < (n : ℝ) + 2 := by
-          have : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
+          have h0 : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
           linarith
         exact sub_pos.mpr (inv_lt_one_of_one_lt₀ h2)
       have hcoord : ((1 - (((n : ℝ) + 2))⁻¹ : ℝ) • y) i =
@@ -90,9 +78,8 @@ def homogeneousCoordinatesOfHomogeneouslyRegularMetric
           ≤ (1 - (((n : ℝ) + 2))⁻¹) * 1 :=
             mul_le_mul_of_nonneg_left (hy i) hcpos.le
         _ = 1 - (((n : ℝ) + 2))⁻¹ := by ring
-        _ < 1 := hlt
-    have hlim := hcontAt.tendsto.comp hseqy
-    refine le_of_tendsto_of_tendsto hlim tendsto_const_nhds
+        _ < 1 := sub_lt_self 1 hb
+    exact le_of_tendsto_of_tendsto (hcontAt.tendsto.comp hseqy) tendsto_const_nhds
       (Eventually.of_forall fun n => hCl p i j _ (hmem n))
 
 theorem nonempty_homogeneousCoordinates_of_euclideanMetric :

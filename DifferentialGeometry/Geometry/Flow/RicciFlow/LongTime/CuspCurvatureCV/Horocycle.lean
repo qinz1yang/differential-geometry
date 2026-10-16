@@ -134,6 +134,16 @@ theorem slice_inner_CV (x : Torus) (u v : TangentSpace torusModel x) :
 
 end Slice
 
+section RestrictInner
+
+variable {H : FiniteVolumeHyperbolicModel.{u}} {O : TopologicalSpace.Opens H.Carrier}
+
+/-- `restrictOpen` 的 `inner` 与 ambient `inner` 定义相等（`rfl`）。 -/
+private theorem restrictOpen_inner_CV {x : O} {v w : TangentSpace (𝓡 3) x} :
+    (H.metric.restrictOpen O).inner x v w = H.metric.inner (x : H.Carrier) v w := rfl
+
+end RestrictInner
+
 section Collar
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} {τ : HyperbolicTruncation H} {j : Fin τ.count}
@@ -182,7 +192,7 @@ theorem collarSlice_inner_CV (x : Torus) (u v : TangentSpace torusModel x) :
         (mfderiv torusModel (𝓡 3) (collarSlice_CV d) x u)
         (mfderiv torusModel (𝓡 3) (collarSlice_CV d) x v) =
       (τ.cusp j).torusMetric.inner x u v := by
-  rw [SmoothRiemannianMetric.restrictOpen_inner, collarSlice_mfderiv_CV, collarSlice_mfderiv_CV]
+  rw [restrictOpen_inner_CV, collarSlice_mfderiv_CV, collarSlice_mfderiv_CV]
   exact (inner_congr_point_CV H.metric (collarSlice_val_CV d x) _ _).trans
     (slice_inner_CV τ j x u v)
 
@@ -324,7 +334,7 @@ theorem horocycle_acceleration_CV {γ : ℝ → Torus} (hγ : ContMDiff 𝓘(ℝ
           (fun s => mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => collarSlice_CV d (γ s)) s 1) t)
         (covDerivAlong (H.metric.restrictOpen d.neighborhood) (fun s => collarSlice_CV d (γ s))
           (fun s => mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => collarSlice_CV d (γ s)) s 1) t) := by
-    rw [SmoothRiemannianMetric.restrictOpen_inner, hD]
+    rw [restrictOpen_inner_CV, hD]
     exact inner_congr_point_CV H.metric hpt.symm _ _
   have e2 : H.metric.inner (τ.cuspMap j (γ t, halfZero))
       (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => τ.cuspMap j (γ s, halfZero)) t 1)
@@ -332,7 +342,7 @@ theorem horocycle_acceleration_CV {γ : ℝ → Torus} (hγ : ContMDiff 𝓘(ℝ
       (H.metric.restrictOpen d.neighborhood).inner (collarSlice_CV d (γ t))
         (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => collarSlice_CV d (γ s)) t 1)
         (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => collarSlice_CV d (γ s)) t 1) := by
-    rw [SmoothRiemannianMetric.restrictOpen_inner, ← hv]
+    rw [restrictOpen_inner_CV, ← hv]
     exact inner_congr_point_CV H.metric hpt.symm _ _
   rw [e1, e2, hsq, Real.sqrt_sq (mul_nonneg (by norm_num) (metric_inner_self_nonneg _ _ _))]
 
@@ -360,8 +370,7 @@ theorem horocycle_acceleration_restrictOpen_CV (O : TopologicalSpace.Opens H.Car
     fun s => codRestr_contMDiffAt hO (hβ s)
   have hD := covDerivAlong_velocity_restrictOpen_CV H.metric O hβO t
   have hv := mfderiv_subtype_val_comp_CV O ((hβO t).mdifferentiableAt (by simp))
-  rw [SmoothRiemannianMetric.restrictOpen_inner, SmoothRiemannianMetric.restrictOpen_inner, hD,
-    ← hv]
+  rw [restrictOpen_inner_CV, restrictOpen_inner_CV, hD, ← hv]
   exact horocycle_acceleration_CV hγ hgeo t
 
 end Main

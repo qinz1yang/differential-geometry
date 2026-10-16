@@ -164,8 +164,14 @@ theorem slimCentre_zeroFibre_smooth_type_of_comparison {Δ σs : ℝ} (hΔ1 : 1 
             Nonempty ({x // f x = z₀} ≃ₘ⟮𝓘(ℝ, P2), 𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)⟯
               (AddCircle (1 : ℝ) × AddCircle (1 : ℝ))) := by
   intro h
-  obtain ⟨Z, mZ, z, -, αs, c, -, -, -, -, -, _, -, -, -, _, -, htype⟩ := h
-  exact ⟨Z, mZ, z, αs, c, htype⟩
+  obtain ⟨Z, h₁⟩ := h
+  obtain ⟨mZ, h₂⟩ := h₁
+  obtain ⟨z, h₃⟩ := h₂
+  obtain ⟨αs, h₄⟩ := h₃.2
+  obtain ⟨c, h₅⟩ := h₄
+  obtain ⟨_, h₆⟩ := h₅.2.2.2.2.2
+  obtain ⟨_, h₇⟩ := h₆.2.2.2
+  exact ⟨Z, mZ, z, αs, c, h₇.2⟩
 
 /-- **Consumer of `eventually_simultaneous_slim_packets_with_comparison_reordered`: on ONE tail
 every slim centre's entire zero fibre is smoothly the round `S²` or the flat torus.** The smooth
@@ -248,15 +254,16 @@ theorem eventually_slim_zero_fibres_smooth_sphere_or_torus_reordered
   refine Exists.elim H fun a₂ H => ⟨a₂, H.1, fun γ hγ hγ1 => ?_⟩
   refine Exists.elim (H.2 γ hγ hγ1) fun β₀ H =>
     ⟨β₀, H.1, H.2.1, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
-  refine Exists.elim (H.2.2 βc γc hβc hβγ hγc hγc1) fun σ₀ H => ⟨σ₀, H.1, ?_⟩
-  refine Exists.elim H.2 fun Δ₀ H =>
-    ⟨Δ₀, H.1, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
+  refine Exists.elim (H.2.2 βc γc hβc hβγ hγc hγc1) fun σ₀ Hσ =>
+    Exists.elim Hσ.2 fun Δ₀ H =>
+    ⟨σ₀, Hσ.1, Δ₀, H.1, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
   have hΔ1 : 1 ≤ Δ := by
     have h100 : 100 < 100 / β₂ := (lt_div_iff₀ hβ₂).mpr (by linarith)
     linarith
-  refine Exists.elim (H.2 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ) fun τ₀ H => ⟨τ₀, H.1, ?_⟩
-  refine Exists.elim H.2 fun bc₀ H => ⟨bc₀, H.1, fun σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ1 hτ
-    hττ₀ hθ s b' s' hs hssmall hsb' hss' hb'd hs'd hb'e hs'e => ?_⟩
+  refine Exists.elim (H.2 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ) fun τ₀ Hτ =>
+    Exists.elim Hτ.2 fun bc₀ H =>
+    ⟨τ₀, Hτ.1, bc₀, H.1, fun σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ1 hτ
+      hττ₀ hθ s b' s' hs hssmall hsb' hss' hb'd hs'd hb'e hs'e => ?_⟩
   refine Exists.elim (H.2 σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs hssmall
     hsb' hss' hb'd hs'd hb'e hs'e) fun a₀ H => Exists.elim H fun b₁ H =>
     ⟨a₀, b₁, H.1, H.2.1, fun σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend => ?_⟩

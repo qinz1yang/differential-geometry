@@ -30,12 +30,11 @@ theorem mem_openEmbeddingChart_source
     (L : E ≃L[ℝ] F) (x : M) (hx : I.IsInteriorPoint x) :
     f x ∈ (openEmbeddingChart I f hf L x).source := by
   let _ : Nonempty M := ⟨x⟩
-  change f x ∈ ((hf.toOpenPartialHomeomorph f).symm.trans
-    (openEmbeddingCoordinate I L x).toOpenPartialHomeomorph).source
+  dsimp only [openEmbeddingChart]
   refine ⟨?_, ?_⟩
   · exact ⟨x, trivial, rfl⟩
-  · change (hf.toOpenPartialHomeomorph f).symm (f x) ∈
-      (openEmbeddingCoordinate I L x).source
+  · rw [Set.mem_preimage]
+    simp only [OpenPartialHomeomorph.symm_symm]
     rw [hf.toOpenPartialHomeomorph_left_inv f]
     exact ⟨(mem_interiorChart_source_iff I ∞ x).mpr hx, trivial⟩
 
@@ -50,6 +49,7 @@ theorem isLocalDiffeomorphOn_comp_openEmbeddingChart_symm
     IsLocalDiffeomorphOn 𝓘(ℝ, F) J ∞ (g ∘ (openEmbeddingChart I f hf L x).symm)
       (openEmbeddingChart I f hf L x).target := by
   let _ : Nonempty M := ⟨x⟩
+  dsimp only [openEmbeddingChart]
   intro y
   have hy : y.val ∈ (openEmbeddingCoordinate I L x).target := y.property.1
   have hd := (openEmbeddingCoordinate I L x).symm.isLocalDiffeomorphAt

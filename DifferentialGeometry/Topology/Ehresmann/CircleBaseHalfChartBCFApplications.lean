@@ -24,16 +24,20 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 theorem mvfderiv_coord_BCF (i : Fin 2) (v : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) :
     mvfderiv ((𝓡 2).prod (𝓡 1)) (fun q : E2 × Circle => q.1 i) ((0 : E2), (1 : Circle)) v =
       v.1 i := by
-  have hΨm : MDiffAt (fun x : E2 => x i) (0 : E2) :=
-    (EuclideanSpace.proj i : E2 →L[ℝ] ℝ).differentiableAt.mdifferentiableAt
-  have hc := mfderiv_comp (I := (𝓡 2).prod (𝓡 1)) (I' := 𝓡 2) (I'' := 𝓘(ℝ, ℝ))
-    ((0 : E2), (1 : Circle)) (g := fun x : E2 => x i) (f := Prod.fst) hΨm mdifferentiableAt_fst
-  change mfderiv ((𝓡 2).prod (𝓡 1)) 𝓘(ℝ, ℝ) ((fun x : E2 => x i) ∘ Prod.fst)
-    ((0 : E2), (1 : Circle)) v = _
-  rw [hc]
-  have hd : fderiv ℝ (fun x : E2 => x i) 0 = (EuclideanSpace.proj i : E2 →L[ℝ] ℝ) :=
-    (EuclideanSpace.proj i : E2 →L[ℝ] ℝ).fderiv
-  simp [mfderiv_fst, mfderiv_eq_fderiv, hd]
+  have hproj : HasMFDerivAt (𝓡 2) 𝓘(ℝ, ℝ) (fun x : E2 => x i) (0 : E2)
+      (EuclideanSpace.proj i : E2 →L[ℝ] ℝ) :=
+    (EuclideanSpace.proj i : E2 →L[ℝ] ℝ).hasFDerivAt.hasMFDerivAt
+  have hfst : HasMFDerivAt ((𝓡 2).prod (𝓡 1)) (𝓡 2) Prod.fst ((0 : E2), (1 : Circle))
+      (ContinuousLinearMap.fst ℝ (TangentSpace (𝓡 2) (0 : E2)) (TangentSpace (𝓡 1) (1 : Circle))) :=
+    hasMFDerivAt_fst ((0 : E2), (1 : Circle))
+  have hc : HasMFDerivAt ((𝓡 2).prod (𝓡 1)) 𝓘(ℝ, ℝ)
+      ((fun x : E2 => x i) ∘ Prod.fst) ((0 : E2), (1 : Circle))
+      ((EuclideanSpace.proj i : E2 →L[ℝ] ℝ).comp
+        (ContinuousLinearMap.fst ℝ (TangentSpace (𝓡 2) (0 : E2)) (TangentSpace (𝓡 1) (1 : Circle)))) :=
+    hproj.comp ((0 : E2), (1 : Circle)) hfst
+  change (mfderiv ((𝓡 2).prod (𝓡 1)) 𝓘(ℝ, ℝ)
+    ((fun x : E2 => x i) ∘ Prod.fst) ((0 : E2), (1 : Circle))) v = _
+  rw [hc.mfderiv]
   rfl
 
 theorem exists_halfChart_circleInterior_example_BCF :
@@ -49,9 +53,7 @@ theorem exists_halfChart_circleInterior_example_BCF :
   intro b
   refine ⟨((EuclideanSpace.single 0 (b ()) : E2), (0 : EuclideanSpace ℝ (Fin 1))), ?_⟩
   funext f
-  change mvfderiv ((𝓡 2).prod (𝓡 1)) (fun q : E2 × Circle => q.1 0) ((0 : E2), (1 : Circle)) _ = _
-  rw [mvfderiv_coord_BCF]
-  simp
+  exact (mvfderiv_coord_BCF 0 _).trans (by simp)
 
 theorem exists_halfChart_circleCorner_example_BCF :
     ∃ (B : Set E2) (d : HalfChart_BCF B {x : E2 | x 0 = 0 ∧ x 1 ≤ 0}), (0 : E2) ∈ d.O ∧
@@ -66,7 +68,6 @@ theorem exists_halfChart_circleCorner_example_BCF :
   intro b
   refine ⟨((WithLp.toLp 2 b : E2), (0 : EuclideanSpace ℝ (Fin 1))), ?_⟩
   funext i
-  change mvfderiv ((𝓡 2).prod (𝓡 1)) (fun q : E2 × Circle => q.1 i) ((0 : E2), (1 : Circle)) _ = _
-  rw [mvfderiv_coord_BCF]
+  exact mvfderiv_coord_BCF i _
 
 end DifferentialGeometry.Topology

@@ -15,27 +15,15 @@ theorem timeDependentFlow_apply_eq_of_isIntegralCurveOn (V : ℝ × E → E)
     (hV : ContDiff ℝ ∞ V) (hs : HasCompactSupport V) {γ : ℝ → E} {s t : ℝ} (hst : s ≤ t)
     (hγ : IsIntegralCurveOn γ (fun u x => V (u, x)) (Set.Icc s t)) :
     timeDependentFlow V hV hs s t (γ s) = γ t := by
-  obtain ⟨K, hK⟩ := ContDiff.lipschitzWith_of_hasCompactSupport hs hV (by simp)
-  have hslice (u : ℝ) : LipschitzWith K (fun x : E => V (u, x)) := by
-    refine LipschitzWith.of_dist_le_mul (fun x y => ?_)
-    simpa only [Prod.dist_eq, dist_self, max_eq_right dist_nonneg] using
-      hK.dist_le_mul (u, x) (u, y)
-  have hflow := isIntegralCurve_timeDependentFlow V hV hs s (γ s)
-  have hleft : ContinuousOn (fun u => timeDependentFlow V hV hs s u (γ s)) (Set.Icc s t) :=
-    (continuous_iff_continuousAt.mpr (fun u => (hflow u).continuousAt)).continuousOn
-  have hmem (u : ℝ) (hu : u ∈ Set.Ico s t) : Set.Icc s t ∈ 𝓝[Set.Ici u] u := by
-    rw [mem_nhdsWithin_iff_exists_mem_nhds_inter]
-    refine ⟨Set.Iio t, isOpen_Iio.mem_nhds hu.2, ?_⟩
-    rintro v ⟨hv1, hv2⟩
-    exact ⟨le_trans hu.1 hv2, hv1.le⟩
   have hright : ∀ u ∈ Set.Ico s t, HasDerivWithinAt γ (V (u, γ u)) (Set.Ici u) u := by
     intro u hu
-    exact (hγ u ⟨hu.1, hu.2.le⟩).mono_of_mem_nhdsWithin (hmem u hu)
-  have heq : EqOn (fun u => timeDependentFlow V hV hs s u (γ s)) γ (Set.Icc s t) :=
-    ODE_solution_unique (v := fun u x => V (u, x)) (K := K)
-      (fun u => hslice u) hleft
-      (fun u _ => (hflow u).hasDerivWithinAt) hγ.continuousOn hright
-      (by simp only [timeDependentFlow_refl, Diffeomorph.coe_refl, id_eq])
+    have hmem : Set.Icc s t ∈ 𝓝[Set.Ici u] u := by
+      rw [mem_nhdsWithin_iff_exists_mem_nhds_inter]
+      refine ⟨Set.Iio t, isOpen_Iio.mem_nhds hu.2, ?_⟩
+      rintro v ⟨hv1, hv2⟩
+      exact ⟨le_trans hu.1 hv2, hv1.le⟩
+    exact (hγ u ⟨hu.1, hu.2.le⟩).mono_of_mem_nhdsWithin hmem
+  have heq := timeDependentFlow_eqOn_Icc (a := s) (b := t) V hV hs hγ.continuousOn hright
   exact heq (x := t) ⟨hst, le_rfl⟩
 
 theorem exists_isCompact_isotopy_eqOn_linearPath
@@ -75,15 +63,15 @@ theorem exists_isCompact_isotopy_eqOn_linearPath
   have hsupp : HasCompactSupport V :=
     (η.hasCompactSupport.prod χ.hasCompactSupport).of_isClosed_subset
       (isClosed_tsupport V) hVsub
+  have hproj : ContDiff ℝ ∞ (fun p : ℝ × E => ((0 : ℝ), (p.1, p.2))) :=
+    contDiff_const.prodMk (contDiff_fst.prodMk contDiff_snd)
   refine ⟨fun t => timeDependentFlow V hV hsupp 0 t, Prod.snd '' tsupport V,
     timeDependentFlow_refl V hV hsupp 0, ?_, ?_, hsupp.image continuous_snd,
     fun t x hx =>
       ⟨(timeDependentFlow_eqOn_compl_image_tsupport V hV hsupp 0 t).1 (x := x) hx,
         (timeDependentFlow_eqOn_compl_image_tsupport V hV hsupp 0 t).2 (x := x) hx⟩, ?_⟩
-  · exact (contDiff_timeDependentFlow V hV hsupp).comp
-      (contDiff_const.prodMk (contDiff_fst.prodMk contDiff_snd))
-  · exact (contDiff_timeDependentFlow_symm V hV hsupp).comp
-      (contDiff_const.prodMk (contDiff_fst.prodMk contDiff_snd))
+  · exact (contDiff_timeDependentFlow V hV hsupp).comp hproj
+  · exact (contDiff_timeDependentFlow_symm V hV hsupp).comp hproj
   · intro x hx
     have hγ : IsIntegralCurveOn (fun t => L t x) (fun u y => V (u, y)) (Set.Icc 0 1) := by
       intro u hu

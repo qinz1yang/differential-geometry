@@ -45,13 +45,23 @@ theorem EdgeComponentModels.exists_slabPolarEndDisk_GRIM {P : EdgeBundle W}
             P.level + (‖(w : EuclideanSpace ℝ (Fin 2))‖ - 1)) ∧
         ∀ w : ClosedCell 2, P.height (edgeSlabIncl_GRIM P V hV (D w)) = P.level →
           ‖(w : EuclideanSpace ℝ (Fin 2))‖ = 1 := by
-  obtain ⟨V, φ, ε, hV, -, hrange, hφ, hφβ, hφinj, hφs, -, -⟩ :=
-    M.exists_intervalBase_twoSidedCoordinate_GRIM i
+  obtain ⟨V, φ, ε, h⟩ := M.exists_intervalBase_twoSidedCoordinate_GRIM i
+  have hV := h.1
+  have hrange := h.2.2.1
+  have hφ := h.2.2.2.1
+  have hφβ := h.2.2.2.2.1
+  have hφinj := h.2.2.2.2.2.1
+  have hφs := h.2.2.2.2.2.2.1
   refine ⟨V, hV, φ, hφβ, ?_⟩
   intro _
-  obtain ⟨δ, hδ0, -, D, hD, hDinj, hDimm, -, -, hpol, hrim, -⟩ :=
+  obtain ⟨δ, hδ0, -, D, h₂⟩ :=
     edgeSlab_polarEndDisk_GRIM M i hV hφ hφs hφinj hφβ hrange one_pos (by norm_num : (0 : ℝ) < 1 / 2)
       (by norm_num)
+  have hD := h₂.1
+  have hDinj := h₂.2.1
+  have hDimm := h₂.2.2.1
+  have hpol := h₂.2.2.2.2.2.1
+  have hrim := h₂.2.2.2.2.2.2.1
   refine ⟨δ, hδ0, D, hD, hDinj, hDimm, fun w hw => ?_, hrim⟩
   rw [hpol w hw, one_mul]
 

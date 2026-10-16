@@ -37,6 +37,26 @@ universe u
 open Perelman.CanonicalNeighborhood.FiniteHorn
 open ObservedHistory
 
+-- Local instance helpers (optimization only): `metricScalarAt` / `riemannianEDistOf` demand both
+-- `IsManifold ThreeModel ∞` and `IsManifold ThreeModel 1` for `((Kh k).stage j).Carrier` (and for the
+-- `stageAt` / `castSucc` / `succ` instances of that carrier). Without a syntactic match the level-1
+-- search routes through `IsManifold.of_le` with an unresolved source level and explores every
+-- `IsManifold` instance in the environment (~1-3s per occurrence). These are scoped local instances:
+-- no declaration, statement, attribute, priority, computational body or exported API changes.
+private local instance stageSmoothInf_P6HS (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
+    IsManifold ThreeModel ∞ (H.stage k).Carrier := inferInstance
+
+private local instance stageSmoothOne_P6HS (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
+    IsManifold ThreeModel 1 (H.stage k).Carrier := IsManifold.of_le (n := ∞) (by decide)
+
+-- A level-1 instance keyed on the carrier *type* (not on a syntactic carrier shape): the
+-- discrimination-tree lookup then matches every `IsManifold ThreeModel 1 _` goal in this file,
+-- including goals whose carrier keeps the `stageAt` head symbol, so level-1 synthesis stops
+-- exploring the environment through `IsManifold.of_le` with an unresolved source level.
+private local instance stageSmoothOneOfInf_P6HS {M : Type u} [TopologicalSpace M]
+    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] : IsManifold ThreeModel 1 M :=
+  IsManifold.of_le (n := ∞) (by decide)
+
 /-! ## point-anchor 数值件（HARNACK `P6HbcadCGuardedP6HK` 的 `pa_*` / `budget_*` 逐字副本，改后缀） -/
 
 theorem pa_q_ge_P6HS {Cg Rn X : ℝ} (hCg : 0 < Cg) (_hRn : 0 < Rn) :

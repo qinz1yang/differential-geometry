@@ -42,7 +42,7 @@ theorem exists_diffeomorph_image_boundaryMorsePerturbation_sublevels_in_chart
     apply Set.image_preimage_eq_of_subset
     intro z hz
     exact ⟨⟨z, hKV hz⟩, rfl⟩
-  have hK' : IsCompact K' := Subtype.isCompact_iff.mpr (by rw [himK]; exact hK)
+  have hK' : IsCompact K' := Subtype.isCompact_iff.mpr (himK.symm ▸ hK)
   obtain ⟨Ξ, hΞ, hΞi, hΞU, hΞc, hΞci, hΞid, hΞK⟩ :=
     Diffeomorph.exists_extension_conjugate_of_isCompact
       (L := 𝓘(ℝ, ℝ)) c (fun _ : ℝ => ψ)
@@ -68,32 +68,35 @@ theorem exists_diffeomorph_image_boundaryMorsePerturbation_sublevels_in_chart
     apply Set.Subset.antisymm
     · rintro _ ⟨_, ⟨x, hx, rfl⟩, rfl⟩
       let y : U := ⟨Φ x, hΦmem x⟩
-      have hxy : ψ (c x : Fin (n + 1) → ℝ) = (c y : Fin (n + 1) → ℝ) :=
-        (hconj x y).mp rfl
       have hxS : (c x : Fin (n + 1) → ℝ) ∈ S := hx
-      have hmem := Set.mem_image_of_mem ψ hxS
-      rw [hst, hxy] at hmem
+      have hmem : (c y : Fin (n + 1) → ℝ) ∈ T := by
+        rw [← hst]
+        exact (hconj x y).mp rfl ▸ Set.mem_image_of_mem ψ hxS
       exact ⟨y, hmem, rfl⟩
     · rintro _ ⟨y, hy, rfl⟩
       let x : U := ⟨Φ.symm y, hΦimem y⟩
-      have hxy : ψ (c x : Fin (n + 1) → ℝ) = (c y : Fin (n + 1) → ℝ) :=
-        (hconj x y).mp (Φ.apply_symm_apply y)
       change (c y : Fin (n + 1) → ℝ) ∈ T at hy
       obtain ⟨z, hz, hzy⟩ := hst.symm ▸ hy
-      have hzx : z = (c x : Fin (n + 1) → ℝ) := ψ.injective (hzy.trans hxy.symm)
-      rw [hzx] at hz
-      exact ⟨x, ⟨x, hz, rfl⟩, Φ.apply_symm_apply y⟩
+      have hzx : z = (c x : Fin (n + 1) → ℝ) :=
+        ψ.injective (hzy.trans ((hconj x y).mp (Φ.apply_symm_apply y)).symm)
+      have hxS : (c x : Fin (n + 1) → ℝ) ∈ S := hzx ▸ hz
+      exact ⟨x, ⟨x, hxS, rfl⟩, Φ.apply_symm_apply y⟩
   have hpreserve (P : (Fin (n + 1) → ℝ) → Prop) (hp : ∀ z, P z ↔ P (ψ z)) :
       ψ '' {z | P z} = {z | P z} := by
     apply Set.Subset.antisymm
     · rintro _ ⟨z, hz, rfl⟩
       exact (hp z).mp hz
     · intro z hz
-      exact ⟨ψ.symm z, (hp (ψ.symm z)).mpr (by simpa using hz), ψ.apply_symm_apply z⟩
-  refine ⟨Φ, hΦU, htransport _ _ (hpreserve (fun z => z 0 = 0) (fun z => (hnormal z).1)),
-    htransport _ _ (hpreserve (fun z => 0 ≤ z 0) (fun z => (hnormal z).2)), ?_,
-    fun r hr => htransport _ _ (himages r hr),
-    (fun y : V => (c.symm y : M)) '' K', hΞK.1, ?_, (hΞK.2 0).1, (hΞK.2 0).2⟩
+      exact ⟨ψ.symm z, (hp (ψ.symm z)).mpr (by rw [ψ.apply_symm_apply]; exact hz), ψ.apply_symm_apply z⟩
+  have h0 := htransport (fun z => z 0 = 0) (fun z => z 0 = 0)
+    (hpreserve (fun z => z 0 = 0) (fun z => (hnormal z).1))
+  have h1 := htransport (fun z => 0 ≤ z 0) (fun z => 0 ≤ z 0)
+    (hpreserve (fun z => 0 ≤ z 0) (fun z => (hnormal z).2))
+  have hlev (r : ℝ) (hr : r ∈ ({lower, upper} : Set ℝ)) :=
+    htransport (fun z : Fin (n + 1) → ℝ => 0 ≤ z 0 ∧ ((∑ i : Fin n, d i * z i.succ ^ 2) + z 0) ≤ r)
+      (fun z : Fin (n + 1) → ℝ => 0 ≤ z 0 ∧ boundaryMorsePerturbation d b a z ≤ r) (himages r hr)
+  refine ⟨Φ, hΦU, h0, h1, ?_, hlev, (fun y : V => (c.symm y : M)) '' K', hΞK.1, ?_,
+    (hΞK.2 0).1, (hΞK.2 0).2⟩
   · intro x hx
     constructor
     · exact (hconj x x).mpr (houter (c x) hx).1
@@ -151,8 +154,8 @@ theorem exists_diffeomorph_image_sublevels_of_boundaryMorseChart
       exact ⟨⟨x, hx.1⟩, (hD ⟨x, hx.1⟩).mp hx.2, rfl⟩
     · rintro ⟨y, hy, rfl⟩
       exact ⟨y.property, (hD y).mpr hy⟩
-  refine ⟨Φ, hglue D D (by simpa only [hdomain] using hside) rfl, ?_,
-    K, hK, hKU, hfix, hfixi⟩
+  have hDfix : Φ '' D = D := hglue D D (by simpa only [hdomain] using hside) rfl
+  refine ⟨Φ, hDfix, ?_, K, hK, hKU, hfix, hfixi⟩
   intro r hr
   apply hglue
   · have hsource : (U : Set M) ∩ {x | x ∈ D ∧ f x ≤ r} =
@@ -210,7 +213,7 @@ theorem exists_boundaryMorsePerturbation_sublevel_diffeomorph_in_chart
   have hchart0 (x : U) (hx : (x : M) ∈ D) :
       f x - v = (∑ i : Fin n, d i * (c x).val i.succ ^ 2) + (c x).val 0 := by
     rw [hchart x hx]
-    ring
+    exact add_sub_cancel_left _ _
   obtain ⟨δ, hδ, htransport⟩ := exists_diffeomorph_image_sublevels_of_boundaryMorseChart
     c d hd b D hD (fun x => f x - v) hchart0
     (sub_neg.mpr hlower) (sub_pos.mpr hupper)
@@ -221,7 +224,7 @@ theorem exists_boundaryMorsePerturbation_sublevel_diffeomorph_in_chart
   have hgchart0 (x : U) (hx : (x : M) ∈ D) :
       g x - v = boundaryMorsePerturbation d b a (c x) := by
     rw [hgchart x hx]
-    ring
+    exact add_sub_cancel_left _ _
   have hgout0 : Set.EqOn (fun x => g x - v) (fun x => f x - v) ((U : Set M)ᶜ ∩ D) := by
     intro x hx
     change g x - v = f x - v

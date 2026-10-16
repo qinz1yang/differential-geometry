@@ -25,7 +25,16 @@ theorem IsTube.inter_image_pairs_eq (ht : IsTube K N C D Dbd h N')
   rw [← hI]
   ext x
   simp only [mem_inter_iff, mem_union]
-  tauto
+  constructor
+  · rintro ⟨h1, h2⟩
+    rcases h1 with ha | hb
+    · rcases h2 with hb' | hc
+      · exact Or.inl hb'
+      · exact Or.inr ⟨ha, hc⟩
+    · exact Or.inl hb
+  · rintro (hb | hca)
+    · exact ⟨Or.inr hb, Or.inl hb⟩
+    · exact ⟨Or.inl hca.1, Or.inr hca.2⟩
 
 theorem IsTube.mem_interior_inter_image_pairs (ht : IsTube K N C D Dbd h N')
     {v : E3} (hv : v ∈ K.vertices) (u w : E3) :

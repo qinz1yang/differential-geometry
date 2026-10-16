@@ -49,17 +49,17 @@ theorem ricciSharp_roundCylinder_normalized_axis_bound
   let gS := scaleMetric 2 (by norm_num) (roundMetric (E := E) (n := 2))
   let gRef := roundCylinderMetric (E := E) (n := 2)
   let v : TangentSpace IC x := cylinderAxis x
-  have hv : gRef.inner x v v = 1 := cylinderMetric_axis_unit gS x
+  have haxis (z : TangentSpace IC x) : gRef.inner x v z = z.2 := by
+    change (cylinderMetric gS).inner x (cylinderAxis x) z = z.2
+    rw [cylinderMetric_inner]
+    change gS.inner x.1 0 z.1 + (1 : ℝ) * z.2 = z.2
+    rw [map_zero]
+    change (0 : ℝ) + 1 * z.2 = z.2
+    rw [zero_add, one_mul]
+  have hv := haxis v
   have hmodel (z : TangentSpace IC x) :
       ricciSharp gRef x z = (1 / 2 : ℝ) • (z - (gRef.inner x v z) • v) := by
-    have haxis : gRef.inner x v z = z.2 := by
-      change (cylinderMetric gS).inner x (cylinderAxis x) z = z.2
-      rw [cylinderMetric_inner]
-      change gS.inner x.1 0 z.1 + (1 : ℝ) * z.2 = z.2
-      rw [map_zero]
-      change (0 : ℝ) + 1 * z.2 = z.2
-      rw [zero_add, one_mul]
-    rw [haxis]
+    rw [haxis z]
     refine (ricciSharp_roundCylinder (E := E) (n := 2) x z).trans ?_
     exact roundCylinder_axis_model_algebra z
   have hreference (z : TangentSpace IC x) :

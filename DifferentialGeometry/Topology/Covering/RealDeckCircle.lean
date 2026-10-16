@@ -21,11 +21,13 @@ private theorem real_isometry_translation_or_reflection (f : ℝ ≃ᵢ ℝ) :
   have hnorm : |L 1| = 1 := by
     rw [← Real.norm_eq_abs]
     exact (L.norm_map (1 : ℝ)).trans (norm_one)
-  rcases abs_eq (by norm_num : (0 : ℝ) ≤ 1) |>.mp hnorm with hpos | hneg
+  rcases abs_eq (zero_le_one : (0 : ℝ) ≤ 1) |>.mp hnorm with hpos | hneg
   · left; intro x; have heq := hL x; rw [hpos, mul_one] at heq
-    change f x - f 0 = x at heq; linarith
+    change f x - f 0 = x at heq
+    exact sub_eq_iff_eq_add.mp heq
   · right; intro x; have heq := hL x; rw [hneg, mul_neg_one] at heq
-    change f x - f 0 = -x at heq; linarith
+    change f x - f 0 = -x at heq
+    exact sub_eq_iff_eq_add.mp heq
 
 theorem coveringDeckGroup_translation_law
     {X : Type*} [TopologicalSpace X] {p : ℝ → X} (hp : IsCoveringMap p)
@@ -36,7 +38,10 @@ theorem coveringDeckGroup_translation_law
   rcases real_isometry_translation_or_reflection e with hpos | hneg
   · exact hpos
   · have hfix : gamma • (e 0 / 2) = e 0 / 2 := by
-      change e (e 0 / 2) = e 0 / 2; rw [hneg]; ring
+      change e (e 0 / 2) = e 0 / 2
+      rw [hneg]
+      exact (neg_add_eq_sub (e 0 / 2) (e 0)).trans
+        (sub_eq_iff_eq_add.mpr (add_halves (e 0)).symm)
     have hidentity := coveringDeckGroup_eq_one_of_apply_eq hp gamma (e 0 / 2) hfix
     subst gamma; simp
 
@@ -55,7 +60,8 @@ theorem coveringDeckGroup_zero_hom
         rw [show Additive.toMul (a + b) = Additive.toMul a * Additive.toMul b by rfl]
         rw [mul_smul, coveringDeckGroup_translation_law hp (Additive.toMul a) (hIso _)]
         rw [coveringDeckGroup_translation_law hp (Additive.toMul b) (hIso _)]
-        ring }
+        simpa only [zero_add] using
+          add_comm ((Additive.toMul b) • (0 : ℝ)) ((Additive.toMul a) • (0 : ℝ)) }
   refine ⟨τ, ?_⟩
   intro gamma x
   exact coveringDeckGroup_translation_law hp gamma (hIso gamma) x
@@ -81,10 +87,10 @@ theorem coveringDeckGroup_translation_range_cyclic
     have hmem : gamma' • (0 : ℝ) ∈ U := by
       rw [hzero]
       exact hδU (by simpa [Real.dist_eq, abs_of_pos hy.1] using hy.2)
-    have hinter : ((gamma' • ·) '' U ∩ U).Nonempty :=
+    have hg : gamma' = 1 := hUdisc gamma'
       ⟨gamma' • (0 : ℝ), ⟨0, hU0, rfl⟩, hmem⟩
-    have hg : gamma' = 1 := hUdisc gamma' hinter
-    have hg0 : gamma = 0 := by exact_mod_cast hg
+    have hg0 : gamma = 0 := by
+      exact hg
     subst hg0
     simpa using hy.1
   obtain ⟨c, hclosure⟩ := AddSubgroup.cyclic_of_isolated_zero hδ hdisj
@@ -133,12 +139,12 @@ theorem real_cover_fiber_eq_iff_translation_range
     refine ⟨Additive.ofMul gamma, ?_⟩
     change gamma • y = x at hgam
     rw [hτ] at hgam
-    linarith
+    exact eq_sub_of_add_eq (by rw [add_comm]; exact hgam)
   · rintro ⟨a, ha⟩
     have hgam : (Additive.toMul a) • y = x := by
       rw [hτ]
       change y + τ a = x
-      linarith
+      rw [ha, add_comm, sub_add_cancel]
     rw [← hgam]
     exact coveringDeckGroup_map _ _
 

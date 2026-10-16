@@ -32,18 +32,14 @@ theorem exists_embedding_heightSingularPoints_with_levelPolygons_le
   refine ⟨e, hea, hene, ?_⟩
   intro q hqa
   have hqold := hsub
-    ⟨q.property, by simpa only [mem_singleton_iff] using hqa⟩
-  have hlinear : ℓ.toLinearMap ≠ 0 := by
-    intro hz
-    apply hℓ
-    ext x
-    exact congrArg (fun g : E →ₗ[ℝ] ℝ => g x) hz
+    ⟨q.property, fun h => hqa (mem_singleton_iff.mp h)⟩
+  have hlinear : ℓ.toLinearMap ≠ 0 := fun hz =>
+    hℓ (ContinuousLinearMap.ext fun x => congrArg (fun g : E →ₗ[ℝ] ℝ => g x) hz)
   have hqvertex := heightSingularPoints_subset_vertices K
     hK.isCombinatorialManifold.isCombinatorialManifoldWithBoundary
     hdimE ℓ.toLinearMap hlinear hinj hqold.1
-  have hqp : (q : E) ≠ p := by
-    simpa only [mem_singleton_iff] using hqold.2
-  have hle := hpoints q ⟨hqvertex, hqp⟩
-  simpa only [hene q hqa] using hle
+  have hqp : (q : E) ≠ p := fun h => hqold.2 (mem_singleton_iff.mpr h)
+  exact le_of_le_of_eq (hpoints q ⟨hqvertex, hqp⟩)
+    (congrArg (fun x : E => (levelPolygons K.space ℓ (ℓ x)).encard) (hene q hqa)).symm
 
 end DifferentialGeometry.Topology.PiecewiseLinear

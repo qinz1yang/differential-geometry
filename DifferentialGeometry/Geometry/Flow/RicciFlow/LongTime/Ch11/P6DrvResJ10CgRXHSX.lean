@@ -416,9 +416,12 @@ theorem drvResE_Cg_of_RX_HSX
   have hyG : ∀ n, HEq (y n) (yG n) := fun n => (cast_heq _ _).symm
   let Hs : ℕ → ObservedHistory.{u} := fun n =>
     ((K n).eventPrefix (j n) (σ n) (hjt n) (htj n)).toHistory
+  let hEnd := fun n => (K n).prefixAt_time_last (j n).castSucc
+  let hInit := fun n => (K n).event_initial (j n)
+  let tR := fun n => (σ n : ℝ)
   let ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon := fun n =>
-    ((K n).prefixAt (j n).castSucc).extendAtTime ((K n).prefixAt_time_last _)
-      ((K n).toHistory.event (j n)).incoming ((K n).event_initial (j n)) (hjt n) (htj n)
+    ((K n).prefixAt (j n).castSucc).extendAtTime (hEnd n)
+      ((K n).toHistory.event (j n)).incoming (hInit n) (hjt n) (htj n)
   have hσ' : ∀ n, (ts n : ℝ) = σ n := fun _ => rfl
   have hidx : ∀ n, Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ (j n).castSucc.isLt))
       ((Hs n).activeStage (ts n)) = (K n).toHistory.activeStage (σ n) := fun n =>
@@ -438,7 +441,7 @@ theorem drvResE_Cg_of_RX_HSX
   have hscalE := ObservedHistory.scal_of_extendAt_P6D2
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
-    (y := yG) (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj
+    (y := yG) hEnd hInit hjt htj
     Hs ts ys (fun n => ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n)) rfl
     HEq.rfl hys (fun _ => rfl)
   have hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) :=
@@ -447,7 +450,7 @@ theorem drvResE_Cg_of_RX_HSX
   have hRlim : Tendsto R atTop atTop :=
     tendsto_atTop_mono hRr (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
   have hsepT_b := ObservedHistory.hsepT_eventPrefix_of_drvSep_HSX hr_e
-    K j (fun n => (σ n : ℝ)) hjt htj σ R (hRlim.eventually_ge_atTop 1) ts hσ' recK hsep
+    K j tR hjt htj σ R (hRlim.eventually_ge_atTop 1) ts hσ' recK hsep
   obtain ⟨Cst, hsurv, hext⟩ := ObservedHistory.drvSlots_K_of_J10_sepT_HSX
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
@@ -469,9 +472,9 @@ theorem drvResE_Cg_of_RX_HSX
     (hDmX := hDmX_e) (haccX := hacc) (hmX := fun n => (Nat.le_add_left 2 n).trans (hord n))
     (hsepT := hsepT_b)
     (hfinX := hfinX_e)
-    (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj
+    hEnd hInit hjt htj
     Hs ts ys R rfl HEq.rfl hys hRn hRpos hRlim
-    K j (fun n => (σ n : ℝ)) hjt htj hHs' σ y hσ' hysK
+    K j tR hjt htj hHs' σ y hσ' hysK
   exact ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, hrest⟩
 
 /-- **`DrvResE_DT_Cg_RX_HSX → DrvResE_DT_Cg_DC`（PROVED，证明同 DW / DT 线逐字）**。 -/
@@ -497,9 +500,12 @@ theorem drvResE_DT_Cg_of_RX_HSX
   have hyG : ∀ n, HEq (y n) (yG n) := fun n => (cast_heq _ _).symm
   let Hs : ℕ → ObservedHistory.{u} := fun n =>
     ((K n).eventPrefix (j n) (σ n) (hjt n) (htj n)).toHistory
+  let hEnd := fun n => (K n).prefixAt_time_last (j n).castSucc
+  let hInit := fun n => (K n).event_initial (j n)
+  let tR := fun n => (σ n : ℝ)
   let ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon := fun n =>
-    ((K n).prefixAt (j n).castSucc).extendAtTime ((K n).prefixAt_time_last _)
-      ((K n).toHistory.event (j n)).incoming ((K n).event_initial (j n)) (hjt n) (htj n)
+    ((K n).prefixAt (j n).castSucc).extendAtTime (hEnd n)
+      ((K n).toHistory.event (j n)).incoming (hInit n) (hjt n) (htj n)
   have hσ' : ∀ n, (ts n : ℝ) = σ n := fun _ => rfl
   have hidx : ∀ n, Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ (j n).castSucc.isLt))
       ((Hs n).activeStage (ts n)) = (K n).toHistory.activeStage (σ n) := fun n =>
@@ -519,7 +525,7 @@ theorem drvResE_DT_Cg_of_RX_HSX
   have hscalE := ObservedHistory.scal_of_extendAt_P6D2
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
-    (y := yG) (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj
+    (y := yG) hEnd hInit hjt htj
     Hs ts ys (fun n => ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n)) rfl
     HEq.rfl hys (fun _ => rfl)
   have hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) :=
@@ -528,7 +534,7 @@ theorem drvResE_DT_Cg_of_RX_HSX
   have hRlim : Tendsto R atTop atTop :=
     tendsto_atTop_mono hRr (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
   have hsepT_b := ObservedHistory.hsepT_eventPrefix_of_drvSep_HSX hr_e
-    K j (fun n => (σ n : ℝ)) hjt htj σ R (hRlim.eventually_ge_atTop 1) ts hσ' recK hsep
+    K j tR hjt htj σ R (hRlim.eventually_ge_atTop 1) ts hσ' recK hsep
   obtain ⟨Cst, hsurv, hext⟩ := ObservedHistory.drvSlots_K_of_J10_sepT_HSX
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
@@ -550,9 +556,9 @@ theorem drvResE_DT_Cg_of_RX_HSX
     (hDmX := hDmX_e) (haccX := hacc) (hmX := fun n => (Nat.le_add_left 2 n).trans (hord n))
     (hsepT := hsepT_b)
     (hfinX := hfinX_e)
-    (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj
+    hEnd hInit hjt htj
     Hs ts ys R rfl HEq.rfl hys hRn hRpos hRlim
-    K j (fun n => (σ n : ℝ)) hjt htj hHs' σ y hσ' hysK
+    K j tR hjt htj hHs' σ y hσ' hysK
   exact ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, hrest⟩
 
 theorem hDrvJ_of_drvRes_Cg_DC_RX_HSX {Cg : ℝ} (hCg : 4 ≤ Cg)
@@ -648,7 +654,9 @@ theorem hDrvJ_of_drvRes_Cg_DC_RX_HSX {Cg : ℝ} (hCg : 4 ≤ Cg)
           (∀ n : ℕ, n + 2 ≤ (qK n).modelOrder) ∧
           ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T :=
-  hDrvJ_of_drvRes_Cg_DC hCg hε hεX hεN hεle hC2 hanti hder hfresh records hfine
+  hDrvJ_of_drvRes_Cg_DC (Cg := Cg) (P := P) (g := g) (F := F) (q := q) (ε := ε) (C1 := C1)
+    (C2 := C2) (Ctime := Ctime) (εb := εb) (C1b := C1b) (C2b := C2b) (Ctimeb := Ctimeb)
+    (T₀ := T₀) (Qt := Qt) hCg hε hεX hεN hεle hC2 hanti hder hfresh records hfine
     (drvResE_Cg_of_RX_HSX hres)
 theorem hDext_of_drvRes_Cg_DC_RX_HSX {Cg : ℝ} (hCg : 4 ≤ Cg)
     {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -730,7 +738,9 @@ theorem hDext_of_drvRes_Cg_DC_RX_HSX {Cg : ℝ} (hCg : 4 ≤ Cg)
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
         (∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → DepthExtendable Kh σ y R (φ ∘ ψ) T) :=
-  hDext_of_drvRes_Cg_DC hCg hε hεX hεN hεle hC2 hanti hder hfresh records hfine
+  hDext_of_drvRes_Cg_DC (Cg := Cg) (P := P) (g := g) (F := F) (q := q) (ε := ε) (C1 := C1)
+    (C2 := C2) (Ctime := Ctime) (εb := εb) (C1b := C1b) (C2b := C2b) (Ctimeb := Ctimeb)
+    (T₀ := T₀) (Qt := Qt) hCg hε hεX hεN hεle hC2 hanti hder hfresh records hfine
     (drvResE_Cg_of_RX_HSX hres)
 theorem hDrvJ_of_drvRes_DT_Cg_DC_RX_HSX {Cg : ℝ} (hCg : 4 ≤ Cg)
     {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -825,7 +835,9 @@ theorem hDrvJ_of_drvRes_DT_Cg_DC_RX_HSX {Cg : ℝ} (hCg : 4 ≤ Cg)
           (∀ n : ℕ, n + 2 ≤ (qK n).modelOrder) ∧
           ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T :=
-  hDrvJ_of_drvRes_DT_Cg_DC hCg hε hεX hεN hεle hC2 hanti hder hfresh records hfine
+  hDrvJ_of_drvRes_DT_Cg_DC (Cg := Cg) (P := P) (g := g) (F := F) (q := q) (ε := ε) (C1 := C1)
+    (C2 := C2) (Ctime := Ctime) (εb := εb) (C1b := C1b) (C2b := C2b) (Ctimeb := Ctimeb)
+    (T₀ := T₀) (Qt := Qt) hCg hε hεX hεN hεle hC2 hanti hder hfresh records hfine
     (drvResE_DT_Cg_of_RX_HSX hres)
 theorem hDext_of_drvRes_DT_Cg_DC_RX_HSX {Cg : ℝ} (hCg : 4 ≤ Cg)
     {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -907,6 +919,8 @@ theorem hDext_of_drvRes_DT_Cg_DC_RX_HSX {Cg : ℝ} (hCg : 4 ≤ Cg)
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
         (∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → DepthExtendable Kh σ y R (φ ∘ ψ) T) :=
-  hDext_of_drvRes_DT_Cg_DC hCg hε hεX hεN hεle hC2 hanti hder hfresh records hfine
+  hDext_of_drvRes_DT_Cg_DC (Cg := Cg) (P := P) (g := g) (F := F) (q := q) (ε := ε) (C1 := C1)
+    (C2 := C2) (Ctime := Ctime) (εb := εb) (C1b := C1b) (C2b := C2b) (Ctimeb := Ctimeb)
+    (T₀ := T₀) (Qt := Qt) hCg hε hεX hεN hεle hC2 hanti hder hfresh records hfine
     (drvResE_DT_Cg_of_RX_HSX hres)
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

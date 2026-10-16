@@ -46,9 +46,8 @@ theorem diskLocalTension_const (g : SmoothRiemannianMetric I Q) (q : Q) (z : ℂ
         (fun t : ℝ => mfderiv 𝓘(ℝ, ℂ) I (fun _ : ℂ => q) (z + t • v) v) 0 = 0 := by
     have hfield : (fun t : ℝ =>
         (mfderiv 𝓘(ℝ, ℂ) I (fun _ : ℂ => q) (z + t • v) v : TangentSpace I q)) =
-        fun _ : ℝ => (0 : TangentSpace I q) := by
-      funext t
-      exact congrArg (fun L : ℂ →L[ℝ] TangentSpace I q => L v) mfderiv_const
+        fun _ : ℝ => (0 : TangentSpace I q) :=
+      funext fun t => congrArg (fun L : ℂ →L[ℝ] TangentSpace I q => L v) mfderiv_const
     rw [hfield]
     exact covDerivAlong_zero g (fun _ : ℝ => q) 0
   change _ + _ = (0 : TangentSpace I q)
@@ -62,28 +61,28 @@ theorem interiorSmoothDiskConst_isHarmonic (g : SmoothRiemannianMetric I Q) (q :
     filter_upwards [F.isOpen_domain.mem_nhds F.mem_domain,
       Metric.isOpen_ball.mem_nhds hz] with w hwd hwb
     rw [F.agrees ⟨hwd, Metric.ball_subset_closedBall hwb⟩]
-    simpa using congrFun (interiorSmoothDiskConst_diskExtension (I := I) (Q := Q) q) w
+    exact congrFun (interiorSmoothDiskConst_diskExtension (I := I) (Q := Q) q) w
   exact (diskLocalTension_congr_germ g F.map (fun _ : ℂ => q) (z : ℂ) hgerm).trans
     (diskLocalTension_const (I := I) (Q := Q) g q (z : ℂ))
 
 omit [FiniteDimensional ℝ E] in
 theorem diskJacobian_const (g : SmoothRiemannianMetric I Q) (q : Q) (z : ℂ) :
     diskJacobian g (fun _ : Disk => q) z = 0 := by
-  have hconst : diskExtension (fun _ : Disk => q) = fun _ : ℂ => q := by
-    funext w
-    rw [diskExtension]
-    split_ifs <;> rfl
+  have hconst : diskExtension (fun _ : Disk => q) = fun _ : ℂ => q :=
+    funext fun w => by
+      rw [diskExtension]
+      split_ifs <;> rfl
   rw [diskJacobian, hconst, parametricJacobian]
   split_ifs with h
-  · have hzero : (fun i j : Fin 2 => g.inner q
+  · have hzj (j : Fin 2) : (mfderivWithin 𝓘(ℝ, ℂ) I (fun _ : ℂ => q)
+        (Metric.closedBall (0 : ℂ) 1) z (diskBasis j) : E) = 0 :=
+      congrArg (fun L : ℂ →L[ℝ] TangentSpace I q => L (diskBasis j)) mfderivWithin_const
+    have hzero : (fun i j : Fin 2 => g.inner q
         (mfderivWithin 𝓘(ℝ, ℂ) I (fun _ : ℂ => q)
           (Metric.closedBall (0 : ℂ) 1) z (diskBasis i))
         (mfderivWithin 𝓘(ℝ, ℂ) I (fun _ : ℂ => q)
           (Metric.closedBall (0 : ℂ) 1) z (diskBasis j))) =
         (0 : Matrix (Fin 2) (Fin 2) ℝ) := by
-      have hzj (j : Fin 2) : (mfderivWithin 𝓘(ℝ, ℂ) I (fun _ : ℂ => q)
-          (Metric.closedBall (0 : ℂ) 1) z (diskBasis j) : E) = 0 :=
-        congrArg (fun L : ℂ →L[ℝ] TangentSpace I q => L (diskBasis j)) mfderivWithin_const
       funext i j
       rw [hzj i, hzj j]
       simp
@@ -96,9 +95,9 @@ theorem hasMinimizingSpanningConformalDisk_constLoops (g : SmoothRiemannianMetri
     HasMinimizingSpanningConformalDisk (I := I) (Q := Q) g
       (regularLoopConst (I := I) (Q := Q) q) := by
   have hmap : ⇑(interiorSmoothDiskConst (I := I) (Q := Q) q).map = (fun _ : Disk => q) := rfl
-  have hzero : diskArea g (fun _ : Disk => q) = 0 := by
-    rw [diskArea_eq_riemannianDiskArea]
-    exact Geometry.riemannianDiskArea_const g q
+  have hzero : diskArea g (fun _ : Disk => q) = 0 :=
+    (diskArea_eq_riemannianDiskArea g (fun _ : Disk => q)).trans
+      (Geometry.riemannianDiskArea_const g q)
   refine ⟨interiorSmoothDiskConst (I := I) (Q := Q) q,
     interiorSmoothDiskConst_isConformal (I := I) (Q := Q) g q,
     interiorSmoothDiskConst_isHarmonic (I := I) (Q := Q) g q, ?_, ?_, ?_, ?_⟩

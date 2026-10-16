@@ -22,19 +22,16 @@ embedding. -/
 theorem circle_components_EIM :
     ∃ l : ℕ, 0 < l ∧ ∃ c : Fin l → Circle → Circle,
       ∀ j, Manifold.IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ (c j) := by
+  have hfront : ∀ x : Circle, x ∉ frontier (univ : Set Circle) := by
+    intro x hx
+    rw [frontier_univ] at hx
+    exact hx
   obtain ⟨m, l, e, a, c, ε, -, -, hc, -, -⟩ := finite_interval_circle_components_EIM
-    (Base := Circle) (C := univ) isCompact_univ (fun x hx => by simp at hx)
-  have hm : m = 0 := by
-    have hfr : IsEmpty {x : Circle // x ∈ frontier (univ : Set Circle)} := by
-      refine ⟨fun x => ?_⟩
-      simpa using x.2
-    have : IsEmpty (Fin m × Bool) := ε.isEmpty
-    by_contra h
-    exact this.false (⟨0, Nat.pos_of_ne_zero h⟩, true)
-  subst hm
+    (Base := Circle) (C := univ) isCompact_univ (fun x hx => absurd hx (hfront x))
+  have hprod : IsEmpty (Fin m × Bool) := ⟨fun p => hfront (ε p).1 (ε p).2⟩
   have hl : 0 < l := by
-    rcases e.symm ⟨connectedComponentIn univ 1, 1, mem_univ _, rfl⟩ with j | j
-    · exact j.elim0
+    rcases e.symm (ActualComponent.of (mem_univ (1 : Circle))) with j | j
+    · exact (hprod.false (j, true)).elim
     · exact j.pos
   exact ⟨l, hl, c, hc⟩
 

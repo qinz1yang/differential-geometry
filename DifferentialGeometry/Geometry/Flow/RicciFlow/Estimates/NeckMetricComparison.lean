@@ -33,18 +33,25 @@ def cylinderBufferSolution (δ : ℝ) :
       (RealTimeInterval.closedOpen (-2) 1 (by norm_num))).localPullback
         Subtype.val (DifferentialGeometry.isLocalDiffeomorph_subtype_val (bufferedCylinder δ))
 
-theorem cylinderBufferSolution_isSolutionOn (δ : ℝ) : IsSolutionOn (cylinderBufferSolution δ) :=
-  (shrinkingCylinderMetric_isSolutionOn_interval (E := Space) (by norm_num : (-2 : ℝ) < 1)
-    le_rfl).localPullback Subtype.val _
+theorem cylinderBufferSolution_isSolutionOn (δ : ℝ) : IsSolutionOn (cylinderBufferSolution δ) := by
+  haveI : IsManifold Model ∞ (Metric.sphere (0 : Space) 1 × ℝ) := inferInstance
+  haveI : T2Space (Metric.sphere (0 : Space) 1 × ℝ) := inferInstance
+  haveI : IsManifold Model ∞ (bufferedCylinder δ) := inferInstance
+  haveI : IsManifold Model 1 (bufferedCylinder δ) := inferInstance
+  haveI : T2Space (bufferedCylinder δ) := inferInstance
+  exact (shrinkingCylinderMetric_isSolutionOn_interval (E := Space) (by norm_num : (-2 : ℝ) < 1)
+    le_rfl).localPullback Subtype.val
+      (DifferentialGeometry.isLocalDiffeomorph_subtype_val (bufferedCylinder δ))
 
 theorem cylinderBufferSolution_metric_zero (δ : ℝ) :
     (cylinderBufferSolution δ).base.metric 0 = referenceMetric δ := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro x v w
-  change (localPullMetric (shrinkingCylinderMetric (E := Space) 0) Subtype.val
-    (DifferentialGeometry.isLocalDiffeomorph_subtype_val (bufferedCylinder δ))).inner x v w = _
-  rw [localPullMetric_inner,shrinkingCylinderMetric_zero,mfderiv_subtype_val_apply,
-    mfderiv_subtype_val_apply]
+  haveI : IsManifold Model ∞ (Metric.sphere (0 : Space) 1 × ℝ) := inferInstance
+  haveI : T2Space (Metric.sphere (0 : Space) 1 × ℝ) := inferInstance
+  haveI : IsManifold Model ∞ (bufferedCylinder δ) := inferInstance
+  haveI : T2Space (bufferedCylinder δ) := inferInstance
+  change localPullMetric (shrinkingCylinderMetric (E := Space) 0) Subtype.val
+    (DifferentialGeometry.isLocalDiffeomorph_subtype_val (bufferedCylinder δ)) = referenceMetric δ
+  rw [localPullMetric_subtype_val,shrinkingCylinderMetric_zero]
   rfl
 
 private theorem cylinder_metric_error_from_terminal
@@ -60,6 +67,9 @@ private theorem cylinder_metric_error_from_terminal
       metricDerivNorm q (U.base.metric 0) (referenceMetric δ) (referenceMetric δ) x + 2 * L * (-t) := by
   let : SigmaCompactSpace (bufferedCylinder δ) := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen Model (bufferedCylinder δ).isOpen)
+  haveI : IsManifold Model ∞ (bufferedCylinder δ) := inferInstance
+  haveI : IsManifold Model 1 (bufferedCylinder δ) := inferInstance
+  haveI : T2Space (bufferedCylinder δ) := inferInstance
   have hmc : Icc (-1 : ℝ) 0 ⊆ (RealTimeInterval.closedOpen (-2) 1 (by norm_num)).carrier := by
     intro t ht
     exact ⟨by linarith [ht.1],by linarith [ht.2]⟩
@@ -92,9 +102,13 @@ theorem fixed_neck_chart_metric_error_le_of_ricci_difference
     {v : ℝ} (hv : v ∈ Ioc (-1 : ℝ) 0) :
     metricDerivNorm q ((S.localPullback Phi hPhi).base.metric v)
       ((cylinderBufferSolution δ).base.metric v) (referenceMetric δ) x < δ + 2 * L * (-v) := by
-  have hb := cylinder_metric_error_from_terminal (S.localPullback Phi hPhi)
+  haveI : IsManifold Model ∞ (bufferedCylinder δ) := inferInstance
+  haveI : IsManifold Model 1 (bufferedCylinder δ) := inferInstance
+  haveI : T2Space (bufferedCylinder δ) := inferInstance
+  let SPB : SolutionOn (I := Model) (M := bufferedCylinder δ) D := S.localPullback Phi hPhi
+  have hb := cylinder_metric_error_from_terminal SPB
     (hS.localPullback Phi hPhi) hcarrier hregular q x hbound hv
-  have hzero : metricDerivNorm q ((S.localPullback Phi hPhi).base.metric 0)
+  have hzero : metricDerivNorm q (SPB.base.metric 0)
       (referenceMetric δ) (referenceMetric δ) x < δ := by
     change metricDerivNorm q (localPullMetric (S.base.metric 0) Phi hPhi) _ _ _ < _
     rw [hterminal]

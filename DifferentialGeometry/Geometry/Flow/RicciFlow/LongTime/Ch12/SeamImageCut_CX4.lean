@@ -46,9 +46,9 @@ theorem cutAlongTori_seamImage_CX4 (s : RegularSlice F.observation)
   obtain ⟨D, e, hcarrier, htorus, hseam⟩ :=
     cutAlongTori_C2a_S12 (s.stage.toClosedOrientedManifold.component C) A
   refine ⟨D, e, hcarrier, htorus, hseam, fun i => ?_⟩
-  apply sliceRange_heq_of_pointwise_CX4 s (f i) _ (reparam i)
-  intro x
-  exact (hcollar i x).trans (congrArg Subtype.val (htorus i x)).symm
+  exact sliceRange_heq_of_pointwise_CX4 s (f i)
+    (fun x => (D.reconstructionAtlas.torusInPrime D.reconstruction (e i) x).val)
+    (reparam i) (fun x => (hcollar i x).trans (congrArg Subtype.val (htorus i x)).symm)
 
 /-- The same worked instance with actual cusp maps, using the identity torus
 reparametrisation. The port for each collar can come from a different core. -/
@@ -76,9 +76,8 @@ theorem cutAlongTori_cuspSeamImage_CX4 {K : ℕ}
   obtain ⟨D, e, hcarrier, htorus, hseam⟩ :=
     cutAlongTori_C2a_S12 (s.stage.toClosedOrientedManifold.component C) A
   refine ⟨D, e, hcarrier, htorus, hseam, fun i => ?_⟩
-  apply seamImage_of_pointwise_CX4 cores s ht (port i).1 (truncation (port i).1)
+  exact seamImage_of_pointwise_CX4 cores s ht (port i).1 (truncation (port i).1)
     (port i).2 C D (e i) (Equiv.refl Torus)
-  intro x
-  exact (hcollar i x).trans (congrArg Subtype.val (htorus i x)).symm
+    (fun x => (hcollar i x).trans (congrArg Subtype.val (htorus i x)).symm)
 
 end GC.LongTime.Ch12

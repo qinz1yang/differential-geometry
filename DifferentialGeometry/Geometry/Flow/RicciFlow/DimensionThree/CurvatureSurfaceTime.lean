@@ -106,12 +106,15 @@ theorem exists_positive_surface_local_product_on_ordConnected
     (Geometry.isSigmaCompact_of_isOpen IP K.isOpen)
   let _ : SigmaCompactSpace O := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen 𝓘(ℝ, ℝ) O.isOpen)
+  letI : IsManifold IP ∞ P := inferInstance
+  letI : IsManifold IP ∞ K := inferInstance
+  letI : IsManifold 𝓘(ℝ, ℝ) ∞ O := inferInstance
   have hdimP : Module.finrank ℝ P = 2 := by
     rw [finrank_perpSpace _ _ _ (by
       intro hz
       have hu := hunit ⟨t₀, ht₀⟩ x hxU
       rw [hz, map_zero] at hu
-      norm_num at hu), hdim]
+      exact absurd hu (by norm_num)), hdim]
   let Y : K → M := fun k => phi (k.1, 0)
   have hYder (k : K) : mfderiv IP I Y k =
       mfderiv IP I
@@ -161,7 +164,7 @@ theorem exists_positive_surface_local_product_on_ordConnected
       (fun y : K × O => phi (y.1.1, y.2.1)) hPhi (k, ⟨0, hO₀⟩)
     rw [hHprod r hr, metricScalarAt_productMetric,
       metricScalarAt_eq_zero_of_finrank_le_one ((euclideanMetric (E := ℝ)).restrictOpen O)
-        (by simp : Module.finrank ℝ ℝ ≤ 1), add_zero] at hn
+        (le_of_eq (Module.finrank_self ℝ) : Module.finrank ℝ ℝ ≤ 1), add_zero] at hn
     rw [hn]
     exact DimensionThree.metricScalarAt_pos_of_mem_nonnegativeCone_of_curvatureOperator_rank_one
       hdim (g r) _ (hR r hr _) (hrank r hr _)
@@ -277,13 +280,15 @@ theorem exists_positive_surface_local_product_on_interval_of_nonnegative_curvatu
       (∀ a ∈ J, ∀ k : K, 0 < metricScalarAt (h a) k) ∧
       ∀ a ∈ J, ∀ (k : K) (u v : TangentSpace (perpModel (S.family.metric t₀) x e) k),
         LinearIndependent ℝ ![u, v] → 0 < Geometry.Riemannian.sectionalCurvature (h a) k u v := by
+  let g : ℝ → SmoothRiemannianMetric I M := S.family.metric
+  let g₀ : SmoothRiemannianMetric I M := g t₀
   have hregJ : J ⊆ D.regular := hJsub.trans hreg
   have hRJ r (hr : r ∈ J) := hR r (hJsub hr)
   have hkernel r (hr : r ∈ J) :
-      IsParallelContinuousAlternatingSubmoduleFamily (S.family.metric r)
-        (fun y => curvatureOperatorKernelAt (S.family.metric r) y
-          ⟨metricRm04At (S.family.metric r) y,
-            metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric r) y⟩) := by
+      IsParallelContinuousAlternatingSubmoduleFamily (g r)
+        (fun y => curvatureOperatorKernelAt (g r) y
+          ⟨metricRm04At (g r) y,
+            metricRm04At_mem_algebraicCurvatureTensorSubmodule (g r) y⟩) := by
     obtain ⟨a, hαa, har⟩ := exists_between (hJsub hr).1
     have hsub : Icc a r ⊆ Ioo α β := fun q hq =>
       ⟨hαa.trans_le hq.1, hq.2.trans_lt (hJsub hr).2⟩
@@ -291,7 +296,7 @@ theorem exists_positive_surface_local_product_on_interval_of_nonnegative_curvatu
       (hsub.trans hreg) (fun q hq => hR q (hsub hq))
   obtain ⟨U, s, hU, hxU, -, hunit, hparallel, hdual⟩ :=
     exists_common_parallel_unit_section_of_curvatureOperatorImageAnnihilator_eq
-      (fun r : J => S.family.metric r.1) ⟨t₀, ht₀⟩ hdim
+      (fun r : J => g r.1) ⟨t₀, ht₀⟩ hdim
       (fun r => hrank r.1 r.2) (fun r => hkernel r.1 r.2)
       (fun r y => (curvatureOperatorImageAnnihilatorAt_eq_and_inner_eq_of_rank_one_on_interval
         S hS hdim hJ hregJ hRJ hrank r.2 ht₀ y).1)
@@ -301,33 +306,38 @@ theorem exists_positive_surface_local_product_on_interval_of_nonnegative_curvatu
       hprod, hinner, hevol, -⟩ := exists_local_product_from_common_parallel_unit_section
     S hS J t₀ ht₀ hregJ x hU hxU s (hunit ⟨t₀, ht₀⟩)
       (fun r hr => hparallel ⟨r, hr⟩) (fun r hr => hdual ⟨r, hr⟩)
-  let _ : (perpModel (S.family.metric t₀) x (s x)).Boundaryless := by
+  let P := perpSpace g₀ x (s x)
+  let IP := perpModel g₀ x (s x)
+  let _ : IP.Boundaryless := by
     constructor
     ext y
     simp only [Set.mem_range, Set.mem_univ, iff_true]
     exact ⟨y, rfl⟩
   let _ : SigmaCompactSpace K := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen (perpModel (S.family.metric t₀) x (s x)) K.isOpen)
+    (Geometry.isSigmaCompact_of_isOpen IP K.isOpen)
   let _ : SigmaCompactSpace O := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen 𝓘(ℝ, ℝ) O.isOpen)
-  have hdimP : Module.finrank ℝ (perpSpace (S.family.metric t₀) x (s x)) = 2 := by
+  letI : IsManifold IP ∞ P := inferInstance
+  letI : IsManifold IP ∞ K := inferInstance
+  letI : IsManifold 𝓘(ℝ, ℝ) ∞ O := inferInstance
+  have hdimP : Module.finrank ℝ P = 2 := by
     rw [finrank_perpSpace _ _ _ (by
       intro hz
       have hu := hunit ⟨t₀, ht₀⟩ x hxU
       rw [hz, map_zero] at hu
-      norm_num at hu), hdim]
+      exact absurd hu (by norm_num)), hdim]
   have hpos r (hr : r ∈ J) (k : K) : 0 < metricScalarAt (h r) k := by
-    have hn := metricScalarAt_localPull (S.family.metric r)
+    have hn := metricScalarAt_localPull (g r)
       (fun y : K × O => phi (y.1.1, y.2.1)) hPhi (k, ⟨0, hO₀⟩)
     rw [hprod r hr, metricScalarAt_productMetric,
       metricScalarAt_eq_zero_of_finrank_le_one ((euclideanMetric (E := ℝ)).restrictOpen O)
-        (by simp : Module.finrank ℝ ℝ ≤ 1), add_zero] at hn
+        (le_of_eq (Module.finrank_self ℝ) : Module.finrank ℝ ℝ ≤ 1), add_zero] at hn
     rw [hn]
     exact DimensionThree.metricScalarAt_pos_of_mem_nonnegativeCone_of_curvatureOperator_rank_one
-      hdim (S.family.metric r) _ (hRJ r hr _) (hrank r hr _)
+      hdim (g r) _ (hRJ r hr _) (hrank r hr _)
   have hsol {a b r : ℝ} (hr : r ∈ Ioo a b) (hsub : Ioo a b ⊆ J) :
       IsSolutionOn ({ base := { metric := h } } :
-        SolutionOn (I := perpModel (S.family.metric t₀) x (s x)) (M := K)
+        SolutionOn (I := IP) (M := K)
           (RealTimeInterval.openInterval a b r hr)) :=
     isSolutionOn_fst_of_local_product S hS h
       (fun _ => (euclideanMetric (E := ℝ)).restrictOpen O)

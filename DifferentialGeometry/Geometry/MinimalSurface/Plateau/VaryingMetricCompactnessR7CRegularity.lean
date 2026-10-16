@@ -187,10 +187,14 @@ theorem exists_norm_fderiv_center_le_R7C :
         (704 / 9) * (n * (h * k)) * (θ * M / R) := by
     field_simp
     ring
+  have hθ2 : θ * θ ≤ 1 := by
+    calc θ * θ ≤ 1 * 1 := mul_le_mul hθ1 hθ1 hθ.le zero_le_one
+      _ = 1 := by norm_num
   have e3 : θ * M / R ≤ M / (θ * R) := by
     rw [div_le_div_iff₀ hR hθR]
-    have hθ2 : θ * θ ≤ 1 := by nlinarith
-    nlinarith [mul_nonneg hM0 hR.le]
+    calc θ * M * (θ * R) = (θ * θ) * (M * R) := by ring
+      _ ≤ 1 * (M * R) := mul_le_mul_of_nonneg_right hθ2 (mul_nonneg hM0 hR.le)
+      _ = M * R := by ring
   rw [e1, e2] at hest
   set X := M / (θ * R) with hX
   set Y := θ * D with hY
@@ -199,11 +203,35 @@ theorem exists_norm_fderiv_center_le_R7C :
   have hY0 : 0 ≤ Y := mul_nonneg hθ.le hD0
   have hZ0 : 0 ≤ Z := mul_nonneg hθR.le hB0
   have t3 : (704 / 9) * (n * (h * k)) * (θ * M / R) ≤ 79 * (n * (h * k)) * X := by
-    have := mul_le_mul_of_nonneg_left e3 hnhk
-    nlinarith
-  nlinarith [mul_nonneg hhk hY0, mul_nonneg h0 hZ0, mul_nonneg h0 hX0, mul_nonneg hnhk hX0,
-    mul_nonneg hhk hX0, mul_nonneg hhk hZ0, mul_nonneg hnhk hY0, mul_nonneg hnhk hZ0,
-    mul_nonneg h0 hY0]
+    have h1 : (n * (h * k)) * (θ * M / R) ≤ (n * (h * k)) * X :=
+      mul_le_mul_of_nonneg_left e3 hnhk
+    calc (704 / 9) * (n * (h * k)) * (θ * M / R)
+        = (704 / 9) * ((n * (h * k)) * (θ * M / R)) := by ring
+      _ ≤ (704 / 9) * ((n * (h * k)) * X) := mul_le_mul_of_nonneg_left h1 (by norm_num)
+      _ ≤ 79 * ((n * (h * k)) * X) :=
+            mul_le_mul_of_nonneg_right (by norm_num : (704 / 9 : ℝ) ≤ 79) (mul_nonneg hnhk hX0)
+      _ = 79 * (n * (h * k)) * X := by ring
+  set Kc : ℝ := 1 + 3 * h + 22 * (h * k) + 79 * (n * (h * k)) with hKcdef
+  have hK1 : h * X + (704 / 9) * (n * (h * k)) * (θ * M / R) ≤ Kc * X := by
+    calc h * X + (704 / 9) * (n * (h * k)) * (θ * M / R)
+        ≤ h * X + 79 * (n * (h * k)) * X := by linarith only [t3]
+      _ = (h + 79 * (n * (h * k))) * X := by ring
+      _ ≤ Kc * X :=
+            mul_le_mul_of_nonneg_right (by rw [hKcdef]; linarith only [h0, hhk, hnhk]) hX0
+  have hK2 : 2 * h * Z ≤ Kc * Z := by
+    have hc : 2 * h ≤ Kc := by rw [hKcdef]; linarith only [h0, hhk, hnhk]
+    calc 2 * h * Z = (2 * h) * Z := by ring
+      _ ≤ Kc * Z := mul_le_mul_of_nonneg_right hc hZ0
+  have hK3 : (64 / 3) * (h * k) * Y ≤ Kc * Y := by
+    have hc : (64 / 3) * (h * k) ≤ Kc := by
+      rw [hKcdef]
+      have h1 : (64 / 3 : ℝ) * (h * k) ≤ 22 * (h * k) :=
+        mul_le_mul_of_nonneg_right (by norm_num) hhk
+      linarith only [h1, h0, hnhk]
+    calc (64 / 3) * (h * k) * Y = ((64 / 3) * (h * k)) * Y := by ring
+      _ ≤ Kc * Y := mul_le_mul_of_nonneg_right hc hY0
+  refine hest.trans ?_
+  linarith only [hK1, hK2, hK3]
 
 /-- 线性吸收的内部梯度估计（R7C）：`w ∈ C²(B_R(c))`，`‖w‖ ≤ M` 且 `‖Δw‖ ≤ a‖Dw‖ + b` 于 `B_R(c)`
 （`a, b ≥ 0`）⇒ `‖Dw(c)‖ ≤ K₀((1 + Ra)M/R + Rb)`，`K₀` 只依赖 `V`。证明：在 `B̄_{R/2}(c)` 上取
@@ -241,46 +269,53 @@ theorem exists_norm_fderiv_le_of_linear_laplacian_bound_R7C :
     simpa only [dist_self, sub_zero] using h
   have hΦ0 : 0 ≤ Φ := (mul_nonneg hR'.le (norm_nonneg _)).trans hcΦ
   set P := 2 + R' * a with hPdef
-  have hP : 2 ≤ P := by have := mul_nonneg hR'.le ha; linarith
+  have hP : 2 ≤ P := by have := mul_nonneg hR'.le ha; linarith only [hPdef, this]
   have hΦbound : Φ ≤ 8 * K ^ 2 * P * M + R' ^ 2 * b := by
     have hdq : dist q c ≤ R' := Metric.mem_closedBall.mp hq
     by_cases hd : R' - dist q c ≤ 0
-    · have hd0 : R' - dist q c = 0 := le_antisymm hd (by linarith)
+    · have hd0 : R' - dist q c = 0 := le_antisymm hd (by linarith only [hdq])
       have : Φ = 0 := by rw [hΦdef, hd0, zero_mul]
       rw [this]
-      have := mul_nonneg (mul_nonneg (by positivity : (0 : ℝ) ≤ 8 * K ^ 2) (by linarith : 0 ≤ P))
-        hM0
-      have := mul_nonneg (sq_nonneg R') hb
-      linarith
+      have hA : 0 ≤ 8 * K ^ 2 * P * M :=
+        mul_nonneg (mul_nonneg (by positivity) (by linarith only [hP] : 0 ≤ P)) hM0
+      have hB : 0 ≤ R' ^ 2 * b := mul_nonneg (sq_nonneg R') hb
+      linarith only [hA, hB]
     push Not at hd
     set d := R' - dist q c with hddef
     set r := d / 2 with hrdef
     have hr : 0 < r := by positivity
-    have hrR' : 2 * r ≤ R' := by rw [hrdef]; linarith [dist_nonneg (x := q) (y := c)]
+    have hrR' : 2 * r ≤ R' := by
+      rw [hrdef]
+      linarith only [hddef, hdq, dist_nonneg (x := q) (y := c)]
     have hball : ∀ y ∈ Metric.ball q r, y ∈ Metric.ball c R ∧ d / 2 ≤ R' - dist y c := by
       intro y hy
       have hyq : dist y q < r := Metric.mem_ball.mp hy
       have htri := dist_triangle y q c
-      refine ⟨hsubR (Metric.mem_closedBall.mpr (by linarith)), by linarith⟩
+      refine ⟨hsubR (Metric.mem_closedBall.mpr (by linarith only [hyq, htri, hdq, hrdef, hddef])),
+        by linarith only [hyq, htri, hdq, hrdef, hddef]⟩
     have hDy : ∀ y ∈ Metric.ball q r, ‖fderiv ℝ w y‖ ≤ Φ / r := by
       intro y hy
       obtain ⟨hyR, hyd⟩ := hball y hy
-      have hyc : y ∈ Metric.closedBall c R' := Metric.mem_closedBall.mpr (by linarith)
+      have hyc : y ∈ Metric.closedBall c R' :=
+        Metric.mem_closedBall.mpr (by linarith only [hyd, hddef, hd])
       have hm : (R' - dist y c) * ‖fderiv ℝ w y‖ ≤ Φ := hmax hyc
       rw [le_div_iff₀ hr]
-      have := mul_le_mul_of_nonneg_right hyd (norm_nonneg (fderiv ℝ w y))
-      nlinarith
+      have h1 : r * ‖fderiv ℝ w y‖ ≤ (R' - dist y c) * ‖fderiv ℝ w y‖ := by
+        have h2 := mul_le_mul_of_nonneg_right hyd (norm_nonneg (fderiv ℝ w y))
+        rw [hrdef]
+        exact h2
+      linarith only [hm, h1]
     set θ := 1 / (2 * K * P) with hθdef
     have hKP : 0 < 2 * K * P := by positivity
     have hθ : 0 < θ := by positivity
     have hθ1 : θ ≤ 1 := by
       rw [hθdef, div_le_one hKP]
-      nlinarith
+      nlinarith only [hK1, hP]
     have hu := hA w q r θ M (Φ / r) (a * (Φ / r) + b) hr hθ hθ1
       (hw.mono fun y hy => (hball y hy).1) (fun y hy => hM y (hball y hy).1) hDy
       (fun y hy => (hΔ y (hball y hy).1).trans (by
-        have := mul_le_mul_of_nonneg_left (hDy y hy) ha
-        linarith))
+        have h1 := mul_le_mul_of_nonneg_left (hDy y hy) ha
+        linarith only [h1]))
     have hexp : K * (M / (θ * r) + θ * (Φ / r) + θ * r * (a * (Φ / r) + b)) =
         (2 * K ^ 2 * P * M + Φ / (2 * P) + r * a * Φ / (2 * P) + r ^ 2 * b / (2 * P)) / r := by
       rw [hθdef]
@@ -292,21 +327,33 @@ theorem exists_norm_fderiv_le_of_linear_laplacian_bound_R7C :
       rw [← add_div, div_le_div_iff₀ (by positivity) (by norm_num)]
       have hraΦ : 2 * r * (a * Φ) ≤ R' * (a * Φ) :=
         mul_le_mul_of_nonneg_right hrR' (mul_nonneg ha hΦ0)
-      nlinarith
+      linarith only [hraΦ, hPdef]
     have h2 : r ^ 2 * b / (2 * P) ≤ R' ^ 2 * b / 16 := by
       rw [div_le_div_iff₀ (by positivity) (by norm_num)]
-      have hr2 : 4 * r ^ 2 ≤ R' ^ 2 := by nlinarith
-      have h3 := mul_le_mul_of_nonneg_right hr2 hb
-      have h4 := mul_le_mul_of_nonneg_left (by linarith : (4 : ℝ) ≤ 2 * P)
-        (mul_nonneg (sq_nonneg R') hb)
-      nlinarith
-    nlinarith
+      have hr2 : 4 * r ^ 2 ≤ R' ^ 2 := by
+        have h : (2 * r) ^ 2 ≤ R' ^ 2 := pow_le_pow_left₀ (by positivity) hrR' 2
+        nlinarith only [h]
+      have h3 : 4 * (r ^ 2 * b) ≤ R' ^ 2 * b := by
+        calc 4 * (r ^ 2 * b) = (4 * r ^ 2) * b := by ring
+          _ ≤ R' ^ 2 * b := mul_le_mul_of_nonneg_right hr2 hb
+      have h4 : 4 * (R' ^ 2 * b) ≤ (2 * P) * (R' ^ 2 * b) :=
+        mul_le_mul_of_nonneg_right (by linarith only [hP] : (4 : ℝ) ≤ 2 * P)
+          (mul_nonneg (sq_nonneg R') hb)
+      calc r ^ 2 * b * 16 = 4 * (4 * (r ^ 2 * b)) := by ring
+        _ ≤ 4 * (R' ^ 2 * b) := mul_le_mul_of_nonneg_left h3 (by norm_num)
+        _ ≤ (2 * P) * (R' ^ 2 * b) := h4
+        _ = R' ^ 2 * b * (2 * P) := by ring
+    have hu' : r * ‖fderiv ℝ w q‖ ≤
+        2 * K ^ 2 * P * M + Φ / (2 * P) + r * a * Φ / (2 * P) + r ^ 2 * b / (2 * P) := by
+      linarith only [hu]
+    have hΦq' : Φ = 2 * (r * ‖fderiv ℝ w q‖) := by rw [hΦq]; ring
+    linarith only [hΦq', hu', h1, h2, mul_nonneg (sq_nonneg R') hb]
   have hcu : ‖fderiv ℝ w c‖ ≤ Φ / R' := by
     rw [le_div_iff₀ hR']
-    linarith
+    linarith only [hcΦ]
   refine hcu.trans ?_
   rw [div_le_iff₀ hR']
-  have hK2 : 1 ≤ K ^ 2 := by nlinarith
+  have hK2 : 1 ≤ K ^ 2 := by nlinarith only [hK1]
   have hRa : 0 ≤ R * a := mul_nonneg hR.le ha
   have key : (8 * K ^ 2 * P * M + R' ^ 2 * b) ≤
       32 * K ^ 2 * ((1 + R * a) * M / R + R * b) * R' := by
@@ -317,14 +364,20 @@ theorem exists_norm_fderiv_le_of_linear_laplacian_bound_R7C :
       ring
     rw [e]
     have t1 : 8 * K ^ 2 * (2 + R / 2 * a) * M ≤ 16 * K ^ 2 * (1 + R * a) * M := by
-      have : 8 * (2 + R / 2 * a) ≤ 16 * (1 + R * a) := by nlinarith
-      have hK0 : 0 ≤ K ^ 2 * M := mul_nonneg (sq_nonneg K) hM0
-      nlinarith
+      have hcoef : 8 * (2 + R / 2 * a) ≤ 16 * (1 + R * a) := by
+        have hRa : 0 ≤ R * a := mul_nonneg hR.le ha
+        linarith only [hRa]
+      have hK0 : 0 ≤ K ^ 2 := sq_nonneg K
+      calc 8 * K ^ 2 * (2 + R / 2 * a) * M = K ^ 2 * (8 * (2 + R / 2 * a)) * M := by ring
+        _ ≤ K ^ 2 * (16 * (1 + R * a)) * M :=
+              mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hcoef hK0) hM0
+        _ = 16 * K ^ 2 * (1 + R * a) * M := by ring
     have t2 : (R / 2) ^ 2 * b ≤ 16 * K ^ 2 * R ^ 2 * b := by
-      have : (R / 2) ^ 2 ≤ 16 * K ^ 2 * R ^ 2 := by nlinarith [sq_nonneg R]
-      exact mul_le_mul_of_nonneg_right this hb
-    linarith
-  linarith
+      have hR2 : (R / 2) ^ 2 ≤ R ^ 2 := by nlinarith only [sq_nonneg R]
+      have hK2' : R ^ 2 ≤ 16 * K ^ 2 * R ^ 2 := by nlinarith only [hK2, sq_nonneg R]
+      exact mul_le_mul_of_nonneg_right (hR2.trans hK2') hb
+    linarith only [t1, t2]
+  linarith only [hΦbound, key]
 
 omit [FiniteDimensional ℝ V] [CompleteSpace F] in
 /-- Faà di Bruno 范数界对一阶 jet 复合（R7C）：`f` 在开集 `s` 上光滑、`N` 在开集 `t ∋ (f y, Df y)`
@@ -417,7 +470,7 @@ theorem small_oscillation_regularity_R7C :
       exact hNq _ (hfU hx)
     have h := hHeinz (fun x => f x - y₀) c R β δ hR hβ hβδ hf2 hosc hΔ
     rw [fderiv_sub_const] at h
-    linarith
+    linarith only [h]
   | succ k ih =>
     intro R hR
     have hR2 : 0 < R / 2 := half_pos hR
@@ -437,8 +490,10 @@ theorem small_oscillation_regularity_R7C :
     have hj' : j = k + 1 := le_antisymm hj hjk
     subst hj'
     refine le_trans ?_ (le_max_right _ _)
-    have hΛ1 : 1 ≤ Λ := by have := abs_nonneg C₂; linarith
-    have hC₂Λ : C₂ ≤ Λ := by have := le_abs_self C₂; linarith
+    have hΛ1 : 1 ≤ Λ := by rw [hΛdef]; exact le_add_of_nonneg_right (abs_nonneg C₂)
+    have hC₂Λ : C₂ ≤ Λ := by
+      rw [hΛdef, add_comm]
+      exact (le_abs_self C₂).trans (le_add_of_nonneg_right zero_le_one)
     have hCn0 : 0 ≤ Cn := Finset.sum_nonneg fun i _ => abs_nonneg _
     have hfact : (0 : ℝ) ≤ ((k + 1) ! : ℝ) := Nat.cast_nonneg _
     have ha : 0 ≤ a := mul_nonneg hfact hCn0
@@ -451,11 +506,11 @@ theorem small_oscillation_regularity_R7C :
         intro y hy
         have h1 := Metric.mem_ball.mp hy
         have h2 := Metric.mem_ball.mp hx
-        exact Metric.mem_ball.mpr (by linarith [dist_triangle y x c])
+        exact Metric.mem_ball.mpr (by linarith only [h1, h2, dist_triangle y x c])
       exact (hC₂ f N U x y₀ hU hN hNK hNq (hf.mono hsub) (hfU.mono_left hsub)
         (fun y hy => hosc y (hsub hy)) (fun y hy => hPDE y (hsub hy)) j hj).trans hC₂Λ
     have hball : Metric.ball c (R / 2) ⊆ Metric.ball c R :=
-      Metric.ball_subset_ball (by linarith)
+      Metric.ball_subset_ball (by linarith only [hR])
     have hfx : ∀ x ∈ Metric.ball c R, ContDiffAt ℝ ∞ f x :=
       fun x hx => hf.contDiffAt (Metric.isOpen_ball.mem_nhds hx)
     set w := iteratedFDeriv ℝ (k + 1) f with hwdef
@@ -478,7 +533,7 @@ theorem small_oscillation_regularity_R7C :
       have hroot : ((Λ + ‖fderiv ℝ w x‖) ^ ((((k + 1 : ℕ) : ℝ))⁻¹)) ^ (k + 1) =
           Λ + ‖fderiv ℝ w x‖ :=
         Real.rpow_inv_natCast_pow (by positivity) (Nat.succ_ne_zero k)
-      have hDv1 : 1 ≤ Dv := le_trans (by linarith) (le_max_left _ _)
+      have hDv1 : 1 ≤ Dv := le_trans (by linarith only [hΛ1]) (le_max_left _ _)
       have hroot0 : 0 ≤ (Λ + ‖fderiv ℝ w x‖) ^ ((((k + 1 : ℕ) : ℝ))⁻¹) :=
         Real.rpow_nonneg (by positivity) _
       have hst : ∀ y ∈ Metric.ball c (R / 2),
@@ -488,7 +543,7 @@ theorem small_oscillation_regularity_R7C :
         have h1 := hnb y hy 0 (Nat.zero_le k)
         rw [zero_add, norm_iteratedFDeriv_one] at h1
         rw [mem_ball_zero_iff]
-        linarith
+        linarith only [h1]
       have hcomp := norm_iteratedFDeriv_comp_firstJet_le_R7C (n := k + 1) (C := Cn) (D := Dv)
         Metric.isOpen_ball (hU.prod Metric.isOpen_ball) (hf.mono hball)
         (hN.mono (prod_mono subset_rfl (subset_univ _))) hst hx
@@ -507,7 +562,7 @@ theorem small_oscillation_regularity_R7C :
             have h2 := hnb x hx (i' + 1) (by omega)
             have h3 : Dv ≤ Dv ^ (i' + 1) := le_self_pow₀ hDv1 (by omega)
             have h4 : 2 * Λ ≤ Dv := le_max_left _ _
-            linarith
+            linarith only [h1, h2, h3, h4]
           · have hi : i = k + 1 := le_antisymm hin hik
             subst hi
             have h1 := hnb x hx k le_rfl
@@ -516,21 +571,21 @@ theorem small_oscillation_regularity_R7C :
             have h3 : Λ + ‖fderiv ℝ w x‖ ≤ Dv ^ (k + 1) := by
               rw [← hroot]
               exact pow_le_pow_left₀ hroot0 (le_max_right _ _) _
-            linarith)
+            linarith only [h1, h2, h3])
       rw [hlap]
       refine hcomp.trans ?_
       have hDvpow : Dv ^ (k + 1) ≤ (2 * Λ) ^ (k + 1) + Λ + ‖fderiv ℝ w x‖ := by
         rcases max_cases (2 * Λ) ((Λ + ‖fderiv ℝ w x‖) ^ ((((k + 1 : ℕ) : ℝ))⁻¹)) with
           ⟨hm, _⟩ | ⟨hm, _⟩
         · rw [hDv, hm]
-          have := norm_nonneg (fderiv ℝ w x)
-          linarith
+          have h1 := norm_nonneg (fderiv ℝ w x)
+          linarith only [h1, hΛ1]
         · rw [hDv, hm, hroot]
-          have : 0 ≤ (2 * Λ) ^ (k + 1) := by positivity
-          linarith
+          have h1 : 0 ≤ (2 * Λ) ^ (k + 1) := by positivity
+          linarith only [h1]
       have hmul := mul_le_mul_of_nonneg_left hDvpow (mul_nonneg hfact hCn0)
       rw [hadef, hbdef]
-      nlinarith [hmul]
+      linarith only [hmul]
     have hfinal := hAbs w c (R / 2) Λ a b hR2 ha hb hw2 hwM hwΔ
     have hnorm : ‖iteratedFDeriv ℝ (k + 1 + 1) f c‖ = ‖fderiv ℝ w c‖ :=
       norm_fderiv_iteratedFDeriv.symm

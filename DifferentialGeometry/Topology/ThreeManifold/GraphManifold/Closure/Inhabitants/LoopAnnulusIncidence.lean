@@ -19,7 +19,7 @@ namespace GC.GraphManifold.Assembly
 
 private theorem annulusIncidence_cos_lower (w : ClosedCell 2) : 3 / 5 ≤ capCos ‖w.val‖ := by
   have hc := capCos_le_capCos (norm_nonneg w.val) w.property
-  norm_num [capCos] at hc
+  rw [capCos_one] at hc
   exact hc
 
 theorem loopBallAnnulus_endDisk_coordinates (b : Bool) (θ : Circle)
@@ -39,11 +39,11 @@ theorem loopBallAnnulus_endDisk_coordinates (b : Bool) (θ : Circle)
   have hcos : capCos ‖w.val‖ = 3 / 5 := by
     cases b
     · change loopBallArcHeight t = -capCos ‖w.val‖ at h
-      linarith [hb.1]
+      linarith only [h, hb.1, hlo]
     · change loopBallArcHeight t = capCos ‖w.val‖ at h
-      linarith [hb.2]
-  have hone : capCos (1 : ℝ) = 3 / 5 := by norm_num [capCos]
-  have hw := capCos_injOn (norm_nonneg w.val) (by norm_num) (hcos.trans hone.symm)
+      linarith only [h, hb.2, hlo]
+  have hone : capCos (1 : ℝ) = 3 / 5 := capCos_one
+  have hw := capCos_injOn (norm_nonneg w.val) zero_le_one (hcos.trans hone.symm)
   refine ⟨hw, ?_⟩
   rw [hcos] at h
   apply Subtype.ext
@@ -51,11 +51,11 @@ theorem loopBallAnnulus_endDisk_coordinates (b : Bool) (θ : Circle)
   · change t.val = 0
     change loopBallArcHeight t = -(3 / 5 : ℝ) at h
     dsimp only [loopBallArcHeight] at h
-    linarith
+    linarith only [h]
   · change t.val = 1
     change loopBallArcHeight t = (3 / 5 : ℝ) at h
     dsimp only [loopBallArcHeight] at h
-    linarith
+    linarith only [h]
 
 theorem loopBallAnnulus_endDisk_time (b : Bool) {θ : Circle} {t : Set.Icc (0 : ℝ) 1}
     (hp : loopBallAnnulus (θ, t) ∈ (standardLoopBallHandleCycle.handle

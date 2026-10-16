@@ -21,6 +21,13 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
 
 universe u
 
+/-- Local helper (hoisted out of the proof below): the `C¹` manifold structure on the
+carrier, so that instance search inside the statement does not have to re-derive it
+from the `C^∞` structure at every `SolutionOn.scalar` occurrence. -/
+private local instance instIsManifoldOneCXSP (P : OrientedThreeStage.{u}) :
+    IsManifold ThreeModel 1 P.Carrier :=
+  IsManifold.of_le (n := ∞) (by decide)
+
 /-- 短窗口内，仅局部导数和梯度控制即给每个端点小球的统一标量界。 -/
 theorem scalar_le_eight_mul_on_window_ball_CXSP
     {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
@@ -42,15 +49,14 @@ theorem scalar_le_eight_mul_on_window_ball_CXSP
       G.flow.scalar w z ≤ 8 * M := by
   have hcenter := G.scalar_le_two_mul_on_window_CXSP x hav hvt hts hderiv
     hM hqM hscalar htime
-  let : IsManifold ThreeModel 1 P.Carrier := IsManifold.of_le (n := ∞) (by decide)
   intro w hw z hz
   have hmax : max (G.flow.scalar w x) (2 * M) = 2 * M :=
     max_eq_right (hcenter w ⟨hw.1.le, hw.2.le⟩)
   have hbound := scalar_le_four_mul_max_of_ball_gradient_CXSP G.flow
     (qcan := 2 * M) (t := w) (x := x) (y := z)
-    (fun y hy hR ξ => hgrad w hw y hy (by linarith) ξ)
-    hℓ (by rw [hmax]; positivity) (by simpa only [hmax] using hspace) hz
+    (fun y hy hR ξ => hgrad w hw y hy (by linarith only [hqM, hM, hR]) ξ)
+    hℓ (by rw [hmax]; exact mul_pos two_pos hM) (by simpa only [hmax] using hspace) hz
   rw [hmax] at hbound
-  linarith
+  exact hbound.trans (le_of_eq (by ring))
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

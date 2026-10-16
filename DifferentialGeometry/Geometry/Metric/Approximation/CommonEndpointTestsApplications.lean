@@ -43,14 +43,13 @@ theorem fderiv_eq_comp_of_exact_common_endpoints {X Z : Type*} [PseudoMetricSpac
   have h := norm_sub_comp_le_of_common_endpoints u z Ψ A hA b₀ (L := L) (T := T) (s := s) (H := H) (δ := 0) (E := 0)
     (α := 0) hT
     le_rfl le_rfl le_rfl
-    (by linarith) (by linarith) hup hzp (fun x hx y hy => by rw [hiso x hx y hy]; simp)
+    (by simpa using hs) (by simpa using hH) hup hzp (fun x hx y hy => by rw [hiso x hx y hy]; simp)
     (fun q hq => by
       obtain ⟨y, hy, hyq⟩ := hcover q (by simpa using hq)
       exact ⟨y, hy, by rw [hyq, dist_self]⟩)
     (fun x hx => by rw [hΨ x hx]; simp) W hW hWunit dF dG (by simpa using hF) (by simpa using hG)
     (fun x hx y hy hT w hw => by rw [htestF x hx y hy hT w hw, sub_self, norm_zero])
     (fun x hx y hy hT w hw => by rw [htestG x hx y hy hT w hw, sub_self, norm_zero]) x hx
-  norm_num at h
-  exact sub_eq_zero.mp h
+  exact sub_eq_zero.mp (by simpa using h)
 
 end GC.MetricGeometry

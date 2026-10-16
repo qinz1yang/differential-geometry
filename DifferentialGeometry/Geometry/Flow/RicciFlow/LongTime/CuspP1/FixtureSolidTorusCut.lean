@@ -29,31 +29,25 @@ open GC.Endpoint GC.Topology
 theorem loopTheoremCut_output_FX2 :
     ∃ γ : freeLoop Torus, Topology.IsEmbedding γ ∧ ¬ γ.Nullhomotopic ∧
       loopDegreeClass γ 1 ∈ (FundamentalGroup.map φ_FX2 (γ 0)).ker := by
-  have hsrc : ∀ (j : Unit) (z : Torus), ((j, z), (0 : ℝ)) ∈ σ_FX2.source := fun j z => by
+  have hsrc : ∀ z : Torus, (((), z), (0 : ℝ)) ∈ σ_FX2.source := fun z => by
     rw [σ_FX2_source]; exact ⟨by norm_num, by norm_num⟩
-  have hO : IsTriangulationOrientable M_FX2 := by
-    intro N K _ hK ⟨h⟩
-    exact isOrientable_of_homeomorph_tangentOrientation o_FX2 hK h
+  have hO : IsTriangulationOrientable M_FX2 := fun N K _ hK ⟨h⟩ =>
+    isOrientable_of_homeomorph_tangentOrientation o_FX2 hK h
   obtain ⟨N₀, K₀, hf₀, h₀, hK₀, hKo₀, L, hLf, hL, hLY⟩ :=
-    hasPLPresentation_surface_of_openPartialHomeomorph_family_LTR2 σ_FX2 σ_FX2_source
-      (fun x : Unit × Torus => σ_FX2 (x, 0)) (fun _ => rfl) hO
+    hasPLPresentation_surface_of_openPartialHomeomorph_family_LTR2 (ι := Unit) (X := M_FX2)
+      σ_FX2 σ_FX2_source (fun x : Unit × Torus => σ_FX2 (x, 0)) (fun _ => rfl) hO
   obtain ⟨K, hf, h, hK, hKo, hc⟩ :=
-    cut_data_of_triangulation_LTP4 σ_FX2 σ_FX2_source W_FX2 isClosed_W_FX2 hside_FX2 hfront_FX2
+    cut_data_of_triangulation_LTP4 (M := M_FX2) (ι := Unit) (N₀ := N₀)
+      σ_FX2 σ_FX2_source W_FX2 isClosed_W_FX2 hside_FX2 hfront_FX2
       K₀ h₀ hK₀ hKo₀ L hL hLY
   obtain ⟨c, hc'⟩ := hc ()
-  have hφinj : Function.Injective φ_FX2 := by
-    intro a b hab
-    have h1 : σ_FX2 (((), a), 0) = σ_FX2 (((), b), 0) := congrArg Subtype.val hab
-    have := σ_FX2.injOn (hsrc () a) (hsrc () b) h1
-    simpa using this
-  refine exists_essential_embedded_null_of_cut_LTP4 hφinj K h hK hKo c ?_
+  have hφinj : Function.Injective φ_FX2 := fun a b hab =>
+    congrArg (fun p : (Unit × Torus) × ℝ => p.1.2)
+      (σ_FX2.injOn (hsrc a) (hsrc b) (congrArg Subtype.val hab))
+  exact exists_essential_embedded_null_of_cut_LTP4 (E := EuclideanSpace ℝ (Fin N₀))
+    (W := ↥W_FX2) (τ := φ_FX2) hφinj K h hK hKo c
+    (fun k => (hc' k).trans ⟨fun ⟨z, hz⟩ => ⟨z, Subtype.ext hz⟩,
+      fun ⟨z, hz⟩ => ⟨z, congrArg Subtype.val hz⟩⟩)
     not_injective_boundary_FX2
-  intro k
-  rw [hc' k]
-  constructor
-  · rintro ⟨z, hz⟩
-    exact ⟨z, Subtype.ext hz⟩
-  · rintro ⟨z, hz⟩
-    exact ⟨z, congrArg Subtype.val hz⟩
 
 end GC.LongTime.CuspP1

@@ -55,24 +55,21 @@ theorem exists_timeH1_localWeakPartial_of_spatial_weak_deriv_time_deriv
   have hμle : μ ≤ timeMeasure T := by
     rw [← hμ]
     exact Measure.restrict_le_self
-  let V (i : Fin (Module.finrank ℝ EuN)) :
-      Lp ℝ 2 ((timeMeasure T).prod (volume.restrict Ω)) :=
-    dirichletLocalSpacetimeWeakPartialLp q α hΩ hΩc hΩs (timeMeasure T) i u
   have hmeasure : ν ≤ (timeMeasure T).prod (volume.restrict Ω) :=
     Measure.prod_mono hμle (Measure.restrict_mono hsub le_rfl)
   have hU : LocallyIntegrable U ν :=
     ((Lp.memLp U).mono_measure hmeasure).locallyIntegrable one_le_two
-  have hV (i) : MemLp (V i) 2 ν := (Lp.memLp (V i)).mono_measure hmeasure
   have hshift : MeasurePreserving (fun s : ℝ => a + s)
       (timeMeasure (b - a)) μ := by
     rw [← hμ]
     exact measurePreserving_add_right_timeMeasure_restrict hI
   intro i
-  have hVi : MemLp (V i) 2 ν := hV i
-  let V₀ : Lp ℝ 2 ν := hVi.toLp (V i)
-  have hV₀ : (V₀ : ℝ × EuStd → ℝ) =ᵐ[ν] V i := hVi.coeFn_toLp
+  let V := dirichletLocalSpacetimeWeakPartialLp q α hΩ hΩc hΩs (timeMeasure T) i u
+  have hVi : MemLp V 2 ν := (Lp.memLp V).mono_measure hmeasure
+  let V₀ : Lp ℝ 2 ν := hVi.toLp V
+  have hV₀ : (V₀ : ℝ × EuStd → ℝ) =ᵐ[ν] V := hVi.coeFn_toLp
   have hfirst : ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv i
-      (fun z => V i (t, z)) (fun z => U (t, z)) Ω₀ := by
+      (fun z => V (t, z)) (fun z => U (t, z)) Ω₀ := by
     exact ((hasWeakPartialDeriv_dirichletLocalSpacetimeWeakPartialLp q α
       hΩ hΩc hΩs (timeMeasure T) i u).filter_mono (ae_mono hμle)).mono
       (fun t ht => ht.restrict hΩ₀ hsub)
@@ -81,7 +78,7 @@ theorem exists_timeH1_localWeakPartial_of_spatial_weak_deriv_time_deriv
       (∫ p, V₀ p * fderiv ℝ φ p (1, 0) ∂ν) = -∫ p, DR i p * φ p ∂ν := by
     intro φ hφ hφc hφs
     have hcongr : (∫ p, V₀ p * fderiv ℝ φ p (1, 0) ∂ν) =
-        ∫ p, V i p * fderiv ℝ φ p (1, 0) ∂ν :=
+        ∫ p, V p * fderiv ℝ φ p (1, 0) ∂ν :=
       integral_congr_ae (hV₀.mono
         (fun p hp => congrArg (fun v => v * fderiv ℝ φ p (1, 0)) hp))
     exact hcongr.trans
@@ -90,7 +87,8 @@ theorem exists_timeH1_localWeakPartial_of_spatial_weak_deriv_time_deriv
         ((Lp.memLp R).locallyIntegrable one_le_two)
         ((Lp.memLp (DR i)).locallyIntegrable one_le_two)
         hfirst (hDR i) hR hφ hφc hφs)
-  obtain ⟨w, hwae⟩ := exists_timeH1_of_spacetime_weak_deriv hab hΩ₀ V₀ (DR i) hweak
+  refine Exists.elim (exists_timeH1_of_spacetime_weak_deriv hab hΩ₀ V₀ (DR i) hweak) ?_
+  intro w hwae
   have hP₀ : ∀ᵐ t ∂μ, (fun x => V₀ (t, x)) =ᵐ[volume.restrict Ω₀]
       dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t) := by
     have hc := (dirichletLocalSpacetimeWeakPartialLp_coeFn q α hΩ hΩc hΩs

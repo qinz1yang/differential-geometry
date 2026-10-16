@@ -48,18 +48,11 @@ theorem norm_homTensorRSApply_sq_eq_integral
     ‖homTensorRSApply (I := I) (M := M) g r s s Ψ hΨ W‖ ^ 2 =
       ∫ x, riemannianFiberNormSq (I := I) (M := M) g r s x (Ψ x (W.toSection x))
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  have hsec :
-      (fun x => TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M)
-          (r := r) (s := s) (x := x)
-          ((homTensorRSApply (I := I) (M := M) g r s s Ψ hΨ W).toSection x)) =
-        (homTensorRSApply (I := I) (M := M) g r s s Ψ hΨ W).toFun := by
-    funext x
-    rw [SmoothCcTensor.toFun_apply]
-  rw [SmoothCcTensor.norm_def, ← hsec,
-    tensorL2Norm_sq_eq_integral_riemannianFiberNormSq (I := I) (M := M) g r s
-      (fun x => (homTensorRSApply (I := I) (M := M) g r s s Ψ hΨ W).toSection x)]
-  refine integral_congr_ae (Filter.Eventually.of_forall (fun x => ?_))
-  simp only [homTensorRSApply_toSection (I := I) (M := M) g r s s Ψ hΨ W]
+  rw [SmoothCcTensor.norm_def]
+  refine (tensorL2Norm_sq_eq_integral_riemannianFiberNormSq (I := I) (M := M) g r s
+    (fun x => (homTensorRSApply (I := I) (M := M) g r s s Ψ hΨ W).toSection x)).trans ?_
+  exact integral_congr_ae (Filter.Eventually.of_forall (fun x => by
+    simp only [homTensorRSApply_toSection (I := I) (M := M) g r s s Ψ hΨ W]))
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem integrable_riemannianFiberNormSq_homTensorRSApply
@@ -73,8 +66,7 @@ theorem integrable_riemannianFiberNormSq_homTensorRSApply
       (riemannianVolumeMeasure (I := I) (M := M) g) := by
   have hmem := SmoothCcTensor.memL2_toFun (I := I) (M := M)
     (g := g) (r := r) (s := s) (homTensorRSApply (I := I) (M := M) g r s s Ψ hΨ W)
-  have hint := hmem.integrable_inner_self
-  refine hint.congr (Filter.Eventually.of_forall (fun x => ?_))
+  refine hmem.integrable_inner_self.congr (Filter.Eventually.of_forall (fun x => ?_))
   simp only [SmoothCcTensor.toFun_apply, homTensorRSApply_toSection (I := I) (M := M) g r s s Ψ hΨ W x]
   exact (riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x
     (Ψ x (W.toSection x))).symm
@@ -86,8 +78,7 @@ theorem integrable_riemannianFiberNormSq_toSection
       (fun x => riemannianFiberNormSq (I := I) (M := M) g r s x (W.toSection x))
       (riemannianVolumeMeasure (I := I) (M := M) g) := by
   have hmem := SmoothCcTensor.memL2_toFun (I := I) (M := M) (g := g) (r := r) (s := s) W
-  have hint := hmem.integrable_inner_self
-  refine hint.congr (Filter.Eventually.of_forall (fun x => ?_))
+  refine hmem.integrable_inner_self.congr (Filter.Eventually.of_forall (fun x => ?_))
   simp only [SmoothCcTensor.toFun_apply]
   exact (riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x
     (W.toSection x)).symm
@@ -121,13 +112,9 @@ theorem norm_homTensorRSApply_le_sqrt_mul
   have hWsq :
       ‖W‖ ^ 2 = ∫ x, riemannianFiberNormSq (I := I) (M := M) g r s x (W.toSection x)
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-    have hsec :
-        (fun x => TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M)
-            (r := r) (s := s) (x := x) (W.toSection x)) = W.toFun := by
-      funext x; rw [SmoothCcTensor.toFun_apply]
-    rw [SmoothCcTensor.norm_def, ← hsec,
-      tensorL2Norm_sq_eq_integral_riemannianFiberNormSq (I := I) (M := M) g r s
-        (fun x => W.toSection x)]
+    rw [SmoothCcTensor.norm_def]
+    exact tensorL2Norm_sq_eq_integral_riemannianFiberNormSq (I := I) (M := M) g r s
+      (fun x => W.toSection x)
   exact le_sqrt_mul_of_integral_sq hC (norm_nonneg W)
     (norm_homTensorRSApply_sq_eq_integral (I := I) (M := M) (g := g) (r := r) (s := s)
       Ψ hΨ W)
@@ -206,8 +193,8 @@ theorem fibreFieldMulL2_apply_toL2
         ((SmoothCcTensor.toL2 (g := g) (r := r) (s := s)) S) =
       (SmoothCcTensor.toL2 (g := g) (r := r) (s := s))
         (homTensorRSApply (I := I) (M := M) g r s s Ψ hΨ S) := by
-  rw [fibreFieldMulL2, SmoothCcTensor.mapL2_apply_toL2,
-    fibreFieldMulSmoothCLM_apply (I := I) (M := M) g r s Ψ hΨ hC hbound S]
+  rw [fibreFieldMulL2, SmoothCcTensor.mapL2_apply_toL2]
+  rfl
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem fibreFieldMulL2_opNorm_le_sqrt
@@ -221,15 +208,15 @@ theorem fibreFieldMulL2_opNorm_le_sqrt
       riemannianFiberNormSq (I := I) (M := M) g r s x (Ψ x v) ≤
         C * riemannianFiberNormSq (I := I) (M := M) g r s x v) :
     ‖fibreFieldMulL2 (I := I) (M := M) g r s Ψ hΨ hC hbound‖ ≤ Real.sqrt C := by
+  let F : TensorL2 r s g →L[ℝ] TensorL2 r s g :=
+    fibreFieldMulL2 (I := I) (M := M) g r s Ψ hΨ hC hbound
+  change ‖F‖ ≤ Real.sqrt C
   refine ContinuousLinearMap.opNorm_le_bound _ (Real.sqrt_nonneg C) ?_
   intro y
   refine UniformSpace.Completion.induction_on
     (α := SmoothCcTensor g r s)
-    (p := fun z => ‖fibreFieldMulL2 (I := I) (M := M) g r s Ψ hΨ hC hbound z‖ ≤
-      Real.sqrt C * ‖z‖) y ?_ ?_
-  · refine isClosed_le ?_ ?_
-    · exact (fibreFieldMulL2 (I := I) (M := M) g r s Ψ hΨ hC hbound).continuous.norm
-    · exact continuous_const.mul continuous_norm
+    (p := fun z => ‖F z‖ ≤ Real.sqrt C * ‖z‖) y ?_ ?_
+  · exact isClosed_le F.continuous.norm (continuous_const.mul continuous_norm)
   · intro S
     have hcoe :
         (S : UniformSpace.Completion (SmoothCcTensor g r s)) =

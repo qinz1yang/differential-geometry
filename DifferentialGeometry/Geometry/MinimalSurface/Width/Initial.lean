@@ -36,7 +36,7 @@ theorem regularFamilyMaximum_scale (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   have hl := regularLeastArea_le_familyMaximum (scaleMetric c hc g) e he hemb hi Γ j
   rw [regularLeastArea_scale] at hk hl
   rw [hj] at hl
-  exact le_antisymm (hk ▸ hu) hl
+  exact le_antisymm ((le_of_eq hk.symm).trans hu) hl
 
 
 

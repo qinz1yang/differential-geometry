@@ -35,7 +35,7 @@ theorem order_twelve_raw_X127 :
       (∃ a b : (spaceForm_X127 3).group, a * b ≠ b * a) ∧
       Nonempty (RawGraphPresentation (NoCuts.carrier
         ((spaceForm_X127 3).manifold.ulift.{0, u}))) :=
-  noncyclic_prismRaw_X127 3 (by norm_num)
+  noncyclic_prismRaw_X127 3 (by decide)
 
 theorem prismRaw_one_component_X127 (n : ℕ) [NeZero n] :
     (prismHopfRawPresentation_X127 n).components.count = 1 :=
