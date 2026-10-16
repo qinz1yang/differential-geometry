@@ -48,14 +48,12 @@ theorem BoundaryCollarPacket.exists_scale_bcg01 :
   obtain ⟨δStar, hδStar, hS⟩ := H_bsa05.{u}
   refine ⟨δStar, hδStar, ?_⟩
   intro W _ g K A w₀ ε P hK hw hε Λ w n hΛ hw0 hwc hn hnS hnw hδn hδa
-  have hw₀ : 0 ≤ w₀ := (P.cusp.collar ⟨0, P.cusp.count_pos⟩).delta_nonneg
   obtain ⟨ρ, hρs, hρ, -, hlip, hsmall⟩ :=
-    hS W g K w₀ hK hw₀ hw P.cusp P.volume (Λ := Λ) (w := w) (n := n)
-      hΛ hw0 hwc hn hnS hnw hδn hδa
-  refine ⟨ρ, hρs, hρ, hlip, ?_⟩
-  intro r hr hδr C L hL hC hΛC hrL p b hmeet
-  exact P.bcg01_reference_domain (ρ := ρ) (Λ := Λ)
-    hε hρ hΛ.le hlip (hsmall r hr hδr) hL hC hΛC hrL hmeet
+    hS W g K w₀ hK (P.cusp.collar ⟨0, P.cusp.count_pos⟩).delta_nonneg hw P.cusp P.volume
+      (Λ := Λ) (w := w) (n := n) hΛ hw0 hwc hn hnS hnw hδn hδa
+  exact ⟨ρ, hρs, hρ, hlip, fun r hr hδr C L hL hC hΛC hrL p b hmeet =>
+    P.bcg01_reference_domain (ρ := ρ) (Λ := Λ)
+      hε hρ hΛ.le hlip (hsmall r hr hδr) hL hC hΛC hrL hmeet⟩
 
 /-- **BCP03's alternative for the packet.** On a connected carrier: either `W ≅ T² × [0, 1]`
 with two distinct labelled boundary components at the ends, or at most one closed boundary

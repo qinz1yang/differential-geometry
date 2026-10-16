@@ -283,9 +283,19 @@ theorem splicePost_band_transfer_C12X {δ L τ q ε a σ u₂ Dc : ℝ} (r : ℕ
     metricDerivNorm q' (localPullMetric (scaleMetric q hq gP) Ψ hΨ)
       (((cylFam_C12X τ).restrictOpen (neckBuffer δ)).restrictOpen U)
       (((cylFam_C12X τ).restrictOpen (neckBuffer δ)).restrictOpen U) w ≤ ε := by
+  haveI : IsManifold SpatialNeckCylinderModel ∞ SpatialNeckCylinder := inferInstance
+  haveI : T2Space SpatialNeckCylinder := inferInstance
+  haveI : IsManifold SpatialNeckCylinderModel ∞ (neckBuffer δ) := inferInstance
+  haveI : T2Space (neckBuffer δ) := inferInstance
+  haveI : IsManifold SpatialNeckCylinderModel ∞ (cylBand_C12X L) := inferInstance
+  haveI : T2Space (cylBand_C12X L) := inferInstance
+  haveI : IsManifold SpatialNeckCylinderModel ∞ U := inferInstance
+  haveI : T2Space U := inferInstance
   let W : Opens U := ⟨{w' | |w'.1.1.2 - u₂| < L + 1}, isOpen_lt (continuous_abs.comp
     ((continuous_snd.comp (continuous_subtype_val.comp continuous_subtype_val)).sub
       continuous_const)) continuous_const⟩
+  haveI : IsManifold SpatialNeckCylinderModel ∞ W := inferInstance
+  haveI : T2Space W := inferInstance
   have hwW : w ∈ W := hw
   let J : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, SpatialNeckCylinderModel⟯
       SpatialNeckCylinder := cylIso_C12X e.symm (-(σ * u₂)) σ hσ2

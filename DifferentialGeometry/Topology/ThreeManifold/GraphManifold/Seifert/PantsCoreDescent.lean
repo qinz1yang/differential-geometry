@@ -306,30 +306,25 @@ theorem exists_mem_pantsGroup_smul_eq_of_coreFold_eq {F : ℂ → ℂ}
   · rw [foldSign_of_det_pos (by rw [hd]; exact zero_lt_one),
       foldSign_of_det_neg (by rw [hd']; exact neg_lt_zero.mpr zero_lt_one)]
       at h
-    have hz0 : (F ((foldChoice z' • z' : ℍ) : ℂ)).im = 0 := by
-      have hIm := congrArg Complex.im h
-      rw [Complex.conj_im] at hIm
-      exact le_antisymm (neg_nonneg.mp (hIm ▸ hi)) hi'
-    have hreal : conj (F ((foldChoice z' • z' : ℍ) : ℂ)) = F ((foldChoice z' • z' : ℍ) : ℂ) :=
-      Complex.conj_eq_iff_im.2 hz0
-    rw [hreal] at h
-    have heq := hinj hζ hζ' h
-    obtain ⟨i, hiw⟩ := hwim _ hζ (by
-      have := congrArg Complex.im h
-      rw [hz0] at this
-      exact this)
+    have hIm : (F ((foldChoice z • z : ℍ) : ℂ)).im = -(F ((foldChoice z' • z' : ℍ) : ℂ)).im := by
+      have h' := congrArg Complex.im h
+      rw [Complex.conj_im] at h'
+      exact h'
+    have hz0 : (F ((foldChoice z' • z' : ℍ) : ℂ)).im = 0 :=
+      le_antisymm (neg_nonneg.mp (hIm ▸ hi)) hi'
+    have heq := hinj hζ hζ' (h.trans (Complex.conj_eq_iff_im.2 hz0))
+    obtain ⟨i, hiw⟩ := hwim _ hζ (by rw [hIm, hz0, neg_zero])
     exact hwl heq i hiw (by rw [hd, hd', neg_neg])
   · rw [foldSign_of_det_neg (by rw [hd]; exact neg_lt_zero.mpr zero_lt_one),
       foldSign_of_det_pos (by rw [hd']; exact zero_lt_one)]
       at h
-    have hz0 : (F ((foldChoice z • z : ℍ) : ℂ)).im = 0 := by
-      have hIm := congrArg Complex.im h
-      rw [Complex.conj_im] at hIm
-      exact le_antisymm (neg_nonneg.mp (hIm.symm ▸ hi')) hi
-    have hreal : conj (F ((foldChoice z • z : ℍ) : ℂ)) = F ((foldChoice z • z : ℍ) : ℂ) :=
-      Complex.conj_eq_iff_im.2 hz0
-    rw [hreal] at h
-    have heq := hinj hζ hζ' h
+    have hIm : (F ((foldChoice z' • z' : ℍ) : ℂ)).im = -(F ((foldChoice z • z : ℍ) : ℂ)).im := by
+      have h' := congrArg Complex.im h
+      rw [Complex.conj_im] at h'
+      exact h'.symm
+    have hz0 : (F ((foldChoice z • z : ℍ) : ℂ)).im = 0 :=
+      le_antisymm (neg_nonneg.mp (hIm ▸ hi')) hi
+    have heq := hinj hζ hζ' ((Complex.conj_eq_iff_im.2 hz0).symm.trans h)
     obtain ⟨i, hiw⟩ := hwim _ hζ hz0
     exact hwl heq i hiw (by rw [hd, hd'])
   · rw [foldSign_of_det_neg (by rw [hd]; exact neg_lt_zero.mpr zero_lt_one),

@@ -139,9 +139,11 @@ include hspine hR10 hcaps hR11 hR14
 theorem flatDisk_injective_of_tower_R12 (g : SmoothRiemannianMetric 𝓘(ℝ, E3_FIX) E3_FIX)
     (Γ : freeLoop E3_FIX) (hf : IsMorreyDisk g Γ flatDisk_FIX) :
     Function.Injective flatDisk_FIX :=
-  prepared_least_area_embedded_R12 finrank_euclideanSpace_fin RelNbhd hspine hR10 hcaps
-    reparametrized_fold_competitor_R12 hR11 hR14
-    0 hf flatDisk_prepared_FIX flatDisk_complexity_zero_FIX.le
+  prepared_least_area_embedded_R12 (E := E3_FIX) (M := E3_FIX) (g := g) (Γ := Γ)
+    (f := flatDisk_FIX) (F := ⇑flatCLM_FIX) (T := triComplex_FIX) (α := radialGrid_FIX) (N := 3)
+    (A := bipyramid_FIX) (φ := ⇑flatAffine_FIX) (h := bipyramidRealization_FIX)
+    finrank_euclideanSpace_fin RelNbhd hspine hR10 hcaps reparametrized_fold_competitor_R12
+    hR11 hR14 0 hf flatDisk_prepared_FIX (le_of_eq flatDisk_complexity_zero_FIX)
 
 end FlatDisk
 

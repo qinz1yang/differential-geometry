@@ -554,9 +554,12 @@ theorem hbd8_P6R8 {P : OrientedThreeStage.{u}} {g : P.Metric}
         ((∀ k, ∃ i : Fin (Kh k).eventCount, (σ k : ℝ) = (Kh k).time i.succ) ∨
           (∀ k, (Kh k).time (Fin.last (Kh k).eventCount) < (Kh k).horizon ∧
             (σ k : ℝ) = (Kh k).horizon)) → False :=
-  hbd_P6HB hcapWL hfoot htrans hseedFP hcen
-    (hrerunE8_P6R8 hη hε hεW hεX hεN hεcone hK1 hK2 hKt hC2' hgapSS8) hlocH
-    (hrerunF8_P6R8 hη hε hεW hεX hεN hεcone hK1 hK2 hKt hC2' hgapF8)
+  @hbd_P6HB P g F ε C1 C2 Ctime C1f C2f m η₁ C1₁ C2₁ kk Ctime₁
+    hcapWL hfoot htrans hseedFP hcen
+    (@hrerunE8_P6R8 η₁ hη ε hε hεW hεX hεN hεcone C1₁ C2₁ Ctime₁ hK1 hK2 hKt C1 C2 Ctime
+      hC2' P g F hgapSS8) hlocH
+    (@hrerunF8_P6R8 η₁ hη ε hε hεW hεX hεN hεcone C1₁ C2₁ Ctime₁ hK1 hK2 hKt C1 C2 Ctime
+      hC2' P g F hgapF8)
 
 /-- consumer（G3）：HREST2 G4 plus 组装 `canonicalLateCore_of_normalizedS_plus_hbd_P6HB` 的 `hrerunE8` /
 `hrerunF8` 两槽由 G1 / G2 直接填（其余 binder 原样透传；类型逐字，无转换）。 -/

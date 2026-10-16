@@ -1185,8 +1185,9 @@ theorem a12EnhancedFull_of_slots_v2_C11SP (P : OrientedThreeStage.{u}) (g : P.Me
           ((Kh k).event (i k)).RegularCrossing p' q →
           Nonempty (((Kh k).event (i k)).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk)) :
     GC.LongTime.Ch11.A12EnhancedFullConclusion_C11F P g :=
-  a12EnhancedFull_of_slots_P6HPB P g
-    (GC.LongTime.Ch11.hspineTwoLevelTime_of_regimes_C11SP P g hguard hnative)
+  a12EnhancedFull_of_slots_P6HPB.{u} P g
+    (GC.LongTime.Ch11.hspineTwoLevelTime_of_regimes_C11SP.{u} P g hguard hnative :
+      GC.LongTime.Ch11.HSpineTwoLevelTime_C11G7B.{u} P g)
     kk εP6 hεP6 Csel T₀sel Qtsel hmono hgapJ hgapJ8 hgapJF hgapJF8 hcenE hfootE
 
 end ObservedHistory

@@ -140,13 +140,14 @@ theorem traceNormalizedCurvatureSelfAdjoint_pullback_hasDerivWithinAt_parabolic_
   intro hR
   have htime : HasDerivAt (fun r => parabolicTime τ c r) c⁻¹ s := by
     simpa only [parabolicTime, one_div, id_eq] using ((hasDerivAt_id s).div_const c).const_add τ
+  have hQ := fun r =>
+    traceNormalizedCurvatureSelfAdjoint_scaleMetric_pullback c hc (g (parabolicTime τ c r)) x
+      (e (parabolicTime τ c r))
   have h := (hR.scomp s htime.hasDerivWithinAt (fun _ hr => hr)).const_smul c⁻¹
   apply (h.congr_deriv (smul_smul _ _ _)).congr
   · intro r _
-    exact traceNormalizedCurvatureSelfAdjoint_scaleMetric_pullback c hc (g (parabolicTime τ c r)) x
-      (e (parabolicTime τ c r))
-  · exact traceNormalizedCurvatureSelfAdjoint_scaleMetric_pullback c hc (g (parabolicTime τ c s)) x
-      (e (parabolicTime τ c s))
+    exact hQ r
+  · exact hQ s
 
 end DifferentialGeometry.PDE.RicciFlow
 
