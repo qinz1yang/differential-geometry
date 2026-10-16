@@ -62,12 +62,13 @@ theorem surjective_flatRestrict : Function.Surjective (flatRestrict C hc h3 h0 D
 def closedTriangleFlatGeometry [CompactSpace (W.pieceInterior ⊤)] : W.InteriorGeometry ⊤ := by
   letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
   letI := Manifold.interiorIsManifold W.model ∞ (M := W.pieceInterior ⊤)
+  let K := flatDatum C hc h3 h0 D
   have hF := isLocalDiffeomorph_flatRestrict C hc h3 h0 D
   have hsurj := surjective_flatRestrict C hc h3 h0 D
-  have hcompat := metricFiberCompatible_of_foldRel (𝒦).m.coneProfile.metric (flatDomain (𝒦))
-    (flatMap C hc h3 (𝒦)) hF (fun _ _ hy hy' h => foldRel_of_flatMap_eq C hc h3 h0 D hy hy' h)
-  exact GeometricStructure.ofFold ((𝒦).m.coneProfile.metric.restrictOpen (flatDomain (𝒦)))
-    ((ConnectionModel.hasThurstonAtlas_coneProfile (𝒦).m).foldRestrictOpen (flatDomain (𝒦)))
+  have hcompat := metricFiberCompatible_of_foldRel K.m.coneProfile.metric (flatDomain K)
+    (flatMap C hc h3 K) hF (fun _ _ hy hy' h => foldRel_of_flatMap_eq C hc h3 h0 D hy hy' h)
+  exact GeometricStructure.ofFold (K.m.coneProfile.metric.restrictOpen (flatDomain K))
+    ((ConnectionModel.hasThurstonAtlas_coneProfile K.m).foldRestrictOpen (flatDomain K))
     (ConnectionModel.thurston_ne_hyperbolic _) (flatRestrict C hc h3 h0 D) hF hsurj hcompat
     (foldMetric_complete_of_compact _ _ hF hsurj hcompat)
 

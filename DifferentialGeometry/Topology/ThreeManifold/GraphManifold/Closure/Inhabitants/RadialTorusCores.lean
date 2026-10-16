@@ -65,8 +65,7 @@ theorem cuspDefiner_smooth : ContMDiff (𝓡∂ 3) 𝓘(ℝ, ℝ) ∞ cuspDefine
 theorem cuspDefiner_regular (p : carrier.Carrier) (hp : cuspDefiner p = 0) :
     mfderiv (𝓡∂ 3) 𝓘(ℝ, ℝ) cuspDefiner p ≠ 0 := by
   have he : height p = -(1 / 4 : ℝ) := sub_eq_zero.mp hp |>.symm
-  have hreg := carrier_mvfderiv_height_regular p ⟨by rw [he]; norm_num,
-    by rw [he]; norm_num⟩
+  have hreg := carrier_mvfderiv_height_regular p (by rw [he]; constructor <;> norm_num)
   intro hzero
   have hz : mvfderiv (𝓡∂ 3) cuspDefiner p = 0 := by
     simp only [mvfderiv, hzero, ContinuousLinearMap.comp_zero]
@@ -153,7 +152,7 @@ def radialCuspCores : Assembly.FC39P0.CuspCores carrier boundary where
     rw [cuspToCarrier_range]
     have hh := collar_target_height hp
     change -(1 / 4 : ℝ) ≤ height p
-    linarith
+    exact le_trans (by norm_num : -(1 / 4 : ℝ) ≤ -(1 / 8)) hh.le
   collar_closure_off := by
     intro b
     have hb : b = 0 := Subsingleton.elim b 0
@@ -169,7 +168,7 @@ def radialCuspCores : Assembly.FC39P0.CuspCores carrier boundary where
   near := fun _ => cuspNear
   near_interior := fun _ => cuspNear_interior
   fn_smooth := fun _ => cuspDefiner_smooth.contMDiffOn
-  fn_regular := fun _ x => Function.const (x ∈ cuspNear) (cuspDefiner_regular x)
+  fn_regular := fun _ x => fun _ => cuspDefiner_regular x
   internal_eq := fun _ => cusp_internal_eq
   near_eq := fun _ => cusp_near_eq
   internalModelFace := fun _ => cuspModelFace true

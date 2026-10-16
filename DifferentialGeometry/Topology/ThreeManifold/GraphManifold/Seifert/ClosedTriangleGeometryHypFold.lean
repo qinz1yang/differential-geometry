@@ -85,7 +85,7 @@ theorem closedStepHyp_closing :
   split_ifs with he
   · rw [(closedEuler_eq_zero_iff C hc h3).2 he, mul_zero]
   · have hE : closedEuler C hc h3 ≠ 0 := fun h => he ((closedEuler_eq_zero_iff C hc h3).1 h)
-    field_simp
+    rw [div_mul_cancel₀ _ hE]
 
 theorem gaugeOne_cases :
     (d.closedConnectionModel = .hyperbolicProduct ∧ gaugeOne C hc h3 hχ = 0) ∨
@@ -182,10 +182,10 @@ theorem im_pos_of_main_not_patchZero {z : ℂ} (hm : z ∈ mainSet D) (hz : z �
   · exact absurd h hz
   · have := h.2.1
     change kap D < z.im at this
-    linarith
+    linarith only [hk, this]
   · have := h.2.1
     change kap D < z.im at this
-    linarith
+    linarith only [hk, this]
 
 theorem conj_mem_patchZero {z : ℂ} (hz : z ∈ patchZero D) : conj z ∈ patchZero D :=
   refl_mem_patchZero hσ hz
@@ -199,7 +199,7 @@ theorem mem_patchZero_of_main_conj {z : ℂ} (hm : z ∈ mainSet D) (hm' : conj 
     rwa [Complex.conj_conj] at this)
   have h3 := im_pos_of_main_not_patchZero hσ hm' h2
   rw [conj_im] at h3
-  linarith
+  linarith only [h1, h3]
 
 theorem not_mem_discOneMirror_of_main {z : ℂ} (hm : z ∈ mainSet D) : z ∉ discOneMirror D := by
   intro hd
@@ -208,7 +208,7 @@ theorem not_mem_discOneMirror_of_main {z : ℂ} (hm : z ∈ mainSet D) : z ∉ d
   have hz : z ∈ patchZero D := by
     by_contra hz
     have := im_pos_of_main_not_patchZero hσ hm hz
-    linarith
+    linarith only [him, this, hρ]
   have hre := re_f_of_mem_discOne hσ ((mem_discOneMirror_iff D).1 hd)
   have hfl : D.f (conj z) = conj (D.f z) := D.f_refl 0 z hz.1
   rw [hfl, conj_re] at hre
@@ -249,21 +249,21 @@ theorem f_main_props {z : ℂ} (hm : z ∈ mainSet D) :
       rintro rfl
       have := h.2.1
       rw [HypFold.wallSide_one_zero] at this
-      linarith
+      linarith only [hk, this]
     exact ⟨hnorm 0 h0 h.1 (refl_mem_intT_of_patchZero hσ h),
       hre _ (Or.inl h.2.2.2.2.2.1)⟩
   · have h0 : z ≠ 0 := by
       rintro rfl
       have := h.2.1
       rw [σ.wallSide_zero_eq, zero_im] at this
-      linarith
+      linarith only [hk, this]
     exact ⟨hnorm 1 h0 h.1 (refl_mem_intT_of_patchOne hσ h),
       hre _ (Or.inr (Or.inl h.2.2.2.2.2.1))⟩
   · have h0 : z ≠ 0 := by
       rintro rfl
       have := h.2.1
       rw [σ.wallSide_zero_eq, zero_im] at this
-      linarith
+      linarith only [hk, this]
     exact ⟨hnorm 2 h0 h.1 (refl_mem_intT_of_patchTwo hσ h),
       hre _ (Or.inr (Or.inr ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2.1⟩))⟩
 
@@ -368,26 +368,26 @@ theorem norm_tubeOne_fst (K : HypDatum) {x : ModelCoordinates} (hd : hb x ∈ di
     ‖(K.tubeOne x).1‖ < 1 := by
   change ‖K.σ.rotOne (hb x) * _‖ < 1
   rw [norm_mul, Circle.norm_coe, mul_one]
-  exact lt_of_lt_of_le hd.2 (by linarith [radOne_le_half K.D])
+  exact lt_of_lt_of_le hd.2 (by linarith only [radOne_le_half K.D])
 
 theorem norm_tubeTwo_fst (K : HypDatum) {x : ModelCoordinates} (hd : hb x ∈ discTwo K.D) :
     ‖(K.tubeTwo x).1‖ < 1 := by
   change ‖K.σ.rotTwo (hb x) * _‖ < 1
   rw [norm_mul, Circle.norm_coe, mul_one]
-  exact lt_of_lt_of_le hd.2 (by linarith [radTwo_le_half K.D])
+  exact lt_of_lt_of_le hd.2 (by linarith only [radTwo_le_half K.D])
 
 theorem norm_tubeThree_fst (K : HypDatum) {x : ModelCoordinates}
     (hd : hb x ∈ discThree K.D) : ‖(K.tubeThree x).1‖ < 1 := by
   change ‖(Circle.exp (Real.pi / K.σ.p₃) : ℂ) * hb x * _‖ < 1
   rw [norm_mul, norm_mul, Circle.norm_coe, Circle.norm_coe, one_mul, mul_one]
-  exact lt_of_lt_of_le hd (by linarith [radThree_le_half K.D])
+  exact lt_of_lt_of_le hd (by linarith only [radThree_le_half K.D])
 
 theorem norm_tubeOne_rotThreeInv_fst (K : HypDatum) {x : ModelCoordinates}
     (hd : conj (hb x) ∈ discOne K.D) : ‖(K.tubeOne (K.rotThreeInv x)).1‖ < 1 := by
   change ‖K.σ.rotOne (hb (K.rotThreeInv x)) * _‖ < 1
   rw [norm_mul, Circle.norm_coe, mul_one, K.hb_rotThreeInv, HypFold.rotOne_refl_one K.hσ,
     Complex.norm_conj]
-  exact lt_of_lt_of_le hd.2 (by linarith [radOne_le_half K.D])
+  exact lt_of_lt_of_le hd.2 (by linarith only [radOne_le_half K.D])
 
 theorem tubeOne_fst_ne_zero (K : HypDatum) {x : ModelCoordinates}
     (h : K.σ.rotOne (hb x) ≠ 0) : (K.tubeOne x).1 ≠ 0 :=
@@ -414,23 +414,23 @@ theorem tubeOne_eq_liftP {x : ModelCoordinates} (hd : hb x ∈ discOne (𝒦).D)
       arg ((𝒦).σ.rotOne (hb x)) < 3 * (𝒦).σ.θ₁ / 2) :
     C.tubeMap (C.closedHoleEquiv hc h3 1) ((𝒦).tubeOne x) = C.closedChart hc h3 ((𝒦).liftP x) := by
   rw [(𝒦).liftP_eq_seamFwd_tubeOne hd hs]
-  exact (C.closedChart_seamFwd_one hc h3 (tubeOne_fst_ne_zero _ hs.1)
-    (norm_tubeOne_fst _ hd)).symm
+  exact (C.closedChart_seamFwd_one hc h3 (tubeOne_fst_ne_zero (𝒦) hs.1)
+    (norm_tubeOne_fst (𝒦) hd)).symm
 
 theorem tubeTwo_eq_liftP {x : ModelCoordinates} (hd : hb x ∈ discTwo (𝒦).D)
     (hs : (𝒦).σ.rotTwo (hb x) ≠ 0 ∧ -((𝒦).σ.θ₂ / 2) < arg ((𝒦).σ.rotTwo (hb x)) ∧
       arg ((𝒦).σ.rotTwo (hb x)) < 3 * (𝒦).σ.θ₂ / 2) :
     C.tubeMap (C.closedHoleEquiv hc h3 2) ((𝒦).tubeTwo x) = C.closedChart hc h3 ((𝒦).liftP x) := by
   rw [(𝒦).liftP_eq_seamFwd_tubeTwo hd hs]
-  exact (C.closedChart_seamFwd_two hc h3 (tubeTwo_fst_ne_zero _ hs.1)
-    (norm_tubeTwo_fst _ hd)).symm
+  exact (C.closedChart_seamFwd_two hc h3 (tubeTwo_fst_ne_zero (𝒦) hs.1)
+    (norm_tubeTwo_fst (𝒦) hd)).symm
 
 theorem tubeThree_eq_liftP {x : ModelCoordinates} (hd : hb x ∈ discThree (𝒦).D)
     (hs : hb x ≠ 0 ∧ -((𝒦).σ.θ₃ / 2) < arg (hb x) ∧ arg (hb x) < 3 * (𝒦).σ.θ₃ / 2) :
     C.tubeMap (C.closedHoleEquiv hc h3 0) ((𝒦).tubeThree x) =
       C.closedChart hc h3 ((𝒦).liftP x) := by
   rw [(𝒦).liftP_eq_outerFwd_tubeThree hd hs]
-  exact (C.closedChart_outerFwd hc h3 (norm_tubeThree_fst _ hd)).symm
+  exact (C.closedChart_outerFwd hc h3 (norm_tubeThree_fst (𝒦) hd)).symm
 
 theorem tubeOne_eq_liftM {x : ModelCoordinates} (hd : conj (hb x) ∈ discOne (𝒦).D)
     (hs : (𝒦).σ.rotOne (conj (hb x)) ≠ 0 ∧
@@ -451,7 +451,7 @@ theorem tubeOne_eq_liftM {x : ModelCoordinates} (hd : conj (hb x) ∈ discOne (�
   unfold HypDatum.liftM
   rw [(𝒦).liftP_eq_seamFwd_tubeOne hd' hs', ← seamFwd_conjPair,
     (𝒦).conjPair_tubeOne_reflect hd]
-  exact (C.closedChart_seamFwd_one hc h3 hne (norm_tubeOne_rotThreeInv_fst _ hd)).symm
+  exact (C.closedChart_seamFwd_one hc h3 hne (norm_tubeOne_rotThreeInv_fst (𝒦) hd)).symm
 
 theorem tubeTwo_eq_liftM {x : ModelCoordinates} (hd : hb x ∈ discTwo (𝒦).D)
     (hs : (𝒦).σ.rotTwo (conj (hb x)) ≠ 0 ∧
@@ -465,11 +465,11 @@ theorem tubeTwo_eq_liftM {x : ModelCoordinates} (hd : hb x ∈ discTwo (𝒦).D)
       arg ((𝒦).σ.rotTwo (hb (reflectMap (𝒦).c₀ x))) < 3 * (𝒦).σ.θ₂ / 2 := by
     rw [HypDatum.hb_reflectMap]; exact hs
   have hne : ((𝒦).tubeTwo x).1 ≠ 0 :=
-    tubeTwo_fst_ne_zero _ (rotTwo_ne_zero_of_conj (𝒦).hσ hs.1)
+    tubeTwo_fst_ne_zero (𝒦) (rotTwo_ne_zero_of_conj (𝒦).hσ hs.1)
   unfold HypDatum.liftM
   rw [(𝒦).liftP_eq_seamFwd_tubeTwo hd' hs', ← seamFwd_conjPair,
     (𝒦).conjPair_tubeTwo_reflect hd]
-  exact (C.closedChart_seamFwd_two hc h3 hne (norm_tubeTwo_fst _ hd)).symm
+  exact (C.closedChart_seamFwd_two hc h3 hne (norm_tubeTwo_fst (𝒦) hd)).symm
 
 theorem tubeThree_eq_liftM {x : ModelCoordinates} (hd : hb x ∈ discThree (𝒦).D)
     (hs : conj (hb x) ≠ 0 ∧ -((𝒦).σ.θ₃ / 2) < arg (conj (hb x)) ∧
@@ -485,7 +485,7 @@ theorem tubeThree_eq_liftM {x : ModelCoordinates} (hd : hb x ∈ discThree (𝒦
   unfold HypDatum.liftM
   rw [(𝒦).liftP_eq_outerFwd_tubeThree hd' hs', ← outerFwd_conjPair,
     (𝒦).conjPair_tubeThree_reflect x]
-  exact (C.closedChart_outerFwd hc h3 (norm_tubeThree_fst _ hd)).symm
+  exact (C.closedChart_outerFwd hc h3 (norm_tubeThree_fst (𝒦) hd)).symm
 
 theorem hypMap_of_main {x : ModelCoordinates} (hm : hb x ∈ mainSet (𝒦).D) :
     hypMap C hc h3 (𝒦) x = C.closedChart hc h3 ((𝒦).liftP x) := by
@@ -527,7 +527,7 @@ theorem isLocalDiffeomorphAt_hypMap {x : ModelCoordinates} (hx : x ∈ hypDomain
     fun hS h => (hS.preimage continuous_hb).mem_nhds h
   have htube : ∀ (m : Fin d.fillingCount) {y : ℂ × Circle}, ‖y.1‖ < 1 →
       IsLocalDiffeomorphAt PlaneCircleModel (𝓡 3) ∞ (C.tubeMap m) y :=
-    fun m y hy => C.isLocalDiffeomorphAt_tubeMap (by linarith [C.ε_pos])
+    fun m y hy => C.isLocalDiffeomorphAt_tubeMap (by linarith only [hy, C.ε_pos])
   change hb x ∈ hypBase (𝒦) at hx
   simp only [hypBase, mem_union, mem_ofPred_eq] at hx
   rcases hx with ((((hm | hm) | hd) | hd) | hd) | hd
@@ -535,18 +535,18 @@ theorem isLocalDiffeomorphAt_hypMap {x : ModelCoordinates} (hx : x ∈ hypDomain
         (Filter.eventuallyEq_of_mem (hpre (isOpen_mainSet (𝒦).hσ) hm)
           (fun y hy => hypMap_of_main C hc h3 hχ D hy))
         (IsLocalDiffeomorphAt.comp (hf := (𝒦).isLocalDiffeomorphAt_liftP hm)
-          (hg := C.isLocalDiffeomorphAt_closedChart hc h3 (liftP_mem_closedDomain _ hm)))
+          (hg := C.isLocalDiffeomorphAt_closedChart hc h3 (liftP_mem_closedDomain (𝒦) hm)))
   · refine IsLocalDiffeomorphAt.of_eventuallyEq
         (Filter.eventuallyEq_of_mem
           (hpre ((isOpen_mainSet (𝒦).hσ).preimage Complex.continuous_conj) hm)
           (fun y hy => hypMap_of_conjMain C hc h3 hχ D hy))
         (IsLocalDiffeomorphAt.comp (hf := (𝒦).isLocalDiffeomorphAt_liftM hm)
-          (hg := C.isLocalDiffeomorphAt_closedChart hc h3 (liftM_mem_closedDomain _ hm)))
+          (hg := C.isLocalDiffeomorphAt_closedChart hc h3 (liftM_mem_closedDomain (𝒦) hm)))
   · refine IsLocalDiffeomorphAt.of_eventuallyEq
       (Filter.eventuallyEq_of_mem (hpre (isOpen_discOne (𝒦).hσ) hd)
-        (fun y hy => hypMap_of_discOne C hc h3 _ hy))
+        (fun y hy => hypMap_of_discOne C hc h3 (𝒦) hy))
       (IsLocalDiffeomorphAt.comp (hf := (𝒦).isLocalDiffeomorphAt_tubeOne hd)
-        (hg := htube _ (norm_tubeOne_fst _ hd)))
+        (hg := htube (C.closedHoleEquiv hc h3 1) (norm_tubeOne_fst (𝒦) hd)))
   · have hd' : conj (hb x) ∈ discOne (𝒦).D := (mem_discOneMirror_iff _).1 hd
     have hr : hb ((𝒦).screwThree.symm x) ∈ discOne (𝒦).D := by
       rw [HypDatum.screwThree_symm, HypDatum.hb_rotThreeInv]
@@ -557,7 +557,7 @@ theorem isLocalDiffeomorphAt_hypMap {x : ModelCoordinates} (hx : x ∈ hypDomain
       (hg := htube (C.closedHoleEquiv hc h3 1) (by
         change ‖((𝒦).tubeOne ((𝒦).screwThree.symm x)).1‖ < 1
         rw [HypDatum.screwThree_symm]
-        exact norm_tubeOne_rotThreeInv_fst _ hd'))
+        exact norm_tubeOne_rotThreeInv_fst (𝒦) hd'))
     refine IsLocalDiffeomorphAt.of_eventuallyEq
       (Filter.eventuallyEq_of_mem (hpre (isOpen_discOneMirror (𝒦).hσ) hd)
         (fun y hy => ?_)) h2
@@ -568,12 +568,12 @@ theorem isLocalDiffeomorphAt_hypMap {x : ModelCoordinates} (hx : x ∈ hypDomain
       (Filter.eventuallyEq_of_mem (hpre (isOpen_discTwo (𝒦).hσ) hd)
         (fun y hy => hypMap_of_discTwo C hc h3 _ hy))
       (IsLocalDiffeomorphAt.comp (hf := (𝒦).isLocalDiffeomorphAt_tubeTwo hd)
-        (hg := htube _ (norm_tubeTwo_fst _ hd)))
+        (hg := htube (C.closedHoleEquiv hc h3 2) (norm_tubeTwo_fst (𝒦) hd)))
   · refine IsLocalDiffeomorphAt.of_eventuallyEq
       (Filter.eventuallyEq_of_mem (hpre isOpen_discThree hd)
         (fun y hy => hypMap_of_discThree C hc h3 _ hy))
       (IsLocalDiffeomorphAt.comp (hf := (𝒦).isLocalDiffeomorphAt_tubeThree x)
-        (hg := htube _ (norm_tubeThree_fst _ hd)))
+        (hg := htube (C.closedHoleEquiv hc h3 0) (norm_tubeThree_fst (𝒦) hd)))
 
 end Map
 

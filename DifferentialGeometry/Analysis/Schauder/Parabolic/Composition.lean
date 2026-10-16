@@ -64,9 +64,10 @@ theorem continuousMultilinearCurryFin1_parabolicSpatialJet_one_parabolicSpatialP
     c1PullbackGradient (fderiv Real phi p.space)
       (continuousMultilinearCurryFin1 Real W F
         (iteratedFDeriv Real 1 (u p.time) (phi p.space)))
-  rw [continuousMultilinearCurryFin1_iteratedFDeriv_one_eq_fderiv
-    (f := u p.time) (x := phi p.space)]
-  exact continuousMultilinearCurryFin1_iteratedFDeriv_one_comp hu hphi
+  exact (continuousMultilinearCurryFin1_iteratedFDeriv_one_comp hu hphi).trans
+    (congrArg (fun z => c1PullbackGradient (fderiv Real phi p.space) z)
+      (continuousMultilinearCurryFin1_iteratedFDeriv_one_eq_fderiv
+        (f := u p.time) (x := phi p.space)).symm)
 
 theorem hessianCurryEquiv_parabolicSpatialJet_two_parabolicSpatialPullback
     {phi : V → W} {u : Real → W → F} {p : ParabolicPoint V}
@@ -90,9 +91,12 @@ theorem hessianCurryEquiv_parabolicSpatialJet_two_parabolicSpatialPullback
         (iteratedFDeriv Real 1 (u p.time) (phi p.space)))
       (hessianCurryEquiv W F
         (iteratedFDeriv Real 2 (u p.time) (phi p.space)))
-  rw [continuousMultilinearCurryFin1_iteratedFDeriv_one_eq_fderiv
-    (f := u p.time) (x := phi p.space)]
-  exact hessianCurryEquiv_iteratedFDeriv_two_comp hu hphi
+  exact (hessianCurryEquiv_iteratedFDeriv_two_comp hu hphi).trans
+    (congrArg (fun z => c2PullbackHessian (fderiv Real phi p.space)
+        (hessianCurryEquiv V W (iteratedFDeriv Real 2 phi p.space)) z
+        (hessianCurryEquiv W F (iteratedFDeriv Real 2 (u p.time) (phi p.space))))
+      (continuousMultilinearCurryFin1_iteratedFDeriv_one_eq_fderiv
+        (f := u p.time) (x := phi p.space)).symm)
 
 theorem holderWith_continuousMultilinearCurryFin1_parabolicSpatialJet_one
     {R : Set (ParabolicPoint W)} {u : Real → W → F}
@@ -240,25 +244,23 @@ theorem eParabolicC2HolderGaugeWithLowerJetsOn_parabolicSpatialPullback_le
     have hcomp :=
       (continuousMultilinearCurryFin1 Real V F).symm.lipschitzWith.holderWith.comp
         hgradientCurry
-    have hcomp' : HolderWith
-        (c1PullbackGradientHolderConst K1
-          (C * L ^ (alpha : Real)) M1 C) alpha
+    have hfun : (Q.domRestrict (parabolicSpatialJet 1 w)) =
         ((continuousMultilinearCurryFin1 Real V F).symm ∘
           fun p : Q => c1PullbackGradient
             (fderiv Real phi p.1.space)
             (continuousMultilinearCurryFin1 Real W F
               (parabolicSpatialJet 1 u (parabolicMap phi p.1)))) := by
-      simpa only [NNReal.coe_one, NNReal.rpow_one, one_mul] using hcomp
-    convert hcomp' using 1
-    funext p
-    apply (continuousMultilinearCurryFin1 Real V F).injective
-    simp only [Function.comp_apply, Set.domRestrict_apply,
-      LinearIsometryEquiv.apply_symm_apply]
-    exact
-      continuousMultilinearCurryFin1_parabolicSpatialJet_one_parabolicSpatialPullback
-        ((hu.1 (parabolicMap phi p.1) (hQR p.2)).differentiableAt
-          (by norm_num))
-        ((hphi p.1 p.2).differentiableAt (by norm_num))
+      funext p
+      apply (continuousMultilinearCurryFin1 Real V F).injective
+      simp only [Function.comp_apply, Set.domRestrict_apply,
+        LinearIsometryEquiv.apply_symm_apply]
+      exact
+        continuousMultilinearCurryFin1_parabolicSpatialJet_one_parabolicSpatialPullback
+          ((hu.1 (parabolicMap phi p.1) (hQR p.2)).differentiableAt
+            (by norm_num))
+          ((hphi p.1 p.2).differentiableAt (by norm_num))
+    rw [hfun]
+    simpa only [NNReal.coe_one, NNReal.rpow_one, one_mul] using hcomp
   have hhessian : HolderWith
       (c2PullbackHessianHolderConst K1 K2
         (C * L ^ (alpha : Real)) (C * L ^ (alpha : Real))
@@ -266,10 +268,7 @@ theorem eParabolicC2HolderGaugeWithLowerJetsOn_parabolicSpatialPullback_le
       (Q.domRestrict (parabolicSpatialJet 2 w)) := by
     have hcomp := (hessianCurryEquiv V F).symm.lipschitzWith.holderWith.comp
       hhessianCurry
-    have hcomp' : HolderWith
-        (c2PullbackHessianHolderConst K1 K2
-          (C * L ^ (alpha : Real)) (C * L ^ (alpha : Real))
-          M1 M2 C C) alpha
+    have hfun : (Q.domRestrict (parabolicSpatialJet 2 w)) =
         ((hessianCurryEquiv V F).symm ∘
           fun p : Q => c2PullbackHessian
             (fderiv Real phi p.1.space)
@@ -279,14 +278,14 @@ theorem eParabolicC2HolderGaugeWithLowerJetsOn_parabolicSpatialPullback_le
               (parabolicSpatialJet 1 u (parabolicMap phi p.1)))
             (hessianCurryEquiv W F
               (parabolicSpatialJet 2 u (parabolicMap phi p.1)))) := by
-      simpa only [NNReal.coe_one, NNReal.rpow_one, one_mul] using hcomp
-    convert hcomp' using 1
-    funext p
-    apply (hessianCurryEquiv V F).injective
-    simp only [Function.comp_apply, Set.domRestrict_apply,
-      LinearIsometryEquiv.apply_symm_apply]
-    exact hessianCurryEquiv_parabolicSpatialJet_two_parabolicSpatialPullback
-      (hu.1 (parabolicMap phi p.1) (hQR p.2)) (hphi p.1 p.2)
+      funext p
+      apply (hessianCurryEquiv V F).injective
+      simp only [Function.comp_apply, Set.domRestrict_apply,
+        LinearIsometryEquiv.apply_symm_apply]
+      exact hessianCurryEquiv_parabolicSpatialJet_two_parabolicSpatialPullback
+        (hu.1 (parabolicMap phi p.1) (hQR p.2)) (hphi p.1 p.2)
+    rw [hfun]
+    simpa only [NNReal.coe_one, NNReal.rpow_one, one_mul] using hcomp
   have hvalue : HolderWith (C * L ^ (alpha : Real)) alpha
       (Q.domRestrict (fun p => w p.time p.space)) := by
     intro p q
@@ -317,28 +316,45 @@ theorem eParabolicC2HolderGaugeWithLowerJetsOn_parabolicSpatialPullback_le
         parabolicMap_space, norm_iteratedFDeriv_zero] using
         parabolicSpatialJet_norm_le (j := 0) hbase (by norm_num) (hQR hp)
     · dsimp only [Cspatial]
-      rw [← (continuousMultilinearCurryFin1 Real V F).norm_map,
-        continuousMultilinearCurryFin1_parabolicSpatialJet_one_parabolicSpatialPullback
-          ((hu.1 (parabolicMap phi p) (hQR hp)).differentiableAt
-            (by norm_num))
-          ((hphi p hp).differentiableAt (by norm_num))]
-      exact (norm_c1PullbackGradient_le _ _).trans (by
-        change _ ≤ (C : Real) * (M1 : Real)
-        gcongr
-        · exact hDuNorm ⟨p, hp⟩
-        · exact hDphiNorm p hp)
+      calc ‖parabolicSpatialJet 1 w p‖
+          = ‖continuousMultilinearCurryFin1 Real V F
+              (parabolicSpatialJet 1 w p)‖ :=
+            ((continuousMultilinearCurryFin1 Real V F).norm_map
+              (parabolicSpatialJet 1 w p)).symm
+        _ = ‖c1PullbackGradient (fderiv Real phi p.space)
+              (continuousMultilinearCurryFin1 Real W F
+                (parabolicSpatialJet 1 u (parabolicMap phi p)))‖ := by
+            rw [continuousMultilinearCurryFin1_parabolicSpatialJet_one_parabolicSpatialPullback
+              ((hu.1 (parabolicMap phi p) (hQR hp)).differentiableAt
+                (by norm_num))
+              ((hphi p hp).differentiableAt (by norm_num))]
+        _ ≤ (C : Real) * (M1 : Real) :=
+            (norm_c1PullbackGradient_le _ _).trans
+              (mul_le_mul (hDuNorm ⟨p, hp⟩) (hDphiNorm p hp)
+                (norm_nonneg _) (NNReal.coe_nonneg C))
     · dsimp only [Cspatial]
-      rw [← (hessianCurryEquiv V F).norm_map,
-        hessianCurryEquiv_parabolicSpatialJet_two_parabolicSpatialPullback
-          (hu.1 (parabolicMap phi p) (hQR hp)) (hphi p hp)]
-      exact (norm_c2PullbackHessian_le _ _ _ _).trans (by
-        change _ ≤ (C : Real) * (M2 : Real) +
-          (C : Real) * (M1 : Real) ^ 2
-        gcongr
-        · exact hDuNorm ⟨p, hp⟩
-        · exact hD2phiNorm p hp
-        · exact hD2uNorm ⟨p, hp⟩
-        · exact hDphiNorm p hp)
+      calc ‖parabolicSpatialJet 2 w p‖
+          = ‖hessianCurryEquiv V F (parabolicSpatialJet 2 w p)‖ :=
+            ((hessianCurryEquiv V F).norm_map
+              (parabolicSpatialJet 2 w p)).symm
+        _ = ‖c2PullbackHessian (fderiv Real phi p.space)
+              (hessianCurryEquiv V W (iteratedFDeriv Real 2 phi p.space))
+              (continuousMultilinearCurryFin1 Real W F
+                (parabolicSpatialJet 1 u (parabolicMap phi p)))
+              (hessianCurryEquiv W F
+                (parabolicSpatialJet 2 u (parabolicMap phi p)))‖ := by
+            rw [hessianCurryEquiv_parabolicSpatialJet_two_parabolicSpatialPullback
+              (hu.1 (parabolicMap phi p) (hQR hp)) (hphi p hp)]
+        _ ≤ (C : Real) * (M2 : Real) + (C : Real) * (M1 : Real) ^ 2 :=
+            (norm_c2PullbackHessian_le _ _ _ _).trans
+              (add_le_add
+                (mul_le_mul (hDuNorm ⟨p, hp⟩) (hD2phiNorm p hp)
+                  (norm_nonneg _) (NNReal.coe_nonneg C))
+                (mul_le_mul (hD2uNorm ⟨p, hp⟩)
+                  (pow_le_pow_left₀ (norm_nonneg (fderiv Real phi p.space))
+                    (hDphiNorm p hp) 2)
+                  (pow_nonneg (norm_nonneg (fderiv Real phi p.space)) 2)
+                  (NNReal.coe_nonneg C)))
   have htime : ∀ p ∈ Q, ‖parabolicTimeDerivative w p‖ ≤ C := by
     intro p hp
     dsimp only [w]

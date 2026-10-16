@@ -91,9 +91,8 @@ theorem period_div (x : ModelCoordinates) (m : ℤ) :
   have h : (x + GC.Geometry.fibreShift (2 * Real.pi * m)) 2 = x 2 + 2 * Real.pi * m := by
     simp [GC.Geometry.fibreShift]
   rw [h, K.period]
-  have hℓ := K.ℓ_ne
   push_cast
-  field_simp
+  field_simp [K.ℓ_ne]
 
 end Shift
 
@@ -118,8 +117,7 @@ theorem tubeThree_screwZero (x : ModelCoordinates) :
   have hs : K.sThree (screwDiffeomorph K.screwZeroAngle K.screwZeroShift x) =
       K.sThree x - K.q₃ / K.σ.p₃ := by
     simp only [sThree, two_screwZero, k₃]
-    have hℓ := K.ℓ_ne
-    field_simp
+    field_simp [K.ℓ_ne]
     ring
   unfold tubeThree
   rw [hs, planeOf_screwZero]
@@ -156,7 +154,7 @@ theorem liftM_screwZero {y : ModelCoordinates} (hV : planeOf y ∈ K.D.V 1)
   have hℓ := K.ℓ_ne
   have hA : (K.c₀ - (y 2 - K.ℓ * K.k₃)) / K.ℓ = K.k₁ + K.k₂ + K.k₃ - y 2 / K.ℓ := by
     unfold c₀
-    field_simp
+    field_simp [K.ℓ_ne]
     ring
   rw [hA]
   rw [phase_e] at hθ
@@ -172,7 +170,7 @@ theorem exp_screw_pow {p : ℕ} (hp : 0 < p) :
   have hp0 : (p : ℂ) ≠ 0 := by exact_mod_cast hp.ne'
   have : (p : ℂ) * (((-2 * Real.pi / p : ℝ) : ℂ) * I) = (-1 : ℤ) * (2 * Real.pi * I) := by
     push_cast
-    field_simp
+    field_simp [hp0]
   rw [this]
   exact exp_int_mul_two_pi_mul_I (-1)
 
@@ -273,7 +271,7 @@ theorem liftM_screwTwoInv {y : ModelCoordinates} (hV : planeOf y ∈ K.D.V 2)
       simp only [centred, ofPlane_apply_two, psiS, ← hzdef]
       ring
     rw [h1, h2, hψ'] at hm
-    linarith
+    linarith only [hm]
   have hθ := K.phase.theta_wallTwo (z := z) (z' := K.σ.refl 2 z) hre1 hre2 hn K.ℓ_ne hclose
   unfold liftM liftP conjPair
   rw [planeOf_reflectMap, hz', Complex.conj_conj, hfl, Complex.conj_conj, reflectMap_two]
@@ -291,8 +289,8 @@ theorem liftM_screwTwoInv {y : ModelCoordinates} (hV : planeOf y ∈ K.D.V 2)
   unfold c₀
   rw [hk2]
   push_cast
-  field_simp
-  field_simp at hθ
+  field_simp [K.ℓ_ne, hp2]
+  field_simp [K.ℓ_ne, hp2] at hθ
   simp only [phase_v₂] at hθ
   simp only [← hzdef]
   linear_combination (K.σ.p₂ : ℝ) * hθ + 2 * Real.pi * (K.σ.p₂ : ℝ) * m * hper

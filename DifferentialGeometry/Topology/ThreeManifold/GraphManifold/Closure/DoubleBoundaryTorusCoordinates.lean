@@ -149,22 +149,25 @@ theorem exists_doubleBoundaryTorusCoordinates :
     have hd0 : 0 ≤ s / δ1 := div_nonneg hs hδ1.le
     have hd1 : s / δ1 < 1 := (div_lt_one hδ1).mpr hlt
     rw [doubleBoundaryLeftSeamChart_apply N K1 hN hK1 Q T2 hcut2 hcomp2 T1 j1
-      (t, -(s / δ1)) ⟨by linarith, by linarith⟩, hL1 t s hs hlt]
+      (t, -(s / δ1))
+      ⟨neg_lt_neg hd1, lt_of_le_of_lt (neg_nonpos.mpr hd0) zero_lt_one⟩,
+      hL1 t s hs hlt]
   · intro t s hs hlt
     have hd0 : 0 ≤ s / δ1 := div_nonneg hs hδ1.le
     have hd1 : s / δ1 < 1 := (div_lt_one hδ1).mpr hlt
     rw [doubleBoundaryLeftSeamChart_apply N K1 hN hK1 Q T2 hcut2 hcomp2 T1 j1
-      (t, s / δ1) ⟨by linarith, by linarith⟩, hR1 t s hs hlt]
+      (t, s / δ1) ⟨lt_of_lt_of_le (neg_lt_zero.mpr zero_lt_one) hd0, hd1⟩,
+      hR1 t s hs hlt]
   · intro t s hs hlt
     have hd0 : 0 ≤ s / δ1 := div_nonneg hs hδ1.le
-    have hd2 : s / δ1 < δ2 := (div_lt_iff₀ hδ1).mpr (by nlinarith)
+    have hd2 : s / δ1 < δ2 := (div_lt_iff₀ hδ1).mpr (by rw [mul_comm]; exact hlt)
     simp only [seamFlipChart_apply, neg_neg]
     change T2.seam j2 (f1 t, s / (δ1 * δ2)) = _
     rw [← div_div, hR2 (f1 t) (s / δ1) hd0 hd2, f1.symm_apply_apply,
       BoundaryTori.shrink_collar_apply, doubleDepth_halfPoint hδ1 hs]
   · intro t s hs hlt
     have hd0 : 0 ≤ s / δ1 := div_nonneg hs hδ1.le
-    have hd2 : s / δ1 < δ2 := (div_lt_iff₀ hδ1).mpr (by nlinarith)
+    have hd2 : s / δ1 < δ2 := (div_lt_iff₀ hδ1).mpr (by rw [mul_comm]; exact hlt)
     have hp : (f1 t, halfPoint (s / δ1) hd0) ∈ halfCollarSource := by
       change s / δ1 < 1
       exact hd2.trans_le hδ21

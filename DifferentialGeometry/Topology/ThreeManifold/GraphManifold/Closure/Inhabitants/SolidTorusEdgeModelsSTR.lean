@@ -92,7 +92,7 @@ theorem isPreconnected_cbase_STR :
 def cbasePoint_STR : Base1_STR := ⟨EuclideanSpace.single (0 : Fin 1) 0, trivial⟩
 
 theorem cbasePoint_mem_STR : cbasePoint_STR ∈ (Subtype.val ⁻¹' edgeC2_STR : Set Base1_STR) := by
-  simp [cbasePoint_STR, edgeC2_STR]
+  exact ⟨le_refl (0 : ℝ), zero_le_one⟩
 
 /-- The unique component of `C₂`. -/
 def cbaseComp_STR : ActualComponent (Subtype.val ⁻¹' edgeC2_STR : Set Base1_STR) :=
@@ -126,12 +126,10 @@ def intervalBase_STR (t : Icc (0 : ℝ) 1) : Base1_STR :=
 
 theorem intervalBase_embedding_STR :
     IsSmoothEmbedding (𝓡∂ 1) (𝓡 1) ∞ intervalBase_STR := by
-  have h := (isSmoothEmbedding_subtypeVal_Icc (x := (0 : ℝ)) (y := 1)
-    (n := ∞)).continuousLinearEquiv_comp e1_STR.symm
-  have h2 := h.diffeomorph_comp
+  exact ((isSmoothEmbedding_subtypeVal_Icc (x := (0 : ℝ)) (y := 1)
+    (n := ∞)).continuousLinearEquiv_comp e1_STR.symm).diffeomorph_comp
     (openDiffeomorphOfForall (I := 𝓡 1)
       (⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 1))) (fun _ => trivial)).symm
-  exact h2
 
 theorem intervalBase_range_STR :
     range intervalBase_STR = (Subtype.val ⁻¹' edgeC2_STR : Set Base1_STR) := by
@@ -157,11 +155,7 @@ theorem eq_single_STR (v : EuclideanSpace ℝ (Fin 1)) :
 theorem endpoint_mem_frontier_STR (b : Bool) :
     intervalBase_STR (iccEnd b) ∈ frontier (Subtype.val ⁻¹' edgeC2_STR : Set Base1_STR) := by
   rw [frontier_cbase_STR]
-  cases b
-  · left
-    simp [intervalBase_STR, iccEnd]
-  · right
-    simp [intervalBase_STR, iccEnd]
+  cases b <;> simp [intervalBase_STR, iccEnd]
 
 /-- The two endpoints of the edge base. -/
 def endpointEquiv_STR : (Fin 1 × Bool) ≃
@@ -171,9 +165,7 @@ def endpointEquiv_STR : (Fin 1 × Bool) ≃
   left_inv := by
     rintro ⟨i, b⟩
     refine Prod.ext (Subsingleton.elim _ _) ?_
-    cases b
-    · simp [intervalBase_STR, iccEnd]
-    · simp [intervalBase_STR, iccEnd]
+    cases b <;> simp [intervalBase_STR, iccEnd]
   right_inv := by
     rintro ⟨c, hc⟩
     have he : c ∈ {c : Base1_STR | (c.val : EuclideanSpace ℝ (Fin 1)) 0 = 0 ∨
@@ -187,12 +179,10 @@ def endpointEquiv_STR : (Fin 1 × Bool) ≃
     rcases he with h0 | h1
     · have hne : ¬ (c.val : EuclideanSpace ℝ (Fin 1)) 0 = 1 := by
         rw [h0]
-        norm_num
-      rw [decide_eq_false hne]
-      rw [eq_single_STR c.val, h0]
+        exact zero_ne_one
+      rw [decide_eq_false hne, eq_single_STR c.val, h0]
       simp [iccEnd]
-    · rw [decide_eq_true h1]
-      rw [eq_single_STR c.val, h1]
+    · rw [decide_eq_true h1, eq_single_STR c.val, h1]
       simp [iccEnd]
 
 
@@ -215,7 +205,7 @@ theorem wholeComponent_eq_STR :
     rw [cbaseComp_val_STR]
     change (edgeProj_STR ⟨y, hy⟩) ∈ edgeC2_STR
     rw [edgeProj_eq_single_STR hy]
-    simpa [edgeC2_STR] using ht
+    exact ht
 
 /-- **The component models of the edge bundle**: one interval component `[0, 1]`, no circle
 component. -/
@@ -234,8 +224,7 @@ def edgeComponentModels_STR : EdgeComponentModels (edgeBundle_STR Z) where
   intervalTriv _ := edgeHandle_STR
   intervalTriv_range _ := by
     change range handleMap_STR = _
-    rw [range_handleMap_STR]
-    exact (wholeComponent_eq_STR Z).symm
+    exact range_handleMap_STR.trans (wholeComponent_eq_STR Z).symm
   intervalTriv_proj _ w t := by
     have hp := rho2_handleEuclid_lt_STR (w, t)
     have hy : handleMap_STR (w, t) ∈ edgeParent_STR := edgeToW_mem_parent_STR hp
@@ -245,18 +234,16 @@ def edgeComponentModels_STR : EdgeComponentModels (edgeBundle_STR Z) where
     rw [edgeProj_eq_single_STR hy]
     congr 1
     change tOf_STR (sphereSecond (edgeToW_STR (handleEuclid_STR (w, t))).val) = t.val
-    rw [tOf_edgeToW_STR hp]
-    simp [handleEuclid_apply_STR, cellPt_STR]
+    rw [tOf_edgeToW_STR hp, handleEuclid_apply_STR]
+    exact ofCoords_two_STI (w.val 0) (w.val 1) t.val
   intervalTriv_disk _ t := by
     rw [disk_eq_STR]
     change range (fun w : ClosedCell 2 => edgeToW_STR (cellPt_STR w t.val)) = _
-    rw [range_edgeSlice_STR]
-    rfl
+    exact range_edgeSlice_STR t.val
   intervalTriv_rim _ t := by
     rw [rim_eq_STR]
     change (fun w : ClosedCell 2 => edgeToW_STR (cellPt_STR w t.val)) '' diskRim = _
-    rw [slice_rim_STR]
-    rfl
+    exact slice_rim_STR t.val
   circleTriv j := j.elim0
   circleTriv_smooth j := j.elim0
   circleTriv_mfderiv j := j.elim0

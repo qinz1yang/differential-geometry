@@ -202,9 +202,9 @@ theorem positiveBufferedSlabWedgeConjugateHomotopy_zero
     positiveBufferedSlabWedgeConjugateHomotopy E e c ρ (0, x) = x := by
   rw [positiveBufferedSlabWedgeConjugateHomotopy]
   have hinner : e.conjugateMap (fun p => positiveBufferedWedgeHomotopy c ρ (0, p)) = id := by
-    convert e.conjugateMap_id using 2
-    funext p
-    simp
+    have hfun : (fun p : ℝ × ℝ × ℝ => positiveBufferedWedgeHomotopy c ρ (0, p)) = id :=
+      funext fun p => (positiveBufferedWedgeHomotopy c ρ).map_zero_left p
+    rw [hfun, e.conjugateMap_id]
   rw [hinner, E.conjugateMap_id]
   rfl
 
@@ -216,9 +216,9 @@ theorem negativeBufferedSlabWedgeConjugateHomotopy_zero
     negativeBufferedSlabWedgeConjugateHomotopy E e c ρ (0, x) = x := by
   rw [negativeBufferedSlabWedgeConjugateHomotopy]
   have hinner : e.conjugateMap (fun p => negativeBufferedWedgeHomotopy c ρ (0, p)) = id := by
-    convert e.conjugateMap_id using 2
-    funext p
-    simp
+    have hfun : (fun p : ℝ × ℝ × ℝ => negativeBufferedWedgeHomotopy c ρ (0, p)) = id :=
+      funext fun p => (negativeBufferedWedgeHomotopy c ρ).map_zero_left p
+    rw [hfun, e.conjugateMap_id]
   rw [hinner, E.conjugateMap_id]
   rfl
 
@@ -233,7 +233,10 @@ theorem positiveBufferedSlabWedgeConjugateHomotopy_one
     positiveBufferedSlabWedgeConjugate]
   congr 2
   funext p
-  simp
+  have hfun : (fun q : ℝ × ℝ × ℝ => positiveBufferedWedgeHomotopy c ρ ((1, x).1, q)) =
+      positiveBufferedWedgePush c ρ :=
+    funext fun q => (positiveBufferedWedgeHomotopy c ρ).map_one_left q
+  rw [hfun]
 
 theorem negativeBufferedSlabWedgeConjugateHomotopy_one
     {M : Type u} [TopologicalSpace M]
@@ -246,7 +249,10 @@ theorem negativeBufferedSlabWedgeConjugateHomotopy_one
     negativeBufferedSlabWedgeConjugate]
   congr 2
   funext p
-  simp
+  have hfun : (fun q : ℝ × ℝ × ℝ => negativeBufferedWedgeHomotopy c ρ ((1, x).1, q)) =
+      negativeBufferedWedgePush c ρ :=
+    funext fun q => (negativeBufferedWedgeHomotopy c ρ).map_one_left q
+  rw [hfun]
 
 theorem eqOn_positiveBufferedSlabWedgeConjugateHomotopy_id_compl_support
     {M : Type u} [TopologicalSpace M]

@@ -50,8 +50,6 @@ theorem radialSlimProj74_smooth : ContMDiff (𝓡∂ 3) (𝓡 1) ∞ radialSlimP
 theorem radialSlimProj74_submersion (x : radialCircleDomain) :
     Surjective (mfderiv (𝓡∂ 3) (𝓡 1) radialSlimProj74 x) := by
   have hreg := carrier_height_regular x.1 ⟨x.2.1, x.2.2.trans zero_lt_one⟩
-  have hh := DifferentialGeometry.mfderiv_restrict_open (I := 𝓡∂ 3) (J := 𝓘(ℝ, ℝ)) height
-    radialCircleDomain x
   have hsm : ContMDiff (𝓡∂ 3) 𝓘(ℝ, ℝ) ∞ (fun y : radialCircleDomain => height y.1) :=
     height_smooth.comp contMDiff_subtype_val
   have hhd : MDifferentiableAt (𝓡∂ 3) 𝓘(ℝ, ℝ) (fun y : radialCircleDomain => height y.1) x :=
@@ -60,21 +58,28 @@ theorem radialSlimProj74_submersion (x : radialCircleDomain) :
     e1Equiv74.contDiff.contMDiff
   have hL : MDifferentiableAt 𝓘(ℝ, ℝ) (𝓡 1) (e1Equiv74 : ℝ → EuclideanSpace ℝ (Fin 1))
       (height x.1) := hLs.mdifferentiableAt (by decide)
-  have hc := mfderiv_comp x hL hhd
   have hd : mfderiv 𝓘(ℝ, ℝ) (𝓡 1) (e1Equiv74 : ℝ → EuclideanSpace ℝ (Fin 1)) (height x.1) =
       (e1Equiv74 : ℝ →L[ℝ] EuclideanSpace ℝ (Fin 1)) := by
     rw [mfderiv_eq_fderiv]
     exact ContinuousLinearEquiv.fderiv e1Equiv74
   have hsurj :
       Surjective (mfderiv (𝓡∂ 3) 𝓘(ℝ, ℝ) (fun y : radialCircleDomain => height y.1) x) := by
-    rw [hh]
+    rw [DifferentialGeometry.mfderiv_restrict_open (I := 𝓡∂ 3) (J := 𝓘(ℝ, ℝ)) height
+      radialCircleDomain x]
     exact surjective_of_ne_zero_JN74 hreg
+  have hmf : mfderiv (𝓡∂ 3) (𝓡 1) radialSlimProj74 x =
+      (e1Equiv74 : ℝ →L[ℝ] EuclideanSpace ℝ (Fin 1)).comp
+        (mfderiv (𝓡∂ 3) 𝓘(ℝ, ℝ) (fun y : radialCircleDomain => height y.1) x) := by
+    change mfderiv (𝓡∂ 3) (𝓡 1) ((e1Equiv74 : ℝ → EuclideanSpace ℝ (Fin 1)) ∘
+      fun y : radialCircleDomain => height y.1) x =
+      (e1Equiv74 : ℝ →L[ℝ] EuclideanSpace ℝ (Fin 1)).comp
+        (mfderiv (𝓡∂ 3) 𝓘(ℝ, ℝ) (fun y : radialCircleDomain => height y.1) x)
+    rw [mfderiv_comp x hL hhd, hd]
+    rfl
   intro v
   obtain ⟨u, hu⟩ := hsurj (e1Equiv74.symm v)
   refine ⟨u, ?_⟩
-  change (mfderiv (𝓡∂ 3) (𝓡 1) ((e1Equiv74 : ℝ → EuclideanSpace ℝ (Fin 1)) ∘
-    fun y : radialCircleDomain => height y.1) x) u = v
-  rw [hc, hd]
+  rw [hmf]
   change e1Equiv74 (mfderiv (𝓡∂ 3) 𝓘(ℝ, ℝ) (fun y : radialCircleDomain => height y.1) x u) = v
   rw [hu]
   exact e1Equiv74.apply_symm_apply v
@@ -126,8 +131,7 @@ theorem radialCut74_slimSet : radialCut74.slimSet = radialSlims.union := by
     have h : t = height x := e1Equiv74.injective hte
     rw [h] at ht
     exact ht
-  · intro hx
-    obtain ⟨hlo, hhi⟩ := hx
+  · rintro ⟨hlo, hhi⟩
     refine ⟨⟨by linarith, by linarith⟩, height x, ⟨hlo, hhi⟩, rfl⟩
 
 end GC.GraphManifold.Assembly.FC39P0.X135Radial

@@ -26,9 +26,22 @@ private theorem hyperplane_inclusion_coordinates (x : E) :
     euclideanProductChart d (euclideanProductPoint d x 0) = (x, 0) :=
   (euclideanProductChart d).apply_symm_apply (x, 0)
 
+private theorem euclideanProductPoint_zero :
+    euclideanProductPoint d (0 : E) 0 = (0 : E') := by
+  change (euclideanProductChart d).symm (0 : E × ℝ) = (0 : E')
+  exact map_zero _
+
 private theorem continuous_hyperplane_inclusion :
-    Continuous (fun x : E => euclideanProductPoint d x 0) :=
-  (euclideanProductChart d).symm.continuous.comp (continuous_id.prodMk continuous_const)
+    Continuous (fun x : E => euclideanProductPoint d x 0) := by
+  have hg : Continuous (fun x : E => ((x, (0 : ℝ)) : E × ℝ)) :=
+    continuous_id.prodMk continuous_const
+  have hfun : (fun x : E => euclideanProductPoint d x 0) =
+      ((euclideanProductChart d).symm ∘ fun x : E => ((x, (0 : ℝ)) : E × ℝ)) := by
+    funext x
+    rw [Function.comp_apply]
+    exact (euclideanProductChart_symm_apply d (x, (0 : ℝ))).symm
+  rw [hfun]
+  exact (euclideanProductChart d).symm.continuous.comp hg
 
 theorem isOpen_euclideanHyperplaneSource {U : Set E'} (hU : IsOpen U) :
     IsOpen (euclideanHyperplaneSource U) :=
@@ -36,9 +49,18 @@ theorem isOpen_euclideanHyperplaneSource {U : Set E'} (hU : IsOpen U) :
 
 theorem continuousOn_euclideanHyperplaneTrace {U : Set E'} {F : E' → E'}
     (hF : ContinuousOn F U) :
-    ContinuousOn (euclideanHyperplaneTrace F) (euclideanHyperplaneSource U) :=
-  continuous_fst.comp_continuousOn ((euclideanProductChart d).continuous.comp_continuousOn
-    (hF.comp continuous_hyperplane_inclusion.continuousOn (fun _ hx => hx)))
+    ContinuousOn (euclideanHyperplaneTrace F) (euclideanHyperplaneSource U) := by
+  have hpt : ContinuousOn (fun x : E => euclideanProductPoint d x 0)
+      (euclideanHyperplaneSource U) :=
+    continuous_hyperplane_inclusion.continuousOn
+  have hFpt : ContinuousOn (fun x : E => F (euclideanProductPoint d x 0))
+      (euclideanHyperplaneSource U) :=
+    hF.comp hpt (fun _ hx => hx)
+  have hchart : ContinuousOn
+      (fun x : E => euclideanProductChart d (F (euclideanProductPoint d x 0)))
+      (euclideanHyperplaneSource U) :=
+    (euclideanProductChart d).continuous.comp_continuousOn hFpt
+  exact continuous_fst.comp_continuousOn hchart
 
 theorem injOn_euclideanHyperplaneTrace {U : Set E'} {F : E' → E'} (hFi : InjOn F U)
     (hplane : ∀ y ∈ U, (euclideanProductChart d y).2 = 0 →
@@ -73,8 +95,9 @@ theorem euclideanHyperplaneTrace_spec {U : Set E'} {F : E' → E'}
 
 theorem zero_mem_euclideanHyperplaneSource {U : Set E'} (h0 : (0 : E') ∈ U) :
     (0 : E) ∈ euclideanHyperplaneSource U := by
-  change euclideanProductPoint d 0 0 ∈ U
-  simpa [euclideanProductPoint] using h0
+  change euclideanProductPoint d (0 : E) 0 ∈ U
+  rw [euclideanProductPoint_zero]
+  exact h0
 
 theorem embeddingOrientationParity_hyperplaneTrace
     {U : Set E'} {F : E' → E'} (hU : IsOpen U)
@@ -90,8 +113,9 @@ theorem embeddingOrientationParity_hyperplaneTrace
         (continuousOn_euclideanHyperplaneTrace hF) (injOn_euclideanHyperplaneTrace hFi hplane)
         ⟨0, zero_mem_euclideanHyperplaneSource hU0⟩ := by
   have hzero : euclideanHyperplaneTrace F (0 : E) = 0 := by
+    have hchart0 : euclideanProductChart d (0 : E') = (0 : E × ℝ) := map_zero _
     unfold euclideanHyperplaneTrace
-    simp only [show euclideanProductPoint d 0 0 = 0 by simp [euclideanProductPoint], hF0, map_zero]
+    rw [euclideanProductPoint_zero, hF0, hchart0]
     rfl
   exact embeddingOrientationParity_eq_of_preserves_halfspaces
     (isOpen_euclideanHyperplaneSource hU) hU (continuousOn_euclideanHyperplaneTrace hF)

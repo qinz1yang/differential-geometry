@@ -68,26 +68,24 @@ theorem exists_arcPatternStraightening {ι : Type*} (P : ι → Set (ℝ × ℝ)
       obtain ⟨Φ, N, Ω, τ, hN, hΩ, hΦ, hτ, hcore, hcoreimg, hstart, htip, hZ, hD⟩ := ih
       set a := s₀ + (n : ℝ) * (δ / 2) with hadef
       have ha' : s₀ + ((n + 1 : ℕ) : ℝ) * (δ / 2) = a + δ / 2 := by
-        rw [hadef]
-        push_cast
-        ring
+        rw [hadef, Nat.cast_add, Nat.cast_one, add_mul, one_mul, add_assoc]
       rw [ha']
       set s := min a (1 : ℝ) with hsdef
       set s' := min (a + δ / 2) (1 : ℝ) with hs'def
       have hs₀a : s₀ ≤ a := by
         rw [hadef]
-        have : (0 : ℝ) ≤ n * (δ / 2) := by positivity
-        linarith
-      have hss' : s ≤ s' := min_le_min_right _ (by linarith)
+        exact le_add_of_nonneg_right (mul_nonneg (Nat.cast_nonneg n) (half_pos hδ).le)
+      have hss' : s ≤ s' := min_le_min_right _ (le_add_of_nonneg_right (half_pos hδ).le)
       rcases hss'.lt_or_eq with hlt | heq
       · have hsmem : s ∈ Icc s₀ (1 : ℝ) := ⟨le_min hs₀a hs₀1.le, min_le_right _ _⟩
         obtain ⟨r, hr⟩ := hleb s hsmem
         have hdiff : s' - s ≤ δ / 2 := by
           rcases le_total a (1 : ℝ) with h | h
           · rw [hsdef, min_eq_left h]
-            linarith [min_le_left (a + δ / 2) (1 : ℝ)]
+            exact sub_le_iff_le_add.mpr ((min_le_left (a + δ / 2) (1 : ℝ)).trans_eq (add_comm _ _))
           · rw [hsdef, min_eq_right h]
-            linarith [min_le_right (a + δ / 2) (1 : ℝ)]
+            exact sub_le_iff_le_add.mpr
+              ((min_le_right (a + δ / 2) (1 : ℝ)).trans (le_add_of_nonneg_left (half_pos hδ).le))
         have hs'1 : s' ≤ 1 := (min_le_right _ _).trans le_rfl
         have hs0 : 0 ≤ s := hs₀.le.trans hsmem.1
         have hcov : γ '' Icc s s' ⊆ S ∩ Ωf r := by
@@ -95,8 +93,8 @@ theorem exists_arcPatternStraightening {ι : Type*} (P : ι → Set (ℝ × ℝ)
           have hr'01 : r' ∈ Icc (0 : ℝ) 1 := ⟨hs0.trans hr'.1, hr'.2.trans hs'1⟩
           refine ⟨hγS r' hr'01, ?_⟩
           have hr'U : r' ∈ U r := hr (by
-            rw [mem_ball, Real.dist_eq, abs_of_nonneg (by linarith [hr'.1])]
-            linarith [hr'.2])
+            rw [mem_ball, Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr hr'.1)]
+            exact lt_of_le_of_lt ((sub_le_sub_right hr'.2 s).trans hdiff) (half_lt_self hδ))
           have h : r' ∈ U r ∩ Icc 0 1 := ⟨hr'U, hr'01⟩
           rw [← hUeq] at h
           exact h.1
@@ -114,8 +112,8 @@ theorem exists_arcPatternStraightening {ι : Type*} (P : ι → Set (ℝ × ℝ)
   obtain ⟨Φ, N, Ω, τ, hN, hΩ, hΦ, hτ, hcore, hcoreimg, hstart, htip, hZ, hD⟩ := hchain n
   have hmin : min (s₀ + n * (δ / 2)) (1 : ℝ) = (1 : ℝ) := by
     apply min_eq_right
-    rw [div_le_iff₀ (by positivity)] at hn
-    linarith
+    rw [div_le_iff₀ (half_pos hδ)] at hn
+    exact (sub_le_iff_le_add.mp hn).trans_eq (add_comm _ _)
   rw [hmin] at hcoreimg htip
   exact ⟨Φ, N, Ω, τ, hN, hΩ, hΦ, hτ, hcore, hcoreimg, hstart, htip, hZ, hD⟩
 

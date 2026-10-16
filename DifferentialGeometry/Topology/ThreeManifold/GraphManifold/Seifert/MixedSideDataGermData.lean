@@ -73,9 +73,11 @@ theorem ratio_pos {δ₂ : ℝ} (hδ₂ : 0 < δ₂) : 0 < δ₂ / G.δ_star :=
 theorem ratio_le_one {δ₂ : ℝ} (hδ₂ : δ₂ ≤ G.bound) : δ₂ / G.δ_star ≤ 1 := by
   apply (div_le_iff₀ G.δ_star_pos).mpr
   exact hδ₂.trans (by
-    rw [bound, one_mul]
-    simpa using mul_le_mul_of_nonneg_left
-      (min_le_left 1 (min (G.η false) (G.η true))) G.δ_star_pos.le)
+    calc
+      G.bound ≤ G.δ_star * 1 :=
+        mul_le_mul_of_nonneg_left (min_le_left 1 (min (G.η false) (G.η true)))
+          G.δ_star_pos.le
+      _ = 1 * G.δ_star := (mul_one G.δ_star).trans (one_mul G.δ_star).symm)
 
 theorem ratio_mul_lt {δ₂ s : ℝ} (hδ₂ : 0 < δ₂) (hbound : δ₂ ≤ G.bound)
     (hs : s < 1) (t : Bool) : (δ₂ / G.δ_star) * s < G.η t := by
@@ -88,8 +90,11 @@ theorem ratio_mul_lt {δ₂ s : ℝ} (hδ₂ : 0 < δ₂) (hbound : δ₂ ≤ G.
     cases t
     · exact min_le_left _ _
     · exact min_le_right _ _
-  exact (mul_lt_mul_of_pos_left hs (G.ratio_pos hδ₂)).trans_le
-    (by simpa using hr.trans he)
+  calc
+    (δ₂ / G.δ_star) * s < (δ₂ / G.δ_star) * 1 :=
+      mul_lt_mul_of_pos_left hs (G.ratio_pos hδ₂)
+    _ = δ₂ / G.δ_star := mul_one _
+    _ ≤ G.η t := hr.trans he
 
 end SideDataGerm
 

@@ -43,8 +43,12 @@ set_option hygiene false in
 local notation "𝒦" => sphDatum C hc h3 hχ D
 
 theorem window_of_sector {w : ℂ} {θ : ℝ} (hθ : 0 < θ) (h : 0 ≤ arg w ∧ arg w ≤ θ) :
-    -(θ / 2) < arg w ∧ arg w < 3 * θ / 2 :=
-  ⟨by linarith [h.1], by linarith [h.2]⟩
+    -(θ / 2) < arg w ∧ arg w < 3 * θ / 2 := by
+  have hθ2 : (0 : ℝ) < θ / 2 := half_pos hθ
+  have hθ3 : θ < 3 * θ / 2 := by
+    rw [show 3 * θ / 2 = θ + θ / 2 by ring]
+    exact lt_add_of_pos_right θ hθ2
+  exact ⟨lt_of_lt_of_le (neg_lt_zero.mpr hθ2) h.1, lt_of_le_of_lt h.2 hθ3⟩
 
 theorem sphFoldMap_of_triangle {x : ModelCoordinates} (hz : planeOf x ∈ (𝒦).σ.triangle)
     (hz0 : planeOf x ≠ 0) (hz1 : planeOf x ≠ (𝒦).σ.vertexOne)
@@ -56,7 +60,11 @@ theorem sphFoldMap_of_triangle {x : ModelCoordinates} (hz : planeOf x ∈ (𝒦)
       planeOf x ∈ L.discTwo ∨ planeOf x ∈ L.discThree, planeOf x ∈ sphBase L := by
     intro h
     simp only [sphBase, mem_union, mem_ofPred_eq]
-    tauto
+    rcases h with hm | hd | hd | hd
+    · exact Or.inl (Or.inl (Or.inl (Or.inl (Or.inl hm))))
+    · exact Or.inl (Or.inl (Or.inl (Or.inr hd)))
+    · exact Or.inl (Or.inr hd)
+    · exact Or.inr hd
   rcases hcov with ((hm | hd) | hd) | hd
   · exact ⟨sphFoldMap_of_main C hc h3 hχ D L hm, hdom (Or.inl hm)⟩
   · refine ⟨?_, hdom (Or.inr (Or.inl hd))⟩
@@ -82,7 +90,11 @@ theorem sphFoldMap_of_conjTriangle {x : ModelCoordinates}
       planeOf x ∈ L.discTwo ∨ planeOf x ∈ L.discThree, planeOf x ∈ sphBase L := by
     intro h
     simp only [sphBase, mem_union, mem_ofPred_eq]
-    tauto
+    rcases h with hm | hd | hd | hd
+    · exact Or.inl (Or.inl (Or.inl (Or.inl (Or.inr hm))))
+    · exact Or.inl (Or.inl (Or.inr hd))
+    · exact Or.inl (Or.inr hd)
+    · exact Or.inr hd
   rcases hcov with ((hm | hd) | hd) | hd
   · exact ⟨sphFoldMap_of_conjMain C hc h3 hχ D L hm, hdom (Or.inl hm)⟩
   · have hd' : planeOf x ∈ L.discOneMirror := hd
@@ -107,19 +119,17 @@ theorem sphFoldMap_of_conjTriangle {x : ModelCoordinates}
 
 theorem vertexOne_mem_discOne : (𝒦).σ.vertexOne ∈ L.discOne := by
   refine ⟨?_, ?_⟩
-  · rw [mul_comm, mul_conj]
-    have : (0 : ℝ) < 1 + normSq (𝒦).σ.vertexOne := by
-      have := normSq_nonneg (𝒦).σ.vertexOne; linarith
-    exact_mod_cast this.ne'
+  · rw [mul_comm, mul_conj, ← Complex.ofReal_one, ← Complex.ofReal_add]
+    exact Complex.ofReal_ne_zero.mpr
+      (ne_of_gt (add_pos_of_pos_of_nonneg zero_lt_one (normSq_nonneg _)))
   · rw [rotOne_eq_of_sph (𝒦).hσ]
     simp [discV, L.radOne_pos]
 
 theorem vertexTwo_mem_discTwo : (𝒦).σ.vertexTwo ∈ L.discTwo := by
   refine ⟨?_, ?_⟩
-  · rw [mul_comm, mul_conj]
-    have : (0 : ℝ) < 1 + normSq (𝒦).σ.vertexTwo := by
-      have := normSq_nonneg (𝒦).σ.vertexTwo; linarith
-    exact_mod_cast this.ne'
+  · rw [mul_comm, mul_conj, ← Complex.ofReal_one, ← Complex.ofReal_add]
+    exact Complex.ofReal_ne_zero.mpr
+      (ne_of_gt (add_pos_of_pos_of_nonneg zero_lt_one (normSq_nonneg _)))
   · rw [rotTwo_eq_of_sph (𝒦).hσ]
     simp [discV, L.radTwo_pos]
 

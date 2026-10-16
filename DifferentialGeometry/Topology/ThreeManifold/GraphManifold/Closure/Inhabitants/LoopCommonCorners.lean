@@ -60,7 +60,7 @@ theorem loopHandleBall_common_time (z : loopCircleBase)
       exact hd
     have hqt : -3 / 16 < q.2 ∧ q.2 < 0 := by
       dsimp only [q]
-      constructor <;> linarith [hbd.2.2]
+      constructor <;> linarith only [hn, hbd.2.2]
     have hg := loopCapGhost_ballDefining true (show ‖q.1‖ ≤ 1 from hbd.1) hqt hdq
     have he : (⟨loopActualHandleChart (neckFlip true q), hdq⟩ : loopCircleDomain) =
         ⟨loopActualHandleChart x, hd⟩ := Subtype.ext (congrArg loopActualHandleChart heq)
@@ -73,8 +73,10 @@ theorem loopHandleBall_common_radius (z : loopCircleBase)
   have ht := loopHandleBall_common_time z hh hb
   have hs := (loopHandleDefining_zero_bounds hh).1
   have hg := (loopHandleDefining_zero.mp hh).2
-  rw [loopHandleProfile_middle (by linarith) ⟨by linarith [ht.1],by linarith [ht.2]⟩] at hg
-  linarith
+  rw [loopHandleProfile_middle (hs.trans (by norm_num : (1 : ℝ) ≤ 9 / 8))
+    ⟨(by norm_num : (-1 / 8 : ℝ) ≤ 0).trans ht.1,
+      ht.2.trans (by norm_num : (1 : ℝ) ≤ 9 / 8)⟩] at hg
+  linarith only [hg, hs]
 
 theorem loopHandleBall_common_ranges (z : loopCircleBase)
     (hh : loopHandleDefining z = 0) (hb : loopBallDefining z = 0) : loopCircleSection z ∈
@@ -152,16 +154,17 @@ theorem loopHandleBall_common_center (z : loopCircleBase)
   have heval : loopHandleRotation y 1 = neckFlip b (neckRim (1 / 16) ((1 : Circle),(0, 0))) := by
     apply Prod.ext
     · cases b <;> change ‖y.1‖ • planeOfCircle 1 = (1+(1 / 16 : ℝ)*0) • planeOfCircle 1
-      all_goals rw [hradY]; norm_num
+      all_goals rw [hradY]; simp only [one_smul, mul_zero, add_zero]
     · change y.2 = (neckFlip b (neckRim (1 / 16) ((1 : Circle),(0, 0)))).2
       rw [htimeY]
       cases b <;> norm_num [iccEnd, neckFlip_false, neckFlip_true, neckRim]
   rw [heval] at hsec
   have hzero : (0, 0) ∈ rimBox 2 := by constructor <;> norm_num
-  have hr := loopActualHandleChart.right_inv (loopActualHandleChart_rim b 1 hzero)
-  change loopActualHandleChart (loopActualHandleChart.symm (standardLoopBallHandleCycle.rimChart
-    ⟨0, standardLoopBallHandleCycle.len_pos⟩ b (1,(0, 0)))) = _ at hr
-  rw [loopActualHandleChart_inverse_rim b 1 hzero] at hr
+  have hr : loopActualHandleChart (neckFlip b (neckRim (1 / 16) ((1 : Circle),(0, 0)))) =
+      standardLoopBallHandleCycle.rimChart ⟨0, standardLoopBallHandleCycle.len_pos⟩ b
+        (1, (0, 0)) := by
+    rw [← loopActualHandleChart_inverse_rim b 1 hzero]
+    exact loopActualHandleChart.right_inv (loopActualHandleChart_rim b 1 hzero)
   have hpoint := hsec.trans hr
   have he : (⟨loopCircleSection z, loopCircleSection_domain z⟩ : loopCircleDomain) =
       ⟨standardLoopBallHandleCycle.rimChart ⟨0, standardLoopBallHandleCycle.len_pos⟩ b (1,(0, 0)),

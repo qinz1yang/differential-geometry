@@ -19,9 +19,10 @@ namespace GC.GraphManifold.Assembly
 
 theorem exists_standardSphereSeam :
     ∃ W : CompactCarrier.{u}, W.kind = .withBoundary ∧ Nonempty (SphereSeam W) := by
-  obtain ⟨W, E, j, h, hlin, d, hW, hc, hn, he, hs, hI, hrest⟩ :=
-    exists_fibrePlugCapping.{u}
-  exact ⟨W, hW, ⟨⟨d, hs, hI⟩⟩⟩
+  have h := exists_fibrePlugCapping.{u}
+  have hd := h.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec
+  exact ⟨h.choose, hd.choose_spec.1,
+    ⟨⟨hd.choose, hd.choose_spec.2.2.2.2.1, hd.choose_spec.2.2.2.2.2.1⟩⟩⟩
 
 def standardSphereSeamCarrier : CompactCarrier.{u} := exists_standardSphereSeam.choose
 

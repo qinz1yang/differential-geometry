@@ -71,7 +71,7 @@ theorem coreRadius_lt_of_strip {i : Fin 3} {z : ℂ} (h : |σ.wallSide i z| < σ
     · exact σ.core_lt_of_strip_zero h
     · exact σ.core_lt_of_strip_one h
     · exact σ.core_lt_of_strip_two h
-  linarith
+  exact lt_trans (lt_add_of_pos_right σ.coreRadius hm) this
 
 theorem far_of_wallNbhd (i : Fin 3) {z : ℂ} (hz : z ∈ σ.wallNbhd i) :
     z ≠ 0 ∧ z ∈ σ.goodSet ∧ σ.coreRadius < ‖z - σ.incenter‖ := by
@@ -88,37 +88,35 @@ theorem far_of_wallNbhd (i : Fin 3) {z : ℂ} (hz : z ∈ σ.wallNbhd i) :
     refine ⟨fun h0 => ?_, a3, σ.coreRadius_lt_of_strip (i := 2) a1⟩
     have := σ.norm_of_strip_two a1
     rw [h0, norm_zero] at this
-    linarith [σ.params.2.2.2.2.2.2.1]
+    exact absurd this (not_lt_of_ge (le_of_lt σ.params.2.2.2.2.2.2.1))
 
 theorem strip_of_near (i : Fin 3) {z v : ℂ} (hv : σ.wallSide i v = 0)
     (h : ‖z - v‖ < σ.cornerShrink) : |σ.wallSide i z| < σ.cornerShrink := by
   have := σ.abs_wallSide_sub_le i z v
   rw [hv, sub_zero] at this
-  linarith
+  exact lt_of_le_of_lt this h
 
 theorem cornerShrink_lt_germRadius : σ.cornerShrink < σ.germRadius := by
   unfold cornerShrink germRadius
-  linarith [σ.inradius_pos]
+  exact div_lt_div_of_pos_left σ.inradius_pos (by norm_num) (by norm_num)
 
 theorem cornerShrink_lt_outerGermRadius : σ.cornerShrink < σ.outerGermRadius := by
   unfold cornerShrink outerGermRadius
-  linarith [σ.inradius_pos]
+  exact div_lt_div_of_pos_left σ.inradius_pos (by norm_num) (by norm_num)
 
 theorem cornerShrink_lt_half : σ.cornerShrink < 1 / 2 := by
-  have := σ.inradius_lt_half
-  have := σ.inradius_pos
   unfold cornerShrink
-  linarith
+  exact lt_trans (div_lt_self σ.inradius_pos (by norm_num)) σ.inradius_lt_half
 
 theorem ne_zero_of_near_vertexOne {z : ℂ} (h : ‖z - σ.vertexOne‖ < σ.cornerShrink) : z ≠ 0 := by
   rintro rfl
   rw [zero_sub, norm_neg, σ.norm_vertexOne] at h
-  linarith [σ.half_le_sin_θ₂, σ.cornerShrink_lt_half]
+  exact absurd h (not_lt_of_ge (le_trans (le_of_lt σ.cornerShrink_lt_half) σ.half_le_sin_θ₂))
 
 theorem ne_zero_of_near_vertexTwo {z : ℂ} (h : ‖z - σ.vertexTwo‖ < σ.cornerShrink) : z ≠ 0 := by
   rintro rfl
   rw [zero_sub, norm_neg, σ.norm_vertexTwo] at h
-  linarith [σ.half_le_sin_θ₁, σ.cornerShrink_lt_half]
+  exact absurd h (not_lt_of_ge (le_trans (le_of_lt σ.cornerShrink_lt_half) σ.half_le_sin_θ₁))
 
 end EuclidShape
 
@@ -152,7 +150,7 @@ theorem exists_foldData_flat (σ : CompactShape) (h : σ.curv = .flat) : Nonempt
       rw [sub_self, norm_zero]
       exact τ.params.2.2.2.2.2.2.2.2.2.2.2.2.1), EuclidShape.apexOne, τ.rotOne_vertexOne,
       zero_pow (by have := τ.two_le_p₁; omega)]
-    norm_num
+    simp only [zero_div, add_zero]
   have hv2 : F τ.vertexTwo = -(3 / 2) := by
     have hs := τ.strip_of_near 2 τ.wallSide_two_vertexTwo
       (by rw [sub_self, norm_zero]; exact τ.cornerShrink_pos)
@@ -161,7 +159,7 @@ theorem exists_foldData_flat (σ : CompactShape) (h : σ.curv = .flat) : Nonempt
       rw [sub_self, norm_zero]
       exact τ.params.2.2.2.2.2.2.2.2.2.2.2.2.1), EuclidShape.apexTwo, τ.rotTwo_vertexTwo,
       zero_pow (by have := τ.two_le_p₂; omega)]
-    norm_num
+    simp only [zero_div, add_zero]
   have houter : ∀ z : ℂ, 0 < ‖z‖ → ‖z‖ < τ.cornerShrink →
       z ∈ U ∧ F z = compactOuterGerm σ.p₃ z := by
     intro z hz0 hz
@@ -172,7 +170,7 @@ theorem exists_foldData_flat (σ : CompactShape) (h : σ.curv = .flat) : Nonempt
     exact ⟨hU, hFz.trans (τ.preFold_eq_outer hpo)⟩
   have hbij := EuclidShape.bijOn_of_local hUo hTU hF (fun z hz h1 h2 => (hdet z hz h1 h2).ne')
     hreal hinj hmaps hv1 hv2 τ.cornerShrink_pos fun z hz0 hz => (houter z hz0 hz).2
-  rw [← triangle_flat h] at hTU hinj hmaps hbij
+  rw [← triangle_flat h] at hTU hbij
   refine ⟨{
     U := U
     f := F

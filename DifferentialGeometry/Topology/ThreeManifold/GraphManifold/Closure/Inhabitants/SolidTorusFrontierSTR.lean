@@ -59,7 +59,7 @@ theorem frontier_M2_STR : frontier (cutChoice_STR ballZeroDomainsL_STR).M₂ =
       refine ⟨⟨hp.le, hh.le⟩, fun hint => ?_⟩
       have hr : ratioBall_STI p = 0 := ratioBall_eq_zero_iff_STI.2 hp
       have hip : (𝓡∂ 3).IsInteriorPoint p :=
-        isInteriorPoint_of_height_STR (by linarith)
+        isInteriorPoint_of_height_STR (by linarith only [hh])
       have hfreq := frequently_lt_of_mfderiv_STR hip (ratioBall_regular_STI p hr)
       have hnb : interior M1set_STR ∈ nhds p := isOpen_interior.mem_nhds hint
       obtain ⟨y, hy, hyM⟩ := (hfreq.and_eventually hnb).exists
@@ -67,8 +67,8 @@ theorem frontier_M2_STR : frontier (cutChoice_STR ballZeroDomainsL_STR).M₂ =
       have h2 : ratioBall_STI y < 0 := by rw [hr] at hy; exact hy
       have h3 : (4 / 5 : ℝ) < uW_STR y := by
         have : ratioBall_STI y = 4 / 5 - uW_STR y := rfl
-        linarith
-      linarith
+        linarith only [h2, this]
+      linarith only [h1, h3]
     · have hu : uW_STR p < 4 / 5 := uW_lt_kap_of_height_STR hp
       refine ⟨⟨hu.le, hp.le⟩, fun hint => ?_⟩
       have hip : (𝓡∂ 3).IsInteriorPoint p :=
@@ -79,7 +79,7 @@ theorem frontier_M2_STR : frontier (cutChoice_STR ballZeroDomainsL_STR).M₂ =
       obtain ⟨y, hy, hyM⟩ := (hfreq.and_eventually hnb).exists
       have h1 : X135Radial.height y ≤ -(1 / 4 : ℝ) := (interior_subset hyM).2
       rw [hp] at hy
-      linarith
+      linarith only [h1, hy]
 
 /-! ## The end disks lie on `{u = κ}` -/
 
@@ -102,14 +102,14 @@ theorem t_zero_or_one_iff_STR {w : Wc.Carrier} (hw : w ∈ edgeParent_STR) :
       rcases mul_eq_zero.1 hid.symm with h1 | h1
       · exact absurd h1 hl.ne'
       · exact h1
-    linarith
+    linarith only [this, hkap]
   · intro h
-    have h0 : kap_STR - (sphereSecond w.val).re = 0 := by linarith
+    have h0 : kap_STR - (sphereSecond w.val).re = 0 := by linarith only [h, hkap]
     rw [h0, mul_zero] at hid
-    have h1 : t * (1 - t) = 0 := by linarith
+    have h1 : t * (1 - t) = 0 := by linarith only [hid]
     rcases mul_eq_zero.1 h1 with h2 | h2
     · exact Or.inl h2
-    · exact Or.inr (by linarith)
+    · exact Or.inr (by linarith only [h2])
 
 /-- Near a point of `{u = κ, h = -7/8}` there are points of the sphere `{u = κ}` above the level
 (the radial dilation of the disk coordinate in the edge chart keeps `t`, hence `u = κ`). -/
@@ -118,17 +118,19 @@ theorem frequently_sphere_above_level_STR {p : Wc.Carrier} (hpu : uW_STR p = 4 /
     ∃ᶠ y in nhds p, uW_STR y = 4 / 5 ∧ -(7 / 8 : ℝ) < X135Radial.height y := by
   have hs : ‖sphereFirst p.val‖ ^ 2 = 1 / 16 := by
     rw [height_eq_of_first_STR] at hh
-    linarith
+    linarith only [hh]
   have hn := norm_sphereFirst_sq_add p.val
   have hk : kap_STR < ‖sphereSecond p.val‖ := by
     have h0 := norm_nonneg (sphereSecond p.val)
-    norm_num [kap_STR]
-    nlinarith
+    have h1 : ‖sphereSecond p.val‖ ^ 2 = 15 / 16 := by linarith only [hn, hs]
+    rw [kap_STR]
+    nlinarith only [h0, h1]
   have hy : p ∈ edgeParent_STR := by
-    refine ⟨by linarith, ?_⟩
+    refine ⟨by linarith only [hs], ?_⟩
     have : (sphereSecond p.val).re = 4 / 5 := hpu
-    norm_num [kap_STR] at hk
-    linarith
+    rw [kap_STR] at hk
+    rw [this]
+    exact hk
   set x₀ := edgeInv_STR p.val with hx₀
   have hρ : rho2_STR x₀ = 1 := by
     rw [hx₀, rho2_edgeInv_STR, hs]
@@ -152,11 +154,10 @@ theorem frequently_sphere_above_level_STR {p : Wc.Carrier} (hpu : uW_STR p = 4 /
   apply Filter.Eventually.frequently
   filter_upwards [Ioo_mem_nhdsGT (zero_lt_one : (0 : ℝ) < 1)] with ε hε
   have hρε : rho2_STR (radPath_STR x₀ ε) = (1 + ε) ^ 2 := by
-    rw [rho2_radPath_STR, hρ]
-    ring
+    rw [rho2_radPath_STR, hρ, mul_one]
   have hlt : rho2_STR (radPath_STR x₀ ε) < 4 := by
     rw [hρε]
-    nlinarith [hε.1, hε.2]
+    nlinarith only [hε.1, hε.2]
   have hpar := edgeToW_mem_parent_STR hlt
   have hseq := sphereFirst_sq_edgeToW_STR hlt
   rw [hρε] at hseq
@@ -172,6 +173,6 @@ theorem frequently_sphere_above_level_STR {p : Wc.Carrier} (hpu : uW_STR p = 4 /
     rw [this]
     exact ht0
   · rw [hheight]
-    nlinarith [hε.1, hε.2]
+    nlinarith only [hε.1, hε.2]
 
 end GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR

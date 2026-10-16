@@ -42,15 +42,12 @@ theorem rr_sq_STR : rr_STR ^ 2 = 15 / 16 :=
 theorem rr_pos_STR : 0 < rr_STR := Real.sqrt_pos.mpr (by norm_num)
 
 theorem kap_lt_rr_STR : kap_STR < rr_STR := by
-  have h := rr_sq_STR
-  have h0 := rr_pos_STR
-  norm_num [kap_STR]
-  nlinarith
+  rw [kap_STR, rr_STR]
+  exact Real.lt_sqrt_of_sq_lt (by norm_num)
 
 theorem rr_lt_one_STR : rr_STR < 1 := by
-  have h := rr_sq_STR
-  have h0 := rr_pos_STR
-  nlinarith
+  rw [rr_STR, Real.sqrt_lt' (by norm_num)]
+  norm_num
 
 /-- The `Z`-coordinate of the rim point over `τ`. -/
 def zRim_STR (τ : ℝ) : ℝ := (1 - 2 * τ) * cR_STR rr_STR

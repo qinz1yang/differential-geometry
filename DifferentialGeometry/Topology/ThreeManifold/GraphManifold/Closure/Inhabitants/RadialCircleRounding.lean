@@ -39,16 +39,19 @@ theorem radialCircleRounding_mfderiv (b : radialCircleBase) :
     (fun v : loopCircleBase => radialRoundingAmbient v.val) radialCircleBase b]
   rw [DifferentialGeometry.mfderiv_restrict_open
     radialRoundingAmbient loopCircleBase b.val, mfderiv_eq_fderiv]
-  change fderiv ℝ radialRoundingAmbient b.val.val = _
-  exact (radialRoundingAmbient_deriv b.val.val).fderiv
+  change fderiv ℝ radialRoundingAmbient b.val.val =
+      (‖b.val.val‖ ^ 2 - (3 / 4 : ℝ)) • ((2 : ℕ) • innerSL ℝ b.val.val) +
+        (‖b.val.val‖ ^ 2 - (7 / 8 : ℝ)) • ((2 : ℕ) • innerSL ℝ b.val.val)
+  exact (HasFDerivAt.fderiv (radialRoundingAmbient_deriv b.val.val) :
+    fderiv ℝ radialRoundingAmbient b.val.val =
+      (‖b.val.val‖ ^ 2 - (3 / 4 : ℝ)) • ((2 : ℕ) • innerSL ℝ b.val.val) +
+        (‖b.val.val‖ ^ 2 - (7 / 8 : ℝ)) • ((2 : ℕ) • innerSL ℝ b.val.val))
 
 theorem radialCircleRounding_regular (b : radialCircleBase)
     (hb : radialCircleRounding b = 0) :
     mfderiv (𝓡 2) 𝓘(ℝ, ℝ) radialCircleRounding b ≠ 0 := by
   intro hz
-  have hg : (radialBaseNorm b - (3 / 4 : ℝ)) • ((2 : ℕ) • innerSL ℝ b.val.val) +
-      (radialBaseNorm b - (7 / 8 : ℝ)) • ((2 : ℕ) • innerSL ℝ b.val.val) = 0 :=
-    (radialCircleRounding_mfderiv b).symm.trans hz
+  have hg := (radialCircleRounding_mfderiv b).symm.trans hz
   have he := congrArg (fun A : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ => A b.val.val) hg
   rw [two_nsmul] at he
   change (radialBaseNorm b - (3 / 4 : ℝ)) *
@@ -57,17 +60,13 @@ theorem radialCircleRounding_regular (b : radialCircleBase)
       (inner ℝ b.val.val b.val.val + inner ℝ b.val.val b.val.val) = 0 at he
   rw [real_inner_self_eq_norm_sq] at he
   change (radialBaseNorm b - (3 / 4 : ℝ)) * (radialBaseNorm b - (7 / 8 : ℝ)) = 0 at hb
+  change (radialBaseNorm b - (3 / 4 : ℝ)) * (radialBaseNorm b + radialBaseNorm b) +
+      (radialBaseNorm b - (7 / 8 : ℝ)) * (radialBaseNorm b + radialBaseNorm b) = 0 at he
   rcases mul_eq_zero.mp hb with ha | hc
   · have hn := sub_eq_zero.mp ha
-    change radialBaseNorm b = (3 / 4 : ℝ) at hn
-    change (radialBaseNorm b - (3 / 4 : ℝ)) * (radialBaseNorm b + radialBaseNorm b) +
-      (radialBaseNorm b - (7 / 8 : ℝ)) * (radialBaseNorm b + radialBaseNorm b) = 0 at he
     rw [hn] at he
     norm_num at he
   · have hn := sub_eq_zero.mp hc
-    change radialBaseNorm b = (7 / 8 : ℝ) at hn
-    change (radialBaseNorm b - (3 / 4 : ℝ)) * (radialBaseNorm b + radialBaseNorm b) +
-      (radialBaseNorm b - (7 / 8 : ℝ)) * (radialBaseNorm b + radialBaseNorm b) = 0 at he
     rw [hn] at he
     norm_num at he
 

@@ -24,15 +24,8 @@ private theorem regionData_boolPairwise : Pairwise fun b b' : Bool =>
 
 private theorem regionData_unitUnion :
     (⋃ k : Fin 2, loopBaseCorner (finTwoEquiv k) '' rimBox 1) =
-    ⋃ b : Bool, loopBaseCorner b '' rimBox 1 := by
-  ext z
-  constructor
-  · intro hz
-    obtain ⟨k,hk⟩ := mem_iUnion.mp hz
-    exact mem_iUnion.mpr ⟨finTwoEquiv k,hk⟩
-  · intro hz
-    obtain ⟨b,hb⟩ := mem_iUnion.mp hz
-    exact mem_iUnion.mpr ⟨finTwoEquiv.symm b,by simpa using hb⟩
+    ⋃ b : Bool, loopBaseCorner b '' rimBox 1 :=
+  finTwoEquiv.surjective.iUnion_comp (fun b => loopBaseCorner b '' rimBox 1)
 
 def loopCircleRegionData : CircleRegion (NoCuts.carrier standardThreeSphereLift.{0}) where
   Base := loopCircleBase
@@ -64,26 +57,26 @@ def loopCircleRegionData : CircleRegion (NoCuts.carrier standardThreeSphereLift.
   cornerSecond := fun _ => 1
   corner_ne := fun _ => by decide
   cornerScale := fun _ => 1
-  cornerScale_pos := fun _ => by norm_num
+  cornerScale_pos := fun _ => one_pos
   chart_first := by
     intro k v hv
-    simpa using loopDefining_chart_first (finTwoEquiv k) hv
+    simpa only [one_mul] using loopDefining_chart_first (finTwoEquiv k) hv
   chart_second := by
     intro k v hv
-    simpa using loopDefining_chart_second (finTwoEquiv k) hv
+    simpa only [one_mul] using loopDefining_chart_second (finTwoEquiv k) hv
   chart_other := by
     intro k l v hl0 hl1 hv
     exact loopDefining_chart_other (finTwoEquiv k) l hl0 hl1 hv
   corner_center := by
     intro z l l' hne hl hl'
     obtain ⟨b,hb⟩ := loopDefining_corner_center z l l' hne hl hl'
-    exact ⟨finTwoEquiv.symm b,by simpa using hb⟩
+    exact ⟨finTwoEquiv.symm b,by simpa only [Equiv.apply_symm_apply] using hb⟩
   rounding := loopCircleBaseRounding
   rounding_smooth := loopCircleBaseRounding_smooth
   rounding_regular := loopCircleBaseRounding_regular
   rounding_chart := by
     intro k v hv
-    simpa using loopCircleBaseRounding_corner (finTwoEquiv k) v hv
+    simpa only [one_mul] using loopCircleBaseRounding_corner (finTwoEquiv k) v hv
   rounding_agree := by
     rw [regionData_unitUnion]
     exact loopCircleCornerBase_rounding_agree

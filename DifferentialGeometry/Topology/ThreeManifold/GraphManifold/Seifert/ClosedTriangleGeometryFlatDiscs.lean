@@ -50,50 +50,58 @@ theorem sProd_pos : 0 < sProd σ :=
 omit D in
 theorem sProd_le_one : sProd σ ≤ 1 := by
   unfold sProd
-  have h1 := Real.sin_le_one σ.θ₁
-  have h2 := Real.sin_le_one σ.θ₂
-  have h3 := Real.sin_le_one σ.θ₃
-  have p1 := σ.sin_θ₁_pos
-  have p2 := σ.sin_θ₂_pos
-  have p3 := σ.sin_θ₃_pos
-  calc Real.sin σ.θ₁ * Real.sin σ.θ₂ * Real.sin σ.θ₃ ≤ 1 * 1 * 1 := by gcongr
-    _ = 1 := by ring
+  have h12 : Real.sin σ.θ₁ * Real.sin σ.θ₂ ≤ 1 * 1 :=
+    mul_le_mul (Real.sin_le_one σ.θ₁) (Real.sin_le_one σ.θ₂) (le_of_lt σ.sin_θ₂_pos)
+      (by norm_num)
+  have h123 : Real.sin σ.θ₁ * Real.sin σ.θ₂ * Real.sin σ.θ₃ ≤ 1 * 1 * 1 :=
+    mul_le_mul h12 (Real.sin_le_one σ.θ₃) (le_of_lt σ.sin_θ₃_pos) (by norm_num)
+  simpa using h123
 
 omit D in
-theorem rhoZero_pos : 0 < rhoZero σ := by unfold rhoZero; linarith [sProd_pos (σ := σ)]
+theorem rhoZero_pos : 0 < rhoZero σ := by
+  unfold rhoZero
+  exact div_pos (sProd_pos (σ := σ)) (by norm_num)
 
 omit D in
 theorem sProd_le_sin23 : sProd σ ≤ Real.sin σ.θ₂ * Real.sin σ.θ₃ := by
   unfold sProd
-  have := mul_pos σ.sin_θ₂_pos σ.sin_θ₃_pos
-  nlinarith [Real.sin_le_one σ.θ₁]
+  rw [mul_assoc]
+  simpa using
+    mul_le_mul_of_nonneg_right (Real.sin_le_one σ.θ₁)
+      (le_of_lt (mul_pos σ.sin_θ₂_pos σ.sin_θ₃_pos))
 
 omit D in
 theorem sProd_le_sin13 : sProd σ ≤ Real.sin σ.θ₁ * Real.sin σ.θ₃ := by
   unfold sProd
-  have := mul_pos σ.sin_θ₁_pos σ.sin_θ₃_pos
-  nlinarith [Real.sin_le_one σ.θ₂]
+  simpa only [mul_one] using
+    mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_left (Real.sin_le_one σ.θ₂) (le_of_lt σ.sin_θ₁_pos))
+      (le_of_lt σ.sin_θ₃_pos)
 
 omit D in
 theorem sProd_le_sin12 : sProd σ ≤ Real.sin σ.θ₁ * Real.sin σ.θ₂ := by
   unfold sProd
-  have := mul_pos σ.sin_θ₁_pos σ.sin_θ₂_pos
-  nlinarith [Real.sin_le_one σ.θ₃]
+  simpa only [mul_one] using
+    mul_le_mul_of_nonneg_left (Real.sin_le_one σ.θ₃)
+      (le_of_lt (mul_pos σ.sin_θ₁_pos σ.sin_θ₂_pos))
 
 omit D in
-theorem sProd_le_sin1 : sProd σ ≤ Real.sin σ.θ₁ := by
-  have := sProd_le_sin12 (σ := σ)
-  nlinarith [Real.sin_le_one σ.θ₂, σ.sin_θ₁_pos]
+theorem sProd_le_sin1 : sProd σ ≤ Real.sin σ.θ₁ :=
+  (sProd_le_sin12 (σ := σ)).trans (by
+    simpa only [mul_one] using
+      mul_le_mul_of_nonneg_left (Real.sin_le_one σ.θ₂) (le_of_lt σ.sin_θ₁_pos))
 
 omit D in
-theorem sProd_le_sin2 : sProd σ ≤ Real.sin σ.θ₂ := by
-  have := sProd_le_sin12 (σ := σ)
-  nlinarith [Real.sin_le_one σ.θ₁, σ.sin_θ₂_pos]
+theorem sProd_le_sin2 : sProd σ ≤ Real.sin σ.θ₂ :=
+  (sProd_le_sin12 (σ := σ)).trans (by
+    simpa only [one_mul] using
+      mul_le_mul_of_nonneg_right (Real.sin_le_one σ.θ₁) (le_of_lt σ.sin_θ₂_pos))
 
 omit D in
-theorem sProd_le_sin3 : sProd σ ≤ Real.sin σ.θ₃ := by
-  have := sProd_le_sin13 (σ := σ)
-  nlinarith [Real.sin_le_one σ.θ₁, σ.sin_θ₃_pos]
+theorem sProd_le_sin3 : sProd σ ≤ Real.sin σ.θ₃ :=
+  (sProd_le_sin13 (σ := σ)).trans (by
+    simpa only [one_mul] using
+      mul_le_mul_of_nonneg_right (Real.sin_le_one σ.θ₁) (le_of_lt σ.sin_θ₃_pos))
 
 theorem radOne_pos : 0 < radOne D :=
   lt_min (lt_min rhoZero_pos (D.apexRadius_pos 0)) (by norm_num)
@@ -135,20 +143,53 @@ theorem kap_pos : 0 < kap D := by
 theorem kap_le_of {r : ℝ} (hr : 0 < r) (hrr : r = radOne D ∨ r = radTwo D ∨ r = radThree D)
     {s : ℝ} (hs : sProd σ ≤ s) : kap D ≤ r * s / 2 := by
   unfold kap
-  have h1 := radOne_pos D
-  have h2 := radTwo_pos D
-  have h3 := radThree_pos D
-  have k1 := radOne_le_half D
-  have k2 := radTwo_le_half D
-  have k3 := radThree_le_half D
   have hp := sProd_pos (σ := σ)
   rcases hrr with rfl | rfl | rfl
-  · have : radTwo D * radThree D ≤ 1 := by nlinarith
-    nlinarith [mul_pos h2 h3, mul_pos h1 hp]
-  · have : radOne D * radThree D ≤ 1 := by nlinarith
-    nlinarith [mul_pos h1 h3, mul_pos h2 hp]
-  · have : radOne D * radTwo D ≤ 1 := by nlinarith
-    nlinarith [mul_pos h1 h2, mul_pos h3 hp]
+  · have h1 := radOne_pos D
+    have h3 := radThree_pos D
+    have h23 : radTwo D * radThree D ≤ 1 :=
+      (mul_le_mul (radTwo_le_half D) (radThree_le_half D) (le_of_lt h3) (by norm_num)).trans
+        (by norm_num)
+    have hmul : radTwo D * radThree D * sProd σ ≤ s :=
+      calc radTwo D * radThree D * sProd σ ≤ 1 * sProd σ :=
+            mul_le_mul_of_nonneg_right h23 (le_of_lt hp)
+        _ = sProd σ := one_mul _
+        _ ≤ s := hs
+    calc radOne D * radTwo D * radThree D * sProd σ / 2
+        = radOne D * (radTwo D * radThree D * sProd σ) / 2 := by ring
+      _ ≤ radOne D * s / 2 :=
+          div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hmul (le_of_lt h1))
+            (by norm_num)
+  · have h2 := radTwo_pos D
+    have h3 := radThree_pos D
+    have h13 : radOne D * radThree D ≤ 1 :=
+      (mul_le_mul (radOne_le_half D) (radThree_le_half D) (le_of_lt h3) (by norm_num)).trans
+        (by norm_num)
+    have hmul : radOne D * radThree D * sProd σ ≤ s :=
+      calc radOne D * radThree D * sProd σ ≤ 1 * sProd σ :=
+            mul_le_mul_of_nonneg_right h13 (le_of_lt hp)
+        _ = sProd σ := one_mul _
+        _ ≤ s := hs
+    calc radOne D * radTwo D * radThree D * sProd σ / 2
+        = radTwo D * (radOne D * radThree D * sProd σ) / 2 := by ring
+      _ ≤ radTwo D * s / 2 :=
+          div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hmul (le_of_lt h2))
+            (by norm_num)
+  · have h2 := radTwo_pos D
+    have h3 := radThree_pos D
+    have h12 : radOne D * radTwo D ≤ 1 :=
+      (mul_le_mul (radOne_le_half D) (radTwo_le_half D) (le_of_lt h2) (by norm_num)).trans
+        (by norm_num)
+    have hmul : radOne D * radTwo D * sProd σ ≤ s :=
+      calc radOne D * radTwo D * sProd σ ≤ 1 * sProd σ :=
+            mul_le_mul_of_nonneg_right h12 (le_of_lt hp)
+        _ = sProd σ := one_mul _
+        _ ≤ s := hs
+    calc radOne D * radTwo D * radThree D * sProd σ / 2
+        = radThree D * (radOne D * radTwo D * sProd σ) / 2 := by ring
+      _ ≤ radThree D * s / 2 :=
+          div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hmul (le_of_lt h3))
+            (by norm_num)
 
 end Constants
 
@@ -219,7 +260,7 @@ theorem im_neg_of_mem_discOneMirror {z : ℂ} (hz : z ∈ discOneMirror D) :
     z.im < -(3 * rhoZero σ) := by
   have h := im_pos_of_mem_discOne D ((mem_discOneMirror_iff D).1 hz)
   rw [conj_im] at h
-  linarith
+  simpa using neg_lt_neg h
 
 theorem wallSide_one_of_mem_discTwo {z : ℂ} (hz : z ∈ discTwo D) :
     3 * rhoZero σ < σ.wallSide 1 z := by
@@ -252,9 +293,10 @@ theorem wallSide_zero_of_mem_discOne {z : ℂ} (hz : z ∈ discOne D) :
 
 theorem norm_sub_lt_of_disc {a b : ℂ} {r s d : ℝ} {z : ℂ} (hz : ‖z - a‖ < r) (hw : ‖z - b‖ < s)
     (hd : d ≤ ‖a - b‖) (hrs : r + s ≤ d) : False := by
-  have := norm_sub_le_norm_sub_add_norm_sub a z b
-  rw [norm_sub_rev a z] at this
-  linarith
+  have htri := norm_sub_le_norm_sub_add_norm_sub a z b
+  rw [norm_sub_rev a z] at htri
+  have hsum : ‖z - a‖ + ‖z - b‖ < d := lt_of_lt_of_le (add_lt_add hz hw) hrs
+  exact (not_lt_of_ge hd) (lt_of_le_of_lt htri hsum)
 
 theorem disjoint_discOne_discTwo : Disjoint (discOne D) (discTwo D) := by
   rw [Set.disjoint_left]

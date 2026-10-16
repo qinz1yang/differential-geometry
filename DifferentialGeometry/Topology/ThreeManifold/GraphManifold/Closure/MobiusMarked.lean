@@ -46,7 +46,13 @@ theorem exists_mobiusSinglePieceRaw_marked :
   obtain ⟨F, hbase, hprojection⟩ := exists_mobiusWholeCircleFibration_marked.{u}
   let G := singlePieceRawPresentation mobiusBundleCarrier.{u} F
     mobiusPresentation.external mobiusPresentation.external_exhausted
-  exact ⟨F, hbase, hprojection, G, rfl, rfl, rfl, rfl⟩
+  exact ⟨F, hbase, hprojection, G, rfl,
+    singlePieceRawPresentation_components_count mobiusBundleCarrier.{u} F
+      mobiusPresentation.external mobiusPresentation.external_exhausted,
+    singlePieceRawPresentation_pairing_count mobiusBundleCarrier.{u} F
+      mobiusPresentation.external mobiusPresentation.external_exhausted,
+    singlePieceRawPresentation_external_count mobiusBundleCarrier.{u} F
+      mobiusPresentation.external mobiusPresentation.external_exhausted⟩
 
 theorem mobiusWholeCircleFibration_of_marked :
     Nonempty (CircleFibration mobiusBundleCarrier.{u} ⊤) := by

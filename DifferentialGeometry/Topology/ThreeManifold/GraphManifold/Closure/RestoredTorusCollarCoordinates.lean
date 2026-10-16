@@ -37,7 +37,10 @@ private theorem restoredCompressedCollar_eq (S : CompactCarrier.{u})
     rfl
   have hp : (t, q) ∈ halfCollarSource := by
     change q.val 0 < 1
-    nlinarith [hcoord]
+    have hlt : σ * q.val 0 < σ * 1 := by
+      rw [hcoord, mul_one]
+      exact hsσ
+    exact lt_of_mul_lt_mul_left hlt hσ.le
   have he := hg (t, q) hp
   simpa only [hq] using he
 
@@ -50,9 +53,8 @@ theorem restoredTorusCollar_positive (M : ConnectedClosedOrientedManifold.{u} 3)
     (t : Torus) (s : ℝ) (hs : 0 ≤ s) (hs1 : s < 1) :
     ι (Γ.collar 0 (t, halfPoint s hs)) =
       regularFibreRestorationSignedTube M φ (t, s) := by
-  have hp : (t, halfPoint s hs) ∈ halfCollarSource := hs1
-  rw [hΓ _ hp, regularFibreRestorationSignedTube_apply]
-  rfl
+  exact (hΓ (t, halfPoint s hs) hs1).trans
+    (regularFibreRestorationSignedTube_apply M φ (t, s)).symm
 
 theorem restoredTorusCollar_negative (M : ConnectedClosedOrientedManifold.{u} 3)
     (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3)
@@ -72,22 +74,26 @@ theorem restoredTorusCollar_negative (M : ConnectedClosedOrientedManifold.{u} 3)
       E.collar 0 (markedRestorationMatching ψ ε t, halfPoint s hs) := by
     cases ε
     · exact restoredCompressedCollar_eq S g ψ E σ hσ hg t s hs hsσ
-    · change g (boundedPlugSolidReflection (solidCollar.{u} 1 (t, halfPoint s hs))) =
-        E.collar 0 (boundaryPortMarkedReflection ψ (ψ t), halfPoint s hs)
-      rw [boundedPlugSolidReflection_collar, boundaryPortMarkedReflection_apply,
-        ψ.symm_apply_apply]
-      exact restoredCompressedCollar_eq S g ψ E σ hσ hg (t.1, t.2⁻¹) s hs hsσ
-  rw [← he]
-  change regularFibreRestorationFill M φ
-    ((markedRestorationSolidMap S g ε).symm
-      (markedRestorationSolidMap S g ε (solidCollar.{u} 1 (t, halfPoint s hs)))) = _
-  rw [(markedRestorationSolidMap S g ε).symm_apply_apply,
-    regularFibreRestorationFill_collar M φ hp, regularFibreRestorationSignedTube_apply]
-  congr 2
-  apply ULift.ext
-  change (1 - s / 2) • (t.1 : ℂ) = (1 + -s / 2) • (t.1 : ℂ)
-  congr 1
-  ring
+    · have hψ : boundaryPortMarkedReflection ψ (ψ t) = ψ (t.1, t.2⁻¹) := by
+        rw [boundaryPortMarkedReflection_apply, ψ.symm_apply_apply]
+      exact ((congrArg g (boundedPlugSolidReflection_collar (t, halfPoint s hs))).trans
+        (restoredCompressedCollar_eq S g ψ E σ hσ hg (t.1, t.2⁻¹) s hs hsσ)).trans
+        (congrArg (fun a : Torus => E.collar 0 (a, halfPoint s hs)) hψ.symm)
+  have h1 : markedRestorationFill M φ S g ε
+        (E.collar 0 (markedRestorationMatching ψ ε t, halfPoint s hs)) =
+      regularFibreRestorationFill M φ (solidCollar.{u} 1 (t, halfPoint s hs)) := by
+    unfold markedRestorationFill
+    rw [← he, (markedRestorationSolidMap S g ε).symm_apply_apply]
+  have h2 : regularFibreRestorationFill M φ (solidCollar.{u} 1 (t, halfPoint s hs)) =
+      φ (ULift.up ((1 - s / 2) • (t.1 : ℂ)), t.2) :=
+    regularFibreRestorationFill_collar M φ hp
+  have h3 : (1 - s / 2) • (t.1 : ℂ) = (1 + -s / 2) • (t.1 : ℂ) := by
+    congr 1
+    ring
+  have h4 : φ (ULift.up ((1 + -s / 2) • (t.1 : ℂ)), t.2) =
+      regularFibreRestorationSignedTube M φ (t, -s) :=
+    (regularFibreRestorationSignedTube_apply M φ (t, -s)).symm
+  exact h1.trans (h2.trans ((congrArg (fun z : ℂ => φ (ULift.up z, t.2)) h3).trans h4))
 
 theorem exists_restoredTorusCollarCoordinates (M : ConnectedClosedOrientedManifold.{u} 3)
     (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3)
@@ -120,15 +126,15 @@ theorem exists_restoredTorusCollarCoordinates (M : ConnectedClosedOrientedManifo
   have hr := restoredTorusCollar_negative M φ S g ψ ε E σ hσ hσ1 hg t s hs hsσ
   have hp : (t, s) ∈ (regularFibreRestorationSignedTube M φ).source := by
     rw [regularFibreRestorationSignedTube_source M φ h3]
-    exact ⟨by linarith, hs1⟩
+    exact ⟨lt_of_lt_of_le neg_one_lt_zero hs, hs1⟩
   have hn : (t, -s) ∈ (regularFibreRestorationSignedTube M φ).source := by
     rw [regularFibreRestorationSignedTube_source M φ h3]
-    exact ⟨by linarith, by linarith⟩
+    exact ⟨neg_lt_neg_iff.mpr hs1, lt_of_le_of_lt (neg_nonpos.mpr hs) zero_lt_one⟩
   refine ⟨hl, hr, ?_, ?_⟩
   · rw [hl]
-    exact (regularFibreRestorationSignedTube M φ).symm_apply_apply hp
+    exact (regularFibreRestorationSignedTube M φ).toPartialEquiv.left_inv hp
   · rw [hr]
-    exact (regularFibreRestorationSignedTube M φ).symm_apply_apply hn
+    exact (regularFibreRestorationSignedTube M φ).toPartialEquiv.left_inv hn
 
 theorem restoredTorusNativeSolidCoordinates
     (M : ConnectedClosedOrientedManifold.{u} 3)
@@ -153,11 +159,7 @@ theorem restoredTorusNativeSolidCoordinates
       (regularFibreRestorationSignedTube M φ).symm
           (markedRestorationFill M φ S g true
             (E.collar 0 (markedRestorationMatching ψ true t, halfPoint s hs))) = (t, -s) := by
-  apply exists_restoredTorusCollarCoordinates M φ h3 K ι Γ hΓ
-    (regularFibreRestorationSolid (solidAtlas.orientation planeCircleOrientation))
-    (Diffeomorph.refl (𝓡∂ 3) solidSet.{u} ∞)
-    (Diffeomorph.refl torusModel Torus ∞) true
-    (regularFibreRestorationBoundary (solidAtlas.orientation planeCircleOrientation))
+  apply exists_restoredTorusCollarCoordinates M φ h3 K ι Γ hΓ _ _ _ true _
     (1 / 2) (by norm_num) (by norm_num)
   intro p hp
   rfl

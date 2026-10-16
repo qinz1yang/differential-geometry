@@ -58,16 +58,15 @@ def carrierSublevelOpenPartDiffeomorph :
       invFun := fun x => ⟨⟨x.1, le_of_lt x.2⟩, x.2⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl
-      contMDiff_toFun := by
-        apply (DifferentialGeometry.Topology.contMDiff_subtypeVal_comp_iff
+      contMDiff_toFun :=
+        (DifferentialGeometry.Topology.contMDiff_subtypeVal_comp_iff
           (carrierStrictSublevel W f c hf.continuous) _).mp
-        exact (carrierSublevel_contMDiff_val W f c hf hreg hint).comp contMDiff_subtype_val
-      contMDiff_invFun := by
-        apply (DifferentialGeometry.Topology.contMDiff_subtypeVal_comp_iff
+          ((carrierSublevel_contMDiff_val W f c hf hreg hint).comp contMDiff_subtype_val)
+      contMDiff_invFun :=
+        (DifferentialGeometry.Topology.contMDiff_subtypeVal_comp_iff
           (carrierSublevelOpenPart W f c hf.continuous) _).mp
-        apply (slice_contMDiff_iff (d := 2) (carrierSublevel_sliceCharts W f c hf hreg hint)
-          le_rfl).mpr
-        exact contMDiff_subtype_val }
+          ((slice_contMDiff_iff (d := 2) (carrierSublevel_sliceCharts W f c hf hreg hint)
+            le_rfl).mpr contMDiff_subtype_val) }
 
 /-- The inclusion of a regular sublevel is a local diffeomorphism at every point with `f < c`. -/
 theorem isLocalDiffeomorphAt_carrierSublevel_val (y : {x : W.Carrier // f x ≤ c})
@@ -90,12 +89,11 @@ theorem isLocalDiffeomorphAt_carrierSublevel_val (y : {x : W.Carrier // f x ≤ 
     · intro hz
       have hz1 : z ∈ (DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph (𝓡∂ 3) V
           hV).target := hz.1
-      rwa [DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_target] at hz1
+      simpa only [DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_target] using hz1
     · intro hz
       refine ⟨?_, mem_univ _, mem_univ _⟩
       change z ∈ (DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph (𝓡∂ 3) V hV).target
-      rw [DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_target]
-      exact hz
+      simpa only [DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_target] using hz
   refine ⟨Ψ, (hsource y).mpr hy, ?_⟩
   intro z hz
   have hzV := (hsource z).mp hz
@@ -152,7 +150,7 @@ theorem exists_pieces_of_regular_sublevel_isLocalDiffeomorphAt (W : CompactCarri
       exact y.2
     · intro hx
       refine ⟨e (ConnectedComponents.mk ⟨x, hx⟩), ⟨x, hx⟩, ?_, rfl⟩
-      simp
+      simp only [Set.mem_preimage, Set.mem_singleton_iff, Equiv.symm_apply_apply]
   · intro k k' hkk'
     rw [range_carrierSublevelPiece, range_carrierSublevelPiece]
     refine (Set.disjoint_image_iff Subtype.val_injective).mpr (Disjoint.preimage _ ?_)

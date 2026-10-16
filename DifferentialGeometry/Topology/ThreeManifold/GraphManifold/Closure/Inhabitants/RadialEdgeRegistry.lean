@@ -21,6 +21,8 @@ local instance cellCharts_RegistryX135 : ChartedSpace (EuclideanHalfSpace 2) (Cl
 local instance cellSmooth_RegistryX135 : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   Handle.closedCellIsManifold 1
 
+private theorem neg_threeQuarters_lt_zero : -(3 / 4 : ℝ) < 0 := by norm_num
+
 theorem radialBaseComponent_univ (C : radialEdgeBundle.EdgeBaseComponent) : C.val = univ := by
   obtain ⟨x, hx, he⟩ := C.property
   change C.val = connectedComponentIn (univ : Set Circle) x at he
@@ -89,7 +91,7 @@ theorem radialCircleTriv_boundary (c : Circle) {x : ClosedCell 2} :
   rw [radialCircleTriv_height]
   change (𝓡∂ 2).IsBoundaryPoint x ↔ _
   rw [hi, GC.Seifert.unitDisc_isBoundaryPoint_iff]
-  constructor <;> intro h <;> linarith
+  constructor <;> intro h <;> linarith only [h]
 
 theorem radialCircleTriv_range :
     range radialCircleTriv = {p : carrier.Carrier | height p ≤ -(3 / 4 : ℝ)} := by
@@ -110,7 +112,7 @@ theorem radialWholeComponent (C : radialEdgeBundle.EdgeBaseComponent) :
   · rintro ⟨q, ⟨hc, hh⟩, rfl⟩
     exact hh
   · intro hh
-    have hi : height p < 0 := hh.trans_lt (by norm_num : -(3 / 4 : ℝ) < 0)
+    have hi : height p < 0 := hh.trans_lt neg_threeQuarters_lt_zero
     refine ⟨⟨p, hi⟩, ⟨?_, hh⟩, rfl⟩
     rw [radialBaseComponent_univ]
     exact mem_univ _
@@ -120,7 +122,7 @@ theorem radialCircleTriv_proj (x : ClosedCell 2) (c : Circle) :
       radialEdgeBundle.proj ⟨radialCircleTriv (x, c), hx⟩ = c := by
   rw [radialCircleTriv_fibre]
   refine ⟨?_, edgeLongitude_fibre c x⟩
-  exact (edgeCoreFibreAt_height c x).trans_lt (by norm_num : -(3 / 4 : ℝ) < 0)
+  exact (edgeCoreFibreAt_height c x).trans_lt neg_threeQuarters_lt_zero
 
 theorem radialCircleTriv_disk (c : Circle) :
     range (fun x => radialCircleTriv (x, c)) = radialEdgeBundle.disk c := by
@@ -130,7 +132,7 @@ theorem radialCircleTriv_disk (c : Circle) :
   ext p
   constructor
   · rintro ⟨hc, hh⟩
-    have hi : height p < 0 := hh.trans_lt (by norm_num : -(3 / 4 : ℝ) < 0)
+    have hi : height p < 0 := hh.trans_lt neg_threeQuarters_lt_zero
     exact ⟨⟨p, hi⟩, ⟨hc, hh⟩, rfl⟩
   · rintro ⟨q, ⟨hc, hh⟩, rfl⟩
     exact ⟨hc, hh⟩

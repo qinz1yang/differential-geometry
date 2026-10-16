@@ -86,6 +86,7 @@ theorem loopBallLatitudePoint_continuous : Continuous
     (continuous_const.sub (hh.pow 2))
   have hc : Continuous planeOfCircle :=
     Complex.orthonormalBasisOneI.repr.continuous.comp contMDiff_circle_coe.continuous
+  haveI : ContinuousSMul ℝ (EuclideanSpace ℝ (Fin 2)) := IsBoundedSMul.continuousSMul
   apply Continuous.subtype_mk
   exact loopBallCoordinates.symm.continuous.comp
     (((hr.comp continuous_snd).smul (hc.comp continuous_fst)).prodMk

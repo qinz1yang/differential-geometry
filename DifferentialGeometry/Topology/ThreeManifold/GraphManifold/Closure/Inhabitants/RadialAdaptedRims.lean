@@ -63,7 +63,10 @@ def radialAdapted : AdaptedEdgeRimDataV2 radialPrepared radialSafe where
   rounding_in_safe := by
     change Subtype.val '' (radialCircleProjection ⁻¹'
       symmDiff {b | radialCircleRounding b ≤ 0} radialCircleCornerBase) ⊆ _
-    rw [radialCircleRounding_sublevel]
-    simp
+    have h : symmDiff {b | radialCircleRounding b ≤ 0} radialCircleCornerBase = ∅ := by
+      rw [radialCircleRounding_sublevel, symmDiff_self]
+      rfl
+    rw [h, preimage_empty, image_empty]
+    exact empty_subset _
 
 end GC.GraphManifold.Assembly.FC39P0.X135Radial

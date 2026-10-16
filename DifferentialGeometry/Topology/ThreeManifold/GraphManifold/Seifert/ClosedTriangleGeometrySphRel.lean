@@ -271,7 +271,7 @@ theorem reflA_eq_refl_two (z : ℂ) :
   unfold reflA discInvA discA CompactShape.discInv CompactShape.reflTwoAux CompactShape.disc
   rw [he, CompactShape.vertexTwo, conj_ofReal]
   push_cast
-  ring_nf
+  ring
 
 theorem one_add_vertexTwo_mul_vertexOne_re_pos :
     0 < (1 + (𝒦).σ.vertexTwo * (𝒦).σ.vertexOne).re := by
@@ -281,8 +281,9 @@ theorem one_add_vertexTwo_mul_vertexOne_re_pos :
   rw [CompactShape.vertexTwo_eq_real, CompactShape.vertexOne_eq_ray]
   simp only [add_re, one_re, mul_re, ofReal_re, ofReal_im, exp_ofReal_mul_I_re,
     exp_ofReal_mul_I_im, zero_mul, sub_zero]
-  have : 0 ≤ (𝒦).σ.sideTanTwo * ((𝒦).σ.sideTanOne * Real.cos (𝒦).σ.θ₃) := by positivity
-  nlinarith
+  have : 0 ≤ (𝒦).σ.sideTanTwo * ((𝒦).σ.sideTanOne * Real.cos (𝒦).σ.θ₃) :=
+    mul_nonneg h2.le (mul_nonneg h1.le hcos)
+  linarith
 
 theorem closing_wallTwo {z : ℂ} (hp : z ∈ L.patchTwo) :
     psiS (𝒦).σ.vertexOne z + psiS (𝒦).σ.vertexOne ((𝒦).σ.refl 2 z) -

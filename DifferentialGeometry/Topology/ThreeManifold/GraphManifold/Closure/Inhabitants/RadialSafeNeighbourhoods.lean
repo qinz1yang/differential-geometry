@@ -27,9 +27,8 @@ theorem radial_shared_indices_unique (σ τ : radialRows.SharedFace) : σ = τ :
 theorem radial_shared_level (σ : radialRows.SharedFace) : radialRows.sharedSet σ =
     {p | height p = -(1 / 4 : ℝ)} := by
   change radialSlims.endSet σ.val = _
-  let τ : ActualSharedFace radialSlims := σ
-  have he := radial_end_height τ.val
-  rw [radial_shared_false τ] at he
+  have he := radial_end_height σ.val
+  rw [radial_shared_false σ] at he
   exact he
 
 theorem radial_shared_closure_band : closure (cuspNear : Set carrier.Carrier) ⊆
@@ -55,14 +54,14 @@ theorem radialSharedSafe : SharedSafe radialRows (fun _ => cuspNear) where
     intro p hp hq
     have hband := radial_shared_closure_band hp
     change height p ≤ -(3 / 4 : ℝ) at hq
-    linarith [hband.1]
+    exact absurd (le_trans hband.1 hq) (by norm_num : ¬ (-(3 / 8 : ℝ) ≤ -(3 / 4)))
   off_region σ := by
     change Disjoint (closure (cuspNear : Set carrier.Carrier)) radialCircleBundle.region
     rw [radialCircleBundle_region, disjoint_left]
     intro p hp hq
     have hband := radial_shared_closure_band hp
     change -(3 / 4 : ℝ) ≤ height p ∧ height p ≤ -(1 / 2 : ℝ) at hq
-    linarith [hband.1, hq.2]
+    exact absurd (le_trans hband.1 hq.2) (by norm_num : ¬ (-(3 / 8 : ℝ) ≤ -(1 / 2)))
   off_external σ i := by
     have hi : i = (0 : Fin 1) := Subsingleton.elim _ _
     subst i
@@ -70,7 +69,7 @@ theorem radialSharedSafe : SharedSafe radialRows (fun _ => cuspNear) where
     intro p hp hq
     have hband := radial_shared_closure_band hp
     have hc := collar_target_height hq
-    linarith [hband.2]
+    exact (not_lt_of_ge hband.2) hc
 
 def radialSafe : ProducerSafeNeighbourhoods radialRows where
   shared _ := cuspNear

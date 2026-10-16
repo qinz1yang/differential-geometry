@@ -41,35 +41,11 @@ theorem loopCoreDefining_smooth : ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) ∞ loopCore
 
 theorem loopCoreDefining_regular (z : loopCircleBase) (hz : loopCoreDefining z = 0) :
     mfderiv (𝓡 2) 𝓘(ℝ, ℝ) loopCoreDefining z ≠ 0 := by
-  have hsource : z ∈ coreBaseInclusion.source := by rw [coreBaseInclusion_source]; trivial
-  have hv : Surjective (mfderiv (𝓡 2) (𝓡 2)
-      (Subtype.val : loopCircleBase → EuclideanSpace ℝ (Fin 2)) z) := by
-    have hl := coreBaseInclusion.isLocalDiffeomorphAt _ _ _ hsource
-    exact (hl.mfderivToContinuousLinearEquiv (by simp)).surjective
-  have hdfSmooth : ContDiff ℝ ∞ corePlaneDefining :=
-    contDiff_const.sub (contDiff_norm_sq ℝ)
-  have hf : MDifferentiableAt (𝓡 2) 𝓘(ℝ, ℝ) corePlaneDefining z.val :=
-    hdfSmooth.contMDiff.mdifferentiableAt (by simp)
-  have hvalSmooth : ContMDiff (𝓡 2) (𝓡 2) ∞
-      (Subtype.val : loopCircleBase → EuclideanSpace ℝ (Fin 2)) := contMDiff_subtype_val
-  have hval := hvalSmooth.mdifferentiableAt (x := z) (by simp)
-  have hc := mfderiv_comp z hf hval
-  intro hzero
-  have hg : mfderiv (𝓡 2) 𝓘(ℝ, ℝ) corePlaneDefining z.val = 0 := by
-    ext w
-    obtain ⟨v, he⟩ := hv w
-    rw [← he, ← ContinuousLinearMap.comp_apply, ← hc]
-    change mfderiv (𝓡 2) 𝓘(ℝ, ℝ) loopCoreDefining z v = 0
-    rw [hzero, zero_apply]
-  have hdf : fderiv ℝ corePlaneDefining z.val = 0 := by
-    ext w
-    rw [mfderiv_eq_fderiv] at hg
-    have hs := DFunLike.congr_fun hg ((NormedSpace.fromTangentSpace z.val).symm w)
-    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
-      ContinuousLinearEquiv.apply_symm_apply, zero_apply] at hs
-    apply (NormedSpace.fromTangentSpace (𝕜 := ℝ) (corePlaneDefining z.val)).symm.injective
-    simpa only [zero_apply, map_zero] using hs
-  exact corePlane_regular hz hdf
+  change mfderiv (𝓡 2) 𝓘(ℝ, ℝ)
+    (fun y : loopCircleBase => corePlaneDefining y) z ≠ 0
+  rw [DifferentialGeometry.mfderiv_restrict_open corePlaneDefining loopCircleBase z,
+    mfderiv_eq_fderiv]
+  exact corePlane_regular hz
 
 theorem loopCoreDefining_zero {z : loopCircleBase} :
     loopCoreDefining z = 0 ↔ z ∈ Set.range loopCoreBaseCircle := by
@@ -105,8 +81,8 @@ theorem loopCoreDefining_corner (b : Bool) {v : ℝ × ℝ} (hv : v ∈ rimBox 2
         ⟨0, standardLoopBallHandleCycle.len_pos⟩ b).map_source hsource) hc
   rw [loopComplementVertex_range] at hnc
   have hlt : cliffordHeight p < 3 / 4 := not_le.mp hnc
-  have he : (loopBaseCorner b v).val = modelPlaneComplex.symm (sphereSecond p) := by
-    rw [← loopRegionRim_projection b 1 v hv, loopCircleProjection_val]
+  have he : (loopBaseCorner b v).val = modelPlaneComplex.symm (sphereSecond p) :=
+    (loopBaseCorner_val b v hv).trans ((loopCornerChart_apply b v).trans rfl)
   change 1 / 8 - ‖(loopBaseCorner b v).val‖ ^ 2 < 0
   rw [he, modelPlaneComplex.symm.norm_map, norm_sphereSecond_sq_eq]
   linarith

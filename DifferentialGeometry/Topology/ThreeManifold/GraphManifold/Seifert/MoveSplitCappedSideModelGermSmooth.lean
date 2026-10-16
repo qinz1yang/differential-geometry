@@ -142,7 +142,7 @@ theorem norm_embedding_of_mem_target {x : (discPlanarBase.{u} 1).surface.Carrier
       3 - 3 * (((discPlanarBase.{u} 1).collar 0).symm x).2.val 0 / 2 := by
   have h1 : (((discPlanarBase.{u} 1).collar 0).symm x).2.val 0 < 1 :=
     ((discPlanarBase.{u} 1).collar 0).map_target hx
-  rw [embedding_eq_of_mem_target hx, norm_three_sub_smul (by linarith)]
+  rw [embedding_eq_of_mem_target hx, norm_three_sub_smul (by linarith only [h1])]
 
 end Chart
 
@@ -169,7 +169,7 @@ theorem isLocalDiffeomorphAt_germSolid_interior (t : Bool)
   rw [germSolid_eq_comp]
   refine ⟨hs.contMDiffAt.comp q contMDiff_embeddingProd.contMDiffAt, ?_⟩
   rw [mfderiv_comp q (hs.contMDiffAt.mdifferentiableAt (by simp))
-    (contMDiff_embeddingProd.mdifferentiableAt (by simp)), ContinuousLinearMap.coe_comp]
+    (contMDiff_embeddingProd.mdifferentiableAt (by simp))]
   exact (bijective_mfderiv_of_localDiffeo hs).comp (bijective_mfderiv_embeddingProd q)
 
 theorem germSolid_boundary (t : Bool) {q : (discPlanarBase.{u} 1).surface.Carrier × Circle}
@@ -188,7 +188,7 @@ theorem germSolid_boundary (t : Bool) {q : (discPlanarBase.{u} 1).surface.Carrie
   have hd0 : (C.symm q.1).2.val 0 = 0 := by
     have := norm_embedding_of_mem_target hT
     rw [h3] at this
-    linarith
+    linarith only [this]
   set U : Set ((discPlanarBase.{u} 1).surface.Carrier × Circle) :=
     (C.target ×ˢ univ) ∩ (fun q => (C.symm q.1).2.val 0) ⁻¹' Iio ε with hU
   have hUo : IsOpen U := by
@@ -212,23 +212,22 @@ theorem germSolid_boundary (t : Bool) {q : (discPlanarBase.{u} 1).surface.Carrie
     intro q' hq'
     have hn := norm_embedding_of_mem_target hq'.1.1
     have hd := (show (C.symm q'.1).2.val 0 < ε from hq'.2)
-    have hd' : 0 ≤ (C.symm q'.1).2.val 0 := (C.symm q'.1).2.2
     have hεl : ε ≤ 1 / 3 := min_le_left _ _
     exact E.three_lt_sideLevel_of_ge h t (q := ((discPlanarBase.{u} 1).embedding q'.1, q'.2))
-      (by change 5 / 2 ≤ ‖(discPlanarBase.{u} 1).embedding q'.1‖; rw [hn]; linarith)
+      (by change 5 / 2 ≤ ‖(discPlanarBase.{u} 1).embedding q'.1‖; rw [hn]; linarith only [hd, hεl])
       (norm_embedding_le q'.1)
   have heq : germSolid S t =ᶠ[𝓝 q] (coreMap K ∘ E.toTorus.cutMap ∘ E.collarY h hlin t) := by
     refine eventuallyEq_of_mem (hUo.mem_nhds hqU) fun q' hq' => ?_
     change (S t).solMap ((discPlanarBase.{u} 1).embedding q'.1, q'.2) = _
-    rw [(S t).solMap_of_real (by linarith [hlev q' hq']),
+    rw [(S t).solMap_of_real (by linarith only [hlev q' hq']),
       E.liftMap_eq_collarY h hlin t hq'.1.1 hq'.2]
     rfl
   have hY := E.isLocalDiffeomorphAt_collarY h hlin t hT
   have hP := E.liftMap_eq_collarY h hlin t hT (show (C.symm q.1).2.val 0 < ε by rw [hd0]; exact hε)
   have hl := hlev q hqU
   have hdom : E.sideDom h t ((discPlanarBase.{u} 1).embedding q.1, q.2) :=
-    (E.sideDom_iff h).mpr ⟨norm_embedding_le q.1, by linarith⟩
-  have hlev1 := one_lt_abs_sideLevel (h := h) (t := t) (by linarith)
+    (E.sideDom_iff h).mpr ⟨norm_embedding_le q.1, by linarith only [hl]⟩
+  have hlev1 := one_lt_abs_sideLevel (h := h) (t := t) (by linarith only [hl])
   have hc : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ (coreMap K)
       (E.toTorus.cutMap (E.collarY h hlin t q)) := by
     rw [← hP]
@@ -242,8 +241,7 @@ theorem germSolid_boundary (t : Bool) {q : (discPlanarBase.{u} 1).surface.Carrie
   refine ⟨(hc.contMDiffAt.comp q hcY).congr_of_eventuallyEq heq, ?_⟩
   rw [heq.mfderiv_eq, mfderiv_comp q (hc.contMDiffAt.mdifferentiableAt (by simp))
     (hcY.mdifferentiableAt (by simp)), mfderiv_comp q (hcut.contMDiffAt.mdifferentiableAt (by simp))
-    (hY.contMDiffAt.mdifferentiableAt (by simp)), ContinuousLinearMap.coe_comp,
-    ContinuousLinearMap.coe_comp]
+    (hY.contMDiffAt.mdifferentiableAt (by simp))]
   exact (bijective_mfderiv_of_localDiffeo hc).comp
     ((E.bijective_mfderiv_cutMap' _).comp (bijective_mfderiv_of_localDiffeo hY))
 

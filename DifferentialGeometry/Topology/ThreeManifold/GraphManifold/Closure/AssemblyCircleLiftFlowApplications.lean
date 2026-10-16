@@ -46,8 +46,9 @@ theorem exists_circleLiftFlow_of_edgeCirclePiece {W : CompactCarrier.{u}}
       (∀ t q, P.proj (Φ t q) = Circle.exp t * P.proj q) ∧
       (∀ q, P.proj (Φ (2 * Real.pi) q) = P.proj q) ∧
       ∀ x, Φ (2 * Real.pi) (P.fibre x) ∈ range P.fibre := by
-  obtain ⟨Φ, hΦ, hΦ0, hΦadd, hΦp⟩ := exists_circleLiftFlow_of_boundary_submersion P.proj
-    P.proj_smooth P.proj_submersion P.boundary_submersion
+  obtain ⟨Φ, hΦ, hΦ0, hΦadd, hΦp⟩ :=
+    @exists_circleLiftFlow_of_boundary_submersion P.piece.Piece _ P.piece.charts P.piece.manifold
+      P.piece.compact P.piece.hausdorff P.proj P.proj_smooth P.proj_submersion P.boundary_submersion
   have hper : ∀ q, P.proj (Φ (2 * Real.pi) q) = P.proj q := by
     intro q
     rw [hΦp, Circle.exp_two_pi, one_mul]

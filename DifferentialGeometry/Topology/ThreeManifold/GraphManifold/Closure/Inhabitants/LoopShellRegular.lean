@@ -17,22 +17,22 @@ namespace GC.GraphManifold.Assembly
 
 private theorem radialNorm_deriv (z : EuclideanSpace ℝ (Fin 2)) :
     HasDerivAt (fun s : ℝ => ‖s • z‖ ^ 2) (2 * ‖z‖ ^ 2) 1 := by
-  convert (hasDerivAt_pow 2 (1 : ℝ)).mul_const (‖z‖ ^ 2) using 1
-  · ext s
-    rw [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
-  · norm_num
+  have h : HasDerivAt (fun s : ℝ => s ^ 2 * ‖z‖ ^ 2) (2 * ‖z‖ ^ 2) 1 :=
+    ((hasDerivAt_pow 2 (1 : ℝ)).mul_const (‖z‖ ^ 2)).congr_deriv (by norm_num)
+  refine h.congr_of_eventuallyEq ?_
+  filter_upwards with s
+  rw [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
 
 private theorem radialRadius_deriv {z : EuclideanSpace ℝ (Fin 2)} (hz : ‖z‖ < 1) :
     HasDerivAt (fun s : ℝ => loopModelRadius (s • z))
       (-2 * ‖z‖ ^ 2 / loopModelRadius z) 1 := by
   have hp : 0 < 2 * (1 - ‖z‖ ^ 2) := by nlinarith [norm_nonneg z]
-  have ha : HasDerivAt (fun s : ℝ => 2 * (1 - ‖s • z‖ ^ 2)) (-4 * ‖z‖ ^ 2) 1 := by
-    convert ((hasDerivAt_const (1 : ℝ) (1 : ℝ)).sub (radialNorm_deriv z)).const_mul 2
-      using 1
-    ring
+  have ha : HasDerivAt (fun s : ℝ => 2 * (1 - ‖s • z‖ ^ 2)) (-4 * ‖z‖ ^ 2) 1 :=
+    (((hasDerivAt_const (1 : ℝ) (1 : ℝ)).sub (radialNorm_deriv z)).const_mul 2).congr_deriv
+      (by ring)
   have hd := ha.sqrt (by simpa only [one_smul] using hp.ne')
-  convert hd using 1
-  · ext s
+  refine (hd.congr_of_eventuallyEq ?_).congr_deriv ?_
+  · filter_upwards with s
     rw [loopModelRadius_eq_sqrt]
   · simp only [one_smul]
     rw [loopModelRadius_eq_sqrt]
@@ -60,12 +60,10 @@ theorem loopShellRounding_regular {z : EuclideanSpace ℝ (Fin 2)}
       rw [loopModelRadius_eq_sqrt]
       have ha : (2 : ℝ) * (1 - ‖z‖ ^ 2) = 1 := by rw [hi]; norm_num
       rw [ha, Real.sqrt_one]
-    have hd : HasDerivAt (fun s : ℝ => loopModelRadius (s • z)) (-1) 1 := by
-      convert hRadius using 1
-      norm_num [hi, hr]
-    have hpoly : HasDerivAt (fun s : ℝ => 16 * (1 - loopModelRadius (s • z))) 16 1 := by
-      convert ((hasDerivAt_const (1 : ℝ) (1 : ℝ)).sub hd).const_mul 16 using 1
-      norm_num
+    have hd : HasDerivAt (fun s : ℝ => loopModelRadius (s • z)) (-1) 1 :=
+      hRadius.congr_deriv (by rw [hi, hr]; norm_num)
+    have hpoly : HasDerivAt (fun s : ℝ => 16 * (1 - loopModelRadius (s • z))) 16 1 :=
+      (((hasDerivAt_const (1 : ℝ) (1 : ℝ)).sub hd).const_mul 16).congr_deriv (by norm_num)
     have hnear : ∀ᶠ s in 𝓝 (1 : ℝ), loopModelRadius (s • z) < 5 / 4 :=
       hd.continuousAt.eventually (Iio_mem_nhds (by
         change loopModelRadius ((1 : ℝ) • z) < 5 / 4
@@ -91,11 +89,11 @@ theorem loopShellRounding_regular {z : EuclideanSpace ℝ (Fin 2)}
     have hpoly : HasDerivAt
         (fun s : ℝ => 16 * (1 - loopModelRadius (s • z)) *
           (Real.sqrt (7 / 4) - loopModelRadius (s • z)))
-        (16 * (1 - loopModelRadius z) * (2 * ‖z‖ ^ 2 / loopModelRadius z)) 1 := by
-      convert (((hasDerivAt_const (1 : ℝ) (1 : ℝ)).sub hRadius).const_mul 16).mul
-        ((hasDerivAt_const (1 : ℝ) (Real.sqrt (7 / 4))).sub hRadius) using 1
-      simp only [Pi.sub_apply, one_smul, ← hr]
-      ring
+        (16 * (1 - loopModelRadius z) * (2 * ‖z‖ ^ 2 / loopModelRadius z)) 1 :=
+      ((((hasDerivAt_const (1 : ℝ) (1 : ℝ)).sub hRadius).const_mul 16).mul
+        ((hasDerivAt_const (1 : ℝ) (Real.sqrt (7 / 4))).sub hRadius)).congr_deriv (by
+          simp only [Pi.sub_apply, one_smul, ← hr]
+          ring)
     have hnear : ∀ᶠ s in 𝓝 (1 : ℝ), 21 / 16 < loopModelRadius (s • z) :=
       hRadius.continuousAt.eventually (Ioi_mem_nhds (by
         change 21 / 16 < loopModelRadius ((1 : ℝ) • z)

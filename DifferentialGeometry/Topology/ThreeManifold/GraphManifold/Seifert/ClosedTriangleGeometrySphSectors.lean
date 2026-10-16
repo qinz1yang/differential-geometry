@@ -61,26 +61,28 @@ theorem re_f_of_mem_discOne {z : ℂ} (hz : z ∈ discOneR K (radOne K)) : 1 ≤
   have hn : ‖K.σ.rotOne z‖ ≤ 1 / 2 := (le_of_lt hz.2).trans (radOne_le_half K)
   have hp : ‖K.σ.rotOne z ^ K.σ.p₁ / 2‖ ≤ 1 / 2 := by
     rw [norm_div, norm_pow, Complex.norm_two]
-    have : ‖K.σ.rotOne z‖ ^ K.σ.p₁ ≤ 1 := pow_le_one₀ (norm_nonneg _) (by linarith)
-    linarith
-  have := abs_le.mp ((abs_re_le_norm _).trans hp)
-  simp only [div_ofNat_re] at this
+    have h1 : ‖K.σ.rotOne z‖ ^ K.σ.p₁ ≤ 1 :=
+      pow_le_one₀ (norm_nonneg _) (by linarith only [hn])
+    linarith only [h1]
+  have hb := abs_le.mp ((abs_re_le_norm _).trans hp)
+  simp only [div_ofNat_re] at hb
   rw [add_re]
   norm_num
-  linarith [this.1]
+  linarith only [hb.1]
 
 theorem re_f_of_mem_discTwo {z : ℂ} (hz : z ∈ discTwoR K (radTwo K)) : (K.D.f z).re ≤ -1 := by
   rw [(K.D.f_apexTwo z (mem_apexDisc_two K hz)).2]
   have hn : ‖K.σ.rotTwo z‖ ≤ 1 / 2 := (le_of_lt hz.2).trans (radTwo_le_half K)
   have hp : ‖K.σ.rotTwo z ^ K.σ.p₂ / 2‖ ≤ 1 / 2 := by
     rw [norm_div, norm_pow, Complex.norm_two]
-    have : ‖K.σ.rotTwo z‖ ^ K.σ.p₂ ≤ 1 := pow_le_one₀ (norm_nonneg _) (by linarith)
-    linarith
-  have := abs_le.mp ((abs_re_le_norm _).trans hp)
-  simp only [div_ofNat_re] at this
+    have h1 : ‖K.σ.rotTwo z‖ ^ K.σ.p₂ ≤ 1 :=
+      pow_le_one₀ (norm_nonneg _) (by linarith only [hn])
+    linarith only [h1]
+  have hb := abs_le.mp ((abs_re_le_norm _).trans hp)
+  simp only [div_ofNat_re] at hb
   rw [add_re]
   norm_num
-  linarith [this.2]
+  linarith only [hb.2]
 
 theorem norm_f_of_mem_discThree {z : ℂ} (hz : z ∈ discThreeR (radThree K)) (h0 : z ≠ 0) :
     3 ≤ ‖K.D.f z‖ := by
@@ -89,9 +91,10 @@ theorem norm_f_of_mem_discThree {z : ℂ} (hz : z ∈ discThreeR (radThree K)) (
     Complex.norm_conj, Complex.norm_real, norm_norm, div_self (norm_ne_zero_iff.mpr h0), one_pow,
     mul_one]
   have hn : ‖z‖ ^ K.σ.p₃ ≤ 1 :=
-    pow_le_one₀ (norm_nonneg _) ((le_of_lt hz).trans (by linarith [radThree_le_half K]))
-  rw [Real.norm_of_nonneg (by linarith)]
-  linarith
+    pow_le_one₀ (norm_nonneg _)
+      ((le_of_lt hz).trans ((radThree_le_half K).trans (by norm_num)))
+  rw [Real.norm_of_nonneg (by linarith only [hn])]
+  linarith only [hn]
 
 end Germs
 
@@ -106,10 +109,13 @@ theorem im_rotOne_pos {z : ℂ} (hd : 1 + conj K.σ.vertexOne * z ≠ 0)
     (h : 0 < K.σ.wallSide 1 z) : 0 < (K.σ.rotOne z).im := by
   have e := CompactShape.wallSide_one_eq_rotOne_sph K.hσ z
   have hp : 0 < normSq (1 + conj K.σ.vertexOne * z) := normSq_pos.mpr hd
-  have ht : 0 < 1 + K.σ.sphTOneThree ^ 2 := by positivity
+  have ht : 0 < 1 + K.σ.sphTOneThree ^ 2 :=
+    add_pos_of_pos_of_nonneg one_pos (sq_nonneg K.σ.sphTOneThree)
   by_contra hn
   rw [not_lt] at hn
-  nlinarith [mul_pos h ht]
+  have h1 : 0 < K.σ.wallSide 1 z * (1 + K.σ.sphTOneThree ^ 2) := mul_pos h ht
+  rw [e] at h1
+  exact absurd h1 (not_lt.mpr (mul_nonpos_of_nonpos_of_nonneg hn hp.le))
 
 theorem im_rotTwo_pos {z : ℂ} (hd : 0 < (1 + conj K.σ.vertexTwo * z).re)
     (h : 0 < K.σ.wallSide 2 z) : 0 < (K.σ.rotTwo z).im := by
@@ -117,108 +123,115 @@ theorem im_rotTwo_pos {z : ℂ} (hd : 0 < (1 + conj K.σ.vertexTwo * z).re)
   have hp := normSq_vertexTwo_pos K hd
   by_contra hn
   rw [not_lt] at hn
-  nlinarith
+  have h1 : 0 < (K.σ.rotTwo z).im * normSq (1 + K.σ.vertexTwo * z) := by
+    rw [← e]; exact h
+  exact absurd h1 (not_lt.mpr (mul_nonpos_of_nonpos_of_nonneg hn hp.le))
 
 theorem im_rot_rotOne_neg {z : ℂ} (hd1 : 1 + conj K.σ.vertexOne * z ≠ 0)
     (hd2 : 0 < (1 + conj K.σ.vertexTwo * z).re) (h : 0 < K.σ.wallSide 2 z) :
     (exp (-((K.σ.θ₁ : ℂ) * I)) * K.σ.rotOne z).im < 0 := by
   have e := CompactShape.wallSide_two_eq_rotOne_sph K.hσ hd1 (ne_of_re_pos hd2)
   have h2 := im_rotTwo_pos K hd2 h
-  have ht : 0 < 1 + K.σ.sphTOneTwo ^ 2 := by positivity
+  have ht : 0 < 1 + K.σ.sphTOneTwo ^ 2 :=
+    add_pos_of_pos_of_nonneg one_pos (sq_nonneg K.σ.sphTOneTwo)
   have hX : 0 < (exp ((K.σ.θ₁ : ℂ) * I) * conj (K.σ.rotOne z)).im := by
+    have hpos : 0 < (exp ((K.σ.θ₁ : ℂ) * I) * conj (K.σ.rotOne z)).im *
+        normSq (1 + K.σ.sphTOneTwo * K.σ.rotTwo z) := by
+      rw [e]; exact mul_pos ht h2
     by_contra hn
     rw [not_lt] at hn
-    nlinarith [mul_pos ht h2, normSq_nonneg (1 + (K.σ.sphTOneTwo : ℂ) * K.σ.rotTwo z)]
+    exact absurd hpos (not_lt.mpr (mul_nonpos_of_nonpos_of_nonneg hn (normSq_nonneg _)))
   rw [im_exp_neg_mul]
-  linarith
+  exact neg_lt_zero.mpr hX
 
 theorem im_rot_rotTwo_neg {z : ℂ} (hd : 0 < (1 + conj K.σ.vertexTwo * z).re)
     (h : 0 < K.σ.wallSide 0 z) : (exp (-((K.σ.θ₂ : ℂ) * I)) * K.σ.rotTwo z).im < 0 := by
   have e := CompactShape.wallSide_zero_eq_rotTwo_sph K.hσ z
   have hp := normSq_vertexTwo_pos K hd
-  have ht : 0 < 1 + K.σ.sphTTwoThree ^ 2 := by positivity
+  have ht : 0 < 1 + K.σ.sphTTwoThree ^ 2 :=
+    add_pos_of_pos_of_nonneg one_pos (sq_nonneg K.σ.sphTTwoThree)
   have hX : 0 < (exp ((K.σ.θ₂ : ℂ) * I) * conj (K.σ.rotTwo z)).im := by
+    have hpos : 0 < (exp ((K.σ.θ₂ : ℂ) * I) * conj (K.σ.rotTwo z)).im *
+        normSq (1 + K.σ.vertexTwo * z) := by
+      rw [← e]; exact mul_pos h ht
     by_contra hn
     rw [not_lt] at hn
-    nlinarith [mul_pos h ht]
+    exact absurd hpos (not_lt.mpr (mul_nonpos_of_nonpos_of_nonneg hn hp.le))
   rw [im_exp_neg_mul]
-  linarith
+  exact neg_lt_zero.mpr hX
 
 theorem im_rot_three_neg {z : ℂ} (h : 0 < K.σ.wallSide 1 z) :
     (exp (-((K.σ.θ₃ : ℂ) * I)) * z).im < 0 := by
   rw [im_exp_neg_mul]
   change 0 < (exp ((K.σ.θ₃ : ℂ) * I) * conj z).im at h
-  linarith
+  exact neg_lt_zero.mpr h
 
 theorem main_window_one : ∀ z ∈ mainSet K, z ∈ discOneR K (radOne K) →
     -(K.σ.θ₁ / 2) < arg (K.σ.rotOne z) ∧ arg (K.σ.rotOne z) < 3 * K.σ.θ₁ / 2 := by
   intro z hm hd
   have hnd : ¬ radOne K < ‖K.σ.rotOne z‖ := not_lt.mpr (le_of_lt hd.2)
-  have hθ := K.σ.θ₁_pos
   rcases hm with ((h | h) | h) | h
   · have hre := (re_pos_of_triangle K (K.σ.openTriangle_subset h)).2
     obtain ⟨-, a, b⟩ := arg_mem_of_sides K.σ.θ₁_pos K.σ.θ₁_le (im_rotOne_pos K hd.1 (h.2 1))
       (im_rot_rotOne_neg K hd.1 hre (h.2 2))
-    exact ⟨by linarith, by linarith⟩
+    exact ⟨by linarith only [a, K.σ.θ₁_pos], by linarith only [b, K.σ.θ₁_pos]⟩
   · exfalso
     obtain ⟨-, ⟨-, -, -, -, hf, -⟩, -⟩ := h
-    have := re_f_of_mem_discOne K hd
-    linarith
+    have h1 := re_f_of_mem_discOne K hd
+    linarith only [h1, hf]
   · obtain ⟨-, ⟨-, -, -, -, -, hw, -⟩, -⟩ := h
     rcases hw with h' | h'
     · exact absurd h' hnd
     · obtain ⟨-, a, b⟩ := arg_of_wedge h'
-      exact ⟨a, by linarith⟩
+      exact ⟨a, by linarith only [b, K.σ.θ₁_pos]⟩
   · obtain ⟨-, ⟨-, -, -, -, -, -, -, hw, -⟩, -⟩ := h
     rcases hw with h' | h'
     · exact absurd h' hnd
     · obtain ⟨-, a, b⟩ := arg_of_rot_wedge K.σ.θ₁_pos K.σ.θ₁_le h'
-      exact ⟨by linarith, b⟩
+      exact ⟨by linarith only [a, K.σ.θ₁_pos], b⟩
 
 theorem main_window_two : ∀ z ∈ mainSet K, z ∈ discTwoR K (radTwo K) →
     -(K.σ.θ₂ / 2) < arg (K.σ.rotTwo z) ∧ arg (K.σ.rotTwo z) < 3 * K.σ.θ₂ / 2 := by
   intro z hm hd
   have hnd : ¬ radTwo K < ‖K.σ.rotTwo z‖ := not_lt.mpr (le_of_lt hd.2)
-  have hθ := K.σ.θ₂_pos
   rcases hm with ((h | h) | h) | h
   · have hre := (re_pos_of_triangle K (K.σ.openTriangle_subset h)).2
     obtain ⟨-, a, b⟩ := arg_mem_of_sides K.σ.θ₂_pos K.σ.θ₂_le (im_rotTwo_pos K hre (h.2 2))
       (im_rot_rotTwo_neg K hre (h.2 0))
-    exact ⟨by linarith, by linarith⟩
+    exact ⟨by linarith only [a, K.σ.θ₂_pos], by linarith only [b, K.σ.θ₂_pos]⟩
   · obtain ⟨-, ⟨-, -, -, -, -, -, hw, -⟩, -⟩ := h
     rcases hw with h' | h'
     · exact absurd h' hnd
     · obtain ⟨-, a, b⟩ := arg_of_rot_wedge K.σ.θ₂_pos K.σ.θ₂_le h'
-      exact ⟨by linarith, b⟩
+      exact ⟨by linarith only [a, K.σ.θ₂_pos], b⟩
   · exfalso
     obtain ⟨-, ⟨-, -, -, -, hf, -⟩, -⟩ := h
-    have := re_f_of_mem_discTwo K hd
-    linarith
+    have h1 := re_f_of_mem_discTwo K hd
+    linarith only [h1, hf]
   · obtain ⟨-, ⟨-, -, -, -, -, -, -, -, hw⟩, -⟩ := h
     rcases hw with h' | h'
     · exact absurd h' hnd
     · obtain ⟨-, a, b⟩ := arg_of_wedge h'
-      exact ⟨a, by linarith⟩
+      exact ⟨a, by linarith only [b, K.σ.θ₂_pos]⟩
 
 theorem main_window_three : ∀ z ∈ mainSet K, z ∈ discThreeR (radThree K) →
     -(K.σ.θ₃ / 2) < arg z ∧ arg z < 3 * K.σ.θ₃ / 2 := by
   intro z hm hd
   have hnd : ¬ radThree K < ‖z‖ := not_lt.mpr (le_of_lt hd)
-  have hθ := K.σ.θ₃_pos
   rcases hm with ((h | h) | h) | h
   · obtain ⟨-, a, b⟩ := arg_mem_of_sides (w := z) K.σ.θ₃_pos K.σ.θ₃_le (h.2 0)
       (im_rot_three_neg K (h.2 1))
-    exact ⟨by linarith, by linarith⟩
+    exact ⟨by linarith only [a, K.σ.θ₃_pos], by linarith only [b, K.σ.θ₃_pos]⟩
   · obtain ⟨-, ⟨-, -, -, -, -, -, -, hw⟩, -⟩ := h
     rcases hw with h' | h'
     · exact absurd h' hnd
     · obtain ⟨-, a, b⟩ := arg_of_wedge h'
-      exact ⟨a, by linarith⟩
+      exact ⟨a, by linarith only [b, K.σ.θ₃_pos]⟩
   · obtain ⟨-, ⟨-, -, -, -, -, -, hw⟩, -⟩ := h
     rcases hw with h' | h'
     · exact absurd h' hnd
     · obtain ⟨-, a, b⟩ := arg_of_rot_wedge K.σ.θ₃_pos K.σ.θ₃_le h'
-      exact ⟨by linarith, b⟩
+      exact ⟨by linarith only [a, K.σ.θ₃_pos], b⟩
   · exfalso
     obtain ⟨-, ⟨h0, -, -, -, -, -, hn, -⟩, -⟩ := h
     have hz0 : z ≠ 0 := by
@@ -227,7 +240,7 @@ theorem main_window_three : ∀ z ∈ mainSet K, z ∈ discThreeR (radThree K) �
       exact lt_irrefl _ h0
     have h3 := norm_f_of_mem_discThree K hd hz0
     rw [normSq_eq_norm_sq] at hn
-    nlinarith [norm_nonneg (K.D.f z)]
+    nlinarith only [h3, hn, norm_nonneg (K.D.f z)]
 
 end Windows
 

@@ -44,11 +44,11 @@ theorem geometricFaceAttachingMap_inclusion (hs : s ∈ K.faces) :
 theorem geometricFaceAttachment_isPushout [Finite K.faces] (hs : s ∈ K.facets) :
     IsPushout DifferentialGeometry.Simplex.Attachment.boundaryι (geometricFaceAttachingMap K hs.1)
       (geometricFaceCellMap K hs.1) (geometricInclusion (geometricFaceCostar_le K s)) := by
-  have hU : K.space = convexHull ℝ (s : Set E) ∪ (geometricFaceCostar K s).space :=
-    (space_geometricFaceCostar_union K s hs).trans (union_comm _ _)
+  have hU : K.space = convexHull ℝ (s : Set E) ∪ (geometricFaceCostar (𝕜 := ℝ) K s).space :=
+    (space_geometricFaceCostar_union (𝕜 := ℝ) K s hs).trans (union_comm _ _)
   apply (DifferentialGeometry.TopCat.closedUnion_isPushout
     (s.finite_toSet.isCompact_convexHull ℝ).isClosed
-    (isCompact_geometricSpace (geometricFaceCostar K s)).isClosed).of_iso'
+    (isCompact_geometricSpace (geometricFaceCostar (𝕜 := ℝ) K s)).isClosed).of_iso'
     (TopCat.isoOfHomeo (geometricFaceBoundaryHomeomorphism K hs.1))
     (TopCat.isoOfHomeo (geometricFaceHomeomorphism K hs.1)) (Iso.refl _)
     (TopCat.isoOfHomeo (Homeomorph.setCongr hU))

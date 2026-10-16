@@ -56,66 +56,59 @@ include hσ
 
 omit D in
 theorem sideTanOne_lt_one : σ.sideTanOne < 1 := by
-  have := σ.eps_sideTanOne_sq_lt
-  rw [CompactShape.eps_of_hyp σ hσ, one_mul] at this
-  nlinarith [σ.sideTanOne_pos]
+  have h := σ.eps_sideTanOne_sq_lt
+  rw [CompactShape.eps_of_hyp σ hσ, one_mul] at h
+  have hsq : σ.sideTanOne ^ 2 < (1 : ℝ) ^ 2 := by simpa using h
+  exact (abs_lt_of_sq_lt_sq' hsq (zero_le_one : (0 : ℝ) ≤ 1)).2
 
 omit D in
 theorem sideTanTwo_lt_one : σ.sideTanTwo < 1 := by
-  have := σ.eps_sideTanTwo_sq_lt
-  rw [CompactShape.eps_of_hyp σ hσ, one_mul] at this
-  nlinarith [σ.sideTanTwo_pos]
+  have h := σ.eps_sideTanTwo_sq_lt
+  rw [CompactShape.eps_of_hyp σ hσ, one_mul] at h
+  have hsq : σ.sideTanTwo ^ 2 < (1 : ℝ) ^ 2 := by simpa using h
+  exact (abs_lt_of_sq_lt_sq' hsq (zero_le_one : (0 : ℝ) ≤ 1)).2
 
 omit D in
 theorem cOne_pos : 0 < cOne σ := by
-  have := σ.sideTanTwo_pos
-  have := σ.sin_θ₁_pos
-  have := σ.sin_θ₂_pos
-  have := sideTanOne_lt_one hσ
+  have h1 : 0 < σ.sideTanTwo * Real.sin σ.θ₂ := mul_pos σ.sideTanTwo_pos σ.sin_θ₂_pos
+  have h2 : 0 < (1 - σ.sideTanOne) ^ 2 := pow_pos (sub_pos.mpr (sideTanOne_lt_one hσ)) 2
   unfold cOne
-  exact mul_pos (lt_min (by positivity) (by positivity)) (by nlinarith)
+  exact mul_pos (lt_min h1 σ.sin_θ₁_pos) h2
 
 omit D in
 theorem cTwo_pos : 0 < cTwo σ := by
-  have := σ.sin_θ₂_pos
-  have := sideTanTwo_lt_one hσ
+  have h2 : 0 < (1 - σ.sideTanTwo) ^ 2 := pow_pos (sub_pos.mpr (sideTanTwo_lt_one hσ)) 2
   unfold cTwo
-  exact mul_pos (by positivity) (by nlinarith)
+  exact mul_pos σ.sin_θ₂_pos h2
 
 theorem kap_pos : 0 < kap D := by
-  have := radOne_pos D
-  have := radTwo_pos D
-  have := radThree_pos D
-  have := cOne_pos hσ
-  have := cTwo_pos hσ
-  have := σ.sin_θ₃_pos
+  have h1 : 0 < radOne D * cOne σ := mul_pos (radOne_pos D) (cOne_pos hσ)
+  have h2 : 0 < radTwo D * cTwo σ := mul_pos (radTwo_pos D) (cTwo_pos hσ)
+  have h3 : 0 < radThree D * Real.sin σ.θ₃ := mul_pos (radThree_pos D) σ.sin_θ₃_pos
   unfold kap
-  exact div_pos (lt_min (lt_min (by positivity) (by positivity)) (by positivity)) (by norm_num)
+  exact div_pos (lt_min (lt_min h1 h2) h3) two_pos
 
 theorem kap_lt_one : kap D < radOne D * cOne σ := by
-  have := radOne_pos D
-  have := cOne_pos hσ
-  have : min (min (radOne D * cOne σ) (radTwo D * cTwo σ)) (radThree D * Real.sin σ.θ₃) ≤
+  have h1 : 0 < radOne D * cOne σ := mul_pos (radOne_pos D) (cOne_pos hσ)
+  have h2 : min (min (radOne D * cOne σ) (radTwo D * cTwo σ)) (radThree D * Real.sin σ.θ₃) ≤
       radOne D * cOne σ := (min_le_left _ _).trans (min_le_left _ _)
   unfold kap
-  nlinarith
+  exact lt_of_le_of_lt (div_le_div_of_nonneg_right h2 zero_le_two) (half_lt_self h1)
 
 theorem kap_lt_two : kap D < radTwo D * cTwo σ := by
-  have := radTwo_pos D
-  have := cTwo_pos hσ
-  have : min (min (radOne D * cOne σ) (radTwo D * cTwo σ)) (radThree D * Real.sin σ.θ₃) ≤
+  have h1 : 0 < radTwo D * cTwo σ := mul_pos (radTwo_pos D) (cTwo_pos hσ)
+  have h2 : min (min (radOne D * cOne σ) (radTwo D * cTwo σ)) (radThree D * Real.sin σ.θ₃) ≤
       radTwo D * cTwo σ := (min_le_left _ _).trans (min_le_right _ _)
   unfold kap
-  nlinarith
+  exact lt_of_le_of_lt (div_le_div_of_nonneg_right h2 zero_le_two) (half_lt_self h1)
 
 omit hσ in
 theorem kap_lt_three : kap D < radThree D * Real.sin σ.θ₃ := by
-  have := radThree_pos D
-  have := σ.sin_θ₃_pos
-  have : min (min (radOne D * cOne σ) (radTwo D * cTwo σ)) (radThree D * Real.sin σ.θ₃) ≤
+  have h1 : 0 < radThree D * Real.sin σ.θ₃ := mul_pos (radThree_pos D) σ.sin_θ₃_pos
+  have h2 : min (min (radOne D * cOne σ) (radTwo D * cTwo σ)) (radThree D * Real.sin σ.θ₃) ≤
       radThree D * Real.sin σ.θ₃ := min_le_right _ _
   unfold kap
-  nlinarith
+  exact lt_of_le_of_lt (div_le_div_of_nonneg_right h2 zero_le_two) (half_lt_self h1)
 
 end Margin
 
@@ -145,6 +138,27 @@ def patchTwo : Set ℂ :=
     (radTwo D < ‖σ.rotTwo z‖ ∨ σ.rotTwo z ∈ wedgeSet (σ.θ₂ / 2))}
 
 def mainSet : Set ℂ := intT σ ∪ patchZero D ∪ patchOne D ∪ patchTwo D
+
+/-- Regroup an eight-fold conjunction so that its sixth conjunct joins the first, the shape in
+which `V 0 ∩ {z | D.f z ∈ S}` is pulled out of `patchZero` (and `V 1 ∩ ...` out of `patchOne`). -/
+private theorem and_regroup_six {p q r s t u v w : Prop} :
+    p ∧ q ∧ r ∧ s ∧ t ∧ u ∧ v ∧ w ↔ (p ∧ u) ∧ q ∧ r ∧ s ∧ t ∧ v ∧ w := by
+  constructor
+  · rintro ⟨hp, hq, hr, hs, ht, hu, hv, hw⟩
+    exact ⟨⟨hp, hu⟩, hq, hr, hs, ht, hv, hw⟩
+  · rintro ⟨⟨hp, hu⟩, hq, hr, hs, ht, hv, hw⟩
+    exact ⟨hp, hq, hr, hs, ht, hu, hv, hw⟩
+
+/-- Regroup a ten-fold conjunction so that its sixth to eighth conjuncts join the first, the shape
+in which `V 2 ∩ {z | D.f z ∈ S}` is pulled out of `patchTwo`. -/
+private theorem and_regroup_ten {p q r s t u v w x y : Prop} :
+    p ∧ q ∧ r ∧ s ∧ t ∧ u ∧ v ∧ w ∧ x ∧ y ↔
+      (p ∧ u ∧ v ∧ w) ∧ q ∧ r ∧ s ∧ t ∧ x ∧ y := by
+  constructor
+  · rintro ⟨hp, hq, hr, hs, ht, hu, hv, hw, hx, hy⟩
+    exact ⟨⟨hp, hu, hv, hw⟩, hq, hr, hs, ht, hx, hy⟩
+  · rintro ⟨⟨hp, hu, hv, hw⟩, hq, hr, hs, ht, hx, hy⟩
+    exact ⟨hp, hq, hr, hs, ht, hu, hv, hw, hx, hy⟩
 
 section Continuity
 
@@ -245,8 +259,7 @@ theorem isOpen_wedge_cond {g g' : ℂ → ℂ} (hg : ContinuousOn g (Metric.ball
       (Metric.ball (0 : ℂ) 1 ∩ g ⁻¹' {w | r < ‖w‖}) ∪
         (Metric.ball (0 : ℂ) 1 ∩ g' ⁻¹' wedgeSet a) := by
     ext z
-    simp only [mem_inter_iff, mem_ofPred_eq, mem_union, mem_preimage]
-    tauto
+    simp only [mem_inter_iff, mem_ofPred_eq, mem_union, mem_preimage, and_or_left]
   rw [e]
   exact h1.union h2
 
@@ -268,8 +281,7 @@ theorem isOpen_patchZero : IsOpen (patchZero D) := by
         exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z ∈ wedgeSet (σ.θ₂ / 2)} ∩
       {z | radThree D < ‖id z‖ ∨ id z ∈ wedgeSet (σ.θ₃ / 2)}))))) := by
     ext z
-    simp only [patchZero, mem_inter_iff, mem_ofPred_eq, id]
-    tauto
+    simp only [patchZero, mem_inter_iff, mem_ofPred_eq, id, and_regroup_six]
   rw [e]
   refine isOpen_sep_of h0 (fun z hz => V_subset_ball hσ 0 hz.1) ?_
   exact isOpen_ball_inter_inter (isOpen_wall_cond 1 _) (isOpen_ball_inter_inter
@@ -292,8 +304,7 @@ theorem isOpen_patchOne : IsOpen (patchOne D) := by
       {z | radThree D < ‖id z‖ ∨
         exp (-((σ.θ₃ : ℂ) * I)) * id z ∈ wedgeSet (σ.θ₃ / 2)}))))) := by
     ext z
-    simp only [patchOne, mem_inter_iff, mem_ofPred_eq, id]
-    tauto
+    simp only [patchOne, mem_inter_iff, mem_ofPred_eq, id, and_regroup_six]
   rw [e]
   refine isOpen_sep_of h0 (fun z hz => V_subset_ball hσ 1 hz.1) ?_
   exact isOpen_ball_inter_inter (isOpen_wall_cond 0 _) (isOpen_ball_inter_inter
@@ -319,8 +330,7 @@ theorem isOpen_patchTwo : IsOpen (patchTwo D) := by
         exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z ∈ wedgeSet (σ.θ₁ / 2)} ∩
       {z | radTwo D < ‖σ.rotTwo z‖ ∨ σ.rotTwo z ∈ wedgeSet (σ.θ₂ / 2)}))))) := by
     ext z
-    simp only [patchTwo, mem_inter_iff, mem_ofPred_eq]
-    tauto
+    simp only [patchTwo, mem_inter_iff, mem_ofPred_eq, and_regroup_ten]
   rw [e]
   refine isOpen_sep_of h0 (fun z hz => V_subset_ball hσ 2 hz.1) ?_
   exact isOpen_ball_inter_inter (isOpen_wall_cond 0 _) (isOpen_ball_inter_inter
@@ -414,15 +424,20 @@ theorem refl_mem_intT_of_patch {i j k : Fin 3} (hij : i ≠ j) (hik : i ≠ k) (
     · rw [hl]; exact le_of_not_gt h
     by_cases hl' : l = j
     · rw [hl']; exact hj.le
-    have : l = k := by omega
+    have : l = k := by
+      clear hT hj hk hj' hk' hpl hz hV h
+      omega
     rw [this]; exact hk.le
   obtain ⟨c, hc, hrc⟩ := HypFold.wallSide_refl hσ i hz
   refine ⟨refl_mem_plane hσ i hz, fun l => ?_⟩
   by_cases hl : l = i
-  · rw [hl, hrc]; nlinarith
+  · rw [hl, hrc, neg_mul]
+    exact neg_pos.mpr (mul_neg_of_pos_of_neg hc hi)
   by_cases hl' : l = j
   · rw [hl']; exact hj'
-  have : l = k := by omega
+  have : l = k := by
+    clear hT hj hk hj' hk' hpl hz hV hc hrc
+    omega
   rw [this]; exact hk'
 
 theorem refl_mem_intT_of_patchZero {z : ℂ} (hz : z ∈ patchZero D) (hT : z ∉ σ.triangle) :

@@ -227,30 +227,30 @@ theorem exists_reduced_discOne {x : ModelCoordinates} (hd : planeOf x ∈ L.disc
   have hθ := (𝒦).σ.θ₁_pos
   have hθ' := (𝒦).σ.θ₁_le
   obtain ⟨k, hk1, hk2⟩ := exists_rot_window (a := -(𝒦).σ.θ₁) (𝒦).p₁_pos (𝒦).θ₁_mul
-    (by linarith [Real.pi_pos]) (by linarith) h
+    (by linarith only [hθ, hθ', Real.pi_pos]) (by linarith only [hθ, hθ', Real.pi_pos]) h
   obtain ⟨hr, hd', hrot⟩ := iterate_screwOne C hc h3 hχ D L hd k
   rw [← hrot] at hk1 hk2
-  have hne : (𝒦).σ.rotOne (planeOf ((screwChart (𝒦).σ.vertexOne (-2 * Real.pi / (𝒦).σ.p₁)
-      (-(𝒦).ℓ * (𝒦).q₁ / (𝒦).σ.p₁))^[k] x)) ≠ 0 := by
+  set z := planeOf ((screwChart (𝒦).σ.vertexOne (-2 * Real.pi / (𝒦).σ.p₁)
+    (-(𝒦).ℓ * (𝒦).q₁ / (𝒦).σ.p₁))^[k] x) with hz
+  have hne : (𝒦).σ.rotOne z ≠ 0 := by
     rw [hrot]
     exact circle_pow_mul_ne_zero _ _ h
-  by_cases hs : 0 ≤ arg ((𝒦).σ.rotOne (planeOf ((screwChart (𝒦).σ.vertexOne
-      (-2 * Real.pi / (𝒦).σ.p₁) (-(𝒦).ℓ * (𝒦).q₁ / (𝒦).σ.p₁))^[k] x)))
-  · exact ⟨_, hr, Or.inr (Or.inr (Or.inr (Or.inl ⟨L.discOne_sector _ hd' hs (by linarith),
+  by_cases hs : 0 ≤ arg ((𝒦).σ.rotOne z)
+  · exact ⟨_, hr, Or.inr (Or.inr (Or.inr (Or.inl ⟨L.discOne_sector _ hd' hs
+        (by linarith only [hk1, hk2, hs, hθ, hθ', Real.pi_pos]),
       ne_vertices_of_discOne C hc h3 hχ D L hd' hne⟩)))⟩
-  · push Not at hs
+  · have hs' : arg ((𝒦).σ.rotOne z) < 0 := not_le.mp hs
     refine ⟨_, hr.trans (foldRel_screwThree_discOne C hc h3 hχ D L hd'), ?_⟩
     have hd'' := L.refl_one_mem_discOne hd'
-    have hrr := rotOne_refl_one_sph (𝒦).hσ (planeOf ((screwChart (𝒦).σ.vertexOne
-      (-2 * Real.pi / (𝒦).σ.p₁) (-(𝒦).ℓ * (𝒦).q₁ / (𝒦).σ.p₁))^[k] x))
-    have ha := arg_conj_of_neg hs
-    have hne' : (𝒦).σ.rotOne ((𝒦).σ.refl 1 (planeOf ((screwChart (𝒦).σ.vertexOne
-        (-2 * Real.pi / (𝒦).σ.p₁) (-(𝒦).ℓ * (𝒦).q₁ / (𝒦).σ.p₁))^[k] x))) ≠ 0 := by
+    have hrr := rotOne_refl_one_sph (𝒦).hσ z
+    have ha := arg_conj_of_neg hs'
+    have hne' : (𝒦).σ.rotOne ((𝒦).σ.refl 1 z) ≠ 0 := by
       rw [hrr, map_ne_zero]
       exact hne
     refine Or.inr (Or.inr (Or.inr (Or.inr ?_)))
     rw [(𝒦).conj_planeOf_screwZero]
-    exact ⟨L.discOne_sector _ hd'' (by rw [hrr, ha]; linarith) (by rw [hrr, ha]; linarith),
+    exact ⟨L.discOne_sector _ hd'' (by rw [hrr, ha]; linarith only [hk1, hk2, hs', hθ, hθ', Real.pi_pos])
+        (by rw [hrr, ha]; linarith only [hk1, hk2, hs', hθ, hθ', Real.pi_pos]),
       ne_vertices_of_discOne C hc h3 hχ D L hd'' hne'⟩
 
 theorem exists_reduced_discTwo {x : ModelCoordinates} (hd : planeOf x ∈ L.discTwo) :
@@ -261,7 +261,7 @@ theorem exists_reduced_discTwo {x : ModelCoordinates} (hd : planeOf x ∈ L.disc
   have hθ := (𝒦).σ.θ₂_pos
   have hθ' := (𝒦).σ.θ₂_le
   obtain ⟨k, hk1, hk2⟩ := exists_rot_window (a := 0) (𝒦).p₂_pos (𝒦).θ₂_mul
-    (by linarith [Real.pi_pos]) (by linarith) h
+    (by linarith only [Real.pi_pos]) (by linarith only [hθ, hθ', Real.pi_pos]) h
   obtain ⟨hr, hd', hrot⟩ := iterate_screwTwo C hc h3 hχ D L hd k
   rw [← hrot] at hk1 hk2
   set z := planeOf ((screwChart (𝒦).σ.vertexTwo (-2 * Real.pi / (𝒦).σ.p₂)
@@ -273,10 +273,12 @@ theorem exists_reduced_discTwo {x : ModelCoordinates} (hd : planeOf x ∈ L.disc
   by_cases hs : arg ((𝒦).σ.rotTwo z) ≤ (𝒦).σ.θ₂
   · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨L.discTwo_sector _ hd' hk1 hs,
       ne_vertices_of_discTwo C hc h3 hχ D L hd' hne⟩)))
-  · push Not at hs
+  · have hs' : (𝒦).σ.θ₂ < arg ((𝒦).σ.rotTwo z) := not_le.mp hs
     have hcw : conj ((𝒦).σ.rotTwo z) ≠ 0 := (map_ne_zero _).2 hne
     have hneg : arg (conj ((𝒦).σ.rotTwo z)) = -arg ((𝒦).σ.rotTwo z) := by
-      rw [arg_conj, ite_eq_right_iff.mpr (fun h' => absurd h' (by linarith))]
+      rw [arg_conj,
+        ite_eq_right_iff.mpr (fun h' =>
+          absurd h' (by linarith only [h', hs', hk1, hk2, hθ, hθ', Real.pi_pos]))]
     have hr' : (𝒦).σ.rotTwo (conj z) =
         exp ((2 * (𝒦).σ.θ₂ : ℝ) * I) * conj ((𝒦).σ.rotTwo z) := by
       rw [rotTwo_conj_sph (𝒦).hσ]
@@ -284,14 +286,16 @@ theorem exists_reduced_discTwo {x : ModelCoordinates} (hd : planeOf x ∈ L.disc
       push_cast
       ring
     have harg : arg ((𝒦).σ.rotTwo (conj z)) = 2 * (𝒦).σ.θ₂ - arg ((𝒦).σ.rotTwo z) := by
-      rw [hr', arg_exp_mul' hcw (by rw [hneg]; linarith) (by rw [hneg]; linarith), hneg]
+      rw [hr', arg_exp_mul' hcw (by rw [hneg]; linarith only [hk1, hk2, hs', hθ, hθ', Real.pi_pos])
+        (by rw [hneg]; linarith only [hk1, hk2, hs', hθ, hθ', Real.pi_pos]), hneg]
       ring
     have hd'' := L.conj_mem_discTwo hd'
     have hne' : (𝒦).σ.rotTwo (conj z) ≠ 0 := by
       rw [hr']
       exact mul_ne_zero (Complex.exp_ne_zero _) hcw
     exact Or.inr (Or.inr (Or.inr (Or.inr ⟨L.discTwo_sector _ hd''
-      (by rw [harg]; linarith) (by rw [harg]; linarith),
+      (by rw [harg]; linarith only [hk1, hk2, hs', hθ, hθ', Real.pi_pos])
+        (by rw [harg]; linarith only [hk1, hk2, hs', hθ, hθ', Real.pi_pos]),
       ne_vertices_of_discTwo C hc h3 hχ D L hd'' hne'⟩)))
 
 theorem exists_reduced_discThree {x : ModelCoordinates} (hd : planeOf x ∈ L.discThree) :
@@ -302,7 +306,7 @@ theorem exists_reduced_discThree {x : ModelCoordinates} (hd : planeOf x ∈ L.di
   have hθ := (𝒦).σ.θ₃_pos
   have hθ' := (𝒦).σ.θ₃_le
   obtain ⟨k, hk1, hk2⟩ := exists_rot_window (a := -(𝒦).σ.θ₃) (𝒦).p₃_pos (𝒦).θ₃_mul
-    (by linarith [Real.pi_pos]) (by linarith) h
+    (by linarith only [hθ, hθ', Real.pi_pos]) (by linarith only [hθ, hθ', Real.pi_pos]) h
   obtain ⟨hr, hd', hrot⟩ := iterate_screwThree C hc h3 hχ D L hd k
   rw [← hrot] at hk1 hk2
   set z := planeOf ((screwDiffeomorph (𝒦).screwZeroAngle (𝒦).screwZeroShift)^[k] x) with hz
@@ -311,13 +315,15 @@ theorem exists_reduced_discThree {x : ModelCoordinates} (hd : planeOf x ∈ L.di
     exact circle_pow_mul_ne_zero _ _ h
   refine ⟨_, hr, ?_⟩
   by_cases hs : 0 ≤ arg z
-  · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨L.discThree_sector _ hd' hs (by linarith),
+  · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨L.discThree_sector _ hd' hs
+        (by linarith only [hk1, hk2, hs, hθ, hθ', Real.pi_pos]),
       ne_vertices_of_discThree C hc h3 hχ D L hd' hne⟩)))
-  · push Not at hs
-    have ha := arg_conj_of_neg hs
+  · have hs' : arg z < 0 := not_le.mp hs
+    have ha := arg_conj_of_neg hs'
     have hd'' := L.conj_mem_discThree hd'
     exact Or.inr (Or.inr (Or.inr (Or.inr ⟨L.discThree_sector _ hd''
-      (by rw [ha]; linarith) (by rw [ha]; linarith),
+      (by rw [ha]; linarith only [hk1, hk2, hs', hθ, hθ', Real.pi_pos])
+        (by rw [ha]; linarith only [hk1, hk2, hs', hθ, hθ', Real.pi_pos]),
       ne_vertices_of_discThree C hc h3 hχ D L hd'' ((map_ne_zero _).2 hne)⟩)))
 
 theorem refl_one_refl_one (z : ℂ) : (𝒦).σ.refl 1 ((𝒦).σ.refl 1 z) = z := by

@@ -69,16 +69,16 @@ theorem triangle_sector_one {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.ve
   have hne := rotOne_ne_zero hσ (HypFold.norm_lt_one_of_mem hσ hz) h1
   obtain ⟨a, b⟩ := HypFold.sector_one hσ hz
   obtain ⟨c1, c2⟩ := arg_mem_Icc_of_sides σ.θ₁_pos σ.θ₁_le hne a b
-  have := σ.θ₁_pos
-  exact ⟨hne, by linarith, by linarith⟩
+  have hθ := σ.θ₁_pos
+  exact ⟨hne, by linarith only [hθ, c1], by linarith only [hθ, c2]⟩
 
 theorem triangle_sector_two {z : ℂ} (hz : z ∈ σ.triangle) (h2 : z ≠ σ.vertexTwo) :
     σ.rotTwo z ≠ 0 ∧ -(σ.θ₂ / 2) < arg (σ.rotTwo z) ∧ arg (σ.rotTwo z) < 3 * σ.θ₂ / 2 := by
   have hne := rotTwo_ne_zero hσ (HypFold.norm_lt_one_of_mem hσ hz) h2
   obtain ⟨a, b⟩ := HypFold.sector_two hσ hz
   obtain ⟨c1, c2⟩ := arg_mem_Icc_of_sides σ.θ₂_pos σ.θ₂_le hne a b
-  have := σ.θ₂_pos
-  exact ⟨hne, by linarith, by linarith⟩
+  have hθ := σ.θ₂_pos
+  exact ⟨hne, by linarith only [hθ, c1], by linarith only [hθ, c2]⟩
 
 omit hσ in
 theorem triangle_sector_three {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) :
@@ -86,11 +86,11 @@ theorem triangle_sector_three {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) 
   have a : 0 ≤ z.im := hz.2 0
   have b := hz.2 1
   have hb : (exp (-((σ.θ₃ : ℂ) * I)) * z).im ≤ 0 := by
-    have := HypFold.wallSide_one_eq_neg_im (σ := σ) z
-    linarith
+    have hw := HypFold.wallSide_one_eq_neg_im (σ := σ) z
+    linarith only [hw, b]
   obtain ⟨c1, c2⟩ := arg_mem_Icc_of_sides σ.θ₃_pos σ.θ₃_le h0 a hb
-  have := σ.θ₃_pos
-  exact ⟨h0, by linarith, by linarith⟩
+  have hθ := σ.θ₃_pos
+  exact ⟨h0, by linarith only [hθ, c1], by linarith only [hθ, c2]⟩
 
 end Sectors
 
@@ -117,7 +117,11 @@ theorem hypMap_of_triangle {x : ModelCoordinates} (hz : hb x ∈ (𝒦).σ.trian
     intro h
     change hb x ∈ hypBase (𝒦)
     simp only [hypBase, mem_union, mem_ofPred_eq]
-    tauto
+    rcases h with hm | hd | hd | hd
+    · simp only [hm, true_or]
+    · simp only [hd, true_or, or_true]
+    · simp only [hd, true_or, or_true]
+    · simp only [hd, or_true]
   rcases hcov with ((hm | hd) | hd) | hd
   · exact ⟨hypMap_of_main C hc h3 hχ D hm, hdom (Or.inl hm)⟩
   · refine ⟨?_, hdom (Or.inr (Or.inl hd))⟩
@@ -141,7 +145,11 @@ theorem hypMap_of_conjTriangle {x : ModelCoordinates}
     intro h
     change hb x ∈ hypBase (𝒦)
     simp only [hypBase, mem_union, mem_ofPred_eq]
-    tauto
+    rcases h with hm | hd | hd | hd
+    · simp only [hm, true_or, or_true]
+    · simp only [hd, true_or, or_true]
+    · simp only [hd, true_or, or_true]
+    · simp only [hd, or_true]
   have hconj : ∀ {S : Set ℂ}, (∀ w ∈ S, conj w ∈ S) → conj (hb x) ∈ S → hb x ∈ S :=
     fun hS h => by simpa using hS _ h
   rcases hcov with ((hm | hd) | hd) | hd
@@ -184,7 +192,7 @@ theorem surjective_hypMap (q : W.pieceInterior ⊤) :
       rw [hpx, hfz, hx, ofPlane_apply_two, mul_div_cancel_left₀ _ hℓ, hs, inv_mul_cancel_right]
     · push Not at him
       have hc7 : conj y.1 ∈ basePlusSeven := ⟨by rw [Complex.norm_conj]; exact hy7,
-        by rw [conj_im]; linarith⟩
+        by rw [conj_im]; linarith only [him]⟩
       obtain ⟨z, ⟨hzT, hz0⟩, hfz⟩ := (𝒦).D.bijOn_f.surjOn hc7
       have hz1 : z ≠ (𝒦).σ.vertexOne := by
         rintro rfl

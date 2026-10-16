@@ -54,17 +54,10 @@ theorem eq_of_angle_eq {a b : ℝ} (h : (a : Real.Angle) = b) (hab : |a - b| < 2
   obtain ⟨k, hk⟩ := Real.Angle.angle_eq_iff_two_pi_dvd_sub.mp h
   rw [hk, abs_mul, abs_of_pos (by positivity : 0 < 2 * Real.pi)] at hab
   have hk1 : |(k : ℝ)| < 1 := by
-    have := Real.pi_pos
-    nlinarith
-  have hk0 : k = 0 := by
-    have := abs_lt.mp hk1
-    have h1 : (k : ℝ) < 1 := this.2
-    have h2 : (-1 : ℝ) < k := this.1
-    have : k < 1 := by exact_mod_cast h1
-    have : -1 < k := by exact_mod_cast h2
-    omega
+    nlinarith only [hab, Real.pi_pos]
+  have hk0 : k = 0 := Int.abs_lt_one_iff.mp (by exact_mod_cast hk1)
   rw [hk0, Int.cast_zero, mul_zero] at hk
-  linarith
+  linarith only [hk]
 
 theorem arg_add_arg_eq {X Y W U : ℂ} {r : ℝ} (hr : 0 < r) (hX : 0 < X.re) (hY : 0 < Y.re)
     (hW : 0 < W.re) (hU : 0 < U.re) (h : X * Y = r * (W * U)) :
@@ -79,7 +72,7 @@ theorem arg_add_arg_eq {X Y W U : ℂ} {r : ℝ} (hr : 0 < r) (hX : 0 < X.re) (h
   apply eq_of_angle_eq
   · rw [Real.Angle.coe_add, Real.Angle.coe_add, h1]
   · rw [abs_lt]
-    constructor <;> linarith
+    constructor <;> linarith only [a1.1, a1.2, a2.1, a2.2, a3.1, a3.2, a4.1, a4.2]
 
 end Args
 
@@ -97,7 +90,7 @@ theorem re_one_sub_conj_mul_pos {c w : ℂ} (hc : ‖c‖ < 1) (hw : ‖w‖ < 1
 theorem abs_hypGauge_lt {c w : ℂ} (hc : ‖c‖ < 1) (hw : ‖w‖ < 1) : |hypGauge c w| < Real.pi := by
   have := abs_arg_lt_of_re_pos (re_one_sub_conj_mul_pos hc hw)
   rw [hypGauge, abs_mul, abs_two]
-  linarith
+  linarith only [this]
 
 theorem hypGauge_self {c : ℂ} (hc : ‖c‖ < 1) : hypGauge c c = 0 := by
   have h : 1 - conj c * c = ((1 - normSq c : ℝ) : ℂ) := by
@@ -115,28 +108,30 @@ theorem hypGauge_odd {c z z' : ℂ} (hz : 0 < (1 - conj c * z).re)
     (h : conj c * z' = conj (conj c * z)) : hypGauge c z' = -hypGauge c z := by
   have e : 1 - conj c * z' = conj (1 - conj c * z) := by rw [h, map_sub, map_one]
   have hne : arg (1 - conj c * z) ≠ Real.pi := by
-    have := abs_lt.mp (abs_arg_lt_of_re_pos hz)
-    intro h'; linarith [Real.pi_pos]
+    have hlt := abs_lt.mp (abs_arg_lt_of_re_pos hz)
+    intro h'; linarith only [hlt.1, hlt.2, Real.pi_pos, h']
   rw [hypGauge, hypGauge, e, arg_conj, ite_eq_right_iff.mpr (fun h' => absurd h' hne)]
   ring
 
 theorem hypGauge_conj {c w : ℂ} (hw : 0 < (1 - conj c * w).re) :
     hypGauge (conj c) (conj w) = -hypGauge c w := by
   have e : 1 - conj (conj c) * conj w = conj (1 - conj c * w) := by
-    simp [map_sub, map_mul]
+    simp only [map_sub, map_mul, map_one]
   have hne : arg (1 - conj c * w) ≠ Real.pi := by
-    have := abs_lt.mp (abs_arg_lt_of_re_pos hw)
-    intro h'; linarith [Real.pi_pos]
+    have hlt := abs_lt.mp (abs_arg_lt_of_re_pos hw)
+    intro h'; linarith only [hlt.1, hlt.2, Real.pi_pos, h']
   rw [hypGauge, hypGauge, e, arg_conj, ite_eq_right_iff.mpr (fun h' => absurd h' hne)]
   ring
 
 theorem hypGauge_rot {u : ℂ} (hu : ‖u‖ = 1) (c w : ℂ) :
     hypGauge (u * c) (u * w) = hypGauge c w := by
   have h : conj (u * c) * (u * w) = conj c * w := by
+    rw [map_mul]
     have hn : conj u * u = 1 := by
       rw [mul_comm, mul_conj, normSq_eq_norm_sq, hu]; norm_num
-    rw [map_mul]
-    linear_combination (conj c * w) * hn
+    calc (conj u * conj c) * (u * w) = (conj u * u) * (conj c * w) := by ring
+      _ = 1 * (conj c * w) := by rw [hn]
+      _ = conj c * w := by rw [one_mul]
   rw [hypGauge, hypGauge, h]
 
 theorem contDiffOn_hypGauge (c : ℂ) (hc : ‖c‖ < 1) :
@@ -204,8 +199,10 @@ theorem norm_cay_lt_one {Z : ℂ} (hZ : 0 < Z.im) : ‖cay Z‖ < 1 := by
   have h1 := add_I_ne_zero hZ
   rw [cay, norm_div, div_lt_one (norm_pos_iff.mpr h1)]
   have hs : normSq (I * Z + 1) < normSq (Z + I) := by
-    simp only [normSq_apply, add_re, add_im, mul_re, mul_im, I_re, I_im, one_re, one_im]
-    nlinarith
+    have h : normSq (Z + I) = normSq (I * Z + 1) + 4 * Z.im := by
+      simp only [normSq_apply, add_re, add_im, mul_re, mul_im, I_re, I_im, one_re, one_im]
+      ring
+    linarith only [h, hZ]
   rw [normSq_eq_norm_sq, normSq_eq_norm_sq] at hs
   exact lt_of_pow_lt_pow_left₀ 2 (norm_nonneg _) hs
 
@@ -219,13 +216,16 @@ theorem gaugeU_eq_hypGauge (v : ModelCoordinates) (hv : v 2 = 0) {Z : ℂ} (hZ :
   have hr : 0 < normSq (uhp v + I) / (2 * hypShiftA v) :=
     div_pos (normSq_pos.mpr (add_I_ne_zero hVim)) (by positivity)
   have hreU : ∀ W : ℂ, 0 < W.im → 0 < (1 - I * W).re := fun W hW => by
-    simp only [sub_re, one_re, mul_re, I_re, I_im, zero_mul, one_mul, zero_sub]; linarith
+    simp only [sub_re, one_re, mul_re, I_re, I_im, zero_mul, one_mul, zero_sub]
+    linarith only [hW]
   have hW : 0 < (1 - conj (cay (uhp v)) * cay Z).re :=
     re_one_sub_conj_mul_pos (norm_cay_lt_one hVim) (norm_cay_lt_one hZ)
   have key := arg_add_arg_eq hr (hreU _ hZ') (hreU _ hVim) hW (hreU _ hZ) (gauge_ratio v hZ)
-  rw [gaugeU, hv, gam_eq_neg_arg (by linarith), gam_eq_neg_arg (by linarith),
-    gam_eq_neg_arg (by linarith), hypGauge, hc]
-  linarith
+  have h1 : 0 < Z.im + 1 := by linarith only [hZ]
+  have h2 : 0 < ((Z - hypShiftB v) / hypShiftA v).im + 1 := by linarith only [hZ']
+  have h3 : 0 < (uhp v).im + 1 := by linarith only [hVim]
+  rw [gaugeU, hv, gam_eq_neg_arg h1, gam_eq_neg_arg h2, gam_eq_neg_arg h3, hypGauge, hc]
+  linarith only [key]
 
 theorem gauge_eq_hypGauge (v : ModelCoordinates) (hv : v 2 = 0) {w : ℂ} (hw : ‖w‖ < 1) :
     gauge v w = hypGauge (hb v) w := by
@@ -273,12 +273,42 @@ theorem recentre_add_fibreShift_hyp (m : ConnectionModel) (hm : m.baseCurvature 
     (hmm : m = .hyperbolicProduct ∨ m = .universalSL2) (v x : ModelCoordinates) (s : ℝ) :
     recentre m hm v (x + fibreShift s) = recentre m hm v x + fibreShift s := by
   rcases hmm with rfl | rfl
-  · rw [recentre_hyperbolicProduct_apply, recentre_hyperbolicProduct_apply,
-      hyperboloidInv_add_fibreShift, coordinateShift_add_fibreShift _ (Or.inl rfl),
-      hyperboloidMap_add_fibreShift]
-  · rw [recentre_universalSL2_apply, recentre_universalSL2_apply,
-      hyperboloidInv_add_fibreShift, coordinateShift_add_fibreShift _ (Or.inr rfl),
-      hyperboloidMap_add_fibreShift]
+  · calc recentre .hyperbolicProduct hm v (x + fibreShift s)
+        = hyperboloidMap 0 (coordinateShift .hyperbolicProduct (hyperboloidInv 0 0)
+            (hyperboloidInv 0 v) (hyperboloidInv 0 (x + fibreShift s))) :=
+          recentre_hyperbolicProduct_apply hm v (x + fibreShift s)
+      _ = hyperboloidMap 0 (coordinateShift .hyperbolicProduct (hyperboloidInv 0 0)
+            (hyperboloidInv 0 v) (hyperboloidInv 0 x + fibreShift s)) :=
+          congrArg (hyperboloidMap 0)
+            (congrArg (fun y => coordinateShift .hyperbolicProduct (hyperboloidInv 0 0)
+              (hyperboloidInv 0 v) y) (hyperboloidInv_add_fibreShift 0 x s))
+      _ = hyperboloidMap 0 (coordinateShift .hyperbolicProduct (hyperboloidInv 0 0)
+            (hyperboloidInv 0 v) (hyperboloidInv 0 x)) + fibreShift s :=
+          (congrArg (hyperboloidMap 0)
+            (coordinateShift_add_fibreShift .hyperbolicProduct (Or.inl rfl)
+              (hyperboloidInv 0 0) (hyperboloidInv 0 v) (hyperboloidInv 0 x) s)).trans
+            (hyperboloidMap_add_fibreShift 0 (coordinateShift .hyperbolicProduct (hyperboloidInv 0 0)
+              (hyperboloidInv 0 v) (hyperboloidInv 0 x)) s)
+      _ = recentre .hyperbolicProduct hm v x + fibreShift s :=
+          (congrArg (fun z => z + fibreShift s) (recentre_hyperbolicProduct_apply hm v x)).symm
+  · calc recentre .universalSL2 hm v (x + fibreShift s)
+        = hyperboloidMap 1 (coordinateShift .universalSL2 (hyperboloidInv 1 0)
+            (hyperboloidInv 1 v) (hyperboloidInv 1 (x + fibreShift s))) :=
+          recentre_universalSL2_apply hm v (x + fibreShift s)
+      _ = hyperboloidMap 1 (coordinateShift .universalSL2 (hyperboloidInv 1 0)
+            (hyperboloidInv 1 v) (hyperboloidInv 1 x + fibreShift s)) :=
+          congrArg (hyperboloidMap 1)
+            (congrArg (fun y => coordinateShift .universalSL2 (hyperboloidInv 1 0)
+              (hyperboloidInv 1 v) y) (hyperboloidInv_add_fibreShift 1 x s))
+      _ = hyperboloidMap 1 (coordinateShift .universalSL2 (hyperboloidInv 1 0)
+            (hyperboloidInv 1 v) (hyperboloidInv 1 x)) + fibreShift s :=
+          (congrArg (hyperboloidMap 1)
+            (coordinateShift_add_fibreShift .universalSL2 (Or.inr rfl)
+              (hyperboloidInv 1 0) (hyperboloidInv 1 v) (hyperboloidInv 1 x) s)).trans
+            (hyperboloidMap_add_fibreShift 1 (coordinateShift .universalSL2 (hyperboloidInv 1 0)
+              (hyperboloidInv 1 v) (hyperboloidInv 1 x)) s)
+      _ = recentre .universalSL2 hm v x + fibreShift s :=
+          (congrArg (fun z => z + fibreShift s) (recentre_universalSL2_apply hm v x)).symm
 
 end Formula
 

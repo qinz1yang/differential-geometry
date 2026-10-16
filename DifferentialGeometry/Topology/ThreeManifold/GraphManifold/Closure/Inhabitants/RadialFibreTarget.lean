@@ -33,7 +33,7 @@ theorem edgeFibre_chart_shift (c : Circle) (x : ClosedCell 2) :
   have hv : v ≠ 0 := by
     intro hz
     have hh : (u, (0 : h.complement)) = 0 :=
-      h.equiv.injective (by simpa only [v, map_zero] using hz)
+      h.equiv.injective (by simpa only [v, h.equiv.map_zero] using hz)
     exact hu (congrArg Prod.fst hh)
   have hex : ∃ i : Fin 3, v i ≠ 0 := by
     by_contra! hall
@@ -57,10 +57,11 @@ theorem edgeFibre_chart_shift (c : Circle) (x : ClosedCell 2) :
       · rfl
       · change (0 : h.complement) = 0 + d • 0
         exact ((zero_add _).trans (smul_zero d)).symm
-    rw [hp, map_add, map_smul, map_add, map_smul]
+    rw [hp, ContinuousLinearEquiv.map_add, ContinuousLinearEquiv.map_smul,
+      ContinuousLinearEquiv.map_add, ContinuousLinearEquiv.map_smul]
     change (L (h.equiv (q, 0))) 0 + d * (L v) 0 = 1
     dsimp [d]
-    field_simp [ha]
+    rw [div_mul_cancel₀ _ ha]
     ring
 
 local instance carrierCharts_TargetX135 :
@@ -121,7 +122,7 @@ theorem edgeFibreAt_immersionAt (c : Circle) (x : ClosedCell 2) :
     exact bt.toOpenPartialHomeomorph.lift_openEmbedding_apply
       sphereInteriorToCarrier_openEmbedding
   have hpos : lb (edgeFibreAt c x) ∈ interior (range (𝓡∂ 3)) := by
-    rw [hlift, hnormal, ← map_add, Prod.mk_add_mk, add_zero]
+    rw [hlift, hnormal, ← ContinuousLinearEquiv.map_add, Prod.mk_add_mk, add_zero]
     rw [interior_range_modelWithCornersEuclideanHalfSpace]
     change 0 < (L (h.equiv ((h.domChart.extend (𝓡∂ 2)) x + w, 0))) 0
     rw [hshift]
@@ -175,7 +176,7 @@ theorem edgeFibreAt_immersionAt (c : Circle) (x : ClosedCell 2) :
     rw [OpenPartialHomeomorph.lift_openEmbedding_apply]
     change L (h.codChart (edgeFibreSphereInterior c y) + h.equiv (w, 0)) =
       L (h.equiv (z, 0))
-    rw [hny, ← map_add, Prod.mk_add_mk, add_zero, hret]
+    rw [hny, ← ContinuousLinearEquiv.map_add, Prod.mk_add_mk, add_zero, hret]
 
 theorem edgeFibreAt_embedding (c : Circle) :
     IsSmoothEmbedding (𝓡∂ 2) (𝓡∂ 3) ∞ (edgeFibreAt c) :=

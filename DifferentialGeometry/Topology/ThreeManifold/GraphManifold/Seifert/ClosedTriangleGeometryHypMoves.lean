@@ -74,7 +74,7 @@ theorem liftP_deck (n : ℤ) (x : ModelCoordinates) : K.liftP (K.deck n x) = K.l
 
 theorem liftM_deck (n : ℤ) (x : ModelCoordinates) : K.liftM (K.deck n x) = K.liftM x := by
   unfold liftM
-  congr 1
+  apply congrArg conjPair
   apply K.liftP_shift (-n)
   · rw [hb_reflectMap, hb_reflectMap, hb_deck]
   · rw [reflectMap_two, reflectMap_two, sub_div, sub_div, K.div_deck]
@@ -116,19 +116,19 @@ section Screws
 
 theorem apexOne_screwOne (x : ModelCoordinates) :
     hypApexOne K.σ (hb (K.screwOne x)) = hypApexOne K.σ (hb x) := by
-  rw [hypApexOne, hypApexOne, K.rotOne_screwOne, mul_pow, circle_exp_pow_eq_one K.p₁_pos, one_mul]
+  simp only [hypApexOne, K.rotOne_screwOne, mul_pow, circle_exp_pow_eq_one K.p₁_pos, one_mul]
 
 theorem apexTwo_screwTwo (x : ModelCoordinates) :
     hypApexTwo K.σ (hb (K.screwTwo x)) = hypApexTwo K.σ (hb x) := by
-  rw [hypApexTwo, hypApexTwo, K.rotTwo_screwTwo, mul_pow, circle_exp_pow_eq_one K.p₂_pos, one_mul]
+  simp only [hypApexTwo, K.rotTwo_screwTwo, mul_pow, circle_exp_pow_eq_one K.p₂_pos, one_mul]
 
 theorem sOne_screwOne (x : ModelCoordinates) :
     K.sOne (K.screwOne x) = K.sOne x - K.q₁ / K.σ.p₁ := by
   unfold sOne betaOne
   rw [K.apexOne_screwOne, K.two_screwOne' x]
   have hℓ := K.ℓ_ne
-  rw [show (K.q₁ : ℝ) / K.σ.p₁ = K.k₁ from rfl]
-  field_simp
+  rw [show (K.q₁ : ℝ) / K.σ.p₁ = K.k₁ from rfl, sub_div, add_div, sub_div,
+    mul_div_cancel_left₀ _ hℓ]
   ring
 
 theorem sTwo_screwTwo (x : ModelCoordinates) :
@@ -136,16 +136,16 @@ theorem sTwo_screwTwo (x : ModelCoordinates) :
   unfold sTwo betaTwo
   rw [K.apexTwo_screwTwo, K.two_screwTwo' x]
   have hℓ := K.ℓ_ne
-  rw [show (K.q₂ : ℝ) / K.σ.p₂ = K.k₂ from rfl]
-  field_simp
+  rw [show (K.q₂ : ℝ) / K.σ.p₂ = K.k₂ from rfl, sub_div, add_div, sub_div,
+    mul_div_cancel_left₀ _ hℓ]
   ring
 
 theorem sThree_screwThree (x : ModelCoordinates) :
     K.sThree (K.screwThree x) = K.sThree x - K.q₃ / K.σ.p₃ := by
   unfold sThree
-  rw [K.two_screwThree, show (K.q₃ : ℝ) / K.σ.p₃ = K.k₃ from rfl]
   have hℓ := K.ℓ_ne
-  field_simp
+  rw [K.two_screwThree, show (K.q₃ : ℝ) / K.σ.p₃ = K.k₃ from rfl, sub_div,
+    mul_div_cancel_left₀ _ hℓ]
   ring
 
 theorem tubeOne_screwOne (x : ModelCoordinates) : K.tubeOne (K.screwOne x) = K.tubeOne x := by
@@ -216,7 +216,7 @@ theorem liftM_screwThree {y : ModelCoordinates} (hp : hb y ∈ patchOne K.D) :
   have hℓ := K.ℓ_ne
   have hA : (K.c₀ - (y 2 - K.ℓ * K.k₃)) / K.ℓ = K.k₁ + K.k₂ + K.k₃ - y 2 / K.ℓ := by
     unfold c₀
-    field_simp
+    rw [sub_div, sub_div, mul_div_cancel_left₀ _ K.ℓ_ne, mul_div_cancel_left₀ _ K.ℓ_ne]
     ring
   rw [hA]
   rw [phase_e] at hθ
@@ -261,7 +261,7 @@ theorem two_screwTwo_symm (y : ModelCoordinates) :
     K.screwTwo.symm y 2 = y 2 + K.ℓ * K.k₂ - K.ψ₂ (hb y) + K.ψ₂ (conj (K.σ.refl 2 (hb y))) := by
   have h := K.two_screwTwo' (K.screwTwo.symm y)
   rw [Diffeomorph.apply_symm_apply, K.hb_screwTwo_symm] at h
-  linarith
+  linarith only [h]
 
 theorem liftM_screwTwo_symm {y : ModelCoordinates} (hp : hb y ∈ patchTwo K.D) :
     K.liftM (K.screwTwo.symm y) = K.liftP y := by
@@ -287,7 +287,8 @@ theorem liftM_screwTwo_symm {y : ModelCoordinates} (hp : hb y ∈ patchTwo K.D) 
   have hA : (K.c₀ - (y 2 + K.ℓ * K.k₂ - K.ψ₂ z + -K.ψ₂ (K.σ.refl 2 z))) / K.ℓ =
       K.k₁ - y 2 / K.ℓ + (K.ψ₂ z + K.ψ₂ (K.σ.refl 2 z)) / K.ℓ := by
     unfold c₀
-    field_simp
+    rw [sub_div, add_div, sub_div, add_div, mul_div_cancel_left₀ _ K.ℓ_ne,
+      mul_div_cancel_left₀ _ K.ℓ_ne]
     ring
   rw [hA]
   simp only [phase_k₁, phase_ℓ, phase_ψ₂] at hθ

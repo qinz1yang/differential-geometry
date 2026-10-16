@@ -116,6 +116,16 @@ theorem isOpen_intT : IsOpen (intT σ) := by
   rw [this]
   exact isOpen_iInter_of_finite fun i => isOpen_lt continuous_const (continuous_wallSide i)
 
+private theorem and_perm_eight {a b c d e f g h : Prop} :
+    (a ∧ b ∧ c ∧ d ∧ e ∧ f ∧ g ∧ h) ↔
+      ((((((a ∧ f) ∧ b) ∧ c) ∧ d) ∧ e) ∧ g) ∧ h := by
+  tauto
+
+private theorem and_perm_ten {a b c d e f g h i j : Prop} :
+    (a ∧ b ∧ c ∧ d ∧ e ∧ f ∧ g ∧ h ∧ i ∧ j) ↔
+      ((((((a ∧ (f ∧ (g ∧ h))) ∧ b) ∧ c) ∧ d) ∧ e) ∧ i) ∧ j := by
+  tauto
+
 theorem isOpen_patchZero : IsOpen (patchZero D) := by
   have h1 := isOpen_preimage_f D 0 (isOpen_lt continuous_re continuous_const :
     IsOpen {u : ℂ | u.re < -(3 / 2)})
@@ -137,7 +147,7 @@ theorem isOpen_patchZero : IsOpen (patchZero D) := by
       {z | radThree D < ‖id z‖ ∨ id z ∈ wedgeSet (σ.θ₃ / 2)} := by
     ext z
     simp only [patchZero, mem_inter_iff, mem_ofPred_eq, id]
-    tauto
+    exact and_perm_eight
   rw [e]
   exact ((((((h1.inter (hw 1)).inter (hw 2)).inter (hwr 1)).inter (hwr 2)).inter hd2).inter hd3)
 
@@ -162,7 +172,7 @@ theorem isOpen_patchOne : IsOpen (patchOne D) := by
       {z | radThree D < ‖id z‖ ∨ exp (-((σ.θ₃ : ℂ) * I)) * z ∈ wedgeSet (σ.θ₃ / 2)} := by
     ext z
     simp only [patchOne, mem_inter_iff, mem_ofPred_eq, id]
-    tauto
+    exact and_perm_eight
   rw [e]
   exact ((((((h1.inter (hw 0)).inter (hw 2)).inter (hwr 0)).inter (hwr 2)).inter hd1).inter hd3)
 
@@ -191,7 +201,7 @@ theorem isOpen_patchTwo : IsOpen (patchTwo D) := by
       {z | radTwo D < ‖σ.rotTwo z‖ ∨ σ.rotTwo z ∈ wedgeSet (σ.θ₂ / 2)} := by
     ext z
     simp only [patchTwo, mem_inter_iff, mem_ofPred_eq]
-    tauto
+    exact and_perm_ten
   rw [e]
   exact ((((((h1.inter (hw 0)).inter (hw 1)).inter (hwr 0)).inter (hwr 1)).inter hd1).inter hd2)
 

@@ -23,8 +23,7 @@ private local instance corePairRank3 :
 theorem loopBallZero_section_range (z : loopCircleBase) (hb : loopBallDefining z = 0) :
     loopCircleSection z ∈ Set.range
       (standardLoopBallHandleCycle.ball ⟨0, standardLoopBallHandleCycle.len_pos⟩).map := by
-  have ht := (loopBallDefining_zero.mp hb).1
-  have hn := (loopBallDefining_zero.mp hb).2
+  obtain ⟨ht, hn⟩ := loopBallDefining_zero.mp hb
   let x := loopActualBallChart.symm (loopCircleSection z)
   let xb : ClosedCell 3 := ⟨x, hn.le⟩
   have hxv : loopActualBallChart x = loopCircleSection z := loopActualBallChart.right_inv ht
@@ -41,9 +40,7 @@ theorem loopHandleZero_section_ranges (z : loopCircleBase) (hh : loopHandleDefin
   have hxv : loopActualHandleChart x = loopCircleSection z := loopActualHandleChart.right_inv ht
   by_cases hl : x.2 < 0
   · left
-    have he : loopActualHandleChart (neckFlip false x) = loopCircleSection z := by
-      rw [neckFlip_false]
-      exact hxv
+    have he : loopActualHandleChart (neckFlip false x) = loopCircleSection z := hxv
     rw [← he]
     exact loopCapGhost_ballRange false hbd.1 ⟨hbd.2.1, hl⟩
   by_cases hu : 1 < x.2
@@ -55,9 +52,12 @@ theorem loopHandleZero_section_ranges (z : loopCircleBase) (hh : loopHandleDefin
       · rfl
       · change 1 - (1 - x.2) = x.2
         ring
+    have hbd2 : x.2 < 19 / 16 := hbd.2.2
     have hqt : -3 / 16 < q.2 ∧ q.2 < 0 := by
       dsimp only [q]
-      constructor <;> linarith [hbd.2.2]
+      constructor
+      · linarith only [hbd2]
+      · linarith only [hu]
     have he : loopActualHandleChart (neckFlip true q) = loopCircleSection z :=
       (congrArg loopActualHandleChart heq).trans hxv
     rw [← he]

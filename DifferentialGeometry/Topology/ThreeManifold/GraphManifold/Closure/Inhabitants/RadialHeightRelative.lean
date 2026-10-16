@@ -70,8 +70,7 @@ theorem height_sublevel_interior_ge (u s : ℝ) (hlo : -1 < s) (hhi : s < 0)
     have hm := interior_subset hp
     change s ≤ height p.val at hm
     change s < height p.val
-    by_contra! hn
-    exact height_sublevel_no_interior_ge u s hlo hhi hsu p (le_antisymm hn hm) hp
+    exact lt_of_le_of_ne hm fun h => height_sublevel_no_interior_ge u s hlo hhi hsu p h.symm hp
   · intro hp
     have he : {r : {p : carrier.Carrier | height p ≤ u} | s < height r.val} ⊆
         {r | s ≤ height r.val} := fun r hr => (show s < height r.val from hr).le
@@ -130,8 +129,7 @@ theorem height_sublevel_interior_le (u s : ℝ) (hlo : -1 < s) (hhi : s < 0)
     have hm := interior_subset hp
     change height p.val ≤ s at hm
     change height p.val < s
-    by_contra! hn
-    exact height_sublevel_no_interior_le u s hlo hhi hsu p (le_antisymm hm hn) hp
+    exact lt_of_le_of_ne hm fun h => height_sublevel_no_interior_le u s hlo hhi hsu p h hp
   · intro hp
     have he : {r : {p : carrier.Carrier | height p ≤ u} | height r.val < s} ⊆
         {r | height r.val ≤ s} := fun r hr => (show height r.val < s from hr).le

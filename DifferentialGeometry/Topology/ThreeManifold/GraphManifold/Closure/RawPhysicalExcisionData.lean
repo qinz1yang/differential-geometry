@@ -51,16 +51,11 @@ theorem exists_rawPhysicalExcisionData
           ∀ p : Torus × EuclideanHalfSpace 1, p ∈ halfCollarSource →
             ι (Γ.collar 0 p) =
               φ (ULift.up ((1 + p.2.val 0 / 2) • (p.1.1 : ℂ)), p.1.2) := by
-  have hs : Surjective (G.reconstruction ∘ G.pairing.quotientMap) :=
-    G.reconstruction.surjective.comp Quotient.mk_surjective
-  obtain ⟨x, hx⟩ := hs (Classical.arbitrary M.Carrier)
-  have hcover : x ∈ ⋃ j, (G.components.piece j : Set G.cutCarrier.Carrier) := by
-    rw [G.components.covers]
-    trivial
-  obtain ⟨i, hi⟩ := mem_iUnion.mp hcover
-  obtain ⟨ψ, h3, hI, K, ι, R, hUi, hK, hconn, hι, hr, hbij, hO,
-    hc, hp, he, δ, hδ, hδ1, hmatching, hleft, hright, hexternal, hseam, hrad⟩ :=
-    G.exists_connectedRawFibreExcision i
+  let i : Fin G.components.count := ⟨0, G.components.count_pos⟩
+  obtain ⟨ψ, h3, hI, K, ι, R, hrest⟩ := G.exists_connectedRawFibreExcision i
+  have hInner := hrest.2.2.2.2.2.2.2
+  have he : R.externalCount = 1 := hInner.choose_spec.choose_spec.choose
+  have hrad := hInner.choose_spec.choose_spec.choose_spec.choose_spec.2.2.2.2.2.2.2
   let φ := G.transportRegularFibreTube ψ h3 hI
   let Γ : BoundaryTori K 1 := he ▸ R.external
   have hΓ : ∀ a : Fin 1, Γ.collar a = R.external.collar (Fin.cast he.symm a) :=
@@ -68,7 +63,8 @@ theorem exists_rawPhysicalExcisionData
   have hb : K.model.boundary K.Carrier = Γ.image :=
     R.external_exhausted.trans (rawPhysicalOnePort_image R.external he).symm
   refine ⟨φ, G.transportRegularFibreTube_closedRadius ψ h3 hI,
-    K, ι, R, hK, hconn, hι, hr, hbij, hO, he, Γ, hΓ, hb, ?_⟩
+    K, ι, R, hrest.2.1, hrest.2.2.1, hrest.2.2.2.1, hrest.2.2.2.2.1,
+    hrest.2.2.2.2.2.1, hrest.2.2.2.2.2.2.1, he, Γ, hΓ, hb, ?_⟩
   intro p hps
   rw [hΓ]
   exact hrad p hps

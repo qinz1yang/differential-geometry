@@ -122,9 +122,6 @@ theorem exists_restoredPlugRadialCoordinates :
   apply Subtype.ext
   refine (hcore _).trans ((congrArg H (boundaryCappingCore_right
     C1 (Cᵢ) (Sᵢ) hC1 rfl rfl (Bᵢ) rfl (Kᵢ) E1 f hr0 hr1 _)).trans ?_)
-  change H ((P1).quotientMap (Sum.inr ((Kᵢ).core ((Bᵢ).sphere 0
-    ((Kᵢ).attaching 0 (ULift.up z), halfPoint (2 * s) (by linarith only [hs0])))))) =
-      c.chart ((1 + s) • z.val)
   have hp := hg i (ULift.up z) (1 + s)
     (by linarith only [hs0]) (by linarith only [hsη, hη1])
   have ht : halfPoint (2 * (1 + s) - 2) (by linarith only [hs0]) =

@@ -180,7 +180,7 @@ theorem plugSphereCollarChart_positive (z : SphereTwo) (s : ℝ)
     ((congrArg (fun w : ClosureSphere.{u} => d (w, 2 * s))
       (E.plugSphereAttaching_up h hlin d hs hI heq hc hn hρ hρ1 havρ (0 : Fin 2) z)).trans
       (E.plugSphereHalf_fold h hlin d hs hI heq hc hn hρ hρ1 havρ (0 : Fin 2)
-        ((Kᵢ (0 : Fin 2)).attaching 0 (ULift.up z), halfPoint (2 * s) (by positivity))
+        ((Kᵢ (0 : Fin 2)).attaching 0 (ULift.up z), halfPoint (2 * s) (mul_nonneg zero_le_two hs0))
         hs1).symm)
 
 include heq hc hn havρ in
@@ -197,7 +197,7 @@ theorem plugSphereCollarChart_negative (z : SphereTwo) (s : ℝ)
     ((congrArg (fun w : ClosureSphere.{u} => d (w, -(2 * s)))
       (E.plugSphereAttaching_up h hlin d hs hI heq hc hn hρ hρ1 havρ (1 : Fin 2) z)).trans
       (E.plugSphereHalf_fold h hlin d hs hI heq hc hn hρ hρ1 havρ (1 : Fin 2)
-        ((Kᵢ (1 : Fin 2)).attaching 0 (ULift.up z), halfPoint (2 * s) (by positivity))
+        ((Kᵢ (1 : Fin 2)).attaching 0 (ULift.up z), halfPoint (2 * s) (mul_nonneg zero_le_two hs0))
         hs1).symm)
 
 end GC.Seifert.ElementaryPresentation

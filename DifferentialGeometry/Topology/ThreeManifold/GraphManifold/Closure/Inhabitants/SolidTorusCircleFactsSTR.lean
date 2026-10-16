@@ -44,18 +44,20 @@ def circleC1Ambient_STR : Set (EuclideanSpace ℝ (Fin 2)) :=
     (modelPlaneComplex z).re ≤ 4 / 5}
 
 theorem circleC1Ambient_compact_STR : IsCompact circleC1Ambient_STR := by
+  have hcont : Continuous fun z : EuclideanSpace ℝ (Fin 2) => ‖modelPlaneComplex z‖ ^ 2 :=
+    modelPlaneComplex.continuous.norm.pow 2
+  have hre : Continuous fun z : EuclideanSpace ℝ (Fin 2) => (modelPlaneComplex z).re :=
+    Complex.continuous_re.comp modelPlaneComplex.continuous
   have hc : IsClosed circleC1Ambient_STR :=
-    ((isClosed_le continuous_const
-      (modelPlaneComplex.continuous.norm.pow 2)).inter
-      ((isClosed_le (modelPlaneComplex.continuous.norm.pow 2) continuous_const).inter
-        (isClosed_le (Complex.continuous_re.comp modelPlaneComplex.continuous)
-          continuous_const)))
+    ((isClosed_le continuous_const hcont).inter
+      ((isClosed_le hcont continuous_const).inter
+        (isClosed_le hre continuous_const)))
   apply (isCompact_closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1).of_isClosed_subset hc
   intro z hz
   rw [Metric.mem_closedBall, dist_zero_right]
   have h1 : ‖modelPlaneComplex z‖ ^ 2 ≤ 15 / 16 := hz.2.1
   rw [modelPlaneComplex.norm_map] at h1
-  nlinarith [norm_nonneg z]
+  nlinarith only [norm_nonneg z, h1]
 
 theorem circleC1_image_STR :
     (fun b : circleStage_STR.Base => b.val.val) '' circleC1_STR = circleC1Ambient_STR := by
@@ -67,8 +69,8 @@ theorem circleC1_image_STR :
     have h1 : 5 / 8 ≤ ‖modelPlaneComplex z‖ ^ 2 := hz.1
     have h2 : ‖modelPlaneComplex z‖ ^ 2 ≤ 15 / 16 := hz.2.1
     rw [modelPlaneComplex.norm_map] at h1 h2
-    have hnorm : ‖z‖ < 1 := by nlinarith [norm_nonneg z]
-    have hpos : (1 / 2 : ℝ) < ‖z‖ ^ 2 := by linarith
+    have hnorm : ‖z‖ < 1 := by nlinarith only [norm_nonneg z, h2]
+    have hpos : (1 / 2 : ℝ) < ‖z‖ ^ 2 := by linarith only [h1]
     exact ⟨⟨⟨z, hnorm⟩, hpos⟩, hz, rfl⟩
 
 theorem circleC1_compact_STR : IsCompact circleC1_STR := by
@@ -93,25 +95,17 @@ theorem circleRegion_eq_STR (Z : ZeroDomains Wc) :
   · rintro ⟨hx, hc⟩
     have hq : modelPlaneComplex (X135Radial.radialCircleProjection ⟨x, hx⟩).val.val =
         sphereSecond x.val := X135Radial.radialCircleProjection_complex ⟨x, hx⟩
+    change 5 / 8 ≤ ‖modelPlaneComplex (X135Radial.radialCircleProjection ⟨x, hx⟩).val.val‖ ^ 2 ∧
+      ‖modelPlaneComplex (X135Radial.radialCircleProjection ⟨x, hx⟩).val.val‖ ^ 2 ≤ 15 / 16 ∧
+      (modelPlaneComplex (X135Radial.radialCircleProjection ⟨x, hx⟩).val.val).re ≤ 4 / 5 at hc
     obtain ⟨h1, h2, h3⟩ := hc
-    have h1' : 5 / 8 ≤ ‖sphereSecond x.val‖ ^ 2 := by
-      change 5 / 8 ≤ ‖modelPlaneComplex (X135Radial.radialCircleProjection ⟨x, hx⟩).val.val‖ ^ 2
-        at h1
-      rwa [hq] at h1
-    have h2' : ‖sphereSecond x.val‖ ^ 2 ≤ 15 / 16 := by
-      change ‖modelPlaneComplex (X135Radial.radialCircleProjection ⟨x, hx⟩).val.val‖ ^ 2 ≤ 15 / 16
-        at h2
-      rwa [hq] at h2
-    have h3' : (sphereSecond x.val).re ≤ 4 / 5 := by
-      change (modelPlaneComplex (X135Radial.radialCircleProjection ⟨x, hx⟩).val.val).re ≤ 4 / 5
-        at h3
-      rwa [hq] at h3
+    rw [hq] at h1 h2 h3
     have hn := norm_second_sq_STR x
-    refine ⟨h3', ?_, ?_⟩ <;> linarith
+    refine ⟨h3, ?_, ?_⟩ <;> linarith only [hn, h1, h2]
   · rintro ⟨hu, hl, hh⟩
     have hx : x ∈ X135Radial.radialCircleDomain := by
       change -1 < X135Radial.height x ∧ X135Radial.height x < 0
-      constructor <;> linarith
+      constructor <;> linarith only [hl, hh]
     refine ⟨hx, ?_⟩
     have hq : modelPlaneComplex (X135Radial.radialCircleProjection ⟨x, hx⟩).val.val =
         sphereSecond x.val := X135Radial.radialCircleProjection_complex ⟨x, hx⟩
@@ -120,7 +114,7 @@ theorem circleRegion_eq_STR (Z : ZeroDomains Wc) :
       ‖modelPlaneComplex (X135Radial.radialCircleProjection ⟨x, hx⟩).val.val‖ ^ 2 ≤ 15 / 16 ∧
       (modelPlaneComplex (X135Radial.radialCircleProjection ⟨x, hx⟩).val.val).re ≤ 4 / 5
     rw [hq]
-    refine ⟨?_, ?_, hu⟩ <;> linarith
+    refine ⟨?_, ?_, hu⟩ <;> linarith only [hn, hl, hh]
 
 /-- **FDC03 saturation**: `M₃ = q₀⁻¹(C₁)` (one rewriting by `M3_eq_STR`). -/
 theorem saturation_STR :

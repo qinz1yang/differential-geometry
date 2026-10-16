@@ -110,16 +110,15 @@ theorem restoredFactorInterior_isLocalDiffeomorph :
   let F : M.Carrier → N.Carrier := fun y =>
     if hy : y ∉ c.chart '' Metric.ball 0 1 then L (e.symm ⟨y, hy⟩)
     else A (Γ.torusMap 0 torusBase)
-  have hFe (x : (boundaryCappingUncappedPairing K C hK hC B ht Γ
-      (markedRestorationMatching ψ ε) hr0).QuotientSpace) : F (e x).val = L x := by
+  let P0 := boundaryCappingUncappedPairing K C hK hC B ht Γ
+      (markedRestorationMatching ψ ε) hr0
+  have hFe (x : P0.QuotientSpace) : F (e x).val = L x := by
     dsimp only [F]
     rw [dite_eq_left (e x).property]
     exact congrArg L (e.symm_apply_apply x)
-  have heleft (x : K.Carrier) : (e ((boundaryCappingUncappedPairing K C hK hC B ht Γ
-      (markedRestorationMatching ψ ε) hr0).quotientMap (Sum.inl x))).val = ι x := by
+  have heleft (x : K.Carrier) : (e (P0.quotientMap (Sum.inl x))).val = ι x := by
     rw [hcore, boundaryCappingCore_left, hleft]
-  have heright (x : C.Carrier) : (e ((boundaryCappingUncappedPairing K C hK hC B ht Γ
-      (markedRestorationMatching ψ ε) hr0).quotientMap (Sum.inr x))).val =
+  have heright (x : C.Carrier) : (e (P0.quotientMap (Sum.inr x))).val =
       markedRestorationFill M φ S g ε (Ki.core x) := by
     rw [hcore, boundaryCappingCore_right, hright]
   have hFA (x : K.Carrier) : F (ι x) = A x := by
@@ -180,10 +179,8 @@ theorem restoredFactorInterior_isLocalDiffeomorph :
   intro x
   have hFx : IsLocalDiffeomorphAt (𝓡 3) N.model ∞ F x.val := by
     obtain ⟨z, hz⟩ := e.surjective (c.toBallChart.interiorToPunctured x)
-    obtain ⟨w, hw⟩ := (boundaryCappingUncappedPairing K C hK hC B ht Γ
-      (markedRestorationMatching ψ ε) hr0).surgery_quotientMap_surjective z
-    have hval : (e ((boundaryCappingUncappedPairing K C hK hC B ht Γ
-      (markedRestorationMatching ψ ε) hr0).quotientMap w)).val = x.val :=
+    obtain ⟨w, hw⟩ := P0.surgery_quotientMap_surjective z
+    have hval : (e (P0.quotientMap w)).val = x.val :=
       congrArg Subtype.val ((congrArg e hw).trans hz)
     rcases w with y | y
     · have hyval : ι y = x.val := (heleft y).symm.trans hval
@@ -193,7 +190,8 @@ theorem restoredFactorInterior_isLocalDiffeomorph :
         have hdA := isLocalDiffeomorphAt_of_isInteriorPoint_of_injective_mfderiv
           hA hy rfl (hAd y hy)
         have hcomp : IsLocalDiffeomorphAt K.model N.model ∞ (F ∘ ι) y := by
-          simpa only [show F ∘ ι = A from funext hFA] using hdA
+          rw [show F ∘ ι = A from funext hFA]
+          exact hdA
         simpa only [hyval] using isLocalDiffeomorphAt_of_comp hcomp hdι
       · have hbnd := (K.model.isBoundaryPoint_iff_not_isInteriorPoint y).mpr hy
         have hym : y ∈ Γ.image := hb ▸ hbnd
@@ -217,8 +215,9 @@ theorem restoredFactorInterior_isLocalDiffeomorph :
           hJ hy rfl (hJd y hy)
         have hcomp : IsLocalDiffeomorphAt C.model N.model ∞
             (F ∘ (markedRestorationFill M φ S g ε ∘ Ki.core)) y := by
-          simpa only [show F ∘ (markedRestorationFill M φ S g ε ∘ Ki.core) = J
-            from funext hFJ] using hdJ
+          rw [show F ∘ (markedRestorationFill M φ S g ε ∘ Ki.core) = J
+            from funext hFJ]
+          exact hdJ
         simpa only [Function.comp_apply, hyval] using isLocalDiffeomorphAt_of_comp hcomp hdD
       · have hbnd := (C.model.isBoundaryPoint_iff_not_isInteriorPoint y).mpr hy
         have hym : y ∈ B.tori.image ∪ B.sphereImage := B.boundary_eq ▸ hbnd
@@ -229,13 +228,15 @@ theorem restoredFactorInterior_isLocalDiffeomorph :
           rw [← hyval, hh]
           exact htor ((markedRestorationMatching ψ ε).symm t)
         · obtain ⟨i, z, hzy⟩ := mem_iUnion.mp hym
-          have hz' := hsphere i ((Ki.attaching i).symm z)
-          rw [(Ki.attaching i).apply_symm_apply] at hz'
-          have hy' : e ((boundaryCappingUncappedPairing K C hK hC B ht Γ
-      (markedRestorationMatching ψ ε) hr0).quotientMap (Sum.inr y)) =
+          have hatt : Ki.attaching i ((Ki.attaching i).symm z) = z :=
+            (Ki.attaching i).apply_symm_apply z
+          have hzy' : B.sphere i (Ki.attaching i ((Ki.attaching i).symm z), halfZero) = y := by
+            rw [hatt]
+            exact hzy
+          have hy' : e (P0.quotientMap (Sum.inr y)) =
               c.boundaryMap ((Ki.attaching i).symm z).down := by
-            rw [← hzy]
-            exact hz'
+            rw [← hzy']
+            exact hsphere i ((Ki.attaching i).symm z)
           have hboundary : x.val = c.chart ((Ki.attaching i).symm z).down := by
             rw [← hval, hy']
             rfl

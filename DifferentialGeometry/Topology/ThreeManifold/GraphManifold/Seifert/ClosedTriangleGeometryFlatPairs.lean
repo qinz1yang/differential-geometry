@@ -54,7 +54,8 @@ theorem eq_deck_of {y y' : ModelCoordinates} (hp : planeOf y' = planeOf y) {n : 
   · rw [K.planeOf_deck, hp]
   · rw [K.two_deck]
     have hℓ := K.ℓ_ne
-    field_simp at h2
+    have h2' := congrArg (fun t : ℝ => t * K.ℓ) h2
+    rw [div_mul_cancel₀ _ hℓ, add_mul, div_mul_cancel₀ _ hℓ] at h2'
     linarith
 
 theorem screwOne_vertex {y : ModelCoordinates} (hy : planeOf y = K.σ.vertexOne) :
@@ -186,8 +187,8 @@ theorem foldRel_vertexOne {x x' : ModelCoordinates} (hx : planeOf x = K.σ.verte
     FoldRel K.m.coneProfile.metric (flatDomain K) (flatMap C hc h3 K) x x' := by
   have hd := vertexOne_mem_discOne K
   rw [flatMap_of_discOne C hc h3 K (hx ▸ hd), flatMap_of_discOne C hc h3 K (hx' ▸ hd)] at h
-  have ht := ((C.tubeMap_eq_iff_of_core (by linarith [C.ε_pos, norm_tubeOne_fst K (hx ▸ hd)])
-    (by linarith [C.ε_pos, norm_tubeOne_fst K (hx' ▸ hd)])).1 h).2
+  have ht := ((C.tubeMap_eq_iff_of_core (by linarith only [C.ε_pos, norm_tubeOne_fst K (hx ▸ hd)])
+    (by linarith only [C.ε_pos, norm_tubeOne_fst K (hx' ▸ hd)])).1 h).2
   obtain ⟨n, hn⟩ := tubeOne_snd_eq K hx hx' ht
   refine foldRel_vertex_fibre C hc h3 K K.screwOne K.σ.vertexOne K.p₁_pos K.bez₁ ?_ hx hx' n hn
   intro y hy
@@ -199,8 +200,8 @@ theorem foldRel_vertexTwo {x x' : ModelCoordinates} (hx : planeOf x = K.σ.verte
     FoldRel K.m.coneProfile.metric (flatDomain K) (flatMap C hc h3 K) x x' := by
   have hd := vertexTwo_mem_discTwo K
   rw [flatMap_of_discTwo C hc h3 K (hx ▸ hd), flatMap_of_discTwo C hc h3 K (hx' ▸ hd)] at h
-  have ht := ((C.tubeMap_eq_iff_of_core (by linarith [C.ε_pos, norm_tubeTwo_fst K (hx ▸ hd)])
-    (by linarith [C.ε_pos, norm_tubeTwo_fst K (hx' ▸ hd)])).1 h).2
+  have ht := ((C.tubeMap_eq_iff_of_core (by linarith only [C.ε_pos, norm_tubeTwo_fst K (hx ▸ hd)])
+    (by linarith only [C.ε_pos, norm_tubeTwo_fst K (hx' ▸ hd)])).1 h).2
   obtain ⟨n, hn⟩ := tubeTwo_snd_eq K hx hx' ht
   refine foldRel_vertex_fibre C hc h3 K K.screwTwo K.σ.vertexTwo K.p₂_pos K.bez₂ ?_ hx hx' n hn
   intro y hy
@@ -212,8 +213,8 @@ theorem foldRel_vertexThree {x x' : ModelCoordinates} (hx : planeOf x = 0)
     FoldRel K.m.coneProfile.metric (flatDomain K) (flatMap C hc h3 K) x x' := by
   have hd := zero_mem_discThree K
   rw [flatMap_of_discThree C hc h3 K (hx ▸ hd), flatMap_of_discThree C hc h3 K (hx' ▸ hd)] at h
-  have ht := ((C.tubeMap_eq_iff_of_core (by linarith [C.ε_pos, norm_tubeThree_fst K (hx ▸ hd)])
-    (by linarith [C.ε_pos, norm_tubeThree_fst K (hx' ▸ hd)])).1 h).2
+  have ht := ((C.tubeMap_eq_iff_of_core (by linarith only [C.ε_pos, norm_tubeThree_fst K (hx ▸ hd)])
+    (by linarith only [C.ε_pos, norm_tubeThree_fst K (hx' ▸ hd)])).1 h).2
   obtain ⟨n, hn⟩ := tubeThree_snd_eq K ht
   refine foldRel_vertex_fibre C hc h3 K K.screwThree 0 K.p₃_pos K.bez₃ ?_ hx hx' n hn
   intro y hy
@@ -316,9 +317,8 @@ theorem foldRel_of_liftM_eq {x x' : ModelCoordinates} (hx : x ∈ flatDomain K)
   obtain ⟨n, hn⟩ := exists_int_of_eC_eq (mul_right_cancel h2)
   rw [reflectMap_two, reflectMap_two] at hn
   have hn' : x' 2 / K.ℓ = x 2 / K.ℓ + ((-n : ℤ) : ℝ) := by
-    have hℓ := K.ℓ_ne
+    rw [sub_div, sub_div] at hn
     push_cast
-    field_simp at hn ⊢
     linarith
   rw [K.eq_deck_of hz' hn']
   exact foldRel_deck C hc h3 K _ hx
@@ -421,20 +421,19 @@ theorem foldRel_TC {x x' : ModelCoordinates} (hT : planeOf x ∈ (𝒦).σ.trian
   have him : ((𝒦).D.f z).im = 0 := by
     have := congrArg Complex.im hf
     rw [conj_im] at this
-    linarith
+    linarith only [this, a1, a2]
   have himw : ((𝒦).D.f w).im = 0 := by
     have := congrArg Complex.im hf
     rw [conj_im] at this
-    linarith
+    linarith only [this, a1, a2]
   have hzw : z = w := eq_of_f_eq (𝒦).D hT h0' hT' h0''
     (hf.trans (Complex.conj_eq_iff_im.mpr himw))
   have hx'z : conj (planeOf x') = z := hzw.symm
   have hwall : ∃ i, (𝒦).σ.wallSide i z = 0 := by
     have hnot : ¬ ∀ i, 0 < (𝒦).σ.wallSide i z := fun hi =>
       (im_f_pos_of_intT (𝒦).D hi).ne' him
-    push Not at hnot
-    obtain ⟨i, hi⟩ := hnot
-    exact ⟨i, le_antisymm hi (hT i)⟩
+    obtain ⟨i, hi⟩ := not_forall.mp hnot
+    exact ⟨i, le_antisymm (le_of_not_gt hi) (hT i)⟩
   have finish : ∀ x₁ : ModelCoordinates,
       FoldRel (𝒦).m.coneProfile.metric (flatDomain (𝒦)) (flatMap C hc h3 (𝒦)) x x₁ →
       conj (planeOf x₁) = z →
@@ -466,11 +465,11 @@ theorem foldRel_TC {x x' : ModelCoordinates} (hT : planeOf x ∈ (𝒦).σ.trian
     rcases hcov with ((hm | hd) | hd) | hd
     · rcases hm with ((hm | hm) | hm) | hm
       · exact absurd hwi (hm 1).ne'
-      · have := hm.2.1; rw [hwi] at this; linarith
+      · have := hm.2.1; rw [hwi] at this; linarith only [this, hk, hρ]
       · exact finish _ (foldRel_screwThree_patchOne C hc h3 h0 D hm) hS3
-      · have := hm.2.2.1; rw [hwi] at this; linarith
+      · have := hm.2.2.1; rw [hwi] at this; linarith only [this, hk, hρ]
     · exact finish _ (foldRel_screwThree_discOne C hc h3 _ hd) hS3
-    · have := wallSide_one_of_mem_discTwo (𝒦).D hd; rw [hwi] at this; linarith
+    · have := wallSide_one_of_mem_discTwo (𝒦).D hd; rw [hwi] at this; linarith only [this, hk, hρ]
     · exact finish _ (foldRel_screwThree C hc h3 _ hd) hS3
   · change (𝒦).σ.wallSide 2 z = 0 at hwi
     have hr2 : (𝒦).σ.refl 2 z = z := (𝒦).σ.refl_of_wallSide_eq_zero hwi
@@ -481,8 +480,8 @@ theorem foldRel_TC {x x' : ModelCoordinates} (hT : planeOf x ∈ (𝒦).σ.trian
     rcases hcov with ((hm | hd) | hd) | hd
     · rcases hm with ((hm | hm) | hm) | hm
       · exact absurd hwi (hm 2).ne'
-      · have := hm.2.2.1; rw [hwi] at this; linarith
-      · have := hm.2.2.1; rw [hwi] at this; linarith
+      · have := hm.2.2.1; rw [hwi] at this; linarith only [this, hk, hρ]
+      · have := hm.2.2.1; rw [hwi] at this; linarith only [this, hk, hρ]
       · exact finish _ (foldRel_screwTwoInv_patchTwo C hc h3 h0 D hm) hS2
     · have hd1 := (𝒦).screwOne_mem_discOne hd
       refine finish _ ((foldRel_screwOne C hc h3 _ hd).trans
@@ -494,7 +493,7 @@ theorem foldRel_TC {x x' : ModelCoordinates} (hT : planeOf x ∈ (𝒦).σ.trian
       have hr := foldRel_screwTwo C hc h3 _ hd2
       rw [Diffeomorph.apply_symm_apply] at hr
       exact finish _ hr.symm hS2
-    · have := wallSide_two_of_mem_discThree (𝒦).D hd; rw [hwi] at this; linarith
+    · have := wallSide_two_of_mem_discThree (𝒦).D hd; rw [hwi] at this; linarith only [this, hk, hρ]
 
 theorem flatMap_regular {x : ModelCoordinates}
     (hx : (planeOf x ∈ (𝒦).σ.triangle ∧ planeOf x ≠ 0 ∧ planeOf x ≠ (𝒦).σ.vertexOne ∧
@@ -530,9 +529,9 @@ theorem foldRel_of_reduced {x x' : ModelCoordinates} (hx : x ∈ reducedSet (�
     have h₁ := h
     rw [hF, hF'] at h₁
     have h00 : ‖((0 : ℂ), w).1‖ < 1 + C.ε := by
-      change ‖(0 : ℂ)‖ < _; rw [norm_zero]; linarith [C.ε_pos]
+      change ‖(0 : ℂ)‖ < _; rw [norm_zero]; linarith only [C.ε_pos]
     have h00' : ‖((0 : ℂ), w').1‖ < 1 + C.ε := by
-      change ‖(0 : ℂ)‖ < _; rw [norm_zero]; linarith [C.ε_pos]
+      change ‖(0 : ℂ)‖ < _; rw [norm_zero]; linarith only [C.ε_pos]
     have hjj := (C.closedHoleEquiv hc h3).injective ((C.tubeMap_eq_iff_of_core h00 h00').1 h₁).1
     subst hjj
     have hpp : planeOf x = planeOf x' := hp.trans hp'.symm

@@ -28,7 +28,9 @@ variable (d : SeifertData)
 
 theorem closedConnectionModel_of_hyp (hχ : d.orbChi < 0) :
     d.closedConnectionModel = if d.euler = 0 then .hyperbolicProduct else .universalSL2 := by
-  simp [closedConnectionModel, not_lt.mpr hχ.le, hχ.ne]
+  unfold closedConnectionModel
+  simp only [not_lt.mpr hχ.le, hχ.ne]
+  rfl
 
 theorem closedConnectionModel_hyp_cases (hχ : d.orbChi < 0) :
     d.closedConnectionModel = .hyperbolicProduct ∨ d.closedConnectionModel = .universalSL2 := by
@@ -63,7 +65,7 @@ theorem sum_inv_holeOrder_of_hyp (hχ : d.orbChi < 0) :
   have h := C.orbChi_eq_holes hc h3
   rw [Fin.sum_univ_three] at h
   have hq : (1 / (C.holeOrder hc h3 1 : ℚ) + 1 / C.holeOrder hc h3 2 +
-      1 / C.holeOrder hc h3 0) < 1 := by linarith
+      1 / C.holeOrder hc h3 0) < 1 := by linarith only [h, hχ]
   have := (Rat.cast_lt (K := ℝ)).mpr hq
   push_cast at this
   exact this

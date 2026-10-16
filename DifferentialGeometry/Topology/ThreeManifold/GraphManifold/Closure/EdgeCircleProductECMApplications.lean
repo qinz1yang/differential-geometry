@@ -23,9 +23,9 @@ open scoped Manifold ContDiff Topology
 namespace GC.GraphManifold.Assembly.FC39P0.X135Radial
 
 local instance carrierCharts_ProductX135ECM :
-    ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
-  change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
-  exact inferInstance
+    ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier :=
+  (inferInstance :
+    ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0})
 
 /-- The radial edge registry with its circle product produced by `edge_circle_product_ECM`. -/
 def radialEdgeComponentModelsECM : EdgeComponentModels radialEdgeBundle :=

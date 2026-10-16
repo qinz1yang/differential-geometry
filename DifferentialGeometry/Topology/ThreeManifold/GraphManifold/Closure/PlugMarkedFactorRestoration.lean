@@ -51,6 +51,7 @@ private theorem exists_markedRestorationHomeomorph
       (∀ y : S.Carrier, H (P.quotientMap (Sum.inr y)) =
         regularFibreRestorationFill M φ ((markedRestorationSolidMap S g ε).symm y)) ∧
       ∀ θ : Circle, f (θ, 1) = ψ (θ, 1) := by
+  set_option backward.isDefEq.respectTransparency false in
   obtain ⟨ε, hrev, Q, q, e, he, hq, hleft, hright, hm⟩ :=
     exists_markedRegularFibreRestoration K S hK hS Γ F g ψ hz
       M φ h3 ι hι hr hΓ hb hbij hO
@@ -123,6 +124,7 @@ theorem exists_plugMarkedFactorRestoration :
         (∀ y : S.Carrier, H (P.quotientMap (Sum.inr y)) =
           regularFibreRestorationFill M φ ((markedRestorationSolidMap S g ε).symm y)) ∧
         ∀ θ : Circle, f (θ, 1) = (1, θ ^ (E.boundedSplitCharts h hlin).e₁) := by
+  set_option backward.isDefEq.respectTransparency false in
   let : Nonempty K.Carrier := ⟨Γ.collar 0 (torusBase, halfZero)⟩
   let : Nonempty (Sₜ).Carrier := E.boundedPlugMarkedSide_nonempty
     h hlin d hs hI heq hc hn hρ hρ1 havρ t

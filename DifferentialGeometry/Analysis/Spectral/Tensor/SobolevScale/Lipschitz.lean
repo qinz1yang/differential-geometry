@@ -24,12 +24,9 @@ theorem TensorHs.lipschitzWith_of_coeff_bound
   have hnorm : ‖f x - f y‖ ^ 2 ≤ ((K : ℝ) * dist x y) ^ 2 := by
     rw [TensorHs.norm_sq_eq_tsum]
     simpa only [sub_eq_add_neg, TensorHs.add_coeff, TensorHs.neg_coeff] using hbound x y
-  rw [dist_eq_norm]
-  calc
-    ‖f x - f y‖ = Real.sqrt (‖f x - f y‖ ^ 2) :=
-      (Real.sqrt_sq (norm_nonneg _)).symm
-    _ ≤ Real.sqrt (((K : ℝ) * dist x y) ^ 2) := Real.sqrt_le_sqrt hnorm
-    _ = (K : ℝ) * dist x y := Real.sqrt_sq (mul_nonneg K.coe_nonneg dist_nonneg)
+  rw [dist_eq_norm, ← Real.sqrt_sq (norm_nonneg _),
+    ← Real.sqrt_sq (mul_nonneg K.coe_nonneg dist_nonneg)]
+  exact Real.sqrt_le_sqrt hnorm
 
 theorem TensorHs.lipschitzWith_of_l2_coeff_bound
     (f : X → TensorHs (I := I) (M := M) g r s σ)
@@ -42,12 +39,12 @@ theorem TensorHs.lipschitzWith_of_l2_coeff_bound
     LipschitzWith K f := by
   have hsub (x y : X) (i : TensorEigenIdx (I := I) (M := M) g r s) :
       tensorL2Coeff (I := I) (M := M) hcompact (F x - F y) i =
-        tensorL2Coeff (I := I) (M := M) hcompact (F x) i -
-          tensorL2Coeff (I := I) (M := M) hcompact (F y) i := by
+        (f x).coeff i - (f y).coeff i := by
+    rw [hcoeff x i, hcoeff y i]
     unfold tensorL2Coeff
     rw [map_sub]
     rfl
   refine TensorHs.lipschitzWith_of_coeff_bound f fun x y => ?_
-  simpa only [hcoeff, hsub] using hbound x y
+  simpa only [hsub] using hbound x y
 
 end DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation

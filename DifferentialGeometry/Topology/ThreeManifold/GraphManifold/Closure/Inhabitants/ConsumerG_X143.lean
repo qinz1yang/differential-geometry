@@ -12,12 +12,10 @@ open scoped Manifold ContDiff Topology
 namespace GC.GraphManifold.Assembly.FC39P0.General_X143.Consumer
 
 def firstHandle_X143 : Fin sphereAdapted_X143.edges.handleCount :=
-  ⟨0, by change 0 < sphereCertificate_X143.1.handleCount
-         rw [sphereCertificate_twoHandles_X143]; decide⟩
+  ⟨0, by rw [← sphereCertificate_handleCount_X143, sphereCertificate_twoHandles_X143]; decide⟩
 
 def secondHandle_X143 : Fin sphereAdapted_X143.edges.handleCount :=
-  ⟨1, by change 1 < sphereCertificate_X143.1.handleCount
-         rw [sphereCertificate_twoHandles_X143]; decide⟩
+  ⟨1, by rw [← sphereCertificate_handleCount_X143, sphereCertificate_twoHandles_X143]; decide⟩
 
 theorem distinctHandles_X143 : firstHandle_X143 ≠ secondHandle_X143 := by
   intro h

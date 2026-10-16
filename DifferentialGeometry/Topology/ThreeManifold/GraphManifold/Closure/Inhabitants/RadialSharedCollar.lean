@@ -48,12 +48,26 @@ theorem radialSharedCollar_source : radialSharedCollar.source = signedCollarSour
   apply inter_eq_right.mpr
   intro q hq
   change -1 < -(1 / 4 : ℝ) + q.2 / 16 ∧ -(1 / 4 : ℝ) + q.2 / 16 < 0
-  exact ⟨by linarith [hq.1], by linarith [hq.2]⟩
+  refine ⟨?_, ?_⟩
+  · have h1 : (-1 : ℝ) / 16 < q.2 / 16 := div_lt_div_of_pos_right hq.1 (by norm_num1)
+    have h2 : (-1 : ℝ) < -(1 / 4 : ℝ) + (-1 : ℝ) / 16 := by norm_num1
+    exact h2.trans (add_lt_add_right h1 (-(1 / 4 : ℝ)))
+  · have h1 : q.2 / 16 < (1 : ℝ) / 16 := div_lt_div_of_pos_right hq.2 (by norm_num1)
+    exact (add_lt_add_right h1 (-(1 / 4 : ℝ))).trans
+      (by norm_num1 : -(1 / 4 : ℝ) + 1 / 16 < 0)
 
 def radialSharedCoordinate (q : Torus × ℝ) (hq : q ∈ signedCollarSource) :
     radialNegativeSeam :=
-  ⟨radialSeamShift q, ⟨by change -1 < -(1 / 4 : ℝ) + q.2 / 16; linarith [hq.1],
-    by change -(1 / 4 : ℝ) + q.2 / 16 < 0; linarith [hq.2]⟩⟩
+  ⟨radialSeamShift q, ⟨by
+      change -1 < -(1 / 4 : ℝ) + q.2 / 16
+      have h1 : (-1 : ℝ) / 16 < q.2 / 16 := div_lt_div_of_pos_right hq.1 (by norm_num1)
+      have h2 : (-1 : ℝ) < -(1 / 4 : ℝ) + (-1 : ℝ) / 16 := by norm_num1
+      exact h2.trans (add_lt_add_right h1 (-(1 / 4 : ℝ))),
+    by
+      change -(1 / 4 : ℝ) + q.2 / 16 < 0
+      have h1 : q.2 / 16 < (1 : ℝ) / 16 := div_lt_div_of_pos_right hq.2 (by norm_num1)
+      exact (add_lt_add_right h1 (-(1 / 4 : ℝ))).trans
+        (by norm_num1 : -(1 / 4 : ℝ) + 1 / 16 < 0)⟩⟩
 
 theorem radialSharedCollar_apply (q : Torus × ℝ) (hq : q ∈ signedCollarSource) :
     radialSharedCollar q = negativeSeamToCarrier (radialSharedCoordinate q hq) :=
@@ -74,7 +88,18 @@ theorem radialSharedCollar_target_band : radialSharedCollar.target ⊆
     (congrArg height (radialSharedCollar.right_inv hp)).symm.trans hh
   have hlo : -1 < (radialSharedCollar.symm.toPartialEquiv p).2 := hs.1
   have hhi : (radialSharedCollar.symm.toPartialEquiv p).2 < 1 := hs.2
-  exact ⟨by linarith only [hc, hlo], by linarith only [hc, hhi]⟩
+  constructor
+  · have h1 : (-1 : ℝ) / 16 < (radialSharedCollar.symm.toPartialEquiv p).2 / 16 :=
+      div_lt_div_of_pos_right hlo (by norm_num1)
+    calc -(5 / 16 : ℝ) = -(1 / 4 : ℝ) + (-1 : ℝ) / 16 := by norm_num1
+      _ < -(1 / 4 : ℝ) + (radialSharedCollar.symm.toPartialEquiv p).2 / 16 :=
+          add_lt_add_right h1 (-(1 / 4 : ℝ))
+      _ = height p := hc.symm
+  · have h1 : (radialSharedCollar.symm.toPartialEquiv p).2 / 16 < (1 : ℝ) / 16 :=
+      div_lt_div_of_pos_right hhi (by norm_num1)
+    calc height p = -(1 / 4 : ℝ) + (radialSharedCollar.symm p).2 / 16 := hc
+      _ < -(1 / 4 : ℝ) + 1 / 16 := add_lt_add_right h1 (-(1 / 4 : ℝ))
+      _ = -(3 / 16 : ℝ) := by norm_num1
 
 theorem radialSharedCollar_closure_safe : closure radialSharedCollar.target ⊆
     (cuspNear : Set carrier.Carrier) := by
@@ -89,13 +114,14 @@ theorem radialSharedCollar_closure_safe : closure radialSharedCollar.target ⊆
   intro p hp
   have hh := hc hp
   change -(3 / 8 : ℝ) < height p ∧ height p < -(1 / 8 : ℝ)
-  exact ⟨by linarith [hh.1], by linarith [hh.2]⟩
+  exact ⟨lt_of_lt_of_le (by norm_num1 : -(3 / 8 : ℝ) < -(5 / 16 : ℝ)) hh.1,
+    lt_of_le_of_lt hh.2 (by norm_num1 : -(3 / 16 : ℝ) < -(1 / 8 : ℝ))⟩
 
 theorem radialSharedCollar_interior : radialSharedCollar.target ⊆ carrier.interior := by
   intro p hp
   have hh := radialSharedCollar_target_band hp
   change (𝓡∂ 3).IsInteriorPoint p
-  have hn : height p < 0 := by linarith [hh.2]
+  have hn : height p < 0 := lt_trans hh.2 (by norm_num1 : -(3 / 16 : ℝ) < 0)
   exact (solidTorus_isInteriorPoint_iff p).mpr hn
 
 def radialTorusSeam : Assembly.TorusSeam carrier where
@@ -114,8 +140,8 @@ theorem radialSharedCollar_zero : range (fun t : Torus => radialSharedCollar (t,
     norm_num
   · intro hp
     change height p = -(1 / 4 : ℝ) at hp
-    obtain ⟨q, hq⟩ := exists_negativeSeam_at p (by rw [hp]; norm_num)
-      (by rw [hp]; norm_num)
+    obtain ⟨q, hq⟩ := exists_negativeSeam_at p (by rw [hp]; norm_num1)
+      (by rw [hp]; norm_num1)
     have ht : q.val.2 = -(1 / 4 : ℝ) :=
       (height_negativeSeam q).symm.trans ((congrArg height hq).trans hp)
     have hs : (q.val.1, (0 : ℝ)) ∈ signedCollarSource := by constructor <;> norm_num
@@ -125,7 +151,7 @@ theorem radialSharedCollar_zero : range (fun t : Torus => radialSharedCollar (t,
       · rfl
       · change -(1 / 4 : ℝ) + (0 : ℝ) / 16 = q.val.2
         rw [ht]
-        norm_num
+        norm_num1
     refine ⟨q.val.1, ?_⟩
     change radialSharedCollar (q.val.1, 0) = p
     rw [radialSharedCollar_apply _ hs, he]

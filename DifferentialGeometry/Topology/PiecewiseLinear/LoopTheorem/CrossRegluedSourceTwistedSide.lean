@@ -59,10 +59,32 @@ private theorem sideCoordinate_mem {a : ℝ} {p : (ℝ × ℝ) × ℝ}
         -3 ≤ 16 / 3 * p.1.2 + 1 ∧ 16 / 3 * p.1.2 + 1 ≤ 5) ∧ 0 ≤ p.2 ∧ p.2 ≤ 1)
   constructor
   · rintro ⟨⟨_, hy₁, hy₂⟩, ht⟩
-    exact ⟨⟨⟨by linarith [hp.1], by linarith [hp.2]⟩,
-      by linarith, by linarith⟩, ht⟩
+    have hn : (1 / 4 : ℝ) ≤ 3 ∧ (1 / 4 : ℝ) ≤ 2 ∧ (0 : ℝ) ≤ 16 / 3 ∧
+        (0 : ℝ) ≤ 3 / 16 ∧ (16 / 3 : ℝ) * (-3 / 4) + 1 = -3 ∧
+        (16 / 3 : ℝ) * (3 / 4) + 1 = 5 ∧ (3 / 16 : ℝ) * (-3 - 1) = -3 / 4 ∧
+        (3 / 16 : ℝ) * (5 - 1) = 3 / 4 := by
+      norm_num
+    have h1 : (-3 : ℝ) ≤ p.1.1 - a :=
+      le_sub_iff_add_le.mpr ((add_comm (-3) a).symm ▸
+        (le_trans (sub_le_sub_left hn.1 a) hp.1.le))
+    have h2 : p.1.1 - a ≤ 2 :=
+      sub_le_iff_le_add.mpr ((add_comm 2 a).symm ▸
+        (le_trans hp.2.le (add_le_add_right hn.2.1 a)))
+    have h3 : (-3 : ℝ) ≤ 16 / 3 * p.1.2 + 1 :=
+      hn.2.2.2.2.1 ▸ (add_le_add_left (mul_le_mul_of_nonneg_left hy₁ hn.2.2.1) 1)
+    have h4 : 16 / 3 * p.1.2 + 1 ≤ 5 :=
+      hn.2.2.2.2.2.1 ▸ (add_le_add_left (mul_le_mul_of_nonneg_left hy₂ hn.2.2.1) 1)
+    exact ⟨⟨⟨h1, h2⟩, h3, h4⟩, ht⟩
   · rintro ⟨⟨_, hy₁, hy₂⟩, ht⟩
-    exact ⟨⟨mem_univ _, by linarith, by linarith⟩, ht⟩
+    have hn : (0 : ℝ) ≤ 3 / 16 ∧ (3 / 16 : ℝ) * (-3 - 1) = -3 / 4 ∧
+        (3 / 16 : ℝ) * (5 - 1) = 3 / 4 := by
+      norm_num
+    have hscale : (3 / 16 : ℝ) * (16 / 3 * p.1.2) = p.1.2 := by ring
+    have h5 : (-3 / 4 : ℝ) ≤ p.1.2 :=
+      hn.2.1 ▸ (hscale ▸ mul_le_mul_of_nonneg_left (sub_le_iff_le_add.mpr hy₁) hn.1)
+    have h6 : p.1.2 ≤ 3 / 4 :=
+      hn.2.2 ▸ (hscale ▸ mul_le_mul_of_nonneg_left (le_sub_iff_add_le.mpr hy₂) hn.1)
+    exact ⟨⟨mem_univ _, h5, h6⟩, ht⟩
 
 private theorem sideCoordinate_interior {a : ℝ} {p : (ℝ × ℝ) × ℝ}
     (hp : p.1.1 ∈ Ioo (a - 1 / 4) (a + 1 / 4)) :
@@ -74,10 +96,32 @@ private theorem sideCoordinate_interior {a : ℝ} {p : (ℝ × ℝ) × ℝ}
         -3 < 16 / 3 * p.1.2 + 1 ∧ 16 / 3 * p.1.2 + 1 < 5) ∧ 0 < p.2 ∧ p.2 < 1)
   constructor
   · rintro ⟨⟨_, hy₁, hy₂⟩, ht⟩
-    exact ⟨⟨⟨by linarith [hp.1], by linarith [hp.2]⟩,
-      by linarith, by linarith⟩, ht⟩
+    have hn : (1 / 4 : ℝ) < 3 ∧ (1 / 4 : ℝ) < 2 ∧ (0 : ℝ) < 16 / 3 ∧
+        (0 : ℝ) < 3 / 16 ∧ (16 / 3 : ℝ) * (-3 / 4) + 1 = -3 ∧
+        (16 / 3 : ℝ) * (3 / 4) + 1 = 5 ∧ (3 / 16 : ℝ) * (-3 - 1) = -3 / 4 ∧
+        (3 / 16 : ℝ) * (5 - 1) = 3 / 4 := by
+      norm_num
+    have h1 : (-3 : ℝ) < p.1.1 - a :=
+      lt_sub_iff_add_lt.mpr ((add_comm (-3) a).symm ▸
+        (lt_trans (sub_lt_sub_left hn.1 a) hp.1))
+    have h2 : p.1.1 - a < 2 :=
+      sub_lt_iff_lt_add.mpr ((add_comm 2 a).symm ▸
+        (lt_trans hp.2 (add_lt_add_right hn.2.1 a)))
+    have h3 : (-3 : ℝ) < 16 / 3 * p.1.2 + 1 :=
+      hn.2.2.2.2.1 ▸ (add_lt_add_left (mul_lt_mul_of_pos_left hy₁ hn.2.2.1) 1)
+    have h4 : 16 / 3 * p.1.2 + 1 < 5 :=
+      hn.2.2.2.2.2.1 ▸ (add_lt_add_left (mul_lt_mul_of_pos_left hy₂ hn.2.2.1) 1)
+    exact ⟨⟨⟨h1, h2⟩, h3, h4⟩, ht⟩
   · rintro ⟨⟨_, hy₁, hy₂⟩, ht⟩
-    exact ⟨⟨mem_univ _, by linarith, by linarith⟩, ht⟩
+    have hn : (0 : ℝ) < 3 / 16 ∧ (3 / 16 : ℝ) * (-3 - 1) = -3 / 4 ∧
+        (3 / 16 : ℝ) * (5 - 1) = 3 / 4 := by
+      norm_num
+    have hscale : (3 / 16 : ℝ) * (16 / 3 * p.1.2) = p.1.2 := by ring
+    have h5 : (-3 / 4 : ℝ) < p.1.2 :=
+      hn.2.1 ▸ (hscale ▸ mul_lt_mul_of_pos_left (sub_lt_iff_lt_add.mpr hy₁) hn.1)
+    have h6 : p.1.2 < 3 / 4 :=
+      hn.2.2 ▸ (hscale ▸ mul_lt_mul_of_pos_left (lt_sub_iff_add_lt.mpr hy₂) hn.1)
+    exact ⟨⟨mem_univ _, h5, h6⟩, ht⟩
 
 private theorem side_chart_pair (a : ℝ) {q : halfTurnQuotient}
     (hq : q ∈ (halfTurnSlabChart a).source) :
@@ -121,8 +165,11 @@ theorem isPLHalfSpacePairAt_twistedStripSide (z : halfTurnQuotient) :
   let k := e₀.trans (placedSideCoordinate a).toOpenPartialHomeomorph
   have hk := trans_mem_atlas (halfTurnSlabChart_mem_maximalAtlas a)
     (placedSideCoordinate_mem_groupoid a)
+  have hpos : (0 : ℝ) < 1 / 4 := by norm_num
   have hz₀ : halfTurnProjection p ∈ e₀.source :=
-    (halfTurnSlabChart_side (a := a) (p := p) ⟨by dsimp [a]; linarith, by dsimp [a]; linarith⟩).1
+    (halfTurnSlabChart_side (a := a) (p := p)
+      ⟨by dsimp [a]; exact sub_lt_self p.1.1 hpos,
+        by dsimp [a]; exact lt_add_of_pos_right p.1.1 hpos⟩).1
   have hzk : halfTurnProjection p ∈ k.source := ⟨hz₀, mem_univ _⟩
   obtain ⟨e, ℓ, he, hℓ, hz, hW, hH⟩ := isPLHalfSpacePairAt_crossingProductSide
     (k (halfTurnProjection p))

@@ -66,15 +66,18 @@ theorem radial_pieces_cover : (⋃ a, allPieces radialSlims radialEdgeBundle
 theorem radial_pieces_interiors_disjoint : Pairwise fun a a' =>
     Disjoint (interior (allPieces radialSlims radialEdgeBundle radialCircleBundle a))
       (interior (allPieces radialSlims radialEdgeBundle radialCircleBundle a')) := by
+  have hn1 : (-1 : ℝ) < -(3 / 4) := by norm_num
+  have hn2 : -(3 / 4 : ℝ) < 0 := by norm_num
+  have hn3 : (-1 : ℝ) < -(1 / 2) := by norm_num
+  have hn4 : -(1 / 2 : ℝ) < 0 := by norm_num
   intro a b hne
   rcases radial_allPiece_cases a with ha | ha | ha | ha <;> subst a
   all_goals rcases radial_allPiece_cases b with hb | hb | hb | hb <;> subst b
   all_goals first | exact (hne rfl).elim | skip
   all_goals simp only [radial_piece_cusp, radial_piece_slim, radial_piece_edge,
     radial_piece_circle, radial_cusp_interior, radial_slim_interior,
-    height_interior_le (-(3 / 4 : ℝ)) (by norm_num) (by norm_num),
-    height_interior_band (-(3 / 4 : ℝ)) (-(1 / 2 : ℝ))
-      (by norm_num) (by norm_num) (by norm_num) (by norm_num)]
+    height_interior_le (-(3 / 4 : ℝ)) hn1 hn2,
+    height_interior_band (-(3 / 4 : ℝ)) (-(1 / 2 : ℝ)) hn1 hn2 hn3 hn4]
   all_goals rw [disjoint_left]
   all_goals intro p hp hq
   all_goals simp only [mem_ofPred_eq] at hp hq

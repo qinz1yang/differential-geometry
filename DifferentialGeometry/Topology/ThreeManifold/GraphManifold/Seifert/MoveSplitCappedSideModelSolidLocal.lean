@@ -41,8 +41,11 @@ variable {t : Bool} (S : E.SideCap h hlin K t)
 theorem symm_mem_V_of_level {q : ℂ × Circle} (h3 : ‖q.1‖ < 3)
     (h2 : sgnR t * E.sideLevel h t q = 2) : S.G.symm (torusPD q) ∈ S.V := by
   have hL : E.sideLevel h t q = 2 * sgnR t := by
-    have := sgnR_mul_self t
-    linear_combination sgnR t * h2 - E.sideLevel h t q * this
+    calc E.sideLevel h t q = (sgnR t * sgnR t) * E.sideLevel h t q := by
+          rw [sgnR_mul_self, one_mul]
+      _ = sgnR t * (sgnR t * E.sideLevel h t q) := by rw [mul_assoc]
+      _ = sgnR t * 2 := by rw [h2]
+      _ = 2 * sgnR t := by rw [mul_comm]
   have hlev3 : |E.sideLevel h t q| < 3 := by
     rw [hL, mul_comm, SplitCharts.abs_sgnR_mul]
     norm_num
@@ -55,8 +58,7 @@ theorem symm_mem_V_of_level {q : ℂ × Circle} (h3 : ‖q.1‖ < 3)
       have := Manifold.sphereDirection_pos_smul poleS2 p one_pos
       rwa [one_smul] at this
     · change 2 * sgnR t * ‖(p : E3)‖ = _
-      rw [hpn, hL]
-      ring
+      rw [hpn, hL, mul_one]
   have hpV : (p : E3) ∈ S.V := S.V_sphere p.2
   have hG : S.G (p : E3) = torusPD q := by
     rw [S.G_shell _ hpV, shellMap, hdir, hp, E.liftInv_liftMap h hlin hqd]
@@ -71,6 +73,7 @@ theorem norm_two_smul (x : E3) : ‖(2 : ℝ) • x‖ = 2 * ‖x‖ := by
 theorem isLocalDiffeomorphAt_fakeMap {q : ℂ × Circle} (h4 : ‖q.1‖ < 4)
     (h5 : ‖(2 : ℝ) • S.G.symm (torusPD q)‖ < 5 / 2) :
     IsLocalDiffeomorphAt (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3) ∞ S.fakeMap q := by
+  haveI : ContinuousSMul ℝ E3 := IsBoundedSMul.continuousSMul
   let L : E3 ≃L[ℝ] E3 :=
     (LinearEquiv.smulOfUnit (Units.mk0 (2 : ℝ) (by norm_num))).toContinuousLinearEquiv
   have a1 : IsLocalDiffeomorphAt (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3) ∞ torusPD q :=

@@ -47,12 +47,11 @@ theorem exists_normalSystem_of_component_loop {E : Type*}
     · rintro _ ⟨z, hz, rfl⟩
       exact (hOV.symm.subset (hfbd hz)).1
     · exact hOV.subset
-  obtain ⟨S, hsource, -, -, -, hbase, hproper, -, -⟩ :=
+  obtain ⟨S, hS⟩ :=
     exists_normalSystem_of_isPiecewiseAffineOn K hK hP hf hfmap (hfbd.mono_right hVB) hnbhd a δ hδ
-      (⊥ : Subgroup (FundamentalGroup
-        (connectedComponentComplex (boundaryComplex 3 K) c).space (δ 0)))
+      ⊥
       (fun hmeet => hδess ((conjugacyClassMeets_bot_iff_nullhomotopic δ _).mp hmeet))
-  exact ⟨S, hproper.trans (congrArg frontier hsource.symm), hbase⟩
+  exact ⟨S, (hS.2.2.2.2.2.1).trans (congrArg frontier hS.1.symm), hS.2.2.2.2.1⟩
 
 open Classical in
 theorem exists_normalSystem_of_essential_boundary_circle {E : Type*}
@@ -76,11 +75,11 @@ theorem exists_normalSystem_of_essential_boundary_circle {E : Type*}
     frontier_space_eq_boundaryComplex_space_of_finrank hdim' K hK
   have hJB : J ⊆ (boundaryComplex 3 K).space := hJb.trans hfr.subset
   have hx : (e 0 : E) ∈ (boundaryComplex 3 K).space := hJB (e 0).2
-  obtain ⟨c, hc⟩ : ∃ c : ConnectedComponents (boundaryComplex 3 K).space,
-      c = ConnectedComponents.mk ⟨(e 0 : E), hx⟩ := ⟨_, rfl⟩
+  let c : ConnectedComponents (boundaryComplex 3 K).space :=
+    ConnectedComponents.mk ⟨(e 0 : E), hx⟩
   have hxV : (e 0 : E) ∈ (connectedComponentComplex (boundaryComplex 3 K) c).space := by
-    rw [hc, connectedComponentComplex_space]
-    exact ⟨⟨_, hx⟩, rfl, rfl⟩
+    rw [connectedComponentComplex_space]
+    exact ⟨⟨(e 0 : E), hx⟩, rfl, rfl⟩
   have hJV : J ⊆ (connectedComponentComplex (boundaryComplex 3 K) c).space := by
     rw [connectedComponentComplex_space_eq_connectedComponentIn _ c hxV]
     exact hJ.isConnected_one.isPreconnected.subset_connectedComponentIn (e 0).2 hJB
@@ -94,15 +93,7 @@ theorem exists_normalSystem_of_essential_boundary_circle {E : Type*}
   refine exists_normalSystem_of_component_loop K hKfin hK c hsub
     ⟨fun θ => ⟨(e θ : E), hJV (e θ).2⟩,
       (continuous_subtype_val.comp e.continuous).subtype_mk _⟩ ?_ ?_
-  · have hcomp : (⟨Set.inclusion hsub, continuous_inclusion hsub⟩ :
-        C((connectedComponentComplex (boundaryComplex 3 K) c).space, K.space)).comp
-          ⟨fun θ => ⟨(e θ : E), hJV (e θ).2⟩,
-            (continuous_subtype_val.comp e.continuous).subtype_mk _⟩ =
-        (⟨Set.inclusion hJK, continuous_inclusion hJK⟩ : C(J, K.space)).comp
-          (e : C(loopCircle, J)) :=
-      ContinuousMap.ext fun _ => rfl
-    rw [hcomp]
-    exact hnull.comp_left _
+  · exact hnull.comp_left (e : C(loopCircle, J))
   · intro hg
     refine hess ?_
     have h2 := (hg.comp_right (⟨Set.inclusion hVfr, continuous_inclusion hVfr⟩ :
@@ -123,10 +114,10 @@ theorem exists_normalSystem_euclideanSpace_three :
       S.sourceComplex.space ∩ S.singularMap ⁻¹' S.boundaryComplex.space =
         frontier S.sourceComplex.space ∧
       S.basepoint = S.boundaryLoop 0 := by
-  obtain ⟨K, J, _Ddisk, _rpar, hKfin, hK, -, -, -, hJ, -, -, -, -, -, -, hJb, hJK, hess,
-    hnull, -⟩ := exists_embedded_solid_torus_meridian
-  exact exists_normalSystem_of_essential_boundary_circle finrank_euclideanSpace_fin K hKfin hK
-    hJ hJb hJK hnull hess
+  obtain ⟨K, J, _Ddisk, _rpar, hT⟩ := exists_embedded_solid_torus_meridian
+  obtain ⟨hJb, hJK, hess, hnull, -⟩ := hT.2.2.2.2.2.2.2.2.2.2.2.2
+  exact exists_normalSystem_of_essential_boundary_circle finrank_euclideanSpace_fin K hT.1 hT.2.1
+    hT.2.2.2.2.2.1 hJb hJK hnull hess
 
 theorem nonempty_normalSystem_euclideanSpace_three :
     Nonempty (NormalSystem (EuclideanSpace ℝ (Fin 3))) := by

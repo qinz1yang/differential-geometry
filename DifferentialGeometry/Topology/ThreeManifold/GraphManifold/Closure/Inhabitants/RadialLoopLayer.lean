@@ -10,18 +10,13 @@ namespace GC.GraphManifold.Assembly.FC39P0.X135Radial
 
 theorem radialPartitionedFace {f : Fin 4} (hf : radialFaces.faceKind f = .partitioned) :
     f = 3 := by
-  fin_cases f
-  · cases hf
-  · cases hf
-  · cases hf
-  · rfl
+  fin_cases f <;> (first | rfl | cases hf)
 
 theorem radialLoopFace_region : radialFaces.face (3 : Fin 4) ⊆ radialCircleRegion.region := by
   intro p hp
   have hh : height p = -(1 / 2 : ℝ) := hp
-  have hle : -(3 / 4 : ℝ) ≤ -(1 / 2 : ℝ) := by norm_num
-  exact Eq.mpr (congrArg (fun s => p ∈ s) radialCircleRegion_range)
-    ⟨hh.symm ▸ hle, le_of_eq hh⟩
+  rw [radialCircleRegion_range]
+  exact ⟨by rw [hh]; norm_num, le_of_eq hh⟩
 
 def radialLoopLayer : ArcLayer carrier radialEdgeLayer radialCircleRegion
     radialFaces radialHandleEnds radialRims where

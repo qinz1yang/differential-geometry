@@ -67,8 +67,7 @@ theorem triangle_sector_one {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.ve
   rw [σ.wallSide_one_eq_im_rotOne] at a
   rw [σ.wallSide_two_eq_rotOne] at b
   obtain ⟨c1, c2⟩ := arg_mem_Icc_of_sides σ.θ₁_pos σ.θ₁_le hne a (by linarith)
-  have := σ.θ₁_pos
-  exact ⟨hne, by linarith, by linarith⟩
+  exact ⟨hne, by linarith only [c1, σ.θ₁_pos], by linarith only [c2, σ.θ₁_pos]⟩
 
 theorem triangle_sector_two {z : ℂ} (hz : z ∈ σ.triangle) (h2 : z ≠ σ.vertexTwo) :
     σ.rotTwo z ≠ 0 ∧ -(σ.θ₂ / 2) < arg (σ.rotTwo z) ∧ arg (σ.rotTwo z) < 3 * σ.θ₂ / 2 := by
@@ -83,8 +82,7 @@ theorem triangle_sector_two {z : ℂ} (hz : z ∈ σ.triangle) (h2 : z ≠ σ.ve
   have b := hz 0
   rw [σ.wallSide_zero_eq_rotTwo] at b
   obtain ⟨c1, c2⟩ := arg_mem_Icc_of_sides σ.θ₂_pos σ.θ₂_le hne a (by linarith)
-  have := σ.θ₂_pos
-  exact ⟨hne, by linarith, by linarith⟩
+  exact ⟨hne, by linarith only [c1, σ.θ₂_pos], by linarith only [c2, σ.θ₂_pos]⟩
 
 theorem triangle_sector_three {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) :
     z ≠ 0 ∧ -(σ.θ₃ / 2) < arg z ∧ arg z < 3 * σ.θ₃ / 2 := by
@@ -92,8 +90,7 @@ theorem triangle_sector_three {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) 
   have b := hz 1
   rw [σ.wallSide_one_eq_rotThree] at b
   obtain ⟨c1, c2⟩ := arg_mem_Icc_of_sides σ.θ₃_pos σ.θ₃_le h0 a (by linarith)
-  have := σ.θ₃_pos
-  exact ⟨h0, by linarith, by linarith⟩
+  exact ⟨h0, by linarith only [c1, σ.θ₃_pos], by linarith only [c2, σ.θ₃_pos]⟩
 
 end Sectors
 
@@ -117,7 +114,11 @@ theorem flatMap_of_triangle {x : ModelCoordinates} (hz : planeOf x ∈ (𝒦).σ
     intro h
     change planeOf x ∈ flatBase (𝒦)
     simp only [flatBase, mem_union, mem_ofPred_eq]
-    tauto
+    rcases h with hm | hd | hd | hd
+    · exact Or.inl (Or.inl (Or.inl (Or.inl (Or.inl hm))))
+    · exact Or.inl (Or.inl (Or.inl (Or.inr hd)))
+    · exact Or.inl (Or.inr hd)
+    · exact Or.inr hd
   rcases hcov with ((hm | hd) | hd) | hd
   · exact ⟨flatMap_of_main C hc h3 h0 D hm, hdom (Or.inl hm)⟩
   · refine ⟨?_, hdom (Or.inr (Or.inl hd))⟩
@@ -141,7 +142,11 @@ theorem flatMap_of_conjTriangle {x : ModelCoordinates}
     intro h
     change planeOf x ∈ flatBase (𝒦)
     simp only [flatBase, mem_union, mem_ofPred_eq]
-    tauto
+    rcases h with hm | hd | hd | hd
+    · exact Or.inl (Or.inl (Or.inl (Or.inl (Or.inr hm))))
+    · exact Or.inl (Or.inl (Or.inr hd))
+    · exact Or.inl (Or.inr hd)
+    · exact Or.inr hd
   have hconj : ∀ {S : Set ℂ}, (∀ w ∈ S, conj w ∈ S) → conj (planeOf x) ∈ S → planeOf x ∈ S :=
     fun hS h => by simpa using hS _ h
   rcases hcov with ((hm | hd) | hd) | hd
@@ -188,7 +193,7 @@ theorem surjective_flatMap (q : W.pieceInterior ⊤) :
       rw [hpx, hfz, hx, ofPlane_apply_two, mul_div_cancel_left₀ _ hℓ, hs, inv_mul_cancel_right]
     · push Not at him
       have hc7 : conj y.1 ∈ basePlusSeven := ⟨by rw [Complex.norm_conj]; exact hy7,
-        by rw [conj_im]; linarith⟩
+        by rw [conj_im]; linarith only [him]⟩
       obtain ⟨z, ⟨hzT, hz0⟩, hfz⟩ := (bijOn_f' (𝒦).D).surjOn hc7
       have hz1 : z ≠ (𝒦).σ.vertexOne := by
         rintro rfl

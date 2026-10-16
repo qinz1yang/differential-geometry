@@ -20,9 +20,6 @@ namespace GC.GraphManifold.Assembly
 def standardTorusSeam : TorusSeam (NoCuts.carrier sphereTwoTimesCircleLift) where
   collar := productCarrierSeam
   source_eq := productCarrierSeam_source
-  target_interior := by
-    change productCarrierSeam.target ⊆ (𝓡 3).interior _
-    rw [ModelWithCorners.interior_eq_univ]
-    exact subset_univ _
+  target_interior := fun _ _ => BoundarylessManifold.isInteriorPoint
 
 end GC.GraphManifold.Assembly

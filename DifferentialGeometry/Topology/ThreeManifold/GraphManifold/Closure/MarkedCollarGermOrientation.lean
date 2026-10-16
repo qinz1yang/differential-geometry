@@ -33,17 +33,16 @@ private theorem germScale_derivative {ρ : ℝ} (hρ : 0 < ρ)
   change HasMFDerivAt (𝓡∂ 1) 𝓘(ℝ)
     (fun s : EuclideanHalfSpace 1 => ρ * s.val 0) x (ρ • A.toContinuousLinearMap) at h
   rw [he] at h
-  have hc := mfderiv_comp_apply x
-    (hasMFDerivAt_halfSpaceOneCoordinate (halfSpaceScale hρ x)).mdifferentiableAt
+  have hAx := hasMFDerivAt_halfSpaceOneCoordinate (halfSpaceScale hρ x)
+  have hc := mfderiv_comp_apply x hAx.mdifferentiableAt
     ((halfSpaceScale hρ).contMDiff.mdifferentiableAt (by decide)) v
   have hv := congrArg (fun L => L v) h.mfderiv
-  change A (mfderiv (𝓡∂ 1) (𝓡∂ 1) (halfSpaceScale hρ) x v) = A (ρ • v)
   have hc' : mfderiv (𝓡∂ 1) 𝓘(ℝ)
       ((fun s : EuclideanHalfSpace 1 => s.val 0) ∘ halfSpaceScale hρ) x v =
       A (mfderiv (𝓡∂ 1) (𝓡∂ 1) (halfSpaceScale hρ) x v) := by
     exact hc.trans (congrArg
       (fun L => L (mfderiv (𝓡∂ 1) (𝓡∂ 1) (halfSpaceScale hρ) x v))
-      (hasMFDerivAt_halfSpaceOneCoordinate (halfSpaceScale hρ x)).mfderiv)
+      hAx.mfderiv)
   exact hc'.symm.trans (hv.trans (A.map_smul ρ v).symm)
 
 private theorem germShrink_positive {ρ : ℝ} (hρ : 0 < ρ) (t : Torus)
@@ -64,7 +63,6 @@ private theorem germShrink_positive {ρ : ℝ} (hρ : 0 < ρ) (t : Torus)
       (Prod.map id (halfSpaceScale hρ)) (t, halfZero) v = _
     rw [mfderiv_prodMap mdifferentiableAt_id
       ((halfSpaceScale hρ).contMDiff.mdifferentiableAt (by decide)), mfderiv_id]
-    change (v.1, mfderiv (𝓡∂ 1) (𝓡∂ 1) (halfSpaceScale hρ) halfZero v.2) = _
     change (v.1, mfderiv (𝓡∂ 1) (𝓡∂ 1) (halfSpaceScale hρ) halfZero v.2) =
       (v.1, ρ • v.2)
     exact Prod.ext rfl (germScale_derivative hρ halfZero v.2)
@@ -109,9 +107,6 @@ private theorem germRight_transfer (C : CompactCarrier.{u})
     have hc := mfderiv_comp_apply (t, halfZero)
       (R.mdifferentiableAt (by decide) (by rw [hfix]; exact hR.symm ▸ zero_mem_halfCollarSource t))
       ((halfShrink (IX := torusModel) hρ).contMDiff.mdifferentiableAt (by decide)) v
-    change mfderiv halfCollarModel C.model r (t, halfZero) v =
-      mfderiv halfCollarModel C.model
-        (R ∘ halfShrink (IX := torusModel) hρ) (t, halfZero) v at hd
     have hc' : mfderiv halfCollarModel C.model
         (R ∘ halfShrink (IX := torusModel) hρ) (t, halfZero) v = B' (N v) := by
       exact hc.trans (congrArg (fun D => D (N v))

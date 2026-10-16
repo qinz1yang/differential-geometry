@@ -24,7 +24,7 @@ def negativeSeamToSphere (q : radialNegativeSeam) : radialSphereInterior :=
   ⟨cliffordSeamMap q.val, by
     change cliffordHeight (cliffordSeamMap q.val) < 0
     rw [cliffordHeight_cliffordSeamMap,
-      seamClamp_of_mem q.property.1.le (q.property.2.trans_le (by norm_num)).le]
+      seamClamp_of_mem q.property.1.le (q.property.2.trans_le zero_le_one).le]
     exact q.property.2⟩
 
 theorem negativeSeamToSphere_smooth :
@@ -33,7 +33,7 @@ theorem negativeSeamToSphere_smooth :
     radialSphereInterior negativeSeamToSphere).mp
   intro q
   have hq : q.val ∈ cliffordSeam.{0}.source :=
-    ⟨q.property.1, q.property.2.trans (by norm_num)⟩
+    ⟨q.property.1, q.property.2.trans zero_lt_one⟩
   exact (cliffordSeam.{0}.contMDiffOn_toFun.contMDiffAt
     (cliffordSeam.{0}.open_source.mem_nhds hq)).comp q contMDiff_subtype_val.contMDiffAt
 
@@ -48,13 +48,13 @@ theorem height_negativeSeam (q : radialNegativeSeam) :
     height (negativeSeamToCarrier q) = q.val.2 := by
   change cliffordHeight (cliffordSeamMap q.val) = q.val.2
   rw [cliffordHeight_cliffordSeamMap,
-    seamClamp_of_mem q.property.1.le (q.property.2.trans_le (by norm_num)).le]
+    seamClamp_of_mem q.property.1.le (q.property.2.trans_le zero_le_one).le]
 
 theorem edgeLongitude_negativeSeam (q : radialNegativeSeam) :
     edgeLongitude (negativeSeamToCarrier q) = q.val.1.2 := by
   change unitOf (sphereSecond (cliffordSeamMap q.val)) = q.val.1.2
   rw [sphereSecond_cliffordSeamMap]
-  exact unitOf_smul (seamSecond_pos (q.property.2.trans (by norm_num))) _
+  exact unitOf_smul (seamSecond_pos (q.property.2.trans zero_lt_one)) _
 
 def edgeCircleHeight (p : carrier.Carrier) : Circle × ℝ := (edgeLongitude p, height p)
 
@@ -74,10 +74,10 @@ theorem negativeSeamPair_onto (q : radialNegativeSeam) :
       (fun y : Torus × ℝ => y.1.2) q.val :=
     mdifferentiableAt_snd.comp q.val mdifferentiableAt_fst
   have hc : mfderiv signedCollarModel (𝓡 1) (fun y : Torus × ℝ => y.1.2) q.val =
-      (mfderiv ((𝓡 1).prod (𝓡 1)) (𝓡 1) (fun t : Torus => t.2) q.val.1).comp
-        (mfderiv signedCollarModel ((𝓡 1).prod (𝓡 1))
-          (fun y : Torus × ℝ => y.1) q.val) :=
-    mfderiv_comp q.val mdifferentiableAt_snd mdifferentiableAt_fst
+      (mfderiv ((𝓡 1).prod (𝓡 1)) (𝓡 1) Prod.snd q.val.1).comp
+        (mfderiv signedCollarModel ((𝓡 1).prod (𝓡 1)) Prod.fst q.val) :=
+    mfderiv_comp (x := q.val) (f := Prod.fst) (g := Prod.snd)
+      (hf := mdifferentiableAt_fst) (hg := mdifferentiableAt_snd)
   have hd := mfderiv_prodMk h₁ (mdifferentiableAt_snd
     (I := ((𝓡 1).prod (𝓡 1))) (I' := 𝓘(ℝ, ℝ)) (x := q.val))
   intro v
@@ -88,8 +88,7 @@ theorem negativeSeamPair_onto (q : radialNegativeSeam) :
       (fun y : Torus × ℝ => y.1.2) q.val ((0, v.1), v.2) = v.1
     rw [hc, mfderiv_snd, mfderiv_fst]
     rfl
-  · change mfderiv signedCollarModel 𝓘(ℝ, ℝ)
-      (fun y : Torus × ℝ => y.2) q.val ((0, v.1), v.2) = v.2
+  · change mfderiv signedCollarModel 𝓘(ℝ, ℝ) Prod.snd q.val ((0, v.1), v.2) = v.2
     rw [mfderiv_snd]
     rfl
 
@@ -173,6 +172,8 @@ def radialEdgeBundle : EdgeBundle carrier where
   fibre_disk := edgeBundle_fibre_disk
   cbase := univ
   cbase_compact := isCompact_univ
-  cbase_domain := by simp
+  cbase_domain := by
+    intro c hc
+    simp at hc
 
 end GC.GraphManifold.Assembly.FC39P0.X135Radial

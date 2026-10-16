@@ -21,13 +21,15 @@ private def arcSmoothRadius (t : Set.Icc (0 : ℝ) 1) : ℝ :=
 private theorem arcSmoothRadius_pos (t : Set.Icc (0 : ℝ) 1) : 0 < arcSmoothRadius t := by
   apply Real.sqrt_pos.mpr
   have ht := loopBallArcHeight_bounds t
-  nlinarith [mul_nonneg (sub_nonneg.mpr ht.1) (sub_nonneg.mpr ht.2)]
+  have hsq : loopBallArcHeight t ^ 2 ≤ (3 / 5 : ℝ) ^ 2 := by
+    have habs : |loopBallArcHeight t| ≤ 3 / 5 := abs_le.mpr ⟨by linarith only [ht.1], ht.2⟩
+    calc loopBallArcHeight t ^ 2 = |loopBallArcHeight t| ^ 2 := (sq_abs _).symm
+      _ ≤ (3 / 5 : ℝ) ^ 2 := pow_le_pow_left₀ (abs_nonneg _) habs 2
+  linarith only [hsq]
 
 private theorem arcSmoothRadius_smooth : ContMDiff (𝓡∂ 1) 𝓘(ℝ, ℝ) ∞ arcSmoothRadius := by
   intro t
-  have hp : 0 < 1 - loopBallArcHeight t ^ 2 := by
-    have ht := loopBallArcHeight_bounds t
-    nlinarith [mul_nonneg (sub_nonneg.mpr ht.1) (sub_nonneg.mpr ht.2)]
+  have hp : 0 < 1 - loopBallArcHeight t ^ 2 := Real.sqrt_pos.mp (arcSmoothRadius_pos t)
   exact (Real.contDiffAt_sqrt hp.ne').contMDiffAt.comp t
     (contMDiff_const.sub (loopBallArcHeight_smooth.pow 2)).contMDiffAt
 
@@ -52,8 +54,8 @@ private theorem arcSlabSource (t : Set.Icc (0 : ℝ) 1) :
   constructor
   · rw [norm_smul, Real.norm_of_nonneg (loopBallArcImageRadius_pos t).le, planeOfCircle,
       LinearIsometryEquiv.norm_map, Circle.norm_coe, mul_one]
-    linarith [loopBallArcImageRadius_le t]
-  · constructor <;> linarith [ht.1, ht.2]
+    exact lt_of_le_of_lt (loopBallArcImageRadius_le t) (by norm_num)
+  · constructor <;> linarith only [ht.1, ht.2]
 
 private theorem arcModel_smooth : ContMDiff (𝓡∂ 1) 𝓘(ℝ, ModelSpace) ∞
     (fun t : Set.Icc (0 : ℝ) 1 =>
@@ -91,7 +93,9 @@ theorem loopBallArcBase_arg (t : Set.Icc (0 : ℝ) 1) :
   have hn : ‖loopBallArcImageRadius t • planeOfCircle 1‖ ^ 2 ≤ 2 := by
     rw [norm_smul, Real.norm_of_nonneg (loopBallArcImageRadius_pos t).le, planeOfCircle,
       LinearIsometryEquiv.norm_map, Circle.norm_coe, mul_one]
-    nlinarith [loopBallArcImageRadius_pos t, loopBallArcImageRadius_le t]
+    have h1 : loopBallArcImageRadius t ^ 2 ≤ 1 :=
+      pow_le_one₀ (loopBallArcImageRadius_pos t).le (loopBallArcImageRadius_le t)
+    linarith only [h1]
   change Complex.arg (modelPlaneComplex
     (loopCircleProjection ⟨loopBallAnnulus (1, t), loopBallAnnulus_domain 1 t⟩).val) = _
   rw [loopCircleProjection_val, modelPlaneComplex.apply_symm_apply]
@@ -123,9 +127,10 @@ theorem loopBallArcBase_injective : Function.Injective loopBallArcBase := by
   have hh := congrArg (fun z : loopCircleBase => Complex.arg (modelPlaneComplex z.val)) he
   rw [loopBallArcBase_arg, loopBallArcBase_arg] at hh
   have hk := modelAngleScale_pos (by norm_num : 0 < 1)
-  have hheight : loopBallArcHeight t = loopBallArcHeight s := by nlinarith
+  have hheight : loopBallArcHeight t = loopBallArcHeight s :=
+    mul_left_cancel₀ (neg_ne_zero.mpr hk.ne') hh
   apply Subtype.ext
   unfold loopBallArcHeight at hheight
-  linarith
+  linarith only [hheight]
 
 end GC.GraphManifold.Assembly

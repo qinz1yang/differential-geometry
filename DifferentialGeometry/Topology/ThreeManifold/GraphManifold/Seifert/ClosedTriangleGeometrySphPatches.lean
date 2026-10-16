@@ -104,7 +104,8 @@ theorem continuousAt_refl (i : Fin 3) {z : ℂ} (hz : z ∈ K.σ.reflChart i) :
 theorem continuousAt_psiS (v : ℂ) {z : ℂ} (h : 0 < (1 + conj v * z).re) :
     ContinuousAt (psiS v) z := by
   have hs : 1 + conj v * z ∈ slitPlane := mem_slitPlane_iff.mpr (Or.inl h)
-  have hc : ContinuousAt (fun y => 1 + conj v * y) z := by fun_prop
+  have hc : ContinuousAt (fun y => 1 + conj v * y) z :=
+    continuousAt_const.add (continuousAt_const.mul continuousAt_id)
   have h2 : ContinuousAt (fun y => arg (1 + conj v * y)) z :=
     ContinuousAt.comp (g := arg) (f := fun y => 1 + conj v * y) (continuousAt_arg hs) hc
   change ContinuousAt (fun y => -arg (1 + conj v * y)) z
@@ -126,13 +127,17 @@ theorem ev_wedge {g g' : ℂ → ℂ} {z : ℂ} {r a : ℝ} (ha : a ≤ Real.pi)
     exact Or.inr hy
 
 theorem half_le_pi {θ : ℝ} (h0 : 0 < θ) (h : θ ≤ Real.pi / 2) : θ / 2 ≤ Real.pi := by
-  linarith [Real.pi_pos]
+  linarith only [h, h0, Real.pi_pos]
 
 theorem continuousAt_reOne {z : ℂ} :
-    ContinuousAt (fun y => (1 + conj K.σ.vertexOne * y).re) z := by fun_prop
+    ContinuousAt (fun y => (1 + conj K.σ.vertexOne * y).re) z :=
+  continuous_re.continuousAt.comp
+    (continuousAt_const.add (continuousAt_const.mul continuousAt_id))
 
 theorem continuousAt_reTwo {z : ℂ} :
-    ContinuousAt (fun y => (1 + conj K.σ.vertexTwo * y).re) z := by fun_prop
+    ContinuousAt (fun y => (1 + conj K.σ.vertexTwo * y).re) z :=
+  continuous_re.continuousAt.comp
+    (continuousAt_const.add (continuousAt_const.mul continuousAt_id))
 
 theorem continuousAt_wall (i : Fin 3) {z : ℂ} : ContinuousAt (K.σ.wallSide i) z :=
   (K.σ.continuous_wallSide i).continuousAt
@@ -142,14 +147,18 @@ theorem ev_goodZero {z : ℂ} (hU : z ∈ K.D.U) (hz : goodZero K z) :
   obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩ := hz
   have hf : ContinuousAt (fun y => (K.D.f y).re) z :=
     continuous_re.continuousAt.comp (continuousAt_f K hU)
-  have hi : ContinuousAt (fun y : ℂ => |y.im|) z := by fun_prop
+  have hi : ContinuousAt (fun y : ℂ => |y.im|) z := Complex.continuous_im.abs.continuousAt
   have hr := continuousAt_rotTwo K (ne_of_re_pos h4)
-  filter_upwards [ev_lt (continuousAt_wall K 1) h1, ev_lt (continuousAt_wall K 2) h2,
-    ev_lt (continuousAt_reOne K) h3, ev_lt (continuousAt_reTwo K) h4, ev_gt hf h5, ev_gt hi h6,
-    ev_wedge (half_le_pi K.σ.θ₂_pos K.σ.θ₂_le) hr (continuousAt_const.mul hr) h7,
-    ev_wedge (half_le_pi K.σ.θ₃_pos K.σ.θ₃_le) continuousAt_id continuousAt_id h8]
-    with y e1 e2 e3 e4 e5 e6 e7 e8
-  exact ⟨e1, e2, e3, e4, e5, e6, e7, e8⟩
+  exact (ev_lt (continuousAt_wall K 1) h1).and
+    ((ev_lt (continuousAt_wall K 2) h2).and
+      ((ev_lt (continuousAt_reOne K) h3).and
+        ((ev_lt (continuousAt_reTwo K) h4).and
+          ((ev_gt hf h5).and
+            ((ev_gt hi h6).and
+              ((ev_wedge (half_le_pi K.σ.θ₂_pos K.σ.θ₂_le) hr
+                  (continuousAt_const.mul hr) h7).and
+                (ev_wedge (half_le_pi K.σ.θ₃_pos K.σ.θ₃_le) continuousAt_id
+                  continuousAt_id h8)))))))
 
 theorem ev_goodOne {z : ℂ} (hU : z ∈ K.D.U) (hz : goodOne K z) :
     ∀ᶠ y in 𝓝 z, goodOne K y := by
@@ -157,13 +166,14 @@ theorem ev_goodOne {z : ℂ} (hU : z ∈ K.D.U) (hz : goodOne K z) :
   have hf : ContinuousAt (fun y => (K.D.f y).re) z :=
     continuous_re.continuousAt.comp (continuousAt_f K hU)
   have hr := continuousAt_rotOne K (ne_of_re_pos h3)
-  filter_upwards [ev_lt (continuousAt_wall K 0) h1, ev_lt (continuousAt_wall K 2) h2,
-    ev_lt (continuousAt_reOne K) h3, ev_lt (continuousAt_reTwo K) h4, ev_lt hf h5,
-    ev_wedge (half_le_pi K.σ.θ₁_pos K.σ.θ₁_le) hr hr h6,
-    ev_wedge (half_le_pi K.σ.θ₃_pos K.σ.θ₃_le) continuousAt_id
-      (continuousAt_const.mul continuousAt_id) h7]
-    with y e1 e2 e3 e4 e5 e6 e7
-  exact ⟨e1, e2, e3, e4, e5, e6, e7⟩
+  exact (ev_lt (continuousAt_wall K 0) h1).and
+    ((ev_lt (continuousAt_wall K 2) h2).and
+      ((ev_lt (continuousAt_reOne K) h3).and
+        ((ev_lt (continuousAt_reTwo K) h4).and
+          ((ev_lt hf h5).and
+            ((ev_wedge (half_le_pi K.σ.θ₁_pos K.σ.θ₁_le) hr hr h6).and
+              (ev_wedge (half_le_pi K.σ.θ₃_pos K.σ.θ₃_le) continuousAt_id
+                (continuousAt_const.mul continuousAt_id) h7))))))
 
 theorem ev_goodTwo {z : ℂ} (hU : z ∈ K.D.U) (hz : goodTwo K z) :
     ∀ᶠ y in 𝓝 z, goodTwo K y := by
@@ -174,12 +184,16 @@ theorem ev_goodTwo {z : ℂ} (hU : z ∈ K.D.U) (hz : goodTwo K z) :
     Complex.continuous_normSq.continuousAt.comp (continuousAt_f K hU)
   have hr1 := continuousAt_rotOne K (ne_of_re_pos h3)
   have hr2 := continuousAt_rotTwo K (ne_of_re_pos h4)
-  filter_upwards [ev_lt (continuousAt_wall K 0) h1, ev_lt (continuousAt_wall K 1) h2,
-    ev_lt (continuousAt_reOne K) h3, ev_lt (continuousAt_reTwo K) h4, ev_lt hf h5, ev_gt hf h6,
-    ev_gt hn h7, ev_wedge (half_le_pi K.σ.θ₁_pos K.σ.θ₁_le) hr1 (continuousAt_const.mul hr1) h8,
-    ev_wedge (half_le_pi K.σ.θ₂_pos K.σ.θ₂_le) hr2 hr2 h9]
-    with y e1 e2 e3 e4 e5 e6 e7 e8 e9
-  exact ⟨e1, e2, e3, e4, e5, e6, e7, e8, e9⟩
+  exact (ev_lt (continuousAt_wall K 0) h1).and
+    ((ev_lt (continuousAt_wall K 1) h2).and
+      ((ev_lt (continuousAt_reOne K) h3).and
+        ((ev_lt (continuousAt_reTwo K) h4).and
+          ((ev_lt hf h5).and
+            ((ev_gt hf h6).and
+              ((ev_gt hn h7).and
+                ((ev_wedge (half_le_pi K.σ.θ₁_pos K.σ.θ₁_le) hr1
+                    (continuousAt_const.mul hr1) h8).and
+                  (ev_wedge (half_le_pi K.σ.θ₂_pos K.σ.θ₂_le) hr2 hr2 h9))))))))
 
 theorem refl_zero_mem_V {z : ℂ} (hV : z ∈ K.D.V 0) : conj z ∈ K.D.V 0 := by
   have := K.D.refl_mapsTo_V 0 hV
@@ -342,7 +356,7 @@ theorem re_pos_of_triangle {z : ℂ} (hz : z ∈ K.σ.triangle) :
   have a := CompactShape.conj_vertexOne_mul_re_nonneg_sph K.hσ hz
   have b := CompactShape.vertexTwo_mul_re_nonneg_sph K.hσ hz
   rw [add_re, add_re, one_re]
-  constructor <;> linarith
+  exact ⟨add_pos_of_pos_of_nonneg zero_lt_one a, add_pos_of_pos_of_nonneg zero_lt_one b⟩
 
 theorem main_re_pos : ∀ z ∈ mainSet K,
     0 < (1 + conj K.σ.vertexOne * z).re ∧ 0 < (1 + conj K.σ.vertexTwo * z).re := by
@@ -372,17 +386,17 @@ theorem main_conj : ∀ z ∈ mainSet K, conj z ∈ mainSet K → z ∈ patchZer
   · have := (patchZero_spec K (conj z) h').2.2
     rwa [conj_conj] at this
   · rw [conj_im] at h'
-    linarith
+    exact absurd h' (not_lt.mpr (neg_nonpos.mpr h.le))
 
 theorem main_mirror : ∀ z ∈ mainSet K, conj z ∉ discOneR K (radOne K) := by
   intro z hz h1
   have hi := im_gt_of_mem_discOne K h1
   rw [conj_im] at hi
-  have := sphMu_pos K
+  have hm := sphMu_pos K
   rcases im_pos_or_patchZero K z hz with h | h
-  · have := (abs_lt.mp h.2.1.2.2.2.2.2.1).1
-    linarith
-  · linarith
+  · have hb := (abs_lt.mp h.2.1.2.2.2.2.2.1).1
+    linarith only [hb, hi, hm]
+  · linarith only [h, hi, hm]
 
 end Main
 

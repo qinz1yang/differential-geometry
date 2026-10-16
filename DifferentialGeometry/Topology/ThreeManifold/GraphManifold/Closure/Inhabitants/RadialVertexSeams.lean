@@ -53,18 +53,18 @@ def radialSeams : SeamLayer carrier radialVertices radialCircleRegion where
   torusSide_neg c t s hlo hhi := by
     change radialSharedCollar (t, s) ∈ range slimToCarrier
     rw [slimToCarrier_range]
-    have hs : (t, s) ∈ signedCollarSource := ⟨hlo, by linarith⟩
+    have hs : (t, s) ∈ signedCollarSource := ⟨hlo, by linarith only [hhi]⟩
     have hh := radialSharedCollar_height (t, s) hs
     change -(1 / 2 : ℝ) ≤ height (radialSharedCollar (t, s)) ∧
       height (radialSharedCollar (t, s)) ≤ -(1 / 4 : ℝ)
-    constructor <;> linarith
+    constructor <;> linarith only [hlo, hhi, hh]
   torusSide_pos c t s hlo hhi := by
     change radialSharedCollar (t, s) ∈ range cuspToCarrier
     rw [cuspToCarrier_range]
-    have hs : (t, s) ∈ signedCollarSource := ⟨by linarith, hhi⟩
+    have hs : (t, s) ∈ signedCollarSource := ⟨by linarith only [hlo], hhi⟩
     have hh := radialSharedCollar_height (t, s) hs
     change -(1 / 4 : ℝ) ≤ height (radialSharedCollar (t, s))
-    linarith
+    linarith only [hlo, hh]
   torusSeam_disjoint c d hn := (hn (Subsingleton.elim c d)).elim
   sphereSeamCount := 0
   sphereSeam c := Fin.elim0 c

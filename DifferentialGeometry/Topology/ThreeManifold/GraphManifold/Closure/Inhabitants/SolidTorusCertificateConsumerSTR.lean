@@ -31,10 +31,11 @@ theorem certificate_nonvacuous_STR :
         qOfBase_STR (rimBase_STR e₀.1).1 = qPlus_STR ∧
         qOfBase_STR (rimBase_STR e₁.1).1 = qMinus_STR ∧
         Disjoint (rows_STR.edge.rim e₀.1) (rows_STR.edge.rim e₁.1) := by
-  refine ⟨strongCertificate_STR, ?_, ?_⟩
-  · obtain ⟨p, hp, -⟩ := region_nonempty_STR
-    exact ⟨p, hp⟩
-  · obtain ⟨e₀, e₁, h1, h2, h3, h4, -, h6, -⟩ := corner_incidences_STR
-    exact ⟨e₀, e₁, h1, h2, h3, h4, h6⟩
+  exact
+    ⟨strongCertificate_STR,
+      Exists.imp (fun _ hp => hp.1) region_nonempty_STR,
+      Exists.imp (fun _ h =>
+        Exists.imp (fun _ hb => ⟨hb.1, hb.2.1, hb.2.2.1, hb.2.2.2.1, hb.2.2.2.2.2.1⟩) h)
+        corner_incidences_STR⟩
 
 end GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR

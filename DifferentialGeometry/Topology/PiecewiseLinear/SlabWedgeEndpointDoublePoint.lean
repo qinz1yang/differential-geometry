@@ -24,9 +24,11 @@ theorem image_bufferedSlabWedgeTaggedMap_positive (c ρ : ℝ) (A : Set (ℝ × 
   · rintro ⟨⟨b, p⟩, ⟨hb, hp⟩, rfl⟩
     have hb' : b = true := by simpa only [mem_singleton_iff] using hb
     subst b
-    exact ⟨p, hp, by simp [bufferedSlabWedgeTaggedMap]⟩
+    exact ⟨p, hp, by
+      simp only [bufferedSlabWedgeTaggedMap, ↓reduceIte]⟩
   · rintro ⟨p, hp, rfl⟩
-    exact ⟨(true, p), ⟨by simp, hp⟩, by simp [bufferedSlabWedgeTaggedMap]⟩
+    exact ⟨(true, p), ⟨by simp, hp⟩, by
+      simp only [bufferedSlabWedgeTaggedMap, ↓reduceIte]⟩
 
 theorem image_bufferedSlabWedgeTaggedMap_negative (c ρ : ℝ) (B : Set (ℝ × ℝ × ℝ)) :
     bufferedSlabWedgeTaggedMap c ρ '' negativeWedgeTaggedSource B =
@@ -36,9 +38,11 @@ theorem image_bufferedSlabWedgeTaggedMap_negative (c ρ : ℝ) (B : Set (ℝ × 
   · rintro ⟨⟨b, p⟩, ⟨hb, hp⟩, rfl⟩
     have hb' : b = false := by simpa only [mem_singleton_iff] using hb
     subst b
-    exact ⟨p, hp, by simp [bufferedSlabWedgeTaggedMap]⟩
+    exact ⟨p, hp, by
+      simp only [bufferedSlabWedgeTaggedMap, Bool.false_eq_true, ↓reduceIte]⟩
   · rintro ⟨p, hp, rfl⟩
-    exact ⟨(false, p), ⟨by simp, hp⟩, by simp [bufferedSlabWedgeTaggedMap]⟩
+    exact ⟨(false, p), ⟨by simp, hp⟩, by
+      simp only [bufferedSlabWedgeTaggedMap, Bool.false_eq_true, ↓reduceIte]⟩
 
 theorem injOn_bufferedSlabWedgeTaggedMap_positive (c ρ : ℝ)
     (A : Set (ℝ × ℝ × ℝ)) :
@@ -51,7 +55,8 @@ theorem injOn_bufferedSlabWedgeTaggedMap_positive (c ρ : ℝ)
   apply Prod.ext
   · rfl
   · apply (positiveBufferedWedgePushHomeomorph c ρ).injective
-    simpa [bufferedSlabWedgeTaggedMap] using heq
+    simpa only [bufferedSlabWedgeTaggedMap, Bool.true_eq, Bool.false_eq_true, ↓reduceIte,
+      positiveBufferedWedgePushHomeomorph_apply] using heq
 
 theorem injOn_bufferedSlabWedgeTaggedMap_negative (c ρ : ℝ)
     (B : Set (ℝ × ℝ × ℝ)) :
@@ -64,7 +69,8 @@ theorem injOn_bufferedSlabWedgeTaggedMap_negative (c ρ : ℝ)
   apply Prod.ext
   · rfl
   · apply (negativeBufferedWedgePushHomeomorph c ρ).injective
-    simpa [bufferedSlabWedgeTaggedMap] using heq
+    simpa only [bufferedSlabWedgeTaggedMap, Bool.true_eq, Bool.false_eq_true, ↓reduceIte,
+      negativeBufferedWedgePushHomeomorph_apply] using heq
 
 theorem doublePointSet_bufferedSlabWedgeTaggedMap (c ρ : ℝ)
     (A B : Set (ℝ × ℝ × ℝ)) :

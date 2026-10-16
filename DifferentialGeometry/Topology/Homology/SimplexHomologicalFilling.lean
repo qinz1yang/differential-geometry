@@ -24,8 +24,9 @@ private theorem exists_integralSingularSimplex_three_of_compatible_faces_of_boun
     ∃ σ : integralSingularSimplex 3 X,
       ∀ i : Fin 4, (TopCat.toSSet.obj (TopCat.of X)).δ i σ = f i := by
   let F : Fin 4 → C(coordinateSet ℝ (Fin 3), X) :=
-    fun i => (integralSingularSimplexEquiv 2 X (f i)).comp
-      ⟨(coordinateEquiv ℝ _).symm, (coordinateHomeomorph ℝ _).symm.continuous⟩
+    fun i => ⟨fun p => integralSingularSimplexEquiv 2 X (f i) ((coordinateEquiv ℝ _).symm p),
+      (integralSingularSimplexEquiv 2 X (f i)).continuous.comp
+        (coordinateHomeomorph ℝ _).symm.continuous⟩
   have hF : ∀ (i : Fin 4) (j : Fin 3) (p : coordinateSet ℝ (Fin 2)),
       F i (coordinateMap j.succAbove p) =
         F (i.succAbove j) (coordinateMap (j.predAbove i).succAbove p) := by
@@ -36,14 +37,8 @@ private theorem exists_integralSingularSimplex_three_of_compatible_faces_of_boun
       (TopCat.of X).toSSetObjEquiv _
         ((TopCat.toSSet.obj (TopCat.of X)).δ (j.predAbove i) (f (i.succAbove j))) p at he
     rw [TopCat.toSSetObjEquiv_δ_apply, TopCat.toSSetObjEquiv_δ_apply] at he
-    change integralSingularSimplexEquiv 2 X (f i)
-        ((coordinateEquiv ℝ _).symm (coordinateMap j.succAbove (coordinateEquiv ℝ _ p))) =
-      integralSingularSimplexEquiv 2 X (f (i.succAbove j))
-        ((coordinateEquiv ℝ _).symm
-          (coordinateMap (j.predAbove i).succAbove (coordinateEquiv ℝ _ p)))
-    rw [← coordinateEquiv_map, Equiv.symm_apply_apply,
-      ← coordinateEquiv_map, Equiv.symm_apply_apply]
-    exact he
+    simpa only [F, ContinuousMap.coe_mk, ← coordinateEquiv_map, Equiv.symm_apply_apply,
+      integralSingularSimplexEquiv] using he
   have hF_comp (i : Fin 4) :
       (F i).comp ⟨coordinateEquiv ℝ _, (coordinateHomeomorph ℝ _).continuous⟩ =
         integralSingularSimplexEquiv 2 X (f i) := by
@@ -92,10 +87,7 @@ private theorem exists_integralSingularSimplex_three_of_compatible_faces_of_boun
   have hface := (hH ⟨coordinateMap i.succAbove (coordinateEquiv ℝ _ p),
     ⟨i, Simplex.map_succAbove_apply_pivot i _⟩⟩).trans
       (Simplex.boundaryDesc_face F hF i (coordinateEquiv ℝ _ p))
-  change H (coordinateMap i.succAbove (coordinateEquiv ℝ _ p)) =
-    integralSingularSimplexEquiv 2 X (f i)
-      ((coordinateEquiv ℝ _).symm (coordinateEquiv ℝ _ p)) at hface
-  rwa [Equiv.symm_apply_apply] at hface
+  simpa only [F, ContinuousMap.coe_mk, Equiv.symm_apply_apply] using hface
 
 theorem exists_integralSingularSimplex_three_iff_boundary_of_compatible_faces
     (f : Fin 4 → integralSingularSimplex 2 X)
@@ -123,24 +115,30 @@ theorem exists_integralSingularConeTetrahedron_iff_integralSingularCycleClass_eq
         integralSingularConeFaces x σ i) ↔
     integralSingularCycleClass 1 X
       (integralSingularTwoCycleProjection x (integralSimplexChain 2 σ)) = 0 := by
-  rw [exists_integralSingularSimplex_three_iff_boundary_of_compatible_faces
-    (integralSingularConeFaces x σ) (integralSingularConeFaces_compatible x σ),
-    integralSingularCycleClass_eq_zero_iff]
-  have heq : (integralSingularTwoCycleProjection x (integralSimplexChain 2 σ)).val =
-      ∑ i : Fin 4, (-1 : ℤ) ^ i.val • integralSimplexChain 2
-        (integralSingularConeFaces x σ i) := by
-    rw [integralSingularTwoCycleProjection_val, integralSimplexChain_boundary_two,
-      map_add, map_sub, integralSingularConeOne_simplex, integralSingularConeOne_simplex,
-      integralSingularConeOne_simplex, Fin.sum_univ_four]
+  have hsum : ∀ {M : Type u} [AddCommGroup M] (c : Fin 4 → M),
+      (∑ i : Fin 4, (-1 : ℤ) ^ i.val • c i) = c 0 - c 1 + c 2 - c 3 := by
+    intro M _ c
+    rw [Fin.sum_univ_four]
     norm_num
+    abel
+  have hproj : (integralSingularTwoCycleProjection x (integralSimplexChain 2 σ)).val =
+      integralSimplexChain 2 (integralSingularConeFaces x σ 0) -
+        integralSimplexChain 2 (integralSingularConeFaces x σ 1) +
+        integralSimplexChain 2 (integralSingularConeFaces x σ 2) -
+        integralSimplexChain 2 (integralSingularConeFaces x σ 3) := by
+    rw [integralSingularTwoCycleProjection_val, integralSimplexChain_boundary_two, map_add,
+      map_sub, integralSingularConeOne_simplex, integralSingularConeOne_simplex,
+      integralSingularConeOne_simplex]
     dsimp [integralSingularConeFaces, Fin.cons]
     abel
+  refine (exists_integralSingularSimplex_three_iff_boundary_of_compatible_faces
+    (integralSingularConeFaces x σ) (integralSingularConeFaces_compatible x σ)).trans ?_
+  rw [hsum, integralSingularCycleClass_eq_zero_iff 1 X
+    (integralSingularTwoCycleProjection x (integralSimplexChain 2 σ))]
   constructor
   · rintro ⟨b, hb⟩
-    refine ⟨b, Subtype.ext ?_⟩
-    exact hb.trans heq.symm
+    exact ⟨b, Subtype.ext (hb.trans hproj.symm)⟩
   · rintro ⟨b, hb⟩
-    refine ⟨b, ?_⟩
-    exact (congrArg Subtype.val hb).trans heq
+    exact ⟨b, (congrArg Subtype.val hb).trans hproj⟩
 
 end DifferentialGeometry.Topology

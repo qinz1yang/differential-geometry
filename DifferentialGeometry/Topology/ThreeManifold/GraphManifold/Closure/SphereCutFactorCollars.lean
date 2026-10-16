@@ -44,7 +44,7 @@ theorem sphereCutPuncturedFactorHalf_map (i : Fin 2) (p : sphereHalfCollarSource
     sphereCutPuncturedFactorMap c hs hd A hconnected hopen hdisjoint hcover hgerm B i
       (sphereCutPuncturedFactorHalf c hs hd A hconnected hopen hdisjoint hcover hgerm B i p) =
       c 0 (sphereCutHalfSigned (sphereCutBoundarySide i) p.val) := by
-  unfold sphereCutPuncturedFactorMap sphereCutPuncturedFactorHalf
+  unfold sphereCutPuncturedFactorMap sphereCutPuncturedFactorHalf sphereCutPieceFactorMap
   rw [Homeomorph.symm_apply_apply]
   exact sphereCutFullCollar_fold c hs hd 0 (sphereCutBoundarySide i) p.val p.property
 
@@ -52,15 +52,14 @@ private theorem factor_positive_half_mem (p : ClosureSphere.{u} × ℝ)
     (hp : p ∈ sphereSignedCollarSource) (h : 0 ≤ p.2) :
     (p.1, halfSpaceOneLift p.2) ∈ sphereHalfCollarSource := by
   change max p.2 0 < 1
-  rw [max_eq_left h]
-  exact hp.2.2
+  exact max_lt hp.2.2 (lt_of_le_of_lt h hp.2.2)
 
 private theorem factor_negative_half_mem (p : ClosureSphere.{u} × ℝ)
     (hp : p ∈ sphereSignedCollarSource) (h : p.2 < 0) :
     (p.1, halfSpaceOneLift (-p.2)) ∈ sphereHalfCollarSource := by
   change max (-p.2) 0 < 1
-  rw [max_eq_left (by linarith : 0 ≤ -p.2)]
-  linarith [hp.2.1]
+  rw [max_eq_left (neg_nonneg.mpr (le_of_lt h))]
+  linarith only [hp.2.1]
 
 def sphereCutPuncturedFactorCollar (p : ClosureSphere.{u} × ℝ) : W.Carrier := by
   classical
@@ -85,14 +84,12 @@ theorem sphereCutPuncturedFactorCollar_eq (p : ClosureSphere.{u} × ℝ) :
     apply Prod.ext
     · rfl
     · change -max (-p.2) 0 = p.2
-      rw [max_eq_left (by linarith : 0 ≤ -p.2)]
-      exact neg_neg p.2
+      rw [max_eq_left (neg_nonneg.mpr (le_of_lt h)), neg_neg]
   · rw [sphereCutPuncturedFactorHalf_map]
     congr 1
     apply Prod.ext
     · rfl
-    · change max p.2 0 = p.2
-      exact max_eq_left (le_of_not_gt h)
+    · exact max_eq_left (le_of_not_gt h)
   · rfl
 
 theorem sphereCutPuncturedFactorCollar_local (p : ClosureSphere.{u} × ℝ)
@@ -103,6 +100,6 @@ theorem sphereCutPuncturedFactorCollar_local (p : ClosureSphere.{u} × ℝ)
       c 0 := funext (sphereCutPuncturedFactorCollar_eq c hs hd A hconnected hopen hdisjoint
         hcover hgerm B)
   rw [he]
-  exact (c 0).isLocalDiffeomorphAt sphereSignedCollarModel W.model ∞ ((hs 0).symm ▸ hp)
+  exact (c 0).isLocalDiffeomorphAt _ _ _ ((hs 0).symm ▸ hp)
 
 end GC.GraphManifold

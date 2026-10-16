@@ -20,7 +20,7 @@ private theorem ballSupport_source :
   intro x hx
   rw [mem_closedBall_zero_iff] at hx
   rw [mem_ball_zero_iff]
-  linarith
+  exact lt_of_le_of_lt hx (by norm_num)
 
 def loopBallSupport : Set SphereCarrier.{0} :=
   loopActualBallChart '' closedBall (0 : EuclideanSpace ℝ (Fin 3)) (19 / 16)
@@ -47,10 +47,8 @@ theorem loopBallInverse_outside {z : loopCircleBase}
     (hz : z ∉ loopBallBaseSupport) (ht : loopCircleSection z ∈ loopActualBallChart.target) :
     19 / 16 < ‖loopActualBallChart.symm (loopCircleSection z)‖ := by
   by_contra hn
-  apply hz
-  refine ⟨loopActualBallChart.symm (loopCircleSection z), ?_, ?_⟩
-  · rw [mem_closedBall_zero_iff]
-    exact le_of_not_gt hn
-  · exact loopActualBallChart.right_inv ht
+  exact hz ⟨loopActualBallChart.symm (loopCircleSection z),
+    (by rw [mem_closedBall_zero_iff]; exact le_of_not_gt hn),
+    loopActualBallChart.right_inv ht⟩
 
 end GC.GraphManifold.Assembly

@@ -39,36 +39,30 @@ theorem pieceBoundaryTori_incompressible_of_incident_protected
     (σ.toTorus.pieceBoundaryTori i).incompressible := by
   intro m x
   apply GC.Topology.injective_inner_of_composite _ (σ.toTorus.pieceToCarrier i) x
-  let s := (Fintype.equivFin (σ.toTorus.OwnedSide i)).symm m
-  obtain ⟨f, hf, hfeq⟩ : ∃ f : C(Torus, (NoCuts.carrier Q).Carrier),
-      (∀ t, Function.Injective (FundamentalGroup.map f t)) ∧ ∀ t,
-        σ.toTorus.cutMap (σ.toTorus.sideCollar s.val (t, halfZero)) = f t := by
-    rcases hs : s.val with j | j | j
-    · have hj : σ.toTorus.leftPiece j = i := by
-        have ho := s.property
-        rw [hs] at ho
-        exact ho
-      refine ⟨σ.toTorus.seamTorus j, hInc ⟨j, hl j hj⟩, ?_⟩
+  have key : ∀ s : σ.toTorus.OwnedSide i,
+      ∃ f : C(Torus, (NoCuts.carrier Q).Carrier),
+        (∀ t, Function.Injective (FundamentalGroup.map f t)) ∧ ∀ t,
+          σ.toTorus.cutMap (σ.toTorus.sideCollar s.val (t, halfZero)) = f t := by
+    intro s
+    rcases s with ⟨s, hs⟩
+    rcases s with j | j | j
+    · refine ⟨σ.toTorus.seamTorus j, hInc ⟨j, hl j hs⟩, ?_⟩
       intro t
       change σ.toTorus.cutMap (σ.toTorus.pairing.leftCollar j (t, halfZero)) = _
       rw [σ.toTorus.pairing.left_zero]
       exact (σ.toTorus.seamTorus_eq_cutMap j t).symm
-    · have hj : σ.toTorus.rightPiece j = i := by
-        have ho := s.property
-        rw [hs] at ho
-        exact ho
-      let ψ := (σ.toTorus.pairing.matching j).symm.toHomeomorph
+    · let ψ := (σ.toTorus.pairing.matching j).symm.toHomeomorph
       refine ⟨(σ.toTorus.seamTorus j).comp (ψ : C(Torus, Torus)),
-        (forall_injective_comp_homeomorph_iff _ ψ).mpr (hInc ⟨j, hr j hj⟩), ?_⟩
+        (forall_injective_comp_homeomorph_iff _ ψ).mpr (hInc ⟨j, hr j hs⟩), ?_⟩
       intro t
-      change σ.toTorus.cutMap (σ.toTorus.pairing.rightCollar j (t, halfZero)) = _
-      rw [σ.toTorus.pairing.right_zero]
-      change σ.toTorus.cutMap (σ.toTorus.pairing.rightParam j t) =
+      change σ.toTorus.cutMap (σ.toTorus.pairing.rightCollar j (t, halfZero)) =
         σ.toTorus.seamTorus j ((σ.toTorus.pairing.matching j).symm t)
+      rw [σ.toTorus.pairing.right_zero]
       simpa only [Diffeomorph.apply_symm_apply] using
         (σ.toTorus.seamTorus_eq_cutMap_right j
           ((σ.toTorus.pairing.matching j).symm t)).symm
     · exact (Fin.cast σ.toTorus.externalCount_eq_zero j).elim0
+  obtain ⟨f, hf, hfeq⟩ := key ((Fintype.equivFin (σ.toTorus.OwnedSide i)).symm m)
   have heq : (σ.toTorus.pieceToCarrier i).comp
       ((σ.toTorus.pieceBoundaryTori i).boundaryMap m) = f := by
     ext t

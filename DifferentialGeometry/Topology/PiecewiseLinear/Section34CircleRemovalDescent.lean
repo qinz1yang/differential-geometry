@@ -281,58 +281,34 @@ theorem exists_section34RemovalGood_upperBound (K : Section34VertexIndex 𝒦 �
     fun e i hi => ?_, fun e i hi j hj hij => ?_, fun e => ?_, fun e d hed => ?_,
     fun w w' hww' => ?_⟩, fun e he => ite_eq_left he, fun e he => ite_eq_right he, fun w => ?_,
     fun w => ?_⟩, fun a ha => ⟨fun e he => mem_iUnion₂.mpr ⟨a, ha, he⟩, fun w hw => ?_⟩⟩
-  · obtain ⟨a, ha, hL, -⟩ := hagree {w} ∅
-    obtain ⟨p, -⟩ := (hgood a ha).1
-    rw [← hL w (by simp)]
+  · obtain ⟨p, -⟩ := (hgood (A w) (hA w)).1
     exact p w
-  · obtain ⟨a, ha, hL, -⟩ := hagree {w} ∅
-    obtain ⟨-, p, -⟩ := (hgood a ha).1
-    rw [← hL w (by simp)]
+  · obtain ⟨-, p, -⟩ := (hgood (A w) (hA w)).1
     exact p w
-  · obtain ⟨a, ha, hL, -⟩ := hagree {(ends e).1, (ends e).2} ∅
-    obtain ⟨-, -, p, -⟩ := (hgood a ha).1
-    rw [← hL (ends e).1 (by simp), ← hL (ends e).2 (by simp)]
-    exact p e
-  · obtain ⟨a, ha, hL, -⟩ := hagree {(ends e).1} ∅
-    obtain ⟨-, -, -, p, -⟩ := (hgood a ha).1
-    rw [← hL (ends e).1 (by simp)]
-    exact p e
-  · obtain ⟨a, ha, hL, -⟩ := hagree {(ends e).1, (ends e).2} ∅
-    obtain ⟨-, -, -, -, -, -, p, -⟩ := (hgood a ha).1
-    rw [← hL (ends e).1 (by simp), ← hL (ends e).2 (by simp)]
-    exact p e
-  · obtain ⟨a, ha, hL, -⟩ := hagree {(ends e).1, (ends e).2} ∅
-    obtain ⟨-, -, -, -, -, -, -, p, -⟩ := (hgood a ha).1
-    rw [← hL (ends e).1 (by simp), ← hL (ends e).2 (by simp)]
-    exact p e
-  · obtain ⟨a, ha, hL, -⟩ := hagree {(ends e).2} ∅
-    obtain ⟨-, -, -, -, -, -, -, -, p, -⟩ := (hgood a ha).1
-    rw [← hL (ends e).2 (by simp)]
-    exact p e
-  · obtain ⟨a, ha, hL, -⟩ := hagree {w} ∅
-    obtain ⟨-, -, -, -, -, -, -, -, -, -, p, -⟩ := (hgood a ha).1
-    rw [← hL w (by simp)]
+  · obtain ⟨-, -, p, -⟩ := (hgood (B e) (hBc e)).1
+    exact (hBG e).1 ▸ ((hBG e).2 ▸ p e)
+  · obtain ⟨-, -, -, p, -⟩ := (hgood (B e) (hBc e)).1
+    exact (hBG e).1 ▸ p e
+  · obtain ⟨-, -, -, -, -, -, p, -⟩ := (hgood (B e) (hBc e)).1
+    exact (hBG e).1 ▸ ((hBG e).2 ▸ p e)
+  · obtain ⟨-, -, -, -, -, -, -, p, -⟩ := (hgood (B e) (hBc e)).1
+    exact (hBG e).1 ▸ ((hBG e).2 ▸ p e)
+  · obtain ⟨-, -, -, -, -, -, -, -, p, -⟩ := (hgood (B e) (hBc e)).1
+    exact (hBG e).2 ▸ p e
+  · obtain ⟨-, -, -, -, -, -, -, -, -, -, p, -⟩ := (hgood (A w) (hA w)).1
     exact p w
-  · obtain ⟨a, ha, hL, -⟩ := hagree {w} ∅
-    obtain ⟨-, -, -, -, -, -, -, -, -, -, -, p, -⟩ := (hgood a ha).1
-    rw [← hL w (by simp)]
+  · obtain ⟨-, -, -, -, -, -, -, -, -, -, -, p, -⟩ := (hgood (A w) (hA w)).1
     exact p w e
-  · obtain ⟨a, ha, hL, -⟩ := hagree {w} ∅
-    obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, p, -⟩ := (hgood a ha).1
-    rw [← hL w (by simp)]
+  · obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, p, -⟩ := (hgood (A w) (hA w)).1
     exact p e w hw₁ hw₂
   · obtain ⟨a, ha, hL, -⟩ := hagree {w, w'} ∅
     obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, p, -⟩ := (hgood a ha).1
     rw [← hL w (by simp), ← hL w' (by simp)]
     exact p w w' hww'
-  · obtain ⟨a, ha, hL, -⟩ := hagree {(ends e).1, (ends e).2} ∅
-    obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, p, -⟩ := (hgood a ha).1
-    rw [← hL (ends e).1 (by simp), ← hL (ends e).2 (by simp)]
-    exact p e
-  · obtain ⟨a, ha, hL, -⟩ := hagree {(ends e).1, (ends e).2} ∅
-    obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, p, -⟩ := (hgood a ha).1
-    rw [← hL (ends e).1 (by simp), ← hL (ends e).2 (by simp)]
-    exact p e
+  · obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, p, -⟩ := (hgood (B e) (hBc e)).1
+    exact (hBG e).1 ▸ ((hBG e).2 ▸ p e)
+  · obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, p, -⟩ := (hgood (B e) (hBc e)).1
+    exact (hBG e).1 ▸ ((hBG e).2 ▸ p e)
   · obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, p, -⟩ := (hgood (B e) (hBc e)).1
     rw [← (hBG e).1, ← (hBG e).2, ← hBcnt e]
     exact p e
@@ -344,18 +320,16 @@ theorem exists_section34RemovalGood_upperBound (K : Section34VertexIndex 𝒦 �
       (hgood (B e) (hBc e)).1
     rw [← hBcnt e] at hi hj
     exact p e i hi j hj hij
-  · obtain ⟨a, ha, hL, -⟩ := hagree {(ends e).1, (ends e).2} ∅
-    obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, p, -⟩ := (hgood a ha).1
-    rw [← hL (ends e).1 (by simp), ← hL (ends e).2 (by simp)]
-    exact p e
+  · obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, p, -⟩ :=
+      (hgood (B e) (hBc e)).1
+    exact (hBG e).1 ▸ ((hBG e).2 ▸ p e)
   · obtain ⟨a, ha, hL, -⟩ := hagree {(ends e).1, (ends e).2, (ends d).1, (ends d).2} ∅
     obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, p, -⟩ := (hgood a ha).1
     rw [← hL (ends e).1 (by simp), ← hL (ends e).2 (by simp), ← hL (ends d).1 (by simp),
       ← hL (ends d).2 (by simp)]
     exact p e d hed
-  · obtain ⟨a, ha, hL, -⟩ := hagree {w'} ∅
-    obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, p⟩ := (hgood a ha).1
-    rw [← hL w' (by simp)]
+  · obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, p⟩ :=
+      (hgood (A w') (hA w')).1
     exact p w w' hww'
   · exact (hgood (A w) (hA w)).2.2.2.1 w
   · exact (hgood (A w) (hA w)).2.2.2.2 w

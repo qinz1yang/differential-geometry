@@ -125,14 +125,23 @@ theorem foldRel_vertex_fibre (σ : ModelCoordinates → ModelCoordinates) (v : �
     have := Int.mul_ediv_add_emod (n * a) p
     linarith only [this]
   obtain ⟨hrel, hv, h2k⟩ := hit r.toNat
-  have hcast : ((r.toNat : ℕ) : ℝ) = (r : ℝ) := by exact_mod_cast Int.toNat_of_nonneg hr0
+  have hcast : ((r.toNat : ℕ) : ℝ) = (r : ℝ) := by
+    have h := congrArg (fun z : ℤ => (z : ℝ)) (Int.toNat_of_nonneg hr0)
+    push_cast at h
+    exact h
   have hy'eq : y' = σ^[r.toNat] y + GC.Geometry.fibreShift ((n * b - Q * q : ℤ) * (𝒦).ℓ) := by
     apply eq_shift_of C hc h3 hχ D (by rw [hv, hy'])
     rw [h2k, hcast, h2]
     have hℓ := (𝒦).ℓ_ne
     have hp0 : (p : ℝ) ≠ 0 := by exact_mod_cast hp.ne'
-    have hb' : (p : ℝ) * b - a * q = 1 := by exact_mod_cast hb
-    have hdiv' : (n : ℝ) * a = p * Q + r := by exact_mod_cast hdiv
+    have hb' : (p : ℝ) * b - a * q = 1 := by
+      have h := congrArg (fun z : ℤ => (z : ℝ)) hb
+      push_cast at h
+      exact h
+    have hdiv' : (n : ℝ) * a = p * Q + r := by
+      have h := congrArg (fun z : ℤ => (z : ℝ)) hdiv
+      push_cast at h
+      exact h
     have key : (n : ℝ) = -(r : ℝ) * q + p * (n * b - Q * q) := by
       linear_combination (-(n : ℝ)) * hb' - (q : ℝ) * hdiv'
     have e1 : (y 2 - (r : ℝ) * ((𝒦).ℓ * q / p)) / (𝒦).ℓ = y 2 / (𝒦).ℓ - (r : ℝ) * q / p := by
@@ -570,13 +579,17 @@ theorem foldRel_TC {x x' : ModelCoordinates} (hT : planeOf x ∈ (𝒦).σ.trian
   have a1 := ((𝒦).D.bijOn_f.mapsTo ⟨hT, h0'⟩).2
   have a2 := ((𝒦).D.bijOn_f.mapsTo ⟨hT', h0''⟩).2
   have him : ((𝒦).D.f z).im = 0 := by
-    have := congrArg Complex.im hf
-    rw [conj_im] at this
-    linarith only [this, a1, a2]
+    have h1 : ((𝒦).D.f z).im = -((𝒦).D.f w).im := by
+      have := congrArg Complex.im hf
+      rwa [conj_im] at this
+    exact le_antisymm (h1.trans_le (neg_nonpos.mpr a2)) a1
   have himw : ((𝒦).D.f w).im = 0 := by
-    have := congrArg Complex.im hf
-    rw [conj_im] at this
-    linarith only [this, a1, a2]
+    have h1 : ((𝒦).D.f w).im = -((𝒦).D.f z).im := by
+      have h2 : ((𝒦).D.f z).im = -((𝒦).D.f w).im := by
+        have := congrArg Complex.im hf
+        rwa [conj_im] at this
+      rw [h2, neg_neg]
+    exact le_antisymm (h1.trans_le (neg_nonpos.mpr a1)) a2
   have hzw : z = w := (𝒦).D.eq_of_f_eq ⟨hT, h0'⟩ ⟨hT', h0''⟩
     (hf.trans (Complex.conj_eq_iff_im.mpr himw))
   have hx'z : conj (planeOf x') = z := hzw.symm
@@ -637,9 +650,11 @@ theorem foldRel_of_reduced {x x' : ModelCoordinates} (hx : x ∈ sphReducedSet (
     have h₁ := h
     rw [hF, hF'] at h₁
     have h00 : ‖((0 : ℂ), w).1‖ < 1 + C.ε := by
-      change ‖(0 : ℂ)‖ < _; rw [norm_zero]; linarith only [C.ε_pos]
+      change ‖(0 : ℂ)‖ < _; rw [norm_zero]
+      first | positivity | linarith only [C.ε_pos]
     have h00' : ‖((0 : ℂ), w').1‖ < 1 + C.ε := by
-      change ‖(0 : ℂ)‖ < _; rw [norm_zero]; linarith only [C.ε_pos]
+      change ‖(0 : ℂ)‖ < _; rw [norm_zero]
+      first | positivity | linarith only [C.ε_pos]
     have hjj := (C.closedHoleEquiv hc h3).injective
       ((C.tubeMap_eq_iff_of_core h00 h00').1 h₁).1
     subst hjj

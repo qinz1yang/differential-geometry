@@ -26,14 +26,15 @@ theorem exists_twoPiece_solidCapPlug :
         ∀ t : Fin 2, Y.capChart t 0 ∈ (Y.piece t : Set Y.cut.Q.Carrier) ∩ Y.cut.Q.interior := by
   obtain ⟨P, Y, hraw, hkind, hconn⟩ := exists_fibreSolidCapPlug.{u}
   have hcard := Fintype.card_congr (Equiv.ofBijective Y.port Y.port_bijective)
-  have htwo : Y.cut.B.torusCount = 2 := by simpa only [Fintype.card_fin] using hcard.symm
+  have htwo : Y.cut.B.torusCount = 2 :=
+    (Fintype.card_fin Y.cut.B.torusCount).symm.trans (hcard.symm.trans (Fintype.card_fin 2))
   refine ⟨P, Y, hraw, hkind, hconn, htwo, ?_, ?_⟩
   · intro t
     obtain ⟨x⟩ := Y.piece_nonempty t
     exact ⟨x.val, x.property⟩
   · intro t
     have hz : (0 : EuclideanSpace ℝ (Fin 3)) ∈ (Y.capChart t).source :=
-      Y.capChart_source t (by simp)
+      Y.capChart_source t (by rw [Metric.mem_closedBall, dist_self]; exact zero_le_two)
     have ht := (Y.capChart t).map_source hz
     exact ⟨Y.capChart_piece t ht, Y.capChart_interior t ht⟩
 

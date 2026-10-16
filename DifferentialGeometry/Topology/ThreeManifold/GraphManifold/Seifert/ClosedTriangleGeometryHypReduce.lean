@@ -46,9 +46,9 @@ theorem wallSide_one_nonneg_of {z : ℂ} (hz : ‖z‖ < 1) (h : 0 ≤ (σ.rotOn
   have e := HypFold.rotOne_im_mul_normSq hσ hz
   have hp := HypFold.normSq_pos_of_ne (HypFold.one_sub_conj_vertexOne_mul_ne_zero hσ hz)
   have ht := one_sub_sideTan_sq_pos (HypFold.sideOneThree_pos hσ) (HypFold.sideOneThree_lt_one hσ)
-  by_contra hn
-  rw [not_le] at hn
-  nlinarith [mul_neg_of_pos_of_neg ht hn]
+  have h1 : 0 ≤ (σ.rotOne z).im * normSq (1 - conj σ.vertexOne * z) := mul_nonneg h hp.le
+  rw [e] at h1
+  exact (mul_nonneg_iff_of_pos_left ht).mp h1
 
 theorem wallSide_two_nonneg_of_rotTwo {z : ℂ} (_hz : ‖z‖ < 1) (h : 0 ≤ (σ.rotTwo z).im) :
     0 ≤ σ.wallSide 2 z := by
@@ -60,27 +60,27 @@ theorem wallSide_zero_nonneg_of_rotTwo {z : ℂ} (hz : ‖z‖ < 1)
   have e := HypFold.rotTwo_rot_im_mul_normSq hσ z
   have hp := HypFold.normSq_pos_of_ne (HypFold.one_sub_vertexTwo_mul_ne_zero hσ hz)
   have ht := one_sub_sideTan_sq_pos (HypFold.sideTwoThree_pos hσ) (HypFold.sideTwoThree_lt_one hσ)
-  by_contra hn
-  rw [not_le] at hn
-  nlinarith [mul_neg_of_pos_of_neg ht hn]
+  have h1 : (exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z).im * normSq (1 - σ.vertexTwo * z) ≤ 0 :=
+    mul_nonpos_of_nonpos_of_nonneg h hp.le
+  rw [e] at h1
+  exact (mul_nonneg_iff_of_pos_left ht).mp (neg_nonpos.mp h1)
 
 theorem wallSide_two_nonneg_of_rotOne {z : ℂ} (hz : ‖z‖ < 1)
     (h : (exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).im ≤ 0) : 0 ≤ σ.wallSide 2 z := by
   have e := HypFold.rotOne_rot_im_mul_normSq hσ hz
-  have hs0 := HypFold.sideOneTwo_pos hσ
-  have hs1 := HypFold.sideOneTwo_lt_one hσ
-  have ht := one_sub_sideTan_sq_pos hs0 hs1
+  have ht := one_sub_sideTan_sq_pos (HypFold.sideOneTwo_pos hσ) (HypFold.sideOneTwo_lt_one hσ)
   apply wallSide_two_nonneg_of_rotTwo hσ hz
-  by_contra hn
-  rw [not_le] at hn
-  have hN := normSq_nonneg (1 - (HypFold.sideOneTwo σ : ℂ) * σ.rotTwo z)
-  nlinarith [mul_neg_of_pos_of_neg ht hn]
+  have h1 : (exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).im *
+      normSq (1 - (HypFold.sideOneTwo σ : ℂ) * σ.rotTwo z) ≤ 0 :=
+    mul_nonpos_of_nonpos_of_nonneg h (normSq_nonneg _)
+  rw [e] at h1
+  exact (mul_nonneg_iff_of_pos_left ht).mp (neg_nonpos.mp h1)
 
 omit hσ in
 theorem wallSide_one_nonneg_of_three {z : ℂ} (h : (exp (-((σ.θ₃ : ℂ) * I)) * z).im ≤ 0) :
     0 ≤ σ.wallSide 1 z := by
-  have := HypFold.wallSide_one_eq_neg_im (σ := σ) z
-  linarith
+  rw [HypFold.wallSide_one_eq_neg_im (σ := σ) z]
+  exact neg_nonneg.mpr h
 
 theorem mem_plane_of_norm {z : ℂ} (hz : ‖z‖ < 1) : z ∈ σ.plane := by
   rw [CompactShape.plane_hyp hσ, mem_ball_zero_iff]; exact hz
@@ -97,9 +97,9 @@ theorem mem_triangle_of_discOne {z : ℂ} (hd : z ∈ discOne D) (h0 : 0 ≤ arg
   have hρ := rhoZero_pos (σ := σ)
   refine ⟨mem_plane_of_norm hσ hd.1, fun i => ?_⟩
   fin_cases i
-  · have := wallSide_zero_of_mem_discOne hσ hd
-    change 0 ≤ σ.wallSide 0 z
-    linarith
+  · change 0 ≤ σ.wallSide 0 z
+    have h3 : (0 : ℝ) ≤ 3 * rhoZero σ := mul_nonneg (by norm_num) hρ.le
+    exact le_trans h3 (le_of_lt (wallSide_zero_of_mem_discOne hσ hd))
   · exact wallSide_one_nonneg_of hσ hd.1 (arg_nonneg_iff.mp h0)
   · exact wallSide_two_nonneg_of_rotOne hσ hd.1
       (im_rot_nonpos_of_arg_le σ.θ₁_pos σ.θ₁_le h0 h1)
@@ -111,9 +111,9 @@ theorem mem_triangle_of_discTwo {z : ℂ} (hd : z ∈ discTwo D) (h0 : 0 ≤ arg
   fin_cases i
   · exact wallSide_zero_nonneg_of_rotTwo hσ hd.1
       (im_rot_nonpos_of_arg_le σ.θ₂_pos σ.θ₂_le h0 h1)
-  · have := wallSide_one_of_mem_discTwo hσ hd
-    change 0 ≤ σ.wallSide 1 z
-    linarith
+  · change 0 ≤ σ.wallSide 1 z
+    have h3 : (0 : ℝ) ≤ 3 * rhoZero σ := mul_nonneg (by norm_num) hρ.le
+    exact le_trans h3 (le_of_lt (wallSide_one_of_mem_discTwo hσ hd))
   · exact wallSide_two_nonneg_of_rotTwo hσ hd.1 (arg_nonneg_iff.mp h0)
 
 theorem mem_triangle_of_discThree {z : ℂ} (hd : z ∈ discThree D) (h0 : 0 ≤ arg z)
@@ -123,16 +123,16 @@ theorem mem_triangle_of_discThree {z : ℂ} (hd : z ∈ discThree D) (h0 : 0 ≤
   fin_cases i
   · exact arg_nonneg_iff.mp h0
   · exact wallSide_one_nonneg_of_three (im_rot_nonpos_of_arg_le σ.θ₃_pos σ.θ₃_le h0 h1)
-  · have := wallSide_two_of_mem_discThree hσ hd
-    change 0 ≤ σ.wallSide 2 z
-    linarith
+  · change 0 ≤ σ.wallSide 2 z
+    have h3 : (0 : ℝ) ≤ 3 * rhoZero σ := mul_nonneg (by norm_num) hρ.le
+    exact le_trans h3 (le_of_lt (wallSide_two_of_mem_discThree hσ hd))
 
 theorem refl_one_mem_triangle {z : ℂ} (hd : z ∈ discOne D) (h0 : -σ.θ₁ ≤ arg (σ.rotOne z))
     (h1 : arg (σ.rotOne z) < 0) : σ.refl 1 z ∈ σ.triangle := by
   have ha := arg_conj_of_neg h1
   apply mem_triangle_of_discOne hσ (refl_one_mem_discOne hσ hd)
-  · rw [HypFold.rotOne_refl_one hσ, ha]; linarith
-  · rw [HypFold.rotOne_refl_one hσ, ha]; linarith
+  · rw [HypFold.rotOne_refl_one hσ, ha]; linarith only [h1]
+  · rw [HypFold.rotOne_refl_one hσ, ha]; linarith only [h0]
 
 theorem conj_mem_triangle_of_discTwo {z : ℂ} (hd : z ∈ discTwo D)
     (h0 : σ.θ₂ < arg (σ.rotTwo z)) (h1 : arg (σ.rotTwo z) < 2 * σ.θ₂) :
@@ -140,7 +140,7 @@ theorem conj_mem_triangle_of_discTwo {z : ℂ} (hd : z ∈ discTwo D)
   have hθ := σ.θ₂_pos
   have hθ' := σ.θ₂_le
   have hw : σ.rotTwo z ≠ 0 := by
-    intro h; rw [h, arg_zero] at h0; linarith
+    intro h; rw [h, arg_zero] at h0; exact (not_lt.mpr hθ.le) h0
   have hcw : conj (σ.rotTwo z) ≠ 0 := (map_ne_zero _).2 hw
   have hneg : arg (conj (σ.rotTwo z)) = -arg (σ.rotTwo z) := by
     rw [arg_conj, ite_eq_right_iff.mpr (fun h' => absurd h' (by linarith))]
@@ -155,15 +155,15 @@ theorem conj_mem_triangle_of_discTwo {z : ℂ} (hd : z ∈ discTwo D)
     rw [hr, arg_exp_mul' hcw (by rw [hneg]; linarith) (by rw [hneg]; linarith), hneg]
     ring
   apply mem_triangle_of_discTwo hσ (conj_mem_discTwo hσ hd)
-  · rw [harg]; linarith
-  · rw [harg]; linarith
+  · rw [harg]; linarith only [h1]
+  · rw [harg]; linarith only [h0]
 
 theorem conj_mem_triangle_of_discThree {z : ℂ} (hd : z ∈ discThree D)
     (h0 : -σ.θ₃ ≤ arg z) (h1 : arg z < 0) : conj z ∈ σ.triangle := by
   have ha := arg_conj_of_neg h1
   apply mem_triangle_of_discThree hσ (conj_mem_discThree hd)
-  · rw [ha]; linarith
-  · rw [ha]; linarith
+  · rw [ha]; linarith only [h1]
+  · rw [ha]; linarith only [h0]
 
 omit hσ in
 theorem zero_mem_discThree : (0 : ℂ) ∈ discThree D := by
@@ -236,6 +236,9 @@ theorem iterate_screwOne {x : ModelCoordinates} (hd : hb x ∈ discOne K.D) (k :
       hb (K.screwOne^[k] x) ∈ discOne K.D ∧
       K.σ.rotOne (hb (K.screwOne^[k] x)) =
         (Circle.exp (-2 * Real.pi / K.σ.p₁) : ℂ) ^ k * K.σ.rotOne (hb x) := by
+  haveI : T2Space ModelCoordinates := inferInstance
+  haveI : FiniteDimensional ℝ ModelCoordinates := inferInstance
+  haveI : IsManifold (𝓡 3) ∞ ModelCoordinates := inferInstance
   induction k with
   | zero => exact ⟨FoldRel.refl (hypDomain K).isOpen (discOne_subset_domain K hd), hd,
       by simp⟩
@@ -251,6 +254,9 @@ theorem iterate_screwTwo {x : ModelCoordinates} (hd : hb x ∈ discTwo K.D) (k :
       hb (K.screwTwo^[k] x) ∈ discTwo K.D ∧
       K.σ.rotTwo (hb (K.screwTwo^[k] x)) =
         (Circle.exp (-2 * Real.pi / K.σ.p₂) : ℂ) ^ k * K.σ.rotTwo (hb x) := by
+  haveI : T2Space ModelCoordinates := inferInstance
+  haveI : FiniteDimensional ℝ ModelCoordinates := inferInstance
+  haveI : IsManifold (𝓡 3) ∞ ModelCoordinates := inferInstance
   induction k with
   | zero => exact ⟨FoldRel.refl (hypDomain K).isOpen (discTwo_subset_domain K hd), hd,
       by simp⟩
@@ -265,6 +271,9 @@ theorem iterate_screwThree {x : ModelCoordinates} (hd : hb x ∈ discThree K.D) 
     FoldRel K.m.coneProfile.metric (hypDomain K) (hypMap C hc h3 K) x (K.screwThree^[k] x) ∧
       hb (K.screwThree^[k] x) ∈ discThree K.D ∧
       hb (K.screwThree^[k] x) = (Circle.exp (-2 * Real.pi / K.σ.p₃) : ℂ) ^ k * hb x := by
+  haveI : T2Space ModelCoordinates := inferInstance
+  haveI : FiniteDimensional ℝ ModelCoordinates := inferInstance
+  haveI : IsManifold (𝓡 3) ∞ ModelCoordinates := inferInstance
   induction k with
   | zero => exact ⟨FoldRel.refl (hypDomain K).isOpen (discThree_subset_domain K hd), hd,
       by simp⟩
@@ -278,6 +287,9 @@ theorem iterate_screwThree {x : ModelCoordinates} (hd : hb x ∈ discThree K.D) 
 theorem exists_reduced_discOne {x : ModelCoordinates} (hd : hb x ∈ discOne K.D) :
     ∃ y, FoldRel K.m.coneProfile.metric (hypDomain K) (hypMap C hc h3 K) x y ∧
       y ∈ reducedSet K := by
+  haveI : T2Space ModelCoordinates := inferInstance
+  haveI : FiniteDimensional ℝ ModelCoordinates := inferInstance
+  haveI : IsManifold (𝓡 3) ∞ ModelCoordinates := inferInstance
   by_cases h : K.σ.rotOne (hb x) = 0
   · refine ⟨x, FoldRel.refl (hypDomain K).isOpen (discOne_subset_domain K hd), Or.inl ?_⟩
     by_contra hne
@@ -285,7 +297,7 @@ theorem exists_reduced_discOne {x : ModelCoordinates} (hd : hb x ∈ discOne K.D
   have hθ := K.σ.θ₁_pos
   have hθ' := K.σ.θ₁_le
   obtain ⟨k, hk1, hk2⟩ := exists_rot_window (a := -K.σ.θ₁) K.p₁_pos (HypFold.θ₁_mul K.σ)
-    (by linarith) (by linarith) h
+    (by linarith only [hθ', Real.pi_pos]) (by linarith only [hθ', Real.pi_pos]) h
   obtain ⟨hr, hd', hrot⟩ := iterate_screwOne C hc h3 K hd k
   rw [← hrot] at hk1 hk2
   have hne : K.σ.rotOne (hb (K.screwOne^[k] x)) ≠ 0 := by
@@ -293,7 +305,7 @@ theorem exists_reduced_discOne {x : ModelCoordinates} (hd : hb x ∈ discOne K.D
   by_cases hs : 0 ≤ arg (K.σ.rotOne (hb (K.screwOne^[k] x)))
   · obtain ⟨n0, n1, n2⟩ := ne_vertices_of_discOne K.hσ hd' hne
     exact ⟨_, hr, Or.inr (Or.inr (Or.inr (Or.inl
-      ⟨mem_triangle_of_discOne K.hσ hd' hs (by linarith), n0, n1, n2⟩)))⟩
+      ⟨mem_triangle_of_discOne K.hσ hd' hs (by linarith only [hk2]), n0, n1, n2⟩)))⟩
   · push Not at hs
     refine ⟨K.screwThree (K.screwOne^[k] x),
       hr.trans (foldRel_screwThree_discOne C hc h3 K hd'), ?_⟩
@@ -309,6 +321,9 @@ theorem exists_reduced_discOne {x : ModelCoordinates} (hd : hb x ∈ discOne K.D
 theorem exists_reduced_discTwo {x : ModelCoordinates} (hd : hb x ∈ discTwo K.D) :
     ∃ y, FoldRel K.m.coneProfile.metric (hypDomain K) (hypMap C hc h3 K) x y ∧
       y ∈ reducedSet K := by
+  haveI : T2Space ModelCoordinates := inferInstance
+  haveI : FiniteDimensional ℝ ModelCoordinates := inferInstance
+  haveI : IsManifold (𝓡 3) ∞ ModelCoordinates := inferInstance
   by_cases h : K.σ.rotTwo (hb x) = 0
   · refine ⟨x, FoldRel.refl (hypDomain K).isOpen (discTwo_subset_domain K hd),
       Or.inr (Or.inl ?_)⟩
@@ -317,7 +332,7 @@ theorem exists_reduced_discTwo {x : ModelCoordinates} (hd : hb x ∈ discTwo K.D
   have hθ := K.σ.θ₂_pos
   have hθ' := K.σ.θ₂_le
   obtain ⟨k, hk1, hk2⟩ := exists_rot_window (a := 0) K.p₂_pos (HypFold.θ₂_mul K.σ)
-    (by linarith [Real.pi_pos]) (by linarith) h
+    (by linarith only [Real.pi_pos]) (by linarith only [hθ']) h
   obtain ⟨hr, hd', hrot⟩ := iterate_screwTwo C hc h3 K hd k
   rw [← hrot] at hk1 hk2
   have hne : K.σ.rotTwo (hb (K.screwTwo^[k] x)) ≠ 0 := by
@@ -328,7 +343,7 @@ theorem exists_reduced_discTwo {x : ModelCoordinates} (hd : hb x ∈ discTwo K.D
     exact Or.inr (Or.inr (Or.inr (Or.inl
       ⟨mem_triangle_of_discTwo K.hσ hd' hk1 hs, n0, n1, n2⟩)))
   · push Not at hs
-    have hT := conj_mem_triangle_of_discTwo K.hσ hd' hs (by linarith)
+    have hT := conj_mem_triangle_of_discTwo K.hσ hd' hs (by linarith only [hk2])
     have hd'' := conj_mem_discTwo K.hσ hd'
     have hne' : K.σ.rotTwo (conj (hb (K.screwTwo^[k] x))) ≠ 0 := by
       have := HypFold.rotTwo_refl_zero K.hσ (hb (K.screwTwo^[k] x))
@@ -341,13 +356,16 @@ theorem exists_reduced_discTwo {x : ModelCoordinates} (hd : hb x ∈ discTwo K.D
 theorem exists_reduced_discThree {x : ModelCoordinates} (hd : hb x ∈ discThree K.D) :
     ∃ y, FoldRel K.m.coneProfile.metric (hypDomain K) (hypMap C hc h3 K) x y ∧
       y ∈ reducedSet K := by
+  haveI : T2Space ModelCoordinates := inferInstance
+  haveI : FiniteDimensional ℝ ModelCoordinates := inferInstance
+  haveI : IsManifold (𝓡 3) ∞ ModelCoordinates := inferInstance
   by_cases h : hb x = 0
   · exact ⟨x, FoldRel.refl (hypDomain K).isOpen (discThree_subset_domain K hd),
       Or.inr (Or.inr (Or.inl h))⟩
   have hθ := K.σ.θ₃_pos
   have hθ' := K.σ.θ₃_le
   obtain ⟨k, hk1, hk2⟩ := exists_rot_window (a := -K.σ.θ₃) K.p₃_pos (HypFold.θ₃_mul K.σ)
-    (by linarith) (by linarith) h
+    (by linarith only [hθ', Real.pi_pos]) (by linarith only [hθ', Real.pi_pos]) h
   obtain ⟨hr, hd', hrot⟩ := iterate_screwThree C hc h3 K hd k
   rw [← hrot] at hk1 hk2
   have hne : hb (K.screwThree^[k] x) ≠ 0 := by
@@ -356,7 +374,7 @@ theorem exists_reduced_discThree {x : ModelCoordinates} (hd : hb x ∈ discThree
   by_cases hs : 0 ≤ arg (hb (K.screwThree^[k] x))
   · obtain ⟨n0, n1, n2⟩ := ne_vertices_of_discThree K.hσ hd' hne
     exact Or.inr (Or.inr (Or.inr (Or.inl
-      ⟨mem_triangle_of_discThree K.hσ hd' hs (by linarith), n0, n1, n2⟩)))
+      ⟨mem_triangle_of_discThree K.hσ hd' hs (by linarith only [hk2]), n0, n1, n2⟩)))
   · push Not at hs
     have hT := conj_mem_triangle_of_discThree K.hσ hd' hk1 hs
     obtain ⟨n0, n1, n2⟩ := ne_vertices_of_discThree K.hσ (conj_mem_discThree hd')
@@ -388,22 +406,32 @@ theorem hb_screwTwo_eq (K : HypDatum) (x : ModelCoordinates) :
 theorem exists_foldRel_reduced {y : ModelCoordinates} (hy : y ∈ hypDomain (𝒦)) :
     ∃ y₀, FoldRel (𝒦).m.coneProfile.metric (hypDomain (𝒦)) (hypMap C hc h3 (𝒦)) y y₀ ∧
       y₀ ∈ reducedSet (𝒦) := by
-  have hN := (hypDomain (𝒦)).isOpen
+  haveI : T2Space ModelCoordinates := inferInstance
+  haveI : FiniteDimensional ℝ ModelCoordinates := inferInstance
+  haveI : IsManifold (𝓡 3) ∞ ModelCoordinates := inferInstance
   have hσ := (𝒦).hσ
+  have hrefl : FoldRel (𝒦).m.coneProfile.metric (hypDomain (𝒦)) (hypMap C hc h3 (𝒦)) y y :=
+    FoldRel.refl (hypDomain (𝒦)).isOpen hy
+  have hsymm : ∀ {a b : ModelCoordinates},
+      FoldRel (𝒦).m.coneProfile.metric (hypDomain (𝒦)) (hypMap C hc h3 (𝒦)) a b →
+      FoldRel (𝒦).m.coneProfile.metric (hypDomain (𝒦)) (hypMap C hc h3 (𝒦)) b a :=
+    fun hr => hr.symm
+  have htrans : ∀ {a b : ModelCoordinates},
+      FoldRel (𝒦).m.coneProfile.metric (hypDomain (𝒦)) (hypMap C hc h3 (𝒦)) y a →
+      FoldRel (𝒦).m.coneProfile.metric (hypDomain (𝒦)) (hypMap C hc h3 (𝒦)) a b →
+      FoldRel (𝒦).m.coneProfile.metric (hypDomain (𝒦)) (hypMap C hc h3 (𝒦)) y b :=
+    fun h1 h2 => h1.trans h2
   change hb y ∈ hypBase (𝒦) at hy
   simp only [hypBase, mem_union, mem_ofPred_eq] at hy
   rcases hy with ((((hm | hm) | hd) | hd) | hd) | hd
   · by_cases hT : hb y ∈ (𝒦).σ.triangle
     · obtain ⟨n1, n2⟩ := HypDatum.mainSet_ne_vertex hσ hm
-      exact ⟨y, FoldRel.refl hN (by
-        change hb y ∈ hypBase (𝒦); exact main_subset_hypBase _ hm),
+      exact ⟨y, hrefl,
         Or.inr (Or.inr (Or.inr (Or.inl ⟨hT, ne_zero_of_main hσ hm, n1, n2⟩)))⟩
     rcases hm with ((h | h) | h) | h
     · exact absurd (intT_subset_triangle h) hT
     · have hi := refl_mem_intT_of_patchZero hσ h hT
-      exact ⟨y, FoldRel.refl hN (by
-          change hb y ∈ hypBase (𝒦); exact main_subset_hypBase _ (Or.inl (Or.inl
-            (Or.inr h)))),
+      exact ⟨y, hrefl,
         Or.inr (Or.inr (Or.inr (Or.inr ⟨intT_subset_triangle hi, ne_vertices_of_intT hi⟩)))⟩
     · have hi := refl_mem_intT_of_patchOne hσ h hT
       refine ⟨(𝒦).screwThree y, foldRel_screwThree_patchOne C hc h3 hχ D h, ?_⟩
@@ -417,24 +445,21 @@ theorem exists_foldRel_reduced {y : ModelCoordinates} (hy : y ∈ hypDomain (�
       exact ⟨intT_subset_triangle hi, ne_vertices_of_intT hi⟩
   · by_cases hT : conj (hb y) ∈ (𝒦).σ.triangle
     · obtain ⟨n1, n2⟩ := HypDatum.mainSet_ne_vertex hσ hm
-      exact ⟨y, FoldRel.refl hN (by
-        change hb y ∈ hypBase (𝒦); exact conjMain_subset_hypBase _ hm),
+      exact ⟨y, hrefl,
         Or.inr (Or.inr (Or.inr (Or.inr ⟨hT, ne_zero_of_main hσ hm, n1, n2⟩)))⟩
     rcases hm with ((h | h) | h) | h
     · exact absurd (intT_subset_triangle h) hT
     · have hi := refl_mem_intT_of_patchZero hσ h hT
       change conj (conj (hb y)) ∈ _ at hi
       rw [Complex.conj_conj] at hi
-      exact ⟨y, FoldRel.refl hN (by
-          change hb y ∈ hypBase (𝒦); exact main_subset_hypBase _ (Or.inl (Or.inl
-            (Or.inl hi)))),
+      exact ⟨y, hrefl,
         Or.inr (Or.inr (Or.inr (Or.inl ⟨intT_subset_triangle hi, ne_vertices_of_intT hi⟩)))⟩
     · have hi := refl_mem_intT_of_patchOne hσ h hT
       have hp : hb ((𝒦).screwThree.symm y) ∈ patchOne (𝒦).D := by
         rw [hb_screwThree_symm]; exact refl_mem_patchOne hσ h
       have hr := foldRel_screwThree_patchOne C hc h3 hχ D hp
       rw [Diffeomorph.apply_symm_apply] at hr
-      refine ⟨(𝒦).screwThree.symm y, hr.symm, Or.inr (Or.inr (Or.inr (Or.inl ?_)))⟩
+      refine ⟨(𝒦).screwThree.symm y, hsymm hr, Or.inr (Or.inr (Or.inr (Or.inl ?_)))⟩
       rw [hb_screwThree_symm]
       exact ⟨intT_subset_triangle hi, ne_vertices_of_intT hi⟩
     · have hi := refl_mem_intT_of_patchTwo hσ h hT
@@ -442,7 +467,7 @@ theorem exists_foldRel_reduced {y : ModelCoordinates} (hy : y ∈ hypDomain (�
         rw [hb_screwTwo_eq]; exact refl_mem_patchTwo hσ h
       have hr := foldRel_screwTwoInv_patchTwo C hc h3 hχ D hp
       rw [Diffeomorph.symm_apply_apply] at hr
-      refine ⟨(𝒦).screwTwo y, hr.symm, Or.inr (Or.inr (Or.inr (Or.inl ?_)))⟩
+      refine ⟨(𝒦).screwTwo y, hsymm hr, Or.inr (Or.inr (Or.inr (Or.inl ?_)))⟩
       rw [hb_screwTwo_eq]
       exact ⟨intT_subset_triangle hi, ne_vertices_of_intT hi⟩
   · exact exists_reduced_discOne C hc h3 _ hd
@@ -452,7 +477,7 @@ theorem exists_foldRel_reduced {y : ModelCoordinates} (hy : y ∈ hypDomain (�
     have hr := foldRel_screwThree_discOne C hc h3 _ hd'
     rw [Diffeomorph.apply_symm_apply] at hr
     obtain ⟨y₀, hr₀, hy₀⟩ := exists_reduced_discOne C hc h3 _ hd'
-    exact ⟨y₀, hr.symm.trans hr₀, hy₀⟩
+    exact ⟨y₀, htrans (hsymm hr) hr₀, hy₀⟩
   · exact exists_reduced_discTwo C hc h3 _ hd
   · exact exists_reduced_discThree C hc h3 _ hd
 

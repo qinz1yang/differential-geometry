@@ -75,10 +75,13 @@ theorem cover_STR : CutCoverFacts74 (stageGeometry_STR ballZeroDomainsL_STR)
         ⋃ b, range (X135Radial.radialCuspCores.piece b).map)
     · exact Or.inl (Or.inl hx)
     · refine Or.inr ?_
-      rw [unionZC_STR] at hx
+      have hx' : ¬ x ∈ ({p | 4 / 5 ≤ uW_STR p} ∪
+          {p | -(1 / 4 : ℝ) ≤ X135Radial.height p}) := by
+        rw [← unionZC_STR]
+        exact hx
       rw [M2_eq_STR]
-      refine ⟨not_lt.mp fun h => hx (Or.inl h.le), ?_⟩
-      exact not_lt.mp fun h => hx (Or.inr h.le)
+      refine ⟨not_lt.mp fun h => hx' (Or.inl h.le), ?_⟩
+      exact not_lt.mp fun h => hx' (Or.inr h.le)
   slimSet_subset_M₁ := by
     intro x hx
     rw [slimSet_eq_STR] at hx
@@ -87,7 +90,7 @@ theorem cover_STR : CutCoverFacts74 (stageGeometry_STR ballZeroDomainsL_STR)
     intro x hx
     rw [edgeSet_eq_STR] at hx
     rw [M2_eq_STR]
-    exact ⟨hx.1, by linarith [hx.2]⟩
+    exact ⟨hx.1, le_trans hx.2 (by norm_num)⟩
   zero_cusp_disjoint i b := by
     have hb : b = 0 := Subsingleton.elim b 0
     subst hb

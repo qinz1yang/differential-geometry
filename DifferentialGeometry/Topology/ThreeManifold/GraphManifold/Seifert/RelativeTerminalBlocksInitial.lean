@@ -103,14 +103,12 @@ def relativeInitialGrouping : RelativeGrouping σ σ.relativeNormalizedStage.toT
   frozen_outside f a hf := σ.relativeNormalizedStage.relativeFamilyGroup_set_not_frozen
     (σ.relativeNormalizedInc hInc) (σ.relativeNormalizedTerminal ht) (σ.relativeInitialCentre a)
     f.val hf f.property
-  rest i houtside hi :=
-    ⟨σ.relativeNormalizedStage.unfilledPieceBlock i (σ.relativeInitialRest_not_frozen i hi)
-      (σ.relativeInitialRest_not_one hInc ht hp i hi houtside),
-      goodData_productData _ _
-        (σ.relativeNormalizedStage.unfilled_kind_bounds i (σ.relativeInitialRest_not_frozen i hi)
-          (σ.relativeInitialRest_not_one hInc ht hp i hi houtside)).1
-        (σ.relativeNormalizedStage.unfilled_kind_bounds i (σ.relativeInitialRest_not_frozen i hi)
-          (σ.relativeInitialRest_not_one hInc ht hp i hi houtside)).2⟩
+  rest i houtside hi := by
+    have hnf := σ.relativeInitialRest_not_frozen i hi
+    have hk := σ.relativeInitialRest_not_one hInc ht hp i hi houtside
+    have hb := σ.relativeNormalizedStage.unfilled_kind_bounds i hnf hk
+    exact ⟨σ.relativeNormalizedStage.unfilledPieceBlock i hnf hk,
+      goodData_productData _ _ hb.1 hb.2⟩
 
 theorem relativeTerminal_exists_groupedPresentation :
     Nonempty (RelativeGroupedPresentation σ) :=

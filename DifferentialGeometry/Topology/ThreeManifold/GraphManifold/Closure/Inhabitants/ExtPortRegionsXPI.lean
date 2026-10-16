@@ -210,8 +210,7 @@ theorem newEnd_eq_XPI (e : extportSlim_XPI.NewEnd) : e = slimNewEnd_XPI := by
   obtain ⟨⟨⟨j, b⟩, hj⟩, he⟩ := e
   have hb : b = true := slimEndKind_none_iff_XPI.mp he
   subst hb
-  obtain rfl : j = (0 : Fin 1) := Subsingleton.elim (α := Fin 1) _ _
-  rfl
+  exact Subtype.ext (Subtype.ext (Prod.ext (Subsingleton.elim (α := Fin 1) _ _) rfl))
 
 /-- **The residual faces are exactly the two faces** `cusp0Face_XPI`, `newEndFace_XPI`. -/
 theorem residualFace_cases_XPI (F : extportSlim_XPI.ResidualFace) :
@@ -222,16 +221,12 @@ theorem residualFace_cases_XPI (F : extportSlim_XPI.ResidualFace) :
     · exact i.elim0
     · obtain ⟨b, G, hG⟩ := G
       subst hG
-      have hb : b = 0 := by
-        by_contra hb1
-        have hb1' : b = 1 := by
-          rcases Fin.exists_fin_two.mp ⟨b, rfl⟩ with h | h
-          · exact (hb1 h).elim
-          · exact h
-        subst hb1'
+      rcases Fin.exists_fin_two.mp ⟨b, rfl⟩ with hb | hb
+      · subst hb
+        rfl
+      · exfalso
+        subst hb
         exact hF ⟨((0 : Fin 1), false), trivial⟩ rfl
-      subst hb
-      rfl
   · right
     rw [newEnd_eq_XPI e]
     rfl

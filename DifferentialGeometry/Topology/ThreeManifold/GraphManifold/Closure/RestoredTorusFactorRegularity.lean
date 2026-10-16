@@ -49,15 +49,17 @@ theorem restoredTorusFactor_isLocalDiffeomorphAt (t : Torus) :
   let A : (Torus × ℝ) ≃ₘ⟮signedCollarModel, signedCollarModel⟯ (Torus × ℝ) :=
     α.prodCongr ((realScale ha).symm.trans negDiffeomorph)
   have hA (p : Torus × ℝ) : A p = (α p.1, -(p.2 / a)) := by
-    apply Prod.ext
-    · rfl
-    · change -(a⁻¹ * p.2) = -(p.2 / a)
-      rw [div_eq_mul_inv, mul_comm]
+    refine Prod.ext rfl ?_
+    change -(a⁻¹ * p.2) = -(p.2 / a)
+    rw [div_eq_mul_inv, mul_comm]
   let qA := A.toPartialDiffeomorph.trans q
   have hqA : (t, (0 : ℝ)) ∈ qA.source := by
     change (t, (0 : ℝ)) ∈ univ ∧ A (t, 0) ∈ q.source
     rw [hA, hq]
-    exact ⟨mem_univ _, by change -1 < -(0 / a) ∧ -(0 / a) < 1; norm_num⟩
+    exact ⟨mem_univ _, by
+      change -1 < -(0 / a) ∧ -(0 / a) < 1
+      rw [zero_div, neg_zero]
+      norm_num⟩
   have hloc := qA.isLocalDiffeomorphAt signedCollarModel N.model ∞ hqA
   have heq : (F ∘ R) =ᶠ[𝓝 (t, (0 : ℝ))] qA := by
     have hμ : 0 < min σ η := lt_min hσ hη
@@ -65,14 +67,13 @@ theorem restoredTorusFactor_isLocalDiffeomorphAt (t : Torus) :
         𝓝 (t, (0 : ℝ)) :=
       (isOpen_Ioo.preimage continuous_snd).mem_nhds ⟨by linarith, hμ⟩
     filter_upwards [hv] with p hp
-    change F (R p) = q (A p)
+    change F (regularFibreRestorationSignedTube M φ p) = q (A p)
     rw [hA]
     by_cases hs : 0 ≤ p.2
     · have hsσ : p.2 < σ := hp.2.trans_le (min_le_left σ η)
       have hsη : p.2 < η := hp.2.trans_le (min_le_right σ η)
       have hr := restoredTorusCollar_positive M φ K ι Γ hΓ p.1 p.2 hs
         (hsσ.trans_le hσ1)
-      change F (regularFibreRestorationSignedTube M φ p) = _
       rw [← hr]
       exact hL p.1 p.2 hs hsη
     · have hs0 : 0 ≤ -p.2 := (neg_pos.mpr (lt_of_not_ge hs)).le
@@ -81,7 +82,6 @@ theorem restoredTorusFactor_isLocalDiffeomorphAt (t : Torus) :
       have hr := restoredTorusCollar_negative M φ S g ψ ε E σ hσ hσ1 hg
         p.1 (-p.2) hs0 hsσ
       rw [neg_neg] at hr
-      change F (regularFibreRestorationSignedTube M φ p) = _
       rw [← hr, hR p.1 (-p.2) hs0 hsη, neg_div]
   have hcomp := DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq heq hloc
   apply isLocalDiffeomorphAt_of_comp hcomp

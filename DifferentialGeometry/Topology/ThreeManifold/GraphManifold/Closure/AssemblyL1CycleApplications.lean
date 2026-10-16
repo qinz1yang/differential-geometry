@@ -41,7 +41,7 @@ theorem nonempty_rawGraphPresentation_of_badVertexCount_eq_zero [Nonempty W.Carr
     (hprodD : D.RimProduct) :
     Nonempty (RawGraphPresentation W) :=
   D.nonempty_rawGraphPresentation_of_badVertexCount_eq_zero_of_L1 hsph hbad hnz hslim hprodD
-    fun C hprod hint => exists_solidTorus_of_ballHandleCycle_of_rimProduct C hprod hint
+    exists_solidTorus_of_ballHandleCycle_of_rimProduct
 
 /-- **The torus assembly in the induction measure** `μ(D) = 0`, unconditional. -/
 theorem nonempty_rawGraphPresentation_of_sphereMeasure_eq_zero [Nonempty W.Carrier]
@@ -54,7 +54,7 @@ theorem nonempty_rawGraphPresentation_of_sphereMeasure_eq_zero [Nonempty W.Carri
     (hprodD : D.RimProduct) :
     Nonempty (RawGraphPresentation W) :=
   D.nonempty_rawGraphPresentation_of_sphereMeasure_eq_zero_of_L1 hμ hnz hslim hprodD
-    fun C hprod hint => exists_solidTorus_of_ballHandleCycle_of_rimProduct C hprod hint
+    exists_solidTorus_of_ballHandleCycle_of_rimProduct
 
 end DecompositionCertificate
 

@@ -68,8 +68,7 @@ theorem exists_contDiff_vector_field_eq_collar_velocity_supported
   let K := Φ '' (A ×ˢ Set.Icc (-ε) ε)
   have hK : IsCompact K :=
     (hA.prod isCompact_Icc).image_of_continuousOn (hΦ.continuousOn.mono hw)
-  have hKC : K ⊆ P := hPsub
-  obtain ⟨C, hC, hKCint, hCt⟩ := exists_compact_between hK hP hKC
+  obtain ⟨C, hC, hKCint, hCt⟩ := exists_compact_between hK hP hPsub
   obtain ⟨η, hηone, hηzero, hηrange⟩ :=
     exists_contMDiffMap_one_nhds_of_subset_interior 𝓘(ℝ, E) hK.isClosed hKCint (n := ⊤)
   obtain ⟨W, hW, hKW, hWone⟩ := eventually_nhdsSet_iff_exists.mp hηone
@@ -81,7 +80,7 @@ theorem exists_contDiff_vector_field_eq_collar_velocity_supported
     have hη : η x = 0 := hηzero x hxC
     exact hx (by simp only [V, hη, zero_smul])
   refine ⟨V, ?_, hC.of_isClosed_subset (isClosed_tsupport V) hVC, hVC.trans hCt,
-    W ∩ P, hW.inter hP, Set.subset_inter hKW hKC, Set.inter_subset_right, ?_⟩
+    W ∩ P, hW.inter hP, Set.subset_inter hKW hPsub, Set.inter_subset_right, ?_⟩
   · rw [← contMDiff_iff_contDiff]
     intro x
     by_cases hxt : x ∈ Φ.target
@@ -131,7 +130,9 @@ theorem exists_isotopy_eq_collar_supported
       (fun x : E => (⟨x, V x⟩ : TangentBundle 𝓘(ℝ, E) E)) :=
     contMDiff_vectorSpace_iff_contDiff.mpr hV
   let H := _root_.Diffeomorph.compactSupportFlow V hv hVs
-  refine ⟨H, _root_.Diffeomorph.compactSupportFlow_zero V hv hVs, _root_.Diffeomorph.contMDiff_compactSupportFlow V hv hVs,
+  have hH0 : H 0 = Diffeomorph.refl 𝓘(ℝ, E) E ∞ :=
+    _root_.Diffeomorph.compactSupportFlow_zero V hv hVs
+  refine ⟨H, hH0, _root_.Diffeomorph.contMDiff_compactSupportFlow V hv hVs,
     _root_.Diffeomorph.contMDiff_compactSupportFlow_symm V hv hVs, tsupport V, hVs, hVt,
     _root_.Diffeomorph.compactSupportFlow_eqOn_compl_tsupport V hv hVs, ?_⟩
   intro p hp t ht
@@ -145,11 +146,10 @@ theorem exists_isotopy_eq_collar_supported
     have hd := (contMDiffAt_iff_contDiffAt.mp hsm).differentiableAt (by simp)
     rw [hVeq p hp s ⟨hs.1.le, hs.2.le⟩]
     exact hd.hasDerivAt.hasFDerivAt.hasMFDerivAt.hasMFDerivWithinAt
-  have hzero : (0 : ℝ) ∈ Set.Ioo (-ε) ε := ⟨by linarith, hε⟩
   have heq := isMIntegralCurveOn_Ioo_eqOn_of_contMDiff_boundaryless (t₀ := 0)
-    hzero (hv.of_le (by simp))
+    ⟨by linarith, hε⟩ (hv.of_le (by simp))
     ((_root_.Diffeomorph.isMIntegralCurve_compactSupportFlow V hv hVs (Φ (p, 0))).isMIntegralCurveOn _)
-    hc (DFunLike.congr_fun (_root_.Diffeomorph.compactSupportFlow_zero (I := 𝓘(ℝ, E)) V hv hVs) (Φ (p, 0)))
+    hc (DFunLike.congr_fun hH0 (Φ (p, 0)))
   exact heq ht
 
 theorem exists_relative_collar_isotopy_supported
@@ -187,14 +187,12 @@ theorem exists_relative_collar_isotopy_supported
   · have hfun : (fun q : ℝ × E => ((H q.1).symm.trans (G q.1)) q.2) =
         fun q : ℝ × E => G q.1 ((H q.1).symm q.2) := by
       funext q
-      change G q.1 ((H q.1).symm q.2) = G q.1 ((H q.1).symm q.2)
       rfl
     rw [hfun]
     exact hG.comp (contMDiff_fst.prodMk hHi)
   · have hfun : (fun q : ℝ × E => ((H q.1).symm.trans (G q.1)).symm q.2) =
         fun q : ℝ × E => H q.1 ((G q.1).symm q.2) := by
       funext q
-      change H q.1 ((G q.1).symm q.2) = H q.1 ((G q.1).symm q.2)
       rfl
     rw [hfun]
     exact hH.comp (contMDiff_fst.prodMk hGi)
@@ -365,31 +363,23 @@ theorem exists_diffeomorph_family_eq_dilation_on_strip :
     ∃ Ψ : ℝ → (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ),
       ∀ p ∈ Metric.closedBall (0 : ℝ) 1, ∀ t ∈ Set.Ioo (-1 : ℝ) 1,
         Ψ t (p, t) = (p, 2 * t) := by
-  have hsrc : collarId.source = (univ : Set (ℝ × ℝ)) := rfl
-  have htgt : collarId.target = (univ : Set (ℝ × ℝ)) := rfl
-  have hsrc' : collarShift.source = (univ : Set (ℝ × ℝ)) := rfl
-  have htgt' : collarShift.target = (univ : Set (ℝ × ℝ)) := rfl
   have hΦ₀ : ContMDiffOn ((𝓘(ℝ, ℝ)).prod 𝓘(ℝ)) 𝓘(ℝ, ℝ × ℝ) ∞
-      (collarId) collarId.source := by
-    rw [hsrc]
-    exact (contMDiffOn_prodDomain_iff_contDiff (E := ℝ) (E' := ℝ × ℝ)).mpr
+      (collarId) univ :=
+    (contMDiffOn_prodDomain_iff_contDiff (E := ℝ) (E' := ℝ × ℝ)).mpr
       (show ContDiff ℝ ∞ (⇑collarId) from contDiff_id)
   have hi₀ : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) ((𝓘(ℝ, ℝ)).prod 𝓘(ℝ)) ∞
-      (collarId).symm (collarId).target := by
-    rw [htgt]
-    exact (contMDiffOn_prodCodomain_iff_contDiff (E := ℝ × ℝ) (E' := ℝ)).mpr
+      (collarId).symm univ :=
+    (contMDiffOn_prodCodomain_iff_contDiff (E := ℝ × ℝ) (E' := ℝ)).mpr
       (show ContDiff ℝ ∞ (⇑(collarId).symm) from contDiff_id)
   have hΦ₁ : ContMDiffOn ((𝓘(ℝ, ℝ)).prod 𝓘(ℝ)) 𝓘(ℝ, ℝ × ℝ) ∞
-      (collarShift) collarShift.source := by
-    rw [hsrc']
-    exact (contMDiffOn_prodDomain_iff_contDiff (E := ℝ) (E' := ℝ × ℝ)).mpr
+      (collarShift) univ :=
+    (contMDiffOn_prodDomain_iff_contDiff (E := ℝ) (E' := ℝ × ℝ)).mpr
       (show ContDiff ℝ ∞ (⇑collarShift) from by
         change ContDiff ℝ ∞ (fun q : ℝ × ℝ => (q.1, 2 * q.2))
         fun_prop)
   have hi₁ : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) ((𝓘(ℝ, ℝ)).prod 𝓘(ℝ)) ∞
-      (collarShift).symm (collarShift).target := by
-    rw [htgt']
-    exact (contMDiffOn_prodCodomain_iff_contDiff (E := ℝ × ℝ) (E' := ℝ)).mpr
+      (collarShift).symm univ :=
+    (contMDiffOn_prodCodomain_iff_contDiff (E := ℝ × ℝ) (E' := ℝ)).mpr
       (show ContDiff ℝ ∞ (⇑(collarShift).symm) from by
         change ContDiff ℝ ∞ (fun y : ℝ × ℝ => (y.1, (1 / 2) * y.2))
         fun_prop)

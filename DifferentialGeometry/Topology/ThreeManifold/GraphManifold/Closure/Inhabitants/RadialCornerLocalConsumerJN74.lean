@@ -40,6 +40,7 @@ theorem radialVertexSide74 {x : carrier.Carrier}
 
 /-- The corner facts of the radial rows through the all-endpoint assembly (vacuous). -/
 theorem radialCornerFacts74_nonempty : Nonempty (CornerCutFacts74 radialFaces74 radialRims74) :=
-  exists_cornerCutFacts_JN74 (fun e => isEmptyElim e) (fun e => isEmptyElim e)
+  exists_cornerCutFacts_JN74 (fun (e : radialRows74.edge.EdgeEnd) => isEmptyElim e)
+    (fun (e : radialRows74.edge.EdgeEnd) => isEmptyElim e)
 
 end GC.GraphManifold.Assembly.FC39P0.X135Radial

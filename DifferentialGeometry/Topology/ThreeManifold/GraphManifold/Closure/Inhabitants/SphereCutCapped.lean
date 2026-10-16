@@ -20,13 +20,18 @@ namespace GC.GraphManifold.Assembly
 theorem exists_standardSphereCutCapped :
     ∃ (W : CompactCarrier.{u}) (S : SphereSeam W) (E : BoundaryTori W 2),
       W.kind = .withBoundary ∧ Nonempty (SphereCutCapped W S E) := by
-  obtain ⟨W, P, j, h, hlin, d, hW, hc, hp, hE, hs, hI, heq, δ, hδ, hδ1,
-    C, B, hn, h2, fold, hk, hsm, hsurj, ho, ht, hf, hrel, hq, ⟨K⟩⟩ :=
-    exists_fibrePlugCapping.{u}
+  -- Shallow eliminations: each conjunctive tail is kept as a single hypothesis and
+  -- read through projections, instead of one 30-field dependent elimination.
+  rcases exists_fibrePlugCapping.{u} with ⟨W, P, _, _, _, d, htail⟩
+  rcases htail.2.2.2.2.2.2.2 with ⟨δ, hδ, hδ1, C, B, hn, h2, fold, hbody⟩
+  rcases hbody.2.2.2.2.2.2.2.2 with ⟨K⟩
+  have hs := htail.2.2.2.2.1
+  have hI := htail.2.2.2.2.2.1
   refine ⟨W, ⟨d, hs, hI⟩, ?_⟩
-  rw [← hE]
-  exact ⟨P.toTorus.external.shrink hδ hδ1, hW,
-    ⟨⟨C, B, hn, h2, fold, hk, hsm, hsurj, ho, ht, hf,
-      fun {x y} hxy => (hrel x y).mp hxy, B.sphereCapCarrier, K⟩⟩⟩
+  rw [← htail.2.2.2.1]
+  exact ⟨P.toTorus.external.shrink hδ hδ1, htail.1,
+    ⟨⟨C, B, hn, h2, fold, hbody.1, hbody.2.1, hbody.2.2.1, hbody.2.2.2.1,
+      hbody.2.2.2.2.1, hbody.2.2.2.2.2.1,
+      fun {x y} hxy => (hbody.2.2.2.2.2.2.1 x y).mp hxy, B.sphereCapCarrier, K⟩⟩⟩
 
 end GC.GraphManifold.Assembly

@@ -110,11 +110,10 @@ theorem elementarizeOnSubCollar_of_nonorientable
           Diffeomorph.refl torusModel Torus ∞).shrink hδ hδ1).ComponentRefinement i)) :
     ElementarizeOnSubCollar.{u} := by
   refine elementarizeOnSubCollar_of_pieceRefinement fun W G => ?_
-  obtain ⟨δ, hδ, hδ1, hR⟩ := exists_pieceRefinement_of_components G fun i => by
-    rcases isEmpty_or_nonempty (ManifoldOrientation (SurfaceModel.model (G.fibration i).base.kind)
-      (G.fibration i).base.Carrier 2) with h | h
-    · exact hnon W G i h
-    · exact exists_componentRefinement_of_orientable G i h.some
+  obtain ⟨δ, hδ, hδ1, hR⟩ := exists_pieceRefinement_of_components G fun i =>
+    (isEmpty_or_nonempty (ManifoldOrientation (SurfaceModel.model (G.fibration i).base.kind)
+      (G.fibration i).base.Carrier 2)).elim (hnon W G i) fun h =>
+      exists_componentRefinement_of_orientable G i h.some
   exact ⟨_, δ, hδ, hδ1, hR⟩
 
 end GC.Seifert.Wiring

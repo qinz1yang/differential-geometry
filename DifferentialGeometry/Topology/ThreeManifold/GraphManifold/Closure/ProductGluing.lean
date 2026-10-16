@@ -36,7 +36,7 @@ theorem rawGraphPresentation_of_productCutSystem_external_collar {W : CompactCar
     (i : Fin S.externalCount) (p : Torus × EuclideanHalfSpace 1) :
     (rawGraphPresentation_of_productCutSystem S C).external.collar i p =
       S.fold (S.sideCollar (S.externalSide i) p) :=
-  S.toTorusPresentation_external_collar i p
+  S.toTorusPresentation_external_collar (W := W) (k := k) i p
 
 theorem rawGraphPresentation_of_productCutSystem_counts {W : CompactCarrier.{u}}
     {k : CarrierModel} (S : EmbeddedCutSystem W k) (C : S.ProductCertificate) :
@@ -54,19 +54,19 @@ theorem rawGraphPresentation_of_productRefinement_external_collar {W : CompactCa
     {p : Torus × EuclideanHalfSpace 1} (hp : p ∈ halfCollarSource) :
     (rawGraphPresentation_of_productRefinement T R).external.collar i p =
       T.external.collar i p :=
-  R.toElementaryPresentation_external_collar i hp
+  R.toElementaryPresentation_external_collar (W := W) (T := T) i hp
 
 theorem rawGraphPresentation_of_productRefinement_seam_old {W : CompactCarrier.{u}}
     (T : TorusPresentation W) (R : T.ProductRefinement) (j : Fin T.pairing.count) :
     (rawGraphPresentation_of_productRefinement T R).seam (finSumFinEquiv (.inr j)) =
       T.seam j :=
-  R.toRefinement.splice_seam_old j
+  R.toRefinement.splice_seam_old (W := W) (T := T) j
 
 theorem rawGraphPresentation_of_productRefinement_matching_old {W : CompactCarrier.{u}}
     (T : TorusPresentation W) (R : T.ProductRefinement) (j : Fin T.pairing.count) :
     (rawGraphPresentation_of_productRefinement T R).pairing.matching
       (finSumFinEquiv (.inr j)) = T.pairing.matching j :=
-  R.toRefinement.splice_matching_old j
+  R.toRefinement.splice_matching_old (W := W) (T := T) j
 
 theorem rawGraphPresentation_of_productRefinement_counts {W : CompactCarrier.{u}}
     (T : TorusPresentation W) (R : T.ProductRefinement) :

@@ -15,16 +15,23 @@ namespace GC.GraphManifold.Assembly
 theorem loopHandleDefining_regular (z : loopCircleBase) (hz : loopHandleDefining z = 0) :
     mfderiv (𝓡 2) 𝓘(ℝ, ℝ) loopHandleDefining z ≠ 0 := by
   classical
-  have ht := (loopHandleDefining_zero.mp hz).1
+  have hz' := loopHandleDefining_zero.mp hz
+  have ht := hz'.1
   let x := loopActualHandleChart.symm (loopCircleSection z)
   have hxs : x ∈ loopActualHandleChart.source := loopActualHandleChart.symm.map_source ht
   have hbounds := loopHandleDefining_zero_bounds hz
+  have hxv : loopActualHandleChart x = loopCircleSection z :=
+    loopActualHandleChart.right_inv ht
+  have hxd : loopActualHandleChart x ∈ loopCircleDomain := by
+    rw [hxv]
+    exact loopCircleSection_domain z
   have hxp : 0 < ‖x.1‖ := by
     apply norm_pos_iff.mpr
     intro he
     have hrot : loopHandleRotation x 1 = x := by
       apply Prod.ext
-      · simp [loopHandleRotation,he]
+      · change ‖x.1‖ • planeOfCircle 1 = x.1
+        rw [he,norm_zero,zero_smul]
       · rfl
     have hf := loopHandleRotation_first hxs 1
     rw [hrot] at hf
@@ -32,21 +39,9 @@ theorem loopHandleDefining_regular (z : loopCircleBase) (hz : loopHandleDefining
       ((Real.sqrt 2)⁻¹ * zoneRatio (1/16) ‖x.1‖ (zoneHeight ‖x.1‖ x.2) * ‖x.1‖) •
         ((1 : Circle) : ℂ) at hf
     rw [he,norm_zero,mul_zero,zero_smul] at hf
-    have hdom : loopActualHandleChart x ∈ loopCircleDomain := by
-      have hv : loopActualHandleChart x = loopCircleSection z :=
-        loopActualHandleChart.right_inv ht
-      rw [hv]
-      exact loopCircleSection_domain z
-    exact hdom hf
+    exact hxd hf
   let T := Real.smoothTransition (16*(x.2+3/16))*Real.smoothTransition (16*(19/16-x.2))
-  have hT : 0 < T := by
-    have hh := loopHandleProfile_zero_time (loopHandleDefining_zero.mp hz).2
-    exact hh
-  have hxv : loopActualHandleChart x = loopCircleSection z :=
-    loopActualHandleChart.right_inv ht
-  have hxd : loopActualHandleChart x ∈ loopCircleDomain := by
-    rw [hxv]
-    exact loopCircleSection_domain z
+  have hT : 0 < T := loopHandleProfile_zero_time hz'.2
   let a : ℝ → ModelSpace := fun r => (r • x.1,x.2)
   let f : ℝ → SphereCarrier.{0} := fun r => loopActualHandleChart (a r)
   have hr : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ModelSpace) ∞ a :=
@@ -85,21 +80,23 @@ theorem loopHandleDefining_regular (z : loopCircleBase) (hz : loopHandleDefining
     change loopCircleProjection (q 1) = z
     rw [hq1, loopCircleSection_projection]
   have he : (fun r => loopHandleDefining (c r)) =ᶠ[𝓝 (1 : ℝ)]
-      (fun r : ℝ => -1 + T*(17-16*r*‖x.1‖)) := by
-    filter_upwards [hn,Ioo_mem_nhds (by norm_num : (9/10 : ℝ) < 1)
-      (by norm_num : (1 : ℝ) < 11/10)] with r hd hb
-    have hp : 0 < r := by linarith [hb.1]
+      (fun r : ℝ => -1 + T*(17-16*(r*‖x.1‖))) := by
+    filter_upwards [hn,Ioo_mem_nhds (by norm_num1 : (9/10 : ℝ) < 1)
+      (by norm_num1 : (1 : ℝ) < 11/10)] with r hd hb
+    have hp : 0 < r := lt_trans (by norm_num1 : (0 : ℝ) < 9/10) hb.1
     have hnval : ‖(a r).1‖ = r*‖x.1‖ := by
       change ‖r • x.1‖ = _
       rw [norm_smul,Real.norm_of_nonneg hp.le]
     have hsmall : ‖(a r).1‖ ≤ 9/8 := by
       rw [hnval]
-      have hh := mul_le_mul_of_nonneg_left hbounds.1 hp.le
-      nlinarith [hb.2]
+      calc r*‖x.1‖ ≤ r*1 := mul_le_mul_of_nonneg_left hbounds.1 hp.le
+        _ = r := mul_one r
+        _ ≤ 11/10 := le_of_lt hb.2
+        _ ≤ 9/8 := by norm_num1
     have hrs : a r ∈ loopActualHandleChart.source := by
       rw [loopActualHandleChart_source]
       have hh : x ∈ zoneDomain := by rwa [loopActualHandleChart_source] at hxs
-      exact ⟨by linarith,hh.2⟩
+      exact ⟨lt_of_le_of_lt hsmall (by norm_num1),hh.2⟩
     have hqr : q r = ⟨f r,hd⟩ := by
       apply Subtype.ext
       exact ite_eq_left hd
@@ -115,23 +112,15 @@ theorem loopHandleDefining_regular (z : loopCircleBase) (hz : loopHandleDefining
     change -1 + Real.smoothTransition (8*(5/4-‖(a r).1‖)) *
       (Real.smoothTransition (16*((a r).2+3/16))*
         Real.smoothTransition (16*(19/16-(a r).2))) * (17-16*‖(a r).1‖) = _
-    rw [Real.smoothTransition.one_of_one_le (by linarith :
+    rw [Real.smoothTransition.one_of_one_le (by linarith only [hsmall] :
       1 ≤ 8*(5/4-‖(a r).1‖)),one_mul,hnval]
-    dsimp only [a,T]
-    ring
-  have ha : HasDerivAt (fun r : ℝ => -1 + T*(17-16*r*‖x.1‖)) (-16*‖x.1‖*T) 1 := by
-    have hh := (hasDerivAt_const (1 : ℝ) (-1 : ℝ)).add
-      (((hasDerivAt_const (1 : ℝ) (17 : ℝ)).sub
-        ((hasDerivAt_id (1 : ℝ)).const_mul (16*‖x.1‖))).const_mul T)
-    convert hh using 1
-    · funext r
-      change -1 + T*(17-16*r*‖x.1‖) = -1 + T*(17-16*‖x.1‖*r)
-      ring
-    · ring
+  have ha := (hasDerivAt_const (1 : ℝ) (-1 : ℝ)).add
+    (((hasDerivAt_const (1 : ℝ) (17 : ℝ)).sub
+      (((hasDerivAt_id (1 : ℝ)).mul_const ‖x.1‖).const_mul 16)).const_mul T)
   have hg := ha.congr_of_eventuallyEq he
   intro hzero
-  have hdg := loopHandleDefining_smooth.mdifferentiableAt (x := z) (by simp)
-  have hdc := hc.mdifferentiableAt (by simp)
+  have hdg := loopHandleDefining_smooth.mdifferentiableAt (x := z) (by decide)
+  have hdc := hc.mdifferentiableAt (by decide)
   have hcomp := mfderiv_comp 1 (hc1.symm ▸ hdg) hdc
   have hm : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun r => loopHandleDefining (c r)) 1 = 0 := by
     change mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (loopHandleDefining ∘ c) 1 = 0
@@ -151,8 +140,9 @@ theorem loopHandleDefining_regular (z : loopCircleBase) (hz : loopHandleDefining
   have hdv := hg.hasFDerivAt.fderiv
   rw [hd0] at hdv
   have hh := DFunLike.congr_fun hdv (1 : ℝ)
-  have hnon : (-16*‖x.1‖*T : ℝ) ≠ 0 :=
-    mul_ne_zero (mul_ne_zero (by norm_num) hxp.ne') hT.ne'
+  have hnon : (0 + T*(0 - 16*(1*‖x.1‖)) : ℝ) ≠ 0 := by
+    rw [zero_add,zero_sub,one_mul]
+    exact mul_ne_zero hT.ne' (neg_ne_zero.mpr (mul_ne_zero (by norm_num) hxp.ne'))
   apply hnon
   simpa only [zero_apply,ContinuousLinearMap.toSpanSingleton_apply,
     one_smul] using hh.symm

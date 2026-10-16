@@ -19,7 +19,10 @@ def radialJunctions : JunctionsV2 carrier boundary radialZeros radialCuspCores r
   horizontal_disk e := isEmptyElim e
   edge_faces F := by
     rw [radial_edge_residual_disjoint]
-    simp
+    symm
+    exact eq_empty_of_forall_notMem fun x hx => by
+      obtain ⟨e, -⟩ := mem_iUnion.1 hx
+      exact isEmptyElim e
   rimBase := radialRimBase
   rimBase_smooth := radialRimBase_smooth.contMDiffOn
   rim_fibre c _ := radial_rim_fibre c

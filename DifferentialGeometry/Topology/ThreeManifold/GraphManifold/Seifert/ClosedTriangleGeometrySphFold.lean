@@ -108,7 +108,7 @@ theorem disjoint_discOne_discOneMirror : Disjoint L.discOne L.discOneMirror := b
   have a := L.discOne_im_pos z h1
   have b := L.discOne_im_pos _ h2
   rw [conj_im] at b
-  linarith
+  linarith only [a, b]
 
 variable {W : CompactCarrier.{u}} {d : SeifertData} (C : SeifertBlockCharts W d)
   (hc : d.ports = 0) (h3 : d.cones.length = 3)
@@ -179,19 +179,19 @@ theorem norm_tubeOne_fst {x : ModelCoordinates} (hd : planeOf x ∈ L.discOne) :
     ‖(K.tubeOne x).1‖ < 1 := by
   change ‖K.σ.rotOne (planeOf x) * _‖ < 1
   rw [norm_mul, Circle.norm_coe, mul_one]
-  linarith [L.norm_rotOne_lt hd]
+  exact (L.norm_rotOne_lt hd).trans (by norm_num)
 
 theorem norm_tubeTwo_fst {x : ModelCoordinates} (hd : planeOf x ∈ L.discTwo) :
     ‖(K.tubeTwo x).1‖ < 1 := by
   change ‖K.σ.rotTwo (planeOf x) * _‖ < 1
   rw [norm_mul, Circle.norm_coe, mul_one]
-  linarith [L.norm_rotTwo_lt hd]
+  exact (L.norm_rotTwo_lt hd).trans (by norm_num)
 
 theorem norm_tubeThree_fst {x : ModelCoordinates} (hd : planeOf x ∈ L.discThree) :
     ‖(K.tubeThree x).1‖ < 1 := by
   change ‖(Circle.exp (Real.pi / K.σ.p₃) : ℂ) * planeOf x * _‖ < 1
   rw [norm_mul, norm_mul, Circle.norm_coe, Circle.norm_coe, one_mul, mul_one]
-  linarith [L.norm_lt_of_discThree hd]
+  exact (L.norm_lt_of_discThree hd).trans (by norm_num)
 
 theorem planeOf_rotThreeInv (x : ModelCoordinates) :
     planeOf (K.rotThreeInv x) = K.σ.refl 1 (conj (planeOf x)) := by
@@ -389,7 +389,7 @@ theorem isLocalDiffeomorphAt_sphFoldMap {x : ModelCoordinates} (hx : planeOf x �
     fun hS h => (hS.preimage contDiff_planeOf.continuous).mem_nhds h
   have htube : ∀ (m : Fin d.fillingCount) {y : ℂ × Circle}, ‖y.1‖ < 1 →
       IsLocalDiffeomorphAt PlaneCircleModel (𝓡 3) ∞ (C.tubeMap m) y :=
-    fun m y hy => C.isLocalDiffeomorphAt_tubeMap (by linarith [C.ε_pos])
+    fun m y hy => C.isLocalDiffeomorphAt_tubeMap (hy.trans (lt_add_of_pos_right 1 C.ε_pos))
   have hOU := L.main_subset_U
   have hph : ∀ z ∈ L.mainSet, _ := fun z hz => L.main_phase hz
   have h1 : ∀ z ∈ L.mainSet, 1 + conj (𝒦).σ.vertexOne * z ∈ slitPlane :=

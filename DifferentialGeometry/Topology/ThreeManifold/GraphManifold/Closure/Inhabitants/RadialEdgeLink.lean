@@ -23,9 +23,8 @@ def radialEdgeLayer : EdgeLayer carrier where
 
 theorem radialEdgeCircle_proj (q : radialEdgeSet) :
     ∃ hx : edgeToCarrier q ∈ radialEdgeBundle.source,
-      radialEdgeBundle.proj ⟨edgeToCarrier q, hx⟩ = radialEdgeProjection q := by
-  refine ⟨?_, edgeLongitude_core q⟩
-  exact (sub_nonpos.mp q.property).trans_lt (by norm_num : -(3 / 4 : ℝ) < 0)
+      radialEdgeBundle.proj ⟨edgeToCarrier q, hx⟩ = radialEdgeProjection q :=
+  ⟨(sub_nonpos.mp q.property).trans_lt (by norm_num : -(3 / 4 : ℝ) < 0), edgeLongitude_core q⟩
 
 theorem radialEdgeCircle_disk (c : Circle) :
     edgeToCarrier '' {q | radialEdgeProjection q = c} = radialEdgeBundle.disk c := by
@@ -33,15 +32,13 @@ theorem radialEdgeCircle_disk (c : Circle) :
   constructor
   · rintro ⟨q, hc, rfl⟩
     obtain ⟨hs, he⟩ := radialEdgeCircle_proj q
-    refine ⟨⟨edgeToCarrier q, hs⟩, ⟨he.trans hc, ?_⟩, rfl⟩
-    exact sub_nonpos.mp q.property
+    exact ⟨⟨edgeToCarrier q, hs⟩, ⟨he.trans hc, sub_nonpos.mp q.property⟩, rfl⟩
   · rintro ⟨q, ⟨hc, hh⟩, rfl⟩
     have hq : q.val ∈ range edgeToCarrier := by
       rw [edgeToCarrier_range]
       exact hh
     obtain ⟨r, hr⟩ := hq
-    refine ⟨r, ?_, hr⟩
-    exact (edgeLongitude_core r).symm.trans ((congrArg edgeLongitude hr).trans hc)
+    exact ⟨r, (edgeLongitude_core r).symm.trans ((congrArg edgeLongitude hr).trans hc), hr⟩
 
 theorem radialEdgeCircle_rim (c : Circle) :
     edgeToCarrier '' {q | radialEdgeProjection q = c ∧ (𝓡∂ 3).IsBoundaryPoint q} =
@@ -56,11 +53,10 @@ theorem radialEdgeCircle_rim (c : Circle) :
       rw [edgeToCarrier_range]
       exact hh.le
     obtain ⟨r, hr⟩ := hq
-    refine ⟨r, ⟨?_, ?_⟩, hr⟩
-    · exact (edgeLongitude_core r).symm.trans ((congrArg edgeLongitude hr).trans hc)
-    · apply radialEdge_boundary_iff.mpr
-      change height (edgeToCarrier r) = -(3 / 4 : ℝ)
-      exact (congrArg height hr).trans hh
+    refine ⟨r, ⟨(edgeLongitude_core r).symm.trans ((congrArg edgeLongitude hr).trans hc), ?_⟩, hr⟩
+    apply radialEdge_boundary_iff.mpr
+    change height (edgeToCarrier r) = -(3 / 4 : ℝ)
+    exact (congrArg height hr).trans hh
 
 def radialEdgeComponentsLink :
     EdgeComponentsLink radialEdgeBundle radialEdgeComponentModels radialEdgeLayer where

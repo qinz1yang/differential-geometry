@@ -21,7 +21,13 @@ theorem cuspEnd_height (b : Bool) (t : Torus) :
     cliffordHeight (cuspEnd b t).val = if b then -(1 / 4 : ℝ) else 0 := by
   change cliffordHeight (cliffordSeam.{0} (cuspProductParam (t, Assembly.iccEnd b))) = _
   rw [cuspProductPoint_height]
-  cases b <;> norm_num [Assembly.iccEnd]
+  have hval : (Assembly.iccEnd b).val = if b then 1 else 0 := by cases b <;> rfl
+  rw [hval]
+  cases b
+  · change -((0 : ℝ) / 4) = 0
+    simp
+  · change -((1 : ℝ) / 4) = -(1 / 4)
+    rfl
 
 theorem cuspEnd_range (b : Bool) :
     range (cuspEnd b) = {p | cliffordHeight p.val = if b then -(1 / 4 : ℝ) else 0} := by
@@ -34,7 +40,12 @@ theorem cuspEnd_range (b : Bool) :
       apply Subtype.ext
       change -4 * cliffordHeight p.val = (Assembly.iccEnd b).val
       rw [hp]
-      cases b <;> norm_num [Assembly.iccEnd]
+      have hval : (Assembly.iccEnd b).val = if b then 1 else 0 := by cases b <;> rfl
+      rw [hval]
+      cases b
+      · change -4 * (0 : ℝ) = 0
+        simp
+      · norm_num
     refine ⟨(cuspProductInv p).1, ?_⟩
     change cuspProductMap ((cuspProductInv p).1, Assembly.iccEnd b) = p
     rw [← ht]
@@ -65,6 +76,8 @@ theorem cuspEndPoint_height (b : Bool) :
 
 theorem cuspEnd_component (b : Bool) :
     connectedComponentIn ((𝓡∂ 3).boundary cuspSet) (cuspEndPoint b) = range (cuspEnd b) := by
+  have hlt41 : -(1 / 4 : ℝ) < -(1 / 8 : ℝ) := by norm_num
+  have hlt80 : -(1 / 8 : ℝ) < 0 := by norm_num
   let C := connectedComponentIn ((𝓡∂ 3).boundary cuspSet) (cuspEndPoint b)
   have hpoint : cuspEndPoint b ∈ (𝓡∂ 3).boundary cuspSet :=
     cuspEnd_in_boundary b (mem_range_self (1, 1))
@@ -77,15 +90,15 @@ theorem cuspEnd_component (b : Bool) :
     intro p hp
     have hh := cusp_boundary_iff.mp (hsub hp)
     rcases hh with hh | hh
-    · exact Or.inl (by change cliffordHeight p.val < _; rw [hh]; norm_num)
-    · exact Or.inr (by change _ < cliffordHeight p.val; rw [hh]; norm_num)
+    · exact Or.inl (show cliffordHeight p.val < -(1 / 8 : ℝ) from hh.symm ▸ hlt41)
+    · exact Or.inr (show -(1 / 8 : ℝ) < cliffordHeight p.val from hh.symm ▸ hlt80)
   have hdis : Disjoint {p : cuspSet | cliffordHeight p.val < -(1 / 8 : ℝ)}
       {p | -(1 / 8 : ℝ) < cliffordHeight p.val} := by
     refine Set.disjoint_left.mpr ?_
     intro p hp hq
     change cliffordHeight p.val < -(1 / 8 : ℝ) at hp
     change -(1 / 8 : ℝ) < cliffordHeight p.val at hq
-    linarith
+    exact absurd (hp.trans hq) (lt_irrefl _)
   have hcases := (isPreconnected_connectedComponentIn : IsPreconnected C).subset_or_subset
     (isOpen_lt hcont continuous_const) (isOpen_lt continuous_const hcont) hdis hcover
   apply Set.Subset.antisymm
@@ -99,11 +112,11 @@ theorem cuspEnd_component (b : Bool) :
         · have hhx := hl hmem
           change cliffordHeight (cuspEndPoint false).val < -(1 / 8 : ℝ) at hhx
           rw [hx] at hhx
-          norm_num at hhx
+          exact absurd (hlt80.trans hhx) (lt_irrefl _)
         · exact hr hp
       rcases hh with hh | hh
       · rw [hh] at hv
-        norm_num at hv
+        exact absurd (hlt41.trans hv) (lt_irrefl _)
       · exact hh
     · have hx : cliffordHeight (cuspEndPoint true).val = -(1 / 4 : ℝ) :=
         cuspEndPoint_height true
@@ -113,11 +126,11 @@ theorem cuspEnd_component (b : Bool) :
         · have hhx := hr hmem
           change -(1 / 8 : ℝ) < cliffordHeight (cuspEndPoint true).val at hhx
           rw [hx] at hhx
-          norm_num at hhx
+          exact absurd (hlt41.trans hhx) (lt_irrefl _)
       rcases hh with hh | hh
       · exact hh
       · rw [hh] at hv
-        norm_num at hv
+        exact absurd (hlt80.trans hv) (lt_irrefl _)
   · exact (cuspEnd_preconnected b).subset_connectedComponentIn
       (mem_range_self (1, 1)) (cuspEnd_in_boundary b)
 

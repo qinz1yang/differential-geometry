@@ -20,22 +20,21 @@ private theorem handleSublevel_section_range (y : ClosedCell 2 × Set.Icc (0 : �
         ⟨(standardLoopBallHandleCycle.handle ⟨0, standardLoopBallHandleCycle.len_pos⟩).map y, hd⟩)
         ∈ Set.range (standardLoopBallHandleCycle.handle
           ⟨0, standardLoopBallHandleCycle.len_pos⟩).map := by
-  let q : ModelSpace := (y.1.val, y.2.val)
-  have hy : q ∈ loopActualHandleChart.source := by
+  have hy : (y.1.val, y.2.val) ∈ loopActualHandleChart.source := by
     rw [loopActualHandleChart_source]
     change ‖y.1.val‖ < 13 / 10 ∧ -1 / 4 < y.2.val ∧ y.2.val < 5 / 4
     constructor
-    · linarith [y.1.property]
-    · constructor <;> linarith [y.2.property.1, y.2.property.2]
-  have he : loopActualHandleChart q = (standardLoopBallHandleCycle.handle
-      ⟨0, standardLoopBallHandleCycle.len_pos⟩).map y := loopActualHandleChart_handle y
-  have hdq : loopActualHandleChart q ∈ loopCircleDomain := by rw [he]; exact hd
-  have hpair : (⟨loopActualHandleChart q, hdq⟩ : loopCircleDomain) =
-      ⟨(standardLoopBallHandleCycle.handle ⟨0, standardLoopBallHandleCycle.len_pos⟩).map y, hd⟩ :=
+    · linarith only [y.1.property]
+    · constructor <;> linarith only [y.2.property.1, y.2.property.2]
+  have he := loopActualHandleChart_handle y
+  have hdq : loopActualHandleChart (y.1.val, y.2.val) ∈ loopCircleDomain := by
+    rw [he]; exact hd
+  have hpair : (⟨loopActualHandleChart (y.1.val, y.2.val), hdq⟩ : loopCircleDomain) =
+      ⟨_, hd⟩ :=
     Subtype.ext he
-  let r := loopHandleRotation q 1
+  let r := loopHandleRotation (y.1.val, y.2.val) 1
   let yr : ClosedCell 2 × Set.Icc (0 : ℝ) 1 := (⟨r.1, by
-    change ‖(loopHandleRotation q 1).1‖ ≤ 1
+    change ‖(loopHandleRotation (y.1.val, y.2.val) 1).1‖ ≤ 1
     rw [loopHandleRotation_norm]
     exact y.1.property⟩, ⟨r.2, y.2.property⟩)
   have hs := loopHandleRotation_section hy hdq
@@ -68,7 +67,7 @@ theorem loopHandleProjection_coreNonpos (y : ClosedCell 2 × Set.Icc (0 : ℝ) 1
   have hh : cliffordHeight (loopCircleSection z) ≤ 0 := hs
   rw [loopCircleSection_height] at hh
   change 1 / 8 - ‖z.val‖ ^ 2 ≤ 0
-  linarith
+  linarith only [hh]
 
 theorem loopHandleProjection_rimBase (y : ClosedCell 2 × Set.Icc (0 : ℝ) 1)
     (hr : y.1 ∈ diskRim)
@@ -79,8 +78,7 @@ theorem loopHandleProjection_rimBase (y : ClosedCell 2 × Set.Icc (0 : ℝ) 1)
   apply loopCircleCornerBase_sublevel.mpr
   intro l
   fin_cases l
-  · change loopHandleDefining (loopCircleProjection
-      ⟨(standardLoopBallHandleCycle.handle ⟨0, standardLoopBallHandleCycle.len_pos⟩).map y, hd⟩) ≤ 0
+  · change loopHandleDefining _ ≤ 0
     rw [loopHandleProjection_middle y hd, mem_diskRim_iff.mp hr]
     norm_num
   · exact loopHandleProjection_ballNonpos y hd
@@ -91,10 +89,10 @@ theorem loopHandleBase_cornerBase (t : Set.Icc (0 : ℝ) 1) :
   let w := circleRimPoint (1 : Circle)
   let p := (standardLoopBallHandleCycle.handle
     ⟨0, standardLoopBallHandleCycle.len_pos⟩).map (w, t)
-  have hr : p ∈ (fun x : ClosedCell 2 => (standardLoopBallHandleCycle.handle
-      ⟨0, standardLoopBallHandleCycle.len_pos⟩).map (x, t)) '' diskRim :=
-    ⟨w, circleRimPoint_mem_diskRim 1, rfl⟩
-  rw [loopHandle_vertical_fibre] at hr
+  have hfib := loopHandle_vertical_fibre t
+  have hr : p ∈ Subtype.val '' (loopCircleProjection ⁻¹' {loopHandleBase t}) := by
+    rw [← hfib]
+    exact ⟨w, circleRimPoint_mem_diskRim 1, rfl⟩
   obtain ⟨q, hq, hqp⟩ := hr
   have hpq : q.val = p := hqp
   have hd : p ∈ loopCircleDomain := by rw [← hpq]; exact q.property

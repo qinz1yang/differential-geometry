@@ -29,10 +29,8 @@ theorem radialFibrePoint_mem (b : radialCircleBase) :
 theorem radial_fibre_height (b : radialCircleBase) (p : carrier.Carrier)
     (hp : p ∈ radialCircleBundle.fibre b) : height p = 1 - 2 * ‖b.val.val‖ ^ 2 := by
   obtain ⟨q, hq, rfl⟩ := hp
-  have hproj : radialCircleProjection q = b := hq
-  have hh := radialCircleProjection_height q
-  rw [hproj] at hh
-  exact hh
+  exact (radialCircleProjection_height q).trans
+    (congrArg (fun b' : radialCircleBase => 1 - 2 * ‖b'.val.val‖ ^ 2) hq)
 
 theorem radial_fibre_level_iff {b : radialCircleBase} {t : ℝ} :
     radialCircleBundle.fibre b ⊆ {p | height p = t} ↔ 1 - 2 * ‖b.val.val‖ ^ 2 = t := by
@@ -40,8 +38,7 @@ theorem radial_fibre_level_iff {b : radialCircleBase} {t : ℝ} :
   · intro h
     have ht := h (radialFibrePoint_mem b)
     change height (radialFibrePoint b).val = t at ht
-    rw [radial_fibre_height b _ (radialFibrePoint_mem b)] at ht
-    exact ht
+    exact (radial_fibre_height b _ (radialFibrePoint_mem b)).symm.trans ht
   · intro ht p hp
     change height p = t
     exact (radial_fibre_height b p hp).trans ht
@@ -50,7 +47,7 @@ theorem radial_fibre_horizontal_iff {b : radialCircleBase} {F : radialSlims.Resi
     radialCircleBundle.fibre b ⊆ radialSlims.residualSet F ↔
       ‖b.val.val‖ ^ 2 = (3 / 4 : ℝ) := by
   rw [radial_residual_height, radial_fibre_level_iff]
-  constructor <;> intro h <;> linarith
+  constructor <;> intro h <;> linarith only [h]
 
 theorem radial_wholeVertical_height (C : radialEdgeBundle.EdgeBaseComponent) :
     radialEdgeBundle.wholeVertical C = {p | height p = -(3 / 4 : ℝ)} := by
@@ -63,7 +60,7 @@ theorem radial_fibre_vertical_iff {b : radialCircleBase}
     radialCircleBundle.fibre b ⊆ radialEdgeBundle.wholeVertical C ↔
       ‖b.val.val‖ ^ 2 = (7 / 8 : ℝ) := by
   rw [radial_wholeVertical_height, radial_fibre_level_iff]
-  constructor <;> intro h <;> linarith
+  constructor <;> intro h <;> linarith only [h]
 
 theorem radial_newEnd_unique (e : radialSlims.NewEnd) : e = radialNewEnd := by
   apply Subtype.ext
@@ -114,10 +111,10 @@ theorem radial_fibre_face_iff {l : Fin 2} {b : radialCircleBase} :
   · change radialCircleBundle.fibre b ⊆ radialSlims.residualSet radialResidualFace ↔
       (3 / 4 : ℝ) - ‖b.val.val‖ ^ 2 = 0
     rw [radial_fibre_horizontal_iff]
-    constructor <;> intro h <;> linarith
+    constructor <;> intro h <;> linarith only [h]
   · change radialCircleBundle.fibre b ⊆ radialEdgeBundle.wholeVertical radialBaseComponent ↔
       ‖b.val.val‖ ^ 2 - (7 / 8 : ℝ) = 0
     rw [radial_fibre_vertical_iff]
-    constructor <;> intro h <;> linarith
+    constructor <;> intro h <;> linarith only [h]
 
 end GC.GraphManifold.Assembly.FC39P0.X135Radial

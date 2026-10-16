@@ -38,13 +38,13 @@ theorem radial_second_remainder :
   simp only [mem_sdiff, mem_ofPred_eq]
   constructor
   · rintro ⟨hu, hn⟩
-    by_contra! hs
-    exact hn ⟨hs, hu⟩
+    by_contra hs
+    exact hn ⟨not_le.mp hs, hu⟩
   · intro hs
     constructor
-    · linarith
+    · exact le_trans hs (by norm_num)
     · rintro ⟨h, _⟩
-      linarith
+      exact absurd hs (not_le.mpr h)
 
 theorem radial_first_remainder :
     regionM1 radialZeros radialCuspCores =
@@ -65,7 +65,7 @@ theorem radial_first_remainder :
   unfold regionM1
   rw [hz, empty_union, hc, radial_cusp_interior]
   ext p
-  simp
+  simp only [mem_compl_iff, mem_ofPred_eq, not_lt]
 
 theorem radial_slim_union : radialSlims.union = range slimToCarrier := by
   unfold SlimPiecesV2.union
@@ -90,7 +90,7 @@ theorem radial_edge_height : radialEdgeBundle.edgePiece =
     exact hq.2
   · intro hp
     change height p ≤ -(3 / 4 : ℝ) at hp
-    have hn : height p < 0 := by linarith
+    have hn : height p < 0 := lt_of_le_of_lt hp (by norm_num)
     exact ⟨⟨p, hn⟩, ⟨mem_univ _, hp⟩, rfl⟩
 
 theorem radial_edge_relative : relInt (regionM2 radialSlims) radialEdgeBundle.edgePiece =
@@ -102,7 +102,7 @@ theorem radial_edge_relative : relInt (regionM2 radialSlims) radialEdgeBundle.ed
   · exact And.left
   · intro hp
     change height p < -(3 / 4 : ℝ) at hp
-    exact ⟨hp, by linarith⟩
+    exact ⟨hp, le_trans hp.le (by norm_num)⟩
 
 theorem radial_M3_circle : regionM3 radialSlims radialEdgeBundle =
     radialCircleBundle.region := by

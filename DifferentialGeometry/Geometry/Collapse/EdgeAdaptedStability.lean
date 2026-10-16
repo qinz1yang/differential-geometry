@@ -63,10 +63,9 @@ private theorem edgeCoordinateGradientLift_pairing (g : SmoothRiemannianMetric I
   simp only [edgeCoordinateGradientLift, sum_apply, smulRight_apply]
   rw [sum_inner]
   simp only [hEnorm.inner_eq, map_smul, smul_apply, smul_eq_mul,
-    EuclideanSpace.inner_eq_star_dotProduct, dotProduct]
-  simp only [PiLp.proj_apply, star_trivial, Pi.star_apply]
-  apply Finset.sum_congr rfl
-  intro j _hj
+    EuclideanSpace.inner_eq_star_dotProduct, dotProduct, PiLp.proj_apply, star_trivial,
+    Pi.star_apply]
+  refine Finset.sum_congr rfl fun j _hj => ?_
   have hg := inner_gradientFun g (fun z => χ z j) y w
   change g.inner y (gradFun g (fun z => χ z j) y) w = _ at hg
   rw [hg, edgeCoordinate_deriv χ hχ]
@@ -83,7 +82,12 @@ theorem edgeCoordinateGradientGram_entry (g : SmoothRiemannianMetric I M)
       g.inner y (gradFun g (fun z => χ z i) y) (gradFun g (fun z => χ z j) y) := by
   have he : edgeCoordinateGradientLift g χ y (PiLp.single 2 j 1) =
       gradFun g (fun z => χ z j) y := by
-    fin_cases j <;> simp [edgeCoordinateGradientLift]
+    rw [edgeCoordinateGradientLift, sum_apply,
+      Finset.sum_eq_single j (fun b _ hb => by
+        rw [smulRight_apply, PiLp.proj_apply,
+          PiLp.single_eq_of_ne _ hb, zero_smul])
+      (by simp)]
+    rw [smulRight_apply, PiLp.proj_apply, PiLp.single_eq_same, one_smul]
   simp only [edgeCoordinateGradientGram, comp_apply, he]
   rw [← edgeCoordinate_deriv χ hχ]
   exact (inner_gradientFun g (fun z => χ z i) y _).symm
@@ -115,17 +119,21 @@ theorem rankTwo_adapted_of_buffered_perturbation (g : SmoothRiemannianMetric I M
  := by
   have hder (y : M) (hy : y ∈ ball x 300) :
       ‖mvfderiv I J y - mvfderiv I χ y‖ ≤ γ / 100 := by
-    refine opNorm_le_bound _ (by positivity) fun w => ?_
-    simpa only [sub_apply, norm_tangent_eq_sqrt_gInner hEnorm] using hDJ y hy w
+    refine opNorm_le_bound _ (div_nonneg hγ.le (by norm_num)) fun w => ?_
+    rw [sub_apply, norm_tangent_eq_sqrt_gInner hEnorm]
+    exact hDJ y hy w
+  have hJd (y : M) (hy : y ∈ ball x 300) :
+      MDifferentiableAt I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) J y :=
+    (hJ.contMDiffAt (isOpen_ball.mem_nhds hy)).mdifferentiableAt (by simp)
+  have hχd (y : M) (hy : y ∈ ball x 300) :
+      MDifferentiableAt I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) χ y :=
+    (hχ.contMDiffAt (isOpen_ball.mem_nhds hy)).mdifferentiableAt (by simp)
   have hd (y : M) (hy : y ∈ ball x 300) :
       MDifferentiableAt I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) (fun z => J z - χ z) y :=
-    ((hJ.contMDiffAt (isOpen_ball.mem_nhds hy)).mdifferentiableAt (by simp)).sub
-      ((hχ.contMDiffAt (isOpen_ball.mem_nhds hy)).mdifferentiableAt (by simp))
+    (hJd y hy).sub (hχd y hy)
   have hc (y : M) (hy : y ∈ ball x 300) :
       mvfderiv I (fun z => J z - χ z) y = mvfderiv I J y - mvfderiv I χ y :=
-    _root_.mvfderiv_sub
-      ((hJ.contMDiffAt (isOpen_ball.mem_nhds hy)).mdifferentiableAt (by simp))
-      ((hχ.contMDiffAt (isOpen_ball.mem_nhds hy)).mdifferentiableAt (by simp))
+    _root_.mvfderiv_sub (hJd y hy) (hχd y hy)
   have hscalar (a : EuclideanSpace ℝ (Fin 2)) (y : M) (hy : y ∈ ball x 300)
       (w : TangentSpace I y) :
       mvfderiv I (fun z => inner ℝ a (J z - χ z)) y w =
@@ -157,7 +165,13 @@ theorem rankTwo_adapted_of_buffered_perturbation (g : SmoothRiemannianMetric I M
     have hb : ‖(mvfderiv I J y - mvfderiv I χ y) V‖ ≤ γ / 100 * ‖V‖ :=
       (le_opNorm _ V).trans (mul_le_mul_of_nonneg_right (hder y hy) (norm_nonneg V))
     have hn := norm_nonneg V
-    have hg : ‖V‖ ≤ γ / 100 := by nlinarith
+    have h2 : ‖V‖ * ‖V‖ ≤ γ / 100 * ‖V‖ := by
+      simpa only [pow_two] using hh.trans hb
+    have hg : ‖V‖ ≤ γ / 100 := by
+      rcases eq_or_lt_of_le hn with h0 | hpos
+      · rw [← h0]
+        exact div_nonneg hγ.le (by norm_num)
+      · exact le_of_mul_le_mul_right h2 hpos
     simpa only [← norm_tangent_eq_sqrt_gInner hEnorm] using hg
   have hmetric := vector_adapted_metric_clauses_riemannian g hEnorm hχx hχL hχI hχI' hD hgrad
   refine ⟨?_, hmetric.1, hmetric.2.1, hmetric.2.2, ?_⟩
@@ -166,18 +180,16 @@ theorem rankTwo_adapted_of_buffered_perturbation (g : SmoothRiemannianMetric I M
     let : InnerProductSpace ℝ (TangentSpace I y) :=
       Bundle.instInnerProductSpaceReal (E := fun z : M => TangentSpace I z) y
     let : CompleteSpace (TangentSpace I y) := FiniteDimensional.complete ℝ _
-    have hχy := (hχ.contMDiffAt (isOpen_ball.mem_nhds hy300)).mdifferentiableAt (by simp)
-    have hlift : edgeCoordinateGradientLift g χ y = adjoint (mvfderiv I χ y) := by
-      apply (eq_adjoint_iff _ _).mpr
-      exact edgeCoordinateGradientLift_pairing g hEnorm χ hχy
+    have hχy := hχd y hy300
+    have hlift := (eq_adjoint_iff _ _).mpr (edgeCoordinateGradientLift_pairing g hEnorm χ hχy)
     have hg : ‖(mvfderiv I χ y).comp (adjoint (mvfderiv I χ y)) - 1‖ < γ / 4 := by
       rw [← hlift]
       exact hgram y hy300
     let γ' := (γ + 1 / 100) / 2
-    have hgg : γ < γ' := by dsimp [γ']; linarith
-    apply surjective_of_gram_perturbation (γ := γ') (by dsimp [γ']; linarith)
-    · exact hg.trans (by linarith)
-    · exact (hder y hy300).trans_lt (by linarith)
+    have hgg : γ < γ' := by dsimp [γ']; linarith only [hγ1]
+    apply surjective_of_gram_perturbation (γ := γ') (by dsimp [γ']; linarith only [hγ1])
+    · exact hg.trans (by linarith only [hgg])
+    · exact (hder y hy300).trans_lt (by linarith only [hgg])
   · intro y hy z hz hlen w hw
     have hz' : z ∈ ball x (400 / γ) :=
       ball_subset_ball (div_le_div_of_nonneg_right (by norm_num) hγ.le) hz

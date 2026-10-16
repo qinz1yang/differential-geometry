@@ -109,14 +109,38 @@ theorem uW_lt_kap_of_height_STR {p : Wc.Carrier} (h : X135Radial.height p = -(1 
   have h2 := uW_le_norm_STR p
   have h3 := norm_nonneg (sphereSecond p.val)
   rw [h] at h1
-  nlinarith only [h1, h2, h3]
+  have h4 : ‖sphereSecond p.val‖ ^ 2 = (5 : ℝ) / 8 := by
+    rw [h1]
+    norm_num
+  have h5 : ‖sphereSecond p.val‖ < 4 / 5 := by
+    have h6 : ‖sphereSecond p.val‖ ^ 2 < ((4 : ℝ) / 5) ^ 2 := by
+      rw [h4]
+      norm_num
+    have h7 : |‖sphereSecond p.val‖| < |(4 : ℝ) / 5| := sq_lt_sq.mp h6
+    rw [abs_of_nonneg h3, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 4 / 5)] at h7
+    exact h7
+  exact lt_of_le_of_lt h2 h5
 
 theorem height_lt_of_uW_STR {p : Wc.Carrier} (h : uW_STR p = 4 / 5) :
     X135Radial.height p < -(1 / 4 : ℝ) := by
   have h1 := norm_second_sq_STR p
   have h2 : uW_STR p ≤ ‖sphereSecond p.val‖ := uW_le_norm_STR p
   have h3 : (4 / 5 : ℝ) ≤ ‖sphereSecond p.val‖ := by rw [← h]; exact h2
-  nlinarith only [h1, h3]
+  have h4 : ((4 : ℝ) / 5) ^ 2 ≤ ‖sphereSecond p.val‖ ^ 2 := by
+    rw [pow_two, pow_two]
+    exact mul_le_mul h3 h3 (by norm_num) (norm_nonneg _)
+  rw [h1] at h4
+  have h5 : X135Radial.height p ≤ -(7 / 25 : ℝ) := by
+    have h6 : ((4 : ℝ) / 5) ^ 2 * 2 ≤ 1 - X135Radial.height p :=
+      (le_div_iff₀ (by norm_num : (0 : ℝ) < 2)).mp h4
+    norm_num at h6
+    have h7 : X135Radial.height p ≤ 1 - 32 / 25 := (le_sub_iff_add_le).mpr (by
+      have h8 := le_sub_iff_add_le.mp h6
+      rwa [add_comm] at h8)
+    have h9 : (1 : ℝ) - 32 / 25 = -(7 / 25 : ℝ) := by norm_num
+    rw [h9] at h7
+    exact h7
+  exact lt_of_le_of_lt h5 (by norm_num)
 
 theorem regionM1_eq_STR :
     regionM1 ballZeroDomainsL_STR X135Radial.radialCuspCores =
@@ -154,7 +178,7 @@ theorem regionM1_eq_STR :
         rw [this]
         norm_num [kap_STR]
       have hint0 : (𝓡∂ 3).IsInteriorPoint p :=
-        isInteriorPoint_of_height_STR (by linarith)
+        isInteriorPoint_of_height_STR (lt_trans hlt (by norm_num))
       have hf := frequently_gt_of_mfderiv_STR hint0 (ratioL_regular_STR p hz)
       have hev : ∀ᶠ y in nhds p, X135Radial.height y < -(1 / 4 : ℝ) :=
         (isOpen_lt X135Radial.height_continuous continuous_const).mem_nhds hlt
@@ -166,15 +190,16 @@ theorem regionM1_eq_STR :
           exact this
         have hpos : 0 < kap_STR - uW_STR y := by
           by_contra hc
-          have : ratioL_STR y ≤ 0 := by
+          have hle : ratioL_STR y ≤ 0 := by
             change lamMix_STR (sphereSecond y.val) * (kap_STR - (sphereSecond y.val).re) ≤ 0
             exact mul_nonpos_of_nonneg_of_nonpos (lamMix_pos_STR _).le (not_lt.mp hc)
-          linarith
+          exact absurd hy1' (not_lt.mpr hle)
         have h45 : (4 / 5 : ℝ) ≤ uW_STR y := hy
-        norm_num [kap_STR] at hpos
-        linarith
+        have hk45 : kap_STR = 4 / 5 := rfl
+        rw [hk45] at hpos
+        exact absurd h45 (not_le.mpr (sub_pos.mp hpos))
       · have h14 : (-(1 / 4 : ℝ)) ≤ X135Radial.height y := hy
-        linarith
+        exact absurd h14 (not_le.mpr hy2)
     · have hh' : X135Radial.height p = -(1 / 4 : ℝ) := le_antisymm hh hpU
       have hlt := uW_lt_kap_of_height_STR hh'
       have hz : X135Radial.cuspDefiner p = 0 := by
@@ -182,30 +207,31 @@ theorem regionM1_eq_STR :
         rw [hh']
         norm_num
       have hint0 : (𝓡∂ 3).IsInteriorPoint p :=
-        isInteriorPoint_of_height_STR (by linarith)
+        isInteriorPoint_of_height_STR (by rw [hh']; norm_num)
       have hf := frequently_gt_of_mfderiv_STR hint0 (X135Radial.cuspDefiner_regular p hz)
       have hev : ∀ᶠ y in nhds p, uW_STR y < 4 / 5 :=
         (isOpen_lt continuous_uW_STR continuous_const).mem_nhds hlt
       obtain ⟨y, hy1, hy2, hy3⟩ := (hf.and_eventually (hev.and hU)).exists
       have hy1' : X135Radial.height y < -(1 / 4 : ℝ) := by
-        have : X135Radial.cuspDefiner p < X135Radial.cuspDefiner y := hy1
-        change -(1 / 4 : ℝ) - X135Radial.height p < -(1 / 4 : ℝ) - X135Radial.height y at this
-        linarith
+        have hcd : X135Radial.cuspDefiner p < X135Radial.cuspDefiner y := hy1
+        change -(1 / 4 : ℝ) - X135Radial.height p < -(1 / 4 : ℝ) - X135Radial.height y at hcd
+        rw [hh'] at hcd
+        rw [sub_self] at hcd
+        exact sub_pos.mp hcd
       rcases hy3 with hy | hy
-      · have : (4 / 5 : ℝ) ≤ uW_STR y := hy
-        linarith
-      · have : (-(1 / 4 : ℝ)) ≤ X135Radial.height y := hy
-        linarith
+      · have h45 : (4 / 5 : ℝ) ≤ uW_STR y := hy
+        exact absurd h45 (not_le.mpr hy2)
+      · have h14 : (-(1 / 4 : ℝ)) ≤ X135Radial.height y := hy
+        exact absurd h14 (not_le.mpr hy1')
 
 
 /-! ## The edge piece as an explicit set -/
 
 theorem lam1_pos_of_STR {q : ℂ} (hre : q.re < ‖q‖) (hk : kap_STR < ‖q‖) : 0 < lam1_STR q := by
   have hk0 : 0 < kap_STR := by norm_num [kap_STR]
+  have hq0 : 0 < ‖q‖ := lt_trans hk0 hk
   unfold lam1_STR
-  apply div_pos
-  · linarith
-  · exact mul_pos (sub_pos.mpr hre) (by linarith)
+  exact div_pos (mul_pos (by norm_num) hq0) (mul_pos (sub_pos.mpr hre) (add_pos hq0 hk0))
 
 theorem kap_lt_norm_of_edgeParent_STR {w : Wc.Carrier} (hw : w ∈ edgeParent_STR) :
     kap_STR < ‖sphereSecond w.val‖ :=
@@ -221,34 +247,38 @@ theorem t_mem_iff_STR {w : Wc.Carrier} (hw : w ∈ edgeParent_STR) :
   set t := tOf_STR (sphereSecond w.val) with ht
   constructor
   · rintro ⟨h0, h1⟩
-    have : 0 ≤ 4 * t * (1 - t) := by
-      have := mul_nonneg h0 (sub_nonneg.mpr h1)
-      linarith
-    rw [hid] at this
+    have h4t : 0 ≤ 4 * t * (1 - t) :=
+      mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 4) h0) (sub_nonneg.mpr h1)
+    rw [hid] at h4t
     by_contra hcon
     have hlt : kap_STR < (sphereSecond w.val).re := not_le.mp hcon
-    have : lam1_STR (sphereSecond w.val) * (kap_STR - (sphereSecond w.val).re) < 0 :=
-      mul_neg_of_pos_of_neg hl (by linarith)
-    linarith
+    have hneg : lam1_STR (sphereSecond w.val) * (kap_STR - (sphereSecond w.val).re) < 0 :=
+      mul_neg_of_pos_of_neg hl (sub_neg.mpr hlt)
+    exact absurd h4t (not_le.mpr hneg)
   · intro hu
     have h0 : 0 ≤ lam1_STR (sphereSecond w.val) * (kap_STR - (sphereSecond w.val).re) :=
-      mul_nonneg hl.le (by
-        have hu' : (sphereSecond w.val).re ≤ kap_STR := hu
-        linarith)
+      mul_nonneg hl.le (sub_nonneg.mpr hu)
     rw [← hid] at h0
     constructor
     · by_contra hcon
-      have : t < 0 := not_le.mp hcon
-      nlinarith only [h0, this]
+      have ht0 : t < 0 := not_le.mp hcon
+      have hlt0 : 4 * t * (1 - t) < 0 :=
+        mul_neg_of_neg_of_pos (mul_neg_of_pos_of_neg (by norm_num : (0 : ℝ) < 4) ht0)
+          (sub_pos.mpr (lt_trans ht0 zero_lt_one))
+      exact absurd h0 (not_le.mpr hlt0)
     · by_contra hcon
-      have : 1 < t := not_le.mp hcon
-      nlinarith only [h0, this]
+      have ht1 : 1 < t := not_le.mp hcon
+      have hlt0 : 4 * t * (1 - t) < 0 :=
+        mul_neg_of_pos_of_neg (mul_pos (by norm_num : (0 : ℝ) < 4) (lt_trans zero_lt_one ht1))
+          (sub_neg.mpr ht1)
+      exact absurd h0 (not_le.mpr hlt0)
 
 theorem height_eq_of_first_STR (w : Wc.Carrier) :
     X135Radial.height w = 2 * ‖sphereFirst w.val‖ ^ 2 - 1 := by
-  have := norm_sphereFirst_sq_eq w.val
+  have h := norm_sphereFirst_sq_eq w.val
   change cliffordHeight w.val = _
-  linarith
+  rw [h]
+  ring
 
 theorem edgeSet_eq_STR :
     (cutChoice_STR ballZeroDomainsL_STR).edgeSet =
@@ -263,28 +293,60 @@ theorem edgeSet_eq_STR :
       rw [edgeProj_eq_single_STR hy] at this
       simpa [edgeC2_STR] using this
     refine ⟨?_, ?_⟩
-    · have := (t_mem_iff_STR hy).1 h0
-      norm_num [kap_STR] at this
-      exact this
+    · have h1 := (t_mem_iff_STR hy).1 h0
+      norm_num [kap_STR] at h1
+      exact h1
     · rw [height_eq_of_first_STR]
-      linarith
+      have h2 : 2 * ‖sphereFirst p.val‖ ^ 2 ≤ 2 * (1 / 16 : ℝ) :=
+        mul_le_mul_of_nonneg_left hh' (by norm_num : (0 : ℝ) ≤ 2)
+      have h3 : 2 * (1 / 16 : ℝ) - 1 = -(7 / 8 : ℝ) := by norm_num
+      rw [← h3]
+      exact sub_le_sub_right h2 1
   · rintro ⟨hu, hh⟩
     have hs : ‖sphereFirst p.val‖ ^ 2 ≤ 1 / 16 := by
-      rw [height_eq_of_first_STR] at hh
-      linarith
+      have hs2 : 2 * ‖sphereFirst p.val‖ ^ 2 - 1 ≤ -(7 / 8 : ℝ) := by
+        rw [← height_eq_of_first_STR]
+        exact hh
+      have hs4 : 2 * ‖sphereFirst p.val‖ ^ 2 ≤ (1 : ℝ) / 8 := by
+        have hs5 := sub_le_iff_le_add.mp hs2
+        have hs5' : -(7 / 8 : ℝ) + 1 = (1 : ℝ) / 8 := by norm_num
+        rw [hs5'] at hs5
+        exact hs5
+      have hs6 : ‖sphereFirst p.val‖ ^ 2 * 2 ≤ (1 : ℝ) / 8 := by
+        rw [mul_comm]
+        exact hs4
+      have hs7 : ‖sphereFirst p.val‖ ^ 2 ≤ (1 : ℝ) / 8 / 2 :=
+        (le_div_iff₀ (by norm_num : (0 : ℝ) < 2)).mpr hs6
+      have hs7' : (1 : ℝ) / 8 / 2 = 1 / 16 := by norm_num
+      rw [hs7'] at hs7
+      exact hs7
     have hn := norm_sphereFirst_sq_add p.val
     have hk : kap_STR < ‖sphereSecond p.val‖ := by
       have h0 := norm_nonneg (sphereSecond p.val)
-      norm_num [kap_STR]
-      nlinarith only [hs, hn, h0]
+      change (4 : ℝ) / 5 < ‖sphereSecond p.val‖
+      have h1 : (15 : ℝ) / 16 ≤ ‖sphereSecond p.val‖ ^ 2 := by
+        have h2 : ‖sphereSecond p.val‖ ^ 2 = 1 - ‖sphereFirst p.val‖ ^ 2 := by
+          rw [eq_sub_iff_add_eq, add_comm]
+          exact hn
+        rw [h2]
+        have h3 : (1 : ℝ) - 1 / 16 ≤ 1 - ‖sphereFirst p.val‖ ^ 2 := sub_le_sub_left hs 1
+        have h4 : (1 : ℝ) - 1 / 16 = 15 / 16 := by norm_num
+        rw [← h4]
+        exact h3
+      have h5 : ((4 : ℝ) / 5) ^ 2 < (15 : ℝ) / 16 := by norm_num
+      have h6 : ((4 : ℝ) / 5) ^ 2 < ‖sphereSecond p.val‖ ^ 2 := lt_of_lt_of_le h5 h1
+      have h7 : |((4 : ℝ) / 5)| < |‖sphereSecond p.val‖| := sq_lt_sq.mp h6
+      rw [abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 4 / 5), abs_of_nonneg h0] at h7
+      exact h7
     have hy : p ∈ edgeParent_STR := by
-      refine ⟨by linarith, ?_⟩
-      have : (sphereSecond p.val).re ≤ 4 / 5 := hu
+      refine ⟨lt_of_le_of_lt hs (by norm_num : (1 : ℝ) / 16 < 1 / 4), ?_⟩
+      have hre : (sphereSecond p.val).re ≤ 4 / 5 := hu
       change (sphereSecond p.val).re < ‖sphereSecond p.val‖
-      norm_num [kap_STR] at hk
-      linarith
+      have hk45 : kap_STR = 4 / 5 := rfl
+      rw [hk45] at hk
+      exact lt_of_le_of_lt hre hk
     refine ⟨hy, ?_, hs⟩
-    have h1 := (t_mem_iff_STR hy).2 (by norm_num [kap_STR]; exact hu)
+    have h1 := (t_mem_iff_STR hy).2 hu
     change edgeProj_STR ⟨p, hy⟩ ∈ edgeC2_STR
     rw [edgeProj_eq_single_STR hy]
     simpa [edgeC2_STR] using h1
@@ -317,7 +379,12 @@ theorem continuous_radPath_STR (x₀ : EuclideanSpace ℝ (Fin 3)) :
     Continuous (radPath_STR x₀) := by
   have hf : Continuous fun ε : ℝ => (((1 + ε) * x₀ 0, (1 + ε) * x₀ 1, x₀ 2) : ℝ × ℝ × ℝ) := by
     fun_prop
-  exact contDiff_ofCoords_STI.continuous.comp hf
+  have hg : Continuous fun x : ℝ × ℝ × ℝ => ofCoords_STI x.1 x.2.1 x.2.2 :=
+    contDiff_ofCoords_STI.continuous
+  have hcomp := hg.comp hf
+  rw [show radPath_STR x₀ =
+    (fun ε : ℝ => ofCoords_STI ((1 + ε) * x₀ 0) ((1 + ε) * x₀ 1) (x₀ 2)) from rfl]
+  exact hcomp
 
 /-- Near a point of the level `h = -7/8` of `M₁ ∩ M^edge`, there are points of `M₁` above the
 level (the radial dilation of the disk coordinate in the edge chart). -/
@@ -325,18 +392,36 @@ theorem frequently_above_level_STR {p : Wc.Carrier} (hpu : uW_STR p ≤ 4 / 5)
     (hh : X135Radial.height p = -(7 / 8 : ℝ)) :
     ∃ᶠ y in nhds p, y ∈ M1set_STR ∧ -(7 / 8 : ℝ) < X135Radial.height y := by
   have hs : ‖sphereFirst p.val‖ ^ 2 = 1 / 16 := by
-    rw [height_eq_of_first_STR] at hh
-    linarith
+    rw [norm_sphereFirst_sq_eq]
+    change (1 + X135Radial.height p) / 2 = 1 / 16
+    rw [hh]
+    norm_num
   have hn := norm_sphereFirst_sq_add p.val
   have hk : kap_STR < ‖sphereSecond p.val‖ := by
     have h0 := norm_nonneg (sphereSecond p.val)
-    norm_num [kap_STR]
-    nlinarith only [hs, hn, h0]
+    change (4 : ℝ) / 5 < ‖sphereSecond p.val‖
+    have h1 : ‖sphereSecond p.val‖ ^ 2 = (15 : ℝ) / 16 := by
+      have h2 : ‖sphereSecond p.val‖ ^ 2 + ‖sphereFirst p.val‖ ^ 2 = 1 := by
+        rw [add_comm]
+        exact hn
+      have h3 : ‖sphereSecond p.val‖ ^ 2 = 1 - ‖sphereFirst p.val‖ ^ 2 :=
+        (eq_sub_iff_add_eq).mpr h2
+      rw [h3, hs]
+      norm_num
+    have h5 : ((4 : ℝ) / 5) ^ 2 < (15 : ℝ) / 16 := by norm_num
+    have h6 : ((4 : ℝ) / 5) ^ 2 < ‖sphereSecond p.val‖ ^ 2 := by
+      rw [h1]
+      exact h5
+    have h7 : |((4 : ℝ) / 5)| < |‖sphereSecond p.val‖| := sq_lt_sq.mp h6
+    rw [abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 4 / 5), abs_of_nonneg h0] at h7
+    exact h7
   have hy : p ∈ edgeParent_STR := by
-    refine ⟨by linarith, ?_⟩
-    have : (sphereSecond p.val).re ≤ 4 / 5 := hpu
-    norm_num [kap_STR] at hk
-    linarith
+    refine ⟨by rw [hs]; norm_num, ?_⟩
+    have hre : (sphereSecond p.val).re ≤ 4 / 5 := hpu
+    change (sphereSecond p.val).re < ‖sphereSecond p.val‖
+    have hk45 : kap_STR = 4 / 5 := rfl
+    rw [hk45] at hk
+    exact lt_of_le_of_lt hre hk
   set x₀ := edgeInv_STR p.val with hx₀
   have hρ : rho2_STR x₀ = 1 := by
     rw [hx₀, rho2_edgeInv_STR, hs]

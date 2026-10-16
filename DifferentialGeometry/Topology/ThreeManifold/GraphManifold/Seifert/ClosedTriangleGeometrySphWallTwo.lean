@@ -46,20 +46,15 @@ theorem one_add_conj_mul_div {a : ℝ} {b z : ℂ} (hz : 1 + a * z ≠ 0) (hb : 
     rw [← hcb]
     exact (map_ne_zero _).2 hb
   unfold discA
-  rw [map_div₀, map_sub, conj_ofReal, hcb]
-  have key : 1 + (conj b - a) / (1 + a * conj b) * ((z - a) / (1 + a * z)) =
-      (1 + (a : ℂ) ^ 2) * (1 + conj b * z) / ((1 + a * conj b) * (1 + a * z)) := by
-    rw [div_mul_div_comm, one_add_div (mul_ne_zero hb' hz)]
-    congr 1
-    ring
-  rw [key, mul_div_assoc', eq_div_iff (mul_ne_zero hb' hz), div_mul_eq_mul_div,
-    div_mul_eq_mul_div, div_eq_div_iff hz ha]
+  rw [map_div₀, map_sub, conj_ofReal, hcb, div_mul_div_comm, one_add_div (mul_ne_zero hb' hz),
+    mul_div_assoc', eq_div_iff (mul_ne_zero hb' hz), div_mul_eq_mul_div, div_mul_eq_mul_div,
+    div_eq_div_iff hz ha]
   ring
 
 theorem discA_discInvA {a : ℝ} {u : ℂ} (hu : 1 - a * u ≠ 0) : discA a (discInvA a u) = u := by
   unfold discA discInvA
   have h : 1 + (a : ℂ) * ((u + a) / (1 - a * u)) = (1 + (a : ℂ) ^ 2) / (1 - a * u) := by
-    field_simp
+    rw [eq_div_iff hu, add_mul, one_mul, mul_assoc, div_mul_cancel₀ _ hu]
     ring
   have ha : (1 + (a : ℂ) ^ 2) ≠ 0 := by
     have : (0 : ℝ) < 1 + a ^ 2 := by positivity
@@ -72,12 +67,12 @@ theorem discA_discInvA {a : ℝ} {u : ℂ} (hu : 1 - a * u ≠ 0) : discA a (dis
 theorem one_add_mul_discInvA {a : ℝ} {u : ℂ} (hu : 1 - a * u ≠ 0) :
     1 + a * discInvA a u ≠ 0 := by
   unfold discInvA
+  have h : 1 + (a : ℂ) * ((u + a) / (1 - a * u)) = (1 + (a : ℂ) ^ 2) / (1 - a * u) := by
+    rw [eq_div_iff hu, add_mul, one_mul, mul_assoc, div_mul_cancel₀ _ hu]
+    ring
   have ha : (1 + (a : ℂ) ^ 2) ≠ 0 := by
     have : (0 : ℝ) < 1 + a ^ 2 := by positivity
     exact_mod_cast this.ne'
-  have h : 1 + (a : ℂ) * ((u + a) / (1 - a * u)) = (1 + (a : ℂ) ^ 2) / (1 - a * u) := by
-    field_simp
-    ring
   rw [h]
   exact div_ne_zero ha hu
 
@@ -95,26 +90,20 @@ theorem psiS_wallTwo_angle {a : ℝ} {b κ z : ℂ} (hw₁ : κ * conj (discA a 
     (h1 : 1 + conj b * z ≠ 0) (h1' : 1 + conj b * reflA a κ z ≠ 0) :
     ((psiS b z + psiS b (reflA a κ z) - psiS a z - psiS a (reflA a κ z) : ℝ) : Real.Angle) =
       ((2 * arg (1 + a * b) : ℝ) : Real.Angle) := by
-  set z' := reflA a κ z with hz'
-  set w := discA a z with hw
-  set w₁ := discA a b with hw₁def
-  have hdz' : discA a z' = κ * conj w := discA_discInvA hd
-  have hz'0 : 1 + a * z' ≠ 0 := one_add_mul_discInvA hd
+  have hdz' : discA a (reflA a κ z) = κ * conj (discA a z) := discA_discInvA hd
+  have hz'0 : 1 + a * reflA a κ z ≠ 0 := one_add_mul_discInvA hd
   have hB : (1 + (a : ℂ) * b) ≠ 0 := hb
   have hR := one_add_conj_mul_div hz hb
-  have hR' := one_add_conj_mul_div (z := z') hz'0 hb
-  rw [← hw₁def, ← hw] at hR
-  rw [← hw₁def, hdz'] at hR'
-  have hY' : 1 + conj w₁ * (κ * conj w) = conj (1 + conj w₁ * w) := by
-    have hk : conj w₁ * κ = w₁ := by
-      rw [mul_comm]
-      exact hw₁
-    rw [map_add, map_one, map_mul, conj_conj, ← mul_assoc, hk]
+  have hR' := one_add_conj_mul_div (z := reflA a κ z) hz'0 hb
+  rw [hdz'] at hR'
+  have hY' : 1 + conj (discA a b) * (κ * conj (discA a z)) =
+      conj (1 + conj (discA a b) * discA a z) := by
+    rw [map_add, map_one, map_mul, conj_conj, ← mul_assoc, mul_comm (conj (discA a b)) κ, hw₁]
   rw [hY'] at hR'
   have ha : (1 + (a : ℂ) ^ 2) ≠ 0 := by
     have : (0 : ℝ) < 1 + a ^ 2 := by positivity
     exact_mod_cast this.ne'
-  have hY : 1 + conj w₁ * w ≠ 0 := by
+  have hY : 1 + conj (discA a b) * discA a z ≠ 0 := by
     intro h
     rw [h, mul_zero] at hR
     exact div_ne_zero h1 hz hR
@@ -125,9 +114,10 @@ theorem psiS_wallTwo_angle {a : ℝ} {b κ z : ℂ} (hw₁ : κ * conj (discA a 
   rw [hR, arg_mul_coe_angle hcB hY, arg_conj_div_ofReal _ a] at e1
   rw [hR', arg_mul_coe_angle hcB ((map_ne_zero _).2 hY), arg_conj_div_ofReal _ a,
     arg_conj_coe_angle] at e2
-  have key : ((psiS b z + psiS b z' - psiS a z - psiS a z' : ℝ) : Real.Angle) =
+  have key : ((psiS b z + psiS b (reflA a κ z) - psiS a z - psiS a (reflA a κ z) : ℝ) :
+        Real.Angle) =
       -((arg (1 + conj b * z) : Real.Angle) - arg (1 + a * z)) -
-        ((arg (1 + conj b * z') : Real.Angle) - arg (1 + a * z')) := by
+        ((arg (1 + conj b * reflA a κ z) : Real.Angle) - arg (1 + a * reflA a κ z)) := by
     rw [psiS_ofReal, psiS_ofReal]
     unfold psiS
     simp only [Real.Angle.coe_add, Real.Angle.coe_sub, Real.Angle.coe_neg]

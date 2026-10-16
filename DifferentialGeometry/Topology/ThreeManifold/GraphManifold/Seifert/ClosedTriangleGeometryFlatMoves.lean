@@ -19,6 +19,9 @@ open piece where the move preserves `F`:
 * `S₂⁻¹` on the wall-2 patch (wall rule `theta_wallTwo` with the closing equation).
 -/
 
+set_option trace.profiler true
+set_option trace.profiler.threshold 100
+
 set_option autoImplicit false
 
 noncomputable section
@@ -35,13 +38,16 @@ namespace ClosedTriangle
 open TwoConeFold
 
 theorem eC_int_mul_add (a n : ℤ) (s : ℝ) : eC (a * (s + n)) = eC (a * s) := by
-  rw [show (a : ℝ) * (s + n) = a * s + ((a * n : ℤ) : ℝ) by push_cast; ring, eC_add, eC_int,
-    mul_one]
+  rw [show (a : ℝ) * (s + n) = a * s + ((a * n : ℤ) : ℝ) by rw [Int.cast_mul]; ring, eC_add,
+    eC_int, mul_one]
 
 theorem eC_nat_mul_sub (p : ℕ) (hp : 0 < p) (q : ℤ) (s : ℝ) :
     eC (p * (s - q / p)) = eC (p * s) := by
-  have hp0 : (p : ℝ) ≠ 0 := by exact_mod_cast hp.ne'
-  rw [show (p : ℝ) * (s - q / p) = p * s + ((-q : ℤ) : ℝ) by push_cast; field_simp; ring, eC_add,
+  have hp0 : (p : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hp.ne'
+  rw [show (p : ℝ) * (s - q / p) = p * s + ((-q : ℤ) : ℝ) by
+      rw [mul_sub, ← mul_div_assoc, mul_div_cancel_left₀ _ hp0]
+      push_cast
+      ring, eC_add,
     eC_int, mul_one]
 
 theorem tube_rot {p : ℕ} (hp : 0 < p) {q a b : ℤ} (hb : (p : ℤ) * b - a * q = 1) (w : ℂ)
@@ -51,8 +57,10 @@ theorem tube_rot {p : ℕ} (hp : 0 < p) {q a b : ℤ} (hb : (p : ℤ) * b - a * 
   congr 1
   have key : Circle.exp (-2 * Real.pi / p) * eC (a * (s - q / p)) = eC (a * s) := by
     rw [eC, eC, ← Circle.exp_add]
-    have hb' : ((p : ℝ) * b - a * q) = 1 := by exact_mod_cast hb
-    have hp0 : (p : ℝ) ≠ 0 := by exact_mod_cast hp.ne'
+    have hb' : ((p : ℝ) * b - a * q) = 1 := by
+      simpa only [Int.cast_sub, Int.cast_mul, Int.cast_one, Int.cast_natCast] using
+        congrArg (fun z : ℤ => (z : ℝ)) hb
+    have hp0 : (p : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hp.ne'
     have : -2 * Real.pi / p + 2 * Real.pi * (a * (s - q / p)) =
         2 * Real.pi * (a * s) + ((-b : ℤ) : ℝ) * (2 * Real.pi) := by
       push_cast
@@ -137,7 +145,7 @@ end FlatDatum
 theorem circle_exp_pow_eq_one {p : ℕ} (hp : 0 < p) :
     (Circle.exp (-2 * Real.pi / p) : ℂ) ^ p = 1 := by
   rw [← Circle.coe_pow, ← zpow_natCast, circle_exp_pow]
-  have hp0 : (p : ℝ) ≠ 0 := by exact_mod_cast hp.ne'
+  have hp0 : (p : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hp.ne'
   rw [show (((p : ℤ) : ℝ)) * (-2 * Real.pi / p) = -(2 * Real.pi) by push_cast; field_simp,
     Circle.exp_neg, Circle.exp_two_pi, inv_one, Circle.coe_one]
 
@@ -199,11 +207,24 @@ theorem sOne_screwOne (x : ModelCoordinates) :
   rw [K.coe_pOne] at h2
   change K.screwOne x 2 = _ at h2
   have hp := K.planeOf_screwOne x
+  have hpsi : K.phase.psi K.σ.vertexOne (K.σ.vertexOne +
+      (Circle.exp (-2 * Real.pi / K.σ.p₁) : ℂ) * (planeOf x - K.σ.vertexOne)) -
+      K.phase.psi K.σ.vertexOne (planeOf x) =
+      -(K.c * planeCrossC K.σ.vertexOne ((Circle.exp (-2 * Real.pi / K.σ.p₁) : ℂ) *
+        (planeOf x - K.σ.vertexOne) - (planeOf x - K.σ.vertexOne)) / 2) := by
+    simp only [PhaseData.psi, phase_c, planeCrossC, add_re, add_im, sub_re, sub_im]
+    ring
+  have hsub : K.phase.psi K.σ.vertexOne (K.σ.vertexOne +
+      (Circle.exp (-2 * Real.pi / K.σ.p₁) : ℂ) * (planeOf x - K.σ.vertexOne)) =
+      K.phase.psi K.σ.vertexOne (planeOf x) +
+        -(K.c * planeCrossC K.σ.vertexOne ((Circle.exp (-2 * Real.pi / K.σ.p₁) : ℂ) *
+          (planeOf x - K.σ.vertexOne) - (planeOf x - K.σ.vertexOne)) / 2) := by
+    rw [← hpsi]
+    ring
   unfold sOne betaOne
-  rw [K.apexOne_screwOne, h2, hp]
-  set Wv := (Circle.exp (-2 * Real.pi / K.σ.p₁) : ℂ) * (planeOf x - K.σ.vertexOne)
+  rw [K.apexOne_screwOne, h2, hp, hsub]
   have hℓ := K.ℓ_ne
-  simp only [PhaseData.psi, phase_c, planeCrossC, add_re, add_im, sub_re, sub_im]
+  have hp₁ : (K.σ.p₁ : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr K.p₁_pos.ne'
   field_simp
   ring
 
@@ -213,11 +234,24 @@ theorem sTwo_screwTwo (x : ModelCoordinates) :
   rw [K.coe_pTwo] at h2
   change K.screwTwo x 2 = _ at h2
   have hp := K.planeOf_screwTwo x
+  have hpsi : K.phase.psi K.σ.vertexTwo (K.σ.vertexTwo +
+      (Circle.exp (-2 * Real.pi / K.σ.p₂) : ℂ) * (planeOf x - K.σ.vertexTwo)) -
+      K.phase.psi K.σ.vertexTwo (planeOf x) =
+      -(K.c * planeCrossC K.σ.vertexTwo ((Circle.exp (-2 * Real.pi / K.σ.p₂) : ℂ) *
+        (planeOf x - K.σ.vertexTwo) - (planeOf x - K.σ.vertexTwo)) / 2) := by
+    simp only [PhaseData.psi, phase_c, planeCrossC, add_re, add_im, sub_re, sub_im]
+    ring
+  have hsub : K.phase.psi K.σ.vertexTwo (K.σ.vertexTwo +
+      (Circle.exp (-2 * Real.pi / K.σ.p₂) : ℂ) * (planeOf x - K.σ.vertexTwo)) =
+      K.phase.psi K.σ.vertexTwo (planeOf x) +
+        -(K.c * planeCrossC K.σ.vertexTwo ((Circle.exp (-2 * Real.pi / K.σ.p₂) : ℂ) *
+          (planeOf x - K.σ.vertexTwo) - (planeOf x - K.σ.vertexTwo)) / 2) := by
+    rw [← hpsi]
+    ring
   unfold sTwo betaTwo
-  rw [K.apexTwo_screwTwo, h2, hp]
-  set Wv := (Circle.exp (-2 * Real.pi / K.σ.p₂) : ℂ) * (planeOf x - K.σ.vertexTwo)
+  rw [K.apexTwo_screwTwo, h2, hp, hsub]
   have hℓ := K.ℓ_ne
-  simp only [PhaseData.psi, phase_c, planeCrossC, add_re, add_im, sub_re, sub_im]
+  have hp₂ : (K.σ.p₂ : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr K.p₂_pos.ne'
   field_simp
   ring
 
@@ -226,6 +260,7 @@ theorem sThree_screwThree (x : ModelCoordinates) :
   unfold sThree
   rw [K.two_screwThree]
   have hℓ := K.ℓ_ne
+  have hp₃ : (K.σ.p₃ : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr K.p₃_pos.ne'
   field_simp
   ring
 
@@ -300,7 +335,7 @@ theorem liftM_screwThree {y : ModelCoordinates} (hp : planeOf y ∈ patchOne K.D
     psiC, ← Circle.exp_add]
   congr 1
   have hℓ := K.ℓ_ne
-  have hp3 : (K.σ.p₃ : ℝ) ≠ 0 := by exact_mod_cast K.p₃_pos.ne'
+  have hp3 : (K.σ.p₃ : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr K.p₃_pos.ne'
   have hA : (K.c₀ - (y 2 - K.ℓ * K.q₃ / K.σ.p₃)) / K.ℓ = K.k₁ + K.k₂ + K.k₃ - y 2 / K.ℓ := by
     unfold c₀ k₃
     field_simp
@@ -320,9 +355,11 @@ theorem midpoint_refl_two (σ : EuclidShape) (z : ℂ) : ∃ τ : ℝ,
     rw [hw, EuclidShape.rotTwo]
     linear_combination (-(z - σ.vertexTwo)) * hEE
   have hcE : conj E = exp ((σ.θ₂ : ℂ) * I) := by
-    rw [hE, ← Complex.exp_conj]
+    rw [hE, show -((σ.θ₂ : ℂ) * I) = ((-σ.θ₂ : ℝ) : ℂ) * I by push_cast; ring,
+      EuclidShape.conj_exp_mul_I]
     congr 1
-    simp [map_mul, conj_ofReal, conj_I]
+    push_cast
+    ring
   have h2 : σ.refl 2 z - σ.vertexTwo = -(E * conj w) := by
     change σ.vertexTwo + exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (z - σ.vertexTwo) - σ.vertexTwo = _
     rw [h1, map_neg, map_mul, hcE]
@@ -407,7 +444,7 @@ theorem liftM_rotTwoInv {y : ModelCoordinates} (hp : planeOf y ∈ patchTwo K.D)
     psiC, ← Circle.exp_add, hX]
   congr 1
   have hℓ := K.ℓ_ne
-  have hp2 : (K.σ.p₂ : ℝ) ≠ 0 := by exact_mod_cast K.p₂_pos.ne'
+  have hp2 : (K.σ.p₂ : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr K.p₂_pos.ne'
   have hA : (K.c₀ - (y 2 + K.ℓ * K.q₂ / K.σ.p₂ +
       K.c * (2 * planeCrossC K.σ.vertexTwo ((z + K.σ.refl 2 z) / 2)) / 2)) / K.ℓ =
         K.k₁ - y 2 / K.ℓ - K.c * planeCrossC K.σ.vertexTwo ((z + K.σ.refl 2 z) / 2) / K.ℓ := by

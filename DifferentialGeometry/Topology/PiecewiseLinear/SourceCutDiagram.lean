@@ -92,9 +92,8 @@ theorem sourceSimplexSpace_subset (s : Finset E) :
   subset_closure
 
 theorem sourceFaceRemainder_subset_simplex (N : Set E) (s : Finset E) :
-    sourceFaceRemainder N s ⊆ sourceSimplexSpace s := by
-  apply closure_minimal sdiff_subset
-  exact (s.finite_toSet.isCompact_convexHull ℝ).isClosed
+    sourceFaceRemainder N s ⊆ sourceSimplexSpace s :=
+  closure_minimal sdiff_subset (s.finite_toSet.isCompact_convexHull ℝ).isClosed
 
 theorem sourceTetrahedronRemainder_subset_simplex (N : Set E)
     {K : Geometry.SimplicialComplex ℝ E} (t : SourceTetrahedron K) :
@@ -104,13 +103,12 @@ theorem sourceTetrahedronRemainder_subset_simplex (N : Set E)
 open Classical in
 theorem sourceNeighborhood_subset (K L : Geometry.SimplicialComplex ℝ E) :
     sourceNeighborhood K L ⊆ K.space :=
-  by simpa only [sourceNeighborhood] using
-    (@derivedNeighborhood_space_subset E _ _ (Classical.decEq _) K L)
+  @derivedNeighborhood_space_subset E _ _ (Classical.decEq _) K L
 
 theorem sourceDualCell_subset_neighborhood (K L : Geometry.SimplicialComplex ℝ E)
     (v : SourceVertex K) :
-    sourceDualCell K L v ⊆ sourceNeighborhood K L := by
-  simpa only [sourceDualCell, sourceNeighborhood] using graphDualCell_space_subset K L v.1
+    sourceDualCell K L v ⊆ sourceNeighborhood K L :=
+  graphDualCell_space_subset K L v.1
 
 theorem sourcePatch_subset_remainder (K L : Geometry.SimplicialComplex ℝ E) (N : Set E)
     (t : SourceTetrahedron K) (v : SourceVertex K) :
@@ -128,9 +126,8 @@ theorem sourceDualCell_inter_sourceDualCell
     (hcard : ∀ s ∈ L.faces, s.card ≤ 2) {v w : SourceVertex K}
     (hvw : v.1 ≠ w.1) (he : ({v.1, w.1} : Finset E) ∈ L.faces) :
     sourceDualCell K L ⟨v.1, v.2⟩ ∩ sourceDualCell K L ⟨w.1, w.2⟩ =
-      sourceSplittingDisk K ⟨{v.1, w.1}, hL he, by simp [hvw]⟩ := by
-  simpa only [sourceDualCell, sourceSplittingDisk] using
-    graphDualCell_space_inter K L hL hcard hvw he
+      sourceSplittingDisk K ⟨{v.1, w.1}, hL he, by simp [hvw]⟩ :=
+  graphDualCell_space_inter K L hL hcard hvw he
 
 open Classical in
 theorem sourceDualCell_inter_sourceDualCell_eq_empty
@@ -139,16 +136,15 @@ theorem sourceDualCell_inter_sourceDualCell_eq_empty
     (hvw : v.1 ≠ w.1) (hv : ({v.1} : Finset E) ∈ L.faces)
     (hw : ({w.1} : Finset E) ∈ L.faces)
     (he : ({v.1, w.1} : Finset E) ∉ L.faces) :
-    sourceDualCell K L ⟨v.1, v.2⟩ ∩ sourceDualCell K L ⟨w.1, w.2⟩ = ∅ := by
-  simpa only [sourceDualCell] using
-    graphDualCell_space_inter_eq_empty K L hL hcard hv hw hvw he
+    sourceDualCell K L ⟨v.1, v.2⟩ ∩ sourceDualCell K L ⟨w.1, w.2⟩ = ∅ :=
+  graphDualCell_space_inter_eq_empty K L hL hcard hv hw hvw he
 
 theorem sourceSplittingDisk_inter_sourceNeighborhood
     (K L : Geometry.SimplicialComplex ℝ E) (hL : L.faces ⊆ K.faces)
     (hcard : ∀ s ∈ L.faces, s.card ≤ 2) (e : SourceEdge K)
     (he : e.1 ∈ L.faces) :
-    sourceSplittingDisk K e ∩ L.space = {e.1.centroid ℝ id} := by
-  simpa only [sourceSplittingDisk] using
-    splittingDisk_space_inter K L hL he (by simpa [e.2.2] using hcard)
+    sourceSplittingDisk K e ∩ L.space = {e.1.centroid ℝ id} :=
+  splittingDisk_space_inter K L hL he
+    (fun t ht => le_trans (hcard t ht) (le_of_eq e.2.2.symm))
 
 end DifferentialGeometry.Topology.PiecewiseLinear

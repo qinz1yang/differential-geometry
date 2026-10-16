@@ -52,10 +52,8 @@ theorem exists_torusSeam_of_circle_fibred_level (W : CompactCarrier.{u})
   obtain ⟨δ, hδ, Φ, hsrc, htgt, hzero, hval⟩ := exists_signedCollar_of_isolated_level W O f c
     (hf.mono fun x hx => (hOsub hx).2) ι hι hιO hlev
     (fun x hx hfx => hiso x ⟨(hOsub hx).1.2, ⟨(hOsub hx).2, hU (hOsub hx).2⟩⟩ hfx) hreg
-  let R : (Torus × ℝ) ≃ₘ⟮signedCollarModel, (𝓡 2).prod 𝓘(ℝ, ℝ)⟯ (S × ℝ) :=
-    e.prodCongr (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞)
-  let C : PartialDiffeomorph signedCollarModel W.model (Torus × ℝ) W.Carrier ∞ :=
-    R.toPartialDiffeomorph.trans Φ
+  let R := e.prodCongr (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞)
+  let C := R.toPartialDiffeomorph.trans Φ
   have hCsrc : C.source = signedCollarSource := by
     ext q
     change (q ∈ univ ∧ R q ∈ Φ.source) ↔ -1 < q.2 ∧ q.2 < 1

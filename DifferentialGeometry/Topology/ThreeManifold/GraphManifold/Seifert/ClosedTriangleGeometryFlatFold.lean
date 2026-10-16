@@ -49,7 +49,7 @@ theorem fillingOrder_closedHoleEquiv (j : Fin 3) :
   have h2 := SeifertBlockCharts.fillingSlope_eq_fillingOrder
     (C.fillingSlope_closedHoleEquiv_pos hc h3 j)
   rw [h2] at h1
-  exact_mod_cast h1.symm
+  exact Nat.cast_inj.mp h1.symm
 
 theorem seamDir_closedHoleEquiv_one :
     C.seamDir (C.closedHoleEquiv hc h3 1) = seamFwd ((3 / 2 : ℝ) : ℂ) (C.holeOrder hc h3 1)
@@ -89,9 +89,11 @@ theorem closedChart_seamFwd_one {y : ℂ × Circle} (hy0 : y.1 ≠ 0) (hy : ‖y
           ‖y.1‖ ^ d.fillingOrder (C.closedHoleEquiv hc h3 1) / 2 := norm_seamFwd_sub y
     rw [C.tubeCentre_closedHoleEquiv_one hc h3] at h
     rw [h]
-    have : ‖y.1‖ ^ d.fillingOrder (C.closedHoleEquiv hc h3 1) < 1 :=
+    have h1 : ‖y.1‖ ^ d.fillingOrder (C.closedHoleEquiv hc h3 1) < 1 :=
       pow_lt_one₀ (norm_nonneg _) hy (SeifertBlockCharts.fillingOrder_pos hp).ne'
-    linarith [C.half_lt_collarRadius hp]
+    have h2 : ‖y.1‖ ^ d.fillingOrder (C.closedHoleEquiv hc h3 1) / 2 < 1 / 2 :=
+      div_lt_div_of_pos_right h1 (by norm_num)
+    exact h2.trans (C.half_lt_collarRadius hp)
   rw [C.closedChart_of_innerCollar_one hc h3 hdist, C.seamInv_seamDir hp hy0]
 
 theorem closedChart_seamFwd_two {y : ℂ × Circle} (hy0 : y.1 ≠ 0) (hy : ‖y.1‖ < 1) :
@@ -107,9 +109,11 @@ theorem closedChart_seamFwd_two {y : ℂ × Circle} (hy0 : y.1 ≠ 0) (hy : ‖y
           ‖y.1‖ ^ d.fillingOrder (C.closedHoleEquiv hc h3 2) / 2 := norm_seamFwd_sub y
     rw [C.tubeCentre_closedHoleEquiv_two hc h3, sub_neg_eq_add] at h
     rw [h]
-    have : ‖y.1‖ ^ d.fillingOrder (C.closedHoleEquiv hc h3 2) < 1 :=
+    have h1 : ‖y.1‖ ^ d.fillingOrder (C.closedHoleEquiv hc h3 2) < 1 :=
       pow_lt_one₀ (norm_nonneg _) hy (SeifertBlockCharts.fillingOrder_pos hp).ne'
-    linarith [C.half_lt_collarRadius hp]
+    have h2 : ‖y.1‖ ^ d.fillingOrder (C.closedHoleEquiv hc h3 2) / 2 < 1 / 2 :=
+      div_lt_div_of_pos_right h1 (by norm_num)
+    exact h2.trans (C.half_lt_collarRadius hp)
   rw [C.closedChart_of_innerCollar_two hc h3 hdist, C.seamInv_seamDir hp hy0]
 
 theorem closedChart_outerFwd {y : ℂ × Circle} (hy : ‖y.1‖ < 1) :
@@ -123,19 +127,27 @@ theorem closedChart_outerFwd {y : ℂ × Circle} (hy : ‖y.1‖ < 1) :
     pow_lt_one₀ (norm_nonneg _) hy hP.ne'
   have hpowε : ‖y.1‖ ^ d.fillingOrder (C.closedHoleEquiv hc h3 0) <
       (1 + C.ε) ^ d.fillingOrder (C.closedHoleEquiv hc h3 0) :=
-    pow_lt_pow_left₀ (by linarith [C.ε_pos]) (norm_nonneg _) hP.ne'
+    pow_lt_pow_left₀ (by linarith only [hy, C.ε_pos]) (norm_nonneg _) hP.ne'
   have hn := norm_outerFwd_fst (P := d.fillingOrder (C.closedHoleEquiv hc h3 0))
     (p := (d.fillingSlope (C.closedHoleEquiv hc h3 0)).1)
     (q := (d.fillingSlope (C.closedHoleEquiv hc h3 0)).2)
     (a := C.a (C.closedHoleEquiv hc h3 0)) (b := C.b (C.closedHoleEquiv hc h3 0))
-    (y := y) (by linarith)
+    (y := y) (lt_trans hpow (by norm_num))
   have hR : C.outerCollarRadius (C.closedHoleEquiv hc h3 0) <
       ‖(C.outerSeamDir (C.closedHoleEquiv hc h3 0) y).1‖ := by
     change _ < ‖(outerFwd _ _ _ _ _ y).1‖
     rw [hn]
     unfold SeifertBlockCharts.outerCollarRadius
-    apply max_lt <;> linarith
-  rw [C.closedChart_of_outerCollar hc h3 hR, C.outerSeamInv_outerSeamDir hp (by linarith)]
+    refine max_lt ?_ ?_
+    · have hA : ‖y.1‖ ^ d.fillingOrder (C.closedHoleEquiv hc h3 0) / 2 <
+          (1 + C.ε) ^ d.fillingOrder (C.closedHoleEquiv hc h3 0) / 2 :=
+        div_lt_div_of_pos_right hpowε (by norm_num)
+      exact sub_lt_sub_left hA (7 / 2)
+    · have hB : ‖y.1‖ ^ d.fillingOrder (C.closedHoleEquiv hc h3 0) / 2 < 1 :=
+        lt_trans (div_lt_div_of_pos_right hpow (by norm_num)) (by norm_num : (1 : ℝ) / 2 < 1)
+      exact lt_of_le_of_lt (by norm_num : (5 : ℝ) / 2 ≤ 7 / 2 - 1) (sub_lt_sub_left hB (7 / 2))
+  rw [C.closedChart_of_outerCollar hc h3 hR,
+    C.outerSeamInv_outerSeamDir hp (lt_trans hpow (by norm_num))]
 
 end Data
 
@@ -191,7 +203,8 @@ theorem closedStep_ne_zero : closedStep C hc h3 h0 ≠ 0 := by
     simp only [he, ↓reduceIte]
     have hs := sProd_pos (σ := C.closedEuclidShape hc h3 h0)
     have hE : closedEuler C hc h3 ≠ 0 := fun h => he ((closedEuler_eq_zero_iff C hc h3).1 h)
-    exact div_ne_zero (by nlinarith) hE
+    exact div_ne_zero (by simpa only [neg_mul, mul_neg, neg_neg, one_mul] using
+      (neg_ne_zero.mpr hs.ne')) hE
 
 theorem closedStep_closing :
     -d.closedConnectionModel.connectionCurvature *
@@ -204,7 +217,7 @@ theorem closedStep_closing :
     simp only [he, ↓reduceIte]
     ring
   · have hE : closedEuler C hc h3 ≠ 0 := fun h => he ((closedEuler_eq_zero_iff C hc h3).1 h)
-    field_simp
+    rw [div_mul_cancel₀ _ hE, neg_mul]
 
 def flatDatum (D : (C.closedEuclidShape hc h3 h0).toCompactShape.FoldData) : FlatDatum where
   σ := C.closedEuclidShape hc h3 h0
@@ -260,21 +273,21 @@ theorem f_main_props {z : ℂ} (hm : z ∈ mainSet D) :
       rintro rfl
       have := h.2.1
       rw [σ.wallSide_one_zero] at this
-      linarith
+      linarith only [this, hk]
     exact ⟨hnorm 0 h0 h.1 (refl_mem_intT_of_patchZero D h),
       hre _ (Or.inl h.2.2.2.2.2.1)⟩
   · have h0 : z ≠ 0 := by
       rintro rfl
       have := h.2.1
       rw [σ.wallSide_zero_zero] at this
-      linarith
+      linarith only [this, hk]
     exact ⟨hnorm 1 h0 h.1 (refl_mem_intT_of_patchOne D h),
       hre _ (Or.inr (Or.inl h.2.2.2.2.2.1))⟩
   · have h0 : z ≠ 0 := by
       rintro rfl
       have := h.2.1
       rw [σ.wallSide_zero_zero] at this
-      linarith
+      linarith only [this, hk]
     exact ⟨hnorm 2 h0 h.1 (refl_mem_intT_of_patchTwo D h),
       hre _ (Or.inr (Or.inr ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2.1⟩))⟩
 
@@ -379,26 +392,26 @@ theorem norm_tubeOne_fst (K : FlatDatum) {x : ModelCoordinates} (hd : planeOf x 
     ‖(K.tubeOne x).1‖ < 1 := by
   change ‖K.σ.rotOne (planeOf x) * _‖ < 1
   rw [norm_mul, Circle.norm_coe, mul_one, norm_rotOne]
-  exact lt_of_lt_of_le hd (by linarith [radOne_le_half K.D])
+  exact lt_of_lt_of_le hd ((radOne_le_half K.D).trans (by norm_num))
 
 theorem norm_tubeTwo_fst (K : FlatDatum) {x : ModelCoordinates} (hd : planeOf x ∈ discTwo K.D) :
     ‖(K.tubeTwo x).1‖ < 1 := by
   change ‖K.σ.rotTwo (planeOf x) * _‖ < 1
   rw [norm_mul, Circle.norm_coe, mul_one, norm_rotTwo]
-  exact lt_of_lt_of_le hd (by linarith [radTwo_le_half K.D])
+  exact lt_of_lt_of_le hd ((radTwo_le_half K.D).trans (by norm_num))
 
 theorem norm_tubeThree_fst (K : FlatDatum) {x : ModelCoordinates}
     (hd : planeOf x ∈ discThree K.D) : ‖(K.tubeThree x).1‖ < 1 := by
   change ‖(Circle.exp (Real.pi / K.σ.p₃) : ℂ) * planeOf x * _‖ < 1
   rw [norm_mul, norm_mul, Circle.norm_coe, Circle.norm_coe, one_mul, mul_one]
-  exact lt_of_lt_of_le hd (by linarith [radThree_le_half K.D])
+  exact lt_of_lt_of_le hd ((radThree_le_half K.D).trans (by norm_num))
 
 theorem norm_tubeOne_rotThreeInv_fst (K : FlatDatum) {x : ModelCoordinates}
     (hd : conj (planeOf x) ∈ discOne K.D) : ‖(K.tubeOne (K.rotThreeInv x)).1‖ < 1 := by
   change ‖K.σ.rotOne (planeOf (K.rotThreeInv x)) * _‖ < 1
   rw [norm_mul, Circle.norm_coe, mul_one, FlatDatum.rotThreeInv, planeOf_ofPlane,
     K.σ.rotOne_refl_one, Complex.norm_conj, norm_rotOne]
-  exact lt_of_lt_of_le hd (by linarith [radOne_le_half K.D])
+  exact lt_of_lt_of_le hd ((radOne_le_half K.D).trans (by norm_num))
 
 theorem tubeOne_fst_ne_zero (K : FlatDatum) {x : ModelCoordinates}
     (h : K.σ.rotOne (planeOf x) ≠ 0) : (K.tubeOne x).1 ≠ 0 :=
@@ -538,7 +551,7 @@ theorem isLocalDiffeomorphAt_flatMap {x : ModelCoordinates} (hx : x ∈ flatDoma
     fun hS h => (hS.preimage contDiff_planeOf.continuous).mem_nhds h
   have htube : ∀ (m : Fin d.fillingCount) {y : ℂ × Circle}, ‖y.1‖ < 1 →
       IsLocalDiffeomorphAt PlaneCircleModel (𝓡 3) ∞ (C.tubeMap m) y :=
-    fun m y hy => C.isLocalDiffeomorphAt_tubeMap (by linarith [C.ε_pos])
+    fun m y hy => C.isLocalDiffeomorphAt_tubeMap (by linarith only [hy, C.ε_pos])
   change planeOf x ∈ flatBase (𝒦) at hx
   simp only [flatBase, mem_union, mem_ofPred_eq] at hx
   rcases hx with ((((hm | hm) | hd) | hd) | hd) | hd

@@ -41,8 +41,8 @@ def slimLowerDefiner (p : carrier.Carrier) : ℝ := -(1 / 2 : ℝ) - height p
 
 def slimLowerNear : TopologicalSpace.Opens carrier.Carrier :=
   ⟨{p | -(5 / 8 : ℝ) < height p ∧ height p < -(3 / 8 : ℝ)},
-    (isOpen_lt continuous_const height_smooth.continuous).inter
-      (isOpen_lt height_smooth.continuous continuous_const)⟩
+    (isOpen_lt continuous_const height_continuous).inter
+      (isOpen_lt height_continuous continuous_const)⟩
 
 theorem slimLowerNear_interior :
     (slimLowerNear : Set carrier.Carrier) ⊆ carrier.interior := by
@@ -54,9 +54,7 @@ theorem slimLowerDefiner_smooth :
 
 theorem slimLowerDefiner_regular (p : carrier.Carrier) (hp : slimLowerDefiner p = 0) :
     mfderiv (𝓡∂ 3) 𝓘(ℝ, ℝ) slimLowerDefiner p ≠ 0 := by
-  have hh : height p = -(1 / 2 : ℝ) := by
-    change -(1 / 2 : ℝ) - height p = 0 at hp
-    linarith
+  have hh : height p = -(1 / 2 : ℝ) := sub_eq_zero.mp hp |>.symm
   have hreg := carrier_mvfderiv_height_regular p (by rw [hh]; norm_num)
   intro hzero
   have hz : mvfderiv (𝓡∂ 3) slimLowerDefiner p = 0 := by
@@ -79,9 +77,9 @@ theorem slimLower_near_eq : range slimPiece.map ∩ slimLowerNear =
       -(1 / 2 : ℝ) - height p ≤ 0)
   constructor
   · intro hp
-    exact ⟨hp.2, by linarith [hp.1.1]⟩
+    exact ⟨hp.2, sub_nonpos.mpr hp.1.1⟩
   · intro hp
-    exact ⟨⟨by linarith [hp.2], by linarith [hp.1.2]⟩, hp.1⟩
+    exact ⟨⟨sub_nonpos.mp hp.2, (lt_trans hp.1.2 (by norm_num)).le⟩, hp.1⟩
 
 theorem slimEnd_map_range (b : Bool) :
     range (fun t => slimToCarrier (slimEnd b t)) =
@@ -141,7 +139,7 @@ theorem slimLower_level : slimPiece.map '' slimModelEnd slimModel true =
     rw [hp]
     norm_num
   · intro hp
-    linarith [hp.2]
+    exact (sub_eq_zero.mp hp.2).symm
 
 def radialSlims : SlimPiecesV2 carrier radialZeros radialCuspCores where
   count := 1
